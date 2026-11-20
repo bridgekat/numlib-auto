@@ -1,40 +1,20 @@
 namespace = "ElmanSilvesterWathen.Chapter09"
-desc = '''
-General block preconditioning for the nonsymmetric mixed systems of Chapter 8. The two OCR runs correspond to two copies in the supplied PDF, each printed as pp. 359–411. All 53 corresponding extracted PDF pages agree after removing download watermarks and normalizing whitespace. The first OCR run supplies the chapter structure; the PDF resolves notation and scan discrepancies. Use Numlib.Preconditioner.BlockSaddle for Matrix.inv_fromBlocks_upper, right_preconditioned_fromBlocks_upper, charpoly_left_preconditioned_fromBlocks_upper and sq_sub_one_left_preconditioned_fromBlocks_upper. Use Numlib.Krylov.{Iterate,Preconditioned,FullGrade} for exact, unrestarted right-preconditioned GMRES. Work over real matrix data with complexification for spectra. All inverse products below are on invertible blocks or explicit pressure gauges.
-'''
 
 [[node]]
 id = "navierStokesSystemMatrix"
-kind = "definition"
 source = 'elman2014finite, Eqs. (9.1)–(9.2), (9.10)'
-desc = '''
-K=[F,Bᵀ;B,−C] on velocity⊕pressure coordinates. Stable unstabilized case C=0. Here C includes the actual scaling used in the discrete system.
-'''
 
 [[node]]
 id = "navierStokesSchurComplement"
-kind = "definition"
 source = 'elman2014finite, Eqs. (9.6), (9.11)'
-desc = '''
-For invertible F use the positive-sign pressure Schur operator S=BF⁻¹Bᵀ+C.
-'''
-deps = ["navierStokesSystemMatrix"]
 
 [[node]]
 id = "navierStokesBlockDiagonal"
-kind = "definition"
 source = 'elman2014finite, Eq. (9.3)'
-desc = '''
-M_D=[M_F,0;0,M_S], with invertible velocity and pressure blocks.
-'''
 
 [[node]]
 id = "navierStokesBlockTriangular"
-kind = "definition"
 source = 'elman2014finite, Eq. (9.7)'
-desc = '''
-M_T=[M_F,Bᵀ;0,−M_S], with invertible velocity and pressure blocks.
-'''
 
 [[node]]
 id = "equation_9_5"
@@ -65,39 +45,37 @@ deps = ["equation_9_5"]
 
 [[node]]
 id = "equation_9_8_spectrum"
-kind = "theorem"
 source = 'elman2014finite, Eq. (9.8) and Problem 9.3'
+
+[[node]]
+id = "equation_9_8_eigenvector_velocity"
+kind = "theorem"
+source = 'elman2014finite, Eq. (9.8)'
 desc = '''
-When M_F=F and F,M_S are invertible, possibly stabilized right preconditioning has diagonal blocks I and SM_S⁻¹. Its eigenvalues are 1 from the velocity block and the pressure pencil eigenvalues including multiplicities. Thus multiplicity at 1 is n_u plus the algebraic pressure multiplicity at 1. For C=0 and λ≠1 the pencil eigenvectors satisfy u=−F⁻¹Bᵀp.
+For C=0 and λ≠1 a generalized eigenvector of the triangular pencil has velocity
+u=−F⁻¹Bᵀp. Derive this from (1−λ)(Fu+Bᵀp)=0 and the nonsingularity of F.
 '''
-deps = ["navierStokesBlockTriangular", "navierStokesSchurComplement"]
+deps = ["navierStokesBlockTriangular", "equation_9_8_spectrum"]
+
+[[node]]
+id = "IsRightPreconditionedGMRESIterate"
+source = 'elman2014finite, §9.1'
+
+[[node]]
+id = "existsUnique_rightPreconditionedGMRESIterate"
+source = 'elman2014finite, §9.1'
 
 [[node]]
 id = "theorem_9_2"
-kind = "theorem"
 source = 'elman2014finite, Theorem 9.2'
-desc = '''
-For C=0, nonsingular K,F,M_S, and shared initial p⁰ with u⁰=F⁻¹(f−Bᵀp⁰), exact unrestarted right-preconditioned GMRES with M_F=F gives physical iterates x_D^{2k}=x_D^{2k+1}=x_T^k for all k, extending any converged iterate by a constant sequence. This is equality of velocity-pressure iterates after undoing preconditioning. Let U=BᵀM_S⁻¹, V=BF⁻¹. For A_D=[I,U;V,0], A_D²−A_D=diag(UV,VU). Acting on r₀=(0,g−Bu⁰), powers of this monic quadratic and their A_D multiples generate pure pressure and pure velocity components. The pressure residual minimization matches A_T|_{0⊕P}=VU, and the orthogonal velocity contribution is minimized at zero. Use Krylov.IsMinResidualIterate and nonsingularity to recover equality of physical iterates.
-'''
-deps = ["navierStokesBlockDiagonal", "navierStokesBlockTriangular"]
 
 [[node]]
 id = "equation_9_9"
-kind = "theorem"
 source = 'elman2014finite, Eq. (9.9)'
-desc = '''
-To apply M_T⁻¹ to (v,q), first solve M_S s=−q and then M_F w=v−Bᵀs. Use the upper block inverse lemma.
-'''
-deps = ["navierStokesBlockTriangular"]
 
 [[node]]
 id = "navierStokes_blockLU"
-kind = "theorem"
 source = 'elman2014finite, §9.1, factorization before Eq. (9.11)'
-desc = '''
-For invertible F factor K=[I,0;BF⁻¹,I][F,Bᵀ;0,−S]. With invertible S and exact upper-factor right preconditioning, the matrix is the displayed lower factor.
-'''
-deps = ["navierStokesSchurComplement", "navierStokesBlockTriangular"]
 
 [[node]]
 id = "navierStokes_ideal_blockTriangular_gmres"
