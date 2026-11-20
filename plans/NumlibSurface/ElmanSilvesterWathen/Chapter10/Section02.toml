@@ -121,10 +121,8 @@ id = 'equation_10_30'
 source = 'elman2014finite, equation (10.30)'
 
 [[node]]
-id = 'timeGridAndRates'
-kind = 'definition'
+id = 'IsTimeGrid'
 source = 'elman2014finite, §10.2.3, before (10.31)–(10.32)'
-desc = '''Strictly increasing time grid t₀=0,…,t_N=τ with kₙ₊₁=tₙ₊₁−tₙ>0. For the smooth zero-source PDE aⁿ=νΔuⁿ−(uⁿ·∇)uⁿ−∇pⁿ is the stored old rate. In Galerkin use its mass-pairing counterpart with essential trace handled by lifting.'''
 
 [[node]]
 id = 'equation_10_31'
@@ -187,17 +185,11 @@ deps = ["equation_10_11", "equation_10_18"]
 
 [[node]]
 id = 'peaceman_rachford_diffusion_test_factor'
-kind = 'theorem'
 source = 'elman2014finite, §10.2.2, discussion after Algorithm 10.1'
-desc = '''On one scalar diffusion mode y′=−λy with z=λΔt≥0 the two-stage factor is [(1−θβz)(1−(1−θ)αz)]/[(1+θαz)(1+(1−θ)βz)]. It tends to 1 as z→∞ for interior parameters, so there is no stiff decay. Some interior choices are unstable for finite z, e.g. α=0.99, β=0.01, θ=0.01, z=10. With θ=1/2 it has modulus at most one for this dissipative test, so the printed stability caveat needs method and test parameters.'''
-deps = ["algorithm_10_1"]
 
 [[node]]
 id = 'glowinski_diffusion_test_factor'
-kind = 'theorem'
 source = 'elman2014finite, §10.2.2, discussion after Algorithm 10.2'
-desc = '''On the scalar diffusion mode y′=−λy with z=λΔt≥0, the three-stage factor is [(1−θβz)/(1+θαz)]²[(1−(1−2θ)αz)/(1+(1−2θ)βz)]. At the distinguished parameters in Algorithm 10.2 the denominators coincide, the factor has absolute value at most one for z≥0 and its limit is −β/α. The Taylor coefficient through order z² equals that of exp(−z) when α=β=1/2 or θ=1−1/√2 and α+β=1. This result describes the scalar diffusion test; full mixed PDE order remains a separate argument.'''
-deps = ["algorithm_10_2"]
 
 [[node]]
 id = 'implicit_theta_formal_order'
@@ -222,10 +214,7 @@ deps = ['equation_10_11', 'equation_10_29']
 
 [[node]]
 id = 'midpoint_energy_strict_of_velocity_change'
-kind = 'theorem'
-desc = '''Under positive viscosity, homogeneous trace and the midpoint momentum and continuity equations, test with the velocity difference if the midpoint vanishes. This forces the difference to vanish. Use Poincaré and (10.30) for strict kinetic energy decrease whenever the velocity changes.'''
 source = 'elman2014finite, after (10.30)'
-deps = ['equation_10_29', 'equation_10_30']
 
 [[node]]
 id = 'endpoint_tr_extrapolation_error'
@@ -236,17 +225,11 @@ deps = ['equation_10_31', 'endpoint_tr_midpoint_convection']
 
 [[node]]
 id = 'trAb2Predictor_integrates_affine_rate'
-kind = 'theorem'
-desc = '''Show that the variable-step AB2 increment is the interval integral of the affine interpolant of the two available rates. Specialize to the fixed-step AB2 coefficients.'''
 source = 'elman2014finite, before (10.37)'
-deps = ['trAb2Error']
 
 [[node]]
 id = 'trAveraging_endpoint_updates'
-kind = 'theorem'
-desc = '''Using the trapezoidal endpoint velocity and rate update, derive all the midpoint time, velocity, and rate values in (10.38) from averaging adjacent endpoints.'''
 source = 'elman2014finite, (10.38)'
-deps = ['equation_10_38', 'equation_10_36']
 
 [[node]]
 id = 'velocityMassPairing'
@@ -263,7 +246,6 @@ source = 'elman2014finite, (10.31)'
 [[node]]
 id = 'IsTimeDifferentiableWeakNavierStokes.temporalDiscretization_slices'
 source = 'elman2014finite, (10.9)–(10.10)'
-
 
 [[node]]
 id = 'equation_10_5_lifted'
@@ -282,7 +264,48 @@ deps = ['equation_10_14', 'equation_10_15']
 
 [[node]]
 id = 'rampedHeat_forced_decay'
-kind = 'theorem'
-desc = '''For a harmonic-convective steady lift with f=0, the actual ramp contributes −s₅′u_g. Apply an integrating-factor bound to the resulting exponentially decaying forcing to show that the scalar energy tends to zero. Then combine the ramp tending to one and the energy decay to show convergence to the steady lift in L², conditional on the energy solution and fixed mixed estimates.'''
 source = 'elman2014finite, (10.18) and the following steady-state claim'
-deps = ['equation_10_13', 'equation_10_16', 'equation_10_18']
+
+[[node]]
+id = 'timeStepSize_pos'
+source = 'elman2014finite, §10.2.3, time grid preceding (10.31)'
+
+[[node]]
+id = 'classicalMomentumRate_eq_acceleration'
+source = 'elman2014finite, §10.2.3, text after Eq. (10.31)'
+
+[[node]]
+id = 'isGalerkinMomentumRate_of_equation_10_9'
+source = 'elman2014finite, §10.2.3, rate pairing in Eq. (10.32)'
+
+[[node]]
+id = 'trAb2Predictor_fixed_step'
+source = 'elman2014finite, §10.2.2, fixed-step AB2 predictor'
+
+[[node]]
+id = 'rampedHeat_weak_tendsto_steady'
+source = 'elman2014finite, Eqs. (10.13)–(10.18), time-dependent lift and steady-state claim'
+
+[[node]]
+id = 'peacemanRachfordDiffusionFactor_unstable_example'
+source = 'elman2014finite, §10.2.2, stability discussion after Algorithm 10.1'
+
+[[node]]
+id = 'peacemanRachfordDiffusionFactor_half_abs_le_one'
+source = 'elman2014finite, §10.2.2, stability discussion after Algorithm 10.1'
+
+[[node]]
+id = 'peacemanRachfordDiffusionFactor_tendsto'
+source = 'elman2014finite, §10.2.2, large-step discussion after Algorithm 10.1'
+
+[[node]]
+id = 'glowinskiDiffusionFactor_tendsto'
+source = 'elman2014finite, §10.2.2, large-step discussion after Algorithm 10.2'
+
+[[node]]
+id = 'glowinskiDiffusionFactor_distinguished'
+source = 'elman2014finite, §10.2.2, distinguished parameters following Algorithm 10.2'
+
+[[node]]
+id = 'glowinskiDiffusionFactor_order_two'
+source = 'elman2014finite, §10.2.2, scalar diffusion order at Algorithm 10.2 parameters'

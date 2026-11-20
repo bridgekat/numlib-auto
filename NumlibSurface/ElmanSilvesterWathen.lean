@@ -139,10 +139,10 @@ The nonlinear analysis gives the Galerkin correction system,
 residual stopping rule, and local inexact Newton convergence. The chapter discussion
 gives Vanka patches, the distributive change of variables, and augmented block algebra.
 Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped reference data.
-The temporal discretization defines the split stages, proves continuous and midpoint
-energy balances under convection cancellation, gives scalar heat stability
-inequalities for the lifted source, and gives the endpoint trapezoidal,
-AB2 predictor, and step-size formulas.
+The temporal discretization gives the split stages and their scalar diffusion stability,
+continuous and midpoint energy balances under convection cancellation, and convergence
+to a steady heat lift under the mixed energy assumptions. The endpoint trapezoidal,
+variable-step AB2 integration, averaging, and step-size identities are also proved.
 The fully discrete Oseen step gives the mass and lift contributions, the saddle
 factorization, and small-step Schur limits for exact and modeled pressure blocks.
 Chapter 11 gives the dimensional and scaled Boussinesq equations, rectangular

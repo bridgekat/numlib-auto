@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
@@ -17,6 +18,9 @@ with the specified essential data at each stage. The midpoint and endpoint
 formulations below use the same convention for the pressure gradient and wind.
 The scalar heat calculation includes the temporal derivative of the boundary
 lift in the source and uses that corrected source in the energy estimates.
+The scalar diffusion test checks the amplification and large-step limits of
+the split stages. The endpoint time-grid and rate identities give the exact
+variable-step AB2 integral and the trapezoidal averaging formulas.
 -/
 
 namespace ElmanSilvesterWathen.Chapter10
@@ -25,6 +29,8 @@ open Chapter03 Chapter08 Matrix MeasureTheory Set VectorField TopologicalSpace
 open scoped Gradient Laplacian InnerProductSpace
 
 section RampedHeat
+
+open Filter Topology
 
 variable {n : ℕ}
 local notation "V" => FlowSpace n
@@ -234,6 +240,165 @@ theorem equation_10_18 {energy deriv : ℝ → ℝ} {a t : ℝ} (ht : 0 ≤ t)
   rw [← le_div_iff₀ (Real.exp_pos (a * t))] at hb
   simpa only [div_eq_mul_inv, ← Real.exp_neg, neg_mul] using hb
 
+/-- A differential energy inequality with exponentially decaying forcing
+gives exponential decay at any positive rate below the coercivity rate
+and at most the forcing decay rate. -/
+theorem energy_le_exp_of_exp_forcing {energy rate : ℝ → ℝ} {a b δ C t : ℝ}
+    (ht : 0 ≤ t) (hδa : δ < a) (hδb : δ ≤ b) (hC : 0 ≤ C)
+    (hzero : 0 ≤ energy 0) (hc : ContinuousOn energy (Icc 0 t))
+    (hd : ∀ s ∈ Ioo 0 t, HasDerivAt energy (rate s) s)
+    (hineq : ∀ s ∈ Ioo 0 t, rate s + a * energy s ≤ C * Real.exp (-b * s)) :
+    energy t ≤ (energy 0 + C / (a - δ)) * Real.exp (-δ * t) := by
+  let K := energy 0 + C / (a - δ)
+  let W := fun s => K * Real.exp (-δ * s)
+  have haδ : 0 < a - δ := sub_pos.mpr hδa
+  have hK : C ≤ (a - δ) * K := by
+    calc
+      C = (a - δ) * (C / (a - δ)) := by field_simp
+      _ ≤ (a - δ) * K := by
+        exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_left hzero) haδ.le
+  have hCW : Continuous W :=
+    continuous_const.mul (Real.continuous_exp.comp (continuous_const.mul continuous_id))
+  have hDW (s : ℝ) : HasDerivAt W (-δ * W s) s := by
+    convert (((hasDerivAt_id s).const_mul (-δ)).exp.const_mul K) using 1
+    · rfl
+    · change -δ * (K * Real.exp (-δ * s)) = K * (Real.exp (-δ * s) * (-δ * 1))
+      ring
+  have hupper := equation_10_18 (a := a) ht (hc.sub hCW.continuousOn)
+    (fun s hs => (hd s hs).sub (hDW s)) (fun s hs => by
+      have hexp : Real.exp (-b * s) ≤ Real.exp (-δ * s) := by
+        exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (neg_le_neg hδb) hs.1.le)
+      have hsrc : C * Real.exp (-b * s) ≤ (a - δ) * W s := by
+        calc
+          C * Real.exp (-b * s) ≤ C * Real.exp (-δ * s) :=
+            mul_le_mul_of_nonneg_left hexp hC
+          _ ≤ ((a - δ) * K) * Real.exp (-δ * s) :=
+            mul_le_mul_of_nonneg_right hK (Real.exp_pos _).le
+          _ = (a - δ) * W s := by
+            change _ = (a - δ) * (K * Real.exp (-δ * s))
+            rw [mul_assoc]
+      have hh := (hineq s hs).trans hsrc
+      change rate s - -δ * W s + a * (energy s - W s) ≤ 0
+      linarith only [hh])
+  have hW0 : W 0 = K := by dsimp [W]; simp
+  have hstart : energy 0 - W 0 ≤ 0 := by
+    rw [hW0, sub_nonpos]
+    exact le_add_of_nonneg_right (div_nonneg hC haδ.le)
+  exact sub_nonpos.mp
+    (hupper.trans (mul_nonpos_of_nonpos_of_nonneg hstart (Real.exp_pos _).le))
+
+/-- The scalar energy and solution converge for a steady lift with the ramped
+source `−5 exp(−5t) g`. The balance is the energy inequality after testing
+with the perturbation, in a real normed space representing spatial $L^2$. -/
+theorem rampedHeat_forced_decay {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+    (u : ℝ → H) (g : H) (rate : ℝ → ℝ) {a C : ℝ} (ha : 0 < a) (hC : 0 ≤ C)
+    (hc : ContinuousOn (fun s => ‖u s - boundaryRamp 5 s • g‖ ^ 2 / 2) (Ici 0))
+    (hd : ∀ s > 0, HasDerivAt (fun t => ‖u t - boundaryRamp 5 t • g‖ ^ 2 / 2) (rate s) s)
+    (hineq : ∀ s > 0, rate s + a * (‖u s - boundaryRamp 5 s • g‖ ^ 2 / 2) ≤
+      C * Real.exp (-10 * s)) :
+    Tendsto (fun s => ‖u s - boundaryRamp 5 s • g‖ ^ 2 / 2) atTop (𝓝 0) ∧
+      Tendsto u atTop (𝓝 g) := by
+  let z := fun s => u s - boundaryRamp 5 s • g
+  let energy := fun s => ‖z s‖ ^ 2 / 2
+  let δ := min a 10 / 2
+  have hδ : 0 < δ := half_pos (lt_min ha (by norm_num))
+  have hδa : δ < a := (half_lt_self (lt_min ha (by norm_num))).trans_le (min_le_left _ _)
+  have hδb : δ ≤ 10 := (half_le_self (lt_min ha (by norm_num)).le).trans (min_le_right _ _)
+  have hE : ∀ s, 0 ≤ energy s := fun s => div_nonneg (sq_nonneg _) (by norm_num)
+  have hbound : ∀ t ≥ 0, energy t ≤ (energy 0 + C / (a - δ)) * Real.exp (-δ * t) :=
+    fun t ht => energy_le_exp_of_exp_forcing ht hδa hδb hC (hE 0)
+      (hc.mono fun _ hs => hs.1) (fun s hs => hd s hs.1) (fun s hs => hineq s hs.1)
+  have harg : Tendsto (fun t : ℝ => -δ * t) atTop atBot :=
+    (tendsto_const_mul_atBot_of_neg (neg_lt_zero.mpr hδ)).mpr tendsto_id
+  have hexp : Tendsto (fun t : ℝ => Real.exp (-δ * t)) atTop (𝓝 0) :=
+    Real.tendsto_exp_atBot.comp harg
+  have htop : Tendsto (fun t => (energy 0 + C / (a - δ)) * Real.exp (-δ * t)) atTop (𝓝 0) := by
+    simpa only [mul_zero] using hexp.const_mul (energy 0 + C / (a - δ))
+  have hlimit : Tendsto energy atTop (𝓝 0) :=
+    tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds htop
+      (Eventually.of_forall hE) ((eventually_ge_atTop 0).mono hbound)
+  have hsquare : Tendsto (fun s => 2 * energy s) atTop (𝓝 0) := by
+    simpa only [mul_zero] using hlimit.const_mul 2
+  have hsqrt : Tendsto (fun s => Real.sqrt (2 * energy s)) atTop (𝓝 0) := by
+    simpa only [Real.sqrt_zero, Function.comp_def] using
+      (Real.continuous_sqrt.continuousAt (x := 0)).tendsto.comp hsquare
+  have hnorm : Tendsto (fun s => ‖z s‖) atTop (𝓝 0) := by
+    refine hsqrt.congr fun s => ?_
+    have he : 2 * energy s = ‖z s‖ ^ 2 := by dsimp [energy]; ring
+    rw [he, Real.sqrt_sq (norm_nonneg _)]
+  have hz : Tendsto z atTop (𝓝 0) := tendsto_zero_iff_norm_tendsto_zero.mpr hnorm
+  have hg : Tendsto (fun s => boundaryRamp 5 s • g) atTop (𝓝 g) := by
+    simpa only [one_smul] using
+      (boundaryRamp_tendsto (β := 5) (by norm_num)).smul (tendsto_const_nhds (x := g))
+  refine ⟨hlimit, ?_⟩
+  simpa only [z, zero_add, sub_add_cancel] using hz.add hg
+
+set_option maxHeartbeats 1000000 in
+-- The Sobolev and L² instances are synthesized repeatedly in the weak form.
+open Chapter01 Chapter06 MeasureTheory SobolevMultiIndex in
+open scoped InnerProductSpace in
+/-- A homogeneous weak perturbation driven by the time derivative of the
+steady lift converges to zero in the spatial $L^2$ energy. Adding back the
+ramped lift gives convergence of the original field to its steady lift. -/
+theorem rampedHeat_weak_tendsto_steady {n : ℕ} {Ω : Opens (FlowSpace n)}
+    {σD : Measure (FlowSpace n)}
+    (traceD : SobolevEuclidean n 1 2 Ω →L[ℝ] Lp ℝ 2 σD)
+    {ε L : ℝ} (hε : 0 < ε) (hL : 0 < L)
+    (w : Lp (FlowSpace n) ⊤ (volume.restrict (Ω : Set (FlowSpace n))))
+    (z : ℝ → SobolevEuclidean n 1 2 Ω) (g : poissonL2 Ω) (rate : ℝ → poissonL2 Ω)
+    (flux : ℝ → ℝ)
+    (hc : ContinuousOn (fun t => ‖poissonVolumeValue (z t)‖ ^ 2 / 2) (Ici 0))
+    (htrace : ∀ t > 0, traceD (z t) = 0)
+    (hz : ∀ t > 0, HasDerivAt (fun s => poissonVolumeValue (z s)) (rate t) t)
+    (hP : ∀ t > 0, ‖poissonVolumeValue (z t)‖ ≤ L * gradNorm (z t))
+    (hflux : ∀ t > 0, convectionForm Ω w (z t) (z t) = flux t ∧ 0 ≤ flux t)
+    (hweak : ∀ t > 0, ∀ v : poissonHomogeneousTraceSpace Ω traceD,
+      Elliptic.load Ω (rate t) v + convectionDiffusionForm Ω ε w (z t) v =
+        Elliptic.load Ω ((-(5 * Real.exp (-5 * t))) • g) v) :
+    Tendsto (fun t => ‖poissonVolumeValue (z t)‖ ^ 2 / 2) atTop (𝓝 0) ∧
+      Tendsto (fun t => poissonVolumeValue (z t) + boundaryRamp 5 t • g) atTop (𝓝 g) := by
+  let f : ℝ → poissonL2 Ω := fun t => (-(5 * Real.exp (-5 * t))) • g
+  let E := fun t => ‖poissonVolumeValue (z t)‖ ^ 2 / 2
+  let d := fun t => Elliptic.load Ω (f t) (z t) - ε * (gradNorm (z t)) ^ 2 - flux t
+  let u := fun t => poissonVolumeValue (z t) + boundaryRamp 5 t • g
+  let C := L ^ 2 / (2 * ε) * (5 * ‖g‖) ^ 2
+  have hE (t : ℝ) : ‖u t - boundaryRamp 5 t • g‖ ^ 2 / 2 = E t := by
+    dsimp [u, E]
+    rw [add_sub_cancel_right]
+  have hderiv (t : ℝ) (ht : 0 < t) : HasDerivAt E (d t) t :=
+    equation_10_15 traceD ε w z (rate t) (f t) t (flux t)
+      (htrace t ht) (hz t ht) (hweak t ht) (hflux t ht).1
+  have hin (t : ℝ) (ht : 0 < t) : d t + (ε / L ^ 2) * E t ≤ C * Real.exp (-10 * t) := by
+    have hbound : d t + ε * (gradNorm (z t)) ^ 2 + flux t ≤
+        ‖f t‖ * ‖poissonVolumeValue (z t)‖ := by
+      change Elliptic.load Ω (f t) (z t) - ε * (gradNorm (z t)) ^ 2 - flux t +
+        ε * (gradNorm (z t)) ^ 2 + flux t ≤ ‖f t‖ * ‖poissonVolumeValue (z t)‖
+      have hinner := real_inner_le_norm (f t) (poissonVolumeValue (z t))
+      change Elliptic.load Ω (f t) (z t) ≤ _ at hinner
+      linarith only [hinner]
+    refine (equation_10_16 hε hL (norm_nonneg _) (hP t ht) (hflux t ht).2 hbound).trans_eq ?_
+    have hcoef : 0 ≤ 5 * Real.exp (-5 * t) := by positivity
+    have hExp : Real.exp (-5 * t) ^ 2 = Real.exp (-10 * t) := by
+      rw [pow_two, ← Real.exp_add]
+      congr 1
+      ring
+    have hnorm : ‖f t‖ = 5 * Real.exp (-5 * t) * ‖g‖ := by
+      change ‖(-(5 * Real.exp (-5 * t))) • g‖ = _
+      rw [norm_smul, Real.norm_eq_abs, abs_neg, abs_of_nonneg hcoef]
+    rw [hnorm, mul_pow, mul_pow, hExp]
+    dsimp [C]
+    ring
+  have hεL : 0 < ε / L ^ 2 := by positivity
+  have hC : 0 ≤ C := by positivity
+  have hC' : ContinuousOn (fun t => ‖u t - boundaryRamp 5 t • g‖ ^ 2 / 2) (Ici 0) := by
+    simpa only [hE] using hc
+  have hD' (t : ℝ) (ht : 0 < t) :
+      HasDerivAt (fun s => ‖u s - boundaryRamp 5 s • g‖ ^ 2 / 2) (d t) t := by
+    simpa only [hE] using hderiv t ht
+  obtain ⟨he, hu⟩ := rampedHeat_forced_decay u g d hεL hC hC' hD'
+    (fun t ht => by simpa only [hE] using hin t ht)
+  exact ⟨by simpa only [hE] using he, hu⟩
+
 end RampedHeat
 
 section TimeInterpolation
@@ -329,6 +494,302 @@ theorem tr_averaging_kills_alternating_mode (x : V) :
   simp only [equation_10_38, thetaInterpolant, h, smul_neg, add_neg_cancel, neg_add_cancel]
 
 end TimeInterpolation
+
+/-- Variable-step AB2 integrates the affine extrapolant through the two
+available endpoint rates, with time measured from the current endpoint. -/
+theorem trAb2Predictor_integrates_affine_rate {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E] (kold knew : ℝ) (old prevRate oldRate : E) :
+    trAb2Predictor kold knew old prevRate oldRate =
+      old + ∫ s in (0 : ℝ)..knew, equation_10_31 kold s prevRate oldRate := by
+  have h₁ : Continuous (fun s : ℝ => (1 + s / kold) • oldRate) :=
+    (continuous_const.add (continuous_id.div_const kold)).smul continuous_const
+  have h₂ : Continuous (fun s : ℝ => (s / kold) • prevRate) :=
+    (continuous_id.div_const kold).smul continuous_const
+  have hI : (∫ s in (0 : ℝ)..knew, s / kold) = knew * (knew / kold / 2) := by
+    rw [intervalIntegral.integral_div, integral_id]
+    ring
+  have hIC : IntervalIntegrable (fun s : ℝ => s / kold) volume 0 knew :=
+    (continuous_id.div_const kold).intervalIntegrable _ _
+  have hJ : (∫ s in (0 : ℝ)..knew, 1 + s / kold) = knew * (1 + knew / kold / 2) := by
+    rw [intervalIntegral.integral_add (continuous_const.intervalIntegrable _ _)
+      hIC, intervalIntegral.integral_const,
+      smul_eq_mul, sub_zero, mul_one, hI]
+    ring
+  simp only [trAb2Predictor, equation_10_31]
+  rw [intervalIntegral.integral_sub (h₁.intervalIntegrable _ _) (h₂.intervalIntegrable _ _),
+    intervalIntegral.integral_smul_const, intervalIntegral.integral_smul_const, hI, hJ,
+    smul_sub, smul_smul, smul_smul]
+
+/-- At a fixed nonzero step, AB2 uses the coefficients $3/2$ and $-1/2$. -/
+theorem trAb2Predictor_fixed_step {V : Type*} [AddCommGroup V] [Module ℝ V]
+    {k : ℝ} (hk : k ≠ 0) (old prevRate oldRate : V) :
+    trAb2Predictor k k old prevRate oldRate =
+      old + k • ((3 / 2 : ℝ) • oldRate - (1 / 2 : ℝ) • prevRate) := by
+  simp only [trAb2Predictor, div_self hk]
+  norm_num
+
+/-- The endpoint trapezoidal update gives exactly the two averaged time,
+velocity and rate records in (10.38). -/
+theorem trAveraging_endpoint_updates {V : Type*} [AddCommGroup V] [Module ℝ V]
+    {kprev knew : ℝ} (hk : knew ≠ 0) (tprev : ℝ)
+    (prev old next prevRate oldRate nextRate : V)
+    (hTR : next = old + (knew / 2) • (oldRate + nextRate)) :
+    equation_10_38 tprev (tprev + kprev) (tprev + kprev + knew) =
+      (tprev + kprev / 2, tprev + kprev + knew / 2) ∧
+    equation_10_38 prev old next =
+      ((1 / 2 : ℝ) • (old + prev), old + (knew / 2) • trVelocityIncrement knew old next) ∧
+    equation_10_38 prevRate oldRate nextRate =
+      ((1 / 2 : ℝ) • (oldRate + prevRate), trVelocityIncrement knew old next) := by
+  have hhalf : (1 : ℝ) - 1 / 2 = 1 / 2 := by norm_num
+  obtain ⟨hu, hr⟩ := equation_10_36 hk old next oldRate nextRate hTR
+  simp only [equation_10_38, thetaInterpolant, hhalf, Prod.mk.injEq]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩
+  · simp only [smul_eq_mul]
+    ring
+  · simp only [smul_eq_mul]
+    ring
+  · rw [smul_add, add_comm]
+  · conv_lhs => rw [hu]
+    rw [smul_add, ← add_assoc, ← add_smul, smul_smul]
+    norm_num
+    congr 1
+    ring
+  · rw [smul_add, add_comm]
+  · rw [hr, smul_sub, smul_smul]
+    norm_num
+
+section ScalarDiffusionModes
+
+open Filter Topology
+
+/-- A scalar diffusion stage with explicit coefficient `β`, implicit
+coefficient `α`, and scaled step `z`. -/
+noncomputable def splitDiffusionStageFactor (α β z : ℝ) : ℝ :=
+  (1 - β * z) / (1 + α * z)
+
+private theorem splitDiffusionStage_eq {α β z old next : ℝ}
+    (hα : 0 ≤ α) (hz : 0 ≤ z) :
+    next - old + α * z * next = -(β * z) * old ↔
+      next = splitDiffusionStageFactor α β z * old := by
+  have hd : 0 < 1 + α * z := by positivity
+  rw [splitDiffusionStageFactor, div_mul_eq_mul_div, eq_div_iff hd.ne']
+  constructor <;> intro h <;> linarith only [h]
+
+private theorem splitDiffusionStage_tendsto {α β s : ℝ} (hα : 0 < α) (hs : 0 < s) :
+    Tendsto (fun z : ℝ => splitDiffusionStageFactor (s * α) (s * β) z)
+      atTop (𝓝 (-β / α)) := by
+  have hconst (x : ℝ) : Tendsto (fun z : ℝ => z⁻¹ + x) atTop (𝓝 x) := by
+    simpa only [zero_add] using (tendsto_inv_atTop_zero (𝕜 := ℝ)).add_const x
+  have hden : s * α ≠ 0 := (mul_pos hs hα).ne'
+  have h := (hconst (-(s * β))).div (hconst (s * α)) hden
+  have hratio : -(s * β) / (s * α) = -β / α := by field_simp
+  rw [hratio] at h
+  refine h.congr' ((eventually_ge_atTop (1 : ℝ)).mono fun z hz => ?_)
+  have hz' : 0 < z := zero_lt_one.trans_le hz
+  change (z⁻¹ + -(s * β)) / (z⁻¹ + s * α) = (1 - s * β * z) / (1 + s * α * z)
+  have hh : 0 < z⁻¹ + s * α := add_pos (inv_pos.mpr hz') (mul_pos hs hα)
+  have hh' : 0 < 1 + s * α * z := by positivity
+  field_simp [hh.ne', hh'.ne', hz'.ne']
+  ring
+
+/-- The two-stage scalar response of Algorithm 10.1. -/
+noncomputable def peacemanRachfordDiffusionFactor (θ α β z : ℝ) : ℝ :=
+  splitDiffusionStageFactor ((1 - θ) * β) ((1 - θ) * α) z *
+    splitDiffusionStageFactor (θ * α) (θ * β) z
+
+/-- **Algorithm 10.1** on a scalar diffusion mode with time-step parameter
+`z = λ Δt`. The stage equations determine the response uniquely. -/
+theorem peaceman_rachford_diffusion_test_factor {θ α β z : ℝ}
+    (hθ : 0 ≤ θ) (hθ' : θ ≤ 1) (hα : 0 ≤ α) (hβ : 0 ≤ β) (hz : 0 ≤ z)
+    (old : ℝ) :
+    ∃! uv : ℝ × ℝ,
+      (uv.1 - old + (θ * α) * z * uv.1 = -((θ * β) * z) * old) ∧
+      (uv.2 - uv.1 + ((1 - θ) * β) * z * uv.2 = -(((1 - θ) * α) * z) * uv.1) ∧
+      uv.2 = peacemanRachfordDiffusionFactor θ α β z * old := by
+  let a := splitDiffusionStageFactor (θ * α) (θ * β) z * old
+  let b := peacemanRachfordDiffusionFactor θ α β z * old
+  have h₁ (v : ℝ) := splitDiffusionStage_eq (β := θ * β) (old := old) (next := v)
+    (mul_nonneg hθ hα) hz
+  have h₂ (u v : ℝ) := splitDiffusionStage_eq (β := (1 - θ) * α) (old := u) (next := v)
+    (mul_nonneg (sub_nonneg.mpr hθ') hβ) hz
+  have hb : b = splitDiffusionStageFactor ((1 - θ) * β) ((1 - θ) * α) z * a := by
+    dsimp [a, b, peacemanRachfordDiffusionFactor]
+    rw [mul_assoc]
+  exact ⟨(a, b), ⟨(h₁ a).mpr rfl, (h₂ a b).mpr hb, rfl⟩, fun uv h =>
+    Prod.ext ((h₁ uv.1).mp h.1) h.2.2⟩
+
+/-- With interior parameters, the response does not damp arbitrarily stiff
+scalar modes in the large-step limit. -/
+theorem peacemanRachfordDiffusionFactor_tendsto {θ α β : ℝ}
+    (hθ : 0 < θ) (hθ' : θ < 1) (hα : 0 < α) (hβ : 0 < β) :
+    Tendsto (peacemanRachfordDiffusionFactor θ α β) atTop (𝓝 1) := by
+  have h := (splitDiffusionStage_tendsto (β := α) hβ (sub_pos.mpr hθ')).mul
+    (splitDiffusionStage_tendsto (β := β) hα hθ)
+  have hr : (-α / β) * (-β / α) = 1 := by field_simp
+  rw [hr] at h
+  exact h
+
+/-- One consistent interior choice has amplification greater than one. -/
+theorem peacemanRachfordDiffusionFactor_unstable_example :
+    1 < |peacemanRachfordDiffusionFactor (1 / 100) (99 / 100) (1 / 100) 10| := by
+  norm_num [peacemanRachfordDiffusionFactor, splitDiffusionStageFactor]
+
+/-- At a symmetric split in time, the scalar diffusion response is
+nonexpansive for every nonnegative scaled time step. -/
+theorem peacemanRachfordDiffusionFactor_half_abs_le_one {α β z : ℝ}
+    (hα : 0 ≤ α) (hβ : 0 ≤ β) (hz : 0 ≤ z) :
+    |peacemanRachfordDiffusionFactor (1 / 2) α β z| ≤ 1 := by
+  have hx : 0 ≤ 1 / 2 * α * z := by positivity
+  have hy : 0 ≤ 1 / 2 * β * z := by positivity
+  have h (x : ℝ) (hₓ : 0 ≤ x) : |1 - x| ≤ 1 + x := by
+    rw [abs_le]
+    constructor <;> linarith
+  have hd : 0 < (1 + 1 / 2 * β * z) * (1 + 1 / 2 * α * z) := by positivity
+  unfold peacemanRachfordDiffusionFactor splitDiffusionStageFactor
+  rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num, div_mul_div_comm, abs_div,
+    abs_of_pos hd, div_le_iff₀ hd, one_mul, abs_mul]
+  rw [mul_comm (1 + 1 / 2 * β * z) (1 + 1 / 2 * α * z)]
+  exact mul_le_mul (h _ hx) (h _ hy) (abs_nonneg _) (by positivity)
+
+/-- The three-stage scalar response of Algorithm 10.2. -/
+noncomputable def glowinskiDiffusionFactor (θ α β z : ℝ) : ℝ :=
+  splitDiffusionStageFactor (θ * α) (θ * β) z ^ 2 *
+    splitDiffusionStageFactor ((1 - 2 * θ) * β) ((1 - 2 * θ) * α) z
+
+/-- **Algorithm 10.2** on a scalar diffusion mode. Its last stage returns
+the three-stage amplification of the starting value. -/
+theorem glowinski_diffusion_test_factor {θ α β z x y v w : ℝ}
+    (hθ : 0 ≤ θ) (hθ' : θ ≤ 1 / 2) (hα : 0 ≤ α) (hβ : 0 ≤ β) (hz : 0 ≤ z)
+    (h₁ : y - x + (θ * α) * z * y = -((θ * β) * z) * x)
+    (h₂ : v - y + ((1 - 2 * θ) * β) * z * v = -(((1 - 2 * θ) * α) * z) * y)
+    (h₃ : w - v + (θ * α) * z * w = -((θ * β) * z) * v) :
+    w = glowinskiDiffusionFactor θ α β z * x := by
+  have hc : 0 ≤ 1 - 2 * θ := by linarith
+  rw [(splitDiffusionStage_eq (mul_nonneg hθ hα) hz).mp h₃,
+    (splitDiffusionStage_eq (mul_nonneg hc hβ) hz).mp h₂,
+    (splitDiffusionStage_eq (mul_nonneg hθ hα) hz).mp h₁, glowinskiDiffusionFactor]
+  ring
+
+/-- With interior parameters the large-step limit is the ratio $-β/α$. -/
+theorem glowinskiDiffusionFactor_tendsto {θ α β : ℝ}
+    (hθ : 0 < θ) (hθ' : θ < 1 / 2) (hα : 0 < α) (hβ : 0 < β) :
+    Tendsto (glowinskiDiffusionFactor θ α β) atTop (𝓝 (-β / α)) := by
+  have hc : 0 < 1 - 2 * θ := by linarith
+  have h := ((splitDiffusionStage_tendsto (β := β) hα hθ).pow 2).mul
+    (splitDiffusionStage_tendsto (β := α) hβ hc)
+  have hr : (-β / α) ^ 2 * (-α / β) = -β / α := by field_simp
+  rw [hr] at h
+  exact h
+
+/-- The distinguished splitting parameters share the same implicit diffusion
+coefficient and give a nonexpansive scalar response at every step size. -/
+theorem glowinskiDiffusionFactor_distinguished {z : ℝ} (hz : 0 ≤ z) :
+    let θ := 1 - 1 / Real.sqrt 2
+    let α := (1 - 2 * θ) / (1 - θ)
+    let β := θ / (1 - θ)
+    θ * α = (1 - 2 * θ) * β ∧ |glowinskiDiffusionFactor θ α β z| ≤ 1 := by
+  intro θ α β
+  let r : ℝ := 1 / Real.sqrt 2
+  have hs : 0 < Real.sqrt 2 := by positivity
+  have hr : 0 < r := one_div_pos.mpr hs
+  have hr₂ : r ^ 2 = 1 / 2 := by
+    dsimp only [r]
+    rw [div_pow, one_pow, Real.sq_sqrt (by norm_num)]
+  have hr₃ : 4 * r ≤ 3 := by nlinarith [sq_nonneg (r - 3 / 4)]
+  have hr₁ : r ≤ 1 := by linarith
+  have hθ : θ = 1 - r := rfl
+  have hl : 1 - θ = r := by rw [hθ]; ring
+  have hA : α = (2 * r - 1) / r := by
+    change (1 - 2 * θ) / (1 - θ) = _
+    rw [hl, hθ]
+    congr 1
+    ring
+  have hB : β = (1 - r) / r := by
+    change θ / (1 - θ) = _
+    rw [hl, hθ]
+  have hBA : β = r * α := by
+    rw [hA, hB, ← mul_div_assoc, mul_div_cancel_left₀ _ hr.ne']
+    apply (div_eq_iff hr.ne').2
+    nlinarith only [hr₂]
+  have hcommon : θ * α = (1 - 2 * θ) * β := by
+    rw [hA, hB, hθ]
+    ring
+  have hother : (1 - 2 * θ) * α = (2 * r) * (θ * α) := by
+    rw [hθ]
+    linear_combination (2 * α) * hr₂
+  have hd : 0 ≤ θ * α := by
+    rw [hθ, hA]
+    have hhalf : 0 ≤ 2 * r - 1 := by nlinarith [sq_nonneg (r - 1)]
+    exact mul_nonneg (sub_nonneg.mpr hr₁) (div_nonneg hhalf hr.le)
+  refine ⟨hcommon, ?_⟩
+  let x := θ * α * z
+  have hx : 0 ≤ x := mul_nonneg hd hz
+  have hp : θ * β * z = r * x := by rw [hBA]; dsimp only [x]; ring
+  have hq : (1 - 2 * θ) * α * z = (2 * r) * x := by rw [hother, mul_assoc]
+  have hN : (1 - r * x) ^ 2 * (1 - 2 * r * x) =
+      1 - 4 * r * x + (5 / 2) * x ^ 2 - r * x ^ 3 := by
+    linear_combination (5 * x ^ 2 - 2 * r * x ^ 3) * hr₂
+  have hD : 0 < (1 + x) ^ 2 * (1 + x) := by positivity
+  unfold glowinskiDiffusionFactor splitDiffusionStageFactor
+  rw [← hcommon, hp, hq, div_pow, div_mul_div_comm, abs_div, abs_of_pos hD, div_le_iff₀ hD,
+    one_mul, hN, abs_le]
+  have h₁ := mul_nonneg (sub_nonneg.mpr hr₃) hx
+  have h₂ := mul_nonneg (sub_nonneg.mpr hr₁) (pow_nonneg hx 3)
+  have h₃ : 0 ≤ r * x ^ 3 := mul_nonneg hr.le (pow_nonneg hx 3)
+  have h₄ : 0 ≤ r * x := mul_nonneg hr.le hx
+  constructor <;> nlinarith only [hx, sq_nonneg x, pow_nonneg hx 3, h₁, h₂, h₃, h₄]
+
+/-- Second-order expansion on the scalar diffusion test at either of the
+source's order-two parameter choices. The remainder coefficient is continuous
+at the zero step. -/
+theorem glowinskiDiffusionFactor_order_two {θ α β : ℝ} (hsum : α + β = 1)
+    (horder : α = β ∨ θ ^ 2 - 2 * θ + 1 / 2 = 0) :
+    ∃ R : ℝ → ℝ, ContinuousAt R 0 ∧
+      ∀ z, (1 + θ * α * z) ≠ 0 → (1 + (1 - 2 * θ) * β * z) ≠ 0 →
+        glowinskiDiffusionFactor θ α β z =
+          1 - z + z ^ 2 / 2 + z ^ 3 * R z := by
+  let p := θ * β
+  let q := (1 - 2 * θ) * α
+  let d := θ * α
+  let e := (1 - 2 * θ) * β
+  let D := fun z => (1 + d * z) ^ 2 * (1 + e * z)
+  let N := fun z => (1 - p * z) ^ 2 * (1 - q * z)
+  let P := fun z => -(p ^ 2 * q) - d ^ 2 * e + (d ^ 2 + 2 * d * e) - (2 * d + e) / 2 +
+    z * (d ^ 2 * e - (d ^ 2 + 2 * d * e) / 2) - z ^ 2 * (d ^ 2 * e) / 2
+  refine ⟨fun z => P z / D z, ?_, ?_⟩
+  · have hP : Continuous P := by dsimp only [P]; fun_prop
+    have hD : Continuous D := by dsimp only [D]; fun_prop
+    exact hP.continuousAt.div hD.continuousAt (by simp [D])
+  · intro z hd he
+    have hD : D z ≠ 0 := mul_ne_zero (pow_ne_zero 2 hd) he
+    have hform : glowinskiDiffusionFactor θ α β z = N z / D z := by
+      simp only [glowinskiDiffusionFactor, splitDiffusionStageFactor, div_pow, div_mul_div_comm]
+      rfl
+    rw [hform]
+    rw [div_eq_iff hD, add_mul, mul_assoc (z ^ 3), div_mul_cancel₀ _ hD]
+    have hβ : β = 1 - α := by linarith only [hsum]
+    have hpoly : N z - ((1 - z + z ^ 2 / 2) * D z + z ^ 3 * P z) =
+        (β - α) * (θ ^ 2 - 2 * θ + 1 / 2) * z ^ 2 := by
+      dsimp only [N, D, P, p, q, d, e]
+      rw [hβ]
+      ring
+    apply sub_eq_zero.mp
+    rw [hpoly]
+    rcases horder with h | h <;> rw [h] <;> simp
+
+/-- The distinguished time fraction satisfies the second-order condition. -/
+theorem glowinski_distinguished_theta_quadratic :
+    let θ : ℝ := 1 - 1 / Real.sqrt 2
+    θ ^ 2 - 2 * θ + 1 / 2 = 0 := by
+  intro θ
+  let r : ℝ := 1 / Real.sqrt 2
+  change (1 - r) ^ 2 - 2 * (1 - r) + 1 / 2 = 0
+  have hr₂ : r ^ 2 = 1 / 2 := by
+    dsimp only [r]
+    rw [div_pow, one_pow, Real.sq_sqrt (by norm_num)]
+  nlinarith only [hr₂]
+
+end ScalarDiffusionModes
 
 section StrongStages
 
@@ -442,6 +903,43 @@ def algorithm_10_4 (Ω : Set V) (k ν : ℝ) (prev old next gmid : V → V)
     equation_10_28 Ω old next gmid
 
 end StrongStages
+
+/-- The variable time grid in §10.2.3, including the initial and final endpoints. -/
+def IsTimeGrid {N : ℕ} (τ : ℝ) (t : Fin (N + 1) → ℝ) : Prop :=
+  t 0 = 0 ∧ t (Fin.last N) = τ ∧ StrictMono t
+
+/-- The difference of two consecutive endpoint times. -/
+def timeStepSize {N : ℕ} (t : Fin (N + 1) → ℝ) (i : Fin N) : ℝ :=
+  t i.succ - t i.castSucc
+
+/-- All steps of a strictly increasing grid are positive. -/
+theorem timeStepSize_pos {N : ℕ} {τ : ℝ} {t : Fin (N + 1) → ℝ}
+    (ht : IsTimeGrid τ t) (i : Fin N) : 0 < timeStepSize t i :=
+  sub_pos.mpr (ht.2.2 (Fin.castSucc_lt_succ (i := i)))
+
+/-- The endpoint acceleration used as the old rate in the trapezoidal
+method. On an exact unforced solution it equals the time derivative. -/
+noncomputable def classicalMomentumRate {d : ℕ} (ν : ℝ)
+    (u : FlowSpace d → FlowSpace d) (p : FlowSpace d → ℝ) : FlowSpace d → FlowSpace d :=
+  fun x => ν • (Δ u) x - VectorField.transportDeriv u u x - (∇ p) x
+
+private theorem endpointRate_rearrange {E : Type*} [AddCommGroup E] {a b c d : E}
+    (h : a + b - c + d = 0) : c - b - d = a := by
+  apply sub_eq_zero.mp
+  calc
+    c - b - d - a = -(a + b - c + d) := by abel
+    _ = 0 := by rw [h, neg_zero]
+
+/-- For an exact unforced solution, the stored classical endpoint rate is
+the acceleration from the momentum equation. -/
+theorem classicalMomentumRate_eq_acceleration {d : ℕ} {Ω : Set (FlowSpace d)} {I : Set ℝ}
+    {ν : ℝ} {u a : ℝ → FlowSpace d → FlowSpace d} {p : ℝ → FlowSpace d → ℝ}
+    (h : equation_10_1 Ω I 1 ν u a 0 p) {t : ℝ} (ht : t ∈ I) :
+    EqOn (classicalMomentumRate ν (u t) (p t)) (a t) Ω := by
+  intro x hx
+  have hm := (h.2.2 t ht x hx).1
+  simp only [one_smul, Pi.zero_apply] at hm
+  exact endpointRate_rearrange hm
 
 section WeakTimeStepping
 
@@ -709,6 +1207,97 @@ theorem equation_10_30 {t₀ t₁ ν : ℝ} (ht : t₀ < t₁) (hν : 0 ≤ ν)
   refine ⟨?_, hle⟩
   rw [intervalIntegral.integral_const, smul_eq_mul]
   linarith
+
+/-- The velocity mass identifies a Sobolev velocity with its spatial
+$L^2$ equivalence class, with no kernel. -/
+theorem velocityToL2_injective : Function.Injective (velocityToL2 Ω) := by
+  intro u v h
+  apply PiLp.ext
+  intro i
+  apply SobolevMultiIndex.fnL_injective
+  exact congrArg (fun z : VelocityL2 Ω => z i) h
+
+/-- The stored endpoint rate in §10.2.3, expressed in Galerkin mass
+pairings on the homogeneous velocity tests. -/
+def IsGalerkinMomentumRate (E : NavierStokesL4Embedding Ω) {σD : Measure (FlowSpace d)}
+    (traceD : StokesVelocity Ω →L[ℝ] StokesBoundaryValues σD)
+    (ν : ℝ) (u : StokesVelocity Ω) (p : StokesPressure Ω) (a : VelocityL2 Ω) : Prop :=
+  ∀ v : homogeneousVelocitySpace Ω traceD,
+    ⟪a, velocityToL2 Ω v⟫_ℝ =
+      -(ν * stokesVelocityForm Ω u v) - navierStokesConvection Ω E u u v +
+        stokesPressureForm Ω p v
+
+/-- The component rate in the time-slice momentum equation is the
+stored rate when expressed in the velocity mass pairing. -/
+theorem isGalerkinMomentumRate_of_equation_10_9
+    (E : NavierStokesL4Embedding Ω) {σD : Measure (FlowSpace d)}
+    (traceD : StokesVelocity Ω →L[ℝ] StokesBoundaryValues σD)
+    (g : StokesBoundaryValues σD) (ν : ℝ) (u : StokesVelocity Ω) (p : StokesPressure Ω)
+    (a : Fin d → StokesPressure Ω) (h : equation_10_9 Ω E traceD g ν a u p) :
+    IsGalerkinMomentumRate Ω E traceD ν u p (WithLp.toLp 2 a) := by
+  intro v
+  have hv := h.2 v
+  have hpair : ⟪WithLp.toLp 2 a, velocityToL2 Ω v⟫_ℝ = navierStokesLoad Ω a v := by
+    rw [PiLp.inner_apply]
+    change (∑ i, ⟪a i, velocityL2Component Ω i v⟫_ℝ) = _
+    simp only [navierStokesLoad, sum_apply, ContinuousLinearMap.comp_apply,
+      Elliptic.load_apply_inner]
+    rfl
+  rw [hpair]
+  linarith only [hv]
+
+set_option maxHeartbeats 1200000 in
+-- Elaborating the coupled Sobolev, pressure, and velocity mass pairings needs a larger budget.
+/-- With positive viscosity and a coercive gradient energy on homogeneous
+velocities, the kinetic energy of a midpoint step with compatible endpoint constraints
+decreases strictly whenever its velocity changes. -/
+theorem midpoint_energy_strict_of_velocity_change
+    (E : NavierStokesL4Embedding Ω) {σD : Measure (FlowSpace d)}
+    (traceD : StokesVelocity Ω →L[ℝ] StokesBoundaryValues σD) {k ν : ℝ}
+    (hk : 0 < k) (hν : 0 < ν)
+    (old next wind : StokesVelocity Ω) (p : StokesPressure Ω)
+    (htrace₀ : traceD old = 0) (htrace₁ : traceD next = 0)
+    (hdiv₀ : stokesPressureForm Ω p old = 0) (hdiv₁ : stokesPressureForm Ω p next = 0)
+    (hpos : ∀ v : homogeneousVelocitySpace Ω traceD, v ≠ 0 →
+      0 < stokesVelocityForm Ω v v)
+    (hconv : navierStokesConvection Ω E wind (thetaInterpolant (1 / 2) old next)
+      (thetaInterpolant (1 / 2) old next) = 0)
+    (hm : ∀ v : homogeneousVelocitySpace Ω traceD,
+      k⁻¹ * velocityMassPairing Ω (next - old) v +
+        navierStokesConvection Ω E wind (thetaInterpolant (1 / 2) old next) v +
+        ν * stokesVelocityForm Ω (thetaInterpolant (1 / 2) old next) v -
+        stokesPressureForm Ω p v = 0)
+    (hne : next ≠ old) : kineticEnergy Ω next < kineticEnergy Ω old := by
+  let mid := thetaInterpolant (1 / 2) old next
+  have htrace : traceD mid = 0 := by simp [mid, thetaInterpolant, htrace₀, htrace₁]
+  have hdiv : stokesPressureForm Ω p mid = 0 := by simp [mid, thetaInterpolant, hdiv₀, hdiv₁]
+  have hmid : mid ≠ 0 := by
+    intro hz
+    let d := next - old
+    have hd : traceD d = 0 := by simp [d, htrace₀, htrace₁]
+    have hdp : stokesPressureForm Ω p d = 0 := by simp [d, hdiv₀, hdiv₁]
+    have ht := hm ⟨d, hd⟩
+    change k⁻¹ * velocityMassPairing Ω d d + navierStokesConvection Ω E wind mid d +
+      ν * stokesVelocityForm Ω mid d - stokesPressureForm Ω p d = 0 at ht
+    rw [hz] at ht
+    simp only [map_zero, zero_apply, mul_zero, add_zero, hdp, sub_zero, velocityMassPairing,
+      real_inner_self_eq_norm_sq] at ht
+    have hzero := norm_eq_zero.mp (sq_eq_zero_iff.mp ((mul_eq_zero.mp ht).resolve_left
+      (inv_ne_zero hk.ne')))
+    exact hne (sub_eq_zero.mp ((velocityToL2_injective Ω) (hzero.trans (map_zero _).symm)))
+  have hmid' : (⟨mid, htrace⟩ : homogeneousVelocitySpace Ω traceD) ≠ 0 := by
+    intro hz
+    apply hmid
+    exact congrArg Subtype.val hz
+  have hvisc : 0 < ν * k * stokesVelocityForm Ω mid mid :=
+    mul_pos (mul_pos hν hk) (hpos ⟨mid, htrace⟩ hmid')
+  have hmtest := hm ⟨mid, htrace⟩
+  change k⁻¹ * velocityMassPairing Ω (next - old) mid + navierStokesConvection Ω E wind mid mid +
+    ν * stokesVelocityForm Ω mid mid - stokesPressureForm Ω p mid = 0 at hmtest
+  rw [hconv, hdiv, add_zero, sub_zero] at hmtest
+  have he := (implicit_theta_energy Ω hk le_rfl hν.le old next hmtest).1
+  rw [sub_self, zero_mul, add_zero] at he
+  linarith only [he, hvisc]
 
 end WeakTimeStepping
 
