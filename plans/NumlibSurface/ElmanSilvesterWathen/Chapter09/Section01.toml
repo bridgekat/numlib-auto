@@ -17,31 +17,46 @@ id = "navierStokesBlockTriangular"
 source = 'elman2014finite, Eq. (9.7)'
 
 [[node]]
+id = "equation_9_5_eigenvector_iff"
+source = 'elman2014finite, Eqs. (9.4)–(9.5)'
+
+[[node]]
 id = "equation_9_5"
+source = 'elman2014finite, Eqs. (9.4)–(9.5)'
+
+[[node]]
+id = "equation_9_5_one_eigenvector_iff"
+source = 'elman2014finite, Eq. (9.4) and Problem 9.1'
+
+[[node]]
+id = "equation_9_5_one_multiplicities"
+source = 'elman2014finite, Problem 9.1'
+
+[[node]]
+id = "equation_9_5_diagonalizable"
 kind = "theorem"
-source = 'elman2014finite, Eqs. (9.4)–(9.5) and Problem 9.1'
+source = 'elman2014finite, Problem 9.1'
 desc = '''
-For C=0, M_F=F and F,M_S,K nonsingular, λ≠1 is a generalized eigenvalue of (K,M_D) iff μ=λ(λ−1) is a generalized eigenvalue of (S,M_S). Its eigenvectors reconstruct with u=F⁻¹Bᵀp/(λ−1). For λ=1 the eigenspace is ker B×{0} and its algebraic and geometric multiplicities are n_u−n_p (if zero, 1 is absent). If the pressure pencil is diagonalizable and excludes μ=−1/4, the lifted eigenvectors at the two distinct roots per pressure mode complete a basis.
+Over ℂ, assume F, M_S and the unstabilized K are invertible. If the pressure pencil (S,M_S)
+has an eigenbasis and excludes μ = −1/4, lift each pressure basis vector at both roots of
+z(z−1) = μ. Show that the resulting 2n_p vectors together with a basis of ker B × {0}
+give an eigenbasis of the block pencil. Pressure modes may share an eigenvalue, so this
+asserts 2n_p additional eigenvalues counted with multiplicity.
 '''
-deps = ["navierStokesSchurComplement", "navierStokesBlockDiagonal"]
+deps = ["equation_9_5_eigenvector_iff", "equation_9_5_one_eigenvector_iff",
+  "equation_9_5_one_multiplicities"]
+
+[[node]]
+id = "navierStokes_ideal_blockDiagonal_eigenvalue"
+source = 'elman2014finite, §9.1, following Eq. (9.6)'
 
 [[node]]
 id = "navierStokes_ideal_blockDiagonal_gmres"
-kind = "theorem"
 source = 'elman2014finite, §9.1, following Eq. (9.6)'
-desc = '''
-At M_F=F and M_S=S for invertible unstabilized K, possible eigenvalues are 1,(1±√5)/2 and GMRES reaches the solution in at most three steps. Establish the annihilating cubic via Matrix.fromBlocks_one_zero_cubic and use Krylov grade; a step count can be smaller for a particular residual.
-'''
-deps = ["equation_9_5"]
 
 [[node]]
 id = "theorem_9_1"
-kind = "theorem"
 source = 'elman2014finite, Theorem 9.1'
-desc = '''
-Assume a,b,c>0 with a≤b and every μ of (9.5) has Re μ∈[a,b], Im μ∈[−c,c]. With the pencil hypotheses of (9.4), every λ is 1 or has Re λ in [(1+â)/2,(1+b̂)/2] or [(1−b̂)/2,(1−â)/2], and |Im λ|≤ĉ, where â=√(1+4a), b̂=√((1+4b+√(1+8b+16(b²+c²)))/2), ĉ=c/â. Let 2λ−1=σ+iτ; its square is 1+4μ and |Im λ|=|Im μ|/|σ|. Use the complex square equations without fixing a square-root branch.
-'''
-deps = ["equation_9_5"]
 
 [[node]]
 id = "equation_9_8_spectrum"
@@ -49,13 +64,7 @@ source = 'elman2014finite, Eq. (9.8) and Problem 9.3'
 
 [[node]]
 id = "equation_9_8_eigenvector_velocity"
-kind = "theorem"
 source = 'elman2014finite, Eq. (9.8)'
-desc = '''
-For C=0 and λ≠1 a generalized eigenvector of the triangular pencil has velocity
-u=−F⁻¹Bᵀp. Derive this from (1−λ)(Fu+Bᵀp)=0 and the nonsingularity of F.
-'''
-deps = ["navierStokesBlockTriangular", "equation_9_8_spectrum"]
 
 [[node]]
 id = "IsRightPreconditionedGMRESIterate"
@@ -79,9 +88,12 @@ source = 'elman2014finite, §9.1, factorization before Eq. (9.11)'
 
 [[node]]
 id = "navierStokes_ideal_blockTriangular_gmres"
-kind = "theorem"
 source = 'elman2014finite, §9.1, following Eq. (9.10), and Problem 9.2'
-desc = '''
-For right-preconditioned L=[I,0;X,I], (L−I)²=0, so exact GMRES solves in at most two steps. Exactly two steps are needed iff X applied to the velocity component of the initial residual is nonzero; L≠I alone is insufficient. At a zero initial residual zero steps suffice. This corrects the printed unconditional exact step count.
-'''
-deps = ["navierStokes_blockLU"]
+
+[[node]]
+id = "navierStokes_ideal_blockTriangular_gmres_one_iff"
+source = 'elman2014finite, Problem 9.2'
+
+[[node]]
+id = "problem_9_2"
+source = 'elman2014finite, Problem 9.2'

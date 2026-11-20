@@ -1,6 +1,9 @@
 namespace = "Matrix"
 
 [[node]]
+id = "one_multiplicities_fromBlocks_one_zero"
+
+[[node]]
 id = "charpoly_fromBlocks_smul_one_zero"
 
 [[node]]

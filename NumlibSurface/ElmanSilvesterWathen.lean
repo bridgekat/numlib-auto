@@ -36,8 +36,8 @@ Chapter 5 gives
 the continuous Poisson control problem and the data of its four reference examples.
 Chapter 6 gives coercivity and continuity definitions and the bounded weak forms for
 convection–diffusion. Chapter 7 gives GMRES residual estimates and exact-arithmetic
-GMRES, BiCG and BiCGSTAB recurrences. Chapter 9 gives block factorizations and Theorem 9.2
-comparing exact right-preconditioned GMRES iterations.
+GMRES, BiCG and BiCGSTAB recurrences. Chapter 9 gives block factorizations, spectral
+bounds, exact-preconditioner iteration counts, and the comparison of physical GMRES iterates.
 
 ## Contents
 
@@ -99,6 +99,9 @@ comparing exact right-preconditioned GMRES iterations.
   Joukowski preimage.
 * **Equation (7.10)** (typo). The transpose acts on the current left vector.
 * **Equation (7.12)** (correction). The residual is the negative trailing projected term.
+* **Section 9.1 and Problem 9.2** (correction). The exact diagonal and triangular
+  preconditioners give upper bounds of three and two GMRES steps. The triangular bound
+  is attained exactly when the lower block acts nontrivially on the initial residual.
 
 ## Not formalized
 
@@ -119,7 +122,6 @@ comparing exact right-preconditioned GMRES iterations.
   mixed-boundary problem and the finite element results are pending.
 * **Chapter 7.** Sections 7.2–7.3 are pending.
 * **Chapter 8.** The steady Navier–Stokes approximation results are pending.
-* **Chapter 9.** Theorem 9.1, the generalized eigenvector and exact-preconditioner
-  iteration count results in §9.1, and §§9.2–9.4 are pending.
+* **Chapter 9.** The eigenbasis construction in Problem 9.1 and §§9.2–9.4 are pending.
 * **Chapters 10 and 11.** The unsteady and buoyancy-driven flow results are pending.
 -/

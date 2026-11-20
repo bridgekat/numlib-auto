@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Preconditioner.BlockSaddle
 import Numlib.DomainDecomposition.Schur
+import Numlib.Eigen.Pencil
+import Numlib.LinearAlgebra.Matrix.SaddlePoint.ScalarDiagonal
 
 /-!
 # Elman, Silvester and Wathen, Section 9.1: General strategies for preconditioning
@@ -26,15 +28,28 @@ The pressure Schur operator is $BF^{-1}B^T+C$. The block identities specialize r
 
 ## Main results
 
+* Equations (9.4)–(9.5), `ElmanSilvesterWathen.Chapter09.equation_9_5` relates the
+  diagonal pencil to the pressure pencil by $z \mapsto z(z-1)$, away from $1$.
+* Problem 9.1, `ElmanSilvesterWathen.Chapter09.equation_9_5_one_multiplicities`
+  gives the geometric and algebraic multiplicities at $1$.
+* Section 9.1 after (9.6), `ElmanSilvesterWathen.Chapter09.navierStokes_ideal_blockDiagonal_gmres`
+  gives the three-step bound for exact diagonal right preconditioning.
+* Theorem 9.1, `ElmanSilvesterWathen.Chapter09.theorem_9_1` encloses the diagonal pencil
+  eigenvalues other than $1$ in two rectangles.
+* Equation (9.8), `ElmanSilvesterWathen.Chapter09.equation_9_8_eigenvector_velocity`
+  gives the velocity component of a triangular pencil eigenvector away from $1$.
 * Equation (9.8) and Problem 9.3, `ElmanSilvesterWathen.Chapter09.equation_9_8_spectrum`
   gives the characteristic polynomial of the right-preconditioned matrix.
 * Theorem 9.2, `ElmanSilvesterWathen.Chapter09.theorem_9_2` identifies the physical
   iterates of exact diagonal and triangular right-preconditioned GMRES.
 * Equation (9.9), `ElmanSilvesterWathen.Chapter09.equation_9_9` characterizes the
   two solves for the triangular preconditioner.
-* `ElmanSilvesterWathen.Chapter09.navierStokes_blockLU` gives the exact block factorization.
-* `ElmanSilvesterWathen.Chapter09.navierStokes_ideal_rightPreconditioned` gives the unit
-  lower triangular matrix obtained with the exact upper factor.
+* Section 9.1 after (9.10), `ElmanSilvesterWathen.Chapter09.navierStokes_blockLU` gives the
+  exact block factorization.
+* Problem 9.2, `ElmanSilvesterWathen.Chapter09.navierStokes_ideal_blockTriangular_gmres`
+  gives the two-step bound, and
+  `ElmanSilvesterWathen.Chapter09.navierStokes_ideal_blockTriangular_gmres_one_iff`
+  characterizes when a single step suffices.
 
 ## Proof outline
 
@@ -51,10 +66,19 @@ consecutive spaces give the same optimal pressure residual and admit a zero velo
 The comparison of GMRES iterates uses a nonsingular physical coefficient matrix.
 For enclosed flow the constant-pressure mode needs to be removed before using this result.
 
+## Deviations from the source
+
+* **Section 9.1 after (9.6)** (correction). The three listed eigenvalues are possible
+  values and three steps is an upper bound for exact diagonal GMRES.
+* **Theorem 9.1** (generalization). The enclosing pressure rectangle can have zero
+  imaginary half-width.
+* **Equation (9.8)** (generalization). The velocity identity also holds with stabilization.
+* **Problem 9.2** (correction). The exact triangular GMRES step count depends on the
+  initial residual.
+
 ## Not formalized
 
-* Theorem 9.1 and the block diagonal generalized eigenvalue analysis in (9.4)–(9.5).
-* The exact-preconditioner GMRES iteration counts following (9.6) and (9.10).
+* The eigenbasis construction in Problem 9.1 remains open.
 -/
 
 open Matrix
@@ -118,6 +142,21 @@ theorem navierStokes_rightPreconditioned_blockTriangular (hF : IsUnit F) (hMS : 
   have hFF := mul_nonsing_inv F ((isUnit_iff_isUnit_det F).mp hF)
   simp [navierStokesSchurComplement, Matrix.add_mul, ← Matrix.mul_assoc, hFF]
 
+omit [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m] in
+private theorem smul_sumElim (a : R) (u : n → R) (p : m → R) :
+    a • Sum.elim u p = Sum.elim (a • u) (a • p) := by
+  funext i
+  cases i <;> rfl
+
+/-- When the velocity block is invertible, the pressure Schur operator is invertible
+exactly when the full saddle matrix is invertible. -/
+theorem navierStokesSchurComplement_isUnit_iff (hF : IsUnit F) :
+    IsUnit (navierStokesSchurComplement F B C) ↔ IsUnit (navierStokesSystemMatrix F B C) := by
+  have h := isUnit_schurComplement_iff (A := navierStokesSystemMatrix F B C)
+    (show IsUnit (navierStokesSystemMatrix F B C).toBlocks₁₁ from hF)
+  rw [navierStokesSystemMatrix_schurComplement] at h
+  exact ⟨fun hS => h.mp hS.neg, fun hK => by simpa using (h.mpr hK).neg⟩
+
 /-- **Equation (9.8)** and **Problem 9.3** of [elman2014finite]. With invertible velocity
 and pressure blocks $F$ and $M_S$, the right-preconditioned matrix for the triangular
 preconditioner has characteristic polynomial
@@ -163,6 +202,244 @@ theorem navierStokes_ideal_rightPreconditioned (hF : IsUnit F)
     mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp hS)]
 
 end BlockAlgebra
+
+section BlockPencils
+
+variable {n m 𝕜 : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
+variable [Field 𝕜]
+variable {F : Matrix n n 𝕜} {B : Matrix m n 𝕜} {C MS : Matrix m m 𝕜}
+
+omit [DecidableEq n] [DecidableEq m] in
+private theorem blockDiagonal_pencil_equations (z : 𝕜) (u : n → 𝕜) (p : m → 𝕜) :
+    navierStokesSystemMatrix F B 0 *ᵥ Sum.elim u p =
+      z • (navierStokesBlockDiagonal F MS *ᵥ Sum.elim u p) ↔
+    Bᵀ *ᵥ p = (z - 1) • (F *ᵥ u) ∧ B *ᵥ u = z • (MS *ᵥ p) := by
+  simp only [navierStokesSystemMatrix, navierStokesBlockDiagonal, fromBlocks_mulVec,
+    Sum.elim_comp_inl, Sum.elim_comp_inr, smul_sumElim, Sum.elim_eq_iff, neg_zero,
+    zero_mulVec, zero_add, add_zero, sub_smul, one_smul]
+  rw [eq_sub_iff_add_eq, add_comm (Bᵀ *ᵥ p)]
+
+omit [DecidableEq m] in
+/-- **Equations (9.4)–(9.5)** of [elman2014finite]. At $z\ne 1$, a nonzero pressure
+eigenvector for the pencil $(S,M_S)$ with eigenvalue $z(z-1)$ lifts to the block pencil
+by taking $u=(z-1)^{-1} F^{-1}B^Tp$. Every block eigenvector at $z$ has this form. -/
+theorem equation_9_5_eigenvector_iff (hF : IsUnit F) {z : 𝕜} (hz : z ≠ 1)
+    (u : n → 𝕜) (p : m → 𝕜) :
+    HasPencilEigenvector (navierStokesSystemMatrix F B 0)
+        (navierStokesBlockDiagonal F MS) z (Sum.elim u p) ↔
+      u = (z - 1)⁻¹ • (F⁻¹ *ᵥ (Bᵀ *ᵥ p)) ∧
+        HasPencilEigenvector (navierStokesSchurComplement F B 0) MS (z * (z - 1)) p := by
+  have hzd : z - 1 ≠ 0 := sub_ne_zero.mpr hz
+  have hdet := (isUnit_iff_isUnit_det _).mp hF
+  have hS : navierStokesSchurComplement F B 0 *ᵥ p = B *ᵥ (F⁻¹ *ᵥ (Bᵀ *ᵥ p)) := by
+    simp [navierStokesSchurComplement, mulVec_mulVec, Matrix.mul_assoc]
+  have huiff : Bᵀ *ᵥ p = (z - 1) • (F *ᵥ u) ↔
+      u = (z - 1)⁻¹ • (F⁻¹ *ᵥ (Bᵀ *ᵥ p)) := by
+    constructor
+    · intro h
+      rw [h, mulVec_smul, mulVec_mulVec, nonsing_inv_mul _ hdet, one_mulVec,
+        inv_smul_smul₀ hzd]
+    · intro h
+      rw [h, mulVec_smul, mulVec_mulVec, mul_nonsing_inv _ hdet, one_mulVec,
+        smul_inv_smul₀ hzd]
+  rw [HasPencilEigenvector, blockDiagonal_pencil_equations, huiff]
+  constructor
+  · rintro ⟨hne, hu, hp⟩
+    refine ⟨hu, fun h0 => hne ?_, ?_⟩
+    · simp [hu, h0]
+    · have h := congrArg ((z - 1) • ·) hp
+      rw [hu, mulVec_smul, smul_inv_smul₀ hzd, smul_smul, mul_comm (z - 1) z] at h
+      exact hS.trans h
+  · rintro ⟨hu, hne, hp⟩
+    refine ⟨fun h => hne (funext fun i => congrFun h (Sum.inr i)), hu, ?_⟩
+    rw [hu, mulVec_smul, ← hS, hp, mul_comm z, mul_smul, inv_smul_smul₀ hzd]
+
+/-- **Equation (9.5)** of [elman2014finite]. For $z\ne 1$, $z$ belongs to the spectrum of
+the unstabilized block diagonal pencil exactly when $z(z-1)$ belongs to the pressure pencil. -/
+theorem equation_9_5 (hF : IsUnit F) {z : 𝕜} (hz : z ≠ 1) :
+    z ∈ pencilSpectrum (navierStokesSystemMatrix F B 0) (navierStokesBlockDiagonal F MS) ↔
+      z * (z - 1) ∈ pencilSpectrum (navierStokesSchurComplement F B 0) MS := by
+  rw [mem_pencilSpectrum_iff_exists, mem_pencilSpectrum_iff_exists]
+  constructor
+  · rintro ⟨x, hx⟩
+    have he : Sum.elim (x ∘ Sum.inl) (x ∘ Sum.inr) = x := by
+      funext i
+      cases i <;> rfl
+    rw [← he] at hx
+    exact ⟨_, ((equation_9_5_eigenvector_iff hF hz _ _).mp hx).2⟩
+  · rintro ⟨p, hp⟩
+    exact ⟨_, (equation_9_5_eigenvector_iff hF hz _ p).mpr ⟨rfl, hp⟩⟩
+
+/-- **Equation (9.4)** and **Problem 9.1** of [elman2014finite]. For an invertible
+unstabilized saddle system and invertible $F$, the eigenvectors for $1$ are exactly
+the pairs $(u,0)$ with nonzero $u$ and $Bu=0$. -/
+theorem equation_9_5_one_eigenvector_iff (hF : IsUnit F)
+    (hK : IsUnit (navierStokesSystemMatrix F B 0)) (u : n → 𝕜) (p : m → 𝕜) :
+    HasPencilEigenvector (navierStokesSystemMatrix F B 0)
+        (navierStokesBlockDiagonal F MS) 1 (Sum.elim u p) ↔
+      u ≠ 0 ∧ B *ᵥ u = 0 ∧ p = 0 := by
+  have hS := (navierStokesSchurComplement_isUnit_iff hF).mpr hK
+  rw [HasPencilEigenvector, blockDiagonal_pencil_equations]
+  simp only [sub_self, zero_smul, one_smul]
+  constructor
+  · rintro ⟨hne, hp, hu⟩
+    have hp0 := mulVec_injective_of_isUnit hS (show
+        navierStokesSchurComplement F B 0 *ᵥ p =
+          navierStokesSchurComplement F B 0 *ᵥ 0 by
+      simp [navierStokesSchurComplement, ← mulVec_mulVec, hp])
+    exact ⟨fun h0 => hne (by simp [h0, hp0]), by simpa [hp0] using hu, hp0⟩
+  · rintro ⟨hne, hu, rfl⟩
+    exact ⟨fun h => hne (funext fun i => congrFun h (Sum.inl i)), by simp, by simpa using hu⟩
+
+omit [DecidableEq m] in
+/-- **Equation (9.8)** of [elman2014finite]. For an eigenvalue $\lambda\ne 1$ of the
+triangular pencil, the velocity component is $u=-F^{-1}B^Tp$.
+
+**Generalization.** The conclusion also holds with pressure stabilization, since the
+first block equation is independent of the stabilization block. -/
+theorem equation_9_8_eigenvector_velocity (hF : IsUnit F) {z : 𝕜} (hz : z ≠ 1)
+    {u : n → 𝕜} {p : m → 𝕜}
+    (hx : HasPencilEigenvector (navierStokesSystemMatrix F B C)
+      (navierStokesBlockTriangular F B MS) z (Sum.elim u p)) :
+    u = -(F⁻¹ *ᵥ (Bᵀ *ᵥ p)) := by
+  have hu := hx.2
+  simp only [navierStokesSystemMatrix, navierStokesBlockTriangular, fromBlocks_mulVec,
+    Sum.elim_comp_inl, Sum.elim_comp_inr, smul_sumElim, Sum.elim_eq_iff] at hu
+  have hz : F *ᵥ u + Bᵀ *ᵥ p = 0 := by
+    apply (smul_eq_zero.mp (show (1 - z) • (F *ᵥ u + Bᵀ *ᵥ p) = 0 by
+      rw [sub_smul, one_smul, ← hu.1, sub_self])).resolve_left (sub_ne_zero.mpr hz.symm)
+  apply mulVec_injective_of_isUnit hF
+  rw [mulVec_neg, mulVec_mulVec, mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp hF), one_mulVec]
+  exact eq_neg_of_add_eq_zero_left hz
+
+/-- **Problem 9.1** of [elman2014finite]. For the invertible unstabilized system and
+invertible diagonal blocks, the geometric and algebraic multiplicities of $1$ for right
+block-diagonal preconditioning both equal $n_u-n_p$. A zero multiplicity means $1$ is absent. -/
+theorem equation_9_5_one_multiplicities (hF : IsUnit F) (hMS : IsUnit MS)
+    (hK : IsUnit (navierStokesSystemMatrix F B 0)) :
+    let D := navierStokesSystemMatrix F B 0 * (navierStokesBlockDiagonal F MS)⁻¹
+    let d := Fintype.card n - Fintype.card m
+    Module.finrank 𝕜 (Module.End.eigenspace D.toLin' 1) = d ∧
+      D.charpoly.rootMultiplicity 1 = d := by
+  dsimp only
+  have hS := (navierStokesSchurComplement_isUnit_iff hF).mpr hK
+  rw [navierStokes_rightPreconditioned_blockDiagonal hF hMS, zero_mul, neg_zero]
+  apply one_multiplicities_fromBlocks_one_zero
+  rw [← Matrix.mul_assoc, ← show navierStokesSchurComplement F B 0 = B * F⁻¹ * Bᵀ by
+    simp [navierStokesSchurComplement]]
+  exact hS.mul (isUnit_nonsing_inv_iff.mpr hMS)
+
+/-- **Section 9.1, after (9.6)** of [elman2014finite]. The exact diagonal pencil has
+no eigenvalues outside $\{1,(1+\sqrt{5})/2,(1-\sqrt{5})/2\}$.
+
+**Correction.** The displayed set bounds the spectrum. In particular, $1$ is absent
+when the velocity and pressure dimensions are equal and the saddle matrix is invertible. -/
+theorem navierStokes_ideal_blockDiagonal_eigenvalue {F : Matrix n n ℂ} {B : Matrix m n ℂ}
+    (hF : IsUnit F) (hK : IsUnit (navierStokesSystemMatrix F B 0))
+    {z : ℂ} (hz : z ∈ pencilSpectrum (navierStokesSystemMatrix F B 0)
+      (navierStokesBlockDiagonal F (navierStokesSchurComplement F B 0))) :
+    z = 1 ∨ z = (1 + (Real.sqrt 5 : ℂ)) / 2 ∨ z = (1 - (Real.sqrt 5 : ℂ)) / 2 := by
+  by_cases h1 : z = 1
+  · exact Or.inl h1
+  right
+  let S := navierStokesSchurComplement F B 0
+  have hS : IsUnit S := (navierStokesSchurComplement_isUnit_iff hF).mpr hK
+  obtain ⟨p, hp, hμ⟩ := (mem_pencilSpectrum_iff_exists S S _).mp
+    ((equation_9_5 hF h1).mp hz)
+  have hSp : S *ᵥ p ≠ 0 := fun h => hp (mulVec_injective_of_isUnit hS (by simpa using h))
+  have hprod : (z * (z - 1) - 1) • (S *ᵥ p) = 0 := by
+    rw [sub_smul, one_smul, ← hμ, sub_self]
+  have hq := sub_eq_zero.mp ((smul_eq_zero.mp hprod).resolve_right hSp)
+  have hsqrt : (↑(Real.sqrt 5) : ℂ) ^ 2 = 5 := by
+    exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
+  have hfactor : (z - (1 + (Real.sqrt 5 : ℂ)) / 2) *
+      (z - (1 - (Real.sqrt 5 : ℂ)) / 2) = 0 := by
+    calc
+      _ = z * (z - 1) - 1 - ((Real.sqrt 5 : ℂ) ^ 2 - 5) / 4 := by ring
+      _ = 0 := by rw [hq, hsqrt]; norm_num
+  exact (mul_eq_zero.mp hfactor).imp sub_eq_zero.mp sub_eq_zero.mp
+
+private theorem quadratic_pencil_rectangle {z : ℂ} {a b c : ℝ}
+    (ha : 0 < a) (hc : 0 ≤ c)
+    (hre : (z * (z - 1)).re ∈ Set.Icc a b) (him : |(z * (z - 1)).im| ≤ c) :
+    let A := Real.sqrt (1 + 4 * a)
+    let B := Real.sqrt ((1 + 4 * b + Real.sqrt (1 + 8 * b + 16 * (b ^ 2 + c ^ 2))) / 2)
+    (z.re ∈ Set.Icc ((1 + A) / 2) ((1 + B) / 2) ∨
+      z.re ∈ Set.Icc ((1 - B) / 2) ((1 - A) / 2)) ∧ |z.im| ≤ c / A := by
+  let q := z * (z - 1)
+  let σ := 2 * z.re - 1
+  have hRe : σ ^ 2 - 4 * z.im ^ 2 = 1 + 4 * q.re := by
+    dsimp [σ, q]
+    simp only [Complex.mul_re, Complex.sub_re, Complex.one_re, Complex.sub_im,
+      Complex.one_im, sub_zero]
+    ring
+  have hIm : σ * z.im = q.im := by
+    dsimp [σ, q]
+    simp only [Complex.mul_im, Complex.sub_re, Complex.one_re, Complex.sub_im,
+      Complex.one_im, sub_zero]
+    ring
+  have hσlo : Real.sqrt (1 + 4 * a) ≤ |σ| := by
+    apply (Real.sqrt_le_left (abs_nonneg σ)).2
+    rw [sq_abs]
+    nlinarith [hre.1, sq_nonneg z.im]
+  have hnormSq : (σ ^ 2 + 4 * z.im ^ 2) ^ 2 = (1 + 4 * q.re) ^ 2 + 16 * q.im ^ 2 := by
+    rw [← hRe, ← hIm]
+    ring
+  have hqr : (1 + 4 * q.re) ^ 2 ≤ (1 + 4 * b) ^ 2 :=
+    sq_le_sq' (by linarith [hre.1, hre.2]) (by linarith [hre.2])
+  have hqi : q.im ^ 2 ≤ c ^ 2 := by
+    rw [sq_le_sq, abs_of_nonneg hc]
+    exact him
+  have hsize : σ ^ 2 + 4 * z.im ^ 2 ≤ Real.sqrt (1 + 8 * b + 16 * (b ^ 2 + c ^ 2)) := by
+    apply Real.le_sqrt_of_sq_le
+    rw [hnormSq]
+    nlinarith only [hqr, hqi]
+  have hσhi : |σ| ≤
+      Real.sqrt ((1 + 4 * b + Real.sqrt (1 + 8 * b + 16 * (b ^ 2 + c ^ 2))) / 2) := by
+    apply Real.le_sqrt_of_sq_le
+    rw [sq_abs]
+    linarith [hre.2]
+  dsimp only
+  constructor
+  · by_cases hs : 0 ≤ σ
+    · rw [abs_of_nonneg hs] at hσlo hσhi
+      exact Or.inl ⟨by dsimp [σ] at hσlo; linarith, by dsimp [σ] at hσhi; linarith⟩
+    · rw [abs_of_neg (lt_of_not_ge hs)] at hσlo hσhi
+      exact Or.inr ⟨by dsimp [σ] at hσhi; linarith, by dsimp [σ] at hσlo; linarith⟩
+  · apply (le_div_iff₀ (Real.sqrt_pos.2 (by linarith))).2
+    calc
+      |z.im| * Real.sqrt (1 + 4 * a) ≤ |z.im| * |σ| :=
+        mul_le_mul_of_nonneg_left hσlo (abs_nonneg _)
+      _ = |q.im| := by rw [mul_comm, ← abs_mul, hIm]
+      _ ≤ c := him
+
+/-- **Theorem 9.1** of [elman2014finite]. If the pressure eigenvalues lie in
+$[a,b]\times[-c,c]$ with $a>0$, each eigenvalue of the unstabilized block diagonal
+pencil is $1$ or lies in one of the two stated rectangles. Their real intervals are
+$[(1+\widehat a)/2,(1+\widehat b)/2]$ and $[(1-\widehat b)/2,(1-\widehat a)/2]$,
+and both have imaginary half-width $c/\widehat a$, with $\widehat a=\sqrt{1+4a}$ and
+$\widehat b=\sqrt{(1+4b+\sqrt{1+8b+16(b^2+c^2)})/2}$.
+
+**Generalization.** The imaginary half-width may be zero, and the finite eigenvalue
+implication only requires invertibility of the velocity block. -/
+theorem theorem_9_1 {F : Matrix n n ℂ} {B : Matrix m n ℂ} {MS : Matrix m m ℂ}
+    (hF : IsUnit F) {a b c : ℝ} (ha : 0 < a) (hc : 0 ≤ c)
+    (hpressure : ∀ q ∈ pencilSpectrum (navierStokesSchurComplement F B 0) MS,
+      q.re ∈ Set.Icc a b ∧ |q.im| ≤ c)
+    {z : ℂ} (hz : z ∈ pencilSpectrum (navierStokesSystemMatrix F B 0)
+      (navierStokesBlockDiagonal F MS)) :
+    let A := Real.sqrt (1 + 4 * a)
+    let B := Real.sqrt ((1 + 4 * b + Real.sqrt (1 + 8 * b + 16 * (b ^ 2 + c ^ 2))) / 2)
+    z = 1 ∨
+      (z.re ∈ Set.Icc ((1 + A) / 2) ((1 + B) / 2) ∨
+        z.re ∈ Set.Icc ((1 - B) / 2) ((1 - A) / 2)) ∧ |z.im| ≤ c / A := by
+  by_cases h1 : z = 1
+  · exact Or.inl h1
+  · obtain ⟨hre, him⟩ := hpressure _ ((equation_9_5 hF h1).mp hz)
+    exact Or.inr (quadratic_pencil_rectangle ha hc hre him)
+
+end BlockPencils
+
 
 section GMRES
 
@@ -332,6 +609,194 @@ theorem existsUnique_rightPreconditionedGMRESIterate {K M : Matrix (n ⊕ m) (n 
   refine ⟨x, ⟨hM, hx ▸ hy⟩, ?_⟩
   intro x' hx'
   exact toEuclideanLin_injective_of_isUnit hM ((hunique _ hx'.2).trans hx.symm)
+
+private theorem rightPreconditioned_gmres_eq_of_annihilator
+    {K M : Matrix (n ⊕ m) (n ⊕ m) ℝ} (hK : IsUnit K)
+    {b x₀ x : EuclideanSpace ℝ (n ⊕ m)} {k : ℕ}
+    (hx : IsRightPreconditionedGMRESIterate K M b x₀ k x)
+    {p : Polynomial ℝ} (hp : p ≠ 0) (hdeg : p.natDegree ≤ k)
+    (hM : Polynomial.aeval (K * M⁻¹) p = 0) :
+    toEuclideanLin K x = b := by
+  have hzero : Polynomial.aeval (toEuclideanLin (K * M⁻¹)) p = 0 := by
+    rw [← toEuclideanLin_aeval, hM, map_zero]
+  have hg := Krylov.grade_le_of_aeval_eq_zero (A := toEuclideanLin (K * M⁻¹))
+    (v := b - toEuclideanLin (K * M⁻¹) (toEuclideanLin M x₀)) hp hdeg
+    (by rw [hzero, LinearMap.zero_apply])
+  have h := hx.2.apply_eq_of_grade_le hg
+    (toEuclideanLin_injective_of_isUnit (hK.mul (isUnit_nonsing_inv_iff.mpr hx.1))).injOn
+  rwa [rightPreconditioned_apply_preconditioner hx.1] at h
+
+open Polynomial in
+/-- **Section 9.1, after (9.6)** of [elman2014finite]. For an invertible unstabilized
+saddle system, exact right block-diagonal preconditioning by $\operatorname{diag}(F,S)$
+gives an exact GMRES solution by step three from any initial vector.
+
+**Correction.** The cubic annihilates the preconditioned matrix. The number of steps
+needed depends on the initial residual and may be smaller than three. -/
+theorem navierStokes_ideal_blockDiagonal_gmres {F : Matrix n n ℝ} {B : Matrix m n ℝ}
+    (hF : IsUnit F) (hK : IsUnit (navierStokesSystemMatrix F B 0))
+    {b x₀ x : EuclideanSpace ℝ (n ⊕ m)} {k : ℕ} (hk : 3 ≤ k)
+    (hx : IsRightPreconditionedGMRESIterate (navierStokesSystemMatrix F B 0)
+      (navierStokesBlockDiagonal F (navierStokesSchurComplement F B 0)) b x₀ k x) :
+    toEuclideanLin (navierStokesSystemMatrix F B 0) x = b := by
+  let p : ℝ[X] := (X - 1) * (X ^ 2 - X - 1)
+  have hp₀ : p.eval 0 = 1 := by norm_num [p]
+  have hp : p ≠ 0 := fun h => by simp [h] at hp₀
+  have hdeg : p.natDegree ≤ 3 := by dsimp [p]; compute_degree
+  refine rightPreconditioned_gmres_eq_of_annihilator hK hx hp (hdeg.trans hk) ?_
+  have hS := (navierStokesSchurComplement_isUnit_iff hF).mpr hK
+  rw [navierStokes_rightPreconditioned_blockDiagonal hF hS]
+  have hVU : (B * F⁻¹) * (Bᵀ * (navierStokesSchurComplement F B 0)⁻¹) = 1 := by
+    rw [← Matrix.mul_assoc, ← show navierStokesSchurComplement F B 0 = B * F⁻¹ * Bᵀ by
+      simp [navierStokesSchurComplement], mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp hS)]
+  simpa [p] using fromBlocks_one_zero_cubic hVU
+
+private theorem gmres_one_eq_iff_of_square_zero {E : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] {A N : E →ₗ[ℝ] E}
+    (hA : A = 1 + N) (hNN : ∀ v, N (N v) = 0) {b x₀ x : E}
+    (hx : IsMinResidualIterate A b x₀ 1 x) :
+    A x = b ↔ N (b - A x₀) = 0 := by
+  let r := b - A x₀
+  have hstep (v : E) : A v = v + N v := by rw [hA]; rfl
+  change A x = b ↔ N r = 0
+  constructor
+  · intro hsol
+    have hmem := hx.mem
+    rw [subspace_one] at hmem
+    obtain ⟨t, ht⟩ := Submodule.mem_span_singleton.mp hmem
+    have htr : t • A r = r := by rw [← map_smul, ht, map_sub, hsol]
+    have htNr : t • N r = N r := by
+      have h := congrArg N htr
+      rwa [map_smul, hstep r, map_add, hNN, add_zero] at h
+    by_contra hNr
+    have ht1 : t = 1 := by
+      have hz : (t - 1) • N r = 0 := by rw [sub_smul, one_smul, htNr, sub_self]
+      exact sub_eq_zero.mp ((smul_eq_zero.mp hz).resolve_right hNr)
+    rw [ht1, one_smul, hstep r, add_eq_left] at htr
+    exact hNr htr
+  · intro hr
+    refine hx.apply_eq_of_exists (y := x₀ + r) ?_ ?_
+    · rw [add_sub_cancel_left, subspace_one]
+      exact Submodule.mem_span_singleton_self _
+    · rw [map_add, hstep r, hr, add_zero]
+      exact add_sub_cancel _ _
+
+private theorem gmres_two_eq_of_square_zero {E : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] {A N : E →ₗ[ℝ] E}
+    (hA : A = 1 + N) (hNN : ∀ v, N (N v) = 0) {b x₀ x : E} {k : ℕ}
+    (hk : 2 ≤ k) (hx : IsMinResidualIterate A b x₀ k x) : A x = b := by
+  let r := b - A x₀
+  have hstep (v : E) : A v = v + N v := by rw [hA]; rfl
+  have hr := self_mem_subspace A r (show 0 < k by omega)
+  have hAr : A r ∈ subspace A r k := by
+    simpa only [pow_one] using pow_apply_mem_subspace A r (i := 1) (show 1 < k by omega)
+  have hNr : N r ∈ subspace A r k := by
+    have h := Submodule.sub_mem _ hAr hr
+    rw [hstep r, add_sub_cancel_left] at h
+    exact h
+  refine hx.apply_eq_of_exists (y := x₀ + (r - N r)) ?_ ?_
+  · rw [add_sub_cancel_left]
+    exact Submodule.sub_mem _ hr hNr
+  · have hNr_step : N (r - N r) = N r := by rw [map_sub N r (N r), hNN, sub_zero]
+    rw [map_add, hstep (r - N r), hNr_step, sub_add_cancel]
+    exact add_sub_cancel _ _
+
+/-- **Problem 9.2** of [elman2014finite]. For the unit lower block matrix with
+off-diagonal block $X$, two steps suffice for every initial residual. One step
+suffices exactly when $X$ annihilates the upper block of that residual. -/
+theorem problem_9_2 (X : Matrix m n ℝ) (b x₀ : EuclideanSpace ℝ (n ⊕ m)) :
+    let A := toEuclideanLin (fromBlocks 1 0 X 1)
+    (∀ {k : ℕ} {x}, 2 ≤ k → IsMinResidualIterate A b x₀ k x → A x = b) ∧
+      (∀ {x}, IsMinResidualIterate A b x₀ 1 x →
+        (A x = b ↔ X *ᵥ (fun i => (b - A x₀) (Sum.inl i)) = 0)) := by
+  intro A
+  let Q : Matrix (n ⊕ m) (n ⊕ m) ℝ := fromBlocks 0 0 X 0
+  let N := toEuclideanLin Q
+  have hA : A = 1 + N := by
+    change toEuclideanLin (fromBlocks 1 0 X 1) = 1 + toEuclideanLin Q
+    have he : fromBlocks 1 0 X 1 = 1 + Q := by
+      simpa only [add_zero, zero_add, fromBlocks_one] using
+        (fromBlocks_add (1 : Matrix n n ℝ) 0 0 (1 : Matrix m m ℝ) 0 0 X 0).symm
+    rw [he, map_add, toEuclideanLin_one]
+    rfl
+  have hNN (v : EuclideanSpace ℝ (n ⊕ m)) : N (N v) = 0 := by
+    change toEuclideanLin Q (toEuclideanLin Q v) = 0
+    rw [← toEuclideanLin_mul_apply, show Q * Q = 0 by
+      simp [Q, fromBlocks_multiply, fromBlocks_zero], map_zero, LinearMap.zero_apply]
+  refine ⟨fun hk hx => gmres_two_eq_of_square_zero hA hNN hk hx, fun hx => ?_⟩
+  rw [gmres_one_eq_iff_of_square_zero hA hNN hx]
+  let r := b - A x₀
+  let u : n → ℝ := fun i => r (Sum.inl i)
+  let p : m → ℝ := fun i => r (Sum.inr i)
+  have hr : r = WithLp.toLp 2 (Sum.elim u p) := by
+    apply WithLp.ofLp_injective 2
+    funext i
+    cases i <;> rfl
+  change N r = 0 ↔ X *ᵥ u = 0
+  rw [hr]
+  change toEuclideanLin (fromBlocks 0 0 X 0) (WithLp.toLp 2 (Sum.elim u p)) = 0 ↔ _
+  rw [block_apply]
+  simp only [zero_mulVec, add_zero]
+  constructor
+  · intro he
+    exact funext fun i => congrArg (fun v : EuclideanSpace ℝ (n ⊕ m) => v (Sum.inr i)) he
+  · intro he
+    simp [he]
+
+/-- **Section 9.1, after (9.10)** and **Problem 9.2** of [elman2014finite]. Using the
+exact upper factor as a right preconditioner gives an exact GMRES solution by step two
+from any initial vector. -/
+theorem navierStokes_ideal_blockTriangular_gmres {F : Matrix n n ℝ}
+    {B : Matrix m n ℝ} {C : Matrix m m ℝ}
+    (hF : IsUnit F) (hK : IsUnit (navierStokesSystemMatrix F B C))
+    {b x₀ x : EuclideanSpace ℝ (n ⊕ m)} {k : ℕ} (hk : 2 ≤ k)
+    (hx : IsRightPreconditionedGMRESIterate (navierStokesSystemMatrix F B C)
+      (navierStokesBlockTriangular F B (navierStokesSchurComplement F B C)) b x₀ k x) :
+    toEuclideanLin (navierStokesSystemMatrix F B C) x = b := by
+  let K := navierStokesSystemMatrix F B C
+  let M := navierStokesBlockTriangular F B (navierStokesSchurComplement F B C)
+  have hA : K * M⁻¹ = fromBlocks 1 0 (B * F⁻¹) 1 :=
+    navierStokes_ideal_rightPreconditioned hF
+      ((navierStokesSchurComplement_isUnit_iff hF).mpr hK)
+  have hmin := hx.2
+  change IsMinResidualIterate (toEuclideanLin (K * M⁻¹))
+    b (toEuclideanLin M x₀) k (toEuclideanLin M x) at hmin
+  rw [hA] at hmin
+  have h := (problem_9_2 (B * F⁻¹) b (toEuclideanLin M x₀)).1 hk hmin
+  rwa [← hA, rightPreconditioned_apply_preconditioner hx.1] at h
+
+/-- For the exact triangular Navier–Stokes preconditioner, the one-step criterion of
+Problem 9.2 tests the velocity block of the starting physical residual. -/
+theorem navierStokes_ideal_blockTriangular_gmres_one_iff {F : Matrix n n ℝ}
+    {B : Matrix m n ℝ} {C : Matrix m m ℝ}
+    (hF : IsUnit F) (hK : IsUnit (navierStokesSystemMatrix F B C))
+    {b x₀ x : EuclideanSpace ℝ (n ⊕ m)}
+    (hx : IsRightPreconditionedGMRESIterate (navierStokesSystemMatrix F B C)
+      (navierStokesBlockTriangular F B (navierStokesSchurComplement F B C)) b x₀ 1 x) :
+    toEuclideanLin (navierStokesSystemMatrix F B C) x = b ↔
+      (B * F⁻¹) *ᵥ (fun i => (b - toEuclideanLin (navierStokesSystemMatrix F B C) x₀)
+        (Sum.inl i)) = 0 := by
+  let K := navierStokesSystemMatrix F B C
+  let M := navierStokesBlockTriangular F B (navierStokesSchurComplement F B C)
+  have hA : K * M⁻¹ = fromBlocks 1 0 (B * F⁻¹) 1 :=
+    navierStokes_ideal_rightPreconditioned hF
+      ((navierStokesSchurComplement_isUnit_iff hF).mpr hK)
+  have hmin := hx.2
+  change IsMinResidualIterate (toEuclideanLin (K * M⁻¹))
+    b (toEuclideanLin M x₀) 1 (toEuclideanLin M x) at hmin
+  rw [hA] at hmin
+  have h := (problem_9_2 (B * F⁻¹) b (toEuclideanLin M x₀)).2 hmin
+  dsimp only at h
+  rwa [← hA, rightPreconditioned_apply_preconditioner hx.1,
+    rightPreconditioned_apply_preconditioner hx.1] at h
+
+/-- The zero-step physical right-preconditioned GMRES iterate is the initial vector. -/
+theorem IsRightPreconditionedGMRESIterate.eq_initial
+    {K M : Matrix (n ⊕ m) (n ⊕ m) ℝ} {b x₀ x : EuclideanSpace ℝ (n ⊕ m)}
+    (hx : IsRightPreconditionedGMRESIterate K M b x₀ 0 x) : x = x₀ := by
+  apply toEuclideanLin_injective_of_isUnit hx.1
+  have h := hx.2.mem
+  simpa [subspace_zero, sub_eq_zero] using h
 
 /-- **Theorem 9.2** of [elman2014finite]. Let $C=0$, let $K$ be the nonsingular
 velocity–pressure matrix, and suppose $F$ and $M_S$ are invertible. Start both exact

@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.LinearAlgebra.Eigenspace.Zero
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Numlib.LinearAlgebra.Matrix.Complexify
@@ -43,6 +44,125 @@ of [benzi2005numerical].
 open Polynomial
 
 namespace Matrix
+
+section Multiplicities
+
+variable {n m 𝕜 : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m] [Field 𝕜]
+
+/-- If $VU$ is invertible, the eigenvalue $1$ of the matrix with diagonal blocks $I$ and $0$
+and off-diagonal blocks $U$ and $V$ has both multiplicities equal to the difference in block
+sizes. The eigenspace corresponds to the kernel of $V$, and the kernel of the shifted
+matrix stabilizes at its first power. -/
+theorem one_multiplicities_fromBlocks_one_zero {U : Matrix n m 𝕜} {V : Matrix m n 𝕜}
+    (hVU : IsUnit (V * U)) :
+    let D := fromBlocks 1 U V 0
+    let d := Fintype.card n - Fintype.card m
+    Module.finrank 𝕜 (Module.End.eigenspace D.toLin' 1) = d ∧
+      D.charpoly.rootMultiplicity 1 = d := by
+  let D := fromBlocks 1 U V 0
+  let L := D.toLin' - 1
+  have hU : Function.Injective U.mulVec := by
+    intro p q h
+    apply mulVec_injective_of_isUnit hVU
+    rw [← mulVec_mulVec, ← mulVec_mulVec, h]
+  have hV : Function.Surjective V.mulVec := by
+    intro y
+    refine ⟨U *ᵥ ((V * U)⁻¹ *ᵥ y), ?_⟩
+    rw [mulVec_mulVec, mulVec_mulVec,
+      mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp hVU), one_mulVec]
+  have hL (u : n → 𝕜) (p : m → 𝕜) :
+      L (Sum.elim u p) = Sum.elim (U *ᵥ p) (V *ᵥ u - p) := by
+    change D *ᵥ Sum.elim u p - Sum.elim u p = _
+    rw [show D = fromBlocks 1 U V 0 from rfl, fromBlocks_mulVec]
+    funext i
+    cases i <;> simp
+  have hz (u : n → 𝕜) (p : m → 𝕜) :
+      L (Sum.elim u p) = 0 ↔ V *ᵥ u = 0 ∧ p = 0 := by
+    rw [hL]
+    have hzero : (0 : n ⊕ m → 𝕜) = Sum.elim (0 : n → 𝕜) (0 : m → 𝕜) := by
+      funext i
+      cases i <;> rfl
+    rw [hzero, Sum.elim_eq_iff, sub_eq_zero]
+    constructor
+    · rintro ⟨hp, hu⟩
+      have hp₀ : p = 0 := hU (by simpa using hp)
+      exact ⟨hu.trans hp₀, hp₀⟩
+    · rintro ⟨hu, rfl⟩
+      simp [hu]
+  have hsplit (x : n ⊕ m → 𝕜) : Sum.elim (x ∘ Sum.inl) (x ∘ Sum.inr) = x := by
+    funext i
+    cases i <;> rfl
+  have hker : LinearMap.ker (L ^ 1) = LinearMap.ker (L ^ (1 + 1)) := by
+    ext x
+    simp only [LinearMap.mem_ker, show 1 + 1 = 2 by decide, pow_two, pow_one,
+      Module.End.mul_apply]
+    constructor
+    · intro hx
+      rw [hx, map_zero]
+    · intro hx
+      have hx' : L (L (Sum.elim (x ∘ Sum.inl) (x ∘ Sum.inr))) = 0 := by rwa [hsplit]
+      rw [hL, hz] at hx'
+      obtain ⟨hp, hu⟩ := hx'
+      have hp₀ : x ∘ Sum.inr = 0 :=
+        mulVec_injective_of_isUnit hVU (by simpa [← mulVec_mulVec] using hp)
+      rw [← hsplit x]
+      exact (hz _ _).mpr ⟨(sub_eq_zero.mp hu).trans hp₀, hp₀⟩
+  let lift : LinearMap.ker V.mulVecLin →ₗ[𝕜] LinearMap.ker L :=
+    { toFun := fun u => ⟨Sum.elim u 0, (hz _ _).mpr ⟨u.property, rfl⟩⟩
+      map_add' := by
+        intro u v
+        apply Subtype.ext
+        funext i
+        cases i <;> simp
+      map_smul' := by
+        intro a u
+        apply Subtype.ext
+        funext i
+        cases i <;> simp }
+  have hlift : Function.Bijective lift := by
+    constructor
+    · intro u v h
+      apply Subtype.ext
+      funext i
+      exact congrArg (fun x : LinearMap.ker L => x.val (Sum.inl i)) h
+    · intro x
+      have hx : L (Sum.elim (x.val ∘ Sum.inl) (x.val ∘ Sum.inr)) = 0 := by
+        rw [hsplit]
+        exact x.property
+      obtain ⟨hu, hp⟩ := (hz _ _).mp hx
+      refine ⟨⟨x.val ∘ Sum.inl, hu⟩, Subtype.ext ?_⟩
+      change Sum.elim (x.val ∘ Sum.inl) 0 = x.val
+      rw [← hp, hsplit]
+  have hrank := V.mulVecLin.finrank_range_add_finrank_ker
+  rw [LinearMap.range_eq_top.mpr hV, finrank_top, Module.finrank_pi, Module.finrank_pi] at hrank
+  have hdim : Module.finrank 𝕜 (LinearMap.ker L) = Fintype.card n - Fintype.card m :=
+    (LinearEquiv.ofBijective lift hlift).finrank_eq.symm.trans (by omega)
+  have heig : Module.End.eigenspace D.toLin' 1 = LinearMap.ker L := by
+    ext x
+    simp [L, sub_eq_zero]
+  have hgen : Module.End.maxGenEigenspace D.toLin' 1 = LinearMap.ker L := by
+    ext x
+    rw [Module.End.mem_maxGenEigenspace, one_smul, LinearMap.mem_ker]
+    change (∃ k : ℕ, (L ^ k) x = 0) ↔ L x = 0
+    constructor
+    · rintro ⟨k, hk⟩
+      cases k with
+      | zero =>
+        have hx : x = 0 := by simpa using hk
+        simp [hx]
+      | succ k =>
+        have h := Module.End.ker_pow_constant hker k
+        rw [pow_one, Nat.add_comm] at h
+        exact h.symm.le hk
+    · intro hx
+      exact ⟨1, by simpa using hx⟩
+  constructor
+  · change Module.finrank 𝕜 (Module.End.eigenspace D.toLin' 1) = _
+    rw [heig, hdim]
+  · change D.charpoly.rootMultiplicity 1 = _
+    rw [← charpoly_toLin', ← LinearMap.finrank_maxGenEigenspace_eq, hgen, hdim]
+
+end Multiplicities
 
 section Charpoly
 
