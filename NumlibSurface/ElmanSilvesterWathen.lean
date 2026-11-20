@@ -55,8 +55,8 @@ and particle acceleration. Chapter 1 contains the classical boundary equations, 
 L-shaped reference domains, and the rational harmonic solution on the square. It also
 gives continuous and discrete Neumann compatibility and uniqueness, the mixed-boundary
 weak formulation and its classical converse under closure regularity, tensor-product
-and local simplex elements, element assembly, affine triangle and tensor Gauss quadrature,
-and Galerkin error estimates. The matrix analysis gives stiffness and mass positivity and
+and simplex elements, global triangular nodal bases, affine triangle and tensor Gauss quadrature,
+element assembly, and Galerkin error estimates. The matrix analysis gives stiffness and mass positivity and
 diagonal mass equivalence for selected elements. The mixed weak Poisson problem
 has a unique solution with an admissible lift and a positive-measure essential part
 when the Sobolev inclusion is compact.
@@ -260,9 +260,9 @@ laterally heated equilibrium.
 * **Introduction.** The integral-to-local balance laws, path independence of the potential,
   the Bernoulli formula and the divergence of the Newtonian stress are pending.
 * **Chapter 1.** The square sine-series solution and the regularity of the corner profile
-  are pending. The global nodal spaces, mapped-cell invertibility, interpolation rates,
-  a posteriori analysis
-  and matrix properties in §§1.3–1.6 are pending.
+  are pending. Global tetrahedral and tensor-product spaces, concrete essential
+  trace assembly, mapped-cell invertibility, interpolation and residual estimates, and
+  mesh-uniform matrix properties are pending.
 * **Chapter 2.** The link to finite element energy error, attainment of the spectral
   minimum and the sharp mesh-dependent stopping budget are pending. Algorithm 2.3,
   incomplete factorizations, domain decomposition, and the converse and condition-number

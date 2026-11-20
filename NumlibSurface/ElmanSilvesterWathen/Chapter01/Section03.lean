@@ -6,6 +6,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module
 import Numlib.Analysis.Matrix.ToEuclideanLin
 import Numlib.Analysis.Sobolev.DenyLions
+import Numlib.Analysis.Sobolev.Triangulation
 import Numlib.FiniteElement.SimplexLagrange
 import Numlib.FiniteElement.TensorLagrange
 import Numlib.Variational.Galerkin
@@ -32,6 +33,13 @@ interpolates the four physical vertices. Its restrictions to the edges are the a
 segments between the corresponding endpoints. Nodal data on a common reference face
 determine the entire polynomial trace there.
 
+On a conforming triangular mesh, the full continuous piecewise polynomial subspace of
+$H^1$ is linearly equivalent to values at the distinct physical nodes. Linear and
+quadratic triangles satisfy the conformity requirement. Each global basis function
+restricts to the appropriate local shape on incident triangles and vanishes on the
+others. Essential nodal constraints give the affine space in (1.18), with an
+interpolated trace on a Dirichlet part covered by mesh edges under edge unisolvence.
+
 ## Deviations from the source
 
 * **Equation (1.28)** (reading). The delta conditions are established on a single
@@ -41,8 +49,10 @@ determine the entire polynomial trace there.
 
 ## Not formalized
 
-* Global nodal assembly and invertibility of the bilinear map for admissible quadrilaterals
-  are pending.
+* Global assembly on tetrahedral, quadrilateral and brick meshes is pending, as is
+  invertibility of the bilinear map for admissible quadrilaterals.
+* The essential trace comparison assumes that the prescribed boundary part is measurable
+  and covered by whole mesh edges, and uses reference edge unisolvence.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01
@@ -565,5 +575,555 @@ theorem tensor_element_dimensions :
       Module.finrank ℝ (brickNodalSpaces 2) = 27 :=
   ⟨finrank_box_space (d := 2) q1Axis_injective, finrank_box_space (d := 2) q2Axis_injective,
     finrank_box_space (d := 3) q1Axis_injective, finrank_box_space (d := 3) q2Axis_injective⟩
+
+section GlobalTriangleNodes
+
+open EuclideanSpace MvPolynomial MeasureTheory TopologicalSpace
+
+variable {Ω : Opens (FlowSpace 2)} (𝒯 : Triangulation Ω)
+
+/-- The position of a local node in a physical triangle. -/
+noncomputable def trianglePhysicalNode {I : ℕ} (xhat : Fin I → FlowSpace 2)
+    (T : 𝒯.elems) (i : Fin I) : FlowSpace 2 :=
+  𝒯.linearPart T (xhat i) + T.1 0
+
+/-- Global nodes identify local nodes precisely when their positions coincide. -/
+noncomputable def TriangleGlobalNode {I : ℕ} (xhat : Fin I → FlowSpace 2) :=
+  Set.range (fun q : 𝒯.elems × Fin I => trianglePhysicalNode 𝒯 xhat q.1 q.2)
+
+noncomputable instance {I : ℕ} (xhat : Fin I → FlowSpace 2) :
+    Fintype (TriangleGlobalNode 𝒯 xhat) :=
+  (Set.finite_range (fun q : 𝒯.elems × Fin I => trianglePhysicalNode 𝒯 xhat q.1 q.2)).fintype
+
+/-- The local-to-global node map. -/
+noncomputable def triangleGlobalNode {I : ℕ} (xhat : Fin I → FlowSpace 2)
+    (T : 𝒯.elems) (i : Fin I) : TriangleGlobalNode 𝒯 xhat :=
+  ⟨trianglePhysicalNode 𝒯 xhat T i, ⟨(T, i), rfl⟩⟩
+
+/-- Local shape data for a conforming polynomial element on a triangle mesh. -/
+structure ConformingTriangleElement (k I : ℕ) where
+  node : Fin I → FlowSpace 2
+  shape : Fin I → FlowSpace 2 → ℝ
+  node_mem : ∀ i, node i ∈ closure (referenceTriangle : Set (FlowSpace 2))
+  nodal : IsNodalBasis node shape
+  conforming : 𝒯.IsConformingElement node shape
+  polynomial : ∀ i, ∃ q : MvPolynomial (Fin 2) ℝ, q.totalDegree ≤ k ∧
+    ∀ x : FlowSpace 2, shape i x = eval (fun j => x j) q
+  reproduce : ∀ q : MvPolynomial (Fin 2) ℝ, q.totalDegree ≤ k → ∀ x : FlowSpace 2,
+    nodalInterp node shape (fun y => eval (fun j => y j) q) x = eval (fun j => x j) q
+
+variable {𝒯} {k I : ℕ} (E : ConformingTriangleElement 𝒯 k I)
+
+private theorem triangleGlobalNode_mem_closure (i : TriangleGlobalNode 𝒯 E.node) :
+    i.val ∈ closure (Ω : Set (FlowSpace 2)) := by
+  obtain ⟨⟨T, j⟩, hj⟩ := i.property
+  rw [← hj]
+  exact 𝒯.closedK_subset_closure T (𝒯.node_mem_closedK E.node E.node_mem T j)
+
+/-- Extend global coefficient data by zero away from mesh nodes. -/
+noncomputable def triangleNodalData (a : TriangleGlobalNode 𝒯 E.node → ℝ) :
+    FlowSpace 2 → ℝ := by
+  classical
+  exact fun x => if hx : x ∈ Set.range (fun q : 𝒯.elems × Fin I =>
+    trianglePhysicalNode 𝒯 E.node q.1 q.2) then a ⟨x, hx⟩ else 0
+
+@[simp] theorem triangleNodalData_apply_node (a : TriangleGlobalNode 𝒯 E.node → ℝ)
+    (T : 𝒯.elems) (j : Fin I) :
+    triangleNodalData E a (trianglePhysicalNode 𝒯 E.node T j) =
+      a (triangleGlobalNode 𝒯 E.node T j) := by
+  classical
+  unfold triangleNodalData
+  exact dite_eq_left (triangleGlobalNode 𝒯 E.node T j).property
+
+/-- Evaluation at each distinct physical node identifies the full conforming
+piecewise polynomial subspace of $H^1$ with the global nodal coefficients. -/
+noncomputable def globalSimplicialNodalSpaces :
+    𝒯.polySpace 2 k ≃ₗ[ℝ] (TriangleGlobalNode 𝒯 E.node → ℝ) := by
+  let evalNodes : 𝒯.polySpace 2 k →ₗ[ℝ] (TriangleGlobalNode 𝒯 E.node → ℝ) :=
+    { toFun := fun w i => 𝒯.polySpaceRep 2 w i.val
+      map_add' := by
+        intro w v
+        funext i
+        obtain ⟨⟨T, j⟩, hj⟩ := i.property
+        simp only [Pi.add_apply, ← hj]
+        exact congrFun ((𝒯.nodalValues 2 E.node E.node_mem k).map_add w v) (T, j)
+      map_smul' := by
+        intro c w
+        funext i
+        obtain ⟨⟨T, j⟩, hj⟩ := i.property
+        simp only [RingHom.id_apply, Pi.smul_apply, ← hj]
+        exact congrFun ((𝒯.nodalValues 2 E.node E.node_mem k).map_smul c w) (T, j) }
+  refine LinearEquiv.ofBijective evalNodes ⟨?_, ?_⟩
+  · intro w v h
+    apply 𝒯.nodalValues_injective 2 E.conforming E.node_mem E.reproduce
+    funext q
+    exact congrFun h (triangleGlobalNode 𝒯 E.node q.1 q.2)
+  · intro a
+    let g := triangleNodalData E a
+    have hcont (i : Fin I) : Continuous (E.shape i) := by
+      obtain ⟨q, _, hq⟩ := E.polynomial i
+      rw [show E.shape i = _ from funext hq]
+      exact q.continuous_eval.comp (continuous_pi fun j => (EuclideanSpace.proj j).continuous)
+    have hc := 𝒯.continuousOn_globalInterp E.node E.shape E.conforming hcont g
+    obtain ⟨w, hw, hrep⟩ := 𝒯.exists_mem_polySpace 2 hc
+      (𝒯.globalInterp_isPiecewisePoly E.conforming E.polynomial g)
+    refine ⟨⟨w, hw⟩, ?_⟩
+    funext i
+    change 𝒯.polySpaceRep 2 ⟨w, hw⟩ i.val = a i
+    rw [𝒯.polySpaceRep_eqOn 2 ⟨w, hw⟩ hc hrep (triangleGlobalNode_mem_closure E i)]
+    obtain ⟨⟨T, j⟩, hj⟩ := i.property
+    have hi : triangleGlobalNode 𝒯 E.node T j = i := Subtype.ext hj
+    rw [← hi]
+    change 𝒯.globalInterp E.node E.shape g (trianglePhysicalNode 𝒯 E.node T j) = _
+    rw [trianglePhysicalNode, 𝒯.globalInterp_eq_of_mem_closedK E.node E.shape E.conforming T g
+      (𝒯.node_mem_closedK E.node E.node_mem T j),
+      𝒯.localInterp_apply_node E.node E.shape E.nodal T g j]
+    exact triangleNodalData_apply_node E a T j
+
+@[simp] theorem globalSimplicialNodalSpaces_apply (w : 𝒯.polySpace 2 k)
+    (i : TriangleGlobalNode 𝒯 E.node) :
+    globalSimplicialNodalSpaces E w i = 𝒯.polySpaceRep 2 w i.val := rfl
+
+/-- On each closed element the assembled function is the pulled-back local interpolant,
+with coefficients supplied by the local-to-global map. -/
+theorem globalNodalInterp_on_cell (a : TriangleGlobalNode 𝒯 E.node → ℝ)
+    (T : 𝒯.elems) {x : FlowSpace 2} (hx : x ∈ 𝒯.closedK T) :
+    𝒯.polySpaceRep 2 ((globalSimplicialNodalSpaces E).symm a) x =
+      ∑ j, E.shape j ((𝒯.linearPart T).symm (x - T.1 0)) * a (triangleGlobalNode 𝒯 E.node T j) := by
+  let w := (globalSimplicialNodalSpaces E).symm a
+  rw [← 𝒯.globalInterp_eqOn_closure_of_isPiecewisePoly E.conforming E.node_mem E.reproduce
+    (𝒯.isPiecewisePoly_polySpaceRep 2 w) (𝒯.closedK_subset_closure T hx),
+    𝒯.globalInterp_eq_of_mem_closedK E.node E.shape E.conforming T (𝒯.polySpaceRep 2 w) hx]
+  rw [𝒯.localInterp_apply]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  congr 1
+  exact congrFun ((globalSimplicialNodalSpaces E).apply_symm_apply a)
+    (triangleGlobalNode 𝒯 E.node T j)
+
+/-- The global basis indexed by distinct mesh nodes. -/
+noncomputable def globalNodalBasis :
+    Module.Basis (TriangleGlobalNode 𝒯 E.node) ℝ (𝒯.polySpace 2 k) :=
+  Module.Basis.ofEquivFun (globalSimplicialNodalSpaces E)
+
+/-- The number of independent degrees of freedom is the number of distinct mesh nodes. -/
+theorem finrank_globalSimplicialNodalSpaces :
+    Module.finrank ℝ (𝒯.polySpace 2 k) = Fintype.card (TriangleGlobalNode 𝒯 E.node) :=
+  Module.finrank_eq_card_basis (globalNodalBasis E)
+
+/-- If a triangle omits a node, the associated basis function vanishes on the entire
+closed triangle, including its edges. -/
+theorem globalNodalBasis_eq_zero_on_cell (i : TriangleGlobalNode 𝒯 E.node)
+    (T : 𝒯.elems) (hi : i ∉ Set.range (triangleGlobalNode 𝒯 E.node T)) :
+    Set.EqOn (𝒯.polySpaceRep 2 (globalNodalBasis E i)) 0 (𝒯.closedK T) := by
+  classical
+  intro x hx
+  rw [globalNodalBasis, Module.Basis.coe_ofEquivFun, globalNodalInterp_on_cell E _ T hx]
+  apply Finset.sum_eq_zero
+  intro j _
+  have hj : triangleGlobalNode 𝒯 E.node T j ≠ i := fun h => hi ⟨j, h⟩
+  simp [Pi.single_eq_of_ne hj]
+
+/-- The local-to-global node map remains injective within an individual cell. -/
+theorem triangleGlobalNode_injective (T : 𝒯.elems) :
+    Function.Injective (triangleGlobalNode 𝒯 E.node T) := by
+  intro i j h
+  have hp := congrArg Subtype.val h
+  change 𝒯.linearPart T (E.node i) + T.1 0 = 𝒯.linearPart T (E.node j) + T.1 0 at hp
+  have hn := (𝒯.linearPart T).injective (add_right_cancel hp)
+  by_contra hij
+  have hzero := E.nodal.eval_of_ne i j hij
+  rw [← hn, E.nodal.eval_self] at hzero
+  exact one_ne_zero hzero
+
+/-- Restricting an incident global basis function to the closed element gives
+the affine pullback of the corresponding reference shape. -/
+theorem globalNodalBasis_on_incident_cell (T : 𝒯.elems) (j : Fin I) {x : FlowSpace 2}
+    (hx : x ∈ 𝒯.closedK T) :
+    𝒯.polySpaceRep 2 (globalNodalBasis E (triangleGlobalNode 𝒯 E.node T j)) x =
+      E.shape j ((𝒯.linearPart T).symm (x - T.1 0)) := by
+  classical
+  rw [globalNodalBasis, Module.Basis.coe_ofEquivFun, globalNodalInterp_on_cell E _ T hx,
+    Finset.sum_eq_single j]
+  · simp
+  · intro l _ hlj
+    simp [Pi.single_eq_of_ne (fun h => hlj (triangleGlobalNode_injective E T h))]
+  · simp
+
+/-- Open-cell support in the almost-everywhere form used by element assembly. -/
+theorem globalNodalBasis_ae_eq_zero_on_cell (i : TriangleGlobalNode 𝒯 E.node)
+    (T : 𝒯.elems) (hi : i ∉ Set.range (triangleGlobalNode 𝒯 E.node T)) :
+    SobolevMultiIndex.fn (globalNodalBasis E i : 𝒯.polySpace 2 k).val
+      =ᵐ[MeasureTheory.volume.restrict (𝒯.K T)] 0 := by
+  refine ((𝒯.fn_ae_eq_polySpaceRep 2 (globalNodalBasis E i)).filter_mono
+    (MeasureTheory.ae_mono (MeasureTheory.Measure.restrict_mono (𝒯.K_subset T) le_rfl))).trans ?_
+  exact (MeasureTheory.ae_restrict_iff' (𝒯.Kopens T).isOpen.measurableSet).2
+    (Filter.Eventually.of_forall fun _ hx =>
+      globalNodalBasis_eq_zero_on_cell E i T hi (𝒯.K_subset_closedK T hx))
+
+
+/-- Boundary trace support on a measurable boundary portion carried by one closed cell. -/
+theorem globalNodalBasis_trace_ae_eq_zero_on_cell {B : BoundaryData Ω} (tr : B.TraceFamily)
+    {Γ : Set (FlowSpace 2)} (hΓ : MeasurableSet Γ)
+    (i : TriangleGlobalNode 𝒯 E.node) (T : 𝒯.elems) (hΓT : Γ ⊆ 𝒯.closedK T)
+    (hi : i ∉ Set.range (triangleGlobalNode 𝒯 E.node T)) :
+    (poissonBoundaryTrace tr Γ (globalNodalBasis E i).val : FlowSpace 2 → ℝ)
+      =ᵐ[B.σ.restrict Γ] 0 := by
+  let w := globalNodalBasis E i
+  refine (poissonBoundaryTrace_ae_eq tr Γ w.val).trans
+    (((tr.traceL_ae_eq 2 ENNReal.ofNat_ne_top w.val _ (𝒯.fn_ae_eq_polySpaceRep 2 w)
+      (𝒯.continuousOn_polySpaceRep 2 w)).filter_mono (ae_mono Measure.restrict_le_self)).trans ?_)
+  filter_upwards [ae_restrict_mem hΓ] with x hx
+  exact globalNodalBasis_eq_zero_on_cell E i T hi (hΓT hx)
+
+private theorem eval_bary_eq_baryCoord (i : Fin 3) (x : FlowSpace 2) :
+    eval (fun j => x j) (SimplexLagrange.bary i) = baryCoord i x := by
+  fin_cases i
+  · change MvPolynomial.eval (fun j => x j) (1 - ∑ j : Fin 2, X j) = 1 - x 0 - x 1
+    simp [Fin.sum_univ_two]
+    ring
+  · exact eval_X 0
+  · exact eval_X 1
+
+private theorem p1Node_eq_referenceTriangleVertex (i : Fin 3) :
+    SimplexLagrange.p1Node i = fun j => referenceTriangleVertex i j := by
+  funext j
+  fin_cases i <;> fin_cases j <;> simp [SimplexLagrange.p1Node, SimplexLagrange.point,
+    referenceTriangleVertex]
+
+/-- The reference linear element on a conforming triangular mesh. -/
+noncomputable def conformingTriangleP1 (𝒯 : Triangulation Ω) :
+    ConformingTriangleElement 𝒯 1 3 where
+  node := referenceTriangleVertex
+  shape := baryCoord
+  node_mem := referenceTriangleVertex_mem_closure
+  nodal := isNodalBasis_baryCoord
+  conforming := 𝒯.isConformingElement_linear
+  polynomial i := ⟨SimplexLagrange.bary i, SimplexLagrange.totalDegree_bary i,
+    fun x => (eval_bary_eq_baryCoord i x).symm⟩
+  reproduce q hq x := by
+    have h := (SimplexLagrange.p1_eval_eq_nodalInterp
+      (⟨q, (mem_restrictTotalDegree _ _ _).mpr hq⟩ : SimplexLagrange.space 2 1)
+      (fun j => x j)).symm
+    simpa only [nodalInterp_apply, p1Node_eq_referenceTriangleVertex, eval_bary_eq_baryCoord] using h
+
+/-- The global basis is delta-nodal at the distinct physical mesh nodes. -/
+theorem globalNodalBasis_eval (i j : TriangleGlobalNode 𝒯 E.node) [DecidableEq
+    (TriangleGlobalNode 𝒯 E.node)] :
+    𝒯.polySpaceRep 2 (globalNodalBasis E i) j.val = if j = i then 1 else 0 := by
+  rw [← globalSimplicialNodalSpaces_apply E, globalNodalBasis, Module.Basis.coe_ofEquivFun,
+    LinearEquiv.apply_symm_apply, Pi.single_apply]
+
+/-- Relative to the closed domain, the support of a nodal function
+is contained in the union of closed elements incident to its node. -/
+theorem globalNodalBasis_patch (i : TriangleGlobalNode 𝒯 E.node) :
+    Function.support (𝒯.polySpaceRep 2 (globalNodalBasis E i)) ∩
+        closure (Ω : Set (FlowSpace 2)) ⊆
+      ⋃ T : {T : 𝒯.elems // i ∈ Set.range (triangleGlobalNode 𝒯 E.node T)}, 𝒯.closedK T.val := by
+  classical
+  intro x hx
+  obtain ⟨T, hT⟩ := Set.mem_iUnion.mp (𝒯.closure_eq_iUnion_closedK ▸ hx.2)
+  by_cases hi : i ∈ Set.range (triangleGlobalNode 𝒯 E.node T)
+  · exact Set.mem_iUnion.mpr ⟨⟨T, hi⟩, hT⟩
+  · exact (hx.1 (globalNodalBasis_eq_zero_on_cell E i T hi hT)).elim
+
+/-- The closure of the nonzero set in the domain is still contained in the closed nodal patch. -/
+theorem globalNodalBasis_closed_patch (i : TriangleGlobalNode 𝒯 E.node) :
+    closure (Function.support (𝒯.polySpaceRep 2 (globalNodalBasis E i)) ∩
+      closure (Ω : Set (FlowSpace 2))) ⊆
+        ⋃ T : {T : 𝒯.elems // i ∈ Set.range (triangleGlobalNode 𝒯 E.node T)}, 𝒯.closedK T.val :=
+  closure_minimal (globalNodalBasis_patch E i) (isClosed_iUnion_of_finite fun T =>
+    𝒯.isClosed_closedK T.val)
+
+/-- The assembled nodal functions sum to one on the closed domain.
+This follows from reproduction of the constant polynomial. -/
+theorem globalNodalBasis_partitionOfUnity {x : FlowSpace 2}
+    (hx : x ∈ closure (Ω : Set (FlowSpace 2))) :
+    ∑ i, 𝒯.polySpaceRep 2 (globalNodalBasis E i) x = 1 := by
+  classical
+  obtain ⟨T, hT⟩ := Set.mem_iUnion.mp (𝒯.closure_eq_iUnion_closedK ▸ hx)
+  have hconst := E.reproduce 1 (by simp) ((𝒯.linearPart T).symm (x - T.1 0))
+  simp only [nodalInterp_apply, map_one, smul_eq_mul, mul_one] at hconst
+  calc
+    _ = ∑ i, ∑ j, E.shape j ((𝒯.linearPart T).symm (x - T.1 0)) *
+        (Pi.single i (1 : ℝ) : TriangleGlobalNode 𝒯 E.node → ℝ) (triangleGlobalNode 𝒯 E.node T j) := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [globalNodalBasis, Module.Basis.coe_ofEquivFun, globalNodalInterp_on_cell E (Pi.single i 1) T hT]
+    _ = ∑ j, E.shape j ((𝒯.linearPart T).symm (x - T.1 0)) := by
+      rw [Finset.sum_comm]
+      simp [Pi.single_apply, eq_comm]
+    _ = 1 := hconst
+
+
+/-- The assembled basis meets the partition-of-unity hypothesis of the pure Neumann result. -/
+theorem globalNodalBasis_isPoissonPartitionOfUnity :
+    IsPoissonPartitionOfUnity (globalNodalBasis E) := by
+  classical
+  let φ := globalNodalBasis E
+  have hsum (s : Finset (TriangleGlobalNode 𝒯 E.node)) :
+      SobolevMultiIndex.fn (∑ i ∈ s, (φ i).val)
+        =ᵐ[volume.restrict (Ω : Set (FlowSpace 2))]
+          fun x => ∑ i ∈ s, 𝒯.polySpaceRep 2 (φ i) x := by
+    induction s using Finset.induction_on with
+    | empty =>
+      simp only [Finset.sum_empty]
+      exact (SobolevMultiIndex.fn_zero (F := ℝ)
+        (b := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis)).trans
+        (Filter.Eventually.of_forall fun _ => by rfl)
+    | insert i s hi ih =>
+      simp only [Finset.sum_insert hi]
+      refine (SobolevMultiIndex.fn_add _ _).trans ?_
+      filter_upwards [𝒯.fn_ae_eq_polySpaceRep 2 (φ i), ih] with x hx hxs
+      simp only [Pi.add_apply, hx, hxs]
+  refine (hsum Finset.univ).trans ?_
+  filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx
+  exact globalNodalBasis_partitionOfUnity E (subset_closure hx)
+
+open SimplexLagrange in
+private noncomputable def quadraticTriangleIndex :
+    Fin (Fintype.card (P2Index 2)) ≃ P2Index 2 := (Fintype.equivFin _).symm
+
+private noncomputable def quadraticTriangleNode
+    (i : Fin (Fintype.card (SimplexLagrange.P2Index 2))) : FlowSpace 2 :=
+  WithLp.toLp 2 (SimplexLagrange.p2Node (quadraticTriangleIndex i))
+
+private noncomputable def quadraticTriangleShape
+    (i : Fin (Fintype.card (SimplexLagrange.P2Index 2))) (x : FlowSpace 2) : ℝ :=
+  eval (fun j => x j) (SimplexLagrange.p2Shape (quadraticTriangleIndex i))
+
+private theorem quadraticTriangleNodal :
+    IsNodalBasis quadraticTriangleNode quadraticTriangleShape where
+  eval_self i := (SimplexLagrange.p2_isNodal 2).eval_self (quadraticTriangleIndex i)
+  eval_of_ne _i _j h := (SimplexLagrange.p2_isNodal 2).eval_of_ne _ _
+    (fun he => h (quadraticTriangleIndex.injective he))
+
+private theorem quadraticTriangleNode_mem i :
+    quadraticTriangleNode i ∈ closure (referenceTriangle : Set (FlowSpace 2)) := by
+  have h (j : Fin 3) : 0 ≤ baryCoord j (quadraticTriangleNode i) := by
+    rw [← eval_bary_eq_baryCoord]
+    exact SimplexLagrange.p2Node_mem (quadraticTriangleIndex i) j
+  apply mem_closure_referenceTriangle
+  exact ⟨h 1, h 2, by have h0 := h 0; change 0 ≤ 1 - _ - _ at h0; linarith⟩
+
+private theorem quadraticTriangle_vertex (𝒯 : Triangulation Ω) (T : 𝒯.elems)
+    (v : FlowSpace 2 → ℝ) (a : Fin 3) :
+    𝒯.localInterp quadraticTriangleNode quadraticTriangleShape T v (T.1 a) = v (T.1 a) := by
+  let i := quadraticTriangleIndex.symm (.inl a)
+  have hi : quadraticTriangleNode i = referenceTriangleVertex a := by
+    apply WithLp.ofLp_injective
+    change SimplexLagrange.p2Node (quadraticTriangleIndex i) = _
+    simp only [i, Equiv.apply_symm_apply]
+    exact p1Node_eq_referenceTriangleVertex a
+  have h := 𝒯.localInterp_apply_node _ _ quadraticTriangleNodal T v i
+  rwa [hi, 𝒯.affine_referenceTriangleVertex] at h
+
+private theorem baryCoord_reference_edge (a b : Fin 3) (hab : a ≠ b) (s : ℝ) (j : Fin 3) :
+    baryCoord j (referenceTriangleVertex a + s •
+      (referenceTriangleVertex b - referenceTriangleVertex a)) =
+      if j = a then 1 - s else if j = b then s else 0 := by
+  rw [baryCoord_lineMap, baryCoord_apply_vertex, baryCoord_apply_vertex]
+  by_cases hja : j = a
+  · subst j
+    simp [hab, sub_eq_add_neg]
+  · simp [hja]
+
+private noncomputable def referenceEdge (a b : Fin 3) (hab : a ≠ b) :
+    SimplexLagrange.Edge 2 :=
+  ⟨{a, b}, Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, by simp [hab]⟩⟩
+
+private theorem quadraticTriangle_edge (𝒯 : Triangulation Ω) (T : 𝒯.elems)
+    (v : FlowSpace 2 → ℝ) (a b : Fin 3) (hab : a ≠ b) (s : ℝ) :
+    𝒯.localInterp quadraticTriangleNode quadraticTriangleShape T v
+      (T.1 a + s • (T.1 b - T.1 a)) =
+      (1 - s) * (2 * (1 - s) - 1) * v (T.1 a) +
+      s * (2 * s - 1) * v (T.1 b) +
+      4 * ((1 - s) * s) * v ((1 / 2 : ℝ) • (T.1 a + T.1 b)) := by
+  let y := referenceTriangleVertex a + s • (referenceTriangleVertex b - referenceTriangleVertex a)
+  have hy : (𝒯.linearPart T).symm (T.1 a + s • (T.1 b - T.1 a) - T.1 0) = y := by
+    rw [← 𝒯.affine_vertex_lineMap, 𝒯.affine_symm]
+  let e := referenceEdge a b hab
+  let f (j : SimplexLagrange.P2Index 2) :=
+    eval (fun l => y l) (SimplexLagrange.p2Shape j) *
+      v (𝒯.linearPart T (WithLp.toLp 2 (SimplexLagrange.p2Node j)) + T.1 0)
+  rw [𝒯.localInterp_apply, hy]
+  change ∑ j, f (quadraticTriangleIndex j) = _
+  rw [Equiv.sum_comp]
+  have hsub : ({.inl a, .inl b, .inr e} : Finset (SimplexLagrange.P2Index 2)) ⊆
+      Finset.univ := Finset.subset_univ _
+  classical
+  rw [← Finset.sum_subset hsub]
+  · have hv (j : Fin 3) :
+        WithLp.toLp 2 (SimplexLagrange.p1Node j) = referenceTriangleVertex j :=
+      WithLp.ofLp_injective 2 (p1Node_eq_referenceTriangleVertex j)
+    have hm : 𝒯.linearPart T (WithLp.toLp 2 (SimplexLagrange.p2Node (.inr e))) + T.1 0 =
+        (1 / 2 : ℝ) • (T.1 a + T.1 b) := by
+      rw [SimplexLagrange.p2Node_edge_eq_midpoint e hab rfl,
+        WithLp.toLp_smul, WithLp.toLp_add, hv, hv, map_smul, map_add,
+        ← 𝒯.affine_referenceTriangleVertex T a, ← 𝒯.affine_referenceTriangleVertex T b]
+      module
+    have he : e.val = {a, b} := rfl
+    have hcoord (j : Fin 3) : eval (fun l => y l) (SimplexLagrange.bary j) =
+        (if j = a then 1 - s else if j = b then s else 0) :=
+      (eval_bary_eq_baryCoord j y).trans (baryCoord_reference_edge a b hab s j)
+    have hvertex (j : Fin 3) :
+        𝒯.linearPart T (WithLp.toLp 2 (SimplexLagrange.p2Node (.inl j))) + T.1 0 = T.1 j := by
+      change 𝒯.linearPart T (WithLp.toLp 2 (SimplexLagrange.p1Node j)) + T.1 0 = _
+      rw [hv, 𝒯.affine_referenceTriangleVertex]
+    simp [f, SimplexLagrange.p2Shape, hcoord, hab, Ne.symm hab, hm, he, hvertex, add_assoc]
+  · intro j _ hj
+    have hzero : eval (fun l => y l) (SimplexLagrange.p2Shape j) = 0 := by
+      rcases j with j | edge
+      · have hja : j ≠ a := fun h => hj (by simp [h])
+        have hjb : j ≠ b := fun h => hj (by simp [h])
+        have hz : eval (fun l => y l) (SimplexLagrange.bary j) = 0 := by
+          rw [eval_bary_eq_baryCoord]
+          exact (baryCoord_reference_edge a b hab s j).trans (by simp [hja, hjb])
+        simp [SimplexLagrange.p2Shape, hz]
+      · have hne : edge.val ≠ {a, b} := by
+          intro he
+          have h : edge = e := Subtype.ext he
+          exact hj (by simp [h])
+        have hnot : ¬ edge.val ⊆ {a, b} :=
+          fun h => hne (Finset.eq_of_subset_of_card_le h (by simp [edge.card, hab]))
+        obtain ⟨j, hjin, hjout⟩ := Finset.not_subset.mp hnot
+        have hja : j ≠ a := fun h => hjout (by simp [h])
+        have hjb : j ≠ b := fun h => hjout (by simp [h])
+        have hz : eval (fun l => y l) (SimplexLagrange.bary j) = 0 := by
+          rw [eval_bary_eq_baryCoord]
+          exact (baryCoord_reference_edge a b hab s j).trans (by simp [hja, hjb])
+        simp only [SimplexLagrange.p2Shape, map_mul, MvPolynomial.eval_C, map_prod]
+        rw [Finset.prod_eq_zero hjin hz, mul_zero]
+    exact mul_eq_zero.mpr (Or.inl hzero)
+
+/-- The quadratic nodal element is conforming. On a common edge the local interpolants
+are determined by the two shared endpoints and their shared midpoint. -/
+noncomputable def conformingTriangleP2 (𝒯 : Triangulation Ω) :
+    ConformingTriangleElement 𝒯 2 (Fintype.card (SimplexLagrange.P2Index 2)) where
+  node := quadraticTriangleNode
+  shape := quadraticTriangleShape
+  node_mem := quadraticTriangleNode_mem
+  nodal := quadraticTriangleNodal
+  conforming := by
+    intro v T T' x hx hx'
+    change 𝒯.localInterp _ _ T v x = 𝒯.localInterp _ _ T' v x
+    by_cases hTT' : T = T'
+    · subst T'; rfl
+    rcases 𝒯.conforming' hTT' hx hx' with ⟨a, b, rfl, hab⟩ |
+      ⟨a, b, a', b', hab, ha, hb, hseg⟩
+    · rw [quadraticTriangle_vertex, hab, quadraticTriangle_vertex]
+    · have hab' : a' ≠ b' := by
+        intro h
+        apply hab
+        have he : T.1 a = T.1 b := ha.trans (h ▸ hb.symm)
+        rw [← 𝒯.affine_referenceTriangleVertex T a, ← 𝒯.affine_referenceTriangleVertex T b] at he
+        have hr := (𝒯.linearPart T).injective (add_right_cancel he)
+        have hnod := congrArg (baryCoord a) hr
+        rw [baryCoord_apply_vertex, baryCoord_apply_vertex, ite_eq_left rfl] at hnod
+        by_contra hne
+        simp [hne] at hnod
+      rw [segment_eq_image'] at hseg
+      obtain ⟨s, -, rfl⟩ := hseg
+      rw [quadraticTriangle_edge 𝒯 T v a b hab, ha, hb,
+        quadraticTriangle_edge 𝒯 T' v a' b' hab']
+  polynomial i := ⟨_, SimplexLagrange.totalDegree_p2Shape (quadraticTriangleIndex i), fun _ => rfl⟩
+  reproduce q hq x := by
+    have h := (SimplexLagrange.p2_eval_eq_nodalInterp
+      (⟨q, (mem_restrictTotalDegree _ _ _).mpr hq⟩ : SimplexLagrange.space 2 2)
+      (fun j => x j)).symm
+    simp only [nodalInterp_apply] at h ⊢
+    rw [← h]
+    exact Equiv.sum_comp quadraticTriangleIndex (fun i =>
+      eval (fun j => x j) (SimplexLagrange.p2Shape i) • eval (SimplexLagrange.p2Node i) q)
+
+
+/-- Essential nodal constraints on a prescribed part of the boundary. -/
+noncomputable def triangleFreeNodalSpace (Γ : Set (FlowSpace 2)) : Submodule ℝ (𝒯.polySpace 2 k) where
+  carrier := {w | ∀ i : TriangleGlobalNode 𝒯 E.node, i.val ∈ Γ →
+    globalSimplicialNodalSpaces E w i = 0}
+  zero_mem' := by
+    intro i _
+    rw [map_zero, Pi.zero_apply]
+  add_mem' := by
+    intro u v hu hv i hi
+    rw [map_add, Pi.add_apply, hu i hi, hv i hi, add_zero]
+  smul_mem' := by
+    intro c u hu i hi
+    rw [map_smul, Pi.smul_apply, hu i hi, smul_zero]
+
+/-- A discrete lift with prescribed data at the essential nodes and zero at the other nodes. -/
+noncomputable def triangleEssentialNodalLift (Γ : Set (FlowSpace 2)) (g : FlowSpace 2 → ℝ) :
+    𝒯.polySpace 2 k := by
+  classical
+  exact (globalSimplicialNodalSpaces E).symm fun i => if i.val ∈ Γ then g i.val else 0
+
+/-- The translate of the homogeneous nodal space by the lift is exactly the family with
+the prescribed nodal values, as in (1.18). -/
+theorem triangle_mem_essentialNodalSpace_iff (Γ : Set (FlowSpace 2)) (g : FlowSpace 2 → ℝ)
+    (w : 𝒯.polySpace 2 k) :
+    w - triangleEssentialNodalLift E Γ g ∈ triangleFreeNodalSpace E Γ ↔
+      ∀ i : TriangleGlobalNode 𝒯 E.node, i.val ∈ Γ → 𝒯.polySpaceRep 2 w i.val = g i.val := by
+  classical
+  change (∀ i : TriangleGlobalNode 𝒯 E.node, i.val ∈ Γ →
+    globalSimplicialNodalSpaces E (w - triangleEssentialNodalLift E Γ g) i = 0) ↔ _
+  simp only [map_sub, Pi.sub_apply, triangleEssentialNodalLift, LinearEquiv.apply_symm_apply]
+  constructor <;> intro h i hi <;> specialize h i hi
+  · simpa only [ite_eq_left hi, sub_eq_zero, globalSimplicialNodalSpaces_apply] using h
+  · simpa only [ite_eq_left hi, sub_eq_zero, globalSimplicialNodalSpaces_apply] using h
+
+/-- Essential values on each designated closed edge determine the interpolated
+trace on the measured Dirichlet part. The measured part can omit endpoints,
+while the nodal constraints include the endpoint nodes. -/
+theorem globalNodalTraceInterpolation {B : BoundaryData Ω} (tr : B.TraceFamily)
+    {Γ Γnodes : Set (FlowSpace 2)} (hΓ : MeasurableSet Γ)
+    (hedge : ∀ x ∈ Γ, ∃ (T : 𝒯.elems) (a b : Fin 3), a ≠ b ∧
+      x ∈ segment ℝ (T.1 a) (T.1 b) ∧ segment ℝ (T.1 a) (T.1 b) ⊆ Γnodes)
+    (hunis : IsEdgeUnisolvent E.node E.shape) {g : FlowSpace 2 → ℝ} (w : 𝒯.polySpace 2 k)
+    (hw : ∀ i : TriangleGlobalNode 𝒯 E.node, i.val ∈ Γnodes → 𝒯.polySpaceRep 2 w i.val = g i.val) :
+    (poissonBoundaryTrace tr Γ w.val : FlowSpace 2 → ℝ) =ᵐ[B.σ.restrict Γ]
+      𝒯.globalInterp E.node E.shape g := by
+  refine (poissonBoundaryTrace_ae_eq tr Γ w.val).trans
+    (((tr.traceL_ae_eq 2 ENNReal.ofNat_ne_top w.val _ (𝒯.fn_ae_eq_polySpaceRep 2 w)
+      (𝒯.continuousOn_polySpaceRep 2 w)).filter_mono (ae_mono Measure.restrict_le_self)).trans ?_)
+  filter_upwards [ae_restrict_mem hΓ] with x hx
+  obtain ⟨T, a, b, hab, hxs, hseg⟩ := hedge x hx
+  have hxT := 𝒯.segment_subset_closedK T a b hxs
+  rw [← 𝒯.globalInterp_eqOn_closure_of_isPiecewisePoly E.conforming E.node_mem E.reproduce
+    (𝒯.isPiecewisePoly_polySpaceRep 2 w) (𝒯.closedK_subset_closure T hxT),
+    𝒯.globalInterp_eq_of_mem_closedK E.node E.shape E.conforming T _ hxT,
+    𝒯.globalInterp_eq_of_mem_closedK E.node E.shape E.conforming T _ hxT]
+  classical
+  let d : FlowSpace 2 → ℝ := fun y => if y ∈ Γnodes then 0 else 𝒯.polySpaceRep 2 w y - g y
+  have hd : 𝒯.localInterp E.node E.shape T d x = 0 :=
+    𝒯.localInterp_eq_zero_of_mem_segment E.node E.shape hunis T hab
+      (fun y hy => by simp [d, hseg hy]) hxs
+  apply sub_eq_zero.mp
+  rw [𝒯.localInterp_apply] at hd
+  rw [𝒯.localInterp_apply, 𝒯.localInterp_apply, ← Finset.sum_sub_distrib]
+  convert hd using 1
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [← mul_sub]
+  congr 1
+  by_cases hj : (triangleGlobalNode 𝒯 E.node T j).val ∈ Γnodes
+  · change 𝒯.polySpaceRep 2 w (triangleGlobalNode 𝒯 E.node T j).val -
+      g (triangleGlobalNode 𝒯 E.node T j).val = d (triangleGlobalNode 𝒯 E.node T j).val
+    simp [d, hj, hw _ hj]
+  · exact (ite_eq_right hj).symm
+
+
+/-- The homogeneous nodal constraints on the designated closed edges give
+zero trace on the measured Dirichlet boundary part. -/
+theorem triangleFreeNodalSpace_le_traceKer {B : BoundaryData Ω} (tr : B.TraceFamily)
+    {Γ Γnodes : Set (FlowSpace 2)} (hΓ : MeasurableSet Γ)
+    (hedge : ∀ x ∈ Γ, ∃ (T : 𝒯.elems) (a b : Fin 3), a ≠ b ∧
+      x ∈ segment ℝ (T.1 a) (T.1 b) ∧ segment ℝ (T.1 a) (T.1 b) ⊆ Γnodes)
+    (hunis : IsEdgeUnisolvent E.node E.shape) :
+    (triangleFreeNodalSpace E Γnodes).map (𝒯.polySpace 2 k).subtype ≤
+      (poissonBoundaryTrace tr Γ).ker := by
+  rintro _ ⟨w, hw, rfl⟩
+  change poissonBoundaryTrace tr Γ w.val = 0
+  apply Lp.eq_zero_iff_ae_eq_zero.mpr
+  simpa only [Triangulation.globalInterp_zero] using
+    globalNodalTraceInterpolation E tr hΓ hedge hunis (g := 0) w hw
+
+end GlobalTriangleNodes
 
 end ElmanSilvesterWathen.Chapter01
