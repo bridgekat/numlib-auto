@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.Data
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 import Numlib.MeasureTheory.Function.LpSpace.KolmogorovRiesz
 import Mathlib.MeasureTheory.Function.Holder
 
@@ -12,7 +12,9 @@ import Mathlib.MeasureTheory.Function.Holder
 Section 6.2 of [elman2014finite] studies the weak formulation of
 $-\epsilon\Delta u+w\cdot\nabla u=f$ with Dirichlet and Neumann boundary data.
 The forms are defined on $H^1(\Omega)$ using the weak gradient and the $L^2$ pairing.
-The variational existence argument uses the Lax–Milgram lemma.
+The convection Green identity is obtained from Gauss–Green on smooth products and
+extended by density in $H^1$. A divergence-free wind and Dirichlet conditions on
+inflow give coercivity and mixed weak solvability by the Lax–Milgram lemma.
 
 ## Main definitions
 
@@ -20,6 +22,12 @@ The variational existence argument uses the Lax–Milgram lemma.
   if it bounds a positive multiple of the squared norm on the diagonal.
 * Definition 6.2, `ElmanSilvesterWathen.Chapter06.IsContinuousBilinear`: a bilinear form is
   continuous if it is bounded by a positive multiple of the product of the norms.
+* Equation (6.14) identifies symmetric convection with the normal wind weighted
+  by the two Sobolev traces. Zero Dirichlet trace of the test leaves just the Neumann part.
+* Equation (6.17) gives coercivity on the homogeneous trace space. The mixed
+  well-posedness theorem uses the same trace for the essential data and the tests.
+  Bounded connected $C^1$ domains and convex triangulated planar domains have
+  the required trace, smooth density and compact embedding.
 
 ## Deviations from the source
 
@@ -27,15 +35,18 @@ The variational existence argument uses the Lax–Milgram lemma.
   bounds are stated on real normed spaces.
 * **Weak solvability** (generalization). The bounded Dirichlet trace has an admissible
   lift, and coercivity is posed in the full Sobolev norm on its kernel.
-* **Equation (6.17)** (reading). The diagonal flux identity is a hypothesis.
+* **Equation (6.14)** (reading). The wind is continuous up to the boundary and
+  its interior derivative extends continuously there. The full-boundary formula
+  retains the divergence term. The outflow contribution is nonnegative, and
+  may vanish even when the normal wind is positive on part of the boundary.
+* **Equation (6.17)** (reading). For the full $H^1$ norm the coercivity constant
+  is $\epsilon/C^2$, where $C$ is the mixed Poincaré–Friedrichs constant of
+  Proposition 1.6 for the domain and the essential boundary part.
 
 ## Not formalized
 
-* **Equation (6.14).** The boundary identity for the Sobolev wind form requires
-  passing the divergence formula for products of smooth representatives to Sobolev traces.
-* Derivation of the weak equation from the strong mixed-boundary equation, outflow coercivity,
-  and the resulting well-posedness assertion for the concrete convection–diffusion form
-  are pending.
+* Green's identity for winds given only by weak divergence and a normal trace,
+  and the geometric hypotheses for general bounded Lipschitz domains.
 -/
 
 open MeasureTheory TopologicalSpace
@@ -198,6 +209,201 @@ theorem convectionForm_apply (w : Lp E[n] ⊤ (volume.restrict (Ω : Set E[n])))
   rw [convectionForm_apply_inner, L2.inner_eq_integral_mul]
   exact integral_congr_ae ((coeFn_windDerivative Ω w u).mono fun x hx => by
     simp only [hx, fnL_apply])
+
+section BoundaryFlux
+
+variable {Ω} {B : BoundaryData Ω}
+
+private theorem memLp_top_of_continuousOn_closure {F : Type*} [NormedAddCommGroup F]
+    (B : BoundaryData Ω) {f : E[n] → F}
+    (hf : ContinuousOn f (closure (Ω : Set E[n]))) :
+    MemLp f ⊤ (volume.restrict (Ω : Set E[n])) := by
+  let := B.isFiniteMeasure_volume_restrict
+  obtain ⟨C, hC⟩ := B.isBounded.isCompact_closure.exists_bound_of_continuousOn hf
+  exact MemLp.of_bound ((hf.mono subset_closure).aestronglyMeasurable Ω.isOpen.measurableSet) C
+    ((ae_restrict_mem Ω.isOpen.measurableSet).mono fun x hx => hC x (subset_closure hx))
+
+/-- The essentially bounded volume wind represented by a field continuous up to the boundary. -/
+noncomputable def closureWindLp (B : BoundaryData Ω) {W : E[n] → E[n]}
+    (hW : ContinuousOn W (closure (Ω : Set E[n]))) :
+    Lp E[n] ⊤ (volume.restrict (Ω : Set E[n])) :=
+  (memLp_top_of_continuousOn_closure B hW).toLp W
+
+/-- The volume representative of the wind agrees almost everywhere with the original field. -/
+theorem coeFn_closureWindLp (B : BoundaryData Ω) {W : E[n] → E[n]}
+    (hW : ContinuousOn W (closure (Ω : Set E[n]))) :
+    ⇑(closureWindLp B hW) =ᵐ[volume.restrict (Ω : Set E[n])] W :=
+  MemLp.coeFn_toLp (memLp_top_of_continuousOn_closure B hW)
+
+/-- The outward normal component of a closure-continuous wind is essentially bounded on
+the surface, even when the unit normal is only almost everywhere defined. -/
+theorem memLp_normalWind (B : BoundaryData Ω) {W : E[n] → E[n]}
+    (hW : ContinuousOn W (closure (Ω : Set E[n]))) :
+    MemLp (fun x => ⟪W x, B.ν x⟫_ℝ) ⊤ B.σ := by
+  have hWB := B.memLp_of_continuousOn hW ⊤
+  refine hWB.of_le (hWB.aestronglyMeasurable.inner B.aestronglyMeasurable_ν) ?_
+  filter_upwards [B.ae_norm_ν] with x hx
+  rw [Real.norm_eq_abs]
+  simpa only [hx, mul_one] using abs_real_inner_le_norm (W x) (B.ν x)
+
+/-- The normal flux is determined by the volume wind among continuous
+representatives on the closure. -/
+theorem normalWind_ae_eq_of_volume_ae_eq (B : BoundaryData Ω) {W Z : E[n] → E[n]}
+    (hW : ContinuousOn W (closure (Ω : Set E[n])))
+    (hZ : ContinuousOn Z (closure (Ω : Set E[n])))
+    (h : W =ᵐ[volume.restrict (Ω : Set E[n])] Z) :
+    (fun x => ⟪W x, B.ν x⟫_ℝ) =ᵐ[B.σ] fun x => ⟪Z x, B.ν x⟫_ℝ :=
+  B.ae_mem_frontier.mono fun x hx =>
+    congrArg (fun w => ⟪w, B.ν x⟫_ℝ)
+      (hW.eqOn_closure_of_ae_eq Ω.isOpen hZ h (frontier_subset_closure hx))
+
+private theorem memLp_divWind (B : BoundaryData Ω) {W : E[n] → E[n]}
+    (hW : ContDiffOnClosure ℝ 1 W (Ω : Set E[n])) :
+    MemLp (EuclideanSpace.div W) ⊤ (volume.restrict (Ω : Set E[n])) := by
+  obtain ⟨_, _, G, hG, hEq⟩ := contDiffOnClosure_one_iff.mp hW
+  let D (x : E[n]) := ∑ i : Fin n, G x (EuclideanSpace.single i 1) i
+  have hD : ContinuousOn D (closure (Ω : Set E[n])) := by
+    refine continuousOn_finsetSum _ fun i _ => ?_
+    exact (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.comp_continuousOn
+      (hG.clm_apply continuousOn_const)
+  refine (memLp_top_of_continuousOn_closure B hD).ae_eq ?_
+  exact (ae_restrict_mem Ω.isOpen.measurableSet).mono fun x hx => by
+    simp only [D, EuclideanSpace.div, hEq hx]
+
+private theorem continuous_weightedL2_integral {σ : Measure E[n]} {q : E[n] → ℝ}
+    (hq : MemLp q ⊤ σ) :
+    Continuous (fun z : Lp ℝ 2 σ × Lp ℝ 2 σ => ∫ x, q x * z.1 x * z.2 x ∂σ) := by
+  let M := (ContinuousLinearMap.mul ℝ ℝ).holderL σ ⊤ 2 2 (hq.toLp q)
+  have hc := (continuous_integral_mul_prod (μ := σ) 2 2).comp
+    ((M.continuous.comp continuous_fst).prodMk continuous_snd)
+  refine hc.congr fun z => integral_congr_ae ?_
+  filter_upwards [(ContinuousLinearMap.mul ℝ ℝ).coeFn_holder (r := 2) (hq.toLp q) z.1,
+    MemLp.coeFn_toLp hq] with x hx hxq
+  simp [M, hx, hxq]
+
+private theorem gradFn_ae_eq_gradient {u : H¹[n] Ω} {U : E[n] → ℝ}
+    (hU : ContDiffOn ℝ 1 U (Ω : Set E[n])) (hu : fn u =ᵐ[volume.restrict (Ω : Set E[n])] U) :
+    gradFn u =ᵐ[volume.restrict (Ω : Set E[n])] gradient U := by
+  filter_upwards [ae_all_iff.2 (fun i : Fin n =>
+    Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn Ω hU hu i)] with x hx
+  ext i
+  rw [gradFn_apply, hx i]
+  calc
+    _ = ⟪gradient U x, EuclideanSpace.single i 1⟫_ℝ := inner_gradient_left.symm
+    _ = _ := by rw [EuclideanSpace.inner_single_right, conj_trivial, one_mul]
+
+private theorem integral_div_smul_product (B : BoundaryData Ω) {W : E[n] → E[n]}
+    (hW₀ : ContinuousOn W (closure (Ω : Set E[n])))
+    (hW : ContDiffOnClosure ℝ 1 W (Ω : Set E[n])) {U V : E[n] → ℝ}
+    (hU : ContDiff ℝ 1 U) (hV : ContDiff ℝ 1 V) :
+    (∫ x in (Ω : Set E[n]), ⟪W x, gradient U x⟫_ℝ * V x) +
+      (∫ x in (Ω : Set E[n]), ⟪W x, gradient V x⟫_ℝ * U x) +
+      (∫ x in (Ω : Set E[n]), EuclideanSpace.div W x * U x * V x) =
+        ∫ x, U x * V x * ⟪W x, B.ν x⟫_ℝ ∂B.σ := by
+  let F (x : E[n]) := (U x * V x) • W x
+  have hF : ContDiffOnClosure ℝ 1 F (Ω : Set E[n]) :=
+    ((hU.mul hV).contDiffOn.contDiffOnClosure Ω.isOpen).smul Ω.isOpen hW
+  have hFc : ContinuousOn F (closure (Ω : Set E[n])) :=
+    (hU.continuous.mul hV.continuous).continuousOn.smul hW₀
+  have hGauss := B.integral_div_eq F hFc hF
+  have hc (f : E[n] → ℝ) (hf : ContDiff ℝ 1 f) : Continuous (gradient f) :=
+    (InnerProductSpace.toDualReal E[n]).symm.continuous.comp (hf.continuous_fderiv one_ne_zero)
+  have hI₁ : IntegrableOn (fun x => ⟪W x, gradient U x⟫_ℝ * V x) (Ω : Set E[n]) :=
+    B.integrableOn_of_continuousOn
+    ((hW₀.inner (hc U hU).continuousOn).mul hV.continuous.continuousOn)
+  have hI₂ : IntegrableOn (fun x => ⟪W x, gradient V x⟫_ℝ * U x) (Ω : Set E[n]) :=
+    B.integrableOn_of_continuousOn
+    ((hW₀.inner (hc V hV).continuousOn).mul hU.continuous.continuousOn)
+  have hUV := memLp_top_of_continuousOn_closure B (hU.continuous.mul hV.continuous).continuousOn
+  let := B.isFiniteMeasure_volume_restrict
+  have hI₃ : IntegrableOn (fun x => EuclideanSpace.div W x * U x * V x) (Ω : Set E[n]) :=
+    ((memLp_divWind B hW).integrable_mul
+      ((hUV.mono_exponent (by simp : (1 : ℝ≥0∞) ≤ ⊤)))).congr
+        (.of_forall fun x => (mul_assoc _ _ _).symm)
+  calc
+    _ = ∫ x in (Ω : Set E[n]), ⟪W x, gradient U x⟫_ℝ * V x +
+        ⟪W x, gradient V x⟫_ℝ * U x + EuclideanSpace.div W x * U x * V x := by
+      symm
+      simpa only [Pi.add_apply] using (integral_add (hI₁.add hI₂) hI₃).trans
+        (congrArg (· + ∫ x in (Ω : Set E[n]), EuclideanSpace.div W x * U x * V x)
+          (integral_add hI₁ hI₂))
+    _ = ∫ x in (Ω : Set E[n]), EuclideanSpace.div F x := by
+      refine setIntegral_congr_fun Ω.isOpen.measurableSet fun x hx => ?_
+      have hu := hU.differentiable one_ne_zero x
+      have hv := hV.differentiable one_ne_zero x
+      have hw := (hW.contDiffOn.differentiableOn one_ne_zero).differentiableAt
+        (Ω.isOpen.mem_nhds hx)
+      change _ = EuclideanSpace.div (fun y => (U y * V y) • W y) x
+      have hUVx : DifferentiableAt ℝ (fun y => U y * V y) x := hu.mul hv
+      rw [EuclideanSpace.div_smul_fun hUVx hw, inner_gradient_left, fderiv_fun_mul hu hv]
+      simp only [inner_gradient_right, conj_trivial, add_apply, smul_apply, smul_eq_mul]
+      ring
+    _ = _ := by
+      rw [hGauss]
+      exact integral_congr_ae (.of_forall fun x => by simp [F, real_inner_smul_left])
+
+/-- Convection Green identity for $H^1$ functions and a wind of class $C^1$ up to the
+boundary. The volume divergence term is retained, and the normal flux uses the actual
+Sobolev traces. Density is required for the two $H^1$ factors, without any homogeneous
+boundary condition on the approximants. -/
+theorem convectionForm_green (B : BoundaryData Ω) (T : B.TraceFamily)
+    (hd : SobolevEuclidean.HasSmoothDensity n 2 Ω)
+    {W : E[n] → E[n]} (hW₀ : ContinuousOn W (closure (Ω : Set E[n])))
+    (hW : ContDiffOnClosure ℝ 1 W (Ω : Set E[n])) (u v : H¹[n] Ω) :
+    convectionForm Ω (closureWindLp B hW₀) u v +
+      convectionForm Ω (closureWindLp B hW₀) v u +
+      (∫ x in (Ω : Set E[n]), EuclideanSpace.div W x * fn u x * fn v x) =
+        ∫ x, (T.traceL 2 ENNReal.ofNat_ne_top u : E[n] → ℝ) x *
+          (T.traceL 2 ENNReal.ofNat_ne_top v : E[n] → ℝ) x * ⟪W x, B.ν x⟫_ℝ ∂B.σ := by
+  let w := closureWindLp B hW₀
+  let t := T.traceL 2 ENNReal.ofNat_ne_top
+  let divTerm (a b : H¹[n] Ω) :=
+    ∫ x in (Ω : Set E[n]), EuclideanSpace.div W x * fn a x * fn b x
+  let flux (a b : H¹[n] Ω) :=
+    ∫ x, (t a : E[n] → ℝ) x * (t b : E[n] → ℝ) x * ⟪W x, B.ν x⟫_ℝ ∂B.σ
+  change convectionForm Ω w u v + convectionForm Ω w v u + divTerm u v = flux u v
+  refine (hd.dense_smoothRestrictions.prod hd.dense_smoothRestrictions).induction
+    (P := fun z : H¹[n] Ω × H¹[n] Ω =>
+      convectionForm Ω w z.1 z.2 + convectionForm Ω w z.2 z.1 + divTerm z.1 z.2 =
+        flux z.1 z.2) ?_ ?_ (u, v)
+  · rintro ⟨a, b⟩ ⟨⟨U, hU, _, ha⟩, ⟨V, hV, _, hb⟩⟩
+    have hU₁ : ContDiff ℝ 1 U := hU.of_le (by simp)
+    have hV₁ : ContDiff ℝ 1 V := hV.of_le (by simp)
+    have hw := coeFn_closureWindLp B hW₀
+    have hConv {a b : H¹[n] Ω} {U V : E[n] → ℝ} (hU : ContDiff ℝ 1 U)
+        (ha : fn a =ᵐ[volume.restrict (Ω : Set E[n])] U)
+        (hb : fn b =ᵐ[volume.restrict (Ω : Set E[n])] V) :
+        convectionForm Ω w a b =
+          ∫ x in (Ω : Set E[n]), ⟪W x, gradient U x⟫_ℝ * V x := by
+      rw [convectionForm_apply]
+      exact integral_congr_ae (by
+        filter_upwards [hw, gradFn_ae_eq_gradient hU.contDiffOn ha, hb] with x hwx hg hx
+        rw [show w x = W x from hwx, hg, hx])
+    change convectionForm Ω w a b + convectionForm Ω w b a + divTerm a b = flux a b
+    rw [hConv hU₁ ha hb, hConv hV₁ hb ha]
+    have hdiv : divTerm a b = ∫ x in (Ω : Set E[n]), EuclideanSpace.div W x * U x * V x :=
+      integral_congr_ae (by filter_upwards [ha, hb] with x ha hb; rw [ha, hb])
+    have hflux : flux a b = ∫ x, U x * V x * ⟪W x, B.ν x⟫_ℝ ∂B.σ :=
+      integral_congr_ae (by
+        filter_upwards [T.traceL_ae_eq 2 ENNReal.ofNat_ne_top a U ha hU₁.continuous.continuousOn,
+          T.traceL_ae_eq 2 ENNReal.ofNat_ne_top b V hb hV₁.continuous.continuousOn] with x hax hbx
+        rw [show t a x = U x from hax, show t b x = V x from hbx])
+    rw [hdiv, hflux]
+    exact integral_div_smul_product B hW₀ hW hU₁ hV₁
+  · apply isClosed_eq
+    · apply Continuous.add
+      · exact (((convectionForm Ω w).continuous.comp continuous_fst).clm_apply
+          continuous_snd).add (((convectionForm Ω w).continuous.comp continuous_snd).clm_apply
+          continuous_fst)
+      · exact (continuous_weightedL2_integral (memLp_divWind B hW)).comp
+          (((I₂[n] Ω volume).continuous.comp continuous_fst).prodMk
+            ((I₂[n] Ω volume).continuous.comp continuous_snd))
+    · refine ((continuous_weightedL2_integral (memLp_normalWind B hW₀)).comp
+        ((t.continuous.comp continuous_fst).prodMk (t.continuous.comp continuous_snd))).congr ?_
+      intro z
+      exact integral_congr_ae (.of_forall fun x => by dsimp [flux]; ring)
+
+end BoundaryFlux
 
 /-- **Equation (6.13)** of [elman2014finite]. The **convection–diffusion form** is
 $a(u,v)=\epsilon\int_\Omega\nabla u\cdot\nabla v+c(u,v)$ on $H^1(\Omega)$. -/
@@ -394,6 +600,330 @@ def IsWeakConvectionDiffusionSolution {B : BoundaryData Ω} (T : B.TraceFamily)
     (T.traceL 2 ENNReal.ofNat_ne_top)
   IsWeakConvectionDiffusionSolutionForForm Ω traceD gD
     (convectionDiffusionForm Ω ε w) (convectionDiffusionLoad Ω ε traceN f gN) u
+
+section MixedBoundary
+
+open ElmanSilvesterWathen.Chapter01
+
+variable {Ω} {B : BoundaryData Ω}
+
+private theorem integral_eq_neumann {ΓD : Set E[n]} (hΓD : MeasurableSet ΓD)
+    {F : E[n] → ℝ} (hint : Integrable F B.σ) (hz : F =ᵐ[B.σ.restrict ΓD] 0) :
+    (∫ x, F x ∂B.σ) = ∫ x in frontier (Ω : Set E[n]) \ ΓD, F x ∂B.σ := by
+  have hD : (∫ x in ΓD, F x ∂B.σ) = 0 := by
+    rw [← integral_zero (μ := B.σ.restrict ΓD) (α := E[n]) (G := ℝ)]
+    exact integral_congr_ae hz
+  have hN : B.σ.restrict ΓDᶜ = B.σ.restrict (frontier (Ω : Set E[n]) \ ΓD) := by
+    conv_lhs => rw [← Measure.restrict_eq_self_of_ae_mem B.ae_mem_frontier]
+    rw [Measure.restrict_restrict hΓD.compl, Set.inter_comm, Set.sdiff_eq]
+  rw [← hN, ← integral_add_compl hΓD hint, hD, zero_add]
+
+/-- **Equation (6.14)** of [elman2014finite]. For divergence-free wind and a test
+function with zero Dirichlet trace, the symmetric convection form is the Neumann
+boundary flux. Only one factor needs zero Dirichlet trace. -/
+theorem convectionForm_symm (T : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity n 2 Ω)
+    {W : E[n] → E[n]} (hW₀ : ContinuousOn W (closure (Ω : Set E[n])))
+    (hW : ContDiffOnClosure ℝ 1 W (Ω : Set E[n]))
+    (hdiv : EuclideanSpace.div W =ᵐ[volume.restrict (Ω : Set E[n])] 0)
+    {ΓD : Set E[n]} (hΓD : MeasurableSet ΓD) (u v : H¹[n] Ω)
+    (hv : poissonBoundaryTrace T ΓD v = 0) :
+    convectionForm Ω (closureWindLp B hW₀) u v +
+      convectionForm Ω (closureWindLp B hW₀) v u =
+        ∫ x in frontier (Ω : Set E[n]) \ ΓD, (T.traceL 2 ENNReal.ofNat_ne_top u : E[n] → ℝ) x *
+          (T.traceL 2 ENNReal.ofNat_ne_top v : E[n] → ℝ) x * ⟪W x, B.ν x⟫_ℝ ∂B.σ := by
+  let tu := T.traceL 2 ENNReal.ofNat_ne_top u
+  let tv := T.traceL 2 ENNReal.ofNat_ne_top v
+  let q (x : E[n]) := ⟪W x, B.ν x⟫_ℝ
+  let F (x : E[n]) := tu x * tv x * q x
+  have h := convectionForm_green B T hd hW₀ hW u v
+  have hvol : (∫ x in (Ω : Set E[n]), EuclideanSpace.div W x * fn u x * fn v x) = 0 := by
+    rw [← integral_zero (μ := volume.restrict (Ω : Set E[n])) (α := E[n]) (G := ℝ)]
+    exact integral_congr_ae (hdiv.mono fun x hx => by simp [hx])
+  rw [hvol, add_zero] at h
+  have hint : Integrable F B.σ :=
+    ((memLp_normalWind B hW₀).integrable_mul
+      (show MemLp (fun x => tu x * tv x) 1 B.σ from (Lp.memLp tu).mul (Lp.memLp tv))).congr
+      (.of_forall fun x => by dsimp [F, q]; ring)
+  have hzero := (poissonBoundaryTrace_ae_eq T ΓD v).symm.trans (Lp.eq_zero_iff_ae_eq_zero.mp hv)
+  have hz : F =ᵐ[B.σ.restrict ΓD] 0 :=
+    hzero.mono fun x hx => by simp [F, show tv x = 0 from hx]
+  exact h.trans (integral_eq_neumann hΓD hint hz)
+
+/-- In the full Dirichlet problem the symmetric convection form vanishes. -/
+theorem convectionForm_skew (T : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity n 2 Ω)
+    {W : E[n] → E[n]} (hW₀ : ContinuousOn W (closure (Ω : Set E[n])))
+    (hW : ContDiffOnClosure ℝ 1 W (Ω : Set E[n]))
+    (hdiv : EuclideanSpace.div W =ᵐ[volume.restrict (Ω : Set E[n])] 0)
+    (u v : H¹[n] Ω) (hv : poissonBoundaryTrace T (frontier (Ω : Set E[n])) v = 0) :
+    convectionForm Ω (closureWindLp B hW₀) u v =
+      -convectionForm Ω (closureWindLp B hW₀) v u := by
+  apply eq_neg_of_add_eq_zero_left
+  simpa using convectionForm_symm T hd hW₀ hW hdiv isClosed_frontier.measurableSet u v hv
+
+/-- Homogeneous essential data force the Sobolev trace to vanish almost everywhere
+on inflow when the essential part contains inflow almost everywhere. -/
+theorem traceL_eq_zero_on_inflow (T : B.TraceFamily) {W : E[n] → E[n]} {ΓD : Set E[n]}
+    (hΓD : MeasurableSet ΓD)
+    (hin : ∀ᵐ x ∂B.σ, ⟪W x, B.ν x⟫_ℝ < 0 → x ∈ ΓD)
+    (v : H¹[n] Ω) (hv : poissonBoundaryTrace T ΓD v = 0) :
+    ∀ᵐ x ∂B.σ, ⟪W x, B.ν x⟫_ℝ < 0 → T.traceL 2 ENNReal.ofNat_ne_top v x = 0 := by
+  have hzero := (poissonBoundaryTrace_ae_eq T ΓD v).symm.trans (Lp.eq_zero_iff_ae_eq_zero.mp hv)
+  filter_upwards [hin, (ae_restrict_iff' hΓD).mp hzero] with x hx hzx hxwind
+  exact hzx (hx hxwind)
+
+/-- If the Dirichlet boundary contains inflow almost everywhere, the outward
+wind is nonnegative almost everywhere on the complementary Neumann part. -/
+theorem normalWind_nonneg_neumann_of_inflow {W : E[n] → E[n]} {ΓD : Set E[n]}
+    (hΓD : MeasurableSet ΓD)
+    (hin : ∀ᵐ x ∂B.σ, ⟪W x, B.ν x⟫_ℝ < 0 → x ∈ ΓD) :
+    ∀ᵐ x ∂B.σ.restrict (frontier (Ω : Set E[n]) \ ΓD), 0 ≤ ⟪W x, B.ν x⟫_ℝ := by
+  let ΓN := frontier (Ω : Set E[n]) \ ΓD
+  filter_upwards [ae_restrict_of_ae (s := ΓN) hin,
+    ae_restrict_mem (isClosed_frontier.measurableSet.diff hΓD)] with x hx hxN
+  exact le_of_not_gt fun h => (show x ∉ ΓD from hxN.2) (hx h)
+
+/-- The convection–diffusion energy is the diffusive energy plus half of the
+Neumann convection flux. The identity applies to tests with homogeneous
+Dirichlet trace and places no sign restriction on the normal wind. -/
+theorem convectionDiffusion_self_eq_gradNorm_sq_add_flux (T : B.TraceFamily)
+    (hd : SobolevEuclidean.HasSmoothDensity n 2 Ω)
+    {W : E[n] → E[n]} (hW₀ : ContinuousOn W (closure (Ω : Set E[n])))
+    (hW : ContDiffOnClosure ℝ 1 W (Ω : Set E[n]))
+    (hdiv : EuclideanSpace.div W =ᵐ[volume.restrict (Ω : Set E[n])] 0)
+    {ΓD : Set E[n]} (hΓD : MeasurableSet ΓD)
+    (ε : ℝ) (v : H¹[n] Ω) (hv : poissonBoundaryTrace T ΓD v = 0) :
+    convectionDiffusionForm Ω ε (closureWindLp B hW₀) v v =
+      ε * gradNorm v ^ 2 + (∫ x in frontier (Ω : Set E[n]) \ ΓD,
+        (T.traceL 2 ENNReal.ofNat_ne_top v : E[n] → ℝ) x ^ 2 *
+          ⟪W x, B.ν x⟫_ℝ ∂B.σ) / 2 := by
+  rw [convectionDiffusionForm_apply, Elliptic.dirichletForm_self_eq_gradNorm_sq]
+  have h := convectionForm_symm T hd hW₀ hW hdiv hΓD v v hv
+  simp only [pow_two]
+  linarith only [h]
+
+/-- **Equation (6.17)** of [elman2014finite]. With divergence-free wind, nonnegative
+normal wind on the Neumann boundary, and zero Dirichlet trace, the convection–diffusion
+form controls the gradient seminorm with constant $\epsilon$. -/
+theorem convectionDiffusion_coercive (T : B.TraceFamily)
+    (hd : SobolevEuclidean.HasSmoothDensity n 2 Ω)
+    {W : E[n] → E[n]} (hW₀ : ContinuousOn W (closure (Ω : Set E[n])))
+    (hW : ContDiffOnClosure ℝ 1 W (Ω : Set E[n]))
+    (hdiv : EuclideanSpace.div W =ᵐ[volume.restrict (Ω : Set E[n])] 0)
+    {ΓD : Set E[n]} (hΓD : MeasurableSet ΓD)
+    (hN : ∀ᵐ x ∂B.σ.restrict (frontier (Ω : Set E[n]) \ ΓD), 0 ≤ ⟪W x, B.ν x⟫_ℝ)
+    (ε : ℝ) (v : H¹[n] Ω) (hv : poissonBoundaryTrace T ΓD v = 0) :
+    ε * gradNorm v ^ 2 ≤ convectionDiffusionForm Ω ε (closureWindLp B hW₀) v v := by
+  rw [convectionDiffusion_self_eq_gradNorm_sq_add_flux T hd hW₀ hW hdiv hΓD ε v hv]
+  apply le_add_of_nonneg_right
+  exact div_nonneg
+    (integral_nonneg_of_ae (hN.mono fun x hx => mul_nonneg (sq_nonneg _) hx)) (by norm_num)
+
+/-- In the full Dirichlet case the convection–diffusion energy is exactly the
+diffusion energy. -/
+theorem convectionDiffusion_self_eq_of_fullDirichlet (T : B.TraceFamily)
+    (hd : SobolevEuclidean.HasSmoothDensity n 2 Ω)
+    {W : E[n] → E[n]} (hW₀ : ContinuousOn W (closure (Ω : Set E[n])))
+    (hW : ContDiffOnClosure ℝ 1 W (Ω : Set E[n]))
+    (hdiv : EuclideanSpace.div W =ᵐ[volume.restrict (Ω : Set E[n])] 0)
+    (ε : ℝ) (v : H¹[n] Ω) (hv : poissonBoundaryTrace T (frontier (Ω : Set E[n])) v = 0) :
+    convectionDiffusionForm Ω ε (closureWindLp B hW₀) v v = ε * gradNorm v ^ 2 := by
+  rw [convectionDiffusionForm_apply, Elliptic.dirichletForm_self_eq_gradNorm_sq]
+  have h := convectionForm_skew T hd hW₀ hW hdiv v v hv
+  linarith
+
+/-- The $H^1$ coercivity constant is $\epsilon/C^2$ when the mixed
+Poincaré–Friedrichs inequality has constant $C$. -/
+theorem convectionDiffusion_isCoerciveWith (T : B.TraceFamily)
+    (hd : SobolevEuclidean.HasSmoothDensity n 2 Ω)
+    {W : E[n] → E[n]} (hW₀ : ContinuousOn W (closure (Ω : Set E[n])))
+    (hW : ContDiffOnClosure ℝ 1 W (Ω : Set E[n]))
+    (hdiv : EuclideanSpace.div W =ᵐ[volume.restrict (Ω : Set E[n])] 0)
+    {ΓD : Set E[n]} (hΓD : MeasurableSet ΓD)
+    (hN : ∀ᵐ x ∂B.σ.restrict (frontier (Ω : Set E[n]) \ ΓD), 0 ≤ ⟪W x, B.ν x⟫_ℝ)
+    {ε C : ℝ} (hε : 0 ≤ ε) (hC : 0 < C)
+    (hP : ∀ v : (poissonBoundaryTrace T ΓD).ker, ‖(v : H¹[n] Ω)‖ ≤ C * gradNorm (v : H¹[n] Ω)) :
+    ((convectionDiffusionForm Ω ε (closureWindLp B hW₀)).restrict
+      (poissonBoundaryTrace T ΓD).ker).IsCoerciveWith (ε / C ^ 2) := by
+  intro v
+  change ε / C ^ 2 * ‖(v : H¹[n] Ω)‖ ^ 2 ≤
+    convectionDiffusionForm Ω ε (closureWindLp B hW₀) v v
+  have hs := pow_le_pow_left₀ (norm_nonneg (v : H¹[n] Ω)) (hP v) 2
+  have hm := mul_le_mul_of_nonneg_left hs (div_nonneg hε (sq_nonneg C))
+  have he : ε / C ^ 2 * (C * gradNorm (v : H¹[n] Ω)) ^ 2 =
+      ε * gradNorm (v : H¹[n] Ω) ^ 2 := by
+    field_simp [hC.ne']
+  rw [he] at hm
+  exact hm.trans (convectionDiffusion_coercive T hd hW₀ hW hdiv hΓD hN ε v v.property)
+
+/-- **Section 6.2** of [elman2014finite]. On a connected domain with smooth density,
+boundary traces and compact $H^1$ inclusion into $L^2$, positive diffusivity and
+Dirichlet conditions on inflow give a unique weak solution for data with a Dirichlet
+lift. The Dirichlet part must have positive surface measure. -/
+theorem existsUnique_weakConvectionDiffusionSolution (T : B.TraceFamily)
+    (hd : SobolevEuclidean.HasSmoothDensity n 2 Ω)
+    (hΩ : IsPreconnected (Ω : Set E[n]))
+    (hcompact : IsCompactEmbedding (I₂[n] Ω volume).toLinearMap)
+    {W : E[n] → E[n]} (hW₀ : ContinuousOn W (closure (Ω : Set E[n])))
+    (hW : ContDiffOnClosure ℝ 1 W (Ω : Set E[n]))
+    (hdiv : EuclideanSpace.div W =ᵐ[volume.restrict (Ω : Set E[n])] 0)
+    {ΓD : Set E[n]} (hΓD : MeasurableSet ΓD) (hσ : B.σ ΓD ≠ 0)
+    (hin : ∀ᵐ x ∂B.σ, ⟪W x, B.ν x⟫_ℝ < 0 → x ∈ ΓD)
+    {ε : ℝ} (hε : 0 < ε)
+    (gD : Lp ℝ 2 (B.σ.restrict ΓD))
+    (gN : Lp ℝ 2 (B.σ.restrict (frontier (Ω : Set E[n]) \ ΓD)))
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set E[n])))
+    (lift : H¹[n] Ω) (hlift : poissonBoundaryTrace T ΓD lift = gD) :
+    ∃! u : H¹[n] Ω,
+      IsWeakConvectionDiffusionSolution Ω T ΓD ε (closureWindLp B hW₀) gD gN f u := by
+  obtain ⟨C, hC, hP⟩ := proposition_1_6 T hσ hΩ hcompact
+  have hN := normalWind_nonneg_neumann_of_inflow (B := B) hΓD hin
+  have hc := convectionDiffusion_isCoerciveWith T hd hW₀ hW hdiv hΓD hN hε.le hC
+    fun v => (hP v v.property).2
+  exact existsUnique_weakConvectionDiffusionSolution_of_coercive Ω (poissonBoundaryTrace T ΓD) gD _
+    (convectionDiffusionLoad Ω ε (poissonBoundaryTrace T (frontier (Ω : Set E[n]) \ ΓD)) f gN)
+    (div_pos hε (sq_pos_of_pos hC)) hc lift hlift
+
+local notation "H₁[" Ω "]" =>
+  SobolevMultiIndex.toLowerOrderL ℝ (OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin _) ℝ))
+    2 Ω volume (by decide : (1 : ℕ) ≤ 2)
+
+set_option maxHeartbeats 800000 in
+-- Identifying the Sobolev-order reduction with the Chapter 1 pairing requires unfolding.
+/-- **Equation (6.11)** of [elman2014finite] follows from the strong equation in
+$L^2$ for an $H^2$ trial with the prescribed Dirichlet and normal derivative
+traces. This direction needs no sign condition on the wind. -/
+theorem weakConvectionDiffusionOfH2 (T : B.TraceFamily) {ΓD : Set E[n]} (hΓD : MeasurableSet ΓD)
+    (ε : ℝ) (w : Lp E[n] ⊤ (volume.restrict (Ω : Set E[n]))) (u : SobolevEuclidean n 2 2 Ω)
+    {gD : Lp ℝ 2 (B.σ.restrict ΓD)}
+    {gN : Lp ℝ 2 (B.σ.restrict (frontier (Ω : Set E[n]) \ ΓD))}
+    {f : Lp ℝ 2 (volume.restrict (Ω : Set E[n]))}
+    (hgD : poissonBoundaryTrace T ΓD (H₁[Ω] u) = gD)
+    (hgN : T.normalTrace u =ᵐ[B.σ.restrict (frontier (Ω : Set E[n]) \ ΓD)] gN)
+    (hf : f = ε • (-sobolevLaplacianL Ω u) + windDerivative Ω w (H₁[Ω] u)) :
+    IsWeakConvectionDiffusionSolution Ω T ΓD ε w gD gN f (H₁[Ω] u) := by
+  let ΓN := frontier (Ω : Set E[n]) \ ΓD
+  change IsWeakConvectionDiffusionSolutionForForm Ω (poissonBoundaryTrace T ΓD) gD
+    (convectionDiffusionForm Ω ε w) (convectionDiffusionLoad Ω ε (poissonBoundaryTrace T ΓN) f gN) _
+  refine ⟨hgD, fun v hv => ?_⟩
+  let q := (T.memLp_normalTrace u).toLp (T.normalTrace u)
+  let t := T.traceL 2 ENNReal.ofNat_ne_top v
+  have h := greenPoisson_h2 T u v
+  rw [poissonWeakLoad_apply] at h
+  have hboundary : ⟪q, t⟫_ℝ = ⟪gN, poissonBoundaryTrace T ΓN v⟫_ℝ := by
+    rw [L2.inner_eq_integral_mul, L2.inner_eq_integral_mul]
+    have hint : Integrable (fun x => q x * t x) B.σ :=
+      (Lp.memLp q).integrable_mul (Lp.memLp t)
+    have hz := (poissonBoundaryTrace_ae_eq T ΓD v).symm.trans (Lp.eq_zero_iff_ae_eq_zero.mp hv)
+    have heq := integral_eq_neumann hΓD hint (hz.mono fun x hx => by
+      simp [show t x = 0 from hx])
+    rw [heq]
+    refine integral_congr_ae ?_
+    have hq : (q : E[n] → ℝ) =ᵐ[B.σ.restrict ΓN] T.normalTrace u :=
+      ae_restrict_of_ae (MemLp.coeFn_toLp (T.memLp_normalTrace u))
+    filter_upwards [hq.trans hgN, poissonBoundaryTrace_ae_eq T ΓN v] with x hqx hvx
+    rw [show q x = gN x from hqx, hvx]
+  rw [convectionDiffusionForm_apply, convectionForm_apply_inner,
+    convectionDiffusionLoad_apply, h, show ⟪q, t⟫_ℝ = _ from hboundary,
+    hf, inner_add_left, real_inner_smul_left, Elliptic.load_apply_inner, ← fnL_eq_weakDeriv_zero]
+  ring
+
+open scoped Laplacian in
+/-- The classical mixed problem implies the weak equation when the trial
+representative and its first two derivatives extend continuously to the closure.
+The Neumann datum is the extended differential applied to the outward normal. -/
+theorem weakConvectionDiffusionOfClassical (T : B.TraceFamily)
+    {ΓD : Set E[n]} (hΓD : MeasurableSet ΓD)
+    (ε : ℝ) {W : E[n] → E[n]} (hW₀ : ContinuousOn W (closure (Ω : Set E[n])))
+    {U : E[n] → ℝ} (hU₀ : ContinuousOn U (closure (Ω : Set E[n])))
+    (hU : ContDiffOnClosure ℝ 2 U (Ω : Set E[n]))
+    {D : E[n] → E[n] →L[ℝ] ℝ} (hD : ContinuousOn D (closure (Ω : Set E[n])))
+    (hDU : Set.EqOn D (fderiv ℝ U) (Ω : Set E[n]))
+    {gD : Lp ℝ 2 (B.σ.restrict ΓD)}
+    {gN : Lp ℝ 2 (B.σ.restrict (frontier (Ω : Set E[n]) \ ΓD))}
+    {f : Lp ℝ 2 (volume.restrict (Ω : Set E[n]))}
+    (hgD : (gD : E[n] → ℝ) =ᵐ[B.σ.restrict ΓD] U)
+    (hgN : (gN : E[n] → ℝ) =ᵐ[B.σ.restrict (frontier (Ω : Set E[n]) \ ΓD)]
+      fun x => D x (B.ν x))
+    (hf : (f : E[n] → ℝ) =ᵐ[volume.restrict (Ω : Set E[n])]
+      fun x => -ε * Δ U x + ⟪W x, gradient U x⟫_ℝ) :
+    ∃ u : H¹[n] Ω, fn u =ᵐ[volume.restrict (Ω : Set E[n])] U ∧
+      IsWeakConvectionDiffusionSolution Ω T ΓD ε (closureWindLp B hW₀) gD gN f u := by
+  obtain ⟨u, hu⟩ := (hU.memSobolevMultiIndex_of_isBounded_of_le Ω B.isBounded 2
+    (by norm_num : ((2 : ℕ) : WithTop ℕ∞) ≤ 2)).exists_sobolevMultiIndex
+  let v : H¹[n] Ω := H₁[Ω] u
+  have hv : fn v =ᵐ[volume.restrict (Ω : Set E[n])] U := hu
+  have hU₁ : ContDiffOn ℝ 1 U (Ω : Set E[n]) := hU.contDiffOn.of_le (by norm_num)
+  refine ⟨v, hv, weakConvectionDiffusionOfH2 T hΓD ε (closureWindLp B hW₀) u ?_ ?_ ?_⟩
+  · apply Lp.ext
+    have ht : (T.traceL 2 ENNReal.ofNat_ne_top v : E[n] → ℝ) =ᵐ[B.σ.restrict ΓD] U :=
+      ae_restrict_of_ae (T.traceL_ae_eq 2 ENNReal.ofNat_ne_top v U hv hU₀)
+    exact (poissonBoundaryTrace_ae_eq T ΓD v).trans (ht.trans hgD.symm)
+  · have ht : T.normalTrace u =ᵐ[B.σ.restrict (frontier (Ω : Set E[n]) \ ΓD)]
+        fun x => D x (B.ν x) :=
+      ae_restrict_of_ae (poissonNormalTrace_ae_eq T hU₁ hu hD hDU)
+    exact ht.trans hgN.symm
+  · apply Lp.ext
+    filter_upwards [hf, Lp.coeFn_add (ε • (-sobolevLaplacianL Ω u))
+        (windDerivative Ω (closureWindLp B hW₀) v),
+      Lp.coeFn_smul ε (-sobolevLaplacianL Ω u), Lp.coeFn_neg (sobolevLaplacianL Ω u),
+      poissonLaplacian_ae_eq hU.contDiffOn hu,
+      coeFn_windDerivative Ω (closureWindLp B hW₀) v,
+      coeFn_closureWindLp B hW₀, gradFn_ae_eq_gradient hU₁ hv]
+      with x hfx hadd hsmul hneg hΔ hw hwx hg
+    rw [hfx, hadd, Pi.add_apply, hsmul, Pi.smul_apply, hneg, Pi.neg_apply, hΔ, hw, hwx, hg]
+    simp only [smul_eq_mul, neg_mul, mul_neg]
+
+/-- Well-posedness on bounded connected $C^1$ domains. The classical divergence
+theorem, Sobolev traces, smooth density and compact inclusion are supplied by the
+domain results. -/
+theorem existsUnique_weakConvectionDiffusionSolution_contDiffDomain {d : ℕ}
+    {U : Opens E[d + 1]} (hU : IsContDiffDomain 1 (U : Set E[d + 1]))
+    (hb : Bornology.IsBounded (U : Set E[d + 1]))
+    (hc : IsPreconnected (U : Set E[d + 1]))
+    {W : E[d + 1] → E[d + 1]} (hW₀ : ContinuousOn W (closure (U : Set E[d + 1])))
+    (hW : ContDiffOnClosure ℝ 1 W (U : Set E[d + 1]))
+    (hdiv : EuclideanSpace.div W =ᵐ[volume.restrict (U : Set E[d + 1])] 0)
+    {ΓD : Set E[d + 1]} (hΓD : MeasurableSet ΓD) (hσ : (hU.boundaryData hb).σ ΓD ≠ 0)
+    (hin : ∀ᵐ x ∂(hU.boundaryData hb).σ, ⟪W x, (hU.boundaryData hb).ν x⟫_ℝ < 0 → x ∈ ΓD)
+    {ε : ℝ} (hε : 0 < ε) (gD : Lp ℝ 2 ((hU.boundaryData hb).σ.restrict ΓD))
+    (gN : Lp ℝ 2 ((hU.boundaryData hb).σ.restrict (frontier (U : Set E[d + 1]) \ ΓD)))
+    (f : Lp ℝ 2 (volume.restrict (U : Set E[d + 1])))
+    (lift : H¹[d + 1] U) (hlift : poissonBoundaryTrace (hU.traceFamily hb) ΓD lift = gD) :
+    ∃! u : H¹[d + 1] U, IsWeakConvectionDiffusionSolution U (hU.traceFamily hb) ΓD ε
+      (closureWindLp (hU.boundaryData hb) hW₀) gD gN f u :=
+  existsUnique_weakConvectionDiffusionSolution (hU.traceFamily hb)
+    (hU.hasSmoothDensity ENNReal.ofNat_ne_top) hc
+    (SobolevEuclidean.isCompactEmbedding_fnL_of_ne_one (p := 2)
+      hU.isContDiffChartDomain hb (Or.inl (by norm_num)))
+    hW₀ hW hdiv hΓD hσ hin hε gD gN f lift hlift
+
+/-- Well-posedness on a nonempty convex planar domain with a triangulation.
+Convexity supplies smooth density and excludes slit edges, and the triangulation
+supplies the trace, Gauss–Green formula and compact inclusion. -/
+theorem existsUnique_weakConvectionDiffusionSolution_convexPolygon {U : Opens E[2]}
+    (mesh : Triangulation U) (hc : Convex ℝ (U : Set E[2]))
+    (hne : (U : Set E[2]).Nonempty)
+    {W : E[2] → E[2]} (hW₀ : ContinuousOn W (closure (U : Set E[2])))
+    (hW : ContDiffOnClosure ℝ 1 W (U : Set E[2]))
+    (hdiv : EuclideanSpace.div W =ᵐ[volume.restrict (U : Set E[2])] 0)
+    {ΓD : Set E[2]} (hΓD : MeasurableSet ΓD) (hσ : mesh.boundaryData.σ ΓD ≠ 0)
+    (hin : ∀ᵐ x ∂mesh.boundaryData.σ, ⟪W x, mesh.boundaryData.ν x⟫_ℝ < 0 → x ∈ ΓD)
+    {ε : ℝ} (hε : 0 < ε) (gD : Lp ℝ 2 (mesh.boundaryData.σ.restrict ΓD))
+    (gN : Lp ℝ 2 (mesh.boundaryData.σ.restrict (frontier (U : Set E[2]) \ ΓD)))
+    (f : Lp ℝ 2 (volume.restrict (U : Set E[2])))
+    (lift : H¹[2] U)
+    (hlift :
+      poissonBoundaryTrace (mesh.traceFamily (mesh.interiorEdgesSubset_of_convex hc))
+        ΓD lift = gD) :
+    ∃! u : H¹[2] U, IsWeakConvectionDiffusionSolution U
+      (mesh.traceFamily (mesh.interiorEdgesSubset_of_convex hc)) ΓD ε
+      (closureWindLp mesh.boundaryData hW₀) gD gN f u :=
+  existsUnique_weakConvectionDiffusionSolution
+    (mesh.traceFamily (mesh.interiorEdgesSubset_of_convex hc))
+    (hc.hasSmoothDensity mesh.isBounded hne ENNReal.ofNat_ne_top)
+    hc.isPreconnected mesh.isCompactEmbedding_fnL hW₀ hW hdiv hΓD hσ hin hε gD gN f lift hlift
+
+end MixedBoundary
 
 end Sobolev
 

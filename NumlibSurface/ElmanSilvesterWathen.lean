@@ -101,10 +101,12 @@ The shared-basis Schur analysis gives a mesh-uniform inf–sup lower bound under
 the state Poincaré inequality. Exact block preconditioning gives a three-step MINRES
 bound, and the matched Schur model gives regularization-uniform spectral bounds.
 Chapter 6 gives convection–diffusion scaling, exact outflow profiles, reduced streamline
-transport, bounded weak forms, streamline diffusion and conditional coercivity, local residual
-estimators, and counterexamples to two printed oscillation claims. The matrix analysis
-gives uniform stencil formulas, sine-mode reduction, and modal oscillation criteria. Chapter 7 gives GMRES residual
-estimates, exact-arithmetic GMRES, BiCG and BiCGSTAB recurrences, stationary splittings,
+transport, the Sobolev convection boundary identity, and mixed weak well-posedness.
+It also gives streamline diffusion and conditional stability, local residual estimators,
+and counterexamples to two printed oscillation claims. The matrix analysis
+gives uniform stencil formulas, sine-mode reduction, and modal oscillation criteria.
+Chapter 7 gives GMRES residual estimates, exact-arithmetic GMRES, BiCG and BiCGSTAB
+recurrences, stationary splittings,
 and multidirectional residual sweeps. The rediscretized V-cycle and two-grid identity
 give a uniform contraction under common smoothing and approximation bounds.
 Chapter 8 gives the steady Navier–Stokes and Euler models, their scaling, the weak
@@ -161,7 +163,7 @@ GMRES bound for exact invertible block preconditioning.
 | §5.2 Optimization and discretization | `Chapter05.Section02` | Galerkin KKT system and reduction |
 | §5.3 Preconditioning | `Chapter05.Section03` | Ideal MINRES, Richardson, and matched Schur bounds |
 | §6.1 Reference problems | `Chapter06.Section01` | Nondimensionalization and exact layers |
-| §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
+| §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Flux and solvability |
 | §6.3 Streamline diffusion | `Chapter06.Section03` | Interval bubbles and stabilized stencils |
 | §6.4 Theory of errors | `Chapter06.Section04` | Cell residuals and local estimators |
 | §6.5 Matrix properties | `Chapter06.Section05` | Stencils, sine modes and oscillation |
@@ -256,10 +258,12 @@ GMRES bound for exact invertible block preconditioning.
 * **Examples 6.1.2–6.1.4** (reading). The variable-wind side profiles form a family,
   and discontinuous wall data are specified pointwise on open faces.
 * **Definitions 6.1 and 6.2** (generalization). The bounds are stated on real normed spaces.
-* **Section 6.2, Lax–Milgram** (generalization). The abstract result allows lifted nonzero
-  Dirichlet data and coercivity in the full Sobolev norm on the zero-trace space.
-* **Equation (6.17)** (reading). The conditional energy inequality assumes the diagonal flux
-  identity. The derivation for divergence-free outflow remains pending.
+* **Equation (6.14)** (reading). One zero essential trace suffices to restrict the
+  flux to the Neumann boundary. The wind is continuous on the closure with a
+  continuous extension of its derivative. Outflow yields a nonnegative flux.
+* **Section 6.2, Lax–Milgram** (generalization). An admissible lift allows nonzero
+  Dirichlet data. The mixed Poincaré–Friedrichs inequality with constant $C$
+  gives full Sobolev-norm coercivity with constant $\epsilon/C^2$.
 * **Equations (6.29)–(6.41)** (reading). Constant cell source and wind give a
   constant residual for affine shapes. The conforming Neumann load retains the
   viscosity factor from (6.11).
@@ -337,8 +341,9 @@ GMRES bound for exact invertible block preconditioning.
   bounds for a concrete inexact multigrid realization of the preconditioners are pending.
 * **Chapter 6.** The exact side profiles in Example 6.1.2, characteristic and interior
   layer widths, and the stream-function existence and level parametrization are pending.
-  The convection boundary identity, well-posedness of the concrete
-  mixed-boundary problem, global residual identity, and mesh-wide error estimates are pending.
+  The convection boundary identity for winds of lower regularity and the domain results for
+  general bounded Lipschitz domains are pending, as are the global residual identity and
+  mesh-wide error estimates.
   Section 6.3 still needs concrete mesh inverse constants, the global bubble space,
   mesh condensation, and higher-dimensional bubble positivity.
   Section 6.5 still needs the conforming assembly bridge and general transformed boundary load.

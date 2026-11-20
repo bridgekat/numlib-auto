@@ -22,14 +22,7 @@ source = '''elman2014finite, (6.12)–(6.13)
 
 [[node]]
 id = "convectionForm_symm"
-kind = "theorem"
-source = '''
-elman2014finite, (6.14) and following paragraph
-'''
-desc = '''
-For divergence-free wind and u,v in the homogeneous Dirichlet trace space, h(u,v)=c(u,v)+c(v,u)=∫Γ_N uv(w·n). Thus c is skew for full Dirichlet data and h(u,u)≥0 if w·n≥0 on Γ_N. Use Sobolev Green via smooth approximation.
-'''
-deps = ["convectionForm"]
+source = "elman2014finite, (6.14)"
 
 [[node]]
 id = "convectionDiffusionLoad"
@@ -43,14 +36,7 @@ source = '''elman2014finite, (6.11), (6.16)
 
 [[node]]
 id = "convectionDiffusion_coercive"
-kind = "theorem"
-source = '''
-elman2014finite, (6.17)
-'''
-desc = '''
-If Γ_D gives Poincaré, ε>0, div w=0 and w·n≥0 a.e. on Γ_N, a(v,v)≥ε‖∇v‖² on the trace-zero space, with equality for full Dirichlet.
-'''
-deps = ["convectionForm_symm", "IsCoercive"]
+source = "elman2014finite, (6.17)"
 
 [[node]]
 id = "convectionDiffusion_continuous"
@@ -64,20 +50,78 @@ source = '''elman2014finite, (6.20)
 
 [[node]]
 id = "existsUnique_weakConvectionDiffusionSolution"
-kind = "theorem"
-source = '''
-elman2014finite, §6.2, Lax–Milgram and concluding assertion
-'''
-desc = '''
-A bounded coercive real Hilbert-space form with continuous load has a unique weak solution. The printed proof takes Γ_D of positive surface measure and g_D=0, so the homogeneous trace space has inner product (∇u,∇v). For nonzero g_D, subtract an admissible lift before solving.
-'''
-deps = ["IsWeakConvectionDiffusionSolution", "convectionDiffusion_coercive", "convectionDiffusion_continuous", "convectionDiffusionLoad_continuous"]
-
+source = "elman2014finite, §6.2, Lax–Milgram and concluding assertion"
 
 [[node]]
 id = "convectionDiffusion_coercive_of_nonnegFlux"
-source = 'elman2014finite, (6.17), diagonal consequence of the flux identity'
+source = 'elman2014finite, (6.17), algebraic consequence of the diagonal flux identity'
 
 [[node]]
 id = "existsUnique_weakConvectionDiffusionSolution_of_coercive"
 source = 'elman2014finite, §6.2, abstract Lax–Milgram step'
+
+[[node]]
+id = "convectionForm_green"
+source = 'elman2014finite, calculation preceding (6.14), retaining the divergence term'
+
+[[node]]
+id = "convectionForm_skew"
+source = 'elman2014finite, §6.2, discussion following (6.14)'
+
+[[node]]
+id = "traceL_eq_zero_on_inflow"
+source = 'elman2014finite, (6.2), homogeneous essential trace on inflow'
+
+[[node]]
+id = "normalWind_nonneg_neumann_of_inflow"
+source = 'elman2014finite, (6.2) and (6.17), Dirichlet conditions on inflow'
+
+[[node]]
+id = "convectionDiffusion_self_eq_gradNorm_sq_add_flux"
+source = 'elman2014finite, energy identity preceding (6.17)'
+
+[[node]]
+id = "convectionDiffusion_self_eq_of_fullDirichlet"
+source = 'elman2014finite, (6.14) and (6.17), full Dirichlet boundary'
+
+[[node]]
+id = "convectionDiffusion_isCoerciveWith"
+source = 'elman2014finite, (6.17), using Proposition 1.6 to pass to the full Sobolev norm'
+
+[[node]]
+id = "weakConvectionDiffusionOfH2"
+source = 'elman2014finite, (6.1), (6.2), and (6.11), with weak second derivatives'
+
+[[node]]
+id = "weakConvectionDiffusionOfClassical"
+source = 'elman2014finite, (6.1), (6.2), and (6.11)'
+
+[[node]]
+id = "existsUnique_weakConvectionDiffusionSolution_contDiffDomain"
+source = 'elman2014finite, §6.2, bounded connected C¹ domains'
+
+[[node]]
+id = "existsUnique_weakConvectionDiffusionSolution_convexPolygon"
+source = 'elman2014finite, §6.2, convex triangulated planar domains'
+
+[[node]]
+id = "convectionForm_green_weakWind"
+kind = "theorem"
+desc = '''
+Extend (6.14) to winds specified by weak derivatives or a weak divergence and a suitable
+normal trace. Establish the required multiplication and convergence up to the boundary and
+state the integrability of every product explicitly.
+'''
+deps = ["convectionForm_green"]
+source = 'Extension of elman2014finite, (6.14)'
+
+[[node]]
+id = "existsUnique_weakConvectionDiffusionSolution_lipschitzDomain"
+kind = "theorem"
+desc = '''
+Obtain the matching outward normal, Gauss–Green formula, bounded traces and compact
+Sobolev inclusion for the general bounded connected Lipschitz class, and apply the
+mixed well-posedness result on positive-measure essential boundary parts.
+'''
+deps = ["existsUnique_weakConvectionDiffusionSolution"]
+source = 'Extension of elman2014finite, §6.2 to general bounded connected Lipschitz domains'
