@@ -253,13 +253,6 @@ source = 'elman2014finite, Theorem 1.21, (1.81), conforming Q_m construction'
 deps = ["theorem_1_21_rectangular", "theorem_1_19"]
 
 [[node]]
-id = 'poissonRectangularResidualLocalization'
-kind = 'theorem'
-source = 'elman2014finite, §1.5.2, (1.89)–(1.93), fitted rectangular meshes'
-desc = 'Extend the global residual identity to physical fitted rectangular Q₁ meshes. Prove the cell Green identities and shared-edge trace agreement for bilinear trials, retaining their affine outward flux and the corrected Neumann sign. Rectangular local mean oscillation and quantitative estimator bounds use these residuals.'
-deps = ["equation_1_93_P1", "theorem_1_19"]
-
-[[node]]
 id = 'poissonBubbleEstimator'
 kind = 'definition'
 desc = 'Use the span of midpoint edge bubbles on interior and Neumann edges plus the interior bubble, all vanishing at vertices. Solve (∇e_T,∇v)_T=(R_T⁰,v)_T−Σ_E⟨R_E*,v⟩ and set η_T=‖∇e_T‖_T. Prove uniqueness by coercivity on this span. The unconstrained local Neumann variant requires ∫_T f equal the summed outward half-jump for interior cells.'

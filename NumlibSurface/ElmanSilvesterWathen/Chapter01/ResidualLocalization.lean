@@ -4,13 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineError
 
 /-!
-# Poisson residuals on conforming triangular meshes
+# Poisson residuals on conforming triangular and rectangular meshes
 
 The residual localization of [elman2014finite], §1.5.2, uses the volume residual
 $f+\Delta u_h$, its cell average, and the two outward half jumps on an interior edge.
-For the actual conforming triangular $P_1$ space the cell Laplacian is zero.
+The cell Laplacian vanishes for the conforming triangular $P_1$ and fitted
+axis-aligned rectangular $Q_1$ spaces. The rectangular identity uses arclength
+and test traces on the four physical sides of each cell.
 
 ## Deviations from the source
 
@@ -21,13 +24,15 @@ load in the weak equation. The formula includes the homogeneous case of the text
 ## Not formalized
 
 The quantitative bubble estimator reliability and patch efficiency estimates
-require separate approximation and stability bounds.
+require separate approximation and stability bounds. The rectangular proof
+requires a refinement incidence spanning each whole physical side. Refinements
+that subdivide a physical side require aggregation of its trace pairings.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01
 
 open Chapter06 EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace
-open scoped ENNReal InnerProductSpace
+open scoped ContDiff ENNReal Gradient InnerProductSpace Laplacian
 
 noncomputable section
 
@@ -301,6 +306,679 @@ theorem equation_1_93_P1 (hI : mesh.InteriorEdgesSubset)
       poissonResidualAction mesh (poissonP1Residuals mesh ΓD f gN uh) v :=
   equation_1_93 mesh hI hΓD f gN hu uh (poissonP1CellH2 mesh uh)
     (poissonP1CellH2_lower mesh uh) v
+
+section Rectangular
+
+variable {I : Type*} (M : PoissonRectangleQ1Mesh Ω I)
+
+local notation "τ" => M.triangulation
+private abbrev TriangleIncidence := M.triangulation.elems × Fin 3
+local notation "TriSide" => TriangleIncidence M
+local notation "RectSide" => I × Fin 4
+private abbrev physicalCell (i : I) := (M.cells i).cell
+local notation "C°[" i "]" => physicalCell M i
+local notation "λ△[" e "]" => cellEdgeMeasure τ (Prod.fst e) (Prod.snd e)
+
+/-- A refinement incidence lies on the rectangular skeleton if it belongs to the
+exterior or has a partner in a different rectangular cell. -/
+def PoissonRectangleQ1Mesh.IsPhysicalIncidence (e : TriSide) : Prop :=
+  M.triangulation.IsBoundaryEdge e.1 e.2 ∨
+    ∃ S b, M.triangulation.IsPartner e.1 e.2 S b ∧ M.owner e.1 ≠ M.owner S
+
+private theorem physicalIncidence_iff_of_partner {T S : M.triangulation.elems} {a b : Fin 3}
+    (h : M.triangulation.IsPartner T a S b) :
+    M.IsPhysicalIncidence (T, a) ↔ M.owner T ≠ M.owner S := by
+  constructor
+  · rintro (hB | ⟨R, c, hc, hdiff⟩)
+    · exact (h.not_isBoundaryEdge hB).elim
+    · rw [← (Triangulation.partner_unique hc h).1] at hdiff
+      exact hdiff
+  · exact fun hdiff => Or.inr ⟨S, b, h, hdiff⟩
+
+/-- A refinement that leaves the rectangular sides whole. Its only additional
+data identify each physical side incidence with one triangle edge of the same
+owner. Triangles strictly inside a rectangle may be further refined. -/
+structure PoissonRectangleSideRefinement where
+  side : RectSide ≃ {e : TriSide // M.IsPhysicalIncidence e}
+  owner_side (e : RectSide) : M.owner (side e).val.1 = e.1
+  endpoints (e : RectSide) :
+    let T := M.cells e.1
+    let P := T.vertex (PoissonRectangle.edgeStart e.2)
+    let Q := T.vertex (PoissonRectangle.edgeEnd e.2)
+    let t := (side e).val
+    (t.1.val t.2 = P ∧ t.1.val (t.2 + 1) = Q) ∨
+      (t.1.val t.2 = Q ∧ t.1.val (t.2 + 1) = P)
+
+variable (R : PoissonRectangleSideRefinement M)
+
+private abbrev liftedSide (e : RectSide) : TriSide := (R.side e).val
+
+/-- Arclength on the actual side between the physical rectangular endpoints. -/
+def poissonRectangleSideMeasure (e : RectSide) : Measure V :=
+  edgeMeasure ((M.cells e.1).vertex (PoissonRectangle.edgeStart e.2))
+    ((M.cells e.1).vertex (PoissonRectangle.edgeEnd e.2))
+
+private theorem sideMeasure_eq (e : RectSide) :
+    λ△[liftedSide M R e] = poissonRectangleSideMeasure M e := by
+  rcases R.endpoints e with ⟨hP, hQ⟩ | ⟨hP, hQ⟩
+  · unfold cellEdgeMeasure poissonRectangleSideMeasure
+    rw [hP, hQ]
+  · unfold cellEdgeMeasure poissonRectangleSideMeasure
+    rw [hP, hQ, edgeMeasure_symm]
+
+/-- Exterior rectangular incidence, detected by the physical refinement. -/
+def poissonRectangleIsBoundarySide (e : RectSide) : Prop :=
+  M.triangulation.IsBoundaryEdge (liftedSide M R e).1 (liftedSide M R e).2
+
+private theorem partner_physical {T S : M.triangulation.elems} {a b : Fin 3}
+    (h : M.triangulation.IsPartner T a S b) (hp : M.IsPhysicalIncidence (T, a)) :
+    M.IsPhysicalIncidence (S, b) :=
+  (physicalIncidence_iff_of_partner M h.symm).mpr
+    ((physicalIncidence_iff_of_partner M h).mp hp).symm
+
+/-- The other rectangular incidence across an interior whole side. -/
+def poissonRectanglePartner (e : RectSide) (he : ¬ poissonRectangleIsBoundarySide M R e) :
+    RectSide :=
+  let t := liftedSide M R e
+  let s := M.triangulation.partner t.1 t.2 he
+  R.side.symm ⟨s, partner_physical M (M.triangulation.isPartner_partner t.1 t.2 he) (R.side e).property⟩
+
+private theorem liftedSide_partner (e : RectSide) (he : ¬ poissonRectangleIsBoundarySide M R e) :
+    liftedSide M R (poissonRectanglePartner M R e he) =
+      M.triangulation.partner (liftedSide M R e).1 (liftedSide M R e).2 he := by
+  unfold poissonRectanglePartner liftedSide
+  rw [Equiv.apply_symm_apply]
+
+/-- The actual test trace along a rectangular side, furnished by the single
+triangle touching that side from inside the cell. -/
+def poissonRectangleSideTrace (e : RectSide) (v : H₁[Ω]) : V → ℝ :=
+  M.triangulation.elemTraceL 2 p₂ (liftedSide M R e).1 v
+
+/-- Both incidences of an interior rectangular side carry the same Sobolev trace. -/
+theorem poissonRectangleSideTrace_partner_ae_eq (hI : M.triangulation.InteriorEdgesSubset)
+    (e : RectSide) (he : ¬ poissonRectangleIsBoundarySide M R e) (v : H₁[Ω]) :
+    poissonRectangleSideTrace M R e v =ᵐ[poissonRectangleSideMeasure M e]
+      poissonRectangleSideTrace M R (poissonRectanglePartner M R e he) v := by
+  rw [← sideMeasure_eq M R e]
+  let trace (s : TriSide) : V → ℝ := M.triangulation.elemTraceL 2 p₂ s.1 v
+  change trace (liftedSide M R e) =ᵐ[λ△[liftedSide M R e]]
+    trace (liftedSide M R (poissonRectanglePartner M R e he))
+  rw [liftedSide_partner M R e he]
+  exact M.triangulation.traceL_partner_ae_eq hI p₂ (M.triangulation.isPartner_partner _ _ he) v
+
+private theorem triangle_le_owner (t : M.triangulation.elems) : M.triangulation.Kopens t ≤ C°[M.owner t] := by
+  let T := M.cells (M.owner t)
+  let A : Set V := T.cell
+  have hA : IsOpen A := T.cell.isOpen
+  have hconv : Convex ℝ A := by
+    have he : A = (((EuclideanSpace.proj 0 : V →L[ℝ] ℝ) ⁻¹'
+        Ioo (T.center 0 - T.width / 2) (T.center 0 + T.width / 2)) ∩
+        ((EuclideanSpace.proj 1 : V →L[ℝ] ℝ) ⁻¹'
+          Ioo (T.center 1 - T.height / 2) (T.center 1 + T.height / 2))) := by
+      ext x
+      change x ∈ (T.cell : Set V) ↔ _
+      simp only [PoissonRectangle.cell, EuclideanSpace.mem_rect, Set.mem_inter_iff,
+        Set.mem_preimage, Set.mem_Ioo]
+      tauto
+    rw [he]
+    exact ((convex_Ioo _ _).linear_preimage (EuclideanSpace.proj 0).toLinearMap).inter
+      ((convex_Ioo _ _).linear_preimage (EuclideanSpace.proj 1).toLinearMap)
+  have hnon : (interior A).Nonempty := by
+    rw [hA.interior_eq]
+    refine ⟨T.center, ?_⟩
+    change T.center ∈ (T.cell : Set V)
+    simp only [PoissonRectangle.cell, EuclideanSpace.mem_rect]
+    have hw := T.width_pos
+    have hh := T.height_pos
+    exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+  have hregular := (hconv.interior_closure_eq_interior_of_nonempty_interior hnon).trans hA.interior_eq
+  change (M.triangulation.Kopens t : Set V) ⊆ A
+  rw [← hregular]
+  exact ((M.triangulation.Kopens t).isOpen.subset_interior_iff).mpr
+    ((M.triangulation.K_subset_closedK t).trans (M.triangle_in_cell t))
+
+
+/-- Coefficients of $a+bx+cy+dxy$ in physical coordinates. -/
+structure PoissonQ1CellPolynomial where
+  constant : ℝ
+  horizontal : ℝ
+  vertical : ℝ
+  mixed : ℝ
+
+/-- Evaluate the bilinear polynomial in physical coordinates. -/
+def PoissonQ1CellPolynomial.eval (q : PoissonQ1CellPolynomial) : V → ℝ :=
+  rectangularQ1 q.constant q.horizontal q.vertical q.mixed
+
+private theorem PoissonQ1CellPolynomial.smooth (q : PoissonQ1CellPolynomial) {m : ℕ∞ω} :
+    ContDiff ℝ m q.eval := by
+  unfold PoissonQ1CellPolynomial.eval rectangularQ1
+  have hx : ContDiff ℝ m (fun x : V => x 0) := (EuclideanSpace.proj (𝕜 := ℝ) (ι := Fin 2) 0).contDiff
+  have hy : ContDiff ℝ m (fun x : V => x 1) := (EuclideanSpace.proj (𝕜 := ℝ) (ι := Fin 2) 1).contDiff
+  exact ((contDiff_const.add (contDiff_const.mul hx)).add (contDiff_const.mul hy)).add
+    (contDiff_const.mul (hx.mul hy))
+
+private theorem q1CellPolynomial_exists (uh : M.q1Space) (i : I) :
+    ∃ q : PoissonQ1CellPolynomial, fn (uh : H₁[Ω]) =ᵐ[μ[C°[i]]] q.eval := by
+  obtain ⟨g, hg⟩ := uh.property
+  change M.q1Interp g = (uh : H₁[Ω]) at hg
+  obtain ⟨a, b, c, d, h⟩ := poissonRectangle_interpolate_eq_rectangularQ1 (M.cells i) g
+  refine ⟨⟨a, b, c, d⟩, ?_⟩
+  rw [← hg]
+  exact (M.fn_q1Interp_on_cell g i).trans (Filter.EventuallyEq.of_eq h)
+
+/-- The physical bilinear representative of a conforming $Q_1$ trial on a cell. -/
+def poissonQ1CellPolynomial (uh : M.q1Space) (i : I) : PoissonQ1CellPolynomial :=
+  (q1CellPolynomial_exists M uh i).choose
+
+/-- On each open cell the global trial agrees almost everywhere with its bilinear polynomial. -/
+theorem poissonQ1CellPolynomial_ae_eq (uh : M.q1Space) (i : I) :
+    fn (uh : H₁[Ω]) =ᵐ[μ[C°[i]]] (poissonQ1CellPolynomial M uh i).eval :=
+  (q1CellPolynomial_exists M uh i).choose_spec
+
+private theorem triangleQ1H2_exists (uh : M.q1Space) (t : M.triangulation.elems) :
+    ∃ w : H₂[M.triangulation.Kopens t],
+      fn w =ᵐ[μ[M.triangulation.Kopens t]] (poissonQ1CellPolynomial M uh (M.owner t)).eval := by
+  have hb : Bornology.IsBounded (M.triangulation.Kopens t : Set V) := M.triangulation.isBounded.subset (M.triangulation.K_subset t)
+  exact (((poissonQ1CellPolynomial M uh (M.owner t)).smooth (m := 2)).memSobolev_of_isBounded
+    hb 2 |>.memSobolevMultiIndex (b := (basisFun (Fin 2) ℝ).toBasis)).exists_sobolevMultiIndex
+
+private def triangleQ1H2 (uh : M.q1Space) (t : M.triangulation.elems) : H₂[M.triangulation.Kopens t] :=
+  (triangleQ1H2_exists M uh t).choose
+
+private theorem triangleQ1H2_fn (uh : M.q1Space) (t : M.triangulation.elems) :
+    fn (triangleQ1H2 M uh t) =ᵐ[μ[M.triangulation.Kopens t]] (poissonQ1CellPolynomial M uh (M.owner t)).eval :=
+  (triangleQ1H2_exists M uh t).choose_spec
+
+private theorem triangleQ1H2_lower (uh : M.q1Space) (t : M.triangulation.elems) :
+    transportLowerOrder (triangleQ1H2 M uh t) = triangulationRestrictH1 τ t (uh : H₁[Ω]) := by
+  apply ext_of_fn_ae_eq
+  have h := ae_restrict_of_ae_restrict_of_subset (triangle_le_owner M t)
+    (poissonQ1CellPolynomial_ae_eq M uh (M.owner t))
+  exact (triangleQ1H2_fn M uh t).trans
+    ((fn_restrictL (M.triangulation.Kopens_le t) (uh : H₁[Ω])).trans h).symm
+
+private theorem triangleQ1H2_laplacian (uh : M.q1Space) (t : M.triangulation.elems) :
+    sobolevLaplacianL (M.triangulation.Kopens t) (triangleQ1H2 M uh t) = 0 := by
+  let q := poissonQ1CellPolynomial M uh (M.owner t)
+  apply Lp.eq_zero_iff_ae_eq_zero.mpr
+  exact (poissonLaplacian_ae_eq (q.smooth.contDiffOn) (triangleQ1H2_fn M uh t)).trans
+    (Filter.Eventually.of_forall (laplacian_rectangularQ1 q.constant q.horizontal q.vertical q.mixed))
+
+private abbrev triangleSideNormal (e : TriSide) : V :=
+  edgeNormal (e.1.val e.2) (e.1.val (e.2 + 1)) (e.1.val (e.2 + 2))
+
+private def q1Flux (q : PoissonQ1CellPolynomial) (n x : V) : ℝ :=
+  n 0 * (q.horizontal + q.mixed * x 1) + n 1 * (q.vertical + q.mixed * x 0)
+
+private theorem triangleQ1_flux_ae (uh : M.q1Space) (e : TriSide) :
+    triangulationOutwardFlux τ (triangleQ1H2 M uh) e.1 =ᵐ[λ△[e]]
+      q1Flux (poissonQ1CellPolynomial M uh (M.owner e.1)) (triangleSideNormal M e) := by
+  let t := e.1
+  let q := poissonQ1CellPolynomial M uh (M.owner t)
+  let T := M.triangulation.elemTraceFamily t
+  let w := triangleQ1H2 M uh t
+  let dw (i : Fin 2) := partialDerivL ℝ (basisFun (Fin 2) ℝ).toBasis 2 (M.triangulation.Kopens t) volume i w
+  let g (i : Fin 2) : V → ℝ := fun x => fderiv ℝ q.eval x (single i 1)
+  have hd (i : Fin 2) : fn (dw i) =ᵐ[μ[M.triangulation.Kopens t]] g i := by
+    have h := SobolevEuclidean.weakDeriv_single_ae_eq_fderiv (transportLowerOrder w)
+      q.smooth (triangleQ1H2_fn M uh t) i
+    rw [show fn (dw i) = (weakDeriv w (MultiIndexLE.singleLE i) : V → ℝ) from
+      by simp only [dw, partialDerivL_apply, fn_partialDeriv]]
+    have hindex : (⟨(MultiIndexLE.single i : MultiIndexLE (Fin 2) 1).val, by simp⟩ :
+        MultiIndexLE (Fin 2) 2) = MultiIndexLE.singleLE i := by
+      apply Subtype.ext
+      rfl
+    rw [transportLowerOrder, toLowerOrderL_apply, weakDeriv_toLowerOrder, hindex] at h
+    exact h
+  have hg (i : Fin 2) : ContinuousOn (g i) (closure (M.triangulation.K t)) :=
+    ((q.smooth (m := 2)).fderiv_right (m := 1) (by decide)).continuous.clm_apply
+      continuous_const |>.continuousOn
+  have ht (i : Fin 2) :
+      (T.traceL 2 p₂ (dw i) : V → ℝ) =ᵐ[λ△[e]] g i :=
+    ae_mono (edgeMeasure_le_triangleBoundaryMeasure t.val e.2)
+      (T.traceL_ae_eq 2 p₂ (dw i) (g i) (hd i) (hg i))
+  filter_upwards [ae_all_iff.2 ht, ae_mem_openSegment (M.triangulation.vertex_ne_vertex_add_one t e.2)]
+    with x hx hs
+  have hn : (M.triangulation.elemBoundaryData t).ν x = triangleSideNormal M e :=
+    triangleNormal_eq_of_mem_openSegment_rot (M.triangulation.li t) e.2 hs
+  change (∑ i, (M.triangulation.elemBoundaryData t).ν x i * T.traceL 2 p₂ (dw i) x) = _
+  simp only [hn, hx, g, ← EuclideanSpace.gradient_apply]
+  rw [show q.eval = rectangularQ1 q.constant q.horizontal q.vertical q.mixed from rfl,
+    gradient_rectangularQ1, Fin.sum_univ_two]
+  rfl
+
+/-- The physical normal derivative of the numerical trial on a rectangular side.
+It includes the mixed coefficient of the bilinear polynomial. -/
+def poissonRectangleOutwardFlux (uh : M.q1Space) (e : RectSide) : V → ℝ :=
+  q1Flux (poissonQ1CellPolynomial M uh e.1) (triangleSideNormal M (liftedSide M R e))
+
+/-- The numerical normal flux is affine along the side, with its physical endpoint values. -/
+theorem poissonRectangleOutwardFlux_lineMap (uh : M.q1Space) (e : RectSide) (s : ℝ) :
+    let P := (M.cells e.1).vertex (PoissonRectangle.edgeStart e.2)
+    let Q := (M.cells e.1).vertex (PoissonRectangle.edgeEnd e.2)
+    poissonRectangleOutwardFlux M R uh e (AffineMap.lineMap P Q s) =
+      (1 - s) * poissonRectangleOutwardFlux M R uh e P +
+        s * poissonRectangleOutwardFlux M R uh e Q := by
+  dsimp only
+  rw [AffineMap.lineMap_apply_module]
+  simp only [poissonRectangleOutwardFlux, q1Flux, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+  ring
+
+private theorem liftedSide_flux_ae (uh : M.q1Space) (e : RectSide) :
+    triangulationOutwardFlux τ (triangleQ1H2 M uh) (liftedSide M R e).1 =ᵐ[λ△[liftedSide M R e]]
+      poissonRectangleOutwardFlux M R uh e := by
+  have h := triangleQ1_flux_ae M uh (liftedSide M R e)
+  have howner : M.owner (liftedSide M R e).1 = e.1 := R.owner_side e
+  rw [howner] at h
+  exact h
+
+
+
+/-- Restrict a global Sobolev test to a physical open rectangular cell. -/
+def poissonRectangleRestrictH1 (i : I) (v : H₁[Ω]) : H₁[C°[i]] :=
+  restrictL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 volume (M.cell_le i) v
+
+/-- The $Q_1$ volume residual is the restriction of $f$, since the cell
+Laplacian of a physical axis-aligned bilinear polynomial vanishes. -/
+def poissonRectangleCellResidual (f : L²[Ω]) (i : I) : L²[C°[i]] :=
+  Lp.monoMeasureL (Measure.restrict_mono (M.cell_le i) le_rfl) f
+
+private theorem union_owner_ae_eq (i : I) :
+    (⋃ t : {t : M.triangulation.elems // M.owner t = i}, (M.triangulation.Kopens t.val : Set V)) =ᵐ[volume]
+      (C°[i] : Set V) := by
+  filter_upwards [M.triangulation.ae_eq_iUnion_K] with x hx
+  apply propext
+  constructor
+  · intro h
+    obtain ⟨t, ht⟩ := Set.mem_iUnion.mp h
+    have hcell : x ∈ (C°[M.owner t.val] : Set V) := triangle_le_owner M t.val ht
+    rwa [t.property] at hcell
+  · intro h
+    have hΩ : x ∈ (Ω : Set V) := M.cell_le i h
+    have hU : x ∈ ⋃ t : M.triangulation.elems, M.triangulation.K t := hx.mpr hΩ
+    obtain ⟨t, ht⟩ := Set.mem_iUnion.mp hU
+    have ho := triangle_le_owner M t ht
+    have he : M.owner t = i := by
+      by_contra hn
+      exact Set.disjoint_left.mp (M.pairwise_disjoint hn) ho h
+    exact Set.mem_iUnion.mpr ⟨⟨t, he⟩, ht⟩
+
+open Classical in
+private theorem rectangle_integral_eq_sum_owner (i : I) (g : V → ℝ)
+    (hg : IntegrableOn g (Ω : Set V)) :
+    (∫ x, g x ∂μ[C°[i]]) =
+      ∑ t : {t : M.triangulation.elems // M.owner t = i}, ∫ x, g x ∂μ[M.triangulation.Kopens t.val] := by
+  classical
+  let J := {t : M.triangulation.elems // M.owner t = i}
+  have hd : Pairwise (fun t s : J => AEDisjoint volume (M.triangulation.Kopens t.val : Set V)
+      (M.triangulation.Kopens s.val : Set V)) := by
+    intro t s h
+    exact M.triangulation.pairwise_disjoint_K.aedisjoint (Subtype.val_injective.ne h)
+  have hm : μ[C°[i]] = ∑ t : J, μ[M.triangulation.Kopens t.val] :=
+    (Measure.restrict_congr_set (union_owner_ae_eq M i)).symm.trans
+      ((Measure.restrict_iUnion_ae hd
+        (fun t => (M.triangulation.Kopens t.val).isOpen.measurableSet.nullMeasurableSet)).trans
+        (Measure.sum_fintype _))
+  rw [hm]
+  exact integral_finsetSum_measure (fun t _ =>
+    (show Integrable g μ[Ω] from hg).mono_measure
+      (Measure.restrict_mono (M.triangulation.Kopens_le t.val) le_rfl))
+
+variable [Fintype I]
+
+open Classical in
+private theorem sum_over_owners (g : M.triangulation.elems → ℝ) :
+    (∑ i, ∑ t : {t : M.triangulation.elems // M.owner t = i}, g t.val) = ∑ t, g t := by
+  classical
+  let e : (Σ i, {t : M.triangulation.elems // M.owner t = i}) ≃ M.triangulation.elems :=
+    ⟨fun t => t.2.val, fun t => ⟨M.owner t, ⟨t, rfl⟩⟩,
+      fun ⟨i, ⟨t, ht⟩⟩ => by subst i; rfl, fun _ => rfl⟩
+  rw [← Fintype.sum_sigma']
+  exact Fintype.sum_equiv e _ _ (fun _ => rfl)
+
+private theorem rectangle_load_sum (ΓD : Set V) (f : L²[Ω])
+    (gN : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN[ΓD]))
+    (uh : M.q1Space) (v : H₁[Ω]) :
+    (∑ i, ⟪poissonRectangleCellResidual M f i,
+      weakDeriv (poissonRectangleRestrictH1 M i v) 0⟫_ℝ) =
+    ∑ t, ⟪(poissonResiduals τ ΓD f gN (triangleQ1H2 M uh)).cell t,
+      weakDeriv (triangulationRestrictH1 τ t v) 0⟫_ℝ := by
+  classical
+  have hrect (i : I) :
+      ⟪poissonRectangleCellResidual M f i, weakDeriv (poissonRectangleRestrictH1 M i v) 0⟫_ℝ =
+        ∫ x, f x * fn v x ∂μ[C°[i]] := by
+    rw [L2.inner_eq_integral_mul]
+    exact integral_congr_ae ((Lp.coeFn_monoMeasureL _ _).mul (fn_restrictL (M.cell_le i) v))
+  have htri (t : M.triangulation.elems) :
+      ⟪(poissonResiduals τ ΓD f gN (triangleQ1H2 M uh)).cell t,
+        weakDeriv (triangulationRestrictH1 τ t v) 0⟫_ℝ =
+          ∫ x, f x * fn v x ∂μ[M.triangulation.Kopens t] := by
+    rw [poissonResiduals_cell, triangleQ1H2_laplacian M uh t, add_zero, L2.inner_eq_integral_mul]
+    exact integral_congr_ae ((Lp.coeFn_monoMeasureL _ _).mul (fn_restrictL (M.triangulation.Kopens_le t) v))
+  have hi : IntegrableOn (fun x => f x * fn v x) (Ω : Set V) :=
+    (Lp.memLp f).integrable_mul (Lp.memLp (weakDeriv v 0))
+  simp only [hrect, htri, rectangle_integral_eq_sum_owner M _ _ hi]
+  exact sum_over_owners M (fun t => ∫ x, f x * fn v x ∂μ[M.triangulation.Kopens t])
+
+
+/-- Each physical interior side carries half the sum of the two outward fluxes.
+On the natural boundary the subtracted residual is the outward flux minus
+the prescribed datum. The essential boundary contributes zero. -/
+def poissonRectangleEdgeResidual (ΓD : Set V)
+    (gN : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN[ΓD]))
+    (uh : M.q1Space) (e : RectSide) : V → ℝ := by
+  classical
+  exact if h : poissonRectangleIsBoundarySide M R e then
+    ΓN[ΓD].indicator (fun x => poissonRectangleOutwardFlux M R uh e x - gN x)
+  else fun x => (poissonRectangleOutwardFlux M R uh e x +
+    poissonRectangleOutwardFlux M R uh (poissonRectanglePartner M R e h) x) / 2
+
+omit [Fintype I] in
+private theorem triangleQ1_flux_neg_of_same_owner (uh : M.q1Space)
+    {t s : M.triangulation.elems} {a b : Fin 3} (hp : M.triangulation.IsPartner t a s b)
+    (ho : M.owner t = M.owner s) :
+    triangulationOutwardFlux τ (triangleQ1H2 M uh) s =ᵐ[λ△[(t, a)]]
+      fun x => -triangulationOutwardFlux τ (triangleQ1H2 M uh) t x := by
+  have hs := triangleQ1_flux_ae M uh (s, b)
+  have hm : λ△[(s, b)] = λ△[(t, a)] := hp.edgeMeasure_eq
+  rw [hm] at hs
+  filter_upwards [triangleQ1_flux_ae M uh (t, a), hs] with x ht hs
+  rw [ht, hs, ← ho]
+  change q1Flux _ (edgeNormal (s.val b) (s.val (b + 1)) (s.val (b + 2))) x =
+    -q1Flux _ (edgeNormal (t.val a) (t.val (a + 1)) (t.val (a + 2))) x
+  rw [hp.edgeNormal_eq]
+  simp only [q1Flux, PiLp.neg_apply]
+  ring
+
+omit [Fintype I] in
+private theorem triangleQ1_edgeResidual_zero (ΓD : Set V) (f : L²[Ω])
+    (gN : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN[ΓD])) (uh : M.q1Space)
+    (e : TriSide) (he : ¬ M.IsPhysicalIncidence e) :
+    (poissonResiduals τ ΓD f gN (triangleQ1H2 M uh)).edge e.1 e.2 =ᵐ[λ△[e]]
+      fun _ => 0 := by
+  obtain ⟨t, a⟩ := e
+  have hb : ¬ M.triangulation.IsBoundaryEdge t a := fun h => he (Or.inl h)
+  let s := M.triangulation.partner t a hb
+  have hp : M.triangulation.IsPartner t a s.1 s.2 :=
+    M.triangulation.isPartner_partner t a hb
+  have ho : M.owner t = M.owner s.1 := not_not.mp fun hn =>
+    he ((physicalIncidence_iff_of_partner M hp).mpr hn)
+  filter_upwards [triangleQ1_flux_neg_of_same_owner M uh hp ho] with x hx
+  rw [poissonResiduals_interior τ ΓD f gN _ hp x, hx, add_neg_cancel, zero_div]
+
+omit [Fintype I] in
+private theorem liftedSide_edgeResidual_ae (ΓD : Set V) (f : L²[Ω])
+    (gN : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN[ΓD])) (uh : M.q1Space)
+    (e : RectSide) :
+    (poissonResiduals τ ΓD f gN (triangleQ1H2 M uh)).edge
+      (liftedSide M R e).1 (liftedSide M R e).2 =ᵐ[λ△[liftedSide M R e]]
+      poissonRectangleEdgeResidual M R ΓD gN uh e := by
+  classical
+  by_cases he : poissonRectangleIsBoundarySide M R e
+  · rw [poissonResiduals_boundary τ ΓD f gN _ he, poissonRectangleEdgeResidual, dite_eq_left he]
+    filter_upwards [liftedSide_flux_ae M R uh e] with x hx
+    by_cases hxN : x ∈ ΓN[ΓD]
+    · simp only [Set.indicator_of_mem hxN, hx]
+    · simp only [Set.indicator_of_notMem hxN]
+  · let t := liftedSide M R e
+    let s := M.triangulation.partner t.1 t.2 he
+    have hp : M.triangulation.IsPartner t.1 t.2 s.1 s.2 :=
+      M.triangulation.isPartner_partner t.1 t.2 he
+    have hm : λ△[s] = λ△[t] := hp.edgeMeasure_eq
+    have hs := liftedSide_flux_ae M R uh (poissonRectanglePartner M R e he)
+    rw [liftedSide_partner M R e he] at hs
+    change _ =ᵐ[λ△[s]] _ at hs
+    rw [hm] at hs
+    filter_upwards [liftedSide_flux_ae M R uh e, hs] with x ht hx
+    rw [poissonResiduals_interior τ ΓD f gN _ hp x, poissonRectangleEdgeResidual, dite_eq_right he,
+      ht, hx]
+
+private theorem sum_over_physical_sides (g : TriSide → ℝ)
+    (hg : ∀ e, ¬ M.IsPhysicalIncidence e → g e = 0) :
+    ∑ e, g e = ∑ e : RectSide, g (liftedSide M R e) := by
+  classical
+  rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (M.IsPhysicalIncidence)]
+  rw [Finset.sum_eq_zero (fun e he => hg e (Finset.mem_filter.mp he).2), add_zero]
+  rw [← Finset.sum_subtype_eq_sum_filter, Finset.subtype_univ]
+  exact (Fintype.sum_equiv R.side (fun e => g (liftedSide M R e))
+    (fun e => g e.val) (fun _ => rfl)).symm
+
+private theorem rectangle_edge_sum (ΓD : Set V) (f : L²[Ω])
+    (gN : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN[ΓD]))
+    (uh : M.q1Space) (v : H₁[Ω]) :
+    (∑ e : RectSide, ∫ x, poissonRectangleEdgeResidual M R ΓD gN uh e x *
+      poissonRectangleSideTrace M R e v x ∂poissonRectangleSideMeasure M e) =
+    ∑ t, ∑ a : Fin 3, ∫ x, (poissonResiduals τ ΓD f gN (triangleQ1H2 M uh)).edge t a x *
+      M.triangulation.elemTraceL 2 p₂ t v x ∂cellEdgeMeasure τ t a := by
+  classical
+  let g : TriSide → ℝ := fun e =>
+    ∫ x, (poissonResiduals τ ΓD f gN (triangleQ1H2 M uh)).edge e.1 e.2 x *
+      M.triangulation.elemTraceL 2 p₂ e.1 v x ∂λ△[e]
+  rw [← Fintype.sum_prod_type']
+  change _ = ∑ e, g e
+  rw [sum_over_physical_sides M R g]
+  · refine Finset.sum_congr rfl fun e _ => ?_
+    rw [← sideMeasure_eq M R e]
+    exact integral_congr_ae ((liftedSide_edgeResidual_ae M R ΓD f gN uh e).symm.mul
+      Filter.EventuallyEq.rfl)
+  · intro e he
+    unfold g
+    have hz := triangleQ1_edgeResidual_zero M ΓD f gN uh e he
+    calc
+      _ = ∫ _ : V, (0 : ℝ) ∂λ△[e] := integral_congr_ae (hz.mono fun x hx => by rw [hx, zero_mul])
+      _ = 0 := integral_zero V ℝ
+
+
+/-- The rectangular residual paired against the restrictions and traces
+of a global test function. Interior sides occur twice, each with a half jump. -/
+def poissonRectangleResidualAction (ΓD : Set V) (f : L²[Ω])
+    (gN : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN[ΓD]))
+    (uh : M.q1Space) (v : H₁[Ω]) : ℝ :=
+  ∑ i, (⟪poissonRectangleCellResidual M f i,
+    weakDeriv (poissonRectangleRestrictH1 M i v) 0⟫_ℝ -
+    ∑ a : Fin 4, ∫ x, poissonRectangleEdgeResidual M R ΓD gN uh (i, a) x *
+      poissonRectangleSideTrace M R (i, a) v x ∂poissonRectangleSideMeasure M (i, a))
+
+/-- **Equation (1.93)** of [elman2014finite] for the actual conforming $Q_1$
+space on fitted axis-aligned rectangles, using a whole-side refinement.
+The comparison trial may in particular be the Galerkin solution. -/
+theorem poissonRectangularResidualLocalization (hI : M.triangulation.InteriorEdgesSubset)
+    {ΓD : Set V} (hΓD : MeasurableSet ΓD) (f : L²[Ω])
+    {gD : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓD)}
+    (gN : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN[ΓD]))
+    {u : H₁[Ω]} (hu : isWeakPoissonSolution Ω
+      (poissonBoundaryTrace (M.triangulation.traceFamily hI) ΓD)
+      (poissonBoundaryTrace (M.triangulation.traceFamily hI) ΓN[ΓD]) gD gN f u)
+    (uh : M.q1Space)
+    (v : poissonHomogeneousTraceSpace Ω
+      (poissonBoundaryTrace (M.triangulation.traceFamily hI) ΓD)) :
+    Elliptic.dirichletForm Ω (u - (uh : H₁[Ω])) v =
+      poissonRectangleResidualAction M R ΓD f gN uh v := by
+  rw [equation_1_93 τ hI hΓD f gN hu uh (triangleQ1H2 M uh) (triangleQ1H2_lower M uh) v]
+  simp only [poissonResidualAction, poissonRectangleResidualAction, Finset.sum_sub_distrib]
+  apply congrArg₂ (· - ·)
+  · exact (rectangle_load_sum M ΓD f gN uh v).symm
+  · simpa only [Fintype.sum_prod_type] using (rectangle_edge_sum M R ΓD f gN uh v).symm
+
+
+private def triangleFluxPairing (uh : M.q1Space) (v : H₁[Ω]) (e : TriSide) : ℝ :=
+  ∫ x, triangulationOutwardFlux τ (triangleQ1H2 M uh) e.1 x *
+    M.triangulation.elemTraceL 2 p₂ e.1 v x ∂λ△[e]
+
+omit [Fintype I] in
+private theorem triangleQ1_cellGreen (uh : M.q1Space) (v : H₁[Ω]) (t : M.triangulation.elems) :
+    Elliptic.dirichletForm (M.triangulation.Kopens t)
+      (triangulationRestrictH1 τ t (uh : H₁[Ω])) (triangulationRestrictH1 τ t v) =
+      ∑ a : Fin 3, triangleFluxPairing M uh v (t, a) := by
+  let F := M.triangulation.elemTraceFamily t
+  let w := triangleQ1H2 M uh t
+  let z := triangulationRestrictH1 τ t v
+  let r : V → ℝ := F.normalTrace w
+  let g : Lp ℝ 2 (M.triangulation.elemBoundaryData t).σ := F.traceL 2 p₂ z
+  have h := greenPoisson_h2 F w z
+  change Elliptic.dirichletForm (M.triangulation.Kopens t) (transportLowerOrder w) z = _ at h
+  rw [triangleQ1H2_lower M uh t, poissonWeakLoad_apply, triangleQ1H2_laplacian M uh t, neg_zero,
+    Elliptic.load_apply_inner, inner_zero_left, zero_add, L2.inner_eq_integral_mul] at h
+  rw [h]
+  have hpair : (∫ x, (F.memLp_normalTrace w).toLp r x * g x ∂(M.triangulation.elemBoundaryData t).σ) =
+      ∫ x, r x * g x ∂(M.triangulation.elemBoundaryData t).σ :=
+    integral_congr_ae ((F.memLp_normalTrace w).coeFn_toLp.mul Filter.EventuallyEq.rfl)
+  change (∫ x, (F.memLp_normalTrace w).toLp r x * g x ∂(M.triangulation.elemBoundaryData t).σ) = _
+  rw [hpair]
+  have hi := (F.memLp_normalTrace w).integrable_mul (Lp.memLp g)
+  have he (a : Fin 3) : Integrable (fun x => r x * g x) (cellEdgeMeasure τ t a) :=
+    hi.mono_measure (edgeMeasure_le_triangleBoundaryMeasure t.val a)
+  rw [Fin.sum_univ_three]
+  exact integral_triangleBoundaryMeasure (he 0) (he 1) (he 2)
+
+private def poissonEnergyDensity (uh v : H₁[Ω]) (x : V) : ℝ :=
+  ∑ j : Fin 2, weakDeriv uh (MultiIndexLE.single j) x *
+    weakDeriv v (MultiIndexLE.single j) x
+
+private theorem poissonEnergyDensity_integrable (uh v : H₁[Ω]) :
+    Integrable (poissonEnergyDensity uh v) μ[Ω] :=
+  integrable_finsetSum _ fun j _ =>
+    (Lp.memLp (weakDeriv uh (MultiIndexLE.single j))).integrable_mul
+      (Lp.memLp (weakDeriv v (MultiIndexLE.single j)))
+
+private theorem dirichletForm_restrict_eq_integral (uh v : H₁[Ω]) (D : Opens V) (hD : D ≤ Ω) :
+    Elliptic.dirichletForm D
+      (restrictL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 volume hD uh)
+      (restrictL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 volume hD v) =
+      ∫ x, poissonEnergyDensity uh v x ∂μ[D] := by
+  rw [Elliptic.dirichletForm_apply]
+  refine integral_congr_ae ?_
+  filter_upwards [ae_all_iff.2 (fun j : Fin 2 =>
+    weakDeriv_restrictL hD uh (MultiIndexLE.single j)), ae_all_iff.2 (fun j : Fin 2 =>
+    weakDeriv_restrictL hD v (MultiIndexLE.single j))] with x hu hv
+  exact Finset.sum_congr rfl fun j _ => congrArg₂ (· * ·) (hu j) (hv j)
+
+/-- **Equation (1.90)** of [elman2014finite]. The global energy pairing is the
+sum of its restrictions to the actual open rectangular cells. -/
+theorem poissonRectangleDirichletForm_eq_sum (uh v : H₁[Ω]) :
+    Elliptic.dirichletForm Ω uh v = ∑ i,
+      Elliptic.dirichletForm C°[i] (poissonRectangleRestrictH1 M i uh)
+        (poissonRectangleRestrictH1 M i v) := by
+  have hμ : μ[Ω] = ∑ i, μ[C°[i]] :=
+    (Measure.restrict_congr_set M.ae_union).symm.trans
+      ((Measure.restrict_iUnion_ae M.pairwise_disjoint.aedisjoint
+        (fun i => (M.cells i).cell.isOpen.measurableSet.nullMeasurableSet)).trans
+        (Measure.sum_fintype _))
+  have hi := poissonEnergyDensity_integrable uh v
+  have hp := integral_finsetSum_measure (μ := fun i => μ[C°[i]])
+    (fun i (_ : i ∈ (Finset.univ : Finset I)) =>
+      hi.mono_measure (Measure.restrict_mono (M.cell_le i) le_rfl))
+  simp only [poissonRectangleRestrictH1, dirichletForm_restrict_eq_integral]
+  rw [Elliptic.dirichletForm_apply]
+  change (∫ x, poissonEnergyDensity uh v x ∂μ[Ω]) = _
+  rw [hμ]
+  exact hp
+
+omit [Fintype I] in
+open Classical in
+private theorem rectangle_dirichletForm_eq_sum (uh v : H₁[Ω]) (i : I) :
+    Elliptic.dirichletForm C°[i] (poissonRectangleRestrictH1 M i uh) (poissonRectangleRestrictH1 M i v) =
+      ∑ t : {t : M.triangulation.elems // M.owner t = i},
+        Elliptic.dirichletForm (M.triangulation.Kopens t.val)
+          (triangulationRestrictH1 τ t.val uh) (triangulationRestrictH1 τ t.val v) := by
+  simp only [poissonRectangleRestrictH1, triangulationRestrictH1, dirichletForm_restrict_eq_integral]
+  exact rectangle_integral_eq_sum_owner M i _ (poissonEnergyDensity_integrable uh v)
+
+omit [Fintype I] in
+private theorem triangleFluxPairing_neg_of_same_owner (hI : M.triangulation.InteriorEdgesSubset)
+    (uh : M.q1Space) (v : H₁[Ω]) {t s : M.triangulation.elems} {a b : Fin 3}
+    (hp : M.triangulation.IsPartner t a s b) (ho : M.owner t = M.owner s) :
+    triangleFluxPairing M uh v (s, b) = -triangleFluxPairing M uh v (t, a) := by
+  unfold triangleFluxPairing
+  have hm : λ△[(s, b)] = λ△[(t, a)] := hp.edgeMeasure_eq
+  rw [hm, ← integral_neg]
+  refine integral_congr_ae ?_
+  filter_upwards [triangleQ1_flux_neg_of_same_owner M uh hp ho,
+    M.triangulation.traceL_partner_ae_eq hI p₂ hp v] with x hflux htrace
+  simp only [hflux, ← htrace, neg_mul]
+
+open Classical in
+private theorem sum_owner_flux_eq_sum_sides (hI : M.triangulation.InteriorEdgesSubset)
+    (uh : M.q1Space) (v : H₁[Ω]) (i : I) :
+    (∑ t : {t : M.triangulation.elems // M.owner t = i}, ∑ a : Fin 3,
+      triangleFluxPairing M uh v (t.val, a)) =
+      ∑ a : Fin 4, triangleFluxPairing M uh v (liftedSide M R (i, a)) := by
+  classical
+  let g : TriSide → ℝ := fun e => if M.owner e.1 = i then triangleFluxPairing M uh v e else 0
+  let inside : TriSide → ℝ := fun e => if M.IsPhysicalIncidence e then 0 else g e
+  let outside : TriSide → ℝ := fun e => if M.IsPhysicalIncidence e then g e else 0
+  have hg : (∑ t : {t : M.triangulation.elems // M.owner t = i}, ∑ a : Fin 3,
+      triangleFluxPairing M uh v (t.val, a)) = ∑ e, g e := by
+    rw [Fintype.sum_prod_type]
+    rw [← (Finset.sum_subtype (p := fun t : M.triangulation.elems => M.owner t = i)
+      (Finset.univ.filter (fun t => M.owner t = i)) (by simp)
+      (fun t => ∑ a : Fin 3, triangleFluxPairing M uh v (t, a))), Finset.sum_filter]
+    refine Finset.sum_congr rfl fun t _ => ?_
+    by_cases ht : M.owner t = i <;> simp [g, ht]
+  have hinside : ∑ e, inside e = 0 := by
+    have hcancel := M.triangulation.sum_interior_eq_zero_of_add_partner
+      (fun t a => inside (t, a)) (fun t a s b hp => by
+        by_cases ho : M.owner t = M.owner s
+        · have ht := (physicalIncidence_iff_of_partner M hp).not.2 (not_not.mpr ho)
+          have hs := (physicalIncidence_iff_of_partner M hp.symm).not.2 (not_not.mpr ho.symm)
+          simp only [inside, ht, hs, ite_false, g]
+          by_cases hi : M.owner s = i
+          · rw [ho, ite_eq_left hi, ite_eq_left hi, triangleFluxPairing_neg_of_same_owner M hI uh v hp ho,
+              add_neg_cancel]
+          · simp [ho, hi]
+        · simp [inside, (physicalIncidence_iff_of_partner M hp).2 ho,
+            (physicalIncidence_iff_of_partner M hp.symm).2 (Ne.symm ho)])
+    rw [← Finset.sum_filter_add_sum_filter_not Finset.univ
+      (fun e : TriSide => ¬ M.triangulation.IsBoundaryEdge e.1 e.2)]
+    rw [hcancel, zero_add]
+    refine Finset.sum_eq_zero fun e he => ?_
+    have hb := not_not.mp (Finset.mem_filter.mp he).2
+    exact ite_eq_left (Or.inl hb)
+  have hsplit (e : TriSide) : g e = outside e + inside e := by
+    by_cases hp : M.IsPhysicalIncidence e <;> simp [inside, outside, hp]
+  rw [hg, Finset.sum_congr rfl (fun e _ => hsplit e), Finset.sum_add_distrib, hinside, add_zero]
+  rw [sum_over_physical_sides M R outside (fun e he => ite_eq_right he), Fintype.sum_prod_type]
+  have hout (j : I) (a : Fin 4) : outside (liftedSide M R (j, a)) =
+      if j = i then triangleFluxPairing M uh v (liftedSide M R (j, a)) else 0 := by
+    have hp := (R.side (j, a)).property
+    unfold outside g
+    rw [ite_eq_left hp, R.owner_side (j, a)]
+  simp only [hout, Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+
+/-- **Equation (1.91)** of [elman2014finite] on each physical rectangular cell.
+The $Q_1$ volume term vanishes, and the boundary pairings use the outward
+flux and the trace of the global test on the four physical sides. -/
+theorem poissonRectangleCellGreen (hI : M.triangulation.InteriorEdgesSubset)
+    (uh : M.q1Space) (i : I) (v : H₁[Ω]) :
+    Elliptic.dirichletForm C°[i] (poissonRectangleRestrictH1 M i (uh : H₁[Ω]))
+      (poissonRectangleRestrictH1 M i v) =
+      ∑ a : Fin 4, ∫ x, poissonRectangleOutwardFlux M R uh (i, a) x *
+        poissonRectangleSideTrace M R (i, a) v x ∂poissonRectangleSideMeasure M (i, a) := by
+  classical
+  rw [rectangle_dirichletForm_eq_sum M (uh : H₁[Ω]) v i]
+  simp only [triangleQ1_cellGreen]
+  rw [sum_owner_flux_eq_sum_sides M R hI uh v i]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [← sideMeasure_eq M R (i, a)]
+  exact integral_congr_ae ((liftedSide_flux_ae M R uh (i, a)).mul Filter.EventuallyEq.rfl)
+
+/-- **Equation (1.93)** of [elman2014finite] with the energy error pairing
+written as a sum over the fitted rectangular cells. -/
+theorem poissonRectangularResidualLocalization_cellwise (hI : M.triangulation.InteriorEdgesSubset)
+    {ΓD : Set V} (hΓD : MeasurableSet ΓD) (f : L²[Ω])
+    {gD : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓD)}
+    (gN : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN[ΓD]))
+    {u : H₁[Ω]} (hu : isWeakPoissonSolution Ω
+      (poissonBoundaryTrace (M.triangulation.traceFamily hI) ΓD)
+      (poissonBoundaryTrace (M.triangulation.traceFamily hI) ΓN[ΓD]) gD gN f u)
+    (uh : M.q1Space)
+    (v : poissonHomogeneousTraceSpace Ω
+      (poissonBoundaryTrace (M.triangulation.traceFamily hI) ΓD)) :
+    (∑ i, Elliptic.dirichletForm C°[i] (poissonRectangleRestrictH1 M i (u - (uh : H₁[Ω])))
+      (poissonRectangleRestrictH1 M i v)) = poissonRectangleResidualAction M R ΓD f gN uh v := by
+  rw [← poissonRectangleDirichletForm_eq_sum M]
+  exact poissonRectangularResidualLocalization M R hI hΓD f gN hu uh v
+end Rectangular
 
 end
 end ElmanSilvesterWathen.Chapter01

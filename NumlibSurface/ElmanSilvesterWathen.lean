@@ -187,7 +187,7 @@ GMRES bound for exact invertible block preconditioning.
 | §1.2 Weak formulation | `Chapter01.Section02` | Green’s identity and trace spaces |
 | §1.3 Galerkin finite elements | `Chapter01.Section03` | Assembly, tensor and simplex elements |
 | §1.4 Implementation | `Chapter01.Section04` | Element maps, assembly, and quadrature |
-| §1.5 Error theory | `Chapter01.Section05`, `Chapter01.EstimatorDefinitions`, `Chapter01.ResidualLocalization` | Galerkin error, estimator effectivity, and triangular P₁ residual localization |
+| §1.5 Error theory | `Chapter01.Section05`, `Chapter01.EstimatorDefinitions`, `Chapter01.ResidualLocalization` | Galerkin error, estimator effectivity, and triangular P₁ and fitted rectangular Q₁ residual localization |
 | §1.6 Matrix properties | `Chapter01.Section06` | Stiffness, mass, and diagonal scaling |
 | §2.1 The conjugate gradient method | `Chapter02.Section01`, `Chapter02.KrylovCorrection` | CG bounds and exact Krylov correction |
 | §2.2 Preconditioning | `Chapter02.Section02` | PCG, splittings, and incomplete Cholesky |
@@ -261,6 +261,9 @@ GMRES bound for exact invertible block preconditioning.
   hypotheses are proved for bounded $C^1$ domains and triangulated polygons without slits.
 * **Lemma 1.5** (reading). The trace estimate uses the $H^1$ norm. Smooth boundary
   cutoffs rule out a bounded extension of classical restriction from $L^2(\Omega)$.
+* **Equations (1.93)–(1.94)** (correction). In the subtractive residual convention,
+  the natural boundary residual is the outward trial flux minus the prescribed flux.
+  The fitted rectangular localization uses matching full sides in a triangular refinement.
 * **Algorithm 2.1** (reading). The sequence is constant after exact convergence.
 * **Equation (2.11)** (reading). The relative error is zero for an exact initial iterate by
   total division. The spectral bound uses an infimum.
