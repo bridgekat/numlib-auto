@@ -44,11 +44,6 @@ source = 'elman2014finite, Theorem 2.7, (2.49), (2.53)–(2.54)'
 
 [[node]]
 id = 'lemma_2_8'
-kind = 'theorem'
-desc = '''
-On a quasi-uniform shape-regular 2D mesh, for f_h∈S₀^h, set f_i=∫Ω f_hφ_i and let c>0 be the uniform constant of Q≥c h²I in (1.116). Then h‖f_h‖_{L²}≤‖f‖₂/√c. Use f=Q f̂ and the SPD mass eigenvalue bound, not the nodal coefficient vector in place of f.
-'''
-deps = ["poissonEnergyNorm"]
 source = 'elman2014finite, Lemma 2.8'
 
 [[node]]
@@ -62,12 +57,15 @@ source = 'elman2014finite, Theorem 2.9, (2.54)'
 
 [[node]]
 id = 'theorem_2_10'
-kind = 'theorem'
-desc = '''
-For M_h=θ_h I with θ_h>0 uniformly bounded in 2D, SPD A_h and σ(I−A_h/θ_h)⊆[−σ,1], 0≤σ<1 independent of h, establish the smoothing property with η(k)² bounded by max{θ_h/(2ke), θ_h σ^{2k}(1+σ)} for k≥1, using the uniform upper bound for θ_h to choose η. Explicitly record the implicit scaling assumption required for h-uniformity. In 3D assume θ_h=O(h) to obtain (2.57).
-'''
-deps = ["poissonSmoothingProperty"]
-source = 'elman2014finite, Theorem 2.10, (2.53)'
+source = 'elman2014finite, Theorem 2.10, (2.53), (2.57)'
+
+[[node]]
+id = 'poissonJacobi_smoothing_sq'
+source = 'elman2014finite, Theorem 2.10, squared smoothing bound in the proof'
+
+[[node]]
+id = 'corollary_2_11_of_spectral_interval'
+source = 'elman2014finite, Corollary 2.11, under the enclosure of Theorem 2.10'
 
 [[node]]
 id = 'corollary_2_11'
@@ -79,21 +77,24 @@ source = 'elman2014finite, §2.5.1, (2.55)–(2.56)'
 
 [[node]]
 id = 'proposition_2_12'
-kind = 'theorem'
-desc = '''
-For the uniform square Q₁ family and high frequencies r>n/2 or s>n/2, the mesh-uniform Fourier smoothing factor sup |1−λ/θ| is minimized at θ*=3=(9/8)diag(A) with factor 1/3. Prove this using the closure of the high-frequency stiffness eigenvalues, with extrema 2 and 4. A separately optimized finite-grid parameter generally depends on n.
-'''
-deps = ["poissonSquareQ1_highFrequency_bound"]
 source = 'elman2014finite, Proposition 2.12 and Problem 2.16'
 
 [[node]]
 id = 'lemma_2_13'
+source = 'elman2014finite, Lemma 2.13'
+
+[[node]]
+id = 'poissonSquareQ1Stencil_optimalDamping_eq_diag'
+source = 'elman2014finite, Proposition 2.12, diagonal scaling of the tensor stencil'
+
+[[node]]
+id = 'poissonApproximationProperty_threeDimensional'
 kind = 'theorem'
 desc = '''
-For shape-regular quasi-uniform 3D meshes with Q≥c h³I as in (1.117), h^{3/2}‖f_h‖_{L²}≤‖f‖₂/√c for f_i=∫Ωf_hφ_i. Derive the 3D approximation property (2.58) from the analogous nested Galerkin H² estimate.
+Derive (2.58) for the nested 3D Poisson hierarchy from the fine and coarse Galerkin H² error estimates and the cubic mass-to-load bound of Lemma 2.13. Trace-preserving global interpolation and uniform Galerkin error estimates are needed on the chosen 3D mesh family.
 '''
-deps = ["poissonApproximationProperty"]
-source = 'elman2014finite, Lemma 2.13'
+deps = ["poissonApproximationProperty", "lemma_2_13"]
+source = 'elman2014finite, §2.5.1, (2.58) and text following Lemma 2.13'
 
 [[node]]
 id = 'q1_brickJacobi_smoothing'
@@ -117,7 +118,7 @@ kind = 'theorem'
 desc = '''
 For nested shape-regular quasi-uniform low-order Poisson meshes in ℝ² or ℝ³ with H² regularity and the preceding uniform smoothing/approximation bounds (using stable damped Jacobi as analyzed), choose k≥k* uniform in h and level. One W-cycle contracts the finest energy error by η_ℓ uniformly below one. Use η_ℓ≤η₂+(1+η₂)η_{ℓ−1}² and η₂≤1/5 to get η_ℓ≤(5/3)η₂≤1/3. State the recurrence for the presmoothing-only proof, or account for energy-nonexpansive postsmoothing.
 '''
-deps = ["poissonWCycle", "theorem_2_7", "theorem_2_9", "lemma_2_13", "corollary_2_11"]
+deps = ["poissonWCycle", "theorem_2_7", "theorem_2_9", "poissonApproximationProperty_threeDimensional", "corollary_2_11"]
 source = 'elman2014finite, Theorem 2.14, (2.59)–(2.67) and Problem 2.18'
 
 [[node]]
@@ -126,7 +127,7 @@ kind = 'theorem'
 desc = '''
 For the H²-regular nested quasi-uniform shape-regular low-order hierarchy in ℝ² or ℝ³, a symmetric V-cycle with k=m≥1 stable damped Jacobi sweeps satisfies ‖e^{i+1}‖_A≤ρ_ℓ‖e^i‖_A with ρ_ℓ≤C/(C+k)<1 and C independent of level and mesh. Fill the multilevel energy estimate in the backbone using the Braess–Hackbusch/Brenner–Scott proof referenced in the text.
 '''
-deps = ["algorithm_2_7", "theorem_2_9", "lemma_2_13", "corollary_2_11"]
+deps = ["algorithm_2_7", "theorem_2_9", "poissonApproximationProperty_threeDimensional", "corollary_2_11"]
 source = 'elman2014finite, Theorem 2.15, (2.68)'
 
 [[node]]

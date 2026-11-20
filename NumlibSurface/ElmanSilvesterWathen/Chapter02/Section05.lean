@@ -2,6 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.Analysis.SpecialFunctions.Exp
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import Numlib.Multigrid.ModelProblem
 import Numlib.Multigrid.ResidualCycle
 import Numlib.Multigrid.TwoGrid
@@ -41,6 +43,13 @@ and inverse-defect formulas [elman2014finite].
   and the residual-coordinate inverse defect.
 * Theorem 2.7, `ElmanSilvesterWathen.Chapter02.theorem_2_7`: uniform smoothing and approximation
   imply a mesh-independent basic two-grid contraction.
+* Lemmas 2.8 and 2.13, `ElmanSilvesterWathen.Chapter02.lemma_2_8` and
+  `ElmanSilvesterWathen.Chapter02.lemma_2_13`: the lower mass bound controls the volume
+  norm of a finite element source through its load vector.
+* Theorem 2.10, `ElmanSilvesterWathen.Chapter02.theorem_2_10`: a common spectral
+  enclosure and scaled Jacobi parameter bound give mesh-uniform smoothing.
+* Proposition 2.12, `ElmanSilvesterWathen.Chapter02.proposition_2_12`: the least uniform
+  bound over high-frequency square-stencil modes is $1/3$, at damping denominator $3$.
 * Equation (2.55), `ElmanSilvesterWathen.Chapter02.q1_squareJacobi_spectrum`: scalar Jacobi
   on the square $Q_1$ tensor stencil acts on each sine mode by the stated cosine factor.
 * Section 2.5.3, `ElmanSilvesterWathen.Chapter02.amgCoarsening_partition`: the first pass
@@ -53,6 +62,11 @@ and inverse-defect formulas [elman2014finite].
   prolongation, as stated in `ElmanSilvesterWathen.Chapter02.poissonCoarseCorrection_ker`.
 * **Remark 2.6** (reading). A statement of positive definiteness needs a contraction
   or a suitable smoothing hypothesis in addition to equal sweep counts.
+* **Theorem 2.10** (implicit hypothesis). Uniformity uses a common upper bound on
+  the Jacobi denominator in two dimensions, and an upper bound proportional to $h$
+  for the scaling in (2.57).
+* **Proposition 2.12** (reading). The optimum is for a common bound across the square
+  grid family, as in Problem 2.16 and the footnote to the proposition.
 * **Section 2.5.3** (reading). Strength excludes self edges and absent entries.
   The zero-importance branch empties the undecided class after assigning it to the fine
   class. Direct interpolation retains the full row sum printed in the source, including
@@ -60,9 +74,11 @@ and inverse-defect formulas [elman2014finite].
 
 ## Not formalized
 
-* The mesh-uniform geometric approximation and scalar smoothing estimates, multilevel
-  convergence, and full multigrid work and accuracy estimates require further hypotheses.
-* The Neumann transfer kernel in (2.50) and the three-dimensional stencil are pending.
+* The geometric approximation property on general two- and three-dimensional meshes,
+  multilevel convergence, and full multigrid work and accuracy estimates are pending.
+* Identification of the square stencil with the assembled matrix and completeness
+  of its sine modes, the Neumann transfer kernel in (2.50), and the three-dimensional
+  stencil are pending.
 * AMG coverage repair, automatic multilevel construction with a stopping policy, and
   convergence estimates for algebraically smooth error are pending.
 -/
@@ -414,7 +430,7 @@ private theorem poissonSineCos_nonpos {n : ℕ} (i : Fin n)
     nlinarith [mul_le_mul_of_nonneg_right (show ((i : ℕ) : ℝ) + 1 ≤ (n : ℝ) + 1 by linarith)
       Real.pi_pos.le, mul_nonneg hn.le Real.pi_pos.le]
 
-/-- **Proposition 2.12**, finite-grid bound. At the damping denominator $	heta=3$,
+/-- **Proposition 2.12**, finite-grid bound. At the damping denominator $θ=3$,
 the absolute Jacobi factor of any tensor sine mode with a frequency at least half
 the one-dimensional cell count is at most $1/3$. -/
 theorem poissonSquareQ1_highFrequency_bound {n : ℕ} (i j : Fin n)
@@ -434,6 +450,134 @@ theorem poissonSquareQ1_highFrequency_bound {n : ℕ} (i j : Fin n)
       constructor <;> nlinarith [h.1, h.2]
   rw [abs_le]
   constructor <;> linarith [hb.1, hb.2]
+
+/-- The mesh-uniform bound for scalar Jacobi on strict high-frequency sine
+modes of the square $Q_1$ stencil. Here $n+1$ is the number of cells. -/
+def poissonSquareQ1HighFrequencyBound (θ β : ℝ) : Prop :=
+  ∀ (n : ℕ) (i j : Fin n),
+    ((n : ℝ) + 1) / 2 < ((i : ℕ) : ℝ) + 1 ∨ ((n : ℝ) + 1) / 2 < ((j : ℕ) : ℝ) + 1 →
+    |1 - ((8 - 2 * (poissonSineCos i + poissonSineCos j) -
+      4 * poissonSineCos i * poissonSineCos j) / 3) / θ| ≤ β
+
+/-- The optimal damping denominator is $9/8$ times each diagonal entry. -/
+theorem poissonSquareQ1Stencil_optimalDamping_eq_diag (n : ℕ) (i : Fin n × Fin n) :
+    (3 : ℝ) = 9 / 8 * poissonSquareQ1Stencil n i i := by
+  norm_num [poissonSquareQ1Stencil, Matrix.kronecker_apply,
+    symmTridiagonalToeplitz_apply_self]
+
+section SquareSharpness
+
+open Filter
+open scoped Topology
+
+private def poissonSquareNearHalf (k : ℕ) : Fin (2 * k + 3) := ⟨k + 2, by omega⟩
+
+private def poissonSquareLast (k : ℕ) : Fin (2 * k + 3) := ⟨2 * k + 2, by omega⟩
+
+private theorem poissonSquareLimits :
+    Tendsto (fun k : ℕ => poissonSineCos (0 : Fin (2 * k + 3))) atTop (𝓝 1) ∧
+    Tendsto (fun k : ℕ => poissonSineCos (poissonSquareNearHalf k)) atTop (𝓝 0) ∧
+    Tendsto (fun k : ℕ => poissonSineCos (poissonSquareLast k)) atTop (𝓝 (-1)) := by
+  let δ (k : ℕ) := Real.pi / (2 * (k : ℝ) + 4)
+  have hnat : Tendsto (fun k : ℕ => (k : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
+  have hden : Tendsto (fun k : ℕ => 2 * (k : ℝ) + 4) atTop atTop :=
+    (hnat.const_mul_atTop two_pos).atTop_add tendsto_const_nhds
+  have hδ : Tendsto δ atTop (𝓝 0) := by
+    have h := (tendsto_inv_atTop_zero.comp hden).const_mul Real.pi
+    simpa [δ, Function.comp_def, div_eq_mul_inv] using h
+  have hhalf : Tendsto (fun k => Real.pi / 2 + δ k) atTop (𝓝 (Real.pi / 2)) := by
+    simpa only [add_zero] using tendsto_const_nhds.add hδ
+  have hlast : Tendsto (fun k => Real.pi - δ k) atTop (𝓝 Real.pi) := by
+    simpa only [sub_zero] using tendsto_const_nhds.sub hδ
+  refine ⟨?_, ?_, ?_⟩
+  · have hh := (Real.continuous_cos.tendsto 0).comp hδ
+    rw [Real.cos_zero] at hh
+    apply hh.congr
+    intro k
+    change Real.cos (δ k) = Real.cos
+      ((((0 : Fin (2 * k + 3)) : ℕ) + 1 : ℝ) * Real.pi / (((2 * k + 3 : ℕ) : ℝ) + 1))
+    congr 1
+    simp [δ, Nat.cast_add, Nat.cast_mul]
+    ring
+  · have hh := (Real.continuous_cos.tendsto (Real.pi / 2)).comp hhalf
+    rw [Real.cos_pi_div_two] at hh
+    apply hh.congr
+    intro k
+    change Real.cos _ = Real.cos _
+    congr 1
+    simp only [poissonSquareNearHalf, δ, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
+    have hk : 0 < (2 : ℝ) * (k : ℝ) + 4 := by positivity
+    have hk' : 0 < (2 : ℝ) * (k : ℝ) + 3 + 1 := by positivity
+    field_simp [hk.ne', hk'.ne']
+    ring
+  · have hh := (Real.continuous_cos.tendsto Real.pi).comp hlast
+    rw [Real.cos_pi] at hh
+    apply hh.congr
+    intro k
+    change Real.cos _ = Real.cos _
+    congr 1
+    simp only [poissonSquareLast, δ, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
+    have hk : 0 < (2 : ℝ) * (k : ℝ) + 4 := by positivity
+    have hk' : 0 < (2 : ℝ) * (k : ℝ) + 3 + 1 := by positivity
+    field_simp [hk.ne', hk'.ne']
+    ring
+
+private theorem poissonSquareEndpointBounds {θ β : ℝ}
+    (hb : poissonSquareQ1HighFrequencyBound θ β) : |1 - 2 / θ| ≤ β ∧ |1 - 4 / θ| ≤ β := by
+  obtain ⟨hzero, hhalf, hlast⟩ := poissonSquareLimits
+  have hendpoint (m : (k : ℕ) → Fin (2 * k + 3)) (c : ℝ)
+      (hm : Tendsto (fun k => poissonSineCos (m k)) atTop (𝓝 c))
+      (hhigh : ∀ k : ℕ, (((2 * k + 3 : ℕ) : ℝ) + 1) / 2 <
+        (((m k : Fin (2 * k + 3)) : ℕ) : ℝ) + 1) :
+      |1 - ((8 - 2 * (c + 1) - 4 * c * 1) / 3) / θ| ≤ β := by
+    have hsum := (hm.add hzero).const_mul (2 : ℝ)
+    have hprod := (hm.const_mul (4 : ℝ)).mul hzero
+    have h8 : Tendsto (fun _ : ℕ => (8 : ℝ)) atTop (𝓝 8) := tendsto_const_nhds
+    have h1 : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1) := tendsto_const_nhds
+    have hq := ((h8.sub hsum).sub hprod).div_const (3 : ℝ)
+    have hfac := (h1.sub (hq.div_const θ)).abs
+    exact le_of_tendsto hfac (Eventually.of_forall fun k => hb _ _ _ (Or.inl (hhigh k)))
+  have h₁ := hendpoint poissonSquareNearHalf 0 hhalf (fun k => by
+    simp only [poissonSquareNearHalf, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
+    linarith)
+  have h₂ := hendpoint poissonSquareLast (-1) hlast (fun k => by
+    simp only [poissonSquareLast, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
+    linarith [Nat.cast_nonneg (α := ℝ) k])
+  constructor
+  · convert h₁ using 3; norm_num
+  · convert h₂ using 3; norm_num
+
+/-- **Proposition 2.12** and **Problem 2.16** of [elman2014finite].
+The smallest bound valid across all grids is $1/3$, attained only at $θ=3$.
+Two sequences of strict high modes yield the limiting stiffness factors $2$ and $4$. -/
+theorem proposition_2_12 :
+    poissonSquareQ1HighFrequencyBound 3 (1 / 3) ∧
+      ∀ {θ β : ℝ}, 0 < θ → poissonSquareQ1HighFrequencyBound θ β →
+        1 / 3 ≤ β ∧ (β ≤ 1 / 3 → θ = 3) := by
+  constructor
+  · intro n i j hhigh
+    have hh := poissonSquareQ1_highFrequency_bound i j (hhigh.elim
+      (fun h => Or.inl h.le) (fun h => Or.inr h.le))
+    convert hh using 2; ring
+  intro θ β hθ hb
+  obtain ⟨h₂, h₄⟩ := poissonSquareEndpointBounds hb
+  have hupper := (abs_le.mp h₂).2
+  have hlower := (abs_le.mp h₄).1
+  constructor
+  · by_contra! hβ
+    have h₁ : (2 / 3 : ℝ) < 2 / θ := by linarith
+    have h₂' : (4 / θ : ℝ) < 4 / 3 := by linarith
+    have h₃ := (lt_div_iff₀ hθ).1 h₁
+    have h₄' := (div_lt_iff₀ hθ).1 h₂'
+    linarith
+  · intro hβ
+    have h₁ : (2 / 3 : ℝ) ≤ 2 / θ := by linarith
+    have h₂' : (4 / θ : ℝ) ≤ 4 / 3 := by linarith
+    have h₃ := (le_div_iff₀ hθ).1 h₁
+    have h₄' := (div_le_iff₀ hθ).1 h₂'
+    linarith
+
+end SquareSharpness
 
 end SquareStencil
 
@@ -656,6 +800,291 @@ theorem poissonTwoGridResponse_transpose (A B : Matrix n n ℝ) (P : Matrix n m 
     transpose_one, transpose_transpose, transpose_nonsing_inv, hA, hD, Matrix.mul_assoc]
 
 end SymmetricResponse
+
+/-! ### Mass-to-load estimates -/
+
+section MassToLoad
+
+open Chapter01
+open scoped RealInnerProductSpace
+
+variable {d : ℕ} {Ω : TopologicalSpace.Opens (FlowSpace d)} {I : Type*}
+  [Fintype I]
+variable {S : Submodule ℝ (SobolevEuclidean d 1 2 Ω)}
+
+private theorem poissonMassLoad_eq (φ : Module.Basis I ℝ S) (a : I → ℝ) :
+    (fun i => inner ℝ (poissonVolumeValue (∑ j, a j • (φ j : SobolevEuclidean d 1 2 Ω)))
+      (poissonVolumeValue (φ i : SobolevEuclidean d 1 2 Ω))) = poissonMassMatrix φ *ᵥ a := by
+  classical
+  funext i
+  have h := poissonMassMatrix_bilinear φ a (Pi.single i (1 : ℝ))
+  simpa [dotProduct, Pi.single_apply, eq_comm] using h.symm
+
+/-- The mass-to-load inequality at an arbitrary positive scale. The mass
+quadratic form bounds the coefficient norm with constant $c s^2$. -/
+theorem poissonMass_to_load (φ : Module.Basis I ℝ S) {c s : ℝ} (hc : 0 < c) (hs : 0 < s)
+    (hmass : ∀ a : I → ℝ, c * s ^ 2 * ‖(WithLp.toLp 2 a : EuclideanSpace ℝ I)‖ ^ 2 ≤
+      a ⬝ᵥ (poissonMassMatrix φ *ᵥ a)) (a : I → ℝ) :
+    let fₕ := poissonVolumeValue (∑ j, a j • (φ j : SobolevEuclidean d 1 2 Ω))
+    let f : I → ℝ := fun i => inner ℝ fₕ (poissonVolumeValue (φ i : SobolevEuclidean d 1 2 Ω))
+    s * ‖fₕ‖ ≤ ‖(WithLp.toLp 2 f : EuclideanSpace ℝ I)‖ / Real.sqrt c := by
+  dsimp only
+  let fₕ := poissonVolumeValue (∑ j, a j • (φ j : SobolevEuclidean d 1 2 Ω))
+  let f := poissonMassMatrix φ *ᵥ a
+  let x : EuclideanSpace ℝ I := WithLp.toLp 2 a
+  let y : EuclideanSpace ℝ I := WithLp.toLp 2 f
+  rw [poissonMassLoad_eq φ a]
+  change s * ‖fₕ‖ ≤ ‖y‖ / Real.sqrt c
+  have hq : a ⬝ᵥ f = ‖fₕ‖ ^ 2 := poissonMassMatrix_quadratic φ a
+  have hm := hmass a
+  rw [hq] at hm
+  have hcoef : Real.sqrt c * s * ‖x‖ ≤ ‖fₕ‖ := by
+    apply (sq_le_sq₀ (by positivity) (norm_nonneg _)).mp
+    rw [mul_pow, mul_pow, Real.sq_sqrt hc.le]
+    exact hm
+  have hi : ⟪y, x⟫ = a ⬝ᵥ f := by
+    simp [x, y, EuclideanSpace.real_inner_eq_sum, dotProduct, mul_comm]
+  have hcs : ‖fₕ‖ ^ 2 ≤ ‖x‖ * ‖y‖ := by
+    simpa only [hi, hq, mul_comm] using
+      (le_abs_self ⟪y, x⟫).trans (abs_real_inner_le_norm y x)
+  rcases eq_or_lt_of_le (norm_nonneg fₕ) with hz | hz
+  · rw [← hz, mul_zero]
+    positivity
+  have htotal : Real.sqrt c * s * ‖fₕ‖ ^ 2 ≤ ‖fₕ‖ * ‖y‖ := calc
+    _ ≤ (Real.sqrt c * s) * (‖x‖ * ‖y‖) :=
+      mul_le_mul_of_nonneg_left hcs (by positivity)
+    _ = (Real.sqrt c * s * ‖x‖) * ‖y‖ := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right hcoef (norm_nonneg _)
+  apply (le_div_iff₀ (Real.sqrt_pos.mpr hc)).mpr
+  apply le_of_mul_le_mul_right _ hz
+  calc
+    _ = Real.sqrt c * s * ‖fₕ‖ ^ 2 := by ring
+    _ ≤ ‖fₕ‖ * ‖y‖ := htotal
+    _ = _ := by ring
+
+/-- **Lemma 2.8** of [elman2014finite]. The assumed uniform lower mass bound
+is (1.116), and the Euclidean norm uses the assembled volume load, with
+entries $(f_h, φ_i)_{L^2}$. -/
+theorem lemma_2_8 {Ω : TopologicalSpace.Opens (FlowSpace 2)}
+    {S : Submodule ℝ (SobolevEuclidean 2 1 2 Ω)} (φ : Module.Basis I ℝ S)
+    {c h : ℝ} (hc : 0 < c) (hh : 0 < h)
+    (hmass : ∀ a : I → ℝ, c * h ^ 2 * ‖(WithLp.toLp 2 a : EuclideanSpace ℝ I)‖ ^ 2 ≤
+      a ⬝ᵥ (poissonMassMatrix φ *ᵥ a)) (a : I → ℝ) :
+    let fₕ := poissonVolumeValue (∑ j, a j • (φ j : SobolevEuclidean 2 1 2 Ω))
+    let f : I → ℝ := fun i => inner ℝ fₕ (poissonVolumeValue (φ i : SobolevEuclidean 2 1 2 Ω))
+    h * ‖fₕ‖ ≤ ‖(WithLp.toLp 2 f : EuclideanSpace ℝ I)‖ / Real.sqrt c :=
+  poissonMass_to_load φ hc hh hmass a
+
+/-- **Lemma 2.13** of [elman2014finite]. The three-dimensional mass-to-load
+estimate uses the cubic lower mass bound (1.117). -/
+theorem lemma_2_13 {Ω : TopologicalSpace.Opens (FlowSpace 3)}
+    {S : Submodule ℝ (SobolevEuclidean 3 1 2 Ω)} (φ : Module.Basis I ℝ S)
+    {c h : ℝ} (hc : 0 < c) (hh : 0 < h)
+    (hmass : ∀ a : I → ℝ, c * h ^ 3 * ‖(WithLp.toLp 2 a : EuclideanSpace ℝ I)‖ ^ 2 ≤
+      a ⬝ᵥ (poissonMassMatrix φ *ᵥ a)) (a : I → ℝ) :
+    let fₕ := poissonVolumeValue (∑ j, a j • (φ j : SobolevEuclidean 3 1 2 Ω))
+    let f : I → ℝ := fun i => inner ℝ fₕ (poissonVolumeValue (φ i : SobolevEuclidean 3 1 2 Ω))
+    (h * Real.sqrt h) * ‖fₕ‖ ≤ ‖(WithLp.toLp 2 f : EuclideanSpace ℝ I)‖ / Real.sqrt c := by
+  have hscale : (h * Real.sqrt h) ^ 2 = h ^ 3 := by
+    rw [mul_pow, Real.sq_sqrt hh.le]
+    ring
+  apply poissonMass_to_load φ hc (by positivity : 0 < h * Real.sqrt h) ?_ a
+  simpa only [hscale] using hmass
+
+end MassToLoad
+/-! ### Uniform scalar Jacobi estimates -/
+
+section UniformScalarJacobi
+
+open Filter Polynomial
+open scoped Topology
+
+/-- The scalar upper bound for $(1-t)t^{2k}$ on the Jacobi enclosure
+$[-σ,1]$. At zero sweeps the bound is $1+σ$. -/
+noncomputable def poissonJacobiScalarBound (σ : ℝ) (k : ℕ) : ℝ :=
+  if k = 0 then 1 + σ
+  else max (1 / (2 * (k : ℝ) * Real.exp 1)) (σ ^ (2 * k) * (1 + σ))
+
+theorem poissonJacobiScalarBound_nonneg {σ : ℝ} (hσ : 0 ≤ σ) (k : ℕ) :
+    0 ≤ poissonJacobiScalarBound σ k := by
+  unfold poissonJacobiScalarBound
+  split
+  · linarith
+  · exact (by positivity : 0 ≤ 1 / (2 * (k : ℝ) * Real.exp 1)).trans (le_max_left _ _)
+
+/-- The maximum in Theorem 2.10 is bounded by the exponential estimate on
+$[0,1]$ and by the endpoint value on $[-σ,0]$. -/
+theorem poissonJacobiScalarBound_spec {σ t : ℝ}
+    (ht : t ∈ Set.Icc (-σ) 1) (k : ℕ) :
+    (1 - t) * t ^ (2 * k) ≤ poissonJacobiScalarBound σ k := by
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · simp [poissonJacobiScalarBound]
+    linarith [ht.1]
+  rw [poissonJacobiScalarBound, ite_eq_right hk.ne']
+  by_cases ht₀ : 0 ≤ t
+  · let q : ℝ := 1 - t
+    let m : ℕ := 2 * k
+    have hm : 0 < (m : ℝ) := by dsimp [m]; positivity
+    have hq : 0 ≤ q := sub_nonneg.mpr ht.2
+    have hpow : t ^ m ≤ Real.exp (-((m : ℝ) * q)) := by
+      have h := pow_le_pow_left₀ ht₀ (show t ≤ Real.exp (-q) by
+        simpa [q] using Real.one_sub_le_exp_neg q) m
+      rw [← Real.exp_nat_mul] at h
+      simpa [mul_neg] using h
+    have hmul : q * Real.exp (-((m : ℝ) * q)) ≤ 1 / ((m : ℝ) * Real.exp 1) := by
+      have he := Real.mul_exp_neg_le_exp_neg_one ((m : ℝ) * q)
+      apply (le_div_iff₀ (by positivity : 0 < (m : ℝ) * Real.exp 1)).2
+      have hscaled := mul_le_mul_of_nonneg_right he (Real.exp_pos 1).le
+      rw [← Real.exp_add] at hscaled
+      norm_num at hscaled
+      nlinarith only [hscaled]
+    have h : q * t ^ m ≤ 1 / ((m : ℝ) * Real.exp 1) :=
+      (mul_le_mul_of_nonneg_left hpow hq).trans hmul
+    apply h.trans ?_
+    simp [m, Nat.cast_mul]
+  · have ha : |t| ≤ σ := by rw [abs_of_neg (lt_of_not_ge ht₀)]; linarith [ht.1]
+    have hp : t ^ (2 * k) ≤ σ ^ (2 * k) := by
+      have he : t ^ (2 * k) = |t| ^ (2 * k) := by simp only [pow_mul, sq_abs]
+      rw [he]
+      exact pow_le_pow_left₀ (abs_nonneg t) ha _
+    have hh : 1 - t ≤ 1 + σ := by linarith [ht.1]
+    apply le_trans _ (le_max_right _ _)
+    rw [mul_comm (σ ^ (2 * k))]
+    exact mul_le_mul hh hp (by rw [Nat.mul_comm 2 k, pow_mul]; positivity) (by linarith)
+
+
+theorem poissonJacobiScalarBound_tendsto {σ : ℝ} (hσ : 0 ≤ σ) (hσ' : σ < 1) :
+    Tendsto (poissonJacobiScalarBound σ) atTop (𝓝 0) := by
+  have hnat : Tendsto (fun k : ℕ => (k : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
+  have hden := (hnat.const_mul_atTop two_pos).atTop_mul_const (Real.exp_pos 1)
+  have hpositive : Tendsto (fun k : ℕ => 1 / (2 * (k : ℝ) * Real.exp 1)) atTop (𝓝 0) := by
+    simpa only [one_div, Function.comp_def] using tendsto_inv_atTop_zero.comp hden
+  have hp : Tendsto (fun k : ℕ => σ ^ k) atTop (𝓝 0) :=
+    tendsto_pow_atTop_nhds_zero_of_lt_one hσ hσ'
+  have hnegative : Tendsto (fun k : ℕ => σ ^ (2 * k) * (1 + σ)) atTop (𝓝 0) := by
+    simpa only [Nat.mul_comm 2, pow_mul, zero_pow two_ne_zero, zero_mul] using
+      (hp.pow 2).mul_const (1 + σ)
+  have hmax := hpositive.max hnegative
+  rw [max_self] at hmax
+  refine hmax.congr' ?_
+  filter_upwards [eventually_ne_atTop (0 : ℕ)] with k hk
+  simp [poissonJacobiScalarBound, hk]
+
+section GeometricJacobi
+
+local notation "L" => Matrix.toEuclideanLin
+
+variable {N : Type*} [Fintype N] [DecidableEq N]
+
+private theorem poissonJacobi_hasEigenvalue {A : Matrix N N ℝ} {μ θ : ℝ}
+    (he : Module.End.HasEigenvalue (L A) μ) :
+    Module.End.HasEigenvalue (L (1 - θ⁻¹ • A)) (1 - μ / θ) := by
+  obtain ⟨v, hv⟩ := he.exists_hasEigenvector
+  refine Module.End.hasEigenvalue_of_hasEigenvector
+    (show Module.End.HasEigenvector _ _ v from ⟨Module.End.mem_eigenspace_iff.mpr ?_, hv.2⟩)
+  have hv' := Module.End.mem_eigenspace_iff.mp hv.1
+  rw [map_sub, map_smul, Matrix.toEuclideanLin_one, LinearMap.sub_apply, LinearMap.id_apply,
+    LinearMap.smul_apply, hv', smul_smul, sub_smul, one_smul, div_eq_mul_inv, mul_comm θ⁻¹ μ]
+
+private theorem norm_aeval_sq_le_energy {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {T : E →ₗ[ℝ] E}
+    (hT : T.IsSymmetricCoercive) (p : ℝ[X]) (y : E) (C₀ : ℝ)
+    (hcoeff : ∀ μ : ℝ, Module.End.HasEigenvalue T μ → p.eval μ ^ 2 ≤ C₀ * μ) :
+    ‖aeval T p y‖ ^ 2 ≤ C₀ * energyNorm T y ^ 2 := by
+  let d := Module.finrank ℝ E
+  have hd : Module.finrank ℝ E = d := rfl
+  rw [hT.isSymmetric.norm_sq_eq_sum_norm_repr_sq hd, hT.energyNorm_sq,
+    hT.isSymmetric.re_inner_apply_self_eq_sum hd, Finset.mul_sum]
+  refine Finset.sum_le_sum fun i _ => ?_
+  rw [hT.isSymmetric.repr_aeval_apply hd, norm_mul, mul_pow, ← mul_assoc]
+  rw [Real.norm_eq_abs (p.eval _), sq_abs]
+  exact mul_le_mul_of_nonneg_right
+    (hcoeff _ (hT.isSymmetric.hasEigenvalue_eigenvalues hd i)) (sq_nonneg _)
+
+/-- The squared smoothing bound in the proof of Theorem 2.10 in terms of the eigenvalues of the
+scalar Jacobi iteration matrix. -/
+theorem poissonJacobi_smoothing_sq (A : Matrix N N ℝ) (hA : A.PosDef) {θ σ : ℝ}
+    (hθ : 0 < θ)
+    (hs : ∀ t : ℝ, Module.End.HasEigenvalue (L (1 - θ⁻¹ • A)) t → t ∈ Set.Icc (-σ) 1)
+    (k : ℕ) (y : EuclideanSpace ℝ N) :
+    ‖L A (L ((1 - θ⁻¹ • A) ^ k) y)‖ ^ 2 ≤
+      (θ * poissonJacobiScalarBound σ k) * energyNorm (L A) y ^ 2 := by
+  let p : ℝ[X] := X * (1 - C θ⁻¹ * X) ^ k
+  have hp : aeval A p = A * ((1 - θ⁻¹ • A) ^ k) := by
+    simp only [p, map_mul, map_pow, map_sub, map_one, aeval_C, aeval_X, ← Algebra.smul_def]
+  have h := hA.isSymmetricCoercive_toEuclideanLin
+  rw [← toEuclideanLin_mul_apply, ← hp, toEuclideanLin_aeval]
+  apply norm_aeval_sq_le_energy h
+  intro μ he
+  have hμ : 0 < μ := by simpa using h.re_pos_of_hasEigenvalue he
+  let t := 1 - μ / θ
+  have ht : θ * (1 - t) = μ := by
+    dsimp [t]
+    field_simp
+    ring
+  have hm : μ * t ^ (2 * k) ≤ θ * poissonJacobiScalarBound σ k := calc
+    _ = θ * ((1 - t) * t ^ (2 * k)) := by rw [← mul_assoc, ht]
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (poissonJacobiScalarBound_spec (hs t (poissonJacobi_hasEigenvalue he)) k) hθ.le
+  have hval : p.eval μ = μ * t ^ k := by
+    simp [p, t, div_eq_mul_inv, mul_comm θ⁻¹ μ]
+  rw [hval, mul_pow, ← pow_mul, Nat.mul_comm k 2]
+  calc
+    _ = μ * (μ * t ^ (2 * k)) := by ring
+    _ ≤ μ * (θ * poissonJacobiScalarBound σ k) := mul_le_mul_of_nonneg_left hm hμ.le
+    _ = _ := mul_comm _ _
+
+end GeometricJacobi
+
+/-- **Theorem 2.10** of [elman2014finite], including the scaling of (2.57).
+A common spectral enclosure and a common bound $θ_i ≤ Θ s_i^2$ give one
+sequence of smoothing constants for all grids. Use $s_i=1$ in two dimensions
+and $s_i=\sqrt{h_i}$ in three dimensions. -/
+theorem theorem_2_10 {ι : Type*} {Fine : ι → Type*}
+    [∀ i, Fintype (Fine i)] [∀ i, DecidableEq (Fine i)]
+    (A : ∀ i, Matrix (Fine i) (Fine i) ℝ) (θ scale : ι → ℝ)
+    (hA : ∀ i, (A i).PosDef) (hθ : ∀ i, 0 < θ i) (hscale : ∀ i, 0 ≤ scale i)
+    {Θ σ : ℝ} (hΘ : 0 ≤ Θ) (hσ : 0 ≤ σ) (hσ' : σ < 1)
+    (hparam : ∀ i, θ i ≤ Θ * (scale i) ^ 2)
+    (hs : ∀ i (t : ℝ),
+      Module.End.HasEigenvalue (Matrix.toEuclideanLin (1 - (θ i)⁻¹ • A i)) t →
+        t ∈ Set.Icc (-σ) 1) :
+    poissonSmoothingProperty A (fun i => (θ i)⁻¹ • 1) scale
+      (fun k => Real.sqrt (Θ * poissonJacobiScalarBound σ k)) := by
+  constructor
+  · have h := (poissonJacobiScalarBound_tendsto hσ hσ').const_mul Θ
+    simpa [Function.comp_def] using (Real.continuous_sqrt.tendsto (Θ * 0)).comp h
+  intro i k y
+  rw [smul_mul_assoc, one_mul]
+  have hg := poissonJacobiScalarBound_nonneg hσ k
+  have hright : 0 ≤ Real.sqrt (Θ * poissonJacobiScalarBound σ k) * scale i *
+      energyNorm (Matrix.toEuclideanLin (A i)) y :=
+    mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (hscale i)) (Real.sqrt_nonneg _)
+  apply (sq_le_sq₀ (norm_nonneg _) hright).mp
+  calc
+    _ ≤ (θ i * poissonJacobiScalarBound σ k) *
+        energyNorm (Matrix.toEuclideanLin (A i)) y ^ 2 :=
+      poissonJacobi_smoothing_sq (A i) (hA i) (hθ i) (hs i) k y
+    _ ≤ (Θ * (scale i) ^ 2 * poissonJacobiScalarBound σ k) *
+        energyNorm (Matrix.toEuclideanLin (A i)) y ^ 2 :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (hparam i) hg) (sq_nonneg _)
+    _ = _ := by
+      rw [mul_pow, mul_pow, Real.sq_sqrt (mul_nonneg hΘ hg)]
+      ring
+
+/-- **Corollary 2.11** with the common spectral enclosure used in Theorem 2.10. -/
+theorem corollary_2_11_of_spectral_interval {N : Type*} [Fintype N] [DecidableEq N]
+    (A : Matrix N N ℝ) (hA : A.PosDef) (θ : ℝ) {σ : ℝ} (hσ : σ ≤ 1)
+    (hs : ∀ t : ℝ, Module.End.HasEigenvalue (Matrix.toEuclideanLin (1 - θ⁻¹ • A)) t →
+      t ∈ Set.Icc (-σ) 1) (k : ℕ) (y : EuclideanSpace ℝ N) :
+    energyNorm (Matrix.toEuclideanLin A) (Matrix.toEuclideanLin ((1 - θ⁻¹ • A) ^ k) y) ≤
+      energyNorm (Matrix.toEuclideanLin A) y := by
+  refine corollary_2_11 A hA θ⁻¹ (fun μ hμ => ?_) k y
+  have ht := hs _ (poissonJacobi_hasEigenvalue (θ := θ) hμ)
+  rw [abs_le, mul_comm θ⁻¹ μ, ← div_eq_mul_inv]
+  exact ⟨(neg_le_neg hσ).trans ht.1, ht.2⟩
+
+end UniformScalarJacobi
 
 /-! ### Algebraic multigrid -/
 

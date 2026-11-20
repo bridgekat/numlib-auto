@@ -78,7 +78,9 @@ CG and PCG estimates, and Neumann coefficient and mass-weighted normalization.
 The Lanczos compression and exact-arithmetic MINRES proofs give Algorithm 2.4,
 residual optimality, spectral bounds, and convergence by the grade for compatible data.
 The geometric multigrid section gives two-grid correction and conditional energy contraction,
-V- and W-cycle recursions, nested iteration, and a square-grid Jacobi smoothing bound.
+V- and W-cycle recursions, nested iteration, scaled Jacobi smoothing, and the sharp
+square-stencil high-frequency factor. The mass estimates relate volume loads to
+coefficient norms in two and three dimensions under the uniform mass comparison.
 The algebraic construction gives the first-level strength graph, coarsening pass,
 and checked direct interpolation.
 Chapter 3 gives the classical Stokes equations and four reference problems, including
