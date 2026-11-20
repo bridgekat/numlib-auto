@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesAposterioriResiduals"
+source = "elman2014finite, §3.4.2, cell volume residuals"
+
+[[node]]
+id = "stokesOutwardTraction"
+source = "elman2014finite, §3.4.2, outward stress in (3.141)"
+
+[[node]]
+id = "stokesOutwardTraction_ae_eq"
+source = "elman2014finite, §3.4.2, representative of the outward stress"
+
+[[node]]
+id = "stokesCell_viscous_pressure_green"
+source = "elman2014finite, §3.4.2, general-viscosity form of (3.141)"
+
+[[node]]
+id = "stokesCell_residual_green"
+source = "elman2014finite, §3.4.2, (3.141)"
+
+[[node]]
+id = "stokesInteriorStressResidual"
+source = "elman2014finite, §3.4.2, interior part of (3.142)"
+
+[[node]]
+id = "stokesNaturalStressResidual"
+source = "elman2014finite, §3.4.2, natural part of (3.142)"
+
+[[node]]
+id = "stokesInteriorStressResidual_add_flip"
+source = "elman2014finite, §3.4.2, sum of the half stresses"

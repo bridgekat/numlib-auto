@@ -11,3 +11,7 @@ source = "elman2014finite, Theorem 3.11, transport of the discrete stability bou
 [[node]]
 id = "existsUnique_stabilized_linearGalerkin_isometric"
 source = "elman2014finite, Theorem 3.11, stabilized approximation on a represented pair space"
+
+[[node]]
+id = "existsUnique_stabilized_quadraticGalerkin_isometric"
+source = "elman2014finite, Proposition 8.8, stabilized quadratic approximation with isometric trial carriers"

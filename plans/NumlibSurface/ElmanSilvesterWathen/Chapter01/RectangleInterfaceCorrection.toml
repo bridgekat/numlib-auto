@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangleInterfaceHatIntegral_ge_half_side"
+source = "elman2014finite, Theorem 3.11, normalization at an interface vertex"
+
+[[node]]
+id = "poissonRectangleInterfaceCorrection"
+source = "elman2014finite, Theorem 3.11, conservative scaling of the nodal hat"
+
+[[node]]
+id = "poissonRectangleInterfaceCorrection_integral"
+source = "elman2014finite, Theorem 3.11, exact correction flux"
+
+[[node]]
+id = "poissonRectangleInterfaceCorrection_gradNorm_le"
+source = "elman2014finite, Theorem 3.11, gradient cost of the correction"

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCellResiduals
 import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
 import Mathlib.Topology.MetricSpace.Contracting
 
@@ -632,43 +633,13 @@ theorem navierStokesCellResiduals_momentum_ae (A : NavierStokesL4Embedding D) (�
 The normal and the pressure trace belong to the same cell boundary data. -/
 noncomputable def navierStokesOutwardTraction {B : BoundaryData D} (T : B.TraceFamily)
     (ν : ℝ) (w : Fin 2 → H₂[D]) (p : H₁[D]) (i : Fin 2) : Lp ℝ 2 B.σ :=
-  ν • (T.memLp_normalTrace (w i)).toLp (T.normalTrace (w i)) -
-    B.mulNormalL 2 i (T.traceL 2 p₂ p)
+  stokesOutwardTraction T ν w p i
 
 theorem navierStokesOutwardTraction_ae_eq {B : BoundaryData D} (T : B.TraceFamily)
     (ν : ℝ) (w : Fin 2 → H₂[D]) (p : H₁[D]) (i : Fin 2) :
     (navierStokesOutwardTraction T ν w p i : V₂ → ℝ) =ᵐ[B.σ]
-      fun x => ν * T.normalTrace (w i) x - T.traceL 2 p₂ p x * B.ν x i := by
-  let q := (T.memLp_normalTrace (w i)).toLp (T.normalTrace (w i))
-  let r := B.mulNormalL 2 i (T.traceL 2 p₂ p)
-  filter_upwards [Lp.coeFn_sub (ν • q) r, Lp.coeFn_smul ν q,
-    (T.memLp_normalTrace (w i)).coeFn_toLp, B.coeFn_mulNormalL 2 i (T.traceL 2 p₂ p)]
-    with x hsub hsmul hq hr
-  change (ν • q - r) x = _
-  rw [hsub, Pi.sub_apply, hsmul, Pi.smul_apply, smul_eq_mul, show q x = _ from hq,
-    show r x = _ from hr, mul_comm (B.ν x i)]
-
-set_option maxHeartbeats 800000 in
-private theorem cellViscousPressureGreen {B : BoundaryData D} (T : B.TraceFamily)
-    (ν : ℝ) (w : Fin 2 → H₂[D]) (p v : H₁[D]) (i : Fin 2) :
-    -ν * Elliptic.dirichletForm D (stokesVelocityOfH2 D w i) v +
-        ⟪weakDeriv p 0, weakDeriv v (MultiIndexLE.single i)⟫_ℝ =
-      Elliptic.load D (ν • sobolevLaplacianL D (w i) - weakDeriv p (MultiIndexLE.single i)) v -
-        ⟪navierStokesOutwardTraction T ν w p i, T.traceL 2 p₂ v⟫_ℝ := by
-  have hu := Chapter01.greenPoisson_h2 T (w i) v
-  simp only [Chapter01.poissonWeakLoad_apply, Elliptic.load_apply_inner, inner_neg_left] at hu
-  change Elliptic.dirichletForm D (stokesVelocityOfH2 D w i) v = _ at hu
-  have hp : Elliptic.load D (weakDeriv p (MultiIndexLE.single i)) v +
-      ⟪weakDeriv p 0, weakDeriv v (MultiIndexLE.single i)⟫_ℝ =
-      ⟪B.mulNormalL 2 i (T.traceL 2 p₂ p), T.traceL 2 p₂ v⟫_ℝ := by
-    rw [Elliptic.load_apply, L2.inner_eq_integral_mul, L2.inner_eq_integral_mul]
-    refine (T.green 2 2 p₂ p₂ p v i).trans (integral_congr_ae ?_)
-    filter_upwards [B.coeFn_mulNormalL 2 i (T.traceL 2 p₂ p)] with x hx
-    rw [hx]
-    ring
-  simp only [navierStokesOutwardTraction, Elliptic.load_apply_inner, inner_sub_left,
-    real_inner_smul_left] at hp ⊢
-  linear_combination -ν * hu + hp
+      fun x => ν * T.normalTrace (w i) x - T.traceL 2 p₂ p x * B.ν x i :=
+  stokesOutwardTraction_ae_eq T ν w p i
 
 private theorem cellAdvection_pairing (A : NavierStokesL4Embedding D)
     (w : Fin 2 → H₂[D]) (v : H₁[D]) (i j : Fin 2) :
@@ -936,9 +907,9 @@ private theorem cellMomentumPairing (ν : ℝ) (f : Fin 2 → StokesPressure D)
       Elliptic.load C (r.1 i) s -
         cellTractionPairing mesh ν w p K i v := by
   dsimp only
-  have hG := cellViscousPressureGreen (mesh.elemTraceFamily K) ν (w K) (p K)
+  have hG := stokesCell_viscous_pressure_green (mesh.elemTraceFamily K) ν (w K) (p K)
     (navierStokesCellTest mesh K v) i
-  simp only [cellTractionPairing, navierStokesCellResiduals, Elliptic.load_apply_inner,
+  simp only [cellTractionPairing, navierStokesOutwardTraction, navierStokesCellResiduals, Elliptic.load_apply_inner,
     inner_sub_left, inner_add_left, sum_inner, real_inner_smul_left] at hG ⊢
   linear_combination hG
 

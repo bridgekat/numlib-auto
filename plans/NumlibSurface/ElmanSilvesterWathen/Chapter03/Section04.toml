@@ -111,18 +111,18 @@ source = 'elman2014finite, Remark 3.17, (3.139)–(3.140)'
 deps = ["lemma_3_15"]
 
 [[node]]
-id = 'stokesAposterioriResiduals'
-kind = 'definition'
-desc = 'Define cell momentum residual Δu_h−∇p_h for zero forcing and divergence residual div u_h. Define stress jump via (∇u_h−p_h I)n across each face with half assigned to each cell. Exterior essential contributes zero; when subtracting the exterior jump use computed traction minus prescribed traction. Derive the localized residual identity by integration by parts.'
-source = 'elman2014finite, §3.4.2, (3.141)–(3.143)'
-deps = ["stokesMixedForms"]
+id = 'stokesLocalizedResidualIdentity'
+kind = 'theorem'
+desc = 'Assemble the cell Green formulas into the two localized Stokes rows (3.143). Pair the common interior half stresses with matching traces, add the natural residual as prescribed minus computed stress, and use the vanishing essential trace.'
+source = 'elman2014finite, §3.4.2, (3.143)'
+deps = ["stokesAposterioriResiduals", "stokesRectangleStressResidual"]
 
 [[node]]
 id = 'stokesLocalEstimator'
 kind = 'definition'
 desc = 'Solve vector componentwise Poisson correction with stress residual on the Chapter 1 bubble space. Set ε_T as the L² projection of div u_h onto total-degree P₁, equal to div u_h for Q₁ rectangles. Define η_T²=‖∇e_T‖²_T+‖ε_T‖²_T and sum in quadrature.'
 source = 'elman2014finite, §3.4.2, (3.144)–(3.146)'
-deps = ["stokesAposterioriResiduals"]
+deps = ["stokesAposterioriResiduals", "stokesRectangleStressResidual"]
 
 [[node]]
 id = 'theorem_3_18'

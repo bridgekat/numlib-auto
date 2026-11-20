@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "stokesRectangleCoarseMeanZero"
+source = "elman2014finite, Theorem 3.11, coarse pressure gauge"
+
+[[node]]
+id = "existsUnique_stokesRectangleIdeal_linearApproximation"
+source = "elman2014finite, Theorem 3.11, physical quasi-optimality under discrete stability"

@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectangleStressResidual"
+source = "elman2014finite, §3.4.2, (3.142) on fitted rectangles"
+
+[[node]]
+id = "stokesRectangleStressResidual_partner"
+source = "elman2014finite, §3.4.2, interior incidence invariance"
+
+[[node]]
+id = "neg_stokesRectangleStressResidual_natural"
+source = "elman2014finite, §3.4.2, sign of the natural stress term when subtracted"
