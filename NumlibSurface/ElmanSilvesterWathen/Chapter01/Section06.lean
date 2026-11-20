@@ -6,6 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 import Mathlib.MeasureTheory.Integral.Pi
+import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Numlib.Analysis.Matrix.OperatorNorm
 
 /-!
@@ -19,14 +20,14 @@ diagonals, and the same bounds pass through assembly.
 
 For conforming P₁ triangles and axis-aligned Q₁ rectangles, the actual
 assembled mass is equivalent to the scaled coefficient norm under uniform
-shape and vertex incidence bounds. The same inequalities apply to the principal
-block on the free nodes.
+shape bounds. The vertex cap is derived from the angle floor on triangles
+and the four local corners on rectangles. The same inequalities apply to
+the principal block on the free nodes.
 
 ## Not formalized
 
-* Deriving the uniform incidence caps from shape and conformity, higher-order
-  and three-dimensional bounds, and the corresponding stiffness estimates
-  remain open.
+* Higher-order and three-dimensional mass bounds and the corresponding
+  stiffness estimates remain open.
 * The explicit uniform square-grid assembly, complete sine spectrum and exact
   extrema appear in `ElmanSilvesterWathen.Chapter02.uniformSquareQ1Spectrum` and
   its companion results. The stencil condition-number expansion (1.125) is
@@ -1116,5 +1117,362 @@ theorem planarMassScaling_submatrix {I J : Type*} [Fintype I] [Fintype J]
   exact h (P *ᵥ y)
 
 end QuasiUniformPlanarMass
+
+
+section PlanarVertexIncidence
+
+open EuclideanSpace Set
+
+local notation "Plane" => FlowSpace 2
+
+private theorem poissonNodeIncidence_eq_card {E J I : Type*} [Fintype E] [Fintype J]
+    [DecidableEq I] (ip : E → J → I) (v : I) :
+    poissonNodeIncidence ip v =
+      (Fintype.card {p : E × J // ip p.1 p.2 = v} : ℝ) := by
+  classical
+  unfold poissonNodeIncidence
+  calc
+    _ = ∑ p : E × J, (if ip p.1 p.2 = v then (1 : ℝ) else 0) :=
+      (Fintype.sum_prod_type (fun p : E × J => if ip p.1 p.2 = v then (1 : ℝ) else 0)).symm
+    _ = _ := by rw [Finset.sum_boole, Fintype.card_subtype]
+
+private def q1CornerDirection (j : Fin 4) (a : Fin 2) : ℝ :=
+  if quadrilateralVertexIndex j a = 0 then 1 else -1
+
+private def rectangleSideLength (R : PoissonRectangle) (a : Fin 2) : ℝ :=
+  ![R.width, R.height] a
+
+private theorem rectangleSideLength_pos (R : PoissonRectangle) (a : Fin 2) :
+    0 < rectangleSideLength R a := by
+  fin_cases a
+  · exact R.width_pos
+  · exact R.height_pos
+
+private theorem rectangle_corner_coordinate (R : PoissonRectangle) (j : Fin 4) (a : Fin 2) :
+    R.vertex j a = R.center a - q1CornerDirection j a * (rectangleSideLength R a / 2) := by
+  change (R.linearPart (poissonReferenceTensorNode q1Axis (quadrilateralVertexIndex j)) +
+    R.center) a = _
+  rw [PiLp.add_apply, R.linearPart_apply]
+  have hnode (a : Fin 2) :
+      poissonReferenceTensorNode q1Axis (quadrilateralVertexIndex j) a =
+        -q1CornerDirection j a := by
+    change q1Axis (quadrilateralVertexIndex j a) = _
+    unfold q1CornerDirection
+    generalize quadrilateralVertexIndex j a = i
+    fin_cases i <;> norm_num [q1Axis]
+  rw [hnode]
+  have he (a : Fin 2) :
+      (![R.width / 2, R.height / 2] : Fin 2 → ℝ) a = rectangleSideLength R a / 2 := by
+    fin_cases a <;> rfl
+  rw [he]
+  ring
+
+private theorem rectangle_step_inside (R : PoissonRectangle) (j : Fin 4) (t : Fin 2 → ℝ)
+    (ht : ∀ a, 0 < t a ∧ t a < rectangleSideLength R a) {x : Plane}
+    (hx : ∀ a, x a = R.vertex j a + q1CornerDirection j a * t a) :
+    x ∈ (R.cell : Set Plane) := by
+  have hcoord (a : Fin 2) : R.center a - rectangleSideLength R a / 2 < x a ∧
+      x a < R.center a + rectangleSideLength R a / 2 := by
+    rw [hx, rectangle_corner_coordinate]
+    obtain ⟨hp, hu⟩ := ht a
+    unfold q1CornerDirection
+    split_ifs <;> constructor <;> linarith
+  change x ∈ (EuclideanSpace.rect _ _ _ _ : Set Plane)
+  rw [EuclideanSpace.mem_rect]
+  exact ⟨(hcoord 0).1, (hcoord 0).2, (hcoord 1).1, (hcoord 1).2⟩
+
+private theorem rectangle_same_corner_intersects {R S : PoissonRectangle} {j : Fin 4}
+    (h : R.vertex j = S.vertex j) :
+    ∃ x ∈ (R.cell : Set Plane), x ∈ (S.cell : Set Plane) := by
+  let t (a : Fin 2) := min (rectangleSideLength R a) (rectangleSideLength S a) / 2
+  have hpos (a : Fin 2) : 0 < t a := half_pos (lt_min (rectangleSideLength_pos R a)
+    (rectangleSideLength_pos S a))
+  let x : Plane := WithLp.toLp 2 (fun a => R.vertex j a + q1CornerDirection j a * t a)
+  refine ⟨x, rectangle_step_inside R j t (fun a => ⟨hpos a, ?_⟩) (fun a => rfl),
+    rectangle_step_inside S j t (fun a => ⟨hpos a, ?_⟩) (fun a => ?_)⟩
+  · dsimp [t]
+    linarith [min_le_left (rectangleSideLength R a) (rectangleSideLength S a),
+      rectangleSideLength_pos R a]
+  · dsimp [t]
+    linarith [min_le_right (rectangleSideLength R a) (rectangleSideLength S a),
+      rectangleSideLength_pos S a]
+  · change R.vertex j a + _ = S.vertex j a + _
+    rw [h]
+
+attribute [local instance] PoissonRectangleQ1Mesh.vertexFintype
+
+open scoped Classical in
+/-- A physical rectangular vertex is incident to at most four cells. Two
+cells with the same local corner there would have overlapping interiors. -/
+theorem poissonQ1NodeIncidence_le_four {D : Opens Plane} {E : Type*} [Fintype E]
+    (M : PoissonRectangleQ1Mesh D E) (v : M.Vertex) :
+    poissonNodeIncidence (poissonQ1MassNode M) v ≤ 4 := by
+  rw [poissonNodeIncidence_eq_card]
+  let G := {p : E × Fin 4 // poissonQ1MassNode M p.1 p.2 = v}
+  let slot : G → Fin 4 := fun p => p.val.2
+  have hinj : Function.Injective slot := by
+    intro p q hslot
+    have hcorner : p.val.2 = q.val.2 := hslot
+    have hp := congrArg Subtype.val (p.property.trans q.property.symm)
+    change (M.cells p.val.1).vertex p.val.2 = (M.cells q.val.1).vertex q.val.2 at hp
+    rw [← hcorner] at hp
+    have hcell : p.val.1 = q.val.1 := by
+      by_contra hne
+      obtain ⟨x, hx, hx'⟩ := rectangle_same_corner_intersects hp
+      exact Set.disjoint_left.mp (M.pairwise_disjoint hne) hx hx'
+    exact Subtype.ext (Prod.ext hcell hcorner)
+  have hb := Fintype.card_le_of_injective slot hinj
+  simpa only [Fintype.card_fin, Nat.cast_ofNat] using (Nat.cast_le.mpr hb : (Fintype.card G : ℝ) ≤
+    (Fintype.card (Fin 4) : ℝ))
+
+open scoped Classical in
+/-- Proposition 1.30 for the conforming rectangular $Q_1$ basis with its
+incidence cap obtained from the rectangle partition. -/
+theorem proposition_1_30_rectangular {D : Opens Plane} {E : Type*} [Fintype E] [Nonempty E]
+    (M : PoissonRectangleQ1Mesh D E) {β hmin : ℝ} (hβ : 0 < β) (hmin₀ : 0 ≤ hmin)
+    (hsize : ∀ e, hmin ≤ (M.cells e).size) (hshape : ∀ e, (M.cells e).aspect ≤ β)
+    (x : M.Vertex → ℝ) :
+    let Q := poissonMassMatrix (poissonQ1MassBasis M)
+    (1 / (36 * β)) * hmin ^ 2 * (x ⬝ᵥ x) ≤ x ⬝ᵥ (Q *ᵥ x) ∧
+    x ⬝ᵥ (Q *ᵥ x) ≤ M.meshSize ^ 2 * (x ⬝ᵥ x) := by
+  simpa only [div_self (by norm_num : (4 : ℝ) ≠ 0), one_mul] using
+    proposition_1_30_q1 M hβ hmin₀ hsize hshape (poissonQ1NodeIncidence_le_four M) x
+
+open scoped Classical in
+/-- Equation (1.116) on conforming quasi-uniform rectangular families. The
+common upper constant is one, and cell incidence follows from the mesh. -/
+theorem quasiUniformMassBounds_rectangular {G : Type*} {D : Opens Plane} {I : G → Type*}
+    [∀ g, Fintype (I g)] [∀ g, Nonempty (I g)]
+    (M : ∀ g, PoissonRectangleQ1Mesh D (I g))
+    (hshape : definition_1_18 (fun g => (M g).cells)) {ρ : ℝ} (hρ : 0 < ρ)
+    (hsize : ∀ g e, ρ * (M g).meshSize ≤ ((M g).cells e).size) :
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ g (x : (M g).Vertex → ℝ),
+      let Q := poissonMassMatrix (poissonQ1MassBasis (M g))
+      c * (M g).meshSize ^ 2 * (x ⬝ᵥ x) ≤ x ⬝ᵥ (Q *ᵥ x) ∧
+      x ⬝ᵥ (Q *ᵥ x) ≤ C * (M g).meshSize ^ 2 * (x ⬝ᵥ x) :=
+  quasiUniformMassBounds_q1 M hshape hρ hsize (by norm_num : (0 : ℝ) < 4)
+    (fun g => poissonQ1NodeIncidence_le_four (M g))
+
+open scoped Pointwise ENNReal
+
+private noncomputable def incidenceTriangleSize {D : Opens Plane} (T : Triangulation D)
+    (e : T.elems) : ℝ :=
+  poissonTriangleSize (poissonTriangleSimplex T e)
+
+private theorem incidenceTriangleSize_pos {D : Opens Plane} (T : Triangulation D) (e : T.elems) :
+    0 < incidenceTriangleSize T e := by
+  let Δ := poissonTriangleSimplex T e
+  have hd : 0 < dist (Δ.points 0) (Δ.points 1) :=
+    dist_pos.mpr (Δ.independent.injective.ne (by decide : (0 : Fin 3) ≠ 1))
+  exact hd.trans_le (Δ.dist_le_diam _ _)
+
+private theorem triangle_shrink_at_vertex {D : Opens Plane} (T : Triangulation D) (e : T.elems)
+    {v y : Plane} (hv : v ∈ T.closedK e) (hy : y ∈ T.K e)
+    {s : ℝ} (hs : 0 < s) (hs' : s ≤ 1) : v + s • (y - v) ∈ T.K e := by
+  rcases lt_or_eq_of_le hs' with hs₁ | rfl
+  · have hc : v ∈ closure (T.K e) := by rwa [T.closure_K]
+    have hi : y ∈ interior (T.K e) := by rwa [(T.isOpen_K e).interior_eq]
+    have he := (T.convex_K e).openSegment_closure_interior_subset_interior hc hi
+    refine interior_subset (he ⟨1 - s, s, sub_pos.mpr hs₁, hs, by ring, ?_⟩)
+    rw [sub_smul, one_smul, smul_sub]
+    abel
+  · simpa using hy
+
+private noncomputable def incidenceNormalizedTriangle {D : Opens Plane} (T : Triangulation D)
+    (e : T.elems) (v : Plane) : Set Plane :=
+  (fun y => (incidenceTriangleSize T e)⁻¹ • (y - v)) '' T.K e
+
+private theorem incidenceNormalizedTriangle_open {D : Opens Plane} (T : Triangulation D)
+    (e : T.elems) (v : Plane) : IsOpen (incidenceNormalizedTriangle T e v) := by
+  have hopen : IsOpenMap (fun y : Plane => (incidenceTriangleSize T e)⁻¹ • (y - v)) :=
+    (isOpenMap_smul₀ (inv_ne_zero (incidenceTriangleSize_pos T e).ne')).comp
+      (Homeomorph.subRight v).isOpenMap
+  exact hopen _ (T.isOpen_K e)
+
+private theorem incidenceNormalizedTriangle_subset_ball {D : Opens Plane} (T : Triangulation D)
+    (e : T.elems) {v : Plane} (hv : v ∈ T.closedK e) :
+    incidenceNormalizedTriangle T e v ⊆ Metric.closedBall (0 : Plane) 1 := by
+  rintro _ ⟨y, hy, rfl⟩
+  have hh := incidenceTriangleSize_pos T e
+  have hd : dist y v ≤ incidenceTriangleSize T e := by
+    have ha := Metric.dist_le_diam_of_mem (T.isCompact_closedK e).isBounded
+      (T.K_subset_closedK e hy) hv
+    rw [← T.closure_K, Metric.diam_closure, ← poissonTriangleSize_eq_diam_K T e] at ha
+    exact ha
+  rw [Metric.mem_closedBall, dist_zero_right, norm_smul,
+    Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr hh.le), ← dist_eq_norm]
+  exact (mul_le_mul_of_nonneg_left hd (inv_nonneg.mpr hh.le)).trans_eq (inv_mul_cancel₀ hh.ne')
+
+private theorem openTriangle_measureReal_eq_area {D : Opens Plane} (T : Triangulation D)
+    (e : T.elems) :
+    volume.real (T.K e) = poissonTriangleArea (poissonTriangleSimplex T e) := by
+  have hn : volume (frontier (T.K e)) = 0 := volume_frontier_openTriangle _ _ _
+  rw [frontier, (T.isOpen_K e).interior_eq, T.closure_K] at hn
+  change volume.real (T.K e) = volume.real (T.closedK e)
+  exact measureReal_congr (ae_eq_set.2 ⟨by simp [sdiff_eq_empty.mpr (T.K_subset_closedK e)], hn⟩)
+
+private theorem incidenceNormalizedTriangle_area {D : Opens Plane} (T : Triangulation D)
+    (e : T.elems) (v : Plane) :
+    volume.real (incidenceNormalizedTriangle T e v) =
+      ((incidenceTriangleSize T e)⁻¹) ^ 2 * poissonTriangleArea (poissonTriangleSimplex T e) := by
+  let h := incidenceTriangleSize T e
+  have he : incidenceNormalizedTriangle T e v = h⁻¹ • ((fun y : Plane => y + -v) '' T.K e) := by
+    change (fun y : Plane => h⁻¹ • (y - v)) '' T.K e =
+      (fun z : Plane => h⁻¹ • z) '' ((fun y : Plane => y + -v) '' T.K e)
+    rw [Set.image_image]
+    simp only [sub_eq_add_neg]
+  rw [he, measureReal_def, Measure.addHaar_smul, image_add_right, measure_preimage_add_right,
+    finrank_euclideanSpace_fin, abs_of_nonneg (sq_nonneg _),
+    ENNReal.toReal_mul, ENNReal.toReal_ofReal (sq_nonneg _), ← measureReal_def,
+    openTriangle_measureReal_eq_area]
+
+private theorem incidenceNormalizedTriangle_disjoint {D : Opens Plane} (T : Triangulation D)
+    {e f : T.elems} (hne : e ≠ f) {v : Plane} (he : v ∈ T.closedK e) (hf : v ∈ T.closedK f) :
+    Disjoint (incidenceNormalizedTriangle T e v) (incidenceNormalizedTriangle T f v) := by
+  rw [Set.disjoint_left]
+  rintro z ⟨x, hx, hz⟩ ⟨y, hy, hz'⟩
+  let a := incidenceTriangleSize T e
+  let b := incidenceTriangleSize T f
+  let r := min a b
+  have ha : 0 < a := incidenceTriangleSize_pos T e
+  have hb : 0 < b := incidenceTriangleSize_pos T f
+  have hr : 0 < r := lt_min ha hb
+  have hza : (r / a) • (x - v) = r • z := by
+    rw [← hz, smul_smul, div_eq_mul_inv]
+  have hzb : (r / b) • (y - v) = r • z := by
+    rw [← hz', smul_smul, div_eq_mul_inv]
+  have hxe := triangle_shrink_at_vertex T e he hx (div_pos hr ha)
+    ((div_le_one ha).2 (min_le_left a b))
+  have hyf := triangle_shrink_at_vertex T f hf hy (div_pos hr hb)
+    ((div_le_one hb).2 (min_le_right a b))
+  rw [hza] at hxe
+  rw [hzb] at hyf
+  exact Set.disjoint_left.mp (T.pairwise_disjoint_K hne) hxe hyf
+
+open scoped Classical in
+/-- A uniform lower angle bound gives a uniform vertex incidence cap. Normalize
+the incident triangles to unit diameter about the common vertex. Their open
+images are disjoint in the unit disk and each has area at least `sin θ / 4`. -/
+theorem poissonP1NodeIncidence_le_of_minAngle {D : Opens Plane} (T : Triangulation D)
+    {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 3)
+    (hangle : ∀ e : T.elems, θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex T e))
+    (v : p1MassNode T) :
+    poissonNodeIncidence (triangleGlobalNode T (conformingTriangleP1 T).node) v ≤
+      4 * Real.pi / Real.sin θ := by
+  let ip := triangleGlobalNode T (conformingTriangleP1 T).node
+  let G := {p : T.elems × Fin 3 // ip p.1 p.2 = v}
+  let K (p : G) := incidenceNormalizedTriangle T p.val.1 v.val
+  have hv (p : G) : v.val ∈ T.closedK p.val.1 := by
+    have hn : trianglePhysicalNode T (conformingTriangleP1 T).node p.val.1 p.val.2 = v.val :=
+      congrArg Subtype.val p.property
+    rw [← hn]
+    change T.linearPart p.val.1 (referenceTriangleVertex p.val.2) + p.val.1.val 0
+      ∈ T.closedK p.val.1
+    rw [T.affine_referenceTriangleVertex]
+    exact T.vertex_mem_closedK _ _
+  have hd : Pairwise (fun p q => Disjoint (K p) (K q)) := by
+    intro p q hpq
+    apply incidenceNormalizedTriangle_disjoint T _ (hv p) (hv q)
+    intro h
+    apply hpq
+    have hi : ip p.val.1 p.val.2 = ip q.val.1 q.val.2 := p.property.trans q.property.symm
+    rw [← h] at hi
+    have hj := triangleGlobalNode_injective (conformingTriangleP1 T) p.val.1 hi
+    exact Subtype.ext (Prod.ext h hj)
+  have hs (p : G) : K p ⊆ Metric.closedBall (0 : Plane) 1 :=
+    incidenceNormalizedTriangle_subset_ball T _ (hv p)
+  have hmeas (p : G) : MeasurableSet (K p) :=
+    (incidenceNormalizedTriangle_open T _ _).measurableSet
+  have hball : volume (Metric.closedBall (0 : Plane) 1) ≠ ∞ := by
+    simp
+  have hfin (p : G) : volume (K p) ≠ ∞ :=
+    ne_top_of_le_ne_top hball (measure_mono (hs p))
+  have hsum : (∑ p, volume.real (K p)) ≤ Real.pi := by
+    rw [← measureReal_iUnion_fintype hd hmeas hfin]
+    calc
+      _ ≤ volume.real (Metric.closedBall (0 : Plane) 1) :=
+        measureReal_mono (iUnion_subset hs) hball
+      _ = _ := by simp [measureReal_def, Real.pi_nonneg]
+  have ha (p : G) : Real.sin θ / 4 ≤ volume.real (K p) := by
+    let Δ := poissonTriangleSimplex T p.val.1
+    let h := incidenceTriangleSize T p.val.1
+    have hh : 0 < h := incidenceTriangleSize_pos T p.val.1
+    have hn : Real.sin θ ≤ Real.sin (poissonTriangleMinAngle Δ) :=
+      Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos])
+        ((poissonTriangleMinAngle_le_pi_div_three Δ).trans (by linarith [Real.pi_pos]))
+        (hangle p.val.1)
+    have ht : h ^ 2 * (Real.sin θ / 4) ≤ poissonTriangleArea Δ := by
+      calc
+        _ = h ^ 2 / 4 * Real.sin θ := by ring
+        _ ≤ h ^ 2 / 4 * Real.sin (poissonTriangleMinAngle Δ) :=
+          mul_le_mul_of_nonneg_left hn (by positivity)
+        _ ≤ _ := (proposition_1_14 Δ).1
+    dsimp only [K]
+    rw [incidenceNormalizedTriangle_area, inv_pow, ← div_eq_inv_mul]
+    exact (le_div_iff₀ (sq_pos_of_pos hh)).2 (by simpa only [mul_comm] using ht)
+  have hcount : (Fintype.card G : ℝ) * (Real.sin θ / 4) ≤ Real.pi := by
+    simpa using (Finset.sum_le_sum (s := (Finset.univ : Finset G)) (fun p _ => ha p)).trans hsum
+  have hsθ : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [Real.pi_pos])
+  rw [poissonNodeIncidence_eq_card]
+  change (Fintype.card G : ℝ) ≤ _
+  apply (le_div_iff₀ hsθ).2
+  linarith
+
+open scoped Classical in
+/-- The triangular part of Proposition 1.30 for one conforming grid. A common
+angle floor gives both constants, and `hmin` may be the least cell diameter. -/
+theorem proposition_1_30_triangular {D : Opens Plane} (T : Triangulation D)
+    {θ hmin : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 3) (hmin₀ : 0 ≤ hmin)
+    (hsize : ∀ e : T.elems, hmin ≤ Metric.diam (T.K e))
+    (hangle : ∀ e : T.elems, θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex T e))
+    (x : p1MassNode T → ℝ) :
+    let Q := poissonMassMatrix (globalNodalBasis (conformingTriangleP1 T))
+    (Real.sin θ / 48) * hmin ^ 2 * (x ⬝ᵥ x) ≤ x ⬝ᵥ (Q *ᵥ x) ∧
+    x ⬝ᵥ (Q *ᵥ x) ≤ (4 * Real.pi / Real.sin θ / 6) * T.meshSize ^ 2 * (x ⬝ᵥ x) :=
+  proposition_1_30_p1 T hθ hθ' hmin₀ hsize hangle
+    (poissonP1NodeIncidence_le_of_minAngle T hθ hθ' hangle) x
+
+open scoped Classical in
+/-- **Proposition 1.30** of [elman2014finite] for a shape-regular conforming
+triangular family. The rectangular result is `proposition_1_30_rectangular`. -/
+theorem proposition_1_30 {G : Type*} {D : Opens Plane} (T : G → Triangulation D)
+    (hshape : definition_1_15 T) :
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ (g : G) {hmin : ℝ},
+      0 ≤ hmin → (∀ e : (T g).elems, hmin ≤ Metric.diam ((T g).K e)) →
+      ∀ x : p1MassNode (T g) → ℝ,
+      let Q := poissonMassMatrix (globalNodalBasis (conformingTriangleP1 (T g)))
+      c * hmin ^ 2 * (x ⬝ᵥ x) ≤ x ⬝ᵥ (Q *ᵥ x) ∧
+      x ⬝ᵥ (Q *ᵥ x) ≤ C * (T g).meshSize ^ 2 * (x ⬝ᵥ x) := by
+  obtain ⟨θ₀, hθ₀, ha⟩ := hshape
+  let θ := min θ₀ (Real.pi / 3)
+  have hθ : 0 < θ := lt_min hθ₀ (by positivity)
+  have hθ' : θ ≤ Real.pi / 3 := min_le_right _ _
+  have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [Real.pi_pos])
+  refine ⟨Real.sin θ / 48, 4 * Real.pi / Real.sin θ / 6, by positivity, by positivity, ?_⟩
+  intro g hmin hh hm x
+  exact proposition_1_30_triangular (T g) hθ hθ' hh hm
+    (fun e => (min_le_left _ _).trans (ha g e)) x
+
+open scoped Classical in
+/-- Equation (1.116) of [elman2014finite] for shape-regular quasi-uniform
+triangular families. The angle condition supplies the common incidence cap. -/
+theorem quasiUniformMassBounds {G : Type*} {D : Opens Plane} (T : G → Triangulation D)
+    (hshape : definition_1_15 T) (hquasi : definition_1_31 T) :
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ g (x : p1MassNode (T g) → ℝ),
+      let Q := poissonMassMatrix (globalNodalBasis (conformingTriangleP1 (T g)))
+      c * (T g).meshSize ^ 2 * (x ⬝ᵥ x) ≤ x ⬝ᵥ (Q *ᵥ x) ∧
+      x ⬝ᵥ (Q *ᵥ x) ≤ C * (T g).meshSize ^ 2 * (x ⬝ᵥ x) := by
+  obtain ⟨θ₀, hθ₀, ha⟩ := hshape
+  let θ := min θ₀ (Real.pi / 3)
+  have hθ : 0 < θ := lt_min hθ₀ (by positivity)
+  have hθ' : θ ≤ Real.pi / 3 := min_le_right _ _
+  have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [Real.pi_pos])
+  have hN : 0 < 4 * Real.pi / Real.sin θ := by positivity
+  exact quasiUniformMassBounds_p1 T ⟨θ₀, hθ₀, ha⟩ hquasi hN
+    (fun g => poissonP1NodeIncidence_le_of_minAngle (T g) hθ hθ'
+      (fun e => (min_le_left _ _).trans (ha g e)))
+
+
+end PlanarVertexIncidence
 
 end ElmanSilvesterWathen.Chapter01

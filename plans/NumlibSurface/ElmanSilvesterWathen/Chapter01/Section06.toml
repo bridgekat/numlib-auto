@@ -6,10 +6,8 @@ source = 'elman2014finite, §1.6, (1.112)–(1.114)'
 
 [[node]]
 id = 'proposition_1_30'
-kind = 'theorem'
-desc = 'Derive the common upper vertex-incidence caps from the conforming triangle geometry and from face-to-face axis-aligned rectangular geometry. Use the proved P₁ and Q₁ mass scaling statements to recover (1.115) from the textbook shape hypotheses alone.'
-source = 'elman2014finite, Proposition 1.30, (1.115)'
-deps = ["proposition_1_30_p1", "proposition_1_30_q1"]
+source = 'elman2014finite, Proposition 1.30, (1.115), shape-regular triangular families'
+
 
 [[node]]
 id = 'definition_1_31'
@@ -17,10 +15,8 @@ source = 'elman2014finite, Definition 1.31'
 
 [[node]]
 id = 'quasiUniformMassBounds'
-kind = 'theorem'
-desc = 'Discharge the common incidence caps in the proved planar quasi-uniform P₁ and Q₁ family bounds using the conforming shape hypotheses.'
-source = 'elman2014finite, §1.6, planar bound (1.116)'
-deps = ["proposition_1_30", "quasiUniformMassBounds_p1", "quasiUniformMassBounds_q1"]
+source = 'elman2014finite, §1.6, (1.116), shape-regular quasi-uniform triangular families'
+
 
 [[node]]
 id = 'quasiUniformMassBounds_spatial'
@@ -196,3 +192,23 @@ source = 'elman2014finite, §1.6, (1.116), axis-aligned Q₁ under the common in
 [[node]]
 id = 'planarMassScaling_submatrix'
 source = 'elman2014finite, §1.6, (1.114)–(1.116), homogeneous essential-node restriction'
+
+[[node]]
+id = 'poissonQ1NodeIncidence_le_four'
+source = 'elman2014finite, Problem 1.35, planar rectangular vertex incidence'
+
+[[node]]
+id = 'proposition_1_30_rectangular'
+source = 'elman2014finite, Proposition 1.30, (1.115), axis-aligned Q₁ rectangles'
+
+[[node]]
+id = 'quasiUniformMassBounds_rectangular'
+source = 'elman2014finite, §1.6, (1.116), quasi-uniform axis-aligned Q₁ families'
+
+[[node]]
+id = 'poissonP1NodeIncidence_le_of_minAngle'
+source = 'elman2014finite, Proposition 1.30 and Definition 1.15, triangular vertex incidence'
+
+[[node]]
+id = 'proposition_1_30_triangular'
+source = 'elman2014finite, Proposition 1.30, (1.115), single conforming triangular mesh'
