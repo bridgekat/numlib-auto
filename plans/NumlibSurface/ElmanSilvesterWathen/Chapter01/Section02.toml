@@ -14,7 +14,7 @@ source = 'elman2014finite, §1.2, (1.10)–(1.12)'
 
 [[node]]
 id = 'poissonEssentialTraceSpaces'
-source = 'elman2014finite, §1.2, (1.13)–(1.16)'
+source = 'elman2014finite, §1.2, (1.15)–(1.16)'
 
 [[node]]
 id = 'isWeakPoissonSolution'
@@ -22,13 +22,28 @@ source = 'elman2014finite, §1.2, (1.17)'
 
 [[node]]
 id = 'weakPoissonOfClassical'
-kind = 'theorem'
-desc = 'With regularity for Green’s identity and matching traces, a classical mixed-boundary solution is weak. The trace bound and Cauchy–Schwarz make the natural load continuous.'
 source = 'elman2014finite, §1.2, after (1.17)'
-deps = ["greenPoisson", "isWeakPoissonSolution"]
 
 [[node]]
 id = 'discontinuousLoadNoClassicalSolution'
-kind = 'theorem'
-desc = 'The step load f=1 for x>0 and f=0 for x<0 inside Ω□ cannot be the negative Laplacian of a C² function.'
 source = 'elman2014finite, §1.2, opening example'
+
+[[node]]
+id = 'poissonWeakLoad'
+source = 'elman2014finite, §1.2, right-hand side of (1.17)'
+
+[[node]]
+id = 'norm_poissonWeakLoad_le'
+source = 'elman2014finite, §1.2, after (1.12)'
+
+[[node]]
+id = 'poissonBoundaryTrace'
+source = 'elman2014finite, §1.2, (1.15)–(1.16)'
+
+[[node]]
+id = 'greenPoisson_sobolev'
+source = 'elman2014finite, §1.2, (1.8)–(1.9) and (1.17)'
+
+[[node]]
+id = 'weakPoissonOfClassicalBoundaryProblem'
+source = 'elman2014finite, §1.2, (1.1)–(1.2) and (1.17)'
