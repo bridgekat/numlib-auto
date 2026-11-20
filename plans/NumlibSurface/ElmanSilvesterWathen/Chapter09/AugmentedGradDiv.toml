@@ -1,0 +1,49 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "discreteNegativeDivergence_riesz_basis"
+source = "elman2014finite, Problem 9.4"
+
+[[node]]
+id = "discreteGradient_riesz_basis"
+source = "elman2014finite, Problem 9.4, velocity mass correction"
+
+[[node]]
+id = "discreteGradient_coefficients"
+source = "elman2014finite, Problem 9.4, velocity mass correction"
+
+[[node]]
+id = "discreteNegativeDivergence"
+source = "elman2014finite, Problem 9.4"
+
+[[node]]
+id = "discreteNegativeDivergence_pairing"
+source = "elman2014finite, Problem 9.4"
+
+[[node]]
+id = "discreteNegativeDivergence_eq_neg_of_mem"
+source = "elman2014finite, Problem 9.4, resolved divergence"
+
+[[node]]
+id = "augmentedNavierStokes_weightedGradDiv"
+source = "elman2014finite, discussion before (9.80)"
+
+[[node]]
+id = "augmentedNavierStokes_weightedGradDiv_nonneg"
+source = "elman2014finite, discussion before (9.80)"
+
+[[node]]
+id = "augmentedNavierStokes_gradDiv"
+source = "elman2014finite, discussion before (9.80), exact pressure mass"
+
+[[node]]
+id = "augmentedNavierStokes_gradDiv_of_mem"
+source = "elman2014finite, discussion before (9.80), resolved divergence"
+
+[[node]]
+id = "stokesGradDiv_eq_neg_gradient"
+source = "elman2014finite, discussion before (9.80), strong sign correction"
+
+[[node]]
+id = "augmentedNavierStokes_gradDiv_eq_neg_gradient"
+source = "elman2014finite, discussion before (9.80), strong sign correction"

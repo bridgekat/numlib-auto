@@ -239,13 +239,6 @@ source = 'elman2014finite, (9.13)'
 deps = ['pressureConvectionDiffusionCommutator']
 
 [[node]]
-id = 'discreteDivergence_riesz_basis'
-kind = 'theorem'
-desc = 'Derive the pressure and velocity Riesz systems from the L² Galerkin pairings in bases of the mixed spaces.'
-source = 'elman2014finite, Problem 9.4'
-deps = ['discretePressureCommutator']
-
-[[node]]
 id = 'p0PressureConvection_midpointFlux'
 kind = 'theorem'
 desc = 'Derive the midpoint formula from the affine normal trace of Q₁ wind on each straight element edge. Sum the two outward fluxes and keep the physical boundary and volume divergence terms.'

@@ -69,6 +69,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.MixedPCD
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.AugmentedGradDiv
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.TimeAccuracy
@@ -246,7 +247,7 @@ GMRES bound for exact invertible block preconditioning.
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
 | §9.2 Schur approximations | `Chapter09.Section02`, `Chapter09.MixedPCD` | Pressure stencils, commutators, and conforming mixed pressure operators |
 | §9.3 Solvers and performance | `Chapter09.Section03` | Pressure gauge, GMRES, and SIMPLE |
-| §9.4 Nonlinear iteration | `Chapter09.Section04` | Inexact Newton and relaxation |
+| §9.4 Nonlinear iteration | `Chapter09.Section04`, `Chapter09.AugmentedGradDiv` | Inexact Newton, relaxation, and grad–div augmentation |
 | §10.1 Reference problems | `Chapter10.Section01` | Unsteady models, ramps, circulation, and weak transfer |
 | §10.2 Temporal discretization | `Chapter10.Section02`, `Chapter10.TimeAccuracy`, `Chapter10.ThetaAccuracy` | Split stages, energy, and temporal accuracy |
 | §10.3 Iterative solvers | `Chapter10.Section03` | Oseen blocks and mass limits |
@@ -398,6 +399,10 @@ GMRES bound for exact invertible block preconditioning.
   $(0,4)\times(0,1)$ and the reported nondimensional coefficients.
 * **Equations (11.27)–(11.29)** (reading). The thermal coefficient represents
   the scaled temperature increment, matching the buoyancy factor in the momentum row.
+
+* **Problem 9.4** (correction). The Riesz gradient uses the velocity mass inverse.
+* **Section 9.4, augmented velocity equation** (correction). The positive weak grad–div
+  term has strong form `-γ ∇(div u)` when the test velocity has homogeneous trace.
 
 ## Not formalized
 
