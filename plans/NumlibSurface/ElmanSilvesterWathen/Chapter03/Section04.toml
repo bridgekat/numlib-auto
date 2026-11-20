@@ -83,13 +83,6 @@ source = 'elman2014finite, Lemma 3.15, (3.137)'
 deps = ["continuousStokesInfSup"]
 
 [[node]]
-id = 'lemma_3_16'
-kind = 'theorem'
-desc = 'For fixed-degree continuous pressures on the uniform square mesh of Lemma 3.15, h‖∇p_h‖≤C‖p_h−Π₀p_h‖ by applying the inverse bound to the cellwise fluctuation. On graded meshes use cell sizes h_T inside the sum.'
-source = 'elman2014finite, Lemma 3.16, (3.138)'
-deps = ["piecewiseConstantPressureApproximation"]
-
-[[node]]
 id = 'theorem_3_14'
 kind = 'theorem'
 desc = 'For H²-regular Stokes and shape-regular rectangular Q₁–Q₁ with c=(p_h−Π₀p_h,q_h−Π₀q_h), obtain ‖∇(u−u_h)‖+‖p−p_h‖≤C₁ h(‖D²u‖+‖∇p‖). Use weak inf-sup plus inverse estimates with local scaling to extend beyond the uniform-square proof.'

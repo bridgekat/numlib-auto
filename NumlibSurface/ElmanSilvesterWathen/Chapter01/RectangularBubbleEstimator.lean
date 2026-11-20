@@ -810,7 +810,9 @@ theorem remark_1_25 {c : ℝ} (h : (f : V → ℝ) =ᵐ[μ[(M.cells i).cell]] fu
     ⟨c, (Lp.coeFn_monoMeasureL (Measure.restrict_mono (M.cell_le i) le_rfl) f).trans h⟩
 
 
-private theorem exists_centered_rectangle_H1 (T : PoissonRectangle) (u : H[T.cell]) (a : ℝ) :
+/-- Subtracting a constant on a bounded rectangle preserves the
+gradient seminorm and subtracts that constant from the representative. -/
+theorem exists_poissonRectangle_centered_H1 (T : PoissonRectangle) (u : H[T.cell]) (a : ℝ) :
     ∃ v : H[T.cell], fn v =ᵐ[μ[T.cell]] (fun x => fn u x - a) ∧ gradNorm v = gradNorm u := by
   have ha : ContDiff ℝ 1 (fun _ : V => a) := contDiff_const
   have hm : MemSobolev (fun _ : V => a) 1 2 T.cell volume :=
@@ -838,7 +840,7 @@ theorem poissonRectangle_poincare_centered :
   let := cellMeasure_finite T
   let r := weakDeriv u 0
   let a := elementResidualMean r
-  obtain ⟨v, hv, hg⟩ := exists_centered_rectangle_H1 T u a
+  obtain ⟨v, hv, hg⟩ := exists_poissonRectangle_centered_H1 T u a
   have h0 : (∫ x, fn v x ∂μ[T.cell]) = 0 :=
     (integral_congr_ae hv).trans (integral_elementResidual_sub_mean r)
   have he : weakDeriv v 0 = r - Lp.const 2 μ[T.cell] a :=

@@ -31,7 +31,9 @@ variable {D : Opens V}
 private abbrev restrictH1 {U : Opens V} (hU : U ≤ D) (u : H[D]) : H[U] :=
   restrictL ℝ B₂ 1 2 volume hU u
 
-private theorem norm_le_of_polynomial_inverse {U : Opens V} (u : H[U]) {f : V → ℝ}
+/-- Convert an inverse estimate for the representative function into
+an inequality of physical Sobolev norms. -/
+theorem poissonGradNorm_le_of_seminorm_inverse {U : Opens V} (u : H[U]) {f : V → ℝ}
     (hf : fn u =ᵐ[μ[U]] f) {c : ℝ} (hc : 0 ≤ c)
     (h : sobolevSeminorm f 1 2 U volume ≤
       ENNReal.ofReal c * sobolevSeminorm f 0 2 U volume) :
@@ -283,7 +285,7 @@ private theorem triangle_inverse_family {G : Type*} (T : G → Triangulation D)
   have hd : ρ * M.meshSize * Real.sin θ ≤ poissonTriangleSize K *
       Real.sin (poissonTriangleMinAngle K) :=
     mul_le_mul hsize hsinle hsin.le hsizeK.le
-  have hinv := norm_le_of_polynomial_inverse t hrep
+  have hinv := poissonGradNorm_le_of_seminorm_inverse t hrep
     (div_nonneg hC (mul_nonneg hsizeK.le hsinK.le)) (hCinv K p hp)
   refine hinv.trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
   calc
@@ -294,7 +296,9 @@ private theorem triangle_inverse_family {G : Type*} (T : G → Triangulation D)
       congr 1
       ring
 
-private theorem rectangle_restrict_polynomial {E : Type*}
+/-- A conforming rectangular Q1 function is represented by a physical
+polynomial of total degree at most two on each cell. -/
+theorem poissonRectangleQ1_restrict_polynomial {E : Type*}
     (M : PoissonRectangleQ1Mesh D E) (u : M.q1Space) (e : E) :
     ∃ p : MvPolynomial (Fin 2) ℝ, p.totalDegree ≤ 2 ∧
       fn (restrictH1 (M.cell_le e) (u : H[D])) =ᵐ[μ[(M.cells e).cell]]
@@ -342,12 +346,12 @@ private theorem rectangle_inverse_family {G : Type*} {E : G → Type*}
   intro e
   let K := T.cells e
   let t := restrictH1 (T.cell_le e) (u : H[D])
-  obtain ⟨p, hp, hrep⟩ := rectangle_restrict_polynomial T u e
+  obtain ⟨p, hp, hrep⟩ := poissonRectangleQ1_restrict_polynomial T u e
   have hsize : ρ * T.meshSize ≤ K.size := hq g e
   have hsizeK : 0 < K.size := (mul_pos hρ hh).trans_le hsize
   have hb : 0 ≤ K.aspect := zero_le_one.trans (hβ₀ g e).1
   have hble : K.aspect ≤ β := (hβ₀ g e).2.trans (le_max_left _ _)
-  have hi := norm_le_of_polynomial_inverse t hrep
+  have hi := poissonGradNorm_le_of_seminorm_inverse t hrep
     (div_nonneg (mul_nonneg hC hb) hsizeK.le) (hCinv K p hp)
   refine hi.trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
   calc

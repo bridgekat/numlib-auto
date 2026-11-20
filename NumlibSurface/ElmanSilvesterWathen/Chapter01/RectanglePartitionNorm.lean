@@ -43,23 +43,29 @@ theorem poissonRectanglePartition_gradNorm_sq_sum {Ω : Opens V} {I : Type*} [Fi
   unfold poissonTriangleDerivativeSq
   rw [sobolevSeminorm_congr_ae (fn_restrictL (M.cell_le i) v)]
 
-/-- A fitted rectangular partition decomposes the squared (L^2) norm. -/
-theorem poissonRectanglePartition_L2_sq_sum {Ω : Opens V} {I : Type*} [Fintype I]
-    (M : PoissonRectanglePartition Ω I) (u : H[Ω]) :
-    ‖weakDeriv u 0‖ ^ 2 = ∑ i, ‖weakDeriv (restrictH1 (M.cell_le i) u) 0‖ ^ 2 := by
+/-- Squared (L^2) norms, including those of discontinuous functions,
+add over the fitted cells. -/
+theorem poissonRectanglePartition_LpTwo_sq_sum {Ω : Opens V} {I : Type*} [Fintype I]
+    (M : PoissonRectanglePartition Ω I) (f : Lp ℝ 2 μ[Ω]) :
+    ‖f‖ ^ 2 = ∑ i, ‖Lp.monoMeasureL (Measure.restrict_mono (M.cell_le i) le_rfl) f‖ ^ 2 := by
   let T (i : I) := (M.cells i).cell
-  let F : Lp ℝ 2 μ[Ω] := weakDeriv u 0
-  change ‖F‖ ^ 2 = _
   simp only [← real_inner_self_eq_norm_sq, L2.inner_eq_integral_mul]
   rw [← setIntegral_congr_set M.ae_union]
-  have hI : IntegrableOn (fun x : V => F x * F x) (Ω : Set V) :=
-    (Lp.memLp F).integrable_mul (Lp.memLp F)
-  change (∫ x in ⋃ j, (T j : Set V), F x * F x) = _
+  have hi : IntegrableOn (fun x : V => f x * f x) (Ω : Set V) :=
+    (Lp.memLp f).integrable_mul (Lp.memLp f)
+  change (∫ x in ⋃ j, (T j : Set V), f x * f x) = _
   rw [integral_iUnion_fintype (fun j => (T j).isOpen.measurableSet) M.pairwise_disjoint
-    (fun j => hI.mono_set (M.cell_le j))]
+    (fun j => hi.mono_set (M.cell_le j))]
   refine Finset.sum_congr rfl fun j _ => integral_congr_ae ?_
-  have h := fn_restrictL (M.cell_le j) u
+  have h := Lp.coeFn_monoMeasureL (Measure.restrict_mono (M.cell_le j) le_rfl) f
   exact h.symm.mul h.symm
+
+/-- A fitted rectangular partition decomposes the squared (L^2) norm
+of the volume values of a Sobolev function. -/
+theorem poissonRectanglePartition_L2_sq_sum {Ω : Opens V} {I : Type*} [Fintype I]
+    (M : PoissonRectanglePartition Ω I) (u : H[Ω]) :
+    ‖weakDeriv u 0‖ ^ 2 = ∑ i, ‖weakDeriv (restrictH1 (M.cell_le i) u) 0‖ ^ 2 :=
+  poissonRectanglePartition_LpTwo_sq_sum M (weakDeriv u 0)
 
 end
 end ElmanSilvesterWathen.Chapter01
