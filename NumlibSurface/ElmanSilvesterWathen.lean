@@ -19,6 +19,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleEdgeBubbleLift
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleEdgeBubbleBounds
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleEdgeResidual
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleEfficiency
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleSource
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PlanarStiffness
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
@@ -66,6 +67,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineNorm
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.ResidualProjection
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineError
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01

@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "elementResidualMeanL"
+source = "elman2014finite, Eq. (6.61) and Remark 6.10"
+
+[[node]]
+id = "elementResidualMeanProjection"
+source = "elman2014finite, Eq. (6.61) and Remark 6.10"
+
+[[node]]
+id = "elementResidualCentering"
+source = "elman2014finite, Eq. (6.61) and Remark 6.10"
+
+[[node]]
+id = "elementResidualCentering_apply"
+source = "elman2014finite, Eq. (6.61) and Remark 6.10"
+
+[[node]]
+id = "elementResidualCentering_inner_const"
+source = "elman2014finite, Eq. (6.61) and Remark 6.10"
+
+[[node]]
+id = "elementResidual_projection_norm_sq"
+source = "elman2014finite, Eq. (6.61) and Remark 6.10"
+
+[[node]]
+id = "elementResidualCentering_norm_le"
+source = "elman2014finite, Eq. (6.61) and Remark 6.10"
+
+[[node]]
+id = "elementResidualMeanProjection_norm_le"
+source = "elman2014finite, Eq. (6.61) and Remark 6.10"

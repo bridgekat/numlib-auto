@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "exists_poissonBubbleEstimator_source_lipschitz"
+source = "elman2014finite, Eqs. (1.94) and (6.64), Propositions 1.29 and 6.11"
