@@ -7,6 +7,7 @@ import Numlib.Data.Finset.Card
 import Numlib.Eigen.MinMax
 import Numlib.Eigen.Normal
 import Numlib.LinearAlgebra.Matrix.LU
+import Numlib.LinearAlgebra.Matrix.Rank
 
 /-!
 # Sylvester's law of inertia
@@ -348,6 +349,55 @@ theorem inertia_diagonal (d : n → ℝ) (hD : (diagonal fun i => (d i : 𝕜)).
     rwa [Multiset.countP_map, Multiset.countP_map] at this
   simp only [inertia]
   rw [hc (· < 0), hc (· = 0), hc (0 < ·)]
+
+/-- Inertia is additive across a real symmetric block diagonal matrix, with
+multiplicities counted separately in each block. -/
+theorem inertia_fromBlocks_zero {m : Type*} [Fintype m] [DecidableEq m]
+    {A : Matrix n n ℝ} {D : Matrix m m ℝ} (hA : A.IsHermitian) (hD : D.IsHermitian)
+    (hAD : (Matrix.fromBlocks A (0 : Matrix n m ℝ) (0 : Matrix m n ℝ) D).IsHermitian) :
+    hAD.inertia =
+      (hA.inertia.1 + hD.inertia.1, hA.inertia.2.1 + hD.inertia.2.1,
+        hA.inertia.2.2 + hD.inertia.2.2) := by
+  classical
+  have he : (Matrix.fromBlocks A (0 : Matrix n m ℝ) (0 : Matrix m n ℝ) D).charpoly.roots =
+      A.charpoly.roots + D.charpoly.roots := by
+    rw [charpoly_fromBlocks_zero₁₂, Polynomial.roots_mul
+      (mul_ne_zero A.charpoly_monic.ne_zero D.charpoly_monic.ne_zero)]
+  rw [hAD.roots_charpoly_eq_eigenvalues, hA.roots_charpoly_eq_eigenvalues,
+    hD.roots_charpoly_eq_eigenvalues] at he
+  have hc (p : ℝ → Prop) [DecidablePred p] :
+      #{i | p (hAD.eigenvalues i)} =
+        #{i | p (hA.eigenvalues i)} + #{i | p (hD.eigenvalues i)} := by
+    simpa only [Multiset.countP_add, Multiset.countP_map, Finset.card_def, Finset.filter_val,
+      Function.comp_def, RCLike.ofReal_real_eq_id, id_eq] using congrArg (Multiset.countP p) he
+  unfold inertia
+  rw [hc (· < 0), hc (· = 0), hc (0 < ·)]
+
+/-- For a positive semidefinite matrix, all nonzero eigenvalues are positive.
+The zero count is the nullity by rank–nullity. -/
+theorem inertia_of_posSemidef {A : Matrix n n ℝ} (hA : A.PosSemidef) :
+    hA.1.inertia = (0, Module.finrank ℝ A.mulVecLin.ker, A.rank) := by
+  classical
+  have hn : hA.1.inertia.1 = 0 := by
+    simp [inertia, fun i => not_lt.mpr (hA.eigenvalues_nonneg i)]
+  have hp : hA.1.inertia.2.2 = A.rank := by
+    rw [hA.1.rank_eq_card_non_zero_eigs, Fintype.card_subtype]
+    change (Finset.univ.filter (fun i => 0 < hA.1.eigenvalues i)).card = _
+    exact congrArg Finset.card (Finset.filter_congr fun i _ =>
+      ⟨fun h => h.ne', fun h => lt_of_le_of_ne (hA.eigenvalues_nonneg i) h.symm⟩)
+  have hs := hA.1.inertia_sum
+  have hr := Matrix.rank_add_finrank_ker_mulVecLin A
+  have hz : hA.1.inertia.2.1 = Module.finrank ℝ A.mulVecLin.ker := by
+    simp only [hn, hp, zero_add] at hs
+    omega
+  exact Prod.ext hn (Prod.ext hz hp)
+
+/-- A positive definite matrix has only positive eigenvalues. -/
+theorem inertia_of_posDef {A : Matrix n n ℝ} (hA : A.PosDef) :
+    hA.1.inertia = (0, 0, Fintype.card n) := by
+  classical
+  simp [inertia, fun i => (hA.eigenvalues_pos i).ne', fun i => hA.eigenvalues_pos i,
+    fun i => not_lt.mpr (hA.eigenvalues_pos i).le]
 
 /-- Let $A \in \mathbb{K}^{n \times n}$ be Hermitian and $\mu \in \mathbb{R}$. Then the sorted
 eigenvalues of $A - \mu I$ are those of $A$ shifted by $\mu$:

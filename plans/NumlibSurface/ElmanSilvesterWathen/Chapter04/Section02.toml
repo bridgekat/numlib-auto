@@ -222,15 +222,6 @@ deps = ["theorem_4_10", "preconditionedStokesMinRes"]
 source = 'elman2014finite, Remark 4.12'
 
 [[node]]
-id = 'remark_4_13'
-kind = 'theorem'
-desc = '''
-For consistent enclosed flow with ker K=span([0;1]) and SPD M, symmetric preconditioning preserves rank and produces initial residual in range K̂=(ker K̂)⊥. MINRES converges to a consistent solution in exact arithmetic, with a convergence bound on the nonzero spectrum and unchanged transformed kernel component of the iterate. Chapter 3 supplies equivalence between load compatibility and mass conservation. Reuse Krylov.Singular.
-'''
-deps = ["stokesMatrix_inertia", "preconditionedStokesMinRes_minimax"]
-source = 'elman2014finite, Remark 4.13'
-
-[[node]]
 id = 'minresTwoIntervalPolynomial'
 kind = 'definition'
 desc = '''

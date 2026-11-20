@@ -42,3 +42,12 @@ id = "Matrix.IsHermitian.eigenvalues₀_sub_smul_one"
 
 [[node]]  # added by eig1: the negative half of the bridge, split from inertia_pos_eq_sigPos
 id = "Matrix.IsHermitian.inertia_neg_eq_sigNeg"
+
+[[node]]
+id = "Matrix.IsHermitian.inertia_fromBlocks_zero"
+
+[[node]]
+id = "Matrix.IsHermitian.inertia_of_posSemidef"
+
+[[node]]
+id = "Matrix.IsHermitian.inertia_of_posDef"

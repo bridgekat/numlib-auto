@@ -126,6 +126,30 @@ theorem norm_aeval_apply_le {C : ℝ} (p : 𝕜[X])
   have := Real.sqrt_le_sqrt key
   rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (mul_nonneg hC0 (norm_nonneg x))] at this
 
+/-- A vector in the range of a finite-dimensional symmetric operator has no
+component in the zero eigenspace. The bound on its polynomial image therefore
+uses only the nonzero eigenvalues. -/
+theorem norm_aeval_apply_le_of_mem_range (p : 𝕜[X]) {C : ℝ} (hC : 0 ≤ C)
+    (hp : ∀ μ : 𝕜, Module.End.HasEigenvalue A μ → μ ≠ 0 → ‖p.eval μ‖ ≤ C)
+    {x : E} (hx : x ∈ LinearMap.range A) : ‖aeval A p x‖ ≤ C * ‖x‖ := by
+  let n := Module.finrank 𝕜 E
+  have hn : Module.finrank 𝕜 E = n := rfl
+  apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg hC (norm_nonneg _))).1
+  rw [← (hA.eigenvectorBasis hn).sum_sq_norm_inner_right (aeval A p x), mul_pow,
+    ← (hA.eigenvectorBasis hn).sum_sq_norm_inner_right x, Finset.mul_sum]
+  refine Finset.sum_le_sum fun i _ => ?_
+  rw [← OrthonormalBasis.repr_apply_apply, ← OrthonormalBasis.repr_apply_apply,
+    hA.repr_aeval_apply hn, norm_mul, mul_pow]
+  by_cases hzero : hA.eigenvalues hn i = 0
+  · have hAx : A (hA.eigenvectorBasis hn i) = 0 := by
+      rw [hA.apply_eigenvectorBasis hn, hzero, RCLike.ofReal_zero, zero_smul]
+    obtain ⟨y, rfl⟩ := hx
+    have hz : (hA.eigenvectorBasis hn).repr (A y) i = 0 := by
+      rw [OrthonormalBasis.repr_apply_apply, ← hA _ _, hAx, inner_zero_left]
+    rw [hz, norm_zero, zero_pow two_ne_zero, mul_zero, mul_zero]
+  · gcongr
+    exact hp _ (hA.hasEigenvalue_eigenvalues hn i) (by simpa using hzero)
+
 /-- Let $A$ be a symmetric coercive operator on a finite-dimensional inner product space $E$, let
 $p$ be a polynomial, and let $C \in \mathbb{R}$ satisfy $|p(\mu)| \le C$ for every eigenvalue
 $\mu$ of $A$. Then for every $x \in E$, in the energy norm $\|x\|_A = \sqrt{\operatorname{Re}

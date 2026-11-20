@@ -1,0 +1,83 @@
+namespace = "ElmanSilvesterWathen.Chapter04"
+
+[[node]]
+id = 'stokesStabilizedPressureSchur_posSemidef'
+source = 'elman2014finite, Chapter 4 opening, (4.2) and footnote 1'
+
+[[node]]
+id = 'stokesMatrix_inertia'
+source = 'elman2014finite, Chapter 4 opening, (4.2) and footnote 1'
+
+[[node]]
+id = 'stokesMatrix_inertia_enclosed'
+source = 'elman2014finite, Chapter 4 opening, (4.2) and footnote 1'
+
+[[node]]
+id = 'stokesMatrix_inertia_nonenclosed'
+source = 'elman2014finite, Chapter 4 opening, (4.2) and footnote 1'
+
+[[node]]
+id = 'stokesStabilizedPressureSchur_mulVec_eq_zero_iff'
+source = 'elman2014finite, §3.3, (3.43)–(3.49), and (4.2)'
+
+[[node]]
+id = 'stokesMatrix_mulVec_eq_zero_iff'
+source = 'elman2014finite, §3.3, (3.43)–(3.49), and (4.2)'
+
+[[node]]
+id = 'stokesMatrix_ker_enclosed'
+source = 'elman2014finite, §3.3, (3.43)–(3.49), and (4.2)'
+
+[[node]]
+id = 'stokesMatrix_consistent_enclosed_iff'
+source = 'elman2014finite, §3.3, (3.43)–(3.49), and (4.2)'
+
+[[node]]
+id = 'stokesMatrix_consistent_enclosed_iff_sum'
+source = 'elman2014finite, §3.3, (3.43)–(3.49), and (4.2)'
+
+[[node]]
+id = 'preconditionedStokesMinRes_spectralBound_nonzero'
+source = 'elman2014finite, §4.1, (4.7), and Remark 4.13'
+
+[[node]]
+id = 'preconditionedStokesMinRes_minimax_nonzero'
+source = 'elman2014finite, §4.1, (4.7), and Remark 4.13'
+
+[[node]]
+id = 'preconditionedStokesMinRes_kernelProjection_eq'
+source = 'elman2014finite, §4.1, (4.7), and Remark 4.13'
+
+[[node]]
+id = 'preconditionedStokesMinRes_exact_of_nonzeroSpectrum'
+source = 'elman2014finite, §4.1, (4.7), and Remark 4.13'
+
+[[node]]
+id = 'stokesMinRes_factored_inertia_rank'
+source = 'elman2014finite, §4.1, (4.6), and Remark 4.13'
+
+[[node]]
+id = 'stokesMinRes_factored_ker_map'
+source = 'elman2014finite, §4.1, (4.6), and Remark 4.13'
+
+[[node]]
+id = 'algorithm_4_1_exact_of_nonzeroSpectrum'
+source = 'elman2014finite, Algorithm 4.1 and Remark 4.13'
+
+[[node]]
+id = 'remark_4_13'
+source = 'elman2014finite, Algorithm 4.1 and Remark 4.13'
+
+[[node]]
+id = 'enclosedStokesGeometricSchurAndLoad'
+kind = 'theorem'
+source = 'elman2014finite, §3.3, (3.43)–(3.50), and Remark 4.13'
+desc = '''
+Identify the supplied discrete pressure constant and the load pairing with
+the actual boundary flux of the velocity lift for the chosen mesh and
+basis. Establish that the assembled stabilized or unstabilized Schur kernel
+is exactly that line from geometric stability and trace results. The
+algebraic inertia, compatibility and MINRES conclusions are available once
+these facts are proved.
+'''
+deps = ['stokesMatrix_consistent_enclosed_iff', 'stokesMatrix_inertia_enclosed']

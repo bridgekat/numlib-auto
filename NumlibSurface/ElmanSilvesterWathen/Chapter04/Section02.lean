@@ -1277,29 +1277,6 @@ theorem stokesSchur_velocityPressure_equivalence {A : Matrix n n ℝ} {Q : Matri
   exact ⟨fun hp μ hμ hn => hp μ ((stokesSchur_pencilSpectrum_nonzero_iff hA hQ B hn).2 hμ) hn,
     fun hv μ hμ hn => hv μ ((stokesSchur_pencilSpectrum_nonzero_iff hA hQ B hn).1 hμ) hn⟩
 
-private theorem norm_aeval_apply_le_of_mem_range
-    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    {A : E →ₗ[ℝ] E} (hA : A.IsSymmetric) (p : ℝ[X]) {D : ℝ} (hD : 0 ≤ D)
-    (h : ∀ μ : ℝ, Module.End.HasEigenvalue A μ → μ ≠ 0 → ‖p.eval μ‖ ≤ D)
-    {x : E} (hx : x ∈ LinearMap.range A) : ‖aeval A p x‖ ≤ D * ‖x‖ := by
-  let n := Module.finrank ℝ E
-  have hn : Module.finrank ℝ E = n := rfl
-  apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg hD (norm_nonneg _))).1
-  rw [← (hA.eigenvectorBasis hn).sum_sq_norm_inner_right (aeval A p x), mul_pow,
-    ← (hA.eigenvectorBasis hn).sum_sq_norm_inner_right x, Finset.mul_sum]
-  refine Finset.sum_le_sum fun i _ => ?_
-  rw [← OrthonormalBasis.repr_apply_apply, ← OrthonormalBasis.repr_apply_apply,
-    hA.repr_aeval_apply hn, norm_mul, mul_pow]
-  by_cases hzero : hA.eigenvalues hn i = 0
-  · have hAx : A (hA.eigenvectorBasis hn i) = 0 := by
-      rw [hA.apply_eigenvectorBasis hn, hzero, RCLike.ofReal_zero, zero_smul]
-    obtain ⟨y, rfl⟩ := hx
-    have hz : (hA.eigenvectorBasis hn).repr (A y) i = 0 := by
-      rw [OrthonormalBasis.repr_apply_apply, ← hA _ _, hAx, inner_zero_left]
-    rw [hz, norm_zero, zero_pow two_ne_zero, mul_zero, mul_zero]
-  · gcongr
-    exact h _ (hA.hasEigenvalue_eigenvalues hn i) hzero
-
 /-- **Theorem 4.14** of [elman2014finite]. Two intervals of equal length
 enclosing the nonzero spectrum give the even-step weighted MINRES bound.
 A singular system requires consistency. The interval endpoints can be fixed
@@ -1358,7 +1335,7 @@ theorem theorem_4_14 {i : Type*} [Fintype i] [DecidableEq i]
       have hr : r₀ ∈ LinearMap.range T := by
         refine ⟨P.toEnergy y - P.toEnergy x₀, ?_⟩
         rw [map_sub, P.energyEnd_apply, LinearMap.comp_apply, hy]
-      exact norm_aeval_apply_le_of_mem_range hT p hrate (fun _ => hpb') hr
+      exact hT.norm_aeval_apply_le_of_mem_range p hrate (fun _ => hpb') hr
     · exact hT.norm_aeval_apply_le p (fun μ hμ =>
         hpb' hμ (fun hz => h0 (hz ▸ hspecT hμ))) _
   change Krylov.IsMinResidualIterate T (P.toEnergy (L M⁻¹ rhs)) (P.toEnergy x₀)

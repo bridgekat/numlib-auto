@@ -24,3 +24,6 @@ id = "compression.isSymmetricCoercive"
 
 [[node]]
 id = "norm_aeval_apply_le_of_conj"
+
+[[node]]
+id = "LinearMap.IsSymmetric.norm_aeval_apply_le_of_mem_range"

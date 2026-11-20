@@ -13,15 +13,6 @@ id = 'stokesMatrix_inertia_congr'
 source = 'elman2014finite, Chapter 4 opening, (4.2) and footnote 1'
 
 [[node]]
-id = 'stokesMatrix_inertia'
-kind = 'theorem'
-desc = '''
-Compute the inertia in (negative, zero, positive) order as (rank S, dim ker S, n_u) for A positive definite and C positive semidefinite. The enclosed-flow count additionally needs ker S=span(1) with nonzero constant pressure. The nonenclosed count assumes S positive definite. Strict indefiniteness requires that both signs occur.
-'''
-deps = ["stokesMatrix_inertia_congr"]
-source = 'elman2014finite, Chapter 4 opening, (4.2) and footnote 1'
-
-[[node]]
 id = 'unstabilizedStokes_diagonal_not_isUnit'
 source = 'elman2014finite, Chapter 4 opening, paragraph before §4.1'
 
@@ -108,15 +99,6 @@ source = 'elman2014finite, §4.1, Algorithm 4.1, terminal-state extension'
 [[node]]
 id = 'preconditionedStokesMinRes_minimax'
 source = 'elman2014finite, §4.1, (4.7)'
-
-[[node]]
-id = 'preconditionedStokesMinRes_minimax_nonzero'
-kind = 'theorem'
-desc = '''
-For a consistent Stokes system, the weighted initial residual belongs to the range of the symmetric preconditioned operator. Derive the minimax bound (4.7) using only the nonzero spectrum since the initial residual has zero components in the nullspace.
-'''
-deps = ["preconditionedStokesMinRes_minimax"]
-source = 'elman2014finite, §4.1, (4.7) in the consistent singular case'
 
 [[node]]
 id = 'stokesNormalEquations_iff_of_consistent'

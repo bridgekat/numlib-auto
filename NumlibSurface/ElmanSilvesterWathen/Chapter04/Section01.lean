@@ -41,11 +41,14 @@ expressed as a Richardson step on the pressure Schur complement.
 * `ElmanSilvesterWathen.Chapter04.stokesUzawaStep_snd`: the pressure step is Richardson iteration
   on the pressure Schur complement.
 
+## Further results
+
+* `Chapter04.StokesMinresInertia` gives the exact block sign counts and the
+  nonzero-spectrum MINRES bound for consistent systems.
+
 ## Not formalized
 
-* The inertia congruence leaves the separate sign counts for the pressure block open.
 * Algorithm 4.1 is treated in exact arithmetic. Floating-point tolerances and stability are open.
-* Removing the zero eigenvalue from the bound for consistent singular systems is pending.
 * Mesh-independent smoothing and multigrid convergence require mesh and coarse-space hypotheses.
   Numerical iteration counts concern the specific discretizations and experiments in the source.
 -/
