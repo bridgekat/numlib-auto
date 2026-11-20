@@ -11,6 +11,7 @@ import Numlib.Krylov.Convergence.MinRes
 import Numlib.LinearAlgebra.Matrix.WeightedAdjoint
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesStationary
 
 /-!
 # Elman, Silvester and Wathen, Section 4.2: Preconditioning
@@ -48,6 +49,8 @@ separate velocity and pressure solves.
   gives the spectral intervals.
 * Equations (4.9)–(4.12), `stokesSchur_velocityPressure_equivalence` transfers the lower
   comparison between the kernel complements and the upper comparison between both full spaces.
+* Lemma 4.2, `ElmanSilvesterWathen.Chapter04.lemma_4_2`, gives the two-sided form
+  bounds equivalent to one-step stationary energy contraction.
 * Theorem 4.7 and Corollary 4.8 give the general block-preconditioned spectral intervals.
   `stokesPressureMassPreconditioner_gaugedIntervals` gives the sharper exact-block intervals.
 * Theorem 4.14 gives the two-interval MINRES bound, including consistent singular systems.

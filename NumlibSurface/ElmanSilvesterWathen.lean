@@ -31,6 +31,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesStationary
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesMinresInertia
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
@@ -202,7 +203,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.4 Mixed approximation error | `Chapter03.Section04` | Mixed forms and quasi-optimality |
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
 | §4.1 Preconditioned MINRES | `Chapter04.Section01` | Weighted residuals and Uzawa |
-| §4.2 Preconditioning | `Chapter04.Section02` | Error norms, Schur blocks, spectral bounds |
+| §4.2 Preconditioning | `Chapter04.Section02`, `Chapter04.StokesStationary` | Error norms, Schur blocks, spectral bounds, and stationary contraction |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §5.2 Optimization and discretization | `Chapter05.Section02` | Galerkin KKT system and reduction |
 | §5.3 Preconditioning | `Chapter05.Section03` | Ideal MINRES, Richardson, and matched Schur bounds |

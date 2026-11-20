@@ -1,0 +1,21 @@
+namespace = 'ElmanSilvesterWathen.Chapter04'
+
+[[node]]
+id = 'lemma_4_2_inverse'
+source = 'elman2014finite, Lemma 4.2 proof, inverse quadratic forms'
+
+[[node]]
+id = 'lemma_4_2'
+source = 'elman2014finite, Lemma 4.2, (4.22)–(4.23), coefficient inequalities'
+
+[[node]]
+id = 'lemma_4_2_rayleigh'
+source = 'elman2014finite, Lemma 4.2, (4.23), nonzero-vector Rayleigh quotient'
+
+[[node]]
+id = 'stokesStationaryStep_error'
+source = 'elman2014finite, (4.21) and proof of Lemma 4.2, propagation of the error'
+
+[[node]]
+id = 'lemma_4_2_stationary'
+source = 'elman2014finite, Lemma 4.2, (4.21)–(4.23), all starting vectors'

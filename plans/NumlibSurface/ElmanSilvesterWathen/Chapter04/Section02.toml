@@ -112,15 +112,6 @@ id = 'stokesPressureMassPreconditioner_minres_uniform'
 source = 'elman2014finite, §4.2.1, eigenvalue intervals preceding (4.20)'
 
 [[node]]
-id = 'lemma_4_2'
-kind = 'theorem'
-desc = '''
-For SPD A,P and 0≤ρ<1 assume one-step stationary energy contraction for every error (or every starting vector), namely ‖(I−P⁻¹A)e‖_A≤ρ‖e‖_A. Then (1−ρ)P≤A≤(1+ρ)P, equivalently (4.23) for v≠0. Transport by A¹/² to symmetric I−A¹/²P⁻¹A¹/² and use its Euclidean norm/spectrum. Chapter 2 symmetric V-cycles provide the uniform contraction and, with symmetry, an SPD response.
-'''
-deps = ["stokesBlockDiagonalPreconditioner"]
-source = 'elman2014finite, Lemma 4.2, (4.21)–(4.23)'
-
-[[node]]
 id = 'stokesPressureMassDiagonal_assembly'
 kind = 'theorem'
 desc = '''
