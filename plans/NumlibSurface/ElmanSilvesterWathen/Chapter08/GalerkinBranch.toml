@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "navierStokesGalerkin_exists_contDiff_branch"
+source = "elman2014finite, Theorem 8.2, local differentiability of the discrete branch"
