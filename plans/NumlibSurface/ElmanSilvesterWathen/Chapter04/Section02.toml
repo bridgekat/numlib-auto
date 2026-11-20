@@ -186,15 +186,6 @@ deps = ["theorem_4_10", "preconditionedStokesMinRes"]
 source = 'elman2014finite, Remark 4.12'
 
 [[node]]
-id = 'minresTwoIntervalPolynomial'
-kind = 'definition'
-desc = '''
-For 0<b<a, 0<c<d and a−b=d−c, define q(t)=1+2(t+b)(t−c)/(bc−ad) and p_{2k}(t)=T_k(q(t))/T_k(q(0)). Then q maps each interval onto [−1,1], q(0)>1, and symmetry is about (c−b)/2, correcting the printed (b+c)/2. Prove normalization, degree bound and even-degree minimax optimality via alternation on each interval and the extra root at 0. Reuse Polynomial.Chebyshev.exists_eval_zero_eq_one_abs_le_of_union_Icc for the bound.
-'''
-deps = ["_root_.ElmanSilvesterWathen.Chapter02.poissonShiftedChebyshev"]
-source = 'elman2014finite, §4.2.4, (4.52)–(4.53)'
-
-[[node]]
 id = 'theorem_4_14'
 source = 'elman2014finite, Theorem 4.14, (4.50)–(4.54)'
 
@@ -271,7 +262,7 @@ id = 'stokesMinRes_twoIntervalDegenerate'
 kind = 'theorem'
 source = 'elman2014finite, §4.2.4, Theorem 4.14, degenerate interval extension'
 desc = '''
-Extend the two-interval bound directly to singleton intervals by equal-length enlargement
-or, for two singleton intervals, by a degree-two annihilating polynomial.
+Extend the matrix residual bound to a singleton interval by equal-length enlargement.
+The degree-two annihilator for two singleton intervals is in TwoIntervalMinimax.
 '''
 deps = ["theorem_4_14"]

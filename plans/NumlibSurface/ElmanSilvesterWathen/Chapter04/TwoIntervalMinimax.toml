@@ -1,0 +1,77 @@
+namespace = "ElmanSilvesterWathen.Chapter04"
+
+[[node]]
+id = 'minresTwoIntervalMap'
+source = 'elman2014finite, (4.53)'
+
+[[node]]
+id = 'minresTwoIntervalMap_eval'
+source = 'elman2014finite, (4.53), evaluation'
+
+[[node]]
+id = 'minresTwoIntervalMap_eval_reflection'
+source = 'elman2014finite, (4.53), corrected reflection center'
+
+[[node]]
+id = 'minresTwoIntervalMap_eval_outer'
+source = 'elman2014finite, Problem 4.6, alternate expression'
+
+[[node]]
+id = 'minresTwoIntervalMap_images'
+source = 'elman2014finite, Problem 4.6, exact images of the intervals'
+
+[[node]]
+id = 'minresTwoIntervalMap_eval_zero'
+source = 'elman2014finite, Problem 4.6, value at zero'
+
+[[node]]
+id = 'minresTwoIntervalMap_one_lt_eval_zero'
+source = 'elman2014finite, (4.52), denominator argument'
+
+[[node]]
+id = 'minresTwoIntervalPolynomial'
+source = 'elman2014finite, (4.52), normalized composition'
+
+[[node]]
+id = 'minresTwoIntervalPolynomial_eval'
+source = 'elman2014finite, (4.52), evaluation'
+
+[[node]]
+id = 'minresTwoIntervalPolynomial_eval_zero'
+source = 'elman2014finite, (4.52), residual normalization'
+
+[[node]]
+id = 'minresTwoIntervalMap_natDegree'
+source = 'elman2014finite, (4.53), quadratic degree'
+
+[[node]]
+id = 'minresTwoIntervalPolynomial_natDegree'
+source = 'elman2014finite, (4.52), even degree'
+
+[[node]]
+id = 'minresTwoIntervalPolynomial_eval_reflection'
+source = 'elman2014finite, (4.52), corrected reflection center'
+
+[[node]]
+id = 'minresTwoIntervalUniformError'
+source = 'elman2014finite, (4.51), uniform value on the real inclusion set'
+
+[[node]]
+id = 'minresTwoIntervalPolynomial_uniformError'
+source = 'elman2014finite, (4.52), exact attained uniform value'
+
+[[node]]
+id = 'minresTwoIntervalPolynomial_minimax'
+source = 'elman2014finite, (4.51)–(4.53), even-degree minimax'
+
+[[node]]
+id = 'minresTwoIntervalPolynomial_uniformError_ratio'
+source = 'elman2014finite, (4.54), exact geometric factor'
+
+[[node]]
+id = 'minresTwoSingletonPolynomial'
+source = 'elman2014finite, (4.51), two-point degeneration'
+
+[[node]]
+id = 'minresTwoSingletonPolynomial_minimax'
+source = 'elman2014finite, (4.51), exact two-point minimax'
