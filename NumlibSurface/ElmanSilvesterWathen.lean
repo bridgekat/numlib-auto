@@ -7,6 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 
 /-!
 # Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers*
