@@ -1,49 +1,23 @@
 namespace = "ElmanSilvesterWathen.Chapter02"
 
-desc = '''
-The discrete Poisson problem, steepest descent, CG optimality and convergence, and residual stopping. Use real Euclidean coordinates via Matrix.toEuclideanLin and positive-definite A except as stated. Reuse Krylov.subspace, CG (Numlib.Krylov.CG), Projection, and Krylov.Convergence.CG. Chapter 1 supplies the assembled stiffness energy, Galerkin orthogonality, the H² error estimate, and the mesh-uniform condition number estimate.
-'''
-
 [[node]]
 id = 'poissonKrylovSubspace'
-kind = 'definition'
-desc = '''
-K_k(A,x) is the span of A^j x for 0 ≤ j < k. Identify it with Krylov.subspace, including the zero-step space.
-'''
 source = 'elman2014finite, §2.1, first display'
 
 [[node]]
 id = 'poissonKrylov_polynomial'
-kind = 'theorem'
-desc = '''
-For k > 0, membership in K_k(A,x) is equivalent to representation by q(A)x for real q of degree ≤ k−1. For nonsingular n×n A with n > 0, Cayley–Hamilton gives A⁻¹=q(A) of degree ≤ n−1, so the exact correction A⁻¹r₀ is in K_n(A,r₀) and candidate iterates lie in u₀+K_k(A,r₀).
-'''
-deps = ["poissonKrylovSubspace"]
 source = 'elman2014finite, §2.1, (2.1)–(2.3)'
 
 [[node]]
 id = 'richardsonPoisson_error_optimal'
-kind = 'theorem'
-desc = '''
-For SPD A, r_j=f−Au_j, u_{j+1}=u_j+α r_j with fixed real α gives e_j=(I−α A)^j e₀ and u_j−u₀ ∈ K_j(A,r₀). For nonempty spectrum the optimal α in spectral-radius minimization is 2/(λmin+λmax). Reuse Stationary.SPD.
-'''
-deps = ["poissonKrylovSubspace"]
 source = 'elman2014finite, §2.1, (2.4)–(2.5)'
 
 [[node]]
 id = 'steepestDescentPoisson'
-kind = 'definition'
-desc = '''
-For SPD A and nonzero residual r, choose α=⟨r,r⟩/⟨Ar,r⟩ and update u+αr. This is the unique line minimizer of energy error, with an exact iterate fixed. Reuse the steepest-descent/one-dimensional projection APIs.
-'''
 source = 'elman2014finite, §2.1, (2.4), (2.6)'
 
 [[node]]
 id = 'poissonEnergyNorm'
-kind = 'definition'
-desc = '''
-The A-norm on finite real coordinates is √⟨Ax,x⟩ for SPD A. Use the existing energy norm on EuclideanSpace.
-'''
 source = 'elman2014finite, §2.1, (2.7) and preceding text'
 
 [[node]]
@@ -57,37 +31,18 @@ source = 'elman2014finite, §2.1, (2.7)'
 
 [[node]]
 id = 'algorithm_2_1'
-kind = 'definition'
-desc = '''
-Initialize r₀=f−Au₀ and p₀=r₀. At a live step set α_k=(r_kᵀr_k)/(p_kᵀAp_k), u_{k+1}=u_k+α_k p_k, r_{k+1}=r_k−α_k A p_k, β_k=(r_{k+1}ᵀr_{k+1})/(r_kᵀr_k), p_{k+1}=r_{k+1}+β_k p_k. Wrap CG.iterate with exact residual-zero termination or frozen iterates.
-'''
 source = 'elman2014finite, Algorithm 2.1'
 
 [[node]]
 id = 'lemma_2_1'
-kind = 'theorem'
-desc = '''
-For SPD A, exact Au=f, u_k≠u, and every j<k, r_k⊥p_j and r_k⊥r_j, and ⟨Ap_k,p_j⟩=0. The spans of r₀,…,r_{k−1} and p₀,…,p_{k−1} both equal K_k(A,r₀). Use CG.inner_residual_direction_eq_zero, inner_residual_eq_zero, inner_apply_direction_eq_zero, span_residual_eq, and span_direction_eq.
-'''
-deps = ["algorithm_2_1", "poissonKrylovSubspace"]
 source = 'elman2014finite, Lemma 2.1, parts (i)–(iii)'
 
 [[node]]
 id = 'cg_lineMinimization'
-kind = 'theorem'
-desc = '''
-For live SPD CG, the energy error of u_{k+1} is the minimum on u_k+ℝp_k, with α_k=⟨p_k,r_k⟩/⟨Ap_k,p_k⟩ and ⟨p_k,r_k⟩=‖r_k‖₂². Handle the zero search direction as an exact terminal state.
-'''
-deps = ["algorithm_2_1", "lemma_2_1", "poissonEnergyNorm"]
 source = 'elman2014finite, §2.1, (2.8) and Problem 2.2'
 
 [[node]]
 id = 'theorem_2_2'
-kind = 'theorem'
-desc = '''
-For SPD A, u_k is the unique energy-error minimizer on u₀+K_k(A,r₀), equivalently its residual is orthogonal to K_k(A,r₀). Use CG.isGalerkinIterate and Projection.Optimality.
-'''
-deps = ["algorithm_2_1", "lemma_2_1", "poissonEnergyNorm"]
 source = 'elman2014finite, Theorem 2.2'
 
 [[node]]
@@ -101,71 +56,70 @@ source = 'elman2014finite, Remark 2.3'
 
 [[node]]
 id = 'poissonIterationPolynomials'
-kind = 'definition'
-desc = '''
-Π_k comprises real polynomials of degree at most k. The admissible iteration polynomials are the members with p(0)=1, equivalently p=1−Xq with deg q≤k−1 for k>0, and p=1 at k=0.
-'''
 source = 'elman2014finite, §2.1.1, (2.9)–(2.12)'
 
 [[node]]
 id = 'cg_errorPolynomial_minimax'
+source = 'elman2014finite, §2.1.1, (2.9)–(2.10)'
+
+[[node]]
+id = 'cg_errorPolynomial_spectralInfBound'
+source = 'elman2014finite, §2.1.1, (2.11)'
+
+[[node]]
+id = 'cg_errorPolynomial_spectralMinimax'
 kind = 'theorem'
 desc = '''
-For SPD A and CG, e_k=p_k(A)e₀ for an admissible p_k minimizing ‖p(A)e₀‖_A. Bound this by ‖e₀‖_A times the minimum of max_j |p(λ_j)| and then by the corresponding interval minimax if σ(A)⊆[a,b]. Give the ratio only when e₀≠0. For finite spectrum the minimum is attained via the polynomial evaluation image. Reuse Krylov.Convergence.Polynomial and CGError.
+Give the unnormalized bound with an attained spectral minimum. Minimize in the closed
+finite-dimensional affine image of the admissible polynomials under evaluation at the
+eigenvalues. Then derive (2.12) by inclusion in the spectral interval.
 '''
-deps = ["theorem_2_2", "poissonIterationPolynomials"]
-source = 'elman2014finite, §2.1.1, (2.9)–(2.12)'
+deps = ["cg_errorPolynomial_minimax", "cg_errorPolynomial_spectralInfBound"]
+source = 'elman2014finite, §2.1.1, (2.11)–(2.12)'
 
 [[node]]
 id = 'poissonShiftedChebyshev'
-kind = 'definition'
-desc = '''
-Define τ_k=T_k, with the cosine, hyperbolic cosine and parity evaluations, initial values 1,t, the three-term recurrence, and the half-sum of (t ± √(t²−1))^k for t≥1. For 0<a<b, χ_k(t)=T_k((a+b−2t)/(b−a))/T_k((a+b)/(b−a)). Reuse Mathlib Polynomial.Chebyshev.T, Numlib Polynomial.Chebyshev.shifted and Preconditioner.Chebyshev.resPoly.
-'''
-deps = ["poissonIterationPolynomials"]
 source = 'elman2014finite, §2.1.1, (2.13)–(2.16)'
 
 [[node]]
 id = 'cg_chebyshev_minimax'
-kind = 'theorem'
-desc = '''
-For 0<a<b the shifted normalized Chebyshev polynomial attains the interval minimax, giving 1/T_k((a+b)/(b−a)); use Polynomial.Chebyshev.sSup_abs_eval_shifted and one_div_eval_T_le_sSup_abs_eval_of_eval_zero. For a=b>0 use a degree-one annihilator when k≥1.
-'''
-deps = ["poissonShiftedChebyshev"]
 source = 'elman2014finite, §2.1.1, (2.12)–(2.16)'
 
 [[node]]
 id = 'theorem_2_4'
-kind = 'theorem'
-desc = '''
-For nonempty SPD A and κ=λmax(A)/λmin(A), ‖e_k‖_A ≤ 2((√κ−1)/(√κ+1))^k ‖e₀‖_A. Use Krylov.IsGalerkinIterate.energyNorm_error_le. Cover κ=1, k=0, and exact termination.
-'''
-deps = ["cg_errorPolynomial_minimax", "cg_chebyshev_minimax"]
 source = 'elman2014finite, Theorem 2.4, (2.17)'
 
 [[node]]
 id = 'cg_finiteTermination_distinctEigenvalues'
-kind = 'theorem'
-desc = '''
-In exact arithmetic SPD CG terminates in at most the number of distinct eigenvalues active in the initial error, in particular in at most two steps for a matrix with at most two distinct eigenvalues regardless of κ. Use CG.residual_eq_zero_of_grade_le and existing spectral grade bounds.
-'''
-deps = ["cg_errorPolynomial_minimax"]
 source = 'elman2014finite, §2.1.1, after (2.17)'
 
 [[node]]
 id = 'cg_relativeError_le_relativeResidual'
-kind = 'theorem'
-desc = '''
-For SPD A and e₀≠0, r_j=Ae_j gives ‖e_k‖_A/‖e₀‖_A≤√κ(A) ‖r_k‖₂/‖r₀‖₂, even for iterates from other solvers. Use λmin/λmax norm comparisons.
-'''
-deps = ["poissonEnergyNorm"]
 source = 'elman2014finite, §2.1.2, (2.20) and Problem 2.6'
 
 [[node]]
 id = 'cg_poisson_stopping'
+source = 'elman2014finite, §2.1.2, (2.18)–(2.21)'
+
+[[node]]
+id = 'cg_energyError_le_of_logBudget'
+source = 'elman2014finite, §2.1.2, (2.18)'
+
+[[node]]
+id = 'cg_meshIterationBudget'
 kind = 'theorem'
 desc = '''
-For 0<ε<1 and κ>1, k≥log(2/ε)/log((√κ+1)/(√κ−1)) suffices for relative energy error ≤ε, with asymptotic threshold (√κ/2)log(2/ε) as κ→∞. For zero initial guess, nonzero f, h>0 and κ≤C_*h⁻², relative residual ≤τ h²/√C_* implies relative energy error ≤τh. Uniform 2D square Q₁ case specializes to the source criterion ‖r_k‖₂/‖r₀‖₂≤10⁻⁴h² in (2.21), using the Chapter 1 eigenvalues and the selected tolerance constant. With κ=O(h⁻²), the target relative energy accuracy O(h) yields sufficient k=O(h⁻¹|log h|).
+As κ→∞, the threshold in (2.18) is asymptotic to (√κ/2)log(2/ε). Under κ≤C/h², a
+sufficient budget O(h⁻¹|log h|) ensures mesh-scaled energy accuracy and the (2.21)
+relative residual test. Use the converse relative residual bound and specialize the
+constants to the uniform square Q₁ stiffness spectrum.
 '''
-deps = ["theorem_2_4", "cg_relativeError_le_relativeResidual"]
+deps = ["cg_energyError_le_of_logBudget", "cg_poisson_stopping"]
 source = 'elman2014finite, §2.1.2, (2.18)–(2.21)'
+
+[[node]]
+id = 'poissonKrylov_exactCorrection'
+kind = 'theorem'
+desc = 'For a nonsingular n×n matrix, use Cayley–Hamilton to express its inverse by a polynomial of degree less than n and place the exact correction in the n-step Krylov subspace.'
+deps = ["poissonKrylov_polynomial"]
+source = 'elman2014finite, §2.1, (2.1)–(2.3)'
