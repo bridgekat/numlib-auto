@@ -35,6 +35,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
 
 /-!
 # Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers*
@@ -94,6 +95,9 @@ Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped refer
 The temporal discretization defines the split stages, proves continuous and midpoint
 energy balances under convection cancellation, and gives the endpoint trapezoidal,
 AB2 predictor, and step-size formulas.
+Chapter 11 gives the dimensional and scaled Boussinesq equations, rectangular
+cavity data, the vertical conductive profile, and the obstruction to a motionless
+laterally heated equilibrium.
 
 ## Contents
 
@@ -132,6 +136,7 @@ AB2 predictor, and step-size formulas.
 | §9.4 Nonlinear iteration | `Chapter09.Section04` | Inexact Newton and relaxation |
 | §10.1 Reference problems | `Chapter10.Section01` | Unsteady models, ramps, circulation |
 | §10.2 Temporal discretization | `Chapter10.Section02` | Split stages, energy, and TR–AB2 |
+| §11.1 Reference problems | `Chapter11.Section01` | Boussinesq scaling and cavity profiles |
 
 ## Conventions
 
@@ -235,6 +240,8 @@ AB2 predictor, and step-size formulas.
   differ by one quarter of the convection pairing of the two endpoint differences.
 * **Equation (10.37)** (reading). The step-size formula and retry threshold use a
   strictly positive error estimate. The source supplies no zero-error controller branch.
+* **Example 11.1.2** (reading). The reference uses the benchmark coordinates
+  $(0,4)\times(0,1)$ and the reported nondimensional coefficients.
 
 ## Not formalized
 
@@ -271,5 +278,6 @@ AB2 predictor, and step-size formulas.
 * **Chapter 10.** Geometric trace constructions, the unsteady classical-to-weak bridge,
   existence, Sobolev convection cancellation, and temporal and spatial approximation
   analysis remain pending.
-* **Chapter 11.** The buoyancy-driven flow results are pending.
+* **Chapter 11.** Physical wall arclength and traces, lateral mixed thermal uniqueness,
+  stability, and the reported periodic branches are pending, along with §§11.2–11.3.
 -/
