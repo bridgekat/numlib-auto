@@ -288,10 +288,12 @@ private theorem poissonRectangleBubbleH1_exists (a : Option (Fin 4)) :
     (poissonRectangle_bounded T) 2 |>.memSobolevMultiIndex
       (b := (basisFun (Fin 2) ℝ).toBasis)).exists_sobolevMultiIndex
 
-private def poissonRectangleBubbleH1 (a : Option (Fin 4)) : H[T.cell] :=
+/-- The physical bubble polynomial regarded as a Sobolev test. -/
+def poissonRectangleBubbleH1 (a : Option (Fin 4)) : H[T.cell] :=
   (poissonRectangleBubbleH1_exists T a).choose
 
-private theorem fn_poissonRectangleBubbleH1 (a : Option (Fin 4)) :
+/-- The Sobolev bubble and its polynomial agree almost everywhere. -/
+theorem fn_poissonRectangleBubbleH1 (a : Option (Fin 4)) :
     fn (poissonRectangleBubbleH1 T a) =ᵐ[μ[T.cell]] poissonRectangleBubble T a :=
   (poissonRectangleBubbleH1_exists T a).choose_spec
 
@@ -396,6 +398,26 @@ theorem poissonRectangleBubbleRep_zero_on_excluded_side (u : poissonRectangleBub
         have hba : b.val = a := Option.some.inj h
         exact ha (hba ▸ b.property)
   rw [poissonRectangleBubble_on_side, ite_eq_right hne, mul_zero]
+
+/-- On a selected side the local polynomial restricts to its midpoint
+coefficient times the single edge shape. -/
+theorem poissonRectangleBubbleRep_on_active_side (u : poissonRectangleBubbleSpace T A)
+    {a : Fin 4} (ha : a ∈ A) :
+    Set.EqOn (poissonRectangleBubbleRep T A u)
+      (fun x => (poissonRectangleBubbleCoordinates T A).symm u (some ⟨a, ha⟩) *
+        poissonRectangleBubble T (some a) x) (T.edge a) := by
+  classical
+  intro x hx
+  rw [PoissonRectangle.edge, segment_eq_image_lineMap] at hx
+  obtain ⟨s, _, rfl⟩ := hx
+  unfold poissonRectangleBubbleRep poissonRectangleBubbleCombination
+  rw [Finset.sum_eq_single (some (⟨a, ha⟩ : ↥A))]
+  · rfl
+  · intro b _ hb
+    have hn : bubbleLabel A b ≠ some a := fun h =>
+      hb (bubbleLabel_injective A (show bubbleLabel A b = bubbleLabel A (some ⟨a, ha⟩) from h))
+    rw [poissonRectangleBubble_on_side, ite_eq_right hn, mul_zero]
+  · simp
 
 private theorem dirichletForm_self_pos_on_bubble
     (u : poissonRectangleBubbleSpace T A) (hu : u ≠ 0) :

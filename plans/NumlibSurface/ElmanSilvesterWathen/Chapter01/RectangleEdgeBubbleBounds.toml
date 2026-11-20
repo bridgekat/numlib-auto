@@ -19,3 +19,15 @@ source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
 [[node]]
 id = "poissonRectangleReferenceAffineEdgeBubble_gradient_le"
 source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleEdgeBubble_integral"
+source = "elman2014finite, Eqs. (1.109)–(1.110) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleEdgeBubble_gradNorm_le"
+source = "elman2014finite, Eqs. (1.109)–(1.110) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangle_meanZeroEdgeBubble"
+source = "elman2014finite, Eqs. (1.109)–(1.110) and Proposition 1.29"

@@ -169,11 +169,10 @@ private theorem affineEdgeBubble_contDiff (T : PoissonRectangle) (a : Fin 4)
   exact (referenceTensorShape_contDiff q2Axis (poissonBubbleTensorIndex (some a)) 1).comp
     (T.linearPart.symm.contDiff.comp (contDiff_id.sub contDiff_const))
 
-/-- A side bubble lift matches the same physical affine residual across the
-whole side. Its side traces vanish elsewhere and its cell support lies
-in the given rectangle and its unique partner when the side is interior. -/
-theorem exists_poissonRectangleAffineEdgeBubbleLift (e : I × Fin 4)
-    (offset : ℝ) (slope : V →L[ℝ] ℝ) :
+/-- Adding a center multiple to each incident side lift preserves the common
+trace and the support on the incident rectangles. -/
+theorem exists_poissonRectangleAdjustedEdgeBubbleLift (e : I × Fin 4)
+    (offset : ℝ) (slope : V →L[ℝ] ℝ) (center : ℝ) :
     ∃ (v : SobolevEuclidean 2 1 2 Ω) (F : V → ℝ),
       ContinuousOn F (closure (Ω : Set V)) ∧
       fn v =ᵐ[volume.restrict (Ω : Set V)] F ∧
@@ -183,21 +182,26 @@ theorem exists_poissonRectangleAffineEdgeBubbleLift (e : I × Fin 4)
         F x = if poissonRectangleSideEndpoints M f = poissonRectangleSideEndpoints M e then
           (offset + slope x) * (4 * t * (1 - t)) else 0) ∧
       (∀ f : I × Fin 4, poissonRectangleSideEndpoints M f = poissonRectangleSideEndpoints M e →
-        EqOn F (poissonRectangleAffineEdgeBubble (M.cells f.1) f.2 offset slope)
+        EqOn F (fun x => poissonRectangleAffineEdgeBubble (M.cells f.1) f.2 offset slope x +
+          center * poissonRectangleBubble (M.cells f.1) none x)
           (closure ((M.cells f.1).cell : Set V))) ∧
-      ∀ i : I, i ≠ e.1 →
-        (∀ he : ¬ poissonRectangleIsBoundarySide M R e, i ≠ (poissonRectanglePartner M R e he).1) →
+      ∀ i : I, (∀ a : Fin 4, poissonRectangleSideEndpoints M (i, a) ≠
+          poissonRectangleSideEndpoints M e) →
         EqOn F 0 (closure ((M.cells i).cell : Set V)) := by
   classical
   let matchSide (i : I) (a : Fin 4) :=
     poissonRectangleSideEndpoints M (i, a) = poissonRectangleSideEndpoints M e
   let g (i : I) : V → ℝ :=
     if h : ∃ a, matchSide i a then
-      poissonRectangleAffineEdgeBubble (M.cells i) (Classical.choose h) offset slope else 0
+      (fun x => poissonRectangleAffineEdgeBubble (M.cells i) (Classical.choose h) offset slope x +
+        center * poissonRectangleBubble (M.cells i) none x) else 0
   have hc (i : I) : ContDiff ℝ 1 (g i) := by
     by_cases h : ∃ a, matchSide i a
-    · simpa only [g, dite_eq_left h] using
-        affineEdgeBubble_contDiff (M.cells i) (Classical.choose h) offset slope
+    · simp only [g, dite_eq_left h]
+      apply (affineEdgeBubble_contDiff (M.cells i) (Classical.choose h) offset slope).add
+      apply contDiff_const.mul
+      exact (referenceTensorShape_contDiff q2Axis (poissonBubbleTensorIndex none) 1).comp
+        ((M.cells i).linearPart.symm.contDiff.comp (contDiff_id.sub contDiff_const))
     · have hz : (0 : V → ℝ) = fun _ => 0 := rfl
       rw [show g i = 0 by simp only [g, dite_eq_right h], hz]
       exact contDiff_const
@@ -253,14 +257,41 @@ theorem exists_poissonRectangleAffineEdgeBubbleLift (e : I × Fin 4)
     have ha : Classical.choose hh = f.2 :=
       side_endpoints_index_injective (M.cells f.1) ((Classical.choose_spec hh).trans hf.symm)
     simpa only [g, dite_eq_left hh, ha] using hpieces f.1
-  · intro i hi hj
-    have hn : ¬ ∃ a, matchSide i a := by
-      rintro ⟨a, ha⟩
-      rcases poissonRectangleSide_eq_or_partner_of_endpoints M R e (i, a) ha.symm with
-        he | ⟨h, hp⟩
-      · exact hi (congrArg Prod.fst he)
-      · exact hj h (congrArg Prod.fst hp)
+  · intro i hi
+    have hn : ¬ ∃ a, matchSide i a := fun ⟨a, ha⟩ => hi a ha
     simpa only [g, dite_eq_right hn] using hpieces i
+
+/-- A side bubble lift matches the same physical affine residual across the
+whole side. Its side traces vanish elsewhere and its cell support lies
+in the given rectangle and its unique partner when the side is interior. -/
+theorem exists_poissonRectangleAffineEdgeBubbleLift (e : I × Fin 4)
+    (offset : ℝ) (slope : V →L[ℝ] ℝ) :
+    ∃ (v : SobolevEuclidean 2 1 2 Ω) (F : V → ℝ),
+      ContinuousOn F (closure (Ω : Set V)) ∧
+      fn v =ᵐ[volume.restrict (Ω : Set V)] F ∧
+      (∀ f : I × Fin 4, ∀ t ∈ Icc (0 : ℝ) 1,
+        let x := AffineMap.lineMap (poissonRectangleSideEndpoints M f).1
+          (poissonRectangleSideEndpoints M f).2 t
+        F x = if poissonRectangleSideEndpoints M f = poissonRectangleSideEndpoints M e then
+          (offset + slope x) * (4 * t * (1 - t)) else 0) ∧
+      (∀ f : I × Fin 4, poissonRectangleSideEndpoints M f = poissonRectangleSideEndpoints M e →
+        EqOn F (poissonRectangleAffineEdgeBubble (M.cells f.1) f.2 offset slope)
+          (closure ((M.cells f.1).cell : Set V))) ∧
+      ∀ i : I, i ≠ e.1 →
+        (∀ he : ¬ poissonRectangleIsBoundarySide M R e, i ≠ (poissonRectanglePartner M R e he).1) →
+        EqOn F 0 (closure ((M.cells i).cell : Set V)) := by
+  obtain ⟨v, F, hF, hv, hs, hp, hz⟩ :=
+    exists_poissonRectangleAdjustedEdgeBubbleLift M e offset slope 0
+  refine ⟨v, F, hF, hv, hs, ?_, ?_⟩
+  · intro f hf
+    simpa only [zero_mul, add_zero] using hp f hf
+  · intro i hi hj
+    apply hz i
+    intro a ha
+    rcases poissonRectangleSide_eq_or_partner_of_endpoints M R e (i, a) ha.symm with
+      he | ⟨h, hf⟩
+    · exact hi (congrArg Prod.fst he)
+    · exact hj h (congrArg Prod.fst hf)
 
 /-- The tangential factor of the polynomial lift of an affine side residual. -/
 def affineSideBubbleFactor (a b t : ℝ) : ℝ := (1 - t ^ 2) * (a + b * t)

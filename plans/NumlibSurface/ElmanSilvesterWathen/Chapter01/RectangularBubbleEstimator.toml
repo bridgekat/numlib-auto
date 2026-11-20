@@ -195,3 +195,15 @@ source = "elman2014finite, Eq. (1.97), tensor midpoint polynomial"
 [[node]]
 id = "fn_poissonRectangleBubbleRep"
 source = "elman2014finite, §1.5.2 and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleBubbleH1"
+source = "elman2014finite, Eqs. (1.94) and (1.97)"
+
+[[node]]
+id = "fn_poissonRectangleBubbleH1"
+source = "elman2014finite, Eqs. (1.94) and (1.97)"
+
+[[node]]
+id = "poissonRectangleBubbleRep_on_active_side"
+source = "elman2014finite, Eqs. (1.94) and (1.97)"

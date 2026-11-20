@@ -166,7 +166,8 @@ section ErrorTest
 variable [Fintype I] (R : PoissonRectangleSideRefinement M)
 
 omit [Fintype I] in
-private theorem poissonRectangleSideTrace_of_representative (e : I × Fin 4) (v : H[Ω])
+/-- A continuous Sobolev representative restricts to the physical side trace. -/
+theorem poissonRectangleSideTrace_of_representative (e : I × Fin 4) (v : H[Ω])
     {F : V → ℝ} (hF : ContinuousOn F (closure (Ω : Set V)))
     (hv : fn v =ᵐ[volume.restrict (Ω : Set V)] F) :
     poissonRectangleSideTrace M R e v =ᵐ[poissonRectangleSideMeasure M e] F := by

@@ -132,5 +132,112 @@ theorem poissonRectangleReferenceAffineEdgeBubble_gradient_le
       (mul_comm _ _).le.trans hl
     exact (add_le_add (mul_le_mul_of_nonneg_left hl' hh) (mul_le_mul_of_nonneg_left hk' hw)).trans hcoef
 
+private theorem endpoint_factor_integral (σ : ℝ) :
+    (∫ t in Ioo (-1 : ℝ) 1, sideBubbleEndpointFactor σ t) = 1 / 3 := by
+  let F (t : ℝ) := t ^ 3 / 6 + σ * t ^ 2 / 4
+  have hF (x : ℝ) : HasDerivAt F (sideBubbleEndpointFactor σ x) x := by
+    apply (((hasDerivAt_pow 3 x).div_const 6).add
+      (((hasDerivAt_pow 2 x).const_mul σ).div_const 4)).congr_deriv
+    unfold sideBubbleEndpointFactor
+    push_cast
+    ring
+  rw [rectangleReferenceInterval_integral_eq_sub (by unfold sideBubbleEndpointFactor; fun_prop) hF]
+  dsimp only [F]
+  ring
+
+private theorem midpoint_factor_integral :
+    (∫ t in Ioo (-1 : ℝ) 1, 1 - t ^ 2) = 4 / 3 := by
+  simpa using affineSideResidual_weighted_square_integral 1 0
+
+/-- A physical midpoint side bubble has volume integral one ninth of
+the area. Its center-adjusted form therefore has zero mean. -/
+theorem poissonRectangleEdgeBubble_integral (T : PoissonRectangle) (a : Fin 4) :
+    (∫ x in (T.cell : Set V), poissonRectangleBubble T (some a) x) =
+      (1 / 9) * (T.width * T.height) := by
+  have h (x : V) : poissonRectangleReferenceAffineEdgeBubble T a 1 0 x =
+      poissonRectangleBubble T (some a) x := by
+    simp [poissonRectangleReferenceAffineEdgeBubble]
+  by_cases ha : poissonRectangleSideTangent a = 0
+  · have hF (x : V) : poissonRectangleBubble T (some a) x =
+        (1 - (T.linearPart.symm (x - T.center) 0) ^ 2) *
+          sideBubbleEndpointFactor (poissonRectangleSideNormalSign a)
+            (T.linearPart.symm (x - T.center) 1) := by
+      rw [← h x, poissonRectangleReferenceAffineEdgeBubble_factor T a 1 0 x]
+      simp [ha, affineSideBubbleFactor]
+    simp only [hF]
+    rw [poissonRectangle_integral_separable T (fun t => 1 - t ^ 2)
+      (sideBubbleEndpointFactor (poissonRectangleSideNormalSign a)),
+      midpoint_factor_integral, endpoint_factor_integral]
+    ring
+  · have hF (x : V) : poissonRectangleBubble T (some a) x =
+        sideBubbleEndpointFactor (poissonRectangleSideNormalSign a)
+          (T.linearPart.symm (x - T.center) 0) *
+          (1 - (T.linearPart.symm (x - T.center) 1) ^ 2) := by
+      rw [← h x, poissonRectangleReferenceAffineEdgeBubble_factor T a 1 0 x]
+      simp [ha, affineSideBubbleFactor]
+    simp only [hF]
+    rw [poissonRectangle_integral_separable T
+      (sideBubbleEndpointFactor (poissonRectangleSideNormalSign a)) (fun t => 1 - t ^ 2),
+      midpoint_factor_integral, endpoint_factor_integral]
+    ring
+
+/-- The unweighted side bubble has gradient norm at most twice the
+square root of the aspect ratio. -/
+theorem poissonRectangleEdgeBubble_gradNorm_le (T : PoissonRectangle) (a : Fin 4)
+    (v : SobolevEuclidean 2 1 2 T.cell)
+    (hv : fn v =ᵐ[volume.restrict (T.cell : Set V)] poissonRectangleBubble T (some a)) :
+    gradNorm v ≤ 2 * Real.sqrt T.aspect := by
+  have h := poissonRectangleReferenceAffineEdgeBubble_gradient_le T a 1 0 v
+    (hv.trans (Filter.EventuallyEq.of_eq (funext fun x => by
+      simp [poissonRectangleReferenceAffineEdgeBubble])))
+  rw [affineSideResidual_square_integral] at h
+  norm_num at h
+  have ha : 0 ≤ T.aspect := zero_le_one.trans T.one_le_aspect
+  have hb : gradNorm v ^ 2 ≤ 4 * T.aspect := by linarith only [h]
+  have hs := Real.sqrt_le_sqrt hb
+  rwa [Real.sqrt_sq (gradNorm_nonneg _), Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4),
+    show Real.sqrt (4 : ℝ) = 2 by
+      rw [← show (2 : ℝ) ^ 2 = 4 by norm_num, Real.sqrt_sq (by norm_num)]] at hs
+
+/-- Subtracting one quarter of the center bubble removes the volume mean
+of a midpoint side lift and leaves an aspect-controlled gradient. -/
+theorem poissonRectangle_meanZeroEdgeBubble (T : PoissonRectangle) (a : Fin 4)
+    (v c : SobolevEuclidean 2 1 2 T.cell)
+    (hv : fn v =ᵐ[volume.restrict (T.cell : Set V)] poissonRectangleBubble T (some a))
+    (hc : fn c =ᵐ[volume.restrict (T.cell : Set V)] poissonRectangleBubble T none) :
+    let b := v - (1 / 4 : ℝ) • c
+    (∫ x in (T.cell : Set V), fn b x) = 0 ∧ gradNorm b ≤ 3 * Real.sqrt T.aspect := by
+  dsimp only
+  let μ := volume.restrict (T.cell : Set V)
+  let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr
+    (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
+  have hiv : Integrable (fn v) μ := ((memSobolev_fn v).memLp).integrable (by norm_num)
+  have hic : Integrable (fn c) μ := ((memSobolev_fn c).memLp).integrable (by norm_num)
+  have hAE : fn (v - (1 / 4 : ℝ) • c) =ᵐ[μ] fun x => fn v x - (1 / 4) * fn c x :=
+    (fn_sub v ((1 / 4 : ℝ) • c)).trans
+      (Filter.EventuallyEq.rfl.sub (fn_smul _ c))
+  constructor
+  · change (∫ x, fn (v - (1 / 4 : ℝ) • c) x ∂μ) = 0
+    rw [integral_congr_ae hAE, integral_sub hiv (hic.const_mul _), integral_const_mul,
+      integral_congr_ae hv, integral_congr_ae hc]
+    change (∫ x in (T.cell : Set V), poissonRectangleBubble T (some a) x) -
+      (1 / 4) * (∫ x in (T.cell : Set V), poissonRectangleBubble T none x) = 0
+    rw [poissonRectangleEdgeBubble_integral, poissonRectangleBubble_center_integral]
+    ring
+  · have hg := poissonRectangleEdgeBubble_gradNorm_le T a v hv
+    have hcsq := poissonRectangleBubble_center_energy_le_aspect T c hc
+    have ha : 0 ≤ T.aspect := zero_le_one.trans T.one_le_aspect
+    have hcsq' : gradNorm c ^ 2 ≤ 16 * T.aspect :=
+      hcsq.trans (mul_le_mul_of_nonneg_right (by norm_num) ha)
+    have hcg : gradNorm c ≤ 4 * Real.sqrt T.aspect := by
+      have hs := Real.sqrt_le_sqrt hcsq'
+      rwa [Real.sqrt_sq (gradNorm_nonneg _), Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 16),
+        show Real.sqrt (16 : ℝ) = 4 by
+      rw [← show (4 : ℝ) ^ 2 = 16 by norm_num, Real.sqrt_sq (by norm_num)]] at hs
+    rw [sub_eq_add_neg, ← neg_smul]
+    refine (gradNorm_add_le _ _).trans ?_
+    rw [gradNorm_smul, abs_of_nonpos (by norm_num : -(1 / 4 : ℝ) ≤ 0), neg_neg]
+    linarith only [hg, hcg]
+
 end
 end ElmanSilvesterWathen.Chapter01

@@ -43,3 +43,7 @@ source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
 [[node]]
 id = "sideBubbleEndpointFactor_integrals"
 source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "exists_poissonRectangleAdjustedEdgeBubbleLift"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
