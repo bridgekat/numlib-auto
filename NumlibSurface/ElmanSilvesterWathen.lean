@@ -24,8 +24,9 @@ The introduction contains the unnumbered classical differential operators and po
 equations for incompressible flow, together with the relation between the material derivative
 and particle acceleration. Chapter 1 contains the classical boundary equations, the square and
 L-shaped reference domains, and the rational harmonic solution on the square. It also
-gives Green's identity and the mixed-boundary weak formulation. Chapter 2 gives the CG
-recurrence, its Galerkin characterization, and the Chebyshev error bound. Chapter 5 gives
+gives Neumann compatibility and uniqueness, Green's identity and the mixed-boundary weak
+formulation. Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
+Chebyshev error bound. Chapter 5 gives
 the continuous Poisson control problem and the data of its four reference examples.
 Chapter 6 gives coercivity and continuity definitions and the bounded weak forms for
 convection–diffusion. Chapter 9 gives block factorizations and Theorem 9.2 comparing exact
@@ -38,10 +39,10 @@ right-preconditioned GMRES iterations.
 | Models of incompressible fluid flow | `Introduction` | Classical flow equations |
 | §1.1 Reference problems | `Chapter01.Section01` | Poisson conditions, square solution |
 | §1.2 Weak formulation | `Chapter01.Section02` | Green’s identity and trace spaces |
-| §2.1 The conjugate gradient method | `Chapter02.Section01` | Algorithm 2.1, Lemma 2.1, Theorems 2.2 and 2.4 |
+| §2.1 The conjugate gradient method | `Chapter02.Section01` | Algorithm 2.1 and CG bounds |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
-| §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Definitions 6.1–6.2 and weak forms |
-| §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra and Theorem 9.2 |
+| §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
+| §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
 
 ## Conventions
 
@@ -76,8 +77,8 @@ right-preconditioned GMRES iterations.
 
 * **Introduction.** The integral-to-local balance laws, path independence of the potential,
   the Bernoulli formula and the divergence of the Newtonian stress are pending.
-* **Chapter 1.** The Neumann compatibility and uniqueness results, the square sine-series
-  solution and the regularity of the corner profile are pending. The implication from a
+* **Chapter 1.** The square sine-series solution and the regularity of the corner profile
+  are pending. The implication from a
   classical mixed-boundary solution to a weak solution and the discontinuous-load
   obstruction in §1.2 are pending, as are §§1.3–1.6.
 * **Chapter 2.** The link to finite element energy error, attainment of the spectral

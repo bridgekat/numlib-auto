@@ -6,9 +6,15 @@ source = 'elman2014finite, Chapter 1 opening, (1.1)–(1.2)'
 
 [[node]]
 id = 'neumannCompatibility'
-kind = 'theorem'
-desc = 'On a bounded connected domain with Green’s identity, −Δu=f and ∂ₙu=g imply ∫Ω f+∫∂Ω g=0. Adding any constant preserves the solution. Two smooth solutions differ by a constant by the energy identity.'
 source = 'elman2014finite, Chapter 1 opening, (1.3)–(1.4)'
+
+[[node]]
+id = 'neumann_add_const_iff'
+source = 'elman2014finite, Chapter 1 opening, after (1.2)'
+
+[[node]]
+id = 'neumann_unique_up_to_constant'
+source = 'elman2014finite, Chapter 1 opening, after (1.2)'
 
 [[node]]
 id = 'squareDomain'
