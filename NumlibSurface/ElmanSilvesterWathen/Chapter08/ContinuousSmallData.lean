@@ -11,9 +11,9 @@ import Numlib.Variational.LaxMilgram
 
 This supplements §8.2 with a fixed point of the solenoidal Oseen solves and
 pressure recovery through the continuous divergence inf–sup condition. The
-existence result uses strict smallness. General existence, the equality endpoint
-of (8.17), and the domain proofs of continuous inf–sup, zero divergence flux, and
-Sobolev convection cancellation remain open.
+existence result uses strict smallness. Existence at equality, existence for
+general forcing, and geometric proofs of the divergence inf–sup and Sobolev
+convection cancellation remain open.
 -/
 
 namespace ElmanSilvesterWathen.Chapter08

@@ -1,0 +1,52 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = 'solenoidalForceNorm'
+source = 'elman2014finite, §8.2, preceding (8.17)'
+
+[[node]]
+id = 'solenoidalForceNorm_isLeast'
+source = 'elman2014finite, §8.2, preceding (8.17)'
+
+[[node]]
+id = 'solenoidalForceNorm_eq_zero_of_annihilates'
+source = 'elman2014finite, §8.2, preceding (8.17)'
+
+[[node]]
+id = 'optimalConvectionConstant'
+source = 'elman2014finite, §8.2, (8.16) and following (8.17)'
+
+[[node]]
+id = 'optimalConvectionConstant_isLeast_of_bound'
+source = 'elman2014finite, §8.2, (8.16)'
+
+[[node]]
+id = 'optimalConvectionConstant_isLeast'
+source = 'elman2014finite, §8.2, (8.16)'
+
+[[node]]
+id = 'solenoidalNavierStokes_unique_of_optimalConstants'
+source = 'elman2014finite, §8.2, (8.17), solenoidal velocity uniqueness'
+
+[[node]]
+id = 'equation_8_17'
+source = 'elman2014finite, §8.2, (8.17), uniqueness including equality'
+
+[[node]]
+id = 'exists_weakNavierStokes_C1FullTrace_of_optimalConstants'
+source = 'elman2014finite, §8.2, (8.10)–(8.17), strict existence on the physical full trace'
+
+[[node]]
+id = 'solenoidalForceNorm_eq_energyRieszNorm'
+source = 'elman2014finite, §8.2, preceding (8.17)'
+
+[[node]]
+id = 'solenoidalForceNorm_eq_iSup_signed'
+source = 'elman2014finite, §8.2, preceding (8.17)'
+
+[[node]]
+id = 'navierStokesOptimalSolenoidalConvectionConstant'
+kind = 'theorem'
+source = 'elman2014finite, §8.2, (8.16)–(8.17), restriction to solenoidal velocities'
+desc = 'Restrict the trilinear form to the solenoidal velocity space, compare its optimal constant with the unrestricted one, and derive the corresponding possibly sharper uniqueness condition.'
+deps = ["optimalConvectionConstant", "solenoidalVelocitySpace"]

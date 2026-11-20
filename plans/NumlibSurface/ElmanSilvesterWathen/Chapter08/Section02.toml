@@ -59,24 +59,6 @@ id = "equation_8_16"
 source = 'elman2014finite, Eq. (8.16)'
 
 [[node]]
-id = "solenoidalForceNorm"
-kind = "definition"
-source = 'elman2014finite, preceding Eq. (8.17)'
-desc = '''
-Operator norm of v↦(f,v) on V_E0 with the gradient norm, i.e. sup over nonzero v of (f,v)/‖∇v‖; allow absolute value by symmetry and set the norm to zero on the trivial space.
-'''
-deps = ["solenoidalVelocitySpace"]
-
-[[node]]
-id = "optimalConvectionConstant"
-kind = "definition"
-source = 'elman2014finite, following Eq. (8.17)'
-desc = '''
-Γ* is the optimal constant in (8.16) on all full homogeneous trace triples. Use the trilinear operator norm and handle Γ*=0 without dividing. Restrict to the solenoidal subspace for a possibly sharper uniqueness threshold, but the unrestricted bound is needed in Lemma 8.10.
-'''
-deps = ["equation_8_16", "solenoidalVelocitySpace"]
-
-[[node]]
 id = "exists_weakNavierStokes_enclosed"
 kind = "theorem"
 source = 'elman2014finite, §8.2, text preceding (8.13)'
@@ -86,15 +68,6 @@ For arbitrary data, use coercive frozen Galerkin solves or Brouwer and compact H
 Derive the divergence range and continuous inf–sup on the physical mean-zero gauge and prove Sobolev convection cancellation.
 '''
 deps = ["IsWeakNavierStokes", "solenoidalForceNorm", "navierStokesConvection_green_sobolev", "equation_8_16"]
-
-[[node]]
-id = "equation_8_17"
-kind = "theorem"
-source = 'elman2014finite, Eq. (8.17), small-data uniqueness'
-desc = '''
-For enclosed zero trace and ν>0, if Γ*‖f‖*≤ν², steady weak velocity is unique and pressure unique modulo constants on connected Ω with the pressure inf-sup. The strict-smallness case with given geometry hypotheses is exists_weakNavierStokes_enclosed_of_smallData. For the equality endpoint, testing the difference in both orders shows that distinct velocities would both saturate the energy bound; equality in the Hilbert dual-norm inequality makes both the same Riesz direction with the same norm. This retains the printed non-strict inequality.
-'''
-deps = ["exists_weakNavierStokes_enclosed", "optimalConvectionConstant"]
 
 [[node]]
 id = "convectionDifference"
