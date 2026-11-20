@@ -54,7 +54,7 @@ id = "pressureLaplacian_green"
 kind = "theorem"
 source = 'elman2014finite, Eqs. (9.34)–(9.36)'
 desc = '''
-For sufficiently smooth p, ∫Ω∇p·∇ψ=∫Ω(−Δp)ψ+∫∂Ω∂ₙp ψ with outward normal. The PDF prints a minus in (9.34); applying Green with that normal gives the plus. For the conservative operator −νΔp+div(w_hp) on a cell, integration of the strong expression gives outward boundary flux −ν∂ₙp+(w_h·n)p as in (9.36). Distinguish these two identities and account for the p div w_h term if the wind is not pointwise solenoidal.
+For sufficiently smooth p, ∫Ω∇p·∇ψ=∫Ω(−Δp)ψ+∫∂Ω∂ₙp ψ with outward normal. The PDF prints a minus in (9.34); applying Green with that normal gives the plus. For the conservative operator −νΔp+div(w_hp) on a cell, integration of the strong expression gives outward boundary flux −ν∂ₙp+(w_h·n)p as in (9.36). The conforming enclosed specialization is proved below. Retain the general cell flux derivation and the p div w_h term for non-solenoidal wind.
 '''
 deps = ["pressureConvectionDiffusionMatrix"]
 
@@ -63,9 +63,65 @@ id = "pcdPressureBoundaryConditions"
 kind = "definition"
 source = 'elman2014finite, Eqs. (9.36)–(9.37), §9.2.2'
 desc = '''
-For A_p impose p=0 on ΓN and homogeneous Neumann on ΓD. For F_p use p=0 on ΓN and −ν∂ₙp+(w_h·n)p=0 on ΓD (homogeneous Neumann on characteristic boundaries). Define the boundary-modified cell face flux or conforming Robin form accordingly.
+For A_p impose p=0 on ΓN and homogeneous Neumann on ΓD. For F_p use p=0 on ΓN and −ν∂ₙp+(w_h·n)p=0 on ΓD (homogeneous Neumann on characteristic boundaries). Retain the mixed-boundary conforming Robin form and the boundary-modified cell face flux. The all-characteristic conforming realization is proved separately.
 '''
 deps = ["pressureGradientBoundaryMatrix", "pressureLaplacian_green"]
+
+[[node]]
+id = 'EnclosedPCDWind'
+source = 'elman2014finite, §9.2.2, Eq. (9.37)'
+
+[[node]]
+id = 'EnclosedPCDWind.toLp'
+source = 'elman2014finite, §9.2.2, Eq. (9.37)'
+
+[[node]]
+id = 'enclosedPCD_convection_skew'
+source = 'elman2014finite, §9.2.2, Eqs. (9.36)–(9.37)'
+
+[[node]]
+id = 'enclosedPCD_conservative_form'
+source = 'elman2014finite, §9.2.2, Eqs. (9.36)–(9.37)'
+
+[[node]]
+id = 'enclosedPCD_flux_zero_iff'
+source = 'elman2014finite, §9.2.2, Eqs. (9.36)–(9.37)'
+
+[[node]]
+id = 'enclosedPCD_neumann_laplacian'
+source = 'elman2014finite, §9.2.2, Eq. (9.34), corrected outward sign'
+
+[[node]]
+id = 'enclosedPCD_neumann_oseen'
+source = 'elman2014finite, §9.2.2, Eqs. (9.15), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdPressureMass'
+source = 'elman2014finite, §9.2.1, Eqs. (9.14), (9.18)'
+
+[[node]]
+id = 'pcdPressureMass_posDef'
+source = 'elman2014finite, §9.2.1, Eqs. (9.14), (9.18)'
+
+[[node]]
+id = 'pcdPressureMass_mean'
+source = 'elman2014finite, §9.2.1, Eq. (9.18), and §9.2.2'
+
+[[node]]
+id = 'enclosedPCD_laplacian_kernel'
+source = 'elman2014finite, §9.2.2, Eqs. (9.17), (9.34)'
+
+[[node]]
+id = 'enclosedPCD_oseen_energy'
+source = 'elman2014finite, §9.2.2, Eqs. (9.15), (9.37)'
+
+[[node]]
+id = 'enclosedPCD_oseen_constant'
+source = 'elman2014finite, §9.2.2, Eqs. (9.15), (9.37)'
+
+[[node]]
+id = 'enclosedPCD_oseen_constant_test'
+source = 'elman2014finite, §9.2.2, Eqs. (9.15), (9.37)'
 
 [[node]]
 id = "pressureCommutator_oneDimensional"
@@ -287,3 +343,12 @@ source = 'elman2014finite, §9.2.5, (9.56) and (9.58)'
 [[node]]
 id = 'q1LeastSquaresCommutatorStabilizers_kernel'
 source = 'elman2014finite, §9.2.5, (9.56) and (9.58)'
+
+[[node]]
+id = 'enclosedPCD_geometric_mesh_realization'
+kind = 'theorem'
+source = 'elman2014finite, §§9.2.1–9.2.2, Remark 9.6'
+desc = '''
+Realize the conforming pressure basis and its partition of unity from a particular cavity mesh. Identify the physical mass with nodal scatter assembly and verify any wind regularity, tangency, and solenoidality from the chosen iterate. Identify the shared pressure node index with the conforming basis and apply the operators to the physical velocity, divergence and stabilization blocks.
+'''
+deps = ['pcdPressureMass', 'enclosedPCD_neumann_oseen']

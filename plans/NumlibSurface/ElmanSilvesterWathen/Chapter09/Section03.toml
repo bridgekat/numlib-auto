@@ -111,7 +111,36 @@ source = 'elman2014finite, Eqs. (9.67)–(9.69) and Theorem 9.10'
 
 [[node]]
 id = 'enclosedPCD_assembled_gauge_hypotheses'
-kind = 'theorem'
 source = 'elman2014finite, §9.3.5, immediately before and after Eq. (9.66)'
-desc = '''For the concrete enclosed-flow pressure discretization with Neumann conditions, identify the discrete constant vector, prove invertibility of the pressure Laplacian on its Euclidean orthogonal complement, and establish positivity of the pressure convection–diffusion quadratic form on that complement under verified mesh and wind hypotheses. Connect these factors to the pressure mass and gauge response in the block system.'''
-deps = ['enclosedPCDTransportOnGauge_injective', 'enclosedPCDResponse_gauge']
+
+[[node]]
+id = 'enclosedPCD_laplacian_gauge_pos'
+source = 'elman2014finite, §9.2.2, Eq. (9.34)'
+
+[[node]]
+id = 'enclosedPCDLaplacianEquiv'
+source = 'elman2014finite, §§9.2.2, 9.3.5'
+
+[[node]]
+id = 'enclosedPCDLaplacianEquiv_apply'
+source = 'elman2014finite, §§9.2.2, 9.3.5'
+
+[[node]]
+id = 'enclosedPCD_mass_gauge_iff'
+source = 'elman2014finite, §§9.2.1, 9.3.5'
+
+[[node]]
+id = 'enclosedPCDOseenEquiv'
+source = 'elman2014finite, §§9.2.2, 9.3.5'
+
+[[node]]
+id = 'enclosedPCDOseenEquiv_apply'
+source = 'elman2014finite, §§9.2.2, 9.3.5'
+
+[[node]]
+id = 'enclosedPCDAssembledResponse'
+source = 'elman2014finite, §9.3.5, Eq. (9.66)'
+
+[[node]]
+id = 'enclosedPCD_projection_kernel'
+source = 'elman2014finite, Eqs. (3.95), (9.66)'

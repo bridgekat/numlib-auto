@@ -37,9 +37,10 @@ respectively, in their assembled bilinear forms.
 
 ## Not formalized
 
-* The mesh trace and flux derivations of the boundary-modified pressure
-  operators and the general mesh assembly of the stabilizers in
-  §§9.2.2–9.2.5 remain pending.
+* The enclosed conforming pressure forms use the physical homogeneous Neumann
+  conditions for solenoidal tangent wind. Mixed inflow/outflow realizations,
+  non-solenoidal wind, discontinuous pressure flux assembly, and general mesh
+  assembly of the stabilizers in §§9.2.2–9.2.5 remain pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter09
@@ -72,7 +73,7 @@ noncomputable def pressureLaplacianMatrix (ψ : m → SobolevEuclidean d 1 2 Ω)
     Matrix m m ℝ := fun i j => Elliptic.dirichletForm Ω (ψ j) (ψ i)
 
 /-- The conforming pressure convection–diffusion matrix of (9.15). The
-homogeneous pressure boundary conditions are encoded in the trial family. -/
+Essential pressure conditions restrict the trial family. Neumann data enter naturally. -/
 noncomputable def pressureConvectionDiffusionMatrix (ν : ℝ)
     (w : Lp (FlowSpace d) ⊤ (volume.restrict (Ω : Set (FlowSpace d))))
     (ψ : m → SobolevEuclidean d 1 2 Ω) : Matrix m m ℝ :=
@@ -92,6 +93,223 @@ theorem pressureConvectionDiffusionMatrix_apply (ν : ℝ)
   rfl
 
 end DifferentialOperators
+
+section EnclosedPressureOperators
+
+open Set SobolevMultiIndex
+open scoped ENNReal
+
+variable {d : ℕ} {Ω : Opens (FlowSpace d)}
+local notation "H" => SobolevEuclidean d 1 2 Ω
+local notation "H₁[" D "]" =>
+  SobolevMultiIndex.toLowerOrderL ℝ (OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin _) ℝ))
+    2 D volume (by decide : (1 : ℕ) ≤ 2)
+local notation "volΩ" => volume.restrict (Ω : Set (FlowSpace d))
+
+/-- A conservative wind for the enclosed-flow PCD realization of §9.2.2. Its outward
+normal component vanishes in the physical surface measure. -/
+structure EnclosedPCDWind (B : BoundaryData Ω) where
+  field : FlowSpace d → FlowSpace d
+  continuousOn : ContinuousOn field (closure (Ω : Set (FlowSpace d)))
+  contDiffOnClosure : ContDiffOnClosure ℝ 1 field (Ω : Set (FlowSpace d))
+  divergence_zero : EuclideanSpace.div field =ᵐ[volΩ] 0
+  normal_zero : (fun x => ⟪field x, B.ν x⟫_ℝ) =ᵐ[B.σ] 0
+
+/-- The bounded volume representative of the enclosed-flow wind. -/
+noncomputable def EnclosedPCDWind.toLp {B : BoundaryData Ω} (W : EnclosedPCDWind B) :
+    Lp (FlowSpace d) ⊤ volΩ :=
+  Chapter06.closureWindLp B W.continuousOn
+
+/-- In the enclosed Green identity the actual boundary flux and the volume divergence
+both vanish. Thus transport can be written in conservative weak form. -/
+theorem enclosedPCD_convection_skew {B : BoundaryData Ω} (T : B.TraceFamily)
+    (hd : SobolevEuclidean.HasSmoothDensity d 2 Ω) (W : EnclosedPCDWind B) (u v : H) :
+    Chapter06.convectionForm Ω W.toLp u v = -Chapter06.convectionForm Ω W.toLp v u := by
+  have h := Chapter06.convectionForm_green B T hd W.continuousOn W.contDiffOnClosure u v
+  have hvol : (∫ x, EuclideanSpace.div W.field x * fn u x * fn v x ∂volΩ) = 0 := by
+    rw [← integral_zero (μ := volΩ) (α := FlowSpace d) (G := ℝ)]
+    exact integral_congr_ae (W.divergence_zero.mono fun x hx => by simp [hx])
+  have hflux : (∫ x, T.traceL 2 ENNReal.ofNat_ne_top u x *
+      T.traceL 2 ENNReal.ofNat_ne_top v x * ⟪W.field x, B.ν x⟫_ℝ ∂B.σ) = 0 := by
+    rw [← integral_zero (μ := B.σ) (α := FlowSpace d) (G := ℝ)]
+    exact integral_congr_ae (W.normal_zero.mono fun x hx => by simp [hx])
+  rw [hvol, hflux, add_zero] at h
+  exact eq_neg_of_add_eq_zero_left h
+
+/-- The all-characteristic PCD weak operator uses the conservative wind term
+$-\int_\Omega p\,w\cdot\nabla v$ and tests against the full conforming pressure space. -/
+theorem enclosedPCD_conservative_form {B : BoundaryData Ω} (T : B.TraceFamily)
+    (hd : SobolevEuclidean.HasSmoothDensity d 2 Ω) (W : EnclosedPCDWind B)
+    (ν : ℝ) (u v : H) :
+    Chapter06.convectionDiffusionForm Ω ν W.toLp u v =
+      ν * Elliptic.dirichletForm Ω u v - ∫ x, ⟪W.toLp x, gradFn v x⟫_ℝ * fn u x ∂volΩ := by
+  rw [Chapter06.convectionDiffusionForm_apply, enclosedPCD_convection_skew T hd W u v,
+    Chapter06.convectionForm_apply, sub_eq_add_neg]
+
+/-- The exterior conservative pressure flux in (9.36)–(9.37) reduces to zero outward
+normal derivative on the characteristic boundary of an enclosed flow. -/
+theorem enclosedPCD_flux_zero_iff {B : BoundaryData Ω} (T : B.TraceFamily)
+    (W : EnclosedPCDWind B) {ν : ℝ} (hν : 0 < ν) (u : SobolevEuclidean d 2 2 Ω) :
+    (fun x => -ν * T.normalTrace u x + ⟪W.field x, B.ν x⟫_ℝ *
+      T.traceL 2 ENNReal.ofNat_ne_top (H₁[Ω] u) x) =ᵐ[B.σ] 0 ↔
+      T.normalTrace u =ᵐ[B.σ] 0 := by
+  constructor <;> intro h <;> filter_upwards [W.normal_zero, h] with x hw hx
+  · simpa [hw, hν.ne'] using hx
+  · simp [hw, hx]
+
+/-- Equation (9.34) with the outward Green sign and homogeneous Neumann data.
+The test space is all of $H^1$, with no essential trace constraint. -/
+theorem enclosedPCD_neumann_laplacian {B : BoundaryData Ω} (T : B.TraceFamily)
+    (u : SobolevEuclidean d 2 2 Ω) (hu : T.normalTrace u =ᵐ[B.σ] 0) (v : H) :
+    Elliptic.dirichletForm Ω (H₁[Ω] u) v =
+      Elliptic.load Ω (-sobolevLaplacianL Ω u) v := by
+  have hz : (T.memLp_normalTrace u).toLp (T.normalTrace u) = 0 :=
+    Lp.eq_zero_iff_ae_eq_zero.mpr ((MemLp.coeFn_toLp (T.memLp_normalTrace u)).trans hu)
+  simpa only [Chapter01.poissonWeakLoad_apply, hz, inner_zero_left, add_zero] using
+    Chapter01.greenPoisson_h2 T u v
+
+/-- The weak PCD form in the closed cavity realizes the strong pressure
+convection–diffusion operator with zero normal flux. -/
+theorem enclosedPCD_neumann_oseen {B : BoundaryData Ω} (T : B.TraceFamily)
+    (W : EnclosedPCDWind B) (ν : ℝ) (u : SobolevEuclidean d 2 2 Ω)
+    (hu : T.normalTrace u =ᵐ[B.σ] 0) (v : H) :
+    Chapter06.convectionDiffusionForm Ω ν W.toLp (H₁[Ω] u) v =
+      Elliptic.load Ω (ν • (-sobolevLaplacianL Ω u) +
+        Chapter06.windDerivative Ω W.toLp (H₁[Ω] u)) v := by
+  rw [Chapter06.convectionDiffusionForm_apply, enclosedPCD_neumann_laplacian T u hu,
+    Chapter06.convectionForm_apply_inner]
+  simp only [Elliptic.load_apply_inner, inner_add_left, real_inner_smul_left,
+    fnL_eq_weakDeriv_zero]
+
+variable {m : Type*} {P : Submodule ℝ (SobolevEuclidean d 1 2 Ω)}
+
+/-- The consistent $L^2$ pressure mass of the conforming basis used by PCD. -/
+noncomputable def pcdPressureMass (Ω : Opens (FlowSpace d))
+    {P : Submodule ℝ (SobolevEuclidean d 1 2 Ω)} (φ : Module.Basis m ℝ P) : Matrix m m ℝ :=
+  (Elliptic.pairing Ω (ContinuousLinearMap.id ℝ _) 0 0).gramMatrix
+    (fun i => (φ i : SobolevEuclidean d 1 2 Ω))
+
+/-- The mass used by enclosed PCD is positive definite on the full coefficient space. -/
+theorem pcdPressureMass_posDef [Finite m] (φ : Module.Basis m ℝ P) :
+    (pcdPressureMass Ω φ).PosDef := by
+  let := Fintype.ofFinite m
+  let a := Elliptic.pairing Ω (ContinuousLinearMap.id ℝ _) 0 0
+  let L := fnL ℝ (EuclideanSpace.basisFun (Fin d) ℝ).toBasis 1 2 Ω volume
+  have ha (u v : H) : a u v = ⟪L u, L v⟫_ℝ := by
+    simp [a, L, Elliptic.pairing_apply, fnL_eq_weakDeriv_zero]
+  refine Matrix.PosDef.of_dotProduct_mulVec_pos
+    (a.gramMatrix_isHermitian (fun u v => by rw [ha, ha, conj_trivial, real_inner_comm]) _) ?_
+  intro p hp
+  rw [show star p = p from funext fun i => star_trivial (p i), pcdPressureMass,
+    SesqForm.dotProduct_gramMatrix_mulVec_real]
+  change 0 < a _ _
+  rw [ha, real_inner_self_eq_norm_sq]
+  apply pow_pos (norm_pos_iff.mpr ?_) 2
+  intro hz
+  apply hp
+  apply φ.equivFun.symm.injective
+  apply Subtype.ext
+  rw [map_zero, Submodule.coe_zero, φ.equivFun_symm_apply]
+  simpa using fnL_injective (hz.trans (map_zero L).symm)
+
+/-- The physical stiffness of the enclosed pressure space has precisely the constants
+in its nullspace when the conforming basis forms a partition of unity. -/
+theorem enclosedPCD_laplacian_kernel [Fintype m] (φ : Module.Basis m ℝ P)
+    (hΩ : IsPreconnected (Ω : Set (FlowSpace d))) (hφ : Chapter01.IsPoissonPartitionOfUnity φ) :
+    LinearMap.ker (pressureLaplacianMatrix Ω (fun i => (φ i : H))).mulVecLin =
+      ℝ ∙ (1 : m → ℝ) :=
+  Chapter01.poissonStiffness_ker φ hΩ hφ
+
+/-- With positive viscosity, the quadratic form of the actual Oseen matrix equals
+viscosity times the Neumann stiffness quadratic form. -/
+theorem enclosedPCD_oseen_energy [Fintype m] {B : BoundaryData Ω} (T : B.TraceFamily)
+    (hd : SobolevEuclidean.HasSmoothDensity d 2 Ω) (W : EnclosedPCDWind B)
+    (ν : ℝ) (ψ : m → H) (p : m → ℝ) :
+    p ⬝ᵥ (pressureConvectionDiffusionMatrix Ω ν W.toLp ψ *ᵥ p) =
+      ν * (p ⬝ᵥ (pressureLaplacianMatrix Ω ψ *ᵥ p)) := by
+  change p ⬝ᵥ ((Chapter06.convectionDiffusionForm Ω ν W.toLp).gramMatrix ψ *ᵥ p) =
+    ν * (p ⬝ᵥ ((Elliptic.dirichletForm Ω).gramMatrix ψ *ᵥ p))
+  rw [SesqForm.dotProduct_gramMatrix_mulVec_real, SesqForm.dotProduct_gramMatrix_mulVec_real,
+    Chapter06.convectionDiffusionForm_apply]
+  have h := enclosedPCD_convection_skew T hd W (∑ i, p i • ψ i) (∑ i, p i • ψ i)
+  linarith
+
+/-- Testing the mass against the constant coefficient vector computes the actual
+volume integral of the represented pressure. -/
+theorem pcdPressureMass_mean [Fintype m] (φ : Module.Basis m ℝ P)
+    (hφ : Chapter01.IsPoissonPartitionOfUnity φ) (p : m → ℝ) :
+    (1 : m → ℝ) ⬝ᵥ (pcdPressureMass Ω φ *ᵥ p) =
+      ∫ x, fn (∑ i, p i • (φ i : H)) x ∂volΩ := by
+  rw [pcdPressureMass, SesqForm.dotProduct_gramMatrix_mulVec_real, Elliptic.pairing_apply,
+    ContinuousLinearMap.id_apply, L2.inner_eq_integral_mul, ← fnL_eq_weakDeriv_zero,
+    ← fnL_eq_weakDeriv_zero]
+  simp only [Pi.one_apply, one_smul]
+  exact integral_congr_ae (hφ.mono fun x hx => by
+    change fn _ x * fn _ x = _
+    rw [show fn (∑ i, (φ i : H)) x = 1 from hx, mul_one])
+
+/-- The Oseen matrix annihilates the physical constant pressure. -/
+theorem enclosedPCD_oseen_constant [Fintype m] {B : BoundaryData Ω}
+    (W : EnclosedPCDWind B) (ν : ℝ) (φ : Module.Basis m ℝ P)
+    (hφ : Chapter01.IsPoissonPartitionOfUnity φ) :
+    pressureConvectionDiffusionMatrix Ω ν W.toLp (fun i => (φ i : H)) *ᵥ (1 : m → ℝ) = 0 := by
+  let u : H := ∑ i, (φ i : H)
+  have hderiv (i : Fin d) : weakDeriv u (MultiIndexLE.single i) = 0 := by
+    apply Lp.eq_zero_iff_ae_eq_zero.mpr
+    exact (Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn Ω contDiffOn_const hφ i).mono
+      (fun x hx => by simpa using hx)
+  have hgrad : gradFn u =ᵐ[volΩ] 0 := by
+    have hs (i : Fin d) : (fun x => weakDeriv u (MultiIndexLE.single i) x) =ᵐ[volΩ] 0 := by
+      rw [hderiv]
+      exact Lp.coeFn_zero ..
+    filter_upwards [ae_all_iff.2 hs] with x hx
+    ext i
+    simpa only [gradFn_apply, Pi.zero_apply, PiLp.zero_apply] using hx i
+  ext i
+  change ((Chapter06.convectionDiffusionForm Ω ν W.toLp).gramMatrix
+    (fun j => (φ j : H)) *ᵥ (1 : m → ℝ)) i = 0
+  rw [SesqForm.gramMatrix_mulVec_apply]
+  simp only [Pi.one_apply, one_smul]
+  change Chapter06.convectionDiffusionForm Ω ν W.toLp u (φ i) = 0
+  rw [Chapter06.convectionDiffusionForm_apply, Elliptic.dirichletForm_apply_inner,
+    Chapter06.convectionForm_apply]
+  simp only [hderiv, inner_zero_left, Finset.sum_const_zero, mul_zero, zero_add]
+  rw [← integral_zero (μ := volΩ) (α := FlowSpace d) (G := ℝ)]
+  exact integral_congr_ae (hgrad.mono fun x hx => by simp [hx])
+
+/-- Constants also annihilate the test row of the Oseen form. The actual wind
+and pressure traces establish this through the conservative Green pairing. -/
+theorem enclosedPCD_oseen_constant_test [Fintype m] {B : BoundaryData Ω}
+    (T : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity d 2 Ω)
+    (W : EnclosedPCDWind B) (ν : ℝ) (φ : Module.Basis m ℝ P)
+    (hφ : Chapter01.IsPoissonPartitionOfUnity φ) (p : m → ℝ) :
+    (1 : m → ℝ) ⬝ᵥ (pressureConvectionDiffusionMatrix Ω ν W.toLp (fun i => (φ i : H)) *ᵥ p) =
+      0 := by
+  let u : H := ∑ i, p i • (φ i : H)
+  let c : H := ∑ i, (φ i : H)
+  have hc (i : Fin d) : weakDeriv c (MultiIndexLE.single i) = 0 := by
+    apply Lp.eq_zero_iff_ae_eq_zero.mpr
+    exact (Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn Ω contDiffOn_const hφ i).mono
+      (fun x hx => by simpa using hx)
+  change (1 : m → ℝ) ⬝ᵥ
+    ((Chapter06.convectionDiffusionForm Ω ν W.toLp).gramMatrix (fun i => (φ i : H)) *ᵥ p) = 0
+  rw [SesqForm.dotProduct_gramMatrix_mulVec_real]
+  simp only [Pi.one_apply, one_smul]
+  change Chapter06.convectionDiffusionForm Ω ν W.toLp u c = 0
+  rw [Chapter06.convectionDiffusionForm_apply, Elliptic.dirichletForm_apply_inner,
+    enclosedPCD_convection_skew T hd W u c]
+  simp only [hc, inner_zero_right, Finset.sum_const_zero, mul_zero, zero_add, neg_eq_zero]
+  have hz := congrArg (fun y : m → ℝ => p ⬝ᵥ y) (enclosedPCD_oseen_constant W ν φ hφ)
+  change p ⬝ᵥ
+    ((Chapter06.convectionDiffusionForm Ω ν W.toLp).gramMatrix (fun i => (φ i : H)) *ᵥ 1) =
+      p ⬝ᵥ 0 at hz
+  rw [SesqForm.dotProduct_gramMatrix_mulVec_real, dotProduct_zero] at hz
+  simp only [Pi.one_apply, one_smul] at hz
+  change Chapter06.convectionDiffusionForm Ω ν W.toLp c u = 0 at hz
+  rw [Chapter06.convectionDiffusionForm_apply, Elliptic.dirichletForm_apply_inner] at hz
+  simpa only [hc, inner_zero_left, Finset.sum_const_zero, mul_zero, zero_add] using hz
+
+end EnclosedPressureOperators
 
 section Coefficients
 

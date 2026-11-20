@@ -463,6 +463,164 @@ theorem enclosedFlow_rightPreconditioned_kernel [DecidableEq m]
 
 end EnclosedPressure
 
+section AssembledEnclosedPressure
+
+open TopologicalSpace MeasureTheory
+open scoped ENNReal
+
+variable {d : ℕ} {Ω : Opens (FlowSpace d)}
+variable {m : Type*} [Fintype m]
+variable {P : Submodule ℝ (SobolevEuclidean d 1 2 Ω)}
+
+local notation "shapes(" φ ")" => fun i => ((φ i) : SobolevEuclidean d 1 2 Ω)
+
+/-- The homogeneous Neumann stiffness is strictly positive away from the constant
+coefficient line, in particular on the Euclidean load gauge. -/
+theorem enclosedPCD_laplacian_gauge_pos (φ : Module.Basis m ℝ P)
+    (hΩ : IsPreconnected (Ω : Set (FlowSpace d))) (hφ : Chapter01.IsPoissonPartitionOfUnity φ)
+    (p : m → ℝ) (hp : p ∈ enclosedPressureGauge 1) (hp₀ : p ≠ 0) :
+    0 < p ⬝ᵥ (pressureLaplacianMatrix Ω shapes(φ) *ᵥ p) := by
+  have hA := Chapter01.poissonStiffness_posSemidef φ
+  change 0 < p ⬝ᵥ (Chapter01.poissonStiffness φ *ᵥ p)
+  have hn : 0 ≤ p ⬝ᵥ (Chapter01.poissonStiffness φ *ᵥ p) := by
+    simpa only [star_trivial] using hA.dotProduct_mulVec_nonneg p
+  refine lt_of_le_of_ne hn (Ne.symm fun hz => ?_)
+  have hker : p ∈ (Chapter01.poissonStiffness φ).mulVecLin.ker :=
+    LinearMap.mem_ker.mpr (hA.dotProduct_mulVec_zero_iff.mp (by simpa only [star_trivial] using hz))
+  rw [Chapter01.poissonStiffness_ker φ hΩ hφ, Submodule.mem_span_singleton] at hker
+  obtain ⟨a, ha⟩ := hker
+  have hc : (1 : m → ℝ) ≠ 0 := by
+    by_contra h
+    exact hp₀ (by rw [← ha, h, smul_zero])
+  exact hp₀ (eq_zero_of_enclosedPressureGauge_smul hc hp ha.symm)
+
+private theorem enclosedPCD_laplacian_mem_gauge (φ : Module.Basis m ℝ P)
+    (hΩ : IsPreconnected (Ω : Set (FlowSpace d))) (hφ : Chapter01.IsPoissonPartitionOfUnity φ)
+    (p : m → ℝ) : pressureLaplacianMatrix Ω shapes(φ) *ᵥ p ∈ enclosedPressureGauge 1 := by
+  let A := Chapter01.poissonStiffness φ
+  have hc : A *ᵥ (1 : m → ℝ) = 0 := by
+    change (1 : m → ℝ) ∈ A.mulVecLin.ker
+    rw [show A.mulVecLin.ker = ℝ ∙ (1 : m → ℝ) from Chapter01.poissonStiffness_ker φ hΩ hφ]
+    exact Submodule.mem_span_singleton_self _
+  have hs : Aᵀ = A := by
+    simpa only [conjTranspose_eq_transpose_of_trivial] using
+      (Chapter01.poissonStiffness_posSemidef φ).isHermitian.eq
+  change (1 : m → ℝ) ⬝ᵥ (A *ᵥ p) = 0
+  rw [dotProduct_mulVec, ← mulVec_transpose, hs, hc, zero_dotProduct]
+
+private noncomputable def enclosedPressureEquivOfPositive
+    (A : Matrix m m ℝ) (hmap : ∀ p, A *ᵥ p ∈ enclosedPressureGauge 1)
+    (hpos : ∀ p ∈ enclosedPressureGauge 1, p ≠ 0 → 0 < p ⬝ᵥ (A *ᵥ p)) :
+    enclosedPressureGauge (1 : m → ℝ) ≃ₗ[ℝ] enclosedPressureGauge (1 : m → ℝ) := by
+  let G := enclosedPressureGauge (1 : m → ℝ)
+  let L : G →ₗ[ℝ] G := A.mulVecLin.restrict fun p _ => hmap p
+  have hinj : Function.Injective L := by
+    apply LinearMap.ker_eq_bot.mp
+    rw [Submodule.eq_bot_iff]
+    intro p hp
+    apply Subtype.ext
+    by_contra h
+    have hpos := hpos p p.property h
+    have hz : A *ᵥ (p : m → ℝ) = 0 := congrArg Subtype.val (LinearMap.mem_ker.mp hp)
+    rw [hz, dotProduct_zero] at hpos
+    exact (lt_irrefl 0) hpos
+  exact LinearEquiv.ofBijective L ⟨hinj, LinearMap.injective_iff_surjective.mp hinj⟩
+
+/-- The physical Poisson stiffness is invertible on the constant-free coefficient gauge. -/
+noncomputable def enclosedPCDLaplacianEquiv (φ : Module.Basis m ℝ P)
+    (hΩ : IsPreconnected (Ω : Set (FlowSpace d))) (hφ : Chapter01.IsPoissonPartitionOfUnity φ) :
+    enclosedPressureGauge (1 : m → ℝ) ≃ₗ[ℝ] enclosedPressureGauge (1 : m → ℝ) :=
+  enclosedPressureEquivOfPositive (pressureLaplacianMatrix Ω shapes(φ))
+    (enclosedPCD_laplacian_mem_gauge φ hΩ hφ) (enclosedPCD_laplacian_gauge_pos φ hΩ hφ)
+
+/-- The restricted Neumann Laplacian applies the assembled stiffness matrix. -/
+@[simp]
+theorem enclosedPCDLaplacianEquiv_apply (φ : Module.Basis m ℝ P)
+    (hΩ : IsPreconnected (Ω : Set (FlowSpace d))) (hφ : Chapter01.IsPoissonPartitionOfUnity φ)
+    (p : enclosedPressureGauge (1 : m → ℝ)) :
+    (enclosedPCDLaplacianEquiv φ hΩ hφ p : m → ℝ) =
+      pressureLaplacianMatrix Ω shapes(φ) *ᵥ (p : m → ℝ) := rfl
+
+/-- Multiplying by the consistent mass maps physical mean-zero pressures to the
+Euclidean load gauge used by the enclosed PCD implementation. -/
+theorem enclosedPCD_mass_gauge_iff (φ : Module.Basis m ℝ P)
+    (hφ : Chapter01.IsPoissonPartitionOfUnity φ) (p : m → ℝ) :
+    pcdPressureMass Ω φ *ᵥ p ∈ enclosedPressureGauge 1 ↔
+      (∫ x in (Ω : Set (FlowSpace d)), SobolevMultiIndex.fn
+        (∑ i, p i • (φ i : SobolevEuclidean d 1 2 Ω)) x) = 0 := by
+  rw [mem_enclosedPressureGauge, pcdPressureMass_mean φ hφ]
+
+/-- The homogeneous-Neumann Oseen pressure matrix is likewise invertible on the
+constant-free coefficient gauge. Its range satisfies the conservative compatibility condition. -/
+noncomputable def enclosedPCDOseenEquiv (φ : Module.Basis m ℝ P)
+    (hΩ : IsPreconnected (Ω : Set (FlowSpace d))) (hφ : Chapter01.IsPoissonPartitionOfUnity φ)
+    {B : BoundaryData Ω} (T : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity d 2 Ω)
+    (W : EnclosedPCDWind B) {ν : ℝ} (hν : 0 < ν) :
+    enclosedPressureGauge (1 : m → ℝ) ≃ₗ[ℝ] enclosedPressureGauge (1 : m → ℝ) :=
+  enclosedPressureEquivOfPositive (pressureConvectionDiffusionMatrix Ω ν W.toLp shapes(φ))
+    (fun p => (mem_enclosedPressureGauge 1 _).mpr
+      (enclosedPCD_oseen_constant_test T hd W ν φ hφ p))
+    (fun p hp hp₀ => by
+      rw [enclosedPCD_oseen_energy T hd W]
+      exact mul_pos hν (enclosedPCD_laplacian_gauge_pos φ hΩ hφ p hp hp₀))
+
+/-- The restricted Neumann Oseen operator applies the assembled transport-diffusion matrix. -/
+@[simp]
+theorem enclosedPCDOseenEquiv_apply (φ : Module.Basis m ℝ P)
+    (hΩ : IsPreconnected (Ω : Set (FlowSpace d))) (hφ : Chapter01.IsPoissonPartitionOfUnity φ)
+    {B : BoundaryData Ω} (T : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity d 2 Ω)
+    (W : EnclosedPCDWind B) {ν : ℝ} (hν : 0 < ν) (p : enclosedPressureGauge (1 : m → ℝ)) :
+    (enclosedPCDOseenEquiv φ hΩ hφ T hd W hν p : m → ℝ) =
+      pressureConvectionDiffusionMatrix Ω ν W.toLp shapes(φ) *ᵥ (p : m → ℝ) := rfl
+
+variable [DecidableEq m] [Nonempty m]
+
+/-- The enclosed PCD response for the actual conforming Neumann matrices, using
+the Euclidean representative of each pressure class. -/
+noncomputable def enclosedPCDAssembledResponse (φ : Module.Basis m ℝ P)
+    (hΩ : IsPreconnected (Ω : Set (FlowSpace d))) (hφ : Chapter01.IsPoissonPartitionOfUnity φ)
+    {B : BoundaryData Ω} (W : EnclosedPCDWind B) (ν : ℝ) : Module.End ℝ (m → ℝ) :=
+  pcd_inverse_on_enclosed_pressure_gauge 1 one_ne_zero (pcdPressureMass Ω φ)
+    (pressureConvectionDiffusionMatrix Ω ν W.toLp shapes(φ))
+    (enclosedPCDLaplacianEquiv φ hΩ hφ)
+
+/-- The trace and conservative wind hypotheses verify the assembled PCD response:
+it is invertible on the gauge and kills exactly the physical constant line. -/
+theorem enclosedPCD_assembled_gauge_hypotheses (φ : Module.Basis m ℝ P)
+    (hΩ : IsPreconnected (Ω : Set (FlowSpace d))) (hφ : Chapter01.IsPoissonPartitionOfUnity φ)
+    {B : BoundaryData Ω} (T : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity d 2 Ω)
+    (W : EnclosedPCDWind B) {ν : ℝ} (hν : 0 < ν) :
+    let J := enclosedPCDAssembledResponse φ hΩ hφ W ν
+    (∀ p, J p ∈ enclosedPressureGauge 1) ∧
+    (∀ p, J p = 0 ↔ ∃ a : ℝ, p = a • (1 : m → ℝ)) ∧
+    ∃ e : enclosedPressureGauge (1 : m → ℝ) ≃ₗ[ℝ] enclosedPressureGauge (1 : m → ℝ),
+      ∀ p, (e p : m → ℝ) = J p := by
+  apply enclosedPCDResponse_gauge
+  apply enclosedPCDTransportOnGauge_injective _ _ _ _ (pcdPressureMass_posDef φ)
+    (enclosedPCD_oseen_constant W ν φ hφ)
+  intro p hp hp₀
+  rw [enclosedPCD_oseen_energy T hd W]
+  exact mul_pos hν (enclosedPCD_laplacian_gauge_pos φ hΩ hφ p hp hp₀)
+
+/-- A connected rectangular Q₁ projection uses the same constant line as the
+assembled conforming PCD response when the two use the same pressure indices. -/
+theorem enclosedPCD_projection_kernel {K : Type*} [Fintype K]
+    (φ : Module.Basis m ℝ P) (hΩ : IsPreconnected (Ω : Set (FlowSpace d)))
+    (hφ : Chapter01.IsPoissonPartitionOfUnity φ) {B : BoundaryData Ω} (T : B.TraceFamily)
+    (hd : SobolevEuclidean.HasSmoothDensity d 2 Ω) (W : EnclosedPCDWind B) {ν : ℝ} (hν : 0 < ν)
+    (nodes : K → Fin 4 → m) (hx hy weight : K → ℝ) (hX : ∀ k, 0 < hx k)
+    (hY : ∀ k, 0 < hy k) (hw : ∀ k, 0 < weight k)
+    (hconn : ∀ i j, Relation.ReflTransGen
+      (fun a b : m => ∃ k i j, nodes k i = a ∧ nodes k j = b) i j)
+    (p : m → ℝ) :
+    enclosedPCDAssembledResponse φ hΩ hφ W ν p = 0 ↔
+      Chapter03.assembleQ1PressureProjection nodes hx hy weight *ᵥ p = 0 := by
+  rw [(enclosedPCD_assembled_gauge_hypotheses φ hΩ hφ T hd W hν).2.1,
+    Chapter03.assembleQ1PressureProjection_kernel_of_connected nodes hx hy weight hX hY hw hconn]
+  constructor <;> rintro ⟨a, ha⟩ <;> refine ⟨a, ?_⟩ <;> rw [ha] <;> funext i <;> simp
+
+end AssembledEnclosedPressure
+
 section SIMPLE
 
 variable {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
