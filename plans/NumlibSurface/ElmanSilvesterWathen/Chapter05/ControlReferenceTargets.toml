@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter05"
+
+[[node]]
+id = "continuous_biquadraticTarget"
+source = "elman2014finite, Example 5.1.1, continuity of the target"
+
+[[node]]
+id = "biquadraticTarget_not_ae_q1"
+source = "elman2014finite, Example 5.1.1, non-reproduction by any bilinear on an intersecting cell"
+
+[[node]]
+id = "example_5_1_1_conformingQ2"
+source = "elman2014finite, Example 5.1.1, exact separate-degree two representation"
+
+[[node]]
+id = 'example_5_1_1_target_degree'
+source = 'elman2014finite, Example 5.1.1, Q₁/Q₂ discussion'
+
+[[node]]
+id = 'example_5_1_1_boundaryTrace'
+source = 'elman2014finite, Example 5.1.1'
+
+[[node]]
+id = 'example_5_1_4_boundaryTrace'
+source = 'elman2014finite, Example 5.1.4'

@@ -14,7 +14,4 @@ source = "elman2014finite, Example 5.1.3, the homogeneous weak Dirichlet eigenmo
 
 [[node]]
 id = 'example_5_1_3_solution'
-kind = 'theorem'
 source = 'elman2014finite, Example 5.1.3 and Problem 5.3'
-desc = '''For β≥0, the explicit pair is the unique minimizing feasible pair. Use −Δŷ=2π²ŷ and zero trace, and adjoint λ=βu. Pair the differences of two optimality systems to obtain β‖δu‖² = −‖δy‖². Even at β=0 the state determines the control by injectivity of the load.'''
-deps = ["example_5_1_3"]

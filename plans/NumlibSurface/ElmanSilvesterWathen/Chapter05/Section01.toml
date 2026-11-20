@@ -33,13 +33,6 @@ id = 'example_5_1_1'
 source = 'elman2014finite, Example 5.1.1'
 
 [[node]]
-id = 'example_5_1_1_target_degree'
-kind = 'theorem'
-source = 'elman2014finite, Example 5.1.1, Q₁/Q₂ discussion'
-desc = '''For rectangular grids aligned with both coordinate axes the target belongs to the conforming Q₂ state space with its boundary trace. On every nondegenerate rectangular grid containing an element intersecting the interior of the target quadrant, the target is not piecewise Q₁, and Jβ>0 for all Q₁ states and β≥0.'''
-deps = ["example_5_1_1"]
-
-[[node]]
 id = 'example_5_1_2'
 source = 'elman2014finite, Example 5.1.2'
 
@@ -50,17 +43,3 @@ source = 'elman2014finite, Example 5.1.3'
 [[node]]
 id = 'example_5_1_4'
 source = 'elman2014finite, Example 5.1.4'
-
-[[node]]
-id = 'example_5_1_1_boundaryTrace'
-kind = 'theorem'
-source = 'elman2014finite, Example 5.1.1'
-desc = 'For the square boundary, identify the trace of the prescribed lift with the piecewise biquadratic target restricted to the boundary, using its continuous representative.'
-deps = ["example_5_1_1"]
-
-[[node]]
-id = 'example_5_1_4_boundaryTrace'
-kind = 'theorem'
-source = 'elman2014finite, Example 5.1.4'
-desc = 'Identify the trace of the prescribed lift on the L-shaped boundary with the Gaussian restricted to the boundary.'
-deps = ["example_5_1_4"]

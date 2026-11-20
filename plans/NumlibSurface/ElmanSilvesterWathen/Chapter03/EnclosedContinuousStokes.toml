@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "isClosed_stokesZeroBoundaryVelocity"
+source = "elman2014finite, Proposition 8.8, closed homogeneous test space"
+
+[[node]]
+id = "stokesZeroBoundaryVelocity_le_ker_trace"
+source = "elman2014finite, Proposition 8.8, zero trace of the enclosed Sobolev space"
+
+[[node]]
+id = "stokesZeroBoundaryMixedForm_isInvertible"
+source = "elman2014finite, Proposition 8.8, coercivity and continuous pressure tests yield a Stokes inverse"

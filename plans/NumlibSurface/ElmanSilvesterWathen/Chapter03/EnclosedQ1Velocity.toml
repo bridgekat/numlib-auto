@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "poissonRectangleDirichletSides_essential_eq_triangular"
+source = "elman2014finite, Proposition 8.8, exterior sides in the fitted traces"
+
+[[node]]
+id = "poissonRectangle_eq_zero_on_frontier_of_trace"
+source = "elman2014finite, Proposition 8.8, continuous representatives with homogeneous exterior trace"
+
+[[node]]
+id = "stokesRectangleQ1VelocityTestSpace"
+source = "elman2014finite, Proposition 8.8, the physical velocity trial subspace"
+
+[[node]]
+id = "finiteDimensional_stokesRectangleQ1VelocityTestSpace"
+source = "elman2014finite, Proposition 8.8, finite dimension of the physical trial subspace"
+
+[[node]]
+id = "stokesRectangleQ1VelocityTestSpace_le_zeroBoundary"
+source = "elman2014finite, Proposition 8.8, conforming homogeneous rectangular velocities"

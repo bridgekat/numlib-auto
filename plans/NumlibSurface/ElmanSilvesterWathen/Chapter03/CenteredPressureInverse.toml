@@ -2,10 +2,7 @@ namespace = "ElmanSilvesterWathen.Chapter03"
 
 [[node]]
 id = 'lemma_3_16'
-kind = 'theorem'
-desc = 'For fixed-degree continuous pressures on the uniform square mesh of Lemma 3.15, h‖∇p_h‖≤C‖p_h−Π₀p_h‖ by applying the inverse bound to the cellwise fluctuation. On graded meshes use cell sizes h_T inside the sum.'
 source = 'elman2014finite, Lemma 3.16, (3.138)'
-deps = ["piecewiseConstantPressureApproximation"]
 
 [[node]]
 id = "exists_stokesRectangleProjection_inverse_weighted"

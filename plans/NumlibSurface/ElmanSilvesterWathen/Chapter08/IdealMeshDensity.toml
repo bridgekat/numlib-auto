@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "tendsto_infDist_zero_of_dense"
+source = "elman2014finite, Proposition 8.8, propagation of best approximation bounds from a dense set"
+
+[[node]]
+id = "dense_stokesMeanZeroPressure_H1"
+source = "elman2014finite, Proposition 8.8, density of regular gauged pressure"
+
+[[node]]
+id = "tendsto_stokesRectangleCoarseMeanZero_infDist"
+source = "elman2014finite, Proposition 8.8, density of macroelement constants"
+
+[[node]]
+id = "tendsto_stokesRectangleZeroBoundaryVelocity_infDist"
+source = "elman2014finite, Proposition 8.8, density of homogeneous rectangular velocities"
