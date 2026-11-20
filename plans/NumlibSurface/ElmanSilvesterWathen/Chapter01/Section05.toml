@@ -83,17 +83,11 @@ source = 'elman2014finite, Lemma 1.11, (1.70)'
 
 [[node]]
 id = 'lemma_1_12'
-kind = 'theorem'
-desc = 'For H² data on the reference triangle, ‖∇(ū−I₁ū)‖≤C‖D²(ū−I₁ū)‖=C‖D²ū‖. The tensor Bramble–Hilbert bound and invariance of the weak Hessian under subtracting the interpolant are proved. The domain-uniform tensor-to-multi-index comparison is proved. State the reference estimate and its invariance clause together in the book’s multi-index norm.'
-source = 'elman2014finite, Lemma 1.12, (1.71)'
-deps = ["definition_1_8"]
+source = 'elman2014finite, Lemma 1.12, (1.71), reference estimate and exact Hessian invariance'
 
 [[node]]
 id = 'lemma_1_13'
-kind = 'theorem'
-desc = 'For the affine pullback of H² data, ‖D²ū‖²_ref≤18h_T⁴/area(T) ‖D²u‖²_T in the book’s seminorm convention, with the mixed derivative counted once. The tensor operator seminorm bound with factor 2h_T⁴/area(T) is proved.'
-source = 'elman2014finite, Lemma 1.13, (1.72)–(1.73)'
-deps = ["definition_1_8"]
+source = 'elman2014finite, Lemma 1.13, (1.72)–(1.73), affine bound with the printed constant'
 
 [[node]]
 id = 'proposition_1_14'
@@ -358,3 +352,27 @@ source = 'elman2014finite, Theorem 6.4, local rectangular Q₁ volume interpolat
 [[node]]
 id = 'poissonQ1Interpolation_L2_le'
 source = 'elman2014finite, Theorem 6.4, assembled rectangular Q₁ volume interpolation'
+
+[[node]]
+id = 'poissonTriangleHessianDensity'
+source = 'elman2014finite, Lemma 1.13, (1.72), three Hessian components'
+
+[[node]]
+id = 'poissonTriangleBookHessianSq'
+source = 'elman2014finite, Definition 1.8, squared second-order seminorm'
+
+[[node]]
+id = 'poissonTriangleBookHessianSq_eq'
+source = 'elman2014finite, Definition 1.8, equivalence to the native weak multi-index seminorm'
+
+[[node]]
+id = 'poissonTriangleBookHessianSq_pullback_eq'
+source = 'elman2014finite, Lemma 1.13, (1.72), exact affine change of variables'
+
+[[node]]
+id = 'poissonTriangleBookHessianSq_pullback_le'
+source = 'elman2014finite, Lemma 1.13, coordinate Cauchy–Schwarz strengthening'
+
+[[node]]
+id = 'poissonTriangleHessianSq_pullback_le'
+source = 'elman2014finite, Lemma 1.13, (1.72)–(1.73), native Sobolev classes'

@@ -38,8 +38,10 @@ discrete essential traces agree and the gradient controls the homogeneous norm.
 * In §1.5.1, Lemma 1.11 transfers the local P₁ gradient error to the reference
   triangle. Proposition 1.14 proves the area bounds in terms of the minimum
   angle, and Definition 1.15 records the angle condition for a mesh family.
-* The reference Bramble–Hilbert estimate and the second-derivative affine
-  transfer give a local interpolation rate with explicit angle dependence.
+* Lemma 1.12 gives reference Bramble–Hilbert and Hessian invariance. Lemma 1.13
+  gives the exact affine change of variables and the printed bound with the
+  mixed derivative counted once. The local tensor estimate gives explicit
+  angle dependence in the interpolation rate.
 * Theorem 1.10 applies the assembled P₁ gradient estimate to the Poisson
   Galerkin solution. Proposition 1.16 gives the shape-independent meshwise
   squared $L^2$ estimate. Both use the multi-index Hessian seminorm of the book.
@@ -60,10 +62,6 @@ discrete essential traces agree and the gradient controls the homogeneous norm.
   in the full Dirichlet estimate for an axis-aligned square.
 * **Definition 1.9** (reading). The regularity bound uses the homogeneous boundary
   problem because its right-hand side depends only on the interior source.
-* **Lemmas 1.12 and 1.13** (partial). The proved bounds use the $L^2$ norm of the
-  Hessian as a bilinear operator. The affine scaling in this norm has squared
-  factor $2h_T^4/|T|$. The top-order multi-index estimate with the book's mixed
-  derivative convention and its coefficient $18$ is tracked separately.
 * **Theorem 1.10 and Proposition 1.16** (reading). Nodal values use a
   closure-continuous representative of the $H^2$ solution. Bounded Sobolev
   extension domains supply such a representative. For nonzero data the
@@ -2052,6 +2050,352 @@ theorem theorem_1_10_homogeneous_edges :
       (by simpa only [hlift, Submodule.coe_zero] using hh)
 
 end TriangleEstimates
+
+section TriangleBookHessian
+
+open EuclideanSpace MeasureTheory SobolevMultiIndex
+
+local notation "Plane" => FlowSpace 2
+local notation "Cell" => Affine.Simplex ℝ Plane 2
+private noncomputable def triangleBookBasis : Module.Basis (Fin 2) ℝ Plane :=
+  (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
+
+local notation "𝓑" => triangleBookBasis
+
+private def triangleHessianTuple : Fin 3 → Fin 2 → Fin 2 :=
+  ![![0, 0], ![0, 1], ![1, 1]]
+
+private def triangleHessianIndex (i : Fin 3) : MultiIndexEq (Fin 2) 2 :=
+  ⟨⟨multiIndexCount (triangleHessianTuple i), (sum_multiIndexCount _).le⟩, sum_multiIndexCount _⟩
+
+private theorem triangleHessianIndex_zero (i : Fin 3) :
+    (triangleHessianIndex i).val.val 0 = 2 - i.val := by
+  fin_cases i <;> decide
+
+private theorem triangleHessianIndex_one (i : Fin 3) :
+    (triangleHessianIndex i).val.val 1 = i.val := by
+  fin_cases i <;> decide
+
+private noncomputable def triangleHessianIndexEquiv : Fin 3 ≃ MultiIndexEq (Fin 2) 2 :=
+  Equiv.ofBijective triangleHessianIndex ⟨by
+    intro i j h
+    apply Fin.ext
+    have he := congrArg (fun a : MultiIndexEq (Fin 2) 2 => a.val.val 1) h
+    rwa [triangleHessianIndex_one, triangleHessianIndex_one] at he, by
+    intro a
+    have ha := a.2
+    rw [Fin.sum_univ_two] at ha
+    let i : Fin 3 := ⟨a.val.val 1, by omega⟩
+    refine ⟨i, Subtype.ext (Subtype.ext (funext fun j => ?_))⟩
+    fin_cases j
+    · change (triangleHessianIndex i).val.val 0 = a.val.val 0
+      rw [triangleHessianIndex_zero]
+      change 2 - a.val.val 1 = a.val.val 0
+      omega
+    · exact triangleHessianIndex_one i⟩
+
+private theorem triangleHessian_ae_congr {D : Opens Plane} {u v : Plane → ℝ}
+    (hu : MemSobolev u 2 2 D volume)
+    (h : u =ᵐ[volume.restrict (D : Set Plane)] v) :
+    weakIteratedFDeriv 2 v D volume =ᵐ[volume.restrict (D : Set Plane)] weakIteratedFDeriv 2 u D volume :=
+  (ae_restrict_iff' D.isOpen.measurableSet).2
+    (((hu.hasWeakIteratedFDerivOn le_rfl).congr_ae h
+      (Filter.EventuallyEq.refl _ _)).weakIteratedFDeriv_ae_eq)
+
+/-- The three squared coordinate components of the weak Hessian evaluated
+on the given pair of directions, indexed by the two coordinates and their mixed pair. -/
+noncomputable def poissonTriangleHessianDensity (D : Opens Plane) (u : Plane → ℝ)
+    (direction : Fin 2 → Plane) (x : Plane) : ℝ :=
+  ∑ i : Fin 3, (weakIteratedFDeriv 2 u D volume x (direction ∘ triangleHessianTuple i)) ^ 2
+
+/-- The squared Hessian seminorm of Definition 1.8 for a representative of an
+H² function. The two pure derivatives and one mixed derivative are integrated. -/
+noncomputable def poissonTriangleBookHessianSq (D : Opens Plane) (u : Plane → ℝ) : ℝ :=
+  ∫ x in (D : Set Plane), poissonTriangleHessianDensity D u 𝓑 x
+
+private theorem triangleHessian_eval_ae {D : Opens Plane}
+    (u : SobolevEuclidean 2 2 2 D) (i : Fin 3) :
+    (fun x => weakIteratedFDeriv 2 (fn u) D volume x (𝓑 ∘ triangleHessianTuple i))
+      =ᵐ[volume.restrict (D : Set Plane)] (weakDeriv u (triangleHessianIndex i).val : Plane → ℝ) := by
+  exact (weakDeriv_multiIndexCount_ae_eq u (by decide : 2 ≤ 2) (triangleHessianTuple i)).symm
+
+/-- The three coordinate integrals give exactly the existing multi-index weak
+Hessian seminorm, for any almost-everywhere representative. -/
+theorem poissonTriangleBookHessianSq_eq {D : Opens Plane} (u : SobolevEuclidean 2 2 2 D)
+    {v : Plane → ℝ} (hv : fn u =ᵐ[volume.restrict (D : Set Plane)] v) :
+    poissonTriangleBookHessianSq D v = poissonHessianSq u := by
+  unfold poissonTriangleBookHessianSq
+  have ht := triangleHessian_ae_congr (memSobolev_fn u) hv
+  have he (i : Fin 3) :
+      (fun x => weakIteratedFDeriv 2 v D volume x (𝓑 ∘ triangleHessianTuple i))
+        =ᵐ[volume.restrict (D : Set Plane)] (weakDeriv u (triangleHessianIndex i).val : Plane → ℝ) :=
+    (ht.fun_comp (fun F => F (𝓑 ∘ triangleHessianTuple i))).trans (triangleHessian_eval_ae u i)
+  calc
+    _ = ∫ x in (D : Set Plane), ∑ i : Fin 3,
+        (weakDeriv u (triangleHessianIndex i).val x) ^ 2 := by
+      apply integral_congr_ae
+      filter_upwards [ae_all_iff.2 he] with x hx
+      unfold poissonTriangleHessianDensity
+      exact Finset.sum_congr rfl fun i _ => congrArg (fun s : ℝ => s ^ 2) (hx i)
+    _ = ∑ i : Fin 3, ‖topDeriv u (triangleHessianIndex i)‖ ^ 2 := by
+      rw [integral_finsetSum]
+      · refine Finset.sum_congr rfl fun i _ => ?_
+        change _ = ‖weakDeriv u (triangleHessianIndex i).val‖ ^ 2
+        rw [← real_inner_self_eq_norm_sq, L2.inner_eq_integral_mul]
+        simp only [pow_two]
+      · intro i _
+        exact (Lp.memLp (weakDeriv u (triangleHessianIndex i).val)).integrable_sq
+    _ = _ := triangleHessianIndexEquiv.sum_comp (fun a => ‖topDeriv u a‖ ^ 2)
+
+/-- **Lemma 1.12** of [elman2014finite]. The P₁ interpolation error on the
+reference triangle has the same Hessian seminorm as the data. Its gradient
+seminorm is bounded by that Hessian seminorm with a fixed constant. -/
+theorem lemma_1_12 :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ v : Plane → ℝ,
+      MemSobolev v 2 2 referenceTriangle volume →
+      ContinuousOn v (closure (referenceTriangle : Set Plane)) →
+      Real.sqrt (poissonTriangleDerivativeSq referenceTriangle 1 (v - poissonReferenceP1 v)) ≤
+        C * Real.sqrt (poissonTriangleBookHessianSq referenceTriangle (v - poissonReferenceP1 v)) ∧
+      poissonTriangleBookHessianSq referenceTriangle (v - poissonReferenceP1 v) =
+        poissonTriangleBookHessianSq referenceTriangle v := by
+  obtain ⟨A, hA, hgrad⟩ := lemma_1_12_tensor
+  obtain ⟨B, hB, hcompare⟩ := poissonHessian_tensorSq_le
+  refine ⟨A * Real.sqrt B, mul_nonneg hA (Real.sqrt_nonneg _), fun v hv hc => ?_⟩
+  have he : poissonTriangleBookHessianSq referenceTriangle (v - poissonReferenceP1 v) =
+      poissonTriangleBookHessianSq referenceTriangle v := by
+    apply integral_congr_ae
+    filter_upwards [poissonReferenceP1_hessian v hv] with x hx
+    simp [poissonTriangleHessianDensity, hx]
+  refine ⟨?_, he⟩
+  obtain ⟨u, hur⟩ := (hv.memSobolevMultiIndex (b := 𝓑)).exists_sobolevMultiIndex
+  rw [he, poissonTriangleBookHessianSq_eq u hur]
+  have h₁ := triangle_sq_seminorm_compare hv hA (le_refl (A ^ 2)) (hgrad v hv hc)
+  have hrep : poissonTriangleDerivativeSq referenceTriangle 2 v =
+      poissonTriangleDerivativeSq referenceTriangle 2 (fn u) :=
+    (triangleDerivativeSq_ae_eq (m := 2) hur).symm
+  have h₂ := hrep.trans_le (hcompare u)
+  have hn : 0 ≤ poissonHessianSq u := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hsq : poissonTriangleDerivativeSq referenceTriangle 1 (v - poissonReferenceP1 v) ≤
+      (A * Real.sqrt B * Real.sqrt (poissonHessianSq u)) ^ 2 := by
+    rw [mul_pow, mul_pow, Real.sq_sqrt hB, Real.sq_sqrt hn]
+    exact h₁.trans ((mul_le_mul_of_nonneg_left h₂ (sq_nonneg A)).trans_eq (by ring))
+  exact (Real.sqrt_le_sqrt hsq).trans_eq (Real.sqrt_sq (by positivity))
+
+private theorem triangle_hessianDensity_integrable {D : Opens Plane} {u : Plane → ℝ}
+    (hu : MemSobolev u 2 2 D volume) (direction : Fin 2 → Plane) :
+    Integrable (poissonTriangleHessianDensity D u direction) (volume.restrict (D : Set Plane)) := by
+  unfold poissonTriangleHessianDensity
+  refine integrable_finsetSum _ fun i _ => ?_
+  let ev := ContinuousMultilinearMap.apply ℝ (fun _ : Fin 2 => Plane) ℝ
+    (direction ∘ triangleHessianTuple i)
+  exact (ev.comp_memLp' (hu.memLp_weakIteratedFDeriv le_rfl)).integrable_sq
+
+/-- Equation (1.72) of [elman2014finite]. The weak Hessian of the pullback
+uses the two mapped basis directions. The exact area Jacobian applies to
+the sum of the two pure components and a single mixed component. -/
+theorem poissonTriangleBookHessianSq_pullback_eq (T : Cell) {u : Plane → ℝ}
+    (hu : MemSobolev u 2 2 (poissonTriangleOpen T) volume) :
+    poissonTriangleBookHessianSq referenceTriangle (poissonTrianglePullback T u) =
+      (2 * poissonTriangleArea T)⁻¹ * ∫ y in (poissonTriangleOpen T : Set Plane),
+        poissonTriangleHessianDensity (poissonTriangleOpen T) u
+          (poissonTriangleLinearPart T ∘ 𝓑) y := by
+  let D := poissonTriangleOpen T
+  let R := referenceTriangle
+  let A := poissonTriangleLinearPart T
+  let c := T.points 0
+  let F : Plane → Plane := fun x => A x + c
+  let g := poissonTriangleHessianDensity D u (A ∘ 𝓑)
+  let J := 2 * poissonTriangleArea T
+  have hJ : 0 < J := mul_pos (by norm_num) (poissonTriangleArea_pos T)
+  have hpre : affinePreimage A c D = R := affinePreimage_eq_of_image_eq _ _ (triangle_linear_image T)
+  have hw := (hu.hasWeakIteratedFDerivOn (n := 2) le_rfl).comp_affineEquiv A c
+  change HasWeakIteratedFDerivOn 2 (poissonTrianglePullback T u) _ (affinePreimage A c D) volume at hw
+  rw [hpre] at hw
+  have hpoint : poissonTriangleHessianDensity R (poissonTrianglePullback T u) 𝓑
+      =ᵐ[volume.restrict (R : Set Plane)] fun x => g (F x) := by
+    filter_upwards [(ae_restrict_iff' R.isOpen.measurableSet).2 hw.weakIteratedFDeriv_ae_eq] with x hx
+    simp only [g, F, poissonTriangleHessianDensity, hx,
+      ContinuousMultilinearMap.compContinuousLinearMap_apply, Function.comp_apply]
+    rfl
+  have hder (x : Plane) (_ : x ∈ (R : Set Plane)) :
+      HasFDerivWithinAt F A.toContinuousLinearMap (R : Set Plane) x :=
+    (A.toContinuousLinearMap.hasFDerivAt.add_const c).hasFDerivWithinAt
+  have hinj : Function.Injective F := fun _ _ he => A.injective (add_right_cancel he)
+  have hdet : |LinearMap.det (A.toContinuousLinearMap : Plane →ₗ[ℝ] Plane)| = J :=
+    triangle_linear_det_area T
+  have hchange : (∫ y in (D : Set Plane), g y) = J * ∫ x in (R : Set Plane), g (F x) := by
+    rw [← triangle_linear_image T, integral_image_eq_integral_abs_det_fderiv_smul volume
+      R.isOpen.measurableSet hder hinj.injOn]
+    simp only [hdet, smul_eq_mul, integral_const_mul]
+  change (∫ x in (R : Set Plane), poissonTriangleHessianDensity R (poissonTrianglePullback T u) 𝓑 x) =
+    J⁻¹ * ∫ y in (D : Set Plane), g y
+  rw [integral_congr_ae hpoint, hchange, ← mul_assoc, inv_mul_cancel₀ hJ.ne', one_mul]
+
+private def trianglePairEquiv : (Fin 2 → Fin 2) ≃ (Fin 2 × Fin 2) where
+  toFun f := (f 0, f 1)
+  invFun p := ![p.1, p.2]
+  left_inv f := by funext i; fin_cases i <;> rfl
+  right_inv p := rfl
+
+private theorem triangle_hessian_eval_formula (Q : Plane [×2]→L[ℝ] ℝ)
+    (hmix : Q ![𝓑 1, 𝓑 0] = Q ![𝓑 0, 𝓑 1]) (z : Fin 2 → Plane) :
+    Q z = z 0 0 * z 1 0 * Q ![𝓑 0, 𝓑 0] +
+      (z 0 0 * z 1 1 + z 0 1 * z 1 0) * Q ![𝓑 0, 𝓑 1] +
+      z 0 1 * z 1 1 * Q ![𝓑 1, 𝓑 1] := by
+  let f (m : Fin 2 → Fin 2) :=
+    (∏ j, (𝓑).repr (z j) (m j)) • Q (fun j ↦ 𝓑 (m j))
+  calc
+    Q z = ∑ m, f m := Q.apply_eq_sum_basis 𝓑 z
+    _ = ∑ p : Fin 2 × Fin 2, f ![p.1, p.2] := (trianglePairEquiv.symm.sum_comp f).symm
+    _ = _ := by
+      rw [Fintype.sum_prod_type]
+      simp only [f, Fin.sum_univ_two, Fin.prod_univ_two, smul_eq_mul, Matrix.cons_val_zero,
+        Matrix.cons_val_one]
+      have he (i j : Fin 2) : (fun k : Fin 2 => 𝓑 (![i, j] k)) = ![𝓑 i, 𝓑 j] := by
+        funext k
+        fin_cases k <;> rfl
+      have hrepr (x : Plane) (i : Fin 2) : (𝓑).repr x i = x i := by
+        rw [triangleBookBasis, OrthonormalBasis.coe_toBasis_repr_apply, EuclideanSpace.basisFun_repr]
+      simp only [he, hmix, hrepr]
+      ring
+
+private theorem triangleHessian_mixed_ae {D : Opens Plane} {u : Plane → ℝ}
+    (hu : MemSobolev u 2 2 D volume) :
+    ∀ᵐ x ∂volume.restrict (D : Set Plane),
+      weakIteratedFDeriv 2 u D volume x ![𝓑 1, 𝓑 0] =
+        weakIteratedFDeriv 2 u D volume x ![𝓑 0, 𝓑 1] := by
+  obtain ⟨v, hv⟩ := (hu.memSobolevMultiIndex (b := 𝓑)).exists_sobolevMultiIndex
+  have h₀ := weakDeriv_multiIndexCount_ae_eq v (by decide : 2 ≤ 2) (![0, 1] : Fin 2 → Fin 2)
+  have h₁ := weakDeriv_multiIndexCount_ae_eq v (by decide : 2 ≤ 2) (![1, 0] : Fin 2 → Fin 2)
+  have he : (⟨multiIndexCount (![0, 1] : Fin 2 → Fin 2), (sum_multiIndexCount _).le⟩ :
+      MultiIndexLE (Fin 2) 2) =
+      ⟨multiIndexCount (![1, 0] : Fin 2 → Fin 2), (sum_multiIndexCount _).le⟩ := by
+    decide
+  rw [he] at h₀
+  filter_upwards [triangleHessian_ae_congr (memSobolev_fn v) hv, h₀, h₁] with x hx h0 h1
+  rw [hx]
+  have ht (i j : Fin 2) : (fun k : Fin 2 => 𝓑 (![i, j] k)) = ![𝓑 i, 𝓑 j] := by
+    funext k
+    fin_cases k <;> rfl
+  rw [ht] at h0 h1
+  exact h1.symm.trans h0
+
+private theorem triangle_affine_entry_le (T : Cell) (i j : Fin 2) :
+    |poissonTriangleLinearPart T (𝓑 i) j| ≤ poissonTriangleSize T := by
+  have he (i : Fin 2) : poissonTriangleLinearPart T (𝓑 i) = T.points i.succ - T.points 0 := by
+    rw [poissonTriangleLinearPart, triangleEquiv_apply]
+    fin_cases i <;> simp [triangleBookBasis, EuclideanSpace.basisFun_toBasis_apply]
+  rw [← Real.norm_eq_abs, he i]
+  exact (PiLp.norm_apply_le _ j).trans (by
+    rw [← dist_eq_norm]
+    exact T.dist_le_diam _ _)
+
+private theorem triangle_hessian_eval_bound (Q : Plane [×2]→L[ℝ] ℝ)
+    (hmix : Q ![𝓑 1, 𝓑 0] = Q ![𝓑 0, 𝓑 1]) (z : Fin 2 → Plane) {h : ℝ}
+    (h₀ : 0 ≤ h) (hz : ∀ i j, |z i j| ≤ h) :
+    Q z ^ 2 ≤
+      6 * h ^ 4 * (Q ![𝓑 0, 𝓑 0] ^ 2 + Q ![𝓑 0, 𝓑 1] ^ 2 + Q ![𝓑 1, 𝓑 1] ^ 2) := by
+  let c : Fin 3 → ℝ := ![z 0 0 * z 1 0, z 0 0 * z 1 1 + z 0 1 * z 1 0, z 0 1 * z 1 1]
+  let q : Fin 3 → ℝ := ![Q ![𝓑 0, 𝓑 0], Q ![𝓑 0, 𝓑 1], Q ![𝓑 1, 𝓑 1]]
+  have hc (i j s t : Fin 2) : |z i j * z s t| ≤ h ^ 2 := by
+    rw [abs_mul, pow_two]
+    exact mul_le_mul (hz i j) (hz s t) (abs_nonneg _) h₀
+  have hmid : |z 0 0 * z 1 1 + z 0 1 * z 1 0| ≤ 2 * h ^ 2 :=
+    (abs_add_le _ _).trans (by linarith [hc 0 0 1 1, hc 0 1 1 0])
+  have hcs : ∑ i, c i ^ 2 ≤ 6 * h ^ 4 := by
+    rw [Fin.sum_univ_three]
+    change (z 0 0 * z 1 0) ^ 2 + (z 0 0 * z 1 1 + z 0 1 * z 1 0) ^ 2 +
+      (z 0 1 * z 1 1) ^ 2 ≤ 6 * h ^ 4
+    have hsq {a n : ℝ} (ha : |a| ≤ n) : a ^ 2 ≤ n ^ 2 := by
+      rw [← sq_abs a]
+      exact pow_le_pow_left₀ (abs_nonneg _) ha 2
+    nlinarith [hsq (hc 0 0 1 0), hsq hmid, hsq (hc 0 1 1 1)]
+  have he := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Fin 3)) c q
+  have hb := he.trans (mul_le_mul_of_nonneg_right hcs (Finset.sum_nonneg fun _ _ => sq_nonneg _))
+  rw [triangle_hessian_eval_formula Q hmix]
+  rw [Fin.sum_univ_three, Fin.sum_univ_three] at hb
+  exact hb
+
+/-- The coordinate Cauchy–Schwarz inequality gives a squared factor
+$9h_T^4/|T|$ for the weak Hessian in the book's convention. -/
+theorem poissonTriangleBookHessianSq_pullback_le (T : Cell) {u : Plane → ℝ}
+    (hu : MemSobolev u 2 2 (poissonTriangleOpen T) volume) :
+    poissonTriangleBookHessianSq referenceTriangle (poissonTrianglePullback T u) ≤
+      (9 * poissonTriangleSize T ^ 4 / poissonTriangleArea T) *
+        poissonTriangleBookHessianSq (poissonTriangleOpen T) u := by
+  let D := poissonTriangleOpen T
+  let A := poissonTriangleLinearPart T
+  let h := poissonTriangleSize T
+  let J := 2 * poissonTriangleArea T
+  have hJ : 0 < J := mul_pos (by norm_num) (poissonTriangleArea_pos T)
+  have hh : 0 ≤ h := Metric.diam_nonneg
+  have hpoint : ∀ᵐ x ∂volume.restrict (D : Set Plane),
+      poissonTriangleHessianDensity D u (A ∘ 𝓑) x ≤
+        18 * h ^ 4 * poissonTriangleHessianDensity D u 𝓑 x := by
+    filter_upwards [triangleHessian_mixed_ae hu] with x hx
+    let Q := weakIteratedFDeriv 2 u D volume x
+    have hb (i : Fin 3) : Q ((A ∘ 𝓑) ∘ triangleHessianTuple i) ^ 2 ≤
+        6 * h ^ 4 * (Q ![𝓑 0, 𝓑 0] ^ 2 + Q ![𝓑 0, 𝓑 1] ^ 2 + Q ![𝓑 1, 𝓑 1] ^ 2) :=
+      triangle_hessian_eval_bound Q hx _ hh
+        (fun j k => triangle_affine_entry_le T (triangleHessianTuple i j) k)
+    unfold poissonTriangleHessianDensity
+    have he : (∑ i : Fin 3, Q (𝓑 ∘ triangleHessianTuple i) ^ 2) =
+        Q ![𝓑 0, 𝓑 0] ^ 2 + Q ![𝓑 0, 𝓑 1] ^ 2 + Q ![𝓑 1, 𝓑 1] ^ 2 := by
+      have ht (i j : Fin 2) : (𝓑 ∘ (![i, j] : Fin 2 → Fin 2)) = ![𝓑 i, 𝓑 j] := by
+        funext k
+        fin_cases k <;> rfl
+      rw [Fin.sum_univ_three,
+        show triangleHessianTuple 0 = ![0, 0] from rfl,
+        show triangleHessianTuple 1 = ![0, 1] from rfl,
+        show triangleHessianTuple 2 = ![1, 1] from rfl, ht, ht, ht]
+    change (∑ i : Fin 3, Q ((A ∘ 𝓑) ∘ triangleHessianTuple i) ^ 2) ≤
+      18 * h ^ 4 * ∑ i : Fin 3, Q (𝓑 ∘ triangleHessianTuple i) ^ 2
+    rw [he]
+    refine (Finset.sum_le_sum (s := Finset.univ) fun i _ => hb i).trans_eq ?_
+    rw [Fin.sum_univ_three]
+    ring
+  have hi := integral_mono_ae (triangle_hessianDensity_integrable hu (A ∘ 𝓑))
+    ((triangle_hessianDensity_integrable hu 𝓑).const_mul (18 * h ^ 4)) hpoint
+  rw [integral_const_mul] at hi
+  rw [poissonTriangleBookHessianSq_pullback_eq T hu]
+  have hb := mul_le_mul_of_nonneg_left hi (inv_nonneg.mpr hJ.le)
+  refine hb.trans_eq ?_
+  change J⁻¹ * (18 * h ^ 4 * poissonTriangleBookHessianSq D u) = _
+  dsimp [J, D, h]
+  ring
+
+/-- **Lemma 1.13** of [elman2014finite], with the printed constant $18$.
+The affine weak Hessian estimate counts the mixed derivative once. -/
+theorem lemma_1_13 (T : Cell) {u : Plane → ℝ}
+    (hu : MemSobolev u 2 2 (poissonTriangleOpen T) volume) :
+    poissonTriangleBookHessianSq referenceTriangle (poissonTrianglePullback T u) ≤
+      (18 * poissonTriangleSize T ^ 4 / poissonTriangleArea T) *
+        poissonTriangleBookHessianSq (poissonTriangleOpen T) u := by
+  have h₀ : 0 ≤ poissonTriangleBookHessianSq (poissonTriangleOpen T) u := by
+    apply integral_nonneg
+    exact fun x => Finset.sum_nonneg fun i _ => sq_nonneg _
+  have hA := poissonTriangleArea_pos T
+  refine (poissonTriangleBookHessianSq_pullback_le T hu).trans
+    (mul_le_mul_of_nonneg_right ?_ h₀)
+  gcongr
+  norm_num
+
+/-- Lemma 1.13 for Sobolev classes, with the pullback given by its
+almost-everywhere representative. The seminorm is the sum over native weak multi-indices. -/
+theorem poissonTriangleHessianSq_pullback_le (T : Cell)
+    (u : SobolevEuclidean 2 2 2 (poissonTriangleOpen T))
+    (ur : SobolevEuclidean 2 2 2 referenceTriangle)
+    (hur : fn ur =ᵐ[volume.restrict (referenceTriangle : Set Plane)]
+      poissonTrianglePullback T (fn u)) :
+    poissonHessianSq ur ≤
+      (18 * poissonTriangleSize T ^ 4 / poissonTriangleArea T) * poissonHessianSq u := by
+  have h := lemma_1_13 T (memSobolev_fn u)
+  rw [poissonTriangleBookHessianSq_eq ur hur,
+    poissonTriangleBookHessianSq_eq u (Filter.EventuallyEq.refl _ _)] at h
+  exact h
+
+
+end TriangleBookHessian
 
 section RectangularEstimates
 
