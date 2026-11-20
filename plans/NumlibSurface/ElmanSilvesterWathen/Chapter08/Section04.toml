@@ -98,21 +98,50 @@ source = 'elman2014finite, Eqs. (8.60)–(8.61)'
 
 [[node]]
 id = "navierStokesCellResiduals"
-kind = "definition"
-source = 'elman2014finite, Eq. (8.62) and following text'
-desc = '''
-R_T^vec=(f+νΔu_h−(u_h·∇)u_h−∇p_h)|_T and R_T=(div u_h)|_T, using elementwise derivatives. The shared edge stress residual is half the sum of the two outward tractions, on ΓN use the negative traction and on ΓD zero. The sign on ΓN needs consistency with localization: for the residual convention in (8.63), the displayed minus before R_E* requires positive outward traction, or the ΓN contribution must enter with plus. Enclosed flow has no ΓN.
-'''
-deps = ["navierStokesEnergyForms"]
+source = 'elman2014finite, interior residual definitions preceding (8.63)'
+
+[[node]]
+id = "navierStokesOutwardTraction"
+source = 'elman2014finite, Eq. (8.62), cell outward traction'
+
+[[node]]
+id = "navierStokesTractionJump"
+source = 'elman2014finite, Eq. (8.62), enclosed-flow branches'
+
+[[node]]
+id = "navierStokesLocalizedResidual"
+source = 'elman2014finite, Eq. (8.63), assembled residual'
+
+[[node]]
+id = "navierStokesLocalizedResidual_eq"
+source = 'elman2014finite, Eqs. (8.61)–(8.63), localization of the right-hand side'
 
 [[node]]
 id = "equation_8_63"
+source = 'elman2014finite, Eq. (8.63), physical planar triangulation'
+
+[[node]]
+id = "navierStokesResidualOnPolynomialCells"
 kind = "theorem"
-source = 'elman2014finite, Eqs. (8.62)–(8.63)'
-desc = '''
-Under the piecewise Green identities and the enclosed boundary conditions of §8.4, rewrite the right-hand side of (8.61) as Σ_T[(R_T^vec,v)_T−Σ_{E∈E(T)}⟨R_E*,v⟩_E+(R_T,q)_T]. Use the common trace to combine paired outward interior tractions. On Q₁–P₀ rectangles or P₁–P₀ triangles the cell Laplacian and pressure gradient vanish, so R_T^vec=(f−(u_h·∇)u_h)|_T. The P₁ divergence is constant; for rectangular Q₁ it is generally affine, contrary to the blanket piecewise-constant statement.
-'''
-deps = ["equation_8_61", "navierStokesCellResiduals"]
+source = 'elman2014finite, §8.4.2, simplified residuals for low-order pairs'
+desc = """
+On rectangular Q₁–P₀ or triangular P₁–P₀ cells, show that the velocity Laplacian and
+pressure gradient vanish and identify the resulting element residual. The P₁ divergence
+is constant. The rectangular Q₁ divergence is in general affine.
+"""
+deps = ["navierStokesCellResiduals"]
+
+[[node]]
+id = "navierStokesResidualLocalizationOtherMeshes"
+kind = "theorem"
+source = 'elman2014finite, Eqs. (8.62)–(8.63), remaining geometry and boundary branches'
+desc = """
+Extend the localization to rectangular and other conforming cells with their physical
+Green and trace identities. For a mixed boundary extension and the minus sign in
+(8.63), use the discrete outward traction minus the prescribed natural traction.
+The enclosed-flow proof contains no natural boundary incidences.
+"""
+deps = ["equation_8_63"]
 
 [[node]]
 id = "IsLinearizedNavierStokesError"

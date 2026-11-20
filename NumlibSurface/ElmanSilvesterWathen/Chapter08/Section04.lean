@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
+import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
 import Mathlib.Topology.MetricSpace.Contracting
 
 /-!
@@ -18,8 +19,11 @@ trace, and the conforming discrete velocity space lies in this kernel.
 * The body-force functional in (8.52) is a volume integral, as in (8.10).
 * The small-data uniqueness argument uses a strict margin, a load bound on the
   specified continuity kernel, and convection cancellation there.
-* The error identity precedes any localization. The small-data estimates are at a
-  fixed viscosity.
+* The small-data estimates are at a fixed viscosity.
+* The localized residual uses half the sum of the two outward tractions on each
+  interior edge incidence. The printed natural-boundary sign in (8.62) would
+  need reversing to use the subtraction convention of (8.63) with zero datum.
+  The enclosed case has only essential exterior edges.
 
 ## Not formalized
 
@@ -28,7 +32,10 @@ trace, and the conforming discrete velocity space lies in this kernel.
 * Transfer of the fixed-viscosity estimate to the unscaled gradient and pressure
   quotient norms.
 * Approximation and differentiability of a general nonsingular branch, stabilized
-  mesh rates, residual localization, and estimator reliability.
+  mesh rates, concrete low-order cell residual reductions, and estimator reliability.
+* Localization is proved for physical planar triangulations with no slit edges,
+  broken $H^2$ velocity and broken $H^1$ pressure. Other cell geometries and
+  mixed-boundary localization are pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter08
@@ -548,6 +555,446 @@ theorem enclosedNavierStokes_galerkin_error_le
   linarith only [h, hD]
 
 end GalerkinError
+
+section ResidualLocalization
+
+open EuclideanSpace Set SobolevMultiIndex
+open scoped NNReal ENNReal InnerProductSpace
+
+local notation "V₂" => FlowSpace 2
+local notation "H₁[" D "]" => SobolevEuclidean 2 1 2 D
+local notation "H₂[" D "]" => SobolevEuclidean 2 2 2 D
+local notation "μ[" D "]" => volume.restrict (D : Set V₂)
+local notation "e₂" => OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin 2) ℝ)
+local notation "p₂" => ENNReal.ofNat_ne_top (n := 2)
+
+variable {D : Opens V₂}
+
+local instance : ENNReal.HolderTriple 4 4 2 := ⟨by
+  have h := congrArg (fun x : ℝ≥0 => (x : ℝ≥0∞))
+    (show (4 : ℝ≥0)⁻¹ + 4⁻¹ = 2⁻¹ by norm_num)
+  simpa only [ENNReal.coe_add, ENNReal.coe_inv (by norm_num : (4 : ℝ≥0) ≠ 0),
+    ENNReal.coe_inv (by norm_num : (2 : ℝ≥0) ≠ 0), ENNReal.coe_ofNat] using h⟩
+
+private theorem memLp_four (A : NavierStokesL4Embedding D) (w : H₁[D]) :
+    MemLp (fn w) 4 μ[D] := (Lp.memLp (A.toL4 w)).ae_eq (A.ae_eq w)
+
+private noncomputable def cellAdvection (A : NavierStokesL4Embedding D)
+    (w : Fin 2 → H₂[D]) (i j : Fin 2) : StokesPressure D :=
+  (memLp_four A (stokesVelocityOfH2 D w j) |>.mul (r := 2)
+    (memLp_four A (partialDeriv ℝ e₂ 2 D volume j (w i)))).toLp
+      (fun x => fn (w j) x * fn (partialDeriv ℝ e₂ 2 D volume j (w i)) x)
+
+private theorem cellAdvection_ae_eq (A : NavierStokesL4Embedding D)
+    (w : Fin 2 → H₂[D]) (i j : Fin 2) :
+    (cellAdvection A w i j : V₂ → ℝ) =ᵐ[μ[D]]
+      fun x => fn (stokesVelocityOfH2 D w j) x *
+        weakDeriv (stokesVelocityOfH2 D w i) (MultiIndexLE.single j) x := by
+  have he := ((memLp_four A (stokesVelocityOfH2 D w j)).mul (r := 2)
+    (memLp_four A (partialDeriv ℝ e₂ 2 D volume j (w i)))).coeFn_toLp
+  refine he.trans (Filter.Eventually.of_forall fun x => ?_)
+  change fn (w j) x * fn (partialDeriv ℝ e₂ 2 D volume j (w i)) x = _
+  rw [fn_partialDeriv]
+  rfl
+
+/-- The momentum and continuity residuals on an open cell in (8.63).
+The momentum component is $f_i+\nu\Delta u_i-((u\cdot\nabla)u)_i-\partial_i p$,
+and the scalar component is $\operatorname{div}u$. -/
+noncomputable def navierStokesCellResiduals (A : NavierStokesL4Embedding D) (ν : ℝ)
+    (f : Fin 2 → StokesPressure D) (w : Fin 2 → H₂[D]) (p : H₁[D]) :
+    (Fin 2 → StokesPressure D) × StokesPressure D :=
+  (fun i => f i + ν • sobolevLaplacianL D (w i) - (∑ j, cellAdvection A w i j) -
+    weakDeriv p (MultiIndexLE.single i), stokesDivergence D (stokesVelocityOfH2 D w))
+
+/-- Component $i$ of the outward traction $\nu\partial_n u-pn$ in (8.62).
+The normal and the pressure trace belong to the same cell boundary data. -/
+noncomputable def navierStokesOutwardTraction {B : BoundaryData D} (T : B.TraceFamily)
+    (ν : ℝ) (w : Fin 2 → H₂[D]) (p : H₁[D]) (i : Fin 2) : Lp ℝ 2 B.σ :=
+  ν • (T.memLp_normalTrace (w i)).toLp (T.normalTrace (w i)) -
+    B.mulNormalL 2 i (T.traceL 2 p₂ p)
+
+theorem navierStokesOutwardTraction_ae_eq {B : BoundaryData D} (T : B.TraceFamily)
+    (ν : ℝ) (w : Fin 2 → H₂[D]) (p : H₁[D]) (i : Fin 2) :
+    (navierStokesOutwardTraction T ν w p i : V₂ → ℝ) =ᵐ[B.σ]
+      fun x => ν * T.normalTrace (w i) x - T.traceL 2 p₂ p x * B.ν x i := by
+  let q := (T.memLp_normalTrace (w i)).toLp (T.normalTrace (w i))
+  let r := B.mulNormalL 2 i (T.traceL 2 p₂ p)
+  filter_upwards [Lp.coeFn_sub (ν • q) r, Lp.coeFn_smul ν q,
+    (T.memLp_normalTrace (w i)).coeFn_toLp, B.coeFn_mulNormalL 2 i (T.traceL 2 p₂ p)]
+    with x hsub hsmul hq hr
+  change (ν • q - r) x = _
+  rw [hsub, Pi.sub_apply, hsmul, Pi.smul_apply, smul_eq_mul, show q x = _ from hq,
+    show r x = _ from hr, mul_comm (B.ν x i)]
+
+set_option maxHeartbeats 800000 in
+private theorem cellViscousPressureGreen {B : BoundaryData D} (T : B.TraceFamily)
+    (ν : ℝ) (w : Fin 2 → H₂[D]) (p v : H₁[D]) (i : Fin 2) :
+    -ν * Elliptic.dirichletForm D (stokesVelocityOfH2 D w i) v +
+        ⟪weakDeriv p 0, weakDeriv v (MultiIndexLE.single i)⟫_ℝ =
+      Elliptic.load D (ν • sobolevLaplacianL D (w i) - weakDeriv p (MultiIndexLE.single i)) v -
+        ⟪navierStokesOutwardTraction T ν w p i, T.traceL 2 p₂ v⟫_ℝ := by
+  have hu := Chapter01.greenPoisson_h2 T (w i) v
+  simp only [Chapter01.poissonWeakLoad_apply, Elliptic.load_apply_inner, inner_neg_left] at hu
+  change Elliptic.dirichletForm D (stokesVelocityOfH2 D w i) v = _ at hu
+  have hp : Elliptic.load D (weakDeriv p (MultiIndexLE.single i)) v +
+      ⟪weakDeriv p 0, weakDeriv v (MultiIndexLE.single i)⟫_ℝ =
+      ⟪B.mulNormalL 2 i (T.traceL 2 p₂ p), T.traceL 2 p₂ v⟫_ℝ := by
+    rw [Elliptic.load_apply, L2.inner_eq_integral_mul, L2.inner_eq_integral_mul]
+    refine (T.green 2 2 p₂ p₂ p v i).trans (integral_congr_ae ?_)
+    filter_upwards [B.coeFn_mulNormalL 2 i (T.traceL 2 p₂ p)] with x hx
+    rw [hx]
+    ring
+  simp only [navierStokesOutwardTraction, Elliptic.load_apply_inner, inner_sub_left,
+    real_inner_smul_left] at hp ⊢
+  linear_combination -ν * hu + hp
+
+private theorem cellAdvection_pairing (A : NavierStokesL4Embedding D)
+    (w : Fin 2 → H₂[D]) (v : H₁[D]) (i j : Fin 2) :
+    Elliptic.load D (cellAdvection A w i j) v =
+      ∫ x in (D : Set V₂), fn (stokesVelocityOfH2 D w j) x *
+        weakDeriv (stokesVelocityOfH2 D w i) (MultiIndexLE.single j) x * fn v x := by
+  rw [Elliptic.load_apply]
+  exact integral_congr_ae ((cellAdvection_ae_eq A w i j).mono
+    fun x hx => congrArg (· * fn v x) hx)
+
+variable (mesh : Triangulation D)
+
+local notation "K°[" K "]" => mesh.Kopens K
+private abbrev cellEdgeMeasure (K : mesh.elems) (e : Fin 3) : Measure V₂ :=
+  edgeMeasure (K.1 e) (K.1 (e + 1))
+
+local notation "λ[" K "," e "]" => cellEdgeMeasure mesh K e
+local notation "γ[" K "]" => mesh.elemTraceL 2 p₂ K
+
+/-- The scalar $H^1$ restriction to an open mesh cell. -/
+noncomputable def navierStokesCellTest (K : mesh.elems) (v : H₁[D]) : H₁[K°[K]] :=
+  restrictL ℝ e₂ 1 2 volume (mesh.Kopens_le K) v
+
+private theorem cellMeasure_le (K : mesh.elems) : μ[K°[K]] ≤ μ[D] :=
+  Measure.restrict_mono (mesh.K_subset K) le_rfl
+
+/-- The $L^2$ restriction to an open mesh cell. -/
+noncomputable def navierStokesCellL2 (K : mesh.elems) (r : StokesPressure D) :
+    StokesPressure K°[K] :=
+  Lp.monoMeasureL (cellMeasure_le mesh K) r
+
+private noncomputable def cellEmbedding (K : mesh.elems) :
+    NavierStokesL4Embedding K°[K] :=
+  NavierStokesL4Embedding.ofExtensionTwo
+    (isSobolevExtensionDomainAll_openTriangleOpens (K.1 0) (K.1 1) (K.1 2) (mesh.li K) 2)
+
+private theorem sum_cellPairing (r s : StokesPressure D)
+    (rK sK : ∀ K : mesh.elems, StokesPressure K°[K])
+    (hr : ∀ K, (rK K : V₂ → ℝ) =ᵐ[μ[K°[K]]] r)
+    (hs : ∀ K, (sK K : V₂ → ℝ) =ᵐ[μ[K°[K]]] s) :
+    ⟪r, s⟫_ℝ = ∑ K, ⟪rK K, sK K⟫_ℝ := by
+  simp only [L2.inner_eq_integral_mul]
+  have hi : IntegrableOn (fun x => r x * s x) (D : Set V₂) :=
+    (Lp.memLp r).integrable_mul (Lp.memLp s)
+  rw [mesh.setIntegral_eq_sum_K hi]
+  exact Finset.sum_congr rfl fun K _ => integral_congr_ae ((hr K).mul (hs K)).symm
+
+private theorem sum_cellLoad (f : StokesPressure D) (v : H₁[D]) :
+    Elliptic.load D f v =
+      ∑ K, Elliptic.load K°[K] (navierStokesCellL2 mesh K f) (navierStokesCellTest mesh K v) := by
+  simp only [Elliptic.load_apply_inner]
+  exact sum_cellPairing mesh f (weakDeriv v 0) _ _
+    (fun K => Lp.coeFn_monoMeasureL (cellMeasure_le mesh K) f)
+    (fun K => weakDeriv_restrictL (mesh.Kopens_le K) v 0)
+
+private theorem sum_cellDiffusion (u v : H₁[D]) :
+    Elliptic.dirichletForm D u v =
+      ∑ K, Elliptic.dirichletForm K°[K] (navierStokesCellTest mesh K u)
+        (navierStokesCellTest mesh K v) := by
+  simp only [Elliptic.dirichletForm_apply_inner]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun j _ => sum_cellPairing mesh _ _ _ _
+    (fun K => weakDeriv_restrictL (mesh.Kopens_le K) u (MultiIndexLE.single j))
+    (fun K => weakDeriv_restrictL (mesh.Kopens_le K) v (MultiIndexLE.single j))
+
+private theorem sum_cellConvection (A : NavierStokesL4Embedding D)
+    (uh v : StokesVelocity D) (w : ∀ K : mesh.elems, Fin 2 → H₂[K°[K]])
+    (hw : ∀ K i, stokesVelocityOfH2 K°[K] (w K) i = navierStokesCellTest mesh K (uh i)) :
+    navierStokesConvection D A uh uh v =
+      ∑ K, ∑ i : Fin 2, ∑ j : Fin 2,
+        Elliptic.load K°[K] (cellAdvection (cellEmbedding mesh K) (w K) i j)
+          (navierStokesCellTest mesh K (v i)) := by
+  rw [navierStokesConvection_apply, Finset.sum_comm (s := (Finset.univ : Finset mesh.elems))]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.sum_comm (s := (Finset.univ : Finset mesh.elems))]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  have hg : Integrable (fun x => fn (uh j) x * weakDeriv (uh i) (MultiIndexLE.single j) x *
+      fn (v i) x) μ[D] := by
+    have h := ((memLp_four A (uh j)).mul (r := 2) (memLp_four A (v i))).integrable_mul
+      (Lp.memLp (weakDeriv (uh i) (MultiIndexLE.single j)))
+    exact h.congr (Filter.Eventually.of_forall fun x => mul_right_comm _ _ _)
+  rw [mesh.setIntegral_eq_sum_K hg]
+  refine Finset.sum_congr rfl fun K _ => ?_
+  rw [cellAdvection_pairing, hw K i, hw K j]
+  refine integral_congr_ae ?_
+  filter_upwards [fn_restrictL (mesh.Kopens_le K) (uh j),
+    weakDeriv_restrictL (mesh.Kopens_le K) (uh i) (MultiIndexLE.single j),
+    fn_restrictL (mesh.Kopens_le K) (v i)] with x hu hd hv
+  change _ = fn (navierStokesCellTest mesh K (uh j)) x *
+    weakDeriv (navierStokesCellTest mesh K (uh i)) (MultiIndexLE.single j) x *
+      fn (navierStokesCellTest mesh K (v i)) x
+  rw [show fn (navierStokesCellTest mesh K (uh j)) x = _ from hu,
+    show weakDeriv (navierStokesCellTest mesh K (uh i)) (MultiIndexLE.single j) x = _ from hd,
+    show fn (navierStokesCellTest mesh K (v i)) x = _ from hv]
+
+private theorem cellPressure_restrict_ae (ph : StokesPressure D)
+    (p : ∀ K : mesh.elems, H₁[K°[K]])
+    (hp : ∀ K, weakDeriv (p K) 0 = navierStokesCellL2 mesh K ph) (K : mesh.elems) :
+    (weakDeriv (p K) 0 : V₂ → ℝ) =ᵐ[μ[K°[K]]] ph := by
+  rw [hp K]
+  exact Lp.coeFn_monoMeasureL (cellMeasure_le mesh K) ph
+
+private theorem sum_cellPressure (ph : StokesPressure D) (v : StokesVelocity D)
+    (p : ∀ K : mesh.elems, H₁[K°[K]])
+    (hp : ∀ K, weakDeriv (p K) 0 = navierStokesCellL2 mesh K ph) :
+    stokesPressureForm D ph v =
+      ∑ K, ∑ i : Fin 2, ⟪weakDeriv (p K) 0,
+        weakDeriv (navierStokesCellTest mesh K (v i)) (MultiIndexLE.single i)⟫_ℝ := by
+  change ⟪ph, stokesDivergence D v⟫_ℝ = _
+  rw [stokesDivergence_apply, inner_sum, Finset.sum_comm]
+  exact Finset.sum_congr rfl fun i _ => sum_cellPairing mesh _ _ _ _
+    (cellPressure_restrict_ae mesh ph p hp)
+    (fun K => weakDeriv_restrictL (mesh.Kopens_le K) (v i) (MultiIndexLE.single i))
+
+private theorem sum_cellContinuity (q : StokesPressure D) (uh : StokesVelocity D)
+    (w : ∀ K : mesh.elems, Fin 2 → H₂[K°[K]])
+    (hw : ∀ K i, stokesVelocityOfH2 K°[K] (w K) i = navierStokesCellTest mesh K (uh i)) :
+    stokesPressureForm D q uh =
+      ∑ K, ⟪navierStokesCellL2 mesh K q, stokesDivergence K°[K]
+        (stokesVelocityOfH2 K°[K] (w K))⟫_ℝ := by
+  change ⟪q, stokesDivergence D uh⟫_ℝ = _
+  simp only [stokesDivergence_apply, inner_sum, hw]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun i _ => sum_cellPairing mesh _ _ _ _
+    (fun K => Lp.coeFn_monoMeasureL (cellMeasure_le mesh K) q)
+    (fun K => weakDeriv_restrictL (mesh.Kopens_le K) (uh i) (MultiIndexLE.single i))
+
+private noncomputable def cellTraction (ν : ℝ)
+    (w : ∀ K : mesh.elems, Fin 2 → H₂[K°[K]]) (p : ∀ K : mesh.elems, H₁[K°[K]])
+    (K : mesh.elems) (i : Fin 2) : V₂ → ℝ :=
+  navierStokesOutwardTraction (mesh.elemTraceFamily K) ν (w K) (p K) i
+
+private noncomputable def cellTractionPairing (ν : ℝ)
+    (w : ∀ K : mesh.elems, Fin 2 → H₂[K°[K]]) (p : ∀ K : mesh.elems, H₁[K°[K]])
+    (K : mesh.elems) (i : Fin 2) (v : H₁[D]) : ℝ :=
+  ⟪navierStokesOutwardTraction (mesh.elemTraceFamily K) ν (w K) (p K) i,
+    (mesh.elemTraceFamily K).traceL 2 p₂ (navierStokesCellTest mesh K v)⟫_ℝ
+
+/-- The enclosed-flow incidence jump in (8.62). Each interior incidence carries
+half the sum of both outward tractions. The exterior residual is zero. -/
+noncomputable def navierStokesTractionJump (ν : ℝ)
+    (w : ∀ K : mesh.elems, Fin 2 → H₂[K°[K]]) (p : ∀ K : mesh.elems, H₁[K°[K]])
+    (K : mesh.elems) (e : Fin 3) (i : Fin 2) (x : V₂) : ℝ := by
+  classical
+  exact if h : mesh.IsBoundaryEdge K e then 0 else
+    let L := (mesh.partner K e h).1
+    (cellTraction mesh ν w p K i x + cellTraction mesh ν w p L i x) / 2
+
+private theorem tractionBoundaryPairing (ν : ℝ)
+    (w : ∀ K : mesh.elems, Fin 2 → H₂[K°[K]]) (p : ∀ K : mesh.elems, H₁[K°[K]])
+    (K : mesh.elems) (i : Fin 2) (v : H₁[D]) :
+    cellTractionPairing mesh ν w p K i v =
+      ∑ e : Fin 3, ∫ x, cellTraction mesh ν w p K i x * γ[K] v x ∂λ[K,e] := by
+  let t := navierStokesOutwardTraction (mesh.elemTraceFamily K) ν (w K) (p K) i
+  let s : Lp ℝ 2 (mesh.elemBoundaryData K).σ := γ[K] v
+  change ⟪t, s⟫_ℝ = _
+  rw [L2.inner_eq_integral_mul, Fin.sum_univ_three]
+  have hi := (Lp.memLp t).integrable_mul (Lp.memLp s)
+  have h (e : Fin 3) : Integrable (fun x => t x * γ[K] v x) λ[K,e] :=
+    hi.mono_measure (edgeMeasure_le_triangleBoundaryMeasure K.1 e)
+  exact integral_triangleBoundaryMeasure (h 0) (h 1) (h 2)
+
+set_option maxHeartbeats 1000000 in
+-- Elaborating the weak derivatives and Sobolev trace restrictions needs extra heartbeats.
+private theorem sum_tractionJump (hI : mesh.InteriorEdgesSubset) (ν : ℝ)
+    (w : ∀ K : mesh.elems, Fin 2 → H₂[K°[K]]) (p : ∀ K : mesh.elems, H₁[K°[K]])
+    (i : Fin 2) (v : H₁[D]) (hv : mesh.traceL 2 p₂ v = 0) :
+    (∑ K, ∑ e : Fin 3, ∫ x, navierStokesTractionJump mesh ν w p K e i x * γ[K] v x ∂λ[K,e]) =
+      ∑ K, cellTractionPairing mesh ν w p K i v := by
+  classical
+  let t (K : mesh.elems) := cellTraction mesh ν w p K i
+  let difference (K : mesh.elems) (e : Fin 3) :=
+    (∫ x, navierStokesTractionJump mesh ν w p K e i x * γ[K] v x ∂λ[K,e]) -
+      ∫ x, t K x * γ[K] v x ∂λ[K,e]
+  have hm (K : mesh.elems) (e : Fin 3) : MemLp (t K) 2 λ[K,e] :=
+    (Lp.memLp (navierStokesOutwardTraction (mesh.elemTraceFamily K) ν (w K) (p K) i)).mono_measure
+      (edgeMeasure_le_triangleBoundaryMeasure K.1 e)
+  have ht (K : mesh.elems) (e : Fin 3) : MemLp (γ[K] v : V₂ → ℝ) 2 λ[K,e] :=
+    (Lp.memLp (γ[K] v)).mono_measure (edgeMeasure_le_triangleBoundaryMeasure K.1 e)
+  have hInt := mesh.sum_interior_eq_zero_of_add_partner difference (fun K e L d h => by
+    have hpK := (Triangulation.partner_unique h
+      (mesh.isPartner_partner K e h.not_isBoundaryEdge)).1
+    have hpL := (Triangulation.partner_unique h.symm
+      (mesh.isPartner_partner L d h.symm.not_isBoundaryEdge)).1
+    simp only [difference, navierStokesTractionJump, dite_eq_right h.not_isBoundaryEdge,
+      dite_eq_right h.symm.not_isBoundaryEdge, hpK, hpL]
+    have hmeasure : λ[L,d] = λ[K,e] := h.edgeMeasure_eq
+    rw [hmeasure]
+    have he : (γ[K] v : V₂ → ℝ) =ᵐ[λ[K,e]] (γ[L] v : V₂ → ℝ) :=
+      mesh.traceL_partner_ae_eq hI p₂ h v
+    have htm := ht K e
+    have hsm := htm.ae_eq he
+    have hq := hm K e
+    have hr : MemLp (t L) 2 λ[K,e] := hmeasure ▸ hm L d
+    have hhalf (g r : V₂ → ℝ) (hg : MemLp g 2 λ[K,e]) (hr : MemLp r 2 λ[K,e]) :
+        MemLp (fun x => (g x + r x) / 2) 2 λ[K,e] := by
+      convert (hg.add hr).const_mul ((2 : ℝ)⁻¹) using 1
+      funext x
+      exact div_eq_inv_mul _ _
+    have h₁ : Integrable (fun x => ((t K x + t L x) / 2) * γ[K] v x) λ[K,e] :=
+      (hhalf _ _ hq hr).integrable_mul htm
+    have h₂ : Integrable (fun x => ((t L x + t K x) / 2) * γ[L] v x) λ[K,e] :=
+      (hhalf _ _ hr hq).integrable_mul hsm
+    have h₃ : Integrable (fun x => t K x * γ[K] v x) λ[K,e] := hq.integrable_mul htm
+    have h₄ : Integrable (fun x => t L x * γ[L] v x) λ[K,e] := hr.integrable_mul hsm
+    have heq :
+        (∫ x, ((t K x + t L x) / 2) * γ[K] v x ∂λ[K,e]) +
+          (∫ x, ((t L x + t K x) / 2) * γ[L] v x ∂λ[K,e]) =
+        (∫ x, t K x * γ[K] v x ∂λ[K,e]) + (∫ x, t L x * γ[L] v x ∂λ[K,e]) := by
+      rw [← integral_add h₁ h₂, ← integral_add h₃ h₄]
+      refine integral_congr_ae (he.mono fun x hx => ?_)
+      change γ[K] v x = γ[L] v x at hx
+      change ((t K x + t L x) / 2) * γ[K] v x +
+        ((t L x + t K x) / 2) * γ[L] v x = t K x * γ[K] v x + t L x * γ[L] v x
+      rw [← hx]
+      ring
+    change ((∫ x, ((t K x + t L x) / 2) * γ[K] v x ∂λ[K,e]) - _) +
+      ((∫ x, ((t L x + t K x) / 2) * γ[L] v x ∂λ[K,e]) - _) = _
+    linarith only [heq])
+  have hBoundary {K : mesh.elems} {e : Fin 3} (hb : mesh.IsBoundaryEdge K e) :
+      difference K e = 0 := by
+    have hz : (γ[K] v : V₂ → ℝ) =ᵐ[λ[K,e]] (0 : V₂ → ℝ) :=
+      (mesh.traceL_ae_eq_triangle p₂ hb v).symm.trans
+        (ae_mono (mesh.edgeMeasure_le_boundaryMeasure hb) (Lp.eq_zero_iff_ae_eq_zero.mp hv))
+    have ho : (∫ x, t K x * γ[K] v x ∂λ[K,e]) = 0 := calc
+      _ = ∫ _ : V₂, (0 : ℝ) ∂λ[K,e] :=
+        integral_congr_ae (hz.mono fun x hx => by rw [hx]; simp)
+      _ = 0 := integral_zero _ _
+    change (∫ x, navierStokesTractionJump mesh ν w p K e i x * γ[K] v x ∂λ[K,e]) -
+      (∫ x, t K x * γ[K] v x ∂λ[K,e]) = 0
+    simp only [navierStokesTractionJump, dite_eq_left hb, zero_mul, integral_zero, ho, sub_zero]
+  have htogether : (∑ K, ∑ e : Fin 3, difference K e) = 0 := by
+    rw [← Fintype.sum_prod_type', ← Finset.sum_filter_add_sum_filter_not Finset.univ
+      (fun e : mesh.elems × Fin 3 => mesh.IsBoundaryEdge e.1 e.2), hInt, add_zero]
+    exact Finset.sum_eq_zero fun e he => hBoundary (Finset.mem_filter.mp he).2
+  simp only [difference, Finset.sum_sub_distrib, sub_eq_zero] at htogether
+  simp_rw [tractionBoundaryPairing mesh]
+  exact htogether
+
+/-- The right-hand side of (8.63) on a physical triangulation. The edge sum
+runs over incidences, with each interior half jump tested by the cell trace. -/
+noncomputable def navierStokesLocalizedResidual (ν : ℝ) (f : Fin 2 → StokesPressure D)
+    (w : ∀ K : mesh.elems, Fin 2 → H₂[K°[K]]) (p : ∀ K : mesh.elems, H₁[K°[K]])
+    (v : StokesVelocity D) (q : StokesPressure D) : ℝ :=
+  ∑ K, (
+    let r := navierStokesCellResiduals (cellEmbedding mesh K) ν
+      (fun i => navierStokesCellL2 mesh K (f i)) (w K) (p K)
+    (∑ i, (Elliptic.load K°[K] (r.1 i) (navierStokesCellTest mesh K (v i)) -
+      ∑ e : Fin 3, ∫ x, navierStokesTractionJump mesh ν w p K e i x *
+        γ[K] (v i) x ∂λ[K,e])) + ⟪r.2, navierStokesCellL2 mesh K q⟫_ℝ)
+
+set_option maxHeartbeats 800000 in
+-- Elaborating the weak derivatives and Sobolev trace restrictions needs extra heartbeats.
+private theorem cellMomentumPairing (ν : ℝ) (f : Fin 2 → StokesPressure D)
+    (w : ∀ K : mesh.elems, Fin 2 → H₂[K°[K]]) (p : ∀ K : mesh.elems, H₁[K°[K]])
+    (K : mesh.elems) (i : Fin 2) (v : H₁[D]) :
+    let C := K°[K]
+    let s := navierStokesCellTest mesh K v
+    let r := navierStokesCellResiduals (cellEmbedding mesh K) ν
+      (fun j => navierStokesCellL2 mesh K (f j)) (w K) (p K)
+    Elliptic.load C (navierStokesCellL2 mesh K (f i)) s -
+        ν * Elliptic.dirichletForm C (stokesVelocityOfH2 C (w K) i) s -
+        (∑ j, Elliptic.load C (cellAdvection (cellEmbedding mesh K) (w K) i j) s) +
+        ⟪weakDeriv (p K) 0, weakDeriv s (MultiIndexLE.single i)⟫_ℝ =
+      Elliptic.load C (r.1 i) s -
+        cellTractionPairing mesh ν w p K i v := by
+  dsimp only
+  have hG := cellViscousPressureGreen (mesh.elemTraceFamily K) ν (w K) (p K)
+    (navierStokesCellTest mesh K v) i
+  simp only [cellTractionPairing, navierStokesCellResiduals, Elliptic.load_apply_inner,
+    inner_sub_left, inner_add_left, sum_inner, real_inner_smul_left] at hG ⊢
+  linear_combination hG
+
+set_option maxHeartbeats 1600000 in
+-- Elaborating the weak derivatives and Sobolev trace restrictions needs extra heartbeats.
+/-- The ambient nonlinear residual is the sum of the physical cell momentum
+and continuity residuals and the negative outward traction jumps. The proof
+uses common Sobolev traces on interior edges and zero trace on exterior edges.
+The comparison fields need only the displayed piecewise regularity. -/
+theorem navierStokesLocalizedResidual_eq (A : NavierStokesL4Embedding D)
+    (hI : mesh.InteriorEdgesSubset) (ν : ℝ) (f : Fin 2 → StokesPressure D)
+    (uh v : StokesVelocity D) (ph q : StokesPressure D)
+    (w : ∀ K : mesh.elems, Fin 2 → H₂[K°[K]]) (p : ∀ K : mesh.elems, H₁[K°[K]])
+    (hw : ∀ K i, stokesVelocityOfH2 K°[K] (w K) i = navierStokesCellTest mesh K (uh i))
+    (hp : ∀ K, weakDeriv (p K) 0 = navierStokesCellL2 mesh K ph)
+    (hv : ∀ i, mesh.traceL 2 p₂ (v i) = 0) :
+    navierStokesLoad D f v - ν * stokesVelocityForm D uh v -
+        navierStokesConvection D A uh uh v + stokesPressureForm D ph v +
+        stokesPressureForm D q uh =
+      navierStokesLocalizedResidual mesh ν f w p v q := by
+  have hF : navierStokesLoad D f v = ∑ K, ∑ i : Fin 2,
+      Elliptic.load K°[K] (navierStokesCellL2 mesh K (f i)) (navierStokesCellTest mesh K (v i)) := by
+    simp only [navierStokesLoad, sum_apply, ContinuousLinearMap.comp_apply]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun i _ => sum_cellLoad mesh (f i) (v i)
+  have hD : stokesVelocityForm D uh v = ∑ K, ∑ i : Fin 2,
+      Elliptic.dirichletForm K°[K] (stokesVelocityOfH2 K°[K] (w K) i)
+        (navierStokesCellTest mesh K (v i)) := by
+    simp only [stokesVelocityForm_apply, hw]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun i _ => sum_cellDiffusion mesh (uh i) (v i)
+  have hE :
+      (∑ K, ∑ i : Fin 2, ∑ e : Fin 3, ∫ x,
+        navierStokesTractionJump mesh ν w p K e i x * γ[K] (v i) x ∂λ[K,e]) =
+      ∑ K, ∑ i : Fin 2,
+        cellTractionPairing mesh ν w p K i (v i) := by
+    rw [Finset.sum_comm (s := (Finset.univ : Finset mesh.elems)),
+      Finset.sum_comm (s := (Finset.univ : Finset mesh.elems))]
+    exact Finset.sum_congr rfl fun i _ => sum_tractionJump mesh hI ν w p i (v i) (hv i)
+  have hM := Finset.sum_congr (s₁ := (Finset.univ : Finset mesh.elems)) rfl
+    (fun K _ => Finset.sum_congr (s₁ := (Finset.univ : Finset (Fin 2))) rfl
+      fun i _ => cellMomentumPairing mesh ν f w p K i (v i))
+  rw [hF, hD, sum_cellConvection mesh A uh v w hw, sum_cellPressure mesh ph v p hp,
+    sum_cellContinuity mesh q uh w hw]
+  simp only [navierStokesLocalizedResidual, navierStokesCellResiduals,
+    Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.mul_sum]
+  rw [hE]
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum] at hM
+  simp only [navierStokesCellResiduals] at hM
+  simp only [← Finset.mul_sum]
+  have hc : (∑ K, ⟪stokesDivergence K°[K] (stokesVelocityOfH2 K°[K] (w K)),
+      navierStokesCellL2 mesh K q⟫_ℝ) =
+      ∑ K, ⟪navierStokesCellL2 mesh K q,
+        stokesDivergence K°[K] (stokesVelocityOfH2 K°[K] (w K))⟫_ℝ :=
+    Finset.sum_congr rfl (fun _ _ => real_inner_comm _ _)
+  rw [hc]
+  linarith only [hM]
+
+
+/-- **Equation (8.63)** of [elman2014finite] on an enclosed planar triangulation.
+The pressure may jump across cells. Each test is conforming and has zero outer
+trace. The exact nonlinear convection difference stays on the left. -/
+theorem equation_8_63 (A : NavierStokesL4Embedding D) (hI : mesh.InteriorEdgesSubset)
+    {X : Submodule ℝ (StokesVelocity D)} {Q : Submodule ℝ (StokesPressure D)}
+    {ν : ℝ} (f : Fin 2 → StokesPressure D) {u : X} {p : Q}
+    (hu : IsEnclosedNavierStokesSolution D A ν (navierStokesLoad D f) u p)
+    (uh : StokesVelocity D) (ph : StokesPressure D)
+    (w : ∀ K : mesh.elems, Fin 2 → H₂[K°[K]]) (r : ∀ K : mesh.elems, H₁[K°[K]])
+    (hw : ∀ K i, stokesVelocityOfH2 K°[K] (w K) i = navierStokesCellTest mesh K (uh i))
+    (hr : ∀ K, weakDeriv (r K) 0 = navierStokesCellL2 mesh K ph)
+    (v : X) (q : Q) (hv : ∀ i, mesh.traceL 2 p₂ ((v : StokesVelocity D) i) = 0) :
+    navierStokesStokesForm D ν ((u : StokesVelocity D) - uh) ((p : StokesPressure D) - ph) v q +
+      convectionDifference D A uh ((u : StokesVelocity D) - uh) v =
+      navierStokesLocalizedResidual mesh ν f w r v q :=
+  (equation_8_61 D A hu uh ph v q).trans
+    (navierStokesLocalizedResidual_eq mesh A hI ν f uh v ph q w r hw hr hv)
+
+end ResidualLocalization
 
 end
 end ElmanSilvesterWathen.Chapter08
