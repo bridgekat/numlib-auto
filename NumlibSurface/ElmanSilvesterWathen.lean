@@ -30,6 +30,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
@@ -93,7 +94,9 @@ bound, and the matched Schur model gives regularization-uniform spectral bounds.
 Chapter 6 gives convection–diffusion scaling, exact outflow profiles, reduced streamline
 transport, bounded weak forms, streamline diffusion and conditional coercivity, local residual
 estimators, and counterexamples to two printed oscillation claims. Chapter 7 gives GMRES residual
-estimates, exact-arithmetic GMRES, BiCG and BiCGSTAB recurrences, and stationary splittings.
+estimates, exact-arithmetic GMRES, BiCG and BiCGSTAB recurrences, stationary splittings,
+and multidirectional residual sweeps. The rediscretized V-cycle and two-grid identity
+give a uniform contraction under common smoothing and approximation bounds.
 Chapter 8 gives the steady Navier–Stokes and Euler models, their scaling, the weak
 convection form, and the boundary flux identity for smooth fields. The Galerkin system
 gives Oseen and Newton linearizations and the coefficient Jacobian. Chapter 9 gives block
@@ -148,6 +151,7 @@ assembled block system with both essential lift contributions.
 | §6.4 Theory of errors | `Chapter06.Section04` | Cell residuals and local estimators |
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
+| §7.3 Multigrid | `Chapter07.Section03` | Rediscretized V-cycle and two-grid contraction |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
 | §8.2 Weak formulation | `Chapter08.Section02` | Mixed weak equations and convection |
 | §8.3 Galerkin approximation | `Chapter08.Section03` | Oseen and Newton assembly |
@@ -310,7 +314,8 @@ assembled block system with both essential lift contributions.
   Section 6.3 still needs bubble elimination, concrete mesh inverse constants, the
   interval bubble calculations and the discrete-to-stencil link.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
-  multidirectional sweep estimates, and §7.3 are pending.
+  multidirectional sweep estimates, concrete streamline mesh hierarchies, and geometric
+  two-grid smoothing and approximation bounds are pending.
 * **Chapter 8.** The step outlet trace regularity, one-sided plate traces, Sobolev
   convection cancellation, small-data well-posedness, and approximation results are pending.
 * **Chapter 9.** Mesh boundary conditions for the pressure models, concrete stabilizers,

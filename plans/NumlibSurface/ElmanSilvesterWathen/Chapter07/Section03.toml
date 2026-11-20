@@ -1,69 +1,33 @@
 namespace = "ElmanSilvesterWathen.Chapter07"
-desc = '''
-Reuse Numlib/Multigrid/ResidualCycle.lean for nonsymmetric residual correction, transfer pairs and level-dependent V-cycles, and Numlib/Stationary/Sweep.lean for compositions. The SPD energy estimates in Multigrid/Basic.lean and TwoGrid.lean use different hypotheses and norms. The fine and coarse operators here may be independently rediscretized with the Chapter 6 SD weights and need not obey F̄=PᵀFP. Separate conditional algebraic convergence from evidence in figures and numerical tables.
-'''
 
 [[node]]
 id = "convectionDiffusionMultigridHierarchy"
-kind = "definition"
-source = '''
-elman2014finite, §7.3 opening and §7.3.1
+source = '''elman2014finite, §7.3 opening and §7.3.1
 '''
-desc = '''
-Use nested grids of widths 2^i h, stable SD rediscretization with (6.44) on coarse levels, prolongation P by natural inclusion and restriction Pᵀ. Specify the coarse solve, a flow-following line Gauss–Seidel smoother for unidirectional wind and the up/right/down/left block smoother for recirculation with reverse sweep order on postsmoothing. Define the corresponding V-cycle and its action as a preconditioner.
-'''
-deps = ["fourDirectionalBlockSweep", "blockSplittings"]
 
 [[node]]
 id = "convectionDiffusionTwoGridError"
-kind = "theorem"
-source = '''
-elman2014finite, (7.39)
+source = '''elman2014finite, (7.39)
 '''
-desc = '''
-For invertible F and F̄ and k presmoothing steps with invertible M, with no postsmoothing, e⁺=(F⁻¹−P F̄⁻¹Pᵀ)[F(I−M⁻¹F)^k]e. Derive from the residual correction error map and linear composition.
-'''
-deps = ["convectionDiffusionMultigridHierarchy", "stationarySplittingStep"]
 
 [[node]]
 id = "HasNonsymmetricSmoothingProperty"
-kind = "definition"
-source = '''
-elman2014finite, (7.40)
-'''
-desc = '''
-In Euclidean norm define the smoothing property by ‖F(I−M⁻¹F)^k y‖₂≤η(k)‖y‖₂ for all y and η(k)→0, with constants uniform over the specified grid family.
+source = '''elman2014finite, (7.40)
 '''
 
 [[node]]
 id = "HasNonsymmetricApproximationProperty"
-kind = "definition"
-source = '''
-elman2014finite, §7.3.2 following (7.40)
-'''
-desc = '''
-Define the approximation property by ‖(F⁻¹−P F̄⁻¹Pᵀ)y‖₂≤C‖y‖₂ for all y, with C independent of h for the intended family.
+source = '''elman2014finite, §7.3.2 following (7.40)
 '''
 
 [[node]]
 id = "twoGrid_contraction_of_smoothing_approximation"
-kind = "theorem"
-source = '''
-elman2014finite, §7.3.2, (7.39)–(7.40)
+source = '''elman2014finite, §7.3.2, (7.39)–(7.40)
 '''
-desc = '''
-If the two property bounds hold, the iteration map has Euclidean operator norm at most Cη(k), and contracts uniformly in h for a sufficiently large fixed k whenever C is uniform.
-'''
-deps = ["convectionDiffusionTwoGridError", "HasNonsymmetricSmoothingProperty", "HasNonsymmetricApproximationProperty"]
 
 [[node]]
 id = "multigridIterationError"
-kind = "definition"
-source = '''
-elman2014finite, §7.3.3 opening
-'''
-desc = '''
-The coefficient iteration error is the exact discrete solution minus the iterate, with corresponding FE function u_h−ũ_h. Express its restriction and smoothing propagation via the same grid transfers and splitting error maps.
+source = '''elman2014finite, §7.3.3 opening
 '''
 
 [[node]]
@@ -111,11 +75,32 @@ deps = ["convectionDiffusionMultigridHierarchy"]
 
 [[node]]
 id = "galerkinCoarse_eq_rediscretization"
-kind = "theorem"
-source = '''
-elman2014finite, Problem 7.8
+source = '''elman2014finite, Problem 7.8
 '''
-desc = '''
-For nested conforming Galerkin spaces and the same variational form, the coarse matrix is PᵀF^hP by natural inclusion. For SD the same identity requires the stabilized forms to agree on coarse functions, which level-dependent weights can violate.
-'''
-deps = ["convectionDiffusionMultigridHierarchy"]
+
+
+[[node]]
+id = 'convectionDiffusionMultigridHierarchy_step'
+source = 'elman2014finite, §7.3.1'
+
+[[node]]
+id = 'convectionDiffusionTwoGridError_matrix'
+source = 'elman2014finite, Eq. (7.39)'
+
+[[node]]
+id = 'twoGrid_uniform_contraction_of_smoothing_approximation'
+source = 'elman2014finite, §7.3.2, following (7.40)'
+
+[[node]]
+id = 'convectionDiffusionStreamlineMeshHierarchy'
+kind = 'definition'
+desc = '''Construct nested conforming mesh and natural prolongation families using the stable rediscretized streamline weights on each level. Instantiate the flow-following line smoother or four directional presmoother and reverse postsmoother using the corresponding grid index orderings. Verify the coarsest solve is exact.'''
+source = 'elman2014finite, §7.3.1'
+deps = ['convectionDiffusionMultigridHierarchy', 'fourDirectionalBlockSweep']
+
+[[node]]
+id = 'convectionDiffusionMultigridError_reconstruction'
+kind = 'theorem'
+desc = '''Identify the multigrid coefficient error with its finite element reconstruction and relate the mesh transfer to the reconstructed error and residual.'''
+source = 'elman2014finite, §7.3.3'
+deps = ['multigridIterationError', 'convectionDiffusionTwoGridError_matrix']

@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Eigen.Pencil
+import Numlib.Multigrid.ResidualCycle
 import Numlib.Krylov.Subspace
 import Numlib.Stationary.Block
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
@@ -34,7 +35,8 @@ matrix propagates the residual [elman2014finite].
 ## Not formalized
 
 * The block Gauss–Seidel spectral radius identity, the uniform-grid stencil estimates,
-  the continuum spectral limits, and the multidirectional sweep estimates remain pending.
+  the continuum spectral limits, and contraction estimates for the multidirectional
+  sweep remain pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter07
@@ -370,5 +372,96 @@ theorem theorem_7_5 {ind : ℕ → Type*} [∀ j, Fintype (ind j)] [∀ j, Decid
   have hd : 1 + μ j * h j ^ 2 ≠ 0 := (show 0 < 1 + μ j * h j ^ 2 by positivity).ne'
   field_simp
   ring
+
+section DirectionalSweeps
+
+/-- A line Gauss–Seidel response on a reordered grid, expressed in the
+original coordinates. The equivalence maps original indices to new indices. -/
+noncomputable def reindexedLineGaussSeidelResponse {ι' β : Type*}
+    [Fintype ι'] [DecidableEq ι'] [LinearOrder β]
+    (F : Matrix ι ι 𝕜) (e : ι ≃ ι') (line : ι' → β)
+    (h : IsUnit (blockDiagPart line (reindex e e F))) : Module.End 𝕜 (ι → 𝕜) :=
+  (reindex e.symm e.symm (blockGaussSeidelSplitting line (reindex e e F) h).m⁻¹).mulVecLin
+
+omit [DecidableEq ι] in
+/-- The response sends the residual into the new ordering, solves there,
+and sends the resulting correction back. -/
+theorem reindexedLineGaussSeidelResponse_apply {ι' β : Type*}
+    [Fintype ι'] [DecidableEq ι'] [LinearOrder β]
+    (F : Matrix ι ι 𝕜) (e : ι ≃ ι') (line : ι' → β)
+    (h : IsUnit (blockDiagPart line (reindex e e F))) (r : ι → 𝕜) :
+    reindexedLineGaussSeidelResponse F e line h r =
+      ((blockGaussSeidelSplitting line (reindex e e F) h).m⁻¹ *ᵥ (r ∘ e.symm)) ∘ e := by
+  rw [reindexedLineGaussSeidelResponse, mulVecLin_reindex]
+  rfl
+
+/-- The ILU response on one reordered grid. Its two triangular solves
+are expressed as an operator on vectors in the original coordinates. -/
+noncomputable def reindexedILU0Response {ι' : Type*} [Fintype ι'] [DecidableEq ι']
+    (e : ι ≃ ι') (L U : Matrix ι' ι' 𝕜) : Module.End 𝕜 (ι → 𝕜) :=
+  (reindex e.symm e.symm (U⁻¹ * L⁻¹)).mulVecLin
+
+omit [DecidableEq ι] in
+/-- With invertible factors the ILU response solves both triangular systems
+in the reordered coordinates. Use factors satisfying `Matrix.IsILU0` for the
+permuted coefficient matrix in (7.38). -/
+theorem reindexedILU0Response_solves {ι' : Type*} [Fintype ι'] [DecidableEq ι']
+    (e : ι ≃ ι') (L U : Matrix ι' ι' 𝕜) (hL : IsUnit L) (hU : IsUnit U) (r : ι → 𝕜) :
+    (L * U) *ᵥ (reindexedILU0Response e L U r ∘ e.symm) = r ∘ e.symm := by
+  have hperm : reindexedILU0Response e L U r ∘ e.symm = (U⁻¹ * L⁻¹) *ᵥ (r ∘ e.symm) := by
+    rw [reindexedILU0Response, mulVecLin_reindex]
+    funext i
+    change ((U⁻¹ * L⁻¹) *ᵥ (r ∘ e.symm)) (e (e.symm i)) = _
+    rw [e.apply_symm_apply]
+  rw [hperm]
+  simp only [mulVec_mulVec]
+  have hmat : L * U * (U⁻¹ * L⁻¹) = 1 := by
+    rw [Matrix.mul_assoc L, ← Matrix.mul_assoc U,
+      mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp hU), Matrix.one_mul,
+      mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp hL)]
+  rw [hmat, one_mulVec]
+
+variable {V : Type*} [AddCommGroup V] [Module 𝕜 V]
+
+/-- **Equation (7.37)** of [elman2014finite]. The response of a full
+four-directional line sweep, with all subsidiary responses expressed in the
+original ordering. Each correction uses the residual left by the preceding one. -/
+def fourDirectionalBlockSweep (F up right down left : Module.End 𝕜 V) : Module.End 𝕜 V :=
+  Multigrid.combineResponses F (Multigrid.combineResponses F up right)
+    (Multigrid.combineResponses F down left)
+
+/-- Applying the combined response is equivalent to the four updates of
+(7.37), in their prescribed order. -/
+theorem fourDirectionalBlockSweep_step (F up right down left : Module.End 𝕜 V) (b x : V) :
+    Multigrid.residualCorrection F (fourDirectionalBlockSweep F up right down left) b x =
+      Multigrid.residualCorrection F left b
+        (Multigrid.residualCorrection F down b
+          (Multigrid.residualCorrection F right b (Multigrid.residualCorrection F up b x))) := by
+  simp only [fourDirectionalBlockSweep, Multigrid.residualCorrection_combineResponses]
+
+/-- Errors are propagated by the ordered product of the four error maps. -/
+theorem fourDirectionalBlockSweep_error (F up right down left : Module.End 𝕜 V)
+    {b solution : V} (h : F solution = b) (x : V) :
+    solution - Multigrid.residualCorrection F (fourDirectionalBlockSweep F up right down left)
+        b x =
+      (Multigrid.residualError F left * Multigrid.residualError F down *
+        Multigrid.residualError F right * Multigrid.residualError F up) (solution - x) := by
+  rw [fourDirectionalBlockSweep_step]
+  simp only [Multigrid.residualCorrection_error F _ h, Module.End.mul_apply]
+
+/-- **Equation (7.38)** of [elman2014finite]. For two ordered ILU solves
+expressed in the original coordinates, apply the second to the residual
+remaining after the first. -/
+def twoDirectionalILUSweep (F up right : Module.End 𝕜 V) : Module.End 𝕜 V :=
+  Multigrid.combineResponses F up right
+
+/-- One correction with the combined response runs the subsidiary solves
+from the first and then the second ordering. -/
+theorem twoDirectionalILUSweep_step (F up right : Module.End 𝕜 V) (b x : V) :
+    Multigrid.residualCorrection F (twoDirectionalILUSweep F up right) b x =
+      Multigrid.residualCorrection F right b (Multigrid.residualCorrection F up b x) :=
+  Multigrid.residualCorrection_combineResponses F up right b x
+
+end DirectionalSweeps
 
 end ElmanSilvesterWathen.Chapter07

@@ -130,25 +130,13 @@ deps = ["theorem_7_5", "theorem_7_8", "lemma_7_6", "lineSplitting_weakMultiplica
 
 [[node]]
 id = "fourDirectionalBlockSweep"
-kind = "definition"
-source = '''
-elman2014finite, (7.37)
+source = '''elman2014finite, (7.37)
 '''
-desc = '''
-A full sweep composes residual corrections with line Gauss–Seidel in order up, right, down, left. Conjugate the reordered matrices and triangular sweeps by the grid index permutations, specifying the direction of each permutation. The combined response is linear in the input residual and the error map is the ordered product.
-'''
-deps = ["blockSplittings", "stationarySplittingStep"]
 
 [[node]]
 id = "twoDirectionalILUSweep"
-kind = "definition"
-source = '''
-elman2014finite, (7.38)
+source = '''elman2014finite, (7.38)
 '''
-desc = '''
-Use invertible ILU(0) factors for the two grid orderings and apply their solves to the successive residuals in order up, right, mapping the second solve back to original coordinates. Reuse Matrix.IsILU0 and the same correction composition.
-'''
-deps = ["fourDirectionalBlockSweep"]
 
 [[node]]
 id = "remark_7_9"
@@ -194,6 +182,7 @@ source = 'elman2014finite, §7.2.2 before (7.18)'
 [[node]]
 id = "lineGridOrderings"
 source = 'elman2014finite, §7.2.1 and Figures 7.1, 7.3'
+
 [[node]]
 id = "splittingRadius_eq_of_leastPencilEigenvalue"
 source = 'elman2014finite, Theorem 7.5'
@@ -201,3 +190,16 @@ source = 'elman2014finite, Theorem 7.5'
 [[node]]
 id = "IsWeakConvectionDiffusionEigenpair"
 source = 'elman2014finite, (7.28)'
+
+
+[[node]]
+id = 'reindexedLineGaussSeidelResponse_apply'
+source = 'elman2014finite, Eq. (7.37) and preceding ordering'
+
+[[node]]
+id = 'fourDirectionalBlockSweep_error'
+source = 'elman2014finite, Eq. (7.37)'
+
+[[node]]
+id = 'reindexedILU0Response_solves'
+source = 'elman2014finite, Eq. (7.38)'
