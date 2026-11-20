@@ -282,7 +282,7 @@ deps = ["poissonGalerkinOrthogonality", "remark_1_28"]
 [[node]]
 id = 'proposition_1_29'
 kind = 'theorem'
-desc = 'For the same rectangular discretization and cellwise constant f, η_T≤C(β_ωT)‖∇e‖_ωT on the cell and its edge neighbors. For general f include (Σ_{K⊆ωT} h_K² ‖R_K−R_K⁰‖²_K)^(1/2). The printed bound omits oscillation. The remaining geometric proof constructs the supported center and two-cell edge lifts with aspect-controlled norms for the full-residual correction. Cell averaging is generally not a bounded functional on H⁻¹ because the cell indicator is not in H¹₀.'
+desc = 'For the same rectangular discretization and cellwise constant f, η_T≤C(β_ωT)‖∇e‖_ωT on the cell and its edge neighbors. For general f include (Σ_{K⊆ωT} h_K² ‖R_K−R_K⁰‖²_K)^(1/2). The printed bound omits oscillation. The physical center moment, energy, and constant-residual test bound are proved. The weighted reference side residual is controlled for every affine residual. The remaining geometric proof glues supported center and two-cell edge lifts and bounds the edge-lift gradients for the full-residual correction. Cell averaging is generally not a bounded functional on H⁻¹ because the cell indicator is not in H¹₀.'
 source = 'elman2014finite, Proposition 1.29, (1.111), Problem 1.30'
 deps = ["poissonBubbleEstimator", "lemma_1_27_rectangle", "poissonRectangleBubbleEstimator_oscillation_bound"]
 

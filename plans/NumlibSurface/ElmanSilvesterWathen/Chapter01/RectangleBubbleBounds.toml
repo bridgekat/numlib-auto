@@ -1,0 +1,41 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangle_integral_separable"
+source = "elman2014finite, §1.5.2, physical tensor-product bubble integrals"
+
+[[node]]
+id = "poissonRectangleBubble_center_integral"
+source = "elman2014finite, Eqs. (1.97) and (1.109)"
+
+[[node]]
+id = "poissonRectangleBubble_center_square_integral"
+source = "elman2014finite, Eqs. (1.97) and (1.109)"
+
+[[node]]
+id = "poissonRectangleBubble_center_derivative_integrals"
+source = "elman2014finite, Eq. (1.109) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleBubble_center_energy"
+source = "elman2014finite, Eq. (1.109) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleBubble_center_energy_le_aspect"
+source = "elman2014finite, Eq. (1.109) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangle_center_residual_le"
+source = "elman2014finite, Eq. (1.109), cell test in Proposition 1.29"
+
+[[node]]
+id = "affineSideResidual_square_integral"
+source = "elman2014finite, Eq. (1.110), norm of the side residual"
+
+[[node]]
+id = "affineSideResidual_weighted_square_integral"
+source = "elman2014finite, Eq. (1.110), midpoint-weighted side residual"
+
+[[node]]
+id = "affineSideResidual_bubble_lower_bound"
+source = "elman2014finite, Eq. (1.110), midpoint-weighted side residual"

@@ -151,6 +151,14 @@ private theorem q2Basis_center (x : ℝ) :
   norm_num [Finset.prod_pair (by decide : (0 : Fin 3) ≠ 2), Lagrange.basisDivisor, q2Axis]
   ring
 
+/-- The physical center shape is the product of the two quadratic midpoint polynomials. -/
+theorem poissonRectangleBubble_center_apply (T : PoissonRectangle) (x : V) :
+    poissonRectangleBubble T none x =
+      (1 - (T.linearPart.symm (x - T.center) 0) ^ 2) *
+        (1 - (T.linearPart.symm (x - T.center) 1) ^ 2) := by
+  simp [poissonRectangleBubble, poissonBubbleTensorIndex, TensorLagrange.shape,
+    Fin.prod_univ_two, q2Basis_center]
+
 /-- On the actual physical side the associated edge shape has trace $4s(1-s)$.
 The center shape and every other edge shape have zero trace there. -/
 theorem poissonRectangleBubble_on_side (T : PoissonRectangle) (a : Option (Fin 4))
@@ -211,8 +219,8 @@ theorem poissonRectangleInteriorBubble_bounds (T : PoissonRectangle) {x : V}
   have hpos1 := hpos (y 1) h1
   have h : poissonRectangleBubble T none (T.linearPart y + T.center) =
       (1 - y 0 ^ 2) * (1 - y 1 ^ 2) := by
-    simp [poissonRectangleBubble, poissonBubbleTensorIndex, TensorLagrange.shape,
-      Fin.prod_univ_two, q2Basis_center]
+    simp only [poissonRectangleBubble_center_apply, add_sub_cancel_right,
+      ContinuousLinearEquiv.symm_apply_apply]
   rw [h]
   refine ⟨mul_pos hpos0 hpos1, (mul_le_mul (hb 0) (hb 1) hpos1.le zero_le_one).trans_eq (one_mul 1), ?_⟩
   constructor

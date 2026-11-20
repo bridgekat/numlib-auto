@@ -187,3 +187,7 @@ source = 'elman2014finite, (1.94), correction with full volume residual'
 [[node]]
 id = 'poissonRectangleBubbleEstimator_oscillation_bound'
 source = 'elman2014finite, Remark 1.25 and Proposition 1.29, exact estimator perturbation from the volume mean'
+
+[[node]]
+id = "poissonRectangleBubble_center_apply"
+source = "elman2014finite, Eq. (1.97), tensor midpoint polynomial"
