@@ -1,0 +1,49 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "stokesMixedPairInclusion"
+source = "elman2014finite, Eqs. (8.53)–(8.55) and Theorem 8.2"
+
+[[node]]
+id = "stokesMixedPairVelocity"
+source = "elman2014finite, Eqs. (8.53)–(8.55) and Theorem 8.2"
+
+[[node]]
+id = "scaledMixedConvection"
+source = "elman2014finite, Eqs. (8.53)–(8.55) and Theorem 8.2"
+
+[[node]]
+id = "scaledMixedLiftForm"
+source = "elman2014finite, Eqs. (8.53)–(8.55) and Theorem 8.2"
+
+[[node]]
+id = "scaledMixedLoad"
+source = "elman2014finite, Eqs. (8.53)–(8.55) and Theorem 8.2"
+
+[[node]]
+id = "scaledMixedLiftForm_add"
+source = "elman2014finite, Eqs. (8.53)–(8.55) and Theorem 8.2"
+
+[[node]]
+id = "scaledMixedLiftForm_compact"
+source = "elman2014finite, Eqs. (8.53)–(8.55) and Theorem 8.2"
+
+[[node]]
+id = "scaledNavierStokesMixed_iff"
+source = "elman2014finite, Eqs. (8.53)–(8.55) and Theorem 8.2"
+
+[[node]]
+id = "stokesConformingPair"
+source = "elman2014finite, Eqs. (8.53)–(8.55) and Theorem 8.2"
+
+[[node]]
+id = "stokesConformingPair_infDist"
+source = "elman2014finite, Eqs. (8.53)–(8.55) and Theorem 8.2"
+
+[[node]]
+id = "stokesConformingPair_stokesBStability"
+source = "elman2014finite, Eqs. (8.53)–(8.55) and Theorem 8.2"
+
+[[node]]
+id = "scaledNavierStokesMixedJacobian"
+source = "elman2014finite, Eqs. (8.53)–(8.55) and Theorem 8.2"
