@@ -100,10 +100,11 @@ source = 'elman2014finite, Introduction, pp. 7–8'
 
 [[node]]
 id = "navierStokes_of_momentumBalance"
-kind = "theorem"
-desc = 'Obtain the local Navier–Stokes equation from Newtonian momentum balance using pressure and stress divergence identities and localization.'
-source = "elman2014finite, Introduction, pp. 6–7"
-deps = ["NavierStokesEquations", "newtonianShearStress_divergence", "integral_gradient_eq_boundary"]
+source = 'elman2014finite, Introduction, pp. 6–7'
+
+[[node]]
+id = "contDiffOn_newtonianShearStress"
+source = 'elman2014finite, Introduction, pp. 6–7, classical stress regularity'
 
 [[node]]
 id = "kinematicViscosity"

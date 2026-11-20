@@ -72,8 +72,10 @@ gives continuous and discrete Neumann compatibility and uniqueness, the mixed-bo
 weak formulation and its classical converse under closure regularity, tensor-product
 and simplex elements, global triangular nodal bases, affine triangle and tensor Gauss quadrature,
 straight-edge Neumann quadrature, bilinear inversion on strictly convex quadrilaterals,
-element assembly, and P₁ triangle interpolation and Galerkin rates on conforming meshes.
-The energy estimate uses the minimum angle and a compatible essential-edge lift.
+element assembly, and $P_1$ and rectangular $Q_1$ interpolation and Galerkin rates on
+certified conforming meshes. The energy estimates use a minimum angle or aspect-ratio
+bound and a compatible essential-edge lift. Square $Q_2$ scaling and conditional
+higher-order rectangular interpolation rates use the weak top derivatives.
 The matrix analysis gives stiffness and mass positivity and
 diagonal mass equivalence for selected elements. The mixed weak Poisson problem
 has a unique solution with an admissible lift and a positive-measure essential part
@@ -349,13 +351,13 @@ GMRES bound for exact invertible block preconditioning.
 
 ## Not formalized
 
-* **Introduction.** Localization of the viscous momentum balance, path independence of the
-  potential on general fluid regions, and the extension to piecewise differentiable
-  paths are pending.
+* **Introduction.** Path independence of the potential on general simply connected
+  fluid regions and the extension to piecewise differentiable paths are pending.
 * **Chapter 1.** The square sine-series solution and the regularity of the corner profile
   are pending. Global tetrahedral and tensor-product spaces, concrete essential
   trace assembly for cut edges, stiffness pullback for the resulting mapped shapes,
-  rectangular and higher-order interpolation, residual estimates, and mesh-uniform
+  concrete rectangular refinement certificates, higher-order conformity, residual estimates,
+  and mesh-uniform
   matrix properties are pending.
 * **Chapter 2.** The link to finite element energy error, attainment of the spectral
   minimum and the sharp mesh-dependent stopping budget are pending. Constructive modified
@@ -365,9 +367,8 @@ GMRES bound for exact invertible block preconditioning.
   multigrid approximation and convergence, and automatic algebraic
   multigrid recursion and coverage repair are also pending.
 * **Chapter 3.** Stream-function existence on general simply connected domains,
-  three-dimensional vorticity, corner results, and the weak transfer
-  from the broader §3.1 solution class, concrete mesh-pair stability, geometric rates, stabilized
-  consistency, and coupled residual estimates are pending.
+  three-dimensional vorticity, corner results, concrete mesh-pair stability, geometric rates,
+  stabilized consistency, and coupled residual estimates are pending.
 * **Chapter 4.** Geometric stability and stabilization constants for concrete mixed
   families, practical multigrid and inexact blocks, and the exact two-interval minimax
   result remain pending.
@@ -391,14 +392,15 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 8.** The step outlet trace regularity, one-sided plate traces, Sobolev
   convection cancellation, geometric hypotheses for continuous small-data existence,
   existence for general forcing, approximation of general
-  nonsingular branches, geometric rates, and localized residual estimation are pending.
-* **Chapter 9.** Mesh boundary conditions for the pressure models, concrete stabilizers,
+  nonsingular branches, geometric rates, mixed-boundary and rectangular residual localization,
+  and the estimator inequalities are pending.
+* **Chapter 9.** Mesh boundary conditions for the pressure models, the remaining pressure stabilizers,
   the assembled gauge pressure-operator hypotheses, PCD spectral bounds, and iterative
   experiments are pending.
-* **Chapter 10.** Geometric trace constructions and Sobolev regularity for the reference domains,
+* **Chapter 10.** Obstacle-domain traces and Sobolev regularity for the reference domains,
   existence, Sobolev convection cancellation, and temporal and spatial approximation
   analysis remain pending.
-* **Chapter 11.** Lateral mixed thermal uniqueness at weaker Sobolev regularity,
-  concrete conforming cavity spaces and pressure blocks, stability, and periodic
+* **Chapter 11.** Concrete conforming cavity spaces and pressure blocks,
+  discrete stability, and periodic
   branches are pending.
 -/

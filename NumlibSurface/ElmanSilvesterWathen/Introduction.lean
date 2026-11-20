@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Calculus.EuclideanVectorField
 import Mathlib.Analysis.Calculus.ParametricIntegral
-import Numlib.Analysis.Sobolev.Boundary.Data
+import Numlib.Analysis.Sobolev.Boundary.TensorFlux
 import Mathlib.Analysis.InnerProductSpace.Laplacian
 import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
 
@@ -17,8 +17,8 @@ domain. The velocity, pressure and forcing can depend on time. The equations for
 use pressure divided by the constant fluid density, while the Stokes equations also absorb
 viscosity into the velocity. The equations below are interior equations evaluated pointwise.
 The no-penetration condition specifies vanishing normal velocity at the boundary.
-Mass balance on interior control volumes yields the continuity equation. Gauss–Green
-identifies the pressure force with its volume-gradient expression.
+Mass balance on interior control volumes yields the continuity equation. The pressure and
+Newtonian tractions yield the inviscid and viscous local momentum equations by Gauss–Green.
 The incompressible Newtonian stress has divergence equal to viscosity times the Laplacian.
 
 ## Deviations from the source
@@ -30,10 +30,7 @@ The incompressible Newtonian stress has divergence equal to viscosity times the 
 * **Fluid potential** (correction). The negative line integral gives the book's convention
   $u=-\nabla\phi$. See `ElmanSilvesterWathen.flowPotential`.
 
-## Not formalized
-
-* Localization of the integral momentum balances is pending. The potential-flow results
-  are in `ElmanSilvesterWathen.PotentialFlow`.
+The potential-flow results are in `ElmanSilvesterWathen.PotentialFlow`.
 -/
 
 open scoped Gradient InnerProductSpace Laplacian Topology
@@ -440,6 +437,33 @@ theorem newtonianShearStress_divergence {Ω : Set (FlowSpace n)} (hΩ : IsOpen �
     tensorDivergence_strain (hu.contDiffAt (hΩ.mem_nhds hx)), hGradient, add_zero, smul_smul,
     show 2 * μ * (1 / 2) = μ by ring]
 
+set_option maxHeartbeats 400000 in
+-- Use the finite coordinate representation of the tensor-valued derivative.
+/-- The Newtonian stress of a spatially $C^2$ velocity is of class $C^1$. -/
+theorem contDiffOn_newtonianShearStress {Ω : Set (FlowSpace n)} (hΩ : IsOpen Ω)
+    (μ κ : ℝ) {u : FlowSpace n → FlowSpace n} (hu : ContDiffOn ℝ 2 u Ω) :
+    ContDiffOn ℝ 1 (fun (x : FlowSpace n) (i j : Fin n) => newtonianShearStress μ κ u x i j) Ω := by
+  have hD := hu.fderiv_of_isOpen hΩ (m := 1) (by decide)
+  have hJ (i j : Fin n) : ContDiffOn ℝ 1 (fun x => jacobian u x i j) Ω := by
+    let Q : FlowSpace n →L[ℝ] ℝ := EuclideanSpace.proj i
+    let e : FlowSpace n := EuclideanSpace.single j 1
+    change ContDiffOn ℝ 1 (Q ∘ fun x => fderiv ℝ u x e) Ω
+    exact Q.contDiff.comp_contDiffOn (hD.clm_apply (contDiffOn_const (c := e)))
+  have hstrain (i j : Fin n) : ContDiffOn ℝ 1 (fun x => strain u x i j) Ω := by
+    simpa only [strain_apply, smul_eq_mul, div_eq_mul_inv, mul_comm] using
+      (hJ i j |>.add (hJ j i)).const_smul (2⁻¹ : ℝ)
+  have htrace : ContDiffOn ℝ 1 (fun x => Matrix.trace (rateOfStrain u x)) Ω := by
+    change ContDiffOn ℝ 1 (fun x => ∑ i : Fin n, strain u x i i) Ω
+    exact ContDiffOn.sum (fun i _ => hstrain i i)
+  apply contDiffOn_pi'
+  intro i
+  apply contDiffOn_pi'
+  intro j
+  change ContDiffOn ℝ 1 (fun x => (2 * μ) * strain u x i j +
+    (κ * Matrix.trace (rateOfStrain u x)) * (1 : Matrix (Fin n) (Fin n) ℝ) i j) Ω
+  exact ((hstrain i j).const_smul (2 * μ)).add
+    ((htrace.const_smul κ).mul contDiffOn_const)
+
 /-- The unsteady Navier–Stokes equations in the introduction of [elman2014finite] equate
 $\rho D_t u$ with the sum of the pressure force, viscous force and body force, with
 zero velocity divergence. -/
@@ -450,6 +474,77 @@ def NavierStokesEquations (I : Set ℝ) (Ω : Set (FlowSpace n)) (ρ μ : ℝ)
     ρ • convectiveDerivative u u t x =
       -(∇ fun y => p (t, y)) x + μ • (Δ fun y => u (t, y)) x + ρ • f (t, x) ∧
       EuclideanSpace.div (fun y => u (t, y)) x = 0
+
+open MeasureTheory Metric TopologicalSpace in
+open scoped Matrix in
+/-- **Viscous momentum balance** in [elman2014finite], Introduction.
+The traction on every interior control volume consists of outward Newtonian
+stress and inward pressure. Its balance with the material acceleration and body
+force gives the local incompressible Navier–Stokes equations. -/
+theorem navierStokes_of_momentumBalance {I : Set ℝ} {Ω : Set (FlowSpace n)}
+    (hΩ : IsOpen Ω) {ρ : ℝ} (hρ : 0 < ρ) (μ κ : ℝ)
+    {u f : ℝ × FlowSpace n → FlowSpace n} {p : ℝ × FlowSpace n → ℝ}
+    (hu : ∀ t ∈ I, ContDiffOn ℝ 2 (fun y => u (t, y)) Ω)
+    (ha : ∀ t ∈ I, ContinuousOn (convectiveDerivative u u t) Ω)
+    (hf : ∀ t ∈ I, ContinuousOn (fun y => f (t, y)) Ω)
+    (hp : ∀ t ∈ I, ContDiffOn ℝ 1 (fun y => p (t, y)) Ω)
+    (hdiv : ∀ t ∈ I, Set.EqOn (EuclideanSpace.div (fun y => u (t, y))) 0 Ω)
+    (hbalance : ∀ t ∈ I, ∀ x r, 0 < r → closedBall x r ⊆ Ω →
+      let T : FlowSpace n → Fin n → Fin n → ℝ := newtonianShearStress μ κ (fun y => u (t, y))
+      ∃ B : BoundaryData (⟨ball x r, isOpen_ball⟩ : Opens (FlowSpace n)),
+        ρ • (∫ y in ball x r, convectiveDerivative u u t y) =
+          -(∫ y, p (t, y) • B.ν y ∂B.σ) +
+            (∫ y, WithLp.toLp 2 (T y *ᵥ (fun j => B.ν y j)) ∂B.σ) +
+            ρ • (∫ y in ball x r, f (t, y))) :
+    NavierStokesEquations I Ω ρ μ u p f := by
+  intro t ht
+  let T : FlowSpace n → Fin n → Fin n → ℝ := newtonianShearStress μ κ (fun y => u (t, y))
+  let F := fun y => f (t, y)
+  let S := tensorDivergence T
+  let Ftotal := fun y => ρ⁻¹ • S y + F y
+  have hT : ContDiffOn ℝ 1 T Ω := contDiffOn_newtonianShearStress hΩ μ κ (hu t ht)
+  have hS : ContinuousOn S Ω := continuousOn_tensorDivergence hΩ hT
+  have hρc : ContinuousOn (fun _ : FlowSpace n => ρ⁻¹) Ω := continuousOn_const
+  have hscaled : ContinuousOn (fun y => ρ⁻¹ • S y) Ω := hρc.smul hS
+  have hFtotal : ContinuousOn Ftotal Ω := hscaled.add (hf t ht)
+  have hcontrol (x : FlowSpace n) (r : ℝ) (hr : 0 < r) (hx : closedBall x r ⊆ Ω) :
+      ∃ B : BoundaryData (⟨ball x r, isOpen_ball⟩ : Opens (FlowSpace n)),
+        ρ • (∫ y in ball x r, convectiveDerivative u u t y) =
+          -(∫ y, p (t, y) • B.ν y ∂B.σ) + ρ • (∫ y in ball x r, Ftotal y) := by
+    obtain ⟨B, hbalance⟩ := hbalance t ht x r hr hx
+    have hsubset : closure (ball x r) ⊆ Ω :=
+      (closure_minimal ball_subset_closedBall isClosed_closedBall).trans hx
+    have hTc : ContDiffOn ℝ 1 T (closure (ball x r)) := hT.mono hsubset
+    have hSint : IntegrableOn S (ball x r) :=
+      B.integrableOn_of_continuousOn (hS.mono hsubset)
+    have hFint : IntegrableOn F (ball x r) :=
+      B.integrableOn_of_continuousOn ((hf t ht).mono hsubset)
+    have hth : (∫ y in ball x r, S y) =
+        ∫ y, WithLp.toLp 2 (T y *ᵥ (fun j => B.ν y j)) ∂B.σ :=
+      B.integral_tensorDivergence_eq_boundary hTc.continuousOn
+        (hTc.contDiffOnClosure isOpen_ball)
+    have hpull : ρ • (∫ y in ball x r, Ftotal y) =
+        (∫ y in ball x r, S y) + ρ • (∫ y in ball x r, F y) := by
+      change ρ • (∫ y in ball x r, ρ⁻¹ • S y + F y) = _
+      have hsint : IntegrableOn (fun y => ρ⁻¹ • S y) (ball x r) := Integrable.smul ρ⁻¹ hSint
+      have hsum := integral_add hsint hFint
+      have hsmul : (∫ y in ball x r, ρ⁻¹ • S y) = ρ⁻¹ • ∫ y in ball x r, S y :=
+        integral_smul ρ⁻¹ S
+      rw [hsum, hsmul, smul_add, smul_smul, mul_inv_cancel₀ hρ.ne', one_smul]
+    refine ⟨B, ?_⟩
+    rw [hpull, hth, ← add_assoc]
+    exact hbalance
+  intro x hx
+  have hm := pointwiseEulerMomentum_of_controlVolumes hΩ hρ.ne'
+    (ha t ht) hFtotal (hp t ht) hcontrol x hx
+  refine ⟨?_, hdiv t ht hx⟩
+  rw [hm]
+  change ρ • (-(1 / ρ) • (∇ fun y => p (t, y)) x + (ρ⁻¹ • S x + F x)) = _
+  have hSx : S x = μ • (Δ fun y => u (t, y)) x :=
+    newtonianShearStress_divergence hΩ μ κ (hu t ht) (hdiv t ht) hx
+  simp only [one_div, smul_add, neg_smul, smul_neg, smul_smul,
+    ← mul_assoc, mul_inv_cancel₀ hρ.ne', one_mul, one_smul, hSx, ← add_assoc]
+  rfl
 
 /-- The kinematic viscosity in the introduction of [elman2014finite] is the ratio of
 dynamic viscosity to density. -/

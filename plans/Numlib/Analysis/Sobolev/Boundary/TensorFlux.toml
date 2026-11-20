@@ -1,0 +1,6 @@
+[[node]]
+id = "EuclideanSpace.continuousOn_tensorDivergence"
+
+[[node]]
+id = "BoundaryData.integral_tensorDivergence_eq_boundary"
+source = 'elman2014finite, Introduction, pp. 6–7'
