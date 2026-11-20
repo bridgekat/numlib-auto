@@ -1,0 +1,9 @@
+namespace = "Matrix"
+
+[[node]]
+id = "tendsto_exp_smul_zero_of_spectrum_re_neg"
+source = "elman2014finite, §8.2.1, finite-dimensional linear stability criterion"
+
+[[node]]
+id = "tendsto_exp_smul_zero_iff_spectrum_re_neg"
+source = "elman2014finite, §8.2.1, finite-dimensional linear stability criterion"

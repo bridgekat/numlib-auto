@@ -78,35 +78,8 @@ id = "equation_8_21"
 source = 'elman2014finite, Eq. (8.21)'
 
 [[node]]
-id = "IsNavierStokesStabilityEigenpair"
-kind = "definition"
-source = 'elman2014finite, Eq. (8.22)'
-desc = '''
-Drop c(δu;δu,v) and use exponential modes e^{λt}. On the complexified spaces impose c(δu;u,v)+c(u;δu,v)+ν(∇δu,∇v)−(δp,div v)=−λ(δu,v) and div δu=0 weakly. Require nonzero velocity after fixing the pressure gauge.
-'''
-deps = ["equation_8_21"]
-
-[[node]]
-id = "navierStokes_mode_decay"
-kind = "theorem"
-source = 'elman2014finite, text after Eq. (8.22)'
-desc = '''
-For any eigenmode of (8.22), its velocity norm decays exactly when Re λ<0, is constant at equality, and grows when Re λ>0. For a complete finite-dimensional linearized evolution, the left-half-plane spectral condition gives linear asymptotic stability, with Jordan factors handled by the matrix exponential.
-'''
-deps = ["IsNavierStokesStabilityEigenpair"]
-
-[[node]]
 id = 'IsNonsingularNavierStokesBranch'
 source = "elman2014finite, Eq. (8.29) and preceding text"
-
-[[node]]
-id = "zero_stability_eigenvalue_of_singular"
-kind = "theorem"
-source = 'elman2014finite, §8.2.1, paragraph before (8.29)'
-desc = '''
-A nonzero kernel mode of the steady linearization modulo pressure constants is a λ=0 stability eigenmode. A finite-dimensional simple fold or pitchfork has such a mode under its simple-kernel hypotheses. The PDF restores the OCR-truncated discussion of quadratic fold points. A Hopf example refers to a conjugate imaginary pair crossing; an actual Hopf theorem requires transversality, spectral separation and nonlinear nondegeneracy.
-'''
-deps = ["IsNavierStokesStabilityEigenpair", "IsNonsingularNavierStokesBranch"]
 
 [[node]]
 id = 'navierStokesWeakResidual'

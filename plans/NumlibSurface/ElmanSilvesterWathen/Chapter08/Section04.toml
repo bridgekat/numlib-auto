@@ -144,24 +144,6 @@ The enclosed-flow proof contains no natural boundary incidences.
 deps = ["equation_8_63"]
 
 [[node]]
-id = "IsLinearizedNavierStokesError"
-kind = "definition"
-source = 'elman2014finite, Eq. (8.64)'
-desc = '''
-Take (8.63) with the Newton derivative c(e;u_h,v)+c(u_h;e,v) in place of D. Equivalently the global mixed Newton correction solves the localized residual right-hand side, including b(e,q)=Σ_T(R_T,q)_T.
-'''
-deps = ["equation_8_63", "IsNavierStokesNewtonCorrection"]
-
-[[node]]
-id = "linearizedNavierStokesError_wellPosed"
-kind = "theorem"
-source = 'elman2014finite, text after Eq. (8.64)'
-desc = '''
-At u_h sufficiently close in the energy norm to a nonsingular continuous-branch solution, the continuous Newton derivative at u_h remains invertible by continuity and openness of bounded invertibility. Use Theorem 8.2 for that proximity, not discrete nonsingularity alone.
-'''
-deps = ["IsLinearizedNavierStokesError", "theorem_8_2"]
-
-[[node]]
 id = "IsLocalNavierStokesPoissonCorrection"
 kind = "definition"
 source = 'elman2014finite, Eq. (8.65)'

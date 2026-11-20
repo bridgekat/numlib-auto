@@ -246,6 +246,7 @@ import Numlib.Analysis.Matrix.Function.Approximation
 import Numlib.Analysis.Matrix.Function.Basic
 import Numlib.Analysis.Matrix.Function.CFC
 import Numlib.Analysis.Matrix.Function.Exp
+import Numlib.Analysis.Matrix.Function.Stability
 import Numlib.Analysis.Matrix.Function.Log
 import Numlib.Analysis.Matrix.Function.Pade
 import Numlib.Analysis.Matrix.Function.Polar
