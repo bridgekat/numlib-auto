@@ -15,7 +15,7 @@ weight controls the full norm of an affine edge residual.
 -/
 
 open Approximation EuclideanSpace MeasureTheory Set SobolevMultiIndex
-open scoped RealInnerProductSpace
+open scoped InnerProductSpace RealInnerProductSpace
 
 namespace ElmanSilvesterWathen.Chapter01
 
@@ -130,32 +130,79 @@ private theorem rectangle_inv_coordinate (T : PoissonRectangle) (i : Fin 2) (x :
   apply (eq_div_iff hpos.ne').mpr
   rw [mul_comm, ← PoissonRectangle.linearPart_apply, T.linearPart.apply_symm_apply]
 
-private theorem poissonRectangleBubble_center_fderiv (T : PoissonRectangle) (x v : V) :
+/-- Partial derivatives of a separable rectangle shape use the inverses
+of the two half-edge lengths. -/
+theorem poissonRectangle_separable_partials (T : PoissonRectangle) (f g df dg : ℝ → ℝ)
+    (hf : ∀ t, HasDerivAt f (df t) t) (hg : ∀ t, HasDerivAt g (dg t) t) (x : V) :
+    let F (z : V) := f (T.linearPart.symm (z - T.center) 0) *
+      g (T.linearPart.symm (z - T.center) 1)
     let y := T.linearPart.symm (x - T.center)
-    let z := T.linearPart.symm v
-    fderiv ℝ (poissonRectangleBubble T none) x v =
-      (-2 * y 0 * z 0) * (1 - y 1 ^ 2) + (1 - y 0 ^ 2) * (-2 * y 1 * z 1) := by
-  dsimp only
+    fderiv ℝ F x (EuclideanSpace.single 0 1) = (2 / T.width) * (df (y 0) * g (y 1)) ∧
+    fderiv ℝ F x (EuclideanSpace.single 1 1) = (2 / T.height) * (f (y 0) * dg (y 1)) := by
   let c (i : Fin 2) := (EuclideanSpace.proj i : V →L[ℝ] ℝ).comp T.linearPart.symm.toContinuousLinearMap
-  have hc (i : Fin 2) : HasFDerivAt (fun y => c i (y - T.center)) (c i) x := by
-    have he : (fun y => c i (y - T.center)) = fun y => c i y - c i T.center :=
-      funext fun y => (c i).map_sub y T.center
+  let a (z : V) (i : Fin 2) := c i (z - T.center)
+  let F (z : V) := f (a z 0) * g (a z 1)
+  have hc (i : Fin 2) : HasFDerivAt (fun z => a z i) (c i) x := by
+    have he : (fun z => a z i) = fun z => c i z - c i T.center :=
+      funext fun z => (c i).map_sub z T.center
     rw [he]
     exact (c i).hasFDerivAt.sub_const _
-  have heq : poissonRectangleBubble T none = (fun y =>
-      (1 - c 0 (y - T.center) ^ 2) * (1 - c 1 (y - T.center) ^ 2)) :=
-    funext (poissonRectangleBubble_center_apply T)
-  rw [heq]
-  have hf := (((hc 0).pow 2).const_sub 1).mul (((hc 1).pow 2).const_sub 1) |>.fderiv
-  change fderiv ℝ (fun y => (1 - c 0 (y - T.center) ^ 2) *
-    (1 - c 1 (y - T.center) ^ 2)) x = _ at hf
-  rw [hf]
-  simp only [add_apply, neg_apply, smul_apply, smul_eq_mul, Nat.reduceSubDiff, pow_one, two_nsmul]
-  let a := T.linearPart.symm (x - T.center)
-  let b := T.linearPart.symm v
-  change (1 - a 0 ^ 2) * -((a 1 + a 1) * b 1) +
-    (1 - a 1 ^ 2) * -((a 0 + a 0) * b 0) =
-      (-2 * a 0 * b 0) * (1 - a 1 ^ 2) + (1 - a 0 ^ 2) * (-2 * a 1 * b 1)
+  have hleft := (hf (a x 0)).comp_hasFDerivAt x (hc 0)
+  have hright := (hg (a x 1)).comp_hasFDerivAt x (hc 1)
+  have hd : HasFDerivAt F
+      (f (a x 0) • (dg (a x 1) • c 1) + g (a x 1) • (df (a x 0) • c 0)) x :=
+    hleft.mul hright
+  have happly (w : V) : fderiv ℝ F x w =
+      f (a x 0) * (dg (a x 1) * T.linearPart.symm w 1) +
+      g (a x 1) * (df (a x 0) * T.linearPart.symm w 0) := by
+    rw [hd.fderiv]
+    rfl
+  change fderiv ℝ F x (EuclideanSpace.single 0 1) = (2 / T.width) * (df (a x 0) * g (a x 1)) ∧
+    fderiv ℝ F x (EuclideanSpace.single 1 1) = (2 / T.height) * (f (a x 0) * dg (a x 1))
+  constructor <;> rw [happly, rectangle_inv_coordinate T 0, rectangle_inv_coordinate T 1]
+  · simp only [PiLp.single_eq_same, PiLp.single_eq_of_ne 2 (by decide : (1 : Fin 2) ≠ 0),
+      Matrix.cons_val_zero, Matrix.cons_val_one, zero_div, mul_zero, zero_add]
+    ring
+  · simp only [PiLp.single_eq_same, PiLp.single_eq_of_ne 2 (by decide : (0 : Fin 2) ≠ 1),
+      Matrix.cons_val_zero, Matrix.cons_val_one, zero_div, mul_zero, add_zero]
+    ring
+
+/-- The weak gradient energy of a separable reference shape on a physical
+rectangle is the sum of two products of axis integrals. -/
+theorem poissonRectangle_separable_gradient_energy (T : PoissonRectangle) (f g df dg : ℝ → ℝ)
+    (hf : ∀ t, HasDerivAt f (df t) t) (hg : ∀ t, HasDerivAt g (dg t) t)
+    (hfreg : ContDiff ℝ 1 f) (hgreg : ContDiff ℝ 1 g)
+    (v : SobolevEuclidean 2 1 2 T.cell)
+    (hv : fn v =ᵐ[volume.restrict (T.cell : Set V)] fun x =>
+      f (T.linearPart.symm (x - T.center) 0) * g (T.linearPart.symm (x - T.center) 1)) :
+    gradNorm v ^ 2 =
+      (T.height / T.width) * ((∫ t in Ioo (-1 : ℝ) 1, df t ^ 2) *
+        (∫ t in Ioo (-1 : ℝ) 1, g t ^ 2)) +
+      (T.width / T.height) * ((∫ t in Ioo (-1 : ℝ) 1, f t ^ 2) *
+        (∫ t in Ioo (-1 : ℝ) 1, dg t ^ 2)) := by
+  let F (x : V) := f (T.linearPart.symm (x - T.center) 0) *
+    g (T.linearPart.symm (x - T.center) 1)
+  have hF : ContDiff ℝ 1 F := by
+    unfold F
+    fun_prop
+  have hder (i : Fin 2) : ‖grad v i‖ ^ 2 =
+      ∫ x in (T.cell : Set V), (fderiv ℝ F x (EuclideanSpace.single i 1)) ^ 2 := by
+    let d := weakDeriv v (MultiIndexLE.single i)
+    change ‖d‖ ^ 2 = _
+    rw [← real_inner_self_eq_norm_sq, L2.inner_eq_integral_mul]
+    apply integral_congr_ae
+    filter_upwards [SobolevEuclidean.weakDeriv_single_ae_eq_fderiv v hF hv i] with x hx
+    change d x = _ at hx
+    rw [hx, pow_two]
+  rw [gradNorm, PiLp.norm_sq_eq_of_L2, Fin.sum_univ_two]
+  change ‖grad v 0‖ ^ 2 + ‖grad v 1‖ ^ 2 = _
+  rw [hder 0, hder 1]
+  have h₀ (x : V) := (poissonRectangle_separable_partials T f g df dg hf hg x).1
+  have h₁ (x : V) := (poissonRectangle_separable_partials T f g df dg hf hg x).2
+  simp only [F, h₀, h₁, mul_pow, integral_const_mul]
+  rw [poissonRectangle_integral_separable T (fun t => df t ^ 2) (fun t => g t ^ 2),
+    poissonRectangle_integral_separable T (fun t => f t ^ 2) (fun t => dg t ^ 2)]
+  field_simp [T.width_pos.ne', T.height_pos.ne']
   ring
 
 private theorem poissonRectangleBubble_center_partial (T : PoissonRectangle) (x : V) :
@@ -165,16 +212,18 @@ private theorem poissonRectangleBubble_center_partial (T : PoissonRectangle) (x 
       fderiv ℝ (poissonRectangleBubble T none) x (EuclideanSpace.single 1 1) =
         (-4 / T.height) * ((1 - a 0 ^ 2) * a 1) := by
   dsimp only
-  constructor <;> rw [poissonRectangleBubble_center_fderiv]
-  · rw [rectangle_inv_coordinate T 0 (EuclideanSpace.single 0 1),
-      rectangle_inv_coordinate T 1 (EuclideanSpace.single 0 1)]
-    simp only [PiLp.single_eq_same, PiLp.single_eq_of_ne 2 (by decide : (1 : Fin 2) ≠ 0),
-      Matrix.cons_val_zero, Matrix.cons_val_one, zero_div, mul_zero, add_zero]
+  have hd (t : ℝ) : HasDerivAt (fun s => 1 - s ^ 2) (-2 * t) t :=
+    ((hasDerivAt_pow 2 t).const_sub 1).congr_deriv (by norm_num)
+  have hf : poissonRectangleBubble T none = fun y =>
+      (1 - (T.linearPart.symm (y - T.center) 0) ^ 2) *
+        (1 - (T.linearPart.symm (y - T.center) 1) ^ 2) :=
+    funext (poissonRectangleBubble_center_apply T)
+  rw [hf]
+  obtain ⟨h₁, h₂⟩ := poissonRectangle_separable_partials T _ _ _ _ hd hd x
+  constructor
+  · rw [h₁]
     ring
-  · rw [rectangle_inv_coordinate T 0 (EuclideanSpace.single 1 1),
-      rectangle_inv_coordinate T 1 (EuclideanSpace.single 1 1)]
-    simp only [PiLp.single_eq_same, PiLp.single_eq_of_ne 2 (by decide : (0 : Fin 2) ≠ 1),
-      Matrix.cons_val_zero, Matrix.cons_val_one, zero_div, mul_zero, zero_mul, zero_add]
+  · rw [h₂]
     ring
 
 /-- The integrals of the squared partial derivatives of the center bubble
@@ -307,7 +356,8 @@ theorem poissonRectangle_center_residual_le (T : PoissonRectangle)
     exact Elliptic.abs_dirichletForm_le T.cell e v
   · exact gradNorm_nonneg e
 
-private theorem integral_open_reference_eq_sub {F f : ℝ → ℝ}
+/-- Integrate a continuous reference-axis function from its ordinary primitive. -/
+theorem rectangleReferenceInterval_integral_eq_sub {F f : ℝ → ℝ}
     (hc : Continuous f) (hf : ∀ x, HasDerivAt F (f x) x) :
     (∫ t in Ioo (-1 : ℝ) 1, f t) = F 1 - F (-1) := by
   rw [setIntegral_congr_set (Ioo_ae_eq_Ioc (μ := (volume : Measure ℝ))),
@@ -325,7 +375,7 @@ theorem affineSideResidual_square_integral (a b : ℝ) :
       (((hasDerivAt_pow 3 x).const_mul (b ^ 2)).div_const 3) |>.congr_deriv
     push_cast
     ring
-  rw [integral_open_reference_eq_sub (by fun_prop) hF]
+  rw [rectangleReferenceInterval_integral_eq_sub (by fun_prop) hF]
   dsimp only [F]
   ring
 
@@ -343,7 +393,7 @@ theorem affineSideResidual_weighted_square_integral (a b : ℝ) :
     apply ((h₀.add h₁).add h₂).congr_deriv
     push_cast
     ring
-  rw [integral_open_reference_eq_sub (by fun_prop) hF]
+  rw [rectangleReferenceInterval_integral_eq_sub (by fun_prop) hF]
   dsimp only [F]
   ring
 

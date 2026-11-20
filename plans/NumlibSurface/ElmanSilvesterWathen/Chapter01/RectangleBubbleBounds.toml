@@ -43,3 +43,15 @@ source = "elman2014finite, Eq. (1.110), midpoint-weighted side residual"
 [[node]]
 id = "poissonRectangle_center_residual_le_of_test_bound"
 source = "elman2014finite, Eq. (1.109), scaled center-bubble test"
+
+[[node]]
+id = "rectangleReferenceInterval_integral_eq_sub"
+source = "elman2014finite, Eq. (1.110), scaling the rectangular lifts"
+
+[[node]]
+id = "poissonRectangle_separable_partials"
+source = "elman2014finite, Eq. (1.110), scaling the rectangular lifts"
+
+[[node]]
+id = "poissonRectangle_separable_gradient_energy"
+source = "elman2014finite, Eq. (1.110), scaling the rectangular lifts"

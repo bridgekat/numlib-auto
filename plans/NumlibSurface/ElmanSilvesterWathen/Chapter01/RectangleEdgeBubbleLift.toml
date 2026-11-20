@@ -1,0 +1,45 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangleSideEndpoints"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleSide_eq_or_partner_of_endpoints"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectanglePartner_endpoints"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleAffineEdgeBubble"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "exists_poissonRectangleAffineEdgeBubbleLift"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "affineSideBubbleFactor"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "affineSideBubbleFactor_hasDerivAt"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "affineSideBubbleFactor_integrals"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "sideBubbleEndpointFactor"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "sideBubbleEndpointFactor_hasDerivAt"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "sideBubbleEndpointFactor_integrals"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
