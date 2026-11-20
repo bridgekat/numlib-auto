@@ -6,31 +6,19 @@ source = 'elman2014finite, §3.4, (3.101)–(3.108)'
 
 [[node]]
 id = 'stokesBStability'
-kind = 'definition'
-desc = 'Use product norm ‖v‖_X+‖q‖_M. B-stability means that the supremum of B(w,z)/‖z‖ for z≠0 is at least γ‖w‖ for all w on the homogeneous discrete product space, with γ>0 uniform in h.'
 source = 'elman2014finite, §3.4.1, (3.109)'
-deps = ["stokesMixedForms"]
 
 [[node]]
 id = 'lemma_3_2'
-kind = 'theorem'
-desc = 'If the velocity form a is uniformly bounded and coercive on X₀ʰ with α*>0, and b has uniform discrete inf-sup γ*>0 on the chosen pressure space, then B is uniformly B-stable. Use a signed pressure test and a bounded velocity witness for pressure, as in the text.'
 source = 'elman2014finite, Lemma 3.2, (3.109)–(3.114)'
-deps = ["stokesBStability"]
 
 [[node]]
 id = 'lemma_3_3'
-kind = 'theorem'
-desc = 'For conforming consistent approximation with bounded B and B-stability, mixed Galerkin orthogonality gives ‖u−u_h‖_X+‖p−p_h‖_M≤C(inf_{v_h∈X_Eʰ}‖u−v_h‖_X+inf_{q_h∈Mʰ}‖p−q_h‖_M), with C independent of h.'
 source = 'elman2014finite, Lemma 3.3, (3.105), (3.115)–(3.117)'
-deps = ["stokesBStability"]
 
 [[node]]
 id = 'theorem_3_1'
-kind = 'theorem'
-desc = 'Under the uniform whole-space X₀ʰ-coercivity and discrete pressure inf-sup conditions and mesh-independent continuity, the finite-dimensional mixed problem has a unique solution in the chosen gauge. If (u,p) solves the continuous problem, the estimate of Lemma 3.3 holds.'
 source = 'elman2014finite, Theorem 3.1, (3.105)'
-deps = ["lemma_3_2", "lemma_3_3"]
 
 [[node]]
 id = 'remark_3_4'

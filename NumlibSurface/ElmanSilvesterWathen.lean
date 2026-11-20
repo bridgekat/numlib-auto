@@ -70,6 +70,7 @@ gives uniqueness under coercivity and the inf–sup condition. The mixed Galerki
 gives the saddle matrix, identifies the discrete pressure kernel, proves the essential flux
 condition, and analyzes the four-cell checkerboard mode and its stabilization. The mixed forms
 also give element assembly and affine triangle quadrature for the divergence and pressure mass.
+Discrete coercivity and inf–sup yield B-stability, solvability, and quasi-optimal approximation.
 The Schur analysis connects the weighted inf–sup quotient to the pressure Rayleigh quotient.
 Chapter 4 gives the Uzawa pressure iteration, weighted MINRES, the natural Stokes
 error norm, and the spectra of the ideal Schur and pressure-mass preconditioned systems.
@@ -110,7 +111,7 @@ AB2 predictor, and step-size formulas.
 | §3.1 Reference problems | `Chapter03.Section01` | Classical equations, flux, reference flows |
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
 | §3.3 Mixed Galerkin approximation | `Chapter03.Section03` | Saddle matrix, pressure kernel, flux |
-| §3.4 Mixed approximation error | `Chapter03.Section04` | Mixed forms and local assembly |
+| §3.4 Mixed approximation error | `Chapter03.Section04` | Mixed forms and quasi-optimality |
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
 | §4.1 Preconditioned MINRES | `Chapter04.Section01` | Weighted residuals and Uzawa |
 | §4.2 Preconditioning | `Chapter04.Section02` | Error norms, Schur blocks, spectral bounds |
@@ -248,8 +249,8 @@ AB2 predictor, and step-size formulas.
   §2.4, mesh-uniform multigrid approximation and convergence,
   and algebraic multigrid are also pending.
 * **Chapter 3.** The general stream-function and corner results, the weak transfer
-  from the broader §3.1 solution class, concrete mesh-pair stability, and error theory
-  are pending.
+  from the broader §3.1 solution class, concrete mesh-pair stability, geometric rates, stabilized
+  consistency, and coupled residual estimates are pending.
 * **Chapter 4.** Algorithm 4.1, mesh-uniform multigrid, the mass-preconditioned
   enclosed-flow gap, and general stabilized and inexact preconditioner bounds are pending.
 * **Chapter 5.** The reference example trace and analytic optimality proofs, continuous
