@@ -11,3 +11,9 @@ id = "asymptoticResidualFactor"
 
 [[node]]
 id = "tendsto_asymptoticResidualFactor"
+
+[[node]]
+id = "residualMinimax_eq_zero_of_finite"
+
+[[node]]
+id = "asymptoticResidualFactor_eq_zero_of_finite"

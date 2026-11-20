@@ -83,4 +83,46 @@ theorem tendsto_asymptoticResidualFactor (E : Set ℂ) :
   simpa only [one_div, asymptoticResidualFactor] using
     (submultiplicative_residualMinimax E).tendsto_lim (residualMinimax_nonneg E)
 
+/-- The normalized product with roots in a finite set avoiding zero gives zero minimax
+value as soon as the degree reaches the number of points. -/
+theorem residualMinimax_eq_zero_of_finite {E : Set ℂ} (hE : E.Finite) (h₀ : 0 ∉ E)
+    {k : ℕ} (hk : hE.toFinset.card ≤ k) : residualMinimax E k = 0 := by
+  classical
+  let q : ℂ[X] := ∏ z ∈ hE.toFinset, (X - C z)
+  have hq₀ : q.eval 0 ≠ 0 := by
+    dsimp only [q]
+    rw [eval_prod]
+    apply Finset.prod_ne_zero_iff.mpr
+    intro z hz
+    have hz₀ : z ≠ 0 := fun h => h₀ (h ▸ hE.mem_toFinset.mp hz)
+    simpa using hz₀
+  let p := C (q.eval 0)⁻¹ * q
+  have hp : p.degree ≤ k := by
+    apply degree_le_of_natDegree_le
+    calc
+      p.natDegree ≤ q.natDegree := natDegree_C_mul_le _ _
+      _ ≤ ∑ z ∈ hE.toFinset, (X - C z).natDegree := natDegree_prod_le _ _
+      _ ≤ k := by simpa using hk
+  refine le_antisymm (residualMinimax_le le_rfl hp (by simp [p, hq₀]) ?_)
+    (residualMinimax_nonneg E k)
+  intro z hz
+  have hq : q.eval z = 0 := by
+    dsimp only [q]
+    rw [eval_prod]
+    exact Finset.prod_eq_zero (hE.mem_toFinset.mpr hz) (by simp)
+  simp [p, hq]
+
+/-- A finite approximation set excluding the origin has zero asymptotic factor. -/
+theorem asymptoticResidualFactor_eq_zero_of_finite {E : Set ℂ} (hE : E.Finite) (h₀ : 0 ∉ E) :
+    asymptoticResidualFactor E = 0 := by
+  have hk : hE.toFinset.card ≤ hE.toFinset.card + 1 := Nat.le_succ _
+  have hroot : (residualMinimax E (hE.toFinset.card + 1)) ^
+      ((↑(hE.toFinset.card + 1) : ℝ)⁻¹) = 0 := by
+    rw [residualMinimax_eq_zero_of_finite hE h₀ hk, Real.zero_rpow (by positivity)]
+  refine le_antisymm ?_ ?_
+  · exact ((submultiplicative_residualMinimax E).lim_le_rpow
+      (residualMinimax_nonneg E) (Nat.succ_ne_zero _)).trans_eq hroot
+  · exact ge_of_tendsto' (tendsto_asymptoticResidualFactor E)
+      fun k => Real.rpow_nonneg (residualMinimax_nonneg E k) _
+
 end Krylov

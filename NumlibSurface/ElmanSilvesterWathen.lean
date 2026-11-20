@@ -92,10 +92,13 @@ comparing exact right-preconditioned GMRES iterations.
 * **Equation (6.17)** (reading). The conditional energy inequality assumes the diagonal flux
   identity. The derivation for divergence-free outflow remains pending.
 * **Algorithm 7.1** (reading). An exact Hessenberg least-squares minimizer specifies the
-  iterate. A zero Arnoldi remainder can report breakdown on a singular system.
+  iterate, and its coordinates solve the Givens triangular system. A zero Arnoldi
+  remainder can report breakdown on a singular system.
 * **Theorems 7.1 and 7.2** (reading). The minimax is an infimum over complex polynomials.
-  The asymptotic bound is established for the real-axis ellipse.
+  For a complex ellipse the Chebyshev denominator uses the modulus at the exterior
+  Joukowski preimage.
 * **Equation (7.10)** (typo). The transpose acts on the current left vector.
+* **Equation (7.12)** (correction). The residual is the negative trailing projected term.
 
 ## Not formalized
 
@@ -114,9 +117,7 @@ comparing exact right-preconditioned GMRES iterations.
   reference examples, and §§5.2–5.3, are pending.
 * **Chapter 6.** The convection boundary identity, well-posedness of the concrete
   mixed-boundary problem and the finite element results are pending.
-* **Chapter 7.** The real-data transfer in Theorem 7.1, the complex ellipse and Hermitian
-  part extensions, the incremental solve, the restarted convergence estimate, the
-  biorthogonal polynomial and projection results, and §§7.2–7.3 are pending.
+* **Chapter 7.** Sections 7.2–7.3 are pending.
 * **Chapter 8.** The steady Navier–Stokes approximation results are pending.
 * **Chapter 9.** Theorem 9.1, the generalized eigenvector and exact-preconditioner
   iteration count results in §9.1, and §§9.2–9.4 are pending.

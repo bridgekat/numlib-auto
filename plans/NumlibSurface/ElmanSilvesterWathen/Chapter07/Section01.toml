@@ -2,12 +2,7 @@ namespace = "ElmanSilvesterWathen.Chapter07"
 
 [[node]]
 id = "normalEquations_condition"
-kind = "theorem"
-source = '''
-elman2014finite, §7.1 opening
-'''
-desc = '''
-For a nonsingular real matrix F, FᵀF is SPD, the two systems are equivalent and κ₂(FᵀF)=κ₂(F)². The CG space of the normal equations starts with Fᵀr₀ and powers of FᵀF. Reuse Numlib/Krylov/NormalEquations.lean.
+source = '''elman2014finite, §7.1 opening
 '''
 
 [[node]]
@@ -46,6 +41,14 @@ source = '''elman2014finite, Theorem 7.2, ellipse bound
 '''
 
 [[node]]
+id = "normalEquations_krylov"
+source = 'elman2014finite, §7.1, normal equations'
+
+[[node]]
+id = "gmres_eq_at_dimension"
+source = 'elman2014finite, §7.1.1, following (7.5)'
+
+[[node]]
 id = "proposition_7_3"
 source = '''elman2014finite, Proposition 7.3, (7.9), Problem 7.2
 '''
@@ -62,14 +65,8 @@ source = '''elman2014finite, (7.10)
 
 [[node]]
 id = "biLanczos_residual"
-kind = "theorem"
-source = '''
-elman2014finite, (7.11)–(7.12)
+source = '''elman2014finite, (7.11)–(7.12)
 '''
-desc = '''
-With v₁=r₀ and normalized dual start, solve G_k y_k=e₁ when invertible. Then u_k=u₀+V_k y_k yields W_kᵀr_k=0. If FV_k=V_kG_k+γ v_{k+1}e_kᵀ then r_k=−γ(e_kᵀy_k)v_{k+1}; use this signed identity and the norm formula. The PDF prints a positive term with a normalization factor in (7.12), and W_Fᵀr_k in the preceding equation. Use W_kᵀr_k and the explicit trailing coefficient.
-'''
-deps = ["biLanczosRecurrence"]
 
 [[node]]
 id = "algorithm_7_2"
@@ -78,25 +75,13 @@ source = '''elman2014finite, Algorithm 7.2
 
 [[node]]
 id = "bicgResidualPolynomials"
-kind = "theorem"
-source = '''
-elman2014finite, §7.1.2 before (7.13)
+source = '''elman2014finite, §7.1.2 before (7.13)
 '''
-desc = '''
-Before breakdown, define φ₀=ψ₀=1, φ_{k+1}=φ_k−α_k X ψ_k and ψ_{k+1}=φ_{k+1}+β_k ψ_k. Both have degree at most k at step k and evaluate at F on r₀ to r_k,p_k in the Krylov space of dimension index k+1. φ_k(0)=1.
-'''
-deps = ["algorithm_7_2"]
 
 [[node]]
 id = "bicgstabResidualPolynomial"
-kind = "theorem"
-source = '''
-elman2014finite, (7.13)–(7.14)
+source = '''elman2014finite, (7.13)–(7.14)
 '''
-desc = '''
-With η_k=∏_{j<k}(1−ω_j X), the stabilized residual is η_k(F)φ_k(F)r₀. Derive s_k=r̃_k−α_k Fp̃_k and r̃_{k+1}=s_k−ω_kFs_k, using φ_k and ψ_k multiplied by η_k. The Euclidean minimizer is ω_k=⟨Fs_k,s_k⟩/‖Fs_k‖² when Fs_k≠0.
-'''
-deps = ["bicgResidualPolynomials"]
 
 [[node]]
 id = "algorithm_7_3"
@@ -105,26 +90,21 @@ source = '''elman2014finite, Algorithm 7.3, Problem 7.5
 
 [[node]]
 id = "bicg_eq_biLanczos_projection"
-kind = "theorem"
-source = '''
-elman2014finite, Problem 7.4
+source = '''elman2014finite, Problem 7.4
 '''
-desc = '''
-Assuming the real BiCG and bi-Lanczos processes have compatible starts and have no breakdown to step k, both iterates solve the same oblique Krylov projection. With G_k invertible, conclude equality from uniqueness of the reduced system.
-'''
-deps = ["biLanczos_residual", "algorithm_7_2"]
 
 [[node]]
 id = "bicgstabL"
-kind = "definition"
-source = '''
-elman2014finite, §7.1.2 closing paragraphs
+source = '''elman2014finite, §7.1.2 closing paragraphs
 '''
-desc = '''
-Record the stabilization-degree variant BiCGSTAB(ℓ) via ℓ-dimensional residual minimization and note that the chapter gives full pseudocode only for ℓ=1. The ℓ>1 recurrence needs the cited Sleijpen–Fokkema specification.
-'''
-deps = ["algorithm_7_3"]
 
+[[node]]
+id = "bicgstab_coefficients"
+source = 'elman2014finite, Problem 7.5'
+
+[[node]]
+id = "bicgstab_stabilization_min"
+source = 'elman2014finite, (7.14)'
 
 [[node]]
 id = "arnoldiBasisCompression"
@@ -136,49 +116,28 @@ source = 'elman2014finite, (7.3)–(7.4)'
 
 [[node]]
 id = "gmres_incremental_triangular_solve"
-kind = "theorem"
-desc = 'Relate the incremental Givens triangular solve with the exact Hessenberg least-squares minimizer, including the terminal grade and nonsingular happy breakdown.'
 source = 'elman2014finite, Algorithm 7.1'
-deps = ["algorithm_7_1", "gmresArnoldiResidualCoordinates"]
 
 [[node]]
 id = "theorem_7_1_real"
-kind = "theorem"
-desc = 'Transfer the complex diagonalizable bound to real GMRES by complexification of the minimum residual problem. Show a real polynomial suffices on conjugation-invariant enclosures.'
 source = 'elman2014finite, Theorem 7.1'
-deps = ["theorem_7_1"]
 
 [[node]]
 id = "gmresAsymptoticFactor_finite"
-kind = "theorem"
-desc = 'For a finite spectrum excluding zero the asymptotic factor vanishes, by the normalized polynomial annihilating that set.'
 source = 'elman2014finite, §7.1.1, following (7.8)'
-deps = ["gmresAsymptoticFactor"]
 
 [[node]]
 id = "theorem_7_2_complexEllipse"
-kind = "theorem"
-desc = 'For a complex center and orientation, use the exterior Joukowski preimage of the origin and establish the full asymptotic factor bound.'
 source = 'elman2014finite, Theorem 7.2'
-deps = ["theorem_7_2"]
 
 [[node]]
 id = "proposition_7_3_complex"
-kind = "theorem"
-desc = 'Extend the residual estimate of Proposition 7.3 to complex Euclidean data with positive definite Hermitian part.'
 source = 'elman2014finite, Proposition 7.3'
-deps = ["proposition_7_3"]
 
 [[node]]
 id = "restartedGMRES_convergence"
-kind = "theorem"
-desc = 'For positive restart length and positive definite symmetric part, prove the same estimate as Proposition 7.3 in the total number of inner steps.'
 source = 'elman2014finite, §7.1.1, after Proposition 7.3'
-deps = ["restartedGMRES", "proposition_7_3"]
 
 [[node]]
 id = "biLanczos_tridiagonalProjection"
-kind = "theorem"
-desc = 'Construct the coupled bi-Lanczos bases across all steps through a no-breakdown horizon, and prove the projected operator is tridiagonal.'
 source = 'elman2014finite, (7.10)–(7.11)'
-deps = ["biLanczosRecurrence"]
