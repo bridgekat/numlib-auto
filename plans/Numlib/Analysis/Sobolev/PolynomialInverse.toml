@@ -1,0 +1,8 @@
+[[node]]
+id = "SobolevEuclidean.exists_gradNorm_le_norm_fnL_of_finiteDimensional"
+
+[[node]]
+id = "SobolevEuclidean.exists_polynomialSubspace"
+
+[[node]]
+id = "sobolevSeminorm_one_le_of_affine_reference"

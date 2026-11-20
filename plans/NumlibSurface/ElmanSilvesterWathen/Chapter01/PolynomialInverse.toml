@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "lemma_1_27_triangle"
+source = "elman2014finite, Lemma 1.27 and (1.104)–(1.107), triangles"
+
+[[node]]
+id = "lemma_1_27_rectangle"
+source = "elman2014finite, Lemma 1.27 and Problem 1.29, axis-aligned rectangles"

@@ -287,17 +287,11 @@ desc = 'For each e∈H_E₀¹ choose one boundary-preserving Clément quasi-inte
 source = 'elman2014finite, Lemma 1.26, (1.102)–(1.103)'
 
 [[node]]
-id = 'lemma_1_27'
-kind = 'theorem'
-desc = 'For fixed polynomial degree on a triangle or rectangle T, ‖∇u_k‖_T≤C h_T⁻¹‖u_k‖_T, with C depending on degree and aspect ratio. Uniformity over unbounded degree is false.'
-source = 'elman2014finite, Lemma 1.27, (1.104)'
-
-[[node]]
 id = 'remark_1_28'
 kind = 'theorem'
 desc = 'Define the explicit local residual estimator by h_T²‖R_T‖²+Σ_E h_E‖R_E*‖². Prove the summed reliability bound and local bubble control of h_T‖R_T⁰‖ and h_E^(1/2)‖R_E*‖. Comparative computational accuracy is empirical.'
 source = 'elman2014finite, Remark 1.28, (1.108)–(1.110)'
-deps = ["poissonBubbleEstimator", "lemma_1_26", "lemma_1_27"]
+deps = ["poissonBubbleEstimator", "lemma_1_26", "lemma_1_27_rectangle"]
 
 [[node]]
 id = 'theorem_1_24'
@@ -311,7 +305,7 @@ id = 'proposition_1_29'
 kind = 'theorem'
 desc = 'For the same rectangular discretization and cellwise constant f, η_T≤C(β_ωT)‖∇e‖_ωT on the cell and its edge neighbors. For general f include (Σ_{K⊆ωT} h_K² ‖R_K−R_K⁰‖²_K)^(1/2). The printed bound omits oscillation. Cell averaging is generally not a bounded functional on H⁻¹ because the cell indicator is not in H¹₀.'
 source = 'elman2014finite, Proposition 1.29, (1.111), Problem 1.30'
-deps = ["poissonBubbleEstimator", "lemma_1_27"]
+deps = ["poissonBubbleEstimator", "lemma_1_27_rectangle"]
 
 [[node]]
 id = 'poissonCornerFractionalRate'
