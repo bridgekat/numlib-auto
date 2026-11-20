@@ -38,6 +38,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesPenalty
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesSpectralGap
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesErrorNorm
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesMinresInertia
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.TensorPressureMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TriangularPressureMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.ChebyshevPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.PressurePCG
@@ -218,7 +219,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.4 Mixed approximation error | `Chapter03.Section04` | Mixed forms and quasi-optimality |
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
 | §4.1 Preconditioned MINRES | `Chapter04.Section01` | Weighted residuals and Uzawa |
-| §4.2 Preconditioning | `Chapter04.Section02`, `Chapter04.StokesStationary`, `Chapter04.StokesPenalty`, `Chapter04.StokesErrorNorm`, `Chapter04.TriangularPressureMass`, `Chapter04.ChebyshevPressure`, `Chapter04.PressurePCG`, `Chapter04.TwoIntervalMinimax` | Schur bounds, error norms, pressure mass, and MINRES |
+| §4.2 Preconditioning | `Chapter04.Section02`, `Chapter04.StokesStationary`, `Chapter04.StokesPenalty`, `Chapter04.StokesErrorNorm`, `Chapter04.TensorPressureMass`, `Chapter04.TriangularPressureMass`, `Chapter04.ChebyshevPressure`, `Chapter04.PressurePCG`, `Chapter04.TwoIntervalMinimax` | Schur bounds, error norms, pressure mass, and MINRES |
 | §4.2.4 MINRES convergence | `Chapter04.MinresIterationScaling` | Residual tolerances |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §5.2 Optimization and discretization | `Chapter05.Section02` | Galerkin KKT system and reduction |
@@ -358,6 +359,8 @@ GMRES bound for exact invertible block preconditioning.
   the volume. The mixed weak formulation also accepts any continuous momentum load.
 * **Equation (4.25)** (correction). The consistent affine triangular pressure mass matrix
   has multiplier \(\lvert K\rvert/12\) when the integer matrix has diagonal entries two.
+* **Remark 4.4** (reading). The assembled rectangular and brick Q₁ comparison uses
+  affine cells with matching traces on their intersections.
 * **Section 4.2.2, spectral gap** (correction). The leading negative endpoint term is
   `-γθ√δ`. The square Dirichlet Jacobi comparison has a sharp quadratic mesh limit.
 * **Equations (4.51)–(4.52)** (correction). The two-interval quadratic reflects about

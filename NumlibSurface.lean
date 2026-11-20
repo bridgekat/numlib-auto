@@ -246,6 +246,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesPenalty
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesSpectralGap
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesErrorNorm
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesMinresInertia
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.TensorPressureMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TriangularPressureMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.ChebyshevPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.PressurePCG

@@ -104,9 +104,9 @@ source = 'elman2014finite, §4.2.1, eigenvalue intervals preceding (4.20)'
 id = 'remark_4_4'
 kind = 'theorem'
 desc = '''
-The local-to-global diagonal-mass comparison works for conforming nodal spaces with positive local diagonal and the stated assembly. Show (θ,Θ)=(1/√2,√(5/2)) for affine tetrahedral P₁ in ℝ³, (1/2,3/2) for affine rectangular Q₁, (1/√8,√(27/8)) for brick Q₁, and (1/2,5/4) for affine rectangular Q₂. Use affine simplex integration and tensor products of one-dimensional element mass matrices. Tetrahedral P₁ is affine despite the printed trilinear terminology.
+The affine rectangular and brick Q₁ constants and the conforming assembly comparison are proved in TensorPressureMass. For affine tetrahedral P₁ in ℝ³, derive the local barycentric Gram matrix and the global diagonal bounds with (θ,Θ)=(1/√2,√(5/2)). Tetrahedral P₁ is affine despite the printed trilinear terminology. For rectangular Q₂, integrate the endpoint and midpoint Lagrange products, prove the tensor bounds, and transfer them to the conforming global vertex, edge midpoint, and cell center degrees of freedom to obtain (θ,Θ)=(1/2,5/4).
 '''
-deps = ["stokesPressureMassDiagonal_assembly"]
+deps = ["stokesPressureMassDiagonal_assembly", "remark_4_4_rectangularQ1", "remark_4_4_brickQ1"]
 source = 'elman2014finite, Remark 4.4'
 
 [[node]]

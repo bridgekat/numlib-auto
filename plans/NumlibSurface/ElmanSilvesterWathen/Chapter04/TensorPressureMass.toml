@@ -1,0 +1,217 @@
+namespace = "ElmanSilvesterWathen.Chapter04"
+
+[[node]]
+id = 'AffineQ1Box'
+source = 'elman2014finite, Remark 4.4, affine tensor cell'
+
+[[node]]
+id = 'AffineQ1Box.Corner'
+source = 'elman2014finite, Remark 4.4, tensor vertex indexing'
+
+[[node]]
+id = 'AffineQ1Mesh'
+source = 'elman2014finite, Remark 4.4, conforming affine tensor mesh'
+
+[[node]]
+id = 'AffineQ1Box.reference'
+source = 'elman2014finite, (4.26), Remark 4.4, affine tensor geometry'
+
+[[node]]
+id = 'AffineQ1Box.map'
+source = 'elman2014finite, (4.26), Remark 4.4, affine tensor geometry'
+
+[[node]]
+id = 'AffineQ1Box.cell'
+source = 'elman2014finite, (4.26), Remark 4.4, affine tensor geometry'
+
+[[node]]
+id = 'AffineQ1Box.vertex'
+source = 'elman2014finite, (4.26), Remark 4.4, affine tensor geometry'
+
+[[node]]
+id = 'AffineQ1Box.jacobian'
+source = 'elman2014finite, (4.26), Remark 4.4, affine tensor geometry'
+
+[[node]]
+id = 'AffineQ1Box.jacobian_pos'
+source = 'elman2014finite, (4.26), Remark 4.4, affine tensor geometry'
+
+[[node]]
+id = 'AffineQ1Box.vertex_injective'
+source = 'elman2014finite, (4.26), Remark 4.4, affine tensor geometry'
+
+[[node]]
+id = 'AffineQ1Box.vertex_mem_cell'
+source = 'elman2014finite, (4.26), Remark 4.4, affine tensor geometry'
+
+[[node]]
+id = 'AffineQ1Box.isCompact_reference'
+source = 'elman2014finite, (4.26), Remark 4.4, affine tensor geometry'
+
+[[node]]
+id = 'AffineQ1Box.isCompact_cell'
+source = 'elman2014finite, (4.26), Remark 4.4, affine tensor geometry'
+
+[[node]]
+id = 'AffineQ1Box.shape'
+source = 'elman2014finite, (4.26), Remark 4.4, affine tensor geometry'
+
+[[node]]
+id = 'AffineQ1Box.shape_vertex'
+source = 'elman2014finite, (4.26), Remark 4.4, affine tensor geometry'
+
+[[node]]
+id = 'AffineQ1Box.continuous_shape'
+source = 'elman2014finite, (4.26), Remark 4.4, affine tensor geometry'
+
+[[node]]
+id = 'AffineQ1Box.mass'
+source = 'elman2014finite, (4.26), Remark 4.4, physical tensor mass'
+
+[[node]]
+id = 'AffineQ1Box.mass_apply'
+source = 'elman2014finite, (4.26), Remark 4.4, physical tensor mass'
+
+[[node]]
+id = 'AffineQ1Box.volume_cell'
+source = 'elman2014finite, (4.26), Remark 4.4, physical tensor mass'
+
+[[node]]
+id = 'AffineQ1Box.massDiagonal'
+source = 'elman2014finite, (4.26), Remark 4.4, physical tensor mass'
+
+[[node]]
+id = 'AffineQ1Box.massDiagonal_pos'
+source = 'elman2014finite, (4.26), Remark 4.4, physical tensor mass'
+
+[[node]]
+id = 'AffineQ1Box.massDiagonal_eq_volume'
+source = 'elman2014finite, (4.26), Remark 4.4, physical tensor mass'
+
+[[node]]
+id = 'AffineQ1Box.diag_mass'
+source = 'elman2014finite, (4.26), Remark 4.4, physical tensor mass'
+
+[[node]]
+id = 'AffineQ1Box.mass_eq_scaled'
+source = 'elman2014finite, (4.26), Remark 4.4, physical tensor mass'
+
+[[node]]
+id = 'AffineQ1Box.scaledMass'
+source = 'elman2014finite, (4.24), Remark 4.4, local tensor spectrum'
+
+[[node]]
+id = 'AffineQ1Box.massModeEigenvalue'
+source = 'elman2014finite, (4.24), Remark 4.4, local tensor spectrum'
+
+[[node]]
+id = 'AffineQ1Box.massModeEigenvalue_bounds'
+source = 'elman2014finite, (4.24), Remark 4.4, local tensor spectrum'
+
+[[node]]
+id = 'AffineQ1Box.scaledMass_charpoly'
+source = 'elman2014finite, (4.24), Remark 4.4, local tensor spectrum'
+
+[[node]]
+id = 'AffineQ1Box.scaledMass_extreme_roots'
+source = 'elman2014finite, (4.24), Remark 4.4, local tensor spectrum'
+
+[[node]]
+id = 'AffineQ1Box.mass_diagonal_inv_mul'
+source = 'elman2014finite, (4.24), Remark 4.4, local tensor spectrum'
+
+[[node]]
+id = 'AffineQ1Box.mass_diagonalBounds'
+source = 'elman2014finite, (4.24), Remark 4.4, local tensor spectrum'
+
+[[node]]
+id = 'AffineQ1Mesh.domain'
+source = 'elman2014finite, (4.26), Remark 4.4, conforming nodal realization'
+
+[[node]]
+id = 'AffineQ1Mesh.Node'
+source = 'elman2014finite, (4.26), Remark 4.4, conforming nodal realization'
+
+[[node]]
+id = 'AffineQ1Mesh.node'
+source = 'elman2014finite, (4.26), Remark 4.4, conforming nodal realization'
+
+[[node]]
+id = 'AffineQ1Mesh.node_injective'
+source = 'elman2014finite, (4.26), Remark 4.4, conforming nodal realization'
+
+[[node]]
+id = 'AffineQ1Mesh.localShape'
+source = 'elman2014finite, (4.26), Remark 4.4, conforming nodal realization'
+
+[[node]]
+id = 'AffineQ1Mesh.localShape_continuous'
+source = 'elman2014finite, (4.26), Remark 4.4, conforming nodal realization'
+
+[[node]]
+id = 'AffineQ1Mesh.localShape_at_node'
+source = 'elman2014finite, (4.26), Remark 4.4, conforming nodal realization'
+
+[[node]]
+id = 'AffineQ1Mesh.localShape_off_cell'
+source = 'elman2014finite, (4.26), Remark 4.4, conforming nodal realization'
+
+[[node]]
+id = 'AffineQ1Mesh.nodalShape'
+source = 'elman2014finite, (4.26), Remark 4.4, conforming nodal realization'
+
+[[node]]
+id = 'AffineQ1Mesh.nodalShape_on_cell'
+source = 'elman2014finite, (4.26), Remark 4.4, conforming nodal realization'
+
+[[node]]
+id = 'AffineQ1Mesh.nodalShape_continuousOn'
+source = 'elman2014finite, (4.26), Remark 4.4, conforming nodal realization'
+
+[[node]]
+id = 'AffineQ1Mesh.nodalShape_vertex'
+source = 'elman2014finite, (4.26), Remark 4.4, conforming nodal realization'
+
+[[node]]
+id = 'AffineQ1Mesh.mass'
+source = 'elman2014finite, (4.26), Remark 4.4, physical mass and its assembled diagonal'
+
+[[node]]
+id = 'AffineQ1Mesh.mass_assembly'
+source = 'elman2014finite, (4.26), Remark 4.4, physical mass and its assembled diagonal'
+
+[[node]]
+id = 'AffineQ1Mesh.diagonal_assembly'
+source = 'elman2014finite, (4.26), Remark 4.4, physical mass and its assembled diagonal'
+
+[[node]]
+id = 'AffineQ1Mesh.diagonal_entry'
+source = 'elman2014finite, (4.26), Remark 4.4, physical mass and its assembled diagonal'
+
+[[node]]
+id = 'AffineQ1Mesh.diagonal_posDef'
+source = 'elman2014finite, (4.26), Remark 4.4, physical mass and its assembled diagonal'
+
+[[node]]
+id = 'AffineQ1Mesh.mass_diagonalBounds'
+source = 'elman2014finite, (4.24), Remark 4.4, assembled tensor spectral equivalence'
+
+[[node]]
+id = 'AffineQ1Mesh.mass_pencilSpectrum'
+source = 'elman2014finite, (4.24), Remark 4.4, assembled tensor spectral equivalence'
+
+[[node]]
+id = 'AffineQ1Mesh.rayleigh'
+source = 'elman2014finite, (4.24), Remark 4.4, assembled tensor spectral equivalence'
+
+[[node]]
+id = 'AffineQ1Mesh.rayleigh_bounds'
+source = 'elman2014finite, (4.24), Remark 4.4, assembled tensor spectral equivalence'
+
+[[node]]
+id = 'remark_4_4_rectangularQ1'
+source = 'elman2014finite, (4.24), Remark 4.4, rectangular Q₁'
+
+[[node]]
+id = 'remark_4_4_brickQ1'
+source = 'elman2014finite, (4.24), Remark 4.4, brick Q₁'
