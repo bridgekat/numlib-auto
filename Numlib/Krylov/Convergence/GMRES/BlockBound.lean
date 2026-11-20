@@ -20,6 +20,8 @@ open Matrix Polynomial
 
 namespace Krylov
 
+section Blocks
+
 variable {𝕜 : Type*} [RCLike 𝕜]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {m : ι → Type*}
 variable [∀ i, Fintype (m i)] [∀ i, DecidableEq (m i)]
@@ -63,5 +65,67 @@ theorem IsMinResidualIterate.norm_residual_le_iInf_conj_blockDiagonal
   have hh := Matrix.l2_opNorm_mulVec (aeval A p.1) r
   exact (div_le_iff₀ (norm_pos_iff.mpr hr)).2
     (hres.trans (hh.trans (mul_le_mul_of_nonneg_right hB (norm_nonneg _))))
+
+end Blocks
+
+section Diagonal
+variable {𝕜 : Type*} [RCLike 𝕜]
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- The minimum residual norm is attained by a normalized residual polynomial.
+The degree is bounded by the number of Krylov steps. -/
+theorem minResidual_residualPolynomial {A : Matrix ι ι 𝕜}
+    {b x₀ x : EuclideanSpace 𝕜 ι} {k : ℕ}
+    (hx : IsMinResidualIterate A.toEuclideanLin b x₀ k x) :
+    let r₀ := b - A.toEuclideanLin x₀
+    ∃ p : 𝕜[X], p.degree ≤ k ∧ p.eval 0 = 1 ∧
+      b - A.toEuclideanLin x = aeval A.toEuclideanLin p r₀ ∧
+      ∀ q : 𝕜[X], q.degree ≤ k → q.eval 0 = 1 →
+        ‖aeval A.toEuclideanLin p r₀‖ ≤ ‖aeval A.toEuclideanLin q r₀‖ := by
+  obtain ⟨p, hp, hp0, hres⟩ := exists_residual_poly hx.mem
+  refine ⟨p, hp, hp0, hres, fun q hq hq0 => ?_⟩
+  rw [← hres]
+  exact hx.norm_residual_le_norm_aeval q hq hq0
+
+/-- For a diagonalizable matrix with a nonzero starting residual, the relative
+GMRES residual is bounded by the condition number of the eigenvector matrix
+times the polynomial minimax value on the eigenvalues. -/
+theorem minResidual_norm_le_of_diagonalizable {A X : Matrix ι ι 𝕜} {d : ι → 𝕜}
+    (hX : IsUnit X) (hA : A = X * diagonal d * X⁻¹) {b x₀ x : EuclideanSpace 𝕜 ι} {k : ℕ}
+    (hr : b - A.toEuclideanLin x₀ ≠ 0) (hx : IsMinResidualIterate A.toEuclideanLin b x₀ k x) :
+    ‖b - A.toEuclideanLin x‖ / ‖b - A.toEuclideanLin x₀‖ ≤
+      ‖X‖ * ‖X⁻¹‖ *
+        (⨅ p : {p : 𝕜[X] // p.degree ≤ k ∧ p.eval 0 = 1}, ‖fun i => p.1.eval (d i)‖) := by
+  have : Nonempty {p : 𝕜[X] // p.degree ≤ (k : WithBot ℕ) ∧ p.eval 0 = 1} :=
+    ⟨⟨1, by simp, by simp⟩⟩
+  rw [Real.mul_iInf_of_nonneg (mul_nonneg (norm_nonneg _) (norm_nonneg _))]
+  refine le_ciInf fun p => ?_
+  let D := diagonal d
+  let e := (similarityAlgEquiv X hX).symm
+  have hconj : A = e D := hA.trans (similarityAlgEquiv_symm_apply X hX D).symm
+  have hdiag : aeval D p.1 = diagonal (fun i => p.1.eval (d i)) := by
+    change aeval (diagonal d) p.1 = _
+    rw [← diagonalAlgHom_apply 𝕜, aeval_algHom_apply, aeval_pi_apply]
+    simp [aeval_def]
+  let Dp : Matrix ι ι 𝕜 := diagonal (fun i => p.1.eval (d i))
+  have hpol : aeval A p.1 = X * Dp * X⁻¹ := by
+    rw [hconj, aeval_algHom_apply e D p.1, hdiag]
+    exact similarityAlgEquiv_symm_apply X hX Dp
+  have hnorm : ‖aeval A p.1‖ ≤ ‖X‖ * ‖X⁻¹‖ * ‖fun i => p.1.eval (d i)‖ := by
+    rw [hpol, ← l2_opNorm_diagonal (n := ι)]
+    calc
+      ‖X * Dp * X⁻¹‖ ≤ ‖X * Dp‖ * ‖X⁻¹‖ := l2_opNorm_mul (X * Dp) X⁻¹
+      _ ≤ (‖X‖ * ‖Dp‖) * ‖X⁻¹‖ :=
+        mul_le_mul_of_nonneg_right (l2_opNorm_mul X Dp) (norm_nonneg X⁻¹)
+      _ = ‖X‖ * ‖X⁻¹‖ * ‖Dp‖ := by ring
+  let r : EuclideanSpace 𝕜 ι := b - A.toEuclideanLin x₀
+  have hres := hx.norm_residual_le_norm_aeval p.1 p.2.1 p.2.2
+  rw [← toEuclideanLin_aeval, toEuclideanLin_apply] at hres
+  have hmul := l2_opNorm_mulVec (aeval A p.1) r
+  exact (div_le_iff₀ (norm_pos_iff.mpr hr)).2
+    (hres.trans (hmul.trans (mul_le_mul_of_nonneg_right hnorm (norm_nonneg r))))
+
+end Diagonal
 
 end Krylov

@@ -1,0 +1,13 @@
+namespace = "Krylov"
+
+[[node]]
+id = "residualMinimax"
+
+[[node]]
+id = "submultiplicative_residualMinimax"
+
+[[node]]
+id = "asymptoticResidualFactor"
+
+[[node]]
+id = "tendsto_asymptoticResidualFactor"

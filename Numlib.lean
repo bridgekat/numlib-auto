@@ -560,6 +560,7 @@ import Numlib.Krylov.Convergence.GMRES.Sharpness
 import Numlib.Krylov.Convergence.GMRESCurve
 import Numlib.Krylov.Convergence.MinRes
 import Numlib.Krylov.Convergence.Polynomial
+import Numlib.Krylov.Convergence.ResidualMinimax
 import Numlib.Krylov.Convergence.Superlinear
 import Numlib.Krylov.Coprime
 import Numlib.Krylov.Decomposition

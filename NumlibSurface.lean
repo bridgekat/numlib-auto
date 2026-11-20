@@ -216,10 +216,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
-import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.FongSaunders
 import NumlibSurface.FongSaunders.Section01
 import NumlibSurface.FongSaunders.Section02
@@ -572,7 +573,7 @@ adds no declaration.
 | Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations* [brezis2011functional] | `Brezis` | functional analysis, Sobolev spaces, PDE; Chapters 1–11 |
 | Cartis, Gould and Toint, *Evaluation Complexity of Algorithms for Nonconvex Optimization* [cartis2022evaluation] | `CartisGouldToint` | evaluation complexity of nonconvex optimization; Chapters 1–14, Appendices A–B |
 | Conn, Gould and Toint, *Trust-Region Methods* [conn2000trust] | `ConnGouldToint` | trust-region methods; Chapters 2–17 |
-| Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers* [elman2014finite] | `ElmanSilvesterWathen` | flow models, Poisson formulations and CG, control, convection–diffusion, and block GMRES |
+| Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers* [elman2014finite] | `ElmanSilvesterWathen` | flow models, finite elements, Poisson control, and Krylov solvers |
 | Fong and Saunders, *CG versus MINRES: an empirical comparison* [fong2012cg] | `FongSaunders` | CG and MINRES on symmetric positive definite systems; all six theorems |
 | Golub and Van Loan, *Matrix Computations* [golub2013matrix] | `GolubVanLoan` | numerical linear algebra; all twelve chapters |
 | Liesen and Strakoš, *Krylov Subspace Methods: Principles and Analysis* [liesen2013krylov] | `LiesenStrakos` | Krylov projection, recurrence, and convergence theory |

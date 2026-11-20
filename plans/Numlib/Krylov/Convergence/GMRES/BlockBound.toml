@@ -1,2 +1,8 @@
 [[node]]
 id = "Krylov.IsMinResidualIterate.norm_residual_le_iInf_conj_blockDiagonal"
+
+[[node]]
+id = "Krylov.minResidual_residualPolynomial"
+
+[[node]]
+id = "Krylov.minResidual_norm_le_of_diagonalizable"

@@ -8,10 +8,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
-import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 
 /-!
 # Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers*
@@ -34,8 +35,9 @@ Chebyshev error bound, followed by the preconditioned method and stationary spli
 Chapter 5 gives
 the continuous Poisson control problem and the data of its four reference examples.
 Chapter 6 gives coercivity and continuity definitions and the bounded weak forms for
-convection–diffusion. Chapter 9 gives block factorizations and Theorem 9.2 comparing exact
-right-preconditioned GMRES iterations.
+convection–diffusion. Chapter 7 gives GMRES residual estimates and exact-arithmetic
+GMRES, BiCG and BiCGSTAB recurrences. Chapter 9 gives block factorizations and Theorem 9.2
+comparing exact right-preconditioned GMRES iterations.
 
 ## Contents
 
@@ -50,6 +52,7 @@ right-preconditioned GMRES iterations.
 | §2.2 Preconditioning | `Chapter02.Section02` | PCG and stationary iteration |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
+| §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
 
 ## Conventions
@@ -88,6 +91,11 @@ right-preconditioned GMRES iterations.
   Dirichlet data and coercivity in the full Sobolev norm on the zero-trace space.
 * **Equation (6.17)** (reading). The conditional energy inequality assumes the diagonal flux
   identity. The derivation for divergence-free outflow remains pending.
+* **Algorithm 7.1** (reading). An exact Hessenberg least-squares minimizer specifies the
+  iterate. A zero Arnoldi remainder can report breakdown on a singular system.
+* **Theorems 7.1 and 7.2** (reading). The minimax is an infimum over complex polynomials.
+  The asymptotic bound is established for the real-axis ellipse.
+* **Equation (7.10)** (typo). The transpose acts on the current left vector.
 
 ## Not formalized
 
@@ -108,8 +116,10 @@ right-preconditioned GMRES iterations.
   reference examples, and §§5.2–5.3, are pending.
 * **Chapter 6.** The convection boundary identity, well-posedness of the concrete
   mixed-boundary problem and the finite element results are pending.
-* **Chapters 7 and 8.** The convection–diffusion solvers and steady Navier–Stokes
-  approximation results are pending.
+* **Chapter 7.** The real-data transfer in Theorem 7.1, the complex ellipse and Hermitian
+  part extensions, the incremental solve, the restarted convergence estimate, the
+  biorthogonal polynomial and projection results, and §§7.2–7.3 are pending.
+* **Chapter 8.** The steady Navier–Stokes approximation results are pending.
 * **Chapter 9.** Theorem 9.1, the generalized eigenvector and exact-preconditioner
   iteration count results in §9.1, and §§9.2–9.4 are pending.
 * **Chapters 10 and 11.** The unsteady and buoyancy-driven flow results are pending.
