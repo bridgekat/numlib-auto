@@ -18,7 +18,7 @@ of an incompatible load removes the component that every residual must retain.
 The PCG argument uses a positive definite preconditioner. The stationary argument uses
 a stable invariant complement, which excludes a Jordan chain at the eigenvalue one.
 The physical mean uses the finite-element mass pairing with the constant function.
-The quotient-spectrum criterion for constructing the stationary complement remains open.
+The companion `Chapter02.StationaryNeumann` constructs this complement from the quotient spectrum.
 -/
 
 open Krylov

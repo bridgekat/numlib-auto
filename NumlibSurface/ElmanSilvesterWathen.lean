@@ -22,6 +22,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.PoissonTotalError
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.KrylovCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section03
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.StationaryNeumann
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.MinresLocal
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
@@ -230,7 +231,7 @@ GMRES bound for exact invertible block preconditioning.
 | §1.6 Matrix properties | `Chapter01.Section06`, `Chapter01.PlanarStiffness` | Mass, stiffness, and diagonal scaling |
 | §2.1 The conjugate gradient method | `Chapter02.Section01`, `Chapter02.ConjugateGradientMinimax`, `Chapter02.CGIterationBudget`, `Chapter02.PoissonTotalError`, `Chapter02.KrylovCorrection` | CG convergence, mesh-scaled stopping, total gradient error, and exact Krylov correction |
 | §2.2 Preconditioning | `Chapter02.Section02` | PCG, splittings, and incomplete Cholesky |
-| §2.3 Singular systems | `Chapter02.Section03` | Compatible range solve, CG, and PCG |
+| §2.3 Singular systems | `Chapter02.Section03`, `Chapter02.StationaryNeumann` | Compatible range solve, CG, and PCG |
 | §2.4 Lanczos and MINRES | `Chapter02.Section04`, `Chapter02.MinresLocal` | Short recurrence and spectral bounds |
 | §2.5 Multigrid | `Chapter02.Section05` | Galerkin correction, cycles, and smoothing |
 | §3.1 Reference problems | `Chapter03.Section01` | Classical equations, flux, reference flows |
@@ -429,9 +430,9 @@ GMRES bound for exact invertible block preconditioning.
   certificates, higher-order conformity, quantitative estimator bounds, and higher-order
   or spatial mass and stiffness scaling remain open.
 * **Chapter 2.** Constructive modified elimination, sparse complexity, domain decomposition,
-  and the converse and condition-number clauses of Remark 2.5 remain open. The stationary
-  quotient-spectrum criterion, geometric multigrid approximation and
-  convergence, and automatic algebraic multigrid recursion and coverage repair also remain open.
+  and the converse and condition-number clauses of Remark 2.5 remain open. Geometric
+  multigrid approximation and convergence, automatic algebraic multigrid recursion, and
+  coverage repair also remain open.
 * **Chapter 3.** Corner results, concrete mesh-pair stability, geometric rates,
   stabilized consistency, and coupled residual estimates are pending.
 * **Chapter 4.** Geometric stability and stabilization constants for concrete mixed

@@ -49,14 +49,5 @@ id = 'neumannCG_energy_error_le'
 source = 'elman2014finite, §2.3, final paragraph'
 
 [[node]]
-id = 'neumannStationary_stableComplement_of_quotient_spectrum'
-kind = 'theorem'
-desc = '''
-Construct the invariant splitting used in neumannStationary_converges from spectral radius less than one of the induced map on the quotient by the kernel. In the one-dimensional null case give the equivalence with algebraic simplicity of eigenvalue one and all remaining eigenvalues in the unit disk. For SPD M, identify the invariant complement as the M-orthogonal complement of the null space.
-'''
-deps = ['neumannStationary_converges']
-source = 'elman2014finite, §2.3, stationary iteration paragraph'
-
-[[node]]
 id = 'neumannPoisson_mass_mean_eq_integral'
 source = 'Physical mean interpretation of elman2014finite, §2.3'
