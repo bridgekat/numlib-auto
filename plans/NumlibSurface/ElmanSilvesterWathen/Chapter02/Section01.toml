@@ -21,15 +21,6 @@ id = 'poissonEnergyNorm'
 source = 'elman2014finite, §2.1, (2.7) and preceding text'
 
 [[node]]
-id = 'poisson_totalError_sq'
-kind = 'theorem'
-desc = '''
-For conforming Poisson Galerkin approximation u_h and candidate u_h^k in the same affine trial space, the squared gradient L² error to the exact weak solution equals the squared discretization error plus ‖u−u^k‖_A², where the latter u and u^k are full discrete solution and candidate coefficient vectors in the free basis. Use Chapter 1 and the polarization/Galerkin Pythagorean identity.
-'''
-deps = ["poissonEnergyNorm"]
-source = 'elman2014finite, §2.1, (2.7)'
-
-[[node]]
 id = 'algorithm_2_1'
 source = 'elman2014finite, Algorithm 2.1'
 
@@ -44,15 +35,6 @@ source = 'elman2014finite, §2.1, (2.8) and Problem 2.2'
 [[node]]
 id = 'theorem_2_2'
 source = 'elman2014finite, Theorem 2.2'
-
-[[node]]
-id = 'remark_2_3'
-kind = 'theorem'
-desc = '''
-With the hypotheses of (2.7), minimizing discrete energy error over algebraic Krylov candidates also minimizes total gradient error over their reconstructed finite element functions.
-'''
-deps = ["poisson_totalError_sq", "theorem_2_2"]
-source = 'elman2014finite, Remark 2.3'
 
 [[node]]
 id = 'poissonIterationPolynomials'

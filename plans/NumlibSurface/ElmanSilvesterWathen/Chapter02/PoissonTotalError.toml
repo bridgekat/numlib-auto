@@ -1,0 +1,37 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = "poissonCoefficientExpansion"
+source = "elman2014finite, (1.18), §2.1"
+
+[[node]]
+id = "poissonCoefficientExpansion_apply"
+source = "elman2014finite, (1.18), §2.1"
+
+[[node]]
+id = "poissonEnergyNorm_eq_gradNorm"
+source = "elman2014finite, (1.113), §2.1 before (2.7)"
+
+[[node]]
+id = "poissonCoefficientTrial"
+source = "elman2014finite, (1.18), §2.1"
+
+[[node]]
+id = "poissonCoefficientTrial_mem"
+source = "elman2014finite, (1.18), §2.1"
+
+[[node]]
+id = "poissonCoefficientLoad"
+source = "elman2014finite, (1.20)–(1.23), §2.1"
+
+[[node]]
+id = "poissonGalerkin_iff_coefficientSystem"
+source = "elman2014finite, (1.20)–(1.23), §2.1"
+
+[[node]]
+id = "poisson_totalError_sq"
+source = "elman2014finite, equation (2.7)"
+
+[[node]]
+id = "remark_2_3"
+source = "elman2014finite, Remark 2.3"

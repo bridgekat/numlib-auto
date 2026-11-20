@@ -44,9 +44,7 @@ The attained spectral bound and its interval version are in
 `ElmanSilvesterWathen.Chapter02.ConjugateGradientMinimax`.
 The mesh-dependent iteration bounds are in `ElmanSilvesterWathen.Chapter02.CGIterationBudget`.
 
-## Not formalized
-
-* Equation (2.7) and Remark 2.3 require the conforming finite element energy identification.
+Equation (2.7) and Remark 2.3 are in `ElmanSilvesterWathen.Chapter02.PoissonTotalError`.
 -/
 
 open Matrix Polynomial
