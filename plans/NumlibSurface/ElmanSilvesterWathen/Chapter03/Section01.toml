@@ -42,7 +42,7 @@ source = 'elman2014finite, Chapter 3 opening, (3.9)–(3.10)'
 [[node]]
 id = 'exists_planarStreamFunction'
 kind = 'theorem'
-desc = 'A sufficiently smooth divergence-free field on a simply connected open planar domain has a stream function satisfying (3.9), unique up to an additive constant.'
+desc = 'Extend existence of the planar stream function from convex open domains to arbitrary simply connected open domains. Prove that the closed rotated-velocity one-form is exact there. Uniqueness modulo constants on connected open sets is already proved.'
 source = 'elman2014finite, Chapter 3 opening, (3.9)'
 deps = ['vorticityAndStreamFunction']
 
@@ -52,10 +52,7 @@ source = 'elman2014finite, Chapter 3 opening, (3.10)'
 
 [[node]]
 id = 'stokesStreamVorticity'
-kind = 'theorem'
-desc = 'Taking curl of the smooth steady unforced Stokes equation gives Δω=0. Combine this with −Δψ=ω to obtain the planar interior stream function–vorticity system.'
 source = 'elman2014finite, Chapter 3 opening, (3.8)–(3.11)'
-deps = ['stokesBoundaryProblem', 'neg_laplacian_stream_eq_vorticity']
 
 [[node]]
 id = 'squareStokesSurface'
@@ -75,10 +72,7 @@ source = 'elman2014finite, Example 3.1.1'
 
 [[node]]
 id = 'stream_outlet_of_traction'
-kind = 'theorem'
-desc = 'For general smooth channel data, use zero vertical velocity at the lower wall and the horizontal traction condition to derive the outlet normal derivative of the stream function as the integral of outlet pressure for zero prescribed traction.'
 source = 'elman2014finite, Example 3.1.1'
-deps = ['IsClassicalStokesSolution', 'vorticityAndStreamFunction']
 
 [[node]]
 id = 'example_3_1_2'
@@ -86,10 +80,7 @@ source = 'elman2014finite, Example 3.1.2'
 
 [[node]]
 id = 'step_outlet_pressureMean'
-kind = 'theorem'
-desc = 'Under sufficient regularity near the outlet, specialize the channel identity to the backward-facing step and show that its mean outlet pressure is zero.'
 source = 'elman2014finite, Example 3.1.2'
-deps = ['example_3_1_2', 'channelOutletPressureMean']
 
 [[node]]
 id = 'example_3_1_3'
@@ -128,3 +119,22 @@ kind = 'definition'
 desc = 'On a specified conforming mesh, construct the boundary nodal interpolants of the exact colliding-flow velocity and stream function and the discrete Dirichlet lifts.'
 source = 'elman2014finite, Example 3.1.4'
 deps = ['example_3_1_4', 'collidingVelocity_nodalInterp_apply']
+
+[[node]]
+id = 'exists_planarStreamFunction_convex'
+source = 'elman2014finite, Eq. (3.9), convex-domain case'
+
+[[node]]
+id = 'planarStreamFunction_unique_mod_constants'
+source = 'elman2014finite, text preceding Eq. (3.9)'
+
+[[node]]
+id = 'stokesPlanarVorticity_harmonic'
+source = 'elman2014finite, Eq. (3.8), planar case'
+
+[[node]]
+id = 'stokesVorticity_harmonic_3d'
+kind = 'theorem'
+source = 'elman2014finite, Eq. (3.8)'
+desc = 'For a C³ three-dimensional velocity and C² pressure satisfying the unforced Stokes equations in the interior, commute each curl component with the vector Laplacian and show that the curl of the pressure gradient is zero.'
+deps = ['stokesBoundaryProblem']

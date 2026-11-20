@@ -89,7 +89,9 @@ coefficient norms in two and three dimensions under the uniform mass comparison.
 The algebraic construction gives the first-level strength graph, coarsening pass,
 and checked direct interpolation.
 Chapter 3 gives the classical Stokes equations and four reference problems, including
-exact Poiseuille and colliding flows. Componentwise Green identities give the weak equations
+exact Poiseuille and colliding flows, the planar stream-function–vorticity equations, and
+the zero outlet pressure mean for the step under local $C^1$ velocity regularity.
+Componentwise Green identities give the weak equations
 for Sobolev-strong data and closure-regular classical fields. The weak saddle formulation
 gives uniqueness under coercivity and the inf–sup condition. The mixed Galerkin analysis
 gives the saddle matrix, identifies the discrete pressure kernel, proves the essential flux
@@ -351,7 +353,8 @@ GMRES bound for exact invertible block preconditioning.
   the remaining CG breakdown and MINRES implementation details, mesh-uniform
   multigrid approximation and convergence, and automatic algebraic
   multigrid recursion and coverage repair are also pending.
-* **Chapter 3.** The general stream-function and corner results, the weak transfer
+* **Chapter 3.** Stream-function existence on general simply connected domains,
+  three-dimensional vorticity, corner results, and the weak transfer
   from the broader §3.1 solution class, concrete mesh-pair stability, geometric rates, stabilized
   consistency, and coupled residual estimates are pending.
 * **Chapter 4.** Geometric stability and stabilization constants for concrete mixed

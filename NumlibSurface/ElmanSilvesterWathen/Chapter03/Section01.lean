@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
+import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Numlib.Approximation.NodalInterpolation
 
@@ -47,10 +48,10 @@ The analytic reference flows are polynomial fields on the plane.
 
 ## Not formalized
 
-* The general existence and uniqueness of a stream function, harmonicity of the vorticity,
-  pressure uniqueness claims, and the general stream-function outlet condition are pending.
-* The step's zero outlet pressure mean and corner singularity, and the cavity's pressure
-  reflection symmetry and corner singularities, are pending.
+* Stream-function existence beyond convex domains and harmonicity of the
+  three-dimensional vorticity are pending.
+* The corner singularities in the step and cavity and the cavity's pressure
+  reflection symmetry are pending.
 * For colliding flow, the continuous problem uses the analytic velocity trace and stream
   function. Nodal interpolation is verified at supplied nodes. The concrete grid
   interpolants for velocity and stream function, and their discrete boundary lifts, are pending.
@@ -421,6 +422,87 @@ def vorticityAndStreamFunction (Ω : Set (FlowSpace 2)) (u : FlowSpace 2 → Flo
     (ω ψ : FlowSpace 2 → ℝ) : Prop :=
   ∀ x ∈ Ω, u x 0 = planarPartial 1 ψ x ∧ u x 1 = -planarPartial 0 ψ x ∧
     ω x = planarPartial 0 (fun y => u y 1) x - planarPartial 1 (fun y => u y 0) x
+
+/-- On an open convex planar domain a continuously differentiable
+solenoidal velocity admits a twice continuously differentiable stream
+function. The rotated velocity defines a closed one-form. -/
+theorem exists_planarStreamFunction_convex {Ω : Set (FlowSpace 2)}
+    (hΩ : IsOpen Ω) (hconvex : Convex ℝ Ω) {u : FlowSpace 2 → FlowSpace 2}
+    (hu : ContDiffOn ℝ 1 u Ω) (hdiv : EqOn (EuclideanSpace.div u) 0 Ω) :
+    ∃ ψ : FlowSpace 2 → ℝ, ContDiffOn ℝ 2 ψ Ω ∧
+      vorticityAndStreamFunction Ω u
+        (fun x => planarPartial 0 (fun y => u y 1) x -
+          planarPartial 1 (fun y => u y 0) x) ψ := by
+  let rot : FlowSpace 2 →L[ℝ] (FlowSpace 2 →L[ℝ] ℝ) :=
+    (EuclideanSpace.proj 0).smulRight (EuclideanSpace.proj 1) -
+      (EuclideanSpace.proj 1).smulRight (EuclideanSpace.proj 0)
+  let α := rot ∘ u
+  have hrot (a b : FlowSpace 2) : rot a b = a 0 * b 1 - a 1 * b 0 := by
+    simp [rot, ContinuousLinearMap.smulRight_apply, smul_eq_mul]
+  have hα : ContDiffOn ℝ 1 α Ω := rot.contDiff.comp_contDiffOn hu
+  have hsym (x : FlowSpace 2) (hx : x ∈ Ω) (v w : FlowSpace 2) :
+      fderiv ℝ α x v w = fderiv ℝ α x w v := by
+    have hd := hu.differentiableOn one_ne_zero x hx
+    have hdu := hd.differentiableAt (hΩ.mem_nhds hx)
+    have hD := (rot.hasFDerivAt.comp x hdu.hasFDerivAt).fderiv
+    let D := fderiv ℝ u x
+    have hdiag : D (EuclideanSpace.single 0 1) 0 + D (EuclideanSpace.single 1 1) 1 = 0 := by
+      have h := hdiv hx
+      simpa only [EuclideanSpace.div, Fin.sum_univ_two, Pi.zero_apply] using h
+    have hexpand (a : FlowSpace 2) (i : Fin 2) :
+        D a i = a 0 * D (EuclideanSpace.single 0 1) i + a 1 * D (EuclideanSpace.single 1 1) i := by
+      have ha : a = planeVector (a 0) (a 1) := by
+        ext j
+        fin_cases j <;> simp
+      conv_lhs => rw [ha]
+      simp only [planeVector, map_add, map_smul, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+    change fderiv ℝ (rot ∘ u) x v w = fderiv ℝ (rot ∘ u) x w v
+    rw [hD]
+    change rot (D v) w = rot (D w) v
+    rw [hrot, hrot, hexpand v 0, hexpand v 1, hexpand w 0, hexpand w 1]
+    linear_combination (v 0 * w 1 - v 1 * w 0) * hdiag
+  obtain ⟨ψ, hψ⟩ := hconvex.exists_forall_hasFDerivAt_of_fderiv_symmetric hΩ
+    (hα.differentiableOn one_ne_zero) hsym
+  have hderiv : EqOn (fderiv ℝ ψ) α Ω := fun x hx => (hψ x hx).fderiv
+  have hψreg : ContDiffOn ℝ 2 ψ Ω := by
+    apply (contDiffOn_succ_iff_fderiv_of_isOpen (n := 1) hΩ).mpr
+    exact ⟨fun x hx => (hψ x hx).differentiableAt.differentiableWithinAt,
+      by simp, hα.congr hderiv⟩
+  refine ⟨ψ, hψreg, fun x hx => ⟨?_, ?_, rfl⟩⟩
+  · rw [planarPartial, hderiv hx]
+    change u x 0 = rot (u x) (EuclideanSpace.single 1 1)
+    simp [hrot]
+  · rw [planarPartial, hderiv hx]
+    change u x 1 = -rot (u x) (EuclideanSpace.single 0 1)
+    simp [hrot]
+
+/-- Two differentiable stream functions of the same velocity on a connected
+open planar domain differ by an additive constant. -/
+theorem planarStreamFunction_unique_mod_constants {Ω : Set (FlowSpace 2)}
+    (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω) {u : FlowSpace 2 → FlowSpace 2}
+    {ω ψ φ : FlowSpace 2 → ℝ} (hψ : DifferentiableOn ℝ ψ Ω)
+    (hφ : DifferentiableOn ℝ φ Ω) (h₁ : vorticityAndStreamFunction Ω u ω ψ)
+    (h₂ : vorticityAndStreamFunction Ω u ω φ) :
+    ∃ c : ℝ, EqOn ψ (fun x => φ x + c) Ω := by
+  apply hΩ.exists_eq_add_of_fderiv_eq hconn hψ hφ
+  intro x hx
+  have h₀ : planarPartial 0 ψ x = planarPartial 0 φ x := by
+    linarith only [(h₁ x hx).2.1, (h₂ x hx).2.1]
+  have h₁' : planarPartial 1 ψ x = planarPartial 1 φ x := (h₁ x hx).1.symm.trans (h₂ x hx).1
+  ext v
+  have hv : v = planeVector (v 0) (v 1) := by
+    ext i
+    fin_cases i <;> simp
+  change fderiv ℝ ψ x v = fderiv ℝ φ x v
+  calc
+    fderiv ℝ ψ x v = fderiv ℝ ψ x (planeVector (v 0) (v 1)) :=
+      congrArg (fderiv ℝ ψ x) hv
+    _ = fderiv ℝ φ x (planeVector (v 0) (v 1)) := by
+      simp only [planeVector, map_add, map_smul]
+      change v 0 • planarPartial 0 ψ x + v 1 • planarPartial 1 ψ x =
+        v 0 • planarPartial 0 φ x + v 1 • planarPartial 1 φ x
+      rw [h₀, h₁']
+    _ = fderiv ℝ φ x v := congrArg (fderiv ℝ φ x) hv.symm
 
 /-! ### Reference boundary data -/
 
@@ -945,6 +1027,247 @@ theorem neg_laplacian_stream_eq_vorticity {Ω : Set (FlowSpace 2)} (hΩ : IsOpen
       (h₁.fderiv_eq (𝕜 := ℝ))
   rw [planarLaplacian_eq (hψ.contDiffAt (hΩ.mem_nhds hx)), (h x hx).2.2, he₀, he₁]
   ring
+
+private theorem planarPartial_congr_of_eqOn {Ω : Set (FlowSpace 2)} (hΩ : IsOpen Ω)
+    {f g : FlowSpace 2 → ℝ} (h : EqOn f g Ω) (i : Fin 2) :
+    EqOn (planarPartial i f) (planarPartial i g) Ω := by
+  intro x hx
+  have hmem : ∀ᶠ y in nhds x, y ∈ Ω := hΩ.mem_nhds hx
+  have hf : f =ᶠ[nhds x] g := hmem.mono h
+  exact congrArg (fun D : FlowSpace 2 →L[ℝ] ℝ => D (EuclideanSpace.single i 1))
+    (hf.fderiv_eq (𝕜 := ℝ))
+
+private theorem planarPartial_contDiffAt_one {f : FlowSpace 2 → ℝ} {x : FlowSpace 2}
+    (hf : ContDiffAt ℝ 2 f x) (i : Fin 2) : ContDiffAt ℝ 1 (planarPartial i f) x :=
+  (hf.fderiv_right (m := 1) (by decide)).clm_apply contDiffAt_const
+
+private theorem planarPartial_contDiffAt_two {f : FlowSpace 2 → ℝ} {x : FlowSpace 2}
+    (hf : ContDiffAt ℝ 3 f x) (i : Fin 2) : ContDiffAt ℝ 2 (planarPartial i f) x :=
+  (hf.fderiv_right (m := 2) (by decide)).clm_apply contDiffAt_const
+
+private theorem planarPartial_comm {f : FlowSpace 2 → ℝ} {x : FlowSpace 2}
+    (hf : ContDiffAt ℝ 2 f x) (i j : Fin 2) :
+    planarPartial i (planarPartial j f) x = planarPartial j (planarPartial i f) x := by
+  have hd := (hf.fderiv_right (m := 1) (by decide)).differentiableAt one_ne_zero
+  have h (a b : Fin 2) : planarPartial a (planarPartial b f) x =
+      fderiv ℝ (fderiv ℝ f) x (EuclideanSpace.single a 1) (EuclideanSpace.single b 1) := by
+    change fderiv ℝ (fun y => fderiv ℝ f y (EuclideanSpace.single b 1)) x
+      (EuclideanSpace.single a 1) = _
+    rw [fderiv_clm_apply hd (differentiableAt_const _)]
+    simp
+  rw [h i j, h j i]
+  exact hf.isSymmSndFDerivAt (by simp) _ _
+
+private theorem planarPartial_laplacian_comm {Ω : Set (FlowSpace 2)} (hΩ : IsOpen Ω)
+    {f : FlowSpace 2 → ℝ} (hf : ContDiffOn ℝ 3 f Ω) (i : Fin 2) :
+    EqOn (Δ (planarPartial i f)) (planarPartial i (Δ f)) Ω := by
+  intro x hx
+  have hF (y : FlowSpace 2) (hy : y ∈ Ω) : ContDiffAt ℝ 3 f y :=
+    hf.contDiffAt (hΩ.mem_nhds hy)
+  have hJ : EqOn (Δ f)
+      (fun y => planarPartial 0 (planarPartial 0 f) y +
+        planarPartial 1 (planarPartial 1 f) y) Ω :=
+    fun y hy => planarLaplacian_eq ((hF y hy).of_le (by decide))
+  have hD (j : Fin 2) : DifferentiableAt ℝ (planarPartial j (planarPartial j f)) x :=
+    (planarPartial_contDiffAt_one (planarPartial_contDiffAt_two (hF x hx) j) j).differentiableAt
+      one_ne_zero
+  have hSwap (j : Fin 2) :
+      planarPartial j (planarPartial j (planarPartial i f)) x =
+        planarPartial i (planarPartial j (planarPartial j f)) x := by
+    calc
+      planarPartial j (planarPartial j (planarPartial i f)) x =
+          planarPartial j (planarPartial i (planarPartial j f)) x :=
+        planarPartial_congr_of_eqOn hΩ (fun y hy =>
+          planarPartial_comm ((hF y hy).of_le (by decide)) j i) j hx
+      _ = planarPartial i (planarPartial j (planarPartial j f)) x :=
+        planarPartial_comm (planarPartial_contDiffAt_two (hF x hx) j) j i
+  rw [planarLaplacian_eq (planarPartial_contDiffAt_two (hF x hx) i),
+    planarPartial_congr_of_eqOn hΩ hJ i hx, planarPartial_add i (hD 0) (hD 1), hSwap, hSwap]
+
+/-- **Equation (3.8)** of [elman2014finite] in two dimensions. Curling
+unforced Stokes gives the harmonicity of the scalar vorticity. -/
+theorem stokesPlanarVorticity_harmonic {Ω : Set (FlowSpace 2)} (hΩ : IsOpen Ω)
+    {u : FlowSpace 2 → FlowSpace 2} {p ω : FlowSpace 2 → ℝ}
+    (hu : ContDiffOn ℝ 3 u Ω) (hp : ContDiffOn ℝ 2 p Ω)
+    (hs : StokesEquations Ω u p 0)
+    (hω : EqOn ω (fun y => planarPartial 0 (fun z => u z 1) y -
+      planarPartial 1 (fun z => u z 0) y) Ω) :
+    EqOn (Δ ω) 0 Ω := by
+  let f (i : Fin 2) := fun y => u y i
+  have hF (i : Fin 2) : ContDiffOn ℝ 3 (f i) Ω :=
+    show ContDiffOn ℝ 3 ((EuclideanSpace.proj i) ∘ u) Ω from
+      (EuclideanSpace.proj i).contDiff.comp_contDiffOn hu
+  have hEq (i : Fin 2) : EqOn (Δ (f i)) (planarPartial i p) Ω := by
+    intro x hx
+    have h := congrArg (fun v : FlowSpace 2 => v i) (hs x hx).1
+    change -(Δ u x) i + (∇ p x) i = 0 at h
+    rw [planar_velocity_laplacian_coord
+      ((hu.contDiffAt (hΩ.mem_nhds hx)).of_le (by decide)), planar_gradient_coord] at h
+    exact eq_of_sub_eq_zero (by linarith only [h])
+  intro x hx
+  have hf (i : Fin 2) : ContDiffAt ℝ 3 (f i) x := (hF i).contDiffAt (hΩ.mem_nhds hx)
+  have hN : ∀ᶠ y in nhds x, y ∈ Ω := hΩ.mem_nhds hx
+  have hlocal : ω =ᶠ[nhds x] (fun y => planarPartial 0 (f 1) y - planarPartial 1 (f 0) y) :=
+    hN.mono hω
+  have hL : Δ ω x = Δ (fun y => planarPartial 0 (f 1) y - planarPartial 1 (f 0) y) x := by
+    rw [EuclideanSpace.laplacian_eq_sum_fderiv_fderiv_single,
+      EuclideanSpace.laplacian_eq_sum_fderiv_fderiv_single]
+    apply Finset.sum_congr rfl
+    intro i hi
+    have h' : fderiv ℝ ω =ᶠ[nhds x]
+        fderiv ℝ (fun y => planarPartial 0 (f 1) y - planarPartial 1 (f 0) y) :=
+      hlocal.fderiv (𝕜 := ℝ)
+    rw [h'.fderiv_eq (𝕜 := ℝ)]
+  rw [hL]
+  change Δ (planarPartial 0 (f 1) - planarPartial 1 (f 0)) x = 0
+  rw [(planarPartial_contDiffAt_two (hf 1) 0).laplacian_sub
+      (planarPartial_contDiffAt_two (hf 0) 1),
+    planarPartial_laplacian_comm hΩ (hF 1) 0 hx,
+    planarPartial_laplacian_comm hΩ (hF 0) 1 hx,
+    planarPartial_congr_of_eqOn hΩ (hEq 1) 0 hx,
+    planarPartial_congr_of_eqOn hΩ (hEq 0) 1 hx,
+    planarPartial_comm (hp.contDiffAt (hΩ.mem_nhds hx)) 0 1, sub_self]
+
+/-- **Equation (3.11)** of [elman2014finite]. A stream function for a
+smooth interior Stokes solution solves the planar
+stream-function–vorticity equations. -/
+theorem stokesStreamVorticity {Ω : Set (FlowSpace 2)} (hΩ : IsOpen Ω)
+    {u : FlowSpace 2 → FlowSpace 2} {p ω ψ : FlowSpace 2 → ℝ}
+    (hu : ContDiffOn ℝ 3 u Ω) (hp : ContDiffOn ℝ 2 p Ω) (hψ : ContDiffOn ℝ 2 ψ Ω)
+    (hs : StokesEquations Ω u p 0) (h : vorticityAndStreamFunction Ω u ω ψ) :
+    ∀ x ∈ Ω, Δ ω x = 0 ∧ Δ ψ x + ω x = 0 := by
+  intro x hx
+  refine ⟨stokesPlanarVorticity_harmonic hΩ hu hp hs (fun y hy => (h y hy).2.2) hx, ?_⟩
+  linarith only [neg_laplacian_stream_eq_vorticity hΩ hψ h x hx]
+
+/-- On a vertical outlet with homogeneous horizontal traction, integration
+from the bottom wall gives the outward derivative of the stream function.
+Here `v` is vertical velocity and `dx` is the horizontal derivative of
+horizontal velocity on the outlet. -/
+theorem stream_outlet_of_traction {Y : ℝ} (hY : 0 ≤ Y)
+    {v dy dx p : ℝ → ℝ} {normalDerivative : ℝ}
+    (hv : ∀ y ∈ Icc 0 Y, HasDerivAt v (dy y) y)
+    (hdy : IntervalIntegrable dy volume 0 Y) (hwall : v 0 = 0)
+    (hdiv : ∀ y ∈ Ioo 0 Y, dx y + dy y = 0)
+    (htraction : ∀ y ∈ Ioo 0 Y, dx y - p y = 0)
+    (hstream : normalDerivative = -v Y) :
+    normalDerivative = ∫ y in 0..Y, p y := by
+  have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun y hy => hv y (by simpa only [uIcc_of_le hY] using hy)) hdy
+  have hp : (∫ y in 0..Y, p y) = ∫ y in 0..Y, -dy y := by
+    apply intervalIntegral.integral_congr_ae_restrict
+    exact (ae_restrict_iff' measurableSet_uIoc).2
+      ((ae_iff.2 (by simp) : ∀ᵐ y : ℝ, y ≠ Y).mono fun y hy hyI => by
+        rw [uIoc_of_le hY] at hyI
+        have hI : y ∈ Ioo 0 Y := ⟨hyI.1, lt_of_le_of_ne hyI.2 hy⟩
+        linarith only [hdiv y hI, htraction y hI])
+  rw [hp, intervalIntegral.integral_neg, hFTC, hwall, sub_zero, hstream]
+
+/-- **Example 3.1.2** of [elman2014finite]. A Stokes velocity with a
+$C^1$ extension across the closed outlet has zero integrated outlet pressure
+under zero horizontal traction and no vertical velocity at the wall endpoints.
+The outlet arclength coordinate runs from $0$ to $2$. -/
+theorem step_outlet_pressureMean {u : FlowSpace 2 → FlowSpace 2} {p : FlowSpace 2 → ℝ}
+    {U : Set (FlowSpace 2)} (hU : IsOpen U) (hu : ContDiffOn ℝ 1 u U)
+    (houtlet : ∀ y ∈ Icc (-1 : ℝ) 1, planeVector 5 y ∈ U)
+    (hs : StokesEquations stepDomain u p 0)
+    (hwall₀ : u (planeVector 5 (-1)) 1 = 0) (hwall₁ : u (planeVector 5 1) 1 = 0)
+    (htraction : ∀ y ∈ Ioo (-1 : ℝ) 1, planarPartial 0 (fun x => u x 0)
+      (planeVector 5 y) - p (planeVector 5 y) = 0) :
+    (∫ t in (0 : ℝ)..2, p (planeVector 5 (t - 1))) = 0 := by
+  let e₀ : FlowSpace 2 := EuclideanSpace.single 0 1
+  let e₁ : FlowSpace 2 := EuclideanSpace.single 1 1
+  let P := fun t : ℝ => planeVector 5 (t - 1)
+  let v := fun t => u (P t) 1
+  let dx := fun t => (fderiv ℝ u (P t) e₀) 0
+  let dy := fun t => (fderiv ℝ u (P t) e₁) 1
+  have hU' (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 2) : P t ∈ U :=
+    houtlet _ ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hP (t : ℝ) : HasDerivAt P e₁ t := by
+    change HasDerivAt (fun t => (5 : ℝ) • e₀ + (t - 1) • e₁) e₁ t
+    simpa only [one_smul, id_eq] using
+      (((hasDerivAt_id t).sub_const (1 : ℝ)).smul_const e₁).const_add ((5 : ℝ) • e₀)
+  have hD : ContinuousOn (fderiv ℝ u) U := by
+    intro x hx
+    have h := hu.contDiffAt (hU.mem_nhds hx)
+    exact (h.fderiv_right (m := 0) (by decide)).continuousAt.continuousWithinAt
+  have hdy : IntervalIntegrable dy volume 0 2 := by
+    have hcont : ContinuousOn dy (Icc (0 : ℝ) 2) := by
+      have hPcont : Continuous P := continuous_iff_continuousAt.mpr
+        (fun t => (hP t).continuousAt)
+      exact ((EuclideanSpace.proj 1).continuous.comp
+        (ContinuousLinearMap.apply ℝ (FlowSpace 2) e₁).continuous).comp_continuousOn
+        (hD.comp hPcont.continuousOn hU')
+    exact hcont.intervalIntegrable_of_Icc (by norm_num)
+  have hderiv (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 2) : HasDerivAt v (dy t) t := by
+    have hd := (hu.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hU' t ht))
+    have hh := hd.hasFDerivAt.comp_hasDerivAt t (hP t)
+    exact (EuclideanSpace.proj 1).hasFDerivAt.comp_hasDerivAt t hh
+  have hdiv (t : ℝ) (ht : t ∈ Ioo (0 : ℝ) 2) : dx t + dy t = 0 := by
+    let W := stepDomain ∩ U
+    let l := fun s : ℝ => planeVector s (t - 1)
+    have hL : Continuous l := by
+      change Continuous (fun s : ℝ => s • e₀ + (t - 1) • e₁)
+      fun_prop
+    have hpre : l ⁻¹' U ∈ nhds (5 : ℝ) :=
+      hL.continuousAt.preimage_mem_nhds (hU.mem_nhds (hU' t ⟨ht.1.le, ht.2.le⟩))
+    obtain ⟨d, hd, hball⟩ := Metric.mem_nhds_iff.mp hpre
+    let δ := min d 1
+    have hδ : 0 < δ := lt_min hd zero_lt_one
+    have hMap : MapsTo l (Ioo (5 - δ) 5) W := by
+      intro s h
+      have hs₁ : 0 < s := by
+        have hδ' : δ ≤ 1 := min_le_right _ _
+        linarith [h.1]
+      have hy₀ : -1 < t - 1 := by linarith [ht.1]
+      have hy₁ : t - 1 < 1 := by linarith [ht.2]
+      refine ⟨?_, hball ?_⟩
+      · change planeVector s (t - 1) ∈ stepDomain
+        simp only [stepDomain, mem_sdiff, mem_ofPred_eq, planeVector_zero_coord,
+          planeVector_one_coord, mem_Ioo]
+        exact ⟨⟨⟨by linarith, h.2⟩, hy₀, hy₁⟩, fun h => hs₁.not_ge h.1⟩
+      · rw [Metric.mem_ball, Real.dist_eq, abs_of_neg (sub_neg.mpr h.2)]
+        exact (by linarith [h.1] : -(s - 5) < δ).trans_le (min_le_left _ _)
+    have hclosed : P t ∈ closure W := by
+      apply closure_mono hMap.image_subset
+      apply image_closure_subset_closure_image hL
+      refine ⟨5, ?_, rfl⟩
+      rw [closure_Ioo (ne_of_lt (by linarith : (5 : ℝ) - δ < 5))]
+      exact right_mem_Icc.mpr (by linarith)
+    have hdivC : ContinuousOn (EuclideanSpace.div u) U := by
+      have hcomp (i : Fin 2) : ContinuousOn
+          (fun x => (fderiv ℝ u x (EuclideanSpace.single i 1)) i) U := by
+        let ei : FlowSpace 2 := EuclideanSpace.single i (1 : ℝ)
+        have hc := (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.comp
+          (ContinuousLinearMap.apply ℝ (FlowSpace 2) ei).continuous
+        exact hc.comp_continuousOn hD
+      have hsum := (hcomp 0).add (hcomp 1)
+      have heq : EuclideanSpace.div u =
+          ((fun x => (fderiv ℝ u x (EuclideanSpace.single 0 1)) 0) +
+            fun x => (fderiv ℝ u x (EuclideanSpace.single 1 1)) 1) := by
+        funext x
+        change (∑ i : Fin 2, (fderiv ℝ u x (EuclideanSpace.single i 1)) i) = _
+        rw [Fin.sum_univ_two]
+        rfl
+      rw [heq]
+      exact hsum
+    have hzero : EqOn (EuclideanSpace.div u) 0 W := fun x hx => (hs x hx.1).2
+    have he := hzero.of_subset_closure (t := closure W ∩ U)
+      (hdivC.mono inter_subset_right) continuousOn_const
+      (fun _ hx => ⟨subset_closure hx, hx.2⟩) inter_subset_left
+      ⟨hclosed, hU' t ⟨ht.1.le, ht.2.le⟩⟩
+    simpa only [EuclideanSpace.div, Fin.sum_univ_two, dx, dy, Pi.zero_apply] using he
+  have htraction' (t : ℝ) (ht : t ∈ Ioo (0 : ℝ) 2) : dx t - p (P t) = 0 := by
+    have hd := (hu.differentiableOn one_ne_zero).differentiableAt
+      (hU.mem_nhds (hU' t ⟨ht.1.le, ht.2.le⟩))
+    dsimp only [dx, e₀]
+    rw [fderiv_velocity_coord hd]
+    exact htraction _ ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hv₀ : v 0 = 0 := by simpa [v, P] using hwall₀
+  have hv₂ : v 2 = 0 := by norm_num [v, P, hwall₁]
+  simpa only [intervalIntegral.integral_zero, neg_zero] using
+    channelOutletPressureMean (by norm_num : (0 : ℝ) ≤ 2) hderiv hdy
+      (intervalIntegrable_const (c := 0)) hv₀ hv₂ hdiv htraction'
 
 /-- In the analytic Poiseuille solution, the outlet derivative of the stream function
 equals the integral of pressure from the bottom wall to the given outlet point. -/
