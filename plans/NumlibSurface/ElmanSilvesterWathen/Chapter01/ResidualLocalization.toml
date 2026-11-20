@@ -1,0 +1,45 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'PoissonTriangleResiduals'
+source = 'elman2014finite, §1.5.2, definitions following (1.93)'
+
+[[node]]
+id = 'poissonResiduals'
+source = 'elman2014finite, §1.5.2, (1.91)–(1.93)'
+
+[[node]]
+id = 'poissonResidualCellMean'
+source = 'elman2014finite, §1.5.2, cell-average residual preceding (1.94)'
+
+[[node]]
+id = 'poissonResiduals_cell'
+source = 'elman2014finite, §1.5.2, volume residual following (1.93)'
+
+[[node]]
+id = 'poissonResiduals_interior'
+source = 'elman2014finite, (1.92)–(1.93), edge half jump'
+
+[[node]]
+id = 'poissonResiduals_boundary'
+source = 'elman2014finite, §1.5.2, boundary residual with corrected natural sign'
+
+[[node]]
+id = 'poissonResidualAction'
+source = 'elman2014finite, (1.93), assembled right-hand side'
+
+[[node]]
+id = 'equation_1_93'
+source = 'elman2014finite, (1.89)–(1.93), physical triangulation'
+
+[[node]]
+id = 'poissonP1Residuals_cell'
+source = 'elman2014finite, §1.5.2, vanishing P₁ cell Laplacian'
+
+[[node]]
+id = 'poissonP1Residuals_interior_ae_eq'
+source = 'elman2014finite, (1.92) and §1.5.2, constant P₁ half jump'
+
+[[node]]
+id = 'equation_1_93_P1'
+source = 'elman2014finite, (1.93), conforming triangular P₁'

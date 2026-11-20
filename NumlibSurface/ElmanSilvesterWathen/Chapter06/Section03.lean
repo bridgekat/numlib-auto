@@ -550,7 +550,9 @@ local notation "V₂" => FlowSpace 2
 
 variable {Ω : Opens V₂} {σ : Measure V₂} {E : Type*}
 
-private theorem triangulationP1_cell_rep (mesh : Triangulation Ω) (e : mesh.elems)
+/-- Each restriction from the conforming triangular $P_1$ space has an
+affine polynomial representative in physical coordinates. -/
+theorem triangulationP1_cell_rep (mesh : Triangulation Ω) (e : mesh.elems)
     (v : mesh.polySpace 2 1) :
     ∃ q : MvPolynomial (Fin 2) ℝ, q.totalDegree ≤ 1 ∧
       fn (v : H[Ω]) =ᵐ[μ[mesh.Kopens e]] fun x => eval (fun i => x i) q := by

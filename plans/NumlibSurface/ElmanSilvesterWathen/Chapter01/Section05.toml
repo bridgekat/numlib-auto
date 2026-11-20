@@ -259,17 +259,18 @@ source = 'elman2014finite, Theorem 1.21, (1.81), conforming Q_m construction'
 deps = ["theorem_1_21_rectangular", "theorem_1_19"]
 
 [[node]]
-id = 'poissonResiduals'
-kind = 'definition'
-desc = 'Define the cell residual R_T as the restriction of f+Δu_h to T and R_T⁰ as its cell average. On an interior E shared by T and S use (∇u_h from T minus ∇u_h from S)·n_T, split in half. Exterior Dirichlet contributes zero. When subtracting the exterior jump in the localized Green identity use ∂ₙu_h−g_N, correcting the printed exterior Neumann sign.'
-source = 'elman2014finite, §1.5.2, (1.89)–(1.93)'
+id = 'poissonRectangularResidualLocalization'
+kind = 'theorem'
+source = 'elman2014finite, §1.5.2, (1.89)–(1.93), fitted rectangular meshes'
+desc = 'Extend the global residual identity to physical fitted rectangular Q₁ meshes. Prove the cell Green identities and shared-edge trace agreement for bilinear trials, retaining their affine outward flux and the corrected Neumann sign. Rectangular local mean oscillation and quantitative estimator bounds use these residuals.'
+deps = ["equation_1_93_P1", "theorem_1_19"]
 
 [[node]]
 id = 'poissonBubbleEstimator'
 kind = 'definition'
 desc = 'Use the span of midpoint edge bubbles on interior and Neumann edges plus the interior bubble, all vanishing at vertices. Solve (∇e_T,∇v)_T=(R_T⁰,v)_T−Σ_E⟨R_E*,v⟩ and set η_T=‖∇e_T‖_T. Prove uniqueness by coercivity on this span. The unconstrained local Neumann variant requires ∫_T f equal the summed outward half-jump for interior cells.'
 source = 'elman2014finite, §1.5.2, (1.94)–(1.100), Problem 1.28'
-deps = ["poissonResiduals"]
+deps = ["poissonResiduals", "poissonRectangularResidualLocalization"]
 
 [[node]]
 id = 'remark_1_23'
@@ -283,7 +284,7 @@ id = 'remark_1_25'
 kind = 'theorem'
 desc = 'When f is cellwise constant on affine rectangles, the Q₁ residual has zero oscillation because Δu_h=0. For cellwise H¹ f, local mean-zero Poincaré gives ‖R_T−R_T⁰‖≤C h_T‖∇f‖_T.'
 source = 'elman2014finite, Remark 1.25'
-deps = ["poissonResiduals"]
+deps = ["poissonRectangularResidualLocalization"]
 
 [[node]]
 id = 'lemma_1_26'
