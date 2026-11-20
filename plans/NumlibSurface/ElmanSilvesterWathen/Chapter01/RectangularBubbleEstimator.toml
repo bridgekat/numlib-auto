@@ -149,8 +149,41 @@ id = 'remark_1_25'
 source = 'elman2014finite, Remark 1.25, exact vanishing for a cellwise constant load'
 
 [[node]]
+id = 'poissonRectangle_poincare_centered'
+source = 'elman2014finite, Remark 1.25, H¹ deviation from the physical cell mean'
+
+[[node]]
 id = 'remark_1_25_H1_oscillation'
-kind = 'theorem'
-source = 'elman2014finite, Remark 1.25, high-order oscillation for smooth load'
-desc = 'On each rectangular cell with an H¹ representative of the volume datum, bound the centered residual by C h_T times the cell L² gradient norm. Track the scaling uniformly under the rectangle aspect hypothesis.'
-deps = ["poissonRectangleResidualOscillation", "remark_1_25"]
+source = 'elman2014finite, Remark 1.25, quantitative oscillation of the actual Q₁ residual'
+
+[[node]]
+id = 'poissonRectangleResidualDefect'
+source = 'elman2014finite, Remark 1.25, actual centered Q₁ volume residual'
+
+[[node]]
+id = 'poissonRectangleResidualDefect_integral'
+source = 'elman2014finite, Remark 1.25, vanishing mean of the defect'
+
+[[node]]
+id = 'poissonRectangleResidualDefect_load_bound'
+source = 'elman2014finite, Remark 1.25 and Problem 1.30, general L² volume consistency against H¹ tests'
+
+[[node]]
+id = 'poissonRectangleFullBubbleLoad'
+source = 'elman2014finite, (1.94), bubble load before cell-mean projection'
+
+[[node]]
+id = 'poissonRectangleFullBubbleLoad_apply'
+source = 'elman2014finite, (1.94), replacement of the volume mean term by the full load'
+
+[[node]]
+id = 'existsUnique_poissonRectangleFullBubbleCorrection'
+source = 'elman2014finite, Problem 1.28, local correction with full volume residual'
+
+[[node]]
+id = 'poissonRectangleFullBubbleCorrection'
+source = 'elman2014finite, (1.94), correction with full volume residual'
+
+[[node]]
+id = 'poissonRectangleBubbleEstimator_oscillation_bound'
+source = 'elman2014finite, Remark 1.25 and Proposition 1.29, exact estimator perturbation from the volume mean'

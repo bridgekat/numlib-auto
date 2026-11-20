@@ -3161,6 +3161,144 @@ theorem PoissonRectangle.fn_sobolevPullback (T : PoissonRectangle) {m : ℕ}
       T.pullback (fn u) :=
   (rectangle_exists_sobolevPullback T u).choose_spec
 
+
+private theorem referenceSquare_l2_le_gradNorm_of_integral_eq_zero :
+    ∃ C : ℝ, 0 < C ∧ ∀ u : SobolevEuclidean 2 1 2 poissonReferenceSquare,
+      (∫ x in (poissonReferenceSquare : Set Plane), fn u x) = 0 →
+      ‖weakDeriv u 0‖ ≤ C * gradNorm u := by
+  let S := poissonReferenceSquare
+  let μ := volume.restrict (S : Set Plane)
+  have hfinite : volume (S : Set Plane) ≠ ⊤ := referenceSquare_bounded.measure_lt_top.ne
+  let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr hfinite
+  have hne : (S : Set Plane).Nonempty := by
+    refine ⟨0, ?_⟩
+    change (0 : Plane) ∈ (EuclideanSpace.rect (-1) 1 (-1) 1 : Set Plane)
+    rw [EuclideanSpace.mem_rect]
+    norm_num [PiLp.zero_apply]
+  have hvol : 0 < (volume (S : Set Plane)).toReal :=
+    ENNReal.toReal_pos (S.isOpen.measure_ne_zero volume hne) hfinite
+  let ℓ := Elliptic.load S (Lp.const 2 μ (1 : ℝ))
+  have hℓ (v : SobolevEuclidean 2 1 2 S) :
+      ℓ v = ∫ x in (S : Set Plane), fn v x := by
+    unfold ℓ
+    rw [Elliptic.load_apply]
+    exact integral_congr_ae ((Lp.coeFn_const 2 μ (1 : ℝ)).mono fun x hx => by
+      change (Lp.const 2 μ (1 : ℝ)) x * fn v x = _
+      change (Lp.const 2 μ (1 : ℝ)) x = 1 at hx
+      rw [hx, one_mul])
+  have hker (v : SobolevEuclidean 2 1 2 S)
+      (hv : ∃ q ∈ MvPolynomial.restrictTotalDegree (Fin 2) ℝ 0,
+        fn v =ᵐ[μ] fun x => MvPolynomial.eval (fun i => x i) q)
+      (hzero : ℓ v = 0) : v = 0 := by
+    obtain ⟨q, hq, hrep⟩ := hv
+    have hq0 : q.totalDegree = 0 := Nat.le_zero.mp
+      ((MvPolynomial.mem_restrictTotalDegree _ _ _).mp hq)
+    have hc : fn v =ᵐ[μ] fun _ => q.coeff 0 := hrep.mono fun x hx =>
+      hx.trans ((congrArg (MvPolynomial.eval (fun i => x i))
+        ((MvPolynomial.totalDegree_eq_zero_iff_eq_C).mp hq0)).trans (MvPolynomial.eval_C _))
+    rw [hℓ, integral_congr_ae hc, setIntegral_const, smul_eq_mul] at hzero
+    have hc0 : q.coeff 0 = 0 := (mul_eq_zero.mp hzero).resolve_left (by
+      rw [measureReal_def]
+      exact hvol.ne')
+    have hc' : fn v =ᵐ[μ] (0 : Plane → ℝ) := hc.mono fun x hx => hx.trans hc0
+    exact ext_of_fn_ae_eq (hc'.trans fn_zero.symm)
+  have hExt : IsSobolevExtensionDomain 2 2 S :=
+    referenceSquare_extension.isSobolevExtensionDomain 2
+  obtain ⟨C, hC, hPW⟩ :=
+    SobolevEuclidean.exists_norm_le_topSeminorm_add_abs_of_isPreconnected (k := 0) (p := 2)
+      hExt hfinite referenceSquare_preconnected ℓ hker
+  refine ⟨C, hC, fun u hu => (norm_weakDeriv_le u 0).trans ?_⟩
+  have h := hPW u
+  have ht : topSeminorm ℝ (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
+      (0 + 1) ((2 : NNReal) : ℝ≥0∞) S volume u = gradNorm u := topSeminorm_one_eq_gradNorm u
+  rw [ht] at h
+  have hzero : ℓ u = 0 := (hℓ u).trans hu
+  have h' : ‖u‖ ≤ C * (gradNorm u + |ℓ u|) := h
+  rwa [hzero, abs_zero, add_zero] at h'
+
+private theorem rectangle_l2Sq_eq (D : Opens Plane) (u : SobolevEuclidean 2 1 2 D) :
+    poissonTriangleDerivativeSq D 0 (fn u) = ‖weakDeriv u 0‖ ^ 2 := by
+  rw [poissonTriangleDerivativeSq_zero ((memSobolev_fn u).mono_order (by decide : (0 : ℕ∞) ≤ 1)),
+    Lp.norm_def]
+  rfl
+
+private theorem rectangle_pullback_l2_bound (T : PoissonRectangle)
+    (u : SobolevEuclidean 2 1 2 T.cell) :
+    ‖weakDeriv u 0‖ ≤ Real.sqrt (T.width / 2 * (T.height / 2)) *
+      ‖weakDeriv (T.sobolevPullback u) 0‖ := by
+  let J := T.width / 2 * (T.height / 2)
+  have hJ : 0 < J := by dsimp [J]; have := T.width_pos; have := T.height_pos; positivity
+  have h := rectangle_volume_affine T ((memSobolev_fn u).mono_order (by decide : (0 : ℕ∞) ≤ 1))
+  have hrep : poissonTriangleDerivativeSq poissonReferenceSquare 0 (T.pullback (fn u)) =
+      poissonTriangleDerivativeSq poissonReferenceSquare 0 (fn (T.sobolevPullback u)) := by
+    unfold poissonTriangleDerivativeSq
+    rw [sobolevSeminorm_congr_ae (T.fn_sobolevPullback u).symm]
+  rw [rectangle_l2Sq_eq, hrep, rectangle_l2Sq_eq] at h
+  apply le_of_pow_le_pow_left₀ (n := 2) (by decide) (by positivity)
+  rw [mul_pow, Real.sq_sqrt hJ.le]
+  exact h
+
+private theorem rectangle_pullback_grad_bound (T : PoissonRectangle)
+    (u : SobolevEuclidean 2 1 2 T.cell) :
+    gradNorm (T.sobolevPullback u) ≤
+      (T.size / 2 * (Real.sqrt (T.width / 2 * (T.height / 2)))⁻¹) * gradNorm u := by
+  let J := T.width / 2 * (T.height / 2)
+  have hJ : 0 < J := by dsimp [J]; have := T.width_pos; have := T.height_pos; positivity
+  have hsize : 0 ≤ T.size / 2 := by
+    exact div_nonneg (T.width_pos.le.trans (le_max_left _ _)) (by norm_num)
+  have h := sobolevSeminorm_comp_affine_le_of_image T.linearPart T.center T.image_ref (memSobolev_fn u)
+  rw [rectangle_linearPart_det, abs_of_pos hJ, Real.rpow_neg hJ.le, ← Real.sqrt_eq_rpow, pow_one] at h
+  have hC : 0 ≤ T.size / 2 * (Real.sqrt J)⁻¹ := mul_nonneg hsize (by positivity)
+  have hnorm : ‖(T.linearPart : Plane →L[ℝ] Plane)‖ * (Real.sqrt J)⁻¹ ≤
+      T.size / 2 * (Real.sqrt J)⁻¹ :=
+    mul_le_mul_of_nonneg_right (rectangle_norm_le T) (by positivity)
+  have hs := triangle_sq_seminorm_compare (memSobolev_fn u) (by positivity)
+    (pow_le_pow_left₀ (by positivity) hnorm 2) h
+  have hrep : poissonTriangleDerivativeSq poissonReferenceSquare 1 (T.pullback (fn u)) =
+      poissonTriangleDerivativeSq poissonReferenceSquare 1 (fn (T.sobolevPullback u)) := by
+    unfold poissonTriangleDerivativeSq
+    rw [sobolevSeminorm_congr_ae (T.fn_sobolevPullback u).symm]
+  change poissonTriangleDerivativeSq poissonReferenceSquare 1 (T.pullback (fn u)) ≤ _ at hs
+  rw [hrep, poissonTriangleDerivativeSq_one, poissonTriangleDerivativeSq_one] at hs
+  apply le_of_pow_le_pow_left₀ (n := 2) (by decide) (mul_nonneg hC (gradNorm_nonneg _))
+  rw [mul_pow]
+  exact hs
+
+private theorem rectangle_pullback_integral_eq_zero (T : PoissonRectangle)
+    (u : SobolevEuclidean 2 1 2 T.cell)
+    (hu : (∫ x in (T.cell : Set Plane), fn u x) = 0) :
+    (∫ x in (poissonReferenceSquare : Set Plane), fn (T.sobolevPullback u) x) = 0 := by
+  rw [integral_congr_ae (T.fn_sobolevPullback u)]
+  have hpre := congrArg (fun D : Opens Plane => (D : Set Plane))
+    (affinePreimage_eq_of_image_eq T.linearPart T.center T.image_ref)
+  rw [← hpre]
+  change (∫ x in (fun y => T.linearPart y + T.center) ⁻¹' (T.cell : Set Plane),
+    fn u (T.linearPart x + T.center)) = 0
+  rw [setIntegral_comp_affine (μ := volume) T.linearPart T.center, hu, smul_zero]
+
+/-- The mean-zero Poincaré inequality on physical axis-aligned rectangles.
+The constant is independent of the rectangle, including its aspect ratio. -/
+theorem poissonRectangle_poincare_mean_zero :
+    ∃ C : ℝ, 0 < C ∧ ∀ (T : PoissonRectangle) (u : SobolevEuclidean 2 1 2 T.cell),
+      (∫ x in (T.cell : Set Plane), fn u x) = 0 →
+      ‖weakDeriv u 0‖ ≤ C * T.size * gradNorm u := by
+  obtain ⟨C, hC, href⟩ := referenceSquare_l2_le_gradNorm_of_integral_eq_zero
+  refine ⟨C / 2, by positivity, fun T u h0 => ?_⟩
+  let J := T.width / 2 * (T.height / 2)
+  have hJ : 0 < J := by dsimp [J]; have := T.width_pos; have := T.height_pos; positivity
+  let ur := T.sobolevPullback u
+  have hr := href ur (rectangle_pullback_integral_eq_zero T u h0)
+  calc
+    ‖weakDeriv u 0‖ ≤ Real.sqrt J * ‖weakDeriv ur 0‖ := rectangle_pullback_l2_bound T u
+    _ ≤ Real.sqrt J * (C * gradNorm ur) := mul_le_mul_of_nonneg_left hr (by positivity)
+    _ ≤ Real.sqrt J * (C * ((T.size / 2 * (Real.sqrt J)⁻¹) * gradNorm u)) :=
+      mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left (rectangle_pullback_grad_bound T u) hC.le) (by positivity)
+    _ = C / 2 * T.size * gradNorm u := by
+      calc
+        _ = (Real.sqrt J * (Real.sqrt J)⁻¹) * (C / 2 * T.size * gradNorm u) := by ring
+        _ = _ := by rw [mul_inv_cancel₀ (Real.sqrt_pos.2 hJ).ne', one_mul]
+
 /-- Affine pullback of a weak H² class to the reference square. -/
 noncomputable def PoissonRectangle.h2Pullback (T : PoissonRectangle)
     (u : SobolevEuclidean 2 2 2 T.cell) : SobolevEuclidean 2 2 2 poissonReferenceSquare :=

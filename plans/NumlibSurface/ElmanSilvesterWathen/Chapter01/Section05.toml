@@ -282,9 +282,9 @@ deps = ["poissonGalerkinOrthogonality", "remark_1_28"]
 [[node]]
 id = 'proposition_1_29'
 kind = 'theorem'
-desc = 'For the same rectangular discretization and cellwise constant f, η_T≤C(β_ωT)‖∇e‖_ωT on the cell and its edge neighbors. For general f include (Σ_{K⊆ωT} h_K² ‖R_K−R_K⁰‖²_K)^(1/2). The printed bound omits oscillation. Cell averaging is generally not a bounded functional on H⁻¹ because the cell indicator is not in H¹₀.'
+desc = 'For the same rectangular discretization and cellwise constant f, η_T≤C(β_ωT)‖∇e‖_ωT on the cell and its edge neighbors. For general f include (Σ_{K⊆ωT} h_K² ‖R_K−R_K⁰‖²_K)^(1/2). The printed bound omits oscillation. The remaining geometric proof constructs the supported center and two-cell edge lifts with aspect-controlled norms for the full-residual correction. Cell averaging is generally not a bounded functional on H⁻¹ because the cell indicator is not in H¹₀.'
 source = 'elman2014finite, Proposition 1.29, (1.111), Problem 1.30'
-deps = ["poissonBubbleEstimator", "lemma_1_27_rectangle"]
+deps = ["poissonBubbleEstimator", "lemma_1_27_rectangle", "poissonRectangleBubbleEstimator_oscillation_bound"]
 
 [[node]]
 id = 'poissonCornerFractionalRate'
@@ -349,3 +349,7 @@ source = 'elman2014finite, Lemma 1.13, coordinate Cauchy–Schwarz strengthening
 [[node]]
 id = 'poissonTriangleHessianSq_pullback_le'
 source = 'elman2014finite, Lemma 1.13, (1.72)–(1.73), native Sobolev classes'
+
+[[node]]
+id = 'poissonRectangle_poincare_mean_zero'
+source = 'elman2014finite, Remark 1.25, longest-side mean-zero Poincaré inequality'

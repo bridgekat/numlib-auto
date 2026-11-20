@@ -778,7 +778,228 @@ theorem remark_1_25 {c : ℝ} (h : (f : V → ℝ) =ᵐ[μ[(M.cells i).cell]] fu
   exact (elementResidualOscillation_eq_zero_iff _).2
     ⟨c, (Lp.coeFn_monoMeasureL (Measure.restrict_mono (M.cell_le i) le_rfl) f).trans h⟩
 
+
+private theorem exists_centered_rectangle_H1 (T : PoissonRectangle) (u : H[T.cell]) (a : ℝ) :
+    ∃ v : H[T.cell], fn v =ᵐ[μ[T.cell]] (fun x => fn u x - a) ∧ gradNorm v = gradNorm u := by
+  have ha : ContDiff ℝ 1 (fun _ : V => a) := contDiff_const
+  have hm : MemSobolev (fun _ : V => a) 1 2 T.cell volume :=
+    ha.memSobolev_of_isBounded (poissonRectangle_bounded T) 2
+  obtain ⟨z, hz⟩ := (hm.memSobolevMultiIndex
+    (b := (basisFun (Fin 2) ℝ).toBasis)).exists_sobolevMultiIndex
+  refine ⟨u - z, (fn_sub u z).trans (Filter.EventuallyEq.rfl.sub hz), ?_⟩
+  have hderiv (j : Fin 2) : weakDeriv z (MultiIndexLE.single j) = 0 := by
+    apply Lp.eq_zero_iff_ae_eq_zero.mpr
+    have h := Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn T.cell contDiffOn_const hz j
+    exact h.mono fun x hx => by simpa using hx
+  have hsub (j : Fin 2) : weakDeriv (u - z) (MultiIndexLE.single j) =
+      weakDeriv u (MultiIndexLE.single j) - weakDeriv z (MultiIndexLE.single j) :=
+    (weakDerivL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 T.cell volume (MultiIndexLE.single j)).map_sub u z
+  simp only [Elliptic.gradNorm_eq_sqrt, hsub, hderiv, sub_zero]
+
+/-- On an axis-aligned rectangle the $L^2$ distance of an $H^1$ function from
+its volume average is bounded by its gradient times the longest side. -/
+theorem poissonRectangle_poincare_centered :
+    ∃ C : ℝ, 0 < C ∧ ∀ (T : PoissonRectangle) (u : H[T.cell]),
+      letI := cellMeasure_finite T
+      elementResidualOscillation (weakDeriv u 0) ≤ C * T.size * gradNorm u := by
+  obtain ⟨C, hC, hP⟩ := poissonRectangle_poincare_mean_zero
+  refine ⟨C, hC, fun T u => ?_⟩
+  let := cellMeasure_finite T
+  let r := weakDeriv u 0
+  let a := elementResidualMean r
+  obtain ⟨v, hv, hg⟩ := exists_centered_rectangle_H1 T u a
+  have h0 : (∫ x, fn v x ∂μ[T.cell]) = 0 :=
+    (integral_congr_ae hv).trans (integral_elementResidual_sub_mean r)
+  have he : weakDeriv v 0 = r - Lp.const 2 μ[T.cell] a :=
+    Lp.ext (hv.trans ((Lp.coeFn_sub r (Lp.const 2 μ[T.cell] a)).trans
+      (Filter.EventuallyEq.rfl.sub (Lp.coeFn_const 2 μ[T.cell] a))).symm)
+  change ‖r - Lp.const 2 μ[T.cell] a‖ ≤ C * T.size * gradNorm u
+  rw [← he, ← hg]
+  exact hP T v h0
+
+/-- **Remark 1.25** of [elman2014finite]. A physical $Q_1$ residual whose
+volume load has an $H^1$ representative has oscillation at most the longest
+side times the $L^2$ gradient norm of that representative, with a uniform
+constant over all axis-aligned rectangles. -/
+theorem remark_1_25_H1_oscillation :
+    ∃ C : ℝ, 0 < C ∧ ∀ {Ω : Opens V} {I : Type*} (M : PoissonRectangleQ1Mesh Ω I)
+      (f : L²[Ω]) (i : I) (u : H[(M.cells i).cell]),
+      fn u =ᵐ[μ[(M.cells i).cell]] (f : V → ℝ) →
+      poissonRectangleResidualOscillation M f i ≤ C * (M.cells i).size * gradNorm u := by
+  obtain ⟨C, hC, hP⟩ := poissonRectangle_poincare_centered
+  refine ⟨C, hC, fun {Ω} {I} M f i u hu => ?_⟩
+  let T := M.cells i
+  let := cellMeasure_finite T
+  have hres : poissonRectangleCellResidual M f i = weakDeriv u 0 :=
+    Lp.ext ((Lp.coeFn_monoMeasureL (Measure.restrict_mono (M.cell_le i) le_rfl) f).trans hu.symm)
+  change elementResidualOscillation (poissonRectangleCellResidual M f i) ≤ _
+  rw [hres]
+  exact hP T u
+
+
+/-- The actual rectangular volume residual less its mean. -/
+def poissonRectangleResidualDefect : L²[(M.cells i).cell] :=
+  letI := cellMeasure_finite (M.cells i)
+  poissonRectangleCellResidual M f i -
+    Lp.const 2 μ[(M.cells i).cell] (poissonRectangleResidualMean M f i)
+
+private theorem poissonRectangleResidualDefect_ae_eq :
+    (poissonRectangleResidualDefect M f i : V → ℝ) =ᵐ[μ[(M.cells i).cell]]
+      fun x => poissonRectangleCellResidual M f i x - poissonRectangleResidualMean M f i := by
+  let := cellMeasure_finite (M.cells i)
+  exact (Lp.coeFn_sub _ _).trans
+    (Filter.EventuallyEq.rfl.sub (Lp.coeFn_const _ _ _))
+
+/-- The centered rectangular residual annihilates constants in its volume pairing. -/
+theorem poissonRectangleResidualDefect_integral :
+    (∫ x, poissonRectangleResidualDefect M f i x ∂μ[(M.cells i).cell]) = 0 := by
+  let := cellMeasure_finite (M.cells i)
+  exact (integral_congr_ae (poissonRectangleResidualDefect_ae_eq M f i)).trans
+    (integral_elementResidual_sub_mean (poissonRectangleCellResidual M f i))
+
+private theorem poissonRectangleResidualDefect_inner_const (a : ℝ) :
+    letI := cellMeasure_finite (M.cells i)
+    ⟪poissonRectangleResidualDefect M f i, Lp.const 2 μ[(M.cells i).cell] a⟫_ℝ = 0 := by
+  let := cellMeasure_finite (M.cells i)
+  rw [L2.inner_eq_integral_mul]
+  calc
+    _ = ∫ x, poissonRectangleResidualDefect M f i x * a ∂μ[(M.cells i).cell] :=
+      integral_congr_ae (Filter.EventuallyEq.rfl.mul (Lp.coeFn_const _ _ _))
+    _ = 0 := by rw [integral_mul_const, poissonRectangleResidualDefect_integral, zero_mul]
+
+/-- The consistency contribution of replacing the actual volume load by its
+cell mean is bounded for every $H^1$ test, for general $L^2$ data. -/
+theorem poissonRectangleResidualDefect_load_bound :
+    ∃ C : ℝ, 0 < C ∧ ∀ {Ω : Opens V} {I : Type*} (M : PoissonRectangleQ1Mesh Ω I)
+      (f : L²[Ω]) (i : I) (v : H[(M.cells i).cell]),
+      |Elliptic.load (M.cells i).cell (poissonRectangleResidualDefect M f i) v| ≤
+        C * (M.cells i).size * poissonRectangleResidualOscillation M f i * gradNorm v := by
+  obtain ⟨C, hC, hP⟩ := poissonRectangle_poincare_centered
+  refine ⟨C, hC, fun {Ω} {I} M f i v => ?_⟩
+  let T := M.cells i
+  let := cellMeasure_finite T
+  let r := poissonRectangleResidualDefect M f i
+  let v₀ := weakDeriv v 0 - Lp.const 2 μ[T.cell] (elementResidualMean (weakDeriv v 0))
+  have hp : ‖v₀‖ ≤ C * T.size * gradNorm v := hP T v
+  have hzero : ⟪r, Lp.const 2 μ[T.cell] (elementResidualMean (weakDeriv v 0))⟫_ℝ = 0 :=
+    poissonRectangleResidualDefect_inner_const M f i _
+  have he : ⟪r, v₀⟫_ℝ = Elliptic.load T.cell r v := by
+    simp only [v₀, inner_sub_right, hzero, sub_zero, Elliptic.load_apply_inner]
+  calc
+    _ = |⟪r, v₀⟫_ℝ| := congrArg abs he.symm
+    _ ≤ ‖r‖ * ‖v₀‖ := abs_real_inner_le_norm _ _
+    _ ≤ ‖r‖ * (C * T.size * gradNorm v) := mul_le_mul_of_nonneg_left hp (norm_nonneg _)
+    _ = _ := by
+      change ‖r‖ * (C * T.size * gradNorm v) = C * T.size * ‖r‖ * gradNorm v
+      ring
+
 end Oscillation
+
+section CorrectionOscillation
+
+variable {Ω : Opens V} {I : Type*} (M : PoissonRectangleQ1Mesh Ω I)
+  (D : Finset (I × Fin 4)) (R : PoissonRectangleSideRefinement M)
+  (f : L²[Ω]) (uh : M.q1Space) (i : I)
+
+local notation "C[" i "]" => cell M i
+local notation "ΓD" => PoissonRectangleQ1Mesh.essentialSides M D
+local notation "ΓN" => (frontier (Ω : Set V) \ ΓD)
+local notation "Q[" i "]" =>
+  poissonRectangleBubbleSpace (PoissonRectanglePartition.cells M.toPoissonRectanglePartition i)
+    (poissonRectangleActiveBubbleSides D i)
+
+/-- The bubble load with the full volume residual. Its side residuals are
+exactly those of the projected correction in (1.94). -/
+def poissonRectangleFullBubbleLoad
+    (natural : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN)) : Q[i] →L[ℝ] ℝ :=
+  poissonRectangleBubbleLoad M D R f natural uh i +
+    (Elliptic.load C[i] (poissonRectangleResidualDefect M f i)).comp (Q[i]).subtypeL
+
+/-- Replacing the mean volume term by the full volume term leaves the
+side contributions to the bubble load unchanged. -/
+theorem poissonRectangleFullBubbleLoad_apply
+    (natural : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN)) (v : Q[i]) :
+    letI := cellMeasure_finite (M.cells i)
+    poissonRectangleFullBubbleLoad M D R f uh i natural v =
+      poissonRectangleBubbleLoad M D R f natural uh i v -
+        Elliptic.load C[i] (Lp.const 2 μ[C[i]] (poissonRectangleResidualMean M f i)) (v : H[C[i]]) +
+        Elliptic.load C[i] (poissonRectangleCellResidual M f i) (v : H[C[i]]) := by
+  unfold poissonRectangleFullBubbleLoad
+  simp only [add_apply, ContinuousLinearMap.comp_apply, Elliptic.load_apply_inner]
+  change _ + ⟪poissonRectangleResidualDefect M f i, weakDeriv (v : H[C[i]]) 0⟫_ℝ = _
+  simp only [poissonRectangleResidualDefect, inner_sub_left]
+  ring
+
+/-- The full-volume correction is uniquely solvable on the same physical bubble space. -/
+theorem existsUnique_poissonRectangleFullBubbleCorrection
+    (natural : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN)) :
+    ∃! u : Q[i], ∀ v : Q[i], Elliptic.dirichletForm C[i] (u : H[C[i]]) (v : H[C[i]]) =
+      poissonRectangleFullBubbleLoad M D R f uh i natural v := by
+  obtain ⟨c, hc, h⟩ := poissonRectangleBubbleSpace_coercive (M.cells i)
+    (poissonRectangleActiveBubbleSides D i)
+  exact ((Elliptic.dirichletForm C[i]).restrict Q[i]).laxMilgram
+    (poissonRectangleFullBubbleLoad M D R f uh i natural) hc h
+
+/-- The bubble correction driven by the unprojected volume residual. -/
+def poissonRectangleFullBubbleCorrection
+    (natural : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN)) : Q[i] :=
+  (existsUnique_poissonRectangleFullBubbleCorrection M D R f uh i natural).exists.choose
+
+private theorem gradNorm_reverse_triangle (T : PoissonRectangle) (u v : H[T.cell]) :
+    |gradNorm u - gradNorm v| ≤ gradNorm (u - v) := by
+  have h : grad (u - v) = grad u - grad v := by
+    ext1 j
+    exact (weakDerivL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 T.cell volume
+      (MultiIndexLE.single j)).map_sub u v
+  simp only [gradNorm, h]
+  exact abs_norm_sub_norm_le _ _
+
+/-- The general $L^2$ volume oscillation contributes at most $C h_T$ times
+its cell norm to the gradient of the difference between the two corrections.
+The same bound controls the change in the gradient estimator. -/
+theorem poissonRectangleBubbleEstimator_oscillation_bound :
+    ∃ C : ℝ, 0 < C ∧ ∀ {Ω : Opens V} {I : Type*} (M : PoissonRectangleQ1Mesh Ω I)
+      (D : Finset (I × Fin 4)) (R : PoissonRectangleSideRefinement M)
+      (f : L²[Ω]) (uh : M.q1Space) (i : I)
+      (natural : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict
+        (frontier (Ω : Set V) \ M.essentialSides D))),
+      let w := (poissonRectangleFullBubbleCorrection M D R f uh i natural : H[(M.cells i).cell])
+      let e := (poissonRectangleBubbleCorrection M D R f natural uh i : H[(M.cells i).cell])
+      gradNorm (w - e) ≤ C * (M.cells i).size * poissonRectangleResidualOscillation M f i ∧
+        |gradNorm w - poissonBubbleEstimator M D R f natural uh i| ≤
+          C * (M.cells i).size * poissonRectangleResidualOscillation M f i := by
+  obtain ⟨C, hC, hdefect⟩ := poissonRectangleResidualDefect_load_bound
+  refine ⟨C, hC, fun {Ω} {I} M D R f uh i natural => ?_⟩
+  let T := M.cells i
+  let w := poissonRectangleFullBubbleCorrection M D R f uh i natural
+  let e := poissonRectangleBubbleCorrection M D R f natural uh i
+  let q := w - e
+  let v : H[T.cell] := q
+  have hw := (existsUnique_poissonRectangleFullBubbleCorrection M D R f uh i natural).exists.choose_spec q
+  have he := (existsUnique_poissonRectangleBubbleCorrection M R D f uh i natural).exists.choose_spec q
+  have henergy : Elliptic.dirichletForm T.cell v v =
+      Elliptic.load T.cell (poissonRectangleResidualDefect M f i) v := by
+    change Elliptic.dirichletForm T.cell ((w : H[T.cell]) - (e : H[T.cell])) v = _
+    change Elliptic.dirichletForm T.cell (w : H[T.cell]) v = _ at hw
+    change Elliptic.dirichletForm T.cell (e : H[T.cell]) v =
+      poissonRectangleBubbleLoad M D R f natural uh i q at he
+    rw [map_sub, sub_apply, hw, he]
+    simp [poissonRectangleFullBubbleLoad, v]
+    rfl
+  have htest := hdefect M f i v
+  rw [← henergy, Elliptic.dirichletForm_self_eq_gradNorm_sq, abs_of_nonneg (sq_nonneg _)] at htest
+  have hbound : gradNorm v ≤ C * T.size * poissonRectangleResidualOscillation M f i := by
+    by_cases hz : gradNorm v = 0
+    · have hsize : 0 ≤ T.size := T.width_pos.le.trans (le_max_left _ _)
+      have hosc : 0 ≤ poissonRectangleResidualOscillation M f i :=
+        (show 0 ≤ ‖poissonRectangleResidualDefect M f i‖ from norm_nonneg _)
+      rw [hz]
+      exact mul_nonneg (mul_nonneg hC.le hsize) hosc
+    · exact le_of_mul_le_mul_right (by simpa only [pow_two] using htest)
+        (lt_of_le_of_ne (gradNorm_nonneg _) (Ne.symm hz))
+  exact ⟨hbound, (gradNorm_reverse_triangle T (w : H[T.cell]) (e : H[T.cell])).trans hbound⟩
+
+end CorrectionOscillation
 
 end
 end ElmanSilvesterWathen.Chapter01
