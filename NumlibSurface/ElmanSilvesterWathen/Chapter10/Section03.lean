@@ -16,7 +16,8 @@ import Mathlib.Topology.Instances.Matrix
 The trapezoidal step solves for the velocity increment divided by the step
 size, with a known essential lift and the new pressure. The velocity block
 contains twice the velocity mass and one step-scaled convection–diffusion
-block. The divergence block uses the negative-divergence convention of
+block. The three constituent matrices are block diagonal in a component basis.
+The divergence block uses the negative-divergence convention of
 Chapter 3. Consequently the displayed load in (10.41) changes sign in the
 symmetric off-diagonal assembly (10.39), and the lift contributes to both
 loads.
@@ -361,6 +362,80 @@ theorem tr_trace_reset_divergence_iff (Y : Submodule ℝ (StokesPressure Ω))
   exact forall_congr' fun q => by rw [map_add, hu q, zero_add]
 
 end Galerkin
+
+section ComponentBlocks
+
+open MeasureTheory
+open scoped RealInnerProductSpace
+
+variable {d : ℕ} (Ω : Opens (FlowSpace d))
+
+local notation "H" => SobolevEuclidean d 1 2 Ω
+local notation "S" => SobolevMultiIndex.fnL ℝ
+  (OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin d) ℝ)) 1 2 Ω volume
+
+/-- Taking trial and test fields in individual coordinate directions makes
+the velocity mass vanish across distinct components. -/
+theorem unsteadyVelocityMassForm_single (a b : Fin d) (u z : H) :
+    unsteadyVelocityMassForm Ω (PiLp.single 2 a u) (PiLp.single 2 b z) =
+      if a = b then ⟪S u, S z⟫ else 0 := by
+  rw [unsteadyVelocityMassForm_apply]
+  simp only [velocityL2Component, ContinuousLinearMap.comp_apply, PiLp.proj_apply]
+  rw [Finset.sum_eq_single a]
+  · rw [PiLp.single_eq_same]
+    split_ifs with hab
+    · subst b
+      rw [PiLp.single_eq_same]
+    · rw [PiLp.single_eq_of_ne 2 hab, map_zero, inner_zero_right]
+  · intro j _ hj
+    rw [PiLp.single_eq_of_ne 2 hj, map_zero, inner_zero_left]
+  · intro h
+    exact (h (Finset.mem_univ a)).elim
+
+set_option maxHeartbeats 700000 in
+-- Compare the three bundled Sobolev forms before combining their scalar blocks.
+/-- **Equation (10.40)** of [elman2014finite]. The mass, viscosity and
+frozen-wind matrices assembled in a common scalar basis in each component
+are repeated block diagonals. Their sum uses the same block ordering. -/
+theorem unsteadyOseenComponentBlocks {ι : Type*} {X : Submodule ℝ (StokesVelocity Ω)}
+    (φV : Basis (ι × Fin d) ℝ X) (φ : ι → H)
+    (hφ : ∀ i a, (φV (i, a) : StokesVelocity Ω) = PiLp.single 2 a (φ i))
+    (E : NavierStokesL4Embedding Ω) (w : StokesVelocity Ω) (ν k : ℝ) :
+    let M := stokesPressureMass (Ω := Ω) (fun i => S (φ i))
+    let A : Matrix ι ι ℝ := Matrix.of fun i j => Elliptic.dirichletForm Ω (φ j) (φ i)
+    let N := scalarConvectionMatrix Ω φ w
+    let Mv := unsteadyVelocityMass Ω φV
+    let Av := mixedStokesStiffness Ω φV
+    let Nv := vectorConvectionMatrix Ω E φV w
+    Mv = blockDiagonal (fun _ : Fin d => M) ∧
+      Av = blockDiagonal (fun _ : Fin d => A) ∧
+      Nv = blockDiagonal (fun _ : Fin d => N) ∧
+      equation_10_40 Mv Av Nv ν k =
+        blockDiagonal (fun _ : Fin d => equation_10_40 M A N ν k) := by
+  dsimp only
+  have hM : unsteadyVelocityMass Ω φV =
+      blockDiagonal (fun _ : Fin d => stokesPressureMass (Ω := Ω) (fun i => S (φ i))) := by
+    ext ⟨i, a⟩ ⟨j, b⟩
+    simp only [unsteadyVelocityMass, Matrix.of_apply, hφ, unsteadyVelocityMassForm_single,
+      blockDiagonal_apply, stokesPressureMass]
+    by_cases hab : a = b <;> simp [hab, eq_comm, real_inner_comm]
+  have hA : mixedStokesStiffness Ω φV =
+      blockDiagonal (fun _ : Fin d => Matrix.of fun (i j : ι) =>
+        Elliptic.dirichletForm Ω (φ j) (φ i)) := by
+    ext ⟨i, a⟩ ⟨j, b⟩
+    simp only [mixedStokesStiffness, hφ, stokesVelocityForm_single, blockDiagonal_apply]
+    by_cases hab : a = b <;> simp [hab, eq_comm]
+  have hN : vectorConvectionMatrix Ω E φV w =
+      blockDiagonal (fun _ : Fin d => scalarConvectionMatrix Ω φ w) := by
+    ext ⟨i, a⟩ ⟨j, b⟩
+    simp only [vectorConvectionMatrix, hφ,
+      navierStokesConvection_single_single Ω E φ w, blockDiagonal_apply]
+  refine ⟨hM, hA, hN, ?_⟩
+  rw [hM, hA, hN]
+  ext ⟨i, a⟩ ⟨j, b⟩
+  by_cases hab : a = b <;> simp [equation_10_40, blockDiagonal_apply, hab]
+
+end ComponentBlocks
 
 section BlockAlgebra
 

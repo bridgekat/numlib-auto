@@ -351,7 +351,9 @@ private theorem partial_zero_ae (k : Fin d) :
   rw [← SobolevMultiIndex.weakDerivL_apply, map_zero]
   exact Lp.coeFn_zero ℝ 2 (volume.restrict (Ω : Set (FlowSpace d)))
 
-private theorem convection_single_single (φ : ι → SobolevEuclidean d 1 2 Ω)
+/-- The frozen-wind convection form has the same scalar block in each
+coordinate direction, with zero coupling between distinct components. -/
+theorem navierStokesConvection_single_single (φ : ι → SobolevEuclidean d 1 2 Ω)
     (u : StokesVelocity Ω) (a b : Fin d) (i j : ι) :
     navierStokesConvection Ω E u (PiLp.single 2 b (φ j)) (PiLp.single 2 a (φ i)) =
       if a = b then scalarConvectionMatrix Ω φ u i j else 0 := by
@@ -416,7 +418,7 @@ theorem equation_8_47 (φ : ι → SobolevEuclidean d 1 2 Ω) (ν : ℝ)
       -(∫ x in (Ω : Set (FlowSpace d)), q x *
         SobolevMultiIndex.weakDeriv (φ j) (MultiIndexLE.single b) x) := by
   constructor
-  · rw [navierStokesLinearizedVelocityForm_apply, convection_single_single,
+  · rw [navierStokesLinearizedVelocityForm_apply, navierStokesConvection_single_single,
       convection_derivative_single, stokesVelocityForm_single]
     by_cases h : a = b
     · simp [h]

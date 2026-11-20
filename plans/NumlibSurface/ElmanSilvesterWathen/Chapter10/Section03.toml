@@ -101,15 +101,12 @@ id = 'unsteadyPressureGram_massComparison'
 source = 'elman2014finite, §10.3, first PCD bullet'
 
 [[node]]
+id = 'unsteadyVelocityMassForm_single'
+source = 'elman2014finite, (10.40), component mass pairing'
+
+[[node]]
 id = 'unsteadyOseenComponentBlocks'
-kind = 'theorem'
-source = 'elman2014finite, equation (10.40)'
-desc = '''
-For the product basis, identify the repeated scalar mass, stiffness, and
-frozen convection blocks of the velocity matrix. The current assembly works
-with any conforming velocity basis and proves the vector mass is positive.
-'''
-deps = ["equation_10_39", "unsteadyVelocityMass_quadratic"]
+source = 'elman2014finite, (10.40)'
 
 [[node]]
 id = 'unsteadyOseenPreconditionerGeometry'

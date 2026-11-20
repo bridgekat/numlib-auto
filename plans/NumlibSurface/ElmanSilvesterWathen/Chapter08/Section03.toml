@@ -29,6 +29,10 @@ id = "equation_8_46"
 source = 'elman2014finite, Eq. (8.46)'
 
 [[node]]
+id = 'navierStokesConvection_single_single'
+source = 'elman2014finite, (8.48) and (10.40)'
+
+[[node]]
 id = "equation_8_47"
 source = 'elman2014finite, Eqs. (8.47)–(8.49) and Problem 8.3'
 
