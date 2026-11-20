@@ -198,15 +198,43 @@ deps = ["theorem_1_19"]
 [[node]]
 id = 'theorem_1_21'
 kind = 'theorem'
-desc = 'For fixed m≥2 and u∈H^(m+1), conforming P_m on shape-regular triangles or Q_m on shape-regular rectangles gives ‖∇(u−u_h)‖≤C_m h^m‖D^(m+1)u‖. Require boundary interpolant admissibility. General mapped quadrilaterals need explicit mapping hypotheses.'
+desc = 'Complete the triangular P_m branch for fixed m≥2 and u∈H^(m+1), including reference P_m reproduction, uniform shape-regular affine transfer, conforming assembly and boundary admissibility. The rectangular tensor Q_m branch is proved under explicit assembly and admissibility hypotheses in theorem_1_21_rectangular. The concrete rectangular assembly remains a separate node.'
 source = 'elman2014finite, Theorem 1.21, (1.81)'
-deps = ["theorem_1_3", "definition_1_15", "definition_1_18"]
+deps = ["theorem_1_3", "definition_1_15", "poissonQmConformingAssembly"]
 
 [[node]]
 id = 'proposition_1_22'
-kind = 'theorem'
-desc = 'On an axis-aligned square of side h use the nine-node Q₂ interpolant. The squared gradient interpolation error equals its reference value, and ‖D³ū‖²_ref≤(h⁴/16)‖D³u‖²_T.'
 source = 'elman2014finite, Proposition 1.22, (1.82)–(1.83)'
+
+[[node]]
+id = 'poissonSquare_gradient_pullback_eq'
+source = 'elman2014finite, Proposition 1.22, (1.82)'
+
+[[node]]
+id = 'poissonSquare_topDerivative_pullback_eq'
+source = 'elman2014finite, Proposition 1.22, (1.83)'
+
+[[node]]
+id = 'poissonRectangle_tensorInterpolation_gradient_le'
+source = 'elman2014finite, Theorem 1.21, local interpolation estimate'
+
+[[node]]
+id = 'theorem_1_21_rectangular'
+source = 'elman2014finite, Theorem 1.21, (1.81), rectangular branch'
+
+[[node]]
+id = 'poissonQmConformingAssembly'
+kind = 'theorem'
+desc = '''
+For conforming fitted rectangular grids, assemble the higher-order Q_m basis
+from consistent Cartesian edge nodes. Prove edge polynomial agreement,
+global H¹ membership, and the cell restrictions of the interpolant.
+Verify the essential trace of the discrete lift, including boundary-edge
+nodes, and provide the closure-continuous H^(m+1) representative from
+the domain geometry when needed.
+'''
+source = 'elman2014finite, Theorem 1.21, (1.81), conforming Q_m construction'
+deps = ["theorem_1_21_rectangular", "poissonQ1ConformingAssembly"]
 
 [[node]]
 id = 'poissonEnergyAndEffectivity'
