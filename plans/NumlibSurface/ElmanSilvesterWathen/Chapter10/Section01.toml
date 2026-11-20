@@ -101,11 +101,80 @@ id = 'weakMeanVorticity_eq_circulation'
 source = 'elman2014finite, Eq. (10.8)'
 
 [[node]]
+id = 'stepTriangulation'
+source = 'elman2014finite, Examples 3.1.2 and 10.1.3, conforming step geometry'
+
+[[node]]
+id = 'stepTriangulation_noSlit'
+source = 'elman2014finite, Example 10.1.3, shared radial edges interior to the domain'
+
+[[node]]
+id = 'stepBoundaryData'
+source = 'elman2014finite, Example 10.1.3, polygon arclength and outward normal'
+
+[[node]]
 id = 'stepTraceFamily'
-kind = 'theorem'
-source = 'elman2014finite, Example 10.1.3 and Eq. (10.8)'
-desc = 'Construct BoundaryData and a TraceFamily on the step polygon, and verify the arclength measure and normal components on the open inlet and outlet required by equation_10_8.'
-deps = ["equation_10_8"]
+source = 'elman2014finite, Example 10.1.3, polygon Sobolev trace'
+
+[[node]]
+id = 'stepInlet'
+source = 'elman2014finite, Examples 3.1.2 and 10.1.3, open inlet'
+
+[[node]]
+id = 'stepOutlet'
+source = 'elman2014finite, Examples 3.1.2 and 10.1.3, open outlet'
+
+[[node]]
+id = 'stepBoundary_inlet_arclength'
+source = 'elman2014finite, Example 10.1.3, inlet measure'
+
+[[node]]
+id = 'stepBoundary_outlet_arclength'
+source = 'elman2014finite, Example 10.1.3, outlet measure'
+
+[[node]]
+id = 'stepInlet_arclength_param'
+source = 'elman2014finite, Example 10.1.3, unit-speed inlet measure'
+
+[[node]]
+id = 'stepOutlet_arclength_param'
+source = 'elman2014finite, Example 10.1.3, unit-speed outlet measure'
+
+[[node]]
+id = 'stepNormal_inlet'
+source = 'elman2014finite, Example 10.1.3, inlet outward normal'
+
+[[node]]
+id = 'stepNormal_outlet'
+source = 'elman2014finite, Example 10.1.3, outlet outward normal'
+
+[[node]]
+id = 'stepInletTrace'
+source = 'elman2014finite, Example 10.1.3, inlet velocity trace'
+
+[[node]]
+id = 'stepOutletTrace'
+source = 'elman2014finite, Equation (10.8), outlet velocity trace'
+
+[[node]]
+id = 'stepInletTrace_reference'
+source = 'elman2014finite, Example 10.1.3 and Equation (10.7), inlet reference trace'
+
+[[node]]
+id = 'stepInletTrace_profile'
+source = 'elman2014finite, Example 10.1.3 and Equation (10.7), explicit ramped inlet trace'
+
+[[node]]
+id = 'equation_10_8_step'
+source = 'elman2014finite, Equation (10.8), physical step trace'
+
+[[node]]
+id = 'stepOutlet_integral_arclength'
+source = 'elman2014finite, Examples 3.1.2 and 10.1.3, outlet integral'
+
+[[node]]
+id = 'stepStokes_outlet_pressure_integral'
+source = 'elman2014finite, Example 3.1.2, Stokes pressure mean on physical arclength'
 
 [[node]]
 id = 'obstacleChannelBoundaryData'

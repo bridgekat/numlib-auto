@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
+import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
 
 /-!
@@ -18,11 +19,14 @@ The reference problems prescribe time ramps and geometric face data. In the
 hot-wall problem the two Dirichlet jumps occur at the corners. The obstacle
 channel is open and has an interior hole given by the closed obstacle.
 
+The step domain has a conforming auxiliary polygon triangulation and an
+associated Sobolev trace family. The inlet and outlet use vertical arclength
+and oppositely directed horizontal normals.
+
 ## Not formalized
 
 * Existence in the energy solution class and the steady and periodic benchmark limits.
-* A construction of the step and obstacle trace families with the geometric face normals.
-  The circulation identity takes the step trace family and face normals as hypotheses.
+* The trace family and the boundary geometry of the obstacle channel.
 * A solution class for the discontinuous hot-wall data, and regularity at reentrant corners.
 * The classical-to-weak implication uses compatible $H^2$ velocity and $H^1$
   pressure representatives and actual componentwise $L^2$ time regularity.
@@ -1005,6 +1009,514 @@ theorem weakMeanVorticity_eq_circulation {Ω : Opens (FlowSpace 2)} {B : Boundar
 /-- The step domain as an open set for Sobolev velocities. -/
 def stepReferenceDomain : Opens (FlowSpace 2) := ⟨stepDomain, isOpen_stepDomain⟩
 
+section StepPolygon
+
+open EuclideanSpace
+
+local notation "V" => FlowSpace 2
+
+private theorem stepPlane_ext {x y : V} (h₀ : x 0 = y 0) (h₁ : x 1 = y 1) : x = y := by
+  apply WithLp.ofLp_injective 2
+  funext j
+  fin_cases j
+  · exact h₀
+  · exact h₁
+
+private def stepRay : Fin 5 → V :=
+  ![planeVector (-1) 0, planeVector (-1) 1, planeVector 5 1,
+    planeVector 5 (-1), planeVector 0 (-1)]
+
+private def stepTriangle (i : Fin 4) : Fin 3 → V :=
+  ![0, stepRay i.castSucc, stepRay i.succ]
+
+private def stepWeights (i : Fin 4) (x : V) : ℝ × ℝ :=
+  ![(-x 0 - x 1, x 1), ((5 * x 1 - x 0) / 6, (x 0 + x 1) / 6),
+    ((x 0 + 5 * x 1) / 10, (x 0 - 5 * x 1) / 10),
+    (x 0 / 5, -x 1 - x 0 / 5)] i
+
+private theorem stepWeights_add_smul (i : Fin 4) (s t : ℝ) :
+    stepWeights i (s • stepTriangle i 1 + t • stepTriangle i 2) = (s, t) := by
+  fin_cases i <;> apply Prod.ext <;>
+    norm_num [stepWeights, stepTriangle, stepRay, PiLp.add_apply, PiLp.smul_apply,
+      planeVector_zero_coord, planeVector_one_coord] <;> ring
+
+private theorem stepWeights_reconstruct (i : Fin 4) (x : V) :
+    (stepWeights i x).1 • stepTriangle i 1 + (stepWeights i x).2 • stepTriangle i 2 = x := by
+  fin_cases i <;> apply stepPlane_ext <;>
+    norm_num [stepWeights, stepTriangle, stepRay, PiLp.add_apply, PiLp.smul_apply,
+      planeVector_zero_coord, planeVector_one_coord] <;> ring
+
+private theorem step_mem_closedTriangle (i : Fin 4) (x : V) :
+    x ∈ closedTriangle (stepTriangle i 0) (stepTriangle i 1) (stepTriangle i 2) ↔
+      0 ≤ (stepWeights i x).1 ∧ 0 ≤ (stepWeights i x).2 ∧
+        (stepWeights i x).1 + (stepWeights i x).2 ≤ 1 := by
+  have hzero : stepTriangle i 0 = 0 := rfl
+  rw [mem_closedTriangle, hzero]
+  simp only [sub_zero, zero_add]
+  constructor
+  · rintro ⟨s, t, hs, ht, hst, rfl⟩
+    rw [stepWeights_add_smul]
+    exact ⟨hs, ht, hst⟩
+  · rintro ⟨hs, ht, hst⟩
+    exact ⟨_, _, hs, ht, hst, (stepWeights_reconstruct i x).symm⟩
+
+private theorem step_mem_openTriangle (i : Fin 4) (x : V) :
+    x ∈ openTriangle (stepTriangle i 0) (stepTriangle i 1) (stepTriangle i 2) ↔
+      0 < (stepWeights i x).1 ∧ 0 < (stepWeights i x).2 ∧
+        (stepWeights i x).1 + (stepWeights i x).2 < 1 := by
+  rw [openTriangle_eq_image_triangleAffine]
+  have hzero : stepTriangle i 0 = 0 := rfl
+  rw [hzero]
+  simp only [Set.mem_image, triangleAffine, sub_zero, zero_add]
+  constructor
+  · rintro ⟨z, hz, rfl⟩
+    rw [stepWeights_add_smul]
+    exact hz
+  · intro h
+    exact ⟨planeVector (stepWeights i x).1 (stepWeights i x).2,
+      by
+        change (0 < planeVector _ _ 0 ∧ 0 < planeVector _ _ 1 ∧
+          planeVector _ _ 0 + planeVector _ _ 1 < 1)
+        simpa only [planeVector_zero_coord, planeVector_one_coord] using h,
+      by simpa only [planeVector_zero_coord, planeVector_one_coord] using
+        stepWeights_reconstruct i x⟩
+
+private theorem stepTriangle_li (i : Fin 4) :
+    LinearIndependent ℝ ![stepTriangle i 1 - stepTriangle i 0,
+      stepTriangle i 2 - stepTriangle i 0] := by
+  rw [linearIndependent_pair_iff_inner_perp_ne_zero, inner_perp_eq]
+  fin_cases i <;>
+    norm_num [stepTriangle, stepRay, PiLp.sub_apply, planeVector_zero_coord, planeVector_one_coord]
+
+private theorem stepTriangle_subset (i : Fin 4) (x : V)
+    (hx : x ∈ openTriangle (stepTriangle i 0) (stepTriangle i 1) (stepTriangle i 2)) :
+    x ∈ stepReferenceDomain := by
+  rw [step_mem_openTriangle] at hx
+  change ((-1 < x 0 ∧ x 0 < 5) ∧ (-1 < x 1 ∧ x 1 < 1)) ∧ ¬ (x 0 ≤ 0 ∧ x 1 ≤ 0)
+  fin_cases i <;> dsimp [stepWeights] at hx <;> rcases hx with ⟨h1, h2, h3⟩ <;>
+    refine ⟨⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩, ?_⟩ <;>
+    rintro ⟨hx, hy⟩ <;> linarith
+
+private theorem stepTriangle_cover (x : V) (hx : x ∈ stepReferenceDomain) :
+    ∃ i : Fin 4, x ∈ closedTriangle (stepTriangle i 0) (stepTriangle i 1) (stepTriangle i 2) := by
+  change ((-1 < x 0 ∧ x 0 < 5) ∧ (-1 < x 1 ∧ x 1 < 1)) ∧ ¬ (x 0 ≤ 0 ∧ x 1 ≤ 0) at hx
+  rcases hx with ⟨⟨⟨hx₀, hx₁⟩, ⟨hy₀, hy₁⟩⟩, h⟩
+  by_cases h₀ : x 0 + x 1 ≤ 0 ∧ 0 ≤ x 1
+  · use 0
+    rw [step_mem_closedTriangle]
+    simp only [stepWeights, Matrix.cons_val_zero]
+    exact ⟨by linarith [h₀.1], h₀.2, by linarith⟩
+  by_cases h₁ : x 0 ≤ 5 * x 1
+  · have hy : 0 ≤ x 1 := by
+      by_contra! he
+      exact h ⟨by linarith, he.le⟩
+    have hxy := fun he : x 0 + x 1 ≤ 0 => h₀ ⟨he, hy⟩
+    use 1
+    rw [step_mem_closedTriangle]
+    norm_num [stepWeights]
+    exact ⟨by linarith, by linarith [lt_of_not_ge hxy], by linarith⟩
+  by_cases h₂ : -x 0 ≤ 5 * x 1
+  · use 2
+    rw [step_mem_closedTriangle]
+    norm_num [stepWeights]
+    exact ⟨by linarith, by linarith, by linarith⟩
+  · have hxpos : 0 ≤ x 0 := by
+      by_contra! he
+      exact h ⟨he.le, by linarith⟩
+    use 3
+    rw [step_mem_closedTriangle]
+    norm_num [stepWeights]
+    exact ⟨by linarith, by linarith, by linarith⟩
+
+private theorem stepTriangle_disjoint (i j : Fin 4) (hne : i ≠ j) :
+    Disjoint (openTriangle (stepTriangle i 0) (stepTriangle i 1) (stepTriangle i 2))
+      (openTriangle (stepTriangle j 0) (stepTriangle j 1) (stepTriangle j 2)) := by
+  apply Set.disjoint_left.mpr
+  intro x hi hj
+  rw [step_mem_openTriangle] at hi hj
+  fin_cases i <;> fin_cases j <;> try exact hne rfl
+  all_goals
+    dsimp [stepWeights] at hi hj
+    rcases hi with ⟨hi₁, hi₂, hi₃⟩
+    rcases hj with ⟨hj₁, hj₂, hj₃⟩
+    linarith
+
+private theorem smul_mem_segment_zero (p : V) {t : ℝ} (h₀ : 0 ≤ t) (h₁ : t ≤ 1) :
+    t • p ∈ segment ℝ (0 : V) p :=
+  ⟨1 - t, t, by linarith, h₀, by ring, by simp⟩
+
+private theorem stepTriangle_conforming (i j : Fin 4) (hne : i ≠ j) (x : V)
+    (hi : x ∈ closedTriangle (stepTriangle i 0) (stepTriangle i 1) (stepTriangle i 2))
+    (hj : x ∈ closedTriangle (stepTriangle j 0) (stepTriangle j 1) (stepTriangle j 2)) :
+    (∃ a b : Fin 3, x = stepTriangle i a ∧ stepTriangle i a = stepTriangle j b) ∨
+    (∃ a b a' b' : Fin 3, a ≠ b ∧ stepTriangle i a = stepTriangle j a' ∧
+      stepTriangle i b = stepTriangle j b' ∧
+      x ∈ segment ℝ (stepTriangle i a) (stepTriangle i b)) := by
+  rw [step_mem_closedTriangle] at hi hj
+  fin_cases i <;> fin_cases j <;> try exact (hne rfl).elim
+  all_goals
+    dsimp [stepWeights] at hi hj
+    rcases hi with ⟨hi₁, hi₂, hi₃⟩
+    rcases hj with ⟨hj₁, hj₂, hj₃⟩
+    first
+    | left
+      refine ⟨0, 0, ?_, rfl⟩
+      apply stepPlane_ext <;> change _ = (0 : ℝ) <;> linarith
+    | right
+      first
+      | refine ⟨0, 2, 0, 1, by decide, rfl, ?_, ?_⟩
+        · rfl
+      | refine ⟨0, 1, 0, 2, by decide, rfl, ?_, ?_⟩
+        · rfl
+      first
+      | change x ∈ segment ℝ 0 (stepRay 1)
+        have he : x = x 1 • stepRay 1 := by
+          apply stepPlane_ext
+          · norm_num [stepRay, PiLp.smul_apply]
+            linarith
+          · simp [stepRay, PiLp.smul_apply]
+        rw [he]
+        exact smul_mem_segment_zero _ (by linarith) (by linarith)
+      | change x ∈ segment ℝ 0 (stepRay 2)
+        have he : x = x 1 • stepRay 2 := by
+          apply stepPlane_ext
+          · norm_num [stepRay, PiLp.smul_apply]
+            linarith
+          · simp [stepRay, PiLp.smul_apply]
+        rw [he]
+        exact smul_mem_segment_zero _ (by linarith) (by linarith)
+      | change x ∈ segment ℝ 0 (stepRay 3)
+        have he : x = (-x 1) • stepRay 3 := by
+          apply stepPlane_ext
+          · norm_num [stepRay, PiLp.smul_apply]
+            linarith
+          · simp [stepRay, PiLp.smul_apply]
+        rw [he]
+        exact smul_mem_segment_zero _ (by linarith) (by linarith)
+
+/-- The step polygon is covered by a conforming fan of four triangles from
+its reentrant corner. The three radial interior edges are shared in full. -/
+def stepTriangulation : Triangulation stepReferenceDomain where
+  elems := Finset.univ.image stepTriangle
+  linearIndependent := by
+    intro T hT
+    obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hT
+    exact stepTriangle_li i
+  openTriangle_subset := by
+    intro T hT
+    obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hT
+    exact fun x => stepTriangle_subset i x
+  subset_iUnion := by
+    intro x hx
+    obtain ⟨i, hi⟩ := stepTriangle_cover x hx
+    exact Set.mem_iUnion₂.mpr ⟨stepTriangle i, Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩, hi⟩
+  disjoint := by
+    intro T hT T' hT' hne
+    obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hT
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp hT'
+    exact stepTriangle_disjoint i j (fun he => hne (congrArg stepTriangle he))
+  conforming := by
+    intro T hT T' hT' hne
+    obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hT
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp hT'
+    exact stepTriangle_conforming i j (fun he => hne (congrArg stepTriangle he))
+
+private def stepElem (i : Fin 4) : stepTriangulation.elems :=
+  ⟨stepTriangle i, Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩⟩
+
+private theorem stepElem_surjective : Function.Surjective stepElem := by
+  intro T
+  obtain ⟨i, -, hi⟩ := Finset.mem_image.mp T.property
+  exact ⟨i, Subtype.ext hi⟩
+
+private def stepVertex : Fin 6 → V :=
+  ![0, planeVector (-1) 0, planeVector (-1) 1, planeVector 5 1,
+    planeVector 5 (-1), planeVector 0 (-1)]
+
+private def stepVertexIndex (i : Fin 4) : Fin 3 → Fin 6 :=
+  ![![0, 1, 2], ![0, 2, 3], ![0, 3, 4], ![0, 4, 5]] i
+
+private theorem stepVertex_injective : Function.Injective stepVertex := by
+  intro i j h
+  have h₀ := congrArg (fun x : V => x 0) h
+  have h₁ := congrArg (fun x : V => x 1) h
+  fin_cases i <;> fin_cases j <;> try rfl
+  all_goals norm_num [stepVertex] at h₀
+  all_goals norm_num [stepVertex] at h₁
+
+private theorem stepTriangle_vertex (i : Fin 4) (a : Fin 3) :
+    stepTriangle i a = stepVertex (stepVertexIndex i a) := by
+  fin_cases i <;> fin_cases a <;> rfl
+
+private def stepBoundaryIndex (i : Fin 4) (a : Fin 3) : Prop :=
+  a = 1 ∨ (i = 0 ∧ a = 0) ∨ (i = 3 ∧ a = 2)
+
+private theorem stepBoundaryIndex_iff (i : Fin 4) (a : Fin 3) :
+    stepBoundaryIndex i a ↔ ∀ j : Fin 4, j ≠ i → ∀ b c : Fin 3,
+      ¬ (stepVertexIndex i a = stepVertexIndex j b ∧
+        stepVertexIndex i (a + 1) = stepVertexIndex j c) :=
+  (by decide : ∀ (i : Fin 4) (a : Fin 3),
+    (a = 1 ∨ (i = 0 ∧ a = 0) ∨ (i = 3 ∧ a = 2)) ↔
+      ∀ j : Fin 4, j ≠ i → ∀ b c : Fin 3,
+        ¬ (stepVertexIndex i a = stepVertexIndex j b ∧
+          stepVertexIndex i (a + 1) = stepVertexIndex j c)) i a
+
+private theorem stepElem_injective : Function.Injective stepElem := by
+  intro i j h
+  have h' : stepVertexIndex i 1 = stepVertexIndex j 1 := by
+    apply stepVertex_injective
+    rw [← stepTriangle_vertex i 1, ← stepTriangle_vertex j 1]
+    exact congrArg (fun T : stepTriangulation.elems => T.1 1) h
+  exact (by decide : ∀ i j : Fin 4,
+    stepVertexIndex i 1 = stepVertexIndex j 1 → i = j) i j h'
+
+private theorem stepBoundaryEdge_iff (i : Fin 4) (a : Fin 3) :
+    stepTriangulation.IsBoundaryEdge (stepElem i) a ↔ stepBoundaryIndex i a := by
+  rw [stepBoundaryIndex_iff]
+  constructor
+  · intro h j hj b c ⟨hb, hc⟩
+    apply h (stepElem j) (stepElem_injective.ne hj) b c
+    change stepTriangle i a = stepTriangle j b ∧ stepTriangle i (a + 1) = stepTriangle j c
+    simp only [stepTriangle_vertex, hb, hc, and_self]
+  · intro h T hT b c ⟨hb, hc⟩
+    obtain ⟨j, rfl⟩ := stepElem_surjective T
+    refine h j (fun he => hT (congrArg stepElem he)) b c ⟨?_, ?_⟩
+    · apply stepVertex_injective
+      rw [← stepTriangle_vertex i a, ← stepTriangle_vertex j b]
+      exact hb
+    · apply stepVertex_injective
+      rw [← stepTriangle_vertex i (a + 1), ← stepTriangle_vertex j c]
+      exact hc
+
+private theorem stepCoord_lineMap (p q : V) (t : ℝ) (i : Fin 2) :
+    (AffineMap.lineMap p q t) i = (1 - t) * p i + t * q i := by
+  rw [AffineMap.lineMap_apply_module]
+  rfl
+
+/-- No radial edge of the triangulation is a boundary slit. -/
+theorem stepTriangulation_noSlit : stepTriangulation.InteriorEdgesSubset := by
+  intro T a hT x hx
+  obtain ⟨i, rfl⟩ := stepElem_surjective T
+  rw [stepBoundaryEdge_iff] at hT
+  rw [openSegment_eq_image_lineMap] at hx
+  obtain ⟨t, ⟨ht₀, ht₁⟩, rfl⟩ := hx
+  change ((-1 < _ ∧ _ < 5) ∧ (-1 < _ ∧ _ < 1)) ∧ ¬ (_ ≤ 0 ∧ _ ≤ 0)
+  fin_cases i <;> fin_cases a <;> norm_num [stepBoundaryIndex] at hT
+  all_goals
+    simp only [stepCoord_lineMap]
+    norm_num [stepElem, stepTriangle, stepRay, Fin.reduceAdd]
+    grind
+
+/-- Physical arclength and the outward normal of the step polygon. -/
+def stepBoundaryData : BoundaryData stepReferenceDomain :=
+  stepTriangulation.boundaryData
+
+/-- The glued Sobolev trace on the step polygon, including its Green identities. -/
+def stepTraceFamily : stepBoundaryData.TraceFamily :=
+  stepTriangulation.traceFamily stepTriangulation_noSlit
+
+/-- The open inlet face of the step. -/
+def stepInlet : Set V := {x | x 0 = -1 ∧ x 1 ∈ Ioo (0 : ℝ) 1}
+
+/-- The open outlet face of the step, common to Chapters 3, 8 and 10. -/
+abbrev stepOutlet : Set V := example_10_1_3.spatial.naturalBoundary
+
+private theorem stepInlet_measurable : MeasurableSet stepInlet :=
+  ((EuclideanSpace.proj 0).continuous.measurable (measurableSet_singleton _)).inter
+    ((EuclideanSpace.proj 1).continuous.measurable measurableSet_Ioo)
+
+private theorem stepOutlet_measurable : MeasurableSet stepOutlet := by
+  change MeasurableSet ({x : V | x 0 = 5 ∧ x 1 ∈ Ioo (-1 : ℝ) 1})
+  exact ((EuclideanSpace.proj 0).continuous.measurable (measurableSet_singleton _)).inter
+    ((EuclideanSpace.proj 1).continuous.measurable measurableSet_Ioo)
+
+private theorem stepVertical_segment {a b : ℝ} (hab : a < b) (c : ℝ) :
+    openSegment ℝ (planeVector c a) (planeVector c b) =
+      {x : V | x 0 = c ∧ x 1 ∈ Ioo a b} := by
+  ext x
+  rw [openSegment_eq_image_lineMap]
+  constructor
+  · rintro ⟨t, ⟨ht₀, ht₁⟩, rfl⟩
+    have h₀ : 0 < t * (b - a) := mul_pos ht₀ (sub_pos.mpr hab)
+    have h₁ : 0 < (1 - t) * (b - a) := mul_pos (sub_pos.mpr ht₁) (sub_pos.mpr hab)
+    change _ = c ∧ _ < _ ∧ _ < _
+    simp only [stepCoord_lineMap, planeVector_zero_coord, planeVector_one_coord]
+    exact ⟨by ring, by linarith, by linarith⟩
+  · rintro ⟨h₀, h₁, h₂⟩
+    let t := (x 1 - a) / (b - a)
+    have ht₀ : 0 < t := div_pos (sub_pos.mpr h₁) (sub_pos.mpr hab)
+    have ht₁ : t < 1 := (div_lt_one (sub_pos.mpr hab)).2 (by linarith)
+    refine ⟨t, ⟨ht₀, ht₁⟩, stepPlane_ext ?_ ?_⟩
+    · simp only [stepCoord_lineMap, planeVector_zero_coord, h₀]
+      ring
+    · simp only [stepCoord_lineMap, planeVector_one_coord]
+      have ht : t * (b - a) = x 1 - a := div_mul_cancel₀ _ (sub_ne_zero.mpr hab.ne')
+      linarith
+
+private theorem stepInlet_segment :
+    stepInlet = openSegment ℝ ((stepElem 0).1 1) ((stepElem 0).1 (1 + 1)) := by
+  change stepInlet = openSegment ℝ (planeVector (-1) 0) (planeVector (-1) 1)
+  exact (stepVertical_segment (by norm_num) (-1)).symm
+
+private theorem stepOutlet_segment :
+    stepOutlet = openSegment ℝ ((stepElem 2).1 1) ((stepElem 2).1 (1 + 1)) := by
+  change {x : V | x 0 = 5 ∧ x 1 ∈ Ioo (-1 : ℝ) 1} =
+    openSegment ℝ (planeVector 5 1) (planeVector 5 (-1))
+  rw [openSegment_symm]
+  exact (stepVertical_segment (by norm_num) 5).symm
+
+private theorem stepFace_restrict {T : stepTriangulation.elems} {a : Fin 3}
+    (h : stepTriangulation.IsBoundaryEdge T a) {S : Set V}
+    (he : S = openSegment ℝ (T.1 a) (T.1 (a + 1))) :
+    stepBoundaryData.σ.restrict S = edgeMeasure (T.1 a) (T.1 (a + 1)) := by
+  ext A hA
+  change stepTriangulation.boundaryMeasure.restrict S A = _
+  rw [Measure.restrict_apply hA, Triangulation.boundaryMeasure, Measure.finsetSum_apply,
+    Finset.sum_eq_single_of_mem (T, a) (Triangulation.mem_boundaryEdges.mpr h)]
+  · rw [← Measure.restrict_apply hA, he,
+      Measure.restrict_eq_self_of_ae_mem
+        (ae_mem_openSegment (stepTriangulation.vertex_ne_vertex_add_one T a))]
+  · intro e hmem hne
+    have hd := Triangulation.openSegment_disjoint_of_isBoundaryEdge
+      (Triangulation.mem_boundaryEdges.mp hmem) h hne
+    apply measure_mono_null _ (edgeMeasure_compl_openSegment
+      (stepTriangulation.vertex_ne_vertex_add_one e.1 e.2))
+    exact fun _ hx hx' => Set.disjoint_left.mp hd hx' (he ▸ hx.2)
+
+/-- The surface measure on the inlet is its vertical segment arclength. -/
+theorem stepBoundary_inlet_arclength :
+    stepBoundaryData.σ.restrict stepInlet =
+      edgeMeasure (planeVector (-1) 0) (planeVector (-1) 1) :=
+  stepFace_restrict ((stepBoundaryEdge_iff 0 1).mpr (Or.inl rfl))
+    stepInlet_segment
+
+/-- The surface measure on the outlet is its vertical segment arclength. -/
+theorem stepBoundary_outlet_arclength :
+    stepBoundaryData.σ.restrict stepOutlet =
+      edgeMeasure (planeVector 5 (-1)) (planeVector 5 1) := by
+  rw [edgeMeasure_symm]
+  exact stepFace_restrict ((stepBoundaryEdge_iff 2 1).mpr (Or.inl rfl))
+    stepOutlet_segment
+
+private theorem stepVertical_length (c a b : ℝ) :
+    ‖planeVector c b - planeVector c a‖ = |b - a| := by
+  have he : planeVector c b - planeVector c a =
+      (b - a) • (EuclideanSpace.single 1 1 : V) := by
+    apply stepPlane_ext <;> simp [PiLp.sub_apply, PiLp.smul_apply]
+  rw [he, norm_smul]
+  simp [PiLp.norm_single, Real.norm_eq_abs]
+
+private theorem stepVertical_param_isometry (c a : ℝ) :
+    Isometry (fun s : ℝ => planeVector c (a + s)) := by
+  intro u v
+  rw [edist_dist, edist_dist, dist_eq_norm, dist_eq_norm, stepVertical_length,
+    Real.norm_eq_abs]
+  rw [add_sub_add_left_eq_sub]
+
+private theorem stepVertical_arclength {a b : ℝ} (hab : a < b) (c : ℝ) :
+    edgeMeasure (planeVector c a) (planeVector c b) =
+      (volume.restrict (Ioo (0 : ℝ) (b - a))).map (fun t => planeVector c (a + t)) := by
+  let d := b - a
+  let f := fun t : ℝ => planeVector c (a + t)
+  have hd : 0 < d := sub_pos.mpr hab
+  have hm : Measurable (fun t : ℝ => d * t) := measurable_const.mul measurable_id
+  have hf : Measurable f := (stepVertical_param_isometry c a).continuous.measurable
+  have hline : (AffineMap.lineMap (planeVector c a) (planeVector c b) : ℝ → V) =
+      f ∘ (fun t => d * t) := by
+    funext t
+    apply stepPlane_ext <;>
+      simp only [Function.comp_apply, f, d, stepCoord_lineMap, planeVector_zero_coord,
+        planeVector_one_coord] <;> ring
+  have hpre : (fun t : ℝ => d * t) ⁻¹' Icc (0 : ℝ) d = Icc 0 1 := by
+    ext t
+    change (0 ≤ d * t ∧ d * t ≤ d) ↔ (0 ≤ t ∧ t ≤ 1)
+    rw [mul_nonneg_iff_of_pos_left hd]
+    exact and_congr Iff.rfl (by simpa only [mul_one] using
+      (mul_le_mul_iff_right₀ hd : d * t ≤ d * 1 ↔ t ≤ 1))
+  have hmeasure : d.toNNReal • Measure.map (fun t : ℝ => d * t)
+        (volume.restrict (Icc (0 : ℝ) 1)) = volume.restrict (Ioo 0 d) := by
+    rw [← hpre, ← Measure.restrict_map hm measurableSet_Icc, ← Measure.restrict_smul]
+    have hv := Real.smul_map_volume_mul_left hd.ne'
+    rw [abs_of_pos hd] at hv
+    change ((ENNReal.ofReal d) • Measure.map (fun t : ℝ => d * t) volume).restrict
+      (Icc 0 d) = _
+    rw [hv, Measure.restrict_congr_set Ioo_ae_eq_Icc]
+  rw [edgeMeasure, stepVertical_length, abs_of_pos (sub_pos.mpr hab), hline,
+    ← Measure.map_map hf hm, ← Measure.map_smul _ hf.aemeasurable, hmeasure]
+
+/-- Inlet arclength is Lebesgue measure pushed forward by the vertical
+unit-speed parametrization on the interval of length one. -/
+theorem stepInlet_arclength_param :
+    stepBoundaryData.σ.restrict stepInlet =
+      (volume.restrict (Ioo (0 : ℝ) 1)).map (planeVector (-1)) := by
+  rw [stepBoundary_inlet_arclength, stepVertical_arclength (by norm_num : (0 : ℝ) < 1)]
+  simp only [sub_zero, zero_add]
+
+/-- Outlet arclength is Lebesgue measure pushed forward from the lower wall
+along the vertical unit-speed parametrization on the interval of length two. -/
+theorem stepOutlet_arclength_param :
+    stepBoundaryData.σ.restrict stepOutlet =
+      (volume.restrict (Ioo (0 : ℝ) 2)).map backwardFacingStepOutletPoint := by
+  rw [stepBoundary_outlet_arclength, stepVertical_arclength (by norm_num : (-1 : ℝ) < 1)]
+  have h : (fun t => planeVector 5 (-1 + t)) = backwardFacingStepOutletPoint := by
+    funext t
+    rw [backwardFacingStepOutletPoint, sub_eq_add_neg, add_comm t]
+  norm_num only [h, sub_neg_eq_add, one_add_one_eq_two]
+
+/-- The inlet outward normal points to the left. -/
+theorem stepNormal_inlet {x : V} (hx : x ∈ stepInlet) :
+    stepBoundaryData.ν x = planeVector (-1) 0 := by
+  have h := Triangulation.outwardNormal_eq_edgeNormal
+    ((stepBoundaryEdge_iff 0 1).mpr (Or.inl rfl)) (stepInlet_segment ▸ hx)
+  change stepBoundaryData.ν x =
+    edgeNormal (planeVector (-1) 0) (planeVector (-1) 1) 0 at h
+  rw [h]
+  apply stepPlane_ext <;>
+    norm_num [edgeNormal, inner_perp_eq, stepVertical_length, PiLp.sub_apply,
+      PiLp.neg_apply, PiLp.smul_apply]
+
+/-- The outlet outward normal points to the right. -/
+theorem stepNormal_outlet {x : V} (hx : x ∈ stepOutlet) :
+    stepBoundaryData.ν x = EuclideanSpace.single 0 1 := by
+  have h := Triangulation.outwardNormal_eq_edgeNormal
+    ((stepBoundaryEdge_iff 2 1).mpr (Or.inl rfl)) (stepOutlet_segment ▸ hx)
+  change stepBoundaryData.ν x = edgeNormal (planeVector 5 1) (planeVector 5 (-1)) 0 at h
+  rw [h]
+  apply stepPlane_ext <;>
+    norm_num [edgeNormal, inner_perp_eq, stepVertical_length, PiLp.sub_apply,
+      PiLp.neg_apply, PiLp.smul_apply]
+
+private theorem stepBoundary_ae_mem_inlet_of_x
+    : ∀ᵐ x ∂stepBoundaryData.σ, x 0 = -1 → x ∈ stepInlet := by
+  change ∀ᵐ x ∂stepTriangulation.boundaryMeasure, x 0 = -1 → x ∈ stepInlet
+  rw [Triangulation.boundaryMeasure, ae_finsetSum_measure_iff]
+  rintro ⟨T, a⟩ _
+  obtain ⟨i, rfl⟩ := stepElem_surjective T
+  filter_upwards [ae_mem_openSegment
+    (stepTriangulation.vertex_ne_vertex_add_one (stepElem i) a)] with x hx he
+  rw [openSegment_eq_image_lineMap] at hx
+  obtain ⟨t, ⟨ht₀, ht₁⟩, rfl⟩ := hx
+  change _ = -1 ∧ 0 < _ ∧ _ < 1
+  fin_cases i <;> fin_cases a <;>
+    norm_num [stepCoord_lineMap, stepElem, stepTriangle, stepRay, Fin.reduceAdd] at he
+  all_goals
+    norm_num [stepCoord_lineMap, stepElem, stepTriangle, stepRay, Fin.reduceAdd]
+    grind
+
+/-- The velocity trace restricted to the inlet arclength. -/
+def stepInletTrace :
+    StokesVelocity stepReferenceDomain →L[ℝ] StokesBoundaryValues
+      (stepBoundaryData.σ.restrict stepInlet) :=
+  stokesBoundaryTrace stepReferenceDomain stepTraceFamily stepInlet
+
+/-- The velocity trace restricted to the outlet arclength. -/
+def stepOutletTrace :
+    StokesVelocity stepReferenceDomain →L[ℝ] StokesBoundaryValues
+      (stepBoundaryData.σ.restrict stepOutlet) :=
+  stokesBoundaryTrace stepReferenceDomain stepTraceFamily stepOutlet
+
+end StepPolygon
+
 /-- **Equation (10.8)** of [elman2014finite]. A step velocity with the ramped
 trace has integrated vorticity equal to its vertical outlet trace. The trace
 family is for the step geometry. Its normal is rightward on the outlet and
@@ -1052,5 +1564,96 @@ theorem equation_10_8 {B : BoundaryData stepReferenceDomain} (T : B.TraceFamily)
   rw [weakMeanVorticity_eq_circulation T]
   change ∫ x, F x ∂B.σ = ∫ x in Γ, tr 1 x ∂B.σ
   rw [← integral_add_compl hm hFi, hN, hD, add_zero]
+
+section StepBoundaryIdentities
+
+local notation "V" => FlowSpace 2
+
+private theorem stepOutletTrace_ae (u : StokesVelocity stepReferenceDomain) (i : Fin 2) :
+    (stepOutletTrace u i : V → ℝ) =ᵐ[stepBoundaryData.σ.restrict stepOutlet]
+      (stepTraceFamily.traceL 2 ENNReal.ofNat_ne_top (u i) : V → ℝ) :=
+  Chapter01.poissonBoundaryTrace_ae_eq stepTraceFamily stepOutlet (u i)
+
+/-- The inlet trace has the prescribed ramped Poiseuille profile when the
+essential trace of the velocity agrees with the reference data. -/
+theorem stepInletTrace_reference (u : StokesVelocity stepReferenceDomain) (t : ℝ)
+    (htrace : ∀ i : Fin 2,
+      (stepTraceFamily.traceL 2 ENNReal.ofNat_ne_top (u i) : V → ℝ)
+        =ᵐ[stepBoundaryData.σ.restrict stepOutletᶜ] fun x => example_10_1_3.boundary t x i)
+    (i : Fin 2) :
+    (stepInletTrace u i : V → ℝ) =ᵐ[stepBoundaryData.σ.restrict stepInlet]
+      fun x => example_10_1_3.boundary t x i := by
+  have hsub : stepInlet ⊆ stepOutletᶜ := by
+    intro x hx hy
+    have h₀ : x 0 = -1 := hx.1
+    have h₁ : x 0 = 5 := hy.1
+    linarith
+  exact (Chapter01.poissonBoundaryTrace_ae_eq stepTraceFamily stepInlet (u i)).trans
+    (ae_mono (Measure.restrict_mono hsub le_rfl) (htrace i))
+
+/-- The physical inlet trace has peak one before multiplication by the
+rate-five time ramp. Its vertical component vanishes. -/
+theorem stepInletTrace_profile (u : StokesVelocity stepReferenceDomain) (t : ℝ)
+    (htrace : ∀ i : Fin 2,
+      (stepTraceFamily.traceL 2 ENNReal.ofNat_ne_top (u i) : V → ℝ)
+        =ᵐ[stepBoundaryData.σ.restrict stepOutletᶜ] fun x => example_10_1_3.boundary t x i)
+    (i : Fin 2) :
+    (stepInletTrace u i : V → ℝ) =ᵐ[stepBoundaryData.σ.restrict stepInlet]
+      fun x => (boundaryRamp 5 t • planeVector (4 * x 1 * (1 - x 1)) 0) i := by
+  filter_upwards [stepInletTrace_reference u t htrace i,
+    ae_restrict_mem stepInlet_measurable] with x hx hface
+  have ht : x 0 = -1 ∧ 0 ≤ x 1 ∧ x 1 ≤ 1 := ⟨hface.1, hface.2.1.le, hface.2.2.le⟩
+  simpa [TransientFlowReferenceData.boundary, equation_10_7, example_10_1_3,
+    backwardFacingStepData, example_3_1_2, ht] using hx
+
+/-- Equation (10.8) with the actual arclength trace of the triangulated step.
+Only the vertical component of the outlet trace contributes to circulation. -/
+theorem equation_10_8_step (u : StokesVelocity stepReferenceDomain) (t : ℝ)
+    (htrace : ∀ i : Fin 2,
+      (stepTraceFamily.traceL 2 ENNReal.ofNat_ne_top (u i) : V → ℝ)
+        =ᵐ[stepBoundaryData.σ.restrict stepOutletᶜ] fun x => example_10_1_3.boundary t x i) :
+    weakMeanVorticity stepReferenceDomain u =
+      ∫ x, stepOutletTrace u 1 x ∂stepBoundaryData.σ.restrict stepOutlet := by
+  have hface : ∀ᵐ x ∂stepBoundaryData.σ.restrict stepOutletᶜ,
+      x 0 = -1 → x ∈ stepInlet :=
+    ae_mono Measure.restrict_le_self stepBoundary_ae_mem_inlet_of_x
+  have hIn : ∀ᵐ x ∂stepBoundaryData.σ.restrict stepOutletᶜ,
+      x 0 = -1 → stepBoundaryData.ν x 1 = 0 :=
+    hface.mono fun x hx h => by rw [stepNormal_inlet (hx h), planeVector_one_coord]
+  have hOut : ∀ᵐ x ∂stepBoundaryData.σ.restrict stepOutlet,
+      stepBoundaryData.ν x = EuclideanSpace.single 0 1 :=
+    (ae_restrict_mem stepOutlet_measurable).mono fun _ hx => stepNormal_outlet hx
+  exact (equation_10_8 stepTraceFamily u t htrace hIn hOut).trans
+    (integral_congr_ae (stepOutletTrace_ae u 1).symm)
+
+/-- Outlet integration in the physical unit-speed coordinate, from the lower
+wall to the upper wall. The measure embedding also applies to Sobolev traces. -/
+theorem stepOutlet_integral_arclength (f : V → ℝ) :
+    (∫ x in stepOutlet, f x ∂stepBoundaryData.σ) =
+      ∫ y in (0 : ℝ)..2, f (backwardFacingStepOutletPoint y) := by
+  have hi : Isometry backwardFacingStepOutletPoint := by
+    have h : (fun t => planeVector 5 (-1 + t)) = backwardFacingStepOutletPoint := by
+      funext t
+      rw [backwardFacingStepOutletPoint, sub_eq_add_neg, add_comm t]
+    rw [← h]
+    exact stepVertical_param_isometry 5 (-1)
+  rw [stepOutlet_arclength_param, hi.isClosedEmbedding.integral_map,
+    intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 2)]
+  exact setIntegral_congr_set Ioo_ae_eq_Ioc
+
+/-- The Chapter 3 Stokes outlet pressure result on the physical arclength
+measure of the same step. The regularity assumptions concern the outlet. -/
+theorem stepStokes_outlet_pressure_integral {u : V → V} {p : V → ℝ}
+    {U : Set V} (hU : IsOpen U) (hu : ContDiffOn ℝ 1 u U)
+    (houtlet : ∀ y ∈ Icc (-1 : ℝ) 1, planeVector 5 y ∈ U)
+    (hs : StokesEquations stepDomain u p 0)
+    (hwall₀ : u (planeVector 5 (-1)) 1 = 0) (hwall₁ : u (planeVector 5 1) 1 = 0)
+    (htraction : ∀ y ∈ Ioo (-1 : ℝ) 1, planarPartial 0 (fun x => u x 0)
+      (planeVector 5 y) - p (planeVector 5 y) = 0) :
+    (∫ x in stepOutlet, p x ∂stepBoundaryData.σ) = 0 := by
+  rw [stepOutlet_integral_arclength p]
+  exact step_outlet_pressureMean hU hu houtlet hs hwall₀ hwall₁ htraction
+
+end StepBoundaryIdentities
 
 end ElmanSilvesterWathen.Chapter10
