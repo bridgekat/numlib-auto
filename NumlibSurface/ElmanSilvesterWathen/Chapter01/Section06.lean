@@ -17,11 +17,16 @@ definite under the homogeneous essential coercivity condition. The concrete tria
 and parallelogram mass blocks are bounded above and below by multiples of their
 diagonals, and the same bounds pass through assembly.
 
+For conforming P₁ triangles and axis-aligned Q₁ rectangles, the actual
+assembled mass is equivalent to the scaled coefficient norm under uniform
+shape and vertex incidence bounds. The same inequalities apply to the principal
+block on the free nodes.
+
 ## Not formalized
 
-* Verifying local shape and support assumptions for global nodal bases is left
-  to their conforming mesh constructions. The shape-regular and quasi-uniform
-  estimates and the higher-order and three-dimensional bounds are pending.
+* Deriving the uniform incidence caps from shape and conformity, higher-order
+  and three-dimensional bounds, and the corresponding stiffness estimates
+  remain open.
 * The explicit uniform square-grid assembly, complete sine spectrum and exact
   extrema appear in `ElmanSilvesterWathen.Chapter02.uniformSquareQ1Spectrum` and
   its companion results. The geometric identification with a conforming Sobolev
@@ -580,5 +585,535 @@ theorem MassDiagonalBounds.of_entrywise_diag {I : Type*} [Fintype I] [DecidableE
     exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (hhi i) (sq_nonneg _)
   exact ⟨by simpa only [mul_assoc] using (mul_le_mul_of_nonneg_left ha hc).trans (hQ x).1,
     by simpa only [mul_assoc] using (hQ x).2.trans (mul_le_mul_of_nonneg_left hb hC)⟩
+
+
+section PlanarMassScaling
+
+variable {E I : Type*} [Fintype E] [Fintype I] [DecidableEq I]
+variable {K : E → Type*} [∀ e, Fintype (K e)]
+
+/-- Number of cell slots carrying a given global node. For injective connectivity
+this is the number of incident cells. Prescribed nodes may be omitted from the slots. -/
+noncomputable def poissonNodeIncidence (ip : ∀ e, K e → I) (i : I) : ℝ :=
+  ∑ e, ∑ j : K e, if ip e j = i then 1 else 0
+
+private theorem sum_local_coefficient_sq (ip : ∀ e, K e → I) (x : I → ℝ) :
+    (∑ e, (x ∘ ip e) ⬝ᵥ (x ∘ ip e)) = ∑ i, poissonNodeIncidence ip i * (x i * x i) := by
+  classical
+  simp only [poissonNodeIncidence, Finset.sum_mul, Finset.sum_comm (s := (Finset.univ : Finset I))
+    (t := (Finset.univ : Finset E)) (f := fun i e => ∑ j : K e, (if ip e j = i then (1 : ℝ)
+      else 0) * (x i * x i))]
+  apply Finset.sum_congr rfl
+  intro e _
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp [ite_mul]
+
+private theorem mass_scaling_scatter (ip : ∀ e, K e → I)
+    (M : ∀ e, Matrix (K e) (K e) ℝ) {l u N : ℝ} (hl : 0 ≤ l) (hu : 0 ≤ u)
+    (hN : ∀ i, 1 ≤ poissonNodeIncidence ip i ∧ poissonNodeIncidence ip i ≤ N)
+    (hM : ∀ e (y : K e → ℝ), l * (y ⬝ᵥ y) ≤ y ⬝ᵥ (M e *ᵥ y) ∧
+      y ⬝ᵥ (M e *ᵥ y) ≤ u * (y ⬝ᵥ y)) (x : I → ℝ) :
+    let Q := ∑ e, connectivity (ip e) * M e * (connectivity (ip e))ᵀ
+    l * (x ⬝ᵥ x) ≤ x ⬝ᵥ (Q *ᵥ x) ∧ x ⬝ᵥ (Q *ᵥ x) ≤ (u * N) * (x ⬝ᵥ x) := by
+  dsimp only
+  simp only [Matrix.sum_mulVec, dotProduct_sum, scatter_mass_quadratic]
+  have hcount₀ : (x ⬝ᵥ x) ≤ ∑ e, (x ∘ ip e) ⬝ᵥ (x ∘ ip e) := by
+    rw [sum_local_coefficient_sq, dotProduct]
+    exact Finset.sum_le_sum fun i _ => by
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right (hN i).1 (mul_self_nonneg (x i))
+  have hcount₁ : (∑ e, (x ∘ ip e) ⬝ᵥ (x ∘ ip e)) ≤ N * (x ⬝ᵥ x) := by
+    rw [sum_local_coefficient_sq, dotProduct, Finset.mul_sum]
+    exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (hN i).2 (mul_self_nonneg (x i))
+  refine ⟨(mul_le_mul_of_nonneg_left hcount₀ hl).trans ?_,
+    le_trans ?_ (by simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hcount₁ hu)⟩
+  · rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun e _ => (hM e (x ∘ ip e)).1
+  · rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun e _ => (hM e (x ∘ ip e)).2
+
+omit [Fintype I] in
+/-- Every node in the image of the cell connectivity is counted at least once. -/
+theorem one_le_poissonNodeIncidence (ip : ∀ e, K e → I) (i : I) (h : ∃ e j, ip e j = i) :
+    1 ≤ poissonNodeIncidence ip i := by
+  classical
+  obtain ⟨e, j, hj⟩ := h
+  unfold poissonNodeIncidence
+  calc
+    1 = (if ip e j = i then (1 : ℝ) else 0) := by simp [hj]
+    _ ≤ ∑ k : K e, if ip e k = i then (1 : ℝ) else 0 :=
+      Finset.single_le_sum (f := fun k : K e => if ip e k = i then (1 : ℝ) else 0)
+        (fun k _ => by split_ifs <;> norm_num) (Finset.mem_univ j)
+    _ ≤ _ := Finset.single_le_sum (f := fun t : E => ∑ k : K t, if ip t k = i then (1 : ℝ) else 0)
+      (fun t _ => Finset.sum_nonneg fun k _ => by
+      split_ifs <;> norm_num) (Finset.mem_univ e)
+
+/-- The exact local bounds for the physical affine $P_1$ nodal Gram matrix. -/
+theorem triangleP1Mass_scaling (A B C : FlowSpace 2)
+    (h : LinearIndependent ℝ ![B - A, C - A]) (x : Fin 3 → ℝ) :
+    (|(triangleJacobian A B C).det| / 24) * (x ⬝ᵥ x) ≤ x ⬝ᵥ (triangleP1Mass A B C h *ᵥ x) ∧
+    x ⬝ᵥ (triangleP1Mass A B C h *ᵥ x) ≤ (|(triangleJacobian A B C).det| / 6) * (x ⬝ᵥ x) := by
+  have hd (i : Fin 3) : (triangleP1Mass A B C h).diag i = |(triangleJacobian A B C).det| / 12 := by
+    simp [Matrix.diag, triangleP1Mass_apply]
+    ring
+  have hx : x ⬝ᵥ (diagonal (triangleP1Mass A B C h).diag *ᵥ x) =
+      (|(triangleJacobian A B C).det| / 12) * (x ⬝ᵥ x) := by
+    simp only [mulVec_diagonal, hd, dotProduct, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+  obtain ⟨hl, hu⟩ := triangleP1Mass_diagonalBounds A B C h x
+  rw [hx] at hl hu
+  constructor
+  · convert hl using 1
+    ring
+  · convert hu using 1
+    ring
+
+end PlanarMassScaling
+
+section TriangleMassScaling
+
+open Approximation.SimplexLagrange EuclideanSpace MvPolynomial
+
+variable {D : Opens (FlowSpace 2)} (T : Triangulation D)
+
+private noncomputable abbrev p1MassNode := TriangleGlobalNode T (conformingTriangleP1 T).node
+
+private noncomputable def massOnlyTrianglePartition : PoissonElementPartition D 0 T.elems :=
+  PoissonElementPartition.ofTriangulation T (fun _ => ∅) (fun _ => Set.empty_subset _)
+    (fun _ => MeasurableSet.empty) (by simp) (by simp [Pairwise, AEDisjoint])
+
+private theorem triangleNodalBasis_fn (e : T.elems) (i : Fin 3) :
+    SobolevMultiIndex.fn ((globalNodalBasis (conformingTriangleP1 T))
+      (triangleGlobalNode T (conformingTriangleP1 T).node e i) : SobolevEuclidean 2 1 2 D)
+      =ᵐ[volume.restrict (T.K e)]
+      triangleMappedPolynomial (e.1 0) (e.1 1) (e.1 2) (T.li e) (bary i) := by
+  refine ((T.fn_ae_eq_polySpaceRep 2
+    (globalNodalBasis (conformingTriangleP1 T) (triangleGlobalNode T (conformingTriangleP1 T).node e i))).filter_mono
+    (MeasureTheory.ae_mono (MeasureTheory.Measure.restrict_mono (T.K_subset e) le_rfl))).trans ?_
+  filter_upwards [ae_restrict_mem (T.Kopens e).isOpen.measurableSet] with x hx
+  rw [globalNodalBasis_on_incident_cell (conformingTriangleP1 T) e i
+    (T.K_subset_closedK e hx)]
+  change baryCoord i ((T.linearPart e).symm (x - e.1 0)) =
+    evalBasis (basisFun (Fin 2) ℝ).toBasis (bary i) ((T.linearPart e).symm (x - e.1 0))
+  simp only [evalBasis_basisFun]
+  fin_cases i
+  · change _ = eval (fun j => ((T.linearPart e).symm (x - e.1 0)) j) (1 - ∑ j : Fin 2, X j)
+    simp [baryCoord, Fin.sum_univ_two]
+    ring
+  · change _ = eval _ (X (0 : Fin 2))
+    rw [eval_X]
+    rfl
+  · change _ = eval _ (X (1 : Fin 2))
+    rw [eval_X]
+    rfl
+
+private theorem triangleP1Mass_cell (e : T.elems) :
+    poissonElementMass (massOnlyTrianglePartition T) (globalNodalBasis (conformingTriangleP1 T))
+      (triangleGlobalNode T (conformingTriangleP1 T).node) e =
+    triangleP1Mass (e.1 0) (e.1 1) (e.1 2) (T.li e) := by
+  ext i j
+  rw [poissonElementMass_apply]
+  apply integral_congr_ae
+  exact (triangleNodalBasis_fn T e i).mul (triangleNodalBasis_fn T e j)
+
+open scoped Classical in
+/-- The conforming triangular $P_1$ mass matrix is the scatter sum of the actual
+physical barycentric element Gram matrices. -/
+theorem poissonP1Mass_assembly :
+    poissonMassMatrix (globalNodalBasis (conformingTriangleP1 T)) =
+      ∑ e : T.elems,
+        connectivity (triangleGlobalNode T (conformingTriangleP1 T).node e) *
+        triangleP1Mass (e.1 0) (e.1 1) (e.1 2) (T.li e) *
+        (connectivity (triangleGlobalNode T (conformingTriangleP1 T).node e))ᵀ := by
+  rw [assemblePoissonMassMatrix (massOnlyTrianglePartition T) _
+    (triangleGlobalNode T (conformingTriangleP1 T).node)
+    (triangleGlobalNode_injective (conformingTriangleP1 T))
+    (fun e i hi => globalNodalBasis_ae_eq_zero_on_cell (conformingTriangleP1 T) i e hi)]
+  simp_rw [triangleP1Mass_cell]
+
+private theorem triangle_det_size_bounds (e : T.elems) {θ : ℝ} (hθ : 0 ≤ θ)
+    (ha : θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex T e)) :
+    Real.sin θ * (Metric.diam (T.K e)) ^ 2 / 2 ≤
+      |(triangleJacobian (e.1 0) (e.1 1) (e.1 2)).det| ∧
+    |(triangleJacobian (e.1 0) (e.1 1) (e.1 2)).det| ≤ (Metric.diam (T.K e)) ^ 2 := by
+  let Δ := poissonTriangleSimplex T e
+  have harea : |(triangleJacobian (e.1 0) (e.1 1) (e.1 2)).det| = 2 * poissonTriangleArea Δ :=
+    triangleJacobian_area _ _ _ (T.li e)
+  have hle := poissonTriangleMinAngle_le_pi_div_three Δ
+  have hs : Real.sin θ ≤ Real.sin (poissonTriangleMinAngle Δ) :=
+    Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos])
+      (hle.trans (by linarith [Real.pi_pos])) ha
+  obtain ⟨hl, hu⟩ := proposition_1_14 Δ
+  rw [poissonTriangleSize_eq_diam_K T e] at hl hu
+  rw [harea]
+  constructor
+  · nlinarith [mul_le_mul_of_nonneg_right hs (sq_nonneg (Metric.diam (T.K e)))]
+  · nlinarith [mul_le_mul_of_nonneg_left (Real.sin_le_one (poissonTriangleMinAngle Δ))
+      (sq_nonneg (Metric.diam (T.K e)))]
+
+open scoped Classical in
+/-- Proposition 1.30 for a conforming planar $P_1$ triangulation. The common
+angle floor and incidence cap can be held fixed over a mesh family. Here
+`hmin` is any nonnegative lower bound on the cell diameters. -/
+theorem proposition_1_30_p1 {θ hmin N : ℝ}
+    (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 3) (hmin₀ : 0 ≤ hmin)
+    (hsize : ∀ e : T.elems, hmin ≤ Metric.diam (T.K e))
+    (hangle : ∀ e : T.elems, θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex T e))
+    (hN : ∀ i : p1MassNode T,
+      poissonNodeIncidence (triangleGlobalNode T (conformingTriangleP1 T).node) i ≤ N)
+    (x : p1MassNode T → ℝ) :
+    let Q := poissonMassMatrix (globalNodalBasis (conformingTriangleP1 T))
+    (Real.sin θ / 48) * hmin ^ 2 * (x ⬝ᵥ x) ≤ x ⬝ᵥ (Q *ᵥ x) ∧
+    x ⬝ᵥ (Q *ᵥ x) ≤ (N / 6) * T.meshSize ^ 2 * (x ⬝ᵥ x) := by
+  have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [Real.pi_pos])
+  let ip := triangleGlobalNode T (conformingTriangleP1 T).node
+  have hN₀ (i : p1MassNode T) : 1 ≤ poissonNodeIncidence ip i := by
+    obtain ⟨⟨e, j⟩, h⟩ := i.property
+    exact one_le_poissonNodeIncidence ip i ⟨e, j, Subtype.ext h⟩
+  dsimp only
+  rw [poissonP1Mass_assembly]
+  have hb := mass_scaling_scatter ip
+    (fun e => triangleP1Mass (e.1 0) (e.1 1) (e.1 2) (T.li e))
+    (l := (Real.sin θ / 48) * hmin ^ 2) (u := T.meshSize ^ 2 / 6)
+    (by positivity) (by positivity) (fun i => ⟨hN₀ i, hN i⟩) ?_ x
+  · dsimp [ip] at hb
+    exact ⟨hb.1, hb.2.trans_eq (by ring)⟩
+  · intro e y
+    obtain ⟨hl, hu⟩ := triangle_det_size_bounds T e hθ.le (hangle e)
+    obtain ⟨hyl, hyu⟩ := triangleP1Mass_scaling _ _ _ (T.li e) y
+    have hy : 0 ≤ y ⬝ᵥ y := Finset.sum_nonneg fun i _ => mul_self_nonneg (y i)
+    refine ⟨(mul_le_mul_of_nonneg_right ?_ hy).trans hyl, hyu.trans
+      (mul_le_mul_of_nonneg_right ?_ hy)⟩
+    · nlinarith [mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hmin₀ (hsize e) 2) hs.le]
+    · linarith [pow_le_pow_left₀ Metric.diam_nonneg (T.diam_le_meshSize e) 2]
+
+end TriangleMassScaling
+
+section RectangleMassScaling
+
+open Approximation EuclideanSpace Set
+
+local notation "Plane" => FlowSpace 2
+
+private noncomputable def rectangleMassShape (R : PoissonRectangle) (i : Fin 4) (x : Plane) : ℝ :=
+  quadrilateralShape i (fun k => R.linearPart.symm (x - R.center) k)
+
+private theorem rectangle_interp_sum (R : PoissonRectangle) (u : Plane → ℝ) (x : Plane) :
+    R.interpolate u x = ∑ j : Fin 4, rectangleMassShape R j x * u (R.vertex j) := by
+  let e := Equiv.ofBijective quadrilateralVertexIndex (by decide)
+  have hv (j : Fin 4) : R.vertex j =
+      R.linearPart (poissonReferenceTensorNode q1Axis (quadrilateralVertexIndex j)) + R.center := rfl
+  simpa only [PoissonRectangle.interpolate, PoissonRectangle.tensorInterpolate, Function.comp_apply,
+    poissonReferenceTensor, Approximation.nodalInterp_apply, rectangleMassShape, quadrilateralShape,
+    hv, PoissonRectangle.pullback, smul_eq_mul,
+    Equiv.ofBijective_apply, e] using
+    (e.sum_comp (fun i => TensorLagrange.shape q1Axis i
+      (fun k => R.linearPart.symm (x - R.center) k) *
+      u (R.linearPart (poissonReferenceTensorNode q1Axis i) + R.center))).symm
+
+private theorem rectangle_vertex_injective (R : PoissonRectangle) :
+    Function.Injective R.vertex := by
+  intro i j h
+  have hnode := R.linearPart.injective (add_right_cancel h)
+  apply (show Function.Injective quadrilateralVertexIndex from by decide)
+  funext k
+  apply q1Axis_injective
+  exact congrArg (fun x : Plane => x k) hnode
+
+private theorem reference_open_mass_integral (i j : Fin 4) :
+    (∫ x in (poissonReferenceSquare : Set Plane),
+      quadrilateralShape i (fun k => x k) * quadrilateralShape j (fun k => x k)) =
+      ∏ a : Fin 2, ((if quadrilateralVertexIndex i a = quadrilateralVertexIndex j a then 2 else 1) / 3 : ℝ) := by
+  let o := Set.univ.pi (fun _ : Fin 2 => Ioo (-1 : ℝ) 1)
+  have he : (poissonReferenceSquare : Set Plane) = WithLp.ofLp ⁻¹' o := by
+    ext x
+    change x ∈ (EuclideanSpace.rect (-1) 1 (-1) 1 : Set Plane) ↔ x.ofLp ∈ o
+    simp only [o, Set.mem_pi, Set.mem_univ, true_implies, Fin.forall_fin_two, Set.mem_Ioo, and_assoc]
+    exact EuclideanSpace.mem_rect
+  have hc : quadrilateralReferenceSquare = Set.univ.pi (fun _ : Fin 2 => Icc (-1 : ℝ) 1) := by
+    ext x
+    exact ⟨fun hx => Set.mem_pi.mpr fun a _ => hx a,
+      fun hx a => Set.mem_pi.mp hx a (Set.mem_univ a)⟩
+  rw [he]
+  let e := (MeasurableEquiv.toLp 2 (Fin 2 → ℝ)).symm
+  have hi := (PiLp.volume_preserving_ofLp (Fin 2)).setIntegral_preimage_emb e.measurableEmbedding
+    (fun x => quadrilateralShape i x * quadrilateralShape j x) o
+  change (∫ x in WithLp.ofLp ⁻¹' o, _) = _
+  rw [hi, setIntegral_congr_set (show o =ᵐ[volume] quadrilateralReferenceSquare from by
+    rw [hc]
+    exact Measure.pi_Ioo_ae_eq_pi_Icc), referenceQ1Mass_entry]
+
+/-- The cell mass of an axis-aligned rectangle, in cyclic corner order. -/
+noncomputable def rectangleQ1Mass (R : PoissonRectangle) : Matrix (Fin 4) (Fin 4) ℝ :=
+  Matrix.of fun i j => ∫ x in (R.cell : Set Plane), rectangleMassShape R i x * rectangleMassShape R j x
+
+/-- The diagonal, side, and opposite-corner entries of the rectangular
+mass matrix are respectively four, two, and one times the cell area divided by 36. -/
+theorem rectangleQ1Mass_eq (R : PoissonRectangle) :
+    rectangleQ1Mass R = (R.width * R.height / 36) •
+      !![4, 2, 1, 2; 2, 4, 2, 1; 1, 2, 4, 2; 2, 1, 2, 4] := by
+  have hx := R.width_pos
+  have hy := R.height_pos
+  have hder (x : Plane) (_ : x ∈ (poissonReferenceSquare : Set Plane)) :
+      HasFDerivWithinAt (fun x => R.linearPart x + R.center) R.linearPart.toContinuousLinearMap
+        (poissonReferenceSquare : Set Plane) x :=
+    (R.linearPart.toContinuousLinearMap.hasFDerivAt.add_const R.center).hasFDerivWithinAt
+  have hinj : Function.Injective (fun x => R.linearPart x + R.center) :=
+    fun _ _ h => R.linearPart.injective (add_right_cancel h)
+  ext i j
+  change (∫ x in (R.cell : Set Plane), _) = _
+  rw [← R.image_ref, integral_image_eq_integral_abs_det_fderiv_smul volume
+    poissonReferenceSquare.isOpen.measurableSet hder hinj.injOn]
+  have hdet : LinearMap.det (R.linearPart.toContinuousLinearMap : Plane →ₗ[ℝ] Plane) =
+      R.width / 2 * (R.height / 2) := rectangle_linearPart_det R
+  have hp : 0 < R.width / 2 * (R.height / 2) := by positivity
+  simp only [hdet, abs_of_pos hp, smul_eq_mul,
+    rectangleMassShape, add_sub_cancel_right, ContinuousLinearEquiv.symm_apply_apply]
+  rw [integral_const_mul, reference_open_mass_integral]
+  fin_cases i <;> fin_cases j <;>
+    norm_num [Fin.prod_univ_two, quadrilateralVertexIndex] <;> ring
+
+/-- The area-scaled lower and upper quadratic bounds of the rectangular
+local mass block used in Problem 1.35. -/
+theorem rectangleQ1Mass_scaling (R : PoissonRectangle) (x : Fin 4 → ℝ) :
+    (R.width * R.height / 36) * (x ⬝ᵥ x) ≤ x ⬝ᵥ (rectangleQ1Mass R *ᵥ x) ∧
+    x ⬝ᵥ (rectangleQ1Mass R *ᵥ x) ≤ (R.width * R.height / 4) * (x ⬝ᵥ x) := by
+  have hd : 0 ≤ R.width * R.height / 36 := by have := R.width_pos; have := R.height_pos; positivity
+  rw [rectangleQ1Mass_eq, smul_mulVec, dotProduct_smul, smul_eq_mul]
+  have hbase :
+      x ⬝ᵥ x ≤ x ⬝ᵥ ((!![4, 2, 1, 2; 2, 4, 2, 1; 1, 2, 4, 2; 2, 1, 2, 4] :
+        Matrix (Fin 4) (Fin 4) ℝ) *ᵥ x) ∧
+      x ⬝ᵥ ((!![4, 2, 1, 2; 2, 4, 2, 1; 1, 2, 4, 2; 2, 1, 2, 4] :
+        Matrix (Fin 4) (Fin 4) ℝ) *ᵥ x) ≤ 9 * (x ⬝ᵥ x) := by
+    constructor <;> simp [dotProduct, Matrix.mulVec, Fin.sum_univ_four] <;>
+      nlinarith [sq_nonneg (x 0 + x 1 + x 2 + x 3), sq_nonneg (x 0 - x 2),
+        sq_nonneg (x 1 - x 3), sq_nonneg (x 0 - x 1 + x 2 - x 3)]
+  refine ⟨mul_le_mul_of_nonneg_left hbase.1 hd, (mul_le_mul_of_nonneg_left hbase.2 hd).trans_eq ?_⟩
+  ring
+
+variable {D : Opens Plane} {E : Type*} [Fintype E] (M : PoissonRectangleQ1Mesh D E)
+
+attribute [local instance] PoissonRectangleQ1Mesh.vertexFintype
+
+/-- The conforming rectangular $Q_1$ basis indexed by its common physical corners. -/
+noncomputable def poissonQ1MassBasis : Module.Basis M.Vertex ℝ M.q1Space := by
+  classical
+  exact Module.Basis.ofEquivFun M.q1NodalInterpolation.symm
+
+/-- The physical local-to-global vertex map for the rectangular mass matrix. -/
+noncomputable def poissonQ1MassNode (e : E) (j : Fin 4) : M.Vertex :=
+  ⟨(M.cells e).vertex j, ⟨(e, j), rfl⟩⟩
+
+omit [Fintype E] in
+private theorem rectangleMassNode_injective (e : E) : Function.Injective (poissonQ1MassNode M e) :=
+  fun _ _ h => rectangle_vertex_injective _ (congrArg Subtype.val h)
+
+private noncomputable def massOnlyRectanglePartition : PoissonElementPartition D 0 E where
+  cell e := (M.cells e).cell
+  cell_le := M.cell_le
+  volume_cover := M.ae_union
+  volume_disjoint := M.pairwise_disjoint.aedisjoint
+  neumann := fun _ => ∅
+  neumann_subset_frontier := fun _ => Set.empty_subset _
+  neumann_measurable := fun _ => MeasurableSet.empty
+  neumann_cover := by simp
+  neumann_disjoint := by simp [Pairwise, AEDisjoint]
+
+open scoped Classical in
+private theorem rectangleNodalBasis_fn (e : E) (i : M.Vertex) :
+    SobolevMultiIndex.fn (poissonQ1MassBasis M i : SobolevEuclidean 2 1 2 D)
+      =ᵐ[volume.restrict ((M.cells e).cell : Set Plane)]
+    fun x => ∑ j : Fin 4, rectangleMassShape (M.cells e) j x *
+      (Pi.single i 1 : M.Vertex → ℝ) (poissonQ1MassNode M e j) := by
+  rw [poissonQ1MassBasis, Module.Basis.coe_ofEquivFun, LinearEquiv.symm_symm]
+  obtain ⟨v, hv, hfn, hnodes⟩ := M.q1NodalInterpolation_hasRepresentative (Pi.single i 1)
+  obtain ⟨u, hu⟩ := (M.q1NodalInterpolation (Pi.single i 1)).property
+  change M.q1Interp u = (M.q1NodalInterpolation (Pi.single i 1)).val at hu
+  have hrep : M.glued u =ᵐ[volume.restrict (D : Set Plane)] v :=
+    (M.fn_q1Interp u).symm.trans (hu.symm ▸ hfn)
+  have he := (M.continuousOn_glued u).eqOn_closure_of_ae_eq D.isOpen hv hrep
+  have hn (j : Fin 4) : u ((M.cells e).vertex j) =
+      (Pi.single i 1 : M.Vertex → ℝ) (poissonQ1MassNode M e j) := by
+    have hx := closure_mono (M.cell_le e) ((M.cells e).vertex_mem_closure_cell j)
+    exact (M.glued_vertex u e j).symm.trans ((he hx).trans (hnodes (poissonQ1MassNode M e j)))
+  refine (hu ▸ M.fn_q1Interp_on_cell u e).trans ?_
+  apply Filter.Eventually.of_forall
+  intro x
+  rw [rectangle_interp_sum]
+  simp_rw [hn]
+
+open scoped Classical in
+private theorem rectangleNodalBasis_incident (e : E) (j : Fin 4) :
+    SobolevMultiIndex.fn (poissonQ1MassBasis M (poissonQ1MassNode M e j) :
+      SobolevEuclidean 2 1 2 D) =ᵐ[volume.restrict ((M.cells e).cell : Set Plane)]
+    rectangleMassShape (M.cells e) j := by
+  refine (rectangleNodalBasis_fn M e _).trans (Filter.Eventually.of_forall fun x => ?_)
+  dsimp only
+  rw [Finset.sum_eq_single j]
+  · simp
+  · intro k _ hk
+    simp [Pi.single_eq_of_ne (fun he => hk (rectangleMassNode_injective M e he))]
+  · simp
+
+open scoped Classical in
+private theorem rectangleNodalBasis_omitted (e : E) (i : M.Vertex)
+    (hi : i ∉ Set.range (poissonQ1MassNode M e)) :
+    SobolevMultiIndex.fn (poissonQ1MassBasis M i : SobolevEuclidean 2 1 2 D)
+      =ᵐ[volume.restrict ((M.cells e).cell : Set Plane)] 0 := by
+  refine (rectangleNodalBasis_fn M e i).trans (Filter.Eventually.of_forall fun x => ?_)
+  exact Finset.sum_eq_zero fun j _ => by
+    simp [Pi.single_eq_of_ne (show poissonQ1MassNode M e j ≠ i from fun h => hi ⟨j, h⟩)]
+
+open scoped Classical in
+/-- The physical rectangular nodal Gram matrix is the scatter sum of cell masses. -/
+theorem poissonQ1Mass_assembly :
+    poissonMassMatrix (poissonQ1MassBasis M) =
+      ∑ e, connectivity (poissonQ1MassNode M e) * rectangleQ1Mass (M.cells e) *
+        (connectivity (poissonQ1MassNode M e))ᵀ := by
+  rw [assemblePoissonMassMatrix (massOnlyRectanglePartition M) _ (poissonQ1MassNode M)
+    (rectangleMassNode_injective M) (rectangleNodalBasis_omitted M)]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  congr 1
+  congr 1
+  ext i j
+  rw [poissonElementMass_apply]
+  apply integral_congr_ae
+  exact (rectangleNodalBasis_incident M e i).mul (rectangleNodalBasis_incident M e j)
+
+private theorem rectangle_area_size_bounds (R : PoissonRectangle) {β : ℝ} (hβ : 0 < β)
+    (ha : R.aspect ≤ β) : R.size ^ 2 / β ≤ R.width * R.height ∧ R.width * R.height ≤ R.size ^ 2 := by
+  unfold PoissonRectangle.size
+  have hw := R.width_pos
+  have hh := R.height_pos
+  rcases le_total R.height R.width with h | h
+  · rw [max_eq_left h]
+    refine ⟨(div_le_iff₀ hβ).mpr ?_, by nlinarith [mul_le_mul_of_nonneg_left h hw.le]⟩
+    have h₀ := (div_le_iff₀ hh).mp ((le_max_left _ _).trans ha)
+    nlinarith [mul_le_mul_of_nonneg_left h₀ hw.le]
+  · rw [max_eq_right h]
+    refine ⟨(div_le_iff₀ hβ).mpr ?_, by nlinarith [mul_le_mul_of_nonneg_right h hh.le]⟩
+    have h₀ := (div_le_iff₀ hw).mp ((le_max_right _ _).trans ha)
+    nlinarith [mul_le_mul_of_nonneg_left h₀ hh.le]
+
+open scoped Classical in
+/-- Proposition 1.30 for the conforming axis-aligned rectangular $Q_1$ basis.
+The aspect and node incidence caps are uniform inputs over a family. -/
+theorem proposition_1_30_q1 [Nonempty E] {β hmin N : ℝ} (hβ : 0 < β) (hmin₀ : 0 ≤ hmin)
+    (hsize : ∀ e, hmin ≤ (M.cells e).size) (hshape : ∀ e, (M.cells e).aspect ≤ β)
+    (hN : ∀ i, poissonNodeIncidence (poissonQ1MassNode M) i ≤ N) (x : M.Vertex → ℝ) :
+    let Q := poissonMassMatrix (poissonQ1MassBasis M)
+    (1 / (36 * β)) * hmin ^ 2 * (x ⬝ᵥ x) ≤ x ⬝ᵥ (Q *ᵥ x) ∧
+    x ⬝ᵥ (Q *ᵥ x) ≤ (N / 4) * M.meshSize ^ 2 * (x ⬝ᵥ x) := by
+  have hN₀ (i : M.Vertex) : 1 ≤ poissonNodeIncidence (poissonQ1MassNode M) i := by
+    obtain ⟨⟨e, j⟩, h⟩ := i.property
+    exact one_le_poissonNodeIncidence _ i ⟨e, j, Subtype.ext h⟩
+  dsimp only
+  rw [poissonQ1Mass_assembly]
+  have hb := mass_scaling_scatter (poissonQ1MassNode M) (fun e => rectangleQ1Mass (M.cells e))
+    (l := (1 / (36 * β)) * hmin ^ 2) (u := M.meshSize ^ 2 / 4)
+    (by positivity) (by positivity) (fun i => ⟨hN₀ i, hN i⟩) ?_ x
+  · exact ⟨hb.1, hb.2.trans_eq (by ring)⟩
+  · intro e y
+    obtain ⟨hl, hu⟩ := rectangle_area_size_bounds (M.cells e) hβ (hshape e)
+    obtain ⟨hyl, hyu⟩ := rectangleQ1Mass_scaling (M.cells e) y
+    have hy : 0 ≤ y ⬝ᵥ y := Finset.sum_nonneg fun i _ => mul_self_nonneg (y i)
+    refine ⟨(mul_le_mul_of_nonneg_right ?_ hy).trans hyl, hyu.trans
+      (mul_le_mul_of_nonneg_right ?_ hy)⟩
+    · have hm := div_le_div_of_nonneg_right (pow_le_pow_left₀ hmin₀ (hsize e) 2) hβ.le
+      calc
+        (1 / (36 * β)) * hmin ^ 2 = (hmin ^ 2 / β) / 36 := by ring
+        _ ≤ _ := by linarith
+    · have hs : 0 ≤ (M.cells e).size := (M.cells e).width_pos.le.trans (le_max_left _ _)
+      linarith [pow_le_pow_left₀ hs (M.size_le_meshSize e) 2]
+
+end RectangleMassScaling
+
+section QuasiUniformPlanarMass
+
+open scoped Classical
+attribute [local instance] PoissonRectangleQ1Mesh.vertexFintype
+
+/-- Equation (1.116) for a shape-regular quasi-uniform $P_1$ family.
+The upper incidence cap is common to the family, and the lower incidence
+bound follows from the definition of a global node. -/
+theorem quasiUniformMassBounds_p1 {G : Type*} {D : Opens (FlowSpace 2)}
+    (T : G → Triangulation D) (hshape : definition_1_15 T) (hquasi : definition_1_31 T)
+    {N : ℝ} (hN₀ : 0 < N) (hN : ∀ g (i : p1MassNode (T g)),
+      poissonNodeIncidence (triangleGlobalNode (T g) (conformingTriangleP1 (T g)).node) i ≤ N) :
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ g (x : p1MassNode (T g) → ℝ),
+      let Q := poissonMassMatrix (globalNodalBasis (conformingTriangleP1 (T g)))
+      c * (T g).meshSize ^ 2 * (x ⬝ᵥ x) ≤ x ⬝ᵥ (Q *ᵥ x) ∧
+      x ⬝ᵥ (Q *ᵥ x) ≤ C * (T g).meshSize ^ 2 * (x ⬝ᵥ x) := by
+  obtain ⟨θ₀, hθ₀, ha⟩ := hshape
+  obtain ⟨ρ, hρ, hsize⟩ := hquasi
+  let θ := min θ₀ (Real.pi / 3)
+  have hθ : 0 < θ := lt_min hθ₀ (by positivity)
+  have hθ' : θ ≤ Real.pi / 3 := min_le_right _ _
+  have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [Real.pi_pos])
+  refine ⟨Real.sin θ / 48 * ρ ^ 2, N / 6, by positivity, by positivity, ?_⟩
+  intro g x
+  have hb := proposition_1_30_p1 (T g) hθ hθ'
+    (mul_nonneg hρ.le (T g).meshSize_nonneg)
+    (hsize g) (fun e => (min_le_left θ₀ (Real.pi / 3)).trans (ha g e)) (hN g) x
+  dsimp only at hb ⊢
+  exact ⟨(by convert hb.1 using 1; ring), hb.2⟩
+
+/-- Equation (1.116) for a family of edge-to-edge rectangular $Q_1$ meshes.
+The same positive fraction of the longest edge is a lower bound on each cell size. -/
+theorem quasiUniformMassBounds_q1 {G : Type*} {D : Opens (FlowSpace 2)} {I : G → Type*}
+    [∀ g, Fintype (I g)] [∀ g, Nonempty (I g)]
+    (M : ∀ g, PoissonRectangleQ1Mesh D (I g))
+    (hshape : definition_1_18 (fun g => (M g).cells)) {ρ N : ℝ} (hρ : 0 < ρ)
+    (hsize : ∀ g e, ρ * (M g).meshSize ≤ ((M g).cells e).size)
+    (hN₀ : 0 < N) (hN : ∀ g i, poissonNodeIncidence (poissonQ1MassNode (M g)) i ≤ N) :
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ g (x : (M g).Vertex → ℝ),
+      let Q := poissonMassMatrix (poissonQ1MassBasis (M g))
+      c * (M g).meshSize ^ 2 * (x ⬝ᵥ x) ≤ x ⬝ᵥ (Q *ᵥ x) ∧
+      x ⬝ᵥ (Q *ᵥ x) ≤ C * (M g).meshSize ^ 2 * (x ⬝ᵥ x) := by
+  obtain ⟨β₀, hβ₀⟩ := hshape
+  let β := max β₀ 1
+  have hβ : 0 < β := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
+  refine ⟨1 / (36 * β) * ρ ^ 2, N / 4, by positivity, by positivity, ?_⟩
+  intro g x
+  have hmesh : 0 ≤ (M g).meshSize := by
+    let e : I g := Classical.choice inferInstance
+    exact ((M g).cells e).width_pos.le.trans
+      ((le_max_left _ _).trans ((M g).size_le_meshSize e))
+  have hb := proposition_1_30_q1 (M g) hβ (mul_nonneg hρ.le hmesh) (hsize g)
+    (fun e => (hβ₀ g e).2.trans (le_max_left _ _)) (hN g) x
+  dsimp only at hb ⊢
+  exact ⟨(by convert hb.1 using 1; ring), hb.2⟩
+
+/-- Prescribing a subset of the nodal values leaves the same bounds for the
+principal block on the free nodes. Extend the free coefficients by zero. -/
+theorem planarMassScaling_submatrix {I J : Type*} [Fintype I] [Fintype J]
+    (Q : Matrix I I ℝ) (ip : J ↪ I) {l u : ℝ}
+    (h : ∀ x : I → ℝ, l * (x ⬝ᵥ x) ≤ x ⬝ᵥ (Q *ᵥ x) ∧ x ⬝ᵥ (Q *ᵥ x) ≤ u * (x ⬝ᵥ x))
+    (y : J → ℝ) :
+    l * (y ⬝ᵥ y) ≤ y ⬝ᵥ (Q.submatrix ip ip *ᵥ y) ∧
+    y ⬝ᵥ (Q.submatrix ip ip *ᵥ y) ≤ u * (y ⬝ᵥ y) := by
+  let P : Matrix I J ℝ := connectivity ip
+  have hP (i : J) : P (ip i) = Pi.single i 1 := by
+    funext j
+    by_cases hij : j = i
+    · subst j
+      simp [P]
+    · simp [P, ip.injective.eq_iff, Ne.symm hij]
+  have hidentity : Pᵀ *ᵥ (P *ᵥ y) = y := by
+    rw [show Pᵀ *ᵥ (P *ᵥ y) = (P *ᵥ y) ∘ ip from transpose_connectivity_mulVec ip _]
+    funext i
+    simp [Function.comp_apply, Matrix.mulVec, hP, dotProduct, Pi.single_apply, ite_mul]
+  have hn : (P *ᵥ y) ⬝ᵥ (P *ᵥ y) = y ⬝ᵥ y := by
+    rw [dotProduct_comm, ← dotProduct_transpose_mulVec, hidentity]
+  have hQ : Q.submatrix ip ip = Pᵀ * Q * P := by
+    ext i j
+    simp [P, Matrix.mul_apply, Matrix.transpose_apply, ite_mul, mul_ite]
+  have he : y ⬝ᵥ (Q.submatrix ip ip *ᵥ y) = (P *ᵥ y) ⬝ᵥ (Q *ᵥ (P *ᵥ y)) := by
+    rw [hQ, ← mulVec_mulVec, ← mulVec_mulVec, dotProduct_transpose_mulVec, dotProduct_comm]
+  rw [he, ← hn]
+  exact h (P *ᵥ y)
+
+end QuasiUniformPlanarMass
 
 end ElmanSilvesterWathen.Chapter01
