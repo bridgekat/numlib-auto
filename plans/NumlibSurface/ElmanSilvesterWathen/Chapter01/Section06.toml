@@ -78,16 +78,6 @@ source = 'elman2014finite, §1.6, Problem 1.37, physical square-grid identificat
 deps = ["_root_.ElmanSilvesterWathen.Chapter02.poissonSquareQ1AssembledStiffness_eq"]
 
 [[node]]
-id = 'uniformSquareQ1_conditionNumber_asymptotic'
-kind = 'theorem'
-desc = '''
-Use the exact finite-grid eigenvalue extrema to derive the condition-number
-expansion 2L²/(π² h²) − 1/6 + O(h²) along the uniform square-grid family h = L/k.
-'''
-source = 'elman2014finite, §1.6, (1.125)'
-deps = ["poissonMatrixConditionNumber", "_root_.ElmanSilvesterWathen.Chapter02.uniformSquareQ1Spectrum_extrema"]
-
-[[node]]
 id = 'poissonMassMatrix_bilinear'
 source = 'elman2014finite, §1.6, (1.114)'
 

@@ -110,8 +110,8 @@ and inverse-defect formulas [elman2014finite].
   the mesh estimates for (2.58), and the full multigrid work and accuracy
   estimates remain open.
 * The geometric realization of the uniform square nodal basis and the
-  condition-number expansion in (1.125) remain open, as do the Neumann transfer
-  kernel in (2.50) and the three-dimensional stencil.
+  Neumann transfer kernel in (2.50) remain open, along with the three-dimensional
+  stencil.
 * AMG coverage repair, automatic multilevel construction with a stopping policy, and
   convergence estimates for algebraically smooth error are pending.
 -/

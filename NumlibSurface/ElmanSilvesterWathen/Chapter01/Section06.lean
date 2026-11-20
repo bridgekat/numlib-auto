@@ -29,8 +29,9 @@ block on the free nodes.
   remain open.
 * The explicit uniform square-grid assembly, complete sine spectrum and exact
   extrema appear in `ElmanSilvesterWathen.Chapter02.uniformSquareQ1Spectrum` and
-  its companion results. The geometric identification with a conforming Sobolev
-  nodal basis and the condition-number expansion (1.125) remain open.
+  its companion results. The stencil condition-number expansion (1.125) is
+  proved in `ElmanSilvesterWathen.Chapter02.uniformSquareQ1_conditionNumber_asymptotic`.
+  The geometric identification with a conforming Sobolev nodal basis remains open.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

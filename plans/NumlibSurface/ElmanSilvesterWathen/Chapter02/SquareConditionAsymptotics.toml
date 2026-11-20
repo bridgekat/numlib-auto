@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = "uniformSquareQ1_conditionNumber_eq"
+source = 'elman2014finite, §1.6, exact extrema (1.123) and condition-number ratio'
+
+[[node]]
+id = "uniformSquareQ1_conditionNumber_error_le"
+source = 'elman2014finite, §1.6, bounded remainder for (1.125)'
+
+[[node]]
+id = "uniformSquareQ1_conditionNumber_asymptotic"
+source = 'elman2014finite, §1.6, (1.125), square stencil'
+
+[[node]]
+id = "uniformSquareQ1_conditionNumber_asymptotic_unit"
+source = 'elman2014finite, §1.6, (1.125), unit square stencil'
