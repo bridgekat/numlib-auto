@@ -3,9 +3,11 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
+import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Numlib.Approximation.NodalInterpolation
+import Numlib.Analysis.Calculus.EuclideanVectorField
 
 /-!
 # Elman, Silvester and Wathen, Chapter 3 opening and Section 3.1: Stokes reference problems
@@ -28,6 +30,7 @@ The analytic reference flows are polynomial fields on the plane.
   `ElmanSilvesterWathen.Chapter03.inflow_outflow_balance`.
 * Equations (3.5)–(3.7), `ElmanSilvesterWathen.Chapter03.channelOutletPressureMean`.
 
+* Equation (3.8), `ElmanSilvesterWathen.Chapter03.stokesVorticity_harmonic_3d`.
 * Equations (3.9)–(3.10), `ElmanSilvesterWathen.Chapter03.vorticityAndStreamFunction`
   and `ElmanSilvesterWathen.Chapter03.neg_laplacian_stream_eq_vorticity`.
 * Example 3.1.1, `ElmanSilvesterWathen.Chapter03.example_3_1_1`, verifies Poiseuille flow.
@@ -48,8 +51,7 @@ The analytic reference flows are polynomial fields on the plane.
 
 ## Not formalized
 
-* Stream-function existence beyond convex domains and harmonicity of the
-  three-dimensional vorticity are pending.
+* Stream-function existence beyond convex domains is pending.
 * The corner singularities in the step and cavity and the cavity's pressure
   reflection symmetry are pending.
 * For colliding flow, the continuous problem uses the analytic velocity trace and stream
@@ -358,10 +360,10 @@ private theorem planarPartial_pow (i : Fin 2) {f : FlowSpace 2 → ℝ} {x : Flo
       (a : ℝ) * f x ^ (a - 1) * planarPartial i f x := by
   simp [planarPartial, fderiv_fun_pow a hf, smul_eq_mul, nsmul_eq_mul, mul_assoc]
 
-private theorem fderiv_velocity_coord {u : FlowSpace 2 → FlowSpace 2} {x : FlowSpace 2}
-    (hu : DifferentiableAt ℝ u x) (v : FlowSpace 2) (i : Fin 2) :
+private theorem fderiv_velocity_coord {u : FlowSpace n → FlowSpace n} {x : FlowSpace n}
+    (hu : DifferentiableAt ℝ u x) (v : FlowSpace n) (i : Fin n) :
     (fderiv ℝ u x v) i = fderiv ℝ (fun y => u y i) x v := by
-  exact (congrArg (fun D : FlowSpace 2 →L[ℝ] ℝ => D v)
+  exact (congrArg (fun D : FlowSpace n →L[ℝ] ℝ => D v)
     ((EuclideanSpace.proj i).hasFDerivAt.comp x hu.hasFDerivAt).fderiv).symm
 
 private theorem planar_gradient_coord (p : FlowSpace 2 → ℝ) (x : FlowSpace 2) (i : Fin 2) :
@@ -392,8 +394,8 @@ private theorem planarLaplacian_eq {f : FlowSpace 2 → ℝ} {x : FlowSpace 2}
     simp
   rw [h, h]
 
-private theorem planar_velocity_laplacian_coord {u : FlowSpace 2 → FlowSpace 2}
-    {x : FlowSpace 2} (hu : ContDiffAt ℝ 2 u x) (i : Fin 2) :
+private theorem velocity_laplacian_coord {u : FlowSpace n → FlowSpace n}
+    {x : FlowSpace n} (hu : ContDiffAt ℝ 2 u x) (i : Fin n) :
     (Δ u x) i = Δ (fun y => u y i) x :=
   (hu.laplacian_CLM_comp_left (l := EuclideanSpace.proj i)).symm
 
@@ -412,7 +414,7 @@ private theorem stokes_of_planar_components {Ω : Set (FlowSpace 2)}
   have hi : ContDiffAt ℝ 2 (fun y => u y i) x :=
     show ContDiffAt ℝ 2 ((EuclideanSpace.proj i) ∘ u) x from
       (EuclideanSpace.proj i).contDiff.contDiffAt.comp x hu.contDiffAt
-  rw [planar_velocity_laplacian_coord hu.contDiffAt, planar_gradient_coord, planarLaplacian_eq hi]
+  rw [velocity_laplacian_coord hu.contDiffAt, planar_gradient_coord, planarLaplacian_eq hi]
   exact hm x hx i
 
 /-- **Equations (3.9)–(3.10)** of [elman2014finite]. The stream function $\psi$ gives
@@ -1028,28 +1030,33 @@ theorem neg_laplacian_stream_eq_vorticity {Ω : Set (FlowSpace 2)} (hΩ : IsOpen
   rw [planarLaplacian_eq (hψ.contDiffAt (hΩ.mem_nhds hx)), (h x hx).2.2, he₀, he₁]
   ring
 
-private theorem planarPartial_congr_of_eqOn {Ω : Set (FlowSpace 2)} (hΩ : IsOpen Ω)
-    {f g : FlowSpace 2 → ℝ} (h : EqOn f g Ω) (i : Fin 2) :
-    EqOn (planarPartial i f) (planarPartial i g) Ω := by
+private noncomputable def coordinatePartial (i : Fin n) (f : FlowSpace n → ℝ)
+    (x : FlowSpace n) : ℝ :=
+  fderiv ℝ f x (EuclideanSpace.single i 1)
+
+private theorem coordinatePartial_congr_of_eqOn {Ω : Set (FlowSpace n)} (hΩ : IsOpen Ω)
+    {f g : FlowSpace n → ℝ} (h : EqOn f g Ω) (i : Fin n) :
+    EqOn (coordinatePartial i f) (coordinatePartial i g) Ω := by
   intro x hx
   have hmem : ∀ᶠ y in nhds x, y ∈ Ω := hΩ.mem_nhds hx
   have hf : f =ᶠ[nhds x] g := hmem.mono h
-  exact congrArg (fun D : FlowSpace 2 →L[ℝ] ℝ => D (EuclideanSpace.single i 1))
+  exact congrArg (fun D : FlowSpace n →L[ℝ] ℝ => D (EuclideanSpace.single i 1))
     (hf.fderiv_eq (𝕜 := ℝ))
 
-private theorem planarPartial_contDiffAt_one {f : FlowSpace 2 → ℝ} {x : FlowSpace 2}
-    (hf : ContDiffAt ℝ 2 f x) (i : Fin 2) : ContDiffAt ℝ 1 (planarPartial i f) x :=
+private theorem coordinatePartial_contDiffAt_one {f : FlowSpace n → ℝ} {x : FlowSpace n}
+    (hf : ContDiffAt ℝ 2 f x) (i : Fin n) : ContDiffAt ℝ 1 (coordinatePartial i f) x :=
   (hf.fderiv_right (m := 1) (by decide)).clm_apply contDiffAt_const
 
-private theorem planarPartial_contDiffAt_two {f : FlowSpace 2 → ℝ} {x : FlowSpace 2}
-    (hf : ContDiffAt ℝ 3 f x) (i : Fin 2) : ContDiffAt ℝ 2 (planarPartial i f) x :=
+private theorem coordinatePartial_contDiffAt_two {f : FlowSpace n → ℝ} {x : FlowSpace n}
+    (hf : ContDiffAt ℝ 3 f x) (i : Fin n) : ContDiffAt ℝ 2 (coordinatePartial i f) x :=
   (hf.fderiv_right (m := 2) (by decide)).clm_apply contDiffAt_const
 
-private theorem planarPartial_comm {f : FlowSpace 2 → ℝ} {x : FlowSpace 2}
-    (hf : ContDiffAt ℝ 2 f x) (i j : Fin 2) :
-    planarPartial i (planarPartial j f) x = planarPartial j (planarPartial i f) x := by
+private theorem coordinatePartial_comm {f : FlowSpace n → ℝ} {x : FlowSpace n}
+    (hf : ContDiffAt ℝ 2 f x) (i j : Fin n) :
+    coordinatePartial i (coordinatePartial j f) x =
+      coordinatePartial j (coordinatePartial i f) x := by
   have hd := (hf.fderiv_right (m := 1) (by decide)).differentiableAt one_ne_zero
-  have h (a b : Fin 2) : planarPartial a (planarPartial b f) x =
+  have h (a b : Fin n) : coordinatePartial a (coordinatePartial b f) x =
       fderiv ℝ (fderiv ℝ f) x (EuclideanSpace.single a 1) (EuclideanSpace.single b 1) := by
     change fderiv ℝ (fun y => fderiv ℝ f y (EuclideanSpace.single b 1)) x
       (EuclideanSpace.single a 1) = _
@@ -1058,31 +1065,36 @@ private theorem planarPartial_comm {f : FlowSpace 2 → ℝ} {x : FlowSpace 2}
   rw [h i j, h j i]
   exact hf.isSymmSndFDerivAt (by simp) _ _
 
-private theorem planarPartial_laplacian_comm {Ω : Set (FlowSpace 2)} (hΩ : IsOpen Ω)
-    {f : FlowSpace 2 → ℝ} (hf : ContDiffOn ℝ 3 f Ω) (i : Fin 2) :
-    EqOn (Δ (planarPartial i f)) (planarPartial i (Δ f)) Ω := by
-  intro x hx
-  have hF (y : FlowSpace 2) (hy : y ∈ Ω) : ContDiffAt ℝ 3 f y :=
+private theorem coordinateLaplacian_eqOn {Ω : Set (FlowSpace n)} (hΩ : IsOpen Ω)
+    {f : FlowSpace n → ℝ} (hf : ContDiffOn ℝ 2 f Ω) :
+    EqOn (Δ f) (fun x => ∑ j : Fin n, coordinatePartial j (coordinatePartial j f) x) Ω :=
+  fun _ hx => Elliptic.laplacian_eq_sum_fderiv_fderiv ⟨Ω, hΩ⟩ hf hx
+
+private theorem coordinatePartial_laplacian_comm {Ω : Set (FlowSpace n)} (hΩ : IsOpen Ω)
+    {f : FlowSpace n → ℝ} (hf : ContDiffOn ℝ 3 f Ω) (i : Fin n) :
+    EqOn (Δ (coordinatePartial i f)) (coordinatePartial i (Δ f)) Ω := by
+  have hF (y : FlowSpace n) (hy : y ∈ Ω) : ContDiffAt ℝ 3 f y :=
     hf.contDiffAt (hΩ.mem_nhds hy)
-  have hJ : EqOn (Δ f)
-      (fun y => planarPartial 0 (planarPartial 0 f) y +
-        planarPartial 1 (planarPartial 1 f) y) Ω :=
-    fun y hy => planarLaplacian_eq ((hF y hy).of_le (by decide))
-  have hD (j : Fin 2) : DifferentiableAt ℝ (planarPartial j (planarPartial j f)) x :=
-    (planarPartial_contDiffAt_one (planarPartial_contDiffAt_two (hF x hx) j) j).differentiableAt
-      one_ne_zero
-  have hSwap (j : Fin 2) :
-      planarPartial j (planarPartial j (planarPartial i f)) x =
-        planarPartial i (planarPartial j (planarPartial j f)) x := by
-    calc
-      planarPartial j (planarPartial j (planarPartial i f)) x =
-          planarPartial j (planarPartial i (planarPartial j f)) x :=
-        planarPartial_congr_of_eqOn hΩ (fun y hy =>
-          planarPartial_comm ((hF y hy).of_le (by decide)) j i) j hx
-      _ = planarPartial i (planarPartial j (planarPartial j f)) x :=
-        planarPartial_comm (planarPartial_contDiffAt_two (hF x hx) j) j i
-  rw [planarLaplacian_eq (planarPartial_contDiffAt_two (hF x hx) i),
-    planarPartial_congr_of_eqOn hΩ hJ i hx, planarPartial_add i (hD 0) (hD 1), hSwap, hSwap]
+  have hPartial (j : Fin n) : ContDiffOn ℝ 2 (coordinatePartial j f) Ω :=
+    fun y hy => (coordinatePartial_contDiffAt_two (hF y hy) j).contDiffWithinAt
+  intro x hx
+  have hD (j : Fin n) : DifferentiableAt ℝ (coordinatePartial j (coordinatePartial j f)) x := by
+    have hj := coordinatePartial_contDiffAt_one ((hPartial j).contDiffAt (hΩ.mem_nhds hx)) j
+    exact hj.differentiableAt one_ne_zero
+  have hSum := coordinateLaplacian_eqOn hΩ (hf.of_le (by decide))
+  rw [coordinateLaplacian_eqOn hΩ (hPartial i) hx, coordinatePartial_congr_of_eqOn hΩ hSum i hx]
+  change (∑ j : Fin n, coordinatePartial j (coordinatePartial j (coordinatePartial i f)) x) =
+    fderiv ℝ (fun y => ∑ j : Fin n, coordinatePartial j (coordinatePartial j f) y) x
+      (EuclideanSpace.single i 1)
+  rw [fderiv_fun_sum (fun j _ => hD j), sum_apply]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  change coordinatePartial j (coordinatePartial j (coordinatePartial i f)) x =
+    coordinatePartial i (coordinatePartial j (coordinatePartial j f)) x
+  calc
+    _ = coordinatePartial j (coordinatePartial i (coordinatePartial j f)) x :=
+      coordinatePartial_congr_of_eqOn hΩ (fun y hy =>
+        coordinatePartial_comm ((hF y hy).of_le (by decide)) j i) j hx
+    _ = _ := coordinatePartial_comm ((hPartial j).contDiffAt (hΩ.mem_nhds hx)) j i
 
 /-- **Equation (3.8)** of [elman2014finite] in two dimensions. Curling
 unforced Stokes gives the harmonicity of the scalar vorticity. -/
@@ -1097,36 +1109,140 @@ theorem stokesPlanarVorticity_harmonic {Ω : Set (FlowSpace 2)} (hΩ : IsOpen Ω
   have hF (i : Fin 2) : ContDiffOn ℝ 3 (f i) Ω :=
     show ContDiffOn ℝ 3 ((EuclideanSpace.proj i) ∘ u) Ω from
       (EuclideanSpace.proj i).contDiff.comp_contDiffOn hu
-  have hEq (i : Fin 2) : EqOn (Δ (f i)) (planarPartial i p) Ω := by
+  have hEq (i : Fin 2) : EqOn (Δ (f i)) (coordinatePartial i p) Ω := by
     intro x hx
     have h := congrArg (fun v : FlowSpace 2 => v i) (hs x hx).1
     change -(Δ u x) i + (∇ p x) i = 0 at h
-    rw [planar_velocity_laplacian_coord
+    rw [velocity_laplacian_coord
       ((hu.contDiffAt (hΩ.mem_nhds hx)).of_le (by decide)), planar_gradient_coord] at h
+    change -Δ (f i) x + coordinatePartial i p x = 0 at h
     exact eq_of_sub_eq_zero (by linarith only [h])
   intro x hx
   have hf (i : Fin 2) : ContDiffAt ℝ 3 (f i) x := (hF i).contDiffAt (hΩ.mem_nhds hx)
   have hN : ∀ᶠ y in nhds x, y ∈ Ω := hΩ.mem_nhds hx
-  have hlocal : ω =ᶠ[nhds x] (fun y => planarPartial 0 (f 1) y - planarPartial 1 (f 0) y) :=
+  have hlocal : ω =ᶠ[nhds x] (fun y => coordinatePartial 0 (f 1) y - coordinatePartial 1 (f 0) y) :=
     hN.mono hω
-  have hL : Δ ω x = Δ (fun y => planarPartial 0 (f 1) y - planarPartial 1 (f 0) y) x := by
-    rw [EuclideanSpace.laplacian_eq_sum_fderiv_fderiv_single,
-      EuclideanSpace.laplacian_eq_sum_fderiv_fderiv_single]
-    apply Finset.sum_congr rfl
-    intro i hi
-    have h' : fderiv ℝ ω =ᶠ[nhds x]
-        fderiv ℝ (fun y => planarPartial 0 (f 1) y - planarPartial 1 (f 0) y) :=
-      hlocal.fderiv (𝕜 := ℝ)
-    rw [h'.fderiv_eq (𝕜 := ℝ)]
+  have hL := (InnerProductSpace.laplacian_congr_nhds hlocal).eq_of_nhds
   rw [hL]
-  change Δ (planarPartial 0 (f 1) - planarPartial 1 (f 0)) x = 0
-  rw [(planarPartial_contDiffAt_two (hf 1) 0).laplacian_sub
-      (planarPartial_contDiffAt_two (hf 0) 1),
-    planarPartial_laplacian_comm hΩ (hF 1) 0 hx,
-    planarPartial_laplacian_comm hΩ (hF 0) 1 hx,
-    planarPartial_congr_of_eqOn hΩ (hEq 1) 0 hx,
-    planarPartial_congr_of_eqOn hΩ (hEq 0) 1 hx,
-    planarPartial_comm (hp.contDiffAt (hΩ.mem_nhds hx)) 0 1, sub_self]
+  change Δ (coordinatePartial 0 (f 1) - coordinatePartial 1 (f 0)) x = 0
+  rw [(coordinatePartial_contDiffAt_two (hf 1) 0).laplacian_sub
+      (coordinatePartial_contDiffAt_two (hf 0) 1),
+    coordinatePartial_laplacian_comm hΩ (hF 1) 0 hx,
+    coordinatePartial_laplacian_comm hΩ (hF 0) 1 hx,
+    coordinatePartial_congr_of_eqOn hΩ (hEq 1) 0 hx,
+    coordinatePartial_congr_of_eqOn hΩ (hEq 0) 1 hx,
+    coordinatePartial_comm (hp.contDiffAt (hΩ.mem_nhds hx)) 0 1, sub_self]
+
+private theorem curl_coord (u : FlowSpace 3 → FlowSpace 3) (x : FlowSpace 3) (i : Fin 3) :
+    EuclideanSpace.curl u x i =
+      EuclideanSpace.jacobian u x (i + 2) (i + 1) -
+        EuclideanSpace.jacobian u x (i + 1) (i + 2) := by
+  fin_cases i <;> rfl
+
+/-- The curl of a $C^2$ pressure gradient vanishes in the interior by symmetry
+of its mixed coordinate derivatives. -/
+theorem curl_gradient_eq_zero_3d {Ω : Set (FlowSpace 3)} (hΩ : IsOpen Ω)
+    {p : FlowSpace 3 → ℝ} (hp : ContDiffOn ℝ 2 p Ω) :
+    EqOn (EuclideanSpace.curl (∇ p)) 0 Ω := by
+  intro x hx
+  have hp₂ := hp.contDiffAt (hΩ.mem_nhds hx)
+  have hcoord (i : Fin 3) : (fun y => (∇ p y) i) = coordinatePartial i p :=
+    funext fun y => EuclideanSpace.gradient_apply p y i
+  have hgrad : DifferentiableAt ℝ (∇ p) x := by
+    apply ContDiffAt.differentiableAt _ (n := 1) one_ne_zero
+    apply contDiffAt_euclidean.mpr
+    intro i
+    rw [hcoord i]
+    exact coordinatePartial_contDiffAt_one hp₂ i
+  have hsymm (i j : Fin 3) :
+      EuclideanSpace.jacobian (∇ p) x i j = EuclideanSpace.jacobian (∇ p) x j i := by
+    simp only [EuclideanSpace.jacobian_apply, fderiv_velocity_coord hgrad, hcoord]
+    exact coordinatePartial_comm hp₂ j i
+  ext i
+  rw [curl_coord, hsymm (i + 2) (i + 1), sub_self]
+  rfl
+
+private theorem curl_contDiffAt_two {u : FlowSpace 3 → FlowSpace 3} {x : FlowSpace 3}
+    (hu : ContDiffAt ℝ 3 u x) : ContDiffAt ℝ 2 (EuclideanSpace.curl u) x := by
+  have hJacobian (i j : Fin 3) :
+      ContDiffAt ℝ 2 (fun y => EuclideanSpace.jacobian u y i j) x := by
+    exact (EuclideanSpace.proj i).contDiff.contDiffAt.comp x
+      ((hu.fderiv_right (m := 2) (by decide)).clm_apply contDiffAt_const)
+  apply contDiffAt_euclidean.mpr
+  intro i
+  simp only [curl_coord]
+  exact (hJacobian (i + 2) (i + 1)).sub (hJacobian (i + 1) (i + 2))
+
+/-- The three-dimensional curl commutes with the componentwise Laplacian
+for a $C^3$ vector field on an open set. -/
+theorem curl_laplacian_comm_3d {Ω : Set (FlowSpace 3)} (hΩ : IsOpen Ω)
+    {u : FlowSpace 3 → FlowSpace 3} (hu : ContDiffOn ℝ 3 u Ω) :
+    EqOn (Δ (EuclideanSpace.curl u)) (EuclideanSpace.curl (Δ u)) Ω := by
+  let f (i : Fin 3) := fun y => u y i
+  have hf (i : Fin 3) : ContDiffOn ℝ 3 (f i) Ω := contDiffOn_euclidean.mp hu i
+  have hjac (i j : Fin 3) :
+      EqOn (fun y => EuclideanSpace.jacobian u y i j) (coordinatePartial j (f i)) Ω :=
+    fun x hx => fderiv_velocity_coord
+      (hu.differentiableOn (by decide) x hx |>.differentiableAt (hΩ.mem_nhds hx))
+      (EuclideanSpace.single j 1) i
+  have hLap (i : Fin 3) : EqOn (fun y => (Δ u y) i) (Δ (f i)) Ω :=
+    fun x hx => velocity_laplacian_coord ((hu.contDiffAt (hΩ.mem_nhds hx)).of_le (by decide)) i
+  intro x hx
+  have hxΩ := hΩ.mem_nhds hx
+  have hPart (i j : Fin 3) : ContDiffAt ℝ 2 (coordinatePartial j (f i)) x :=
+    coordinatePartial_contDiffAt_two ((hf i).contDiffAt hxΩ) j
+  have hLapDiff : DifferentiableAt ℝ (Δ u) x := by
+    apply differentiableAt_euclidean.mpr
+    intro i
+    have h := (hLap i).eventuallyEq_of_mem hxΩ
+    have hDiff : DifferentiableAt ℝ (Δ (f i)) x := by
+      have hsum := coordinateLaplacian_eqOn hΩ ((hf i).of_le (by decide))
+      refine DifferentiableAt.congr_of_eventuallyEq (DifferentiableAt.fun_sum fun j _ => ?_)
+        (hsum.eventuallyEq_of_mem hxΩ)
+      exact (coordinatePartial_contDiffAt_one (hPart i j) j).differentiableAt one_ne_zero
+    exact hDiff.congr_of_eventuallyEq h
+  have hComm (i j : Fin 3) :
+      Δ (coordinatePartial j (f i)) x = EuclideanSpace.jacobian (Δ u) x i j := by
+    rw [coordinatePartial_laplacian_comm hΩ (hf i) j hx, EuclideanSpace.jacobian_apply,
+      fderiv_velocity_coord hLapDiff]
+    exact (coordinatePartial_congr_of_eqOn hΩ (hLap i) j hx).symm
+  have hCurl (i : Fin 3) : EqOn (fun y => EuclideanSpace.curl u y i)
+      (coordinatePartial (i + 1) (f (i + 2)) - coordinatePartial (i + 2) (f (i + 1))) Ω := by
+    intro y hy
+    exact (curl_coord u y i).trans
+      (congrArg₂ (· - ·) (hjac (i + 2) (i + 1) hy) (hjac (i + 1) (i + 2) hy))
+  ext i
+  rw [velocity_laplacian_coord (curl_contDiffAt_two (hu.contDiffAt hxΩ)), curl_coord,
+    (InnerProductSpace.laplacian_congr_nhds ((hCurl i).eventuallyEq_of_mem hxΩ)).eq_of_nhds,
+    (hPart (i + 2) (i + 1)).laplacian_sub (hPart (i + 1) (i + 2)), hComm, hComm]
+
+/-- **Equation (3.8)** of [elman2014finite]. The three-dimensional vorticity
+$\nabla \times u$ of a smooth unforced Stokes solution is harmonic in the interior. -/
+theorem stokesVorticity_harmonic_3d {Ω : Set (FlowSpace 3)} (hΩ : IsOpen Ω)
+    {u : FlowSpace 3 → FlowSpace 3} {p : FlowSpace 3 → ℝ}
+    (hu : ContDiffOn ℝ 3 u Ω) (hp : ContDiffOn ℝ 2 p Ω)
+    (hs : StokesEquations Ω u p 0) :
+    EqOn (Δ (EuclideanSpace.curl u)) 0 Ω := by
+  have hMomentum : EqOn (Δ u) (∇ p) Ω := by
+    intro x hx
+    have h : -(Δ u x) + ∇ p x = 0 := (hs x hx).1
+    exact (eq_of_sub_eq_zero (by rwa [sub_eq_add_neg, add_comm])).symm
+  intro x hx
+  have hLocal := hMomentum.eventuallyEq_of_mem (hΩ.mem_nhds hx)
+  have hCurl : EuclideanSpace.curl (Δ u) x = EuclideanSpace.curl (∇ p) x := by
+    unfold EuclideanSpace.curl
+    simp only [EuclideanSpace.jacobian_apply, hLocal.fderiv_eq (𝕜 := ℝ)]
+  exact (curl_laplacian_comm_3d hΩ hu hx).trans (hCurl.trans (curl_gradient_eq_zero_3d hΩ hp hx))
+
+/-- The vorticity in (3.8) is $C^2$ and its Laplacian vanishes locally at every
+interior point. -/
+theorem stokesVorticity_harmonicOnNhd_3d {Ω : Set (FlowSpace 3)} (hΩ : IsOpen Ω)
+    {u : FlowSpace 3 → FlowSpace 3} {p : FlowSpace 3 → ℝ}
+    (hu : ContDiffOn ℝ 3 u Ω) (hp : ContDiffOn ℝ 2 p Ω)
+    (hs : StokesEquations Ω u p 0) :
+    InnerProductSpace.HarmonicOnNhd (EuclideanSpace.curl u) Ω :=
+  fun _ hx => ⟨curl_contDiffAt_two (hu.contDiffAt (hΩ.mem_nhds hx)),
+    (stokesVorticity_harmonic_3d hΩ hu hp hs).eventuallyEq_of_mem (hΩ.mem_nhds hx)⟩
 
 /-- **Equation (3.11)** of [elman2014finite]. A stream function for a
 smooth interior Stokes solution solves the planar

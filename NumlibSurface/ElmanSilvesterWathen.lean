@@ -371,7 +371,7 @@ GMRES bound for exact invertible block preconditioning.
   multigrid approximation and convergence, and automatic algebraic
   multigrid recursion and coverage repair are also pending.
 * **Chapter 3.** Stream-function existence on general simply connected domains,
-  three-dimensional vorticity, corner results, concrete mesh-pair stability, geometric rates,
+  corner results, concrete mesh-pair stability, geometric rates,
   stabilized consistency, and coupled residual estimates are pending.
 * **Chapter 4.** Geometric stability and stabilization constants for concrete mixed
   families, practical multigrid and inexact blocks, and the exact two-interval minimax

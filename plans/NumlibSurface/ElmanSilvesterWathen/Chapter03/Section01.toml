@@ -133,8 +133,17 @@ id = 'stokesPlanarVorticity_harmonic'
 source = 'elman2014finite, Eq. (3.8), planar case'
 
 [[node]]
+id = 'curl_gradient_eq_zero_3d'
+source = 'elman2014finite, Eq. (3.8), curl of the pressure gradient'
+
+[[node]]
+id = 'curl_laplacian_comm_3d'
+source = 'elman2014finite, Eq. (3.8), coordinate derivation'
+
+[[node]]
 id = 'stokesVorticity_harmonic_3d'
-kind = 'theorem'
 source = 'elman2014finite, Eq. (3.8)'
-desc = 'For a C³ three-dimensional velocity and C² pressure satisfying the unforced Stokes equations in the interior, commute each curl component with the vector Laplacian and show that the curl of the pressure gradient is zero.'
-deps = ['stokesBoundaryProblem']
+
+[[node]]
+id = 'stokesVorticity_harmonicOnNhd_3d'
+source = 'elman2014finite, Eq. (3.8)'
