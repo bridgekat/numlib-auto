@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "rectangleQ1Shape_sum_eq_one"
+source = "elman2014finite, Theorem 3.11, local nodal interpolation bounds"
+
+[[node]]
+id = "rectangleQ1Shape_nonneg_on_cell"
+source = "elman2014finite, Theorem 3.11, local nodal interpolation bounds"
+
+[[node]]
+id = "poissonRectangle_interpolate_norm_sub_const_le"
+source = "elman2014finite, Theorem 3.11, local nodal interpolation bounds"
+
+[[node]]
+id = "exists_poissonRectangle_interpolate_sub_const_gradNorm_le"
+source = "elman2014finite, Theorem 3.11, local nodal interpolation bounds"

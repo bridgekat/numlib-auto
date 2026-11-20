@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangleVertexPatch"
+source = "elman2014finite, Theorem 3.11, rectangular patch overlap"
+
+[[node]]
+id = "poissonRectangle_vertexPatch_overlap_le"
+source = "elman2014finite, Theorem 3.11, rectangular patch overlap"
+
+[[node]]
+id = "poissonRectangle_vertexPatch_energy_sum_le"
+source = "elman2014finite, Theorem 3.11, rectangular patch overlap"

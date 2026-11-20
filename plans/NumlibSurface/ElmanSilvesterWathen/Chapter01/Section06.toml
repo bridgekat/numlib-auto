@@ -225,3 +225,7 @@ source = 'elman2014finite, §1.4, physical rectangular cell stiffness'
 [[node]]
 id = 'poissonQ1Stiffness_assembly'
 source = 'elman2014finite, §1.4.3, exact assembly of the conforming rectangular gradient Gram matrix'
+
+[[node]]
+id = "rectangle_interp_sum"
+source = "elman2014finite, Eq. (1.26), physical tensor nodal interpolation"

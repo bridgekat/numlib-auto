@@ -804,7 +804,9 @@ local notation "Plane" => FlowSpace 2
 noncomputable def rectangleQ1Shape (R : PoissonRectangle) (i : Fin 4) (x : Plane) : ℝ :=
   quadrilateralShape i (fun k => R.linearPart.symm (x - R.center) k)
 
-private theorem rectangle_interp_sum (R : PoissonRectangle) (u : Plane → ℝ) (x : Plane) :
+/-- The physical rectangular interpolant is the sum of the four nodal
+values weighted by their cell shape functions. -/
+theorem rectangle_interp_sum (R : PoissonRectangle) (u : Plane → ℝ) (x : Plane) :
     R.interpolate u x = ∑ j : Fin 4, rectangleQ1Shape R j x * u (R.vertex j) := by
   let e := Equiv.ofBijective quadrilateralVertexIndex (by decide)
   have hv (j : Fin 4) : R.vertex j =

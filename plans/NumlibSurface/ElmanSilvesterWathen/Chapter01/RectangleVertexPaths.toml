@@ -1,0 +1,93 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangleSideLength"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangleSideLength_pos"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_side_chord_eq_tangent"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_exists_partner_of_common_corner_ray"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_corner_injective"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_corner_mem_side_iff"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_corner_of_vertex_mem_closure"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_partner_of_consecutive_cornerSlots"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_exists_cell_at_interior_corner"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_same_cornerSlot_eq"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_interior_vertex_sideChain"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_partner_side_eq_opposite"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangleCornerSuccessorSide"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_partner_successor_corner"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_corner_mem_successorSide"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_vertex_sideChain_to_boundary_of_missing_slot"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_side_unique_of_not_corner"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_not_boundary_of_common_corner_ray"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_missing_cornerSlot_of_boundarySide"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangleDirichletSides"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_essential_vertex_sideChain"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_exists_cell_at_free_corner"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
+
+[[node]]
+id = "poissonRectangle_free_vertex_sideChain"
+source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
