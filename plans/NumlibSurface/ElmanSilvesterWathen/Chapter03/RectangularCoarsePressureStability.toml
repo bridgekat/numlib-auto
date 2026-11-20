@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "exists_stokesRectangle_coarseDivergenceTest_of_macroelement_nodes"
+source = "elman2014finite, Theorem 3.11, uniform coarse pressure test"

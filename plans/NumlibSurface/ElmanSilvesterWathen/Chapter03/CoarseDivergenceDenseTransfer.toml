@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectangle_coarseDivergenceTest_of_dense_transfer"
+source = "elman2014finite, Theorem 3.11, approximating the continuous divergence test"

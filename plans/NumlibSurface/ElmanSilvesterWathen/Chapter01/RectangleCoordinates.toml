@@ -1,0 +1,45 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "PoissonRectangle.coordLower"
+source = "elman2014finite, Theorem 3.11, lower coordinate endpoint"
+
+[[node]]
+id = "PoissonRectangle.coordUpper"
+source = "elman2014finite, Theorem 3.11, upper coordinate endpoint"
+
+[[node]]
+id = "PoissonRectangle.coordLower_lt_upper"
+source = "elman2014finite, Theorem 3.11, positive coordinate widths"
+
+[[node]]
+id = "PoissonRectangle.mem_cell_iff_coords"
+source = "elman2014finite, Theorem 3.11, open coordinate intervals"
+
+[[node]]
+id = "PoissonRectangle.coords_of_mem_closure"
+source = "elman2014finite, Theorem 3.11, closed coordinate bounds"
+
+[[node]]
+id = "PoissonRectangle.disjoint_coord_of_disjoint"
+source = "elman2014finite, Theorem 3.11, separation of disjoint rectangles"
+
+[[node]]
+id = "poissonRectangleSideNormal_ne_tangent"
+source = "elman2014finite, Theorem 3.11, coordinate normal and tangent"
+
+[[node]]
+id = "poissonRectangle_side_tangent_coord_lt"
+source = "elman2014finite, Theorem 3.11, increasing tangent coordinate"
+
+[[node]]
+id = "poissonRectangle_disjointCoord_of_shared_side"
+source = "elman2014finite, Theorem 3.11, separating normal direction"
+
+[[node]]
+id = "poissonRectangle_touching_coord"
+source = "elman2014finite, Theorem 3.11, touching coordinate endpoint"
+
+[[node]]
+id = "poissonRectangle_side_endpoints_normal_coord"
+source = "elman2014finite, Theorem 3.11, common normal coordinate of side endpoints"

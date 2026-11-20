@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectangleConservativeVelocityInterpolant_component_mem"
+source = "elman2014finite, Theorem 3.11, homogeneous trace of the transfer"
+
+[[node]]
+id = "stokesRectangleConservativeVelocityInterpolant_divergence_preserving"
+source = "elman2014finite, Theorem 3.11, integrated macroelement divergence conservation"

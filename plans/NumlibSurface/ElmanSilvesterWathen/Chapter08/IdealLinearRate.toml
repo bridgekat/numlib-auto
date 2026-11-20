@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "exists_stokesRectangleIdeal_linear_error_le"
+source = "elman2014finite, Theorem 3.11, physical first-order estimate under discrete stability"

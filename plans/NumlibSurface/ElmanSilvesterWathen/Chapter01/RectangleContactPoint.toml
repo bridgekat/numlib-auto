@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangle_not_disjoint_of_side_endpoint"
+source = "elman2014finite, Theorem 3.11, intersection in the inward direction"

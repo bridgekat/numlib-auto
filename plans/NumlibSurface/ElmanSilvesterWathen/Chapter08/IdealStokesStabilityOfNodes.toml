@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "exists_stokesRectangleIdeal_bStable_of_macroelement_nodes"
+source = "elman2014finite, Theorem 3.11, uniform discrete stability from interface nodes"

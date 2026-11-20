@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangle_tangentInterval_overlap"
+source = "elman2014finite, Theorem 3.11, overlapping tangential intervals"
+
+[[node]]
+id = "poissonRectangle_oppositeSide_normal"
+source = "elman2014finite, Theorem 3.11, opposite normal sign"
+
+[[node]]
+id = "poissonRectangle_touching_coord_of_fineSide"
+source = "elman2014finite, Theorem 3.11, oriented contact from one fine side"
+
+[[node]]
+id = "poissonRectangle_aligned_side_of_rectangular_contact"
+source = "elman2014finite, Theorem 3.11, common orientation of fine sides"
