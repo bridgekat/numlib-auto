@@ -195,10 +195,18 @@ deps = ["IsEnclosedNavierStokesSolution", "enclosedNavierStokes_smallData_unique
 
 [[node]]
 id = "enclosedNavierStokes_fullTrace_meanZero_equiv"
-kind = "theorem"
 source = 'elman2014finite, Eqs. (8.53)–(8.54)'
-desc = '''Specialize the mixed predicate to the full homogeneous boundary-trace kernel and mean-zero L² pressure. Verify that constant pressure tests vanish against the divergence of homogeneous velocities and that all-pressure testing is equivalent to mean-zero testing. Identify the velocity test space for the conforming discrete pair.'''
-deps = ["IsEnclosedNavierStokesSolution"]
+
+[[node]]
+id = "enclosedNavierStokes_conforming_iff"
+source = 'elman2014finite, Eqs. (8.53)–(8.54)'
+
+[[node]]
+id = "enclosedNavierStokes_concretePair_conforming"
+kind = "theorem"
+source = 'elman2014finite, §8.4, Eqs. (8.53)–(8.55)'
+desc = 'Identify and verify the componentwise full zero trace of the velocity space assembled from a concrete conforming finite element pair on the enclosure.'
+deps = ["enclosedNavierStokes_conforming_iff"]
 
 [[node]]
 id = "enclosedNavierStokes_gradient_quotient_error_le"

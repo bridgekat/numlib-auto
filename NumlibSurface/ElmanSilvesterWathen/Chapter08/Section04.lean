@@ -23,9 +23,8 @@ trace, and the conforming discrete velocity space lies in this kernel.
 
 ## Not formalized
 
-* Continuous existence in the full homogeneous trace kernel, equivalence of
-  mean-zero pressure testing and all-pressure testing, and realization of the
-  convection bounds, cancellation, and Stokes stability on concrete domains.
+* Continuous existence in the full homogeneous trace kernel and realization of
+  the convection bounds, cancellation, and Stokes stability on concrete domains.
 * Transfer of the fixed-viscosity estimate to the unscaled gradient and pressure
   quotient norms.
 * Approximation and differentiability of a general nonsingular branch, stabilized
@@ -67,6 +66,42 @@ theorem isEnclosedNavierStokesSolution_iff_discrete
     IsEnclosedNavierStokesSolution Ω E ν ℓ u p ↔
       IsDiscreteNavierStokes Ω E ℓ ν 0 u p := by
   simp only [IsEnclosedNavierStokesSolution, IsDiscreteNavierStokes, zero_add]
+
+/-- **Equations (8.53)–(8.54)** of [elman2014finite]. On the physical full
+homogeneous trace space, the all-$L^2$ formulation is equivalent to testing
+with mean-zero pressures and replacing the pressure by its mean-zero representative. -/
+theorem enclosedNavierStokes_fullTrace_meanZero_equiv
+    [IsFiniteMeasure (volume.restrict (Ω : Set (FlowSpace n)))] {B : BoundaryData Ω}
+    (T : B.TraceFamily) (ν : ℝ) (ℓ : U →L[ℝ] ℝ)
+    (u : (stokesBoundaryTrace Ω T Set.univ).ker) (p : P) :
+    IsEnclosedNavierStokesSolution Ω E ν ℓ u (⟨p, Submodule.mem_top⟩ : (⊤ : Submodule ℝ P)) ↔
+      IsEnclosedNavierStokesSolution Ω E ν ℓ u
+        (⟨stokesPressureMeanZeroProjection Ω p, stokesPressureMeanZeroProjection_mem Ω p⟩ :
+          stokesMeanZeroPressure Ω) := by
+  have hp (v : (stokesBoundaryTrace Ω T Set.univ).ker) :
+      b (stokesPressureMeanZeroProjection Ω p) v = b p v :=
+    stokesPressureForm_meanZeroProjection_eq Ω p
+      (stokesDivergence_integral_eq_zero_of_fullTrace Ω T v.property)
+  have hu := stokesFullDirichlet_divergenceTesting_iff Ω T u.property
+  constructor
+  · rintro ⟨hm, hd⟩
+    refine ⟨fun v => ?_, hu.mpr fun q => hd ⟨q, Submodule.mem_top⟩⟩
+    simpa only [Subtype.coe_mk, hp] using hm v
+  · rintro ⟨hm, hd⟩
+    refine ⟨fun v => ?_, fun q => hu.mp hd q⟩
+    simpa only [Subtype.coe_mk, hp] using hm v
+
+/-- A conforming discrete velocity subspace of the homogeneous enclosure is
+equivalently one on which every scalar component trace vanishes. -/
+theorem enclosedNavierStokes_conforming_iff {B : BoundaryData Ω} (T : B.TraceFamily)
+    (X : Submodule ℝ U) :
+    X ≤ (stokesBoundaryTrace Ω T Set.univ).ker ↔
+      ∀ v : X, ∀ i, T.traceL 2 ENNReal.ofNat_ne_top ((v : U) i) = 0 := by
+  constructor
+  · intro h v
+    exact (stokesFullTrace_eq_zero_iff Ω T v).mp (h v.property)
+  · intro h v hv
+    exact (stokesFullTrace_eq_zero_iff Ω T v).mpr (h ⟨v, hv⟩)
 
 /-- **Equation (8.59)** of [elman2014finite]. The Stokes part of the
 mixed form with viscosity-weighted diffusion. -/

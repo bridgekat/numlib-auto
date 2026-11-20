@@ -59,13 +59,94 @@ source = 'elman2014finite, §3.2, (3.25)–(3.28)'
 [[node]]
 id = 'stokesPressureGaugeGeometry'
 kind = 'theorem'
-desc = 'For the enclosed case establish the inf–sup condition on the mean-zero pressure subspace from a bounded right inverse to divergence. For mixed data, eliminate the remaining constant with a test carrying nonzero net flux across the natural boundary.'
+desc = 'Construct a bounded right inverse of divergence on the physical connected domain and a nonzero-flux test supported on an appropriate natural outflow. The lifting-to-inf–sup implication, zero-flux identity, and conditional pressure annihilator conclusions are proved.'
 source = 'elman2014finite, §3.2, (3.27) and discussion after (3.28)'
-deps = ['continuousStokesInfSup']
+deps = ['continuousStokesInfSup_of_divergenceLift', 'stokesFullDirichlet_pressureAnnihilator_iff', 'stokesMixed_constant_pressure_eq_zero']
 
 [[node]]
 id = 'stokesClassicalSolutionImpliesWeak'
-kind = 'theorem'
-desc = 'Bridge the trace-linked classical predicate in §3.1 to the weak problem using suitable Sobolev regularity or local Green conditions. The closure-regular corollary already covers whole-closure C² velocity and C¹ pressure.'
 source = 'elman2014finite, §3.2, (3.18)–(3.23)'
-deps = ['IsClassicalStokesSolution', 'stokesStrongImpliesWeak']
+
+[[node]]
+id = 'stokesConstantPressure'
+source = 'elman2014finite, §3.2, following (3.28)'
+
+[[node]]
+id = 'stokesConstantPressure_inner'
+source = 'elman2014finite, §3.2, following (3.28)'
+
+[[node]]
+id = 'mem_stokesMeanZeroPressure_iff_inner'
+source = 'elman2014finite, §3.2, following (3.28)'
+
+[[node]]
+id = 'stokesFullTrace_eq_zero_iff'
+source = 'elman2014finite, §3.2, (3.21)'
+
+[[node]]
+id = 'stokesDivergence_integral_eq_flux'
+source = 'elman2014finite, §3.2, (3.17) and (3.23)'
+
+[[node]]
+id = 'stokesDivergence_integral_eq_zero_of_fullTrace'
+source = 'elman2014finite, §3.2, (3.21) and (3.23)'
+
+[[node]]
+id = 'stokesMeanZero_divergenceTesting_iff'
+source = 'elman2014finite, §3.2, (3.23) and discussion of (3.28)'
+
+[[node]]
+id = 'stokesFullDirichlet_divergenceTesting_iff'
+source = 'elman2014finite, §3.2, (3.23) and discussion of (3.28)'
+
+[[node]]
+id = 'stokesC1FullTrace_eq_zero_iff'
+source = 'elman2014finite, §3.2, (3.21)'
+
+[[node]]
+id = 'stokesC1FullTrace_coercive'
+source = 'elman2014finite, §3.2, (3.25)–(3.26) and (1.54)'
+
+[[node]]
+id = 'stokesPolygonFullDirichlet_divergenceTesting_iff'
+source = 'elman2014finite, §3.2, (3.23) and discussion of (3.28)'
+
+[[node]]
+id = 'stokesPressureMeanZeroProjection'
+source = 'elman2014finite, §3.2, (3.28), quotient norm'
+
+[[node]]
+id = 'stokesPressureMeanZeroProjection_mem'
+source = 'elman2014finite, §3.2, (3.28), quotient norm'
+
+[[node]]
+id = 'stokesPressureMeanZeroProjection_eq_sub_average'
+source = 'elman2014finite, §3.2, (3.28), quotient norm'
+
+[[node]]
+id = 'stokesPressureMeanZeroProjection_isLeast'
+source = 'elman2014finite, §3.2, (3.28), quotient norm'
+
+[[node]]
+id = 'stokesPressureMeanZeroProjection_eq_iff'
+source = 'elman2014finite, §3.2, (3.28), quotient norm'
+
+[[node]]
+id = 'stokesPressureForm_meanZeroProjection_eq'
+source = 'elman2014finite, §3.2, (3.27)–(3.28)'
+
+[[node]]
+id = 'weakStokesFullDirichlet_meanZero_iff'
+source = 'elman2014finite, §3.2, (3.22)–(3.23) and discussion of (3.28)'
+
+[[node]]
+id = 'continuousStokesInfSup_of_divergenceLift'
+source = 'elman2014finite, §3.2, (3.28)'
+
+[[node]]
+id = 'stokesFullDirichlet_pressureAnnihilator_iff'
+source = 'elman2014finite, §3.2, (3.27)–(3.28), enclosed flow'
+
+[[node]]
+id = 'stokesMixed_constant_pressure_eq_zero'
+source = 'elman2014finite, §3.2, (3.27), mixed boundary'

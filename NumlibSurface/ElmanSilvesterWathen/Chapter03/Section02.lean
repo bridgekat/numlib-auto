@@ -4,8 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Order.SaddlePoint
 import Numlib.Analysis.PDE.Elliptic.Spectral
+import Numlib.Analysis.Sobolev.Boundary.Kernel
+import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
 import Numlib.Optimization.AffineQuadraticKKT
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01
 
 /-!
 # Elman, Silvester and Wathen, Section 3.2: The weak Stokes problem
@@ -19,8 +22,12 @@ divergence. In an enclosed flow the pressure space can be restricted to mean-zer
 
 * `stokesStrongImpliesWeak` derives (3.22)–(3.23) from the $L^2$ momentum and
   divergence equations for an $H^2$ velocity and an $H^1$ pressure.
-* `stokesClassicalImpliesWeak` converts a classical solution of (3.1)–(3.2) to
-  its weak velocity and pressure representatives.
+* `stokesClassicalSolutionImpliesWeak` transfers the trace-linked classical solution
+  of (3.1)–(3.2) to the weak formulation with Sobolev representatives.
+* `stokesDivergence_integral_eq_flux` identifies the volume integral of the weak
+  divergence with the outward flux of the physical trace.
+* `weakStokesFullDirichlet_meanZero_iff` identifies the pressure gauge on an
+  enclosure with compatible flux.
 
 ## Deviations from the source
 
@@ -29,13 +36,14 @@ divergence. In an enclosed flow the pressure space can be restricted to mean-zer
 * **Equation (3.24)** (correction). The energy has a factor of one half so its first
   variation gives the viscous term of (3.22).
 * **Classical-to-weak implication** (reading). A trace family supplies Green's identities on
-  the bounded domain. The classical corollary uses $C^2$ velocity and $C^1$ pressure on the
-  closure, with unique derivatives there. The boundary equations hold almost everywhere
-  for the restricted surface measures.
+  the bounded domain. The trace-linked formulation assumes $H^2$ velocity and $H^1$ pressure
+  representatives. The separate closure-regular corollary constructs these representatives
+  for $C^2$ velocity and $C^1$ pressure on the closure with unique derivatives there.
 
 ## Not formalized
 
-* The geometric hypotheses that give the continuous inf–sup condition are pending.
+* Constructing a bounded right inverse of divergence on concrete domains and a
+  nonzero-flux test at a natural outflow are pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03
@@ -86,27 +94,41 @@ noncomputable abbrev StokesPressure :=
 abbrev StokesBoundaryValues (σ : Measure (EuclideanSpace ℝ (Fin n))) :=
   WithLp 2 (Fin n → Lp ℝ 2 σ)
 
+/-- The constant-one pressure on a domain of finite volume. -/
+noncomputable def stokesConstantPressure
+    [IsFiniteMeasure (volume.restrict (Ω : Set (FlowSpace n)))] : StokesPressure Ω :=
+  (memLp_const (1 : ℝ)).toLp (fun _ : FlowSpace n => 1)
+
+/-- Pairing with the constant-one pressure integrates a square-integrable scalar. -/
+theorem stokesConstantPressure_inner
+    [IsFiniteMeasure (volume.restrict (Ω : Set (FlowSpace n)))] (p : StokesPressure Ω) :
+    ⟪stokesConstantPressure Ω, p⟫_ℝ = ∫ x in (Ω : Set (FlowSpace n)), p x := by
+  rw [L2.inner_eq_integral_mul]
+  apply integral_congr_ae
+  filter_upwards [(memLp_const (μ := volume.restrict (Ω : Set (FlowSpace n))) (p := 2)
+    (1 : ℝ)).coeFn_toLp] with x hx
+  change stokesConstantPressure Ω x = 1 at hx
+  rw [hx, one_mul]
+
 /-- The mean-zero pressure subspace for enclosed flow. -/
 noncomputable def stokesMeanZeroPressure
     [IsFiniteMeasure (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin n))))] :
     Submodule ℝ (StokesPressure Ω) :=
-  (innerSL ℝ ((memLp_const (1 : ℝ)).toLp (fun _ : EuclideanSpace ℝ (Fin n) => 1))).ker
+  (innerSL ℝ (stokesConstantPressure Ω)).ker
+
+/-- The cross term with the constant-one pressure vanishes on the zero-mean subspace. -/
+theorem mem_stokesMeanZeroPressure_iff_inner
+    [IsFiniteMeasure (volume.restrict (Ω : Set (FlowSpace n)))] (p : StokesPressure Ω) :
+    p ∈ stokesMeanZeroPressure Ω ↔ ⟪stokesConstantPressure Ω, p⟫_ℝ = 0 :=
+  Iff.rfl
 
 /-- The pressure lies in the closed mean-zero subspace exactly when its volume integral is zero. -/
 theorem mem_stokesMeanZeroPressure
     [IsFiniteMeasure (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin n))))]
     (p : StokesPressure Ω) :
-    p ∈ stokesMeanZeroPressure Ω ↔ ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))), p x = 0 := by
-  let μ := volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin n)))
-  let c : Lp ℝ 2 μ := (memLp_const (1 : ℝ)).toLp (fun (_ : EuclideanSpace ℝ (Fin n)) => 1)
-  change ⟪c, p⟫_ℝ = 0 ↔ (∫ x, p x ∂μ) = 0
-  rw [L2.inner_eq_integral_mul]
-  have h : (∫ x, c x * p x ∂μ) = ∫ x, p x ∂μ := by
-    apply integral_congr_ae
-    filter_upwards [(memLp_const (μ := μ) (p := 2) (1 : ℝ)).coeFn_toLp] with x hx
-    change c x = 1 at hx
-    rw [hx, one_mul]
-  rw [h]
+    p ∈ stokesMeanZeroPressure Ω ↔ ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))), p x = 0 :=
+  (mem_stokesMeanZeroPressure_iff_inner Ω p).trans
+    (stokesConstantPressure_inner Ω p ▸ Iff.rfl)
 
 /-- **Equations (3.20)–(3.21)** of [elman2014finite]. The velocity trial space is the
 fibre of the essential trace, and the test space is its kernel. -/
@@ -263,6 +285,242 @@ private theorem stokesPressureGreen {B : BoundaryData Ω} (T : B.TraceFamily)
   filter_upwards [B.coeFn_mulNormalL 2 i (T.traceL 2 ENNReal.ofNat_ne_top p)] with x hx
   rw [hx]
   ring
+
+/-- The full vector trace vanishes precisely when all the full scalar traces vanish. -/
+theorem stokesFullTrace_eq_zero_iff {B : BoundaryData Ω} (T : B.TraceFamily)
+    (v : StokesVelocity Ω) :
+    stokesBoundaryTrace Ω T Set.univ v = 0 ↔
+      ∀ i, T.traceL 2 ENNReal.ofNat_ne_top (v i) = 0 := by
+  constructor
+  · intro h i
+    have hi : Chapter01.poissonBoundaryTrace T Set.univ (v i) = 0 :=
+      congrArg (fun z : StokesBoundaryValues (B.σ.restrict Set.univ) => z i) h
+    apply Lp.eq_zero_iff_ae_eq_zero.mpr
+    simpa only [Measure.restrict_univ] using
+      (Chapter01.poissonBoundaryTrace_ae_eq T Set.univ (v i)).symm.trans
+        (Lp.eq_zero_iff_ae_eq_zero.mp hi)
+  · intro h
+    apply WithLp.ofLp_injective 2
+    funext i
+    change Chapter01.poissonBoundaryTrace T Set.univ (v i) = 0
+    apply Lp.eq_zero_iff_ae_eq_zero.mpr
+    refine (Chapter01.poissonBoundaryTrace_ae_eq T Set.univ (v i)).trans ?_
+    simpa only [Measure.restrict_univ] using Lp.eq_zero_iff_ae_eq_zero.mp (h i)
+
+/-- Gauss–Green for the weak divergence of an $H^1$ velocity. The flux is computed
+on the physical surface from the component traces and the outward normal. -/
+theorem stokesDivergence_integral_eq_flux {B : BoundaryData Ω} (T : B.TraceFamily)
+    (v : StokesVelocity Ω) :
+    (∫ x in (Ω : Set (FlowSpace n)), stokesDivergence Ω v x) =
+      ∑ i : Fin n, ∫ x, B.ν x i * T.traceL 2 ENNReal.ofNat_ne_top (v i) x ∂B.σ := by
+  let := B.isFiniteMeasure_volume_restrict
+  have h1 : ContDiffOn ℝ 1 (fun _ : FlowSpace n => (1 : ℝ)) (closure (Ω : Set (FlowSpace n))) :=
+    contDiffOn_const
+  obtain ⟨P, hP⟩ := ((h1.contDiffOnClosure Ω.isOpen).memSobolevMultiIndex_of_isBounded
+    Ω B.isBounded 2).exists_sobolevMultiIndex
+  have hp₀ : SobolevMultiIndex.weakDeriv P 0 = stokesConstantPressure Ω :=
+    Lp.ext (hP.trans (memLp_const (1 : ℝ)).coeFn_toLp.symm)
+  rw [← stokesConstantPressure_inner Ω, ← hp₀]
+  change stokesPressureForm Ω (SobolevMultiIndex.weakDeriv P 0) v = _
+  rw [stokesPressureForm_apply]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have hpᵢ : SobolevMultiIndex.weakDeriv P (MultiIndexLE.single i) = 0 := by
+    apply Lp.eq_zero_iff_ae_eq_zero.mpr
+    change _ =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] fun _ => (0 : ℝ)
+    simpa only [fderiv_const_apply, zero_apply] using
+      Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn Ω contDiffOn_const hP i
+  have ht := T.traceL_ae_eq 2 ENNReal.ofNat_ne_top P _ hP continuousOn_const
+  have hg := stokesPressureGreen Ω T P (v i) i
+  rw [hpᵢ, Elliptic.load_apply_inner, inner_zero_left, zero_add,
+    L2.inner_eq_integral_mul, L2.inner_eq_integral_mul] at hg
+  rw [L2.inner_eq_integral_mul]
+  refine hg.trans (integral_congr_ae ?_)
+  filter_upwards [B.coeFn_mulNormalL 2 i (T.traceL 2 ENNReal.ofNat_ne_top P), ht] with x hx hxt
+  rw [hx, hxt, mul_one]
+
+/-- The integral of a weak divergence vanishes for homogeneous full Dirichlet data. -/
+theorem stokesDivergence_integral_eq_zero_of_fullTrace {B : BoundaryData Ω} (T : B.TraceFamily)
+    {v : StokesVelocity Ω} (hv : stokesBoundaryTrace Ω T Set.univ v = 0) :
+    (∫ x in (Ω : Set (FlowSpace n)), stokesDivergence Ω v x) = 0 := by
+  rw [stokesDivergence_integral_eq_flux Ω T]
+  refine Finset.sum_eq_zero fun i _ => ?_
+  have hi := (stokesFullTrace_eq_zero_iff Ω T v).mp hv i
+  rw [hi]
+  apply integral_eq_zero_of_ae
+  filter_upwards [Lp.coeFn_zero ℝ 2 B.σ] with x hx
+  change B.ν x i * ((0 : Lp ℝ 2 B.σ) : FlowSpace n → ℝ) x = 0
+  rw [hx, Pi.zero_apply, mul_zero]
+
+/-- For a velocity of zero net flux, the mean-zero tests in (3.23) are equivalent to
+testing against its entire $L^2$ pressure space. -/
+theorem stokesMeanZero_divergenceTesting_iff
+    [IsFiniteMeasure (volume.restrict (Ω : Set (FlowSpace n)))] {u : StokesVelocity Ω}
+    (hflux : (∫ x in (Ω : Set (FlowSpace n)), stokesDivergence Ω u x) = 0) :
+    (∀ q : stokesMeanZeroPressure Ω, stokesPressureForm Ω q u = 0) ↔
+      ∀ q : StokesPressure Ω, stokesPressureForm Ω q u = 0 := by
+  refine ⟨fun h q => ?_, fun h q => h q⟩
+  have hself : ⟪stokesDivergence Ω u, stokesDivergence Ω u⟫_ℝ = 0 :=
+    h ⟨stokesDivergence Ω u, (mem_stokesMeanZeroPressure Ω _).mpr hflux⟩
+  change ⟪q, stokesDivergence Ω u⟫_ℝ = 0
+  rw [inner_self_eq_zero.mp hself, inner_zero_right]
+
+/-- The equivalence of pressure test spaces for every full-zero-trace velocity on a
+bounded domain equipped with its trace family. -/
+theorem stokesFullDirichlet_divergenceTesting_iff
+    [IsFiniteMeasure (volume.restrict (Ω : Set (FlowSpace n)))] {B : BoundaryData Ω}
+    (T : B.TraceFamily) {u : StokesVelocity Ω}
+    (hu : stokesBoundaryTrace Ω T Set.univ u = 0) :
+    (∀ q : stokesMeanZeroPressure Ω, stokesPressureForm Ω q u = 0) ↔
+      ∀ q : StokesPressure Ω, stokesPressureForm Ω q u = 0 :=
+  stokesMeanZero_divergenceTesting_iff Ω (stokesDivergence_integral_eq_zero_of_fullTrace Ω T hu)
+
+/-- On a bounded $C^1$ domain the kernel of the physical full vector trace is
+exactly the space of velocities with all components in $H^1_0(\Omega)$. -/
+theorem stokesC1FullTrace_eq_zero_iff {d : ℕ} {G : Opens (FlowSpace (d + 1))}
+    (hG : IsContDiffDomain 1 (G : Set (FlowSpace (d + 1))))
+    (hb : Bornology.IsBounded (G : Set (FlowSpace (d + 1)))) (v : StokesVelocity G) :
+    stokesBoundaryTrace G (hG.traceFamily hb) Set.univ v = 0 ↔
+      ∀ i, v i ∈ SobolevEuclideanZero (d + 1) 1 2 G :=
+  (stokesFullTrace_eq_zero_iff G (hG.traceFamily hb) v).trans
+    (forall_congr' fun i => hG.traceL_eq_zero_iff_mem_zero hb 2 ENNReal.ofNat_ne_top (v i))
+
+/-- The viscous energy is coercive in the full $H^1$ norm on the homogeneous
+Dirichlet velocity test space of a bounded $C^1$ domain. -/
+theorem stokesC1FullTrace_coercive {d : ℕ} {G : Opens (FlowSpace (d + 1))}
+    (hG : IsContDiffDomain 1 (G : Set (FlowSpace (d + 1))))
+    (hb : Bornology.IsBounded (G : Set (FlowSpace (d + 1)))) :
+    ∃ c > 0, ∀ v : (stokesBoundaryTrace G (hG.traceFamily hb) Set.univ).ker,
+      c * ‖v‖ ^ 2 ≤ stokesVelocityForm G v v :=
+  stokesVelocityForm_coercive_of_zeroTraceComponents hb _
+    (fun v => (stokesC1FullTrace_eq_zero_iff hG hb v).mp v.property)
+
+/-- For a convex triangulated plane domain the pressure tests are equivalent for a
+full-zero-trace velocity. The trace uses arclength and outward normals on the
+boundary edges, as on a rectangular enclosure. -/
+theorem stokesPolygonFullDirichlet_divergenceTesting_iff
+    {G : Opens (FlowSpace 2)} (𝒯 : Triangulation G)
+    (hc : Convex ℝ (G : Set (FlowSpace 2))) (hne : (G : Set (FlowSpace 2)).Nonempty)
+    [IsFiniteMeasure (volume.restrict (G : Set (FlowSpace 2)))]
+    {u : StokesVelocity G}
+    (hu : stokesBoundaryTrace G (𝒯.traceFamily_of_convex hc hne) Set.univ u = 0) :
+    (∀ q : stokesMeanZeroPressure G, stokesPressureForm G q u = 0) ↔
+      ∀ q : StokesPressure G, stokesPressureForm G q u = 0 :=
+  stokesFullDirichlet_divergenceTesting_iff G (𝒯.traceFamily_of_convex hc hne) hu
+
+/-- Subtract the volume mean of the pressure. In the zero-volume case the pressure
+space is trivial and real division by zero makes the formula valid there as well. -/
+noncomputable def stokesPressureMeanZeroProjection
+    [IsFiniteMeasure (volume.restrict (Ω : Set (FlowSpace n)))] (p : StokesPressure Ω) :
+    StokesPressure Ω :=
+  let c := stokesConstantPressure Ω
+  p - (⟪c, p⟫_ℝ / ⟪c, c⟫_ℝ) • c
+
+/-- The pressure obtained by subtracting its volume mean is in the mean-zero subspace. -/
+theorem stokesPressureMeanZeroProjection_mem
+    [IsFiniteMeasure (volume.restrict (Ω : Set (FlowSpace n)))] (p : StokesPressure Ω) :
+    stokesPressureMeanZeroProjection Ω p ∈ stokesMeanZeroPressure Ω := by
+  let c := stokesConstantPressure Ω
+  change ⟪c, p - (⟪c, p⟫_ℝ / ⟪c, c⟫_ℝ) • c⟫_ℝ = 0
+  rw [inner_sub_right, real_inner_smul_right]
+  by_cases h : ⟪c, c⟫_ℝ = 0
+  · have hc : c = 0 := inner_self_eq_zero.mp h
+    simp [hc]
+  · rw [div_mul_cancel₀ _ h, sub_self]
+
+/-- The coefficient of the constant removed by the gauge is the volume average. -/
+theorem stokesPressureMeanZeroProjection_eq_sub_average
+    [IsFiniteMeasure (volume.restrict (Ω : Set (FlowSpace n)))] (p : StokesPressure Ω) :
+    stokesPressureMeanZeroProjection Ω p =
+      p - ((∫ x in (Ω : Set (FlowSpace n)), p x) /
+        (volume (Ω : Set (FlowSpace n))).toReal) • stokesConstantPressure Ω := by
+  dsimp only [stokesPressureMeanZeroProjection]
+  rw [stokesConstantPressure_inner Ω p, stokesConstantPressure_inner]
+  have hc : (∫ x in (Ω : Set (FlowSpace n)), stokesConstantPressure Ω x) =
+      ∫ _ in (Ω : Set (FlowSpace n)), (1 : ℝ) :=
+    integral_congr_ae (memLp_const (1 : ℝ)).coeFn_toLp
+  simp [hc, Measure.real]
+
+/-- The norm of the zero-mean representative attains the infimum of the norms of
+all representatives of the pressure modulo constants. This is the quotient norm in (3.28). -/
+theorem stokesPressureMeanZeroProjection_isLeast
+    [IsFiniteMeasure (volume.restrict (Ω : Set (FlowSpace n)))] (p : StokesPressure Ω) :
+    IsLeast (Set.range fun t : ℝ => ‖p - t • stokesConstantPressure Ω‖)
+      ‖stokesPressureMeanZeroProjection Ω p‖ := by
+  let c := stokesConstantPressure Ω
+  let a := ⟪c, p⟫_ℝ / ⟪c, c⟫_ℝ
+  refine ⟨⟨a, rfl⟩, ?_⟩
+  rintro _ ⟨t, rfl⟩
+  let r := stokesPressureMeanZeroProjection Ω p
+  have hsplit : p - t • c = r + (a - t) • c := by
+    change p - t • c = (p - a • c) + (a - t) • c
+    rw [sub_smul]
+    abel
+  have horth : ⟪r, (a - t) • c⟫_ℝ = 0 := by
+    have hr : ⟪c, r⟫_ℝ = 0 := stokesPressureMeanZeroProjection_mem Ω p
+    rw [real_inner_comm, real_inner_smul_left, hr, mul_zero]
+  change ‖r‖ ≤ ‖p - t • c‖
+  rw [hsplit]
+  have hsq := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero r ((a - t) • c) horth
+  nlinarith [norm_nonneg r, norm_nonneg (r + (a - t) • c), sq_nonneg ‖(a - t) • c‖]
+
+/-- The difference of pressure fields with the same mean-zero representative is constant. -/
+theorem stokesPressureMeanZeroProjection_eq_iff
+    [IsFiniteMeasure (volume.restrict (Ω : Set (FlowSpace n)))] (p q : StokesPressure Ω) :
+    stokesPressureMeanZeroProjection Ω p = stokesPressureMeanZeroProjection Ω q ↔
+      ∃ t : ℝ, p - q = t • stokesConstantPressure Ω := by
+  let c := stokesConstantPressure Ω
+  let a (r : StokesPressure Ω) := ⟪c, r⟫_ℝ / ⟪c, c⟫_ℝ
+  change p - a p • c = q - a q • c ↔ _
+  constructor
+  · intro h
+    refine ⟨a p - a q, ?_⟩
+    rw [sub_smul]
+    linear_combination (norm := abel) h
+  · rintro ⟨t, ht⟩
+    have hp : p = q + t • c := sub_eq_iff_eq_add'.mp ht
+    by_cases hc : ⟪c, c⟫_ℝ = 0
+    · have hzero : c = 0 := inner_self_eq_zero.mp hc
+      simpa [hzero] using hp
+    have ha : a p = a q + t := by
+      rw [show a p = ⟪c, p⟫_ℝ / ⟪c, c⟫_ℝ from rfl, hp, inner_add_right,
+        real_inner_smul_right, add_div, mul_div_cancel_right₀ _ hc]
+    rw [ha, hp, add_smul]
+    abel
+
+/-- Subtracting the mean preserves the pressure term against a zero-flux test. -/
+theorem stokesPressureForm_meanZeroProjection_eq
+    [IsFiniteMeasure (volume.restrict (Ω : Set (FlowSpace n)))] (p : StokesPressure Ω)
+    {v : StokesVelocity Ω} (hflux : (∫ x in (Ω : Set (FlowSpace n)), stokesDivergence Ω v x) = 0) :
+    stokesPressureForm Ω (stokesPressureMeanZeroProjection Ω p) v = stokesPressureForm Ω p v := by
+  have hc : stokesPressureForm Ω (stokesConstantPressure Ω) v = 0 :=
+    (stokesConstantPressure_inner Ω (stokesDivergence Ω v)).trans hflux
+  simp only [stokesPressureMeanZeroProjection, map_sub, map_smul, sub_apply, smul_apply, hc,
+    smul_zero, sub_zero]
+
+/-- In a full Dirichlet problem with compatible prescribed flux, solving with all
+pressures is equivalent to solving with the mean-zero representative. This includes
+the case of a moving wall with zero normal velocity. -/
+theorem weakStokesFullDirichlet_meanZero_iff
+    [IsFiniteMeasure (volume.restrict (Ω : Set (FlowSpace n)))] {B : BoundaryData Ω}
+    (T : B.TraceFamily) (w : StokesBoundaryValues (B.σ.restrict Set.univ))
+    (u : StokesVelocity Ω) (p : StokesPressure Ω)
+    (hflux : (∫ x in (Ω : Set (FlowSpace n)), stokesDivergence Ω u x) = 0) :
+    isWeakStokesSolution Ω (stokesBoundaryTrace Ω T Set.univ)
+      (stokesBoundaryTrace Ω T ∅) w 0 ⊤ u ⟨p, Submodule.mem_top⟩ ↔
+    isWeakStokesSolution Ω (stokesBoundaryTrace Ω T Set.univ)
+      (stokesBoundaryTrace Ω T ∅) w 0 (stokesMeanZeroPressure Ω) u
+      ⟨stokesPressureMeanZeroProjection Ω p, stokesPressureMeanZeroProjection_mem Ω p⟩ := by
+  have hg (v : (stokesBoundaryTrace Ω T Set.univ).ker) :
+      stokesPressureForm Ω (stokesPressureMeanZeroProjection Ω p) v = stokesPressureForm Ω p v :=
+    stokesPressureForm_meanZeroProjection_eq Ω p
+      (stokesDivergence_integral_eq_zero_of_fullTrace Ω T v.property)
+  constructor
+  · rintro ⟨hw, hm, hd⟩
+    refine ⟨hw, fun v => ?_, fun q => hd ⟨q, Submodule.mem_top⟩⟩
+    simpa only [Subtype.coe_mk, hg] using hm v
+  · rintro ⟨hw, hm, hd⟩
+    refine ⟨hw, fun v => ?_, fun q => (stokesMeanZero_divergenceTesting_iff Ω hflux).mp hd q⟩
+    simpa only [Subtype.coe_mk, hg] using hm v
 
 private theorem stokesViscousPressureGreen {B : BoundaryData Ω} (T : B.TraceFamily)
     (u : Fin n → SobolevEuclidean n 2 2 Ω) (p v : SobolevEuclidean n 1 2 Ω) (i : Fin n)
@@ -458,6 +716,68 @@ theorem stokesClassicalImpliesWeak {B : BoundaryData Ω} (T : B.TraceFamily)
     exact (show (stokesTractionOfH2 Ω T U P i : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓDᶜ]
       _ from ae_mono Measure.restrict_le_self ht).trans (hs i).symm
 
+/-- **Section 3.2** of [elman2014finite], after (3.23). A trace-linked classical
+solution of (3.1)–(3.2) with $H^2$ velocity and $H^1$ pressure representatives
+solves the mixed weak problem. The natural trace uses the continuous extension of
+the interior velocity derivative in the classical predicate. -/
+theorem stokesClassicalSolutionImpliesWeak {B : BoundaryData Ω} (T : B.TraceFamily)
+    {ΓN : Set (FlowSpace n)} {w s u : FlowSpace n → FlowSpace n} {p : FlowSpace n → ℝ}
+    (h : IsClassicalStokesSolution (StokesSurface.ofBoundaryData B) ΓN w s u p)
+    {U : Fin n → SobolevEuclidean n 2 2 Ω} {P : SobolevEuclidean n 1 2 Ω}
+    (hU : ∀ i, SobolevMultiIndex.fn (U i) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))]
+      fun x => u x i)
+    (hP : SobolevMultiIndex.fn P =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] p)
+    {wD : StokesBoundaryValues (B.σ.restrict ΓNᶜ)}
+    {sN : StokesBoundaryValues (B.σ.restrict (ΓNᶜ)ᶜ)}
+    (hw : ∀ i, (wD i : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓNᶜ] fun x => w x i)
+    (hs : ∀ i, (sN i : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓN] fun x => s x i) :
+    isWeakStokesSolution Ω (stokesBoundaryTrace Ω T ΓNᶜ) (stokesBoundaryTrace Ω T (ΓNᶜ)ᶜ)
+      wD sN ⊤ (stokesVelocityOfH2 Ω U) ⟨SobolevMultiIndex.weakDeriv P 0, Submodule.mem_top⟩ := by
+  refine stokesStrongImpliesWeak Ω T h.natural_measurable.compl U P Submodule.mem_top
+    (stokesClassicalMomentum Ω h.velocity_regular h.pressure_regular h.equations hU hP)
+    (stokesClassicalDivergence Ω (h.velocity_regular.of_le (by norm_num))
+      (fun x hx => (h.equations x hx).2) hU)
+    ?_ ?_
+  · apply WithLp.ofLp_injective 2
+    funext i
+    change Chapter01.poissonBoundaryTrace T ΓNᶜ (stokesVelocityOfH2 Ω U i) = wD i
+    let proj : FlowSpace n →L[ℝ] ℝ := EuclideanSpace.proj i
+    have ht : (T.traceL 2 ENNReal.ofNat_ne_top (stokesVelocityOfH2 Ω U i) : FlowSpace n → ℝ)
+        =ᵐ[B.σ.restrict ΓNᶜ] fun x => u x i :=
+      ae_mono Measure.restrict_le_self
+        (T.traceL_ae_eq 2 ENNReal.ofNat_ne_top _ _ (hU i)
+          (proj.continuous.comp_continuousOn h.velocity_continuous))
+    have he : (fun x => u x i) =ᵐ[B.σ.restrict ΓNᶜ] fun x => w x i :=
+      h.essential.mono fun _ hx => congrArg proj hx
+    exact Lp.ext ((Chapter01.poissonBoundaryTrace_ae_eq T ΓNᶜ _).trans
+      (ht.trans (he.trans (hw i).symm)))
+  · intro i
+    apply ae_mono (show B.σ.restrict (ΓNᶜ)ᶜ ≤ B.σ.restrict ΓN by rw [compl_compl])
+    obtain ⟨D, hD, hDu, hN⟩ := h.natural
+    let proj : FlowSpace n →L[ℝ] ℝ := EuclideanSpace.proj i
+    let Di (x : FlowSpace n) : FlowSpace n →L[ℝ] ℝ := proj.comp (D x)
+    have hDi : ContinuousOn Di (closure (Ω : Set (FlowSpace n))) :=
+      (ContinuousLinearMap.compL ℝ (FlowSpace n) (FlowSpace n) ℝ proj).continuous.comp_continuousOn hD
+    have hDui : Set.EqOn Di (fderiv ℝ (fun x => u x i)) (Ω : Set (FlowSpace n)) := by
+      intro x hx
+      change proj.comp (D x) = fderiv ℝ (proj ∘ u) x
+      rw [hDu hx, fderiv_comp x proj.differentiableAt
+        (h.velocity_regular.differentiableOn (by norm_num) x hx |>.differentiableAt
+          (Ω.isOpen.mem_nhds hx)), proj.fderiv]
+    have hn := Chapter01.poissonNormalTrace_ae_eq T
+      ((proj.contDiff.comp_contDiffOn h.velocity_regular).of_le (by norm_num))
+      (hU i) hDi hDui
+    have hp := T.traceL_ae_eq 2 ENNReal.ofNat_ne_top P p hP h.pressure_continuous
+    have hN' : ∀ᵐ x ∂B.σ.restrict ΓN, D x (B.ν x) - p x • B.ν x = s x := hN
+    filter_upwards [ae_mono Measure.restrict_le_self (stokesTractionOfH2_ae_eq Ω T U P i),
+      ae_mono Measure.restrict_le_self hn, ae_mono Measure.restrict_le_self hp, hN', hs i]
+      with x ht hd hp' hx hs'
+    rw [ht, hd, hp', hs']
+    have hi := congrArg proj hx
+    change D x (B.ν x) i - p x * B.ν x i = s x i at hi
+    change D x (B.ν x) i - B.ν x i * p x = s x i
+    rwa [mul_comm]
+
 /-- If the divergence lies in the pressure test space, (3.23) gives incompressibility
 as an identity in $L^2$. For the mean-zero gauge the membership is the flux condition. -/
 theorem weakStokes_divergence_eq_zero {σD σN : Measure (EuclideanSpace ℝ (Fin n))}
@@ -520,6 +840,91 @@ def continuousStokesInfSup {σD : Measure (EuclideanSpace ℝ (Fin n))}
     (Q : Submodule ℝ (StokesPressure Ω)) (γ : ℝ) : Prop :=
   0 < γ ∧ ∀ q : Q, q ≠ 0 → γ ≤
     ⨆ v : traceD.ker, |stokesPressureForm Ω q v| / (‖v‖ * ‖q‖)
+
+/-- A bounded lifting of pressure through the divergence gives the continuous
+inf–sup estimate (3.28), with the full Sobolev norm on velocity. -/
+theorem continuousStokesInfSup_of_divergenceLift {σD : Measure (FlowSpace n)}
+    (traceD : StokesVelocity Ω →L[ℝ] StokesBoundaryValues σD)
+    (Q : Submodule ℝ (StokesPressure Ω)) {C : ℝ} (hC : 0 < C)
+    (hlift : ∀ q : Q, ∃ v : traceD.ker, stokesDivergence Ω v = q ∧ ‖v‖ ≤ C * ‖q‖) :
+    continuousStokesInfSup Ω traceD Q (1 / C) := by
+  refine ⟨one_div_pos.mpr hC, fun q hq => ?_⟩
+  obtain ⟨v, hv, hnorm⟩ := hlift q
+  have hqnorm : 0 < ‖q‖ := norm_pos_iff.mpr hq
+  have hvnorm : 0 < ‖v‖ := norm_pos_iff.mpr fun hz => by
+    apply hq
+    apply Subtype.ext
+    simpa [hz] using hv.symm
+  have hbounded : BddAbove (Set.range fun z : traceD.ker =>
+      |stokesPressureForm Ω q z| / (‖z‖ * ‖q‖)) := by
+    refine ⟨‖stokesDivergence Ω‖, ?_⟩
+    rintro _ ⟨z, rfl⟩
+    by_cases hz : z = 0
+    · simp [hz]
+    change |⟪(q : StokesPressure Ω), stokesDivergence Ω z⟫_ℝ| /
+      (‖z‖ * ‖q‖) ≤ ‖stokesDivergence Ω‖
+    apply (div_le_iff₀ (mul_pos (norm_pos_iff.mpr hz) hqnorm)).mpr
+    calc
+      _ ≤ ‖(q : StokesPressure Ω)‖ * ‖stokesDivergence Ω z‖ := abs_real_inner_le_norm _ _
+      _ ≤ ‖q‖ * (‖stokesDivergence Ω‖ * ‖z‖) :=
+        mul_le_mul_of_nonneg_left ((stokesDivergence Ω).le_opNorm z) (norm_nonneg _)
+      _ = _ := by ring
+  apply le_trans ?_ (le_ciSup hbounded v)
+  change 1 / C ≤ |⟪(q : StokesPressure Ω), stokesDivergence Ω v⟫_ℝ| / (‖v‖ * ‖q‖)
+  rw [hv, real_inner_self_eq_norm_sq, abs_of_nonneg (sq_nonneg _),
+    le_div_iff₀ (mul_pos hvnorm hqnorm), div_mul_eq_mul_div, div_le_iff₀ hC, one_mul]
+  change ‖v‖ * ‖q‖ ≤ ‖q‖ ^ 2 * C
+  calc
+    _ ≤ (C * ‖q‖) * ‖q‖ := mul_le_mul_of_nonneg_right hnorm hqnorm.le
+    _ = _ := by ring
+
+/-- The enclosed-flow clause of (3.27). Under the mean-zero inf–sup bound, the
+annihilator of the physical full Dirichlet test space consists exactly of the constants. -/
+theorem stokesFullDirichlet_pressureAnnihilator_iff
+    [IsFiniteMeasure (volume.restrict (Ω : Set (FlowSpace n)))] {B : BoundaryData Ω}
+    (T : B.TraceFamily) {γ : ℝ}
+    (hγ : continuousStokesInfSup Ω (stokesBoundaryTrace Ω T Set.univ)
+      (stokesMeanZeroPressure Ω) γ) (p : StokesPressure Ω) :
+    (∀ v : (stokesBoundaryTrace Ω T Set.univ).ker, stokesPressureForm Ω p v = 0) ↔
+      ∃ t : ℝ, p = t • stokesConstantPressure Ω := by
+  refine ⟨?_, ?_⟩
+  · intro h
+    let q : stokesMeanZeroPressure Ω :=
+      ⟨stokesPressureMeanZeroProjection Ω p, stokesPressureMeanZeroProjection_mem Ω p⟩
+    have hq (v : (stokesBoundaryTrace Ω T Set.univ).ker) :
+        stokesPressureForm Ω q v = 0 := by
+      change stokesPressureForm Ω (stokesPressureMeanZeroProjection Ω p) v = 0
+      rw [stokesPressureForm_meanZeroProjection_eq Ω p
+        (stokesDivergence_integral_eq_zero_of_fullTrace Ω T v.property), h v]
+    have hz : q = 0 := by
+      by_contra hn
+      have hh := hγ.2 q hn
+      simp only [hq, abs_zero, zero_div, ciSup_const] at hh
+      exact (not_le_of_gt hγ.1) hh
+    have hz' : stokesPressureMeanZeroProjection Ω p = 0 := congrArg Subtype.val hz
+    let c := stokesConstantPressure Ω
+    exact ⟨⟪c, p⟫_ℝ / ⟪c, c⟫_ℝ, sub_eq_zero.mp hz'⟩
+  · rintro ⟨t, rfl⟩ v
+    have hv : stokesPressureForm Ω (stokesConstantPressure Ω) v = 0 :=
+      (stokesConstantPressure_inner Ω (stokesDivergence Ω v)).trans
+        (stokesDivergence_integral_eq_zero_of_fullTrace Ω T v.property)
+    rw [map_smul, smul_apply, hv, smul_zero]
+
+/-- If tests with homogeneous essential traces include one test with nonzero
+net flux, then a constant pressure annihilating all those tests vanishes. -/
+theorem stokesMixed_constant_pressure_eq_zero
+    [IsFiniteMeasure (volume.restrict (Ω : Set (FlowSpace n)))] {B : BoundaryData Ω}
+    (T : B.TraceFamily) (ΓD : Set (FlowSpace n)) {t : ℝ}
+    (v : (stokesBoundaryTrace Ω T ΓD).ker)
+    (hflux : (∑ i : Fin n, ∫ x, B.ν x i * T.traceL 2 ENNReal.ofNat_ne_top ((v : StokesVelocity Ω) i) x
+      ∂B.σ) ≠ 0)
+    (h : ∀ z : (stokesBoundaryTrace Ω T ΓD).ker,
+      stokesPressureForm Ω (t • stokesConstantPressure Ω) z = 0) : t = 0 := by
+  have hv := h v
+  rw [map_smul, smul_apply, smul_eq_mul] at hv
+  change t * ⟪stokesConstantPressure Ω, stokesDivergence Ω v⟫_ℝ = 0 at hv
+  rw [stokesConstantPressure_inner, stokesDivergence_integral_eq_flux Ω T] at hv
+  exact (mul_eq_zero.mp hv).resolve_right hflux
 
 /-- **Equations (3.25)–(3.28)** of [elman2014finite]. With positive viscous energy on
 nonzero homogeneous velocities and an inf–sup bound on the chosen pressure space,
