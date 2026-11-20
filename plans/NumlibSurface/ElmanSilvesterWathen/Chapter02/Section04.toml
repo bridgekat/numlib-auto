@@ -133,13 +133,6 @@ id = 'cg_lanczos_residualMatrix_relation'
 source = 'elman2014finite, (2.33)'
 
 [[node]]
-id = 'minres_localState_eq_algorithm_2_4'
-kind = 'theorem'
-desc = 'Construct the state-cached version with the two most recent Lanczos vectors and rotations, and prove it agrees with the banded Givens driver, including the exact and zero-pivot terminal states.'
-source = 'elman2014finite, Algorithm 2.4'
-deps = ['algorithm_2_4']
-
-[[node]]
 id = 'minres_firstCG_breakdown'
 source = 'elman2014finite, §2.4, after Algorithm 2.4'
 

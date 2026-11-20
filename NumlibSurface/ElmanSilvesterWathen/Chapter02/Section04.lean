@@ -21,17 +21,14 @@ including when the enclosing interval contains zero.
 
 * Algorithm 2.4 uses the equivalent banded Givens factor of the extended
   Lanczos matrix. The two previous directions determine the next update.
-  The definitions read entries from the backbone rotations globally.
+  These definitions read entries from the backbone rotations globally.
+  The companion `Chapter02.MinresLocal` gives the state-cached recurrence.
   At a zero QR pivot the algorithm preserves the achieved residual and
   reports breakdown. A zero Lanczos remainder is processed as the last
   column, including the case of exact convergence.
 * The two-interval Chebyshev estimate is an extension of (2.41). The even
   and odd bounds have exponents $j$ at steps $2j$ and $2j+1$.
 
-## Not formalized
-
-* A state-cached implementation with the textbook's single matrix-vector
-  multiplication per step.
 -/
 
 open Krylov Matrix Polynomial

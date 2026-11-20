@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'MinresLocalState'
+source = 'elman2014finite, Algorithm 2.4'
+
+[[node]]
+id = 'minresLocalStep'
+source = 'elman2014finite, Algorithm 2.4'
+
+[[node]]
+id = 'minresLocalState'
+source = 'elman2014finite, Algorithm 2.4'
+
+[[node]]
+id = 'minres_localState_eq_algorithm_2_4'
+source = 'elman2014finite, Algorithm 2.4'

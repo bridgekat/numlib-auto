@@ -23,6 +23,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.KrylovCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.MinresLocal
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareConditionAsymptotics
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquarePhysicalStencil
@@ -122,6 +123,7 @@ an SPD breakdown example, and exact triangular preconditioner solves.
 The singular-system analysis gives the compatible range solve, the
 CG and PCG estimates, and Neumann coefficient and mass-weighted normalization.
 The Lanczos compression and exact-arithmetic MINRES proofs give Algorithm 2.4,
+including the local recurrence with one matrix-vector product per active step,
 residual optimality, spectral bounds, and convergence by the grade for compatible data.
 The geometric multigrid section gives two-grid correction and conditional energy contraction,
 V- and W-cycle recursions, nested iteration, scaled Jacobi smoothing, and the sharp
@@ -228,7 +230,7 @@ GMRES bound for exact invertible block preconditioning.
 | §2.1 The conjugate gradient method | `Chapter02.Section01`, `Chapter02.ConjugateGradientMinimax`, `Chapter02.CGIterationBudget`, `Chapter02.PoissonTotalError`, `Chapter02.KrylovCorrection` | CG convergence, mesh-scaled stopping, total gradient error, and exact Krylov correction |
 | §2.2 Preconditioning | `Chapter02.Section02` | PCG, splittings, and incomplete Cholesky |
 | §2.3 Singular systems | `Chapter02.Section03` | Compatible range solve, CG, and PCG |
-| §2.4 Lanczos and MINRES | `Chapter02.Section04` | Short recurrence and spectral bounds |
+| §2.4 Lanczos and MINRES | `Chapter02.Section04`, `Chapter02.MinresLocal` | Short recurrence and spectral bounds |
 | §2.5 Multigrid | `Chapter02.Section05` | Galerkin correction, cycles, and smoothing |
 | §3.1 Reference problems | `Chapter03.Section01` | Classical equations, flux, reference flows |
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
@@ -427,7 +429,7 @@ GMRES bound for exact invertible block preconditioning.
   or spatial mass and stiffness scaling remain open.
 * **Chapter 2.** Constructive modified elimination, sparse complexity, domain decomposition,
   and the converse and condition-number clauses of Remark 2.5 remain open. The stationary
-  quotient-spectrum criterion, state-cached MINRES, geometric multigrid approximation and
+  quotient-spectrum criterion, geometric multigrid approximation and
   convergence, and automatic algebraic multigrid recursion and coverage repair also remain open.
 * **Chapter 3.** Corner results, concrete mesh-pair stability, geometric rates,
   stabilized consistency, and coupled residual estimates are pending.
