@@ -177,15 +177,6 @@ id = 'corollary_4_8'
 source = 'elman2014finite, Corollary 4.8'
 
 [[node]]
-id = 'remark_4_9'
-kind = 'theorem'
-desc = '''
-For ε>0 put C=εQ and assume the unstabilized pressure Schur form has a zero mode on the pressure space under consideration. The optimal Schur lower bound γ² is then ε. With other equivalence constants fixed, the negative bound endpoint (δ−√(δ²+4δεθ²))/2 scales like −εθ². For q∈ker Bᵀ, [0;q] is exactly a generalized eigenvector with λ=−ε when T=Q. For stable full-rank approximation the pressure Schur bound improves by ε. Quantify penalty mass loss through the modified constraint Bu−εQp=g, as distinct from an unconditional impossibility of rapid convergence.
-'''
-deps = ["theorem_4_7"]
-source = 'elman2014finite, Remark 4.9'
-
-[[node]]
 id = 'theorem_4_10'
 kind = 'theorem'
 desc = '''

@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter04"
+
+[[node]]
+id = "stokesPenalty_schur_quadratic"
+source = "elman2014finite, Remark 4.9 and (4.9)"
+
+[[node]]
+id = "remark_4_9"
+source = "elman2014finite, Remark 4.9, sharp unstable Schur lower factor"
+
+[[node]]
+id = "stokesPenalty_schur_lower_of_stable"
+source = "elman2014finite, Remark 4.9, stable Schur lower factor"
+
+[[node]]
+id = "stokesPenalty_hasPencilEigenvector"
+source = "elman2014finite, Remark 4.9, penalty mode"
+
+[[node]]
+id = "stokesPenalty_massDefect"
+source = "elman2014finite, Remark 4.9, penalty constraint and loss of mass"
+
+[[node]]
+id = "stokesPenalty_negativeUpper_div_tendsto"
+source = "elman2014finite, Remark 4.9 and (4.30)"
