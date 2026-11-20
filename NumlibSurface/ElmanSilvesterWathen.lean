@@ -116,6 +116,8 @@ comparison of physical GMRES iterates.
 * **Section 9.1 and Problem 9.2** (correction). The exact diagonal and triangular
   preconditioners give upper bounds of three and two GMRES steps. The triangular bound
   is attained exactly when the lower block acts nontrivially on the initial residual.
+* **Problem 9.1** (reading). Each pressure mode gives two distinct roots. The additional
+  eigenvalues are counted with multiplicity across modes.
 
 ## Not formalized
 
@@ -138,6 +140,6 @@ comparison of physical GMRES iterates.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
   multidirectional sweep estimates, and §7.3 are pending.
 * **Chapter 8.** The steady Navier–Stokes approximation results are pending.
-* **Chapter 9.** The eigenbasis construction in Problem 9.1 and §§9.2–9.4 are pending.
+* **Chapter 9.** Sections 9.2–9.4 are pending.
 * **Chapters 10 and 11.** The unsteady and buoyancy-driven flow results are pending.
 -/

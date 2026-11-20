@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import Numlib.Preconditioner.BlockSaddle
 import Numlib.DomainDecomposition.Schur
 import Numlib.Eigen.Pencil
@@ -32,6 +33,8 @@ The pressure Schur operator is $BF^{-1}B^T+C$. The block identities specialize r
   diagonal pencil to the pressure pencil by $z \mapsto z(z-1)$, away from $1$.
 * Problem 9.1, `ElmanSilvesterWathen.Chapter09.equation_9_5_one_multiplicities`
   gives the geometric and algebraic multiplicities at $1$.
+* Problem 9.1, `ElmanSilvesterWathen.Chapter09.equation_9_5_diagonalizable`
+  constructs the full eigenbasis from the pressure eigenbasis and velocity kernel.
 * Section 9.1 after (9.6), `ElmanSilvesterWathen.Chapter09.navierStokes_ideal_blockDiagonal_gmres`
   gives the three-step bound for exact diagonal right preconditioning.
 * Theorem 9.1, `ElmanSilvesterWathen.Chapter09.theorem_9_1` encloses the diagonal pencil
@@ -76,9 +79,8 @@ For enclosed flow the constant-pressure mode needs to be removed before using th
 * **Problem 9.2** (correction). The exact triangular GMRES step count depends on the
   initial residual.
 
-## Not formalized
-
-* The eigenbasis construction in Problem 9.1 remains open.
+* **Problem 9.1** (reading). The root pair for each pressure mode is distinct. Different
+  pressure modes may share eigenvalues.
 -/
 
 open Matrix
@@ -437,6 +439,200 @@ theorem theorem_9_1 {F : Matrix n n ℂ} {B : Matrix m n ℂ} {MS : Matrix m m �
   · exact Or.inl h1
   · obtain ⟨hre, him⟩ := hpressure _ ((equation_9_5 hF h1).mp hz)
     exact Or.inr (quadratic_pencil_rectangle ha hc hre him)
+
+private theorem blockPencil_roots {q : ℂ} (hq : q ≠ 0) (hquarter : q ≠ -1 / 4) :
+    ∃ zPlus zMinus : ℂ, zPlus * (zPlus - 1) = q ∧ zMinus * (zMinus - 1) = q ∧
+      zPlus ≠ zMinus ∧ zPlus ≠ 1 ∧ zMinus ≠ 1 := by
+  obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq (1 + 4 * q) (n := 2) (by decide)
+  have hs₀ : s ≠ 0 := by
+    intro h
+    subst s
+    simp only [zero_pow (by decide : 2 ≠ 0)] at hs
+    apply hquarter
+    linear_combination -hs / 4
+  let zPlus := (1 + s) / 2
+  let zMinus := (1 - s) / 2
+  have hPlus : zPlus * (zPlus - 1) = q := by
+    dsimp [zPlus]
+    linear_combination hs / 4
+  have hMinus : zMinus * (zMinus - 1) = q := by
+    dsimp [zMinus]
+    linear_combination hs / 4
+  have hne : zPlus ≠ zMinus := by
+    intro h
+    apply hs₀
+    dsimp [zPlus, zMinus] at h
+    linear_combination h
+  have h1 {z : ℂ} (hz : z * (z - 1) = q) : z ≠ 1 :=
+    fun he => hq (by simpa [he] using hz.symm)
+  exact ⟨zPlus, zMinus, hPlus, hMinus, hne, h1 hPlus, h1 hMinus⟩
+
+omit [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m] in
+private theorem blockPencil_separate_lifts {T : Submodule ℂ (n ⊕ m → ℂ)}
+    {u : n → ℂ} {p : m → ℂ} {a b : ℂ} (hab : a ≠ b)
+    (ha : Sum.elim (a • u) p ∈ T) (hb : Sum.elim (b • u) p ∈ T) :
+    Sum.elim u (0 : m → ℂ) ∈ T ∧ Sum.elim (0 : n → ℂ) p ∈ T := by
+  have hdiff : Sum.elim (a • u) p - Sum.elim (b • u) p =
+      (a - b) • Sum.elim u (0 : m → ℂ) := by
+    funext i
+    cases i <;> simp [Pi.sub_apply, Pi.smul_apply, sub_mul]
+  have hu : Sum.elim u (0 : m → ℂ) ∈ T := by
+    have h := T.sub_mem ha hb
+    rw [hdiff] at h
+    simpa only [inv_smul_smul₀ (sub_ne_zero.mpr hab)] using T.smul_mem (a - b)⁻¹ h
+  refine ⟨hu, ?_⟩
+  have hp : Sum.elim (a • u) p - a • Sum.elim u (0 : m → ℂ) =
+      Sum.elim (0 : n → ℂ) p := by
+    funext i
+    cases i <;> simp [Pi.sub_apply, Pi.smul_apply]
+  rw [← hp]
+  exact T.sub_mem ha (T.smul_mem _ hu)
+
+private theorem blockPencil_mem_of_basis {ι V W : Type*} [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup W] [Module ℂ W] (b : Module.Basis ι ℂ V) (f : V →ₗ[ℂ] W)
+    (T : Submodule ℂ W) (hb : ∀ i, f (b i) ∈ T) (v : V) : f v ∈ T := by
+  have h : (⊤ : Submodule ℂ V) ≤ T.comap f := by
+    rw [← b.span_eq, Submodule.span_le]
+    rintro _ ⟨i, rfl⟩
+    exact hb i
+  exact h (Submodule.mem_top : v ∈ (⊤ : Submodule ℂ V))
+
+omit [Fintype m] [DecidableEq n] [DecidableEq m] in
+private theorem blockPencil_span_of_blocks {B : Matrix m n ℂ}
+    (W : (m → ℂ) →ₗ[ℂ] (n → ℂ)) (hBW : Function.Surjective (B.mulVecLin.comp W))
+    {ι κ : Type*} (pressureBasis : Module.Basis ι ℂ (m → ℂ))
+    (kernelBasis : Module.Basis κ ℂ (LinearMap.ker B.mulVecLin))
+    (T : Submodule ℂ (n ⊕ m → ℂ))
+    (hkernel : ∀ j, Sum.elim (kernelBasis j).val (0 : m → ℂ) ∈ T)
+    (hpressure : ∀ i, Sum.elim (W (pressureBasis i)) (0 : m → ℂ) ∈ T ∧
+      Sum.elim (0 : n → ℂ) (pressureBasis i) ∈ T) :
+    ⊤ ≤ T := by
+  let pack := (LinearEquiv.sumArrowLequivProdArrow n m ℂ ℂ).symm.toLinearMap
+  let J := pack.comp (LinearMap.inl ℂ (n → ℂ) (m → ℂ))
+  let P := pack.comp (LinearMap.inr ℂ (n → ℂ) (m → ℂ))
+  have hJ (u : n → ℂ) : J u = Sum.elim u 0 := by
+    funext j
+    cases j <;> rfl
+  have hP (p : m → ℂ) : P p = Sum.elim (0 : n → ℂ) p := by
+    funext j
+    cases j <;> rfl
+  intro x _
+  let u := x ∘ Sum.inl
+  let p := x ∘ Sum.inr
+  obtain ⟨t, ht⟩ := hBW (B *ᵥ u)
+  have hWt : B *ᵥ W t = B *ᵥ u := ht
+  let k : LinearMap.ker B.mulVecLin := ⟨u - W t, by
+    rw [LinearMap.mem_ker, mulVecLin_apply, mulVec_sub, hWt, sub_self]⟩
+  have hker : J k.val ∈ T := blockPencil_mem_of_basis kernelBasis
+    (J.comp (LinearMap.ker B.mulVecLin).subtype) T (fun j => by
+      change J (kernelBasis j).val ∈ T
+      rw [hJ]
+      exact hkernel j) k
+  have hlift : J (W t) ∈ T := blockPencil_mem_of_basis pressureBasis (J.comp W) T
+    (fun i => by change J (W (pressureBasis i)) ∈ T; rw [hJ]; exact (hpressure i).1) t
+  have hpres : P p ∈ T := blockPencil_mem_of_basis pressureBasis P T
+    (fun i => by rw [hP]; exact (hpressure i).2) p
+  have hx : J k.val + J (W t) + P p = x := by
+    change J (u - W t) + J (W t) + P p = x
+    rw [← map_add, sub_add_cancel, hJ, hP]
+    funext j
+    cases j <;> simp [u, p]
+  rw [← hx]
+  exact T.add_mem (T.add_mem hker hlift) hpres
+
+/-- **Problem 9.1** of [elman2014finite]. Let the unstabilized saddle matrix and its
+velocity block be invertible, and let the pressure pencil have a complex eigenbasis with
+eigenvalues $q_i\ne-1/4$. For each pressure basis vector $p_i$, lift at the two distinct
+roots $z_+,z_-$ of $z(z-1)=q_i$ by taking $((z-1)^{-1}F^{-1}B^Tp_i,p_i)$.
+Together with the vectors $(u,0)$ from any basis of $\ker B$, the lifts form an
+eigenbasis of the block diagonal pencil. The two lifts per pressure basis vector
+count eigenvalues with multiplicity.
+
+**Reading.** Distinctness holds between the two roots for each pressure mode. Different
+pressure modes may share eigenvalues. -/
+theorem equation_9_5_diagonalizable {F : Matrix n n ℂ} {B : Matrix m n ℂ}
+    {MS : Matrix m m ℂ} (hF : IsUnit F) (hK : IsUnit (navierStokesSystemMatrix F B 0))
+    {ι κ : Type*} [Finite ι] [Finite κ]
+    (pressureBasis : Module.Basis ι ℂ (m → ℂ))
+    (kernelBasis : Module.Basis κ ℂ (LinearMap.ker B.mulVecLin)) (q : ι → ℂ)
+    (hpressure : ∀ i, HasPencilEigenvector (navierStokesSchurComplement F B 0) MS
+      (q i) (pressureBasis i))
+    (hquarter : ∀ i, q i ≠ -1 / 4) :
+    let lift (z : ℂ) (p : m → ℂ) := Sum.elim ((z - 1)⁻¹ • (F⁻¹ *ᵥ (Bᵀ *ᵥ p))) p
+    ∃ zPlus zMinus : ι → ℂ,
+      (∀ i, zPlus i * (zPlus i - 1) = q i ∧ zMinus i * (zMinus i - 1) = q i ∧
+        zPlus i ≠ zMinus i ∧ zPlus i ≠ 1 ∧ zMinus i ≠ 1) ∧
+      ∃ b : Module.Basis (κ ⊕ (ι ⊕ ι)) ℂ (n ⊕ m → ℂ),
+        ⇑b = Sum.elim (fun j => Sum.elim (kernelBasis j).val 0)
+          (Sum.elim (fun i => lift (zPlus i) (pressureBasis i))
+            (fun i => lift (zMinus i) (pressureBasis i))) ∧
+        ∀ j, HasPencilEigenvector (navierStokesSystemMatrix F B 0)
+          (navierStokesBlockDiagonal F MS)
+          (Sum.elim (fun _ => 1) (Sum.elim zPlus zMinus) j) (b j) := by
+  intro lift
+  let := Fintype.ofFinite ι
+  let := Fintype.ofFinite κ
+  let S := navierStokesSchurComplement F B 0
+  have hS : IsUnit S := (navierStokesSchurComplement_isUnit_iff hF).mpr hK
+  have hq (i : ι) : q i ≠ 0 := by
+    intro h
+    have he := (hpressure i).2
+    rw [h, zero_smul] at he
+    apply (hpressure i).1
+    exact mulVec_injective_of_isUnit hS (by simpa using he)
+  choose zPlus zMinus hPlus hMinus hne hPlus1 hMinus1 using
+    fun i => blockPencil_roots (hq i) (hquarter i)
+  let vectors : κ ⊕ (ι ⊕ ι) → (n ⊕ m → ℂ) :=
+    Sum.elim (fun j => Sum.elim (kernelBasis j).val 0)
+      (Sum.elim (fun i => lift (zPlus i) (pressureBasis i))
+        (fun i => lift (zMinus i) (pressureBasis i)))
+  let T := Submodule.span ℂ (Set.range vectors)
+  have hvectors (j) : vectors j ∈ T := Submodule.subset_span ⟨j, rfl⟩
+  let W := (F⁻¹ * Bᵀ).mulVecLin
+  have hW (p : m → ℂ) : W p = F⁻¹ *ᵥ (Bᵀ *ᵥ p) := mulVec_mulVec _ _ _ |>.symm
+  have hSapply (p : m → ℂ) : B *ᵥ W p = S *ᵥ p := by
+    rw [hW, mulVec_mulVec, mulVec_mulVec]
+    simp [S, navierStokesSchurComplement, Matrix.mul_assoc]
+  have hBW : Function.Surjective (B.mulVecLin.comp W) := by
+    intro y
+    refine ⟨S⁻¹ *ᵥ y, ?_⟩
+    change B *ᵥ W (S⁻¹ *ᵥ y) = y
+    rw [hSapply, mulVec_mulVec, mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp hS), one_mulVec]
+  have hspan : ⊤ ≤ T := by
+    apply blockPencil_span_of_blocks W hBW pressureBasis kernelBasis T
+      (fun j => hvectors (Sum.inl j))
+    intro i
+    rw [hW]
+    apply blockPencil_separate_lifts (a := (zPlus i - 1)⁻¹) (b := (zMinus i - 1)⁻¹)
+    · exact fun h => hne i (sub_left_inj.mp (inv_injective h))
+    · exact hvectors (Sum.inr (Sum.inl i))
+    · exact hvectors (Sum.inr (Sum.inr i))
+  have hcard : Fintype.card (κ ⊕ (ι ⊕ ι)) = Module.finrank ℂ (n ⊕ m → ℂ) := by
+    have hB : Function.Surjective B.mulVecLin :=
+      Function.Surjective.of_comp (show Function.Surjective (B.mulVecLin ∘ W) from hBW)
+    have hdim := B.mulVecLin.finrank_range_add_finrank_ker
+    rw [LinearMap.range_eq_top.mpr hB, finrank_top, Module.finrank_pi, Module.finrank_pi,
+      Module.finrank_eq_card_basis kernelBasis] at hdim
+    have hPressureCard : Fintype.card ι = Fintype.card m := by
+      rw [← Module.finrank_eq_card_basis pressureBasis, Module.finrank_pi]
+    simp only [Fintype.card_sum, Module.finrank_pi, hPressureCard]
+    omega
+  let basis := basisOfTopLeSpanOfCardEqFinrank vectors hspan hcard
+  have hb : ⇑basis = vectors := coe_basisOfTopLeSpanOfCardEqFinrank _ _ _
+  have hLift (i : ι) (z : ℂ) (hz : z ≠ 1) (h : z * (z - 1) = q i) :
+      HasPencilEigenvector (navierStokesSystemMatrix F B 0) (navierStokesBlockDiagonal F MS)
+        z (lift z (pressureBasis i)) := by
+    apply (equation_9_5_eigenvector_iff hF hz _ _).mpr
+    exact ⟨rfl, h ▸ hpressure i⟩
+  refine ⟨zPlus, zMinus,
+    (fun i => ⟨hPlus i, hMinus i, hne i, hPlus1 i, hMinus1 i⟩), basis, hb, ?_⟩
+  intro j
+  rw [hb]
+  rcases j with j | (i | i)
+  · exact (equation_9_5_one_eigenvector_iff hF hK _ _).mpr
+      ⟨fun hz => kernelBasis.ne_zero j (Subtype.ext hz), (kernelBasis j).property, rfl⟩
+  · exact hLift i (zPlus i) (hPlus1 i) (hPlus i)
+  · exact hLift i (zMinus i) (hMinus1 i) (hMinus i)
 
 end BlockPencils
 

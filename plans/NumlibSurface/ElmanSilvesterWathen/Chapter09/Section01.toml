@@ -34,17 +34,7 @@ source = 'elman2014finite, Problem 9.1'
 
 [[node]]
 id = "equation_9_5_diagonalizable"
-kind = "theorem"
 source = 'elman2014finite, Problem 9.1'
-desc = '''
-Over ℂ, assume F, M_S and the unstabilized K are invertible. If the pressure pencil (S,M_S)
-has an eigenbasis and excludes μ = −1/4, lift each pressure basis vector at both roots of
-z(z−1) = μ. Show that the resulting 2n_p vectors together with a basis of ker B × {0}
-give an eigenbasis of the block pencil. Pressure modes may share an eigenvalue, so this
-asserts 2n_p additional eigenvalues counted with multiplicity.
-'''
-deps = ["equation_9_5_eigenvector_iff", "equation_9_5_one_eigenvector_iff",
-  "equation_9_5_one_multiplicities"]
 
 [[node]]
 id = "navierStokes_ideal_blockDiagonal_eigenvalue"
