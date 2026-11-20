@@ -86,7 +86,8 @@ theorem posDef_add_mul_inv_mul_transpose [DecidableEq n]
   simpa using h.add_posSemidef hC
 
 omit [Fintype n] [Fintype m] in
-private theorem posDef_fromBlocks_diagonal_real [Finite n] [Finite m]
+/-- A block diagonal real matrix with positive definite diagonal blocks is positive definite. -/
+theorem PosDef.fromBlocks_diagonal_real [Finite n] [Finite m]
     {A : Matrix n n ℝ} {C : Matrix m m ℝ}
     (hA : A.PosDef) (hC : C.PosDef) : (fromBlocks A 0 0 C).PosDef := by
   let := Fintype.ofFinite n
@@ -144,7 +145,7 @@ theorem isUnit_submatrix_fromBlocks_transpose_neg_of_posDef [Finite n] [Finite m
     rw [conjTranspose_eq_transpose_of_trivial, transpose_transpose,
       hA.isHermitian.hermitianPart_eq] at h
     rw [h]
-    exact posDef_fromBlocks_diagonal_real hA hC
+    exact hA.fromBlocks_diagonal_real hC
   have hunit : IsUnit ((fromBlocks A Bᵀ (-B) C).submatrix e e) :=
     isUnit_of_posDef_hermitianPart (by rw [hermitianPart_submatrix]; exact hpart.submatrix he)
   exact isUnit_of_mul_isUnit_right (hsub ▸ hunit)

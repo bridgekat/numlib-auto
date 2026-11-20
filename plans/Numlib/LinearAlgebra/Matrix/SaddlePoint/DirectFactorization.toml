@@ -11,3 +11,6 @@ id = "isUnit_submatrix_fromBlocks_transpose_neg_of_posDef"
 
 [[node]]
 id = "exists_isLDM_submatrix_fromBlocks_transpose_neg_of_posDef"
+
+[[node]]
+id = "PosDef.fromBlocks_diagonal_real"

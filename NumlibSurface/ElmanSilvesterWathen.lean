@@ -12,6 +12,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
@@ -42,8 +43,8 @@ Chapter 3 gives the weak Stokes formulation, its saddle-point characterization,
 and uniqueness under coercivity and the inf–sup condition. It derives the mixed Galerkin
 matrix, identifies the discrete pressure kernel, proves the essential flux condition, and
 analyzes the four-cell checkerboard mode and its stabilization.
-Chapter 5 gives
-the continuous Poisson control problem and the data of its four reference examples.
+Chapter 5 gives the continuous Poisson control problem, its four reference examples,
+and the full and reduced Galerkin optimality systems with their adjoint Schur block.
 Chapter 6 gives coercivity and continuity definitions and the bounded weak forms for
 convection–diffusion. Chapter 7 gives GMRES residual estimates and exact-arithmetic
 GMRES, BiCG and BiCGSTAB recurrences and stationary splittings. Chapter 9 gives block
@@ -64,6 +65,7 @@ comparison of physical GMRES iterates.
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
 | §3.3 Mixed Galerkin approximation | `Chapter03.Section03` | Saddle matrix, pressure kernel, flux |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
+| §5.2 Optimization and discretization | `Chapter05.Section02` | Galerkin KKT system and reduction |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
@@ -112,6 +114,8 @@ comparison of physical GMRES iterates.
 * **Section 3.3.2, jump stabilization** (reading). The four-cell parameter $1/4$ is
   sharp on the four-cell patch. A two-by-three equal-area patch has a jump mode
   with relative eigenvalue $5/4$ at that parameter.
+* **Equation (5.11)** (correction). The multiplier Schur block eliminates state
+  and control from the full system and state from the reduced system.
 * **Definitions 6.1 and 6.2** (generalization). The bounds are stated on real normed spaces.
 * **Section 6.2, Lax–Milgram** (generalization). The abstract result allows lifted nonzero
   Dirichlet data and coercivity in the full Sobolev norm on the zero-trace space.
@@ -145,8 +149,8 @@ comparison of physical GMRES iterates.
   clauses of Remark 2.5 are pending, as are §§2.3–2.5.
 * **Chapters 3 and 4.** The Stokes reference problems, classical-to-weak implication,
   discretizations, and iterative solvers are pending.
-* **Chapter 5.** The trace identifications and the analytic optimality proof in the
-  reference examples, and §§5.2–5.3, are pending.
+* **Chapter 5.** The reference example trace and analytic optimality proofs, continuous
+  optimality conditions, mesh-uniform estimates, Neumann variants, and §5.3 are pending.
 * **Chapter 6.** The convection boundary identity, well-posedness of the concrete
   mixed-boundary problem and the finite element results are pending.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,

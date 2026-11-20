@@ -1,75 +1,72 @@
 namespace = "ElmanSilvesterWathen.Chapter05"
-desc = '''
-Use fixed finite real coefficient spaces for state, control and multiplier. Assemble matrices
-from Chapter 1's conforming basis and Chapter 3's inf-sup interpretation. The adjoint shares the
-homogeneous state basis. Use LinearMap.isMinOn_quadraticEnergy_iff_exists_dual from
-Numlib/Optimization/AffineQuadraticKKT, and Matrix.schurComplement_fromBlocks_blockDiagonal'
-from Numlib/LinearAlgebra/Matrix/SchurComplement. The book uses a positive Schur block, the
-negative of Matrix.schurComplement. In (5.11) eliminate primal variables to obtain the
-adjoint Schur complement. Place Problems 5.1–5.5 with the corresponding derivations.
-'''
 
 [[node]]
-id = 'controlGalerkinData'
-kind = 'definition'
+id = 'poissonControlKKT_transpose'
+source = 'elman2014finite, equation (5.8)'
+
+[[node]]
+id = 'poissonControlKKT_isUnit'
+source = 'elman2014finite, equation (5.8)'
+
+[[node]]
+id = 'poissonControlKKT_existsUnique'
+source = 'elman2014finite, equation (5.8)'
+
+[[node]]
+id = 'poissonControlKKT_indefinite'
+source = 'elman2014finite, equation (5.8)'
+
+[[node]]
+id = 'poissonControlKKT_unique_minimizer'
+source = 'elman2014finite, equations (5.4) and (5.8)'
+
+[[node]]
+id = 'galerkin_adjoint_iff'
+source = 'elman2014finite, equations (5.5) and (5.9)'
+
+[[node]]
+id = 'galerkin_tracking_minimizer_iff'
+source = 'elman2014finite, §5.2 before (5.4)'
+
+[[node]]
+id = 'equation_5_11_equalMass'
+source = 'elman2014finite, equation (5.11)'
+
+[[node]]
+id = 'ControlGalerkinData'
 source = 'elman2014finite, §5.2, expansions before (5.4)'
-desc = '''State y_h=∑ y_j φ_j+y∂ with homogeneous φ_j and prescribed lift y∂. Control u_h=∑ u_i ψ_i. Define Q_ij=(φ_j,φ_i), Q̂_ij=(ψ_j,ψ_i), Q̃_ij=(ψ_j,φ_i), A_ij=(∇φ_j,∇φ_i), b_i=(y∂−ŷ,φ_i), c=½‖y∂−ŷ‖² and g_i=−(∇y∂,∇φ_i).'''
 
 [[node]]
 id = 'galerkin_tracking_objective'
-kind = 'theorem'
 source = 'elman2014finite, §5.2, quadratic expansion before (5.4)'
-desc = '''For square-integrable trial functions and target, expansion of Jβ gives ½yᵀQy+bᵀy+c+(β/2)uᵀQ̂u. Dropping the constant c preserves minimizers.'''
-deps = ["controlGalerkinData", "equation_5_1"]
 
 [[node]]
 id = 'equation_5_4'
-kind = 'theorem'
 source = 'elman2014finite, equation (5.4)'
-desc = '''Discrete state equation Ay=Q̃u+g, equivalent to the weak Poisson equation tested against the state basis, with g the lift load.'''
-deps = ["controlGalerkinData", "equation_5_2"]
 
 [[node]]
 id = 'poissonControlLagrangian'
-kind = 'definition'
 source = 'elman2014finite, §5.2, between (5.4) and (5.5)'
-desc = '''L(y,u,λ)=½yᵀQy+bᵀy+(β/2)uᵀQ̂u+λᵀ(Ay−Q̃u−g), with multiplier dimension equal to the number of state tests.'''
-deps = ["controlGalerkinData"]
 
 [[node]]
 id = 'equation_5_5'
-kind = 'theorem'
 source = 'elman2014finite, equation (5.5)'
-desc = '''Adjoint stationarity equation Qy + Aᵀλ = −b for symmetric Q, obtained by differentiating the Lagrangian in y.'''
-deps = ["poissonControlLagrangian"]
 
 [[node]]
 id = 'equation_5_6'
-kind = 'theorem'
 source = 'elman2014finite, equation (5.6)'
-desc = '''Control-gradient stationarity equation βQ̂u − Q̃ᵀλ = 0 for symmetric Q̂, obtained by differentiating in u.'''
-deps = ["poissonControlLagrangian"]
 
 [[node]]
 id = 'equation_5_7'
-kind = 'theorem'
 source = 'elman2014finite, equation (5.7)'
-desc = '''Multiplier stationarity is the state equation Ay − Q̃u = g.'''
-deps = ["poissonControlLagrangian", "equation_5_4"]
 
 [[node]]
 id = 'equation_5_8'
-kind = 'theorem'
 source = 'elman2014finite, equation (5.8)'
-desc = '''The three stationarity equations are equivalent to the symmetric KKT system with rows (Q,0,Aᵀ), (0,βQ̂,−Q̃ᵀ), (A,−Q̃,0) and right side (−b,0,g). With Q,Q̂ SPD, β>0 and A invertible the system is nonsingular and indefinite for nontrivial multiplier space, and specifies the unique minimizer and multiplier.'''
-deps = ["equation_5_5", "equation_5_6", "equation_5_7"]
 
 [[node]]
 id = 'equation_5_9'
-kind = 'definition'
 source = 'elman2014finite, equation (5.9)'
-desc = '''Continuous adjoint Poisson problem −Δλ=−y+ŷ with zero trace. Weakly, (∇λ,∇v)=(ŷ−y,v) for all v∈H¹₀. Use λ_h=∑ λ_jφ_j in S^h_E₀.'''
-deps = ["controlGalerkinData"]
 
 [[node]]
 id = 'optimize_then_discretize'
@@ -80,17 +77,11 @@ deps = ["equation_5_5", "equation_5_6", "equation_5_7", "equation_5_9"]
 
 [[node]]
 id = 'equation_5_10'
-kind = 'theorem'
 source = 'elman2014finite, equation (5.10)'
-desc = '''For β>0 and common control and homogeneous state basis, Q=Q̂=Q̃ is SPD. Eliminate u=λ/β to obtain the equivalent reduced system with block rows (Q,Aᵀ), (A,−Q/β), right side (−b,g).'''
-deps = ["equation_5_8"]
 
 [[node]]
 id = 'equation_5_11'
-kind = 'theorem'
 source = 'elman2014finite, equation (5.11)'
-desc = '''For invertible Q,Q̂ and β>0 the positive adjoint Schur block of (5.8) is AQ⁻¹Aᵀ+β⁻¹Q̃Q̂⁻¹Q̃ᵀ. With equal mass blocks this is AQ⁻¹Aᵀ+β⁻¹Q and also equals the positive Schur block of (5.10).'''
-deps = ["equation_5_8", "equation_5_10"]
 
 [[node]]
 id = 'equation_5_12'
