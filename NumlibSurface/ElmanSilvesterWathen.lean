@@ -18,6 +18,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 
 /-!
@@ -51,7 +52,8 @@ Chapter 5 gives the continuous Poisson control problem, its four reference examp
 and the full and reduced Galerkin optimality systems with their adjoint Schur block.
 Chapter 6 gives coercivity and continuity definitions and the bounded weak forms for
 convection–diffusion. Chapter 7 gives GMRES residual estimates and exact-arithmetic
-GMRES, BiCG and BiCGSTAB recurrences and stationary splittings. Chapter 9 gives block
+GMRES, BiCG and BiCGSTAB recurrences and stationary splittings. Chapter 8 gives the
+steady Navier–Stokes and Euler models, their scaling, and reference flows. Chapter 9 gives block
 factorizations, spectral bounds, exact-preconditioner iteration counts, and the
 comparison of physical GMRES iterates.
 
@@ -75,6 +77,7 @@ comparison of physical GMRES iterates.
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
+| §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
 
 ## Conventions
@@ -141,6 +144,9 @@ comparison of physical GMRES iterates.
   Joukowski preimage.
 * **Equation (7.10)** (typo). The transpose acts on the current left vector.
 * **Equation (7.12)** (correction). The residual is the negative trailing projected term.
+* **Section 8.1** (reading). The classical traction uses continuous closure extensions
+  of pressure and the velocity derivative. The step geometry and the conditional
+  outlet-pressure theorem are separate from this regular solution class.
 * **Section 9.1 and Problem 9.2** (correction). The exact diagonal and triangular
   preconditioners give upper bounds of three and two GMRES steps. The triangular bound
   is attained exactly when the lower block acts nontrivially on the initial residual.
@@ -168,7 +174,8 @@ comparison of physical GMRES iterates.
   mixed-boundary problem and the finite element results are pending.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
   multidirectional sweep estimates, and §7.3 are pending.
-* **Chapter 8.** The steady Navier–Stokes approximation results are pending.
+* **Chapter 8.** The step outlet trace regularity, one-sided plate traces, and the weak
+  formulation and approximation results are pending.
 * **Chapter 9.** Sections 9.2–9.4 are pending.
 * **Chapters 10 and 11.** The unsteady and buoyancy-driven flow results are pending.
 -/
