@@ -24,6 +24,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
@@ -81,8 +82,8 @@ the weak optimality characterization, and the full and reduced Galerkin systems.
 The shared-basis Schur analysis gives a mesh-uniform inf–sup lower bound under
 the state Poincaré inequality.
 Chapter 6 gives convection–diffusion scaling, exact outflow profiles, reduced streamline
-transport, bounded weak forms, local residual estimators, and counterexamples to two
-printed oscillation claims. Chapter 7 gives GMRES residual
+transport, bounded weak forms, streamline diffusion and conditional coercivity, local residual
+estimators, and counterexamples to two printed oscillation claims. Chapter 7 gives GMRES residual
 estimates, exact-arithmetic GMRES, BiCG and BiCGSTAB recurrences, and stationary splittings.
 Chapter 8 gives the steady Navier–Stokes and Euler models, their scaling, the weak
 convection form, and the boundary flux identity for smooth fields. The Galerkin system
@@ -128,6 +129,7 @@ laterally heated equilibrium.
 | §5.2 Optimization and discretization | `Chapter05.Section02` | Galerkin KKT system and reduction |
 | §6.1 Reference problems | `Chapter06.Section01` | Nondimensionalization and exact layers |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
+| §6.3 Streamline diffusion | `Chapter06.Section03` | Broken residual and stability |
 | §6.4 Theory of errors | `Chapter06.Section04` | Cell residuals and local estimators |
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
@@ -214,6 +216,9 @@ laterally heated equilibrium.
   Dirichlet data and coercivity in the full Sobolev norm on the zero-trace space.
 * **Equation (6.17)** (reading). The conditional energy inequality assumes the diagonal flux
   identity. The derivation for divergence-free outflow remains pending.
+* **Equations (6.29)–(6.41)** (reading). Constant cell source and wind give a
+  constant residual for affine shapes. The conforming Neumann load retains the
+  viscosity factor from (6.11).
 * **Equations (6.61)–(6.62)** (correction). The outgoing computed Neumann derivative minus
   the prescribed derivative is the flux residual subtracted in the local equation.
 * **Theorem 6.9 and Remark 6.10** (correction). Zero wind can hide nonzero cell oscillation
@@ -275,6 +280,8 @@ laterally heated equilibrium.
   layer widths, and the stream-function existence and level parametrization are pending.
   The convection boundary identity, well-posedness of the concrete
   mixed-boundary problem, global residual identity, and mesh-wide error estimates are pending.
+  Section 6.3 still needs bubble elimination, concrete mesh inverse constants, the
+  interval bubble calculations and the discrete-to-stencil link.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
   multidirectional sweep estimates, and §7.3 are pending.
 * **Chapter 8.** The step outlet trace regularity, one-sided plate traces, Sobolev
