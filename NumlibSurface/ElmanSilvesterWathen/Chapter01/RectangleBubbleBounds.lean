@@ -14,7 +14,7 @@ the projected constant residual. On a reference side the midpoint
 weight controls the full norm of an affine edge residual.
 -/
 
-open Approximation EuclideanSpace MeasureTheory Set
+open Approximation EuclideanSpace MeasureTheory Set SobolevMultiIndex
 open scoped RealInnerProductSpace
 
 namespace ElmanSilvesterWathen.Chapter01
@@ -22,6 +22,7 @@ namespace ElmanSilvesterWathen.Chapter01
 noncomputable section
 
 local notation "V" => FlowSpace 2
+local notation "H[" T "]" => (SobolevEuclidean 2 1 2 T)
 
 /-- Separable integrals on a physical rectangular cell factor into the two
 reference-axis integrals times the affine Jacobian. -/
@@ -242,16 +243,15 @@ theorem poissonRectangleBubble_center_energy_le_aspect (T : PoissonRectangle)
   have hh : T.height / T.width ≤ T.aspect := le_max_right _ _
   linarith only [hw, hh]
 
-/-- If the weak error equation is tested with the center bubble, it bounds
-the projected constant residual by the cell gradient error. The formula
-uses the physical area and longest edge of the rectangle. -/
-theorem poissonRectangle_center_residual_le (T : PoissonRectangle)
-    (e v : SobolevEuclidean 2 1 2 T.cell) (r : ℝ)
-    (hv : SobolevMultiIndex.fn v =ᵐ[volume.restrict (T.cell : Set V)] poissonRectangleBubble T none)
-    (hrow : Elliptic.dirichletForm T.cell e v =
-      r * ∫ x in (T.cell : Set V), poissonRectangleBubble T none x) :
+/-- The scaled constant residual is bounded by the cell coefficient multiplying
+the center-bubble gradient norm in the tested error equation. -/
+theorem poissonRectangle_center_residual_le_of_test_bound (T : PoissonRectangle)
+    (v : H[T.cell]) (r η : ℝ)
+    (hv : fn v =ᵐ[volume.restrict (T.cell : Set V)] poissonRectangleBubble T none)
+    (hrow : |r * ∫ x in (T.cell : Set V), poissonRectangleBubble T none x| ≤ η * gradNorm v)
+    (hη : 0 ≤ η) :
     T.size * Real.sqrt (T.width * T.height) * |r| ≤
-      (9 / 4 * Real.sqrt (256 / 45)) * T.aspect * SobolevMultiIndex.gradNorm e := by
+      (9 / 4 * Real.sqrt (256 / 45)) * T.aspect * η := by
   let S := T.width * T.height
   have hS : 0 < S := mul_pos T.width_pos T.height_pos
   have hA : 0 ≤ T.aspect := zero_le_one.trans T.one_le_aspect
@@ -271,12 +271,11 @@ theorem poissonRectangle_center_residual_le (T : PoissonRectangle)
       ring
   have hs : T.size = Real.sqrt S * Real.sqrt T.aspect := by
     simpa only [Real.sqrt_sq hsize, Real.sqrt_mul hS.le] using congrArg Real.sqrt hsize_sq
-  have htest := Elliptic.abs_dirichletForm_le T.cell e v
-  rw [hrow, poissonRectangleBubble_center_integral, abs_mul,
-    abs_of_nonneg (by positivity : 0 ≤ 4 / 9 * (T.width * T.height))] at htest
-  have hvn : SobolevMultiIndex.gradNorm v ≤ Real.sqrt (256 / 45) * Real.sqrt T.aspect := by
+  rw [poissonRectangleBubble_center_integral, abs_mul,
+    abs_of_nonneg (by positivity : 0 ≤ 4 / 9 * (T.width * T.height))] at hrow
+  have hvn : gradNorm v ≤ Real.sqrt (256 / 45) * Real.sqrt T.aspect := by
     have hsqrt := Real.sqrt_le_sqrt (poissonRectangleBubble_center_energy_le_aspect T v hv)
-    rwa [Real.sqrt_sq (SobolevMultiIndex.gradNorm_nonneg v),
+    rwa [Real.sqrt_sq (gradNorm_nonneg v),
       Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 256 / 45)] at hsqrt
   calc
     _ = (9 / 4 * Real.sqrt T.aspect) * (|r| * (4 / 9 * S)) := by
@@ -284,17 +283,29 @@ theorem poissonRectangle_center_residual_le (T : PoissonRectangle)
       change Real.sqrt S * Real.sqrt T.aspect * Real.sqrt S * |r| = _
       have he : Real.sqrt S * Real.sqrt S = S := by rw [← pow_two, Real.sq_sqrt hS.le]
       linear_combination Real.sqrt T.aspect * |r| * he
-    _ ≤ (9 / 4 * Real.sqrt T.aspect) *
-          (SobolevMultiIndex.gradNorm e * SobolevMultiIndex.gradNorm v) :=
-      mul_le_mul_of_nonneg_left htest (by positivity)
-    _ ≤ (9 / 4 * Real.sqrt T.aspect) *
-          (SobolevMultiIndex.gradNorm e * (Real.sqrt (256 / 45) * Real.sqrt T.aspect)) :=
-      mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_left hvn (SobolevMultiIndex.gradNorm_nonneg e)) (by positivity)
+    _ ≤ (9 / 4 * Real.sqrt T.aspect) * (η * gradNorm v) :=
+      mul_le_mul_of_nonneg_left hrow (by positivity)
+    _ ≤ (9 / 4 * Real.sqrt T.aspect) * (η * (Real.sqrt (256 / 45) * Real.sqrt T.aspect)) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hvn hη) (by positivity)
     _ = _ := by
       have he : Real.sqrt T.aspect * Real.sqrt T.aspect = T.aspect := by
         rw [← pow_two, Real.sq_sqrt hA]
-      linear_combination 9 / 4 * Real.sqrt (256 / 45) * SobolevMultiIndex.gradNorm e * he
+      linear_combination 9 / 4 * Real.sqrt (256 / 45) * η * he
+
+/-- If the weak error equation is tested with the center bubble, it bounds
+the projected constant residual by the cell gradient error. The formula
+uses the physical area and longest edge of the rectangle. -/
+theorem poissonRectangle_center_residual_le (T : PoissonRectangle)
+    (e v : SobolevEuclidean 2 1 2 T.cell) (r : ℝ)
+    (hv : SobolevMultiIndex.fn v =ᵐ[volume.restrict (T.cell : Set V)] poissonRectangleBubble T none)
+    (hrow : Elliptic.dirichletForm T.cell e v =
+      r * ∫ x in (T.cell : Set V), poissonRectangleBubble T none x) :
+    T.size * Real.sqrt (T.width * T.height) * |r| ≤
+      (9 / 4 * Real.sqrt (256 / 45)) * T.aspect * SobolevMultiIndex.gradNorm e := by
+  apply poissonRectangle_center_residual_le_of_test_bound T v r (gradNorm e) hv
+  · rw [← hrow]
+    exact Elliptic.abs_dirichletForm_le T.cell e v
+  · exact gradNorm_nonneg e
 
 private theorem integral_open_reference_eq_sub {F f : ℝ → ℝ}
     (hc : Continuous f) (hf : ∀ x, HasDerivAt F (f x) x) :

@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "exists_poissonRectanglePiecewiseH1"
+source = "elman2014finite, Eq. (1.109) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleCenterBubble_eq_zero_on_frontier"
+source = "elman2014finite, Eq. (1.109) and Proposition 1.29"
+
+[[node]]
+id = "exists_poissonRectangleCenterBubbleLift"
+source = "elman2014finite, Eq. (1.109) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangle_center_residual_test"
+source = "elman2014finite, Eq. (1.109) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangle_center_residual_efficiency"
+source = "elman2014finite, Eq. (1.109) and Proposition 1.29"

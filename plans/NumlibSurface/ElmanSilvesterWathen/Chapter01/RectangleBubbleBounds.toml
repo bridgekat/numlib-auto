@@ -39,3 +39,7 @@ source = "elman2014finite, Eq. (1.110), midpoint-weighted side residual"
 [[node]]
 id = "affineSideResidual_bubble_lower_bound"
 source = "elman2014finite, Eq. (1.110), midpoint-weighted side residual"
+
+[[node]]
+id = "poissonRectangle_center_residual_le_of_test_bound"
+source = "elman2014finite, Eq. (1.109), scaled center-bubble test"
