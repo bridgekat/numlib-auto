@@ -28,6 +28,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section03
@@ -93,7 +94,8 @@ the state Poincaré inequality. Exact block preconditioning gives a three-step M
 bound, and the matched Schur model gives regularization-uniform spectral bounds.
 Chapter 6 gives convection–diffusion scaling, exact outflow profiles, reduced streamline
 transport, bounded weak forms, streamline diffusion and conditional coercivity, local residual
-estimators, and counterexamples to two printed oscillation claims. Chapter 7 gives GMRES residual
+estimators, and counterexamples to two printed oscillation claims. The matrix analysis
+gives uniform stencil formulas, sine-mode reduction, and modal oscillation criteria. Chapter 7 gives GMRES residual
 estimates, exact-arithmetic GMRES, BiCG and BiCGSTAB recurrences, stationary splittings,
 and multidirectional residual sweeps. The rediscretized V-cycle and two-grid identity
 give a uniform contraction under common smoothing and approximation bounds.
@@ -149,6 +151,7 @@ assembled block system with both essential lift contributions.
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
 | §6.3 Streamline diffusion | `Chapter06.Section03` | Broken residual and stability |
 | §6.4 Theory of errors | `Chapter06.Section04` | Cell residuals and local estimators |
+| §6.5 Matrix properties | `Chapter06.Section05` | Stencils, sine modes and oscillation |
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
 | §7.3 Multigrid | `Chapter07.Section03` | Rediscretized V-cycle and two-grid contraction |
@@ -247,6 +250,8 @@ assembled block system with both essential lift contributions.
   the prescribed derivative is the flux residual subtracted in the local equation.
 * **Theorem 6.9 and Remark 6.10** (correction). Zero wind can hide nonzero cell oscillation
   in (6.65). Constant data on rectangular $Q_1$ cells can still produce oscillation.
+* **Section 6.5** (correction). The Neumann load uses the viscosity factor from (6.15).
+  At small mesh Péclet number a high Q₁ mode can have two negative roots.
 * **Algorithm 7.1** (reading). An exact Hessenberg least-squares minimizer specifies the
   iterate, and its coordinates solve the Givens triangular system. A zero Arnoldi
   remainder can report breakdown on a singular system.
@@ -313,6 +318,7 @@ assembled block system with both essential lift contributions.
   mixed-boundary problem, global residual identity, and mesh-wide error estimates are pending.
   Section 6.3 still needs bubble elimination, concrete mesh inverse constants, the
   interval bubble calculations and the discrete-to-stencil link.
+  Section 6.5 still needs the conforming assembly bridge and general transformed boundary load.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
   multidirectional sweep estimates, concrete streamline mesh hierarchies, and geometric
   two-grid smoothing and approximation bounds are pending.
