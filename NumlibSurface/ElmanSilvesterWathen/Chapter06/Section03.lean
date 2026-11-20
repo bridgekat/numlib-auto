@@ -55,8 +55,6 @@ has the centered recurrence at the effective viscosity.
   the full local residual solve in place of the scalar weight calculation.
   Strict interior pointwise positivity and explicit two-dimensional profiles
   remain open.
-* The concrete fitted rectangular nodal carrier still needs a broken-polynomial
-  identification for the streamline formulation of this section.
 -/
 
 open MeasureTheory Set TopologicalSpace SobolevMultiIndex

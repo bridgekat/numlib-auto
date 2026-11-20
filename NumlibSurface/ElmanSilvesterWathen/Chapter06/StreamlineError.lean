@@ -744,6 +744,18 @@ noncomputable def streamlineRectangularDirichletPartition {Ω : Opens V} {I : Ty
   neumann_cover := by simp
   neumann_disjoint := by simp [Pairwise, AEDisjoint]
 
+/-- Each function in the fitted conforming nodal $Q_1$ space restricts to a
+bilinear polynomial in the physical coordinates of each rectangle. -/
+theorem streamlineDiffusion_rectangularQ1NodalCarrier {Ω : Opens V} {I : Type*} [Finite I]
+    (M : PoissonRectangleQ1Mesh Ω I) (e : I) (v : M.q1Space) :
+    ∃ a b c d : ℝ, fn (v : H[Ω]) =ᵐ[μ[(M.cells e).cell]] rectangularQ1 a b c d := by
+  obtain ⟨g, hg⟩ := v.property
+  obtain ⟨a, b, c, d, he⟩ := poissonRectangle_interpolate_eq_rectangularQ1 (M.cells e) g
+  refine ⟨a, b, c, d, ?_⟩
+  change M.q1Interp g = (v : H[Ω]) at hg
+  rw [← hg, ← he]
+  exact M.fn_q1Interp_on_cell g e
+
 /-- The fitted conforming rectangular Q₁ space carries compatible physical
 cell $H^2$ restrictions whose broken Laplacians vanish. -/
 theorem streamlineDiffusion_fittedRectangularQ1Space {Ω : Opens V} {I : Type*} [Finite I]
@@ -758,14 +770,7 @@ theorem streamlineDiffusion_fittedRectangularQ1Space {Ω : Opens V} {I : Type*} 
   apply streamlineDiffusion_rectangularQ1Space P M.q1Space
   · intro e
     exact M.triangulation.isBounded.subset (M.cell_le e)
-  · intro e v
-    obtain ⟨g, hg⟩ := v.property
-    obtain ⟨a, b, c, d, he⟩ := poissonRectangle_interpolate_eq_rectangularQ1 (M.cells e) g
-    refine ⟨a, b, c, d, ?_⟩
-    change M.q1Interp g = (v : H[Ω]) at hg
-    change fn (v : H[Ω]) =ᵐ[μ[(M.cells e).cell]] _
-    rw [← hg, ← he]
-    exact M.fn_q1Interp_on_cell g e
+  · exact streamlineDiffusion_rectangularQ1NodalCarrier M
 
 set_option maxHeartbeats 1000000 in
 -- The fitted trace, affine trial space and volume-cell Sobolev forms elaborate together.

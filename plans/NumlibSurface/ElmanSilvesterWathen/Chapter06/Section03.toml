@@ -248,15 +248,6 @@ id = "streamlineDiffusion_rectangularQ1Space"
 source = 'elman2014finite, §6.3.2, (6.41)–(6.43)'
 
 [[node]]
-id = "streamlineDiffusion_rectangularQ1NodalCarrier"
-kind = "theorem"
-source = 'elman2014finite, §6.3.2, (6.41)–(6.43)'
-desc = '''
-Construct the global conforming nodal Q₁ carrier for an axis-aligned rectangular mesh and prove its physical cell representation. The low-order H² lift and zero Laplacian follow once this carrier is supplied.
-'''
-deps = ["streamlineDiffusion_rectangularQ1Space"]
-
-[[node]]
 id = "streamlineDiffusion_laplacianInverse_of_zero"
 source = 'elman2014finite, (6.88), low-order case'
 

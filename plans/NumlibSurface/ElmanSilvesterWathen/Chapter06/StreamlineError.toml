@@ -97,6 +97,10 @@ id = "streamlineRectangularDirichletPartition"
 source = 'elman2014finite, (6.41), fitted rectangular volume cells'
 
 [[node]]
+id = "streamlineDiffusion_rectangularQ1NodalCarrier"
+source = 'elman2014finite, §6.3.2, (6.41)–(6.43), physical nodal carrier'
+
+[[node]]
 id = "streamlineDiffusion_fittedRectangularQ1Space"
 source = 'elman2014finite, (6.56)–(6.58), physical cell Sobolev lift'
 
