@@ -221,10 +221,7 @@ deps = ['p0PressureConvectionStencil']
 
 [[node]]
 id = 'pressureCommutator_weightedColumnMinimizers'
-kind = 'theorem'
-desc = 'Show that the columnwise weighted least-squares minima with positive velocity mass solve the weighted normal equations, and sum the squared column residuals.'
 source = 'elman2014finite, (9.43)–(9.44)'
-deps = ['pressureCommutator_leastSquares_normalEquations']
 
 [[node]]
 id = 'pressurePotential_continuousMixed'
@@ -239,3 +236,11 @@ kind = 'theorem'
 desc = 'Derive the continuous divergence, inverse transport and gradient composition used to motivate the stabilized PCD heuristic.'
 source = 'elman2014finite, (9.19)–(9.20)'
 deps = ['stabilizedPressureConvectionDiffusionApproximation']
+
+[[node]]
+id = 'pressureCommutator_existsUnique_weightedColumnMinimizer'
+source = 'elman2014finite, (9.43)–(9.44)'
+
+[[node]]
+id = 'pressureCommutator_weightedColumnMinimizers_sum'
+source = 'elman2014finite, (9.43)–(9.44)'

@@ -2,6 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.LinearAlgebra.Matrix.Cholesky
+import Numlib.LinearAlgebra.Matrix.LeastSquares
 import NumlibSurface.ElmanSilvesterWathen.Introduction
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
@@ -26,8 +28,7 @@ commutator preconditioner, with boundary-weighted and stabilized variants.
 ## Not formalized
 
 * The mesh trace and flux derivations of the boundary-modified pressure operators,
-  the column minimization argument, and the local stabilization matrices in
-  §§9.2.2–9.2.5 remain pending.
+  and the local stabilization matrices in §§9.2.2–9.2.5 remain pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter09
@@ -420,6 +421,98 @@ theorem pressureCommutator_leastSquares_normalEquations
     rw [h]
     simp only [Matrix.mul_assoc, mul_nonsing_inv_cancel_left _ _ hQdet, nonsing_inv_mul _ hGdet,
       Matrix.mul_one]
+
+/-- **Equation (9.43)** of [elman2014finite]. Factoring the velocity inner
+product as $Q_v=R^TR$ expresses each column problem in the Euclidean norm.
+The normal equations give the unique minimizing pressure matrix on the
+working pressure space. -/
+theorem pressureCommutator_weightedColumnMinimizers
+    (Q Fp : Matrix m m ℝ) (Qv F R : Matrix n n ℝ) (B : Matrix m n ℝ)
+    (hQ : IsUnit Q) (hQv : IsUnit Qv) (hQt : Qᵀ = Q) (hR : Rᴴ * R = Qv)
+    (hG : IsUnit (pressureDivergenceLaplacian Qv B)) :
+    let D := Qv⁻¹ * Bᵀ * Q⁻¹
+    let Y := Qv⁻¹ * Fᵀ * Qv⁻¹ * Bᵀ
+    (∀ j, IsLeastSquaresSolution (R * D) (R.toEuclideanLin (WithLp.toLp 2 (Y.col j)))
+        (WithLp.toLp 2 (Fpᵀ.col j))) ↔
+      Fp = pressureCommutatorCompressed Qv F B * (pressureDivergenceLaplacian Qv B)⁻¹ * Q := by
+  intro D Y
+  have hQvH : Qv.IsHermitian := by rw [← hR]; exact isHermitian_conjTranspose_mul_self R
+  have hQvt : Qvᵀ = Qv := by
+    simpa only [IsHermitian, conjTranspose_eq_transpose_of_trivial] using hQvH
+  have hleft : (R * D)ᴴ * (R * D) = Dᵀ * Qv * D := by
+    rw [conjTranspose_mul, conjTranspose_eq_transpose_of_trivial D,
+      Matrix.mul_assoc, ← Matrix.mul_assoc Rᴴ R, hR, Matrix.mul_assoc]
+  have hright : (R * D)ᴴ * R = Dᵀ * Qv := by
+    rw [conjTranspose_mul, conjTranspose_eq_transpose_of_trivial D,
+      Matrix.mul_assoc, hR]
+  have hcol (j : m) :
+      IsLeastSquaresSolution (R * D) (R.toEuclideanLin (WithLp.toLp 2 (Y.col j)))
+        (WithLp.toLp 2 (Fpᵀ.col j)) ↔
+      (Dᵀ * Qv * D * Fpᵀ).col j = (Dᵀ * Qv * Y).col j := by
+    rw [isLeastSquaresSolution_iff_normalEquations, ← toEuclideanLin_mul_apply, hleft, hright]
+    simp only [toEuclideanLin_toLp, (WithLp.toLp_injective 2).eq_iff, col_mul_eq_mulVec_col]
+  have hnormal : Dᵀ * Qv * D * Fpᵀ = Dᵀ * Qv * Y ↔
+      Fp = pressureCommutatorCompressed Qv F B * (pressureDivergenceLaplacian Qv B)⁻¹ * Q :=
+    pressureCommutator_leastSquares_normalEquations Q Fp Qv F B hQ hQv hQt hQvt hG
+  rw [← hnormal]
+  constructor
+  · intro hj
+    ext i j
+    exact congrFun ((hcol j).mp (hj j)) i
+  · intro h j
+    exact (hcol j).mpr (congrArg (fun K : Matrix m m ℝ => K.col j) h)
+
+/-- Positive velocity mass supplies a factor for the weighted norm, and
+the column problems together have a unique minimizing pressure matrix. -/
+theorem pressureCommutator_existsUnique_weightedColumnMinimizer
+    (Q : Matrix m m ℝ) (Qv F : Matrix n n ℝ) (B : Matrix m n ℝ)
+    (hQ : IsUnit Q) (hQv : Qv.PosDef) (hQt : Qᵀ = Q)
+    (hG : IsUnit (pressureDivergenceLaplacian Qv B)) :
+    let D := Qv⁻¹ * Bᵀ * Q⁻¹
+    let Y := Qv⁻¹ * Fᵀ * Qv⁻¹ * Bᵀ
+    ∃ R : Matrix n n ℝ, Rᴴ * R = Qv ∧ ∃! Fp : Matrix m m ℝ,
+      ∀ j, IsLeastSquaresSolution (R * D) (R.toEuclideanLin (WithLp.toLp 2 (Y.col j)))
+        (WithLp.toLp 2 (Fpᵀ.col j)) := by
+  let _ : LinearOrder n := LinearOrder.lift' (Fintype.equivFin n) (Fintype.equivFin n).injective
+  obtain ⟨R, _, hR⟩ := posDef_iff_exists_isUnit_conjTranspose_mul_self.mp hQv
+  let Pstar := pressureCommutatorCompressed Qv F B *
+    (pressureDivergenceLaplacian Qv B)⁻¹ * Q
+  refine ⟨R, hR, Pstar, ?_, ?_⟩
+  · exact (pressureCommutator_weightedColumnMinimizers Q Pstar Qv F R B
+      hQ hQv.isUnit hQt hR hG).mpr rfl
+  · intro P hP
+    exact (pressureCommutator_weightedColumnMinimizers Q P Qv F R B
+      hQ hQv.isUnit hQt hR hG).mp hP
+
+/-- Minimizing each column also minimizes the sum of squared weighted
+commutator residuals over all pressure matrices. -/
+theorem pressureCommutator_weightedColumnMinimizers_sum
+    (Q : Matrix m m ℝ) (Qv F R : Matrix n n ℝ) (B : Matrix m n ℝ)
+    (hQ : IsUnit Q) (hQv : IsUnit Qv) (hQt : Qᵀ = Q) (hR : Rᴴ * R = Qv)
+    (hG : IsUnit (pressureDivergenceLaplacian Qv B)) (P : Matrix m m ℝ) :
+    let D := Qv⁻¹ * Bᵀ * Q⁻¹
+    let Y := Qv⁻¹ * Fᵀ * Qv⁻¹ * Bᵀ
+    let Fp := pressureCommutatorCompressed Qv F B * (pressureDivergenceLaplacian Qv B)⁻¹ * Q
+    (∑ j, ‖R.toEuclideanLin (WithLp.toLp 2 ((Y - D * Fpᵀ).col j))‖ ^ 2) ≤
+      ∑ j, ‖R.toEuclideanLin (WithLp.toLp 2 ((Y - D * Pᵀ).col j))‖ ^ 2 := by
+  intro D Y Fp
+  have hOpt :=
+    (pressureCommutator_weightedColumnMinimizers Q Fp Qv F R B hQ hQv hQt hR hG).mpr rfl
+  have hres (Z : Matrix m m ℝ) (j : m) :
+      R.toEuclideanLin (WithLp.toLp 2 ((Y - D * Zᵀ).col j)) =
+        R.toEuclideanLin (WithLp.toLp 2 (Y.col j)) -
+          (R * D).toEuclideanLin (WithLp.toLp 2 (Zᵀ.col j)) := by
+    have hcol : (Y - D * Zᵀ).col j = Y.col j - D *ᵥ Zᵀ.col j := by
+      rw [← col_mul_eq_mulVec_col]
+      rfl
+    rw [toEuclideanLin_mul_apply, ← map_sub, hcol, WithLp.toLp_sub, toEuclideanLin_toLp D]
+  refine Finset.sum_le_sum fun j _ => ?_
+  simp only [hres]
+  let y := R.toEuclideanLin (WithLp.toLp 2 (Y.col j))
+  let x (Z : Matrix m m ℝ) := (R * D).toEuclideanLin (WithLp.toLp 2 (Zᵀ.col j))
+  change ‖y - x Fp‖ ^ 2 ≤ ‖y - x P‖ ^ 2
+  rw [norm_sub_rev y (x Fp), norm_sub_rev y (x P)]
+  exact pow_le_pow_left₀ (norm_nonneg _) (hOpt j (WithLp.toLp 2 (Pᵀ.col j))) 2
 
 /-- Substituting the solution of the weighted normal equations into the
 convection–diffusion pressure model gives the least-squares Schur formula. -/

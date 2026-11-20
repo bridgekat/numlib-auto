@@ -90,7 +90,7 @@ convection form, and the boundary flux identity for smooth fields. The Galerkin 
 gives Oseen and Newton linearizations and the coefficient Jacobian. Chapter 9 gives block
 factorizations, spectral bounds, exact-preconditioner iteration counts, and the
 comparison of physical GMRES iterates. The pressure Schur approximations include the exact
-commutator defect and the least-squares formula. The nonlinear analysis gives local inexact
+commutator defect and the weighted column minimization for the least-squares formula. The nonlinear analysis gives local inexact
 Newton convergence. The chapter discussion gives Vanka patches and the distributive change
 of variables.
 Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped reference data.
@@ -286,8 +286,8 @@ laterally heated equilibrium.
   multidirectional sweep estimates, and §7.3 are pending.
 * **Chapter 8.** The step outlet trace regularity, one-sided plate traces, Sobolev
   convection cancellation, small-data well-posedness, and approximation results are pending.
-* **Chapter 9.** Mesh boundary conditions for the pressure models, the weighted
-  least-squares minimization argument, concrete stabilizers, iterative experiments, and
+* **Chapter 9.** Mesh boundary conditions for the pressure models, concrete stabilizers,
+  iterative experiments, and
   the discrete Newton correction system and GMRES stopping criterion are pending.
 * **Chapter 10.** Geometric trace constructions, the unsteady classical-to-weak bridge,
   existence, Sobolev convection cancellation, and temporal and spatial approximation
