@@ -724,6 +724,7 @@ import Numlib.Multigrid.ResidualCycle
 import Numlib.Multigrid.TwoGrid
 import Numlib.Nonlinear.Bisection
 import Numlib.Nonlinear.CompletelyContinuous
+import Numlib.Nonlinear.Continuation
 import Numlib.Nonlinear.DennisMore
 import Numlib.Nonlinear.DifferenceJacobian
 import Numlib.Nonlinear.FixedPoint

@@ -1,0 +1,17 @@
+namespace = "NonlinearContinuation"
+
+[[node]]
+id = "pseudoArclengthDerivative"
+source = "elman2014finite, §8.5, pp. 356–357, augmented pseudo-arclength system"
+
+[[node]]
+id = "pseudoArclengthDerivative_isInvertible"
+source = "elman2014finite, §8.5, pp. 356–357, augmented pseudo-arclength system"
+
+[[node]]
+id = "pseudoArclengthResidual"
+source = "elman2014finite, §8.5, pp. 356–357, tangent-hyperplane constraint"
+
+[[node]]
+id = "pseudoArclength_exists_contDiff"
+source = "elman2014finite, §8.5, pp. 356–357, local pseudo-arclength continuation"

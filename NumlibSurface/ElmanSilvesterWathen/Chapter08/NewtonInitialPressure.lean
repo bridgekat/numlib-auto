@@ -84,7 +84,8 @@ theorem navierStokes_newton_arbitraryInitialPressure {w : StokesBoundaryValues �
         simp only [pressure, ite_true, shift]
         abel
       have hNew : (↑(it 1 - it 0).2 : StokesPressure Ω) - shift = pressure 1 - pressure 0 := by
-        simp only [pressure, one_ne_zero, ite_false, ite_true, shift, Prod.snd_sub, Submodule.coe_sub]
+        simp only [pressure, one_ne_zero, ite_false, ite_true, shift, Prod.snd_sub,
+          Submodule.coe_sub]
         abel
       rw [hOld, hNew] at hshift
       exact hshift

@@ -118,15 +118,6 @@ id = 'navierStokesSkewConvection'
 source = "elman2014finite, Chapter 8 discussion, skew-symmetric formulation"
 
 [[node]]
-id = "navierStokesContinuation"
-kind = "definition"
-source = 'elman2014finite, Chapter 8 discussion, Reynolds and pseudo-arclength continuation'
-desc = '''
-Use an earlier branch solution at ℛ₀ as a Newton seed at nearby ℛ. At a simple fold, augment the residual by a scalar tangent-hyperplane condition on the combined parameter and unknown for pseudo-arclength continuation. State the local regularity of the augmented system only under simple kernel, range transversality and nondegenerate fold hypotheses.
-'''
-deps = ["IsNonsingularNavierStokesBranch", "IsNavierStokesNewtonCorrection"]
-
-[[node]]
 id = 'navierStokesLoad'
 source = 'elman2014finite, (8.10), corrected body-force integral in (8.52)'
 

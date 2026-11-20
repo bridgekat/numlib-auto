@@ -68,6 +68,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StrongToWeak
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.PressureGauge
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.NewtonInitialPressure
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.ReynoldsContinuation
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StabilityEigenmodes
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section04
