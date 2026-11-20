@@ -596,6 +596,7 @@ import Numlib.LinearAlgebra.Eigenspace.Spectral
 import Numlib.LinearAlgebra.GeneralizedInverse
 import Numlib.LinearAlgebra.Matrix.Aeval
 import Numlib.LinearAlgebra.Matrix.Assembly
+import Numlib.LinearAlgebra.Matrix.InversePolynomial
 import Numlib.LinearAlgebra.Matrix.Band
 import Numlib.LinearAlgebra.Matrix.Bidiagonal
 import Numlib.LinearAlgebra.Matrix.Block

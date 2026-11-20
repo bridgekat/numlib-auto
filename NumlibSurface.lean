@@ -220,6 +220,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.EstimatorDefinitions
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.KrylovCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section04

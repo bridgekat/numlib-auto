@@ -1,0 +1,9 @@
+namespace = "Matrix"
+
+[[node]]
+id = "aeval_charpolyDivX_inv"
+source = "elman2014finite, (2.1)"
+
+[[node]]
+id = "degree_charpolyDivX_inv_lt"
+source = "elman2014finite, (2.1)"

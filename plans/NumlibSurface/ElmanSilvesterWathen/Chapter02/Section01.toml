@@ -116,10 +116,3 @@ constants to the uniform square Q₁ stiffness spectrum.
 '''
 deps = ["cg_energyError_le_of_logBudget", "cg_poisson_stopping"]
 source = 'elman2014finite, §2.1.2, (2.18)–(2.21)'
-
-[[node]]
-id = 'poissonKrylov_exactCorrection'
-kind = 'theorem'
-desc = 'For a nonsingular n×n matrix, use Cayley–Hamilton to express its inverse by a polynomial of degree less than n and place the exact correction in the n-step Krylov subspace.'
-deps = ["poissonKrylov_polynomial"]
-source = 'elman2014finite, §2.1, (2.1)–(2.3)'

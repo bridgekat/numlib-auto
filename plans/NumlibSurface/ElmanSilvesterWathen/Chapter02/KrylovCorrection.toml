@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = "poissonKrylov_exactCorrection"
+source = "elman2014finite, (2.1)–(2.2)"
+
+[[node]]
+id = "poissonKrylov_sub_mem_at_dimension"
+source = "elman2014finite, (2.3)"
