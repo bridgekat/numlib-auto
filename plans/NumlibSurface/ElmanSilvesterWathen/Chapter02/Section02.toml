@@ -77,15 +77,6 @@ id = 'modifiedIncompleteCholesky_diagonal'
 source = 'elman2014finite, §2.2.1, row-sum modification'
 
 [[node]]
-id = 'modifiedIncompleteCholesky_recurrence'
-kind = 'theorem'
-desc = '''
-Implement a modified IC elimination rule compensating for discarded fill. Prove when it succeeds with positive pivot tests and returns a lower factor satisfying the retained off-diagonal equations and row-sum identity.
-'''
-deps = ['modifiedIncompleteCholesky']
-source = 'elman2014finite, §2.2.1, after Algorithm 2.3 and Computational Exercise 2.4'
-
-[[node]]
 id = 'ic0_mic0_poisson_conditionScaling'
 kind = 'theorem'
 desc = '''

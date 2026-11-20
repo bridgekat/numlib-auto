@@ -32,8 +32,8 @@ loops. A failed diagonal test reports the row and radicand.
 
 ## Not formalized
 
-* A modified IC(0) elimination recurrence, Poisson condition-number scaling, and
-  floating-point error bounds.
+* Poisson condition-number scaling and floating-point error bounds.
+  The row-sum-preserving recurrence is in `Chapter02.ModifiedCholesky`.
 * Domain decomposition and mesh-independent bounds for practical multigrid cycles.
 -/
 
