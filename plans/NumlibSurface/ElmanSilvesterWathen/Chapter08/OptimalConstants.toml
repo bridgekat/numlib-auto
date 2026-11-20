@@ -45,8 +45,13 @@ id = 'solenoidalForceNorm_eq_iSup_signed'
 source = 'elman2014finite, §8.2, preceding (8.17)'
 
 [[node]]
-id = 'navierStokesOptimalSolenoidalConvectionConstant'
-kind = 'theorem'
+id = 'solenoidalConvectionConstant'
 source = 'elman2014finite, §8.2, (8.16)–(8.17), restriction to solenoidal velocities'
-desc = 'Restrict the trilinear form to the solenoidal velocity space, compare its optimal constant with the unrestricted one, and derive the corresponding possibly sharper uniqueness condition.'
-deps = ["optimalConvectionConstant", "solenoidalVelocitySpace"]
+
+[[node]]
+id = 'navierStokesOptimalSolenoidalConvectionConstant'
+source = 'elman2014finite, §8.2, (8.16)–(8.17), restriction to solenoidal velocities'
+
+[[node]]
+id = 'solenoidalNavierStokes_unique_of_solenoidalConstant'
+source = 'elman2014finite, §8.2, (8.17), restriction to solenoidal velocities'

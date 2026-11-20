@@ -32,7 +32,8 @@ trace, and the conforming discrete velocity space lies in this kernel.
 * Transfer of the fixed-viscosity estimate to the unscaled gradient and pressure
   quotient norms.
 * Approximation and differentiability of a general nonsingular branch, stabilized
-  mesh rates, concrete low-order cell residual reductions, and estimator reliability.
+  mesh rates, and estimator reliability. The low-order cell reductions are in
+  `Chapter08.LowOrderResidual`.
 * Localization is proved for physical planar triangulations with no slit edges,
   broken $H^2$ velocity and broken $H^1$ pressure. Other cell geometries and
   mixed-boundary localization are pending.
@@ -605,6 +606,27 @@ noncomputable def navierStokesCellResiduals (A : NavierStokesL4Embedding D) (ν 
     (Fin 2 → StokesPressure D) × StokesPressure D :=
   (fun i => f i + ν • sobolevLaplacianL D (w i) - (∑ j, cellAdvection A w i j) -
     weakDeriv p (MultiIndexLE.single i), stokesDivergence D (stokesVelocityOfH2 D w))
+
+/-- The cell momentum residual is represented by the force, weak
+Laplacian, weak convection, and weak pressure derivative. -/
+theorem navierStokesCellResiduals_momentum_ae (A : NavierStokesL4Embedding D) (ν : ℝ)
+    (f : Fin 2 → StokesPressure D) (w : Fin 2 → H₂[D]) (p : H₁[D]) (i : Fin 2) :
+    ((navierStokesCellResiduals A ν f w p).1 i : V₂ → ℝ) =ᵐ[μ[D]]
+      fun x => f i x + ν * sobolevLaplacianL D (w i) x -
+        (∑ j, fn (w j) x *
+          weakDeriv (stokesVelocityOfH2 D w i) (MultiIndexLE.single j) x) -
+        weakDeriv p (MultiIndexLE.single i) x := by
+  let L := sobolevLaplacianL D (w i)
+  let adv : StokesPressure D := ∑ j, cellAdvection A w i j
+  let grad := weakDeriv p (MultiIndexLE.single i)
+  change (↑(f i + ν • L - adv - grad) : V₂ → ℝ) =ᵐ[μ[D]] _
+  filter_upwards [Lp.coeFn_sub (f i + ν • L - adv) grad,
+    Lp.coeFn_sub (f i + ν • L) adv, Lp.coeFn_add (f i) (ν • L), Lp.coeFn_smul ν L,
+    Lp.coeFn_finsetSum Finset.univ (cellAdvection A w i),
+    ae_all_iff.2 (cellAdvection_ae_eq A w i)] with x h₁ h₂ h₃ h₄ h₅ h₆
+  rw [h₁, Pi.sub_apply, h₂, Pi.sub_apply, h₃, Pi.add_apply, h₄, Pi.smul_apply, smul_eq_mul,
+    h₅, Finset.sum_apply]
+  simp only [L, grad, h₆, stokesVelocityOfH2_fn]
 
 /-- Component $i$ of the outward traction $\nu\partial_n u-pn$ in (8.62).
 The normal and the pressure trace belong to the same cell boundary data. -/

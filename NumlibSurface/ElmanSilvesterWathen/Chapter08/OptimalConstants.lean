@@ -8,8 +8,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.ContinuousSmallData
 # The optimal energy bounds for steady enclosed Navier–Stokes flow
 
 The force norm from (8.17) tests only solenoidal velocities. The convection
-constant from (8.16) controls all homogeneous velocity triples. Both are least
-bounds in the gradient norm, with finiteness supplied by Dirichlet Poincaré and
+constant from (8.16) controls all homogeneous velocity triples. Its restriction
+to solenoidal triples gives a potentially smaller uniqueness threshold constant.
+These are least bounds in the gradient norm, with finiteness supplied by Dirichlet Poincaré and
 the continuity of the underlying forms. At the threshold in (8.17), saturation
 of the energy estimate determines the velocity from the Riesz vector of the
 load. Existence at equality and the physical cancellation and inf–sup proofs
@@ -177,6 +178,42 @@ theorem optimalConvectionConstant_isLeast {α : ℝ} (hα : 0 < α)
       gcongr <;> exact hN _
     _ = _ := by ring
 
+/-- The least convection constant when the wind, advected velocity, and
+test velocity are all solenoidal. -/
+def solenoidalConvectionConstant : ℝ :=
+  ⨆ z : K × K × K, |c z.1 z.2.1 z.2.2| / (G z.1 * G z.2.1 * G z.2.2)
+
+local notation "Γₛ" => solenoidalConvectionConstant Ω traceD E
+
+set_option maxHeartbeats 1400000 in
+-- The three Sobolev coercions and the nested convection form require additional elaboration.
+private theorem solenoidalConvectionConstant_isLeast {α : ℝ} (hα : 0 < α)
+    (hA : ∀ v : X, α * ‖v‖ ^ 2 ≤ a v v) :
+    IsLeast {Γ : ℝ | 0 ≤ Γ ∧ ∀ z u v : K, |c z u v| ≤ Γ * G z * G u * G v} Γₛ := by
+  let inc (v : K) : X := ⟨v, v.property.1⟩
+  obtain ⟨hΓ, hconv⟩ := (optimalConvectionConstant_isLeast Ω traceD E hα hA).1
+  have he : {Γ : ℝ | 0 ≤ Γ ∧ ∀ z u v : K, |c z u v| ≤ Γ * G z * G u * G v} =
+      {Γ : ℝ | 0 ≤ Γ ∧ ∀ z : K × K × K,
+        |c z.1 z.2.1 z.2.2| ≤ Γ * (G z.1 * G z.2.1 * G z.2.2)} := by
+    ext Γ
+    simp only [Set.mem_ofPred_eq, Prod.forall, mul_assoc]
+  rw [he]
+  apply isLeast_iSup_ratio (fun z : K × K × K => |c z.1 z.2.1 z.2.2|)
+    (fun z => G z.1 * G z.2.1 * G z.2.2) (fun _ => abs_nonneg _)
+    (fun z => mul_nonneg (mul_nonneg (grad_nonneg Ω _) (grad_nonneg Ω _)) (grad_nonneg Ω _))
+  refine ⟨Γ*, hΓ, fun z => ?_⟩
+  simpa only [mul_assoc] using hconv (inc z.1) (inc z.2.1) (inc z.2.2)
+
+/-- Restriction of the trilinear estimate to the solenoidal space can
+only decrease the optimal constant in (8.16). -/
+theorem navierStokesOptimalSolenoidalConvectionConstant {α : ℝ} (hα : 0 < α)
+    (hA : ∀ v : X, α * ‖v‖ ^ 2 ≤ a v v) :
+    IsLeast {Γ : ℝ | 0 ≤ Γ ∧ ∀ z u v : K, |c z u v| ≤ Γ * G z * G u * G v} Γₛ ∧ Γₛ ≤ Γ* := by
+  have hs := solenoidalConvectionConstant_isLeast Ω traceD E hα hA
+  obtain ⟨hΓ, hconv⟩ := (optimalConvectionConstant_isLeast Ω traceD E hα hA).1
+  exact ⟨hs, hs.2 ⟨hΓ, fun z u v =>
+    hconv ⟨z, z.property.1⟩ ⟨u, u.property.1⟩ ⟨v, v.property.1⟩⟩⟩
+
 private theorem energy_riesz_norm_le (ℓ : U →L[ℝ] ℝ) {F : ℝ} (hF : 0 ≤ F)
     {r : K} (hr : ∀ v : K, a r v = ℓ v) (hload : ∀ v : K, |ℓ v| ≤ F * G v) :
     G r ≤ F := by
@@ -285,27 +322,21 @@ private theorem solenoidal_energy_saturates_of_ne (ℓ : U →L[ℝ] ℝ)
   exact le_antisymm hupper (le_of_mul_le_mul_left (hsmall'.trans hlow) hΓpos)
 
 set_option maxHeartbeats 1400000 in
-/-- The solenoidal steady velocity is unique through the non-strict threshold.
-If two velocities were distinct, both would attain the energy bound and align
-with the same energy Riesz vector of the force. -/
-theorem solenoidalNavierStokes_unique_of_optimalConstants (ℓ : U →L[ℝ] ℝ)
-    {α ν : ℝ} (hα : 0 < α) (hν : 0 < ν)
-    (hA : ∀ v : X, α * ‖v‖ ^ 2 ≤ a v v)
+-- The Riesz energy argument uses the Sobolev product norms and subspace coercions.
+private theorem solenoidalNavierStokes_unique_of_gradient_bound (ℓ : U →L[ℝ] ℝ)
+    {α ν Γ : ℝ} (hα : 0 < α) (hν : 0 < ν) (hΓ : 0 ≤ Γ)
+    (hAK : ∀ v : K, α * ‖v‖ ^ 2 ≤ a v v)
+    (hconv : ∀ z v y : K, |c z v y| ≤ Γ * G z * G v * G y)
     (hcancel : ∀ z v : K, c z v v = 0)
-    (hsmall : Γ* * solenoidalForceNorm Ω traceD ℓ ≤ ν ^ 2)
+    (hsmall : Γ * solenoidalForceNorm Ω traceD ℓ ≤ ν ^ 2)
     {u w : K} (hu : ∀ v : K, ν * a u v + c u u v = ℓ v)
-    (hw : ∀ v : K, ν * a w v + c w w v = ℓ v) :
-    u = w := by
-  let i (v : K) : X := ⟨v, v.property.1⟩
-  have hAK (v : K) : α * ‖v‖ ^ 2 ≤ a v v := hA (i v)
+    (hw : ∀ v : K, ν * a w v + c w w v = ℓ v) : u = w := by
   obtain ⟨hF, hload⟩ := (solenoidalForceNorm_isLeast Ω traceD ℓ hα hAK).1
-  obtain ⟨hΓ, hconv⟩ := (optimalConvectionConstant_isLeast Ω traceD E hα hA).1
   by_contra hne
-  have hconvK (z v y : K) := hconv (i z) (i v) (i y)
   have hu_sat := solenoidal_energy_saturates_of_ne Ω traceD E ℓ hα hν hF hΓ hsmall hAK
-    hload hconvK hcancel hu hw hne
+    hload hconv hcancel hu hw hne
   have hw_sat := solenoidal_energy_saturates_of_ne Ω traceD E ℓ hα hν hF hΓ hsmall hAK
-    hload hconvK hcancel hw hu (Ne.symm hne)
+    hload hconv hcancel hw hu (Ne.symm hne)
   let _ : CompleteSpace K :=
     (traceD.isClosed_ker.inter (stokesDivergence Ω).isClosed_ker).completeSpace_coe
   let A : SesqForm ℝ K := (a).bilinearComp (K).subtypeL (K).subtypeL
@@ -321,6 +352,39 @@ theorem solenoidalNavierStokes_unique_of_optimalConstants (ℓ : U →L[ℝ] ℝ
   apply hne
   simpa only [smul_smul, inv_mul_cancel₀ hν.ne', one_smul] using
     congrArg (fun v : K => ν⁻¹ • v) heq
+
+set_option maxHeartbeats 1400000 in
+-- The full-space gradient bound is restricted to the solenoidal Sobolev subspace.
+/-- The solenoidal steady velocity is unique through the non-strict threshold.
+If two velocities were distinct, both would attain the energy bound and align
+with the same energy Riesz vector of the force. -/
+theorem solenoidalNavierStokes_unique_of_optimalConstants (ℓ : U →L[ℝ] ℝ)
+    {α ν : ℝ} (hα : 0 < α) (hν : 0 < ν)
+    (hA : ∀ v : X, α * ‖v‖ ^ 2 ≤ a v v)
+    (hcancel : ∀ z v : K, c z v v = 0)
+    (hsmall : Γ* * solenoidalForceNorm Ω traceD ℓ ≤ ν ^ 2)
+    {u w : K} (hu : ∀ v : K, ν * a u v + c u u v = ℓ v)
+    (hw : ∀ v : K, ν * a w v + c w w v = ℓ v) :
+    u = w := by
+  let i (v : K) : X := ⟨v, v.property.1⟩
+  have hAK (v : K) : α * ‖v‖ ^ 2 ≤ a v v := hA (i v)
+  obtain ⟨hΓ, hconv⟩ := (optimalConvectionConstant_isLeast Ω traceD E hα hA).1
+  exact solenoidalNavierStokes_unique_of_gradient_bound Ω traceD E ℓ hα hν hΓ hAK
+    (fun z v y => hconv (i z) (i v) (i y)) hcancel hsmall hu hw
+
+/-- The non-strict uniqueness threshold in (8.17) holds with the
+restricted optimal convection constant. -/
+theorem solenoidalNavierStokes_unique_of_solenoidalConstant (ℓ : U →L[ℝ] ℝ)
+    {α ν : ℝ} (hα : 0 < α) (hν : 0 < ν)
+    (hA : ∀ v : X, α * ‖v‖ ^ 2 ≤ a v v)
+    (hcancel : ∀ z v : K, c z v v = 0)
+    (hsmall : Γₛ * solenoidalForceNorm Ω traceD ℓ ≤ ν ^ 2)
+    {u w : K} (hu : ∀ v : K, ν * a u v + c u u v = ℓ v)
+    (hw : ∀ v : K, ν * a w v + c w w v = ℓ v) : u = w := by
+  have hAK (v : K) : α * ‖v‖ ^ 2 ≤ a v v := hA ⟨v, v.property.1⟩
+  obtain ⟨hΓ, hconv⟩ := (solenoidalConvectionConstant_isLeast Ω traceD E hα hA).1
+  exact solenoidalNavierStokes_unique_of_gradient_bound Ω traceD E ℓ hα hν hΓ hAK
+    hconv hcancel hsmall hu hw
 
 set_option maxHeartbeats 1400000 in
 /-- **Equation (8.17)** of [elman2014finite]. On the full homogeneous physical

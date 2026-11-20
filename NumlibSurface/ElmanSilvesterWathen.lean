@@ -65,10 +65,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.StrongToWeak
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.PressureGauge
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StabilityEigenmodes
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.LinearizedError
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.LowOrderResidual
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.ContinuousSmallData
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.OptimalConstants
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
@@ -259,7 +262,7 @@ GMRES bound for exact invertible block preconditioning.
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
 | §7.3 Multigrid | `Chapter07.Section03` | Rediscretized V-cycle and two-grid contraction |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
-| §8.2 Weak formulation | `Chapter08.Section02`, `Chapter08.ContinuousSmallData`, `Chapter08.PerturbationEnergy`, `Chapter08.OptimalConstants`, `Chapter08.StabilityEigenmodes` | Weak equations, optimal constants, and stability |
+| §8.2 Weak formulation | `Chapter08.Section02`, `Chapter08.StrongToWeak`, `Chapter08.ContinuousSmallData`, `Chapter08.PerturbationEnergy`, `Chapter08.OptimalConstants`, `Chapter08.StabilityEigenmodes` | Weak equations, optimal constants, and stability |
 | §8.3 Galerkin approximation | `Chapter08.Section03` | Oseen and Newton assembly |
 | §8.4 Error analysis | `Chapter08.Section04`, `Chapter08.LinearizedError` | Mixed error identity and small-data Galerkin estimates |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |

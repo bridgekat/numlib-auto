@@ -28,9 +28,9 @@ is established for (C^1) fields using the surface measure and normal in
 * The mixed Newton chart identifies the Fréchet derivative on a chosen pressure
   gauge. Local convergence uses a bounded derivative inverse. Strict smallness
   gives a Picard velocity estimate for a supplied solution and Oseen trajectory.
-* The strong-to-weak implication with a viscosity-scaled traction and pressure
-  convergence for Picard remain open. The companion modules give strict small-data
-  existence and uniqueness through the non-strict threshold.
+* `Chapter08.StrongToWeak` gives the classical-to-weak implication with the
+  viscosity-scaled traction. The companion modules give strict small-data existence
+  and uniqueness through the non-strict threshold. Pressure convergence for Picard remains open.
 -/
 
 noncomputable section

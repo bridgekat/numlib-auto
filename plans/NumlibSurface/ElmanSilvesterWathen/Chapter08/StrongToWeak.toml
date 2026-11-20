@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "isWeakNavierStokes_of_strong"
+source = "elman2014finite, §8.2, (8.10)–(8.11)"

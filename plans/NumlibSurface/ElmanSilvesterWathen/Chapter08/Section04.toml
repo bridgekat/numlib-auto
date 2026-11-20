@@ -121,15 +121,8 @@ id = "equation_8_63"
 source = 'elman2014finite, Eq. (8.63), physical planar triangulation'
 
 [[node]]
-id = "navierStokesResidualOnPolynomialCells"
-kind = "theorem"
-source = 'elman2014finite, §8.4.2, simplified residuals for low-order pairs'
-desc = """
-On rectangular Q₁–P₀ or triangular P₁–P₀ cells, show that the velocity Laplacian and
-pressure gradient vanish and identify the resulting element residual. The P₁ divergence
-is constant. The rectangular Q₁ divergence is in general affine.
-"""
-deps = ["navierStokesCellResiduals"]
+id = "navierStokesCellResiduals_momentum_ae"
+source = "elman2014finite, §8.4.2, Eq. (8.63)"
 
 [[node]]
 id = "navierStokesResidualLocalizationOtherMeshes"

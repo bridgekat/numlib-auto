@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "stokesMeanZeroPressure_eq_orthogonal"
+source = "elman2014finite, Eq. (8.29) and the pressure gauge"
+
+[[node]]
+id = "stokesPressureQuotientEquivMeanZero"
+source = "elman2014finite, Eq. (8.29) and the pressure gauge"
+
+[[node]]
+id = "IsNavierStokesLinearizedForLoad"
+source = "elman2014finite, Eq. (8.29) and the pressure gauge"
+
+[[node]]
+id = "nonsingularNavierStokesBranch_physical_gauge"
+source = "elman2014finite, Eq. (8.29) and the pressure gauge"
+
+[[node]]
+id = "nonsingularNavierStokesBranch_fullPressure"
+source = "elman2014finite, Eq. (8.29) and the pressure gauge"

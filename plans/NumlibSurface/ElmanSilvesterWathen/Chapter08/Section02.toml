@@ -17,15 +17,6 @@ id = "IsWeakNavierStokes"
 source = 'elman2014finite, Eqs. (8.10)–(8.11)'
 
 [[node]]
-id = "isWeakNavierStokes_of_strong"
-kind = "theorem"
-source = 'elman2014finite, text after (8.11)'
-desc = '''
-A strong solution with integrable derivatives and Green identity on Ω is a weak solution. Use zero test trace on ΓD and cancellation of the natural traction on ΓN.
-'''
-deps = ["IsSteadyNavierStokes", "IsWeakNavierStokes"]
-
-[[node]]
 id = "solenoidalVelocitySpace"
 source = 'elman2014finite, Eq. (8.13)'
 
@@ -273,10 +264,3 @@ and skew matrix result are available. For general homogeneous Sobolev traces, ex
 integration by parts, then specialize to solenoidal fields to recover ordinary convection.
 '''
 deps = ['navierStokesSkewConvection_eq_classical_corrected', 'navierStokesConvection_green_sobolev']
-
-[[node]]
-id = 'nonsingularNavierStokesBranch_physical_gauge'
-kind = 'theorem'
-source = 'elman2014finite, Eq. (8.29) and surrounding text'
-desc = '''In enclosed flow, identify the mean-zero pressure realization with the quotient by constants and show that the divergence of a full zero-trace test velocity belongs to it. Transfer invertibility of the chart derivative to the nonsingular linearized mixed system with full continuity testing. Handle the open-boundary pressure realization using its physical nullspace.'''
-deps = ['IsNonsingularNavierStokesBranch']
