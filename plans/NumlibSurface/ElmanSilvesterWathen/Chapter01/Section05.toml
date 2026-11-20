@@ -149,28 +149,44 @@ source = 'elman2014finite, Theorem 1.10 and (1.66)–(1.69), homogeneous boundar
 
 [[node]]
 id = 'proposition_1_17'
-kind = 'theorem'
-desc = 'On an axis-aligned rectangle of positive widths h_x,h_y, write β=max(h_x/h_y,h_y/h_x), h_T=max(h_x,h_y). For Q₁ vertex interpolation, the squared gradient error is bounded by β times the squared reference gradient error, and ‖D²ū‖²_ref≤(h_T²/4)β‖D²u‖²_T, with reference square [−1,1]².'
 source = 'elman2014finite, Proposition 1.17, (1.77)–(1.78)'
 
 [[node]]
 id = 'definition_1_18'
-kind = 'definition'
-desc = 'Rectangular grids are shape regular if every rectangle has edge ratio β_T between 1 and a uniform β_*.'
 source = 'elman2014finite, Definition 1.18'
 
 [[node]]
 id = 'referenceTensorInterpolation'
-kind = 'theorem'
-desc = 'On the reference square, ‖∇(ū−I_mū)‖≤C_m‖D^(m+1)ū‖ for m=1,2 by Bramble–Hilbert, continuity of nodal evaluation and reproduction of total-degree m polynomials. Replace the printed last equality in (1.79) and (1.84) by this estimate. Mixed partials of the Q_m interpolant of total order m+1 can be nonzero.'
 source = 'elman2014finite, §1.5.1, (1.79), (1.84)'
 
 [[node]]
-id = 'theorem_1_19'
+id = 'theorem_1_19_of_admissible_interpolant'
+source = 'elman2014finite, Theorem 1.19, (1.80), conditional estimate'
+
+[[node]]
+id = 'proposition_1_17_tensor'
+source = 'elman2014finite, Proposition 1.17, tensor-operator affine estimate'
+
+[[node]]
+id = 'poissonRectangle_interpolation_gradient_le'
+source = 'elman2014finite, §1.5.1, (1.77)–(1.79), local rectangular Q₁ estimate'
+
+[[node]]
+id = 'poissonQ1Interpolation_gradNorm_le'
+source = 'elman2014finite, Theorem 1.19, assembled interpolation estimate'
+
+[[node]]
+id = 'poissonQ1ConformingAssembly'
 kind = 'theorem'
-desc = 'For an H² solution and conforming Q₁ Galerkin on aspect-ratio-regular rectangles, ‖∇(u−u_h)‖≤C(β_*)h‖D²u‖.'
-source = 'elman2014finite, Theorem 1.19, (1.80)'
-deps = ["theorem_1_3", "proposition_1_17", "definition_1_18", "referenceTensorInterpolation"]
+desc = '''
+Construct the global conforming rectangular Q₁ space and its vertex interpolant
+on a fitted rectangular mesh. Prove edge gluing, Sobolev membership and the
+cell restrictions, and verify the Dirichlet trace constraints for the trial
+interpolant in Theorem 1.19. Derive a closure-continuous representative from
+the geometric Sobolev extension hypotheses and use the maximum edge length.
+'''
+deps = ["definition_1_18", "poissonRectangle_H2_exists_continuous_representative"]
+source = 'elman2014finite, §1.5.1, (1.77)–(1.80)'
 
 [[node]]
 id = 'remark_1_20'
@@ -278,3 +294,14 @@ source = 'elman2014finite, Lemma 1.2, counterexample to the stated mixed constan
 [[node]]
 id = 'referenceTriangle_H2_exists_continuous_representative'
 source = 'elman2014finite, §1.5.1, nodal H² data in Lemmas 1.11–1.12'
+
+[[node]]
+id = 'poissonRectangle_H2_exists_continuous_representative'
+source = 'elman2014finite, §1.5.1, rectangular vertex interpolation'
+
+[[node]]
+id = 'theorem_1_19'
+kind = 'theorem'
+source = 'elman2014finite, Theorem 1.19, (1.80)'
+desc = '''Instantiate the rectangular Q₁ Galerkin estimate with the actual conforming global vertex interpolant and admissible Dirichlet lift on a fitted, shape-regular mesh. Establish edge-to-edge conformity or an explicit compatible constraint for hanging nodes.'''
+deps = ['theorem_1_19_of_admissible_interpolant', 'poissonQ1ConformingAssembly']
