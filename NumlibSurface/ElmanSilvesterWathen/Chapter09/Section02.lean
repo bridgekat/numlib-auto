@@ -13,7 +13,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 # Elman, Silvester and Wathen, Section 9.2: Pressure Schur approximations
 
 The pressure convection–diffusion preconditioner is motivated by the commutator
-of divergence with convection–diffusion. An exact matrix identity relates its
+of divergence with convection–diffusion. The classical interior defect
+consists of first derivatives of the wind and velocity. An exact matrix identity relates its
 commutator defect to the Schur approximation before replacing the pressure
 Laplacian factor. Weighted normal equations lead to the least-squares
 commutator preconditioner, with boundary-weighted and stabilized variants.
@@ -50,8 +51,8 @@ respectively, in their assembled bilinear forms.
 
 namespace ElmanSilvesterWathen.Chapter09
 
-open Matrix MeasureTheory TopologicalSpace
-open scoped Laplacian InnerProductSpace
+open Filter Function Matrix MeasureTheory TopologicalSpace
+open scoped ContDiff Laplacian InnerProductSpace Topology
 
 section DifferentialOperators
 
@@ -70,6 +71,170 @@ noncomputable def pressureConvectionDiffusionCommutator (ν : ℝ)
     (w u : FlowSpace d → FlowSpace d) : FlowSpace d → ℝ :=
   EuclideanSpace.div (pressureConvectionDiffusionOperator ν w u) -
     pressureConvectionDiffusionOperator ν w (EuclideanSpace.div u)
+
+private noncomputable def directional {d : ℕ} {F : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (v : FlowSpace d) (f : FlowSpace d → F) (x : FlowSpace d) : F :=
+  fderiv ℝ f x v
+
+section Directional
+
+variable {d : ℕ} {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {x : FlowSpace d} {f : FlowSpace d → F}
+
+private theorem directional_contDiffAt (v : FlowSpace d) {m n : ℕ∞ω}
+    (hf : ContDiffAt ℝ n f x) (h : m + 1 ≤ n) :
+    ContDiffAt ℝ m (directional v f) x :=
+  (ContinuousLinearMap.apply ℝ F v).contDiff.contDiffAt.comp x (hf.fderiv_right h)
+
+private theorem directional_comp_left (v : FlowSpace d) (L : F →L[ℝ] G)
+    (hf : DifferentiableAt ℝ f x) : directional v (L ∘ f) x = L (directional v f x) := by
+  rw [directional, (L.hasFDerivAt.comp x hf.hasFDerivAt).fderiv]
+  rfl
+
+private theorem directional_twice_comm (v w : FlowSpace d) (hf : ContDiffAt ℝ 2 f x) :
+    directional v (directional w f) x = directional w (directional v f) x := by
+  have hd := (hf.fderiv_right (m := 1) (by decide)).differentiableAt one_ne_zero
+  change directional v ((ContinuousLinearMap.apply ℝ F w) ∘ fderiv ℝ f) x =
+    directional w ((ContinuousLinearMap.apply ℝ F v) ∘ fderiv ℝ f) x
+  rw [directional_comp_left v _ hd, directional_comp_left w _ hd]
+  exact hf.isSymmSndFDerivAt (by simp) v w
+
+private theorem laplacian_eq_sum_directional
+    (hf : DifferentiableAt ℝ (fderiv ℝ f) x) :
+    (Δ f) x = ∑ i : Fin d, directional (EuclideanSpace.single i 1)
+      (directional (EuclideanSpace.single i 1) f) x := by
+  rw [InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis f
+    (EuclideanSpace.basisFun (Fin d) ℝ)]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  let e : FlowSpace d := EuclideanSpace.single i 1
+  simp only [iteratedFDeriv_two_apply, EuclideanSpace.basisFun_apply]
+  change _ = directional e ((ContinuousLinearMap.apply ℝ F e) ∘ fderiv ℝ f) x
+  rw [directional_comp_left e _ hf]
+  rfl
+
+private theorem laplacian_eventually_eq_sum (hf : ContDiffAt ℝ 3 f x) :
+    (Δ f) =ᶠ[𝓝 x] fun y => ∑ i : Fin d, directional (EuclideanSpace.single i 1)
+      (directional (EuclideanSpace.single i 1) f) y := by
+  filter_upwards [hf.eventually (by decide)] with y hy
+  exact laplacian_eq_sum_directional
+    ((hy.fderiv_right (m := 1) (by decide)).differentiableAt one_ne_zero)
+
+private theorem twice_directional_differentiableAt (w : FlowSpace d)
+    (hf : ContDiffAt ℝ 3 f x) : DifferentiableAt ℝ (directional w (directional w f)) x :=
+  (directional_contDiffAt w (directional_contDiffAt w hf (m := 2) (by decide))
+    (m := 1) (by decide)).differentiableAt one_ne_zero
+
+private theorem directional_laplacian (v : FlowSpace d) (hf : ContDiffAt ℝ 3 f x) :
+    directional v (Δ f) x = (Δ (directional v f)) x := by
+  let e (i : Fin d) : FlowSpace d := EuclideanSpace.single i 1
+  have h₁ (w : FlowSpace d) : ContDiffAt ℝ 2 (directional w f) x :=
+    directional_contDiffAt w hf (by decide)
+  rw [laplacian_eq_sum_directional
+    (((h₁ v).fderiv_right (m := 1) (by decide)).differentiableAt one_ne_zero),
+    directional, (laplacian_eventually_eq_sum hf).fderiv_eq,
+    fderiv_fun_sum (fun i _ => twice_directional_differentiableAt (e i) hf),
+    sum_apply]
+  apply Finset.sum_congr rfl
+  intro i _
+  change directional v (directional (e i) (directional (e i) f)) x = _
+  rw [directional_twice_comm v (e i) (h₁ (e i))]
+  have he : (directional v (directional (e i) f)) =ᶠ[𝓝 x]
+      directional (e i) (directional v f) := by
+    filter_upwards [hf.eventually (by decide)] with y hy
+    exact directional_twice_comm v (e i) (hy.of_le (by decide))
+  exact congrArg (fun D : FlowSpace d →L[ℝ] F => D (e i)) he.fderiv_eq
+
+private theorem fderiv_laplacian (hf : ContDiffAt ℝ 3 f x) :
+    fderiv ℝ (Δ f) x = (Δ (fderiv ℝ f)) x := by
+  apply ContinuousLinearMap.ext
+  intro v
+  change directional v (Δ f) x = (Δ (fderiv ℝ f)) x v
+  refine (directional_laplacian v hf).trans ?_
+  exact (hf.fderiv_right (m := 2) (by decide)).laplacian_CLM_comp_left
+    (l := ContinuousLinearMap.apply ℝ F v)
+
+private theorem differentiableAt_laplacian (hf : ContDiffAt ℝ 3 f x) :
+    DifferentiableAt ℝ (Δ f) x :=
+  (DifferentiableAt.fun_sum (fun i (_ : i ∈ (Finset.univ : Finset (Fin d))) =>
+    twice_directional_differentiableAt (EuclideanSpace.single i 1) hf)).congr_of_eventuallyEq
+      (laplacian_eventually_eq_sum hf)
+
+end Directional
+
+private noncomputable def divergenceTrace (d : ℕ) :
+    (FlowSpace d →L[ℝ] FlowSpace d) →L[ℝ] ℝ :=
+  ∑ i : Fin d, (EuclideanSpace.proj i).comp
+    (ContinuousLinearMap.apply ℝ (FlowSpace d) (EuclideanSpace.single i 1))
+
+private theorem divergenceTrace_apply {d : ℕ} (A : FlowSpace d →L[ℝ] FlowSpace d) :
+    divergenceTrace d A = ∑ i : Fin d, A (EuclideanSpace.single i 1) i := by
+  simp [divergenceTrace]
+
+private theorem div_eq_trace_fderiv {d : ℕ} (u : FlowSpace d → FlowSpace d) :
+    EuclideanSpace.div u = divergenceTrace d ∘ fderiv ℝ u := by
+  funext x
+  simp [divergenceTrace_apply, EuclideanSpace.div]
+
+private theorem div_laplacian_comm {d : ℕ} {u : FlowSpace d → FlowSpace d}
+    {x : FlowSpace d} (hu : ContDiffAt ℝ 3 u x) :
+    EuclideanSpace.div (Δ u) x = (Δ (EuclideanSpace.div u)) x := by
+  rw [div_eq_trace_fderiv (Δ u), div_eq_trace_fderiv u, Function.comp_apply, fderiv_laplacian hu,
+    (hu.fderiv_right (m := 2) (by decide)).laplacian_CLM_comp_left]
+  rfl
+
+private theorem div_transport_sub_transport_div {d : ℕ} {w u : FlowSpace d → FlowSpace d}
+    {x : FlowSpace d} (hu : ContDiffAt ℝ 2 u x) (hw : DifferentiableAt ℝ w x) :
+    EuclideanSpace.div (VectorField.transportDeriv w u) x -
+      VectorField.transportDeriv w (EuclideanSpace.div u) x =
+      ∑ i : Fin d, (fderiv ℝ u x (fderiv ℝ w x (EuclideanSpace.single i 1))) i := by
+  have hd := (hu.fderiv_right (m := 1) (by decide)).differentiableAt one_ne_zero
+  let e (i : Fin d) : FlowSpace d := EuclideanSpace.single i 1
+  have htransport (i : Fin d) :
+      fderiv ℝ (VectorField.transportDeriv w u) x (e i) i =
+        fderiv ℝ u x (fderiv ℝ w x (e i)) i + fderiv ℝ (fderiv ℝ u) x (e i) (w x) i := by
+    change fderiv ℝ (fun y => fderiv ℝ u y (w y)) x (e i) i = _
+    rw [fderiv_clm_apply hd hw]
+    rfl
+  have hdiv : VectorField.transportDeriv w (EuclideanSpace.div u) x =
+      ∑ i : Fin d, fderiv ℝ (fderiv ℝ u) x (e i) (w x) i := by
+    change directional (w x) (EuclideanSpace.div u) x = _
+    rw [div_eq_trace_fderiv, directional_comp_left (w x) _ hd, divergenceTrace_apply]
+    exact Finset.sum_congr rfl (fun i _ =>
+      congrArg (fun y : FlowSpace d => y i) (hu.isSymmSndFDerivAt (by simp) (w x) (e i)))
+  simp only [e] at htransport
+  rw [hdiv, EuclideanSpace.div]
+  simp only [htransport, e, Finset.sum_add_distrib, add_sub_cancel_right]
+
+/-- The interior defect in (9.13) consists of the products of the first
+derivatives of the wind and velocity. Constant-viscosity diffusion commutes
+with divergence. -/
+theorem pressureCommutator_eq_sum {d : ℕ} (ν : ℝ) {w u : FlowSpace d → FlowSpace d}
+    {x : FlowSpace d} (hu : ContDiffAt ℝ 3 u x) (hw : DifferentiableAt ℝ w x) :
+    pressureConvectionDiffusionCommutator ν w u x =
+      ∑ i : Fin d, (fderiv ℝ u x (fderiv ℝ w x (EuclideanSpace.single i 1))) i := by
+  have hd := (hu.fderiv_right (m := 1) (by decide)).differentiableAt one_ne_zero
+  have hT : DifferentiableAt ℝ (VectorField.transportDeriv w u) x := hd.clm_apply hw
+  have hΔ := (differentiableAt_laplacian hu).const_smul (-ν)
+  have he : pressureConvectionDiffusionOperator ν w u =
+      (-ν) • (Δ u) + VectorField.transportDeriv w u := by
+    funext y
+    simp [pressureConvectionDiffusionOperator, neg_smul]
+  rw [pressureConvectionDiffusionCommutator, Pi.sub_apply, he,
+    EuclideanSpace.div_add hΔ hT, EuclideanSpace.div_smul, div_laplacian_comm hu]
+  simp only [pressureConvectionDiffusionOperator, smul_eq_mul]
+  rw [← div_transport_sub_transport_div (hu.of_le (by decide)) hw]
+  ring
+
+/-- **Equation (9.13)** of [elman2014finite]. At every smooth interior
+point the strong pressure convection–diffusion commutator vanishes for
+constant wind. -/
+theorem pressureCommutator_constantWind {d : ℕ} (ν : ℝ) (w : FlowSpace d)
+    {u : FlowSpace d → FlowSpace d} {x : FlowSpace d} (hu : ContDiffAt ℝ 3 u x) :
+    pressureConvectionDiffusionCommutator ν (fun _ => w) u x = 0 := by
+  rw [pressureCommutator_eq_sum ν hu (differentiableAt_const _)]
+  simp
 
 variable (Ω : Opens (FlowSpace d)) {m : Type*}
 

@@ -223,11 +223,12 @@ id = 'pressurePotentialPencil_eigenvector_iff'
 source = 'elman2014finite, (9.51)'
 
 [[node]]
-id = 'pressureCommutator_constantWind'
-kind = 'theorem'
-desc = 'Prove that the multidimensional strong commutator vanishes for constant wind and smooth fields away from physical boundaries.'
+id = 'pressureCommutator_eq_sum'
 source = 'elman2014finite, (9.13)'
-deps = ['pressureConvectionDiffusionCommutator']
+
+[[node]]
+id = 'pressureCommutator_constantWind'
+source = 'elman2014finite, (9.13)'
 
 [[node]]
 id = 'pressureCommutator_weightedColumnMinimizers'
