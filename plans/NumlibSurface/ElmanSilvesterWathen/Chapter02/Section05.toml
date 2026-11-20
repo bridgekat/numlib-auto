@@ -161,29 +161,39 @@ source = 'elman2014finite, §2.5.3, introductory paragraphs'
 
 [[node]]
 id = 'amgStrongConnections'
-kind = 'definition'
-desc = '''
-For a nonsingular M-matrix (reuse Matrix.IsMMatrix where equivalent), 0<θ≤1, and distinct indices i,j with a_ij<0, use −a_ij≥θ max_{k≠i}|a_ik|. Define S_i and the transpose set S_iᵀ. Explicitly exclude absent/self edges, including rows whose off-diagonal entries are all zero.
-'''
 source = 'elman2014finite, §2.5.3, strength criterion'
 
 [[node]]
+id = 'amgInfluence'
+source = 'elman2014finite, §2.5.3, transpose strength set'
+
+[[node]]
+id = 'amgImportance'
+source = 'elman2014finite, §2.5.3, importance measure'
+
+[[node]]
 id = 'amgCoarsening'
-kind = 'definition'
-desc = '''
-Initialize U to all indices and C=F=∅. The importance of i is |S_iᵀ∩U|+2|S_iᵀ∩F|. Promote a maximal-importance undecided index to C, send S_iᵀ∩U to F, and put all remaining U in F at the all-zero branch. Specify a deterministic tie-break when implementing, and prove finite termination and partition of the index set.
-'''
-deps = ["amgStrongConnections"]
+source = 'elman2014finite, §2.5.3, C/F/U procedure'
+
+[[node]]
+id = 'amgCoarsening_partition'
 source = 'elman2014finite, §2.5.3, C/F/U procedure'
 
 [[node]]
 id = 'amgDirectInterpolation'
-kind = 'definition'
-desc = '''
-For i∈C set (Pv)_i=v_i, and for i∈F use ∑_{j∈C∩S_i}−α_i(a_ij/a_ii)v_j. The PDF gives α_i=(∑_j a_ij)/(∑_{j∈C∩S_i}a_ij) with no exclusion on the numerator sum. Preserve that displayed convention explicitly when formalizing the textbook variant. Require nonzero a_ii and a nonzero fine-row denominator or make interpolation partial; the first coarsening pass alone does not guarantee coverage. Set R=Pᵀ and A_c=PᵀAP and reuse the residual hierarchy.
-'''
-deps = ["amgCoarsening", "poissonCoarseCorrection"]
 source = 'elman2014finite, §2.5.3, direct interpolation displays'
+
+[[node]]
+id = 'amgFirstLevelInterpolation_exists_iff'
+source = 'elman2014finite, §2.5.3, direct interpolation preconditions'
+
+[[node]]
+id = 'amgFirstLevelOperators'
+source = 'elman2014finite, §2.5.3, transpose restriction and Galerkin coarse matrix'
+
+[[node]]
+id = 'amgFirstLevelInterpolation_recurse'
+source = 'elman2014finite, §2.5.3, Galerkin coarse level'
 
 [[node]]
 id = 'poissonBasisProlongation_transpose_load'
@@ -272,3 +282,30 @@ source = 'elman2014finite, Algorithm 2.6, coarse solve'
 [[node]]
 id = 'algorithm_2_7_base'
 source = 'elman2014finite, Algorithm 2.7, coarsest solve'
+
+[[node]]
+id = 'amgCoarsening_repairCoverage'
+kind = 'theorem'
+desc = '''
+Choose and justify an additional coarsening or fallback rule that handles fine variables with no strong coarse neighbor. The first pass alone lacks this property even for the identity M-matrix, and the checked constructor rejects uncovered rows.
+'''
+deps = ['amgCoarsening', 'amgFirstLevelInterpolation_exists_iff']
+source = 'Extension of elman2014finite, §2.5.3, direct interpolation preconditions'
+
+[[node]]
+id = 'amgRecursiveHierarchy'
+kind = 'definition'
+desc = '''
+Build a full AMG hierarchy from repeated checked first levels, with a specified coarse stopping rule and policy for failed interpolation. Where M-matrix arguments are used at subsequent levels, supply the sign hypotheses on those coarse matrices.
+'''
+deps = ['amgFirstLevelInterpolation_recurse', 'amgCoarsening_repairCoverage']
+source = 'elman2014finite, §2.5.3, recursive coarse problems'
+
+[[node]]
+id = 'amgCoarseApproximation'
+kind = 'theorem'
+desc = '''
+For concrete families, quantify how well the algebraic coarse space represents errors left by a chosen smoother. Prove approximation and convergence under suitable hypotheses. The text describes a heuristic and does not assert a general uniform bound.
+'''
+deps = ['amgAlgebraicallySmoothError', 'amgDirectInterpolation']
+source = 'elman2014finite, §2.5.3, algebraically smooth error'

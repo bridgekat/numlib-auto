@@ -8,6 +8,7 @@ import Numlib.Multigrid.TwoGrid
 import Numlib.Multigrid.FullMultigrid
 import Numlib.Krylov.Convergence.Polynomial
 import Numlib.LinearAlgebra.Matrix.KroneckerSum
+import Numlib.LinearAlgebra.Matrix.MMatrix
 
 /-!
 # Elman, Silvester and Wathen, Section 2.5: Multigrid
@@ -27,6 +28,9 @@ and inverse-defect formulas [elman2014finite].
   `ElmanSilvesterWathen.Chapter02.algorithm_2_6`: two-grid iteration with stationary smoothing.
 * Algorithm 2.7, `ElmanSilvesterWathen.Chapter02.algorithm_2_7`: the response of a V-cycle.
 * Figure 2.6, `ElmanSilvesterWathen.Chapter02.poissonFullMultigrid`: nested iteration on a hierarchy.
+* Section 2.5.3, `ElmanSilvesterWathen.Chapter02.amgCoarsening` and
+  `ElmanSilvesterWathen.Chapter02.amgFirstLevelOperators`: classical coarsening and checked
+  direct interpolation, producing one Galerkin coarse level.
 
 ## Main results
 
@@ -39,6 +43,8 @@ and inverse-defect formulas [elman2014finite].
   imply a mesh-independent basic two-grid contraction.
 * Equation (2.55), `ElmanSilvesterWathen.Chapter02.q1_squareJacobi_spectrum`: scalar Jacobi
   on the square $Q_1$ tensor stencil acts on each sine mode by the stated cosine factor.
+* Section 2.5.3, `ElmanSilvesterWathen.Chapter02.amgCoarsening_partition`: the first pass
+  terminates with a disjoint coarse/fine partition.
 
 ## Deviations from the source
 
@@ -47,13 +53,18 @@ and inverse-defect formulas [elman2014finite].
   prolongation, as stated in `ElmanSilvesterWathen.Chapter02.poissonCoarseCorrection_ker`.
 * **Remark 2.6** (reading). A statement of positive definiteness needs a contraction
   or a suitable smoothing hypothesis in addition to equal sweep counts.
+* **Section 2.5.3** (reading). Strength excludes self edges and absent entries.
+  The zero-importance branch empties the undecided class after assigning it to the fine
+  class. Direct interpolation retains the full row sum printed in the source, including
+  the diagonal. Its existence requires fine-row coverage for M-matrices.
 
 ## Not formalized
 
 * The mesh-uniform geometric approximation and scalar smoothing estimates, multilevel
   convergence, and full multigrid work and accuracy estimates require further hypotheses.
-* The Neumann transfer kernel in (2.50), the three-dimensional stencil, and the
-  algebraic multigrid construction are pending.
+* The Neumann transfer kernel in (2.50) and the three-dimensional stencil are pending.
+* AMG coverage repair, automatic multilevel construction with a stopping policy, and
+  convergence estimates for algebraically smooth error are pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter02
@@ -645,5 +656,526 @@ theorem poissonTwoGridResponse_transpose (A B : Matrix n n ℝ) (P : Matrix n m 
     transpose_one, transpose_transpose, transpose_nonsing_inv, hA, hD, Matrix.mul_assoc]
 
 end SymmetricResponse
+
+/-! ### Algebraic multigrid -/
+
+section AMGStrength
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- The largest absolute off-diagonal entry in row $i$, with value zero when the
+row has no off-diagonal entries. -/
+noncomputable def amgOffDiagonalMax (A : Matrix ι ι ℝ) (i : ι) : ℝ :=
+  (insert 0 ((Finset.univ.erase i).image fun k => |A i k|)).max' (Finset.insert_nonempty _ _)
+
+theorem amgOffDiagonalMax_nonneg (A : Matrix ι ι ℝ) (i : ι) :
+    0 ≤ amgOffDiagonalMax A i :=
+  Finset.le_max' _ _ (Finset.mem_insert_self _ _)
+
+theorem amgOffDiagonalMax_ge (A : Matrix ι ι ℝ) {i k : ι} (hki : k ≠ i) :
+    |A i k| ≤ amgOffDiagonalMax A i := by
+  unfold amgOffDiagonalMax
+  apply Finset.le_max'
+  exact Finset.mem_insert_of_mem
+    (Finset.mem_image_of_mem (fun j => |A i j|) (Finset.mem_erase.mpr ⟨hki, Finset.mem_univ k⟩))
+
+/-- With a nonzero off-diagonal entry, the row maximum is attained off the diagonal. -/
+theorem amgOffDiagonalMax_attains (A : Matrix ι ι ℝ) {i k : ι} (hki : k ≠ i)
+    (hk : A i k ≠ 0) : ∃ j ≠ i, amgOffDiagonalMax A i = |A i j| := by
+  have hm := Finset.max'_mem
+    (insert 0 ((Finset.univ.erase i).image fun j => |A i j|)) (Finset.insert_nonempty _ _)
+  change amgOffDiagonalMax A i ∈ insert 0 ((Finset.univ.erase i).image fun j => |A i j|) at hm
+  rcases Finset.mem_insert.mp hm with h0 | hmem
+  · exact ((abs_pos.mpr hk).trans_le (amgOffDiagonalMax_ge A hki)).ne' h0 |>.elim
+  · obtain ⟨j, hj, he⟩ := Finset.mem_image.mp hmem
+    exact ⟨j, (Finset.mem_erase.mp hj).1, he.symm⟩
+
+/-- **Section 2.5.3** of [elman2014finite]. The directed strong connections from a row.
+For the source convention $0<θ≤1$, the test is $-a_{ij}≥θmax_{k≠i}|a_{ik}|$ on
+negative off-diagonal entries. Self edges and absent entries are excluded. -/
+noncomputable def amgStrongConnections (A : Matrix ι ι ℝ) (θ : ℝ) (i : ι) : Finset ι := by
+  classical
+  exact Finset.univ.filter fun j =>
+    j ≠ i ∧ A i j < 0 ∧ θ * amgOffDiagonalMax A i ≤ -A i j
+
+@[simp]
+theorem amgStrongConnections_mem (A : Matrix ι ι ℝ) (θ : ℝ) (i j : ι) :
+    j ∈ amgStrongConnections A θ i ↔
+      j ≠ i ∧ A i j < 0 ∧ θ * amgOffDiagonalMax A i ≤ -A i j := by
+  classical
+  simp [amgStrongConnections]
+
+/-- A row with no off-diagonal couplings has an empty strong-connection set. -/
+theorem amgStrongConnections_empty_of_offDiagonal_zero (A : Matrix ι ι ℝ) (θ : ℝ) (i : ι)
+    (hrow : ∀ j ≠ i, A i j = 0) : amgStrongConnections A θ i = ∅ := by
+  apply Finset.eq_empty_iff_forall_notMem.mpr
+  intro j hj
+  obtain ⟨hne, hneg, _⟩ := (amgStrongConnections_mem A θ i j).mp hj
+  exact hneg.ne (hrow j hne)
+
+end AMGStrength
+
+section AMGCoarsening
+
+variable {ι : Type*} [DecidableEq ι]
+
+/-- The influence set $S_i^T$ contains the rows that strongly depend on $i$. -/
+def amgInfluence [Fintype ι] (strong : ι → Finset ι) (i : ι) : Finset ι :=
+  Finset.univ.filter fun j => i ∈ strong j
+
+@[simp]
+theorem amgInfluence_mem [Fintype ι] (strong : ι → Finset ι) (i j : ι) :
+    j ∈ amgInfluence strong i ↔ i ∈ strong j := by
+  simp [amgInfluence]
+
+/-- The current importance $|S_i^T∩U|+2|S_i^T∩F|$ of a variable. -/
+def amgImportance (influence : ι → Finset ι) (U F : Finset ι) (i : ι) : ℕ :=
+  (influence i ∩ U).card + 2 * (influence i ∩ F).card
+
+/-- The state of the first coarsening pass. -/
+structure AMGCoarseningState (ι : Type*) where
+  coarse : Finset ι
+  fine : Finset ι
+  undecided : Finset ι
+
+/-- The current classes are disjoint and cover all indices. -/
+def AMGCoarseningState.IsPartition (s : AMGCoarseningState ι) : Prop :=
+  Disjoint s.coarse s.fine ∧ Disjoint s.coarse s.undecided ∧ Disjoint s.fine s.undecided ∧
+    ∀ i : ι, i ∈ s.coarse ∨ i ∈ s.fine ∨ i ∈ s.undecided
+
+variable [LinearOrder ι]
+
+private def amgCandidates (influence : ι → Finset ι) (U F : Finset ι) : Finset ι :=
+  U.filter fun i => 0 < amgImportance influence U F i ∧
+    amgImportance influence U F i = U.sup (amgImportance influence U F)
+
+/-- Among positive maximal-importance undecided indices, choose the least index.
+An empty result means every undecided index has zero importance. -/
+def amgSelect (influence : ι → Finset ι) (U F : Finset ι) : Option ι :=
+  if h : (amgCandidates influence U F).Nonempty then
+    some ((amgCandidates influence U F).min' h)
+  else none
+
+/-- The selection has positive maximal importance and breaks ties by the index order. -/
+theorem amgSelect_some_spec (influence : ι → Finset ι) (U F : Finset ι) {i : ι}
+    (hi : amgSelect influence U F = some i) :
+    i ∈ U ∧ 0 < amgImportance influence U F i ∧
+      (∀ j ∈ U, amgImportance influence U F j ≤ amgImportance influence U F i) ∧
+      (∀ j ∈ U, amgImportance influence U F j = amgImportance influence U F i → i ≤ j) := by
+  unfold amgSelect at hi
+  split at hi
+  · next h =>
+    obtain rfl := Option.some.inj hi.symm
+    let S := amgCandidates influence U F
+    have hmin := Finset.min'_mem S h
+    have ⟨hm, hp, hmax⟩ := Finset.mem_filter.mp hmin
+    refine ⟨hm, hp, ?_, ?_⟩
+    · intro j hj
+      rw [hmax]
+      exact Finset.le_sup hj
+    · intro j hj he
+      apply Finset.min'_le S
+      exact Finset.mem_filter.mpr ⟨hj, he ▸ hp, he.trans hmax⟩
+  · simp at hi
+
+/-- The all-zero branch is taken exactly when the remaining scores are zero. -/
+theorem amgSelect_none_iff (influence : ι → Finset ι) (U F : Finset ι) :
+    amgSelect influence U F = none ↔ ∀ i ∈ U, amgImportance influence U F i = 0 := by
+  classical
+  constructor
+  · intro h i hi
+    by_contra hne
+    obtain ⟨j, hj, hmax⟩ := Finset.exists_mem_eq_sup U ⟨i, hi⟩ (amgImportance influence U F)
+    have hpos : 0 < amgImportance influence U F j := by
+      rw [← hmax]
+      exact (Nat.pos_of_ne_zero hne).trans_le (Finset.le_sup hi)
+    have hc : (amgCandidates influence U F).Nonempty :=
+      ⟨j, Finset.mem_filter.mpr ⟨hj, hpos, hmax.symm⟩⟩
+    simp [amgSelect, hc] at h
+  · intro h
+    have hc : ¬ (amgCandidates influence U F).Nonempty := by
+      rintro ⟨i, hi⟩
+      obtain ⟨hiU, hpos, _⟩ := Finset.mem_filter.mp hi
+      rw [h i hiU] at hpos
+      exact (lt_irrefl 0) hpos
+    simp [amgSelect, hc]
+
+/-- One first-pass step. A selected undecided variable becomes coarse, and all
+its still-undecided dependents become fine. If all scores are zero, all remaining
+variables become fine and the undecided class is emptied. -/
+def amgCoarseningStep (influence : ι → Finset ι) (s : AMGCoarseningState ι) :
+    AMGCoarseningState ι :=
+  match amgSelect influence s.undecided s.fine with
+  | none => ⟨s.coarse, s.fine ∪ s.undecided, ∅⟩
+  | some i =>
+      ⟨insert i s.coarse, s.fine ∪ (influence i ∩ s.undecided.erase i),
+        s.undecided.erase i \ influence i⟩
+
+/-- The positive-importance branch first removes the chosen coarse variable,
+then removes its undecided dependents. -/
+theorem amgCoarseningStep_of_select (influence : ι → Finset ι)
+    (s : AMGCoarseningState ι) {i : ι} (hi : amgSelect influence s.undecided s.fine = some i) :
+    amgCoarseningStep influence s =
+      ⟨insert i s.coarse, s.fine ∪ (influence i ∩ s.undecided.erase i),
+        s.undecided.erase i \ influence i⟩ := by
+  simp [amgCoarseningStep, hi]
+
+/-- Under zero importance, every undecided variable is assigned to the fine class. -/
+theorem amgCoarseningStep_of_zero (influence : ι → Finset ι) (s : AMGCoarseningState ι)
+    (h : ∀ i ∈ s.undecided, amgImportance influence s.undecided s.fine i = 0) :
+    amgCoarseningStep influence s = ⟨s.coarse, s.fine ∪ s.undecided, ∅⟩ := by
+  simp [amgCoarseningStep, (amgSelect_none_iff _ _ _).mpr h]
+
+/-- A step preserves the partition invariant. -/
+theorem amgCoarseningStep_partition (influence : ι → Finset ι)
+    {s : AMGCoarseningState ι} (hs : s.IsPartition) :
+    (amgCoarseningStep influence s).IsPartition := by
+  obtain ⟨hCF, hCU, hFU, hcover⟩ := hs
+  simp only [Finset.disjoint_left] at hCF hCU hFU
+  unfold amgCoarseningStep
+  split
+  · simp only [AMGCoarseningState.IsPartition, Finset.disjoint_left, Finset.notMem_empty,
+      Finset.mem_union]
+    grind
+  · next i hi =>
+    have hiU := (amgSelect_some_spec _ _ _ hi).1
+    simp only [AMGCoarseningState.IsPartition, Finset.disjoint_left, Finset.mem_insert,
+      Finset.mem_union, Finset.mem_inter, Finset.mem_erase, Finset.mem_sdiff]
+    grind
+
+/-- If undecided indices remain, a pass step decreases their cardinality. -/
+theorem amgCoarseningStep_card_lt (influence : ι → Finset ι) (s : AMGCoarseningState ι)
+    (hs : s.undecided.Nonempty) :
+    (amgCoarseningStep influence s).undecided.card < s.undecided.card := by
+  unfold amgCoarseningStep
+  split
+  · exact Finset.card_pos.mpr hs
+  · next i hi =>
+    exact (Finset.card_le_card Finset.sdiff_subset).trans_lt
+      (Finset.card_erase_lt_of_mem (amgSelect_some_spec _ _ _ hi).1)
+
+/-- Run up to the given number of passes, stopping when no variables remain undecided. -/
+def amgCoarseningRun (influence : ι → Finset ι) : ℕ → AMGCoarseningState ι → AMGCoarseningState ι
+  | 0, s => s
+  | k + 1, s =>
+      if s.undecided.Nonempty then amgCoarseningRun influence k (amgCoarseningStep influence s)
+      else s
+
+/-- The first pass needs at most one iteration for each initially undecided variable. -/
+theorem amgCoarseningRun_spec (influence : ι → Finset ι) (k : ℕ) (s : AMGCoarseningState ι)
+    (hk : s.undecided.card ≤ k) (hs : s.IsPartition) :
+    (amgCoarseningRun influence k s).IsPartition ∧
+      (amgCoarseningRun influence k s).undecided = ∅ := by
+  induction k generalizing s with
+  | zero =>
+      exact ⟨hs, Finset.card_eq_zero.mp (Nat.eq_zero_of_le_zero hk)⟩
+  | succ k ih =>
+      by_cases h : s.undecided.Nonempty
+      · rw [amgCoarseningRun, ite_eq_left h]
+        exact ih _ (Nat.le_of_lt_succ ((amgCoarseningStep_card_lt influence s h).trans_le hk))
+          (amgCoarseningStep_partition influence hs)
+      · exact ⟨by simpa [amgCoarseningRun, h] using hs,
+          by simpa [amgCoarseningRun, h] using Finset.not_nonempty_iff_eq_empty.mp h⟩
+
+/-- **Section 2.5.3** of [elman2014finite]. The deterministic first $C/F$
+coarsening pass starts with every variable undecided. -/
+def amgCoarsening [Fintype ι] (strong : ι → Finset ι) : AMGCoarseningState ι :=
+  amgCoarseningRun (amgInfluence strong) (Fintype.card ι) ⟨∅, ∅, Finset.univ⟩
+
+/-- The first pass ends with a disjoint coarse/fine partition. -/
+theorem amgCoarsening_partition [Fintype ι] (strong : ι → Finset ι) :
+    (amgCoarsening strong).undecided = ∅ ∧
+      Disjoint (amgCoarsening strong).coarse (amgCoarsening strong).fine ∧
+      (amgCoarsening strong).coarse ∪ (amgCoarsening strong).fine = Finset.univ := by
+  have hi : (⟨∅, ∅, Finset.univ⟩ : AMGCoarseningState ι).IsPartition := by
+    simp [AMGCoarseningState.IsPartition]
+  obtain ⟨⟨hCF, _, _, hcover⟩, hU⟩ :=
+    amgCoarseningRun_spec (amgInfluence strong) (Fintype.card ι) _ (by simp) hi
+  refine ⟨hU, hCF, Finset.eq_univ_of_forall fun i => ?_⟩
+  simpa [amgCoarsening, hU] using hcover i
+
+/-- A coarsening step preserves every index that has already been made fine. -/
+theorem amgCoarseningStep_fine_subset (influence : ι → Finset ι) (s : AMGCoarseningState ι) :
+    s.fine ⊆ (amgCoarseningStep influence s).fine := by
+  unfold amgCoarseningStep
+  split <;> exact Finset.subset_union_left
+
+/-- Running the remaining iterations preserves the fine decisions already made. -/
+theorem amgCoarseningRun_fine_subset (influence : ι → Finset ι) (k : ℕ)
+    (s : AMGCoarseningState ι) : s.fine ⊆ (amgCoarseningRun influence k s).fine := by
+  induction k generalizing s with
+  | zero => exact Finset.Subset.rfl
+  | succ k ih =>
+    by_cases h : s.undecided.Nonempty
+    · rw [amgCoarseningRun, ite_eq_left h]
+      exact (amgCoarseningStep_fine_subset influence s).trans (ih _)
+    · rw [amgCoarseningRun, ite_eq_right h]
+
+/-- On a nonempty loopless graph, the first pass makes at least one variable
+fine. A positive first score comes from another undecided index, since no
+indices are fine initially. With all scores zero every index is made fine. -/
+theorem amgCoarsening_fine_nonempty [Fintype ι] [Nonempty ι] (strong : ι → Finset ι)
+    (hloop : ∀ i, i ∉ strong i) : (amgCoarsening strong).fine.Nonempty := by
+  let s : AMGCoarseningState ι := ⟨∅, ∅, Finset.univ⟩
+  let T := amgInfluence strong
+  have hU : s.undecided.Nonempty := Finset.univ_nonempty
+  have hf : (amgCoarseningStep T s).fine.Nonempty := by
+    cases hselect : amgSelect T s.undecided s.fine with
+    | none =>
+      have hz := (amgSelect_none_iff _ _ _).mp hselect
+      rw [amgCoarseningStep_of_zero T s hz]
+      simp [s]
+    | some i =>
+      have hp := (amgSelect_some_spec _ _ _ hselect).2.1
+      have hTi : (T i).Nonempty := by
+        apply Finset.card_pos.mp
+        simpa [amgImportance, s] using hp
+      obtain ⟨j, hj⟩ := hTi
+      have hji : j ≠ i := by
+        rintro rfl
+        exact hloop j ((amgInfluence_mem strong j j).mp hj)
+      rw [amgCoarseningStep_of_select T s hselect]
+      exact ⟨j, by simp [s, hj, hji]⟩
+  cases hc : Fintype.card ι with
+  | zero => exact (Nat.ne_of_gt (Fintype.card_pos : 0 < Fintype.card ι) hc).elim
+  | succ k =>
+    change (amgCoarseningRun T (Fintype.card ι) s).fine.Nonempty
+    rw [hc, amgCoarseningRun, ite_eq_left hU]
+    exact hf.mono (amgCoarseningRun_fine_subset T k _)
+
+/-- With self edges excluded, any recursive coarse level has strictly fewer
+indices than its nonempty parent. -/
+theorem amgCoarsening_coarse_card_lt [Fintype ι] [Nonempty ι] (strong : ι → Finset ι)
+    (hloop : ∀ i, i ∉ strong i) : (amgCoarsening strong).coarse.card < Fintype.card ι := by
+  have hCF := (amgCoarsening_partition strong).2.1
+  obtain ⟨i, hi⟩ := amgCoarsening_fine_nonempty strong hloop
+  rw [← Finset.card_univ]
+  apply Finset.card_lt_card
+  refine Finset.ssubset_iff_subset_ne.mpr ⟨Finset.subset_univ _, ?_⟩
+  intro heq
+  exact (Finset.disjoint_left.mp hCF (heq ▸ Finset.mem_univ i)) hi
+
+end AMGCoarsening
+
+section AMGInterpolation
+
+open scoped BigOperators
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- The denominator in the direct-interpolation scaling is the sum of the
+strong coarse-neighbor coefficients. -/
+def amgInterpolationDenominator (A : Matrix ι ι ℝ) (strong : ι → Finset ι)
+    (C : Finset ι) (i : ι) : ℝ :=
+  ∑ j ∈ C ∩ strong i, A i j
+
+/-- The textbook's direct-interpolation scaling uses the whole row sum,
+including the diagonal, in the numerator. -/
+noncomputable def amgInterpolationScale (A : Matrix ι ι ℝ) (strong : ι → Finset ι)
+    (C : Finset ι) (i : ι) : ℝ :=
+  (∑ j, A i j) / amgInterpolationDenominator A strong C i
+
+/-- Direct interpolation needs a nonzero diagonal and a nonzero scaling
+denominator on every fine row. -/
+def amgDirectInterpolationAdmissible (A : Matrix ι ι ℝ) (strong : ι → Finset ι)
+    (C : Finset ι) : Prop :=
+  ∀ i ∉ C, A i i ≠ 0 ∧ amgInterpolationDenominator A strong C i ≠ 0
+
+/-- For the matrix strength sets of an M-matrix, admissibility amounts to each
+fine row having a strong coarse neighbor. Every contribution to its denominator is negative. -/
+theorem amgDirectInterpolationAdmissible_iff (A : Matrix ι ι ℝ) (hA : A.IsMMatrix)
+    (θ : ℝ) (C : Finset ι) :
+    amgDirectInterpolationAdmissible A (amgStrongConnections A θ) C ↔
+      ∀ i ∉ C, (C ∩ amgStrongConnections A θ i).Nonempty := by
+  constructor
+  · intro h i hi
+    by_contra hne
+    have hempty := Finset.not_nonempty_iff_eq_empty.mp hne
+    exact (h i hi).2 (by simp [amgInterpolationDenominator, hempty])
+  · intro h i hi
+    refine ⟨(hA.diag_pos i).ne', ?_⟩
+    have hneg : (∑ j ∈ C ∩ amgStrongConnections A θ i, A i j) < 0 :=
+      Finset.sum_neg (fun j hj =>
+        ((amgStrongConnections_mem A θ i j).mp (Finset.mem_inter.mp hj).2).2.1) (h i hi)
+    exact hneg.ne
+
+/-- **Section 2.5.3** of [elman2014finite]. The prolongation matrix has one
+column for each coarse variable. Coarse rows copy their own value. A fine row
+uses the printed direct-interpolation weight on each strong coarse neighbor.
+Use `amgDirectInterpolationChecked` to enforce the division preconditions. -/
+noncomputable def amgDirectInterpolation (A : Matrix ι ι ℝ) (strong : ι → Finset ι)
+    (C : Finset ι) : Matrix ι (↥C) ℝ :=
+  fun i j =>
+    if i ∈ C then
+      if i = j.val then 1 else 0
+    else if j.val ∈ strong i then
+      -(amgInterpolationScale A strong C i) * (A i j.val / A i i)
+    else 0
+
+/-- The checked constructor rejects a zero diagonal or denominator on any fine row. -/
+noncomputable def amgDirectInterpolationChecked (A : Matrix ι ι ℝ) (strong : ι → Finset ι)
+    (C : Finset ι) : Option (Matrix ι (↥C) ℝ) := by
+  classical
+  exact if amgDirectInterpolationAdmissible A strong C then
+    some (amgDirectInterpolation A strong C)
+  else none
+
+/-- The checked constructor succeeds exactly under the fine-row preconditions. -/
+theorem amgDirectInterpolationChecked_eq_some_iff (A : Matrix ι ι ℝ)
+    (strong : ι → Finset ι) (C : Finset ι) {P : Matrix ι (↥C) ℝ} :
+    amgDirectInterpolationChecked A strong C = some P ↔
+      amgDirectInterpolationAdmissible A strong C ∧ P = amgDirectInterpolation A strong C := by
+  classical
+  by_cases h : amgDirectInterpolationAdmissible A strong C <;>
+    simp [amgDirectInterpolationChecked, h, eq_comm]
+
+/-- On a coarse variable the direct-interpolation matrix reproduces the coarse value. -/
+@[simp] theorem amgDirectInterpolation_mulVec_coarse (A : Matrix ι ι ℝ)
+    (strong : ι → Finset ι) (C : Finset ι) (v : ↥C → ℝ) (i : ↥C) :
+    (amgDirectInterpolation A strong C *ᵥ v) i.val = v i := by
+  change ∑ j : ↥C, amgDirectInterpolation A strong C i.val j * v j = v i
+  rw [Fintype.sum_eq_single i]
+  · simp [amgDirectInterpolation, i.property]
+  · intro j hji
+    have hn : i.val ≠ j.val := fun h => hji (Subtype.ext h.symm)
+    simp [amgDirectInterpolation, i.property, hn]
+
+/-- On a fine variable, direct interpolation uses only its strong coarse dependencies. -/
+theorem amgDirectInterpolation_mulVec_fine (A : Matrix ι ι ℝ)
+    (strong : ι → Finset ι) (C : Finset ι) (v : ↥C → ℝ) {i : ι} (hi : i ∉ C) :
+    (amgDirectInterpolation A strong C *ᵥ v) i =
+      ∑ j : ↥C with j.val ∈ strong i,
+        -(amgInterpolationScale A strong C i) * (A i j.val / A i i) * v j := by
+  simp only [mulVec, dotProduct, amgDirectInterpolation, ite_eq_right hi, Finset.sum_filter,
+    ite_mul, zero_mul]
+
+/-- Under the printed all-row convention, interpolating a constant coarse vector
+with value one yields the negative row sum divided by the diagonal at each
+admissible fine index. -/
+theorem amgDirectInterpolation_mulVec_one_fine (A : Matrix ι ι ℝ)
+    (strong : ι → Finset ι) (C : Finset ι) (h : amgDirectInterpolationAdmissible A strong C)
+    {i : ι} (hi : i ∉ C) :
+    (amgDirectInterpolation A strong C *ᵥ (fun _ : ↥C => 1)) i =
+      -(∑ j, A i j) / A i i := by
+  have hsum : (∑ j : ↥C with j.val ∈ strong i, A i j.val) =
+      amgInterpolationDenominator A strong C i := by
+    rw [Finset.sum_filter]
+    change (∑ j : ↥C, (fun k : ι => if k ∈ strong i then A i k else 0) j.val) = _
+    refine (Finset.sum_coe_sort C (fun k : ι => if k ∈ strong i then A i k else 0)).trans ?_
+    rw [← Finset.sum_filter, Finset.filter_mem_eq_inter]
+    rfl
+  rw [amgDirectInterpolation_mulVec_fine A strong C _ hi]
+  simp only [mul_one, ← Finset.mul_sum, ← Finset.sum_div, hsum, amgInterpolationScale]
+  field_simp [(h i hi).1, (h i hi).2]
+
+/-- Direct interpolation has independent columns because the coarse rows form
+an identity block. -/
+theorem amgDirectInterpolation_injective (A : Matrix ι ι ℝ) (strong : ι → Finset ι)
+    (C : Finset ι) : Function.Injective (amgDirectInterpolation A strong C).mulVec := by
+  intro u v huv
+  funext i
+  have h := congrFun huv i.val
+  simpa only [amgDirectInterpolation_mulVec_coarse] using h
+
+/-- The Galerkin coarse matrix $P^TAP$ is positive definite for positive
+definite fine stiffness. The same $P$ defines restriction by $P^T$ through
+`poissonGridTransfer` and may be passed to the existing residual cycles. -/
+theorem amgDirectInterpolation_coarse_posDef (A : Matrix ι ι ℝ) (strong : ι → Finset ι)
+    (C : Finset ι) (hA : A.PosDef) :
+    (poissonCoarseMatrix A (amgDirectInterpolation A strong C)).PosDef :=
+  poissonCoarseMatrix_posDef hA (amgDirectInterpolation_injective A strong C)
+
+/-- Apply strength, coarsen, and construct the interpolation matrix when all
+fine rows satisfy its preconditions. -/
+noncomputable def amgFirstLevelInterpolation [LinearOrder ι] (A : Matrix ι ι ℝ) (θ : ℝ) :
+    Option (Matrix ι (↥(amgCoarsening (amgStrongConnections A θ)).coarse) ℝ) :=
+  amgDirectInterpolationChecked A (amgStrongConnections A θ)
+    (amgCoarsening (amgStrongConnections A θ)).coarse
+
+/-- For an M-matrix, the first-level constructor succeeds exactly when every
+fine variable produced by the pass has a strong coarse neighbor. -/
+theorem amgFirstLevelInterpolation_exists_iff [LinearOrder ι] (A : Matrix ι ι ℝ)
+    (hA : A.IsMMatrix) (θ : ℝ) :
+    (∃ P, amgFirstLevelInterpolation A θ = some P) ↔
+      let S := amgStrongConnections A θ
+      let s := amgCoarsening S
+      ∀ i ∈ s.fine, (s.coarse ∩ S i).Nonempty := by
+  let S := amgStrongConnections A θ
+  let s := amgCoarsening S
+  have hcf := (amgCoarsening_partition S).2
+  have hpart (i : ι) : i ∈ s.fine ↔ i ∉ s.coarse := by
+    refine ⟨fun hf hc => (Finset.disjoint_left.mp hcf.1 hc) hf, ?_⟩
+    intro hn
+    have hm : i ∈ s.coarse ∪ s.fine := hcf.2.symm ▸ Finset.mem_univ i
+    exact (Finset.mem_union.mp hm).resolve_left hn
+  change (∃ P : Matrix ι (↥s.coarse) ℝ,
+    amgDirectInterpolationChecked A S s.coarse = some P) ↔
+    ∀ i ∈ s.fine, (s.coarse ∩ S i).Nonempty
+  constructor
+  · rintro ⟨P, hP⟩ i hi
+    have hv := ((amgDirectInterpolationChecked_eq_some_iff A S s.coarse).mp hP).1
+    exact (amgDirectInterpolationAdmissible_iff A hA θ s.coarse).mp hv i ((hpart i).mp hi)
+  · intro h
+    have hv := (amgDirectInterpolationAdmissible_iff A hA θ s.coarse).mpr
+      fun i hi => h i ((hpart i).mpr hi)
+    exact ⟨_, (amgDirectInterpolationChecked_eq_some_iff A S s.coarse).mpr ⟨hv, rfl⟩⟩
+
+/-- A successful first level gives a transpose restriction and a Galerkin
+coarse matrix for the existing two-grid or recursive residual cycles. -/
+noncomputable def amgFirstLevelOperators [LinearOrder ι] (A : Matrix ι ι ℝ) (θ : ℝ) :
+    let C := (amgCoarsening (amgStrongConnections A θ)).coarse
+    Option (Multigrid.TransferPair ℝ (ι → ℝ) (↥C → ℝ) × Matrix (↥C) (↥C) ℝ) :=
+  (amgFirstLevelInterpolation A θ).map fun P => (poissonGridTransfer P, poissonCoarseMatrix A P)
+
+/-- A checked first-level interpolation produces a smaller SPD Galerkin
+coarse problem. The next level needs its own verified interpolation coverage. -/
+theorem amgFirstLevelInterpolation_recurse [LinearOrder ι] [Nonempty ι]
+    (A : Matrix ι ι ℝ) (θ : ℝ) (hA : A.PosDef)
+    {P : Matrix ι (↥(amgCoarsening (amgStrongConnections A θ)).coarse) ℝ}
+    (hP : amgFirstLevelInterpolation A θ = some P) :
+    let C := (amgCoarsening (amgStrongConnections A θ)).coarse
+    0 < C.card ∧ C.card < Fintype.card ι ∧ (poissonCoarseMatrix A P).PosDef := by
+  let S := amgStrongConnections A θ
+  let C := (amgCoarsening S).coarse
+  obtain ⟨hvalid, rfl⟩ := (amgDirectInterpolationChecked_eq_some_iff A S C).mp hP
+  refine ⟨?_, amgCoarsening_coarse_card_lt S (fun i hi => ?_),
+    amgDirectInterpolation_coarse_posDef A S C hA⟩
+  · apply Finset.card_pos.mpr
+    by_contra he
+    have hC : C = ∅ := Finset.not_nonempty_iff_eq_empty.mp he
+    obtain ⟨i⟩ := (inferInstance : Nonempty ι)
+    have hi : i ∉ C := by simp [hC]
+    exact (hvalid i hi).2 (by simp [amgInterpolationDenominator, hC])
+  · exact ((amgStrongConnections_mem A θ i i).mp hi).1 rfl
+
+/-- The first pass can leave a fine row with no strong coarse neighbor even
+for a positive definite M-matrix. For the identity it assigns every index
+to the fine set, and the checked interpolation therefore returns none. -/
+theorem amgFirstLevelInterpolation_identity [LinearOrder ι] [Nonempty ι] (θ : ℝ) :
+    amgFirstLevelInterpolation (1 : Matrix ι ι ℝ) θ = none := by
+  let A : Matrix ι ι ℝ := 1
+  let S := amgStrongConnections A θ
+  let s : AMGCoarseningState ι := ⟨∅, ∅, Finset.univ⟩
+  have hstrong (i : ι) : S i = ∅ :=
+    amgStrongConnections_empty_of_offDiagonal_zero A θ i (fun j hji => by
+      simp [A, Matrix.one_apply_ne hji.symm])
+  have hzero (i : ι) : amgImportance (amgInfluence S) s.undecided s.fine i = 0 := by
+    simp [amgImportance, amgInfluence, hstrong]
+  have hC : (amgCoarsening S).coarse = ∅ := by
+    have hcard : 0 < Fintype.card ι := Fintype.card_pos
+    obtain ⟨fuel, h⟩ := Nat.exists_eq_succ_of_ne_zero hcard.ne'
+    have hU : s.undecided.Nonempty := Finset.univ_nonempty
+    change (amgCoarseningRun (amgInfluence S) (Fintype.card ι) s).coarse = ∅
+    rw [h, amgCoarseningRun, ite_eq_left hU, amgCoarseningStep_of_zero _ _ (fun i _ => hzero i)]
+    cases fuel <;> simp [amgCoarseningRun, s]
+  have hbad : ¬ amgDirectInterpolationAdmissible A S (amgCoarsening S).coarse := by
+    intro hz
+    obtain ⟨i⟩ := (inferInstance : Nonempty ι)
+    exact (hz i (by simp [hC])).2 (by simp [amgInterpolationDenominator, hstrong])
+  classical
+  change amgDirectInterpolationChecked A S (amgCoarsening S).coarse = none
+  simp [amgDirectInterpolationChecked, hbad]
+
+end AMGInterpolation
 
 end ElmanSilvesterWathen.Chapter02

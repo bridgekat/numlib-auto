@@ -67,6 +67,8 @@ The singular-system analysis gives the compatible range solve, the
 CG and PCG estimates, and Neumann coefficient and mass-weighted normalization.
 The geometric multigrid section gives two-grid correction and conditional energy contraction,
 V- and W-cycle recursions, nested iteration, and a square-grid Jacobi smoothing bound.
+The algebraic construction gives the first-level strength graph, coarsening pass,
+and checked direct interpolation.
 Chapter 3 gives the classical Stokes equations and four reference problems, including
 exact Poiseuille and colliding flows. Componentwise Green identities give the weak equations
 for Sobolev-strong data and closure-regular classical fields. The weak saddle formulation
@@ -190,6 +192,9 @@ laterally heated equilibrium.
   complement with spectral radius below one.
 * **Equation (2.49)** (correction). The kernel of exact coarse correction is the
   prolongated coarse space. A single cycle can also remove error through smoothing.
+* **Section 2.5.3** (reading). The direct interpolation formula uses the full
+  row sum. The checked construction requires a strong coarse neighbor for each
+  fine row and establishes positive definiteness of the Galerkin coarse problem.
 * **Algorithm 2.2** (reading). The PCG state is fixed after exact termination.
 * **Equation (2.23)** (correction). The symmetric change of coordinates preserves the
   norm, with the same power on both sides. See
@@ -274,8 +279,8 @@ laterally heated equilibrium.
   minimum and the sharp mesh-dependent stopping budget are pending. Algorithm 2.3,
   incomplete factorizations, domain decomposition, and the converse and condition-number
   clauses of Remark 2.5 are pending. The stationary quotient-spectrum criterion,
-  §2.4, mesh-uniform multigrid approximation and convergence,
-  and algebraic multigrid are also pending.
+  §2.4, mesh-uniform multigrid approximation and convergence, and automatic algebraic
+  multigrid recursion and coverage repair are also pending.
 * **Chapter 3.** The general stream-function and corner results, the weak transfer
   from the broader §3.1 solution class, concrete mesh-pair stability, geometric rates, stabilized
   consistency, and coupled residual estimates are pending.
