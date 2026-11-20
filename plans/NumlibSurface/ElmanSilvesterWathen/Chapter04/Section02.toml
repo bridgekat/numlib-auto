@@ -45,17 +45,6 @@ id = 'stokesErrorNormMatrix_quadratic'
 source = 'elman2014finite, §4.2.1, (4.14)'
 
 [[node]]
-id = 'stokesErrorNormMatrix_reconstruction'
-kind = 'theorem'
-source = 'elman2014finite, §4.2.1, (4.14) and Problem 4.1'
-desc = '''
-For assembled velocity stiffness A and pressure mass Q, identify the coefficient
-quadratic forms with the squared velocity-gradient and pressure-L² norms of
-the corresponding reconstructed finite element differences.
-'''
-deps = ["stokesErrorNormMatrix_quadratic"]
-
-[[node]]
 id = 'stokesExactErrorPreconditioner'
 source = 'elman2014finite, §4.2.1, (4.15)–(4.17)'
 
@@ -157,33 +146,6 @@ source = 'elman2014finite, §4.2.2, following (4.44)'
 [[node]]
 id = 'corollary_4_8'
 source = 'elman2014finite, Corollary 4.8'
-
-[[node]]
-id = 'theorem_4_10'
-kind = 'theorem'
-desc = '''
-For stable C=0, r=Ke, E=diag(A,Q) and M=diag(P,T) with (4.20), (4.24), uniform inf-sup and boundedness, prove c‖e‖_E≤‖r‖_{M⁻¹}≤C‖e‖_E. Require a full-rank pressure space, or restrict the pressure component of e to a fixed normalized representative in enclosed flow since Ke ignores constants. With t=θ²γ²/δ and α²=t/2+√(1+t²/4), valid squared constants are c²=δ(1−α⁻²) min(1,γ²) and C²=max(2Δ+Θ²Γ²,2ΔΓ²). The printed lower constant without the min needs γ≤1; the existential theorem allows weakening γ. Follow the A-orthogonal decomposition relative to ker B, or prove the reusable block norm result by scaling.
-'''
-deps = ["stokesSchur_velocityPressure_equivalence", "stokesErrorNormMatrix", "stokesBlockDiagonalPreconditioner", "lemma_4_6"]
-source = 'elman2014finite, Theorem 4.10, (4.45)–(4.49)'
-
-[[node]]
-id = 'corollary_4_11'
-kind = 'theorem'
-desc = '''
-Under Theorem 4.10, reconstruct the same-affine-space finite element velocity and aligned-gauge pressure from exact algebraic solution and kth iterate. Then ‖∇(u−u_h^k)‖₂+‖p−p_h^k‖₂ ≤ ‖∇(u−u_h)‖₂+‖p−p_h‖₂+(√2/c)‖r_k‖_{M⁻¹}. Use the assembled energy identity, triangle inequality and ℓ¹≤√2 ℓ² on the two error components.
-'''
-deps = ["theorem_4_10", "preconditionedStokesMinRes"]
-source = 'elman2014finite, Corollary 4.11'
-
-[[node]]
-id = 'remark_4_12'
-kind = 'theorem'
-desc = '''
-For hypotheses of 4.10 on the normalized pressure space, weighted MINRES gives a C/c quasi-optimal E-norm error over the affine trial space. This is the quantitative analogue of exact Poisson energy optimality.
-'''
-deps = ["theorem_4_10", "preconditionedStokesMinRes"]
-source = 'elman2014finite, Remark 4.12'
 
 [[node]]
 id = 'theorem_4_14'

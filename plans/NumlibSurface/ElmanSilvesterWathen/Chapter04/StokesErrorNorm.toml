@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter04"
+
+[[node]]
+id = "stokesErrorNormMatrix_reconstruction"
+source = "elman2014finite, §4.2.1, (4.14) and Problem 4.1"
+
+[[node]]
+id = "stokesErrorNormMatrix_reconstruction_sub"
+source = "elman2014finite, Corollary 4.11, reconstruction in the same affine space"
+
+[[node]]
+id = "stokesVelocityGradientNorm"
+source = "elman2014finite, §4.2.1, (4.14)"
+
+[[node]]
+id = "theorem_4_10"
+source = "elman2014finite, Theorem 4.10, (4.45), spectral proof with explicit uniform constants"
+
+[[node]]
+id = "corollary_4_11"
+source = "elman2014finite, Corollary 4.11"
+
+[[node]]
+id = "remark_4_12"
+source = "elman2014finite, Remark 4.12"
