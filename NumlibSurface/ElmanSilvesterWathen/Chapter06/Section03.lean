@@ -21,7 +21,11 @@ regularity, the homogeneous unit bubble exists uniquely, is nonnegative almost
 everywhere, and has positive mean when the cell is nonempty. Zero extension
 assembles the homogeneous cell spaces into the global bubble space. Testing
 with an extended bubble gives the exact cell residual equation. The two Green
-identities give the local Schur term.
+identities give the local Schur term. On harmonic discrete carriers with
+cellwise constant directional derivatives, wind, and source, the global
+enriched and streamline equations are equivalent. The weights are the
+exact cell unit-bubble means. Conforming triangular $P_1$ spaces with the
+stated element data meet those hypotheses.
 On an interval the unit-load bubble solves the zero-trace weak problem, and eliminating the local
 correction produces the exact coth weight. The uniform piecewise affine stencil
 has the centered recurrence at the effective viscosity.
@@ -30,9 +34,10 @@ has the centered recurrence at the effective viscosity.
 
 * **Equations (6.38)–(6.41)** (reading). The Neumann data are kept in the Galerkin load
   with the factor $\epsilon$ from (6.11). Only the extra streamline test is broken.
-* **Equations (6.29)–(6.35)** (reading). Constant source and wind give a constant
-  residual for affine shapes. A rectangular $Q_1$ directional derivative can vary,
-  as shown by the counterexample to Remark 6.10.
+* **Equations (6.29)–(6.35)** (reading). The scalar weight derivation uses
+  both cellwise constant source and wind for affine shapes. A rectangular
+  $Q_1$ directional derivative can vary even with constant wind, as shown
+  by the counterexample to Remark 6.10.
 * **Equation (6.44)** (reading). For a nonzero frozen wind on an axis-aligned
   rectangle, the streamline length in the footnote is the longest parallel chord.
   The smart parameter has the additional cap $h^2/(16\epsilon)$ and is strictly
@@ -46,10 +51,12 @@ has the centered recurrence at the effective viscosity.
 * Higher-order mesh-uniform inverse constants and geometric estimator constants
   require separate estimates. The higher-order stability theorem takes a local
   inverse bound as input.
-* The global conforming rectangular nodal-space construction and assembly of
-  the condensed nodal equations remain open. The local weak solution is
-  nonnegative almost everywhere. Strict interior pointwise positivity and
-  explicit two-dimensional profiles remain open.
+* Condensation for variable cell residuals or directional derivatives needs
+  the full local residual solve in place of the scalar weight calculation.
+  Strict interior pointwise positivity and explicit two-dimensional profiles
+  remain open.
+* The concrete fitted rectangular nodal carrier still needs a broken-polynomial
+  identification for the streamline formulation of this section.
 -/
 
 open MeasureTheory Set TopologicalSpace SobolevMultiIndex
@@ -1305,15 +1312,11 @@ private theorem integral_bubble_indicator (h : T ≤ Ω) (g : FlowSpace n → �
   rw [integral_indicator T.isOpen.measurableSet,
     Measure.restrict_restrict T.isOpen.measurableSet, inter_eq_left.mpr h]
 
-set_option maxHeartbeats 1000000 in
--- Comparing weak coordinate derivatives across restricted measures takes extra unfolding.
-/-- A global test formed by zero extension yields exactly the cell
-convection–diffusion form with the restricted trial and wind. -/
-theorem convectionDiffusionForm_apply_bubbleExtension (h : T ≤ Ω) (ε : ℝ)
-    (w : Lp (FlowSpace n) ⊤ (μ[Ω])) (u : H[Ω]) (b : H₀[T]) :
-    convectionDiffusionForm Ω ε w u (residualFreeBubbleCellExtension Ω T b) =
-      convectionDiffusionForm T ε (Lp.monoMeasureL (Measure.restrict_mono h le_rfl) w)
-        (restrict₁[h] u) b := by
+set_option maxHeartbeats 700000 in
+-- Pointwise weak gradients must be compared across the restricted measures.
+private theorem dirichletForm_apply_bubbleExtension (h : T ≤ Ω) (u : H[Ω]) (b : H₀[T]) :
+    Elliptic.dirichletForm Ω u (residualFreeBubbleCellExtension Ω T b) =
+      Elliptic.dirichletForm T (restrict₁[h] u) b := by
   let g (x : FlowSpace n) := ∑ i : Fin n,
     weakDeriv u (MultiIndexLE.single i) x * weakDeriv (b : H[T]) (MultiIndexLE.single i) x
   let v := residualFreeBubbleCellExtension Ω T b
@@ -1325,20 +1328,34 @@ theorem convectionDiffusionForm_apply_bubbleExtension (h : T ≤ Ω) (ε : ℝ)
       weakDeriv (restrict₁[h] u) (MultiIndexLE.single i) x =
         weakDeriv u (MultiIndexLE.single i) x :=
     ae_all_iff.mpr fun i => weakDeriv_restrictL h u (MultiIndexLE.single i)
-  have hD : Elliptic.dirichletForm Ω u v = Elliptic.dirichletForm T (restrict₁[h] u) b := by
-    rw [Elliptic.dirichletForm_apply, Elliptic.dirichletForm_apply]
-    calc
-      _ = ∫ x, (T : Set (FlowSpace n)).indicator g x ∂(μ[Ω]) := by
-        apply integral_congr_ae
-        filter_upwards [hd₀] with x hx
-        by_cases hxT : x ∈ (T : Set (FlowSpace n))
-        · rw [indicator_of_mem hxT]
-          exact Finset.sum_congr rfl fun i _ => by rw [hx i, indicator_of_mem hxT]
-        · rw [indicator_of_notMem hxT]
-          exact Finset.sum_eq_zero fun i _ => by rw [hx i, indicator_of_notMem hxT, mul_zero]
-      _ = ∫ x, g x ∂(μ[T]) := integral_bubble_indicator h g
-      _ = _ := integral_congr_ae (hd₁.mono fun x hx => Finset.sum_congr rfl fun i _ => by
-        rw [hx i])
+  rw [Elliptic.dirichletForm_apply, Elliptic.dirichletForm_apply]
+  calc
+    _ = ∫ x, (T : Set (FlowSpace n)).indicator g x ∂(μ[Ω]) := by
+      apply integral_congr_ae
+      filter_upwards [hd₀] with x hx
+      by_cases hxT : x ∈ (T : Set (FlowSpace n))
+      · rw [indicator_of_mem hxT]
+        exact Finset.sum_congr rfl fun i _ => by rw [hx i, indicator_of_mem hxT]
+      · rw [indicator_of_notMem hxT]
+        exact Finset.sum_eq_zero fun i _ => by rw [hx i, indicator_of_notMem hxT, mul_zero]
+    _ = ∫ x, g x ∂(μ[T]) := integral_bubble_indicator h g
+    _ = _ := integral_congr_ae (hd₁.mono fun x hx => Finset.sum_congr rfl fun i _ => by
+      rw [hx i])
+
+set_option maxHeartbeats 1000000 in
+-- Comparing weak coordinate derivatives across restricted measures takes extra unfolding.
+/-- A global test formed by zero extension yields exactly the cell
+convection–diffusion form with the restricted trial and wind. -/
+theorem convectionDiffusionForm_apply_bubbleExtension (h : T ≤ Ω) (ε : ℝ)
+    (w : Lp (FlowSpace n) ⊤ (μ[Ω])) (u : H[Ω]) (b : H₀[T]) :
+    convectionDiffusionForm Ω ε w u (residualFreeBubbleCellExtension Ω T b) =
+      convectionDiffusionForm T ε (Lp.monoMeasureL (Measure.restrict_mono h le_rfl) w)
+        (restrict₁[h] u) b := by
+  let v := residualFreeBubbleCellExtension Ω T b
+  have hd₁ : ∀ᵐ x ∂μ[T], ∀ i : Fin n,
+      weakDeriv (restrict₁[h] u) (MultiIndexLE.single i) x =
+        weakDeriv u (MultiIndexLE.single i) x :=
+    ae_all_iff.mpr fun i => weakDeriv_restrictL h u (MultiIndexLE.single i)
   let wT : Lp (FlowSpace n) ⊤ (μ[T]) :=
     Lp.monoMeasureL (Measure.restrict_mono h le_rfl) w
   let q (x : FlowSpace n) := ⟪w x, gradFn u x⟫_ℝ * fn (b : H[T]) x
@@ -1363,7 +1380,58 @@ theorem convectionDiffusionForm_apply_bubbleExtension (h : T ≤ Ω) (ε : ℝ)
           rw [gradFn_apply, gradFn_apply, hx i]
         dsimp [q]
         rw [he, hw]
-  rw [convectionDiffusionForm_apply, convectionDiffusionForm_apply, hD, hC]
+  rw [convectionDiffusionForm_apply, convectionDiffusionForm_apply,
+    dirichletForm_apply_bubbleExtension h u b, hC]
+
+set_option maxHeartbeats 850000 in
+-- The proof compares the global and restricted weak gradients.
+/-- The global form with an extended bubble in its trial slot is the local
+form against the restriction of the global test. This direction uses support
+of the weak derivatives and permits wind jumps across cells. -/
+theorem convectionDiffusionForm_bubbleExtension_apply (h : T ≤ Ω) (ε : ℝ)
+    (w : Lp (FlowSpace n) ⊤ (μ[Ω])) (b : H₀[T]) (v : H[Ω]) :
+    convectionDiffusionForm Ω ε w (residualFreeBubbleCellExtension Ω T b) v =
+      convectionDiffusionForm T ε (Lp.monoMeasureL (Measure.restrict_mono h le_rfl) w)
+        b (restrict₁[h] v) := by
+  let z := residualFreeBubbleCellExtension Ω T b
+  let wT : Lp (FlowSpace n) ⊤ (μ[T]) := Lp.monoMeasureL (Measure.restrict_mono h le_rfl) w
+  have hD : Elliptic.dirichletForm Ω z v = Elliptic.dirichletForm T b (restrict₁[h] v) := by
+    rw [show Elliptic.dirichletForm Ω z v = Elliptic.dirichletForm Ω v z from
+      by simpa using (Elliptic.dirichletForm_isHermitian Ω) z v,
+      show Elliptic.dirichletForm T b (restrict₁[h] v) =
+        Elliptic.dirichletForm T (restrict₁[h] v) b from
+      by simpa using (Elliptic.dirichletForm_isHermitian T) (b : H[T]) (restrict₁[h] v)]
+    exact dirichletForm_apply_bubbleExtension h v b
+  rw [convectionDiffusionForm_apply, convectionDiffusionForm_apply, hD]
+  congr 1
+  rw [convectionForm_apply, convectionForm_apply]
+  let q (x : FlowSpace n) := ⟪w x, gradFn (b : H[T]) x⟫_ℝ * fn v x
+  have hd : ∀ᵐ x ∂μ[Ω], ∀ i : Fin n,
+      weakDeriv z (MultiIndexLE.single i) x =
+        (T : Set (FlowSpace n)).indicator (weakDeriv (b : H[T]) (MultiIndexLE.single i)) x :=
+    ae_all_iff.mpr fun i => weakDeriv_residualFreeBubbleCellExtension b i
+  calc
+    _ = ∫ x, (T : Set (FlowSpace n)).indicator q x ∂(μ[Ω]) := by
+      apply integral_congr_ae
+      filter_upwards [hd] with x hx
+      change ⟪w x, gradFn z x⟫_ℝ * fn v x = _
+      by_cases hxT : x ∈ (T : Set (FlowSpace n))
+      · have hg : gradFn z x = gradFn (b : H[T]) x := by
+          ext i
+          rw [gradFn_apply, gradFn_apply, hx i, indicator_of_mem hxT]
+        rw [hg, indicator_of_mem hxT]
+      · have hg : gradFn z x = 0 := by
+          ext i
+          simp only [gradFn_apply, hx i, indicator_of_notMem hxT, PiLp.zero_apply]
+        rw [hg, inner_zero_right, zero_mul, indicator_of_notMem hxT]
+    _ = ∫ x, q x ∂(μ[T]) := integral_bubble_indicator h q
+    _ = _ := by
+      have hw : (wT : FlowSpace n → FlowSpace n) =ᵐ[μ[T]] w := Lp.coeFn_monoMeasureL _ _
+      refine integral_congr_ae ?_
+      filter_upwards [hw.symm, (fn_restrictL h v).symm] with x hx hv
+      change ⟪w x, gradFn (b : H[T]) x⟫_ℝ * fn v x =
+          ⟪wT x, gradFn (b : H[T]) x⟫_ℝ * fn (restrict₁[h] v) x
+      rw [hx, hv]
 
 /-- The volume load of a zero-extended test is exactly its cell load. -/
 theorem load_apply_bubbleExtension (h : T ≤ Ω) (f : L²[Ω]) (b : H₀[T]) :
@@ -1524,6 +1592,562 @@ theorem residualFreeBubbleSpace_disjoint_of_zeroLaplacian
 
 end DisjointEnrichment
 
+
+section BubbleCondensation
+
+variable {d : ℕ} {Ω : Opens (FlowSpace (d + 1))} {σ : Measure (FlowSpace (d + 1))}
+  {E : Type*}
+
+local notation "H₀[" T "]" => SobolevEuclideanZero _ 1 2 T
+local notation "lower[" T "]" =>
+  (toLowerOrderL ℝ (OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin _) ℝ)) 2 T volume
+    (by decide : (1 : ℕ) ≤ 2))
+
+/-- Constant volume data on a bounded cell, in the cell's own $L^2$ space. -/
+noncomputable def residualFreeCellConstant {n : ℕ} {T : Opens (FlowSpace n)}
+    (G : BoundaryData T) (r : ℝ) : L²[T] :=
+  letI := G.isFiniteMeasure_volume_restrict
+  Lp.const 2 μ[T] r
+
+private theorem residualFreeCellConstant_sub {n : ℕ} {T : Opens (FlowSpace n)}
+    (G : BoundaryData T) (r s : ℝ) :
+    residualFreeCellConstant G (r - s) = residualFreeCellConstant G r -
+      residualFreeCellConstant G s := by
+  let := G.isFiniteMeasure_volume_restrict
+  apply Lp.ext
+  refine (Lp.coeFn_const (p := 2) μ[T] (r - s)).trans ?_
+  refine .trans ?_ (Lp.coeFn_sub (residualFreeCellConstant G r) (residualFreeCellConstant G s)).symm
+  exact (Lp.coeFn_const (p := 2) μ[T] r).sub (Lp.coeFn_const (p := 2) μ[T] s) |>.symm
+
+private theorem residualFreeCellConstant_smul {n : ℕ} {T : Opens (FlowSpace n)}
+    (G : BoundaryData T) (r : ℝ) :
+    residualFreeCellConstant G r = r • residualFreeCellConstant G 1 := by
+  let := G.isFiniteMeasure_volume_restrict
+  apply Lp.ext
+  refine (Lp.coeFn_const (p := 2) μ[T] r).trans ?_
+  refine .trans ?_ (Lp.coeFn_smul r (residualFreeCellConstant G 1)).symm
+  filter_upwards [Lp.coeFn_const (p := 2) μ[T] (1 : ℝ)] with x hx
+  change r = r * Lp.const 2 μ[T] (1 : ℝ) x
+  rw [hx]
+  simp
+
+private theorem inner_residualFreeCellConstant {n : ℕ} {T : Opens (FlowSpace n)}
+    (G : BoundaryData T) (r s : ℝ) :
+    ⟪residualFreeCellConstant G r, residualFreeCellConstant G s⟫_ℝ =
+      r * s * (μ[T]).real univ := by
+  let := G.isFiniteMeasure_volume_restrict
+  rw [L2.inner_eq_integral_mul]
+  change (∫ x, Lp.const 2 μ[T] r x * Lp.const 2 μ[T] s x ∂μ[T]) = _
+  calc
+    _ = ∫ _ : FlowSpace n, r * s ∂μ[T] := integral_congr_ae
+      ((Lp.coeFn_const (p := 2) μ[T] r).mul (Lp.coeFn_const (p := 2) μ[T] s))
+    _ = _ := by rw [integral_const, smul_eq_mul, mul_comm]
+
+/-- The local hypotheses for exact residual-free bubble condensation. The
+carrier is conforming and has compatible broken $H^2$ restrictions. Its cell
+Laplacian vanishes and its streamline derivatives are constant on each
+cell. The wind and source can change across interfaces. No global wind
+regularity is required for this elimination. -/
+structure ResidualFreeBubbleCells {d : ℕ} {Ω : Opens (FlowSpace (d + 1))}
+    {σ : Measure (FlowSpace (d + 1))} {E : Type*}
+    (M : Chapter01.PoissonElementPartition Ω σ E) {X : Submodule ℝ H[Ω]}
+    (B : StreamlineBrokenH2 M X) (w : Lp (FlowSpace (d + 1)) ⊤ μ[Ω]) (f : L²[Ω]) where
+  boundary : ∀ e, BoundaryData (M.cell e)
+  traceFamily : ∀ e, (boundary e).TraceFamily
+  smoothDensity : ∀ e, SobolevEuclidean.HasSmoothDensity (d + 1) 2 (M.cell e)
+  windValue : E → FlowSpace (d + 1)
+  wind_eq : ∀ e, streamlineCellWind M w e =
+    closureWindLp (boundary e) (W := fun _ => windValue e) continuousOn_const
+  sourceValue : E → ℝ
+  source_eq : ∀ e, streamlineCellSource M f e =
+    residualFreeCellConstant (boundary e) (sourceValue e)
+  directionalValue : E → X → ℝ
+  directional_eq : ∀ e (v : X), streamlineCellDerivative M w e v =
+    residualFreeCellConstant (boundary e) (directionalValue e v)
+  laplacian_zero : ∀ e (v : X), streamlineCellLaplacian B e v = 0
+
+variable {M : Chapter01.PoissonElementPartition Ω σ E} {X : Submodule ℝ H[Ω]}
+  {B : StreamlineBrokenH2 M X}
+  {w : Lp (FlowSpace (d + 1)) ⊤ μ[Ω]} {f : L²[Ω]}
+  (C : ResidualFreeBubbleCells M B w f) {ε : ℝ} (hε : 0 < ε)
+
+private theorem div_constant (a : FlowSpace (d + 1)) :
+    EuclideanSpace.div (fun _ => a) = 0 := by
+  funext x
+  simp [EuclideanSpace.div]
+
+set_option maxHeartbeats 1500000 in
+-- The restricted constant wind and cell measure elaborate together.
+/-- Each cell admits a unique homogeneous weak solution with unit body force. -/
+theorem ResidualFreeBubbleCells.existsUnique_unitBubble (hε : 0 < ε) (e : E) :
+    ∃! b : H₀[M.cell e], ∀ c : H₀[M.cell e],
+      convectionDiffusionForm (M.cell e) ε (streamlineCellWind M w e) b c =
+        Elliptic.load (M.cell e) (residualFreeCellConstant (C.boundary e) 1) c := by
+  rw [C.wind_eq]
+  exact existsUnique_residualFreeUnitBubble (C.traceFamily e) (C.smoothDensity e)
+    continuousOn_const (ContDiffOnClosure.const (C.windValue e))
+    (by rw [div_constant]) hε
+
+/-- The weak unit-load bubble in (6.30) on a physical cell. -/
+noncomputable def ResidualFreeBubbleCells.unitBubble (hε : 0 < ε) (e : E) : H₀[M.cell e] :=
+  (C.existsUnique_unitBubble hε e).exists.choose
+
+/-- Equation (6.34). The weight is the average of the exact local unit bubble. -/
+noncomputable def ResidualFreeBubbleCells.weight (hε : 0 < ε) (e : E) : ℝ :=
+  residualFreeBubbleParameter (C.unitBubble hε e : H[M.cell e])
+
+/-- Equation (6.29). A cell's residual amplitude scales its unit bubble. -/
+noncomputable def ResidualFreeBubbleCells.correction (hε : 0 < ε) (u : X) (e : E) : H₀[M.cell e] :=
+  (C.sourceValue e - C.directionalValue e u) • C.unitBubble hε e
+
+private theorem unitBubble_equation (e : E) (c : H₀[M.cell e]) :
+    convectionDiffusionForm (M.cell e) ε (streamlineCellWind M w e) (C.unitBubble hε e) c =
+      Elliptic.load (M.cell e) (residualFreeCellConstant (C.boundary e) 1) c :=
+  (C.existsUnique_unitBubble hε e).exists.choose_spec c
+
+set_option maxHeartbeats 1500000 in
+-- The chosen cell bubble is elaborated in the local positivity theorem.
+/-- The exact cell weight is strictly positive on each nonempty cell. -/
+theorem ResidualFreeBubbleCells.weight_pos (e : E)
+    (he : (M.cell e : Set (FlowSpace (d + 1))).Nonempty) :
+    0 < C.weight hε e := by
+  apply residualFreeBubbleParameter_pos (C.traceFamily e) (C.smoothDensity e) he
+    (W := fun _ => C.windValue e) continuousOn_const (ContDiffOnClosure.const (C.windValue e))
+    (by rw [div_constant]) hε (C.unitBubble hε e)
+  intro c
+  rw [← C.wind_eq e]
+  exact unitBubble_equation C hε e c
+
+private theorem correction_equation (u : X) (e : E) (c : H₀[M.cell e]) :
+    convectionDiffusionForm (M.cell e) ε (streamlineCellWind M w e) (C.correction hε u e) c =
+      Elliptic.load (M.cell e) (residualFreeCellConstant (C.boundary e)
+        (C.sourceValue e - C.directionalValue e u)) c := by
+  unfold ResidualFreeBubbleCells.correction
+  simp only [Submodule.coe_smul, map_smul, smul_apply, unitBubble_equation]
+  rw [residualFreeCellConstant_smul (C.boundary e) (C.sourceValue e - C.directionalValue e u),
+    Elliptic.load_smul]
+  rfl
+
+private theorem condensation_residual_constant (u : X) (e : E) :
+    streamlineCellSource M f e - streamlineCellDerivative M w e u =
+      residualFreeCellConstant (C.boundary e) (C.sourceValue e - C.directionalValue e u) := by
+  rw [C.source_eq, C.directional_eq, residualFreeCellConstant_sub]
+
+
+include C in
+set_option maxHeartbeats 1500000 in
+-- The lower-order cell restriction must be identified in Green’s identity.
+private theorem nodal_apply_cellBubble (u : X) (e : E) (c : H₀[M.cell e]) :
+    convectionDiffusionForm (M.cell e) ε (streamlineCellWind M w e)
+        (Chapter01.poissonCellRestriction M e (u : H[Ω])) c =
+      Elliptic.load (M.cell e) (streamlineCellDerivative M w e u) c := by
+  let v := Chapter01.poissonCellRestriction M e (u : H[Ω])
+  have hD : Elliptic.dirichletForm (M.cell e) v c = 0 := by
+    rw [show v = lower[M.cell e] (B.cellH2 e u) from (B.compatible e u).symm,
+      dirichletForm_apply_bubble (C.traceFamily e)]
+    change Elliptic.load (M.cell e) (-streamlineCellLaplacian B e u) c = _
+    rw [C.laplacian_zero, neg_zero, Elliptic.load_apply_inner, inner_zero_left]
+  rw [convectionDiffusionForm_apply, hD, mul_zero, zero_add, convectionForm_apply_inner,
+    Elliptic.load_apply_inner, ← fnL_eq_weakDeriv_zero]
+  rfl
+
+set_option maxHeartbeats 1500000 in
+-- The uniqueness proof combines the two local Sobolev solutions.
+/-- Equation (6.29) follows from the weak cell residual equation and uniqueness
+of the local homogeneous problem. -/
+theorem residualFreeBubble_eq_localSolution (u : X) (e : E) (b : H₀[M.cell e])
+    (hb : ∀ c : H₀[M.cell e],
+      convectionDiffusionForm (M.cell e) ε (streamlineCellWind M w e) b c =
+        Elliptic.load (M.cell e)
+          (streamlineCellSource M f e - streamlineCellDerivative M w e u) c) :
+    b = C.correction hε u e := by
+  let a := convectionDiffusionForm (M.cell e) ε (streamlineCellWind M w e)
+  let z := b - C.correction hε u e
+  have hz (c : H₀[M.cell e]) : a z c = 0 := by
+    change a ((b : H[M.cell e]) - C.correction hε u e) c = 0
+    rw [map_sub, sub_apply, hb c, condensation_residual_constant C, correction_equation C hε,
+      sub_self]
+  have hunit (c : H₀[M.cell e]) :
+      a (C.unitBubble hε e + z : H₀[M.cell e]) c =
+        Elliptic.load (M.cell e) (residualFreeCellConstant (C.boundary e) 1) c := by
+    change a ((C.unitBubble hε e : H[M.cell e]) + z) c = _
+    rw [map_add, add_apply, hz c, add_zero]
+    exact unitBubble_equation C hε e c
+  obtain ⟨D, _, huniq⟩ := C.existsUnique_unitBubble hε e
+  have he := (huniq _ hunit).trans (huniq _ (unitBubble_equation C hε e)).symm
+  have hz₀ : z = 0 := add_left_cancel (show C.unitBubble hε e + z = C.unitBubble hε e + 0 by
+    rw [add_zero]
+    exact he)
+  exact sub_eq_zero.mp hz₀
+
+set_option maxHeartbeats 1500000 in
+-- The two cell Sobolev orders and the directional pairing elaborate together.
+private theorem correction_schur_cell (u v : X) (e : E) :
+    convectionDiffusionForm (M.cell e) ε (streamlineCellWind M w e)
+      (C.correction hε u e) (Chapter01.poissonCellRestriction M e (v : H[Ω])) =
+      - (C.weight hε e * ⟪streamlineCellSource M f e - streamlineCellDerivative M w e u,
+        streamlineCellDerivative M w e v⟫_ℝ) := by
+  have hq : windDerivative (M.cell e) (streamlineCellWind M w e)
+        (lower[M.cell e] (B.cellH2 e v)) =
+      residualFreeCellConstant (C.boundary e) (C.directionalValue e v) := by
+    rw [B.compatible e v]
+    exact C.directional_eq e v
+  rw [← B.compatible e v, C.wind_eq e, ResidualFreeBubbleCells.correction, Submodule.coe_smul]
+  have he := residualFreeBubble_localSchur (C.traceFamily e) (C.smoothDensity e)
+    (W := fun _ => C.windValue e) continuousOn_const (ContDiffOnClosure.const (C.windValue e))
+    (by rw [div_constant]) (C.unitBubble hε e) (B.cellH2 e v) (C.laplacian_zero e v)
+    ε (C.sourceValue e - C.directionalValue e u) (C.directionalValue e v)
+    (by rw [← C.wind_eq]; exact hq)
+  rw [he, condensation_residual_constant C, C.directional_eq, inner_residualFreeCellConstant]
+  unfold ResidualFreeBubbleCells.weight
+  ring
+
+variable [Fintype E]
+
+set_option maxHeartbeats 1500000 in
+-- The finite sum uses the cell-dependent extension spaces.
+private theorem correction_schur_global (u v : X) :
+    convectionDiffusionForm Ω ε w (residualFreeBubbleAssembly M (C.correction hε u)) v =
+      -∑ e, C.weight hε e * ⟪streamlineCellSource M f e - streamlineCellDerivative M w e u,
+        streamlineCellDerivative M w e v⟫_ℝ := by
+  classical
+  rw [residualFreeBubbleAssembly_apply, map_sum, sum_apply, ← Finset.sum_neg_distrib]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  rw [convectionDiffusionForm_bubbleExtension_apply (M.cell_le e)]
+  exact correction_schur_cell C hε u v e
+
+set_option maxHeartbeats 1500000 in
+-- The condensed form is evaluated on the conforming carrier subtype.
+/-- For the harmonic carrier, the form with the exact bubble means adds
+only the streamline derivative pairings, as on the left of (6.35). -/
+theorem streamlineDiffusion_bubbleWeight_form_apply (u v : X) :
+    streamlineDiffusionForm M B ε w (C.weight hε) u v =
+      convectionDiffusionForm Ω ε w u v +
+        ∑ e, C.weight hε e *
+          ⟪streamlineCellDerivative M w e u, streamlineCellDerivative M w e v⟫_ℝ := by
+  rw [streamlineDiffusionForm_apply]
+  simp only [streamlineCellOperator, sub_apply, ContinuousLinearMap.comp_apply, smul_apply,
+    C.laplacian_zero, smul_zero, sub_zero, Submodule.subtypeL_apply]
+
+set_option maxHeartbeats 1500000 in
+-- Both forms must be unfolded on the same carrier and measure.
+/-- The nodal rows of the enriched problem become (6.35). The unit-bubble
+average multiplies the whole residual pairing, with the original weak load
+carried through unchanged. -/
+theorem residualFreeBubble_condensedRow
+    (traceN : H[Ω] →L[ℝ] Lp ℝ 2 σ) (g : Lp ℝ 2 σ) (u v : X) :
+    convectionDiffusionForm Ω ε w ((u : H[Ω]) +
+      residualFreeBubbleAssembly M (C.correction hε u)) v -
+      convectionDiffusionLoad Ω ε traceN f g v =
+    streamlineDiffusionForm M B ε w (C.weight hε) u v -
+      streamlineDiffusionLoad M ε w (C.weight hε) traceN g f v := by
+  rw [map_add, add_apply, correction_schur_global C hε,
+    streamlineDiffusion_bubbleWeight_form_apply, streamlineDiffusionLoad_apply]
+  simp only [inner_sub_left, mul_sub, Finset.sum_sub_distrib]
+  ring
+
+variable (traceN : H[Ω] →L[ℝ] Lp ℝ 2 σ) (g : Lp ℝ 2 σ)
+  (htraceN : ∀ z ∈ SobolevEuclideanZero (d + 1) 1 2 Ω, traceN z = 0)
+
+include C htraceN in
+set_option maxHeartbeats 1500000 in
+-- The global and local forms use distinct Sobolev spaces.
+private theorem assembledCellTest_iff (u : X) (b : ∀ e, H₀[M.cell e]) (e : E)
+    (c : H₀[M.cell e]) :
+    convectionDiffusionForm Ω ε w ((u : H[Ω]) + residualFreeBubbleAssembly M b)
+        (residualFreeBubbleCellExtension Ω (M.cell e) c) =
+      convectionDiffusionLoad Ω ε traceN f g (residualFreeBubbleCellExtension Ω (M.cell e) c) ↔
+    convectionDiffusionForm (M.cell e) ε (streamlineCellWind M w e) (b e) c =
+      Elliptic.load (M.cell e) (streamlineCellSource M f e - streamlineCellDerivative M w e u) c := by
+  let z := residualFreeBubbleCellExtension Ω (M.cell e) c
+  let U := (u : H[Ω]) + residualFreeBubbleAssembly M b
+  let a := convectionDiffusionForm (M.cell e) ε (streamlineCellWind M w e)
+  let uT := Chapter01.poissonCellRestriction M e (u : H[Ω])
+  have hR : Chapter01.poissonCellRestriction M e U = uT + (b e : H[M.cell e]) := by
+    simp only [U, map_add, residualFreeBubbleAssembly_restrict, uT]
+  have hA : convectionDiffusionForm Ω ε w U z = a uT c + a (b e) c := by
+    have he := convectionDiffusionForm_apply_bubbleExtension (M.cell_le e) ε w U c
+    change convectionDiffusionForm Ω ε w U z = a (Chapter01.poissonCellRestriction M e U) c at he
+    simpa only [hR, map_add, add_apply] using he
+  have hz : traceN z = 0 := htraceN z (residualFreeBubbleCellExtension_mem_zero (M.cell_le e) c)
+  have hL : convectionDiffusionLoad Ω ε traceN f g z =
+      Elliptic.load (M.cell e) (streamlineCellSource M f e) c := by
+    rw [convectionDiffusionLoad_apply, hz, inner_zero_right, mul_zero, add_zero]
+    exact load_apply_bubbleExtension (M.cell_le e) f c
+  change convectionDiffusionForm Ω ε w U z = _ ↔ a (b e) c = _
+  rw [hA, hL, Elliptic.load_sub]
+  have hN : a uT c = Elliptic.load (M.cell e) (streamlineCellDerivative M w e u) c :=
+    nodal_apply_cellBubble C (ε := ε) u e c
+  rw [hN]
+  constructor <;> intro h <;> linarith only [h]
+
+private theorem linearMap_eq_on_sup {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (A L : V →ₗ[ℝ] ℝ) (P Q : Submodule ℝ V)
+    (hP : ∀ v ∈ P, A v = L v) (hQ : ∀ v ∈ Q, A v = L v) :
+    ∀ v ∈ P ⊔ Q, A v = L v := by
+  intro v hv
+  obtain ⟨p, hp, q, hq, rfl⟩ := Submodule.mem_sup.mp hv
+  rw [map_add, map_add, hP p hp, hQ q hq]
+
+include htraceN in
+set_option maxHeartbeats 1500000 in
+-- The affine trial condition and both families of test functions elaborate together.
+/-- For a prescribed admissible nodal trial, a pair solves the enriched
+equations exactly when the nodal part solves the condensed equations and
+the bubbles are the reconstructed local corrections. -/
+theorem streamlineDiffusion_iff_enrichedBubbleReconstruction
+    (S : Submodule ℝ X) (lift u : X) (hu : u - lift ∈ S)
+    (b : ∀ e, H₀[M.cell e]) :
+    IsConvectionDiffusionGalerkin (convectionDiffusionForm Ω ε w)
+      (convectionDiffusionLoad Ω ε traceN f g)
+      (S.map X.subtype ⊔ residualFreeBubbleSpace M) (lift : H[Ω])
+      ((u : H[Ω]) + residualFreeBubbleAssembly M b) ↔
+    IsConvectionDiffusionGalerkin (streamlineDiffusionForm M B ε w (C.weight hε))
+        (streamlineDiffusionLoad M ε w (C.weight hε) traceN g f) S lift u ∧
+      b = C.correction hε u := by
+  let A := convectionDiffusionForm Ω ε w ((u : H[Ω]) + residualFreeBubbleAssembly M b)
+  let L := convectionDiffusionLoad Ω ε traceN f g
+  let P := S.map X.subtype
+  let Q := residualFreeBubbleSpace M
+  have hrow (hb : b = C.correction hε u) (v : X) :
+      A v = L v ↔
+        streamlineDiffusionForm M B ε w (C.weight hε) u v =
+          streamlineDiffusionLoad M ε w (C.weight hε) traceN g f v := by
+    have hr := residualFreeBubble_condensedRow C hε traceN g u v
+    rw [← hb] at hr
+    change A v - L v = _ at hr
+    rw [← sub_eq_zero, hr, sub_eq_zero]
+  have hCell (e : E) (v : H₀[M.cell e]) :
+      A (residualFreeBubbleCellExtension Ω (M.cell e) v) =
+          L (residualFreeBubbleCellExtension Ω (M.cell e) v) ↔
+        convectionDiffusionForm (M.cell e) ε (streamlineCellWind M w e) (b e) v =
+          Elliptic.load (M.cell e)
+            (streamlineCellSource M f e - streamlineCellDerivative M w e u) v :=
+    assembledCellTest_iff C traceN g htraceN u b e v
+  constructor
+  · intro h
+    have ht : ∀ v ∈ P ⊔ Q, A v = L v := h.2
+    have hb : b = C.correction hε u := by
+      funext e
+      apply residualFreeBubble_eq_localSolution C hε
+      intro v
+      exact (hCell e v).mp (ht _ (Submodule.mem_sup_right
+        (residualFreeBubbleCellExtension_mem_space M e v)))
+    refine ⟨⟨hu, fun v hv => (hrow hb v).mp (ht v (Submodule.mem_sup_left ?_))⟩, hb⟩
+    exact ⟨v, hv, rfl⟩
+  · rintro ⟨h, hb⟩
+    have hm : ((u : H[Ω]) - lift) ∈ P := ⟨u - lift, hu, rfl⟩
+    have hm' : residualFreeBubbleAssembly M b ∈ Q := ⟨b, rfl⟩
+    have hGal : ((u : H[Ω]) + residualFreeBubbleAssembly M b) - lift ∈ P ⊔ Q := by
+      rw [add_sub_right_comm]
+      exact Submodule.add_mem_sup hm hm'
+    refine ⟨hGal, linearMap_eq_on_sup A.toLinearMap L.toLinearMap P Q ?_ ?_⟩
+    · intro v hv
+      obtain ⟨v, hvS, rfl⟩ := Submodule.mem_map.mp hv
+      exact (hrow hb v).mpr (h.2 v hvS)
+    · intro v hv
+      obtain ⟨c, rfl⟩ := hv
+      change A (residualFreeBubbleAssembly M c) = L (residualFreeBubbleAssembly M c)
+      let z (e : E) := residualFreeBubbleCellExtension Ω (M.cell e) (c e)
+      have hc : residualFreeBubbleAssembly M c = ∑ e, z e :=
+        residualFreeBubbleAssembly_apply M c
+      have hz (e : E) : A (z e) = L (z e) := by
+        apply (hCell e (c e)).mpr
+        have he : b e = C.correction hε u e := congrFun hb e
+        let Aₑ (t : H₀[M.cell e]) :=
+          convectionDiffusionForm (M.cell e) ε (streamlineCellWind M w e)
+            (t : H[M.cell e]) (c e : H[M.cell e])
+        let Lₑ (r : L²[M.cell e]) := Elliptic.load (M.cell e) r (c e : H[M.cell e])
+        exact (congrArg Aₑ he).trans ((correction_equation C hε u e (c e)).trans
+          (congrArg Lₑ (condensation_residual_constant C u e).symm))
+      calc
+        _ = A (∑ e, z e) := congrArg (fun x : H[Ω] => A x) hc
+        _ = ∑ e, A (z e) := map_sum A z Finset.univ
+        _ = ∑ e, L (z e) := Finset.sum_congr rfl fun e _ => hz e
+        _ = L (∑ e, z e) := (map_sum L z Finset.univ).symm
+        _ = _ := congrArg (fun x : H[Ω] => L x) hc.symm
+
+include C in
+set_option maxHeartbeats 1500000 in
+-- The carrier and assembly maps are used together in the subtype equality.
+private theorem bubbleNodal_unique {u v : X} {b c : ∀ e, H₀[M.cell e]}
+    (he : (u : H[Ω]) + residualFreeBubbleAssembly M b =
+      (v : H[Ω]) + residualFreeBubbleAssembly M c) : u = v := by
+  have hdis := residualFreeBubbleSpace_disjoint_of_zeroLaplacian M B C.laplacian_zero
+    C.boundary C.traceFamily
+  let Ub := residualFreeBubbleAssembly M b
+  let Vc := residualFreeBubbleAssembly M c
+  have hz : (u : H[Ω]) - v = Vc - Ub := by
+    calc
+      _ = ((u : H[Ω]) + Ub) - ((v : H[Ω]) + Ub) := by abel
+      _ = _ := by rw [show (u : H[Ω]) + Ub = v + Vc from he]; abel
+  have hX : (u : H[Ω]) - v ∈ X := X.sub_mem u.property v.property
+  have hb : (u : H[Ω]) - v ∈ residualFreeBubbleSpace M := by
+    rw [hz]
+    exact Submodule.sub_mem _ ⟨c, rfl⟩ ⟨b, rfl⟩
+  exact Subtype.ext (sub_eq_zero.mp (Submodule.disjoint_def.mp hdis _ hX hb))
+
+include htraceN in
+set_option maxHeartbeats 1500000 in
+-- The enriched affine decomposition passes between the carrier and ambient space.
+private theorem bubbleElimination_aux (S : Submodule ℝ X) (lift : X) (U : H[Ω]) :
+    IsConvectionDiffusionGalerkin (convectionDiffusionForm Ω ε w)
+      (convectionDiffusionLoad Ω ε traceN f g)
+      (S.map X.subtype ⊔ residualFreeBubbleSpace M) (lift : H[Ω]) U ↔
+    ∃! u : X, IsConvectionDiffusionGalerkin (streamlineDiffusionForm M B ε w (C.weight hε))
+        (streamlineDiffusionLoad M ε w (C.weight hε) traceN g f) S lift u ∧
+      U = (u : H[Ω]) + residualFreeBubbleAssembly M (C.correction hε u) := by
+  constructor
+  · intro h
+    have hm : U - (lift : H[Ω]) ∈ S.map X.subtype ⊔ residualFreeBubbleSpace M := h.1
+    obtain ⟨s, hs, b, ⟨c, rfl⟩, he⟩ := Submodule.mem_sup.mp hm
+    obtain ⟨s, hsS, rfl⟩ := Submodule.mem_map.mp hs
+    let u := lift + s
+    have hu : u - lift ∈ S := by simpa [u] using hsS
+    have hU : U = (u : H[Ω]) + residualFreeBubbleAssembly M c := by
+      change (s : H[Ω]) + residualFreeBubbleAssembly M c = U - (lift : H[Ω]) at he
+      rw [show (u : H[Ω]) = (lift : H[Ω]) + s by rfl, add_assoc, he]
+      abel
+    have hg := (streamlineDiffusion_iff_enrichedBubbleReconstruction C hε traceN g htraceN S lift
+      u hu c).mp (hU ▸ h)
+    rw [hg.2] at hU
+    exact ⟨u, ⟨hg.1, hU⟩, fun v hv => bubbleNodal_unique C (hv.2.symm.trans hU)⟩
+  · rintro ⟨u, ⟨hu, rfl⟩, _⟩
+    exact (streamlineDiffusion_iff_enrichedBubbleReconstruction C hε traceN g htraceN S lift
+      u hu.1 (C.correction hε u)).mpr ⟨hu, rfl⟩
+
+set_option maxHeartbeats 1500000 in
+-- The natural trace measure is identified with the partition boundary measure.
+/-- **Equations (6.34)–(6.35)** of [elman2014finite]. An enriched conforming
+Galerkin solution is exactly the reconstruction of a unique streamline
+solution for the weights given by the cell unit-bubble means. Uniqueness
+here is the uniqueness of the nodal part of that enriched function.
+The trace in the natural load is the physical Sobolev trace. -/
+theorem streamlineDiffusion_eq_bubbleElimination
+    {G : BoundaryData Ω} (F : G.TraceFamily) (ΓN : Set (FlowSpace (d + 1)))
+    (M : Chapter01.PoissonElementPartition Ω (G.σ.restrict ΓN) E)
+    {X : Submodule ℝ H[Ω]} {B : StreamlineBrokenH2 M X}
+    {w : Lp (FlowSpace (d + 1)) ⊤ μ[Ω]} {f : L²[Ω]}
+    (C : ResidualFreeBubbleCells M B w f) {ε : ℝ} (hε : 0 < ε)
+    (g : Lp ℝ 2 (G.σ.restrict ΓN)) (S : Submodule ℝ X) (lift : X) (U : H[Ω]) :
+    let traceN := Chapter01.poissonBoundaryTrace F ΓN
+    IsConvectionDiffusionGalerkin (convectionDiffusionForm Ω ε w)
+      (convectionDiffusionLoad Ω ε traceN f g)
+      (S.map X.subtype ⊔ residualFreeBubbleSpace M) (lift : H[Ω]) U ↔
+    ∃! u : X, IsConvectionDiffusionGalerkin (streamlineDiffusionForm M B ε w (C.weight hε))
+        (streamlineDiffusionLoad M ε w (C.weight hε) traceN g f) S lift u ∧
+      U = (u : H[Ω]) + residualFreeBubbleAssembly M (C.correction hε u) := by
+  apply bubbleElimination_aux C hε
+  intro z hz
+  simp [Chapter01.poissonBoundaryTrace, F.traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top hz]
+
+end BubbleCondensation
+
+
+section TriangularBubbleCondensation
+
+open MvPolynomial EuclideanSpace
+
+local notation "V" => FlowSpace 2
+
+variable {Ω : Opens V} {σ : Measure V}
+
+private theorem triangleP1_cell_gradFn_ae_const (mesh : Triangulation Ω)
+    (e : mesh.elems) {T : Opens V} (hT : T ≤ Ω) (hcell : T = mesh.Kopens e)
+    (v : mesh.polySpace 2 1) :
+    ∃ a : V, gradFn (restrictL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 volume
+      hT (v : H[Ω])) =ᵐ[μ[T]] fun _ => a := by
+  obtain ⟨p, hp, hrep⟩ := triangulationP1_cell_rep mesh e v
+  let b := (basisFun (Fin 2) ℝ).toBasis
+  let u : H[T] := restrictL ℝ b 1 2 volume hT (v : H[Ω])
+  have hrepT : fn (v : H[Ω]) =ᵐ[μ[T]] fun x => eval (fun i => x i) p := by
+    rw [hcell]
+    exact hrep
+  have hu : fn u =ᵐ[μ[T]] evalBasis b p :=
+    ((fn_restrictL hT (v : H[Ω])).trans hrepT).mono
+      fun x hx => hx.trans (evalBasis_basisFun p x).symm
+  let a : V := WithLp.toLp 2 fun i => (pderiv i p).coeff 0
+  refine ⟨a, ?_⟩
+  have h (i : Fin 2) :
+      (weakDeriv u (MultiIndexLE.single i) : V → ℝ) =ᵐ[μ[T]] fun _ => a i := by
+    have hdeg : (pderiv i p).totalDegree ≤ 0 :=
+      (totalDegree_pderiv_le i p).trans (Nat.sub_le_sub_right hp 1)
+    have hconst := totalDegree_eq_zero_iff_eq_C.mp (Nat.le_zero.mp hdeg)
+    refine (SobolevEuclidean.weakDeriv_single_ae_eq_fderiv u
+      ((contDiff_evalBasis b p).of_le (by simp)) hu i).mono fun x hx => hx.trans ?_
+    change fderiv ℝ (evalBasis b p) x (single i 1) = (pderiv i p).coeff 0
+    rw [show single i (1 : ℝ) = b i from (basisFun_toBasis_apply _).symm,
+      fderiv_evalBasis_apply_basis]
+    conv_lhs => rw [hconst]
+    exact evalBasis_C b ((pderiv i p).coeff 0) x
+  filter_upwards [ae_all_iff.mpr h] with x hx
+  change gradFn u x = a
+  ext i
+  exact (gradFn_apply u x i).trans (hx i)
+
+set_option maxHeartbeats 900000 in
+-- The derivative and both volume restrictions are compared in the cell measure.
+private theorem triangleP1_cell_streamline_const (mesh : Triangulation Ω)
+    (M : Chapter01.PoissonElementPartition Ω σ mesh.elems)
+    (hM : ∀ e, M.cell e = mesh.Kopens e)
+    (G : ∀ e, BoundaryData (M.cell e)) (w : Lp V ⊤ μ[Ω]) (wind : mesh.elems → V)
+    (hw : ∀ e, (w : V → V) =ᵐ[μ[M.cell e]] fun _ => wind e)
+    (e : mesh.elems) (v : mesh.polySpace 2 1) :
+    ∃ r, streamlineCellDerivative M w e v = residualFreeCellConstant (G e) r := by
+  obtain ⟨a, ha⟩ := triangleP1_cell_gradFn_ae_const mesh e (M.cell_le e) (hM e) v
+  refine ⟨⟪wind e, a⟫_ℝ, ?_⟩
+  let := (G e).isFiniteMeasure_volume_restrict
+  have hg : gradFn (Chapter01.poissonCellRestriction M e (v : H[Ω])) =ᵐ[μ[M.cell e]] fun _ => a :=
+    ha
+  have hwind : (streamlineCellWind M w e : V → V) =ᵐ[μ[M.cell e]] fun _ => wind e :=
+    (Lp.coeFn_monoMeasureL (Measure.restrict_mono (M.cell_le e) le_rfl) w).trans (hw e)
+  apply Lp.ext
+  change (windDerivative (M.cell e) (streamlineCellWind M w e)
+    (Chapter01.poissonCellRestriction M e (v : H[Ω])) : V → ℝ) =ᵐ[μ[M.cell e]] _
+  refine (coeFn_windDerivative _ _ _).trans ?_
+  refine .trans ?_ (Lp.coeFn_const (p := 2) μ[M.cell e] ⟪wind e, a⟫_ℝ).symm
+  filter_upwards [hwind, hg] with x hx hp
+  change ⟪streamlineCellWind M w e x,
+    gradFn (Chapter01.poissonCellRestriction M e (v : H[Ω])) x⟫_ℝ = _
+  rw [hx, hp]
+  rfl
+
+set_option maxHeartbeats 1000000 in
+-- The volume-cell equalities transport the physical boundary and Sobolev data.
+/-- On an actual conforming triangular $P_1$ space, piecewise constant wind
+and source supply all the local hypotheses for (6.34)–(6.35). The partition
+can carry the prescribed Neumann pieces. The two data fields can have
+independent values on each open triangle. -/
+theorem residualFreeBubbleCells_triangularP1 (mesh : Triangulation Ω)
+    (M : Chapter01.PoissonElementPartition Ω σ mesh.elems)
+    (hM : ∀ e, M.cell e = mesh.Kopens e) (w : Lp V ⊤ μ[Ω]) (f : L²[Ω])
+    (wind : mesh.elems → V) (source : mesh.elems → ℝ)
+    (hw : ∀ e, (w : V → V) =ᵐ[μ[M.cell e]] fun _ => wind e)
+    (hf : ∀ e, (f : V → ℝ) =ᵐ[μ[M.cell e]] fun _ => source e) :
+    ∃ B : StreamlineBrokenH2 M (mesh.polySpace 2 1), Nonempty (ResidualFreeBubbleCells M B w f) := by
+  obtain ⟨B, hΔ⟩ := streamlineDiffusion_lowOrderSpace mesh M hM
+  let geometry (e : mesh.elems) : Σ G : BoundaryData (M.cell e),
+      G.TraceFamily × PLift (SobolevEuclidean.HasSmoothDensity 2 2 (M.cell e)) := by
+    rw [hM e]
+    let T := e.val
+    exact ⟨mesh.elemBoundaryData e, mesh.elemTraceFamily e,
+      ⟨EuclideanSpace.hasSmoothDensity_openTriangleOpens (T 0) (T 1) (T 2)
+        (mesh.li e) ENNReal.ofNat_ne_top⟩⟩
+  let G (e : mesh.elems) := (geometry e).1
+  choose q hq using triangleP1_cell_streamline_const mesh M hM G w wind hw
+  refine ⟨B, ⟨⟨G, fun e => (geometry e).2.1, fun e => (geometry e).2.2.down, wind,
+    ?_, source, ?_, q, hq, hΔ⟩⟩⟩
+  · intro e
+    apply Lp.ext
+    exact ((Lp.coeFn_monoMeasureL (Measure.restrict_mono (M.cell_le e) le_rfl) w).trans
+      (hw e)).trans (coeFn_closureWindLp (G e) continuousOn_const).symm
+  · intro e
+    let := (G e).isFiniteMeasure_volume_restrict
+    apply Lp.ext
+    exact ((Lp.coeFn_monoMeasureL (Measure.restrict_mono (M.cell_le e) le_rfl) f).trans
+      (hf e)).trans (Lp.coeFn_const (p := 2) μ[M.cell e] (source e)).symm
+
+end TriangularBubbleCondensation
 
 end AssemblyTopology
 

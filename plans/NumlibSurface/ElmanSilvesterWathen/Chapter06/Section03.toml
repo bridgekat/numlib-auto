@@ -54,14 +54,55 @@ source = 'elman2014finite, (6.26), unique decomposition for harmonic discrete sh
 
 [[node]]
 id = "residualFreeBubble_eq_localSolution"
-kind = "theorem"
-source = '''
-elman2014finite, (6.27)–(6.32)
-'''
-desc = '''
-The globally enriched equation now gives the exact weak cell residual solve, with zero cell trace. For P₁ with constant f,w on T, verify that the physical residual is the constant r_T=f−w·∇u_h and conclude b_T=r_T d_T by weak uniqueness in every dimension. The scaled interval solution and the local Schur term for harmonic tests with constant directional derivative are proved. A strong H² bubble needs a separate regularity argument.
-'''
-deps = ["residualFreeBubble_localEquation"]
+source = 'elman2014finite, (6.27)–(6.30), cell correction by uniqueness'
+
+[[node]]
+id = "convectionDiffusionForm_bubbleExtension_apply"
+source = 'elman2014finite, (6.31)–(6.32), localization with the bubble trial'
+
+[[node]]
+id = "residualFreeCellConstant"
+source = 'elman2014finite, (6.29)–(6.30), constant local data'
+
+[[node]]
+id = "ResidualFreeBubbleCells"
+source = 'elman2014finite, (6.29)–(6.35), local hypotheses for exact condensation'
+
+[[node]]
+id = "ResidualFreeBubbleCells.existsUnique_unitBubble"
+source = 'elman2014finite, (6.30), weak cell problem'
+
+[[node]]
+id = "ResidualFreeBubbleCells.unitBubble"
+source = 'elman2014finite, (6.30), unit load'
+
+[[node]]
+id = "ResidualFreeBubbleCells.weight"
+source = 'elman2014finite, (6.34), exact mean weight'
+
+[[node]]
+id = "ResidualFreeBubbleCells.weight_pos"
+source = 'elman2014finite, (6.34), positivity of the exact weight'
+
+[[node]]
+id = "ResidualFreeBubbleCells.correction"
+source = 'elman2014finite, (6.29), reconstructed correction'
+
+[[node]]
+id = "streamlineDiffusion_bubbleWeight_form_apply"
+source = 'elman2014finite, (6.35), directional pairing'
+
+[[node]]
+id = "residualFreeBubble_condensedRow"
+source = 'elman2014finite, (6.33)–(6.35), global Schur row identity'
+
+[[node]]
+id = "streamlineDiffusion_iff_enrichedBubbleReconstruction"
+source = 'elman2014finite, (6.29), (6.35), pairwise equivalence'
+
+[[node]]
+id = "residualFreeBubbleCells_triangularP1"
+source = 'elman2014finite, (6.29)–(6.35), conforming triangular P₁ and cellwise constant data'
 
 [[node]]
 id = "residualFreeBubbleParameter"
@@ -77,14 +118,7 @@ elman2014finite, (6.35), (6.39)–(6.41)
 
 [[node]]
 id = "streamlineDiffusion_eq_bubbleElimination"
-kind = "theorem"
-source = '''
-elman2014finite, (6.33)–(6.36)
-'''
-desc = '''
-For elementwise constant f,w on a conforming P₁ mesh, the nodal part of the bubble-enriched solve satisfies (6.35) with δ_T the element mean (6.34). Prove the global assembly of the condensed nodal equations on a conforming mesh. Sobolev zero extension and recovery of local equations are already available. The interval result and the cell Green identity give the local Schur contribution for harmonic tests with constant directional derivative. Zero weights recover ordinary Galerkin.
-'''
-deps = ["residualFreeBubbleParameter", "streamlineDiffusionForm"]
+source = 'elman2014finite, (6.34)–(6.35), global two-way condensation'
 
 [[node]]
 id = "streamlineDiffusion_eq_petrovGalerkin"

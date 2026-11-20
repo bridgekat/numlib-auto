@@ -209,7 +209,7 @@ GMRES bound for exact invertible block preconditioning.
 | §5.3 Preconditioning | `Chapter05.Section03` | Ideal MINRES, Richardson, and matched Schur bounds |
 | §6.1 Reference problems | `Chapter06.Section01` | Nondimensionalization and exact layers |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Flux and solvability |
-| §6.3 Streamline diffusion | `Chapter06.Section03` | Interval bubbles and stabilized stencils |
+| §6.3 Streamline diffusion | `Chapter06.Section03` | Residual-free bubble condensation and stabilized stencils |
 | §6.4 Theory of errors | `Chapter06.Section04`, `Chapter06.StreamlineError` | Galerkin and streamline rates, residual bounds |
 | §6.5 Matrix properties | `Chapter06.Section05` | Stencils, sine modes and oscillation |
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
