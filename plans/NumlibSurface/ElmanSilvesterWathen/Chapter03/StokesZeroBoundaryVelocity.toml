@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesZeroBoundaryVelocity"
+source = "elman2014finite, Theorem 3.11, homogeneous enclosed velocity space"
+
+[[node]]
+id = "stokesSmoothZeroBoundaryVelocities"
+source = "elman2014finite, Theorem 3.11, velocities with compactly supported smooth representatives"
+
+[[node]]
+id = "dense_stokesSmoothZeroBoundaryVelocities"
+source = "elman2014finite, Theorem 3.11, density of the smooth enclosed class"
+
+[[node]]
+id = "stokesSmoothZeroBoundaryVelocities_hasRepresentative"
+source = "elman2014finite, Theorem 3.11, smooth representatives vanishing on the frontier"
+
+[[node]]
+id = "exists_stokesZeroBoundaryVelocity_coercivity"
+source = "elman2014finite, Theorem 3.11, continuous enclosed velocity coercivity"

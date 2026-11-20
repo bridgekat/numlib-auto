@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "theorem_3_11_homogeneous_rectangles"
+source = "elman2014finite, Theorem 3.11, homogeneous four-cell rectangular macroelements"

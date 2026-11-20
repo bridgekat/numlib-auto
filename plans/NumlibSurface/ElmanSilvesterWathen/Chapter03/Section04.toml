@@ -76,13 +76,6 @@ source = 'elman2014finite, Theorem 3.11, (3.131)–(3.132)'
 deps = ["definition_3_5", "lemma_3_12", "stabilizedStokesMixedForm", "piecewiseConstantPressureApproximation"]
 
 [[node]]
-id = 'remark_3_13'
-kind = 'theorem'
-desc = 'The Poiseuille velocity and pressure generally lie outside Q₁–P₀, so this discretization cannot reproduce both exactly. The bound in (3.132) has a nonzero right-hand side on this example.'
-source = 'elman2014finite, Remark 3.13'
-deps = ["theorem_3_11", "example_3_1_1"]
-
-[[node]]
 id = 'lemma_3_15'
 kind = 'theorem'
 desc = 'On the uniform square grid, with continuous H¹ discrete pressures in the chosen gauge and velocity space admitting the boundary-preserving stable quasi-interpolant with first-order L² approximation used in the proof, sup_{v_h≠0} b(v_h,q_h)/‖∇v_h‖≥c₁‖q_h‖−c₂ h‖∇q_h‖. Require continuous inf-sup and the Q₁ velocity approximation property. The printed subspace inclusions alone are insufficient.'

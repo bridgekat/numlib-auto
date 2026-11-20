@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectangleMacroelementPairSides_same_side"
+source = "elman2014finite, Theorem 3.11, orientation of all fine sides at an interface"
+
+[[node]]
+id = "stokesRectangleInterfaceNode_of_interior_vertex"
+source = "elman2014finite, Theorem 3.11, isolated correction from an interior fine node"
+
+[[node]]
+id = "StokesRectangleMacroelementConnectivity"
+source = "elman2014finite, Theorem 3.11, geometric interior-node condition"
+
+[[node]]
+id = "stokesRectangleMacroelementNodes_of_connectivity"
+source = "elman2014finite, Theorem 3.11, construction of the correction nodes"

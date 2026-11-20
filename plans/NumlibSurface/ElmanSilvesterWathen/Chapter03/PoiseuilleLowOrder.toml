@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "poiseuilleVelocity_not_ae_q1"
+source = "elman2014finite, Remark 3.13, velocity polynomial non-reproduction"
+
+[[node]]
+id = "poiseuillePressure_not_ae_constant"
+source = "elman2014finite, Remark 3.13, pressure non-reproduction in any gauge"
+
+[[node]]
+id = "remark_3_13"
+source = "elman2014finite, Remark 3.13, positive right-hand side of (3.132)"
