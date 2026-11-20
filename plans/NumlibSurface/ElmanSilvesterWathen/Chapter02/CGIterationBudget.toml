@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = "cg_logBudget_div_sqrt_tendsto"
+source = "elman2014finite, §2.1.2, (2.18)"
+
+[[node]]
+id = "cg_relativeResidual_le_relativeError"
+source = "elman2014finite, §2.1.2, (2.20) and Problem 2.6"
+
+[[node]]
+id = "cgMeshIterationBudget"
+source = "elman2014finite, §2.1.2, (2.18)–(2.21)"
+
+[[node]]
+id = "cg_meshIterationBudget"
+source = "elman2014finite, §2.1.2, (2.18)–(2.21)"
+
+[[node]]
+id = "cgMeshIterationBudget_isBigO"
+source = "elman2014finite, §2.1.2, discussion after (2.21)"
+
+[[node]]
+id = "uniformSquareQ1_conditionNumber_le_inv_mesh_sq"
+source = "elman2014finite, §2.1.2, (2.21), Example 1.1.1"

@@ -42,11 +42,11 @@ This section follows [elman2014finite].
 The Cayley–Hamilton correction is in `ElmanSilvesterWathen.Chapter02.KrylovCorrection`.
 The attained spectral bound and its interval version are in
 `ElmanSilvesterWathen.Chapter02.ConjugateGradientMinimax`.
+The mesh-dependent iteration bounds are in `ElmanSilvesterWathen.Chapter02.CGIterationBudget`.
 
 ## Not formalized
 
 * Equation (2.7) and Remark 2.3 require the conforming finite element energy identification.
-* The mesh-dependent asymptotic iteration count following (2.18) is pending.
 -/
 
 open Matrix Polynomial

@@ -93,15 +93,3 @@ source = 'elman2014finite, §2.1.2, (2.18)–(2.21)'
 [[node]]
 id = 'cg_energyError_le_of_logBudget'
 source = 'elman2014finite, §2.1.2, (2.18)'
-
-[[node]]
-id = 'cg_meshIterationBudget'
-kind = 'theorem'
-desc = '''
-As κ→∞, the threshold in (2.18) is asymptotic to (√κ/2)log(2/ε). Under κ≤C/h², a
-sufficient budget O(h⁻¹|log h|) ensures mesh-scaled energy accuracy and the (2.21)
-relative residual test. Use the converse relative residual bound and specialize the
-constants to the uniform square Q₁ stiffness spectrum.
-'''
-deps = ["cg_energyError_le_of_logBudget", "cg_poisson_stopping"]
-source = 'elman2014finite, §2.1.2, (2.18)–(2.21)'

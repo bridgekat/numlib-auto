@@ -15,6 +15,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.ResidualLocalization
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.ConjugateGradientMinimax
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.CGIterationBudget
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.KrylovCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section03
@@ -189,7 +190,7 @@ GMRES bound for exact invertible block preconditioning.
 | §1.4 Implementation | `Chapter01.Section04` | Element maps, assembly, and quadrature |
 | §1.5 Error theory | `Chapter01.Section05`, `Chapter01.EstimatorDefinitions`, `Chapter01.ResidualLocalization` | Galerkin error, estimator effectivity, and triangular P₁ and fitted rectangular Q₁ residual localization |
 | §1.6 Matrix properties | `Chapter01.Section06` | Stiffness, mass, and diagonal scaling |
-| §2.1 The conjugate gradient method | `Chapter02.Section01`, `Chapter02.KrylovCorrection` | CG bounds and exact Krylov correction |
+| §2.1 The conjugate gradient method | `Chapter02.Section01`, `Chapter02.ConjugateGradientMinimax`, `Chapter02.CGIterationBudget`, `Chapter02.KrylovCorrection` | CG convergence, mesh-scaled stopping, and exact Krylov correction |
 | §2.2 Preconditioning | `Chapter02.Section02` | PCG, splittings, and incomplete Cholesky |
 | §2.3 Singular systems | `Chapter02.Section03` | Compatible range solve, CG, and PCG |
 | §2.4 Lanczos and MINRES | `Chapter02.Section04` | Short recurrence and spectral bounds |
@@ -266,7 +267,7 @@ GMRES bound for exact invertible block preconditioning.
   The fitted rectangular localization uses matching full sides in a triangular refinement.
 * **Algorithm 2.1** (reading). The sequence is constant after exact convergence.
 * **Equation (2.11)** (reading). The relative error is zero for an exact initial iterate by
-  total division. The spectral bound uses an infimum.
+  total division. The finite-spectrum infimum is attained.
 * **Section 2.3** (reading). The singular PCG energy estimate uses a positive
   definite preconditioner. The stationary convergence proof uses an invariant
   complement with spectral radius below one.

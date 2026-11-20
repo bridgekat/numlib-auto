@@ -223,6 +223,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.ResidualLocalization
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.ConjugateGradientMinimax
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.CGIterationBudget
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.KrylovCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section03
