@@ -31,6 +31,10 @@ Chapter 3 modes. Their gauged generalized eigenvalues are the three
 nonconstant ratios in Table 9.1, and both operators are invertible on
 mean-zero pressures.
 
+For the equal-order rectangular method the first and second projection
+stabilizers use the cell weights $|T|^{-1}$ and $\nu |T|^{-2}$,
+respectively, in their assembled bilinear forms.
+
 ## Not formalized
 
 * The mesh trace and flux derivations of the boundary-modified pressure
@@ -808,5 +812,82 @@ theorem q1p0Macroelement_massScaled_diffusion {hx hy : ℝ} (hxpos : 0 < hx) (hy
   ring
 
 end RectangularPressurePotential
+
+section Q1ProjectionNormalization
+
+open Chapter03
+
+variable {A J : Type*} [Fintype A] [Fintype J] [DecidableEq J]
+
+/-- **Equation (9.56)** of [elman2014finite]. The first equal-order stabilizer
+assembles the projection matrices after dividing by each cell area. -/
+noncomputable def q1LeastSquaresCommutatorFirstStabilizer (nodes : A → Fin 4 → J)
+    (hx hy : A → ℝ) : Matrix J J ℝ :=
+  assembleQ1PressureProjection nodes hx hy (fun t => (hx t * hy t)⁻¹)
+
+/-- **Equation (9.58)** of [elman2014finite]. The second equal-order stabilizer
+uses viscosity divided by the square of each cell area. -/
+noncomputable def q1LeastSquaresCommutatorSecondStabilizer (nodes : A → Fin 4 → J)
+    (hx hy : A → ℝ) (ν : ℝ) : Matrix J J ℝ :=
+  assembleQ1PressureProjection nodes hx hy (fun t => ν / (hx t * hy t) ^ 2)
+
+/-- The first local contribution is the area-normalized mass minus
+the outer product of the averaging weights. -/
+theorem q1LeastSquaresCommutatorFirstCell_eq {hx hy : ℝ}
+    (hxpos : 0 < hx) (hypos : 0 < hy) :
+    (hx * hy)⁻¹ • q1RectPressureProjectionMatrix hx hy =
+      (hx * hy)⁻¹ • q1RectPressureMass hx hy -
+        vecMulVec q1RectPressureAverageWeights q1RectPressureAverageWeights := by
+  rw [q1RectPressureProjectionMatrix, smul_sub, smul_smul,
+    inv_mul_cancel₀ (mul_ne_zero hxpos.ne' hypos.ne'), one_smul]
+
+/-- The first normalized contribution is independent of the side lengths,
+and the second is $\nu/|T|$ times the first. -/
+theorem q1LeastSquaresCommutatorCell_scaling {hx hy : ℝ}
+    (hxpos : 0 < hx) (hypos : 0 < hy) (ν : ℝ) :
+    (hx * hy)⁻¹ • q1RectPressureProjectionMatrix hx hy =
+        (1 / 144 : ℝ) • !![7, -1, -5, -1; -1, 7, -1, -5; -5, -1, 7, -1; -1, -5, -1, 7] ∧
+      (ν / (hx * hy) ^ 2) • q1RectPressureProjectionMatrix hx hy =
+        (ν / (hx * hy)) • ((hx * hy)⁻¹ • q1RectPressureProjectionMatrix hx hy) := by
+  constructor
+  · rw [q1RectPressureProjectionMatrix_eq, smul_smul]
+    congr 1
+    rw [← mul_div_assoc, inv_mul_cancel₀ (mul_ne_zero hxpos.ne' hypos.ne')]
+  · rw [smul_smul]
+    simp only [div_eq_mul_inv, pow_two, mul_inv, mul_assoc]
+
+/-- The two assembled matrices pair through the physical mean-free cell
+integrals, with exactly the weights in (9.56) and (9.58). -/
+theorem q1LeastSquaresCommutatorStabilizers_bilinear (nodes : A → Fin 4 → J)
+    (hx hy : A → ℝ) (hX : ∀ t, 0 < hx t) (hY : ∀ t, 0 < hy t)
+    (ν : ℝ) (p q : J → ℝ) :
+    let cell (t : A) := stokesCellPressureProjection (q1RectPressureMeasure (hx t) (hy t))
+      (q1RectPressure (hx t) (hy t) (q ∘ nodes t))
+      (q1RectPressure (hx t) (hy t) (p ∘ nodes t))
+    q ⬝ᵥ (q1LeastSquaresCommutatorFirstStabilizer nodes hx hy *ᵥ p) =
+        ∑ t, cell t / (hx t * hy t) ∧
+      q ⬝ᵥ (q1LeastSquaresCommutatorSecondStabilizer nodes hx hy ν *ᵥ p) =
+        ∑ t, (ν / (hx t * hy t) ^ 2) * cell t := by
+  intro cell
+  refine ⟨?_, assembleQ1PressureProjection_bilinear nodes hx hy _ hX hY p q⟩
+  rw [q1LeastSquaresCommutatorFirstStabilizer, assembleQ1PressureProjection_bilinear nodes hx hy _ hX hY]
+  exact Finset.sum_congr rfl fun t _ => by rw [div_eq_mul_inv, mul_comm]
+
+/-- The local scalings in (9.56) and (9.58) preserve the constant kernel for
+positive viscosity on a connected pressure-node graph. -/
+theorem q1LeastSquaresCommutatorStabilizers_kernel [Nonempty J] (nodes : A → Fin 4 → J)
+    (hx hy : A → ℝ) (hX : ∀ t, 0 < hx t) (hY : ∀ t, 0 < hy t)
+    {ν : ℝ} (hν : 0 < ν)
+    (hconnected : ∀ i j, Relation.ReflTransGen
+      (fun a b : J => ∃ t k l, nodes t k = a ∧ nodes t l = b) i j)
+    (p : J → ℝ) :
+    (q1LeastSquaresCommutatorFirstStabilizer nodes hx hy *ᵥ p = 0 ↔ ∃ a : ℝ, p = fun _ => a) ∧
+      (q1LeastSquaresCommutatorSecondStabilizer nodes hx hy ν *ᵥ p = 0 ↔ ∃ a : ℝ, p = fun _ => a) := by
+  refine ⟨assembleQ1PressureProjection_kernel_of_connected nodes hx hy _ hX hY
+    (fun t => inv_pos.mpr (mul_pos (hX t) (hY t))) hconnected p, ?_⟩
+  exact assembleQ1PressureProjection_kernel_of_connected nodes hx hy _ hX hY
+    (fun t => div_pos hν (sq_pos_of_pos (mul_pos (hX t) (hY t)))) hconnected p
+
+end Q1ProjectionNormalization
 
 end ElmanSilvesterWathen.Chapter09

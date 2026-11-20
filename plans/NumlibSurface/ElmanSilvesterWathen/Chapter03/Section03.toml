@@ -165,10 +165,7 @@ deps = ["stokesJumpStabilization"]
 
 [[node]]
 id = 'stokesPressureProjectionStabilization'
-kind = 'definition'
-desc = 'For equal-order Q₁–Q₁ specify the alternative βh² pressure gradient form and the main c(p,q)=((I−Π₀)p,(I−Π₀)q) with Π₀ cell averaging. The local matrix is Q_T−area(T)mmᵀ, where m contains the cell-average basis values, all 1/4 on affine rectangles. Globally 0≤C≤Q by orthogonal projection. The lower-right saddle block is −C.'
-source = 'elman2014finite, §3.3.2, (3.88)–(3.96)'
-deps = ["mixedStokesIffBlockMatrix"]
+source = 'elman2014finite, §3.3.2, (3.90)–(3.93)'
 
 [[node]]
 id = 'triangularStokesPairs'
@@ -211,3 +208,175 @@ source = 'elman2014finite, Lemma 3.12, congruent four-cell specialization'
 [[node]]
 id = 'q1p0StabilizedSchur_existsUnique_meanZero'
 source = 'elman2014finite, §3.3.2, (3.73) and (3.83), local gauged solve'
+
+[[node]]
+id = 'stokesCellPressureMean'
+source = 'elman2014finite, §3.3.2, (3.90)–(3.91)'
+
+[[node]]
+id = 'stokesCellPressureProjection'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'stokesPressureGradientStabilization'
+source = 'elman2014finite, §3.3.2, (3.88)'
+
+[[node]]
+id = 'stokesCellPressure_integral_sub_mean'
+source = 'elman2014finite, §3.3.2, (3.90)–(3.91)'
+
+[[node]]
+id = 'stokesCellPressureProjection_eq_zero_of_test_constant'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'stokesCellPressureProjection_eq_sub'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1RectPressureCorner'
+source = 'elman2014finite, §3.3.2, (3.92)'
+
+[[node]]
+id = 'q1PressureHat'
+source = 'elman2014finite, §3.3.2, (3.92)'
+
+[[node]]
+id = 'q1RectPressureBasis'
+source = 'elman2014finite, §3.3.2, (3.92)'
+
+[[node]]
+id = 'q1RectPressureVertex'
+source = 'elman2014finite, §3.3.2, (3.92)'
+
+[[node]]
+id = 'q1RectPressureBasis_nodal'
+source = 'elman2014finite, §3.3.2, (3.92)'
+
+[[node]]
+id = 'q1RectPressureMeasure'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1RectPressureMeasure_real_univ'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1RectPressureBasis_integral'
+source = 'elman2014finite, §3.3.2, (3.92)'
+
+[[node]]
+id = 'q1RectPressureMass'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1RectPressureMass_apply'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1RectPressure_mean'
+source = 'elman2014finite, §3.3.2, (3.90)–(3.91)'
+
+[[node]]
+id = 'q1RectPressureAverageWeights'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1RectPressureProjectionMatrix'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1RectPressureProjectionMatrix_eq'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1RectPressureProjectionMatrix_apply'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1RectPressureMass_mulVec_modes'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1RectPressureProjection_mulVec_modes'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1RectPressureProjection_energy'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1RectPressureProjection_mulVec_eq_zero_iff'
+source = 'elman2014finite, §3.3.2, after (3.94)'
+
+[[node]]
+id = 'q1RectPressureProjection_energy_eq_mass_sub'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1RectPressureProjection_bounds'
+source = 'elman2014finite, §3.3.2, (3.96)'
+
+[[node]]
+id = 'q1RectPressureMass_bilinear'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1RectPressureProjection_bilinear'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1RectPressureProjection_posSemidef'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1RectPressureMass_energy_pos'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1PressureRestriction'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'q1PressureRestriction_mulVec'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'assembleQ1PressureMatrix'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'assembleQ1PressureMatrix_bilinear'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'assembleQ1PressureProjection'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'assembleQ1PressureProjection_bilinear'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'assembleQ1PressureProjection_bounds'
+source = 'elman2014finite, §3.3.2, (3.96)'
+
+[[node]]
+id = 'assembleQ1PressureMass_energy_pos'
+source = 'elman2014finite, §3.3.2, (3.93)–(3.94), Problem 3.7'
+
+[[node]]
+id = 'assembleQ1PressureProjection_massRatio_le_one'
+source = 'elman2014finite, §3.3.2, (3.96)'
+
+[[node]]
+id = 'assembleQ1PressureProjection_mulVec_eq_zero_iff'
+source = 'elman2014finite, §3.3.2, after (3.94)'
+
+[[node]]
+id = 'assembleQ1PressureProjection_kernel_of_connected'
+source = 'elman2014finite, §3.3.2, after (3.94)'
+
+[[node]]
+id = 'q1ProjectedStokesMatrix'
+source = 'elman2014finite, §3.3.2, (3.95)'

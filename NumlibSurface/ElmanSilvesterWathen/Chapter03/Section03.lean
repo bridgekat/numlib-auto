@@ -17,12 +17,15 @@ With the negative divergence matrix the two off-diagonal blocks are transposes
 stabilization share an explicit orthogonal pressure eigenbasis. On the
 congruent rectangular patch, Cartesian integration gives the interior-node
 velocity blocks. Normalized edge arclength gives the pressure jump form,
-with a sharp lower bound on the mean-zero cell pressures.
+with a sharp lower bound on the mean-zero cell pressures. The $Q_1$–$Q_1$
+pressure projection subtracts a rank-one mean term from the consistent local
+pressure mass. Its assembled kernel is the constant line under nodal
+connectivity.
 
 ## Not formalized
 
-* The mesh-wide macroelement stability results, the extension to general
-  patch classes, and pressure projection stabilization remain pending.
+* Mesh-wide macroelement stability, extensions to general patch classes, and
+  a mesh-uniform inf–sup estimate for the projected equal-order method remain pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03
@@ -1151,5 +1154,615 @@ theorem q1p0SixCellJumpStabilization_not_massBound {a : ℝ} (ha : 0 < a) :
   linarith
 
 end SixCellPatch
+
+section PressureProjection
+
+open scoped Matrix Interval
+
+/-- **Equation (3.91)** of [elman2014finite]. The pressure average on a cell
+with its restricted volume measure. -/
+noncomputable def stokesCellPressureMean {S : Type*} [MeasurableSpace S] (μ : Measure S)
+    (p : S → ℝ) : ℝ :=
+  (∫ x, p x ∂μ) / μ.real Set.univ
+
+/-- The cell pairing of the two mean-free pressures in (3.90). -/
+noncomputable def stokesCellPressureProjection {S : Type*} [MeasurableSpace S]
+    (μ : Measure S) (p q : S → ℝ) : ℝ :=
+  ∫ x, (p x - stokesCellPressureMean μ p) * (q x - stokesCellPressureMean μ q) ∂μ
+
+/-- **Equations (3.90)–(3.93)** of [elman2014finite]. The stabilization is
+assembled by summing the cellwise pairings of the mean-free pressures. -/
+noncomputable def stokesPressureProjectionStabilization {T S : Type*} [Fintype T]
+    [MeasurableSpace S] (μ : T → Measure S) (p q : S → ℝ) : ℝ :=
+  ∑ t, stokesCellPressureProjection (μ t) p q
+
+/-- **Equation (3.88)** of [elman2014finite]. The pressure-Laplacian
+alternative for the uniform square grid, with mesh length $h$. -/
+noncomputable def stokesPressureGradientStabilization (β h : ℝ) :
+    SobolevEuclidean n 1 2 Ω →L[ℝ] SobolevEuclidean n 1 2 Ω →L[ℝ] ℝ :=
+  (β * h ^ 2) • Elliptic.dirichletForm Ω
+
+/-- The mean-free factor has zero integral, hence pairs to zero with
+every cellwise constant. -/
+theorem stokesCellPressure_integral_sub_mean {S : Type*} [MeasurableSpace S] (μ : Measure S)
+    [IsFiniteMeasure μ] (hμ : μ.real Set.univ ≠ 0) {p : S → ℝ} (hp : Integrable p μ) :
+    (∫ x, p x - stokesCellPressureMean μ p ∂μ) = 0 := by
+  rw [integral_sub hp (integrable_const _), integral_const, smul_eq_mul, stokesCellPressureMean,
+    mul_comm, div_mul_cancel₀ _ hμ, sub_self]
+
+/-- A test pressure that is constant almost everywhere on a cell contributes no
+projection stabilization on that cell. -/
+theorem stokesCellPressureProjection_eq_zero_of_test_constant {S : Type*} [MeasurableSpace S]
+    (μ : Measure S) [IsFiniteMeasure μ] (hμ : μ.real Set.univ ≠ 0)
+    (p q : S → ℝ) {a : ℝ} (hq : q =ᵐ[μ] fun _ => a) :
+    stokesCellPressureProjection μ p q = 0 := by
+  have hm : stokesCellPressureMean μ q = a := by
+    rw [stokesCellPressureMean, integral_congr_ae hq, integral_const, smul_eq_mul]
+    field_simp
+  unfold stokesCellPressureProjection
+  rw [hm, ← integral_zero (μ := μ) (G := ℝ)]
+  apply integral_congr_ae
+  filter_upwards [hq] with x hx
+  change q x = a at hx
+  rw [hx, sub_self, mul_zero]
+
+/-- Subtracting the rank-one mean pairing from the volume product gives the
+pairing of the two mean-free pressures. -/
+theorem stokesCellPressureProjection_eq_sub {S : Type*} [MeasurableSpace S] (μ : Measure S)
+    [IsFiniteMeasure μ] (hμ : μ.real Set.univ ≠ 0) {p q : S → ℝ}
+    (hp : Integrable p μ) (hq : Integrable q μ) (hpq : Integrable (fun x => p x * q x) μ) :
+    stokesCellPressureProjection μ p q =
+      (∫ x, p x * q x ∂μ) - μ.real Set.univ *
+        stokesCellPressureMean μ p * stokesCellPressureMean μ q := by
+  let P := stokesCellPressureMean μ p
+  let Q := stokesCellPressureMean μ q
+  have hP : μ.real Set.univ * P = ∫ x, p x ∂μ := by
+    rw [mul_comm]
+    exact div_mul_cancel₀ _ hμ
+  have hQ : μ.real Set.univ * Q = ∫ x, q x ∂μ := by
+    rw [mul_comm]
+    exact div_mul_cancel₀ _ hμ
+  have hprod : (fun x => (p x - P) * (q x - Q)) =
+      (((fun x => p x * q x) - (fun x => P * q x)) - (fun x => p x * Q)) + (fun _ => P * Q) := by
+    funext x
+    simp only [Pi.add_apply, Pi.sub_apply]
+    ring
+  change (∫ x, (p x - P) * (q x - Q) ∂μ) = _
+  rw [hprod, integral_add' ((hpq.sub (hq.const_mul P)).sub (hp.mul_const Q)) (integrable_const _),
+    integral_sub' (hpq.sub (hq.const_mul P)) (hp.mul_const Q),
+    integral_sub' hpq (hq.const_mul P), integral_const_mul, integral_mul_const,
+    integral_const, smul_eq_mul, ← hP, ← hQ]
+  change _ = _ - μ.real Set.univ * P * Q
+  ring
+
+/-- The four tensor-product indices in counterclockwise order from the
+southwest corner. -/
+def q1RectPressureCorner (i : Fin 4) : Bool × Bool :=
+  ![(false, false), (true, false), (true, true), (false, true)] i
+
+/-- The two one-dimensional nodal functions on $[0,1]$. -/
+def q1PressureHat (b : Bool) (t : ℝ) : ℝ :=
+  if b then t else 1 - t
+
+/-- The four bilinear nodal shapes on an axis-aligned rectangle with lower-left
+corner at the origin and side lengths $h_x,h_y$. -/
+noncomputable def q1RectPressureBasis (hx hy : ℝ) (i : Fin 4) (x : ℝ × ℝ) : ℝ :=
+  q1PressureHat (q1RectPressureCorner i).1 (x.1 / hx) *
+    q1PressureHat (q1RectPressureCorner i).2 (x.2 / hy)
+
+/-- Physical corner positions in the order of the pressure shapes. -/
+def q1RectPressureVertex (hx hy : ℝ) (i : Fin 4) : ℝ × ℝ :=
+  ![(0, 0), (hx, 0), (hx, hy), (0, hy)] i
+
+/-- The shape is one at its own corner and zero at the other corners. -/
+theorem q1RectPressureBasis_nodal {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    (i j : Fin 4) :
+    q1RectPressureBasis hx hy i (q1RectPressureVertex hx hy j) = if i = j then 1 else 0 := by
+  fin_cases i <;> fin_cases j <;>
+    norm_num [q1RectPressureBasis, q1RectPressureCorner, q1RectPressureVertex, q1PressureHat,
+      hxpos.ne', hypos.ne']
+
+/-- **Equation (3.92)** of [elman2014finite]. A local pressure is obtained from
+the four nodal values. -/
+noncomputable def q1RectPressure (hx hy : ℝ) (p : Fin 4 → ℝ) (x : ℝ × ℝ) : ℝ :=
+  ∑ i, p i * q1RectPressureBasis hx hy i x
+
+/-- Lebesgue measure restricted to the physical rectangle. Including the
+boundary edges has no effect on the cell volume integral. -/
+noncomputable def q1RectPressureMeasure (hx hy : ℝ) : Measure (ℝ × ℝ) :=
+  volume.restrict (Set.Icc 0 hx ×ˢ Set.Icc 0 hy)
+
+private instance (hx hy : ℝ) : IsFiniteMeasure (q1RectPressureMeasure hx hy) :=
+  MeasureTheory.isFiniteMeasure_restrict.mpr
+    (isCompact_Icc.prod isCompact_Icc).measure_lt_top.ne
+
+/-- The physical rectangle has area $h_xh_y$. -/
+theorem q1RectPressureMeasure_real_univ {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy) :
+    (q1RectPressureMeasure hx hy).real Set.univ = hx * hy := by
+  rw [q1RectPressureMeasure, Measure.real, Measure.restrict_apply_univ,
+    Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Icc, Real.volume_Icc]
+  simp [ENNReal.toReal_mul, hxpos.le, hypos.le]
+
+private theorem q1Rect_integrable (hx hy : ℝ) {f : ℝ × ℝ → ℝ} (hf : Continuous f) :
+    Integrable f (q1RectPressureMeasure hx hy) :=
+  hf.continuousOn.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)
+
+private theorem q1Rect_integral_pullback {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    {f : ℝ × ℝ → ℝ} (hf : Continuous f) :
+    (∫ x, f x ∂q1RectPressureMeasure hx hy) =
+      q1p0MacroelementCellIntegral hx hy (fun ξ η => f (hx * ξ, hy * η)) := by
+  have hi := q1Rect_integrable hx hy hf
+  have hm : q1RectPressureMeasure hx hy =
+      (volume.restrict (Set.Icc 0 hx)).prod (volume.restrict (Set.Icc 0 hy)) := by
+    rw [q1RectPressureMeasure, Measure.volume_eq_prod, Measure.prod_restrict]
+  rw [hm] at hi ⊢
+  rw [MeasureTheory.integral_prod _ hi]
+  simp_rw [← setIntegral_congr_set (Ioc_ae_eq_Icc (μ := volume))]
+  simp_rw [← intervalIntegral.integral_of_le hxpos.le, ← intervalIntegral.integral_of_le hypos.le]
+  simpa [q1p0MacroelementCellSign, q1p0MacroelementCellMap] using
+    (q1p0MacroelementCellIntegral_eq_cartesian hx hy 2 (fun x y => f (x, y))).symm
+
+private theorem q1RectPressureBasis_continuous (hx hy : ℝ) (i : Fin 4) :
+    Continuous (q1RectPressureBasis hx hy i) := by
+  unfold q1RectPressureBasis q1PressureHat
+  split <;> split <;> fun_prop
+
+private theorem q1RectPressure_continuous (hx hy : ℝ) (p : Fin 4 → ℝ) :
+    Continuous (q1RectPressure hx hy p) :=
+  continuous_finsetSum _ fun i _ => continuous_const.mul (q1RectPressureBasis_continuous hx hy i)
+
+private theorem q1RectPressureBasis_pullback {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    (i : Fin 4) (ξ η : ℝ) :
+    q1RectPressureBasis hx hy i (hx * ξ, hy * η) =
+      q1PressureHat (q1RectPressureCorner i).1 ξ * q1PressureHat (q1RectPressureCorner i).2 η := by
+  simp [q1RectPressureBasis, mul_comm hx ξ, mul_comm hy η, hxpos.ne', hypos.ne']
+
+private theorem q1PressureHat_integral (b : Bool) :
+    (∫ t in (0 : ℝ)..1, q1PressureHat b t) = 1 / 2 := by
+  cases b
+  · have h := q1p0_hat_moment 1
+    norm_num [q1PressureHat] at h ⊢
+    exact h
+  · simp [q1PressureHat]
+
+private theorem q1PressureHat_product_integral (b c : Bool) :
+    (∫ t in (0 : ℝ)..1, q1PressureHat b t * q1PressureHat c t) =
+      if b = c then 1 / 3 else 1 / 6 := by
+  have hm : (∫ t in (0 : ℝ)..1, (1 - t) * t) = 1 / 6 := by
+    calc
+      _ = ∫ t in (0 : ℝ)..1, t - t ^ 2 := by
+        congr 1
+        funext t
+        ring
+      _ = _ := by
+        have h₁ : IntervalIntegrable (fun t : ℝ => t) volume 0 1 :=
+          continuous_id.intervalIntegrable _ _
+        have h₂ : IntervalIntegrable (fun t : ℝ => t ^ 2) volume 0 1 :=
+          (continuous_id.pow 2).intervalIntegrable _ _
+        rw [intervalIntegral.integral_sub h₁ h₂]
+        norm_num [integral_pow]
+  cases b <;> cases c
+  · have h := q1p0_hat_moment 2
+    norm_num [q1PressureHat, pow_two] at h ⊢
+    exact h
+  · simpa [q1PressureHat] using hm
+  · simpa [q1PressureHat, mul_comm] using hm
+  · have h := integral_pow (a := (0 : ℝ)) (b := 1) 2
+    norm_num [q1PressureHat, pow_two] at h ⊢
+    exact h
+
+/-- The integral of each bilinear nodal shape equals one quarter of the area. -/
+theorem q1RectPressureBasis_integral {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    (i : Fin 4) :
+    (∫ x, q1RectPressureBasis hx hy i x ∂q1RectPressureMeasure hx hy) = hx * hy / 4 := by
+  rw [q1Rect_integral_pullback hxpos hypos (q1RectPressureBasis_continuous hx hy i)]
+  simp_rw [q1RectPressureBasis_pullback hxpos hypos, q1p0CellIntegral_separable,
+    q1PressureHat_integral]
+  ring
+
+/-- The consistent bilinear nodal pressure mass in counterclockwise vertex order. -/
+noncomputable def q1RectPressureMass (hx hy : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
+  ((hx * hy) / 36) • !![4, 2, 1, 2; 2, 4, 2, 1; 1, 2, 4, 2; 2, 1, 2, 4]
+
+/-- Exact consistent mass entries by Cartesian integration of the physical shapes. -/
+theorem q1RectPressureMass_apply {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy) (i j : Fin 4) :
+    q1RectPressureMass hx hy i j =
+      ∫ x, q1RectPressureBasis hx hy i x * q1RectPressureBasis hx hy j x
+        ∂q1RectPressureMeasure hx hy := by
+  have hc : Continuous (fun x => q1RectPressureBasis hx hy i x * q1RectPressureBasis hx hy j x) :=
+    (q1RectPressureBasis_continuous hx hy i).mul (q1RectPressureBasis_continuous hx hy j)
+  rw [q1Rect_integral_pullback hxpos hypos hc]
+  simp_rw [q1RectPressureBasis_pullback hxpos hypos]
+  have hf : (fun ξ η =>
+      (q1PressureHat (q1RectPressureCorner i).1 ξ * q1PressureHat (q1RectPressureCorner i).2 η) *
+      (q1PressureHat (q1RectPressureCorner j).1 ξ * q1PressureHat (q1RectPressureCorner j).2 η)) =
+      fun ξ η => (q1PressureHat (q1RectPressureCorner i).1 ξ *
+        q1PressureHat (q1RectPressureCorner j).1 ξ) *
+        (q1PressureHat (q1RectPressureCorner i).2 η * q1PressureHat (q1RectPressureCorner j).2 η) := by
+    funext ξ η
+    ring
+  rw [hf, q1p0CellIntegral_separable, q1PressureHat_product_integral, q1PressureHat_product_integral]
+  fin_cases i <;> fin_cases j <;> norm_num [q1RectPressureMass, q1RectPressureCorner, smul_eq_mul] <;> ring
+
+/-- **Equation (3.91)** of [elman2014finite]. The projected pressure is
+the arithmetic mean of the four vertex values. -/
+theorem q1RectPressure_mean {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy) (p : Fin 4 → ℝ) :
+    stokesCellPressureMean (q1RectPressureMeasure hx hy) (q1RectPressure hx hy p) =
+      (∑ i, p i) / 4 := by
+  rw [stokesCellPressureMean, q1RectPressureMeasure_real_univ hxpos hypos]
+  simp only [q1RectPressure]
+  rw [integral_finsetSum]
+  · simp_rw [integral_const_mul, q1RectPressureBasis_integral hxpos hypos]
+    rw [← Finset.sum_mul]
+    field_simp [hxpos.ne', hypos.ne']
+  · intro i _
+    exact (q1Rect_integrable hx hy (q1RectPressureBasis_continuous hx hy i)).const_mul _
+
+/-- The vector of the four affine rectangular averaging weights. -/
+noncomputable def q1RectPressureAverageWeights : Fin 4 → ℝ :=
+  fun _ => 1 / 4
+
+/-- **Equation (3.94)** of [elman2014finite]. Each entry of the pressure
+stabilizer is the nodal mass entry less the rank-one mean pairing. -/
+noncomputable def q1RectPressureProjectionMatrix (hx hy : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
+  q1RectPressureMass hx hy - (hx * hy) • vecMulVec q1RectPressureAverageWeights
+    q1RectPressureAverageWeights
+
+/-- The exact four-by-four local pressure projection matrix. -/
+theorem q1RectPressureProjectionMatrix_eq (hx hy : ℝ) :
+    q1RectPressureProjectionMatrix hx hy =
+      ((hx * hy) / 144) • !![7, -1, -5, -1; -1, 7, -1, -5; -5, -1, 7, -1; -1, -5, -1, 7] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [q1RectPressureProjectionMatrix, q1RectPressureMass, q1RectPressureAverageWeights,
+      smul_eq_mul, vecMulVec] <;> ring
+
+private theorem q1RectPressureBasis_mean {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    (i : Fin 4) :
+    stokesCellPressureMean (q1RectPressureMeasure hx hy) (q1RectPressureBasis hx hy i) = 1 / 4 := by
+  rw [stokesCellPressureMean, q1RectPressureMeasure_real_univ hxpos hypos,
+    q1RectPressureBasis_integral hxpos hypos]
+  field_simp [hxpos.ne', hypos.ne']
+
+/-- **Equations (3.93)–(3.94)** of [elman2014finite]. The local matrix is the
+Galerkin matrix of the mean-free pairing of the physical nodal bases. -/
+theorem q1RectPressureProjectionMatrix_apply {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    (i j : Fin 4) :
+    q1RectPressureProjectionMatrix hx hy i j =
+      stokesCellPressureProjection (q1RectPressureMeasure hx hy)
+        (q1RectPressureBasis hx hy i) (q1RectPressureBasis hx hy j) := by
+  have hμ : (q1RectPressureMeasure hx hy).real Set.univ ≠ 0 :=
+    (q1RectPressureMeasure_real_univ hxpos hypos).trans_ne (mul_ne_zero hxpos.ne' hypos.ne')
+  rw [stokesCellPressureProjection_eq_sub _ hμ
+      (q1Rect_integrable hx hy (q1RectPressureBasis_continuous hx hy i))
+      (q1Rect_integrable hx hy (q1RectPressureBasis_continuous hx hy j))
+      (q1Rect_integrable hx hy
+        ((q1RectPressureBasis_continuous hx hy i).mul (q1RectPressureBasis_continuous hx hy j))),
+    q1RectPressureBasis_mean hxpos hypos, q1RectPressureBasis_mean hxpos hypos,
+    q1RectPressureMeasure_real_univ hxpos hypos,
+    ← q1RectPressureMass_apply hxpos hypos]
+  simp only [q1RectPressureProjectionMatrix, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul,
+    vecMulVec_apply, q1RectPressureAverageWeights]
+  ring
+
+/-- The nodal mass acts on the constant, checkerboard, and two stripe modes with
+eigenvalues $|T|/4$, $|T|/36$, $|T|/12$, and $|T|/12$, respectively. -/
+theorem q1RectPressureMass_mulVec_modes (hx hy : ℝ) (i : Fin 4) :
+    q1RectPressureMass hx hy *ᵥ q1p0PressureModes i =
+      (![hx * hy / 4, hx * hy / 36, hx * hy / 12, hx * hy / 12] i) • q1p0PressureModes i := by
+  fin_cases i <;> funext j <;> fin_cases j <;>
+    norm_num [q1RectPressureMass, q1p0PressureModes, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_succ, smul_eq_mul] <;> ring
+
+/-- The projection drops the constant mode and preserves the mass eigenvalues on
+the checkerboard and both stripe modes. -/
+theorem q1RectPressureProjection_mulVec_modes (hx hy : ℝ) (i : Fin 4) :
+    q1RectPressureProjectionMatrix hx hy *ᵥ q1p0PressureModes i =
+      (![0, hx * hy / 36, hx * hy / 12, hx * hy / 12] i) • q1p0PressureModes i := by
+  rw [q1RectPressureProjectionMatrix_eq]
+  fin_cases i <;> funext j <;> fin_cases j <;>
+    norm_num [q1p0PressureModes, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, smul_eq_mul] <;> ring
+
+/-- The quadratic form is the sum of four edge differences squared and five
+times each of the two diagonal differences squared, scaled by $|T|/144$. -/
+theorem q1RectPressureProjection_energy (hx hy : ℝ) (p : Fin 4 → ℝ) :
+    p ⬝ᵥ (q1RectPressureProjectionMatrix hx hy *ᵥ p) = (hx * hy / 144) *
+      ((p 0 - p 1) ^ 2 + (p 1 - p 2) ^ 2 + (p 2 - p 3) ^ 2 + (p 3 - p 0) ^ 2 +
+        5 * ((p 0 - p 2) ^ 2 + (p 1 - p 3) ^ 2)) := by
+  rw [q1RectPressureProjectionMatrix_eq]
+  simp [dotProduct, Matrix.mulVec, Fin.sum_univ_succ, smul_eq_mul]
+  ring
+
+/-- The discrete local projection leaves exactly the constants in its kernel. -/
+theorem q1RectPressureProjection_mulVec_eq_zero_iff {hx hy : ℝ}
+    (hxpos : 0 < hx) (hypos : 0 < hy) (p : Fin 4 → ℝ) :
+    q1RectPressureProjectionMatrix hx hy *ᵥ p = 0 ↔ ∃ t : ℝ, p = fun _ => t := by
+  let d : Fin 4 → ℝ := ![0, hx * hy / 36, hx * hy / 12, hx * hy / 12]
+  have hd (i : Fin 4) (hi : i ≠ 0) : d i ≠ 0 := by
+    fin_cases i
+    · exact (hi rfl).elim
+    all_goals exact ne_of_gt (by change 0 < hx * hy / _; positivity)
+  constructor
+  · intro hp
+    have hz (i : Fin 4) (hi : i ≠ 0) : q1p0PressureModes i ⬝ᵥ p = 0 := by
+      have h := q1p0_mulVec_modeCoordinate _ d (q1RectPressureProjection_mulVec_modes hx hy) p i
+      rw [hp, dotProduct_zero] at h
+      exact (mul_eq_zero.mp h.symm).resolve_left (hd i hi)
+    refine ⟨(q1p0PressureModes 0 ⬝ᵥ p) / 4, ?_⟩
+    conv_lhs => rw [q1p0PressureModes_expansion p]
+    rw [Finset.sum_eq_single 0]
+    · funext i
+      fin_cases i <;> simp [q1p0PressureModes]
+    · intro i _ hi
+      rw [hz i hi, zero_div, zero_smul]
+    · simp
+  · rintro ⟨t, rfl⟩
+    have h : (fun _ : Fin 4 => t) = t • q1p0PressureModes 0 := by
+      funext i
+      fin_cases i <;> simp [q1p0PressureModes]
+    rw [h, Matrix.mulVec_smul, q1RectPressureProjection_mulVec_modes hx hy 0]
+    simp
+
+/-- The removed rank-one contribution is precisely the square of the cell
+pressure mean times its area. -/
+theorem q1RectPressureProjection_energy_eq_mass_sub (hx hy : ℝ) (p : Fin 4 → ℝ) :
+    p ⬝ᵥ (q1RectPressureProjectionMatrix hx hy *ᵥ p) =
+      p ⬝ᵥ (q1RectPressureMass hx hy *ᵥ p) - hx * hy * ((∑ i, p i) / 4) ^ 2 := by
+  rw [q1RectPressureProjectionMatrix, Matrix.sub_mulVec, dotProduct_sub]
+  simp [Matrix.smul_mulVec, vecMulVec_mulVec, q1RectPressureAverageWeights,
+    dotProduct, Fin.sum_univ_succ, smul_eq_mul]
+  ring
+
+/-- The local stabilization is nonnegative, is bounded by nodal mass, and
+attains the mass bound on nodal pressures of mean zero. -/
+theorem q1RectPressureProjection_bounds {hx hy : ℝ}
+    (hxpos : 0 < hx) (hypos : 0 < hy) (p : Fin 4 → ℝ) :
+    0 ≤ p ⬝ᵥ (q1RectPressureProjectionMatrix hx hy *ᵥ p) ∧
+      p ⬝ᵥ (q1RectPressureProjectionMatrix hx hy *ᵥ p) ≤ p ⬝ᵥ (q1RectPressureMass hx hy *ᵥ p) ∧
+      (p ⬝ᵥ (q1RectPressureProjectionMatrix hx hy *ᵥ p) =
+        p ⬝ᵥ (q1RectPressureMass hx hy *ᵥ p) ↔ ∑ i, p i = 0) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [q1RectPressureProjection_energy]
+    positivity
+  · rw [q1RectPressureProjection_energy_eq_mass_sub]
+    exact sub_le_self _ (by positivity)
+  · rw [q1RectPressureProjection_energy_eq_mass_sub, sub_eq_self]
+    simp only [mul_eq_zero, hxpos.ne', hypos.ne', or_false, false_or, pow_eq_zero_iff (by decide : 2 ≠ 0),
+      div_eq_zero_iff, OfNat.ofNat_ne_zero]
+
+/-- The bilinear form of the consistent nodal mass equals the volume pairing. -/
+theorem q1RectPressureMass_bilinear {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    (p q : Fin 4 → ℝ) :
+    q ⬝ᵥ (q1RectPressureMass hx hy *ᵥ p) =
+      ∫ x, q1RectPressure hx hy q x * q1RectPressure hx hy p x ∂q1RectPressureMeasure hx hy := by
+  let ψ := q1RectPressureBasis hx hy
+  let μ := q1RectPressureMeasure hx hy
+  have hcont (i j : Fin 4) : Continuous (fun x => q i * (p j * (ψ i x * ψ j x))) :=
+    continuous_const.mul (continuous_const.mul
+      ((q1RectPressureBasis_continuous hx hy i).mul (q1RectPressureBasis_continuous hx hy j)))
+  have hmul : (fun x => q1RectPressure hx hy q x * q1RectPressure hx hy p x) =
+      fun x => ∑ i, ∑ j, q i * (p j * (ψ i x * ψ j x)) := by
+    funext x
+    simp only [q1RectPressure]
+    rw [Finset.sum_mul]
+    simp_rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    change q i * ψ i x * (p j * ψ j x) = q i * (p j * (ψ i x * ψ j x))
+    ring
+  rw [hmul, integral_finsetSum]
+  · simp only [Matrix.mulVec, dotProduct, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [integral_finsetSum]
+    · refine Finset.sum_congr rfl fun j _ => ?_
+      simp only [integral_const_mul]
+      change q i * (q1RectPressureMass hx hy i j * p j) =
+        q i * (p j * ∫ x, q1RectPressureBasis hx hy i x * q1RectPressureBasis hx hy j x ∂μ)
+      rw [← q1RectPressureMass_apply hxpos hypos, mul_comm (p j)]
+    · intro j _
+      exact q1Rect_integrable hx hy (hcont i j)
+  · intro i _
+    exact q1Rect_integrable hx hy (continuous_finsetSum _ fun j _ => hcont i j)
+
+/-- The matrix also gives the exact projection pairing of arbitrary local
+nodal pressures. -/
+theorem q1RectPressureProjection_bilinear {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    (p q : Fin 4 → ℝ) :
+    q ⬝ᵥ (q1RectPressureProjectionMatrix hx hy *ᵥ p) =
+      stokesCellPressureProjection (q1RectPressureMeasure hx hy)
+        (q1RectPressure hx hy q) (q1RectPressure hx hy p) := by
+  have hμ : (q1RectPressureMeasure hx hy).real Set.univ ≠ 0 :=
+    (q1RectPressureMeasure_real_univ hxpos hypos).trans_ne (mul_ne_zero hxpos.ne' hypos.ne')
+  rw [stokesCellPressureProjection_eq_sub _ hμ
+      (q1Rect_integrable hx hy (q1RectPressure_continuous hx hy q))
+      (q1Rect_integrable hx hy (q1RectPressure_continuous hx hy p))
+      (q1Rect_integrable hx hy ((q1RectPressure_continuous hx hy q).mul
+        (q1RectPressure_continuous hx hy p))),
+    ← q1RectPressureMass_bilinear hxpos hypos,
+    q1RectPressure_mean hxpos hypos, q1RectPressure_mean hxpos hypos,
+    q1RectPressureMeasure_real_univ hxpos hypos, q1RectPressureProjectionMatrix,
+    Matrix.sub_mulVec, dotProduct_sub]
+  simp [Matrix.smul_mulVec, vecMulVec_mulVec, q1RectPressureAverageWeights,
+    dotProduct, Fin.sum_univ_succ, smul_eq_mul]
+  ring
+
+/-- The local matrix is positive semidefinite. -/
+theorem q1RectPressureProjection_posSemidef {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy) :
+    (q1RectPressureProjectionMatrix hx hy).PosSemidef := by
+  refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg ?_ fun p => ?_
+  · rw [q1RectPressureProjectionMatrix_eq]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [Matrix.conjTranspose_apply]
+  · simpa only [star_trivial] using (q1RectPressureProjection_bounds hxpos hypos p).1
+
+/-- A nonzero nodal pressure has strictly positive consistent mass. -/
+theorem q1RectPressureMass_energy_pos {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    {p : Fin 4 → ℝ} (hp : p ≠ 0) :
+    0 < p ⬝ᵥ (q1RectPressureMass hx hy *ᵥ p) := by
+  obtain ⟨hn, hle, heq⟩ := q1RectPressureProjection_bounds hxpos hypos p
+  refine lt_of_le_of_ne (hn.trans hle) (Ne.symm fun hz => ?_)
+  have hcz : p ⬝ᵥ (q1RectPressureProjectionMatrix hx hy *ᵥ p) = 0 :=
+    le_antisymm (hle.trans_eq hz) hn
+  have hmean := heq.mp (hcz.trans hz.symm)
+  have hC := (q1RectPressureProjection_posSemidef hxpos hypos).dotProduct_mulVec_zero_iff (x := p)
+  obtain ⟨t, ht⟩ := (q1RectPressureProjection_mulVec_eq_zero_iff hxpos hypos p).mp
+    (hC.mp (by simpa only [star_trivial] using hcz))
+  rw [ht] at hmean
+  have ht₀ : t = 0 := by
+    simpa [Finset.sum_const, nsmul_eq_mul] using hmean
+  exact hp (ht.trans (funext fun _ => ht₀))
+
+variable {T J : Type*} [Fintype T] [Fintype J] [DecidableEq J]
+
+/-- Restrict the global pressure vector to a cell's four vertex degrees of freedom. -/
+def q1PressureRestriction (nodes : Fin 4 → J) : Matrix (Fin 4) J ℝ :=
+  fun i j => if j = nodes i then 1 else 0
+
+/-- Applying the restriction matrix reads the global pressure at each local vertex. -/
+theorem q1PressureRestriction_mulVec (nodes : Fin 4 → J) (p : J → ℝ) :
+    q1PressureRestriction nodes *ᵥ p = p ∘ nodes := by
+  funext i
+  simp [q1PressureRestriction, Matrix.mulVec, dotProduct, Finset.sum_ite_eq', Function.comp_apply]
+
+/-- Assemble any four-node cell matrix by its local-to-global vertex map. -/
+noncomputable def assembleQ1PressureMatrix (nodes : T → Fin 4 → J)
+    (M : T → Matrix (Fin 4) (Fin 4) ℝ) : Matrix J J ℝ :=
+  ∑ t, (q1PressureRestriction (nodes t))ᵀ * M t * q1PressureRestriction (nodes t)
+
+/-- The assembled pairing is the sum of its pairings on local nodal restrictions. -/
+theorem assembleQ1PressureMatrix_bilinear (nodes : T → Fin 4 → J)
+    (M : T → Matrix (Fin 4) (Fin 4) ℝ) (p q : J → ℝ) :
+    q ⬝ᵥ (assembleQ1PressureMatrix nodes M *ᵥ p) =
+      ∑ t, (q ∘ nodes t) ⬝ᵥ (M t *ᵥ (p ∘ nodes t)) := by
+  rw [assembleQ1PressureMatrix, Matrix.sum_mulVec, dotProduct_sum]
+  refine Finset.sum_congr rfl fun t _ => ?_
+  rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, dotProduct_transpose_mulVec,
+    q1PressureRestriction_mulVec, q1PressureRestriction_mulVec, dotProduct_comm]
+
+/-- The assembled equal-order stabilization with a cell scaling. The
+unparameterized Stokes scaling is the constant weight one. -/
+noncomputable def assembleQ1PressureProjection (nodes : T → Fin 4 → J)
+    (hx hy w : T → ℝ) : Matrix J J ℝ :=
+  assembleQ1PressureMatrix nodes fun t => w t • q1RectPressureProjectionMatrix (hx t) (hy t)
+
+/-- **Equation (3.93)** of [elman2014finite]. Assembly sums the actual cell
+projection integrals, using local copies of the nodal pressure functions. -/
+theorem assembleQ1PressureProjection_bilinear (nodes : T → Fin 4 → J)
+    (hx hy w : T → ℝ) (hX : ∀ t, 0 < hx t) (hY : ∀ t, 0 < hy t) (p q : J → ℝ) :
+    q ⬝ᵥ (assembleQ1PressureProjection nodes hx hy w *ᵥ p) =
+      ∑ t, w t * stokesCellPressureProjection (q1RectPressureMeasure (hx t) (hy t))
+        (q1RectPressure (hx t) (hy t) (q ∘ nodes t))
+        (q1RectPressure (hx t) (hy t) (p ∘ nodes t)) := by
+  rw [assembleQ1PressureProjection, assembleQ1PressureMatrix_bilinear]
+  refine Finset.sum_congr rfl fun t _ => ?_
+  rw [Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul,
+    q1RectPressureProjection_bilinear (hX t) (hY t)]
+
+/-- **Equation (3.96)** of [elman2014finite]. The assembled stabilization is
+nonnegative and bounded above by the assembled pressure mass. -/
+theorem assembleQ1PressureProjection_bounds (nodes : T → Fin 4 → J)
+    (hx hy : T → ℝ) (hX : ∀ t, 0 < hx t) (hY : ∀ t, 0 < hy t) (p : J → ℝ) :
+    0 ≤ p ⬝ᵥ (assembleQ1PressureProjection nodes hx hy (fun _ => 1) *ᵥ p) ∧
+      p ⬝ᵥ (assembleQ1PressureProjection nodes hx hy (fun _ => 1) *ᵥ p) ≤
+        p ⬝ᵥ (assembleQ1PressureMatrix nodes (fun t => q1RectPressureMass (hx t) (hy t)) *ᵥ p) := by
+  simp only [assembleQ1PressureProjection, one_smul, assembleQ1PressureMatrix_bilinear]
+  exact ⟨Finset.sum_nonneg fun t _ => (q1RectPressureProjection_bounds (hX t) (hY t) _).1,
+    Finset.sum_le_sum fun t _ => (q1RectPressureProjection_bounds (hX t) (hY t) _).2.1⟩
+
+/-- When every global pressure node belongs to a cell, the assembled nodal mass
+is strictly positive on nonzero pressures. -/
+theorem assembleQ1PressureMass_energy_pos (nodes : T → Fin 4 → J)
+    (hx hy : T → ℝ) (hX : ∀ t, 0 < hx t) (hY : ∀ t, 0 < hy t)
+    (hcover : ∀ j, ∃ t i, nodes t i = j) {p : J → ℝ} (hp : p ≠ 0) :
+    0 < p ⬝ᵥ (assembleQ1PressureMatrix nodes (fun t => q1RectPressureMass (hx t) (hy t)) *ᵥ p) := by
+  classical
+  obtain ⟨j, hj⟩ := Function.ne_iff.mp hp
+  obtain ⟨t, i, hti⟩ := hcover j
+  have hn : p ∘ nodes t ≠ 0 := by
+    intro hz
+    apply hj
+    simpa only [Function.comp_apply, hti, Pi.zero_apply] using congrFun hz i
+  rw [assembleQ1PressureMatrix_bilinear]
+  exact Finset.sum_pos'
+    (fun e _ => (q1RectPressureProjection_bounds (hX e) (hY e) _).1.trans
+      (q1RectPressureProjection_bounds (hX e) (hY e) _).2.1)
+    ⟨t, Finset.mem_univ _, q1RectPressureMass_energy_pos (hX t) (hY t) hn⟩
+
+/-- The diagonal projection-to-mass ratio (3.96) is at most one whenever
+the assembled mass is positive on the pressure in question. -/
+theorem assembleQ1PressureProjection_massRatio_le_one (nodes : T → Fin 4 → J)
+    (hx hy : T → ℝ) (hX : ∀ t, 0 < hx t) (hY : ∀ t, 0 < hy t) (p : J → ℝ)
+    (hp : 0 < p ⬝ᵥ (assembleQ1PressureMatrix nodes (fun t => q1RectPressureMass (hx t) (hy t)) *ᵥ p)) :
+    (p ⬝ᵥ (assembleQ1PressureProjection nodes hx hy (fun _ => 1) *ᵥ p)) /
+      (p ⬝ᵥ (assembleQ1PressureMatrix nodes (fun t => q1RectPressureMass (hx t) (hy t)) *ᵥ p)) ≤ 1 :=
+  (div_le_one hp).mpr (assembleQ1PressureProjection_bounds nodes hx hy hX hY p).2
+
+/-- For positive cell weights, the assembled matrix annihilates exactly the
+pressures that are constant on each cell. -/
+theorem assembleQ1PressureProjection_mulVec_eq_zero_iff (nodes : T → Fin 4 → J)
+    (hx hy w : T → ℝ) (hX : ∀ t, 0 < hx t) (hY : ∀ t, 0 < hy t)
+    (hw : ∀ t, 0 < w t) (p : J → ℝ) :
+    assembleQ1PressureProjection nodes hx hy w *ᵥ p = 0 ↔
+      ∀ t, ∃ a : ℝ, p ∘ nodes t = fun _ => a := by
+  constructor
+  · intro hz
+    have hs : (∑ t, w t *
+        ((p ∘ nodes t) ⬝ᵥ (q1RectPressureProjectionMatrix (hx t) (hy t) *ᵥ (p ∘ nodes t)))) = 0 := by
+      simpa only [assembleQ1PressureProjection, assembleQ1PressureMatrix_bilinear,
+        Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, dotProduct_zero] using
+        (congrArg (fun a : J → ℝ => p ⬝ᵥ a) hz)
+    have hnonneg (t : T) : 0 ≤ w t *
+        ((p ∘ nodes t) ⬝ᵥ (q1RectPressureProjectionMatrix (hx t) (hy t) *ᵥ (p ∘ nodes t))) :=
+      mul_nonneg (hw t).le (q1RectPressureProjection_bounds (hX t) (hY t) _).1
+    intro t
+    have ht := (Finset.sum_eq_zero_iff_of_nonneg (fun t _ => hnonneg t)).mp hs t
+      (Finset.mem_univ t)
+    have h0 := (mul_eq_zero.mp ht).resolve_left (hw t).ne'
+    have hC := (q1RectPressureProjection_posSemidef (hX t) (hY t)).dotProduct_mulVec_zero_iff
+      (x := p ∘ nodes t)
+    exact (q1RectPressureProjection_mulVec_eq_zero_iff (hX t) (hY t) _).mp
+      (hC.mp (by simpa only [star_trivial] using h0))
+  · intro h
+    have hl (t : T) :
+        q1RectPressureProjectionMatrix (hx t) (hy t) *ᵥ (p ∘ nodes t) = 0 :=
+      (q1RectPressureProjection_mulVec_eq_zero_iff (hX t) (hY t) _).mpr (h t)
+    simp only [assembleQ1PressureProjection, assembleQ1PressureMatrix, Matrix.sum_mulVec]
+    refine Finset.sum_eq_zero fun t _ => ?_
+    rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
+      q1PressureRestriction_mulVec, Matrix.smul_mulVec, hl, smul_zero, Matrix.mulVec_zero]
+
+/-- Connectedness by shared cells makes the assembled kernel the global
+constant pressure line. -/
+theorem assembleQ1PressureProjection_kernel_of_connected [Nonempty J]
+    (nodes : T → Fin 4 → J) (hx hy w : T → ℝ) (hX : ∀ t, 0 < hx t) (hY : ∀ t, 0 < hy t)
+    (hw : ∀ t, 0 < w t)
+    (hconnected : ∀ i j, Relation.ReflTransGen
+      (fun a b : J => ∃ t i j, nodes t i = a ∧ nodes t j = b) i j)
+    (p : J → ℝ) :
+    assembleQ1PressureProjection nodes hx hy w *ᵥ p = 0 ↔
+      ∃ a : ℝ, p = fun _ => a := by
+  rw [assembleQ1PressureProjection_mulVec_eq_zero_iff nodes hx hy w hX hY hw]
+  constructor
+  · intro h
+    have he {a b : J} (hab : ∃ t i j, nodes t i = a ∧ nodes t j = b) : p a = p b := by
+      obtain ⟨t, i, j, rfl, rfl⟩ := hab
+      obtain ⟨r, hr⟩ := h t
+      exact (congrFun hr i).trans (congrFun hr j).symm
+    have hpath {a b : J} (hab : Relation.ReflTransGen
+        (fun i j : J => ∃ t k l, nodes t k = i ∧ nodes t l = j) a b) : p a = p b := by
+      induction hab with
+      | refl => rfl
+      | tail _ hlast ih => exact ih.trans (he hlast)
+    let a := Classical.arbitrary J
+    exact ⟨p a, funext fun b => hpath (hconnected b a)⟩
+  · rintro ⟨a, rfl⟩ t
+    exact ⟨a, rfl⟩
+
+/-- **Equation (3.95)** of [elman2014finite]. The unparameterized projection
+contributes its negative to the pressure-pressure block. -/
+noncomputable def q1ProjectedStokesMatrix (A : Matrix ι ι ℝ) (B : Matrix J ι ℝ)
+    (nodes : T → Fin 4 → J) (hx hy : T → ℝ) : Matrix (ι ⊕ J) (ι ⊕ J) ℝ :=
+  Matrix.fromBlocks A Bᵀ B (-assembleQ1PressureProjection nodes hx hy (fun _ => 1))
+
+end PressureProjection
 
 end ElmanSilvesterWathen.Chapter03

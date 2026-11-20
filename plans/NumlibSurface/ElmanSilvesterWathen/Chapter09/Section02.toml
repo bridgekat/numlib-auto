@@ -113,7 +113,7 @@ id = "leastSquaresCommutatorFirstStabilizer"
 kind = "definition"
 source = 'elman2014finite, Eqs. (9.54)–(9.56)'
 desc = '''
-On the congruent four-cell macroelement the checked C₁ is one quarter of the normalized cycle jump. Assemble this scaling over general Q₁–P₀ macroelement families and formalize the Q₁–Q₁ term Σ_T |T|⁻¹∫_T(p−Π₀p)(q−Π₀q). The auxiliary incompressibility equation is b(u,q)−c₁(p,q)=0.
+On the congruent four-cell macroelement the checked C₁ is one quarter of the normalized cycle jump. Assemble this scaling over general Q₁–P₀ macroelement families and connect the assembled stabilizer to the auxiliary incompressibility equation b(u,q)−c₁(p,q)=0. The rectangular Q₁–Q₁ form and its local and assembled matrices are proved.
 '''
 
 [[node]]
@@ -121,7 +121,7 @@ id = "leastSquaresCommutatorSecondStabilizer"
 kind = "definition"
 source = 'elman2014finite, Eqs. (9.57)–(9.58)'
 desc = '''
-The congruent four-cell mass-scaled diffusion factor 81ν/(16(h_x h_y)²) is checked. In the following Schur comparison the printed factor 36ν/(h_x h_y)² is for the square patch. For aspect ratio r=h_x/h_y, verify the factor 9ν(r+1/r)²/(h_x h_y)² using (3.67). Assemble C₂ with ν/(4|M|) times the normalized macroelement jumps or Σ_T ν/|T|² times the element inner products of the mean-free projections, including the physical inverse hypotheses for the assembled spaces.
+The congruent four-cell mass-scaled diffusion factor 81ν/(16(h_x h_y)²) is checked. In the following Schur comparison the printed factor 36ν/(h_x h_y)² is for the square patch. For aspect ratio r=h_x/h_y, verify the factor 9ν(r+1/r)²/(h_x h_y)² using (3.67). Assemble Q₁–P₀ C₂ with ν/(4|M|) times the normalized macroelement jumps. The rectangular equal-order weighted projection and its kernel are proved. The physical inverse hypotheses for the assembled least-squares commutator factors remain to be established.
 '''
 deps = ["leastSquaresCommutatorFirstStabilizer"]
 
@@ -263,3 +263,27 @@ source = 'elman2014finite, §9.2, (9.53) and Table 9.1, gauged inverses'
 [[node]]
 id = 'q1p0Macroelement_massScaled_diffusion'
 source = 'elman2014finite, §9.2, discussion of (9.57), four-cell coefficient identity'
+
+[[node]]
+id = 'q1LeastSquaresCommutatorFirstStabilizer'
+source = 'elman2014finite, §9.2.5, (9.56) and (9.58)'
+
+[[node]]
+id = 'q1LeastSquaresCommutatorSecondStabilizer'
+source = 'elman2014finite, §9.2.5, (9.56) and (9.58)'
+
+[[node]]
+id = 'q1LeastSquaresCommutatorFirstCell_eq'
+source = 'elman2014finite, §9.2.5, (9.56) and (9.58)'
+
+[[node]]
+id = 'q1LeastSquaresCommutatorCell_scaling'
+source = 'elman2014finite, §9.2.5, (9.56) and (9.58)'
+
+[[node]]
+id = 'q1LeastSquaresCommutatorStabilizers_bilinear'
+source = 'elman2014finite, §9.2.5, (9.56) and (9.58)'
+
+[[node]]
+id = 'q1LeastSquaresCommutatorStabilizers_kernel'
+source = 'elman2014finite, §9.2.5, (9.56) and (9.58)'
