@@ -103,14 +103,15 @@ id = 'spectrallyEquivalent_uniform_spectrum'
 source = 'elman2014finite, Remark 2.5, (2.26)'
 
 [[node]]
+id = 'poissonEffectiveConditionNumber_le_of_spectrum'
+source = 'elman2014finite, Remark 2.5 and (2.24)'
+
+[[node]]
+id = 'poissonSpectralBounds_quadratic'
+source = 'elman2014finite, Remark 2.5, converse to (2.26)'
+
+[[node]]
 id = 'remark_2_5'
-kind = 'theorem'
-desc = '''
-Conversely, a spectral enclosure in [c,C] for the SPD preconditioned family implies the
-quadratic-form bound by symmetric congruence. Give the uniform effective condition-number
-bound C/c on nonzero dimensions.
-'''
-deps = ["spectrallyEquivalent", "poissonCongruence_energy_spectrum"]
 source = 'elman2014finite, Remark 2.5, (2.26)'
 
 [[node]]
@@ -126,12 +127,11 @@ id = 'poissonJacobiGaussSeidelSplittings'
 source = 'elman2014finite, §2.2.2, splitting framework, and §2.5.1, constant-diagonal Jacobi'
 
 [[node]]
+id = 'algorithm_2_3_ok_of_uniform_diagonal'
+source = 'Extension of elman2014finite, §2.2.1, Algorithm 2.3'
+
+[[node]]
 id = 'ic0_diagonal_shift_general'
-kind = 'theorem'
-desc = '''
-Extend the diagonal-shift guarantee beyond nonpositive off-diagonal entries. Distinguish existence of an exact positive-pivot shift from the choice of numerical safeguards or floating-point pivot tolerances.
-'''
-deps = ['algorithm_2_3_exists_diagonal_shift_of_nonpos_offDiag']
 source = 'Extension of elman2014finite, §2.2.1, Algorithm 2.3'
 
 [[node]]

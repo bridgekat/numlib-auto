@@ -430,9 +430,8 @@ GMRES bound for exact invertible block preconditioning.
   certificates, higher-order conformity, quantitative estimator bounds, and higher-order
   or spatial mass and stiffness scaling remain open.
 * **Chapter 2.** Constructive modified elimination, sparse complexity, domain decomposition,
-  and the converse and condition-number clauses of Remark 2.5 remain open. Geometric
-  multigrid approximation and convergence, automatic algebraic multigrid recursion, and
-  coverage repair also remain open.
+  geometric multigrid approximation and convergence, automatic algebraic multigrid recursion,
+  and coverage repair remain open.
 * **Chapter 3.** Corner results, concrete mesh-pair stability, geometric rates,
   stabilized consistency, and coupled residual estimates are pending.
 * **Chapter 4.** Geometric stability and stabilization constants for concrete mixed

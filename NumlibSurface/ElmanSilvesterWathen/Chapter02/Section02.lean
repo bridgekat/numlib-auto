@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import Numlib.Krylov.Preconditioned
 import Numlib.Eigen.Pencil
+import Numlib.LinearAlgebra.Matrix.Cholesky
 import Numlib.Stationary.SPD
 import Numlib.Preconditioner.ILU
 import Numlib.Direct.Substitution
@@ -33,8 +34,7 @@ loops. A failed diagonal test reports the row and radicand.
 
 * Incomplete factorizations with threshold dropping, a modified IC(0) elimination
   recurrence, Poisson condition-number scaling, and floating-point error bounds.
-* Diagonal shift guarantees for general sign patterns, domain decomposition, and
-  the converse and condition-number clauses of spectral equivalence.
+* Domain decomposition and mesh-independent bounds for practical multigrid cycles.
 -/
 
 open Matrix Polynomial
@@ -148,6 +148,97 @@ theorem spectrallyEquivalent_uniform_spectrum {ι : Type*} {dim : ι → ℕ}
   exact ⟨c, C, hc, hcC, fun i =>
     Matrix.spectrum_inv_mul_subset_of_posDef (hPD i).1.1 (hPD i).2
       (fun x => (hbounds i x).1) (fun x => (hbounds i x).2)⟩
+
+private theorem poissonCongruence_spectrum_real_subset {A M H : Mat}
+    (hA : A.PosDef) (hH : IsUnit H) (hM : M = H * Hᵀ) {c C : ℝ}
+    (hs : spectrum ℂ (Matrix.complexify (M⁻¹ * A)) ⊆ Complex.ofReal '' Set.Icc c C) :
+    spectrum ℝ (H⁻¹ * A * (Hᵀ)⁻¹) ⊆ Set.Icc c C := by
+  intro t₀ ht₀
+  have hr : t₀ ∈ spectrum ℝ (M⁻¹ * A) := by
+    rwa [(poissonCongruence_energy_spectrum hA hH hM).2.1]
+  have hz := (Matrix.ofReal_mem_spectrum_complexify_iff (M⁻¹ * A) t₀).mpr hr
+  obtain ⟨t, ht, he⟩ := hs hz
+  simpa only [Complex.ofReal_injective he] using ht
+
+/-- The eigenvalue enclosure for the symmetric representative of the
+preconditioned matrix controls its effective condition number. -/
+theorem poissonEffectiveConditionNumber_le_of_spectrum [NeZero n] {B : Mat} (hB : B.PosDef)
+    {c C : ℝ} (hc : 0 < c) (hcC : c ≤ C) (hs : spectrum ℝ B ⊆ Set.Icc c C) :
+    poissonEffectiveConditionNumber B hB.isHermitian ≤ C / c := by
+  let S := Finset.univ.image hB.isHermitian.eigenvalues
+  have hS : S.Nonempty := Finset.univ_nonempty.image _
+  have hb {t : ℝ} (ht : t ∈ S) : t ∈ Set.Icc c C := by
+    apply hs
+    rw [hB.isHermitian.spectrum_real_eq_range_eigenvalues]
+    simpa [S] using ht
+  have hlo := (hb (S.min'_mem hS)).1
+  have hhi := (hb (S.max'_mem hS)).2
+  change S.max' hS / S.min' hS ≤ C / c
+  exact (div_le_div_of_nonneg_right hhi (hc.le.trans hlo)).trans
+    (div_le_div_of_nonneg_left (hc.le.trans hcC) hc hlo)
+
+/-- The converse form of (2.26) follows from the Rayleigh bounds for the
+symmetric representative and the change of variables $H^T x$. -/
+theorem poissonSpectralBounds_quadratic {A M H : Mat} (hA : A.PosDef) (hH : IsUnit H)
+    (hM : M = H * Hᵀ) {c C : ℝ}
+    (hs : spectrum ℂ (Matrix.complexify (M⁻¹ * A)) ⊆ Complex.ofReal '' Set.Icc c C)
+    (x : Fin n → ℝ) :
+    c * (M *ᵥ x ⬝ᵥ x) ≤ A *ᵥ x ⬝ᵥ x ∧ A *ᵥ x ⬝ᵥ x ≤ C * (M *ᵥ x ⬝ᵥ x) := by
+  let B := H⁻¹ * A * (Hᵀ)⁻¹
+  let z : Vec := WithLp.toLp 2 x
+  let y := L Hᵀ z
+  have hC := poissonCongruence_energy_spectrum hA hH hM
+  have hB : B.PosDef := hC.1
+  have hspec := poissonCongruence_spectrum_real_subset hA hH hM hs
+  have hBounds : (L B).IsSymmetricBoundedBy c C :=
+    hB.isHermitian.isSymmetricBoundedBy_toEuclideanLin fun i => hspec (by
+      rw [hB.isHermitian.spectrum_real_eq_range_eigenvalues]
+      exact ⟨i, rfl⟩)
+  have hAeq : inner ℝ (L B y) y = A *ᵥ x ⬝ᵥ x := by
+    have h := congrArg (fun a : ℝ => a ^ 2) (hC.2.2 z)
+    change energyNorm (L B) y ^ 2 = energyNorm (L A) z ^ 2 at h
+    rw [hB.isSymmetricCoercive_toEuclideanLin.energyNorm_sq,
+      hA.isSymmetricCoercive_toEuclideanLin.energyNorm_sq] at h
+    have he : inner ℝ (L A z) z = A *ᵥ x ⬝ᵥ x := EuclideanSpace.inner_toLp_toLp_real _ _
+    simpa only [RCLike.re_to_real, he] using h
+  have hMeq : ‖y‖ ^ 2 = M *ᵥ x ⬝ᵥ x := by
+    rw [← real_inner_self_eq_norm_sq]
+    change inner ℝ (L Hᵀ z) (L Hᵀ z) = _
+    rw [← toEuclideanLin_transpose_inner_right, transpose_transpose,
+      ← toEuclideanLin_mul_apply, ← hM, toEuclideanLin_apply]
+    simp only [z, EuclideanSpace.inner_toLp_toLp_real, dotProduct_comm]
+  have hl := hBounds.le_re_inner y
+  have hu := hBounds.re_inner_le y
+  simp only [RCLike.re_to_real, hAeq, hMeq] at hl hu
+  exact ⟨hl, hu⟩
+
+/-- **Remark 2.5** of [elman2014finite]. An interval enclosing the preconditioned
+spectra of an SPD family gives its uniform quadratic-form comparison. For
+each nonempty system the symmetric preconditioned condition number is at
+most $C/c$. -/
+theorem remark_2_5 {ι : Type*} {dim : ι → ℕ}
+    {A M : (i : ι) → Matrix (Fin (dim i)) (Fin (dim i)) ℝ}
+    (h : ∀ i, (A i).PosDef ∧ (M i).PosDef)
+    {c C : ℝ} (hc : 0 < c) (hcC : c ≤ C)
+    (hs : ∀ i, spectrum ℂ (Matrix.complexify ((M i)⁻¹ * A i)) ⊆ Complex.ofReal '' Set.Icc c C) :
+    spectrallyEquivalent A M ∧
+      ∀ (i : ι) (hi : 0 < dim i) (H : Matrix (Fin (dim i)) (Fin (dim i)) ℝ)
+        (hH : IsUnit H) (hM : M i = H * Hᵀ),
+        let _ : NeZero (dim i) := ⟨hi.ne'⟩
+        let hB := (poissonCongruence_energy_spectrum (h i).1 hH hM).1
+        poissonEffectiveConditionNumber _ hB.isHermitian ≤ C / c := by
+  constructor
+  · refine ⟨h, c, C, hc, hcC, fun i x => ?_⟩
+    obtain ⟨W, hW, hM⟩ := Matrix.posDef_iff_exists_isUnit_conjTranspose_mul_self.mp (h i).2
+    have hH := (Matrix.isUnit_transpose W).mpr hW
+    have hF : M i = Wᵀ * (Wᵀ)ᵀ := by
+      simpa only [conjTranspose_eq_transpose_of_trivial, transpose_transpose] using hM.symm
+    exact poissonSpectralBounds_quadratic (h i).1 hH hF (hs i) x
+  · intro i hi H hH hM
+    let _ : NeZero (dim i) := ⟨hi.ne'⟩
+    exact poissonEffectiveConditionNumber_le_of_spectrum
+      (poissonCongruence_energy_spectrum (h i).1 hH hM).1 hc hcC
+      (poissonCongruence_spectrum_real_subset (h i).1 hH hM (hs i))
 
 /-- **Algorithm 2.2** of [elman2014finite]. With $z_k=M^{-1}r_k$, initialize $p_0=z_0$ and
 update $u_k,r_k,p_k$ with the PCG step. Applications of $M^{-1}$ are the preconditioner
@@ -1170,6 +1261,158 @@ theorem algorithm_2_3_exists_diagonal_shift_of_nonpos_offDiag (A : Mat) (hA : A.
     exact hZ i j hij
   obtain ⟨G, hG, _⟩ := algorithm_2_3_stieltjes hS
   exact ⟨σ, hσ, G, hG.1⟩
+
+private theorem abs_ic0DotPrefix_le {u v : Fin n → ℝ} {j : ℕ}
+    (hu : ∀ k : Fin n, k.val < j → |u k| ≤ 1)
+    (hv : ∀ k : Fin n, k.val < j → |v k| ≤ 1) :
+    |ic0DotPrefix u v j| ≤ (n : ℝ) := by
+  rw [ic0DotPrefix_eq_sum]
+  let I := Finset.univ.filter (fun k : Fin n => k.val < j)
+  calc
+    |∑ k ∈ I, u k * v k| ≤ ∑ k ∈ I, |u k * v k| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _k ∈ I, (1 : ℝ) := by
+      apply Finset.sum_le_sum
+      intro k hk
+      have h := (Finset.mem_filter.mp hk).2
+      rw [abs_mul, ← one_mul (1 : ℝ)]
+      exact mul_le_mul (hu k h) (hv k h) (abs_nonneg _) zero_le_one
+    _ ≤ (n : ℝ) := by
+      simp only [Finset.sum_const, nsmul_eq_mul, mul_one]
+      exact_mod_cast (show I.card ≤ n by simpa only [Fintype.card_fin] using Finset.card_le_univ I)
+
+private theorem ic0_rowPrefix_abs_le_one (A B : Mat) (i : Fin n)
+    {C D : ℝ} (hCD : C + n ≤ D) (hD : 0 < D)
+    (hA : ∀ j : Fin n, j < i → |A i j| ≤ C)
+    (hdiag : ∀ j : Fin n, j < i → D ≤ B j j)
+    (hoff : ∀ j k : Fin n, j < i → k < j → |B j k| ≤ 1)
+    (t : ℕ) (ht : t ≤ i.val) :
+    ∀ j : Fin n, |ic0RowPrefix ic0RealArithmetic A B i t j| ≤ 1 := by
+  classical
+  induction t with
+  | zero => simp [ic0RowPrefix]
+  | succ t ih =>
+    have hti : t < i.val := by omega
+    have htn : t < n := hti.trans i.isLt
+    let j : Fin n := ⟨t, htn⟩
+    have hj : j < i := hti
+    have hr := ih (by omega)
+    let r := ic0RowPrefix ic0RealArithmetic A B i t
+    have hstep : ic0RowPrefix ic0RealArithmetic A B i (t + 1) =
+        if A i j = 0 then r
+        else Function.update r j ((A i j - ic0DotPrefix r (B j) t) / B j j) := by
+      rw [ic0RowPrefix, dite_eq_left htn]
+      simp only [ic0RealArithmetic, decide_eq_true_eq, r, j]
+    intro k
+    rw [hstep]
+    by_cases hv : A i j = 0
+    · simpa only [ite_eq_left hv] using hr k
+    rw [ite_eq_right hv]
+    by_cases hk : k = j
+    · subst k
+      rw [Function.update_self, abs_div, abs_of_pos (hD.trans_le (hdiag j hj))]
+      apply (div_le_iff₀ (hD.trans_le (hdiag j hj))).mpr
+      rw [one_mul]
+      have hdot := abs_ic0DotPrefix_le (u := r) (v := B j)
+        (fun l _ => hr l) (fun l hl => hoff j l hj hl)
+      exact ((abs_sub _ _).trans (add_le_add (hA j hj) hdot)).trans
+        (hCD.trans (hdiag j hj))
+    · simpa only [Function.update_of_ne hk] using hr k
+
+/-- A uniform bound $C$ on the retained off-diagonal entries and a diagonal
+large enough to dominate $(C+n)^2+n$ guarantee positive IC(0) pivots.
+The recurrence only uses the lower part of the matrix. -/
+theorem algorithm_2_3_ok_of_uniform_diagonal (A : Mat) {C : ℝ} (hC : 0 < C)
+    (hA : ∀ i j : Fin n, j < i → |A i j| ≤ C)
+    (hdiag : ∀ i : Fin n, (C + n) ^ 2 + n ≤ A i i) :
+    ∃ B : Mat, algorithm_2_3 A = .ok B ∧ ∀ i : Fin n, C + n ≤ B i i := by
+  classical
+  let D := C + (n : ℝ)
+  have hD : 0 < D := by dsimp [D]; positivity
+  have fill (t : ℕ) (ht : t ≤ n) :
+      ∃ B : Mat, ic0Rows ic0RealArithmetic A t = .ok B ∧
+        (∀ i : Fin n, i.val < t → D ≤ B i i) ∧
+        ∀ i j : Fin n, i.val < t → j < i → |B i j| ≤ 1 := by
+    induction t with
+    | zero => exact ⟨0, rfl, fun _ h => (Nat.not_lt_zero _ h).elim, fun _ _ h =>
+        (Nat.not_lt_zero _ h).elim⟩
+    | succ t ih =>
+      have htn : t < n := Nat.lt_of_succ_le ht
+      obtain ⟨B, hB, hBdiag, hBoff⟩ := ih (Nat.le_of_lt htn)
+      let i : Fin n := ⟨t, htn⟩
+      let r := ic0RowPrefix ic0RealArithmetic A B i t
+      let rad := A i i - ic0DotPrefix r r t
+      have hr : ∀ j : Fin n, |r j| ≤ 1 :=
+        ic0_rowPrefix_abs_le_one A B i le_rfl hD (hA i) hBdiag hBoff t le_rfl
+      have hdot := abs_ic0DotPrefix_le (u := r) (v := r) (j := t)
+        (fun j _ => hr j) (fun j _ => hr j)
+      have hrad : D ^ 2 ≤ rad := by
+        have hh := (le_abs_self (ic0DotPrefix r r t)).trans hdot
+        have hi := hdiag i
+        change D ^ 2 + n ≤ A i i at hi
+        dsimp only [rad]
+        linarith only [hh, hi]
+      have hp : 0 < rad := (sq_pos_of_pos hD).trans_le hrad
+      let F : Mat := Matrix.of fun j k =>
+        if j = i then Function.update r i (Real.sqrt rad) k else B j k
+      refine ⟨F, ?_, ?_, ?_⟩
+      · rw [ic0Rows, hB]
+        change (if hh : t < n then ic0CompleteRow ic0RealArithmetic A B ⟨t, hh⟩
+          else .ok B) = .ok F
+        rw [dite_eq_left htn, ic0CompleteRow]
+        change (if ic0RealArithmetic.positive rad then
+          (Except.ok F : Except (IC0Breakdown n ℝ) Mat) else Except.error ⟨i, rad⟩) = Except.ok F
+        simp [ic0RealArithmetic, hp]
+      · intro j hj
+        change D ≤ (if j = i then Function.update r i (Real.sqrt rad) j else B j j)
+        by_cases hji : j = i
+        · subst j
+          simp only [Function.update_self]
+          exact (Real.sqrt_sq hD.le).symm.trans_le (Real.sqrt_le_sqrt hrad)
+        · rw [ite_eq_right hji]
+          exact hBdiag j (by
+            have he : j.val ≠ t := fun he => hji (Fin.ext he)
+            omega)
+      · intro j k hj hk
+        change |if j = i then Function.update r i (Real.sqrt rad) k else B j k| ≤ 1
+        by_cases hji : j = i
+        · subst j
+          simp only [Function.update_of_ne (ne_of_lt hk)]
+          exact hr k
+        · rw [ite_eq_right hji]
+          exact hBoff j k (by
+            have he : j.val ≠ t := fun he => hji (Fin.ext he)
+            omega) hk
+  obtain ⟨B, hB, hBdiag, _⟩ := fill n le_rfl
+  exact ⟨B, hB, fun i => hBdiag i i.isLt⟩
+
+/-- Adding a sufficiently large positive diagonal shift makes every exact
+IC(0) pivot positive, including when the retained off-diagonal entries
+have mixed signs. -/
+theorem ic0_diagonal_shift_general (A : Mat) :
+    ∃ σ₀ > (0 : ℝ), ∀ σ ≥ σ₀, ∃ G : Mat, algorithm_2_3 (A + σ • 1) = .ok G := by
+  let C := (∑ i : Fin n, ∑ j : Fin n, |A i j|) + 1
+  have hC : 0 < C := by
+    exact add_pos_of_nonneg_of_pos
+      (Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => abs_nonneg _) zero_lt_one
+  have hCA (i j : Fin n) : |A i j| ≤ C := by
+    calc
+      |A i j| ≤ ∑ k : Fin n, |A i k| :=
+        Finset.single_le_sum (f := fun k : Fin n => |A i k|)
+          (fun k _ => abs_nonneg _) (Finset.mem_univ j)
+      _ ≤ ∑ l : Fin n, ∑ k : Fin n, |A l k| :=
+        Finset.single_le_sum (f := fun l : Fin n => ∑ k : Fin n, |A l k|)
+          (fun l _ => Finset.sum_nonneg fun k _ => abs_nonneg _) (Finset.mem_univ i)
+      _ ≤ C := le_add_of_nonneg_right zero_le_one
+  refine ⟨(C + n) ^ 2 + n + C, by positivity, fun σ hσ => ?_⟩
+  obtain ⟨G, hG, _⟩ := algorithm_2_3_ok_of_uniform_diagonal (A + σ • 1) hC (by
+    intro i j hji
+    have hne : i ≠ j := (ne_of_gt hji)
+    simpa [Matrix.one_apply_ne hne] using hCA i j) (by
+    intro i
+    have hi := (neg_le_neg (hCA i i)).trans (neg_abs_le (A i i))
+    simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one]
+    linarith only [hi, hσ])
+  exact ⟨G, hG⟩
 
 /-- Row-sum preservation fixes the modified diagonal discrepancy to the
 negative sum of the off-diagonal discrepancies in that row. -/
