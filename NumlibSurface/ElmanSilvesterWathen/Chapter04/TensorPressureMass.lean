@@ -12,9 +12,8 @@ For affine tensor $Q_1$ elements the comparison follows from the one-dimensional
 Lagrange mass integrals and a tensor diagonalization. The constants are independent
 of each cell's affine Jacobian.
 
-## Not formalized
-
-The tetrahedral $P_1$ and rectangular $Q_2$ cases remain open.
+The rectangular $Q_2$ comparison is in `Chapter04.RectangularQ2PressureMass`.
+The tetrahedral $P_1$ case remains open.
 -/
 
 namespace ElmanSilvesterWathen.Chapter04

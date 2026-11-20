@@ -40,6 +40,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesSpectralGap
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesErrorNorm
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesMinresInertia
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TensorPressureMass
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.RectangularQ2PressureMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TriangularPressureMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.ChebyshevPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.PressurePCG
@@ -375,6 +376,8 @@ GMRES bound for exact invertible block preconditioning.
   has multiplier \(\lvert K\rvert/12\) when the integer matrix has diagonal entries two.
 * **Remark 4.4** (reading). The assembled rectangular and brick Q₁ comparison uses
   affine cells with matching traces on their intersections.
+  The biquadratic rectangle constants and physical assembly are in
+  `Chapter04.RectangularQ2PressureMass`.
 * **Section 4.2.2, spectral gap** (correction). The leading negative endpoint term is
   `-γθ√δ`. The square Dirichlet Jacobi comparison has a sharp quadratic mesh limit.
 * **Equations (4.51)–(4.52)** (correction). The two-interval quadratic reflects about

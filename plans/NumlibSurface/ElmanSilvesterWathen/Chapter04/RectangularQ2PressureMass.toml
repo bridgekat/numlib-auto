@@ -1,0 +1,205 @@
+namespace = "ElmanSilvesterWathen.Chapter04"
+
+[[node]]
+id = 'RectangularQ2Pressure.CellNode'
+source = 'elman2014finite, Remark 4.4, endpoint and midpoint axis integrals'
+
+[[node]]
+id = 'RectangularQ2Pressure.axisShape'
+source = 'elman2014finite, Remark 4.4, endpoint and midpoint axis integrals'
+
+[[node]]
+id = 'RectangularQ2Pressure.axisMass'
+source = 'elman2014finite, Remark 4.4, endpoint and midpoint axis integrals'
+
+[[node]]
+id = 'RectangularQ2Pressure.axisMass_eq'
+source = 'elman2014finite, Remark 4.4, endpoint and midpoint axis integrals'
+
+[[node]]
+id = 'RectangularQ2Pressure.axisMass_physical'
+source = 'elman2014finite, Remark 4.4, endpoint and midpoint axis integrals'
+
+[[node]]
+id = 'RectangularQ2Pressure.scaledAxisMass'
+source = 'elman2014finite, Remark 4.4, normalized axis spectrum'
+
+[[node]]
+id = 'RectangularQ2Pressure.axisScale'
+source = 'elman2014finite, Remark 4.4, normalized axis spectrum'
+
+[[node]]
+id = 'RectangularQ2Pressure.axisMass_factor'
+source = 'elman2014finite, Remark 4.4, normalized axis spectrum'
+
+[[node]]
+id = 'RectangularQ2Pressure.axisEigenvalue'
+source = 'elman2014finite, Remark 4.4, normalized axis spectrum'
+
+[[node]]
+id = 'RectangularQ2Pressure.scaledAxisMass_charpoly'
+source = 'elman2014finite, Remark 4.4, normalized axis spectrum'
+
+[[node]]
+id = 'RectangularQ2Pressure.physicalNode'
+source = 'elman2014finite, (4.26), Remark 4.4, physical affine cell integrals'
+
+[[node]]
+id = 'RectangularQ2Pressure.shape'
+source = 'elman2014finite, (4.26), Remark 4.4, physical affine cell integrals'
+
+[[node]]
+id = 'RectangularQ2Pressure.physicalNode_injective'
+source = 'elman2014finite, (4.26), Remark 4.4, physical affine cell integrals'
+
+[[node]]
+id = 'RectangularQ2Pressure.physicalNode_mem_cell'
+source = 'elman2014finite, (4.26), Remark 4.4, physical affine cell integrals'
+
+[[node]]
+id = 'RectangularQ2Pressure.shape_node'
+source = 'elman2014finite, (4.26), Remark 4.4, physical affine cell integrals'
+
+[[node]]
+id = 'RectangularQ2Pressure.continuous_shape'
+source = 'elman2014finite, (4.26), Remark 4.4, physical affine cell integrals'
+
+[[node]]
+id = 'RectangularQ2Pressure.cellMass'
+source = 'elman2014finite, (4.26), Remark 4.4, physical affine cell integrals'
+
+[[node]]
+id = 'RectangularQ2Pressure.cellMass_eq'
+source = 'elman2014finite, (4.26), Remark 4.4, physical affine cell integrals'
+
+[[node]]
+id = 'RectangularQ2Pressure.scaledMass'
+source = 'elman2014finite, (4.24), Remark 4.4, normalized tensor spectrum'
+
+[[node]]
+id = 'RectangularQ2Pressure.eigenvalue'
+source = 'elman2014finite, (4.24), Remark 4.4, normalized tensor spectrum'
+
+[[node]]
+id = 'RectangularQ2Pressure.scaledMass_charpoly'
+source = 'elman2014finite, (4.24), Remark 4.4, normalized tensor spectrum'
+
+[[node]]
+id = 'RectangularQ2Pressure.scaledMass_charpoly_explicit'
+source = 'elman2014finite, (4.24), Remark 4.4, normalized tensor spectrum'
+
+[[node]]
+id = 'RectangularQ2Pressure.nodeScale'
+source = 'elman2014finite, (4.24), Remark 4.4, normalized tensor spectrum'
+
+[[node]]
+id = 'RectangularQ2Pressure.cellMass_factor'
+source = 'elman2014finite, (4.24), Remark 4.4, normalized tensor spectrum'
+
+[[node]]
+id = 'RectangularQ2Pressure.cellMass_diag'
+source = 'elman2014finite, (4.24), Remark 4.4, normalized tensor spectrum'
+
+[[node]]
+id = 'RectangularQ2Pressure.cellMass_diagonalBounds'
+source = 'elman2014finite, (4.24), Remark 4.4, normalized tensor spectrum'
+
+[[node]]
+id = 'RectangularQ2Pressure.cellMass_diagonal_inv_mul_charpoly'
+source = 'elman2014finite, (4.24), Remark 4.4, normalized tensor spectrum'
+
+[[node]]
+id = 'RectangularQ2Pressure.shape_on_first'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.shape_on_second'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.TraceMatch'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.match_first'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.match_second'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.match_node'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.FittedOverlap'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.FittedOverlap.traceMatch'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.ofFitted'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.domain'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.Node'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.node'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.node_injective'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.nodalShape'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.nodalShape_continuousOn'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.nodalShape_node'
+source = 'elman2014finite, (4.26), Remark 4.4, physical trace gluing'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.mass'
+source = 'elman2014finite, (4.24) and (4.26), Remark 4.4, physical global mass'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.mass_assembly'
+source = 'elman2014finite, (4.24) and (4.26), Remark 4.4, physical global mass'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.diagonal_assembly'
+source = 'elman2014finite, (4.24) and (4.26), Remark 4.4, physical global mass'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.diagonal_entry'
+source = 'elman2014finite, (4.24) and (4.26), Remark 4.4, physical global mass'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.diagonal_posDef'
+source = 'elman2014finite, (4.24) and (4.26), Remark 4.4, physical global mass'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.mass_diagonalBounds'
+source = 'elman2014finite, (4.24) and (4.26), Remark 4.4, physical global mass'
+
+[[node]]
+id = 'remark_4_4_rectangularQ2'
+source = 'elman2014finite, (4.24), Remark 4.4, rectangular Q₂'
