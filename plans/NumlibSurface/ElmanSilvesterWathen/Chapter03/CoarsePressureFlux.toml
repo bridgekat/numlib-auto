@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesPressureForm_rectanglePZeroExpansion"
+source = "elman2014finite, Theorem 3.11, coarse pressure tests"
+
+[[node]]
+id = "stokesRectangle_coarsePressure_pairing_eq_of_divergence_preserving"
+source = "elman2014finite, Theorem 3.11, coarse pressure tests"
+
+[[node]]
+id = "stokesRectangle_coarseDivergenceTest_of_transfer"
+source = "elman2014finite, Theorem 3.11, coarse pressure tests"

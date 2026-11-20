@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleEdgeBubbleLift
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 
 /-!
@@ -11,9 +11,11 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 Integration by parts compares the cell mean with the mean on either
 normal endpoint. Fubini and the quadratic integral bound give the
 aspect-dependent factor for the side-to-volume difference.
+Arclength and the shared-side geometry transfer the estimates to
+fitted physical cells and their neighbors.
 -/
 
-open MeasureTheory Set
+open MeasureTheory Set TopologicalSpace
 
 namespace ElmanSilvesterWathen.Chapter01
 
@@ -233,5 +235,255 @@ theorem rectangle_side_mean_sub_volume_mean_le {a b c d e : ℝ}
   calc
     _ = (d - c) * (Real.sqrt A / A) * Real.sqrt (∫ p in S, (D p) ^ 2) := by ring
     _ = _ := by rw [hv]; ring
+
+open EuclideanSpace
+
+local notation "V" => FlowSpace 2
+
+private theorem plane_integral_prod {a b c d : ℝ} (f : V → ℝ) :
+    (∫ p in (EuclideanSpace.rect a b c d : Set V), f p) =
+      ∫ p in Ioo a b ×ˢ Ioo c d, f (WithLp.toLp 2 ![p.1, p.2]) := by
+  let E := planeMeasurableEquiv
+  let F := f ∘ E.symm
+  have he : (EuclideanSpace.rect a b c d : Set V) = E ⁻¹' (Ioo a b ×ˢ Ioo c d) := by
+    ext p
+    simp only [mem_rect, E, Set.mem_preimage, planeMeasurableEquiv_apply, Set.mem_prod,
+      Set.mem_Ioo, and_assoc]
+  calc
+    _ = ∫ p in E ⁻¹' (Ioo a b ×ˢ Ioo c d), F (E p) := by rw [← he]; simp [F]
+    _ = ∫ p in Ioo a b ×ˢ Ioo c d, F p :=
+      measurePreserving_planeMeasurableEquiv.setIntegral_preimage_emb E.measurableEmbedding F _
+    _ = _ := by simp only [F, Function.comp_apply, E, planeMeasurableEquiv_symm_apply]
+
+/-- Arclength on a nondegenerate horizontal segment integrates by the
+physical horizontal coordinate. -/
+theorem integral_horizontalEdge_eq {a b e : ℝ} (hab : a < b) {f : V → ℝ}
+    (hf : Continuous f) :
+    (∫ p, f p ∂edgeMeasure (WithLp.toLp 2 ![a,e]) (WithLp.toLp 2 ![b,e])) =
+      ∫ x in Ioo a b, f (WithLp.toLp 2 ![x,e]) := by
+  let P : V := WithLp.toLp 2 ![a,e]
+  let Q : V := WithLp.toLp 2 ![b,e]
+  have hQ : Q - P = (b - a) • EuclideanSpace.single 0 1 := by
+    ext i
+    fin_cases i <;> simp [P, Q, EuclideanSpace.single]
+  have hL : ‖Q - P‖ = b - a := by
+    rw [hQ, norm_smul, EuclideanSpace.single, PiLp.norm_single, norm_one, mul_one,
+      Real.norm_of_nonneg (sub_nonneg.mpr hab.le)]
+  have hx (t : ℝ) : AffineMap.lineMap P Q t = WithLp.toLp 2 ![a + (b - a) * t, e] := by
+    rw [AffineMap.lineMap_apply_module]
+    ext i
+    fin_cases i <;> simp [P, Q, PiLp.add_apply, PiLp.smul_apply] <;> ring
+  change (∫ p, f p ∂edgeMeasure P Q) = _
+  rw [integral_edgeMeasure hf.continuousOn, hL]
+  simp_rw [hx]
+  rw [← intervalIntegral_eq_integral_Ioo hab.le]
+  let g (t : ℝ) := f (WithLp.toLp 2 ![t,e])
+  change (b - a) * (∫ t in (0 : ℝ)..1, g (a + (b - a) * t)) = ∫ t in a..b, g t
+  have h := intervalIntegral.smul_integral_comp_add_mul g (a := (0 : ℝ)) (b := 1) (b - a) a
+  simpa only [smul_eq_mul, mul_zero, add_zero, mul_one, add_sub_cancel] using h
+
+/-- For either horizontal side of a physical rectangular cell, its
+arclength mean differs from the volume mean by the normal-direction
+derivative times the normal width divided by the square root of area. -/
+theorem euclideanRectangle_horizontalSide_mean_le {a b c d e : ℝ}
+    (hab : a < b) (hcd : c < d) (he : e = c ∨ e = d)
+    {f : V → ℝ} (hf : ContDiff ℝ 1 f) :
+    ‖(∫ p, f p ∂edgeMeasure (WithLp.toLp 2 ![a,e]) (WithLp.toLp 2 ![b,e])) / (b - a) -
+      (∫ p in (EuclideanSpace.rect a b c d : Set V), f p) / ((b - a) * (d - c))‖ ≤
+      (d - c) / Real.sqrt ((b - a) * (d - c)) *
+        Real.sqrt (∫ p in (EuclideanSpace.rect a b c d : Set V),
+          (fderiv ℝ f p (EuclideanSpace.single 1 1)) ^ 2) := by
+  let F (p : ℝ × ℝ) := f (WithLp.toLp 2 ![p.1, p.2])
+  let D (p : ℝ × ℝ) := fderiv ℝ f (WithLp.toLp 2 ![p.1, p.2]) (EuclideanSpace.single 1 1)
+  have ht : Continuous (fun p : ℝ × ℝ => (WithLp.toLp 2 ![p.1, p.2] : V)) := by fun_prop
+  have hF : Continuous F := hf.continuous.comp ht
+  have hD : Continuous D := by
+    have hg := hf.continuous_fderiv (by decide : (1 : WithTop ℕ∞) ≠ 0)
+    exact (hg.comp ht).clm_apply continuous_const
+  have hd (x y : ℝ) : HasDerivAt (fun t => F (x, t)) (D (x,y)) y :=
+    (hf.differentiable (by decide) _).hasFDerivAt.comp_hasDerivAt y (hasDerivAt_toLp_snd x y)
+  rw [integral_horizontalEdge_eq hab hf.continuous, plane_integral_prod f,
+    plane_integral_prod (fun p => (fderiv ℝ f p (EuclideanSpace.single 1 1)) ^ 2)]
+  exact rectangle_side_mean_sub_volume_mean_le hab hcd he hF hD hd
+
+private theorem plane_integral_prod_swap {a b c d : ℝ} (f : V → ℝ) :
+    (∫ p in (EuclideanSpace.rect a b c d : Set V), f p) =
+      ∫ p in Ioo c d ×ˢ Ioo a b, f (WithLp.toLp 2 ![p.2, p.1]) := by
+  rw [plane_integral_prod]
+  exact (setIntegral_prod_swap (μ := (volume : Measure ℝ)) (ν := (volume : Measure ℝ))
+    (Ioo a b) (Ioo c d) (fun p => f (WithLp.toLp 2 ![p.1, p.2]))).symm
+
+/-- Arclength on a nondegenerate vertical segment integrates by the
+physical vertical coordinate. -/
+theorem integral_verticalEdge_eq {c d e : ℝ} (hcd : c < d) {f : V → ℝ}
+    (hf : Continuous f) :
+    (∫ p, f p ∂edgeMeasure (WithLp.toLp 2 ![e, c]) (WithLp.toLp 2 ![e, d])) =
+      ∫ y in Ioo c d, f (WithLp.toLp 2 ![e, y]) := by
+  let P : V := WithLp.toLp 2 ![e, c]
+  let Q : V := WithLp.toLp 2 ![e, d]
+  have hQ : Q - P = (d - c) • EuclideanSpace.single 1 1 := by
+    ext i
+    fin_cases i <;> simp [P, Q, EuclideanSpace.single]
+  have hL : ‖Q - P‖ = d - c := by
+    rw [hQ, norm_smul, EuclideanSpace.single, PiLp.norm_single, norm_one, mul_one,
+      Real.norm_of_nonneg (sub_nonneg.mpr hcd.le)]
+  have hx (t : ℝ) : AffineMap.lineMap P Q t = WithLp.toLp 2 ![e, c + (d - c) * t] := by
+    rw [AffineMap.lineMap_apply_module]
+    ext i
+    fin_cases i <;> simp [P, Q, PiLp.add_apply, PiLp.smul_apply] <;> ring
+  change (∫ p, f p ∂edgeMeasure P Q) = _
+  rw [integral_edgeMeasure hf.continuousOn, hL]
+  simp_rw [hx]
+  rw [← intervalIntegral_eq_integral_Ioo hcd.le]
+  let g (t : ℝ) := f (WithLp.toLp 2 ![e, t])
+  change (d - c) * (∫ t in (0 : ℝ)..1, g (c + (d - c) * t)) = ∫ t in c..d, g t
+  have h := intervalIntegral.smul_integral_comp_add_mul g (a := (0 : ℝ)) (b := 1) (d - c) c
+  simpa only [smul_eq_mul, mul_zero, add_zero, mul_one, add_sub_cancel] using h
+
+/-- The corresponding normal derivative bound for either vertical side. -/
+theorem euclideanRectangle_verticalSide_mean_le {a b c d e : ℝ}
+    (hab : a < b) (hcd : c < d) (he : e = a ∨ e = b)
+    {f : V → ℝ} (hf : ContDiff ℝ 1 f) :
+    ‖(∫ p, f p ∂edgeMeasure (WithLp.toLp 2 ![e, c]) (WithLp.toLp 2 ![e, d])) / (d - c) -
+      (∫ p in (EuclideanSpace.rect a b c d : Set V), f p) / ((b - a) * (d - c))‖ ≤
+      (b - a) / Real.sqrt ((b - a) * (d - c)) *
+        Real.sqrt (∫ p in (EuclideanSpace.rect a b c d : Set V),
+          (fderiv ℝ f p (EuclideanSpace.single 0 1)) ^ 2) := by
+  let F (p : ℝ × ℝ) := f (WithLp.toLp 2 ![p.2, p.1])
+  let D (p : ℝ × ℝ) := fderiv ℝ f (WithLp.toLp 2 ![p.2, p.1]) (EuclideanSpace.single 0 1)
+  have ht : Continuous (fun p : ℝ × ℝ => (WithLp.toLp 2 ![p.2, p.1] : V)) := by fun_prop
+  have hF : Continuous F := hf.continuous.comp ht
+  have hD : Continuous D := by
+    have hg := hf.continuous_fderiv (by decide : (1 : WithTop ℕ∞) ≠ 0)
+    exact (hg.comp ht).clm_apply continuous_const
+  have hd (y x : ℝ) : HasDerivAt (fun t => F (y, t)) (D (y, x)) x :=
+    (hf.differentiable (by decide) _).hasFDerivAt.comp_hasDerivAt x (hasDerivAt_toLp_fst x y)
+  rw [integral_verticalEdge_eq hcd hf.continuous, plane_integral_prod_swap f,
+    plane_integral_prod_swap (fun p => (fderiv ℝ f p (EuclideanSpace.single 0 1)) ^ 2)]
+  simpa only [mul_comm (d - c) (b - a)] using rectangle_side_mean_sub_volume_mean_le hcd hab he hF hD hd
+
+private theorem normal_width_div_sqrt_area {l w : ℝ} (hl : 0 < l) (hw : 0 < w) :
+    w / Real.sqrt (l * w) = Real.sqrt (w / l) := by
+  rw [Real.sqrt_div hw.le, Real.sqrt_mul hl.le]
+  have h := Real.sq_sqrt hw.le
+  field_simp [(Real.sqrt_pos.2 hl).ne', (Real.sqrt_pos.2 hw).ne']
+  nlinarith only [h]
+
+private theorem rectangle_vertex_coordinate (T : PoissonRectangle) (i : Fin 4) (k : Fin 2) :
+    T.vertex i k = (![T.width / 2, T.height / 2] : Fin 2 → ℝ) k *
+      q1Axis (quadrilateralVertexIndex i k) + T.center k := by
+  change (T.linearPart (poissonReferenceTensorNode q1Axis (quadrilateralVertexIndex i)) +
+    T.center) k = _
+  rw [PiLp.add_apply, PoissonRectangle.linearPart_apply]
+  rfl
+
+/-- The arclength mean on a physical cell side approximates the cell volume
+mean with a factor bounded by the square root of the cell aspect ratio. -/
+theorem poissonRectangle_sideMean_sub_cellMean_le (T : PoissonRectangle) (s : Fin 4)
+    {f : V → ℝ} (hf : ContDiff ℝ 1 f) :
+    let P := T.vertex (PoissonRectangle.edgeStart s)
+    let Q := T.vertex (PoissonRectangle.edgeEnd s)
+    ‖(∫ p, f p ∂edgeMeasure P Q) / ‖Q - P‖ -
+      (∫ p in (T.cell : Set V), f p) / (T.width * T.height)‖ ≤
+      Real.sqrt T.aspect * Real.sqrt (∫ p in (T.cell : Set V),
+        (fderiv ℝ f p (EuclideanSpace.single (![1, 0, 1, 0] s) 1)) ^ 2) := by
+  let a := T.center 0 - T.width / 2
+  let b := T.center 0 + T.width / 2
+  let c := T.center 1 - T.height / 2
+  let d := T.center 1 + T.height / 2
+  have hw : b - a = T.width := by dsimp only [a, b]; ring
+  have hh : d - c = T.height := by dsimp only [c, d]; ring
+  have hab : a < b := sub_pos.mp (hw ▸ T.width_pos)
+  have hcd : c < d := sub_pos.mp (hh ▸ T.height_pos)
+  have hhor (z : ℝ) (hz : z = c ∨ z = d) :
+      let P : V := WithLp.toLp 2 ![a, z]
+      let Q : V := WithLp.toLp 2 ![b, z]
+      ‖(∫ p, f p ∂edgeMeasure P Q) / ‖Q - P‖ -
+        (∫ p in (T.cell : Set V), f p) / (T.width * T.height)‖ ≤
+        Real.sqrt T.aspect * Real.sqrt (∫ p in (T.cell : Set V),
+          (fderiv ℝ f p (EuclideanSpace.single 1 1)) ^ 2) := by
+    let P : V := WithLp.toLp 2 ![a, z]
+    let Q : V := WithLp.toLp 2 ![b, z]
+    have hQ : Q - P = (b - a) • EuclideanSpace.single 0 1 := by
+      ext i
+      fin_cases i <;> simp [P, Q, EuclideanSpace.single]
+    change ‖(∫ p, f p ∂edgeMeasure P Q) / ‖Q - P‖ - _‖ ≤ _
+    rw [hQ, norm_smul, EuclideanSpace.single, PiLp.norm_single, norm_one, mul_one,
+      Real.norm_of_nonneg (sub_nonneg.mpr hab.le), hw]
+    have he := euclideanRectangle_horizontalSide_mean_le hab hcd hz hf
+    rw [hw, hh] at he
+    refine he.trans (mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _))
+    rw [normal_width_div_sqrt_area T.width_pos T.height_pos]
+    exact Real.sqrt_le_sqrt (le_max_right _ _)
+  have hvert (z : ℝ) (hz : z = a ∨ z = b) :
+      let P : V := WithLp.toLp 2 ![z, c]
+      let Q : V := WithLp.toLp 2 ![z, d]
+      ‖(∫ p, f p ∂edgeMeasure P Q) / ‖Q - P‖ -
+        (∫ p in (T.cell : Set V), f p) / (T.width * T.height)‖ ≤
+        Real.sqrt T.aspect * Real.sqrt (∫ p in (T.cell : Set V),
+          (fderiv ℝ f p (EuclideanSpace.single 0 1)) ^ 2) := by
+    let P : V := WithLp.toLp 2 ![z, c]
+    let Q : V := WithLp.toLp 2 ![z, d]
+    have hQ : Q - P = (d - c) • EuclideanSpace.single 1 1 := by
+      ext i
+      fin_cases i <;> simp [P, Q, EuclideanSpace.single]
+    change ‖(∫ p, f p ∂edgeMeasure P Q) / ‖Q - P‖ - _‖ ≤ _
+    rw [hQ, norm_smul, EuclideanSpace.single, PiLp.norm_single, norm_one, mul_one,
+      Real.norm_of_nonneg (sub_nonneg.mpr hcd.le), hh]
+    have he := euclideanRectangle_verticalSide_mean_le hab hcd hz hf
+    rw [hw, hh] at he
+    refine he.trans (mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _))
+    rw [mul_comm T.width T.height, normal_width_div_sqrt_area T.height_pos T.width_pos]
+    exact Real.sqrt_le_sqrt (le_max_left _ _)
+  have hnode (s : Fin 4) : T.vertex s =
+      (![WithLp.toLp 2 ![a, c], WithLp.toLp 2 ![b, c],
+        WithLp.toLp 2 ![b, d], WithLp.toLp 2 ![a, d]] : Fin 4 → V) s := by
+    ext i
+    fin_cases s <;> fin_cases i <;>
+      norm_num [rectangle_vertex_coordinate, quadrilateralVertexIndex, q1Axis, a, b, c, d] <;> ring
+  dsimp only
+  rw [hnode (PoissonRectangle.edgeStart s), hnode (PoissonRectangle.edgeEnd s)]
+  fin_cases s
+  · exact hhor c (Or.inl rfl)
+  · exact hvert b (Or.inr rfl)
+  · exact hhor d (Or.inr rfl)
+  · exact hvert a (Or.inl rfl)
+
+/-- Two fine cells with a common physical side have a difference of
+volume means controlled by the normal derivative on the two cells. -/
+theorem poissonRectangle_neighbor_cellMean_le {Ω : Opens V} {I : Type*}
+    (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M)
+    (e : I × Fin 4) (he : ¬ poissonRectangleIsBoundarySide M R e)
+    {f : V → ℝ} (hf : ContDiff ℝ 1 f) :
+    let e' := poissonRectanglePartner M R e he
+    let T := M.cells e.1
+    let S := M.cells e'.1
+    ‖(∫ p in (T.cell : Set V), f p) / (T.width * T.height) -
+      (∫ p in (S.cell : Set V), f p) / (S.width * S.height)‖ ≤
+      Real.sqrt T.aspect * Real.sqrt (∫ p in (T.cell : Set V),
+        (fderiv ℝ f p (EuclideanSpace.single (![1, 0, 1, 0] e.2) 1)) ^ 2) +
+      Real.sqrt S.aspect * Real.sqrt (∫ p in (S.cell : Set V),
+        (fderiv ℝ f p (EuclideanSpace.single (![1, 0, 1, 0] e'.2) 1)) ^ 2) := by
+  let e' := poissonRectanglePartner M R e he
+  let T := M.cells e.1
+  let S := M.cells e'.1
+  let sideMean (e : I × Fin 4) :=
+    let endpoints := poissonRectangleSideEndpoints M e
+    (∫ p, f p ∂edgeMeasure endpoints.1 endpoints.2) / ‖endpoints.2 - endpoints.1‖
+  let cellMean (T : PoissonRectangle) := (∫ p in (T.cell : Set V), f p) / (T.width * T.height)
+  have ht := poissonRectangle_sideMean_sub_cellMean_le T e.2 hf
+  have hs := poissonRectangle_sideMean_sub_cellMean_le S e'.2 hf
+  change ‖sideMean e - cellMean T‖ ≤ _ at ht
+  change ‖sideMean e' - cellMean S‖ ≤ _ at hs
+  have heq : sideMean e' = sideMean e := by
+    unfold sideMean
+    rw [(poissonRectanglePartner_endpoints M R e he).1]
+  rw [heq] at hs
+  change ‖cellMean T - cellMean S‖ ≤ _
+  have h := dist_triangle (cellMean T) (sideMean e) (cellMean S)
+  simp only [dist_eq_norm] at h
+  refine h.trans (add_le_add ?_ hs)
+  rw [norm_sub_rev]
+  exact ht
 
 end ElmanSilvesterWathen.Chapter01

@@ -31,3 +31,27 @@ source = "elman2014finite, Theorem 3.11, side-to-volume mean estimates"
 [[node]]
 id = "rectangle_side_mean_sub_volume_mean_le"
 source = "elman2014finite, Theorem 3.11, side-to-volume mean estimates"
+
+[[node]]
+id = "integral_horizontalEdge_eq"
+source = "elman2014finite, Theorem 3.11, fitted side means"
+
+[[node]]
+id = "euclideanRectangle_horizontalSide_mean_le"
+source = "elman2014finite, Theorem 3.11, fitted side means"
+
+[[node]]
+id = "integral_verticalEdge_eq"
+source = "elman2014finite, Theorem 3.11, fitted side means"
+
+[[node]]
+id = "euclideanRectangle_verticalSide_mean_le"
+source = "elman2014finite, Theorem 3.11, fitted side means"
+
+[[node]]
+id = "poissonRectangle_sideMean_sub_cellMean_le"
+source = "elman2014finite, Theorem 3.11, fitted side means"
+
+[[node]]
+id = "poissonRectangle_neighbor_cellMean_le"
+source = "elman2014finite, Theorem 3.11, fitted side means"
