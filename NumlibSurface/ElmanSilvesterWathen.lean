@@ -11,6 +11,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 
 /-!
 # Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers*
@@ -29,7 +30,8 @@ L-shaped reference domains, and the rational harmonic solution on the square. It
 gives Neumann compatibility and uniqueness, Green's identity and the mixed-boundary weak
 formulation, together with tensor-product elements and the Galerkin error estimates.
 Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
-Chebyshev error bound. Chapter 5 gives
+Chebyshev error bound, followed by the preconditioned method and stationary splittings.
+Chapter 5 gives
 the continuous Poisson control problem and the data of its four reference examples.
 Chapter 6 gives coercivity and continuity definitions and the bounded weak forms for
 convection–diffusion. Chapter 9 gives block factorizations and Theorem 9.2 comparing exact
@@ -45,6 +47,7 @@ right-preconditioned GMRES iterations.
 | §1.3 Galerkin finite elements | `Chapter01.Section03` | Assembly and tensor elements |
 | §1.5 Error theory | `Chapter01.Section05` | Theorems 1.3 and 1.7 |
 | §2.1 The conjugate gradient method | `Chapter02.Section01` | Algorithm 2.1 and CG bounds |
+| §2.2 Preconditioning | `Chapter02.Section02` | PCG and stationary iteration |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
@@ -72,6 +75,12 @@ right-preconditioned GMRES iterations.
 * **Algorithm 2.1** (reading). The sequence is constant after exact convergence.
 * **Equation (2.11)** (reading). The relative error is zero for an exact initial iterate by
   total division. The spectral bound uses an infimum.
+* **Algorithm 2.2** (reading). The PCG state is fixed after exact termination.
+* **Equation (2.23)** (correction). The symmetric change of coordinates preserves the
+  norm, with the same power on both sides. See
+  `ElmanSilvesterWathen.Chapter02.poissonCongruence_energy_spectrum`.
+* **Equations (2.28)–(2.29)** (reading). Stationary convergence uses the unit disk for
+  a general complex spectrum and the interval $(0,2)$ for the real-spectrum case.
 * **Equations (2.20)–(2.21)** (generalization). An upper bound on the spectral condition
   number suffices for the residual-to-error estimate.
 * **Definitions 6.1 and 6.2** (generalization). The bounds are stated on real normed spaces.
@@ -91,7 +100,9 @@ right-preconditioned GMRES iterations.
   simplex elements, mapped-cell invertibility, interpolation rates, a posteriori analysis
   and matrix properties in §§1.3–1.6 are pending.
 * **Chapter 2.** The link to finite element energy error, attainment of the spectral
-  minimum, the sharp mesh-dependent stopping budget, and §§2.2–2.5 are pending.
+  minimum and the sharp mesh-dependent stopping budget are pending. Algorithm 2.3,
+  incomplete factorizations, domain decomposition, and the converse and condition-number
+  clauses of Remark 2.5 are pending, as are §§2.3–2.5.
 * **Chapters 3 and 4.** The Stokes discretizations and iterative solvers are pending.
 * **Chapter 5.** The trace identifications and the analytic optimality proof in the
   reference examples, and §§5.2–5.3, are pending.
