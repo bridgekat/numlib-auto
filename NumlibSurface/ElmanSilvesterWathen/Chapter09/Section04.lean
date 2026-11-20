@@ -27,8 +27,9 @@ solve can use a tolerance proportional to the current nonlinear residual.
 
 ## Not formalized
 
-* The small-commutator estimate for distributive relaxation, the augmented
-  Schur inverse and weak grad–div identification, and mesh-uniform Vanka smoothing remain pending.
+* The small-commutator estimate for distributive relaxation, the
+  weak grad–div identification, the mesh-uniform augmented preconditioner
+  estimate, and mesh-uniform Vanka smoothing remain pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter09
@@ -191,6 +192,128 @@ velocity block, the pressure target is its Schur complement. -/
 noncomputable def augmentedNavierStokesSchurComplement [DecidableEq m]
     (F : Matrix n n ℝ) (B : Matrix m n ℝ) (T : Matrix m m ℝ) (γ : ℝ) : Matrix m m ℝ :=
   navierStokesSchurComplement (F + γ • (Bᵀ * T⁻¹ * B)) B 0
+
+
+/-- The inverse of the augmented Schur block in (9.80) adds the pressure
+augmentation to the inverse original Schur block. The identity uses the
+working pressure space on which the original Schur block is invertible. -/
+theorem augmentedNavierStokesSchurComplement_inv [DecidableEq m]
+    (F : Matrix n n ℝ) (B : Matrix m n ℝ) (T : Matrix m m ℝ) (γ : ℝ)
+    (hF : IsUnit F) (hG : IsUnit (F + γ • (Bᵀ * T⁻¹ * B)))
+    (hS : IsUnit (navierStokesSchurComplement F B 0)) :
+    (augmentedNavierStokesSchurComplement F B T γ)⁻¹ =
+      (navierStokesSchurComplement F B 0)⁻¹ + γ • T⁻¹ := by
+  let W := γ • T⁻¹
+  let G := F + Bᵀ * W * B
+  let S := B * F⁻¹ * Bᵀ
+  let Sa := B * G⁻¹ * Bᵀ
+  have hGeq : G = F + γ • (Bᵀ * T⁻¹ * B) := by simp [G, W, Matrix.mul_smul, Matrix.smul_mul]
+  have hSdet : IsUnit S.det := (isUnit_iff_isUnit_det _).mp
+    (by simpa [S, navierStokesSchurComplement] using hS)
+  have hGdet : IsUnit G.det := (isUnit_iff_isUnit_det _).mp (hGeq ▸ hG)
+  have hAF : G * (F⁻¹ * Bᵀ) = Bᵀ * (1 + W * S) := by
+    dsimp only [G]
+    rw [Matrix.add_mul, Matrix.mul_add, Matrix.mul_one]
+    congr 1
+    · rw [← Matrix.mul_assoc, mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp hF),
+        Matrix.one_mul]
+    · simp only [S, Matrix.mul_assoc]
+  have hsolve : F⁻¹ * Bᵀ = G⁻¹ * (Bᵀ * (1 + W * S)) := by
+    simpa only [nonsing_inv_mul_cancel_left _ _ hGdet] using congrArg (G⁻¹ * ·) hAF
+  have hSa : S = Sa * (1 + W * S) := by
+    simpa only [S, Sa, Matrix.mul_assoc] using congrArg (B * ·) hsolve
+  have hright : Sa * (S⁻¹ + W) = 1 := calc
+    _ = Sa * ((1 + W * S) * S⁻¹) := by
+      rw [Matrix.add_mul, Matrix.one_mul, Matrix.mul_assoc W, mul_nonsing_inv _ hSdet,
+        Matrix.mul_one]
+    _ = S * S⁻¹ := by rw [← Matrix.mul_assoc, ← hSa]
+    _ = 1 := mul_nonsing_inv _ hSdet
+  have hi := Matrix.inv_eq_right_inv hright
+  simpa only [Sa, S, W, hGeq, augmentedNavierStokesSchurComplement,
+    navierStokesSchurComplement, add_zero] using hi
+
+/-- Replacing the inverse original Schur block by the scaled inverse mass
+gives the mass surrogate for the inverse augmented block in (9.80). -/
+noncomputable def augmentedNavierStokesInverseMassModel [DecidableEq m]
+    (T : Matrix m m ℝ) (ν γ : ℝ) : Matrix m m ℝ := (ν + γ) • T⁻¹
+
+/-- The mass model adds the two inverse-mass contributions. -/
+theorem augmentedNavierStokesInverseMassModel_eq [DecidableEq m]
+    (T : Matrix m m ℝ) (ν γ : ℝ) :
+    augmentedNavierStokesInverseMassModel T ν γ = ν • T⁻¹ + γ • T⁻¹ := by
+  rw [augmentedNavierStokesInverseMassModel, add_smul]
+
+/-- The fractional-step factorization after (9.81) uses separate
+approximations to the inverse velocity block in its two factors. -/
+def navierStokesTimeStepBlockFactorization [DecidableEq m]
+    (F H₁ H₂ : Matrix n n ℝ) (B : Matrix m n ℝ) :
+    Matrix (n ⊕ m) (n ⊕ m) ℝ × Matrix (n ⊕ m) (n ⊕ m) ℝ :=
+  (fromBlocks F 0 B (-(B * H₁ * Bᵀ)), fromBlocks 1 (H₂ * Bᵀ) 0 1)
+
+/-- Multiplying the fractional-step factors gives the displayed coupled block.
+The pressure block vanishes when the two approximations agree. -/
+theorem navierStokesTimeStepBlockFactorization_mul [DecidableEq m]
+    (F H₁ H₂ : Matrix n n ℝ) (B : Matrix m n ℝ) :
+    let factors := navierStokesTimeStepBlockFactorization F H₁ H₂ B
+    factors.1 * factors.2 = fromBlocks F (F * H₂ * Bᵀ) B (B * (H₂ - H₁) * Bᵀ) := by
+  simp [navierStokesTimeStepBlockFactorization, fromBlocks_multiply, Matrix.mul_assoc,
+    Matrix.mul_add, Matrix.add_mul, sub_eq_add_neg]
+
+
+/-- With $H_1=H_2=kQ^{-1}$, the velocity correction in the fractional-step
+method uses this projection onto the null space of the discrete divergence. -/
+noncomputable def navierStokesMassDivergenceProjection [DecidableEq m]
+    (Q : Matrix n n ℝ) (B : Matrix m n ℝ) : Matrix n n ℝ :=
+  1 - Q⁻¹ * Bᵀ * (B * Q⁻¹ * Bᵀ)⁻¹ * B
+
+/-- The projection is divergence-free, and the correction is orthogonal
+in the mass pairing to every divergence-free velocity. With a positive
+definite mass matrix this is the mass-orthogonal projection. -/
+theorem navierStokesMassDivergenceProjection_spec [DecidableEq m]
+    (Q : Matrix n n ℝ) (B : Matrix m n ℝ)
+    (hQ : IsUnit Q) (hS : IsUnit (B * Q⁻¹ * Bᵀ)) (v : n → ℝ) :
+    let P := navierStokesMassDivergenceProjection Q B
+    B *ᵥ (P *ᵥ v) = 0 ∧ ∀ z, B *ᵥ z = 0 → z ⬝ᵥ (Q *ᵥ (v - P *ᵥ v)) = 0 := by
+  intro P
+  let S := B * Q⁻¹ * Bᵀ
+  let p := S⁻¹ *ᵥ (B *ᵥ v)
+  have hp : S *ᵥ p = B *ᵥ v := by
+    dsimp only [p]
+    rw [mulVec_mulVec, mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp hS), one_mulVec]
+  have hP : P *ᵥ v = v - Q⁻¹ *ᵥ (Bᵀ *ᵥ p) := by
+    simp only [P, navierStokesMassDivergenceProjection, sub_mulVec, one_mulVec, p, S,
+      mulVec_mulVec, Matrix.mul_assoc]
+  constructor
+  · rw [hP, mulVec_sub, mulVec_mulVec, mulVec_mulVec]
+    change B *ᵥ v - S *ᵥ p = 0
+    exact sub_eq_zero.mpr hp.symm
+  · intro z hz
+    rw [hP, sub_sub_cancel, mulVec_mulVec, mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp hQ),
+      one_mulVec, dotProduct_transpose_mulVec, hz, dotProduct_zero]
+
+/-- A velocity already satisfying the constraint is fixed by the projection. -/
+theorem navierStokesMassDivergenceProjection_fixed [DecidableEq m]
+    (Q : Matrix n n ℝ) (B : Matrix m n ℝ) (v : n → ℝ) (hv : B *ᵥ v = 0) :
+    navierStokesMassDivergenceProjection Q B *ᵥ v = v := by
+  rw [navierStokesMassDivergenceProjection, sub_mulVec, one_mulVec, ← mulVec_mulVec, hv,
+    Matrix.mulVec_zero, sub_zero]
+
+
+/-- With the scaled inverse mass in both fractional-step factors and zero
+divergence load, the pressure solve makes the updated velocity equal to the
+mass-orthogonal projection of the intermediate velocity. -/
+theorem navierStokesFractionalStepVelocity_eq_projection [DecidableEq m]
+    (Q : Matrix n n ℝ) (B : Matrix m n ℝ) (k : ℝ)
+    (hS : IsUnit (B * Q⁻¹ * Bᵀ)) (v : n → ℝ) (p : m → ℝ)
+    (hp : (k • (B * Q⁻¹ * Bᵀ)) *ᵥ p = B *ᵥ v) :
+    v - (k • Q⁻¹) *ᵥ (Bᵀ *ᵥ p) = navierStokesMassDivergenceProjection Q B *ᵥ v := by
+  have hscaled : (B * Q⁻¹ * Bᵀ) *ᵥ (k • p) = B *ᵥ v := by
+    simpa only [mulVec_smul, smul_mulVec] using hp
+  have hsolve := nonsing_inv_mulVec_eq hS hscaled
+  rw [navierStokesMassDivergenceProjection, sub_mulVec, one_mulVec, smul_mulVec]
+  conv_lhs =>
+    rw [← mulVec_smul, ← mulVec_smul, ← hsolve]
+  simp only [mulVec_mulVec, Matrix.mul_assoc]
 
 end Distributive
 

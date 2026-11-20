@@ -38,21 +38,11 @@ source = 'elman2014finite, Eq. (9.80)'
 
 [[node]]
 id = "augmentedNavierStokesSchurComplement_inv"
-kind = "theorem"
 source = 'elman2014finite, Chapter 9 discussion, following Eq. (9.80)'
-desc = '''
-On a pressure space with invertible S=BF⁻¹Bᵀ and Ŝ, show Ŝ⁻¹=S⁻¹+γT_p⁻¹ by multiplying through or using block factorization. A mass surrogate S≈T_p/ν yields the defined inverse-block surrogate (ν+γ)T_p⁻¹. The cited mesh- and Reynolds-uniform spectral estimate for γ=1/ν also needs Benzi–Olshanskii hypotheses on the discrete operators, beyond this algebraic identity.
-'''
-deps = ["augmentedNavierStokesSchurComplement"]
 
 [[node]]
 id = "navierStokesTimeStepBlockFactorization"
-kind = "definition"
 source = 'elman2014finite, Eq. (9.81), and following unnumbered factorization'
-desc = '''
-For stable time discretization step (u_{m+1},p_{m+1}) with rhs (f_m,g_m), define the approximate factorization [F,0;B,−BH₁Bᵀ][I,H₂Bᵀ;0,I]=[F,FH₂Bᵀ;B,B(H₂−H₁)Bᵀ]. For first-order splitting with implicit diffusion and explicit convection, F=Qv/Δt+νA and H₁=H₂=Δt Qv⁻¹. Express the resulting velocity correction as the mass-orthogonal projection onto the divergence constraint; reuse Numlib.Variational.ProjectionMethod where appropriate and share the fuller time-dependent treatment with Chapter 10.
-'''
-deps = ["navierStokesSystemMatrix"]
 
 [[node]]
 id = 'stokesVankaStep'
@@ -98,7 +88,6 @@ deps = ['distributiveRelaxationTransform_mul']
 id = 'inexactNewton_forcing_converges'
 source = 'elman2014finite, Eq. (9.73) and following text'
 
-
 [[node]]
 id = 'equation_9_75'
 source = 'elman2014finite, Eq. (9.75), corrected nonlinear residual'
@@ -117,3 +106,34 @@ kind = 'theorem'
 desc = '''Identify the augmented velocity term with the positive weak grad–div form under the appropriate divergence projection. With sufficient strong regularity, its differential representation has minus the gradient of divergence, in contrast with the plus sign printed in the strong equation.'''
 source = 'elman2014finite, discussion prior to Eq. (9.80)'
 deps = ['augmentedNavierStokes_iff']
+
+
+[[node]]
+id = 'augmentedNavierStokesInverseMassModel'
+source = 'elman2014finite, following (9.80)'
+
+[[node]]
+id = 'navierStokesTimeStepBlockFactorization_mul'
+source = 'elman2014finite, display following (9.81)'
+
+[[node]]
+id = 'navierStokesMassDivergenceProjection_spec'
+source = 'elman2014finite, projection discussion following (9.81)'
+
+[[node]]
+id = 'navierStokesFractionalStepVelocity_eq_projection'
+source = 'elman2014finite, projection discussion following (9.81)'
+
+[[node]]
+id = 'augmentedNavierStokes_meshUniform_spectrum'
+kind = 'theorem'
+desc = '''For the physical stable mixed discretization and the pressure gauge, establish the mesh- and Reynolds-uniform spectral bounds cited for the augmented preconditioner with the scaled pressure mass target. Verify the stability, augmentation, and velocity-solver hypotheses. The exact inverse identity alone does not give those bounds.'''
+source = 'elman2014finite, discussion of Benzi–Olshanskii after (9.80)'
+deps = ['augmentedNavierStokesSchurComplement_inv', 'augmentedNavierStokesInverseMassModel']
+
+[[node]]
+id = 'navierStokesFractionalStep_implicitDiffusion'
+kind = 'theorem'
+desc = '''Link the factorization and mass projection to the first-order scheme using F=Qᵥ/k+νA and the correct explicit convection load and pressure boundary conditions. Establish the splitting error in the intended discretization class.'''
+source = 'elman2014finite, after (9.81)'
+deps = ['navierStokesTimeStepBlockFactorization_mul', 'navierStokesFractionalStepVelocity_eq_projection']
