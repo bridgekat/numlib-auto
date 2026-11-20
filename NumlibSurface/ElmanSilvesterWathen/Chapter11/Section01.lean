@@ -2,6 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+import Numlib.Analysis.Sobolev.Boundary.Polygon
+import Numlib.Analysis.Sobolev.Boundary.Trace
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 
 /-!
@@ -17,9 +20,14 @@ opposite faces. The laterally heated examples use the left wall as the hot wall.
 The physical initial temperature is the reference temperature. The motionless
 conductive solution uses the limiting vertical wall values.
 
+The rectangular boundary carries physical arclength on each open wall.
+The Sobolev trace family uses that measure and the outward normals.
+The lateral harmonic heat problem has a unique affine temperature under
+twice continuous differentiability on the closed cavity.
+
 ## Not formalized
 
-* Construction of the cavity trace families and their compatibility with arclength.
+* Uniqueness of the lateral heat problem under weaker Sobolev regularity.
 * Stability, critical Rayleigh numbers, and the observed steady and periodic branches.
 -/
 
@@ -510,7 +518,7 @@ def equation_11_14 (L H : ℝ) (u : FlowSpace 2 → FlowSpace 2) : ℝ × ℝ :=
 def example_11_1_1 : CavityReferenceData :=
   ⟨8, 1, .vertical, 15000, 71 / 10, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
-/-- **Example 11.1.2** of [elman2014finite]. A wide, laterally heated cavity, in the reported benchmark coordinates
+/-- **Example 11.1.2** of [elman2014finite]. A wide, laterally heated cavity
 $(0,4)\times(0,1)$ and with the reported nondimensional coefficients. -/
 def example_11_1_2 : CavityReferenceData :=
   ⟨4, 1, .lateral, 3000, 3 / 200, by norm_num, by norm_num, by norm_num, by norm_num⟩
@@ -721,5 +729,714 @@ theorem lateralHeating_not_motionless {L H : ℝ} (hL : 0 < L) (hH : 0 < H) (ν 
   change θ (planeVector 0 y) = (1 / 2 : ℝ) at hLeft
   change θ (planeVector L y) = -(1 / 2 : ℝ) at hRight
   linarith
+
+
+section RectangularArclength
+
+private def cavityPlaneEquiv : (ℝ × ℝ) ≃L[ℝ] FlowSpace 2 :=
+  (ContinuousLinearEquiv.finTwoArrow ℝ ℝ).symm.trans
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => ℝ)).symm
+
+private theorem cavityPlaneEquiv_eq (x : ℝ × ℝ) :
+    cavityPlaneEquiv x = planeVector x.1 x.2 := by
+  apply PiLp.ext
+  intro i
+  fin_cases i <;> simp [cavityPlaneEquiv]
+
+private theorem cavityPlaneEquiv_measurePreserving : MeasurePreserving cavityPlaneEquiv :=
+  (EuclideanSpace.measurePreserving_planeMeasurableEquiv).symm
+
+private theorem preimage_rectangularCavity (L H : ℝ) :
+    cavityPlaneEquiv ⁻¹' (rectangularCavity L H : Set (FlowSpace 2)) =
+      Ioo 0 L ×ˢ Ioo 0 H := by
+  ext x
+  simp [cavityPlaneEquiv_eq, rectangularCavity]
+
+/-- The closure of a positive rectangle is the closed coordinate box. -/
+theorem closure_rectangularCavity {L H : ℝ} (hL : 0 < L) (hH : 0 < H) :
+    closure (rectangularCavity L H : Set (FlowSpace 2)) =
+      {x | x 0 ∈ Icc 0 L ∧ x 1 ∈ Icc 0 H} := by
+  apply cavityPlaneEquiv.surjective.preimage_injective
+  change cavityPlaneEquiv.toHomeomorph ⁻¹' closure _ = _
+  rw [cavityPlaneEquiv.toHomeomorph.preimage_closure]
+  change closure (cavityPlaneEquiv ⁻¹' (rectangularCavity L H : Set (FlowSpace 2))) = _
+  rw [preimage_rectangularCavity, closure_prod_eq, closure_Ioo hL.ne, closure_Ioo hH.ne]
+  ext x
+  simp [cavityPlaneEquiv_eq, Prod.le_def, and_assoc, and_left_comm, and_comm]
+
+private theorem convex_rectangularCavity (L H : ℝ) :
+    Convex ℝ (rectangularCavity L H : Set (FlowSpace 2)) :=
+  ((convex_Ioo 0 L).linear_preimage (EuclideanSpace.proj 0).toLinearMap).inter
+    ((convex_Ioo 0 H).linear_preimage (EuclideanSpace.proj 1).toLinearMap)
+
+private theorem isCompact_closure_rectangularCavity {L H : ℝ} (hL : 0 < L) (hH : 0 < H) :
+    IsCompact (closure (rectangularCavity L H : Set (FlowSpace 2))) := by
+  rw [closure_rectangularCavity hL hH]
+  have h : cavityPlaneEquiv '' (Icc 0 L ×ˢ Icc 0 H) =
+      {x : FlowSpace 2 | x 0 ∈ Icc 0 L ∧ x 1 ∈ Icc 0 H} := by
+    apply cavityPlaneEquiv.surjective.preimage_injective
+    rw [preimage_image_eq _ cavityPlaneEquiv.injective]
+    ext x
+    simp [cavityPlaneEquiv_eq, Prod.le_def, and_assoc, and_left_comm, and_comm]
+  rw [← h]
+  exact (isCompact_Icc.prod isCompact_Icc).image cavityPlaneEquiv.continuous
+
+private theorem rectangularCavity_nonempty {L H : ℝ} (hL : 0 < L) (hH : 0 < H) :
+    (rectangularCavity L H : Set (FlowSpace 2)).Nonempty := by
+  refine ⟨planeVector (L / 2) (H / 2), ?_⟩
+  change planeVector _ _ 0 ∈ Ioo 0 L ∧ planeVector _ _ 1 ∈ Ioo 0 H
+  simp only [planeVector_zero_coord, planeVector_one_coord, mem_Ioo]
+  exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
+
+/-- The length of a vertical or horizontal wall, respectively. -/
+def CavityWall.length (L H : ℝ) : CavityWall → ℝ
+  | .left | .right => H
+  | .bottom | .top => L
+
+/-- Unit-speed positive-coordinate parametrization of a wall. -/
+def CavityWall.param (L H : ℝ) : CavityWall → ℝ → FlowSpace 2
+  | .left => planeVector 0
+  | .right => planeVector L
+  | .bottom => fun t => planeVector t 0
+  | .top => fun t => planeVector t H
+
+/-- The wall parametrizations preserve distances, so the pushed-forward
+Lebesgue measures use unit-speed arclength. -/
+theorem CavityWall.isometry_param (L H : ℝ) (w : CavityWall) : Isometry (w.param L H) := by
+  have hv (a u v : ℝ) :
+      planeVector a u - planeVector a v = (u - v) • EuclideanSpace.single 1 1 := by
+    unfold planeVector
+    rw [sub_smul]
+    abel
+  have hh (a u v : ℝ) :
+      planeVector u a - planeVector v a = (u - v) • EuclideanSpace.single 0 1 := by
+    unfold planeVector
+    rw [sub_smul]
+    abel
+  intro u v
+  rw [edist_dist, edist_dist, dist_eq_norm, dist_eq_norm]
+  cases w <;>
+    simp [CavityWall.param, hv, hh, norm_smul, PiLp.norm_single]
+
+private theorem CavityWall.continuous_param (L H : ℝ) (w : CavityWall) :
+    Continuous (w.param L H) :=
+  (w.isometry_param L H).continuous
+
+private theorem CavityWall.param_mem_face (L H : ℝ) (w : CavityWall) {t : ℝ}
+    (ht : t ∈ Ioo 0 (w.length L H)) : w.param L H t ∈ w.face L H := by
+  cases w <;>
+    simpa only [CavityWall.param, CavityWall.length, CavityWall.face, mem_ofPred_eq,
+      planeVector_zero_coord, planeVector_one_coord, true_and] using ht
+
+/-- Arclength on one wall, in physical coordinates. Each side uses its own
+actual length and the corners are excluded from the parameter interval. -/
+def CavityWall.arclength (L H : ℝ) (w : CavityWall) : Measure (FlowSpace 2) :=
+  (volume.restrict (Ioo 0 (w.length L H))).map (w.param L H)
+
+/-- Physical arclength on the four open walls of a rectangle. -/
+def rectangularCavityArclength (L H : ℝ) : Measure (FlowSpace 2) :=
+  CavityWall.left.arclength L H + CavityWall.right.arclength L H +
+    CavityWall.bottom.arclength L H + CavityWall.top.arclength L H
+
+theorem CavityWall.arclength_univ (L H : ℝ) (w : CavityWall) :
+    w.arclength L H univ = ENNReal.ofReal (w.length L H) := by
+  rw [CavityWall.arclength, Measure.map_apply (w.continuous_param L H).measurable
+    MeasurableSet.univ, preimage_univ, Measure.restrict_apply_univ, Real.volume_Ioo, sub_zero]
+
+private theorem CavityWall.ae_mem_face (L H : ℝ) (w : CavityWall) :
+    ∀ᵐ x ∂w.arclength L H, x ∈ w.face L H :=
+  (ae_map_iff (w.continuous_param L H).measurable.aemeasurable
+    (w.measurableSet_face L H)).2 ((ae_restrict_mem measurableSet_Ioo).mono
+    fun _ hx => w.param_mem_face L H hx)
+
+private theorem CavityWall.disjoint_face {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
+    {v w : CavityWall} (h : v ≠ w) : Disjoint (v.face L H) (w.face L H) := by
+  rw [Set.disjoint_left]
+  cases v <;> cases w
+  all_goals first | exact (h rfl).elim | (rintro x ⟨ha, hb, hc⟩ ⟨hd, he, hf⟩; linarith)
+
+/-- Restricting the total arclength to a face recovers its unit-speed line measure. -/
+theorem rectangularCavityArclength_restrict_face {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
+    (w : CavityWall) :
+    (rectangularCavityArclength L H).restrict (w.face L H) = w.arclength L H := by
+  have h_same (v : CavityWall) : (v.arclength L H).restrict (v.face L H) = v.arclength L H :=
+    Measure.restrict_eq_self_of_ae_mem (v.ae_mem_face L H)
+  have h_other (v : CavityWall) (hne : v ≠ w) :
+      (v.arclength L H).restrict (w.face L H) = 0 := by
+    apply Measure.restrict_eq_zero.mpr
+    have ha : ∀ᵐ x ∂v.arclength L H, x ∉ w.face L H :=
+      (v.ae_mem_face L H).mono fun _ hx hy =>
+        (Set.disjoint_left.mp (CavityWall.disjoint_face hL hH hne)) hx hy
+    simpa only [not_not, ofPred_mem_eq] using ae_iff.mp ha
+  simp only [rectangularCavityArclength, Measure.restrict_add]
+  cases w <;>
+    simp [h_same, h_other]
+
+/-- The arclength of every open wall is its physical length. -/
+theorem rectangularCavityArclength_face {L H : ℝ} (hL : 0 < L) (hH : 0 < H) (w : CavityWall) :
+    rectangularCavityArclength L H (w.face L H) = ENNReal.ofReal (w.length L H) := by
+  rw [← Measure.restrict_apply_univ, rectangularCavityArclength_restrict_face hL hH,
+    CavityWall.arclength_univ]
+
+/-- The geometric normal extends the square construction to a rectangle.
+The horizontal walls determine the representative at the corners. -/
+def rectangularCavityNormal (L H : ℝ) (x : FlowSpace 2) : FlowSpace 2 :=
+  if x 1 = H then CavityWall.top.normal
+  else if x 1 = 0 then CavityWall.bottom.normal
+  else if x 0 = L then CavityWall.right.normal
+  else CavityWall.left.normal
+
+private theorem CavityWall.norm_normal (w : CavityWall) : ‖w.normal‖ = 1 := by
+  cases w <;> simp [CavityWall.normal, planeVector, PiLp.norm_single]
+
+private theorem measurable_rectangularCavityNormal (L H : ℝ) :
+    Measurable (rectangularCavityNormal L H) := by
+  have h (i : Fin 2) (a : ℝ) : MeasurableSet {x : FlowSpace 2 | x i = a} :=
+    measurableSet_eq_fun (EuclideanSpace.proj i).continuous.measurable measurable_const
+  unfold rectangularCavityNormal
+  exact Measurable.ite (h _ _) measurable_const
+    (Measurable.ite (h _ _) measurable_const
+      (Measurable.ite (h _ _) measurable_const measurable_const))
+
+/-- The rectangle normal agrees with the prescribed outward normal on each open face. -/
+theorem rectangularCavityNormal_eq_wall {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
+    (w : CavityWall) : EqOn (rectangularCavityNormal L H) (fun _ => w.normal) (w.face L H) := by
+  rintro x hx
+  cases w <;> rcases hx with ⟨h, h₁, h₂⟩
+  · simp [rectangularCavityNormal, h, hL.ne, h₁.ne', h₂.ne]
+  · simp [rectangularCavityNormal, h, h₁.ne', h₂.ne]
+  · simp [rectangularCavityNormal, h, hH.ne]
+  · simp [rectangularCavityNormal, h]
+
+private theorem rectangularCavityArclength_ae_openFaces (L H : ℝ) :
+    ∀ᵐ x ∂rectangularCavityArclength L H, ∃ w : CavityWall, x ∈ w.face L H := by
+  simp only [rectangularCavityArclength, ae_add_measure_iff]
+  exact ⟨⟨⟨(CavityWall.left.ae_mem_face L H).mono (fun x hx => ⟨_, hx⟩),
+    (CavityWall.right.ae_mem_face L H).mono (fun x hx => ⟨_, hx⟩)⟩,
+    (CavityWall.bottom.ae_mem_face L H).mono (fun x hx => ⟨_, hx⟩)⟩,
+    (CavityWall.top.ae_mem_face L H).mono (fun x hx => ⟨_, hx⟩)⟩
+
+/-- A point at the intersection of two closed walls has zero arclength. -/
+theorem rectangularCavityArclength_corner {L H : ℝ} {x : FlowSpace 2}
+    (hx : x 0 = 0 ∨ x 0 = L) (hy : x 1 = 0 ∨ x 1 = H) :
+    rectangularCavityArclength L H {x} = 0 := by
+  have he : ∀ᵐ y ∂rectangularCavityArclength L H, y ≠ x := by
+    filter_upwards [rectangularCavityArclength_ae_openFaces L H] with y hw
+    rintro rfl
+    obtain ⟨w, hw⟩ := hw
+    cases w <;> rcases hw with ⟨h, hlo, hhi⟩
+    all_goals first | rcases hy with he | he <;> linarith | rcases hx with he | he <;> linarith
+  simpa only [not_not, Set.ofPred_eq_eq_singleton] using ae_iff.mp he
+
+private theorem CavityWall.face_subset_frontier {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
+    (w : CavityWall) : w.face L H ⊆ frontier (rectangularCavity L H : Set (FlowSpace 2)) := by
+  rw [frontier, (rectangularCavity L H).isOpen.interior_eq, closure_rectangularCavity hL hH]
+  intro x hx
+  change (x 0 ∈ Icc 0 L ∧ x 1 ∈ Icc 0 H) ∧
+    ¬ (x 0 ∈ Ioo 0 L ∧ x 1 ∈ Ioo 0 H)
+  cases w <;> rcases hx with ⟨h, h₁, h₂⟩ <;> simp only [h, mem_Icc, mem_Ioo] <;>
+    exact ⟨⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩, by
+      rintro ⟨⟨ha, hb⟩, ⟨hc, hd⟩⟩
+      linarith⟩
+
+/-- The physical rectangular cavity surface, with positive arclength on
+every wall and null corners. -/
+def rectangularCavitySurface {L H : ℝ} (hL : 0 < L) (hH : 0 < H) : CavitySurface L H where
+  surface :=
+    { σ := rectangularCavityArclength L H
+      ν := rectangularCavityNormal L H
+      finite := ⟨by
+        simp only [rectangularCavityArclength, Measure.add_apply, CavityWall.arclength_univ,
+          CavityWall.length, ENNReal.add_lt_top, ENNReal.ofReal_lt_top, and_self]⟩
+      ae_frontier := (rectangularCavityArclength_ae_openFaces L H).mono fun _ ⟨w, hw⟩ =>
+        w.face_subset_frontier hL hH hw
+      normal_measurable := (measurable_rectangularCavityNormal L H).aestronglyMeasurable
+      ae_unit_normal := (rectangularCavityArclength_ae_openFaces L H).mono fun _ ⟨w, hw⟩ => by
+        rw [rectangularCavityNormal_eq_wall hL hH w hw, w.norm_normal] }
+  wall_pos w := by
+    rw [rectangularCavityArclength_face hL hH]
+    exact ENNReal.ofReal_pos.mpr (by cases w <;> assumption)
+  ae_openFaces := rectangularCavityArclength_ae_openFaces L H
+  ae_wall_normal w := (ae_restrict_mem (w.measurableSet_face L H)).mono
+    fun _ hx => rectangularCavityNormal_eq_wall hL hH w hx
+
+private theorem cavityPlaneEquiv_basis_zero :
+    cavityPlaneEquiv (1, 0) = EuclideanSpace.single 0 1 := by
+  rw [cavityPlaneEquiv_eq]
+  simp [planeVector]
+
+private theorem cavityPlaneEquiv_basis_one :
+    cavityPlaneEquiv (0, 1) = EuclideanSpace.single 1 1 := by
+  rw [cavityPlaneEquiv_eq]
+  simp [planeVector]
+
+private theorem cavityPlaneEquiv_mapsTo_closed {L H : ℝ} (hL : 0 < L) (hH : 0 < H) :
+    MapsTo cavityPlaneEquiv (Icc (0, 0) (L, H))
+      (closure (rectangularCavity L H : Set (FlowSpace 2))) := by
+  rw [closure_rectangularCavity hL hH]
+  intro x hx
+  simpa [cavityPlaneEquiv_eq, Prod.le_def, and_assoc, and_left_comm, and_comm] using hx
+
+private theorem cavityWall_flux_integrable {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
+    (w : CavityWall) {F : FlowSpace 2 → FlowSpace 2}
+    (hF : ContinuousOn F (closure (rectangularCavity L H : Set (FlowSpace 2)))) :
+    Integrable (fun x => ⟪F x, rectangularCavityNormal L H x⟫_ℝ) (w.arclength L H) := by
+  let μ := w.arclength L H
+  have : IsFiniteMeasure μ := ⟨by rw [CavityWall.arclength_univ]; exact ENNReal.ofReal_lt_top⟩
+  have hmem : ∀ᵐ x ∂μ, x ∈ closure (rectangularCavity L H : Set (FlowSpace 2)) :=
+    (w.ae_mem_face L H).mono fun _ hx => (w.face_subset_frontier hL hH hx).1
+  have hi : Integrable (fun x => ⟪F x, w.normal⟫_ℝ) μ := by
+    rw [← Measure.restrict_eq_self_of_ae_mem hmem]
+    exact (hF.inner continuousOn_const).integrableOn_compact
+      (isCompact_closure_rectangularCavity hL hH)
+  apply hi.congr
+  filter_upwards [w.ae_mem_face L H] with x hx
+  rw [rectangularCavityNormal_eq_wall hL hH w hx]
+
+private theorem cavityWall_flux_integral {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
+    (w : CavityWall) {F : FlowSpace 2 → FlowSpace 2}
+    (hF : ContinuousOn F (closure (rectangularCavity L H : Set (FlowSpace 2)))) :
+    (∫ x, ⟪F x, rectangularCavityNormal L H x⟫_ℝ ∂w.arclength L H) =
+      ∫ t in (0 : ℝ)..w.length L H, ⟪F (w.param L H t), w.normal⟫_ℝ := by
+  have hnorm : (fun x => ⟪F x, rectangularCavityNormal L H x⟫_ℝ) =ᵐ[w.arclength L H]
+      fun x => ⟪F x, w.normal⟫_ℝ := by
+    filter_upwards [w.ae_mem_face L H] with x hx
+    rw [rectangularCavityNormal_eq_wall hL hH w hx]
+  have hi := (cavityWall_flux_integrable hL hH w hF).congr hnorm
+  have hw : 0 ≤ w.length L H := by cases w <;> first | exact hL.le | exact hH.le
+  rw [integral_congr_ae hnorm, CavityWall.arclength, integral_map
+    (w.continuous_param L H).measurable.aemeasurable hi.aestronglyMeasurable,
+    intervalIntegral.integral_of_le hw, setIntegral_congr_set (Ioo_ae_eq_Ioc (μ := volume))]
+
+private theorem cavity_boundary_flux_eq {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
+    {F : FlowSpace 2 → FlowSpace 2}
+    (hF : ContinuousOn F (closure (rectangularCavity L H : Set (FlowSpace 2)))) :
+    (∫ x, ⟪F x, rectangularCavityNormal L H x⟫_ℝ ∂rectangularCavityArclength L H) =
+      (((∫ x in (0 : ℝ)..L, F (planeVector x H) 1) -
+          ∫ x in (0 : ℝ)..L, F (planeVector x 0) 1) +
+          ∫ y in (0 : ℝ)..H, F (planeVector L y) 0) -
+        ∫ y in (0 : ℝ)..H, F (planeVector 0 y) 0 := by
+  have hI (w : CavityWall) := cavityWall_flux_integrable hL hH w hF
+  rw [rectangularCavityArclength,
+    integral_add_measure (((hI .left).add_measure (hI .right)).add_measure (hI .bottom)) (hI .top),
+    integral_add_measure ((hI .left).add_measure (hI .right)) (hI .bottom),
+    integral_add_measure (hI .left) (hI .right)]
+  have hl (x : FlowSpace 2) : ⟪x, CavityWall.left.normal⟫_ℝ = -x 0 := by
+    simp [CavityWall.normal, planeVector, EuclideanSpace.inner_single_right]
+  have hr (x : FlowSpace 2) : ⟪x, CavityWall.right.normal⟫_ℝ = x 0 := by
+    simp [CavityWall.normal, planeVector, EuclideanSpace.inner_single_right]
+  have hb (x : FlowSpace 2) : ⟪x, CavityWall.bottom.normal⟫_ℝ = -x 1 := by
+    simp [CavityWall.normal, planeVector, EuclideanSpace.inner_single_right]
+  have ht (x : FlowSpace 2) : ⟪x, CavityWall.top.normal⟫_ℝ = x 1 := by
+    simp [CavityWall.normal, planeVector, EuclideanSpace.inner_single_right]
+  simp only [cavityWall_flux_integral hL hH _ hF, CavityWall.param, CavityWall.length,
+    hl, hr, hb, ht, intervalIntegral.integral_neg]
+  abel
+
+/-- Gauss–Green for the physical rectangle, with derivative extension on the
+closed box and the four signed arclength contributions. -/
+theorem rectangularCavity_integral_div_eq {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
+    (F : FlowSpace 2 → FlowSpace 2)
+    (hF : ContinuousOn F (closure (rectangularCavity L H : Set (FlowSpace 2))))
+    (hD : ContDiffOnClosure ℝ 1 F (rectangularCavity L H : Set (FlowSpace 2))) :
+    (∫ x in (rectangularCavity L H : Set (FlowSpace 2)), EuclideanSpace.div F x) =
+      ∫ x, ⟪F x, rectangularCavityNormal L H x⟫_ℝ ∂rectangularCavityArclength L H := by
+  obtain ⟨hC, _, A, hAc, hAe⟩ := contDiffOnClosure_one_iff.mp hD
+  let f (i : Fin 2) (z : ℝ × ℝ) : ℝ := F (cavityPlaneEquiv z) i
+  let D (i : Fin 2) (z : ℝ × ℝ) : ℝ × ℝ →L[ℝ] ℝ :=
+    (EuclideanSpace.proj i).comp ((A (cavityPlaneEquiv z)).comp
+      cavityPlaneEquiv.toContinuousLinearMap)
+  have hm (z : ℝ × ℝ) (hz : z ∈ Ioo 0 L ×ˢ Ioo 0 H) :
+      cavityPlaneEquiv z ∈ (rectangularCavity L H : Set (FlowSpace 2)) := by
+    change z ∈ cavityPlaneEquiv ⁻¹' (rectangularCavity L H : Set (FlowSpace 2))
+    rwa [preimage_rectangularCavity]
+  have hcf (i : Fin 2) : ContinuousOn (f i) (Icc (0, 0) (L, H)) :=
+    (EuclideanSpace.proj i).continuous.comp_continuousOn
+      (hF.comp cavityPlaneEquiv.continuous.continuousOn (cavityPlaneEquiv_mapsTo_closed hL hH))
+  have hdf (i : Fin 2) (z : ℝ × ℝ) (hz : z ∈ Ioo 0 L ×ˢ Ioo 0 H) :
+      HasFDerivAt (f i) (D i z) z := by
+    have hdiff := (hC.differentiableOn one_ne_zero).differentiableAt
+      ((rectangularCavity L H).isOpen.mem_nhds (hm z hz))
+    have he := hdiff.hasFDerivAt
+    rw [← hAe (hm z hz)] at he
+    exact (EuclideanSpace.proj i).hasFDerivAt.comp z
+      (he.comp z cavityPlaneEquiv.toContinuousLinearMap.hasFDerivAt)
+  have hc (i : Fin 2) (d : ℝ × ℝ) :
+      ContinuousOn (fun z => D i z d) (Icc (0, 0) (L, H)) :=
+    (EuclideanSpace.proj i).continuous.comp_continuousOn
+      ((hAc.comp cavityPlaneEquiv.continuous.continuousOn
+        (cavityPlaneEquiv_mapsTo_closed hL hH)).clm_apply continuousOn_const)
+  have hI : IntegrableOn (fun z => D 0 z (1, 0) + D 1 z (0, 1)) (Icc (0, 0) (L, H)) :=
+    ((hc 0 (1, 0)).add (hc 1 (0, 1))).integrableOn_compact isCompact_Icc
+  have hbox := MeasureTheory.integral_divergence_prod_Icc_of_hasFDerivAt_of_le
+    (f 0) (f 1) (D 0) (D 1) (0, 0) (L, H) ⟨hL.le, hH.le⟩
+    (hcf 0) (hcf 1) (hdf 0) (hdf 1) hI
+  have ha : (Ioo 0 L ×ˢ Ioo 0 H) =ᵐ[(volume : Measure (ℝ × ℝ))] Icc (0, 0) (L, H) := by
+    rw [Icc_prod_eq]
+    exact Measure.set_prod_ae_eq Ioo_ae_eq_Icc Ioo_ae_eq_Icc
+  rw [← cavityPlaneEquiv_measurePreserving.setIntegral_preimage_emb
+    cavityPlaneEquiv.toHomeomorph.measurableEmbedding, preimage_rectangularCavity,
+    cavity_boundary_flux_eq hL hH hF]
+  calc
+    (∫ z in Ioo 0 L ×ˢ Ioo 0 H, EuclideanSpace.div F (cavityPlaneEquiv z)) =
+        ∫ z in Ioo 0 L ×ˢ Ioo 0 H, D 0 z (1, 0) + D 1 z (0, 1) := by
+      apply setIntegral_congr_fun (measurableSet_Ioo.prod measurableSet_Ioo)
+      intro z hz
+      simp only [EuclideanSpace.div, Fin.sum_univ_two, D, ContinuousLinearMap.comp_apply,
+        ContinuousLinearEquiv.coe_coe, cavityPlaneEquiv_basis_zero, cavityPlaneEquiv_basis_one,
+        hAe (hm z hz)]
+      rfl
+    _ = _ := by rw [setIntegral_congr_set ha]; simpa only [f, cavityPlaneEquiv_eq] using hbox
+
+/-- The rectangular cavity boundary data in the Sobolev Green identity. -/
+def rectangularCavityBoundaryData {L H : ℝ} (hL : 0 < L) (hH : 0 < H) :
+    BoundaryData (rectangularCavity L H) where
+  σ := rectangularCavityArclength L H
+  ν := rectangularCavityNormal L H
+  isBounded := (isCompact_closure_rectangularCavity hL hH).isBounded.subset subset_closure
+  isFiniteMeasure := (rectangularCavitySurface hL hH).surface.finite
+  measure_compl_frontier := ae_iff.mp (rectangularCavitySurface hL hH).surface.ae_frontier
+  aestronglyMeasurable_ν := (rectangularCavitySurface hL hH).surface.normal_measurable
+  ae_norm_ν := (rectangularCavitySurface hL hH).surface.ae_unit_normal
+  integral_div_eq := rectangularCavity_integral_div_eq hL hH
+
+/-- The affine coordinate normalization from a positive rectangle to the
+reference square. Axis-aligned scalings preserve the face normals. -/
+def rectangularCavityNormalize (L H : ℝ) (x : FlowSpace 2) : FlowSpace 2 :=
+  planeVector (2 * x 0 / L - 1) (2 * x 1 / H - 1)
+
+/-- The rectangular rule is the square rule applied to normalized coordinates.
+At corners both conventions use the horizontal face. -/
+theorem rectangularCavityNormal_eq_square {L H : ℝ} (hL : 0 < L) (hH : 0 < H) (x : FlowSpace 2) :
+    rectangularCavityNormal L H x = squareStokesNormal (rectangularCavityNormalize L H x) := by
+  have done (d : ℝ) (hd : d ≠ 0) (z : ℝ) :
+      (2 * z / d - 1 = 1 ↔ z = d) := by
+    constructor
+    · intro hz
+      field_simp [hd] at hz
+      linarith
+    · intro hz
+      subst z
+      field_simp [hd]; ring
+  have dzero (d : ℝ) (hd : d ≠ 0) (z : ℝ) :
+      (2 * z / d - 1 = -1 ↔ z = 0) := by
+    constructor
+    · intro hz
+      field_simp [hd] at hz
+      linarith
+    · intro hz
+      simp [hz]
+  simp only [rectangularCavityNormal, squareStokesNormal, rectangularCavityNormalize,
+    planeVector_one_coord, planeVector_zero_coord, done _ hH.ne', done _ hL.ne', dzero _ hH.ne']
+  split_ifs <;> simp [CavityWall.normal, planeVector, PiLp.single_neg]
+
+private theorem rectangularCavity_hasTransversalField {L H : ℝ} (hL : 0 < L) (hH : 0 < H) :
+    (rectangularCavityBoundaryData hL hH).HasTransversalField := by
+  obtain ⟨r, hr⟩ :=
+    (isCompact_closure_rectangularCavity hL hH).isBounded.subset_closedBall (0 : FlowSpace 2)
+  let χ : ContDiffBump (0 : FlowSpace 2) :=
+    ⟨max r 0 + 1, max r 0 + 2, by positivity, by linarith⟩
+  have hχ : ∀ x ∈ closure (rectangularCavity L H : Set (FlowSpace 2)), χ x = 1 :=
+    fun x hx => χ.one_of_mem_closedBall (Metric.closedBall_subset_closedBall
+      (by linarith [le_max_left r 0]) (hr hx))
+  have hC : ContDiff ℝ 1 (rectangularCavityNormalize L H) := by
+    unfold rectangularCavityNormalize planeVector
+    fun_prop
+  refine ⟨fun x => χ x • rectangularCavityNormalize L H x, χ.contDiff.smul hC,
+    χ.hasCompactSupport.smul_right, ?_⟩
+  change ∀ᵐ x ∂rectangularCavityArclength L H,
+    1 ≤ ⟪χ x • rectangularCavityNormalize L H x, rectangularCavityNormal L H x⟫_ℝ
+  filter_upwards [rectangularCavityArclength_ae_openFaces L H] with x hx
+  obtain ⟨w, hx⟩ := hx
+  rw [hχ x (w.face_subset_frontier hL hH hx).1, one_smul,
+    rectangularCavityNormal_eq_wall hL hH w hx]
+  cases w <;> rcases hx with ⟨he, -, -⟩ <;>
+    norm_num [CavityWall.normal, rectangularCavityNormalize, planeVector, he,
+      EuclideanSpace.inner_single_right, hL.ne', hH.ne', mul_comm]
+
+/-- The full finite-exponent Sobolev trace family for the physical rectangle.
+Its Green identities use the unit-speed wall arclength and outward normals. -/
+def rectangularCavity_traceFamily {L H : ℝ} (hL : 0 < L) (hH : 0 < H) :
+    (rectangularCavityBoundaryData hL hH).TraceFamily :=
+  let B := rectangularCavityBoundaryData hL hH
+  B.traceFamily (rectangularCavity_hasTransversalField hL hH)
+    (fun _ _ hp => Convex.hasSmoothDensity B.isBounded (convex_rectangularCavity L H)
+      (rectangularCavity_nonempty hL hH) hp)
+    (fun _ _ hp => Convex.hasUniformSmoothDensity B.isBounded (convex_rectangularCavity L H)
+      (rectangularCavity_nonempty hL hH) hp)
+
+/-- Translating the reference square to $(0,2)^2$ carries its arclength
+to the rectangular construction. The unequal-side case uses separate wall lengths. -/
+theorem rectangularCavityArclength_two_eq_map_square :
+    rectangularCavityArclength 2 2 =
+      squareStokesArclength.map (fun x => planeVector (x 0 + 1) (x 1 + 1)) := by
+  let shift : ℝ ≃ᵐ ℝ := MeasurableEquiv.addRight 1
+  have hpre : shift ⁻¹' Ioo (0 : ℝ) 2 = Ioo (-1 : ℝ) 1 := by
+    ext y
+    change (0 < y + 1 ∧ y + 1 < 2) ↔ (-1 < y ∧ y < 1)
+    constructor <;> intro h <;> exact ⟨by linarith [h.1], by linarith [h.2]⟩
+  have hshift : (volume.restrict (Ioo (-1 : ℝ) 1)).map shift =
+      volume.restrict (Ioo (0 : ℝ) 2) := by
+    rw [← hpre]
+    exact ((measurePreserving_add_right (volume : Measure ℝ) 1).restrict_preimage_emb
+      shift.measurableEmbedding (Ioo 0 2)).map_eq
+  let μ : Measure ℝ := volume.restrict (Ioo (-1 : ℝ) 1)
+  let ν : Measure ℝ := volume.restrict (Ioo (0 : ℝ) 2)
+  let τ : FlowSpace 2 → FlowSpace 2 := fun x => planeVector (x 0 + 1) (x 1 + 1)
+  have hτ : Measurable τ := by
+    apply Continuous.measurable
+    unfold τ planeVector
+    fun_prop
+  have hv (a : ℝ) : Measurable (planeVector a) :=
+    (continuous_iff_continuousAt.mpr fun x => (hasDerivAt_verticalLine a x).continuousAt).measurable
+  have hh (a : ℝ) : Measurable (fun x => planeVector x a) :=
+    (continuous_iff_continuousAt.mpr fun x =>
+      (hasDerivAt_horizontalLine a x).continuousAt).measurable
+  have transport (u v : ℝ → FlowSpace 2) (hu : Measurable u) (hv : Measurable v)
+      (he : τ ∘ u = v ∘ shift) : (μ.map u).map τ = ν.map v := by
+    rw [Measure.map_map hτ hu, he, ← Measure.map_map hv shift.measurable]
+    exact congrArg (Measure.map v) hshift
+  have hl : (μ.map (planeVector (-1))).map τ = CavityWall.left.arclength 2 2 := by
+    apply transport _ _ (hv _) (hv _)
+    funext t
+    apply PiLp.ext
+    intro i
+    fin_cases i <;> norm_num [τ, shift, Function.comp_def]
+  have hr : (μ.map (planeVector 1)).map τ = CavityWall.right.arclength 2 2 := by
+    apply transport _ _ (hv _) (hv _)
+    funext t
+    apply PiLp.ext
+    intro i
+    fin_cases i <;> norm_num [τ, shift, Function.comp_def]
+  have hb : (μ.map (fun t => planeVector t (-1))).map τ = CavityWall.bottom.arclength 2 2 := by
+    apply transport _ _ (hh _) (hh _)
+    funext t
+    apply PiLp.ext
+    intro i
+    fin_cases i <;> norm_num [τ, shift, Function.comp_def]
+  have ht : (μ.map (fun t => planeVector t 1)).map τ = CavityWall.top.arclength 2 2 := by
+    apply transport _ _ (hh _) (hh _)
+    funext t
+    apply PiLp.ext
+    intro i
+    fin_cases i <;> norm_num [τ, shift, Function.comp_def]
+  change rectangularCavityArclength 2 2 = (μ.map (planeVector (-1)) + μ.map (planeVector 1) +
+    μ.map (fun t => planeVector t (-1)) + μ.map (fun t => planeVector t 1)).map τ
+  simp only [Measure.map_add _ _ hτ, hl, hr, hb, ht, rectangularCavityArclength]
+
+end RectangularArclength
+
+section LateralConductiveTemperature
+
+/-- The stationary harmonic heat problem with left and right Dirichlet walls
+and insulated horizontal walls. The derivative in the boundary condition
+extends continuously from the interior to the closed rectangle. -/
+structure IsLateralCavityConductive (L H : ℝ) (θ : FlowSpace 2 → ℝ) : Prop where
+  /-- The temperature is twice continuously differentiable on the closed rectangle. -/
+  regular : ContDiffOn ℝ 2 θ (closure (rectangularCavity L H : Set (FlowSpace 2)))
+  /-- The temperature is harmonic in the interior. -/
+  harmonic : EqOn (Δ θ) (0 : FlowSpace 2 → ℝ) (rectangularCavity L H : Set (FlowSpace 2))
+  /-- The hot wall has limiting temperature one half. -/
+  hot : θ =ᵐ[CavityWall.left.arclength L H] fun _ => 1 / 2
+  /-- The cold wall has limiting temperature minus one half. -/
+  cold : θ =ᵐ[CavityWall.right.arclength L H] fun _ => -(1 / 2)
+  /-- The normal derivative vanishes on both horizontal walls. -/
+  insulated :
+    ∃ D : FlowSpace 2 → FlowSpace 2 →L[ℝ] ℝ,
+      ContinuousOn D (closure (rectangularCavity L H : Set (FlowSpace 2))) ∧
+      EqOn D (fderiv ℝ θ) (rectangularCavity L H : Set (FlowSpace 2)) ∧
+      (∀ᵐ x ∂CavityWall.bottom.arclength L H, D x CavityWall.bottom.normal = 0) ∧
+      (∀ᵐ x ∂CavityWall.top.arclength L H, D x CavityWall.top.normal = 0)
+
+/-- The affine lateral profile solves the harmonic mixed heat problem. -/
+theorem cavity_lateral_conductive_profile (L H : ℝ) (hL : 0 < L) :
+    IsLateralCavityConductive L H (conductiveTemperature 0 L) := by
+  have hC : ContDiff ℝ 2 (conductiveTemperature 0 L) := by
+    unfold conductiveTemperature
+    fun_prop
+  let D : FlowSpace 2 →L[ℝ] ℝ := (-L⁻¹) • EuclideanSpace.proj 0
+  have hD (x : FlowSpace 2) : fderiv ℝ (conductiveTemperature 0 L) x = D :=
+    conductiveTemperature_fderiv 0 L x
+  refine ⟨hC.contDiffOn, fun x _ => conductiveTemperature_laplacian 0 L x, ?_, ?_, ?_⟩
+  · filter_upwards [CavityWall.left.ae_mem_face L H] with x hx
+    simp [conductiveTemperature, show x 0 = 0 from hx.1]
+  · filter_upwards [CavityWall.right.ae_mem_face L H] with x hx
+    norm_num [conductiveTemperature, show x 0 = L from hx.1, hL.ne']
+  · refine ⟨fun _ => D, continuousOn_const, fun x _ => (hD x).symm, ?_, ?_⟩
+    · exact Eventually.of_forall fun _ => by simp [D, CavityWall.normal]
+    · exact Eventually.of_forall fun _ => by simp [D, CavityWall.normal]
+
+private theorem cavity_homogeneous_mixed_unique {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
+    {w : FlowSpace 2 → ℝ}
+    (hw : ContDiffOn ℝ 2 w (closure (rectangularCavity L H : Set (FlowSpace 2))))
+    (hΔ : EqOn (Δ w) (0 : FlowSpace 2 → ℝ) (rectangularCavity L H : Set (FlowSpace 2)))
+    (hl : w =ᵐ[CavityWall.left.arclength L H] 0)
+    (hr : w =ᵐ[CavityWall.right.arclength L H] 0)
+    {D : FlowSpace 2 → FlowSpace 2 →L[ℝ] ℝ}
+    (hDc : ContinuousOn D (closure (rectangularCavity L H : Set (FlowSpace 2))))
+    (hDe : EqOn D (fderiv ℝ w) (rectangularCavity L H : Set (FlowSpace 2)))
+    (hb : ∀ᵐ x ∂CavityWall.bottom.arclength L H, D x CavityWall.bottom.normal = 0)
+    (ht : ∀ᵐ x ∂CavityWall.top.arclength L H, D x CavityWall.top.normal = 0) :
+    EqOn w 0 (closure (rectangularCavity L H : Set (FlowSpace 2))) := by
+  let Ω := rectangularCavity L H
+  let B := rectangularCavityBoundaryData hL hH
+  have hreg := hw.contDiffOnClosure Ω.isOpen
+  have hgreen := B.integral_laplacian_mul_add_eq hreg hDc hDe hw.continuousOn
+    (hreg.of_le (by norm_num))
+  have hLap : ∫ x in (Ω : Set (FlowSpace 2)), Δ w x * w x = 0 := by
+    calc
+      _ = ∫ x in (Ω : Set (FlowSpace 2)), (0 : ℝ) :=
+        setIntegral_congr_fun Ω.isOpen.measurableSet fun x hx => by
+          rw [hΔ hx, Pi.zero_apply, zero_mul]
+      _ = _ := integral_zero _ _
+  have hBW : (fun x => D x (B.ν x) * w x) =ᵐ[B.σ] 0 := by
+    change ∀ᵐ x ∂rectangularCavityArclength L H, D x (rectangularCavityNormal L H x) * w x = 0
+    simp only [rectangularCavityArclength, ae_add_measure_iff]
+    refine ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩
+    · filter_upwards [hl] with x hx
+      simp [hx]
+    · filter_upwards [hr] with x hx
+      simp [hx]
+    · filter_upwards [hb, CavityWall.bottom.ae_mem_face L H] with x hx hw'
+      rw [rectangularCavityNormal_eq_wall hL hH _ hw', hx, zero_mul]
+    · filter_upwards [ht, CavityWall.top.ae_mem_face L H] with x hx hw'
+      rw [rectangularCavityNormal_eq_wall hL hH _ hw', hx, zero_mul]
+  rw [hLap, zero_add, integral_congr_ae hBW] at hgreen
+  simp only [Pi.zero_apply, integral_zero] at hgreen
+  let G := fun x => (InnerProductSpace.toDualReal (FlowSpace 2)).symm (D x)
+  have hGc : ContinuousOn G (closure (Ω : Set (FlowSpace 2))) :=
+    (InnerProductSpace.toDualReal (FlowSpace 2)).symm.continuous.comp_continuousOn hDc
+  have hGe : EqOn G (∇ w) (Ω : Set (FlowSpace 2)) := by
+    intro x hx
+    change (InnerProductSpace.toDualReal (FlowSpace 2)).symm (D x) = ∇ w x
+    rw [hDe hx]
+    rfl
+  have hI : IntegrableOn (fun x => ⟪∇ w x, ∇ w x⟫_ℝ) (Ω : Set (FlowSpace 2)) :=
+    (B.integrableOn_of_continuousOn (hGc.inner hGc)).congr_fun
+      (fun x hx => by rw [hGe hx]) Ω.isOpen.measurableSet
+  have hae : (fun x => ⟪∇ w x, ∇ w x⟫_ℝ) =ᵐ[volume.restrict (Ω : Set (FlowSpace 2))] 0 :=
+    (integral_eq_zero_iff_of_nonneg (fun _ => real_inner_self_nonneg) hI).mp hgreen
+  have hgrad : (∇ w) =ᵐ[volume.restrict (Ω : Set (FlowSpace 2))] 0 :=
+    hae.mono fun x hx => inner_self_eq_zero.mp hx
+  have hDgrad : EqOn (∇ w) 0 (Ω : Set (FlowSpace 2)) :=
+    Measure.eqOn_open_of_ae_eq hgrad Ω.isOpen
+      ((hGc.mono subset_closure).congr fun x hx => (hGe hx).symm) continuousOn_const
+  have hz : EqOn (fderiv ℝ w) 0 (Ω : Set (FlowSpace 2)) := by
+    intro x hx
+    apply (InnerProductSpace.toDualReal (FlowSpace 2)).symm.injective
+    have he := hDgrad hx
+    change (InnerProductSpace.toDualReal (FlowSpace 2)).symm (fderiv ℝ w x) = 0 at he
+    change (InnerProductSpace.toDualReal (FlowSpace 2)).symm (fderiv ℝ w x) =
+      (InnerProductSpace.toDualReal (FlowSpace 2)).symm 0
+    rwa [map_zero]
+  obtain ⟨c, hc⟩ := Ω.isOpen.exists_is_const_of_fderiv_eq_zero
+    (convex_rectangularCavity L H).isPreconnected
+    ((hw.mono subset_closure).differentiableOn (by norm_num)) hz
+  have hclosed : EqOn w (fun _ => c) (closure (Ω : Set (FlowSpace 2))) :=
+    (show EqOn w (fun _ => c) (Ω : Set (FlowSpace 2)) from hc).of_subset_closure
+      hw.continuousOn continuousOn_const subset_closure Subset.rfl
+  have hc₀ : c = 0 := by
+    by_contra hn
+    have hfalse : ∀ᵐ x ∂CavityWall.left.arclength L H, False := by
+      filter_upwards [hl, CavityWall.left.ae_mem_face L H] with x hx hx'
+      exact hn ((hclosed (CavityWall.left.face_subset_frontier hL hH hx').1).symm.trans hx)
+    have hzero : CavityWall.left.arclength L H univ = 0 := by
+      simpa using ae_iff.mp hfalse
+    rw [CavityWall.arclength_univ, CavityWall.length] at hzero
+    exact (ENNReal.ofReal_pos.mpr hH).ne' hzero
+  subst c
+  exact hclosed
+
+/-- The lateral stationary harmonic heat problem has the affine conductive
+profile as its unique temperature on the closed cavity. -/
+theorem cavity_lateral_conductive_unique {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
+    {θ : FlowSpace 2 → ℝ} (hθ : IsLateralCavityConductive L H θ) :
+    EqOn θ (conductiveTemperature 0 L) (closure (rectangularCavity L H : Set (FlowSpace 2))) := by
+  obtain ⟨D, hDc, hDe, hDb, hDt⟩ := hθ.insulated
+  let a := conductiveTemperature 0 L
+  let w := fun x => θ x - a x
+  let A : FlowSpace 2 →L[ℝ] ℝ := (-L⁻¹) • EuclideanSpace.proj 0
+  have ha : ContDiff ℝ 2 a := by
+    unfold a conductiveTemperature
+    fun_prop
+  have hA (x : FlowSpace 2) : fderiv ℝ a x = A := conductiveTemperature_fderiv 0 L x
+  have hΔ : EqOn (Δ w) (0 : FlowSpace 2 → ℝ) (rectangularCavity L H : Set (FlowSpace 2)) := by
+    intro x hx
+    have hθx := (hθ.regular.mono subset_closure).contDiffAt
+      ((rectangularCavity L H).isOpen.mem_nhds hx)
+    change Δ (θ - a) x = 0
+    rw [hθx.laplacian_sub ha.contDiffAt, hθ.harmonic hx,
+      conductiveTemperature_laplacian 0 L x, sub_zero]
+    rfl
+  have hD : EqOn (fun x => D x - A) (fderiv ℝ w) (rectangularCavity L H : Set (FlowSpace 2)) := by
+    intro x hx
+    have hθx := ((hθ.regular.mono subset_closure).differentiableOn (by norm_num)).differentiableAt
+      ((rectangularCavity L H).isOpen.mem_nhds hx)
+    change D x - A = fderiv ℝ (θ - a) x
+    rw [fderiv_sub hθx (ha.differentiable (by norm_num) x), hDe hx, hA]
+  have hprofile := cavity_lateral_conductive_profile L H hL
+  have hleft : w =ᵐ[CavityWall.left.arclength L H] 0 := by
+    filter_upwards [hθ.hot, hprofile.hot] with x hx ht
+    simp [w, a, hx, ht]
+  have hright : w =ᵐ[CavityWall.right.arclength L H] 0 := by
+    filter_upwards [hθ.cold, hprofile.cold] with x hx ht
+    simp [w, a, hx, ht]
+  have hb : ∀ᵐ x ∂CavityWall.bottom.arclength L H, (D x - A) CavityWall.bottom.normal = 0 := by
+    filter_upwards [hDb] with x hx
+    rw [sub_apply, hx]
+    simp [A, CavityWall.normal]
+  have ht : ∀ᵐ x ∂CavityWall.top.arclength L H, (D x - A) CavityWall.top.normal = 0 := by
+    filter_upwards [hDt] with x hx
+    rw [sub_apply, hx]
+    simp [A, CavityWall.normal]
+  have hw := cavity_homogeneous_mixed_unique hL hH (hθ.regular.sub ha.contDiffOn) hΔ hleft hright
+    (hDc.sub continuousOn_const) hD hb ht
+  exact fun x hx => sub_eq_zero.mp (hw hx)
+
+/-- For a constant wall setpoint, the stationary lateral boundary conditions
+are exactly the reference thermal boundary conditions on the physical surface. -/
+theorem isLateralCavityConductive_iff_temperatureBoundary {L H τ : ℝ}
+    (hL : 0 < L) (hH : 0 < H) (hτ : 0 < τ) (θ : FlowSpace 2 → ℝ) :
+    IsLateralCavityConductive L H θ ↔
+      ContDiffOn ℝ 2 θ (closure (rectangularCavity L H : Set (FlowSpace 2))) ∧
+      EqOn (Δ θ) (0 : FlowSpace 2 → ℝ) (rectangularCavity L H : Set (FlowSpace 2)) ∧
+      temperatureBoundary (rectangularCavitySurface hL hH).surface
+        (CavityWall.left.face L H) (CavityWall.right.face L H)
+        (CavityHeating.lateral.insulatedFaces L H) τ (fun _ => 1 / 2) (fun _ => θ) := by
+  have hf (w : CavityWall) (D : FlowSpace 2 → FlowSpace 2 →L[ℝ] ℝ) :
+      (∀ᵐ x ∂(rectangularCavityArclength L H).restrict (w.face L H),
+        D x (rectangularCavityNormal L H x) = 0) ↔
+          ∀ᵐ x ∂w.arclength L H, D x w.normal = 0 := by
+    rw [rectangularCavityArclength_restrict_face hL hH]
+    constructor <;> intro h
+    · filter_upwards [h, w.ae_mem_face L H] with x hx hw
+      rwa [rectangularCavityNormal_eq_wall hL hH w hw] at hx
+    · filter_upwards [h, w.ae_mem_face L H] with x hx hw
+      rwa [rectangularCavityNormal_eq_wall hL hH w hw]
+  have he (w : CavityWall) :
+      (rectangularCavitySurface hL hH).surface.σ.restrict (w.face L H) = w.arclength L H :=
+    rectangularCavityArclength_restrict_face hL hH w
+  constructor
+  · intro h
+    refine ⟨h.regular, h.harmonic, fun _ _ => ⟨?_, ?_, ?_⟩⟩
+    · simpa only [he] using h.hot
+    · simpa only [he] using h.cold
+    · obtain ⟨D, hDc, hDe, hb, ht⟩ := h.insulated
+      refine ⟨D, hDc, hDe, ?_⟩
+      change ∀ᵐ x ∂(rectangularCavityArclength L H).restrict
+        (CavityWall.bottom.face L H ∪ CavityWall.top.face L H),
+        D x (rectangularCavityNormal L H x) = 0
+      rw [ae_restrict_union_iff, hf, hf]
+      exact ⟨hb, ht⟩
+  · rintro ⟨hreg, hΔ, hT⟩
+    obtain ⟨hl, hr, D, hDc, hDe, hIns⟩ := hT τ ⟨hτ, le_rfl⟩
+    change (∀ᵐ x ∂(rectangularCavityArclength L H).restrict
+      (CavityWall.bottom.face L H ∪ CavityWall.top.face L H),
+      D x (rectangularCavityNormal L H x) = 0) at hIns
+    rw [ae_restrict_union_iff, hf, hf] at hIns
+    exact ⟨hreg, hΔ, by simpa only [he] using hl, by simpa only [he] using hr,
+      ⟨D, hDc, hDe, hIns⟩⟩
+
+end LateralConductiveTemperature
 
 end ElmanSilvesterWathen.Chapter11

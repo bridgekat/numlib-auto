@@ -138,16 +138,68 @@ id = 'example_11_1_2_grashof'
 source = 'elman2014finite, Example 11.1.2'
 
 [[node]]
-id = 'rectangularCavity_traceFamily'
-kind = 'theorem'
-source = 'elman2014finite, §11.1, boundary and vorticity discussion'
-desc = 'Construct the geometric arclength surface and Sobolev trace family for a positive rectangle. Identify the wall measures and normals with CavitySurface and prove that the wall union covers the frontier up to the four null corners.'
-deps = ["rectangularCavity", "CavitySurface"]
+id = 'CavityWall.isometry_param'
+source = 'elman2014finite, §11.1, cavity walls'
 
+[[node]]
+id = 'rectangularCavitySurface'
+source = 'elman2014finite, §11.1, cavity walls'
+
+[[node]]
+id = 'rectangularCavityArclength_restrict_face'
+source = 'elman2014finite, §11.1, cavity walls'
+
+[[node]]
+id = 'rectangularCavityArclength_face'
+source = 'elman2014finite, §11.1, cavity walls'
+
+[[node]]
+id = 'rectangularCavityArclength_corner'
+source = 'elman2014finite, §11.1, cavity walls'
+
+[[node]]
+id = 'rectangularCavityNormal_eq_square'
+source = 'elman2014finite, §11.1, rectangular cavity geometry'
+
+[[node]]
+id = 'rectangularCavityArclength_two_eq_map_square'
+source = 'elman2014finite, §11.1, rectangular cavity geometry'
+
+[[node]]
+id = 'rectangularCavityBoundaryData'
+source = 'elman2014finite, §11.1, boundary and vorticity discussion'
+
+[[node]]
+id = 'rectangularCavity_integral_div_eq'
+source = 'elman2014finite, §11.1, boundary and vorticity discussion'
+
+[[node]]
+id = 'rectangularCavity_traceFamily'
+source = 'elman2014finite, §11.1, boundary and vorticity discussion'
+
+[[node]]
+id = 'IsLateralCavityConductive'
+source = 'elman2014finite, §11.1.2, lateral heating paragraph'
+
+[[node]]
+id = 'isLateralCavityConductive_iff_temperatureBoundary'
+source = 'elman2014finite, §11.1.2 and equation (11.8)'
+
+[[node]]
+id = 'cavity_lateral_conductive_profile'
+source = 'elman2014finite, §11.1.2, lateral heating paragraph'
 
 [[node]]
 id = 'cavity_lateral_conductive_unique'
-kind = 'theorem'
-desc = '''On the rectangular physical cavity with hot and cold lateral Dirichlet data and insulated horizontal walls, prove uniqueness of the affine harmonic temperature profile for the mixed scalar heat problem. Subtract the affine profile and apply the mixed Green energy identity on the arclength trace space. The resulting thermal profile is incompatible with a motionless coupled equilibrium.'''
 source = 'elman2014finite, §11.1.2, lateral heating paragraph'
-deps = ['rectangularCavity_traceFamily']
+
+[[node]]
+id = 'cavity_lateral_conductive_weak_unique'
+kind = 'theorem'
+source = 'elman2014finite, §11.1.2, lateral heating paragraph'
+desc = '''Extend the lateral thermal uniqueness result to the weak H¹ formulation
+with the prescribed trace on the two vertical walls and natural zero flux on
+the horizontal walls. Use the difference as a test and eliminate constant
+functions using the positive Dirichlet arclength. The C²-on-closure result and
+the physical Sobolev trace family are available.'''
+deps = ['rectangularCavity_traceFamily', 'cavity_lateral_conductive_unique']

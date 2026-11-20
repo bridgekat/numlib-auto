@@ -129,7 +129,8 @@ AB2 predictor, and step-size formulas.
 The fully discrete Oseen step gives the mass and lift contributions, the saddle
 factorization, and small-step Schur limits for exact and modeled pressure blocks.
 Chapter 11 gives the dimensional and scaled Boussinesq equations, rectangular
-cavity data, the vertical conductive profile, and the obstruction to a motionless
+cavity data with arclength traces, the vertical conductive profile, classical lateral
+thermal uniqueness, and the obstruction to a motionless
 laterally heated equilibrium. The mixed weak formulation gives the coupled
 trapezoidal increments, the adaptive temperature and velocity controls, and the
 assembled block system with both essential lift contributions. The solver analysis
@@ -181,7 +182,7 @@ GMRES bound for exact invertible block preconditioning.
 | §10.1 Reference problems | `Chapter10.Section01` | Unsteady models, ramps, circulation |
 | §10.2 Temporal discretization | `Chapter10.Section02` | Split stages, energy, and TR–AB2 |
 | §10.3 Iterative solvers | `Chapter10.Section03` | Oseen blocks and mass limits |
-| §11.1 Reference problems | `Chapter11.Section01` | Boussinesq scaling and cavity profiles |
+| §11.1 Reference problems | `Chapter11.Section01` | Boussinesq scaling, cavity traces and profiles |
 | §11.2 Weak and discrete formulations | `Chapter11.Section02` | Coupled increments and assembly |
 | §11.3 Iterative solvers | `Chapter11.Section03` | Elimination and block preconditioning |
 
@@ -359,7 +360,7 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 10.** Geometric trace constructions, the unsteady classical-to-weak bridge,
   existence, Sobolev convection cancellation, and temporal and spatial approximation
   analysis remain pending.
-* **Chapter 11.** Physical wall arclength and traces, lateral mixed thermal uniqueness,
+* **Chapter 11.** Lateral mixed thermal uniqueness at weaker Sobolev regularity,
   concrete conforming cavity spaces and pressure blocks, stability, and periodic
   branches are pending.
 -/
