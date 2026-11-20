@@ -333,3 +333,11 @@ kind = 'theorem'
 source = 'elman2014finite, Theorem 1.19, (1.80)'
 desc = '''Instantiate the rectangular Q₁ Galerkin estimate with the actual conforming global vertex interpolant and admissible Dirichlet lift on a fitted, shape-regular mesh. Establish edge-to-edge conformity or an explicit compatible constraint for hanging nodes.'''
 deps = ['theorem_1_19_of_admissible_interpolant', 'poissonQ1ConformingAssembly']
+
+[[node]]
+id = 'poissonP1Interpolation_L2_le'
+source = 'elman2014finite, Proposition 1.16, global planar P₁ volume norm'
+
+[[node]]
+id = 'poissonP1FreeNodalSpace_le_traceKer'
+source = 'elman2014finite, (1.17)–(1.18), homogeneous P₁ trace'

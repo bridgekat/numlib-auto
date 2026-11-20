@@ -119,6 +119,8 @@ the state Poincaré inequality. Exact block preconditioning gives a three-step M
 bound, and the matched Schur model gives regularization-uniform spectral bounds.
 Chapter 6 gives convection–diffusion scaling, exact outflow profiles, reduced streamline
 transport, the Sobolev convection boundary identity, and mixed weak well-posedness.
+Mixed-boundary Galerkin analysis gives gradient quasi-optimality and an explicit
+mesh Péclet error bound on conforming $P_1$ triangles.
 It also gives streamline diffusion, vanishing cell Laplacians for triangular $P_1$ and
 physical rectangular $Q_1$, and local bubble existence and positive means under
 closure regularity. The error assessment gives global residual localization
@@ -374,7 +376,8 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 6.** The exact side profiles in Example 6.1.2, characteristic and interior
   layer widths, and the stream-function existence and level parametrization are pending.
   The convection boundary identity for winds of lower regularity and the domain results for
-  general bounded Lipschitz domains are pending. For the error estimators, rectangular
+  general bounded Lipschitz domains are pending. The rectangular Galerkin and streamline
+  diffusion a priori estimates are pending. For the error estimators, rectangular
   residual localization, mesh-uniform stability of the coarse and correction-space tests,
   the streamline diffusion coarse-test bound, and patch efficiency are pending.
   Section 6.3 still needs higher-order mesh-uniform inverse constants, the global

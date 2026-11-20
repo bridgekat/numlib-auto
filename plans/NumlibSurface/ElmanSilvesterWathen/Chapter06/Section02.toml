@@ -125,3 +125,9 @@ mixed well-posedness result on positive-measure essential boundary parts.
 '''
 deps = ["existsUnique_weakConvectionDiffusionSolution"]
 source = 'Extension of elman2014finite, §6.2 to general bounded connected Lipschitz domains'
+
+[[node]]
+id = "IsConvectionDiffusionGalerkin"
+source = '''
+elman2014finite, (6.21)
+'''

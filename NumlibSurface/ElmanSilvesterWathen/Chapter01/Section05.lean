@@ -1781,6 +1781,49 @@ noncomputable def poissonH2ToH1 {D : Opens Plane} (u : SobolevEuclidean 2 2 2 D)
     SobolevEuclidean 2 1 2 D :=
   toLowerOrder ℝ (basisFun (Fin 2) ℝ).toBasis 2 D volume (by decide : 1 ≤ 2) u
 
+/-- Proposition 1.16 in global form. The planar nodal $P_1$ interpolation error
+in $L^2$ is bounded by the square of the longest edge times the weak Hessian
+seminorm. The constant is independent of the triangle angles. -/
+theorem poissonP1Interpolation_L2_le :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {D : Opens Plane} (𝒯 : Triangulation D)
+      (u : SobolevEuclidean 2 2 2 D) (v : Plane → ℝ),
+      fn u =ᵐ[volume.restrict (D : Set Plane)] v → ContinuousOn v (closure (D : Set Plane)) →
+      ‖fnL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 D volume
+        (poissonH2ToH1 u - (poissonP1Interpolant 𝒯 v).val)‖ ≤
+          C * 𝒯.meshSize ^ 2 * Real.sqrt (poissonHessianSq u) := by
+  obtain ⟨A, hA, hL2⟩ := poissonP1Interpolation_L2_tensor
+  obtain ⟨B, hB, hH⟩ := poissonHessian_tensorSq_le
+  refine ⟨Real.sqrt (A * B), Real.sqrt_nonneg _, fun {D} 𝒯 u v hv hc => ?_⟩
+  let I := poissonP1Interpolant 𝒯 v
+  let e := poissonH2ToH1 u - I.val
+  have hrep : fn e =ᵐ[volume.restrict (D : Set Plane)] v - 𝒯.polySpaceRep 2 I :=
+    (SobolevMultiIndex.fn_sub _ _).trans (hv.sub (𝒯.fn_ae_eq_polySpaceRep 2 I))
+  have hmem := (memSobolev_fn u).congr_ae hv
+  have hs := hL2 𝒯 v hmem hc
+  rw [← triangleDerivativeSq_ae_eq hrep,
+    poissonTriangleDerivativeSq_zero ((memSobolev_fn e).mono_order (by decide : (0 : ℕ∞) ≤ 1))]
+    at hs
+  have hlocal :
+      ∑ T, poissonTriangleSize (poissonTriangleSimplex 𝒯 T) ^ 4 *
+          poissonTriangleDerivativeSq (𝒯.Kopens T) 2 v ≤
+        𝒯.meshSize ^ 4 * poissonTriangleDerivativeSq D 2 v := by
+    rw [triangleDerivativeSq_eq_sum 𝒯 hmem, Finset.mul_sum]
+    exact Finset.sum_le_sum fun T _ => mul_le_mul_of_nonneg_right
+      (pow_le_pow_left₀ Metric.diam_nonneg (poissonTriangleSize_le_meshSize 𝒯 T) 4)
+      (sq_nonneg _)
+  have hessian := hH u
+  rw [triangleDerivativeSq_ae_eq hv] at hessian
+  have hsq : ‖fnL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 D volume e‖ ^ 2 ≤
+      A * (𝒯.meshSize ^ 4 * (B * poissonHessianSq u)) := by
+    rw [Lp.norm_def, fnL_apply]
+    exact hs.trans (mul_le_mul_of_nonneg_left
+      (hlocal.trans (mul_le_mul_of_nonneg_left hessian (by positivity))) hA)
+  apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
+  rw [mul_pow, mul_pow, Real.sq_sqrt (mul_nonneg hA hB),
+    Real.sq_sqrt (show 0 ≤ poissonHessianSq u from Finset.sum_nonneg fun _ _ => sq_nonneg _)]
+  convert hsq using 1
+  ring
+
 /-- The P₁ mesh interpolation gradient bound in the book's norm conventions. -/
 theorem poissonP1Interpolation_gradNorm_le :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {D : Opens Plane} (𝒯 : Triangulation D)
@@ -1923,6 +1966,17 @@ theorem poissonP1EssentialEdges_cover {D : Opens Plane} (𝒯 : Triangulation D)
   intro x hx
   obtain ⟨⟨T, a⟩, he, hx⟩ := Set.mem_iUnion₂.mp hx
   exact ⟨T, a, a + 1, by fin_cases a <;> decide, hx, subset_iUnion₂_of_subset _ he subset_rfl⟩
+
+/-- On selected edges of a conforming triangular mesh, zero $P_1$ nodal data
+give zero Sobolev trace on the union of those edges. -/
+theorem poissonP1FreeNodalSpace_le_traceKer {D : Opens Plane} (𝒯 : Triangulation D)
+    (hI : 𝒯.InteriorEdgesSubset) (edges : Finset (𝒯.elems × Fin 3)) :
+    (triangleFreeNodalSpace (conformingTriangleP1 𝒯) (poissonP1EssentialEdges 𝒯 edges)).map
+        (𝒯.polySpace 2 1).subtype ≤
+      (poissonBoundaryTrace (𝒯.traceFamily hI) (poissonP1EssentialEdges 𝒯 edges)).ker :=
+  triangleFreeNodalSpace_le_traceKer (conformingTriangleP1 𝒯) (𝒯.traceFamily hI)
+    (measurableSet_poissonP1EssentialEdges 𝒯 edges) (poissonP1EssentialEdges_cover 𝒯 edges)
+    poissonP1_isEdgeUnisolvent
 
 /-- A continuous Sobolev representative with zero trace on a union of
 boundary edges vanishes at every point of those closed edges. In particular

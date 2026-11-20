@@ -9,7 +9,13 @@ import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
 import Mathlib.MeasureTheory.Integral.Average
 
 /-!
-# Convection–diffusion residuals and local error estimation
+# Convection–diffusion error estimates and residuals
+
+Section 6.4.1 of [elman2014finite] gives the Galerkin gradient best-approximation
+bound and the mesh Péclet estimate for conforming triangular $P_1$ discretizations.
+The comparison energy retains the natural outflow convection flux. The triangular
+estimate uses a trace-compatible affine lift, a minimum-angle bound, and the
+gradient and volume interpolation estimates.
 
 The volume residual, outward diffusive flux residuals, and local correction problem of
 §6.4.2 of [elman2014finite] give a gradient estimator and a cell oscillation term.
@@ -20,6 +26,11 @@ and edge loads give conditional reliability with an explicit coarse-test defect.
 
 ## Deviations from the source
 
+* **Equations (6.22)–(6.23)** (correction). In the mixed problem the length in
+  the continuity constant is the actual Poincaré–Friedrichs constant for the
+  chosen essential boundary, as in the correction to Lemma 1.2.
+* **Equation (6.48)** (reading). The proof uses $h\|w\|_\infty/\epsilon$,
+  twice the mesh Péclet convention of (6.24).
 * **Equations (6.61)–(6.62)** (correction). With the exterior normal and the minus sign
   in (6.62), the Neumann residual is the computed normal derivative minus the datum.
 * **Remark 6.10** (correction). Constant source and wind can give a nonconstant residual on
@@ -30,9 +41,11 @@ and edge loads give conditional reliability with an explicit coarse-test defect.
 
 ## Not formalized
 
-* Rectangular-mesh localization, mesh-uniform interpolation and correction-space
-  estimates, the streamline diffusion bound for the coarse-test defect, patch
-  efficiency, and the a priori estimates remain open.
+* The rectangular $Q_1$ case of Theorem 6.4 and the streamline diffusion
+  a priori estimate remain open.
+* Rectangular-mesh residual localization, mesh-uniform coarse and correction-space
+  stability, the streamline diffusion bound for the coarse-test defect, and
+  patch efficiency remain open.
 -/
 
 open MeasureTheory Set TopologicalSpace SobolevMultiIndex
@@ -772,6 +785,302 @@ theorem convectionDiffusion_errorForm_eq_zero_of_galerkin {Ω : Opens (FlowSpace
   rw [map_sub, sub_apply, hu.2 χ hχ, hgal, sub_self]
 
 end Reliability
+
+section GalerkinOrthogonality
+
+variable {n : ℕ} {Ω : Opens (FlowSpace n)} {σD : Measure (FlowSpace n)}
+  {traceD : H[Ω] →L[ℝ] Lp ℝ 2 σD} {gD : Lp ℝ 2 σD}
+  {a : SesqForm ℝ H[Ω]} {ℓ : H[Ω] →L[ℝ] ℝ} {S : Submodule ℝ H[Ω]}
+  {lift u uh : H[Ω]}
+
+/-- Every trial with an exact Dirichlet lift and a homogeneous conforming
+increment has the prescribed essential trace. -/
+theorem convectionDiffusionGalerkin_trace_eq (hS : S ≤ traceD.ker)
+    (hlift : traceD lift = gD) {v : H[Ω]} (hv : v - lift ∈ S) : traceD v = gD := by
+  have hz : traceD (v - lift) = 0 := hS hv
+  rwa [map_sub, hlift, sub_eq_zero] at hz
+
+/-- Equation (6.46) of [elman2014finite]. The continuous and conforming discrete
+equations have the same load, including the natural boundary term. -/
+theorem convectionDiffusionGalerkin_orthogonal (hS : S ≤ traceD.ker)
+    (hu : IsWeakConvectionDiffusionSolutionForForm Ω traceD gD a ℓ u)
+    (huh : IsConvectionDiffusionGalerkin a ℓ S lift uh) (v : S) :
+    a (u - uh) v = 0 :=
+  convectionDiffusion_errorForm_eq_zero_of_galerkin traceD gD a ℓ u uh v hu
+    (hS v.property) (huh.2 v v.property)
+
+/-- The Galerkin error energy can be tested against the error to any member of
+the affine discrete trial space, as in (6.47). -/
+theorem convectionDiffusionGalerkin_energy_identity (hS : S ≤ traceD.ker)
+    (hu : IsWeakConvectionDiffusionSolutionForForm Ω traceD gD a ℓ u)
+    (huh : IsConvectionDiffusionGalerkin a ℓ S lift uh)
+    (v : H[Ω]) (hv : v - lift ∈ S) :
+    a (u - uh) (u - uh) = a (u - uh) (u - v) := by
+  have hz : v - uh ∈ S := by
+    rw [show v - uh = (v - lift) - (uh - lift) by abel]
+    exact S.sub_mem hv huh.1
+  calc
+    a (u - uh) (u - uh) = a (u - uh) (u - v + (v - uh)) :=
+      congrArg (a (u - uh)) (by abel)
+    _ = _ := by
+      rw [map_add, convectionDiffusionGalerkin_orthogonal hS hu huh ⟨v - uh, hz⟩, add_zero]
+
+end GalerkinOrthogonality
+
+section GalerkinError
+
+open Chapter01
+
+variable {n : ℕ} {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
+  {ΓD : Set (FlowSpace n)} {ε : ℝ} {W : FlowSpace n → FlowSpace n}
+  (T : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity n 2 Ω)
+  (hW₀ : ContinuousOn W (closure (Ω : Set (FlowSpace n))))
+  (hW : ContDiffOnClosure ℝ 1 W (Ω : Set (FlowSpace n)))
+  (hdiv : EuclideanSpace.div W =ᵐ[μ[Ω]] 0) (hΓD : MeasurableSet ΓD)
+
+local notation "ΓN[" Ω ", " D "]" => (frontier (Ω : Set _) \ D)
+local notation "I₂[" Ω "]" =>
+  (fnL ℝ (OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin _) ℝ)) 1 2 Ω volume)
+
+variable {gD : Lp ℝ 2 (B.σ.restrict ΓD)}
+  {S : Submodule ℝ H[Ω]} {lift u uh : H[Ω]}
+  {a : SesqForm ℝ H[Ω]} {ℓ : H[Ω] →L[ℝ] ℝ}
+  (ha : a = convectionDiffusionForm Ω ε (closureWindLp B hW₀))
+  (hS : S ≤ (poissonBoundaryTrace T ΓD).ker) (hlift : poissonBoundaryTrace T ΓD lift = gD)
+  (hu : IsWeakConvectionDiffusionSolutionForForm Ω (poissonBoundaryTrace T ΓD) gD a ℓ u)
+  (huh : IsConvectionDiffusionGalerkin a ℓ S lift uh)
+
+set_option maxHeartbeats 650000 in
+-- Elaborating the Sobolev trace and form maps requires extra heartbeats.
+include hd hW hdiv hΓD ha hS hlift hu huh in
+/-- Equations (6.47) and (6.49) with the Neumann wind flux retained on the
+left. The error has homogeneous Dirichlet trace because the lift is exact. -/
+theorem convectionDiffusionGalerkin_energy_flux_le (hε : 0 ≤ ε)
+    (v : H[Ω]) (hv : v - lift ∈ S) :
+    ε * gradNorm (u - uh) ^ 2 +
+      (∫ x in ΓN[Ω, ΓD], (T.traceL 2 ENNReal.ofNat_ne_top (u - uh) : FlowSpace n → ℝ) x ^ 2 *
+        ⟪W x, B.ν x⟫_ℝ ∂B.σ) / 2 ≤
+      gradNorm (u - uh) *
+        (ε * gradNorm (u - v) + ‖closureWindLp B hW₀‖ * ‖I₂[Ω] (u - v)‖) := by
+  have htrace : poissonBoundaryTrace T ΓD (u - uh) = 0 := by
+    rw [map_sub, show poissonBoundaryTrace T ΓD u = gD from hu.1,
+      convectionDiffusionGalerkin_trace_eq hS hlift huh.1, sub_self]
+  rw [← convectionDiffusion_self_eq_gradNorm_sq_add_flux T hd hW₀ hW hdiv hΓD ε _ htrace,
+    ← ha, convectionDiffusionGalerkin_energy_identity hS hu huh v hv, ha,
+    convectionDiffusionForm_apply]
+  calc
+    _ ≤ ε * (gradNorm (u - uh) * gradNorm (u - v)) +
+        ‖closureWindLp B hW₀‖ * gradNorm (u - uh) * ‖I₂[Ω] (u - v)‖ :=
+      add_le_add (mul_le_mul_of_nonneg_left
+        ((le_abs_self _).trans (Elliptic.abs_dirichletForm_le Ω _ _)) hε)
+        ((le_abs_self _).trans (abs_convectionForm_le Ω (closureWindLp B hW₀) _ _))
+    _ = _ := by ring
+
+variable (hN : ∀ᵐ x ∂B.σ.restrict ΓN[Ω, ΓD], 0 ≤ ⟪W x, B.ν x⟫_ℝ) (hε : 0 < ε)
+
+set_option maxHeartbeats 650000 in
+-- Elaborating the Sobolev trace and form maps requires extra heartbeats.
+include hd hW hdiv hΓD ha hS hlift hu huh hN hε in
+/-- The comparison estimate (6.49). On the natural boundary the outgoing
+convection flux is nonnegative, so the diagonal controls the gradient. -/
+theorem convectionDiffusionGalerkin_gradient_le (v : H[Ω]) (hv : v - lift ∈ S) :
+    gradNorm (u - uh) ≤ gradNorm (u - v) + (‖closureWindLp B hW₀‖ / ε) * ‖I₂[Ω] (u - v)‖ := by
+  have hf := convectionDiffusionGalerkin_energy_flux_le T hd hW₀ hW hdiv hΓD
+    ha hS hlift hu huh hε.le v hv
+  have hflux : 0 ≤ ∫ x in ΓN[Ω, ΓD],
+      (T.traceL 2 ENNReal.ofNat_ne_top (u - uh) : FlowSpace n → ℝ) x ^ 2 *
+        ⟪W x, B.ν x⟫_ℝ ∂B.σ :=
+    integral_nonneg_of_ae (hN.mono fun x hx => mul_nonneg (sq_nonneg _) hx)
+  let E := gradNorm (u - uh)
+  have henergy : ε * E ^ 2 ≤
+      E * (ε * gradNorm (u - v) + ‖closureWindLp B hW₀‖ * ‖I₂[Ω] (u - v)‖) :=
+    (le_add_of_nonneg_right (div_nonneg hflux (by norm_num : (0 : ℝ) ≤ 2))).trans hf
+  by_cases hE : E = 0
+  · change E ≤ _
+    rw [hE]
+    exact add_nonneg (gradNorm_nonneg _) (by positivity)
+  · change E ≤ _
+    have he : 0 < E := lt_of_le_of_ne (gradNorm_nonneg _) (Ne.symm hE)
+    apply le_of_mul_le_mul_left _ (mul_pos hε he)
+    calc
+      ε * E * E = ε * E ^ 2 := by ring
+      _ ≤ E * (ε * gradNorm (u - v) + ‖closureWindLp B hW₀‖ * ‖I₂[Ω] (u - v)‖) := henergy
+      _ = _ := by field_simp [hε.ne']
+
+set_option maxHeartbeats 650000 in
+-- Elaborating the Sobolev trace and form maps requires extra heartbeats.
+include hd hW hdiv hΓD ha hS hlift hu huh hN hε in
+/-- The pointwise gradient bound (6.22)–(6.23). Here $L$ is a valid mixed
+Poincaré–Friedrichs constant on the common homogeneous trace space. -/
+theorem convectionDiffusionGalerkin_gradientQuasiOptimal {L : ℝ}
+    (hP : ∀ z : H[Ω], poissonBoundaryTrace T ΓD z = 0 → ‖I₂[Ω] z‖ ≤ L * gradNorm z)
+    (v : H[Ω]) (hv : v - lift ∈ S) :
+    gradNorm (u - uh) ≤ (1 + ‖closureWindLp B hW₀‖ * L / ε) * gradNorm (u - v) := by
+  have hz : poissonBoundaryTrace T ΓD (u - v) = 0 := by
+    rw [map_sub, show poissonBoundaryTrace T ΓD u = gD from hu.1,
+      convectionDiffusionGalerkin_trace_eq hS hlift hv, sub_self]
+  calc
+    _ ≤ gradNorm (u - v) + (‖closureWindLp B hW₀‖ / ε) * ‖I₂[Ω] (u - v)‖ :=
+      convectionDiffusionGalerkin_gradient_le T hd hW₀ hW hdiv hΓD ha hS hlift hu huh hN hε v hv
+    _ ≤ gradNorm (u - v) + (‖closureWindLp B hW₀‖ / ε) * (L * gradNorm (u - v)) :=
+      add_le_add (le_refl _) (mul_le_mul_of_nonneg_left (hP _ hz)
+        (div_nonneg (norm_nonneg (closureWindLp B hW₀)) hε.le))
+    _ = _ := by ring
+
+set_option maxHeartbeats 650000 in
+-- Elaborating the Sobolev trace and form maps requires extra heartbeats.
+include hd hW hdiv hΓD ha hS hlift hu huh hN hε in
+/-- **Theorem 6.3** of [elman2014finite]. The gradient error is at most the
+best error in the affine discrete trial space times $1+\|w\|_\infty L/\epsilon$.
+The natural boundary can contain outflow and characteristic portions.
+For mixed boundary data $L$ is the Poincaré–Friedrichs constant of the actual
+homogeneous trace space. -/
+theorem theorem_6_3 {L : ℝ} (hL : 0 ≤ L)
+    (hP : ∀ z : H[Ω], poissonBoundaryTrace T ΓD z = 0 → ‖I₂[Ω] z‖ ≤ L * gradNorm z) :
+    gradNorm (u - uh) ≤ (1 + ‖closureWindLp B hW₀‖ * L / ε) *
+      ⨅ v : S, gradNorm (u - (lift + (v : H[Ω]))) := by
+  let C := 1 + ‖closureWindLp B hW₀‖ * L / ε
+  have hC : 0 < C := by dsimp [C]; positivity
+  let F (v : S) : ℝ := gradNorm (u - (lift + (v : H[Ω])))
+  have hpoint (v : S) : gradNorm (u - uh) / C ≤ F v := by
+    have htrial : (lift + (v : H[Ω])) - lift ∈ S := by
+      rw [add_sub_cancel_left]
+      exact v.property
+    have hb : gradNorm (u - uh) ≤ C * F v :=
+      convectionDiffusionGalerkin_gradientQuasiOptimal T hd hW₀ hW hdiv hΓD
+        ha hS hlift hu huh hN hε hP _ htrial
+    exact (div_le_iff₀' hC).mpr hb
+  have hbound : gradNorm (u - uh) / C ≤ ⨅ v : S, F v := le_ciInf hpoint
+  exact (div_le_iff₀' hC).mp hbound
+
+set_option maxHeartbeats 650000 in
+-- Elaborating the Sobolev trace and form maps requires extra heartbeats.
+include hd hW hdiv hΓD hε in
+/-- A fixed mixed problem on a connected domain with compact inclusion and
+positive-measure essential boundary has a single mesh-independent constant in
+Theorem 6.3. The essential boundary contains inflow almost everywhere. -/
+theorem theorem_6_3_of_inflow
+    (hΩ : IsPreconnected (Ω : Set (FlowSpace n))) (hΓ : B.σ ΓD ≠ 0)
+    (hcompact : IsCompactEmbedding (I₂[Ω]).toLinearMap)
+    (hin : ∀ᵐ x ∂B.σ, ⟪W x, B.ν x⟫_ℝ < 0 → x ∈ ΓD) :
+    ∃ L : ℝ, 0 < L ∧
+      (∀ z : H[Ω], poissonBoundaryTrace T ΓD z = 0 → ‖I₂[Ω] z‖ ≤ L * gradNorm z) ∧
+      ∀ {gD : Lp ℝ 2 (B.σ.restrict ΓD)} {S : Submodule ℝ H[Ω]} {lift u uh : H[Ω]}
+        {a : SesqForm ℝ H[Ω]} {ℓ : H[Ω] →L[ℝ] ℝ},
+        a = convectionDiffusionForm Ω ε (closureWindLp B hW₀) →
+        S ≤ (poissonBoundaryTrace T ΓD).ker → poissonBoundaryTrace T ΓD lift = gD →
+        IsWeakConvectionDiffusionSolutionForForm Ω (poissonBoundaryTrace T ΓD) gD a ℓ u →
+        IsConvectionDiffusionGalerkin a ℓ S lift uh →
+        gradNorm (u - uh) ≤ (1 + ‖closureWindLp B hW₀‖ * L / ε) *
+          ⨅ v : S, gradNorm (u - (lift + (v : H[Ω]))) := by
+  obtain ⟨L, hL, hP⟩ := lemma_1_2 T hΓ hΩ hcompact
+  refine ⟨L, hL, hP, ?_⟩
+  intro gD S lift u uh a ℓ ha hS hlift hu huh
+  exact theorem_6_3 T hd hW₀ hW hdiv hΓD ha hS hlift hu huh
+    (normalWind_nonneg_neumann_of_inflow (B := B) hΓD hin) hε hL.le hP
+
+set_option maxHeartbeats 650000 in
+-- Elaborating the Sobolev trace and form maps requires extra heartbeats.
+include hd hW hdiv hΓD ha hS hlift hu huh hN hε in
+/-- Equation (6.48) from an affine trial satisfying first-order gradient and
+second-order volume approximation bounds. The factor uses the Péclet
+convention of this estimate, $h\|w\|_\infty/\epsilon$. -/
+theorem convectionDiffusionGalerkin_hessianBound_of_approximation
+    (v : H[Ω]) (hv : v - lift ∈ S) {C₀ C₁ h D₂ : ℝ}
+    (hh : 0 ≤ h) (hD₂ : 0 ≤ D₂)
+    (hg : gradNorm (u - v) ≤ C₁ * h * D₂)
+    (hvol : ‖I₂[Ω] (u - v)‖ ≤ C₀ * h ^ 2 * D₂) :
+    gradNorm (u - uh) ≤ max C₀ C₁ * (1 + h * ‖closureWindLp B hW₀‖ / ε) * h * D₂ := by
+  calc
+    _ ≤ gradNorm (u - v) + (‖closureWindLp B hW₀‖ / ε) * ‖I₂[Ω] (u - v)‖ :=
+      convectionDiffusionGalerkin_gradient_le T hd hW₀ hW hdiv hΓD ha hS hlift hu huh hN hε v hv
+    _ ≤ C₁ * h * D₂ + (‖closureWindLp B hW₀‖ / ε) * (C₀ * h ^ 2 * D₂) :=
+      add_le_add hg (mul_le_mul_of_nonneg_left hvol
+        (div_nonneg (norm_nonneg (closureWindLp B hW₀)) hε.le))
+    _ ≤ max C₀ C₁ * h * D₂ + (‖closureWindLp B hW₀‖ / ε) * (max C₀ C₁ * h ^ 2 * D₂) :=
+      add_le_add
+        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_right _ _) hh) hD₂)
+        (mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg _)) hD₂)
+          (div_nonneg (norm_nonneg _) hε.le))
+    _ = _ := by ring
+
+end GalerkinError
+
+section TriangularGalerkinError
+
+open Chapter01
+
+set_option maxHeartbeats 650000 in
+-- The nodal and trace spaces have several reducible inclusions.
+/-- **Theorem 6.4** of [elman2014finite], on conforming triangular $P_1$
+meshes. The constants are uniform in the wind, mesh and diffusivity before
+the explicit minimum-angle and Péclet factors. The Dirichlet data admit a
+piecewise affine lift with the exact trace. The natural load is scaled by
+viscosity, and inflow lies in the designated essential edges almost everywhere. -/
+theorem theorem_6_4_triangularP1 :
+    ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∃ C₁ : ℝ, 0 ≤ C₁ ∧
+      ∀ {Ω : Opens V} (mesh : Triangulation Ω) (hI : mesh.InteriorEdgesSubset)
+        (edges : Finset (mesh.elems × Fin 3)),
+        (∀ e ∈ edges, mesh.IsBoundaryEdge e.1 e.2) →
+        IsSobolevExtensionDomainAll 2 Ω → SobolevEuclidean.HasSmoothDensity 2 2 Ω →
+        ∀ (θ : ℝ), 0 < θ → θ ≤ Real.pi / 3 →
+        (∀ e, θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex mesh e)) →
+        ∀ {W : V → V} (hW₀ : ContinuousOn W (closure (Ω : Set V))),
+          ContDiffOnClosure ℝ 1 W (Ω : Set V) → EuclideanSpace.div W =ᵐ[μ[Ω]] 0 →
+        let ΓD := poissonP1EssentialEdges mesh edges
+        let ΓN := frontier (Ω : Set V) \ ΓD
+        let F := mesh.traceFamily hI
+        let w := closureWindLp mesh.boundaryData hW₀
+        let S := (triangleFreeNodalSpace (conformingTriangleP1 mesh) ΓD).map
+          (mesh.polySpace 2 1).subtype
+        (∀ᵐ x ∂mesh.boundaryData.σ, ⟪W x, mesh.boundaryData.ν x⟫_ℝ < 0 → x ∈ ΓD) →
+        ∀ {ε : ℝ}, 0 < ε →
+        ∀ (gD : Lp ℝ 2 (mesh.boundaryData.σ.restrict ΓD))
+          (gN : Lp ℝ 2 (mesh.boundaryData.σ.restrict ΓN)) (f : L²[Ω])
+          (lift : mesh.polySpace 2 1) (u : SobolevEuclidean 2 2 2 Ω) (uh : H[Ω]),
+        poissonBoundaryTrace F ΓD lift.val = gD →
+        IsWeakConvectionDiffusionSolution Ω F ΓD ε w gD gN f (poissonH2ToH1 u) →
+        IsConvectionDiffusionGalerkin (convectionDiffusionForm Ω ε w)
+          (convectionDiffusionLoad Ω ε (poissonBoundaryTrace F ΓN) f gN) S lift.val uh →
+        gradNorm (poissonH2ToH1 u - uh) ≤
+          max C₀ (C₁ / Real.sin θ) * (1 + mesh.meshSize * ‖w‖ / ε) *
+            mesh.meshSize * Real.sqrt (poissonHessianSq u) := by
+  obtain ⟨C₀, hC₀, hL2⟩ := poissonP1Interpolation_L2_le
+  obtain ⟨C₁, hC₁, hgrad⟩ := poissonP1Interpolation_gradNorm_le
+  refine ⟨C₀, hC₀, C₁, hC₁, ?_⟩
+  intro Ω mesh hI edges hboundary hExt hd θ hθ hθ' hangle W hW₀ hW hdiv
+    ΓD ΓN F w S hin ε hε gD gN f lift u uh hlift hu huh
+  obtain ⟨v, hv, hc⟩ := exists_poissonH2_continuous_representative hExt mesh.isBounded u
+  let I := poissonP1Interpolant mesh v
+  have hztrace : poissonBoundaryTrace F ΓD (poissonH2ToH1 u - lift.val) = 0 := by
+    rw [map_sub, show poissonBoundaryTrace F ΓD (poissonH2ToH1 u) = gD from hu.1,
+      hlift, sub_self]
+  have hrep : fn (poissonH2ToH1 u - lift.val) =ᵐ[μ[Ω]] v - mesh.polySpaceRep 2 lift :=
+    (fn_sub _ _).trans (hv.sub (mesh.fn_ae_eq_polySpaceRep 2 lift))
+  have hnodal := poissonP1EssentialEdges_eq_zero_of_trace mesh hI edges hboundary
+    (poissonH2ToH1 u - lift.val) hrep (hc.sub (mesh.continuousOn_polySpaceRep 2 lift)) hztrace
+  have htrial : I.val - lift.val ∈ S := by
+    refine ⟨I - lift, ?_, rfl⟩
+    intro i hi
+    change globalSimplicialNodalSpaces (conformingTriangleP1 mesh) (I - lift) i = 0
+    rw [map_sub, Pi.sub_apply, globalSimplicialNodalSpaces_apply,
+      globalSimplicialNodalSpaces_apply]
+    let j : TriangleGlobalNode mesh EuclideanSpace.referenceTriangleVertex := i
+    exact (congrArg (fun z : ℝ => z - mesh.polySpaceRep 2 lift i.val)
+      (poissonP1Interpolant_apply_node mesh v j)).trans (hnodal hi)
+  have hΓ := measurableSet_poissonP1EssentialEdges mesh edges
+  exact convectionDiffusionGalerkin_hessianBound_of_approximation F hd hW₀ hW hdiv hΓ rfl
+    (poissonP1FreeNodalSpace_le_traceKer mesh hI edges) hlift
+    (show IsWeakConvectionDiffusionSolutionForForm Ω (poissonBoundaryTrace F ΓD) gD _
+      (convectionDiffusionLoad Ω ε (poissonBoundaryTrace F ΓN) f gN) (poissonH2ToH1 u) from hu)
+    huh
+    (normalWind_nonneg_neumann_of_inflow hΓ hin) hε I.val htrial
+    mesh.meshSize_nonneg (Real.sqrt_nonneg _)
+    (hgrad mesh u v hv hc θ hθ hθ' hangle) (hL2 mesh u v hv hc)
+
+end TriangularGalerkinError
 
 section MeshReliability
 

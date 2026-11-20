@@ -67,12 +67,6 @@ section Galerkin
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The conforming Galerkin problem (6.21) of [elman2014finite] on the affine space
-obtained by adding a prescribed lift to the homogeneous discrete test space. -/
-def IsConvectionDiffusionGalerkin (a : SesqForm ℝ V) (ℓ : V →L[ℝ] ℝ)
-    (S : Submodule ℝ V) (lift u : V) : Prop :=
-  u - lift ∈ S ∧ ∀ v ∈ S, a u v = ℓ v
-
 /-- Shifting the lift gives a Galerkin problem with a modified load. -/
 theorem isConvectionDiffusionGalerkin_iff_shift (a : SesqForm ℝ V) (ℓ : V →L[ℝ] ℝ)
     (S : Submodule ℝ V) (lift u : V) :

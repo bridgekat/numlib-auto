@@ -1,12 +1,6 @@
 namespace = "ElmanSilvesterWathen.Chapter06"
 
 [[node]]
-id = "IsConvectionDiffusionGalerkin"
-source = '''
-elman2014finite, (6.21)
-'''
-
-[[node]]
 id = "convectionDiffusionGalerkin_unique"
 source = '''
 elman2014finite, §6.3.1, (6.21)–(6.23)
@@ -153,17 +147,6 @@ id = "intervalGalerkin_streamlineDiffusion_solution"
 source = '''
 elman2014finite, Problems 6.3 and 6.7
 '''
-
-[[node]]
-id = "convectionDiffusionGalerkin_gradientQuasiOptimal"
-kind = "theorem"
-source = '''
-elman2014finite, (6.22)–(6.23), Theorem 6.3
-'''
-desc = '''
-Prove the stated gradient-norm continuity over coercivity ratio using the domain Poincaré constant and the global Péclet convention.
-'''
-deps = ["convectionDiffusionGalerkin_unique"]
 
 [[node]]
 id = "streamlineDiffusion_geometricInverseEstimate"

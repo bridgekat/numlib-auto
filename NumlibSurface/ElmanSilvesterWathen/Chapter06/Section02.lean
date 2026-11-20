@@ -160,6 +160,18 @@ theorem existsUnique_of_isCoercive {V : Type*} [NormedAddCommGroup V] [InnerProd
   let A : SesqForm ℝ V := hcont.toContinuousLinearMap
   exact A.laxMilgram hℓ.toContinuousLinearMap hγ ((A.isCoerciveWith_real_iff γ).mpr ha)
 
+section ConformingGalerkin
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+/-- The conforming Galerkin problem (6.21) of [elman2014finite] on the affine space
+obtained by adding a prescribed lift to the homogeneous discrete test space. -/
+def IsConvectionDiffusionGalerkin (a : SesqForm ℝ V) (ℓ : V →L[ℝ] ℝ)
+    (S : Submodule ℝ V) (lift u : V) : Prop :=
+  u - lift ∈ S ∧ ∀ v ∈ S, a u v = ℓ v
+
+end ConformingGalerkin
+
 section Sobolev
 
 open SobolevMultiIndex

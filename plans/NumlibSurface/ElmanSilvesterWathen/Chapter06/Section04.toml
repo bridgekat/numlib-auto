@@ -1,37 +1,60 @@
 namespace = "ElmanSilvesterWathen.Chapter06"
 
 [[node]]
+id = "convectionDiffusionGalerkin_trace_eq"
+source = 'elman2014finite, (6.16), (6.21), common essential data'
+
+[[node]]
 id = "convectionDiffusionGalerkin_orthogonal"
-kind = "theorem"
-source = '''
-elman2014finite, (6.46)–(6.47)
-'''
-desc = '''
-For weak u and conforming Galerkin u_h with common essential data, a(u−u_h,w_h)=0 for all w_h∈S₀^h. Thus a(e,e)=a(e,u−v_h) for every v_h∈S_E^h. Reuse the affine-shifted Galerkin and seminorm estimates.
-'''
-deps = ["IsConvectionDiffusionGalerkin", "IsWeakConvectionDiffusionSolution"]
+source = 'elman2014finite, (6.46)'
+
+[[node]]
+id = "convectionDiffusionGalerkin_energy_identity"
+source = 'elman2014finite, (6.47)'
+
+[[node]]
+id = "convectionDiffusionGalerkin_energy_flux_le"
+source = 'elman2014finite, (6.17), (6.47), (6.49), retaining outflow flux'
+
+[[node]]
+id = "convectionDiffusionGalerkin_gradient_le"
+source = 'elman2014finite, (6.49)'
+
+[[node]]
+id = "convectionDiffusionGalerkin_gradientQuasiOptimal"
+source = 'elman2014finite, (6.22)–(6.23), pointwise estimate'
 
 [[node]]
 id = "theorem_6_3"
+source = 'elman2014finite, Theorem 6.3, with valid Poincaré–Friedrichs constant'
+
+[[node]]
+id = "theorem_6_3_of_inflow"
+source = 'elman2014finite, Theorem 6.3, mixed outflow and characteristic boundary'
+
+[[node]]
+id = "convectionDiffusionGalerkin_hessianBound_of_approximation"
+source = 'elman2014finite, Theorem 6.4, (6.48)–(6.49), interpolation-bound argument'
+
+[[node]]
+id = "theorem_6_4_triangularP1"
+source = 'elman2014finite, Theorem 6.4, (6.48)–(6.49), conforming triangular P₁'
+
+[[node]]
+id = "theorem_6_4_rectangularQ1"
 kind = "theorem"
-source = '''
-elman2014finite, Theorem 6.3
-'''
+source = 'elman2014finite, Theorem 6.4, shape-regular rectangular Q₁'
 desc = '''
-For the common-trace weak and Galerkin solutions under (6.17)–(6.19), ‖∇(u−u_h)‖≤(Γ_w/ε) inf_{v_h∈S_E^h}‖∇(u−v_h)‖.
+Construct the global rectangular Q₁ carrier and trace-compatible interpolant for the common essential data. Prove its uniform gradient and volume interpolation rates using an explicit aspect-ratio bound, then apply the proved comparison estimate.
 '''
-deps = ["convectionDiffusionGalerkin_orthogonal", "convectionDiffusion_coercive", "convectionDiffusion_continuous"]
+deps = ["convectionDiffusionGalerkin_hessianBound_of_approximation"]
 
 [[node]]
 id = "theorem_6_4"
 kind = "theorem"
-source = '''
-elman2014finite, Theorem 6.4, (6.48)–(6.49)
-'''
-desc = '''
-For u∈H² and shape-regular triangular P₁ or rectangular Q₁, with the interpolant in S_E^h, ‖∇(u−u_h)‖≤max(C₀,C₁)(1+h‖w‖∞/ε)h‖D²u‖. Before interpolation bound by ‖∇(u−v_h)‖+(‖w‖∞/ε)‖u−v_h‖.
-'''
-deps = ["convectionDiffusionGalerkin_orthogonal", "convectionDiffusion_coercive"]
+source = 'elman2014finite, Theorem 6.4, (6.48)–(6.49)'
+desc = 'State the convection–diffusion gradient error bound for both fitted triangular P₁ and rectangular Q₁ families under admissible essential interpolation.'
+deps = ["theorem_6_4_triangularP1", "theorem_6_4_rectangularQ1"]
 
 [[node]]
 id = "remark_6_5"
