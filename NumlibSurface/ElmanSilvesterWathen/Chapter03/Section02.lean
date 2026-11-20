@@ -15,17 +15,27 @@ the pairing of pressure with the test divergence. The pressure equation tests th
 divergence. In an enclosed flow the pressure space can be restricted to mean-zero functions
 [elman2014finite].
 
+## Main results
+
+* `stokesStrongImpliesWeak` derives (3.22)–(3.23) from the $L^2$ momentum and
+  divergence equations for an $H^2$ velocity and an $H^1$ pressure.
+* `stokesClassicalImpliesWeak` converts a classical solution of (3.1)–(3.2) to
+  its weak velocity and pressure representatives.
+
 ## Deviations from the source
 
 * **Equation (3.20)** (correction). The essential trace fibre is closed for a continuous
   trace. For nonzero trace data it is affine.
 * **Equation (3.24)** (correction). The energy has a factor of one half so its first
   variation gives the viscous term of (3.22).
+* **Classical-to-weak implication** (reading). A trace family supplies Green's identities on
+  the bounded domain. The classical corollary uses $C^2$ velocity and $C^1$ pressure on the
+  closure, with unique derivatives there. The boundary equations hold almost everywhere
+  for the restricted surface measures.
 
 ## Not formalized
 
-* The classical-to-weak implication and the geometric hypotheses that give the
-  continuous inf–sup condition are pending.
+* The geometric hypotheses that give the continuous inf–sup condition are pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03
@@ -181,6 +191,272 @@ def isWeakStokesSolution {σD σN : Measure (EuclideanSpace ℝ (Fin n))}
     (∀ v : traceD.ker, stokesVelocityForm Ω u v - stokesPressureForm Ω p v =
       stokesWeakLoad Ω traceN s v) ∧
     ∀ q : Q, stokesPressureForm Ω q u = 0
+
+/-- Inclusion of a componentwise $H^2$ velocity into the $H^1$ trial space. -/
+noncomputable def stokesVelocityOfH2 (u : Fin n → SobolevEuclidean n 2 2 Ω) : StokesVelocity Ω :=
+  WithLp.toLp 2 fun i =>
+    SobolevMultiIndex.toLowerOrderL ℝ (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+      2 Ω volume (by decide : (1 : ℕ) ≤ 2) (u i)
+
+/-- The $H^2$ to $H^1$ inclusion preserves each component's volume representative. -/
+@[simp] theorem stokesVelocityOfH2_fn (u : Fin n → SobolevEuclidean n 2 2 Ω) (i : Fin n) :
+    SobolevMultiIndex.fn (stokesVelocityOfH2 Ω u i) = SobolevMultiIndex.fn (u i) := rfl
+
+/-- The vector velocity trace on a boundary portion, obtained by tracing each component. -/
+noncomputable def stokesBoundaryTrace {B : BoundaryData Ω} (T : B.TraceFamily)
+    (Γ : Set (EuclideanSpace ℝ (Fin n))) :
+    StokesVelocity Ω →L[ℝ] StokesBoundaryValues (B.σ.restrict Γ) :=
+  (PiLp.continuousLinearEquiv 2 ℝ
+    (fun _ : Fin n => Lp ℝ 2 (B.σ.restrict Γ))).symm.toContinuousLinearMap.comp
+      (ContinuousLinearMap.pi fun i =>
+        (Chapter01.poissonBoundaryTrace T Γ).comp
+          (PiLp.proj 2 (fun _ : Fin n => SobolevEuclidean n 1 2 Ω) i))
+
+/-- Each component of the vector trace is the scalar trace on the same boundary portion. -/
+@[simp] theorem stokesBoundaryTrace_apply {B : BoundaryData Ω} (T : B.TraceFamily)
+    (Γ : Set (EuclideanSpace ℝ (Fin n))) (v : StokesVelocity Ω) (i : Fin n) :
+    stokesBoundaryTrace Ω T Γ v i = Chapter01.poissonBoundaryTrace T Γ (v i) := rfl
+
+/-- The $L^2$ traction $\partial_\nu u-p\nu$ on the full boundary. -/
+noncomputable def stokesTractionOfH2 {B : BoundaryData Ω} (T : B.TraceFamily)
+    (u : Fin n → SobolevEuclidean n 2 2 Ω) (p : SobolevEuclidean n 1 2 Ω) :
+    StokesBoundaryValues B.σ :=
+  WithLp.toLp 2 fun i =>
+    (T.memLp_normalTrace (u i)).toLp (T.normalTrace (u i)) -
+      B.mulNormalL 2 i (T.traceL 2 ENNReal.ofNat_ne_top p)
+
+/-- Each traction component is the normal velocity derivative minus the pressure trace
+times the corresponding component of the outward normal. -/
+theorem stokesTractionOfH2_ae_eq {B : BoundaryData Ω} (T : B.TraceFamily)
+    (u : Fin n → SobolevEuclidean n 2 2 Ω) (p : SobolevEuclidean n 1 2 Ω) (i : Fin n) :
+    (stokesTractionOfH2 Ω T u p i : EuclideanSpace ℝ (Fin n) → ℝ) =ᵐ[B.σ]
+      fun x => T.normalTrace (u i) x - B.ν x i * T.traceL 2 ENNReal.ofNat_ne_top p x := by
+  filter_upwards [Lp.coeFn_sub ((T.memLp_normalTrace (u i)).toLp (T.normalTrace (u i)))
+    (B.mulNormalL 2 i (T.traceL 2 ENNReal.ofNat_ne_top p)),
+    (T.memLp_normalTrace (u i)).coeFn_toLp,
+    B.coeFn_mulNormalL 2 i (T.traceL 2 ENNReal.ofNat_ne_top p)] with x hx hnormal hpressure
+  change (stokesTractionOfH2 Ω T u p i) x = _
+  exact hx.trans (by rw [Pi.sub_apply, hnormal, hpressure])
+
+/-- The weak divergence is the sum of the diagonal component derivatives. -/
+theorem stokesDivergence_apply (v : StokesVelocity Ω) :
+    stokesDivergence Ω v = ∑ i, SobolevMultiIndex.weakDeriv (v i) (MultiIndexLE.single i) := by
+  simp [stokesDivergence, SobolevMultiIndex.weakDerivL_apply]
+
+private theorem stokesPressureForm_apply (p : SobolevEuclidean n 1 2 Ω)
+    (v : StokesVelocity Ω) :
+    stokesPressureForm Ω (SobolevMultiIndex.weakDeriv p 0) v =
+      ∑ i, ⟪SobolevMultiIndex.weakDeriv p 0,
+        SobolevMultiIndex.weakDeriv (v i) (MultiIndexLE.single i)⟫_ℝ := by
+  change ⟪SobolevMultiIndex.weakDeriv p 0, stokesDivergence Ω v⟫_ℝ = _
+  rw [stokesDivergence_apply, inner_sum]
+
+private theorem stokesPressureGreen {B : BoundaryData Ω} (T : B.TraceFamily)
+    (p v : SobolevEuclidean n 1 2 Ω) (i : Fin n) :
+    Elliptic.load Ω (SobolevMultiIndex.weakDeriv p (MultiIndexLE.single i)) v +
+      ⟪SobolevMultiIndex.weakDeriv p 0, SobolevMultiIndex.weakDeriv v (MultiIndexLE.single i)⟫_ℝ =
+    ⟪B.mulNormalL 2 i (T.traceL 2 ENNReal.ofNat_ne_top p),
+      T.traceL 2 ENNReal.ofNat_ne_top v⟫_ℝ := by
+  rw [Elliptic.load_apply, L2.inner_eq_integral_mul, L2.inner_eq_integral_mul]
+  refine (T.green 2 2 ENNReal.ofNat_ne_top ENNReal.ofNat_ne_top p v i).trans
+    (integral_congr_ae ?_)
+  filter_upwards [B.coeFn_mulNormalL 2 i (T.traceL 2 ENNReal.ofNat_ne_top p)] with x hx
+  rw [hx]
+  ring
+
+private theorem stokesViscousPressureGreen {B : BoundaryData Ω} (T : B.TraceFamily)
+    (u : Fin n → SobolevEuclidean n 2 2 Ω) (p v : SobolevEuclidean n 1 2 Ω) (i : Fin n)
+    (hm : SobolevMultiIndex.weakDeriv p (MultiIndexLE.single i) = sobolevLaplacianL Ω (u i)) :
+    Elliptic.dirichletForm Ω (stokesVelocityOfH2 Ω u i) v -
+      ⟪SobolevMultiIndex.weakDeriv p 0, SobolevMultiIndex.weakDeriv v (MultiIndexLE.single i)⟫_ℝ =
+    ⟪stokesTractionOfH2 Ω T u p i, T.traceL 2 ENNReal.ofNat_ne_top v⟫_ℝ := by
+  have hu := Chapter01.greenPoisson_h2 T (u i) v
+  rw [Chapter01.poissonWeakLoad_apply, ← hm,
+    show -SobolevMultiIndex.weakDeriv p (MultiIndexLE.single i) =
+      (-1 : ℝ) • SobolevMultiIndex.weakDeriv p (MultiIndexLE.single i) by simp,
+    Elliptic.load_smul] at hu
+  change Elliptic.dirichletForm Ω (stokesVelocityOfH2 Ω u i) v = _ at hu
+  change _ = ⟪(T.memLp_normalTrace (u i)).toLp (T.normalTrace (u i)) -
+    B.mulNormalL 2 i (T.traceL 2 ENNReal.ofNat_ne_top p), T.traceL 2 ENNReal.ofNat_ne_top v⟫_ℝ
+  rw [inner_sub_left]
+  linarith only [hu, stokesPressureGreen Ω T p v i]
+
+private theorem stokesRestrictBoundaryPairing {B : BoundaryData Ω} (T : B.TraceFamily)
+    {ΓD : Set (EuclideanSpace ℝ (Fin n))} (hΓD : MeasurableSet ΓD)
+    {r : Lp ℝ 2 B.σ} {s : Lp ℝ 2 (B.σ.restrict ΓDᶜ)}
+    (hs : (r : EuclideanSpace ℝ (Fin n) → ℝ) =ᵐ[B.σ.restrict ΓDᶜ] s)
+    (v : SobolevEuclidean n 1 2 Ω) (hv : Chapter01.poissonBoundaryTrace T ΓD v = 0) :
+    ⟪r, T.traceL 2 ENNReal.ofNat_ne_top v⟫_ℝ = ⟪s, Chapter01.poissonBoundaryTrace T ΓDᶜ v⟫_ℝ := by
+  exact Chapter01.poissonBoundaryPairing_eq_neumann T hΓD hs ⟨v, hv⟩
+
+/-- An $H^2$ velocity and $H^1$ pressure satisfying the homogeneous Stokes momentum
+and divergence equations in $L^2$, with the prescribed mixed traces, satisfy
+(3.22)–(3.23). Green's identities apply componentwise to all $H^1$ tests. -/
+theorem stokesStrongImpliesWeak {B : BoundaryData Ω} (T : B.TraceFamily)
+    {ΓD : Set (EuclideanSpace ℝ (Fin n))} (hΓD : MeasurableSet ΓD)
+    (u : Fin n → SobolevEuclidean n 2 2 Ω) (p : SobolevEuclidean n 1 2 Ω)
+    {Q : Submodule ℝ (StokesPressure Ω)} (hp : SobolevMultiIndex.weakDeriv p 0 ∈ Q)
+    {w : StokesBoundaryValues (B.σ.restrict ΓD)} {s : StokesBoundaryValues (B.σ.restrict ΓDᶜ)}
+    (hm : ∀ i, SobolevMultiIndex.weakDeriv p (MultiIndexLE.single i) = sobolevLaplacianL Ω (u i))
+    (hdiv : stokesDivergence Ω (stokesVelocityOfH2 Ω u) = 0)
+    (hw : stokesBoundaryTrace Ω T ΓD (stokesVelocityOfH2 Ω u) = w)
+    (hs : ∀ i, (stokesTractionOfH2 Ω T u p i : EuclideanSpace ℝ (Fin n) → ℝ)
+      =ᵐ[B.σ.restrict ΓDᶜ] s i) :
+    isWeakStokesSolution Ω (stokesBoundaryTrace Ω T ΓD) (stokesBoundaryTrace Ω T ΓDᶜ)
+      w s Q (stokesVelocityOfH2 Ω u) ⟨SobolevMultiIndex.weakDeriv p 0, hp⟩ := by
+  refine ⟨hw, ?_, ?_⟩
+  · intro v
+    let v₀ : StokesVelocity Ω := v
+    change stokesVelocityForm Ω (stokesVelocityOfH2 Ω u) v₀ -
+      stokesPressureForm Ω (SobolevMultiIndex.weakDeriv p 0) v₀ =
+        ⟪s, stokesBoundaryTrace Ω T ΓDᶜ v₀⟫_ℝ
+    rw [stokesVelocityForm_apply, stokesPressureForm_apply, ← Finset.sum_sub_distrib,
+      PiLp.inner_apply]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have hv : stokesBoundaryTrace Ω T ΓD v₀ = 0 := v.property
+    have hi : Chapter01.poissonBoundaryTrace T ΓD (v₀ i) = 0 :=
+      congrArg (fun z : StokesBoundaryValues (B.σ.restrict ΓD) => z i) hv
+    rw [stokesBoundaryTrace_apply]
+    exact (stokesViscousPressureGreen Ω T u p (v₀ i) i (hm i)).trans
+      (stokesRestrictBoundaryPairing Ω T hΓD (hs i) _ hi)
+  · intro q
+    change ⟪(q : StokesPressure Ω), stokesDivergence Ω (stokesVelocityOfH2 Ω u)⟫_ℝ = 0
+    rw [hdiv, inner_zero_right]
+
+local notation "∂ₕ[" Ω "]" =>
+  SobolevMultiIndex.partialDerivL ℝ (OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin _) ℝ))
+    2 Ω volume
+
+private theorem stokesH2NormalTrace_ae_eq {B : BoundaryData Ω} (T : B.TraceFamily)
+    {a : FlowSpace n → ℝ} (ha : ContDiffOn ℝ 2 a (closure (Ω : Set (FlowSpace n))))
+    (hΩ : UniqueDiffOn ℝ (closure (Ω : Set (FlowSpace n)))) {A : SobolevEuclidean n 2 2 Ω}
+    (hA : SobolevMultiIndex.fn A =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] a) :
+    T.normalTrace A =ᵐ[B.σ]
+      fun x => fderivWithin ℝ a (closure (Ω : Set (FlowSpace n))) x (B.ν x) := by
+  refine Chapter01.poissonNormalTrace_ae_eq T ((ha.mono subset_closure).of_le (by norm_num))
+    hA (ha.continuousOn_fderivWithin hΩ (by norm_num)) ?_
+  intro x hx
+  exact fderivWithin_of_mem_nhds (Filter.mem_of_superset (Ω.isOpen.mem_nhds hx) subset_closure)
+
+private theorem stokesClassicalMomentum {u : FlowSpace n → FlowSpace n} {p : FlowSpace n → ℝ}
+    (hu : ContDiffOn ℝ 2 u (Ω : Set (FlowSpace n)))
+    (hp : ContDiffOn ℝ 1 p (Ω : Set (FlowSpace n)))
+    (h : StokesEquations (Ω : Set (FlowSpace n)) u p 0)
+    {U : Fin n → SobolevEuclidean n 2 2 Ω} {P : SobolevEuclidean n 1 2 Ω}
+    (hU : ∀ i, SobolevMultiIndex.fn (U i) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))]
+      fun x => u x i)
+    (hP : SobolevMultiIndex.fn P =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] p) (i : Fin n) :
+    SobolevMultiIndex.weakDeriv P (MultiIndexLE.single i) = sobolevLaplacianL Ω (U i) := by
+  let proj : FlowSpace n →L[ℝ] ℝ := EuclideanSpace.proj i
+  have huᵢ : ContDiffOn ℝ 2 (fun x => u x i) (Ω : Set (FlowSpace n)) :=
+    proj.contDiff.comp_contDiffOn hu
+  apply Lp.ext
+  filter_upwards [Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn Ω hp hP i,
+    Chapter01.poissonLaplacian_ae_eq huᵢ (hU i), ae_restrict_mem Ω.isOpen.measurableSet]
+    with x hx₁ hx₂ hx
+  rw [hx₁, hx₂, ← EuclideanSpace.gradient_apply]
+  change gradient p x i = Δ (proj ∘ u) x
+  rw [(hu.contDiffAt (Ω.isOpen.mem_nhds hx)).laplacian_CLM_comp_left (l := proj)]
+  have hxi := congrArg (fun z : FlowSpace n => z i) (h x hx).1
+  change -(Δ u x) i + gradient p x i = 0 at hxi
+  change gradient p x i = (Δ u x) i
+  linarith only [hxi]
+
+private theorem stokesClassicalDivergence {u : FlowSpace n → FlowSpace n}
+    (hu : ContDiffOn ℝ 1 u (Ω : Set (FlowSpace n)))
+    (hd : ∀ x ∈ (Ω : Set (FlowSpace n)), EuclideanSpace.div u x = 0)
+    {U : StokesVelocity Ω}
+    (hU : ∀ i, SobolevMultiIndex.fn (U i) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))]
+      fun x => u x i) :
+    stokesDivergence Ω U = 0 := by
+  have hderiv (i : Fin n) :=
+    Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn Ω
+      ((EuclideanSpace.proj (𝕜 := ℝ) i).contDiff.comp_contDiffOn hu) (hU i) i
+  rw [stokesDivergence_apply]
+  apply Lp.ext
+  filter_upwards [Lp.coeFn_finsetSum Finset.univ fun i =>
+    SobolevMultiIndex.weakDeriv (U i) (MultiIndexLE.single i), ae_all_iff.2 hderiv,
+    Lp.coeFn_zero ℝ 2 (volume.restrict (Ω : Set (FlowSpace n))),
+    ae_restrict_mem Ω.isOpen.measurableSet] with x hsum hdx hx₀ hx
+  rw [hsum, Finset.sum_apply, hx₀]
+  change _ = 0
+  rw [← hd x hx, EuclideanSpace.div]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [hdx i]
+  let proj : FlowSpace n →L[ℝ] ℝ := EuclideanSpace.proj i
+  change fderiv ℝ (proj ∘ u) x (EuclideanSpace.single i 1) = _
+  have hu' := (hu.differentiableOn (by decide)).differentiableAt (Ω.isOpen.mem_nhds hx)
+  rw [(proj.hasFDerivAt.comp x hu'.hasFDerivAt).fderiv]
+  rfl
+
+/-- A classical solution of (3.1)–(3.2) with velocity $C^2$ and pressure $C^1$ on the
+closure yields its weak representatives for (3.22)–(3.23). The closure admits unique
+derivatives, and the boundary data are matched almost everywhere on each boundary part. -/
+theorem stokesClassicalImpliesWeak {B : BoundaryData Ω} (T : B.TraceFamily)
+    {ΓD : Set (FlowSpace n)} (hΓD : MeasurableSet ΓD)
+    {u : FlowSpace n → FlowSpace n} {p : FlowSpace n → ℝ}
+    (hu : ContDiffOn ℝ 2 u (closure (Ω : Set (FlowSpace n))))
+    (hp : ContDiffOn ℝ 1 p (closure (Ω : Set (FlowSpace n))))
+    (hΩ : UniqueDiffOn ℝ (closure (Ω : Set (FlowSpace n))))
+    (h : StokesEquations (Ω : Set (FlowSpace n)) u p 0)
+    {w : StokesBoundaryValues (B.σ.restrict ΓD)} {s : StokesBoundaryValues (B.σ.restrict ΓDᶜ)}
+    (hw : ∀ i, (w i : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓD] fun x => u x i)
+    (hs : ∀ i, (s i : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓDᶜ] fun x =>
+      fderivWithin ℝ u (closure (Ω : Set (FlowSpace n))) x (B.ν x) i -
+        B.ν x i * p x) :
+    ∃ (U : StokesVelocity Ω) (P : StokesPressure Ω),
+      (∀ i, SobolevMultiIndex.fn (U i) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))]
+        fun x => u x i) ∧
+      (P : FlowSpace n → ℝ) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] p ∧
+      isWeakStokesSolution Ω (stokesBoundaryTrace Ω T ΓD) (stokesBoundaryTrace Ω T ΓDᶜ)
+        w s ⊤ U ⟨P, Submodule.mem_top⟩ := by
+  have huᵢ (i : Fin n) : ContDiffOn ℝ 2 (fun x => u x i) (closure (Ω : Set (FlowSpace n))) :=
+    (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff.comp_contDiffOn hu
+  have hU (i : Fin n) : ∃ Ui : SobolevEuclidean n 2 2 Ω,
+      SobolevMultiIndex.fn Ui =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] fun x => u x i :=
+    ((huᵢ i).contDiffOnClosure Ω.isOpen |>.memSobolevMultiIndex_of_isBounded_of_le Ω B.isBounded 2
+      (by norm_num : ((2 : ℕ) : WithTop ℕ∞) ≤ 2)).exists_sobolevMultiIndex
+  choose U hU using hU
+  obtain ⟨P, hP⟩ := ((hp.contDiffOnClosure Ω.isOpen).memSobolevMultiIndex_of_isBounded
+    Ω B.isBounded 2).exists_sobolevMultiIndex
+  let U₁ := stokesVelocityOfH2 Ω U
+  have hU₁ (i : Fin n) : SobolevMultiIndex.fn (U₁ i) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))]
+      fun x => u x i := hU i
+  refine ⟨U₁, SobolevMultiIndex.weakDeriv P 0, hU₁, hP,
+    stokesStrongImpliesWeak Ω T hΓD U P Submodule.mem_top
+      (stokesClassicalMomentum Ω (hu.mono subset_closure) (hp.mono subset_closure) h hU hP)
+      (stokesClassicalDivergence Ω ((hu.mono subset_closure).of_le (by norm_num))
+        (fun x hx => (h x hx).2) hU₁)
+      ?_ ?_⟩
+  · apply WithLp.ofLp_injective 2
+    funext i
+    change stokesBoundaryTrace Ω T ΓD U₁ i = w i
+    rw [stokesBoundaryTrace_apply]
+    have ht : (T.traceL 2 ENNReal.ofNat_ne_top (U₁ i) : FlowSpace n → ℝ)
+        =ᵐ[B.σ.restrict ΓD] fun x => u x i :=
+      ae_mono Measure.restrict_le_self
+        (T.traceL_ae_eq 2 ENNReal.ofNat_ne_top _ _ (hU₁ i) (huᵢ i).continuousOn)
+    exact Lp.ext ((Chapter01.poissonBoundaryTrace_ae_eq T ΓD _).trans (ht.trans (hw i).symm))
+  · intro i
+    have htn := stokesH2NormalTrace_ae_eq Ω T (huᵢ i) hΩ (hU i)
+    have htp := T.traceL_ae_eq 2 ENNReal.ofNat_ne_top P p hP hp.continuousOn
+    have ht : (stokesTractionOfH2 Ω T U P i : FlowSpace n → ℝ) =ᵐ[B.σ] fun x =>
+        fderivWithin ℝ u (closure (Ω : Set (FlowSpace n))) x (B.ν x) i -
+          B.ν x i * p x := by
+      filter_upwards [stokesTractionOfH2_ae_eq Ω T U P i, htn, htp, B.ae_mem_frontier]
+        with x hx hn hp' hxfront
+      have hxcl := frontier_subset_closure hxfront
+      let proj : FlowSpace n →L[ℝ] ℝ := EuclideanSpace.proj i
+      have hcoord :
+          fderivWithin ℝ (fun y => u y i) (closure (Ω : Set (FlowSpace n))) x (B.ν x) =
+            fderivWithin ℝ u (closure (Ω : Set (FlowSpace n))) x (B.ν x) i := by
+        change fderivWithin ℝ (proj ∘ u) (closure (Ω : Set (FlowSpace n))) x (B.ν x) = _
+        rw [fderiv_comp_fderivWithin x proj.differentiableAt
+          (hu.differentiableOn (by norm_num) x hxcl) (hΩ x hxcl), proj.fderiv]
+        rfl
+      rwa [hn, hp', hcoord] at hx
+    exact (show (stokesTractionOfH2 Ω T U P i : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓDᶜ]
+      _ from ae_mono Measure.restrict_le_self ht).trans (hs i).symm
 
 /-- If the divergence lies in the pressure test space, (3.23) gives incompressibility
 as an identity in $L^2$. For the mean-zero gauge the membership is the flux condition. -/

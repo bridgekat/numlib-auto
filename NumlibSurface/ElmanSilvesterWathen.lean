@@ -44,10 +44,11 @@ when the Sobolev inclusion is compact.
 Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
 Chebyshev error bound, followed by the preconditioned method and stationary splittings.
 Chapter 3 gives the classical Stokes equations and four reference problems, including
-exact Poiseuille and colliding flows, and derives the weak saddle formulation and uniqueness
-under coercivity and the inf–sup condition. The mixed Galerkin analysis gives the saddle
-matrix, identifies the discrete pressure kernel, proves the essential flux condition, and
-analyzes the four-cell checkerboard mode and its stabilization.
+exact Poiseuille and colliding flows. Componentwise Green identities give the weak equations
+for Sobolev-strong data and closure-regular classical fields. The weak saddle formulation
+gives uniqueness under coercivity and the inf–sup condition. The mixed Galerkin analysis
+gives the saddle matrix, identifies the discrete pressure kernel, proves the essential flux
+condition, and analyzes the four-cell checkerboard mode and its stabilization.
 Chapter 5 gives the continuous Poisson control problem, its four reference examples,
 and the full and reduced Galerkin optimality systems with their adjoint Schur block.
 Chapter 6 gives coercivity and continuity definitions and the bounded weak forms for
@@ -165,8 +166,9 @@ comparison of physical GMRES iterates.
   minimum and the sharp mesh-dependent stopping budget are pending. Algorithm 2.3,
   incomplete factorizations, domain decomposition, and the converse and condition-number
   clauses of Remark 2.5 are pending, as are §§2.3–2.5.
-* **Chapter 3.** The general stream-function and corner results, classical-to-weak
-  implication, concrete mesh-pair stability, and error theory are pending.
+* **Chapter 3.** The general stream-function and corner results, the weak transfer
+  from the broader §3.1 solution class, concrete mesh-pair stability, and error theory
+  are pending.
 * **Chapter 4.** The Stokes iterative solvers and preconditioner analysis are pending.
 * **Chapter 5.** The reference example trace and analytic optimality proofs, continuous
   optimality conditions, mesh-uniform estimates, Neumann variants, and §5.3 are pending.

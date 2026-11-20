@@ -13,6 +13,26 @@ id = 'isWeakStokesSolution'
 source = 'elman2014finite, §3.2, (3.22)–(3.23)'
 
 [[node]]
+id = 'stokesVelocityOfH2'
+source = 'elman2014finite, §3.2, (3.20)–(3.22)'
+
+[[node]]
+id = 'stokesBoundaryTrace'
+source = 'elman2014finite, §3.2, (3.20)–(3.22)'
+
+[[node]]
+id = 'stokesTractionOfH2'
+source = 'elman2014finite, §3.2, (3.19)'
+
+[[node]]
+id = 'stokesStrongImpliesWeak'
+source = 'elman2014finite, §3.2, (3.19)–(3.23)'
+
+[[node]]
+id = 'stokesClassicalImpliesWeak'
+source = 'elman2014finite, §3.2, after (3.23)'
+
+[[node]]
 id = 'stokesSaddleCharacterization'
 source = 'elman2014finite, §3.2, (3.24)'
 
@@ -37,15 +57,15 @@ id = 'weakStokes_eq_of_same_data'
 source = 'elman2014finite, §3.2, (3.25)–(3.28)'
 
 [[node]]
-id = 'stokesClassicalImpliesWeak'
-kind = 'theorem'
-desc = 'For classical mixed Stokes data with Green regularity, convert the velocity and pressure to their Sobolev representatives and transfer the momentum identity to all homogeneous trace tests, including the prescribed natural traction and divergence constraint.'
-source = 'elman2014finite, §3.2, after (3.23)'
-deps = ['stokesBoundaryProblem', 'stokesGreenIdentities', 'isWeakStokesSolution']
-
-[[node]]
 id = 'stokesPressureGaugeGeometry'
 kind = 'theorem'
 desc = 'For the enclosed case establish the inf–sup condition on the mean-zero pressure subspace from a bounded right inverse to divergence. For mixed data, eliminate the remaining constant with a test carrying nonzero net flux across the natural boundary.'
 source = 'elman2014finite, §3.2, (3.27) and discussion after (3.28)'
 deps = ['continuousStokesInfSup']
+
+[[node]]
+id = 'stokesClassicalSolutionImpliesWeak'
+kind = 'theorem'
+desc = 'Bridge the trace-linked classical predicate in §3.1 to the weak problem using suitable Sobolev regularity or local Green conditions. The closure-regular corollary already covers whole-closure C² velocity and C¹ pressure.'
+source = 'elman2014finite, §3.2, (3.18)–(3.23)'
+deps = ['IsClassicalStokesSolution', 'stokesStrongImpliesWeak']

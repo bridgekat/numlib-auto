@@ -351,7 +351,9 @@ private theorem poissonPartial_ae_eq {Ω : Opens (FlowSpace n)} {u : FlowSpace n
   rw [SobolevMultiIndex.partialDerivL_apply, SobolevMultiIndex.fn_partialDeriv]
   exact h
 
-private theorem poissonLaplacian_ae_eq {Ω : Opens (FlowSpace n)} {u : FlowSpace n → ℝ}
+/-- For a twice continuously differentiable representative, the Sobolev Laplacian agrees
+with the classical Laplacian almost everywhere in the interior. -/
+theorem poissonLaplacian_ae_eq {Ω : Opens (FlowSpace n)} {u : FlowSpace n → ℝ}
     (hu : ContDiffOn ℝ 2 u (Ω : Set (FlowSpace n))) {w : SobolevEuclidean n 2 2 Ω}
     (hw : SobolevMultiIndex.fn w =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] u) :
     (sobolevLaplacianL Ω w : FlowSpace n → ℝ) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))]
@@ -372,7 +374,9 @@ private theorem poissonLaplacian_ae_eq {Ω : Opens (FlowSpace n)} {u : FlowSpace
     simpa only [SobolevMultiIndex.partialDerivL_apply, SobolevMultiIndex.weakDeriv_partialDeriv]
       using hdx i
 
-private theorem poissonNormalTrace_ae_eq {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
+/-- The normal trace of a Sobolev function with a classical representative agrees with
+a continuous extension of its interior differential applied to the outward normal. -/
+theorem poissonNormalTrace_ae_eq {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
     (T : B.TraceFamily) {u : FlowSpace n → ℝ}
     (hu : ContDiffOn ℝ 1 u (Ω : Set (FlowSpace n))) {w : SobolevEuclidean n 2 2 Ω}
     (hw : SobolevMultiIndex.fn w =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] u)
@@ -439,7 +443,9 @@ theorem greenPoisson_sobolev {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
     Elliptic.dirichletForm Ω U v = poissonWeakLoad Ω (T.traceL 2 ENNReal.ofNat_ne_top) f q v :=
   greenPoisson_of_classical T hu hD hDu hU hf hq v
 
-private theorem poissonBoundaryPairing_eq_neumann {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
+/-- For a test function with zero Dirichlet trace, the full-boundary pairing reduces
+to the prescribed pairing on the complementary Neumann part. -/
+theorem poissonBoundaryPairing_eq_neumann {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
     (T : B.TraceFamily) {ΓD : Set (FlowSpace n)} (hΓD : MeasurableSet ΓD)
     {q : Lp ℝ 2 B.σ} {gN : Lp ℝ 2 (B.σ.restrict ΓDᶜ)}
     (hq : (q : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓDᶜ] gN)
