@@ -348,7 +348,7 @@ GMRES bound for exact invertible block preconditioning.
 
 ## Not formalized
 
-* **Introduction.** Localization of both momentum balances, path independence of the
+* **Introduction.** Localization of the viscous momentum balance, path independence of the
   potential on general fluid regions, and the extension to piecewise differentiable
   paths are pending.
 * **Chapter 1.** The square sine-series solution and the regularity of the corner profile

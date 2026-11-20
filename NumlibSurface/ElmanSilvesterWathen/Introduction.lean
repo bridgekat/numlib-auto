@@ -177,6 +177,105 @@ private theorem eq_zero_of_ball_integrals_eq_zero {Ω : Set (FlowSpace n)}
   rw [setIntegral_const, smul_eq_mul, hJI] at hle
   exact (not_lt_of_ge hle) (mul_pos hmass hc)
 
+open MeasureTheory in
+private theorem momentumResidual_eq_zero_iff {E : Type*} [AddCommGroup E] {a b c : E} :
+    a + b - c = 0 ↔ a = -b + c := by
+  constructor
+  · intro h
+    calc
+      a = (a + b - c) - b + c := by abel
+      _ = -b + c := by rw [h, zero_sub]
+  · intro h
+    rw [h]
+    abel
+
+open MeasureTheory in
+private theorem integratedMomentumResidual_eq_zero
+    {X E : Type*} [MeasurableSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {m : Measure X} {a b c : X → E} {ρ : ℝ}
+    (ha : Integrable a m) (hb : Integrable b m) (hc : Integrable c m)
+    (h : ρ • (∫ x, a x ∂m) = -(∫ x, b x ∂m) + ρ • (∫ x, c x ∂m)) :
+    (∫ x, ρ • a x + b x - ρ • c x ∂m) = 0 := by
+  have ha' : Integrable (fun x => ρ • a x) m := Integrable.smul ρ ha
+  have hc' : Integrable (fun x => ρ • c x) m := Integrable.smul ρ hc
+  have hadd := integral_add ha' hb
+  have hsub := integral_sub (ha'.add hb) hc'
+  have hA : (∫ x, ρ • a x ∂m) = ρ • ∫ x, a x ∂m := integral_smul ρ a
+  have hC : (∫ x, ρ • c x ∂m) = ρ • ∫ x, c x ∂m := integral_smul ρ c
+  refine hsub.trans ?_
+  change (∫ x, ρ • a x + b x ∂m) - (∫ x, ρ • c x ∂m) = 0
+  rw [hadd, hA, hC]
+  exact momentumResidual_eq_zero_iff.mpr h
+
+private theorem normalizeEulerMomentum {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {ρ : ℝ} (hρ : ρ ≠ 0) {a g f : E} (h : ρ • a + g - ρ • f = 0) :
+    a = -(1 / ρ) • g + f := by
+  have h' : ρ • a = -g + ρ • f := momentumResidual_eq_zero_iff.mp h
+  have hs := congrArg (ρ⁻¹ • ·) h'
+  simpa only [smul_smul, smul_add, smul_neg, inv_mul_cancel₀ hρ, one_smul, one_div, neg_smul] using hs
+
+open MeasureTheory Metric TopologicalSpace in
+private theorem pointwiseEulerMomentum_of_controlVolumes {Ω : Set (FlowSpace n)}
+    (hΩ : IsOpen Ω) {ρ : ℝ} (hρ : ρ ≠ 0)
+    {acc force : FlowSpace n → FlowSpace n} {p : FlowSpace n → ℝ}
+    (ha : ContinuousOn acc Ω) (hf : ContinuousOn force Ω)
+    (hp : ContDiffOn ℝ 1 p Ω)
+    (hbalance : ∀ x r, 0 < r → closedBall x r ⊆ Ω →
+      ∃ B : BoundaryData (⟨ball x r, isOpen_ball⟩ : Opens (FlowSpace n)),
+        ρ • (∫ y in ball x r, acc y) =
+          -(∫ y, p y • B.ν y ∂B.σ) + ρ • (∫ y in ball x r, force y)) :
+    ∀ x ∈ Ω, acc x = -(1 / ρ) • (∇ p) x + force x := by
+  let G := ∇ p
+  let F := fun y => ρ • acc y + G y - ρ • force y
+  have hG : ContinuousOn G Ω := by
+    have hder : ContinuousOn (fderiv ℝ p) Ω :=
+      (hp.fderiv_of_isOpen hΩ (m := 0) (by decide)).continuousOn
+    exact (InnerProductSpace.toDual ℝ (FlowSpace n)).symm.continuous.comp_continuousOn hder
+  have hρc : ContinuousOn (fun _ : FlowSpace n => ρ) Ω := continuousOn_const
+  have haρ : ContinuousOn (fun x => ρ • acc x) Ω := hρc.smul ha
+  have hfρ : ContinuousOn (fun x => ρ • force x) Ω := hρc.smul hf
+  have hFc : ContinuousOn F Ω := (haρ.add hG).sub hfρ
+  have hBall (x : FlowSpace n) (r : ℝ) (hr : 0 < r) (hclosed : closedBall x r ⊆ Ω) :
+      (∫ y in ball x r, F y) = 0 := by
+    obtain ⟨B, hB⟩ := hbalance x r hr hclosed
+    have hsubset : closure (ball x r) ⊆ Ω :=
+      (closure_minimal ball_subset_closedBall isClosed_closedBall).trans hclosed
+    have hpC : ContDiffOn ℝ 1 p (closure (ball x r)) := hp.mono hsubset
+    have hpress : (∫ y in ball x r, G y) = ∫ y, p y • B.ν y ∂B.σ :=
+      integral_gradient_eq_boundary B hpC.continuousOn (hpC.contDiffOnClosure isOpen_ball)
+    have hA : IntegrableOn acc (ball x r) := B.integrableOn_of_continuousOn (ha.mono hsubset)
+    have hP : IntegrableOn G (ball x r) := B.integrableOn_of_continuousOn (hG.mono hsubset)
+    have hV : IntegrableOn force (ball x r) := B.integrableOn_of_continuousOn (hf.mono hsubset)
+    have hvol : ρ • (∫ y in ball x r, acc y) =
+        -(∫ y in ball x r, G y) + ρ • (∫ y in ball x r, force y) := by
+      rw [hpress]
+      exact hB
+    exact integratedMomentumResidual_eq_zero (a := acc) (b := G) (c := force)
+      (ρ := ρ) hA hP hV hvol
+  have hF := eq_zero_of_ball_integrals_eq_zero hΩ hFc hBall
+  intro x hx
+  exact normalizeEulerMomentum (g := G x) (a := acc x) (f := force x) hρ (hF hx)
+
+open MeasureTheory Metric TopologicalSpace in
+/-- **Integral Euler momentum balance** of [elman2014finite]. Balance on
+each interior ball with a Gauss–Green surface yields the local Euler momentum
+equation. The mass equation is supplied separately. -/
+theorem eulerEquations_of_momentumBalance {I : Set ℝ} {Ω : Set (FlowSpace n)}
+    (hΩ : IsOpen Ω) {ρ : ℝ} (hρ : 0 < ρ)
+    {u f : ℝ × FlowSpace n → FlowSpace n} {p : ℝ × FlowSpace n → ℝ}
+    (hu : ∀ t ∈ I, ContinuousOn (convectiveDerivative u u t) Ω)
+    (hf : ∀ t ∈ I, ContinuousOn (fun y => f (t, y)) Ω)
+    (hp : ∀ t ∈ I, ContDiffOn ℝ 1 (fun y => p (t, y)) Ω)
+    (hdiv : ∀ t ∈ I, ∀ x ∈ Ω, EuclideanSpace.div (fun y => u (t, y)) x = 0)
+    (hbalance : ∀ t ∈ I, ∀ x r, 0 < r → closedBall x r ⊆ Ω →
+      ∃ B : BoundaryData (⟨ball x r, isOpen_ball⟩ : Opens (FlowSpace n)),
+        ρ • (∫ y in ball x r, convectiveDerivative u u t y) =
+          -(∫ y, p (t, y) • B.ν y ∂B.σ) + ρ • (∫ y in ball x r, f (t, y))) :
+    EulerEquations I Ω ρ u p f := by
+  intro t ht x hx
+  exact ⟨pointwiseEulerMomentum_of_controlVolumes hΩ hρ.ne'
+    (hu t ht) (hf t ht) (hp t ht) (hbalance t ht) x hx, hdiv t ht x hx⟩
+
 open Filter MeasureTheory TopologicalSpace in
 /-- Conditions for differentiating the mass integral of a fixed region under
 the integral sign. The time derivative is locally dominated by an integrable

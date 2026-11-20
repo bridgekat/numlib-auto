@@ -34,10 +34,7 @@ source = 'elman2014finite, Introduction, pp. 2–3'
 
 [[node]]
 id = "eulerEquations_of_momentumBalance"
-kind = "theorem"
-desc = 'Localize the integral momentum law with constant positive density, outward pressure traction −p n and body force per unit mass f, then pair it with incompressibility.'
 source = "elman2014finite, Introduction, pp. 3–4"
-deps = ["EulerEquations", "integral_gradient_eq_boundary"]
 
 [[node]]
 id = "NoPenetration"
