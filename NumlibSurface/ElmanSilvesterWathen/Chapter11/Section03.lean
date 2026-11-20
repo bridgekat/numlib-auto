@@ -1,6 +1,8 @@
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import Mathlib.Data.Matrix.ColumnRowPartitioned
+import Mathlib.LinearAlgebra.Eigenspace.Basic
 import Numlib.Variational.Galerkin
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
@@ -19,12 +21,14 @@ uses independent heat and pressure solves followed by a velocity solve.
 * The zero continuity load in (11.27) uses a discretely divergence-free old
   velocity and zero velocity lift. The general continuity load is retained.
 * Quadratic positivity of the Oseen blocks does not require symmetry.
+* The no-slip trace puts the constant pressure in the kernel. The claim that
+  this is the entire kernel also uses discrete inf–sup on the mean-zero space.
 
 ## Not formalized
 
-The basis and trace maps are inputs. Constructing conforming polynomial spaces
-on the concrete meshes and verifying the practical PCD and LSC benchmark
-performance require additional hypotheses.
+The common scalar finite element family and the wall conditions of its retained
+shapes are inputs. Mesh construction, discrete inf–sup or stabilization for
+specific cavity pairs, and practical PCD and LSC convergence remain open.
 -/
 
 noncomputable section
@@ -417,6 +421,238 @@ theorem equation_11_27_pressure_load_zero (hu : equation_11_17 P D.velocity)
 
 end AssembledSystem
 
+section ComponentAssembly
+
+variable {d : ℕ} {Ω : Opens (FlowSpace d)} {ι η : Type*}
+
+/-- A free scalar space cut out by retaining selected members of a common shape basis. -/
+def boussinesqFreeScalarSpace {Y : Submodule ℝ (BoussinesqTemperature Ω)}
+    (χ : Basis η ℝ Y) (a : ι ↪ η) : Submodule ℝ (BoussinesqTemperature Ω) :=
+  equation_11_26 (fun i => (χ (a i) : BoussinesqTemperature Ω))
+
+/-- The retained scalar shapes are a basis of their free space. -/
+def boussinesqFreeScalarBasis {Y : Submodule ℝ (BoussinesqTemperature Ω)}
+    (χ : Basis η ℝ Y) (a : ι ↪ η) : Basis ι ℝ (boussinesqFreeScalarSpace χ a) :=
+  Basis.span ((χ.linearIndependent.comp a a.injective).map' Y.subtype
+    (LinearMap.ker_eq_bot.mpr Subtype.val_injective))
+
+/-- The free basis member is the corresponding retained shape in the ambient space. -/
+@[simp]
+theorem boussinesqFreeScalarBasis_apply {Y : Submodule ℝ (BoussinesqTemperature Ω)}
+    (χ : Basis η ℝ Y) (a : ι ↪ η) (i : ι) :
+    (boussinesqFreeScalarBasis χ a i : BoussinesqTemperature Ω) = χ (a i) :=
+  Basis.coe_span_apply _ _
+
+/-- The free heat matrix in (11.28) is the principal submatrix selected by the
+thermal essential boundary conditions. Its entries use the unchanged scalar shapes. -/
+theorem boussinesqFreeTemperatureMatrix {Y : Submodule ℝ (BoussinesqTemperature Ω)}
+    (E : NavierStokesL4Embedding Ω) (D : BoussinesqStepData Ω)
+    (χ : Basis η ℝ Y) (a : ι ↪ η) :
+    boussinesqTemperatureMatrix E D (boussinesqFreeScalarSpace χ a)
+      (boussinesqFreeScalarBasis χ a) =
+      (boussinesqTemperatureMatrix E D Y χ).submatrix a a := by
+  ext i j
+  simp only [boussinesqTemperatureMatrix, Matrix.submatrix_apply,
+    boussinesqFreeScalarBasis_apply]
+
+/-- Vector velocity space assembled from the same free scalar space in each component. -/
+def boussinesqComponentVelocitySpace (Y : Submodule ℝ (BoussinesqTemperature Ω)) :
+    Submodule ℝ (StokesVelocity Ω) where
+  carrier := {v | ∀ i, v i ∈ Y}
+  zero_mem' _ := Y.zero_mem
+  add_mem' hu hv i := Y.add_mem (hu i) (hv i)
+  smul_mem' c _ hu i := Y.smul_mem c (hu i)
+
+private def boussinesqComponentVelocityEquiv (Y : Submodule ℝ (BoussinesqTemperature Ω)) :
+    boussinesqComponentVelocitySpace Y ≃ₗ[ℝ] (Fin d → Y) where
+  toFun v i := ⟨(v : StokesVelocity Ω) i, v.property i⟩
+  invFun v := ⟨WithLp.toLp 2 (fun i => (v i : BoussinesqTemperature Ω)), fun i => (v i).property⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+/-- The scalar shapes inserted into each coordinate form the vector coefficient basis. -/
+def boussinesqComponentVelocityBasis [Fintype ι]
+    {Y : Submodule ℝ (BoussinesqTemperature Ω)} (φ : Basis ι ℝ Y) :
+    Basis (Fin d × ι) ℝ (boussinesqComponentVelocitySpace Y) :=
+  Basis.ofEquivFun ((boussinesqComponentVelocityEquiv Y).trans
+    ((LinearEquiv.piCongrRight fun _ => φ.equivFun).trans
+      (LinearEquiv.curry ℝ ℝ (Fin d) ι).symm))
+
+/-- A component basis member is its scalar shape in exactly one coordinate. -/
+@[simp]
+theorem boussinesqComponentVelocityBasis_apply [Fintype ι]
+    {Y : Submodule ℝ (BoussinesqTemperature Ω)} (φ : Basis ι ℝ Y) (i : Fin d × ι) :
+    (boussinesqComponentVelocityBasis φ i : StokesVelocity Ω) =
+      PiLp.single 2 i.1 (φ i.2 : BoussinesqTemperature Ω) := by
+  classical
+  rw [boussinesqComponentVelocityBasis, Basis.coe_ofEquivFun]
+  apply WithLp.ofLp_injective 2
+  funext k
+  change (φ.equivFun.symm (fun j => Pi.single (M := fun _ : Fin d × ι => ℝ) i 1 (k, j)) :
+    BoussinesqTemperature Ω) = _
+  by_cases hk : k = i.1
+  · subst k
+    rw [PiLp.single_eq_same]
+    have he : (fun j => Pi.single (M := fun _ : Fin d × ι => ℝ) i 1 (i.1, j)) =
+        Pi.single i.2 1 := by
+      funext j
+      simp [Pi.single_apply, Prod.ext_iff]
+    rw [he]
+    simp [Basis.equivFun_symm_apply, Pi.single_apply]
+  · rw [PiLp.single_eq_of_ne 2 hk]
+    have he : (fun j => Pi.single (M := fun _ : Fin d × ι => ℝ) i 1 (k, j)) = 0 := by
+      funext j
+      simp [Prod.ext_iff, hk]
+    rw [he, map_zero]
+    rfl
+
+/-- In the vector mass form, different components are orthogonal, and each
+diagonal component is precisely the original scalar mass form. -/
+theorem boussinesqVelocityMass_single (i j : Fin d) (u v : BoussinesqTemperature Ω) :
+    boussinesqVelocityMass Ω (PiLp.single 2 j u) (PiLp.single 2 i v) =
+      if i = j then boussinesqTemperatureMass Ω u v else 0 := by
+  change ⟪velocityToL2 Ω (PiLp.single 2 j u), velocityToL2 Ω (PiLp.single 2 i v)⟫_ℝ = _
+  rw [PiLp.inner_apply, Finset.sum_eq_single i]
+  · change ⟪temperatureToL2 Ω ((PiLp.single 2 j u : StokesVelocity Ω) i),
+        temperatureToL2 Ω ((PiLp.single 2 i v : StokesVelocity Ω) i)⟫_ℝ = _
+    by_cases h : i = j
+    · subst j
+      simp only [PiLp.single_eq_same]
+      rfl
+    · simp [h, PiLp.single_eq_same]
+  · intro k _ hk
+    change ⟪temperatureToL2 Ω ((PiLp.single 2 j u : StokesVelocity Ω) k),
+        temperatureToL2 Ω ((PiLp.single 2 i v : StokesVelocity Ω) k)⟫_ℝ = _
+    simp [hk]
+  · simp
+
+/-- In component-major ordering the velocity mass is a repeated copy of the
+scalar mass on the free no-slip shapes. -/
+theorem boussinesqComponentVelocityMass [Fintype ι]
+    {Y : Submodule ℝ (BoussinesqTemperature Ω)} (φ : Basis ι ℝ Y) :
+    (fun (i j : Fin d × ι) =>
+      boussinesqVelocityMass Ω (boussinesqComponentVelocityBasis φ j)
+        (boussinesqComponentVelocityBasis φ i)) =
+      fun i j => if i.1 = j.1 then boussinesqTemperatureMass Ω (φ j.2) (φ i.2) else 0 := by
+  funext i j
+  simp only [boussinesqComponentVelocityBasis_apply, boussinesqVelocityMass_single]
+
+/-- The velocity convection form restricted to a component equals the scalar
+heat convection form for the same frozen wind. -/
+theorem boussinesqVelocityConvection_single (E : NavierStokesL4Embedding Ω)
+    (w : StokesVelocity Ω) (i j : Fin d) (u v : BoussinesqTemperature Ω) :
+    navierStokesConvection Ω E w (PiLp.single 2 j u) (PiLp.single 2 i v) =
+      if i = j then boussinesqTemperatureConvection Ω E w u v else 0 := by
+  rw [navierStokesConvection_apply, boussinesqTemperatureConvection_apply, Finset.sum_eq_single i]
+  · by_cases h : i = j
+    · subst j
+      simp only [PiLp.single_eq_same, ite_true]
+    · rw [PiLp.single_eq_same, PiLp.single_eq_of_ne 2 h, ite_eq_right h]
+      refine Finset.sum_eq_zero fun k _ => ?_
+      rw [← integral_zero (μ := volume.restrict (Ω : Set (FlowSpace d))) (G := ℝ)]
+      apply integral_congr_ae
+      have hz := Lp.coeFn_zero ℝ 2 (volume.restrict (Ω : Set (FlowSpace d)))
+      rw [← SobolevMultiIndex.weakDerivL_apply, map_zero]
+      exact hz.mono fun x hx => by
+        change ((0 : StokesPressure Ω) : FlowSpace d → ℝ) x = 0 at hx
+        dsimp only
+        rw [hx, mul_zero, zero_mul]
+  · intro k _ hk
+    rw [PiLp.single_eq_of_ne 2 hk]
+    refine Finset.sum_eq_zero fun a _ => ?_
+    rw [← integral_zero (μ := volume.restrict (Ω : Set (FlowSpace d))) (G := ℝ)]
+    apply integral_congr_ae
+    have hz : SobolevMultiIndex.fn (0 : BoussinesqTemperature Ω) =ᵐ[
+        volume.restrict (Ω : Set (FlowSpace d))] 0 := by
+      change ((temperatureToL2 Ω (0 : BoussinesqTemperature Ω)) : FlowSpace d → ℝ) =ᵐ[_] 0
+      rw [map_zero]
+      exact Lp.coeFn_zero ℝ 2 _
+    exact hz.mono fun x hx => by
+      dsimp only
+      rw [show SobolevMultiIndex.fn (0 : BoussinesqTemperature Ω) x = 0 from hx, mul_zero]
+  · simp
+
+set_option maxHeartbeats 1200000 in
+-- The basis coercions and Sobolev forms make the entrywise rewrites expensive.
+/-- With the component basis, the momentum block in (11.27) repeats the same
+scalar Oseen matrix (10.40) with zero off-diagonal component blocks. -/
+theorem boussinesqComponentVelocityMatrix [Fintype ι]
+    {Y : Submodule ℝ (BoussinesqTemperature Ω)} (φ : Basis ι ℝ Y)
+    (E : NavierStokesL4Embedding Ω) (D : BoussinesqStepData Ω) :
+    boussinesqVelocityMatrix E D (boussinesqComponentVelocitySpace Y)
+      (boussinesqComponentVelocityBasis φ) =
+      fun i j => if i.1 = j.1 then
+        equation_10_40 (fun a b => boussinesqTemperatureMass Ω (φ b) (φ a))
+          (fun a b => Elliptic.dirichletForm Ω (φ b) (φ a))
+          (fun a b => boussinesqTemperatureConvection Ω E D.wind (φ b) (φ a))
+          D.viscosity D.step i.2 j.2 else 0 := by
+  ext i j
+  rw [boussinesqVelocityMatrix_eq_equation_10_40]
+  change 2 * boussinesqVelocityMass Ω _ _ + (D.viscosity * D.step) * stokesVelocityForm Ω _ _ +
+    D.step * navierStokesConvection Ω E D.wind _ _ = _
+  let u := (φ j.2 : BoussinesqTemperature Ω)
+  let v := (φ i.2 : BoussinesqTemperature Ω)
+  have hu : (boussinesqComponentVelocityBasis φ j : StokesVelocity Ω) = PiLp.single 2 j.1 u :=
+    boussinesqComponentVelocityBasis_apply φ j
+  have hv : (boussinesqComponentVelocityBasis φ i : StokesVelocity Ω) = PiLp.single 2 i.1 v :=
+    boussinesqComponentVelocityBasis_apply φ i
+  rw [hu, hv, boussinesqVelocityMass_single i.1 j.1 u v,
+    stokesVelocityForm_single Ω j.1 i.1 u v,
+    boussinesqVelocityConvection_single E D.wind i.1 j.1 u v]
+  by_cases h : i.1 = j.1
+  · rw [ite_eq_left h, ite_eq_left h.symm, ite_eq_left h, ite_eq_left h]
+    rfl
+  · simp only [ite_eq_right h, ite_eq_right (Ne.symm h), mul_zero, add_zero]
+
+/-- The action of the velocity matrix on each component is an independent
+scalar Oseen matrix-vector product, as used in (11.30). -/
+theorem boussinesqComponentVelocityMatrix_mulVec [Fintype ι]
+    {Y : Submodule ℝ (BoussinesqTemperature Ω)} (φ : Basis ι ℝ Y)
+    (E : NavierStokesL4Embedding Ω) (D : BoussinesqStepData Ω)
+    (z : Fin d × ι → ℝ) (i : Fin d) (a : ι) :
+    (boussinesqVelocityMatrix E D (boussinesqComponentVelocitySpace Y)
+      (boussinesqComponentVelocityBasis φ) *ᵥ z) (i, a) =
+      (equation_10_40 (fun b c => boussinesqTemperatureMass Ω (φ c) (φ b))
+        (fun b c => Elliptic.dirichletForm Ω (φ c) (φ b))
+        (fun b c => boussinesqTemperatureConvection Ω E D.wind (φ c) (φ b))
+        D.viscosity D.step *ᵥ fun b => z (i, b)) a := by
+  rw [boussinesqComponentVelocityMatrix]
+  simp only [mulVec, dotProduct, Fintype.sum_prod_type]
+  rw [Finset.sum_eq_single i]
+  · simp only [ite_true]
+  · intro j _ hj
+    simp only [ite_eq_right (Ne.symm hj), zero_mul, Finset.sum_const_zero]
+  · simp
+
+/-- The scalar mass used in (11.28) is the Chapter 3 mass matrix applied to
+the spatial $L^2$ classes of the temperature shape functions. -/
+theorem boussinesqTemperatureMass_eq_stokesPressureMass (shape : ι → BoussinesqTemperature Ω) :
+    (fun i j => boussinesqTemperatureMass Ω (shape j) (shape i)) =
+      stokesPressureMass (fun i => temperatureToL2 Ω (shape i)) := by
+  ext i j
+  exact real_inner_comm (temperatureToL2 Ω (shape i)) (temperatureToL2 Ω (shape j))
+
+/-- Cell-supported thermal mass assembles by the Chapter 3 scatter formula.
+Take the family to be the selected free shapes to assemble the heat mass
+with its own boundary-condition connectivity. -/
+theorem assembleBoussinesqTemperatureMass {Cell : Type*} [Fintype Cell]
+    [DecidableEq ι] {Local : Cell → Type*} [∀ e, Fintype (Local e)]
+    (mesh : StokesElementPartition Ω Cell) (shape : ι → BoussinesqTemperature Ω)
+    (index : ∀ e, Local e → ι) (hinj : ∀ e, Function.Injective (index e))
+    (hzero : ∀ e i, i ∉ Set.range (index e) →
+      (temperatureToL2 Ω (shape i) : FlowSpace d → ℝ)
+        =ᵐ[volume.restrict (mesh.cell e : Set (FlowSpace d))] 0) :
+    (fun i j => boussinesqTemperatureMass Ω (shape j) (shape i)) =
+      ∑ e, connectivity (index e) *
+        stokesElementPressureMass mesh (fun i => temperatureToL2 Ω (shape i)) index e *
+        (connectivity (index e))ᵀ := by
+  rw [boussinesqTemperatureMass_eq_stokesPressureMass]
+  exact assembleStokesPressureMass mesh _ index hinj hzero
+
+end ComponentAssembly
+
 section PhysicalCavityStep
 
 variable {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
@@ -462,6 +698,21 @@ theorem cavityVelocitySpace_le_tests_of_basis
   have htop : (⊤ : Submodule ℝ X) ≤ Y :=
     φ.span_eq ▸ Submodule.span_le.mpr hφ
   exact fun x hx => htop (show (⟨x, hx⟩ : X) ∈ (⊤ : Submodule ℝ X) from Submodule.mem_top)
+
+/-- A common basis and two selections produce physical free spaces: the
+velocity selection must vanish on the full boundary and the temperature
+selection only on the essential thermal walls. -/
+theorem cavityFreeScalarSpaces_conforming (heating : CavityHeating)
+    {Y : Submodule ℝ (BoussinesqTemperature G)} (χ : Basis η ℝ Y)
+    (a : ι ↪ η) (b : κ ↪ η)
+    (ha : ∀ i, (rectangularCavity_traceFamily hL hH).traceL
+      2 ENNReal.ofNat_ne_top (χ (a i)) = 0)
+    (hb : ∀ i, cavityTemperatureTrace hL hH heating (χ (b i)) = 0) :
+    boussinesqComponentVelocitySpace (boussinesqFreeScalarSpace χ a) ≤ cavityVelocityTests hL hH ∧
+    boussinesqFreeScalarSpace χ b ≤ cavityTemperatureTests hL hH heating := by
+  refine ⟨fun u hu => (cavityVelocity_mem_tests_iff hL hH u).mpr fun i => ?_,
+    equation_11_26_cavity_le hL hH heating hb⟩
+  exact equation_11_26_le_ker _ ha (hu i)
 
 variable [Fintype ι] [Fintype κ] [Fintype η]
 
@@ -512,6 +763,123 @@ theorem equation_11_27_cavity (heating : CavityHeating) (t₀ t₁ : ℝ)
     exact ⟨hk, hu, ht, hm.mpr h⟩
 
 end PhysicalCavityStep
+
+section PhysicalCavityPressure
+
+variable {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
+local notation "G" => rectangularCavity L H
+local notation "μ" => (volume.restrict (G : Set (FlowSpace 2)))
+
+/-- The spatially constant pressure one on the physical rectangle. -/
+def cavityPressureOne : StokesPressure G :=
+  let := (rectangularCavityBoundaryData hL hH).isFiniteMeasure_volume_restrict
+  Lp.const 2 μ 1
+
+/-- The constant pressure has the representative one almost everywhere on the cavity. -/
+theorem cavityPressureOne_ae :
+    (cavityPressureOne hL hH : FlowSpace 2 → ℝ) =ᵐ[μ] fun _ => 1 := by
+  let := (rectangularCavityBoundaryData hL hH).isFiniteMeasure_volume_restrict
+  exact Lp.coeFn_const 2 μ (1 : ℝ)
+
+/-- The constant pressure is nonzero on a rectangle with positive side lengths. -/
+theorem cavityPressureOne_ne_zero : cavityPressureOne hL hH ≠ 0 := by
+  have hne : (G : Set (FlowSpace 2)).Nonempty := by
+    refine ⟨planeVector (L / 2) (H / 2), ?_⟩
+    change planeVector _ _ 0 ∈ Set.Ioo 0 L ∧ planeVector _ _ 1 ∈ Set.Ioo 0 H
+    simp only [planeVector_zero_coord, planeVector_one_coord, Set.mem_Ioo]
+    exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
+  have hμ : μ ≠ 0 := by
+    intro hz
+    have hp := IsOpen.measure_pos volume (rectangularCavity L H).isOpen hne
+    exact hp.ne' (by simpa using congrArg (fun m : Measure (FlowSpace 2) => m Set.univ) hz)
+  let : (ae μ).NeBot := ae_neBot.mpr hμ
+  intro hz
+  have hz' := Lp.eq_zero_iff_ae_eq_zero.mp hz
+  have he : (fun (_ : FlowSpace 2) => (1 : ℝ)) =ᵐ[μ] 0 :=
+    (cavityPressureOne_ae hL hH).symm.trans hz'
+  exact (one_ne_zero : (1 : ℝ) ≠ 0) (Filter.Eventually.exists he).choose_spec
+
+variable {ι κ : Type*} [Fintype κ]
+variable {X : Submodule ℝ (StokesVelocity (rectangularCavity L H))}
+variable {P : Submodule ℝ (StokesPressure (rectangularCavity L H))}
+variable (ψ : Basis κ ℝ P)
+
+/-- The physical pressure integral pulled back to coefficient space. -/
+def cavityPressureCoefficientMean (hL' : 0 < L) (hH' : 0 < H)
+    (basis : Basis κ ℝ P) : (κ → ℝ) →ₗ[ℝ] ℝ :=
+  ((innerSL ℝ (cavityPressureOne hL' hH')).toLinearMap.comp P.subtype).comp
+    basis.equivFun.symm.toLinearMap
+
+/-- The pressure coefficient mean is the physical volume integral of the expansion. -/
+theorem cavityPressureCoefficientMean_apply (q : κ → ℝ) :
+    cavityPressureCoefficientMean hL hH ψ q =
+      ∫ x, (ψ.equivFun.symm q : StokesPressure G) x ∂μ := by
+  change ⟪cavityPressureOne hL hH, (ψ.equivFun.symm q : StokesPressure G)⟫_ℝ = _
+  rw [L2.inner_eq_integral_mul]
+  exact integral_congr_ae ((cavityPressureOne_ae hL hH).mono
+    fun x hx => by
+      dsimp only at hx ⊢
+      rw [hx, one_mul])
+
+/-- The actual volume mean detects the constant mode. -/
+theorem cavityPressureCoefficientMean_one_pos (one : P)
+    (hone : (one : StokesPressure G) = cavityPressureOne hL hH) :
+    0 < cavityPressureCoefficientMean hL hH ψ (ψ.equivFun one) := by
+  change 0 < ⟪cavityPressureOne hL hH, (ψ.equivFun.symm (ψ.equivFun one) : StokesPressure G)⟫_ℝ
+  rw [LinearEquiv.symm_apply_apply, hone, real_inner_self_eq_norm_sq]
+  exact sq_pos_of_ne_zero (norm_ne_zero_iff.mpr (cavityPressureOne_ne_zero hL hH))
+
+omit [Fintype κ] in
+/-- Full no-slip trace kills the constant-pressure pairing by the physical
+Gauss–Green identity. This conclusion requires no discrete inf–sup bound. -/
+theorem cavityPressureOne_mem_discreteKernel
+    (hX : X ≤ cavityVelocityTests hL hH) (one : P)
+    (hone : (one : StokesPressure G) = cavityPressureOne hL hH) :
+    one ∈ discretePressureKernel G X P := by
+  refine discretePressureKernel_mem_one G (rectangularCavityBoundaryData hL hH)
+    (rectangularCavity_traceFamily hL hH) one ?_ ?_
+  · rw [hone]
+    exact cavityPressureOne_ae hL hH
+  · intro v
+    exact (cavityVelocity_mem_tests_iff hL hH _).mp (hX v.property)
+
+variable (φ : Basis ι ℝ X)
+
+/-- The constant pressure coordinate vector is in the transpose-divergence kernel. -/
+theorem cavityPressureOne_transpose_mulVec_zero
+    (hX : X ≤ cavityVelocityTests hL hH) (one : P)
+    (hone : (one : StokesPressure G) = cavityPressureOne hL hH) :
+    (mixedStokesDivergence G φ ψ)ᵀ *ᵥ ψ.equivFun one = 0 := by
+  apply (discretePressureKernel_iff_transpose_mulVec G φ ψ _).mp
+  rw [LinearEquiv.symm_apply_apply]
+  exact cavityPressureOne_mem_discreteKernel hL hH hX one hone
+
+/-- The constant pressure is the entire transpose kernel provided the
+discrete inf–sup lower bound holds on the physical mean-zero pressure space. -/
+theorem cavityPressure_transpose_kernel_iff
+    (hX : X ≤ cavityVelocityTests hL hH) (one : P)
+    (hone : (one : StokesPressure G) = cavityPressureOne hL hH)
+    {γ : ℝ} (hγ : 0 < γ)
+    (hinf : ∀ q : P, (∫ x, ((q : StokesPressure G) : FlowSpace 2 → ℝ) x ∂μ) = 0 → q ≠ 0 →
+      γ ≤ ⨆ v : X, |stokesPressureForm G q v| / (‖q‖ * ‖v‖)) (q : κ → ℝ) :
+    (mixedStokesDivergence G φ ψ)ᵀ *ᵥ q = 0 ↔ ∃ α : ℝ, q = α • ψ.equivFun one := by
+  have hne : one ≠ 0 := by
+    intro hz
+    exact cavityPressureOne_ne_zero hL hH (by simpa [hz] using hone.symm)
+  have hker := discretePressureKernel_eq_span_constant G one hne
+    (cavityPressureOne_mem_discreteKernel hL hH hX one hone) hγ (fun p hp => by
+      apply hinf p
+      have hm : cavityPressureCoefficientMean hL hH ψ (ψ.equivFun p) = 0 := by
+        change ⟪cavityPressureOne hL hH, (ψ.equivFun.symm (ψ.equivFun p) : StokesPressure G)⟫_ℝ = 0
+        rw [LinearEquiv.symm_apply_apply, ← hone]
+        exact hp
+      rwa [cavityPressureCoefficientMean_apply, LinearEquiv.symm_apply_apply] at hm)
+  rw [← discretePressureKernel_iff_transpose_mulVec G φ ψ, hker, Submodule.mem_span_singleton]
+  constructor <;> rintro ⟨α, ha⟩ <;> refine ⟨α, ?_⟩
+  · simpa only [LinearEquiv.apply_symm_apply, map_smul] using (congrArg ψ.equivFun ha).symm
+  · simpa only [LinearEquiv.symm_apply_apply, map_smul] using congrArg ψ.equivFun.symm ha.symm
+
+end PhysicalCavityPressure
 
 section PlanarBuoyancy
 
@@ -832,6 +1200,115 @@ theorem enclosed_boussinesq_gauge_unique [DecidableEq t] (hH : IsUnit H)
   exact Prod.ext (sub_eq_zero.mp hdu) (Prod.ext hqEq htEq)
 
 end EnclosedSystem
+
+section PhysicalCavityGauge
+
+variable {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
+local notation "G" => rectangularCavity L H
+local notation "μ" => (volume.restrict (G : Set (FlowSpace 2)))
+
+variable {ι κ η : Type*} [Fintype ι] [Fintype κ] [Fintype η]
+variable {X : Submodule ℝ (StokesVelocity (rectangularCavity L H))}
+variable {P : Submodule ℝ (StokesPressure (rectangularCavity L H))}
+variable {S : Submodule ℝ (BoussinesqTemperature (rectangularCavity L H))}
+variable (φ : Basis ι ℝ X) (ψ : Basis κ ℝ P) (χ : Basis η ℝ S)
+variable (D : BoussinesqStepData (rectangularCavity L H))
+
+/-- The no-slip cavity system has a zero eigenvalue in the constant pressure
+direction whenever the pressure space contains constants. -/
+theorem cavityBoussinesq_zero_eigenvalue [DecidableEq ι] [DecidableEq κ] [DecidableEq η]
+    (hX : X ≤ cavityVelocityTests hL hH) (one : P)
+    (hone : (one : StokesPressure G) = cavityPressureOne hL hH) :
+    Module.End.HasEigenvalue
+      (Matrix.toLin' (boussinesqBlockMatrix (cavityL4Embedding hL hH) D X P S φ ψ χ)) (0 : ℝ) := by
+  let z := Sum.elim (Sum.elim (0 : ι → ℝ) (ψ.equivFun one)) (0 : η → ℝ)
+  apply Module.End.hasEigenvalue_of_hasEigenvector (x := z)
+  rw [Module.End.hasEigenvector_iff, Module.End.mem_eigenspace_iff, Matrix.toLin'_apply, zero_smul]
+  constructor
+  · rw [boussinesqBlockMatrix_eq_systemMatrix]
+    have hz : (0 : (ι ⊕ κ) ⊕ η → ℝ) =
+        Sum.elim (Sum.elim (0 : ι → ℝ) (0 : κ → ℝ)) (0 : η → ℝ) := by
+      funext i
+      rcases i with (i | i) | i <;> rfl
+    rw [hz]
+    refine (boussinesqSystemMatrix_solve_iff _ _ _ _ _ _ _ _ _ _).mpr
+      ⟨mulVec_zero _, ?_, mulVec_zero _⟩
+    simp only [mulVec_zero, zero_add, add_zero]
+    exact cavityPressureOne_transpose_mulVec_zero hL hH ψ φ hX one hone
+  · intro hz
+    have hc : ψ.equivFun one = 0 := congrArg (fun w => w ∘ Sum.inl ∘ Sum.inr) hz
+    exact (cavityPressureCoefficientMean_one_pos hL hH ψ one hone).ne' (by simp [hc])
+
+set_option maxHeartbeats 900000 in
+-- The assembled coefficients depend on the ambient physical Sobolev spaces.
+/-- A compatible cavity load has a unique coefficient solution with zero
+physical pressure integral, under the mean-zero inf–sup and Oseen block
+hypotheses. The lift contributions remain in the supplied loads. -/
+theorem cavityBoussinesq_gauge_unique [DecidableEq η]
+    (hX : X ≤ cavityVelocityTests hL hH) (one : P)
+    (hone : (one : StokesPressure G) = cavityPressureOne hL hH)
+    {γ : ℝ} (hγ : 0 < γ)
+    (hinf : ∀ q : P, (∫ x, ((q : StokesPressure G) : FlowSpace 2 → ℝ) x ∂μ) = 0 → q ≠ 0 →
+      γ ≤ ⨆ v : X, |stokesPressureForm G q v| / (‖q‖ * ‖v‖))
+    (hT : IsUnit (boussinesqTemperatureMatrix (cavityL4Embedding hL hH) D S χ))
+    (hF : ∀ u : ι → ℝ, mixedStokesDivergence G φ ψ *ᵥ u = 0 → u ≠ 0 →
+      0 < u ⬝ᵥ (boussinesqVelocityMatrix (cavityL4Embedding hL hH) D X φ *ᵥ u))
+    (f : ι → ℝ) (g : κ → ℝ) (h : η → ℝ) (hg : ψ.equivFun one ⬝ᵥ g = 0) :
+    ∃! z : (ι → ℝ) × (κ → ℝ) × (η → ℝ),
+      boussinesqBlockMatrix (cavityL4Embedding hL hH) D X P S φ ψ χ *ᵥ
+        Sum.elim (Sum.elim z.1 z.2.1) z.2.2 = Sum.elim (Sum.elim f g) h ∧
+      (∫ x, ((ψ.equivFun.symm z.2.1 : StokesPressure G) : FlowSpace 2 → ℝ) x ∂μ) = 0 := by
+  simp only [boussinesqBlockMatrix_eq_systemMatrix, ← cavityPressureCoefficientMean_apply hL hH ψ]
+  exact enclosed_boussinesq_gauge_unique _ _ _ _ hT hF (ψ.equivFun one)
+    (cavityPressure_transpose_kernel_iff hL hH ψ φ hX one hone hγ hinf)
+    (cavityPressureCoefficientMean hL hH ψ)
+    (cavityPressureCoefficientMean_one_pos hL hH ψ one hone).ne' f g h hg
+
+/-- The pressure trial and test space for the zero-integral gauge. -/
+def cavityMeanZeroPressureSpace (hL' : 0 < L) (hH' : 0 < H)
+    (Q : Submodule ℝ (StokesPressure (rectangularCavity L H))) :
+    Submodule ℝ (StokesPressure G) :=
+  letI := (rectangularCavityBoundaryData hL' hH').isFiniteMeasure_volume_restrict
+  Q ⊓ stokesMeanZeroPressure G
+
+set_option maxHeartbeats 750000 in
+-- The physical gauge is a submodule of the pressure L² space.
+/-- On a basis of the physical mean-zero space, the pressure Schur block
+in (11.30) is invertible under the discrete inf–sup and velocity quadratic
+positivity hypotheses. -/
+theorem cavityBoussinesq_meanZero_schur_isUnit {ι κ : Type*} [Fintype ι] [Fintype κ]
+    [DecidableEq ι] [DecidableEq κ] {X₀ : Submodule ℝ (StokesVelocity G)}
+    (φ₀ : Basis ι ℝ X₀) (ψ₀ : Basis κ ℝ (cavityMeanZeroPressureSpace hL hH P))
+    {γ : ℝ} (hγ : 0 < γ)
+    (hinf : ∀ q : cavityMeanZeroPressureSpace hL hH P, q ≠ 0 →
+      γ ≤ ⨆ v : X₀, |stokesPressureForm G q v| / (‖q‖ * ‖v‖))
+    (F : Matrix ι ι ℝ) (hF : ∀ x : ι → ℝ, x ≠ 0 → 0 < x ⬝ᵥ (F *ᵥ x)) :
+    IsUnit (boussinesqSchur F (mixedStokesDivergence G φ₀ ψ₀)) := by
+  let B := mixedStokesDivergence G φ₀ ψ₀
+  have hB : Function.Injective Bᵀ.mulVec := by
+    intro a b hab
+    have hz : Bᵀ *ᵥ (a - b) = 0 := by rw [mulVec_sub, hab, sub_self]
+    have hk := (discretePressureKernel_iff_transpose_mulVec G φ₀ ψ₀ (a - b)).mpr hz
+    by_contra hab'
+    let q := ψ₀.equivFun.symm (a - b)
+    have hq : q ≠ 0 := by
+      intro he
+      apply hab'
+      apply sub_eq_zero.mp
+      exact ψ₀.equivFun.symm.injective (he.trans (map_zero _).symm)
+    have hbound := hinf q hq
+    have hzero : ∀ v : X₀, stokesPressureForm G q v = 0 :=
+      (mem_discretePressureKernel_iff G q).mp hk
+    simp only [hzero, abs_zero, zero_div, ciSup_const] at hbound
+    exact (not_le_of_gt hγ) hbound
+  have hunit : IsUnit F := by
+    apply isUnit_of_posDef_hermitianPart
+    apply (posDef_hermitianPart_iff_forall_dotProduct_mulVec_pos F).mpr
+    intro x hx
+    simpa only [star_trivial, RCLike.re_to_real] using hF x hx
+  exact boussinesqSchur_isUnit hunit hF hB
+
+end PhysicalCavityGauge
 
 /-- Midpoint averaging of adjacent enclosed-flow velocities retains the
 discrete divergence constraint at each reset time. -/

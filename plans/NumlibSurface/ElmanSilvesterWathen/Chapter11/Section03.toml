@@ -117,28 +117,143 @@ id = 'equation_11_27_cavity'
 source = 'elman2014finite, (11.19), (11.26)–(11.27), physical endpoint with conforming bases'
 
 [[node]]
+id = 'boussinesqFreeScalarSpace'
+source = 'elman2014finite, equation (11.26), retained scalar shape functions'
+
+[[node]]
+id = 'boussinesqFreeScalarBasis'
+source = 'elman2014finite, equation (11.26), basis of free scalar shapes'
+
+[[node]]
+id = 'boussinesqFreeScalarBasis_apply'
+source = 'elman2014finite, equation (11.26), retained basis members'
+
+[[node]]
+id = 'boussinesqFreeTemperatureMatrix'
+source = 'elman2014finite, equation (11.28), free thermal principal submatrix'
+
+[[node]]
+id = 'boussinesqComponentVelocitySpace'
+source = 'elman2014finite, expansions preceding (11.27), component product'
+
+[[node]]
+id = 'boussinesqComponentVelocityBasis'
+source = 'elman2014finite, expansions preceding (11.27), component basis'
+
+[[node]]
+id = 'boussinesqComponentVelocityBasis_apply'
+source = 'elman2014finite, expansions preceding (11.27), component shape functions'
+
+[[node]]
+id = 'boussinesqVelocityMass_single'
+source = 'elman2014finite, equation (11.27), componentwise velocity mass'
+
+[[node]]
+id = 'boussinesqComponentVelocityMass'
+source = 'elman2014finite, equation (11.27), repeated velocity mass'
+
+[[node]]
+id = 'boussinesqVelocityConvection_single'
+source = 'elman2014finite, equations (11.27)–(11.28), scalar frozen convection'
+
+[[node]]
+id = 'boussinesqComponentVelocityMatrix'
+source = 'elman2014finite, equations (10.40), (11.27), repeated scalar Oseen block'
+
+[[node]]
+id = 'boussinesqComponentVelocityMatrix_mulVec'
+source = 'elman2014finite, equations (11.27), (11.30), independent scalar component products'
+
+[[node]]
+id = 'boussinesqTemperatureMass_eq_stokesPressureMass'
+source = 'elman2014finite, equations (3.155), (11.28), scalar mass reuse'
+
+[[node]]
+id = 'assembleBoussinesqTemperatureMass'
+source = 'elman2014finite, equations (3.155), (11.28), cellwise thermal mass assembly'
+
+[[node]]
+id = 'cavityFreeScalarSpaces_conforming'
+source = 'elman2014finite, equations (11.26)–(11.27), distinct physical wall selections'
+
+[[node]]
+id = 'cavityPressureOne'
+source = 'elman2014finite, equation (11.27), constant physical pressure'
+
+[[node]]
+id = 'cavityPressureOne_ae'
+source = 'elman2014finite, equation (11.27), constant almost everywhere'
+
+[[node]]
+id = 'cavityPressureOne_ne_zero'
+source = 'elman2014finite, equation (11.27), nonzero constant mode'
+
+[[node]]
+id = 'cavityPressureCoefficientMean'
+source = 'elman2014finite, equation (11.27), physical pressure gauge'
+
+[[node]]
+id = 'cavityPressureCoefficientMean_apply'
+source = 'elman2014finite, equation (11.27), pressure volume integral'
+
+[[node]]
+id = 'cavityPressureCoefficientMean_one_pos'
+source = 'elman2014finite, equation (11.27), pressure mean detects constants'
+
+[[node]]
+id = 'cavityPressureOne_mem_discreteKernel'
+source = 'elman2014finite, equations (3.48), (11.27), constant pressure and no slip'
+
+[[node]]
+id = 'cavityPressureOne_transpose_mulVec_zero'
+source = 'elman2014finite, equations (3.48), (11.27), constant transpose-divergence null mode'
+
+[[node]]
+id = 'cavityPressure_transpose_kernel_iff'
+source = 'elman2014finite, equations (3.48), (11.27), exact kernel under discrete inf–sup'
+
+[[node]]
+id = 'cavityBoussinesq_zero_eigenvalue'
+source = 'elman2014finite, equation (11.27), zero eigenvalue of the enclosed system'
+
+[[node]]
+id = 'cavityBoussinesq_gauge_unique'
+source = 'elman2014finite, equation (11.27), uniqueness with the physical pressure gauge'
+
+[[node]]
+id = 'cavityMeanZeroPressureSpace'
+source = 'elman2014finite, equation (11.30), pressure space with zero volume integral'
+
+[[node]]
+id = 'cavityBoussinesq_meanZero_schur_isUnit'
+source = 'elman2014finite, equation (11.30), conditional invertibility of the gauged Schur complement'
+
+[[node]]
 id = 'boussinesqTemperatureConformingFamily'
 kind = 'theorem'
 source = 'elman2014finite, equation (11.26)'
-desc = '''Construct the concrete cavity bases in the same element polynomial family
-as the velocity components and prove the essential traces on their respective faces.
-Specialize the velocity basis to its component product basis, exhibit the separate
-coefficients, and prove that the velocity solve in (11.30) reduces to the repeated
-scalar Oseen blocks. The abstract span and trace inheritance are available.'''
-deps = ['equation_11_26_cavity_le_of_walls', 'cavityVelocitySpace_le_tests_of_basis']
+desc = '''Construct the global cavity nodal polynomial family on a specified
+mesh, identify the two selections, and prove the corresponding traces and
+local connectivity/support properties for all assembled blocks. Supply exact
+local integration where needed. The component basis, repeated velocity mass
+and Oseen block, thermal principal submatrix, and conditional cellwise
+thermal mass assembly are available.'''
+deps = ['cavityFreeScalarSpaces_conforming', 'boussinesqComponentVelocityMatrix',
+        'boussinesqFreeTemperatureMatrix', 'assembleBoussinesqTemperatureMass']
 
 [[node]]
 id = 'boussinesqCavityDiscreteStability'
 kind = 'theorem'
 source = 'elman2014finite, §11.3, equations (11.27)–(11.29)'
-desc = '''Establish the constant-only transpose-divergence kernel and the
-velocity/heat block positivity hypotheses for a specified enclosed Galerkin
-pair and frozen wind. The algebraic results use positivity on the divergence
-kernel and heat invertibility. Apply the actual pressure integral to form a mean-zero
-basis, and establish invertibility of the velocity block and of the Schur block on
-that gauge for the ideal preconditioner.'''
-deps = ['boussinesqTemperatureConformingFamily', 'enclosed_boussinesq_singular_consistent',
-        'enclosed_boussinesq_gauge_unique', 'boussinesqTemperatureMatrix_isUnit']
+desc = '''Establish mean-zero mesh inf–sup or appropriate pressure
+stabilization for the specified cavity Galerkin pair, and verify the
+velocity and heat positivity hypotheses for its frozen wind. The constant
+mode and zero eigenvalue follow from no slip and inclusion of constants.
+Exact kernel and pressure-gauge uniqueness are conditional on inf–sup
+and the required block hypotheses.'''
+deps = ['boussinesqTemperatureConformingFamily', 'cavityBoussinesq_zero_eigenvalue',
+        'cavityBoussinesq_gauge_unique', 'boussinesqTemperatureMatrix_isUnit',
+        'cavityBoussinesq_meanZero_schur_isUnit']
 
 [[node]]
 id = 'boussinesqCavityPCDLSCConvergence'
