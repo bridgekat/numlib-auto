@@ -305,19 +305,7 @@ theorem poissonRectangle_center_residual_le_of_test_bound (T : PoissonRectangle)
   have hS : 0 < S := mul_pos T.width_pos T.height_pos
   have hA : 0 ≤ T.aspect := zero_le_one.trans T.one_le_aspect
   have hsize : 0 ≤ T.size := T.width_pos.le.trans (le_max_left _ _)
-  have hsize_sq : T.size ^ 2 = S * T.aspect := by
-    unfold PoissonRectangle.size PoissonRectangle.aspect
-    rcases le_total T.width T.height with hw | hh
-    · have h₁ : T.width / T.height ≤ 1 := (div_le_one₀ T.height_pos).mpr hw
-      have h₂ : 1 ≤ T.height / T.width := (one_le_div₀ T.width_pos).mpr hw
-      rw [max_eq_right hw, max_eq_right (h₁.trans h₂)]
-      field_simp [S, T.width_pos.ne']
-      ring
-    · have h₁ : T.height / T.width ≤ 1 := (div_le_one₀ T.width_pos).mpr hh
-      have h₂ : 1 ≤ T.width / T.height := (one_le_div₀ T.height_pos).mpr hh
-      rw [max_eq_left hh, max_eq_left (h₁.trans h₂)]
-      field_simp [S, T.height_pos.ne']
-      ring
+  have hsize_sq : T.size ^ 2 = S * T.aspect := T.size_sq_eq_area_mul_aspect
   have hs : T.size = Real.sqrt S * Real.sqrt T.aspect := by
     simpa only [Real.sqrt_sq hsize, Real.sqrt_mul hS.le] using congrArg Real.sqrt hsize_sq
   rw [poissonRectangleBubble_center_integral, abs_mul,

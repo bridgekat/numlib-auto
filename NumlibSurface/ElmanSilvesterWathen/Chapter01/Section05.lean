@@ -2741,6 +2741,42 @@ private theorem rectangle_secondDerivative (T : PoissonRectangle) {u : Plane →
   exact mul_le_mul_of_nonneg_right
     (pow_le_pow_left₀ (norm_nonneg _) (rectangle_norm_le T) 4) (by positivity)
 
+/-- The squared longest edge is the cell area times the aspect ratio. -/
+theorem PoissonRectangle.size_sq_eq_area_mul_aspect (T : PoissonRectangle) :
+    T.size ^ 2 = (T.width * T.height) * T.aspect := by
+  unfold PoissonRectangle.size PoissonRectangle.aspect
+  rcases le_total T.width T.height with hw | hh
+  · have h₁ : T.width / T.height ≤ 1 := (div_le_one₀ T.height_pos).mpr hw
+    have h₂ : 1 ≤ T.height / T.width := (one_le_div₀ T.width_pos).mpr hw
+    rw [max_eq_right hw, max_eq_right (h₁.trans h₂)]
+    field_simp [T.width_pos.ne']
+  · have h₁ : T.height / T.width ≤ 1 := (div_le_one₀ T.width_pos).mpr hh
+    have h₂ : 1 ≤ T.width / T.height := (one_le_div₀ T.height_pos).mpr hh
+    rw [max_eq_left hh, max_eq_left (h₁.trans h₂)]
+    field_simp [T.height_pos.ne']
+
+/-- Pulling a physical rectangle back to the reference square changes the
+squared first derivative seminorm by at most the aspect ratio. -/
+theorem poissonRectangle_pullback_gradientSq_le (T : PoissonRectangle) {v : Plane → ℝ}
+    (hv : MemSobolev v 1 2 T.cell volume) :
+    poissonTriangleDerivativeSq poissonReferenceSquare 1 (T.pullback v) ≤
+      T.aspect * poissonTriangleDerivativeSq T.cell 1 v := by
+  have hx := T.width_pos
+  have hy := T.height_pos
+  have ha : 0 < T.width / 2 * (T.height / 2) := by positivity
+  have h := sobolevSeminorm_comp_affine_le_of_image _ _ T.image_ref hv
+  rw [rectangle_linearPart_det, abs_of_pos ha, Real.rpow_neg ha.le, ← Real.sqrt_eq_rpow,
+    pow_one] at h
+  refine triangle_sq_seminorm_compare hv (by positivity) ?_ h
+  rw [mul_pow, inv_pow, Real.sq_sqrt ha.le]
+  have hcoef : (T.size / 2) ^ 2 * (T.width / 2 * (T.height / 2))⁻¹ = T.aspect := by
+    rw [div_pow]
+    rw [T.size_sq_eq_area_mul_aspect]
+    field_simp [hx.ne', hy.ne']
+  rw [← hcoef]
+  exact mul_le_mul_of_nonneg_right
+    (pow_le_pow_left₀ (norm_nonneg _) (rectangle_norm_le T) 2) (inv_nonneg.mpr ha.le)
+
 /-- **Proposition 1.17** of [elman2014finite], with the stated aspect factors.
 The gradient uses its Euclidean norm, and the Hessian uses the bilinear
 operator norm. -/

@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangleSideTangent"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleSideNormalSign"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleReferenceAffineEdgeBubble"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleReferenceAffineEdgeBubble_factor"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleReferenceAffineEdgeBubble_gradient_le"
+source = "elman2014finite, Eq. (1.110) and Proposition 1.29"

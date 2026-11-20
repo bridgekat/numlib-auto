@@ -191,3 +191,7 @@ source = 'elman2014finite, Remark 1.25 and Proposition 1.29, exact estimator per
 [[node]]
 id = "poissonRectangleBubble_center_apply"
 source = "elman2014finite, Eq. (1.97), tensor midpoint polynomial"
+
+[[node]]
+id = "fn_poissonRectangleBubbleRep"
+source = "elman2014finite, §1.5.2 and Proposition 1.29"

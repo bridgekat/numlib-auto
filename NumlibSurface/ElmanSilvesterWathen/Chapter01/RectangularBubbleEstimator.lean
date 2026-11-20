@@ -372,7 +372,8 @@ Its values on sides are the traces used in the local equation. -/
 def poissonRectangleBubbleRep (u : poissonRectangleBubbleSpace T A) : V → ℝ :=
   poissonRectangleBubbleCombination T A ((poissonRectangleBubbleCoordinates T A).symm u)
 
-private theorem fn_poissonRectangleBubbleRep (u : poissonRectangleBubbleSpace T A) :
+/-- The Sobolev function agrees almost everywhere with its local bubble polynomial. -/
+theorem fn_poissonRectangleBubbleRep (u : poissonRectangleBubbleSpace T A) :
     fn (u : H[T.cell]) =ᵐ[μ[T.cell]] poissonRectangleBubbleRep T A u := by
   have h := fn_rectangleBubbleExpansion T A ((poissonRectangleBubbleCoordinates T A).symm u)
   have he : rectangleBubbleExpansion T A ((poissonRectangleBubbleCoordinates T A).symm u) =

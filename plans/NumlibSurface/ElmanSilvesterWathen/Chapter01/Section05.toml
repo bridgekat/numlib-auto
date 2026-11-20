@@ -282,7 +282,7 @@ deps = ["poissonGalerkinOrthogonality", "remark_1_28"]
 [[node]]
 id = 'proposition_1_29'
 kind = 'theorem'
-desc = 'For the same rectangular discretization and cellwise constant f, η_T≤C(β_ωT)‖∇e‖_ωT on the cell and its edge neighbors. For general f include (Σ_{K⊆ωT} h_K² ‖R_K−R_K⁰‖²_K)^(1/2). The printed bound omits oscillation. The conforming center lift is glued and has zero traces. The cellwise projected residual has the physical efficiency bound with data oscillation from this lift. The weighted reference side residual is controlled for every affine residual. The affine side lift is glued on the two physical neighboring cells with the same side trace and exact one-axis norms. The remaining proof transfers the norm constants to the physical side and combines the tested edge and volume estimates for the full-residual correction. Cell averaging is generally not a bounded functional on H⁻¹ because the cell indicator is not in H¹₀.'
+desc = 'For the same rectangular discretization and cellwise constant f, η_T≤C(β_ωT)‖∇e‖_ωT on the cell and its edge neighbors. For general f include (Σ_{K⊆ωT} h_K² ‖R_K−R_K⁰‖²_K)^(1/2). The printed bound omits oscillation. The conforming center lift is glued and has zero traces. The cellwise projected residual has the physical efficiency bound with data oscillation from this lift. The weighted reference side residual is controlled for every affine residual. The affine side lift is glued on the two physical neighboring cells with the same side trace and exact one-axis norms. The physical edge gradient has an aspect-ratio bound in the reference side norm. The remaining proof tests the paired edge terms and combines the edge and volume bounds with a uniform bound for the local correction coefficients. Cell averaging is generally not a bounded functional on H⁻¹ because the cell indicator is not in H¹₀.'
 source = 'elman2014finite, Proposition 1.29, (1.111), Problem 1.30'
 deps = ["poissonBubbleEstimator", "lemma_1_27_rectangle", "poissonRectangleBubbleEstimator_oscillation_bound"]
 
@@ -353,3 +353,11 @@ source = 'elman2014finite, Lemma 1.13, (1.72)–(1.73), native Sobolev classes'
 [[node]]
 id = 'poissonRectangle_poincare_mean_zero'
 source = 'elman2014finite, Remark 1.25, longest-side mean-zero Poincaré inequality'
+
+[[node]]
+id = "PoissonRectangle.size_sq_eq_area_mul_aspect"
+source = "elman2014finite, §1.5.2 and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangle_pullback_gradientSq_le"
+source = "elman2014finite, §1.5.2 and Proposition 1.29"
