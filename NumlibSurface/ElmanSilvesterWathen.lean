@@ -62,6 +62,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter10.TimeAccuracy
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.PerturbationEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
@@ -173,6 +174,8 @@ The temporal discretization gives the split stages and their scalar diffusion st
 continuous and midpoint energy balances under convection cancellation, and convergence
 to a steady heat lift under the mixed energy assumptions. The endpoint trapezoidal,
 variable-step AB2 integration, averaging, and step-size identities are also proved.
+Endpoint trapezoidal accuracy includes the extrapolated wind, weak momentum defects,
+and an accumulated bound for fixed dissipative linear problems.
 The fully discrete Oseen step gives the mass and lift contributions, the saddle
 factorization, and small-step Schur limits for exact and modeled pressure blocks.
 Chapter 11 gives the dimensional and scaled Boussinesq equations, rectangular
@@ -228,7 +231,7 @@ GMRES bound for exact invertible block preconditioning.
 | §9.3 Solvers and performance | `Chapter09.Section03` | Pressure gauge, GMRES, and SIMPLE |
 | §9.4 Nonlinear iteration | `Chapter09.Section04` | Inexact Newton and relaxation |
 | §10.1 Reference problems | `Chapter10.Section01` | Unsteady models, ramps, circulation, and weak transfer |
-| §10.2 Temporal discretization | `Chapter10.Section02` | Split stages, energy, and TR–AB2 |
+| §10.2 Temporal discretization | `Chapter10.Section02`, `Chapter10.TimeAccuracy` | Split stages, energy, and TR accuracy |
 | §10.3 Iterative solvers | `Chapter10.Section03` | Oseen blocks and mass limits |
 | §11.1 Reference problems | `Chapter11.Section01` | Boussinesq scaling, cavity traces and profiles |
 | §11.2 Weak and discrete formulations | `Chapter11.Section02` | Physical Green identities and coupled steps |

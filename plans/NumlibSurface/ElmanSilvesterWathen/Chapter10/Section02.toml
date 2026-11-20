@@ -221,13 +221,6 @@ id = 'midpoint_energy_strict_of_velocity_change'
 source = 'elman2014finite, after (10.30)'
 
 [[node]]
-id = 'endpoint_tr_extrapolation_error'
-kind = 'theorem'
-desc = '''For twice continuously differentiable velocity curves with bounded adjacent step ratios, bound the extrapolated wind defect in (10.31) by order two. Under a corresponding first-order bound on both endpoint changes, bound the difference between endpoint and midpoint convection in the rate equation by order two.'''
-source = 'elman2014finite, (10.31) and after (10.33)'
-deps = ['equation_10_31', 'endpoint_tr_midpoint_convection']
-
-[[node]]
 id = 'trAb2Predictor_integrates_affine_rate'
 source = 'elman2014finite, before (10.37)'
 

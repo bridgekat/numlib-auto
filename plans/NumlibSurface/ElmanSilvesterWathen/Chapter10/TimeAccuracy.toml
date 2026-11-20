@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter10"
+
+[[node]]
+id = 'endpoint_tr_extrapolation_error'
+source = 'elman2014finite, Eq. (10.31)'
+
+[[node]]
+id = 'endpoint_tr_midpoint_convection_error'
+source = 'elman2014finite, §10.2.3, text after (10.33)'
+
+[[node]]
+id = 'trapezoidStepDefect'
+source = 'elman2014finite, §10.2.3, before (10.32)'
+
+[[node]]
+id = 'trapezoidStepDefect_le'
+source = 'elman2014finite, §10.2.3, local trapezoidal error'
+
+[[node]]
+id = 'trapezoidRateDefect_le'
+source = 'elman2014finite, Eq. (10.32)'
+
+[[node]]
+id = 'endpoint_tr_extrapolated_momentum_defect'
+source = 'elman2014finite, Eqs. (10.31)–(10.32)'
+
+[[node]]
+id = 'trapezoidLinear_accumulated_error'
+source = 'elman2014finite, §10.2.3, linear semidiscrete case'
