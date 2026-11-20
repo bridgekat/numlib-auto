@@ -75,6 +75,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.TimeAccuracy
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.ThetaAccuracy
+import NumlibSurface.ElmanSilvesterWathen.Chapter10.UnsteadyEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.PerturbationEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
@@ -187,8 +188,10 @@ residual stopping rule, and local inexact Newton convergence. The chapter discus
 gives Vanka patches, the distributive change of variables, and augmented block algebra.
 Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped reference data.
 The temporal discretization gives the split stages and their scalar diffusion stability,
-continuous and midpoint energy balances under convection cancellation, and convergence
-to a steady heat lift under the mixed energy assumptions. The endpoint trapezoidal,
+convergence to a steady heat lift under the mixed energy assumptions. For
+homogeneous Dirichlet velocity, Sobolev convection cancels in the continuous
+and Simo–Armero energy balances. The finite-energy class and the physical disk
+trace give a concrete realization of the homogeneous case. The endpoint trapezoidal,
 variable-step AB2 integration, averaging, and step-size identities are also proved.
 Endpoint trapezoidal accuracy includes the extrapolated wind, weak momentum defects,
 and an accumulated bound for fixed dissipative linear problems. The implicit
@@ -252,6 +255,7 @@ GMRES bound for exact invertible block preconditioning.
 | §9.4 Nonlinear iteration | `Chapter09.Section04`, `Chapter09.AugmentedGradDiv` | Inexact Newton, relaxation, and grad–div augmentation |
 | §10.1 Reference problems | `Chapter10.Section01` | Unsteady models, ramps, circulation, and weak transfer |
 | §10.2 Temporal discretization | `Chapter10.Section02`, `Chapter10.TimeAccuracy`, `Chapter10.ThetaAccuracy` | Split stages, energy, and temporal accuracy |
+| §10.2 Kinetic energy | `Chapter10.UnsteadyEnergy` | No-slip Sobolev convection and the energy class |
 | §10.3 Iterative solvers | `Chapter10.Section03` | Oseen blocks and mass limits |
 | §11.1 Reference problems | `Chapter11.Section01` | Boussinesq scaling, cavity traces and profiles |
 | §11.2 Weak and discrete formulations | `Chapter11.Section02` | Physical Green identities and coupled steps |
@@ -450,8 +454,8 @@ GMRES bound for exact invertible block preconditioning.
   the assembled gauge pressure-operator hypotheses, PCD spectral bounds, and iterative
   experiments are pending.
 * **Chapter 10.** Obstacle-domain traces and Sobolev regularity for the reference domains,
-  existence, Sobolev convection cancellation, and temporal and spatial approximation
-  analysis remain pending.
+  existence, open-boundary Sobolev kinetic fluxes, and global temporal and spatial
+  approximation analysis remain pending.
 * **Chapter 11.** Concrete conforming cavity spaces and pressure blocks,
   discrete stability, and periodic
   branches are pending.

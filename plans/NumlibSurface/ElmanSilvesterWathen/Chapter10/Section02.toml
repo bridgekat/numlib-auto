@@ -196,18 +196,6 @@ id = 'glowinski_diffusion_test_factor'
 source = 'elman2014finite, §10.2.2, discussion after Algorithm 10.2'
 
 
-[[node]]
-id = 'kineticEnergy_weak_solution_class'
-kind = 'definition'
-desc = '''For homogeneous all-Dirichlet data, specify the finite-energy spatial class $L^\infty(0,\tau;L^2)^d\cap L^2(0,\tau;H^1_0)^d$ and a divergence-free $L^2$ initial condition.'''
-source = 'elman2014finite, after (10.12)'
-
-[[node]]
-id = 'unsteady_convection_cancellation'
-kind = 'theorem'
-desc = '''Derive the zero-convection pairing for solenoidal Sobolev wind and a homogeneous all-Dirichlet Sobolev test, then apply it to (10.11) and to the extrapolated wind in (10.29). For open boundaries identify the extra kinetic flux.'''
-source = 'elman2014finite, (10.11) and (10.29)'
-deps = ['equation_10_11', 'equation_10_29']
 
 [[node]]
 id = 'midpoint_energy_strict_of_velocity_change'

@@ -1,0 +1,89 @@
+namespace = "ElmanSilvesterWathen.Chapter10"
+
+[[node]]
+id = 'DistributionallySolenoidal'
+source = 'elman2014finite, after (10.12), distributional divergence of spatial L² initial data'
+
+[[node]]
+id = 'integrable_velocityL2_testDerivative'
+source = 'elman2014finite, after (10.12), compactly supported gradients paired with initial data'
+
+[[node]]
+id = 'kineticEnergy_weak_solution_class'
+source = 'elman2014finite, after (10.12), Bochner finite-energy class with zero trace'
+
+[[node]]
+id = 'kineticEnergy_weak_solution_class.dissipation_integrable'
+source = 'elman2014finite, (10.12), time integrability of viscous dissipation'
+
+[[node]]
+id = 'distributionallySolenoidal_velocityToL2'
+source = 'elman2014finite, (10.10), continuity equation implies zero distributional divergence'
+
+[[node]]
+id = 'unsteady_convection_cancellation'
+source = 'elman2014finite, (10.11) and (10.29), Sobolev convection cancellation'
+
+[[node]]
+id = 'kineticEnergy_weak_solution_class.convection_eq_zero_ae'
+source = 'elman2014finite, (10.11), almost-everywhere time cancellation'
+
+[[node]]
+id = 'fullTrace_eq_zero_of_memH1Zero'
+source = 'elman2014finite, (10.9)–(10.11), physical full trace of homogeneous velocities'
+
+[[node]]
+id = 'equation_10_11_of_noSlip'
+source = 'elman2014finite, (10.11), energy derivative with ordinary convection'
+
+[[node]]
+id = 'equation_10_29_simoArmero_noSlip'
+source = 'elman2014finite, (10.29), cancellation for the extrapolated Sobolev wind'
+
+[[node]]
+id = 'classical_kinetic_convection_boundary_flux'
+source = 'elman2014finite, (10.11), (10.29) and Problem 8.2, smooth outward kinetic flux'
+
+[[node]]
+id = 'unsteadyUnitDisk'
+source = 'elman2014finite, §10.2, concrete homogeneous Dirichlet enclosure'
+
+[[node]]
+id = 'unsteadyUnitDiskEmbedding'
+source = 'elman2014finite, §10.2, convection embedding on the disk'
+
+[[node]]
+id = 'unsteadyUnitDiskTrace'
+source = 'elman2014finite, §10.2, physical full boundary trace on the disk'
+
+[[node]]
+id = 'unsteadyUnitDiskTrace_eq_zero_iff'
+source = 'elman2014finite, §10.2, no slip on the disk'
+
+[[node]]
+id = 'unsteadyUnitDisk_convection_cancellation'
+source = 'elman2014finite, (10.11) and (10.29), cancellation on the physical disk'
+
+[[node]]
+id = 'kineticEnergy_weak_solution_class_disk_iff'
+source = 'elman2014finite, after (10.12), physical disk finite-energy class'
+
+[[node]]
+id = 'equation_10_11_on_unitDisk'
+source = 'elman2014finite, (10.11), continuous energy derivative on the physical disk'
+
+[[node]]
+id = 'equation_10_29_simoArmero_on_unitDisk'
+source = 'elman2014finite, (10.29), Simo–Armero energy balance on the physical disk'
+
+[[node]]
+id = 'unsteady_sobolev_kinetic_flux'
+kind = 'theorem'
+source = 'elman2014finite, (10.11), (10.29) and Problem 8.2, open-boundary Sobolev flux'
+desc = '''
+For a Sobolev wind and velocity on a domain with physical boundary trace, establish
+the integrability and Green identity of the kinetic transport product. Give the
+outward half-flux term for zero weak divergence without imposing zero velocity
+trace on the open part. State the required spatial and boundary exponents.
+'''
+deps = ["classical_kinetic_convection_boundary_flux", "unsteady_convection_cancellation"]
