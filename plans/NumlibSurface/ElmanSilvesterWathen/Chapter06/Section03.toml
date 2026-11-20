@@ -286,13 +286,6 @@ id = 'streamlineDiffusion_crossTerm_abs_le'
 source = 'elman2014finite, Problem 6.5, bound preceding (6.89)'
 
 [[node]]
-id = 'streamlineDiffusionNorm_norm_laws'
-kind = 'theorem'
-desc = '''Obtain scalar homogeneity and the triangle inequality by writing the streamline energy norm as the norm of the product of the scaled gradient and cell derivative maps. With a homogeneous test space satisfying the Poincaré estimate, combine these laws with the proved point-separation result.'''
-source = 'elman2014finite, (6.42)'
-deps = ['streamlineDiffusionNorm_eq_zero_iff']
-
-[[node]]
 id = "intervalBubble_solves"
 source = 'elman2014finite, (6.45), Problem 6.1'
 

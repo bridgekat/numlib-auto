@@ -57,6 +57,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section03
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineNorm
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineError
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section05
