@@ -3,8 +3,10 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Matrix.Assembly
+import Numlib.LinearAlgebra.Matrix.SaddlePoint.BlockSolve
 import Numlib.Multigrid.ResidualCycle
 import Numlib.Nonlinear.Newton
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 
 /-!
@@ -19,12 +21,14 @@ solve can use a tolerance proportional to the current nonlinear residual.
 
 * **Equation (9.73)** (reading). The guaranteed local order under residual-power
   forcing is the minimum of two and one plus the forcing exponent.
+* **Equation (9.75)** (correction). Evaluating the nonlinear residual uses the
+  Picard block at the current velocity. The additional Newton block would
+  subtract the derivative of the wind applied to that velocity.
 
 ## Not formalized
 
-* The discrete correction system and its GMRES stopping criterion remain pending.
 * The small-commutator estimate for distributive relaxation, the augmented
-  formulation, and mesh-uniform Vanka smoothing remain pending.
+  Schur inverse and weak grad–div identification, and mesh-uniform Vanka smoothing remain pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter09
@@ -167,6 +171,26 @@ theorem distributiveRelaxationTransform_mul (F : Matrix n n ℝ) (B : Matrix m n
       fromBlocks F (F * Bᵀ - Bᵀ * Fp) B (B * Bᵀ) := by
   simp [navierStokesSystemMatrix, distributiveRelaxationTransform, fromBlocks_multiply,
     sub_eq_add_neg]
+
+
+omit [DecidableEq n] in
+/-- The augmented and original saddle systems of [elman2014finite], around
+(9.80), have the same solutions. The velocity right-hand side changes by
+the same multiple of the pressure load used to augment the velocity block. -/
+theorem augmentedNavierStokes_iff [DecidableEq m] (F : Matrix n n ℝ) (B : Matrix m n ℝ)
+    (T : Matrix m m ℝ) (γ : ℝ) (u f : n → ℝ) (p g : m → ℝ) :
+    navierStokesSystemMatrix (F + γ • (Bᵀ * T⁻¹ * B)) B 0 *ᵥ Sum.elim u p =
+      Sum.elim (f + γ • ((Bᵀ * T⁻¹) *ᵥ g)) g ↔
+    navierStokesSystemMatrix F B 0 *ᵥ Sum.elim u p = Sum.elim f g := by
+  simpa only [navierStokesSystemMatrix, neg_zero, Matrix.mul_smul, Matrix.smul_mul,
+    Matrix.smul_mulVec] using
+    (Matrix.fromBlocks_transpose_zero_augment_iff (A := F) B (γ • T⁻¹) u p f g)
+
+/-- **Equation (9.80)** of [elman2014finite]. With invertible augmented
+velocity block, the pressure target is its Schur complement. -/
+noncomputable def augmentedNavierStokesSchurComplement [DecidableEq m]
+    (F : Matrix n n ℝ) (B : Matrix m n ℝ) (T : Matrix m m ℝ) (γ : ℝ) : Matrix m m ℝ :=
+  navierStokesSchurComplement (F + γ • (Bᵀ * T⁻¹ * B)) B 0
 
 end Distributive
 
@@ -347,5 +371,92 @@ noncomputable def navierStokesInexactNewtonForcing (residual : Y) : ℝ :=
   (1 / 100 : ℝ) * ‖residual‖
 
 end InexactNewton
+
+section DiscreteNewton
+
+open Chapter03 Chapter08 TopologicalSpace
+
+variable {d : ℕ} (Ω : Opens (FlowSpace d)) (E : NavierStokesL4Embedding Ω)
+variable {X : Submodule ℝ (StokesVelocity Ω)} {Q : Submodule ℝ (StokesPressure Ω)}
+variable {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
+
+/-- **Equation (9.74)** of [elman2014finite]. The unstabilized Galerkin
+Newton block acts on an increment about the current, possibly lifted velocity. -/
+theorem equation_9_74 (φ : Module.Basis n ℝ X) (ψ : Module.Basis m ℝ Q)
+    (load : StokesVelocity Ω →L[ℝ] ℝ) (ν : ℝ) (u : StokesVelocity Ω) (p : StokesPressure Ω)
+    (du : n → ℝ) (dp : m → ℝ) :
+    IsDiscreteNavierStokesNewtonCorrection Ω E load ν u p
+      (φ.equivFun.symm du) (ψ.equivFun.symm dp) ↔
+    let F := ν • mixedStokesStiffness Ω φ + vectorConvectionMatrix Ω E φ u +
+      newtonDerivativeMatrix Ω E φ u
+    let B := mixedStokesDivergence Ω φ ψ
+    (navierStokesSystemMatrix F B 0).toEuclideanLin (WithLp.toLp 2 (Sum.elim du dp)) =
+      WithLp.toLp 2 (discreteNavierStokesResidual Ω E φ ψ load ν u p) := by
+  simp only [navierStokesSystemMatrix, neg_zero, toEuclideanLin_toLp,
+    (WithLp.toLp_injective 2).eq_iff]
+  exact equation_8_41 Ω E φ ψ load ν u p du dp
+
+/-- The Galerkin coefficient derivative from §8.3 in the Euclidean spaces
+used by the linear residual criterion. The essential lift is held fixed. -/
+theorem navierStokesNewton_hasFDerivAt (φ : Module.Basis n ℝ X) (ψ : Module.Basis m ℝ Q)
+    (load : StokesVelocity Ω →L[ℝ] ℝ) (ν : ℝ) (lift : StokesVelocity Ω)
+    (x : EuclideanSpace ℝ (n ⊕ m)) :
+    let u := lift + (φ.equivFun.symm (x.ofLp ∘ Sum.inl) : StokesVelocity Ω)
+    let F := ν • mixedStokesStiffness Ω φ + vectorConvectionMatrix Ω E φ u +
+      newtonDerivativeMatrix Ω E φ u
+    let B := mixedStokesDivergence Ω φ ψ
+    HasFDerivAt (fun y : EuclideanSpace ℝ (n ⊕ m) =>
+      -WithLp.toLp 2 (discreteNavierStokesResidual Ω E φ ψ load ν
+        (lift + (φ.equivFun.symm (y.ofLp ∘ Sum.inl) : StokesVelocity Ω))
+        (ψ.equivFun.symm (y.ofLp ∘ Sum.inr))))
+      (navierStokesSystemMatrix F B 0).toEuclideanLin.toContinuousLinearMap x := by
+  intro u F B
+  let e := PiLp.continuousLinearEquiv 2 ℝ (fun _ : n ⊕ m => ℝ)
+  have h := discreteNavierStokes_hasFDerivAt Ω E φ ψ load ν lift x.ofLp
+  have hcomp := e.symm.toContinuousLinearMap.hasFDerivAt.comp x
+    (h.comp x e.toContinuousLinearMap.hasFDerivAt)
+  apply hcomp.congr_fderiv
+  ext1 z
+  rw [LinearMap.coe_toContinuousLinearMap', navierStokesSystemMatrix, neg_zero]
+  rfl
+
+/-- **Equation (9.75)** of [elman2014finite], with the current Picard block
+in the residual. Evaluating with the Jacobian block instead introduces
+an extra momentum term from the derivative of the wind. -/
+theorem equation_9_75 (F W : Matrix n n ℝ) (B : Matrix m n ℝ)
+    (b : EuclideanSpace ℝ (n ⊕ m)) (u : n → ℝ) (p : m → ℝ) :
+    let x := WithLp.toLp 2 (Sum.elim u p)
+    b - (navierStokesSystemMatrix (F + W) B 0).toEuclideanLin x =
+      (b - (navierStokesSystemMatrix F B 0).toEuclideanLin x) -
+        WithLp.toLp 2 (Sum.elim (W *ᵥ u) (0 : m → ℝ)) := by
+  intro x
+  have hmat : navierStokesSystemMatrix (F + W) B 0 =
+      navierStokesSystemMatrix F B 0 + Matrix.fromBlocks W 0 0 0 := by
+    simp [navierStokesSystemMatrix, Matrix.fromBlocks_add]
+  rw [hmat, map_add, LinearMap.add_apply, ← sub_sub]
+  congr 1
+  simp [x, fromBlocks_mulVec, Sum.elim_comp_inl, Sum.elim_comp_inr]
+
+/-- **Equation (9.76)** of [elman2014finite]. For a right-hand side given by
+the nonlinear residual, the Euclidean residual test on an inner iterate
+is exactly the forcing condition for the corresponding outer update. -/
+theorem equation_9_76 (G : EuclideanSpace ℝ (n ⊕ m) → EuclideanSpace ℝ (n ⊕ m))
+    (J : EuclideanSpace ℝ (n ⊕ m) → Matrix (n ⊕ m) (n ⊕ m) ℝ)
+    (b x correction : EuclideanSpace ℝ (n ⊕ m)) {η : ℝ} (hη : 0 ≤ η) :
+    let residual := b - G x
+    IsInexactNewtonStep (fun z => G z - b)
+      (fun z => (J z).toEuclideanLin.toContinuousLinearMap) x (x + correction) η ↔
+    ‖residual - (J x).toEuclideanLin correction‖ ≤ η * ‖residual‖ := by
+  intro r
+  change (0 ≤ η ∧ ‖(J x).toEuclideanLin ((x + correction) - x) + (G x - b)‖ ≤
+      η * ‖G x - b‖) ↔ _
+  rw [add_sub_cancel_left, and_iff_right hη, norm_sub_rev (G x) b]
+  have hneg : (J x).toEuclideanLin correction + (G x - b) =
+      -(r - (J x).toEuclideanLin correction) := by
+    dsimp only [r]
+    abel
+  rw [hneg, norm_neg]
+
+end DiscreteNewton
 
 end ElmanSilvesterWathen.Chapter09

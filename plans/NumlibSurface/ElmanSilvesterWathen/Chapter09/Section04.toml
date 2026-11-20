@@ -14,12 +14,7 @@ source = 'elman2014finite, Eq. (9.73) and following text'
 
 [[node]]
 id = "equation_9_74"
-kind = "theorem"
-source = 'elman2014finite, Eqs. (9.74)–(9.76)'
-desc = '''
-For the unstabilized matrix system with Picard block F_P(u_k)=νA+N_k, the Jacobian block is F_k=νA+N_k+W_k. Newton solves the Jacobian system on corrections with RHS (f,g)−(F_P(u_k)u_k+Bᵀp_k,Bu_k). The PDF prints F_k rather than F_P in (9.75), subtracting an extra W_k u_k in general. The inner GMRES criterion (9.76) is the norm of RHS minus Jacobian applied to the mth correction, bounded by η_k times RHS norm.
-'''
-deps = ["discreteNavierStokesNonlinearMap", "_root_.ElmanSilvesterWathen.Chapter08.equation_8_41", "IsInexactNewtonStep"]
+source = 'elman2014finite, Eq. (9.74)'
 
 [[node]]
 id = "navierStokesInexactNewtonForcing"
@@ -35,21 +30,11 @@ source = 'elman2014finite, Eq. (9.79) and following text'
 
 [[node]]
 id = "augmentedNavierStokes_iff"
-kind = "theorem"
 source = 'elman2014finite, Chapter 9 discussion, display before Eq. (9.80)'
-desc = '''
-For C=0, invertible pressure mass diagonal T_p and scalar γ, add γBᵀT_p⁻¹ times the pressure equation to the momentum equation. This replaces F by F̂=F+γBᵀT_p⁻¹B and f by f+γBᵀT_p⁻¹g and preserves the solution set. Reuse Matrix.fromBlocks_transpose_zero_augment_iff. The weak grad-div term is +γ(div u,div v), whose strong differential representation has a minus sign before γ∇div u with the outward-normal Green convention. The PDF writes a plus in the strong equation; exact divergence-free solutions satisfy both.
-'''
-deps = ["navierStokesSystemMatrix"]
 
 [[node]]
 id = "augmentedNavierStokesSchurComplement"
-kind = "definition"
 source = 'elman2014finite, Eq. (9.80)'
-desc = '''
-Use F̂=F+γ BᵀT_p⁻¹B and Ŝ=B F̂⁻¹ Bᵀ as velocity and pressure targets for block triangular preconditioning, with T_p=diag Q the pressure mass diagonal. Require invertible F̂ on the velocity space.
-'''
-deps = ["augmentedNavierStokes_iff", "navierStokesBlockTriangular"]
 
 [[node]]
 id = "augmentedNavierStokesSchurComplement_inv"
@@ -112,3 +97,23 @@ deps = ['distributiveRelaxationTransform_mul']
 [[node]]
 id = 'inexactNewton_forcing_converges'
 source = 'elman2014finite, Eq. (9.73) and following text'
+
+
+[[node]]
+id = 'equation_9_75'
+source = 'elman2014finite, Eq. (9.75), corrected nonlinear residual'
+
+[[node]]
+id = 'equation_9_76'
+source = 'elman2014finite, Eq. (9.76)'
+
+[[node]]
+id = 'navierStokesNewton_hasFDerivAt'
+source = 'elman2014finite, Eqs. (8.41) and (9.74)'
+
+[[node]]
+id = 'augmentedNavierStokes_gradDiv'
+kind = 'theorem'
+desc = '''Identify the augmented velocity term with the positive weak grad–div form under the appropriate divergence projection. With sufficient strong regularity, its differential representation has minus the gradient of divergence, in contrast with the plus sign printed in the strong equation.'''
+source = 'elman2014finite, discussion prior to Eq. (9.80)'
+deps = ['augmentedNavierStokes_iff']

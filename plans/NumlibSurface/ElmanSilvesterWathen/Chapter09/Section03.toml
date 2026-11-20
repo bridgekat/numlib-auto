@@ -1,25 +1,12 @@
 namespace = "ElmanSilvesterWathen.Chapter09"
-desc = '''
-Solver setup, PCD spectral bound, consistent singular GMRES and SIMPLE. The performance tables and figure-based trends describe IFISS runs. Reuse Numlib.Krylov.{Arnoldi,Iterate,FullGrade,Singular,Preconditioned}, Numlib.Stationary.{Splitting,SaddleUzawa} where compatible, and pressure gauge and Stokes stability from Chapter 3. Singular.lean gives Krylov range/grade facts and a symmetric consistent-system finish; the nonsymmetric kernel/range criterion is the missing extension. Theorem 9.9 needs the actual finite-element pressure stability and PCD estimate from Loghin–Wathen, beyond block spectral algebra.
-'''
 
 [[node]]
 id = "discreteNavierStokesNonlinearMap"
-kind = "definition"
 source = 'elman2014finite, Eq. (9.61)'
-desc = '''
-Define G(u,p)=(F_P(u)u+Bᵀp, Bu−Cp), where F_P(u)=νA+N(u) is the frozen Picard block. For nonhomogeneous data, represent a fixed lift in the residual before taking its derivative. A generic right-hand side is (f,g).
-'''
-deps = ["_root_.ElmanSilvesterWathen.Chapter08.vectorConvectionMatrix", "navierStokesSystemMatrix"]
 
 [[node]]
 id = "navierStokesRelativeStopping"
-kind = "definition"
 source = 'elman2014finite, Eq. (9.62) and preceding/following text'
-desc = '''
-Start nonlinear iteration at the corresponding discrete Stokes solution (drop convection). The reported nonlinear criterion is ‖(f,g)−G(u_m,p_m)‖≤10⁻⁵‖(f,g)‖. The reported linear correction starts at zero and stops at ‖r_k‖≤10⁻⁶‖s_m‖, where s_m is the nonlinear residual.
-'''
-deps = ["discreteNavierStokesNonlinearMap"]
 
 [[node]]
 id = "idealNavierStokesBlockSolve"
@@ -41,29 +28,15 @@ deps = ["pressureConvectionDiffusionPreconditioner", "equation_9_8_spectrum"]
 
 [[node]]
 id = "equation_9_64"
-kind = "theorem"
 source = 'elman2014finite, Eqs. (9.64)–(9.65)'
-desc = '''
-For an invertible M_F and pressure inverse action J (possibly restricted or zero-extended), the right-preconditioned map is [FM_F⁻¹,(FM_F⁻¹−I)BᵀJ; BM_F⁻¹,(BM_F⁻¹Bᵀ+C)J]. If Bᵀ1=0 and Cᵀ1=0, the range lies in U×1⊥. For consistent right-hand side, r₀ is in this subspace and every Krylov/Arnoldi vector belongs to it.
-'''
-deps = ["navierStokesBlockTriangular", "navierStokesSystemMatrix"]
 
 [[node]]
 id = "theorem_9_10"
-kind = "theorem"
 source = 'elman2014finite, Theorem 9.10'
-desc = '''
-For a finite-dimensional rank-deficient square real matrix H and consistent Hx=b, if ker H∩range H={0}, exact unrestarted GMRES for any x₀ attains a solution before any unsuccessful breakdown. If r₀≠0, its Krylov subspaces lie in range H; at the grade the space is invariant and H is injective and hence onto that space. Apply residual optimality, and show any first Arnoldi zero subdiagonal at the grade is a happy termination. For r₀=0 terminate immediately.
-'''
 
 [[node]]
 id = "constantPressureOrthogonalProjection"
-kind = "definition"
 source = 'elman2014finite, Eq. (9.66)'
-desc = '''
-For nonzero pressure constant coefficient vector 1, P₁=I−11ᵀ/(1ᵀ1), the Euclidean projector onto 1⊥. In a nonnodal pressure basis use the actual coefficient vector of the constant mode. Define PCD action for q∈1⊥ by (A_p|_{1⊥})⁻¹P₁F_p Q⁻¹q, and extend by zero on the constant line; a pressure-coordinate gauge distinct from integral mean-zero is permitted.
-'''
-deps = ["pressureConvectionDiffusionPreconditioner"]
 
 [[node]]
 id = "enclosedFlow_schur_isomorphism"
@@ -85,18 +58,51 @@ deps = ["theorem_9_10", "equation_9_64", "constantPressureOrthogonalProjection",
 
 [[node]]
 id = "simpleBlockSplitting"
-kind = "definition"
 source = 'elman2014finite, Eq. (9.70)'
-desc = '''
-For C=0 choose velocity approximants M_F,Fhat (usually Fhat=diag F) and H=B Fhat⁻¹Bᵀ. The SIMPLE approximate factorization is [M_F,0;B,−H][I,Fhat⁻¹Bᵀ;0,I]. Require invertible factors or restrict pressure to its gauge.
-'''
-deps = ["navierStokesSystemMatrix"]
 
 [[node]]
 id = "simpleRelaxedIteration"
-kind = "definition"
 source = 'elman2014finite, §9.3.6, displays following Eq. (9.70)'
-desc = '''
-With factorization L U and nonzero relaxation ω_u,ω_p, compute correction d=U⁻¹L⁻¹(b−Kx) and x⁺=x+diag(ω_u I,ω_p I)d. Equivalently the stationary splitting is with M=L U diag(ω_u⁻¹I,ω_p⁻¹I). The same splitting inverse can be used in a Krylov method. Prove the equivalence algebraically.
-'''
-deps = ["simpleBlockSplitting"]
+
+
+[[node]]
+id = 'equation_9_62'
+source = 'elman2014finite, Eq. (9.62)'
+
+[[node]]
+id = 'discreteStokesInitialIterate_solves'
+source = 'elman2014finite, text prior to Eq. (9.62)'
+
+[[node]]
+id = 'navierStokesLinearCorrectionStopping'
+source = 'elman2014finite, text following Eq. (9.62)'
+
+[[node]]
+id = 'equation_9_65_arnoldi'
+source = 'elman2014finite, Eqs. (9.64)–(9.65)'
+
+[[node]]
+id = 'theorem_9_10_happy_breakdown'
+source = 'elman2014finite, Theorem 9.10'
+
+[[node]]
+id = 'constantPressureOrthogonalProjection_gauge'
+source = 'elman2014finite, Eq. (9.66)'
+
+[[node]]
+id = 'simpleRelaxedIteration_eq_residualCorrection'
+source = 'elman2014finite, displays following Eq. (9.70)'
+
+[[node]]
+id = 'discreteNavierStokesNonlinearMap_eq_assembled_residual'
+kind = 'theorem'
+desc = '''Identify the generic Picard coefficient map in (9.61) with the Chapter 8 assembled nonlinear residual, including the essential lift terms and the contribution of the stabilized pressure block.'''
+source = 'elman2014finite, Eq. (9.61) and (8.44)–(8.50)'
+deps = ['discreteNavierStokesNonlinearMap']
+
+[[node]]
+id = 'pcd_inverse_on_enclosed_pressure_gauge'
+kind = 'definition'
+desc = '''Apply the inverse of the pressure Laplacian restricted to the constant-mode orthogonal complement to the projected pressure convection–diffusion load. Extend the inverse action by zero to the constant line and verify invertibility on the gauge under the appropriate factor assumptions.'''
+source = 'elman2014finite, Eq. (9.66) and surrounding text'
+deps = ['constantPressureOrthogonalProjection', 'pressureConvectionDiffusionPreconditioner']

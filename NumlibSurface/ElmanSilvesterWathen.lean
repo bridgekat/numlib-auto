@@ -33,6 +33,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
@@ -90,9 +91,11 @@ convection form, and the boundary flux identity for smooth fields. The Galerkin 
 gives Oseen and Newton linearizations and the coefficient Jacobian. Chapter 9 gives block
 factorizations, spectral bounds, exact-preconditioner iteration counts, and the
 comparison of physical GMRES iterates. The pressure Schur approximations include the exact
-commutator defect and the weighted column minimization for the least-squares formula. The nonlinear analysis gives local inexact
-Newton convergence. The chapter discussion gives Vanka patches and the distributive change
-of variables.
+commutator defect and weighted column minimization for the least-squares formula.
+The solver analysis gives the pressure gauge, compatible singular GMRES termination,
+and the SIMPLE splitting. The nonlinear analysis gives the Galerkin correction system,
+residual stopping rule, and local inexact Newton convergence. The chapter discussion
+gives Vanka patches, the distributive change of variables, and augmented block algebra.
 Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped reference data.
 The temporal discretization defines the split stages, proves continuous and midpoint
 energy balances under convection cancellation, and gives the endpoint trapezoidal,
@@ -138,6 +141,7 @@ laterally heated equilibrium.
 | §8.3 Galerkin approximation | `Chapter08.Section03` | Oseen and Newton assembly |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
 | §9.2 Schur approximations | `Chapter09.Section02` | Pressure stencils and commutators |
+| §9.3 Solvers and performance | `Chapter09.Section03` | Pressure gauge, GMRES, and SIMPLE |
 | §9.4 Nonlinear iteration | `Chapter09.Section04` | Inexact Newton and relaxation |
 | §10.1 Reference problems | `Chapter10.Section01` | Unsteady models, ramps, circulation |
 | §10.2 Temporal discretization | `Chapter10.Section02` | Split stages, energy, and TR–AB2 |
@@ -243,6 +247,9 @@ laterally heated equilibrium.
   eigenvalues are counted with multiplicity across modes.
 * **Equation (9.73)** (correction). Residual-power forcing with exponent $\alpha>0$
   guarantees local order $\min(2,1+\alpha)$.
+* **Equation (9.75)** (correction). The nonlinear residual evaluates the Picard
+  block at the current velocity. The Newton derivative also acts on the increment
+  through the wind slot.
 * **Equations (10.19)–(10.20)** (correction). Both fractional substeps require
   an interior split parameter, since their denominators are nonzero.
 * **Section 10.2.3** (correction). Endpoint trapezoidal and midpoint convection
@@ -287,8 +294,8 @@ laterally heated equilibrium.
 * **Chapter 8.** The step outlet trace regularity, one-sided plate traces, Sobolev
   convection cancellation, small-data well-posedness, and approximation results are pending.
 * **Chapter 9.** Mesh boundary conditions for the pressure models, concrete stabilizers,
-  iterative experiments, and
-  the discrete Newton correction system and GMRES stopping criterion are pending.
+  the pressure-gauged preconditioner, PCD spectral bounds, and iterative experiments
+  are pending.
 * **Chapter 10.** Geometric trace constructions, the unsteady classical-to-weak bridge,
   existence, Sobolev convection cancellation, and temporal and spatial approximation
   analysis remain pending.
