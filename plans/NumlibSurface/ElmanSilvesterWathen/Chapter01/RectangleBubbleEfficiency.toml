@@ -15,3 +15,7 @@ source = "elman2014finite, Proposition 1.29, Eq. (1.111) and Problem 1.30"
 [[node]]
 id = "proposition_1_29_with_oscillation"
 source = "elman2014finite, Proposition 1.29, Eq. (1.111) and Problem 1.30"
+
+[[node]]
+id = 'proposition_1_29'
+source = 'elman2014finite, Proposition 1.29, (1.111), Problem 1.30'

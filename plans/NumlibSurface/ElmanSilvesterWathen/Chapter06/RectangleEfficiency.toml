@@ -1,0 +1,53 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "convectionDiffusionPoissonSource"
+source = "elman2014finite, Eqs. (6.16) and (6.61)"
+
+[[node]]
+id = "convectionDiffusion_weakPoisson"
+source = "elman2014finite, Eqs. (6.16) and (6.60)"
+
+[[node]]
+id = "convectionDiffusionPoissonSource_sub"
+source = "elman2014finite, Eq. (6.66), wind derivative term"
+
+[[node]]
+id = "convectionDiffusionRectangleWindDerivative"
+source = "elman2014finite, Eqs. (6.61) and (6.66)"
+
+[[node]]
+id = "convectionDiffusionRectangleWindDerivative_eq_restrict"
+source = "elman2014finite, Eq. (6.66), local wind derivative"
+
+[[node]]
+id = "convectionDiffusionRectangleResidual"
+source = "elman2014finite, Eq. (6.61)"
+
+[[node]]
+id = "convectionDiffusionRectangleResidual_eq_element"
+source = "elman2014finite, Eq. (6.61)"
+
+[[node]]
+id = "convectionDiffusion_residualIdentity_rectangular"
+source = "elman2014finite, Eqs. (6.60)–(6.62), rectangular cells"
+
+[[node]]
+id = "convectionDiffusionRectangleBubbleCorrection"
+source = "elman2014finite, Eq. (6.64)"
+
+[[node]]
+id = "convectionDiffusionRectangleBubbleCorrection_spec"
+source = "elman2014finite, Eq. (6.64)"
+
+[[node]]
+id = "convectionDiffusionRectangleEstimator"
+source = "elman2014finite, Eqs. (6.63)–(6.64)"
+
+[[node]]
+id = "convectionDiffusionRectangleOscillation"
+source = "elman2014finite, Remark 6.10, Proposition 6.11"
+
+[[node]]
+id = "proposition_6_11"
+source = "elman2014finite, Proposition 6.11, (6.66)"

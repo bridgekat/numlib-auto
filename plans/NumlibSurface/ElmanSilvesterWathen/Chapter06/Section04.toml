@@ -74,16 +74,6 @@ id = "convectionDiffusion_residualIdentity"
 source = 'elman2014finite, (6.60)–(6.62), conforming planar triangulations'
 
 [[node]]
-id = "convectionDiffusion_residualIdentity_rectangular"
-kind = "theorem"
-desc = '''
-Derive the four-edge identity on a conforming rectangular mesh, using the
-rectangle restrictions, shared traces and actual outward normal derivatives.
-'''
-deps = ["convectionDiffusion_residualIdentity"]
-source = 'elman2014finite, (6.61)–(6.62), rectangular cells'
-
-[[node]]
 id = "localConvectionDiffusionEstimator"
 source = '''elman2014finite, (6.63)–(6.64)
 '''
@@ -107,17 +97,6 @@ deps = ['localConvectionDiffusionEstimator']
 id = "remark_6_10"
 source = '''elman2014finite, Remark 6.10
 '''
-
-[[node]]
-id = "proposition_6_11"
-kind = "theorem"
-source = '''
-elman2014finite, Proposition 6.11, (6.66)
-'''
-desc = '''
-Assume ‖w‖∞=1, shape-regular rectangular Q₁ and a Galerkin or SD solution. On the central cell T and its edge-neighbor patch ω_T, η_T≤C(β_{ω_T})[‖∇e‖_{ω_T}+∑_{K⊂ω_T}(h_K/ε)‖w·∇e‖_K+∑_{K⊂ω_T}(h_K/ε)‖R_K−R_K⁰‖_K], with C independent of ε.
-'''
-deps = ["convectionDiffusion_residualIdentity_rectangular", "localConvectionDiffusionEstimator"]
 
 [[node]]
 id = "theorem_6_9_corrected"

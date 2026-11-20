@@ -48,9 +48,11 @@ def elementResidualMeanProjection : L² →ₗ[ℝ] L² :=
 def elementResidualCentering : L² →ₗ[ℝ] L² :=
   LinearMap.id - elementResidualMeanProjection
 
+/-- Centering subtracts the constant function equal to the residual mean. -/
 theorem elementResidualCentering_apply (r : L²) :
     elementResidualCentering r = r - Lp.const 2 μ (elementResidualMean r) := rfl
 
+/-- The centered residual is orthogonal to constant tests. -/
 theorem elementResidualCentering_inner_const (r : L²) (c : ℝ) :
     ⟪elementResidualCentering r, Lp.const 2 μ c⟫_ℝ = 0 := by
   have hr : (elementResidualCentering r : FlowSpace n → ℝ) =ᵐ[μ]
@@ -79,11 +81,13 @@ theorem elementResidual_projection_norm_sq (r : L²) :
   rw [he] at h
   exact h
 
+/-- Centering does not increase the residual norm. -/
 theorem elementResidualCentering_norm_le (r : L²) :
     ‖elementResidualCentering r‖ ≤ ‖r‖ := by
   apply (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
   linarith only [elementResidual_projection_norm_sq r, sq_nonneg ‖elementResidualMeanProjection r‖]
 
+/-- The constant mean part has norm no greater than the original residual. -/
 theorem elementResidualMeanProjection_norm_le (r : L²) :
     ‖elementResidualMeanProjection r‖ ≤ ‖r‖ := by
   apply (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp

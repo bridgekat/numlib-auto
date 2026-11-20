@@ -280,10 +280,6 @@ source = 'elman2014finite, Theorem 1.24, (1.101)'
 deps = ["poissonGalerkinOrthogonality", "remark_1_28"]
 
 [[node]]
-id = 'proposition_1_29'
-source = 'elman2014finite, Proposition 1.29, (1.111), Problem 1.30'
-
-[[node]]
 id = 'poissonCornerFractionalRate'
 kind = 'theorem'
 desc = 'For the harmonic corner model and quasi-uniform conforming rectangular approximation, obtain an upper bound of order h^(2/3−ε) for 0<ε<2/3 from fractional regularity and interpolation. Numerical rates and stretched-mesh results in the tables are separate observations.'

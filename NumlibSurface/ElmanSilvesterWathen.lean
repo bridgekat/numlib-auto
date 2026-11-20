@@ -68,6 +68,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineNorm
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.ResidualProjection
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.RectangleEfficiency
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineError
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
