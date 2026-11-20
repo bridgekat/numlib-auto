@@ -28,6 +28,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 
 /-!
 # Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers*
@@ -73,6 +74,7 @@ comparison of physical GMRES iterates. The pressure Schur approximations include
 commutator defect and the least-squares formula. The nonlinear analysis gives local inexact
 Newton convergence. The chapter discussion gives Vanka patches and the distributive change
 of variables.
+Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped reference data.
 
 ## Contents
 
@@ -103,7 +105,8 @@ of variables.
 | §8.2 Weak formulation | `Chapter08.Section02` | Mixed weak equations and convection |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
 | §9.2 Schur approximations | `Chapter09.Section02` | Pressure stencils and commutators |
-| §9.4 Nonlinear iteration | `Chapter09.Section04` | Inexact Newton, Vanka, and distributive relaxation |
+| §9.4 Nonlinear iteration | `Chapter09.Section04` | Inexact Newton and relaxation |
+| §10.1 Reference problems | `Chapter10.Section01` | Unsteady models, ramps, circulation |
 
 ## Conventions
 
@@ -222,5 +225,7 @@ of variables.
 * **Chapter 9.** Mesh boundary conditions for the pressure models, the weighted
   least-squares minimization argument, concrete stabilizers, iterative experiments, and
   the discrete Newton correction system and GMRES stopping criterion are pending.
-* **Chapters 10 and 11.** The unsteady and buoyancy-driven flow results are pending.
+* **Chapter 10.** Geometric trace constructions, the unsteady classical-to-weak bridge,
+  existence, and temporal and spatial approximation analysis remain pending.
+* **Chapter 11.** The buoyancy-driven flow results are pending.
 -/
