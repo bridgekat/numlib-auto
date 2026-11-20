@@ -2,6 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import Numlib.Analysis.Sobolev.Poincare
 import Numlib.Analysis.Sobolev.Boundary.ContDiffDomain
@@ -24,6 +26,8 @@ discrete essential traces agree and the gradient controls the homogeneous norm.
   gives existence and uniqueness for admissible mixed data. The trace and compact
   inclusion used in the mixed inequality are supplied on bounded $C^1$ domains
   and triangulated polygons without slits.
+* The remark after Lemma 1.5, `ElmanSilvesterWathen.Chapter01.noL2BoundaryTraceBound`,
+  rules out a volume $L^2$ bound for the surface trace, even on restrictions of smooth fields.
 * Definitions 1.8 and 1.9 record the $H^2$ norm and homogeneous $H^2$ regularity.
 
 ## Deviations from the source
@@ -36,8 +40,9 @@ discrete essential traces agree and the gradient controls the homogeneous norm.
 
 ## Not formalized
 
-* Trace and compact inclusion for general bounded Lipschitz domains, the obstruction
-  to an $L^2$-bounded trace, interpolation rates, and a posteriori estimates are pending.
+* Trace and compact inclusion for general bounded Lipschitz domains, the formal
+  counterexample to the printed mixed-boundary constant, interpolation rates, and
+  a posteriori estimates are pending.
 -/
 
 open MeasureTheory Set TopologicalSpace
@@ -109,6 +114,96 @@ theorem lemma_1_5_triangulation {U : Opens (FlowSpace 2)} (T : Triangulation U)
       ‖(T.traceFamily hI).traceL 2 ENNReal.ofNat_ne_top v‖ ≤ C * ‖v‖ :=
   lemma_1_5 (T.traceFamily hI)
 
+private theorem exists_smooth_small_volume_norm_trace_one {B : BoundaryData Ω} (T : B.TraceFamily)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ (f : FlowSpace n → ℝ) (v : H), ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f ∧
+      fn v =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] f ∧
+      ‖fnL ℝ _ 1 2 Ω volume v‖ < ε ∧
+      (T.traceL 2 ENNReal.ofNat_ne_top v : FlowSpace n → ℝ) =ᵐ[B.σ] 1 := by
+  let μ := (volume : Measure (FlowSpace n)).restrict (Ω : Set (FlowSpace n))
+  have hfront : μ (frontier (Ω : Set (FlowSpace n))) = 0 := by
+    rw [Measure.restrict_apply isClosed_frontier.measurableSet, frontier,
+      Ω.isOpen.interior_eq, Set.sdiff_inter_self, measure_empty]
+  obtain ⟨U, hFU, hU, hUμ⟩ := (frontier (Ω : Set (FlowSpace n))).exists_isOpen_lt_of_lt
+    (μ := μ) (ENNReal.ofReal (ε ^ 2)) (by rw [hfront]; positivity)
+  have hcompact : IsCompact (frontier (Ω : Set (FlowSpace n))) :=
+    B.isBounded.isCompact_closure.of_isClosed_subset isClosed_frontier frontier_subset_closure
+  obtain ⟨f, hf, hf₁, hfs, hf01⟩ := hcompact.exists_contDiff_eqOn_one hU hFU
+  have hf' : ContDiff ℝ 1 f := hf.of_le (by simp)
+  have hfH : MemSobolevMultiIndex (EuclideanSpace.basisFun (Fin n) ℝ).toBasis f 1 2 Ω volume :=
+    (hf'.contDiffOn.contDiffOnClosure Ω.isOpen).memSobolevMultiIndex_of_isBounded Ω B.isBounded 2
+  obtain ⟨v, hv⟩ := hfH.exists_sobolevMultiIndex
+  refine ⟨f, v, hf, hv, ?_, (T.traceL_ae_eq 2 ENNReal.ofNat_ne_top v f hv
+    hf.continuous.continuousOn).trans (B.ae_mem_frontier.mono fun x hx => hf₁ hx)⟩
+  have hfsmall : (∫ x, f x ^ 2 ∂μ) ≤ (μ U).toReal := by
+    have hUfin := hUμ.ne_top
+    have hi : Integrable (U.indicator (fun _ : FlowSpace n => (1 : ℝ))) μ :=
+      (integrable_indicator_iff hU.measurableSet).2 (integrableOn_const hUfin)
+    calc
+      (∫ x, f x ^ 2 ∂μ) ≤ ∫ x, U.indicator (fun _ => (1 : ℝ)) x ∂μ := by
+        apply integral_mono_of_nonneg (Filter.Eventually.of_forall fun x => sq_nonneg (f x)) hi
+        exact Filter.Eventually.of_forall fun x => by
+          by_cases hx : x ∈ U
+          · rw [indicator_of_mem hx]
+            nlinarith [(hf01 x).1, (hf01 x).2, mul_nonneg (hf01 x).1 (sub_nonneg.2 (hf01 x).2)]
+          · rw [indicator_of_notMem hx]
+            have hf₀ : f x = 0 := Function.notMem_support.mp
+              (fun hs => hx (hfs (subset_tsupport _ hs)))
+            simp [hf₀]
+      _ = (μ U).toReal := by
+        rw [integral_indicator hU.measurableSet, setIntegral_const]
+        simp [Measure.real]
+  have hnorm : ‖fnL ℝ _ 1 2 Ω volume v‖ ^ 2 = ∫ x, f x ^ 2 ∂μ := by
+    rw [L2.norm_sq_eq_integral_sq]
+    exact integral_congr_ae (hv.mono fun x hx => congrArg (fun a : ℝ => a ^ 2) hx)
+  have hlt : (μ U).toReal < ε ^ 2 := by
+    simpa only [ENNReal.toReal_ofReal (sq_nonneg ε)] using
+      ENNReal.toReal_strict_mono ENNReal.ofReal_ne_top hUμ
+  exact (pow_lt_pow_iff_left₀ (norm_nonneg _) hε.le two_ne_zero).mp
+    (hnorm.le.trans_lt (hfsmall.trans_lt hlt))
+
+/-- The remark after **Lemma 1.5** of [elman2014finite]. A nonzero surface trace
+cannot be bounded by the volume $L^2$ norm, even on restrictions of smooth ambient
+functions. Smooth cutoffs equal to one on the frontier can be supported in open
+neighborhoods of arbitrarily small interior volume. -/
+theorem noL2BoundaryTraceBound {B : BoundaryData Ω} (T : B.TraceFamily) (hσ : B.σ ≠ 0) :
+    ¬ ∃ C : ℝ, ∀ (f : FlowSpace n → ℝ) (v : H), ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f →
+      fn v =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] f →
+      ‖T.traceL 2 ENNReal.ofNat_ne_top v‖ ≤ C * ‖fnL ℝ _ 1 2 Ω volume v‖ := by
+  rintro ⟨C, hC⟩
+  obtain ⟨_, v₀, _, _, _, htrace₀⟩ := exists_smooth_small_volume_norm_trace_one T zero_lt_one
+  let t := T.traceL 2 ENNReal.ofNat_ne_top v₀
+  have ht : 0 < ‖t‖ := by
+    apply norm_pos_iff.mpr
+    intro ht
+    have hzero := Lp.eq_zero_iff_ae_eq_zero.mp ht
+    have : Filter.NeBot (ae B.σ) := ae_neBot.mpr hσ
+    obtain ⟨x, hx⟩ := (htrace₀.symm.trans hzero).exists
+    exact one_ne_zero hx
+  have hd : 0 < |C| + 1 := by positivity
+  obtain ⟨f, v, hf, hv, hsmall, htrace⟩ :=
+    exists_smooth_small_volume_norm_trace_one T (div_pos ht hd)
+  have he : T.traceL 2 ENNReal.ofNat_ne_top v = t := Lp.ext (htrace.trans htrace₀.symm)
+  refine (not_lt_of_ge (hC f v hf hv)) ?_
+  rw [he]
+  calc
+    C * ‖fnL ℝ _ 1 2 Ω volume v‖ ≤ (|C| + 1) * ‖fnL ℝ _ 1 2 Ω volume v‖ :=
+      mul_le_mul_of_nonneg_right ((le_abs_self C).trans (by linarith)) (norm_nonneg _)
+    _ < ‖t‖ := (lt_div_iff₀' hd).mp hsmall
+
+/-- There is no continuous linear map from volume $L^2$ to surface $L^2$ that
+agrees with classical restriction on smooth functions. -/
+theorem noContinuousL2BoundaryTrace {B : BoundaryData Ω} (T : B.TraceFamily) (hσ : B.σ ≠ 0) :
+    ¬ ∃ S : poissonL2 Ω →L[ℝ] Lp ℝ 2 B.σ,
+      ∀ (f : FlowSpace n → ℝ) (v : H), ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f →
+        fn v =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] f →
+        S (fnL ℝ _ 1 2 Ω volume v) = T.traceL 2 ENNReal.ofNat_ne_top v := by
+  rintro ⟨S, hS⟩
+  apply noL2BoundaryTraceBound T hσ
+  refine ⟨‖S‖, fun f v hf hv => ?_⟩
+  rw [← hS f v hf hv]
+  exact S.le_opNorm _
+
 /-- **Definition 1.8** of [elman2014finite]. The squared $H^2$ norm is the squared
 $H^1$ norm plus the sum of squared norms of the weak derivatives with multi-index
 of order two. Each mixed derivative occurs once. -/
@@ -146,6 +241,248 @@ theorem lemma_1_2_dirichlet {Ω : Opens (FlowSpace 2)} {a b : ℝ} (hab : a ≤ 
       (b - a) * gradNorm (u : SobolevEuclidean 2 1 2 Ω) :=
   (SobolevEuclideanZero.norm_fnL_le_of_subset_slab ENNReal.ofNat_ne_top hab hΩ u).trans
     (mul_le_mul_of_nonneg_left (norm_weakDeriv_single_le_gradNorm _ _) (sub_nonneg.mpr hab))
+
+/-! ### Logarithmic cutoff for the mixed-boundary constant -/
+
+section LogarithmicCutoff
+
+open Metric
+open scoped Topology
+
+private theorem radial_inv_sq_integral {a b : ℝ} (ha : 0 < a) (hab : a < b) :
+    (∫ x in {x : FlowSpace 2 | ‖x‖ ∈ Ioo a b}, (‖x‖ ^ 2)⁻¹) =
+      (2 * (volume : Measure (FlowSpace 2)).real (ball 0 1)) * Real.log (b / a) := by
+  have hmeas : MeasurableSet {x : FlowSpace 2 | ‖x‖ ∈ Ioo a b} :=
+    measurable_norm measurableSet_Ioo
+  rw [← integral_indicator hmeas]
+  have e : ({x : FlowSpace 2 | ‖x‖ ∈ Ioo a b}).indicator (fun x => (‖x‖ ^ 2)⁻¹) =
+      fun x => (Ioo a b).indicator (fun r => (r ^ 2)⁻¹) ‖x‖ := by
+    funext x
+    by_cases hx : ‖x‖ ∈ Ioo a b
+    · rw [indicator_of_mem (show x ∈ {x : FlowSpace 2 | ‖x‖ ∈ Ioo a b} from hx),
+        indicator_of_mem hx]
+    · rw [indicator_of_notMem (show x ∉ {x : FlowSpace 2 | ‖x‖ ∈ Ioo a b} from hx),
+        indicator_of_notMem hx]
+  rw [e, integral_fun_norm_addHaar (μ := volume), finrank_euclideanSpace_fin]
+  have hsub : Ioo a b ⊆ Ioi 0 := fun _ hx => ha.trans hx.1
+  have er : (fun y : ℝ => y ^ (2 - 1 : ℕ) • (Ioo a b).indicator (fun r => (r ^ 2)⁻¹) y) =
+      (Ioo a b).indicator (fun r => r⁻¹) := by
+    funext y
+    by_cases hy : y ∈ Ioo a b
+    · have hy0 : y ≠ 0 := (hsub hy).ne'
+      simp only [indicator_of_mem hy, show 2 - 1 = 1 by decide, pow_one, smul_eq_mul]
+      field_simp
+    · simp [indicator_of_notMem hy]
+  rw [er, integral_indicator measurableSet_Ioo, Measure.restrict_restrict measurableSet_Ioo,
+    inter_eq_left.mpr hsub, ← integral_Ioc_eq_integral_Ioo,
+    ← intervalIntegral.integral_of_le hab.le,
+    integral_inv_of_pos ha (ha.trans hab)]
+  norm_num [nsmul_eq_mul, smul_eq_mul, mul_assoc]
+
+/-- The smooth logarithmic profile used for the correction to the mixed case of
+Lemma 1.2. For $t>0$ the transition occurs between radii $e^{-t}$ and $1$. -/
+noncomputable def poissonMixedLogCutoff (t : ℝ) (x : FlowSpace 2) : ℝ :=
+  if x = 0 then 0 else Real.smoothTransition (1 + Real.log (‖x‖ ^ 2) / (2 * t))
+
+/-- The logarithmic cutoff is zero throughout the inner closed ball. -/
+theorem poissonMixedLogCutoff_eq_zero {t : ℝ} (ht : 0 < t) {x : FlowSpace 2}
+    (hx : ‖x‖ ≤ Real.exp (-t)) : poissonMixedLogCutoff t x = 0 := by
+  rw [poissonMixedLogCutoff]
+  split_ifs with h
+  · rfl
+  apply Real.smoothTransition.zero_of_nonpos
+  have hlog := Real.strictMonoOn_log.monotoneOn (show ‖x‖ ∈ Ioi 0 from norm_pos_iff.mpr h)
+    (show Real.exp (-t) ∈ Ioi 0 from Real.exp_pos _) hx
+  rw [Real.log_exp] at hlog
+  rw [Real.log_pow]
+  push_cast
+  have hq : (2 * Real.log ‖x‖) / (2 * t) ≤ -1 :=
+    (div_le_iff₀ (by positivity)).2 (by linarith)
+  linarith
+
+/-- The logarithmic cutoff equals one outside the open unit ball. -/
+theorem poissonMixedLogCutoff_eq_one {t : ℝ} (ht : 0 < t) {x : FlowSpace 2}
+    (hx : 1 ≤ ‖x‖) : poissonMixedLogCutoff t x = 1 := by
+  have hx₀ : x ≠ 0 := by
+    intro h
+    norm_num [h] at hx
+  rw [poissonMixedLogCutoff, ite_eq_right hx₀]
+  apply Real.smoothTransition.one_of_one_le
+  have hlog := Real.log_nonneg hx
+  rw [Real.log_pow]
+  push_cast
+  linarith [show 0 ≤ (2 * Real.log ‖x‖) / (2 * t) by positivity]
+
+/-- The profile is smooth at the origin because it is locally zero there. -/
+theorem poissonMixedLogCutoff_contDiff {t : ℝ} (ht : 0 < t) :
+    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (poissonMixedLogCutoff t) := by
+  rw [contDiff_iff_contDiffAt]
+  intro x
+  by_cases hx : x = 0
+  · subst x
+    apply contDiffAt_const.congr_of_eventuallyEq
+    filter_upwards [ball_mem_nhds (0 : FlowSpace 2) (Real.exp_pos (-t))] with y hy
+    exact poissonMixedLogCutoff_eq_zero ht (mem_ball_zero_iff.mp hy).le
+  · have hlog : ContDiffAt ℝ ((⊤ : ℕ∞) : WithTop ℕ∞)
+        (fun y : FlowSpace 2 => Real.log (‖y‖ ^ 2)) x :=
+      ((show ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (id : FlowSpace 2 → FlowSpace 2) from
+        contDiff_id).norm_sq ℝ |>.contDiffAt).log (pow_ne_zero _ (norm_ne_zero_iff.mpr hx))
+    apply (Real.smoothTransition.contDiff.contDiffAt.comp x
+      (contDiffAt_const.add (hlog.div_const (2 * t)))).congr_of_eventuallyEq
+    filter_upwards [isClosed_singleton.isOpen_compl.mem_nhds
+      (show x ∈ ({0} : Set (FlowSpace 2))ᶜ from hx)] with y hy
+    exact ite_eq_right hy
+
+private theorem transition_deriv_bound : ∃ K : ℝ, 0 < K ∧
+    ∀ s : ℝ, ‖deriv Real.smoothTransition s‖ ≤ K := by
+  have hc : ContDiff ℝ 1 Real.smoothTransition := Real.smoothTransition.contDiff
+  obtain ⟨K, hK⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).exists_bound_of_continuousOn
+    (hc.continuous_deriv le_rfl).continuousOn
+  have hnonneg : 0 ≤ K := (norm_nonneg _).trans (hK 0 (by norm_num))
+  refine ⟨K + 1, by positivity, fun s => ?_⟩
+  rcases lt_or_ge s 0 with hs | hs
+  · have he : Real.smoothTransition =ᶠ[𝓝 s] fun _ => (0 : ℝ) := by
+      filter_upwards [Iio_mem_nhds hs] with y hy using
+        Real.smoothTransition.zero_of_nonpos (mem_Iio.mp hy).le
+    rw [he.deriv_eq, deriv_const, norm_zero]
+    positivity
+  rcases le_or_gt s 1 with hs' | hs'
+  · exact (hK s ⟨hs, hs'⟩).trans (by linarith)
+  · have he : Real.smoothTransition =ᶠ[𝓝 s] fun _ => (1 : ℝ) := by
+      filter_upwards [Ioi_mem_nhds hs'] with y hy using
+        Real.smoothTransition.one_of_one_le (mem_Ioi.mp hy).le
+    rw [he.deriv_eq, deriv_const, norm_zero]
+    positivity
+
+private theorem cutoff_deriv_in_annulus {K t : ℝ} (ht : 0 < t)
+    (hK : ∀ s : ℝ, ‖deriv Real.smoothTransition s‖ ≤ K)
+    {x : FlowSpace 2} (hx : x ≠ 0) :
+    ‖fderiv ℝ (poissonMixedLogCutoff t) x‖ ≤ K / (t * ‖x‖) := by
+  let s := fun y : FlowSpace 2 => 1 + (2 * t)⁻¹ * Real.log (‖y‖ ^ 2)
+  have hn : 0 < ‖x‖ := norm_pos_iff.mpr hx
+  have h₁ : HasFDerivAt (fun y : FlowSpace 2 => ‖y‖ ^ 2) (2 • innerSL ℝ x) x := by
+    simpa using (hasFDerivAt_id x).norm_sq
+  have h₂ : HasFDerivAt s
+      ((2 * t)⁻¹ • (‖x‖ ^ 2)⁻¹ • (2 : ℕ) • innerSL ℝ x) x :=
+    (((h₁.log (pow_ne_zero 2 hn.ne')).const_smul ((2 * t)⁻¹)).const_add 1)
+  have hc : Differentiable ℝ Real.smoothTransition :=
+    (show ContDiff ℝ 1 Real.smoothTransition from Real.smoothTransition.contDiff).differentiable
+      one_ne_zero
+  have h₃ := (hc (s x)).hasDerivAt.comp_hasFDerivAt x h₂
+  have he : poissonMixedLogCutoff t =ᶠ[𝓝 x] Real.smoothTransition ∘ s := by
+    filter_upwards [isClosed_singleton.isOpen_compl.mem_nhds
+      (show x ∈ ({0} : Set (FlowSpace 2))ᶜ from hx)] with y hy
+    simp only [poissonMixedLogCutoff, ite_eq_right (show y ≠ 0 from hy), Function.comp_apply, s,
+      div_eq_inv_mul]
+  rw [(h₃.congr_of_eventuallyEq he).fderiv]
+  simp only [← Nat.cast_smul_eq_nsmul ℝ, Nat.cast_ofNat, norm_smul, Real.norm_eq_abs,
+    abs_of_nonneg (by positivity : 0 ≤ (2 * t)⁻¹),
+    abs_of_nonneg (by positivity : 0 ≤ (‖x‖ ^ 2)⁻¹),
+    abs_of_nonneg (by norm_num : 0 ≤ (2 : ℝ))]
+  have hi : ‖innerSL ℝ x‖ = ‖x‖ := by simp
+  rw [hi]
+  calc
+    _ ≤ K * ((2 * t)⁻¹ * ((‖x‖ ^ 2)⁻¹ * (2 * ‖x‖))) :=
+      mul_le_mul_of_nonneg_right (by simpa only [Real.norm_eq_abs] using hK (s x)) (by positivity)
+    _ = K / (t * ‖x‖) := by field_simp
+
+private theorem cutoff_deriv_bound {K t : ℝ} (ht : 0 < t)
+    (hK : ∀ s : ℝ, ‖deriv Real.smoothTransition s‖ ≤ K) (x : FlowSpace 2) :
+    ‖fderiv ℝ (poissonMixedLogCutoff t) x‖ ≤
+      (Ioo (Real.exp (-(2 * t))) 2).indicator (fun r => K / (t * r)) ‖x‖ := by
+  by_cases hx : ‖x‖ ∈ Ioo (Real.exp (-(2 * t))) 2
+  · rw [indicator_of_mem hx]
+    exact cutoff_deriv_in_annulus ht hK (norm_pos_iff.mp ((Real.exp_pos _).trans hx.1))
+  rw [indicator_of_notMem hx]
+  have hz : fderiv ℝ (poissonMixedLogCutoff t) x = 0 := by
+    rcases le_or_gt ‖x‖ (Real.exp (-(2 * t))) with hinner | hinner
+    · have hr : ‖x‖ < Real.exp (-t) :=
+        hinner.trans_lt (Real.exp_lt_exp.mpr (by linarith))
+      have hlocal : poissonMixedLogCutoff t =ᶠ[𝓝 x] fun _ => (0 : ℝ) := by
+        filter_upwards [isOpen_ball.mem_nhds
+          (show x ∈ ball (0 : FlowSpace 2) (Real.exp (-t)) from mem_ball_zero_iff.mpr hr)]
+          with y hy using poissonMixedLogCutoff_eq_zero ht (mem_ball_zero_iff.mp hy).le
+      rw [hlocal.fderiv_eq]
+      simp
+    · have houter : 2 ≤ ‖x‖ := le_of_not_gt fun hy => hx ⟨hinner, hy⟩
+      have hr : x ∈ {y : FlowSpace 2 | 1 < ‖y‖} := show 1 < ‖x‖ from
+        (by norm_num : (1 : ℝ) < 2).trans_le houter
+      have hlocal : poissonMixedLogCutoff t =ᶠ[𝓝 x] fun _ => (1 : ℝ) := by
+        filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds hr] with y hy
+        exact poissonMixedLogCutoff_eq_one ht (show 1 < ‖y‖ from hy).le
+      rw [hlocal.fderiv_eq]
+      simp
+  simp [hz]
+
+/-- The integral of the squared planar derivative norm of the logarithmic cutoff is at
+most $C/t$ for $t \ge 1$, with $C$ independent of $t$. -/
+theorem exists_poissonMixedLogCutoff_energy_bound :
+    ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 1 ≤ t →
+      Integrable (fun x : FlowSpace 2 => ‖fderiv ℝ (poissonMixedLogCutoff t) x‖ ^ 2) ∧
+      (∫ x : FlowSpace 2, ‖fderiv ℝ (poissonMixedLogCutoff t) x‖ ^ 2) ≤ C / t := by
+  obtain ⟨K, hK₀, hK⟩ := transition_deriv_bound
+  let κ := 2 * (volume : Measure (FlowSpace 2)).real (ball 0 1)
+  have hκ : 0 ≤ κ := by positivity
+  have hlog : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  refine ⟨K ^ 2 * κ * (Real.log 2 + 2) + 1, by positivity, fun t ht => ?_⟩
+  have ht₀ : 0 < t := zero_lt_one.trans_le ht
+  let a := Real.exp (-(2 * t))
+  let A := {x : FlowSpace 2 | ‖x‖ ∈ Ioo a 2}
+  have ha : 0 < a := Real.exp_pos _
+  have ha₂ : a < 2 :=
+    (Real.exp_lt_one_iff.mpr (by linarith : -(2 * t) < 0)).trans (by norm_num)
+  have hAm : MeasurableSet A := measurable_norm measurableSet_Ioo
+  let B := {x : FlowSpace 2 | ‖x‖ ∈ Icc a 2}
+  have hB : IsCompact B :=
+    (isCompact_closedBall (0 : FlowSpace 2) 2).of_isClosed_subset
+      (isClosed_Icc.preimage continuous_norm)
+      (fun _ hx => mem_closedBall_zero_iff.mpr hx.2)
+  have hint : Integrable (A.indicator fun x => (‖x‖ ^ 2)⁻¹) := by
+    apply (integrable_indicator_iff hAm).mpr
+    have hc : ContinuousOn (fun x : FlowSpace 2 => (‖x‖ ^ 2)⁻¹) B :=
+      (continuous_norm.continuousOn.pow 2).inv₀
+        (fun _ hx => pow_ne_zero 2 (ha.trans_le hx.1).ne')
+    exact (hc.integrableOn_compact hB).mono_set (fun _ hx => ⟨hx.1.le, hx.2.le⟩)
+  have hdom (x : FlowSpace 2) :
+      ‖fderiv ℝ (poissonMixedLogCutoff t) x‖ ^ 2 ≤
+        (K / t) ^ 2 * A.indicator (fun x => (‖x‖ ^ 2)⁻¹) x := by
+    have hx := cutoff_deriv_bound ht₀ hK x
+    by_cases hm : x ∈ A
+    · have hm' : ‖x‖ ∈ Ioo a 2 := hm
+      rw [indicator_of_mem hm'] at hx
+      rw [indicator_of_mem hm]
+      convert pow_le_pow_left₀ (norm_nonneg _) hx 2 using 1
+      rw [div_mul_eq_div_div_swap]
+      have hpos : 0 < ‖x‖ := ha.trans hm'.1
+      field_simp
+    · have hm' : ‖x‖ ∉ Ioo a 2 := hm
+      rw [indicator_of_notMem hm'] at hx
+      rw [indicator_of_notMem hm, mul_zero, le_antisymm hx (norm_nonneg _)]
+      simp
+  have hc : ContDiff ℝ 1 (poissonMixedLogCutoff t) :=
+    (poissonMixedLogCutoff_contDiff ht₀).of_le (by simp)
+  have hgrad : Integrable (fun x : FlowSpace 2 => ‖fderiv ℝ (poissonMixedLogCutoff t) x‖ ^ 2) :=
+    (hint.const_mul ((K / t) ^ 2)).mono'
+      (((hc.continuous_fderiv one_ne_zero).norm.pow 2).aestronglyMeasurable)
+      (Filter.Eventually.of_forall fun x => by
+        rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg ‖fderiv ℝ (poissonMixedLogCutoff t) x‖)]
+        exact hdom x)
+  refine ⟨hgrad, ?_⟩
+  calc
+    _ ≤ ∫ x, (K / t) ^ 2 * A.indicator (fun x => (‖x‖ ^ 2)⁻¹) x :=
+      integral_mono_ae hgrad (hint.const_mul _) (Filter.Eventually.of_forall hdom)
+    _ = (K / t) ^ 2 * (κ * (Real.log 2 + 2 * t)) := by
+      rw [integral_const_mul, integral_indicator hAm, radial_inv_sq_integral ha ha₂,
+        Real.log_div (by norm_num) ha.ne', Real.log_exp, sub_neg_eq_add]
+    _ ≤ (K ^ 2 * κ * (Real.log 2 + 2) + 1) / t := by
+      have h := mul_le_mul_of_nonneg_right ht hlog
+      have h' : K ^ 2 * κ * (Real.log 2 + 2 * t) ≤
+          K ^ 2 * κ * ((Real.log 2 + 2) * t) :=
+        mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+      field_simp
+      nlinarith
+
+end LogarithmicCutoff
 
 private theorem eq_zero_of_topSeminorm_eq_zero_of_zero_trace
     {B : BoundaryData Ω} (T : B.TraceFamily) {Γ : Set (FlowSpace n)} (hΓ : B.σ Γ ≠ 0)
@@ -377,5 +714,48 @@ theorem theorem_1_7 [FiniteDimensional ℝ free] (hfree : free ≤ traceD.ker)
     (Metric.infDist_le_dist_of_mem (x := u - lift) (show v - lift ∈ free from hv))
 
 end Error
+
+section LogarithmicCutoffLimits
+
+open Filter Metric
+open scoped Topology
+
+/-- The logarithmic cutoff energy tends to zero as its transition widens
+in logarithmic coordinates. -/
+theorem poissonMixedLogCutoff_energy_tendsto : Tendsto
+    (fun t : ℝ => ∫ x : FlowSpace 2, ‖fderiv ℝ (poissonMixedLogCutoff t) x‖ ^ 2)
+    atTop (𝓝 0) := by
+  obtain ⟨C, _, hC⟩ := exists_poissonMixedLogCutoff_energy_bound
+  refine squeeze_zero' (g := fun t => C / t)
+    (Eventually.of_forall fun t => integral_nonneg fun x => sq_nonneg _) ?_ ?_
+  · exact (eventually_ge_atTop (1 : ℝ)).mono fun t ht => (hC t ht).2
+  · simpa [div_eq_mul_inv] using
+      (tendsto_inv_atTop_zero : Tendsto (fun t : ℝ => t⁻¹) atTop (𝓝 0)).const_mul C
+
+/-- In the unit disk, the cutoff centered at the unit boundary point $z$
+equals one on a fixed interior ball. -/
+theorem poissonMixedLogCutoff_eq_one_on_interiorBall {z : FlowSpace 2} (hz : ‖z‖ = 1)
+    {t : ℝ} (ht : 0 < t) :
+    ∀ x ∈ Metric.ball ((-(1 / 2) : ℝ) • z) (1 / 4),
+      x ∈ Metric.ball 0 1 ∧ poissonMixedLogCutoff t (x - z) = 1 := by
+  let y := (-(1 / 2) : ℝ) • z
+  intro x hx
+  have hd : ‖x - y‖ < 1 / 4 := by simpa only [mem_ball, dist_eq_norm] using hx
+  have hy : ‖y‖ = 1 / 2 := by norm_num [y, norm_smul, hz]
+  have hyz : ‖y - z‖ = 3 / 2 := by
+    have he : y - z = (-(3 / 2) : ℝ) • z := by
+      dsimp [y]
+      module
+    rw [he, norm_smul, hz]
+    norm_num
+  have hx1 : ‖x‖ ≤ ‖x - y‖ + ‖y‖ := calc
+    _ = ‖(x - y) + y‖ := by rw [sub_add_cancel]
+    _ ≤ _ := norm_add_le _ _
+  have hx2 : ‖y - z‖ ≤ ‖x - y‖ + ‖x - z‖ := calc
+    _ = ‖(y - x) + (x - z)‖ := by congr 1; abel
+    _ ≤ _ := (norm_add_le _ _).trans_eq (by rw [norm_sub_rev y x])
+  exact ⟨mem_ball_zero_iff.mpr (by linarith), poissonMixedLogCutoff_eq_one ht (by linarith)⟩
+
+end LogarithmicCutoffLimits
 
 end ElmanSilvesterWathen.Chapter01

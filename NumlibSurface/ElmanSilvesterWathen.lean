@@ -136,6 +136,8 @@ and the distributive change of variables.
 * **Lemma 1.2** (correction). The mixed Poincaré–Friedrichs constant depends on both
   the domain and the essential boundary part. The abstract compact inclusion and trace
   hypotheses are proved for bounded $C^1$ domains and triangulated polygons without slits.
+* **Lemma 1.5** (reading). The trace estimate uses the $H^1$ norm. Smooth boundary
+  cutoffs rule out a bounded extension of classical restriction from $L^2(\Omega)$.
 * **Algorithm 2.1** (reading). The sequence is constant after exact convergence.
 * **Equation (2.11)** (reading). The relative error is zero for an exact initial iterate by
   total division. The spectral bound uses an infimum.
