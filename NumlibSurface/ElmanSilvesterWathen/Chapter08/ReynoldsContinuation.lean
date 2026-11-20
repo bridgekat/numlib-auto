@@ -4,6 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
 
+/-!
+# Reynolds-number continuation
+
+A nearby solution on a continuous branch supplies a Newton starting pair
+at a nonsingular parameter. The pressure corrections use a fixed gauge.
+-/
+
 open Filter MeasureTheory TopologicalSpace
 open scoped Topology
 
@@ -19,8 +26,8 @@ local notation "V₀" => homogeneousVelocitySpace Ω traceD
 local notation "X" => V₀ × Q
 local notation "Y" => (V₀ →L[ℝ] ℝ) × (Q →L[ℝ] ℝ)
 
--- Allow the Newton chart and mixed derivative to elaborate at the selected viscosity.
 set_option maxHeartbeats 1200000 in
+-- Allow the Newton chart and mixed derivative to elaborate at the selected viscosity.
 /-- Reynolds-number continuation in §8.5 of [elman2014finite]. At a
 nonsingular solution of a continuous branch, any sufficiently close
 branch solution is a starting pair for the quadratically convergent

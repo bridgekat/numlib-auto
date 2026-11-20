@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter10"
+
+[[node]]
+id = "tr_averaged_boundary_trace"
+source = "elman2014finite, §10.3, p. 434, footnote 8"
+
+[[node]]
+id = "tr_averaged_trace_reset"
+source = "elman2014finite, §10.3, p. 434, footnote 8"
+
+[[node]]
+id = "tr_averaged_reset_next_divergence_iff"
+source = "elman2014finite, §10.3, p. 434, mass conservation after averaging and Eq. (10.41)"

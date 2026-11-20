@@ -4,6 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.ImplicitContDiff
 
+/-!
+# Local pseudo-arclength continuation
+
+Appending a transverse scalar constraint makes the augmented derivative
+invertible at a simple kernel with a complementary parameter derivative.
+The implicit function theorem then gives the local solution chart.
+-/
+
 open Filter
 open scoped Topology ContDiff
 
