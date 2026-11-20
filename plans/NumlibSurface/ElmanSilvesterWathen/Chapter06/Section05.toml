@@ -173,13 +173,6 @@ id = 'streamlineDiffusionMatrix_actual_cell_solution_iff'
 source = 'elman2014finite, (6.41) and (6.71)'
 
 [[node]]
-id = 'highMode_alternating_bottom_response'
-kind = 'theorem'
-desc = '''For the high horizontal mode of Lemma 6.15, analyze the signed difference between the full bottom-boundary response G₂ and the term 1−μ₁ᵐ. Identify the nonzero factor involving 1−μ₁ᵏ and track the sign governed by the negative dominant root.'''
-source = 'elman2014finite, Lemma 6.15, G₂ part'
-deps = ['lemma_6_15', 'highMode_alternating_top_response']
-
-[[node]]
 id = 'streamlineDiffusion_root_exclusion_eq_transformed_solution'
 kind = 'theorem'
 desc = '''Transfer the absence of negative roots in Theorem 6.18 to the transformed discrete solution via verified top and bottom boundary loads. Use a modal conclusion about the absent alternating-root component.'''

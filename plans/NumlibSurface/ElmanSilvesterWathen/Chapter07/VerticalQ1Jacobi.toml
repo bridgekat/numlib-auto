@@ -36,3 +36,43 @@ source = "elman2014finite, (7.21), the complex eigenvalue at a pair of sine mode
 [[node]]
 id = "verticalQ1JacobiEigenvalues"
 source = "elman2014finite, (7.20)–(7.21)"
+
+[[node]]
+id = "VerticalLineStencil"
+source = "elman2014finite, (7.20)–(7.21) and Problem 7.7, constant vertical line stencil coefficients"
+
+[[node]]
+id = "VerticalLineStencil.diagonal"
+source = "elman2014finite, (7.20)–(7.21) and Problem 7.7, symmetric tridiagonal diagonal blocks"
+
+[[node]]
+id = "VerticalLineStencil.remainder"
+source = "elman2014finite, (7.20)–(7.21) and Problem 7.7, signed off-line blocks"
+
+[[node]]
+id = "VerticalLineStencil.matrix_apply"
+source = "elman2014finite, (7.20)–(7.21) and Problem 7.7, individual stencil entries"
+
+[[node]]
+id = "VerticalLineStencil.matrix_apply_zero_of_offset"
+source = "elman2014finite, (7.20)–(7.21) and Problem 7.7, support of the nine-point stencil"
+
+[[node]]
+id = "VerticalLineStencil.diagonalMode"
+source = "elman2014finite, (7.20)–(7.21) and Problem 7.7, sine symbol of the diagonal block"
+
+[[node]]
+id = "VerticalLineStencil.lowerMode"
+source = "elman2014finite, (7.20)–(7.21) and Problem 7.7, signed sine symbol of the lower block"
+
+[[node]]
+id = "VerticalLineStencil.upperMode"
+source = "elman2014finite, (7.20)–(7.21) and Problem 7.7, signed sine symbol of the upper block"
+
+[[node]]
+id = "VerticalLineStencil.eigenvalue"
+source = "elman2014finite, (7.20)–(7.21) and Problem 7.7, eigenvalue at a pair of sine modes"
+
+[[node]]
+id = "VerticalLineStencil.mem_spectrum"
+source = "elman2014finite, (7.20)–(7.21) and Problem 7.7, exact spectrum of a constant vertical line stencil"

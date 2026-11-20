@@ -121,17 +121,6 @@ id = "stationaryResidualPolynomials"
 source = 'elman2014finite, Problem 7.6'
 
 [[node]]
-id = "verticalSDJacobi_spectralRadius_bound"
-kind = "theorem"
-source = '''
-elman2014finite, Problem 7.7
-'''
-desc = '''
-For the uniform unit-square Q₁ SD stencil with vertical unit wind and full Dirichlet data, use the sine-reduced off-line coefficients θ_i,σ_i and diagonal λ_i from the SD stencil (6.84). The spectral radius is max_{i,m} 2 |cos(mπ/k)| √|θ_iσ_i|/|λ_i|. Bounding cosines by 1 yields the continuous-mode upper bound on c∈[−1,1].
-'''
-deps = ["verticalQ1JacobiEigenvalues"]
-
-[[node]]
 id = "preconditionedSpectrum_disk"
 source = 'elman2014finite, §7.2.2 before (7.18)'
 

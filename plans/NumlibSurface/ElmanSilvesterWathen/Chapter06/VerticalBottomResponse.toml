@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "q1VerticalMode_smallRoot_mem_Ioo"
+source = "elman2014finite, Lemma 6.15, the first root is strictly between −1 and 1"
+
+[[node]]
+id = "highMode_alternating_bottom_response"
+source = "elman2014finite, Lemma 6.15, sign of the deviation of the bottom response"

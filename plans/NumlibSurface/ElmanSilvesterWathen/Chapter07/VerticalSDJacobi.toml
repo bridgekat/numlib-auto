@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "verticalSDLineStencil"
+source = "elman2014finite, Problem 7.7, vertical streamline-diffusion line coefficients"
+
+[[node]]
+id = "verticalSDJacobi_matrix_apply"
+source = "elman2014finite, (6.84) and Problem 7.7, exact scaled physical stencil"
+
+[[node]]
+id = "verticalSDJacobi_symbols"
+source = "elman2014finite, (6.85) and Problem 7.7, the scaled sine symbols"
+
+[[node]]
+id = "verticalSDJacobi_spectralRadius_bound"
+source = "elman2014finite, Problem 7.7, exact radius with the continuous-mode upper bound"

@@ -32,10 +32,15 @@ theorem realComplexSquareRoot_sq (x : ℝ) : realComplexSquareRoot x ^ 2 = (x : 
     push_cast
     ring
 
-/-- The main line block of the scaled Q1 stencil in (7.20). The first
-coordinate is the line number and the second is the node on that line. -/
-def verticalQ1JacobiD (n : ℕ) : Mat[n] :=
-  (1 : Line[n]) ⊗ₖ complexify (symmTridiagonalToeplitz n (-1) 8)
+/-- A nine-point stencil with symmetric tridiagonal blocks along each
+vertical line. The line rows have independent center and neighbor coefficients. -/
+structure VerticalLineStencil where
+  diagonalNeighbor : ℝ
+  diagonalCenter : ℝ
+  lowerNeighbor : ℝ
+  lowerCenter : ℝ
+  upperNeighbor : ℝ
+  upperCenter : ℝ
 
 private def lowerShift (n : ℕ) : Line[n] :=
   Matrix.of fun i j => if (j : ℕ) + 1 = i then 1 else 0
@@ -43,11 +48,36 @@ private def lowerShift (n : ℕ) : Line[n] :=
 private def upperShift (n : ℕ) : Line[n] :=
   Matrix.of fun i j => if (i : ℕ) + 1 = j then 1 else 0
 
-/-- The negative of the off-line part of (7.20), using the lower and
-upper blocks of the vertical-wind stencil. -/
+/-- Main line blocks, with line number first and node on the line second. -/
+def VerticalLineStencil.diagonal (a : VerticalLineStencil) (n : ℕ) : Mat[n] :=
+  (1 : Line[n]) ⊗ₖ complexify
+    (symmTridiagonalToeplitz n a.diagonalNeighbor a.diagonalCenter)
+
+/-- Negative of the off-line blocks. -/
+def VerticalLineStencil.remainder (a : VerticalLineStencil) (n : ℕ) : Mat[n] :=
+  lowerShift n ⊗ₖ complexify (symmTridiagonalToeplitz n a.lowerNeighbor a.lowerCenter) +
+  upperShift n ⊗ₖ complexify (symmTridiagonalToeplitz n a.upperNeighbor a.upperCenter)
+
+/-- The entries of the constant stencil in physical line coordinates. -/
+theorem VerticalLineStencil.matrix_apply (a : VerticalLineStencil) {n : ℕ} (i j : Grid[n]) :
+    (a.diagonal n - a.remainder n) i j =
+      (if i.1 = j.1 then 1 else 0) *
+        (symmTridiagonalToeplitz n a.diagonalNeighbor a.diagonalCenter i.2 j.2 : ℂ) -
+      ((if j.1.val + 1 = i.1.val then 1 else 0) *
+        (symmTridiagonalToeplitz n a.lowerNeighbor a.lowerCenter i.2 j.2 : ℂ) +
+      (if i.1.val + 1 = j.1.val then 1 else 0) *
+        (symmTridiagonalToeplitz n a.upperNeighbor a.upperCenter i.2 j.2 : ℂ)) := rfl
+
+private def verticalGalerkinLineStencil (p : ℝ) : VerticalLineStencil :=
+  ⟨-1, 8, 1 + p / 2, 1 + 2 * p, 1 - p / 2, 1 - 2 * p⟩
+
+/-- The main line block of the scaled Q1 stencil in (7.20). -/
+def verticalQ1JacobiD (n : ℕ) : Mat[n] :=
+  (verticalGalerkinLineStencil 0).diagonal n
+
+/-- The negative of the off-line part of (7.20). -/
 def verticalQ1JacobiR (n : ℕ) (p : ℝ) : Mat[n] :=
-  lowerShift n ⊗ₖ complexify (symmTridiagonalToeplitz n (1 + p / 2) (1 + 2 * p)) +
-  upperShift n ⊗ₖ complexify (symmTridiagonalToeplitz n (1 - p / 2) (1 - 2 * p))
+  (verticalGalerkinLineStencil p).remainder n
 
 private theorem verticalQ1Jacobi_apply {n : ℕ} (p : ℝ) (i j : Grid[n]) :
     (verticalQ1JacobiD n - verticalQ1JacobiR n p) i j =
@@ -55,7 +85,8 @@ private theorem verticalQ1Jacobi_apply {n : ℕ} (p : ℝ) (i j : Grid[n]) :
         ((if j.1.val + 1 = i.1.val then 1 else 0) *
           (symmTridiagonalToeplitz n (1 + p / 2) (1 + 2 * p) i.2 j.2 : ℂ) +
         (if i.1.val + 1 = j.1.val then 1 else 0) *
-          (symmTridiagonalToeplitz n (1 - p / 2) (1 - 2 * p) i.2 j.2 : ℂ)) := rfl
+          (symmTridiagonalToeplitz n (1 - p / 2) (1 - 2 * p) i.2 j.2 : ℂ)) :=
+  (verticalGalerkinLineStencil p).matrix_apply i j
 
 /-- The split matrix $D-R$ is the assembled Galerkin molecule (7.20)
 scaled by $3/ε$, with the vertical Péclet number $h/(2ε)$.
@@ -77,10 +108,11 @@ theorem verticalQ1Jacobi_matrix_apply {n : ℕ} {h ε : ℝ} (hh : h ≠ 0) (hε
     field_simp [Complex.ofReal_ne_zero.mpr hε] <;> ring
 
 /-- The finite line matrix has no entries outside the nine-point molecule. -/
-theorem verticalQ1Jacobi_matrix_apply_zero_of_offset {n : ℕ} (p : ℝ) (i j : Grid[n])
+theorem VerticalLineStencil.matrix_apply_zero_of_offset (a : VerticalLineStencil) {n : ℕ}
+    (i j : Grid[n])
     (h : |(j.2.val : ℤ) - i.2.val| > 1 ∨ |(j.1.val : ℤ) - i.1.val| > 1) :
-    (verticalQ1JacobiD n - verticalQ1JacobiR n p) i j = 0 := by
-  rw [verticalQ1Jacobi_apply]
+    (a.diagonal n - a.remainder n) i j = 0 := by
+  rw [a.matrix_apply]
   rcases h with hx | hy
   · have hdist : 1 < (j.2.val : ℤ) - i.2.val ∨ 1 < (i.2.val : ℤ) - j.2.val := by
       by_contra! hn
@@ -96,13 +128,25 @@ theorem verticalQ1Jacobi_matrix_apply_zero_of_offset {n : ℕ} (p : ℝ) (i j : 
     have hy2 : i.1.val + 1 ≠ j.1.val := by omega
     simp [hy0, hy1, hy2]
 
+/-- The finite line matrix has no entries outside the nine-point molecule. -/
+theorem verticalQ1Jacobi_matrix_apply_zero_of_offset {n : ℕ} (p : ℝ) (i j : Grid[n])
+    (h : |(j.2.val : ℤ) - i.2.val| > 1 ∨ |(j.1.val : ℤ) - i.1.val| > 1) :
+    (verticalQ1JacobiD n - verticalQ1JacobiR n p) i j = 0 :=
+  (verticalGalerkinLineStencil p).matrix_apply_zero_of_offset i j h
+
 private def lineEigenvalue {n : ℕ} (j : Fin n) : ℝ := 8 - 2 * dirichletModeCosine n j
 
-private def lowerMode {n : ℕ} (p : ℝ) (j : Fin n) : ℝ :=
-  1 + 2 * p + 2 * (1 + p / 2) * dirichletModeCosine n j
+/-- The line diagonal coefficient after a sine transform. -/
+def VerticalLineStencil.diagonalMode (a : VerticalLineStencil) (c : ℝ) : ℝ :=
+  a.diagonalCenter + 2 * a.diagonalNeighbor * c
 
-private def upperMode {n : ℕ} (p : ℝ) (j : Fin n) : ℝ :=
-  1 - 2 * p + 2 * (1 - p / 2) * dirichletModeCosine n j
+/-- The negative lower coefficient after a sine transform. -/
+def VerticalLineStencil.lowerMode (a : VerticalLineStencil) (c : ℝ) : ℝ :=
+  a.lowerCenter + 2 * a.lowerNeighbor * c
+
+/-- The negative upper coefficient after a sine transform. -/
+def VerticalLineStencil.upperMode (a : VerticalLineStencil) (c : ℝ) : ℝ :=
+  a.upperCenter + 2 * a.upperNeighbor * c
 
 private theorem lineEigenvalue_pos {n : ℕ} (j : Fin n) : 0 < lineEigenvalue j := by
   unfold lineEigenvalue
@@ -131,34 +175,31 @@ private theorem kronecker_diagonal_eq_blockDiagonal {n : ℕ}
   rw [kronecker_apply, blockDiagonal_apply']
   by_cases h : j = l <;> simp [h, diagonal, mul_comm]
 
-private theorem verticalQ1JacobiD_mul_lineDst (n : ℕ) :
-    verticalQ1JacobiD n * (lineDstUnit n : Mat[n]) =
-      (lineDstUnit n : Mat[n]) * blockDiagonal fun j => (lineEigenvalue j : ℂ) • (1 : Line[n]) := by
-  change ((1 : Line[n]) ⊗ₖ complexify (symmTridiagonalToeplitz n (-1) 8)) *
+private theorem VerticalLineStencil.diagonal_mul_lineDst (a : VerticalLineStencil) (n : ℕ) :
+    a.diagonal n * (lineDstUnit n : Mat[n]) =
+      (lineDstUnit n : Mat[n]) *
+        blockDiagonal fun j => (a.diagonalMode (dirichletModeCosine n j) : ℂ) • (1 : Line[n]) := by
+  change ((1 : Line[n]) ⊗ₖ complexify
+    (symmTridiagonalToeplitz n a.diagonalNeighbor a.diagonalCenter)) *
     ((1 : Line[n]) ⊗ₖ complexify (dst1 n)) =
       ((1 : Line[n]) ⊗ₖ complexify (dst1 n)) * _
   rw [← kronecker_diagonal_eq_blockDiagonal, ← mul_kronecker_mul, ← mul_kronecker_mul,
     complexify_symmTridiagonalToeplitz_mul_dst]
-  congr 2
-  funext j
-  unfold lineEigenvalue
-  push_cast
-  ring
+  rfl
 
-private theorem verticalQ1JacobiR_mul_lineDst (n : ℕ) (p : ℝ) :
-    verticalQ1JacobiR n p * (lineDstUnit n : Mat[n]) =
+private theorem VerticalLineStencil.remainder_mul_lineDst (a : VerticalLineStencil) (n : ℕ) :
+    a.remainder n * (lineDstUnit n : Mat[n]) =
       (lineDstUnit n : Mat[n]) * blockDiagonal (fun j =>
-        (lowerMode p j : ℂ) • lowerShift n + (upperMode p j : ℂ) • upperShift n) := by
-  change ((lowerShift n ⊗ₖ complexify (symmTridiagonalToeplitz n (1 + p / 2) (1 + 2 * p))) +
-      (upperShift n ⊗ₖ complexify (symmTridiagonalToeplitz n (1 - p / 2) (1 - 2 * p)))) *
-    ((1 : Line[n]) ⊗ₖ complexify (dst1 n)) =
+        (a.lowerMode (dirichletModeCosine n j) : ℂ) • lowerShift n +
+          (a.upperMode (dirichletModeCosine n j) : ℂ) • upperShift n) := by
+  change a.remainder n * ((1 : Line[n]) ⊗ₖ complexify (dst1 n)) =
       ((1 : Line[n]) ⊗ₖ complexify (dst1 n)) *
-      blockDiagonal ((fun j => (lowerMode p j : ℂ) • lowerShift n) +
-        (fun j => (upperMode p j : ℂ) • upperShift n))
-  rw [blockDiagonal_add, ← kronecker_diagonal_eq_blockDiagonal, ← kronecker_diagonal_eq_blockDiagonal,
-    add_mul, mul_add]
+      blockDiagonal ((fun j => (a.lowerMode (dirichletModeCosine n j) : ℂ) • lowerShift n) +
+        (fun j => (a.upperMode (dirichletModeCosine n j) : ℂ) • upperShift n))
+  rw [VerticalLineStencil.remainder, blockDiagonal_add, ← kronecker_diagonal_eq_blockDiagonal,
+    ← kronecker_diagonal_eq_blockDiagonal, add_mul, mul_add]
   simp only [← mul_kronecker_mul, mul_one, one_mul, complexify_symmTridiagonalToeplitz_mul_dst,
-    lowerMode, upperMode, add_assoc]
+    VerticalLineStencil.lowerMode, VerticalLineStencil.upperMode]
 
 private theorem mem_spectrum_blockDiagonal_complex {n : ℕ} (A : Fin n → Line[n]) (z : ℂ) :
     z ∈ spectrum ℂ (blockDiagonal A) ↔ ∃ j, z ∈ spectrum ℂ (A j) := by
@@ -183,26 +224,33 @@ def verticalQ1JacobiEigenvalue {n : ℕ} (p : ℝ) (j m : Fin n) : ℂ :=
     (dirichletModeCosine n m : ℂ) /
       (lineEigenvalue j : ℂ)
 
+/-- The characteristic eigenvalue of a constant line stencil at two sine modes. -/
+def VerticalLineStencil.eigenvalue {n : ℕ} (a : VerticalLineStencil) (j m : Fin n) : ℂ :=
+  let c := dirichletModeCosine n j
+  2 * realComplexSquareRoot (a.lowerMode c * a.upperMode c) *
+    (dirichletModeCosine n m : ℂ) / (a.diagonalMode c : ℂ)
+
 set_option maxHeartbeats 5500000 in
 -- The two coordinate directions are kept separate in the block and Kronecker calculations.
-/-- **Equation (7.21)** of [elman2014finite]. The scaled stencil (7.20)
-has the displayed exact block Jacobi spectrum, including when one
-off-line coefficient vanishes. -/
-theorem verticalQ1JacobiEigenvalues (n : ℕ) (p : ℝ) (z : ℂ) :
-    z ∈ spectrum ℂ ((verticalQ1JacobiD n)⁻¹ * verticalQ1JacobiR n p) ↔
-      ∃ j m : Fin n, z = verticalQ1JacobiEigenvalue p j m := by
+/-- The sine transform along each line reduces the Jacobi splitting
+to constant tridiagonal matrices, including a vanishing off-line coefficient. -/
+theorem VerticalLineStencil.mem_spectrum (a : VerticalLineStencil) (n : ℕ)
+    (hd : ∀ j : Fin n, a.diagonalMode (dirichletModeCosine n j) ≠ 0) (z : ℂ) :
+    z ∈ spectrum ℂ ((a.diagonal n)⁻¹ * a.remainder n) ↔
+      ∃ j m : Fin n, z = a.eigenvalue j m := by
   let S := lineDstUnit n
-  let D := verticalQ1JacobiD n
-  let R := verticalQ1JacobiR n p
-  let lineDiag := fun j : Fin n => (lineEigenvalue j : ℂ)
+  let D := a.diagonal n
+  let R := a.remainder n
+  let lineDiag := fun j : Fin n => (a.diagonalMode (dirichletModeCosine n j) : ℂ)
+  let low := fun j : Fin n => a.lowerMode (dirichletModeCosine n j)
+  let up := fun j : Fin n => a.upperMode (dirichletModeCosine n j)
   let Dhat := blockDiagonal fun j => lineDiag j • (1 : Line[n])
   let DhatInv := blockDiagonal fun j => (lineDiag j)⁻¹ • (1 : Line[n])
   let T (j : Fin n) := tridiagonalOfNat (fun _ => 0)
-    (fun _ => (lowerMode p j : ℂ) / lineDiag j) (fun _ => (upperMode p j : ℂ) / lineDiag j) n
+    (fun _ => (low j : ℂ) / lineDiag j) (fun _ => (up j : ℂ) / lineDiag j) n
   let Rhat : Mat[n] := blockDiagonal (fun j =>
-    (lowerMode p j : ℂ) • lowerShift n + (upperMode p j : ℂ) • upperShift n)
-  have hLineDiag (j : Fin n) : lineDiag j ≠ 0 :=
-    Complex.ofReal_ne_zero.mpr (lineEigenvalue_pos j).ne'
+    (low j : ℂ) • lowerShift n + (up j : ℂ) • upperShift n)
+  have hLineDiag (j : Fin n) : lineDiag j ≠ 0 := Complex.ofReal_ne_zero.mpr (hd j)
   have h1 : Dhat * DhatInv = 1 := by
     rw [show Dhat * DhatInv = blockDiagonal (fun j => (lineDiag j • (1 : Line[n])) *
       ((lineDiag j)⁻¹ • (1 : Line[n]))) from (blockDiagonal_mul _ _).symm]
@@ -212,8 +260,8 @@ theorem verticalQ1JacobiEigenvalues (n : ℕ) (p : ℝ) (z : ℂ) :
     change (lineDiag j • (1 : Line[n])) * ((lineDiag j)⁻¹ • (1 : Line[n])) = 1
     rw [Matrix.smul_mul, Matrix.mul_smul, one_mul, smul_smul,
       mul_inv_cancel₀ (hLineDiag j), one_smul]
-  have hD : D * (S : Mat[n]) = (S : Mat[n]) * Dhat := verticalQ1JacobiD_mul_lineDst n
-  have hR : R * (S : Mat[n]) = (S : Mat[n]) * Rhat := verticalQ1JacobiR_mul_lineDst n p
+  have hD : D * (S : Mat[n]) = (S : Mat[n]) * Dhat := a.diagonal_mul_lineDst n
+  have hR : R * (S : Mat[n]) = (S : Mat[n]) * Rhat := a.remainder_mul_lineDst n
   have hDRight : D * ((S : Mat[n]) * DhatInv * (↑S⁻¹ : Mat[n])) = 1 := by
     rw [← mul_assoc, ← mul_assoc, hD, mul_assoc (S : Mat[n]) Dhat, h1, mul_one, Units.mul_inv]
   have hdet : IsUnit D.det := by
@@ -256,24 +304,44 @@ theorem verticalQ1JacobiEigenvalues (n : ℕ) (p : ℝ) (z : ℂ) :
   rw [← hsimilar, spectrum.units_conjugate, mem_spectrum_blockDiagonal_complex]
   apply exists_congr
   intro j
-  let a := (lowerMode p j : ℂ) / lineDiag j
-  let c := (upperMode p j : ℂ) / lineDiag j
-  let q := verticalJacobiRadicand p (dirichletModeCosine n j)
+  let l := (low j : ℂ) / lineDiag j
+  let c := (up j : ℂ) / lineDiag j
+  let q := low j * up j
   let s := realComplexSquareRoot q / lineDiag j
-  have hq : q = lowerMode p j * upperMode p j := by dsimp only [q, verticalJacobiRadicand, lowerMode, upperMode]; ring
-  have hroot : s ^ 2 = a * c := by
-    dsimp only [s, a, c]
-    rw [div_pow, realComplexSquareRoot_sq, hq, Complex.ofReal_mul]
+  have hroot : s ^ 2 = l * c := by
+    dsimp only [s, l, c, q]
+    rw [div_pow, realComplexSquareRoot_sq, Complex.ofReal_mul]
     ring
-  change z ∈ spectrum ℂ (tridiagonalOfNat (fun _ => 0) (fun _ => a) (fun _ => c) n) ↔ _
+  change z ∈ spectrum ℂ (tridiagonalOfNat (fun _ => 0) (fun _ => l) (fun _ => c) n) ↔ _
   rw [spectrum_tridiagonalOfNat_const_complex _ _ _ _ _ hroot]
   simp only [Set.mem_range, zero_add]
   apply exists_congr
   intro m
   rw [eq_comm]
-  rw [show 2 * s * (dirichletModeCosine n m : ℂ) = verticalQ1JacobiEigenvalue p j m by
-    dsimp only [verticalQ1JacobiEigenvalue, s, q, lineDiag]
+  rw [show 2 * s * (dirichletModeCosine n m : ℂ) = a.eigenvalue j m by
+    dsimp only [VerticalLineStencil.eigenvalue, s, q, lineDiag, low, up]
     ring]
+
+/-- **Equation (7.21)** of [elman2014finite]. The scaled Galerkin
+stencil (7.20) has the displayed exact complex block Jacobi spectrum. -/
+theorem verticalQ1JacobiEigenvalues (n : ℕ) (p : ℝ) (z : ℂ) :
+    z ∈ spectrum ℂ ((verticalQ1JacobiD n)⁻¹ * verticalQ1JacobiR n p) ↔
+      ∃ j m : Fin n, z = verticalQ1JacobiEigenvalue p j m := by
+  let A := verticalGalerkinLineStencil p
+  have hDiag (j : Fin n) : A.diagonalMode (dirichletModeCosine n j) = lineEigenvalue j := by
+    dsimp only [A, verticalGalerkinLineStencil, VerticalLineStencil.diagonalMode, lineEigenvalue]
+    ring
+  have hProd (j : Fin n) :
+      A.lowerMode (dirichletModeCosine n j) * A.upperMode (dirichletModeCosine n j) =
+        verticalJacobiRadicand p (dirichletModeCosine n j) := by
+    dsimp only [A, verticalGalerkinLineStencil, VerticalLineStencil.lowerMode,
+      VerticalLineStencil.upperMode, verticalJacobiRadicand]
+    ring
+  change z ∈ spectrum ℂ ((A.diagonal n)⁻¹ * A.remainder n) ↔ _
+  rw [A.mem_spectrum n (fun j => by rw [hDiag]; exact (lineEigenvalue_pos j).ne') z]
+  refine exists_congr fun j => exists_congr fun m => ?_
+  rw [VerticalLineStencil.eigenvalue, hDiag, hProd]
+  rfl
 
 end
 end ElmanSilvesterWathen.Chapter07
