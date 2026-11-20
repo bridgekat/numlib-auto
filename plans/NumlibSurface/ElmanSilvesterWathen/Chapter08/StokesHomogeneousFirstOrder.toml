@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "stokesVelocityGradientNorm"
+source = "elman2014finite, Theorem 3.11, velocity gradient seminorm"
+
+[[node]]
+id = "stokesVelocityGradientNorm_le"
+source = "elman2014finite, Theorem 3.11, gradient control by the Sobolev norm"
+
+[[node]]
+id = "stokesRectangleQ1VelocityInterpolant_component_mem_of_zero"
+source = "elman2014finite, Theorem 3.11, admissibility of the homogeneous interpolant"
+
+[[node]]
+id = "theorem_3_11_enclosed"
+source = "elman2014finite, Theorem 3.11 and (3.131)–(3.132), bounded enclosed case"

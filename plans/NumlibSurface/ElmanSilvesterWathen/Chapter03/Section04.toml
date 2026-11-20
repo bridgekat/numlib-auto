@@ -71,7 +71,7 @@ deps = ["theorem_3_6", "example_3_1_1"]
 [[node]]
 id = 'theorem_3_11'
 kind = 'theorem'
-desc = 'For H²-regular Stokes with shape-regular rectangular Q₁–P₀ and the connected macroelement partition with an interior velocity node on every shared macroedge, use the jump form with β=1/4. In the matched pressure gauge obtain ‖∇(u−u_h)‖+‖p−p_h‖≤C₁ h(‖D²u‖+‖∇p‖). Use macroelement connectivity plus Lemma 3.12 for B_h stability.'
+desc = 'For H²-regular Stokes with shape-regular rectangular Q₁–P₀ and the connected macroelement partition with an interior velocity node on every shared macroedge, use the jump form with β=1/4. In the matched pressure gauge obtain ‖∇(u−u_h)‖+‖p−p_h‖≤C₁ h(‖D²u‖+‖∇p‖). Use macroelement connectivity plus Lemma 3.12 for B_h stability. The bounded enclosed case with homogeneous trace is proved by Chapter08.theorem_3_11_enclosed. Extend admissibility and stability to the mixed and nonhomogeneous boundary conditions.'
 source = 'elman2014finite, Theorem 3.11, (3.131)–(3.132)'
 deps = ["definition_3_5", "lemma_3_12", "stabilizedStokesMixedForm", "piecewiseConstantPressureApproximation"]
 
