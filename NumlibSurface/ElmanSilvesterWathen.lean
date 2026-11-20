@@ -44,6 +44,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section03
 
 /-!
 # Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers*
@@ -121,7 +122,9 @@ Chapter 11 gives the dimensional and scaled Boussinesq equations, rectangular
 cavity data, the vertical conductive profile, and the obstruction to a motionless
 laterally heated equilibrium. The mixed weak formulation gives the coupled
 trapezoidal increments, the adaptive temperature and velocity controls, and the
-assembled block system with both essential lift contributions.
+assembled block system with both essential lift contributions. The solver analysis
+gives block elimination, a gauge for consistent enclosed systems, and a two-step
+GMRES bound for exact invertible block preconditioning.
 
 ## Contents
 
@@ -169,6 +172,7 @@ assembled block system with both essential lift contributions.
 | §10.3 Iterative solvers | `Chapter10.Section03` | Oseen blocks and mass limits |
 | §11.1 Reference problems | `Chapter11.Section01` | Boussinesq scaling and cavity profiles |
 | §11.2 Weak and discrete formulations | `Chapter11.Section02` | Coupled increments and assembly |
+| §11.3 Iterative solvers | `Chapter11.Section03` | Elimination and block preconditioning |
 
 ## Conventions
 
@@ -336,5 +340,6 @@ assembled block system with both essential lift contributions.
   existence, Sobolev convection cancellation, and temporal and spatial approximation
   analysis remain pending.
 * **Chapter 11.** Physical wall arclength and traces, lateral mixed thermal uniqueness,
-  concrete conforming cavity spaces, stability, periodic branches, and §11.3 are pending.
+  concrete conforming cavity spaces and pressure blocks, stability, and periodic
+  branches are pending.
 -/

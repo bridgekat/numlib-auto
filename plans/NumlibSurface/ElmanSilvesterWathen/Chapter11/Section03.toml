@@ -1,64 +1,141 @@
 namespace = "ElmanSilvesterWathen.Chapter11"
-desc = '''
-Reuse Chapters 3, 8–10 for velocity-pressure spaces, signed divergence, Oseen blocks and
-PCD/LSC. Numlib/LinearAlgebra/Matrix/{SaddlePoint,SchurComplement} provides the saddle
-invertibility criteria and elimination. Numlib/Preconditioner/BlockSaddle provides right
-triangular preconditioning on the velocity-pressure subsystem. Apply the preconditioner on
-mean-zero pressures or a quotient, because retaining the constant pressure makes the
-printed preconditioner singular. The Fourier/RMS or IFISS benchmark runs are not proof nodes.
-'''
 
 [[node]]
 id = 'equation_11_26'
-kind = 'definition'
 source = 'elman2014finite, equation (11.26)'
-desc = '''Temperature test space S₀ʰ=span{φ₁,…,φ_{nθ}}, with the same element polynomial family as each velocity component but homogeneous conditions only on hot/cold faces. Trial space adds the temperature lift.'''
 
 [[node]]
 id = 'equation_11_28'
-kind = 'definition'
 source = 'elman2014finite, equation (11.28)'
-desc = '''The scalar temperature block F_ε=Q+(ε*k/2)A+(k/2)N(w_hⁿ⁺¹), with mass, stiffness and convection matrices assembled on S₀ʰ.'''
-deps = ["equation_11_26"]
 
 [[node]]
 id = 'equation_11_29'
-kind = 'definition'
 source = 'elman2014finite, equation (11.29)'
-desc = '''The buoyancy coupling matrix C has entries C_ik=∫Ωφ_k^θ(j·φ_i^u). In 2D j=(0,1), horizontal velocity rows vanish, and vertical rows are the cross-mass matrix (φ_i,φ_k), i=1,…,n_u, k=1,…,nθ. This types the vector/scalar pairing printed in (11.29).'''
-deps = ["equation_11_26"]
 
 [[node]]
 id = 'boussinesqIncrementCoordinates'
-kind = 'definition'
 source = 'elman2014finite, §11.3, expansions before (11.27)'
-desc = '''Use two component coefficient vectors for D in the homogeneous velocity basis, pressure coefficients for p_hⁿ⁺¹, and temperature coefficients for the scaled increment H with its affine lift. The book labels the temperature expansion θ_hⁿ⁺¹, but the coefficients in (11.27) must represent H, or the top right block and loads must be rescaled.'''
-deps = ["equation_11_19", "equation_11_26"]
 
 [[node]]
 id = 'equation_11_27'
-kind = 'theorem'
 source = 'elman2014finite, equation (11.27)'
-desc = '''The assembled system has block rows (𝐅_ν,Bᵀ,−kC/2), (B,0,0), (0,0,F_ε) acting on (αᵘ,αᵖ,α^θ) with load (fᵘ,0,f^θ) when div u_hⁿ vanishes weakly. Here α^θ are increment coefficients, f^θ and fᵘ absorb the known temperature lift, and B is the signed divergence paired with the pressure term. For general old velocity the divided divergence residual supplies row two.'''
-deps = ["equation_11_20", "equation_11_21", "equation_11_22", "equation_11_28", "equation_11_29", "boussinesqIncrementCoordinates"]
 
 [[node]]
 id = 'enclosed_boussinesq_singular_consistent'
-kind = 'theorem'
 source = 'elman2014finite, §11.3, after (11.29)'
-desc = '''Assume a stable enclosed pair with constants in pressure space and ker Bᵀ=span{constant}, positivity of 𝐅_ν on ker B, and invertible F_ε. Then the full system has precisely the constant-pressure null direction. A zero pressure-row load is orthogonal to this direction and the system is solvable, with uniqueness after fixing pressure mean. Homogeneous velocity traces ensure the averaging step preserves the discrete divergence constraint.'''
-deps = ["equation_11_27"]
 
 [[node]]
 id = 'equation_11_30'
-kind = 'definition'
 source = 'elman2014finite, equation (11.30)'
-desc = '''With S=B𝐅_ν⁻¹Bᵀ and T=kC/2, ideal triangular preconditioner M has rows (𝐅_ν,Bᵀ,−T), (0,−S,0), (0,0,F_ε). Define on the full space and interpret the inverse on the mean-zero pressure space, or under an explicit pressure-rank assumption.'''
-deps = ["equation_11_27"]
 
 [[node]]
 id = 'boussinesq_triangular_preconditioner_solve'
+source = 'elman2014finite, §11.3, after (11.30)'
+
+[[node]]
+id = 'equation_11_26_le_ker'
+source = 'elman2014finite, equation (11.26)'
+
+[[node]]
+id = 'boussinesqTemperatureMatrix_eq_equation_11_28'
+source = 'elman2014finite, equation (11.28)'
+
+[[node]]
+id = 'equation_11_29_horizontal'
+source = 'elman2014finite, equation (11.29)'
+
+[[node]]
+id = 'equation_11_29_vertical'
+source = 'elman2014finite, equation (11.29)'
+
+[[node]]
+id = 'boussinesqVelocityMatrix_eq_equation_10_40'
+source = 'elman2014finite, equations (10.40) and (11.27)'
+
+[[node]]
+id = 'equation_11_27_pressure_load_zero'
+source = 'elman2014finite, equation (11.27)'
+
+[[node]]
+id = 'boussinesqSystemMatrix_solve_iff'
+source = 'elman2014finite, equation (11.27)'
+
+[[node]]
+id = 'boussinesq_schur_solve_iff'
+source = 'elman2014finite, §11.3, before (11.30)'
+
+[[node]]
+id = 'boussinesqSystemMatrix_isUnit'
+source = 'elman2014finite, §11.3, equations (11.27) and (11.30)'
+
+[[node]]
+id = 'boussinesqTemperatureMatrix_isUnit'
+source = 'elman2014finite, equation (11.28)'
+
+[[node]]
+id = 'boussinesqSchur_isUnit'
+source = 'elman2014finite, §11.3, before (11.30)'
+
+[[node]]
+id = 'enclosed_boussinesq_gauge_unique'
+source = 'elman2014finite, §11.3, after (11.29)'
+
+[[node]]
+id = 'enclosed_boussinesq_averaging'
+source = 'elman2014finite, §11.3, after (11.29)'
+
+[[node]]
+id = 'boussinesq_rightPreconditioned'
+source = 'elman2014finite, §11.3, after (11.30)'
+
+[[node]]
+id = 'boussinesq_ideal_rightPreconditioned'
+source = 'elman2014finite, §11.3, equation (11.30)'
+
+[[node]]
+id = 'boussinesq_ideal_gmres'
+source = 'elman2014finite, §11.3, after (11.30)'
+
+[[node]]
+id = 'boussinesq_pcd_solve'
+source = 'elman2014finite, equations (9.18) and (11.30)'
+
+[[node]]
+id = 'boussinesq_lsc_solve'
+source = 'elman2014finite, equations (9.45) and (11.30)'
+
+[[node]]
+id = 'boussinesqTemperatureConformingFamily'
+kind = 'theorem'
+source = 'elman2014finite, equation (11.26)'
+desc = '''Construct the concrete cavity bases in the same element polynomial family
+as the velocity components and prove the essential traces on their respective faces.
+Specialize the velocity basis to its component product basis, exhibit the separate
+coefficients, and prove that the velocity solve in (11.30) reduces to the repeated
+scalar Oseen blocks. The abstract span and trace inheritance are available.'''
+deps = ['equation_11_26', 'equation_11_26_le_ker']
+
+[[node]]
+id = 'boussinesqCavityDiscreteStability'
+kind = 'theorem'
+source = 'elman2014finite, §11.3, equations (11.27)–(11.29)'
+desc = '''Establish the constant-only transpose-divergence kernel and the
+velocity/heat block positivity hypotheses for a specified enclosed Galerkin
+pair and frozen wind. The algebraic results use positivity on the divergence
+kernel and heat invertibility. Apply the actual pressure integral to form a mean-zero
+basis, and establish invertibility of the velocity block and of the Schur block on
+that gauge for the ideal preconditioner.'''
+deps = ['boussinesqTemperatureConformingFamily', 'enclosed_boussinesq_singular_consistent',
+        'enclosed_boussinesq_gauge_unique', 'boussinesqTemperatureMatrix_isUnit']
+
+[[node]]
+id = 'boussinesqCavityPCDLSCConvergence'
 kind = 'theorem'
 source = 'elman2014finite, §11.3, after (11.30)'
-desc = '''For F_ε,𝐅_ν,S invertible on the chosen spaces, apply M⁻¹ to (r_u,r_p,r_θ) by y_θ=F_ε⁻¹r_θ and y_p=−S⁻¹r_p, then y_u=𝐅_ν⁻¹(r_u−Bᵀy_p+Ty_θ). The ideal right-preconditioned matrix equals the identity plus a square-zero lower block. Instantiate Chapter 9 PCD or LSC when replacing S in practice.'''
-deps = ["equation_11_30"]
+desc = '''Verify the practical pressure Oseen, Laplacian and compressed blocks
+with their boundary conditions on the pressure-gauged spaces. Derive convergence
+bounds for the inexact right-preconditioned GMRES operator under appropriate
+commutator or spectral hypotheses. The iteration histories in Figure 11.11 are
+numerical measurements.'''
+deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
+        'boussinesq_lsc_solve', 'boussinesq_rightPreconditioned']
