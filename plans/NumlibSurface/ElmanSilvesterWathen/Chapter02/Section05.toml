@@ -23,12 +23,39 @@ source = 'elman2014finite, Algorithm 2.6, (2.51)–(2.52)'
 
 [[node]]
 id = 'remark_2_6'
+source = 'elman2014finite, Remark 2.6 and Problem 2.14'
+
+[[node]]
+id = 'poissonTwoGridError_energyInner'
+source = 'elman2014finite, Remark 2.6 and Problem 2.14, energy Gram identity'
+
+[[node]]
+id = 'poissonTwoGridError_spectrum'
+source = 'elman2014finite, Remark 2.6 and Problem 2.14, energy spectrum'
+
+[[node]]
+id = 'poissonTwoGridError_energy_le_of_smoother'
+source = 'elman2014finite, Remark 2.6, sufficient smoothing condition'
+
+[[node]]
+id = 'poissonTwoGridRepeatedResponse_error'
+source = 'elman2014finite, Problem 2.14, exact error power'
+
+[[node]]
+id = 'poissonTwoGridRepeatedResponse_toEuclideanLin'
+source = 'elman2014finite, Problem 2.14, successive response identity'
+
+[[node]]
+id = 'poissonMultigridRepeatedResponse_posDef'
 kind = 'theorem'
 desc = '''
-For k=m and an energy-contractive two-grid cycle (or strictly energy-contractive smoothing with at least one sweep), its error operator E=(G*)^k Q_c G^k is A-self-adjoint with spectrum in [0,1). The response after any positive fixed number j of cycles from zero, (I−E^j)A⁻¹, is SPD and can be applied as a CG/MINRES preconditioner. Equal sweep counts alone give symmetry and can allow a singular response, for example at zero sweeps.
+Extend the symmetric positive-definite fixed-repeat response to V- and W-cycles.
+Prove response symmetry inductively for the Galerkin hierarchy with transpose
+restriction, exact symmetric coarsest solve, and equal numbers of adjoint smoothing
+sweeps. Use a suitable uniform energy contraction of the full cycle for positivity.
 '''
-deps = ["poissonTwoGridResponse_transpose"]
-source = 'elman2014finite, Remark 2.6 and Problem 2.14'
+deps = ["algorithm_2_7", "poissonWCycle", "remark_2_6"]
+source = 'elman2014finite, Problem 2.14, final paragraph'
 
 [[node]]
 id = 'poissonSmoothingProperty'
@@ -114,12 +141,23 @@ source = 'elman2014finite, §2.5.2, after Algorithm 2.7'
 
 [[node]]
 id = 'theorem_2_14'
-kind = 'theorem'
-desc = '''
-For nested shape-regular quasi-uniform low-order Poisson meshes in ℝ² or ℝ³ with H² regularity and the preceding uniform smoothing/approximation bounds (using stable damped Jacobi as analyzed), choose k≥k* uniform in h and level. One W-cycle contracts the finest energy error by η_ℓ uniformly below one. Use η_ℓ≤η₂+(1+η₂)η_{ℓ−1}² and η₂≤1/5 to get η_ℓ≤(5/3)η₂≤1/3. State the recurrence for the presmoothing-only proof, or account for energy-nonexpansive postsmoothing.
-'''
-deps = ["poissonWCycle", "theorem_2_7", "theorem_2_9", "poissonApproximationProperty_threeDimensional", "corollary_2_11"]
-source = 'elman2014finite, Theorem 2.14, (2.59)–(2.67) and Problem 2.18'
+source = 'elman2014finite, Theorem 2.14, (2.59)–(2.67)'
+
+[[node]]
+id = 'poissonWCycle_energy_succ'
+source = 'elman2014finite, Theorem 2.14, (2.62)–(2.67)'
+
+[[node]]
+id = 'problem_2_18'
+source = 'elman2014finite, Problem 2.18, scalar recurrence bound'
+
+[[node]]
+id = 'poissonCoarseEnergy_eq'
+source = 'elman2014finite, Theorem 2.14, (2.64)'
+
+[[node]]
+id = 'theorem_2_14_jacobi'
+source = 'elman2014finite, Theorem 2.14, uniform Jacobi specialization'
 
 [[node]]
 id = 'theorem_2_15'
@@ -310,3 +348,10 @@ For concrete families, quantify how well the algebraic coarse space represents e
 '''
 deps = ['amgAlgebraicallySmoothError', 'amgDirectInterpolation']
 source = 'elman2014finite, §2.5.3, algebraically smooth error'
+
+[[node]]
+id = 'theorem_2_14_geometric'
+kind = 'theorem'
+source = 'elman2014finite, Theorem 2.14 and Eqs. (2.59)–(2.67)'
+desc = '''Instantiate the uniform W-cycle estimate on the nested low-order conforming Poisson meshes of the book, with shape regularity, quasi-uniformity, and homogeneous H² regularity. Verify the common approximation constant, the concrete Galerkin prolongations and coarse stiffness identities, and the common Jacobi spectral enclosure at the correct two- or three-dimensional scale.'''
+deps = ['theorem_2_14_jacobi', 'theorem_2_9', 'poissonApproximationProperty_threeDimensional', 'poissonCoarseMatrix_assembly']
