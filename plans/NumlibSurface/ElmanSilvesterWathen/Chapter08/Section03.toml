@@ -1,102 +1,91 @@
 namespace = "ElmanSilvesterWathen.Chapter08"
-desc = '''
-Mixed rectangular and triangular elements, discrete Newton/Picard linearizations, and the block kernel criterion. Reuse the Chapter 3 spaces and signed divergence/stabilization matrices. The discrete wind is generally only weakly divergence-free. Use Matrix.fromBlocks and Matrix.fromBlocks_mulVec_eq_iff_schur from Numlib.LinearAlgebra.Matrix.SaddlePoint.BlockSolve. This specialized kernel theorem can later be factored as a general accretive saddle-matrix lemma; existing PosDef facts usually impose symmetry.
-'''
 
 [[node]]
 id = "IsDiscreteNavierStokes"
-kind = "definition"
 source = 'elman2014finite, Eqs. (8.36)–(8.37)'
-desc = '''
-Restrict the weak test spaces to the conforming finite-dimensional X₀ʰ and Mʰ with trial velocity in X_Eʰ. Include the affine lifting in assembly. The unstabilized continuity equation is (q_h,div u_h)=0.
-'''
-deps = ["IsWeakNavierStokes"]
 
 [[node]]
 id = "IsDiscreteNavierStokesNewtonCorrection"
-kind = "definition"
 source = 'elman2014finite, Eqs. (8.38)–(8.40)'
-desc = '''
-Restrict (8.32) to X₀ʰ×Mʰ with residuals of (8.36)–(8.37). Velocity increments have homogeneous essential data; choose a pressure gauge when needed.
-'''
-deps = ["IsDiscreteNavierStokes", "IsNavierStokesNewtonCorrection"]
 
 [[node]]
 id = "vectorConvectionMatrix"
-kind = "definition"
 source = 'elman2014finite, Eq. (8.42)'
-desc = '''
-For velocity basis φᵢ and wind u_h, Nᵢⱼ=c(u_h;φⱼ,φᵢ).
-'''
-deps = ["navierStokesConvection"]
 
 [[node]]
 id = "newtonDerivativeMatrix"
-kind = "definition"
 source = 'elman2014finite, Eq. (8.43)'
-desc = '''
-Wᵢⱼ=c(φⱼ;u_h,φᵢ).
-'''
-deps = ["navierStokesConvection"]
 
 [[node]]
 id = "discreteNavierStokesResidual"
-kind = "definition"
 source = 'elman2014finite, Eqs. (8.44)–(8.45)'
-desc = '''
-Assemble fᵢ=(f,φᵢ)−c(u_h;u_h,φᵢ)−ν(∇u_h,∇φᵢ)+(p_h,div φᵢ) and g_k=(ψ_k,div u_h). The positive sign of g results from B representing negative divergence.
-'''
-deps = ["navierStokesWeakResidual"]
 
 [[node]]
 id = "equation_8_41"
-kind = "theorem"
 source = 'elman2014finite, Eq. (8.41)'
-desc = '''
-In the finite-element bases the Newton correction equations are [νA+N+W, Bᵀ; B,0][Δu;Δp]=[f;g], where A and B are the Chapter 3 vector Laplacian and negative divergence. Show the equivalence by testing against basis elements and extending linearly.
-'''
-deps = ["IsDiscreteNavierStokesNewtonCorrection", "vectorConvectionMatrix", "newtonDerivativeMatrix", "discreteNavierStokesResidual"]
 
 [[node]]
 id = "equation_8_46"
-kind = "theorem"
 source = 'elman2014finite, Eq. (8.46)'
-desc = '''
-The discrete Picard correction gives the same right-hand side and blocks as Newton, with W omitted.
-'''
-deps = ["IsNavierStokesPicardCorrection", "equation_8_41"]
 
 [[node]]
 id = "equation_8_47"
-kind = "theorem"
 source = 'elman2014finite, Eqs. (8.47)–(8.49) and Problem 8.3'
-desc = '''
-For the two component-wise copies of a scalar basis φᵢ use Nᵢⱼ=(u_h·∇φⱼ,φᵢ) and (W_ab)ᵢⱼ=(∂_b(u_h)_a φⱼ,φᵢ). Then velocity blocks are νA+N+W_xx, W_xy, W_yx, νA+N+W_yy, with B=[B_x B_y]. In (8.47) read A as the viscosity-scaled scalar block or restore ν when A is unscaled as in (8.41).
-'''
-deps = ["equation_8_41"]
 
 [[node]]
 id = "stabilizedOseenMatrix"
-kind = "definition"
 source = 'elman2014finite, Eq. (8.50)'
-desc = '''
-For ν>0 define [νA+N,Bᵀ;B,−C/ν], where C is the Chapter 3 jump/projection stabilizer. The stabilized Newton Jacobian adds W to the velocity block.
-'''
-deps = ["vectorConvectionMatrix", "newtonDerivativeMatrix"]
 
 [[node]]
 id = "stabilizedOseen_zeroWind_stokes"
-kind = "theorem"
 source = 'elman2014finite, text following Eq. (8.50)'
-desc = '''
-At zero wind, eliminate ν by p=ν p̃ and divide the momentum row by ν. With zero body forcing and prescribed velocity data (or matching rescaled momentum forcing), the velocity is independent of ν and solves the stabilized Stokes equations. A fixed nonzero body force generally scales as 1/ν.
-'''
-deps = ["stabilizedOseenMatrix"]
 
 [[node]]
 id = "proposition_8_1"
-kind = "theorem"
 source = 'elman2014finite, Proposition 8.1 and Problem 8.4'
+
+[[node]]
+id = "isDiscreteNavierStokes_iff_residual_eq_zero"
+source = 'elman2014finite, Eqs. (8.36)–(8.37), (8.44)–(8.45)'
+
+[[node]]
+id = "IsDiscreteNavierStokesPicardCorrection"
+source = 'elman2014finite, Eq. (8.38) and Eq. (8.46)'
+
+[[node]]
+id = "discreteNavierStokes_hasFDerivAt"
+source = 'elman2014finite, Eqs. (8.38), (8.41)–(8.43)'
+
+[[node]]
+id = "newtonComponentMatrix_isSymm"
+source = 'elman2014finite, Eq. (8.49)'
+
+[[node]]
+id = "stabilizedNewtonMatrix"
+source = 'elman2014finite, text preceding Eq. (8.50)'
+
+[[node]]
+id = "navierStokesPressureStabilizationGeometry"
+kind = "theorem"
+source = 'elman2014finite, §8.3, Eq. (8.50) and Proposition 8.1'
 desc = '''
-For finite real blocks K=[F,Bᵀ;B,−C], C symmetric positive semidefinite, and uᵀFu>0 for every nonzero u, F is invertible and ker K consists exactly of (0,p) with p∈ker(BF⁻¹Bᵀ+C). Testing the two homogeneous equations by u,p gives uᵀFu+pᵀCp=0, so u=0. For the converse use block elimination and that same argument, or show ker(BF⁻¹Bᵀ+C)=ker Bᵀ∩ker C by inverse accretivity.
+Construct the supplied pressure matrix for concrete Q1–P0 or Q1–Q1 mesh
+families from the Chapter 3 jump or projection forms. Identify the joint
+pressure kernel with the geometric pressure gauge under the relevant boundary
+conditions. Establish discrete coercivity or quantitative mixed stability
+for the linearized system under explicit wind, viscosity and mesh hypotheses.
+Strict accretivity of the velocity block does not follow from discrete weak
+divergence cancellation alone.
 '''
+deps = ["stabilizedOseenMatrix", "stabilizedNewtonMatrix", "proposition_8_1"]
+
+[[node]]
+id = 'stabilizedOseen_continuityResidual'
+source = 'elman2014finite, Eq. (8.50)'
+
+[[node]]
+id = 'stabilizedOseenResidual_equivalence'
+kind = 'theorem'
+desc = 'Form the fully assembled lifted additive correction for the concrete jump or projection stabilization and prove equivalence between the stabilized residual equation and the stabilized weak update.'
+source = 'elman2014finite, Eq. (8.50) and Problem 8.5'
+deps = ['stabilizedOseen_continuityResidual']

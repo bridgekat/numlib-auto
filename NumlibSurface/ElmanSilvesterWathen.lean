@@ -25,6 +25,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
@@ -68,7 +69,8 @@ Chapter 6 gives the bounded weak convection–diffusion forms, local residual es
 and counterexamples to two printed oscillation claims. Chapter 7 gives GMRES residual
 estimates, exact-arithmetic GMRES, BiCG and BiCGSTAB recurrences, and stationary splittings.
 Chapter 8 gives the steady Navier–Stokes and Euler models, their scaling, the weak
-convection form, and the boundary flux identity for smooth fields. Chapter 9 gives block
+convection form, and the boundary flux identity for smooth fields. The Galerkin system
+gives Oseen and Newton linearizations and the coefficient Jacobian. Chapter 9 gives block
 factorizations, spectral bounds, exact-preconditioner iteration counts, and the
 comparison of physical GMRES iterates. The pressure Schur approximations include the exact
 commutator defect and the least-squares formula. The nonlinear analysis gives local inexact
@@ -103,6 +105,7 @@ Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped refer
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
 | §8.2 Weak formulation | `Chapter08.Section02` | Mixed weak equations and convection |
+| §8.3 Galerkin approximation | `Chapter08.Section03` | Oseen and Newton assembly |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
 | §9.2 Schur approximations | `Chapter09.Section02` | Pressure stencils and commutators |
 | §9.4 Nonlinear iteration | `Chapter09.Section04` | Inexact Newton and relaxation |
