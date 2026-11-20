@@ -9,6 +9,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.EstimatorDefinitions
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
@@ -175,7 +176,7 @@ GMRES bound for exact invertible block preconditioning.
 | §1.2 Weak formulation | `Chapter01.Section02` | Green’s identity and trace spaces |
 | §1.3 Galerkin finite elements | `Chapter01.Section03` | Assembly, tensor and simplex elements |
 | §1.4 Implementation | `Chapter01.Section04` | Element maps, assembly, and quadrature |
-| §1.5 Error theory | `Chapter01.Section05` | Sobolev norms, mixed coercivity, Galerkin error |
+| §1.5 Error theory | `Chapter01.Section05`, `Chapter01.EstimatorDefinitions` | Galerkin error and estimator effectivity |
 | §1.6 Matrix properties | `Chapter01.Section06` | Stiffness, mass, and diagonal scaling |
 | §2.1 The conjugate gradient method | `Chapter02.Section01` | Algorithm 2.1 and CG bounds |
 | §2.2 Preconditioning | `Chapter02.Section02` | PCG, splittings, and incomplete Cholesky |

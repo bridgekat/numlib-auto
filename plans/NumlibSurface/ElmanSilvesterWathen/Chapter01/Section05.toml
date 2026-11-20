@@ -237,13 +237,6 @@ source = 'elman2014finite, Theorem 1.21, (1.81), conforming Q_m construction'
 deps = ["theorem_1_21_rectangular", "poissonQ1ConformingAssembly"]
 
 [[node]]
-id = 'poissonEnergyAndEffectivity'
-kind = 'definition'
-desc = 'Define E_h=abs(‖∇u‖²−‖∇u_h‖²)^(1/2) and show it equals the energy error for homogeneous essential data via Galerkin orthogonality. Define η=(Ση_T²)^(1/2), effectivity η/‖∇e‖ for nonzero error, asymptotic exactness as effectivity tending to 1, and global reliability and patch efficiency.'
-source = 'elman2014finite, §§1.5.1–1.5.2, (1.85)–(1.88)'
-deps = ["poissonGalerkinOrthogonality"]
-
-[[node]]
 id = 'poissonResiduals'
 kind = 'definition'
 desc = 'Define the cell residual R_T as the restriction of f+Δu_h to T and R_T⁰ as its cell average. On an interior E shared by T and S use (∇u_h from T minus ∇u_h from S)·n_T, split in half. Exterior Dirichlet contributes zero. When subtracting the exterior jump in the localized Green identity use ∂ₙu_h−g_N, correcting the printed exterior Neumann sign.'
