@@ -1,43 +1,65 @@
 namespace = "ElmanSilvesterWathen.Chapter04"
 
-desc = '''
-Discrete Stokes saddle matrix and SPD-preconditioned MINRES. Use Chapter 3 for A, B, C and the enclosed-flow hydrostatic mode, Chapter 2 for the unpreconditioned MINRES algorithm and polynomial normalizations. Reuse Matrix.fromBlocks_transpose_neg_eq_block_ldl, Matrix.IsHermitian.inertia_conj, Krylov.IsMinResidualIterate and Krylov.IsPreconditioner. Keep the textbook recurrence and prove it transports from Algorithm 2.4 in the symmetric coordinates.
-'''
-
 [[node]]
 id = 'discreteStokesMatrix'
-kind = 'definition'
-desc = '''
-For velocity index u and pressure index p, define K=fromBlocks A Bᵀ B (−C) on the sum index. A is the symmetric positive-definite discrete vector Laplacian and C the symmetric positive-semidefinite stabilization, zero for an inf-sup stable discretization. Use the Chapter 3 assembled matrix when instantiating.
-'''
 source = 'elman2014finite, Chapter 4 opening, (4.1)'
+
+[[node]]
+id = 'stokesMatrix_blockLDL'
+source = 'elman2014finite, Chapter 4 opening, (4.2)'
+
+[[node]]
+id = 'stokesMatrix_inertia_congr'
+source = 'elman2014finite, Chapter 4 opening, (4.2) and footnote 1'
 
 [[node]]
 id = 'stokesMatrix_inertia'
 kind = 'theorem'
 desc = '''
-Define congruence by K=L D Lᵀ with invertible L. With S=BA⁻¹Bᵀ+C, L=[I 0; BA⁻¹ I] and D=diag(A,−S). By Sylvester inertia, there are n_u positive eigenvalues, rank S negative eigenvalues and dim ker S zero eigenvalues. In enclosed flow ker S=span(1) gives n_p−1 negative and one zero, and in nonenclosed flow S SPD gives n_p negative. Strict indefiniteness assumes both signs occur. Reuse Matrix.fromBlocks_transpose_neg_eq_block_ldl and Numlib.Eigen.Inertia.
+Compute the inertia in (negative, zero, positive) order as (rank S, dim ker S, n_u) for A positive definite and C positive semidefinite. The enclosed-flow count additionally needs ker S=span(1) with nonzero constant pressure. The nonenclosed count assumes S positive definite. Strict indefiniteness requires that both signs occur.
 '''
-deps = ["discreteStokesMatrix"]
+deps = ["stokesMatrix_inertia_congr"]
 source = 'elman2014finite, Chapter 4 opening, (4.2) and footnote 1'
 
 [[node]]
+id = 'unstabilizedStokes_diagonal_not_isUnit'
+source = 'elman2014finite, Chapter 4 opening, paragraph before §4.1'
+
+[[node]]
+id = 'stokesUzawaStep'
+source = 'elman2014finite, Chapter 4, discussion and bibliographical notes'
+
+[[node]]
+id = 'stokesUzawaStep_snd'
+source = 'elman2014finite, Chapter 4, discussion and bibliographical notes'
+
+[[node]]
+id = 'stokesUzawa_pressureError_pow'
+source = 'elman2014finite, Chapter 4, discussion and bibliographical notes'
+
+[[node]]
 id = 'stokesMinRes_polynomial'
-kind = 'theorem'
-desc = '''
-For symmetric K, r₀=b−Kx₀ and kth MINRES residual r_k, r_k lies in r₀+span{Kr₀,…,K^k r₀} and is the minimal-norm vector in that affine space. There is p∈Π_k with p(0)=1 and r_k=p(K)r₀. In an orthogonal eigenbasis r₀=∑α_jw_j, ‖p(K)r₀‖₂²=∑α_j²p(λ_j)²‖w_j‖₂². Taking a minimizing polynomial gives the discrete spectral minimax bound (4.5).
-'''
-deps = ["_root_.ElmanSilvesterWathen.Chapter02.poissonMinResIterate", "_root_.ElmanSilvesterWathen.Chapter02.poissonIterationPolynomials"]
 source = 'elman2014finite, §4.1, (4.3)–(4.5)'
 
 [[node]]
+id = 'stokesMinRes_spectralBound'
+source = 'elman2014finite, §4.1, (4.5)'
+
+[[node]]
 id = 'preconditionedStokesMinRes'
-kind = 'definition'
-desc = '''
-For SPD M=HHᵀ, define a preconditioned MINRES iterate as the pullback x=H⁻ᵀy of MINRES for K̂=H⁻¹KH⁻ᵀ and b̂=H⁻¹b starting at Hᵀx₀. The congruence keeps inertia while K̂ is similar to M⁻¹K. Equivalently the untransformed iterate belongs to x₀+K_k(M⁻¹K,M⁻¹r₀) and minimizes ‖r‖_{M⁻¹}=‖H⁻¹r‖₂ over r₀+span{KM⁻¹r₀,…,(KM⁻¹)^k r₀}. Use Krylov.IsPreconditioner.isMinResidual_energyEnd_iff.
-'''
-deps = ["_root_.ElmanSilvesterWathen.Chapter02.poissonMinResIterate"]
 source = 'elman2014finite, §4.1, (4.6) and following displays'
+
+[[node]]
+id = 'preconditionedStokesMinRes_iff_factored'
+source = 'elman2014finite, §4.1, (4.6)'
+
+[[node]]
+id = 'stokesMinRes_factored_system'
+source = 'elman2014finite, §4.1, (4.6)'
+
+[[node]]
+id = 'stokesMinRes_factored_similarity'
+source = 'elman2014finite, §4.1, similarity following (4.7)'
 
 [[node]]
 id = 'algorithm_4_1'
@@ -59,9 +81,21 @@ source = 'elman2014finite, §4.1, Algorithm 4.1 and preceding text'
 
 [[node]]
 id = 'preconditionedStokesMinRes_minimax'
+source = 'elman2014finite, §4.1, (4.7)'
+
+[[node]]
+id = 'preconditionedStokesMinRes_minimax_nonzero'
 kind = 'theorem'
 desc = '''
-For symmetric K and SPD M, any kth preconditioned MINRES residual satisfies ‖r_k‖_{M⁻¹}≤‖r₀‖_{M⁻¹} min_{p∈Π_k,p(0)=1} max_{λ∈σ(M⁻¹K)}|p(λ)|. Use r₀≠0 for the ratio form. For consistent Kx=b, the initial transformed residual belongs to range K̂, so the estimate may use only the nonzero spectrum. Use Krylov.Convergence.Polynomial and Krylov.Singular.
+For a consistent Stokes system, the weighted initial residual belongs to the range of the symmetric preconditioned operator. Derive the minimax bound (4.7) using only the nonzero spectrum since the initial residual has zero components in the nullspace.
 '''
-deps = ["preconditionedStokesMinRes", "stokesMinRes_polynomial"]
-source = 'elman2014finite, §4.1, (4.7)'
+deps = ["preconditionedStokesMinRes_minimax"]
+source = 'elman2014finite, §4.1, (4.7) in the consistent singular case'
+
+[[node]]
+id = 'stokesNormalEquations_iff_of_consistent'
+source = 'elman2014finite, §4.1, (4.3) and §7.1, normal equations'
+
+[[node]]
+id = 'stokesUzawaStep_momentum'
+source = 'elman2014finite, §4.1 and Chapter 4 discussion'

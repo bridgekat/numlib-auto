@@ -222,6 +222,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
@@ -231,6 +232,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
 import NumlibSurface.FongSaunders
 import NumlibSurface.FongSaunders.Section01
 import NumlibSurface.FongSaunders.Section02

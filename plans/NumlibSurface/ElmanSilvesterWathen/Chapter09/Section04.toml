@@ -1,7 +1,4 @@
 namespace = "ElmanSilvesterWathen.Chapter09"
-desc = '''
-Exact and inexact nonlinear iterations. Reuse Numlib.Nonlinear.Newton, especially norm_step_sub_le and norm_approxStep_sub_le for the exact quadratic term and nearby derivative inverse, but match the residual-relative forcing condition. Reuse Chapter 8 coordinate assembly and the preceding stopping rule. The PDF prints the Jacobian F_k in (9.75) where the residual needs the Picard block; distinguish these in the surface. Benchmarks and timings are empirical.
-'''
 
 [[node]]
 id = "IsInexactNewtonStep"
@@ -58,12 +55,7 @@ deps = ["discreteNavierStokesNonlinearMap", "_root_.ElmanSilvesterWathen.Chapter
 
 [[node]]
 id = "distributiveRelaxationTransform"
-kind = "definition"
 source = 'elman2014finite, Eq. (9.79) and following text'
-desc = '''
-For C=0 right-multiply by R=[I,Bᵀ;0,−F_p] and set x=R x̂. For invertible F_p on the pressure space this is a change of variables. The transformed coefficient is [F,E;B,G], E=FBᵀ−BᵀF_p and G=BBᵀ. Define distributive relaxation using subsidiary Gauss–Seidel or incomplete-factorization smoothers for F,G. The cited small-commutator claim concerns aligned common grids with appropriate consistency and needs a separate Taylor estimate. Numlib.Stationary.Sweep supplies generic sweeps.
-'''
-deps = ["navierStokesSystemMatrix", "pressureConvectionDiffusionMatrix"]
 
 [[node]]
 id = "augmentedNavierStokes_iff"
@@ -100,3 +92,43 @@ desc = '''
 For stable time discretization step (u_{m+1},p_{m+1}) with rhs (f_m,g_m), define the approximate factorization [F,0;B,−BH₁Bᵀ][I,H₂Bᵀ;0,I]=[F,FH₂Bᵀ;B,B(H₂−H₁)Bᵀ]. For first-order splitting with implicit diffusion and explicit convection, F=Qv/Δt+νA and H₁=H₂=Δt Qv⁻¹. Express the resulting velocity correction as the mass-orthogonal projection onto the divergence constraint; reuse Numlib.Variational.ProjectionMethod where appropriate and share the fuller time-dependent treatment with Chapter 10.
 '''
 deps = ["navierStokesSystemMatrix"]
+
+[[node]]
+id = 'stokesVankaStep'
+source = 'elman2014finite, Chapter 9, discussion following (9.79), Stokes case'
+
+[[node]]
+id = 'stokesVankaStep_localResidual'
+source = 'elman2014finite, Chapter 9, discussion following (9.79), Stokes case'
+
+[[node]]
+id = 'stokesVankaSweep'
+source = 'elman2014finite, Chapter 9, discussion following (9.79), Stokes case'
+
+[[node]]
+id = 'stokesVankaSweep_error'
+source = 'elman2014finite, Chapter 9, discussion following (9.79), Stokes case'
+
+[[node]]
+id = 'stokesVankaMultigrid_meshUniformContraction'
+kind = 'theorem'
+desc = '''
+For a specified stable Stokes discretization and gauge, define the mesh hierarchy, velocity and pressure prolongation, coarse solve, patch family, and damping. Prove the smoothing and coarse approximation estimates needed for mesh-uniform contraction. The local residual and sweep error identities do not imply contraction on their own. The empirical comparisons in the Chapter 9 discussion and Chapter 4 computational exercises are outside the algebraic formalization.
+'''
+deps = ["stokesVankaSweep_error"]
+source = 'elman2014finite, Chapter 9, discussion following (9.79)'
+
+[[node]]
+id = 'stokesVankaStep_eq_of_not_isUnit'
+source = 'elman2014finite, Chapter 9, discussion following (9.79)'
+
+[[node]]
+id = 'distributiveRelaxationTransform_mul'
+source = 'elman2014finite, Eq. (9.79) and following text'
+
+[[node]]
+id = 'distributiveRelaxationSmoother'
+kind = 'definition'
+desc = 'Define the Gauss–Seidel or incomplete-factorization subsidiary smoothers on both transformed blocks. Derive their pressure and velocity update and the small-commutator estimate under the aligned-grid and consistency hypotheses.'
+source = 'elman2014finite, Eq. (9.79) and following text'
+deps = ['distributiveRelaxationTransform_mul']

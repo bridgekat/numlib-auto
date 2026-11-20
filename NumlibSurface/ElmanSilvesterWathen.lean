@@ -14,6 +14,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
@@ -23,6 +24,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
 
 /-!
 # Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers*
@@ -53,8 +55,8 @@ gives uniqueness under coercivity and the inf–sup condition. The mixed Galerki
 gives the saddle matrix, identifies the discrete pressure kernel, proves the essential flux
 condition, and analyzes the four-cell checkerboard mode and its stabilization. The mixed forms
 also give element assembly and affine triangle quadrature for the divergence and pressure mass.
-Chapter 4 gives the natural Stokes error norm, the exact residual preconditioner, and
-the spectra of the ideal Schur and pressure-mass preconditioned systems.
+Chapter 4 gives the Uzawa pressure iteration, weighted MINRES, the natural Stokes
+error norm, and the spectra of the ideal Schur and pressure-mass preconditioned systems.
 Chapter 5 gives the continuous Poisson control problem, its four reference examples,
 and the full and reduced Galerkin optimality systems with their adjoint Schur block.
 Chapter 6 gives coercivity and continuity definitions and the bounded weak forms for
@@ -62,8 +64,9 @@ convection–diffusion. Chapter 7 gives GMRES residual estimates and exact-arith
 GMRES, BiCG and BiCGSTAB recurrences and stationary splittings. Chapter 8 gives the
 steady Navier–Stokes and Euler models, their scaling, and reference flows. Chapter 9 gives block
 factorizations, spectral bounds, exact-preconditioner iteration counts, and the
-comparison of physical GMRES iterates. The pressure Schur approximations include
-the exact discrete commutator defect and the least-squares commutator formula.
+comparison of physical GMRES iterates. The pressure Schur approximations include the exact
+commutator defect and the least-squares formula. The chapter discussion gives Vanka patches
+and the distributive change of variables.
 
 ## Contents
 
@@ -81,6 +84,7 @@ the exact discrete commutator defect and the least-squares commutator formula.
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
 | §3.3 Mixed Galerkin approximation | `Chapter03.Section03` | Saddle matrix, pressure kernel, flux |
 | §3.4 Mixed approximation error | `Chapter03.Section04` | Mixed forms and local assembly |
+| §4.1 Preconditioned MINRES | `Chapter04.Section01` | Weighted residuals and Uzawa |
 | §4.2 Preconditioning | `Chapter04.Section02` | Error norms, Schur blocks, spectral bounds |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §5.2 Optimization and discretization | `Chapter05.Section02` | Galerkin KKT system and reduction |
@@ -89,7 +93,8 @@ the exact discrete commutator defect and the least-squares commutator formula.
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
-| §9.2 Schur approximations | `Chapter09.Section02` | Commutators, pressure stencils, preconditioners |
+| §9.2 Schur approximations | `Chapter09.Section02` | Pressure stencils and commutators |
+| Chapter 9 discussion | `Chapter09.Section04` | Vanka patches and distributive relaxation |
 
 ## Conventions
 
@@ -181,8 +186,8 @@ the exact discrete commutator defect and the least-squares commutator formula.
 * **Chapter 3.** The general stream-function and corner results, the weak transfer
   from the broader §3.1 solution class, concrete mesh-pair stability, and error theory
   are pending.
-* **Chapter 4.** Relaxation and multigrid, the mass-preconditioned enclosed-flow gap,
-  and general stabilized and inexact preconditioner bounds are pending.
+* **Chapter 4.** Algorithm 4.1, mesh-uniform multigrid, the mass-preconditioned
+  enclosed-flow gap, and general stabilized and inexact preconditioner bounds are pending.
 * **Chapter 5.** The reference example trace and analytic optimality proofs, continuous
   optimality conditions, mesh-uniform estimates, Neumann variants, and §5.3 are pending.
 * **Chapter 6.** The convection boundary identity, well-posedness of the concrete
@@ -192,6 +197,7 @@ the exact discrete commutator defect and the least-squares commutator formula.
 * **Chapter 8.** The step outlet trace regularity, one-sided plate traces, and the weak
   formulation and approximation results are pending.
 * **Chapter 9.** Mesh boundary conditions for the pressure models, the weighted
-  least-squares minimization argument, concrete stabilizers, and §§9.3–9.4 are pending.
+  least-squares minimization argument, concrete stabilizers, iterative experiments, and
+  the inexact nonlinear convergence theory are pending.
 * **Chapters 10 and 11.** The unsteady and buoyancy-driven flow results are pending.
 -/
