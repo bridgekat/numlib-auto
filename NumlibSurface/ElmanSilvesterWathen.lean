@@ -113,7 +113,10 @@ recurrences, stationary splittings,
 and multidirectional residual sweeps. The rediscretized V-cycle and two-grid identity
 give a uniform contraction under common smoothing and approximation bounds.
 Chapter 8 gives the steady Navier–Stokes and Euler models, their scaling, the weak
-convection form, and the boundary flux identity for smooth fields. The Galerkin system
+convection form, and the boundary flux identity for smooth fields. The weak iteration
+analysis gives the residual and mixed Newton derivative, the Picard–Oseen equivalence,
+and local Newton and strict small-data velocity convergence under their stability hypotheses.
+The Galerkin system
 gives Oseen and Newton linearizations and the coefficient Jacobian. The enclosed-flow
 analysis gives the mixed error identity and small-data Galerkin estimates. Chapter 9 gives block
 factorizations, spectral bounds, exact-preconditioner iteration counts, and the

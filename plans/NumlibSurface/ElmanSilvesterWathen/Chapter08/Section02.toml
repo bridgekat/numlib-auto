@@ -165,13 +165,8 @@ After scaling length by the Poincaré constant, time by L²/ν, velocity by U=�
 deps = ["equation_8_25", "reynoldsNumber"]
 
 [[node]]
-id = "IsNonsingularNavierStokesBranch"
-kind = "definition"
-source = 'elman2014finite, Eq. (8.29) and preceding text'
-desc = '''
-A Reynolds-parameterized family of solutions with ν=1/ℛ and invertible mixed Fréchet derivative at every point, modulo constant pressure for enclosed flow. Its blocks are νa₀+c(u;·,·)+c(·;u,·), b and bᵗ. The printed right-hand side illustrates the homogeneous-divergence solve; encode a bounded isomorphism of mixed spaces and their duals, or derive it from the restricted inverse plus divergence inf-sup.
-'''
-deps = ["IsWeakNavierStokes", "navierStokesConvection"]
+id = 'IsNonsingularNavierStokesBranch'
+source = "elman2014finite, Eq. (8.29) and preceding text"
 
 [[node]]
 id = "zero_stability_eigenvalue_of_singular"
@@ -183,94 +178,49 @@ A nonzero kernel mode of the steady linearization modulo pressure constants is a
 deps = ["IsNavierStokesStabilityEigenpair", "IsNonsingularNavierStokesBranch"]
 
 [[node]]
-id = "navierStokesWeakResidual"
-kind = "definition"
-source = 'elman2014finite, §8.2.2, before Eqs. (8.30)–(8.31)'
-desc = '''
-R_k(v)=(f,v)−c(u_k;u_k,v)−ν(∇u_k,∇v)+(p_k,div v), r_k(q)=−(q,div u_k).
-'''
-deps = ["IsWeakNavierStokes"]
+id = 'navierStokesWeakResidual'
+source = "elman2014finite, §8.2.2, before Eqs. (8.30)–(8.31)"
 
 [[node]]
-id = "equation_8_30"
-kind = "theorem"
-source = 'elman2014finite, Eqs. (8.30)–(8.31)'
-desc = '''
-Adding a homogeneous correction to the current affine trial gives a weak solution iff D(u_k,δu,v)+ν(∇δu,∇v)−(δp,div v)=R_k(v) and (q,div δu)=r_k(q).
-'''
-deps = ["navierStokesWeakResidual", "convectionDifference"]
+id = 'equation_8_30'
+source = "elman2014finite, Eqs. (8.30)–(8.31)"
 
 [[node]]
-id = "IsNavierStokesNewtonCorrection"
-kind = "definition"
-source = 'elman2014finite, Eq. (8.32)'
-desc = '''
-Use (8.30)–(8.31) with D replaced by c(δu;u_k,v)+c(u_k;δu,v). Update by addition. Under bounded trilinearity this is the Fréchet derivative correction.
-'''
-deps = ["equation_8_30", "equation_8_21"]
+id = 'IsNavierStokesNewtonCorrection'
+source = "elman2014finite, Eq. (8.32)"
 
 [[node]]
-id = "IsNavierStokesPicardCorrection"
-kind = "definition"
-source = 'elman2014finite, Eq. (8.33)'
-desc = '''
-Use (8.30)–(8.31) with D replaced by c(u_k;δu,v), and update by addition.
-'''
-deps = ["equation_8_30"]
+id = 'IsNavierStokesPicardCorrection'
+source = "elman2014finite, Eq. (8.33)"
 
 [[node]]
-id = "IsOseenSolution"
-kind = "definition"
-source = 'elman2014finite, Eqs. (8.34)–(8.35)'
-desc = '''
-Freeze wind at u_k; require c(u_k;u_{k+1},v)+ν(∇u_{k+1},∇v)−(p_{k+1},div v)=(f,v) and weak zero divergence of u_{k+1}.
-'''
-deps = ["IsWeakNavierStokes"]
+id = 'IsOseenSolution'
+source = "elman2014finite, Eqs. (8.34)–(8.35)"
 
 [[node]]
-id = "picardCorrection_iff_oseen"
-kind = "theorem"
-source = 'elman2014finite, Eqs. (8.33)–(8.35) and following text'
-desc = '''
-The additive Picard update agrees with the affine Oseen solution by cancellation; initial pressure cancels. Any fixed point of the velocity-pressure update is a weak Navier–Stokes solution.
-'''
-deps = ["IsNavierStokesPicardCorrection", "IsOseenSolution"]
+id = 'picardCorrection_iff_oseen'
+source = "elman2014finite, Eqs. (8.33)–(8.35) and following text"
 
 [[node]]
-id = "newtonCorrection_eq_zero_of_nonsingular"
-kind = "theorem"
-source = 'elman2014finite, §8.2.2, following Eq. (8.32)'
-desc = '''
-At a solution on a nonsingular branch the Newton correction is zero in velocity and in gauge-fixed pressure.
-'''
-deps = ["IsNonsingularNavierStokesBranch", "IsNavierStokesNewtonCorrection"]
+id = 'newtonCorrection_eq_zero_of_nonsingular'
+source = "elman2014finite, §8.2.2, following Eq. (8.32)"
 
 [[node]]
-id = "navierStokes_newton_local_quadratic"
-kind = "theorem"
-source = 'elman2014finite, §8.2.2, Newton convergence text'
-desc = '''
-Near a fixed nonsingular solution with a bounded mixed derivative inverse, exact Newton is locally quadratically convergent to that solution. The first updated pressure is independent of initial pressure, since the residual is affine in pressure and its derivative block is fixed. Use Numlib.Nonlinear.Newton after identifying the quadratic remainder and apply it to the reduced velocity first or exploit this cancellation to allow arbitrary initial pressure.
-'''
-deps = ["IsNonsingularNavierStokesBranch", "IsNavierStokesNewtonCorrection"]
+id = 'navierStokes_newton_local_quadratic'
+source = "elman2014finite, §8.2.2, Newton convergence text"
 
 [[node]]
 id = "navierStokes_picard_global_of_smallData"
 kind = "theorem"
 source = 'elman2014finite, §8.2.2, closing paragraph'
 desc = '''
-For zero full Dirichlet and (8.17), Picard converges from any solenoidal initial H¹₀ velocity to the unique weak pair modulo constants. A general initial wind is allowed provided its first Oseen solve is well posed; the resulting iterate is solenoidal. The printed arbitrary-initial-velocity assertion suppresses this first-solve issue because non-solenoidal convection need not be skew. The strict-smallness contraction factor is Γ*‖f‖*/ν². At threshold, when solution energy saturates, the force is the Riesz functional ν(∇u,∇·); use the Oseen energy identity to exclude equality in the skew bilinear norm bound for nonzero error, and compactness of H¹₀→L⁴ to turn strict decrease into convergence.
+The strict-data velocity convergence is available for a supplied weak solution and Oseen trajectory. Obtain those from the full Dirichlet problem, recover pressure convergence by the inf–sup bound, and extend through the equality threshold. For zero full Dirichlet and (8.17), Picard converges from any solenoidal initial H¹₀ velocity to the unique weak pair modulo constants. A general initial wind is allowed provided its first Oseen solve is well posed; the resulting iterate is solenoidal. The printed arbitrary-initial-velocity assertion suppresses this first-solve issue because non-solenoidal convection need not be skew. The strict-smallness contraction factor is Γ*‖f‖*/ν². At threshold, when solution energy saturates, the force is the Riesz functional ν(∇u,∇·); use the Oseen energy identity to exclude equality in the skew bilinear norm bound for nonzero error, and compactness of H¹₀→L⁴ to turn strict decrease into convergence.
 '''
 deps = ["equation_8_17", "picardCorrection_iff_oseen", "navierStokesConvection_green_sobolev"]
 
 [[node]]
-id = "navierStokesSkewConvection"
-kind = "definition"
-source = 'elman2014finite, Chapter 8 discussion, skew-symmetric formulation'
-desc = '''
-Use c_skew(z;u,v)=c(z;u,v)+(1/2)∫Ω (div z)(u·v). Under full homogeneous velocity test traces it is skew in u,v, even when the discrete wind has only weak zero divergence. Its assembled convection matrix is skew-symmetric. For pointwise solenoidal solutions the modification vanishes, so the continuum equations agree.
-'''
-deps = ["navierStokesConvection_green_sobolev"]
+id = 'navierStokesSkewConvection'
+source = "elman2014finite, Chapter 8 discussion, skew-symmetric formulation"
 
 [[node]]
 id = "navierStokesContinuation"
@@ -288,3 +238,141 @@ source = 'elman2014finite, (8.10), corrected body-force integral in (8.52)'
 [[node]]
 id = 'IsWeakNavierStokesForLoad'
 source = 'elman2014finite, (8.10)–(8.11), (8.52)'
+
+[[node]]
+id = 'hasFDerivAt_navierStokesNewtonChart'
+source = 'elman2014finite, §8.2.2, (8.32), Fréchet derivative'
+
+[[node]]
+id = 'isOseenSolution_self_iff'
+source = 'elman2014finite, §8.2.2, (8.34)–(8.35)'
+
+[[node]]
+id = 'navierStokesNewtonChart'
+source = 'elman2014finite, §8.2.2, (8.32), affine error coordinates'
+
+[[node]]
+id = 'navierStokesNewtonChartDerivative'
+source = 'elman2014finite, §8.2.2, affine chart Jacobian'
+
+[[node]]
+id = 'navierStokesNewtonChartDerivative_eq'
+source = 'elman2014finite, §8.2.2, (8.32), affine chart Jacobian'
+
+[[node]]
+id = 'navierStokesNewtonChart_eq_neg_residual'
+source = 'elman2014finite, §8.2.2, (8.30)–(8.32)'
+
+[[node]]
+id = 'navierStokesNewtonChart_zero'
+source = 'elman2014finite, §8.2.2, (8.32), affine error coordinates'
+
+[[node]]
+id = 'navierStokesSkewConvection_apply'
+source = 'elman2014finite, Chapter 8 discussion, skew convection'
+
+[[node]]
+id = 'navierStokesSkewConvection_eq_classical_corrected'
+source = 'elman2014finite, Chapter 8 discussion and Problem 8.2'
+
+[[node]]
+id = 'navierStokesSkewConvection_eq_convection'
+source = 'elman2014finite, Chapter 8 discussion and Problem 8.2'
+
+[[node]]
+id = 'navierStokesSkewConvection_matrix_transpose'
+source = 'elman2014finite, Chapter 8 discussion, skew convection matrix'
+
+[[node]]
+id = 'navierStokesSkewConvection_self'
+source = 'elman2014finite, Chapter 8 discussion, skew convection'
+
+[[node]]
+id = 'navierStokesSkewConvection_skew'
+source = 'elman2014finite, Chapter 8 discussion, skew convection'
+
+[[node]]
+id = 'navierStokesVelocityGradientNorm'
+source = 'elman2014finite, §8.2, (8.15)–(8.17)'
+
+[[node]]
+id = 'navierStokesWeakJacobian'
+source = 'elman2014finite, §8.2, (8.29) and (8.32)'
+
+[[node]]
+id = 'navierStokesWeakJacobian_continuity'
+source = 'elman2014finite, §8.2, (8.29) and (8.32)'
+
+[[node]]
+id = 'navierStokesWeakJacobian_momentum'
+source = 'elman2014finite, §8.2, (8.29) and (8.32)'
+
+[[node]]
+id = 'navierStokesWeakResidual_continuity'
+source = 'elman2014finite, §8.2.2, before (8.30)–(8.31)'
+
+[[node]]
+id = 'navierStokesWeakResidual_eq_zero_iff'
+source = 'elman2014finite, §8.2.2, weak residual'
+
+[[node]]
+id = 'navierStokesWeakResidual_momentum'
+source = 'elman2014finite, §8.2.2, before (8.30)–(8.31)'
+
+[[node]]
+id = 'navierStokes_picard_global_of_strictSmallData'
+source = 'elman2014finite, §8.2.2, strict small-data velocity convergence'
+
+[[node]]
+id = 'newtonCorrection_error_equations'
+source = 'elman2014finite, §8.2.2, local Newton convergence following (8.32)'
+
+[[node]]
+id = 'newtonCorrection_iff_updated_equations'
+source = 'elman2014finite, §8.2.2, (8.32)'
+
+[[node]]
+id = 'newtonCorrection_pressure_shift'
+source = 'elman2014finite, §8.2.2, discussion following (8.32)'
+
+[[node]]
+id = 'oseen_gradientNorm_le'
+source = 'elman2014finite, §8.2.2, (8.34)–(8.35), energy estimate'
+
+[[node]]
+id = 'oseen_picard_gradient_error_le'
+source = 'elman2014finite, §8.2.2, (8.34)–(8.35), strict small-data bound'
+
+[[node]]
+id = 'weakJacobian_apply_eq_neg_chart_iff'
+source = 'elman2014finite, §8.2.2, (8.32), pressure gauge'
+
+[[node]]
+id = 'navierStokes_newton_arbitraryInitialPressure'
+kind = 'theorem'
+source = 'elman2014finite, §8.2.2, Newton convergence after (8.32)'
+desc = '''
+Combine the first-step pressure shift with the mixed local theorem to formulate an
+arbitrary initial pressure trajectory that immediately enters the chosen pressure gauge.
+The tested weak correction is independent of this first pressure after updating.
+'''
+deps = ['navierStokes_newton_local_quadratic', 'newtonCorrection_pressure_shift']
+
+[[node]]
+id = 'navierStokesSkewConvection_corrected_sobolev'
+kind = 'theorem'
+source = 'elman2014finite, Chapter 8 discussion and Problem 8.2'
+desc = '''
+Identify the antisymmetric Sobolev form with ordinary convection plus the half-divergence
+volume term whenever the full-boundary flux vanishes. The smooth representative identity
+and skew matrix result are available. For general homogeneous Sobolev traces, extend
+integration by parts, then specialize to solenoidal fields to recover ordinary convection.
+'''
+deps = ['navierStokesSkewConvection_eq_classical_corrected', 'navierStokesConvection_green_sobolev']
+
+[[node]]
+id = 'nonsingularNavierStokesBranch_physical_gauge'
+kind = 'theorem'
+source = 'elman2014finite, Eq. (8.29) and surrounding text'
+desc = '''In enclosed flow, identify the mean-zero pressure realization with the quotient by constants and show that the divergence of a full zero-trace test velocity belongs to it. Transfer invertibility of the chart derivative to the nonsingular linearized mixed system with full continuity testing. Handle the open-boundary pressure realization using its physical nullspace.'''
+deps = ['IsNonsingularNavierStokesBranch']

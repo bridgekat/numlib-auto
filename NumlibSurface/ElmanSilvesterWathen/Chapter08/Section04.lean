@@ -96,7 +96,8 @@ theorem equation_8_61 {X : Submodule ℝ U} {Q : Submodule ℝ P}
   linarith only [hvel, hpres]
 
 /-- The gradient energy seminorm used in (8.55) and (8.68). -/
-def navierStokesGradientNorm (u : U) : ℝ := Real.sqrt (a u u)
+noncomputable abbrev navierStokesGradientNorm (u : U) : ℝ :=
+  navierStokesVelocityGradientNorm Ω u
 
 local notation "G" => navierStokesGradientNorm Ω
 
