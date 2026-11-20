@@ -139,10 +139,11 @@ The fully discrete Oseen step gives the mass and lift contributions, the saddle
 factorization, and small-step Schur limits for exact and modeled pressure blocks.
 Chapter 11 gives the dimensional and scaled Boussinesq equations, rectangular
 cavity data with arclength traces, the vertical conductive profile, classical lateral
-thermal uniqueness, and the obstruction to a motionless
-laterally heated equilibrium. The mixed weak formulation gives the coupled
-trapezoidal increments, the adaptive temperature and velocity controls, and the
-assembled block system with both essential lift contributions. The solver analysis
+thermal uniqueness, and the obstruction to a motionless laterally heated equilibrium.
+The mixed Green identities use the physical no-slip and thermal wall traces. The weak
+formulation gives the coupled trapezoidal increments, adaptive controls, and the assembled
+block system with both essential lift contributions. The perturbation energy decays under
+the stated coupled production and dissipation bounds. The solver analysis
 gives block elimination, a gauge for consistent enclosed systems, and a two-step
 GMRES bound for exact invertible block preconditioning.
 
@@ -192,7 +193,7 @@ GMRES bound for exact invertible block preconditioning.
 | §10.2 Temporal discretization | `Chapter10.Section02` | Split stages, energy, and TR–AB2 |
 | §10.3 Iterative solvers | `Chapter10.Section03` | Oseen blocks and mass limits |
 | §11.1 Reference problems | `Chapter11.Section01` | Boussinesq scaling, cavity traces and profiles |
-| §11.2 Weak and discrete formulations | `Chapter11.Section02` | Coupled increments and assembly |
+| §11.2 Weak and discrete formulations | `Chapter11.Section02` | Physical Green identities and coupled steps |
 | §11.3 Iterative solvers | `Chapter11.Section03` | Elimination and block preconditioning |
 
 ## Conventions

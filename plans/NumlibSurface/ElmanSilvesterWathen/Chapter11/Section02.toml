@@ -101,13 +101,70 @@ id = 'boussinesqBlockSystem_temperatureLift_perturbation'
 source = 'elman2014finite, §11.3, equation (11.27)'
 
 [[node]]
+id = 'cavityThermalDirichlet'
+source = 'elman2014finite, (11.8), (11.18)'
+
+[[node]]
+id = 'cavityTemperatureTrace'
+source = 'elman2014finite, (11.8), (11.18)'
+
+[[node]]
+id = 'cavityVelocityTrace'
+source = 'elman2014finite, (11.16), no-slip wall condition'
+
+[[node]]
+id = 'cavityTemperatureTrial'
+source = 'elman2014finite, (11.18), affine essential trace'
+
+[[node]]
+id = 'cavityL4Embedding'
+source = 'elman2014finite, §11.2, convection operators of (11.16), (11.18)'
+
+[[node]]
 id = 'cavityBoussinesqMixedGreenIdentity'
+source = 'elman2014finite, §11.2, equation (11.18)'
+
+[[node]]
+id = 'cavityBoussinesqMomentumGreen'
+source = 'elman2014finite, §11.2, equation (11.16)'
+
+[[node]]
+id = 'cavityBoussinesqClassicalTraces'
+source = 'elman2014finite, (11.8), (11.16)–(11.18)'
+
+[[node]]
+id = 'cavityBoussinesqEndpoint_of_L2'
+source = 'elman2014finite, (11.15)–(11.18), frozen endpoint equations'
+
+[[node]]
+id = 'cavityTemperatureDatum_wall_values'
+source = 'elman2014finite, (11.8)'
+
+[[node]]
+id = 'cavityTemperatureLift_step'
+source = 'elman2014finite, (11.8), (11.19)'
+
+[[node]]
+id = 'cavityVelocityIncrement_mem_tests'
+source = 'elman2014finite, (11.19), no-slip increment'
+
+[[node]]
+id = 'cavityBoussinesqEnergyMargin'
+source = 'elman2014finite, Chapter 11 opening, stability discussion after (11.13)'
+
+[[node]]
+id = 'cavityBoussinesqEnergyDecay'
+source = 'elman2014finite, Chapter 11 opening, stability discussion after (11.13)'
+
+[[node]]
+id = 'cavityBoussinesqClassicalFrozenEndpoint'
 kind = 'theorem'
-source = 'elman2014finite, §11.2, equations (11.16)–(11.18)'
-desc = """Construct the restricted heat trace spaces on concrete cavity faces and derive the zero
-natural thermal load from the normal-flux condition by Green's identity. Relate the classical
-data of §11.1 to the weak spatial operators and the admissible affine trial spaces."""
-deps = ["equation_11_18", "boussinesqLift_trace"]
+source = 'elman2014finite, (11.15)–(11.18), pointwise frozen endpoint equations'
+desc = """Starting from the pointwise frozen-wind endpoint balances and adequate up-to-boundary
+regularity or Sobolev representatives, identify all rates and derivatives as spatial L²
+classes and invoke the weak endpoint result. The exact time-dependent trajectory need
+not satisfy the discretized endpoint balances at its time samples."""
+deps = ["cavityBoussinesqClassicalTraces", "cavityBoussinesqEndpoint_of_L2"]
 
 [[node]]
 id = 'cavityBoussinesqConformingMixedApproximation'
@@ -118,4 +175,4 @@ the Q2 velocity and thermal subspaces and Q1 pressure with their respective esse
 prove polynomial conformity and obtain the pertinent pressure gauge and well-posedness
 hypotheses for the chosen mixed pair and frozen wind."""
 deps = ["boussinesq_tr_sequential_solve", "boussinesqIncrement_iff_blockSystem",
-        "cavityBoussinesqMixedGreenIdentity"]
+        "cavityBoussinesqMixedGreenIdentity", "cavityTemperatureLift_step"]
