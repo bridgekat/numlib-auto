@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter05"
+
+[[node]]
+id = "example_5_1_2_target_boundary_mismatch"
+source = "elman2014finite, Example 5.1.2, one-sided target value on the lower-left outer sides"

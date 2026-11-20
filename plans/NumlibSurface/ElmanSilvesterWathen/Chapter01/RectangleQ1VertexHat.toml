@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangleQ1VertexHat"
+source = "elman2014finite, Theorem 3.11, nodal interface tests"
+
+[[node]]
+id = "poissonRectangleQ1VertexHat_ae_zero"
+source = "elman2014finite, Theorem 3.11, nodal interface tests"
+
+[[node]]
+id = "poissonRectangleQ1VertexHat_side_integral"
+source = "elman2014finite, Theorem 3.11, nodal interface tests"

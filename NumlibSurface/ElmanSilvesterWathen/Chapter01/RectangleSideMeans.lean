@@ -12,7 +12,9 @@ Integration by parts compares the cell mean with the mean on either
 normal endpoint. Fubini and the quadratic integral bound give the
 aspect-dependent factor for the side-to-volume difference.
 Arclength and the shared-side geometry transfer the estimates to
-fitted physical cells and their neighbors.
+fitted physical cells and their neighbors. Cell means telescope along
+a chain of adjacent cells. Integrating a coordinate derivative gives
+the two corresponding physical side fluxes.
 -/
 
 open MeasureTheory Set TopologicalSpace
@@ -53,7 +55,6 @@ theorem interval_integral_sub_right_eq {a b : ℝ} {f D : ℝ → ℝ}
       rw [intervalIntegral.integral_symm a b, neg_neg]
       rw [show (fun t => (a - t) * D t) = (fun t => -((t - a) * D t)) from
         funext (by intro t; ring), intervalIntegral.integral_neg]
-
 
 open EuclideanSpace
 
@@ -135,7 +136,6 @@ theorem euclideanRectangle_integral_iterated {a b c d : ℝ} (f : FlowSpace 2 �
     _ = _ := by
       rw [rectangle_integral_iterated F hF]
       simp only [F, Function.comp_apply, E, planeMeasurableEquiv_symm_apply]
-
 
 private theorem rectangle_sqrt_volume {a b c d : ℝ} (hab : a ≤ b) (hcd : c ≤ d) :
     Real.sqrt (volume.real (Ioo a b ×ˢ Ioo c d)) = Real.sqrt ((b - a) * (d - c)) := by
@@ -485,5 +485,133 @@ theorem poissonRectangle_neighbor_cellMean_le {Ω : Opens V} {I : Type*}
   refine h.trans (add_le_add ?_ hs)
   rw [norm_sub_rev]
   exact ht
+
+/-- The mean of a scalar field over a physical rectangle. -/
+noncomputable def poissonRectangleCellMean (T : PoissonRectangle) (f : V → ℝ) : ℝ :=
+  (∫ p in (T.cell : Set V), f p) / (T.width * T.height)
+
+/-- On a chain of adjacent fitted rectangles, the cell-average difference
+is bounded using the sum of the cell derivative norms along the chain. -/
+theorem poissonRectangle_cellMean_le_of_sideChain {Ω : Opens V} {I : Type*}
+    (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M)
+    {f : V → ℝ} (hf : ContDiff ℝ 1 f) {ρ : ℝ}
+    (ha : ∀ i, (M.cells i).aspect ≤ ρ) (G : I → ℝ)
+    (hG : ∀ i (a : Fin 2), Real.sqrt (∫ p in ((M.cells i).cell : Set V),
+      (fderiv ℝ f p (EuclideanSpace.single a 1)) ^ 2) ≤ G i)
+    (cells : ℕ → I) (m : ℕ)
+    (hpath : ∀ k < m, ∃ e : I × Fin 4, ∃ he : ¬ poissonRectangleIsBoundarySide M R e,
+      cells k = e.1 ∧ cells (k + 1) = (poissonRectanglePartner M R e he).1) :
+    ‖poissonRectangleCellMean (M.cells (cells 0)) f -
+      poissonRectangleCellMean (M.cells (cells m)) f‖ ≤
+      Real.sqrt ρ * ∑ k ∈ Finset.range m, (G (cells k) + G (cells (k + 1))) := by
+  rw [Finset.mul_sum]
+  change dist (poissonRectangleCellMean (M.cells (cells 0)) f)
+    (poissonRectangleCellMean (M.cells (cells m)) f) ≤ _
+  refine dist_le_range_sum_of_dist_le (f := fun k => poissonRectangleCellMean (M.cells (cells k)) f) m ?_
+  intro k hk
+  obtain ⟨e, he, hleft, hright⟩ := hpath k hk
+  rw [hleft, hright, dist_eq_norm, mul_add]
+  refine (poissonRectangle_neighbor_cellMean_le M R e he hf).trans ?_
+  apply add_le_add
+  · exact mul_le_mul (Real.sqrt_le_sqrt (ha _)) (hG _ _) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  · exact mul_le_mul (Real.sqrt_le_sqrt (ha _)) (hG _ _) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+
+/-- The integral of the vertical derivative is the difference of
+the upper and lower physical side integrals. -/
+theorem euclideanRectangle_integral_verticalDerivative {a b c d : ℝ}
+    (hab : a < b) (hcd : c < d) {f : V → ℝ} (hf : ContDiff ℝ 1 f) :
+    (∫ p in (EuclideanSpace.rect a b c d : Set V),
+      fderiv ℝ f p (EuclideanSpace.single 1 1)) =
+    (∫ p, f p ∂edgeMeasure (WithLp.toLp 2 ![a, d]) (WithLp.toLp 2 ![b, d])) -
+      ∫ p, f p ∂edgeMeasure (WithLp.toLp 2 ![a, c]) (WithLp.toLp 2 ![b, c]) := by
+  have hD : Continuous (fun p : V => fderiv ℝ f p (EuclideanSpace.single 1 1)) :=
+    (hf.continuous_fderiv (by decide : (1 : WithTop ℕ∞) ≠ 0)).clm_apply continuous_const
+  rw [euclideanRectangle_integral_iterated _ hD, integral_horizontalEdge_eq hab hf.continuous,
+    integral_horizontalEdge_eq hab hf.continuous]
+  have hInt (y : ℝ) : IntegrableOn (fun x => f (WithLp.toLp 2 ![x, y])) (Ioo a b) :=
+    ((hf.continuous.comp (continuous_toLp₂ continuous_id continuous_const)).continuousOn.integrableOn_compact
+      isCompact_Icc).mono_set Ioo_subset_Icc_self
+  rw [← integral_sub (hInt d) (hInt c)]
+  apply integral_congr_ae
+  filter_upwards with x
+  rw [← intervalIntegral_eq_integral_Ioo hcd.le]
+  apply intervalIntegral.integral_eq_sub_of_hasDerivAt
+  · intro y _
+    exact (hf.differentiable (by decide) _).hasFDerivAt.comp_hasDerivAt y (hasDerivAt_toLp_snd x y)
+  · exact (hD.comp (continuous_toLp₂ continuous_const continuous_id)).intervalIntegrable _ _
+
+/-- The integral of the horizontal derivative is the difference of
+the right and left physical side integrals. -/
+theorem euclideanRectangle_integral_horizontalDerivative {a b c d : ℝ}
+    (hab : a < b) (hcd : c < d) {f : V → ℝ} (hf : ContDiff ℝ 1 f) :
+    (∫ p in (EuclideanSpace.rect a b c d : Set V),
+      fderiv ℝ f p (EuclideanSpace.single 0 1)) =
+    (∫ p, f p ∂edgeMeasure (WithLp.toLp 2 ![b, c]) (WithLp.toLp 2 ![b, d])) -
+      ∫ p, f p ∂edgeMeasure (WithLp.toLp 2 ![a, c]) (WithLp.toLp 2 ![a, d]) := by
+  let D (p : V) := fderiv ℝ f p (EuclideanSpace.single 0 1)
+  have hD : Continuous D :=
+    (hf.continuous_fderiv (by decide : (1 : WithTop ℕ∞) ≠ 0)).clm_apply continuous_const
+  have h : Continuous (fun p : ℝ × ℝ => D (WithLp.toLp 2 ![p.2, p.1])) := by
+    have hl : Continuous (fun p : ℝ × ℝ => (WithLp.toLp 2 ![p.2, p.1] : V)) := by fun_prop
+    exact hD.comp hl
+  change (∫ p in (EuclideanSpace.rect a b c d : Set V), D p) = _
+  rw [plane_integral_prod_swap D, rectangle_integral_iterated _ h,
+    integral_verticalEdge_eq hcd hf.continuous, integral_verticalEdge_eq hcd hf.continuous]
+  have hInt (x : ℝ) : IntegrableOn (fun y => f (WithLp.toLp 2 ![x, y])) (Ioo c d) :=
+    ((hf.continuous.comp (continuous_toLp₂ continuous_const continuous_id)).continuousOn.integrableOn_compact
+      isCompact_Icc).mono_set Ioo_subset_Icc_self
+  rw [← integral_sub (hInt b) (hInt a)]
+  apply integral_congr_ae
+  filter_upwards with y
+  rw [← intervalIntegral_eq_integral_Ioo hab.le]
+  apply intervalIntegral.integral_eq_sub_of_hasDerivAt
+  · intro x _
+    exact (hf.differentiable (by decide) _).hasFDerivAt.comp_hasDerivAt x (hasDerivAt_toLp_fst x y)
+  · exact (hD.comp (continuous_toLp₂ continuous_id continuous_const)).intervalIntegrable _ _
+
+/-- The integral of a coordinate derivative over a physical rectangle is
+the outward flux through its two sides with a normal in that coordinate. -/
+theorem poissonRectangle_integral_partial_eq_side_flux (T : PoissonRectangle) (i : Fin 2)
+    {f : V → ℝ} (hf : ContDiff ℝ 1 f) :
+    let side (s : Fin 4) :=
+      edgeMeasure (T.vertex (PoissonRectangle.edgeStart s)) (T.vertex (PoissonRectangle.edgeEnd s))
+    (∫ p in (T.cell : Set V), fderiv ℝ f p (EuclideanSpace.single i 1)) =
+      (∫ p, f p ∂side (![1, 2] i)) - (∫ p, f p ∂side (![3, 0] i)) := by
+  let a := T.center 0 - T.width / 2
+  let b := T.center 0 + T.width / 2
+  let c := T.center 1 - T.height / 2
+  let d := T.center 1 + T.height / 2
+  have hab : a < b := by dsimp only [a, b]; linarith [T.width_pos]
+  have hcd : c < d := by dsimp only [c, d]; linarith [T.height_pos]
+  have hnode (s : Fin 4) : T.vertex s =
+      (![WithLp.toLp 2 ![a, c], WithLp.toLp 2 ![b, c],
+        WithLp.toLp 2 ![b, d], WithLp.toLp 2 ![a, d]] : Fin 4 → V) s := by
+    ext j
+    fin_cases s <;> fin_cases j <;>
+      norm_num [rectangle_vertex_coordinate, quadrilateralVertexIndex, q1Axis, a, b, c, d] <;> ring
+  dsimp only
+  rw [hnode (PoissonRectangle.edgeStart (![1, 2] i)),
+    hnode (PoissonRectangle.edgeEnd (![1, 2] i)),
+    hnode (PoissonRectangle.edgeStart (![3, 0] i)),
+    hnode (PoissonRectangle.edgeEnd (![3, 0] i))]
+  fin_cases i
+  · exact euclideanRectangle_integral_horizontalDerivative hab hcd hf
+  · exact euclideanRectangle_integral_verticalDerivative hab hcd hf
+
+/-- If the field vanishes on a Dirichlet side, the cell mean is controlled
+by its normal derivative on the cell. -/
+theorem poissonRectangle_cellMean_le_of_zero_on_side (T : PoissonRectangle) (s : Fin 4)
+    {f : V → ℝ} (hf : ContDiff ℝ 1 f) (hz : Set.EqOn f 0 (T.edge s)) :
+    ‖poissonRectangleCellMean T f‖ ≤
+      Real.sqrt T.aspect * Real.sqrt (∫ p in (T.cell : Set V),
+        (fderiv ℝ f p (EuclideanSpace.single (![1, 0, 1, 0] s) 1)) ^ 2) := by
+  let P := T.vertex (PoissonRectangle.edgeStart s)
+  let Q := T.vertex (PoissonRectangle.edgeEnd s)
+  have hzero : f =ᵐ[edgeMeasure P Q] 0 :=
+    (ae_mem_segment P Q).mono (fun _ hx => hz hx)
+  have h := poissonRectangle_sideMean_sub_cellMean_le T s hf
+  change ‖(∫ p, f p ∂edgeMeasure P Q) / ‖Q - P‖ - poissonRectangleCellMean T f‖ ≤ _ at h
+  rw [integral_congr_ae hzero] at h
+  simpa only [Pi.zero_apply, integral_zero, zero_div, zero_sub, norm_neg] using h
 
 end ElmanSilvesterWathen.Chapter01

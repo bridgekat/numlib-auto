@@ -55,3 +55,27 @@ source = "elman2014finite, Theorem 3.11, fitted side means"
 [[node]]
 id = "poissonRectangle_neighbor_cellMean_le"
 source = "elman2014finite, Theorem 3.11, fitted side means"
+
+[[node]]
+id = "poissonRectangleCellMean"
+source = "elman2014finite, Theorem 3.11, fitted rectangular flux tests"
+
+[[node]]
+id = "poissonRectangle_cellMean_le_of_sideChain"
+source = "elman2014finite, Theorem 3.11, fitted rectangular flux tests"
+
+[[node]]
+id = "euclideanRectangle_integral_verticalDerivative"
+source = "elman2014finite, Theorem 3.11, fitted rectangular flux tests"
+
+[[node]]
+id = "euclideanRectangle_integral_horizontalDerivative"
+source = "elman2014finite, Theorem 3.11, fitted rectangular flux tests"
+
+[[node]]
+id = "poissonRectangle_integral_partial_eq_side_flux"
+source = "elman2014finite, Theorem 3.11, fitted rectangular flux tests"
+
+[[node]]
+id = "poissonRectangle_cellMean_le_of_zero_on_side"
+source = "elman2014finite, Theorem 3.11, fitted rectangular flux tests"

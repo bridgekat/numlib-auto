@@ -66,13 +66,6 @@ desc = 'For the square boundary, identify the trace of the prescribed lift with 
 deps = ["example_5_1_1"]
 
 [[node]]
-id = 'example_5_1_2_target_boundary_mismatch'
-kind = 'theorem'
-source = 'elman2014finite, Example 5.1.2'
-desc = 'Show the indicator target has interior one-sided value one on the open lower-left outer edges, where the prescribed Dirichlet datum is zero.'
-deps = ["example_5_1_2"]
-
-[[node]]
 id = 'example_5_1_4_boundaryTrace'
 kind = 'theorem'
 source = 'elman2014finite, Example 5.1.4'

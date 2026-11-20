@@ -230,6 +230,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleEfficiency
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleCover
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleSideMeans
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleQ1SideTrace
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleQ1VertexHat
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleSource
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PlanarStiffness
@@ -276,6 +277,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.TwoIntervalMinimax
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.MinresIterationScaling
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.MinresIntervalEnclosures
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter05.ControlTargetBoundary
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
