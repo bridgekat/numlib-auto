@@ -154,8 +154,13 @@ id = 'minres_galerkin_recovery_at_grade'
 source = 'elman2014finite, §2.4, Fischer recovery, compatible terminal case'
 
 [[node]]
+id = 'minres_givensC_ne_zero_of_galerkin_lt_grade'
+source = 'elman2014finite, §2.4, Galerkin recovery after Algorithm 2.4'
+
+[[node]]
 id = 'minres_galerkin_recovery_of_local_injectivity'
-kind = 'theorem'
-desc = '''Below the grade, derive the Fischer formula with nonzero cosine under injectivity of the operator on the current Krylov space. Avoid requiring injectivity on the full space. The terminal compatible case is proved separately.'''
-source = 'elman2014finite, §2.4, after Algorithm 2.4'
-deps = ['minres_galerkin_recovery', 'minres_galerkin_recovery_at_grade']
+source = 'elman2014finite, §2.4, Fischer recovery under local Krylov injectivity'
+
+[[node]]
+id = 'minres_galerkin_recovery_of_lt_grade'
+source = 'elman2014finite, §2.4, Fischer recovery before Lanczos termination'

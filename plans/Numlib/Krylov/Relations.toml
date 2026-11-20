@@ -19,6 +19,12 @@ id = "inv_sq_norm_smoothing"
 id = "map_subspace_succ_eq_sup_span"
 
 [[node]]
+id = "injOn_subspace_of_lt_grade"
+
+[[node]]
+id = "minRes_eq_combination_of_injOn"
+
+[[node]]
 id = "minRes_eq_combination"
 
 [[node]]

@@ -31,7 +31,6 @@ including when the enclosing interval contains zero.
 
 * Explicit diagonal similarity of the two finite residual column matrices
   and the first breakdown of the raw CG recurrence for indefinite data.
-* Fischer recovery below the grade with only local Krylov injectivity.
 * A state-cached implementation with the textbook's single matrix-vector
   multiplication per step.
 -/
@@ -622,12 +621,24 @@ theorem minres_shortRecurrence_correct_stagnation (hA : (L A).IsSymmetric) {j : 
     exact fun h => (isUnit_hessenbergSq_iff_givensC_ne_zero hj).mp h hc
 
 
+/-- The Givens cosine is nonzero when the square Galerkin equations admit an
+iterate strictly before the Lanczos grade. -/
+theorem minres_givensC_ne_zero_of_galerkin_lt_grade (hA : (L A).IsSymmetric)
+    {j : ℕ} (hj : j + 1 < grade (L A) r₀) {xF : Vec}
+    (hF : IsGalerkinIterate (L A) b x₀ (j + 1) xF) : givensC H j ≠ 0 := by
+  intro hz
+  have h := hF.norm_residual_eq_div_norm_givensC hj.le
+    (algorithm_2_4_correct_of_lt_grade A b x₀ hA hj).1
+  rw [hz, norm_zero, div_zero, norm_eq_zero] at h
+  exact hj.not_ge (grade_le_of_apply_eq hF.mem (sub_eq_zero.mp h).symm)
+
 /-- The Galerkin iterate is recovered from MINRES by Fischer's correction.
 Here the residual estimate is the updated one, just before the convergence
-test. Injectivity gives a unique minimal-residual iterate, and the strict
+test. Injectivity on the current Krylov subspace gives uniqueness. The strict
 grade hypothesis keeps both residuals live. -/
-theorem minres_galerkin_recovery (hA : (L A).IsSymmetric) (hinj : Function.Injective (L A))
-    {j : ℕ} (hj : j + 1 < grade (L A) r₀) {xF : Vec}
+theorem minres_galerkin_recovery_of_local_injectivity (hA : (L A).IsSymmetric)
+    {j : ℕ} (hj : j + 1 < grade (L A) r₀)
+    (hinj : Set.InjOn (L A) (subspace (L A) r₀ (j + 1) : Set Vec)) {xF : Vec}
     (hF : IsGalerkinIterate (L A) b x₀ (j + 1) xF) :
     xF = (algorithm_2_4 A b x₀ (j + 1)).x -
       (givensS H j * (algorithm_2_4 A b x₀ (j + 1)).eta / givensC H j) •
@@ -638,12 +649,7 @@ theorem minres_galerkin_recovery (hA : (L A).IsSymmetric) (hinj : Function.Injec
   let c := givensC H j
   let s := givensS H j
   let w := minresGivensDirection A b x₀ j
-  have hc : c ≠ 0 := by
-    intro hz
-    have h := hF.norm_residual_eq_div_norm_givensC hj.le
-      (algorithm_2_4_correct_of_lt_grade A b x₀ hA hj).1
-    rw [show givensC H j = 0 from hz, norm_zero, div_zero, norm_eq_zero] at h
-    exact hj.not_ge (grade_le_of_apply_eq hF.mem (sub_eq_zero.mp h).symm)
+  have hc : c ≠ 0 := minres_givensC_ne_zero_of_galerkin_lt_grade A b x₀ hA hj hF
   have hF0 : b - L A xF ≠ 0 :=
     fun h => hj.not_ge (grade_le_of_apply_eq hF.mem (sub_eq_zero.mp h).symm)
   have hu := (algorithm_2_4_correct_of_lt_grade A b x₀ hA (by omega : j < grade (L A) r₀)).1
@@ -654,7 +660,7 @@ theorem minres_galerkin_recovery (hA : (L A).IsSymmetric) (hinj : Function.Injec
     rw [eq_div_iff (norm_ne_zero_iff.mpr hc)] at hn
     rw [← hn, mul_pow, Real.norm_eq_abs, sq_abs, mul_div_cancel_left₀ _ (pow_ne_zero _ (norm_ne_zero_iff.mpr hF0))]
   have hcombo : v = (1 - c ^ 2) • u + c ^ 2 • xF := by
-    have he := minRes_eq_combination hu hv hF hinj hF0
+    have he := minRes_eq_combination_of_injOn hu hv hF hinj hF0
     change v = (1 - ‖b - L A v‖ ^ 2 / ‖b - L A xF‖ ^ 2) • u +
       (‖b - L A v‖ ^ 2 / ‖b - L A xF‖ ^ 2) • xF at he
     rwa [hratio] at he
@@ -685,6 +691,32 @@ theorem minres_galerkin_recovery (hA : (L A).IsSymmetric) (hinj : Function.Injec
   calc
     xF = u + (xF - u) := by abel
     _ = _ := by rw [hz, hscalar]; module
+
+/-- The Galerkin iterate is recovered from MINRES by Fischer's correction.
+Here the residual estimate is the updated one, just before the convergence
+test. Injectivity gives a unique minimal-residual iterate, and the strict
+grade hypothesis keeps both residuals live. -/
+theorem minres_galerkin_recovery (hA : (L A).IsSymmetric) (hinj : Function.Injective (L A))
+    {j : ℕ} (hj : j + 1 < grade (L A) r₀) {xF : Vec}
+    (hF : IsGalerkinIterate (L A) b x₀ (j + 1) xF) :
+    xF = (algorithm_2_4 A b x₀ (j + 1)).x -
+      (givensS H j * (algorithm_2_4 A b x₀ (j + 1)).eta / givensC H j) •
+        minresGivensDirection A b x₀ j :=
+  minres_galerkin_recovery_of_local_injectivity A b x₀ hA hj hinj.injOn hF
+
+/-- Strictly before the Lanczos grade, the Fischer recovery formula needs
+only the existence of the Galerkin iterate. Local injectivity follows from
+the grade bound, and the Givens cosine is nonzero. -/
+theorem minres_galerkin_recovery_of_lt_grade (hA : (L A).IsSymmetric)
+    {j : ℕ} (hj : j + 1 < grade (L A) r₀) {xF : Vec}
+    (hF : IsGalerkinIterate (L A) b x₀ (j + 1) xF) :
+    givensC H j ≠ 0 ∧
+      xF = (algorithm_2_4 A b x₀ (j + 1)).x -
+        (givensS H j * (algorithm_2_4 A b x₀ (j + 1)).eta / givensC H j) •
+          minresGivensDirection A b x₀ j :=
+  ⟨minres_givensC_ne_zero_of_galerkin_lt_grade A b x₀ hA hj hF,
+    minres_galerkin_recovery_of_local_injectivity A b x₀ hA hj
+      (Krylov.injOn_subspace_of_lt_grade hj) hF⟩
 
 private theorem minres_noGalerkin_of_zero_pivot {j : ℕ}
     (hj : j + 1 ≤ grade (L A) r₀) (hp : givensRho H j = 0) :

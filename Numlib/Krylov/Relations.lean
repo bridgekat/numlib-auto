@@ -475,6 +475,73 @@ theorem exists_norm_residual_galerkin_le {m : ℕ} {xG : E} {xF : ℕ → E}
   exact Real.exists_le_sqrt_mul_of_one_div_sq_eq_sum (norm_pos_iff.2 h0)
     (inv_sq_norm_residual_minRes_eq_sum hG hF h0)
 
+/-- Before the grade of the starting vector, the operator is injective on the
+Krylov subspace. A nonzero kernel vector represented by a polynomial of degree
+less than $m$ would give an annihilating polynomial of degree at most $m$. -/
+theorem injOn_subspace_of_lt_grade {v : E} [FiniteDimensional 𝕜 (fullSubspace A v)]
+    {m : ℕ} (hm : m < grade A v) : Set.InjOn A (subspace A v m : Set E) := by
+  intro y hy z hz heq
+  by_contra hyz
+  obtain ⟨q, hq, hrepr⟩ := (mem_subspace_iff_exists_aeval A v).mp
+    ((subspace A v m).sub_mem hy hz)
+  have hq₀ : q ≠ 0 := by
+    intro he
+    rw [he, map_zero, LinearMap.zero_apply] at hrepr
+    exact hyz (sub_eq_zero.mp hrepr.symm)
+  have hprod : aeval A (X * q) v = 0 := by
+    rw [map_mul, Module.End.mul_apply, aeval_X, hrepr, map_sub, heq, sub_self]
+  have hdeg : (X * q).natDegree ≤ m := by
+    have hq' := (natDegree_lt_iff_degree_lt hq₀).2 hq
+    rw [natDegree_mul X_ne_zero hq₀, natDegree_X]
+    omega
+  exact hm.not_ge (grade_le_of_aeval_eq_zero (mul_ne_zero X_ne_zero hq₀) hdeg hprod)
+
+/-- Assume $A$ is injective on the step-$(m+1)$ Krylov subspace. Let $x^G$ and $x^{G\prime}$ be minimal-residual iterates at steps $m$ and
+$m + 1$, and let $x^F$ be a Galerkin iterate at step $m + 1$ with $r^F_{m+1} \neq 0$. Put
+$c^2 = \|r^G_{m+1}\|^2 / \|r^F_{m+1}\|^2$. Then
+$$x^{G\prime} = (1 - c^2)\, x^G + c^2\, x^F.$$
+This is equation (6.74) of [saad2003iterative].
+
+The source writes the relation as $x^G_m = s_m^2 x^G_{m-1} + c_m^2 x^F_m$, with the step index
+one lower and $s_m^2 = 1 - c_m^2$. Local injectivity makes the minimal-residual iterate unique on its affine search space. -/
+theorem minRes_eq_combination_of_injOn {m : ℕ} {xG xG' xF : E}
+    (hG : IsMinResidualIterate A b x₀ m xG) (hG' : IsMinResidualIterate A b x₀ (m + 1) xG')
+    (hF : IsGalerkinIterate A b x₀ (m + 1) xF)
+    (hinj : Set.InjOn A (subspace A (b - A x₀) (m + 1) : Set E))
+    (h0 : b - A xF ≠ 0) :
+    xG' = ((1 - ‖b - A xG'‖ ^ 2 / ‖b - A xF‖ ^ 2 : ℝ) : 𝕜) • xG +
+      ((‖b - A xG'‖ ^ 2 / ‖b - A xF‖ ^ 2 : ℝ) : 𝕜) • xF := by
+  have hAffine {y z : E} (hy : y - x₀ ∈ subspace A (b - A x₀) (m + 1))
+      (hz : z - x₀ ∈ subspace A (b - A x₀) (m + 1)) (he : A y = A z) : y = z :=
+    sub_left_injective (hinj hy hz (by rw [map_sub, map_sub, he]))
+  rcases eq_or_ne (b - A xG) 0 with hG0 | hG0
+  · have hG'0 : b - A xG' = 0 := by
+      have hle := hG.norm_residual_le hG' (subspace_mono A (b - A x₀) (Nat.le_succ m))
+      rw [hG0, norm_zero] at hle
+      exact norm_le_zero_iff.1 hle
+    have h1 : A xG' = b := (sub_eq_zero.1 hG'0).symm
+    have h2 : A xG = b := (sub_eq_zero.1 hG0).symm
+    have hxx : xG' = xG := hAffine hG'.mem
+      (subspace_mono A (b - A x₀) (Nat.le_succ m) hG.mem) (h1.trans h2.symm)
+    rw [hG'0, hxx]
+    simp
+  have horth : inner 𝕜 (b - A xF) (b - A xG) = 0 :=
+    inner_eq_zero_symm.1 (inner_residual_minRes_galerkin hG hF)
+  have hsmooth := smoothing_isMinResidualIterate hG hF hG0
+  have hxG' : xG' = xG + (smoothingCoeff (b - A xG) (b - A xF) : 𝕜) • (xF - xG) :=
+    hAffine hG'.mem hsmooth.mem (sub_right_injective (hG'.residual_unique hsmooth))
+  have hns : ‖b - A xG'‖ ^ 2
+      = ‖b - A xG‖ ^ 2 * ‖b - A xF‖ ^ 2 / (‖b - A xF‖ ^ 2 + ‖b - A xG‖ ^ 2) := by
+    rw [hxG', residual_smoothing_step]
+    exact norm_smoothing_sq hG0 h0 horth
+  have hcoef : ‖b - A xG'‖ ^ 2 / ‖b - A xF‖ ^ 2
+      = ‖b - A xG‖ ^ 2 / (‖b - A xF‖ ^ 2 + ‖b - A xG‖ ^ 2) := by
+    rw [hns]
+    field_simp
+  rw [hcoef, hxG', smoothingCoeff_eq horth]
+  push_cast
+  module
+
 /-- Let $A$ be injective. Let $x^G$ and $x^{G\prime}$ be minimal-residual iterates at steps $m$ and
 $m + 1$, and let $x^F$ be a Galerkin iterate at step $m + 1$ with $r^F_{m+1} \neq 0$. Put
 $c^2 = \|r^G_{m+1}\|^2 / \|r^F_{m+1}\|^2$. Then
@@ -488,33 +555,8 @@ theorem minRes_eq_combination {m : ℕ} {xG xG' xF : E}
     (hF : IsGalerkinIterate A b x₀ (m + 1) xF) (hinj : Function.Injective A)
     (h0 : b - A xF ≠ 0) :
     xG' = ((1 - ‖b - A xG'‖ ^ 2 / ‖b - A xF‖ ^ 2 : ℝ) : 𝕜) • xG +
-      ((‖b - A xG'‖ ^ 2 / ‖b - A xF‖ ^ 2 : ℝ) : 𝕜) • xF := by
-  rcases eq_or_ne (b - A xG) 0 with hG0 | hG0
-  · have hG'0 : b - A xG' = 0 := by
-      have hle := hG.norm_residual_le hG' (subspace_mono A (b - A x₀) (Nat.le_succ m))
-      rw [hG0, norm_zero] at hle
-      exact norm_le_zero_iff.1 hle
-    have h1 : A xG' = b := (sub_eq_zero.1 hG'0).symm
-    have h2 : A xG = b := (sub_eq_zero.1 hG0).symm
-    have hxx : xG' = xG := hinj (h1.trans h2.symm)
-    rw [hG'0, hxx]
-    simp
-  have horth : inner 𝕜 (b - A xF) (b - A xG) = 0 :=
-    inner_eq_zero_symm.1 (inner_residual_minRes_galerkin hG hF)
-  have hsmooth := smoothing_isMinResidualIterate hG hF hG0
-  have hxG' : xG' = xG + (smoothingCoeff (b - A xG) (b - A xF) : 𝕜) • (xF - xG) :=
-    hinj (sub_right_injective (hG'.residual_unique hsmooth))
-  have hns : ‖b - A xG'‖ ^ 2
-      = ‖b - A xG‖ ^ 2 * ‖b - A xF‖ ^ 2 / (‖b - A xF‖ ^ 2 + ‖b - A xG‖ ^ 2) := by
-    rw [hxG', residual_smoothing_step]
-    exact norm_smoothing_sq hG0 h0 horth
-  have hcoef : ‖b - A xG'‖ ^ 2 / ‖b - A xF‖ ^ 2
-      = ‖b - A xG‖ ^ 2 / (‖b - A xF‖ ^ 2 + ‖b - A xG‖ ^ 2) := by
-    rw [hns]
-    field_simp
-  rw [hcoef, hxG', smoothingCoeff_eq horth]
-  push_cast
-  module
+      ((‖b - A xG'‖ ^ 2 / ‖b - A xF‖ ^ 2 : ℝ) : 𝕜) • xF :=
+  minRes_eq_combination_of_injOn hG hG' hF hinj.injOn h0
 
 /-- The stagnation criterion of [brown1991theoretical]. Let $x^G$ and $x^{G\prime}$ be
 minimal-residual iterates at steps $m$ and $m + 1$ with $r^G_{m+1} \neq 0$. Assume that
