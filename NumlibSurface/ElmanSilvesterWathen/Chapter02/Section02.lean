@@ -32,8 +32,8 @@ loops. A failed diagonal test reports the row and radicand.
 
 ## Not formalized
 
-* Incomplete factorizations with threshold dropping, a modified IC(0) elimination
-  recurrence, Poisson condition-number scaling, and floating-point error bounds.
+* A modified IC(0) elimination recurrence, Poisson condition-number scaling, and
+  floating-point error bounds.
 * Domain decomposition and mesh-independent bounds for practical multigrid cycles.
 -/
 
@@ -1413,6 +1413,253 @@ theorem ic0_diagonal_shift_general (A : Mat) :
     simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one]
     linarith only [hi, hσ])
   exact ⟨G, hG⟩
+
+section MagnitudeDropping
+
+/-- Magnitude dropping sets coefficients of magnitude below the threshold
+to zero. Coefficients at the threshold are retained. -/
+noncomputable def choleskyMagnitudeDrop (τ a : ℝ) : ℝ :=
+  if |a| < τ then 0 else a
+
+private noncomputable def choleskyCandidate (A B : Mat) (r : Fin n → ℝ) (i j : Fin n) : ℝ :=
+  (A i j - ic0DotPrefix r (B j) j.val) / B j j
+
+/-- The unthresholded coefficient from the stored prefixes of the two rows. -/
+noncomputable def thresholdCholeskyCandidate (A G : Mat) (i j : Fin n) : ℝ :=
+  choleskyCandidate A G (G i) i j
+
+private noncomputable def thresholdRowPrefix (A B : Mat) (τ : ℝ) (i : Fin n) :
+    ℕ → (Fin n → ℝ)
+  | 0 => fun _ => 0
+  | k + 1 =>
+    let r := thresholdRowPrefix A B τ i k
+    if h : k < n then
+      let j : Fin n := ⟨k, h⟩
+      Function.update r j (choleskyMagnitudeDrop τ (choleskyCandidate A B r i j))
+    else r
+
+private noncomputable def thresholdCompleteRow (A B : Mat) (τ : ℝ) (i : Fin n) :
+    Except (IC0Breakdown n ℝ) Mat :=
+  let r := thresholdRowPrefix A B τ i i.val
+  let d := A i i - ic0DotPrefix r r i.val
+  if 0 < d then .ok (ic0SetRow B i (Function.update r i (Real.sqrt d)))
+  else .error ⟨i, d⟩
+
+private noncomputable def thresholdRows (A : Mat) (τ : ℝ) : ℕ → Except (IC0Breakdown n ℝ) Mat
+  | 0 => .ok 0
+  | k + 1 => do
+    let B ← thresholdRows A τ k
+    if hk : k < n then thresholdCompleteRow A B τ ⟨k, hk⟩
+    else pure B
+
+/-- The magnitude-threshold incomplete Cholesky recurrence in §2.2.1 of
+[elman2014finite]. Each lower off-diagonal candidate can contribute fill.
+The diagonal is retained and must have a positive radicand. -/
+noncomputable def thresholdCholesky (A : Mat) (τ : ℝ) : Except (IC0Breakdown n ℝ) Mat :=
+  thresholdRows A τ n
+
+/-- A positive-diagonal incomplete Cholesky factor computed using a
+magnitude threshold on each proposed lower off-diagonal entry. -/
+structure IsThresholdCholesky (A : Mat) (τ : ℝ) (G : Mat) : Prop where
+  lower : ∀ i j : Fin n, i < j → G i j = 0
+  diag_pos : ∀ i, 0 < G i i
+  diagonal : ∀ i, (G * Gᵀ) i i = A i i
+  offDiag : ∀ i j, j < i → G i j = choleskyMagnitudeDrop τ (thresholdCholeskyCandidate A G i j)
+
+private theorem thresholdRowPrefix_spec (A B : Mat) (τ : ℝ) (i : Fin n) (t : ℕ) (ht : t ≤ n) :
+    let r := thresholdRowPrefix A B τ i t
+    (∀ j : Fin n, t ≤ j.val → r j = 0) ∧
+      ∀ j : Fin n, j.val < t → r j = choleskyMagnitudeDrop τ (choleskyCandidate A B r i j) := by
+  classical
+  induction t with
+  | zero => simp [thresholdRowPrefix]
+  | succ t ih =>
+    have htn : t < n := Nat.lt_of_succ_le ht
+    let j : Fin n := ⟨t, htn⟩
+    let r := thresholdRowPrefix A B τ i t
+    let u := thresholdRowPrefix A B τ i (t + 1)
+    obtain ⟨hz, hr⟩ := ih htn.le
+    have hstep : u = Function.update r j (choleskyMagnitudeDrop τ (choleskyCandidate A B r i j)) := by
+      change thresholdRowPrefix A B τ i (t + 1) = _
+      rw [thresholdRowPrefix, dite_eq_left htn]
+    have hsame (k : Fin n) (hk : k.val ≠ t) : u k = r k := by
+      rw [hstep, Function.update_of_ne (fun h => hk (congrArg Fin.val h))]
+    have hc (k : Fin n) (hk : k.val ≤ t) : choleskyCandidate A B u i k =
+        choleskyCandidate A B r i k := by
+      unfold choleskyCandidate
+      rw [ic0DotPrefix_congr (fun l hl => hsame l (by omega)) (fun _ _ => rfl)]
+    change (∀ k : Fin n, t + 1 ≤ k.val → u k = 0) ∧
+      ∀ k : Fin n, k.val < t + 1 → u k = choleskyMagnitudeDrop τ (choleskyCandidate A B u i k)
+    refine ⟨fun k hk => (hsame k (by omega)).trans (hz k (by omega)), ?_⟩
+    intro k hk
+    rw [hc k (Nat.le_of_lt_succ hk)]
+    by_cases h : k = j
+    · subst k
+      rw [hstep, Function.update_self]
+    · have hne : k.val ≠ t := fun he => h (Fin.ext he)
+      rw [hsame k hne]
+      exact hr k (by omega)
+
+private structure ThresholdPrefix (A : Mat) (τ : ℝ) (G : Mat) (k : ℕ) : Prop where
+  lower : ∀ i j : Fin n, i < j → G i j = 0
+  diag_pos : ∀ i : Fin n, i.val < k → 0 < G i i
+  diagonal : ∀ i : Fin n, i.val < k → (G * Gᵀ) i i = A i i
+  offDiag : ∀ i j : Fin n, i.val < k → j < i →
+    G i j = choleskyMagnitudeDrop τ (thresholdCholeskyCandidate A G i j)
+
+private theorem thresholdCompleteRow_spec {A B G : Mat} {τ : ℝ} (i : Fin n)
+    (hB : ThresholdPrefix A τ B i.val) (hG : thresholdCompleteRow A B τ i = .ok G) :
+    ThresholdPrefix A τ G (i.val + 1) := by
+  classical
+  let r := thresholdRowPrefix A B τ i i.val
+  let d := A i i - ic0DotPrefix r r i.val
+  let F : Mat := ic0SetRow B i (Function.update r i (Real.sqrt d))
+  change (if 0 < d then Except.ok F else Except.error (⟨i, d⟩ : IC0Breakdown n ℝ)) = .ok G at hG
+  by_cases hd : 0 < d
+  · rw [ite_eq_left hd] at hG
+    obtain rfl := Except.ok.inj hG.symm
+    obtain ⟨hz, hr⟩ := thresholdRowPrefix_spec A B τ i i.val i.isLt.le
+    change ∀ j : Fin n, i.val ≤ j.val → r j = 0 at hz
+    change ∀ j : Fin n, j.val < i.val →
+      r j = choleskyMagnitudeDrop τ (choleskyCandidate A B r i j) at hr
+    have hold {j : Fin n} (hj : j ≠ i) : F j = B j := ic0SetRow_other _ _ hj
+    have hnew {j : Fin n} (h : j ≠ i) : F i j = r j := by
+      dsimp only [F]
+      rw [ic0SetRow_same, Function.update_of_ne h]
+    have hii : F i i = Real.sqrt d := by
+      dsimp only [F]
+      rw [ic0SetRow_same, Function.update_self]
+    have hpre (j : Fin n) (hj : j.val < i.val) : F i j = r j := hnew (ne_of_lt hj)
+    have hlt (j : Fin n) (hj : j.val < i.val + 1) (hne : j ≠ i) : j.val < i.val := by
+      have hv : j.val ≠ i.val := fun he => hne (Fin.ext he)
+      omega
+    have hlow (j k : Fin n) (hjk : j < k) : F j k = 0 := by
+      by_cases he : j = i
+      · subst j
+        rw [hnew (ne_of_gt hjk)]
+        exact hz k hjk.le
+      · rw [hold he]
+        exact hB.lower j k hjk
+    refine ⟨hlow, ?_, ?_, ?_⟩
+    · intro j hj
+      by_cases he : j = i
+      · subst j
+        rw [hii]
+        exact Real.sqrt_pos.mpr hd
+      · rw [hold he]
+        exact hB.diag_pos j (hlt j hj he)
+    · intro j hj
+      by_cases he : j = i
+      · subst j
+        rw [ic0_gram_entry F i i (hlow i), ic0DotPrefix_congr hpre hpre, hii,
+          Real.mul_self_sqrt hd.le]
+        dsimp only [d]
+        ring
+      · simp only [Matrix.mul_apply, Matrix.transpose_apply]
+        rw [hold he]
+        exact hB.diagonal j (hlt j hj he)
+    · intro j k hj hk
+      by_cases he : j = i
+      · subst j
+        rw [hpre k hk, hr k hk]
+        simp only [thresholdCholeskyCandidate, choleskyCandidate]
+        rw [hold (ne_of_lt hk), ic0DotPrefix_congr (fun l hl => hpre l (hl.trans hk)) (fun _ _ => rfl)]
+      · have hki : k ≠ i := ne_of_lt (hk.trans (hlt j hj he))
+        have h := hB.offDiag j k (hlt j hj he) hk
+        simp only [thresholdCholeskyCandidate, choleskyCandidate] at h ⊢
+        rw [hold he, hold hki]
+        exact h
+  · rw [ite_eq_right hd] at hG
+    contradiction
+
+private theorem thresholdRows_spec (A : Mat) (τ : ℝ) (k : ℕ) {G : Mat}
+    (hk : k ≤ n) (hG : thresholdRows A τ k = .ok G) : ThresholdPrefix A τ G k := by
+  induction k generalizing G with
+  | zero =>
+    obtain rfl := Except.ok.inj hG.symm
+    exact ⟨fun i j _ => Matrix.zero_apply i j, fun _ h => (Nat.not_lt_zero _ h).elim,
+      fun _ h => (Nat.not_lt_zero _ h).elim, fun _ _ h => (Nat.not_lt_zero _ h).elim⟩
+  | succ k ih =>
+    have hkn : k < n := Nat.lt_of_succ_le hk
+    cases hB : thresholdRows A τ k with
+    | error e =>
+      rw [thresholdRows, hB] at hG
+      change Except.error e = Except.ok G at hG
+      contradiction
+    | ok B =>
+      have hs : thresholdCompleteRow A B τ ⟨k, hkn⟩ = .ok G := by
+        rw [thresholdRows, hB] at hG
+        change (if h : k < n then thresholdCompleteRow A B τ ⟨k, h⟩ else .ok B) = .ok G at hG
+        rwa [dite_eq_left hkn] at hG
+      exact thresholdCompleteRow_spec ⟨k, hkn⟩ (ih hkn.le hB) hs
+
+/-- Successful magnitude-threshold factorization satisfies the sequential
+drop rule, preserves the Gram diagonal, and has positive pivots. -/
+theorem thresholdCholesky_spec {A G : Mat} {τ : ℝ} (hG : thresholdCholesky A τ = .ok G) :
+    IsThresholdCholesky A τ G := by
+  have h := thresholdRows_spec A τ n le_rfl hG
+  exact ⟨h.lower, fun i => h.diag_pos i i.isLt,
+    fun i => h.diagonal i i.isLt, fun i j hji => h.offDiag i j i.isLt hji⟩
+
+/-- A stored nonzero lower coefficient meets the requested magnitude threshold. -/
+theorem IsThresholdCholesky.threshold_le_abs {A G : Mat} {τ : ℝ}
+    (h : IsThresholdCholesky A τ G) {i j : Fin n} (hji : j < i) (hne : G i j ≠ 0) :
+    τ ≤ |G i j| := by
+  rw [h.offDiag i j hji, choleskyMagnitudeDrop] at hne ⊢
+  have hnot : ¬ |thresholdCholeskyCandidate A G i j| < τ := by
+    intro hp
+    exact hne (ite_eq_left hp)
+  rw [ite_eq_right hnot]
+  exact le_of_not_gt hnot
+
+/-- The error in a lower Gram entry is controlled by the threshold times
+the corresponding diagonal pivot, including entries where fill is dropped. -/
+theorem IsThresholdCholesky.abs_gram_error_le {A G : Mat} {τ : ℝ}
+    (h : IsThresholdCholesky A τ G) (hτ : 0 ≤ τ) {i j : Fin n} (hji : j < i) :
+    |(G * Gᵀ) i j - A i j| ≤ τ * G j j := by
+  let c := thresholdCholeskyCandidate A G i j
+  have hj := h.diag_pos j
+  have hc : c * G j j = A i j - ic0DotPrefix (G i) (G j) j.val :=
+    div_mul_cancel₀ _ hj.ne'
+  rw [ic0_gram_entry G i j (h.lower j), h.offDiag i j hji]
+  change |ic0DotPrefix (G i) (G j) j.val + choleskyMagnitudeDrop τ c * G j j - A i j| ≤ _
+  unfold choleskyMagnitudeDrop
+  by_cases ht : |c| < τ
+  · have he : ic0DotPrefix (G i) (G j) j.val - A i j = -(c * G j j) := by rw [hc]; ring
+    rw [ite_eq_left ht, zero_mul, add_zero, he, abs_neg, abs_mul, abs_of_pos hj]
+    exact mul_le_mul_of_nonneg_right ht.le hj.le
+  · rw [ite_eq_right ht, hc, add_sub_cancel, sub_self, abs_zero]
+    exact mul_nonneg hτ hj.le
+
+/-- Every successful factor gives an SPD Gram preconditioner, independently
+of the size of its entrywise discrepancy. -/
+theorem IsThresholdCholesky.gram_posDef {A G : Mat} {τ : ℝ}
+    (h : IsThresholdCholesky A τ G) : (G * Gᵀ).PosDef := by
+  have hlower : G.IsLowerTriangular := by
+    intro i j hij
+    exact h.lower i j hij
+  have hG : IsUnit G := hlower.isUnit_iff.mpr fun i => (h.diag_pos i).ne'
+  have hGt := (Matrix.isUnit_transpose G).mpr hG
+  simpa only [conjTranspose_eq_transpose_of_trivial, transpose_transpose] using
+    Matrix.PosDef.conjTranspose_mul_self Gᵀ (Matrix.mulVec_injective_iff_isUnit.mpr hGt)
+
+/-- With zero threshold, every successful run on a symmetric input agrees
+with the input in its full Gram product. -/
+theorem IsThresholdCholesky.gram_eq_of_zero {A G : Mat}
+    (h : IsThresholdCholesky A 0 G) (hA : A.IsSymm) : G * Gᵀ = A := by
+  have hlow (i j : Fin n) (hji : j < i) : (G * Gᵀ) i j = A i j := by
+    apply sub_eq_zero.mp
+    have he := h.abs_gram_error_le le_rfl hji
+    rw [zero_mul, abs_nonpos_iff] at he
+    exact he
+  have hG : (G * Gᵀ).IsSymm := by rw [Matrix.IsSymm, transpose_mul, transpose_transpose]
+  ext i j
+  rcases lt_trichotomy j i with hji | rfl | hij
+  · exact hlow i j hji
+  · exact h.diagonal _
+  · exact (hG.apply j i).trans ((hlow j i hij).trans (hA.apply i j))
+
+end MagnitudeDropping
 
 /-- Row-sum preservation fixes the modified diagonal discrepancy to the
 negative sum of the off-diagonal discrepancies in that row. -/

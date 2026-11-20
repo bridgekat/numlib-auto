@@ -135,13 +135,40 @@ id = 'ic0_diagonal_shift_general'
 source = 'Extension of elman2014finite, §2.2.1, Algorithm 2.3'
 
 [[node]]
-id = 'ic0_threshold_factorization'
-kind = 'theorem'
-desc = '''
-Specify and analyze a magnitude-threshold drop rule, with an explicit rule for ties and with accuracy and sparsity hypotheses separated from IC(0).
-'''
-deps = ['algorithm_2_3']
-source = 'elman2014finite, §2.2.1, discussion of approximate patterns'
+id = 'choleskyMagnitudeDrop'
+source = 'elman2014finite, §2.2.1, magnitude-threshold incomplete factorization'
+
+[[node]]
+id = 'thresholdCholeskyCandidate'
+source = 'elman2014finite, §2.2.1, magnitude-threshold incomplete factorization'
+
+[[node]]
+id = 'thresholdCholesky'
+source = 'elman2014finite, §2.2.1, magnitude-threshold incomplete factorization'
+
+[[node]]
+id = 'IsThresholdCholesky'
+source = 'elman2014finite, §2.2.1, magnitude-threshold incomplete factorization'
+
+[[node]]
+id = 'thresholdCholesky_spec'
+source = 'elman2014finite, §2.2.1, magnitude-threshold incomplete factorization'
+
+[[node]]
+id = 'IsThresholdCholesky.threshold_le_abs'
+source = 'elman2014finite, §2.2.1, magnitude-threshold incomplete factorization'
+
+[[node]]
+id = 'IsThresholdCholesky.abs_gram_error_le'
+source = 'elman2014finite, §2.2.1, magnitude-threshold incomplete factorization'
+
+[[node]]
+id = 'IsThresholdCholesky.gram_posDef'
+source = 'elman2014finite, §2.2.1, magnitude-threshold incomplete factorization'
+
+[[node]]
+id = 'IsThresholdCholesky.gram_eq_of_zero'
+source = 'elman2014finite, §2.2.1, magnitude-threshold incomplete factorization'
 
 [[node]]
 id = 'ic0_float_error'
