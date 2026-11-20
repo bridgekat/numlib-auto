@@ -88,7 +88,9 @@ Discrete coercivity and inf–sup yield B-stability, solvability, and quasi-opti
 The Schur analysis connects the weighted inf–sup quotient to the pressure Rayleigh quotient.
 Chapter 4 gives the Uzawa pressure iteration, the weighted MINRES recurrence
 and residual optimality through termination, the natural Stokes error norm,
-and spectra of the ideal Schur and pressure-mass preconditioned systems.
+and spectra of the ideal Schur and pressure-mass preconditioned systems. For enclosed
+flow, the nonzero pressure-mass spectrum obeys the stabilized gap estimates, and
+compatible singular systems admit the two-interval MINRES bound.
 Chapter 5 gives the continuous Poisson control problem, its four reference examples,
 the weak optimality characterization, and the full and reduced Galerkin systems.
 The shared-basis Schur analysis gives a mesh-uniform inf–sup lower bound under
@@ -316,8 +318,9 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 3.** The general stream-function and corner results, the weak transfer
   from the broader §3.1 solution class, concrete mesh-pair stability, geometric rates, stabilized
   consistency, and coupled residual estimates are pending.
-* **Chapter 4.** Mesh-uniform multigrid, the mass-preconditioned
-  enclosed-flow gap, and general stabilized and inexact preconditioner bounds are pending.
+* **Chapter 4.** Geometric stability and stabilization constants for concrete mixed
+  families, practical multigrid and inexact blocks, and the exact two-interval minimax
+  result remain pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,
   the concrete planar nodal Rayleigh estimate, the Neumann variants, and quantitative
   bounds for a concrete inexact multigrid realization of the preconditioners are pending.

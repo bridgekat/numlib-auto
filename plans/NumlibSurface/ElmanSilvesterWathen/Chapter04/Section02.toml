@@ -26,21 +26,10 @@ source = 'elman2014finite, §4.2, (4.9)–(4.12)'
 
 [[node]]
 id = 'stokesPressureSchur_of_stabilized_infSup'
-kind = 'theorem'
 source = 'elman2014finite, §4.2, (4.9), and §3, (3.187)'
-desc = '''
-Derive the assembled pressure Schur lower bound on the normalized pressure space from the
-stabilized discrete inf–sup estimate, with γ²=δ_stab²/2.
-'''
-deps = ["stokesPressureSchur", "stokesSchurLowerBound"]
 
 [[node]]
 id = 'stokesSchur_velocityPressure_equivalence'
-kind = 'theorem'
-desc = '''
-Use stokesSchur_velocityPressure_charpoly to identify the positive spectrum of the symmetric representatives. Derive that pressure stability on the complement of the pressure kernel is equivalent to (4.10) on the A-orthogonal complement of ker B, and the boundedness Γ² on either side is equivalent to the other. The two upper bounds (4.11) and (4.12) concern the unstabilized term even when C≠0. Use singular values or Gram spectra and Chapter 3 for the PDE bound on Γ.
-'''
-deps = ["stokesPressureSchur", "stokesSchur_velocityPressure_charpoly"]
 source = 'elman2014finite, §4.2, (4.9)–(4.12)'
 
 [[node]]
@@ -120,15 +109,7 @@ source = 'elman2014finite, §4.2.1, eigenvalue intervals preceding (4.20)'
 
 [[node]]
 id = 'stokesPressureMassPreconditioner_minres_uniform'
-kind = 'theorem'
 source = 'elman2014finite, §4.2.1, eigenvalue intervals preceding (4.20)'
-desc = '''
-Apply (4.7) to the two mass-preconditioned intervals with mesh-uniform positive bounds.
-For enclosed flow use the pressure-gauge estimate and the nonzero spectrum, allowing
-the hydrostatic zero for consistent systems. Prove a uniform iteration budget for fixed tolerance.
-'''
-deps = ["stokesPressureMassPreconditioner_intervals", "stokesPressureSchur_pencil_gauge_bounds",
-  "preconditionedStokesMinRes_minimax"]
 
 [[node]]
 id = 'lemma_4_2'
@@ -177,37 +158,18 @@ source = 'elman2014finite, Remark 4.5'
 
 [[node]]
 id = 'lemma_4_6'
-kind = 'theorem'
-desc = '''
-For SPD V,W of equal size, V≤W in quadratic-form order iff W⁻¹≤V⁻¹. Use MatrixOrder, positive units and Mathlib CStarAlgebra.inv_le_inv_iff; connect Matrix nonsingular inverse to unit inverse.
-'''
 source = 'elman2014finite, Lemma 4.6 and Problem 4.5'
 
 [[node]]
 id = 'stokesStabilizationBound'
-kind = 'definition'
-desc = '''
-The stabilization bound is 0≤C≤Υ Q. Ideal stabilization means Υ=1 in Chapter 3 (3.188), while C=0 admits Υ=0.
-'''
-deps = ["stokesPressureSchur"]
 source = 'elman2014finite, §4.2.2, (4.28)'
 
 [[node]]
 id = 'theorem_4_7'
-kind = 'theorem'
-desc = '''
-For A,P,Q,T SPD, C PSD, (4.9), (4.12), δP≤A≤ΔP, θ²T≤Q≤Θ²T and C≤ΥQ, every negative generalized eigenvalue of (K,M) is in [−Θ²(Γ²+Υ),(δ−√(δ²+4δγ²θ²))/2] and every positive one is in [δ,Δ+Γ²Θ²]. Bound via (4.33)–(4.43) eliminating pressure for λ>0 and velocity for λ<0, with Loewner inverse reversal. In enclosed flow assume the hydrostatic vector belongs to ker Bᵀ ∩ ker C. A nonzero eigenpair then has p T-orthogonal to that mode; transfer (4.9) from Q-normalized pressure to the T-quotient by minimizing each quadratic form over constants. The spectral inclusion applies only to nonzero eigenvalues.
-'''
-deps = ["stokesBlockDiagonalPreconditioner", "stokesSchur_velocityPressure_equivalence", "lemma_4_6", "stokesStabilizationBound"]
 source = 'elman2014finite, Theorem 4.7, (4.29)–(4.32), (4.44)'
 
 [[node]]
 id = 'stokesPositiveEigenvalue_quadraticBound'
-kind = 'theorem'
-desc = '''
-Under Theorem 4.7, λ>0 satisfies λ²−Δλ−ΔΘ²Γ²≤0 and thus λ≤(Δ+√(Δ²+4ΔΘ²Γ²))/2. Extract the stronger intermediate conclusion from the same proof and derive (4.32) by simplifying this upper bound.
-'''
-deps = ["theorem_4_7"]
 source = 'elman2014finite, §4.2.2, (4.35)–(4.37)'
 
 [[node]]
@@ -221,11 +183,6 @@ source = 'elman2014finite, §4.2.2, following (4.44)'
 
 [[node]]
 id = 'corollary_4_8'
-kind = 'theorem'
-desc = '''
-Specialize Theorem 4.7 to stable C=0 and Υ=0. Negative λ satisfy −Θ²Γ²≤λ and (4.30), and positive λ satisfy (4.31)–(4.32). In the enclosed case retain the hydrostatic zero outside the two intervals.
-'''
-deps = ["theorem_4_7"]
 source = 'elman2014finite, Corollary 4.8'
 
 [[node]]
@@ -284,11 +241,6 @@ source = 'elman2014finite, §4.2.4, (4.52)–(4.53)'
 
 [[node]]
 id = 'theorem_4_14'
-kind = 'theorem'
-desc = '''
-For symmetric K, SPD M, with spectrum of M⁻¹K in [−a,−b]∪[c,d] where 0<b<a, 0<c<d and a−b=d−c (extend an outer endpoint if needed), ‖r_{2k}‖_{M⁻¹}≤2((√(ad)−√(bc))/(√(ad)+√(bc)))^k ‖r₀‖_{M⁻¹}. Use Krylov.IsMinResidualIterate.norm_residual_le_of_eigenvalues_mem_union_Icc on the symmetric congruence. For a consistent singular system apply it on the range with the nonzero spectrum. Singleton intervals follow by a degree-two annihilator or by enlarging the endpoints and taking a limit.
-'''
-deps = ["preconditionedStokesMinRes_minimax", "minresTwoIntervalPolynomial"]
 source = 'elman2014finite, Theorem 4.14, (4.50)–(4.54)'
 
 [[node]]
@@ -302,11 +254,69 @@ source = 'elman2014finite, §4.2.4, after (4.54), (4.55)'
 
 [[node]]
 id = 'stokesPressureMassPreconditioner_gaugedIntervals'
-kind = 'theorem'
-desc = 'Establish the positive gap for nonhydrostatic eigenvalues in the enclosed mass-preconditioned system using the orthogonal pressure gauge and the one-dimensional hydrostatic pressure kernel. Allow n_p−1≤n_u.'
 source = 'elman2014finite, §4.2.1, (4.20)–(4.25)'
-deps = ['stokesPressureSchur_pencil_gauge_bounds', 'stokesPressureMassPreconditioner_intervals']
 
 [[node]]
 id = 'stokesBlockDiagonal_one_eigenvector_of_posDef'
 source = 'elman2014finite, §4.2.1, (4.20)–(4.21)'
+
+[[node]]
+id = 'stokesPressureSchur_form'
+source = 'elman2014finite, §4.2, (4.9)'
+
+[[node]]
+id = 'stokesVelocitySchur_form'
+source = 'elman2014finite, §4.2, (4.10)'
+
+[[node]]
+id = 'stokesSchur_upper_iff'
+source = 'elman2014finite, §4.2, (4.11)–(4.12)'
+
+[[node]]
+id = 'stokesPressureSchur_mulVec_eq_zero_iff'
+source = 'elman2014finite, §4.2, (4.9) and (4.11), pressure kernel'
+
+[[node]]
+id = 'stokesVelocitySchur_mulVec_eq_zero_iff'
+source = 'elman2014finite, §4.2, (4.10) and (4.12), velocity kernel'
+
+[[node]]
+id = 'stokesSchur_pencilSpectrum_nonzero_iff'
+source = 'elman2014finite, §4.2, (4.9)–(4.12), common nonzero Gram spectrum'
+
+[[node]]
+id = 'stokesSchurLowerBound_changeGauge'
+source = 'elman2014finite, §4.2, (4.9) and (4.40)–(4.42), pressure gauges'
+
+[[node]]
+id = 'stokesPencil_pressure_mem_gauge'
+source = 'elman2014finite, §4.2, (4.33)–(4.34), hydrostatic mode'
+
+[[node]]
+id = 'stokesPressureMassPreconditioner_pencil_iff'
+source = 'elman2014finite, §4.2, (4.18)–(4.19), exact mass preconditioning'
+
+[[node]]
+id = 'stokesSchur_finiteElementUniformBounds'
+kind = 'theorem'
+source = 'elman2014finite, §4.2, (4.9)–(4.12), (4.28) and discussion following (4.44)'
+desc = '''
+For specified finite element families and mesh assumptions, obtain a positive mesh-uniform
+stabilized or ordinary inf–sup constant on the normalized discrete pressure space, identify
+the hydrostatic line in enclosed flow, and obtain the source's divergence and stabilization
+upper constants. The spectral theorems apply pointwise to assembled matrices given these
+bounds. The multigrid velocity and diagonal pressure approximations have separate obligations
+in Lemmas 4.2 and 4.3 and Remark 4.4.
+'''
+deps = ["stokesPressureSchur_of_stabilized_infSup", "stokesSchur_velocityPressure_equivalence",
+        "stokesStabilizationBound", "theorem_4_7"]
+
+[[node]]
+id = 'stokesMinRes_twoIntervalDegenerate'
+kind = 'theorem'
+source = 'elman2014finite, §4.2.4, Theorem 4.14, degenerate interval extension'
+desc = '''
+Extend the two-interval bound directly to singleton intervals by equal-length enlargement
+or, for two singleton intervals, by a degree-two annihilating polynomial.
+'''
+deps = ["theorem_4_14"]

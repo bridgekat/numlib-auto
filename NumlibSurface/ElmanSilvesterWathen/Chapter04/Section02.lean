@@ -7,7 +7,10 @@ import Numlib.LinearAlgebra.Matrix.SaddlePoint.DirectFactorization
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.ScalarDiagonal
 import Numlib.Preconditioner.BlockSaddle
 import Numlib.Krylov.Preconditioned
+import Numlib.Krylov.Convergence.MinRes
 import Numlib.LinearAlgebra.Matrix.WeightedAdjoint
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section01
 
 /-!
 # Elman, Silvester and Wathen, Section 4.2: Preconditioning
@@ -43,6 +46,11 @@ separate velocity and pressure solves.
   gives the lifted mass-preconditioned spectrum with multiplicity, and
   `ElmanSilvesterWathen.Chapter04.stokesPressureMassPreconditioner_intervals`
   gives the spectral intervals.
+* Equations (4.9)–(4.12), `stokesSchur_velocityPressure_equivalence` transfers the lower
+  comparison between the kernel complements and the upper comparison between both full spaces.
+* Theorem 4.7 and Corollary 4.8 give the general block-preconditioned spectral intervals.
+  `stokesPressureMassPreconditioner_gaugedIntervals` gives the sharper exact-block intervals.
+* Theorem 4.14 gives the two-interval MINRES bound, including consistent singular systems.
 
 ## Deviations from the source
 
@@ -52,12 +60,10 @@ separate velocity and pressure solves.
 
 ## Not formalized
 
-* The velocity-side quadratic comparison and the links to assembled discrete inf–sup
-  constants and the finite element reconstruction of the natural error norm.
-* The enclosed-flow spectral gap in the mass-preconditioned block theorem
-  and the mass-preconditioned uniform MINRES iteration budget.
-* The multigrid and element mass comparisons and the general stabilized spectral bounds,
-  residual/error estimates, and MINRES convergence analysis of §§4.2.2–4.2.4.
+* The finite element hypotheses ensuring mesh-uniform constants for specific families,
+  pressure geometry, and reconstruction of the natural error norm.
+* Multigrid and element mass comparisons, the residual/error norm equivalence,
+  and the detailed iteration scaling and polynomial optimality results.
 
 -/
 
@@ -559,5 +565,873 @@ theorem stokesIdealSchurPreconditioner_minres {A : Matrix n n ℝ} {B : Matrix m
   rw [hM.energyEnd_apply, toEuclideanLin_mul_apply] at hz
   have heq := congrArg (L M) (hM.toEnergy.injective hz)
   simpa only [toEuclideanLin_mul_nonsing_inv_apply hMu] using heq.symm
+
+section GeneralizedBounds
+
+local macro "form" ppSpace A:term:max ppSpace x:term:max : term => `($x ⬝ᵥ ($A *ᵥ $x))
+
+private theorem pairing_transpose {i j : Type*} [Fintype i] [Fintype j]
+    (D : Matrix i j ℝ) (x : i → ℝ) (y : j → ℝ) :
+    x ⬝ᵥ (D *ᵥ y) = (Dᵀ *ᵥ x) ⬝ᵥ y := by
+  rw [dotProduct_mulVec, ← vecMul_transpose, transpose_transpose]
+
+private theorem pairing_symm {i : Type*} [Fintype i] {D : Matrix i i ℝ}
+    (hD : D.IsHermitian) (x y : i → ℝ) :
+    x ⬝ᵥ (D *ᵥ y) = y ⬝ᵥ (D *ᵥ x) := by
+  simpa only [star_trivial] using hD.star_dotProduct_mulVec_comm x y
+
+/-- Completing the square bounds the quadratic dual functional by the inverse form. -/
+private theorem inverse_form_ge {i : Type*} [Fintype i] [DecidableEq i]
+    {V : Matrix i i ℝ} (hV : V.PosDef) (r x : i → ℝ) :
+    2 * (r ⬝ᵥ x) - form V x ≤ form V⁻¹ r := by
+  let y := V⁻¹ *ᵥ r
+  have hy : V *ᵥ y = r := mulVec_nonsing_inv_mulVec hV.isUnit r
+  have h := hV.posSemidef.dotProduct_mulVec_nonneg (x - y)
+  rw [star_trivial, mulVec_sub, sub_dotProduct, dotProduct_sub, dotProduct_sub,
+    pairing_symm hV.1 y x, hy, dotProduct_comm x r, dotProduct_comm y r] at h
+  change 2 * (r ⬝ᵥ x) - form V x ≤ r ⬝ᵥ y
+  linarith
+
+private theorem inverse_form_le {i : Type*} [Fintype i] [DecidableEq i]
+    {V W : Matrix i i ℝ} (hV : V.PosDef) (hW : W.PosDef)
+    (hVW : ∀ x, form V x ≤ form W x) (r : i → ℝ) :
+    form W⁻¹ r ≤ form V⁻¹ r := by
+  let x := W⁻¹ *ᵥ r
+  have hx : W *ᵥ x = r := mulVec_nonsing_inv_mulVec hW.isUnit r
+  have h := inverse_form_ge hV r x
+  have hw := hVW x
+  rw [hx, dotProduct_comm x r] at hw
+  change r ⬝ᵥ x ≤ _
+  linarith
+
+/-- **Lemma 4.6** of [elman2014finite]. Inversion reverses quadratic-form order
+on positive definite matrices. -/
+theorem lemma_4_6 {i : Type*} [Fintype i] [DecidableEq i]
+    {V W : Matrix i i ℝ} (hV : V.PosDef) (hW : W.PosDef) :
+    (∀ x, form V x ≤ form W x) ↔ (∀ r, form W⁻¹ r ≤ form V⁻¹ r) := by
+  refine ⟨inverse_form_le hV hW, fun h => ?_⟩
+  simpa only [nonsing_inv_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp hV.isUnit),
+    nonsing_inv_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp hW.isUnit)] using
+    inverse_form_le hW.inv hV.inv h
+
+private theorem form_smul {i : Type*} [Fintype i]
+    (c : ℝ) (D : Matrix i i ℝ) (x : i → ℝ) :
+    form (c • D) x = c * form D x := by
+  rw [smul_mulVec, dotProduct_smul, smul_eq_mul]
+
+private theorem inverse_smul_form {i : Type*} [Fintype i] [DecidableEq i]
+    {D : Matrix i i ℝ} (hD : D.PosDef) {c : ℝ} (hc : 0 < c) (x : i → ℝ) :
+    form (c • D)⁻¹ x = c⁻¹ * form D⁻¹ x := by
+  have hi : (c • D)⁻¹ = c⁻¹ • D⁻¹ := by
+    apply inv_eq_left_inv
+    rw [smul_mul_smul, inv_mul_cancel₀ hc.ne', one_smul,
+      nonsing_inv_mul _ ((isUnit_iff_isUnit_det D).mp hD.isUnit)]
+  rw [hi, form_smul]
+
+/-- **Equation (4.28)** of [elman2014finite]. The stabilization form is
+nonnegative and bounded above by the stated multiple of the pressure mass. -/
+def stokesStabilizationBound (C Q : Matrix m m ℝ) (Υ : ℝ) : Prop :=
+  C.PosSemidef ∧ ∀ q, form C q ≤ Υ * form Q q
+
+omit [DecidableEq m] in
+/-- Separate the divergence Gram form and the stabilization term. -/
+theorem stokesPressureSchur_form (A : Matrix n n ℝ) (B : Matrix m n ℝ)
+    (C : Matrix m m ℝ) (q : m → ℝ) :
+    form (stokesPressureSchur A B C) q = form A⁻¹ (Bᵀ *ᵥ q) + form C q := by
+  rw [stokesPressureSchur, add_mulVec, dotProduct_add, ← mulVec_mulVec, ← mulVec_mulVec,
+    pairing_transpose B]
+
+omit [DecidableEq n] in
+/-- The velocity Schur form is a Gram form in the inverse pressure metric. -/
+theorem stokesVelocitySchur_form (B : Matrix m n ℝ) (Q : Matrix m m ℝ) (u : n → ℝ) :
+    form (stokesVelocitySchur B Q) u = form Q⁻¹ (B *ᵥ u) := by
+  rw [stokesVelocitySchur, ← mulVec_mulVec, ← mulVec_mulVec, pairing_transpose Bᵀ,
+    transpose_transpose]
+
+private theorem schur_upper_transfer {i j : Type*}
+    [Fintype i] [DecidableEq i] [Fintype j] [DecidableEq j]
+    {V : Matrix i i ℝ} {W : Matrix j j ℝ} (hV : V.PosDef) (hW : W.PosDef)
+    (D : Matrix i j ℝ) (Γ : ℝ)
+    (h : ∀ p, form W⁻¹ (Dᵀ *ᵥ p) ≤ Γ ^ 2 * form V p)
+    (x : j → ℝ) : form V⁻¹ (D *ᵥ x) ≤ Γ ^ 2 * form W x := by
+  let p := V⁻¹ *ᵥ (D *ᵥ x)
+  have hp : V *ᵥ p = D *ᵥ x := mulVec_nonsing_inv_mulVec hV.isUnit _
+  let z := W⁻¹ *ᵥ (Dᵀ *ᵥ p)
+  have hz : W *ᵥ z = Dᵀ *ᵥ p := mulVec_nonsing_inv_mulVec hW.isUnit _
+  have hc := hW.star_dotProduct_mulVec_mul_le x z
+  simp only [star_trivial, hz] at hc
+  rw [dotProduct_comm x, ← pairing_transpose D, ← hp] at hc
+  rw [dotProduct_comm z] at hc
+  have hcomp := mul_le_mul_of_nonneg_left (h p)
+    (show 0 ≤ form W x by simpa using hW.posSemidef.dotProduct_mulVec_nonneg x)
+  have hfinal := hc.trans hcomp
+  change _ * _ ≤ _ * (Γ ^ 2 * form V p) at hfinal
+  have hpos : 0 ≤ form V p := by simpa using hV.posSemidef.dotProduct_mulVec_nonneg p
+  change (D *ᵥ x) ⬝ᵥ p ≤ _
+  rw [← hp, dotProduct_comm]
+  rcases hpos.eq_or_lt with hz' | hstrict
+  · rw [← hz']
+    exact mul_nonneg (sq_nonneg _) (by simpa using hW.posSemidef.dotProduct_mulVec_nonneg x)
+  apply le_of_mul_le_mul_right _ hstrict
+  nlinarith only [hfinal]
+
+/-- The two unstabilized upper bounds (4.11) and (4.12) of [elman2014finite]
+are equivalent, with the same constant. This direction requires no rank assumption. -/
+theorem stokesSchur_upper_iff {A : Matrix n n ℝ} {Q : Matrix m m ℝ}
+    (hA : A.PosDef) (hQ : Q.PosDef) (B : Matrix m n ℝ) (Γ : ℝ) :
+    (∀ q, form (stokesPressureSchur A B 0) q ≤ Γ ^ 2 * form Q q) ↔
+      (∀ u, form (stokesVelocitySchur B Q) u ≤ Γ ^ 2 * form A u) := by
+  constructor
+  · intro h u
+    rw [stokesVelocitySchur_form]
+    apply schur_upper_transfer hQ hA B Γ _ u
+    simpa [stokesPressureSchur_form] using h
+  · intro h q
+    rw [stokesPressureSchur_form, zero_mulVec, dotProduct_zero, add_zero]
+    apply schur_upper_transfer hA hQ Bᵀ Γ _ q
+    simpa [stokesVelocitySchur_form] using h
+
+omit [DecidableEq m] in
+/-- A normalized stabilized inf–sup bound with constant $d$ supplies the
+pressure Schur lower bound with $\gamma^2=d^2/2$, by Chapter 3. -/
+theorem stokesPressureSchur_of_stabilized_infSup {A : Matrix n n ℝ} (hA : A.PosDef)
+    (B : Matrix m n ℝ) {C Q : Matrix m m ℝ} (hC : C.PosSemidef) (hQ : Q.PosSemidef)
+    (V : Submodule ℝ (m → ℝ)) {d : ℝ} (hd : 0 ≤ d)
+    (h : ∀ q ∈ V, d * Real.sqrt (form Q q) ≤ Chapter03.stokesStabilizedInfSup A B C q) :
+    stokesSchurLowerBound (stokesPressureSchur A B C) Q V (d / Real.sqrt 2) := by
+  intro q hq
+  have hsq : (d / Real.sqrt 2) ^ 2 = d ^ 2 / 2 := by
+    rw [div_pow, Real.sq_sqrt (by norm_num)]
+  rw [hsq]
+  exact Chapter03.stokesStabilizedSchur_lower_of_infSup hA B hC hQ hd q (h q hq)
+
+private theorem form_sub_smul {i : Type*} [Fintype i] {D : Matrix i i ℝ}
+    (hD : D.IsHermitian) (q k : i → ℝ) (a : ℝ) :
+    form D (q - a • k) =
+      form D q - 2 * a * (k ⬝ᵥ (D *ᵥ q)) + a ^ 2 * form D k := by
+  rw [mulVec_sub, mulVec_smul, sub_dotProduct, dotProduct_sub, dotProduct_sub,
+    dotProduct_smul, smul_dotProduct, smul_dotProduct, dotProduct_smul, pairing_symm hD q k]
+  simp only [smul_eq_mul]
+  ring
+
+omit [DecidableEq m] in
+/-- Change from the pressure-mass gauge to the preconditioner-mass gauge
+by subtracting a multiple of the hydrostatic mode. The Schur form is invariant,
+and among representatives the target-gauged vector minimizes its $T$ form. -/
+theorem stokesSchurLowerBound_changeGauge {S Q T : Matrix m m ℝ} (hS : S.IsHermitian)
+    (hQ : Q.PosDef) (hT : T.PosSemidef) {q₀ : m → ℝ} (hnull : S *ᵥ q₀ = 0)
+    {γ θ : ℝ}
+    (hlo : stokesSchurLowerBound S Q (stokesPressureGauge Q q₀) γ)
+    (hQT : ∀ q, θ ^ 2 * form T q ≤ form Q q) :
+    stokesSchurLowerBound S T (stokesPressureGauge T q₀) (γ * θ) := by
+  intro q hq
+  have ht := (mem_stokesPressureGauge T q₀ q).mp hq
+  by_cases hq₀ : q₀ = 0
+  · have hmem : q ∈ stokesPressureGauge Q q₀ :=
+      (mem_stokesPressureGauge Q q₀ q).mpr (by simp [hq₀])
+    rw [mul_pow, mul_assoc]
+    exact (mul_le_mul_of_nonneg_left (hQT q) (sq_nonneg γ)).trans (hlo q hmem)
+  let a := (q₀ ⬝ᵥ (Q *ᵥ q)) / form Q q₀
+  let r := q - a • q₀
+  have hqpos : 0 < form Q q₀ := by simpa using hQ.dotProduct_mulVec_pos hq₀
+  have har : a * form Q q₀ = q₀ ⬝ᵥ (Q *ᵥ q) := div_mul_cancel₀ _ hqpos.ne'
+  have hr : r ∈ stokesPressureGauge Q q₀ := by
+    apply (mem_stokesPressureGauge Q q₀ r).2
+    rw [show r = q - a • q₀ from rfl, mulVec_sub, mulVec_smul, dotProduct_sub,
+      dotProduct_smul, smul_eq_mul, har, sub_self]
+  have hrt : form T q ≤ form T r := by
+    have hnn : 0 ≤ form T q₀ := by simpa using hT.dotProduct_mulVec_nonneg q₀
+    change _ ≤ form T (q - a • q₀)
+    rw [form_sub_smul hT.1, ht]
+    nlinarith only [mul_nonneg (sq_nonneg a) hnn]
+  have hrs : form S r = form S q := by
+    change form S (q - a • q₀) = _
+    rw [form_sub_smul hS, pairing_symm hS q₀ q, hnull]
+    simp
+  have hmass := (mul_le_mul_of_nonneg_left hrt (sq_nonneg θ)).trans (hQT r)
+  rw [mul_pow, mul_assoc]
+  exact (mul_le_mul_of_nonneg_left hmass (sq_nonneg γ)).trans ((hlo r hr).trans_eq hrs)
+
+omit [DecidableEq n] [DecidableEq m] in
+private theorem stokesPencil_components (A P : Matrix n n ℝ) (B : Matrix m n ℝ)
+    (C T : Matrix m m ℝ) (μ : ℝ) (u : n → ℝ) (p : m → ℝ) :
+    HasPencilEigenvector K[A,B,C] (stokesBlockDiagonalPreconditioner P T) μ (Sum.elim u p) ↔
+      Sum.elim u p ≠ 0 ∧
+        A *ᵥ u + Bᵀ *ᵥ p = μ • (P *ᵥ u) ∧ B *ᵥ u - C *ᵥ p = μ • (T *ᵥ p) := by
+  have hsmul : μ • Sum.elim (P *ᵥ u) (T *ᵥ p) =
+      Sum.elim (μ • (P *ᵥ u)) (μ • (T *ᵥ p)) := by
+    funext i
+    cases i <;> rfl
+  rw [HasPencilEigenvector]
+  simp only [fromBlocks_mulVec, Sum.elim_comp_inl, Sum.elim_comp_inr, zero_mulVec, add_zero,
+    zero_add, hsmul, Sum.elim_eq_iff, neg_mulVec, ← sub_eq_add_neg]
+
+omit [DecidableEq n] [DecidableEq m] in
+/-- The pressure component of a nonzero eigenpair is orthogonal in the
+preconditioner-mass inner product to every hydrostatic mode shared by $B^T$ and $C$. -/
+theorem stokesPencil_pressure_mem_gauge {B : Matrix m n ℝ} {C T : Matrix m m ℝ}
+    (hC : C.IsHermitian) {q₀ : m → ℝ} (hB₀ : Bᵀ *ᵥ q₀ = 0) (hC₀ : C *ᵥ q₀ = 0)
+    {μ : ℝ} (hμ : μ ≠ 0) {u : n → ℝ} {p : m → ℝ}
+    (he : B *ᵥ u - C *ᵥ p = μ • (T *ᵥ p)) : p ∈ stokesPressureGauge T q₀ := by
+  have h := congrArg (q₀ ⬝ᵥ ·) he
+  rw [dotProduct_sub, pairing_transpose B, pairing_symm hC q₀ p, hB₀, hC₀, zero_dotProduct,
+    dotProduct_zero, sub_zero, dotProduct_smul, smul_eq_mul] at h
+  exact (mem_stokesPressureGauge T q₀ p).2 ((mul_eq_zero.mp h.symm).resolve_left hμ)
+
+private theorem stokesPencil_exists_components {A P : Matrix n n ℝ} {B : Matrix m n ℝ}
+    {C T : Matrix m m ℝ} {μ : ℝ}
+    (hμ : μ ∈ pencilSpectrum K[A,B,C] (stokesBlockDiagonalPreconditioner P T)) :
+    ∃ u : n → ℝ, ∃ p : m → ℝ, Sum.elim u p ≠ 0 ∧
+      A *ᵥ u + Bᵀ *ᵥ p = μ • (P *ᵥ u) ∧ B *ᵥ u - C *ᵥ p = μ • (T *ᵥ p) := by
+  obtain ⟨v, hv⟩ := (mem_pencilSpectrum_iff_exists _ _ _).mp hμ
+  rw [← Sum.elim_comp_inl_inr v] at hv
+  exact ⟨_, _, (stokesPencil_components A P B C T μ _ _).mp hv⟩
+
+omit [DecidableEq m] in
+private theorem negative_pencil_eliminate {A P : Matrix n n ℝ} {B : Matrix m n ℝ}
+    {C T : Matrix m m ℝ} (hA : A.PosDef) (hP : P.PosSemidef) {τ : ℝ} (hτ : 0 < τ)
+    {u : n → ℝ} {p : m → ℝ}
+    (hu : A *ᵥ u + Bᵀ *ᵥ p = (-τ) • (P *ᵥ u))
+    (hp : B *ᵥ u - C *ᵥ p = (-τ) • (T *ᵥ p)) :
+    form (A + τ • P)⁻¹ (Bᵀ *ᵥ p) + form C p = τ * form T p := by
+  let V := A + τ • P
+  have hV : V.PosDef := hA.add_posSemidef (hP.smul hτ.le)
+  have hv : V *ᵥ u = -(Bᵀ *ᵥ p) := by
+    rw [add_mulVec, smul_mulVec]
+    rw [neg_smul] at hu
+    rw [← add_eq_zero_iff_eq_neg, add_right_comm, hu]
+    abel
+  have hsolve : u = -(V⁻¹ *ᵥ (Bᵀ *ᵥ p)) := by
+    have h := congrArg (V⁻¹ *ᵥ ·) hv
+    rwa [nonsing_inv_mulVec_mulVec hV.isUnit, mulVec_neg] at h
+  have h := congrArg (p ⬝ᵥ ·) hp
+  rw [dotProduct_sub, pairing_transpose B, hsolve, dotProduct_neg, dotProduct_smul,
+    smul_eq_mul] at h
+  linarith only [h]
+
+omit [DecidableEq m] in
+private theorem negative_pencil_bounds {A P : Matrix n n ℝ} {B : Matrix m n ℝ}
+    {C Q T : Matrix m m ℝ} (hA : A.PosDef) (hP : P.PosDef) (hQ : Q.PosDef) (hT : T.PosDef)
+    {δ γ Γ θ Θ Υ τ : ℝ} (hδ : 0 < δ) (hτ : 0 < τ)
+    (hAP : ∀ v, δ * form P v ≤ form A v)
+    (hQT : ∀ q, form Q q ≤ Θ ^ 2 * form T q)
+    (hSC : stokesStabilizationBound C Q Υ)
+    (hS : ∀ q, form (stokesPressureSchur A B 0) q ≤ Γ ^ 2 * form Q q)
+    {u : n → ℝ} {p : m → ℝ} (hp : p ≠ 0)
+    (hu : A *ᵥ u + Bᵀ *ᵥ p = (-τ) • (P *ᵥ u))
+    (he : B *ᵥ u - C *ᵥ p = (-τ) • (T *ᵥ p))
+    (hlo : (γ * θ) ^ 2 * form T p ≤ form (stokesPressureSchur A B C) p) :
+    τ ≤ (Γ ^ 2 + Υ) * Θ ^ 2 ∧ δ * (γ ^ 2 * θ ^ 2) ≤ τ ^ 2 + δ * τ := by
+  let V := A + τ • P
+  let f := Bᵀ *ᵥ p
+  let s := 1 + τ / δ
+  have hV : V.PosDef := hA.add_posSemidef (hP.posSemidef.smul hτ.le)
+  have hs : 0 < s := by dsimp [s]; positivity
+  have hs₁ : 1 ≤ s := le_add_of_nonneg_right (div_nonneg hτ.le hδ.le)
+  have hpt : 0 < form T p := by simpa using hT.dotProduct_mulVec_pos hp
+  have hC : 0 ≤ form C p := by simpa using hSC.1.dotProduct_mulVec_nonneg p
+  have hVform (v : n → ℝ) : form V v = form A v + τ * form P v := by
+    dsimp [V]
+    rw [add_mulVec, dotProduct_add, form_smul]
+  have hdual := negative_pencil_eliminate hA hP.posSemidef hτ hu he
+  change form V⁻¹ f + form C p = τ * form T p at hdual
+  have hVlo (v : n → ℝ) : form A v ≤ form V v := by
+    rw [hVform]
+    exact le_add_of_nonneg_right (mul_nonneg hτ.le (by
+      simpa using hP.posSemidef.dotProduct_mulVec_nonneg v))
+  have hVhi (v : n → ℝ) : form V v ≤ form (s • A) v := by
+    have h := mul_le_mul_of_nonneg_left ((le_div_iff₀ hδ).2 (by
+      simpa [mul_comm δ] using hAP v)) hτ.le
+    rw [hVform, form_smul]
+    dsimp [s]
+    rw [add_mul, one_mul]
+    have heq : (τ / δ) * form A v = τ * (form A v / δ) := by ring
+    rw [heq]
+    exact add_le_add le_rfl h
+  constructor
+  · have hinv := inverse_form_le hA hV hVlo f
+    have hupper := add_le_add (hS p) (hSC.2 p)
+    rw [stokesPressureSchur_form, zero_mulVec, dotProduct_zero, add_zero, ← add_mul] at hupper
+    have hq0 : 0 < form Q p := by simpa using hQ.dotProduct_mulVec_pos hp
+    have hΥ : 0 ≤ Υ := by
+      by_contra! hn
+      exact (not_lt_of_ge (hC.trans (hSC.2 p))) (mul_neg_of_neg_of_pos hn hq0)
+    have hΓ : 0 ≤ Γ ^ 2 + Υ := add_nonneg (sq_nonneg _) hΥ
+    apply le_of_mul_le_mul_right _ hpt
+    calc
+      τ * form T p = form V⁻¹ f + form C p := hdual.symm
+      _ ≤ form A⁻¹ f + form C p := add_le_add hinv le_rfl
+      _ ≤ (Γ ^ 2 + Υ) * form Q p := hupper
+      _ ≤ (Γ ^ 2 + Υ) * (Θ ^ 2 * form T p) :=
+        mul_le_mul_of_nonneg_left (hQT p) hΓ
+      _ = _ := by ring
+  · have hinv := inverse_form_le hV (hA.smul hs) hVhi f
+    rw [inverse_smul_form hA hs] at hinv
+    have hmul : form A⁻¹ f ≤ form V⁻¹ f * s := by
+      apply (div_le_iff₀ hs).1
+      simpa only [div_eq_inv_mul] using hinv
+    have hCp : form C p ≤ form C p * s := le_mul_of_one_le_right hC hs₁
+    rw [stokesPressureSchur_form] at hlo
+    have ha := hlo.trans (add_le_add hmul hCp)
+    rw [← add_mul, hdual, mul_pow, mul_assoc] at ha
+    have hτs : γ ^ 2 * θ ^ 2 ≤ τ * s := by
+      apply le_of_mul_le_mul_right _ hpt
+      simpa only [← mul_assoc, mul_right_comm τ (form T p) s] using ha
+    have hfin := mul_le_mul_of_nonneg_left hτs hδ.le
+    dsimp [s] at hfin
+    field_simp at hfin
+    nlinarith only [hfin]
+
+omit [DecidableEq n] in
+private theorem positive_pencil_bounds {A P : Matrix n n ℝ} {B : Matrix m n ℝ}
+    {C Q T : Matrix m m ℝ} (hP : P.PosDef) (hQ : Q.PosDef)
+    (hT : T.PosDef) (hC : C.PosSemidef) {δ Δ Θ Γ μ : ℝ} (hμ : 0 < μ) (hΘ : 0 < Θ)
+    (hAP : ∀ v, δ * form P v ≤ form A v ∧ form A v ≤ Δ * form P v)
+    (hQT : ∀ q, form Q q ≤ Θ ^ 2 * form T q)
+    (hS : ∀ v, form (stokesVelocitySchur B Q) v ≤ Γ ^ 2 * form A v)
+    {u : n → ℝ} {p : m → ℝ} (hu : u ≠ 0)
+    (he : A *ᵥ u + Bᵀ *ᵥ p = μ • (P *ᵥ u))
+    (hp : B *ᵥ u - C *ᵥ p = μ • (T *ᵥ p)) :
+    δ ≤ μ ∧ μ ^ 2 - Δ * μ - Δ * (Θ ^ 2 * Γ ^ 2) ≤ 0 := by
+  let W := μ • T + C
+  let f := B *ᵥ u
+  have hW : W.PosDef := (hT.smul hμ).add_posSemidef hC
+  have hw : W *ᵥ p = f := by
+    rw [add_mulVec, smul_mulVec, ← hp]
+    exact sub_add_cancel _ _
+  have hsolve : p = W⁻¹ *ᵥ f := by
+    rw [← hw, nonsing_inv_mulVec_mulVec hW.isUnit]
+  have huq : 0 < form P u := by simpa using hP.dotProduct_mulVec_pos hu
+  have heq := congrArg (u ⬝ᵥ ·) he
+  rw [dotProduct_add, pairing_transpose Bᵀ, transpose_transpose, hsolve,
+    dotProduct_smul, smul_eq_mul] at heq
+  change form A u + form W⁻¹ f = μ * form P u at heq
+  constructor
+  · have hn : 0 ≤ form W⁻¹ f := by simpa using hW.inv.posSemidef.dotProduct_mulVec_nonneg f
+    apply le_of_mul_le_mul_right _ huq
+    linarith only [(hAP u).1, heq, hn]
+  have hWlo (q : m → ℝ) : form (μ • T) q ≤ form W q := by
+    dsimp [W]
+    rw [add_mulVec, dotProduct_add]
+    exact le_add_of_nonneg_right (by simpa using hC.dotProduct_mulVec_nonneg q)
+  have hinv := inverse_form_le (hT.smul hμ) hW hWlo f
+  rw [inverse_smul_form hT hμ] at hinv
+  have hmass := inverse_form_le hQ (hT.smul (pow_pos hΘ 2))
+    (fun q => by rw [form_smul]; exact hQT q) f
+  rw [inverse_smul_form hT (pow_pos hΘ 2)] at hmass
+  have hmass' : form T⁻¹ f ≤ Θ ^ 2 * form Q⁻¹ f := by
+    rw [mul_comm (Θ ^ 2)]
+    apply (div_le_iff₀ (pow_pos hΘ 2)).1
+    simpa only [div_eq_inv_mul] using hmass
+  have hS' : form Q⁻¹ f ≤ Γ ^ 2 * form A u := by
+    rw [← stokesVelocitySchur_form]
+    exact hS u
+  have hh := hinv.trans (mul_le_mul_of_nonneg_left
+    (hmass'.trans (mul_le_mul_of_nonneg_left hS' (sq_nonneg Θ))) (inv_nonneg.mpr hμ.le))
+  have hh' : μ * form W⁻¹ f ≤ (Θ ^ 2 * Γ ^ 2) * form A u := by
+    rw [mul_comm μ]
+    apply (le_div_iff₀ hμ).mp
+    simpa only [div_eq_inv_mul, mul_assoc] using hh
+  have hcoef : 0 ≤ μ + Θ ^ 2 * Γ ^ 2 :=
+    add_nonneg hμ.le (mul_nonneg (sq_nonneg _) (sq_nonneg _))
+  have hcomp := mul_le_mul_of_nonneg_left (hAP u).2 hcoef
+  have hmul := congrArg (μ * ·) heq
+  have hlast : (μ ^ 2 - Δ * μ - Δ * (Θ ^ 2 * Γ ^ 2)) * form P u ≤ 0 := by
+    linear_combination hcomp + hh' - hmul
+  exact nonpos_of_mul_nonpos_left hlast huq
+
+private theorem negative_root_bound {δ γ θ τ : ℝ} (hδ : 0 < δ) (hτ : 0 < τ)
+    (h : δ * (γ ^ 2 * θ ^ 2) ≤ τ ^ 2 + δ * τ) :
+    -τ ≤ (δ - Real.sqrt (δ ^ 2 + 4 * δ * γ ^ 2 * θ ^ 2)) / 2 := by
+  have hd : 0 ≤ δ ^ 2 + 4 * δ * γ ^ 2 * θ ^ 2 := by positivity
+  have hs : (Real.sqrt (δ ^ 2 + 4 * δ * γ ^ 2 * θ ^ 2)) ^ 2 ≤ (δ + 2 * τ) ^ 2 := by
+    rw [Real.sq_sqrt hd]
+    nlinarith only [h]
+  have hh := (sq_le_sq₀ (Real.sqrt_nonneg _) (by positivity : 0 ≤ δ + 2 * τ)).mp hs
+  linarith only [hh]
+
+private theorem positive_root_bound {Δ Θ Γ μ : ℝ} (hΔ : 0 ≤ Δ)
+    (h : μ ^ 2 - Δ * μ - Δ * (Θ ^ 2 * Γ ^ 2) ≤ 0) :
+    μ ≤ (Δ + Real.sqrt (Δ ^ 2 + 4 * Δ * Θ ^ 2 * Γ ^ 2)) / 2 ∧
+      (Δ + Real.sqrt (Δ ^ 2 + 4 * Δ * Θ ^ 2 * Γ ^ 2)) / 2 ≤ Δ + Γ ^ 2 * Θ ^ 2 := by
+  have hn : 0 ≤ Δ ^ 2 + 4 * Δ * Θ ^ 2 * Γ ^ 2 := by positivity
+  have hsq := Real.sq_sqrt hn
+  constructor
+  · have hs : |2 * μ - Δ| ^ 2 ≤ (Real.sqrt (Δ ^ 2 + 4 * Δ * Θ ^ 2 * Γ ^ 2)) ^ 2 := by
+      rw [sq_abs, hsq]
+      nlinarith only [h]
+    have hh := (sq_le_sq₀ (abs_nonneg _) (Real.sqrt_nonneg _)).mp hs
+    linarith only [hh, le_abs_self (2 * μ - Δ)]
+  · have hs : (Real.sqrt (Δ ^ 2 + 4 * Δ * Θ ^ 2 * Γ ^ 2)) ^ 2 ≤
+        (Δ + 2 * (Θ ^ 2 * Γ ^ 2)) ^ 2 := by
+      rw [hsq]
+      nlinarith only [sq_nonneg (Θ ^ 2 * Γ ^ 2)]
+    have hh := (sq_le_sq₀ (Real.sqrt_nonneg _) (by positivity : 0 ≤ Δ + 2 * (Θ ^ 2 * Γ ^ 2))).mp hs
+    nlinarith only [hh]
+
+omit [DecidableEq n] [DecidableEq m] in
+private theorem positive_pencil_velocity_ne_zero {B : Matrix m n ℝ} {C T : Matrix m m ℝ}
+    (hT : T.PosDef) (hC : C.PosSemidef) {μ : ℝ} (hμ : 0 < μ) {u : n → ℝ} {p : m → ℝ}
+    (hv : Sum.elim u p ≠ 0) (hp : B *ᵥ u - C *ᵥ p = μ • (T *ᵥ p)) : u ≠ 0 := by
+  intro hu
+  have hpn : p ≠ 0 := fun hz => hv (by simp [hu, hz])
+  have ht : 0 < form T p := by simpa using hT.dotProduct_mulVec_pos hpn
+  have hc : 0 ≤ form C p := by simpa using hC.dotProduct_mulVec_nonneg p
+  have he := congrArg (p ⬝ᵥ ·) hp
+  rw [hu, mulVec_zero, zero_sub, dotProduct_neg, dotProduct_smul, smul_eq_mul] at he
+  linarith only [he, hc, mul_pos hμ ht]
+
+omit [DecidableEq n] [DecidableEq m] in
+private theorem negative_pencil_pressure_ne_zero
+    {A P : Matrix n n ℝ} {B : Matrix m n ℝ} (hA : A.PosDef) (hP : P.PosSemidef)
+    {μ : ℝ} (hμ : μ < 0) {u : n → ℝ} {p : m → ℝ} (hv : Sum.elim u p ≠ 0)
+    (hu : A *ᵥ u + Bᵀ *ᵥ p = μ • (P *ᵥ u)) : p ≠ 0 := by
+  intro hp
+  have hun : u ≠ 0 := fun hz => hv (by simp [hp, hz])
+  have ha : 0 < form A u := by simpa using hA.dotProduct_mulVec_pos hun
+  have hp' : 0 ≤ form P u := by simpa using hP.dotProduct_mulVec_nonneg u
+  have he := congrArg (u ⬝ᵥ ·) hu
+  rw [hp, mulVec_zero, add_zero, dotProduct_smul, smul_eq_mul] at he
+  linarith only [he, ha, mul_nonpos_of_nonpos_of_nonneg hμ.le hp']
+
+/-- **Equations (4.31), (4.36) and (4.37)** of [elman2014finite]. The positive
+spectrum meets the velocity lower bound and the stronger quadratic upper bound.
+Only the upper pressure equivalence and the velocity-side boundedness are needed. -/
+theorem stokesPositiveEigenvalue_quadraticBound {A P : Matrix n n ℝ} {B : Matrix m n ℝ}
+    {C Q T : Matrix m m ℝ} (hP : P.PosDef) (hQ : Q.PosDef)
+    (hT : T.PosDef) (hC : C.PosSemidef) {δ Δ Θ Γ μ : ℝ}
+    (hΔ : 0 ≤ Δ) (hΘ : 0 < Θ)
+    (hAP : ∀ v, δ * form P v ≤ form A v ∧ form A v ≤ Δ * form P v)
+    (hQT : ∀ q, form Q q ≤ Θ ^ 2 * form T q)
+    (hS : ∀ v, form (stokesVelocitySchur B Q) v ≤ Γ ^ 2 * form A v)
+    (he : μ ∈ pencilSpectrum K[A,B,C] (stokesBlockDiagonalPreconditioner P T))
+    (hμ : 0 < μ) :
+    δ ≤ μ ∧ μ ^ 2 - Δ * μ - Δ * (Θ ^ 2 * Γ ^ 2) ≤ 0 ∧
+      μ ≤ (Δ + Real.sqrt (Δ ^ 2 + 4 * Δ * Θ ^ 2 * Γ ^ 2)) / 2 := by
+  obtain ⟨u, p, hv, hu, hp⟩ := stokesPencil_exists_components he
+  have hn := positive_pencil_velocity_ne_zero hT hC hμ hv hp
+  obtain ⟨hl, hh⟩ := positive_pencil_bounds hP hQ hT hC hμ hΘ hAP hQT hS hn hu hp
+  exact ⟨hl, hh, (positive_root_bound hΔ hh).1⟩
+
+/-- **Theorem 4.7, (4.29)–(4.32) and (4.44)** of [elman2014finite].
+The generalized Stokes pencil has its nonzero spectrum in the two stated
+intervals. In enclosed flow the Schur estimate is on the $Q$-orthogonal gauge,
+whereas the eigenvector pressure is $T$-orthogonal to the hydrostatic mode.
+For a full pressure space take $q_0=0$. The constants are for the given matrices. -/
+theorem theorem_4_7 {A P : Matrix n n ℝ} {B : Matrix m n ℝ} {C Q T : Matrix m m ℝ}
+    (hA : A.PosDef) (hP : P.PosDef) (hQ : Q.PosDef) (hT : T.PosDef)
+    {q₀ : m → ℝ} (hB₀ : Bᵀ *ᵥ q₀ = 0) (hC₀ : C *ᵥ q₀ = 0)
+    {δ Δ γ Γ θ Θ Υ : ℝ} (hδ : 0 < δ) (hΔ : 0 ≤ Δ) (hΘ : 0 < Θ)
+    (hAP : ∀ v, δ * form P v ≤ form A v ∧ form A v ≤ Δ * form P v)
+    (hQT : ∀ q, θ ^ 2 * form T q ≤ form Q q ∧ form Q q ≤ Θ ^ 2 * form T q)
+    (hlo : stokesSchurLowerBound (stokesPressureSchur A B C) Q (stokesPressureGauge Q q₀) γ)
+    (hhi : ∀ v, form (stokesVelocitySchur B Q) v ≤ Γ ^ 2 * form A v)
+    (hSC : stokesStabilizationBound C Q Υ)
+    {μ : ℝ} (he : μ ∈ pencilSpectrum K[A,B,C] (stokesBlockDiagonalPreconditioner P T)) :
+    μ = 0 ∨
+      μ ∈ Set.Icc (-(Θ ^ 2 * (Γ ^ 2 + Υ)))
+        ((δ - Real.sqrt (δ ^ 2 + 4 * δ * γ ^ 2 * θ ^ 2)) / 2) ∨
+      μ ∈ Set.Icc δ (Δ + Γ ^ 2 * Θ ^ 2) := by
+  rcases lt_trichotomy μ 0 with hμ | hμ | hμ
+  · obtain ⟨u, p, hv, hu, hp⟩ := stokesPencil_exists_components he
+    have hp₀ := negative_pencil_pressure_ne_zero hA hP.posSemidef hμ hv hu
+    have hg := stokesPencil_pressure_mem_gauge hSC.1.1 hB₀ hC₀ hμ.ne hp
+    have hS : (stokesPressureSchur A B C).IsHermitian := by
+      have heq : stokesPressureSchur A B C = stokesPressureSchur A B 0 + C := by
+        simp [stokesPressureSchur]
+      rw [heq]
+      exact ((stokesPressureSchur_posSemidef hA B).add hSC.1).1
+    have hnull : stokesPressureSchur A B C *ᵥ q₀ = 0 := by
+      simp [stokesPressureSchur, add_mulVec, ← mulVec_mulVec, hB₀, hC₀]
+    have hlow := stokesSchurLowerBound_changeGauge hS hQ hT.posSemidef hnull hlo
+      (fun q => (hQT q).1) p hg
+    have hneg : 0 < -μ := neg_pos.mpr hμ
+    obtain ⟨h₁, h₂⟩ := negative_pencil_bounds hA hP hQ hT hδ hneg
+      (fun v => (hAP v).1) (fun q => (hQT q).2) hSC ((stokesSchur_upper_iff hA hQ B Γ).mpr hhi)
+      hp₀ (by simpa only [neg_neg] using hu) (by simpa only [neg_neg] using hp) hlow
+    refine Or.inr (Or.inl ⟨?_, ?_⟩)
+    · nlinarith only [h₁]
+    · simpa only [neg_neg] using negative_root_bound hδ hneg h₂
+  · exact Or.inl hμ
+  · obtain ⟨h₁, h₂, -⟩ := stokesPositiveEigenvalue_quadraticBound
+      hP hQ hT hSC.1 hΔ hΘ hAP (fun q => (hQT q).2) hhi he hμ
+    obtain ⟨h₃, h₄⟩ := positive_root_bound hΔ h₂
+    exact Or.inr (Or.inr ⟨h₁, h₃.trans h₄⟩)
+
+/-- **Corollary 4.8** of [elman2014finite]. The unstabilized intervals follow by
+setting $C=0$ and $\Upsilon=0$. The hydrostatic eigenvalue can still be zero. -/
+theorem corollary_4_8 {A P : Matrix n n ℝ} {B : Matrix m n ℝ} {Q T : Matrix m m ℝ}
+    (hA : A.PosDef) (hP : P.PosDef) (hQ : Q.PosDef) (hT : T.PosDef)
+    {q₀ : m → ℝ} (hB₀ : Bᵀ *ᵥ q₀ = 0)
+    {δ Δ γ Γ θ Θ : ℝ} (hδ : 0 < δ) (hΔ : 0 ≤ Δ) (hΘ : 0 < Θ)
+    (hAP : ∀ v, δ * form P v ≤ form A v ∧ form A v ≤ Δ * form P v)
+    (hQT : ∀ q, θ ^ 2 * form T q ≤ form Q q ∧ form Q q ≤ Θ ^ 2 * form T q)
+    (hlo : stokesSchurLowerBound (stokesPressureSchur A B 0) Q (stokesPressureGauge Q q₀) γ)
+    (hhi : ∀ v, form (stokesVelocitySchur B Q) v ≤ Γ ^ 2 * form A v)
+    {μ : ℝ} (he : μ ∈ pencilSpectrum K[A,B,0] (stokesBlockDiagonalPreconditioner P T)) :
+    μ = 0 ∨ μ ∈ Set.Icc (-(Θ ^ 2 * Γ ^ 2))
+        ((δ - Real.sqrt (δ ^ 2 + 4 * δ * γ ^ 2 * θ ^ 2)) / 2) ∨
+      μ ∈ Set.Icc δ (Δ + Γ ^ 2 * Θ ^ 2) := by
+  have hzero : stokesStabilizationBound (0 : Matrix m m ℝ) Q 0 :=
+    ⟨PosSemidef.zero, by simp⟩
+  simpa only [add_zero] using theorem_4_7 hA hP hQ hT hB₀
+    (zero_mulVec _) hδ hΔ hΘ hAP hQT hlo hhi hzero he
+
+omit [DecidableEq m] in
+private theorem unstabilized_pressure_action (A : Matrix n n ℝ) (B : Matrix m n ℝ)
+    (p : m → ℝ) :
+    stokesPressureSchur A B 0 *ᵥ p = B *ᵥ (A⁻¹ *ᵥ (Bᵀ *ᵥ p)) := by
+  simp [stokesPressureSchur, ← mulVec_mulVec]
+
+/-- Exact mass preconditioning lifts each Schur eigenvalue $mu^2-mu$
+to its block-pencil root $mu$ away from the exceptional value $1$.
+The statement includes the zero eigenvalue and requires no dimension inequality. -/
+theorem stokesPressureMassPreconditioner_pencil_iff
+    {A : Matrix n n ℝ} {B : Matrix m n ℝ} {Q : Matrix m m ℝ} (hA : A.PosDef)
+    {μ : ℝ} (h₁ : μ ≠ 1) :
+    μ ∈ pencilSpectrum K[A,B,0] (stokesBlockDiagonalPreconditioner A Q) ↔
+      μ ^ 2 - μ ∈ pencilSpectrum (stokesPressureSchur A B 0) Q := by
+  have hn : μ - 1 ≠ 0 := sub_ne_zero.mpr h₁
+  have hmul : (μ - 1) * μ = μ ^ 2 - μ := by ring
+  constructor
+  · intro he
+    obtain ⟨u, p, hv, hu, hp⟩ := stokesPencil_exists_components he
+    have hb : B *ᵥ u = μ • (Q *ᵥ p) := by simpa using hp
+    have ha : Bᵀ *ᵥ p = (μ - 1) • (A *ᵥ u) := by
+      rw [sub_smul, one_smul, ← hu, add_sub_cancel_left]
+    have hpn : p ≠ 0 := by
+      intro hz
+      have ha' : (μ - 1) • (A *ᵥ u) = 0 := by simpa only [hz, mulVec_zero] using ha.symm
+      have huu := (smul_eq_zero.mp ha').resolve_left hn
+      have hzero := congrArg (A⁻¹ *ᵥ ·) huu
+      rw [nonsing_inv_mulVec_mulVec hA.isUnit, mulVec_zero] at hzero
+      exact hv (by simp [hzero, hz])
+    refine (mem_pencilSpectrum_iff_exists _ _ _).2 ⟨p, hpn, ?_⟩
+    rw [unstabilized_pressure_action, ha, mulVec_smul, nonsing_inv_mulVec_mulVec hA.isUnit,
+      mulVec_smul, hb, smul_smul, hmul]
+  · intro he
+    obtain ⟨p, hpn, hp⟩ := (mem_pencilSpectrum_iff_exists _ _ _).1 he
+    let u := (μ - 1)⁻¹ • (A⁻¹ *ᵥ (Bᵀ *ᵥ p))
+    have ha : (μ - 1) • (A *ᵥ u) = Bᵀ *ᵥ p := by
+      dsimp only [u]
+      rw [mulVec_smul, mulVec_nonsing_inv_mulVec hA.isUnit, smul_smul,
+        mul_inv_cancel₀ hn, one_smul]
+    have hu : A *ᵥ u + Bᵀ *ᵥ p = μ • (A *ᵥ u) := by
+      rw [← ha, sub_smul, one_smul]
+      abel
+    have hb : B *ᵥ u = μ • (Q *ᵥ p) := by
+      dsimp only [u]
+      rw [mulVec_smul, ← unstabilized_pressure_action, hp, ← hmul, ← smul_smul,
+        smul_smul (μ - 1)⁻¹ (μ - 1), inv_mul_cancel₀ hn, one_smul]
+    have hv : Sum.elim u p ≠ 0 := by
+      intro hz
+      apply hpn
+      exact funext fun i => congrFun hz (Sum.inr i)
+    exact (mem_pencilSpectrum_iff_exists _ _ _).2
+      ⟨_, (stokesPencil_components A A B 0 Q μ u p).2 ⟨hv, hu, by simpa using hb⟩⟩
+
+/-- **Section 4.2.1** of [elman2014finite]. For exact velocity and pressure
+mass preconditioning, positive Schur bounds on the pressure gauge give the
+two lifted intervals. Zero is allowed and the velocity-only eigenvalue can be
+one. There is no restriction on the relative dimensions of the two spaces. -/
+theorem stokesPressureMassPreconditioner_gaugedIntervals
+    {A : Matrix n n ℝ} {B : Matrix m n ℝ} {Q : Matrix m m ℝ}
+    (hA : A.PosDef) (hQ : Q.PosDef) {q₀ : m → ℝ} (hB₀ : Bᵀ *ᵥ q₀ = 0)
+    {γ Γ : ℝ}
+    (hlo : stokesSchurLowerBound (stokesPressureSchur A B 0) Q (stokesPressureGauge Q q₀) γ)
+    (hhi : ∀ q, form (stokesPressureSchur A B 0) q ≤ Γ ^ 2 * form Q q)
+    {μ : ℝ} (he : μ ∈ pencilSpectrum K[A,B,0] (stokesBlockDiagonalPreconditioner A Q)) :
+    μ = 0 ∨ μ = 1 ∨
+      μ ∈ Set.Icc ((1 - Real.sqrt (1 + 4 * Γ ^ 2)) / 2) ((1 - Real.sqrt (1 + 4 * γ ^ 2)) / 2) ∨
+      μ ∈ Set.Icc ((1 + Real.sqrt (1 + 4 * γ ^ 2)) / 2) ((1 + Real.sqrt (1 + 4 * Γ ^ 2)) / 2) := by
+  by_cases h₀ : μ = 0
+  · exact Or.inl h₀
+  by_cases h₁ : μ = 1
+  · exact Or.inr (Or.inl h₁)
+  have hn : μ ^ 2 - μ ≠ 0 := by
+    intro hh
+    rcases mul_eq_zero.mp (show μ * (μ - 1) = 0 by nlinarith only [hh]) with hz | hz
+    · exact h₀ hz
+    · exact h₁ (sub_eq_zero.mp hz)
+  have hnull : stokesPressureSchur A B 0 *ᵥ q₀ = 0 := by
+    rw [unstabilized_pressure_action, hB₀, mulVec_zero, mulVec_zero]
+  have hm := (stokesPressureMassPreconditioner_pencil_iff hA h₁).mp he
+  have hbounds := (stokesPressureSchur_pencil_gauge_bounds hA hQ hnull hlo hhi hm).resolve_left hn
+  obtain ⟨hl, hh⟩ := hbounds
+  have hls := Real.sqrt_le_sqrt (show 1 + 4 * γ ^ 2 ≤ 1 + 4 * (μ ^ 2 - μ) by linarith)
+  have hhs := Real.sqrt_le_sqrt (show 1 + 4 * (μ ^ 2 - μ) ≤ 1 + 4 * Γ ^ 2 by linarith)
+  have hr : Real.sqrt (1 + 4 * (μ ^ 2 - μ)) = |2 * μ - 1| := by
+    rw [show 1 + 4 * (μ ^ 2 - μ) = (2 * μ - 1) ^ 2 by ring, Real.sqrt_sq_eq_abs]
+  rw [hr] at hls hhs
+  rcases le_or_gt (2 * μ - 1) 0 with hneg | hpos
+  · rw [abs_of_nonpos hneg] at hls hhs
+    exact Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith⟩))
+  · rw [abs_of_nonneg hpos.le] at hls hhs
+    exact Or.inr (Or.inr (Or.inr ⟨by linarith, by linarith⟩))
+
+omit [DecidableEq m] in
+/-- The kernel of the pressure Gram matrix is exactly the kernel of $B^T$. -/
+theorem stokesPressureSchur_mulVec_eq_zero_iff {A : Matrix n n ℝ} (hA : A.PosDef)
+    (B : Matrix m n ℝ) (q : m → ℝ) :
+    stokesPressureSchur A B 0 *ᵥ q = 0 ↔ Bᵀ *ᵥ q = 0 := by
+  constructor
+  · intro hz
+    by_contra hne
+    have hpos : 0 < form A⁻¹ (Bᵀ *ᵥ q) := by simpa using hA.inv.dotProduct_mulVec_pos hne
+    have he := stokesPressureSchur_form A B 0 q
+    simp only [hz, dotProduct_zero, zero_mulVec, add_zero] at he
+    exact hpos.ne' he.symm
+  · intro h
+    rw [unstabilized_pressure_action, h, mulVec_zero, mulVec_zero]
+
+omit [DecidableEq n] in
+/-- The kernel of the velocity Gram matrix is exactly the kernel of $B$. -/
+theorem stokesVelocitySchur_mulVec_eq_zero_iff (B : Matrix m n ℝ) {Q : Matrix m m ℝ}
+    (hQ : Q.PosDef) (u : n → ℝ) :
+    stokesVelocitySchur B Q *ᵥ u = 0 ↔ B *ᵥ u = 0 := by
+  constructor
+  · intro hz
+    by_contra hne
+    have hpos : 0 < form Q⁻¹ (B *ᵥ u) := by simpa using hQ.inv.dotProduct_mulVec_pos hne
+    have he := stokesVelocitySchur_form B Q u
+    rw [hz, dotProduct_zero] at he
+    exact hpos.ne' he.symm
+  · intro h
+    simp [stokesVelocitySchur, ← mulVec_mulVec, h]
+
+/-- The pressure and velocity Gram pencils have the same nonzero spectrum.
+The characteristic identity also accounts for multiplicities. -/
+theorem stokesSchur_pencilSpectrum_nonzero_iff {A : Matrix n n ℝ} {Q : Matrix m m ℝ}
+    (hA : A.PosDef) (hQ : Q.PosDef) (B : Matrix m n ℝ) {μ : ℝ} (hμ : μ ≠ 0) :
+    μ ∈ pencilSpectrum (stokesPressureSchur A B 0) Q ↔
+      μ ∈ pencilSpectrum (stokesVelocitySchur B Q) A := by
+  rw [pencilSpectrum_eq_spectrum_of_isUnit _ hQ.isUnit,
+    pencilSpectrum_eq_spectrum_of_isUnit _ hA.isUnit, mem_spectrum_iff_isRoot_charpoly,
+    mem_spectrum_iff_isRoot_charpoly, IsRoot.def, IsRoot.def]
+  have he := congrArg (eval μ) (stokesSchur_velocityPressure_charpoly A B Q)
+  simp only [eval_mul, eval_pow, eval_X] at he
+  constructor
+  · intro hz
+    rw [hz, mul_zero] at he
+    exact (mul_eq_zero.mp he).resolve_left (pow_ne_zero _ hμ)
+  · intro hz
+    rw [hz, mul_zero] at he
+    exact (mul_eq_zero.mp he.symm).resolve_left (pow_ne_zero _ hμ)
+
+private theorem congruence_form {i : Type*} [Fintype i]
+    (D W : Matrix i i ℝ) (y : i → ℝ) : form D (W *ᵥ y) = form (Wᵀ * D * W) y := by
+  rw [← mulVec_mulVec, ← mulVec_mulVec, pairing_transpose Wᵀ, transpose_transpose]
+
+private theorem lower_on_kernel_gauge_iff {i : Type*} [Fintype i] [DecidableEq i]
+    {S Q : Matrix i i ℝ} (hS : S.IsHermitian) (hQ : Q.PosDef) (γ : ℝ) :
+    (∀ q ∈ Chapter03.stokesSchurGauge S Q, γ ^ 2 * form Q q ≤ form S q) ↔
+      ∀ μ ∈ pencilSpectrum S Q, μ ≠ 0 → γ ^ 2 ≤ μ := by
+  constructor
+  · intro hlo μ hμ hn
+    obtain ⟨q, hq⟩ := (mem_pencilSpectrum_iff_exists S Q μ).1 hμ
+    have hh := hlo q (Chapter03.stokesEigenvector_mem_schurGauge hS.isSymm hn hq)
+    rw [hq.2, dotProduct_smul, smul_eq_mul] at hh
+    exact le_of_mul_le_mul_right hh (by simpa using hQ.dotProduct_mulVec_pos hq.1)
+  · intro h q hq
+    obtain ⟨W, d, hW, hWQ, hWS, hspec⟩ := exists_simultaneous_diagonalization hS hQ
+    let y := W⁻¹ *ᵥ q
+    have hqy : W *ᵥ y = q := mulVec_nonsing_inv_mulVec hW q
+    have hQ' : Wᵀ * Q * W = 1 := by simpa [star_eq_conjTranspose] using hWQ
+    have hS' : Wᵀ * S * W = diagonal d := by simpa [star_eq_conjTranspose] using hWS
+    have hzero (k : i) (hk : d k = 0) : y k = 0 := by
+      have hcol := (hasPencilEigenvector_col_of_conj_eq_diagonal hW hWQ hWS k).2
+      have hnull : S *ᵥ W.col k = 0 := by simpa [hk] using hcol
+      have hp := ((Chapter03.mem_stokesSchurGauge S Q q).mp hq) _ hnull
+      have hy : ((Wᵀ * Q * W) *ᵥ y) k = (W.col k) ⬝ᵥ (Q *ᵥ q) := by
+        rw [← mulVec_mulVec, ← mulVec_mulVec, hqy]
+        rfl
+      rwa [hQ', one_mulVec, hp] at hy
+    rw [← hqy, congruence_form Q W, congruence_form S W, hQ', hS', one_mulVec]
+    simp only [dotProduct, Finset.mul_sum, mulVec_diagonal]
+    apply Finset.sum_le_sum
+    intro k _
+    by_cases hz : d k = 0
+    · simp [hzero k hz]
+    have hdk : γ ^ 2 ≤ d k := h _ (hspec ▸ Set.mem_range_self k) hz
+    have hh := mul_le_mul_of_nonneg_right hdk (mul_self_nonneg (y k))
+    nlinarith only [hh]
+
+/-- **Equations (4.9)–(4.12)** of [elman2014finite]. For the unstabilized
+Gram forms the lower comparison is equivalent on the orthogonal complements of
+their respective kernels. The pressure kernel is $ker B^T$ and the velocity
+kernel is $ker B$. The upper comparison is equivalent on the entire spaces. -/
+theorem stokesSchur_velocityPressure_equivalence {A : Matrix n n ℝ} {Q : Matrix m m ℝ}
+    (hA : A.PosDef) (hQ : Q.PosDef) (B : Matrix m n ℝ) (γ Γ : ℝ) :
+    ((∀ q ∈ Chapter03.stokesSchurGauge (stokesPressureSchur A B 0) Q,
+        γ ^ 2 * form Q q ≤ form (stokesPressureSchur A B 0) q) ↔
+      (∀ u ∈ Chapter03.stokesSchurGauge (stokesVelocitySchur B Q) A,
+        γ ^ 2 * form A u ≤ form (stokesVelocitySchur B Q) u)) ∧
+    ((∀ q, form (stokesPressureSchur A B 0) q ≤ Γ ^ 2 * form Q q) ↔
+      (∀ u, form (stokesVelocitySchur B Q) u ≤ Γ ^ 2 * form A u)) := by
+  have hV : (stokesVelocitySchur B Q).IsHermitian := by
+    simpa [stokesVelocitySchur] using
+      (hQ.inv.posSemidef.conjTranspose_mul_mul_same B).1
+  refine ⟨?_, stokesSchur_upper_iff hA hQ B Γ⟩
+  rw [lower_on_kernel_gauge_iff (stokesPressureSchur_posSemidef hA B).1 hQ,
+    lower_on_kernel_gauge_iff hV hA]
+  exact ⟨fun hp μ hμ hn => hp μ ((stokesSchur_pencilSpectrum_nonzero_iff hA hQ B hn).2 hμ) hn,
+    fun hv μ hμ hn => hv μ ((stokesSchur_pencilSpectrum_nonzero_iff hA hQ B hn).1 hμ) hn⟩
+
+private theorem norm_aeval_apply_le_of_mem_range
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {A : E →ₗ[ℝ] E} (hA : A.IsSymmetric) (p : ℝ[X]) {D : ℝ} (hD : 0 ≤ D)
+    (h : ∀ μ : ℝ, Module.End.HasEigenvalue A μ → μ ≠ 0 → ‖p.eval μ‖ ≤ D)
+    {x : E} (hx : x ∈ LinearMap.range A) : ‖aeval A p x‖ ≤ D * ‖x‖ := by
+  let n := Module.finrank ℝ E
+  have hn : Module.finrank ℝ E = n := rfl
+  apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg hD (norm_nonneg _))).1
+  rw [← (hA.eigenvectorBasis hn).sum_sq_norm_inner_right (aeval A p x), mul_pow,
+    ← (hA.eigenvectorBasis hn).sum_sq_norm_inner_right x, Finset.mul_sum]
+  refine Finset.sum_le_sum fun i _ => ?_
+  rw [← OrthonormalBasis.repr_apply_apply, ← OrthonormalBasis.repr_apply_apply,
+    hA.repr_aeval_apply hn, norm_mul, mul_pow]
+  by_cases hzero : hA.eigenvalues hn i = 0
+  · have hAx : A (hA.eigenvectorBasis hn i) = 0 := by
+      rw [hA.apply_eigenvectorBasis hn, hzero, RCLike.ofReal_zero, zero_smul]
+    obtain ⟨y, rfl⟩ := hx
+    have hz : (hA.eigenvectorBasis hn).repr (A y) i = 0 := by
+      rw [OrthonormalBasis.repr_apply_apply, ← hA _ _, hAx, inner_zero_left]
+    rw [hz, norm_zero, zero_pow two_ne_zero, mul_zero, mul_zero]
+  · gcongr
+    exact h _ (hA.hasEigenvalue_eigenvalues hn i) hzero
+
+/-- **Theorem 4.14** of [elman2014finite]. Two intervals of equal length
+enclosing the nonzero spectrum give the even-step weighted MINRES bound.
+A singular system requires consistency. The interval endpoints can be fixed
+for a matrix family whenever the spectral bounds hold uniformly. -/
+theorem theorem_4_14 {i : Type*} [Fintype i] [DecidableEq i]
+    {K M : Matrix i i ℝ} (hK : K.IsHermitian) (hM : M.PosDef)
+    {a b c d : ℝ} (hb : 0 < b) (hab : b < a) (hc : 0 < c) (hcd : c < d)
+    (hlen : a - b = d - c)
+    (hspec : ∀ μ ∈ pencilSpectrum K M, μ ≠ 0 → μ ∈ Set.Icc (-a) (-b) ∪ Set.Icc c d)
+    {rhs x₀ x : EuclideanSpace ℝ i} {k : ℕ}
+    (hcons : 0 ∈ pencilSpectrum K M → ∃ y, L K y = rhs)
+    (hx : preconditionedStokesMinRes K hM rhs x₀ (2 * k) x) :
+    energyNorm (L M) (L M⁻¹ (rhs - L K x)) ≤
+      2 * ((Real.sqrt (a * d) - Real.sqrt (b * c)) /
+        (Real.sqrt (a * d) + Real.sqrt (b * c))) ^ k *
+        energyNorm (L M) (L M⁻¹ (rhs - L K x₀)) := by
+  let P := hM.isPreconditioner_toEuclideanLin
+  let A := L M⁻¹ ∘ₗ L K
+  let T := P.energyEnd A
+  let r₀ := P.toEnergy (L M⁻¹ rhs) - T (P.toEnergy x₀)
+  let rate := 2 * ((Real.sqrt (a * d) - Real.sqrt (b * c)) /
+    (Real.sqrt (a * d) + Real.sqrt (b * c))) ^ k
+  have hK' := isSymmetric_toEuclideanLin_iff.mpr hK
+  have hT : T.IsSymmetric := by
+    intro v w
+    obtain ⟨v, rfl⟩ := P.toEnergy.surjective v
+    obtain ⟨w, rfl⟩ := P.toEnergy.surjective w
+    rw [P.inner_energyEnd_left, P.inner_energyEnd_right, hK']
+  have hspecT {μ : ℝ} (hμ : Module.End.HasEigenvalue T μ) : μ ∈ pencilSpectrum K M := by
+    obtain ⟨v, hv⟩ := hμ.exists_hasEigenvector
+    obtain ⟨w, rfl⟩ := P.toEnergy.surjective v
+    have hw : L (M⁻¹ * K) w = μ • w := by
+      rw [toEuclideanLin_mul_apply]
+      apply P.toEnergy.injective
+      rw [map_smul, ← P.energyEnd_apply]
+      exact Module.End.mem_eigenspace_iff.mp hv.1
+    have hw₀ : w ≠ 0 := fun h => hv.2 (by rw [h, map_zero])
+    rw [pencilSpectrum_eq_spectrum_of_isUnit K hM.isUnit, ← hasEigenvalue_toEuclideanLin_iff]
+    exact Module.End.hasEigenvalue_of_hasEigenvector ⟨Module.End.mem_eigenspace_iff.mpr hw, hw₀⟩
+  have ha : 0 < a := hb.trans hab
+  have hd : 0 < d := hc.trans hcd
+  have hprod : b * c ≤ a * d :=
+    (mul_le_mul_of_nonneg_right hab.le hc.le).trans (mul_le_mul_of_nonneg_left hcd.le ha.le)
+  have hrate : 0 ≤ rate :=
+    mul_nonneg (by norm_num) (pow_nonneg
+      (div_nonneg (sub_nonneg.mpr (Real.sqrt_le_sqrt hprod)) (by positivity)) _)
+  obtain ⟨p, hp, hp₀, hpb⟩ := Polynomial.Chebyshev.exists_eval_zero_eq_one_abs_le_of_union_Icc
+    (show -a < -b by linarith) (show -b < 0 by linarith) hc hcd (by linarith) k
+  have hpb' {μ : ℝ} (hμ : Module.End.HasEigenvalue T μ) (hn : μ ≠ 0) : ‖p.eval μ‖ ≤ rate := by
+    have hh := hpb μ (hspec μ (hspecT hμ) hn)
+    simpa only [rate, neg_mul, abs_neg, abs_of_pos (mul_pos ha hd),
+      abs_of_pos (mul_pos hb hc), Real.norm_eq_abs] using hh
+  have hbound : ‖aeval T p r₀‖ ≤ rate * ‖r₀‖ := by
+    by_cases h0 : 0 ∈ pencilSpectrum K M
+    · obtain ⟨y, hy⟩ := hcons h0
+      have hr : r₀ ∈ LinearMap.range T := by
+        refine ⟨P.toEnergy y - P.toEnergy x₀, ?_⟩
+        rw [map_sub, P.energyEnd_apply, LinearMap.comp_apply, hy]
+      exact norm_aeval_apply_le_of_mem_range hT p hrate (fun _ => hpb') hr
+    · exact hT.norm_aeval_apply_le p (fun μ hμ =>
+        hpb' hμ (fun hz => h0 (hz ▸ hspecT hμ))) _
+  change Krylov.IsMinResidualIterate T (P.toEnergy (L M⁻¹ rhs)) (P.toEnergy x₀)
+    (2 * k) (P.toEnergy x) at hx
+  have hresult := (hx.norm_residual_le_norm_aeval p hp hp₀).trans hbound
+  have hres (y : EuclideanSpace ℝ i) :
+      P.toEnergy (L M⁻¹ rhs) - T (P.toEnergy y) = P.toEnergy (L M⁻¹ (rhs - L K y)) := by
+    rw [P.energyEnd_apply, LinearMap.comp_apply, map_sub, map_sub]
+  change _ ≤ rate * ‖P.toEnergy (L M⁻¹ rhs) - T (P.toEnergy x₀)‖ at hresult
+  rw [hres x, hres x₀] at hresult
+  simpa only [rate, WithEnergy.norm_equiv] using hresult
+
+/-- A fixed pressure Schur gap and upper bound give an iteration budget
+depending only on those constants and the tolerance. Quantifying the matrices
+and their dimensions after the budget makes the estimate uniform. The
+enclosed-flow case permits the hydrostatic zero on a consistent right-hand side. -/
+theorem stokesPressureMassPreconditioner_minres_uniform {γ Γ ε : ℝ}
+    (hγ : 0 < γ) (hε : 0 < ε) :
+    ∃ k : ℕ, ∀ {n' m' : Type*} [Fintype n'] [Fintype m'] [DecidableEq n'] [DecidableEq m']
+      {A : Matrix n' n' ℝ} {B : Matrix m' n' ℝ} {Q : Matrix m' m' ℝ}
+      (hA : A.PosDef) (hQ : Q.PosDef) {q₀ : m' → ℝ} (_ : Bᵀ *ᵥ q₀ = 0)
+      (_ : stokesSchurLowerBound (stokesPressureSchur A B 0) Q (stokesPressureGauge Q q₀) γ)
+      (_ : ∀ q, form (stokesPressureSchur A B 0) q ≤ Γ ^ 2 * form Q q)
+      {rhs x₀ x : EuclideanSpace ℝ (n' ⊕ m')},
+      let K := K[A,B,0]
+      let M := stokesBlockDiagonalPreconditioner A Q
+      (0 ∈ pencilSpectrum K M → ∃ y, L K y = rhs) →
+      preconditionedStokesMinRes K (stokesBlockDiagonalPreconditioner_posDef hA hQ)
+        rhs x₀ (2 * k) x →
+      energyNorm (L M) (L M⁻¹ (rhs - L K x)) ≤
+        ε * energyNorm (L M) (L M⁻¹ (rhs - L K x₀)) := by
+  let s := Real.sqrt (1 + 4 * γ ^ 2)
+  let t := Real.sqrt (1 + 4 * Γ ^ 2)
+  let b := min 1 ((s - 1) / 2)
+  let a := 2 + t
+  have hs : 1 < s := by
+    change 1 < Real.sqrt (1 + 4 * γ ^ 2)
+    rw [Real.lt_sqrt (by norm_num : (0 : ℝ) ≤ 1)]
+    nlinarith only [sq_pos_of_pos hγ]
+  have ht : 0 ≤ t := Real.sqrt_nonneg _
+  have hb : 0 < b := lt_min (by norm_num) (by linarith)
+  have hb₁ : b ≤ 1 := min_le_left _ _
+  have hbs : b ≤ (s - 1) / 2 := min_le_right _ _
+  have ha : 0 < a := by dsimp [a]; positivity
+  have hab : b < a := by dsimp [a]; linarith
+  let ρ := (a - b) / (a + b)
+  have hρ : ρ < 1 :=
+    (div_lt_one (add_pos ha hb)).2 (by linarith)
+  obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one (show 0 < ε / 2 by positivity) hρ
+  refine ⟨k, ?_⟩
+  intro n' m' _ _ _ _ A B Q hA hQ q₀ hB₀ hlo hhi rhs x₀ x K M hcons hx
+  have hbds (μ : ℝ) (he : μ ∈ pencilSpectrum K M) (hn : μ ≠ 0) :
+      μ ∈ Set.Icc (-a) (-b) ∪ Set.Icc b a := by
+    rcases stokesPressureMassPreconditioner_gaugedIntervals hA hQ hB₀ hlo hhi he with
+      hz | h₁ | hneg | hpos
+    · exact False.elim (hn hz)
+    · right
+      rw [h₁]
+      exact ⟨hb₁, by dsimp [a]; linarith⟩
+    · left
+      change (1 - t) / 2 ≤ μ ∧ μ ≤ (1 - s) / 2 at hneg
+      change -(2 + t) ≤ μ ∧ μ ≤ -b
+      exact ⟨by linarith [hneg.1], by linarith [hneg.2]⟩
+    · right
+      change (1 + s) / 2 ≤ μ ∧ μ ≤ (1 + t) / 2 at hpos
+      change b ≤ μ ∧ μ ≤ 2 + t
+      exact ⟨by linarith [hpos.1], by linarith [hpos.2]⟩
+  have hm := theorem_4_14 (stokesMatrix_isHermitian B hA.1 isHermitian_zero)
+    (stokesBlockDiagonalPreconditioner_posDef hA hQ) hb hab hb hab rfl hbds hcons hx
+  rw [Real.sqrt_mul_self ha.le, Real.sqrt_mul_self hb.le] at hm
+  exact hm.trans (mul_le_mul_of_nonneg_right (show 2 * ρ ^ k ≤ ε by linarith)
+    (energyNorm_nonneg _ _))
+
+end GeneralizedBounds
 
 end ElmanSilvesterWathen.Chapter04
