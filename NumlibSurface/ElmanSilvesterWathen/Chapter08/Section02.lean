@@ -6,6 +6,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import Mathlib.MeasureTheory.Function.Holder
 import Numlib.Analysis.Sobolev.EmbeddingDomain
+import Numlib.Analysis.Sobolev.Compactness
+import Numlib.Analysis.Normed.Operator.Compact.Banach
 import Numlib.Nonlinear.Newton
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
@@ -25,6 +27,8 @@ is established for (C^1) fields using the surface measure and normal in
   general Sobolev traces and the resulting full Dirichlet frozen coercivity are pending.
 * The residual and correction equations use the same affine essential traces as
   the weak problem. Picard's correction is equivalent to a weak Oseen solve.
+* Rellich compactness of the scalar embedding gives compactness of the physical
+  convection derivative, with the test slot handled by the Banach adjoint.
 * The mixed Newton chart identifies the Fréchet derivative on a chosen pressure
   gauge. Local convergence uses a bounded derivative inverse. Strict smallness
   gives a Picard velocity estimate for a supplied solution and Oseen trajectory.
@@ -97,6 +101,49 @@ noncomputable def NavierStokesL4Embedding.ofExtensionThree
   exact ⟨⟨L, (SobolevEuclidean.isContinuousEmbedding_toLp_of_hasSobolevExtension_of_lt
     hG hp (p' := 6) hconj hlo hhi).continuous⟩, fun u => (hmem u).coeFn_toLp⟩
 
+private theorem NavierStokesL4Embedding.isCompactOperator_of_rellich {d : ℕ}
+    {Ω : Opens (FlowSpace d)} (E : NavierStokesL4Embedding Ω)
+    (h : ∀ u : SobolevEuclidean d 1 2 Ω,
+      MemLp (SobolevMultiIndex.fn u) (4 : ℝ≥0) (volume.restrict (Ω : Set (FlowSpace d))))
+    (hK : IsCompactEmbedding
+      (SobolevMultiIndex.toLpₗ ℝ (EuclideanSpace.basisFun (Fin d) ℝ).toBasis 1 2 Ω volume h)) :
+    IsCompactOperator E.toL4 := by
+  let L := SobolevMultiIndex.toLpₗ ℝ (EuclideanSpace.basisFun (Fin d) ℝ).toBasis 1 2 Ω volume h
+  have hf := hK.isCompactOperator
+  change IsCompactOperator L at hf
+  have heq : (⇑E.toL4 : SobolevEuclidean d 1 2 Ω → Lp ℝ 4
+      (volume.restrict (Ω : Set (FlowSpace d)))) = ⇑L := by
+    funext u
+    apply Lp.ext
+    exact (E.ae_eq u).trans (SobolevMultiIndex.toLpₗ_coeFn h u).symm
+  rwa [heq]
+
+/-- Rellich compactness of the physical $H^1$ to $L^4$ inclusion on a
+two-dimensional Sobolev extension domain of finite measure. -/
+theorem NavierStokesL4Embedding.isCompactOperator_two {Ω : Opens (FlowSpace 2)}
+    (E : NavierStokesL4Embedding Ω) (hΩ : IsSobolevExtensionDomainAll 2 Ω)
+    (hμ : volume (Ω : Set (FlowSpace 2)) ≠ ⊤) : IsCompactOperator E.toL4 := by
+  obtain ⟨hm, hK⟩ := SobolevEuclidean.isCompactEmbedding_toLp_of_le_of_isSobolevExtensionDomainAll
+    (p := (2 : ℝ≥0)) (q := (4 : ℝ≥0)) hΩ hμ le_rfl (by norm_num)
+  exact E.isCompactOperator_of_rellich hm hK
+
+/-- Rellich compactness of the physical $H^1$ to $L^4$ inclusion on a
+three-dimensional Sobolev extension domain of finite measure. -/
+theorem NavierStokesL4Embedding.isCompactOperator_three {Ω : Opens (FlowSpace 3)}
+    (E : NavierStokesL4Embedding Ω) (hΩ : IsSobolevExtensionDomain 3 2 Ω)
+    (hμ : volume (Ω : Set (FlowSpace 3)) ≠ ⊤) : IsCompactOperator E.toL4 := by
+  have hd : (2 : ℝ≥0) < 3 := by norm_num
+  have hc : ((6 : ℝ≥0) : ℝ)⁻¹ = ((2 : ℝ≥0) : ℝ)⁻¹ - (3 : ℝ)⁻¹ := by norm_num
+  have hq : (4 : ℝ≥0) < 6 := by norm_num
+  let top : Submodule ℝ (SobolevEuclidean 3 1 2 Ω) := ⊤
+  let hm (u : SobolevEuclidean 3 1 2 Ω) :=
+    hΩ.memLp_fn_of_le_sobolevConj (p := (2 : ℝ≥0)) (q := (4 : ℝ≥0)) hμ hd hc hq.le
+      (⟨u, Submodule.mem_top⟩ : top)
+  exact E.isCompactOperator_of_rellich hm
+    (SobolevMultiIndex.isCompactEmbedding_toLpₗ_of_top hm
+      (SobolevEuclidean.isCompactEmbedding_toLp_of_hasSobolevExtensionOn
+        (p := (2 : ℝ≥0)) (q := (4 : ℝ≥0)) hΩ hμ hd hc hq))
+
 private noncomputable abbrev velocityComponent (i : Fin n) :
     StokesVelocity Ω →L[ℝ] SobolevEuclidean n 1 2 Ω :=
   PiLp.proj 2 (fun _ : Fin n => SobolevEuclidean n 1 2 Ω) i
@@ -148,6 +195,56 @@ theorem navierStokesConvection_apply (E : NavierStokesL4Embedding Ω)
   change product x = E.toL4 (z j) x * E.toL4 (v i) x at hp
   rw [hp, hz, hv, mul_right_comm]
   rfl
+
+set_option maxHeartbeats 1800000 in
+-- The nested Sobolev maps in the factorizations require extra elaboration heartbeats.
+/-- The linearized convection term is compact when the scalar Sobolev
+embedding into $L^4$ is compact. In the wind slot this follows by direct
+factorization. In the advected slot, the compact embedding is in the test
+function, so Schauder's theorem applies to its Banach adjoint. -/
+theorem navierStokesConvection_derivative_isCompactOperator
+    (E : NavierStokesL4Embedding Ω) (hE : IsCompactOperator E.toL4) (u : StokesVelocity Ω) :
+    IsCompactOperator (navierStokesConvection Ω E u + (navierStokesConvection Ω E).flip u) := by
+  let U := StokesVelocity Ω
+  let P := StokesPressure Ω
+  let L := Lp ℝ 4 (volume.restrict (Ω : Set (FlowSpace n)))
+  let H : L →L[ℝ] L →L[ℝ] P := (ContinuousLinearMap.mul ℝ ℝ).holderL
+    (volume.restrict (Ω : Set (FlowSpace n))) 4 4 2
+  let A (i : Fin n) : U →L[ℝ] L := E.toL4.comp (velocityComponent Ω i)
+  have hA (i : Fin n) : IsCompactOperator (A i) := hE.comp_clm (velocityComponent Ω i)
+  let K := compactOperator (RingHom.id ℝ) U (U →L[ℝ] ℝ)
+  have hwind (i j : Fin n) : (convectionComponent Ω E i j).flip u ∈ K := by
+    let m := (innerSL ℝ (E := P)).flip (velocityPartial Ω i j u)
+    let T : L →L[ℝ] (U →L[ℝ] ℝ) :=
+      (ContinuousLinearMap.compL ℝ U P ℝ m).comp
+        (H.bilinearComp (ContinuousLinearMap.id ℝ L) (A i))
+    have hfac : (convectionComponent Ω E i j).flip u = T.comp (A j) := by
+      ext z v
+      rfl
+    rw [hfac]
+    exact (hA j).clm_comp T
+  have hadv (i j : Fin n) : convectionComponent Ω E i j u ∈ K := by
+    let T : L →L[ℝ] (U →L[ℝ] ℝ) :=
+      (innerSL ℝ (E := P)).bilinearComp (H (A j u)) (velocityPartial Ω i j)
+    let B := T.comp (A i)
+    have hB : IsCompactOperator B := (hA i).clm_comp T
+    have hfac : convectionComponent Ω E i j u =
+        B.strongDualMap.comp (NormedSpace.inclusionInDoubleDual ℝ U) := by
+      ext z v
+      rfl
+    rw [hfac]
+    exact hB.strongDualMap.comp_clm (NormedSpace.inclusionInDoubleDual ℝ U)
+  have hwindSum : (navierStokesConvection Ω E).flip u ∈ K := by
+    have heq : (navierStokesConvection Ω E).flip u =
+        ∑ i : Fin n, ∑ j : Fin n, (convectionComponent Ω E i j).flip u := by
+      ext z v
+      simp only [navierStokesConvection, ContinuousLinearMap.flip_apply, sum_apply]
+    rw [heq]
+    exact K.sum_mem fun i _ => K.sum_mem fun j _ => hwind i j
+  have hadvSum : navierStokesConvection Ω E u ∈ K := by
+    simp only [navierStokesConvection, sum_apply]
+    exact K.sum_mem fun i _ => K.sum_mem fun j _ => hadv i j
+  exact K.add_mem hadvSum hwindSum
 
 /-- **Equation (8.8)** of [elman2014finite]. The fibre of the essential trace. -/
 noncomputable def essentialVelocitySpace {σD : Measure (FlowSpace n)}

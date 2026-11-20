@@ -13,6 +13,18 @@ id = "navierStokesConvection"
 source = 'elman2014finite, Eq. (8.12)'
 
 [[node]]
+id = "NavierStokesL4Embedding.isCompactOperator_two"
+source = "elman2014finite, Eq. (8.12) and compact convection in Theorem 8.2"
+
+[[node]]
+id = "NavierStokesL4Embedding.isCompactOperator_three"
+source = "elman2014finite, Eq. (8.12) and compact convection in Theorem 8.2"
+
+[[node]]
+id = "navierStokesConvection_derivative_isCompactOperator"
+source = "elman2014finite, Eqs. (8.12), (8.28) and Theorem 8.2"
+
+[[node]]
 id = "IsWeakNavierStokes"
 source = 'elman2014finite, Eqs. (8.10)–(8.11)'
 
