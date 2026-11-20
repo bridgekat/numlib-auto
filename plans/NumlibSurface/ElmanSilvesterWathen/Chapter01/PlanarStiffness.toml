@@ -1,0 +1,48 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'poissonFreeNodalBasis'
+source = 'elman2014finite, (1.21), basis of the homogeneous free nodal space'
+
+[[node]]
+id = 'poissonFreeNodalStiffness_eq_submatrix'
+source = 'elman2014finite, (1.21), imposing essential nodal values'
+
+[[node]]
+id = 'PlanarStiffnessBounds'
+source = 'elman2014finite, Theorem 1.33, (1.119)–(1.121)'
+
+[[node]]
+id = 'PlanarStiffnessBounds.rayleigh'
+source = 'elman2014finite, Theorem 1.33, (1.119)'
+
+[[node]]
+id = 'theorem_1_33_triangular'
+source = 'elman2014finite, Theorem 1.33, conforming triangular P₁'
+
+[[node]]
+id = 'theorem_1_33_rectangular'
+source = 'elman2014finite, Theorem 1.33, conforming fitted rectangular Q₁'
+
+[[node]]
+id = 'poissonP1NodalBasis_mem_traceKer'
+source = 'elman2014finite, (1.18)–(1.21), homogeneous free triangular nodal data'
+
+[[node]]
+id = 'poissonQ1NodalBasis_mem_traceKer'
+source = 'elman2014finite, (1.18)–(1.21), homogeneous free rectangular nodal data'
+
+[[node]]
+id = 'theorem_1_33_triangular_freeNodes'
+source = 'elman2014finite, Theorem 1.33, all free nodes of the fitted P₁ space'
+
+[[node]]
+id = 'theorem_1_33_rectangular_freeNodes'
+source = 'elman2014finite, Theorem 1.33, all free nodes of the fitted rectangular Q₁ space'
+
+[[node]]
+id = 'theorem_1_33_mappedQuadrilaterals'
+kind = 'theorem'
+source = 'elman2014finite, Theorem 1.33, extension to mapped Q₁ from §1.4.2'
+desc = 'Extend the free-nodal bounds to conforming mapped quadrilateral meshes by constructing the global mapped Q₁ basis and proving the physical mass and inverse estimates under uniform mapped-cell shape and quasi-uniformity bounds.'
+deps = ["theorem_1_33_rectangular_freeNodes"]

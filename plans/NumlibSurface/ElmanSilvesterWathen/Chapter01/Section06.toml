@@ -41,18 +41,11 @@ id = 'poissonMatrixConditionNumber'
 source = 'elman2014finite, §1.6, following (1.118)'
 
 [[node]]
-id = 'theorem_1_33'
-kind = 'theorem'
-desc = 'For a 2D shape-regular quasi-uniform P₁ or Q₁ mesh and a fixed coercive mixed boundary problem, c h²≤VᵀAV/‖V‖₂²≤C and κ(A)≤(C/c)h⁻². Use c_Ω Q≤A and the polynomial inverse bound from §1.5.'
-source = 'elman2014finite, Theorem 1.33, (1.119)–(1.121)'
-deps = ["quasiUniformMassBounds", "poissonMatrixConditionNumber"]
-
-[[node]]
 id = 'remark_1_34'
 kind = 'theorem'
 desc = 'The same stiffness bounds and scaling hold for fixed m≥2, with constants depending on m.'
 source = 'elman2014finite, Remark 1.34'
-deps = ["theorem_1_33"]
+deps = ["theorem_1_33_triangular_freeNodes", "theorem_1_33_rectangular_freeNodes"]
 
 [[node]]
 id = 'remark_1_35'
