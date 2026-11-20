@@ -6,6 +6,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import Numlib.LinearAlgebra.Matrix.Assembly
 import Numlib.Geometry.Triangulation
 import Numlib.Approximation.TriangleQuadrature
+import Numlib.Approximation.Quadrature
+import Mathlib.MeasureTheory.Integral.Pi
 import Numlib.Analysis.Matrix.ToEuclideanLin
 import Numlib.Analysis.HarmonicPolynomial
 
@@ -17,16 +19,21 @@ Neumann integrals over the mesh and assembles the resulting local blocks by
 connectivity [elman2014finite]. Essential coefficients are eliminated after assembly.
 For affine triangles the gradient transformation uses the inverse of a constant
 Jacobian, and degree-exact quadrature evaluates the transformed stiffness entries.
+For bilinear quadrilaterals the determinant is affine in the reference coordinates.
+On parallelograms the Jacobian is constant and the tensor Gauss rule is exact for
+polynomial shape stiffness. For a general bilinear map the inverse Jacobian can
+produce a rational stiffness integrand.
 
 ## Deviations from the source
 
-* **Equations (1.38)–(1.45)** (reading). The Jacobian is transposed relative to the
-  derivative matrix. The gradient inverse uses the signed determinant and the
+* **Equations (1.38)–(1.45) and (1.48)–(1.51)** (reading). The source Jacobian is the
+  transpose of the derivative matrix. The gradient inverse uses the signed determinant and the
   integration formula uses its absolute value.
 
 ## Not formalized
 
-* The mapped quadrilateral formulas and tensor Gauss exactness in §1.4.2 are pending.
+* The bilinear map is injective when the Jacobian is nonsingular on the reference cell.
+  Deriving nonsingularity from the cyclic strictly convex vertex hypothesis remains pending.
 * Neumann edge quadrature and verification of the assembly support hypotheses
   for global nodal bases remain pending.
 -/
@@ -608,5 +615,591 @@ theorem triangleVolumeLoadQuadrature {K : Type*} [Fintype K]
   simp only [triangleMappedPolynomial_pullback, evalBasis_basisFun]
 
 end TriangleQuadrature
+
+/-! ### Bilinear quadrilateral maps -/
+
+section Quadrilateral
+
+open EuclideanSpace
+
+local notation "V" => FlowSpace 2
+
+/-- **Equations (1.46)–(1.47)** of [elman2014finite]. The element map interpolates the four
+vertices with the bilinear reference shapes of §1.3. -/
+noncomputable def quadrilateralElementMap (v : Fin 4 → V) (x : V) : V :=
+  quadrilateralMap v (WithLp.ofLp x)
+
+private noncomputable def quadrilateralCenter (v : Fin 4 → V) : V :=
+  (1 / 4 : ℝ) • (v 0 + v 1 + v 2 + v 3)
+
+private noncomputable def quadrilateralXiCoefficient (v : Fin 4 → V) : V :=
+  (1 / 4 : ℝ) • (-v 0 + v 1 + v 2 - v 3)
+
+private noncomputable def quadrilateralEtaCoefficient (v : Fin 4 → V) : V :=
+  (1 / 4 : ℝ) • (-v 0 - v 1 + v 2 + v 3)
+
+private noncomputable def quadrilateralMixedCoefficient (v : Fin 4 → V) : V :=
+  (1 / 4 : ℝ) • (v 0 - v 1 + v 2 - v 3)
+
+private theorem quadrilateralShape_euclidean (k : Fin 4) (x : V) :
+    quadrilateralShape k (WithLp.ofLp x) =
+      ![(x 0 - 1) * (x 1 - 1) / 4, -(x 0 + 1) * (x 1 - 1) / 4,
+        (x 0 + 1) * (x 1 + 1) / 4, -(x 0 - 1) * (x 1 + 1) / 4] k := by
+  have hx : (WithLp.ofLp x : Fin 2 → ℝ) = ![x 0, x 1] := by
+    funext i
+    fin_cases i <;> rfl
+  exact (congrArg (quadrilateralShape k) hx).trans (equation_1_26 k (x 0) (x 1))
+
+/-- **Equations (1.46)–(1.47)** of [elman2014finite]. In each physical coordinate, the
+map is the sum of the constant, linear and mixed terms obtained from the four vertices. -/
+private theorem quadrilateralElementMap_expand (v : Fin 4 → V) (x : V) :
+    quadrilateralElementMap v x =
+      quadrilateralCenter v + x 0 • quadrilateralXiCoefficient v +
+      x 1 • quadrilateralEtaCoefficient v + (x 0 * x 1) • quadrilateralMixedCoefficient v := by
+  ext j
+  simp [quadrilateralElementMap, quadrilateralMap, Fin.sum_univ_four, quadrilateralShape_euclidean,
+    quadrilateralCenter, quadrilateralXiCoefficient, quadrilateralEtaCoefficient,
+    quadrilateralMixedCoefficient, PiLp.add_apply, PiLp.sub_apply, PiLp.neg_apply,
+    PiLp.smul_apply, smul_eq_mul]
+  ring
+
+/-- **Equation (1.48)** of [elman2014finite]. The rows of the source Jacobian are the
+two reference directional derivatives. Each row depends affinely on the other coordinate. -/
+noncomputable def quadrilateralJacobian (v : Fin 4 → V) (x : V) : Matrix (Fin 2) (Fin 2) ℝ :=
+  Matrix.of fun i j =>
+    if i = 0 then quadrilateralXiCoefficient v j + x 1 * quadrilateralMixedCoefficient v j
+    else quadrilateralEtaCoefficient v j + x 0 * quadrilateralMixedCoefficient v j
+
+/-- The derivative of the bilinear geometry map is the transpose of the source Jacobian. -/
+theorem quadrilateralElementJacobian (v : Fin 4 → V) (x : V) :
+    HasFDerivAt (quadrilateralElementMap v)
+      (quadrilateralJacobian v x)ᵀ.toEuclideanLin.toContinuousLinearMap x := by
+  have hx := (EuclideanSpace.proj 0 : V →L[ℝ] ℝ).hasFDerivAt (x := x)
+  have hy := (EuclideanSpace.proj 1 : V →L[ℝ] ℝ).hasFDerivAt (x := x)
+  have ha := hx.smul (hasFDerivAt_const (quadrilateralXiCoefficient v) x)
+  have hb := hy.smul (hasFDerivAt_const (quadrilateralEtaCoefficient v) x)
+  have hc := (hx.mul hy).smul (hasFDerivAt_const (quadrilateralMixedCoefficient v) x)
+  have h := (((hasFDerivAt_const (quadrilateralCenter v) x).add ha).add hb).add hc
+  rw [show quadrilateralElementMap v = _ from funext (quadrilateralElementMap_expand v)]
+  refine h.congr_fderiv ?_
+  apply ContinuousLinearMap.ext
+  intro y
+  ext j
+  simp [quadrilateralJacobian, Matrix.toEuclideanLin_apply, Matrix.mulVec, dotProduct,
+    Fin.sum_univ_two, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+  ring
+
+/-- Each Jacobian entry is the sum of vertex coordinates weighted by the corresponding
+partial derivative of the four bilinear reference shapes. -/
+theorem quadrilateralJacobian_apply (v : Fin 4 → V) (x : V) (i j : Fin 2) :
+    quadrilateralJacobian v x i j =
+      ∑ k : Fin 4, v k j * fderiv ℝ
+        (fun y : V => quadrilateralShape k (WithLp.ofLp y)) x (EuclideanSpace.single i 1) := by
+  have hs (k : Fin 4) :
+      DifferentiableAt ℝ (fun y : V => quadrilateralShape k (WithLp.ofLp y)) x := by
+    simp_rw [quadrilateralShape_euclidean]
+    fin_cases k <;> simp <;> fun_prop
+  have hsum :
+      fderiv ℝ (fun y : V => ∑ k : Fin 4, v k j * quadrilateralShape k (WithLp.ofLp y)) x =
+        ∑ k : Fin 4, v k j • fderiv ℝ
+          (fun y : V => quadrilateralShape k (WithLp.ofLp y)) x := by
+    rw [fderiv_fun_sum]
+    · exact Finset.sum_congr rfl fun k _ => fderiv_const_mul (hs k) _
+    · exact fun k _ => (hs k).const_mul _
+  have hproj := ((EuclideanSpace.proj j : V →L[ℝ] ℝ).hasFDerivAt.comp x
+    (quadrilateralElementJacobian v x)).fderiv
+  have he : (⇑(EuclideanSpace.proj j) ∘ quadrilateralElementMap v) =
+      fun y => ∑ k : Fin 4, v k j * quadrilateralShape k (WithLp.ofLp y) := by
+    funext y
+    simp [Function.comp_apply, quadrilateralElementMap, quadrilateralMap, mul_comm]
+  rw [he, hsum] at hproj
+  have happ := congrArg (fun D : V →L[ℝ] ℝ => D (EuclideanSpace.single i 1)) hproj
+  have hsingle : (quadrilateralJacobian v x)ᵀ.toEuclideanLin
+      (EuclideanSpace.single i 1) j = quadrilateralJacobian v x i j := by
+    change ((quadrilateralJacobian v x)ᵀ.toEuclideanLin
+      (WithLp.toLp 2 (Pi.single i 1))) j = _
+    rw [Matrix.toEuclideanLin_toLp, Matrix.mulVec_single_one]
+    rfl
+  simpa [hsingle] using happ.symm
+
+/-- **Problem 1.11** of [elman2014finite]. The signed Jacobian determinant is affine
+in the two reference coordinates. The mixed term cancels. -/
+theorem quadrilateralJacobian_det (v : Fin 4 → V) (x : V) :
+    (quadrilateralJacobian v x).det = (quadrilateralJacobian v 0).det +
+      x 0 * ((quadrilateralJacobian v (EuclideanSpace.single 0 1)).det -
+        (quadrilateralJacobian v 0).det) +
+      x 1 * ((quadrilateralJacobian v (EuclideanSpace.single 1 1)).det -
+        (quadrilateralJacobian v 0).det) := by
+  simp [quadrilateralJacobian, Matrix.det_fin_two]
+  ring
+
+/-- **Equation (1.49)** of [elman2014finite]. Gradient conversion uses the signed determinant
+in the inverse. The absolute determinant is used for the measure change. -/
+theorem quadrilateralJacobian_inv (v : Fin 4 → V) (x : V) :
+    let J := quadrilateralJacobian v x
+    J⁻¹ = J.det⁻¹ • !![J 1 1, -J 0 1; -J 1 0, J 0 0] := by
+  dsimp only
+  rw [Matrix.inv_def, Matrix.adjugate_fin_two, Ring.inverse_eq_inv']
+
+/-- The gradient of a pullback is obtained by multiplying the physical gradient by the
+source Jacobian. -/
+theorem quadrilateralElement_gradient (v : Fin 4 → V) (x : V) {u : V → ℝ}
+    (hu : DifferentiableAt ℝ u (quadrilateralElementMap v x)) :
+    gradient (u ∘ quadrilateralElementMap v) x =
+      (quadrilateralJacobian v x).toEuclideanLin (gradient u (quadrilateralElementMap v x)) := by
+  have hd := (hu.hasFDerivAt.comp x (quadrilateralElementJacobian v x)).fderiv
+  refine ext_inner_right ℝ fun y => ?_
+  rw [inner_gradient_left, ← Matrix.toEuclideanLin_transpose_inner_right,
+    inner_gradient_left, hd, ContinuousLinearMap.comp_apply]
+  rfl
+
+/-- At a nonsingular point, the inverse source Jacobian recovers the physical gradient. -/
+theorem quadrilateralElement_gradient_inverse (v : Fin 4 → V) (x : V) {u : V → ℝ}
+    (hJ : (quadrilateralJacobian v x).det ≠ 0)
+    (hu : DifferentiableAt ℝ u (quadrilateralElementMap v x)) :
+    gradient u (quadrilateralElementMap v x) =
+      (quadrilateralJacobian v x)⁻¹.toEuclideanLin
+        (gradient (u ∘ quadrilateralElementMap v) x) := by
+  rw [quadrilateralElement_gradient v x hu, ← Matrix.toEuclideanLin_mul_apply,
+    Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hJ), Matrix.toEuclideanLin_one,
+    LinearMap.id_apply]
+
+private theorem quadrilateralMixedCoefficient_eq_zero (v : Fin 4 → V) (hv : v 0 + v 2 = v 1 + v 3) :
+    quadrilateralMixedCoefficient v = 0 := by
+  have he : v 0 - v 1 + v 2 - v 3 = v 0 + v 2 - (v 1 + v 3) := by abel
+  rw [quadrilateralMixedCoefficient, he, hv, sub_self, smul_zero]
+
+/-- **Problem 1.12** of [elman2014finite]. The Jacobian of a parallelogram is constant. -/
+theorem quadrilateralJacobian_of_parallelogram (v : Fin 4 → V)
+    (hv : v 0 + v 2 = v 1 + v 3) (x : V) :
+    quadrilateralJacobian v x = quadrilateralJacobian v 0 := by
+  ext i j
+  simp [quadrilateralJacobian, quadrilateralMixedCoefficient_eq_zero v hv]
+
+/-- **Problem 1.13** of [elman2014finite]. The source Jacobian of an axis-aligned
+rectangle has diagonal entries equal to the two half-side lengths. -/
+theorem quadrilateralJacobian_rectangle (o : V) (hₓ hᵧ : ℝ) (x : V) :
+    quadrilateralJacobian
+      ![o, o + EuclideanSpace.single 0 hₓ, o + EuclideanSpace.single 0 hₓ +
+        EuclideanSpace.single 1 hᵧ, o + EuclideanSpace.single 1 hᵧ] x =
+      !![hₓ / 2, 0; 0, hᵧ / 2] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [quadrilateralJacobian, quadrilateralXiCoefficient, quadrilateralEtaCoefficient,
+      quadrilateralMixedCoefficient, PiLp.add_apply, PiLp.sub_apply,
+      PiLp.neg_apply, PiLp.smul_apply, smul_eq_mul] <;> ring
+
+/-- The reference domain corresponding to the square of §1.3 in the Euclidean coordinates
+used for derivatives and area integrals. -/
+def quadrilateralReferenceCell : Set V := WithLp.ofLp ⁻¹' quadrilateralReferenceSquare
+
+/-- The physical element is the image of the reference square under its bilinear map. -/
+noncomputable def quadrilateralCell (v : Fin 4 → V) : Set V :=
+  quadrilateralElementMap v '' quadrilateralReferenceCell
+
+private theorem quadrilateralReferenceSquare_eq_pi :
+    quadrilateralReferenceSquare = Set.univ.pi (fun _ : Fin 2 => Icc (-1 : ℝ) 1) := by
+  ext x
+  constructor
+  · intro hx
+    exact Set.mem_pi.mpr fun i _ => hx i
+  · intro hx i
+    exact Set.mem_pi.mp hx i (Set.mem_univ i)
+
+private theorem measurableSet_quadrilateralReferenceCell :
+    MeasurableSet quadrilateralReferenceCell := by
+  rw [quadrilateralReferenceCell, quadrilateralReferenceSquare_eq_pi]
+  exact (MeasurableSet.univ_pi fun _ => measurableSet_Icc).preimage
+    (MeasurableEquiv.toLp 2 (Fin 2 → ℝ)).symm.measurable
+
+/-- **Equation (1.51)** of [elman2014finite]. An injective element map pulls back any
+cell integral with the absolute Jacobian determinant. -/
+theorem quadrilateralElement_integral (v : Fin 4 → V)
+    (hinj : InjOn (quadrilateralElementMap v) quadrilateralReferenceCell) (g : V → ℝ) :
+    (∫ y in quadrilateralCell v, g y) =
+      ∫ x in quadrilateralReferenceCell,
+        |(quadrilateralJacobian v x).det| * g (quadrilateralElementMap v x) := by
+  have hd (x : V) (_ : x ∈ quadrilateralReferenceCell) :
+      HasFDerivWithinAt (quadrilateralElementMap v)
+        (quadrilateralJacobian v x)ᵀ.toEuclideanLin.toContinuousLinearMap
+        quadrilateralReferenceCell x :=
+    (quadrilateralElementJacobian v x).hasFDerivWithinAt
+  rw [quadrilateralCell,
+    integral_image_eq_integral_abs_det_fderiv_smul volume measurableSet_quadrilateralReferenceCell
+      hd hinj]
+  simp only [LinearMap.det_toContinuousLinearMap, Matrix.toEuclideanLin_eq_toLin_orthonormal,
+    LinearMap.det_toLin, Matrix.det_transpose, smul_eq_mul]
+
+/-- **Equation (1.50)** of [elman2014finite]. On an injectively mapped nonsingular cell
+the stiffness pairing pulls back to the transformed reference gradients. -/
+theorem quadrilateralElement_stiffness (v : Fin 4 → V)
+    (hinj : InjOn (quadrilateralElementMap v) quadrilateralReferenceCell)
+    (hJ : ∀ x ∈ quadrilateralReferenceCell, (quadrilateralJacobian v x).det ≠ 0)
+    {u w : V → ℝ} (hu : Differentiable ℝ u) (hw : Differentiable ℝ w) :
+    (∫ y in quadrilateralCell v, ⟪gradient u y, gradient w y⟫_ℝ) =
+      ∫ x in quadrilateralReferenceCell, |(quadrilateralJacobian v x).det| *
+        ⟪(quadrilateralJacobian v x)⁻¹.toEuclideanLin (gradient (u ∘ quadrilateralElementMap v) x),
+          (quadrilateralJacobian v x)⁻¹.toEuclideanLin
+            (gradient (w ∘ quadrilateralElementMap v) x)⟫_ℝ := by
+  rw [quadrilateralElement_integral v hinj]
+  apply setIntegral_congr_fun measurableSet_quadrilateralReferenceCell
+  intro x hx
+  dsimp only
+  rw [quadrilateralElement_gradient_inverse v x (hJ x hx) (hu _),
+    quadrilateralElement_gradient_inverse v x (hJ x hx) (hw _)]
+
+end Quadrilateral
+
+/-! ### Tensor Gauss quadrature on the square -/
+
+section QuadrilateralQuadrature
+
+open MvPolynomial EuclideanSpace
+
+local notation "V" => FlowSpace 2
+local notation "P" => MvPolynomial (Fin 2) ℝ
+local notation "μ" => OrthogonalPolynomial.legendreMeasure
+
+local instance : IsFiniteMeasure μ := by
+  unfold OrthogonalPolynomial.legendreMeasure
+  infer_instance
+
+/-- The tensor product of a one-dimensional Gauss rule with itself. For a mapped
+load or stiffness entry the supplied integrand includes the absolute determinant. -/
+noncomputable def quadrilateralGaussRule {m : ℕ} (w z : Fin m → ℝ)
+    (g : (Fin 2 → ℝ) → ℝ) : ℝ :=
+  ∑ a : Fin m × Fin m, w a.1 * w a.2 * g ![z a.1, z a.2]
+
+/-- The tensor rule sums the integrand at each ordered pair of axis nodes, with
+the product of the corresponding axis weights. -/
+theorem quadrilateralGaussRule_apply {m : ℕ} (w z : Fin m → ℝ) (g : (Fin 2 → ℝ) → ℝ) :
+    quadrilateralGaussRule w z g = ∑ i, ∑ j, w i * w j * g ![z i, z j] := by
+  rw [quadrilateralGaussRule, Fintype.sum_prod_type]
+
+private theorem quadrilateralReferenceSquare_measure :
+    volume.restrict quadrilateralReferenceSquare = Measure.pi (fun _ : Fin 2 => μ) := by
+  rw [quadrilateralReferenceSquare_eq_pi]
+  change (Measure.pi fun _ : Fin 2 => (volume : Measure ℝ)).restrict
+    (Set.univ.pi fun _ => Icc (-1 : ℝ) 1) = _
+  rw [Measure.restrict_pi_pi]
+  simp only [OrthogonalPolynomial.legendreMeasure, restrict_Ioo_eq_restrict_Icc]
+
+private theorem quadrilateralMonomial_gauss {m d : ℕ} {w z : Fin m → ℝ}
+    (h : Quadrature.IsExactOnMeasure μ w z d) (e : Fin 2 →₀ ℕ)
+    (he : ∀ i, e i ≤ d) :
+    quadrilateralGaussRule w z (fun y => ∏ i, y i ^ e i) =
+      ∫ y in quadrilateralReferenceSquare, ∏ i, y i ^ e i := by
+  have hpow (i : Fin 2) : (∑ a, w a * z a ^ e i) = ∫ t, t ^ e i ∂μ := by
+    have hd : ((Polynomial.X : Polynomial ℝ) ^ e i).degree ≤ d := by
+      rw [Polynomial.degree_X_pow]
+      exact_mod_cast he i
+    simpa using h _ hd
+  rw [quadrilateralReferenceSquare_measure,
+    integral_fintype_prod_eq_prod (fun i t => t ^ e i), Fin.prod_univ_two,
+    ← hpow 0, ← hpow 1, quadrilateralGaussRule_apply, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  simp only [Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+  ring
+
+/-- **Section 1.4.2** of [elman2014finite]. Tensoring an axis rule exact to degree $d$
+integrates every square polynomial with degree at most $d$ in each coordinate. -/
+theorem quadrilateralGaussRule_exact {m d : ℕ} {w z : Fin m → ℝ}
+    (h : Quadrature.IsExactOnMeasure μ w z d) (p : P)
+    (hp : ∀ i, p.degreeOf i ≤ d) :
+    quadrilateralGaussRule w z (fun y => eval y p) =
+      ∫ y in quadrilateralReferenceSquare, eval y p := by
+  have hint (e : Fin 2 →₀ ℕ) :
+      Integrable (fun y : Fin 2 → ℝ => ∏ i, y i ^ e i)
+        (volume.restrict quadrilateralReferenceSquare) := by
+    rw [quadrilateralReferenceSquare_measure]
+    apply Integrable.fintype_prod (f := fun i (t : ℝ) => t ^ e i)
+    intro i
+    simpa using OrthogonalPolynomial.isWeight_legendreMeasure.integrable_eval
+      ((Polynomial.X : Polynomial ℝ) ^ e i)
+  conv_lhs => rw [MvPolynomial.as_sum p]
+  conv_rhs => rw [MvPolynomial.as_sum p]
+  simp only [quadrilateralGaussRule, map_sum, MvPolynomial.eval_monomial,
+    Finsupp.prod_fintype _ _ fun _ => pow_zero _]
+  rw [integral_finsetSum _ fun e _ => (hint e).const_mul _]
+  simp only [integral_const_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun e he => ?_
+  rw [← quadrilateralMonomial_gauss h e
+    (fun i => (monomial_le_degreeOf i he).trans (hp i)), quadrilateralGaussRule, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun a _ => by ring
+
+/-- The axis rules used in the tensor product exist with positive weights and distinct
+interior nodes. A rule with $m+1$ nodes integrates through degree $2m+1$. -/
+theorem exists_quadrilateralGaussAxis (m : ℕ) :
+    ∃ z w : Fin (m + 1) → ℝ, Function.Injective z ∧ (∀ i, z i ∈ Ioo (-1 : ℝ) 1) ∧
+      (∀ i, 0 < w i) ∧ Quadrature.IsExactOnMeasure μ w z (2 * m + 1) := by
+  obtain ⟨z, w, hz, hw, he⟩ :=
+    Quadrature.exists_gauss OrthogonalPolynomial.isWeight_legendreMeasure (m + 1)
+  have h : Quadrature.IsExactOnMeasure μ w z (2 * m + 1) := by
+    apply Quadrature.isExactOnMeasure_iff_forall_degree_lt.mpr
+    rw [show 2 * m + 1 + 1 = 2 * (m + 1) by omega]
+    exact he
+  have hn := ((Quadrature.isExactOnMeasure_two_mul_add_one_iff
+    OrthogonalPolynomial.isWeight_legendreMeasure hz w).mp h).1
+  refine ⟨z, w, hz, fun i => ?_, hw, h⟩
+  apply OrthogonalPolynomial.root_family_mem_Ioo OrthogonalPolynomial.isWeight_legendreMeasure
+    OrthogonalPolynomial.legendreMeasure_compl_Icc
+  rw [← hn]
+  exact Lagrange.eval_nodal_at_node (Finset.mem_univ i)
+
+private theorem degreeOf_pderiv_le_degreeOf (p : P) (i j : Fin 2) :
+    (pderiv j p).degreeOf i ≤ p.degreeOf i := by
+  rw [degreeOf_le_iff]
+  intro e he
+  have hm := monomial_le_degreeOf i (add_single_mem_support_of_mem_support_pderiv he)
+  rw [Finsupp.add_apply] at hm
+  exact (Nat.le_add_right _ _).trans hm
+
+private theorem degreeOf_transformedGradient_le (M : Matrix (Fin 2) (Fin 2) ℝ)
+    (p : P) (i j : Fin 2) :
+    (triangleGradientPolynomial M p j).degreeOf i ≤ p.degreeOf i := by
+  unfold triangleGradientPolynomial
+  exact (degreeOf_sum_le _ _ _).trans (Finset.sup_le fun a _ =>
+    (degreeOf_C_mul_le _ _ _).trans (degreeOf_pderiv_le_degreeOf p i a))
+
+/-- The transformed stiffness polynomial on an affine cell has degree at most $2k$ in
+each coordinate for two $Q_k$ shapes. Constant gradient mixing allows parallelograms. -/
+theorem degreeOf_quadrilateralStiffnessPolynomial_le
+    (M : Matrix (Fin 2) (Fin 2) ℝ) {p q : P} {k : ℕ}
+    (hp : ∀ i, p.degreeOf i ≤ k) (hq : ∀ i, q.degreeOf i ≤ k) (i : Fin 2) :
+    (triangleStiffnessPolynomial M p q).degreeOf i ≤ 2 * k := by
+  unfold triangleStiffnessPolynomial
+  rw [two_mul]
+  exact (degreeOf_sum_le _ _ _).trans (Finset.sup_le fun j _ =>
+    (degreeOf_mul_le _ _ _).trans (add_le_add
+      ((degreeOf_transformedGradient_le M p i j).trans (hp i))
+      ((degreeOf_transformedGradient_le M q i j).trans (hq i))))
+
+private noncomputable def quadrilateralAxisPolynomial (i : Fin 2) (p : Polynomial ℝ) : P :=
+  ∑ a ∈ p.support, monomial (Finsupp.single i a) (p.coeff a)
+
+private theorem eval_quadrilateralAxisPolynomial (i : Fin 2) (p : Polynomial ℝ) (x : Fin 2 → ℝ) :
+    eval x (quadrilateralAxisPolynomial i p) = p.eval (x i) := by
+  rw [Polynomial.eval_eq_sum]
+  simp [quadrilateralAxisPolynomial, MvPolynomial.eval_monomial, Finsupp.prod_single_index,
+    Polynomial.sum]
+
+private theorem degreeOf_quadrilateralAxisPolynomial (i j : Fin 2) (p : Polynomial ℝ) :
+    (quadrilateralAxisPolynomial i p).degreeOf j ≤ if j = i then p.natDegree else 0 := by
+  unfold quadrilateralAxisPolynomial
+  refine (degreeOf_sum_le _ _ _).trans (Finset.sup_le fun a ha => ?_)
+  rw [degreeOf_monomial_eq _ _ (Polynomial.mem_support_iff.mp ha)]
+  by_cases h : j = i
+  · subst j
+    simpa using Polynomial.le_natDegree_of_mem_supp a ha
+  · simp [h]
+
+/-- The polynomial representing a square tensor Lagrange shape in reference coordinates.
+The standard $Q_1$ and $Q_2$ shapes use `q1Axis` and `q2Axis` respectively. -/
+noncomputable def quadrilateralTensorPolynomial {k : ℕ} (axis : Fin (k + 1) → ℝ)
+    (a : Fin 2 → Fin (k + 1)) : P :=
+  ∏ i, quadrilateralAxisPolynomial i (Lagrange.basis Finset.univ axis (a i))
+
+@[simp]
+theorem eval_quadrilateralTensorPolynomial {k : ℕ} (axis : Fin (k + 1) → ℝ)
+    (a : Fin 2 → Fin (k + 1)) (x : Fin 2 → ℝ) :
+    eval x (quadrilateralTensorPolynomial axis a) =
+      Approximation.TensorLagrange.shape axis a x := by
+  simp [quadrilateralTensorPolynomial, Approximation.TensorLagrange.shape,
+    eval_quadrilateralAxisPolynomial]
+
+/-- Tensor Lagrange shapes on $k+1$ distinct axis nodes have degree at most $k$
+in each coordinate and so satisfy the stiffness quadrature bound. -/
+theorem degreeOf_quadrilateralTensorPolynomial_le {k : ℕ} {axis : Fin (k + 1) → ℝ}
+    (haxis : Function.Injective axis) (a : Fin 2 → Fin (k + 1)) (j : Fin 2) :
+    (quadrilateralTensorPolynomial axis a).degreeOf j ≤ k := by
+  unfold quadrilateralTensorPolynomial
+  refine (degreeOf_prod_le _ _ _).trans ?_
+  calc
+    _ ≤ ∑ i : Fin 2, if j = i then k else 0 := by
+      refine Finset.sum_le_sum fun i _ => (degreeOf_quadrilateralAxisPolynomial _ _ _).trans ?_
+      simp [Lagrange.natDegree_basis haxis.injOn (Finset.mem_univ (a i))]
+    _ = k := by simp
+
+private theorem integral_quadrilateralReferenceCell_coordinates (g : V → ℝ) :
+    (∫ x in quadrilateralReferenceCell, g x) =
+      ∫ y in quadrilateralReferenceSquare, g (WithLp.toLp 2 y) := by
+  let e := (MeasurableEquiv.toLp 2 (Fin 2 → ℝ)).symm
+  exact (PiLp.volume_preserving_ofLp (Fin 2)).setIntegral_preimage_emb e.measurableEmbedding
+    (fun y => g (WithLp.toLp 2 y)) quadrilateralReferenceSquare
+
+/-- The reference stiffness pairing of two $Q_k$ shapes with a constant inverse
+Jacobian is integrated exactly by the $(k+1)$-node rule in each axis. -/
+theorem quadrilateralGaussRule_stiffness {k : ℕ} {w z : Fin (k + 1) → ℝ}
+    (h : Quadrature.IsExactOnMeasure μ w z (2 * k + 1))
+    (M : Matrix (Fin 2) (Fin 2) ℝ) {p q : P}
+    (hp : ∀ i, p.degreeOf i ≤ k) (hq : ∀ i, q.degreeOf i ≤ k) :
+    (∫ x in quadrilateralReferenceCell,
+        ⟪M.toEuclideanLin (gradient (evalBasis (basisFun (Fin 2) ℝ).toBasis p) x),
+          M.toEuclideanLin (gradient (evalBasis (basisFun (Fin 2) ℝ).toBasis q) x)⟫_ℝ) =
+      quadrilateralGaussRule w z (fun y => eval y (triangleStiffnessPolynomial M p q)) := by
+  rw [integral_quadrilateralReferenceCell_coordinates]
+  refine (integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)).trans
+    (quadrilateralGaussRule_exact h _ (fun i =>
+      (degreeOf_quadrilateralStiffnessPolynomial_le M hp hq i).trans (Nat.le_succ _))).symm
+  rw [EuclideanSpace.real_inner_eq_sum, triangleStiffnessPolynomial, map_sum]
+  simp only [map_mul, ← eval_triangleGradientPolynomial]
+
+end QuadrilateralQuadrature
+
+/-! ### Stiffness and loads on affine quadrilateral cells -/
+
+section AffineQuadrilateral
+
+open MvPolynomial EuclideanSpace
+
+local notation "V" => FlowSpace 2
+local notation "P" => MvPolynomial (Fin 2) ℝ
+local notation "μ" => OrthogonalPolynomial.legendreMeasure
+
+/-- The map to a parallelogram is affine, with the transpose of the constant
+source Jacobian as its linear part. -/
+theorem quadrilateralElementMap_of_parallelogram (v : Fin 4 → V)
+    (hv : v 0 + v 2 = v 1 + v 3) (x : V) :
+    quadrilateralElementMap v x =
+      (quadrilateralJacobian v 0)ᵀ.toEuclideanLin x + quadrilateralElementMap v 0 := by
+  rw [quadrilateralElementMap_expand v x, quadrilateralElementMap_expand v 0]
+  ext j
+  simp [quadrilateralJacobian, quadrilateralMixedCoefficient_eq_zero v hv,
+    Matrix.toEuclideanLin_apply,
+    Matrix.mulVec, dotProduct, Fin.sum_univ_two, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+  ring
+
+/-- The inverse coordinates for a nonsingular affine quadrilateral are obtained by
+subtracting the element center and applying the inverse derivative matrix. -/
+noncomputable def quadrilateralAffineReferenceCoords (v : Fin 4 → V) (y : V) : V :=
+  ((quadrilateralJacobian v 0)ᵀ)⁻¹.toEuclideanLin (y - quadrilateralElementMap v 0)
+
+/-- The inverse coordinates invert the element map for a nondegenerate parallelogram. -/
+theorem quadrilateralAffineReferenceCoords_leftInverse (v : Fin 4 → V)
+    (hv : v 0 + v 2 = v 1 + v 3) (hJ : (quadrilateralJacobian v 0).det ≠ 0) :
+    Function.LeftInverse (quadrilateralAffineReferenceCoords v) (quadrilateralElementMap v) := by
+  intro x
+  have hunit : IsUnit (quadrilateralJacobian v 0)ᵀ := by
+    apply (Matrix.isUnit_iff_isUnit_det _).2
+    rw [Matrix.det_transpose]
+    exact isUnit_iff_ne_zero.mpr hJ
+  rw [quadrilateralAffineReferenceCoords, quadrilateralElementMap_of_parallelogram v hv,
+    add_sub_cancel_right, Matrix.toEuclideanLin_nonsing_inv_mul_apply hunit]
+
+/-- The physical polynomial shape on an affine cell evaluates the reference polynomial
+in the inverse affine coordinates. -/
+noncomputable def quadrilateralAffineMappedPolynomial (v : Fin 4 → V) (p : P) : V → ℝ :=
+  evalBasis (basisFun (Fin 2) ℝ).toBasis p ∘ quadrilateralAffineReferenceCoords v
+
+/-- The pullback of a physical affine shape is the reference polynomial. -/
+theorem quadrilateralAffineMappedPolynomial_pullback (v : Fin 4 → V)
+    (hv : v 0 + v 2 = v 1 + v 3) (hJ : (quadrilateralJacobian v 0).det ≠ 0) (p : P) :
+    quadrilateralAffineMappedPolynomial v p ∘ quadrilateralElementMap v =
+      evalBasis (basisFun (Fin 2) ℝ).toBasis p := by
+  funext x
+  simp only [quadrilateralAffineMappedPolynomial, Function.comp_apply,
+    quadrilateralAffineReferenceCoords_leftInverse v hv hJ x]
+
+private theorem quadrilateralAffineMappedPolynomial_differentiable
+    (v : Fin 4 → V) (p : P) : Differentiable ℝ (quadrilateralAffineMappedPolynomial v p) := by
+  apply ((contDiff_evalBasis _ p).differentiable (by simp)).comp
+  exact (((quadrilateralJacobian v 0)ᵀ)⁻¹.toEuclideanLin.toContinuousLinearMap.differentiable).comp
+    (differentiable_id.sub_const _)
+
+/-- **Section 1.4.2, equation (1.50)** of [elman2014finite]. On a nondegenerate
+parallelogram the $(k+1)\times(k+1)$ Gauss rule computes each $Q_k$ physical stiffness
+entry exactly, with scaling by the absolute determinant of the constant Jacobian.
+In particular $Q_1$ uses $2\times2$ and $Q_2$ uses $3\times3$. -/
+theorem quadrilateralAffineStiffnessGauss (v : Fin 4 → V)
+    (hv : v 0 + v 2 = v 1 + v 3) (hJ : (quadrilateralJacobian v 0).det ≠ 0)
+    {k : ℕ} {w z : Fin (k + 1) → ℝ} (hQ : Quadrature.IsExactOnMeasure μ w z (2 * k + 1))
+    {p q : P} (hp : ∀ i, p.degreeOf i ≤ k) (hq : ∀ i, q.degreeOf i ≤ k) :
+    (∫ y in quadrilateralCell v,
+      ⟪gradient (quadrilateralAffineMappedPolynomial v p) y,
+        gradient (quadrilateralAffineMappedPolynomial v q) y⟫_ℝ) =
+      |(quadrilateralJacobian v 0).det| * quadrilateralGaussRule w z
+        (fun x => eval x (triangleStiffnessPolynomial (quadrilateralJacobian v 0)⁻¹ p q)) := by
+  rw [quadrilateralElement_stiffness v
+    (quadrilateralAffineReferenceCoords_leftInverse v hv hJ).injective.injOn
+    (fun x _ => (quadrilateralJacobian_of_parallelogram v hv x).symm ▸ hJ)
+    (quadrilateralAffineMappedPolynomial_differentiable v p)
+    (quadrilateralAffineMappedPolynomial_differentiable v q)]
+  simp only [quadrilateralJacobian_of_parallelogram v hv,
+    quadrilateralAffineMappedPolynomial_pullback v hv hJ]
+  rw [integral_const_mul, quadrilateralGaussRule_stiffness hQ _ hp hq]
+
+/-- **Equations (1.51)–(1.52)** of [elman2014finite]. If the pulled-back source and
+test shape are polynomial and their separate degrees sum to at most the axis rule's
+degree of exactness, the tensor quadrature computes the affine cell load exactly. -/
+theorem quadrilateralAffineLoadGauss (v : Fin 4 → V)
+    (hv : v 0 + v 2 = v 1 + v 3) (hJ : (quadrilateralJacobian v 0).det ≠ 0)
+    {m d r s : ℕ} {w z : Fin m → ℝ} (hQ : Quadrature.IsExactOnMeasure μ w z d)
+    {p q : P} (hp : ∀ i, p.degreeOf i ≤ r) (hq : ∀ i, q.degreeOf i ≤ s) (hd : r + s ≤ d) :
+    (∫ y in quadrilateralCell v,
+      quadrilateralAffineMappedPolynomial v p y * quadrilateralAffineMappedPolynomial v q y) =
+      |(quadrilateralJacobian v 0).det| * quadrilateralGaussRule w z
+        (fun x => eval x p * eval x q) := by
+  rw [quadrilateralElement_integral v
+    (quadrilateralAffineReferenceCoords_leftInverse v hv hJ).injective.injOn]
+  simp only [quadrilateralJacobian_of_parallelogram v hv]
+  rw [integral_const_mul, integral_quadrilateralReferenceCell_coordinates]
+  have hpull (p' : P) (x : Fin 2 → ℝ) :
+      quadrilateralAffineMappedPolynomial v p' (quadrilateralElementMap v (WithLp.toLp 2 x)) =
+        eval x p' := by
+    simpa only [Function.comp_apply, evalBasis_basisFun, WithLp.ofLp_toLp] using
+      congrFun (quadrilateralAffineMappedPolynomial_pullback v hv hJ p') (WithLp.toLp 2 x)
+  simp only [hpull]
+  congr 1
+  simpa only [map_mul] using (quadrilateralGaussRule_exact hQ (p * q) (fun i =>
+    (degreeOf_mul_le _ _ _).trans ((add_le_add (hp i) (hq i)).trans hd))).symm
+
+end AffineQuadrilateral
+
+section BilinearInjectivity
+
+open EuclideanSpace
+
+local notation "V" => FlowSpace 2
+
+/-- The secant of a bilinear map equals the midpoint differential applied
+to the displacement. -/
+theorem quadrilateralElementMap_secant (v : Fin 4 → V) (x y : V) :
+    quadrilateralElementMap v x - quadrilateralElementMap v y =
+      (quadrilateralJacobian v ((1 / 2 : ℝ) • (x + y)))ᵀ.toEuclideanLin (x - y) := by
+  rw [quadrilateralElementMap_expand v x, quadrilateralElementMap_expand v y]
+  ext j
+  simp [quadrilateralJacobian, Matrix.toEuclideanLin_apply, Matrix.mulVec, dotProduct,
+    Fin.sum_univ_two, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
+  ring
+
+/-- Nonsingularity of the Jacobian throughout the reference square gives
+injectivity of the bilinear map on that square. -/
+theorem quadrilateralElementMap_injOn_of_det_ne_zero (v : Fin 4 → V)
+    (hJ : ∀ x ∈ quadrilateralReferenceCell, (quadrilateralJacobian v x).det ≠ 0) :
+    InjOn (quadrilateralElementMap v) quadrilateralReferenceCell := by
+  intro x hx y hy he
+  let mid : V := (1 / 2 : ℝ) • (x + y)
+  have hm : mid ∈ quadrilateralReferenceCell := by
+    change ∀ i, (WithLp.ofLp mid : Fin 2 → ℝ) i ∈ Icc (-1 : ℝ) 1
+    intro i
+    have hx' : x i ∈ Icc (-1 : ℝ) 1 := hx i
+    have hy' : y i ∈ Icc (-1 : ℝ) 1 := hy i
+    change (1 / 2 : ℝ) * (x i + y i) ∈ Icc (-1 : ℝ) 1
+    exact ⟨by linarith [hx'.1, hy'.1], by linarith [hx'.2, hy'.2]⟩
+  have hu : IsUnit (quadrilateralJacobian v mid)ᵀ := by
+    apply (Matrix.isUnit_iff_isUnit_det _).2
+    rw [Matrix.det_transpose]
+    exact isUnit_iff_ne_zero.mpr (hJ mid hm)
+  have hs := quadrilateralElementMap_secant v x y
+  rw [he, sub_self] at hs
+  change 0 = (quadrilateralJacobian v mid)ᵀ.toEuclideanLin (x - y) at hs
+  have hh := congrArg ((quadrilateralJacobian v mid)ᵀ)⁻¹.toEuclideanLin hs
+  rw [map_zero, Matrix.toEuclideanLin_nonsing_inv_mul_apply hu] at hh
+  exact sub_eq_zero.mp hh.symm
+
+end BilinearInjectivity
 
 end ElmanSilvesterWathen.Chapter01

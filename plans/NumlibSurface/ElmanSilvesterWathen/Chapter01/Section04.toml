@@ -14,15 +14,70 @@ source = 'elman2014finite, §1.4.1'
 
 [[node]]
 id = 'quadrilateralElementJacobian'
-kind = 'theorem'
-desc = 'For the bilinear geometry map show J rows are sums of χ-derivatives times vertex coordinates, give the chain-rule inverse, and transform physical stiffness and loads with the absolute determinant. Require globally valid orientation and nonvanishing determinant. For rectangular cells J is constant diagonal.'
 source = 'elman2014finite, §1.4.2, (1.46)–(1.51)'
 
 [[node]]
 id = 'quadrilateralGaussRule'
-kind = 'definition'
-desc = 'Use the tensor product of m-point Gauss rules on [−1,1], with weights w_s w_t, applied also to the determinant factor. On rectangles 2×2 and 3×3 suffice for Q₁ and Q₂ stiffness. General mapped quadrilateral stiffness involves rational integrands.'
 source = 'elman2014finite, §1.4.2, (1.52)'
+
+[[node]]
+id = 'quadrilateralJacobian_apply'
+source = 'elman2014finite, §1.4.2, (1.48)'
+
+[[node]]
+id = 'quadrilateralJacobian_det'
+source = 'elman2014finite, Problem 1.11'
+
+[[node]]
+id = 'quadrilateralJacobian_of_parallelogram'
+source = 'elman2014finite, Problem 1.12'
+
+[[node]]
+id = 'quadrilateralJacobian_rectangle'
+source = 'elman2014finite, Problem 1.13'
+
+[[node]]
+id = 'quadrilateralElement_gradient_inverse'
+source = 'elman2014finite, §1.4.2, (1.49)'
+
+[[node]]
+id = 'quadrilateralElement_stiffness'
+source = 'elman2014finite, §1.4.2, (1.50)'
+
+[[node]]
+id = 'quadrilateralElement_integral'
+source = 'elman2014finite, §1.4.2, (1.51)'
+
+[[node]]
+id = 'quadrilateralGaussRule_exact'
+source = 'elman2014finite, §1.4.2'
+
+[[node]]
+id = 'exists_quadrilateralGaussAxis'
+source = 'elman2014finite, §1.4.2, Figure 1.15'
+
+[[node]]
+id = 'degreeOf_quadrilateralStiffnessPolynomial_le'
+source = 'elman2014finite, §1.4.2'
+
+[[node]]
+id = 'degreeOf_quadrilateralTensorPolynomial_le'
+source = 'elman2014finite, §1.3.2 and §1.4.2'
+
+[[node]]
+id = 'quadrilateralAffineStiffnessGauss'
+source = 'elman2014finite, §1.4.2, (1.50)'
+
+[[node]]
+id = 'quadrilateralAffineLoadGauss'
+source = 'elman2014finite, §1.4.2, (1.51)–(1.52)'
+
+[[node]]
+id = 'quadrilateralMap_injOn_of_convex_vertices'
+kind = 'theorem'
+desc = 'Derive a nonsingular Jacobian on the closed reference square for four cyclic vertices forming a strictly convex quadrilateral. Apply the proved injectivity criterion.'
+source = 'elman2014finite, §1.4.2, following (1.48)'
+deps = ['quadrilateralElementJacobian', 'quadrilateralJacobian_det']
 
 [[node]]
 id = 'assemblePoissonGalerkin'
@@ -65,3 +120,11 @@ kind = 'theorem'
 desc = 'Verify the cell and trace support hypotheses and the correspondence of the restricted global nodal family with the local shape functions on a conforming mesh.'
 source = 'elman2014finite, §1.4.3'
 deps = ['assemblePoissonGalerkin']
+
+[[node]]
+id = 'quadrilateralElementMap_secant'
+source = 'elman2014finite, §1.4.2, (1.47)–(1.48)'
+
+[[node]]
+id = 'quadrilateralElementMap_injOn_of_det_ne_zero'
+source = 'elman2014finite, §1.4.2, following (1.48)'
