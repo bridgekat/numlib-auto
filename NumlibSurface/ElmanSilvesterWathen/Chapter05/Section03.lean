@@ -7,6 +7,7 @@ import Numlib.Eigen.Normal
 import Numlib.Eigen.SymmetricPencil
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.BlockSolve
 import Numlib.Stationary.Richardson
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.ChebyshevPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
 
@@ -20,6 +21,9 @@ large-regularization model from the matched stiffness-plus-mass model.
 ## Deviations from the source
 
 * In Theorem 5.1 the Euclidean contraction holds for every initial error.
+* A one-step Chebyshev mass solve multiplies the inverse diagonal by the
+  reciprocal interval midpoint. Both blocks recover the inverse diagonal
+  exactly when both midpoints are normalized to one.
 * Three ideal MINRES steps are an upper bound. The eigenvalue factors with exponent
   zero disappear in the corresponding degenerate dimensions.
 
@@ -28,7 +32,6 @@ large-regularization model from the matched stiffness-plus-mass model.
 * The practical matched Schur bounds assume mass scaling and a uniform Euclidean
   contraction for the shifted solve. Verifying these hypotheses for a concrete AMG
   realization remains open. Tables 5.1–5.2 record numerical measurements.
-* The fixed-step Chebyshev mass realization remains open.
 -/
 
 namespace ElmanSilvesterWathen.Chapter05
@@ -804,6 +807,91 @@ theorem diagonal_control_mass_preconditioning {Q : Matrix n n ℝ} {R : Matrix m
     rw [mul_left_comm (max bQ bR)]
     exact mul_le_mul_of_nonneg_left
       ((hRB y).2.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) h₂)) hβ.le
+
+/-- Apply fixed-step diagonally scaled Chebyshev independently to the two
+mass equations in the primal block of (5.15). -/
+noncomputable def poissonControlChebyshevMassInverse
+    (Q : Matrix n n ℝ) (R : Matrix m m ℝ) (β : ℝ) (k : ℕ)
+    (aQ bQ aR bR : ℝ) : Matrix (n ⊕ m) (n ⊕ m) ℝ :=
+  fromBlocks (stokesChebyshevPressureInverse Q k aQ bQ) 0 0
+    (β⁻¹ • stokesChebyshevPressureInverse R k aR bR)
+
+/-- The one-step preconditioner uses the two inverse diagonals, weighted by
+the inverses of the Chebyshev interval midpoints. Midpoint one on both
+blocks gives the inverse diagonal preconditioner exactly. -/
+theorem controlMass_chebyshev_one {Q : Matrix n n ℝ} {R : Matrix m m ℝ}
+    (hQ : Q.PosDef) (hR : R.PosDef) (β : ℝ)
+    {aQ bQ aR bR : ℝ} (haQ : 0 < aQ) (habQ : aQ < bQ)
+    (haR : 0 < aR) (habR : aR < bR) :
+    poissonControlChebyshevMassInverse Q R β 1 aQ bQ aR bR =
+      fromBlocks (((bQ + aQ) / 2)⁻¹ • (diagonal Q.diag)⁻¹) 0 0
+        (β⁻¹ • (((bR + aR) / 2)⁻¹ • (diagonal R.diag)⁻¹)) := by
+  rw [poissonControlChebyshevMassInverse, stokesChebyshevPressureInverse_one hQ haQ habQ,
+    stokesChebyshevPressureInverse_one hR haR habR]
+
+/-- **Section 5.3** of [elman2014finite]. The two fixed-step mass solves give
+an SPD approximation to the primal inverse. Its relative quadratic-form
+error is bounded by the worse of the two Chebyshev factors, independently of
+the positive regularization parameter. -/
+theorem controlMass_chebyshev {Q : Matrix n n ℝ} {R : Matrix m m ℝ} {β : ℝ}
+    (hQ : Q.PosDef) (hR : R.PosDef) (hβ : 0 < β)
+    {aQ bQ aR bR : ℝ} (haQ : 0 < aQ) (habQ : aQ < bQ) (haR : 0 < aR) (habR : aR < bR)
+    (hQB : ∀ x, aQ * (x ⬝ᵥ (diagonal Q.diag *ᵥ x)) ≤ x ⬝ᵥ (Q *ᵥ x) ∧
+      x ⬝ᵥ (Q *ᵥ x) ≤ bQ * (x ⬝ᵥ (diagonal Q.diag *ᵥ x)))
+    (hRB : ∀ x, aR * (x ⬝ᵥ (diagonal R.diag *ᵥ x)) ≤ x ⬝ᵥ (R *ᵥ x) ∧
+      x ⬝ᵥ (R *ᵥ x) ≤ bR * (x ⬝ᵥ (diagonal R.diag *ᵥ x)))
+    {k : ℕ} (hk : 0 < k) (x : n → ℝ) (y : m → ℝ) :
+    let P := poissonControlChebyshevMassInverse Q R β k aQ bQ aR bR
+    let H := fromBlocks Q 0 0 (β • R)
+    let ηQ := 1 / (Polynomial.Chebyshev.T ℝ (k : ℤ)).eval ((bQ + aQ) / (bQ - aQ))
+    let ηR := 1 / (Polynomial.Chebyshev.T ℝ (k : ℤ)).eval ((bR + aR) / (bR - aR))
+    let z := Sum.elim x y
+    P.PosDef ∧ 0 < max ηQ ηR ∧ max ηQ ηR < 1 ∧
+      |z ⬝ᵥ (H⁻¹ *ᵥ z) - z ⬝ᵥ (P *ᵥ z)| ≤ max ηQ ηR * (z ⬝ᵥ (H⁻¹ *ᵥ z)) := by
+  obtain ⟨hPQ, hηQ, hηQ₁, hx⟩ := stokesChebyshevPressureInverse_relative hQ haQ habQ hQB hk x
+  obtain ⟨hPR, _, hηR₁, hy⟩ := stokesChebyshevPressureInverse_relative hR haR habR hRB hk y
+  let P := poissonControlChebyshevMassInverse Q R β k aQ bQ aR bR
+  let H := fromBlocks Q 0 0 (β • R)
+  let D := fromBlocks Q⁻¹ 0 0 (β⁻¹ • R⁻¹)
+  have hD : H⁻¹ = D := by
+    apply Matrix.inv_eq_right_inv
+    simp only [H, D, fromBlocks_multiply, Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add,
+      Matrix.mul_nonsing_inv Q ((Matrix.isUnit_iff_isUnit_det Q).mp hQ.isUnit),
+      Matrix.smul_mul, Matrix.mul_smul, smul_smul, smul_zero,
+      inv_mul_cancel₀ hβ.ne', one_smul,
+      Matrix.mul_nonsing_inv R ((Matrix.isUnit_iff_isUnit_det R).mp hR.isUnit), fromBlocks_one]
+  have hQx : 0 ≤ x ⬝ᵥ (Q⁻¹ *ᵥ x) := by
+    simpa only [star_trivial] using hQ.inv.posSemidef.dotProduct_mulVec_nonneg x
+  have hRy : 0 ≤ y ⬝ᵥ (R⁻¹ *ᵥ y) := by
+    simpa only [star_trivial] using hR.inv.posSemidef.dotProduct_mulVec_nonneg y
+  refine ⟨stokesBlockDiagonalPreconditioner_posDef hPQ (hPR.smul (inv_pos.mpr hβ)),
+    hηQ.trans_le (le_max_left _ _), max_lt_iff.mpr ⟨hηQ₁, hηR₁⟩, ?_⟩
+  change |Sum.elim x y ⬝ᵥ (H⁻¹ *ᵥ Sum.elim x y) -
+      Sum.elim x y ⬝ᵥ (P *ᵥ Sum.elim x y)| ≤ _
+  rw [hD]
+  simp only [D, P, poissonControlChebyshevMassInverse,
+    stokesErrorNormMatrix_quadratic, smul_mulVec, dotProduct_smul, smul_eq_mul]
+  have hs : 0 ≤ β⁻¹ := (inv_pos.mpr hβ).le
+  rw [add_sub_add_comm, ← mul_sub, mul_add]
+  refine (abs_add_le _ _).trans ?_
+  rw [abs_mul, abs_of_nonneg hs]
+  apply add_le_add
+  · exact hx.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hQx)
+  · rw [mul_left_comm _ β⁻¹]
+    exact mul_le_mul_of_nonneg_left
+      (hy.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hRy)) hs
+
+/-- For two fixed, nondegenerate spectral intervals, the bound in
+`controlMass_chebyshev` decreases strictly with the step count. -/
+theorem controlMass_chebyshev_factor_strictAnti {aQ bQ aR bR : ℝ}
+    (haQ : 0 < aQ) (habQ : aQ < bQ) (haR : 0 < aR) (habR : aR < bR) :
+    StrictAnti fun k : ℕ =>
+      max (1 / (Polynomial.Chebyshev.T ℝ (k : ℤ)).eval ((bQ + aQ) / (bQ - aQ)))
+        (1 / (Polynomial.Chebyshev.T ℝ (k : ℤ)).eval ((bR + aR) / (bR - aR))) := by
+  intro i j hij
+  exact max_lt_iff.mpr
+    ⟨(chebyshevMassFactor_strictAnti haQ habQ hij).trans_le (le_max_left _ _),
+      (chebyshevMassFactor_strictAnti haR habR hij).trans_le (le_max_right _ _)⟩
 
 end DiagonalMass
 

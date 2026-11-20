@@ -105,11 +105,20 @@ id = 'commuting_square_spectral_equivalence'
 source = 'elman2014finite, §5.3, before Theorem 5.1'
 
 [[node]]
+id = 'poissonControlChebyshevMassInverse'
+source = 'elman2014finite, §5.3 after (5.15) and Remark 4.5'
+
+[[node]]
+id = 'controlMass_chebyshev_one'
+source = 'elman2014finite, §5.3 after (5.15), with the midpoint weight'
+
+[[node]]
 id = 'controlMass_chebyshev'
-kind = 'theorem'
-source = 'elman2014finite, §5.3, after (5.15) and Remark 4.5'
-desc = 'Connect the two independently diagonally scaled mass blocks to the prescribed fixed-step Chebyshev polynomial. Establish the one-step diagonal identity with the source normalization and quantitative refinement for larger step counts.'
-deps = ['diagonal_control_mass_preconditioning']
+source = 'elman2014finite, §5.3 after (5.15) and Remark 4.5'
+
+[[node]]
+id = 'controlMass_chebyshev_factor_strictAnti'
+source = 'elman2014finite, §5.3 after (5.15)'
 
 [[node]]
 id = 'controlMultigrid_realization'

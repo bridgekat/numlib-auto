@@ -118,22 +118,40 @@ private theorem X_mul_responsePolynomial (k : ℕ) {a b : ℝ} (ha : 0 < a) (hab
   rw [hzero, C_0, add_zero] at h
   exact h
 
+private theorem chebyshev_value_lt_succ {z : ℝ} (hz : 1 < z) (k : ℕ) :
+    (Polynomial.Chebyshev.T ℝ (k : ℤ)).eval z <
+      (Polynomial.Chebyshev.T ℝ ((k + 1 : ℕ) : ℤ)).eval z := by
+  open Polynomial.Chebyshev in
+  induction k with
+  | zero => simpa using hz
+  | succ k ih =>
+    have h : 0 < (T ℝ ((k + 1 : ℕ) : ℤ)).eval z :=
+      zero_lt_one.trans_le (one_le_eval_T hz.le (k + 1))
+    have hrec := congrArg (fun p : ℝ[X] => p.eval z) (T_add_two ℝ (k : ℤ))
+    simp only [eval_sub, eval_mul, eval_ofNat, eval_X] at hrec
+    push_cast at ih h ⊢
+    rw [show (k : ℤ) + 1 + 1 = (k : ℤ) + 2 by ring, hrec]
+    nlinarith [mul_pos (sub_pos.mpr hz) h]
+
+/-- On a positive interval of nonzero width, each additional Chebyshev
+step strictly improves the uniform error bound. -/
+theorem chebyshevMassFactor_strictAnti {a b : ℝ} (ha : 0 < a) (hab : a < b) :
+    StrictAnti fun k : ℕ =>
+      1 / (Polynomial.Chebyshev.T ℝ (k : ℤ)).eval ((b + a) / (b - a)) := by
+  have hz : 1 < (b + a) / (b - a) := by
+    rw [lt_div_iff₀ (sub_pos.mpr hab)]
+    linarith
+  apply strictAnti_nat_of_succ_lt
+  intro k
+  apply one_div_lt_one_div_of_lt
+    (zero_lt_one.trans_le (Polynomial.Chebyshev.one_le_eval_T hz.le k))
+  exact chebyshev_value_lt_succ hz k
+
 private theorem one_lt_chebyshev_value {x : ℝ} (hx : 1 < x) {k : ℕ} (hk : 0 < k) :
     1 < (T ℝ (k : ℤ)).eval x := by
-  have hstep (j : ℕ) : (T ℝ (j : ℤ)).eval x < (T ℝ ((j + 1 : ℕ) : ℤ)).eval x := by
-    induction j with
-    | zero => simpa using hx
-    | succ j ih =>
-      have h : 0 < (T ℝ ((j + 1 : ℕ) : ℤ)).eval x :=
-        zero_lt_one.trans_le (one_le_eval_T hx.le (j + 1))
-      have hrec := congrArg (fun p : ℝ[X] => p.eval x) (T_add_two ℝ (j : ℤ))
-      simp only [eval_sub, eval_mul, eval_ofNat, eval_X] at hrec
-      push_cast at ih h ⊢
-      rw [show (j : ℤ) + 1 + 1 = (j : ℤ) + 2 by ring, hrec]
-      nlinarith [mul_pos (sub_pos.mpr hx) h]
   cases k with
   | zero => exact (Nat.lt_irrefl _ hk).elim
-  | succ k => exact (one_le_eval_T hx.le k).trans_lt (hstep k)
+  | succ k => exact (one_le_eval_T hx.le k).trans_lt (chebyshev_value_lt_succ hx k)
 
 private theorem responsePolynomial_pos {a b t : ℝ} (ha : 0 < a) (hab : a < b)
     {k : ℕ} (hk : 0 < k) (ht : t ∈ Set.Icc a b) :
@@ -288,5 +306,65 @@ theorem remark_4_5 {Q : Matrix n n ℝ} (hQ : Q.PosDef)
     ⟨L W⁻¹ x, toEuclideanLin_mul_nonsing_inv_apply hW x⟩
   rw [stokesChebyshevPressureInverse_error (Q := Q) k ha hab y, hnorm, hnorm]
   exact scaledChebyshev_energy_le hH ha hab k y
+
+/-- The first Chebyshev step from zero is diagonal iteration with the
+reciprocal interval midpoint as its scalar weight. -/
+theorem stokesChebyshevPressureInverse_one {Q : Matrix n n ℝ} (hQ : Q.PosDef)
+    {a b : ℝ} (ha : 0 < a) (hab : a < b) :
+    stokesChebyshevPressureInverse Q 1 a b = ((b + a) / 2)⁻¹ • (diagonal Q.diag)⁻¹ := by
+  let W := stokesPressureDiagonalScaling Q
+  have hW : W * W = (diagonal Q.diag)⁻¹ := by
+    symm
+    apply Matrix.inv_eq_right_inv
+    dsimp [W, stokesPressureDiagonalScaling]
+    rw [Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+    apply congrArg Matrix.diagonal
+    funext i
+    have h := hQ.diag_pos (i := i)
+    change Q i i * ((Real.sqrt (Q i i))⁻¹ * (Real.sqrt (Q i i))⁻¹) = 1
+    field_simp [(Real.sqrt_pos.mpr h).ne']
+    nlinarith only [Real.sq_sqrt h.le]
+  apply Matrix.toEuclideanLin.injective
+  apply LinearMap.ext
+  intro r
+  rw [stokesChebyshevPressureInverse_apply hQ 1 ha hab,
+    Preconditioner.Chebyshev.iterate_succ, Preconditioner.Chebyshev.iterate_zero,
+    Preconditioner.Chebyshev.step_x]
+  change L W (0 + ((b + a) / 2)⁻¹ • (L W r - L (stokesScaledPressureMass Q) 0)) = _
+  rw [map_zero, sub_zero, zero_add, map_smul, ← toEuclideanLin_mul_apply, hW,
+    toEuclideanLin_smul_apply]
+
+/-- Fixed-step Chebyshev gives a symmetric relative quadratic-form error
+bound for the mass inverse applied to the physical load. -/
+theorem stokesChebyshevPressureInverse_relative {Q : Matrix n n ℝ} (hQ : Q.PosDef)
+    {a b : ℝ} (ha : 0 < a) (hab : a < b)
+    (h : ∀ x, a * (x ⬝ᵥ (diagonal Q.diag *ᵥ x)) ≤ x ⬝ᵥ (Q *ᵥ x) ∧
+      x ⬝ᵥ (Q *ᵥ x) ≤ b * (x ⬝ᵥ (diagonal Q.diag *ᵥ x)))
+    {k : ℕ} (hk : 0 < k) (r : n → ℝ) :
+    let P := stokesChebyshevPressureInverse Q k a b
+    let η := 1 / (Polynomial.Chebyshev.T ℝ (k : ℤ)).eval ((b + a) / (b - a))
+    P.PosDef ∧ 0 < η ∧ η < 1 ∧
+      |r ⬝ᵥ (Q⁻¹ *ᵥ r) - r ⬝ᵥ (P *ᵥ r)| ≤ η * (r ⬝ᵥ (Q⁻¹ *ᵥ r)) := by
+  let P := stokesChebyshevPressureInverse Q k a b
+  obtain ⟨hP, hη, hη₁, hE⟩ := remark_4_5 hQ ha hab h hk
+  refine ⟨hP, hη, hη₁, ?_⟩
+  let x : EuclideanSpace ℝ n := WithLp.toLp 2 (Q⁻¹ *ᵥ r)
+  let e := x - L P (L Q x)
+  have hQx : L Q x = WithLp.toLp 2 r := by
+    rw [toEuclideanLin_apply, show WithLp.ofLp x = Q⁻¹ *ᵥ r from rfl,
+      mulVec_mulVec, Matrix.mul_nonsing_inv Q ((Matrix.isUnit_iff_isUnit_det Q).mp hQ.isUnit),
+      one_mulVec]
+  have hQc := hQ.isSymmetricCoercive_toEuclideanLin
+  have henergy : energyNorm (L Q) x ^ 2 = r ⬝ᵥ (Q⁻¹ *ᵥ r) := by
+    rw [hQc.energyNorm_sq, hQx]
+    exact EuclideanSpace.inner_toLp_toLp_real _ _
+  have hinner : energyInner (L Q) x e = r ⬝ᵥ (Q⁻¹ *ᵥ r) - r ⬝ᵥ (P *ᵥ r) := by
+    change ⟪L Q x, x - L P (L Q x)⟫_ℝ = _
+    rw [hQx, inner_sub_right, toEuclideanLin_apply]
+    simp only [x, EuclideanSpace.inner_toLp_toLp_real]
+  have hbound := (hQc.abs_energyInner_le x e).trans
+    (mul_le_mul_of_nonneg_left (hE x).1 (energyNorm_nonneg _ _))
+  rw [hinner, Real.norm_eq_abs, mul_left_comm, ← pow_two, henergy] at hbound
+  exact hbound
 
 end ElmanSilvesterWathen.Chapter04
