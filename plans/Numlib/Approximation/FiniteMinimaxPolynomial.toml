@@ -1,2 +1,5 @@
 [[node]]
 id = "Polynomial.exists_active_nodes_eval_minimax_eq"
+
+[[node]]
+id = "Polynomial.exists_eval_minimax_of_finite"

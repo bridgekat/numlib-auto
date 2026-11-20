@@ -3,6 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Convex.Radon
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Analysis.RCLike.Basic
 import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.RingTheory.Polynomial.Basic
@@ -198,5 +200,57 @@ theorem exists_active_nodes_eval_minimax_eq {𝕜 : Type*} [RCLike 𝕜]
     rw [Polynomial.eval_map_apply, RCLike.algebraMap_eq_ofReal, RCLike.norm_ofReal,
       ← Real.norm_eq_abs]
     exact hqS x.val x.property
+
+open Set Metric in
+/-- The smallest maximum absolute evaluation of a normalized polynomial of
+bounded degree on a nonempty finite family of real nodes is attained. The
+affine image of the polynomial evaluations is closed even with repeated nodes. -/
+theorem exists_eval_minimax_of_finite {ι : Type*} [Fintype ι] [Nonempty ι]
+    (nodes : ι → ℝ) (k : ℕ) :
+    ∃ p : {p : ℝ[X] // p.degree ≤ k ∧ p.eval 0 = 1},
+      ∀ q : {q : ℝ[X] // q.degree ≤ k ∧ q.eval 0 = 1},
+        (⨆ i, |p.1.eval (nodes i)|) ≤ ⨆ i, |q.1.eval (nodes i)| := by
+  let E := ι → ℝ
+  let ev : ℝ[X] →ₗ[ℝ] E := LinearMap.pi (fun i => leval (nodes i))
+  let D := degreeLE ℝ k ⊓ LinearMap.ker (leval (0 : ℝ))
+  let M := D.map ev
+  let z₀ := ev 1
+  let S : Set E := (fun v => v - z₀) ⁻¹' (M : Set E)
+  have hclosed : IsClosed S := M.closed_of_finiteDimensional.preimage (continuous_id.sub continuous_const)
+  have hne : S.Nonempty := ⟨z₀, by
+    change z₀ - z₀ ∈ M
+    rw [sub_self]
+    exact M.zero_mem⟩
+  obtain ⟨y, hy, hdist⟩ := hclosed.exists_infDist_eq_dist hne (0 : E)
+  have hmin (v : E) (hv : v ∈ S) : ‖y‖ ≤ ‖v‖ := by
+    rw [← dist_zero_left, ← dist_zero_left, ← hdist]
+    exact infDist_le_dist_of_mem hv
+  obtain ⟨r, hr, hre⟩ := Submodule.mem_map.1 (show y - z₀ ∈ M from hy)
+  have h₁ : (1 : ℝ[X]) ∈ degreeLE ℝ k := by simp [mem_degreeLE]
+  have hnorm (q : ℝ[X]) : ‖ev q‖ = ⨆ i, |q.eval (nodes i)| := by
+    let f := fun i => |q.eval (nodes i)|
+    have hb : BddAbove (Set.range f) := Finite.bddAbove_range _
+    apply le_antisymm
+    · apply (pi_norm_le_iff_of_nonempty (ev q)).2
+      intro i
+      exact le_ciSup (f := f) hb i
+    · apply ciSup_le
+      intro i
+      exact (norm_le_pi_norm (ev q) i)
+  refine ⟨⟨r + 1, mem_degreeLE.1 ((degreeLE ℝ k).add_mem hr.1 h₁), ?_⟩, ?_⟩
+  · have hr₀ : r.eval 0 = 0 := hr.2
+    simp [hr₀]
+  intro q
+  have hql : ev q.val ∈ S := by
+    change ev q.val - z₀ ∈ M
+    have hqd : q.val - 1 ∈ D :=
+      ⟨(degreeLE ℝ k).sub_mem (mem_degreeLE.2 q.property.1) h₁, by
+        change (q.val - 1).eval 0 = 0
+        simp [q.property.2]⟩
+    exact Submodule.mem_map.2 ⟨q.val - 1, hqd, map_sub ev q.val 1⟩
+  have hpr : ev (r + 1) = y := by
+    rw [map_add, hre]
+    exact sub_add_cancel y z₀
+  simpa only [← hnorm, hpr] using hmin (ev q.val) hql
 
 end Polynomial

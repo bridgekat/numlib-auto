@@ -67,17 +67,6 @@ id = 'cg_errorPolynomial_spectralInfBound'
 source = 'elman2014finite, §2.1.1, (2.11)'
 
 [[node]]
-id = 'cg_errorPolynomial_spectralMinimax'
-kind = 'theorem'
-desc = '''
-Give the unnormalized bound with an attained spectral minimum. Minimize in the closed
-finite-dimensional affine image of the admissible polynomials under evaluation at the
-eigenvalues. Then derive (2.12) by inclusion in the spectral interval.
-'''
-deps = ["cg_errorPolynomial_minimax", "cg_errorPolynomial_spectralInfBound"]
-source = 'elman2014finite, §2.1.1, (2.11)–(2.12)'
-
-[[node]]
 id = 'poissonShiftedChebyshev'
 source = 'elman2014finite, §2.1.1, (2.13)–(2.16)'
 

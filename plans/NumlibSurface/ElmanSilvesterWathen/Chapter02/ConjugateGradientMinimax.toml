@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = "cg_errorPolynomial_spectralMinimax"
+source = "elman2014finite, equation (2.11), attained spectrum minimum"
+
+[[node]]
+id = "cg_errorPolynomial_intervalInfBound"
+source = "elman2014finite, equation (2.12), spectral enclosure"
