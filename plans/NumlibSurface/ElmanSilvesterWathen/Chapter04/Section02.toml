@@ -110,15 +110,6 @@ deps = ["stokesPressureMassDiagonal_assembly"]
 source = 'elman2014finite, Remark 4.4'
 
 [[node]]
-id = 'remark_4_5'
-kind = 'theorem'
-desc = '''
-The diagonal pressure mass approximation gives uniform PCG reduction for Q solves using κ≤(Θ/θ)². Starting at zero, a fixed number of diagonally preconditioned Chebyshev steps defines a linear response for Q⁻¹ with error polynomial (2.13) and bound (2.17). For a positive step count and strict contraction, the symmetric polynomial response is SPD. Reuse Preconditioner.Chebyshev.iterate, residual_iterate_eq and the Chebyshev bounds.
-'''
-deps = ["lemma_4_3", "remark_4_4", "_root_.ElmanSilvesterWathen.Chapter02.theorem_2_4"]
-source = 'elman2014finite, Remark 4.5'
-
-[[node]]
 id = 'lemma_4_6'
 source = 'elman2014finite, Lemma 4.6 and Problem 4.5'
 

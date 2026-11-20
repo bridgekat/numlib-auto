@@ -1,0 +1,29 @@
+namespace = 'ElmanSilvesterWathen.Chapter04'
+
+[[node]]
+id = 'stokesPressureDiagonalScaling'
+source = 'elman2014finite, Remark 4.5, diagonal square-root scaling'
+
+[[node]]
+id = 'stokesScaledPressureMass'
+source = 'elman2014finite, (4.24) and Remark 4.5, symmetric scaled pressure matrix'
+
+[[node]]
+id = 'stokesScaledPressureMass_boundedBy'
+source = 'elman2014finite, (4.24), transferred bounds on the scaled operator'
+
+[[node]]
+id = 'stokesChebyshevPressureInverse'
+source = 'elman2014finite, Remark 4.5, fixed-step linear pressure response'
+
+[[node]]
+id = 'stokesChebyshevPressureInverse_apply'
+source = 'elman2014finite, (2.15), Remark 4.5, exact zero-start iterate'
+
+[[node]]
+id = 'stokesChebyshevPressureInverse_error'
+source = 'elman2014finite, (2.13), Remark 4.5, pressure error polynomial'
+
+[[node]]
+id = 'remark_4_5'
+source = 'elman2014finite, Remark 4.5, SPD Chebyshev pressure inverse and (2.17)'

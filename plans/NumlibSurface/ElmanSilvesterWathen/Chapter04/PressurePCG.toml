@@ -1,0 +1,17 @@
+namespace = 'ElmanSilvesterWathen.Chapter04'
+
+[[node]]
+id = 'stokesScaledPressureMass_spectrum_subset'
+source = 'elman2014finite, (2.24), (4.24), interval for the scaled pressure spectrum'
+
+[[node]]
+id = 'stokesScaledPressureMass_conditionNumber_le'
+source = 'elman2014finite, (2.24), (4.24), pressure mass condition number'
+
+[[node]]
+id = 'remark_4_5_diagonalPCG'
+source = 'elman2014finite, Remark 4.5 and Theorem 2.4, actual diagonal PCG error'
+
+[[node]]
+id = 'remark_4_5_triangular_diagonalPCG'
+source = 'elman2014finite, Lemma 4.3 and Remark 4.5, uniform triangular P₁ pressure error'
