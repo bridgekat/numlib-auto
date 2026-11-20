@@ -34,7 +34,8 @@ loops. A failed diagonal test reports the row and radicand.
 
 * Poisson condition-number scaling and floating-point error bounds.
   The row-sum-preserving recurrence is in `Chapter02.ModifiedCholesky`.
-* Domain decomposition and mesh-independent bounds for practical multigrid cycles.
+* Mesh-independent bounds for practical multigrid cycles. The subdomain
+  solves are in `Chapter02.PoissonSubdomain`.
 -/
 
 open Matrix Polynomial
@@ -1479,7 +1480,8 @@ private theorem thresholdRowPrefix_spec (A B : Mat) (τ : ℝ) (i : Fin n) (t : 
     let r := thresholdRowPrefix A B τ i t
     let u := thresholdRowPrefix A B τ i (t + 1)
     obtain ⟨hz, hr⟩ := ih htn.le
-    have hstep : u = Function.update r j (choleskyMagnitudeDrop τ (choleskyCandidate A B r i j)) := by
+    have hstep : u =
+        Function.update r j (choleskyMagnitudeDrop τ (choleskyCandidate A B r i j)) := by
       change thresholdRowPrefix A B τ i (t + 1) = _
       rw [thresholdRowPrefix, dite_eq_left htn]
     have hsame (k : Fin n) (hk : k.val ≠ t) : u k = r k := by
@@ -1563,7 +1565,8 @@ private theorem thresholdCompleteRow_spec {A B G : Mat} {τ : ℝ} (i : Fin n)
       · subst j
         rw [hpre k hk, hr k hk]
         simp only [thresholdCholeskyCandidate, choleskyCandidate]
-        rw [hold (ne_of_lt hk), ic0DotPrefix_congr (fun l hl => hpre l (hl.trans hk)) (fun _ _ => rfl)]
+        rw [hold (ne_of_lt hk),
+          ic0DotPrefix_congr (fun l hl => hpre l (hl.trans hk)) (fun _ _ => rfl)]
       · have hki : k ≠ i := ne_of_lt (hk.trans (hlt j hj he))
         have h := hB.offDiag j k (hlt j hj he) hk
         simp only [thresholdCholeskyCandidate, choleskyCandidate] at h ⊢

@@ -61,14 +61,6 @@ id = 'poissonDiagonalPreconditioner'
 source = 'elman2014finite, §2.2.1, approach (i)'
 
 [[node]]
-id = 'poissonSubdomainPreconditioning'
-kind = 'definition'
-desc = '''
-Represent a domain decomposition by a family of subdomains, restriction/prolongation maps for their local degrees of freedom, and local solves with the specified boundary conditions. This paragraph gives the setup for domain decomposition preconditioners and leaves the choice of local coupling to the method. Reuse Numlib.DomainDecomposition.Schwarz and Schur where appropriate.
-'''
-source = 'elman2014finite, §2.2.1, approach (iii)'
-
-[[node]]
 id = 'modifiedIncompleteCholesky'
 source = 'elman2014finite, §2.2.1, after Algorithm 2.3'
 

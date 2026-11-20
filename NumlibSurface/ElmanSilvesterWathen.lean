@@ -22,6 +22,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.PoissonTotalError
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.KrylovCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.ModifiedCholesky
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.PoissonSubdomain
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.StationaryNeumann
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section04
@@ -123,6 +124,7 @@ Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
 Chebyshev error bound, followed by the preconditioned method and stationary splittings.
 The incomplete Cholesky recurrences have verified success and breakdown conditions,
 including exact triangular solves, magnitude dropping, and the row-sum-preserving modification.
+The domain-decomposition realization uses independent local stiffness solves and an interface block.
 The singular-system analysis gives the compatible range solve, the
 CG and PCG estimates, and Neumann coefficient and mass-weighted normalization.
 The Lanczos compression and exact-arithmetic MINRES proofs give Algorithm 2.4,
@@ -231,7 +233,7 @@ GMRES bound for exact invertible block preconditioning.
 | §1.5 Error theory | `Chapter01.Section05`, `Chapter01.EstimatorDefinitions`, `Chapter01.ResidualLocalization`, `Chapter01.RectangularBubbleEstimator` | Galerkin error, localized residuals, and fitted rectangular bubble solves |
 | §1.6 Matrix properties | `Chapter01.Section06`, `Chapter01.PlanarStiffness` | Mass, stiffness, and diagonal scaling |
 | §2.1 The conjugate gradient method | `Chapter02.Section01`, `Chapter02.ConjugateGradientMinimax`, `Chapter02.CGIterationBudget`, `Chapter02.PoissonTotalError`, `Chapter02.KrylovCorrection` | CG convergence, mesh-scaled stopping, total gradient error, and exact Krylov correction |
-| §2.2 Preconditioning | `Chapter02.Section02`, `Chapter02.ModifiedCholesky` | PCG, splittings, and incomplete Cholesky |
+| §2.2 Preconditioning | `Chapter02.Section02`, `Chapter02.ModifiedCholesky`, `Chapter02.PoissonSubdomain` | PCG, splittings, incomplete Cholesky, and subdomain solves |
 | §2.3 Singular systems | `Chapter02.Section03`, `Chapter02.StationaryNeumann` | Compatible range solve, CG, and PCG |
 | §2.4 Lanczos and MINRES | `Chapter02.Section04`, `Chapter02.MinresLocal` | Short recurrence and spectral bounds |
 | §2.5 Multigrid | `Chapter02.Section05` | Galerkin correction, cycles, and smoothing |
@@ -430,7 +432,7 @@ GMRES bound for exact invertible block preconditioning.
   construction of the canonical uniform square grid and other rectangular refinement
   certificates, higher-order conformity, quantitative estimator bounds, and higher-order
   or spatial mass and stiffness scaling remain open.
-* **Chapter 2.** Incomplete Cholesky condition-number scaling, sparse complexity, domain decomposition,
+* **Chapter 2.** Incomplete Cholesky condition-number scaling, sparse complexity,
   geometric multigrid approximation and convergence, automatic algebraic multigrid recursion,
   and coverage repair remain open.
 * **Chapter 3.** Corner results, concrete mesh-pair stability, geometric rates,

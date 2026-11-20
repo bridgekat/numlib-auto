@@ -230,6 +230,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.PoissonTotalError
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.KrylovCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.ModifiedCholesky
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.PoissonSubdomain
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.StationaryNeumann
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section04
