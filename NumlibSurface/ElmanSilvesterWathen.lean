@@ -35,6 +35,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesStationary
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesPenalty
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesSpectralGap
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesErrorNorm
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesMinresInertia
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TriangularPressureMass
@@ -353,6 +354,8 @@ GMRES bound for exact invertible block preconditioning.
   the volume. The mixed weak formulation also accepts any continuous momentum load.
 * **Equation (4.25)** (correction). The consistent affine triangular pressure mass matrix
   has multiplier \(\lvert K\rvert/12\) when the integer matrix has diagonal entries two.
+* **Section 4.2.2, spectral gap** (correction). The leading negative endpoint term is
+  `-γθ√δ`. The square Dirichlet Jacobi comparison has a sharp quadratic mesh limit.
 * **Equations (4.51)–(4.52)** (correction). The two-interval quadratic reflects about
   the midpoint `(c - b) / 2` of the inner endpoints.
 * **Section 9.1 and Problem 9.2** (correction). The exact diagonal and triangular

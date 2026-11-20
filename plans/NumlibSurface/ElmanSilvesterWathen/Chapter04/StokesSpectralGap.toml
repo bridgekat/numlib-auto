@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter04"
+
+[[node]]
+id = "stokesNegativeUpperEndpoint"
+source = "elman2014finite, (4.30)"
+
+[[node]]
+id = "stokesNegativeUpperEndpoint_error_le"
+source = "elman2014finite, §4.2.2, following (4.44), corrected coefficient"
+
+[[node]]
+id = "stokesNegativeUpperEndpoint_isBigO"
+source = "elman2014finite, §4.2.2, following (4.44), corrected expansion"
+
+[[node]]
+id = "uniformSquareQ1JacobiLower"
+source = "elman2014finite, (4.20), square Dirichlet Jacobi model"
+
+[[node]]
+id = "uniformSquareQ1_diagonal"
+source = "elman2014finite, (4.20), (1.124)–(1.125)"
+
+[[node]]
+id = "uniformSquareQ1JacobiLower_eq"
+source = "elman2014finite, (4.20), (1.123)–(1.125)"
+
+[[node]]
+id = "uniformSquareQ1JacobiLower_iff"
+source = "elman2014finite, (4.20), sharp lower form constant"
+
+[[node]]
+id = "stokesSquareJacobiLower_div_mesh_sq_tendsto"
+source = "elman2014finite, §4.2.2, following (4.44)"

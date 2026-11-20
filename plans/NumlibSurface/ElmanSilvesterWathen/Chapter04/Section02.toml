@@ -126,15 +126,6 @@ id = 'stokesPositiveEigenvalue_quadraticBound'
 source = 'elman2014finite, §4.2.2, (4.35)–(4.37)'
 
 [[node]]
-id = 'stokesSpectralGap_meshScaling'
-kind = 'theorem'
-desc = '''
-For δ→0 with γθ>0 fixed, the negative upper endpoint expands as −γθ√δ+δ/2+O(δ^{3/2}); the PDF expansion prints an extra factor 2 in the leading term. The positive lower endpoint is δ. For diagonal P on the model quasi-uniform Poisson mesh, Chapter 1 supplies the O(h²) scaling of the sharp lower equivalence constant. The interval endpoint asymptotics are bounds on extremal eigenvalues; identifying their actual asymptotic orders requires additional structure.
-'''
-deps = ["theorem_4_7"]
-source = 'elman2014finite, §4.2.2, following (4.44)'
-
-[[node]]
 id = 'corollary_4_8'
 source = 'elman2014finite, Corollary 4.8'
 
