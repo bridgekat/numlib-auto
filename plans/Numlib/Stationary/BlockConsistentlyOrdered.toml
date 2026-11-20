@@ -1,0 +1,5 @@
+namespace = "Matrix"
+
+[[node]]
+id = "blockGaussSeidel_spectralRadius_eq_sq_of_labelling"
+source = "block Gauss–Seidel and Jacobi spectra for a consistent grading"

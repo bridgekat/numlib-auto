@@ -1,0 +1,17 @@
+namespace = "Matrix"
+
+[[node]]
+id = "dirichletModeCosine"
+source = "Dirichlet sine mode cosine"
+
+[[node]]
+id = "symmTridiagonalToeplitz_mul_dst1"
+source = "discrete sine transform intertwines symmetric constant tridiagonal matrices"
+
+[[node]]
+id = "complexDst1Unit"
+source = "discrete sine transform as a unit over the complex numbers"
+
+[[node]]
+id = "spectrum_tridiagonalOfNat_const_complex"
+source = "complex constant tridiagonal spectrum, including triangular degeneration"

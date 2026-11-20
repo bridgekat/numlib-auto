@@ -1,0 +1,15 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "verticalQ1JacobiRadicand_bound"
+source = "elman2014finite, Theorem 7.4, bounds for the normalized absolute radicand"
+
+[[node]]
+id = "verticalQ1JacobiRadicand_bound_low"
+desc = "Below the Péclet threshold the squared bound is 1 - Pe²."
+source = "elman2014finite, Theorem 7.4, radicand estimate below the threshold"
+
+[[node]]
+id = "verticalQ1JacobiRadicand_bound_high"
+desc = "Above the Péclet threshold the squared bound is 23(3 - Pe²)/225."
+source = "elman2014finite, Theorem 7.4, radicand estimate above the threshold"

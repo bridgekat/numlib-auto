@@ -25,39 +25,6 @@ id = "stationarySpectralRadius"
 source = 'elman2014finite, (7.18) and preceding discussion'
 
 [[node]]
-id = "blockGaussSeidel_spectralRadius_eq_sq"
-kind = "theorem"
-source = '''
-elman2014finite, (7.19)
-'''
-desc = '''
-For the consistently ordered block-tridiagonal line splitting with invertible D, ρ((D−L)⁻¹U)=ρ(D⁻¹R)² with R=L+U. Prove consistent ordering by scaling successive line blocks, or lift the backbone spectral argument to block order.
-'''
-deps = ["blockSplittings", "stationarySpectralRadius"]
-
-[[node]]
-id = "verticalQ1JacobiEigenvalues"
-kind = "theorem"
-source = '''
-elman2014finite, (7.20)–(7.21)
-'''
-desc = '''
-Unit-square Q₁ Galerkin, uniform h=1/k, w=(0,1), full Dirichlet and Pe=h/(2ε). Scale by ε/3 so D has blocks tridiag(−1,8,−1). In sine mode j, D_j=(8−2c_j)I. The two off-diagonals of R_j are 1±2Pe+2(1±Pe/2)c_j. Eigenvalues of D⁻¹R are 2c_m sqrt_C((1−4Pe²)+4(1−Pe²)c_j+(4−Pe²)c_j²)/(8−2c_j), where c_s=cos(sπ/k). Use complex square roots and include a zero off-diagonal via nilpotence.
-'''
-deps = ["blockSplittings"]
-
-[[node]]
-id = "theorem_7_4"
-kind = "theorem"
-source = '''
-elman2014finite, Theorem 7.4
-'''
-desc = '''
-Under the stencil setting (7.20) with 0<Pe≤1, ρ(D⁻¹R)≤√(1−Pe²) for Pe≤√(78/101), and ≤√(23(3−Pe²))/15 for √(78/101)<Pe≤1. Bound |σ(c)| for c∈[−1,1] using the endpoint values and interior critical point.
-'''
-deps = ["verticalQ1JacobiEigenvalues"]
-
-[[node]]
 id = "verticalJacobi_asymptoticUpper"
 kind = "theorem"
 source = '''

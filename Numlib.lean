@@ -680,6 +680,7 @@ import Numlib.LinearAlgebra.Matrix.Toeplitz
 import Numlib.LinearAlgebra.Matrix.Triangular
 import Numlib.LinearAlgebra.Matrix.TridiagonalLDL
 import Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz
+import Numlib.LinearAlgebra.Matrix.ComplexTridiagonalToeplitz
 import Numlib.LinearAlgebra.Matrix.UnitaryEquiv
 import Numlib.LinearAlgebra.Matrix.UnreducedHessenberg
 import Numlib.LinearAlgebra.Matrix.WY
@@ -892,6 +893,7 @@ import Numlib.Stationary.ADI
 import Numlib.Stationary.Basic
 import Numlib.Stationary.Block
 import Numlib.Stationary.ConsistentlyOrdered
+import Numlib.Stationary.BlockConsistentlyOrdered
 import Numlib.Stationary.DiagDominant
 import Numlib.Stationary.RegularSplitting
 import Numlib.Stationary.Richardson

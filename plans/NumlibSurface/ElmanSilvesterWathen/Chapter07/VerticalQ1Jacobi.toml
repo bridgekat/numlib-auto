@@ -1,0 +1,38 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "realComplexSquareRoot"
+source = "elman2014finite, (7.21), square root of the real radicand in the complex spectrum"
+
+[[node]]
+id = "realComplexSquareRoot_sq"
+desc = "Squaring the real or imaginary root recovers the real radicand."
+source = "elman2014finite, (7.21), square of the chosen real or imaginary root"
+
+[[node]]
+id = "verticalQ1JacobiD"
+source = "elman2014finite, (7.20), main line block of the vertical splitting"
+
+[[node]]
+id = "verticalQ1JacobiR"
+source = "elman2014finite, (7.20), remaining line blocks of the vertical splitting"
+
+[[node]]
+id = "verticalQ1Jacobi_matrix_apply"
+source = "elman2014finite, (7.20), exact Galerkin stencil coefficients in the chosen line ordering"
+
+[[node]]
+id = "verticalQ1Jacobi_matrix_apply_zero_of_offset"
+source = "elman2014finite, (7.20), offsets outside the Galerkin stencil"
+
+[[node]]
+id = "verticalJacobiRadicand"
+source = "elman2014finite, (7.21), the real eigenvalue radicand"
+
+[[node]]
+id = "verticalQ1JacobiEigenvalue"
+source = "elman2014finite, (7.21), the complex eigenvalue at a pair of sine modes"
+
+[[node]]
+id = "verticalQ1JacobiEigenvalues"
+source = "elman2014finite, (7.20)–(7.21)"

@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "verticalQ1JacobiEigenvalue_sq_norm"
+source = "elman2014finite, (7.21), squared modulus at a pair of sine modes"
+
+[[node]]
+id = "theorem_7_4"
+source = "elman2014finite, Theorem 7.4"

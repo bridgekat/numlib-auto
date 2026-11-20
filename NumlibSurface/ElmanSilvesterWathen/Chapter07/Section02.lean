@@ -32,11 +32,12 @@ matrix propagates the residual [elman2014finite].
   in absolute value by the stated expression. In particular, the defect vanishes when
   either discrete function is zero.
 
+* The vertical Galerkin spectrum and Theorem 7.4 are in `VerticalQ1Jacobi` and
+  `VerticalJacobiBounds`. The block Gauss–Seidel identity (7.19) is in `BlockLineGaussSeidel`.
+
 ## Not formalized
 
-* The block Gauss–Seidel spectral radius identity, the uniform-grid stencil estimates,
-  the continuum spectral limits, and contraction estimates for the multidirectional
-  sweep remain pending.
+* The continuum spectral limits and multidirectional sweep estimates remain pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter07
