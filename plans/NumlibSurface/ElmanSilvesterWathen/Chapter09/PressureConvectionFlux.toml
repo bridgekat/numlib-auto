@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "integral_edgeMeasure_eq_midpoint_of_affine"
+source = "elman2014finite, (9.23)–(9.24), exact midpoint rule"
+
+[[node]]
+id = "p0PressureNormalWind"
+source = "elman2014finite, (9.22)"
+
+[[node]]
+id = "p0PressureNormalWind_lineMap"
+source = "elman2014finite, (9.23)–(9.24), actual affine normal trace"
+
+[[node]]
+id = "p0PressureConvection_oneSidedFlux"
+source = "elman2014finite, (9.21), boundary flux"
+
+[[node]]
+id = "p0PressureConvection_midpointFlux"
+source = "elman2014finite, (9.22)–(9.24)"
+
+[[node]]
+id = "p0PressureConvectionStencil_eq_integratedFlux"
+source = "elman2014finite, (9.24)–(9.25), paired cell stencil"
+
+[[node]]
+id = "p0PressureQ1Wind"
+source = "elman2014finite, §9.2.1, Q1 wind in (9.21)"
+
+[[node]]
+id = "p0PressureConvection_volumeCorrection"
+source = "elman2014finite, (9.21), cell divergence term"

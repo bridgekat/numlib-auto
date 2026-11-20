@@ -230,13 +230,6 @@ source = 'elman2014finite, (9.13)'
 deps = ['pressureConvectionDiffusionCommutator']
 
 [[node]]
-id = 'p0PressureConvection_midpointFlux'
-kind = 'theorem'
-desc = 'Derive the midpoint formula from the affine normal trace of Q₁ wind on each straight element edge. Sum the two outward fluxes and keep the physical boundary and volume divergence terms.'
-source = 'elman2014finite, (9.21)–(9.27)'
-deps = ['p0PressureConvectionStencil']
-
-[[node]]
 id = 'pressureCommutator_weightedColumnMinimizers'
 source = 'elman2014finite, (9.43)–(9.44)'
 
