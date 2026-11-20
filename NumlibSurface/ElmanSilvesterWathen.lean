@@ -19,6 +19,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
@@ -59,9 +60,10 @@ Chapter 4 gives the Uzawa pressure iteration, weighted MINRES, the natural Stoke
 error norm, and the spectra of the ideal Schur and pressure-mass preconditioned systems.
 Chapter 5 gives the continuous Poisson control problem, its four reference examples,
 and the full and reduced Galerkin optimality systems with their adjoint Schur block.
-Chapter 6 gives coercivity and continuity definitions and the bounded weak forms for
-convection–diffusion. Chapter 7 gives GMRES residual estimates and exact-arithmetic
-GMRES, BiCG and BiCGSTAB recurrences and stationary splittings. Chapter 8 gives the
+Chapter 6 gives the bounded weak convection–diffusion forms, local residual estimators,
+and counterexamples to two printed oscillation claims. Chapter 7 gives GMRES residual
+estimates, exact-arithmetic GMRES, BiCG and BiCGSTAB recurrences, and stationary splittings.
+Chapter 8 gives the
 steady Navier–Stokes and Euler models, their scaling, and reference flows. Chapter 9 gives block
 factorizations, spectral bounds, exact-preconditioner iteration counts, and the
 comparison of physical GMRES iterates. The pressure Schur approximations include the exact
@@ -89,6 +91,7 @@ and the distributive change of variables.
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §5.2 Optimization and discretization | `Chapter05.Section02` | Galerkin KKT system and reduction |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
+| §6.4 Theory of errors | `Chapter06.Section04` | Cell residuals and local estimators |
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
@@ -154,6 +157,10 @@ and the distributive change of variables.
   Dirichlet data and coercivity in the full Sobolev norm on the zero-trace space.
 * **Equation (6.17)** (reading). The conditional energy inequality assumes the diagonal flux
   identity. The derivation for divergence-free outflow remains pending.
+* **Equations (6.61)–(6.62)** (correction). The outgoing computed Neumann derivative minus
+  the prescribed derivative is the flux residual subtracted in the local equation.
+* **Theorem 6.9 and Remark 6.10** (correction). Zero wind can hide nonzero cell oscillation
+  in (6.65). Constant data on rectangular $Q_1$ cells can still produce oscillation.
 * **Algorithm 7.1** (reading). An exact Hessenberg least-squares minimizer specifies the
   iterate, and its coordinates solve the Givens triangular system. A zero Arnoldi
   remainder can report breakdown on a singular system.
@@ -191,7 +198,7 @@ and the distributive change of variables.
 * **Chapter 5.** The reference example trace and analytic optimality proofs, continuous
   optimality conditions, mesh-uniform estimates, Neumann variants, and §5.3 are pending.
 * **Chapter 6.** The convection boundary identity, well-posedness of the concrete
-  mixed-boundary problem and the finite element results are pending.
+  mixed-boundary problem, global residual identity, and mesh-wide error estimates are pending.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
   multidirectional sweep estimates, and §7.3 are pending.
 * **Chapter 8.** The step outlet trace regularity, one-sided plate traces, and the weak
