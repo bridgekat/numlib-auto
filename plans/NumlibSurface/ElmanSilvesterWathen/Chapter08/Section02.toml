@@ -243,17 +243,6 @@ id = 'weakJacobian_apply_eq_neg_chart_iff'
 source = 'elman2014finite, §8.2.2, (8.32), pressure gauge'
 
 [[node]]
-id = 'navierStokes_newton_arbitraryInitialPressure'
-kind = 'theorem'
-source = 'elman2014finite, §8.2.2, Newton convergence after (8.32)'
-desc = '''
-Combine the first-step pressure shift with the mixed local theorem to formulate an
-arbitrary initial pressure trajectory that immediately enters the chosen pressure gauge.
-The tested weak correction is independent of this first pressure after updating.
-'''
-deps = ['navierStokes_newton_local_quadratic', 'newtonCorrection_pressure_shift']
-
-[[node]]
 id = 'navierStokesSkewConvection_corrected_sobolev'
 kind = 'theorem'
 source = 'elman2014finite, Chapter 8 discussion and Problem 8.2'

@@ -128,24 +128,6 @@ The enclosed-flow proof contains no natural boundary incidences.
 deps = ["equation_8_63"]
 
 [[node]]
-id = "IsLocalNavierStokesPoissonCorrection"
-kind = "definition"
-source = 'elman2014finite, Eq. (8.65)'
-desc = '''
-On the Chapter 3 enriched local space Q_T², solve ν(∇e_T,∇v)_T=(R_T^vec,v)_T−Σ_E⟨R_E*,v⟩_E for all v∈Q_T². Use the same boundary-dependent bubbles or the appropriate local gradient-kernel convention.
-'''
-deps = ["navierStokesCellResiduals"]
-
-[[node]]
-id = "navierStokesPoissonEstimator"
-kind = "definition"
-source = 'elman2014finite, Eq. (8.66) and following text'
-desc = '''
-ε_T=(div u_h)|_T, η_T=(‖∇e_T‖²_T+‖ε_T‖²_T)^(1/2), and η=(Σ_T η_T²)^(1/2).
-'''
-deps = ["IsLocalNavierStokesPoissonCorrection"]
-
-[[node]]
 id = "lemma_8_10"
 source = 'elman2014finite, Lemma 8.10 and Eq. (8.68)'
 

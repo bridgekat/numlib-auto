@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "navierStokesLocalPoissonLoad"
+source = "elman2014finite, §8.4.2, (8.65)–(8.66)"
+
+[[node]]
+id = "navierStokesLocalPoissonLoad_apply"
+source = "elman2014finite, §8.4.2, (8.65)–(8.66)"
+
+[[node]]
+id = "IsLocalNavierStokesPoissonCorrection"
+source = "elman2014finite, §8.4.2, (8.65)–(8.66)"
+
+[[node]]
+id = "existsUnique_localNavierStokesPoissonCorrection"
+source = "elman2014finite, §8.4.2, (8.65)–(8.66)"
+
+[[node]]
+id = "IsLocalNavierStokesPoissonCorrection.energy"
+source = "elman2014finite, §8.4.2, (8.65)–(8.66)"
+
+[[node]]
+id = "navierStokesPoissonIndicator"
+source = "elman2014finite, §8.4.2, (8.65)–(8.66)"
+
+[[node]]
+id = "navierStokesPoissonEstimator"
+source = "elman2014finite, §8.4.2, (8.65)–(8.66)"
+
+[[node]]
+id = "navierStokesPoissonEstimator_sq"
+source = "elman2014finite, §8.4.2, (8.65)–(8.66)"
