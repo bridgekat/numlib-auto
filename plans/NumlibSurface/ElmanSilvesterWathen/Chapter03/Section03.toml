@@ -1,33 +1,63 @@
 namespace = "ElmanSilvesterWathen.Chapter03"
-desc = 'Share local-to-global assembly and P_m/Q_m spaces with Chapter 1. Numlib.LinearAlgebra.Matrix.SaddlePoint, BlockSolve and SchurComplement already handle algebraic blocks. New backbone should express macroelements and connectivity, mixed velocity/pressure assembly, and facet jump and projection stabilization.'
 
 [[node]]
 id = 'mixedStokesGalerkin'
-kind = 'definition'
-desc = 'Choose X₀ʰ⊆H_E₀¹, affine velocity lift plus X₀ʰ and pressure Mʰ⊆L². Restrict both weak equations to these tests. Include nodal essential coefficients and the mean-zero or full pressure convention.'
 source = 'elman2014finite, §3.3, (3.29)–(3.32)'
-deps = ["isWeakStokesSolution"]
 
 [[node]]
 id = 'mixedStokesIffBlockMatrix'
-kind = 'theorem'
-desc = 'The discrete problem is (A Bᵀ; B 0)(U,P)=(F,G), with Aᵢⱼ=(∇φⱼ,∇φᵢ), Bₖⱼ=−(ψₖ,div φⱼ), F=traction/load minus the stiffness lift and G=−B applied to the lift. Componentwise velocity bases give d copies of scalar A and B_x,B_y (and B_z in 3D).'
 source = 'elman2014finite, §3.3, (3.33)–(3.42)'
-deps = ["mixedStokesGalerkin"]
 
 [[node]]
 id = 'discretePressureKernel'
-kind = 'definition'
-desc = 'Define Nʰ as pressures annihilating all discrete divergences. Its coefficient image is ker Bᵀ. With A SPD the full homogeneous kernel consists of zero velocities and such pressures. Divergence theorem places constants in Nʰ for full Dirichlet conditions; distinguish additional spurious modes.'
 source = 'elman2014finite, §3.3, (3.43)–(3.48)'
-deps = ["mixedStokesIffBlockMatrix"]
 
 [[node]]
 id = 'discreteFluxCompatibility'
-kind = 'theorem'
-desc = 'With all-essential velocity and constants in Mʰ, the interpolation of the prescribed trace must have zero net flux. A nonzero interpolated flux makes the system inconsistent. Positive discrete inf-sup on mean-zero pressures implies the only pressure null mode is constant.'
 source = 'elman2014finite, §3.3, (3.49)–(3.50)'
-deps = ["discretePressureKernel"]
+
+[[node]]
+id = 'mixedStokes_velocity_trace'
+source = 'elman2014finite, §3.3, (3.29)–(3.30)'
+
+[[node]]
+id = 'stokesVelocityForm_single'
+source = 'elman2014finite, §3.3, (3.36)'
+
+[[node]]
+id = 'stokesDivergence_single'
+source = 'elman2014finite, §3.3, (3.37)–(3.38)'
+
+[[node]]
+id = 'mixedStokesStiffness_posDef'
+source = 'elman2014finite, §3.3, (3.35)–(3.36)'
+
+[[node]]
+id = 'discretePressureKernel_iff_transpose_mulVec'
+source = 'elman2014finite, §3.3, (3.43)–(3.44)'
+
+[[node]]
+id = 'mixedStokes_homogeneousKernel'
+source = 'elman2014finite, §3.3, (3.43)–(3.44)'
+
+[[node]]
+id = 'discretePressureKernel_mem_one'
+source = 'elman2014finite, §3.3, (3.45)–(3.48)'
+
+[[node]]
+id = 'discretePressureKernel_eq_span_constant'
+source = 'elman2014finite, §3.3, (3.44)–(3.48)'
+
+[[node]]
+id = 'discreteEssentialFluxCompatibility'
+source = 'elman2014finite, §3.3, (3.49)–(3.50)'
+
+[[node]]
+id = 'stokesNodalEssentialLift'
+kind = 'definition'
+desc = 'Construct the essential lift from the boundary nodes of the conforming velocity mesh and identify its trace with the interpolated boundary data.'
+source = 'elman2014finite, §3.3, (3.29)–(3.30), (3.49)–(3.50)'
+deps = ['mixedStokesGalerkin']
 
 [[node]]
 id = 'macroelementStability'

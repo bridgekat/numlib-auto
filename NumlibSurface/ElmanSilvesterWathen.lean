@@ -10,6 +10,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
@@ -36,7 +37,8 @@ and local simplex elements, and Galerkin error estimates.
 Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
 Chebyshev error bound, followed by the preconditioned method and stationary splittings.
 Chapter 3 gives the weak Stokes formulation, its saddle-point characterization,
-and uniqueness under coercivity and the inf–sup condition.
+and uniqueness under coercivity and the inf–sup condition. It derives the mixed Galerkin
+matrix, identifies the discrete pressure kernel, and proves the essential flux condition.
 Chapter 5 gives
 the continuous Poisson control problem and the data of its four reference examples.
 Chapter 6 gives coercivity and continuity definitions and the bounded weak forms for
@@ -57,6 +59,7 @@ comparison of physical GMRES iterates.
 | §2.1 The conjugate gradient method | `Chapter02.Section01` | Algorithm 2.1 and CG bounds |
 | §2.2 Preconditioning | `Chapter02.Section02` | PCG and stationary iteration |
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
+| §3.3 Mixed Galerkin approximation | `Chapter03.Section03` | Saddle matrix, pressure kernel, flux |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
