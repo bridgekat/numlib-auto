@@ -12,6 +12,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section03
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
@@ -65,6 +66,8 @@ Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
 Chebyshev error bound, followed by the preconditioned method and stationary splittings.
 The singular-system analysis gives the compatible range solve, the
 CG and PCG estimates, and Neumann coefficient and mass-weighted normalization.
+The Lanczos compression and exact-arithmetic MINRES proofs give Algorithm 2.4,
+residual optimality, spectral bounds, and convergence by the grade for compatible data.
 The geometric multigrid section gives two-grid correction and conditional energy contraction,
 V- and W-cycle recursions, nested iteration, and a square-grid Jacobi smoothing bound.
 The algebraic construction gives the first-level strength graph, coarsening pass,
@@ -122,6 +125,7 @@ laterally heated equilibrium.
 | §2.1 The conjugate gradient method | `Chapter02.Section01` | Algorithm 2.1 and CG bounds |
 | §2.2 Preconditioning | `Chapter02.Section02` | PCG and stationary iteration |
 | §2.3 Singular systems | `Chapter02.Section03` | Compatible range solve, CG, and PCG |
+| §2.4 Lanczos and MINRES | `Chapter02.Section04` | Short recurrence and spectral bounds |
 | §2.5 Multigrid | `Chapter02.Section05` | Galerkin correction, cycles, and smoothing |
 | §3.1 Reference problems | `Chapter03.Section01` | Classical equations, flux, reference flows |
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
@@ -279,7 +283,8 @@ laterally heated equilibrium.
   minimum and the sharp mesh-dependent stopping budget are pending. Algorithm 2.3,
   incomplete factorizations, domain decomposition, and the converse and condition-number
   clauses of Remark 2.5 are pending. The stationary quotient-spectrum criterion,
-  §2.4, mesh-uniform multigrid approximation and convergence, and automatic algebraic
+  the remaining CG breakdown and MINRES implementation details, mesh-uniform
+  multigrid approximation and convergence, and automatic algebraic
   multigrid recursion and coverage repair are also pending.
 * **Chapter 3.** The general stream-function and corner results, the weak transfer
   from the broader §3.1 solution class, concrete mesh-pair stability, geometric rates, stabilized
