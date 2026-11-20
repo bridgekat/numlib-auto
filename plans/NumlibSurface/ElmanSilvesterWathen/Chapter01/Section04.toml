@@ -1,22 +1,15 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
-desc = 'Reuse Numlib.Variational.Galerkin for Gram matrices, Mathlib change of variables and Numlib.Approximation.TriangleQuadrature and Quadrature.exists_gauss for rules. The book stores J transposed relative to the usual derivative matrix. Use signed determinant in the inverse and absolute determinant in integration. The shared element assembly abstraction is a finite sum of scatter maps.'
 
 [[node]]
 id = 'poissonElementData'
-kind = 'definition'
-desc = 'Define reference and local nodal bases, local coefficient restrictions, Aᵀᵢⱼ=∫T∇ψᵢ·∇ψⱼ and Fᵀᵢ=∫T fψᵢ+∫Γ_N∩∂T g_Nψᵢ. Integrals decompose on the mesh with overlaps null.'
 source = 'elman2014finite, §1.4, (1.29)–(1.33)'
 
 [[node]]
 id = 'triangleElementJacobian'
-kind = 'theorem'
-desc = 'The reference triangle with corners (0,0),(1,0),(0,1) has barycentric basis (1−ξ−η,ξ,η). Show the affine map formula, det J=2 area for positive orientation, gradient chain rule, explicit inverse entries, and stiffness via weighted product of transformed gradients.'
 source = 'elman2014finite, §1.4.1, (1.34)–(1.45)'
 
 [[node]]
 id = 'triangleElementQuadrature'
-kind = 'theorem'
-desc = 'P₁ stiffness integrands on affine triangles are constant and P₂ stiffness integrands quadratic. A degree-exact reference rule integrates them exactly. Local loads need the stated polynomial degree of f for exactness.'
 source = 'elman2014finite, §1.4.1'
 
 [[node]]
@@ -33,7 +26,42 @@ source = 'elman2014finite, §1.4.2, (1.52)'
 
 [[node]]
 id = 'assemblePoissonGalerkin'
-kind = 'theorem'
-desc = 'With R_T extracting local coefficients, full A=Σ R_Tᵀ A_T R_T and F=Σ R_Tᵀ F_T, using the element connectivity array. Essential elimination restricts the free block and subtracts the free–essential block applied to the prescribed coefficients. Nonoverlapping supports yield zero entries.'
 source = 'elman2014finite, §1.4.3'
-deps = ["poissonElementData"]
+
+[[node]]
+id = 'poissonEssentialElimination'
+source = 'elman2014finite, §1.4, (1.33)'
+
+[[node]]
+id = 'triangleJacobian_inv'
+source = 'elman2014finite, §1.4.1, (1.42)–(1.44)'
+
+[[node]]
+id = 'triangleJacobian_area'
+source = 'elman2014finite, §1.4.1, (1.45)'
+
+[[node]]
+id = 'triangleElementLoadQuadrature'
+source = 'elman2014finite, §1.4.1'
+
+[[node]]
+id = 'triangleP2Stiffness_midpoint'
+source = 'elman2014finite, §1.4.1'
+
+[[node]]
+id = 'triangleVolumeLoadQuadrature'
+source = 'elman2014finite, §1.4.1'
+
+[[node]]
+id = 'triangleNeumannQuadrature'
+kind = 'theorem'
+desc = 'Give a degree-exact mapped Neumann load rule on straight element edges, including the length scaling under parametrization.'
+source = 'elman2014finite, §1.4.1'
+deps = ['poissonElementData']
+
+[[node]]
+id = 'poissonNodalAssemblySupport'
+kind = 'theorem'
+desc = 'Verify the cell and trace support hypotheses and the correspondence of the restricted global nodal family with the local shape functions on a conforming mesh.'
+source = 'elman2014finite, §1.4.3'
+deps = ['assemblePoissonGalerkin']

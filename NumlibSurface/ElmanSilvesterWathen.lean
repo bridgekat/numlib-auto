@@ -6,6 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Introduction
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
@@ -34,7 +35,8 @@ and particle acceleration. Chapter 1 contains the classical boundary equations, 
 L-shaped reference domains, and the rational harmonic solution on the square. It also
 gives continuous and discrete Neumann compatibility and uniqueness, the mixed-boundary
 weak formulation and its classical converse under closure regularity, tensor-product
-and local simplex elements, and Galerkin error estimates. The mixed weak Poisson problem
+and local simplex elements, element assembly, affine triangle quadrature, and Galerkin
+error estimates. The mixed weak Poisson problem
 has a unique solution with an admissible lift and a positive-measure essential part
 when the Sobolev inclusion is compact.
 Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
@@ -59,6 +61,7 @@ comparison of physical GMRES iterates.
 | §1.1 Reference problems | `Chapter01.Section01` | Poisson conditions, square solution |
 | §1.2 Weak formulation | `Chapter01.Section02` | Green’s identity and trace spaces |
 | §1.3 Galerkin finite elements | `Chapter01.Section03` | Assembly, tensor and simplex elements |
+| §1.4 Implementation | `Chapter01.Section04` | Element scatter, affine triangle quadrature |
 | §1.5 Error theory | `Chapter01.Section05` | Sobolev norms, mixed coercivity, Galerkin error |
 | §2.1 The conjugate gradient method | `Chapter02.Section01` | Algorithm 2.1 and CG bounds |
 | §2.2 Preconditioning | `Chapter02.Section02` | PCG and stationary iteration |
@@ -95,6 +98,9 @@ comparison of physical GMRES iterates.
   surface measures.
 * **Sections 1.3.2 and 1.3.4** (reading). The tensor polynomial spaces are the spans of
   products. The general element is a linear combination of the monomials listed in the text.
+* **Section 1.4.1** (reading). The triangle gradient transform uses the signed inverse
+  Jacobian. Integration uses the absolute determinant. Exact load quadrature depends on
+  the degree of both the source and the shape function.
 * **Lemma 1.2** (correction). The mixed Poincaré–Friedrichs constant depends on both
   the domain and the essential boundary part. The abstract compact inclusion and trace
   hypotheses are proved for bounded $C^1$ domains and triangulated polygons without slits.
