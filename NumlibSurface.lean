@@ -286,6 +286,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinForms
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinBranch
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinError
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.BranchRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.LinearizedError

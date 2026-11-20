@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "theorem_8_2_fixed_reynolds"
+source = "elman2014finite, Theorem 8.2, estimate (8.55) and local discrete differentiability"
