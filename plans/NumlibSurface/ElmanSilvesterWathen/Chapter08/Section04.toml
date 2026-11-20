@@ -12,14 +12,6 @@ a(u,v)=ν(∇u,∇v), b(v,q)=−(q,div v). On fully homogeneous velocity traces 
 '''
 
 [[node]]
-id = "navierStokesLoad"
-kind = "definition"
-source = 'elman2014finite, Eq. (8.52), corrected via (8.10)'
-desc = '''
-Use ℓ(v)=∫Ω f·v or its continuous dual extension. The PDF prints a boundary integral, which would vanish on all homogeneous tests and does not give the body-force weak problem (8.10).
-'''
-
-[[node]]
 id = "IsEnclosedNavierStokesSolution"
 kind = "definition"
 source = 'elman2014finite, Eqs. (8.53)–(8.54)'

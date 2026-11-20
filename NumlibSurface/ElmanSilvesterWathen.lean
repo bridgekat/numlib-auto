@@ -23,6 +23,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
@@ -63,8 +64,8 @@ and the full and reduced Galerkin optimality systems with their adjoint Schur bl
 Chapter 6 gives the bounded weak convection–diffusion forms, local residual estimators,
 and counterexamples to two printed oscillation claims. Chapter 7 gives GMRES residual
 estimates, exact-arithmetic GMRES, BiCG and BiCGSTAB recurrences, and stationary splittings.
-Chapter 8 gives the
-steady Navier–Stokes and Euler models, their scaling, and reference flows. Chapter 9 gives block
+Chapter 8 gives the steady Navier–Stokes and Euler models, their scaling, the weak
+convection form, and the boundary flux identity for smooth fields. Chapter 9 gives block
 factorizations, spectral bounds, exact-preconditioner iteration counts, and the
 comparison of physical GMRES iterates. The pressure Schur approximations include the exact
 commutator defect and the least-squares formula. The chapter discussion gives Vanka patches
@@ -95,6 +96,7 @@ and the distributive change of variables.
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
+| §8.2 Weak formulation | `Chapter08.Section02` | Mixed weak equations and convection |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
 | §9.2 Schur approximations | `Chapter09.Section02` | Pressure stencils and commutators |
 | Chapter 9 discussion | `Chapter09.Section04` | Vanka patches and distributive relaxation |
@@ -174,6 +176,8 @@ and the distributive change of variables.
 * **Section 8.1** (reading). The classical traction uses continuous closure extensions
   of pressure and the velocity derivative. The step geometry and the conditional
   outlet-pressure theorem are separate from this regular solution class.
+* **Equations (8.10) and (8.52)** (correction). A body force pairs with velocity over
+  the volume. The mixed weak formulation also accepts any continuous momentum load.
 * **Section 9.1 and Problem 9.2** (correction). The exact diagonal and triangular
   preconditioners give upper bounds of three and two GMRES steps. The triangular bound
   is attained exactly when the lower block acts nontrivially on the initial residual.
@@ -203,8 +207,8 @@ and the distributive change of variables.
   mixed-boundary problem, global residual identity, and mesh-wide error estimates are pending.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
   multidirectional sweep estimates, and §7.3 are pending.
-* **Chapter 8.** The step outlet trace regularity, one-sided plate traces, and the weak
-  formulation and approximation results are pending.
+* **Chapter 8.** The step outlet trace regularity, one-sided plate traces, Sobolev
+  convection cancellation, small-data well-posedness, and approximation results are pending.
 * **Chapter 9.** Mesh boundary conditions for the pressure models, the weighted
   least-squares minimization argument, concrete stabilizers, iterative experiments, and
   the inexact nonlinear convergence theory are pending.

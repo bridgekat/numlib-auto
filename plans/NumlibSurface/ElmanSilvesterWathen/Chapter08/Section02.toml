@@ -1,40 +1,20 @@
 namespace = "ElmanSilvesterWathen.Chapter08"
-desc = '''
-Weak formulation, stability and linearization. Reuse Numlib.Analysis.Sobolev.{Space,WeakDeriv,Operators,Embedding,Compactness,Poincare,Zero} and Boundary.{Trace,Divergence,PolygonTrace}; assemble vector components and traces before the PDE surface. Use Chapter 3 pressure quotient/mean-zero representative and divergence inf-sup and Numlib.Variational.LaxMilgram for the frozen coercive problem. Main gaps are the mixed Sobolev trilinear integration-by-parts and weak existence/pressure reconstruction. Distinguish homogeneous velocity tests, the affine solution set, and divergence-free velocities. Apply the viscosity-normalized branch equations only after ℛ=1/ν.
-'''
 
 [[node]]
 id = "essentialVelocitySpace"
-kind = "definition"
 source = 'elman2014finite, Eq. (8.8)'
-desc = '''
-Set of u∈H¹(Ω)^d with trace w on ΓD. For nonzero w use a fixed lifting and its affine translate.
-'''
 
 [[node]]
 id = "homogeneousVelocitySpace"
-kind = "definition"
 source = 'elman2014finite, Eq. (8.9)'
-desc = '''
-Closed linear test subspace of H¹(Ω)^d with zero trace on ΓD.
-'''
 
 [[node]]
 id = "navierStokesConvection"
-kind = "definition"
 source = 'elman2014finite, Eq. (8.12)'
-desc = '''
-c(z;u,v)=∫Ω ((z·∇)u)·v. Define on ambient H¹ triples on a bounded Sobolev extension domain in d=2,3, so affine trial velocities are allowed. Use L⁴×L²×L⁴ Hölder.
-'''
 
 [[node]]
 id = "IsWeakNavierStokes"
-kind = "definition"
 source = 'elman2014finite, Eqs. (8.10)–(8.11)'
-desc = '''
-For u in the affine velocity space and p∈L², require ν(∇u,∇v)+c(u;u,v)−(p,div v)=(f,v) for all homogeneous v, and (q,div u)=0 for all q∈L². Full Dirichlet on a connected Ω permits the pressure quotient by constants.
-'''
-deps = ["essentialVelocitySpace", "homogeneousVelocitySpace", "navierStokesConvection"]
 
 [[node]]
 id = "isWeakNavierStokes_of_strong"
@@ -47,39 +27,36 @@ deps = ["IsSteadyNavierStokes", "IsWeakNavierStokes"]
 
 [[node]]
 id = "solenoidalVelocitySpace"
-kind = "definition"
 source = 'elman2014finite, Eq. (8.13)'
-desc = '''
-V_E0 is the kernel of weak div in the homogeneous velocity space.
-'''
-deps = ["homogeneousVelocitySpace"]
 
 [[node]]
 id = "frozenConvectionDiffusionForm"
-kind = "definition"
 source = 'elman2014finite, Eq. (8.14)'
-desc = '''
-For fixed z in V_E0 define a_z(u,v)=ν(∇u,∇v)+c(z;u,v) on that same space.
-'''
-deps = ["solenoidalVelocitySpace", "navierStokesConvection"]
 
 [[node]]
 id = "convection_green"
+source = 'elman2014finite, Problem 8.2 and Eq. (8.15)'
+
+[[node]]
+id = "classicalConvection_skew"
+source = 'elman2014finite, Problem 8.2'
+
+[[node]]
+id = "navierStokesConvection_eq_classical"
+source = 'elman2014finite, Eq. (8.12)'
+
+[[node]]
+id = "navierStokesConvection_green_sobolev"
 kind = "theorem"
 source = 'elman2014finite, Problem 8.2 and Eq. (8.15)'
 desc = '''
-With sufficient smoothness for Green, c(z;u,v)+c(z;v,u)=−∫Ω(u·v)div z+∫∂Ω(u·v)(z·n). Extend by trace/density where the terms are defined. For div z=0 and at least one of z·n, u or v zero on the full boundary, conclude skew-symmetry and a_z(u,u)=ν‖∇u‖² for full Dirichlet u.
+Extend the classical flux identity to H¹ triples with compatible smooth approximation and trace-space control of the triple boundary product. In the full homogeneous Dirichlet case prove vanishing flux by density with a zero-trace slot, then deduce the frozen energy identity. Mixed essential traces can leave a natural-boundary flux.
 '''
-deps = ["frozenConvectionDiffusionForm"]
+deps = ["convection_green", "navierStokesConvection_eq_classical", "frozenConvectionDiffusionForm"]
 
 [[node]]
 id = "equation_8_16"
-kind = "theorem"
 source = 'elman2014finite, Eq. (8.16)'
-desc = '''
-On a bounded Lipschitz domain of dimension 2 or 3, with full Dirichlet homogeneous triples (or a Poincaré inequality on each slot), |c(z;u,v)|≤Γ‖∇z‖₂‖∇u‖₂‖∇v‖₂ for some Γ>0 from Sobolev embedding and Poincaré. Derive on solenoidal triples by restriction.
-'''
-deps = ["navierStokesConvection"]
 
 [[node]]
 id = "solenoidalForceNorm"
@@ -106,7 +83,7 @@ source = 'elman2014finite, §8.2, text preceding (8.13)'
 desc = '''
 On a connected bounded Lipschitz Ω⊂ℝᵈ, d=2,3, with homogeneous full Dirichlet data, ν>0 and continuous forcing on H¹₀, obtain a weak solution with ‖∇u‖≤‖f‖*/ν and pressure normalized. Use coercive frozen Galerkin or Brouwer and compact H¹₀→L⁴, then continuous divergence inf-sup for pressure.
 '''
-deps = ["IsWeakNavierStokes", "solenoidalForceNorm", "convection_green", "equation_8_16"]
+deps = ["IsWeakNavierStokes", "solenoidalForceNorm", "navierStokesConvection_green_sobolev", "equation_8_16"]
 
 [[node]]
 id = "equation_8_17"
@@ -119,21 +96,11 @@ deps = ["exists_weakNavierStokes_enclosed", "optimalConvectionConstant"]
 
 [[node]]
 id = "convectionDifference"
-kind = "definition"
 source = 'elman2014finite, Eq. (8.21)'
-desc = '''
-D(u,e,v)=c(u+e;u+e,v)−c(u;u,v).
-'''
-deps = ["navierStokesConvection"]
 
 [[node]]
 id = "equation_8_21"
-kind = "theorem"
 source = 'elman2014finite, Eq. (8.21)'
-desc = '''
-Trilinearity gives D(u,e,v)=c(e;e,v)+c(e;u,v)+c(u;e,v).
-'''
-deps = ["convectionDifference"]
 
 [[node]]
 id = "IsNavierStokesPerturbation"
@@ -186,7 +153,7 @@ source = 'elman2014finite, Eqs. (8.23)–(8.25)'
 desc = '''
 For full Dirichlet and a time-differentiable perturbation permitting self-testing, use v=δu, q=δp (and q=div δu for the divergence constraint), L² norm differentiation and skew-symmetry to derive K′/2=c(δu;δu,u)−ν‖∇δu‖².
 '''
-deps = ["IsNavierStokesPerturbation", "perturbationEnergy", "convection_green", "equation_8_21"]
+deps = ["IsNavierStokesPerturbation", "perturbationEnergy", "navierStokesConvection_green_sobolev", "equation_8_21"]
 
 [[node]]
 id = "equation_8_28"
@@ -294,7 +261,7 @@ source = 'elman2014finite, §8.2.2, closing paragraph'
 desc = '''
 For zero full Dirichlet and (8.17), Picard converges from any solenoidal initial H¹₀ velocity to the unique weak pair modulo constants. A general initial wind is allowed provided its first Oseen solve is well posed; the resulting iterate is solenoidal. The printed arbitrary-initial-velocity assertion suppresses this first-solve issue because non-solenoidal convection need not be skew. The strict-smallness contraction factor is Γ*‖f‖*/ν². At threshold, when solution energy saturates, the force is the Riesz functional ν(∇u,∇·); use the Oseen energy identity to exclude equality in the skew bilinear norm bound for nonzero error, and compactness of H¹₀→L⁴ to turn strict decrease into convergence.
 '''
-deps = ["equation_8_17", "picardCorrection_iff_oseen", "convection_green"]
+deps = ["equation_8_17", "picardCorrection_iff_oseen", "navierStokesConvection_green_sobolev"]
 
 [[node]]
 id = "navierStokesSkewConvection"
@@ -303,7 +270,7 @@ source = 'elman2014finite, Chapter 8 discussion, skew-symmetric formulation'
 desc = '''
 Use c_skew(z;u,v)=c(z;u,v)+(1/2)∫Ω (div z)(u·v). Under full homogeneous velocity test traces it is skew in u,v, even when the discrete wind has only weak zero divergence. Its assembled convection matrix is skew-symmetric. For pointwise solenoidal solutions the modification vanishes, so the continuum equations agree.
 '''
-deps = ["convection_green"]
+deps = ["navierStokesConvection_green_sobolev"]
 
 [[node]]
 id = "navierStokesContinuation"
@@ -313,3 +280,11 @@ desc = '''
 Use an earlier branch solution at ℛ₀ as a Newton seed at nearby ℛ. At a simple fold, augment the residual by a scalar tangent-hyperplane condition on the combined parameter and unknown for pseudo-arclength continuation. State the local regularity of the augmented system only under simple kernel, range transversality and nondegenerate fold hypotheses.
 '''
 deps = ["IsNonsingularNavierStokesBranch", "IsNavierStokesNewtonCorrection"]
+
+[[node]]
+id = 'navierStokesLoad'
+source = 'elman2014finite, (8.10), corrected body-force integral in (8.52)'
+
+[[node]]
+id = 'IsWeakNavierStokesForLoad'
+source = 'elman2014finite, (8.10)–(8.11), (8.52)'
