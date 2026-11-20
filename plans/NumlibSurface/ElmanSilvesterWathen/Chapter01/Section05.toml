@@ -349,3 +349,11 @@ source = 'elman2014finite, Proposition 1.16, global planar P₁ volume norm'
 [[node]]
 id = 'poissonP1FreeNodalSpace_le_traceKer'
 source = 'elman2014finite, (1.17)–(1.18), homogeneous P₁ trace'
+
+[[node]]
+id = 'poissonRectangle_interpolation_L2_le'
+source = 'elman2014finite, Theorem 6.4, local rectangular Q₁ volume interpolation'
+
+[[node]]
+id = 'poissonQ1Interpolation_L2_le'
+source = 'elman2014finite, Theorem 6.4, assembled rectangular Q₁ volume interpolation'

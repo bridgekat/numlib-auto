@@ -12,10 +12,11 @@ import Mathlib.MeasureTheory.Integral.Average
 # Convection–diffusion error estimates and residuals
 
 Section 6.4.1 of [elman2014finite] gives the Galerkin gradient best-approximation
-bound and the mesh Péclet estimate for conforming triangular $P_1$ discretizations.
-The comparison energy retains the natural outflow convection flux. The triangular
-estimate uses a trace-compatible affine lift, a minimum-angle bound, and the
-gradient and volume interpolation estimates.
+bound and the mesh Péclet estimate for conforming triangular $P_1$ and fitted
+rectangular $Q_1$ discretizations. The comparison energy retains the natural
+outflow convection flux. The gradient bound uses the minimum angle of the triangles
+or the maximum aspect ratio of the rectangles. Both estimates use an exact discrete
+essential lift and closure-continuous nodal interpolation.
 
 The volume residual, outward diffusive flux residuals, and local correction problem of
 §6.4.2 of [elman2014finite] give a gradient estimator and a cell oscillation term.
@@ -41,8 +42,7 @@ and edge loads give conditional reliability with an explicit coarse-test defect.
 
 ## Not formalized
 
-* The rectangular $Q_1$ case of Theorem 6.4 and the streamline diffusion
-  a priori estimate remain open.
+* The streamline diffusion a priori estimate remains open.
 * Rectangular-mesh residual localization, mesh-uniform coarse and correction-space
   stability, the streamline diffusion bound for the coarse-test defect, and
   patch efficiency remain open.
@@ -1081,6 +1081,75 @@ theorem theorem_6_4_triangularP1 :
     (hgrad mesh u v hv hc θ hθ hθ' hangle) (hL2 mesh u v hv hc)
 
 end TriangularGalerkinError
+
+section RectangularGalerkinError
+
+open Chapter01
+
+set_option maxHeartbeats 850000 in
+-- The rectangular nodal, trace, and Sobolev restriction types elaborate together.
+/-- **Theorem 6.4** of [elman2014finite], on fitted rectangular $Q_1$ meshes.
+The Dirichlet lift has the exact essential trace. The aspect-ratio bound
+enters the gradient interpolation estimate, while the volume estimate is
+independent of the aspect ratio. -/
+theorem theorem_6_4_rectangularQ1 :
+    ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∃ C₁ : ℝ, 0 ≤ C₁ ∧
+      ∀ {Ω : Opens V} {I : Type*} [Fintype I] [Nonempty I]
+        (M : PoissonRectangleQ1Mesh Ω I) (hI : M.triangulation.InteriorEdgesSubset)
+        (sides : Finset (I × Fin 4)), M.AreBoundarySides sides →
+        IsSobolevExtensionDomainAll 2 Ω → SobolevEuclidean.HasSmoothDensity 2 2 Ω →
+        ∀ β : ℝ, 0 ≤ β → (∀ i, (M.cells i).aspect ≤ β) →
+        ∀ {W : V → V} (hW₀ : ContinuousOn W (closure (Ω : Set V))),
+          ContDiffOnClosure ℝ 1 W (Ω : Set V) → EuclideanSpace.div W =ᵐ[μ[Ω]] 0 →
+        let ΓD := M.essentialSides sides
+        let ΓN := frontier (Ω : Set V) \ ΓD
+        let F := M.triangulation.traceFamily hI
+        let w := closureWindLp M.triangulation.boundaryData hW₀
+        let S := M.q1TestSpace F sides
+        (∀ᵐ x ∂M.triangulation.boundaryData.σ,
+          ⟪W x, M.triangulation.boundaryData.ν x⟫_ℝ < 0 → x ∈ ΓD) →
+        ∀ {ε : ℝ}, 0 < ε →
+        ∀ (gD : Lp ℝ 2 (M.triangulation.boundaryData.σ.restrict ΓD))
+          (gN : Lp ℝ 2 (M.triangulation.boundaryData.σ.restrict ΓN)) (f : L²[Ω])
+          (g : V → ℝ) (u : SobolevEuclidean 2 2 2 Ω) (uh : H[Ω]),
+        ContinuousOn g ΓD →
+        (gD : V → ℝ) =ᵐ[M.triangulation.boundaryData.σ.restrict ΓD] g →
+        poissonBoundaryTrace F ΓD (M.q1EssentialLift g) = gD →
+        IsWeakConvectionDiffusionSolution Ω F ΓD ε w gD gN f (poissonH2ToH1 u) →
+        IsConvectionDiffusionGalerkin (convectionDiffusionForm Ω ε w)
+          (convectionDiffusionLoad Ω ε (poissonBoundaryTrace F ΓN) f gN) S (M.q1EssentialLift g) uh →
+        gradNorm (poissonH2ToH1 u - uh) ≤
+          max C₀ (C₁ * β) * (1 + M.meshSize * ‖w‖ / ε) *
+            M.meshSize * Real.sqrt (poissonHessianSq u) := by
+  obtain ⟨C₀, hC₀, hL2⟩ := poissonQ1Interpolation_L2_le
+  obtain ⟨C₁, hC₁, hgrad⟩ := poissonQ1Interpolation_gradNorm_le
+  refine ⟨C₀, hC₀, C₁, hC₁, ?_⟩
+  intro Ω I _ _ M hI sides hs hExt hd β hβ hasp W hW₀ hW hdiv
+    ΓD ΓN F w S hin ε hε gD gN f g u uh hcg hdata hlift hu huh
+  obtain ⟨v, hv, hcv⟩ := exists_poissonH2_continuous_representative hExt
+    M.triangulation.isBounded u
+  let iv := M.q1Interp v
+  have hsize : 0 ≤ M.meshSize := by
+    obtain ⟨i⟩ := (inferInstance : Nonempty I)
+    exact ((M.cells i).width_pos.le.trans (le_max_left _ _)).trans (M.size_le_meshSize i)
+  have htrace : poissonBoundaryTrace F ΓD (poissonH2ToH1 u) = gD := hu.1
+  have hagree := M.agreeOnSideVertices_of_trace hI sides hs (poissonH2ToH1 u)
+    hv hcv hcg (htrace.symm ▸ hdata)
+  have htrial : iv - M.q1EssentialLift g ∈ S := M.q1Interp_mem_trial F sides hagree
+  have hfree : S ≤ (poissonBoundaryTrace F ΓD).ker := inf_le_right
+  have hΓ := M.measurableSet_essentialSides sides
+  exact convectionDiffusionGalerkin_hessianBound_of_approximation F hd hW₀ hW hdiv hΓ rfl
+    hfree hlift
+    (show IsWeakConvectionDiffusionSolutionForForm Ω (poissonBoundaryTrace F ΓD) gD _
+      (convectionDiffusionLoad Ω ε (poissonBoundaryTrace F ΓN) f gN) (poissonH2ToH1 u) from hu)
+    huh (normalWind_nonneg_neumann_of_inflow hΓ hin) hε iv htrial
+    hsize (Real.sqrt_nonneg _)
+    (hgrad M.toPoissonRectanglePartition u v hv hcv iv (M.fn_q1Interp_on_cell v)
+      β M.meshSize hβ hsize hasp M.size_le_meshSize)
+    (hL2 M.toPoissonRectanglePartition u v hv hcv iv (M.fn_q1Interp_on_cell v)
+      M.meshSize M.size_le_meshSize)
+
+end RectangularGalerkinError
 
 section MeshReliability
 

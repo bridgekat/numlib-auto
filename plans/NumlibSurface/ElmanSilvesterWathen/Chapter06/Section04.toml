@@ -42,19 +42,9 @@ source = 'elman2014finite, Theorem 6.4, (6.48)–(6.49), conforming triangular P
 
 [[node]]
 id = "theorem_6_4_rectangularQ1"
-kind = "theorem"
-source = 'elman2014finite, Theorem 6.4, shape-regular rectangular Q₁'
-desc = '''
-Construct the global rectangular Q₁ carrier and trace-compatible interpolant for the common essential data. Prove its uniform gradient and volume interpolation rates using an explicit aspect-ratio bound, then apply the proved comparison estimate.
-'''
-deps = ["convectionDiffusionGalerkin_hessianBound_of_approximation"]
+source = 'elman2014finite, Theorem 6.4, (6.48)–(6.49), fitted rectangular Q₁'
 
-[[node]]
-id = "theorem_6_4"
-kind = "theorem"
-source = 'elman2014finite, Theorem 6.4, (6.48)–(6.49)'
-desc = 'State the convection–diffusion gradient error bound for both fitted triangular P₁ and rectangular Q₁ families under admissible essential interpolation.'
-deps = ["theorem_6_4_triangularP1", "theorem_6_4_rectangularQ1"]
+
 
 [[node]]
 id = "remark_6_5"
@@ -65,7 +55,7 @@ elman2014finite, Remark 6.5
 desc = '''
 For h‖w‖∞/ε≤1 and solutions with uniformly bounded H² seminorm, (6.48) yields uniform O(h) gradient error. For (6.7), ∂yyu contains ε⁻²exp((y−1)/ε) and its L² norm grows on cells containing a strip of layer width comparable to ε and nonzero tangential extent.
 '''
-deps = ["theorem_6_4"]
+deps = ["theorem_6_4_triangularP1", "theorem_6_4_rectangularQ1"]
 
 [[node]]
 id = "uniformStreamlineDiffusionParameter"
@@ -120,7 +110,7 @@ elman2014finite, Remark 6.8
 desc = '''
 For normalized wind, in the convection range with δ comparable to h, the Galerkin gradient estimate scales as Pe_h h, and the SD streamline and crosswind estimates as h and Pe_h^(1/2)h, respectively, all multiplied by ‖D²u‖.
 '''
-deps = ["theorem_6_4", "remark_6_7"]
+deps = ["theorem_6_4_triangularP1", "theorem_6_4_rectangularQ1", "remark_6_7"]
 
 [[node]]
 id = "shishkinTransition"
