@@ -89,18 +89,64 @@ id = 'equation_5_13'
 source = 'elman2014finite, equation (5.13)'
 
 [[node]]
-id = 'problem_5_1'
-kind = 'theorem'
+id = 'neumannControl_weak_state'
+source = 'elman2014finite, Problems 5.1–5.2 and Eq. (1.10)'
+
+[[node]]
+id = 'neumannControl_weak_compatibility'
+source = 'elman2014finite, Problems 5.1–5.2 and Eq. (1.25)'
+
+[[node]]
+id = 'NeumannControlData'
+source = 'elman2014finite, Problems 5.1–5.2, conforming Galerkin data'
+
+[[node]]
+id = 'distributedNeumannControl'
 source = 'elman2014finite, Problem 5.1'
-desc = '''For the Neumann state equation use all H¹ Galerkin tests, including constants, and load g_i=(g,φ_i)_∂Ω. Derive (5.8) with the Neumann stiffness and this load. Testing by 1 gives ∫Ωu+∫∂Ωg=0. State constants remain optimization variables. Require feasibility, for instance a control space containing constants, and positive definite mass blocks with β>0 for uniqueness of the primal minimizer.'''
-deps = ["equation_5_8"]
+
+[[node]]
+id = 'boundaryNeumannControl'
+source = 'elman2014finite, Problem 5.2'
+
+[[node]]
+id = 'NeumannControlData.isState_iff'
+source = 'elman2014finite, Problems 5.1–5.2, Eq. (5.4)'
+
+[[node]]
+id = 'NeumannControlData.isKKT_iff'
+source = 'elman2014finite, Problems 5.1–5.2, Eq. (5.8)'
+
+[[node]]
+id = 'poissonControlKKT_exists_of_feasible'
+source = 'elman2014finite, Problems 5.1–5.2, Eq. (5.8)'
+
+[[node]]
+id = 'poissonControlKKT_primal_minimizer_iff'
+source = 'elman2014finite, Problems 5.1–5.2, Eq. (5.8)'
+
+[[node]]
+id = 'NeumannControlData.primalMinimizer_iff'
+source = 'elman2014finite, Problems 5.1–5.2, Eq. (5.8)'
+
+[[node]]
+id = 'NeumannControlData.existsUnique_primal_of_feasible'
+source = 'elman2014finite, Problems 5.1–5.2'
+
+[[node]]
+id = 'problem_5_1'
+source = 'elman2014finite, Problem 5.1'
+
+[[node]]
+id = 'problem_5_1_compatibility'
+source = 'elman2014finite, Problem 5.1 and Eq. (1.25)'
 
 [[node]]
 id = 'problem_5_2'
-kind = 'theorem'
 source = 'elman2014finite, Problem 5.2'
-desc = '''For given source u and Neumann boundary control g, assemble Q on the state space, Q̂ on the boundary control space and Q̃_ij=(ψ_j,trace φ_i)_∂Ω, with state load (u,φ_i)_Ω. Derive (5.8) with those blocks and compatibility ∫∂Ωg+∫Ωu=0 if constants are tested. Require a feasible system for the minimizer characterization.'''
-deps = ["equation_5_8"]
+
+[[node]]
+id = 'problem_5_2_compatibility'
+source = 'elman2014finite, Problem 5.2 and Eq. (1.25)'
 
 [[node]]
 id = 'galerkin_gradient_iff'

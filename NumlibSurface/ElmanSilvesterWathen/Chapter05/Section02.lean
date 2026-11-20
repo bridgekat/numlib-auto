@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.DirectFactorization
 import Numlib.LinearAlgebra.Matrix.SchurComplement
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 
@@ -17,6 +18,8 @@ tracking objective and the weak Dirichlet state equation [elman2014finite].
 The weak optimality equations follow from feasible variations and yield the same
 coefficient system under Galerkin testing. In the equal-mass case the squared
 discrete inf–sup constant is the minimum Schur Rayleigh quotient.
+Problems 5.1 and 5.2 use a full conforming Neumann space and treat the state
+constant as a variable in the tracking objective.
 
 ## Deviations from the source
 
@@ -27,7 +30,7 @@ discrete inf–sup constant is the minimum Schur Rayleigh quotient.
 
 * The $h^{-2}$ conditioning bound uses a coefficient mass upper bound and a
   stiffness witness. Their verification for concrete planar nodal families
-  and the two Neumann control variants remain pending.
+  remain pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter05
@@ -1107,6 +1110,409 @@ theorem poissonControlKKT_indefinite [DecidableEq ι] [Nonempty ι]
         _ = -(d + 1) := div_mul_cancel₀ _ hden
     rw [hterm]
     linarith
+
+/-- A feasible equality-constrained quadratic problem with positive definite mass
+blocks and positive regularization admits a solution of (5.8). Redundant constraint
+rows are allowed. -/
+theorem poissonControlKKT_exists_of_feasible
+    {Q : Matrix ι ι ℝ} {R : Matrix κ κ ℝ} {A : Matrix ι ι ℝ} {C : Matrix ι κ ℝ}
+    {b g : ι → ℝ} {β : ℝ} (hQ : Q.PosDef) (hR : R.PosDef) (hβ : 0 < β)
+    (hfeas : ∃ (y : ι → ℝ) (c : κ → ℝ), A *ᵥ y - C *ᵥ c = g) :
+    ∃ (y : ι → ℝ) (c : κ → ℝ) (p : ι → ℝ),
+      poissonControlKKT Q R A C β *ᵥ Sum.elim (Sum.elim y c) p =
+        Sum.elim (Sum.elim (-b) (0 : κ → ℝ)) g := by
+  classical
+  let K := poissonControlKKT Q R A C β
+  let L := K.toEuclideanLin
+  let rhs := Sum.elim (Sum.elim (-b) (0 : κ → ℝ)) g
+  have hsymM : Kᵀ = K := poissonControlKKT_transpose
+    (by simpa only [conjTranspose_eq_transpose_of_trivial] using hQ.isHermitian.eq)
+    (by simpa only [conjTranspose_eq_transpose_of_trivial] using hR.isHermitian.eq) A C β
+  have hsym : L.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr (by
+    change Kᴴ = K
+    rwa [conjTranspose_eq_transpose_of_trivial])
+  have hrange : L.kerᗮ = L.range := by rw [LinearMap.orthogonal_ker, hsym.adjoint_eq]
+  have hmem : WithLp.toLp 2 rhs ∈ L.range := by
+    rw [← hrange, Submodule.mem_orthogonal]
+    intro x hx
+    let y : ι → ℝ := fun i => x (.inl (.inl i))
+    let c : κ → ℝ := fun j => x (.inl (.inr j))
+    let p : ι → ℝ := fun i => x (.inr i)
+    have hsplit : WithLp.ofLp x = Sum.elim (Sum.elim y c) p := by
+      funext i
+      rcases i with (i | j) | i <;> rfl
+    rw [LinearMap.mem_ker, Matrix.toEuclideanLin_apply, WithLp.toLp_eq_zero, hsplit] at hx
+    have hz : Sum.elim (Sum.elim (-(0 : ι → ℝ)) (0 : κ → ℝ)) (0 : ι → ℝ) = 0 := by
+      funext i
+      rcases i with (i | j) | i <;> simp
+    obtain ⟨hy, hc, hp⟩ := (equation_5_8 Q R A C 0 0 β y c p).mp (hx.trans hz.symm)
+    have hAy := congrArg (fun v => y ⬝ᵥ v) hy
+    have hCc := congrArg (fun v => c ⬝ᵥ v) hc
+    have hcon := congrArg (fun v => p ⬝ᵥ v) hp
+    simp only [neg_zero, dotProduct_add, dotProduct_sub, dotProduct_smul, smul_eq_mul,
+      dotProduct_zero, dotProduct_transpose_mulVec] at hAy hCc hcon
+    have he : y ⬝ᵥ (Q *ᵥ y) + β * (c ⬝ᵥ (R *ᵥ c)) = 0 := by
+      linarith only [hAy, hCc, hcon]
+    have hq₀ : 0 ≤ y ⬝ᵥ (Q *ᵥ y) := by
+      simpa only [star_trivial] using hQ.posSemidef.dotProduct_mulVec_nonneg y
+    have hr₀ : 0 ≤ c ⬝ᵥ (R *ᵥ c) := by
+      simpa only [star_trivial] using hR.posSemidef.dotProduct_mulVec_nonneg c
+    have hy₀ : y = 0 := by
+      by_contra hy'
+      have hpos : 0 < y ⬝ᵥ (Q *ᵥ y) := by
+        simpa only [star_trivial] using hQ.dotProduct_mulVec_pos hy'
+      linarith only [he, hpos, mul_nonneg hβ.le hr₀]
+    have hc₀ : c = 0 := by
+      by_contra hc'
+      have hpos : 0 < c ⬝ᵥ (R *ᵥ c) := by
+        simpa only [star_trivial] using hR.dotProduct_mulVec_pos hc'
+      linarith only [he, hq₀, mul_pos hβ hpos]
+    have hAt : Aᵀ *ᵥ p = 0 := by simpa only [hy₀, mulVec_zero, zero_add, neg_zero] using hy
+    have hCt : Cᵀ *ᵥ p = 0 := by
+      simpa only [hc₀, mulVec_zero, smul_zero, zero_sub, neg_eq_zero] using hc
+    obtain ⟨yf, cf, hf⟩ := hfeas
+    have hpg : p ⬝ᵥ g = 0 := by
+      rw [← hf, dotProduct_sub, ← dotProduct_transpose_mulVec A yf p,
+        ← dotProduct_transpose_mulVec C cf p, hAt, hCt]
+      simp only [dotProduct_zero, sub_self]
+    rw [EuclideanSpace.real_inner_eq_sum]
+    change ∑ i, WithLp.ofLp x i * rhs i = 0
+    rw [hsplit, Fintype.sum_sum_type]
+    simp only [rhs, hy₀, hc₀, Sum.elim_inl, Sum.elim_inr, Fintype.sum_sum_type,
+      Pi.zero_apply, zero_mul, Finset.sum_const_zero, add_zero, zero_add]
+    exact hpg
+  obtain ⟨x, hx⟩ := hmem
+  let y : ι → ℝ := fun i => x (.inl (.inl i))
+  let c : κ → ℝ := fun j => x (.inl (.inr j))
+  let p : ι → ℝ := fun i => x (.inr i)
+  have hsplit : WithLp.ofLp x = Sum.elim (Sum.elim y c) p := by
+    funext i
+    rcases i with (i | j) | i <;> rfl
+  refine ⟨y, c, p, ?_⟩
+  change WithLp.toLp 2 (K *ᵥ WithLp.ofLp x) = WithLp.toLp 2 rhs at hx
+  rw [hsplit] at hx
+  exact WithLp.toLp_injective 2 hx
+
+/-- The primal minimizer of the coefficient problem is characterized by (5.8).
+Feasibility of the pair and positive definite masses suffice for the characterization. -/
+theorem poissonControlKKT_primal_minimizer_iff
+    {Q : Matrix ι ι ℝ} {R : Matrix κ κ ℝ} {A : Matrix ι ι ℝ} {C : Matrix ι κ ℝ}
+    {b g : ι → ℝ} {β : ℝ} (hQ : Q.PosDef) (hR : R.PosDef) (hβ : 0 < β)
+    (y : ι → ℝ) (c : κ → ℝ) :
+    let S : Set ((ι → ℝ) × (κ → ℝ)) := {z | A *ᵥ z.1 - C *ᵥ z.2 = g}
+    ((y, c) ∈ S ∧ IsMinOn (fun z => poissonControlObjective Q R b β z.1 z.2) S (y, c)) ↔
+      ∃ p, poissonControlKKT Q R A C β *ᵥ Sum.elim (Sum.elim y c) p =
+        Sum.elim (Sum.elim (-b) (0 : κ → ℝ)) g := by
+  dsimp only
+  constructor
+  · rintro ⟨hfeas, hmin⟩
+    obtain ⟨y₀, c₀, p, hK⟩ := poissonControlKKT_exists_of_feasible (b := b) hQ hR hβ
+      ⟨y, c, hfeas⟩
+    have he : (y, c) = (y₀, c₀) := by
+      by_contra hne
+      have hlt := poissonControlKKT_unique_minimizer hQ hR hβ hK hfeas hne
+      have h₀ := ((equation_5_8 Q R A C b g β y₀ c₀ p).mp hK).2.2
+      have hle := isMinOn_iff.mp hmin (y₀, c₀) h₀
+      exact (not_lt_of_ge hle) hlt
+    injection he with hy hc
+    exact ⟨p, by rw [hy, hc]; exact hK⟩
+  · rintro ⟨p, hK⟩
+    refine ⟨((equation_5_8 Q R A C b g β y c p).mp hK).2.2, ?_⟩
+    apply isMinOn_iff.mpr
+    intro z hz
+    by_cases he : z = (y, c)
+    · rw [he]
+    · exact (poissonControlKKT_unique_minimizer hQ hR hβ hK hz he).le
+
+section NeumannControl
+
+open MeasureTheory SobolevMultiIndex
+open scoped ENNReal
+
+local notation "H" => SobolevEuclidean N 1 2 Ω
+
+/-- The common state equation in Problems 5.1 and 5.2 tests against all of $H^1(\Omega)$.
+The source and outward flux pair with the test function and its full boundary trace. -/
+theorem neumannControl_weak_state {B : BoundaryData Ω} (T : B.TraceFamily)
+    (f : ControlL2 Ω) (g : Lp ℝ 2 B.σ) (y : H) :
+    Chapter01.isWeakNeumannPoissonSolution Ω (T.traceL 2 ENNReal.ofNat_ne_top) g f y ↔
+      ∀ v : H, Elliptic.dirichletForm Ω y v =
+        ⟪f, stateL2 Ω v⟫_ℝ + ⟪g, T.traceL 2 ENNReal.ofNat_ne_top v⟫_ℝ := by
+  simp only [Chapter01.isWeakNeumannPoissonSolution, Chapter01.poissonWeakLoad_apply,
+    Elliptic.load_apply_inner, stateL2, SobolevMultiIndex.fnL_eq_weakDeriv_zero]
+
+/-- Testing the full weak Neumann state equation by one balances the integrated
+source and outward flux. -/
+theorem neumannControl_weak_compatibility {B : BoundaryData Ω} (T : B.TraceFamily)
+    (f : ControlL2 Ω) (g : Lp ℝ 2 B.σ) (y : H)
+    (hy : Chapter01.isWeakNeumannPoissonSolution Ω (T.traceL 2 ENNReal.ofNat_ne_top) g f y) :
+    (∫ x in (Ω : Set (EuclideanSpace ℝ (Fin N))), f x) + ∫ x, g x ∂B.σ = 0 := by
+  let v : H := SobolevEuclidean.ofPolynomial B.isBounded (MvPolynomial.C 1)
+  have hv : SobolevMultiIndex.fn v =ᵐ[volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))]
+      fun _ => (1 : ℝ) := by
+    simpa only [v, MvPolynomial.eval_C] using
+      (SobolevEuclidean.fn_ofPolynomial (k := 1) (p := 2) B.isBounded (MvPolynomial.C 1))
+  have htrace := T.traceL_ae_eq 2 ENNReal.ofNat_ne_top v (fun _ => 1) hv continuousOn_const
+  have ha : Elliptic.dirichletForm Ω y v = 0 := by
+    rw [Elliptic.dirichletForm_apply_inner]
+    refine Finset.sum_eq_zero fun i _ => ?_
+    have hi := Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn Ω contDiffOn_const hv i
+    have hz : SobolevMultiIndex.weakDeriv v (MultiIndexLE.single i) = 0 := by
+      apply Lp.eq_zero_iff_ae_eq_zero.mpr
+      filter_upwards [hi] with x hx
+      simpa using hx
+    rw [hz, inner_zero_right]
+  have hh := hy v
+  rw [ha, Chapter01.poissonWeakLoad_apply, Elliptic.load_apply, L2.inner_eq_integral_mul] at hh
+  have hf : (∫ x in (Ω : Set (EuclideanSpace ℝ (Fin N))), f x * SobolevMultiIndex.fn v x) =
+      ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin N))), f x := by
+    apply integral_congr_ae
+    filter_upwards [hv] with x hx
+    simp [hx]
+  have hg : (∫ x, g x * T.traceL 2 ENNReal.ofNat_ne_top v x ∂B.σ) =
+      ∫ x, g x ∂B.σ := by
+    apply integral_congr_ae
+    filter_upwards [htrace] with x hx
+    simp [hx]
+  rw [hf, hg] at hh
+  exact hh.symm
+
+/-- A conforming Neumann discretization uses the full Galerkin space for state and
+adjoint. The control space and test map are volume $L^2$ and the volume inclusion
+in Problem 5.1, and boundary $L^2$ and the full trace in Problem 5.2. -/
+structure NeumannControlData (Ω : Opens (EuclideanSpace ℝ (Fin N)))
+    (V : Submodule ℝ (SobolevEuclidean N 1 2 Ω)) (ι κ U : Type*)
+    [NormedAddCommGroup U] [InnerProductSpace ℝ U] where
+  basis : Module.Basis ι ℝ V
+  controlBasis : κ → U
+  testMap : SobolevEuclidean N 1 2 Ω →L[ℝ] U
+  fixedLoad : SobolevEuclidean N 1 2 Ω →L[ℝ] ℝ
+  target : ControlL2 Ω
+
+namespace NeumannControlData
+
+variable {V : Submodule ℝ (SobolevEuclidean N 1 2 Ω)} {U : Type*}
+  [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+variable (D : NeumannControlData Ω V ι κ U)
+include D
+
+/-- The state or adjoint field represented by its coefficients. -/
+def state (y : ι → ℝ) : H := ∑ i, y i • (D.basis i : H)
+
+/-- The represented volume or boundary control. -/
+def control (c : κ → ℝ) : U := ∑ j, c j • D.controlBasis j
+
+/-- State mass matrix $Q$ on the full Neumann space. -/
+def stateMass : Matrix ι ι ℝ := fun i j =>
+  ⟪stateL2 Ω (D.basis j : H), stateL2 Ω (D.basis i : H)⟫_ℝ
+
+/-- Control mass matrix $\widehat Q$ in its physical $L^2$ inner product. -/
+def controlMass : Matrix κ κ ℝ := fun i j => ⟪D.controlBasis j, D.controlBasis i⟫_ℝ
+
+/-- Coupling matrix $\widetilde Q$ with the state test in the row index. -/
+def coupling : Matrix ι κ ℝ := fun i j => ⟪D.controlBasis j, D.testMap (D.basis i : H)⟫_ℝ
+
+/-- The linear term of the tracking objective. -/
+def trackingLoad : ι → ℝ := fun i => ⟪-D.target, stateL2 Ω (D.basis i : H)⟫_ℝ
+
+/-- The fixed state load on every Neumann shape. -/
+def stateLoad : ι → ℝ := fun i => D.fixedLoad (D.basis i : H)
+
+/-- The fixed load plus the load contributed by the represented control. -/
+def load (c : κ → ℝ) : H →L[ℝ] ℝ :=
+  D.fixedLoad + (innerSL ℝ (D.control c)).comp D.testMap
+
+/-- The state equation against all of $V \subset H^1(\Omega)$. -/
+def IsState (y : ι → ℝ) (c : κ → ℝ) : Prop :=
+  Chapter01.isPoissonGalerkinSolution V 0 (D.load c) (D.state y)
+
+omit [Fintype ι] in
+theorem load_apply_basis (c : κ → ℝ) (i : ι) :
+    D.load c (D.basis i : H) = (D.coupling *ᵥ c) i + D.stateLoad i := by
+  rw [load, add_apply, ContinuousLinearMap.comp_apply, innerSL_apply_apply,
+    control, inner_sum_coefficients, Matrix.mulVec, dotProduct_comm, add_comm]
+  rfl
+
+/-- The state row of (5.8) represents the full Neumann Galerkin constraint. -/
+theorem isState_iff (y : ι → ℝ) (c : κ → ℝ) :
+    D.IsState y c ↔
+      Chapter01.poissonStiffness D.basis *ᵥ y - D.coupling *ᵥ c = D.stateLoad := by
+  rw [sub_eq_iff_eq_add, add_comm D.stateLoad]
+  have h := Chapter01.poissonGalerkinIffMatrix D.basis (0 : H) (D.load c) y
+  simpa only [IsState, state, zero_add, map_zero, zero_apply, sub_zero, load_apply_basis,
+    ← Pi.add_def] using h
+
+/-- The tracking objective with volume or boundary regularization as appropriate. -/
+def objective (β : ℝ) (y : ι → ℝ) (c : κ → ℝ) : ℝ :=
+  ‖stateL2 Ω (D.state y) - D.target‖ ^ 2 / 2 + (β / 2) * ‖D.control c‖ ^ 2
+
+theorem objective_eq (β : ℝ) (y : ι → ℝ) (c : κ → ℝ) :
+    D.objective β y c =
+      poissonControlObjective D.stateMass D.controlMass D.trackingLoad β y c +
+        ‖D.target‖ ^ 2 / 2 := by
+  have hs : stateL2 Ω (D.state y) = ∑ i, y i • stateL2 Ω (D.basis i : H) := by
+    simp only [state, map_sum, map_smul]
+  have hstate : ‖stateL2 Ω (D.state y)‖ ^ 2 = y ⬝ᵥ (D.stateMass *ᵥ y) := by
+    rw [hs]
+    exact norm_sq_sum_coefficients (fun i => stateL2 Ω (D.basis i : H)) y
+  have hpair : ⟪stateL2 Ω (D.state y), -D.target⟫_ℝ = D.trackingLoad ⬝ᵥ y := by
+    rw [hs, inner_sum_coefficients, dotProduct_comm]
+    exact congrArg (fun v => v ⬝ᵥ y) (funext fun _ => real_inner_comm _ _)
+  have hcontrol : ‖D.control c‖ ^ 2 = c ⬝ᵥ (D.controlMass *ᵥ c) :=
+    norm_sq_sum_coefficients D.controlBasis c
+  rw [objective, sub_eq_add_neg, norm_add_sq_real, hstate, hpair, norm_neg, hcontrol,
+    poissonControlObjective]
+  ring
+
+/-- Equation (5.8) for the assembled Neumann matrices. -/
+def IsKKT (β : ℝ) (y : ι → ℝ) (c : κ → ℝ) (p : ι → ℝ) : Prop :=
+  poissonControlKKT D.stateMass D.controlMass (Chapter01.poissonStiffness D.basis)
+      D.coupling β *ᵥ Sum.elim (Sum.elim y c) p =
+    Sum.elim (Sum.elim (-D.trackingLoad) (0 : κ → ℝ)) D.stateLoad
+
+/-- The adjoint and control gradient rows of (5.8), together with the weak
+Neumann Galerkin state equation. -/
+theorem isKKT_iff (β : ℝ) (y : ι → ℝ) (c : κ → ℝ) (p : ι → ℝ) :
+    D.IsKKT β y c p ↔
+      D.stateMass *ᵥ y + (Chapter01.poissonStiffness D.basis)ᵀ *ᵥ p = -D.trackingLoad ∧
+      β • (D.controlMass *ᵥ c) - D.couplingᵀ *ᵥ p = 0 ∧ D.IsState y c := by
+  rw [IsKKT, equation_5_8, isState_iff]
+
+/-- A feasible coefficient pair that minimizes the physical tracking objective. -/
+def IsPrimalMinimizer (β : ℝ) (y : ι → ℝ) (c : κ → ℝ) : Prop :=
+  D.IsState y c ∧
+    IsMinOn (fun z : (ι → ℝ) × (κ → ℝ) => D.objective β z.1 z.2)
+      {z | D.IsState z.1 z.2} (y, c)
+
+/-- For positive definite mass matrices and $\beta>0$, primal minimizers are
+exactly the primal parts of solutions of (5.8). -/
+theorem primalMinimizer_iff {β : ℝ} (hβ : 0 < β)
+    (hQ : D.stateMass.PosDef) (hR : D.controlMass.PosDef) (y : ι → ℝ) (c : κ → ℝ) :
+    D.IsPrimalMinimizer β y c ↔ ∃ p, D.IsKKT β y c p := by
+  simp only [IsPrimalMinimizer, IsKKT]
+  have hcoeff := poissonControlKKT_primal_minimizer_iff
+    (A := Chapter01.poissonStiffness D.basis) (C := D.coupling)
+    (b := D.trackingLoad) (g := D.stateLoad) hQ hR hβ y c
+  dsimp only at hcoeff
+  rw [← hcoeff]
+  have he (z : (ι → ℝ) × (κ → ℝ)) := D.isState_iff z.1 z.2
+  rw [D.isState_iff y c]
+  refine and_congr_right fun _ => ?_
+  simp only [isMinOn_iff]
+  constructor <;> intro h z hz
+  · have hm := h z ((he z).mpr hz)
+    simpa only [D.objective_eq, add_le_add_iff_right] using hm
+  · have hm := h z ((he z).mp hz)
+    simpa only [D.objective_eq, add_le_add_iff_right] using hm
+
+/-- A feasible state and control yield a unique primal minimizer. A multiplier
+exists, with uniqueness of the multiplier governed by the constraint rank. -/
+theorem existsUnique_primal_of_feasible {β : ℝ} (hβ : 0 < β)
+    (hQ : D.stateMass.PosDef) (hR : D.controlMass.PosDef)
+    (hfeas : ∃ y c, D.IsState y c) :
+    ∃! z : (ι → ℝ) × (κ → ℝ), D.IsPrimalMinimizer β z.1 z.2 := by
+  obtain ⟨yf, cf, hf⟩ := hfeas
+  obtain ⟨y, c, p, hK⟩ := poissonControlKKT_exists_of_feasible
+    (b := D.trackingLoad) hQ hR hβ ⟨yf, cf, (D.isState_iff yf cf).mp hf⟩
+  have hm := (D.primalMinimizer_iff hβ hQ hR y c).mpr ⟨p, hK⟩
+  refine ⟨(y, c), hm, ?_⟩
+  intro z hz
+  by_contra hne
+  have hlt := poissonControlKKT_unique_minimizer hQ hR hβ hK
+    ((D.isState_iff z.1 z.2).mp hz.1) hne
+  have hle := isMinOn_iff.mp hz.2 (y, c) hm.1
+  apply (not_lt_of_ge hle)
+  change D.objective β y c < D.objective β z.1 z.2
+  simpa only [D.objective_eq, add_lt_add_iff_right] using hlt
+
+end NeumannControlData
+
+variable {V : Submodule ℝ (SobolevEuclidean N 1 2 Ω)} {B : BoundaryData Ω}
+
+/-- Discrete data for Problem 5.1. The Neumann datum is fixed and the control
+is a volume source. -/
+def distributedNeumannControl (φ : Module.Basis ι ℝ V) (T : B.TraceFamily)
+    (ψ : κ → ControlL2 Ω) (g : Lp ℝ 2 B.σ) (target : ControlL2 Ω) :
+    NeumannControlData Ω V ι κ (ControlL2 Ω) :=
+  ⟨φ, ψ, stateL2 Ω, (innerSL ℝ g).comp (T.traceL 2 ENNReal.ofNat_ne_top), target⟩
+
+/-- Discrete data for Problem 5.2. The volume source is fixed and the boundary
+control couples to the trace of the state test. -/
+def boundaryNeumannControl (φ : Module.Basis ι ℝ V) (T : B.TraceFamily)
+    (ψ : κ → Lp ℝ 2 B.σ) (f target : ControlL2 Ω) :
+    NeumannControlData Ω V ι κ (Lp ℝ 2 B.σ) :=
+  ⟨φ, ψ, T.traceL 2 ENNReal.ofNat_ne_top, Elliptic.load Ω f, target⟩
+
+/-- **Problem 5.1** of [elman2014finite]. The optimized volume source uses the
+volume mass and coupling blocks. The prescribed outward flux is the fixed load. -/
+theorem problem_5_1 (φ : Module.Basis ι ℝ V) (T : B.TraceFamily)
+    (ψ : κ → ControlL2 Ω) (g : Lp ℝ 2 B.σ) (target : ControlL2 Ω)
+    {β : ℝ} (hβ : 0 < β) (y : ι → ℝ) (c : κ → ℝ) :
+    let D := distributedNeumannControl φ T ψ g target
+    D.stateMass.PosDef → D.controlMass.PosDef →
+    (D.IsPrimalMinimizer β y c ↔ ∃ p, D.IsKKT β y c p) :=
+  fun hQ hR => (distributedNeumannControl φ T ψ g target).primalMinimizer_iff hβ hQ hR y c
+
+/-- **Problem 5.2** of [elman2014finite]. The optimized outward flux uses the
+boundary mass and trace coupling. The prescribed source is the fixed load. -/
+theorem problem_5_2 (φ : Module.Basis ι ℝ V) (T : B.TraceFamily)
+    (ψ : κ → Lp ℝ 2 B.σ) (f target : ControlL2 Ω) {β : ℝ} (hβ : 0 < β)
+    (y : ι → ℝ) (c : κ → ℝ) :
+    let D := boundaryNeumannControl φ T ψ f target
+    D.stateMass.PosDef → D.controlMass.PosDef →
+    (D.IsPrimalMinimizer β y c ↔ ∃ p, D.IsKKT β y c p) :=
+  fun hQ hR => (boundaryNeumannControl φ T ψ f target).primalMinimizer_iff hβ hQ hR y c
+
+private theorem neumannControl_compatibility_of_load
+    {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    (D : NeumannControlData Ω V ι κ U)
+    (hΩ : IsPreconnected (Ω : Set (EuclideanSpace ℝ (Fin N))))
+    (hφ : Chapter01.IsPoissonPartitionOfUnity D.basis) (T : B.TraceFamily)
+    (f : ControlL2 Ω) (g : Lp ℝ 2 B.σ) (c : κ → ℝ)
+    (hload : D.load c = Chapter01.poissonLoad (T.traceL 2 ENNReal.ofNat_ne_top) f g) :
+    (∃ y, D.IsState y c) ↔
+      (∫ x in (Ω : Set (EuclideanSpace ℝ (Fin N))), f x) + ∫ x, g x ∂B.σ = 0 := by
+  have he (y : ι → ℝ) : D.IsState y c ↔
+      Chapter01.poissonStiffness D.basis *ᵥ y = fun i =>
+        Chapter01.poissonLoad (T.traceL 2 ENNReal.ofNat_ne_top) f g (D.basis i : H) := by
+    simpa only [NeumannControlData.IsState, NeumannControlData.state,
+      zero_add, map_zero, zero_apply, sub_zero, hload] using
+      (Chapter01.poissonGalerkinIffMatrix D.basis (0 : H) (D.load c) y)
+  simp_rw [he]
+  exact Chapter01.pureNeumannDiscreteCompatibility D.basis hΩ hφ T f g
+
+/-- At a fixed volume control, solving the Neumann state equation on a connected
+domain is equivalent to balancing total source and prescribed outward flux. -/
+theorem problem_5_1_compatibility (φ : Module.Basis ι ℝ V)
+    (hΩ : IsPreconnected (Ω : Set (EuclideanSpace ℝ (Fin N))))
+    (hφ : Chapter01.IsPoissonPartitionOfUnity φ) (T : B.TraceFamily)
+    (ψ : κ → ControlL2 Ω) (g : Lp ℝ 2 B.σ) (target : ControlL2 Ω)
+    (c : κ → ℝ) :
+    let D := distributedNeumannControl φ T ψ g target
+    (∃ y, D.IsState y c) ↔
+      (∫ x in (Ω : Set (EuclideanSpace ℝ (Fin N))), D.control c x) + ∫ x, g x ∂B.σ = 0 := by
+  intro D
+  apply neumannControl_compatibility_of_load D hΩ hφ T (D.control c) g c
+  ext v
+  simp only [D, NeumannControlData.load, distributedNeumannControl, Chapter01.poissonLoad,
+    add_apply, ContinuousLinearMap.comp_apply, innerSL_apply_apply, Elliptic.load_apply_inner,
+    stateL2, SobolevMultiIndex.fnL_eq_weakDeriv_zero]
+  exact add_comm _ _
+
+/-- At fixed boundary control, testing by the constant yields balance of the
+prescribed volume source and the optimized outward flux. On a connected domain
+the balance suffices for existence of a discrete state. -/
+theorem problem_5_2_compatibility (φ : Module.Basis ι ℝ V)
+    (hΩ : IsPreconnected (Ω : Set (EuclideanSpace ℝ (Fin N))))
+    (hφ : Chapter01.IsPoissonPartitionOfUnity φ) (T : B.TraceFamily)
+    (ψ : κ → Lp ℝ 2 B.σ) (f target : ControlL2 Ω) (c : κ → ℝ) :
+    let D := boundaryNeumannControl φ T ψ f target
+    (∃ y, D.IsState y c) ↔
+      (∫ x in (Ω : Set (EuclideanSpace ℝ (Fin N))), f x) + ∫ x, D.control c x ∂B.σ = 0 := by
+  intro D
+  exact neumannControl_compatibility_of_load D hΩ hφ T f (D.control c) c rfl
+
+end NeumannControl
 
 end
 end ElmanSilvesterWathen.Chapter05
