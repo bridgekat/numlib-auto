@@ -46,15 +46,27 @@ id = 'poissonTwoGridRepeatedResponse_toEuclideanLin'
 source = 'elman2014finite, Problem 2.14, successive response identity'
 
 [[node]]
+id = 'PoissonEnergyPosSemidefinite'
+source = 'elman2014finite, Problem 2.14, recursive energy symmetry'
+
+[[node]]
+id = 'poissonCoarseCoordinates_adjoint'
+source = 'elman2014finite, Theorem 2.8 and Problem 2.14, Galerkin coarse coordinates'
+
+[[node]]
+id = 'poissonInexactCoarse_energyInner'
+source = 'elman2014finite, Problem 2.14, recursive coarse error identity'
+
+[[node]]
+id = 'poissonMultigrid_error_posSemidefinite'
+source = 'elman2014finite, Problem 2.14, paired sweeps and recursive symmetry'
+
+[[node]]
+id = 'poissonRepeatResponse_isSymmetricCoercive'
+source = 'elman2014finite, Remark 2.6 and Problem 2.14, fixed-repeat response'
+
+[[node]]
 id = 'poissonMultigridRepeatedResponse_posDef'
-kind = 'theorem'
-desc = '''
-Extend the symmetric positive-definite fixed-repeat response to V- and W-cycles.
-Prove response symmetry inductively for the Galerkin hierarchy with transpose
-restriction, exact symmetric coarsest solve, and equal numbers of adjoint smoothing
-sweeps. Use a suitable uniform energy contraction of the full cycle for positivity.
-'''
-deps = ["algorithm_2_7", "poissonWCycle", "remark_2_6"]
 source = 'elman2014finite, Problem 2.14, final paragraph'
 
 [[node]]
@@ -194,13 +206,33 @@ id = 'theorem_2_14_jacobi'
 source = 'elman2014finite, Theorem 2.14, uniform Jacobi specialization'
 
 [[node]]
+id = 'poissonVCycle_energy_le_of_smoothingLoss'
+source = 'elman2014finite, Theorem 2.15, recursive energy estimate'
+
+[[node]]
+id = 'poissonJacobiLossConstant'
+source = 'elman2014finite, Theorem 2.15, bound from the Jacobi spectral interval'
+
+[[node]]
+id = 'poissonJacobi_smoothing_loss'
+source = 'elman2014finite, Theorem 2.15, Jacobi residual and energy loss'
+
+[[node]]
 id = 'theorem_2_15'
+source = 'elman2014finite, Theorem 2.15, (2.68), under scaled approximation and spectral hypotheses'
+
+[[node]]
+id = 'theorem_2_15_geometric'
 kind = 'theorem'
 desc = '''
-For the H²-regular nested quasi-uniform shape-regular low-order hierarchy in ℝ² or ℝ³, a symmetric V-cycle with k=m≥1 stable damped Jacobi sweeps satisfies ‖e^{i+1}‖_A≤ρ_ℓ‖e^i‖_A with ρ_ℓ≤C/(C+k)<1 and C independent of level and mesh. Fill the multilevel energy estimate in the backbone using the Braess–Hackbusch/Brenner–Scott proof referenced in the text.
+Instantiate the algebraic V-cycle estimate for the source's nested quasi-uniform,
+shape-regular low-order Poisson hierarchy in two and three dimensions. Establish
+the physical inclusion transfers and common scaled approximation, Jacobi
+parameter and spectral bounds for the selected stable damping on the assembled
+hierarchy.
 '''
-deps = ["algorithm_2_7", "theorem_2_9", "poissonApproximationProperty_threeDimensional", "corollary_2_11"]
-source = 'elman2014finite, Theorem 2.15, (2.68)'
+deps = ["theorem_2_15", "theorem_2_9", "poissonApproximationProperty_threeDimensional", "corollary_2_11"]
+source = 'elman2014finite, Theorem 2.15, geometric hypotheses'
 
 [[node]]
 id = 'poissonFullMultigrid'
@@ -221,7 +253,7 @@ kind = 'theorem'
 desc = '''
 Under a common nodal grid identifying Q₂ with the refined Q₁ space, prove spectral equivalence of their stiffness forms on shape-regular meshes using local norm equivalence and assembly. Compose this with the symmetric Q₁ V-cycle equivalence to obtain an SPD, uniform preconditioner for Q₂ CG/MINRES. The cited divergent direct iteration needs the precise Q₂/Q₁ iteration and configuration from Computational Exercise 2.10; record separately as the comparison in the remark.
 '''
-deps = ["theorem_2_15", "spectrallyEquivalent"]
+deps = ["theorem_2_15_geometric", "spectrallyEquivalent"]
 source = 'elman2014finite, Remark 2.17 and Computational Exercise 2.10'
 
 [[node]]
@@ -355,7 +387,7 @@ id = 'poissonFullMultigrid_work_accuracy'
 kind = 'theorem'
 source = 'elman2014finite, §2.5.2, Figure 2.6 and preceding paragraph'
 desc = 'Prove linear finest-level work under geometric coarsening and proportional fixed work per level. Connect the nested-iteration error recursion to a uniform cycle contraction and the approximation estimates for the physical sequence of Poisson discrete solutions.'
-deps = ["poissonFullMultigrid", "theorem_2_15"]
+deps = ["poissonFullMultigrid", "theorem_2_15_geometric"]
 
 [[node]]
 id = 'poissonCoarseMatrix_mulVec_correction'

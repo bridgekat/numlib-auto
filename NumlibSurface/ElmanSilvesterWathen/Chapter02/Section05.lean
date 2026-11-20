@@ -49,10 +49,17 @@ and inverse-defect formulas [elman2014finite].
   imply a mesh-independent basic two-grid contraction.
 * Remark 2.6, `ElmanSilvesterWathen.Chapter02.remark_2_6`: an equal-sweep
   energy-contractive two-grid cycle gives an SPD response after any positive number of cycles.
+* Problem 2.14, `ElmanSilvesterWathen.Chapter02.poissonMultigridRepeatedResponse_posDef`:
+  the Galerkin V- and W-cycle errors with paired sweeps are positive semidefinite and
+  self-adjoint in energy. Strict energy contraction gives an SPD response after any
+  positive fixed number of cycles.
 * Theorem 2.14, `ElmanSilvesterWathen.Chapter02.theorem_2_14`: two recursive W-cycle
   corrections square the coarse-level error factor. A two-grid factor $a ≤ 1/5$ gives
   the bound $5a/3 ≤ 1/3$ at every level. The Jacobi specialization assumes Galerkin
   stiffness, the approximation property, and a common smoothing scale.
+* Theorem 2.15, `ElmanSilvesterWathen.Chapter02.theorem_2_15`: paired damped Jacobi
+  sweeps give the level-independent factor $K/(K+k)$ under uniform spectral,
+  parameter, and approximation bounds.
 * Lemmas 2.8 and 2.13, `ElmanSilvesterWathen.Chapter02.lemma_2_8` and
   `ElmanSilvesterWathen.Chapter02.lemma_2_13`: the lower mass bound controls the volume
   norm of a finite element source through its load vector.
@@ -75,6 +82,8 @@ and inverse-defect formulas [elman2014finite].
 * **Theorem 2.10** (implicit hypothesis). Uniformity uses a common upper bound on
   the Jacobi denominator in two dimensions, and an upper bound proportional to $h$
   for the scaling in (2.57).
+* **Theorem 2.15** (scope). The estimate assumes an explicit common spectral
+  enclosure and denominator scaling, and the scaled Galerkin approximation bound.
 * **Proposition 2.12** (reading). The optimum is for a common bound across the square
   grid family, as in Problem 2.16 and the footnote to the proposition.
 * **Section 2.5.3** (reading). Strength excludes self edges and absent entries.
@@ -86,11 +95,9 @@ and inverse-defect formulas [elman2014finite].
 
 * The conforming $Q_1$ specialization and the three-dimensional mesh estimates
   needed to instantiate (2.58) remain open. The concrete P₁ refinement theorem,
-  the remaining geometric mass bounds, and the instantiation of the W-cycle
-  bound on concrete hierarchies also remain open, together with the uniform
-  V-cycle estimate and full multigrid work and accuracy estimates.
-* Positive-definite fixed-repeat V- and W-cycle responses require an additional
-  recursive symmetry argument.
+  the remaining geometric mass bounds, the instantiation of the W- and V-cycle
+  estimates on concrete hierarchies, and the full multigrid work and accuracy
+  estimates also remain open.
 * Identification of the square stencil with the assembled matrix and completeness
   of its sine modes, the Neumann transfer kernel in (2.50), and the three-dimensional
   stencil are pending.
@@ -924,6 +931,461 @@ theorem theorem_2_14
   exact ⟨hW l (solution - x), hq⟩
 
 end WCycleEnergy
+
+/-! ### Symmetric recursive cycles -/
+
+section SymmetricCycles
+
+open Multigrid
+
+variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+
+/-- A real error operator is positive semidefinite in the energy inner product
+when it is self-adjoint in that inner product and has nonnegative quadratic form. -/
+structure PoissonEnergyPosSemidefinite (A K : Module.End ℝ E) : Prop where
+  /-- Energy self-adjointness. -/
+  symmetric : ∀ x y, energyInner A (K x) y = energyInner A x (K y)
+  /-- Nonnegativity of the quadratic form. -/
+  nonneg : ∀ x, 0 ≤ energyInner A (K x) x
+
+private theorem poissonEnergyInner_symm {A : Module.End ℝ E} (hA : A.IsSymmetric)
+    (x y : E) : energyInner A x y = energyInner A y x := by
+  rw [energyInner, hA x y, real_inner_comm]
+  rfl
+
+private theorem poissonEnergyInner_self {A : Module.End ℝ E} (hA : A.IsSymmetricCoercive)
+    (x : E) : energyInner A x x = energyNorm A x ^ 2 :=
+  (hA.energyNorm_sq x).symm
+
+private theorem poissonAdjointEnergy_pow (A K L : Module.End ℝ E)
+    (h : ∀ x y, energyInner A (K x) y = energyInner A x (L y)) (j : ℕ) (x y : E) :
+    energyInner A ((K ^ j) x) y = energyInner A x ((L ^ j) y) := by
+  induction j generalizing x y with
+  | zero => simp
+  | succ j ih =>
+    rw [pow_succ' K, pow_succ L, Module.End.mul_apply, Module.End.mul_apply, h, ih]
+
+theorem PoissonEnergyPosSemidefinite.pow {A K : Module.End ℝ E}
+    (hA : A.IsSymmetricCoercive) (h : PoissonEnergyPosSemidefinite A K) (j : ℕ) :
+    PoissonEnergyPosSemidefinite A (K ^ j) := by
+  refine ⟨poissonAdjointEnergy_pow A K K h.symmetric j, ?_⟩
+  induction j using Nat.twoStepInduction with
+  | zero =>
+    intro x
+    simpa only [pow_zero, Module.End.one_apply, poissonEnergyInner_self hA] using
+      sq_nonneg (energyNorm A x)
+  | one => simpa only [pow_one] using h.nonneg
+  | more j ih _ =>
+    intro x
+    rw [show K ^ (j + 2) = K * (K ^ j * K) by
+      rw [← pow_succ, ← pow_succ'], Module.End.mul_apply, Module.End.mul_apply, h.symmetric]
+    exact ih (K x)
+
+private theorem poissonSmoother_energy_adjoint {A : Module.End ℝ E}
+    (hA : A.IsSymmetric) (pre post : Module.End ℝ E)
+    (hPair : ∀ x y, inner ℝ (post x) y = inner ℝ x (pre y)) (x y : E) :
+    energyInner A (residualError A post x) y = energyInner A x (residualError A pre y) := by
+  simp only [energyInner, residualError_apply, map_sub, inner_sub_left, inner_sub_right]
+  rw [hA (post (A x)) y, hPair]
+
+private theorem poissonRepeatResponse_apply_system (A M : Module.End ℝ E) (j : ℕ) (x : E) :
+    repeatResponse A M j (A x) = x - (residualError A M ^ j) x := by
+  have he := poissonRepeatError A M j x
+  rw [residualError_apply] at he
+  rw [← he, sub_sub_cancel]
+
+/-- Galerkin prolongation is adjoint to the exact coarse coordinates in the
+fine and coarse energy inner products. -/
+theorem poissonCoarseCoordinates_adjoint (A : Module.End ℝ E) (Ac solve : Module.End ℝ F)
+    (tr : TransferPair ℝ E F) (hA : A.IsSymmetric) (hAc : Ac.IsSymmetric)
+    (hR : ∀ x y, inner ℝ (tr.prolong x) y = inner ℝ x (tr.restrict y))
+    (hsolve : ∀ r, Ac (solve r) = r) (u : F) (x : E) :
+    energyInner A (tr.prolong u) x = energyInner Ac u (solve (tr.restrict (A x))) := by
+  simp only [energyInner]
+  rw [hA, hR, hAc, hsolve]
+
+/-- The inexact Galerkin correction splits its energy bilinear form into
+the exact coarse complement and the repeated coarse error. -/
+theorem poissonInexactCoarse_energyInner (A : Module.End ℝ E) (Ac solve M : Module.End ℝ F)
+    (tr : TransferPair ℝ E F) (hA : A.IsSymmetricCoercive) (hAc : Ac.IsSymmetricCoercive)
+    (hR : ∀ x y, inner ℝ (tr.prolong x) y = inner ℝ x (tr.restrict y))
+    (hgal : ∀ x, tr.restrict (A (tr.prolong x)) = Ac x)
+    (hsolve : ∀ r, Ac (solve r) = r) (j : ℕ) (x y : E) :
+    let J := fun v => solve (tr.restrict (A v))
+    let Q := fun v => v - tr.prolong (J v)
+    energyInner A (residualError A (tr.coarseResponse (repeatResponse Ac M j) 1) x) y =
+      energyInner A (Q x) (Q y) + energyInner Ac ((residualError Ac M ^ j) (J x)) (J y) := by
+  intro J Q
+  have hJ (v : F) : J (tr.prolong v) = v := by
+    change solve (tr.restrict (A (tr.prolong v))) = v
+    rw [hgal]
+    exact hAc.isCoercive.injective (hsolve (Ac v))
+  have hQ (v : E) : J (Q v) = 0 := by
+    change solve (tr.restrict (A (v - tr.prolong (J v)))) = 0
+    rw [map_sub, map_sub, map_sub]
+    change J v - J (tr.prolong (J v)) = 0
+    rw [hJ, sub_self]
+  have hs (v : E) : v = Q v + tr.prolong (J v) := by dsimp only [Q]; abel
+  have hCx : residualError A (tr.coarseResponse (repeatResponse Ac M j) 1) x =
+      Q x + tr.prolong ((residualError Ac M ^ j) (J x)) := by
+    simp only [residualError_apply, TransferPair.coarseResponse_apply, one_smul]
+    have hr : tr.restrict (A x) = Ac (J x) := (hsolve _).symm
+    rw [hr, poissonRepeatResponse_apply_system, map_sub]
+    dsimp only [Q]
+    abel
+  have horth : energyInner A (Q x) (tr.prolong (J y)) = 0 := by
+    rw [poissonEnergyInner_symm hA.isSymmetric (Q x),
+      poissonCoarseCoordinates_adjoint A Ac solve tr hA.isSymmetric hAc.isSymmetric hR hsolve,
+      ← show J (Q x) = solve (tr.restrict (A (Q x))) from rfl, hQ, energyInner, inner_zero_right]
+  have hAdj (z : F) : energyInner A (tr.prolong z) y = energyInner Ac z (J y) :=
+    poissonCoarseCoordinates_adjoint A Ac solve tr hA.isSymmetric hAc.isSymmetric hR hsolve z y
+  have hQxy : energyInner A (Q x) y = energyInner A (Q x) (Q y) := calc
+    _ = energyInner A (Q x) (Q y + tr.prolong (J y)) := congrArg _ (hs y)
+    _ = _ := by
+      have he : energyInner A (Q x) (Q y + tr.prolong (J y)) =
+          energyInner A (Q x) (Q y) + energyInner A (Q x) (tr.prolong (J y)) :=
+        inner_add_right _ _ _
+      rw [he, horth, add_zero]
+  rw [hCx]
+  calc
+    _ = energyInner A (Q x) y + energyInner A
+        (tr.prolong ((residualError Ac M ^ j) (J x))) y := by
+      simp only [energyInner, map_add, inner_add_left]
+    _ = _ := by rw [hQxy, hAdj]
+
+private theorem poissonCoarseStep_energyInner (A : Module.End ℝ E) (Ac solve M : Module.End ℝ F)
+    (tr : TransferPair ℝ E F) (hA : A.IsSymmetricCoercive) (hAc : Ac.IsSymmetricCoercive)
+    (hR : ∀ x y, inner ℝ (tr.prolong x) y = inner ℝ x (tr.restrict y))
+    (hgal : ∀ x, tr.restrict (A (tr.prolong x)) = Ac x)
+    (hsolve : ∀ r, Ac (solve r) = r)
+    (pre post : Module.End ℝ E) (hPair : ∀ x y, inner ℝ (post x) y = inner ℝ x (pre y))
+    (k j : ℕ) (x y : E) :
+    let S := residualError A pre ^ k
+    let J := fun v => solve (tr.restrict (A v))
+    let Q := fun v => v - tr.prolong (J v)
+    energyInner A ((residualError A post ^ k *
+        residualError A (tr.coarseResponse (repeatResponse Ac M j) 1) * S) x) y =
+      energyInner A (Q (S x)) (Q (S y)) +
+        energyInner Ac ((residualError Ac M ^ j) (J (S x))) (J (S y)) := by
+  dsimp only
+  simp only [Module.End.mul_apply]
+  rw [poissonAdjointEnergy_pow A _ _ (poissonSmoother_energy_adjoint hA.isSymmetric pre post hPair)]
+  exact poissonInexactCoarse_energyInner A Ac solve M tr hA hAc hR hgal hsolve j _ _
+
+private theorem poissonCoarseStep_posSemidefinite (A : Module.End ℝ E) (Ac solve M : Module.End ℝ F)
+    (tr : TransferPair ℝ E F) (hA : A.IsSymmetricCoercive) (hAc : Ac.IsSymmetricCoercive)
+    (hR : ∀ x y, inner ℝ (tr.prolong x) y = inner ℝ x (tr.restrict y))
+    (hgal : ∀ x, tr.restrict (A (tr.prolong x)) = Ac x)
+    (hsolve : ∀ r, Ac (solve r) = r)
+    (pre post : Module.End ℝ E) (hPair : ∀ x y, inner ℝ (post x) y = inner ℝ x (pre y))
+    (k j : ℕ) (hc : PoissonEnergyPosSemidefinite Ac (residualError Ac M)) :
+    PoissonEnergyPosSemidefinite A (residualError A post ^ k *
+      residualError A (tr.coarseResponse (repeatResponse Ac M j) 1) *
+      residualError A pre ^ k) := by
+  have he := poissonCoarseStep_energyInner A Ac solve M tr hA hAc hR hgal hsolve pre post hPair k j
+  have hp := hc.pow hAc j
+  constructor
+  · intro x y
+    let K := residualError A post ^ k *
+      residualError A (tr.coarseResponse (repeatResponse Ac M j) 1) * residualError A pre ^ k
+    change energyInner A (K x) y = energyInner A x (K y)
+    rw [poissonEnergyInner_symm hA.isSymmetric x (K y), he x y, he y x]
+    congr 1
+    · exact poissonEnergyInner_symm hA.isSymmetric _ _
+    · rw [hp.symmetric, poissonEnergyInner_symm hAc.isSymmetric]
+  · intro x
+    rw [he x x, poissonEnergyInner_self hA]
+    exact add_nonneg (sq_nonneg _) (hp.nonneg _)
+
+private theorem poissonCycleError_eq_factor (A : Module.End ℝ E) (Ac M : Module.End ℝ F)
+    (tr : TransferPair ℝ E F) (pre post cycle : Module.End ℝ E) (k j : ℕ)
+    (hstep : ∀ x, residualCorrection A cycle (A x) 0 =
+      twoGridStep A tr (repeatResponse Ac M j) 1 pre post k k (A x) 0) :
+    residualError A cycle = residualError A post ^ k *
+      residualError A (tr.coarseResponse (repeatResponse Ac M j) 1) *
+      residualError A pre ^ k := by
+  apply LinearMap.ext
+  intro x
+  have he := residualCorrection_error A cycle (rfl : A x = A x) 0
+  rw [hstep x, twoGridStep_error _ _ _ _ _ _ _ _ rfl, sub_zero] at he
+  exact he.symm
+
+private theorem poissonRepeatResponse_one (A M : Module.End ℝ F) :
+    repeatResponse A M 1 = M := by
+  simp [repeatResponse, combineResponses]
+
+section RecursiveHierarchy
+
+variable {Grid : ℕ → Type*} [∀ l, NormedAddCommGroup (Grid l)]
+  [∀ l, InnerProductSpace ℝ (Grid l)]
+  (A pre post solve : ∀ l, Module.End ℝ (Grid l))
+  (tr : ∀ l, TransferPair ℝ (Grid (l + 1)) (Grid l)) (k : ℕ)
+
+private theorem poissonVCycle_error_factor (l : ℕ) :
+    residualError (A (l + 1)) (algorithm_2_7 A pre post tr k k (solve 0) (l + 1)) =
+      residualError (A (l + 1)) (post (l + 1)) ^ k *
+        residualError (A (l + 1))
+          ((tr l).coarseResponse
+            (repeatResponse (A l) (algorithm_2_7 A pre post tr k k (solve 0) l) 1) 1) *
+        residualError (A (l + 1)) (pre (l + 1)) ^ k := by
+  apply poissonCycleError_eq_factor
+  intro x
+  rw [poissonRepeatResponse_one, algorithm_2_7_step]
+
+private theorem poissonWCycle_error_factor (l : ℕ) :
+    residualError (A (l + 1)) (poissonWCycle A pre post tr k k (solve 0) (l + 1)) =
+      residualError (A (l + 1)) (post (l + 1)) ^ k *
+        residualError (A (l + 1))
+          ((tr l).coarseResponse
+            (repeatResponse (A l) (poissonWCycle A pre post tr k k (solve 0) l) 2) 1) *
+        residualError (A (l + 1)) (pre (l + 1)) ^ k := by
+  apply poissonCycleError_eq_factor
+  intro x
+  rw [poissonWCycle_step]
+
+variable (hA : ∀ l, (A l).IsSymmetricCoercive)
+  (hR : ∀ l x y, inner ℝ ((tr l).prolong x) y = inner ℝ x ((tr l).restrict y))
+  (hgal : ∀ l x, (tr l).restrict (A (l + 1) ((tr l).prolong x)) = A l x)
+  (hsolve : ∀ l r, A l (solve l r) = r)
+  (hPair : ∀ l x y, inner ℝ (post l x) y = inner ℝ x (pre l y))
+
+include hA hR hgal hsolve hPair
+
+/-- Exact Galerkin transfer and paired sweeps give energy-self-adjoint,
+nonnegative errors for both recursive cycles of §2.5.2. -/
+theorem poissonMultigrid_error_posSemidefinite (l : ℕ) :
+    PoissonEnergyPosSemidefinite (A l)
+      (residualError (A l) (algorithm_2_7 A pre post tr k k (solve 0) l)) ∧
+    PoissonEnergyPosSemidefinite (A l)
+      (residualError (A l) (poissonWCycle A pre post tr k k (solve 0) l)) := by
+  induction l with
+  | zero =>
+    have h₀ (x : Grid 0) : solve 0 (A 0 x) = x :=
+      (hA 0).isCoercive.injective (hsolve 0 (A 0 x))
+    have hz : PoissonEnergyPosSemidefinite (A 0) (residualError (A 0) (solve 0)) := by
+      constructor
+      · intro x y
+        simp [residualError_apply, h₀, energyInner]
+      · intro x
+        simp [residualError_apply, h₀, energyInner]
+    exact ⟨hz, hz⟩
+  | succ l ih =>
+    constructor
+    · rw [poissonVCycle_error_factor]
+      exact poissonCoarseStep_posSemidefinite _ _ _ _ _ (hA _) (hA _) (hR _) (hgal _)
+        (hsolve _) _ _ (hPair _) k 1 ih.1
+    · rw [poissonWCycle_error_factor]
+      exact poissonCoarseStep_posSemidefinite _ _ _ _ _ (hA _) (hA _) (hR _) (hgal _)
+        (hsolve _) _ _ (hPair _) k 2 ih.2
+
+end RecursiveHierarchy
+
+private theorem poissonEnergyNorm_pow_le (A K : Module.End ℝ E) {q : ℝ} (hq : 0 ≤ q)
+    (hK : ∀ x, energyNorm A (K x) ≤ q * energyNorm A x) (j : ℕ) (x : E) :
+    energyNorm A ((K ^ j) x) ≤ q ^ j * energyNorm A x := by
+  induction j with
+  | zero => simp
+  | succ j ih =>
+    rw [pow_succ' K, Module.End.mul_apply, pow_succ' q]
+    exact (hK _).trans ((mul_le_mul_of_nonneg_left ih hq).trans_eq (mul_assoc _ _ _).symm)
+
+/-- A positive number of repeated residual corrections is an SPD response
+when the single-cycle error is energy-self-adjoint and strictly contracting. -/
+theorem poissonRepeatResponse_isSymmetricCoercive [FiniteDimensional ℝ E]
+    (A M : Module.End ℝ E) (hA : A.IsSymmetricCoercive)
+    (hM : PoissonEnergyPosSemidefinite A (residualError A M))
+    {q : ℝ} (hq : 0 ≤ q) (hq' : q < 1)
+    (hK : ∀ x, energyNorm A (residualError A M x) ≤ q * energyNorm A x)
+    (j : ℕ) (hj : 0 < j) :
+    (repeatResponse A M j).IsSymmetricCoercive := by
+  let K := residualError A M
+  let R := repeatResponse A M j
+  have hsurj : Function.Surjective A :=
+    LinearMap.injective_iff_surjective.mp hA.isCoercive.injective
+  have hr (x : E) : R (A x) = x - (K ^ j) x := poissonRepeatResponse_apply_system A M j x
+  have hpow := hM.pow hA j
+  refine ⟨?_, (LinearMap.isCoercive_iff_forall_pos R).2 ?_⟩
+  · intro b c
+    obtain ⟨x, rfl⟩ := hsurj b
+    obtain ⟨y, rfl⟩ := hsurj c
+    change inner ℝ (R (A x)) (A y) = inner ℝ (A x) (R (A y))
+    rw [hr x, hr y, inner_sub_left, inner_sub_right, ← hA.isSymmetric x y,
+      ← hA.isSymmetric ((K ^ j) x) y]
+    exact congrArg (fun z => energyInner A x y - z) (hpow.symmetric x y)
+  · rintro b hb
+    obtain ⟨x, rfl⟩ := hsurj b
+    have hx : x ≠ 0 := fun hz => hb (by rw [hz, map_zero])
+    have hp : 0 < energyNorm A x := hA.energyNorm_pos hx
+    have hcs : energyInner A ((K ^ j) x) x ≤ q ^ j * energyNorm A x ^ 2 := calc
+      _ ≤ ‖energyInner A ((K ^ j) x) x‖ := by rw [Real.norm_eq_abs]; exact le_abs_self _
+      _ ≤ energyNorm A ((K ^ j) x) * energyNorm A x := hA.abs_energyInner_le _ _
+      _ ≤ _ := by
+        rw [pow_two (energyNorm A x), ← mul_assoc]
+        exact mul_le_mul_of_nonneg_right
+          (poissonEnergyNorm_pow_le A K hq hK j x) hp.le
+    have ht : q ^ j * energyNorm A x ^ 2 < energyNorm A x ^ 2 := by
+      simpa only [one_mul] using mul_lt_mul_of_pos_right
+        (pow_lt_one₀ hq hq' hj.ne') (pow_pos hp 2)
+    have he : RCLike.re (inner ℝ (R (A x)) (A x)) =
+        energyNorm A x ^ 2 - energyInner A ((K ^ j) x) x := by
+      rw [hr x, inner_sub_left, ← hA.isSymmetric x x, ← hA.isSymmetric ((K ^ j) x) x]
+      change energyInner A x x - energyInner A ((K ^ j) x) x = _
+      rw [poissonEnergyInner_self hA x]
+    rw [he]
+    exact sub_pos.mpr (hcs.trans_lt ht)
+
+/-- **Problem 2.14** of [elman2014finite], the recursive fixed-repeat
+response. Galerkin transfer and paired sweeps give the symmetric energy
+error. A strict energy contraction gives an SPD response for every positive
+fixed number of V- or W-cycles. -/
+theorem poissonMultigridRepeatedResponse_posDef {Grid : ℕ → Type*}
+    [∀ l, NormedAddCommGroup (Grid l)] [∀ l, InnerProductSpace ℝ (Grid l)]
+    (A pre post solve : ∀ l, Module.End ℝ (Grid l))
+    (tr : ∀ l, TransferPair ℝ (Grid (l + 1)) (Grid l)) (k l : ℕ)
+    [FiniteDimensional ℝ (Grid l)] (hA : ∀ l, (A l).IsSymmetricCoercive)
+    (hR : ∀ l x y, inner ℝ ((tr l).prolong x) y = inner ℝ x ((tr l).restrict y))
+    (hgal : ∀ l x, (tr l).restrict (A (l + 1) ((tr l).prolong x)) = A l x)
+    (hsolve : ∀ l r, A l (solve l r) = r)
+    (hPair : ∀ l x y, inner ℝ (post l x) y = inner ℝ x (pre l y))
+    (useW : Bool) (j : ℕ) (hj : 0 < j) {q : ℝ} (hq : 0 ≤ q) (hq' : q < 1)
+    (hcontract : ∀ x, energyNorm (A l) (residualError (A l)
+      (if useW then poissonWCycle A pre post tr k k (solve 0) l
+        else algorithm_2_7 A pre post tr k k (solve 0) l) x) ≤ q * energyNorm (A l) x) :
+    (repeatResponse (A l)
+      (if useW then poissonWCycle A pre post tr k k (solve 0) l
+        else algorithm_2_7 A pre post tr k k (solve 0) l) j).IsSymmetricCoercive := by
+  have h := poissonMultigrid_error_posSemidefinite A pre post solve tr k hA hR hgal hsolve hPair l
+  apply poissonRepeatResponse_isSymmetricCoercive _ _ (hA l) _ hq hq' hcontract j hj
+  cases useW
+  · exact h.1
+  · exact h.2
+
+private theorem poissonEnergyNorm_le_of_quadratic [FiniteDimensional ℝ E]
+    {A K : Module.End ℝ E} (hA : A.IsSymmetricCoercive)
+    (hK : PoissonEnergyPosSemidefinite A K) {q : ℝ} (hq : 0 ≤ q)
+    (hquad : ∀ x, energyInner A (K x) x ≤ q * energyNorm A x ^ 2)
+    (x : E) : energyNorm A (K x) ≤ q * energyNorm A x := by
+  let e := WithEnergy.equiv A hA
+  let T : WithEnergy A hA →L[ℝ] WithEnergy A hA :=
+    (e.toLinearMap.comp (K.comp e.symm.toLinearMap)).toContinuousLinearMap
+  have hs : T.IsSymmetric := by
+    intro u v
+    obtain ⟨u, rfl⟩ := e.surjective u
+    obtain ⟨v, rfl⟩ := e.surjective v
+    change inner ℝ (e (K (e.symm (e u)))) (e v) = inner ℝ (e u) (e (K (e.symm (e v))))
+    rw [e.symm_apply_apply, e.symm_apply_apply, WithEnergy.inner_equiv, WithEnergy.inner_equiv]
+    exact hK.symmetric u v
+  have hT : ‖T‖ ≤ q := by
+    rw [T.norm_eq_iSup_rayleighQuotient hs]
+    apply ciSup_le
+    intro v
+    obtain ⟨y, rfl⟩ := e.surjective v
+    by_cases hy : y = 0
+    · subst y
+      simpa using hq
+    have hd : 0 < energyNorm A y ^ 2 := pow_pos (hA.energyNorm_pos hy) 2
+    change |RCLike.re (inner ℝ (e (K (e.symm (e y)))) (e y)) / ‖e y‖ ^ 2| ≤ q
+    rw [e.symm_apply_apply, WithEnergy.inner_equiv, WithEnergy.norm_equiv, RCLike.re_to_real,
+      abs_of_nonneg (div_nonneg (hK.nonneg y) hd.le), div_le_iff₀ hd]
+    exact hquad y
+  have h := (T.le_opNorm (e x)).trans (mul_le_mul_of_nonneg_right hT (norm_nonneg _))
+  change ‖e (K (e.symm (e x)))‖ ≤ q * ‖e x‖ at h
+  rwa [e.symm_apply_apply, WithEnergy.norm_equiv, WithEnergy.norm_equiv] at h
+
+section VCycleLoss
+
+variable {Grid : ℕ → Type*} [∀ l, NormedAddCommGroup (Grid l)]
+  [∀ l, InnerProductSpace ℝ (Grid l)] [∀ l, FiniteDimensional ℝ (Grid l)]
+
+/-- The symmetric V-cycle bound from the smoothing energy loss. The local
+hypothesis controls the exact coarse-complement error by the energy spent on
+the $k$ presweeps. The contraction factor $C/(C+k)$ then holds uniformly
+across the recursive Galerkin hierarchy. -/
+theorem poissonVCycle_energy_le_of_smoothingLoss
+    (A pre post solve : ∀ l, Module.End ℝ (Grid l))
+    (tr : ∀ l, TransferPair ℝ (Grid (l + 1)) (Grid l)) (k : ℕ) (hk : 0 < k)
+    (hA : ∀ l, (A l).IsSymmetricCoercive)
+    (hR : ∀ l x y, inner ℝ ((tr l).prolong x) y = inner ℝ x ((tr l).restrict y))
+    (hgal : ∀ l x, (tr l).restrict (A (l + 1) ((tr l).prolong x)) = A l x)
+    (hsolve : ∀ l r, A l (solve l r) = r)
+    (hPair : ∀ l x y, inner ℝ (post l x) y = inner ℝ x (pre l y))
+    {C : ℝ} (hC : 0 ≤ C)
+    (hLoss : ∀ l x,
+      let z := (residualError (A (l + 1)) (pre (l + 1)) ^ k) x
+      let c := solve l ((tr l).restrict (A (l + 1) z))
+      energyNorm (A (l + 1)) (z - (tr l).prolong c) ^ 2 ≤
+        C / (k : ℝ) * (energyNorm (A (l + 1)) x ^ 2 - energyNorm (A (l + 1)) z ^ 2)) :
+    ∀ l x, energyNorm (A l)
+        (residualError (A l) (algorithm_2_7 A pre post tr k k (solve 0) l) x) ≤
+      C / (C + (k : ℝ)) * energyNorm (A l) x := by
+  let q := C / (C + (k : ℝ))
+  have hk' : 0 < (k : ℝ) := by exact_mod_cast hk
+  have hd : 0 < C + (k : ℝ) := by positivity
+  have hq : 0 ≤ q := div_nonneg hC hd.le
+  have hq1 : q ≤ 1 := (div_le_one hd).2 (by linarith)
+  have hcoef : (1 - q) * (C / (k : ℝ)) = q := by
+    dsimp only [q]
+    field_simp
+    ring
+  intro l
+  induction l with
+  | zero =>
+    intro x
+    have h₀ := (hA 0).isCoercive.injective (hsolve 0 (A 0 x))
+    change energyNorm (A 0) (residualError (A 0) (solve 0) x) ≤ _
+    rw [residualError_apply, h₀, sub_self]
+    simpa [energyNorm] using mul_nonneg hq (energyNorm_nonneg (A 0) x)
+  | succ l ih =>
+    let Af := A (l + 1)
+    let Ac := A l
+    let M := algorithm_2_7 A pre post tr k k (solve 0) l
+    let K := residualError Af (algorithm_2_7 A pre post tr k k (solve 0) (l + 1))
+    have hK : PoissonEnergyPosSemidefinite Af K :=
+      (poissonMultigrid_error_posSemidefinite A pre post solve tr k hA hR hgal hsolve hPair _).1
+    apply poissonEnergyNorm_le_of_quadratic (hA _) hK hq
+    intro x
+    let z := (residualError Af (pre (l + 1)) ^ k) x
+    let c := solve l ((tr l).restrict (Af z))
+    let e := z - (tr l).prolong c
+    have hform : energyInner Af (K x) x =
+        energyNorm Af e ^ 2 + energyInner Ac (residualError Ac M c) c := by
+      dsimp only [K, Af, Ac, M]
+      rw [poissonVCycle_error_factor A pre post solve tr k l]
+      have he := poissonCoarseStep_energyInner Af Ac (solve l) M (tr l)
+        (hA _) (hA _) (hR l) (hgal l) (hsolve l)
+        (pre (l + 1)) (post (l + 1)) (hPair _) k 1 x x
+      dsimp only at he
+      rw [pow_one] at he
+      rw [← poissonEnergyInner_self (hA (l + 1)) e]
+      exact he
+    have hpyth : energyNorm Af z ^ 2 = energyNorm Af e ^ 2 + energyNorm Ac c ^ 2 := by
+      have he := poissonInexactCoarse_energyInner Af Ac (solve l) M (tr l) (hA _) (hA _)
+        (hR l) (hgal l) (hsolve l) 0 z z
+      simp only [repeatResponse, pow_zero, Module.End.one_apply, residualError_apply,
+        TransferPair.coarseResponse_apply, one_smul, LinearMap.zero_apply, map_zero, sub_zero] at he
+      change energyInner Af z z = energyInner Af e e + energyInner Ac c c at he
+      rw [poissonEnergyInner_self (hA (l + 1)) z, poissonEnergyInner_self (hA (l + 1)) e,
+        poissonEnergyInner_self (hA l) c] at he
+      exact he
+    have hc : energyInner Ac (residualError Ac M c) c ≤ q * energyNorm Ac c ^ 2 := calc
+      _ ≤ ‖energyInner Ac (residualError Ac M c) c‖ := by rw [Real.norm_eq_abs]; exact le_abs_self _
+      _ ≤ energyNorm Ac (residualError Ac M c) * energyNorm Ac c :=
+        (hA l).abs_energyInner_le _ _
+      _ ≤ _ := by
+        rw [pow_two, ← mul_assoc]
+        exact mul_le_mul_of_nonneg_right (ih c) (energyNorm_nonneg _ _)
+    have hlocal : energyNorm Af e ^ 2 ≤
+        C / (k : ℝ) * (energyNorm Af x ^ 2 - energyNorm Af z ^ 2) := hLoss l x
+    have hloss := mul_le_mul_of_nonneg_left hlocal (sub_nonneg.mpr hq1)
+    rw [← mul_assoc, hcoef] at hloss
+    rw [hform]
+    have hsum := congrArg (q * ·) hpyth
+    linarith only [hc, hloss, hsum]
+
+end VCycleLoss
+
+end SymmetricCycles
 
 /-! ### Scalar Jacobi smoothing -/
 
@@ -2081,6 +2543,205 @@ theorem theorem_2_14_jacobi {Grid : ℕ → Type*}
   exact ⟨hw.trans (mul_le_mul_of_nonneg_right hW (energyNorm_nonneg _ _)), hthird⟩
 
 end GalerkinWCycle
+
+/-! ### Jacobi smoothing and energy loss -/
+
+section JacobiEnergyLoss
+
+open Polynomial
+
+local notation "L" => Matrix.toEuclideanLin
+
+/-- A bound on the ratio of the remaining Jacobi residual to the energy
+loss, after accounting for the sweep count. -/
+noncomputable def poissonJacobiLossConstant (σ : ℝ) : ℝ := (1 + σ) / (2 * (1 - σ))
+
+private theorem poissonJacobi_loss_scalar {σ t : ℝ} (hσ : 0 ≤ σ) (hσ' : σ < 1)
+    (ht : t ∈ Set.Icc (-σ) 1) (k : ℕ) :
+    (k : ℝ) * ((1 - t) * t ^ (2 * k)) ≤
+      poissonJacobiLossConstant σ * (1 - t ^ (2 * k)) := by
+  let r := |t|
+  let m := 2 * k
+  have hr₀ : 0 ≤ r := abs_nonneg _
+  have hr₁ : r ≤ 1 := abs_le.mpr ⟨(neg_le_neg hσ'.le).trans ht.1, ht.2⟩
+  have hspos : 0 < 1 - σ := sub_pos.mpr hσ'
+  have ha : 1 - t ≤ ((1 + σ) / (1 - σ)) * (1 - r) := by
+    rw [div_mul_eq_mul_div]
+    apply (le_div_iff₀ hspos).2
+    by_cases h : 0 ≤ t
+    · simp only [r, abs_of_nonneg h]
+      nlinarith [mul_nonneg hσ (sub_nonneg.mpr ht.2)]
+    · simp only [r, abs_of_neg (lt_of_not_ge h)]
+      linarith [ht.1]
+  have hsum : (m : ℝ) * r ^ m ≤ ∑ i ∈ Finset.range m, r ^ i := calc
+    _ = ∑ _i ∈ Finset.range m, r ^ m := by simp
+    _ ≤ _ := Finset.sum_le_sum fun i hi =>
+      pow_le_pow_of_le_one hr₀ hr₁ (Finset.mem_range.mp hi).le
+  have hgeom := mul_le_mul_of_nonneg_right hsum (sub_nonneg.mpr hr₁)
+  rw [geom_sum_mul_neg] at hgeom
+  have he : t ^ (2 * k) = r ^ m := by simp only [r, m, pow_mul, sq_abs]
+  rw [he]
+  calc
+    _ ≤ (k : ℝ) * ((((1 + σ) / (1 - σ)) * (1 - r)) * r ^ m) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right ha (pow_nonneg hr₀ _))
+        (Nat.cast_nonneg _)
+    _ = poissonJacobiLossConstant σ * (((m : ℝ) * r ^ m) * (1 - r)) := by
+      simp only [m, Nat.cast_mul, Nat.cast_ofNat, poissonJacobiLossConstant]
+      field_simp
+    _ ≤ _ := mul_le_mul_of_nonneg_left hgeom (by unfold poissonJacobiLossConstant; positivity)
+
+private theorem polynomial_norm_sq_le_energy_loss {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {T : Module.End ℝ E}
+    (hT : T.IsSymmetricCoercive) (p q : ℝ[X]) (k D : ℝ) (x : E)
+    (hc : ∀ μ : ℝ, Module.End.HasEigenvalue T μ →
+      k * q.eval μ ^ 2 ≤ D * (μ - μ * p.eval μ ^ 2)) :
+    k * ‖aeval T q x‖ ^ 2 ≤ D * (energyNorm T x ^ 2 - energyNorm T (aeval T p x) ^ 2) := by
+  let n := Module.finrank ℝ E
+  have hn : Module.finrank ℝ E = n := rfl
+  let h := hT.isSymmetric
+  rw [h.norm_sq_eq_sum_norm_repr_sq hn, hT.energyNorm_sq x, hT.energyNorm_sq (aeval T p x),
+    h.re_inner_apply_self_eq_sum hn x, h.re_inner_apply_self_eq_sum hn (aeval T p x),
+    ← Finset.sum_sub_distrib, Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_le_sum fun i _ => ?_
+  rw [h.repr_aeval_apply hn, h.repr_aeval_apply hn, norm_mul, norm_mul, mul_pow, mul_pow]
+  simp only [Real.norm_eq_abs, sq_abs, RCLike.ofReal_real_eq_id, id_eq]
+  calc
+    _ = (k * q.eval (h.eigenvalues hn i) ^ 2) * ((h.eigenvectorBasis hn).repr x i) ^ 2 := by ring
+    _ ≤ (D * (h.eigenvalues hn i - h.eigenvalues hn i * p.eval (h.eigenvalues hn i) ^ 2)) *
+        ((h.eigenvectorBasis hn).repr x i) ^ 2 :=
+      mul_le_mul_of_nonneg_right (hc _ (h.hasEigenvalue_eigenvalues hn i)) (sq_nonneg _)
+    _ = _ := by ring
+
+/-- For scalar Jacobi, the squared residual after the sweeps is bounded by
+the energy expended by smoothing, with a factor of order $1/k$. -/
+theorem poissonJacobi_smoothing_loss {N : Type*} [Fintype N] [DecidableEq N]
+    (A : Matrix N N ℝ) (hA : A.PosDef) {θ σ : ℝ} (hθ : 0 < θ) (hσ : 0 ≤ σ) (hσ' : σ < 1)
+    (hs : ∀ t, Module.End.HasEigenvalue (L (1 - θ⁻¹ • A)) t → t ∈ Set.Icc (-σ) 1)
+    (k : ℕ) (x : EuclideanSpace ℝ N) :
+    let z := L ((1 - θ⁻¹ • A) ^ k) x
+    (k : ℝ) * ‖L A z‖ ^ 2 ≤ θ * poissonJacobiLossConstant σ *
+      (energyNorm (L A) x ^ 2 - energyNorm (L A) z ^ 2) := by
+  let p : ℝ[X] := (1 - C θ⁻¹ * X) ^ k
+  let q : ℝ[X] := X * p
+  have hp : aeval A p = (1 - θ⁻¹ • A) ^ k := by
+    simp only [p, map_mul, map_pow, map_sub, map_one, aeval_C, aeval_X, ← Algebra.smul_def]
+  have hq : aeval A q = A * (1 - θ⁻¹ • A) ^ k := by
+    simp only [q, map_mul, aeval_X, hp]
+  have h := hA.isSymmetricCoercive_toEuclideanLin
+  dsimp only
+  rw [← toEuclideanLin_mul_apply, ← hq, ← hp, toEuclideanLin_aeval, toEuclideanLin_aeval]
+  apply polynomial_norm_sq_le_energy_loss h
+  intro μ he
+  have hμ : 0 < μ := by simpa using h.re_pos_of_hasEigenvalue he
+  let t := 1 - μ / θ
+  have ht : θ * (1 - t) = μ := by
+    dsimp [t]
+    field_simp
+    ring
+  have hv := poissonJacobi_loss_scalar hσ hσ' (hs t (poissonJacobi_hasEigenvalue he)) k
+  have hpval : p.eval μ = t ^ k := by simp [p, t, div_eq_mul_inv, mul_comm θ⁻¹ μ]
+  have hqval : q.eval μ = μ * t ^ k := by simp [q, hpval]
+  rw [hqval, hpval, mul_pow, ← pow_mul, Nat.mul_comm k 2]
+  calc
+    _ = (θ * μ) * ((k : ℝ) * ((1 - t) * t ^ (2 * k))) := by
+      linear_combination -(k : ℝ) * μ * t ^ (2 * k) * ht
+    _ ≤ (θ * μ) * (poissonJacobiLossConstant σ * (1 - t ^ (2 * k))) :=
+      mul_le_mul_of_nonneg_left hv (mul_nonneg hθ.le hμ.le)
+    _ = _ := by ring
+
+
+/-- **Theorem 2.15** of [elman2014finite], under the scaled approximation
+and spectral bounds. Equal scalar Jacobi sweeps give a V-cycle whose energy
+contraction is independent of the number of levels. -/
+theorem theorem_2_15 {Grid : ℕ → Type*}
+    [∀ l, Fintype (Grid l)] [∀ l, DecidableEq (Grid l)]
+    (A : ∀ l, Matrix (Grid l) (Grid l) ℝ) (P : ∀ l, Matrix (Grid (l + 1)) (Grid l) ℝ)
+    (θ scale : ℕ → ℝ) (hA : ∀ l, (A l).PosDef)
+    (hgal : ∀ l, A l = poissonCoarseMatrix (A (l + 1)) (P l))
+    (hθ : ∀ l, 0 < θ l) (hscale : ∀ l, 0 < scale l)
+    {Θ σ C : ℝ} (hΘ : 0 ≤ Θ) (hσ : 0 ≤ σ) (hσ' : σ < 1)
+    (hparam : ∀ l, θ l ≤ Θ * (scale l) ^ 2)
+    (hs : ∀ l (t : ℝ), Module.End.HasEigenvalue (L (1 - (θ l)⁻¹ • A l)) t →
+      t ∈ Set.Icc (-σ) 1)
+    (ha : poissonApproximationProperty (fun l => A (l + 1)) P (fun l => scale (l + 1)) C)
+    (k : ℕ) (hk : 0 < k) (l : ℕ) (x : EuclideanSpace ℝ (Grid l)) :
+    let B : ∀ l, Matrix (Grid l) (Grid l) ℝ := fun i => (θ i)⁻¹ • 1
+    let K := Θ * poissonJacobiLossConstant σ * C ^ 2
+    energyNorm (L (A l))
+        (Multigrid.residualError (L (A l))
+          (algorithm_2_7 (fun i => L (A i)) (fun i => L (B i)) (fun i => L (B i))
+            (fun i => poissonEuclideanTransfer (P i)) k k (L (A 0)⁻¹) l) x) ≤
+      K / (K + (k : ℝ)) * energyNorm (L (A l)) x := by
+  let B : ∀ l, Matrix (Grid l) (Grid l) ℝ := fun i => (θ i)⁻¹ • 1
+  let T := fun i => L (A i)
+  let S := fun i => L (B i)
+  let D := fun i => L (A i)⁻¹
+  let tr := fun i => poissonEuclideanTransfer (P i)
+  let d := poissonJacobiLossConstant σ
+  have hd : 0 ≤ d := by unfold d poissonJacobiLossConstant; positivity
+  have hk' : 0 < (k : ℝ) := by exact_mod_cast hk
+  have hR (i : ℕ) (v : EuclideanSpace ℝ (Grid i)) (w : EuclideanSpace ℝ (Grid (i + 1))) :
+      inner ℝ ((tr i).prolong v) w = inner ℝ v ((tr i).restrict w) :=
+    (Matrix.toEuclideanLin_transpose_inner_right (P i) v w).symm
+  have hG (i : ℕ) (v : EuclideanSpace ℝ (Grid i)) :
+      (tr i).restrict (T (i + 1) ((tr i).prolong v)) = T i v := by
+    change L (P i)ᵀ (L (A (i + 1)) (L (P i) v)) = L (A i) v
+    rw [← toEuclideanLin_mul_apply, ← toEuclideanLin_mul_apply, ← poissonCoarseMatrix, ← hgal i]
+  have hPair (i : ℕ) (v w : EuclideanSpace ℝ (Grid i)) :
+      inner ℝ (S i v) w = inner ℝ v (S i w) := by
+    have hb : (B i)ᵀ = B i := by simp [B, transpose_smul]
+    change inner ℝ (L (B i) v) w = inner ℝ v (L (B i) w)
+    nth_rw 1 [← hb]
+    exact Matrix.toEuclideanLin_transpose_inner_left (B i) w v
+  refine poissonVCycle_energy_le_of_smoothingLoss T S S D tr k hk
+    (fun i => (hA i).isSymmetricCoercive_toEuclideanLin) hR hG
+    (fun i => toEuclideanLin_mul_nonsing_inv_apply (hA i).isUnit) hPair
+    (mul_nonneg (mul_nonneg hΘ hd) (sq_nonneg C)) ?_ l x
+  intro i y
+  let a := scale (i + 1)
+  let z := L ((1 - (θ (i + 1))⁻¹ • A (i + 1)) ^ k) y
+  have hz : (Multigrid.residualError (T (i + 1)) (S (i + 1)) ^ k) y = z := by
+    change (Multigrid.residualError (L (A (i + 1))) (L (B (i + 1))) ^ k) y = z
+    rw [poissonResidualError_toEuclideanLin, ← toEuclideanLin_pow]
+    simp only [B, smul_mul_assoc, Matrix.one_mul, z]
+  let Q := poissonCoarseResponse (A (i + 1)) (P i)
+  let e := z - (tr i).prolong (D i ((tr i).restrict (T (i + 1) z)))
+  have hQ : (tr i).coarseResponse (D i) 1 = L Q := by
+    have h := poissonEuclideanTransfer_coarseResponse (A (i + 1)) (P i)
+    rwa [← hgal i] at h
+  have he : L ((A (i + 1))⁻¹ - Q) (T (i + 1) z) = e := by
+    rw [map_sub, LinearMap.sub_apply,
+      toEuclideanLin_nonsing_inv_mul_apply (hA (i + 1)).isUnit, ← hQ]
+    simp only [e, Multigrid.TransferPair.coarseResponse_apply, one_smul]
+  have hm : energyNorm (T (i + 1)) e ≤ (C / a) * ‖T (i + 1) z‖ := by
+    rw [← he]
+    exact ha i (T (i + 1) z)
+  let loss := energyNorm (T (i + 1)) y ^ 2 - energyNorm (T (i + 1)) z ^ 2
+  have hnonneg : 0 ≤ loss := sub_nonneg.mpr <|
+    pow_le_pow_left₀ (energyNorm_nonneg _ _)
+      (corollary_2_11_of_spectral_interval _ (hA (i + 1)) _ hσ'.le (hs (i + 1)) k y) 2
+  have hj : (k : ℝ) * ‖T (i + 1) z‖ ^ 2 ≤ θ (i + 1) * d * loss :=
+    poissonJacobi_smoothing_loss _ (hA (i + 1)) (hθ (i + 1)) hσ hσ' (hs (i + 1)) k y
+  have hb : ‖T (i + 1) z‖ ^ 2 ≤ Θ * a ^ 2 * d * loss / (k : ℝ) :=
+    (le_div_iff₀ hk').2 <| by
+      rw [mul_comm]
+      exact hj.trans (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (hparam (i + 1)) hd) hnonneg)
+  dsimp only
+  rw [hz]
+  change energyNorm (T (i + 1)) e ^ 2 ≤ (Θ * d * C ^ 2 / (k : ℝ)) * loss
+  calc
+    _ ≤ (C / a) ^ 2 * ‖T (i + 1) z‖ ^ 2 := by
+      rw [← mul_pow]
+      exact pow_le_pow_left₀ (energyNorm_nonneg _ _) hm 2
+    _ ≤ (C / a) ^ 2 * (Θ * a ^ 2 * d * loss / (k : ℝ)) :=
+      mul_le_mul_of_nonneg_left hb (sq_nonneg _)
+    _ = _ := by
+      have ha' : a ≠ 0 := (hscale (i + 1)).ne'
+      field_simp [ha', hk'.ne']
+
+end JacobiEnergyLoss
+
 
 
 /-! ### Algebraic multigrid -/
