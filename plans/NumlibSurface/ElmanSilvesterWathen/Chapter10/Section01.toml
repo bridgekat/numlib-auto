@@ -122,8 +122,55 @@ desc = 'Specify an admissible solution class for the two hot-wall corner jumps a
 deps = ["example_10_1_2", "equation_10_6"]
 
 [[node]]
+id = 'classicalUnsteadyL2_timeRegularity_of_uniform'
+source = 'elman2014finite, Eqs. (10.1), (10.3), (10.9), sufficient uniform time regularity'
+
+[[node]]
+id = 'classicalUnsteadySlice_implies_weak'
+source = 'elman2014finite, Eqs. (10.1), (10.4), (10.9)–(10.10), time slice'
+
+[[node]]
 id = 'classicalUnsteady_implies_weak'
+source = 'elman2014finite, Eqs. (10.1), (10.3)–(10.4), (10.9)–(10.10)'
+
+[[node]]
+id = 'navierStokesH2Transport'
+source = 'elman2014finite, Eqs. (8.12), (10.1), spatial L² convection'
+
+[[node]]
+id = 'navierStokesH2Transport_ae_eq_classical'
+source = 'elman2014finite, Eq. (10.1), classical convection representative'
+
+[[node]]
+id = 'navierStokesH2Transport_load'
+source = 'elman2014finite, Eqs. (8.12), (10.9), convection pairing'
+
+[[node]]
+id = 'unsteadyNavierStokesStrongSliceImpliesWeak'
+source = 'elman2014finite, Eqs. (10.1), (10.4), (10.9)–(10.10)'
+
+[[node]]
+id = 'unsteadyViscousTraction_zero_of_classical'
+source = 'elman2014finite, Eq. (10.4), mixed natural condition'
+
+[[node]]
+id = 'velocityL2Component_continuousOn_of_uniformRepresentative'
+source = 'elman2014finite, Eqs. (10.3), (10.9), continuity in L²'
+
+[[node]]
+id = 'velocityL2Component_hasDerivAt_of_uniformRepresentative'
+source = 'elman2014finite, Eqs. (10.1), (10.9), acceleration identification'
+
+[[node]]
+id = 'classicalUnsteady_sobolevRegularity'
 kind = 'theorem'
-source = 'elman2014finite, Eqs. (10.4), (10.9)–(10.10)'
-desc = 'Use trace-linked spatial Green formulas with viscosity-scaled traction and identify the pointwise temporal derivative with an L² derivative under sufficient time regularity.'
-deps = ["IsClassicalUnsteadyNavierStokes", "IsTimeDifferentiableWeakNavierStokes"]
+source = 'elman2014finite, Eqs. (10.1), (10.4) and §10.1'
+desc = '''
+Establish the component H² velocity and H¹ pressure representatives and time
+regularity for concrete reference domains and boundary data. The transfer is
+proved with supplied spatial representatives and actual L² time differentiability.
+Uniform differentiability of bounded continuous representatives gives one
+sufficient time condition. Lower time regularity and spatial corner
+regularity remain open.
+'''
+deps = ['classicalUnsteady_implies_weak', 'classicalUnsteadyL2_timeRegularity_of_uniform']

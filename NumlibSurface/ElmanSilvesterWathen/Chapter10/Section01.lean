@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
 
 /-!
@@ -23,7 +24,10 @@ channel is open and has an interior hole given by the closed obstacle.
 * A construction of the step and obstacle trace families with the geometric face normals.
   The circulation identity takes the step trace family and face normals as hypotheses.
 * A solution class for the discontinuous hot-wall data, and regularity at reentrant corners.
-* The classical-to-weak implication for the unsteady formulation.
+* The classical-to-weak implication uses compatible $H^2$ velocity and $H^1$
+  pressure representatives and actual componentwise $L^2$ time regularity.
+  Sup-norm regularity gives a sufficient time condition. Spatial Sobolev
+  regularity at corners remains a separate geometric problem.
 -/
 
 noncomputable section
@@ -318,6 +322,399 @@ theorem IsTimeDifferentiableWeakNavierStokes.momentum
   have hv := (h.slices t ht).2.1 v
   rw [he] at hv
   linarith
+
+section UnsteadyStrongToWeak
+
+open SobolevMultiIndex
+open scoped NNReal ElmanSilvesterWathen.Chapter08
+
+local instance : Fact (1 ≤ (4 : ℝ≥0∞)) := ⟨by norm_num⟩
+private instance : ENNReal.HolderTriple 4 4 2 := ⟨by
+  have h := congrArg (fun x : ℝ≥0 => (x : ℝ≥0∞))
+    (show (4 : ℝ≥0)⁻¹ + 4⁻¹ = 2⁻¹ by norm_num)
+  simpa only [ENNReal.coe_add, ENNReal.coe_inv (by norm_num : (4 : ℝ≥0) ≠ 0),
+    ENNReal.coe_inv (by norm_num : (2 : ℝ≥0) ≠ 0), ENNReal.coe_ofNat] using h⟩
+
+variable (Ω : Opens (FlowSpace n))
+local notation "μ[" Ω "]" => volume.restrict (Ω : Set (FlowSpace n))
+
+private abbrev velocityH2Partial (u : SobolevEuclidean n 2 2 Ω) (j : Fin n) :
+    SobolevEuclidean n 1 2 Ω :=
+  partialDerivL ℝ (EuclideanSpace.basisFun (Fin n) ℝ).toBasis 2 Ω volume j u
+
+private def velocityH2TransportProduct (E : NavierStokesL4Embedding Ω)
+    (w : StokesVelocity Ω) (u : Fin n → SobolevEuclidean n 2 2 Ω) (i j : Fin n) :
+    StokesPressure Ω :=
+  (ContinuousLinearMap.mul ℝ ℝ).holderL μ[Ω] 4 4 2 (E.toL4 (w j))
+    (E.toL4 (velocityH2Partial Ω (u i) j))
+
+/-- The componentwise $L^2$ convection of an $H^2$ transported velocity.
+Both factors are in $L^4$ through the same $H^1$ embedding as the weak form. -/
+def navierStokesH2Transport (E : NavierStokesL4Embedding Ω)
+    (w : StokesVelocity Ω) (u : Fin n → SobolevEuclidean n 2 2 Ω) :
+    Fin n → StokesPressure Ω :=
+  fun i => ∑ j, velocityH2TransportProduct Ω E w u i j
+
+private theorem velocityH2TransportProduct_ae_eq (E : NavierStokesL4Embedding Ω)
+    (w : StokesVelocity Ω) (u : Fin n → SobolevEuclidean n 2 2 Ω) (i j : Fin n) :
+    (velocityH2TransportProduct Ω E w u i j : FlowSpace n → ℝ) =ᵐ[μ[Ω]]
+      fun x => fn (w j) x * weakDeriv (stokesVelocityOfH2 Ω u i) (MultiIndexLE.single j) x := by
+  let v := velocityH2Partial Ω (u i) j
+  have hd : fn v = (weakDeriv (stokesVelocityOfH2 Ω u i) (MultiIndexLE.single j) :
+      FlowSpace n → ℝ) := by
+    dsimp only [v, velocityH2Partial]
+    rw [partialDerivL_apply, fn_partialDeriv]
+    exact congrArg (fun z : StokesPressure Ω => (z : FlowSpace n → ℝ))
+      (weakDeriv_toLowerOrderL_single j (u i)).symm
+  filter_upwards [(ContinuousLinearMap.mul ℝ ℝ).coeFn_holder (r := 2)
+    (E.toL4 (w j)) (E.toL4 v), E.ae_eq (w j), E.ae_eq v] with x hprod hw hu
+  change velocityH2TransportProduct Ω E w u i j x = E.toL4 (w j) x * E.toL4 v x at hprod
+  rw [hprod, hw, hu, hd]
+
+/-- The $L^2$ transport load is the same as the Chapter 8 trilinear form. -/
+theorem navierStokesH2Transport_load (E : NavierStokesL4Embedding Ω)
+    (w v : StokesVelocity Ω) (u : Fin n → SobolevEuclidean n 2 2 Ω) :
+    navierStokesLoad Ω (navierStokesH2Transport Ω E w u) v =
+      navierStokesConvection Ω E w (stokesVelocityOfH2 Ω u) v := by
+  rw [navierStokesConvection_apply]
+  simp only [navierStokesLoad, sum_apply, ContinuousLinearMap.comp_apply]
+  change (∑ i, Elliptic.load Ω (navierStokesH2Transport Ω E w u i) (v i)) = _
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [navierStokesH2Transport, Elliptic.load_apply_inner, sum_inner]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [L2.inner_eq_integral_mul]
+  exact integral_congr_ae ((velocityH2TransportProduct_ae_eq Ω E w u i j).mono
+    fun x hx => congrArg (· * fn (v i) x) hx)
+
+set_option maxHeartbeats 1200000 in
+-- The right-hand side combines the volume force and the mixed-boundary trace load.
+/-- The strong momentum equations in spatial $L^2$ imply the mixed weak
+unsteady equations at a time slice. The effective volume load is force
+minus acceleration, with the physical traction added on the natural part. -/
+theorem unsteadyNavierStokesStrongSliceImpliesWeak {B : BoundaryData Ω} (T : B.TraceFamily)
+    {ΓD : Set (FlowSpace n)} (hΓD : MeasurableSet ΓD) (E : NavierStokesL4Embedding Ω)
+    (ν : ℝ) (u : Fin n → SobolevEuclidean n 2 2 Ω) (p : SobolevEuclidean n 1 2 Ω)
+    (acc f : Fin n → StokesPressure Ω)
+    {w : StokesBoundaryValues (B.σ.restrict ΓD)} {s : StokesBoundaryValues (B.σ.restrict ΓDᶜ)}
+    (hm : ∀ i, acc i + navierStokesH2Transport Ω E (stokesVelocityOfH2 Ω u) u i +
+      (ν • (-sobolevLaplacianL Ω (u i)) + weakDeriv p (MultiIndexLE.single i)) = f i)
+    (hdiv : stokesDivergence Ω (stokesVelocityOfH2 Ω u) = 0)
+    (hw : stokesBoundaryTrace Ω T ΓD (stokesVelocityOfH2 Ω u) = w)
+    (hs : ∀ i, (stokesViscousTractionOfH2 Ω T ν u p i : FlowSpace n → ℝ)
+      =ᵐ[B.σ.restrict ΓDᶜ] s i) :
+    IsWeakNavierStokesForLoad Ω E (stokesBoundaryTrace Ω T ΓD) w ν
+      (navierStokesLoad Ω (f - acc) + stokesWeakLoad Ω (stokesBoundaryTrace Ω T ΓDᶜ) s)
+      (stokesVelocityOfH2 Ω u) (weakDeriv p 0) := by
+  refine ⟨hw, ?_, (navierStokes_continuity_iff Ω (stokesVelocityOfH2 Ω u)).2 hdiv⟩
+  intro v
+  let V : StokesVelocity Ω := v
+  let c := navierStokesH2Transport Ω E (stokesVelocityOfH2 Ω u) u
+  let F := stokesWeakLoad Ω (stokesBoundaryTrace Ω T ΓDᶜ) s
+  have hgreen := stokesViscousMomentumGreen Ω T hΓD ν u p hs v
+  have hload : (∑ i, Elliptic.load Ω
+      (ν • (-sobolevLaplacianL Ω (u i)) + weakDeriv p (MultiIndexLE.single i)) (V i)) =
+      navierStokesLoad Ω (f - acc) V - navierStokesLoad Ω c V := by
+    simp only [navierStokesLoad, sum_apply, ContinuousLinearMap.comp_apply]
+    change _ = (∑ i, Elliptic.load Ω ((f - acc) i) (V i)) -
+      ∑ i, Elliptic.load Ω (c i) (V i)
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← Elliptic.load_sub]
+    apply congrArg (fun q : StokesPressure Ω => Elliptic.load Ω q (V i))
+    change _ = f i - acc i - c i
+    dsimp only [c]
+    rw [← hm i]
+    abel
+  have hconv : navierStokesLoad Ω c V =
+      navierStokesConvection Ω E (stokesVelocityOfH2 Ω u) (stokesVelocityOfH2 Ω u) V :=
+    navierStokesH2Transport_load Ω E _ V u
+  rw [hload, hconv] at hgreen
+  change ν * stokesVelocityForm Ω (stokesVelocityOfH2 Ω u) V +
+    navierStokesConvection Ω E (stokesVelocityOfH2 Ω u) (stokesVelocityOfH2 Ω u) V -
+    stokesPressureForm Ω (weakDeriv p 0) V = navierStokesLoad Ω (f - acc) V + F V
+  linarith only [hgreen]
+
+set_option maxHeartbeats 1200000 in
+-- Identify the coordinate weak derivatives and the $L^2$ products simultaneously.
+/-- On a classically differentiable velocity representative, the $L^2$
+transport is represented by the classical convective derivative. -/
+theorem navierStokesH2Transport_ae_eq_classical (E : NavierStokesL4Embedding Ω)
+    {z u : FlowSpace n → FlowSpace n} {Z : StokesVelocity Ω}
+    {U : Fin n → SobolevEuclidean n 2 2 Ω}
+    (hu : ContDiffOn ℝ 1 u (Ω : Set (FlowSpace n)))
+    (hZ : ∀ j, fn (Z j) =ᵐ[μ[Ω]] fun x => z x j)
+    (hU : ∀ i, fn (U i) =ᵐ[μ[Ω]] fun x => u x i) (i : Fin n) :
+    (navierStokesH2Transport Ω E Z U i : FlowSpace n → ℝ) =ᵐ[μ[Ω]]
+      fun x => transportDeriv z u x i := by
+  let proj : FlowSpace n →L[ℝ] ℝ := EuclideanSpace.proj i
+  have hderiv (j : Fin n) :=
+    Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn Ω
+      (proj.contDiff.comp_contDiffOn hu) (U := stokesVelocityOfH2 Ω U i) (hU i) j
+  change (↑(∑ j, velocityH2TransportProduct Ω E Z U i j) : FlowSpace n → ℝ) =ᵐ[μ[Ω]] _
+  filter_upwards [Lp.coeFn_finsetSum Finset.univ fun j => velocityH2TransportProduct Ω E Z U i j,
+    ae_all_iff.2 (velocityH2TransportProduct_ae_eq Ω E Z U i), ae_all_iff.2 hderiv,
+    ae_all_iff.2 hZ, ae_restrict_mem Ω.isOpen.measurableSet] with x hsum hprod hd hz hx
+  rw [hsum, Finset.sum_apply, transportDeriv_component]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [hprod j, hz j, hd j]
+  have hcoord := (proj.hasFDerivAt.comp x
+    ((hu.differentiableOn (by decide)).differentiableAt
+      (Ω.isOpen.mem_nhds hx)).hasFDerivAt).fderiv
+  change fderiv ℝ (proj ∘ u) x = _ at hcoord
+  rw [hcoord]
+  rfl
+
+set_option maxHeartbeats 1400000 in
+-- Match the scalar normal traces with the component projections of the extended differential.
+/-- The mixed classical natural condition gives zero viscous traction on the
+natural part. The Sobolev trace is identified using the same continuous
+extension as in the classical boundary condition. -/
+theorem unsteadyViscousTraction_zero_of_classical {B : BoundaryData Ω} (T : B.TraceFamily)
+    {ΓN : Set (FlowSpace n)} {ν : ℝ} {g u f : FlowSpace n → FlowSpace n}
+    {p : FlowSpace n → ℝ} (h : IsSteadyNavierStokes (StokesSurface.ofBoundaryData B) ΓN
+      ν g u p f)
+    (U : Fin n → SobolevEuclidean n 2 2 Ω) (P : SobolevEuclidean n 1 2 Ω)
+    (hU : ∀ i, fn (U i) =ᵐ[μ[Ω]] fun x => u x i)
+    (hP : fn P =ᵐ[μ[Ω]] p) (i : Fin n) :
+    (stokesViscousTractionOfH2 Ω T ν U P i : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓN]
+      (0 : FlowSpace n → ℝ) := by
+  obtain ⟨D, hD, hDu, hzero⟩ := h.natural
+  let proj : FlowSpace n →L[ℝ] ℝ := EuclideanSpace.proj i
+  have hreg : ContDiffOn ℝ 1 (fun x => u x i) (Ω : Set (FlowSpace n)) :=
+    proj.contDiff.comp_contDiffOn (h.velocity_regular.of_le (by decide))
+  have hD' : ContinuousOn (fun x => proj.comp (D x)) (closure (Ω : Set (FlowSpace n))) :=
+    (ContinuousLinearMap.compL ℝ (FlowSpace n) (FlowSpace n) ℝ
+      proj).continuous.comp_continuousOn hD
+  have hDu' : EqOn (fun x => proj.comp (D x)) (fderiv ℝ (fun x => u x i)) (Ω : Set (FlowSpace
+    n)) := by
+    intro x hx
+    change proj.comp (D x) = fderiv ℝ (proj ∘ u) x
+    rw [hDu hx]
+    exact (proj.hasFDerivAt.comp x ((h.velocity_regular.differentiableOn (by
+      decide)).differentiableAt
+      (Ω.isOpen.mem_nhds hx)).hasFDerivAt).fderiv.symm
+  have hn := Chapter01.poissonNormalTrace_ae_eq T hreg (hU i) hD' hDu'
+  have hp := T.traceL_ae_eq 2 ENNReal.ofNat_ne_top P p hP h.pressure_continuous
+  filter_upwards [ae_mono Measure.restrict_le_self (stokesViscousTractionOfH2_ae_eq Ω T ν U P i),
+    ae_mono Measure.restrict_le_self hn, ae_mono Measure.restrict_le_self hp, hzero]
+    with x hx hn' hp' hz
+  rw [hx, hn', hp']
+  have hzi := congrArg (fun y : FlowSpace n => y i) hz
+  change ν * (D x (B.ν x)) i - p x * B.ν x i = 0 at hzi
+  change ν * (D x (B.ν x)) i - B.ν x i * p x = 0
+  rwa [mul_comm (B.ν x i)]
+
+set_option maxHeartbeats 2000000 in
+-- The momentum relation is obtained by taking representatives of each $L^2$ term.
+/-- A classical momentum slice with specified $H^2$ and $H^1$
+representatives gives the unsteady weak slice, with force minus acceleration.
+The natural traction vanishes with the same viscosity as in the PDE. -/
+theorem classicalUnsteadySlice_implies_weak {B : BoundaryData Ω} (T : B.TraceFamily)
+    (E : NavierStokesL4Embedding Ω)
+    {ΓN : Set (FlowSpace n)} {ν : ℝ} {g u f acc : FlowSpace n → FlowSpace n}
+    {p : FlowSpace n → ℝ}
+    (h : IsSteadyNavierStokes (StokesSurface.ofBoundaryData B) ΓN ν g u p (fun x => f x - acc x))
+    (U : Fin n → SobolevEuclidean n 2 2 Ω) (P : SobolevEuclidean n 1 2 Ω)
+    (A F : Fin n → StokesPressure Ω)
+    (W : StokesBoundaryValues (B.σ.restrict ΓNᶜ))
+    (hU : ∀ i, fn (U i) =ᵐ[μ[Ω]] fun x => u x i)
+    (hP : fn P =ᵐ[μ[Ω]] p)
+    (hA : ∀ i, (A i : FlowSpace n → ℝ) =ᵐ[μ[Ω]] fun x => acc x i)
+    (hF : ∀ i, (F i : FlowSpace n → ℝ) =ᵐ[μ[Ω]] fun x => f x i)
+    (hW : ∀ i, (W i : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓNᶜ] fun x => g x i) :
+    IsWeakNavierStokes Ω E (stokesBoundaryTrace Ω T ΓNᶜ) W ν (F - A)
+      (stokesVelocityOfH2 Ω U) (weakDeriv P 0) := by
+  have hu₁ := h.velocity_regular.of_le (show (1 : WithTop ℕ∞) ≤ 2 by norm_num)
+  let V := stokesVelocityOfH2 Ω U
+  have hV (i : Fin n) : fn (V i) =ᵐ[μ[Ω]] (fun x => u x i) := hU i
+  have hdiv := stokesClassicalDivergence Ω hu₁ (fun x hx => (h.equations x hx).2) hV
+  have hw : stokesBoundaryTrace Ω T ΓNᶜ V = W := by
+    apply PiLp.ext
+    intro i
+    rw [stokesBoundaryTrace_apply]
+    have hreg := (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.comp_continuousOn
+      h.velocity_continuous
+    have htrace : (T.traceL 2 ENNReal.ofNat_ne_top (V i) : FlowSpace n → ℝ)
+        =ᵐ[B.σ.restrict ΓNᶜ] fun x => u x i :=
+      ae_mono Measure.restrict_le_self
+        (T.traceL_ae_eq 2 ENNReal.ofNat_ne_top (V i) _ (hV i) hreg)
+    have hg : (fun x => u x i) =ᵐ[B.σ.restrict ΓNᶜ] fun x => g x i :=
+      h.essential.mono fun _ hx => congrArg (fun z : FlowSpace n => z i) hx
+    exact Lp.ext ((Chapter01.poissonBoundaryTrace_ae_eq T ΓNᶜ (V i)).trans
+      (htrace.trans (hg.trans (hW i).symm)))
+  have hs (i : Fin n) : (stokesViscousTractionOfH2 Ω T ν U P i : FlowSpace n → ℝ)
+      =ᵐ[B.σ.restrict (ΓNᶜ)ᶜ] (0 : StokesBoundaryValues (B.σ.restrict (ΓNᶜ)ᶜ)) i := by
+    have hzero := unsteadyViscousTraction_zero_of_classical Ω T h U P hU hP i
+    have hzero' : (stokesViscousTractionOfH2 Ω T ν U P i : FlowSpace n → ℝ)
+        =ᵐ[B.σ.restrict (ΓNᶜ)ᶜ] (0 : FlowSpace n → ℝ) := by
+      simpa only [compl_compl] using hzero
+    exact hzero'.trans (Lp.coeFn_zero ℝ 2 _).symm
+  let C := navierStokesH2Transport Ω E V U
+  have hm (i : Fin n) :
+      A i + C i + (ν • (-sobolevLaplacianL Ω (U i)) + weakDeriv P (MultiIndexLE.single i)) = F i
+        := by
+    let proj : FlowSpace n →L[ℝ] ℝ := EuclideanSpace.proj i
+    let Δi := sobolevLaplacianL Ω (U i)
+    let pi := weakDeriv P (MultiIndexLE.single i)
+    have hLap := Chapter01.poissonLaplacian_ae_eq
+      (proj.contDiff.comp_contDiffOn h.velocity_regular) (hU i)
+    have hCP := navierStokesH2Transport_ae_eq_classical Ω E hu₁ hV hU i
+    have hgrad := Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn Ω h.pressure_regular hP i
+    apply Lp.ext
+    filter_upwards [Lp.coeFn_add (A i + C i) (ν • (-Δi) + pi), Lp.coeFn_add (A i) (C i),
+      Lp.coeFn_add (ν • (-Δi)) pi, Lp.coeFn_smul ν (-Δi), Lp.coeFn_neg Δi,
+      hA i, hCP, hLap, hgrad, hF i, ae_restrict_mem Ω.isOpen.measurableSet]
+      with x h₁ h₂ h₃ h₄ h₅ ha hc hΔ hp hf hx
+    rw [h₁, Pi.add_apply, h₂, h₃, Pi.add_apply, Pi.add_apply, h₄, Pi.smul_apply, smul_eq_mul,
+      h₅, Pi.neg_apply, ha, hc, hΔ, hp, hf, ← EuclideanSpace.gradient_apply]
+    change acc x i + transportDeriv u u x i + (ν * (-Δ (proj ∘ u) x) + gradient p x i) = f x i
+    rw [(h.velocity_regular.contDiffAt (Ω.isOpen.mem_nhds hx)).laplacian_CLM_comp_left (l :=
+      proj)]
+    have hxi := congrArg (fun z : FlowSpace n => z i) (h.equations x hx).1
+    change -(ν * (Δ u x) i) + transportDeriv u u x i + gradient p x i = f x i - acc x i at hxi
+    change acc x i + transportDeriv u u x i + (ν * (-(Δ u x) i) + gradient p x i) = f x i
+    linarith only [hxi]
+  simpa only [IsWeakNavierStokes, stokesWeakLoad_zero, add_zero] using
+    unsteadyNavierStokesStrongSliceImpliesWeak Ω T h.natural_measurable.compl E ν U P A F
+      hm hdiv hw hs
+
+set_option maxHeartbeats 1800000 in
+-- The time-slice witnesses live in different Sobolev orders and in the two trace spaces.
+/-- **Equations (10.1), (10.3)–(10.4), and (10.9)–(10.10)** of [elman2014finite].
+The density-scaled classical solution gives the time-differentiable weak
+solution for componentwise $H^2$ velocity and $H^1$ pressure representatives.
+The acceleration represents the classical time derivative and is required to
+be the actual derivative of the $L^2$ velocity curve at interior times. -/
+theorem classicalUnsteady_implies_weak {B : BoundaryData Ω} (T : B.TraceFamily)
+    (E : NavierStokesL4Embedding Ω)
+    {ΓN : Set (FlowSpace n)} {ν τ : ℝ} {g u acc f : ℝ → FlowSpace n → FlowSpace n}
+    {p : ℝ → FlowSpace n → ℝ}
+    (h : IsClassicalUnsteadyNavierStokes (StokesSurface.ofBoundaryData B) ΓN ν τ g u acc f p)
+    (U : ℝ → Fin n → SobolevEuclidean n 2 2 Ω) (P : ℝ → SobolevEuclidean n 1 2 Ω)
+    (A F : ℝ → Fin n → StokesPressure Ω) (W : ℝ → StokesBoundaryValues (B.σ.restrict ΓNᶜ))
+    (hU : ∀ t ∈ Icc 0 τ, ∀ i, fn (U t i) =ᵐ[μ[Ω]] fun x => u t x i)
+    (hP : ∀ t ∈ Ioo 0 τ, fn (P t) =ᵐ[μ[Ω]] p t)
+    (hA : ∀ t ∈ Ioo 0 τ, ∀ i, (A t i : FlowSpace n → ℝ) =ᵐ[μ[Ω]] fun x => acc t x i)
+    (hF : ∀ t ∈ Ioo 0 τ, ∀ i, (F t i : FlowSpace n → ℝ) =ᵐ[μ[Ω]] fun x => f t x i)
+    (hW : ∀ t ∈ Ioo 0 τ, ∀ i,
+      (W t i : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓNᶜ] fun x => g t x i)
+    (hcont : ∀ i, ContinuousOn (fun s => velocityL2Component Ω i (stokesVelocityOfH2 Ω (U s)))
+      (Icc 0 τ))
+    (hderiv : ∀ t ∈ Ioo 0 τ, ∀ i,
+      HasDerivAt (fun s => velocityL2Component Ω i (stokesVelocityOfH2 Ω (U s))) (A t i) t) :
+    IsTimeDifferentiableWeakNavierStokes Ω E (stokesBoundaryTrace Ω T ΓNᶜ) ν τ W
+      (fun t => stokesVelocityOfH2 Ω (U t)) A F (fun t => weakDeriv (P t) 0) := by
+  refine ⟨h.finalTime_pos, (h.slices τ ⟨h.finalTime_pos, le_rfl⟩).viscosity_pos,
+    ?_, hcont, hderiv, ?_⟩
+  · intro i
+    have h0 : (0 : ℝ) ∈ Icc 0 τ := ⟨le_rfl, h.finalTime_pos.le⟩
+    apply Lp.ext
+    change fn (U 0 i) =ᵐ[μ[Ω]] ((0 : StokesPressure Ω) : FlowSpace n → ℝ)
+    filter_upwards [hU 0 h0 i, ae_restrict_mem Ω.isOpen.measurableSet,
+      Lp.coeFn_zero ℝ 2 μ[Ω]] with x hu hx hz
+    rw [hu, h.initial (subset_closure hx), hz]
+    rfl
+  · intro t ht
+    exact classicalUnsteadySlice_implies_weak Ω T E (h.slices t ⟨ht.1, ht.2.le⟩)
+      (U t) (P t) (A t) (F t) (W t) (hU t ⟨ht.1.le, ht.2.le⟩)
+      (hP t ht) (hA t ht) (hF t ht) (hW t ht)
+
+set_option maxHeartbeats 1200000 in
+-- The evaluation and finite-measure embeddings have different normed targets.
+/-- Uniform-in-space differentiability of bounded continuous component
+representatives supplies a genuine $L^2$ time derivative. Pointwise temporal
+differentiation identifies that derivative with the supplied acceleration. -/
+theorem velocityL2Component_hasDerivAt_of_uniformRepresentative
+    [IsFiniteMeasure (μ[Ω])]
+    {z : ℝ → StokesVelocity Ω} (i : Fin n)
+    {u : ℝ → FlowSpace n → ℝ} {a : FlowSpace n → ℝ}
+    {U : ℝ → (BoundedContinuousFunction (FlowSpace n) ℝ)} {dU : BoundedContinuousFunction
+      (FlowSpace n) ℝ}
+    {A : StokesPressure Ω} {t : ℝ}
+    (hvol : ∀ᶠ s in 𝓝 t, fn (z s i) =ᵐ[μ[Ω]] U s)
+    (hrep : ∀ᶠ s in 𝓝 t, ∀ x ∈ (Ω : Set (FlowSpace n)), U s x = u s x)
+    (hA : (A : FlowSpace n → ℝ) =ᵐ[μ[Ω]] a)
+    (hpoint : ∀ x ∈ (Ω : Set (FlowSpace n)), HasDerivAt (fun s => u s x) (a x) t)
+    (hU : HasDerivAt U dU t) :
+    HasDerivAt (fun s => velocityL2Component Ω i (z s)) A t := by
+  let L : (BoundedContinuousFunction (FlowSpace n) ℝ) →L[ℝ] StokesPressure Ω :=
+    BoundedContinuousFunction.toLp 2 μ[Ω] ℝ
+  have hacc : L dU = A := by
+    apply Lp.ext
+    refine (BoundedContinuousFunction.coeFn_toLp (p := 2) (μ := μ[Ω]) (𝕜 := ℝ) dU).trans
+      ((ae_restrict_mem Ω.isOpen.measurableSet).mono fun x hx => ?_)
+      |>.trans hA.symm
+    let ev : (BoundedContinuousFunction (FlowSpace n) ℝ) →L[ℝ] ℝ :=
+      BoundedContinuousFunction.evalCLM ℝ x
+    have heval := ev.hasFDerivAt.comp_hasDerivAt t hU
+    have heq : (fun s => u s x) =ᶠ[𝓝 t] (fun s => ev (U s)) :=
+      hrep.mono fun s hs => (hs x hx).symm
+    exact (heval.congr_of_eventuallyEq heq).unique (hpoint x hx)
+  rw [← hacc]
+  apply (L.hasFDerivAt.comp_hasDerivAt t hU).congr_of_eventuallyEq
+  filter_upwards [hvol] with s hs
+  apply Lp.ext
+  change fn (z s i) =ᵐ[μ[Ω]] (L (U s) : FlowSpace n → ℝ)
+  exact hs.trans (BoundedContinuousFunction.coeFn_toLp (p := 2) (μ := μ[Ω])
+    (𝕜 := ℝ) (U s)).symm
+
+/-- The finite-measure embedding sends sup-norm continuous velocity
+representatives to continuous spatial $L^2$ curves, including at endpoints. -/
+theorem velocityL2Component_continuousOn_of_uniformRepresentative
+    [IsFiniteMeasure (μ[Ω])]
+    {z : ℝ → StokesVelocity Ω} (i : Fin n) {J : Set ℝ}
+    {U : ℝ → (BoundedContinuousFunction (FlowSpace n) ℝ)}
+    (hvol : ∀ s ∈ J, fn (z s i) =ᵐ[μ[Ω]] U s) (hU : ContinuousOn U J) :
+    ContinuousOn (fun s => velocityL2Component Ω i (z s)) J := by
+  let L : (BoundedContinuousFunction (FlowSpace n) ℝ) →L[ℝ] StokesPressure Ω :=
+    BoundedContinuousFunction.toLp 2 μ[Ω] ℝ
+  apply (L.continuous.comp_continuousOn hU).congr
+  intro s hs
+  apply Lp.ext
+  change fn (z s i) =ᵐ[μ[Ω]] (L (U s) : FlowSpace n → ℝ)
+  exact (hvol s hs).trans (BoundedContinuousFunction.coeFn_toLp (p := 2) (μ := μ[Ω])
+    (𝕜 := ℝ) (U s)).symm
+
+set_option maxHeartbeats 1700000 in
+-- The finite-measure component embeddings preserve both endpoint continuity
+-- and the derivatives at interior times.
+/-- Uniformly regular time curves for the classical components supply the two
+$L^2$ time hypotheses of the classical-to-weak theorem. The value of the
+derivative is recovered from the pointwise classical derivative. -/
+theorem classicalUnsteadyL2_timeRegularity_of_uniform {B : BoundaryData Ω}
+    {ΓN : Set (FlowSpace n)} {ν τ : ℝ} {g u acc f : ℝ → FlowSpace n → FlowSpace n}
+    {p : ℝ → FlowSpace n → ℝ}
+    (h : IsClassicalUnsteadyNavierStokes (StokesSurface.ofBoundaryData B) ΓN ν τ g u acc f p)
+    (Z : ℝ → StokesVelocity Ω) (A : ℝ → Fin n → StokesPressure Ω)
+    (X : Fin n → ℝ → BoundedContinuousFunction (FlowSpace n) ℝ)
+    (hZ : ∀ t ∈ Icc 0 τ, ∀ i, fn (Z t i) =ᵐ[μ[Ω]] fun x => u t x i)
+    (hA : ∀ t ∈ Ioo 0 τ, ∀ i, (A t i : FlowSpace n → ℝ) =ᵐ[μ[Ω]] fun x => acc t x i)
+    (hX : ∀ t ∈ Icc 0 τ, ∀ i, ∀ x ∈ (Ω : Set (FlowSpace n)), X i t x = u t x i)
+    (hXcont : ∀ i, ContinuousOn (X i) (Icc 0 τ))
+    (hXderiv : ∀ t ∈ Ioo 0 τ, ∀ i, DifferentiableAt ℝ (X i) t) :
+    (∀ i, ContinuousOn (fun t => velocityL2Component Ω i (Z t)) (Icc 0 τ)) ∧
+      ∀ t ∈ Ioo 0 τ, ∀ i, HasDerivAt (fun s => velocityL2Component Ω i (Z s)) (A t i) t := by
+  let _ : IsFiniteMeasure (μ[Ω]) := B.isFiniteMeasure_volume_restrict
+  have hvol (t : ℝ) (ht : t ∈ Icc 0 τ) (i : Fin n) :
+      fn (Z t i) =ᵐ[μ[Ω]] X i t :=
+    (hZ t ht i).trans ((ae_restrict_mem Ω.isOpen.measurableSet).mono
+      fun x hx => (hX t ht i x hx).symm)
+  refine ⟨fun i => velocityL2Component_continuousOn_of_uniformRepresentative Ω i
+    (fun t ht => hvol t ht i) (hXcont i), ?_⟩
+  intro t ht i
+  have ht' : Icc 0 τ ∈ 𝓝 t := Icc_mem_nhds ht.1 ht.2
+  refine velocityL2Component_hasDerivAt_of_uniformRepresentative Ω i
+    (U := X i) (z := Z) (u := fun s x => u s x i) (a := fun x => acc t x i)
+    ?_ ?_ (hA t ht i) ?_ (hXderiv t ht i).hasDerivAt
+  · filter_upwards [ht'] with s hs
+    exact hvol s hs i
+  · filter_upwards [ht'] with s hs
+    exact hX s hs i
+  · intro x hx
+    exact (EuclideanSpace.proj (𝕜 := ℝ) i).hasFDerivAt.comp_hasDerivAt t
+      ((h.time_derivative t ⟨ht.1, ht.2.le⟩ x hx).hasDerivAt ht')
+
+end UnsteadyStrongToWeak
 
 /-- The nonimpulsive ramp used for the scalar and vector boundary data. -/
 def boundaryRamp (β t : ℝ) : ℝ := 1 - Real.exp (-β * t)

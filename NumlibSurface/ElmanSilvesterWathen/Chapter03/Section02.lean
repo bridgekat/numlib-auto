@@ -547,6 +547,69 @@ private theorem stokesRestrictBoundaryPairing {B : BoundaryData Ω} (T : B.Trace
     ⟪r, T.traceL 2 ENNReal.ofNat_ne_top v⟫_ℝ = ⟪s, Chapter01.poissonBoundaryTrace T ΓDᶜ v⟫_ℝ := by
   exact Chapter01.poissonBoundaryPairing_eq_neumann T hΓD hs ⟨v, hv⟩
 
+/-- The physical traction with kinematic viscosity: the normal velocity
+derivative is scaled by viscosity and the pressure term is unscaled. -/
+noncomputable def stokesViscousTractionOfH2 {B : BoundaryData Ω} (T : B.TraceFamily)
+    (ν : ℝ) (u : Fin n → SobolevEuclidean n 2 2 Ω) (p : SobolevEuclidean n 1 2 Ω) :
+    StokesBoundaryValues B.σ :=
+  WithLp.toLp 2 fun i =>
+    ν • (T.memLp_normalTrace (u i)).toLp (T.normalTrace (u i)) -
+      B.mulNormalL 2 i (T.traceL 2 ENNReal.ofNat_ne_top p)
+
+/-- Each component is represented by the corresponding physical normal traction. -/
+theorem stokesViscousTractionOfH2_ae_eq {B : BoundaryData Ω} (T : B.TraceFamily)
+    (ν : ℝ) (u : Fin n → SobolevEuclidean n 2 2 Ω) (p : SobolevEuclidean n 1 2 Ω) (i : Fin n) :
+    (stokesViscousTractionOfH2 Ω T ν u p i : FlowSpace n → ℝ) =ᵐ[B.σ]
+      fun x => ν * T.normalTrace (u i) x - B.ν x i * T.traceL 2 ENNReal.ofNat_ne_top p x := by
+  let q := (T.memLp_normalTrace (u i)).toLp (T.normalTrace (u i))
+  let r := B.mulNormalL 2 i (T.traceL 2 ENNReal.ofNat_ne_top p)
+  change (↑(ν • q - r) : FlowSpace n → ℝ) =ᵐ[B.σ] _
+  filter_upwards [Lp.coeFn_sub (ν • q) r, Lp.coeFn_smul ν q,
+    (T.memLp_normalTrace (u i)).coeFn_toLp,
+    B.coeFn_mulNormalL 2 i (T.traceL 2 ENNReal.ofNat_ne_top p)] with x hx hν hq hr
+  rw [hx, Pi.sub_apply, hν, Pi.smul_apply, smul_eq_mul, hq, hr]
+
+set_option maxHeartbeats 1100000 in
+-- The componentwise Green identities use both Sobolev orders and the vector trace.
+/-- Summing the two Green identities yields the viscosity-weighted momentum
+pairing on homogeneous Dirichlet tests, with natural traction retained.
+The volume loads are the weak Laplacians and pressure derivatives. -/
+theorem stokesViscousMomentumGreen {B : BoundaryData Ω} (T : B.TraceFamily)
+    {ΓD : Set (FlowSpace n)} (hΓD : MeasurableSet ΓD)
+    (ν : ℝ) (u : Fin n → SobolevEuclidean n 2 2 Ω) (p : SobolevEuclidean n 1 2 Ω)
+    {s : StokesBoundaryValues (B.σ.restrict ΓDᶜ)}
+    (hs : ∀ i, (stokesViscousTractionOfH2 Ω T ν u p i : FlowSpace n → ℝ)
+      =ᵐ[B.σ.restrict ΓDᶜ] s i)
+    (v : (stokesBoundaryTrace Ω T ΓD).ker) :
+    ν * stokesVelocityForm Ω (stokesVelocityOfH2 Ω u) v -
+      stokesPressureForm Ω (SobolevMultiIndex.weakDeriv p 0) v =
+    (∑ i, Elliptic.load Ω
+      (ν • (-sobolevLaplacianL Ω (u i)) + SobolevMultiIndex.weakDeriv p (MultiIndexLE.single i))
+      ((v : StokesVelocity Ω) i)) + stokesWeakLoad Ω (stokesBoundaryTrace Ω T ΓDᶜ) s v := by
+  let V : StokesVelocity Ω := v
+  have htrace : stokesBoundaryTrace Ω T ΓD V = 0 := v.property
+  change ν * stokesVelocityForm Ω (stokesVelocityOfH2 Ω u) V -
+      stokesPressureForm Ω (SobolevMultiIndex.weakDeriv p 0) V =
+    _ + ⟪s, stokesBoundaryTrace Ω T ΓDᶜ V⟫_ℝ
+  rw [stokesVelocityForm_apply, stokesPressureForm_apply, Finset.mul_sum,
+    ← Finset.sum_sub_distrib, PiLp.inner_apply, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  let vi := V i
+  have hi : Chapter01.poissonBoundaryTrace T ΓD vi = 0 :=
+    congrArg (fun z : StokesBoundaryValues (B.σ.restrict ΓD) => z i) htrace
+  have hvisc := Chapter01.greenPoisson_h2 T (u i) vi
+  rw [Chapter01.poissonWeakLoad_apply] at hvisc
+  change Elliptic.dirichletForm Ω (stokesVelocityOfH2 Ω u i) vi = _ at hvisc
+  have hp := stokesPressureGreen Ω T p vi i
+  have hn := stokesRestrictBoundaryPairing Ω T hΓD (hs i) vi hi
+  change ⟪(ν • (T.memLp_normalTrace (u i)).toLp (T.normalTrace (u i)) -
+    B.mulNormalL 2 i (T.traceL 2 ENNReal.ofNat_ne_top p)), T.traceL 2 ENNReal.ofNat_ne_top vi⟫_ℝ =
+    _ at hn
+  rw [inner_sub_left, real_inner_smul_left] at hn
+  rw [stokesBoundaryTrace_apply, Elliptic.load_add, Elliptic.load_smul]
+  have hweighted := congrArg (ν * ·) hvisc
+  linarith only [hweighted, hp, hn]
+
 /-- An $H^2$ velocity and $H^1$ pressure satisfying the homogeneous Stokes momentum
 and divergence equations in $L^2$, with the prescribed mixed traces, satisfy
 (3.22)–(3.23). Green's identities apply componentwise to all $H^1$ tests. -/
@@ -620,7 +683,8 @@ private theorem stokesClassicalMomentum {u : FlowSpace n → FlowSpace n} {p : F
   change gradient p x i = (Δ u x) i
   linarith only [hxi]
 
-private theorem stokesClassicalDivergence {u : FlowSpace n → FlowSpace n}
+/-- A classical divergence-free representative has zero weak divergence. -/
+theorem stokesClassicalDivergence {u : FlowSpace n → FlowSpace n}
     (hu : ContDiffOn ℝ 1 u (Ω : Set (FlowSpace n)))
     (hd : ∀ x ∈ (Ω : Set (FlowSpace n)), EuclideanSpace.div u x = 0)
     {U : StokesVelocity Ω}

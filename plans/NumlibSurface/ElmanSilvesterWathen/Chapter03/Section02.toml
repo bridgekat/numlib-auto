@@ -150,3 +150,19 @@ source = 'elman2014finite, §3.2, (3.27)–(3.28), enclosed flow'
 [[node]]
 id = 'stokesMixed_constant_pressure_eq_zero'
 source = 'elman2014finite, §3.2, (3.27), mixed boundary'
+
+[[node]]
+id = 'stokesClassicalDivergence'
+source = 'elman2014finite, Eqs. (3.1), (10.10), classical and weak divergence'
+
+[[node]]
+id = 'stokesViscousMomentumGreen'
+source = 'elman2014finite, Eqs. (3.19), (3.22), (10.4), viscous-pressure Green identity'
+
+[[node]]
+id = 'stokesViscousTractionOfH2'
+source = 'elman2014finite, Eqs. (3.22), (10.4), physical viscosity traction'
+
+[[node]]
+id = 'stokesViscousTractionOfH2_ae_eq'
+source = 'elman2014finite, Eq. (10.4), component traction representative'

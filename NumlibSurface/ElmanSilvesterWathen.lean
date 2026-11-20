@@ -205,7 +205,7 @@ GMRES bound for exact invertible block preconditioning.
 | §9.2 Schur approximations | `Chapter09.Section02` | Pressure stencils and commutators |
 | §9.3 Solvers and performance | `Chapter09.Section03` | Pressure gauge, GMRES, and SIMPLE |
 | §9.4 Nonlinear iteration | `Chapter09.Section04` | Inexact Newton and relaxation |
-| §10.1 Reference problems | `Chapter10.Section01` | Unsteady models, ramps, circulation |
+| §10.1 Reference problems | `Chapter10.Section01` | Unsteady models, ramps, circulation, and weak transfer |
 | §10.2 Temporal discretization | `Chapter10.Section02` | Split stages, energy, and TR–AB2 |
 | §10.3 Iterative solvers | `Chapter10.Section03` | Oseen blocks and mass limits |
 | §11.1 Reference problems | `Chapter11.Section01` | Boussinesq scaling, cavity traces and profiles |
@@ -389,7 +389,7 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 9.** Mesh boundary conditions for the pressure models, concrete stabilizers,
   the assembled gauge pressure-operator hypotheses, PCD spectral bounds, and iterative
   experiments are pending.
-* **Chapter 10.** Geometric trace constructions, the unsteady classical-to-weak bridge,
+* **Chapter 10.** Geometric trace constructions and Sobolev regularity for the reference domains,
   existence, Sobolev convection cancellation, and temporal and spatial approximation
   analysis remain pending.
 * **Chapter 11.** Lateral mixed thermal uniqueness at weaker Sobolev regularity,
