@@ -40,21 +40,11 @@ source = 'elman2014finite, Eq. (9.66)'
 
 [[node]]
 id = "enclosedFlow_schur_isomorphism"
-kind = "theorem"
 source = 'elman2014finite, §9.3.5 and Problem 9.5'
-desc = '''
-Assume positive definite symmetric part of F, Bᵀ1=0, ker Bᵀ=span{1} in the stable case, or C symmetric PSD with ker Bᵀ∩ker C=span{1} in the stabilized case. Show F⁻¹ has positive definite symmetric part by substituting u=F⁻¹v into vᵀF⁻¹v. Then S restricts to an isomorphism of 1⊥. For stable LSC, the SPD mass and positive symmetric part of F give the same conclusion for both LSC factors and for their product/inverse on 1⊥.
-'''
-deps = ["_root_.ElmanSilvesterWathen.Chapter08.proposition_8_1", "navierStokesSchurComplement", "leastSquaresCommutatorPreconditioner"]
 
 [[node]]
 id = "enclosedFlow_gmres_no_breakdown"
-kind = "theorem"
 source = 'elman2014finite, Eqs. (9.67)–(9.69) and conclusion of §9.3.5'
-desc = '''
-For invertible F,M_F, Bᵀ1=0, C1=Cᵀ1=0, and S and pressure action J invertible on 1⊥ with J1=0, block elimination gives the kernel condition SJq=0 and v=(M_FF⁻¹−I)BᵀJq. Read (9.68) as Jq∈span{1}, not a dichotomy involving only 0 and 1. Since Jq∈1⊥, it is zero, and ker(K right-preconditioned)=0×span{1}; the range lies in U×1⊥. Apply Theorem 9.10 to consistent rhs and recover a solution of Kx=b via the right-preconditioner action. Verify J is invertible on the gauge for projected PCD under the chosen pressure-factor hypotheses.
-'''
-deps = ["theorem_9_10", "equation_9_64", "constantPressureOrthogonalProjection", "enclosedFlow_schur_isomorphism"]
 
 [[node]]
 id = "simpleBlockSplitting"
@@ -63,7 +53,6 @@ source = 'elman2014finite, Eq. (9.70)'
 [[node]]
 id = "simpleRelaxedIteration"
 source = 'elman2014finite, §9.3.6, displays following Eq. (9.70)'
-
 
 [[node]]
 id = 'equation_9_62'
@@ -102,7 +91,27 @@ deps = ['discreteNavierStokesNonlinearMap']
 
 [[node]]
 id = 'pcd_inverse_on_enclosed_pressure_gauge'
-kind = 'definition'
-desc = '''Apply the inverse of the pressure Laplacian restricted to the constant-mode orthogonal complement to the projected pressure convection–diffusion load. Extend the inverse action by zero to the constant line and verify invertibility on the gauge under the appropriate factor assumptions.'''
 source = 'elman2014finite, Eq. (9.66) and surrounding text'
-deps = ['constantPressureOrthogonalProjection', 'pressureConvectionDiffusionPreconditioner']
+
+[[node]]
+id = 'enclosedFlow_lsc_gauge_factors'
+source = 'elman2014finite, Problem 9.5(ii)'
+
+[[node]]
+id = 'enclosedPCDTransportOnGauge_injective'
+source = 'elman2014finite, §9.3.5, Eq. (9.66) and surrounding text'
+
+[[node]]
+id = 'enclosedPCDResponse_gauge'
+source = 'elman2014finite, §9.3.5, Eq. (9.66) and surrounding text'
+
+[[node]]
+id = 'enclosedFlow_rightPreconditioned_mem_range'
+source = 'elman2014finite, Eqs. (9.67)–(9.69) and Theorem 9.10'
+
+[[node]]
+id = 'enclosedPCD_assembled_gauge_hypotheses'
+kind = 'theorem'
+source = 'elman2014finite, §9.3.5, immediately before and after Eq. (9.66)'
+desc = '''For the concrete enclosed-flow pressure discretization with Neumann conditions, identify the discrete constant vector, prove invertibility of the pressure Laplacian on its Euclidean orthogonal complement, and establish positivity of the pressure convection–diffusion quadratic form on that complement under verified mesh and wind hypotheses. Connect these factors to the pressure mass and gauge response in the block system.'''
+deps = ['enclosedPCDTransportOnGauge_injective', 'enclosedPCDResponse_gauge']

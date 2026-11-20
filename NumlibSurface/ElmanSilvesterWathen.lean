@@ -114,8 +114,9 @@ analysis gives the mixed error identity and small-data Galerkin estimates. Chapt
 factorizations, spectral bounds, exact-preconditioner iteration counts, and the
 comparison of physical GMRES iterates. The pressure Schur approximations include the exact
 commutator defect and weighted column minimization for the least-squares formula.
-The solver analysis gives the pressure gauge, compatible singular GMRES termination,
-and the SIMPLE splitting. The nonlinear analysis gives the Galerkin correction system,
+The solver analysis gives the Schur and LSC isomorphisms on the enclosed-pressure gauge,
+projected PCD, compatible singular GMRES termination, and the SIMPLE splitting.
+The nonlinear analysis gives the Galerkin correction system,
 residual stopping rule, and local inexact Newton convergence. The chapter discussion
 gives Vanka patches, the distributive change of variables, and augmented block algebra.
 Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped reference data.
@@ -348,8 +349,8 @@ GMRES bound for exact invertible block preconditioning.
   convection cancellation, continuous small-data existence, approximation of general
   nonsingular branches, geometric rates, and localized residual estimation are pending.
 * **Chapter 9.** Mesh boundary conditions for the pressure models, concrete stabilizers,
-  the pressure-gauged preconditioner, PCD spectral bounds, and iterative experiments
-  are pending.
+  the assembled gauge pressure-operator hypotheses, PCD spectral bounds, and iterative
+  experiments are pending.
 * **Chapter 10.** Geometric trace constructions, the unsteady classical-to-weak bridge,
   existence, Sobolev convection cancellation, and temporal and spatial approximation
   analysis remain pending.
