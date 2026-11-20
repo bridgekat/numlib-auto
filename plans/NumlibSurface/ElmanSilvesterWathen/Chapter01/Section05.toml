@@ -2,8 +2,6 @@ namespace = "ElmanSilvesterWathen.Chapter01"
 
 [[node]]
 id = 'definition_1_1'
-kind = 'definition'
-desc = 'Use the real L² inner products for scalar fields and componentwise vector fields, (u,v)=∫Ω u·v, and the square-root norm, with its squared norm equal to the sum of component squared norms.'
 source = 'elman2014finite, Definition 1.1'
 
 [[node]]
@@ -12,16 +10,11 @@ source = 'elman2014finite, Lemma 1.2, full Dirichlet case'
 
 [[node]]
 id = 'lemma_1_2'
-kind = 'theorem'
-desc = 'For the full Dirichlet case Ω contained in a square of side L, ‖v‖≤L‖∇v‖ on H¹₀ by the slab bound. For mixed conditions with positive-measure essential part on a bounded connected Lipschitz domain, use a domain-and-boundary dependent constant CΩ,D. The PDF prints L also in the mixed case. The bound by L is false for arbitrarily small Dirichlet patches, as logarithmic cutoffs in dimension two demonstrate.'
-source = 'elman2014finite, Lemma 1.2, (1.54)'
+source = 'elman2014finite, Lemma 1.2'
 
 [[node]]
-id = 'weakPoissonWellPosed'
-kind = 'theorem'
-desc = 'For admissible essential trace, L² source and Neumann data and positive essential boundary measure, the weak solution exists uniquely by the trace bound, Poincaré–Friedrichs and Lax–Milgram applied after lifting the trace.'
+id = 'weakPoisson_existsUnique'
 source = 'elman2014finite, §1.5 before (1.56)'
-deps = ["poissonLoad", "isWeakPoissonSolution", "lemma_1_2"]
 
 [[node]]
 id = 'poissonGalerkinOrthogonality'
@@ -33,16 +26,11 @@ source = 'elman2014finite, Theorem 1.3, (1.60)'
 
 [[node]]
 id = 'definition_1_4'
-kind = 'definition'
-desc = 'Real H¹ inner product is (u,v)+(∇u,∇v), with associated Hilbert norm.'
 source = 'elman2014finite, Definition 1.4, (1.62)–(1.63)'
 
 [[node]]
 id = 'lemma_1_5'
-kind = 'theorem'
-desc = 'For bounded Lipschitz Ω, including polygonal domains, some C∂Ω bounds the boundary L² norm of tr v by C∂Ω‖v‖H¹ for every v∈H¹.'
 source = 'elman2014finite, Lemma 1.5'
-deps = ["definition_1_4"]
 
 [[node]]
 id = 'noL2BoundaryTraceBound'
@@ -52,10 +40,7 @@ source = 'elman2014finite, §1.5.1, after Lemma 1.5'
 
 [[node]]
 id = 'proposition_1_6'
-kind = 'theorem'
-desc = 'Under the corrected Poincaré–Friedrichs hypotheses, ‖∇v‖≤‖v‖H¹≤CΩ,D‖∇v‖ on H_E₀¹.'
 source = 'elman2014finite, Proposition 1.6, (1.64)'
-deps = ["lemma_1_2", "definition_1_4"]
 
 [[node]]
 id = 'theorem_1_7'
@@ -63,14 +48,10 @@ source = 'elman2014finite, Theorem 1.7, (1.65)'
 
 [[node]]
 id = 'definition_1_8'
-kind = 'definition'
-desc = 'H² consists of H¹ functions with generalized second derivatives in L² and is Hilbert with squared norm ‖u‖H¹²+‖D²u‖². In 2D the latter is the sum of squared L² norms of u_xx, u_xy and u_yy, counting the mixed partial once.'
 source = 'elman2014finite, Definition 1.8'
 
 [[node]]
 id = 'definition_1_9'
-kind = 'definition'
-desc = 'H² regularity means a mesh-independent CΩ such that each f∈L² admits a solution u∈H_E¹∩H² with ‖u‖H²≤CΩ‖f‖. Use homogeneous boundary data or formulate this for the homogeneous solution operator, since f=0 forces u=0.'
 source = 'elman2014finite, Definition 1.9'
 
 [[node]]

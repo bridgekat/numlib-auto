@@ -195,3 +195,6 @@ id = "Triangulation.traceFamily_of_convex_traceL"
 
 [[node]]
 id = "Triangulation.interiorEdgesSubset_of_convex"
+
+[[node]]
+id = "Triangulation.isCompactEmbedding_fnL"

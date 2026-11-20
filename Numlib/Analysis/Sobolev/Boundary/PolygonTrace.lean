@@ -1481,4 +1481,90 @@ theorem interiorEdgesSubset_of_convex (hc : Convex ℝ (Ω : Set 𝔼₂)) : �
 
 end Triangulation
 
+/-! ### Compact volume inclusion on polygons -/
+
+namespace Triangulation
+
+open EuclideanSpace Filter SobolevMultiIndex
+open scoped Topology
+
+local notation "b" => OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin 2) ℝ)
+
+private abbrev polygonL2 (U : Opens 𝔼₂) := Lp ℝ 2 (volume.restrict (U : Set 𝔼₂))
+
+private def polygonL2Restrict {Ω : Opens 𝔼₂} (𝒯 : Triangulation Ω) (T : 𝒯.elems) :
+    polygonL2 Ω →L[ℝ] polygonL2 (𝒯.Kopens T) :=
+  Lp.monoMeasureL (Measure.restrict_mono (𝒯.K_subset T) le_rfl)
+
+private def polygonL2RestrictAll {Ω : Opens 𝔼₂} (𝒯 : Triangulation Ω) :
+    polygonL2 Ω →ₗ[ℝ] WithLp 2 (∀ T : 𝒯.elems, polygonL2 (𝒯.Kopens T)) :=
+  (WithLp.linearEquiv 2 ℝ _).symm.toLinearMap.comp
+    (LinearMap.pi fun T => (polygonL2Restrict 𝒯 T).toLinearMap)
+
+private theorem isometry_polygonL2RestrictAll {Ω : Opens 𝔼₂} (𝒯 : Triangulation Ω) :
+    Isometry (polygonL2RestrictAll 𝒯) := by
+  apply AddMonoidHomClass.isometry_of_norm
+  intro f
+  apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+  rw [PiLp.norm_sq_eq_of_L2]
+  have hf : IntegrableOn (fun x : 𝔼₂ => f x * f x) (Ω : Set 𝔼₂) :=
+    (Lp.memLp f).integrable_mul (Lp.memLp f)
+  rw [← real_inner_self_eq_norm_sq f, L2.inner_eq_integral_mul, 𝒯.setIntegral_eq_sum_K hf]
+  refine Finset.sum_congr rfl fun T _ => ?_
+  change ‖polygonL2Restrict 𝒯 T f‖ ^ 2 = ∫ x in 𝒯.K T, f x * f x
+  rw [← real_inner_self_eq_norm_sq, L2.inner_eq_integral_mul]
+  have h : (polygonL2Restrict 𝒯 T f : 𝔼₂ → ℝ) =ᵐ[volume.restrict (𝒯.K T)] f :=
+    Lp.coeFn_monoMeasureL (Measure.restrict_mono (𝒯.K_subset T) le_rfl) f
+  exact integral_congr_ae (h.mono fun x hx => congrArg (fun a : ℝ => a * a) hx)
+
+/-- The inclusion from $H^1$ into $L^2$ is compact on a triangulated planar domain.
+Restrict a bounded sequence to each triangle and extract a common convergent subsequence.
+The squared domain norm is the sum of the squared norms on the open elements. -/
+theorem isCompactEmbedding_fnL {Ω : Opens 𝔼₂} (𝒯 : Triangulation Ω) :
+    IsCompactEmbedding (fnL ℝ b 1 2 Ω volume).toLinearMap := by
+  let A (T : 𝒯.elems) : SobolevEuclidean 2 1 2 Ω →L[ℝ] polygonL2 (𝒯.Kopens T) :=
+    (fnL ℝ b 1 2 (𝒯.Kopens T) volume).comp
+      (restrictL ℝ b 1 2 volume (𝒯.Kopens_le T))
+  have hA (T : 𝒯.elems) : IsCompactOperator (A T) := by
+    have hcompact : IsCompactEmbedding (fnL ℝ b 1 2 (𝒯.Kopens T) volume).toLinearMap := by
+      rw [← toLpₗ_self]
+      have : Fact (1 ≤ ((2 : ℝ≥0) : ℝ≥0∞)) := ⟨by norm_num⟩
+      exact SobolevEuclidean.isCompactEmbedding_toLp_self_of_isSobolevExtensionDomain
+        (isSobolevExtensionDomainAll_openTriangleOpens (T.1 0) (T.1 1) (T.1 2) (𝒯.li T) 2)
+        (isBounded_openTriangle _ _ _).measure_lt_top.ne
+    change IsCompactOperator ((fnL ℝ b 1 2 (𝒯.Kopens T) volume) ∘
+      (restrictL ℝ b 1 2 volume (𝒯.Kopens_le T)))
+    exact hcompact.isCompactOperator.comp_clm _
+  have hAR (T : 𝒯.elems) (v : SobolevEuclidean 2 1 2 Ω) :
+      A T v = polygonL2Restrict 𝒯 T (fnL ℝ b 1 2 Ω volume v) := by
+    apply Lp.ext
+    change fn (restrictL ℝ b 1 2 volume (𝒯.Kopens_le T) v)
+      =ᵐ[volume.restrict (𝒯.K T)] (polygonL2Restrict 𝒯 T (fnL ℝ b 1 2 Ω volume v) : 𝔼₂ → ℝ)
+    refine (fn_restrictL (𝒯.Kopens_le T) v).trans ?_
+    exact (Lp.coeFn_monoMeasureL (Measure.restrict_mono (𝒯.K_subset T) le_rfl)
+      (fnL ℝ b 1 2 Ω volume v)).symm
+  refine IsCompactEmbedding.of_forall_exists_subseq_tendsto isContinuousEmbedding_fnL ?_
+  rintro u ⟨M, hM⟩
+  let K (T : 𝒯.elems) := closure (A T '' Metric.closedBall 0 M)
+  have hK (T : 𝒯.elems) : IsCompact (K T) := (hA T).isCompact_closure_image_closedBall M
+  have hu (j : ℕ) : (fun T => A T (u j)) ∈ Set.univ.pi K :=
+    fun T _ => subset_closure ⟨u j, by simpa using hM j, rfl⟩
+  obtain ⟨w, -, φ, hφ, hconv⟩ := (isCompact_univ_pi hK).tendsto_subseq hu
+  have hconv' : Tendsto (fun j => polygonL2RestrictAll 𝒯 (fnL ℝ b 1 2 Ω volume (u (φ j)))) atTop
+      (𝓝 (WithLp.toLp 2 w)) := by
+    have h := ((PiLp.continuous_toLp 2 _).tendsto w).comp hconv
+    convert h using 1
+    funext j
+    apply WithLp.ofLp_injective
+    funext T
+    exact (hAR T _).symm
+  have hc : CauchySeq (fun j => fnL ℝ b 1 2 Ω volume (u (φ j))) := by
+    have h := hconv'.cauchySeq
+    rw [cauchySeq_iff_tendsto_dist_atTop_0] at h ⊢
+    simpa only [(isometry_polygonL2RestrictAll 𝒯).dist_eq] using h
+  obtain ⟨v, hv⟩ := cauchySeq_tendsto_of_complete hc
+  exact ⟨φ, v, hφ, hv⟩
+
+end Triangulation
+
 end
