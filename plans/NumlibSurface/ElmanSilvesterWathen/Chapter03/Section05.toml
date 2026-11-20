@@ -94,12 +94,6 @@ source = 'elman2014finite, Remark 3.26'
 deps = ["stokesPressurePoissonMatrices"]
 
 [[node]]
-id = 'definition_3_27'
-kind = 'definition'
-desc = 'Uniform stabilization means s(q)≥δ‖q‖ for δ>0 independent of h and q in the gauge-fixed space, with s(q)=sup_{v≠0}(q,div v)/‖∇v‖+sqrt(c(q,q)). Define the best δ as the infimum of s(q)/‖q‖ over nonzero q.'
-source = 'elman2014finite, Definition 3.27, (3.178)–(3.181)'
-
-[[node]]
 id = 'remark_3_28'
 kind = 'theorem'
 desc = 'For projection-stabilized Q₁–Q₁, combine the two bounds on s from weak inf-sup and sqrt(c)=‖(I−Π₀)q‖ to obtain s(q)≥c₁/(1+c₃)‖q‖ after renaming constants.'

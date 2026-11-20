@@ -53,13 +53,6 @@ id = 'discreteEssentialFluxCompatibility'
 source = 'elman2014finite, §3.3, (3.49)–(3.50)'
 
 [[node]]
-id = 'stokesNodalEssentialLift'
-kind = 'definition'
-desc = 'Construct the essential lift from the boundary nodes of the conforming velocity mesh and identify its trace with the interpolated boundary data.'
-source = 'elman2014finite, §3.3, (3.29)–(3.30), (3.49)–(3.50)'
-deps = ['mixedStokesGalerkin']
-
-[[node]]
 id = 'macroelementStability'
 kind = 'definition'
 desc = 'A macroelement is a connected patch with local restricted pressure and velocity tests vanishing on its outer boundary. Stability means local pressure nullspace equals constants. Connectivity of a partition requires a free velocity node in each shared macroelement interface, enabling independent normal flux tests.'

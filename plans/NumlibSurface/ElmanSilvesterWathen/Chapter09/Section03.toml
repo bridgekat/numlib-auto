@@ -9,15 +9,6 @@ id = "navierStokesRelativeStopping"
 source = 'elman2014finite, Eq. (9.62) and preceding/following text'
 
 [[node]]
-id = "idealNavierStokesBlockSolve"
-kind = "definition"
-source = 'elman2014finite, §§9.3.1–9.3.3'
-desc = '''
-The ideal PCD/LSC variant takes M_F=F and applies the pressure-block factors via exact solves as the mathematical idealization of the high-precision experiments. An inexact variant uses preconditioned iteration or fixed multigrid cycles for velocity and subsidiary pressure solves. Keep the linear operator fixed when using ordinary GMRES, or use flexible GMRES for variable/nonlinear actions.
-'''
-deps = ["pressureConvectionDiffusionPreconditioner", "leastSquaresCommutatorPreconditioner"]
-
-[[node]]
 id = "theorem_9_9"
 kind = "theorem"
 source = 'elman2014finite, Theorem 9.9 and Eq. (9.63)'

@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesNodalEssentialLift"
+source = "elman2014finite, §3.3, (3.29)–(3.30)"
+
+[[node]]
+id = "stokesNodalEssentialLift_coeff"
+source = "elman2014finite, §3.3, essential nodal data"
+
+[[node]]
+id = "stokesNodalEssentialLift_trace"
+source = "elman2014finite, §3.3, boundary interpolation"
+
+[[node]]
+id = "stokesNodalEssentialLift_trace_eq_full_interpolant"
+source = "elman2014finite, §3.3, homogeneous free velocity traces"

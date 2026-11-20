@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesStabilizedPressureFunctional"
+source = "elman2014finite, (3.180)"
+
+[[node]]
+id = "stokesStabilizedPressureFunctional_eq_iSup"
+source = "elman2014finite, (3.180), signed supremum"
+
+[[node]]
+id = "definition_3_27"
+source = "elman2014finite, Definition 3.27, (3.181)"
+
+[[node]]
+id = "stokesGeneralizedInfSup"
+source = "elman2014finite, Definition 3.27, best constant"
+
+[[node]]
+id = "definition_3_27_iff_pos_generalizedInfSup"
+source = "elman2014finite, Definition 3.27, best constant"
+
+[[node]]
+id = "stokesUniformStabilization_of_projection_bound"
+source = "elman2014finite, Remark 3.28, algebraic estimate (3.182)–(3.184)"
+
+[[node]]
+id = "stokesUniformStabilization_of_coarse_tests"
+source = "elman2014finite, Definition 3.27, coarse tests and jump control"
