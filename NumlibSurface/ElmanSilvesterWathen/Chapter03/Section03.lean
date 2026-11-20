@@ -12,11 +12,14 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 The discrete velocity is an essential lift plus a linear combination of homogeneous
 velocity functions. Pressure is expanded in the chosen discrete pressure space.
 With the negative divergence matrix the two off-diagonal blocks are transposes
-[elman2014finite].
+[elman2014finite]. The four-cell $Q_1$–$P_0$ Schur complement and its jump
+stabilization share an explicit orthogonal pressure eigenbasis.
 
 ## Not formalized
 
-* Concrete mesh pairs, macroelement tests, and stabilization results remain pending.
+* The Galerkin integration that yields the displayed patch matrices, the
+  mesh-wide macroelement stability results, and pressure projection stabilization
+  remain pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03
@@ -377,5 +380,370 @@ theorem discreteEssentialFluxCompatibility (B : BoundaryData Ω) (T : B.TraceFam
     stokesBoundaryFlux Ω B T lift = 0 := by
   rw [← stokesPressureForm_one_eq_boundaryFlux Ω B T _ hone]
   exact discreteFluxCompatibility Ω ℓ h (discretePressureKernel_mem_one Ω B T one hone htrace)
+
+section RectangularMacroelement
+
+open scoped Matrix
+
+/-- The transposed divergence block of the congruent $2\times2$ $Q_1$–$P_0$
+macroelement, ordered cyclically about the internal velocity node, as in (3.65). -/
+noncomputable def q1p0DivergenceTranspose (hx hy : ℝ) : Matrix (Fin 2) (Fin 4) ℝ :=
+  !![-hy / 2, hy / 2, hy / 2, -hy / 2;
+     -hx / 2, -hx / 2, hx / 2, hx / 2]
+
+/-- The scalar value on the two diagonal entries of the local viscous block
+in (3.67). -/
+noncomputable def q1p0ViscousDiagonal (hx hy : ℝ) : ℝ :=
+  (4 / 3) * (hy / hx + hx / hy)
+
+/-- The Schur complement $BA^{-1}B^T$ of (3.66). -/
+noncomputable def q1p0Schur (hx hy : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
+  let Bt := q1p0DivergenceTranspose hx hy
+  (q1p0ViscousDiagonal hx hy)⁻¹ • (Btᵀ * Bt)
+
+/-- Multiplying by the inverse viscous block gives the Schur complement when
+the common viscous diagonal entry is nonzero. -/
+theorem q1p0Schur_eq_blockProduct {hx hy : ℝ}
+    (h : q1p0ViscousDiagonal hx hy ≠ 0) :
+    q1p0Schur hx hy = (q1p0DivergenceTranspose hx hy)ᵀ *
+      (diagonal (fun _ : Fin 2 => q1p0ViscousDiagonal hx hy))⁻¹ *
+      q1p0DivergenceTranspose hx hy := by
+  have hinv : (diagonal (fun _ : Fin 2 => q1p0ViscousDiagonal hx hy))⁻¹ =
+      (q1p0ViscousDiagonal hx hy)⁻¹ • 1 := by
+    apply Matrix.inv_eq_right_inv
+    rw [← Matrix.smul_one_eq_diagonal, Matrix.mul_smul, Matrix.smul_mul, Matrix.one_mul,
+      smul_smul, inv_mul_cancel₀ h, one_smul]
+  rw [q1p0Schur, hinv, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul]
+
+/-- The constant, checkerboard, horizontal stripe and vertical stripe pressure
+modes in (3.70), in the order of the book. -/
+def q1p0PressureModes : Fin 4 → Fin 4 → ℝ :=
+  !![1, 1, 1, 1; 1, -1, 1, -1; 1, 1, -1, -1; 1, -1, -1, 1]
+
+/-- The four pressure modes are an orthogonal family of squared norm four. -/
+theorem q1p0PressureModes_orthogonal (i j : Fin 4) :
+    q1p0PressureModes i ⬝ᵥ q1p0PressureModes j = if i = j then 4 else 0 := by
+  fin_cases i <;> fin_cases j <;>
+    norm_num [q1p0PressureModes, dotProduct, Fin.sum_univ_succ]
+
+/-- Every pressure is the sum of its four orthogonal mode components. -/
+theorem q1p0PressureModes_expansion (p : Fin 4 → ℝ) :
+    p = ∑ i, ((q1p0PressureModes i ⬝ᵥ p) / 4) • q1p0PressureModes i := by
+  funext j
+  fin_cases j <;>
+    simp [q1p0PressureModes, dotProduct, Fin.sum_univ_succ] <;> ring
+
+private theorem q1p0Schur_mulVec_modes_raw (hx hy : ℝ) (i : Fin 4) :
+    q1p0Schur hx hy *ᵥ q1p0PressureModes i =
+      ((q1p0ViscousDiagonal hx hy)⁻¹ * ![0, 0, hx ^ 2, hy ^ 2] i) • q1p0PressureModes i := by
+  funext j
+  fin_cases i <;> fin_cases j <;>
+    simp [q1p0Schur, q1p0DivergenceTranspose, q1p0PressureModes, Matrix.mulVec, Matrix.mul_apply,
+      dotProduct, Fin.sum_univ_succ] <;> ring
+
+/-- **Equation (3.70)** of [elman2014finite]. The book's four eigenvalues are
+ordered with the pressure modes. Positive side lengths give positive stripe
+eigenvalues, leaving the constant and checkerboard modes in the kernel. -/
+theorem q1p0CheckerboardSpectrum {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy) (i : Fin 4) :
+    let a := hx * hy
+    let α := hy / hx
+    q1p0Schur hx hy *ᵥ q1p0PressureModes i =
+      (![0, 0, 3 * a / (4 * (1 + α ^ 2)), 3 * a * α ^ 2 / (4 * (1 + α ^ 2))] i) •
+        q1p0PressureModes i := by
+  dsimp only
+  rw [q1p0Schur_mulVec_modes_raw]
+  congr 1
+  have hx₀ := ne_of_gt hxpos
+  have hy₀ := ne_of_gt hypos
+  have ha : 0 < q1p0ViscousDiagonal hx hy :=
+    mul_pos (by norm_num) (add_pos (div_pos hypos hxpos) (div_pos hxpos hypos))
+  have hs : 0 < 1 + (hy / hx) ^ 2 := by positivity
+  fin_cases i <;> simp [q1p0ViscousDiagonal]
+  all_goals
+    field_simp [hx₀, hy₀, ne_of_gt ha, ne_of_gt hs]
+    ring
+
+/-- The rank-one minimal stabilization in (3.74). -/
+def q1p0MinimalStabilization : Matrix (Fin 4) (Fin 4) ℝ :=
+  Matrix.vecMulVec (q1p0PressureModes 1) (q1p0PressureModes 1)
+
+/-- The rank-one stabilization acts only on the checkerboard mode and has
+eigenvalue four on that mode. -/
+theorem q1p0MinimalStabilization_mulVec_modes (i : Fin 4) :
+    q1p0MinimalStabilization *ᵥ q1p0PressureModes i =
+      (if i = 1 then (4 : ℝ) else 0) • q1p0PressureModes i := by
+  rw [q1p0MinimalStabilization, Matrix.vecMulVec_mulVec, op_smul_eq_smul,
+    q1p0PressureModes_orthogonal]
+  by_cases hi : i = 1
+  · subst i
+    rfl
+  · simp [hi, Ne.symm hi]
+
+/-- The area-weighted four-cycle Laplacian in (3.81). -/
+def q1p0JumpStabilization (area : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
+  area • !![2, -1, 0, -1; -1, 2, -1, 0; 0, -1, 2, -1; -1, 0, -1, 2]
+
+/-- The pressure quadratic form equals the sum of squared jumps across the
+four interior edges, as in (3.80). -/
+theorem q1p0JumpStabilization_energy (a : ℝ) (p : Fin 4 → ℝ) :
+    p ⬝ᵥ (q1p0JumpStabilization a *ᵥ p) =
+      a * ((p 0 - p 1)^2 + (p 1 - p 2)^2 + (p 2 - p 3)^2 + (p 3 - p 0)^2) := by
+  simp [q1p0JumpStabilization, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
+  ring
+
+/-- **Equation (3.82)** of [elman2014finite]. The edge-jump matrix and the Schur
+complement have the same four pressure eigenmodes. -/
+theorem q1p0JumpStabilization_mulVec_modes (a : ℝ) (i : Fin 4) :
+    q1p0JumpStabilization a *ᵥ q1p0PressureModes i =
+      (![0, 4 * a, 2 * a, 2 * a] i) • q1p0PressureModes i := by
+  funext j
+  fin_cases i <;> fin_cases j <;>
+    simp [q1p0JumpStabilization, q1p0PressureModes, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_succ] <;> ring
+
+/-- **Equation (3.83)** of [elman2014finite]. The mode eigenvalues add under
+jump stabilization. -/
+theorem q1p0StabilizedSchur_mulVec_modes {hx hy : ℝ}
+    (hxpos : 0 < hx) (hypos : 0 < hy) (β : ℝ) (i : Fin 4) :
+    let a := hx * hy
+    let α := hy / hx
+    (q1p0Schur hx hy + β • q1p0JumpStabilization a) *ᵥ q1p0PressureModes i =
+      (![0, 4 * β * a, 3 * a / (4 * (1 + α ^ 2)) + 2 * β * a,
+        3 * a * α ^ 2 / (4 * (1 + α ^ 2)) + 2 * β * a] i) • q1p0PressureModes i := by
+  dsimp only
+  rw [Matrix.add_mulVec, Matrix.smul_mulVec, q1p0CheckerboardSpectrum hxpos hypos,
+    q1p0JumpStabilization_mulVec_modes, smul_smul, ← add_smul]
+  congr 1
+  fin_cases i <;> simp <;> ring
+
+/-- The four-cycle jump energy obeys the sharp mass-matrix upper bound
+precisely up to $\beta=1/4$. Here $a>0$ is the area of each cell. -/
+theorem q1p0JumpStabilization_massBound_iff {a β : ℝ} (ha : 0 < a) :
+    (∀ p : Fin 4 → ℝ, β * (p ⬝ᵥ (q1p0JumpStabilization a *ᵥ p)) ≤ a * (p ⬝ᵥ p)) ↔
+      β ≤ 1 / 4 := by
+  constructor
+  · intro h
+    have hp := h (q1p0PressureModes 1)
+    rw [q1p0JumpStabilization_mulVec_modes, dotProduct_smul, q1p0PressureModes_orthogonal] at hp
+    have hp' : β * (4 * a * 4) ≤ a * 4 := by simpa using hp
+    exact le_of_mul_le_mul_right (show β * a ≤ (1 / 4) * a by linarith) ha
+  · intro hβ p
+    let jumps := (p 0 - p 1)^2 + (p 1 - p 2)^2 + (p 2 - p 3)^2 + (p 3 - p 0)^2
+    have hj : 0 ≤ jumps := by dsimp only [jumps]; positivity
+    have hupper : jumps ≤ 4 * (p ⬝ᵥ p) := by
+      simp [jumps, dotProduct, Fin.sum_univ_succ]
+      nlinarith [sq_nonneg (p 0 + p 1), sq_nonneg (p 1 + p 2),
+        sq_nonneg (p 2 + p 3), sq_nonneg (p 3 + p 0)]
+    rw [q1p0JumpStabilization_energy]
+    calc
+      β * (a * jumps) ≤ (1 / 4) * (a * jumps) :=
+        mul_le_mul_of_nonneg_right hβ (mul_nonneg ha.le hj)
+      _ ≤ a * (p ⬝ᵥ p) := by
+        have hscaled := mul_le_mul_of_nonneg_left hupper ha.le
+        linarith
+
+/-- At the ideal jump parameter the checkerboard eigenvalue, relative to the
+pressure mass $aI$, is exactly one. The stripe eigenvalues are uniformly
+bounded between $1/2$ and $5/4$, independently of the aspect ratio. -/
+theorem q1p0IdealJumpStabilization_bounds {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy) :
+    let a := hx * hy
+    let α := hy / hx
+    (q1p0Schur hx hy + (1 / 4 : ℝ) • q1p0JumpStabilization a) *ᵥ q1p0PressureModes 1 =
+      a • q1p0PressureModes 1 ∧
+    (1 / 2 ≤ 3 / (4 * (1 + α ^ 2)) + 1 / 2 ∧
+      3 / (4 * (1 + α ^ 2)) + 1 / 2 ≤ 5 / 4) ∧
+    (1 / 2 ≤ 3 * α ^ 2 / (4 * (1 + α ^ 2)) + 1 / 2 ∧
+      3 * α ^ 2 / (4 * (1 + α ^ 2)) + 1 / 2 ≤ 5 / 4) := by
+  dsimp only
+  have hden : 0 < 4 * (1 + (hy / hx) ^ 2) := by positivity
+  refine ⟨?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  · rw [q1p0StabilizedSchur_mulVec_modes hxpos hypos]
+    congr 1
+    norm_num
+  · have : 0 ≤ 3 / (4 * (1 + (hy / hx) ^ 2)) := by positivity
+    linarith
+  · have h : 3 / (4 * (1 + (hy / hx) ^ 2)) ≤ (3 / 4 : ℝ) :=
+      (div_le_iff₀ hden).mpr (by nlinarith [sq_nonneg (hy / hx)])
+    linarith
+  · have : 0 ≤ 3 * (hy / hx) ^ 2 / (4 * (1 + (hy / hx) ^ 2)) := by positivity
+    linarith
+  · have h : 3 * (hy / hx) ^ 2 / (4 * (1 + (hy / hx) ^ 2)) ≤ (3 / 4 : ℝ) :=
+      (div_le_iff₀ hden).mpr (by ring_nf; norm_num)
+    linarith
+
+/-- The two interior divergence tests leave the constant and checkerboard
+modes free, as seen by equating pressures across opposite cells. -/
+theorem q1p0DivergenceTranspose_mulVec_eq_zero_iff {hx hy : ℝ}
+    (hxpos : 0 < hx) (hypos : 0 < hy) (p : Fin 4 → ℝ) :
+    q1p0DivergenceTranspose hx hy *ᵥ p = 0 ↔ p 0 = p 2 ∧ p 1 = p 3 := by
+  constructor
+  · intro hp
+    have h₀ := congrFun hp (0 : Fin 2)
+    have h₁ := congrFun hp (1 : Fin 2)
+    have hxy : hy / 2 * (-p 0 + p 1 + p 2 - p 3) = 0 := by
+      simp [q1p0DivergenceTranspose, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] at h₀
+      linear_combination h₀
+    have hyx : hx / 2 * (-p 0 - p 1 + p 2 + p 3) = 0 := by
+      simp [q1p0DivergenceTranspose, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] at h₁
+      linear_combination h₁
+    have hx := (mul_eq_zero.mp hxy).resolve_left (by positivity)
+    have hy := (mul_eq_zero.mp hyx).resolve_left (by positivity)
+    exact ⟨by linarith, by linarith⟩
+  · rintro ⟨h₀, h₁⟩
+    funext i
+    fin_cases i <;> simp [q1p0DivergenceTranspose, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_succ, h₀, h₁] <;> ring
+
+private theorem q1p0_mulVec_modeCoordinate (M : Matrix (Fin 4) (Fin 4) ℝ)
+    (eigenvalues : Fin 4 → ℝ)
+    (hM : ∀ i, M *ᵥ q1p0PressureModes i = eigenvalues i • q1p0PressureModes i)
+    (p : Fin 4 → ℝ) (i : Fin 4) :
+    q1p0PressureModes i ⬝ᵥ (M *ᵥ p) = eigenvalues i * (q1p0PressureModes i ⬝ᵥ p) := by
+  conv_lhs => rw [q1p0PressureModes_expansion p]
+  rw [Matrix.mulVec_sum, dotProduct_sum, Finset.sum_eq_single i]
+  · simp [Matrix.mulVec_smul, hM, dotProduct_smul, q1p0PressureModes_orthogonal]
+    ring
+  · intro j _ hj
+    simp [Matrix.mulVec_smul, hM, dotProduct_smul, q1p0PressureModes_orthogonal, Ne.symm hj]
+  · simp
+
+/-- Every positive jump stabilization on the congruent four-cell patch leaves
+exactly the constant pressure line in the kernel. -/
+theorem q1p0StabilizedSchur_mulVec_eq_zero_iff {hx hy β : ℝ}
+    (hxpos : 0 < hx) (hypos : 0 < hy) (hβ : 0 < β) (p : Fin 4 → ℝ) :
+    (q1p0Schur hx hy + β • q1p0JumpStabilization (hx * hy)) *ᵥ p = 0 ↔
+      ∃ c : ℝ, p = c • q1p0PressureModes 0 := by
+  let a := hx * hy
+  let α := hy / hx
+  let M := q1p0Schur hx hy + β • q1p0JumpStabilization a
+  let eigenvalues : Fin 4 → ℝ := ![0, 4 * β * a, 3 * a / (4 * (1 + α ^ 2)) + 2 * β * a,
+    3 * a * α ^ 2 / (4 * (1 + α ^ 2)) + 2 * β * a]
+  have ha : 0 < a := mul_pos hxpos hypos
+  have hM : ∀ i, M *ᵥ q1p0PressureModes i = eigenvalues i • q1p0PressureModes i :=
+    q1p0StabilizedSchur_mulVec_modes hxpos hypos β
+  have heigenvalues (i : Fin 4) (hi : i ≠ 0) : eigenvalues i ≠ 0 := by
+    apply ne_of_gt
+    fin_cases i
+    · exact (hi rfl).elim
+    · change 0 < 4 * β * a
+      positivity
+    · change 0 < 3 * a / (4 * (1 + α ^ 2)) + 2 * β * a
+      positivity
+    · change 0 < 3 * a * α ^ 2 / (4 * (1 + α ^ 2)) + 2 * β * a
+      positivity
+  change M *ᵥ p = 0 ↔ _
+  constructor
+  · intro hp
+    have hcoord (i : Fin 4) (hi : i ≠ 0) : q1p0PressureModes i ⬝ᵥ p = 0 := by
+      have heq := q1p0_mulVec_modeCoordinate M eigenvalues hM p i
+      rw [hp, dotProduct_zero] at heq
+      exact (mul_eq_zero.mp heq.symm).resolve_left (heigenvalues i hi)
+    refine ⟨(q1p0PressureModes 0 ⬝ᵥ p) / 4, ?_⟩
+    calc
+      p = ∑ i, ((q1p0PressureModes i ⬝ᵥ p) / 4) • q1p0PressureModes i :=
+        q1p0PressureModes_expansion p
+      _ = _ := by
+        rw [Finset.sum_eq_single 0]
+        · intro i _ hi
+          rw [hcoord i hi, zero_div, zero_smul]
+        · simp
+  · rintro ⟨c, rfl⟩
+    rw [Matrix.mulVec_smul, hM]
+    simp [eigenvalues]
+
+/-- The rank-one minimal stabilization satisfies the sharp mass-matrix
+bound precisely up to $\beta=a/4$, as in (3.76)–(3.77). -/
+theorem q1p0MinimalStabilization_massBound_iff {a β : ℝ} (ha : 0 ≤ a) :
+    (∀ p : Fin 4 → ℝ, β * (p ⬝ᵥ (q1p0MinimalStabilization *ᵥ p)) ≤ a * (p ⬝ᵥ p)) ↔
+      β ≤ a / 4 := by
+  constructor
+  · intro h
+    have hp := h (q1p0PressureModes 1)
+    rw [q1p0MinimalStabilization_mulVec_modes, dotProduct_smul, q1p0PressureModes_orthogonal] at hp
+    have hp' : β * (4 * 4) ≤ a * 4 := by simpa using hp
+    linarith
+  · intro hβ p
+    have henergy : p ⬝ᵥ (q1p0MinimalStabilization *ᵥ p) =
+        (q1p0PressureModes 1 ⬝ᵥ p)^2 := by
+      rw [q1p0MinimalStabilization, Matrix.vecMulVec_mulVec, op_smul_eq_smul, dotProduct_smul,
+        dotProduct_comm p, sq]
+      rfl
+    rw [henergy]
+    let q := q1p0PressureModes 1
+    have hupper : (q ⬝ᵥ p)^2 ≤ 4 * (p ⬝ᵥ p) := by
+      have hnorm : q ⬝ᵥ q = 4 := by simpa [q] using q1p0PressureModes_orthogonal 1 1
+      rw [← hnorm]
+      simpa only [dotProduct, sq] using Finset.sum_mul_sq_le_sq_mul_sq Finset.univ q p
+    calc
+      β * (q ⬝ᵥ p)^2 ≤ (a / 4) * (q ⬝ᵥ p)^2 :=
+        mul_le_mul_of_nonneg_right hβ (sq_nonneg _)
+      _ ≤ a * (p ⬝ᵥ p) := by
+        have hscaled := mul_le_mul_of_nonneg_left hupper ha
+        linarith
+
+end RectangularMacroelement
+
+section JumpForm
+
+variable {E S : Type*} [Fintype E] [MeasurableSpace S]
+
+/-- **Equations (3.84)–(3.85)** of [elman2014finite]. The jump form sums internal
+facet integrals, each divided by the facet measure. The inputs are the two oriented
+pressure jumps on each facet, and `meanArea` is the mean area of the cells. -/
+noncomputable def stokesJumpStabilization (β meanArea : ℝ) (σ : E → Measure S)
+    (jumpP jumpQ : E → S → ℝ) : ℝ :=
+  β * meanArea * ∑ e, (∫ x, jumpP e x * jumpQ e x ∂σ e) / (σ e Set.univ).toReal
+
+/-- A test that is constant across every internal facet contributes no jump
+stabilization term. -/
+theorem stokesJumpStabilization_eq_zero_of_testJumps_zero (β meanArea : ℝ)
+    (σ : E → Measure S) (jumpP jumpQ : E → S → ℝ) (hq : ∀ e, jumpQ e =ᵐ[σ e] 0) :
+    stokesJumpStabilization β meanArea σ jumpP jumpQ = 0 := by
+  have hzero (e : E) : (∫ x, jumpP e x * jumpQ e x ∂σ e) = 0 := by
+    rw [← integral_zero (μ := σ e) (G := ℝ)]
+    exact integral_congr_ae ((hq e).mono fun x hx => by simp [hx])
+  simp [stokesJumpStabilization, hzero]
+
+end JumpForm
+
+section SixCellPatch
+
+open scoped Matrix
+
+/-- The jump matrix on the equal-area $2\times3$ patch, with the cells ordered
+row by row. The graph Laplacian is multiplied by the common cell area. -/
+def q1p0SixCellJumpStabilization (a : ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
+  a • !![2, -1, 0, -1, 0, 0;
+        -1, 3, -1, 0, -1, 0;
+        0, -1, 2, 0, 0, -1;
+        -1, 0, 0, 2, -1, 0;
+        0, -1, 0, -1, 3, -1;
+        0, 0, -1, 0, -1, 2]
+
+/-- The highest-frequency product mode of the two path graphs. -/
+def q1p0SixCellJumpMode : Fin 6 → ℝ :=
+  ![1, -2, 1, -1, 2, -1]
+
+theorem q1p0SixCellJumpStabilization_mulVec_mode (a : ℝ) :
+    q1p0SixCellJumpStabilization a *ᵥ q1p0SixCellJumpMode = (5 * a) • q1p0SixCellJumpMode := by
+  funext i
+  fin_cases i <;>
+    simp [q1p0SixCellJumpStabilization, q1p0SixCellJumpMode, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_succ] <;> ring
+
+/-- The four-cell ideal parameter need not bound the jump matrix by the pressure
+mass on a larger patch. The six-cell mode has relative eigenvalue $5/4$. -/
+theorem q1p0SixCellJumpStabilization_not_massBound {a : ℝ} (ha : 0 < a) :
+    ∃ p : Fin 6 → ℝ, a * (p ⬝ᵥ p) <
+      (1 / 4) * (p ⬝ᵥ (q1p0SixCellJumpStabilization a *ᵥ p)) := by
+  refine ⟨q1p0SixCellJumpMode, ?_⟩
+  rw [q1p0SixCellJumpStabilization_mulVec_mode, dotProduct_smul]
+  have hmode : q1p0SixCellJumpMode ⬝ᵥ q1p0SixCellJumpMode = 12 := by
+    norm_num [q1p0SixCellJumpMode, dotProduct, Fin.sum_univ_succ]
+  rw [hmode]
+  change a * 12 < (1 / 4) * (5 * a * 12)
+  linarith
+
+end SixCellPatch
 
 end ElmanSilvesterWathen.Chapter03

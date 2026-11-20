@@ -87,17 +87,77 @@ deps = ["discontinuousRectangularPressure", "macroelementStability"]
 
 [[node]]
 id = 'q1p0CheckerboardSpectrum'
-kind = 'theorem'
-desc = 'For a 2×2 congruent rectangular macroelement the two Bᵀ rows are (h_y/2)(−1,1,1,−1) and (h_x/2)(−1,−1,1,1). A is diagonal with value (4/3)(h_y/h_x+h_x/h_y). The S=BA⁻¹Bᵀ eigenpairs are (0,(1,1,1,1)), (0,(1,−1,1,−1)), (3a/(4(1+α²)),(1,1,−1,−1)) and (3aα²/(4(1+α²)),(1,−1,−1,1)), where a=h_x h_y and α=h_y/h_x.'
 source = 'elman2014finite, §3.3.2, (3.65)–(3.70)'
-deps = ["mixedStokesIffBlockMatrix"]
 
 [[node]]
 id = 'stokesJumpStabilization'
-kind = 'definition'
-desc = 'Define c_M(p,q)=β ā_M Σ_{E interior to M}(1/length(E))∫_E [p][q], with ā_M the mean cell area. For a congruent 2×2 patch, rank-one C_* is the checkerboard outer product, with ideal β*=a/4. The jump C^* is a times the four-cycle graph Laplacian, with eigenvalues 0,4a,2a,2a and ideal β*=1/4. The stabilized eigenvalues are 0,4βa and the two positive unstabilized stripe eigenvalues shifted by 2βa. Thus the checkerboard generalized eigenvalue at β*=1/4 is 1 relative to Q and the other positive eigenvalues lie in [1/2,5/4]. On larger patches prove the global Loewner bound separately: the 2×3 equal-area grid graph has largest Laplacian eigenvalue 5, so β=1/4 alone does not imply C≤Q there.'
-source = 'elman2014finite, §3.3.2, (3.71)–(3.86), Problems 3.4–3.5'
-deps = ["q1p0CheckerboardSpectrum"]
+source = 'elman2014finite, §3.3.2, (3.84)–(3.85)'
+
+[[node]]
+id = 'q1p0DivergenceTranspose_mulVec_eq_zero_iff'
+source = 'elman2014finite, §3.3.2, (3.65)'
+
+[[node]]
+id = 'q1p0Schur_eq_blockProduct'
+source = 'elman2014finite, §3.3.2, (3.66)–(3.69)'
+
+[[node]]
+id = 'q1p0PressureModes_orthogonal'
+source = 'elman2014finite, §3.3.2, (3.70)'
+
+[[node]]
+id = 'q1p0PressureModes_expansion'
+source = 'elman2014finite, §3.3.2, (3.70)'
+
+[[node]]
+id = 'q1p0MinimalStabilization_mulVec_modes'
+source = 'elman2014finite, §3.3.2, (3.74)–(3.75)'
+
+[[node]]
+id = 'q1p0MinimalStabilization_massBound_iff'
+source = 'elman2014finite, §3.3.2, (3.76)–(3.77)'
+
+[[node]]
+id = 'q1p0JumpStabilization_energy'
+source = 'elman2014finite, §3.3.2, (3.80)–(3.81)'
+
+[[node]]
+id = 'q1p0JumpStabilization_mulVec_modes'
+source = 'elman2014finite, §3.3.2, (3.82)'
+
+[[node]]
+id = 'q1p0StabilizedSchur_mulVec_modes'
+source = 'elman2014finite, §3.3.2, (3.83)'
+
+[[node]]
+id = 'q1p0StabilizedSchur_mulVec_eq_zero_iff'
+source = 'elman2014finite, §3.3.2, (3.73), (3.83)'
+
+[[node]]
+id = 'q1p0JumpStabilization_massBound_iff'
+source = 'elman2014finite, §3.3.2, (3.77), (3.83), Problem 3.4'
+
+[[node]]
+id = 'q1p0IdealJumpStabilization_bounds'
+source = 'elman2014finite, §3.3.2, (3.83), (3.86), Problem 3.4'
+
+[[node]]
+id = 'q1p0SixCellJumpStabilization_not_massBound'
+source = 'elman2014finite, §3.3.2, (3.84), Problem 3.5'
+
+[[node]]
+id = 'q1p0MacroelementAssembly'
+kind = 'theorem'
+desc = 'Obtain the two transposed divergence rows and the scalar stiffness diagonal by integrating the interior Q₁ basis against the P₀ pressure basis and assembling on each of the four rectangles.'
+source = 'elman2014finite, §3.3.2, (3.65), (3.67)'
+deps = ['mixedStokesIffBlockMatrix']
+
+[[node]]
+id = 'stokesJumpStabilizationGrid'
+kind = 'theorem'
+desc = 'Assemble the macroelement jump form on a connected mesh partition and prove the global stabilized pressure nullspace and the checkerboard normalization in (3.86), with the appropriate boundary conditions.'
+source = 'elman2014finite, §3.3.2, (3.85)–(3.86), Problem 3.5'
+deps = ['stokesJumpStabilization', 'macroelementStability']
 
 [[node]]
 id = 'stokesMacroelementMassConservation'

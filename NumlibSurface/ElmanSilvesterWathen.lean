@@ -38,7 +38,8 @@ Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
 Chebyshev error bound, followed by the preconditioned method and stationary splittings.
 Chapter 3 gives the weak Stokes formulation, its saddle-point characterization,
 and uniqueness under coercivity and the inf–sup condition. It derives the mixed Galerkin
-matrix, identifies the discrete pressure kernel, and proves the essential flux condition.
+matrix, identifies the discrete pressure kernel, proves the essential flux condition, and
+analyzes the four-cell checkerboard mode and its stabilization.
 Chapter 5 gives
 the continuous Poisson control problem and the data of its four reference examples.
 Chapter 6 gives coercivity and continuity definitions and the bounded weak forms for
@@ -103,6 +104,9 @@ comparison of physical GMRES iterates.
   number suffices for the residual-to-error estimate.
 * **Equations (3.20) and (3.24)** (correction). The essential trace fibre is closed, and
   the quadratic term in the saddle functional carries a factor of one half.
+* **Section 3.3.2, jump stabilization** (reading). The four-cell parameter $1/4$ is
+  sharp on the four-cell patch. A two-by-three equal-area patch has a jump mode
+  with relative eigenvalue $5/4$ at that parameter.
 * **Definitions 6.1 and 6.2** (generalization). The bounds are stated on real normed spaces.
 * **Section 6.2, Lax–Milgram** (generalization). The abstract result allows lifted nonzero
   Dirichlet data and coercivity in the full Sobolev norm on the zero-trace space.
