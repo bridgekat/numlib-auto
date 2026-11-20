@@ -1,11 +1,23 @@
 namespace = "ElmanSilvesterWathen.Chapter03"
-desc = 'Reuse Numlib.LinearAlgebra.Matrix.SchurComplement and SaddlePoint.BlockSolve for elimination and definiteness. Derive weighted singular value statements by whitening with the SPD velocity stiffness and pressure mass matrices. Use the Q-orthogonal complement of the full constant-pressure line in the all-Dirichlet case. Chapter 1 contributes mass/stiffness bounds and matrix conditioning.'
 
 [[node]]
 id = 'stokesMatrixForms'
-kind = 'definition'
-desc = 'Define stiffness A, ordinary pressure Schur S=BA⁻¹Bᵀ, pressure mass Q, stabilized S_c=S+C, and their quadratic form identities in coefficient vectors. A is block diagonal for a componentwise basis. The symmetric saddle matrix is indefinite for a nontrivial coupled pressure space.'
-source = 'elman2014finite, §3.5, (3.151)–(3.156)'
+source = 'elman2014finite, §3.5, (3.151)–(3.155)'
+
+[[node]]
+id = 'stokesMatrixForms_quadratic'
+source = 'elman2014finite, §3.5, (3.152)–(3.153)'
+
+[[node]]
+id = 'stokesMatrixForms_pressureMass_posDef'
+source = 'elman2014finite, §3.5, (3.155)'
+
+[[node]]
+id = 'stokesComponentStiffness'
+kind = 'theorem'
+desc = 'Prove the componentwise block diagonal representation in the component basis and recover the scalar stiffness block.'
+source = 'elman2014finite, §3.5, (3.154), (3.156)'
+deps = ["stokesMatrixForms"]
 
 [[node]]
 id = 'theorem_3_21'
@@ -16,10 +28,30 @@ deps = ["stokesMatrixForms"]
 
 [[node]]
 id = 'stokesWeightedSingularValues'
+source = 'elman2014finite, §3.5, (3.158)–(3.160)'
+
+[[node]]
+id = 'stokesWeightedEigenvector_rayleigh'
+source = 'elman2014finite, §3.5, (3.160)'
+
+[[node]]
+id = 'stokesWeightedInfSup_eq'
+source = 'elman2014finite, §3.5, (3.161)–(3.163)'
+
+[[node]]
+id = 'stokesInfSup_iff_schurLowerBound'
+source = 'elman2014finite, §3.5, (3.161)–(3.164)'
+
+[[node]]
+id = 'stokesSchur_pencilSpectrum_bounds'
+source = 'elman2014finite, §3.5, (3.160)–(3.164), (3.188)'
+
+[[node]]
+id = 'stokesWhitenedSingularValues'
 kind = 'theorem'
-desc = 'The nonzero generalized eigenvalues of (0 Bᵀ; B 0) versus diag(A,Q) are ±σ, singular values of Q^(-1/2)BA^(-1/2). The positive squared values are spectra of Q⁻¹BA⁻¹Bᵀ and A⁻¹BᵀQ⁻¹B away from kernels. The smallest positive value equals γ² when gauged against all pressure kernel modes.'
+desc = 'Identify the positive weighted coupling eigenvalues with the ordinary singular values of the whitened matrix Q^(-1/2)BA^(-1/2), including multiplicities. On the full pressure gauge, under a nonempty positive spectrum, show that the smallest positive Schur eigenvalue equals the square of the optimal inf-sup constant.'
 source = 'elman2014finite, §3.5, (3.158)–(3.163)'
-deps = ["stokesMatrixForms"]
+deps = ["stokesWeightedSingularValues", "stokesInfSup_iff_schurLowerBound"]
 
 [[node]]
 id = 'stokesDivergenceEnergyBounds'
@@ -30,7 +62,7 @@ source = 'elman2014finite, §3.5.1, (3.166)–(3.168)'
 [[node]]
 id = 'theorem_3_22'
 kind = 'theorem'
-desc = 'For full Dirichlet and a uniformly stable mixed pair on a planar shape-regular quasi-uniform mesh with pressure mass scaling, γ²≤PᵀSP/(PᵀQP)≤1 for nonzero P with Q-mean zero. The effective Euclidean condition number of S is at most C/(cγ²) when c h²I≤Q≤C h²I. The printed P≠1 must be replaced by gauge fixing or a quotient denominator.'
+desc = 'For full Dirichlet and a uniformly stable mixed pair on a planar shape-regular quasi-uniform mesh with pressure mass scaling, γ²≤PᵀSP/(PᵀQP)≤1 for nonzero P with Q-mean zero, with constants as the full Schur kernel. The effective Euclidean condition number of S is at most C/(cγ²) when c h²I≤Q≤C h²I. The printed P≠1 must be replaced by gauge fixing or a quotient denominator.'
 source = 'elman2014finite, Theorem 3.22, (3.164)–(3.168)'
 deps = ["stokesWeightedSingularValues", "stokesDivergenceEnergyBounds"]
 
@@ -84,17 +116,30 @@ deps = ["definition_3_27", "lemma_3_15", "lemma_3_16"]
 
 [[node]]
 id = 'stabilizedSchurRayleigh'
-kind = 'theorem'
-desc = 'With a=PᵀSP and b=PᵀCP, s(q)=sqrt(a)+sqrt(b). If s(q)≥δsqrt(PᵀQP), then a+b≥(δ²/2)PᵀQP. Conversely a+b≥d²PᵀQP implies s(q)≥d sqrt(PᵀQP). These comparisons replace the printed identity (3.187) for the best sum-of-roots constant.'
-source = 'elman2014finite, §3.5.2, (3.185)–(3.189)'
-deps = ["definition_3_27", "stokesMatrixForms"]
+source = 'elman2014finite, §3.5.2, (3.185)–(3.187)'
+
+[[node]]
+id = 'stokesStabilizedSchur_lower_of_infSup'
+source = 'elman2014finite, §3.5.2, (3.186), with factor one half'
+
+[[node]]
+id = 'stokesStabilizedInfSup_lower_of_schur'
+source = 'elman2014finite, §3.5.2, comparison for (3.187)'
+
+[[node]]
+id = 'stokesStabilizedSchur_bounds'
+source = 'elman2014finite, §3.5.2, algebraic bounds in (3.190)–(3.191)'
+
+[[node]]
+id = 'stokesStabilized_pencilSpectrum_bounds'
+source = 'elman2014finite, §3.5.2, algebraic bounds in (3.190)–(3.191)'
 
 [[node]]
 id = 'theorem_3_29'
 kind = 'theorem'
-desc = 'For shape-regular planar approximation with uniform stabilization and the ideal Loewner bound 0≤C≤Q, the gauged full-Dirichlet stabilized Schur quotient lies in [d²,2]. For positive-measure Γ_N it lies in [d_N²,3] on every nonzero pressure. Use d=δ/√2 and d_N=δ_N/√2 if δ is from Definition 3.27, or define d² as the best Schur Rayleigh lower bound. The printed formula uses δ² with the earlier normalization and excludes only the all-ones vector.'
+desc = 'For shape-regular planar approximation with uniform stabilization and the ideal Loewner bound 0≤C≤Q, the gauged full-Dirichlet stabilized Schur quotient lies in [d²,2]. For positive-measure Γ_N it lies in [d_N²,3] on every nonzero pressure. For the enclosed case, identify the physical constant-pressure line with the full stabilized Schur kernel. Use d=δ/√2 and d_N=δ_N/√2 if δ is from Definition 3.27, or define d² as the best Schur Rayleigh lower bound. The printed formula uses δ² with the earlier normalization and excludes only the all-ones vector.'
 source = 'elman2014finite, Theorem 3.29, (3.190)–(3.191)'
-deps = ["stabilizedSchurRayleigh", "stokesDivergenceEnergyBounds"]
+deps = ["stokesStabilizedSchur_bounds", "stokesDivergenceEnergyBounds", "definition_3_27"]
 
 [[node]]
 id = 'remark_3_30'
