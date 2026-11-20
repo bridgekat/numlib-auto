@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter10"
+
+[[node]]
+id = 'unsteadyPerturbation_kineticEnergy_derivative'
+source = 'elman2014finite, (8.23)–(8.25) and §10.2.1 after (10.18)'
+
+[[node]]
+id = 'small_reynolds_perturbation_decay'
+source = 'elman2014finite, §10.2.1 after (10.18), homogeneous no-slip difference'
+
+[[node]]
+id = 'small_reynolds_velocity_unique'
+source = 'elman2014finite, §10.2.1 after (10.18), time-differentiable weak solutions'
+
+[[node]]
+id = 'small_reynolds_perturbation_decay_c1'
+source = 'elman2014finite, §10.2.1 after (10.18), bounded domains with full physical trace'

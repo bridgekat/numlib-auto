@@ -181,11 +181,12 @@ id = 'tr_averaging_kills_alternating_mode'
 source = 'elman2014finite, §10.2.3, after (10.38)'
 
 [[node]]
-id = 'small_reynolds_perturbation_decay'
+id = 'small_reynolds_ramped_flow'
 kind = 'theorem'
 source = 'elman2014finite, §10.2.1, paragraph after (10.18)'
-desc = '''For homogeneous traces on velocity differences and enough regularity for energy testing, assume the linearized convection about a steady state U obeys |c(v;U,v)|≤(ν−δ)‖∇v‖² for all solenoidal perturbations, with 0<δ≤ν; assume the other convection cancels or has nonnegative boundary flux. Then energy decays at rate at least 2δ/L² by Poincaré. For two solutions the same estimate with the reference gradient bound implies uniqueness in that class. A boundary ramp requires a compatible decaying lift residual and a uniform perturbation bound. Existence and open-boundary small-data stability require additional analysis.'''
-deps = ["equation_10_11", "equation_10_18"]
+desc = '''
+For compatible inhomogeneous ramped boundary data, construct a weak solution at small Reynolds number and prove convergence to the steady flow. Control the decaying lift residual and justify the open-boundary energy flux and pressure realization. The homogeneous no-slip comparison and velocity uniqueness in the time-differentiable class are proved in UnsteadyPerturbation.
+'''
 
 [[node]]
 id = 'peaceman_rachford_diffusion_test_factor'

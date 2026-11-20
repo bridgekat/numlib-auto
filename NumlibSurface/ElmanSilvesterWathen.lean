@@ -79,6 +79,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.TimeAccuracy
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.ThetaAccuracy
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.UnsteadyEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter10.UnsteadyPerturbation
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.PerturbationEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
@@ -262,7 +263,7 @@ GMRES bound for exact invertible block preconditioning.
 | §9.4 Nonlinear iteration | `Chapter09.Section04`, `Chapter09.AugmentedGradDiv` | Inexact Newton, relaxation, and grad–div augmentation |
 | §10.1 Reference problems | `Chapter10.Section01` | Unsteady models, ramps, circulation, and weak transfer |
 | §10.2 Temporal discretization | `Chapter10.Section02`, `Chapter10.TimeAccuracy`, `Chapter10.ThetaAccuracy` | Split stages, energy, and temporal accuracy |
-| §10.2 Kinetic energy | `Chapter10.UnsteadyEnergy` | No-slip Sobolev convection and the energy class |
+| §10.2 Kinetic energy | `Chapter10.UnsteadyEnergy`, `Chapter10.UnsteadyPerturbation` | No-slip convection, energy class, and perturbation decay |
 | §10.3 Iterative solvers | `Chapter10.Section03` | Oseen blocks and mass limits |
 | §11.1 Reference problems | `Chapter11.Section01` | Boussinesq scaling, cavity traces and profiles |
 | §11.2 Weak and discrete formulations | `Chapter11.Section02` | Physical Green identities and coupled steps |
