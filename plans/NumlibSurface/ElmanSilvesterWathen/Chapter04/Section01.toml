@@ -63,21 +63,47 @@ source = 'elman2014finite, §4.1, similarity following (4.7)'
 
 [[node]]
 id = 'algorithm_4_1'
-kind = 'definition'
-desc = '''
-Initialize v₀=w₀=w₁=0, γ₀=0, v₁=b−Kx₀, z₁=M⁻¹v₁, γ₁=√⟨z₁,v₁⟩, η=γ₁, c₀=c₁=1 and s₀=s₁=0. At step j use z̃_j=z_j/γ_j, δ_j=⟨Kz̃_j,z̃_j⟩, v_{j+1}=Kz̃_j−(δ_j/γ_j)v_j−(γ_j/γ_{j−1})v_{j−1}, z_{j+1}=M⁻¹v_{j+1}, γ_{j+1}=√⟨z_{j+1},v_{j+1}⟩. Omit the previous-vector term at j=1, where the print divides by γ₀=0, and use one name for the iterate throughout. Use Algorithm 2.4 Givens scalars and updates with z̃_j in place of its normalized Lanczos vector. Carry over the initial-residual, Lanczos and QR breakdown cases.
-'''
-deps = ["_root_.ElmanSilvesterWathen.Chapter02.algorithm_2_4", "preconditionedStokesMinRes"]
-source = 'elman2014finite, Algorithm 4.1'
+source = 'elman2014finite, §4.1, Algorithm 4.1'
+
+[[node]]
+id = 'algorithm_4_1_solve'
+source = 'elman2014finite, §4.1, Algorithm 4.1, solves with M'
+
+[[node]]
+id = 'algorithm_4_1_inverseNorm'
+source = 'elman2014finite, §4.1, Algorithm 4.1 and weighted residual norm'
+
+[[node]]
+id = 'algorithm_4_1_inverseNorm_factored'
+source = 'elman2014finite, §4.1, (4.6) and weighted residual norm'
+
+[[node]]
+id = 'algorithm_4_1_initialResidualZero_iff'
+source = 'elman2014finite, §4.1, Algorithm 4.1 initialization'
+
+[[node]]
+id = 'algorithm_4_1_factored'
+source = 'elman2014finite, §4.1, (4.6), Algorithm 4.1, and §2.4, Algorithm 2.4'
+
+[[node]]
+id = 'algorithm_4_1_left'
+source = 'elman2014finite, §4.1, left preconditioning discussion and Algorithm 4.1'
+
+[[node]]
+id = 'StokesMinres.run_id_correct'
+source = 'elman2014finite, §2.4, Algorithm 2.4 and §4.1, Algorithm 4.1'
 
 [[node]]
 id = 'preconditionedStokesMinRes_correct'
-kind = 'theorem'
-desc = '''
-On every defined step of Algorithm 4.1, transporting v by H⁻¹ and normalized z and w by Hᵀ gives the Algorithm 2.4 recurrence on K̂,b̂ with the matching initial guess. Thus x_k realizes the weighted minimization and |η_k| equals ‖r_k‖_{M⁻¹}. The only preconditioning action in the original coordinates is solving Mz=v.
-'''
-deps = ["algorithm_4_1", "preconditionedStokesMinRes", "_root_.ElmanSilvesterWathen.Chapter02.minres_shortRecurrence_correct_stagnation"]
 source = 'elman2014finite, §4.1, Algorithm 4.1 and preceding text'
+
+[[node]]
+id = 'StokesMinres.run_id_correct_at_zeroQRPivot'
+source = 'elman2014finite, §4.1, Algorithm 4.1, singular breakdown extension'
+
+[[node]]
+id = 'StokesMinres.run_id_correct_all'
+source = 'elman2014finite, §4.1, Algorithm 4.1, terminal-state extension'
 
 [[node]]
 id = 'preconditionedStokesMinRes_minimax'

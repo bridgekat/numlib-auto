@@ -85,8 +85,9 @@ condition, and analyzes the four-cell checkerboard mode and its stabilization. T
 also give element assembly and affine triangle quadrature for the divergence and pressure mass.
 Discrete coercivity and inf–sup yield B-stability, solvability, and quasi-optimal approximation.
 The Schur analysis connects the weighted inf–sup quotient to the pressure Rayleigh quotient.
-Chapter 4 gives the Uzawa pressure iteration, weighted MINRES, the natural Stokes
-error norm, and the spectra of the ideal Schur and pressure-mass preconditioned systems.
+Chapter 4 gives the Uzawa pressure iteration, the weighted MINRES recurrence
+and residual optimality through termination, the natural Stokes error norm,
+and spectra of the ideal Schur and pressure-mass preconditioned systems.
 Chapter 5 gives the continuous Poisson control problem, its four reference examples,
 the weak optimality characterization, and the full and reduced Galerkin systems.
 The shared-basis Schur analysis gives a mesh-uniform inf–sup lower bound under
@@ -307,7 +308,7 @@ assembled block system with both essential lift contributions.
 * **Chapter 3.** The general stream-function and corner results, the weak transfer
   from the broader §3.1 solution class, concrete mesh-pair stability, geometric rates, stabilized
   consistency, and coupled residual estimates are pending.
-* **Chapter 4.** Algorithm 4.1, mesh-uniform multigrid, the mass-preconditioned
+* **Chapter 4.** Mesh-uniform multigrid, the mass-preconditioned
   enclosed-flow gap, and general stabilized and inexact preconditioner bounds are pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,
   the concrete planar nodal Rayleigh estimate, the Neumann variants, and quantitative
