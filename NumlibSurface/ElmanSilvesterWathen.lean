@@ -44,6 +44,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.ChebyshevPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.PressurePCG
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TwoIntervalMinimax
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.MinresIterationScaling
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.MinresIntervalEnclosures
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section03
@@ -223,7 +224,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
 | §4.1 Preconditioned MINRES | `Chapter04.Section01` | Weighted residuals and Uzawa |
 | §4.2 Preconditioning | `Chapter04.Section02`, `Chapter04.StokesStationary`, `Chapter04.StokesPenalty`, `Chapter04.StokesErrorNorm`, `Chapter04.TensorPressureMass`, `Chapter04.TriangularPressureMass`, `Chapter04.ChebyshevPressure`, `Chapter04.PressurePCG`, `Chapter04.TwoIntervalMinimax` | Schur bounds, error norms, pressure mass, and MINRES |
-| §4.2.4 MINRES convergence | `Chapter04.MinresIterationScaling` | Residual tolerances |
+| §4.2.4 MINRES convergence | `Chapter04.MinresIterationScaling`, `Chapter04.MinresIntervalEnclosures` | Residual tolerances and spectral enclosures |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §5.2 Optimization and discretization | `Chapter05.Section02` | Galerkin KKT system and reduction |
 | §5.3 Preconditioning | `Chapter05.Section03` | Ideal MINRES, Richardson, and matched Schur bounds |

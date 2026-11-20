@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter04"
+
+[[node]]
+id = "stokesMinRes_equalWidthEnclosure"
+source = "elman2014finite, §4.2.4 after Theorem 4.14"
+
+[[node]]
+id = "stokesMinRes_twoIntervalDegenerate"
+source = "elman2014finite, §4.2.4, degenerate interval extension of (4.54)"
+
+[[node]]
+id = "stokesMinRes_twoSingleton_solves"
+source = "elman2014finite, §4.2.4 and Problem 4.6, two-point spectrum"
