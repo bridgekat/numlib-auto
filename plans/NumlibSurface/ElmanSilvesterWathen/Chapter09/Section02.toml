@@ -50,24 +50,6 @@ Define G_ℓm=−(ψ_m,div φ_ℓ)+⟨ψ_m,φ_ℓ·n⟩_{ΓN}. Green on a confor
 deps = ["discretePressureCommutator"]
 
 [[node]]
-id = "pressureLaplacian_green"
-kind = "theorem"
-source = 'elman2014finite, Eqs. (9.34)–(9.36)'
-desc = '''
-For sufficiently smooth p, ∫Ω∇p·∇ψ=∫Ω(−Δp)ψ+∫∂Ω∂ₙp ψ with outward normal. The PDF prints a minus in (9.34); applying Green with that normal gives the plus. For the conservative operator −νΔp+div(w_hp) on a cell, integration of the strong expression gives outward boundary flux −ν∂ₙp+(w_h·n)p as in (9.36). The conforming enclosed specialization is proved below. Retain the general cell flux derivation and the p div w_h term for non-solenoidal wind.
-'''
-deps = ["pressureConvectionDiffusionMatrix"]
-
-[[node]]
-id = "pcdPressureBoundaryConditions"
-kind = "definition"
-source = 'elman2014finite, Eqs. (9.36)–(9.37), §9.2.2'
-desc = '''
-For A_p impose p=0 on ΓN and homogeneous Neumann on ΓD. For F_p use p=0 on ΓN and −ν∂ₙp+(w_h·n)p=0 on ΓD (homogeneous Neumann on characteristic boundaries). Retain the mixed-boundary conforming Robin form and the boundary-modified cell face flux. The all-characteristic conforming realization is proved separately.
-'''
-deps = ["pressureGradientBoundaryMatrix", "pressureLaplacian_green"]
-
-[[node]]
 id = 'EnclosedPCDWind'
 source = 'elman2014finite, §9.2.2, Eq. (9.37)'
 

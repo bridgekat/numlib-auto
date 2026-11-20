@@ -35,12 +35,17 @@ For the equal-order rectangular method the first and second projection
 stabilizers use the cell weights $|T|^{-1}$ and $\nu |T|^{-2}$,
 respectively, in their assembled bilinear forms.
 
+## Pressure boundary conditions
+
+* The enclosed conforming pressure forms use homogeneous Neumann conditions
+  for solenoidal tangent wind. The companion `Chapter09.MixedPCD` treats the
+  conforming pressure Dirichlet condition on the velocity natural boundary and
+  pressure Robin condition on the velocity essential boundary.
+
 ## Not formalized
 
-* The enclosed conforming pressure forms use the physical homogeneous Neumann
-  conditions for solenoidal tangent wind. Mixed inflow/outflow realizations,
-  non-solenoidal wind, discontinuous pressure flux assembly, and general mesh
-  assembly of the stabilizers in §§9.2.2–9.2.5 remain pending.
+* Discontinuous pressure flux assembly and general mesh assembly of the
+  stabilizers in §§9.2.2–9.2.5 remain pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter09

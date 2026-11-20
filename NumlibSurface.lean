@@ -259,6 +259,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.OptimalConstants
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.PerturbationEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.MixedPCD
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01

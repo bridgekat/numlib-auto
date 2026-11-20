@@ -1,0 +1,137 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = 'pcdPressureTestSpace'
+source = 'elman2014finite, §9.2.2, (9.34), (9.36)–(9.37)'
+
+[[node]]
+id = 'mem_pcdPressureTestSpace'
+source = 'elman2014finite, §9.2.2, (9.34), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdPressureRobinFlux'
+source = 'elman2014finite, §9.2.2, (9.15), (9.36)–(9.37)'
+
+[[node]]
+id = 'PCDPressureBoundary'
+source = 'elman2014finite, §9.2.2, (9.34), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdPressureBoundaryConditions'
+source = 'elman2014finite, §9.2.2, (9.34), (9.36)–(9.37)'
+
+[[node]]
+id = 'mem_pcdPressureLaplacianDomain'
+source = 'elman2014finite, §9.2.2, (9.17), (9.34), outward normal convention'
+
+[[node]]
+id = 'mem_pcdPressureOseenDomain'
+source = 'elman2014finite, §9.2.2, (9.34), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdPressureRobinFlux_eq_zero_iff_of_tangent'
+source = 'elman2014finite, §9.2.2, (9.15), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdPressureConservativeForm'
+source = 'elman2014finite, §9.2.2, (9.15), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdPressureConservativeForm_apply'
+source = 'elman2014finite, §9.2.2, (9.15), (9.36)–(9.37)'
+
+[[node]]
+id = 'pressureLaplacian_green'
+source = 'elman2014finite, §9.2.2, (9.17), (9.34), outward normal convention'
+
+[[node]]
+id = 'memLp_pcdPressureRobinFlux'
+source = 'elman2014finite, §9.2.2, (9.15), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdPressureConservativeForm_eq_advective'
+source = 'elman2014finite, §9.2.2, (9.15), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdPressureConservativeForm_eq_advective_of_div_zero'
+source = 'elman2014finite, §9.2.2, (9.15), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdMixedLaplacian_weak'
+source = 'elman2014finite, §9.2.2, (9.17), (9.34), outward normal convention'
+
+[[node]]
+id = 'pcdPressureOseen_green'
+source = 'elman2014finite, §9.2.2, (9.15), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdMixedOseen_weak'
+source = 'elman2014finite, §9.2.2, (9.15), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdMixedLaplacian_weak_iff'
+source = 'elman2014finite, §9.2.2, (9.17), (9.34), outward normal convention'
+
+[[node]]
+id = 'pcdMixedOseen_weak_iff'
+source = 'elman2014finite, §9.2.2, (9.15), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdPressureConservativeForm_eq_enclosed'
+source = 'elman2014finite, §9.2.2, (9.15), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdPressureTestSpace_empty'
+source = 'elman2014finite, §9.2.2, (9.34), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdPressureTestSpace_constant_eq_zero'
+source = 'elman2014finite, §9.2.2, (9.34), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdMixedLaplacianMatrix'
+source = 'elman2014finite, §9.2.2, (9.17), (9.34), outward normal convention'
+
+[[node]]
+id = 'pcdMixedOseenMatrix'
+source = 'elman2014finite, §9.2.2, (9.15), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdMixedOseenMatrix_apply'
+source = 'elman2014finite, §9.2.2, (9.15), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdMixedOseenMatrix_bilinear'
+source = 'elman2014finite, §9.2.2, (9.15), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdMixedOseenMatrix_eq_enclosed'
+source = 'elman2014finite, §9.2.2, (9.15), (9.36)–(9.37)'
+
+[[node]]
+id = 'pcdMixedLaplacianMatrix_posDef'
+source = 'elman2014finite, §9.2.2, (9.17), (9.34), outward normal convention'
+
+[[node]]
+id = 'pcdDiscontinuousBoundaryFlux'
+kind = 'theorem'
+source = 'elman2014finite, §9.2.2, (9.35)–(9.37)'
+desc = '''
+Derive the boundary-modified cell fluxes for discontinuous pressure,
+with the chosen interior numerical flux and jumps. Establish the
+required Green identity for piecewise regular discrete winds, including
+their interface contributions and the volume divergence term when present.
+'''
+deps = ['pressureLaplacian_green', 'pcdPressureOseen_green']
+
+[[node]]
+id = 'pcdMixedMeshOperatorAndConvergence'
+kind = 'theorem'
+source = 'elman2014finite, §§9.2.2, 9.3.4–9.3.5'
+desc = '''
+Realize the mixed auxiliary pressure basis on a particular mesh and
+specify its relation to the original Schur coefficient space. Verify
+invertibility or the appropriate solvability assumptions for the
+mixed Oseen block and establish iteration bounds where justified.
+'''
+deps = ['pcdPressureBoundaryConditions', 'pcdMixedOseenMatrix_bilinear']
