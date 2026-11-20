@@ -3,6 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.OperatorNorm
+import Numlib.Eigen.Normal
+import Numlib.Eigen.SymmetricPencil
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.BlockSolve
 import Numlib.Stationary.Richardson
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
@@ -26,9 +28,7 @@ large-regularization model from the matched stiffness-plus-mass model.
 * The practical matched Schur bounds assume mass scaling and a uniform Euclidean
   contraction for the shifted solve. Verifying these hypotheses for a concrete AMG
   realization remains open. Tables 5.1–5.2 record numerical measurements.
-* The commuting-square specialization and the fixed-step Chebyshev mass
-  realization remain open. For Problem 5.6 the quadratic form and coordinate
-  quotient comparisons are verified. The extremal eigenvalue ratio remains open.
+* The fixed-step Chebyshev mass realization remains open.
 -/
 
 namespace ElmanSilvesterWathen.Chapter05
@@ -858,6 +858,161 @@ theorem controlSquareExample_rayleigh {a : ℝ} (ha : a ≠ 0) :
       pow_two, Matrix.mul_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
     field_simp [ha]
     ring
+
+private theorem controlMatrix_sq_posDef {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {A : Matrix ι ι ℝ} (hA : A.PosDef) : (A ^ 2).PosDef := by
+  have h := PosDef.conjTranspose_mul_self A (Matrix.mulVec_injective_iff_isUnit.2 hA.isUnit)
+  simpa only [pow_two, hA.isHermitian.eq] using h
+
+/-- The extreme eigenvalues of a positive definite pencil bound the
+Rayleigh quotient of every nonzero vector. -/
+theorem poissonControlRayleigh_spectrum_bounds {ι : Type*} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] {A B : Matrix ι ι ℝ} (hA : A.PosDef) (hB : B.PosDef) :
+    ∃ lmin lmax : ℝ, IsLeast (pencilSpectrum A B) lmin ∧
+      IsGreatest (pencilSpectrum A B) lmax ∧ 0 < lmin ∧
+      ∀ x : ι → ℝ, x ≠ 0 →
+        lmin ≤ poissonControlRayleigh A B x ∧ poissonControlRayleigh A B x ≤ lmax := by
+  let d := Fintype.card ι
+  have hd : 0 < d := Fintype.card_pos
+  let lo : Fin d := ⟨d - 1, by omega⟩
+  let hi : Fin d := ⟨0, hd⟩
+  let eig := pencilEigenvalues hA.isHermitian hB
+  have hspec : pencilSpectrum A B = Set.range eig := by
+    simpa only [RCLike.ofReal_real_eq_id, id_eq] using
+      (pencilSpectrum_eq_range_pencilEigenvalues hA.isHermitian hB)
+  have hmin : IsLeast (pencilSpectrum A B) (eig lo) := by
+    rw [hspec]
+    refine ⟨⟨lo, rfl⟩, ?_⟩
+    rintro _ ⟨j, rfl⟩
+    exact pencilEigenvalues_antitone hA.isHermitian hB
+      (Fin.le_def.mpr (by have hj := j.isLt; dsimp [lo]; omega))
+  have hmax : IsGreatest (pencilSpectrum A B) (eig hi) := by
+    rw [hspec]
+    refine ⟨⟨hi, rfl⟩, ?_⟩
+    rintro _ ⟨j, rfl⟩
+    exact pencilEigenvalues_antitone hA.isHermitian hB
+      (show hi ≤ j from Fin.le_def.mpr (Nat.zero_le _))
+  refine ⟨eig lo, eig hi, hmin, hmax, ?_, ?_⟩
+  · simpa only [RCLike.re_to_real] using re_pos_of_mem_pencilSpectrum_of_posDef hA hB hmin.1
+  · obtain ⟨S, hS, hlow⟩ := (isGreatest_pencilEigenvalues hA.isHermitian hB lo).1
+    obtain ⟨T, hT, hupp⟩ := (isLeast_pencilEigenvalues hA.isHermitian hB hi).1
+    have hS' : S = ⊤ := Submodule.eq_top_of_finrank_eq (by
+      rw [hS, Module.finrank_pi]
+      change d - 1 + 1 = d
+      omega)
+    have hT' : T = ⊤ := Submodule.eq_top_of_finrank_eq (by
+      rw [hT, Module.finrank_pi]
+      change d - 0 = d
+      simp)
+    subst S
+    subst T
+    intro x hx
+    simpa only [RCLike.re_to_real, star_trivial, poissonControlRayleigh] using
+      And.intro (hlow x (Submodule.mem_top : x ∈ (⊤ : Submodule ℝ (ι → ℝ))) hx)
+        (hupp x (Submodule.mem_top : x ∈ (⊤ : Submodule ℝ (ι → ℝ))) hx)
+
+/-- **Problem 5.6** of [elman2014finite]. The extreme eigenvalues of the
+squared preconditioned matrix have ratio at least $a^2/4$ for each nonzero
+$a$, even though the two unsquared forms are uniformly equivalent. -/
+theorem problem_5_6 {a : ℝ} (ha : a ≠ 0) :
+    let A := controlSquareExampleA a
+    let B := controlSquareExampleB a
+    ∃ lmin lmax : ℝ,
+      IsLeast (spectrum ℝ ((B ^ 2)⁻¹ * A ^ 2)) lmin ∧
+      IsGreatest (spectrum ℝ ((B ^ 2)⁻¹ * A ^ 2)) lmax ∧
+      0 < lmin ∧ a ^ 2 / 4 ≤ lmax / lmin := by
+  dsimp only
+  obtain ⟨hA, hB, _⟩ := controlSquareExample_forms ha
+  obtain ⟨l, u, hl, hu, hlpos, hq⟩ :=
+    poissonControlRayleigh_spectrum_bounds (controlMatrix_sq_posDef hA) (controlMatrix_sq_posDef hB)
+  rw [pencilSpectrum_eq_spectrum_of_isUnit _ (controlMatrix_sq_posDef hB).isUnit] at hl hu
+  refine ⟨l, u, hl, hu, hlpos, ?_⟩
+  have hx : (![1, 0] : Fin 2 → ℝ) ≠ 0 := by
+    intro h
+    have h₀ := congrFun h 0
+    norm_num at h₀
+  have hy : (![0, 1] : Fin 2 → ℝ) ≠ 0 := by
+    intro h
+    have h₁ := congrFun h 1
+    norm_num at h₁
+  have h₁ := (hq ![1, 0] hx).2
+  have h₂ := (hq ![0, 1] hy).1
+  rw [(controlSquareExample_rayleigh ha).1] at h₁
+  rw [(controlSquareExample_rayleigh ha).2] at h₂
+  have hsq : 0 ≤ a ^ 2 / 4 := by positivity
+  have he : (a ^ 2 / 4) * ((4 + 1 / a ^ 2) / 9) ≤ (4 + a ^ 2) / 9 := by
+    have heq : (a ^ 2 / 4) * ((4 + 1 / a ^ 2) / 9) = (4 * a ^ 2 + 1) / 36 := by
+      field_simp [ha]
+      ring
+    rw [heq]
+    linarith
+  exact (le_div_iff₀ hlpos).2
+    (((mul_le_mul_of_nonneg_left h₂ hsq).trans he).trans h₁)
+
+private theorem quadraticForm_conj {ι : Type*} [Fintype ι]
+    (U C : Matrix ι ι ℝ) (x : ι → ℝ) :
+    (U *ᵥ x) ⬝ᵥ (C *ᵥ (U *ᵥ x)) = x ⬝ᵥ ((Uᵀ * C * U) *ᵥ x) := by
+  rw [dotProduct_mulVec, Matrix.vecMul_mulVec, ← dotProduct_mulVec, Matrix.mulVec_mulVec,
+    Matrix.mul_assoc]
+
+/-- In §5.3, ordinary Loewner comparison transfers to the squares of a
+commuting positive definite stiffness matrix and preconditioner. The lower
+and upper comparison constants are squared. -/
+theorem commuting_square_spectral_equivalence {ι : Type*}
+    [Fintype ι] [DecidableEq ι] {A P : Matrix ι ι ℝ}
+    (hA : A.PosDef) (hP : P.PosDef) (hAP : Commute A P)
+    {c C : ℝ} (hc : 0 ≤ c)
+    (h : ∀ x : ι → ℝ, c * (x ⬝ᵥ (P *ᵥ x)) ≤ x ⬝ᵥ (A *ᵥ x) ∧
+      x ⬝ᵥ (A *ᵥ x) ≤ C * (x ⬝ᵥ (P *ᵥ x))) (x : ι → ℝ) :
+    c ^ 2 * (x ⬝ᵥ (P ^ 2 *ᵥ x)) ≤ x ⬝ᵥ (A ^ 2 *ᵥ x) ∧
+      x ⬝ᵥ (A ^ 2 *ᵥ x) ≤ C ^ 2 * (x ⬝ᵥ (P ^ 2 *ᵥ x)) := by
+  obtain ⟨U, hU, a, p, hUa, hUp⟩ :=
+    hA.isHermitian.exists_unitary_conj_diagonal_of_commute hP.isHermitian hAP
+  have hUt : star U = Uᵀ := by rw [star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial]
+  have hUU : U * Uᵀ = 1 := by rw [← hUt]; exact (Unitary.mem_iff.mp hU).2
+  rw [hUt] at hUa hUp
+  have ha (i : ι) : 0 < a i := by
+    have hp := hA.conjTranspose_mul_mul_same
+      (Matrix.mulVec_injective_iff_isUnit.2 (Matrix.isUnit_of_mem_unitaryGroup hU))
+    rw [conjTranspose_eq_transpose_of_trivial, hUa] at hp
+    exact Matrix.posDef_diagonal_iff.mp hp i
+  have hp (i : ι) : 0 < p i := by
+    have ht := hP.conjTranspose_mul_mul_same
+      (Matrix.mulVec_injective_iff_isUnit.2 (Matrix.isUnit_of_mem_unitaryGroup hU))
+    rw [conjTranspose_eq_transpose_of_trivial, hUp] at ht
+    exact Matrix.posDef_diagonal_iff.mp ht i
+  have hdi (i : ι) : c * p i ≤ a i ∧ a i ≤ C * p i := by
+    have hi := h (U *ᵥ (Pi.single i 1 : ι → ℝ))
+    rw [quadraticForm_conj, quadraticForm_conj, hUa, hUp] at hi
+    simpa [Matrix.mulVec_diagonal, dotProduct, Pi.single_apply] using hi
+  have hs (i : ι) : c ^ 2 * p i ^ 2 ≤ a i ^ 2 ∧ a i ^ 2 ≤ C ^ 2 * p i ^ 2 := by
+    obtain ⟨hl, hu⟩ := hdi i
+    constructor
+    · rw [← mul_pow]
+      exact (sq_le_sq₀ (mul_nonneg hc (hp i).le) (ha i).le).2 hl
+    · rw [← mul_pow]
+      exact (sq_le_sq₀ (ha i).le ((ha i).le.trans hu)).2 hu
+  have hsq {D : Matrix ι ι ℝ} {f : ι → ℝ}
+      (hf : Uᵀ * D * U = diagonal f) :
+      Uᵀ * D ^ 2 * U = diagonal (fun i => f i ^ 2) := calc
+    _ = Uᵀ * D * (U * Uᵀ) * D * U := by rw [hUU, Matrix.mul_one, pow_two, ← Matrix.mul_assoc]
+    _ = diagonal f * diagonal f := by
+      rw [← hf]
+      simp only [Matrix.mul_assoc]
+    _ = _ := by simp only [Matrix.diagonal_mul_diagonal, pow_two]
+  let y := Uᵀ *ᵥ x
+  have hx : U *ᵥ y = x := by rw [Matrix.mulVec_mulVec, hUU, Matrix.one_mulVec]
+  have hform {D : Matrix ι ι ℝ} {f : ι → ℝ} (hf : Uᵀ * D * U = diagonal f) :
+      x ⬝ᵥ (D ^ 2 *ᵥ x) = ∑ i, f i ^ 2 * (y i) ^ 2 := by
+    conv_lhs => rw [← hx, quadraticForm_conj, hsq hf]
+    simp only [dotProduct, Matrix.mulVec_diagonal]
+    exact Finset.sum_congr rfl (fun i _ => by ring)
+  rw [hform hUa, hform hUp, Finset.mul_sum, Finset.mul_sum]
+  refine ⟨Finset.sum_le_sum (fun i _ => ?_), Finset.sum_le_sum (fun i _ => ?_)⟩
+  · rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (hs i).1 (sq_nonneg _)
+  · rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (hs i).2 (sq_nonneg _)
 
 end SquaringCounterexample
 

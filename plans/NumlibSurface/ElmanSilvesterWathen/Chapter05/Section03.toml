@@ -57,11 +57,12 @@ id = 'equation_5_21'
 source = 'elman2014finite, equation (5.21)'
 
 [[node]]
+id = 'poissonControlRayleigh_spectrum_bounds'
+source = 'elman2014finite, Problem 5.6, generalized Rayleigh characterization'
+
+[[node]]
 id = 'problem_5_6'
-kind = 'theorem'
 source = 'elman2014finite, Problem 5.6'
-desc = '''Use the two verified coordinate Rayleigh quotients to bound the ratio of the largest and smallest eigenvalues of B⁻²A² below by a²/4. Show the endpoints of the generalized Rayleigh range are spectral extrema for this SPD pencil.'''
-deps = ['controlSquareExample_forms', 'controlSquareExample_rayleigh']
 
 [[node]]
 id = 'problem_5_7'
@@ -101,10 +102,7 @@ source = 'elman2014finite, equation (5.21)'
 
 [[node]]
 id = 'commuting_square_spectral_equivalence'
-kind = 'theorem'
 source = 'elman2014finite, §5.3, before Theorem 5.1'
-desc = 'For commuting positive definite stiffness and preconditioner, square the ordinary Loewner comparison constants using simultaneous orthogonal diagonalization.'
-deps = ['schur_square_rayleigh_comparison']
 
 [[node]]
 id = 'controlMass_chebyshev'
