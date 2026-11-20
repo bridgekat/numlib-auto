@@ -25,17 +25,6 @@ id = "stationarySpectralRadius"
 source = 'elman2014finite, (7.18) and preceding discussion'
 
 [[node]]
-id = "verticalJacobi_asymptoticUpper"
-kind = "theorem"
-source = '''
-elman2014finite, (7.22)
-'''
-desc = '''
-For fixed ε>0 and h=1/k→0 in the vertical Q₁ model, ρ(D⁻¹R)≤√(1−(2π²+(1/(2ε))²)h²)+o(h²). Use the discrete maxima c_j,c_m≤cos(π/k) and expand.
-'''
-deps = ["verticalQ1JacobiEigenvalues"]
-
-[[node]]
 id = "splittingEigenvalueTransform"
 source = 'elman2014finite, (7.23)–(7.25)'
 

@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "intervalBubbleAllWinds"
+source = "elman2014finite, (6.45) and Problem 6.1, interval profiles for all constant winds"
+
+[[node]]
+id = "intervalBubbleAllWinds_solves"
+source = "elman2014finite, (6.30) and (6.45), exact strong equation and homogeneous endpoint values"
+
+[[node]]
+id = "intervalBubbleAllWinds_pos"
+source = "elman2014finite, (6.30), interior positivity for the interval problem"

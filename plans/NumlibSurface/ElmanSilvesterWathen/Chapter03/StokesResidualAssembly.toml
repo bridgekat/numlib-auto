@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectangleNaturalTractionMoment"
+source = "elman2014finite, (3.142), a component of the physical natural traction load"
+
+[[node]]
+id = "stokesRectangleStressPairing_eq"
+source = "elman2014finite, (3.143), assembly of interior stresses and exterior traction"

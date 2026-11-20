@@ -14,6 +14,7 @@ source = "elman2014finite, (3.135), projection penalty as a bounded bilinear for
 
 [[node]]
 id = "stokesRectanglePressureProjectionForm_apply"
+desc = "Evaluate the penalty as an L² pairing of two fluctuations."
 source = "elman2014finite, (3.135), fluctuation pairing"
 
 [[node]]

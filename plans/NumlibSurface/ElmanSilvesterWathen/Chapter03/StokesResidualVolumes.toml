@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectangleRestrictVelocity"
+source = "elman2014finite, (3.141), conforming velocity restricted to a cell"
+
+[[node]]
+id = "stokesRectangleRestrictPressure"
+source = "elman2014finite, (3.143), L² pressure restricted to a cell"
+
+[[node]]
+id = "stokesRectangleRestrictPressure_divergence"
+source = "elman2014finite, (3.143), weak divergence commutes with cell restriction"
+
+[[node]]
+id = "stokesPressureForm_eq_sum_rectangles"
+source = "elman2014finite, (3.143), partition of the pressure-divergence pairing"
+
+[[node]]
+id = "stokesVelocityForm_eq_sum_rectangles"
+source = "elman2014finite, (3.141), partition of the viscous pairing"

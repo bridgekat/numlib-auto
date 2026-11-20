@@ -204,7 +204,7 @@ id = "residualFreeUnitBubble_strictInterior"
 kind = "theorem"
 source = 'elman2014finite, sentence following (6.30)'
 desc = '''
-On a cell where an appropriate continuous representative exists, prove strict interior positivity for the unit-load solution. The weak sign and strictly positive integral are proved. Explicit interval profiles for reflected negative wind and zero wind remain open.
+On a cell where an appropriate continuous representative exists, prove strict interior positivity for the unit-load solution. The weak sign and strictly positive integral are proved. Exact interval profiles and positivity for all constant winds are verified by intervalBubbleAllWinds_pos.
 '''
 deps = ["existsUnique_residualFreeUnitBubble_nonneg_mean"]
 
