@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangle_averaging_L2_error_le"
+source = "elman2014finite, Lemma 1.26, volume error on a cell"
+
+[[node]]
+id = "exists_poissonRectangleAveragingInterpolant_L2_error_le"
+source = "elman2014finite, Lemma 1.26, first-order volume error"

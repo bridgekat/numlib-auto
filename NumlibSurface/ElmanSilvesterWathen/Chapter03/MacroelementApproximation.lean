@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementPressure
 import Numlib.Variational.StabilizedMixed
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectanglePartitionNorm
 
 /-!
 # Coarse pressure projection and approximation
@@ -349,26 +350,6 @@ private theorem macroPressureExpansion_ae
   simpa only [Function.comp_apply, hij] using stokesRectanglePZeroExpansion_ae_cell (M := M)
     (a ∘ A.owner) i
 
-private theorem rectanglePartition_gradNorm_sq_sum
-    (G : PoissonRectanglePartition Ω J) (p : H[Ω]) :
-    (∑ j, gradNorm (restrictL ℝ (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis 1 2 volume
-      (G.cell_le j) p) ^ 2) = gradNorm p ^ 2 := by
-  have hP := memSobolev_fn p
-  have h := sobolevSeminorm_rpow_eq_sum (p := 2) ENNReal.ofNat_ne_top
-    G.cell_le G.pairwise_disjoint G.ae_union hP
-  simp only [ENNReal.toReal_ofNat, ← Nat.cast_ofNat (R := ℝ) (n := 2), ENNReal.rpow_natCast] at h
-  have he := congrArg ENNReal.toReal h
-  rw [ENNReal.toReal_sum (fun j _ => ENNReal.pow_ne_top
-    (hP.mono_set (G.cell_le j)).sobolevSeminorm_ne_top)] at he
-  have he' : poissonTriangleDerivativeSq Ω 1 (fn p) =
-      ∑ j, poissonTriangleDerivativeSq (G.cells j).cell 1 (fn p) := by
-    simpa only [poissonTriangleDerivativeSq, ENNReal.toReal_pow] using he
-  rw [← poissonTriangleDerivativeSq_one p, he']
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [← poissonTriangleDerivativeSq_one]
-  unfold poissonTriangleDerivativeSq
-  rw [sobolevSeminorm_congr_ae (fn_restrictL (G.cell_le j) p)]
-
 set_option maxHeartbeats 800000 in
 -- The fine and coarse partitions use separate dependent Sobolev restrictions.
 /-- The first-order approximation bound for the macroelement constants.
@@ -438,7 +419,7 @@ theorem exists_stokesRectangleMacroelementProjection_error_le :
       (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (mul_nonneg hC.le hh) (gradNorm_nonneg _))).mpr (hcell j)
     _ = (C * h) ^ 2 * ∑ j, gradNorm (u j) ^ 2 := by
       simp only [mul_pow, Finset.mul_sum]
-    _ = _ := by rw [rectanglePartition_gradNorm_sq_sum G.coarse p]; ring
+    _ = _ := by rw [poissonRectanglePartition_gradNorm_sq_sum G.coarse p]; ring
 
 
 end MacroApproximation

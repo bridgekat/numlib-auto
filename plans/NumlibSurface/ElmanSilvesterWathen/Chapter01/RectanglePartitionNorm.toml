@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectanglePartition_gradNorm_sq_sum"
+source = "elman2014finite, Theorem 3.11, additivity of squared gradient norms"
+
+[[node]]
+id = "poissonRectanglePartition_L2_sq_sum"
+source = "elman2014finite, Lemma 1.26, additivity of squared volume norms"

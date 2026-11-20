@@ -57,5 +57,55 @@ theorem existsUnique_stabilized_linearGalerkin
     rw [hrow]
     exact hy t
 
+variable {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+
+/-- A bilinear form transported by an isometric equivalence has exactly
+the same lower bound on its operator row norms. -/
+theorem bilinearMap_isometry_bStable (e : Y ≃ₗᵢ[ℝ] X)
+    (A : X →L[ℝ] X →L[ℝ] ℝ) (B : Y →L[ℝ] Y →L[ℝ] ℝ)
+    (h : ∀ y z, A (e y) (e z) = B y z) {γ : ℝ}
+    (hB : ∀ y, γ * ‖y‖ ≤ ‖B y‖) (x : X) : γ * ‖x‖ ≤ ‖A x‖ := by
+  obtain ⟨y, rfl⟩ := e.surjective x
+  calc
+    _ = γ * ‖y‖ := congrArg (γ * ·) (e.norm_map y)
+    _ ≤ ‖B y‖ := hB y
+    _ ≤ _ := by
+      apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
+      intro z
+      rw [← h]
+      exact ((A (e y)).le_opNorm (e z)).trans_eq
+        (congrArg (‖A (e y)‖ * ·) (e.norm_map z))
+
+/-- The linear stabilized Galerkin error estimate for a separately
+represented trial space with an isometric embedding. -/
+theorem existsUnique_stabilized_linearGalerkin_isometric
+    [FiniteDimensional ℝ Y] (i : Y →ₗᵢ[ℝ] X) (A C : X →L[ℝ] X →L[ℝ] ℝ)
+    (W : Submodule ℝ X) (hW : W ≤ i.toLinearMap.range)
+    (hC : ∀ w : W, C w = 0) {γ : ℝ} (hγ : 0 < γ)
+    (hB : ∀ y, γ * ‖y‖ ≤ ‖((A - C).bilinearComp i.toContinuousLinearMap i.toContinuousLinearMap) y‖)
+    (x : X) :
+    ∃ y : Y, (∀ z : Y, A (i y) (i z) - C (i y) (i z) = A x (i z)) ∧
+      ‖i y - x‖ ≤ (1 + ‖A‖ / γ) * Metric.infDist x (W : Set X) ∧
+      ∀ w : Y, (∀ z : Y, A (i w) (i z) - C (i w) (i z) = A x (i z)) → w = y := by
+  let V := i.toLinearMap.range
+  let e := i.equivRange
+  let : FiniteDimensional ℝ V := e.toLinearEquiv.finiteDimensional
+  let c := C.bilinearComp V.subtypeL V.subtypeL
+  let B := A.bilinearComp V.subtypeL V.subtypeL - c
+  have hc (w : V) (hw : (w : X) ∈ W) : c w = 0 := by
+    ext z
+    exact DFunLike.congr_fun (hC ⟨w, hw⟩) (z : X)
+  have hb (v : V) : γ * ‖v‖ ≤ ‖B v‖ :=
+    bilinearMap_isometry_bStable e B _ (by intros; rfl) hB v
+  obtain ⟨v, hv, herr, hu⟩ := existsUnique_stabilized_linearGalerkin A V W hW c hc hγ hb x
+  obtain ⟨y, rfl⟩ := e.surjective v
+  refine ⟨y, fun z => hv (e z), herr, ?_⟩
+  intro w hw
+  apply e.injective
+  apply hu
+  intro z
+  obtain ⟨t, rfl⟩ := e.surjective z
+  exact hw t
+
 end
 end NonlinearGalerkin

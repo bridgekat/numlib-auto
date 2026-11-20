@@ -1,0 +1,6 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "proposition_3_19"
+source = "elman2014finite, Proposition 3.19, (3.149)"
+deps = ["stabilizedStokesMixedForm"]

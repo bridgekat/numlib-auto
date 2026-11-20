@@ -3,3 +3,11 @@ namespace = "NonlinearGalerkin"
 [[node]]
 id = "existsUnique_stabilized_linearGalerkin"
 source = "elman2014finite, Theorem 3.11, stabilized Galerkin error estimate"
+
+[[node]]
+id = "bilinearMap_isometry_bStable"
+source = "elman2014finite, Theorem 3.11, transport of the discrete stability bound"
+
+[[node]]
+id = "existsUnique_stabilized_linearGalerkin_isometric"
+source = "elman2014finite, Theorem 3.11, stabilized approximation on a represented pair space"

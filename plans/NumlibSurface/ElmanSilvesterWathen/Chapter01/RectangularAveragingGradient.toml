@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangleAveragingData_nodal_patch_bound"
+source = "elman2014finite, Lemma 1.26, local nodal averaging"
+
+[[node]]
+id = "poissonRectangle_classicalPartial_norm_le_gradNorm"
+source = "elman2014finite, Theorem 3.11, smooth representatives of coarse flux tests"
+
+[[node]]
+id = "poissonRectangleAveragingInterpolant_gradNorm_le"
+source = "elman2014finite, Theorem 3.11, stability of the averaging interpolant"
