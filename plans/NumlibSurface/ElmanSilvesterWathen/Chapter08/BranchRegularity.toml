@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "navierStokesVelocityToH1"
+source = "elman2014finite, Definition 8.4"
+
+[[node]]
+id = "IsNavierStokesHkRegular"
+source = "elman2014finite, Definition 8.4"
+
+[[node]]
+id = "IsNavierStokesHkRegular.continuousOn"
+source = "elman2014finite, Definition 8.4"

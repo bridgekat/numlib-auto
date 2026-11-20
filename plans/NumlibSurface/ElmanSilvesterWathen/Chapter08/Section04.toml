@@ -13,7 +13,7 @@ id = "theorem_8_2"
 kind = "theorem"
 source = 'elman2014finite, Theorem 8.2 and Eq. (8.55)'
 desc = '''
-For a nonsingular solution branch on Λ⊂(0,∞), ℛ=1/ν, assume a uniformly positive discrete pressure inf–sup constant γ*, conforming approximation with dense limiting velocity/pressure spaces and the usual compact convective perturbation of the Stokes block. Locally in branch parameter, or uniformly on compact regular subbranches with uniform inverse and approximation bounds, for h small there is a unique nearby discrete nonsingular branch, C¹ in ℛ. For each fixed ℛ its summed X/M error is bounded by C times inf_{v_h∈X₀ʰ}‖u−v_h‖_X + inf_{q_h∈Mʰ}‖p−q_h‖_M, with C independent of h. Read uniqueness in a branch neighborhood and use an open parameter interval or differentiable extension near Λ. Uniform inf–sup alone cannot replace approximation consistency or compact-branch control.
+For a nonsingular solution branch on Λ⊂(0,∞), ℛ=1/ν, assume a uniformly positive discrete pressure inf–sup constant γ*, conforming approximation with dense limiting velocity/pressure spaces and the usual compact convective perturbation of the Stokes block. Locally in branch parameter, or uniformly on compact regular subbranches with uniform inverse and approximation bounds, for h small there is a unique nearby discrete nonsingular branch, C¹ in ℛ. For each fixed ℛ its summed X/M error is bounded by C times inf_{v_h∈X₀ʰ}‖u−v_h‖_X + inf_{q_h∈Mʰ}‖p−q_h‖_M, with C independent of h. Read uniqueness in a branch neighborhood and use an open parameter interval or differentiable extension near Λ. The fixed-parameter nonlinear projection theorem with best approximation and eventual nonsingularity is available as NonlinearGalerkin.existsUnique_projectedQuadratic_approximation. The Stokes projection bridge and continuously differentiable branch remain to be established.
 '''
 deps = ["IsNonsingularNavierStokesBranch", "IsEnclosedNavierStokesSolution"]
 
@@ -29,15 +29,6 @@ approximation to the augmented system with its null-vector normalization, and re
 physical velocity and pressure estimates.
 '''
 deps = ["theorem_8_2"]
-
-[[node]]
-id = "IsNavierStokesHkRegular"
-kind = "definition"
-source = 'elman2014finite, Definition 8.4'
-desc = '''
-For integer k≥1 an enclosed variational solution branch is Hᵏ regular when ℛ↦(u(ℛ),p(ℛ)) is continuous into Hᵏ(Ω)^d×H^{k−1}(Ω), with the same pressure normalization as the branch.
-'''
-deps = ["IsEnclosedNavierStokesSolution"]
 
 [[node]]
 id = "theorem_8_5"

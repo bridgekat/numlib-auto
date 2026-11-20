@@ -278,6 +278,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.PressureGauge
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StabilityEigenmodes
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.BranchRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.LinearizedError
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.LowOrderResidual
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.ContinuousSmallData

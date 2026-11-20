@@ -1,0 +1,13 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "existsUnique_projectedQuadratic_near"
+source = "elman2014finite, Theorem 8.2, fixed-parameter projection argument"
+
+[[node]]
+id = "norm_projectionDefect_le_infDist"
+source = "elman2014finite, Theorem 8.2, fixed-parameter projection argument"
+
+[[node]]
+id = "existsUnique_projectedQuadratic_approximation"
+source = "elman2014finite, Theorem 8.2, fixed-parameter projection argument"

@@ -927,6 +927,7 @@ import Numlib.Variational.Minimax
 import Numlib.Variational.Minimization
 import Numlib.Variational.PLaplacianEnergy
 import Numlib.Variational.ProjectionMethod
+import Numlib.Variational.NonlinearGalerkin
 import Numlib.Variational.SpaceTimeGalerkin
 import Numlib.Variational.WeakMinimization
 
