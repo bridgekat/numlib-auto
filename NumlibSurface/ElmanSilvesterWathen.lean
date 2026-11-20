@@ -40,6 +40,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
 
 /-!
 # Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers*
@@ -109,7 +110,9 @@ The fully discrete Oseen step gives the mass and lift contributions, the saddle
 factorization, and small-step Schur limits for exact and modeled pressure blocks.
 Chapter 11 gives the dimensional and scaled Boussinesq equations, rectangular
 cavity data, the vertical conductive profile, and the obstruction to a motionless
-laterally heated equilibrium.
+laterally heated equilibrium. The mixed weak formulation gives the coupled
+trapezoidal increments, the adaptive temperature and velocity controls, and the
+assembled block system with both essential lift contributions.
 
 ## Contents
 
@@ -153,6 +156,7 @@ laterally heated equilibrium.
 | §10.2 Temporal discretization | `Chapter10.Section02` | Split stages, energy, and TR–AB2 |
 | §10.3 Iterative solvers | `Chapter10.Section03` | Oseen blocks and mass limits |
 | §11.1 Reference problems | `Chapter11.Section01` | Boussinesq scaling and cavity profiles |
+| §11.2 Weak and discrete formulations | `Chapter11.Section02` | Coupled increments and assembly |
 
 ## Conventions
 
@@ -270,6 +274,8 @@ laterally heated equilibrium.
   equivalence assumptions.
 * **Example 11.1.2** (reading). The reference uses the benchmark coordinates
   $(0,4)\times(0,1)$ and the reported nondimensional coefficients.
+* **Equations (11.27)–(11.29)** (reading). The thermal coefficient represents
+  the scaled temperature increment, matching the buoyancy factor in the momentum row.
 
 ## Not formalized
 
@@ -310,5 +316,5 @@ laterally heated equilibrium.
   existence, Sobolev convection cancellation, and temporal and spatial approximation
   analysis remain pending.
 * **Chapter 11.** Physical wall arclength and traces, lateral mixed thermal uniqueness,
-  stability, and the reported periodic branches are pending, along with §§11.2–11.3.
+  concrete conforming cavity spaces, stability, periodic branches, and §11.3 are pending.
 -/
