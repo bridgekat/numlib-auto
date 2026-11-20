@@ -57,14 +57,14 @@ deps = ["quasiUniformMassBounds", "poissonMatrixConditionNumber"]
 [[node]]
 id = 'uniformSquareQ1Spectrum_geometric'
 kind = 'theorem'
-desc = '''
-Construct the conforming Sobolev nodal Q₁ basis on the physical uniform
-square with full homogeneous Dirichlet data. Identify its gradient Gram
-matrix with the explicit tensor-cell assembly by affine pullback, the
-cellwise shape identities and Dirichlet restriction.
-'''
-source = 'elman2014finite, §1.6, Problem 1.37, physical square-grid identification'
-deps = ["_root_.ElmanSilvesterWathen.Chapter02.poissonSquareQ1AssembledStiffness_eq"]
+desc = """
+Construct the fitted realization of the explicit uniform square cells,
+including a face-to-face triangular refinement, the partition and gluing
+geometry, and the owner map. Then obtain the physical Dirichlet spectrum
+and condition-number expansion by the checked physical stiffness identity.
+"""
+source = 'elman2014finite, §1.6, (1.123)–(1.125) and Problem 1.37'
+deps = ["_root_.ElmanSilvesterWathen.Chapter02.PoissonUniformSquareMesh.poissonSquarePhysicalStiffness_eq"]
 
 [[node]]
 id = 'poissonMassMatrix_bilinear'
@@ -209,3 +209,19 @@ source = 'elman2014finite, Proposition 1.30 and Definition 1.15, triangular vert
 [[node]]
 id = 'proposition_1_30_triangular'
 source = 'elman2014finite, Proposition 1.30, (1.115), single conforming triangular mesh'
+
+[[node]]
+id = 'rectangleQ1Shape'
+source = 'elman2014finite, (1.26), cyclic physical rectangle shape'
+
+[[node]]
+id = 'poissonQ1NodalBasis_ae_eq_cell'
+source = 'elman2014finite, (1.30)–(1.31), local restriction of the assembled rectangular nodal basis'
+
+[[node]]
+id = 'rectangleQ1Stiffness'
+source = 'elman2014finite, §1.4, physical rectangular cell stiffness'
+
+[[node]]
+id = 'poissonQ1Stiffness_assembly'
+source = 'elman2014finite, §1.4.3, exact assembly of the conforming rectangular gradient Gram matrix'

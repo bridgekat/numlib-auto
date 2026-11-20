@@ -1,0 +1,53 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'poissonSquareCorner'
+source = 'elman2014finite, (1.26) and Problem 1.37, cyclic and tensor corner ordering'
+
+[[node]]
+id = 'rectangleQ1Stiffness_tensor'
+source = 'elman2014finite, §1.4.2 and Problem 1.37, affine rectangular tensor integration'
+
+[[node]]
+id = 'poissonSquareQ1ElementStiffness_physical'
+source = 'elman2014finite, Problem 1.37, square cell stiffness with the length factors canceled'
+
+[[node]]
+id = 'poissonUniformSquareDomain'
+source = 'elman2014finite, §1.6, physical square with n+1 cells along each axis'
+
+[[node]]
+id = 'poissonUniformSquareCell'
+source = 'elman2014finite, §1.6, square cell at its lower-left lattice point'
+
+[[node]]
+id = 'PoissonUniformSquareMesh'
+source = 'elman2014finite, §1.6, fitted realization of the uniform square cells'
+
+[[node]]
+id = 'PoissonUniformSquareMesh.interiorEmbedding'
+source = 'elman2014finite, Fig. 1.22 and Problem 1.37, lexicographic interior nodes'
+
+[[node]]
+id = 'PoissonUniformSquareMesh.range_interiorEmbedding'
+source = 'elman2014finite, Problem 1.37, identification of all and only interior vertices'
+
+[[node]]
+id = 'PoissonUniformSquareMesh.poissonSquarePhysicalStiffness'
+source = 'elman2014finite, (1.21), physical Dirichlet stiffness in the interior nodal basis'
+
+[[node]]
+id = 'PoissonUniformSquareMesh.poissonSquarePhysicalStiffness_eq'
+source = 'elman2014finite, Problem 1.37, physical matrix equals the nine-point tensor stencil'
+
+[[node]]
+id = 'PoissonUniformSquareMesh.interiorNodalBasis_trace_zero'
+source = 'elman2014finite, (1.18)–(1.21) and Problem 1.37, full homogeneous Dirichlet trace'
+
+[[node]]
+id = 'PoissonUniformSquareMesh.uniformSquareQ1Spectrum_of_physicalMesh'
+source = 'elman2014finite, (1.123)–(1.124), spectrum of the fitted physical matrix'
+
+[[node]]
+id = 'poissonSquarePhysicalConditionNumber_asymptotic'
+source = 'elman2014finite, (1.125), fitted physical meshes of common side length'

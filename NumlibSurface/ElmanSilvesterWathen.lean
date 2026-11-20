@@ -25,6 +25,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareConditionAsymptotics
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquarePhysicalStencil
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
@@ -103,7 +104,9 @@ certified conforming meshes. The energy estimates use a minimum angle or aspect-
 bound and a compatible essential-edge lift. Square $Q_2$ scaling and conditional
 higher-order rectangular interpolation rates use the weak top derivatives.
 The matrix analysis gives stiffness and mass positivity and
-diagonal mass equivalence for selected elements. The mixed weak Poisson problem
+diagonal mass equivalence for selected elements. For a fitted uniform square-grid
+realization, the physical free-node stiffness is the tensor stencil of Problem 1.37.
+The mixed weak Poisson problem
 has a unique solution with an admissible lift and a positive-measure essential part
 when the Sobolev inclusion is compact.
 Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
@@ -403,24 +406,20 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 1.** The square sine-series solution and the regularity of the corner profile
   are pending. Global tetrahedral and tensor-product spaces, concrete essential
   trace assembly for cut edges, stiffness pullback for the resulting mapped shapes,
-  concrete rectangular refinement certificates, higher-order conformity, residual estimates,
-  and mesh-uniform
-  matrix properties are pending.
-* **Chapter 2.** The link to finite element energy error, attainment of the spectral
-  minimum and the sharp mesh-dependent stopping budget are pending. Constructive modified
-  elimination, sparse complexity, domain decomposition, and the converse and condition-number
-  clauses of Remark 2.5 are pending. The stationary quotient-spectrum criterion,
-  the remaining CG breakdown and MINRES implementation details, mesh-uniform
-  multigrid approximation and convergence, and automatic algebraic
-  multigrid recursion and coverage repair are also pending.
+  construction of the canonical uniform square grid and other rectangular refinement
+  certificates, higher-order conformity, quantitative estimator bounds, and higher-order
+  or spatial mass and stiffness scaling remain open.
+* **Chapter 2.** Constructive modified elimination, sparse complexity, domain decomposition,
+  and the converse and condition-number clauses of Remark 2.5 remain open. The stationary
+  quotient-spectrum criterion, state-cached MINRES, geometric multigrid approximation and
+  convergence, and automatic algebraic multigrid recursion and coverage repair also remain open.
 * **Chapter 3.** Stream-function existence on general simply connected domains,
   corner results, concrete mesh-pair stability, geometric rates,
   stabilized consistency, and coupled residual estimates are pending.
 * **Chapter 4.** Geometric stability and stabilization constants for concrete mixed
-  families, practical multigrid and inexact blocks, and the extension to a singleton
-  spectral interval remain pending.
+  families, practical multigrid, and remaining inexact block estimates are pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,
-  the concrete planar nodal Rayleigh estimate, the Neumann variants, and quantitative
+  the concrete planar nodal Rayleigh estimate and quantitative
   bounds for a concrete inexact multigrid realization of the preconditioners are pending.
 * **Chapter 6.** The exact side profiles in Example 6.1.2, characteristic and interior
   layer widths, and the stream-function existence and level parametrization are pending.
@@ -428,9 +427,9 @@ GMRES bound for exact invertible block preconditioning.
   general bounded Lipschitz domains are pending. The fitted rectangular rate is proved in `Chapter06.StreamlineError`. For the error estimators, rectangular
   residual localization, mesh-uniform stability of the coarse and correction-space tests,
   the streamline diffusion coarse-test bound, and patch efficiency are pending.
-  Section 6.3 still needs higher-order mesh-uniform inverse constants, global
-  assembly of the condensed nodal system, strict pointwise positivity and explicit
-  two-dimensional bubble profiles.
+  Section 6.3 still needs higher-order mesh-uniform inverse constants, condensation with
+  variable cell residuals, strict pointwise positivity, and explicit two-dimensional
+  bubble profiles.
   Section 6.5 still needs the conforming assembly bridge and general transformed boundary load.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
   multidirectional sweep estimates, concrete streamline mesh hierarchies, and geometric

@@ -800,16 +800,17 @@ open Approximation EuclideanSpace Set
 
 local notation "Plane" => FlowSpace 2
 
-private noncomputable def rectangleMassShape (R : PoissonRectangle) (i : Fin 4) (x : Plane) : ℝ :=
+/-- The reference cyclic $Q_1$ shape transported to the physical rectangle. -/
+noncomputable def rectangleQ1Shape (R : PoissonRectangle) (i : Fin 4) (x : Plane) : ℝ :=
   quadrilateralShape i (fun k => R.linearPart.symm (x - R.center) k)
 
 private theorem rectangle_interp_sum (R : PoissonRectangle) (u : Plane → ℝ) (x : Plane) :
-    R.interpolate u x = ∑ j : Fin 4, rectangleMassShape R j x * u (R.vertex j) := by
+    R.interpolate u x = ∑ j : Fin 4, rectangleQ1Shape R j x * u (R.vertex j) := by
   let e := Equiv.ofBijective quadrilateralVertexIndex (by decide)
   have hv (j : Fin 4) : R.vertex j =
       R.linearPart (poissonReferenceTensorNode q1Axis (quadrilateralVertexIndex j)) + R.center := rfl
   simpa only [PoissonRectangle.interpolate, PoissonRectangle.tensorInterpolate, Function.comp_apply,
-    poissonReferenceTensor, Approximation.nodalInterp_apply, rectangleMassShape, quadrilateralShape,
+    poissonReferenceTensor, Approximation.nodalInterp_apply, rectangleQ1Shape, quadrilateralShape,
     hv, PoissonRectangle.pullback, smul_eq_mul,
     Equiv.ofBijective_apply, e] using
     (e.sum_comp (fun i => TensorLagrange.shape q1Axis i
@@ -850,7 +851,7 @@ private theorem reference_open_mass_integral (i j : Fin 4) :
 
 /-- The cell mass of an axis-aligned rectangle, in cyclic corner order. -/
 noncomputable def rectangleQ1Mass (R : PoissonRectangle) : Matrix (Fin 4) (Fin 4) ℝ :=
-  Matrix.of fun i j => ∫ x in (R.cell : Set Plane), rectangleMassShape R i x * rectangleMassShape R j x
+  Matrix.of fun i j => ∫ x in (R.cell : Set Plane), rectangleQ1Shape R i x * rectangleQ1Shape R j x
 
 /-- The diagonal, side, and opposite-corner entries of the rectangular
 mass matrix are respectively four, two, and one times the cell area divided by 36. -/
@@ -873,7 +874,7 @@ theorem rectangleQ1Mass_eq (R : PoissonRectangle) :
       R.width / 2 * (R.height / 2) := rectangle_linearPart_det R
   have hp : 0 < R.width / 2 * (R.height / 2) := by positivity
   simp only [hdet, abs_of_pos hp, smul_eq_mul,
-    rectangleMassShape, add_sub_cancel_right, ContinuousLinearEquiv.symm_apply_apply]
+    rectangleQ1Shape, add_sub_cancel_right, ContinuousLinearEquiv.symm_apply_apply]
   rw [integral_const_mul, reference_open_mass_integral]
   fin_cases i <;> fin_cases j <;>
     norm_num [Fin.prod_univ_two, quadrilateralVertexIndex] <;> ring
@@ -925,10 +926,12 @@ private noncomputable def massOnlyRectanglePartition : PoissonElementPartition D
   neumann_disjoint := by simp [Pairwise, AEDisjoint]
 
 open scoped Classical in
-private theorem rectangleNodalBasis_fn (e : E) (i : M.Vertex) :
+/-- The restriction of the assembled nodal basis to a cell has the local
+tensor shapes weighted by its nodal values at the four physical corners. -/
+theorem poissonQ1NodalBasis_ae_eq_cell (e : E) (i : M.Vertex) :
     SobolevMultiIndex.fn (poissonQ1MassBasis M i : SobolevEuclidean 2 1 2 D)
       =ᵐ[volume.restrict ((M.cells e).cell : Set Plane)]
-    fun x => ∑ j : Fin 4, rectangleMassShape (M.cells e) j x *
+    fun x => ∑ j : Fin 4, rectangleQ1Shape (M.cells e) j x *
       (Pi.single i 1 : M.Vertex → ℝ) (poissonQ1MassNode M e j) := by
   rw [poissonQ1MassBasis, Module.Basis.coe_ofEquivFun, LinearEquiv.symm_symm]
   obtain ⟨v, hv, hfn, hnodes⟩ := M.q1NodalInterpolation_hasRepresentative (Pi.single i 1)
@@ -951,8 +954,8 @@ open scoped Classical in
 private theorem rectangleNodalBasis_incident (e : E) (j : Fin 4) :
     SobolevMultiIndex.fn (poissonQ1MassBasis M (poissonQ1MassNode M e j) :
       SobolevEuclidean 2 1 2 D) =ᵐ[volume.restrict ((M.cells e).cell : Set Plane)]
-    rectangleMassShape (M.cells e) j := by
-  refine (rectangleNodalBasis_fn M e _).trans (Filter.Eventually.of_forall fun x => ?_)
+    rectangleQ1Shape (M.cells e) j := by
+  refine (poissonQ1NodalBasis_ae_eq_cell M e _).trans (Filter.Eventually.of_forall fun x => ?_)
   dsimp only
   rw [Finset.sum_eq_single j]
   · simp
@@ -965,7 +968,7 @@ private theorem rectangleNodalBasis_omitted (e : E) (i : M.Vertex)
     (hi : i ∉ Set.range (poissonQ1MassNode M e)) :
     SobolevMultiIndex.fn (poissonQ1MassBasis M i : SobolevEuclidean 2 1 2 D)
       =ᵐ[volume.restrict ((M.cells e).cell : Set Plane)] 0 := by
-  refine (rectangleNodalBasis_fn M e i).trans (Filter.Eventually.of_forall fun x => ?_)
+  refine (poissonQ1NodalBasis_ae_eq_cell M e i).trans (Filter.Eventually.of_forall fun x => ?_)
   exact Finset.sum_eq_zero fun j _ => by
     simp [Pi.single_eq_of_ne (show poissonQ1MassNode M e j ≠ i from fun h => hi ⟨j, h⟩)]
 
@@ -984,6 +987,59 @@ theorem poissonQ1Mass_assembly :
   rw [poissonElementMass_apply]
   apply integral_congr_ae
   exact (rectangleNodalBasis_incident M e i).mul (rectangleNodalBasis_incident M e j)
+
+/-- The classical gradient Gram matrix of the physical rectangular $Q_1$
+shape functions, in the four cyclic corner slots. -/
+noncomputable def rectangleQ1Stiffness (R : PoissonRectangle) : Matrix (Fin 4) (Fin 4) ℝ :=
+  Matrix.of fun i j => ∫ x in (R.cell : Set Plane),
+    ∑ a : Fin 2, fderiv ℝ (rectangleQ1Shape R j) x (EuclideanSpace.single a 1) *
+      fderiv ℝ (rectangleQ1Shape R i) x (EuclideanSpace.single a 1)
+
+private theorem rectangleQ1Shape_contDiff (R : PoissonRectangle) (j : Fin 4) :
+    ContDiff ℝ 1 (rectangleQ1Shape R j) := by
+  exact (referenceTensorShape_contDiff q1Axis (quadrilateralVertexIndex j) 1).comp
+    (R.linearPart.symm.contDiff.comp (contDiff_id.sub contDiff_const))
+
+open scoped Classical in
+/-- For the actual conforming rectangular $Q_1$ nodal basis, the Dirichlet
+Gram matrix is the scatter sum of the physical cell gradient Gram matrices. -/
+theorem poissonQ1Stiffness_assembly :
+    poissonStiffness (poissonQ1MassBasis M) =
+      ∑ e, connectivity (poissonQ1MassNode M e) * rectangleQ1Stiffness (M.cells e) *
+        (connectivity (poissonQ1MassNode M e))ᵀ := by
+  let P := massOnlyRectanglePartition M
+  let φ (i : M.Vertex) : SobolevEuclidean 2 1 2 D := poissonQ1MassBasis M i
+  let tr : SobolevEuclidean 2 1 2 D →L[ℝ] Lp ℝ 2 (0 : Measure Plane) := 0
+  have hsupport (e : E) (i : M.Vertex) (hi : i ∉ Set.range (poissonQ1MassNode M e)) :
+      SobolevMultiIndex.fn (φ i) =ᵐ[volume.restrict (P.cell e : Set Plane)] 0 :=
+    rectangleNodalBasis_omitted M e i hi
+  have ha := (assemblePoissonGalerkin P φ (poissonQ1MassNode M)
+    (rectangleMassNode_injective M) tr 0 0 hsupport (by
+      intro e i hi
+      simpa only [Measure.restrict_zero, tr, ContinuousLinearMap.zero_apply] using
+        (Lp.coeFn_zero (E := ℝ) (p := 2) (μ := (0 : Measure Plane))))).1
+  change (Elliptic.dirichletForm D).gramMatrix φ = _
+  rw [ha]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  congr 1
+  congr 1
+  ext i j
+  change (∫ x in ((M.cells e).cell : Set Plane), ∑ a : Fin 2,
+    SobolevMultiIndex.weakDeriv (φ (poissonQ1MassNode M e j)) (MultiIndexLE.single a) x *
+      SobolevMultiIndex.weakDeriv (φ (poissonQ1MassNode M e i)) (MultiIndexLE.single a) x) = _
+  have hder (k : Fin 4) (a : Fin 2) :
+      (fun x => SobolevMultiIndex.weakDeriv (φ (poissonQ1MassNode M e k))
+        (MultiIndexLE.single a) x) =ᵐ[volume.restrict ((M.cells e).cell : Set Plane)]
+        fun x => fderiv ℝ (rectangleQ1Shape (M.cells e) k) x (EuclideanSpace.single a 1) := by
+    let u := φ (poissonQ1MassNode M e k)
+    have hf := (SobolevMultiIndex.fn_restrictL (M.cell_le e) u).trans
+      (rectangleNodalBasis_incident M e k)
+    exact (SobolevMultiIndex.weakDeriv_restrictL (M.cell_le e) u (MultiIndexLE.single a)).symm.trans
+      (Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn (M.cells e).cell
+        (rectangleQ1Shape_contDiff (M.cells e) k).contDiffOn hf a)
+  apply integral_congr_ae
+  filter_upwards [ae_all_iff.2 (hder i), ae_all_iff.2 (hder j)] with x hi hj
+  exact Finset.sum_congr rfl fun a _ => congrArg₂ (· * ·) (hj a) (hi a)
 
 private theorem rectangle_area_size_bounds (R : PoissonRectangle) {β : ℝ} (hβ : 0 < β)
     (ha : R.aspect ≤ β) : R.size ^ 2 / β ≤ R.width * R.height ∧ R.width * R.height ≤ R.size ^ 2 := by
