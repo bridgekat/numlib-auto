@@ -112,7 +112,8 @@ residual stopping rule, and local inexact Newton convergence. The chapter discus
 gives Vanka patches, the distributive change of variables, and augmented block algebra.
 Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped reference data.
 The temporal discretization defines the split stages, proves continuous and midpoint
-energy balances under convection cancellation, and gives the endpoint trapezoidal,
+energy balances under convection cancellation, gives scalar heat stability
+inequalities for the lifted source, and gives the endpoint trapezoidal,
 AB2 predictor, and step-size formulas.
 The fully discrete Oseen step gives the mass and lift contributions, the saddle
 factorization, and small-step Schur limits for exact and modeled pressure blocks.
@@ -276,6 +277,9 @@ assembled block system with both essential lift contributions.
 * **Equation (9.75)** (correction). The nonlinear residual evaluates the Picard
   block at the current velocity. The Newton derivative also acts on the increment
   through the wind slot.
+* **Equations (10.13)–(10.18)** (correction). Subtracting a time-dependent
+  boundary lift adds the negative of its time derivative to the heat source.
+  Unforced exponential decay applies to the homogeneous steady-state perturbation.
 * **Equations (10.19)–(10.20)** (correction). Both fractional substeps require
   an interior split parameter, since their denominators are nonzero.
 * **Section 10.2.3** (correction). Endpoint trapezoidal and midpoint convection

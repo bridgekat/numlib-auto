@@ -22,51 +22,31 @@ source = 'elman2014finite, equation (10.12)'
 
 [[node]]
 id = 'rampedLift'
-kind = 'definition'
 source = 'elman2014finite, §10.2.1, definition before (10.13)'
-desc = '''Fix a sufficiently regular spatial lift u_g with trace g on Γ_D and homogeneous normal derivative on Γ_N. Set u*=u−s₅u_g, f=εΔu_g−w·∇u_g and F(t)=s₅(t)f−s₅′(t)u_g. The lift removes the inhomogeneous Dirichlet trace.'''
 
 [[node]]
 id = 'equation_10_13'
-kind = 'theorem'
 source = 'elman2014finite, equation (10.13)'
-desc = '''For the source-free scalar PDE (10.5) with ramped data (10.6), substitution gives (∂ₜ−εΔ+w·∇)u*=F(t)=s₅ f−5e⁻⁵ᵗu_g. The PDF prints s₅ f only, which applies with a stationary multiplier or a compensating source s₅′u_g in the original PDE.'''
-deps = ["rampedLift", "equation_10_6"]
 
 [[node]]
 id = 'equation_10_14'
-kind = 'theorem'
 source = 'elman2014finite, equation (10.14)'
-desc = '''For regular u* with homogeneous mixed data, the weak lifted equation is (u*_t,v)+ε(∇u*,∇v)+(w·∇u*,v)=(F,v) for all v with zero Dirichlet trace. The printed right-hand side corresponds to F=s₅f.'''
-deps = ["equation_10_13"]
 
 [[node]]
 id = 'equation_10_15'
-kind = 'theorem'
 source = 'elman2014finite, equation (10.15)'
-desc = '''For divergence-free w and sufficient regularity for the chain rule and flux integration, energy E=½‖u*‖² obeys E′+ε‖∇u*‖²+½∫Γ_N(u*)²(w·n)=(F,u*). Assume w·n≥0 on Γ_N for the following inequality.'''
-deps = ["equation_10_14"]
 
 [[node]]
 id = 'equation_10_16'
-kind = 'theorem'
 source = 'elman2014finite, equation (10.16)'
-desc = '''For L>0 with ‖v‖≤L‖∇v‖ on the zero-Dirichlet test space and no negative outflow flux, apply Young to obtain E′+(ε/L²)E≤(L²/2ε)‖F(t)‖². With F=s₅f this has precisely the printed squared ramp factor.'''
-deps = ["equation_10_15"]
 
 [[node]]
 id = 'equation_10_17'
-kind = 'theorem'
 source = 'elman2014finite, equation (10.17)'
-desc = '''For u*(0)=0 and integrable forcing norm squared, E(t)+(ε/L²)∫₀ᵗE≤(L²/2ε)∫₀ᵗ‖F‖². In the printed auxiliary case F=s₅f, the right side is ≤t(L²/2ε)‖f‖². Divide by t>0 for the mean-energy bound.'''
-deps = ["equation_10_16"]
 
 [[node]]
 id = 'equation_10_18'
-kind = 'theorem'
 source = 'elman2014finite, equation (10.18)'
-desc = '''For a time-independent steady lift u_g with f=0, the exponential energy inequality E(t)≤E(0)e^(−εt/L²) holds for the steady-state perturbation u−u_g when the boundary profile is fixed (homogeneous perturbation). For the actual ramp apply the integrating-factor convolution to u−s₅u_g with F=−s₅′u_g. Its energy tends to zero as t→∞, and s₅u_g→u_g, yielding the claimed steady limit when the steady lift and energy solution exist.'''
-deps = ["equation_10_16"]
 
 [[node]]
 id = 'equation_10_19'
@@ -283,3 +263,26 @@ source = 'elman2014finite, (10.31)'
 [[node]]
 id = 'IsTimeDifferentiableWeakNavierStokes.temporalDiscretization_slices'
 source = 'elman2014finite, (10.9)–(10.10)'
+
+
+[[node]]
+id = 'equation_10_5_lifted'
+source = 'elman2014finite, (10.5) and (10.13)'
+
+[[node]]
+id = 'equation_10_17_boundaryRamp_bound'
+source = 'elman2014finite, (10.17), upper bound for the auxiliary forcing'
+
+[[node]]
+id = 'rampedLift_mixed_boundary_and_flux'
+kind = 'theorem'
+desc = '''Build the geometric mixed heat traces and the normal derivative of the lifted reference field. Verify that the normal-trace term vanishes under the prescribed lift and recover the exact nonnegative convective outflow term for solenoidal wind on the natural boundary.'''
+source = 'elman2014finite, (10.14)–(10.15), mixed-boundary conditions'
+deps = ['equation_10_14', 'equation_10_15']
+
+[[node]]
+id = 'rampedHeat_forced_decay'
+kind = 'theorem'
+desc = '''For a harmonic-convective steady lift with f=0, the actual ramp contributes −s₅′u_g. Apply an integrating-factor bound to the resulting exponentially decaying forcing to show that the scalar energy tends to zero. Then combine the ramp tending to one and the energy decay to show convergence to the steady lift in L², conditional on the energy solution and fixed mixed estimates.'''
+source = 'elman2014finite, (10.18) and the following steady-state claim'
+deps = ['equation_10_13', 'equation_10_16', 'equation_10_18']

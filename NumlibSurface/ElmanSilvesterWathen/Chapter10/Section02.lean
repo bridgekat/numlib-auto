@@ -2,8 +2,11 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 
 /-!
@@ -12,12 +15,226 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 The split stages are relations between strong velocity and pressure fields,
 with the specified essential data at each stage. The midpoint and endpoint
 formulations below use the same convention for the pressure gradient and wind.
+The scalar heat calculation includes the temporal derivative of the boundary
+lift in the source and uses that corrected source in the energy estimates.
 -/
 
 namespace ElmanSilvesterWathen.Chapter10
 
 open Chapter03 Chapter08 Matrix MeasureTheory Set VectorField TopologicalSpace
 open scoped Gradient Laplacian InnerProductSpace
+
+section RampedHeat
+
+variable {n : ℕ}
+local notation "V" => FlowSpace n
+
+/-- The homogeneous perturbation of the lifted scalar field in §10.2.1. -/
+noncomputable def rampedLift (u : ℝ → V → ℝ) (g : V → ℝ) : ℝ → V → ℝ :=
+  fun t => u t - boundaryRamp 5 t • g
+
+/-- Subtracting the ramped lift makes the essential boundary data homogeneous. -/
+theorem rampedLift_eq_zero_of_trace {Γ : Set V} (u : ℝ → V → ℝ) (g : V → ℝ)
+    (t : ℝ) (hu : EqOn (u t) (boundaryRamp 5 t • g) Γ) :
+    EqOn (rampedLift u g t) 0 Γ := by
+  intro x hx
+  exact sub_eq_zero.mpr (hu hx)
+
+/-- The corrected load in (10.13) includes the negative time derivative
+of the ramped lift. The printed load corresponds to stationary lifting or
+a compensating source in the original equation. -/
+noncomputable def rampedLiftSource (ε : ℝ) (w : V → V) (g : V → ℝ) (t : ℝ) (x : V) : ℝ :=
+  boundaryRamp 5 t * (ε * Δ g x - transportDeriv w g x) -
+    (5 * Real.exp (-5 * t)) * g x
+
+/-- **Equation (10.13)** of [elman2014finite], with the time derivative of
+the lift included. At each interior point the perturbation satisfies the
+forced scalar equation with the corrected load. -/
+theorem equation_10_13 {I : Set ℝ} {ε t a : ℝ} {x : V}
+    (w : V → V) (u : ℝ → V → ℝ) (g : V → ℝ)
+    (hu : ContDiffAt ℝ 2 (u t) x) (hg : ContDiffAt ℝ 2 g x)
+    (ht : HasDerivWithinAt (fun s => u s x) a I t)
+    (hm : a - ε * Δ (u t) x + transportDeriv w (u t) x = 0) :
+    let aLift := a - (5 * Real.exp (-5 * t)) * g x
+    HasDerivWithinAt (fun s => rampedLift u g s x) aLift I t ∧
+      aLift - ε * Δ (rampedLift u g t) x + transportDeriv w (rampedLift u g t) x =
+        rampedLiftSource ε w g t x := by
+  intro aLift
+  have hgt : ContDiffAt ℝ 2 (boundaryRamp 5 t • g) x := by
+    change ContDiffAt ℝ 2 (fun y => boundaryRamp 5 t • g y) x
+    exact hg.const_smul _
+  have hdu := hu.differentiableAt (by decide)
+  have hdg := hg.differentiableAt (by decide)
+  have hdt := hgt.differentiableAt (by decide)
+  constructor
+  · exact ht.sub (((hasDerivAt_boundaryRamp 5 t).mul_const (g x)).hasDerivWithinAt)
+  · rw [rampedLift, hu.laplacian_sub hgt, InnerProductSpace.laplacian_smul _ hg]
+    have htransport :
+        transportDeriv w (u t - boundaryRamp 5 t • g) x =
+          transportDeriv w (u t) x - boundaryRamp 5 t * transportDeriv w g x := by
+      have hgderiv : fderiv ℝ (boundaryRamp 5 t • g) x =
+          boundaryRamp 5 t • fderiv ℝ g x :=
+        (hdg.hasFDerivAt.const_smul (boundaryRamp 5 t)).fderiv
+      rw [transportDeriv, fderiv_sub hdu hdt, hgderiv]
+      rfl
+    rw [htransport, rampedLiftSource, smul_eq_mul]
+    dsimp only [aLift]
+    linear_combination hm
+
+/-- The scalar transient reference problem has the lifted strong equation
+at every interior time and position where the spatial lift is twice differentiable. -/
+theorem equation_10_5_lifted {Ω : Opens V} {τ ε : ℝ} {w : V → V}
+    {u a : ℝ → V → ℝ} (h : equation_10_5 (Ω : Set V) τ ε w u a)
+    (g : V → ℝ) (hg : ContDiffOn ℝ 2 g (Ω : Set V))
+    {t : ℝ} (ht : t ∈ Ioc 0 τ) {x : V} (hx : x ∈ Ω) :
+    let alift := a t x - (5 * Real.exp (-5 * t)) * g x
+    HasDerivWithinAt (fun s => rampedLift u g s x) alift (Icc 0 τ) t ∧
+      alift - ε * Δ (rampedLift u g t) x + transportDeriv w (rampedLift u g t) x =
+        rampedLiftSource ε w g t x := by
+  obtain ⟨_, _, _, _, _, hEq⟩ := h
+  obtain ⟨hu, htime⟩ := hEq t ht
+  have hΩ := Ω.isOpen.mem_nhds hx
+  exact equation_10_13 w u g (hu.contDiffAt hΩ) (hg.contDiffAt hΩ)
+    (htime x hx).1 (htime x hx).2
+
+set_option maxHeartbeats 800000 in
+-- Green's identity compares the two Sobolev orders and the volume inclusion.
+open Chapter01 Chapter06 SobolevMultiIndex in
+/-- **Equation (10.14)** of [elman2014finite]. Green's identity gives the
+weak lifted equation when the homogeneous natural data cancel the full
+normal-trace pairing on zero-Dirichlet test functions. -/
+theorem equation_10_14 {Ω : Opens V} {B : BoundaryData Ω} (T : B.TraceFamily)
+    (ΓD : Set V) (ε : ℝ) (w : Lp V ⊤ (volume.restrict (Ω : Set V)))
+    (f a : poissonL2 Ω) (U : SobolevEuclidean n 2 2 Ω)
+    {u : V → ℝ} (hu : ContDiffOn ℝ 2 u (Ω : Set V))
+    (hU : fn U =ᵐ[volume.restrict (Ω : Set V)] u)
+    (hf : ((f - a : poissonL2 Ω) : V → ℝ) =ᵐ[volume.restrict (Ω : Set V)]
+      convectionDiffusionOperator ε (fun x => w x) u)
+    (hN : ∀ v : poissonHomogeneousTraceSpace Ω (poissonBoundaryTrace T ΓD),
+      ⟪(T.memLp_normalTrace U).toLp (T.normalTrace U),
+        T.traceL 2 ENNReal.ofNat_ne_top v⟫_ℝ = 0) :
+    let U₁ := toLowerOrderL ℝ (EuclideanSpace.basisFun (Fin n) ℝ).toBasis 2 Ω volume
+      (by decide : (1 : ℕ) ≤ 2) U
+    ∀ v : poissonHomogeneousTraceSpace Ω (poissonBoundaryTrace T ΓD),
+      Elliptic.load Ω a v + convectionDiffusionForm Ω ε w U₁ v = Elliptic.load Ω f v := by
+  intro U₁ v
+  have h := convectionDiffusionForm_eq_load_of_classical T ε w (f - a) U v hu hU hf
+  change convectionDiffusionForm Ω ε w U₁ v =
+    convectionDiffusionLoad Ω ε (T.traceL 2 ENNReal.ofNat_ne_top) (f - a)
+      ((T.memLp_normalTrace U).toLp (T.normalTrace U)) v at h
+  rw [convectionDiffusionLoad_apply, hN v, mul_zero, add_zero, inner_sub_left] at h
+  exact (add_comm _ _).trans (eq_sub_iff_add_eq.mp h)
+
+open Chapter01 Chapter06 SobolevMultiIndex in
+/-- **Equation (10.15)** of [elman2014finite]. Test the scalar weak equation
+by the zero-trace lifted field and use the convective boundary flux identity. -/
+theorem equation_10_15 {Ω : Opens V} {σD : Measure V}
+    (traceD : SobolevEuclidean n 1 2 Ω →L[ℝ] Lp ℝ 2 σD)
+    (ε : ℝ) (w : Lp V ⊤ (volume.restrict (Ω : Set V)))
+    (u : ℝ → SobolevEuclidean n 1 2 Ω) (a f : poissonL2 Ω) (t flux : ℝ)
+    (ht : traceD (u t) = 0)
+    (hderiv : HasDerivAt (fun s => poissonVolumeValue (u s)) a t)
+    (hweak : ∀ v : poissonHomogeneousTraceSpace Ω traceD,
+      Elliptic.load Ω a v + convectionDiffusionForm Ω ε w (u t) v = Elliptic.load Ω f v)
+    (hflux : convectionForm Ω w (u t) (u t) = flux) :
+    HasDerivAt (fun s => ‖poissonVolumeValue (u s)‖ ^ 2 / 2)
+      (Elliptic.load Ω f (u t) - ε * (gradNorm (u t)) ^ 2 - flux) t := by
+  have hm := hweak ⟨u t, ht⟩
+  change Elliptic.load Ω a (u t) + convectionDiffusionForm Ω ε w (u t) (u t) =
+    Elliptic.load Ω f (u t) at hm
+  rw [convectionDiffusionForm_apply, Elliptic.dirichletForm_self_eq_gradNorm_sq, hflux] at hm
+  have hrate : 2 * ⟪poissonVolumeValue (u t), a⟫_ℝ / 2 =
+      Elliptic.load Ω f (u t) - ε * (gradNorm (u t)) ^ 2 - flux := by
+    rw [real_inner_comm]
+    change 2 * Elliptic.load Ω a (u t) / 2 = _
+    linarith
+  simpa only [hrate] using hderiv.norm_sq.div_const 2
+
+/-- **Equation (10.16)** of [elman2014finite]. A Poincaré bound and
+nonnegative outflow flux give a dissipative differential inequality
+with the squared norm of the corrected forcing. -/
+theorem equation_10_16 {ε L energyRate velNorm gradNorm loadNorm flux : ℝ}
+    (hε : 0 < ε) (hL : 0 < L) (hv : 0 ≤ velNorm) (hp : velNorm ≤ L * gradNorm)
+    (hflux : 0 ≤ flux)
+    (hbalance : energyRate + ε * gradNorm ^ 2 + flux ≤ loadNorm * velNorm) :
+    energyRate + (ε / L ^ 2) * (velNorm ^ 2 / 2) ≤
+      L ^ 2 / (2 * ε) * loadNorm ^ 2 := by
+  have hdiff : (ε / L ^ 2) * velNorm ^ 2 ≤ ε * gradNorm ^ 2 := by
+    rw [div_mul_eq_mul_div, div_le_iff₀ (sq_pos_of_pos hL)]
+    simpa only [mul_pow, mul_left_comm, mul_comm, mul_assoc] using
+      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hv hp 2) hε.le)
+  have hyoung : loadNorm * velNorm ≤
+      (ε / L ^ 2) * (velNorm ^ 2 / 2) + L ^ 2 / (2 * ε) * loadNorm ^ 2 := by
+    have hd : 0 < 2 * ε * L ^ 2 := by positivity
+    apply (mul_le_mul_iff_right₀ hd).mp
+    field_simp
+    nlinarith [sq_nonneg (ε * velNorm - L ^ 2 * loadNorm)]
+  have he : (ε / L ^ 2) * velNorm ^ 2 = 2 * ((ε / L ^ 2) * (velNorm ^ 2 / 2)) := by ring
+  rw [he] at hdiff
+  linarith only [hdiff, hbalance, hflux, hyoung]
+
+/-- **Equation (10.17)** of [elman2014finite]. Integration of the
+differential inequality bounds the final energy and the accumulated dissipation. -/
+theorem equation_10_17 {energy deriv loadSq : ℝ → ℝ} {a c t : ℝ} (ht : 0 ≤ t)
+    (hcont : ContinuousOn energy (Icc 0 t))
+    (hderiv : ∀ s ∈ Ioo 0 t, HasDerivAt energy (deriv s) s)
+    (hE : IntervalIntegrable energy volume 0 t)
+    (hd : IntervalIntegrable deriv volume 0 t)
+    (hF : IntervalIntegrable loadSq volume 0 t)
+    (hinequality : ∀ s ∈ Ioo 0 t, deriv s + a * energy s ≤ c * loadSq s) :
+    energy t + a * (∫ s in (0 : ℝ)..t, energy s) ≤
+      energy 0 + c * (∫ s in (0 : ℝ)..t, loadSq s) := by
+  have hI := intervalIntegral.integral_mono_on_of_le_Ioo ht
+    (hd.add (hE.const_mul a)) (hF.const_mul c) hinequality
+  rw [intervalIntegral.integral_add hd (hE.const_mul a), intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le ht hcont hderiv hd] at hI
+  linarith
+
+/-- The printed bound in (10.17) follows in the auxiliary case with only
+a ramped stationary forcing, since the ramp has modulus at most one. -/
+theorem equation_10_17_boundaryRamp_bound {β t : ℝ} (hβ : 0 < β) (ht : 0 ≤ t) :
+    (∫ s in (0 : ℝ)..t, boundaryRamp β s ^ 2) ≤ t := by
+  have hcont : Continuous (fun s => boundaryRamp β s ^ 2) := by
+    exact (continuous_const.sub (Real.continuous_exp.comp (continuous_const.mul continuous_id))).pow 2
+  have hi := intervalIntegral.integral_mono_on (μ := volume) ht (hcont.intervalIntegrable 0 t)
+    (continuous_const.intervalIntegrable 0 t) (g := fun _ => (1 : ℝ)) (fun s hs => by
+      have hR := boundaryRamp_mem_Ico hβ hs.1
+      exact pow_le_one₀ hR.1 hR.2.le)
+  simpa using hi
+
+/-- **Equation (10.18)** of [elman2014finite]. The energy of an unforced
+homogeneous perturbation decays exponentially at the coercivity rate. -/
+theorem equation_10_18 {energy deriv : ℝ → ℝ} {a t : ℝ} (ht : 0 ≤ t)
+    (hcont : ContinuousOn energy (Icc 0 t))
+    (hderiv : ∀ s ∈ Ioo 0 t, HasDerivAt energy (deriv s) s)
+    (hinequality : ∀ s ∈ Ioo 0 t, deriv s + a * energy s ≤ 0) :
+    energy t ≤ energy 0 * Real.exp (-a * t) := by
+  have hc : ContinuousOn (fun s => Real.exp (a * s) * energy s) (Icc 0 t) :=
+    ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousOn).mul hcont
+  have hd (s : ℝ) (hs : s ∈ Ioo 0 t) :
+      HasDerivAt (fun z => Real.exp (a * z) * energy z)
+        (Real.exp (a * s) * (deriv s + a * energy s)) s := by
+    convert (((hasDerivAt_id s).const_mul a).exp.mul (hderiv s hs)) using 1
+    · rfl
+    · simp only [id_eq, mul_one]
+      ring
+  have hAnti : AntitoneOn (fun s => Real.exp (a * s) * energy s) (Icc 0 t) := by
+    apply antitoneOn_of_deriv_nonpos (convex_Icc 0 t) hc
+    · intro s hs
+      rw [interior_Icc] at hs
+      exact (hd s hs).differentiableAt.differentiableWithinAt
+    · intro s hs
+      rw [interior_Icc] at hs
+      rw [(hd s hs).deriv]
+      exact mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos _).le (hinequality s hs)
+  have hb : Real.exp (a * t) * energy t ≤ Real.exp (a * 0) * energy 0 :=
+    hAnti (left_mem_Icc.mpr ht) (right_mem_Icc.mpr ht) ht
+  rw [mul_zero, Real.exp_zero, one_mul, mul_comm (Real.exp (a * t))] at hb
+  rw [← le_div_iff₀ (Real.exp_pos (a * t))] at hb
+  simpa only [div_eq_mul_inv, ← Real.exp_neg, neg_mul] using hb
+
+end RampedHeat
 
 section TimeInterpolation
 
