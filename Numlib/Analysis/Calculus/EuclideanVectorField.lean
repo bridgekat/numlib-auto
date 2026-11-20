@@ -6,7 +6,6 @@ import Mathlib.Analysis.Calculus.FDeriv.Add
 import Numlib.Analysis.Calculus.Gradient
 import Numlib.Analysis.Calculus.Transport
 import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.InnerProductSpace.Laplacian
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Data.Matrix.Basis
 import Mathlib.LinearAlgebra.CrossProduct
@@ -21,7 +20,7 @@ is the vector of row divergences. The curl in dimension three extracts the cycli
 of the entries of the Jacobian.
 -/
 
-open scoped BigOperators Gradient InnerProductSpace Laplacian Matrix
+open scoped BigOperators Gradient InnerProductSpace Matrix
 
 namespace EuclideanSpace
 
@@ -59,46 +58,6 @@ theorem fderiv_apply_eq_jacobian_mulVec
         EuclideanSpace.coe_proj, smul_eq_mul]
       exact Finset.sum_congr rfl (fun j _ => mul_comm _ _)
 
-/-- The divergence of a vector field is the trace of its Jacobian. -/
-noncomputable def divergence (u : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
-    (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
-  Matrix.trace (jacobian u x)
-
-/-- Divergence is the sum of the partial derivatives of the matching vector components. -/
-theorem divergence_eq_sum (u : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
-    (x : EuclideanSpace ℝ (Fin n)) :
-    divergence u x = ∑ j, fderiv ℝ u x (EuclideanSpace.single j 1) j := rfl
-
-/-- The divergence of a constant scalar multiple of a vector field scales by the same constant. -/
-theorem divergence_const_smul (c : ℝ)
-    (u : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
-    (x : EuclideanSpace ℝ (Fin n)) :
-    divergence (c • u) x = c * divergence u x := by
-  simp only [divergence_eq_sum, fderiv_const_smul_field, Pi.smul_apply,
-    smul_apply, PiLp.smul_apply, smul_eq_mul, Finset.mul_sum]
-
-/-- The divergence of a scalar field's gradient equals its Laplacian. -/
-theorem divergence_gradient (p : EuclideanSpace ℝ (Fin n) → ℝ)
-    (x : EuclideanSpace ℝ (Fin n)) : divergence (∇ p) x = Δ p x := by
-  rw [divergence_eq_sum, InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis
-    p (EuclideanSpace.basisFun (Fin n) ℝ)]
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [EuclideanSpace.basisFun_apply, iteratedFDeriv_two_apply]
-  have hd : fderiv ℝ (∇ p) x =
-      ((InnerProductSpace.toDualReal (EuclideanSpace ℝ (Fin n))).symm :
-          _ →L[ℝ] EuclideanSpace ℝ (Fin n)).comp (fderiv ℝ (fderiv ℝ p) x) :=
-    (InnerProductSpace.toDualReal (EuclideanSpace ℝ (Fin n))).symm.comp_fderiv
-      (f := fderiv ℝ p) (x := x)
-  rw [hd]
-  let d := fderiv ℝ (fderiv ℝ p) x (EuclideanSpace.single i 1)
-  change ((InnerProductSpace.toDual ℝ (EuclideanSpace ℝ (Fin n))).symm d) i =
-    d (EuclideanSpace.single i 1)
-  calc
-    _ = ⟪(InnerProductSpace.toDual ℝ (EuclideanSpace ℝ (Fin n))).symm d,
-        EuclideanSpace.single i 1⟫_ℝ := by
-      rw [EuclideanSpace.inner_single_right, conj_trivial, one_mul]
-    _ = _ := InnerProductSpace.toDual_symm_apply
-
 /-- The row divergence of a matrix-valued field $T$ is the vector with coordinates
 $\sum_j \partial_j T_{ij}$. -/
 noncomputable def tensorDivergence
@@ -124,10 +83,11 @@ theorem strain_apply (u : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin
     strain u x i j = (jacobian u x i j + jacobian u x j i) / 2 := by
   simp [strain, div_eq_mul_inv, mul_comm]
 
-/-- The trace of the strain equals the divergence of the vector field. -/
+/-- The trace of the strain equals the trace of the Jacobian, which is the
+divergence of the vector field. -/
 @[simp] theorem trace_strain (u : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
     (x : EuclideanSpace ℝ (Fin n)) :
-    Matrix.trace (strain u x) = divergence u x := by
+    Matrix.trace (strain u x) = Matrix.trace (jacobian u x) := by
   change (∑ i, strain u x i i) = ∑ i, jacobian u x i i
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [strain_apply, ← two_mul, mul_div_cancel_left₀ _ two_ne_zero]

@@ -291,3 +291,25 @@ theorem laplacian_eq_spherical [FiniteDimensional ℝ E] {f : E → F} (hf : Con
   match_scalars <;> field_simp <;> (try simp only [Real.cos_sq']) <;> ring
 
 end Curvilinear
+
+/-- The Laplacian commutes with changes of coordinates by linear isometric equivalences
+of finite-dimensional real inner product spaces. -/
+theorem LinearIsometryEquiv.laplacian_comp_right
+    {E G F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (e : G ≃ₗᵢ[ℝ] E) (f : E → F) (x : G) :
+    Laplacian.laplacian (f ∘ e) x = Laplacian.laplacian f (e x) := by
+  let b := stdOrthonormalBasis ℝ G
+  rw [InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis (f ∘ e) b,
+    InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis f (b.map e)]
+  have h := e.toContinuousLinearEquiv.iteratedFDerivWithin_comp_right f
+      uniqueDiffOn_univ (x := x) (Set.mem_univ (e x)) 2
+  simp only [Set.preimage_univ, iteratedFDerivWithin_univ] at h
+  change iteratedFDeriv ℝ 2 (f ∘ e) x = _ at h
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  rw [h]
+  simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply, OrthonormalBasis.map_apply]
+  congr 1
+  funext j
+  fin_cases j <;> rfl

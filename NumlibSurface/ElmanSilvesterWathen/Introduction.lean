@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Calculus.EuclideanVectorField
-import Numlib.Analysis.Calculus.Transport
+import Numlib.Analysis.Sobolev.Boundary.Data
 import Mathlib.Analysis.InnerProductSpace.Laplacian
 import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
 
@@ -52,18 +52,18 @@ $\partial_t\rho + \operatorname{div}(\rho u)=0$ on the time interval and spatial
 def continuityEquation (I : Set ℝ) (Ω : Set (FlowSpace n)) (ρ : ℝ × FlowSpace n → ℝ)
     (u : ℝ × FlowSpace n → FlowSpace n) : Prop :=
   ∀ t ∈ I, ∀ x ∈ Ω,
-    deriv (fun s => ρ (s, x)) t + divergence (fun y => ρ (t, y) • u (t, y)) x = 0
+    deriv (fun s => ρ (s, x)) t + EuclideanSpace.div (fun y => ρ (t, y) • u (t, y)) x = 0
 
 /-- In the introduction of [elman2014finite], for a constant nonzero density,
 conservation of mass is equivalent to vanishing velocity divergence. -/
 theorem continuityEquation_iff_divergence_eq_zero (I : Set ℝ) (Ω : Set (FlowSpace n))
     {ρ : ℝ} (hρ : ρ ≠ 0) (u : ℝ × FlowSpace n → FlowSpace n) :
     continuityEquation I Ω (fun _ => ρ) u ↔
-      ∀ t ∈ I, ∀ x ∈ Ω, divergence (fun y => u (t, y)) x = 0 := by
+      ∀ t ∈ I, ∀ x ∈ Ω, EuclideanSpace.div (fun y => u (t, y)) x = 0 := by
   unfold continuityEquation
   simp only [deriv_const, zero_add]
-  change (∀ t ∈ I, ∀ x ∈ Ω, divergence (ρ • fun y => u (t, y)) x = 0) ↔ _
-  simp [divergence_const_smul, hρ]
+  change (∀ t ∈ I, ∀ x ∈ Ω, EuclideanSpace.div (ρ • fun y => u (t, y)) x = 0) ↔ _
+  simp [EuclideanSpace.div_smul, hρ]
 
 /-- The convective derivative in the introduction of [elman2014finite] is the derivative
 of a spacetime field in direction $(1,u(t,x))$. At points of differentiability this is
@@ -91,7 +91,7 @@ def EulerEquations (I : Set ℝ) (Ω : Set (FlowSpace n)) (ρ : ℝ)
     (f : ℝ × FlowSpace n → FlowSpace n) : Prop :=
   ∀ t ∈ I, ∀ x ∈ Ω,
     convectiveDerivative u u t x = -(1 / ρ) • (∇ fun y => p (t, y)) x + f (t, x) ∧
-      divergence (fun y => u (t, y)) x = 0
+      EuclideanSpace.div (fun y => u (t, y)) x = 0
 
 /-- The impermeable container condition in the introduction of [elman2014finite] sets the
 normal component of the velocity to zero at each boundary point. -/
@@ -128,15 +128,16 @@ def PoissonEquation (Ω : Set (FlowSpace n)) (φ f : FlowSpace n → ℝ) : Prop
 domain satisfies Laplace's equation, as in the introduction of [elman2014finite]. -/
 theorem laplace_flowPotential {Ω : Set (FlowSpace n)} (hΩ : IsOpen Ω)
     {u : FlowSpace n → FlowSpace n} {φ : FlowSpace n → ℝ}
-    (hpotential : Set.EqOn u (-(∇ φ)) Ω) (hdiv : ∀ x ∈ Ω, divergence u x = 0) :
+    (hpotential : Set.EqOn u (-(∇ φ)) Ω) (hdiv : ∀ x ∈ Ω, EuclideanSpace.div u x = 0) :
     PoissonEquation Ω φ 0 := by
   intro x hx
   have hEq : u =ᶠ[nhds x] -(∇ φ) := Filter.Eventually.mono (p := fun y => y ∈ Ω) (hΩ.mem_nhds hx)
     (fun _ hy => hpotential hy)
-  have h := hdiv x hx
-  rw [divergence_eq_sum, hEq.fderiv_eq, fderiv_neg] at h
-  simpa only [Pi.zero_apply, neg_apply, PiLp.neg_apply,
-    Finset.sum_neg_distrib, ← divergence_eq_sum, divergence_gradient] using h
+  have hdiv_x := hdiv x hx
+  have heq : EuclideanSpace.div u x = EuclideanSpace.div (-(∇ φ)) x := by
+    simp only [EuclideanSpace.div, hEq.fderiv_eq]
+  rw [heq, EuclideanSpace.div_neg, EuclideanSpace.div_gradient_eq_laplacian] at hdiv_x
+  exact hdiv_x
 
 /-- The total pressure in the introduction of [elman2014finite] is the sum of the pressure,
 the kinetic term $\rho |u|^2/2$, and the body force potential term $\rho\Xi$. -/
@@ -166,9 +167,10 @@ noncomputable def newtonianShearStress (μ κ : ℝ) (u : FlowSpace n → FlowSp
 /-- For incompressible flow, the trace contribution to the Newtonian shear stress vanishes,
 as in the introduction of [elman2014finite]. -/
 theorem newtonianShearStress_of_divergence_eq_zero (μ κ : ℝ)
-    {u : FlowSpace n → FlowSpace n} {x : FlowSpace n} (h : divergence u x = 0) :
+    {u : FlowSpace n → FlowSpace n} {x : FlowSpace n} (h : EuclideanSpace.div u x = 0) :
     newtonianShearStress μ κ u x = (2 * μ) • rateOfStrain u x := by
-  simp [newtonianShearStress, h]
+  have htrace : Matrix.trace (jacobian u x) = 0 := h
+  simp [newtonianShearStress, htrace]
 
 /-- The unsteady Navier–Stokes equations in the introduction of [elman2014finite] equate
 $\rho D_t u$ with the sum of the pressure force, viscous force and body force, with
@@ -179,7 +181,7 @@ def NavierStokesEquations (I : Set ℝ) (Ω : Set (FlowSpace n)) (ρ μ : ℝ)
   ∀ t ∈ I, ∀ x ∈ Ω,
     ρ • convectiveDerivative u u t x =
       -(∇ fun y => p (t, y)) x + μ • (Δ fun y => u (t, y)) x + ρ • f (t, x) ∧
-      divergence (fun y => u (t, y)) x = 0
+      EuclideanSpace.div (fun y => u (t, y)) x = 0
 
 /-- The kinematic viscosity in the introduction of [elman2014finite] is the ratio of
 dynamic viscosity to density. -/
@@ -191,7 +193,7 @@ $-\nu\Delta u+(u\cdot\nabla)u+\nabla p=f$ and $\operatorname{div}u=0$, where $p$
 the pressure scaled by density. -/
 def SteadyNavierStokesEquations (Ω : Set (FlowSpace n)) (ν : ℝ)
     (u : FlowSpace n → FlowSpace n) (p : FlowSpace n → ℝ) (f : FlowSpace n → FlowSpace n) : Prop :=
-  ∀ x ∈ Ω, -(ν • Δ u x) + transportDeriv u u x + ∇ p x = f x ∧ divergence u x = 0
+  ∀ x ∈ Ω, -(ν • Δ u x) + transportDeriv u u x + ∇ p x = f x ∧ EuclideanSpace.div u x = 0
 
 /-- On time-independent data, the unsteady incompressible Navier–Stokes equations
 of the introduction of [elman2014finite] reduce to the steady equations with kinematic
@@ -237,7 +239,7 @@ theorem steadyNavierStokes_iff_unsteady_const {I : Set ℝ} (hI : I.Nonempty)
 absorbed into velocity, are $-\Delta u + \nabla p = f$ and $\operatorname{div}u = 0$. -/
 def StokesEquations (Ω : Set (FlowSpace n)) (u : FlowSpace n → FlowSpace n) (p : FlowSpace n → ℝ)
     (f : FlowSpace n → FlowSpace n) : Prop :=
-  ∀ x ∈ Ω, -Δ u x + ∇ p x = f x ∧ divergence u x = 0
+  ∀ x ∈ Ω, -Δ u x + ∇ p x = f x ∧ EuclideanSpace.div u x = 0
 
 /-- A conservative force $-\nabla\Xi$ can be absorbed by replacing $p$ with $p+\Xi$
 in the Stokes equations, as in the introduction of [elman2014finite]. -/
