@@ -1,134 +1,146 @@
 namespace = "ElmanSilvesterWathen.Chapter05"
-desc = '''
-Use Mathlib Matrix.PosDef, Loewner order and matrix Euclidean operator norm. Reuse
-Numlib/LinearAlgebra/Matrix/{SchurComplement,SaddlePoint/Spectrum},
-Numlib/Preconditioner/{BlockSaddle,Chebyshev}, and Numlib/Krylov/{Iterate,Preconditioned}.
-Use Matrix.fromBlocks_one_zero_cubic for exact MINRES termination.
-The new matrix backbone should cover singular-value bounds for near-identity operators and
-the matched Schur comparison in Loewner form. Import Chapter 1 mass scaling and Chapter 2
-energy contraction only when their surface names are fixed. Tables 5.1–5.2/IFISS counts are
-numerical measurements. Problem 5.6 needs a≠0 for strict positivity and inverse formulas.
-'''
 
 [[node]]
 id = 'equation_5_14'
-kind = 'definition'
 source = 'elman2014finite, equation (5.14)'
-desc = '''The symmetric saddle matrix 𝒜=fromBlocks 𝐀 Bᵀ B 0 with SPD primal block 𝐀 and surjective constraint B for the ideal preconditioning results.'''
 
 [[node]]
 id = 'equation_5_15'
-kind = 'definition'
 source = 'elman2014finite, equation (5.15)'
-desc = '''Ideal block diagonal preconditioner 𝒫=diag(𝐀,S), where S=B𝐀⁻¹Bᵀ is SPD when 𝐀 is SPD and B has full row rank.'''
-deps = ["equation_5_14"]
 
 [[node]]
 id = 'ideal_control_preconditioner_spectrum'
-kind = 'theorem'
 source = 'elman2014finite, §5.3, after (5.15)'
-desc = '''With full row rank B and SPD 𝐀, spectrum of 𝒫⁻¹𝒜 is contained in {1,(1±√5)/2}. Each golden-ratio branch occurs if B has positive row dimension, and 1 occurs if ker B is nonzero. Exact-arithmetic preconditioned MINRES terminates in at most three steps.'''
-deps = ["equation_5_15"]
 
 [[node]]
 id = 'schurApproximationOne'
-kind = 'definition'
 source = 'elman2014finite, §5.3, before (5.16)'
-desc = '''S₁=AQ⁻¹Aᵀ and inexact S̃₁=PQ⁻¹Pᵀ for stiffness preconditioner P.'''
-deps = ["equation_5_11"]
 
 [[node]]
 id = 'equation_5_16'
-kind = 'theorem'
 source = 'elman2014finite, equation (5.16)'
-desc = '''If P and Q are invertible then (PQ⁻¹Pᵀ)⁻¹=P⁻ᵀQP⁻¹.'''
-deps = ["schurApproximationOne"]
 
 [[node]]
 id = 'schur_square_rayleigh_comparison'
-kind = 'theorem'
 source = 'elman2014finite, §5.3, between (5.16) and (5.17)'
-desc = '''For invertible A,P and SPD Q with Euclidean spectral bounds mI≤Q≤MI, compare the quotient R=(vᵀAQ⁻¹Aᵀv)/(vᵀPQ⁻¹Pᵀv) to R₀=‖Aᵀv‖²/‖Pᵀv‖² for v≠0: (m/M)R₀≤R≤(M/m)R₀. Quasi-uniform mass scaling gives mesh-independent constants. For commuting SPD A,P their ordinary spectral equivalence squares by simultaneous diagonalization.'''
-deps = ["schurApproximationOne"]
 
 [[node]]
 id = 'equation_5_17'
-kind = 'definition'
 source = 'elman2014finite, equation (5.17)'
-desc = '''Stationary iteration xₖ₊₁=(I−P⁻¹A)xₖ+P⁻¹f for invertible P. For a solution x to Ax=f, eₖ₊₁=(I−P⁻¹A)eₖ.'''
 
 [[node]]
 id = 'equation_5_18'
-kind = 'definition'
 source = 'elman2014finite, equation (5.18)'
-desc = '''Euclidean contraction ‖(I−P⁻¹A)e‖₂≤ρ‖e‖₂ for every e, with 0≤ρ<1, equivalently (5.18) for every initial error.'''
-deps = ["equation_5_17"]
 
 [[node]]
 id = 'theorem_5_1'
-kind = 'theorem'
 source = 'elman2014finite, Theorem 5.1, (5.18)–(5.19)'
-desc = '''For symmetric real A,P, P invertible, and uniform Euclidean contraction (5.18), prove (1−ρ)² ≤ (vᵀA²v)/(vᵀP²v) ≤ (1+ρ)² for every v≠0, or the equivalent cross-multiplied inequalities for all v. The proof uses transpose invariance of the Euclidean operator norm and substitutes Pᵀv. A single observed orbit cannot justify the operator bound.'''
-deps = ["equation_5_18"]
 
 [[node]]
 id = 'energy_contraction_to_euclidean'
-kind = 'theorem'
 source = 'elman2014finite, §5.3, after Theorem 5.1'
-desc = '''If ch²I≼A≼CI and i iterations have energy contraction ρⁱ with fixed 0<ρ<1, c,C>0, then ‖eᵢ‖₂≤√(C/c) h⁻¹ρⁱ‖e₀‖₂. For fixed target 0<γ<1, i≥max(0,ceil(log(√(C/c)/(hγ))/log(1/ρ))) suffices, giving O(1+|log h|) iterations as h→0 for Euclidean contraction.'''
-deps = ["equation_5_17"]
 
 [[node]]
 id = 'schurApproximationTwo'
-kind = 'definition'
 source = 'elman2014finite, §5.3, around (5.20)'
-desc = '''With β>0 set D=A+β⁻¹ᐟ²Q and S₂=D Q⁻¹ D, with A,Q symmetric and Q invertible.'''
-deps = ["equation_5_11"]
 
 [[node]]
 id = 'equation_5_20'
-kind = 'theorem'
 source = 'elman2014finite, equation (5.20)'
-desc = '''For β>0 and A,Q SPD, S₂ − (2/√β)A = S = AQ⁻¹A+β⁻¹Q by expansion.'''
-deps = ["schurApproximationTwo"]
 
 [[node]]
 id = 'lemma_5_2'
-kind = 'theorem'
 source = 'elman2014finite, Lemma 5.2'
-desc = '''For SPD A,Q and β>0, every eigenvalue of S₂⁻¹S lies in [1/2,1] uniformly in h and β. One proof uses the eigenbasis of A⁻¹Q, similar to A⁻¹ᐟ²QA⁻¹ᐟ², with eigenvalues ξ>0 and rational factor (1+b²)/(1+b)² for b=ξ/√β. Alternatively use S₂−S=2A/√β≽0 and 2S−S₂=(A−Q/√β)Q⁻¹(A−Q/√β)≽0.'''
-deps = ["equation_5_20"]
 
 [[node]]
 id = 'equation_5_21'
-kind = 'definition'
 source = 'elman2014finite, equation (5.21)'
-desc = '''Practical S̃₂=PQ⁻¹P with symmetric invertible P approximating A+β⁻¹ᐟ²Q. The reference operator is the conforming stiffness-plus-mass matrix for −Δ+β⁻¹ᐟ²I. The spectral bound of Lemma 5.2 is for exact S₂.'''
-deps = ["schurApproximationTwo"]
 
 [[node]]
 id = 'problem_5_6'
 kind = 'theorem'
 source = 'elman2014finite, Problem 5.6'
-desc = '''For real a≠0, put A=[[2,a],[a,2a²]] and B=diag(3,3a²). Both are SPD and B/3≼A≼B. Relative A²/B² Rayleigh quotients at e₁,e₂ are (4+a²)/9 and (4+1/a²)/9. Moreover the ratio of the largest and smallest eigenvalues of B⁻²A² is ≥a²/4: λmax≥(4+a²)/9 and λmin≤(1/9)/λmax from determinant 1/9. The square comparisons are therefore not uniform.'''
+desc = '''Use the two verified coordinate Rayleigh quotients to bound the ratio of the largest and smallest eigenvalues of B⁻²A² below by a²/4. Show the endpoints of the generalized Rayleigh range are spectral extrema for this SPD pencil.'''
+deps = ['controlSquareExample_forms', 'controlSquareExample_rayleigh']
 
 [[node]]
 id = 'problem_5_7'
-kind = 'theorem'
 source = 'elman2014finite, Problem 5.7'
-desc = '''Under quasi-uniform planar scaling c_A h² I≼A≼C_A I and c_Q h² I≼Q≼C_Q h² I with positive constants and β>0, eigenvalues of S₁⁻¹S belong to [1+c h⁴/β,1+C/β] with mesh-independent positive constants. In a generalized A,Q eigenbasis they are 1+ξ²/β for ξ eigenvalues of A⁻¹Q.'''
-deps = ["schurApproximationOne", "equation_5_11"]
 
 [[node]]
 id = 'equation_5_19'
-kind = 'theorem'
 source = 'elman2014finite, equation (5.19)'
-desc = '''For Theorem 5.1, state the squared quotient bound for every nonzero v. The cross-multiplied statement also holds at v=0.'''
-deps = ["theorem_5_1"]
 
 [[node]]
 id = 'diagonal_control_mass_preconditioning'
-kind = 'theorem'
 source = 'elman2014finite, §5.3, after (5.15)'
-desc = '''If the state and control mass matrices are uniformly spectrally equivalent to their respective diagonals, then diag(Q,βQ̂) is uniformly equivalent to diag(diag Q,β diag Q̂) for β>0, with the min/max of the two equivalence constants. Chebyshev polynomial acceleration and the one-step diagonal identity use the mass-scaling convention of §4.2.'''
-deps = ["equation_5_15"]
+
+[[node]]
+id = 'equation_5_14_existsUnique'
+source = 'elman2014finite, equation (5.14)'
+
+[[node]]
+id = 'equation_5_14_schur_solve_iff'
+source = 'elman2014finite, equations (5.14)–(5.15)'
+
+[[node]]
+id = 'ideal_control_preconditioner_minres'
+source = 'elman2014finite, §5.3, after (5.15)'
+
+[[node]]
+id = 'ideal_control_preconditioner_mem_spectrum'
+source = 'elman2014finite, §5.3, after (5.15)'
+
+[[node]]
+id = 'poissonControl_logarithmic_cycles'
+source = 'elman2014finite, §5.3, after Theorem 5.1'
+
+[[node]]
+id = 'inexact_control_schur_spectrum'
+source = 'elman2014finite, equation (5.21)'
+
+[[node]]
+id = 'commuting_square_spectral_equivalence'
+kind = 'theorem'
+source = 'elman2014finite, §5.3, before Theorem 5.1'
+desc = 'For commuting positive definite stiffness and preconditioner, square the ordinary Loewner comparison constants using simultaneous orthogonal diagonalization.'
+deps = ['schur_square_rayleigh_comparison']
+
+[[node]]
+id = 'controlMass_chebyshev'
+kind = 'theorem'
+source = 'elman2014finite, §5.3, after (5.15) and Remark 4.5'
+desc = 'Connect the two independently diagonally scaled mass blocks to the prescribed fixed-step Chebyshev polynomial. Establish the one-step diagonal identity with the source normalization and quantitative refinement for larger step counts.'
+deps = ['diagonal_control_mass_preconditioning']
+
+[[node]]
+id = 'controlMultigrid_realization'
+kind = 'theorem'
+source = 'elman2014finite, §5.3, after Theorem 5.1 and equation (5.21)'
+desc = 'Verify the mesh scaling and a uniform energy contraction for a concrete shifted Poisson multigrid cycle, and identify when the operator obtained by finitely many cycles is a nonsingular symmetric preconditioner. A uniform Euclidean factor then gives the inexact Schur bounds. The two-cycle AMG and ten-step Chebyshev counts in Tables 5.1–5.2 are measurements.'
+deps = ['inexact_control_schur_spectrum', 'energy_contraction_to_euclidean', 'poissonControl_logarithmic_cycles']
+
+[[node]]
+id = 'poissonControlIdealPreconditioner_eq'
+source = 'elman2014finite, equations (5.11) and (5.15)'
+
+[[node]]
+id = 'equation_5_17_iteration_matrix'
+source = 'elman2014finite, equation (5.17)'
+
+[[node]]
+id = 'controlRichardson_error_le'
+source = 'elman2014finite, equations (5.17)–(5.18)'
+
+[[node]]
+id = 'controlSquareExample_forms'
+source = 'elman2014finite, Problem 5.6'
+
+[[node]]
+id = 'controlSquareExample_rayleigh'
+source = 'elman2014finite, Problem 5.6'
+
+
+[[node]]
+id = 'poissonControl_mesh_logarithmic_cycles'
+source = 'elman2014finite, §5.3, cycle count following (5.21)'

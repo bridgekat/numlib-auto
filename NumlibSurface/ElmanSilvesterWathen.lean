@@ -23,6 +23,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section03
@@ -87,7 +88,8 @@ error norm, and the spectra of the ideal Schur and pressure-mass preconditioned 
 Chapter 5 gives the continuous Poisson control problem, its four reference examples,
 the weak optimality characterization, and the full and reduced Galerkin systems.
 The shared-basis Schur analysis gives a mesh-uniform inf–sup lower bound under
-the state Poincaré inequality.
+the state Poincaré inequality. Exact block preconditioning gives a three-step MINRES
+bound, and the matched Schur model gives regularization-uniform spectral bounds.
 Chapter 6 gives convection–diffusion scaling, exact outflow profiles, reduced streamline
 transport, bounded weak forms, streamline diffusion and conditional coercivity, local residual
 estimators, and counterexamples to two printed oscillation claims. Chapter 7 gives GMRES residual
@@ -139,6 +141,7 @@ assembled block system with both essential lift contributions.
 | §4.2 Preconditioning | `Chapter04.Section02` | Error norms, Schur blocks, spectral bounds |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §5.2 Optimization and discretization | `Chapter05.Section02` | Galerkin KKT system and reduction |
+| §5.3 Preconditioning | `Chapter05.Section03` | Ideal MINRES, Richardson, and matched Schur bounds |
 | §6.1 Reference problems | `Chapter06.Section01` | Nondimensionalization and exact layers |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
 | §6.3 Streamline diffusion | `Chapter06.Section03` | Broken residual and stability |
@@ -298,7 +301,8 @@ assembled block system with both essential lift contributions.
 * **Chapter 4.** Algorithm 4.1, mesh-uniform multigrid, the mass-preconditioned
   enclosed-flow gap, and general stabilized and inexact preconditioner bounds are pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,
-  the concrete planar nodal Rayleigh estimate, the Neumann variants, and §5.3 are pending.
+  the concrete planar nodal Rayleigh estimate, the Neumann variants, and quantitative
+  bounds for a concrete inexact multigrid realization of the preconditioners are pending.
 * **Chapter 6.** The exact side profiles in Example 6.1.2, characteristic and interior
   layer widths, and the stream-function existence and level parametrization are pending.
   The convection boundary identity, well-posedness of the concrete
