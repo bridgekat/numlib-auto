@@ -371,19 +371,30 @@ theorem poissonRectangleIncidentCells_card_le (e : I × Fin 4) :
     exact (Finset.card_le_card h).trans Finset.card_le_two
 
 include R in
-/-- Counting each side independently bounds the whole-cell patch by nine cells. -/
+/-- The whole-side patch contains at most the central cell and four neighbors. -/
 theorem poissonRectangleEdgePatch_card_le (i : I) :
-    (poissonRectangleEdgePatch M i).card ≤ 9 := by
+    (poissonRectangleEdgePatch M i).card ≤ 5 := by
   classical
-  let P := Finset.univ.biUnion fun a : Fin 4 => poissonRectangleIncidentCells M (i, a)
-  change (insert i P).card ≤ 9
+  let J (a : Fin 4) := (poissonRectangleIncidentCells M (i, a)).erase i
+  let P := Finset.univ.biUnion J
+  have hP : poissonRectangleEdgePatch M i = insert i P := by
+    ext j
+    simp only [poissonRectangleEdgePatch, Finset.mem_insert, P, J, Finset.mem_biUnion,
+      Finset.mem_univ, true_and, Finset.mem_erase]
+    by_cases h : j = i <;> simp [h]
+  have hJ (a : Fin 4) : (J a).card ≤ 1 := by
+    have hi : i ∈ poissonRectangleIncidentCells M (i, a) :=
+      Finset.mem_filter.mpr ⟨Finset.mem_univ _, a, rfl⟩
+    change ((poissonRectangleIncidentCells M (i, a)).erase i).card ≤ 1
+    rw [Finset.card_erase_of_mem hi]
+    exact Nat.sub_le_sub_right (poissonRectangleIncidentCells_card_le M R (i, a)) 1
+  rw [hP]
   calc
     _ ≤ P.card + 1 := Finset.card_insert_le _ _
-    _ ≤ (∑ a : Fin 4, (poissonRectangleIncidentCells M (i, a)).card) + 1 :=
-      Nat.add_le_add_right Finset.card_biUnion_le _
-    _ ≤ (∑ _ : Fin 4, (2 : ℕ)) + 1 :=
-      Nat.add_le_add_right (Finset.sum_le_sum fun a _ => poissonRectangleIncidentCells_card_le M R (i, a)) _
-    _ = 9 := by decide
+    _ ≤ (∑ a : Fin 4, (J a).card) + 1 := Nat.add_le_add_right Finset.card_biUnion_le _
+    _ ≤ (∑ _ : Fin 4, (1 : ℕ)) + 1 :=
+      Nat.add_le_add_right (Finset.sum_le_sum fun a _ => hJ a) _
+    _ = 5 := by decide
 
 end
 end ElmanSilvesterWathen.Chapter01
