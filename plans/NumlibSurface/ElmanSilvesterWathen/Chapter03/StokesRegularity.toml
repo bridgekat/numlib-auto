@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "definition_3_5"
+source = "elman2014finite, Definition 3.5, (3.103)"

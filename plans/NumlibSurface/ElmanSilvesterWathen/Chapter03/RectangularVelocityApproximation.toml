@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectangleQ1VelocityInterpolant"
+source = "elman2014finite, Theorem 3.11, fitted velocity interpolation"
+
+[[node]]
+id = "exists_stokesRectangleQ1VelocityInterpolant_error_le"
+source = "elman2014finite, Theorem 3.11, first-order velocity approximation"

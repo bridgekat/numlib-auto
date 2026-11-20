@@ -28,12 +28,6 @@ source = 'elman2014finite, Remark 3.4'
 deps = ["theorem_3_1"]
 
 [[node]]
-id = 'definition_3_5'
-kind = 'definition'
-desc = 'Stokes H² regularity means that for every f∈L²(Ω)^d and homogeneous essential and natural data there exists a solution with u∈(H²)^d, p∈H¹ and ‖u‖H²+‖p‖H¹≤CΩ‖f‖. State the pressure gauge and use the volume load ℓ(v)=(f,v).'
-source = 'elman2014finite, Definition 3.5'
-
-[[node]]
 id = 'macroelementsAndProjection'
 kind = 'definition'
 desc = 'Define shape-regular reference macroelement equivalence, pressure subspace with zero mean on each macroelement, macroelementwise constants Q_h, and their L² projection Π_h. The rectangular reference equivalence, coarse subspace, projection and assembled jump control of (I−Π_h)p_h are proved. The unstabilized macroelement patching and coarse divergence test construction remain open.'

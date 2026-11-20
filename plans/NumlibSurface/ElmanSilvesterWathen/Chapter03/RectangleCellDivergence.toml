@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectangle_integral_divergence_of_cellRepresentative"
+source = "elman2014finite, Theorem 3.11, weak divergence on cells"
+
+[[node]]
+id = "stokesRectangle_integral_divergence_eq_side_flux"
+source = "elman2014finite, Theorem 3.11, physical side flux"
+
+[[node]]
+id = "stokesRectangleQ1_integral_divergence_eq_nodalFlux"
+source = "elman2014finite, Theorem 3.11, nodal side flux"

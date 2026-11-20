@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangleAveragingCell"
+source = "elman2014finite, Theorem 3.11, averaging patches"
+
+[[node]]
+id = "poissonRectangleAveragingCell_hasVertex"
+source = "elman2014finite, Theorem 3.11, averaging patches"
+
+[[node]]
+id = "poissonRectangleAveragingData"
+source = "elman2014finite, Theorem 3.11, incident averages"
+
+[[node]]
+id = "poissonRectangleAveragingData_free"
+source = "elman2014finite, Theorem 3.11, incident averages"
+
+[[node]]
+id = "poissonRectangleAveragingInterpolant"
+source = "elman2014finite, Theorem 3.11, averaging interpolant"
+
+[[node]]
+id = "poissonRectangleAveragingInterpolant_mem_testSpace"
+source = "elman2014finite, Theorem 3.11, homogeneous trace"
