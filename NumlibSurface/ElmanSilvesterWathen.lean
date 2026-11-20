@@ -75,7 +75,9 @@ The Schur analysis connects the weighted inf–sup quotient to the pressure Rayl
 Chapter 4 gives the Uzawa pressure iteration, weighted MINRES, the natural Stokes
 error norm, and the spectra of the ideal Schur and pressure-mass preconditioned systems.
 Chapter 5 gives the continuous Poisson control problem, its four reference examples,
-and the full and reduced Galerkin optimality systems with their adjoint Schur block.
+the weak optimality characterization, and the full and reduced Galerkin systems.
+The shared-basis Schur analysis gives a mesh-uniform inf–sup lower bound under
+the state Poincaré inequality.
 Chapter 6 gives convection–diffusion scaling, exact outflow profiles, reduced streamline
 transport, bounded weak forms, local residual estimators, and counterexamples to two
 printed oscillation claims. Chapter 7 gives GMRES residual
@@ -253,8 +255,8 @@ AB2 predictor, and step-size formulas.
   consistency, and coupled residual estimates are pending.
 * **Chapter 4.** Algorithm 4.1, mesh-uniform multigrid, the mass-preconditioned
   enclosed-flow gap, and general stabilized and inexact preconditioner bounds are pending.
-* **Chapter 5.** The reference example trace and analytic optimality proofs, continuous
-  optimality conditions, mesh-uniform estimates, Neumann variants, and §5.3 are pending.
+* **Chapter 5.** The analytic optimality and trace proofs for the reference examples,
+  the concrete planar nodal Rayleigh estimate, the Neumann variants, and §5.3 are pending.
 * **Chapter 6.** The exact side profiles in Example 6.1.2, characteristic and interior
   layer widths, and the stream-function existence and level parametrization are pending.
   The convection boundary identity, well-posedness of the concrete

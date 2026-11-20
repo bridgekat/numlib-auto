@@ -70,10 +70,7 @@ source = 'elman2014finite, equation (5.9)'
 
 [[node]]
 id = 'optimize_then_discretize'
-kind = 'theorem'
 source = 'elman2014finite, §5.2 and Problems 5.4–5.5'
-desc = '''For the self-adjoint homogeneous-test Poisson formulation with an admissible state lift, stationarity yields the weak adjoint (5.9), the gradient βu=λ in L² and the state PDE. Galerkin testing each in the stated spaces gives (5.5)–(5.7), including the b term in the adjoint and L² projection onto the control test space. For Problem 5.4 one can also use the symmetric Green identity for H² functions with zero trace.'''
-deps = ["equation_5_5", "equation_5_6", "equation_5_7", "equation_5_9"]
 
 [[node]]
 id = 'equation_5_10'
@@ -85,17 +82,11 @@ source = 'elman2014finite, equation (5.11)'
 
 [[node]]
 id = 'equation_5_12'
-kind = 'theorem'
 source = 'elman2014finite, equation (5.12)'
-desc = '''For SPD A,Q and β>0, the squared discrete inf-sup constant with primal norm weighted by diag(Q,βQ) and multiplier norm weighted by A equals the minimum of λᵀSλ/(λᵀAλ) over λ≠0. The text writes γ² ≤ this minimum for an admissible γ. It is at least min_{z≠0} zᵀAz/(zᵀQz), hence at least the mesh-independent Poincaré constant cΩ when A,Q are the conforming stiffness and mass matrices.'''
-deps = ["equation_5_11"]
 
 [[node]]
 id = 'equation_5_13'
-kind = 'theorem'
 source = 'elman2014finite, equation (5.13)'
-desc = '''For SPD A,Q on nonzero dimension and β>0, max R_{S,A} ≥ β⁻¹ max R_{Q,A}, and max R_{S,A} ≥ max R_{A,Q}. If Q≼C_Q h²I and λmax(A)≥c_A>0 uniformly, the latter grows at least as (c_A/C_Q)h⁻². On ordinary shape-regular planar P₁/Q₁ meshes obtain the stiffness lower bound by testing an interior nodal basis function, whose gradient energy is bounded below uniformly. The two-sided estimate (1.119) alone does not give this lower bound on λmax. The former diverges as β→0 for fixed A,Q.'''
-deps = ["equation_5_12"]
 
 [[node]]
 id = 'problem_5_1'
@@ -110,3 +101,38 @@ kind = 'theorem'
 source = 'elman2014finite, Problem 5.2'
 desc = '''For given source u and Neumann boundary control g, assemble Q on the state space, Q̂ on the boundary control space and Q̃_ij=(ψ_j,trace φ_i)_∂Ω, with state load (u,φ_i)_Ω. Derive (5.8) with those blocks and compatibility ∫∂Ωg+∫Ωu=0 if constants are tested. Require a feasible system for the minimizer characterization.'''
 deps = ["equation_5_8"]
+
+[[node]]
+id = 'galerkin_gradient_iff'
+source = 'elman2014finite, equation (5.6)'
+
+[[node]]
+id = 'poissonControl_optimality_iff'
+source = 'elman2014finite, §5.2 and Problems 5.4–5.5'
+
+[[node]]
+id = 'poissonControl_stiffness_mass_uniform'
+source = 'elman2014finite, equation (5.12) and Poincaré bound (1.121)'
+
+[[node]]
+id = 'poissonControlRayleigh_mesh_lower'
+source = 'elman2014finite, §5.2, discussion following (5.12)'
+
+[[node]]
+id = 'poissonControlRayleigh_planar_nodal_lower'
+kind = 'theorem'
+desc = '''For the shape-regular planar P₁/Q₁ families in the discussion after (5.12), assume suitable interior nodal degrees of freedom. Prove the coefficient mass upper scaling and construct an interior nodal vector with a mesh-uniform lower stiffness Rayleigh bound. Apply the algebraic h⁻² lower estimate. A lower bound on the smallest stiffness eigenvalue alone does not give the required uniform stiffness witness.'''
+source = 'elman2014finite, §5.2, discussion following (5.12)'
+deps = ['poissonControlRayleigh_mesh_lower']
+
+[[node]]
+id = 'poissonControlInfSup_uniform'
+source = 'elman2014finite, lower bound in the discussion of equation (5.12)'
+
+[[node]]
+id = 'poissonControlRayleigh_tendsto_atTop'
+source = 'elman2014finite, equation (5.13)'
+
+[[node]]
+id = 'ControlGalerkinData.weightedInfSup_of_common_basis'
+source = 'elman2014finite, §5.2, equal-mass discretization and (5.12)'

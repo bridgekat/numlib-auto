@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.DirectFactorization
 import Numlib.LinearAlgebra.Matrix.SchurComplement
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 
 /-!
@@ -13,6 +14,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 A common homogeneous Galerkin family represents the state corrections and the adjoint.
 The control can use a separate family in $L^2$. The coefficient system follows from the
 tracking objective and the weak Dirichlet state equation [elman2014finite].
+The weak optimality equations follow from feasible variations and yield the same
+coefficient system under Galerkin testing. In the equal-mass case the squared
+discrete inf–sup constant is the minimum Schur Rayleigh quotient.
 
 ## Deviations from the source
 
@@ -21,8 +25,9 @@ tracking objective and the weak Dirichlet state equation [elman2014finite].
 
 ## Not formalized
 
-* The optimality system before Galerkin testing, the mesh-uniform inf–sup and
-  conditioning estimates, and the two Neumann control variants remain pending.
+* The $h^{-2}$ conditioning bound uses a coefficient mass upper bound and a
+  stiffness witness. Their verification for concrete planar nodal families
+  and the two Neumann control variants remain pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter05
@@ -127,6 +132,49 @@ private theorem norm_sq_sum_coefficients {J H : Type*} [Fintype J]
   funext i
   change ⟪φ i, ∑ j, c j • φ j⟫_ℝ = (fun j => ⟪φ j, φ i⟫_ℝ) ⬝ᵥ c
   rw [real_inner_comm, inner_sum_coefficients, dotProduct_comm]
+
+omit [Fintype κ] in
+/-- The assembled state mass form measures the squared $L^2$ norm of
+the homogeneous Galerkin field. -/
+theorem ControlGalerkinData.stateMass_quadratic (D : ControlGalerkinData Ω ι κ) (p : ι → ℝ) :
+    p ⬝ᵥ (D.stateMass *ᵥ p) = ‖stateL2 Ω (D.adjoint p)‖ ^ 2 := by
+  rw [ControlGalerkinData.adjoint, map_sum]
+  simp only [map_smul]
+  exact (norm_sq_sum_coefficients (fun i => stateL2 Ω (D.stateBasis i)) p).symm
+
+omit [Fintype κ] in
+/-- The assembled stiffness form measures the Dirichlet energy of the
+homogeneous Galerkin field. -/
+theorem ControlGalerkinData.stiffness_quadratic (D : ControlGalerkinData Ω ι κ) (p : ι → ℝ) :
+    p ⬝ᵥ (D.stiffness *ᵥ p) = Elliptic.dirichletForm Ω (D.adjoint p) (D.adjoint p) := by
+  have h (i : ι) : (D.stiffness *ᵥ p) i =
+      Elliptic.dirichletForm Ω (D.adjoint p) (D.stateBasis i) := by
+    rw [ControlGalerkinData.adjoint]
+    simp only [map_sum, sum_apply, map_smul, smul_apply, smul_eq_mul]
+    rw [Matrix.mulVec, dotProduct_comm]
+    rfl
+  simp only [dotProduct, h]
+  conv_rhs => arg 1; rw [ControlGalerkinData.adjoint]
+  simp only [map_sum, sum_apply, map_smul, smul_apply, smul_eq_mul]
+  exact Finset.sum_congr rfl fun i _ =>
+    congrArg (p i * ·) (Elliptic.dirichletForm_isHermitian Ω (D.adjoint p) (D.stateBasis i))
+
+omit [Fintype ι] [Fintype κ] in
+/-- On a fixed bounded domain the Galerkin stiffness dominates the state
+mass with a positive constant independent of the homogeneous family. -/
+theorem poissonControl_stiffness_mass_uniform {d : ℕ}
+    {Ω : Opens (EuclideanSpace ℝ (Fin (d + 1)))}
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (d + 1))))) :
+    ∃ c : ℝ, 0 < c ∧ ∀ {J : Type*} {L : Type*} [Fintype J]
+      (D : ControlGalerkinData Ω J L) (p : J → ℝ),
+      c * (p ⬝ᵥ (D.stateMass *ᵥ p)) ≤ p ⬝ᵥ (D.stiffness *ᵥ p) := by
+  obtain ⟨c, hc, hcoer⟩ := Elliptic.dirichletForm_restrict_isCoercive Ω hΩ
+  refine ⟨c, hc, fun D p => ?_⟩
+  rw [D.stateMass_quadratic, D.stiffness_quadratic]
+  have h := hcoer ⟨D.adjoint p, D.adjoint_zero_trace p⟩
+  rw [RCLike.re_to_real, SesqForm.restrict_apply, ← Submodule.norm_coe] at h
+  exact (mul_le_mul_of_nonneg_left
+    (pow_le_pow_left₀ (norm_nonneg _) (SobolevMultiIndex.norm_fnL_apply_le (D.adjoint p)) 2) hc.le).trans h
 
 /-- The tracking objective evaluated on the Galerkin fields has the quadratic,
 linear and constant terms preceding (5.4) of [elman2014finite]. -/
@@ -234,6 +282,131 @@ private theorem hasDerivAt_quadratic_at_zero (a b c : ℝ) :
     (((hasDerivAt_id' (x := (0 : ℝ))).pow 2).const_mul c)
   change HasDerivAt ((fun t : ℝ => a + b * t) + fun t => c * t ^ 2) b 0
   simpa using h
+
+private theorem norm_add_smul_sq {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    (x d : H) (t : ℝ) :
+    ‖x + t • d‖ ^ 2 = ‖x‖ ^ 2 + 2 * t * ⟪x, d⟫_ℝ + t ^ 2 * ‖d‖ ^ 2 := by
+  rw [norm_add_sq_real, real_inner_smul_right, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
+  ring
+
+/-- The objective increment along a displacement is quadratic in its step size. -/
+private theorem tracking_objective_along_line (β : ℝ) (target : ControlL2 Ω)
+    (y dy : SobolevEuclidean N 1 2 Ω) (u du : ControlL2 Ω) (t : ℝ) :
+    equation_5_1 β target (y + t • dy) (u + t • du) =
+      equation_5_1 β target y u +
+        (⟪stateL2 Ω dy, stateL2 Ω y - target⟫_ℝ + β * ⟪u, du⟫_ℝ) * t +
+        (‖stateL2 Ω dy‖ ^ 2 / 2 + (β / 2) * ‖du‖ ^ 2) * t ^ 2 := by
+  have hs : stateL2 Ω (y + t • dy) - target =
+      (stateL2 Ω y - target) + t • stateL2 Ω dy := by
+    rw [map_add, map_smul]
+    abel
+  unfold equation_5_1
+  rw [hs, norm_add_smul_sq, norm_add_smul_sq,
+    real_inner_comm (stateL2 Ω y - target) (stateL2 Ω dy)]
+  ring
+
+private theorem poissonControl_adjoint_pairing
+    {target : ControlL2 Ω} {y p dy : SobolevEuclidean N 1 2 Ω} {du : ControlL2 Ω}
+    (hp : equation_5_9 target y p) (hdy : dy ∈ SobolevEuclideanZero N 1 2 Ω)
+    (hstate : equation_5_2 dy du) :
+    ⟪stateL2 Ω dy, stateL2 Ω y - target⟫_ℝ = -⟪stateL2 Ω p, du⟫_ℝ := by
+  have h₁ := equation_5_2_iff.mp hp.2 dy hdy
+  have h₂ := equation_5_2_iff.mp hstate p hp.1
+  rw [Elliptic.load_apply_inner] at h₁ h₂
+  change Elliptic.dirichletForm Ω p dy = ⟪target - stateL2 Ω y, stateL2 Ω dy⟫_ℝ at h₁
+  change Elliptic.dirichletForm Ω dy p = ⟪du, stateL2 Ω p⟫_ℝ at h₂
+  have ha : Elliptic.dirichletForm Ω p dy = Elliptic.dirichletForm Ω dy p :=
+    Elliptic.dirichletForm_isHermitian Ω p dy
+  rw [real_inner_comm (stateL2 Ω y - target) (stateL2 Ω dy),
+    ← neg_sub, inner_neg_left, ← h₁, ha, h₂, real_inner_comm (stateL2 Ω p) du]
+
+private theorem poissonControl_feasible_line
+    {G y dy : SobolevEuclidean N 1 2 Ω} {u du : ControlL2 Ω}
+    (hy : equation_5_2 y u) (hg : equation_5_3 G y)
+    (hdy : equation_5_2 dy du) (hdg : dy ∈ SobolevEuclideanZero N 1 2 Ω) (t : ℝ) :
+    (y + t • dy, u + t • du) ∈ poissonControlFeasible G := by
+  refine ⟨equation_5_2_iff.mpr fun v hv => ?_, equation_5_3_iff.mpr ?_⟩
+  · rw [map_add, add_apply, map_smul, smul_apply, equation_5_2_iff.mp hy v hv,
+      equation_5_2_iff.mp hdy v hv, Elliptic.load_apply_inner, Elliptic.load_apply_inner,
+      Elliptic.load_apply_inner, inner_add_left, real_inner_smul_left, smul_eq_mul]
+  · rw [add_sub_right_comm]
+    exact Submodule.add_mem _ (equation_5_3_iff.mp hg) (Submodule.smul_mem _ _ hdg)
+
+set_option maxHeartbeats 1200000 in
+/-- **Section 5.2** and **Problem 5.4** of [elman2014finite], in weak form.
+On a bounded domain in positive dimension, a feasible pair minimizes the
+quadratic tracking objective exactly when its homogeneous Poisson adjoint
+satisfies $\beta u=\lambda$ in $L^2$. The homogeneous solution map supplies
+both the adjoint and the feasible variations used in the necessity proof. -/
+theorem poissonControl_optimality_iff {d : ℕ}
+    {Ω : Opens (EuclideanSpace ℝ (Fin (d + 1)))}
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (d + 1)))))
+    {β : ℝ} (hβ : 0 ≤ β) {target : ControlL2 Ω}
+    {G y : SobolevEuclidean (d + 1) 1 2 Ω} {u : ControlL2 Ω} :
+    distributedPoissonControl β target G y u ↔
+      equation_5_2 y u ∧ equation_5_3 G y ∧
+        ∃ p, equation_5_9 target y p ∧ β • u = stateL2 Ω p := by
+  let a := Elliptic.dirichletForm Ω
+  let K := SobolevEuclideanZero (d + 1) 1 2 Ω
+  have ha : (a.restrict K).IsCoercive := Elliptic.dirichletForm_restrict_isCoercive Ω hΩ
+  have hsolve (f : ControlL2 Ω) :
+      ∃ w : SobolevEuclidean (d + 1) 1 2 Ω, w ∈ K ∧ equation_5_2 w f := by
+    obtain ⟨hw, heq⟩ := Elliptic.isGalerkinSolution_solutionMap Ω a ha f
+    exact ⟨_, hw, equation_5_2_iff.mpr heq⟩
+  rw [distributedPoissonControl_iff]
+  constructor
+  · rintro ⟨_, hy, hg, hmin⟩
+    obtain ⟨p, hpk, hpa⟩ := hsolve (target - stateL2 Ω y)
+    have hp : equation_5_9 target y p := ⟨hpk, hpa⟩
+    let w := β • u - stateL2 Ω p
+    obtain ⟨dy, hdyk, hdy⟩ := hsolve w
+    have hp' := poissonControl_adjoint_pairing hp hdyk hdy
+    have hlin : ⟪stateL2 Ω dy, stateL2 Ω y - target⟫_ℝ + β * ⟪u, w⟫_ℝ = ‖w‖ ^ 2 := by
+      rw [hp', ← real_inner_smul_left, add_comm, ← sub_eq_add_neg, ← inner_sub_left,
+        real_inner_self_eq_norm_sq]
+    let J := equation_5_1 β target y u
+    let c := ‖stateL2 Ω dy‖ ^ 2 / 2 + (β / 2) * ‖w‖ ^ 2
+    have hm : IsLocalMin (fun t : ℝ => J + ‖w‖ ^ 2 * t + c * t ^ 2) 0 := by
+      apply Filter.Eventually.of_forall
+      intro t
+      have ht := poissonControl_feasible_line hy hg hdy hdyk t
+      have he := hmin _ _ ht.1 ht.2
+      rw [tracking_objective_along_line, hlin] at he
+      simpa only [mul_zero, zero_pow (by decide : 2 ≠ 0), add_zero] using he
+    have hw := hm.hasDerivAt_eq_zero (hasDerivAt_quadratic_at_zero J (‖w‖ ^ 2) c)
+    exact ⟨hy, hg, p, hp, sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp hw))⟩
+  · rintro ⟨hy, hg, p, hp, hgrad⟩
+    refine ⟨hβ, hy, hg, fun z v hz hv => ?_⟩
+    let dy := z - y
+    let du := v - u
+    have hdyk : dy ∈ K := by
+      change z - y ∈ K
+      rw [show z - y = (z - G) - (y - G) by abel]
+      exact K.sub_mem (equation_5_3_iff.mp hv) (equation_5_3_iff.mp hg)
+    have hdy : equation_5_2 dy du := by
+      apply equation_5_2_iff.mpr
+      intro q hq
+      change Elliptic.dirichletForm Ω (z - y) q = Elliptic.load Ω (v - u) q
+      rw [map_sub, sub_apply, equation_5_2_iff.mp hz q hq, equation_5_2_iff.mp hy q hq,
+        Elliptic.load_apply_inner, Elliptic.load_apply_inner, Elliptic.load_apply_inner,
+        inner_sub_left]
+    have hp' := poissonControl_adjoint_pairing hp hdyk hdy
+    have hlin : ⟪stateL2 Ω dy, stateL2 Ω y - target⟫_ℝ + β * ⟪u, du⟫_ℝ = 0 := by
+      rw [hp', ← real_inner_smul_left, hgrad, neg_add_cancel]
+    have he := tracking_objective_along_line β target y dy u du 1
+    rw [hlin, zero_mul, add_zero, one_pow, mul_one, one_smul, one_smul] at he
+    have hy' : y + dy = z := add_sub_cancel y z
+    have hu' : u + du = v := add_sub_cancel u v
+    have hstate₀ : 0 ≤ ‖stateL2 Ω dy‖ ^ 2 / 2 :=
+      div_nonneg (sq_nonneg ‖stateL2 Ω dy‖) (by norm_num)
+    have hctrl₀ : 0 ≤ (β / 2) * ‖du‖ ^ 2 :=
+      mul_nonneg (div_nonneg hβ (by norm_num)) (sq_nonneg ‖du‖)
+    calc
+      equation_5_1 β target y u ≤
+          equation_5_1 β target y u + (‖stateL2 Ω dy‖ ^ 2 / 2 + (β / 2) * ‖du‖ ^ 2) :=
+        le_add_of_nonneg_right (add_nonneg hstate₀ hctrl₀)
+      _ = equation_5_1 β target z v :=
+        he.symm.trans (congrArg₂ (equation_5_1 β target) hy' hu')
 
 private theorem hasDerivAt_state_lagrangian (Q : Matrix ι ι ℝ) (R : Matrix κ κ ℝ)
     (A : Matrix ι ι ℝ) (C : Matrix ι κ ℝ) (b g : ι → ℝ) (β : ℝ)
@@ -433,6 +606,49 @@ theorem galerkin_adjoint_iff (D : ControlGalerkinData Ω ι κ) (y p : ι → �
   rw [hstiff, hload, Pi.add_apply, Pi.neg_apply]
   constructor <;> intro h <;> linarith
 
+/-- Galerkin testing of $\beta u=\lambda$ gives (5.6). For a separate
+control space this equality specifies the $L^2$ projection of the multiplier. -/
+theorem galerkin_gradient_iff (D : ControlGalerkinData Ω ι κ) (β : ℝ)
+    (u : κ → ℝ) (p : ι → ℝ) :
+    (∀ j, ⟪β • D.control u - stateL2 Ω (D.adjoint p), D.controlBasis j⟫_ℝ = 0) ↔
+      β • (D.controlMass *ᵥ u) - D.couplingMassᵀ *ᵥ p = 0 := by
+  rw [funext_iff]
+  apply forall_congr'
+  intro j
+  have hcontrol : ⟪D.control u, D.controlBasis j⟫_ℝ = (D.controlMass *ᵥ u) j := by
+    rw [ControlGalerkinData.control, inner_sum_coefficients, Matrix.mulVec, dotProduct_comm]
+    rfl
+  have hadjoint : ⟪stateL2 Ω (D.adjoint p), D.controlBasis j⟫_ℝ =
+      (D.couplingMassᵀ *ᵥ p) j := by
+    rw [ControlGalerkinData.adjoint, map_sum]
+    simp only [map_smul]
+    rw [inner_sum_coefficients, Matrix.mulVec, dotProduct_comm]
+    simp only [ControlGalerkinData.couplingMass, transpose_apply]
+    congr 1
+    funext i
+    exact real_inner_comm _ _
+  rw [inner_sub_left, real_inner_smul_left, hcontrol, hadjoint]
+  rfl
+
+/-- The Galerkin-tested adjoint, gradient and state equations are equivalent
+to the KKT coefficient system. The reconstructed state and adjoint have the
+boundary data of the lift and homogeneous boundary data, respectively. -/
+theorem optimize_then_discretize (D : ControlGalerkinData Ω ι κ) (β : ℝ)
+    (y : ι → ℝ) (u : κ → ℝ) (p : ι → ℝ) :
+    ((∀ i, Elliptic.dirichletForm Ω (D.adjoint p) (D.stateBasis i) =
+        Elliptic.load Ω (D.target - stateL2 Ω (D.state y)) (D.stateBasis i)) ∧
+      (∀ j, ⟪β • D.control u - stateL2 Ω (D.adjoint p), D.controlBasis j⟫_ℝ = 0) ∧
+      (∀ i, Elliptic.dirichletForm Ω (D.state y) (D.stateBasis i) =
+        Elliptic.load Ω (D.control u) (D.stateBasis i)) ∧
+      equation_5_3 D.lift (D.state y) ∧ D.adjoint p ∈ SobolevEuclideanZero N 1 2 Ω) ↔
+      poissonControlKKT D.stateMass D.controlMass D.stiffness D.couplingMass β *ᵥ
+        Sum.elim (Sum.elim y u) p =
+          Sum.elim (Sum.elim (-D.trackingLoad) (0 : κ → ℝ)) D.stateLoad := by
+  rw [equation_5_8, galerkin_adjoint_iff, galerkin_gradient_iff, equation_5_4]
+  simp only [D.state_preserves_trace y, D.adjoint_zero_trace p, and_self, and_true,
+    sub_eq_iff_eq_add]
+  rw [add_comm D.stateLoad]
+
 /-- The equal-space case of (5.11). The reduced and unreduced coefficient
 systems have the same positive adjoint Schur matrix. -/
 theorem equation_5_11_equalMass [DecidableEq ι] (Q A : Matrix ι ι ℝ)
@@ -448,6 +664,294 @@ theorem equation_5_11_equalMass [DecidableEq ι] (Q A : Matrix ι ι ℝ)
   rw [equation_5_11 Q Q A Q hQ hQ hβ, hred, hsym,
     mul_nonsing_inv _ ((isUnit_iff_isUnit_det Q).mp hQ), Matrix.one_mul]
 
+
+section WeightedInfSup
+
+open ElmanSilvesterWathen.Chapter03
+
+variable [DecidableEq ι]
+
+/-- The positive multiplier Schur matrix for a common state and control space. -/
+def poissonControlSchur (A Q : Matrix ι ι ℝ) (β : ℝ) : Matrix ι ι ℝ :=
+  A * Q⁻¹ * Aᵀ + β⁻¹ • Q
+
+/-- Generalized Rayleigh quotient on coefficient vectors. -/
+def poissonControlRayleigh (M H : Matrix ι ι ℝ) (x : ι → ℝ) : ℝ :=
+  (x ⬝ᵥ (M *ᵥ x)) / (x ⬝ᵥ (H *ᵥ x))
+
+/-- The range of the generalized Rayleigh quotient on nonzero vectors. -/
+def poissonControlRayleighRange (M H : Matrix ι ι ℝ) : Set ℝ :=
+  Set.range fun x : {x : ι → ℝ // x ≠ 0} => poissonControlRayleigh M H x
+
+/-- The supremum for a fixed multiplier, with primal norm weighted by
+$\operatorname{diag}(Q,\beta Q)$ and multiplier norm weighted by $A$.
+The weighted pairing is the constraint $Ay-Qu$ of (5.7). -/
+def poissonControlWeightedInfSup (A Q : Matrix ι ι ℝ) (β : ℝ) (p : ι → ℝ) : ℝ :=
+  stokesWeightedInfSup (fromBlocks Q 0 0 (β • Q)) (fromCols A (-Q)) A p
+
+private theorem poissonControlSchur_eq_weighted (A : Matrix ι ι ℝ)
+    {Q : Matrix ι ι ℝ} (hQ : Q.PosDef) {β : ℝ} (hβ : 0 < β) :
+    stokesPressureSchur (fromBlocks Q 0 0 (β • Q)) (fromCols A (-Q)) =
+      poissonControlSchur A Q β := by
+  have hQsym : Qᵀ = Q := by simpa only [conjTranspose_eq_transpose_of_trivial] using hQ.1.eq
+  unfold poissonControlSchur
+  rw [← (equation_5_11_equalMass Q A hQ.isUnit hQsym hβ.ne').2,
+    ← (equation_5_11_equalMass Q A hQ.isUnit hQsym hβ.ne').1]
+  simp only [poissonControlKKT, stokesPressureSchur, schurComplement_fromBlocks, zero_sub, neg_neg]
+
+/-- Squaring the normalized discrete supremum gives precisely the multiplier
+Rayleigh quotient in (5.12). -/
+theorem poissonControlWeightedInfSup_sq {A Q : Matrix ι ι ℝ}
+    (hQ : Q.PosDef) (hA : A.PosDef) {β : ℝ} (hβ : 0 < β) (p : ι → ℝ) :
+    poissonControlWeightedInfSup A Q β p ^ 2 =
+      poissonControlRayleigh (poissonControlSchur A Q β) A p := by
+  have hW := hQ.fromBlocks_diagonal_real (hQ.smul hβ)
+  have hs := stokesPressureSchur_posSemidef hW (fromCols A (-Q))
+  rw [poissonControlWeightedInfSup, stokesWeightedInfSup_eq hW, div_pow,
+    Real.sq_sqrt (by simpa only [star_trivial] using hs.dotProduct_mulVec_nonneg p),
+    Real.sq_sqrt (by simpa only [star_trivial] using hA.posSemidef.dotProduct_mulVec_nonneg p),
+    poissonControlSchur_eq_weighted A hQ hβ, poissonControlRayleigh]
+
+omit [DecidableEq ι] in
+private theorem poissonControlRayleigh_nonneg {M H : Matrix ι ι ℝ}
+    (hM : M.PosSemidef) (hH : H.PosSemidef) (x : ι → ℝ) :
+    0 ≤ poissonControlRayleigh M H x := by
+  apply div_nonneg <;> simpa only [star_trivial] using
+    Matrix.PosSemidef.dotProduct_mulVec_nonneg ‹_› x
+
+private theorem poissonControlSchur_posSemidef {A Q : Matrix ι ι ℝ}
+    (hQ : Q.PosDef) {β : ℝ} (hβ : 0 < β) :
+    (poissonControlSchur A Q β).PosSemidef := by
+  rw [← poissonControlSchur_eq_weighted A hQ hβ]
+  exact stokesPressureSchur_posSemidef (hQ.fromBlocks_diagonal_real (hQ.smul hβ)) _
+
+omit [DecidableEq ι] in
+private theorem poissonControlRayleigh_smul (M H : Matrix ι ι ℝ)
+    (x : ι → ℝ) {t : ℝ} (ht : t ≠ 0) :
+    poissonControlRayleigh M H (t • x) = poissonControlRayleigh M H x := by
+  simp only [poissonControlRayleigh, mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul]
+  rw [← mul_assoc, ← mul_assoc, mul_div_mul_left _ _ (mul_ne_zero ht ht)]
+
+omit [DecidableEq ι] in
+private theorem poissonControlRayleighRange_compact (M : Matrix ι ι ℝ) {H : Matrix ι ι ℝ}
+    (hH : H.PosDef) : IsCompact (poissonControlRayleighRange M H) := by
+  classical
+  let F := poissonControlRayleigh M H
+  have heq : poissonControlRayleighRange M H = F '' Metric.sphere (0 : ι → ℝ) 1 := by
+    ext a
+    constructor
+    · rintro ⟨⟨x, hx⟩, rfl⟩
+      have hn : 0 < ‖x‖ := norm_pos_iff.mpr hx
+      refine ⟨‖x‖⁻¹ • x, ?_, poissonControlRayleigh_smul M H x (inv_ne_zero hn.ne')⟩
+      rw [Metric.mem_sphere, dist_zero_right, norm_smul, Real.norm_eq_abs,
+        abs_of_pos (inv_pos.mpr hn), inv_mul_cancel₀ hn.ne']
+    · rintro ⟨x, hx, rfl⟩
+      refine ⟨⟨x, ?_⟩, rfl⟩
+      intro he
+      simp [he] at hx
+  rw [heq]
+  apply (isCompact_sphere _ _).image_of_continuousOn
+  have hcontinuous (K : Matrix ι ι ℝ) : Continuous fun x : ι → ℝ => x ⬝ᵥ (K *ᵥ x) := by
+    unfold dotProduct Matrix.mulVec
+    fun_prop
+  apply (hcontinuous M).continuousOn.div (hcontinuous H).continuousOn
+  intro x hx
+  have hx₀ : x ≠ 0 := by
+    intro h
+    simp [h] at hx
+  have hpos : 0 < x ⬝ᵥ (H *ᵥ x) := by simpa only [star_trivial] using hH.dotProduct_mulVec_pos hx₀
+  exact hpos.ne'
+
+omit [DecidableEq ι] in
+private theorem poissonControlRayleighRange_nonempty [Nonempty ι] (M H : Matrix ι ι ℝ) :
+    (poissonControlRayleighRange M H).Nonempty := by
+  let x : ι → ℝ := fun _ => 1
+  have hx : x ≠ 0 := fun h => one_ne_zero (congrFun h (Classical.choice ‹Nonempty ι›))
+  exact ⟨poissonControlRayleigh M H x, ⟨⟨x, hx⟩, rfl⟩⟩
+
+/-- **Equation (5.12)** of [elman2014finite]. The squared inf–sup value
+attains its minimum, and this minimum is the smallest generalized Rayleigh
+quotient of the multiplier Schur matrix relative to the stiffness. -/
+theorem equation_5_12 [Nonempty ι] {A Q : Matrix ι ι ℝ}
+    (hQ : Q.PosDef) (hA : A.PosDef) {β : ℝ} (hβ : 0 < β) :
+    IsLeast (Set.range fun p : {p : ι → ℝ // p ≠ 0} =>
+      poissonControlWeightedInfSup A Q β p ^ 2)
+      (sInf (poissonControlRayleighRange (poissonControlSchur A Q β) A)) := by
+  simp only [poissonControlWeightedInfSup_sq hQ hA hβ]
+  have hc := poissonControlRayleighRange_compact (poissonControlSchur A Q β) hA
+  exact hc.isClosed.isLeast_csInf (poissonControlRayleighRange_nonempty _ _) hc.bddBelow
+
+private theorem poissonControlRayleigh_schur_split {A Q : Matrix ι ι ℝ}
+    (β : ℝ) (p : ι → ℝ) :
+    poissonControlRayleigh (poissonControlSchur A Q β) A p =
+      poissonControlRayleigh (stokesPressureSchur Q A) A p +
+        β⁻¹ * poissonControlRayleigh Q A p := by
+  simp only [poissonControlRayleigh, poissonControlSchur, stokesPressureSchur, add_mulVec,
+    smul_mulVec, dotProduct_add, dotProduct_smul, smul_eq_mul, add_div, mul_div_assoc]
+
+private theorem poissonControlRayleigh_stiffness_le {A Q : Matrix ι ι ℝ}
+    (hQ : Q.PosDef) (hA : A.PosDef) {p : ι → ℝ} (hp : p ≠ 0) :
+    poissonControlRayleigh A Q p ≤ poissonControlRayleigh (stokesPressureSchur Q A) A p := by
+  have ha : 0 < p ⬝ᵥ (A *ᵥ p) := by simpa only [star_trivial] using hA.dotProduct_mulVec_pos hp
+  have hq : 0 < p ⬝ᵥ (Q *ᵥ p) := by simpa only [star_trivial] using hQ.dotProduct_mulVec_pos hp
+  have hs : 0 ≤ p ⬝ᵥ (stokesPressureSchur Q A *ᵥ p) := by
+    simpa only [star_trivial] using (stokesPressureSchur_posSemidef hQ A).dotProduct_mulVec_nonneg p
+  have hb := (stokesPressureSchur_isGreatest hQ A p).2
+    ⟨p, rfl⟩
+  change |p ⬝ᵥ (A *ᵥ p)| / _ ≤ _ at hb
+  rw [abs_of_pos ha, div_le_iff₀ (Real.sqrt_pos.2 hq)] at hb
+  have hsq := pow_le_pow_left₀ ha.le hb 2
+  rw [mul_pow, Real.sq_sqrt hs, Real.sq_sqrt hq.le] at hsq
+  apply (div_le_div_iff₀ hq ha).2
+  simpa only [pow_two] using hsq
+
+/-- The multiplier Rayleigh quotient dominates the stiffness-to-mass quotient
+pointwise. Thus any conforming stiffness mass bound supplies a lower inf–sup
+bound with the same squared constant. -/
+theorem poissonControlRayleigh_lower {A Q : Matrix ι ι ℝ} (hQ : Q.PosDef)
+    (hA : A.PosDef) {β : ℝ} (hβ : 0 < β) {p : ι → ℝ} (hp : p ≠ 0) :
+    poissonControlRayleigh A Q p ≤ poissonControlRayleigh (poissonControlSchur A Q β) A p := by
+  rw [poissonControlRayleigh_schur_split]
+  exact (poissonControlRayleigh_stiffness_le hQ hA hp).trans
+    (le_add_of_nonneg_right (mul_nonneg (inv_nonneg.mpr hβ.le)
+      (poissonControlRayleigh_nonneg hQ.posSemidef hA.posSemidef p)))
+
+/-- A stiffness-to-mass lower bound, such as the discrete Poincaré bound,
+is a lower bound for the squared inf–sup constant in (5.12). -/
+theorem poissonControlInfSup_of_poincare [Nonempty ι] {A Q : Matrix ι ι ℝ}
+    (hQ : Q.PosDef) (hA : A.PosDef) {β c : ℝ} (hβ : 0 < β)
+    (hc : ∀ p, c * (p ⬝ᵥ (Q *ᵥ p)) ≤ p ⬝ᵥ (A *ᵥ p)) :
+    c ≤ sInf (poissonControlRayleighRange (poissonControlSchur A Q β) A) := by
+  apply le_csInf (poissonControlRayleighRange_nonempty _ _)
+  rintro _ ⟨⟨p, hp⟩, rfl⟩
+  have hpos : 0 < p ⬝ᵥ (Q *ᵥ p) := by simpa only [star_trivial] using hQ.dotProduct_mulVec_pos hp
+  exact ((le_div_iff₀ hpos).2 (hc p)).trans (poissonControlRayleigh_lower hQ hA hβ hp)
+
+/-- **Equation (5.13)** of [elman2014finite]. The maximum multiplier Rayleigh
+quotient dominates both the inverse-regularization term and the maximum
+stiffness-to-mass quotient. -/
+theorem equation_5_13 [Nonempty ι] {A Q : Matrix ι ι ℝ}
+    (hQ : Q.PosDef) (hA : A.PosDef) {β : ℝ} (hβ : 0 < β) :
+    let upper := sSup (poissonControlRayleighRange (poissonControlSchur A Q β) A)
+    β⁻¹ * sSup (poissonControlRayleighRange Q A) ≤ upper ∧
+      sSup (poissonControlRayleighRange A Q) ≤ upper := by
+  have hUc := poissonControlRayleighRange_compact (poissonControlSchur A Q β) hA
+  have hUpper := hUc.isClosed.isGreatest_csSup (poissonControlRayleighRange_nonempty _ _) hUc.bddAbove
+  have hMc := poissonControlRayleighRange_compact Q hA
+  have hMass := hMc.isClosed.isGreatest_csSup (poissonControlRayleighRange_nonempty _ _) hMc.bddAbove
+  dsimp only
+  constructor
+  · obtain ⟨⟨p, hp⟩, h⟩ := hMass.1
+    rw [← h]
+    refine le_trans ?_ (hUpper.2 ⟨⟨p, hp⟩, rfl⟩)
+    change β⁻¹ * poissonControlRayleigh Q A p ≤ poissonControlRayleigh (poissonControlSchur A Q β) A p
+    rw [poissonControlRayleigh_schur_split]
+    exact le_add_of_nonneg_left (poissonControlRayleigh_nonneg
+      (stokesPressureSchur_posSemidef hQ A) hA.posSemidef p)
+  · apply csSup_le (poissonControlRayleighRange_nonempty _ _)
+    rintro _ ⟨⟨p, hp⟩, rfl⟩
+    exact (poissonControlRayleigh_lower hQ hA hβ hp).trans (hUpper.2 ⟨⟨p, hp⟩, rfl⟩)
+
+/-- An admissible nonnegative inf–sup constant is characterized by the
+Rayleigh minimum in (5.12). -/
+theorem poissonControlInfSup_iff [Nonempty ι] {A Q : Matrix ι ι ℝ}
+    (hQ : Q.PosDef) (hA : A.PosDef) {β γ : ℝ} (hβ : 0 < β) (hγ : 0 ≤ γ) :
+    (∀ p : ι → ℝ, p ≠ 0 → γ ≤ poissonControlWeightedInfSup A Q β p) ↔
+      γ ^ 2 ≤ sInf (poissonControlRayleighRange (poissonControlSchur A Q β) A) := by
+  have hW := hQ.fromBlocks_diagonal_real (hQ.smul hβ)
+  have hnonneg (p : ι → ℝ) : 0 ≤ poissonControlWeightedInfSup A Q β p := by
+    rw [poissonControlWeightedInfSup, stokesWeightedInfSup_eq hW]
+    positivity
+  obtain ⟨⟨p, hp⟩, hmin⟩ := (equation_5_12 hQ hA hβ).1
+  constructor
+  · intro h
+    rw [← hmin]
+    exact pow_le_pow_left₀ hγ (h p hp) 2
+  · intro h x hx
+    exact (sq_le_sq₀ hγ (hnonneg x)).mp (h.trans ((equation_5_12 hQ hA hβ).2 ⟨⟨x, hx⟩, rfl⟩))
+
+/-- The source's stiffness-to-mass minimum is a lower bound for the
+Schur-to-stiffness minimum in (5.12). -/
+theorem poissonControlRayleigh_infimum_lower [Nonempty ι] {A Q : Matrix ι ι ℝ}
+    (hQ : Q.PosDef) (hA : A.PosDef) {β : ℝ} (hβ : 0 < β) :
+    sInf (poissonControlRayleighRange A Q) ≤
+      sInf (poissonControlRayleighRange (poissonControlSchur A Q β) A) := by
+  apply le_csInf (poissonControlRayleighRange_nonempty _ _)
+  rintro _ ⟨⟨p, hp⟩, rfl⟩
+  have h := csInf_le (poissonControlRayleighRange_compact A hQ).bddBelow
+    (show poissonControlRayleigh A Q p ∈ poissonControlRayleighRange A Q from ⟨⟨p, hp⟩, rfl⟩)
+  exact h.trans (poissonControlRayleigh_lower hQ hA hβ hp)
+
+/-- If the mass form is bounded above by $C_Q h^2$ times the Euclidean
+form, and a nonzero coefficient vector has stiffness Rayleigh quotient
+at least $c_A$, the maximum in (5.13) is bounded below by
+$c_A/(C_Q h^2)$. The stiffness witness can come from an interior basis function. -/
+theorem poissonControlRayleigh_mesh_lower [Nonempty ι] {A Q : Matrix ι ι ℝ}
+    (hQ : Q.PosDef) (hA : A.PosDef) {β h C_Q c_A : ℝ}
+    (hβ : 0 < β) (hh : 0 < h) (hC : 0 < C_Q) (hc : 0 ≤ c_A)
+    (hMass : ∀ p, p ⬝ᵥ (Q *ᵥ p) ≤ C_Q * h ^ 2 * (p ⬝ᵥ p))
+    (hStiff : ∃ p : ι → ℝ, p ≠ 0 ∧ c_A * (p ⬝ᵥ p) ≤ p ⬝ᵥ (A *ᵥ p)) :
+    c_A / (C_Q * h ^ 2) ≤ sSup (poissonControlRayleighRange (poissonControlSchur A Q β) A) := by
+  obtain ⟨p, hp, htest⟩ := hStiff
+  have hpos : 0 < p ⬝ᵥ (Q *ᵥ p) := by simpa only [star_trivial] using hQ.dotProduct_mulVec_pos hp
+  have hlow : c_A / (C_Q * h ^ 2) ≤ poissonControlRayleigh A Q p := by
+    apply (le_div_iff₀ hpos).2
+    calc
+      _ ≤ (c_A / (C_Q * h ^ 2)) * (C_Q * h ^ 2 * (p ⬝ᵥ p)) :=
+        mul_le_mul_of_nonneg_left (hMass p) (by positivity)
+      _ = c_A * (p ⬝ᵥ p) := by
+        rw [← mul_assoc, div_mul_cancel₀ _ (by positivity : C_Q * h ^ 2 ≠ 0)]
+      _ ≤ _ := htest
+  exact hlow.trans ((le_csSup (poissonControlRayleighRange_compact A hQ).bddAbove
+    (show poissonControlRayleigh A Q p ∈ poissonControlRayleighRange A Q from ⟨⟨p, hp⟩, rfl⟩)).trans
+      (equation_5_13 hQ hA hβ).2)
+
+/-- A bounded domain supplies one positive inf–sup constant for all conforming
+Galerkin families with positive definite state mass and stiffness and every
+positive regularization parameter. The primal weight here uses equal masses. -/
+theorem poissonControlInfSup_uniform {d : ℕ}
+    {Ω : Opens (EuclideanSpace ℝ (Fin (d + 1)))}
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (d + 1))))) :
+    ∃ γ : ℝ, 0 < γ ∧ ∀ {J : Type*} {L : Type*} [Fintype J] [DecidableEq J] [Nonempty J]
+      (D : ControlGalerkinData Ω J L), D.stateMass.PosDef → D.stiffness.PosDef →
+      ∀ β > 0, ∀ p : J → ℝ, p ≠ 0 → γ ≤ poissonControlWeightedInfSup D.stiffness D.stateMass β p := by
+  obtain ⟨c, hc, hbound⟩ := poissonControl_stiffness_mass_uniform hΩ
+  refine ⟨Real.sqrt c, Real.sqrt_pos.2 hc, fun D hQ hA β hβ => ?_⟩
+  apply (poissonControlInfSup_iff hQ hA hβ (Real.sqrt_nonneg c)).2
+  rw [Real.sq_sqrt hc.le]
+  exact poissonControlInfSup_of_poincare hQ hA hβ (hbound D)
+
+/-- For fixed positive definite matrices on a nonzero coefficient space,
+the maximum in (5.13) diverges as regularization decreases to zero. -/
+theorem poissonControlRayleigh_tendsto_atTop [Nonempty ι] {A Q : Matrix ι ι ℝ}
+    (hQ : Q.PosDef) (hA : A.PosDef) :
+    Filter.Tendsto (fun β => sSup (poissonControlRayleighRange (poissonControlSchur A Q β) A))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0)) Filter.atTop := by
+  let C := sSup (poissonControlRayleighRange Q A)
+  obtain ⟨r, ⟨⟨p, hp⟩, rfl⟩⟩ := poissonControlRayleighRange_nonempty Q A
+  have hq : 0 < p ⬝ᵥ (Q *ᵥ p) := by simpa only [star_trivial] using hQ.dotProduct_mulVec_pos hp
+  have ha : 0 < p ⬝ᵥ (A *ᵥ p) := by simpa only [star_trivial] using hA.dotProduct_mulVec_pos hp
+  have hc : 0 < C := (div_pos hq ha).trans_le
+    (le_csSup (poissonControlRayleighRange_compact Q hA).bddAbove ⟨⟨p, hp⟩, rfl⟩)
+  refine Filter.tendsto_atTop_mono' _ ?_ (tendsto_inv_nhdsGT_zero.atTop_mul_const hc)
+  exact eventually_mem_nhdsWithin.mono fun β hβ => (equation_5_13 hQ hA hβ).1
+
+/-- A shared state and control basis identifies the three Galerkin mass blocks
+and gives the equal-mass weighted pressure quotient. -/
+theorem ControlGalerkinData.weightedInfSup_of_common_basis (D : ControlGalerkinData Ω ι ι)
+    (hcommon : D.controlBasis = fun i => stateL2 Ω (D.stateBasis i)) (β : ℝ) (p : ι → ℝ) :
+    stokesWeightedInfSup (fromBlocks D.stateMass 0 0 (β • D.controlMass))
+      (fromCols D.stiffness (-D.couplingMass)) D.stiffness p =
+      poissonControlWeightedInfSup D.stiffness D.stateMass β p := by
+  have hcontrol : D.controlMass = D.stateMass := by
+    ext i j
+    simp only [ControlGalerkinData.controlMass, ControlGalerkinData.stateMass, hcommon]
+  have hcoupling : D.couplingMass = D.stateMass := by
+    ext i j
+    simp only [ControlGalerkinData.couplingMass, ControlGalerkinData.stateMass, hcommon]
+  rw [hcontrol, hcoupling, poissonControlWeightedInfSup]
+
+end WeightedInfSup
 
 /-- With positive definite mass matrices, positive regularization, and
 invertible state stiffness, the KKT matrix (5.8) is nonsingular. -/
