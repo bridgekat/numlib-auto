@@ -13,6 +13,10 @@ id = 'kineticEnergy'
 source = 'elman2014finite, §10.2, after (10.12)'
 
 [[node]]
+id = 'kineticEnergy_derivative'
+source = 'elman2014finite, Eqs. (8.24), (10.11), componentwise spatial mass derivative'
+
+[[node]]
 id = 'equation_10_11'
 source = 'elman2014finite, equation (10.11)'
 

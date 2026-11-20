@@ -1,0 +1,136 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = 'IsNavierStokesPerturbationForLoad'
+source = 'elman2014finite, Eqs. (8.18)–(8.21), convection coefficient and residual load'
+
+[[node]]
+id = 'IsNavierStokesPerturbation'
+source = 'elman2014finite, Eqs. (8.18)–(8.20), dimensional common data'
+
+[[node]]
+id = 'isNavierStokesPerturbationForLoad_iff'
+source = 'elman2014finite, Eqs. (8.18)–(8.21), subtraction with a load difference'
+
+[[node]]
+id = 'isNavierStokesPerturbation_iff'
+source = 'elman2014finite, Eqs. (8.18)–(8.21), identical forcing'
+
+[[node]]
+id = 'perturbationEnergy'
+source = 'elman2014finite, Eq. (8.24) and text before (8.27)'
+
+[[node]]
+id = 'equation_8_23'
+source = 'elman2014finite, Eq. (8.23)'
+
+[[node]]
+id = 'equation_8_24'
+source = 'elman2014finite, Eq. (8.24)'
+
+[[node]]
+id = 'convectionDifference_self_of_solenoidal'
+source = 'elman2014finite, Eqs. (8.21), (8.25), Problem 8.2'
+
+[[node]]
+id = 'perturbationEnergy_derivative_forLoad'
+source = 'elman2014finite, Eqs. (8.23)–(8.26), retaining the residual load'
+
+[[node]]
+id = 'equation_8_25'
+source = 'elman2014finite, Eq. (8.25)'
+
+[[node]]
+id = 'equation_8_26'
+source = 'elman2014finite, Eq. (8.26)'
+
+[[node]]
+id = 'perturbationEnergy_differential_bound'
+source = 'elman2014finite, Eqs. (8.26)–(8.27), physical constants and forcing'
+
+[[node]]
+id = 'equation_8_27'
+source = 'elman2014finite, Eq. (8.27)'
+
+[[node]]
+id = 'equation_8_28'
+source = 'elman2014finite, Eq. (8.28)'
+
+[[node]]
+id = 'weakNavierStokes_perturbation_decay'
+source = 'elman2014finite, Eqs. (8.26)–(8.28), conditional decay of weak solutions'
+
+[[node]]
+id = 'perturbationEnergy_dimensional_decay'
+source = 'elman2014finite, Eqs. (8.25)–(8.28), dimensional rate'
+
+[[node]]
+id = 'velocityToL2_injective'
+source = 'elman2014finite, Eq. (8.24), spatial velocity embedding'
+
+[[node]]
+id = 'perturbationEnergy_eq_zero_iff'
+source = 'elman2014finite, Eqs. (8.24), (8.28), energy separates velocities'
+
+[[node]]
+id = 'weakNavierStokes_perturbation_zero_of_initial'
+source = 'elman2014finite, Eq. (8.28), zero initial energy'
+
+[[node]]
+id = 'weakNavierStokes_perturbation_pressure_zero'
+source = 'elman2014finite, Eq. (8.19) and (3.28), pressure comparison'
+
+[[node]]
+id = 'perturbationConvection_cancel_of_smooth_fullTrace'
+source = 'elman2014finite, Eq. (8.25), Problem 8.2, smooth full trace case'
+
+[[node]]
+id = 'perturbation_poincare_of_zeroTraceComponents'
+source = 'elman2014finite, Eq. (8.27), physical Poincaré bound'
+
+[[node]]
+id = 'navierStokesLiftResidual'
+source = 'elman2014finite, §8.2.1 and §10.2, body and lift loads'
+
+[[node]]
+id = 'weakNavierStokes_lift_iff'
+source = 'elman2014finite, Eqs. (8.18)–(8.21) and §10.2, solenoidal lift'
+
+[[node]]
+id = 'unsteadyNavierStokes_sameData_perturbation'
+source = 'elman2014finite, Eqs. (8.18)–(8.21), (10.9)–(10.10)'
+
+[[node]]
+id = 'unsteadyNavierStokes_sameData_velocity_unique'
+source = 'elman2014finite, Eq. (8.28) and §10.2, equal initial data'
+
+[[node]]
+id = 'unsteadyNavierStokes_sameData_pressure_unique'
+source = 'elman2014finite, Eqs. (8.19), (3.28), pressure gauge'
+
+[[node]]
+id = 'perturbationEnergy_reynolds_rate_pos'
+source = 'elman2014finite, Eq. (8.28), strict Reynolds threshold'
+
+[[node]]
+id = 'weakNavierStokes_perturbation_rescale'
+kind = 'theorem'
+source = 'elman2014finite, text preceding (8.26)'
+desc = '''
+Transfer the Sobolev perturbation, its trace, the L² time derivative and all weak
+integrals under x = L ξ, t = L² t*/ν, u = U u*, and p = ν U p*/L. The dimensional
+and normalized energy estimates are verified separately. The physical rescaling
+of weak spaces and traces remains open.
+'''
+deps = ['equation_8_25', 'equation_8_26', 'reynoldsNumber']
+
+[[node]]
+id = 'navierStokesConvection_perturbation_le_essSup'
+kind = 'theorem'
+source = 'elman2014finite, text preceding (8.27)'
+desc = '''
+Prove the sharp-coefficient spatial estimate |c(e;e,u)| ≤ ‖u‖∞ ‖e‖₂ ‖∇e‖₂
+from the weak component integrals and the essential supremum of the pointwise
+Euclidean velocity norm. The decay and comparison theorems assume this estimate.
+'''
+deps = ['equation_8_27']

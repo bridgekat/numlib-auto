@@ -1063,7 +1063,9 @@ theorem IsTimeDifferentiableWeakNavierStokes.temporalDiscretization_slices
   rw [hz] at hm
   linarith
 
-private theorem kineticEnergy_derivative {u : ℝ → StokesVelocity Ω} {t : ℝ}
+/-- The derivative of spatial kinetic energy pairs the componentwise $L^2$
+time derivative with the current Sobolev velocity. -/
+theorem kineticEnergy_derivative {u : ℝ → StokesVelocity Ω} {t : ℝ}
     {a : Fin d → StokesPressure Ω}
     (h : ∀ i, HasDerivAt (fun s => velocityL2Component Ω i (u s)) (a i) t) :
     HasDerivAt (fun s => kineticEnergy Ω (u s)) (navierStokesLoad Ω a (u t)) t := by

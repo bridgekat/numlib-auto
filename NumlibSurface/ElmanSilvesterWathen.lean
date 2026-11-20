@@ -44,6 +44,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.PerturbationEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
@@ -117,7 +118,9 @@ the state Poincaré inequality. Exact block preconditioning gives a three-step M
 bound, and the matched Schur model gives regularization-uniform spectral bounds.
 Chapter 6 gives convection–diffusion scaling, exact outflow profiles, reduced streamline
 transport, the Sobolev convection boundary identity, and mixed weak well-posedness.
-It also gives streamline diffusion and conditional stability, global residual localization
+It also gives streamline diffusion, vanishing cell Laplacians for triangular $P_1$ and
+physical rectangular $Q_1$, and local bubble existence and positive means under
+closure regularity. The error assessment gives global residual localization
 on conforming triangles, conditional estimator reliability, and counterexamples to two
 printed oscillation claims. The matrix analysis
 gives uniform stencil formulas, sine-mode reduction, and modal oscillation criteria.
@@ -195,7 +198,7 @@ GMRES bound for exact invertible block preconditioning.
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
 | §7.3 Multigrid | `Chapter07.Section03` | Rediscretized V-cycle and two-grid contraction |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
-| §8.2 Weak formulation | `Chapter08.Section02`, `Chapter08.ContinuousSmallData` | Mixed weak equations and convection |
+| §8.2 Weak formulation | `Chapter08.Section02`, `Chapter08.ContinuousSmallData`, `Chapter08.PerturbationEnergy` | Mixed weak equations and convection |
 | §8.3 Galerkin approximation | `Chapter08.Section03` | Oseen and Newton assembly |
 | §8.4 Error analysis | `Chapter08.Section04` | Mixed error identity and small-data Galerkin estimates |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
@@ -373,8 +376,8 @@ GMRES bound for exact invertible block preconditioning.
   general bounded Lipschitz domains are pending. For the error estimators, rectangular
   residual localization, mesh-uniform stability of the coarse and correction-space tests,
   the streamline diffusion coarse-test bound, and patch efficiency are pending.
-  Section 6.3 still needs concrete mesh inverse constants, the global bubble space,
-  mesh condensation, and higher-dimensional bubble positivity.
+  Section 6.3 still needs higher-order mesh-uniform inverse constants, the global
+  bubble space and mesh condensation, and higher-dimensional bubble sign and profiles.
   Section 6.5 still needs the conforming assembly bridge and general transformed boundary load.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
   multidirectional sweep estimates, concrete streamline mesh hierarchies, and geometric

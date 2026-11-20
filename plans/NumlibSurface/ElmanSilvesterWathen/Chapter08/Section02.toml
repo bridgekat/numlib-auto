@@ -105,24 +105,6 @@ id = "equation_8_21"
 source = 'elman2014finite, Eq. (8.21)'
 
 [[node]]
-id = "IsNavierStokesPerturbation"
-kind = "definition"
-source = 'elman2014finite, Eqs. (8.18)–(8.20)'
-desc = '''
-Write evolutionary solution as (u+δu,p+δp) about a steady pair. Require homogeneous perturbation trace, (∂tδu,v)+D(u,δu,v)+ν(∇δu,∇v)−(δp,div v)=0 and (q,div δu)=0. Take the same forcing and boundary data for both solutions.
-'''
-deps = ["IsWeakNavierStokes", "convectionDifference"]
-
-[[node]]
-id = "isNavierStokesPerturbation_iff"
-kind = "theorem"
-source = 'elman2014finite, Eqs. (8.18)–(8.21)'
-desc = '''
-Subtract the steady weak equations from the evolutionary weak equations with common time-independent data. The resulting perturbation equations are equivalent under the same time regularity and homogeneous perturbation trace.
-'''
-deps = ["IsNavierStokesPerturbation", "equation_8_21"]
-
-[[node]]
 id = "IsNavierStokesStabilityEigenpair"
 kind = "definition"
 source = 'elman2014finite, Eq. (8.22)'
@@ -139,32 +121,6 @@ desc = '''
 For any eigenmode of (8.22), its velocity norm decays exactly when Re λ<0, is constant at equality, and grows when Re λ>0. For a complete finite-dimensional linearized evolution, the left-half-plane spectral condition gives linear asymptotic stability, with Jordan factors handled by the matrix exponential.
 '''
 deps = ["IsNavierStokesStabilityEigenpair"]
-
-[[node]]
-id = "perturbationEnergy"
-kind = "definition"
-source = 'elman2014finite, Eq. (8.24) and text before (8.27)'
-desc = '''
-K(t)=‖δu(t)‖²₂, twice the kinetic energy used in the differential identity.
-'''
-
-[[node]]
-id = "equation_8_25"
-kind = "theorem"
-source = 'elman2014finite, Eqs. (8.23)–(8.25)'
-desc = '''
-For full Dirichlet and a time-differentiable perturbation permitting self-testing, use v=δu, q=δp (and q=div δu for the divergence constraint), L² norm differentiation and skew-symmetry to derive K′/2=c(δu;δu,u)−ν‖∇δu‖².
-'''
-deps = ["IsNavierStokesPerturbation", "perturbationEnergy", "navierStokesConvection_green_sobolev", "equation_8_21"]
-
-[[node]]
-id = "equation_8_28"
-kind = "theorem"
-source = 'elman2014finite, Eqs. (8.26)–(8.28)'
-desc = '''
-After scaling length by the Poincaré constant, time by L²/ν, velocity by U=‖u‖∞>0 and pressure by νU/L, get K′/2=ℛ c(δu;δu,u)−‖∇δu‖². Then ‖u‖∞=1, Cauchy–Schwarz, Young and normalized Poincaré give K′+(1−ℛ²)K≤0 and K(t)≤K(0)e^{−(1−ℛ²)t}. In particular ℛ<1 implies nonlinear energy decay.
-'''
-deps = ["equation_8_25", "reynoldsNumber"]
 
 [[node]]
 id = 'IsNonsingularNavierStokesBranch'
@@ -267,12 +223,10 @@ source = 'elman2014finite, §8.2.2, (8.30)–(8.32)'
 
 [[node]]
 id = 'navierStokesNewtonChart_zero'
-desc = 'The Newton chart vanishes at the reference solution.'
 source = 'elman2014finite, §8.2.2, (8.32), affine error coordinates'
 
 [[node]]
 id = 'navierStokesSkewConvection_apply'
-desc = 'Evaluate the skew form as the antisymmetrized convection pairing.'
 source = 'elman2014finite, Chapter 8 discussion, skew convection'
 
 [[node]]
@@ -289,7 +243,6 @@ source = 'elman2014finite, Chapter 8 discussion, skew convection matrix'
 
 [[node]]
 id = 'navierStokesSkewConvection_self'
-desc = 'The skew form vanishes when the advected velocity and test velocity agree.'
 source = 'elman2014finite, Chapter 8 discussion, skew convection'
 
 [[node]]
@@ -306,17 +259,14 @@ source = 'elman2014finite, §8.2, (8.29) and (8.32)'
 
 [[node]]
 id = 'navierStokesWeakJacobian_continuity'
-desc = 'Apply the divergence pairing to the velocity correction in the continuity row.'
 source = 'elman2014finite, §8.2, (8.29) and (8.32)'
 
 [[node]]
 id = 'navierStokesWeakJacobian_momentum'
-desc = 'The momentum row contains both first-order convection terms.'
 source = 'elman2014finite, §8.2, (8.29) and (8.32)'
 
 [[node]]
 id = 'navierStokesWeakResidual_continuity'
-desc = 'The continuity residual is the negative divergence pairing of the current velocity.'
 source = 'elman2014finite, §8.2.2, before (8.30)–(8.31)'
 
 [[node]]
@@ -325,7 +275,6 @@ source = 'elman2014finite, §8.2.2, weak residual'
 
 [[node]]
 id = 'navierStokesWeakResidual_momentum'
-desc = 'Evaluate the momentum residual against a homogeneous velocity test.'
 source = 'elman2014finite, §8.2.2, before (8.30)–(8.31)'
 
 [[node]]
