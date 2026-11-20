@@ -32,8 +32,8 @@ The incompressible Newtonian stress has divergence equal to viscosity times the 
 
 ## Not formalized
 
-* Localization of the integral momentum balances, path independence of the potential,
-  and the Bernoulli formula are pending.
+* Localization of the integral momentum balances is pending. The potential-flow results
+  are in `ElmanSilvesterWathen.PotentialFlow`.
 -/
 
 open scoped Gradient InnerProductSpace Laplacian Topology

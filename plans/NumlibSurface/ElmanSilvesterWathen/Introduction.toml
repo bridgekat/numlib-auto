@@ -82,14 +82,6 @@ id = "totalPressure"
 source = 'elman2014finite, Introduction, p. 5'
 
 [[node]]
-id = "bernoulli"
-kind = "theorem"
-desc = 'For smooth irrotational Euler flow with a conservative force on a spatially connected domain, −∂ₜφ + p_T/ρ is spatially constant when u = −∇φ. Choose a time primitive of this constant to fix the potential gauge and recover the printed pressure formula.'
-source = "elman2014finite, Introduction, p. 5"
-deps = ["EulerEquations", "totalPressure", "laplace_flowPotential",
-        "_root_.EuclideanSpace.transportDeriv_self_eq_gradient_sub_cross_curl"]
-
-[[node]]
 id = "rateOfStrain"
 source = 'elman2014finite, Introduction, pp. 6–7'
 

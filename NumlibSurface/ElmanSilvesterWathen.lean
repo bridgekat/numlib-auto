@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Introduction
+import NumlibSurface.ElmanSilvesterWathen.PotentialFlow
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
@@ -60,7 +61,9 @@ Navier–Stokes equations and buoyancy-driven flow.
 
 The introduction gives the classical differential operators and pointwise equations for
 incompressible flow, mass localization on interior control volumes, the pressure-force Green
-identity, and the divergence of Newtonian stress. Chapter 1 contains the classical boundary equations, the square and
+identity, and the divergence of Newtonian stress. Its potential-flow analysis gives the
+convex-domain line integral and Bernoulli's pressure formula for smooth potential flow.
+Chapter 1 contains the classical boundary equations, the square and
 L-shaped reference domains, and the rational harmonic solution on the square. It also
 gives continuous and discrete Neumann compatibility and uniqueness, the mixed-boundary
 weak formulation and its classical converse under closure regularity, tensor-product
@@ -161,7 +164,7 @@ GMRES bound for exact invertible block preconditioning.
 
 | Source | Module | Subject |
 |---|---|---|
-| Models of incompressible fluid flow | `Introduction` | Classical flow equations |
+| Models of incompressible fluid flow | `Introduction`, `PotentialFlow` | Classical flow equations and potentials |
 | §1.1 Reference problems | `Chapter01.Section01` | Poisson conditions, square solution |
 | §1.2 Weak formulation | `Chapter01.Section02` | Green’s identity and trace spaces |
 | §1.3 Galerkin finite elements | `Chapter01.Section03` | Assembly, tensor and simplex elements |
@@ -340,7 +343,8 @@ GMRES bound for exact invertible block preconditioning.
 ## Not formalized
 
 * **Introduction.** Localization of both momentum balances, path independence of the
-  potential on general fluid regions, and the Bernoulli formula are pending.
+  potential on general fluid regions, and the extension to piecewise differentiable
+  paths are pending.
 * **Chapter 1.** The square sine-series solution and the regularity of the corner profile
   are pending. Global tetrahedral and tensor-product spaces, concrete essential
   trace assembly for cut edges, stiffness pullback for the resulting mapped shapes,

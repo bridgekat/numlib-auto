@@ -211,6 +211,7 @@ import NumlibSurface.CartisGouldToint.Chapter14.Section03
 import NumlibSurface.ConnGouldToint
 import NumlibSurface.ElmanSilvesterWathen
 import NumlibSurface.ElmanSilvesterWathen.Introduction
+import NumlibSurface.ElmanSilvesterWathen.PotentialFlow
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03

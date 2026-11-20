@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen"
+
+[[node]]
+id = 'velocity_eq_neg_gradient_flowPotential_convex'
+source = 'elman2014finite, Introduction, pp. 4–5, convex regions'
+
+[[node]]
+id = 'flowPotential_eq_sub_of_primitive'
+source = 'elman2014finite, Introduction, pp. 4–5, line integral of a velocity potential'
+
+[[node]]
+id = 'flowPotential_path_independent_convex'
+source = 'elman2014finite, Introduction, pp. 4–5, convex regions'
+
+[[node]]
+id = 'potential_timeDerivative_gradient'
+source = 'elman2014finite, Introduction, p. 5, differentiated potential relation'
+
+[[node]]
+id = 'bernoulli_spatial_constant'
+source = 'elman2014finite, Introduction, p. 5'
+
+[[node]]
+id = 'bernoulli_timeGauge'
+source = 'elman2014finite, Introduction, p. 5, time-dependent gauge'
+
+[[node]]
+id = 'bernoulli'
+source = 'elman2014finite, Introduction, p. 5'
