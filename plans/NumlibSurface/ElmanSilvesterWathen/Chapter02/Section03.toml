@@ -1,31 +1,62 @@
 namespace = "ElmanSilvesterWathen.Chapter02"
 
-desc = '''
-Consistent pure Neumann Poisson systems. Chapter 1 supplies the constant coefficient null mode on a connected domain with an appropriate conforming basis and the load compatibility condition. Euclidean coefficient orthogonality and physical mean-zero normalization are distinct, so model both explicitly when needed. Reuse Krylov.Singular and stationary power/limit results on the quotient or an invariant complement.
-'''
-
 [[node]]
 id = 'neumannPoisson_compatible_normalization'
-kind = 'theorem'
-desc = '''
-For symmetric PSD Neumann A with ker A=span(1) and 1≠0, f⊥1 iff Au=f is consistent. Any two solutions differ by a multiple of 1, and subtracting the coefficient average gives the unique solution orthogonal to 1. For physical zero mean subtract the integral average of the reconstructed function, or express that constraint with the mass matrix.
-'''
 source = 'elman2014finite, §2.3, first paragraph'
 
 [[node]]
 id = 'neumannStationary_converges'
-kind = 'theorem'
-desc = '''
-For consistent f and nonsingular M, G=I−M⁻¹A fixes the constant subspace. If the induced operator on the quotient by span(1) has spectral radius <1 (equivalently 1 is simple and all remaining eigenvalues of G are in the open unit disk), then every iterate converges to a solution. The null component in the spectral splitting is fixed. For SPD M this splitting is M-orthogonal, and for a general M the Euclidean coefficient along 1 need not be fixed.
-'''
-deps = ["poissonStationaryIteration", "neumannPoisson_compatible_normalization"]
 source = 'elman2014finite, §2.3, stationary iteration paragraph'
 
 [[node]]
 id = 'neumannPCG_converges'
+source = 'elman2014finite, §2.3, final paragraph'
+
+[[node]]
+id = 'neumannPoisson_coefficient_average'
+source = 'elman2014finite, §2.3, first paragraph'
+
+[[node]]
+id = 'neumannPoisson_weighted_normalization'
+source = 'elman2014finite, §2.3, first paragraph'
+
+[[node]]
+id = 'singularSymmetric_projected_leastSquares'
+source = 'Extension to incompatible data of elman2014finite, §2.3'
+
+[[node]]
+id = 'singularCG_projected_residual'
+source = 'Extension to incompatible data of elman2014finite, §2.3'
+
+[[node]]
+id = 'singularCG_iterate_restrict'
+source = 'elman2014finite, §2.3, final paragraph'
+
+[[node]]
+id = 'singularCG_terminates'
+source = 'elman2014finite, §2.3, final paragraph'
+
+[[node]]
+id = 'singularCG_energy_error_le'
+source = 'elman2014finite, §2.3, final paragraph'
+
+[[node]]
+id = 'singularPCG_energy_error_le'
+source = 'elman2014finite, §2.3, final paragraph'
+
+[[node]]
+id = 'neumannCG_energy_error_le'
+source = 'elman2014finite, §2.3, final paragraph'
+
+[[node]]
+id = 'neumannStationary_stableComplement_of_quotient_spectrum'
 kind = 'theorem'
 desc = '''
-For consistent symmetric PSD A and SPD preconditioner M (or M=I), the transformed initial residual lies in the range of the congruence matrix, and CG is SPD CG on that range. It terminates in exact arithmetic and its energy convergence bound depends only on positive eigenvalues. With a single zero eigenvalue the unpreconditioned effective condition number is λ_n/λ_2 when n≥2. With zero initial guess the transformed solution is orthogonal to the transformed kernel. Apply Krylov.Singular and CG on an invariant submodule.
+Construct the invariant splitting used in neumannStationary_converges from spectral radius less than one of the induced map on the quotient by the kernel. In the one-dimensional null case give the equivalence with algebraic simplicity of eigenvalue one and all remaining eigenvalues in the unit disk. For SPD M, identify the invariant complement as the M-orthogonal complement of the null space.
 '''
-deps = ["algorithm_2_2", "neumannPoisson_compatible_normalization", "theorem_2_4"]
-source = 'elman2014finite, §2.3, final paragraph'
+deps = ['neumannStationary_converges']
+source = 'elman2014finite, §2.3, stationary iteration paragraph'
+
+[[node]]
+id = 'neumannPoisson_mass_mean_eq_integral'
+source = 'Physical mean interpretation of elman2014finite, §2.3'

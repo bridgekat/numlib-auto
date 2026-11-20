@@ -11,6 +11,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
@@ -58,6 +59,8 @@ has a unique solution with an admissible lift and a positive-measure essential p
 when the Sobolev inclusion is compact.
 Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
 Chebyshev error bound, followed by the preconditioned method and stationary splittings.
+The singular-system analysis gives the compatible range solve, the
+CG and PCG estimates, and Neumann coefficient and mass-weighted normalization.
 The geometric multigrid section gives two-grid correction and conditional energy contraction,
 V- and W-cycle recursions, nested iteration, and a square-grid Jacobi smoothing bound.
 Chapter 3 gives the classical Stokes equations and four reference problems, including
@@ -102,6 +105,7 @@ AB2 predictor, and step-size formulas.
 | §1.6 Matrix properties | `Chapter01.Section06` | Stiffness, mass, and diagonal scaling |
 | §2.1 The conjugate gradient method | `Chapter02.Section01` | Algorithm 2.1 and CG bounds |
 | §2.2 Preconditioning | `Chapter02.Section02` | PCG and stationary iteration |
+| §2.3 Singular systems | `Chapter02.Section03` | Compatible range solve, CG, and PCG |
 | §2.5 Multigrid | `Chapter02.Section05` | Galerkin correction, cycles, and smoothing |
 | §3.1 Reference problems | `Chapter03.Section01` | Classical equations, flux, reference flows |
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
@@ -163,6 +167,9 @@ AB2 predictor, and step-size formulas.
 * **Algorithm 2.1** (reading). The sequence is constant after exact convergence.
 * **Equation (2.11)** (reading). The relative error is zero for an exact initial iterate by
   total division. The spectral bound uses an infimum.
+* **Section 2.3** (reading). The singular PCG energy estimate uses a positive
+  definite preconditioner. The stationary convergence proof uses an invariant
+  complement with spectral radius below one.
 * **Equation (2.49)** (correction). The kernel of exact coarse correction is the
   prolongated coarse space. A single cycle can also remove error through smoothing.
 * **Algorithm 2.2** (reading). The PCG state is fixed after exact termination.
@@ -237,8 +244,9 @@ AB2 predictor, and step-size formulas.
 * **Chapter 2.** The link to finite element energy error, attainment of the spectral
   minimum and the sharp mesh-dependent stopping budget are pending. Algorithm 2.3,
   incomplete factorizations, domain decomposition, and the converse and condition-number
-  clauses of Remark 2.5 are pending. Sections 2.3–2.4, mesh-uniform approximation and
-  multilevel convergence, and algebraic multigrid are also pending.
+  clauses of Remark 2.5 are pending. The stationary quotient-spectrum criterion,
+  §2.4, mesh-uniform multigrid approximation and convergence,
+  and algebraic multigrid are also pending.
 * **Chapter 3.** The general stream-function and corner results, the weak transfer
   from the broader §3.1 solution class, concrete mesh-pair stability, and error theory
   are pending.
