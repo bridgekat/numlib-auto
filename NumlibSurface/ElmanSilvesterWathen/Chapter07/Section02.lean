@@ -1,0 +1,264 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import Numlib.Eigen.Pencil
+import Numlib.Krylov.Subspace
+import Numlib.Stationary.Block
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
+
+/-!
+# Elman, Silvester and Wathen, Section 7.2: Preconditioning and splittings
+
+Left and right preconditioning give similar coefficient matrices. The original residual
+is the residual in the right-preconditioned system. For a stationary splitting, the
+left-oriented iteration matrix propagates the error, and the right-oriented iteration
+matrix propagates the residual [elman2014finite].
+
+## Main results
+
+* Equations (7.15)–(7.18) give the system transformations, the stationary step, and
+  the spectral radius criterion for convergence from every starting error.
+* Equations (7.23)–(7.25) relate a nonzero iteration eigenvalue to the mesh-scaled pencil.
+
+## Not formalized
+
+* The block Gauss–Seidel spectral radius identity, the uniform-grid stencil estimates,
+  the continuum spectral limits, and the multidirectional sweep estimates remain pending.
+-/
+
+namespace ElmanSilvesterWathen.Chapter07
+
+open Matrix Polynomial
+open scoped Matrix.Norms.L2Operator Topology
+
+variable {ι 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [Field 𝕜]
+
+/-- The left and right coefficient matrices in (7.15) of [elman2014finite]. -/
+noncomputable def leftRightPreconditionedSystems (F M : Matrix ι ι 𝕜) :
+    Matrix ι ι 𝕜 × Matrix ι ι 𝕜 :=
+  (M⁻¹ * F, F * M⁻¹)
+
+/-- **Equation (7.15)** of [elman2014finite]. The transformed equations are equivalent
+to $Fu=f$. The two coefficient matrices are similar via $M$, and the right-oriented
+residual at $y=Mu$ is the original residual. -/
+theorem equation_7_15 (F M : Matrix ι ι 𝕜) (hM : IsUnit M) (f u : ι → 𝕜) :
+    let L := (leftRightPreconditionedSystems F M).1
+    let R := (leftRightPreconditionedSystems F M).2
+    (L *ᵥ u = M⁻¹ *ᵥ f ↔ F *ᵥ u = f) ∧
+      (R *ᵥ (M *ᵥ u) = f ↔ F *ᵥ u = f) ∧ R = M * L * M⁻¹ ∧
+      M⁻¹ *ᵥ f - L *ᵥ u = M⁻¹ *ᵥ (f - F *ᵥ u) ∧
+      f - R *ᵥ (M *ᵥ u) = f - F *ᵥ u := by
+  have hd := (isUnit_iff_isUnit_det _).mp hM
+  have hright : (F * M⁻¹) *ᵥ (M *ᵥ u) = F *ᵥ u := by
+    rw [mulVec_mulVec, nonsing_inv_mul_cancel_right _ _ hd]
+  dsimp [leftRightPreconditionedSystems]
+  refine ⟨?_, by rw [hright], ?_, ?_, by rw [hright]⟩
+  · rw [← mulVec_mulVec]
+    exact (mulVec_injective_of_isUnit (isUnit_nonsing_inv_iff.mpr hM)).eq_iff
+  · rw [mul_nonsing_inv_cancel_left _ _ hd]
+  · rw [mulVec_sub, mulVec_mulVec]
+
+/-- **Equations (7.16)–(7.17)** of [elman2014finite]. The stationary update is the
+preconditioned residual correction $u+M^{-1}(f-Fu)$. -/
+noncomputable def stationarySplittingStep {F : Matrix ι ι 𝕜}
+    (s : Stationary.Splitting F) (f u : ι → 𝕜) : ι → 𝕜 :=
+  u + s.m⁻¹ *ᵥ (f - F *ᵥ u)
+
+/-- The correction in (7.17) is the splitting solve in (7.16). -/
+theorem stationarySplittingStep_eq {F : Matrix ι ι 𝕜} (s : Stationary.Splitting F)
+    (f u : ι → 𝕜) : stationarySplittingStep s f u = s.m⁻¹ *ᵥ (s.n *ᵥ u + f) := by
+  have hd := (isUnit_iff_isUnit_det _).mp s.isUnit
+  rw [stationarySplittingStep, Stationary.Splitting.n, sub_mulVec, mulVec_add]
+  simp only [mulVec_sub, mulVec_mulVec, nonsing_inv_mul _ hd, one_mulVec]
+  abel
+
+/-- In (7.16), the error propagates by $M^{-1}R$ and the residual by $I-FM^{-1}$. -/
+theorem stationarySplitting_propagation {F : Matrix ι ι 𝕜} (s : Stationary.Splitting F)
+    {f v : ι → 𝕜} (hv : F *ᵥ v = f) (u : ι → 𝕜) :
+    v - stationarySplittingStep s f u = s.iterationOperator *ᵥ (v - u) ∧
+      f - F *ᵥ stationarySplittingStep s f u = (1 - F * s.m⁻¹) *ᵥ (f - F *ᵥ u) := by
+  constructor
+  · rw [stationarySplittingStep, Stationary.Splitting.iterationOperator,
+      ← nonsing_inv_eq_ringInverse, sub_mulVec, one_mulVec, ← mulVec_mulVec,
+      mulVec_sub F, hv, sub_sub]
+  · rw [stationarySplittingStep, mulVec_add, mulVec_mulVec, sub_mulVec, one_mulVec, sub_sub]
+
+/-- The residual after $k$ stationary steps is obtained by evaluating the normalized
+polynomial $(1-X)^k$ at the right-preconditioned operator. -/
+theorem stationarySplitting_residualPolynomial {F : Matrix ι ι 𝕜} (s : Stationary.Splitting F)
+    (f u₀ : ι → 𝕜) (k : ℕ) :
+    f - F *ᵥ ((stationarySplittingStep s f)^[k] u₀) =
+      (aeval (F * s.m⁻¹) ((1 - X : 𝕜[X]) ^ k)) *ᵥ (f - F *ᵥ u₀) := by
+  simp only [map_pow, map_sub, map_one, aeval_X]
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Function.iterate_succ_apply', pow_succ', ← mulVec_mulVec, ← ih,
+      stationarySplittingStep, mulVec_add, mulVec_mulVec, sub_mulVec, one_mulVec, sub_sub]
+
+/-- **Problem 7.6** of [elman2014finite]. Both left and right residuals are obtained
+using the same polynomial $(1-X)^k$ at their respective preconditioned matrices. -/
+theorem stationaryResidualPolynomials {F : Matrix ι ι 𝕜} (s : Stationary.Splitting F)
+    (f u₀ : ι → 𝕜) (k : ℕ) :
+    let r := f - F *ᵥ ((stationarySplittingStep s f)^[k] u₀)
+    let r₀ := f - F *ᵥ u₀
+    let p := (1 - X : 𝕜[X]) ^ k
+    p.eval 0 = 1 ∧
+      r = (aeval (F * s.m⁻¹) p) *ᵥ r₀ ∧
+      s.m⁻¹ *ᵥ r = (aeval (s.m⁻¹ * F) p) *ᵥ (s.m⁻¹ *ᵥ r₀) := by
+  intro r r₀ p
+  have hr : r = (aeval (F * s.m⁻¹) p) *ᵥ r₀ := stationarySplitting_residualPolynomial s f u₀ k
+  refine ⟨by simp [p], hr, ?_⟩
+  have hsim : F * s.m⁻¹ = s.m * (s.m⁻¹ * F) * s.m⁻¹ :=
+    (equation_7_15 F s.m s.isUnit f u₀).2.2.1
+  let e := (similarityAlgEquiv s.m s.isUnit).symm
+  have he : F * s.m⁻¹ = e (s.m⁻¹ * F) := hsim.trans (similarityAlgEquiv_symm_apply _ _ _).symm
+  rw [hr, he, aeval_algHom_apply e, similarityAlgEquiv_symm_apply,
+    mulVec_mulVec, mulVec_mulVec, Matrix.mul_assoc s.m, nonsing_inv_mul_cancel_left]
+  exact (isUnit_iff_isUnit_det _).mp s.isUnit
+
+/-- The block Jacobi, block Gauss–Seidel and block SOR splittings of §7.2.1.
+The label map groups the unknowns into blocks and orders the blocks. For line
+splittings, the labels are the line indices. -/
+noncomputable def blockSplittings {β : Type*} [LinearOrder β]
+    (π : ι → β) (F : Matrix ι ι 𝕜) (hD : IsUnit (blockDiagPart π F))
+    {ω : 𝕜} (hω : ω ≠ 0) :
+    Stationary.Splitting F × Stationary.Splitting F × Stationary.Splitting F :=
+  (blockJacobiSplitting π F hD, blockGaussSeidelSplitting π F hD, blockSORSplitting π F hD hω)
+
+/-- With $L$ the negative of the strict block-lower part, the three choices in
+Figure 7.1 use $D$, $D-L$, and $D/\omega-L$. -/
+theorem blockSplittings_m {β : Type*} [LinearOrder β]
+    (π : ι → β) (F : Matrix ι ι 𝕜) (hD : IsUnit (blockDiagPart π F))
+    {ω : 𝕜} (hω : ω ≠ 0) :
+    let split := blockSplittings π F hD hω
+    let D := blockDiagPart π F
+    let L := -blockStrictLower π F
+    split.1.m = D ∧ split.2.1.m = D - L ∧ split.2.2.m = ω⁻¹ • D - L := by
+  simp [blockSplittings, blockJacobiSplitting, blockGaussSeidelSplitting, blockSORSplitting]
+
+/-- Place even-indexed lines before odd-indexed lines, preserving their order within
+each color. The first line has index zero. -/
+noncomputable def lineRedBlackPermutation (n : ℕ) : Equiv.Perm (Fin n) := by
+  let p : Fin n → Fin n := fun i =>
+    ⟨if i.val % 2 = 0 then i.val / 2 else (n + 1) / 2 + i.val / 2, by
+      have hi := i.isLt
+      split <;> omega⟩
+  have hinj : Function.Injective p := by
+    intro i j hij
+    have hi := i.isLt
+    have hj := j.isLt
+    have h := congrArg Fin.val hij
+    dsimp only [p] at h
+    apply Fin.ext
+    split_ifs at h <;> omega
+  exact Equiv.ofBijective p ⟨hinj, Finite.injective_iff_surjective.mp hinj⟩
+
+/-- The grid numberings of Figures 7.1 and 7.3, with horizontal line index first.
+Each numbering applies to both matrix indices. Within a line the horizontal
+ordering is the same in all three cases. -/
+noncomputable def lineGridOrderings (n m : ℕ) :
+    (Fin n × Fin m ≃ Fin (n * m)) × (Fin n × Fin m ≃ Fin (n * m)) ×
+      (Fin n × Fin m ≃ Fin (n * m)) :=
+  (finProdFinEquiv,
+    (Equiv.prodCongr Fin.revPerm (Equiv.refl _)).trans finProdFinEquiv,
+    (Equiv.prodCongr (lineRedBlackPermutation n) (Equiv.refl _)).trans finProdFinEquiv)
+
+/-- **Equation (7.18)** of [elman2014finite]. The stationary error tends to zero
+from every starting error exactly when the spectral radius is below one. The
+operator norm of the error propagation gives the asymptotic rate over all errors. -/
+theorem stationarySpectralRadius (T : Matrix ι ι ℝ) :
+    ((∀ e : ι → ℝ, Filter.Tendsto (fun k : ℕ => (T ^ k) *ᵥ e) Filter.atTop (𝓝 0)) ↔
+      T.complexSpectralRadius < 1) ∧
+    Filter.Tendsto (fun k : ℕ => ‖T ^ k‖ ^ (1 / (k : ℝ))) Filter.atTop
+      (𝓝 T.complexSpectralRadius.toReal) := by
+  exact ⟨by rw [← tendsto_pow_zero_iff_forall_mulVec, tendsto_pow_iff_complexSpectralRadius_lt_one],
+    tendsto_pow_rpow_complexSpectralRadius T⟩
+
+/-- In §7.2.2 of [elman2014finite], the right-preconditioned spectrum is the image of
+the stationary spectrum by $z\mapsto 1-z$. The stationary radius bounds the
+distance to $1$ and the associated GMRES spectral minimax factor. -/
+theorem preconditionedSpectrum_disk {F : Matrix ι ι ℝ} (s : Stationary.Splitting F) :
+    let T := s.iterationOperator
+    let E := spectrum ℂ (complexify (F * s.m⁻¹))
+    let ρ := T.complexSpectralRadius.toReal
+    E = (fun z : ℂ => 1 - z) '' spectrum ℂ (complexify T) ∧
+      (∀ z ∈ E, ‖1 - z‖ ≤ ρ) ∧
+      (∀ k : ℕ, gmresSpectralMinimax E k ≤ ρ ^ k) ∧ gmresAsymptoticFactor E ≤ ρ := by
+  intro T E ρ
+  have hsim : F * s.m⁻¹ = s.m * (s.m⁻¹ * F) * s.m⁻¹ :=
+    (equation_7_15 F s.m s.isUnit 0 0).2.2.1
+  have hM := (isUnit_complexify_iff _).mpr s.isUnit
+  have hsimC : complexify (F * s.m⁻¹) =
+      (similarityAlgEquiv (complexify s.m) hM).symm (complexify (s.m⁻¹ * F)) := by
+    rw [similarityAlgEquiv_symm_apply, ← complexify_inv,
+      ← complexify_mul, ← complexify_mul, hsim]
+  have hT : s.m⁻¹ * F = (1 : ℝ) • 1 + (-1 : ℝ) • T := by
+    simpa [T, nonsing_inv_eq_ringInverse, sub_eq_add_neg] using s.one_sub_iterationOperator.symm
+  have hE : E = (fun z : ℂ => 1 - z) '' spectrum ℂ (complexify T) := by
+    dsimp only [E]
+    rw [hsimC, AlgEquiv.spectrum_eq, hT,
+      spectrum_complexify_affine T (by norm_num : (-1 : ℝ) ≠ 0)]
+    simp [sub_eq_add_neg]
+  have hρ : ∀ z ∈ E, ‖1 - z‖ ≤ ρ := by
+    rw [hE]
+    rintro _ ⟨z, hz, rfl⟩
+    have hn := ENNReal.toReal_mono (complexSpectralRadius_ne_top T)
+      (nnnorm_le_complexSpectralRadius hz)
+    simpa [ρ] using hn
+  have hb (k : ℕ) : gmresSpectralMinimax E k ≤ ρ ^ k := by
+    have hp : (1 - X : ℂ[X]).natDegree ≤ 1 := by compute_degree
+    have hp' : ((1 - X : ℂ[X]) ^ k).natDegree ≤ k := by
+      simpa only [mul_one] using natDegree_pow_le_of_le k hp
+    refine Krylov.residualMinimax_le (pow_nonneg ENNReal.toReal_nonneg k)
+      (degree_le_of_natDegree_le hp') (by simp) ?_
+    intro z hz
+    simpa only [eval_pow, eval_sub, eval_one, eval_X, norm_pow] using
+      pow_le_pow_left₀ (norm_nonneg (1 - z)) (hρ z hz) k
+  refine ⟨hE, hρ, hb, ?_⟩
+  have h₁ := (Krylov.submultiplicative_residualMinimax E).lim_le_rpow
+    (Krylov.residualMinimax_nonneg E) (n := 1) one_ne_zero
+  exact (by simpa [gmresAsymptoticFactor, Krylov.asymptoticResidualFactor, Real.rpow_one] using h₁ :
+    gmresAsymptoticFactor E ≤ gmresSpectralMinimax E 1).trans (by simpa using hb 1)
+
+/-- **Equations (7.23)–(7.25)** of [elman2014finite]. A nonzero eigenvalue
+$z$ of the left iteration matrix corresponds to the indicated eigenvalue of
+the mesh-scaled pencil, with the same eigenvector. -/
+theorem splittingEigenvalueTransform {F : Matrix ι ι 𝕜} (s : Stationary.Splitting F)
+    {h z : 𝕜} (hh : h ≠ 0) (hz : z ≠ 0) (u : ι → 𝕜) :
+    HasPencilEigenvector s.iterationOperator 1 z u ↔
+      HasPencilEigenvector F (h ^ 2 • s.n) ((1 - z) / (z * h ^ 2)) u := by
+  have hd := (isUnit_iff_isUnit_det _).mp s.isUnit
+  have hm : s.m = s.n + F := by simp [Stationary.Splitting.n]
+  rw [HasPencilEigenvector, HasPencilEigenvector, one_mulVec, s.iterationOperator_eq,
+    ← nonsing_inv_eq_ringInverse, ← mulVec_mulVec]
+  refine and_congr_right fun _ => ?_
+  have htrans : s.m⁻¹ *ᵥ (s.n *ᵥ u) = z • u ↔ s.n *ᵥ u = z • (s.m *ᵥ u) := by
+    rw [← (mulVec_injective_of_isUnit s.isUnit).eq_iff, mulVec_mulVec,
+      mul_nonsing_inv _ hd, one_mulVec, mulVec_smul]
+  rw [htrans, hm, add_mulVec, smul_mulVec, smul_smul,
+    show (1 - z) / (z * h ^ 2) * h ^ 2 = z⁻¹ * (1 - z) by field_simp]
+  constructor
+  · intro he
+    have he' : (1 - z) • (s.n *ᵥ u) = z • (F *ᵥ u) := by
+      rw [sub_smul, one_smul, sub_eq_iff_eq_add]
+      simpa only [smul_add, add_comm] using he
+    rw [mul_smul, he', inv_smul_smul₀ hz]
+  · intro he
+    rw [smul_add, he, smul_smul, ← mul_assoc, mul_inv_cancel₀ hz, one_mul, ← add_smul,
+      add_sub_cancel, one_smul]
+
+/-- The inverse eigenvalue transformation in (7.25), with $h$ nonzero and a finite,
+nonzero inverse denominator. -/
+theorem splittingEigenvalueTransform_inverse {F : Matrix ι ι 𝕜} (s : Stationary.Splitting F)
+    {h μ : 𝕜} (hh : h ≠ 0) (hμ : 1 + μ * h ^ 2 ≠ 0) (u : ι → 𝕜) :
+    HasPencilEigenvector F (h ^ 2 • s.n) μ u ↔
+      HasPencilEigenvector s.iterationOperator 1 (1 + μ * h ^ 2)⁻¹ u := by
+  rw [splittingEigenvalueTransform s hh (inv_ne_zero hμ)]
+  have he : (1 - (1 + μ * h ^ 2)⁻¹) / ((1 + μ * h ^ 2)⁻¹ * h ^ 2) = μ := by
+    field_simp
+    ring
+  rw [he]
+
+end ElmanSilvesterWathen.Chapter07

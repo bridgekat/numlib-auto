@@ -12,6 +12,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 
 /-!
@@ -36,8 +37,9 @@ Chapter 5 gives
 the continuous Poisson control problem and the data of its four reference examples.
 Chapter 6 gives coercivity and continuity definitions and the bounded weak forms for
 convection–diffusion. Chapter 7 gives GMRES residual estimates and exact-arithmetic
-GMRES, BiCG and BiCGSTAB recurrences. Chapter 9 gives block factorizations, spectral
-bounds, exact-preconditioner iteration counts, and the comparison of physical GMRES iterates.
+GMRES, BiCG and BiCGSTAB recurrences and stationary splittings. Chapter 9 gives block
+factorizations, spectral bounds, exact-preconditioner iteration counts, and the
+comparison of physical GMRES iterates.
 
 ## Contents
 
@@ -53,6 +55,7 @@ bounds, exact-preconditioner iteration counts, and the comparison of physical GM
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
+| §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
 
 ## Conventions
@@ -120,7 +123,8 @@ bounds, exact-preconditioner iteration counts, and the comparison of physical GM
   reference examples, and §§5.2–5.3, are pending.
 * **Chapter 6.** The convection boundary identity, well-posedness of the concrete
   mixed-boundary problem and the finite element results are pending.
-* **Chapter 7.** Sections 7.2–7.3 are pending.
+* **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
+  multidirectional sweep estimates, and §7.3 are pending.
 * **Chapter 8.** The steady Navier–Stokes approximation results are pending.
 * **Chapter 9.** The eigenbasis construction in Problem 9.1 and §§9.2–9.4 are pending.
 * **Chapters 10 and 11.** The unsteady and buoyancy-driven flow results are pending.

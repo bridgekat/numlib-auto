@@ -5,45 +5,27 @@ Reuse Numlib/Stationary/{Splitting,Block,Sweep,ConsistentlyOrdered}.lean, Numlib
 
 [[node]]
 id = "leftRightPreconditionedSystems"
-kind = "definition"
-source = '''
-elman2014finite, (7.15)
-'''
-desc = '''
-For invertible M, specify M⁻¹Fu=M⁻¹f and FM⁻¹y=f with y=Mu. Show system equivalence, similarity of the two coefficient matrices via M, and preservation of the original residual by right preconditioning. The left residual is M⁻¹r.
-'''
+source = 'elman2014finite, (7.15)'
+
+[[node]]
+id = "equation_7_15"
+source = 'elman2014finite, (7.15)'
 
 [[node]]
 id = "stationarySplittingStep"
-kind = "definition"
-source = '''
-elman2014finite, (7.16)–(7.17)
-'''
-desc = '''
-For F=M−R with M invertible, define u⁺=M⁻¹(Ru+f)=u+M⁻¹(f−Fu). Error propagates by T=M⁻¹R and residual by I−FM⁻¹. Interpret as Richardson on the left-preconditioned system.
-'''
+source = 'elman2014finite, (7.16)–(7.17)'
+
+[[node]]
+id = "stationarySplitting_propagation"
+source = 'elman2014finite, (7.16)–(7.17)'
 
 [[node]]
 id = "blockSplittings"
-kind = "definition"
-source = '''
-elman2014finite, §7.2.1, Figure 7.1
-'''
-desc = '''
-Define F=D−L−U by an ordered partition of DOFs into points or lines. Use M=D, D−L, or D/ω−L for block Jacobi, Gauss–Seidel or SOR, with invertible diagonal blocks and ω≠0. On the uniform square use horizontal lines and lexicographic ordering.
-'''
-deps = ["stationarySplittingStep"]
+source = 'elman2014finite, §7.2.1, Figure 7.1'
 
 [[node]]
 id = "stationarySpectralRadius"
-kind = "theorem"
-source = '''
-elman2014finite, (7.18) and preceding discussion
-'''
-desc = '''
-In finite dimensions convergence for every initial error is equivalent to ρ(T)<1, and lim_{s→∞}‖T^s‖^(1/s)=ρ(T) for a matrix operator norm. Track that an individual starting error may see a smaller active spectral radius.
-'''
-deps = ["stationarySplittingStep"]
+source = 'elman2014finite, (7.18) and preceding discussion'
 
 [[node]]
 id = "blockGaussSeidel_spectralRadius_eq_sq"
@@ -91,14 +73,11 @@ deps = ["verticalQ1JacobiEigenvalues"]
 
 [[node]]
 id = "splittingEigenvalueTransform"
-kind = "theorem"
-source = '''
-elman2014finite, (7.23)–(7.25)
-'''
-desc = '''
-For F=M−R, the nonzero eigenvalues λ of M⁻¹R correspond to eigenpairs of the discrete pencil F u=μ_h h²R u with μ_h=(1−λ)/(λh²), and λ=1/(1+μ_h h²) for 1+μ_h h²≠0.
-'''
-deps = ["stationarySplittingStep"]
+source = 'elman2014finite, (7.23)–(7.25)'
+
+[[node]]
+id = "splittingEigenvalueTransform_inverse"
+source = 'elman2014finite, (7.25)'
 
 [[node]]
 id = "IsWeakMultiplication"
@@ -212,14 +191,7 @@ deps = ["theorem_7_5", "theorem_7_7"]
 
 [[node]]
 id = "stationaryResidualPolynomials"
-kind = "theorem"
-source = '''
-elman2014finite, Problem 7.6
-'''
-desc = '''
-The two residual representations are r_k=(I−FM⁻¹)^k r₀ and M⁻¹r_k=(I−M⁻¹F)^k M⁻¹r₀. Both use p_k(z)=(1−z)^k with p_k(0)=1. In Krylov residual minimization the two norms differ and the minimizing polynomials can differ.
-'''
-deps = ["leftRightPreconditionedSystems", "stationarySplittingStep"]
+source = 'elman2014finite, Problem 7.6'
 
 [[node]]
 id = "verticalSDJacobi_spectralRadius_bound"
@@ -234,22 +206,8 @@ deps = ["verticalQ1JacobiEigenvalues"]
 
 [[node]]
 id = "preconditionedSpectrum_disk"
-kind = "theorem"
-source = '''
-elman2014finite, §7.2.2 before (7.18)
-'''
-desc = '''
-For F=M−R with M invertible, spec(FM⁻¹)=1−spec(RM⁻¹)=1−spec(M⁻¹R), so it lies in the disk centered at 1 of radius ρ(M⁻¹R). For radius below 1, p_k(z)=(1−z)^k gives the associated asymptotic spectral minimax bound for diagonalizable preconditioned GMRES, using the Chapter 7 GMRES polynomial argument.
-'''
-deps = ["leftRightPreconditionedSystems", "stationarySpectralRadius", "gmresAsymptoticFactor"]
+source = 'elman2014finite, §7.2.2 before (7.18)'
 
 [[node]]
 id = "lineGridOrderings"
-kind = "definition"
-source = '''
-elman2014finite, §7.2.1 and Figures 7.1, 7.3
-'''
-desc = '''
-Define natural, reversed and line red-black permutations for horizontal slices. The red-black order places one parity of line indices first and preserves the ordering within each color. Reuse the same index equivalence for both rows and columns.
-'''
-deps = ["blockSplittings"]
+source = 'elman2014finite, §7.2.1 and Figures 7.1, 7.3'
