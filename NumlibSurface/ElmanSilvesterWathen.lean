@@ -35,6 +35,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
 
 /-!
@@ -95,6 +96,8 @@ Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped refer
 The temporal discretization defines the split stages, proves continuous and midpoint
 energy balances under convection cancellation, and gives the endpoint trapezoidal,
 AB2 predictor, and step-size formulas.
+The fully discrete Oseen step gives the mass and lift contributions, the saddle
+factorization, and small-step Schur limits for exact and modeled pressure blocks.
 Chapter 11 gives the dimensional and scaled Boussinesq equations, rectangular
 cavity data, the vertical conductive profile, and the obstruction to a motionless
 laterally heated equilibrium.
@@ -136,6 +139,7 @@ laterally heated equilibrium.
 | §9.4 Nonlinear iteration | `Chapter09.Section04` | Inexact Newton and relaxation |
 | §10.1 Reference problems | `Chapter10.Section01` | Unsteady models, ramps, circulation |
 | §10.2 Temporal discretization | `Chapter10.Section02` | Split stages, energy, and TR–AB2 |
+| §10.3 Iterative solvers | `Chapter10.Section03` | Oseen blocks and mass limits |
 | §11.1 Reference problems | `Chapter11.Section01` | Boussinesq scaling and cavity profiles |
 
 ## Conventions
@@ -240,6 +244,9 @@ laterally heated equilibrium.
   differ by one quarter of the convection pairing of the two endpoint differences.
 * **Equation (10.37)** (reading). The step-size formula and retry threshold use a
   strictly positive error estimate. The source supplies no zero-error controller branch.
+* **Section 10.3** (reading). The exact small-step LSC identity uses the full
+  velocity mass metric. A diagonal metric gives a comparison under mass
+  equivalence assumptions.
 * **Example 11.1.2** (reading). The reference uses the benchmark coordinates
   $(0,4)\times(0,1)$ and the reported nondimensional coefficients.
 

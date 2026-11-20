@@ -1,78 +1,146 @@
 namespace = "ElmanSilvesterWathen.Chapter10"
-desc = '''
-Assemble into real Matrix.fromBlocks with Chapter 8 mass, stiffness, convection and signed
-divergence definitions, and use Chapter 9's PCD/LSC choices. Numlib/LinearAlgebra/Matrix/SaddlePoint
-has Matrix.isUnit_fromBlocks_transpose_neg_of_hermitianPart. Numlib/Preconditioner/BlockSaddle
-has the ideal right-preconditioned triangular identity. Numlib/Krylov/Preconditioned supplies
-residual relations. Algebraic pressure invertibility needs a rank condition in addition to
-inflow/outflow geometry, and nonsingularity also needs coercivity on the constraint kernel.
-Figure 10.11 and IFISS histories are computational observations.
-'''
 
 [[node]]
 id = 'unsteadyOseenGalerkinCoordinates'
-kind = 'definition'
 source = 'elman2014finite, §10.3, expansion preceding (10.39)'
-desc = '''Use d copies of the scalar homogeneous velocity basis φ_i and scalar pressure basis ψ_j, adding the prescribed increment lift when Γ_D has nonzero data. The coefficient vector αᵘ concatenates components and αᵖ is the pressure expansion. The displayed d index is the increment for the n→n+1 step.'''
 
 [[node]]
 id = 'equation_10_40'
-kind = 'definition'
 source = 'elman2014finite, equation (10.40)'
-desc = '''The velocity block F_ν^{n+1}=2𝐐+νk𝐀+k𝐍(w_hⁿ⁺¹), with block-diagonal component copies of scalar mass, stiffness and convection matrices.'''
-deps = ["unsteadyOseenGalerkinCoordinates"]
 
 [[node]]
 id = 'equation_10_41'
-kind = 'definition'
 source = 'elman2014finite, equation (10.41)'
-desc = '''For the text’s divergence residual convention the pressure load is g_j^{u,n}=−(ψ_j,div u_hⁿ)/k prior to lift and row-sign adjustments. If B_{ji}=−(ψ_j,div φ_i) to pair with the printed +Bᵀ and weak −(p,div v), use the negative of the displayed load for that row. Include the known boundary-lift contribution in either convention.'''
-deps = ["equation_10_35"]
 
 [[node]]
 id = 'equation_10_39'
-kind = 'theorem'
 source = 'elman2014finite, equation (10.39)'
-desc = '''Galerkin of the velocity increment and divergence relation gives [[F_ν^{n+1},Bᵀ],[B,0]] [αᵘ;αᵖ]=[f^{u,n};g^{u,n}]. Divide the divergence equation by k and fix the common sign of B and the pressure load as in the (10.41) note. Include nonzero increment lifts in both loads.'''
-deps = ["equation_10_34", "equation_10_35", "equation_10_40", "equation_10_41"]
 
 [[node]]
 id = 'unsteady_oseen_nonsingular'
-kind = 'theorem'
 source = 'elman2014finite, §10.3, after (10.39)'
-desc = '''For a stable inflow/outflow pair with B full row rank and F positive on ker B in quadratic form, the Oseen block system is nonsingular. For instance coercivity follows from strictly positive mass and nonnegative diffusion and skew or nonnegative convection. Boundary type alone does not give discrete full rank.'''
-deps = ["equation_10_39"]
 
 [[node]]
 id = 'tr_recovers_discrete_mass'
-kind = 'theorem'
 source = 'elman2014finite, §10.3, discussion after (10.41) and footnote 8'
-desc = '''Use the full old divergence residual in the next increment equation to recover (div uⁿ⁺¹,q)=0. A midpoint average of two full solenoidal fields is itself solenoidal, but the arithmetic mean of nonaffine ramp traces may differ from the prescribed midpoint trace. A later reset of boundary coefficients can generate a residual; the example is not a general loss of solenoidality under averaging alone.'''
-deps = ["equation_10_35", "equation_10_38", "equation_10_41"]
 
 [[node]]
 id = 'unsteadyOseenPressurePreconditioner'
-kind = 'definition'
 source = 'elman2014finite, §10.3, PCD and LSC discussion after (10.41)'
-desc = '''Use right-block GMRES preconditioning from Chapter 9 with Schur S=B F⁻¹Bᵀ. For the given inflow/outflow PCD choice take A_p=B T⁻¹Bᵀ with T=diag(Q), and use pressure-convection operator F_p with Robin inflow and Dirichlet outflow per (9.37). Also instantiate the Chapter 9 LSC formula on this F.'''
 
 [[node]]
 id = 'small_step_oseen_schur'
-kind = 'theorem'
 source = 'elman2014finite, §10.3, first bullet after (10.41)'
-desc = '''For invertible Q and fixed matrices, k→0 gives B(2Q+νkA+kN)⁻¹Bᵀ→½BQ⁻¹Bᵀ; allow varying N if kN→0. Under the PCD mass limit F_p→2Q_p the approximate Schur block tends to ½A_p. If mT≼Q≼MT for positive mesh-uniform m,M, the two limiting blocks are spectrally equivalent on the pressure quotient, with exact equality for T=Q.'''
-deps = ["equation_10_40", "unsteadyOseenPressurePreconditioner"]
 
 [[node]]
 id = 'unsteady_ap_posDef'
-kind = 'theorem'
 source = 'elman2014finite, §10.3, second bullet after (10.41)'
-desc = '''For SPD T and B full row rank, A_p=B T⁻¹Bᵀ is SPD; for an enclosed stable pair its kernel equals ker Bᵀ. The pressure mass-diagonal construction reuses the standard Schur algebra.'''
-deps = ["unsteadyOseenPressurePreconditioner"]
 
 [[node]]
 id = 'small_step_lsc_schur'
-kind = 'theorem'
 source = 'elman2014finite, §10.3, paragraph after the PCD bullets'
-desc = '''On a pressure space where W=BT⁻¹Bᵀ is invertible, LSC is W(BT⁻¹FT⁻¹Bᵀ)⁻¹W by (9.45). For T=Q and F→2Q, this tends to W/2, the exact limiting Schur operator. Derive from continuity of matrix inversion and the pressure Gram rank assumption.'''
-deps = ["small_step_oseen_schur"]
+
+[[node]]
+id = 'unsteadyVelocityMass_quadratic'
+source = 'elman2014finite, equation (10.40)'
+
+[[node]]
+id = 'unsteadyVelocityMass_posDef'
+source = 'elman2014finite, equation (10.40)'
+
+[[node]]
+id = 'unsteadyOseenVelocityBlock_fullVelocity'
+source = 'elman2014finite, equations (10.32), (10.34) and (10.40)'
+
+[[node]]
+id = 'unsteadyOseen_step_trace'
+source = 'elman2014finite, equations (10.34)–(10.36)'
+
+[[node]]
+id = 'tr_midpoint_discrete_mass'
+source = 'elman2014finite, §10.3, footnote 8'
+
+[[node]]
+id = 'unsteadyOseenVelocityBlock_quadratic_pos'
+source = 'elman2014finite, §10.3, following (10.40)'
+
+[[node]]
+id = 'unsteadyOseen_blockLU'
+source = 'elman2014finite, §10.3, using §9.1'
+
+[[node]]
+id = 'unsteadyOseen_ideal_rightPreconditioned'
+source = 'elman2014finite, §10.3, using §9.1'
+
+[[node]]
+id = 'unsteadyOseen_rightPreconditioned'
+source = 'elman2014finite, §10.3, using (9.7)–(9.8)'
+
+[[node]]
+id = 'unsteadyOseenSchur_stepScaling'
+source = 'elman2014finite, equations (10.32) and (10.40)'
+
+[[node]]
+id = 'unsteadyMassDiagonal_posDef'
+source = 'elman2014finite, §10.3, second PCD bullet'
+
+[[node]]
+id = 'unsteady_ap_mulVec_eq_zero_iff'
+source = 'elman2014finite, §10.3, second PCD bullet'
+
+[[node]]
+id = 'small_step_oseen_schur_of_tendsto'
+source = 'elman2014finite, §10.3, first PCD bullet'
+
+[[node]]
+id = 'small_step_pcd_schur'
+source = 'elman2014finite, §10.3, first PCD bullet'
+
+[[node]]
+id = 'unsteadyPressureGram_massComparison'
+source = 'elman2014finite, §10.3, first PCD bullet'
+
+[[node]]
+id = 'unsteadyOseenComponentBlocks'
+kind = 'theorem'
+source = 'elman2014finite, equation (10.40)'
+desc = '''
+For the product basis, identify the repeated scalar mass, stiffness, and
+frozen convection blocks of the velocity matrix. The current assembly works
+with any conforming velocity basis and proves the vector mass is positive.
+'''
+deps = ["equation_10_39", "unsteadyVelocityMass_quadratic"]
+
+[[node]]
+id = 'unsteadyOseenPreconditionerGeometry'
+kind = 'theorem'
+source = 'elman2014finite, §10.3, after (10.41) and Figure 10.11'
+desc = '''
+Prove discrete rank or identify the pressure gauge for specified element
+pairs and boundary geometries. Justify the PCD pressure operator with Robin
+inflow and Dirichlet outflow in those geometries. Supply mesh-uniform velocity
+mass comparisons and any wind or step bounds needed for quantitative
+stability. Figure 10.11 and the IFISS iteration counts are numerical results.
+'''
+deps = ["unsteady_oseen_nonsingular", "unsteadyOseenPressurePreconditioner",
+        "unsteady_ap_posDef", "unsteadyPressureGram_massComparison", "small_step_lsc_schur"]
+
+
+[[node]]
+id = 'boundaryRamp_midpoint_strict'
+source = 'elman2014finite, §10.3, footnote 8'
+
+[[node]]
+id = 'IsUnsteadyOseenGalerkin.of_endpointTR'
+source = 'elman2014finite, (10.32)–(10.35) and (10.39)'
+
+[[node]]
+id = 'tr_trace_reset_divergence_iff'
+source = 'elman2014finite, §10.3, footnote 8'
+
+[[node]]
+id = 'tr_averaged_boundary_trace'
+kind = 'theorem'
+desc = """Identify the averaged trace of two accepted velocity steps under the spatial trace map for the ramped boundary data in the reference computations. Use the strict scalar ramp gap where the prescribed boundary profile is nonzero. Determine whether the chosen discrete trace lift preserves the pressure constraint through the reset and relate the ensuing evolution to the next TR step."""
+source = 'elman2014finite, §10.3, footnote 8'
+deps = ['boundaryRamp_midpoint_strict', 'tr_trace_reset_divergence_iff']
