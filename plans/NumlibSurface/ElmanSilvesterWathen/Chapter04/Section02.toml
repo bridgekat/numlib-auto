@@ -134,13 +134,8 @@ id = 'theorem_4_14'
 source = 'elman2014finite, Theorem 4.14, (4.50)–(4.54)'
 
 [[node]]
-id = 'stokesMinRes_iterationScaling'
-kind = 'theorem'
-desc = '''
-Residual norms are nonincreasing and the bound at each even step also bounds the next odd step. Fixed h-uniform positive endpoints give uniform iteration counts for fixed tolerance. When a,d remain comparable to 1, c is comparable to δ and b to √δ, the contraction factor in (4.54) equals 1−Θ(δ^{3/4}) and a sufficient number k of iteration pairs is O(δ^{−3/4} log(2/ε)). Use k≥log(2/ε)/log((1+s)/(1−s)) with s=√(bc/ad). The printed δ^{−3/2} asymptotic in (4.55) conflicts with (4.54) and its preceding exponent. With only upper bounds on b,c one cannot infer the two-sided scaling.
-'''
-deps = ["theorem_4_14"]
-source = 'elman2014finite, §4.2.4, after (4.54), (4.55)'
+id = 'stokesMinRes_twoInterval_exactBound'
+source = 'elman2014finite, Theorem 4.14, attained factor for (4.52)'
 
 [[node]]
 id = 'stokesPressureMassPreconditioner_gaugedIntervals'

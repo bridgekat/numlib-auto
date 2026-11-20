@@ -42,6 +42,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.TriangularPressureMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.ChebyshevPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.PressurePCG
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TwoIntervalMinimax
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.MinresIterationScaling
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section03
@@ -136,7 +137,9 @@ Chapter 4 gives the Uzawa pressure iteration, the weighted MINRES recurrence
 and residual optimality through termination, the natural Stokes error norm,
 and spectra of the ideal Schur and pressure-mass preconditioned systems. For enclosed
 flow, the nonzero pressure-mass spectrum obeys the stabilized gap estimates, and
-compatible singular systems admit the two-interval MINRES bound.
+compatible singular systems admit the exact two-interval Chebyshev bound.
+The logarithmic MINRES pair budget is uniform for fixed spectral endpoints and
+has the corrected $\delta^{-3/4}$ dependence under the inner endpoint comparisons.
 Chapter 5 gives the continuous Poisson control problem, its four reference examples,
 the weak optimality characterization, and the full and reduced Galerkin systems.
 The shared-basis Schur analysis gives a mesh-uniform inf–sup lower bound under
@@ -216,6 +219,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
 | §4.1 Preconditioned MINRES | `Chapter04.Section01` | Weighted residuals and Uzawa |
 | §4.2 Preconditioning | `Chapter04.Section02`, `Chapter04.StokesStationary`, `Chapter04.StokesPenalty`, `Chapter04.StokesErrorNorm`, `Chapter04.TriangularPressureMass`, `Chapter04.ChebyshevPressure`, `Chapter04.PressurePCG`, `Chapter04.TwoIntervalMinimax` | Schur bounds, error norms, pressure mass, and MINRES |
+| §4.2.4 MINRES convergence | `Chapter04.MinresIterationScaling` | Residual tolerances |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §5.2 Optimization and discretization | `Chapter05.Section02` | Galerkin KKT system and reduction |
 | §5.3 Preconditioning | `Chapter05.Section03` | Ideal MINRES, Richardson, and matched Schur bounds |
@@ -406,8 +410,8 @@ GMRES bound for exact invertible block preconditioning.
   corner results, concrete mesh-pair stability, geometric rates,
   stabilized consistency, and coupled residual estimates are pending.
 * **Chapter 4.** Geometric stability and stabilization constants for concrete mixed
-  families, practical multigrid and inexact blocks, and the exact two-interval minimax
-  result remain pending.
+  families, practical multigrid and inexact blocks, and the extension to a singleton
+  spectral interval remain pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,
   the concrete planar nodal Rayleigh estimate, the Neumann variants, and quantitative
   bounds for a concrete inexact multigrid realization of the preconditioners are pending.

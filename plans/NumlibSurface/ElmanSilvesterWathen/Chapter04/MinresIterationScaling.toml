@@ -1,0 +1,45 @@
+namespace = "ElmanSilvesterWathen.Chapter04"
+
+[[node]]
+id = 'minresIntervalGap'
+source = 'elman2014finite, (4.54), normalized endpoint product ratio'
+
+[[node]]
+id = 'minresLogPairThreshold'
+source = 'elman2014finite, (4.55), logarithmic threshold'
+
+[[node]]
+id = 'minresIntervalPairBudget'
+source = 'elman2014finite, (4.55), integer pair budget'
+
+[[node]]
+id = 'minres_logPairThreshold_iff'
+source = 'elman2014finite, (4.54)–(4.55), tolerance for the geometric majorant'
+
+[[node]]
+id = 'minres_intervalGap_comparable'
+source = 'elman2014finite, §4.2.4, endpoint scaling after (4.54)'
+
+[[node]]
+id = 'minres_contractionGap_comparable'
+source = 'elman2014finite, (4.54), two-sided contraction scale'
+
+[[node]]
+id = 'minres_logPairThreshold_comparable'
+source = 'elman2014finite, (4.55), corrected two-sided logarithmic scale'
+
+[[node]]
+id = 'stokesMinRes_residual_antitone'
+source = 'elman2014finite, §4.2.4, monotonicity after (4.54)'
+
+[[node]]
+id = 'stokesMinRes_le_of_logPairThreshold'
+source = 'elman2014finite, (4.54)–(4.55), weighted residual tolerance'
+
+[[node]]
+id = 'stokesMinRes_fixedIntervalBudget'
+source = 'elman2014finite, §4.2.4, fixed endpoints after (4.54)'
+
+[[node]]
+id = 'stokesMinRes_iterationScaling'
+source = 'elman2014finite, (4.55), corrected sufficient pair budget'

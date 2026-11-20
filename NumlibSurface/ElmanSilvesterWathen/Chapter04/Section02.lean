@@ -14,6 +14,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesStationary
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.ChebyshevPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.PressurePCG
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.TwoIntervalMinimax
 
 /-!
 # Elman, Silvester and Wathen, Section 4.2: Preconditioning
@@ -58,6 +59,8 @@ separate velocity and pressure solves.
 * Theorem 4.7 and Corollary 4.8 give the general block-preconditioned spectral intervals.
   `stokesPressureMassPreconditioner_gaugedIntervals` gives the sharper exact-block intervals.
 * Theorem 4.14 gives the two-interval MINRES bound, including consistent singular systems.
+  The exact polynomial factor and its iteration budgets are developed here and in
+  `ElmanSilvesterWathen.Chapter04.MinresIterationScaling`.
 
 ## Deviations from the source
 
@@ -70,7 +73,7 @@ separate velocity and pressure solves.
 * The finite element hypotheses ensuring mesh-uniform constants for specific families,
   pressure geometry, and reconstruction of the natural error norm.
 * Multigrid and element mass comparisons, the residual/error norm equivalence,
-  and the detailed iteration scaling and polynomial optimality results.
+  and the extension of the matrix bound to a singleton spectral interval.
 
 -/
 
@@ -1284,28 +1287,27 @@ theorem stokesSchur_velocityPressure_equivalence {A : Matrix n n ℝ} {Q : Matri
   exact ⟨fun hp μ hμ hn => hp μ ((stokesSchur_pencilSpectrum_nonzero_iff hA hQ B hn).2 hμ) hn,
     fun hv μ hμ hn => hv μ ((stokesSchur_pencilSpectrum_nonzero_iff hA hQ B hn).1 hμ) hn⟩
 
-/-- **Theorem 4.14** of [elman2014finite]. Two intervals of equal length
-enclosing the nonzero spectrum give the even-step weighted MINRES bound.
-A singular system requires consistency. The interval endpoints can be fixed
-for a matrix family whenever the spectral bounds hold uniformly. -/
-theorem theorem_4_14 {i : Type*} [Fintype i] [DecidableEq i]
+/-- **Theorem 4.14** of [elman2014finite], with the attained interval
+polynomial factor $2ρ^k/(1+ρ^{2k})$. Any iterate whose degree budget is at
+least $2k$ can use this competitor. A singular system requires consistency. -/
+theorem stokesMinRes_twoInterval_exactBound {i : Type*} [Fintype i] [DecidableEq i]
     {K M : Matrix i i ℝ} (hK : K.IsHermitian) (hM : M.PosDef)
     {a b c d : ℝ} (hb : 0 < b) (hab : b < a) (hc : 0 < c) (hcd : c < d)
     (hlen : a - b = d - c)
     (hspec : ∀ μ ∈ pencilSpectrum K M, μ ≠ 0 → μ ∈ Set.Icc (-a) (-b) ∪ Set.Icc c d)
-    {rhs x₀ x : EuclideanSpace ℝ i} {k : ℕ}
+    {rhs x₀ x : EuclideanSpace ℝ i} {k j : ℕ} (hkj : 2 * k ≤ j)
     (hcons : 0 ∈ pencilSpectrum K M → ∃ y, L K y = rhs)
-    (hx : preconditionedStokesMinRes K hM rhs x₀ (2 * k) x) :
+    (hx : preconditionedStokesMinRes K hM rhs x₀ j x) :
+    let ρ := (Real.sqrt (a * d) - Real.sqrt (b * c)) /
+      (Real.sqrt (a * d) + Real.sqrt (b * c))
     energyNorm (L M) (L M⁻¹ (rhs - L K x)) ≤
-      2 * ((Real.sqrt (a * d) - Real.sqrt (b * c)) /
-        (Real.sqrt (a * d) + Real.sqrt (b * c))) ^ k *
-        energyNorm (L M) (L M⁻¹ (rhs - L K x₀)) := by
+      (2 * ρ ^ k / (1 + ρ ^ (2 * k))) * energyNorm (L M) (L M⁻¹ (rhs - L K x₀)) := by
+  intro ρ
   let P := hM.isPreconditioner_toEuclideanLin
   let A := L M⁻¹ ∘ₗ L K
   let T := P.energyEnd A
   let r₀ := P.toEnergy (L M⁻¹ rhs) - T (P.toEnergy x₀)
-  let rate := 2 * ((Real.sqrt (a * d) - Real.sqrt (b * c)) /
-    (Real.sqrt (a * d) + Real.sqrt (b * c))) ^ k
+  let rate := 2 * ρ ^ k / (1 + ρ ^ (2 * k))
   have hK' := isSymmetric_toEuclideanLin_iff.mpr hK
   have hT : T.IsSymmetric := by
     intro v w
@@ -1327,15 +1329,21 @@ theorem theorem_4_14 {i : Type*} [Fintype i] [DecidableEq i]
   have hd : 0 < d := hc.trans hcd
   have hprod : b * c ≤ a * d :=
     (mul_le_mul_of_nonneg_right hab.le hc.le).trans (mul_le_mul_of_nonneg_left hcd.le ha.le)
-  have hrate : 0 ≤ rate :=
-    mul_nonneg (by norm_num) (pow_nonneg
-      (div_nonneg (sub_nonneg.mpr (Real.sqrt_le_sqrt hprod)) (by positivity)) _)
-  obtain ⟨p, hp, hp₀, hpb⟩ := Polynomial.Chebyshev.exists_eval_zero_eq_one_abs_le_of_union_Icc
-    (show -a < -b by linarith) (show -b < 0 by linarith) hc hcd (by linarith) k
+  have hρ : 0 ≤ ρ := div_nonneg (sub_nonneg.mpr (Real.sqrt_le_sqrt hprod)) (by positivity)
+  have hrate : 0 ≤ rate := by dsimp [rate]; positivity
+  let p := minresTwoIntervalPolynomial a b c d k
+  have hp : p.degree ≤ j := degree_le_of_natDegree_le
+    ((minresTwoIntervalPolynomial_natDegree hb hab hc hcd k).le.trans hkj)
+  have hp₀ : p.eval 0 = 1 := minresTwoIntervalPolynomial_eval_zero hb hab hc hcd k
+  have hbdd : BddAbove ((fun t => |p.eval t|) '' (Set.Icc (-a) (-b) ∪ Set.Icc c d)) :=
+    ((isCompact_Icc.union isCompact_Icc).image p.continuous.abs).bddAbove
   have hpb' {μ : ℝ} (hμ : Module.End.HasEigenvalue T μ) (hn : μ ≠ 0) : ‖p.eval μ‖ ≤ rate := by
-    have hh := hpb μ (hspec μ (hspecT hμ) hn)
-    simpa only [rate, neg_mul, abs_neg, abs_of_pos (mul_pos ha hd),
-      abs_of_pos (mul_pos hb hc), Real.norm_eq_abs] using hh
+    have h := le_csSup hbdd
+      (Set.mem_image_of_mem (fun t => |p.eval t|) (hspec μ (hspecT hμ) hn))
+    calc
+      ‖p.eval μ‖ = |p.eval μ| := Real.norm_eq_abs _
+      _ ≤ minresTwoIntervalUniformError a b c d p := h
+      _ = rate := minresTwoIntervalPolynomial_uniformError_ratio hb hab hc hcd hlen k
   have hbound : ‖aeval T p r₀‖ ≤ rate * ‖r₀‖ := by
     by_cases h0 : 0 ∈ pencilSpectrum K M
     · obtain ⟨y, hy⟩ := hcons h0
@@ -1346,7 +1354,7 @@ theorem theorem_4_14 {i : Type*} [Fintype i] [DecidableEq i]
     · exact hT.norm_aeval_apply_le p (fun μ hμ =>
         hpb' hμ (fun hz => h0 (hz ▸ hspecT hμ))) _
   change Krylov.IsMinResidualIterate T (P.toEnergy (L M⁻¹ rhs)) (P.toEnergy x₀)
-    (2 * k) (P.toEnergy x) at hx
+    j (P.toEnergy x) at hx
   have hresult := (hx.norm_residual_le_norm_aeval p hp hp₀).trans hbound
   have hres (y : EuclideanSpace ℝ i) :
       P.toEnergy (L M⁻¹ rhs) - T (P.toEnergy y) = P.toEnergy (L M⁻¹ (rhs - L K y)) := by
@@ -1354,6 +1362,34 @@ theorem theorem_4_14 {i : Type*} [Fintype i] [DecidableEq i]
   change _ ≤ rate * ‖P.toEnergy (L M⁻¹ rhs) - T (P.toEnergy x₀)‖ at hresult
   rw [hres x, hres x₀] at hresult
   simpa only [rate, WithEnergy.norm_equiv] using hresult
+
+/-- **Theorem 4.14** of [elman2014finite]. Two intervals of equal length
+enclosing the nonzero spectrum give the even-step weighted MINRES bound.
+A singular system requires consistency. The interval endpoints can be fixed
+for a matrix family whenever the spectral bounds hold uniformly. -/
+theorem theorem_4_14 {i : Type*} [Fintype i] [DecidableEq i]
+    {K M : Matrix i i ℝ} (hK : K.IsHermitian) (hM : M.PosDef)
+    {a b c d : ℝ} (hb : 0 < b) (hab : b < a) (hc : 0 < c) (hcd : c < d)
+    (hlen : a - b = d - c)
+    (hspec : ∀ μ ∈ pencilSpectrum K M, μ ≠ 0 → μ ∈ Set.Icc (-a) (-b) ∪ Set.Icc c d)
+    {rhs x₀ x : EuclideanSpace ℝ i} {k : ℕ}
+    (hcons : 0 ∈ pencilSpectrum K M → ∃ y, L K y = rhs)
+    (hx : preconditionedStokesMinRes K hM rhs x₀ (2 * k) x) :
+    energyNorm (L M) (L M⁻¹ (rhs - L K x)) ≤
+      2 * ((Real.sqrt (a * d) - Real.sqrt (b * c)) /
+        (Real.sqrt (a * d) + Real.sqrt (b * c))) ^ k *
+        energyNorm (L M) (L M⁻¹ (rhs - L K x₀)) := by
+  let ρ := (Real.sqrt (a * d) - Real.sqrt (b * c)) /
+    (Real.sqrt (a * d) + Real.sqrt (b * c))
+  have hprod : b * c ≤ a * d :=
+    (mul_le_mul_of_nonneg_right hab.le hc.le).trans
+      (mul_le_mul_of_nonneg_left hcd.le (hb.trans hab).le)
+  have hρ : 0 ≤ ρ := div_nonneg (sub_nonneg.mpr (Real.sqrt_le_sqrt hprod)) (by positivity)
+  have hden : 1 ≤ 1 + ρ ^ (2 * k) := le_add_of_nonneg_right (pow_nonneg hρ _)
+  have hrate : (2 * ρ ^ k) / (1 + ρ ^ (2 * k)) ≤ 2 * ρ ^ k :=
+    div_le_self (by positivity) hden
+  exact (stokesMinRes_twoInterval_exactBound hK hM hb hab hc hcd hlen hspec le_rfl hcons hx).trans
+    (mul_le_mul_of_nonneg_right hrate (energyNorm_nonneg _ _))
 
 /-- A fixed pressure Schur gap and upper bound give an iteration budget
 depending only on those constants and the tolerance. Quantifying the matrices
