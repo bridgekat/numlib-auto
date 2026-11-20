@@ -158,7 +158,7 @@ GMRES bound for exact invertible block preconditioning.
 | §5.3 Preconditioning | `Chapter05.Section03` | Ideal MINRES, Richardson, and matched Schur bounds |
 | §6.1 Reference problems | `Chapter06.Section01` | Nondimensionalization and exact layers |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
-| §6.3 Streamline diffusion | `Chapter06.Section03` | Broken residual and stability |
+| §6.3 Streamline diffusion | `Chapter06.Section03` | Interval bubbles and stabilized stencils |
 | §6.4 Theory of errors | `Chapter06.Section04` | Cell residuals and local estimators |
 | §6.5 Matrix properties | `Chapter06.Section05` | Stencils, sine modes and oscillation |
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
@@ -264,6 +264,8 @@ GMRES bound for exact invertible block preconditioning.
   in (6.65). Constant data on rectangular $Q_1$ cells can still produce oscillation.
 * **Section 6.5** (correction). The Neumann load uses the viscosity factor from (6.15).
   At small mesh Péclet number a high Q₁ mode can have two negative roots.
+* **Problem 6.1** (correction). The blow-up of the interval bubble derivative is at
+  $x=L$. The printed $x=1$ is the outflow on the unit interval.
 * **Algorithm 7.1** (reading). An exact Hessenberg least-squares minimizer specifies the
   iterate, and its coordinates solve the Givens triangular system. A zero Arnoldi
   remainder can report breakdown on a singular system.
@@ -332,8 +334,8 @@ GMRES bound for exact invertible block preconditioning.
   layer widths, and the stream-function existence and level parametrization are pending.
   The convection boundary identity, well-posedness of the concrete
   mixed-boundary problem, global residual identity, and mesh-wide error estimates are pending.
-  Section 6.3 still needs bubble elimination, concrete mesh inverse constants, the
-  interval bubble calculations and the discrete-to-stencil link.
+  Section 6.3 still needs concrete mesh inverse constants, the global bubble space,
+  mesh condensation, and higher-dimensional bubble positivity.
   Section 6.5 still needs the conforming assembly bridge and general transformed boundary load.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
   multidirectional sweep estimates, concrete streamline mesh hierarchies, and geometric

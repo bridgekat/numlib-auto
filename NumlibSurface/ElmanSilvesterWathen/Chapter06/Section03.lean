@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
 import Numlib.Variational.AdvectionDiffusion
 
@@ -12,7 +13,10 @@ import Numlib.Variational.AdvectionDiffusion
 Section 6.3 of [elman2014finite] adds an elementwise strong residual pairing to the
 conforming Galerkin equations. The cellwise Laplacians come from compatible $H^2$
 restrictions. The low-order stability result and the higher-order absorption estimate
-apply to the affine discrete problem on its homogeneous test space.
+apply to the affine discrete problem on its homogeneous test space. On an interval
+the unit-load bubble solves the zero-trace weak problem, and eliminating the local
+correction produces the exact coth weight. The uniform piecewise affine stencil
+has the centered recurrence at the effective viscosity.
 
 ## Deviations from the source
 
@@ -21,12 +25,17 @@ apply to the affine discrete problem on its homogeneous test space.
 * **Equations (6.29)–(6.35)** (reading). Constant source and wind give a constant
   residual for affine shapes. A rectangular $Q_1$ directional derivative can vary,
   as shown by the counterexample to Remark 6.10.
+* **Problem 6.1** (correction). The derivative diverges at the outflow $x=L$.
+  The printed point $x=1$ is the outflow only on the unit interval. When $L>1$
+  the derivative there converges to $1/w$.
 
 ## Not formalized
 
 * The mesh-dependent inverse and estimator constants require separate geometric
   estimates. The higher-order stability result takes a local inverse bound as input.
-* The global construction, positivity, and elimination of residual-free bubbles remain open.
+* The zero-extension construction and the global assembly of the locally
+  condensed equations remain open, including for interval meshes. The
+  higher-dimensional bubble positivity and elimination also remain open.
 -/
 
 open MeasureTheory Set TopologicalSpace SobolevMultiIndex
@@ -580,5 +589,888 @@ theorem triangleStreamlineResidualQuadrature {K : Type*} [Fintype K] {ω : K →
     (eval_triangleStreamlinePolynomial M w p (WithLp.toLp 2 y)).symm
 
 end TriangleQuadrature
+
+
+section IntervalBubble
+
+open Filter Set
+open scoped Interval Topology
+
+/-- The analytic unit-load bubble of (6.45) on $[0,h]$ for positive
+diffusivity and wind. -/
+noncomputable def intervalBubble (h ε w x : ℝ) : ℝ :=
+  x / w - (h / w) * ((Real.exp (w * x / ε) - 1) / (Real.exp (w * h / ε) - 1))
+
+private theorem intervalBubble_exp_sub_one_pos {h ε w : ℝ} (hh : 0 < h)
+    (hε : 0 < ε) (hw : 0 < w) :
+    0 < Real.exp (w * h / ε) - 1 :=
+  sub_pos.mpr (Real.one_lt_exp_iff.mpr (by positivity))
+
+private theorem intervalBubble_hasDerivAt_exp (ε w x : ℝ) :
+    HasDerivAt (fun t => Real.exp (w * t / ε))
+      ((w / ε) * Real.exp (w * x / ε)) x := by
+  have hx : HasDerivAt (fun t : ℝ => w * t / ε) (w / ε) x := by
+    simpa using ((hasDerivAt_id x).const_mul w).div_const ε
+  simpa [Function.comp_def, mul_comm] using (Real.hasDerivAt_exp (w * x / ε)).comp x hx
+
+theorem intervalBubble_hasDerivAt (h ε w x : ℝ) :
+    HasDerivAt (intervalBubble h ε w)
+      (1 / w - (h / w) * (w / ε) * Real.exp (w * x / ε) /
+        (Real.exp (w * h / ε) - 1)) x := by
+  have hx : HasDerivAt (fun t : ℝ => t / w) (1 / w) x := (hasDerivAt_id x).div_const w
+  have hg := ((((intervalBubble_hasDerivAt_exp ε w x).sub_const 1).div_const
+    (Real.exp (w * h / ε) - 1)).const_mul (h / w))
+  exact (hx.sub hg).congr_deriv (by ring)
+
+theorem intervalBubble_deriv (h ε w x : ℝ) :
+    deriv (intervalBubble h ε w) x = 1 / w -
+      (h / w) * (w / ε) * Real.exp (w * x / ε) / (Real.exp (w * h / ε) - 1) :=
+  (intervalBubble_hasDerivAt h ε w x).deriv
+
+theorem intervalBubble_deriv2 (h ε w x : ℝ) :
+    deriv (deriv (intervalBubble h ε w)) x =
+      -(h / w) * (w / ε)^2 * Real.exp (w * x / ε) / (Real.exp (w * h / ε) - 1) := by
+  rw [show deriv (intervalBubble h ε w) = _ from funext (intervalBubble_deriv h ε w)]
+  have hz := (intervalBubble_hasDerivAt_exp ε w x).const_mul ((h / w) * (w / ε))
+  exact ((hasDerivAt_const x (1 / w)).sub
+    (hz.div_const (Real.exp (w * h / ε) - 1))).deriv.trans (by ring)
+
+theorem intervalBubble_contDiff (h ε w : ℝ) (m : ℕ∞) :
+    ContDiff ℝ m (intervalBubble h ε w) := by
+  unfold intervalBubble
+  fun_prop
+
+/-- The exact bubble solves (6.45) and has the two zero endpoint values. -/
+theorem intervalBubble_solves {h ε w : ℝ} (hh : 0 < h) (hε : 0 < ε) (hw : 0 < w) :
+    intervalBubble h ε w 0 = 0 ∧ intervalBubble h ε w h = 0 ∧
+      ∀ x : ℝ, -ε * deriv (deriv (intervalBubble h ε w)) x +
+        w * deriv (intervalBubble h ε w) x = 1 := by
+  have hE := (intervalBubble_exp_sub_one_pos hh hε hw).ne'
+  refine ⟨by simp [intervalBubble], ?_, fun x => ?_⟩
+  · simp [intervalBubble, hE]
+  · rw [intervalBubble_deriv2, intervalBubble_deriv]
+    field_simp [hε.ne', hw.ne']
+    ring
+
+/-- The unit-load profile is strictly positive on the open element. -/
+theorem intervalBubble_pos {h ε w x : ℝ} (hε : 0 < ε) (hw : 0 < w)
+    (hx₀ : 0 < x) (hx₁ : x < h) : 0 < intervalBubble h ε w x := by
+  have hh := hx₀.trans hx₁
+  have hE := intervalBubble_exp_sub_one_pos hh hε hw
+  have hconc : StrictConcaveOn ℝ (Set.Icc 0 h) (intervalBubble h ε w) := by
+    apply strictConcaveOn_of_deriv2_neg' (convex_Icc _ _)
+      (intervalBubble_contDiff h ε w 1).continuous.continuousOn
+    intro t ht
+    change deriv (deriv (intervalBubble h ε w)) t < 0
+    rw [intervalBubble_deriv2]
+    exact div_neg_of_neg_of_pos
+      (mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (neg_neg_of_pos (by positivity))
+        (sq_pos_of_pos (by positivity))) (Real.exp_pos _)) hE
+  have h₁ : 0 < x / h := by positivity
+  have h₂ : 0 < 1 - x/h := sub_pos.mpr ((div_lt_one hh).mpr hx₁)
+  have hi := hconc.2 (left_mem_Icc.mpr hh.le) (right_mem_Icc.mpr hh.le)
+    (ne_of_lt hh) h₂ h₁ (by ring : (1 - x/h) + x/h = 1)
+  obtain ⟨ha, hb, _⟩ := intervalBubble_solves hh hε hw
+  simp only [ha, hb, smul_eq_mul, mul_zero, add_zero, div_mul_cancel₀ _ hh.ne'] at hi
+  simpa only [zero_add] using hi
+
+/-- The average on an interval of length $h$. -/
+noncomputable def intervalAverage (h : ℝ) (u : ℝ → ℝ) : ℝ :=
+  (∫ x in (0 : ℝ)..h, u x) / h
+
+private theorem intervalBubble_integral_exp {h ε w : ℝ} (hε : ε ≠ 0) (hw : w ≠ 0) :
+    (∫ x in (0 : ℝ)..h, Real.exp (w * x / ε)) =
+      (ε / w) * (Real.exp (w * h / ε) - 1) := by
+  have he : ∀ x : ℝ, HasDerivAt (fun t => (ε / w) * Real.exp (w * t / ε))
+      (Real.exp (w * x / ε)) x := by
+    intro x
+    refine ((intervalBubble_hasDerivAt_exp ε w x).const_mul (ε/w)).congr_deriv ?_
+    field_simp
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => he x)
+    (by exact (by fun_prop : Continuous fun x : ℝ => Real.exp (w*x/ε)).intervalIntegrable _ _)]
+  simp
+  ring
+
+private theorem intervalBubble_integral {h ε w : ℝ} (hh : 0 < h)
+    (hε : 0 < ε) (hw : 0 < w) :
+    intervalAverage h (intervalBubble h ε w) =
+      h/(2*w) - ε/w^2 + h/(w * (Real.exp (w*h/ε) - 1)) := by
+  let C := h / w / (Real.exp (w*h/ε) - 1)
+  have he : intervalBubble h ε w = fun x => x/w + C - C * Real.exp (w*x/ε) := by
+    funext x
+    dsimp [intervalBubble, C]
+    ring
+  have hx : Continuous (fun x : ℝ => x/w) := by fun_prop
+  have hy : Continuous (fun x : ℝ => x/w + C) := by fun_prop
+  have hz : Continuous (fun x : ℝ => C * Real.exp (w*x/ε)) := by fun_prop
+  rw [intervalAverage, he, intervalIntegral.integral_sub (hy.intervalIntegrable _ _)
+    (hz.intervalIntegrable _ _), intervalIntegral.integral_add (hx.intervalIntegrable _ _)
+    (continuous_const.intervalIntegrable _ _), intervalIntegral.integral_div,
+    integral_id, intervalIntegral.integral_const,
+    intervalIntegral.integral_const_mul, intervalBubble_integral_exp hε.ne' hw.ne']
+  have hC : C * ((ε / w) * (Real.exp (w*h/ε) - 1)) = (ε/w) * (h/w) := by
+    calc
+      _ = (ε/w) * (C * (Real.exp (w*h/ε) - 1)) := by ring
+      _ = _ := by
+        dsimp only [C]
+        rw [div_mul_cancel₀ _ (intervalBubble_exp_sub_one_pos hh hε hw).ne']
+  rw [hC]
+  dsimp [C]
+  simp only [sub_zero]
+  field_simp [hh.ne', hw.ne']
+  ring
+
+/-- The exact bubble mean gives the Scharfetter–Gummel numerical viscosity
+after multiplication by the square of the wind speed. -/
+theorem intervalBubble_mean_eq_phiSG {h ε w : ℝ} (hh : 0 < h)
+    (hε : 0 < ε) (hw : 0 < w) :
+    intervalAverage h (intervalBubble h ε w) =
+      (ε / w^2) * AdvectionDiffusion.phiSG (meshPecletNumber w h ε) := by
+  rw [intervalBubble_integral hh hε hw, meshPecletNumber, AdvectionDiffusion.localPeclet,
+    abs_of_pos hw, AdvectionDiffusion.phiSG]
+  have ht : 2 * (w*h/(2*ε)) = w*h/ε := by ring
+  rw [ht, AdvectionDiffusion.bernoulliFn_of_ne_zero (by positivity)]
+  field_simp [hε.ne', hw.ne', (intervalBubble_exp_sub_one_pos hh hε hw).ne']
+
+/-- The mean of the exact unit-load bubble, with $p=wh/(2\epsilon)$, is
+$\frac{h}{2w}(\coth p-1/p)$. -/
+theorem intervalBubble_mean {h ε w : ℝ} (hh : 0 < h) (hε : 0 < ε) (hw : 0 < w) :
+    let p := meshPecletNumber w h ε
+    intervalAverage h (intervalBubble h ε w) =
+      h/(2*w) * (Real.cosh p / Real.sinh p - 1/p) := by
+  have hp : 0 < meshPecletNumber w h ε :=
+    AdvectionDiffusion.localPeclet_pos hw.ne' hh hε
+  rw [intervalBubble_mean_eq_phiSG hh hε hw, AdvectionDiffusion.phiSG_eq hp.ne']
+  dsimp only
+  rw [meshPecletNumber, AdvectionDiffusion.localPeclet, abs_of_pos hw]
+  field_simp [hε.ne', hw.ne', hh.ne']
+
+
+/-- The optimal interval weight is strictly positive, as in Problem 6.4. -/
+theorem intervalBubble_mean_pos {h ε w : ℝ} (hh : 0 < h)
+    (hε : 0 < ε) (hw : 0 < w) :
+    0 < intervalAverage h (intervalBubble h ε w) := by
+  apply div_pos _ hh
+  apply intervalIntegral.integral_pos hh
+    (intervalBubble_contDiff h ε w 1).continuous.continuousOn
+  · intro x hx
+    rcases hx.2.eq_or_lt with hxe | hxl
+    · rw [hxe, (intervalBubble_solves hh hε hw).2.1]
+    · exact (intervalBubble_pos hε hw hx.1 hxl).le
+  · refine ⟨h/2, ⟨by positivity, by linarith⟩, ?_⟩
+    exact intervalBubble_pos hε hw (by positivity) (by linarith)
+
+/-- The piecewise-linear profile of Fig. 6.8, with transition point $c$. -/
+noncomputable def intervalBubbleLinearProfile (h w c x : ℝ) : ℝ :=
+  if x ≤ c then x/w else (c/w)/(h-c) * (h-x)
+
+private theorem intervalBubbleLinearProfile_integral {h w c : ℝ}
+    (hc : 0 < c) (hch : c < h) :
+    (∫ x in (0 : ℝ)..h, intervalBubbleLinearProfile h w c x) = h*c/(2*w) := by
+  have h₁ : (∫ x in (0 : ℝ)..c, intervalBubbleLinearProfile h w c x) =
+      ∫ x in (0 : ℝ)..c, x/w := by
+    apply intervalIntegral.integral_congr
+    intro x hx
+    rw [uIcc_of_le hc.le] at hx
+    simp [intervalBubbleLinearProfile, hx.2]
+  have h₂ : (∫ x in c..h, intervalBubbleLinearProfile h w c x) =
+      ∫ x in c..h, (c/w)/(h-c) * (h-x) := by
+    apply intervalIntegral.integral_congr
+    intro x hx
+    rw [uIcc_of_le hch.le] at hx
+    rcases eq_or_lt_of_le hx.1 with he | he
+    · subst x
+      rw [intervalBubbleLinearProfile, ite_eq_left le_rfl]
+      exact (div_mul_cancel₀ _ (sub_ne_zero.mpr hch.ne')).symm
+    · simp [intervalBubbleLinearProfile, not_le_of_gt he]
+  have hleft : IntervalIntegrable (intervalBubbleLinearProfile h w c) volume 0 c := by
+    refine ((by fun_prop : Continuous (fun x : ℝ => x/w)).intervalIntegrable _ _).congr ?_
+    intro x hx
+    rw [uIoc_of_le hc.le] at hx
+    have hxc : x ≤ c := hx.2
+    simp [intervalBubbleLinearProfile, hxc]
+  have hright : IntervalIntegrable (intervalBubbleLinearProfile h w c) volume c h := by
+    refine ((by fun_prop : Continuous (fun x : ℝ => (c/w)/(h-c) * (h-x))).intervalIntegrable _ _).congr ?_
+    intro x hx
+    rw [uIoc_of_le hch.le] at hx
+    have hxc : c < x := hx.1
+    simp [intervalBubbleLinearProfile, not_le_of_gt hxc]
+  rw [← intervalIntegral.integral_add_adjacent_intervals hleft hright,
+    h₁, h₂, intervalIntegral.integral_div, integral_id, intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_sub (f := fun _ : ℝ => h) (g := fun x : ℝ => x)
+      (continuous_const.intervalIntegrable _ _) (continuous_id.intervalIntegrable _ _), intervalIntegral.integral_const, integral_id]
+  simp only [smul_eq_mul]
+  field_simp [sub_ne_zero.mpr hch.ne']
+  ring
+
+/-- Problem 6.6. The mean of the piecewise-linear approximate bubble is
+(6.44) above the Péclet-one threshold. The reduced profile has mean $h/(2w)$. -/
+theorem intervalBubble_piecewiseLinearMean {h ε w : ℝ}
+    (hh : 0 < h) (hw : 0 < w) (hp : 1 < meshPecletNumber w h ε) :
+    let c := h - h / meshPecletNumber w h ε
+    intervalAverage h (intervalBubbleLinearProfile h w c) =
+        streamlineDiffusionParameter w h ε ∧
+      intervalAverage h (fun x => x/w) = h/(2*w) := by
+  let p := meshPecletNumber w h ε
+  have hp₀ : 0 < p := zero_lt_one.trans hp
+  have hc : 0 < h - h/p := by
+    rw [sub_pos, div_lt_iff₀ hp₀]
+    simpa using mul_lt_mul_of_pos_left hp hh
+  have hch : h - h/p < h := sub_lt_self _ (div_pos hh hp₀)
+  dsimp only
+  constructor
+  · rw [intervalAverage, intervalBubbleLinearProfile_integral hc hch,
+      streamlineDiffusionParameter, ite_eq_left hp, abs_of_pos hw]
+    field_simp [hh.ne', hw.ne', hp₀.ne']
+    ring
+  · rw [intervalAverage, intervalIntegral.integral_div, integral_id]
+    field_simp [hh.ne', hw.ne']
+    ring
+
+
+section WeakInterval
+
+open EllipticInterval (constLinf coeFn_constLinf)
+
+local notation "H" => SobolevInterval 1 0
+
+/-- Constant coefficient advection–diffusion on the interval. -/
+noncomputable def intervalConvectionDiffusionForm (h ε w : ℝ) : SesqForm ℝ (H h) :=
+  EllipticInterval.form 0 h (constLinf 0 h ε) (constLinf 0 h w) 0
+
+private noncomputable def intervalSmoothLift {h : ℝ} (hh : 0 < h) {u : ℝ → ℝ}
+    (hu : ContDiff ℝ 2 u) : H h :=
+  EllipticInterval.ofContDiffMapIcc hh (ContDiffMapIcc.ofContDiff hh.le hu)
+
+private theorem intervalSmoothLift_rep {h : ℝ} (hh : 0 < h) {u : ℝ → ℝ}
+    (hu : ContDiff ℝ 2 u) :
+    EqOn (SobolevInterval.rep (intervalSmoothLift hh hu)) u (Icc 0 h) := by
+  intro x hx
+  rw [intervalSmoothLift, EllipticInterval.rep_ofContDiffMapIcc hh _ hx,
+    ContDiffMapIcc.extend_of_mem _ hx, ContDiffMapIcc.coe_ofContDiff]
+
+private theorem intervalSmooth_deriv_eqOn {h : ℝ} (hh : 0 < h) {u : ℝ → ℝ}
+    (hu : ContDiff ℝ 2 u) :
+    EqOn (ContDiffMapIcc.ofContDiff hh.le hu).shift.extend (deriv u) (Icc 0 h) := by
+  intro x hx
+  rw [ContDiffMapIcc.extend_of_mem _ hx]
+  change iteratedDeriv 1 u x = deriv u x
+  rw [iteratedDeriv_one]
+
+/-- The analytic bubble represented in $H^1(0,h)$. -/
+noncomputable def intervalSobolevBubble (h ε w : ℝ) (hh : 0 < h) : H h :=
+  intervalSmoothLift hh (intervalBubble_contDiff h ε w 2)
+
+theorem intervalSobolevBubble_rep {h ε w : ℝ} (hh : 0 < h) :
+    EqOn (SobolevInterval.rep (intervalSobolevBubble h ε w hh)) (intervalBubble h ε w)
+      (Icc 0 h) :=
+  intervalSmoothLift_rep hh (intervalBubble_contDiff h ε w 2)
+
+theorem intervalSobolevBubble_mem_zero {h ε w : ℝ} (hh : 0 < h)
+    (hε : 0 < ε) (hw : 0 < w) :
+    intervalSobolevBubble h ε w hh ∈ SobolevIntervalZero 0 h := by
+  obtain ⟨h₀, h₁, _⟩ := intervalBubble_solves hh hε hw
+  exact SobolevIntervalZero.mem_of_rep_eq_zero hh _
+    ((intervalSobolevBubble_rep hh (left_mem_Icc.mpr hh.le)).trans h₀)
+    ((intervalSobolevBubble_rep hh (right_mem_Icc.mpr hh.le)).trans h₁)
+
+private theorem intervalConvectionDiffusionForm_smooth_weak {h ε w f : ℝ} (hh : 0 < h)
+    {u : ℝ → ℝ} (hu : ContDiff ℝ 2 u)
+    (hode : ∀ x : ℝ, -ε * deriv (deriv u) x + w * deriv u x = f)
+    {v : H h} (hv : v ∈ SobolevIntervalZero 0 h) :
+    intervalConvectionDiffusionForm h ε w (intervalSmoothLift hh hu) v =
+      f * ∫ x in (0 : ℝ)..h, SobolevInterval.rep v x := by
+  let U := ContDiffMapIcc.ofContDiff hh.le hu
+  have hde : ∀ x ∈ Ioo 0 h, -deriv (fun t => ε * U.shift.extend t) x +
+      w * U.shift.extend x + 0 * U.extend x = f := by
+    intro x hx
+    have hn : ∀ᶠ t in 𝓝 x, t ∈ Ioo 0 h := Ioo_mem_nhds hx.1 hx.2
+    have he : U.shift.extend =ᶠ[𝓝 x] deriv u :=
+      hn.mono fun t ht => intervalSmooth_deriv_eqOn hh hu (Ioo_subset_Icc_self ht)
+    have hm : (fun t => ε * U.shift.extend t) =ᶠ[𝓝 x] (fun t => ε * deriv u t) :=
+      he.mono fun t ht => congrArg (ε * ·) ht
+    rw [hm.deriv_eq, deriv_const_mul_field, he.eq_of_nhds, zero_mul, add_zero]
+    simpa [neg_mul] using hode x
+  have hzero : (0 : Lp ℝ ⊤ (volume.restrict (Ioo 0 h))) =ᵐ[volume.restrict (Ioo 0 h)]
+      (fun _ => 0 : ℝ → ℝ) :=
+    Lp.coeFn_zero _ _ _
+  change EllipticInterval.form 0 h (constLinf 0 h ε) (constLinf 0 h w) 0
+    (EllipticInterval.ofContDiffMapIcc hh U) v = _
+  rw [EllipticInterval.form_ofContDiffMapIcc_eq hh _ _ _ (coeFn_constLinf _ _ _)
+    (coeFn_constLinf _ _ _) hzero contDiffOn_const continuousOn_const continuousOn_const U hde,
+    SobolevIntervalZero.rep_left_eq_zero hh hv, SobolevIntervalZero.rep_right_eq_zero hh hv,
+    zero_mul, zero_mul, sub_self, add_zero, integral_const_mul,
+    intervalIntegral.integral_eq_setIntegral_Ioo hh.le]
+
+/-- The exact unit-load bubble solves the local weak problem against every
+homogeneous $H^1_0$ test. -/
+theorem intervalSobolevBubble_weak {h ε w : ℝ} (hh : 0 < h) (hε : 0 < ε) (hw : 0 < w)
+    {v : H h} (hv : v ∈ SobolevIntervalZero 0 h) :
+    intervalConvectionDiffusionForm h ε w (intervalSobolevBubble h ε w hh) v =
+      ∫ x in (0 : ℝ)..h, SobolevInterval.rep v x := by
+  simpa [intervalSobolevBubble] using intervalConvectionDiffusionForm_smooth_weak hh
+    (intervalBubble_contDiff h ε w 2) (intervalBubble_solves hh hε hw).2.2 hv
+
+private theorem intervalConvectionDiffusionForm_zeroTrace_self {h ε w : ℝ} (hh : 0 < h)
+    {v : H h} (hv : v ∈ SobolevIntervalZero 0 h) :
+    intervalConvectionDiffusionForm h ε w v v = ε * SobolevInterval.seminorm 1 0 h v ^ 2 := by
+  simpa [AdvectionDiffusion.stabilizedForm, AdvectionDiffusion.viscosity_zero,
+    intervalConvectionDiffusionForm] using
+    (AdvectionDiffusion.stabilizedForm_self hh (ε := ε) (β := w) (h := h) 0 hv)
+
+private theorem intervalAffine_contDiff (l slope : ℝ) :
+    ContDiff ℝ 2 (fun t : ℝ => l + slope*t) := by fun_prop
+
+/-- The affine nodal trial with left value $l$ and slope $s$. -/
+noncomputable def intervalAffine (h l s : ℝ) (hh : 0 < h) : H h :=
+  intervalSmoothLift hh (intervalAffine_contDiff l s)
+
+theorem intervalAffine_rep {h l s : ℝ} (hh : 0 < h) :
+    EqOn (SobolevInterval.rep (intervalAffine h l s hh)) (fun t => l + s*t) (Icc 0 h) :=
+  intervalSmoothLift_rep hh (intervalAffine_contDiff l s)
+
+private theorem intervalAffine_weak {h ε w l s : ℝ} (hh : 0 < h)
+    {v : H h} (hv : v ∈ SobolevIntervalZero 0 h) :
+    intervalConvectionDiffusionForm h ε w (intervalAffine h l s hh) v =
+      (w*s) * ∫ x in (0 : ℝ)..h, SobolevInterval.rep v x := by
+  have hd : deriv (fun t : ℝ => l + s*t) = fun _ => s := by
+    funext x
+    simp
+  apply intervalConvectionDiffusionForm_smooth_weak hh (intervalAffine_contDiff l s) ?_ hv
+  intro x
+  rw [hd, deriv_const, mul_zero, zero_add]
+
+set_option maxHeartbeats 800000 in
+/-- Local weak elimination in one dimension, (6.27)–(6.30). The correction
+for a constant source on an affine trial is the exact unit-load bubble scaled
+by the constant residual. Uniqueness is in the entire zero-trace Sobolev space. -/
+theorem intervalResidualFreeBubble_eq_localSolution {h ε w : ℝ}
+    (hh : 0 < h) (hε : 0 < ε) (hw : 0 < w) (f l s : ℝ) (b : H h) :
+    (b ∈ SobolevIntervalZero 0 h ∧
+      ∀ v ∈ SobolevIntervalZero 0 h,
+        intervalConvectionDiffusionForm h ε w (intervalAffine h l s hh + b) v =
+          f * ∫ x in (0 : ℝ)..h, SobolevInterval.rep v x) ↔
+      b = (f - w*s) • intervalSobolevBubble h ε w hh := by
+  let a := intervalConvectionDiffusionForm h ε w
+  let d := (f - w*s) • intervalSobolevBubble h ε w hh
+  have hdz : d ∈ SobolevIntervalZero 0 h :=
+    Submodule.smul_mem _ _ (intervalSobolevBubble_mem_zero hh hε hw)
+  have hd (v : H h) (hv : v ∈ SobolevIntervalZero 0 h) :
+      a d v = (f - w*s) * ∫ x in (0 : ℝ)..h, SobolevInterval.rep v x := by
+    simp only [d, map_smul, smul_apply, smul_eq_mul, a, intervalSobolevBubble_weak hh hε hw hv]
+  constructor
+  · rintro ⟨hb, hweak⟩
+    have hxz : b - d ∈ SobolevIntervalZero 0 h := Submodule.sub_mem _ hb hdz
+    have hv := hweak (b - d) hxz
+    simp only [map_add, add_apply, intervalAffine_weak hh hxz] at hv
+    have he : a (b - d) (b - d) = 0 := by
+      rw [show a (b - d) = a b - a d from map_sub a b d, sub_apply, hd _ hxz]
+      change intervalConvectionDiffusionForm h ε w b (b-d) - _ = _
+      linarith
+    have he' : ε * SobolevInterval.seminorm 1 0 h (b - d)^2 = 0 :=
+      (intervalConvectionDiffusionForm_zeroTrace_self hh hxz).symm.trans he
+    have hzero := sq_eq_zero_iff.mp ((mul_eq_zero.mp he').resolve_left hε.ne')
+    exact sub_eq_zero.mp ((SobolevIntervalZero.seminorm_eq_zero_iff hh hxz).mp hzero)
+  · intro hb
+    change b = d at hb
+    subst b
+    refine ⟨hdz, fun v hv => ?_⟩
+    rw [map_add, add_apply, intervalAffine_weak hh hv]
+    change _ + a d v = _
+    rw [hd v hv]
+    ring
+
+
+private theorem intervalConvectionDiffusionForm_smooth_apply {h ε w : ℝ}
+    (hh : 0 < h) {u v : ℝ → ℝ} (hu : ContDiff ℝ 2 u) (hv : ContDiff ℝ 2 v) :
+    intervalConvectionDiffusionForm h ε w (intervalSmoothLift hh hu) (intervalSmoothLift hh hv) =
+      ∫ x in (0 : ℝ)..h, ε * deriv u x * deriv v x + w * deriv u x * v x := by
+  rw [intervalConvectionDiffusionForm, EllipticInterval.form_apply,
+    intervalIntegral.integral_eq_setIntegral_Ioo hh.le]
+  apply integral_congr_ae
+  filter_upwards [coeFn_constLinf 0 h ε, coeFn_constLinf 0 h w,
+    Lp.coeFn_zero ℝ ⊤ (volume.restrict (Ioo 0 h)),
+    EllipticInterval.deriv_ofContDiffMapIcc_one hh (ContDiffMapIcc.ofContDiff hh.le hu),
+    EllipticInterval.deriv_ofContDiffMapIcc_one hh (ContDiffMapIcc.ofContDiff hh.le hv),
+    EllipticInterval.deriv_ofContDiffMapIcc_zero hh (ContDiffMapIcc.ofContDiff hh.le hv),
+    ae_restrict_mem measurableSet_Ioo] with x h₁ h₂ h₃ h₄ h₅ h₆ hx
+  simp only [intervalSmoothLift]
+  rw [h₁, h₂, h₃, h₄, h₅, h₆]
+  simp only [Pi.zero_apply, zero_mul, add_zero]
+  rw [
+    intervalSmooth_deriv_eqOn hh hu (Ioo_subset_Icc_self hx),
+    intervalSmooth_deriv_eqOn hh hv (Ioo_subset_Icc_self hx),
+    ContDiffMapIcc.extend_of_mem _ (Ioo_subset_Icc_self hx), ContDiffMapIcc.coe_ofContDiff]
+
+private theorem intervalAffine_hasDerivAt (l s x : ℝ) :
+    HasDerivAt (fun t : ℝ => l + s*t) s x := by
+  simpa using (((hasDerivAt_id x).const_mul s).const_add l)
+
+private theorem intervalBubble_affineTest {h ε w : ℝ} (hh : 0 < h)
+    (hε : 0 < ε) (hw : 0 < w) (l s : ℝ) :
+    intervalConvectionDiffusionForm h ε w (intervalSobolevBubble h ε w hh)
+      (intervalAffine h l s hh) = -(w*s) * ∫ x in (0 : ℝ)..h, intervalBubble h ε w x := by
+  let b := intervalBubble h ε w
+  let v := fun x : ℝ => l+s*x
+  have hbc : Continuous (deriv b) := by
+    change Continuous (deriv (intervalBubble h ε w))
+    rw [show deriv (intervalBubble h ε w) = _ from funext (intervalBubble_deriv h ε w)]
+    fun_prop
+  have hb (x : ℝ) : HasDerivAt b (deriv b x) x :=
+    ((intervalBubble_hasDerivAt h ε w x).congr_deriv
+      (intervalBubble_deriv h ε w x).symm)
+  have hv (x : ℝ) : HasDerivAt v s x := intervalAffine_hasDerivAt l s x
+  have hv' (x : ℝ) : deriv v x = s := (hv x).deriv
+  have h₀ : b 0 = 0 := (intervalBubble_solves hh hε hw).1
+  have h₁ : b h = 0 := (intervalBubble_solves hh hε hw).2.1
+  have hD : (∫ x in (0 : ℝ)..h, deriv b x) = 0 := by
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hb x)
+      (hbc.intervalIntegrable _ _), h₀, h₁, sub_self]
+  have hBP : (∫ x in (0 : ℝ)..h, v x * deriv b x) =
+      -(s * ∫ x in (0 : ℝ)..h, b x) := by
+    rw [intervalIntegral.integral_mul_deriv_eq_deriv_mul (fun x _ => hv x)
+      (fun x _ => hb x) (continuous_const.intervalIntegrable _ _) (hbc.intervalIntegrable _ _),
+      h₀, h₁, mul_zero, mul_zero, sub_self, zero_sub, intervalIntegral.integral_const_mul]
+  rw [intervalSobolevBubble, intervalAffine, intervalConvectionDiffusionForm_smooth_apply]
+  change (∫ x in (0 : ℝ)..h, ε * deriv b x * deriv v x + w * deriv b x * v x) = _
+  simp only [hv']
+  have he : (fun x => ε * deriv b x * s + w * deriv b x * v x) =
+      fun x => (ε*s) * deriv b x + w * (v x * deriv b x) := by
+    funext x
+    ring
+  have hL : Continuous (fun x => (ε*s) * deriv b x) := hbc.const_mul _
+  have hR : Continuous (fun x => w * (v x * deriv b x)) :=
+    (((intervalAffine_contDiff l s).continuous).mul hbc).const_mul _
+  rw [he, intervalIntegral.integral_add (hL.intervalIntegrable _ _) (hR.intervalIntegrable _ _),
+    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, hD, hBP,
+    mul_zero, zero_add]
+  ring
+
+/-- Local Schur elimination on an interval, (6.33)–(6.35). For a constant
+source and affine trial and test functions, eliminating the full zero-trace
+bubble space adds the streamline diffusion stiffness and the corresponding
+source term with weight equal to the exact bubble mean. -/
+theorem intervalStreamlineDiffusion_eq_bubbleElimination {h ε w : ℝ} (hh : 0 < h)
+    (hε : 0 < ε) (hw : 0 < w) (f l s q t : ℝ) (b : H h)
+    (hb : b ∈ SobolevIntervalZero 0 h)
+    (he : ∀ v ∈ SobolevIntervalZero 0 h,
+      intervalConvectionDiffusionForm h ε w (intervalAffine h l s hh + b) v =
+        f * ∫ x in (0 : ℝ)..h, SobolevInterval.rep v x) :
+    let δ := intervalAverage h (intervalBubble h ε w)
+    intervalConvectionDiffusionForm h ε w (intervalAffine h l s hh + b)
+        (intervalAffine h q t hh) =
+      intervalConvectionDiffusionForm h ε w (intervalAffine h l s hh)
+        (intervalAffine h q t hh) + δ * h * (w*s) * (w*t) - δ * h * f * (w*t) := by
+  rw [(intervalResidualFreeBubble_eq_localSolution hh hε hw f l s b).mp ⟨hb, he⟩]
+  dsimp only
+  rw [map_add, add_apply, map_smul, smul_apply, smul_eq_mul,
+    intervalBubble_affineTest hh hε hw, intervalAverage]
+  field_simp [hh.ne']
+  ring
+
+/-- The Sobolev bubble and its classical representative have the same cell
+mean. This is the interval version of the parameter in (6.34). -/
+theorem intervalSobolevBubble_mean {h ε w : ℝ} (hh : 0 < h) :
+    intervalAverage h (SobolevInterval.rep (intervalSobolevBubble h ε w hh)) =
+      intervalAverage h (intervalBubble h ε w) := by
+  unfold intervalAverage
+  congr 1
+  apply intervalIntegral.integral_congr
+  rw [uIcc_of_le hh.le]
+  exact intervalSobolevBubble_rep hh
+
+end WeakInterval
+
+end IntervalBubble
+
+
+section IntervalStencil
+
+open AdvectionDiffusion (meshWidth localPeclet centredSolution)
+open EllipticInterval (constLinf)
+
+/-- The one-dimensional streamline term is ordinary diffusion with weight
+$\delta w^2$. This form is used on the continuous piecewise affine space. -/
+noncomputable def intervalStreamlineDiffusionForm (h ε w δ : ℝ) :
+    SesqForm ℝ (SobolevInterval 1 0 h) :=
+  intervalConvectionDiffusionForm h (ε + δ*w^2) w
+
+theorem intervalStreamlineDiffusionForm_sub (h ε w δ : ℝ)
+    (u v : SobolevInterval 1 0 h) :
+    intervalStreamlineDiffusionForm h ε w δ u v -
+        intervalConvectionDiffusionForm h ε w u v =
+      δ * w^2 * ⟪SobolevInterval.deriv u 1, SobolevInterval.deriv v 1⟫_ℝ := by
+  simp only [intervalStreamlineDiffusionForm, intervalConvectionDiffusionForm,
+    EllipticInterval.form_apply_inner, EllipticInterval.mulL_constLinf, real_inner_smul_left]
+  ring
+
+/-- Exact local condensation gives exponential fitting on the interval.
+The coth-based weight is the viscosity of Scharfetter–Gummel. -/
+theorem intervalBubble_effectiveViscosity {h ε w : ℝ} (hh : 0 < h)
+    (hε : 0 < ε) (hw : 0 < w) :
+    ε + intervalAverage h (intervalBubble h ε w) * w^2 =
+      AdvectionDiffusion.viscosity ε w h AdvectionDiffusion.phiSG := by
+  rw [intervalBubble_mean_eq_phiSG hh hε hw, AdvectionDiffusion.viscosity, meshPecletNumber]
+  field_simp [hw.ne']
+
+private theorem intervalSD_reflectedRecurrence {n : ℕ} {x : ℕ → ℝ}
+    (hx : IsIntervalPartition 0 1 n x) (hn : 1 ≤ n)
+    (huni : ∀ k < n, x (k + 1) - x k = meshWidth n)
+    {ε δ : ℝ} (hD : 0 < ε + δ) {u : SobolevInterval 1 0 1}
+    (hu : u ∈ FiniteElement.lagrangeSpace zero_lt_one n x 1)
+    (h₀ : SobolevInterval.rep u 0 = 1) (h₁ : SobolevInterval.rep u 1 = 0)
+    (hSD : ∀ v ∈ FiniteElement.lagrangeSpaceZero zero_lt_one n x 1,
+      intervalStreamlineDiffusionForm 1 ε 1 δ u v = 0) :
+    let p := localPeclet 1 (meshWidth n) (ε+δ)
+    let c := fun j => 1 - SobolevInterval.rep u (x j)
+    c 0 = 0 ∧ c n = 1 ∧
+      ∀ j, j+2 ≤ n → (p-1)*c (j+2) + 2*c (j+1) - (p+1)*c j = 0 := by
+  have hn0 : n ≠ 0 := by omega
+  have hh := AdvectionDiffusion.meshWidth_pos hn0
+  let U (j : ℕ) := SobolevInterval.rep u (x j)
+  have hexp : u = ∑ j ∈ Finset.range (n+1), U j • FiniteElement.hatFunction hx hn j :=
+    FiniteElement.eq_of_rep_node_eq zero_lt_one hx hn hu
+      (FiniteElement.sum_hatFunction_mem_lagrangeSpace zero_lt_one hx hn U)
+      fun j hj => (FiniteElement.rep_sum_hatFunction zero_lt_one hx hn U hj).symm
+  have hst := (FiniteElement.galerkin_iff_centredScheme zero_lt_one hx hn hh huni (ε+δ) 1 U).mp
+    (fun v hv => by
+      have hs := hSD v hv
+      rw [intervalStreamlineDiffusionForm, intervalConvectionDiffusionForm, one_pow, mul_one,
+        ← EllipticInterval.constLinf_zero, hexp] at hs
+      exact hs)
+  let C := fun j : ℕ => 1 - U j
+  have hscheme : AdvectionDiffusion.viscosityScheme (ε+δ) 1 n 0 C := by
+    apply (AdvectionDiffusion.viscosityScheme_iff_galerkinStencil hn0 C).mpr
+    refine ⟨by simp [C,U,hx.first,h₀], by simp [C,U,hx.last,h₁], fun j hj => ?_⟩
+    rw [AdvectionDiffusion.viscosity_zero]
+    have hst' := hst (j+1) (by omega) (by omega)
+    simp only [Nat.add_sub_cancel] at hst'
+    dsimp [C]
+    linear_combination -hst'
+  have hvol := (AdvectionDiffusion.viscosityScheme_iff_centredRecurrence (φ := 0)
+    zero_lt_one hn0 hD.ne' (by rw [AdvectionDiffusion.viscosity_zero]; exact hD.ne') C).mp hscheme
+  simpa only [AdvectionDiffusion.stabilizedPeclet, Pi.zero_apply, add_zero, div_one] using hvol
+
+set_option maxHeartbeats 800000 in
+/-- Problems 6.3 and 6.7. The actual uniform $P_1$ Galerkin equations have
+the centered recurrence at viscosity $\epsilon+\delta$ for unit wind.
+They give the reflected geometric solution away from effective Péclet one.
+At Péclet one, every interior value equals its inflow value. -/
+theorem intervalGalerkin_streamlineDiffusion_solution {n : ℕ} {x : ℕ → ℝ}
+    (hx : IsIntervalPartition 0 1 n x) (hn : 1 ≤ n)
+    (huni : ∀ k < n, x (k + 1) - x k = meshWidth n)
+    {ε δ : ℝ} (hε : 0 < ε) (hδ : 0 ≤ δ) {u : SobolevInterval 1 0 1}
+    (hu : u ∈ FiniteElement.lagrangeSpace zero_lt_one n x 1)
+    (h₀ : SobolevInterval.rep u 0 = 1) (h₁ : SobolevInterval.rep u 1 = 0)
+    (hSD : ∀ v ∈ FiniteElement.lagrangeSpaceZero zero_lt_one n x 1,
+      intervalStreamlineDiffusionForm 1 ε 1 δ u v = 0) :
+    let p := localPeclet 1 (meshWidth n) (ε+δ)
+    (p ≠ 1 → ∀ i ≤ n, SobolevInterval.rep u (x i) = 1 - centredSolution n p i) ∧
+      (p = 1 → ∀ i < n, SobolevInterval.rep u (x i) = 1) := by
+  let p := localPeclet 1 (meshWidth n) (ε+δ)
+  have hD : 0 < ε+δ := by linarith
+  have hn0 : n ≠ 0 := by omega
+  have hp : 0 < p := AdvectionDiffusion.localPeclet_pos one_ne_zero
+    (AdvectionDiffusion.meshWidth_pos hn0) hD
+  obtain ⟨hc₀,hcn,hrec⟩ := intervalSD_reflectedRecurrence hx hn huni hD hu h₀ h₁ hSD
+  dsimp only at hc₀ hcn hrec
+  change (p ≠ 1 → _) ∧ (p = 1 → _)
+  constructor
+  · intro hp₁ i hi
+    have he := AdvectionDiffusion.centredSolution_unique (u := fun j => 1 - SobolevInterval.rep u (x j))
+      hp hp₁ hn0 hc₀ hcn hrec hi
+    linarith
+  · intro hp₁
+    change p = 1 at hp₁
+    change ∀ j, j+2 ≤ n → (p-1)*(1-SobolevInterval.rep u (x (j+2))) +
+      2*(1-SobolevInterval.rep u (x (j+1))) - (p+1)*(1-SobolevInterval.rep u (x j)) = 0 at hrec
+    rw [hp₁] at hrec
+    intro i
+    induction i with
+    | zero => intro hi; linarith
+    | succ i ih =>
+      intro hi
+      have hp := ih (by omega)
+      have hr := hrec i (by omega)
+      linarith
+
+/-- For the sharp clipped weight in (6.44), effective Péclet is below one
+in the subcritical regime and equals one from the threshold onward. -/
+theorem intervalSmartStreamlineDiffusion_peclet {h ε : ℝ} (hh : 0 < h) (hε : 0 < ε) :
+    localPeclet 1 h (ε + streamlineDiffusionParameter 1 h ε) =
+      min (localPeclet 1 h ε) 1 := by
+  have he := streamlineDiffusionParameter_effectiveViscosity 1 h ε hε
+  simp only [one_pow, mul_one, abs_one, one_mul] at he
+  rw [he]
+  unfold localPeclet
+  simp only [abs_one, one_mul]
+  by_cases hp : h/2 ≤ ε
+  · rw [max_eq_left hp, min_eq_left]
+    exact (div_le_iff₀ (by positivity)).mpr (by linarith)
+  · have hp' : ε ≤ h/2 := (lt_of_not_ge hp).le
+    have H : 1 ≤ h / (2*ε) := (le_div_iff₀ (by positivity)).mpr (by linarith)
+    rw [max_eq_right hp', min_eq_right H]
+    field_simp [hh.ne']
+
+/-- With the clipped parameter of Problem 6.7, supercritical data have
+the inflow value at every node before outflow. -/
+theorem intervalSmartStreamlineDiffusion_inflow_nodes {n : ℕ} {x : ℕ → ℝ}
+    (hx : IsIntervalPartition 0 1 n x) (hn : 1 ≤ n)
+    (huni : ∀ k < n, x (k+1) - x k = meshWidth n)
+    {ε : ℝ} (hε : 0 < ε) (hp : 1 ≤ localPeclet 1 (meshWidth n) ε)
+    {u : SobolevInterval 1 0 1} (hu : u ∈ FiniteElement.lagrangeSpace zero_lt_one n x 1)
+    (h₀ : SobolevInterval.rep u 0 = 1) (h₁ : SobolevInterval.rep u 1 = 0)
+    (hSD : ∀ v ∈ FiniteElement.lagrangeSpaceZero zero_lt_one n x 1,
+      intervalStreamlineDiffusionForm 1 ε 1 (streamlineDiffusionParameter 1 (meshWidth n) ε) u v = 0) :
+    ∀ i < n, SobolevInterval.rep u (x i) = 1 := by
+  have hh := AdvectionDiffusion.meshWidth_pos (show n ≠ 0 by omega)
+  have hδ := streamlineDiffusionParameter_nonneg 1 (meshWidth n) ε hh.le
+  apply (intervalGalerkin_streamlineDiffusion_solution hx hn huni hε hδ hu h₀ h₁ hSD).2
+  rw [intervalSmartStreamlineDiffusion_peclet hh hε, min_eq_right hp]
+
+/-- The unstabilized stencil of Problem 6.3 has alternating nonzero
+increments when the mesh Péclet number exceeds one. -/
+theorem intervalGalerkin_oscillates {n : ℕ} {x : ℕ → ℝ}
+    (hx : IsIntervalPartition 0 1 n x) (hn : 1 ≤ n)
+    (huni : ∀ k < n, x (k+1) - x k = meshWidth n)
+    {ε : ℝ} (hε : 0 < ε) (hp : 1 < localPeclet 1 (meshWidth n) ε)
+    {u : SobolevInterval 1 0 1} (hu : u ∈ FiniteElement.lagrangeSpace zero_lt_one n x 1)
+    (h₀ : SobolevInterval.rep u 0 = 1) (h₁ : SobolevInterval.rep u 1 = 0)
+    (hG : ∀ v ∈ FiniteElement.lagrangeSpaceZero zero_lt_one n x 1,
+      intervalConvectionDiffusionForm 1 ε 1 u v = 0) (i : ℕ) (hi : i+1 ≤ n) :
+    let U := fun j => SobolevInterval.rep u (x j)
+    0 < (-1 : ℝ)^i * (U (i+1) - U i) * (U 1 - U 0) := by
+  let p := localPeclet 1 (meshWidth n) ε
+  have hSD : ∀ v ∈ FiniteElement.lagrangeSpaceZero zero_lt_one n x 1,
+      intervalStreamlineDiffusionForm 1 ε 1 0 u v = 0 := by
+    simpa [intervalStreamlineDiffusionForm] using hG
+  have hnodal : ∀ j ≤ n, SobolevInterval.rep u (x j) = 1 - centredSolution n p j := by
+    have h := (intervalGalerkin_streamlineDiffusion_solution hx hn huni hε (le_refl 0)
+      hu h₀ h₁ hSD).1
+    exact (by simpa only [add_zero] using h : (p ≠ 1 → _)) (ne_of_gt hp)
+  dsimp only
+  rw [hnodal (i+1) hi, hnodal i (by omega), hnodal 1 hn, hnodal 0 (by omega)]
+  convert AdvectionDiffusion.centredSolution_oscillates hp (show n ≠ 0 by omega) i using 1
+  ring
+
+set_option maxHeartbeats 800000 in
+/-- With the exact bubble weight, the assembled uniform interval stencil is
+exponentially fitted. For unit wind and endpoint values $(1,0)$ its nodal
+values agree with the exact homogeneous solution. -/
+theorem intervalGalerkin_exactBubble_nodal {n : ℕ} {x : ℕ → ℝ}
+    (hx : IsIntervalPartition 0 1 n x) (hn : 1 ≤ n)
+    (huni : ∀ k < n, x (k+1) - x k = meshWidth n)
+    {ε : ℝ} (hε : 0 < ε) {u : SobolevInterval 1 0 1}
+    (hu : u ∈ FiniteElement.lagrangeSpace zero_lt_one n x 1)
+    (h₀ : SobolevInterval.rep u 0 = 1) (h₁ : SobolevInterval.rep u 1 = 0)
+    (hSD : ∀ v ∈ FiniteElement.lagrangeSpaceZero zero_lt_one n x 1,
+      intervalStreamlineDiffusionForm 1 ε 1
+        (intervalAverage (meshWidth n) (intervalBubble (meshWidth n) ε 1)) u v = 0)
+    {i : ℕ} (hi : i ≤ n) :
+    SobolevInterval.rep u (x i) = 1 - AdvectionDiffusion.exactSolution ε 1 (x i) := by
+  have hn₀ : n ≠ 0 := by omega
+  have hh := AdvectionDiffusion.meshWidth_pos hn₀
+  let δ := intervalAverage (meshWidth n) (intervalBubble (meshWidth n) ε 1)
+  have hδ : 0 < δ := intervalBubble_mean_pos hh hε zero_lt_one
+  have hD : 0 < ε+δ := add_pos hε hδ
+  have he : ε+δ = AdvectionDiffusion.viscosity ε 1 (meshWidth n) AdvectionDiffusion.phiSG := by
+    simpa only [one_pow, mul_one] using intervalBubble_effectiveViscosity hh hε zero_lt_one
+  have hp : localPeclet 1 (meshWidth n) (ε+δ) =
+      AdvectionDiffusion.stabilizedPeclet AdvectionDiffusion.phiSG
+        (localPeclet 1 (meshWidth n) ε) := by
+    rw [he, AdvectionDiffusion.localPeclet_viscosity hε.ne']
+  let C := fun j : ℕ => 1 - SobolevInterval.rep u (x j)
+  have hc := intervalSD_reflectedRecurrence hx hn huni hD hu h₀ h₁ hSD
+  dsimp only at hc
+  have hscheme : AdvectionDiffusion.viscosityScheme ε 1 n AdvectionDiffusion.phiSG C := by
+    apply (AdvectionDiffusion.viscosityScheme_iff_centredRecurrence zero_lt_one hn₀ hε.ne'
+      (by rw [← he]; exact hD.ne') C).mpr
+    rw [← hp]
+    exact hc
+  have heq := AdvectionDiffusion.sg_nodal_exact hε zero_lt_one hn₀ hscheme hi
+  have hnode : x i = (i : ℝ)*meshWidth n := by
+    simpa only [zero_add] using hx.node_eq_of_uniform huni hi
+  rw [← hnode] at heq
+  change 1 - SobolevInterval.rep u (x i) = _ at heq
+  linarith
+
+
+/-- On the uniform interval mesh, the stabilized homogeneous weak equations
+on P₁ functions are equivalent to the centered recurrence with effective
+diffusivity $\epsilon+\delta$. -/
+theorem intervalGalerkin_streamlineDiffusion_iff_stencil {n : ℕ} {x : ℕ → ℝ}
+    (hx : IsIntervalPartition 0 1 n x) (hn : 1 ≤ n)
+    (huni : ∀ k < n, x (k + 1) - x k = meshWidth n)
+    {ε δ : ℝ} {u : SobolevInterval 1 0 1}
+    (hu : u ∈ FiniteElement.lagrangeSpace zero_lt_one n x 1) :
+    (∀ v ∈ FiniteElement.lagrangeSpaceZero zero_lt_one n x 1,
+      intervalStreamlineDiffusionForm 1 ε 1 δ u v = 0) ↔
+      let U := fun i => SobolevInterval.rep u (x i)
+      ∀ i, 1 ≤ i → i < n →
+        (ε + δ) / meshWidth n * (-U (i - 1) + 2 * U i - U (i + 1)) +
+          (1 : ℝ) / 2 * (U (i + 1) - U (i - 1)) = 0 := by
+  have hh := AdvectionDiffusion.meshWidth_pos (show n ≠ 0 by omega)
+  let U (j : ℕ) := SobolevInterval.rep u (x j)
+  have hexp : u = ∑ j ∈ Finset.range (n+1), U j • FiniteElement.hatFunction hx hn j :=
+    FiniteElement.eq_of_rep_node_eq zero_lt_one hx hn hu
+      (FiniteElement.sum_hatFunction_mem_lagrangeSpace zero_lt_one hx hn U)
+      fun j hj => (FiniteElement.rep_sum_hatFunction zero_lt_one hx hn U hj).symm
+  conv_lhs => rw [intervalStreamlineDiffusionForm, intervalConvectionDiffusionForm, one_pow,
+    mul_one, ← EllipticInterval.constLinf_zero, hexp]
+  exact FiniteElement.galerkin_iff_centredScheme zero_lt_one hx hn hh huni (ε + δ) 1 U
+
+end IntervalStencil
+
+
+section BubbleLimits
+
+open Filter Set
+open scoped Topology
+
+private theorem intervalBubble_renormalized_den_pos {h ε w : ℝ}
+    (hh : 0 < h) (hε : 0 < ε) (hw : 0 < w) :
+    0 < 1 - Real.exp (-(w*h) / ε) :=
+  sub_pos.mpr (Real.exp_lt_one_iff.mpr (div_neg_of_neg_of_pos (neg_lt_zero.mpr (mul_pos hw hh)) hε))
+
+private theorem intervalBubble_exp_shift (h ε w x : ℝ) :
+    Real.exp (w*(x-h)/ε) = Real.exp (w*x/ε) / Real.exp (w*h/ε) := by
+  rw [show w*(x-h)/ε = w*x/ε - w*h/ε by ring, Real.exp_sub]
+
+private theorem intervalBubble_exp_ratio {h ε w : ℝ} (hh : 0 < h) (hε : 0 < ε)
+    (hw : 0 < w) (x : ℝ) :
+    (Real.exp (w*x/ε) - 1) / (Real.exp (w*h/ε) - 1) =
+      (Real.exp (w*(x-h)/ε) - Real.exp (-(w*h)/ε)) / (1 - Real.exp (-(w*h)/ε)) := by
+  rw [intervalBubble_exp_shift, neg_div, Real.exp_neg]
+  have hE := (intervalBubble_exp_sub_one_pos hh hε hw).ne'
+  have hD := (intervalBubble_renormalized_den_pos hh hε hw).ne'
+  rw [neg_div, Real.exp_neg] at hD
+  rw [div_eq_div_iff hE hD]
+  field_simp
+
+/-- The exponential bubble is the forced layer profile of §6.1. This
+version of the identity uses the normalization relative to the outflow. -/
+theorem intervalBubble_eq_forcedIntervalLayer {h ε w : ℝ} (hh : 0 < h)
+    (hε : 0 < ε) (hw : 0 < w) (x : ℝ) :
+    intervalBubble h ε w x = forcedIntervalLayer ε w h x := by
+  rw [intervalBubble, intervalBubble_exp_ratio hh hε hw, forcedIntervalLayer, outflowLayerProfile,
+    show w/ε*(x-h) = w*(x-h)/ε by ring,
+    show w/ε*(0-h) = -(w*h)/ε by ring]
+  let A := Real.exp (w*(x-h)/ε)
+  let B := Real.exp (-(w*h)/ε)
+  change x/w - h/w * ((A-B)/(1-B)) = (x + h*((1-A)/(1-B)-1))/w
+  have hd : 1-B ≠ 0 := (intervalBubble_renormalized_den_pos hh hε hw).ne'
+  rw [div_sub_one hd]
+  ring
+
+private theorem intervalBubble_tendsto_exp_neg {c : ℝ} (hc : c < 0) :
+    Tendsto (fun ε : ℝ => Real.exp (c/ε)) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+  simp only [div_eq_mul_inv]
+  exact Real.tendsto_exp_atBot.comp (tendsto_inv_nhdsGT_zero.const_mul_atTop_of_neg hc)
+
+/-- At every fixed point below the outflow, the bubble approaches the
+reduced affine solution as diffusion tends to zero from above. -/
+theorem intervalBubble_tendsto {h w x : ℝ} (hh : 0 < h) (hw : 0 < w) (hx : x < h) :
+    Tendsto (fun ε => intervalBubble h ε w x) (𝓝[>] (0 : ℝ)) (𝓝 (x / w)) := by
+  apply (forcedIntervalLayer_tendsto hw hh hx).congr'
+  have hpos : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ε ∈ Ioi (0 : ℝ) := self_mem_nhdsWithin
+  exact hpos.mono fun ε hε => (intervalBubble_eq_forcedIntervalLayer hh hε hw x).symm
+
+/-- The interior limit in Problem 6.1 is uniform on every closed interval
+from inflow up to a fixed point strictly below outflow. -/
+theorem intervalBubble_uniformInterior {h w ℓ : ℝ} (hh : 0 < h) (hw : 0 < w) (hℓ : ℓ < h) :
+    TendstoUniformlyOn (fun ε x => intervalBubble h ε w x) (fun x => x/w)
+      (𝓝[>] (0 : ℝ)) (Icc 0 ℓ) := by
+  have hL := intervalBubble_tendsto_exp_neg (mul_neg_of_pos_of_neg hw (sub_neg.mpr hℓ))
+  have hH := intervalBubble_tendsto_exp_neg (neg_neg_of_pos (mul_pos hw hh))
+  have hconst : Tendsto (fun _ : ℝ => (1 : ℝ)) (𝓝[>] (0 : ℝ)) (𝓝 1) := tendsto_const_nhds
+  have hbound : Tendsto (fun ε => h/w * (Real.exp (w*(ℓ-h)/ε) /
+      (1 - Real.exp (-(w*h)/ε)))) (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+    simpa only [sub_zero, zero_div, mul_zero, Pi.div_def] using
+      ((hL.div (hconst.sub hH) (by norm_num : (1 : ℝ)-0 ≠ 0)).const_mul (h/w))
+  rw [Metric.tendstoUniformlyOn_iff]
+  intro η hη
+  have hpos : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ε ∈ Ioi (0 : ℝ) := self_mem_nhdsWithin
+  filter_upwards [hbound.eventually_lt_const hη, hpos] with ε hηε hε
+  intro x hx
+  have hx₀ : 0 ≤ x := hx.1
+  have hN : 0 ≤ Real.exp (w*x/ε) - 1 :=
+    sub_nonneg.mpr (Real.one_le_exp_iff.mpr
+      (div_nonneg (mul_nonneg hw.le hx₀) hε.le))
+  have hDen := intervalBubble_exp_sub_one_pos hh hε hw
+  have hnorm := intervalBubble_renormalized_den_pos hh hε hw
+  rw [Real.dist_eq, intervalBubble, sub_sub_cancel,
+    abs_of_nonneg (mul_nonneg (div_nonneg hh.le hw.le) (div_nonneg hN hDen.le)),
+    intervalBubble_exp_ratio hh hε hw]
+  apply lt_of_le_of_lt _ hηε
+  apply mul_le_mul_of_nonneg_left _ (div_nonneg hh.le hw.le)
+  apply div_le_div_of_nonneg_right _ hnorm.le
+  have he : Real.exp (w*(x-h)/ε) ≤ Real.exp (w*(ℓ-h)/ε) := by
+    exact Real.exp_le_exp.mpr
+      (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (sub_le_sub_right hx.2 _) hw.le)
+        hε.le)
+  linarith [Real.exp_pos (-(w*h)/ε)]
+
+private theorem intervalBubble_outflow_deriv_le {h ε w : ℝ} (hh : 0 < h)
+    (hε : 0 < ε) (hw : 0 < w) :
+    deriv (intervalBubble h ε w) h ≤ 1/w - h/ε := by
+  rw [intervalBubble_deriv, show (h/w)*(w/ε) = h/ε by field_simp [hw.ne', hε.ne'],
+    mul_div_assoc]
+  apply sub_le_sub_left
+  calc
+    h/ε = (h/ε) * 1 := by ring
+    _ ≤ _ := by
+      apply mul_le_mul_of_nonneg_left _ (by positivity)
+      rw [le_div_iff₀ (intervalBubble_exp_sub_one_pos hh hε hw)]
+      linarith
+
+/-- In Problem 6.1 the derivative diverges at the downstream endpoint
+$x=L$. The printed evaluation at $x=1$ assumes the unit interval. -/
+theorem intervalBubble_outflow_deriv_tendsto {h w : ℝ} (hh : 0 < h) (hw : 0 < w) :
+    Tendsto (fun ε => deriv (intervalBubble h ε w) h) (𝓝[>] (0 : ℝ)) atBot := by
+  have hT : Tendsto (fun ε : ℝ => h/ε) (𝓝[>] (0 : ℝ)) atTop := by
+    simpa only [div_eq_mul_inv] using tendsto_inv_nhdsGT_zero.const_mul_atTop hh
+  refine tendsto_atBot.2 fun q => ?_
+  have hpos : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ε ∈ Ioi (0 : ℝ) := self_mem_nhdsWithin
+  filter_upwards [tendsto_atTop.1 hT (1/w - q), hpos] with ε hq hε
+  exact (intervalBubble_outflow_deriv_le hh hε hw).trans (by linarith)
+
+
+/-- At interior points the bubble derivative converges to the reduced slope.
+In particular the derivative at the printed point $x=1$ stays finite if $L>1$. -/
+theorem intervalBubble_interior_deriv_tendsto {h w x : ℝ} (hh : 0 < h) (hw : 0 < w)
+    (hx : x < h) :
+    Tendsto (fun ε => deriv (intervalBubble h ε w) x) (𝓝[>] (0 : ℝ)) (𝓝 (1/w)) := by
+  let c := w*(h-x)
+  have hc : 0 < c := mul_pos hw (sub_pos.mpr hx)
+  have ht : Tendsto (fun ε : ℝ => c/ε) (𝓝[>] (0 : ℝ)) atTop := by
+    simpa only [div_eq_mul_inv] using tendsto_inv_nhdsGT_zero.const_mul_atTop hc
+  have hf : Tendsto (fun y : ℝ => y * Real.exp (-y)) atTop (𝓝 0) := by
+    simpa only [pow_one] using (Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 1)
+  have hden := intervalBubble_tendsto_exp_neg (neg_lt_zero.mpr (mul_pos hw hh))
+  have hconst : Tendsto (fun _ : ℝ => (1 : ℝ)) (𝓝[>] (0 : ℝ)) (𝓝 1) := tendsto_const_nhds
+  have hu : Tendsto (fun ε : ℝ => (1/w) -
+      (h/c) * ((c/ε) * Real.exp (-(c/ε)) / (1-Real.exp (-(w*h)/ε))))
+        (𝓝[>] (0 : ℝ)) (𝓝 (1/w)) := by
+    have h := ((hf.comp ht).div (hconst.sub hden) (by norm_num : (1 : ℝ)-0 ≠ 0)).const_mul (h/c)
+    simpa only [Function.comp_apply, sub_zero, zero_div, mul_zero, Pi.div_def] using
+      (tendsto_const_nhds (x := 1/w)).sub h
+  apply hu.congr'
+  have hpos : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ε ∈ Ioi (0 : ℝ) := self_mem_nhdsWithin
+  filter_upwards [hpos] with ε hε
+  have hratio : Real.exp (w*x/ε) / (Real.exp (w*h/ε)-1) =
+      Real.exp (w*(x-h)/ε) / (1-Real.exp (-(w*h)/ε)) := by
+    rw [intervalBubble_exp_shift, neg_div, Real.exp_neg]
+    have hD := (intervalBubble_renormalized_den_pos hh hε hw).ne'
+    rw [neg_div, Real.exp_neg] at hD
+    rw [div_eq_div_iff (intervalBubble_exp_sub_one_pos hh hε hw).ne' hD]
+    field_simp
+  have hε' : 0 < ε := hε
+  rw [intervalBubble_deriv, show (h/w)*(w/ε) = h/ε by field_simp [hw.ne', hε'.ne'],
+    mul_div_assoc (h/ε) (Real.exp (w*x/ε)) (Real.exp (w*h/ε)-1), hratio,
+    show w*(x-h)/ε = -(c/ε) by dsimp [c]; ring]
+  rw [← show h/c*(c/ε) = h/ε by field_simp [hc.ne']]
+  ring
+
+end BubbleLimits
 
 end ElmanSilvesterWathen.Chapter06

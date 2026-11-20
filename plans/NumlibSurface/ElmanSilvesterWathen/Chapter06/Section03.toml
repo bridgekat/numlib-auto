@@ -35,7 +35,7 @@ source = '''
 elman2014finite, (6.27)–(6.32)
 '''
 desc = '''
-Restrict the enriched equation to tests supported in T. The bubble part solves Lb_T=f−Lu_h with zero trace on ∂T. For P₁ with constant f,w on T the residual r_T=f−w·∇u_h is constant and b_T=r_T d_T where Ld_T=1 and d_T=0 on ∂T. For elementwise Δv_h=0 and div w=0, a_T(b_T,v_h)=−∫T b_T w·∇v_h.
+Restrict the globally enriched equation to tests supported in T. The interval local weak problem and its unique scaled bubble solution have already been proved. The bubble part solves Lb_T=f−Lu_h with zero trace on ∂T. For P₁ with constant f,w on T the residual r_T=f−w·∇u_h is constant and b_T=r_T d_T where Ld_T=1 and d_T=0 on ∂T. For elementwise Δv_h=0 and div w=0, a_T(b_T,v_h)=−∫T b_T w·∇v_h.
 '''
 deps = ["residualFreeBubbleSpace"]
 
@@ -58,7 +58,7 @@ source = '''
 elman2014finite, (6.33)–(6.36)
 '''
 desc = '''
-For elementwise constant f,w on a conforming P₁ mesh, the nodal part of the bubble-enriched solve satisfies (6.35) with δ_T the element mean (6.34). Zero weights recover ordinary Galerkin.
+For elementwise constant f,w on a conforming P₁ mesh, the nodal part of the bubble-enriched solve satisfies (6.35) with δ_T the element mean (6.34). Prove the global assembly on a conforming mesh, including the zero-extension argument. The interval result already gives the local Schur contribution to each affine test, and zero weights already recover ordinary Galerkin.
 '''
 deps = ["residualFreeBubbleParameter", "streamlineDiffusionForm"]
 
@@ -99,25 +99,15 @@ elman2014finite, (6.44)
 
 [[node]]
 id = "intervalBubble_mean"
-kind = "theorem"
 source = '''
 elman2014finite, (6.45), §6.3.2 and Problem 6.1
 '''
-desc = '''
-For −εu″+wu′=1 on (0,h) with u(0)=u(h)=0, h,ε,w>0, the solution is u(x)=x/w−(h/w)expm1(wx/ε)/expm1(wh/ε). As ε→0 it converges to x/w locally uniformly on [0,h) and u′(h)→−∞. The unit-load bubble mean is (h/(2w))(coth(Pe)−1/Pe), Pe=wh/(2ε). This gives the large-Pe motivation for (6.44). Reuse the rescaled exponential exact solution and the backbone coth identity.
-'''
-deps = ["residualFreeBubbleParameter", "elementPecletNumber"]
 
 [[node]]
 id = "intervalBubble_piecewiseLinearMean"
-kind = "theorem"
 source = '''
 elman2014finite, Figure 6.8 and Problem 6.6
 '''
-desc = '''
-For Pe=wh/(2ε)>1, let x*=h−h/Pe and take the piecewise linear profile x/w up to x*, then the affine decrease to zero at h. Its mean is (h/(2w))(1−1/Pe). The reduced profile x/w has mean h/(2w).
-'''
-deps = ["streamlineDiffusionParameter"]
 
 [[node]]
 id = "residualFreeBubbleParameter_pos"
@@ -126,7 +116,7 @@ source = '''
 elman2014finite, Problem 6.4
 '''
 desc = '''
-On an element with homogeneous Dirichlet data, ε>0 and sufficiently regular divergence-free wind, the weak unit-load bubble d_T is nonnegative by the weak maximum principle, and nonzero by testing its defining equation. Hence its cell mean is positive.
+For a higher-dimensional element with homogeneous Dirichlet data, ε>0 and sufficiently regular divergence-free wind, the weak unit-load bubble d_T is nonnegative by the weak maximum principle, and nonzero by testing its defining equation. Hence its cell mean is positive. The proved interval result assumes positive constant wind. For negative constant wind use reflection. For zero wind use the quadratic diffusion bubble and establish its positivity directly.
 '''
 deps = ["residualFreeBubbleParameter"]
 
@@ -138,14 +128,9 @@ elman2014finite, Problem 6.5, (6.88)–(6.89)
 
 [[node]]
 id = "intervalGalerkin_streamlineDiffusion_solution"
-kind = "theorem"
 source = '''
 elman2014finite, Problems 6.3 and 6.7
 '''
-desc = '''
-For −εu″+u′=0 on (0,1), u(0)=1,u(1)=0, a uniform P₁ mesh and δ≥0, assembled SD equals the centered recurrence with ε replaced by ε+δ. For effective Pe≠1 use the geometric closed form with ratio (1+Pe)/(1−Pe), reflected in value from the backbone 0-to-1 normalization. At Pe=1 the recurrence gives a constant interior inflow value. Galerkin alternates for Pe>1, while the smart SD choice caps effective Pe at 1.
-'''
-deps = ["streamlineDiffusionParameter"]
 
 [[node]]
 id = "convectionDiffusionGalerkin_gradientQuasiOptimal"
@@ -195,3 +180,48 @@ kind = 'theorem'
 desc = '''Obtain scalar homogeneity and the triangle inequality by writing the streamline energy norm as the norm of the product of the scaled gradient and cell derivative maps. With a homogeneous test space satisfying the Poincaré estimate, combine these laws with the proved point-separation result.'''
 source = 'elman2014finite, (6.42)'
 deps = ['streamlineDiffusionNorm_eq_zero_iff']
+
+[[node]]
+id = "intervalBubble_solves"
+source = 'elman2014finite, (6.45), Problem 6.1'
+
+[[node]]
+id = "intervalBubble_uniformInterior"
+source = 'elman2014finite, Problem 6.1'
+
+[[node]]
+id = "intervalBubble_outflow_deriv_tendsto"
+source = 'elman2014finite, Problem 6.1, corrected outflow point'
+
+[[node]]
+id = "intervalBubble_interior_deriv_tendsto"
+source = 'elman2014finite, Problem 6.1, corrected outflow point'
+
+[[node]]
+id = "intervalBubble_mean_pos"
+source = 'elman2014finite, (6.34), Problem 6.4 on an interval'
+
+[[node]]
+id = "intervalResidualFreeBubble_eq_localSolution"
+source = 'elman2014finite, (6.27)–(6.30), interval cell'
+
+[[node]]
+id = "intervalStreamlineDiffusion_eq_bubbleElimination"
+source = 'elman2014finite, (6.33)–(6.35), interval cell'
+
+[[node]]
+id = "intervalSmartStreamlineDiffusion_inflow_nodes"
+source = 'elman2014finite, (6.44), Problem 6.7'
+
+[[node]]
+id = "intervalGalerkin_oscillates"
+source = 'elman2014finite, Problem 6.3'
+
+[[node]]
+id = "intervalGalerkin_exactBubble_nodal"
+source = 'elman2014finite, (6.34)–(6.35), interval exponential fitting'
+
+
+[[node]]
+id = 'intervalGalerkin_streamlineDiffusion_iff_stencil'
+source = 'elman2014finite, §6.3.3, (6.33)–(6.35)'
