@@ -19,3 +19,11 @@ source = "elman2014finite, Theorem 8.2, fixed essential velocity lift"
 [[node]]
 id = "existsUnique_projectedQuadratic_approximation_withLinearPart"
 source = "elman2014finite, Theorem 8.2, fixed essential velocity lift"
+
+[[node]]
+id = "norm_mapDefect_le_infDist_of_fixed"
+source = "elman2014finite, Eq. (8.58), approximation on the unstabilized subspace"
+
+[[node]]
+id = "existsUnique_quadratic_approximation_withTrialMap"
+source = "elman2014finite, Theorem 8.2 and Proposition 8.8, local nonlinear approximation"
