@@ -14,6 +14,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
@@ -51,6 +52,8 @@ gives uniqueness under coercivity and the inf–sup condition. The mixed Galerki
 gives the saddle matrix, identifies the discrete pressure kernel, proves the essential flux
 condition, and analyzes the four-cell checkerboard mode and its stabilization. The mixed forms
 also give element assembly and affine triangle quadrature for the divergence and pressure mass.
+Chapter 4 gives the natural Stokes error norm, the exact residual preconditioner, and
+the spectra of the ideal Schur and pressure-mass preconditioned systems.
 Chapter 5 gives the continuous Poisson control problem, its four reference examples,
 and the full and reduced Galerkin optimality systems with their adjoint Schur block.
 Chapter 6 gives coercivity and continuity definitions and the bounded weak forms for
@@ -76,6 +79,7 @@ comparison of physical GMRES iterates.
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
 | §3.3 Mixed Galerkin approximation | `Chapter03.Section03` | Saddle matrix, pressure kernel, flux |
 | §3.4 Mixed approximation error | `Chapter03.Section04` | Mixed forms and local assembly |
+| §4.2 Preconditioning | `Chapter04.Section02` | Error norms, Schur blocks, spectral bounds |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §5.2 Optimization and discretization | `Chapter05.Section02` | Galerkin KKT system and reduction |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
@@ -133,6 +137,8 @@ comparison of physical GMRES iterates.
 * **Section 3.3.2, jump stabilization** (reading). The four-cell parameter $1/4$ is
   sharp on the four-cell patch. A two-by-three equal-area patch has a jump mode
   with relative eigenvalue $5/4$ at that parameter.
+* **Section 4.2** (reading). The positive enclosed-flow Schur lower bound uses
+  a pressure gauge. The ideal three-step MINRES bound allows earlier convergence.
 * **Equation (5.11)** (correction). The multiplier Schur block eliminates state
   and control from the full system and state from the reduced system.
 * **Definitions 6.1 and 6.2** (generalization). The bounds are stated on real normed spaces.
@@ -172,7 +178,8 @@ comparison of physical GMRES iterates.
 * **Chapter 3.** The general stream-function and corner results, the weak transfer
   from the broader §3.1 solution class, concrete mesh-pair stability, and error theory
   are pending.
-* **Chapter 4.** The Stokes iterative solvers and preconditioner analysis are pending.
+* **Chapter 4.** Relaxation and multigrid, the mass-preconditioned enclosed-flow gap,
+  and general stabilized and inexact preconditioner bounds are pending.
 * **Chapter 5.** The reference example trace and analytic optimality proofs, continuous
   optimality conditions, mesh-uniform estimates, Neumann variants, and §5.3 are pending.
 * **Chapter 6.** The convection boundary identity, well-posedness of the concrete

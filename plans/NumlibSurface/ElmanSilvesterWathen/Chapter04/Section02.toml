@@ -1,79 +1,134 @@
 namespace = "ElmanSilvesterWathen.Chapter04"
 
-desc = '''
-Block Stokes preconditioners, spectra, residual/error equivalence and convergence. Chapter 3 supplies assembled pressure mass Q, stability/boundedness and pressure normalization, and Chapter 2 supplies spectral equivalence, multigrid contraction and Chebyshev. Reuse the existing saddle point matrix API, MatrixOrder and CStarAlgebra.inv_le_inv_iff, and Krylov.Convergence.MinRes. The full stabilized block spectral endpoints and assembled element mass equivalence require new reusable lemmas. The BenziGolubLiesen Section10.Block plan has an open stabilizedStokes_blockDiagonal_spectralIntervals node for the same backbone problem.
-'''
-
 [[node]]
 id = 'stokesPressureSchur'
-kind = 'definition'
-desc = '''
-Define S=B A⁻¹ Bᵀ+C and the velocity Schur form BᵀQ⁻¹B with pressure mass Q SPD. Express (4.9) as qᵀS q≥γ²qᵀQq on a pressure gauge (e.g. Q-orthogonal to the hydrostatic constant) in enclosed flow and on all pressures in nonenclosed flow. The printed q≠1 is insufficient, since multiples of 1 and near-constant vectors violate the bound. Use cross-multiplied inequalities throughout. For stabilized approximation relate γ²=δ_stab²/2 to Chapter 3 (3.187).
-'''
-deps = ["discreteStokesMatrix"]
 source = 'elman2014finite, §4.2, (4.8)–(4.12)'
+
+[[node]]
+id = 'stokesVelocitySchur'
+source = 'elman2014finite, §4.2, (4.10)'
+
+[[node]]
+id = 'stokesPressureGauge'
+source = 'elman2014finite, §4.2, (4.9)'
+
+[[node]]
+id = 'stokesSchurLowerBound'
+source = 'elman2014finite, §4.2, (4.9)'
+
+[[node]]
+id = 'stokesPressureSchur_pencil_gauge_bounds'
+source = 'elman2014finite, §4.2, (4.9) and (4.11)'
+
+[[node]]
+id = 'stokesSchur_velocityPressure_charpoly'
+source = 'elman2014finite, §4.2, (4.9)–(4.12)'
+
+[[node]]
+id = 'stokesPressureSchur_of_stabilized_infSup'
+kind = 'theorem'
+source = 'elman2014finite, §4.2, (4.9), and §3, (3.187)'
+desc = '''
+Derive the assembled pressure Schur lower bound on the normalized pressure space from the
+stabilized discrete inf–sup estimate, with γ²=δ_stab²/2.
+'''
+deps = ["stokesPressureSchur", "stokesSchurLowerBound"]
 
 [[node]]
 id = 'stokesSchur_velocityPressure_equivalence'
 kind = 'theorem'
 desc = '''
-For A,Q SPD and C=0, the positive spectrum of Q⁻¹/² B A⁻¹ Bᵀ Q⁻¹/² equals that of A⁻¹/² BᵀQ⁻¹ B A⁻¹/² with multiplicity. Consequently the pressure stability on the complement of the pressure kernel is equivalent to (4.10) on the A-orthogonal complement of ker B, and the boundedness Γ² on either side is equivalent to the other. The two upper bounds (4.11) and (4.12) concern the unstabilized term even when C≠0. Use singular values or Gram spectra and Chapter 3 for the PDE bound on Γ.
+Use stokesSchur_velocityPressure_charpoly to identify the positive spectrum of the symmetric representatives. Derive that pressure stability on the complement of the pressure kernel is equivalent to (4.10) on the A-orthogonal complement of ker B, and the boundedness Γ² on either side is equivalent to the other. The two upper bounds (4.11) and (4.12) concern the unstabilized term even when C≠0. Use singular values or Gram spectra and Chapter 3 for the PDE bound on Γ.
 '''
-deps = ["stokesPressureSchur"]
+deps = ["stokesPressureSchur", "stokesSchur_velocityPressure_charpoly"]
 source = 'elman2014finite, §4.2, (4.9)–(4.12)'
 
 [[node]]
 id = 'remark_4_1'
-kind = 'theorem'
-desc = '''
-Multiplying the second block row and its right-hand side by −1 gives the equivalent system with blocks [A Bᵀ; −B C] and [f; −g]. Its quadratic form is uᵀAu+pᵀCp, so its symmetric part is PSD for A SPD and C PSD. Reuse Matrix.hermitianPart_fromBlocks_neg_conjTranspose and Matrix.dotProduct_fromBlocks_neg_transpose_mulVec_nonneg.
-'''
-deps = ["discreteStokesMatrix"]
 source = 'elman2014finite, Remark 4.1, (4.13)'
 
 [[node]]
 id = 'stokesErrorNormMatrix'
-kind = 'definition'
-desc = '''
-Let E=diag(A,Q). The discrete natural squared norm is ‖[u;p]‖_E²=uᵀAu+pᵀQp, the sum of squared velocity gradient L² and pressure L² norms for reconstructed finite element differences.
-'''
 source = 'elman2014finite, §4.2.1, (4.14)'
 
 [[node]]
-id = 'stokesExactErrorPreconditioner'
-kind = 'definition'
+id = 'stokesErrorNormMatrix_quadratic'
+source = 'elman2014finite, §4.2.1, (4.14)'
+
+[[node]]
+id = 'stokesErrorNormMatrix_reconstruction'
+kind = 'theorem'
+source = 'elman2014finite, §4.2.1, (4.14) and Problem 4.1'
 desc = '''
-For symmetric invertible K, E SPD and r=Ke, ‖e‖_E=‖r‖_{K⁻¹ E K⁻¹}. The exact error preconditioner is M=K E⁻¹K, an SPD matrix with blocks A+BᵀQ⁻¹B, Bᵀ−BᵀQ⁻¹C, B−CQ⁻¹B and BA⁻¹Bᵀ+CQ⁻¹C. Give the C=0 simplification (4.17) for a stable mixed approximation. On a singular system use appropriate restriction before invoking an inverse.
+For assembled velocity stiffness A and pressure mass Q, identify the coefficient
+quadratic forms with the squared velocity-gradient and pressure-L² norms of
+the corresponding reconstructed finite element differences.
 '''
-deps = ["stokesErrorNormMatrix", "discreteStokesMatrix"]
+deps = ["stokesErrorNormMatrix_quadratic"]
+
+[[node]]
+id = 'stokesExactErrorPreconditioner'
 source = 'elman2014finite, §4.2.1, (4.15)–(4.17)'
 
 [[node]]
+id = 'stokesExactErrorPreconditioner_blocks'
+source = 'elman2014finite, §4.2.1, (4.16)'
+
+[[node]]
+id = 'stokesExactErrorPreconditioner_zero'
+source = 'elman2014finite, §4.2.1, (4.17)'
+
+[[node]]
+id = 'stokesExactErrorPreconditioner_inv'
+source = 'elman2014finite, §4.2.1, (4.15)'
+
+[[node]]
+id = 'stokesExactErrorPreconditioner_energy'
+source = 'elman2014finite, §4.2.1, (4.14)–(4.15)'
+
+[[node]]
 id = 'stokesBlockDiagonalPreconditioner'
-kind = 'definition'
-desc = '''
-Let M=diag(P,T) with both blocks SPD. Its solves split between velocity and pressure, and preconditioned eigenpairs satisfy K[u;p]=λM[u;p]. Allow P=diag(P_scalar,…,P_scalar) for the d equal velocity components. In later results use δP≤A≤ΔP and θ²T≤Q≤Θ²T in quadratic-form order, with δ,θ positive.
-'''
-deps = ["discreteStokesMatrix"]
+source = 'elman2014finite, §4.2.1, (4.18)–(4.19)'
+
+[[node]]
+id = 'stokesBlockDiagonalPreconditioner_solve_iff'
+source = 'elman2014finite, §4.2.1, (4.18)'
+
+[[node]]
+id = 'stokesBlockDiagonal_one_eigenvector'
+source = 'elman2014finite, §4.2.1, after (4.19)'
+
+[[node]]
+id = 'stokesUnstabilizedBlock_charpoly'
 source = 'elman2014finite, §4.2.1, (4.18)–(4.19)'
 
 [[node]]
 id = 'stokesIdealSchurPreconditioner_spectrum'
-kind = 'theorem'
-desc = '''
-For C=0, full-row-rank B, P=A and T=BA⁻¹Bᵀ, eigenvalue 1 has eigenspace ker B×{0} and multiplicity n_u−n_p, while (1±√5)/2 each have multiplicity n_p. Preconditioned MINRES solves in at most three iterations by an annihilating cubic. Reuse Matrix.fromBlocks_one_zero_cubic and the ideal Benzi–Golub–Liesen backbone for the grade bound; the full multiplicity proof can use the generalized eigenproblem.
-'''
-deps = ["stokesBlockDiagonalPreconditioner", "stokesPressureSchur", "preconditionedStokesMinRes_minimax"]
+source = 'elman2014finite, §4.2.1, after (4.19)'
+
+[[node]]
+id = 'stokesIdealSchurPreconditioner_minres'
 source = 'elman2014finite, §4.2.1, after (4.19)'
 
 [[node]]
 id = 'stokesPressureMassPreconditioner_spectrum'
-kind = 'theorem'
-desc = '''
-For stable nonenclosed flow (C=0, full-row-rank B), take P=A,T=Q. The ker B velocity eigenspace gives λ=1, and each pressure eigenvalue μ of Q⁻¹BA⁻¹Bᵀ yields λ=(1±√(1+4μ))/2 with the same multiplicity. With γ²≤μ≤Γ², give the two corresponding intervals and {1}. In enclosed flow use positive μ and add the hydrostatic zero. The uniform gap controls MINRES through (4.7).
-'''
-deps = ["stokesBlockDiagonalPreconditioner", "stokesSchur_velocityPressure_equivalence"]
 source = 'elman2014finite, §4.2.1, eigenvalue intervals preceding (4.20)'
+
+[[node]]
+id = 'stokesPressureMassPreconditioner_intervals'
+source = 'elman2014finite, §4.2.1, eigenvalue intervals preceding (4.20)'
+
+[[node]]
+id = 'stokesPressureMassPreconditioner_minres_uniform'
+kind = 'theorem'
+source = 'elman2014finite, §4.2.1, eigenvalue intervals preceding (4.20)'
+desc = '''
+Apply (4.7) to the two mass-preconditioned intervals with mesh-uniform positive bounds.
+For enclosed flow use the pressure-gauge estimate and the nonzero spectrum, allowing
+the hydrostatic zero for consistent systems. Prove a uniform iteration budget for fixed tolerance.
+'''
+deps = ["stokesPressureMassPreconditioner_intervals", "stokesPressureSchur_pencil_gauge_bounds",
+  "preconditionedStokesMinRes_minimax"]
 
 [[node]]
 id = 'lemma_4_2'
@@ -141,7 +196,7 @@ source = 'elman2014finite, §4.2.2, (4.28)'
 id = 'theorem_4_7'
 kind = 'theorem'
 desc = '''
-For A,P,Q,T SPD, C PSD, (4.9), (4.12), δP≤A≤ΔP, θ²T≤Q≤Θ²T and C≤ΥQ, every negative generalized eigenvalue of (K,M) is in [−Θ²(Γ²+Υ),(δ−√(δ²+4δγ²θ²))/2] and every positive one is in [δ,Δ+Γ²Θ²]. Bound via (4.33)–(4.43) eliminating pressure for λ>0 and velocity for λ<0, with Loewner inverse reversal. In enclosed flow a nonzero eigenpair has p T-orthogonal to the hydrostatic mode; transfer (4.9) from Q-normalized pressure to the T-quotient by minimizing each quadratic form over constants. The spectral inclusion applies only to nonzero eigenvalues.
+For A,P,Q,T SPD, C PSD, (4.9), (4.12), δP≤A≤ΔP, θ²T≤Q≤Θ²T and C≤ΥQ, every negative generalized eigenvalue of (K,M) is in [−Θ²(Γ²+Υ),(δ−√(δ²+4δγ²θ²))/2] and every positive one is in [δ,Δ+Γ²Θ²]. Bound via (4.33)–(4.43) eliminating pressure for λ>0 and velocity for λ<0, with Loewner inverse reversal. In enclosed flow assume the hydrostatic vector belongs to ker Bᵀ ∩ ker C. A nonzero eigenpair then has p T-orthogonal to that mode; transfer (4.9) from Q-normalized pressure to the T-quotient by minimizing each quadratic form over constants. The spectral inclusion applies only to nonzero eigenvalues.
 '''
 deps = ["stokesBlockDiagonalPreconditioner", "stokesSchur_velocityPressure_equivalence", "lemma_4_6", "stokesStabilizationBound"]
 source = 'elman2014finite, Theorem 4.7, (4.29)–(4.32), (4.44)'
@@ -244,3 +299,14 @@ Residual norms are nonincreasing and the bound at each even step also bounds the
 '''
 deps = ["theorem_4_14"]
 source = 'elman2014finite, §4.2.4, after (4.54), (4.55)'
+
+[[node]]
+id = 'stokesPressureMassPreconditioner_gaugedIntervals'
+kind = 'theorem'
+desc = 'Establish the positive gap for nonhydrostatic eigenvalues in the enclosed mass-preconditioned system using the orthogonal pressure gauge and the one-dimensional hydrostatic pressure kernel. Allow n_p−1≤n_u.'
+source = 'elman2014finite, §4.2.1, (4.20)–(4.25)'
+deps = ['stokesPressureSchur_pencil_gauge_bounds', 'stokesPressureMassPreconditioner_intervals']
+
+[[node]]
+id = 'stokesBlockDiagonal_one_eigenvector_of_posDef'
+source = 'elman2014finite, §4.2.1, (4.20)–(4.21)'
