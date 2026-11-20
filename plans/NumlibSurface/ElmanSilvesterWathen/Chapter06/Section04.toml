@@ -51,30 +51,6 @@ id = "remark_6_5_of_boundedHessian"
 source = 'elman2014finite, Remark 6.5, optimal Galerkin order for small mesh Péclet factor'
 
 [[node]]
-id = "theorem_6_6_rectangularQ1"
-kind = "theorem"
-source = 'elman2014finite, Theorem 6.6, rectangular Q₁ branch'
-desc = """
-Prove the streamline diffusion rate on a conforming physical rectangular Q₁ mesh,
-using the full Dirichlet nodal lift, uniform aspect ratio and a common stabilization
-weight. Use the assembled Q₁ interpolant and exact essential lift, and construct
-the compatible broken H² carrier. The triangular rate and common-weight comparison
-are in StreamlineError.
-"""
-deps = ["streamlineDiffusion_hessianBound_of_approximation", "streamlineDiffusion_rectangularQ1Space"]
-
-[[node]]
-id = "remark_6_8"
-kind = "theorem"
-source = '''
-elman2014finite, Remark 6.8
-'''
-desc = '''
-For normalized wind, in the convection range with δ comparable to h, the Galerkin gradient estimate scales as Pe_h h, and the SD streamline and crosswind estimates as h and Pe_h^(1/2)h, respectively, all multiplied by ‖D²u‖.
-'''
-deps = ["theorem_6_4_triangularP1", "theorem_6_4_rectangularQ1", "theorem_6_6_triangularP1", "theorem_6_6_rectangularQ1", "streamlineDiffusion_streamlineRate"]
-
-[[node]]
 id = "shishkinTransition"
 kind = "definition"
 source = '''

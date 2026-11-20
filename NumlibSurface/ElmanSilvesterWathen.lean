@@ -383,8 +383,7 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 6.** The exact side profiles in Example 6.1.2, characteristic and interior
   layer widths, and the stream-function existence and level parametrization are pending.
   The convection boundary identity for winds of lower regularity and the domain results for
-  general bounded Lipschitz domains are pending. The fitted rectangular streamline
-  diffusion rate is pending. For the error estimators, rectangular
+  general bounded Lipschitz domains are pending. The fitted rectangular rate is proved in `Chapter06.StreamlineError`. For the error estimators, rectangular
   residual localization, mesh-uniform stability of the coarse and correction-space tests,
   the streamline diffusion coarse-test bound, and patch efficiency are pending.
   Section 6.3 still needs higher-order mesh-uniform inverse constants, global

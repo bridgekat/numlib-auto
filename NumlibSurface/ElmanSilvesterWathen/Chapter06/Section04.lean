@@ -17,6 +17,8 @@ rectangular $Q_1$ discretizations. The comparison energy retains the natural
 outflow convection flux. The gradient bound uses the minimum angle of the triangles
 or the maximum aspect ratio of the rectangles. Both estimates use an exact discrete
 essential lift and closure-continuous nodal interpolation.
+The triangular and fitted rectangular streamline diffusion rates are proved in
+`ElmanSilvesterWathen.Chapter06.StreamlineError`.
 
 The volume residual, outward diffusive flux residuals, and local correction problem of
 §6.4.2 of [elman2014finite] give a gradient estimator and a cell oscillation term.
@@ -42,8 +44,6 @@ and edge loads give conditional reliability with an explicit coarse-test defect.
 
 ## Not formalized
 
-* The fitted rectangular branch of the streamline diffusion rate remains open.
-  The triangular rate is in `ElmanSilvesterWathen.Chapter06.StreamlineError`.
 * Rectangular-mesh residual localization, mesh-uniform coarse and correction-space
   stability, the streamline diffusion bound for the coarse-test defect, and
   patch efficiency remain open.

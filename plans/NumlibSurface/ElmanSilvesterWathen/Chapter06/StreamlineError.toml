@@ -87,3 +87,43 @@ source = 'elman2014finite, Remark 6.7, combined viscous and directional control'
 [[node]]
 id = "streamlineDiffusion_orthogonal_of_H2"
 source = 'elman2014finite, (6.52)–(6.54), global strong equation'
+
+[[node]]
+id = "poissonRectangle_interpolate_eq_rectangularQ1"
+source = 'elman2014finite, (1.26), (6.56), physical rectangular Q₁ interpolation'
+
+[[node]]
+id = "streamlineRectangularDirichletPartition"
+source = 'elman2014finite, (6.41), fitted rectangular volume cells'
+
+[[node]]
+id = "streamlineDiffusion_fittedRectangularQ1Space"
+source = 'elman2014finite, (6.56)–(6.58), physical cell Sobolev lift'
+
+[[node]]
+id = "theorem_6_6_rectangularQ1"
+source = 'elman2014finite, Theorem 6.6, fitted rectangular Q₁ branch'
+
+[[node]]
+id = "crosswindDirection"
+source = 'elman2014finite, Remark 6.8, crosswind direction'
+
+[[node]]
+id = "crosswindDirection_norm"
+source = 'elman2014finite, Remark 6.8, wind speed under rotation'
+
+[[node]]
+id = "crosswindDirection_inner"
+source = 'elman2014finite, Remark 6.8, orthogonality of the crosswind direction'
+
+[[node]]
+id = "constantTransportWind"
+source = 'elman2014finite, Theorem 6.6, constant physical wind'
+
+[[node]]
+id = "constantTransportWind_eq_closureWindLp"
+source = 'elman2014finite, Theorem 6.6, constant wind as a volume representative'
+
+[[node]]
+id = "remark_6_8"
+source = 'elman2014finite, Remark 6.8, explicit mesh Péclet scalings'
