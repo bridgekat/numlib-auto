@@ -176,17 +176,39 @@ id = 'poissonQ1Interpolation_gradNorm_le'
 source = 'elman2014finite, Theorem 1.19, assembled interpolation estimate'
 
 [[node]]
-id = 'poissonQ1ConformingAssembly'
+id = 'theorem_1_19'
+source = 'elman2014finite, Theorem 1.19, (1.80), assembled rectangular Q₁ space'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh'
+source = 'elman2014finite, §1.3.2, face-to-face rectangular mesh'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.q1NodalInterpolation'
+source = 'elman2014finite, §1.3.2, assembled Q₁ nodal degrees of freedom'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.q1Interp_mem_trial'
+source = 'elman2014finite, (1.18)–(1.19), rectangular discrete essential lift'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.agreeOnSideVertices_of_trace'
+source = 'elman2014finite, Theorem 1.19, boundary data interpolation'
+
+[[node]]
+id = 'poissonRectangleQ1Refinement'
 kind = 'theorem'
 desc = '''
-Construct the global conforming rectangular Q₁ space and its vertex interpolant
-on a fitted rectangular mesh. Prove edge gluing, Sobolev membership and the
-cell restrictions, and verify the Dirichlet trace constraints for the trial
-interpolant in Theorem 1.19. Derive a closure-continuous representative from
-the geometric Sobolev extension hypotheses and use the maximum edge length.
+Construct a conforming triangular refinement and certify the closed-cell
+intersection and polygon boundary data for concrete face-to-face rectangular
+tilings. Derive the no-slits and Sobolev extension hypotheses for the intended
+domains. The assembled nodal space and essential lift are proved given these
+certificates. A mesh with hanging nodes requires constraints at the hanging
+vertices. The Q₂ and general bilinear-mapped quadrilateral spaces have separate
+assembly obligations.
 '''
-deps = ["definition_1_18", "poissonRectangle_H2_exists_continuous_representative"]
-source = 'elman2014finite, §1.5.1, (1.77)–(1.80)'
+source = 'elman2014finite, §1.3.2 and Theorem 1.19'
+deps = ["theorem_1_19"]
 
 [[node]]
 id = 'remark_1_20'
@@ -234,7 +256,7 @@ nodes, and provide the closure-continuous H^(m+1) representative from
 the domain geometry when needed.
 '''
 source = 'elman2014finite, Theorem 1.21, (1.81), conforming Q_m construction'
-deps = ["theorem_1_21_rectangular", "poissonQ1ConformingAssembly"]
+deps = ["theorem_1_21_rectangular", "theorem_1_19"]
 
 [[node]]
 id = 'poissonResiduals'
@@ -319,13 +341,6 @@ source = 'elman2014finite, §1.5.1, nodal H² data in Lemmas 1.11–1.12'
 [[node]]
 id = 'poissonRectangle_H2_exists_continuous_representative'
 source = 'elman2014finite, §1.5.1, rectangular vertex interpolation'
-
-[[node]]
-id = 'theorem_1_19'
-kind = 'theorem'
-source = 'elman2014finite, Theorem 1.19, (1.80)'
-desc = '''Instantiate the rectangular Q₁ Galerkin estimate with the actual conforming global vertex interpolant and admissible Dirichlet lift on a fitted, shape-regular mesh. Establish edge-to-edge conformity or an explicit compatible constraint for hanging nodes.'''
-deps = ['theorem_1_19_of_admissible_interpolant', 'poissonQ1ConformingAssembly']
 
 [[node]]
 id = 'poissonP1Interpolation_L2_le'

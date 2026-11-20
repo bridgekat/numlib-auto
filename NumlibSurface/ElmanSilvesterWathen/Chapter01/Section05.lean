@@ -46,6 +46,9 @@ discrete essential traces agree and the gradient controls the homogeneous norm.
 * Proposition 1.17 gives the aspect factors for the affine rectangle. Definition 1.18
   records the uniform aspect condition, and Theorem 1.19 gives the Q₁ Galerkin
   rate once the conforming vertex interpolant is admissible.
+* On edge-to-edge axis-aligned rectangle meshes with a certified triangular
+  refinement, shared corner data give the conforming Q₁ Sobolev space and nodal
+  equivalence. Theorem 1.19 applies to the assembled essential lift.
 * Proposition 1.22 gives the exact square transfer of the Q₂ interpolation error
   and third-derivative seminorm. The rectangular branch of Theorem 1.21 combines
   the tensor interpolation estimate, Sobolev summation and Galerkin orthogonality.
@@ -78,9 +81,11 @@ discrete essential traces agree and the gradient controls the homogeneous norm.
   counterexample to the printed mixed-boundary constant, geometric verification
   for essential partitions that cut mesh edges, and a posteriori estimates
   are pending.
-* The conforming global tensor spaces on concrete rectangular meshes and
-  verification of their Dirichlet nodal lifts are pending. The higher-degree
-  triangular branch of Theorem 1.21 is also pending.
+* Constructing the refinement and boundary certificates for general families
+  of rectangular tilings is pending. The assembly applies to edge-to-edge Q₁
+  rectangles. Hanging-node constraints and Q₂ and general bilinear-mapped
+  quadrilateral assembly and the higher-degree triangular branch of Theorem
+  1.21 are pending.
 -/
 
 open MeasureTheory Set TopologicalSpace
@@ -3027,6 +3032,557 @@ theorem theorem_1_21_rectangular {k : ℕ} (hk : 1 ≤ k)
     {σD σN traceD traceN gD gN f free lift uh} hfree hiv hu hg => ?_⟩
   exact ((theorem_1_3 hfree hu hg).2 ⟨iv, hiv, rfl⟩).trans
     (hI mesh u v hv hc iv hi β h hβ hh hasp hsize)
+
+namespace PoissonRectangle
+
+private def refVertex (i : Fin 4) : Plane :=
+  poissonReferenceTensorNode q1Axis (quadrilateralVertexIndex i)
+
+/-- The physical corners in cyclic order, starting at the lower-left corner. -/
+noncomputable def vertex (T : PoissonRectangle) (i : Fin 4) : Plane :=
+  T.linearPart (refVertex i) + T.center
+
+/-- On all four edges the coordinate that varies runs from the smaller to the
+larger endpoint. This fixes the same orientation on each side of a shared edge. -/
+def edgeStart : Fin 4 → Fin 4 := ![0, 1, 3, 0]
+
+def edgeEnd : Fin 4 → Fin 4 := ![1, 2, 2, 3]
+
+/-- The closed interval between the two physical endpoints of a rectangle side. -/
+noncomputable def edge (T : PoissonRectangle) (e : Fin 4) : Set Plane :=
+  segment ℝ (T.vertex (edgeStart e)) (T.vertex (edgeEnd e))
+
+theorem interpolate_vertex (T : PoissonRectangle) (u : Plane → ℝ) (i : Fin 4) :
+    T.interpolate u (T.vertex i) = u (T.vertex i) :=
+  T.interpolate_apply_vertex u (quadrilateralVertexIndex i)
+
+private theorem referenceQ1_eval_quadMap (u : Plane → ℝ) (x : Plane) :
+    poissonReferenceTensor q1Axis u x = quadrilateralMap (u ∘ refVertex) (fun i => x i) := by
+  let e := Equiv.ofBijective quadrilateralVertexIndex (by decide)
+  simpa only [poissonReferenceTensor, Approximation.nodalInterp_apply, quadrilateralMap,
+    quadrilateralShape, Function.comp_apply, refVertex, e, Equiv.ofBijective_apply] using
+    (e.sum_comp (fun i => TensorLagrange.shape q1Axis i (fun j => x j) •
+      u (poissonReferenceTensorNode q1Axis i))).symm
+
+private theorem affine_lineMap_image (T : PoissonRectangle) (x y : Plane) (t : ℝ) :
+    T.linearPart (AffineMap.lineMap x y t) + T.center =
+      AffineMap.lineMap (T.linearPart x + T.center) (T.linearPart y + T.center) t := by
+  simp only [AffineMap.lineMap_apply_module, map_add, map_smul]
+  module
+
+private theorem refEdge_coords (e : Fin 4) (t : ℝ) :
+    (fun j => AffineMap.lineMap (refVertex (edgeStart e)) (refVertex (edgeEnd e)) t j) =
+      ![![2 * t - 1, -1], ![1, 2 * t - 1], ![2 * t - 1, 1], ![-1, 2 * t - 1]] e := by
+  funext j
+  fin_cases e <;> fin_cases j <;>
+    simp [refVertex, edgeStart, edgeEnd, quadrilateralVertexIndex, poissonReferenceTensorNode,
+      TensorLagrange.node, q1Axis, AffineMap.lineMap_apply_module, PiLp.add_apply, PiLp.smul_apply] <;> ring
+
+private theorem referenceQ1_edge (u : Plane → ℝ) (e : Fin 4) (t : ℝ) :
+    poissonReferenceTensor q1Axis u
+      (AffineMap.lineMap (refVertex (edgeStart e)) (refVertex (edgeEnd e)) t) =
+      (1 - t) * u (refVertex (edgeStart e)) + t * u (refVertex (edgeEnd e)) := by
+  rw [referenceQ1_eval_quadMap, refEdge_coords]
+  fin_cases e
+  · change quadrilateralMap (u ∘ refVertex) ![2 * t - 1, -1] =
+      (1 - t) * u (refVertex 0) + t * u (refVertex 1)
+    rw [quadrilateralMap_bottom]
+    simp only [Function.comp_apply, smul_eq_mul]
+    ring
+  · change quadrilateralMap (u ∘ refVertex) ![1, 2 * t - 1] =
+      (1 - t) * u (refVertex 1) + t * u (refVertex 2)
+    rw [quadrilateralMap_right]
+    simp only [Function.comp_apply, smul_eq_mul]
+    ring
+  · change quadrilateralMap (u ∘ refVertex) ![2 * t - 1, 1] =
+      (1 - t) * u (refVertex 3) + t * u (refVertex 2)
+    rw [quadrilateralMap_top]
+    simp only [Function.comp_apply, smul_eq_mul]
+    ring
+  · change quadrilateralMap (u ∘ refVertex) ![-1, 2 * t - 1] =
+      (1 - t) * u (refVertex 0) + t * u (refVertex 3)
+    rw [quadrilateralMap_left]
+    simp only [Function.comp_apply, smul_eq_mul]
+    ring
+
+/-- A physical Q₁ edge restriction is the one-dimensional affine interpolant
+of the two endpoint values. -/
+theorem interpolate_lineMap (T : PoissonRectangle) (u : Plane → ℝ) (e : Fin 4) (t : ℝ) :
+    T.interpolate u (AffineMap.lineMap (T.vertex (edgeStart e)) (T.vertex (edgeEnd e)) t) =
+      (1 - t) * u (T.vertex (edgeStart e)) + t * u (T.vertex (edgeEnd e)) := by
+  rw [show AffineMap.lineMap (T.vertex (edgeStart e)) (T.vertex (edgeEnd e)) t =
+    T.linearPart (AffineMap.lineMap (refVertex (edgeStart e)) (refVertex (edgeEnd e)) t) +
+      T.center from (affine_lineMap_image T _ _ _).symm]
+  change T.pullback (T.interpolate u) _ = _
+  rw [T.pullback_interpolate]
+  exact referenceQ1_edge (T.pullback u) e t
+
+/-- Q₁ interpolants agree on a shared physical edge when their data agree at
+its two endpoints. Both side indices use the increasing orientation. -/
+theorem interpolate_eqOn_shared_edge {T S : PoissonRectangle} {e f : Fin 4} {u v : Plane → ℝ}
+    (h₀ : T.vertex (edgeStart e) = S.vertex (edgeStart f))
+    (h₁ : T.vertex (edgeEnd e) = S.vertex (edgeEnd f))
+    (hu₀ : u (T.vertex (edgeStart e)) = v (S.vertex (edgeStart f)))
+    (hu₁ : u (T.vertex (edgeEnd e)) = v (S.vertex (edgeEnd f))) :
+    Set.EqOn (T.interpolate u) (S.interpolate v) (T.edge e) := by
+  intro x hx
+  rw [edge, segment_eq_image_lineMap] at hx
+  obtain ⟨t, _, rfl⟩ := hx
+  change T.interpolate u (AffineMap.lineMap _ _ t) = S.interpolate v (AffineMap.lineMap _ _ t)
+  rw [T.interpolate_lineMap]
+  calc
+    _ = (1 - t) * v (S.vertex (edgeStart f)) + t * v (S.vertex (edgeEnd f)) := by rw [hu₀, hu₁]
+    _ = _ := by rw [h₀, h₁, S.interpolate_lineMap]
+
+private theorem mapsTo_closedCell (T : PoissonRectangle) :
+    Set.MapsTo (fun x => T.linearPart x + T.center)
+      (closure (poissonReferenceSquare : Set Plane)) (closure (T.cell : Set Plane)) := by
+  apply Set.MapsTo.closure _ (T.linearPart.continuous.add continuous_const)
+  intro x hx
+  rw [← T.image_ref]
+  exact Set.mem_image_of_mem _ hx
+
+theorem vertex_mem_closure_cell (T : PoissonRectangle) (i : Fin 4) :
+    T.vertex i ∈ closure (T.cell : Set Plane) := by
+  apply T.mapsTo_closedCell
+  apply referenceSquare_mem_closure
+  intro j
+  change q1Axis (quadrilateralVertexIndex i j) ∈ Icc (-1 : ℝ) 1
+  generalize quadrilateralVertexIndex i j = k
+  fin_cases k <;> norm_num [q1Axis]
+
+theorem edge_subset_closure_cell (T : PoissonRectangle) (e : Fin 4) :
+    T.edge e ⊆ closure (T.cell : Set Plane) := by
+  intro x hx
+  rw [edge, segment_eq_image_lineMap] at hx
+  obtain ⟨t, ht, rfl⟩ := hx
+  rw [show AffineMap.lineMap (T.vertex (edgeStart e)) (T.vertex (edgeEnd e)) t =
+    T.linearPart (AffineMap.lineMap (refVertex (edgeStart e)) (refVertex (edgeEnd e)) t) +
+      T.center from (affine_lineMap_image T _ _ _).symm]
+  apply T.mapsTo_closedCell
+  apply referenceSquare_mem_closure
+  change ∀ j, (fun j => AffineMap.lineMap (refVertex (edgeStart e)) (refVertex (edgeEnd e)) t j) j
+    ∈ Icc (-1 : ℝ) 1
+  rw [refEdge_coords]
+  have hlo := ht.1
+  have hhi := ht.2
+  intro j
+  fin_cases e <;> fin_cases j <;> norm_num <;> constructor <;> linarith
+
+end PoissonRectangle
+
+private theorem rectangle_q1_add (T : PoissonRectangle) (u v : Plane → ℝ) (x : Plane) :
+    T.interpolate (u + v) x = T.interpolate u x + T.interpolate v x := by
+  simp only [PoissonRectangle.interpolate, PoissonRectangle.tensorInterpolate,
+    poissonReferenceTensor, Approximation.nodalInterp_apply, Function.comp_apply,
+    PoissonRectangle.pullback, Pi.add_apply, smul_add, Finset.sum_add_distrib]
+
+private theorem rectangle_q1_smul (T : PoissonRectangle) (a : ℝ) (u : Plane → ℝ) (x : Plane) :
+    T.interpolate (a • u) x = a * T.interpolate u x := by
+  simp only [PoissonRectangle.interpolate, PoissonRectangle.tensorInterpolate,
+    poissonReferenceTensor, Approximation.nodalInterp_apply, Function.comp_apply,
+    PoissonRectangle.pullback, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, mul_left_comm]
+
+private theorem rectangle_q1_contDiff (T : PoissonRectangle) (u : Plane → ℝ) :
+    ContDiff ℝ 1 (T.interpolate u) := by
+  have h (i : Fin 2 → Fin 2) :
+      ContDiff ℝ 1 (fun y : Plane =>
+        TensorLagrange.shape q1Axis i (fun j => T.linearPart.symm (y - T.center) j) *
+          T.pullback u (poissonReferenceTensorNode q1Axis i)) :=
+    ((referenceTensorShape_contDiff q1Axis i 1).comp
+      (T.linearPart.symm.contDiff.comp (contDiff_id.sub contDiff_const))).mul contDiff_const
+  simpa only [PoissonRectangle.interpolate, PoissonRectangle.tensorInterpolate, Function.comp_def,
+    poissonReferenceTensor, Approximation.nodalInterp_apply, smul_eq_mul] using
+    (ContDiff.sum (s := Finset.univ) fun i _ => h i)
+
+/-- A face-to-face axis-aligned rectangular mesh with a conforming triangular refinement.
+The closed cells meet only at common vertices or along a common whole side.
+The refinement supplies the existing Sobolev gluing and polygon trace machinery. -/
+structure PoissonRectangleQ1Mesh (D : Opens Plane) (I : Type*)
+    extends PoissonRectanglePartition D I where
+  triangulation : Triangulation D
+  owner : triangulation.elems → I
+  triangle_in_cell : ∀ t, triangulation.closedK t ⊆ closure ((cells (owner t)).cell : Set Plane)
+  cell_covered : ∀ i x, x ∈ closure ((cells i).cell : Set Plane) →
+    ∃ t, owner t = i ∧ x ∈ triangulation.closedK t
+  meet : ∀ i j, i ≠ j → ∀ x, x ∈ closure ((cells i).cell : Set Plane) →
+      x ∈ closure ((cells j).cell : Set Plane) →
+    (∃ a b, x = (cells i).vertex a ∧ x = (cells j).vertex b) ∨
+    (∃ e f, (cells i).vertex (PoissonRectangle.edgeStart e) =
+        (cells j).vertex (PoissonRectangle.edgeStart f) ∧
+      (cells i).vertex (PoissonRectangle.edgeEnd e) =
+        (cells j).vertex (PoissonRectangle.edgeEnd f) ∧ x ∈ (cells i).edge e)
+
+namespace PoissonRectangleQ1Mesh
+
+variable {D : Opens Plane} {I : Type*} (M : PoissonRectangleQ1Mesh D I)
+
+private theorem compatible (u : Plane → ℝ) :
+    M.triangulation.Compatible (fun t => (M.cells (M.owner t)).interpolate u) := by
+  intro t s x ht hs
+  change (M.cells (M.owner t)).interpolate u x = (M.cells (M.owner s)).interpolate u x
+  by_cases h : M.owner t = M.owner s
+  · rw [h]
+  rcases M.meet (M.owner t) (M.owner s) h x (M.triangle_in_cell t ht)
+      (M.triangle_in_cell s hs) with ⟨a, b, ha, hb⟩ | ⟨e, f, h₀, h₁, hx⟩
+  · calc
+      _ = u x := by rw [ha, PoissonRectangle.interpolate_vertex]
+      _ = _ := by rw [hb, PoissonRectangle.interpolate_vertex]
+  · exact PoissonRectangle.interpolate_eqOn_shared_edge h₀ h₁
+      (congrArg u h₀) (congrArg u h₁) hx
+
+/-- The pointwise Q₁ interpolant assembled from the physical rectangular pieces. -/
+noncomputable def glued (u : Plane → ℝ) : Plane → ℝ :=
+  M.triangulation.glue (fun t => (M.cells (M.owner t)).interpolate u)
+
+theorem glued_on_cell (u : Plane → ℝ) (i : I) :
+    Set.EqOn (M.glued u) ((M.cells i).interpolate u) (closure ((M.cells i).cell : Set Plane)) := by
+  intro x hx
+  obtain ⟨t, ht, hxt⟩ := M.cell_covered i x hx
+  exact (M.triangulation.glue_eq_of_mem_closedK (M.compatible u) t hxt).trans
+    (congrArg (fun j => (M.cells j).interpolate u x) ht)
+
+theorem continuousOn_glued (u : Plane → ℝ) :
+    ContinuousOn (M.glued u) (closure (D : Set Plane)) :=
+  M.triangulation.continuousOn_glue (M.compatible u)
+    (fun t => (rectangle_q1_contDiff (M.cells (M.owner t)) u).continuous.continuousOn)
+
+private theorem exists_q1Interp (u : Plane → ℝ) :
+    ∃ w : SobolevEuclidean 2 1 2 D, fn w =ᵐ[volume.restrict (D : Set Plane)] M.glued u :=
+  ((M.triangulation.memSobolev_glue (M.compatible u)
+    (fun t => rectangle_q1_contDiff (M.cells (M.owner t)) u) 2).memSobolevMultiIndex
+      (b := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis)).exists_sobolevMultiIndex
+
+/-- Assemble the rectangular Q₁ interpolant as an actual weak H¹ function. -/
+noncomputable def q1Interp (u : Plane → ℝ) : SobolevEuclidean 2 1 2 D :=
+  (M.exists_q1Interp u).choose
+
+theorem fn_q1Interp (u : Plane → ℝ) :
+    fn (M.q1Interp u) =ᵐ[volume.restrict (D : Set Plane)] M.glued u :=
+  (M.exists_q1Interp u).choose_spec
+
+theorem fn_q1Interp_on_cell (u : Plane → ℝ) (i : I) :
+    fn (M.q1Interp u) =ᵐ[volume.restrict ((M.cells i).cell : Set Plane)]
+      (M.cells i).interpolate u := by
+  have h : fn (M.q1Interp u) =ᵐ[volume.restrict ((M.cells i).cell : Set Plane)] M.glued u :=
+    ae_restrict_of_ae_restrict_of_subset (M.cell_le i) (M.fn_q1Interp u)
+  exact h.trans (((ae_restrict_mem (M.cells i).cell.isOpen.measurableSet)).mono
+    (fun _ hx => M.glued_on_cell u i (subset_closure hx)))
+
+/-- The rectangular nodal interpolant is linear in its input data. -/
+noncomputable def q1InterpLinear : (Plane → ℝ) →ₗ[ℝ] SobolevEuclidean 2 1 2 D where
+  toFun := M.q1Interp
+  map_add' u v := by
+    apply SobolevMultiIndex.ext_of_fn_ae_eq
+    filter_upwards [M.fn_q1Interp (u + v), M.fn_q1Interp u, M.fn_q1Interp v,
+      SobolevMultiIndex.fn_add (M.q1Interp u) (M.q1Interp v),
+      ae_restrict_mem D.isOpen.measurableSet] with x huv hu hv ha hx
+    rw [huv, ha, Pi.add_apply, hu, hv]
+    obtain ⟨t, ht⟩ := Set.mem_iUnion.mp (M.triangulation.subset_iUnion_closedK hx)
+    rw [M.glued_on_cell _ (M.owner t) (M.triangle_in_cell t ht),
+      M.glued_on_cell u (M.owner t) (M.triangle_in_cell t ht),
+      M.glued_on_cell v (M.owner t) (M.triangle_in_cell t ht), rectangle_q1_add]
+  map_smul' a u := by
+    apply SobolevMultiIndex.ext_of_fn_ae_eq
+    filter_upwards [M.fn_q1Interp (a • u), M.fn_q1Interp u,
+      SobolevMultiIndex.fn_smul a (M.q1Interp u),
+      ae_restrict_mem D.isOpen.measurableSet] with x hau hu ha hx
+    change fn (M.q1Interp (a • u)) x = fn (a • M.q1Interp u) x
+    rw [hau, ha, Pi.smul_apply, hu]
+    obtain ⟨t, ht⟩ := Set.mem_iUnion.mp (M.triangulation.subset_iUnion_closedK hx)
+    rw [M.glued_on_cell _ (M.owner t) (M.triangle_in_cell t ht),
+      M.glued_on_cell u (M.owner t) (M.triangle_in_cell t ht), rectangle_q1_smul, smul_eq_mul]
+
+/-- The conforming rectangular Q₁ carrier, obtained from the common vertex data. -/
+noncomputable def q1Space : Submodule ℝ (SobolevEuclidean 2 1 2 D) := M.q1InterpLinear.range
+
+theorem q1Interp_mem (u : Plane → ℝ) : M.q1Interp u ∈ M.q1Space := ⟨u, rfl⟩
+
+end PoissonRectangleQ1Mesh
+
+namespace PoissonRectangle
+
+theorem interpolate_congr_vertices (T : PoissonRectangle) {u v : Plane → ℝ}
+    (h : ∀ i, u (T.vertex i) = v (T.vertex i)) :
+    T.interpolate u = T.interpolate v := by
+  funext x
+  change poissonReferenceTensor q1Axis (T.pullback u) (T.linearPart.symm (x - T.center)) =
+    poissonReferenceTensor q1Axis (T.pullback v) (T.linearPart.symm (x - T.center))
+  rw [referenceQ1_eval_quadMap, referenceQ1_eval_quadMap]
+  have h' : T.pullback u ∘ refVertex = T.pullback v ∘ refVertex := funext h
+  rw [h']
+
+end PoissonRectangle
+
+namespace PoissonRectangleQ1Mesh
+
+variable {D : Opens Plane} {I : Type*} (M : PoissonRectangleQ1Mesh D I)
+
+/-- Global Q₁ nodes are the physical corners, with coincident corners identified. -/
+noncomputable def vertexSet : Set Plane :=
+  Set.range (fun p : I × Fin 4 => (M.cells p.1).vertex p.2)
+
+abbrev Vertex := {x : Plane // x ∈ M.vertexSet}
+
+@[instance_reducible] noncomputable def vertexFintype [Finite I] : Fintype M.Vertex :=
+  (Set.finite_range (fun p : I × Fin 4 => (M.cells p.1).vertex p.2)).fintype
+
+theorem glued_vertex (u : Plane → ℝ) (i : I) (j : Fin 4) :
+    M.glued u ((M.cells i).vertex j) = u ((M.cells i).vertex j) :=
+  (M.glued_on_cell u i ((M.cells i).vertex_mem_closure_cell j)).trans
+    ((M.cells i).interpolate_vertex u j)
+
+theorem q1Interp_congr_vertices {u v : Plane → ℝ} (h : Set.EqOn u v M.vertexSet) :
+    M.q1Interp u = M.q1Interp v := by
+  have hg : M.glued u = M.glued v := by
+    apply congrArg M.triangulation.glue
+    funext t
+    exact (M.cells (M.owner t)).interpolate_congr_vertices (fun j => h ⟨(M.owner t, j), rfl⟩)
+  apply SobolevMultiIndex.ext_of_fn_ae_eq
+  exact (M.fn_q1Interp u).trans (hg.symm ▸ (M.fn_q1Interp v).symm)
+
+open Classical in
+private noncomputable def extendVertexData : (M.Vertex → ℝ) →ₗ[ℝ] (Plane → ℝ) where
+  toFun a x := if hx : x ∈ M.vertexSet then a ⟨x, hx⟩ else 0
+  map_add' a b := by
+    classical
+    funext x
+    by_cases hx : x ∈ M.vertexSet <;> simp [hx]
+  map_smul' a b := by
+    classical
+    funext x
+    by_cases hx : x ∈ M.vertexSet <;> simp [hx]
+
+private theorem extendVertexData_apply (a : M.Vertex → ℝ) (x : M.Vertex) :
+    M.extendVertexData a x.val = a x := by
+  classical
+  simp [extendVertexData, x.property]
+
+/-- **Section 1.3.2** of [elman2014finite], axis-aligned rectangles.
+The assembled conforming Q₁ space has exactly one degree of freedom at each
+physical vertex. Nodal arrays determine the Sobolev class uniquely. -/
+noncomputable def q1NodalInterpolation : (M.Vertex → ℝ) ≃ₗ[ℝ] M.q1Space := by
+  classical
+  let L := (M.q1InterpLinear.comp M.extendVertexData).codRestrict M.q1Space
+    (fun a => M.q1Interp_mem (M.extendVertexData a))
+  refine LinearEquiv.ofBijective L ⟨?_, ?_⟩
+  · intro a b hab
+    have hw : M.q1Interp (M.extendVertexData a) = M.q1Interp (M.extendVertexData b) :=
+      congrArg Subtype.val hab
+    have hrep : M.glued (M.extendVertexData a) =ᵐ[volume.restrict (D : Set Plane)]
+        M.glued (M.extendVertexData b) :=
+      (M.fn_q1Interp _).symm.trans (hw.symm ▸ M.fn_q1Interp _)
+    have he := (M.continuousOn_glued (M.extendVertexData a)).eqOn_closure_of_ae_eq D.isOpen
+      (M.continuousOn_glued (M.extendVertexData b)) hrep
+    funext x
+    obtain ⟨⟨i, j⟩, hx⟩ := x.property
+    change (M.cells i).vertex j = x.val at hx
+    have hmem : x.val ∈ closure (D : Set Plane) :=
+      hx ▸ closure_mono (M.cell_le i) ((M.cells i).vertex_mem_closure_cell j)
+    have hloc := he hmem
+    rw [← hx, M.glued_vertex, M.glued_vertex, hx,
+      M.extendVertexData_apply a x, M.extendVertexData_apply b x] at hloc
+    exact hloc
+  · rintro ⟨w, ⟨u, rfl⟩⟩
+    refine ⟨fun x => u x.val, Subtype.ext ?_⟩
+    apply M.q1Interp_congr_vertices
+    intro x hx
+    exact M.extendVertexData_apply _ ⟨x, hx⟩
+
+/-- The nodal equivalence has a continuous representative with exactly the
+prescribed values at the identified physical vertices. -/
+theorem q1NodalInterpolation_hasRepresentative (a : M.Vertex → ℝ) :
+    ∃ v : Plane → ℝ, ContinuousOn v (closure (D : Set Plane)) ∧
+      fn (M.q1NodalInterpolation a).val =ᵐ[volume.restrict (D : Set Plane)] v ∧
+      ∀ x : M.Vertex, v x.val = a x := by
+  refine ⟨M.glued (M.extendVertexData a), M.continuousOn_glued _, M.fn_q1Interp _, ?_⟩
+  intro x
+  obtain ⟨⟨i, j⟩, hx⟩ := x.property
+  change (M.cells i).vertex j = x.val at hx
+  rw [← hx, M.glued_vertex, hx, M.extendVertexData_apply a x]
+
+end PoissonRectangleQ1Mesh
+
+namespace PoissonRectangleQ1Mesh
+
+open EuclideanSpace
+
+variable {D : Opens Plane} {I : Type*} (M : PoissonRectangleQ1Mesh D I)
+
+/-- The selected whole sides used for essential data. -/
+noncomputable def essentialSides (sides : Finset (I × Fin 4)) : Set Plane :=
+  ⋃ e ∈ sides, (M.cells e.1).edge e.2
+
+theorem measurableSet_essentialSides (sides : Finset (I × Fin 4)) :
+    MeasurableSet (M.essentialSides sides) :=
+  MeasurableSet.biUnion sides.countable_toSet fun _ _ => measurableSet_segment _ _
+
+/-- Two boundary data functions agree at both endpoints of every selected side. -/
+def AgreeOnSideVertices (sides : Finset (I × Fin 4)) (u v : Plane → ℝ) : Prop :=
+  ∀ e ∈ sides, u ((M.cells e.1).vertex (PoissonRectangle.edgeStart e.2)) =
+      v ((M.cells e.1).vertex (PoissonRectangle.edgeStart e.2)) ∧
+    u ((M.cells e.1).vertex (PoissonRectangle.edgeEnd e.2)) =
+      v ((M.cells e.1).vertex (PoissonRectangle.edgeEnd e.2))
+
+/-- The homogeneous rectangular Q₁ space for the selected essential trace. -/
+noncomputable def q1TestSpace {B : BoundaryData D} (tr : B.TraceFamily)
+    (sides : Finset (I × Fin 4)) : Submodule ℝ (SobolevEuclidean 2 1 2 D) :=
+  M.q1Space ⊓ (poissonBoundaryTrace tr (M.essentialSides sides)).ker
+
+/-- The actual discrete lift is the assembled interpolation of the prescribed
+boundary datum. Its essential trace depends only on the selected endpoint data. -/
+noncomputable def q1EssentialLift (g : Plane → ℝ) : SobolevEuclidean 2 1 2 D := M.q1Interp g
+
+theorem q1Interp_trace_eq_of_agree {B : BoundaryData D} (tr : B.TraceFamily)
+    (sides : Finset (I × Fin 4)) {u v : Plane → ℝ}
+    (huv : M.AgreeOnSideVertices sides u v) :
+    poissonBoundaryTrace tr (M.essentialSides sides) (M.q1Interp u) =
+      poissonBoundaryTrace tr (M.essentialSides sides) (M.q1Interp v) := by
+  let Γ := M.essentialSides sides
+  have htrace (w : Plane → ℝ) :
+      (poissonBoundaryTrace tr Γ (M.q1Interp w) : Plane → ℝ) =ᵐ[B.σ.restrict Γ] M.glued w :=
+    (poissonBoundaryTrace_ae_eq tr Γ (M.q1Interp w)).trans
+      (ae_restrict_of_ae
+        (tr.traceL_ae_eq 2 ENNReal.ofNat_ne_top _ _ (M.fn_q1Interp w) (M.continuousOn_glued w)))
+  have hrepr : M.glued u =ᵐ[B.σ.restrict Γ] M.glued v := by
+    filter_upwards [ae_restrict_mem (M.measurableSet_essentialSides sides)] with x hx
+    obtain ⟨e, he, hx⟩ := Set.mem_iUnion₂.mp hx
+    have hcell := (M.cells e.1).edge_subset_closure_cell e.2 hx
+    rw [M.glued_on_cell u e.1 hcell, M.glued_on_cell v e.1 hcell]
+    exact PoissonRectangle.interpolate_eqOn_shared_edge rfl rfl (huv e he).1 (huv e he).2 hx
+  exact Lp.ext ((htrace u).trans (hrepr.trans (htrace v).symm))
+
+/-- When the essential datum is already affine on each prescribed side, the
+nodal lift realizes the exact essential trace. -/
+theorem q1EssentialLift_trace_eq_of_affine {B : BoundaryData D} (tr : B.TraceFamily)
+    (sides : Finset (I × Fin 4)) (g : Plane → ℝ)
+    {gD : Lp ℝ 2 (B.σ.restrict (M.essentialSides sides))}
+    (hdata : (gD : Plane → ℝ) =ᵐ[B.σ.restrict (M.essentialSides sides)] g)
+    (haffine : ∀ e ∈ sides, ∀ t ∈ Icc (0 : ℝ) 1,
+      let a := (M.cells e.1).vertex (PoissonRectangle.edgeStart e.2)
+      let b := (M.cells e.1).vertex (PoissonRectangle.edgeEnd e.2)
+      g (AffineMap.lineMap a b t) = (1 - t) * g a + t * g b) :
+    poissonBoundaryTrace tr (M.essentialSides sides) (M.q1EssentialLift g) = gD := by
+  let Γ := M.essentialSides sides
+  have htrace : (poissonBoundaryTrace tr Γ (M.q1Interp g) : Plane → ℝ)
+      =ᵐ[B.σ.restrict Γ] M.glued g :=
+    (poissonBoundaryTrace_ae_eq tr Γ (M.q1Interp g)).trans
+      (ae_restrict_of_ae
+        (tr.traceL_ae_eq 2 ENNReal.ofNat_ne_top _ _ (M.fn_q1Interp g) (M.continuousOn_glued g)))
+  have hrep : M.glued g =ᵐ[B.σ.restrict Γ] g := by
+    filter_upwards [ae_restrict_mem (M.measurableSet_essentialSides sides)] with x hx
+    obtain ⟨e, he, hx⟩ := Set.mem_iUnion₂.mp hx
+    rw [M.glued_on_cell g e.1 ((M.cells e.1).edge_subset_closure_cell e.2 hx)]
+    rw [PoissonRectangle.edge, segment_eq_image_lineMap] at hx
+    obtain ⟨t, ht, rfl⟩ := hx
+    rw [(M.cells e.1).interpolate_lineMap]
+    exact (haffine e he t ht).symm
+  exact Lp.ext ((htrace.trans hrep).trans hdata.symm)
+
+/-- Prescribing the vertex data gives an admissible assembled interpolant for the
+affine discrete essential space. -/
+theorem q1Interp_mem_trial {B : BoundaryData D} (tr : B.TraceFamily)
+    (sides : Finset (I × Fin 4)) {u g : Plane → ℝ}
+    (h : M.AgreeOnSideVertices sides u g) :
+    M.q1Interp u ∈ poissonDiscreteSpaces (M.q1TestSpace tr sides) (M.q1EssentialLift g) := by
+  refine ⟨M.q1Space.sub_mem (M.q1Interp_mem u) (M.q1Interp_mem g), ?_⟩
+  change poissonBoundaryTrace tr (M.essentialSides sides) (M.q1Interp u - M.q1Interp g) = 0
+  rw [map_sub, M.q1Interp_trace_eq_of_agree tr sides h, sub_self]
+
+/-- Each selected side is a genuine polygon boundary edge of the triangular
+refinement. The condition allows either orientation of the triangle edge. -/
+def AreBoundarySides (sides : Finset (I × Fin 4)) : Prop :=
+  ∀ e ∈ sides, ∃ (t : M.triangulation.elems) (a : Fin 3),
+    M.triangulation.IsBoundaryEdge t a ∧
+    (M.cells e.1).edge e.2 = segment ℝ (t.val a) (t.val (a + 1))
+
+/-- Equality of continuous boundary traces on the selected physical sides
+implies equality of their endpoint values. -/
+theorem agreeOnSideVertices_of_trace (hI : M.triangulation.InteriorEdgesSubset)
+    (sides : Finset (I × Fin 4)) (hside : M.AreBoundarySides sides)
+    (u : SobolevEuclidean 2 1 2 D) {v g : Plane → ℝ}
+    (hv : fn u =ᵐ[volume.restrict (D : Set Plane)] v)
+    (hcv : ContinuousOn v (closure (D : Set Plane)))
+    (hcg : ContinuousOn g (M.essentialSides sides))
+    (ht : (poissonBoundaryTrace (M.triangulation.traceFamily hI) (M.essentialSides sides) u :
+      Plane → ℝ) =ᵐ[M.triangulation.boundaryMeasure.restrict (M.essentialSides sides)] g) :
+    M.AgreeOnSideVertices sides v g := by
+  let Γ := M.essentialSides sides
+  let tr := M.triangulation.traceFamily hI
+  have htrace : (poissonBoundaryTrace tr Γ u : Plane → ℝ) =ᵐ[M.triangulation.boundaryMeasure.restrict Γ] v :=
+    (poissonBoundaryTrace_ae_eq tr Γ u).trans
+      (ae_restrict_of_ae (tr.traceL_ae_eq 2 ENNReal.ofNat_ne_top u v hv hcv))
+  have heq := htrace.symm.trans ht
+  intro e he
+  obtain ⟨t, a, hb, hseg⟩ := hside e he
+  have hsub : segment ℝ (t.val a) (t.val (a + 1)) ⊆ Γ := by
+    rw [← hseg]
+    exact subset_iUnion₂_of_subset _ he subset_rfl
+  have hμ : edgeMeasure (t.val a) (t.val (a + 1)) ≤ M.triangulation.boundaryMeasure.restrict Γ := calc
+    _ = (edgeMeasure (t.val a) (t.val (a + 1))).restrict Γ :=
+      (Measure.restrict_eq_self_of_ae_mem ((ae_mem_segment _ _).mono hsub)).symm
+    _ ≤ _ := Measure.restrict_mono subset_rfl (M.triangulation.edgeMeasure_le_boundaryMeasure hb)
+  have hne : t.val a ≠ t.val (a + 1) :=
+    (poissonTriangleSimplex M.triangulation t).independent.injective.ne (by fin_cases a <;> decide)
+  have hcl := (M.triangulation.segment_subset_closedK t a (a + 1)).trans
+    (M.triangulation.closedK_subset_closure t)
+  have hsegEq := eqOn_segment_of_ae_eq hne (hcv.mono hcl) (hcg.mono hsub) (ae_mono hμ heq)
+  rw [← hseg] at hsegEq
+  exact ⟨hsegEq (left_mem_segment ℝ _ _), hsegEq (right_mem_segment ℝ _ _)⟩
+
+end PoissonRectangleQ1Mesh
+
+namespace PoissonRectangleQ1Mesh
+
+/-- The length of the longest physical edge of a nonempty rectangular mesh. -/
+noncomputable def meshSize {D : Opens Plane} {I : Type*} [Fintype I] [Nonempty I]
+    (M : PoissonRectangleQ1Mesh D I) : ℝ :=
+  Finset.univ.sup' Finset.univ_nonempty (fun i => (M.cells i).size)
+
+theorem size_le_meshSize {D : Opens Plane} {I : Type*} [Fintype I] [Nonempty I]
+    (M : PoissonRectangleQ1Mesh D I) (i : I) : (M.cells i).size ≤ M.meshSize :=
+  Finset.le_sup' (fun j => (M.cells j).size) (Finset.mem_univ i)
+
+end PoissonRectangleQ1Mesh
+
+/-- **Theorem 1.19** of [elman2014finite] for the assembled edge-to-edge Q₁
+space. The prescribed continuous boundary data give the discrete vertex lift.
+The mesh refinement and its boundary-edge identification supply the physical
+Sobolev trace. -/
+theorem theorem_1_19 :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {D : Opens Plane} {I : Type*} [Fintype I] [Nonempty I]
+      (M : PoissonRectangleQ1Mesh D I) (hI : M.triangulation.InteriorEdgesSubset)
+      (sides : Finset (I × Fin 4)), M.AreBoundarySides sides →
+      IsSobolevExtensionDomainAll 2 D →
+      ∀ (u : SobolevEuclidean 2 2 2 D) (g : Plane → ℝ),
+      ContinuousOn g (M.essentialSides sides) →
+      ∀ β : ℝ, 0 ≤ β → (∀ i, (M.cells i).aspect ≤ β) →
+      ∀ {σN : Measure Plane} (traceN : SobolevEuclidean 2 1 2 D →L[ℝ] Lp ℝ 2 σN)
+        {gD : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict (M.essentialSides sides))}
+        {gN : Lp ℝ 2 σN} {f : Lp ℝ 2 (volume.restrict (D : Set Plane))}
+        {uh : SobolevEuclidean 2 1 2 D},
+      (gD : Plane → ℝ) =ᵐ[M.triangulation.boundaryMeasure.restrict (M.essentialSides sides)] g →
+      isWeakPoissonSolution D (poissonBoundaryTrace (M.triangulation.traceFamily hI) (M.essentialSides sides))
+        traceN gD gN f (poissonH2ToH1 u) →
+      isPoissonGalerkinSolution (M.q1TestSpace (M.triangulation.traceFamily hI) sides)
+        (M.q1EssentialLift g) (poissonLoad traceN f gN) uh →
+      gradNorm (poissonH2ToH1 u - uh) ≤ C * β * M.meshSize * Real.sqrt (poissonHessianSq u) := by
+  obtain ⟨C, hC, hrate⟩ := theorem_1_19_of_admissible_interpolant
+  refine ⟨C, hC, fun {D I} _ _ M hI sides hs hExt u g hcg β hβ ha
+    {σN} traceN {gD gN f uh} hdata hweak hdisc => ?_⟩
+  obtain ⟨v, hv, hcv⟩ := exists_poissonH2_continuous_representative hExt
+    M.triangulation.isBounded u
+  let tr := M.triangulation.traceFamily hI
+  have hsize : 0 ≤ M.meshSize := by
+    obtain ⟨i⟩ := (inferInstance : Nonempty I)
+    exact ((M.cells i).width_pos.le.trans (le_max_left _ _)).trans (M.size_le_meshSize i)
+  have htrace : poissonBoundaryTrace tr (M.essentialSides sides) (poissonH2ToH1 u) = gD :=
+    (mem_poissonEssentialTraceSpaces D).mp hweak.1
+  have hagree := M.agreeOnSideVertices_of_trace hI sides hs (poissonH2ToH1 u) hv hcv hcg
+    (htrace.symm ▸ hdata)
+  exact hrate M.toPoissonRectanglePartition u v hv hcv (M.q1Interp v)
+    (M.fn_q1Interp_on_cell v) β M.meshSize hβ hsize ha M.size_le_meshSize inf_le_right
+    (M.q1Interp_mem_trial tr sides hagree) hweak hdisc
 
 end RectangularEstimates
 
