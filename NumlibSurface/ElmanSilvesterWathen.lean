@@ -33,6 +33,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
 
 /-!
 # Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers*
@@ -84,6 +85,9 @@ commutator defect and the least-squares formula. The nonlinear analysis gives lo
 Newton convergence. The chapter discussion gives Vanka patches and the distributive change
 of variables.
 Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped reference data.
+The temporal discretization defines the split stages, proves continuous and midpoint
+energy balances under convection cancellation, and gives the endpoint trapezoidal,
+AB2 predictor, and step-size formulas.
 
 ## Contents
 
@@ -120,6 +124,7 @@ Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped refer
 | §9.2 Schur approximations | `Chapter09.Section02` | Pressure stencils and commutators |
 | §9.4 Nonlinear iteration | `Chapter09.Section04` | Inexact Newton and relaxation |
 | §10.1 Reference problems | `Chapter10.Section01` | Unsteady models, ramps, circulation |
+| §10.2 Temporal discretization | `Chapter10.Section02` | Split stages, energy, and TR–AB2 |
 
 ## Conventions
 
@@ -214,6 +219,12 @@ Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped refer
   eigenvalues are counted with multiplicity across modes.
 * **Equation (9.73)** (correction). Residual-power forcing with exponent $\alpha>0$
   guarantees local order $\min(2,1+\alpha)$.
+* **Equations (10.19)–(10.20)** (correction). Both fractional substeps require
+  an interior split parameter, since their denominators are nonzero.
+* **Section 10.2.3** (correction). Endpoint trapezoidal and midpoint convection
+  differ by one quarter of the convection pairing of the two endpoint differences.
+* **Equation (10.37)** (reading). The step-size formula and retry threshold use a
+  strictly positive error estimate. The source supplies no zero-error controller branch.
 
 ## Not formalized
 
@@ -247,6 +258,7 @@ Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped refer
   least-squares minimization argument, concrete stabilizers, iterative experiments, and
   the discrete Newton correction system and GMRES stopping criterion are pending.
 * **Chapter 10.** Geometric trace constructions, the unsteady classical-to-weak bridge,
-  existence, and temporal and spatial approximation analysis remain pending.
+  existence, Sobolev convection cancellation, and temporal and spatial approximation
+  analysis remain pending.
 * **Chapter 11.** The buoyancy-driven flow results are pending.
 -/
