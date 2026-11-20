@@ -8,6 +8,9 @@ source = "Atkinson–Han, Theoretical Numerical Analysis, (10.3.1), (10.3.2)"
 id = "IsNodalBasis"
 
 [[node]]
+id = "IsNodalBasis.sum_smul_apply_node"
+
+[[node]]
 id = "IsNodalBasis.nodalInterp_apply_node"
 
 [[node]]

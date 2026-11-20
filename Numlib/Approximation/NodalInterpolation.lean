@@ -75,16 +75,20 @@ structure IsNodalBasis (x : ι → α) (φ : ι → α → 𝕜) : Prop where
   /-- Each shape function vanishes at the other nodes: $\varphi_i(x_j) = 0$ for $i \neq j$. -/
   eval_of_ne : ∀ i j, i ≠ j → φ i (x j) = 0
 
-/-- Let the shape functions $\varphi_i$ be nodal for the nodes $x_i$. Then for every function
-$v \colon A \to M$ and every index $j$, the interpolant agrees with $v$ at the node $x_j$:
-$$(\Pi v)(x_j) = v(x_j).$$
--/
-theorem IsNodalBasis.nodalInterp_apply_node {x : ι → α} {φ : ι → α → 𝕜} (h : IsNodalBasis x φ)
-    (v : α → M) (j : ι) : nodalInterp x φ v (x j) = v (x j) := by
-  rw [nodalInterp_apply, Finset.sum_eq_single j]
+/-- Evaluating a nodal combination at a node recovers the corresponding coefficient. -/
+theorem IsNodalBasis.sum_smul_apply_node {x : ι → α} {φ : ι → α → 𝕜} (h : IsNodalBasis x φ)
+    (c : ι → M) (j : ι) : (∑ i, φ i (x j) • c i) = c j := by
+  rw [Finset.sum_eq_single j]
   · rw [h.eval_self, one_smul]
   · exact fun i _ hij => by rw [h.eval_of_ne i j hij, zero_smul]
   · exact fun hj => absurd (Finset.mem_univ j) hj
+
+/-- Let the shape functions $\varphi_i$ be nodal for the nodes $x_i$. Then for every function
+$v \colon A \to M$ and every index $j$, the interpolant agrees with $v$ at the node $x_j$:
+$$(\Pi v)(x_j) = v(x_j).$$ -/
+theorem IsNodalBasis.nodalInterp_apply_node {x : ι → α} {φ : ι → α → 𝕜} (h : IsNodalBasis x φ)
+    (v : α → M) (j : ι) : nodalInterp x φ v (x j) = v (x j) :=
+  h.sum_smul_apply_node (v ∘ x) j
 
 omit [Fintype ι] in
 /-- Let the shape functions $\varphi_i$ be nodal for the nodes $x_i \in A$, and let

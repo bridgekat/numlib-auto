@@ -20,9 +20,22 @@ source = 'elman2014finite, §1.3, (1.24)–(1.25)'
 
 [[node]]
 id = 'simplicialNodalSpaces'
+source = 'elman2014finite, §§1.3.1 and 1.3.3'
+
+[[node]]
+id = 'equation_1_28'
+source = 'elman2014finite, §1.3.3, (1.28)'
+
+[[node]]
+id = 'simplicial_element_dimensions'
+source = 'elman2014finite, §§1.3.1 and 1.3.3'
+
+[[node]]
+id = 'globalSimplicialNodalSpaces'
 kind = 'definition'
-desc = 'Define continuous piecewise total-degree P₁ and P₂ on triangles and tetrahedra, with vertex and, for P₂, edge midpoint nodes. Include dimensions 3,6 and 4,10 respectively, delta nodality, shared-face conformity, local support, and reproduction of constants.'
-source = 'elman2014finite, §§1.3.1 and 1.3.3, (1.28)'
+desc = 'Assemble the local simplex spaces into continuous piecewise polynomial spaces on conforming triangle and tetrahedron meshes with global nodal data, patch support, and reproduction of constants.'
+source = 'elman2014finite, §§1.3.1 and 1.3.3'
+deps = ['simplicialNodalSpaces']
 
 [[node]]
 id = 'quadrilateralNodalSpaces'
@@ -45,7 +58,7 @@ id = 'globalNodalTraceInterpolation'
 kind = 'theorem'
 desc = 'Construct the affine spaces from partitioned nodal data on conforming meshes and identify the essential trace of the assembled lift with the boundary interpolant.'
 source = 'elman2014finite, §1.3, (1.18)–(1.19)'
-deps = ['poissonDiscreteSpaces', 'simplicialNodalSpaces']
+deps = ['poissonDiscreteSpaces', 'globalSimplicialNodalSpaces']
 
 [[node]]
 id = 'equation_1_26'

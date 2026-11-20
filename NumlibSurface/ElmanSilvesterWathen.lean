@@ -30,7 +30,7 @@ equations for incompressible flow, together with the relation between the materi
 and particle acceleration. Chapter 1 contains the classical boundary equations, the square and
 L-shaped reference domains, and the rational harmonic solution on the square. It also
 gives Neumann compatibility and uniqueness, the derivation of the mixed-boundary weak
-formulation, tensor-product elements, and Galerkin error estimates.
+formulation, tensor-product and local simplex elements, and Galerkin error estimates.
 Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
 Chebyshev error bound, followed by the preconditioned method and stationary splittings.
 Chapter 5 gives
@@ -48,7 +48,7 @@ comparison of physical GMRES iterates.
 | Models of incompressible fluid flow | `Introduction` | Classical flow equations |
 | §1.1 Reference problems | `Chapter01.Section01` | Poisson conditions, square solution |
 | §1.2 Weak formulation | `Chapter01.Section02` | Green’s identity and trace spaces |
-| §1.3 Galerkin finite elements | `Chapter01.Section03` | Assembly and tensor elements |
+| §1.3 Galerkin finite elements | `Chapter01.Section03` | Assembly, tensor and simplex elements |
 | §1.5 Error theory | `Chapter01.Section05` | Theorems 1.3 and 1.7 |
 | §2.1 The conjugate gradient method | `Chapter02.Section01` | Algorithm 2.1 and CG bounds |
 | §2.2 Preconditioning | `Chapter02.Section02` | PCG and stationary iteration |
@@ -112,7 +112,7 @@ comparison of physical GMRES iterates.
   the Bernoulli formula and the divergence of the Newtonian stress are pending.
 * **Chapter 1.** The square sine-series solution and the regularity of the corner profile
   are pending. The global nodal spaces, pure Neumann matrix analysis,
-  simplex elements, mapped-cell invertibility, interpolation rates, a posteriori analysis
+  mapped-cell invertibility, interpolation rates, a posteriori analysis
   and matrix properties in §§1.3–1.6 are pending.
 * **Chapter 2.** The link to finite element energy error, attainment of the spectral
   minimum and the sharp mesh-dependent stopping budget are pending. Algorithm 2.3,

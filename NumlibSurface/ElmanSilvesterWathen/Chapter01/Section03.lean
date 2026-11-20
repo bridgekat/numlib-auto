@@ -4,16 +4,23 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module
+import Numlib.FiniteElement.SimplexLagrange
 import Numlib.FiniteElement.TensorLagrange
 import Numlib.Variational.Galerkin
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 
 /-!
-# The Galerkin method and tensor-product elements
+# Elman, Silvester and Wathen, Section 1.3: The Galerkin finite element method
 
 For the Poisson Galerkin method the trial space is a translate of the test space by the
 discrete essential lift. Testing in a basis gives the stiffness matrix and the load
 corrected by that lift.
+
+Sections 1.3.1 and 1.3.3 of [elman2014finite] use linear and quadratic Lagrange elements
+on triangles and tetrahedra. Barycentric coordinates give the linear vertex shapes and the
+quadratic vertex and edge shapes. The degrees of freedom on any reference face determine
+the entire polynomial restriction to it. The affine-face theorems of
+`Numlib.FiniteElement.SimplexLagrange` compare traces represented in distinct element charts.
 
 Sections 1.3.2 and 1.3.4 of [elman2014finite] construct quadrilateral and brick elements
 from products of univariate Lagrange polynomials. The bilinear quadrilateral map
@@ -23,14 +30,15 @@ determine the entire polynomial trace there.
 
 ## Deviations from the source
 
+* **Equation (1.28)** (reading). The delta conditions are established on a single
+  reference tetrahedron. Global node identification belongs to the mesh construction.
 * The separate-degree spaces are spans of products of univariate polynomials. A general
   element is a sum of such products, as described by the monomial lists in the source.
 
 ## Not formalized
 
-* The construction of global nodal spaces on meshes, pure Neumann compatibility
-  of the assembled system, simplex elements and invertibility of the bilinear map
-  for admissible quadrilaterals are pending.
+* Global nodal assembly, pure Neumann compatibility of the assembled system, and invertibility
+  of the bilinear map for admissible quadrilaterals are pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01
@@ -127,6 +135,33 @@ theorem poissonStiffness_posDef {ι : Type*} [Fintype ι] {free : Submodule ℝ 
     exact φ.equivFun.symm.injective (hz.trans (map_zero _).symm))) 2
 
 end Galerkin
+
+/-! ### Local simplex elements -/
+
+/-- The local $P_p$ space in [elman2014finite], §§1.3.1 and 1.3.3, consists of reference
+polynomials of total degree at most $p$ in $d$ Cartesian coordinates. For $d=2,3$
+and $p=1,2$ these are the linear and quadratic triangle and tetrahedron spaces. -/
+noncomputable abbrev simplicialNodalSpaces (d p : ℕ) := SimplexLagrange.space d p
+
+/-- **Equation (1.28)** of [elman2014finite], on a reference tetrahedron. The linear
+vertex shapes, given by the barycentric coordinates, satisfy the delta conditions. -/
+theorem equation_1_28 :
+    IsNodalBasis (SimplexLagrange.p1Node (d := 3))
+      (fun i x => MvPolynomial.eval x (SimplexLagrange.bary i)) :=
+  SimplexLagrange.p1_isNodal 3
+
+/-- The $P_1$ and $P_2$ spaces of a triangle have dimensions $3$ and $6$. The
+corresponding tetrahedral spaces have dimensions $4$ and $10$. -/
+theorem simplicial_element_dimensions :
+    Module.finrank ℝ (simplicialNodalSpaces 2 1) = 3 ∧
+      Module.finrank ℝ (simplicialNodalSpaces 2 2) = 6 ∧
+      Module.finrank ℝ (simplicialNodalSpaces 3 1) = 4 ∧
+      Module.finrank ℝ (simplicialNodalSpaces 3 2) = 10 := by
+  refine ⟨SimplexLagrange.finrank_space_one 2, ?_, SimplexLagrange.finrank_space_one 3, ?_⟩
+  · exact (SimplexLagrange.finrank_space_two 2).trans (by decide)
+  · exact (SimplexLagrange.finrank_space_two 3).trans (by decide)
+
+/-! ### Tensor-product elements -/
 
 /-- The two univariate nodes for bilinear and trilinear approximation. -/
 def q1Axis : Fin 2 → ℝ := ![-1, 1]

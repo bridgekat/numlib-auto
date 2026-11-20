@@ -1,0 +1,31 @@
+namespace = "Approximation.SimplexLagrange"
+
+[[node]]
+id = "referenceSimplex"
+
+[[node]]
+id = "bary"
+
+[[node]]
+id = "p1_isNodal"
+
+[[node]]
+id = "p2_isNodal"
+
+[[node]]
+id = "p1Evaluation"
+
+[[node]]
+id = "p2Evaluation"
+
+[[node]]
+id = "sum_bary"
+
+[[node]]
+id = "sum_p2Shape"
+
+[[node]]
+id = "p1_affineFace_unique"
+
+[[node]]
+id = "p2_affineFace_unique"
