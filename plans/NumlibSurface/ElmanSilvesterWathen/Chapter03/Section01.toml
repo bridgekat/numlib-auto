@@ -1,69 +1,130 @@
 namespace = "ElmanSilvesterWathen.Chapter03"
-desc = 'Opening equations and reference flows. Use componentwise calculus on open domains and enforce Dirichlet and traction conditions on boundary pieces up to null sets. Chapter 1 supplies Poisson and polygonal domain vocabulary.'
 
 [[node]]
 id = 'stokesBoundaryProblem'
-kind = 'definition'
-desc = 'Define −Δu+∇p=0 and div u=0, u=w on Γ_D and ∂ₙu−pn=s on Γ_N, with componentwise Laplacian and outward normal in d=2 or 3.'
+source = 'elman2014finite, Chapter 3 opening, (3.1)–(3.2)'
+
+[[node]]
+id = 'StokesSurface'
+
+[[node]]
+id = 'IsClassicalStokesSolution'
 source = 'elman2014finite, Chapter 3 opening, (3.1)–(3.2)'
 
 [[node]]
 id = 'flowBoundaryParts'
-kind = 'definition'
-desc = 'Define Γ_+, Γ_0, Γ_− by positive, zero and negative prescribed normal velocity. Enclosed flow has w·n=0 everywhere. Natural outflow prescribes s, often zero, instead of velocity.'
 source = 'elman2014finite, Chapter 3 opening, before (3.3)'
 
 [[node]]
 id = 'flowFluxCompatibility'
-kind = 'theorem'
-desc = 'For all-essential data, divergence-free velocity implies zero total flux, or equality of inflow and outflow magnitudes. Constant pressure shifts preserve this problem.'
-source = 'elman2014finite, Chapter 3 opening, (3.3)–(3.4)'
-deps = ["stokesBoundaryProblem", "flowBoundaryParts"]
+source = 'elman2014finite, Chapter 3 opening, (3.3)'
+
+[[node]]
+id = 'IsClassicalStokesSolution.allEssential_flux'
+source = 'elman2014finite, Chapter 3 opening, (3.3)'
+
+[[node]]
+id = 'inflow_outflow_balance'
+source = 'elman2014finite, Chapter 3 opening, (3.4)'
+
+[[node]]
+id = 'allEssential_add_pressure_const_iff'
+source = 'elman2014finite, Chapter 3 opening, before (3.3)'
 
 [[node]]
 id = 'channelOutletPressureMean'
-kind = 'theorem'
-desc = 'On a rectangular channel with horizontal no-slip walls and outlet x=L, the traction and div u=0 imply ∫₀ᴴp(L,y)dy=−∫₀ᴴs_x(L,y)dy by integrating the normal velocity derivative and using the wall data.'
 source = 'elman2014finite, Chapter 3 opening, (3.5)–(3.7)'
-deps = ["stokesBoundaryProblem"]
 
 [[node]]
 id = 'vorticityAndStreamFunction'
-kind = 'definition'
-desc = 'Define ω=curl u, scalar ω=∂ₓu_y−∂ᵧu_x in dimension two. On a simply connected planar domain a sufficiently smooth solenoidal field admits ψ unique up to a constant with u=(∂ᵧψ,−∂ₓψ). Show −Δψ=ω.'
-source = 'elman2014finite, Chapter 3 opening, (3.8)–(3.10)'
+source = 'elman2014finite, Chapter 3 opening, (3.9)–(3.10)'
+
+[[node]]
+id = 'exists_planarStreamFunction'
+kind = 'theorem'
+desc = 'A sufficiently smooth divergence-free field on a simply connected open planar domain has a stream function satisfying (3.9), unique up to an additive constant.'
+source = 'elman2014finite, Chapter 3 opening, (3.9)'
+deps = ['vorticityAndStreamFunction']
+
+[[node]]
+id = 'neg_laplacian_stream_eq_vorticity'
+source = 'elman2014finite, Chapter 3 opening, (3.10)'
 
 [[node]]
 id = 'stokesStreamVorticity'
 kind = 'theorem'
-desc = 'Taking curl of the smooth steady unforced Stokes equation gives Δω=0. Combine with −Δψ=ω to obtain the planar interior stream function–vorticity system.'
+desc = 'Taking curl of the smooth steady unforced Stokes equation gives Δω=0. Combine this with −Δψ=ω to obtain the planar interior stream function–vorticity system.'
 source = 'elman2014finite, Chapter 3 opening, (3.8)–(3.11)'
-deps = ["stokesBoundaryProblem", "vorticityAndStreamFunction"]
+deps = ['stokesBoundaryProblem', 'neg_laplacian_stream_eq_vorticity']
+
+[[node]]
+id = 'squareStokesSurface'
+source = 'elman2014finite, Examples 3.1.1, 3.1.3 and 3.1.4'
 
 [[node]]
 id = 'example_3_1_1'
-kind = 'theorem'
-desc = 'On (−1,1)² verify the Poiseuille solution u=(1−y²,0), p=−2x+2 for zero outlet traction at x=1, with prescribed parabolic inflow and no-slip walls. Give ψ=2/3+y−y³/3, its wall values and the outlet normal derivative formula under the given wall traction assumptions.'
 source = 'elman2014finite, Example 3.1.1, (3.12)–(3.13)'
-deps = ["stokesBoundaryProblem", "vorticityAndStreamFunction"]
+
+[[node]]
+id = 'poiseuilleStream_properties'
+source = 'elman2014finite, Example 3.1.1'
+
+[[node]]
+id = 'poiseuilleStream_outlet'
+source = 'elman2014finite, Example 3.1.1'
+
+[[node]]
+id = 'stream_outlet_of_traction'
+kind = 'theorem'
+desc = 'For general smooth channel data, use zero vertical velocity at the lower wall and the horizontal traction condition to derive the outlet normal derivative of the stream function as the integral of outlet pressure for zero prescribed traction.'
+source = 'elman2014finite, Example 3.1.1'
+deps = ['IsClassicalStokesSolution', 'vorticityAndStreamFunction']
 
 [[node]]
 id = 'example_3_1_2'
-kind = 'definition'
-desc = 'Define the backward-facing step domain by removing the lower-left quadrant from (−1,5)×(−1,1), with Poiseuille-profile inflow on x=−1, 0≤y≤1, no slip on the walls, and zero traction at x=5, −1<y<1. The mean outlet pressure is zero by (3.7). The text reports a corner pressure singularity proportional to r^(−λ) with λ>0 and corresponding unbounded velocity derivatives. A proof requires separate corner analysis.'
 source = 'elman2014finite, Example 3.1.2'
-deps = ["stokesBoundaryProblem"]
+
+[[node]]
+id = 'step_outlet_pressureMean'
+kind = 'theorem'
+desc = 'Under sufficient regularity near the outlet, specialize the channel identity to the backward-facing step and show that its mean outlet pressure is zero.'
+source = 'elman2014finite, Example 3.1.2'
+deps = ['example_3_1_2', 'channelOutletPressureMean']
 
 [[node]]
 id = 'example_3_1_3'
-kind = 'definition'
-desc = 'Define driven cavity data on (−1,1)², stationary side/bottom walls and horizontal lid with the three corner conventions and profile 1−x⁴ in the regularized case. For symmetric lid data with well-posed weak solution, reflection and a fixed mean-zero gauge imply pressure antisymmetry in x.'
 source = 'elman2014finite, Example 3.1.3'
-deps = ["stokesBoundaryProblem"]
+
+[[node]]
+id = 'cavity_zero_normal_velocity'
+source = 'elman2014finite, Example 3.1.3'
+
+[[node]]
+id = 'cavity_lid_corner_values'
+source = 'elman2014finite, Example 3.1.3'
+
+[[node]]
+id = 'cavity_leaky_ae_eq_watertight'
+source = 'elman2014finite, Example 3.1.3'
+
+[[node]]
+id = 'cavity_pressure_antisymm'
+kind = 'theorem'
+desc = 'For symmetric lid data admitting a unique normalized weak solution, show pressure antisymmetry across the vertical centerline by reflecting the solution and using uniqueness in the mean-zero gauge.'
+source = 'elman2014finite, Example 3.1.3'
+deps = ['example_3_1_3']
 
 [[node]]
 id = 'example_3_1_4'
-kind = 'theorem'
-desc = 'Verify u=(20xy³,5x⁴−5y⁴) and p=60x²y−20y³+c satisfy the strong Stokes equations. Use their exact velocity trace for the continuous colliding-flow problem and its nodal interpolant for the discrete example.'
 source = 'elman2014finite, Example 3.1.4, (3.14)'
-deps = ["stokesBoundaryProblem"]
+
+[[node]]
+id = 'collidingVelocity_nodalInterp_apply'
+source = 'elman2014finite, Example 3.1.4'
+
+[[node]]
+id = 'colliding_gridBoundaryInterpolation'
+kind = 'definition'
+desc = 'On a specified conforming mesh, construct the boundary nodal interpolants of the exact colliding-flow velocity and stream function and the discrete Dirichlet lifts.'
+source = 'elman2014finite, Example 3.1.4'
+deps = ['example_3_1_4', 'collidingVelocity_nodalInterp_apply']

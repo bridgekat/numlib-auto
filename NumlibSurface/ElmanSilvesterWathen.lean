@@ -10,6 +10,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
@@ -41,8 +42,9 @@ has a unique solution with an admissible lift and a positive-measure essential p
 when the Sobolev inclusion is compact.
 Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
 Chebyshev error bound, followed by the preconditioned method and stationary splittings.
-Chapter 3 gives the weak Stokes formulation, its saddle-point characterization,
-and uniqueness under coercivity and the inf–sup condition. It derives the mixed Galerkin
+Chapter 3 gives the classical Stokes equations and four reference problems, including
+exact Poiseuille and colliding flows, and derives the weak saddle formulation and uniqueness
+under coercivity and the inf–sup condition. The mixed Galerkin analysis gives the saddle
 matrix, identifies the discrete pressure kernel, proves the essential flux condition, and
 analyzes the four-cell checkerboard mode and its stabilization.
 Chapter 5 gives the continuous Poisson control problem, its four reference examples,
@@ -65,6 +67,7 @@ comparison of physical GMRES iterates.
 | §1.5 Error theory | `Chapter01.Section05` | Sobolev norms, mixed coercivity, Galerkin error |
 | §2.1 The conjugate gradient method | `Chapter02.Section01` | Algorithm 2.1 and CG bounds |
 | §2.2 Preconditioning | `Chapter02.Section02` | PCG and stationary iteration |
+| §3.1 Reference problems | `Chapter03.Section01` | Classical equations, flux, reference flows |
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
 | §3.3 Mixed Galerkin approximation | `Chapter03.Section03` | Saddle matrix, pressure kernel, flux |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
@@ -117,6 +120,9 @@ comparison of physical GMRES iterates.
   number suffices for the residual-to-error estimate.
 * **Equations (3.20) and (3.24)** (correction). The essential trace fibre is closed, and
   the quadratic term in the saddle functional carries a factor of one half.
+* **Section 3.1** (reading). The smooth classical predicate uses continuous velocity,
+  pressure, and velocity-derivative traces on the closure. The step geometry and data
+  are defined separately, permitting singularities in later solution theories.
 * **Section 3.3.2, jump stabilization** (reading). The four-cell parameter $1/4$ is
   sharp on the four-cell patch. A two-by-three equal-area patch has a jump mode
   with relative eigenvalue $5/4$ at that parameter.
@@ -153,8 +159,9 @@ comparison of physical GMRES iterates.
   minimum and the sharp mesh-dependent stopping budget are pending. Algorithm 2.3,
   incomplete factorizations, domain decomposition, and the converse and condition-number
   clauses of Remark 2.5 are pending, as are §§2.3–2.5.
-* **Chapters 3 and 4.** The Stokes reference problems, classical-to-weak implication,
-  discretizations, and iterative solvers are pending.
+* **Chapter 3.** The general stream-function and corner results, classical-to-weak
+  implication, concrete mesh-pair stability, and error theory are pending.
+* **Chapter 4.** The Stokes iterative solvers and preconditioner analysis are pending.
 * **Chapter 5.** The reference example trace and analytic optimality proofs, continuous
   optimality conditions, mesh-uniform estimates, Neumann variants, and §5.3 are pending.
 * **Chapter 6.** The convection boundary identity, well-posedness of the concrete
