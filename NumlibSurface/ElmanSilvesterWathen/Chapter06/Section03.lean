@@ -13,8 +13,13 @@ import Numlib.Variational.AdvectionDiffusion
 Section 6.3 of [elman2014finite] adds an elementwise strong residual pairing to the
 conforming Galerkin equations. The cellwise Laplacians come from compatible $H^2$
 restrictions. The low-order stability result and the higher-order absorption estimate
-apply to the affine discrete problem on its homogeneous test space. On an interval
-the unit-load bubble solves the zero-trace weak problem, and eliminating the local
+apply to the affine discrete problem on its homogeneous test space. The compatible
+cell lifts are constructed on conforming triangular $P_1$ and on finite-dimensional
+conforming spaces with physical rectangular $Q_1$ representatives. Their cell
+Laplacians vanish. On bounded cells with the stated trace, density and wind
+regularity, the homogeneous unit bubble exists uniquely and has positive mean
+when the cell is nonempty. The two Green identities give the local Schur term.
+On an interval the unit-load bubble solves the zero-trace weak problem, and eliminating the local
 correction produces the exact coth weight. The uniform piecewise affine stencil
 has the centered recurrence at the effective viscosity.
 
@@ -25,17 +30,23 @@ has the centered recurrence at the effective viscosity.
 * **Equations (6.29)–(6.35)** (reading). Constant source and wind give a constant
   residual for affine shapes. A rectangular $Q_1$ directional derivative can vary,
   as shown by the counterexample to Remark 6.10.
+* **Equation (6.44)** (reading). For a nonzero frozen wind on an axis-aligned
+  rectangle, the streamline length in the footnote is the longest parallel chord.
+  The smart parameter has the additional cap $h^2/(16\epsilon)$ and is strictly
+  below the exact interval bubble weight for positive wind and viscosity.
 * **Problem 6.1** (correction). The derivative diverges at the outflow $x=L$.
   The printed point $x=1$ is the outflow only on the unit interval. When $L>1$
   the derivative there converges to $1/w$.
 
 ## Not formalized
 
-* The mesh-dependent inverse and estimator constants require separate geometric
-  estimates. The higher-order stability result takes a local inverse bound as input.
-* The zero-extension construction and the global assembly of the locally
-  condensed equations remain open, including for interval meshes. The
-  higher-dimensional bubble positivity and elimination also remain open.
+* Higher-order mesh-uniform inverse constants and geometric estimator constants
+  require separate estimates. The higher-order stability theorem takes a local
+  inverse bound as input.
+* The global conforming rectangular nodal-space construction, zero extension
+  of local bubbles and assembly of the condensed equations remain open. The
+  bubble sign in dimensions greater than one and explicit two-dimensional
+  profiles also remain open.
 -/
 
 open MeasureTheory Set TopologicalSpace SobolevMultiIndex
@@ -461,6 +472,187 @@ theorem streamlineDiffusion_existsUnique_of_energy (M : Mesh) {X : Submodule ℝ
 
 end Broken
 
+section LowOrderCells
+
+open MvPolynomial
+
+variable {n : ℕ} {Ω : Opens (FlowSpace n)} {σ : Measure (FlowSpace n)} {E : Type*}
+
+local notation "Mesh" => Chapter01.PoissonElementPartition Ω σ E
+local notation "bₙ" => OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin n) ℝ)
+local notation "lower[" T "]" => toLowerOrderL ℝ bₙ 2 T volume (by decide : (1 : ℕ) ≤ 2)
+
+private theorem streamlineLowerOrder_eq_of_rep {T : Opens (FlowSpace n)} {φ : FlowSpace n → ℝ}
+    {u : H₂[T]} {v : H[T]} (hu : fn u =ᵐ[μ[T]] φ) (hv : fn v =ᵐ[μ[T]] φ) :
+    lower[T] u = v :=
+  ext_of_fn_ae_eq (hu.trans hv.symm)
+
+set_option maxHeartbeats 800000 in
+-- Elaborating the normed Sobolev structure and the continuous lift is expensive.
+/-- Construct the bounded broken $H^2$ lift on a finite-dimensional conforming
+space from pointwise existence of the compatible cell restrictions. Uniqueness
+of the Sobolev restriction gives linearity. -/
+noncomputable def StreamlineBrokenH2.of_cellRestrictions (M : Mesh) (X : Submodule ℝ H[Ω])
+    [FiniteDimensional ℝ X]
+    (h : ∀ e (v : X), ∃ u : H₂[M.cell e],
+      lower[M.cell e] u = Chapter01.poissonCellRestriction M e (v : H[Ω])) :
+    StreamlineBrokenH2 M X := by
+  classical
+  choose u hu using h
+  have hinj (e : E) : Function.Injective lower[M.cell e] :=
+    toLowerOrderL_injective (by decide : (1 : ℕ) ≤ 2)
+  let L (e : E) : X →ₗ[ℝ] H₂[M.cell e] :=
+    { toFun := u e
+      map_add' := fun v w => hinj e (by
+        rw [map_add, hu, hu, hu]
+        simp only [Submodule.coe_add, map_add])
+      map_smul' := fun c v => hinj e (by
+        rw [map_smul, hu, hu]
+        simp only [Submodule.coe_smul, map_smul, RingHom.id_apply]) }
+  exact ⟨fun e => (L e).toContinuousLinearMap, hu⟩
+
+private theorem laplacian_eq_zero_of_topSeminorm_eq_zero {T : Opens (FlowSpace n)}
+    (u : H₂[T]) (h : topSeminorm ℝ bₙ 2 2 T volume u = 0) :
+    sobolevLaplacianL T u = 0 := by
+  rw [sobolevLaplacianL_apply]
+  apply Finset.sum_eq_zero
+  intro i _
+  exact (topSeminorm_eq_zero_iff u).mp h
+    ⟨MultiIndexLE.addSingle i (MultiIndexLE.single i), by
+      rw [MultiIndexLE.sum_addSingle]
+      simp [MultiIndexLE.single]⟩
+
+/-- The weak Laplacian vanishes for every physical affine polynomial representative.
+In fact the Sobolev seminorm of order two vanishes. -/
+theorem affineP1_topSeminorm_eq_zero {T : Opens (FlowSpace n)}
+    (u : H₂[T]) {q : MvPolynomial (Fin n) ℝ} (hq : q.totalDegree ≤ 1)
+    (hu : fn u =ᵐ[μ[T]] fun x => eval (fun i => x i) q) :
+    topSeminorm ℝ bₙ 2 2 T volume u = 0 := by
+  apply topSeminorm_eq_zero_of_fn_ae_eq_evalBasis u (q := q) (k := 1)
+  · exact fun m hm => (MvPolynomial.le_totalDegree hm).trans hq
+  · exact hu.mono fun x hx => hx.trans (evalBasis_basisFun q x).symm
+
+
+/-- For a cell Laplacian that vanishes identically, the scaled inverse bound
+used in Problem 6.5 holds for any positive length, with constant one. -/
+theorem streamlineDiffusion_laplacianInverse_of_zero (M : Mesh) {X : Submodule ℝ H[Ω]}
+    (B : StreamlineBrokenH2 M X) (e : E) {h : ℝ} (hh : 0 < h)
+    (hz : ∀ v, streamlineCellLaplacian B e v = 0) (v : X) :
+    ‖streamlineCellLaplacian B e v‖ ≤
+      (1 / h) * gradNorm (Chapter01.poissonCellRestriction M e (v : H[Ω])) := by
+  rw [hz, norm_zero]
+  exact mul_nonneg (by positivity) (gradNorm_nonneg _)
+
+end LowOrderCells
+
+section PlanarLowOrderCells
+
+open MvPolynomial EuclideanSpace
+
+local notation "V₂" => FlowSpace 2
+
+variable {Ω : Opens V₂} {σ : Measure V₂} {E : Type*}
+
+private theorem triangulationP1_cell_rep (mesh : Triangulation Ω) (e : mesh.elems)
+    (v : mesh.polySpace 2 1) :
+    ∃ q : MvPolynomial (Fin 2) ℝ, q.totalDegree ≤ 1 ∧
+      fn (v : H[Ω]) =ᵐ[μ[mesh.Kopens e]] fun x => eval (fun i => x i) q := by
+  obtain ⟨p, hp, hrep⟩ := mesh.isPiecewisePoly_polySpaceRep 2 v e
+  let L := (mesh.linearPart e).symm.toLinearMap
+  let A : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) :=
+    (WithLp.linearEquiv 2 ℝ (Fin 2 → ℝ)).toLinearMap.comp
+      (L.comp (WithLp.linearEquiv 2 ℝ (Fin 2 → ℝ)).symm.toLinearMap)
+  let c : Fin 2 → ℝ := fun i => -(L (e.1 0)) i
+  refine ⟨bind₁ (Quadrature.affinePoly A c) p,
+    (totalDegree_bind₁_le_of_totalDegree_le_one
+      (Quadrature.totalDegree_affinePoly_le A c) p).trans hp, ?_⟩
+  have hle : μ[mesh.Kopens e] ≤ μ[Ω] := Measure.restrict_mono (mesh.K_subset e) le_rfl
+  filter_upwards [ae_mono hle (mesh.fn_ae_eq_polySpaceRep 2 v),
+    ae_restrict_mem (mesh.Kopens e).isOpen.measurableSet] with x hx hxK
+  have hclosed : x ∈ mesh.closedK e := by
+    rw [← mesh.closure_K]
+    exact subset_closure hxK
+  rw [hx, hrep x hclosed]
+  rw [← Quadrature.eval_add_eq_eval_bind₁]
+  congr 2
+  funext j
+  change (L (x - e.1 0)) j = (L x) j + -(L (e.1 0)) j
+  rw [map_sub, PiLp.sub_apply, sub_eq_add_neg]
+
+/-- The actual conforming triangular $P_1$ space has compatible cell $H^2$
+restrictions and identically zero broken Laplacian. The Neumann portion of the
+partition is arbitrary and its volume cells are the open triangles. -/
+theorem streamlineDiffusion_lowOrderSpace (mesh : Triangulation Ω)
+    (M : Chapter01.PoissonElementPartition Ω σ mesh.elems)
+    (hM : ∀ e, M.cell e = mesh.Kopens e) :
+    ∃ B : StreamlineBrokenH2 M (mesh.polySpace 2 1),
+      ∀ e v, streamlineCellLaplacian B e v = 0 := by
+  let P := Chapter01.conformingTriangleP1 mesh
+  let := mesh.finiteDimensional_polySpace 2 P.conforming P.node_mem P.reproduce
+  have hcell (e : mesh.elems) (v : mesh.polySpace 2 1) :
+      ∃ q : MvPolynomial (Fin 2) ℝ, q.totalDegree ≤ 1 ∧
+        fn (v : H[Ω]) =ᵐ[μ[M.cell e]] fun x => eval (fun i => x i) q := by
+    rw [hM e]
+    exact triangulationP1_cell_rep mesh e v
+  have hb (e : mesh.elems) : Bornology.IsBounded (M.cell e : Set V₂) := by
+    rw [hM e, Triangulation.coe_Kopens]
+    exact mesh.isBounded.subset (mesh.K_subset e)
+  have hl (e : mesh.elems) (v : mesh.polySpace 2 1) :
+      ∃ u : H₂[M.cell e],
+        toLowerOrderL ℝ (basisFun (Fin 2) ℝ).toBasis 2 (M.cell e) volume
+          (by decide : (1 : ℕ) ≤ 2) u = Chapter01.poissonCellRestriction M e (v : H[Ω]) := by
+    obtain ⟨q, _, hq⟩ := hcell e v
+    refine ⟨SobolevEuclidean.ofPolynomial (hb e) q, streamlineLowerOrder_eq_of_rep
+      (SobolevEuclidean.fn_ofPolynomial (hb e) q) ?_⟩
+    exact (fn_restrictL (M.cell_le e) (v : H[Ω])).trans hq
+  let B := StreamlineBrokenH2.of_cellRestrictions M (mesh.polySpace 2 1) hl
+  refine ⟨B, fun e v => ?_⟩
+  obtain ⟨q, hq, hv⟩ := hcell e v
+  have hrep : fn (B.cellH2 e v) =ᵐ[μ[M.cell e]] fun x => eval (fun i => x i) q := by
+    change fn (toLowerOrderL ℝ (basisFun (Fin 2) ℝ).toBasis 2 (M.cell e) volume
+      (by decide : (1 : ℕ) ≤ 2) (B.cellH2 e v)) =ᵐ[μ[M.cell e]] _
+    rw [B.compatible]
+    exact (fn_restrictL (M.cell_le e) (v : H[Ω])).trans hv
+  exact laplacian_eq_zero_of_topSeminorm_eq_zero _ (affineP1_topSeminorm_eq_zero _ hq hrep)
+
+/-- A finite-dimensional conforming carrier with physical axis-aligned $Q_1$
+representatives on bounded cells has compatible $H^2$ restrictions and zero
+broken Laplacian. The hypothesis names physical polynomials, as obtained
+from tensor $Q_1$ by independent affine changes of the two coordinates. -/
+theorem streamlineDiffusion_rectangularQ1Space (M : Chapter01.PoissonElementPartition Ω σ E)
+    (X : Submodule ℝ H[Ω]) [FiniteDimensional ℝ X]
+    (hb : ∀ e, Bornology.IsBounded (M.cell e : Set V₂))
+    (hshape : ∀ e (v : X), ∃ a b c d : ℝ,
+      fn (v : H[Ω]) =ᵐ[μ[M.cell e]] rectangularQ1 a b c d) :
+    ∃ B : StreamlineBrokenH2 M X, ∀ e v, streamlineCellLaplacian B e v = 0 := by
+  have hs (a b c d : ℝ) : ContDiff ℝ 2 (rectangularQ1 a b c d) := by
+    unfold rectangularQ1
+    fun_prop
+  have hl (e : E) (v : X) : ∃ u : H₂[M.cell e],
+      toLowerOrderL ℝ (basisFun (Fin 2) ℝ).toBasis 2 (M.cell e) volume
+        (by decide : (1 : ℕ) ≤ 2) u = Chapter01.poissonCellRestriction M e (v : H[Ω]) := by
+    obtain ⟨a, b, c, d, hv⟩ := hshape e v
+    obtain ⟨u, hu⟩ := ((hs a b c d).contDiffOn.contDiffOnClosure (M.cell e).isOpen
+      |>.memSobolevMultiIndex_of_isBounded_of_le (M.cell e) (hb e) 2
+        (by norm_num : ((2 : ℕ) : WithTop ℕ∞) ≤ 2)).exists_sobolevMultiIndex
+    exact ⟨u, streamlineLowerOrder_eq_of_rep hu
+      ((fn_restrictL (M.cell_le e) (v : H[Ω])).trans hv)⟩
+  let B := StreamlineBrokenH2.of_cellRestrictions M X hl
+  refine ⟨B, fun e v => ?_⟩
+  obtain ⟨a, b, c, d, hv⟩ := hshape e v
+  have hrep : fn (B.cellH2 e v) =ᵐ[μ[M.cell e]] rectangularQ1 a b c d := by
+    change fn (toLowerOrderL ℝ (basisFun (Fin 2) ℝ).toBasis 2 (M.cell e) volume
+      (by decide : (1 : ℕ) ≤ 2) (B.cellH2 e v)) =ᵐ[μ[M.cell e]] _
+    rw [B.compatible]
+    exact (fn_restrictL (M.cell_le e) (v : H[Ω])).trans hv
+  apply Lp.ext
+  exact (Chapter01.poissonLaplacian_ae_eq (hs a b c d).contDiffOn hrep).trans
+    ((show Laplacian.laplacian (rectangularQ1 a b c d) =ᵐ[μ[M.cell e]] 0 from
+      Filter.Eventually.of_forall (laplacian_rectangularQ1 a b c d)).trans
+      (Lp.coeFn_zero ℝ 2 _).symm)
+
+end PlanarLowOrderCells
+
 /-- The mesh Péclet number (6.24) includes the factor of two in the denominator. -/
 noncomputable def meshPecletNumber (W h ε : ℝ) : ℝ := AdvectionDiffusion.localPeclet W h ε
 
@@ -476,6 +668,74 @@ noncomputable def rectangleStreamlineLength (hx hy : ℝ) (w : FlowSpace 2) : �
     if w 1 = 0 then 0 else hy * ‖w‖ / |w 1|
   else if w 1 = 0 then hx * ‖w‖ / |w 0|
   else min (hx * ‖w‖ / |w 0|) (hy * ‖w‖ / |w 1|)
+
+/-- The streamline length is the largest distance allowed by both coordinate
+widths, with a zero wind component imposing no bound in its coordinate. -/
+theorem le_rectangleStreamlineLength_iff {hx hy L : ℝ} (hhx : 0 ≤ hx) (hhy : 0 ≤ hy)
+    {w : FlowSpace 2} (hw : w ≠ 0) :
+    L ≤ rectangleStreamlineLength hx hy w ↔
+      L * |w 0| ≤ hx * ‖w‖ ∧ L * |w 1| ≤ hy * ‖w‖ := by
+  unfold rectangleStreamlineLength
+  by_cases h₀ : w 0 = 0
+  · have h₁ : w 1 ≠ 0 := by
+      intro h₁
+      apply hw
+      ext i
+      fin_cases i <;> assumption
+    rw [ite_eq_left h₀, ite_eq_right h₁, le_div_iff₀ (abs_pos.mpr h₁), h₀, abs_zero, mul_zero]
+    simp [mul_nonneg hhx (norm_nonneg w)]
+  · by_cases h₁ : w 1 = 0
+    · rw [ite_eq_right h₀, ite_eq_left h₁, le_div_iff₀ (abs_pos.mpr h₀), h₁, abs_zero, mul_zero]
+      simp [mul_nonneg hhy (norm_nonneg w)]
+    · rw [ite_eq_right h₀, ite_eq_right h₁, le_min_iff,
+        le_div_iff₀ (abs_pos.mpr h₀), le_div_iff₀ (abs_pos.mpr h₁)]
+
+/-- For a nonzero frozen wind on an axis-aligned rectangle, the length in the
+footnote to (6.44) is the maximum chord length in the wind direction. A chord
+through the rectangle centre attains it. -/
+theorem rectangleStreamlineLength_isGreatest {hx hy : ℝ} (hhx : 0 ≤ hx) (hhy : 0 ≤ hy)
+    (c : FlowSpace 2) {w : FlowSpace 2} (hw : w ≠ 0) :
+    let K : Set (FlowSpace 2) := {x | |x 0 - c 0| ≤ hx / 2 ∧ |x 1 - c 1| ≤ hy / 2}
+    IsGreatest {L : ℝ | 0 ≤ L ∧ ∃ x ∈ K, ∃ y ∈ K, y - x = (L / ‖w‖) • w}
+      (rectangleStreamlineLength hx hy w) := by
+  let L := rectangleStreamlineLength hx hy w
+  have hw' := norm_pos_iff.mpr hw
+  have hL : 0 ≤ L := (le_rectangleStreamlineLength_iff hhx hhy hw).mpr
+    ⟨by simpa using mul_nonneg hhx hw'.le, by simpa using mul_nonneg hhy hw'.le⟩
+  have hfits : L * |w 0| ≤ hx * ‖w‖ ∧ L * |w 1| ≤ hy * ‖w‖ :=
+    (le_rectangleStreamlineLength_iff hhx hhy hw).mp le_rfl
+  let d := (L / (2 * ‖w‖)) • w
+  have hd (i : Fin 2) (h : ℝ) (hi : L * |w i| ≤ h * ‖w‖) : |d i| ≤ h / 2 := by
+    change |(L / (2 * ‖w‖)) * w i| ≤ h / 2
+    rw [abs_mul, abs_of_nonneg (div_nonneg hL (by positivity)), div_mul_eq_mul_div,
+      div_le_iff₀ (mul_pos two_pos hw')]
+    linarith only [hi]
+  constructor
+  · refine ⟨hL, c - d, ⟨?_, ?_⟩, c + d, ⟨?_, ?_⟩, ?_⟩
+    · simpa only [PiLp.sub_apply, sub_sub_cancel_left, abs_neg] using hd 0 hx hfits.1
+    · simpa only [PiLp.sub_apply, sub_sub_cancel_left, abs_neg] using hd 1 hy hfits.2
+    · simpa only [PiLp.add_apply, add_sub_cancel_left] using hd 0 hx hfits.1
+    · simpa only [PiLp.add_apply, add_sub_cancel_left] using hd 1 hy hfits.2
+    · have hcoef : L / (2 * ‖w‖) + L / (2 * ‖w‖) = L / ‖w‖ := by
+        field_simp
+        ring
+      change c + d - (c - d) = (L / ‖w‖) • w
+      rw [show c + d - (c - d) = d + d by abel]
+      exact (add_smul _ _ _).symm.trans (congrArg (· • w) hcoef)
+  · intro ℓ hℓ
+    obtain ⟨hℓ, x, hxK, y, hyK, hxy⟩ := hℓ
+    apply (le_rectangleStreamlineLength_iff hhx hhy hw).mpr
+    have hc (i : Fin 2) (a : ℝ) (hx' : |x i - c i| ≤ a / 2) (hy' : |y i - c i| ≤ a / 2) :
+        ℓ * |w i| ≤ a * ‖w‖ := by
+      have hdist : |y i - x i| ≤ a := calc
+        _ = |(y i - c i) - (x i - c i)| := by congr 1; ring
+        _ ≤ |y i - c i| + |x i - c i| := abs_sub _ _
+        _ ≤ _ := by linarith
+      have he : y i - x i = (ℓ / ‖w‖) * w i := congrArg (fun z : FlowSpace 2 => z i) hxy
+      rw [he, abs_mul, abs_of_nonneg (div_nonneg hℓ hw'.le), div_mul_eq_mul_div,
+        div_le_iff₀ hw'] at hdist
+      exact hdist
+    exact ⟨hc 0 hx hxK.1 hyK.1, hc 1 hy hxK.2 hyK.2⟩
 
 /-- The local Péclet number from the centroid wind and the streamline length. -/
 noncomputable def elementPecletNumber {n : ℕ} (w : FlowSpace n) (h ε : ℝ) : ℝ :=
@@ -537,10 +797,206 @@ theorem streamlineDiffusionParameter_effectivePeclet_le_one (s h ε : ℝ) (hε 
   rw [div_le_iff₀ (mul_pos two_pos (hε.trans_le (le_max_left _ _)))]
   linarith [le_max_right ε (|s| * h / 2)]
 
+/-- The smart weight satisfies the cap with the same speed and directional
+length used in its definition. Problem 6.8 additionally needs comparison
+with the physical cell wind bound and longest edge. -/
+theorem streamlineDiffusionParameter_mul_speed_le (s h ε : ℝ) (hh : 0 ≤ h)
+    (hε : 0 < ε) : streamlineDiffusionParameter s h ε * |s| ≤ h / 2 := by
+  by_cases hs : s = 0
+  · simpa [hs] using (div_nonneg hh two_pos.le)
+  · have hp := streamlineDiffusionParameter_effectiveViscosity s h ε hε
+    have hle : max ε (|s| * h / 2) ≤ ε + |s| * h / 2 := by
+      exact max_le (le_add_of_nonneg_right (by positivity)) (le_add_of_nonneg_left hε.le)
+    apply le_of_mul_le_mul_right _ (abs_pos.mpr hs)
+    rw [mul_assoc, ← pow_two, sq_abs]
+    nlinarith only [hp, hle]
+
+/-- At fixed length and positive viscosity, the smart weight is bounded by
+$h^2/(16\epsilon)$ for all speeds. The constant comes from completing the
+square in the active branch. -/
+theorem streamlineDiffusionParameter_le_sq_div (s h ε : ℝ) (hε : 0 < ε) :
+    streamlineDiffusionParameter s h ε ≤ h ^ 2 / (16 * ε) := by
+  by_cases hs : s = 0
+  · subst s
+    rw [streamlineDiffusionParameter_zero_wind]
+    positivity
+  have hsq : 0 < s ^ 2 := sq_pos_of_ne_zero hs
+  have hb : 0 ≤ h ^ 2 / (16 * ε) := by positivity
+  have he := streamlineDiffusionParameter_effectiveViscosity s h ε hε
+  apply le_of_mul_le_mul_right _ hsq
+  have hcoef : (h ^ 2 / (16 * ε)) * s ^ 2 = (h * |s|) ^ 2 / (16 * ε) := by
+    rw [mul_pow, sq_abs]
+    ring
+  rw [hcoef]
+  rcases le_total ε (|s| * h / 2) with hp | hp
+  · rw [max_eq_right hp] at he
+    have hbound : |s| * h / 2 - ε ≤ (h * |s|) ^ 2 / (16 * ε) := by
+      rw [le_div_iff₀ (by positivity)]
+      nlinarith only [sq_nonneg (h * |s| - 4 * ε)]
+    linarith only [he, hbound]
+  · rw [max_eq_left hp] at he
+    linarith only [he, show 0 ≤ (h * |s|) ^ 2 / (16 * ε) by positivity]
+
 /-- The cell weight from (6.34) is the average of the unit-load bubble.
 The same functional applies to an approximate bubble. -/
 noncomputable def residualFreeBubbleParameter {n : ℕ} {T : Opens (FlowSpace n)}
     (d : H[T]) : ℝ := elementResidualMean (T := T) (weakDeriv d 0)
+
+/-- The local unit-load bubble on the closure of compactly supported smooth
+functions. The convection energy vanishes by the divergence and trace identities.
+Poincaré on the homogeneous test space then gives coercivity. -/
+theorem existsUnique_residualFreeUnitBubble {d : ℕ} {T : Opens (FlowSpace (d + 1))}
+    {B : BoundaryData T} (F : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity (d + 1) 2 T)
+    {W : FlowSpace (d + 1) → FlowSpace (d + 1)}
+    (hW₀ : ContinuousOn W (closure (T : Set (FlowSpace (d + 1)))))
+    (hW : ContDiffOnClosure ℝ 1 W (T : Set (FlowSpace (d + 1))))
+    (hdiv : EuclideanSpace.div W =ᵐ[μ[T]] 0) {ε : ℝ} (hε : 0 < ε) :
+    letI := B.isFiniteMeasure_volume_restrict
+    ∃! b : SobolevEuclideanZero (d + 1) 1 2 T,
+      ∀ v : SobolevEuclideanZero (d + 1) 1 2 T,
+        convectionDiffusionForm T ε (closureWindLp B hW₀) b v =
+          Elliptic.load T (Lp.const 2 (μ[T]) (1 : ℝ)) v := by
+  let := B.isFiniteMeasure_volume_restrict
+  let S := SobolevEuclideanZero (d + 1) 1 2 T
+  let a := convectionDiffusionForm T ε (closureWindLp B hW₀)
+  let f := Lp.const 2 (μ[T]) (1 : ℝ)
+  obtain ⟨r, hr⟩ := (Metric.isBounded_iff_subset_ball (0 : FlowSpace (d + 1))).mp B.isBounded
+  have hR : (T : Set (FlowSpace (d + 1))) ⊆ Metric.ball 0 (max 1 r) :=
+    hr.trans (Metric.ball_subset_ball (le_max_right _ _))
+  let C : ℝ := (1 + (2 * max 1 r) ^ (2 : ℝ)) ^ (1 / (2 : ℝ))
+  have hC : 0 < C := by dsimp [C]; positivity
+  have hP (v : S) : ‖(v : H[T])‖ ≤ C * gradNorm (v : H[T]) := by
+    simpa only [C, ENNReal.toReal_ofNat] using
+      SobolevEuclideanZero.norm_le_gradNorm ENNReal.ofNat_ne_top
+        (show 0 ≤ max 1 r from zero_le_one.trans (le_max_left _ _)) hR v
+  have henergy (v : S) : a v v = ε * gradNorm (v : H[T]) ^ 2 := by
+    have hz := F.traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top v.property
+    exact convectionDiffusion_self_eq_of_fullDirichlet F hd hW₀ hW hdiv ε v (by
+      simp [Chapter01.poissonBoundaryTrace, hz])
+  have hc : (a.restrict S).IsCoerciveWith (ε / C ^ 2) := by
+    intro v
+    change ε / C ^ 2 * ‖(v : H[T])‖ ^ 2 ≤ a v v
+    rw [henergy]
+    have hs := pow_le_pow_left₀ (norm_nonneg (v : H[T])) (hP v) 2
+    calc
+      _ ≤ ε / C ^ 2 * (C * gradNorm (v : H[T])) ^ 2 :=
+        mul_le_mul_of_nonneg_left hs (by positivity)
+      _ = _ := by field_simp [hC.ne']
+  exact (a.restrict S).laxMilgram ((Elliptic.load T f).comp S.subtypeL) (by positivity) hc
+
+set_option maxHeartbeats 1000000 in
+-- Identifying the zero-space inclusion with the volume load needs extra elaboration.
+/-- The weak unit-load bubble has strictly positive integral and therefore a
+positive exact stabilization weight. This uses the energy identity and density of
+the homogeneous test space in $L^2$, and holds in every positive dimension. -/
+theorem residualFreeBubbleParameter_pos {d : ℕ} {T : Opens (FlowSpace (d + 1))}
+    {B : BoundaryData T} (F : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity (d + 1) 2 T)
+    (hT : (T : Set (FlowSpace (d + 1))).Nonempty)
+    {W : FlowSpace (d + 1) → FlowSpace (d + 1)}
+    (hW₀ : ContinuousOn W (closure (T : Set (FlowSpace (d + 1)))))
+    (hW : ContDiffOnClosure ℝ 1 W (T : Set (FlowSpace (d + 1))))
+    (hdiv : EuclideanSpace.div W =ᵐ[μ[T]] 0) {ε : ℝ} (hε : 0 < ε)
+    (b : SobolevEuclideanZero (d + 1) 1 2 T)
+    (hb : letI := B.isFiniteMeasure_volume_restrict
+      ∀ v : SobolevEuclideanZero (d + 1) 1 2 T,
+        convectionDiffusionForm T ε (closureWindLp B hW₀) b v =
+          Elliptic.load T (Lp.const 2 (μ[T]) (1 : ℝ)) v) :
+    0 < residualFreeBubbleParameter (b : H[T]) := by
+  let := B.isFiniteMeasure_volume_restrict
+  let f := Lp.const 2 (μ[T]) (1 : ℝ)
+  have hμ : 0 < μ[T] univ := by
+    rw [Measure.restrict_apply_univ]
+    exact T.isOpen.measure_pos volume hT
+  have hf : f ≠ 0 := by
+    intro h
+    have hn : 0 < ‖f‖ := by
+      change 0 < ‖Lp.const 2 (μ[T]) (1 : ℝ)‖
+      rw [Lp.norm_const' (p := 2) (μ := μ[T]) (c := (1 : ℝ))
+        (by norm_num) ENNReal.ofNat_ne_top]
+      simp only [norm_one, one_mul]
+      exact Real.rpow_pos_of_pos (ENNReal.toReal_pos hμ.ne' (measure_ne_top _ _)) _
+    exact hn.ne' (by simp [h])
+  have hb₀ : b ≠ 0 := by
+    intro h
+    apply hf
+    refine (SobolevEuclideanZero.denseRange_fnL (N := d + 1) (Ω := T)).eq_of_inner_left ℝ ?_
+    intro v
+    have hv : Elliptic.load T f v = 0 := by
+      simpa [f, h] using (hb v).symm
+    rw [inner_zero_left]
+    exact hv
+  have hg : 0 < gradNorm (b : H[T]) := by
+    apply lt_of_le_of_ne (gradNorm_nonneg _)
+    intro h
+    apply hb₀
+    obtain ⟨r, hr⟩ := (Metric.isBounded_iff_subset_ball (0 : FlowSpace (d + 1))).mp B.isBounded
+    have hR := hr.trans (Metric.ball_subset_ball (le_max_right (1 : ℝ) r))
+    have he := SobolevEuclideanZero.norm_le_gradNorm ENNReal.ofNat_ne_top
+      (show 0 ≤ max 1 r from zero_le_one.trans (le_max_left _ _)) hR b
+    rw [← h, mul_zero] at he
+    apply Subtype.ext
+    exact norm_le_zero_iff.mp he
+  have hz := F.traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top b.property
+  have he := convectionDiffusion_self_eq_of_fullDirichlet F hd hW₀ hW hdiv ε b (by
+    simp [Chapter01.poissonBoundaryTrace, hz])
+  have hl : Elliptic.load T f b = ∫ x, weakDeriv (b : H[T]) 0 x ∂(μ[T]) := by
+    rw [Elliptic.load_apply_inner, L2.inner_eq_integral_mul]
+    apply integral_congr_ae
+    filter_upwards [Lp.coeFn_const (p := 2) (μ[T]) (1 : ℝ)] with x hx
+    change f x = 1 at hx
+    simp [hx]
+  rw [residualFreeBubbleParameter, elementResidualMean, average_eq, ← hl, ← hb b, he]
+  exact smul_pos (inv_pos.mpr (ENNReal.toReal_pos hμ.ne' (measure_ne_top _ _))) (by positivity)
+
+/-- The local Schur term for a residual amplitude $r$ and a harmonic cell test
+with constant directional derivative $q$. This is the cell contribution in
+(6.31)–(6.35); it follows from the two Green identities on the physical cell. -/
+theorem residualFreeBubble_localSchur {n : ℕ} {T : Opens (FlowSpace n)}
+    {B : BoundaryData T} (F : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity n 2 T)
+    {W : FlowSpace n → FlowSpace n}
+    (hW₀ : ContinuousOn W (closure (T : Set (FlowSpace n))))
+    (hW : ContDiffOnClosure ℝ 1 W (T : Set (FlowSpace n)))
+    (hdiv : EuclideanSpace.div W =ᵐ[μ[T]] 0)
+    (b : SobolevEuclideanZero n 1 2 T) (v : H₂[T])
+    (hΔ : sobolevLaplacianL T v = 0) (ε r q : ℝ)
+    (hq : letI := B.isFiniteMeasure_volume_restrict
+      windDerivative T (closureWindLp B hW₀)
+        (toLowerOrderL ℝ (EuclideanSpace.basisFun (Fin n) ℝ).toBasis 2 T volume
+          (by decide : (1 : ℕ) ≤ 2) v) = Lp.const 2 (μ[T]) q) :
+    convectionDiffusionForm T ε (closureWindLp B hW₀) (r • (b : H[T]))
+      (toLowerOrderL ℝ (EuclideanSpace.basisFun (Fin n) ℝ).toBasis 2 T volume
+        (by decide : (1 : ℕ) ≤ 2) v) =
+      -(r * q * ((μ[T]).real univ * residualFreeBubbleParameter (b : H[T]))) := by
+  let := B.isFiniteMeasure_volume_restrict
+  let v₁ : H[T] := toLowerOrderL ℝ (EuclideanSpace.basisFun (Fin n) ℝ).toBasis 2 T
+    volume (by decide : (1 : ℕ) ≤ 2) v
+  have ht := F.traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top b.property
+  have hD : Elliptic.dirichletForm T b v₁ = 0 := by
+    have hG := Chapter01.greenPoisson_h2 F v (b : H[T])
+    rw [Chapter01.poissonWeakLoad_apply, hΔ, ht] at hG
+    rw [show Elliptic.dirichletForm T b v₁ = Elliptic.dirichletForm T v₁ b from
+      by simpa using (Elliptic.dirichletForm_isHermitian T) (b : H[T]) v₁]
+    simpa [v₁, Elliptic.load_apply_inner] using hG
+  have hC := convectionForm_skew F hd hW₀ hW hdiv v₁ (b : H[T]) (by
+    simp [Chapter01.poissonBoundaryTrace, ht])
+  have hload : convectionForm T (closureWindLp B hW₀) v₁ b =
+      q * ∫ x, weakDeriv (b : H[T]) 0 x ∂(μ[T]) := by
+    rw [convectionForm_apply_inner, hq, L2.inner_eq_integral_mul, ← integral_const_mul]
+    apply integral_congr_ae
+    filter_upwards [Lp.coeFn_const (p := 2) (μ[T]) q] with x hx
+    rw [hx]
+    rfl
+  have hmean := MeasureTheory.measure_smul_average (μ := μ[T])
+    (f := fun x => weakDeriv (b : H[T]) 0 x)
+  have hC' : convectionForm T (closureWindLp B hW₀) b v₁ =
+      -convectionForm T (closureWindLp B hW₀) v₁ b := by linarith only [hC]
+  change convectionDiffusionForm T ε (closureWindLp B hW₀) (r • (b : H[T])) v₁ = _
+  rw [map_smul, smul_apply, convectionDiffusionForm_apply, hD,
+    mul_zero, zero_add, hC', hload]
+  have havg : (μ[T]).real univ * residualFreeBubbleParameter (b : H[T]) =
+      ∫ x, weakDeriv (b : H[T]) 0 x ∂(μ[T]) := hmean
+  rw [havg, smul_eq_mul]
+  ring
 
 section TriangleQuadrature
 
@@ -759,6 +1215,25 @@ theorem intervalBubble_mean_pos {h ε w : ℝ} (hh : 0 < h)
     · exact (intervalBubble_pos hε hw hx.1 hxl).le
   · refine ⟨h/2, ⟨by positivity, by linarith⟩, ?_⟩
     exact intervalBubble_pos hε hw (by positivity) (by linarith)
+
+/-- Exact interval bubble elimination gives a strictly greater weight than
+the smart parameter (6.44) at every finite positive Péclet number. -/
+theorem streamlineDiffusionParameter_lt_intervalBubble_mean {h ε w : ℝ}
+    (hh : 0 < h) (hε : 0 < ε) (hw : 0 < w) :
+    streamlineDiffusionParameter w h ε < intervalAverage h (intervalBubble h ε w) := by
+  let p := meshPecletNumber w h ε
+  by_cases hp : 1 < p
+  · rw [streamlineDiffusionParameter, ite_eq_left hp, abs_of_pos hw,
+      intervalBubble_mean hh hε hw]
+    change h / (2 * w) * (1 - 1 / p) <
+      h / (2 * w) * (Real.cosh p / Real.sinh p - 1 / p)
+    have hc : Real.sinh p < Real.cosh p := by
+      rw [Real.sinh_eq, Real.cosh_eq]
+      linarith [Real.exp_pos (-p)]
+    apply mul_lt_mul_of_pos_left _ (by positivity)
+    exact sub_lt_sub_right ((one_lt_div (Real.sinh_pos_iff.mpr (zero_lt_one.trans hp))).mpr hc) _
+  · rw [streamlineDiffusionParameter, ite_eq_right hp]
+    exact intervalBubble_mean_pos hh hε hw
 
 /-- The piecewise-linear profile of Fig. 6.8, with transition point $c$. -/
 noncomputable def intervalBubbleLinearProfile (h w c x : ℝ) : ℝ :=
@@ -1080,6 +1555,16 @@ theorem intervalSobolevBubble_mean {h ε w : ℝ} (hh : 0 < h) :
   exact intervalSobolevBubble_rep hh
 
 end WeakInterval
+
+
+/-- The piecewise-linear interval bubble in Figure 6.8 obeys the diffusive cap
+for the smart parameter. -/
+theorem intervalBubble_piecewiseLinearMean_le {h ε w : ℝ}
+    (hh : 0 < h) (hε : 0 < ε) (hw : 0 < w) (hp : 1 < meshPecletNumber w h ε) :
+    let c := h - h / meshPecletNumber w h ε
+    intervalAverage h (intervalBubbleLinearProfile h w c) ≤ h ^ 2 / (16 * ε) :=
+  (intervalBubble_piecewiseLinearMean hh hw hp).1.trans_le
+    (streamlineDiffusionParameter_le_sq_div w h ε hε)
 
 end IntervalBubble
 

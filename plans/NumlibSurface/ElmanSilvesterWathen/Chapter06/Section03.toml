@@ -35,7 +35,7 @@ source = '''
 elman2014finite, (6.27)–(6.32)
 '''
 desc = '''
-Restrict the globally enriched equation to tests supported in T. The interval local weak problem and its unique scaled bubble solution have already been proved. The bubble part solves Lb_T=f−Lu_h with zero trace on ∂T. For P₁ with constant f,w on T the residual r_T=f−w·∇u_h is constant and b_T=r_T d_T where Ld_T=1 and d_T=0 on ∂T. For elementwise Δv_h=0 and div w=0, a_T(b_T,v_h)=−∫T b_T w·∇v_h.
+Restrict the globally enriched equation to tests supported in T. The interval local weak problem and its unique scaled bubble solution have already been proved. The bubble part solves Lb_T=f−Lu_h with zero trace on ∂T. For P₁ with constant f,w on T the residual r_T=f−w·∇u_h is constant and b_T=r_T d_T where Ld_T=1 and d_T=0 on ∂T. The two cell Green identities now yield a_T(b_T,v_h)=−∫T b_T w·∇v_h when the test has zero cell Laplacian and constant directional derivative.
 '''
 deps = ["residualFreeBubbleSpace"]
 
@@ -58,7 +58,7 @@ source = '''
 elman2014finite, (6.33)–(6.36)
 '''
 desc = '''
-For elementwise constant f,w on a conforming P₁ mesh, the nodal part of the bubble-enriched solve satisfies (6.35) with δ_T the element mean (6.34). Prove the global assembly on a conforming mesh, including the zero-extension argument. The interval result already gives the local Schur contribution to each affine test, and zero weights already recover ordinary Galerkin.
+For elementwise constant f,w on a conforming P₁ mesh, the nodal part of the bubble-enriched solve satisfies (6.35) with δ_T the element mean (6.34). Prove the global assembly on a conforming mesh, including the zero-extension argument. The interval result and the cell Green identity give the local Schur contribution for harmonic tests with constant directional derivative. Zero weights recover ordinary Galerkin.
 '''
 deps = ["residualFreeBubbleParameter", "streamlineDiffusionForm"]
 
@@ -110,15 +110,37 @@ elman2014finite, Figure 6.8 and Problem 6.6
 '''
 
 [[node]]
+id = "intervalBubble_piecewiseLinearMean_le"
+source = 'elman2014finite, (6.44), Figure 6.8 and Problem 6.6'
+
+[[node]]
+id = "existsUnique_residualFreeUnitBubble"
+source = '''
+elman2014finite, (6.30), Problem 6.4
+'''
+
+[[node]]
 id = "residualFreeBubbleParameter_pos"
+source = '''
+elman2014finite, (6.34), Problem 6.4
+'''
+
+[[node]]
+id = "residualFreeUnitBubble_ae_nonneg"
 kind = "theorem"
 source = '''
 elman2014finite, Problem 6.4
 '''
 desc = '''
-For a higher-dimensional element with homogeneous Dirichlet data, ε>0 and sufficiently regular divergence-free wind, the weak unit-load bubble d_T is nonnegative by the weak maximum principle, and nonzero by testing its defining equation. Hence its cell mean is positive. The proved interval result assumes positive constant wind. For negative constant wind use reflection. For zero wind use the quadratic diffusion bubble and establish its positivity directly.
+Prove the almost everywhere sign of the higher-dimensional bubble, for instance by testing with its negative part in H₀¹. The positive mean is already proved by energy testing. Explicit interval profiles for reflected negative wind and for the zero-wind quadratic diffusion problem remain to be verified.
 '''
-deps = ["residualFreeBubbleParameter"]
+deps = ["existsUnique_residualFreeUnitBubble"]
+
+[[node]]
+id = "residualFreeBubble_localSchur"
+source = '''
+elman2014finite, (6.31)–(6.35), cellwise
+'''
 
 [[node]]
 id = "streamlineDiffusion_coercive_of_inverseEstimate"
@@ -150,20 +172,48 @@ source = '''
 elman2014finite, Problem 6.5, (6.88)
 '''
 desc = '''
-Establish the scaled cell inverse inequality and a uniform constant for a concrete shape-regular polynomial mesh family. The stability theorem already accepts positive cell constants and the corresponding weight cap.
+Establish the scaled cell Laplacian inverse inequality and a uniform constant for a higher-order shape-regular polynomial mesh family. The low-order physical spaces have identically zero Laplacian and satisfy the bound for any positive length. The stability theorem already accepts positive cell constants and the corresponding weight cap.
 '''
 deps = ["streamlineDiffusion_coercive_of_inverseEstimate"]
 
 [[node]]
 id = "streamlineDiffusion_lowOrderSpace"
-kind = "theorem"
 source = '''
 elman2014finite, §6.3.2, (6.41)–(6.43)
 '''
+
+[[node]]
+id = "streamlineDiffusion_rectangularQ1Space"
+source = 'elman2014finite, §6.3.2, (6.41)–(6.43)'
+
+[[node]]
+id = "streamlineDiffusion_rectangularQ1NodalCarrier"
+kind = "theorem"
+source = 'elman2014finite, §6.3.2, (6.41)–(6.43)'
 desc = '''
-Construct the compatible cell H² restriction operators for concrete conforming P₁ and axis-aligned rectangular Q₁ spaces and transport the vanishing broken Laplacian to those carriers.
+Construct the global conforming nodal Q₁ carrier for an axis-aligned rectangular mesh and prove its physical cell representation. The low-order H² lift and zero Laplacian follow once this carrier is supplied.
 '''
-deps = ["streamlineDiffusionForm", "streamlineDiffusion_coercive"]
+deps = ["streamlineDiffusion_rectangularQ1Space"]
+
+[[node]]
+id = "streamlineDiffusion_laplacianInverse_of_zero"
+source = 'elman2014finite, (6.88), low-order case'
+
+[[node]]
+id = "rectangleStreamlineLength_isGreatest"
+source = 'elman2014finite, footnote to (6.44)'
+
+[[node]]
+id = "streamlineDiffusionParameter_mul_speed_le"
+source = 'elman2014finite, Eq. (6.44), directional cap relevant to Problem 6.8'
+
+[[node]]
+id = "streamlineDiffusionParameter_le_sq_div"
+source = 'elman2014finite, (6.44) and discussion after (6.55)'
+
+[[node]]
+id = "streamlineDiffusionParameter_lt_intervalBubble_mean"
+source = 'elman2014finite, (6.44)–(6.45), Figure 6.8'
 
 
 [[node]]
