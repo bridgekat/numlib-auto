@@ -1,5 +1,4 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
-desc = 'Use SobolevEuclidean and the polygon trace construction, IsGalerkinSolution.energyNorm_sub_le, FiniteElement.sobolevSeminorm_sub_nodalInterp_comp_affine_le and the triangular Dirichlet estimate in Numlib.FiniteElement.Triangle. Extend the reference estimate to tensor cells and build shared Clément patch interpolation, inverse estimates and bubble residual machinery. The book’s a posteriori analysis assumes common essential trace and homogeneous Neumann data.'
 
 [[node]]
 id = 'definition_1_1'
@@ -8,10 +7,8 @@ desc = 'Use the real L² inner products for scalar fields and componentwise vect
 source = 'elman2014finite, Definition 1.1'
 
 [[node]]
-id = 'poissonVariationalForms'
-kind = 'definition'
-desc = 'Define a(u,v)=(∇u,∇v) and ℓ(v)=(f,v)+(g_N,tr v)Γ_N. Define exact and discrete variational solutions on the appropriate essential affine spaces.'
-source = 'elman2014finite, §1.5, (1.53)–(1.57)'
+id = 'lemma_1_2_dirichlet'
+source = 'elman2014finite, Lemma 1.2, full Dirichlet case'
 
 [[node]]
 id = 'lemma_1_2'
@@ -24,21 +21,15 @@ id = 'weakPoissonWellPosed'
 kind = 'theorem'
 desc = 'For admissible essential trace, L² source and Neumann data and positive essential boundary measure, the weak solution exists uniquely by the trace bound, Poincaré–Friedrichs and Lax–Milgram applied after lifting the trace.'
 source = 'elman2014finite, §1.5 before (1.56)'
-deps = ["poissonVariationalForms", "lemma_1_2"]
+deps = ["poissonLoad", "isWeakPoissonSolution", "lemma_1_2"]
 
 [[node]]
 id = 'poissonGalerkinOrthogonality'
-kind = 'theorem'
-desc = 'Subtract the continuous and conforming discrete equations to get a(u−u_h,v_h)=0 for every v_h∈S₀ʰ. For v_h∈S_Eʰ this gives the squared energy Pythagorean identity.'
 source = 'elman2014finite, §1.5.1, (1.58)–(1.61)'
-deps = ["poissonVariationalForms"]
 
 [[node]]
 id = 'theorem_1_3'
-kind = 'theorem'
-desc = 'The gradient-error norm equals the attained minimum of ‖∇(u−v_h)‖ over v_h∈S_Eʰ, for conforming discrete test space and an affine trial space with parallel space S₀ʰ.'
 source = 'elman2014finite, Theorem 1.3, (1.60)'
-deps = ["poissonGalerkinOrthogonality"]
 
 [[node]]
 id = 'definition_1_4'
@@ -68,10 +59,7 @@ deps = ["lemma_1_2", "definition_1_4"]
 
 [[node]]
 id = 'theorem_1_7'
-kind = 'theorem'
-desc = 'If the exact and discrete solution have the same essential trace, ‖u−u_h‖H¹≤CΩ,D min_{v_h∈S_Eʰ}‖u−v_h‖H¹. Handle interpolated boundary data separately by a lift or trace discrepancy.'
 source = 'elman2014finite, Theorem 1.7, (1.65)'
-deps = ["proposition_1_6", "theorem_1_3"]
 
 [[node]]
 id = 'definition_1_8'

@@ -213,6 +213,8 @@ import NumlibSurface.ElmanSilvesterWathen
 import NumlibSurface.ElmanSilvesterWathen.Introduction
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02

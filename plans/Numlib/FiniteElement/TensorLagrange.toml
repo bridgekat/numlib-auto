@@ -1,0 +1,28 @@
+namespace = "Approximation.TensorLagrange"
+
+[[node]]
+id = "space"
+
+[[node]]
+id = "shape"
+
+[[node]]
+id = "isNodalBasis"
+
+[[node]]
+id = "nodalInterp_eq"
+
+[[node]]
+id = "sum_shape"
+
+[[node]]
+id = "nodalInterp_congr_on_face"
+
+[[node]]
+id = "evaluationEquiv"
+
+[[node]]
+id = "finrank_space"
+
+[[node]]
+id = "eqOn_face_of_eval_eq"

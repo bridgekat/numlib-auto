@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Introduction
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
@@ -25,7 +27,8 @@ equations for incompressible flow, together with the relation between the materi
 and particle acceleration. Chapter 1 contains the classical boundary equations, the square and
 L-shaped reference domains, and the rational harmonic solution on the square. It also
 gives Neumann compatibility and uniqueness, Green's identity and the mixed-boundary weak
-formulation. Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
+formulation, together with tensor-product elements and the Galerkin error estimates.
+Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
 Chebyshev error bound. Chapter 5 gives
 the continuous Poisson control problem and the data of its four reference examples.
 Chapter 6 gives coercivity and continuity definitions and the bounded weak forms for
@@ -39,6 +42,8 @@ right-preconditioned GMRES iterations.
 | Models of incompressible fluid flow | `Introduction` | Classical flow equations |
 | §1.1 Reference problems | `Chapter01.Section01` | Poisson conditions, square solution |
 | §1.2 Weak formulation | `Chapter01.Section02` | Green’s identity and trace spaces |
+| §1.3 Galerkin finite elements | `Chapter01.Section03` | Assembly and tensor elements |
+| §1.5 Error theory | `Chapter01.Section05` | Theorems 1.3 and 1.7 |
 | §2.1 The conjugate gradient method | `Chapter02.Section01` | Algorithm 2.1 and CG bounds |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
@@ -62,6 +67,8 @@ right-preconditioned GMRES iterations.
 * **Example 1.1.3** (reading). The continuous Dirichlet problem uses the analytic trace as
   boundary data. The source specifies its finite element interpolant as discrete boundary
   data. See `ElmanSilvesterWathen.Chapter01.example_1_1_3`.
+* **Sections 1.3.2 and 1.3.4** (reading). The tensor polynomial spaces are the spans of
+  products. The general element is a linear combination of the monomials listed in the text.
 * **Algorithm 2.1** (reading). The sequence is constant after exact convergence.
 * **Equation (2.11)** (reading). The relative error is zero for an exact initial iterate by
   total division. The spectral bound uses an infimum.
@@ -80,7 +87,9 @@ right-preconditioned GMRES iterations.
 * **Chapter 1.** The square sine-series solution and the regularity of the corner profile
   are pending. The implication from a
   classical mixed-boundary solution to a weak solution and the discontinuous-load
-  obstruction in §1.2 are pending, as are §§1.3–1.6.
+  obstruction in §1.2 are pending. The global nodal spaces, pure Neumann matrix analysis,
+  simplex elements, mapped-cell invertibility, interpolation rates, a posteriori analysis
+  and matrix properties in §§1.3–1.6 are pending.
 * **Chapter 2.** The link to finite element energy error, attainment of the spectral
   minimum, the sharp mesh-dependent stopping budget, and §§2.2–2.5 are pending.
 * **Chapters 3 and 4.** The Stokes discretizations and iterative solvers are pending.
