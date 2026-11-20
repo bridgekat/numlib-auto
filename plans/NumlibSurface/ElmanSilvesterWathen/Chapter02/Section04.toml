@@ -113,11 +113,24 @@ id = 'minres_twoIntervals_odd'
 source = 'Two-interval extension of elman2014finite, (2.41)'
 
 [[node]]
+id = 'cgLanczosResidualMatrix'
+source = 'elman2014finite, (2.33)'
+
+[[node]]
+id = 'cgLanczosSignedMatrix'
+source = 'elman2014finite, (2.34)'
+
+[[node]]
+id = 'cgLanczosSignedMatrix_eq_sign_conjugation'
+source = 'elman2014finite, (2.34)'
+
+[[node]]
 id = 'cg_lanczos_residualDiagonalSimilarity'
-kind = 'theorem'
-desc = 'Package the CG residual column identities as Sₖ and prove the diagonal similarity Δₖ Sₖ Δₖ⁻¹ to the signed Lanczos matrix. Require every column residual to be nonzero.'
 source = 'elman2014finite, (2.33)–(2.34)'
-deps = ['cg_lanczos_normalizedResiduals']
+
+[[node]]
+id = 'cg_lanczos_residualMatrix_relation'
+source = 'elman2014finite, (2.33)'
 
 [[node]]
 id = 'minres_localState_eq_algorithm_2_4'
@@ -132,6 +145,10 @@ source = 'elman2014finite, §2.4, after Algorithm 2.4'
 
 [[node]]
 id = 'minres_stagnates_of_firstCG_breakdown'
+source = 'elman2014finite, §2.4, after Algorithm 2.4'
+
+[[node]]
+id = 'minres_stagnates_iff_firstCG_breakdown'
 source = 'elman2014finite, §2.4, after Algorithm 2.4'
 
 [[node]]

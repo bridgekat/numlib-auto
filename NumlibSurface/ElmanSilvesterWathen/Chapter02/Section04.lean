@@ -6,6 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import Numlib.Krylov.Convergence.MinRes
 import Numlib.Krylov.Relations
 import Numlib.Krylov.Singular
+import Numlib.LinearAlgebra.Matrix.LU
 
 /-!
 # Elman, Silvester and Wathen, Section 2.4: The Lanczos and minimum residual methods
@@ -29,7 +30,6 @@ including when the enclosing interval contains zero.
 
 ## Not formalized
 
-* Explicit diagonal similarity of the two finite residual column matrices.
 * A state-cached implementation with the textbook's single matrix-vector
   multiplication per step.
 -/
@@ -221,6 +221,172 @@ theorem cg_lanczos_residual_column {A : Mat} (hA : A.PosDef) (b x₀ : Vec) (j :
   rw [CG.iterate_succ_r (L A) b x₀ (j + 1), CG.iterate_succ_p (L A) b x₀ j,
     map_add, map_smul, hp]
   module
+
+section ResidualColumns
+
+variable (A : Matrix (Fin n) (Fin n) ℝ) (b x₀ : EuclideanSpace ℝ (Fin n))
+
+private noncomputable abbrev residualAt (j : ℕ) : Vec := (algorithm_2_1 A b x₀ j).r
+private noncomputable abbrev stepAt (j : ℕ) : ℝ := CG.alpha (L A) (algorithm_2_1 A b x₀ j)
+private noncomputable abbrev directionWeightAt (j : ℕ) : ℝ :=
+  CG.beta (L A) (algorithm_2_1 A b x₀ j)
+
+local notation "r" => residualAt A b x₀
+local notation "α" => stepAt A b x₀
+local notation "β" => directionWeightAt A b x₀
+
+private noncomputable def residualDiagonal : ℕ → ℝ
+  | 0 => (α 0)⁻¹
+  | j + 1 => (α (j + 1))⁻¹ + β j / α j
+
+/-- The tridiagonal matrix $S_k$ of (2.33) in [elman2014finite], with rows
+and columns indexed from zero. -/
+noncomputable def cgLanczosResidualMatrix (k : ℕ) : Matrix (Fin k) (Fin k) ℝ :=
+  Matrix.tridiagonalOfNat (residualDiagonal A b x₀)
+    (fun i => -(α (i - 1))⁻¹) (fun i => -β i / α i) k
+
+/-- The signed Lanczos matrix $\widetilde T_k$ of (2.34), with the same
+diagonal as the usual Lanczos compression and nonpositive off-diagonals. -/
+noncomputable def cgLanczosSignedMatrix (k : ℕ) : Matrix (Fin k) (Fin k) ℝ :=
+  Matrix.tridiagonalOfNat (Lanczos.alpha (L A) (b - L A x₀))
+    (fun i => -Lanczos.beta (L A) (b - L A x₀) (i - 1))
+    (fun i => -Lanczos.beta (L A) (b - L A x₀) i) k
+
+/-- Alternating column signs convert the standard Lanczos compression
+to the signed compression in (2.34). -/
+theorem cgLanczosSignedMatrix_eq_sign_conjugation (k : ℕ) :
+    let D := Matrix.diagonal (fun i : Fin k => (-1 : ℝ) ^ (i : ℕ))
+    cgLanczosSignedMatrix A b x₀ k =
+      D * Lanczos.tridiag (L A) (b - L A x₀) k * D := by
+  dsimp only
+  ext i j
+  rw [Matrix.mul_diagonal, Matrix.diagonal_mul, Lanczos.tridiag_apply]
+  simp only [cgLanczosSignedMatrix, Matrix.tridiagonalOfNat, Matrix.of_apply]
+  have hs (l : ℕ) : (-1 : ℝ) ^ l * (-1) ^ l = 1 := by rw [← mul_pow]; norm_num
+  by_cases he : (i : ℕ) = j
+  · simp only [he, ite_true, mul_right_comm _ _ ((-1 : ℝ) ^ (j : ℕ)), hs, one_mul]
+  by_cases hl : (j : ℕ) + 1 = i
+  · have hu : ¬ (i : ℕ) + 1 = j := by omega
+    simp only [he, hl, hu, ite_true, ite_false]
+    rw [show (i : ℕ) - 1 = j by omega, ← hl, pow_succ]
+    linear_combination Lanczos.beta (L A) (b - L A x₀) j * hs j
+  by_cases hu : (i : ℕ) + 1 = j
+  · simp only [he, hl, hu, ite_true, ite_false]
+    rw [← hu, pow_succ]
+    linear_combination Lanczos.beta (L A) (b - L A x₀) i * hs i
+  simp [he, hl, hu]
+
+/-- **Equations (2.33)–(2.34)** of [elman2014finite]. Scaling the residual
+coordinates by their column norms transforms $S_k$ into the signed Lanczos
+compression. The inverse diagonal is valid for every retained column. -/
+theorem cg_lanczos_residualDiagonalSimilarity (hA : A.PosDef) {k : ℕ}
+    (hr : ∀ i : Fin k, r i ≠ 0) :
+    let D := Matrix.diagonal (fun i : Fin k => ‖r i‖)
+    D * cgLanczosResidualMatrix A b x₀ k * D⁻¹ = cgLanczosSignedMatrix A b x₀ k := by
+  dsimp only
+  have hp := (Matrix.posDef_iff_isSymmetricCoercive A).mp hA
+  have hn (i : Fin k) : ‖r i‖ ≠ 0 := norm_ne_zero_iff.mpr (hr i)
+  have hα (i : Fin k) : α i ≠ 0 := CG.alpha_ne_zero b x₀ hp (hr i)
+  have hβ (i : ℕ) : β i = ‖r (i + 1)‖ ^ 2 / ‖r i‖ ^ 2 := by
+    change CG.beta (L A) (CG.iterate (L A) b x₀ i) = _
+    rw [CG.beta_iterate, real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
+  have hdiag (i : Fin k) :
+      residualDiagonal A b x₀ i = Lanczos.alpha (L A) (b - L A x₀) i := by
+    rcases i with ⟨_ | i, hi⟩
+    · simpa only [RCLike.ofReal_real_eq_id, id_eq, residualDiagonal] using
+        (CG.lanczos_alpha_zero_eq b x₀ hp (hr ⟨0, hi⟩)).symm
+    · simpa only [RCLike.ofReal_real_eq_id, id_eq, residualDiagonal] using
+        (CG.lanczos_alpha_succ_eq b x₀ hp (hr ⟨i + 1, hi⟩)).symm
+  have hinv : (Matrix.diagonal (fun i : Fin k => ‖r i‖))⁻¹ =
+      Matrix.diagonal (fun i : Fin k => ‖r i‖⁻¹) := by
+    apply Matrix.inv_eq_right_inv
+    rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+    exact congrArg Matrix.diagonal (funext fun i => mul_inv_cancel₀ (hn i))
+  rw [hinv]
+  ext i j
+  rw [Matrix.mul_diagonal, Matrix.diagonal_mul]
+  simp only [cgLanczosResidualMatrix, cgLanczosSignedMatrix,
+    Matrix.tridiagonalOfNat, Matrix.of_apply]
+  by_cases heq : (i : ℕ) = j
+  · have hij : i = j := Fin.ext heq
+    subst j
+    simp only [ite_true, hdiag]
+    rw [mul_right_comm, mul_inv_cancel₀ (hn i), one_mul]
+  by_cases hsub : (j : ℕ) + 1 = i
+  · have hsuper : ¬ (i : ℕ) + 1 = j := by omega
+    have hb : Lanczos.beta (L A) (b - L A x₀) j = ‖r i‖ / (‖r j‖ * α j) := by
+      have hr' : r (j + 1) ≠ 0 := by rw [hsub]; exact hr i
+      have h := (cg_lanczos_normalizedResiduals hA b x₀ j (hr j)).2 hr'
+      change _ = ‖r (j + 1)‖ / (‖r j‖ * α j) at h
+      rwa [hsub] at h
+    simp only [heq, hsub, hsuper, ite_false, ite_true]
+    rw [show (i : ℕ) - 1 = j by omega, hb]
+    field_simp [hα j, hn j]
+  by_cases hsuper : (i : ℕ) + 1 = j
+  · have hb := (cg_lanczos_normalizedResiduals hA b x₀ i (hr i)).2 (show r (i + 1) ≠ 0 by simpa only [hsuper] using hr j)
+    simp only [heq, hsub, hsuper, ite_false, ite_true]
+    rw [hβ, hb, hsuper]
+    field_simp [hα i, hn i, hn j]
+  simp [heq, hsub, hsuper]
+
+private theorem apply_residual_eq (hA : A.PosDef) {j : ℕ} (hr : r j ≠ 0) :
+    L A (r j) = residualDiagonal A b x₀ j • r j -
+      (α j)⁻¹ • r (j + 1) -
+      (if j = 0 then 0 else (β (j - 1) / α (j - 1)) • r (j - 1)) := by
+  have hp := (Matrix.posDef_iff_isSymmetricCoercive A).mp hA
+  have ha : α j ≠ 0 := CG.alpha_ne_zero b x₀ hp hr
+  cases j with
+  | zero =>
+    have h := CG.iterate_succ_r (L A) b x₀ 0
+    rw [CG.direction_zero] at h
+    change r (0 + 1) = r 0 - α 0 • L A (r 0) at h
+    simp only [ite_true, sub_zero, residualDiagonal]
+    rw [h, smul_sub, smul_smul, inv_mul_cancel₀ ha, one_smul, sub_sub_cancel]
+  | succ j =>
+    have hprev : r j ≠ 0 := by
+      intro hz
+      have hs := CG.iterate_eq_of_residual_eq_zero (A := L A) b x₀ hz 1
+      exact hr ((congrArg CG.State.r hs).trans hz)
+    have h := cg_lanczos_residual_column hA b x₀ j hprev
+    change r (j + 1 + 1) = (-α (j + 1)) • L A (r (j + 1)) +
+      (1 + α (j + 1) * β j / α j) • r (j + 1) -
+      (α (j + 1) * β j / α j) • r j at h
+    simp only [Nat.succ_ne_zero, ite_false, Nat.add_sub_cancel, residualDiagonal]
+    rw [h]
+    match_scalars <;> field_simp [ha] <;> simp
+
+/-- **Equation (2.33)** of [elman2014finite]. The unnormalized residual
+columns satisfy the tridiagonal relation with a last-column correction. This
+includes the terminal case, where the next residual vanishes. -/
+theorem cg_lanczos_residualMatrix_relation (hA : A.PosDef) {k : ℕ}
+    (hr : ∀ j : Fin k, r j ≠ 0) :
+    let R : Matrix (Fin n) (Fin k) ℝ := Matrix.of (fun i j => r j i)
+    A * R = R * cgLanczosResidualMatrix A b x₀ k -
+      Matrix.of (fun (i : Fin n) (j : Fin k) => if (j : ℕ) + 1 = k then (α j)⁻¹ * r k i else 0) := by
+  dsimp only
+  ext i j
+  change (L A (r j)) i =
+    ((fun l : Fin k => r l i) ᵥ* cgLanczosResidualMatrix A b x₀ k) j -
+      (if (j : ℕ) + 1 = k then (α j)⁻¹ * r k i else 0)
+  rw [cgLanczosResidualMatrix, Matrix.tridiagonalOfNat_vecMul, apply_residual_eq A b x₀ hA (hr j)]
+  simp only [PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
+  by_cases hzero : (j : ℕ) = 0
+  · simp only [hzero, ite_true, PiLp.zero_apply, sub_zero, lt_irrefl, dite_false]
+    by_cases hlast : (j : ℕ) + 1 < k
+    · rw [dite_eq_left (show 0 + 1 < k by omega), ite_eq_right (by omega)]
+      ring
+    · rw [dite_eq_right (show ¬ 0 + 1 < k by omega), ite_eq_left (by omega)]
+      rw [show k = 1 by omega]
+      simp [mul_comm]
+  · rw [dite_eq_left (Nat.pos_of_ne_zero hzero), ite_eq_right hzero, PiLp.smul_apply, smul_eq_mul]
+    by_cases hlast : (j : ℕ) + 1 < k
+    · rw [dite_eq_left hlast, ite_eq_right (by omega), Nat.add_sub_cancel]
+      ring
+    · have hrnext : r k = r (j + 1) := congrArg r (by omega)
+      rw [dite_eq_right hlast, ite_eq_left (by omega), hrnext]
+      ring
+
+end ResidualColumns
 
 /-- **Equations (2.35)–(2.38)** of [elman2014finite]. A solution to the
 square Lanczos system gives the CG iterate. Its residual is the last
@@ -912,6 +1078,33 @@ theorem minres_stagnates_of_firstCG_breakdown (A : Mat) (b x₀ : Vec)
     have hc := (minres_givensC_eq_zero_iff_lanczos_singular A b x₀ hA hj).2
       ((minres_firstCG_breakdown A b x₀ hA hj hprior).1 hz)
     exact (minres_shortRecurrence_correct_stagnation A b x₀ hA hj hp' hc).1
+
+/-- In exact arithmetic, with every earlier CG denominator nonzero, a
+MINRES stagnation before or at the Lanczos grade is equivalent to breakdown
+of the corresponding raw CG step. -/
+theorem minres_stagnates_iff_firstCG_breakdown (A : Mat) (b x₀ : Vec)
+    (hA : (L A).IsSymmetric) {j : ℕ} (hj : j + 1 ≤ grade (L A) (b - L A x₀))
+    (hprior : ∀ i < j,
+      ⟪L A (algorithm_2_1 A b x₀ i).p, (algorithm_2_1 A b x₀ i).p⟫ ≠ 0) :
+    (algorithm_2_4 A b x₀ (j + 1)).x = (algorithm_2_4 A b x₀ j).x ↔
+      ⟪L A (algorithm_2_1 A b x₀ j).p, (algorithm_2_1 A b x₀ j).p⟫ = 0 := by
+  refine ⟨fun he => ?_, minres_stagnates_of_firstCG_breakdown A b x₀ hA hj hprior⟩
+  have hprev := (algorithm_2_4_isMinResidual A b x₀ hA j).1
+  have hnext := (algorithm_2_4_isMinResidual A b x₀ hA (j + 1)).1
+  have hres : b - L A (algorithm_2_4 A b x₀ (j + 1)).x ≠ 0 := by
+    rw [he]
+    intro hz
+    have hg := grade_le_of_apply_eq hprev.mem (sub_eq_zero.mp hz).symm
+    omega
+  have hno := (norm_residual_minRes_eq_iff_not_exists_galerkin hprev hnext hres hj).mp
+    (by rw [he])
+  by_contra h
+  apply hno
+  apply (CG.existsUnique_isGalerkinIterate_of_nonzero_prefix b x₀ hA ?_).exists
+  intro i hi
+  rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hi) with rfl | hi
+  · exact h
+  · exact hprior i hi
 
 /-- At the Lanczos grade on compatible data, the residual is zero and the
 Fischer recovery agrees with the exact MINRES iterate, including for singular systems. -/
