@@ -78,3 +78,12 @@ source = 'Quarteroni–Sacco–Saleri, Numerical Mathematics, Property 7.1'
 
 [[node]]
 id = "kantorovich_invertible"
+
+[[node]]
+id = "IsInexactResidualStep"
+
+[[node]]
+id = "isInexactResidualStep_zero_iff"
+
+[[node]]
+id = "exists_ball_inexactResidual_bounds"

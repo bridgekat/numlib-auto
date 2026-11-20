@@ -2,29 +2,15 @@ namespace = "ElmanSilvesterWathen.Chapter09"
 
 [[node]]
 id = "IsInexactNewtonStep"
-kind = "definition"
 source = 'elman2014finite, Eq. (9.71)'
-desc = '''
-Given G(x*)=0, define x⁺=x+d with η≥0 and ‖DG(x)d+G(x)‖≤η‖G(x)‖. For η=0 and invertible derivative recover exact Newton. The forcing parameter is measured in the same residual norm as G.
-'''
 
 [[node]]
 id = "theorem_9_11"
-kind = "theorem"
 source = 'elman2014finite, Theorem 9.11 and Eq. (9.72)'
-desc = '''
-Let G be C¹ on a neighborhood in finite-dimensional normed space, G(x*)=0, DG(x*) invertible, and DG Lipschitz near x*. There is a neighborhood and constants c₁,c₂ independent of k and η_k such that an inexact step (9.71) based there obeys ‖e_{k+1}‖≤c₁‖e_k‖²+c₂η_k‖e_k‖, e_k=x*−x_k. Use Taylor remainder, a uniform bound on DG(x)⁻¹, and ‖G(x)‖≤L‖e_k‖. For an all-k local convergence statement, also impose suitably bounded forcing (or a forcing rule guaranteeing invariance of the chosen neighborhood); close initialization alone permits arbitrary large steps when η_k is unbounded.
-'''
-deps = ["IsInexactNewtonStep"]
 
 [[node]]
 id = "inexactNewton_residual_forcing_rate"
-kind = "theorem"
 source = 'elman2014finite, Eq. (9.73) and following text'
-desc = '''
-In the same neighborhood residual norm is bounded above and below by positive multiples of error norm. For η_k=τ‖G(x_k)‖^α, τ≥0 and α>0, sufficiently near x* the methods converge at least with Q-order min(2,1+α). At α=1 get quadratic convergence. For α>1 the general guaranteed order is only two because the exact Newton term remains.
-'''
-deps = ["theorem_9_11"]
 
 [[node]]
 id = "equation_9_74"
@@ -37,21 +23,11 @@ deps = ["discreteNavierStokesNonlinearMap", "_root_.ElmanSilvesterWathen.Chapter
 
 [[node]]
 id = "navierStokesInexactNewtonForcing"
-kind = "definition"
 source = 'elman2014finite, Eq. (9.77)'
-desc = '''
-The experimental residual-proportional choice has η_k=10⁻²‖(f_k,g_k)‖. The simulated exact solve uses fixed η=10⁻⁶; a fixed nonzero η does not by itself guarantee asymptotic quadratic convergence.
-'''
-deps = ["equation_9_74", "inexactNewton_residual_forcing_rate"]
 
 [[node]]
 id = "equation_9_78"
-kind = "theorem"
 source = 'elman2014finite, Eq. (9.78) and preceding text'
-desc = '''
-For a locally contractive exact Picard map with factor c₁<1 and uniformly bounded inverse of the frozen mixed system on the working pressure space, impose a linear-solve residual ≤η_k times the nonlinear residual at x_k. If the nonlinear residual is locally Lipschitz and vanishes at x*, then ‖e_{k+1}‖≤(c₁+c₂η_k)‖e_k‖. A sufficiently small fixed forcing keeps this factor below 1. The experiments use 10⁻⁶ and 10⁻² with the two reported interpretations.
-'''
-deps = ["discreteNavierStokesNonlinearMap", "_root_.ElmanSilvesterWathen.Chapter08.equation_8_46"]
 
 [[node]]
 id = "distributiveRelaxationTransform"
@@ -132,3 +108,7 @@ kind = 'definition'
 desc = 'Define the Gauss–Seidel or incomplete-factorization subsidiary smoothers on both transformed blocks. Derive their pressure and velocity update and the small-commutator estimate under the aligned-grid and consistency hypotheses.'
 source = 'elman2014finite, Eq. (9.79) and following text'
 deps = ['distributiveRelaxationTransform_mul']
+
+[[node]]
+id = 'inexactNewton_forcing_converges'
+source = 'elman2014finite, Eq. (9.73) and following text'

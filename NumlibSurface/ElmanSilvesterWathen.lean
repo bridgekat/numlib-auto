@@ -70,8 +70,9 @@ Chapter 8 gives the steady Navier–Stokes and Euler models, their scaling, the 
 convection form, and the boundary flux identity for smooth fields. Chapter 9 gives block
 factorizations, spectral bounds, exact-preconditioner iteration counts, and the
 comparison of physical GMRES iterates. The pressure Schur approximations include the exact
-commutator defect and the least-squares formula. The chapter discussion gives Vanka patches
-and the distributive change of variables.
+commutator defect and the least-squares formula. The nonlinear analysis gives local inexact
+Newton convergence. The chapter discussion gives Vanka patches and the distributive change
+of variables.
 
 ## Contents
 
@@ -102,7 +103,7 @@ and the distributive change of variables.
 | §8.2 Weak formulation | `Chapter08.Section02` | Mixed weak equations and convection |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
 | §9.2 Schur approximations | `Chapter09.Section02` | Pressure stencils and commutators |
-| Chapter 9 discussion | `Chapter09.Section04` | Vanka patches and distributive relaxation |
+| §9.4 Nonlinear iteration | `Chapter09.Section04` | Inexact Newton, Vanka, and distributive relaxation |
 
 ## Conventions
 
@@ -190,6 +191,8 @@ and the distributive change of variables.
   is attained exactly when the lower block acts nontrivially on the initial residual.
 * **Problem 9.1** (reading). Each pressure mode gives two distinct roots. The additional
   eigenvalues are counted with multiplicity across modes.
+* **Equation (9.73)** (correction). Residual-power forcing with exponent $\alpha>0$
+  guarantees local order $\min(2,1+\alpha)$.
 
 ## Not formalized
 
@@ -218,6 +221,6 @@ and the distributive change of variables.
   convection cancellation, small-data well-posedness, and approximation results are pending.
 * **Chapter 9.** Mesh boundary conditions for the pressure models, the weighted
   least-squares minimization argument, concrete stabilizers, iterative experiments, and
-  the inexact nonlinear convergence theory are pending.
+  the discrete Newton correction system and GMRES stopping criterion are pending.
 * **Chapters 10 and 11.** The unsteady and buoyancy-driven flow results are pending.
 -/

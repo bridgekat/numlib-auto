@@ -95,6 +95,32 @@ $N(x) = x$. -/
 noncomputable def step (Fn : E → F) (F' : E → E →L[𝕜] F) (x : E) : E :=
   x - (F' x).inverse (Fn x)
 
+
+/-- An inexact Newton step with a residual-relative forcing parameter. -/
+def IsInexactResidualStep (Fn : E → F) (F' : E → E →L[𝕜] F)
+    (x next : E) (η : ℝ) : Prop :=
+  0 ≤ η ∧ ‖F' x (next - x) + Fn x‖ ≤ η * ‖Fn x‖
+
+/-- Zero forcing recovers the ordinary Newton step at an invertible derivative. -/
+theorem isInexactResidualStep_zero_iff (Fn : E → F) (F' : E → E →L[𝕜] F) (x next : E)
+    (e : E ≃L[𝕜] F) (he : (e : E →L[𝕜] F) = F' x) :
+    IsInexactResidualStep Fn F' x next 0 ↔ next = step Fn F' x := by
+  have hinv : (F' x).inverse = (e.symm : F →L[𝕜] E) := by
+    rw [← he, ContinuousLinearMap.inverse_equiv]
+  simp only [IsInexactResidualStep, zero_mul, norm_le_zero_iff, le_refl, true_and,
+    step, hinv, ContinuousLinearEquiv.coe_coe]
+  rw [← he, ContinuousLinearEquiv.coe_coe]
+  constructor
+  · intro h
+    have hs := congrArg e.symm h
+    rw [map_add, e.symm_apply_apply, map_zero] at hs
+    apply sub_eq_zero.mp
+    convert hs using 1
+    abel
+  · intro h
+    rw [h, show (x - e.symm (Fn x)) - x = -(e.symm (Fn x)) by abel,
+      map_neg, e.apply_symm_apply, neg_add_cancel]
+
 /-- The **Newton iterates** from $x_0$: $x_k = N^k(x_0)$, the $k$-fold application of the Newton
 step `Newton.step`. -/
 noncomputable def iterate (Fn : E → F) (F' : E → E →L[𝕜] F) (x₀ : E) (k : ℕ) : E :=
@@ -257,6 +283,115 @@ theorem exists_ball_norm_step_sub_le {Fn : E → F} {F' : E → E →L[𝕜] F} 
   calc ‖step Fn F' x - xstar‖ ≤ 2 * K * ‖F' x (x - xstar) - Fn x‖ := hnorm
     _ ≤ 2 * K * (L' / 2 * ‖xstar - x‖ ^ 2) := mul_le_mul_of_nonneg_left htay (by positivity)
     _ = K * L' * ‖x - xstar‖ ^ 2 := by rw [norm_sub_rev xstar x]; ring
+
+
+omit [CompleteSpace F] in
+/-- In a neighborhood of a regular zero, the residual norm is equivalent to
+the error norm. Every residual-relative inexact Newton step from that
+neighborhood satisfies a uniform quadratic-plus-forcing estimate. -/
+theorem exists_ball_inexactResidual_bounds {Fn : E → F} {F' : E → E →L[𝕜] F} {xstar : E}
+    (hstar : Fn xstar = 0) (e : E ≃L[𝕜] F) (he : (e : E →L[𝕜] F) = F' xstar)
+    {r L : ℝ} (hr : 0 < r) (hL₀ : 0 ≤ L)
+    (hF : ∀ x ∈ Metric.ball xstar r, HasFDerivAt Fn (F' x) x)
+    (hL : ∀ x ∈ Metric.ball xstar r, ∀ y ∈ Metric.ball xstar r, ‖F' x - F' y‖ ≤ L * ‖x - y‖) :
+    ∃ δ > 0, ∃ C > 0, ∃ c₁ ≥ 0, ∃ c₂ ≥ 0,
+      ∀ x ∈ Metric.ball xstar δ,
+        (‖x - xstar‖ ≤ C * ‖Fn x‖ ∧ ‖Fn x‖ ≤ C * ‖x - xstar‖) ∧
+        ∀ next η, IsInexactResidualStep Fn F' x next η →
+          ‖next - xstar‖ ≤ c₁ * ‖x - xstar‖ ^ 2 + c₂ * η * ‖x - xstar‖ := by
+  let K := ‖(e.symm : F →L[𝕜] E)‖ + 1
+  let R := ‖F' xstar‖ + 2 * L * r + 1
+  let δ := min r (1 / (2 * (K * L + 1)))
+  let C := max (4 * K) R
+  have hK : 0 < K := by dsimp [K]; positivity
+  have hR : 0 < R := by dsimp [R]; positivity
+  have hδ : 0 < δ := lt_min hr (by positivity)
+  refine ⟨δ, hδ, C, hR.trans_le (le_max_right _ _), K * L, by positivity,
+    2 * K * R, by positivity, fun x hx => ?_⟩
+  have hxr : x ∈ Metric.ball xstar r := Metric.ball_subset_ball (min_le_left _ _) hx
+  let d := x - xstar
+  let t := F' x d - Fn x
+  have hdr : ‖d‖ ≤ r := by
+    simpa only [Metric.mem_ball, dist_eq_norm, d] using (Metric.mem_ball.mp hxr).le
+  have hsmall : K * L * ‖d‖ ≤ 1 / 2 := by
+    have hdist : ‖d‖ ≤ 1 / (2 * (K * L + 1)) := by
+      dsimp only [d]
+      rw [← dist_eq_norm]
+      exact (Metric.mem_ball.mp hx).le.trans (min_le_right _ _)
+    calc
+      K * L * ‖d‖ ≤ K * L * (1 / (2 * (K * L + 1))) :=
+        mul_le_mul_of_nonneg_left hdist (by positivity)
+      _ ≤ 1 / 2 := by
+        rw [mul_one_div, div_le_iff₀ (by positivity)]
+        ring_nf
+        linarith
+  have hder : ‖F' x - F' xstar‖ ≤ L * ‖d‖ := hL x hxr xstar (Metric.mem_ball_self hr)
+  have hclose : K * ‖(e : E →L[𝕜] F) - F' x‖ ≤ 1 / 2 := by
+    rw [he, norm_sub_rev]
+    exact (mul_le_mul_of_nonneg_left hder hK.le).trans (by simpa only [mul_assoc] using hsmall)
+  obtain ⟨B, hB, hBnorm⟩ := exists_equiv_of_norm_le e
+    (show ‖(e.symm : F →L[𝕜] E)‖ ≤ K by dsimp [K]; linarith) hclose
+  have hBinv (z : E) : B.symm (F' x z) = z := by
+    rw [← hB, ContinuousLinearEquiv.coe_coe, B.symm_apply_apply]
+  have htaylor : ‖t‖ ≤ L / 2 * ‖d‖ ^ 2 := by
+    have ht := norm_sub_apply_le hF hL hxr
+    rw [norm_sub_rev xstar x] at ht
+    convert ht using 2
+    rw [hstar, show xstar - x = -d by dsimp [d]; abel, map_neg]
+    dsimp [t]
+    abel
+  have hDnorm : ‖F' x‖ ≤ ‖F' xstar‖ + L * r := by
+    calc
+      ‖F' x‖ = ‖F' x - F' xstar + F' xstar‖ := by rw [sub_add_cancel]
+      _ ≤ ‖F' x - F' xstar‖ + ‖F' xstar‖ := norm_add_le _ _
+      _ ≤ ‖F' xstar‖ + L * r := by
+        have hh := hder.trans (mul_le_mul_of_nonneg_left hdr hL₀)
+        linarith
+  have hupper : ‖Fn x‖ ≤ R * ‖d‖ := by
+    have hn : Fn x = F' x d - t := by dsimp [t]; abel
+    calc
+      ‖Fn x‖ = ‖F' x d - t‖ := congrArg norm hn
+      _ ≤ ‖F' x d‖ + ‖t‖ := norm_sub_le _ _
+      _ ≤ (‖F' xstar‖ + L * r) * ‖d‖ + L / 2 * ‖d‖ ^ 2 :=
+        add_le_add (((F' x).le_opNorm _).trans (mul_le_mul_of_nonneg_right hDnorm (norm_nonneg _)))
+          htaylor
+      _ ≤ R * ‖d‖ := by
+        have hn := mul_le_mul_of_nonneg_left hdr (show 0 ≤ L / 2 from by positivity)
+        have hm := mul_le_mul_of_nonneg_right hn (norm_nonneg d)
+        dsimp [R]
+        nlinarith [mul_nonneg hL₀ (mul_nonneg hr.le (norm_nonneg d)), norm_nonneg d]
+  have hlower : ‖d‖ ≤ (4 * K) * ‖Fn x‖ := by
+    have hn : F' x d = Fn x + t := by dsimp [t]; abel
+    have hh : ‖d‖ ≤ 2 * K * ‖Fn x‖ + (1 / 2) * ‖d‖ := by
+      calc
+        ‖d‖ = ‖B.symm (F' x d)‖ := by rw [hBinv]
+        _ ≤ 2 * K * ‖F' x d‖ := hBnorm _
+        _ ≤ (2 * K) * (‖Fn x‖ + L / 2 * ‖d‖ ^ 2) := by
+          apply mul_le_mul_of_nonneg_left _ (by positivity)
+          rw [hn]
+          exact (norm_add_le _ _).trans (add_le_add le_rfl htaylor)
+        _ = 2 * K * ‖Fn x‖ + (K * L * ‖d‖) * ‖d‖ := by ring
+        _ ≤ 2 * K * ‖Fn x‖ + (1 / 2) * ‖d‖ :=
+          add_le_add le_rfl (mul_le_mul_of_nonneg_right hsmall (norm_nonneg d))
+    linarith
+  refine ⟨⟨hlower.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _)),
+      hupper.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (norm_nonneg _))⟩,
+    fun next η hstep => ?_⟩
+  let residual := F' x (next - x) + Fn x
+  have hv : t + residual = F' x (next - xstar) := by
+    dsimp [t, residual, d]
+    simp only [map_sub]
+    abel
+  have hres : ‖residual‖ ≤ η * (R * ‖d‖) :=
+    hstep.2.trans (mul_le_mul_of_nonneg_left hupper hstep.1)
+  calc
+    ‖next - xstar‖ = ‖B.symm (t + residual)‖ := by rw [hv, hBinv]
+    _ ≤ 2 * K * ‖t + residual‖ := hBnorm _
+    _ ≤ 2 * K * (L / 2 * ‖d‖ ^ 2 + η * (R * ‖d‖)) :=
+      mul_le_mul_of_nonneg_left ((norm_add_le _ _).trans (add_le_add htaylor hres)) (by positivity)
+    _ = K * L * ‖x - xstar‖ ^ 2 + (2 * K * R) * η * ‖x - xstar‖ := by
+      dsimp [d]
+      ring
 
 omit [CompleteSpace E] [CompleteSpace F] [IsRCLikeNormedField 𝕜] [NormedSpace ℝ E] in
 /-- If $F'(z)$ is invertible with inverse $e^{-1}$, then $N(z) - z = -e^{-1} F(z)$. -/
