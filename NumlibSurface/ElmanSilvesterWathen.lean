@@ -93,7 +93,8 @@ exact Poiseuille and colliding flows. Componentwise Green identities give the we
 for Sobolev-strong data and closure-regular classical fields. The weak saddle formulation
 gives uniqueness under coercivity and the inf–sup condition. The mixed Galerkin analysis
 gives the saddle matrix, identifies the discrete pressure kernel, proves the essential flux
-condition, and analyzes the four-cell checkerboard mode and its stabilization. The mixed forms
+condition, and gives the rectangular four-cell divergence, mass, stiffness, and jump
+matrices and their checkerboard stabilization. The mixed forms
 also give element assembly and affine triangle quadrature for the divergence and pressure mass.
 Discrete coercivity and inf–sup yield B-stability, solvability, and quasi-optimal approximation.
 The Schur analysis connects the weighted inf–sup and Rayleigh quotients, identifies
@@ -130,7 +131,8 @@ gives Oseen and Newton linearizations and the coefficient Jacobian. The enclosed
 analysis gives the mixed error identity and small-data Galerkin estimates. Chapter 9 gives block
 factorizations, spectral bounds, exact-preconditioner iteration counts, and the
 comparison of physical GMRES iterates. The pressure Schur approximations include the exact
-commutator defect and weighted column minimization for the least-squares formula.
+commutator defect, weighted column minimization for the least-squares formula, and
+the generalized pressure-potential spectrum on the rectangular four-cell patch.
 The solver analysis gives the Schur and LSC isomorphisms on the enclosed-pressure gauge,
 projected PCD, compatible singular GMRES termination, and the SIMPLE splitting.
 The nonlinear analysis gives the Galerkin correction system,

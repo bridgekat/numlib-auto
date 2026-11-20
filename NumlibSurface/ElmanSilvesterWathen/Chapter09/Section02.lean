@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.LinearAlgebra.Matrix.Cholesky
 import Numlib.LinearAlgebra.Matrix.LeastSquares
 import NumlibSurface.ElmanSilvesterWathen.Introduction
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 
@@ -25,10 +26,16 @@ commutator preconditioner, with boundary-weighted and stabilized variants.
   discrete commutator applies to the unstabilized Schur block. The preconditioner
   for stabilized systems is defined by the same pressure model.
 
+The four-cell pressure-potential matrices in (9.52)–(9.53) share the
+Chapter 3 modes. Their gauged generalized eigenvalues are the three
+nonconstant ratios in Table 9.1, and both operators are invertible on
+mean-zero pressures.
+
 ## Not formalized
 
-* The mesh trace and flux derivations of the boundary-modified pressure operators,
-  and the local stabilization matrices in §§9.2.2–9.2.5 remain pending.
+* The mesh trace and flux derivations of the boundary-modified pressure
+  operators and the general mesh assembly of the stabilizers in
+  §§9.2.2–9.2.5 remain pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter09
@@ -583,5 +590,223 @@ theorem scalarPressureTransport_zero_iff_robin (ν w : ℝ) (u : ℝ → ℝ) :
   Iff.rfl
 
 end OneDimensionalBoundary
+
+section RectangularPressurePotential
+
+open ElmanSilvesterWathen.Chapter03
+open scoped Matrix
+
+/-- The local pressure Laplacian of (9.29), with no exterior jumps.
+The internal vertical edges carry weight $h_y/h_x$ and the horizontal
+edges carry $h_x/h_y$. -/
+noncomputable def q1p0MacroelementPressureLaplacian (hx hy : ℝ) :
+    Matrix (Fin 4) (Fin 4) ℝ :=
+  let x := hy / hx
+  let y := hx / hy
+  !![x+y, -x, 0, -y; -x, x+y, -y, 0; 0, -y, x+y, -x; -y, 0, -x, x+y]
+
+/-- The local first stabilizer of (9.53) and (9.55) is the normalized
+four-cycle jump matrix with factor one quarter. -/
+noncomputable def q1p0MacroelementFirstStabilizer : Matrix (Fin 4) (Fin 4) ℝ :=
+  (1 / 4 : ℝ) • q1p0JumpStabilization 1
+
+/-- Dividing the area-weighted Chapter 3 stabilization by the cell area
+gives the first pressure-potential stabilizer. -/
+theorem q1p0MacroelementFirstStabilizer_eq_scaled {hx hy : ℝ}
+    (hxpos : 0 < hx) (hypos : 0 < hy) :
+    q1p0MacroelementFirstStabilizer =
+      (1 / (4 * (hx * hy))) • q1p0JumpStabilization (hx * hy) := by
+  simp only [q1p0MacroelementFirstStabilizer, q1p0JumpStabilization, one_smul, smul_smul]
+  congr 1
+  field_simp [hxpos.ne', hypos.ne']
+
+/-- The four-cell instance of (9.52), computed with the consistent
+velocity mass inverse. -/
+theorem q1p0PressurePotentialGram_eq {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy) :
+    pressureDivergenceLaplacian (q1p0MacroelementVelocityMass hx hy)
+      (q1p0DivergenceTranspose hx hy)ᵀ =
+      (4 / 9 * (hx * hy))⁻¹ •
+        ((q1p0DivergenceTranspose hx hy)ᵀ * q1p0DivergenceTranspose hx hy) := by
+  rw [pressureDivergenceLaplacian, q1p0MacroelementVelocityMass_inv hxpos hypos,
+    Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, transpose_transpose]
+
+/-- The numerator in (9.53) before imposing the constant-pressure gauge. -/
+noncomputable def q1p0MacroelementPressurePotential (hx hy : ℝ) :
+    Matrix (Fin 4) (Fin 4) ℝ :=
+  pressureDivergenceLaplacian (q1p0MacroelementVelocityMass hx hy)
+    (q1p0DivergenceTranspose hx hy)ᵀ + q1p0MacroelementFirstStabilizer
+
+/-- In Table 9.1 the unaugmented pressure potential has the stated two
+stripe eigenvalues and vanishes on the constant and checkerboard. -/
+theorem q1p0PressurePotentialGram_modes {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    (i : Fin 4) :
+    pressureDivergenceLaplacian (q1p0MacroelementVelocityMass hx hy)
+      (q1p0DivergenceTranspose hx hy)ᵀ *ᵥ q1p0PressureModes i =
+      (![0, 0, 9 * hx / (4 * hy), 9 * hy / (4 * hx)] i) • q1p0PressureModes i := by
+  rw [q1p0PressurePotentialGram_eq hxpos hypos, Matrix.smul_mulVec,
+    q1p0DivergenceGram_mulVec_modes, smul_smul]
+  congr 1
+  fin_cases i <;> simp
+  all_goals field_simp [hxpos.ne', hypos.ne']
+
+/-- The first stabilizer acts by $0,1,1/2,1/2$ on the modes of (3.70). -/
+theorem q1p0MacroelementFirstStabilizer_modes (i : Fin 4) :
+    q1p0MacroelementFirstStabilizer *ᵥ q1p0PressureModes i =
+      ((![0, 1, 1 / 2, 1 / 2] : Fin 4 → ℝ) i) • q1p0PressureModes i := by
+  rw [q1p0MacroelementFirstStabilizer, Matrix.smul_mulVec, q1p0JumpStabilization_mulVec_modes,
+    smul_smul]
+  congr 1
+  fin_cases i <;> norm_num
+
+private noncomputable def q1p0PressureLaplacianModalValue (hx hy : ℝ) : Fin 4 → ℝ :=
+  ![0, 2 * (hx / hy + hy / hx), 2 * (hx / hy), 2 * (hy / hx)]
+
+private theorem q1p0PressureLaplacianModalValue_ne_zero {hx hy : ℝ}
+    (hxpos : 0 < hx) (hypos : 0 < hy) (i : Fin 4) (hi : i ≠ 0) :
+    q1p0PressureLaplacianModalValue hx hy i ≠ 0 := by
+  apply ne_of_gt
+  fin_cases i
+  · exact (hi rfl).elim
+  · change 0 < 2 * (hx / hy + hy / hx)
+    positivity
+  · change 0 < 2 * (hx / hy)
+    positivity
+  · change 0 < 2 * (hy / hx)
+    positivity
+
+/-- The local Laplacian in (9.53) has the modal metric of Table 9.1. -/
+theorem q1p0MacroelementPressureLaplacian_modes (hx hy : ℝ) (i : Fin 4) :
+    q1p0MacroelementPressureLaplacian hx hy *ᵥ q1p0PressureModes i =
+      (![0, 2 * (hx / hy + hy / hx), 2 * (hx / hy), 2 * (hy / hx)] i) • q1p0PressureModes i := by
+  funext j
+  fin_cases i <;> fin_cases j <;>
+    simp [q1p0MacroelementPressureLaplacian, q1p0PressureModes, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_succ] <;> ring
+
+/-- The gauged generalized eigenvalues in Table 9.1. The first slot is
+unused because both matrix actions on the constant mode vanish. -/
+noncomputable def q1p0PressurePotentialModalRatio (hx hy : ℝ) : Fin 4 → ℝ :=
+  ![0, 1 / (2 * (hx / hy + hy / hx)), (9 + 2 * (hy / hx)) / 8,
+    (9 + 2 * (hx / hy)) / 8]
+
+/-- **Table 9.1** of [elman2014finite]. The pressure potential and its
+metric have the three indicated generalized eigenvalues. The equation at
+the constant slot gives their common kernel, with no ratio asserted there. -/
+theorem pressurePotential_macroelement_spectrum {hx hy : ℝ}
+    (hxpos : 0 < hx) (hypos : 0 < hy) (i : Fin 4) :
+    q1p0MacroelementPressurePotential hx hy *ᵥ q1p0PressureModes i =
+      q1p0PressurePotentialModalRatio hx hy i •
+        (q1p0MacroelementPressureLaplacian hx hy *ᵥ q1p0PressureModes i) := by
+  rw [q1p0MacroelementPressurePotential, Matrix.add_mulVec, q1p0PressurePotentialGram_modes hxpos hypos,
+    q1p0MacroelementFirstStabilizer_modes, q1p0MacroelementPressureLaplacian_modes, smul_smul, ← add_smul]
+  congr 1
+  have hden : 2 * (hx / hy + hy / hx) ≠ 0 := by positivity
+  fin_cases i <;> simp [q1p0PressurePotentialModalRatio]
+  all_goals field_simp [hxpos.ne', hypos.ne', hden]
+  all_goals ring
+
+/-- Under the mean-zero pressure gauge a generalized eigenvalue of the
+four-cell stabilized model is exactly one of the three ratios in Table 9.1. -/
+theorem q1p0PressurePotential_gauged_spectrum_iff {hx hy : ℝ}
+    (hxpos : 0 < hx) (hypos : 0 < hy) (μ : ℝ) :
+    (∃ p : Fin 4 → ℝ, q1p0PressureModes 0 ⬝ᵥ p = 0 ∧
+      HasPencilEigenvector (q1p0MacroelementPressurePotential hx hy)
+        (q1p0MacroelementPressureLaplacian hx hy) μ p) ↔
+      ∃ i : Fin 4, i ≠ 0 ∧ μ = q1p0PressurePotentialModalRatio hx hy i := by
+  let Ap := q1p0MacroelementPressureLaplacian hx hy
+  let S := q1p0MacroelementPressurePotential hx hy
+  let a := q1p0PressureLaplacianModalValue hx hy
+  let r := q1p0PressurePotentialModalRatio hx hy
+  have hA (i : Fin 4) : Ap *ᵥ q1p0PressureModes i = a i • q1p0PressureModes i :=
+    q1p0MacroelementPressureLaplacian_modes hx hy i
+  have hS (i : Fin 4) : S *ᵥ q1p0PressureModes i = (r i * a i) • q1p0PressureModes i := by
+    rw [show S *ᵥ q1p0PressureModes i = r i • (Ap *ᵥ q1p0PressureModes i) from
+      pressurePotential_macroelement_spectrum hxpos hypos i, hA, smul_smul]
+  have ha (i : Fin 4) (hi : i ≠ 0) : a i ≠ 0 :=
+    q1p0PressureLaplacianModalValue_ne_zero hxpos hypos i hi
+  constructor
+  · rintro ⟨p, hp, h⟩
+    have hne : ∃ i : Fin 4, i ≠ 0 ∧ q1p0PressureModes i ⬝ᵥ p ≠ 0 := by
+      by_contra! hn
+      apply h.1
+      have hz (i : Fin 4) : q1p0PressureModes i ⬝ᵥ p = 0 := by
+        by_cases hi : i = 0
+        · simpa only [hi] using hp
+        · exact hn i hi
+      calc
+        p = ∑ i, (q1p0PressureModes i ⬝ᵥ p / 4) • q1p0PressureModes i :=
+          q1p0PressureModes_expansion p
+        _ = 0 := by simp [hz]
+    obtain ⟨i, hi, hn⟩ := hne
+    refine ⟨i, hi, ?_⟩
+    have hd := congrArg (fun v => q1p0PressureModes i ⬝ᵥ v) h.2
+    change q1p0PressureModes i ⬝ᵥ (S *ᵥ p) = q1p0PressureModes i ⬝ᵥ (μ • (Ap *ᵥ p)) at hd
+    rw [dotProduct_smul, smul_eq_mul, q1p0_mulVec_modeCoordinate S (fun j => r j * a j) hS p i,
+      q1p0_mulVec_modeCoordinate Ap a hA p i, ← mul_assoc] at hd
+    exact (mul_right_cancel₀ (ha i hi) (mul_right_cancel₀ hn hd)).symm
+  · rintro ⟨i, hi, rfl⟩
+    refine ⟨q1p0PressureModes i, ?_, ?_, pressurePotential_macroelement_spectrum hxpos hypos i⟩
+    · simp [q1p0PressureModes_orthogonal, Ne.symm hi]
+    · intro hz
+      have he := q1p0PressureModes_orthogonal i i
+      simp [hz] at he
+
+/-- The finite-volume pressure Laplacian is the internal-edge pairing with
+edge length divided by the distance between the two cell centers. -/
+theorem q1p0MacroelementPressureLaplacian_bilinear (hx hy : ℝ) (p q : Fin 4 → ℝ) :
+    q ⬝ᵥ (q1p0MacroelementPressureLaplacian hx hy *ᵥ p) =
+      ∑ e, (![hy / hx, hx / hy, hy / hx, hx / hy] e) *
+        q1p0AdjacentPressureJump p e * q1p0AdjacentPressureJump q e := by
+  simp [q1p0MacroelementPressureLaplacian, q1p0AdjacentPressureJump, Matrix.mulVec,
+    dotProduct, Fin.sum_univ_succ]
+  ring
+
+/-- The two operators in (9.53) can each be inverted on mean-zero pressures.
+Positive widths suffice without an additional inverse assumption. -/
+theorem q1p0PressurePotential_existsUnique_meanZero {hx hy : ℝ}
+    (hxpos : 0 < hx) (hypos : 0 < hy) (f : Fin 4 → ℝ)
+    (hf : q1p0PressureModes 0 ⬝ᵥ f = 0) :
+    (∃! p : Fin 4 → ℝ, q1p0PressureModes 0 ⬝ᵥ p = 0 ∧
+      q1p0MacroelementPressurePotential hx hy *ᵥ p = f) ∧
+    (∃! p : Fin 4 → ℝ, q1p0PressureModes 0 ⬝ᵥ p = 0 ∧
+      q1p0MacroelementPressureLaplacian hx hy *ᵥ p = f) := by
+  let Ap := q1p0MacroelementPressureLaplacian hx hy
+  let S := q1p0MacroelementPressurePotential hx hy
+  let a := q1p0PressureLaplacianModalValue hx hy
+  let r := q1p0PressurePotentialModalRatio hx hy
+  have ha (i : Fin 4) (hi : i ≠ 0) : a i ≠ 0 :=
+    q1p0PressureLaplacianModalValue_ne_zero hxpos hypos i hi
+  have hr (i : Fin 4) (hi : i ≠ 0) : r i ≠ 0 := by
+    apply ne_of_gt
+    fin_cases i
+    · exact (hi rfl).elim
+    · change 0 < 1 / (2 * (hx / hy + hy / hx))
+      positivity
+    · change 0 < (9 + 2 * (hy / hx)) / 8
+      positivity
+    · change 0 < (9 + 2 * (hx / hy)) / 8
+      positivity
+  have hA (i : Fin 4) : Ap *ᵥ q1p0PressureModes i = a i • q1p0PressureModes i :=
+    q1p0MacroelementPressureLaplacian_modes hx hy i
+  have hS (i : Fin 4) : S *ᵥ q1p0PressureModes i = (r i * a i) • q1p0PressureModes i := by
+    rw [show S *ᵥ q1p0PressureModes i = r i • (Ap *ᵥ q1p0PressureModes i) from
+      pressurePotential_macroelement_spectrum hxpos hypos i, hA, smul_smul]
+  exact ⟨q1p0_existsUnique_meanZero_of_modes S _ hS
+      (fun i hi => mul_ne_zero (hr i hi) (ha i hi)) f hf,
+    q1p0_existsUnique_meanZero_of_modes Ap a hA ha f hf⟩
+
+/-- The diagonal velocity-mass scaling used for the second stabilizer in
+(9.57), with the exact area factor for the one-interior-node patch. -/
+theorem q1p0Macroelement_massScaled_diffusion {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    (ν : ℝ) (A : Matrix (Fin 2) (Fin 2) ℝ) :
+    (q1p0MacroelementVelocityMass hx hy)⁻¹ * (ν • A) * (q1p0MacroelementVelocityMass hx hy)⁻¹ =
+      (81 * ν / (16 * (hx * hy) ^ 2)) • A := by
+  simp only [q1p0MacroelementVelocityMass_inv hxpos hypos, Matrix.mul_smul, Matrix.smul_mul,
+    Matrix.one_mul, Matrix.mul_one, smul_smul]
+  congr 1
+  field_simp [hxpos.ne', hypos.ne']
+  ring
+
+end RectangularPressurePotential
 
 end ElmanSilvesterWathen.Chapter09

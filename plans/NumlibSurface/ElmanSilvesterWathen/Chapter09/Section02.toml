@@ -106,19 +106,14 @@ source = 'elman2014finite, Eqs. (9.48)–(9.51)'
 
 [[node]]
 id = "pressurePotential_macroelement_spectrum"
-kind = "theorem"
 source = 'elman2014finite, Eqs. (9.52)–(9.53) and Table 9.1'
-desc = '''
-On the four-cell rectangular Q₁–P₀ macroelement with sole interior velocity node and Chapter 3 pressure ordering, compute BQv⁻¹Bᵀ, C₁ and the pressure edge-Laplacian A_p, then apply them to the four modes (3.70). In mode order constant, checkerboard, q₃, q₄, the eigenvalues of BQv⁻¹Bᵀ are 0,0,9h_x/(4h_y),9h_y/(4h_x); those of C₁ are 0,1,1/2,1/2; and those of A_p are 0,2(h_x/h_y+h_y/h_x),2h_x/h_y,2h_y/h_x. On the complement the generalized eigenvalues are 1/[2(h_x/h_y+h_y/h_x)], (9+2h_y/h_x)/8, (9+2h_x/h_y)/8. The PDF gives the correct last aspect ratio, which the OCR repeats incorrectly. The constant-mode 0/0 ratio is excluded by the gauge.
-'''
-deps = ["pressurePotentialPencil", "p0PressureLaplacianStencil", "leastSquaresCommutatorFirstStabilizer"]
 
 [[node]]
 id = "leastSquaresCommutatorFirstStabilizer"
 kind = "definition"
 source = 'elman2014finite, Eqs. (9.54)–(9.56)'
 desc = '''
-C₁ is assembled from ¼Σ_{e∈Γ_M}⟨[p]_e,[q]_e⟩_{Ē} for macroelement Q₁–P₀, or Σ_T |T|⁻¹∫_T(p−Π₀p)(q−Π₀q) for equal-order Q₁–Q₁. The auxiliary incompressibility equation is b(u,q)−c₁(p,q)=0. Reuse Chapter 3 jump and cell P₀ projection.
+On the congruent four-cell macroelement the checked C₁ is one quarter of the normalized cycle jump. Assemble this scaling over general Q₁–P₀ macroelement families and formalize the Q₁–Q₁ term Σ_T |T|⁻¹∫_T(p−Π₀p)(q−Π₀q). The auxiliary incompressibility equation is b(u,q)−c₁(p,q)=0.
 '''
 
 [[node]]
@@ -126,7 +121,7 @@ id = "leastSquaresCommutatorSecondStabilizer"
 kind = "definition"
 source = 'elman2014finite, Eqs. (9.57)–(9.58)'
 desc = '''
-C₂ uses ν/(4|M|) times the macroelement normalized jump sum, or Σ_T ν/|T|² times the element inner product of the mean-free projections. Derive area scaling from the Q₁ macroelement identity Qv⁻¹(νA)Qv⁻¹=(81ν/(16(h_x h_y)²))A for the one interior node.
+The congruent four-cell mass-scaled diffusion factor 81ν/(16(h_x h_y)²) is checked. In the following Schur comparison the printed factor 36ν/(h_x h_y)² is for the square patch. For aspect ratio r=h_x/h_y, verify the factor 9ν(r+1/r)²/(h_x h_y)² using (3.67). Assemble C₂ with ν/(4|M|) times the normalized macroelement jumps or Σ_T ν/|T|² times the element inner products of the mean-free projections, including the physical inverse hypotheses for the assembled spaces.
 '''
 deps = ["leastSquaresCommutatorFirstStabilizer"]
 
@@ -244,3 +239,27 @@ source = 'elman2014finite, (9.43)–(9.44)'
 [[node]]
 id = 'pressureCommutator_weightedColumnMinimizers_sum'
 source = 'elman2014finite, (9.43)–(9.44)'
+
+[[node]]
+id = 'q1p0MacroelementPressureLaplacian_bilinear'
+source = 'elman2014finite, §9.2, (9.29)–(9.30), four-cell pressure edge Laplacian'
+
+[[node]]
+id = 'q1p0MacroelementFirstStabilizer_eq_scaled'
+source = 'elman2014finite, §9.2, (9.53) and (9.55), Chapter 3 area scaling'
+
+[[node]]
+id = 'q1p0PressurePotentialGram_modes'
+source = 'elman2014finite, §9.2, (9.52) and Table 9.1, velocity-mass Gram spectrum'
+
+[[node]]
+id = 'q1p0PressurePotential_gauged_spectrum_iff'
+source = 'elman2014finite, §9.2, (9.53) and Table 9.1, pressure-gauged spectrum'
+
+[[node]]
+id = 'q1p0PressurePotential_existsUnique_meanZero'
+source = 'elman2014finite, §9.2, (9.53) and Table 9.1, gauged inverses'
+
+[[node]]
+id = 'q1p0Macroelement_massScaled_diffusion'
+source = 'elman2014finite, §9.2, discussion of (9.57), four-cell coefficient identity'

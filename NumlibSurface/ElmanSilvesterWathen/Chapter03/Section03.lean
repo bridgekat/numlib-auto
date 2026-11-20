@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
@@ -13,13 +14,15 @@ The discrete velocity is an essential lift plus a linear combination of homogene
 velocity functions. Pressure is expanded in the chosen discrete pressure space.
 With the negative divergence matrix the two off-diagonal blocks are transposes
 [elman2014finite]. The four-cell $Q_1$–$P_0$ Schur complement and its jump
-stabilization share an explicit orthogonal pressure eigenbasis.
+stabilization share an explicit orthogonal pressure eigenbasis. On the
+congruent rectangular patch, Cartesian integration gives the interior-node
+velocity blocks. Normalized edge arclength gives the pressure jump form,
+with a sharp lower bound on the mean-zero cell pressures.
 
 ## Not formalized
 
-* The Galerkin integration that yields the displayed patch matrices, the
-  mesh-wide macroelement stability results, and pressure projection stabilization
-  remain pending.
+* The mesh-wide macroelement stability results, the extension to general
+  patch classes, and pressure projection stabilization remain pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03
@@ -433,13 +436,34 @@ theorem q1p0PressureModes_expansion (p : Fin 4 → ℝ) :
   fin_cases j <;>
     simp [q1p0PressureModes, dotProduct, Fin.sum_univ_succ] <;> ring
 
+/-- The unweighted divergence Gram matrix has the four pressure modes of
+(3.70). The two stripe eigenvalues are the squared side lengths. -/
+theorem q1p0DivergenceGram_mulVec_modes (hx hy : ℝ) (i : Fin 4) :
+    ((q1p0DivergenceTranspose hx hy)ᵀ * q1p0DivergenceTranspose hx hy) *ᵥ
+        q1p0PressureModes i = (![0, 0, hx ^ 2, hy ^ 2] i) • q1p0PressureModes i := by
+  funext j
+  fin_cases i <;> fin_cases j <;>
+    simp [q1p0DivergenceTranspose, q1p0PressureModes, Matrix.mulVec, Matrix.mul_apply,
+      dotProduct, Fin.sum_univ_succ] <;> ring
+
 private theorem q1p0Schur_mulVec_modes_raw (hx hy : ℝ) (i : Fin 4) :
     q1p0Schur hx hy *ᵥ q1p0PressureModes i =
       ((q1p0ViscousDiagonal hx hy)⁻¹ * ![0, 0, hx ^ 2, hy ^ 2] i) • q1p0PressureModes i := by
-  funext j
-  fin_cases i <;> fin_cases j <;>
-    simp [q1p0Schur, q1p0DivergenceTranspose, q1p0PressureModes, Matrix.mulVec, Matrix.mul_apply,
-      dotProduct, Fin.sum_univ_succ] <;> ring
+  rw [q1p0Schur, Matrix.smul_mulVec, q1p0DivergenceGram_mulVec_modes, smul_smul]
+
+/-- The consistent velocity mass for the two component shapes at the single
+interior node of the congruent macroelement, as used in (9.52). -/
+noncomputable def q1p0MacroelementVelocityMass (hx hy : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  (4 / 9 * (hx * hy)) • 1
+
+/-- The diagonal velocity mass has the stated scalar inverse for positive
+cell widths. -/
+theorem q1p0MacroelementVelocityMass_inv {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy) :
+    (q1p0MacroelementVelocityMass hx hy)⁻¹ = (4 / 9 * (hx * hy))⁻¹ • 1 := by
+  have h : (4 / 9 : ℝ) * (hx * hy) ≠ 0 := by positivity
+  apply Matrix.inv_eq_right_inv
+  rw [q1p0MacroelementVelocityMass, Matrix.mul_smul, Matrix.smul_mul, Matrix.one_mul,
+    smul_smul, inv_mul_cancel₀ h, one_smul]
 
 /-- **Equation (3.70)** of [elman2014finite]. The book's four eigenvalues are
 ordered with the pressure modes. Positive side lengths give positive stripe
@@ -594,7 +618,9 @@ theorem q1p0DivergenceTranspose_mulVec_eq_zero_iff {hx hy : ℝ}
     fin_cases i <;> simp [q1p0DivergenceTranspose, Matrix.mulVec, dotProduct,
       Fin.sum_univ_succ, h₀, h₁] <;> ring
 
-private theorem q1p0_mulVec_modeCoordinate (M : Matrix (Fin 4) (Fin 4) ℝ)
+/-- The pressure coefficient on each of the four orthogonal modes is
+multiplied by its eigenvalue. -/
+theorem q1p0_mulVec_modeCoordinate (M : Matrix (Fin 4) (Fin 4) ℝ)
     (eigenvalues : Fin 4 → ℝ)
     (hM : ∀ i, M *ᵥ q1p0PressureModes i = eigenvalues i • q1p0PressureModes i)
     (p : Fin 4 → ℝ) (i : Fin 4) :
@@ -681,6 +707,73 @@ theorem q1p0MinimalStabilization_massBound_iff {a β : ℝ} (ha : 0 ≤ a) :
         have hscaled := mul_le_mul_of_nonneg_left hupper ha
         linarith
 
+/-- Exact modal inversion on the mean-zero pressure space of the four-cell
+macroelement. Only the three nonconstant eigenvalues are inverted. -/
+theorem q1p0_existsUnique_meanZero_of_modes (M : Matrix (Fin 4) (Fin 4) ℝ)
+    (d : Fin 4 → ℝ)
+    (hM : ∀ i, M *ᵥ q1p0PressureModes i = d i • q1p0PressureModes i)
+    (hd : ∀ i ≠ 0, d i ≠ 0) (f : Fin 4 → ℝ) (hf : q1p0PressureModes 0 ⬝ᵥ f = 0) :
+    ∃! p : Fin 4 → ℝ, q1p0PressureModes 0 ⬝ᵥ p = 0 ∧ M *ᵥ p = f := by
+  let c (i : Fin 4) := (q1p0PressureModes i ⬝ᵥ f) / 4 / d i
+  let p := ∑ i, c i • q1p0PressureModes i
+  have hc : c 0 = 0 := by simp [c, hf]
+  have hp : q1p0PressureModes 0 ⬝ᵥ p = 0 := by
+    rw [show p = ∑ i, c i • q1p0PressureModes i from rfl, dotProduct_sum]
+    apply Finset.sum_eq_zero
+    intro i _
+    by_cases hi : i = 0
+    · subst i
+      simp [hc]
+    · simp [dotProduct_smul, q1p0PressureModes_orthogonal, Ne.symm hi]
+  have hMp : M *ᵥ p = f := by
+    rw [show p = ∑ i, c i • q1p0PressureModes i from rfl, Matrix.mulVec_sum]
+    calc
+      _ = ∑ i, ((q1p0PressureModes i ⬝ᵥ f) / 4) • q1p0PressureModes i := by
+        apply Finset.sum_congr rfl
+        intro i _
+        by_cases hi : i = 0
+        · subst i
+          simp [hc, hf]
+        · rw [Matrix.mulVec_smul, hM, smul_smul, show c i * d i = _ from
+              div_mul_cancel₀ _ (hd i hi)]
+      _ = f := (q1p0PressureModes_expansion f).symm
+  refine ⟨p, ⟨hp, hMp⟩, fun x hx => ?_⟩
+  have he (i : Fin 4) : q1p0PressureModes i ⬝ᵥ x = q1p0PressureModes i ⬝ᵥ p := by
+    by_cases hi : i = 0
+    · subst i
+      exact hx.1.trans hp.symm
+    · apply mul_left_cancel₀ (hd i hi)
+      rw [← q1p0_mulVec_modeCoordinate M d hM x i, ← q1p0_mulVec_modeCoordinate M d hM p i,
+        hx.2, hMp]
+  calc
+    x = ∑ i, (q1p0PressureModes i ⬝ᵥ x / 4) • q1p0PressureModes i :=
+      q1p0PressureModes_expansion x
+    _ = ∑ i, (q1p0PressureModes i ⬝ᵥ p / 4) • q1p0PressureModes i := by simp only [he]
+    _ = p := (q1p0PressureModes_expansion p).symm
+
+/-- The local jump-stabilized Stokes Schur problem is uniquely solvable on
+mean-zero pressures for all positive side lengths and positive stabilization. -/
+theorem q1p0StabilizedSchur_existsUnique_meanZero {hx hy β : ℝ}
+    (hxpos : 0 < hx) (hypos : 0 < hy) (hβ : 0 < β) (f : Fin 4 → ℝ)
+    (hf : q1p0PressureModes 0 ⬝ᵥ f = 0) :
+    ∃! p : Fin 4 → ℝ, q1p0PressureModes 0 ⬝ᵥ p = 0 ∧
+      (q1p0Schur hx hy + β • q1p0JumpStabilization (hx * hy)) *ᵥ p = f := by
+  let a := hx * hy
+  let α := hy / hx
+  let d : Fin 4 → ℝ := ![0, 4 * β * a, 3 * a / (4 * (1 + α ^ 2)) + 2 * β * a,
+    3 * a * α ^ 2 / (4 * (1 + α ^ 2)) + 2 * β * a]
+  refine q1p0_existsUnique_meanZero_of_modes _ d (q1p0StabilizedSchur_mulVec_modes hxpos hypos β)
+    (fun i hi => ?_) f hf
+  apply ne_of_gt
+  fin_cases i
+  · exact (hi rfl).elim
+  · change 0 < 4 * β * a
+    positivity
+  · change 0 < 3 * a / (4 * (1 + α ^ 2)) + 2 * β * a
+    positivity
+  · change 0 < 3 * a * α ^ 2 / (4 * (1 + α ^ 2)) + 2 * β * a
+    positivity
+
 end RectangularMacroelement
 
 section JumpForm
@@ -705,6 +798,319 @@ theorem stokesJumpStabilization_eq_zero_of_testJumps_zero (β meanArea : ℝ)
   simp [stokesJumpStabilization, hzero]
 
 end JumpForm
+
+section FourCellAssembly
+
+open scoped Matrix Interval
+
+/-- The southwest, southeast, northeast and northwest rectangles are
+parameterized outward from their common center. -/
+def q1p0MacroelementCellSign (i : Fin 4) : ℝ × ℝ :=
+  ![(-1, -1), (1, -1), (1, 1), (-1, 1)] i
+
+private theorem q1p0MacroelementCellSign_sq (i : Fin 4) :
+    (q1p0MacroelementCellSign i).1 ^ 2 = 1 ∧ (q1p0MacroelementCellSign i).2 ^ 2 = 1 := by
+  fin_cases i <;> norm_num [q1p0MacroelementCellSign]
+
+/-- The restriction of the center-node $Q_1$ shape to one of the four
+physical cells, written in Cartesian coordinates about the interior node. -/
+noncomputable def q1p0MacroelementCenterShape (hx hy : ℝ) (i : Fin 4) (x y : ℝ) : ℝ :=
+  (1 - (q1p0MacroelementCellSign i).1 * x / hx) *
+    (1 - (q1p0MacroelementCellSign i).2 * y / hy)
+
+/-- The signed affine map from the unit reference square to the given
+cell. Its two signs agree with the pressure order of (3.65). -/
+noncomputable def q1p0MacroelementCellMap (hx hy : ℝ) (i : Fin 4) (ξ η : ℝ) : ℝ × ℝ :=
+  ((q1p0MacroelementCellSign i).1 * hx * ξ, (q1p0MacroelementCellSign i).2 * hy * η)
+
+private theorem q1p0MacroelementCellMap_coord {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    (i : Fin 4) (ξ η : ℝ) :
+    (q1p0MacroelementCellSign i).1 * (q1p0MacroelementCellMap hx hy i ξ η).1 / hx = ξ ∧
+    (q1p0MacroelementCellSign i).2 * (q1p0MacroelementCellMap hx hy i ξ η).2 / hy = η := by
+  obtain ⟨h₁, h₂⟩ := q1p0MacroelementCellSign_sq i
+  constructor
+  · apply (div_eq_iff hxpos.ne').mpr
+    change (q1p0MacroelementCellSign i).1 * ((q1p0MacroelementCellSign i).1 * hx * ξ) = ξ * hx
+    rw [show (q1p0MacroelementCellSign i).1 * ((q1p0MacroelementCellSign i).1 * hx * ξ) =
+      (q1p0MacroelementCellSign i).1 ^ 2 * (ξ * hx) by ring, h₁, one_mul]
+  · apply (div_eq_iff hypos.ne').mpr
+    change (q1p0MacroelementCellSign i).2 * ((q1p0MacroelementCellSign i).2 * hy * η) = η * hy
+    rw [show (q1p0MacroelementCellSign i).2 * ((q1p0MacroelementCellSign i).2 * hy * η) =
+      (q1p0MacroelementCellSign i).2 ^ 2 * (η * hy) by ring, h₂, one_mul]
+
+/-- In reference coordinates the center shape is the product of the two
+endpoint hats. It is one at the center and vanishes on both exterior edges. -/
+theorem q1p0MacroelementCenterShape_pullback {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    (i : Fin 4) (ξ η : ℝ) :
+    q1p0MacroelementCenterShape hx hy i (q1p0MacroelementCellMap hx hy i ξ η).1
+      (q1p0MacroelementCellMap hx hy i ξ η).2 = (1 - ξ) * (1 - η) := by
+  obtain ⟨h₁, h₂⟩ := q1p0MacroelementCellMap_coord hxpos hypos i ξ η
+  rw [q1p0MacroelementCenterShape, h₁, h₂]
+
+/-- Cartesian partial derivatives of the center shape, pulled back to the
+reference square. The opposite signs on opposite cells are retained. -/
+theorem q1p0MacroelementCenterShape_derivatives {hx hy : ℝ}
+    (hxpos : 0 < hx) (hypos : 0 < hy) (i : Fin 4) (ξ η : ℝ) :
+    let xy := q1p0MacroelementCellMap hx hy i ξ η
+    deriv (fun x => q1p0MacroelementCenterShape hx hy i x xy.2) xy.1 =
+        (-(q1p0MacroelementCellSign i).1 / hx) * (1 - η) ∧
+      deriv (fun y => q1p0MacroelementCenterShape hx hy i xy.1 y) xy.2 =
+        (-(q1p0MacroelementCellSign i).2 / hy) * (1 - ξ) := by
+  let xy := q1p0MacroelementCellMap hx hy i ξ η
+  obtain ⟨h₁, h₂⟩ := q1p0MacroelementCellMap_coord hxpos hypos i ξ η
+  constructor
+  · have hd := ((hasDerivAt_id xy.1).const_mul (q1p0MacroelementCellSign i).1).div_const hx
+    have hp := (hd.const_sub 1).mul_const (1 - (q1p0MacroelementCellSign i).2 * xy.2 / hy)
+    change deriv (fun x => q1p0MacroelementCenterShape hx hy i x xy.2) xy.1 = _
+    rw [show deriv (fun x => q1p0MacroelementCenterShape hx hy i x xy.2) xy.1 =
+      (-( (q1p0MacroelementCellSign i).1 * 1 / hx)) *
+        (1 - (q1p0MacroelementCellSign i).2 * xy.2 / hy) from hp.deriv]
+    rw [show (q1p0MacroelementCellSign i).2 * xy.2 / hy = η from h₂, mul_one, neg_div]
+  · have hd := ((hasDerivAt_id xy.2).const_mul (q1p0MacroelementCellSign i).2).div_const hy
+    have hp := (hd.const_sub 1).const_mul (1 - (q1p0MacroelementCellSign i).1 * xy.1 / hx)
+    change deriv (fun y => q1p0MacroelementCenterShape hx hy i xy.1 y) xy.2 = _
+    rw [show deriv (fun y => q1p0MacroelementCenterShape hx hy i xy.1 y) xy.2 =
+      (1 - (q1p0MacroelementCellSign i).1 * xy.1 / hx) *
+        (-((q1p0MacroelementCellSign i).2 * 1 / hy)) from hp.deriv]
+    rw [show (q1p0MacroelementCellSign i).1 * xy.1 / hx = ξ from h₁, mul_one, neg_div, mul_comm]
+
+/-- Integration of pulled-back data with the absolute Jacobian of a
+congruent macroelement cell. -/
+noncomputable def q1p0MacroelementCellIntegral (hx hy : ℝ) (f : ℝ → ℝ → ℝ) : ℝ :=
+  (hx * hy) * (∫ ξ in (0 : ℝ)..1, ∫ η in (0 : ℝ)..1, f ξ η)
+
+/-- Changing variables on the two signed rectangle axes gives the pulled-back
+cell integral. The two orientation signs convert the iterated interval
+integrals to the usual unoriented integral. -/
+theorem q1p0MacroelementCellIntegral_eq_cartesian (hx hy : ℝ)
+    (i : Fin 4) (f : ℝ → ℝ → ℝ) :
+    let sx := (q1p0MacroelementCellSign i).1
+    let sy := (q1p0MacroelementCellSign i).2
+    q1p0MacroelementCellIntegral hx hy
+        (fun ξ η => f (q1p0MacroelementCellMap hx hy i ξ η).1
+          (q1p0MacroelementCellMap hx hy i ξ η).2) =
+      (sx * sy) * (∫ x in (0 : ℝ)..(sx * hx), ∫ y in (0 : ℝ)..(sy * hy), f x y) := by
+  let sx := (q1p0MacroelementCellSign i).1
+  let sy := (q1p0MacroelementCellSign i).2
+  obtain ⟨hsx, hsy⟩ := q1p0MacroelementCellSign_sq i
+  have hfac : hx * hy = (sx * sy) * ((sx * hx) * (sy * hy)) := by
+    change (q1p0MacroelementCellSign i).1 ^ 2 = 1 at hsx
+    change (q1p0MacroelementCellSign i).2 ^ 2 = 1 at hsy
+    calc
+      _ = (sx ^ 2 * sy ^ 2) * (hx * hy) := by
+        rw [show sx ^ 2 = 1 from hsx, show sy ^ 2 = 1 from hsy, one_mul, one_mul]
+      _ = _ := by ring
+  let I := ∫ x in (0 : ℝ)..1, ∫ y in (0 : ℝ)..1, f ((sx * hx) * x) ((sy * hy) * y)
+  change (hx * hy) * I = _
+  rw [hfac]
+  calc
+    _ = (sx * sy) * ((sx * hx) * ((sy * hy) * I)) := by ring
+    _ = _ := by
+      dsimp only [I]
+      have hinner (x : ℝ) :
+          (sy * hy) * (∫ y in (0 : ℝ)..1, f x ((sy * hy) * y)) =
+            ∫ y in (0 : ℝ)..(sy * hy), f x y := by
+        simpa only [smul_eq_mul, mul_zero, mul_one] using
+          (intervalIntegral.smul_integral_comp_mul_left (a := (0 : ℝ)) (b := 1) (f x) (sy * hy))
+      rw [← intervalIntegral.integral_const_mul]
+      simp_rw [hinner]
+      congr 1
+      simpa only [smul_eq_mul, mul_zero, mul_one] using
+        (intervalIntegral.smul_integral_comp_mul_left (a := (0 : ℝ)) (b := 1)
+          (fun x => ∫ y in (0 : ℝ)..(sy * hy), f x y) (sx * hx))
+
+private theorem q1p0CellIntegral_separable (hx hy : ℝ) (f g : ℝ → ℝ) :
+    q1p0MacroelementCellIntegral hx hy (fun ξ η => f ξ * g η) =
+      (hx * hy) * ((∫ ξ in (0 : ℝ)..1, f ξ) * (∫ η in (0 : ℝ)..1, g η)) := by
+  unfold q1p0MacroelementCellIntegral
+  simp_rw [intervalIntegral.integral_const_mul]
+  rw [intervalIntegral.integral_mul_const]
+
+private theorem q1p0_hat_moment (n : ℕ) :
+    (∫ t in (0 : ℝ)..1, (1 - t) ^ n) = 1 / (n + 1 : ℝ) := by
+  have h := intervalIntegral.integral_comp_sub_left (a := (0 : ℝ)) (b := 1)
+    (fun t : ℝ => t ^ n) 1
+  simp only [sub_self, sub_zero] at h
+  rw [h, integral_pow]
+  simp
+
+private theorem q1p0_integral_const (r : ℝ) : (∫ _ in (0 : ℝ)..1, r) = r := by
+  simp [intervalIntegral.integral_const]
+
+private theorem q1p0_cell_firstMoment (hx hy d : ℝ) :
+    q1p0MacroelementCellIntegral hx hy (fun _ η => d * (1 - η)) =
+      (hx * hy) * (d * (1 / 2)) := by
+  rw [q1p0CellIntegral_separable, q1p0_integral_const]
+  have hm := q1p0_hat_moment 1
+  norm_num at hm
+  rw [hm]
+
+private theorem q1p0_cell_firstMoment_swap (hx hy d : ℝ) :
+    q1p0MacroelementCellIntegral hx hy (fun ξ _ => d * (1 - ξ)) =
+      (hx * hy) * (d * (1 / 2)) := by
+  have hf : (fun ξ (_ : ℝ) => d * (1 - ξ)) = fun ξ _ => (1 - ξ) * d := by
+    funext ξ η
+    ring
+  rw [hf, q1p0CellIntegral_separable, q1p0_integral_const]
+  have hm := q1p0_hat_moment 1
+  norm_num at hm
+  rw [hm, mul_comm (1 / 2 : ℝ) d]
+
+private theorem q1p0_cell_secondMoment (hx hy d : ℝ) :
+    q1p0MacroelementCellIntegral hx hy (fun _ η => (d * (1 - η)) ^ 2) =
+      (hx * hy) * (d ^ 2 * (1 / 3)) := by
+  simp_rw [mul_pow]
+  rw [q1p0CellIntegral_separable, q1p0_integral_const]
+  have hm := q1p0_hat_moment 2
+  norm_num at hm
+  rw [hm]
+
+private theorem q1p0_cell_secondMoment_swap (hx hy d : ℝ) :
+    q1p0MacroelementCellIntegral hx hy (fun ξ _ => (d * (1 - ξ)) ^ 2) =
+      (hx * hy) * (d ^ 2 * (1 / 3)) := by
+  have hf : (fun ξ (_ : ℝ) => (d * (1 - ξ)) ^ 2) = fun ξ _ => (1 - ξ) ^ 2 * d ^ 2 := by
+    funext ξ η
+    ring
+  rw [hf, q1p0CellIntegral_separable, q1p0_integral_const]
+  have hm := q1p0_hat_moment 2
+  norm_num at hm
+  rw [hm, mul_comm (1 / 3 : ℝ) (d ^ 2)]
+
+/-- **Equations (3.65), (3.67), and (9.52)** of [elman2014finite].
+Integration of the center-node shape and its Cartesian derivatives over
+the four congruent cells yields the divergence rows, stiffness diagonal,
+and velocity mass. The component blocks are diagonal because the two
+component basis vectors are orthogonal. -/
+theorem q1p0MacroelementAssembly {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy) :
+    let dx (i : Fin 4) (ξ η : ℝ) :=
+      deriv (fun x => q1p0MacroelementCenterShape hx hy i x (q1p0MacroelementCellMap hx hy i ξ η).2)
+        (q1p0MacroelementCellMap hx hy i ξ η).1
+    let dy (i : Fin 4) (ξ η : ℝ) :=
+      deriv (fun y => q1p0MacroelementCenterShape hx hy i (q1p0MacroelementCellMap hx hy i ξ η).1 y)
+        (q1p0MacroelementCellMap hx hy i ξ η).2
+    let mass := ∑ i : Fin 4, q1p0MacroelementCellIntegral hx hy (fun ξ η =>
+      (q1p0MacroelementCenterShape hx hy i (q1p0MacroelementCellMap hx hy i ξ η).1
+        (q1p0MacroelementCellMap hx hy i ξ η).2) ^ 2)
+    let stiffness := ∑ i : Fin 4,
+      (q1p0MacroelementCellIntegral hx hy (fun ξ η => (dx i ξ η) ^ 2) +
+        q1p0MacroelementCellIntegral hx hy (fun ξ η => (dy i ξ η) ^ 2))
+    (Matrix.of fun (j : Fin 2) (i : Fin 4) =>
+      ![q1p0MacroelementCellIntegral hx hy (fun ξ η => -dx i ξ η),
+        q1p0MacroelementCellIntegral hx hy (fun ξ η => -dy i ξ η)] j) =
+        q1p0DivergenceTranspose hx hy ∧
+      stiffness = q1p0ViscousDiagonal hx hy ∧
+      diagonal (fun _ : Fin 2 => mass) = q1p0MacroelementVelocityMass hx hy := by
+  dsimp only
+  have hDx (i : Fin 4) (ξ η : ℝ) := (q1p0MacroelementCenterShape_derivatives hxpos hypos i ξ η).1
+  have hDy (i : Fin 4) (ξ η : ℝ) := (q1p0MacroelementCenterShape_derivatives hxpos hypos i ξ η).2
+  simp_rw [hDx, hDy, q1p0MacroelementCenterShape_pullback hxpos hypos]
+  constructor
+  · ext j i
+    fin_cases j
+    · change q1p0MacroelementCellIntegral hx hy (fun _ η =>
+        -((-(q1p0MacroelementCellSign i).1 / hx) * (1 - η))) = _
+      simp_rw [← neg_mul, neg_div, neg_neg, q1p0_cell_firstMoment]
+      fin_cases i <;> norm_num [q1p0MacroelementCellSign, q1p0DivergenceTranspose] <;>
+        field_simp [hxpos.ne']
+    · change q1p0MacroelementCellIntegral hx hy (fun ξ _ =>
+        -((-(q1p0MacroelementCellSign i).2 / hy) * (1 - ξ))) = _
+      simp_rw [← neg_mul, neg_div, neg_neg, q1p0_cell_firstMoment_swap]
+      fin_cases i <;> norm_num [q1p0MacroelementCellSign, q1p0DivergenceTranspose] <;>
+        field_simp [hypos.ne']
+  · constructor
+    · simp_rw [q1p0_cell_secondMoment, q1p0_cell_secondMoment_swap]
+      norm_num [q1p0MacroelementCellSign, Fin.sum_univ_succ, q1p0ViscousDiagonal]
+      field_simp [hxpos.ne', hypos.ne']
+      ring
+    · simp_rw [mul_pow, q1p0CellIntegral_separable, q1p0_hat_moment]
+      rw [q1p0MacroelementVelocityMass, Matrix.smul_one_eq_diagonal]
+      congr 1
+      funext i
+      norm_num [Fin.sum_univ_succ]
+      ring
+
+/-- The pressure integral and squared $L^2$ norm for the four cell constants.
+Thus orthogonality to the constant mode is the physical mean-zero condition
+when the two cell widths are positive. -/
+theorem q1p0MacroelementPressure_moments (hx hy : ℝ) (p : Fin 4 → ℝ) :
+    (∑ i : Fin 4, q1p0MacroelementCellIntegral hx hy (fun _ _ => p i)) =
+        (hx * hy) * (q1p0PressureModes 0 ⬝ᵥ p) ∧
+      (∑ i : Fin 4, q1p0MacroelementCellIntegral hx hy (fun _ _ => (p i) ^ 2)) =
+        (hx * hy) * (p ⬝ᵥ p) := by
+  simp only [q1p0MacroelementCellIntegral, q1p0_integral_const, ← Finset.mul_sum, dotProduct]
+  constructor
+  · congr 1
+    apply Finset.sum_congr rfl
+    intro i _
+    fin_cases i <;> simp [q1p0PressureModes]
+  · simp [pow_two]
+
+end FourCellAssembly
+
+section FourCellJumps
+
+open scoped Matrix
+
+/-- The oriented pressure jump across the edge joining consecutive cells
+in the cyclic ordering of Figure 3.10. -/
+def q1p0AdjacentPressureJump (p : Fin 4 → ℝ) (e : Fin 4) : ℝ :=
+  p e - p (e + 1)
+
+/-- The two pressure vectors pair through exactly the four internal edges
+of the congruent rectangular macroelement. -/
+theorem q1p0JumpStabilization_bilinear (a : ℝ) (p q : Fin 4 → ℝ) :
+    q ⬝ᵥ (q1p0JumpStabilization a *ᵥ p) =
+      a * ∑ e, q1p0AdjacentPressureJump p e * q1p0AdjacentPressureJump q e := by
+  simp [q1p0JumpStabilization, q1p0AdjacentPressureJump, Matrix.mulVec, dotProduct,
+    Fin.sum_univ_succ]
+  ring
+
+/-- Interior-edge lengths in cyclic order. The first and third edges are
+vertical, and the other two are horizontal. -/
+def q1p0MacroelementEdgeLength (hx hy : ℝ) : Fin 4 → ℝ :=
+  ![hy, hx, hy, hx]
+
+/-- The normalized edge integrals in (3.84) are the adjacent-cell products.
+Arclength on each edge is parameterized by the interval from zero to its length. -/
+theorem q1p0MacroelementJump_form {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    (β : ℝ) (p q : Fin 4 → ℝ) :
+    stokesJumpStabilization β (hx * hy)
+      (fun e => volume.restrict (Set.Icc 0 (q1p0MacroelementEdgeLength hx hy e)))
+      (fun e _ => q1p0AdjacentPressureJump p e)
+      (fun e _ => q1p0AdjacentPressureJump q e) =
+      β * (q ⬝ᵥ (q1p0JumpStabilization (hx * hy) *ᵥ p)) := by
+  have he (e : Fin 4) : 0 < q1p0MacroelementEdgeLength hx hy e := by
+    fin_cases e <;> first | exact hxpos | exact hypos
+  have hm (e : Fin 4) :
+      (volume.restrict (Set.Icc 0 (q1p0MacroelementEdgeLength hx hy e)) Set.univ).toReal =
+        q1p0MacroelementEdgeLength hx hy e := by
+    rw [Measure.restrict_apply_univ, Real.volume_Icc, sub_zero, ENNReal.toReal_ofReal (he e).le]
+  have hj (e : Fin 4) :
+      (∫ _, q1p0AdjacentPressureJump p e * q1p0AdjacentPressureJump q e
+          ∂(volume.restrict (Set.Icc 0 (q1p0MacroelementEdgeLength hx hy e)))) /
+          ((volume.restrict (Set.Icc 0 (q1p0MacroelementEdgeLength hx hy e))) Set.univ).toReal =
+        q1p0AdjacentPressureJump p e * q1p0AdjacentPressureJump q e := by
+    rw [integral_const, Measure.real, hm, smul_eq_mul, mul_div_cancel_left₀ _ (he e).ne']
+  simp only [stokesJumpStabilization, hj, q1p0JumpStabilization_bilinear, mul_assoc]
+
+/-- The congruent four-cell specialization of Lemma 3.12 has lower constant
+two before applying the ideal factor one quarter. The pressure mass is the
+common cell area times the coefficient square sum. -/
+theorem q1p0MacroelementJump_meanZero_lower {a : ℝ} (ha : 0 ≤ a)
+    (p : Fin 4 → ℝ) (hp : q1p0PressureModes 0 ⬝ᵥ p = 0) :
+    2 * (a * (p ⬝ᵥ p)) ≤ p ⬝ᵥ (q1p0JumpStabilization a *ᵥ p) := by
+  have hz : p 3 = -(p 0 + p 1 + p 2) := by
+    simp [q1p0PressureModes, dotProduct, Fin.sum_univ_succ] at hp
+    linarith only [hp]
+  rw [q1p0JumpStabilization_energy]
+  have h : 2 * (p ⬝ᵥ p) ≤
+      (p 0 - p 1)^2 + (p 1 - p 2)^2 + (p 2 - p 3)^2 + (p 3 - p 0)^2 := by
+    simp [dotProduct, Fin.sum_univ_succ, hz]
+    nlinarith only [sq_nonneg (p 0 + p 2)]
+  rw [← mul_assoc, mul_comm 2 a, mul_assoc]
+  exact mul_le_mul_of_nonneg_left h ha
+
+end FourCellJumps
 
 section SixCellPatch
 

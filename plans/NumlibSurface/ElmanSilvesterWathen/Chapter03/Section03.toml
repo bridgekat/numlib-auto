@@ -147,10 +147,7 @@ source = 'elman2014finite, §3.3.2, (3.84), Problem 3.5'
 
 [[node]]
 id = 'q1p0MacroelementAssembly'
-kind = 'theorem'
-desc = 'Obtain the two transposed divergence rows and the scalar stiffness diagonal by integrating the interior Q₁ basis against the P₀ pressure basis and assembling on each of the four rectangles.'
 source = 'elman2014finite, §3.3.2, (3.65), (3.67)'
-deps = ['mixedStokesIffBlockMatrix']
 
 [[node]]
 id = 'stokesJumpStabilizationGrid'
@@ -186,3 +183,31 @@ kind = 'definition'
 desc = 'Use Q₂–Q₁ and Q₂–P_{−1} or Q₂–P₀ on bricks, and P₂–P₁ or bubble-enriched MINI on tetrahedra, with appropriate stability configurations. Extend pressure jumps to internal faces, including the 8-brick macroelement and its multiple null patterns. Record weak inf-sup degradation of the unstabilized lowest-order brick pair as a separate estimate under its mesh hypotheses.'
 source = 'elman2014finite, §3.3.4, (3.100)'
 deps = ["macroelementStability", "stokesJumpStabilization"]
+
+[[node]]
+id = 'q1p0MacroelementCellIntegral_eq_cartesian'
+source = 'elman2014finite, §3.3.2, (3.65), (3.67), Cartesian integration of four-cell shapes'
+
+[[node]]
+id = 'q1p0MacroelementVelocityMass'
+source = 'elman2014finite, §3.3.2, Figure 3.10 and §9.2, (9.52)'
+
+[[node]]
+id = 'q1p0MacroelementPressure_moments'
+source = 'elman2014finite, §3.3.2, Figure 3.10 and (3.84), pressure gauge and pressure mass'
+
+[[node]]
+id = 'q1p0JumpStabilization_bilinear'
+source = 'elman2014finite, §3.3.2, (3.80)–(3.81), adjacent-cell bilinear form'
+
+[[node]]
+id = 'q1p0MacroelementJump_form'
+source = 'elman2014finite, §3.3.2, (3.84), normalized physical edge integrals'
+
+[[node]]
+id = 'q1p0MacroelementJump_meanZero_lower'
+source = 'elman2014finite, Lemma 3.12, congruent four-cell specialization'
+
+[[node]]
+id = 'q1p0StabilizedSchur_existsUnique_meanZero'
+source = 'elman2014finite, §3.3.2, (3.73) and (3.83), local gauged solve'

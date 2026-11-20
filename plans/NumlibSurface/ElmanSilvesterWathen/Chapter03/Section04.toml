@@ -83,7 +83,9 @@ source = 'elman2014finite, §3.4.1, (3.130)'
 [[node]]
 id = 'lemma_3_12'
 kind = 'theorem'
-desc = 'On a connected reference-equivalent P₀ macroelement class with the chosen positive geometric weights, the weighted sum of squared internal jumps is at least γ_M‖q_h‖² on mean-zero pressures, uniformly within the class. Use a finite weighted graph Laplacian and affine scaling.'
+desc = '''
+The congruent four-cell patch is checked with sharp lower constant 2 before multiplying by the ideal factor 1/4. For general connected reference-equivalent P₀ macroelements obtain a uniform positive lower bound on the physical mean-zero pressures by a finite weighted graph Laplacian and affine scaling. Control both the patch class and the geometric weights.
+'''
 source = 'elman2014finite, Lemma 3.12'
 deps = ["macroelementsAndProjection", "stokesJumpStabilization"]
 
