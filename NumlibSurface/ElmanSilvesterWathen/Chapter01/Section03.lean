@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module
+import Numlib.Analysis.Matrix.ToEuclideanLin
+import Numlib.Analysis.Sobolev.DenyLions
 import Numlib.FiniteElement.SimplexLagrange
 import Numlib.FiniteElement.TensorLagrange
 import Numlib.Variational.Galerkin
@@ -14,7 +16,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 
 For the Poisson Galerkin method the trial space is a translate of the test space by the
 discrete essential lift. Testing in a basis gives the stiffness matrix and the load
-corrected by that lift.
+corrected by that lift. On a connected domain, a partition of unity identifies the pure
+Neumann stiffness kernel with the constant coefficient vectors. Testing against the
+constant function gives the compatibility condition on the source and boundary flux.
 
 Sections 1.3.1 and 1.3.3 of [elman2014finite] use linear and quadratic Lagrange elements
 on triangles and tetrahedra. Barycentric coordinates give the linear vertex shapes and the
@@ -37,8 +41,8 @@ determine the entire polynomial trace there.
 
 ## Not formalized
 
-* Global nodal assembly, pure Neumann compatibility of the assembled system, and invertibility
-  of the bilinear map for admissible quadrilaterals are pending.
+* Global nodal assembly and invertibility of the bilinear map for admissible quadrilaterals
+  are pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01
@@ -133,6 +137,235 @@ theorem poissonStiffness_posDef {ι : Type*} [Fintype ι] {free : Submodule ℝ 
     intro hz
     apply hξ
     exact φ.equivFun.symm.injective (hz.trans (map_zero _).symm))) 2
+
+/-! ### The pure Neumann system -/
+
+/-- A discrete basis is a partition of unity when the sum of its functions represents the
+constant one almost everywhere on the domain. -/
+abbrev IsPoissonPartitionOfUnity {ι : Type*} [Fintype ι] {free : Submodule ℝ H}
+    (φ : Module.Basis ι ℝ free) : Prop :=
+  SobolevMultiIndex.fn (∑ i, (φ i : H)) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] fun _ => 1
+
+/-- The Poisson stiffness matrix is positive semidefinite, since its quadratic form is the
+squared gradient seminorm of the discrete function represented by the coefficients. -/
+theorem poissonStiffness_posSemidef {ι : Type*} [Finite ι] {free : Submodule ℝ H}
+    (φ : Module.Basis ι ℝ free) : (poissonStiffness φ).PosSemidef := by
+  let := Fintype.ofFinite ι
+  refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
+    (SesqForm.gramMatrix_isHermitian (Elliptic.dirichletForm_isHermitian Ω) _) fun ξ => ?_
+  rw [show star ξ = ξ from funext fun i => star_trivial (ξ i), poissonStiffness,
+    SesqForm.dotProduct_gramMatrix_mulVec_real]
+  exact Elliptic.dirichletForm_self_nonneg Ω _
+
+private theorem coe_equivFun_symm {ι : Type*} [Fintype ι] {free : Submodule ℝ H}
+    (φ : Module.Basis ι ℝ free) (ξ : ι → ℝ) :
+    ((φ.equivFun.symm ξ : free) : H) = ∑ i, ξ i • (φ i : H) := by
+  rw [φ.equivFun_symm_apply]
+  simp
+
+private theorem fn_equivFun_symm_const {ι : Type*} [Fintype ι] {free : Submodule ℝ H}
+    (φ : Module.Basis ι ℝ free)
+    (hφ : IsPoissonPartitionOfUnity φ) (c : ℝ) :
+    SobolevMultiIndex.fn ((φ.equivFun.symm (c • (1 : ι → ℝ)) : free) : H) =ᵐ[
+      volume.restrict (Ω : Set (FlowSpace n))] fun _ => c := by
+  have he : ((φ.equivFun.symm (c • (1 : ι → ℝ)) : free) : H) =
+      c • ∑ i, (φ i : H) := by
+    rw [coe_equivFun_symm, Finset.smul_sum]
+    simp
+  rw [he]
+  exact (SobolevMultiIndex.fn_smul c _).trans (hφ.mono fun x hx => by simp [hx])
+
+private theorem exists_fn_ae_eq_const_of_dirichletForm_self_eq_zero
+    (hΩ : IsPreconnected (Ω : Set (FlowSpace n))) {u : H}
+    (hu : Elliptic.dirichletForm Ω u u = 0) :
+    ∃ c : ℝ, SobolevMultiIndex.fn u =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] fun _ => c := by
+  rw [Elliptic.dirichletForm_self_eq] at hu
+  have hderiv (i : Fin n) : SobolevMultiIndex.weakDeriv u (MultiIndexLE.single i) = 0 := by
+    have hi := (Finset.sum_eq_zero_iff_of_nonneg fun _ _ => sq_nonneg _).mp hu
+      i (Finset.mem_univ i)
+    simpa using hi
+  obtain ⟨c, hc⟩ := SobolevMultiIndex.exists_ae_eq_add_const_of_forall_fderiv_apply_ae_eq
+    hΩ u (g := fun _ => 0) contDiff_const (fun i => by
+      have hi : SobolevMultiIndex.weakDeriv u (MultiIndexLE.singleLE i) = 0 := hderiv i
+      rw [hi]
+      filter_upwards [Lp.coeFn_zero (E := ℝ) (p := 2)
+        (μ := volume.restrict (Ω : Set (FlowSpace n)))] with x hx
+      simpa using hx.symm)
+  exact ⟨c, by simpa using hc⟩
+
+private theorem dirichletForm_eq_zero_of_fn_ae_eq_const {u : H} {c : ℝ}
+    (hu : SobolevMultiIndex.fn u =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] fun _ => c) (v : H) :
+    Elliptic.dirichletForm Ω u v = 0 := by
+  rw [Elliptic.dirichletForm_apply_inner]
+  refine Finset.sum_eq_zero fun i _ => ?_
+  have hi := Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn Ω contDiffOn_const hu i
+  have hz : SobolevMultiIndex.weakDeriv u (MultiIndexLE.single i) = 0 := by
+    apply Lp.eq_zero_iff_ae_eq_zero.mpr
+    filter_upwards [hi] with x hx
+    simpa using hx
+  rw [hz, inner_zero_left]
+
+/-- **Equation (1.24)** of [elman2014finite]. On a connected open domain, the nullspace of the
+Poisson stiffness matrix for a conforming discrete space with a partition-of-unity basis
+is the span of the coefficient vector whose entries are all one. The partition of unity is
+an almost-everywhere equality of representatives in the volume measure. -/
+theorem poissonStiffness_ker {ι : Type*} [Fintype ι] {free : Submodule ℝ H}
+    (φ : Module.Basis ι ℝ free) (hΩ : IsPreconnected (Ω : Set (FlowSpace n)))
+    (hφ : IsPoissonPartitionOfUnity φ) :
+    LinearMap.ker (poissonStiffness φ).mulVecLin = ℝ ∙ (1 : ι → ℝ) := by
+  classical
+  ext ξ
+  rw [LinearMap.mem_ker, Matrix.mulVecLin_apply, Submodule.mem_span_singleton]
+  let u : free := φ.equivFun.symm ξ
+  have hu : (u : H) = ∑ i, ξ i • (φ i : H) := coe_equivFun_symm φ ξ
+  constructor
+  · intro hξ
+    have hz : Elliptic.dirichletForm Ω (u : H) u = 0 := by
+      rw [hu, ← SesqForm.dotProduct_gramMatrix_mulVec_real]
+      change ξ ⬝ᵥ (poissonStiffness φ).mulVec ξ = 0
+      simp [hξ]
+    obtain ⟨c, hc⟩ := exists_fn_ae_eq_const_of_dirichletForm_self_eq_zero hΩ hz
+    refine ⟨c, φ.equivFun.symm.injective (Subtype.ext ?_)⟩
+    exact SobolevMultiIndex.ext_of_fn_ae_eq ((fn_equivFun_symm_const φ hφ c).trans hc.symm)
+  · rintro ⟨c, rfl⟩
+    funext i
+    change ((Elliptic.dirichletForm Ω).gramMatrix (fun j => (φ j : H))).mulVec
+      (c • (1 : ι → ℝ)) i = 0
+    rw [SesqForm.gramMatrix_mulVec_apply, ← coe_equivFun_symm]
+    exact dirichletForm_eq_zero_of_fn_ae_eq_const (fn_equivFun_symm_const φ hφ c) _
+
+/-- On a nonempty connected open domain the Neumann stiffness nullspace has dimension one.
+A partition of unity on such a domain forces the basis to be nonempty. -/
+theorem poissonStiffness_ker_finrank {ι : Type*} [Fintype ι]
+    {free : Submodule ℝ H} (φ : Module.Basis ι ℝ free)
+    (hΩ : IsConnected (Ω : Set (FlowSpace n))) (hφ : IsPoissonPartitionOfUnity φ) :
+    Module.finrank ℝ (LinearMap.ker (poissonStiffness φ).mulVecLin) = 1 := by
+  have hι : Nonempty ι := by
+    by_contra h
+    have : IsEmpty ι := not_nonempty_iff.mp h
+    have : (ae (volume.restrict (Ω : Set (FlowSpace n)))).NeBot :=
+      ae_restrict_neBot.mpr (Ω.isOpen.measure_ne_zero volume hΩ.nonempty)
+    have hsum : SobolevMultiIndex.fn (0 : H) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))]
+        fun _ => 1 := by
+      simpa only [IsPoissonPartitionOfUnity, Finset.sum_of_isEmpty] using hφ
+    obtain ⟨x, hx⟩ := (SobolevMultiIndex.fn_zero.symm.trans hsum).exists
+    exact zero_ne_one hx
+  rw [poissonStiffness_ker φ hΩ.isPreconnected hφ]
+  apply finrank_span_singleton
+  intro h
+  obtain ⟨i⟩ := hι
+  exact one_ne_zero (congrFun h i)
+
+/-- The connected pure Neumann stiffness system is solvable exactly for right-hand sides
+whose entries sum to zero. -/
+theorem poissonStiffness_mulVec_exists_iff {ι : Type*} [Fintype ι]
+    {free : Submodule ℝ H} (φ : Module.Basis ι ℝ free)
+    (hΩ : IsPreconnected (Ω : Set (FlowSpace n)))
+    (hφ : IsPoissonPartitionOfUnity φ) (b : ι → ℝ) :
+    (∃ ξ : ι → ℝ, (poissonStiffness φ).mulVec ξ = b) ↔ ∑ i, b i = 0 := by
+  classical
+  let A := poissonStiffness φ
+  let L := A.toEuclideanLin
+  let e : EuclideanSpace ℝ ι := WithLp.toLp 2 (1 : ι → ℝ)
+  have hsym : L.IsSymmetric :=
+    Matrix.isSymmetric_toEuclideanLin_iff.mpr (poissonStiffness_posSemidef φ).isHermitian
+  have hker : L.ker = ℝ ∙ e := by
+    ext x
+    change x ∈ A.toEuclideanLin.ker ↔ _
+    rw [LinearMap.mem_ker, Matrix.toEuclideanLin_apply, WithLp.toLp_eq_zero]
+    change WithLp.ofLp x ∈ A.mulVecLin.ker ↔ _
+    rw [show A.mulVecLin.ker = ℝ ∙ (1 : ι → ℝ) from poissonStiffness_ker φ hΩ hφ,
+      Submodule.mem_span_singleton, Submodule.mem_span_singleton]
+    refine exists_congr fun c => ?_
+    change WithLp.ofLp (c • e) = WithLp.ofLp x ↔ c • e = x
+    exact (WithLp.ofLp_injective 2).eq_iff
+  have hrange : L.kerᗮ = L.range := by
+    rw [LinearMap.orthogonal_ker, hsym.adjoint_eq]
+  calc
+    (∃ ξ : ι → ℝ, A.mulVec ξ = b) ↔ WithLp.toLp 2 b ∈ L.range := by
+      constructor
+      · rintro ⟨ξ, hξ⟩
+        exact ⟨WithLp.toLp 2 ξ, congrArg (WithLp.toLp 2) hξ⟩
+      · rintro ⟨x, hx⟩
+        exact ⟨WithLp.ofLp x, WithLp.toLp_injective 2 hx⟩
+    _ ↔ ∑ i, b i = 0 := by
+      rw [← hrange, hker, Submodule.mem_orthogonal_singleton_iff_inner_right,
+        EuclideanSpace.real_inner_eq_sum]
+      simp [e]
+
+/-- Once a pure Neumann stiffness system has one solution, its solutions are exactly that
+solution plus constant coefficient vectors. -/
+theorem poissonStiffness_mulVec_eq_iff_add_const {ι : Type*} [Fintype ι]
+    {free : Submodule ℝ H} (φ : Module.Basis ι ℝ free)
+    (hΩ : IsPreconnected (Ω : Set (FlowSpace n)))
+    (hφ : IsPoissonPartitionOfUnity φ) {b η : ι → ℝ} (hη : (poissonStiffness φ).mulVec η = b)
+    (ξ : ι → ℝ) :
+    (poissonStiffness φ).mulVec ξ = b ↔ ∃ c : ℝ, ξ = η + c • (1 : ι → ℝ) := by
+  have he : (poissonStiffness φ).mulVec ξ = b ↔
+      ξ - η ∈ (poissonStiffness φ).mulVecLin.ker := by
+    rw [LinearMap.mem_ker, Matrix.mulVecLin_apply, Matrix.mulVec_sub, hη, sub_eq_zero]
+  rw [he, poissonStiffness_ker φ hΩ hφ, Submodule.mem_span_singleton]
+  exact exists_congr fun c => by
+    rw [eq_comm, sub_eq_iff_eq_add, add_comm]
+
+/-- For a partition-of-unity basis, the sum of the discrete pure Neumann loads is the
+integral of the source over the domain plus the integral of the Neumann datum over the
+full boundary. The trace of the volume class of one is one on the boundary. -/
+theorem sum_poissonLoad_eq_total {ι : Type*} [Fintype ι] {free : Submodule ℝ H}
+    (φ : Module.Basis ι ℝ free)
+    (hφ : IsPoissonPartitionOfUnity φ) {B : BoundaryData Ω} (T : B.TraceFamily)
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (FlowSpace n)))) (g : Lp ℝ 2 B.σ) :
+    (∑ i, poissonLoad (T.traceL 2 ENNReal.ofNat_ne_top) f g (φ i : H)) =
+      (∫ x in (Ω : Set (FlowSpace n)), f x) + ∫ x, g x ∂B.σ := by
+  rw [← map_sum]
+  let u : H := ∑ i, (φ i : H)
+  let trace := T.traceL 2 ENNReal.ofNat_ne_top
+  change Elliptic.load Ω f u + ⟪g, trace u⟫_ℝ = _
+  rw [Elliptic.load_apply, L2.inner_eq_integral_mul]
+  have hT := T.traceL_ae_eq 2 ENNReal.ofNat_ne_top u (fun _ => 1) hφ continuousOn_const
+  refine congrArg₂ (· + ·) (integral_congr_ae ?_) (integral_congr_ae ?_)
+  · filter_upwards [hφ] with x hx
+    simp [u, hx]
+  · filter_upwards [hT] with x hx
+    simp [trace, hx]
+
+/-- **Equations (1.24)–(1.25)** of [elman2014finite]. The discrete pure Neumann
+problem on a connected open domain, with a conforming basis forming a partition of unity,
+has a solution if and only if the total source and Neumann flux sum to zero.
+The surface trace is taken on the entire boundary. -/
+theorem pureNeumannDiscreteCompatibility {ι : Type*} [Fintype ι] {free : Submodule ℝ H}
+    (φ : Module.Basis ι ℝ free)
+    (hΩ : IsPreconnected (Ω : Set (FlowSpace n)))
+    (hφ : IsPoissonPartitionOfUnity φ) {B : BoundaryData Ω} (T : B.TraceFamily)
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (FlowSpace n)))) (g : Lp ℝ 2 B.σ) :
+    (∃ ξ : ι → ℝ, (poissonStiffness φ).mulVec ξ =
+      fun i => poissonLoad (T.traceL 2 ENNReal.ofNat_ne_top) f g (φ i : H)) ↔
+      (∫ x in (Ω : Set (FlowSpace n)), f x) + ∫ x, g x ∂B.σ = 0 := by
+  rw [poissonStiffness_mulVec_exists_iff φ hΩ hφ, sum_poissonLoad_eq_total φ hφ T f g]
+
+/-- The pure Neumann Galerkin problem with zero lift has a solution exactly when the total
+volume source and full-boundary flux sum to zero. -/
+theorem pureNeumannDiscreteGalerkinCompatibility {ι : Type*} [Fintype ι] {free : Submodule ℝ H}
+    (φ : Module.Basis ι ℝ free) (hΩ : IsPreconnected (Ω : Set (FlowSpace n)))
+    (hφ : IsPoissonPartitionOfUnity φ) {B : BoundaryData Ω} (T : B.TraceFamily)
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (FlowSpace n)))) (g : Lp ℝ 2 B.σ) :
+    (∃ u : H, isPoissonGalerkinSolution free 0 (poissonLoad (T.traceL 2 ENNReal.ofNat_ne_top) f g)
+      u) ↔ (∫ x in (Ω : Set (FlowSpace n)), f x) + ∫ x, g x ∂B.σ = 0 := by
+  let ℓ := poissonLoad (T.traceL 2 ENNReal.ofNat_ne_top) f g
+  rw [← pureNeumannDiscreteCompatibility φ hΩ hφ T f g]
+  have hcoeff (ξ : ι → ℝ) :
+      isPoissonGalerkinSolution free 0 ℓ (∑ i, ξ i • (φ i : H)) ↔
+        (poissonStiffness φ).mulVec ξ = fun i => ℓ (φ i : H) := by
+    simpa using poissonGalerkinIffMatrix φ 0 ℓ ξ
+  constructor
+  · rintro ⟨u, hu⟩
+    have hmem : u ∈ free := by simpa [poissonDiscreteSpaces] using hu.1
+    let ξ := φ.equivFun ⟨u, hmem⟩
+    have hrepr : u = ∑ i, ξ i • (φ i : H) := by
+      simpa only [ξ, LinearEquiv.symm_apply_apply] using coe_equivFun_symm φ ξ
+    exact ⟨ξ, (hcoeff ξ).mp (hrepr ▸ hu)⟩
+  · rintro ⟨ξ, hξ⟩
+    exact ⟨_, (hcoeff ξ).mpr hξ⟩
 
 end Galerkin
 

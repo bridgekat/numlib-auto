@@ -30,9 +30,9 @@ The introduction contains the unnumbered classical differential operators and po
 equations for incompressible flow, together with the relation between the material derivative
 and particle acceleration. Chapter 1 contains the classical boundary equations, the square and
 L-shaped reference domains, and the rational harmonic solution on the square. It also
-gives Neumann compatibility and uniqueness, the mixed-boundary weak formulation and its
-classical converse under closure regularity, tensor-product and local simplex elements,
-and Galerkin error estimates.
+gives continuous and discrete Neumann compatibility and uniqueness, the mixed-boundary
+weak formulation and its classical converse under closure regularity, tensor-product
+and local simplex elements, and Galerkin error estimates.
 Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
 Chebyshev error bound, followed by the preconditioned method and stationary splittings.
 Chapter 3 gives the weak Stokes formulation, its saddle-point characterization,
@@ -122,8 +122,8 @@ comparison of physical GMRES iterates.
 * **Introduction.** The integral-to-local balance laws, path independence of the potential,
   the Bernoulli formula and the divergence of the Newtonian stress are pending.
 * **Chapter 1.** The square sine-series solution and the regularity of the corner profile
-  are pending. The global nodal spaces, pure Neumann matrix analysis,
-  mapped-cell invertibility, interpolation rates, a posteriori analysis
+  are pending. The global nodal spaces, mapped-cell invertibility, interpolation rates,
+  a posteriori analysis
   and matrix properties in §§1.3–1.6 are pending.
 * **Chapter 2.** The link to finite element energy error, attainment of the spectral
   minimum and the sharp mesh-dependent stopping budget are pending. Algorithm 2.3,
