@@ -417,6 +417,102 @@ theorem equation_11_27_pressure_load_zero (hu : equation_11_17 P D.velocity)
 
 end AssembledSystem
 
+section PhysicalCavityStep
+
+variable {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
+variable {ι κ η : Type*}
+
+local notation "G" => rectangularCavity L H
+
+/-- The span in (11.26) satisfies the physical thermal constraints when the
+temperature basis has zero trace on both essential walls. -/
+theorem equation_11_26_cavity_le (heating : CavityHeating)
+    {shape : η → BoussinesqTemperature G}
+    (hshape : ∀ j, cavityTemperatureTrace hL hH heating (shape j) = 0) :
+    equation_11_26 shape ≤ cavityTemperatureTests hL hH heating :=
+  equation_11_26_le_ker (cavityTemperatureTrace hL hH heating) hshape
+
+open SobolevMultiIndex in
+/-- A continuous representative of each temperature generator can be checked
+directly on the two heated and cooled wall measures. -/
+theorem equation_11_26_cavity_le_of_walls (heating : CavityHeating)
+    {shape : η → BoussinesqTemperature G} (f : η → FlowSpace 2 → ℝ)
+    (hc : ∀ j, ContinuousOn (f j) (closure (G : Set (FlowSpace 2))))
+    (hf : ∀ j, fn (shape j) =ᵐ[volume.restrict (G : Set (FlowSpace 2))] f j)
+    (hhot : ∀ j, f j =ᵐ[heating.hotWall.arclength L H] 0)
+    (hcold : ∀ j, f j =ᵐ[heating.coldWall.arclength L H] 0) :
+    equation_11_26 shape ≤ cavityTemperatureTests hL hH heating :=
+  equation_11_26_cavity_le hL hH heating
+    (fun j => cavityTemperature_mem_tests_of_walls hL hH heating (hc j) (hf j) (hhot j) (hcold j))
+
+open SobolevMultiIndex in
+/-- The no-slip constraints on continuous representatives of the velocity
+basis imply zero full trace throughout their span. -/
+theorem cavityVelocitySpace_le_tests_of_basis
+    {X : Submodule ℝ (StokesVelocity G)} (φ : Basis ι ℝ X) (f : ι → FlowSpace 2 → FlowSpace 2)
+    (hc : ∀ j, ContinuousOn (f j) (closure (G : Set (FlowSpace 2))))
+    (hf : ∀ j i, fn ((φ j : StokesVelocity G) i) =ᵐ[volume.restrict (G : Set (FlowSpace 2))]
+      fun x => f j x i)
+    (hwall : ∀ j (wall : CavityWall), f j =ᵐ[wall.arclength L H] (0 : FlowSpace 2 → FlowSpace 2)) :
+    X ≤ cavityVelocityTests hL hH := by
+  let Y := (cavityVelocityTests hL hH).comap X.subtype
+  have hφ : Set.range φ ⊆ Y := by
+    rintro _ ⟨j, rfl⟩
+    exact cavityVelocity_mem_tests_of_walls hL hH (hc j) (hf j) (hwall j)
+  have htop : (⊤ : Submodule ℝ X) ≤ Y :=
+    φ.span_eq ▸ Submodule.span_le.mpr hφ
+  exact fun x hx => htop (show (⟨x, hx⟩ : X) ∈ (⊤ : Submodule ℝ X) from Submodule.mem_top)
+
+variable [Fintype ι] [Fintype κ] [Fintype η]
+
+set_option maxHeartbeats 1200000 in
+-- The assembled endpoint includes dependent basis spaces and two trace measures.
+/-- **Equation (11.27)** of [elman2014finite] in the physical rectangular
+cavity. Any conforming bases subordinate to the no-slip and thermal trace
+kernels can use zero velocity lift and the explicit ramped thermal lift. -/
+theorem equation_11_27_cavity (heating : CavityHeating) (t₀ t₁ : ℝ)
+    (D : BoussinesqStepData G) (hk : 0 < D.step)
+    (hold : D.velocity ∈ cavityVelocityTests hL hH)
+    (htemp : D.temperature ∈ cavityTemperatureTrial hL hH (cavityTemperatureDatum hL hH heating t₀))
+    (X : Submodule ℝ (StokesVelocity G)) (P : Submodule ℝ (StokesPressure G))
+    (S : Submodule ℝ (BoussinesqTemperature G))
+    (hX : X ≤ cavityVelocityTests hL hH) (hS : S ≤ cavityTemperatureTests hL hH heating)
+    (φ : Basis ι ℝ X) (ψ : Basis κ ℝ P) (χ : Basis η ℝ S)
+    (a : ι → ℝ) (b : κ → ℝ) (c : η → ℝ) :
+    let E := cavityL4Embedding hL hH
+    let lt := (2 / D.step) •
+      (cavityTemperatureLift hL hH heating t₁ - cavityTemperatureLift hL hH heating t₀)
+    let z := boussinesqIncrementCoordinates X P S φ ψ χ 0 lt a b c
+    IsBoussinesqEndpoint E D X P S (cavityVelocityTests hL hH : Set (StokesVelocity G))
+      (cavityTemperatureTrial hL hH (cavityTemperatureDatum hL hH heating t₁))
+      (D.velocity + D.step • z.1) z.2.1 (D.temperature + (D.step / 2) • z.2.2) ↔
+      boussinesqSystemMatrix (boussinesqVelocityMatrix E D X φ)
+          (mixedStokesDivergence G φ ψ) ((D.step / 2) • equation_11_29 X S φ χ D)
+          (boussinesqTemperatureMatrix E D S χ) *ᵥ Sum.elim (Sum.elim a b) c =
+        boussinesqBlockLoad E D X P S φ ψ χ 0 lt := by
+  let E := cavityL4Embedding hL hH
+  let lt := (2 / D.step) •
+    (cavityTemperatureLift hL hH heating t₁ - cavityTemperatureLift hL hH heating t₀)
+  let z := boussinesqIncrementCoordinates X P S φ ψ χ 0 lt a b c
+  have hz : z.1 ∈ cavityVelocityTests hL hH := by
+    change 0 + (φ.equivFun.symm a : StokesVelocity G) ∈ cavityVelocityTests hL hH
+    rw [zero_add]
+    exact hX (φ.equivFun.symm a).property
+  have hu : D.velocity + D.step • z.1 ∈ cavityVelocityTests hL hH :=
+    Submodule.add_mem _ hold (Submodule.smul_mem _ _ hz)
+  have ht := cavityTemperatureLift_step hL hH hk.ne' t₀ t₁ D.temperature htemp
+    ⟨(χ.equivFun.symm c : BoussinesqTemperature G), hS (χ.equivFun.symm c).property⟩
+  change D.temperature + (D.step / 2) • z.2.2 ∈
+    cavityTemperatureTrial hL hH (cavityTemperatureDatum hL hH heating t₁) at ht
+  have hm := equation_11_27 E D X P S φ ψ χ hk.ne' 0 lt a b c
+  constructor
+  · intro h
+    exact hm.mp h.2.2.2
+  · intro h
+    exact ⟨hk, hu, ht, hm.mpr h⟩
+
+end PhysicalCavityStep
+
 section PlanarBuoyancy
 
 variable {Ω : Opens (FlowSpace 2)} {ι η : Type*}

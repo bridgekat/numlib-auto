@@ -194,12 +194,13 @@ id = 'cavity_lateral_conductive_unique'
 source = 'elman2014finite, §11.1.2, lateral heating paragraph'
 
 [[node]]
-id = 'cavity_lateral_conductive_weak_unique'
-kind = 'theorem'
+id = 'cavityLateralDatum_wall_values'
+source = 'elman2014finite, (11.8), limiting lateral wall values'
+
+[[node]]
+id = 'cavityLateralProfile_isWeak'
 source = 'elman2014finite, §11.1.2, lateral heating paragraph'
-desc = '''Extend the lateral thermal uniqueness result to the weak H¹ formulation
-with the prescribed trace on the two vertical walls and natural zero flux on
-the horizontal walls. Use the difference as a test and eliminate constant
-functions using the positive Dirichlet arclength. The C²-on-closure result and
-the physical Sobolev trace family are available.'''
-deps = ['rectangularCavity_traceFamily', 'cavity_lateral_conductive_unique']
+
+[[node]]
+id = 'cavity_lateral_conductive_weak_unique'
+source = 'elman2014finite, §11.1.2, stationary lateral heat equation'

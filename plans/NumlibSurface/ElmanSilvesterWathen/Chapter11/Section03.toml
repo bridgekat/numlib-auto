@@ -105,6 +105,18 @@ id = 'boussinesq_lsc_solve'
 source = 'elman2014finite, equations (9.45) and (11.30)'
 
 [[node]]
+id = 'equation_11_26_cavity_le_of_walls'
+source = 'elman2014finite, equation (11.26), physical thermal trace'
+
+[[node]]
+id = 'cavityVelocitySpace_le_tests_of_basis'
+source = 'elman2014finite, §11.3, no-slip velocity basis'
+
+[[node]]
+id = 'equation_11_27_cavity'
+source = 'elman2014finite, (11.19), (11.26)–(11.27), physical endpoint with conforming bases'
+
+[[node]]
 id = 'boussinesqTemperatureConformingFamily'
 kind = 'theorem'
 source = 'elman2014finite, equation (11.26)'
@@ -113,7 +125,7 @@ as the velocity components and prove the essential traces on their respective fa
 Specialize the velocity basis to its component product basis, exhibit the separate
 coefficients, and prove that the velocity solve in (11.30) reduces to the repeated
 scalar Oseen blocks. The abstract span and trace inheritance are available.'''
-deps = ['equation_11_26', 'equation_11_26_le_ker']
+deps = ['equation_11_26_cavity_le_of_walls', 'cavityVelocitySpace_le_tests_of_basis']
 
 [[node]]
 id = 'boussinesqCavityDiscreteStability'

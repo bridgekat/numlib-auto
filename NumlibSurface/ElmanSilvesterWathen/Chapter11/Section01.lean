@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import Numlib.Analysis.Sobolev.Boundary.Polygon
 import Numlib.Analysis.Sobolev.Boundary.Trace
+import Numlib.Analysis.Sobolev.Friedrichs
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 
 /-!
@@ -22,12 +23,11 @@ conductive solution uses the limiting vertical wall values.
 
 The rectangular boundary carries physical arclength on each open wall.
 The Sobolev trace family uses that measure and the outward normals.
-The lateral harmonic heat problem has a unique affine temperature under
-twice continuous differentiability on the closed cavity.
+The lateral harmonic heat problem has a unique affine temperature in the weak
+Sobolev formulation and in the classical problem on the closed cavity.
 
 ## Not formalized
 
-* Uniqueness of the lateral heat problem under weaker Sobolev regularity.
 * Stability, critical Rayleigh numbers, and the observed steady and periodic branches.
 -/
 
@@ -438,6 +438,10 @@ def CavityHeating.hotWall : CavityHeating → CavityWall
 def CavityHeating.coldWall : CavityHeating → CavityWall
   | .vertical => .top
   | .lateral => .right
+
+/-- The hot and cold open faces for a choice of heating direction. -/
+def CavityHeating.dirichletFaces (L H : ℝ) (heating : CavityHeating) : Set (FlowSpace 2) :=
+  heating.hotWall.face L H ∪ heating.coldWall.face L H
 
 /-- The two open insulated faces for a choice of heating direction. -/
 def CavityHeating.insulatedFaces (L H : ℝ) : CavityHeating → Set (FlowSpace 2)
@@ -1438,5 +1442,179 @@ theorem isLateralCavityConductive_iff_temperatureBoundary {L H τ : ℝ}
       ⟨D, hDc, hDe, hIns⟩⟩
 
 end LateralConductiveTemperature
+
+section WeakLateralConduction
+
+open Chapter01 SobolevMultiIndex
+
+variable {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
+
+local notation "G" => rectangularCavity L H
+local notation "B" => rectangularCavityBoundaryData hL hH
+local notation "T" => rectangularCavity_traceFamily hL hH
+local notation "Γ" => CavityHeating.lateral.dirichletFaces L H
+local notation "H₁" => SobolevEuclidean 2 1 2 G
+local notation "H₂" => SobolevEuclidean 2 2 2 G
+local notation "lower" => SobolevMultiIndex.toLowerOrderL ℝ
+  (OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin 2) ℝ)) 2 G volume
+    (by decide : (1 : ℕ) ≤ 2)
+
+/-- On the connected rectangle a vanishing gradient and a zero trace on a set
+of positive wall arclength force an $H^1$ function to vanish. -/
+theorem rectangularCavity_eq_zero_of_gradNorm_eq_zero
+    {S : Set (FlowSpace 2)} (hS : 0 < (B).σ S) (u : H₁)
+    (hgrad : gradNorm u = 0) (htrace : poissonBoundaryTrace T S u = 0) :
+    u = 0 := by
+  obtain ⟨D, hD, _, hcoord, -⟩ := exists_hasWeakFDerivOn_fn u
+  have hz (i : Fin 2) : weakDeriv u (MultiIndexLE.single i) = 0 := by
+    apply norm_eq_zero.mp
+    exact le_antisymm ((norm_weakDeriv_single_le_gradNorm u i).trans (le_of_eq hgrad))
+      (norm_nonneg _)
+  have hc0 (i : Fin 2) :
+      (fun x => D x ((EuclideanSpace.basisFun (Fin 2) ℝ).toBasis i)) =ᵐ[
+        volume.restrict (G : Set (FlowSpace 2))] (0 : FlowSpace 2 → ℝ) := by
+    refine (hcoord i).trans ?_
+    rw [hz i]
+    exact Lp.coeFn_zero ℝ 2 _
+  have hD0 : D =ᵐ[volume.restrict (G : Set (FlowSpace 2))] 0 := by
+    filter_upwards [ae_all_iff.2 hc0] with x hx
+    apply ContinuousLinearMap.coe_injective
+    exact (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.ext hx
+  obtain ⟨c, hc⟩ := hD.ae_eq_const_of_isPreconnected hD0
+    (convex_rectangularCavity L H).isPreconnected
+  have ht := (poissonBoundaryTrace_ae_eq T S u).trans (ae_mono Measure.restrict_le_self
+    ((T).traceL_ae_eq 2 ENNReal.ofNat_ne_top u (fun _ => c) hc continuousOn_const))
+  rw [htrace] at ht
+  have hce := (Lp.coeFn_zero ℝ 2 ((B).σ.restrict S)).symm.trans ht
+  have hμ : (B).σ.restrict S ≠ 0 := by
+    intro h
+    have := congrArg (fun m : Measure (FlowSpace 2) => m univ) h
+    exact hS.ne' (by simpa only [Measure.restrict_apply_univ, Measure.coe_zero, Pi.zero_apply]
+      using this)
+  let : (ae ((B).σ.restrict S)).NeBot := ae_neBot.mpr hμ
+  have hcz : (0 : ℝ) = c := Filter.eventually_const.mp hce
+  apply ext_of_fn_ae_eq
+  rw [← hcz] at hc
+  exact hc.trans fn_zero.symm
+
+include hL hH in
+private theorem cavityLateralProfile_hasSobolev :
+    ∃ U : H₂, fn U =ᵐ[volume.restrict (G : Set (FlowSpace 2))]
+      conductiveTemperature 0 L := by
+  have hs : ContDiffOnClosure ℝ 2 (conductiveTemperature 0 L) (G : Set (FlowSpace 2)) :=
+    (cavity_lateral_conductive_profile L H hL).regular.contDiffOnClosure (G).isOpen
+  exact (hs.memSobolevMultiIndex_of_isBounded_of_le G (B).isBounded 2
+    (by norm_num : ((2 : ℕ) : WithTop ℕ∞) ≤ 2)).exists_sobolevMultiIndex
+
+/-- The limiting lateral conductive profile as a physical $H^2$ field. -/
+def cavityLateralProfileH2 : H₂ := (cavityLateralProfile_hasSobolev hL hH).choose
+
+/-- The conductive field agrees almost everywhere with the affine horizontal profile. -/
+theorem cavityLateralProfileH2_ae_eq :
+    fn (cavityLateralProfileH2 hL hH) =ᵐ[volume.restrict (G : Set (FlowSpace 2))]
+      conductiveTemperature 0 L :=
+  (cavityLateralProfile_hasSobolev hL hH).choose_spec
+
+/-- The lateral limiting datum, namely the trace of the affine profile on the
+two vertical walls. -/
+def cavityLateralDatum : Lp ℝ 2 ((B).σ.restrict Γ) :=
+  poissonBoundaryTrace T Γ (lower (cavityLateralProfileH2 hL hH))
+
+/-- On the left and right wall arclength measures the datum is respectively
+one half and minus one half. -/
+theorem cavityLateralDatum_wall_values :
+    ((cavityLateralDatum hL hH : FlowSpace 2 → ℝ) =ᵐ[CavityWall.left.arclength L H]
+      fun _ => 1 / 2) ∧
+    ((cavityLateralDatum hL hH : FlowSpace 2 → ℝ) =ᵐ[CavityWall.right.arclength L H]
+      fun _ => -(1 / 2)) := by
+  let U := cavityLateralProfileH2 hL hH
+  have h := cavity_lateral_conductive_profile L H hL
+  have ht := (poissonBoundaryTrace_ae_eq T Γ (lower U)).trans (ae_mono Measure.restrict_le_self
+    ((T).traceL_ae_eq 2 ENNReal.ofNat_ne_top (lower U) _
+      (cavityLateralProfileH2_ae_eq hL hH) h.regular.continuousOn))
+  have hl : CavityWall.left.arclength L H ≤ (B).σ.restrict Γ := by
+    rw [← rectangularCavityArclength_restrict_face hL hH CavityWall.left]
+    exact Measure.restrict_mono subset_union_left le_rfl
+  have hr : CavityWall.right.arclength L H ≤ (B).σ.restrict Γ := by
+    rw [← rectangularCavityArclength_restrict_face hL hH CavityWall.right]
+    exact Measure.restrict_mono subset_union_right le_rfl
+  constructor
+  · filter_upwards [ae_mono hl ht, h.hot] with x htr hv
+    exact htr.trans hv
+  · filter_upwards [ae_mono hr ht, h.cold] with x htr hv
+    exact htr.trans hv
+
+/-- The stationary weak lateral heat problem has the limiting Dirichlet data,
+zero volume load and zero natural flux on the horizontal walls. -/
+def IsWeakLateralCavityConductive (u : H₁) : Prop :=
+  isWeakPoissonSolution G (poissonBoundaryTrace T Γ) (poissonBoundaryTrace T Γᶜ)
+    (cavityLateralDatum hL hH) 0 0 u
+
+/-- The affine lateral profile satisfies the weak mixed heat equation. -/
+theorem cavityLateralProfile_isWeak :
+    IsWeakLateralCavityConductive hL hH (lower (cavityLateralProfileH2 hL hH)) := by
+  let U := cavityLateralProfileH2 hL hH
+  have h := cavity_lateral_conductive_profile L H hL
+  have hU := cavityLateralProfileH2_ae_eq hL hH
+  have hΔ : sobolevLaplacianL G U = 0 := by
+    apply Lp.ext
+    filter_upwards [poissonLaplacian_ae_eq (h.regular.mono subset_closure) hU,
+      Lp.coeFn_zero ℝ 2 (volume.restrict (G : Set (FlowSpace 2)))] with x hx hz
+    exact hx.trans ((conductiveTemperature_laplacian 0 L x).trans hz.symm)
+  let D : FlowSpace 2 →L[ℝ] ℝ := (-L⁻¹) • EuclideanSpace.proj 0
+  have hN := poissonNormalTrace_ae_eq T ((h.regular.mono subset_closure).of_le (by norm_num))
+    hU (D := fun _ => D) continuousOn_const
+    (fun x _ => (conductiveTemperature_fderiv 0 L x).symm)
+  have hm : MeasurableSet Γ :=
+    (CavityWall.left.measurableSet_face L H).union (CavityWall.right.measurableSet_face L H)
+  have hzero : (T).normalTrace U =ᵐ[(B).σ.restrict Γᶜ] (0 : Lp ℝ 2 ((B).σ.restrict Γᶜ)) := by
+    filter_upwards [ae_mono Measure.restrict_le_self hN,
+      ae_mono Measure.restrict_le_self (rectangularCavitySurface hL hH).ae_openFaces,
+      ae_restrict_mem hm.compl, Lp.coeFn_zero ℝ 2 ((B).σ.restrict Γᶜ)] with x hn hx hnot hzero
+    rw [hn, hzero]
+    obtain ⟨wall, hx⟩ := hx
+    cases wall with
+    | left => exact False.elim (hnot (Or.inl hx))
+    | right => exact False.elim (hnot (Or.inr hx))
+    | bottom =>
+      change D (rectangularCavityNormal L H x) = 0
+      rw [rectangularCavityNormal_eq_wall hL hH CavityWall.bottom hx]
+      simp [D, CavityWall.normal]
+    | top =>
+      change D (rectangularCavityNormal L H x) = 0
+      rw [rectangularCavityNormal_eq_wall hL hH CavityWall.top hx]
+      simp [D, CavityWall.normal]
+  unfold IsWeakLateralCavityConductive
+  simpa only [hΔ, neg_zero] using weakPoissonOfH2 T hm U
+    (gD := cavityLateralDatum hL hH) (gN := 0) rfl hzero
+
+/-- The weak lateral conduction problem on the physical rectangle has exactly
+one $H^1$ solution, the affine horizontal conductive profile. -/
+theorem cavity_lateral_conductive_weak_unique :
+    ∃! u : H₁, IsWeakLateralCavityConductive hL hH u := by
+  let U := lower (cavityLateralProfileH2 hL hH)
+  have hU := cavityLateralProfile_isWeak hL hH
+  refine ⟨U, hU, fun u hu => ?_⟩
+  let w := u - U
+  have huD : poissonBoundaryTrace T Γ u = cavityLateralDatum hL hH := hu.1
+  have hUD : poissonBoundaryTrace T Γ U = cavityLateralDatum hL hH := hU.1
+  have hw : poissonBoundaryTrace T Γ w = 0 := by
+    rw [show w = u - U from rfl, map_sub, huD, hUD, sub_self]
+  let v : poissonHomogeneousTraceSpace G (poissonBoundaryTrace T Γ) := ⟨w, hw⟩
+  have he : Elliptic.dirichletForm G w w = 0 := by
+    rw [show w = u - U from rfl]
+    have h₁ := hu.2 v
+    have h₂ := hU.2 v
+    change Elliptic.dirichletForm G u w = _ at h₁
+    change Elliptic.dirichletForm G U w = _ at h₂
+    change Elliptic.dirichletForm G (u - U) w = 0
+    rw [map_sub (Elliptic.dirichletForm G) u U, sub_apply, h₁, h₂, sub_self]
+  rw [Elliptic.dirichletForm_self_eq_gradNorm_sq] at he
+  have hp : 0 < (B).σ Γ :=
+    (rectangularCavitySurface hL hH).wall_pos .left |>.trans_le (measure_mono subset_union_left)
+  exact sub_eq_zero.mp (rectangularCavity_eq_zero_of_gradNorm_eq_zero hL hH hp w
+    (by nlinarith [gradNorm_nonneg w]) hw)
+
+end WeakLateralConduction
 
 end ElmanSilvesterWathen.Chapter11

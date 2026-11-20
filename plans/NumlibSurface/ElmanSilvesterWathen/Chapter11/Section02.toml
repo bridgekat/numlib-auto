@@ -158,21 +158,39 @@ source = 'elman2014finite, Chapter 11 opening, stability discussion after (11.13
 
 [[node]]
 id = 'cavityBoussinesqClassicalFrozenEndpoint'
-kind = 'theorem'
 source = 'elman2014finite, (11.15)–(11.18), pointwise frozen endpoint equations'
-desc = """Starting from the pointwise frozen-wind endpoint balances and adequate up-to-boundary
-regularity or Sobolev representatives, identify all rates and derivatives as spatial L²
-classes and invoke the weak endpoint result. The exact time-dependent trajectory need
-not satisfy the discretized endpoint balances at its time samples."""
-deps = ["cavityBoussinesqClassicalTraces", "cavityBoussinesqEndpoint_of_L2"]
+
+[[node]]
+id = 'cavityFrozenTransport_ae_eq'
+source = 'elman2014finite, (11.16), (11.18), directional derivative'
+
+[[node]]
+id = 'cavityVelocity_mem_tests_of_walls'
+source = 'elman2014finite, §11.1, no-slip condition on the physical walls'
+
+[[node]]
+id = 'cavityTemperature_mem_tests_of_walls'
+source = 'elman2014finite, (11.8), (11.18), homogeneous thermal test space'
+
+[[node]]
+id = 'cavityVelocity_mem_tests_iff'
+source = 'elman2014finite, (11.16), componentwise full trace'
+
+[[node]]
+id = 'isWeakLateralCavityConductive_iff'
+source = 'elman2014finite, §11.1.2 and (11.18), lateral thermal space'
+
+[[node]]
+id = 'exists_cavityFrozenHistory'
+source = 'elman2014finite, (11.15)–(11.18), old spatial fields and rates'
 
 [[node]]
 id = 'cavityBoussinesqConformingMixedApproximation'
 kind = 'theorem'
 source = 'elman2014finite, §11.2, after (11.19), and §11.3, equation (11.26)'
 desc = """Instantiate the weak and assembled step on the concrete enclosed-flow mesh. Construct
-the Q2 velocity and thermal subspaces and Q1 pressure with their respective essential traces,
-prove polynomial conformity and obtain the pertinent pressure gauge and well-posedness
-hypotheses for the chosen mixed pair and frozen wind."""
+the Q2 velocity and thermal subspaces and Q1 pressure from a geometric cavity mesh.
+Realize the physical trace constraints on those polynomial bases, and establish the
+pressure gauge and well-posedness hypotheses for the chosen mixed pair and frozen wind."""
 deps = ["boussinesq_tr_sequential_solve", "boussinesqIncrement_iff_blockSystem",
         "cavityBoussinesqMixedGreenIdentity", "cavityTemperatureLift_step"]

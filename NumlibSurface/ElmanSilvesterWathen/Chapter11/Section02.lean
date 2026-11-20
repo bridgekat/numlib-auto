@@ -13,6 +13,8 @@ and the pressure-row residual for an old velocity that has discrete divergence.
 The no-slip and mixed thermal trace spaces use physical rectangular arclength.
 Green's identities convert the spatial $L^2$ endpoint equations into the weak step,
 and the ramped affine temperature profile supplies its essential lift.
+Closure-regular pointwise frozen equations give the spatial $L^2$ balances
+and the physical weak step.
 
 ## Deviations from the source
 
@@ -23,8 +25,6 @@ and the ramped affine temperature profile supplies its essential lift.
 ## Not formalized
 
 The concrete conforming finite element families and their stability remain open.
-The endpoint Green argument takes the frozen equations in spatial $L^2$.
-Deriving those equations from classical differential representatives is separate.
 The weighted perturbation energy estimate assumes the two production bounds and
 a positive dissipation margin. Deriving them from the cavity evolution is separate.
 -/
@@ -400,7 +400,7 @@ def cavityL4Embedding : NavierStokesL4Embedding G :=
 
 /-- The heated and cooled open faces are the essential temperature boundary. -/
 def cavityThermalDirichlet (L H : ℝ) (heating : CavityHeating) : Set (FlowSpace 2) :=
-  heating.hotWall.face L H ∪ heating.coldWall.face L H
+  heating.dirichletFaces L H
 
 private theorem measurableSet_cavityThermalDirichlet (L H : ℝ) (heating : CavityHeating) :
     MeasurableSet (cavityThermalDirichlet L H heating) :=
@@ -415,7 +415,8 @@ private theorem ae_mem_insulated_of_not_mem_dirichlet (heating : CavityHeating) 
     with x hx hn
   obtain ⟨wall, hw⟩ := hx
   cases heating <;> cases wall <;>
-    simp_all only [cavityThermalDirichlet, CavityHeating.hotWall, CavityHeating.coldWall,
+    simp_all only [cavityThermalDirichlet, CavityHeating.dirichletFaces,
+      CavityHeating.hotWall, CavityHeating.coldWall,
       CavityHeating.insulatedFaces, mem_compl_iff, mem_union, not_or, true_or, or_true,
       not_true_eq_false]
 
@@ -864,6 +865,302 @@ theorem cavityBoussinesqClassicalTraces {heating : CavityHeating} {ν ε τ t : 
       h.boundary hΘ,
     cavityTemperatureNormalTrace_eq_zero hL hH ht
       ((h.temperature_regular t ht).of_le (by norm_num)) h.boundary hΘ⟩
+
+local notation "μG" => volume.restrict (G : Set (FlowSpace 2))
+local notation "H₂" => SobolevEuclidean 2 2 2 G
+
+include hL hH in
+private theorem cavityScalarH2_representative {u : FlowSpace 2 → ℝ}
+    (hu : ContDiffOn ℝ 2 u (closure (G : Set (FlowSpace 2)))) :
+    ∃ U : H₂, fn U =ᵐ[μG] u := by
+  exact ((hu.contDiffOnClosure (G).isOpen).memSobolevMultiIndex_of_isBounded_of_le
+    G (B).isBounded 2 (by norm_num : ((2 : ℕ) : WithTop ℕ∞) ≤ 2)).exists_sobolevMultiIndex
+
+private theorem cavityPartial_apply {u : FlowSpace 2 → FlowSpace 2}
+    (hu : ContDiffOn ℝ 1 u (G : Set (FlowSpace 2))) {x : FlowSpace 2}
+    (hx : x ∈ G) (i j : Fin 2) :
+    fderiv ℝ (fun y => u y i) x (EuclideanSpace.single j 1) =
+      fderiv ℝ u x (EuclideanSpace.single j 1) i := by
+  let proj : FlowSpace 2 →L[ℝ] ℝ := EuclideanSpace.proj i
+  have h := (hu.differentiableOn (by norm_num)).differentiableAt ((G).isOpen.mem_nhds hx)
+  exact congrArg (fun f : FlowSpace 2 →L[ℝ] ℝ => f (EuclideanSpace.single j 1))
+    (proj.hasFDerivAt.comp x h.hasFDerivAt).fderiv
+
+/-- The $L^2$ frozen transport is represented by the classical directional
+derivative whenever the advected field has a classical interior derivative. -/
+theorem cavityFrozenTransport_ae_eq {w : FlowSpace 2 → FlowSpace 2} {u : FlowSpace 2 → ℝ}
+    (W : StokesVelocity G) (U : H₂)
+    (hW : ∀ i, fn (W i) =ᵐ[μG] fun x => w x i)
+    (hu : ContDiffOn ℝ 1 u (G : Set (FlowSpace 2))) (hU : fn U =ᵐ[μG] u) :
+    (cavityFrozenTransport hL hH W U : FlowSpace 2 → ℝ) =ᵐ[μG] transportDeriv w u := by
+  let E := cavityL4Embedding hL hH
+  let v (i : Fin 2) := partialDerivL ℝ (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
+    2 G volume i U
+  let q (i : Fin 2) := (ContinuousLinearMap.mul ℝ ℝ).holderL μG 4 4 2
+    (E.toL4 (W i)) (E.toL4 (v i))
+  have he (i : Fin 2) : (q i : FlowSpace 2 → ℝ) =ᵐ[μG]
+      fun x => w x i * fderiv ℝ u x (EuclideanSpace.single i 1) := by
+    have hd : temperatureToL2 G (v i) = weakDeriv U (MultiIndexLE.singleLE i) :=
+      fnL_partialDerivL i U
+    have hp := Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn G hu
+      (show fn (lower U) =ᵐ[μG] u from hU) i
+    rw [weakDeriv_toLowerOrderL_single i U] at hp
+    filter_upwards [(ContinuousLinearMap.mul ℝ ℝ).coeFn_holder (r := 2)
+      (E.toL4 (W i)) (E.toL4 (v i)), E.ae_eq (W i), E.ae_eq (v i), hW i, hp]
+      with x hq hW' hV' hw hp'
+    change q i x = _ at hq
+    rw [hq, hW', hw, hV']
+    change w x i * (temperatureToL2 G (v i)) x = _
+    rw [hd, hp']
+  change ((∑ i, q i : StokesPressure G) : FlowSpace 2 → ℝ) =ᵐ[μG] transportDeriv w u
+  refine (Lp.coeFn_fun_finsetSum Finset.univ q).trans ?_
+  filter_upwards [ae_all_iff.2 he] with x hx
+  simp only [hx, transportDeriv]
+  conv_rhs =>
+    rw [← (EuclideanSpace.basisFun (Fin 2) ℝ).sum_repr (w x), map_sum]
+  simp only [map_smul, smul_eq_mul, EuclideanSpace.basisFun_repr, EuclideanSpace.basisFun_apply]
+
+/-- Spatial weak divergence agrees with the classical divergence for compatible
+continuously differentiable components. -/
+theorem cavityDivergence_ae_eq {u : FlowSpace 2 → FlowSpace 2}
+    (U : StokesVelocity G) (hu : ContDiffOn ℝ 1 u (G : Set (FlowSpace 2)))
+    (hU : ∀ i, fn (U i) =ᵐ[μG] fun x => u x i) :
+    (stokesDivergence G U : FlowSpace 2 → ℝ) =ᵐ[μG] EuclideanSpace.div u := by
+  have hpart (i : Fin 2) :
+      (weakDeriv (U i) (MultiIndexLE.single i) : FlowSpace 2 → ℝ) =ᵐ[μG]
+        fun x => fderiv ℝ u x (EuclideanSpace.single i 1) i := by
+    have h := Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn G
+      ((EuclideanSpace.proj (𝕜 := ℝ) i).contDiff.comp_contDiffOn hu) (hU i) i
+    filter_upwards [h, ae_restrict_mem (G).isOpen.measurableSet] with x hx hmem
+    exact hx.trans (cavityPartial_apply hu hmem i i)
+  rw [stokesDivergence_apply]
+  refine (Lp.coeFn_fun_finsetSum Finset.univ _).trans ?_
+  filter_upwards [ae_all_iff.2 hpart] with x hx
+  simp [EuclideanSpace.div, hx]
+
+/-- The full velocity trace is zero when the continuous field vanishes on
+each of the four physical wall measures. -/
+theorem cavityVelocity_mem_tests_of_walls
+    {u : FlowSpace 2 → FlowSpace 2} {U : StokesVelocity G}
+    (hu : ContinuousOn u (closure (G : Set (FlowSpace 2))))
+    (hU : ∀ i, fn (U i) =ᵐ[μG] fun x => u x i)
+    (hw : ∀ wall : CavityWall, u =ᵐ[wall.arclength L H] (0 : FlowSpace 2 → FlowSpace 2)) :
+    U ∈ cavityVelocityTests hL hH := by
+  apply cavityVelocity_mem_tests_of_classical hL hH hu hU
+  change u =ᵐ[rectangularCavityArclength L H] (0 : FlowSpace 2 → FlowSpace 2)
+  simp only [Filter.EventuallyEq, rectangularCavityArclength, ae_add_measure_iff]
+  exact ⟨⟨⟨hw .left, hw .right⟩, hw .bottom⟩, hw .top⟩
+
+/-- A continuous thermal field with zero values on the hot and cold physical
+wall measures belongs to the homogeneous mixed temperature space. -/
+theorem cavityTemperature_mem_tests_of_walls (heating : CavityHeating)
+    {u : FlowSpace 2 → ℝ} {U : BoussinesqTemperature G}
+    (hu : ContinuousOn u (closure (G : Set (FlowSpace 2))))
+    (hU : fn U =ᵐ[μG] u)
+    (hhot : u =ᵐ[heating.hotWall.arclength L H] 0)
+    (hcold : u =ᵐ[heating.coldWall.arclength L H] 0) :
+    U ∈ cavityTemperatureTests hL hH heating := by
+  change cavityTemperatureTrace hL hH heating U = 0
+  apply Lp.eq_zero_iff_ae_eq_zero.mpr
+  refine (cavityTemperatureTrace_faces (heating := heating) hL hH U hu hU).trans ?_
+  change ∀ᵐ x ∂(rectangularCavityArclength L H).restrict
+    (heating.hotWall.face L H ∪ heating.coldWall.face L H), u x = 0
+  rw [ae_restrict_union_eq, rectangularCavityArclength_restrict_face hL hH,
+    rectangularCavityArclength_restrict_face hL hH]
+  exact ⟨hhot, hcold⟩
+
+/-- No slip in the vector trace space is equivalent to full scalar zero
+trace of both velocity components. -/
+theorem cavityVelocity_mem_tests_iff (U : StokesVelocity G) :
+    U ∈ cavityVelocityTests hL hH ↔
+      ∀ i : Fin 2, (T).traceL 2 ENNReal.ofNat_ne_top (U i) = 0 := by
+  constructor
+  · intro hu i
+    exact cavityComponentTrace_eq_zero hL hH ⟨U, hu⟩ i
+  · intro h
+    change cavityVelocityTrace hL hH U = 0
+    apply WithLp.ofLp_injective 2
+    funext i
+    change poissonBoundaryTrace T univ (U i) = 0
+    simp only [poissonBoundaryTrace, comp_apply, h i, map_zero]
+
+/-- Velocities with each component in $H^1_0$ have zero full wall trace. -/
+theorem cavityVelocity_mem_tests_of_components_mem_zero (U : StokesVelocity G)
+    (hU : ∀ i : Fin 2, U i ∈ SobolevEuclideanZero 2 1 2 G) :
+    U ∈ cavityVelocityTests hL hH :=
+  (cavityVelocity_mem_tests_iff hL hH U).mpr
+    (fun i => (T).traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top (hU i))
+
+/-- The stationary lateral heat problem uses the same trace kernel as the
+lateral thermal time step. -/
+theorem isWeakLateralCavityConductive_iff (U : BoussinesqTemperature G) :
+    IsWeakLateralCavityConductive hL hH U ↔
+      U ∈ cavityTemperatureTrial hL hH (heating := .lateral) (cavityLateralDatum hL hH) ∧
+        ∀ v : cavityTemperatureTests hL hH .lateral, Elliptic.dirichletForm G U v = 0 := by
+  unfold IsWeakLateralCavityConductive isWeakPoissonSolution
+  refine and_congr Iff.rfl (forall_congr' fun v => ?_)
+  rw [poissonWeakLoad_apply, Elliptic.load_apply_inner, inner_zero_left, inner_zero_left, add_zero]
+
+/-- The historical data of a trapezoidal step as spatial representatives.
+The old rates are already in $L^2$. The frozen wind can be obtained by (11.15). -/
+structure CavityFrozenHistory (D : BoussinesqStepData G) (w u₀ a₀ : FlowSpace 2 → FlowSpace 2)
+    (θ₀ b₀ : FlowSpace 2 → ℝ) : Prop where
+  wind : ∀ i, fn (D.wind i) =ᵐ[μG] fun x => w x i
+  velocity : ∀ i, fn (D.velocity i) =ᵐ[μG] fun x => u₀ x i
+  temperature : fn D.temperature =ᵐ[μG] θ₀
+  acceleration : ∀ i, (D.acceleration i : FlowSpace 2 → ℝ) =ᵐ[μG] fun x => a₀ x i
+  temperatureRate : (D.temperatureRate : FlowSpace 2 → ℝ) =ᵐ[μG] b₀
+
+include hL hH in
+private theorem cavityScalarH1_representative {u : FlowSpace 2 → ℝ}
+    (hu : ContDiffOn ℝ 1 u (closure (G : Set (FlowSpace 2)))) :
+    ∃ U : BoussinesqTemperature G, fn U =ᵐ[μG] u :=
+  ((hu.contDiffOnClosure (G).isOpen).memSobolevMultiIndex_of_isBounded
+    G (B).isBounded 2).exists_sobolevMultiIndex
+
+include hL hH in
+/-- The historical fields admit step-data representatives when the old
+temperature, velocity and wind are continuously differentiable up to the
+walls and the supplied rates are square-integrable. -/
+theorem exists_cavityFrozenHistory (k ν ε : ℝ) (up : FlowSpace 2)
+    {w u₀ a₀ : FlowSpace 2 → FlowSpace 2} {θ₀ b₀ : FlowSpace 2 → ℝ}
+    (hw : ContDiffOn ℝ 1 w (closure (G : Set (FlowSpace 2))))
+    (hu : ContDiffOn ℝ 1 u₀ (closure (G : Set (FlowSpace 2))))
+    (hθ : ContDiffOn ℝ 1 θ₀ (closure (G : Set (FlowSpace 2))))
+    (ha : ∀ i : Fin 2, MemLp (fun x => a₀ x i) 2 μG) (hb : MemLp b₀ 2 μG) :
+    ∃ D : BoussinesqStepData G, D.step = k ∧ D.viscosity = ν ∧ D.diffusivity = ε ∧ D.up = up ∧
+      CavityFrozenHistory D w u₀ a₀ θ₀ b₀ := by
+  have hex {z : FlowSpace 2 → FlowSpace 2}
+      (hz : ContDiffOn ℝ 1 z (closure (G : Set (FlowSpace 2)))) (i : Fin 2) :=
+    cavityScalarH1_representative hL hH
+      ((EuclideanSpace.proj (𝕜 := ℝ) i).contDiff.comp_contDiffOn hz)
+  choose W hW using hex hw
+  choose U hU using hex hu
+  obtain ⟨Θ, hΘ⟩ := cavityScalarH1_representative hL hH hθ
+  exact ⟨⟨k, ν, ε, up, WithLp.toLp 2 W, WithLp.toLp 2 U, Θ,
+    WithLp.toLp 2 (fun i => (ha i).toLp (fun x => a₀ x i)), hb.toLp b₀⟩,
+    rfl, rfl, rfl, rfl, ⟨hW, hU, hΘ, fun i => (ha i).coeFn_toLp, hb.coeFn_toLp⟩⟩
+
+private theorem cavityLp_add_ae_eq {a b : StokesPressure G} {f g : FlowSpace 2 → ℝ}
+    (ha : (a : FlowSpace 2 → ℝ) =ᵐ[μG] f) (hb : (b : FlowSpace 2 → ℝ) =ᵐ[μG] g) :
+    ((a + b : StokesPressure G) : FlowSpace 2 → ℝ) =ᵐ[μG] f + g :=
+  (Lp.coeFn_add a b).trans (ha.add hb)
+
+private theorem cavityLp_sub_ae_eq {a b : StokesPressure G} {f g : FlowSpace 2 → ℝ}
+    (ha : (a : FlowSpace 2 → ℝ) =ᵐ[μG] f) (hb : (b : FlowSpace 2 → ℝ) =ᵐ[μG] g) :
+    ((a - b : StokesPressure G) : FlowSpace 2 → ℝ) =ᵐ[μG] f - g :=
+  (Lp.coeFn_sub a b).trans (ha.sub hb)
+
+private theorem cavityLp_neg_ae_eq {a : StokesPressure G} {f : FlowSpace 2 → ℝ}
+    (ha : (a : FlowSpace 2 → ℝ) =ᵐ[μG] f) :
+    ((-a : StokesPressure G) : FlowSpace 2 → ℝ) =ᵐ[μG] -f :=
+  (Lp.coeFn_neg a).trans ha.neg
+
+private theorem cavityLp_smul_ae_eq {a : StokesPressure G} {f : FlowSpace 2 → ℝ}
+    (c : ℝ) (ha : (a : FlowSpace 2 → ℝ) =ᵐ[μG] f) :
+    ((c • a : StokesPressure G) : FlowSpace 2 → ℝ) =ᵐ[μG] c • f :=
+  (Lp.coeFn_smul c a).trans (ha.const_smul c)
+
+set_option maxHeartbeats 1400000 in
+-- The endpoint proof assembles several coordinatewise almost-everywhere identities.
+/-- Terminal frozen-wind endpoint equations (11.16)–(11.18) in their
+pointwise spatial form imply the physical weak step. Closure regularity
+supplies the new Sobolev representatives. The theorem takes the frozen time
+discrete equations as hypotheses at the new time. -/
+theorem cavityBoussinesqClassicalFrozenEndpoint (heating : CavityHeating)
+    (D : BoussinesqStepData G) (hk : 0 < D.step)
+    {t τ : ℝ} (ht : t ∈ Ioc 0 τ)
+    {w u₀ a₀ u : FlowSpace 2 → FlowSpace 2} {θ₀ b₀ p : FlowSpace 2 → ℝ}
+    {θ : ℝ → FlowSpace 2 → ℝ}
+    (hist : CavityFrozenHistory D w u₀ a₀ θ₀ b₀)
+    (hu : ContDiffOn ℝ 2 u (closure (G : Set (FlowSpace 2))))
+    (hp : ContDiffOn ℝ 1 p (closure (G : Set (FlowSpace 2))))
+    (hθ : ContDiffOn ℝ 2 (θ t) (closure (G : Set (FlowSpace 2))))
+    (hwall : ∀ wall : CavityWall, u =ᵐ[wall.arclength L H] (0 : FlowSpace 2 → FlowSpace 2))
+    (hθwall : equation_11_8 (rectangularCavitySurface hL hH).surface
+      (heating.hotWall.face L H) (heating.coldWall.face L H) (heating.insulatedFaces L H) τ θ)
+    (hdiv : EqOn (EuclideanSpace.div u) 0 (G : Set (FlowSpace 2)))
+    (hmom : ∀ x ∈ G, (2 / D.step) • u x +
+      (D.viscosity • (-Δ u x) + ∇ p x) + transportDeriv w u x - θ t x • D.up =
+        (2 / D.step) • u₀ x + a₀ x)
+    (hheat : ∀ x ∈ G, (2 / D.step) * θ t x +
+      D.diffusivity * (-Δ (θ t) x) + transportDeriv w (θ t) x = (2 / D.step) * θ₀ x + b₀ x) :
+    ∃ (U : Fin 2 → H₂) (P : BoussinesqTemperature G) (Θ : H₂),
+      (∀ i, fn (U i) =ᵐ[μG] fun x => u x i) ∧ fn P =ᵐ[μG] p ∧ fn Θ =ᵐ[μG] θ t ∧
+      IsBoussinesqEndpoint (cavityL4Embedding hL hH) D (cavityVelocityTests hL hH) ⊤
+        (cavityTemperatureTests hL hH heating)
+        (cavityVelocityTests hL hH : Set (StokesVelocity G))
+        (cavityTemperatureTrial hL hH (cavityTemperatureDatum hL hH heating t))
+        (stokesVelocityOfH2 G U) (temperatureToL2 G P) (lower Θ) := by
+  have huu (i : Fin 2) :
+      ContDiffOn ℝ 2 (fun x => u x i) (closure (G : Set (FlowSpace 2))) :=
+    (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff.comp_contDiffOn hu
+  have hex (i : Fin 2) := cavityScalarH2_representative hL hH (huu i)
+  choose U hU using hex
+  obtain ⟨P, hP⟩ := ((hp.contDiffOnClosure (G).isOpen).memSobolevMultiIndex_of_isBounded
+    G (B).isBounded 2).exists_sobolevMultiIndex
+  obtain ⟨Θ, hΘ⟩ := cavityScalarH2_representative hL hH hθ
+  have hu₁ : ContDiffOn ℝ 1 u (G : Set (FlowSpace 2)) :=
+    (hu.mono subset_closure).of_le (by norm_num)
+  have ht₁ : ContDiffOn ℝ 1 (θ t) (G : Set (FlowSpace 2)) :=
+    (hθ.mono subset_closure).of_le (by norm_num)
+  have hdiv' : stokesDivergence G (stokesVelocityOfH2 G U) = 0 := by
+    apply Lp.ext
+    filter_upwards [cavityDivergence_ae_eq (stokesVelocityOfH2 G U) hu₁ hU,
+      ae_restrict_mem (G).isOpen.measurableSet, Lp.coeFn_zero ℝ 2 μG] with x hd hx hz
+    exact hd.trans ((hdiv hx).trans hz.symm)
+  refine ⟨U, P, Θ, hU, hP, hΘ, cavityBoussinesqEndpoint_of_L2 hL hH heating t
+    D hk U P Θ
+    (cavityVelocity_mem_tests_of_walls hL hH hu.continuousOn hU hwall)
+    (cavityTemperature_mem_trial_of_classical hL hH ht hθ.continuousOn hθwall hΘ)
+    (cavityTemperatureNormalTrace_eq_zero hL hH ht ht₁ hθwall hΘ)
+    hdiv' ?_ ?_⟩
+  · intro i
+    apply Lp.ext
+    have hPr := Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn G
+      (hp.mono subset_closure) hP i
+    have hΔ := poissonLaplacian_ae_eq ((huu i).mono subset_closure) (hU i)
+    have htr := cavityFrozenTransport_ae_eq hL hH D.wind (U i) hist.wind
+      (((huu i).mono subset_closure).of_le (by norm_num)) (hU i)
+    have hmass : (temperatureToL2 G (lower (U i)) : FlowSpace 2 → ℝ) =ᵐ[μG]
+        fun x => u x i := hU i
+    have hbuoy : (temperatureToL2 G (lower Θ) : FlowSpace 2 → ℝ) =ᵐ[μG] θ t := hΘ
+    have hold : (temperatureToL2 G (D.velocity i) : FlowSpace 2 → ℝ) =ᵐ[μG]
+        fun x => u₀ x i := hist.velocity i
+    have hleft := cavityLp_sub_ae_eq
+      (cavityLp_add_ae_eq
+        (cavityLp_add_ae_eq (cavityLp_smul_ae_eq (2 / D.step) hmass)
+          (cavityLp_add_ae_eq (cavityLp_smul_ae_eq D.viscosity (cavityLp_neg_ae_eq hΔ)) hPr))
+        htr)
+      (cavityLp_smul_ae_eq (D.up i) hbuoy)
+    have hright := cavityLp_add_ae_eq (cavityLp_smul_ae_eq (2 / D.step) hold) (hist.acceleration i)
+    filter_upwards [hleft, hright, ae_restrict_mem (G).isOpen.measurableSet] with x hl hr hx
+    rw [hl, hr]
+    simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, smul_eq_mul]
+    let proj : FlowSpace 2 →L[ℝ] ℝ := EuclideanSpace.proj i
+    have hlap : Δ (fun y => u y i) x = (Δ u x) i :=
+      (hu.contDiffAt (Filter.mem_of_superset ((G).isOpen.mem_nhds hx) subset_closure)
+        ).laplacian_CLM_comp_left (l := proj)
+    have htrans : transportDeriv w (fun y => u y i) x = transportDeriv w u x i := by
+      have hd := hu₁.differentiableOn (by norm_num)
+      exact congrArg (fun f : FlowSpace 2 →L[ℝ] ℝ => f (w x))
+        (proj.hasFDerivAt.comp x (hd.differentiableAt ((G).isOpen.mem_nhds hx)).hasFDerivAt).fderiv
+    rw [hlap, htrans, ← EuclideanSpace.gradient_apply]
+    simpa only [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, PiLp.neg_apply,
+      smul_eq_mul, mul_comm (D.up i)] using
+      congrArg (fun z : FlowSpace 2 => z i) (hmom x hx)
+  · apply Lp.ext
+    have hΔ := poissonLaplacian_ae_eq (hθ.mono subset_closure) hΘ
+    have htr := cavityFrozenTransport_ae_eq hL hH D.wind Θ hist.wind ht₁ hΘ
+    have hmass : (temperatureToL2 G (lower Θ) : FlowSpace 2 → ℝ) =ᵐ[μG] θ t := hΘ
+    have hold : (temperatureToL2 G D.temperature : FlowSpace 2 → ℝ) =ᵐ[μG] θ₀ := hist.temperature
+    have hleft := cavityLp_add_ae_eq
+      (cavityLp_add_ae_eq (cavityLp_smul_ae_eq (2 / D.step) hmass)
+        (cavityLp_smul_ae_eq D.diffusivity (cavityLp_neg_ae_eq hΔ))) htr
+    have hright := cavityLp_add_ae_eq (cavityLp_smul_ae_eq (2 / D.step) hold) hist.temperatureRate
+    filter_upwards [hleft, hright, ae_restrict_mem (G).isOpen.measurableSet] with x hl hr hx
+    rw [hl, hr]
+    exact hheat x hx
 
 end RectangularCavity
 
