@@ -111,6 +111,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.MinresIntervalEnclosures
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.ControlTargetBoundary
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter05.SineControl
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
