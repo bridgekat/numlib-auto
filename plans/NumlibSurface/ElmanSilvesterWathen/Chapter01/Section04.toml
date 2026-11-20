@@ -74,10 +74,7 @@ source = 'elman2014finite, §1.4.2, (1.51)–(1.52)'
 
 [[node]]
 id = 'quadrilateralMap_injOn_of_convex_vertices'
-kind = 'theorem'
-desc = 'Derive a nonsingular Jacobian on the closed reference square for four cyclic vertices forming a strictly convex quadrilateral. Apply the proved injectivity criterion.'
-source = 'elman2014finite, §1.4.2, following (1.48)'
-deps = ['quadrilateralElementJacobian', 'quadrilateralJacobian_det']
+source = 'elman2014finite, §§1.3.2 and 1.4.2, following (1.27) and (1.48)'
 
 [[node]]
 id = 'assemblePoissonGalerkin'
@@ -109,10 +106,7 @@ source = 'elman2014finite, §1.4.1'
 
 [[node]]
 id = 'triangleNeumannQuadrature'
-kind = 'theorem'
-desc = 'Give a degree-exact mapped Neumann load rule on straight element edges, including the length scaling under parametrization.'
-source = 'elman2014finite, §1.4.1'
-deps = ['poissonElementData']
+source = 'elman2014finite, §1.4.3, Neumann term of (1.23)'
 
 [[node]]
 id = 'poissonNodalAssemblySupport'
@@ -122,9 +116,52 @@ source = 'elman2014finite, §1.4.3'
 deps = ['assemblePoissonGalerkin']
 
 [[node]]
+id = 'quadrilateralMappedShapeStiffness'
+kind = 'theorem'
+desc = 'For physical basis functions defined by the inverse closed-square map, use the interior gradient or derivative within the cell to prove the bilinear-cell stiffness pullback and identify it with the assembled Sobolev form. Establish the needed trace and weak-gradient properties of the physical shape functions.'
+source = 'elman2014finite, §1.4.2, (1.49)–(1.50)'
+deps = ['quadrilateralMap_injOn_of_convex_vertices']
+
+[[node]]
 id = 'quadrilateralElementMap_secant'
 source = 'elman2014finite, §1.4.2, (1.47)–(1.48)'
 
 [[node]]
 id = 'quadrilateralElementMap_injOn_of_det_ne_zero'
 source = 'elman2014finite, §1.4.2, following (1.48)'
+
+[[node]]
+id = 'quadrilateralJacobian_det_at_vertex'
+source = 'elman2014finite, §1.4.2, (1.48)'
+
+[[node]]
+id = 'quadrilateralJacobian_det_ne_zero_of_convex_vertices'
+source = 'elman2014finite, §1.4.2, following (1.48)'
+
+[[node]]
+id = 'affineEdgeNeumannQuadrature'
+source = 'elman2014finite, §1.4.3, Neumann term of (1.23)'
+
+[[node]]
+id = 'IsCyclicStrictConvexQuadrilateral'
+source = 'elman2014finite, §1.4.2, convexity condition following (1.48)'
+
+[[node]]
+id = 'quadrilateralCell_eq_convexHull'
+source = 'elman2014finite, §1.4.2, (1.46)–(1.47) and Figure 1.10'
+
+[[node]]
+id = 'quadrilateralElementHomeomorph'
+source = 'elman2014finite, §1.4.2, inverse mapping following (1.48)'
+
+[[node]]
+id = 'quadrilateralElementMap_affineEdgePoint'
+source = 'elman2014finite, §1.4.2, straight edges in (1.46)–(1.48)'
+
+[[node]]
+id = 'quadrilateralNeumannQuadrature'
+source = 'elman2014finite, §§1.4.2–1.4.3, Neumann term of (1.23)'
+
+[[node]]
+id = 'quadrilateralReferenceCoords_hasFDerivWithinAt'
+source = 'elman2014finite, §1.4.2, (1.49)'

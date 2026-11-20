@@ -7,7 +7,10 @@ import Numlib.LinearAlgebra.Matrix.Assembly
 import Numlib.Geometry.Triangulation
 import Numlib.Approximation.TriangleQuadrature
 import Numlib.Approximation.Quadrature
+import Numlib.FiniteElement.LagrangeElement
+import Numlib.Analysis.Sobolev.Boundary.Polygon
 import Mathlib.MeasureTheory.Integral.Pi
+import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import Numlib.Analysis.Matrix.ToEuclideanLin
 import Numlib.Analysis.HarmonicPolynomial
 
@@ -20,9 +23,15 @@ connectivity [elman2014finite]. Essential coefficients are eliminated after asse
 For affine triangles the gradient transformation uses the inverse of a constant
 Jacobian, and degree-exact quadrature evaluates the transformed stiffness entries.
 For bilinear quadrilaterals the determinant is affine in the reference coordinates.
+Cyclic strictly convex vertices give a determinant of constant nonzero sign.
+The map takes the closed reference square homeomorphically onto the convex
+hull of the physical vertices, and the inverse uses the signed Jacobian.
 On parallelograms the Jacobian is constant and the tensor Gauss rule is exact for
 polynomial shape stiffness. For a general bilinear map the inverse Jacobian can
-produce a rational stiffness integrand.
+produce a rational stiffness integrand. Straight-edge Neumann loads with
+polynomial flux and trace pullbacks are integrated exactly by a one-dimensional
+Gauss rule of sufficient degree. This applies to polynomial triangle shapes and
+tensor Lagrange quadrilateral shapes.
 
 ## Deviations from the source
 
@@ -30,12 +39,14 @@ produce a rational stiffness integrand.
   transpose of the derivative matrix. The gradient inverse uses the signed determinant and the
   integration formula uses its absolute value.
 
+* **Section 1.4.2** (reading). Nonsingularity on the closed reference cell uses
+  strictly convex cyclic vertices. Collinearity of incident edges makes the
+  Jacobian singular at the corresponding corner.
+
 ## Not formalized
 
-* The bilinear map is injective when the Jacobian is nonsingular on the reference cell.
-  Deriving nonsingularity from the cyclic strictly convex vertex hypothesis remains pending.
-* Neumann edge quadrature and verification of the assembly support hypotheses
-  for global nodal bases remain pending.
+* Verification of the assembly support and Neumann trace hypotheses for
+  global nodal bases remains pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01
@@ -1161,6 +1172,7 @@ end AffineQuadrilateral
 section BilinearInjectivity
 
 open EuclideanSpace
+open scoped Topology Filter
 
 local notation "V" => FlowSpace 2
 
@@ -1200,6 +1212,640 @@ theorem quadrilateralElementMap_injOn_of_det_ne_zero (v : Fin 4 → V)
   rw [map_zero, Matrix.toEuclideanLin_nonsing_inv_mul_apply hu] at hh
   exact sub_eq_zero.mp hh.symm
 
+/-- The reference square vertices in the cyclic order used by the bilinear map. -/
+def quadrilateralReferenceVertex (i : Fin 4) : V :=
+  WithLp.toLp 2 (q1Axis ∘ quadrilateralVertexIndex i)
+
+/-- A cyclically ordered strictly convex quadrilateral. For each oriented edge,
+the two other vertices are strictly on the same side. The choice of side is
+common to all edges, and either orientation is allowed. -/
+def IsCyclicStrictConvexQuadrilateral (v : Fin 4 → V) : Prop :=
+  (∀ (i j : Fin 4), j ≠ i → j ≠ i + 1 →
+    0 < (triangleJacobian (v i) (v (i + 1)) (v j)).det) ∨
+  (∀ (i j : Fin 4), j ≠ i → j ≠ i + 1 →
+    (triangleJacobian (v i) (v (i + 1)) (v j)).det < 0)
+
+/-- Each corner Jacobian is a quarter of the oriented determinant of the
+triangle spanned by the incident physical edges. -/
+theorem quadrilateralJacobian_det_at_vertex (v : Fin 4 → V) (i : Fin 4) :
+    (quadrilateralJacobian v (quadrilateralReferenceVertex i)).det =
+      (triangleJacobian (v i) (v (i + 1)) (v (i + 3))).det / 4 := by
+  fin_cases i <;>
+    norm_num [quadrilateralReferenceVertex, quadrilateralVertexIndex, q1Axis,
+      quadrilateralJacobian, quadrilateralXiCoefficient, quadrilateralEtaCoefficient,
+      quadrilateralMixedCoefficient, triangleJacobian, Matrix.det_fin_two,
+      PiLp.add_apply, PiLp.sub_apply, PiLp.neg_apply, PiLp.smul_apply, smul_eq_mul] <;>
+    ring
+
+private theorem quadrilateralShape_nonneg {x : V} (hx : x ∈ quadrilateralReferenceCell)
+    (i : Fin 4) : 0 ≤ quadrilateralShape i (WithLp.ofLp x) := by
+  have hx₀ : x 0 ∈ Icc (-1 : ℝ) 1 := hx 0
+  have hx₁ : x 1 ∈ Icc (-1 : ℝ) 1 := hx 1
+  have hR : 0 ≤ x 0 + 1 := by linarith [hx₀.1]
+  have hT : 0 ≤ x 1 + 1 := by linarith [hx₁.1]
+  rw [quadrilateralShape_euclidean]
+  fin_cases i
+  · change 0 ≤ (x 0 - 1) * (x 1 - 1) / 4
+    exact div_nonneg (mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hx₀.2)
+      (sub_nonpos.mpr hx₁.2)) (by norm_num)
+  · change 0 ≤ -(x 0 + 1) * (x 1 - 1) / 4
+    exact div_nonneg (mul_nonneg_of_nonpos_of_nonpos (neg_nonpos.mpr hR)
+      (sub_nonpos.mpr hx₁.2)) (by norm_num)
+  · change 0 ≤ (x 0 + 1) * (x 1 + 1) / 4
+    exact div_nonneg (mul_nonneg hR hT) (by norm_num)
+  · change 0 ≤ -(x 0 - 1) * (x 1 + 1) / 4
+    exact div_nonneg (mul_nonneg (neg_nonneg.mpr (sub_nonpos.mpr hx₀.2)) hT) (by norm_num)
+
+private theorem quadrilateralShape_sum (x : V) :
+    ∑ i, quadrilateralShape i (WithLp.ofLp x) = 1 := by
+  simp [Fin.sum_univ_four, quadrilateralShape_euclidean]
+  ring
+
+/-- The signed determinant of a bilinear geometry map is the interpolant of
+its corner values. The interpolation weights are nonnegative on the cell. -/
+theorem quadrilateralJacobian_det_interpolate (v : Fin 4 → V) (x : V) :
+    (quadrilateralJacobian v x).det =
+      ∑ i, quadrilateralShape i (WithLp.ofLp x) *
+        (quadrilateralJacobian v (quadrilateralReferenceVertex i)).det := by
+  simp [Fin.sum_univ_four, quadrilateralShape_euclidean, quadrilateralReferenceVertex,
+    quadrilateralVertexIndex, q1Axis, quadrilateralJacobian, Matrix.det_fin_two]
+  ring
+
+private theorem quadrilateralJacobian_det_pos_of_corners (v : Fin 4 → V)
+    (s : ℝ) (h : ∀ i, 0 < s * (quadrilateralJacobian v (quadrilateralReferenceVertex i)).det)
+    {x : V} (hx : x ∈ quadrilateralReferenceCell) :
+    0 < s * (quadrilateralJacobian v x).det := by
+  obtain ⟨i, hi⟩ : ∃ i : Fin 4, 0 < quadrilateralShape i (WithLp.ofLp x) := by
+    by_contra! hz
+    have hsum := Finset.sum_nonpos (s := Finset.univ) (fun i _ => hz i)
+    rw [quadrilateralShape_sum] at hsum
+    exact (not_le_of_gt zero_lt_one) hsum
+  rw [quadrilateralJacobian_det_interpolate, Finset.mul_sum]
+  refine (mul_pos hi (h i)).trans_le ?_
+  simp_rw [← mul_assoc s, mul_comm s (quadrilateralShape _ _), mul_assoc]
+  exact Finset.single_le_sum
+    (fun j _ => mul_nonneg (quadrilateralShape_nonneg hx j) (h j).le) (Finset.mem_univ i)
+
+/-- **Section 1.4.2** of [elman2014finite]. The determinant is strictly positive
+throughout the closed reference cell for counterclockwise cyclic vertices, and
+strictly negative for clockwise cyclic vertices. -/
+theorem quadrilateralJacobian_sign_of_convex_vertices {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) :
+    (∀ x ∈ quadrilateralReferenceCell, 0 < (quadrilateralJacobian v x).det) ∨
+    (∀ x ∈ quadrilateralReferenceCell, (quadrilateralJacobian v x).det < 0) := by
+  have hne (i : Fin 4) : i + 3 ≠ i ∧ i + 3 ≠ i + 1 := by fin_cases i <;> decide
+  rcases hv with h | h
+  · left
+    intro x hx
+    have hc (i : Fin 4) : 0 < 1 * (quadrilateralJacobian v (quadrilateralReferenceVertex i)).det := by
+      rw [one_mul, quadrilateralJacobian_det_at_vertex]
+      exact div_pos (h i (i + 3) (hne i).1 (hne i).2) (by norm_num)
+    simpa only [one_mul] using quadrilateralJacobian_det_pos_of_corners v 1 hc hx
+  · right
+    intro x hx
+    have hc (i : Fin 4) : 0 < (-1) * (quadrilateralJacobian v (quadrilateralReferenceVertex i)).det := by
+      rw [neg_mul, one_mul, neg_pos, quadrilateralJacobian_det_at_vertex]
+      exact div_neg_of_neg_of_pos (h i (i + 3) (hne i).1 (hne i).2) (by norm_num)
+    simpa only [neg_mul, one_mul, neg_pos] using
+      quadrilateralJacobian_det_pos_of_corners v (-1) hc hx
+
+/-- Strictly convex cyclic vertices imply a nonsingular Jacobian throughout
+the reference square, including its boundary. -/
+theorem quadrilateralJacobian_det_ne_zero_of_convex_vertices {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) :
+    ∀ x ∈ quadrilateralReferenceCell, (quadrilateralJacobian v x).det ≠ 0 := by
+  rcases quadrilateralJacobian_sign_of_convex_vertices hv with h | h
+  · exact fun x hx => (h x hx).ne'
+  · exact fun x hx => (h x hx).ne
+
+/-- **Section 1.4.2** of [elman2014finite]. The bilinear geometry map
+associated with strictly convex cyclic vertices is injective on the closed
+reference square. -/
+theorem quadrilateralMap_injOn_of_convex_vertices {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) :
+    InjOn (quadrilateralElementMap v) quadrilateralReferenceCell :=
+  quadrilateralElementMap_injOn_of_det_ne_zero v
+    (quadrilateralJacobian_det_ne_zero_of_convex_vertices hv)
+
+/-- The bilinear parametrization stays in the convex hull of the four vertices. -/
+theorem quadrilateralCell_subset_convexHull (v : Fin 4 → V) :
+    quadrilateralCell v ⊆ convexHull ℝ (Set.range v) := by
+  rintro y ⟨x, hx, rfl⟩
+  exact (convex_convexHull ℝ _).sum_mem (fun i _ => quadrilateralShape_nonneg hx i)
+    (quadrilateralShape_sum x) (fun i _ => subset_convexHull ℝ _ (Set.mem_range_self i))
+
+/-- A horizontal reference slice maps onto the segment joining points at the
+same height parameter on the two physical side edges. -/
+theorem quadrilateralElementMap_horizontalSlice (v : Fin 4 → V) (s t : ℝ) :
+    quadrilateralElementMap v (WithLp.toLp 2 ![2 * s - 1, 2 * t - 1]) =
+      AffineMap.lineMap (AffineMap.lineMap (v 0) (v 3) t) (AffineMap.lineMap (v 1) (v 2) t) s := by
+  rw [quadrilateralElementMap_expand]
+  ext i
+  simp [quadrilateralCenter, quadrilateralXiCoefficient, quadrilateralEtaCoefficient,
+    quadrilateralMixedCoefficient, AffineMap.lineMap_apply_module', PiLp.add_apply,
+    PiLp.sub_apply, PiLp.neg_apply, PiLp.smul_apply, smul_eq_mul]
+  ring
+
+private def orientedEdgeSide (orientation : ℝ) (A B x : V) : ℝ :=
+  orientation * (triangleJacobian A B x).det
+
+private theorem orientedEdgeSide_lineMap (orientation : ℝ) (A B x y : V) (t : ℝ) :
+    orientedEdgeSide orientation A B (AffineMap.lineMap x y t) =
+      (1 - t) * orientedEdgeSide orientation A B x + t * orientedEdgeSide orientation A B y := by
+  simp [orientedEdgeSide, triangleJacobian_det, AffineMap.lineMap_apply_module',
+    PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
+  ring
+
+@[simp] private theorem orientedEdgeSide_at_start (orientation : ℝ) (A B : V) :
+    orientedEdgeSide orientation A B A = 0 := by simp [orientedEdgeSide, triangleJacobian_det]
+
+@[simp] private theorem orientedEdgeSide_at_end (orientation : ℝ) (A B : V) :
+    orientedEdgeSide orientation A B B = 0 := by
+  simp only [orientedEdgeSide, triangleJacobian_det]
+  ring
+
+private theorem orientedEdgeSide_swap (orientation : ℝ) (A B x : V) :
+    orientedEdgeSide orientation B A x = -orientedEdgeSide orientation A B x := by
+  simp only [orientedEdgeSide, triangleJacobian_det]
+  ring
+
+private theorem orientedEdgeSide_nonneg_of_mem_convexHull {v : Fin 4 → V} {orientation : ℝ}
+    (h : ∀ (i j : Fin 4), j ≠ i → j ≠ i + 1 → 0 < orientedEdgeSide orientation (v i) (v (i + 1)) (v j))
+    {y : V} (hy : y ∈ convexHull ℝ (Set.range v)) (i : Fin 4) :
+    0 ≤ orientedEdgeSide orientation (v i) (v (i + 1)) y := by
+  let S : Set V := {x | 0 ≤ orientedEdgeSide orientation (v i) (v (i + 1)) x}
+  have hsub : Set.range v ⊆ S := by
+    rintro _ ⟨j, rfl⟩
+    change 0 ≤ orientedEdgeSide orientation (v i) (v (i + 1)) (v j)
+    by_cases h₁ : j = i
+    · rw [h₁, orientedEdgeSide_at_start]
+    by_cases h₂ : j = i + 1
+    · rw [h₂, orientedEdgeSide_at_end]
+    exact (h i j h₁ h₂).le
+  have hconv : Convex ℝ S := by
+    refine convex_iff_segment_subset.mpr fun x hx z hz => ?_
+    rw [segment_eq_image_lineMap]
+    rintro _ ⟨t, ht, rfl⟩
+    change 0 ≤ orientedEdgeSide orientation (v i) (v (i + 1)) (AffineMap.lineMap x z t)
+    rw [orientedEdgeSide_lineMap]
+    exact add_nonneg (mul_nonneg (sub_nonneg.mpr ht.2) hx) (mul_nonneg ht.1 hz)
+  exact convexHull_min hsub hconv hy
+
+private theorem orientedEdgeSide_pos_lineMap {orientation : ℝ} {A B x y : V}
+    (hx : 0 < orientedEdgeSide orientation A B x) (hy : 0 < orientedEdgeSide orientation A B y)
+    {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+    0 < orientedEdgeSide orientation A B (AffineMap.lineMap x y t) := by
+  rw [orientedEdgeSide_lineMap]
+  by_cases he : t = 0
+  · simpa [he] using hx
+  · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht.2) hx.le)
+      (mul_pos (lt_of_le_of_ne ht.1 (Ne.symm he)) hy)
+
+private theorem exists_lineMap_of_triangleJacobian_det_eq_zero {A B x : V} (hAB : A ≠ B)
+    (h : (triangleJacobian A B x).det = 0) : ∃ s : ℝ, AffineMap.lineMap A B s = x := by
+  rw [triangleJacobian_det] at h
+  by_cases h₀ : B 0 - A 0 = 0
+  · have h₁ : B 1 - A 1 ≠ 0 := by
+      intro he
+      apply hAB
+      ext i
+      fin_cases i
+      · exact (sub_eq_zero.mp h₀).symm
+      · exact (sub_eq_zero.mp he).symm
+    have hx₀ : x 0 - A 0 = 0 := (mul_eq_zero.mp
+      (show (B 1 - A 1) * (x 0 - A 0) = 0 by rw [h₀, zero_mul, zero_sub, neg_eq_zero] at h; exact h)
+      ).resolve_left h₁
+    refine ⟨(x 1 - A 1) / (B 1 - A 1), ?_⟩
+    ext i
+    fin_cases i
+    · change (x 1 - A 1) / (B 1 - A 1) * (B 0 - A 0) + A 0 = x 0
+      rw [h₀, mul_zero, zero_add]
+      exact (sub_eq_zero.mp hx₀).symm
+    · change (x 1 - A 1) / (B 1 - A 1) * (B 1 - A 1) + A 1 = x 1
+      rw [div_mul_cancel₀ _ h₁, sub_add_cancel]
+  · refine ⟨(x 0 - A 0) / (B 0 - A 0), ?_⟩
+    ext i
+    fin_cases i
+    · change (x 0 - A 0) / (B 0 - A 0) * (B 0 - A 0) + A 0 = x 0
+      rw [div_mul_cancel₀ _ h₀, sub_add_cancel]
+    · change (x 0 - A 0) / (B 0 - A 0) * (B 1 - A 1) + A 1 = x 1
+      field_simp
+      nlinarith only [h]
+
+private theorem convexHull_subset_quadrilateralCell {v : Fin 4 → V} {orientation : ℝ}
+    (hori : orientation ≠ 0)
+    (h : ∀ (i j : Fin 4), j ≠ i → j ≠ i + 1 → 0 < orientedEdgeSide orientation (v i) (v (i + 1)) (v j)) :
+    convexHull ℝ (Set.range v) ⊆ quadrilateralCell v := by
+  intro y hy
+  have hs := orientedEdgeSide_nonneg_of_mem_convexHull h hy
+  let L : ℝ →ᵃ[ℝ] V := AffineMap.lineMap (v 0) (v 3)
+  let R : ℝ →ᵃ[ℝ] V := AffineMap.lineMap (v 1) (v 2)
+  let f := fun t : ℝ => orientedEdgeSide orientation (L t) (R t) y
+  have hf : Continuous f := by
+    simp only [f, orientedEdgeSide, triangleJacobian_det]
+    fun_prop
+  have h₀ : 0 ≤ f 0 := by simpa [f, L, R] using hs 0
+  have h₁ : f 1 ≤ 0 := by
+    rw [show f 1 = orientedEdgeSide orientation (v 3) (v 2) y by simp [f, L, R],
+      orientedEdgeSide_swap, neg_nonpos]
+    exact hs 2
+  obtain ⟨t, ht, hty⟩ := intermediate_value_Icc' zero_le_one hf.continuousOn
+    (show (0 : ℝ) ∈ Icc (f 1) (f 0) from ⟨h₁, h₀⟩)
+  have hcol : (triangleJacobian (L t) (R t) y).det = 0 :=
+    (mul_eq_zero.mp hty).resolve_left hori
+  have hLeftL : orientedEdgeSide orientation (v 3) (v 0) (L t) = 0 := by
+    simp [L, orientedEdgeSide_lineMap]
+  have hRightR : orientedEdgeSide orientation (v 1) (v 2) (R t) = 0 := by
+    simp [R, orientedEdgeSide_lineMap]
+  have hLeftR : 0 < orientedEdgeSide orientation (v 3) (v 0) (R t) :=
+    orientedEdgeSide_pos_lineMap (h 3 1 (by decide) (by decide)) (h 3 2 (by decide) (by decide)) ht
+  have hRightL : 0 < orientedEdgeSide orientation (v 1) (v 2) (L t) :=
+    orientedEdgeSide_pos_lineMap (h 1 0 (by decide) (by decide)) (h 1 3 (by decide) (by decide)) ht
+  have hLR : L t ≠ R t := by
+    intro he
+    rw [he] at hLeftL
+    exact hLeftR.ne' hLeftL
+  obtain ⟨s, hsy⟩ := exists_lineMap_of_triangleJacobian_det_eq_zero hLR hcol
+  have hsl : 0 ≤ s := by
+    have hs₃ : 0 ≤ orientedEdgeSide orientation (v 3) (v 0) y := hs 3
+    rw [← hsy, orientedEdgeSide_lineMap, hLeftL, mul_zero, zero_add] at hs₃
+    exact nonneg_of_mul_nonneg_left hs₃ hLeftR
+  have hsu : s ≤ 1 := by
+    have hs₁ : 0 ≤ orientedEdgeSide orientation (v 1) (v 2) y := hs 1
+    rw [← hsy, orientedEdgeSide_lineMap, hRightR, mul_zero, add_zero] at hs₁
+    exact sub_nonneg.mp (nonneg_of_mul_nonneg_left hs₁ hRightL)
+  refine ⟨WithLp.toLp 2 ![2 * s - 1, 2 * t - 1], ?_, ?_⟩
+  · intro i
+    fin_cases i
+    · change 2 * s - 1 ∈ Icc (-1 : ℝ) 1
+      exact ⟨by linarith, by linarith⟩
+    · change 2 * t - 1 ∈ Icc (-1 : ℝ) 1
+      exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  · rw [quadrilateralElementMap_horizontalSlice]
+    exact hsy
+
+/-- A cyclic strictly convex quadrilateral is exactly the image of the
+closed reference square. Each point of the hull lies on a horizontal slice,
+found by the intermediate value theorem between the bottom and top edges. -/
+theorem quadrilateralCell_eq_convexHull {v : Fin 4 → V} (hv : IsCyclicStrictConvexQuadrilateral v) :
+    quadrilateralCell v = convexHull ℝ (Set.range v) := by
+  refine (quadrilateralCell_subset_convexHull v).antisymm ?_
+  rcases hv with h | h
+  · exact convexHull_subset_quadrilateralCell (orientation := 1) one_ne_zero (by
+      intro i j hji hnext
+      simpa only [orientedEdgeSide, one_mul] using h i j hji hnext)
+  · exact convexHull_subset_quadrilateralCell (orientation := -1) (by norm_num) (by
+      intro i j hji hnext
+      simpa only [orientedEdgeSide, neg_mul, one_mul, neg_pos] using h i j hji hnext)
+
+private theorem isCompact_quadrilateralReferenceCell : IsCompact quadrilateralReferenceCell := by
+  unfold quadrilateralReferenceCell
+  rw [quadrilateralReferenceSquare_eq_pi]
+  exact (PiLp.homeomorph 2 (fun _ : Fin 2 => ℝ)).isCompact_preimage.mpr
+    (isCompact_univ_pi fun _ => isCompact_Icc)
+
+private theorem continuous_quadrilateralElementMap (v : Fin 4 → V) :
+    Continuous (quadrilateralElementMap v) :=
+  Differentiable.continuous (show Differentiable ℝ (quadrilateralElementMap v) from
+    fun x => (quadrilateralElementJacobian v x).differentiableAt)
+
+/-- The geometry map and its inverse are continuous between the closed
+reference square and the physical cell of a cyclic strictly convex quadrilateral. -/
+noncomputable def quadrilateralElementHomeomorph {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) :
+    quadrilateralReferenceCell ≃ₜ quadrilateralCell v := by
+  letI : CompactSpace quadrilateralReferenceCell :=
+    isCompact_iff_compactSpace.mp isCompact_quadrilateralReferenceCell
+  let f : quadrilateralReferenceCell → quadrilateralCell v :=
+    fun x => ⟨quadrilateralElementMap v x, ⟨x, x.property, rfl⟩⟩
+  have hcont : Continuous f :=
+    ((continuous_quadrilateralElementMap v).comp continuous_subtype_val).subtype_mk _
+  have hinj : Function.Injective f := fun x y h =>
+    Subtype.ext (quadrilateralMap_injOn_of_convex_vertices hv x.property y.property
+      (congrArg Subtype.val h))
+  have hsurj : Function.Surjective f := by
+    intro y
+    obtain ⟨x, hx, he⟩ := y.property
+    exact ⟨⟨x, hx⟩, Subtype.ext he⟩
+  exact (Equiv.ofBijective f ⟨hinj, hsurj⟩).toHomeomorphOfContinuousClosed hcont hcont.isClosedMap
+
+@[simp]
+theorem quadrilateralElementHomeomorph_apply {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) (x : quadrilateralReferenceCell) :
+    (quadrilateralElementHomeomorph hv x : V) = quadrilateralElementMap v x := rfl
+
+/-- Reference coordinates of a point in the closed physical cell, extended by
+zero off the cell. -/
+noncomputable def quadrilateralReferenceCoords {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) (y : V) : V := by
+  classical
+  exact if hy : y ∈ quadrilateralCell v then (quadrilateralElementHomeomorph hv).symm ⟨y, hy⟩
+    else 0
+
+theorem quadrilateralReferenceCoords_apply {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) {y : V} (hy : y ∈ quadrilateralCell v) :
+    quadrilateralReferenceCoords hv y = (quadrilateralElementHomeomorph hv).symm ⟨y, hy⟩ := by
+  rw [quadrilateralReferenceCoords, dite_eq_left hy]
+
+theorem quadrilateralReferenceCoords_leftInvOn {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) :
+    LeftInvOn (quadrilateralReferenceCoords hv) (quadrilateralElementMap v) quadrilateralReferenceCell := by
+  intro x hx
+  have hy : quadrilateralElementMap v x ∈ quadrilateralCell v := ⟨x, hx, rfl⟩
+  rw [quadrilateralReferenceCoords_apply hv hy]
+  have he : (⟨quadrilateralElementMap v x, hy⟩ : quadrilateralCell v) =
+      quadrilateralElementHomeomorph hv ⟨x, hx⟩ := Subtype.ext (by simp)
+  rw [he, Homeomorph.symm_apply_apply]
+
+theorem quadrilateralReferenceCoords_rightInvOn {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) :
+    RightInvOn (quadrilateralReferenceCoords hv) (quadrilateralElementMap v) (quadrilateralCell v) := by
+  intro y hy
+  rw [quadrilateralReferenceCoords_apply hv hy, ← quadrilateralElementHomeomorph_apply hv,
+    Homeomorph.apply_symm_apply]
+
+theorem continuousOn_quadrilateralReferenceCoords {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) :
+    ContinuousOn (quadrilateralReferenceCoords hv) (quadrilateralCell v) := by
+  rw [continuousOn_iff_continuous_domRestrict]
+  exact (continuous_subtype_val.comp (quadrilateralElementHomeomorph hv).symm.continuous).congr
+    (fun y => (quadrilateralReferenceCoords_apply hv y.property).symm)
+
+/-- **Equation (1.49)** of [elman2014finite]. Within the closed physical cell,
+the inverse coordinate map has differential given by the inverse of the
+transpose of the source Jacobian at the corresponding reference point. -/
+theorem quadrilateralReferenceCoords_hasFDerivWithinAt {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) {x : V} (hx : x ∈ quadrilateralReferenceCell) :
+    HasFDerivWithinAt (quadrilateralReferenceCoords hv)
+      ((quadrilateralJacobian v x)ᵀ)⁻¹.toEuclideanLin.toContinuousLinearMap
+      (quadrilateralCell v) (quadrilateralElementMap v x) := by
+  let y := quadrilateralElementMap v x
+  let g := quadrilateralReferenceCoords hv
+  let M := (quadrilateralJacobian v x)ᵀ
+  have hy : y ∈ quadrilateralCell v := ⟨x, hx, rfl⟩
+  have hg : ContinuousWithinAt g (quadrilateralCell v) y :=
+    continuousOn_quadrilateralReferenceCoords hv y hy
+  have ht : Filter.Tendsto g (𝓝[quadrilateralCell v] y) (𝓝[univ] (g y)) := by
+    simpa only [nhdsWithin_univ] using hg.tendsto
+  have hgy : g y = x := quadrilateralReferenceCoords_leftInvOn hv hx
+  have hforward : HasFDerivWithinAt (quadrilateralElementMap v) M.toEuclideanLin.toContinuousLinearMap
+      univ (g y) := by
+    rw [hgy]
+    exact (quadrilateralElementJacobian v x).hasFDerivWithinAt
+  have hcomp : quadrilateralElementMap v ∘ g =ᶠ[𝓝[quadrilateralCell v] y] id := by
+    filter_upwards [show ∀ᶠ z in 𝓝[quadrilateralCell v] y, z ∈ quadrilateralCell v
+      from self_mem_nhdsWithin] with z hz
+    exact quadrilateralReferenceCoords_rightInvOn hv hz
+  have hunit : IsUnit M := by
+    apply (Matrix.isUnit_iff_isUnit_det M).2
+    rw [Matrix.det_transpose]
+    exact isUnit_iff_ne_zero.mpr (quadrilateralJacobian_det_ne_zero_of_convex_vertices hv x hx)
+  have hleft : Function.LeftInverse M⁻¹.toEuclideanLin.toContinuousLinearMap
+      M.toEuclideanLin.toContinuousLinearMap := Matrix.toEuclideanLin_nonsing_inv_mul_apply hunit
+  simpa only [ContinuousLinearMap.comp_id] using
+    HasFDerivWithinAt.of_comp_of_leftInverse ht hforward (hasFDerivWithinAt_id y _)
+      hcomp hleft hy
+
 end BilinearInjectivity
+
+section NeumannEdgeQuadrature
+
+open EuclideanSpace MvPolynomial
+
+local notation "V" => FlowSpace 2
+local notation "P" => MvPolynomial (Fin 2) ℝ
+
+/-- Affine parametrization of a straight edge by the Gauss interval $[-1,1]$. -/
+noncomputable def affineEdgePoint (A B : V) (t : ℝ) : V :=
+  AffineMap.lineMap A B (1 / 2 + 1 / 2 * t)
+
+/-- The restriction of a planar polynomial to a straight edge, in the Gauss
+reference coordinate. -/
+noncomputable def affineEdgePolynomial (A B : V) (p : P) : Polynomial ℝ :=
+  LagrangeElement.lineRestrict p (fun i => (A i + B i) / 2) (fun i => (B i - A i) / 2)
+
+theorem affineEdgePolynomial_eval (A B : V) (p : P) (t : ℝ) :
+    (affineEdgePolynomial A B p).eval t = eval (WithLp.ofLp (affineEdgePoint A B t)) p := by
+  rw [affineEdgePolynomial, LagrangeElement.eval_lineRestrict]
+  apply congrArg (fun x : Fin 2 → ℝ => eval x p)
+  funext i
+  simp only [affineEdgePoint, AffineMap.lineMap_apply_module', PiLp.add_apply,
+    PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]
+  ring
+
+theorem affineEdgePolynomial_natDegree_le (A B : V) (p : P) :
+    (affineEdgePolynomial A B p).natDegree ≤ p.totalDegree :=
+  LagrangeElement.natDegree_lineRestrict_le p _ _
+
+/-- **Section 1.4.3** of [elman2014finite]. A Gauss rule exact through degree
+$r+k$ evaluates the Neumann load contributed by a straight edge when the
+flux and test trace pull back to polynomials of degrees at most $r$ and $k$.
+The arclength Jacobian on $[-1,1]$ is half the physical edge length. -/
+theorem affineEdgeNeumannQuadrature {m r k : ℕ} {w z : Fin m → ℝ}
+    (hQ : Quadrature.IsExactOnMeasure OrthogonalPolynomial.legendreMeasure w z (r + k))
+    (hz : ∀ i, z i ∈ Icc (-1 : ℝ) 1) (A B : V) {g φ : V → ℝ}
+    (hg : ContinuousOn g (segment ℝ A B)) (hφ : ContinuousOn φ (segment ℝ A B))
+    {f p : Polynomial ℝ} (hf : f.natDegree ≤ r) (hp : p.natDegree ≤ k)
+    (hfg : EqOn (g ∘ affineEdgePoint A B) f.eval (Icc (-1 : ℝ) 1))
+    (hpφ : EqOn (φ ∘ affineEdgePoint A B) p.eval (Icc (-1 : ℝ) 1)) :
+    (∫ x, g x * φ x ∂edgeMeasure A B) =
+      ‖B - A‖ / 2 * ∑ i, w i * (g (affineEdgePoint A B (z i)) * φ (affineEdgePoint A B (z i))) := by
+  have hcont : ContinuousOn (fun x => g x * φ x) (segment ℝ A B) := hg.mul hφ
+  rw [integral_edgeMeasure hcont]
+  have hchange := intervalIntegral.smul_integral_comp_add_mul (a := (-1 : ℝ)) (b := (1 : ℝ))
+    (fun t => g (AffineMap.lineMap A B t) * φ (AffineMap.lineMap A B t)) (1 / 2 : ℝ) (1 / 2 : ℝ)
+  rw [show (1 / 2 : ℝ) + 1 / 2 * (-1) = 0 by norm_num,
+    show (1 / 2 : ℝ) + 1 / 2 * 1 = 1 by norm_num, smul_eq_mul] at hchange
+  rw [← hchange, ← mul_assoc]
+  change (‖B - A‖ * (1 / 2)) * (∫ t in (-1 : ℝ)..1,
+      g (affineEdgePoint A B t) * φ (affineEdgePoint A B t)) = _
+  rw [one_div, ← div_eq_mul_inv ‖B - A‖ 2]
+  congr 1
+  have hpoly := hQ (f * p)
+    (Polynomial.degree_le_of_natDegree_le ((Polynomial.natDegree_mul_le).trans (add_le_add hf hp)))
+  rw [OrthogonalPolynomial.integral_legendreMeasure] at hpoly
+  calc
+    _ = ∫ t in (-1 : ℝ)..1, (f * p).eval t := by
+      apply intervalIntegral.integral_congr
+      rw [uIcc_of_le (by norm_num : (-1 : ℝ) ≤ 1)]
+      intro t ht
+      change g (affineEdgePoint A B t) * φ (affineEdgePoint A B t) = (f * p).eval t
+      rw [Polynomial.eval_mul]
+      exact congrArg₂ (· * ·) (hfg ht) (hpφ ht)
+    _ = _ := hpoly.symm.trans (Finset.sum_congr rfl fun i _ => by
+      rw [Polynomial.eval_mul]
+      exact congrArg (w i * ·) (congrArg₂ (· * ·) (hfg (hz i)).symm (hpφ (hz i)).symm))
+
+private theorem triangleAffine_affineEdgePoint (A B C P₀ P₁ : V) (t : ℝ) :
+    triangleAffine A B C (affineEdgePoint P₀ P₁ t) =
+      affineEdgePoint (triangleAffine A B C P₀) (triangleAffine A B C P₁) t := by
+  simp only [affineEdgePoint, AffineMap.lineMap_apply_module']
+  simpa only [add_comm] using triangleAffine_lineMap A B C P₀ P₁ (1 / 2 + 1 / 2 * t)
+
+/-- **Section 1.4.3** of [elman2014finite]. Restrict a polynomial test
+shape on an affine triangle to the edge selected by reference vertices
+$i$ and $j$. Its degree bound is inherited from the cell polynomial. -/
+theorem triangleNeumannQuadrature {m r k : ℕ} {w z : Fin m → ℝ}
+    (hQ : Quadrature.IsExactOnMeasure OrthogonalPolynomial.legendreMeasure w z (r + k))
+    (hz : ∀ a, z a ∈ Icc (-1 : ℝ) 1) (A B C : V)
+    (h : LinearIndependent ℝ ![B - A, C - A]) (i j : Fin 3)
+    {g : V → ℝ} {f : Polynomial ℝ} (hf : f.natDegree ≤ r)
+    {p : P} (hp : p.totalDegree ≤ k)
+    (hg : ContinuousOn g (segment ℝ (![A, B, C] i) (![A, B, C] j)))
+    (hfg : EqOn (g ∘ affineEdgePoint (![A, B, C] i) (![A, B, C] j)) f.eval (Icc (-1 : ℝ) 1)) :
+    let E₀ := ![A, B, C] i
+    let E₁ := ![A, B, C] j
+    (∫ x, g x * triangleMappedPolynomial A B C h p x ∂edgeMeasure E₀ E₁) =
+      ‖E₁ - E₀‖ / 2 * ∑ a, w a * (g (affineEdgePoint E₀ E₁ (z a)) *
+        (affineEdgePolynomial (referenceTriangleVertex i) (referenceTriangleVertex j) p).eval (z a)) := by
+  have hshape (t : ℝ) :
+      triangleMappedPolynomial A B C h p (affineEdgePoint (![A, B, C] i) (![A, B, C] j) t) =
+        (affineEdgePolynomial (referenceTriangleVertex i) (referenceTriangleVertex j) p).eval t := by
+    rw [← triangleAffine_referenceTriangleVertex A B C i, ← triangleAffine_referenceTriangleVertex A B C j,
+      ← triangleAffine_affineEdgePoint, affineEdgePolynomial_eval]
+    simpa only [Function.comp_apply, evalBasis_basisFun] using congrFun
+      (triangleMappedPolynomial_pullback A B C h p) (affineEdgePoint (referenceTriangleVertex i)
+        (referenceTriangleVertex j) t)
+  dsimp only
+  rw [affineEdgeNeumannQuadrature hQ hz _ _ hg
+    (triangleMappedPolynomial_differentiable A B C h p).continuous.continuousOn
+    hf ((affineEdgePolynomial_natDegree_le _ _ p).trans hp) hfg (fun t _ => hshape t)]
+  simp_rw [hshape]
+
+/-- The Gauss parametrization traverses the whole physical line segment. -/
+theorem affineEdgePoint_image (A B : V) :
+    affineEdgePoint A B '' Icc (-1 : ℝ) 1 = segment ℝ A B := by
+  rw [segment_eq_image_lineMap]
+  refine Subset.antisymm ?_ ?_
+  · rintro _ ⟨t, ht, rfl⟩
+    exact ⟨1 / 2 + 1 / 2 * t, ⟨by linarith [ht.1], by linarith [ht.2]⟩, rfl⟩
+  · rintro _ ⟨s, hs, rfl⟩
+    refine ⟨2 * s - 1, ⟨by linarith [hs.1], by linarith [hs.2]⟩, ?_⟩
+    rw [affineEdgePoint, show (1 / 2 : ℝ) + 1 / 2 * (2 * s - 1) = s by ring]
+
+private noncomputable def quadrilateralReferenceEdgePolynomial (i : Fin 4) :
+    Fin 2 → Polynomial ℝ :=
+  ![![Polynomial.X, Polynomial.C (-1)], ![Polynomial.C 1, Polynomial.X],
+    ![-Polynomial.X, Polynomial.C 1], ![Polynomial.C (-1), -Polynomial.X]] i
+
+private theorem quadrilateralReferenceEdgePolynomial_eval (i : Fin 4) (t : ℝ) :
+    (fun j => (quadrilateralReferenceEdgePolynomial i j).eval t) =
+      WithLp.ofLp (affineEdgePoint (quadrilateralReferenceVertex i)
+        (quadrilateralReferenceVertex (i + 1)) t) := by
+  funext j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [quadrilateralReferenceEdgePolynomial, affineEdgePoint,
+      quadrilateralReferenceVertex, quadrilateralVertexIndex, q1Axis,
+      AffineMap.lineMap_apply_module', PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply,
+      smul_eq_mul] <;> ring
+
+private theorem quadrilateralReferenceEdgePoint_mem (i : Fin 4) {t : ℝ}
+    (ht : t ∈ Icc (-1 : ℝ) 1) :
+    affineEdgePoint (quadrilateralReferenceVertex i) (quadrilateralReferenceVertex (i + 1)) t ∈
+      quadrilateralReferenceCell := by
+  have hn : -t ∈ Icc (-1 : ℝ) 1 := ⟨by linarith [ht.2], by linarith [ht.1]⟩
+  intro j
+  change (WithLp.ofLp (affineEdgePoint _ _ t) : Fin 2 → ℝ) j ∈ Icc (-1 : ℝ) 1
+  rw [← quadrilateralReferenceEdgePolynomial_eval]
+  fin_cases i <;> fin_cases j <;> norm_num [quadrilateralReferenceEdgePolynomial] <;>
+    first | exact ht | exact ⟨ht.2, by linarith [ht.1]⟩
+
+/-- Every cyclic edge of the bilinear element map is exactly the affine
+parametrization between the corresponding physical vertices. -/
+theorem quadrilateralElementMap_affineEdgePoint (v : Fin 4 → V) (i : Fin 4) (t : ℝ) :
+    quadrilateralElementMap v (affineEdgePoint (quadrilateralReferenceVertex i)
+      (quadrilateralReferenceVertex (i + 1)) t) = affineEdgePoint (v i) (v (i + 1)) t := by
+  rw [quadrilateralElementMap, ← quadrilateralReferenceEdgePolynomial_eval]
+  have he : (fun j => (quadrilateralReferenceEdgePolynomial i j).eval t) =
+      ![![t, -1], ![1, t], ![-t, 1], ![-1, -t]] i := by
+    funext j
+    fin_cases i <;> fin_cases j <;> norm_num [quadrilateralReferenceEdgePolynomial]
+  rw [he]
+  fin_cases i
+  · change quadrilateralMap v ![t, -1] = affineEdgePoint (v 0) (v 1) t
+    rw [quadrilateralMap_bottom]
+    rw [affineEdgePoint, AffineMap.lineMap_apply_module]
+    module
+  · change quadrilateralMap v ![1, t] = affineEdgePoint (v 1) (v 2) t
+    rw [quadrilateralMap_right]
+    rw [affineEdgePoint, AffineMap.lineMap_apply_module]
+    module
+  · change quadrilateralMap v ![-t, 1] = affineEdgePoint (v 2) (v 3) t
+    rw [quadrilateralMap_top]
+    rw [affineEdgePoint, AffineMap.lineMap_apply_module]
+    module
+  · change quadrilateralMap v ![-1, -t] = affineEdgePoint (v 3) (v 0) t
+    rw [quadrilateralMap_left]
+    rw [affineEdgePoint, AffineMap.lineMap_apply_module]
+    module
+
+private theorem quadrilateralEdge_subset_cell (v : Fin 4 → V) (i : Fin 4) :
+    segment ℝ (v i) (v (i + 1)) ⊆ quadrilateralCell v := by
+  rw [← affineEdgePoint_image]
+  rintro _ ⟨t, ht, rfl⟩
+  exact ⟨_, quadrilateralReferenceEdgePoint_mem i ht, quadrilateralElementMap_affineEdgePoint v i t⟩
+
+/-- A reference polynomial evaluated at the inverse coordinates on the physical cell. -/
+noncomputable def quadrilateralMappedPolynomial {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) (p : P) : V → ℝ :=
+  evalBasis (basisFun (Fin 2) ℝ).toBasis p ∘ quadrilateralReferenceCoords hv
+
+theorem quadrilateralMappedPolynomial_pullback {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) (p : P) {x : V} (hx : x ∈ quadrilateralReferenceCell) :
+    quadrilateralMappedPolynomial hv p (quadrilateralElementMap v x) = eval (WithLp.ofLp x) p := by
+  rw [quadrilateralMappedPolynomial, Function.comp_apply,
+    quadrilateralReferenceCoords_leftInvOn hv hx, evalBasis_basisFun]
+
+theorem continuousOn_quadrilateralMappedPolynomial {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) (p : P) :
+    ContinuousOn (quadrilateralMappedPolynomial hv p) (quadrilateralCell v) :=
+  (contDiff_evalBasis _ p).continuous.comp_continuousOn (continuousOn_quadrilateralReferenceCoords hv)
+
+private theorem quadrilateralTensorPolynomial_exists_edgeRestriction {k : ℕ}
+    {axis : Fin (k + 1) → ℝ} (haxis : Function.Injective axis)
+    (a : Fin 2 → Fin (k + 1)) (i : Fin 4) :
+    ∃ p : Polynomial ℝ, p.natDegree ≤ k ∧ ∀ t,
+      p.eval t = eval (WithLp.ofLp (affineEdgePoint (quadrilateralReferenceVertex i)
+        (quadrilateralReferenceVertex (i + 1)) t)) (quadrilateralTensorPolynomial axis a) := by
+  let b (j : Fin 2) := Lagrange.basis Finset.univ axis (a j)
+  let c := quadrilateralReferenceEdgePolynomial i
+  refine ⟨(b 0).comp (c 0) * (b 1).comp (c 1), ?_, ?_⟩
+  · have hb (j : Fin 2) : (b j).natDegree ≤ k := by
+      simpa [b] using le_of_eq (Lagrange.natDegree_basis haxis.injOn (Finset.mem_univ (a j)))
+    refine Polynomial.natDegree_mul_le.trans ((add_le_add Polynomial.natDegree_comp_le
+      Polynomial.natDegree_comp_le).trans ?_)
+    refine (add_le_add (Nat.mul_le_mul_right _ (hb 0)) (Nat.mul_le_mul_right _ (hb 1))).trans ?_
+    fin_cases i <;> simp [c, quadrilateralReferenceEdgePolynomial, Fin.isValue]
+  · intro t
+    rw [← quadrilateralReferenceEdgePolynomial_eval, eval_quadrilateralTensorPolynomial]
+    simp [b, c, Approximation.TensorLagrange.shape, Fin.prod_univ_two, Polynomial.eval_comp]
+
+/-- A tensor Lagrange shape on a cyclic strictly convex quadrilateral has
+a degree-$k$ polynomial trace on each straight edge. The same degree-$r+k$
+Gauss rule for flux times shape is exact even when the cell map is bilinear. -/
+theorem quadrilateralNeumannQuadrature {m r k : ℕ} {w z : Fin m → ℝ}
+    (hQ : Quadrature.IsExactOnMeasure OrthogonalPolynomial.legendreMeasure w z (r + k))
+    (hz : ∀ a, z a ∈ Icc (-1 : ℝ) 1) {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) (i : Fin 4)
+    {axis : Fin (k + 1) → ℝ} (haxis : Function.Injective axis) (a : Fin 2 → Fin (k + 1))
+    {g : V → ℝ} {f : Polynomial ℝ} (hf : f.natDegree ≤ r)
+    (hg : ContinuousOn g (segment ℝ (v i) (v (i + 1))))
+    (hfg : EqOn (g ∘ affineEdgePoint (v i) (v (i + 1))) f.eval (Icc (-1 : ℝ) 1)) :
+    let φ := quadrilateralMappedPolynomial hv (quadrilateralTensorPolynomial axis a)
+    let A := v i
+    let B := v (i + 1)
+    (∫ x, g x * φ x ∂edgeMeasure A B) =
+      ‖B - A‖ / 2 * ∑ j, w j * (g (affineEdgePoint A B (z j)) * φ (affineEdgePoint A B (z j))) := by
+  obtain ⟨p, hp, he⟩ := quadrilateralTensorPolynomial_exists_edgeRestriction haxis a i
+  refine affineEdgeNeumannQuadrature hQ hz _ _ hg
+    ((continuousOn_quadrilateralMappedPolynomial hv _).mono (quadrilateralEdge_subset_cell v i))
+    hf hp hfg ?_
+  intro t ht
+  change quadrilateralMappedPolynomial hv _ (affineEdgePoint (v i) (v (i + 1)) t) = _
+  rw [← quadrilateralElementMap_affineEdgePoint, quadrilateralMappedPolynomial_pullback hv _
+    (quadrilateralReferenceEdgePoint_mem i ht)]
+  exact (he t).symm
+
+end NeumannEdgeQuadrature
 
 end ElmanSilvesterWathen.Chapter01
