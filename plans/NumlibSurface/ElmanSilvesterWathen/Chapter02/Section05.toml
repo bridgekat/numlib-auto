@@ -222,16 +222,104 @@ id = 'theorem_2_15'
 source = 'elman2014finite, Theorem 2.15, (2.68), under scaled approximation and spectral hypotheses'
 
 [[node]]
+id = 'poissonLinear_coarseMass'
+source = 'elman2014finite, §2.5, auxiliary interval tensor mass transfer'
+
+[[node]]
+id = 'poissonSquareQ1Prolong'
+source = 'elman2014finite, §2.5, (2.42), dyadic bilinear transfer'
+
+[[node]]
+id = 'poissonSquareQ1CoarseMatrix'
+source = 'elman2014finite, §2.5, (2.48) and following paragraph, assembled square Galerkin identity'
+
+[[node]]
+id = 'poissonSquareQ1Stencil_posDef'
+source = 'elman2014finite, §1.6, (1.123), square stiffness positivity'
+
+[[node]]
+id = 'poissonSquareQ1Jacobi_spectral_interval'
+source = 'elman2014finite, §2.5.1, (2.55), uniform Jacobi spectrum'
+
+[[node]]
+id = 'poissonSquareLevelSize'
+source = 'elman2014finite, §2.5.2, uniform dyadic square hierarchy'
+
+[[node]]
+id = 'poissonSquareLevelSize_meshWidth'
+source = 'elman2014finite, §2.5.2, exact consecutive width ratio'
+
+[[node]]
+id = 'poissonSquareLevelMatrix'
+source = 'elman2014finite, §2.5.2, assembled square hierarchy'
+
+[[node]]
+id = 'poissonSquareLevelProlong'
+source = 'elman2014finite, §2.5.2, square hierarchy nodal transfer'
+
+[[node]]
+id = 'poissonSquareLevel_galerkin'
+source = 'elman2014finite, §2.5.2, Galerkin identities across levels'
+
+[[node]]
+id = 'poissonSquareLevel_damping_eq_diag'
+source = 'elman2014finite, §2.5.1, Proposition 2.12, common diagonal scaling'
+
+[[node]]
+id = 'poissonSquareQ1VCycle'
+source = 'elman2014finite, §2.5.2, Algorithm 2.7 on the dyadic square hierarchy'
+
+[[node]]
+id = 'theorem_2_15_uniformSquareQ1'
+source = 'elman2014finite, Theorem 2.15, uniform square under (2.54)'
+
+[[node]]
+id = 'poissonSquareQ1AssembledMass'
+source = 'elman2014finite, §2.5.1, Lemma 2.8, square mass assembly'
+
+[[node]]
+id = 'poissonSquareQ1AssembledMass_eq'
+source = 'elman2014finite, §2.5.1, Lemma 2.8, tensor square mass scaling'
+
+[[node]]
+id = 'poissonSquareQ1AssembledMass_lower'
+source = 'elman2014finite, §2.5.1, Lemma 2.8, square lower mass bound'
+
+[[node]]
+id = 'poissonGalerkinGradientEstimate_q1_of_admissible_interpolant'
+source = 'elman2014finite, Theorems 1.19 and 2.9, homogeneous square gradient estimate'
+
+[[node]]
+id = 'poissonSquareLevelWidth'
+source = 'elman2014finite, §2.5.2, square mesh width'
+
+[[node]]
+id = 'poissonSquareQ1Approximation_of_physicalBases'
+source = 'elman2014finite, Theorem 2.9, (2.54), physical-basis bridge'
+
+[[node]]
+id = 'poissonSquareQ1Approximation_uniform'
+kind = 'theorem'
+desc = '''
+Construct the canonical conforming homogeneous square Q₁ spaces on the physical
+dyadic mesh and identify their stiffness, mass and basis inclusion with the
+explicit matrices. Verify the admissible homogeneous nodal interpolant on every
+level and give the square-domain continuous H² regularity estimate. Then use the
+physical-basis bridge to prove (2.54) for the fixed explicit matrix family.
+'''
+deps = ["_root_.ElmanSilvesterWathen.Chapter01.uniformSquareQ1Spectrum_geometric", "poissonGalerkinGradientEstimate_q1_of_admissible_interpolant", "poissonSquareQ1Approximation_of_physicalBases"]
+source = 'elman2014finite, Theorem 2.9, (2.54), physical dyadic square'
+
+[[node]]
 id = 'theorem_2_15_geometric'
 kind = 'theorem'
 desc = '''
-Instantiate the algebraic V-cycle estimate for the source's nested quasi-uniform,
-shape-regular low-order Poisson hierarchy in two and three dimensions. Establish
-the physical inclusion transfers and common scaled approximation, Jacobi
-parameter and spectral bounds for the selected stable damping on the assembled
-hierarchy.
+Complete the source specialization for the physical square via the uniform
+approximation property. Establish the other physical quasi-uniform low-order
+Poisson hierarchy instances in two and three dimensions, including their
+transfer, scaled approximation and Jacobi spectral bounds.
 '''
-deps = ["theorem_2_15", "theorem_2_9", "poissonApproximationProperty_threeDimensional", "corollary_2_11"]
+deps = ["theorem_2_15_uniformSquareQ1", "poissonSquareQ1Approximation_uniform", "poissonApproximationProperty_threeDimensional"]
 source = 'elman2014finite, Theorem 2.15, geometric hypotheses'
 
 [[node]]

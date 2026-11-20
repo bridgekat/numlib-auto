@@ -60,6 +60,12 @@ and inverse-defect formulas [elman2014finite].
 * Theorem 2.15, `ElmanSilvesterWathen.Chapter02.theorem_2_15`: paired damped Jacobi
   sweeps give the level-independent factor $K/(K+k)$ under uniform spectral,
   parameter, and approximation bounds.
+* The square-grid specialization
+  `ElmanSilvesterWathen.Chapter02.theorem_2_15_uniformSquareQ1` uses the actual
+  dyadic bilinear transfer, scalar damping denominator $3$, and level-independent
+  spectral enclosure. It assumes the approximation property (2.54).
+  The square mass lower bound and the conforming-basis bridge reduce that
+  property to the uniform gradient estimate and continuous $H^2$ regularity.
 * Lemmas 2.8 and 2.13, `ElmanSilvesterWathen.Chapter02.lemma_2_8` and
   `ElmanSilvesterWathen.Chapter02.lemma_2_13`: the lower mass bound controls the volume
   norm of a finite element source through its load vector.
@@ -97,11 +103,12 @@ and inverse-defect formulas [elman2014finite].
 
 ## Not formalized
 
-* The conforming $Q_1$ specialization and the three-dimensional mesh estimates
-  needed to instantiate (2.58) remain open. The concrete P₁ refinement theorem,
-  the remaining geometric mass bounds, the instantiation of the W- and V-cycle
-  estimates on concrete hierarchies, and the full multigrid work and accuracy
-  estimates also remain open.
+* For the physical square hierarchy, construct the conforming nodal bases,
+  identify the stiffness, mass and inclusion with their explicit matrices, and
+  supply the homogeneous interpolant and continuous $H^2$ regularity. Other
+  physical W- and V-cycle instances, the concrete P₁ refinement theorem,
+  the mesh estimates for (2.58), and the full multigrid work and accuracy
+  estimates remain open.
 * The geometric realization of the uniform square nodal basis and the
   condition-number expansion in (1.125) remain open, as do the Neumann transfer
   kernel in (2.50) and the three-dimensional stencil.
@@ -3212,6 +3219,403 @@ theorem theorem_2_15 {Grid : ℕ → Type*}
 end JacobiEnergyLoss
 
 
+
+/-! ### The uniform square-grid V-cycle -/
+
+section SquareVCycle
+
+open Multigrid
+
+local notation "L" => Matrix.toEuclideanLin
+
+private theorem square_mulVecLin_eq_of_sine {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℝ}
+    (h : ∀ i, A *ᵥ sineVec n i = B *ᵥ sineVec n i) : A = B := by
+  apply (Matrix.toLin' : Matrix (Fin n) (Fin n) ℝ ≃ₗ[ℝ] _).injective
+  apply (poissonSineBasis n).ext
+  intro i
+  rw [poissonSineBasis_apply, Matrix.toLin'_apply, Matrix.toLin'_apply]
+  exact h i
+
+private theorem poissonLinearInterpolation_gram (m : ℕ) :
+    (linearInterpolation m)ᵀ * linearInterpolation m =
+      symmTridiagonalToeplitz m (1 / 4) (3 / 2) := by
+  apply square_mulVecLin_eq_of_sine
+  intro i
+  have hP : (linearInterpolation m)ᵀ = (2 : ℝ) • fullWeighting m := by
+    rw [fullWeighting, smul_smul]
+    norm_num
+  rw [← mulVec_mulVec, hP, smul_mulVec, linearInterpolation_mulVec_sineVec, mulVec_sub,
+    mulVec_smul, mulVec_smul, fullWeighting_mulVec_sineVec,
+    fullWeighting_mulVec_sineVec_aliasIndex, smul_smul, smul_smul, ← sub_smul, smul_smul,
+    symmTridiagonalToeplitz_mulVec_sineVec]
+  congr 1
+  have hangle : ((((i : ℕ) : ℝ) + 1) * Real.pi / ((m : ℝ) + 1)) = 2 * modeAngle m i := by
+    unfold modeAngle
+    field_simp
+  rw [hangle, Real.cos_two_mul]
+  have hs := Real.sin_sq_add_cos_sq (modeAngle m i / 2)
+  have hc : Real.cos (modeAngle m i) =
+      2 * Real.cos (modeAngle m i / 2) ^ 2 - 1 := by
+    conv_lhs => rw [show modeAngle m i = 2 * (modeAngle m i / 2) by ring]
+    rw [Real.cos_two_mul]
+  rw [hc]
+  nlinarith only [congrArg (fun x : ℝ => x ^ 2) hs,
+    congrArg (fun x : ℝ => x * Real.cos (modeAngle m i / 2) ^ 2) hs, hs]
+
+private theorem poissonSquareAxisMass_eq (n : ℕ) :
+    symmTridiagonalToeplitz n (1 / 6) (2 / 3) =
+      (1 : Matrix (Fin n) (Fin n) ℝ) -
+        (1 / 6 : ℝ) • symmTridiagonalToeplitz n (-1) 2 := by
+  ext i j
+  simp only [symmTridiagonalToeplitz_apply, Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply,
+    smul_eq_mul]
+  split_ifs <;> norm_num
+
+/-- Galerkin transfer of the normalized interval $Q_1$ mass from the refined
+grid with $2m+1$ interior nodes to the grid with $m$ interior nodes. The factor
+of two is the change in physical mesh spacing. -/
+theorem poissonLinear_coarseMass (m : ℕ) :
+    poissonCoarseMatrix (symmTridiagonalToeplitz (2 * m + 1) (1 / 6) (2 / 3))
+      (linearInterpolation m) =
+      (2 : ℝ) • symmTridiagonalToeplitz m (1 / 6) (2 / 3) := by
+  have hK := poissonLinear_coarseStencil m
+  rw [poissonCoarseMatrix] at hK
+  rw [poissonSquareAxisMass_eq (2 * m + 1), poissonCoarseMatrix,
+    Matrix.mul_sub, Matrix.mul_one, Matrix.mul_smul, Matrix.sub_mul, Matrix.smul_mul,
+    poissonLinearInterpolation_gram, hK, smul_smul]
+  ext i j
+  simp only [symmTridiagonalToeplitz_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
+  split_ifs <;> norm_num
+
+/-- Bilinear prolongation from the interior nodes of a square grid with
+$m+1$ cells per axis to that grid after halving the cell side lengths. -/
+noncomputable def poissonSquareQ1Prolong (m : ℕ) :
+    Matrix (Fin (2 * m + 1) × Fin (2 * m + 1)) (Fin m × Fin m) ℝ :=
+  linearInterpolation m ⊗ₖ linearInterpolation m
+
+/-- The exact stiffness Galerkin identity for the nested square $Q_1$ stencil.
+The mass factor of two cancels the stiffness factor of one half in each tensor. -/
+theorem poissonSquareQ1CoarseMatrix (m : ℕ) :
+    poissonCoarseMatrix (poissonSquareQ1Stencil (2 * m + 1)) (poissonSquareQ1Prolong m) =
+      poissonSquareQ1Stencil m := by
+  have hK := poissonLinear_coarseStencil m
+  have hM := poissonLinear_coarseMass m
+  unfold poissonCoarseMatrix at hK hM ⊢
+  simp only [poissonSquareQ1Prolong, poissonSquareQ1Stencil, Matrix.mul_add, Matrix.add_mul,
+    ← Matrix.kroneckerMap_transpose, ← mul_kronecker_mul, hK, hM, smul_kronecker, kronecker_smul,
+    smul_smul]
+  norm_num
+
+/-- The homogeneous square $Q_1$ stiffness is positive definite. -/
+theorem poissonSquareQ1Stencil_posDef (n : ℕ) : (poissonSquareQ1Stencil n).PosDef := by
+  have hK := posDef_symmTridiagonalToeplitz_neg_one_two n
+  have hM : (symmTridiagonalToeplitz n (1 / 6 : ℝ) (2 / 3)).PosDef :=
+    posDef_symmTridiagonalToeplitz n (by norm_num)
+  exact (hK.kronecker hM).add (hM.kronecker hK)
+
+private theorem hasEigenvalue_mulVecLin_iff_euclidean {I : Type*} [Fintype I] [DecidableEq I]
+    (A : Matrix I I ℝ) (t : ℝ) :
+    Module.End.HasEigenvalue A.mulVecLin t ↔ Module.End.HasEigenvalue (L A) t := by
+  rw [Matrix.hasEigenvalue_toEuclideanLin_iff, Module.End.hasEigenvalue_iff_mem_spectrum]
+  change t ∈ spectrum ℝ A.toLin' ↔ t ∈ spectrum ℝ A
+  rw [Matrix.spectrum_toLin']
+
+private theorem poissonSquareQ1Eigenvalue_range (n : ℕ) (i : Fin n × Fin n) :
+    poissonSquareQ1Eigenvalue n i ∈ Set.Ioc 0 4 := by
+  constructor
+  · have he : Module.End.HasEigenvalue (L (poissonSquareQ1Stencil n))
+        (poissonSquareQ1Eigenvalue n i) :=
+      (hasEigenvalue_mulVecLin_iff_euclidean _ _).mp
+        ((poissonSquareQ1_hasEigenvalue_iff _ _).mpr ⟨i, rfl⟩)
+    have hA := (poissonSquareQ1Stencil_posDef n).isSymmetricCoercive_toEuclideanLin
+    exact hA.re_pos_of_hasEigenvalue he
+  · cases n with
+    | zero => exact Fin.elim0 i.1
+    | succ m =>
+      have h := (poissonSquareQ1Eigenvalue_extrema m).2.2.2 i
+      have h₁ := Real.cos_le_one (Real.pi / ((m : ℝ) + 2))
+      have h₂ := Real.neg_one_le_cos (Real.pi / ((m : ℝ) + 2))
+      have hsq : Real.cos (Real.pi / ((m : ℝ) + 2)) ^ 2 ≤ 1 := by
+        nlinarith [mul_nonneg (sub_nonneg.mpr h₁)
+          (show 0 ≤ 1 + Real.cos (Real.pi / ((m : ℝ) + 2)) by linarith)]
+      exact h.2.trans (by linarith)
+
+/-- The denominator $3$ for damped Jacobi equals $9/8$ times the scalar
+diagonal. Every smoothing eigenvalue lies in $[-1/3,1)$, uniformly in level. -/
+theorem poissonSquareQ1Jacobi_spectral_interval (n : ℕ) (t : ℝ)
+    (ht : Module.End.HasEigenvalue (L (1 - (3 : ℝ)⁻¹ • poissonSquareQ1Stencil n)) t) :
+    t ∈ Set.Ico (-(1 / 3 : ℝ)) 1 := by
+  obtain ⟨i, rfl⟩ := (poissonSquareJacobi_hasEigenvalue_iff n 3 t).mp
+    ((hasEigenvalue_mulVecLin_iff_euclidean _ _).mpr ht)
+  obtain ⟨hlo, hhi⟩ := poissonSquareQ1Eigenvalue_range n i
+  constructor <;> linarith
+
+end SquareVCycle
+
+section SquareVCycle
+
+open Multigrid
+
+local notation "L" => Matrix.toEuclideanLin
+
+/-- The number of interior vertices on one axis of a square Dirichlet grid.
+The coarsest grid has `m + 1` interior vertices and refinement doubles the
+number of cells on each axis. -/
+def poissonSquareLevelSize (m : ℕ) : ℕ → ℕ
+  | 0 => m + 1
+  | l + 1 => 2 * poissonSquareLevelSize m l + 1
+
+/-- Interior vertex pairs at a level of the uniform square hierarchy. -/
+abbrev poissonSquareLevel (m l : ℕ) :=
+  Fin (poissonSquareLevelSize m l) × Fin (poissonSquareLevelSize m l)
+
+/-- For a square of side `s`, the uniform cell side length halves at refinement. -/
+theorem poissonSquareLevelSize_meshWidth (m l : ℕ) (s : ℝ) :
+    s / ((poissonSquareLevelSize m (l + 1) : ℝ) + 1) =
+      (s / ((poissonSquareLevelSize m l : ℝ) + 1)) / 2 := by
+  simp only [poissonSquareLevelSize, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one]
+  have he : 2 * (poissonSquareLevelSize m l : ℝ) + 1 + 1 =
+      2 * ((poissonSquareLevelSize m l : ℝ) + 1) := by ring
+  rw [he, mul_comm, div_mul_eq_div_div]
+
+/-- The explicitly assembled interior stiffness at a level of the square hierarchy. -/
+noncomputable def poissonSquareLevelMatrix (m l : ℕ) :
+    Matrix (poissonSquareLevel m l) (poissonSquareLevel m l) ℝ :=
+  poissonSquareQ1AssembledStiffness (poissonSquareLevelSize m l)
+
+/-- Bilinear nodal prolongation between consecutive square-grid levels. -/
+noncomputable def poissonSquareLevelProlong (m l : ℕ) :
+    Matrix (poissonSquareLevel m (l + 1)) (poissonSquareLevel m l) ℝ :=
+  poissonSquareQ1Prolong (poissonSquareLevelSize m l)
+
+/-- The coarse matrix assembled on the coarser square grid is the exact
+Galerkin matrix of the finer assembled grid and the bilinear prolongation. -/
+theorem poissonSquareLevel_galerkin (m l : ℕ) :
+    poissonSquareLevelMatrix m l =
+      poissonCoarseMatrix (poissonSquareLevelMatrix m (l + 1)) (poissonSquareLevelProlong m l) := by
+  simp only [poissonSquareLevelMatrix, poissonSquareLevelProlong,
+    poissonSquareQ1AssembledStiffness_eq]
+  exact (poissonSquareQ1CoarseMatrix (poissonSquareLevelSize m l)).symm
+
+/-- The common Jacobi denominator is $9/8$ times the scalar diagonal at each level. -/
+theorem poissonSquareLevel_damping_eq_diag (m l : ℕ) (i : poissonSquareLevel m l) :
+    (3 : ℝ) = (9 / 8) * poissonSquareLevelMatrix m l i i := by
+  rw [poissonSquareLevelMatrix, poissonSquareQ1AssembledStiffness_eq]
+  exact poissonSquareQ1Stencil_optimalDamping_eq_diag _ i
+
+/-- Algorithm 2.7 on the assembled uniform square hierarchy, with `k`
+Jacobi sweeps on either side, transpose restriction, and exact coarsest solve. -/
+noncomputable def poissonSquareQ1VCycle (m k l : ℕ) :
+    Module.End ℝ (EuclideanSpace ℝ (poissonSquareLevel m l)) :=
+  algorithm_2_7 (fun i => L (poissonSquareLevelMatrix m i))
+    (fun i => L ((3 : ℝ)⁻¹ • (1 : Matrix (poissonSquareLevel m i) (poissonSquareLevel m i) ℝ)))
+    (fun i => L ((3 : ℝ)⁻¹ • (1 : Matrix (poissonSquareLevel m i) (poissonSquareLevel m i) ℝ)))
+    (fun i => poissonEuclideanTransfer (poissonSquareLevelProlong m i)) k k
+    (L (poissonSquareLevelMatrix m 0)⁻¹) l
+
+/-- **Theorem 2.15, equation (2.68)** of [elman2014finite], on the explicitly
+assembled nested square $Q_1$ hierarchy. The only uniform approximation input
+is (2.54), with scale one in two dimensions. The stiffness, transfer and
+Jacobi bounds are verified for the actual matrices. -/
+theorem theorem_2_15_uniformSquareQ1 (m : ℕ) {C : ℝ}
+    (ha : poissonApproximationProperty (fun l => poissonSquareLevelMatrix m (l + 1))
+      (poissonSquareLevelProlong m) (fun _ => 1) C)
+    (k : ℕ) (hk : 0 < k) (l : ℕ)
+    (u x b : EuclideanSpace ℝ (poissonSquareLevel m l))
+    (hu : L (poissonSquareLevelMatrix m l) u = b) :
+    let A := L (poissonSquareLevelMatrix m l)
+    let K := 3 * C ^ 2
+    energyNorm A (u - residualCorrection A (poissonSquareQ1VCycle m k l) b x) ≤
+      K / (K + (k : ℝ)) * energyNorm A (u - x) ∧ K / (K + (k : ℝ)) < 1 := by
+  let A := poissonSquareLevelMatrix m
+  have hA (i : ℕ) : (A i).PosDef := by
+    change (poissonSquareLevelMatrix m i).PosDef
+    rw [poissonSquareLevelMatrix, poissonSquareQ1AssembledStiffness_eq]
+    exact poissonSquareQ1Stencil_posDef _
+  have hs (i : ℕ) (t : ℝ)
+      (ht : Module.End.HasEigenvalue (L (1 - (3 : ℝ)⁻¹ • A i)) t) :
+      t ∈ Set.Icc (-(1 / 3 : ℝ)) 1 := by
+    change Module.End.HasEigenvalue (L (1 - (3 : ℝ)⁻¹ • poissonSquareLevelMatrix m i)) t at ht
+    rw [poissonSquareLevelMatrix, poissonSquareQ1AssembledStiffness_eq] at ht
+    exact Set.Ico_subset_Icc_self (poissonSquareQ1Jacobi_spectral_interval _ _ ht)
+  have h := theorem_2_15 A (poissonSquareLevelProlong m) (fun _ => 3) (fun _ => 1) hA
+    (poissonSquareLevel_galerkin m) (fun _ => by norm_num) (fun _ => by norm_num)
+    (Θ := 3) (σ := 1 / 3) (by norm_num) (by norm_num) (by norm_num)
+    (fun _ => by norm_num) hs ha k hk l (u - x)
+  have hd : poissonJacobiLossConstant (1 / 3) = 1 := by norm_num [poissonJacobiLossConstant]
+  simp only [hd, mul_one] at h
+  dsimp only
+  rw [residualCorrection_error _ _ hu x]
+  have hk' : 0 < (k : ℝ) := by exact_mod_cast hk
+  exact ⟨h, (div_lt_one (by positivity)).2 (lt_add_of_pos_right _ hk')⟩
+
+end SquareVCycle
+
+section SquareMass
+
+local notation "L" => Matrix.toEuclideanLin
+
+/-- The interior mass from the same four-corner cell scatter, with physical
+cell area $h^2$ factored out. -/
+noncomputable def poissonSquareQ1AssembledMass (n : ℕ) (h : ℝ) :
+    Matrix (Fin n × Fin n) (Fin n × Fin n) ℝ :=
+  h ^ 2 • ∑ c : Fin (n + 1) × Fin (n + 1),
+    let S := poissonInteriorAxisScatter n c.1 ⊗ₖ poissonInteriorAxisScatter n c.2
+    let M := symmTridiagonalToeplitz 2 (1 / 6 : ℝ) (1 / 3)
+    S * (M ⊗ₖ M) * Sᵀ
+
+/-- The assembled mass factors into the two normalized interval masses. -/
+theorem poissonSquareQ1AssembledMass_eq (n : ℕ) (h : ℝ) :
+    let M := symmTridiagonalToeplitz n (1 / 6 : ℝ) (2 / 3)
+    poissonSquareQ1AssembledMass n h = h ^ 2 • (M ⊗ₖ M) := by
+  simp only [poissonSquareQ1AssembledMass, poissonSquareQ1Assemble_tensor,
+    poissonAxisScatter_toeplitz]
+  norm_num
+
+/-- The explicit square mass has the uniform lower bound $h^2/9$ in the
+coefficient norm. This gives the mass scaling used in Lemma 2.8. -/
+theorem poissonSquareQ1AssembledMass_lower (n : ℕ) (h : ℝ) (a : Fin n × Fin n → ℝ) :
+    (1 / 9 : ℝ) * h ^ 2 * ‖(WithLp.toLp 2 a : EuclideanSpace ℝ (Fin n × Fin n))‖ ^ 2 ≤
+      a ⬝ᵥ (poissonSquareQ1AssembledMass n h *ᵥ a) := by
+  let M := symmTridiagonalToeplitz n (1 / 6 : ℝ) (2 / 3)
+  let N := M ⊗ₖ M
+  let α (i : Fin n) := (2 / 3 : ℝ) + 2 * (1 / 6) * poissonSineCos i
+  have hM : M.PosDef := posDef_symmTridiagonalToeplitz n (by norm_num)
+  have hs : (L N).IsSymmetric := (hM.kronecker hM).isSymmetricCoercive_toEuclideanLin.isSymmetric
+  have he (i : Fin n × Fin n) : N.mulVecLin (poissonSquareSineBasis n i) =
+      (α i.1 * α i.2) • poissonSquareSineBasis n i := by
+    simp only [poissonSquareSineBasis_apply, poissonSquareSineMode, Matrix.mulVecLin_apply, N,
+      kronecker_mulVec, M, symmTridiagonalToeplitz_mulVec_sineVec,
+      kroneckerVec_smul_left, kroneckerVec_smul_right, smul_smul, α, poissonSineCos]
+    rw [mul_comm]
+  have hco : (L N).IsCoerciveWith (1 / 9) := by
+    apply (hs.isCoerciveWith_iff_forall_hasEigenvalue _).2
+    intro t ht
+    obtain ⟨i, rfl⟩ := (hasEigenvalue_iff_of_eigenbasis
+      (poissonSquareSineBasis n) N.mulVecLin (fun i => α i.1 * α i.2) he t).mp
+      ((hasEigenvalue_mulVecLin_iff_euclidean N t).mpr ht)
+    have hb (j : Fin n) : (1 / 3 : ℝ) ≤ α j := by
+      dsimp [α, poissonSineCos]
+      linarith [Real.neg_one_le_cos ((((j : ℕ) : ℝ) + 1) * Real.pi / ((n : ℝ) + 1))]
+    have hv := mul_le_mul (hb i.1) (hb i.2) (by norm_num)
+      ((show (0 : ℝ) ≤ 1 / 3 by norm_num).trans (hb i.1))
+    simpa only [RCLike.re_to_real] using (show (1 / 9 : ℝ) ≤ α i.1 * α i.2 from by linarith)
+  have hb := hco (WithLp.toLp 2 a)
+  rw [← Matrix.toQuadraticForm'_ofLp] at hb
+  have hq : (1 / 9 : ℝ) * ‖(WithLp.toLp 2 a : EuclideanSpace ℝ (Fin n × Fin n))‖ ^ 2 ≤
+      a ⬝ᵥ (N *ᵥ a) := by
+    simpa only [WithLp.ofLp_toLp, Matrix.toQuadraticForm', LinearMap.BilinMap.toQuadraticMap_apply,
+      Matrix.toLinearMap₂'_apply'] using hb
+  rw [poissonSquareQ1AssembledMass_eq, smul_mulVec, dotProduct_smul]
+  convert mul_le_mul_of_nonneg_left hq (sq_nonneg h) using 1
+  ring
+
+end SquareMass
+
+section SquareGradientEstimate
+
+open Chapter01 MeasureTheory SobolevMultiIndex TopologicalSpace
+
+local notation "H₁[" T "]" => SobolevEuclidean 2 1 2 T
+local notation "H₂[" T "]" => SobolevEuclidean 2 2 2 T
+
+/-- The Chapter 1 rectangle interpolation bound supplies the mesh-uniform
+homogeneous Galerkin estimate once the cellwise interpolant is realized in the
+conforming free space. The aspect bound is one on squares. -/
+theorem poissonGalerkinGradientEstimate_q1_of_admissible_interpolant :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Opens (FlowSpace 2)} {I : Type*} [Fintype I]
+      {σD σN : Measure (FlowSpace 2)}
+      (traceD : H₁[Ω] →L[ℝ] Lp ℝ 2 σD) (traceN : H₁[Ω] →L[ℝ] Lp ℝ 2 σN)
+      (mesh : PoissonRectanglePartition Ω I) (V : Submodule ℝ H₁[Ω]) (h : ℝ),
+      0 ≤ h → V ≤ traceD.ker →
+      (∀ i, (mesh.cells i).aspect ≤ 1) → (∀ i, (mesh.cells i).size ≤ h) →
+      (∀ f : poissonL2 Ω, ∀ u : H₂[Ω],
+        isWeakPoissonSolution Ω traceD traceN 0 0 f (poissonH2InEnergy u) →
+        ∃ v : FlowSpace 2 → ℝ, fn u =ᵐ[volume.restrict (Ω : Set (FlowSpace 2))] v ∧
+          ContinuousOn v (closure (Ω : Set (FlowSpace 2))) ∧
+          ∃ iv : V, ∀ i, fn (iv : H₁[Ω]) =ᵐ[volume.restrict
+            ((mesh.cells i).cell : Set (FlowSpace 2))] (mesh.cells i).interpolate v) →
+      poissonGalerkinGradientEstimate traceD traceN V h C := by
+  obtain ⟨C, hC, hrate⟩ := theorem_1_19_of_admissible_interpolant
+  refine ⟨C, hC, fun {Ω I} _ {σD σN} traceD traceN mesh V h hh hV ha hs hi f u uh hu hg => ?_⟩
+  obtain ⟨v, huRep, hv, iv, hiv⟩ := hi f u hu
+  have hi' : (iv : H₁[Ω]) ∈ poissonDiscreteSpaces V 0 := by
+    simp [poissonDiscreteSpaces]
+  have he := hrate mesh u v huRep hv iv hiv 1 h zero_le_one hh ha hs hV hi' hu hg
+  have hHess : Real.sqrt (poissonHessianSq u) ≤ ‖u‖ := by
+    apply (sq_le_sq₀ (Real.sqrt_nonneg _) (norm_nonneg _)).1
+    have hn : 0 ≤ poissonHessianSq u := Finset.sum_nonneg fun _ _ => sq_nonneg _
+    rw [Real.sq_sqrt hn, definition_1_8]
+    exact le_add_of_nonneg_left (sq_nonneg _)
+  change gradNorm (poissonH2ToH1 u - uh) ≤ _
+  simpa only [mul_one] using he.trans (mul_le_mul_of_nonneg_left hHess
+    (mul_nonneg (mul_nonneg hC zero_le_one) hh))
+
+end SquareGradientEstimate
+
+section SquarePhysicalApproximation
+
+open Chapter01 MeasureTheory SobolevMultiIndex TopologicalSpace
+
+local notation "H₁[" T "]" => SobolevEuclidean 2 1 2 T
+local notation "H₂[" T "]" => SobolevEuclidean 2 2 2 T
+
+/-- The physical cell width for a square of side length `s`. -/
+noncomputable def poissonSquareLevelWidth (m l : ℕ) (s : ℝ) : ℝ :=
+  s / ((poissonSquareLevelSize m l : ℝ) + 1)
+
+/-- For conforming bases realizing the assembled square matrices and the
+bilinear transfer, the uniform first-order Galerkin gradient estimate and
+continuous $H^2$ regularity imply the square approximation property (2.54).
+The fine mass bound and the exact ratio of consecutive widths are proved. -/
+theorem poissonSquareQ1Approximation_of_physicalBases
+    {Ω : Opens (FlowSpace 2)} {σD σN : Measure (FlowSpace 2)}
+    (m : ℕ) {s C₁ CΩ : ℝ} (hs : 0 < s) (hC₁ : 0 ≤ C₁) (hCΩ : 0 < CΩ)
+    (traceD : H₁[Ω] →L[ℝ] Lp ℝ 2 σD) (traceN : H₁[Ω] →L[ℝ] Lp ℝ 2 σN)
+    {V : ℕ → Submodule ℝ H₁[Ω]}
+    (basis : ∀ l, Module.Basis (poissonSquareLevel m l) ℝ (V l))
+    (inc : ∀ l, V l ≤ V (l + 1))
+    (hA : ∀ l, poissonStiffness (basis l) = poissonSquareLevelMatrix m l)
+    (hM : ∀ l, poissonMassMatrix (basis l) =
+      poissonSquareQ1AssembledMass (poissonSquareLevelSize m l) (poissonSquareLevelWidth m l s))
+    (hP : ∀ l, poissonBasisProlongation (basis l) (basis (l + 1))
+      (Submodule.inclusion (inc l)) = poissonSquareLevelProlong m l)
+    (hreg : ∀ f : poissonL2 Ω, ∃ u : H₂[Ω],
+      isWeakPoissonSolution Ω traceD traceN 0 0 f (poissonH2InEnergy u) ∧ ‖u‖ ≤ CΩ * ‖f‖)
+    (hgrad : ∀ l, poissonGalerkinGradientEstimate traceD traceN (V l)
+      (poissonSquareLevelWidth m l s) C₁) :
+    poissonApproximationProperty (fun l => poissonSquareLevelMatrix m (l + 1))
+      (poissonSquareLevelProlong m) (fun _ => 1) (9 * C₁ * CΩ) := by
+  let h := fun l => poissonSquareLevelWidth m (l + 1) s
+  have hh (l : ℕ) : 0 < h l := by
+    unfold h poissonSquareLevelWidth
+    positivity
+  have hpos (l : ℕ) : (poissonStiffness (basis (l + 1))).PosDef := by
+    rw [hA, poissonSquareLevelMatrix, poissonSquareQ1AssembledStiffness_eq]
+    exact poissonSquareQ1Stencil_posDef _
+  have hcoarse (l : ℕ) : poissonGalerkinGradientEstimate traceD traceN (V l) (2 * h l) C₁ := by
+    have hn : h l = poissonSquareLevelWidth m l s / 2 := poissonSquareLevelSize_meshWidth m l s
+    have he : 2 * h l = poissonSquareLevelWidth m l s := by linarith only [hn]
+    rw [he]
+    exact hgrad l
+  have hmass (l : ℕ) (a : poissonSquareLevel m (l + 1) → ℝ) :
+      (1 / 9 : ℝ) * (h l) ^ 2 * ‖(WithLp.toLp 2 a :
+        EuclideanSpace ℝ (poissonSquareLevel m (l + 1)))‖ ^ 2 ≤
+        a ⬝ᵥ (poissonMassMatrix (basis (l + 1)) *ᵥ a) := by
+    rw [hM]
+    exact poissonSquareQ1AssembledMass_lower _ _ a
+  have hap := theorem_2_9 (fun l => basis (l + 1)) basis inc traceD traceN h hh
+    (by norm_num : (0 : ℝ) < 1 / 9) hC₁ hCΩ hpos hreg (fun l => hgrad (l + 1))
+    hcoarse rfl hmass
+  have he : (3 * C₁ * CΩ / Real.sqrt (1 / 9 : ℝ)) = 9 * C₁ * CΩ := by
+    rw [show (1 / 9 : ℝ) = (1 / 3) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    ring
+  have hA' : (fun l => poissonStiffness (basis (l + 1))) =
+      (fun l => poissonSquareLevelMatrix m (l + 1)) := funext fun l => hA (l + 1)
+  rw [hA', (funext hP), he] at hap
+  exact hap
+
+end SquarePhysicalApproximation
 
 /-! ### Algebraic multigrid -/
 
