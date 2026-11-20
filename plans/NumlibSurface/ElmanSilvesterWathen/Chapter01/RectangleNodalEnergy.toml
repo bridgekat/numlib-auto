@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "rectangleQ1Stiffness_diagonal"
+source = "elman2014finite, Theorem 3.11, energy of fitted interface tests"
+
+[[node]]
+id = "rectangleQ1Stiffness_diagonal_le"
+source = "elman2014finite, Theorem 3.11, energy of fitted interface tests"
+
+[[node]]
+id = "poissonQ1MassBasis_gradNorm_sq_le"
+source = "elman2014finite, Theorem 3.11, energy of fitted interface tests"
+
+[[node]]
+id = "poissonRectangleQ1VertexHat_eq_massBasis"
+source = "elman2014finite, Theorem 3.11, energy of fitted interface tests"
+
+[[node]]
+id = "poissonRectangleQ1VertexHat_gradNorm_sq_le"
+source = "elman2014finite, Theorem 3.11, energy of fitted interface tests"

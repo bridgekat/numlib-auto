@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangleSideMeasure_real_univ_eq"
+source = "elman2014finite, Theorem 3.11, rectangular interface flux tests"
+
+[[node]]
+id = "poissonRectangleInterfaceHatIntegral"
+source = "elman2014finite, Theorem 3.11, rectangular interface flux tests"
+
+[[node]]
+id = "poissonRectangleInterfaceHatIntegral_pos"
+source = "elman2014finite, Theorem 3.11, rectangular interface flux tests"
+
+[[node]]
+id = "exists_poissonRectangleInterface_normalizedHat"
+source = "elman2014finite, Theorem 3.11, rectangular interface flux tests"
+
+[[node]]
+id = "poissonRectangle_q1Interp_side_flux_defect_le"
+source = "elman2014finite, Theorem 3.11, rectangular interface flux tests"

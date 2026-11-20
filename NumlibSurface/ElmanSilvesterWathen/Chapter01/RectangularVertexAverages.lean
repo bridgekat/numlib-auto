@@ -75,5 +75,48 @@ theorem poissonRectangleAveragingInterpolant_mem_testSpace
   rw [M.q1Interp_trace_eq_of_agree T sides ha, show M.q1Interp 0 = 0 from M.q1InterpLinear.map_zero,
     map_zero]
 
+variable (R : PoissonRectangleSideRefinement M)
+
+/-- A free vertex's mean differs from the current cell mean by the
+derivative bounds along any fitted side chain to its averaging cell. -/
+theorem poissonRectangleAveragingData_free_error_le (sides : Finset (I × Fin 4))
+    {f : V → ℝ} (hf : ContDiff ℝ 1 f) (z : M.Vertex)
+    (hz : z.val ∉ M.essentialSides sides) {ρ : ℝ} (ha : ∀ i, (M.cells i).aspect ≤ ρ)
+    (G : I → ℝ) (hG : ∀ i (a : Fin 2), Real.sqrt (∫ p in ((M.cells i).cell : Set V),
+      (fderiv ℝ f p (EuclideanSpace.single a 1)) ^ 2) ≤ G i)
+    (cells : ℕ → I) (m : ℕ) (hEnd : cells m = poissonRectangleAveragingCell M z)
+    (hpath : ∀ k < m, ∃ e : I × Fin 4, ∃ he : ¬ poissonRectangleIsBoundarySide M R e,
+      cells k = e.1 ∧ cells (k + 1) = (poissonRectanglePartner M R e he).1) :
+    ‖poissonRectangleAveragingData M sides f z.val -
+      poissonRectangleCellMean (M.cells (cells 0)) f‖ ≤
+      Real.sqrt ρ * ∑ k ∈ Finset.range m, (G (cells k) + G (cells (k + 1))) := by
+  rw [poissonRectangleAveragingData_free M sides f z hz, ← hEnd, norm_sub_rev]
+  exact poissonRectangle_cellMean_le_of_sideChain M R hf ha G hG cells m hpath
+
+/-- For an essential vertex, a side chain to a cell with a zero-trace
+side bounds the discrepancy from the current cell mean. -/
+theorem poissonRectangleAveragingData_essential_error_le (sides : Finset (I × Fin 4))
+    {f : V → ℝ} (hf : ContDiff ℝ 1 f) (z : M.Vertex)
+    (hz : z.val ∈ M.essentialSides sides) {ρ : ℝ} (ha : ∀ i, (M.cells i).aspect ≤ ρ)
+    (G : I → ℝ) (hG : ∀ i (a : Fin 2), Real.sqrt (∫ p in ((M.cells i).cell : Set V),
+      (fderiv ℝ f p (EuclideanSpace.single a 1)) ^ 2) ≤ G i)
+    (cells : ℕ → I) (m : ℕ) (a : Fin 4)
+    (hzero : Set.EqOn f 0 ((M.cells (cells m)).edge a))
+    (hpath : ∀ k < m, ∃ e : I × Fin 4, ∃ he : ¬ poissonRectangleIsBoundarySide M R e,
+      cells k = e.1 ∧ cells (k + 1) = (poissonRectanglePartner M R e he).1) :
+    ‖poissonRectangleAveragingData M sides f z.val -
+      poissonRectangleCellMean (M.cells (cells 0)) f‖ ≤
+      Real.sqrt ρ * ((∑ k ∈ Finset.range m, (G (cells k) + G (cells (k + 1)))) + G (cells m)) := by
+  classical
+  rw [poissonRectangleAveragingData, ite_eq_left hz, zero_sub, norm_neg, mul_add]
+  have hC := poissonRectangle_cellMean_le_of_sideChain M R hf ha G hG cells m hpath
+  have hE := (poissonRectangle_cellMean_le_of_zero_on_side (M.cells (cells m)) a hf hzero).trans
+    (mul_le_mul (Real.sqrt_le_sqrt (ha _)) (hG _ _) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
+  let b := poissonRectangleCellMean (M.cells (cells 0)) f
+  let c := poissonRectangleCellMean (M.cells (cells m)) f
+  calc
+    ‖b‖ = ‖(b - c) + c‖ := by rw [sub_add_cancel]
+    _ ≤ ‖b - c‖ + ‖c‖ := norm_add_le _ _
+    _ ≤ _ := add_le_add hC hE
 end
 end ElmanSilvesterWathen.Chapter01

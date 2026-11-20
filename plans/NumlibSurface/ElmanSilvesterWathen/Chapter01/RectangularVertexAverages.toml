@@ -23,3 +23,11 @@ source = "elman2014finite, Theorem 3.11, averaging interpolant"
 [[node]]
 id = "poissonRectangleAveragingInterpolant_mem_testSpace"
 source = "elman2014finite, Theorem 3.11, homogeneous trace"
+
+[[node]]
+id = "poissonRectangleAveragingData_free_error_le"
+source = "elman2014finite, Theorem 3.11, nodal averaging errors"
+
+[[node]]
+id = "poissonRectangleAveragingData_essential_error_le"
+source = "elman2014finite, Theorem 3.11, nodal averaging errors"
