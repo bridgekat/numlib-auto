@@ -22,6 +22,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 
 /-!
 # Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers*
@@ -61,7 +62,8 @@ convection–diffusion. Chapter 7 gives GMRES residual estimates and exact-arith
 GMRES, BiCG and BiCGSTAB recurrences and stationary splittings. Chapter 8 gives the
 steady Navier–Stokes and Euler models, their scaling, and reference flows. Chapter 9 gives block
 factorizations, spectral bounds, exact-preconditioner iteration counts, and the
-comparison of physical GMRES iterates.
+comparison of physical GMRES iterates. The pressure Schur approximations include
+the exact discrete commutator defect and the least-squares commutator formula.
 
 ## Contents
 
@@ -87,6 +89,7 @@ comparison of physical GMRES iterates.
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
+| §9.2 Schur approximations | `Chapter09.Section02` | Commutators, pressure stencils, preconditioners |
 
 ## Conventions
 
@@ -188,6 +191,7 @@ comparison of physical GMRES iterates.
   multidirectional sweep estimates, and §7.3 are pending.
 * **Chapter 8.** The step outlet trace regularity, one-sided plate traces, and the weak
   formulation and approximation results are pending.
-* **Chapter 9.** Sections 9.2–9.4 are pending.
+* **Chapter 9.** Mesh boundary conditions for the pressure models, the weighted
+  least-squares minimization argument, concrete stabilizers, and §§9.3–9.4 are pending.
 * **Chapters 10 and 11.** The unsteady and buoyancy-driven flow results are pending.
 -/

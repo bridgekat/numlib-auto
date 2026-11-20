@@ -230,6 +230,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 import NumlibSurface.FongSaunders
 import NumlibSurface.FongSaunders.Section01
 import NumlibSurface.FongSaunders.Section02
