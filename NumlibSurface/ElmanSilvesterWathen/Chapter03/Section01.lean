@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
-import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+import Numlib.Analysis.Calculus.ClosedOneForm
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Numlib.Approximation.NodalInterpolation
 import Numlib.Analysis.Calculus.EuclideanVectorField
@@ -33,6 +33,8 @@ The analytic reference flows are polynomial fields on the plane.
 * Equation (3.8), `ElmanSilvesterWathen.Chapter03.stokesVorticity_harmonic_3d`.
 * Equations (3.9)–(3.10), `ElmanSilvesterWathen.Chapter03.vorticityAndStreamFunction`
   and `ElmanSilvesterWathen.Chapter03.neg_laplacian_stream_eq_vorticity`.
+  A simply connected open planar domain admits a stream function for a $C^1$
+  divergence-free velocity.
 * Example 3.1.1, `ElmanSilvesterWathen.Chapter03.example_3_1_1`, verifies Poiseuille flow.
 * Example 3.1.2, `ElmanSilvesterWathen.Chapter03.example_3_1_2`, specifies step data.
 * Example 3.1.3, `ElmanSilvesterWathen.Chapter03.example_3_1_3`, specifies the three lid profiles.
@@ -425,12 +427,13 @@ def vorticityAndStreamFunction (Ω : Set (FlowSpace 2)) (u : FlowSpace 2 → Flo
   ∀ x ∈ Ω, u x 0 = planarPartial 1 ψ x ∧ u x 1 = -planarPartial 0 ψ x ∧
     ω x = planarPartial 0 (fun y => u y 1) x - planarPartial 1 (fun y => u y 0) x
 
-/-- On an open convex planar domain a continuously differentiable
-solenoidal velocity admits a twice continuously differentiable stream
-function. The rotated velocity defines a closed one-form. -/
-theorem exists_planarStreamFunction_convex {Ω : Set (FlowSpace 2)}
-    (hΩ : IsOpen Ω) (hconvex : Convex ℝ Ω) {u : FlowSpace 2 → FlowSpace 2}
-    (hu : ContDiffOn ℝ 1 u Ω) (hdiv : EqOn (EuclideanSpace.div u) 0 Ω) :
+private theorem exists_planarStreamFunction_of_exactness {Ω : Set (FlowSpace 2)}
+    (hΩ : IsOpen Ω) {u : FlowSpace 2 → FlowSpace 2}
+    (hu : ContDiffOn ℝ 1 u Ω) (hdiv : EqOn (EuclideanSpace.div u) 0 Ω)
+    (hprimitive : ∀ α : FlowSpace 2 → FlowSpace 2 →L[ℝ] ℝ,
+      DifferentiableOn ℝ α Ω →
+      (∀ x ∈ Ω, ∀ v w, fderiv ℝ α x v w = fderiv ℝ α x w v) →
+      ∃ ψ : FlowSpace 2 → ℝ, ∀ x ∈ Ω, HasFDerivAt ψ (α x) x) :
     ∃ ψ : FlowSpace 2 → ℝ, ContDiffOn ℝ 2 ψ Ω ∧
       vorticityAndStreamFunction Ω u
         (fun x => planarPartial 0 (fun y => u y 1) x -
@@ -463,8 +466,7 @@ theorem exists_planarStreamFunction_convex {Ω : Set (FlowSpace 2)}
     change rot (D v) w = rot (D w) v
     rw [hrot, hrot, hexpand v 0, hexpand v 1, hexpand w 0, hexpand w 1]
     linear_combination (v 0 * w 1 - v 1 * w 0) * hdiag
-  obtain ⟨ψ, hψ⟩ := hconvex.exists_forall_hasFDerivAt_of_fderiv_symmetric hΩ
-    (hα.differentiableOn one_ne_zero) hsym
+  obtain ⟨ψ, hψ⟩ := hprimitive α (hα.differentiableOn one_ne_zero) hsym
   have hderiv : EqOn (fderiv ℝ ψ) α Ω := fun x hx => (hψ x hx).fderiv
   have hψreg : ContDiffOn ℝ 2 ψ Ω := by
     apply (contDiffOn_succ_iff_fderiv_of_isOpen (n := 1) hΩ).mpr
@@ -477,6 +479,31 @@ theorem exists_planarStreamFunction_convex {Ω : Set (FlowSpace 2)}
   · rw [planarPartial, hderiv hx]
     change u x 1 = -rot (u x) (EuclideanSpace.single 0 1)
     simp [hrot]
+
+/-- On an open convex planar domain a continuously differentiable
+solenoidal velocity admits a twice continuously differentiable stream
+function. The rotated velocity defines a closed one-form. -/
+theorem exists_planarStreamFunction_convex {Ω : Set (FlowSpace 2)}
+    (hΩ : IsOpen Ω) (hconvex : Convex ℝ Ω) {u : FlowSpace 2 → FlowSpace 2}
+    (hu : ContDiffOn ℝ 1 u Ω) (hdiv : EqOn (EuclideanSpace.div u) 0 Ω) :
+    ∃ ψ : FlowSpace 2 → ℝ, ContDiffOn ℝ 2 ψ Ω ∧
+      vorticityAndStreamFunction Ω u
+        (fun x => planarPartial 0 (fun y => u y 1) x -
+          planarPartial 1 (fun y => u y 0) x) ψ :=
+  exists_planarStreamFunction_of_exactness hΩ hu hdiv
+    fun _ => hconvex.exists_forall_hasFDerivAt_of_fderiv_symmetric hΩ
+
+/-- **Equation (3.9)** of [elman2014finite]. A $C^1$ solenoidal planar
+velocity on a simply connected open domain has a $C^2$ stream function. -/
+theorem exists_planarStreamFunction {Ω : Set (FlowSpace 2)}
+    (hΩ : IsOpen Ω) (hsc : IsSimplyConnected Ω) {u : FlowSpace 2 → FlowSpace 2}
+    (hu : ContDiffOn ℝ 1 u Ω) (hdiv : EqOn (EuclideanSpace.div u) 0 Ω) :
+    ∃ ψ : FlowSpace 2 → ℝ, ContDiffOn ℝ 2 ψ Ω ∧
+      vorticityAndStreamFunction Ω u
+        (fun x => planarPartial 0 (fun y => u y 1) x -
+          planarPartial 1 (fun y => u y 0) x) ψ :=
+  exists_planarStreamFunction_of_exactness hΩ hu hdiv
+    fun _ => hΩ.exists_forall_hasFDerivAt_of_isSimplyConnected hsc
 
 /-- Two differentiable stream functions of the same velocity on a connected
 open planar domain differ by an additive constant. -/

@@ -95,8 +95,9 @@ Navier–Stokes equations and buoyancy-driven flow.
 
 The introduction gives the classical differential operators and pointwise equations for
 incompressible flow, mass localization on interior control volumes, the pressure-force Green
-identity, and the divergence of Newtonian stress. Its potential-flow analysis gives the
-convex-domain line integral and Bernoulli's pressure formula for smooth potential flow.
+identity, and the divergence of Newtonian stress. Its potential-flow analysis gives
+path independence of the signed line integral on simply connected open domains
+and Bernoulli's pressure formula for smooth potential flow.
 Chapter 1 contains the classical boundary equations, the square and
 L-shaped reference domains, and the rational harmonic solution on the square. It also
 gives continuous and discrete Neumann compatibility and uniqueness, the mixed-boundary
@@ -130,8 +131,10 @@ coefficient norms in two and three dimensions under the uniform mass comparison.
 The algebraic construction gives the first-level strength graph, coarsening pass,
 and checked direct interpolation.
 Chapter 3 gives the classical Stokes equations and four reference problems, including
-exact Poiseuille and colliding flows, the planar stream-function–vorticity equations, and
-the zero outlet pressure mean for the step under local $C^1$ velocity regularity.
+exact Poiseuille and colliding flows, the planar stream-function–vorticity equations,
+and the zero outlet pressure mean for the step under local $C^1$ velocity regularity.
+A simply connected open planar domain admits a stream function for a $C^1$
+divergence-free velocity.
 Componentwise Green identities give the weak equations
 for Sobolev-strong data and closure-regular classical fields. The weak saddle formulation
 gives uniqueness under coercivity and the inf–sup condition. The mixed Galerkin analysis
@@ -415,8 +418,6 @@ GMRES bound for exact invertible block preconditioning.
 
 ## Not formalized
 
-* **Introduction.** Path independence of the potential on general simply connected
-  fluid regions and the extension to piecewise differentiable paths are pending.
 * **Chapter 1.** The square sine-series solution and the regularity of the corner profile
   are pending. Global tetrahedral and tensor-product spaces, concrete essential
   trace assembly for cut edges, stiffness pullback for the resulting mapped shapes,
@@ -427,8 +428,7 @@ GMRES bound for exact invertible block preconditioning.
   and the converse and condition-number clauses of Remark 2.5 remain open. The stationary
   quotient-spectrum criterion, state-cached MINRES, geometric multigrid approximation and
   convergence, and automatic algebraic multigrid recursion and coverage repair also remain open.
-* **Chapter 3.** Stream-function existence on general simply connected domains,
-  corner results, concrete mesh-pair stability, geometric rates,
+* **Chapter 3.** Corner results, concrete mesh-pair stability, geometric rates,
   stabilized consistency, and coupled residual estimates are pending.
 * **Chapter 4.** Geometric stability and stabilization constants for concrete mixed
   families, practical multigrid, and remaining inexact block estimates are pending.

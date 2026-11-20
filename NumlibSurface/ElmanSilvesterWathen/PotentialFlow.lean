@@ -5,25 +5,23 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Introduction
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+import Numlib.Analysis.Calculus.ClosedOneForm
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Potential flow and Bernoulli's formula
 
-On an open convex region, the closed velocity one-form of an irrotational
-field has the signed segment integral as its primitive. Differentiable paths
-with a curve-integrable velocity form evaluate the same potential difference.
+On a simply connected open region the closed velocity one-form of an
+irrotational field has a primitive, and its signed line integral is path
+independent. The potential gradient is the negative velocity. On a convex
+region, segments from the reference point give the same potential.
 For smooth potential flow, the pressure formula follows from the irrotational
 Euler equation, mixed time–space derivative symmetry, and a time gauge.
-
-Exactness of the closed one-form on general simply connected regions is
-tracked separately.
 -/
 
 namespace ElmanSilvesterWathen
 
-section ConvexPotential
+section VelocityPotential
 
 open Set Metric MeasureTheory EuclideanSpace Matrix
 open scoped Gradient InnerProductSpace unitInterval
@@ -39,16 +37,15 @@ private theorem jacobian_isSymm_of_curl_eq_zero {u : FlowSpace 3 → FlowSpace 3
   apply Matrix.IsSymm.ext_iff.mpr
   intro i j
   fin_cases i <;> fin_cases j
-  all_goals first | rfl | exact h₀ | exact h₁ | exact h₂ | exact h₀.symm | exact h₁.symm | exact h₂.symm
+  all_goals first | rfl | exact h₀ | exact h₁ | exact h₂ |
+    exact h₀.symm | exact h₁.symm | exact h₂.symm
 
-/-- The signed line integral over segments on a convex open set is a
-potential for a continuously differentiable irrotational velocity. -/
-theorem velocity_eq_neg_gradient_flowPotential_convex {Ω : Set (FlowSpace 3)}
-    (hΩ : IsOpen Ω) (hconv : Convex ℝ Ω) {u : FlowSpace 3 → FlowSpace 3}
-    (hu : ContDiffOn ℝ 1 u Ω) (hcurl : Irrotational Ω u) {a : FlowSpace 3} (ha : a ∈ Ω) :
-    ∀ x ∈ Ω, HasFDerivAt (fun y => flowPotential u (Path.segment a y)) (-innerSL ℝ (u x)) x ∧
-      u x = -(∇ fun y => flowPotential u (Path.segment a y)) x := by
-  let ω := (innerSL ℝ (E := FlowSpace 3)) ∘ u
+private theorem velocityForm_closed {Ω : Set (FlowSpace 3)} (hΩ : IsOpen Ω)
+    {u : FlowSpace 3 → FlowSpace 3} (hu : ContDiffOn ℝ 1 u Ω) (hcurl : Irrotational Ω u) :
+    let ω := (innerSL ℝ (E := FlowSpace 3)) ∘ u
+    DifferentiableOn ℝ ω Ω ∧
+      ∀ x ∈ Ω, ∀ v w : FlowSpace 3, fderiv ℝ ω x v w = fderiv ℝ ω x w v := by
+  intro ω
   have hω : DifferentiableOn ℝ ω Ω :=
     (innerSL ℝ (E := FlowSpace 3)).differentiable.comp_differentiableOn
       (hu.differentiableOn one_ne_zero)
@@ -66,6 +63,17 @@ theorem velocity_eq_neg_gradient_flowPotential_convex {Ω : Set (FlowSpace 3)}
     change (jacobian u x *ᵥ (fun i => v i)) ⬝ᵥ (fun i => w i) =
       (jacobian u x *ᵥ (fun i => w i)) ⬝ᵥ (fun i => v i)
     rw [dotProduct_comm ((jacobian u x) *ᵥ _) _, dotProduct_mulVec, ← mulVec_transpose, hJ.eq]
+  exact ⟨hω, hsym⟩
+
+/-- The signed line integral over segments on a convex open set is a
+potential for a continuously differentiable irrotational velocity. -/
+theorem velocity_eq_neg_gradient_flowPotential_convex {Ω : Set (FlowSpace 3)}
+    (hΩ : IsOpen Ω) (hconv : Convex ℝ Ω) {u : FlowSpace 3 → FlowSpace 3}
+    (hu : ContDiffOn ℝ 1 u Ω) (hcurl : Irrotational Ω u) {a : FlowSpace 3} (ha : a ∈ Ω) :
+    ∀ x ∈ Ω, HasFDerivAt (fun y => flowPotential u (Path.segment a y)) (-innerSL ℝ (u x)) x ∧
+      u x = -(∇ fun y => flowPotential u (Path.segment a y)) x := by
+  let ω := (innerSL ℝ (E := FlowSpace 3)) ∘ u
+  obtain ⟨hω, hsym⟩ := velocityForm_closed hΩ hu hcurl
   intro x hx
   have hωd (x : FlowSpace 3) (hx : x ∈ Ω) : HasFDerivWithinAt ω (fderiv ℝ ω x) Ω x :=
     ((hω x hx).differentiableAt (hΩ.mem_nhds hx)).hasFDerivAt.hasFDerivWithinAt
@@ -77,6 +85,17 @@ theorem velocity_eq_neg_gradient_flowPotential_convex {Ω : Set (FlowSpace 3)}
   rw [gradient, h.fderiv, map_neg, neg_neg]
   exact ((InnerProductSpace.toDual ℝ (FlowSpace 3)).symm_apply_apply (u x)).symm
 
+private theorem flowPotential_eq_sub_of_primitive_off_finset {Ω : Set (FlowSpace 3)}
+    {u : FlowSpace 3 → FlowSpace 3} {φ : FlowSpace 3 → ℝ}
+    (hφ : ∀ x ∈ Ω, HasFDerivAt φ (-innerSL ℝ (u x)) x)
+    {a b : FlowSpace 3} (γ : Path a b)
+    (hrange : MapsTo γ.extend (Icc 0 1) Ω) {T : Finset ℝ}
+    (hγ : ∀ t ∈ Ioo (0 : ℝ) 1, t ∉ T → DifferentiableAt ℝ γ.extend t)
+    (hint : CurveIntegrable (fun x => innerSL ℝ (u x)) γ) :
+    flowPotential u γ = φ b - φ a := by
+  simpa only [flowPotential, curveIntegral_fun_neg] using
+    curveIntegral_eq_sub_of_hasFDerivAt_off_finset hφ γ hrange hγ hint.neg
+
 /-- A primitive of the negative velocity one-form evaluates the signed line
 integral on a differentiable path by its endpoint difference. -/
 theorem flowPotential_eq_sub_of_primitive {Ω : Set (FlowSpace 3)}
@@ -87,23 +106,8 @@ theorem flowPotential_eq_sub_of_primitive {Ω : Set (FlowSpace 3)}
     (hγ : ∀ t ∈ Ioo (0 : ℝ) 1, DifferentiableAt ℝ γ.extend t)
     (hint : CurveIntegrable (fun x => innerSL ℝ (u x)) γ) :
     flowPotential u γ = φ b - φ a := by
-  let ω := fun x => innerSL ℝ (u x)
-  have hcφ : ContinuousOn φ Ω :=
-    fun x hx => (hφ x hx).continuousAt.continuousWithinAt
-  have hc : ContinuousOn (fun t => φ (γ.extend t)) (Icc 0 1) :=
-    hcφ.comp γ.continuous_extend.continuousOn hrange
-  have hd (t : ℝ) (ht : t ∈ Ioo (0 : ℝ) 1) :
-      HasDerivAt (fun s => φ (γ.extend s)) (-(curveIntegralFun ω γ t)) t := by
-    rw [curveIntegralFun_def, derivWithin_of_mem_nhds
-      (Filter.mem_of_superset (isOpen_Ioo.mem_nhds ht) Ioo_subset_Icc_self)]
-    have h := (hφ _ (hrange (Ioo_subset_Icc_self ht))).comp_hasDerivAt t
-      ((hγ t ht).hasDerivAt)
-    exact h
-  have hi : IntervalIntegrable (curveIntegralFun ω γ) volume 0 1 := hint
-  have hh := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le
-    (zero_le_one : (0 : ℝ) ≤ 1) hc hd hi.neg
-  rw [intervalIntegral.integral_neg, γ.extend_zero, γ.extend_one] at hh
-  simpa only [flowPotential, curveIntegral_def] using hh
+  exact flowPotential_eq_sub_of_primitive_off_finset hφ γ hrange
+    (T := ∅) (fun t ht _ => hγ t ht) hint
 
 /-- For continuously differentiable irrotational velocity on a convex open
 set the potential has the same value on any two differentiable, integrable paths
@@ -123,7 +127,65 @@ theorem flowPotential_path_independent_convex {Ω : Set (FlowSpace 3)} (hΩ : Is
     (flowPotential_eq_sub_of_primitive hφ η hη hdη hiη).symm
 
 
-end ConvexPotential
+private theorem exists_flowPotential_primitive {Ω : Set (FlowSpace 3)} (hΩ : IsOpen Ω)
+    (hsc : IsSimplyConnected Ω) {u : FlowSpace 3 → FlowSpace 3}
+    (hu : ContDiffOn ℝ 1 u Ω) (hcurl : Irrotational Ω u) :
+    ∃ φ : FlowSpace 3 → ℝ, ∀ x ∈ Ω, HasFDerivAt φ (-innerSL ℝ (u x)) x := by
+  obtain ⟨hω, hsym⟩ := velocityForm_closed hΩ hu hcurl
+  obtain ⟨φ, hφ⟩ := hΩ.exists_forall_hasFDerivAt_of_isSimplyConnected hsc hω hsym
+  exact ⟨-φ, fun x hx => (hφ x hx).neg⟩
+
+/-- **Introduction, pp. 4–5** of [elman2014finite]. The signed velocity
+integrals of an irrotational $C^1$ flow on a simply connected open region
+agree for any two paths with the same endpoints and integrable line
+integrands. Both paths may have finitely many corners. -/
+theorem flowPotential_path_independent {Ω : Set (FlowSpace 3)} (hΩ : IsOpen Ω)
+    (hsc : IsSimplyConnected Ω) {u : FlowSpace 3 → FlowSpace 3}
+    (hu : ContDiffOn ℝ 1 u Ω) (hcurl : Irrotational Ω u)
+    {a b : FlowSpace 3} (γ η : Path a b)
+    (hγ : MapsTo γ.extend (Icc 0 1) Ω) (hη : MapsTo η.extend (Icc 0 1) Ω)
+    {Tγ Tη : Finset ℝ}
+    (hdγ : ∀ t ∈ Ioo (0 : ℝ) 1, t ∉ Tγ → DifferentiableAt ℝ γ.extend t)
+    (hdη : ∀ t ∈ Ioo (0 : ℝ) 1, t ∉ Tη → DifferentiableAt ℝ η.extend t)
+    (hiγ : CurveIntegrable (fun x => innerSL ℝ (u x)) γ)
+    (hiη : CurveIntegrable (fun x => innerSL ℝ (u x)) η) :
+    flowPotential u γ = flowPotential u η := by
+  obtain ⟨φ, hφ⟩ := exists_flowPotential_primitive hΩ hsc hu hcurl
+  exact (flowPotential_eq_sub_of_primitive_off_finset hφ γ hγ hdγ hiγ).trans
+    (flowPotential_eq_sub_of_primitive_off_finset hφ η hη hdη hiη).symm
+
+/-- **Introduction, pp. 4–5** of [elman2014finite]. The potential vanishing
+at the reference point equals the signed line integral along each admissible
+path from that point, and there is an admissible path to each point of the
+domain. The gradient of the potential is the negative velocity. -/
+theorem velocity_eq_neg_gradient_flowPotential {Ω : Set (FlowSpace 3)} (hΩ : IsOpen Ω)
+    (hsc : IsSimplyConnected Ω) {u : FlowSpace 3 → FlowSpace 3}
+    (hu : ContDiffOn ℝ 1 u Ω) (hcurl : Irrotational Ω u) {a : FlowSpace 3} (ha : a ∈ Ω) :
+    ∃ φ : FlowSpace 3 → ℝ, φ a = 0 ∧
+      (∀ x ∈ Ω, HasFDerivAt φ (-innerSL ℝ (u x)) x ∧ u x = -(∇ φ) x) ∧
+      (∀ b ∈ Ω, ∃ (γ : Path a b) (T : Finset ℝ), MapsTo γ.extend (Icc 0 1) Ω ∧
+        (∀ t ∈ Ioo (0 : ℝ) 1, t ∉ T → DifferentiableAt ℝ γ.extend t) ∧
+        CurveIntegrable (fun x => innerSL ℝ (u x)) γ) ∧
+      ∀ {b : FlowSpace 3} (γ : Path a b), MapsTo γ.extend (Icc 0 1) Ω →
+        ∀ {T : Finset ℝ}, (∀ t ∈ Ioo (0 : ℝ) 1, t ∉ T →
+          DifferentiableAt ℝ γ.extend t) →
+          CurveIntegrable (fun x => innerSL ℝ (u x)) γ → φ b = flowPotential u γ := by
+  obtain ⟨g, hg⟩ := exists_flowPotential_primitive hΩ hsc hu hcurl
+  let φ (x : FlowSpace 3) := g x - g a
+  have hφ : ∀ x ∈ Ω, HasFDerivAt φ (-innerSL ℝ (u x)) x :=
+    fun x hx => (hg x hx).sub_const (g a)
+  have hzero : φ a = 0 := sub_self _
+  refine ⟨φ, hzero, fun x hx => ⟨hφ x hx, ?_⟩, ?_, fun γ hrange _ hd hi => ?_⟩
+  · rw [gradient, (hφ x hx).fderiv, map_neg, neg_neg]
+    exact ((InnerProductSpace.toDual ℝ (FlowSpace 3)).symm_apply_apply (u x)).symm
+  · intro b hb
+    exact hΩ.exists_curveIntegrable_path_off_finset hsc.isPathConnected
+      ((innerSL ℝ (E := FlowSpace 3)).continuous.comp_continuousOn hu.continuousOn) ha hb
+  · symm
+    simpa only [hzero, sub_zero] using
+      flowPotential_eq_sub_of_primitive_off_finset hφ γ hrange hd hi
+
+end VelocityPotential
 
 section Bernoulli
 

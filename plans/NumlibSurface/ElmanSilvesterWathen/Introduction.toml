@@ -53,20 +53,6 @@ id = "flowPotential"
 source = 'elman2014finite, Introduction, pp. 4–5'
 
 [[node]]
-id = "flowPotential_path_independent"
-kind = "theorem"
-desc = 'For irrotational C¹ flow on a simply connected open domain the potential is independent of the piecewise smooth path. Use the exactness of the corresponding closed one-form.'
-source = "elman2014finite, Introduction, pp. 4–5"
-deps = ["flowPotential", "Irrotational"]
-
-[[node]]
-id = "velocity_eq_neg_gradient_flowPotential"
-kind = "theorem"
-desc = 'At each point of the domain the velocity is the negative gradient of the path-integral potential. Use local line segments and the path-independence result.'
-source = "elman2014finite, Introduction, pp. 4–5"
-deps = ["flowPotential_path_independent"]
-
-[[node]]
 id = "PoissonEquation"
 source = 'elman2014finite, Introduction, p. 5'
 

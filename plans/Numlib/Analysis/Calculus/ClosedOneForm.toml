@@ -1,0 +1,11 @@
+[[node]]
+id = "exists_locally_eq_add_const_of_simplyConnected"
+
+[[node]]
+id = "IsOpen.exists_forall_hasFDerivAt_of_isSimplyConnected"
+
+[[node]]
+id = "curveIntegral_eq_sub_of_hasFDerivAt_off_finset"
+
+[[node]]
+id = "IsOpen.exists_curveIntegrable_path_off_finset"

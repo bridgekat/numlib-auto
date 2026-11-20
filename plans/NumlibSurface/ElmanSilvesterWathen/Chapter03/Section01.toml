@@ -41,10 +41,7 @@ source = 'elman2014finite, Chapter 3 opening, (3.9)–(3.10)'
 
 [[node]]
 id = 'exists_planarStreamFunction'
-kind = 'theorem'
-desc = 'Extend existence of the planar stream function from convex open domains to arbitrary simply connected open domains. Prove that the closed rotated-velocity one-form is exact there. Uniqueness modulo constants on connected open sets is already proved.'
 source = 'elman2014finite, Chapter 3 opening, (3.9)'
-deps = ['vorticityAndStreamFunction']
 
 [[node]]
 id = 'neg_laplacian_stream_eq_vorticity'

@@ -13,6 +13,14 @@ id = 'flowPotential_path_independent_convex'
 source = 'elman2014finite, Introduction, pp. 4–5, convex regions'
 
 [[node]]
+id = 'flowPotential_path_independent'
+source = 'elman2014finite, Introduction, pp. 4–5'
+
+[[node]]
+id = 'velocity_eq_neg_gradient_flowPotential'
+source = 'elman2014finite, Introduction, pp. 4–5'
+
+[[node]]
 id = 'potential_timeDerivative_gradient'
 source = 'elman2014finite, Introduction, p. 5, differentiated potential relation'
 

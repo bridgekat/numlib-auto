@@ -18,6 +18,7 @@ import Numlib.Analysis.Asymptotics.Pow
 import Numlib.Analysis.Calculus.AddTorsor.AffineMap
 import Numlib.Analysis.Calculus.AnchoredLipschitz
 import Numlib.Analysis.Calculus.AnchoredLipschitzDerivs
+import Numlib.Analysis.Calculus.ClosedOneForm
 import Numlib.Analysis.Calculus.ContDiffConstOffCompact
 import Numlib.Analysis.Calculus.ContDiffMapIcc
 import Numlib.Analysis.Calculus.ContDiffOnClosure
