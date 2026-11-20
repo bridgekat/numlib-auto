@@ -1,0 +1,156 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'poissonBubbleTensorIndex'
+source = 'elman2014finite, (1.96)–(1.97), tensor nodes of the five candidate bubbles'
+
+[[node]]
+id = 'poissonRectangleBubble'
+source = 'elman2014finite, (1.96)–(1.97), physical biquadratic bubble'
+
+[[node]]
+id = 'poissonRectangleBubbleNode'
+source = 'elman2014finite, (1.96)–(1.97), affine image of the reference nodes'
+
+[[node]]
+id = 'poissonRectangleBubble_at_node'
+source = 'elman2014finite, (1.96)–(1.97), nodal property'
+
+[[node]]
+id = 'poissonRectangleBubbleNode_center'
+source = 'elman2014finite, (1.96), cell-center node'
+
+[[node]]
+id = 'poissonRectangleBubbleNode_midpoint'
+source = 'elman2014finite, (1.97), physical side midpoint'
+
+[[node]]
+id = 'poissonRectangleBubble_on_side'
+source = 'elman2014finite, (1.97), own-side quadratic trace and other-side vanishing'
+
+[[node]]
+id = 'poissonRectangleBubble_zero_vertices'
+source = 'elman2014finite, (1.97), vertex vanishing'
+
+[[node]]
+id = 'poissonRectangleInteriorBubble_bounds'
+source = 'elman2014finite, (1.96), interior bubble normalization'
+
+[[node]]
+id = 'poissonRectangleBubbleCombination'
+source = 'elman2014finite, (1.96)–(1.97), polynomial linear combination'
+
+[[node]]
+id = 'poissonRectangleBubbleSpace'
+source = 'elman2014finite, (1.96)–(1.97), concrete subspace of the cell Sobolev space'
+
+[[node]]
+id = 'poissonRectangleBubbleCoordinates'
+source = 'elman2014finite, (1.96)–(1.97), independent center and selected edge coefficients'
+
+[[node]]
+id = 'poissonRectangleBubbleSpace_finrank'
+source = 'elman2014finite, (1.96)–(1.97), one degree of freedom per selected side plus the center'
+
+[[node]]
+id = 'poissonRectangleBubbleRep'
+source = 'elman2014finite, (1.94), continuous representative for physical traces'
+
+[[node]]
+id = 'poissonRectangleBubbleRep_zero_on_excluded_side'
+source = 'elman2014finite, (1.97), zero trace on excluded sides'
+
+[[node]]
+id = 'poissonRectangleBubbleSpace_coercive'
+source = 'elman2014finite, Problem 1.28, coercivity on the actual bubble space'
+
+[[node]]
+id = 'poissonRectangleBubbleBasis'
+source = 'elman2014finite, (1.96)–(1.97), nodal basis for the correction'
+
+[[node]]
+id = 'poissonRectangleBubbleStiffness'
+source = 'elman2014finite, (1.94), local stiffness matrix'
+
+[[node]]
+id = 'poissonRectangleBubbleStiffness_posDef'
+source = 'elman2014finite, Problem 1.28, positive-definite local matrix'
+
+[[node]]
+id = 'PoissonRectangleEssentialBoundary'
+source = 'elman2014finite, (1.97), fitted essential side selection'
+
+[[node]]
+id = 'poissonRectangleActiveBubbleSides'
+source = 'elman2014finite, (1.97), interior and Neumann side selection'
+
+[[node]]
+id = 'poissonRectangle_mem_activeBubbleSides_iff'
+source = 'elman2014finite, (1.97), characterization of eligible sides'
+
+[[node]]
+id = 'poissonRectangleBubbleRep_zero_on_essential'
+source = 'elman2014finite, (1.97), homogeneous trace on essential sides'
+
+[[node]]
+id = 'poissonRectangleResidualMean'
+source = 'elman2014finite, (1.94), mean rectangular volume residual'
+
+[[node]]
+id = 'poissonRectangleBubbleLoad'
+source = 'elman2014finite, (1.94), local functional with corrected Neumann sign'
+
+[[node]]
+id = 'poissonRectangleBubbleLoad_apply'
+source = 'elman2014finite, (1.94), volume and arclength pairings'
+
+[[node]]
+id = 'IsPoissonRectangleBubbleCorrection'
+source = 'elman2014finite, (1.94), finite-dimensional variational equation'
+
+[[node]]
+id = 'existsUnique_poissonRectangleBubbleCorrection'
+source = 'elman2014finite, Problem 1.28, existence and uniqueness on rectangles'
+
+[[node]]
+id = 'poissonRectangleBubbleCorrection'
+source = 'elman2014finite, (1.94), local solution'
+
+[[node]]
+id = 'poissonRectangleBubbleCorrection_spec'
+source = 'elman2014finite, (1.94), concrete variational identity'
+
+[[node]]
+id = 'poissonBubbleEstimator'
+source = 'elman2014finite, (1.95), gradient norm of the rectangular correction'
+
+[[node]]
+id = 'poissonBubbleEstimator_sq'
+source = 'elman2014finite, (1.94)–(1.95), energy tested with the correction'
+
+[[node]]
+id = 'poissonRectangleBubbleCorrection_mulVec'
+source = 'elman2014finite, (1.94), assembled local matrix equations'
+
+[[node]]
+id = 'poissonRectangleBubbleCorrection_eq_inverse_mulVec'
+source = 'elman2014finite, (1.94), inverse local stiffness formula'
+
+[[node]]
+id = 'poissonRectangleNeumannFluxBalance'
+source = 'elman2014finite, (1.98)–(1.100), necessary compatibility for unrestricted tests'
+
+[[node]]
+id = 'poissonRectangleResidualOscillation'
+source = 'elman2014finite, Remark 1.25, the centered cell residual'
+
+[[node]]
+id = 'remark_1_25'
+source = 'elman2014finite, Remark 1.25, exact vanishing for a cellwise constant load'
+
+[[node]]
+id = 'remark_1_25_H1_oscillation'
+kind = 'theorem'
+source = 'elman2014finite, Remark 1.25, high-order oscillation for smooth load'
+desc = 'On each rectangular cell with an H¹ representative of the volume datum, bound the centered residual by C h_T times the cell L² gradient norm. Track the scaling uniformly under the rectangle aspect hypothesis.'
+deps = ["poissonRectangleResidualOscillation", "remark_1_25"]

@@ -253,25 +253,11 @@ source = 'elman2014finite, Theorem 1.21, (1.81), conforming Q_m construction'
 deps = ["theorem_1_21_rectangular", "theorem_1_19"]
 
 [[node]]
-id = 'poissonBubbleEstimator'
-kind = 'definition'
-desc = 'Use the span of midpoint edge bubbles on interior and Neumann edges plus the interior bubble, all vanishing at vertices. Solve (∇e_T,∇v)_T=(R_T⁰,v)_T−Σ_E⟨R_E*,v⟩ and set η_T=‖∇e_T‖_T. Prove uniqueness by coercivity on this span. The unconstrained local Neumann variant requires ∫_T f equal the summed outward half-jump for interior cells.'
-source = 'elman2014finite, §1.5.2, (1.94)–(1.100), Problem 1.28'
-deps = ["poissonResiduals", "poissonRectangularResidualLocalization"]
-
-[[node]]
 id = 'remark_1_23'
 kind = 'theorem'
 desc = 'Give the Q₂ analogue of the local finite-dimensional correction problem, using the stated 12-mode reduced Q₄ correction basis and proving absence of constant modes. The source delegates the concrete default basis construction to IFISS.'
 source = 'elman2014finite, Remark 1.23'
 deps = ["poissonBubbleEstimator"]
-
-[[node]]
-id = 'remark_1_25'
-kind = 'theorem'
-desc = 'When f is cellwise constant on affine rectangles, the Q₁ residual has zero oscillation because Δu_h=0. For cellwise H¹ f, local mean-zero Poincaré gives ‖R_T−R_T⁰‖≤C h_T‖∇f‖_T.'
-source = 'elman2014finite, Remark 1.25'
-deps = ["poissonRectangularResidualLocalization"]
 
 [[node]]
 id = 'lemma_1_26'
