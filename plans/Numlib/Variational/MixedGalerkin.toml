@@ -1,0 +1,9 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "exists_bStable_galerkinProjection"
+source = "elman2014finite, Theorem 8.2, fixed-parameter mixed approximation"
+
+[[node]]
+id = "existsUnique_bStable_quadraticGalerkin"
+source = "elman2014finite, Theorem 8.2, fixed-parameter mixed approximation"
