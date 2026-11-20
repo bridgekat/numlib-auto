@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureGradient
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 
 /-!
@@ -235,19 +236,6 @@ section StrongGradient
 
 variable {d : ℕ} (Ω : Opens (FlowSpace d))
 
-private theorem green_pressure_component {B : BoundaryData Ω} (T : B.TraceFamily)
-    (p v : SobolevEuclidean d 1 2 Ω) (i : Fin d) :
-    Elliptic.load Ω (weakDeriv p (MultiIndexLE.single i)) v +
-      ⟪weakDeriv p 0, weakDeriv v (MultiIndexLE.single i)⟫_ℝ =
-    ⟪B.mulNormalL 2 i (T.traceL 2 ENNReal.ofNat_ne_top p),
-      T.traceL 2 ENNReal.ofNat_ne_top v⟫_ℝ := by
-  rw [Elliptic.load_apply, L2.inner_eq_integral_mul, L2.inner_eq_integral_mul]
-  refine (T.green 2 2 ENNReal.ofNat_ne_top ENNReal.ofNat_ne_top p v i).trans
-    (integral_congr_ae ?_)
-  filter_upwards [B.coeFn_mulNormalL 2 i (T.traceL 2 ENNReal.ofNat_ne_top p)] with x hx
-  rw [hx]
-  ring
-
 /-- For a homogeneous-trace test, the strong momentum term corresponding
 to the positive grad–div form is the negative gradient of the divergence.
 The divergence is represented by the scalar $H^1$ function $s$. -/
@@ -257,14 +245,21 @@ theorem stokesGradDiv_eq_neg_gradient {B : BoundaryData Ω} (T : B.TraceFamily)
     (hv : stokesBoundaryTrace Ω T Set.univ v = 0) :
     ⟪stokesDivergence Ω u, stokesDivergence Ω v⟫_ℝ =
       ∑ i : Fin d, Elliptic.load Ω (-weakDeriv s (MultiIndexLE.single i)) (v i) := by
-  have ht := (stokesFullTrace_eq_zero_iff Ω T v).mp hv
-  rw [← hs, stokesDivergence_apply, inner_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  have he := green_pressure_component Ω T s (v i) i
-  rw [ht i, inner_zero_right] at he
-  rw [Elliptic.load_apply_inner, inner_neg_left]
-  rw [Elliptic.load_apply_inner] at he
-  linarith only [he]
+  have ht (i : Fin d) : Chapter01.poissonBoundaryTrace T Set.univ (v i) = 0 :=
+    congrArg (fun z : StokesBoundaryValues (B.σ.restrict Set.univ) => z i) hv
+  have hnormal : pressureGradientNormalTrace T (∅ : Set (FlowSpace d))ᶜ v = 0 := by
+    rw [Set.compl_empty]
+    exact pressureGradientNormalTrace_eq_zero_of_components T Set.univ v ht
+  have hg := pressureGradientForm_green T (ΓN := ∅) MeasurableSet.empty s v hnormal
+  rw [pressureGradientBoundaryForm_apply, setIntegral_empty, add_zero,
+    pressureGradientForm_apply, conformingPressureDivergenceForm_apply] at hg
+  have hi : (∑ i : Fin d, Elliptic.load Ω (weakDeriv s (MultiIndexLE.single i)) (v i)) =
+      -⟪weakDeriv s 0, stokesDivergence Ω v⟫_ℝ := by
+    simp only [Elliptic.load_apply_inner]
+    exact hg
+  simp only [Elliptic.load_apply_inner, inner_neg_left] at hi ⊢
+  rw [Finset.sum_neg_distrib, ← hs]
+  simpa only [neg_neg] using (congrArg Neg.neg hi).symm
 
 /-- The exact pressure mass augmentation acts as the strong momentum term
 $-\gamma\nabla(\nabla\cdot u)$ when the trial divergence is resolved and the

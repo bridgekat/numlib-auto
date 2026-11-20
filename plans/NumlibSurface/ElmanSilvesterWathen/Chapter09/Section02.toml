@@ -41,15 +41,6 @@ id = "p0PressureLaplacianStencil"
 source = 'elman2014finite, Eqs. (9.28)–(9.30) and Remark 9.4'
 
 [[node]]
-id = "pressureGradientBoundaryMatrix"
-kind = "definition"
-source = 'elman2014finite, Eqs. (9.31)–(9.33)'
-desc = '''
-Define G_ℓm=−(ψ_m,div φ_ℓ)+⟨ψ_m,φ_ℓ·n⟩_{ΓN}. Green on a conforming pressure function identifies this with the gradient form when φ has zero trace on ΓD. Replace Bᵀ by G in the auxiliary Stokes gradient/divergence system; G=Bᵀ on pressures with zero ΓN trace.
-'''
-deps = ["discretePressureCommutator"]
-
-[[node]]
 id = 'EnclosedPCDWind'
 source = 'elman2014finite, §9.2.2, Eq. (9.37)'
 
