@@ -69,6 +69,8 @@ has a unique solution with an admissible lift and a positive-measure essential p
 when the Sobolev inclusion is compact.
 Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
 Chebyshev error bound, followed by the preconditioned method and stationary splittings.
+The incomplete Cholesky recurrence has verified success and breakdown conditions,
+an SPD breakdown example, and exact triangular preconditioner solves.
 The singular-system analysis gives the compatible range solve, the
 CG and PCG estimates, and Neumann coefficient and mass-weighted normalization.
 The Lanczos compression and exact-arithmetic MINRES proofs give Algorithm 2.4,
@@ -140,7 +142,7 @@ GMRES bound for exact invertible block preconditioning.
 | §1.5 Error theory | `Chapter01.Section05` | Sobolev norms, mixed coercivity, Galerkin error |
 | §1.6 Matrix properties | `Chapter01.Section06` | Stiffness, mass, and diagonal scaling |
 | §2.1 The conjugate gradient method | `Chapter02.Section01` | Algorithm 2.1 and CG bounds |
-| §2.2 Preconditioning | `Chapter02.Section02` | PCG and stationary iteration |
+| §2.2 Preconditioning | `Chapter02.Section02` | PCG, splittings, and incomplete Cholesky |
 | §2.3 Singular systems | `Chapter02.Section03` | Compatible range solve, CG, and PCG |
 | §2.4 Lanczos and MINRES | `Chapter02.Section04` | Short recurrence and spectral bounds |
 | §2.5 Multigrid | `Chapter02.Section05` | Galerkin correction, cycles, and smoothing |
@@ -222,6 +224,8 @@ GMRES bound for exact invertible block preconditioning.
   row sum. The checked construction requires a strong coarse neighbor for each
   fine row and establishes positive definiteness of the Galerkin coarse problem.
 * **Algorithm 2.2** (reading). The PCG state is fixed after exact termination.
+* **Algorithm 2.3** (correction). The retained off-diagonal formula divides the
+  entire difference between the matrix entry and the inner-product sum by the pivot.
 * **Equation (2.23)** (correction). The symmetric change of coordinates preserves the
   norm, with the same power on both sides. See
   `ElmanSilvesterWathen.Chapter02.poissonCongruence_energy_spectrum`.
@@ -309,8 +313,8 @@ GMRES bound for exact invertible block preconditioning.
   trace assembly, mapped-cell invertibility, interpolation and residual estimates, and
   mesh-uniform matrix properties are pending.
 * **Chapter 2.** The link to finite element energy error, attainment of the spectral
-  minimum and the sharp mesh-dependent stopping budget are pending. Algorithm 2.3,
-  incomplete factorizations, domain decomposition, and the converse and condition-number
+  minimum and the sharp mesh-dependent stopping budget are pending. Constructive modified
+  elimination, sparse complexity, domain decomposition, and the converse and condition-number
   clauses of Remark 2.5 are pending. The stationary quotient-spectrum criterion,
   the remaining CG breakdown and MINRES implementation details, mesh-uniform
   multigrid approximation and convergence, and automatic algebraic

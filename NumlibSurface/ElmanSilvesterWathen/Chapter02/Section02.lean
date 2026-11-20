@@ -6,12 +6,14 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import Numlib.Krylov.Preconditioned
 import Numlib.Eigen.Pencil
 import Numlib.Stationary.SPD
+import Numlib.Preconditioner.ILU
+import Numlib.Direct.Substitution
 
 /-!
 # Preconditioning for discrete Poisson problems
 
 Section 2.2 of [elman2014finite], including the left and symmetric preconditioned systems,
-Algorithm 2.2, and stationary iteration.
+Algorithms 2.2–2.3, and stationary iteration.
 
 For stationary splittings with complex spectrum, the general convergence condition is
 $|1-\lambda|<1$. The interval in the text applies to real spectrum. Algorithm 2.2 extends
@@ -19,10 +21,20 @@ exact termination to a fixed number of steps, with a zero search direction at te
 The preserved energies compare norm to norm. The stationary spectral criterion is stated
 for positive dimension, and its convergence characterization also covers dimension zero.
 
+## Incomplete factorization
+
+Algorithm 2.3 divides the full off-diagonal numerator by the previous diagonal
+pivot, as required by agreement of $LL^T$ with the input on the retained
+positions. Starting the row sum at zero is equivalent to starting at the first
+retained position. The exact-real and executable Float versions use the same
+loops. A failed diagonal test reports the row and radicand.
+
 ## Not formalized
 
-* Algorithm 2.3 and the properties of incomplete factorizations, domain decomposition,
-  and the converse and condition-number clauses of spectral equivalence are pending.
+* Incomplete factorizations with threshold dropping, a modified IC(0) elimination
+  recurrence, Poisson condition-number scaling, and floating-point error bounds.
+* Diagonal shift guarantees for general sign patterns, domain decomposition, and
+  the converse and condition-number clauses of spectral equivalence.
 -/
 
 open Matrix Polynomial
@@ -589,5 +601,667 @@ theorem poissonJacobiSplitting_constantDiagonal (A : Mat) (hD : IsUnit (diagPart
       simp [diagPart_apply, hd]
     · simp [diagPart_apply, hij, Matrix.one_apply_ne hij]
   rw [(poissonJacobiGaussSeidelSplittings_m A hD hθ).1, hdiag, smul_smul]
+
+/-! ### Incomplete factorization -/
+
+/-- Scalar tests and square root for the IC(0) recurrence. The same loops can
+use exact real arithmetic in the specification or floating-point arithmetic
+for evaluation. -/
+structure IC0Arithmetic (α : Type*) where
+  isZero : α → Bool
+  positive : α → Bool
+  sqrt : α → α
+
+/-- The first row whose diagonal radicand fails the positivity test. -/
+structure IC0Breakdown (n : ℕ) (α : Type*) where
+  row : Fin n
+  radicand : α
+  deriving Repr
+
+/-- Accumulate the prefixes of a dot product in ascending order. Values beyond
+the vector length leave the accumulator unchanged. -/
+def ic0DotPrefix {α : Type*} [OfNat α 0] [Add α] [Mul α] (u v : Fin n → α) : ℕ → α
+  | 0 => 0
+  | k + 1 =>
+    if hk : k < n then ic0DotPrefix u v k + u ⟨k, hk⟩ * v ⟨k, hk⟩
+    else ic0DotPrefix u v k
+
+/-- Over the reals the executable accumulation is the dot product over the
+coordinates strictly before the given bound. -/
+theorem ic0DotPrefix_eq_sum (u v : Fin n → ℝ) (t : ℕ) :
+    ic0DotPrefix u v t = ∑ k : Fin n with k.val < t, u k * v k := by
+  induction t with
+  | zero => simp [ic0DotPrefix]
+  | succ t ih =>
+    by_cases ht : t < n
+    · have hset : (Finset.univ.filter fun k : Fin n => k.val < t + 1) =
+          insert (⟨t, ht⟩ : Fin n) (Finset.univ.filter fun k : Fin n => k.val < t) := by
+        ext k
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert, Fin.ext_iff]
+        omega
+      rw [ic0DotPrefix, dite_eq_left ht, ih, hset, Finset.sum_insert (by simp), add_comm]
+    · have hset : (Finset.univ.filter fun k : Fin n => k.val < t + 1) =
+          (Finset.univ.filter fun k : Fin n => k.val < t) := by
+        ext k
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        have hk := k.isLt
+        omega
+      rw [ic0DotPrefix, dite_eq_right ht, ih, hset]
+
+private theorem ic0DotPrefix_congr {u u' v v' : Fin n → ℝ} {t : ℕ}
+    (hu : ∀ k : Fin n, k.val < t → u k = u' k) (hv : ∀ k : Fin n, k.val < t → v k = v' k) :
+    ic0DotPrefix u v t = ic0DotPrefix u' v' t := by
+  rw [ic0DotPrefix_eq_sum, ic0DotPrefix_eq_sum]
+  apply Finset.sum_congr rfl
+  intro k hk
+  have h := (Finset.mem_filter.mp hk).2
+  rw [hu k h, hv k h]
+
+/-- Fill a row before its diagonal. A dropped entry keeps its initial zero.
+Earlier rows of the factor are supplied in the matrix $B$. -/
+def ic0RowPrefix {α : Type*} [OfNat α 0] [Add α] [Sub α] [Mul α] [Div α]
+    (arith : IC0Arithmetic α) (A B : Matrix (Fin n) (Fin n) α) (i : Fin n) :
+    ℕ → (Fin n → α)
+  | 0 => fun _ => 0
+  | k + 1 =>
+    let r := ic0RowPrefix arith A B i k
+    if hk : k < n then
+      let j : Fin n := ⟨k, hk⟩
+      if arith.isZero (A i j) then r
+      else Function.update r j ((A i j - ic0DotPrefix r (B j) k) / B j j)
+    else r
+
+private def ic0SetRow {α : Type*} (B : Matrix (Fin n) (Fin n) α) (i : Fin n)
+    (r : Fin n → α) : Matrix (Fin n) (Fin n) α :=
+  Matrix.of fun j k => if j = i then r k else B j k
+
+private theorem ic0SetRow_same {α : Type*} (B : Matrix (Fin n) (Fin n) α) (i : Fin n)
+    (r : Fin n → α) : ic0SetRow B i r i = r := by
+  funext k
+  simp [ic0SetRow]
+
+private theorem ic0SetRow_other {α : Type*} (B : Matrix (Fin n) (Fin n) α) {i j : Fin n}
+    (r : Fin n → α) (hji : j ≠ i) : ic0SetRow B i r j = B j := by
+  funext k
+  simp [ic0SetRow, hji]
+
+/-- Complete a row and report its radicand when it fails the pivot test. -/
+def ic0CompleteRow {α : Type*} [OfNat α 0] [Add α] [Sub α] [Mul α] [Div α]
+    (arith : IC0Arithmetic α) (A B : Matrix (Fin n) (Fin n) α) (i : Fin n) :
+    Except (IC0Breakdown n α) (Matrix (Fin n) (Fin n) α) :=
+  let r := ic0RowPrefix arith A B i i.val
+  let d := A i i - ic0DotPrefix r r i.val
+  if arith.positive d then
+    .ok (ic0SetRow B i (Function.update r i (arith.sqrt d)))
+  else .error ⟨i, d⟩
+
+/-- The first $k$ rows of IC(0). A failed row stops the loop and preserves the
+first failure report. -/
+def ic0Rows {α : Type*} [OfNat α 0] [Add α] [Sub α] [Mul α] [Div α]
+    (arith : IC0Arithmetic α) (A : Matrix (Fin n) (Fin n) α) :
+    ℕ → Except (IC0Breakdown n α) (Matrix (Fin n) (Fin n) α)
+  | 0 => .ok (fun _ _ => 0)
+  | k + 1 => do
+    let B ← ic0Rows arith A k
+    if hk : k < n then ic0CompleteRow arith A B ⟨k, hk⟩
+    else pure B
+
+/-- Exact real tests and square root. -/
+noncomputable def ic0RealArithmetic : IC0Arithmetic ℝ := by
+  classical
+  exact ⟨fun x => decide (x = 0), fun x => decide (0 < x), Real.sqrt⟩
+
+/-- **Algorithm 2.3** of [elman2014finite]. Compute the lower IC(0) factor in
+row order. The full numerator $a_{ij} - ∑_{k<j} l_{ik}l_{jk}$ is divided by
+$l_{jj}$. Entries before the first retained position contribute zero, so
+the loop may start at zero. A nonpositive diagonal radicand reports breakdown. -/
+noncomputable def algorithm_2_3 (A : Mat) : Except (IC0Breakdown n ℝ) Mat :=
+  ic0Rows ic0RealArithmetic A n
+
+/-- Executable floating-point Algorithm 2.3. A nonpositive, infinite, or NaN
+diagonal radicand stops the recurrence. Exact matrix identities are stated
+for the real instantiation. -/
+def algorithm_2_3_float (A : Matrix (Fin n) (Fin n) Float) :
+    Except (IC0Breakdown n Float) (Matrix (Fin n) (Fin n) Float) :=
+  ic0Rows ⟨(· == 0), fun x => x.isFinite && decide (0 < x), Float.sqrt⟩ A n
+
+private theorem ic0RowPrefix_real_spec (A B : Mat) (i : Fin n) (t : ℕ) (ht : t ≤ i.val) :
+    let r := ic0RowPrefix ic0RealArithmetic A B i t
+    (∀ j : Fin n, t ≤ j.val → r j = 0) ∧
+      ∀ j : Fin n, j.val < t →
+        r j = if A i j = 0 then 0 else
+          (A i j - ic0DotPrefix r (B j) j.val) / B j j := by
+  classical
+  dsimp only
+  induction t with
+  | zero => simp [ic0RowPrefix]
+  | succ t ih =>
+    let r := ic0RowPrefix ic0RealArithmetic A B i t
+    let R := ic0RowPrefix ic0RealArithmetic A B i (t + 1)
+    have htn : t < n := (Nat.lt_of_succ_le ht).trans i.isLt
+    let c : Fin n := ⟨t, htn⟩
+    obtain ⟨hzero, hrec⟩ := ih (Nat.le_of_succ_le ht)
+    have hstep : R = if A i c = 0 then r else
+        Function.update r c ((A i c - ic0DotPrefix r (B c) t) / B c c) := by
+      change ic0RowPrefix ic0RealArithmetic A B i (t + 1) = _
+      rw [ic0RowPrefix, dite_eq_left htn]
+      change (if (ic0RealArithmetic.isZero (A i c)) then r else
+        Function.update r c ((A i c - ic0DotPrefix r (B c) t) / B c c)) = _
+      simp only [ic0RealArithmetic, decide_eq_true_eq]
+    have hold (j : Fin n) (hj : j ≠ c) : R j = r j := by
+      rw [hstep]
+      split <;> simp [Function.update_of_ne hj]
+    have hold' (j : Fin n) (hj : j.val ≠ t) : R j = r j :=
+      hold j (fun h => hj (congrArg Fin.val h))
+    change (∀ j : Fin n, t + 1 ≤ j.val → R j = 0) ∧ _
+    refine ⟨fun j hj => (hold' j (by omega)).trans (hzero j (by omega)), ?_⟩
+    intro j hj
+    change R j = if A i j = 0 then 0 else (A i j - ic0DotPrefix R (B j) j.val) / B j j
+    by_cases he : j.val = t
+    · have heq : j = c := Fin.ext he
+      subst j
+      have hsum : ic0DotPrefix R (B c) t = ic0DotPrefix r (B c) t :=
+        ic0DotPrefix_congr (fun k hk => hold' k (by omega)) (fun _ _ => rfl)
+      change R c = if A i c = 0 then 0 else (A i c - ic0DotPrefix R (B c) t) / B c c
+      rw [hsum]
+      have hc0 : r c = 0 := hzero c le_rfl
+      by_cases hz : A i c = 0
+      · simp [hstep, hz, hc0]
+      · simp [hstep, hz]
+    · have hjt : j.val < t := by omega
+      have hsum : ic0DotPrefix R (B j) j.val = ic0DotPrefix r (B j) j.val :=
+        ic0DotPrefix_congr (fun k hk => hold' k (by omega)) (fun _ _ => rfl)
+      rw [hold' j he, hsum]
+      exact hrec j hjt
+
+/-- The entry of a lower-triangular Gram product splits at the column index. -/
+private theorem ic0_gram_entry (B : Mat) (i j : Fin n)
+    (hrow : ∀ k : Fin n, j < k → B j k = 0) :
+    (B * Bᵀ) i j = ic0DotPrefix (B i) (B j) j.val + B i j * B j j := by
+  rw [Matrix.mul_apply, ic0DotPrefix_eq_sum]
+  simp only [transpose_apply]
+  let s := Finset.univ.filter fun k : Fin n => k.val < j.val
+  have hnot : j ∉ s := by simp [s]
+  calc
+    (∑ k : Fin n, B i k * B j k) = ∑ k ∈ insert j s, B i k * B j k := by
+      symm
+      apply Finset.sum_subset (Finset.subset_univ _)
+      intro k _ hk
+      have hjk : j < k := by
+        simp only [s, Finset.mem_insert, Finset.mem_filter, Finset.mem_univ, true_and] at hk
+        exact lt_of_le_of_ne (le_of_not_gt (fun h => hk (Or.inr h))) (fun h => hk (Or.inl h.symm))
+      rw [hrow k hjk, mul_zero]
+    _ = _ := by rw [Finset.sum_insert hnot, add_comm]
+
+private structure IC0Prefix (A B : Mat) (k : ℕ) : Prop where
+  lower : ∀ i j, i < j → B i j = 0
+  untouched : ∀ i j, k ≤ i.val → B i j = 0
+  diag_pos : ∀ i, i.val < k → 0 < B i i
+  dropped : ∀ i j, (i, j) ∈ A.zeroPattern → B i j = 0
+  agree : ∀ i j, i.val < k → j ≤ i → (i, j) ∉ A.zeroPattern → (B * Bᵀ) i j = A i j
+
+private theorem ic0CompleteRow_spec {A B C : Mat} (i : Fin n)
+    (hB : IC0Prefix A B i.val) (hr : ic0CompleteRow ic0RealArithmetic A B i = .ok C) :
+    IC0Prefix A C (i.val + 1) := by
+  classical
+  let r := ic0RowPrefix ic0RealArithmetic A B i i.val
+  let d := A i i - ic0DotPrefix r r i.val
+  let D : Mat := ic0SetRow B i (Function.update r i (Real.sqrt d))
+  have hrun : ic0CompleteRow ic0RealArithmetic A B i =
+      if 0 < d then .ok D else .error ⟨i, d⟩ := by
+    change (if ic0RealArithmetic.positive d then Except.ok D
+      else Except.error (⟨i, d⟩ : IC0Breakdown n ℝ)) = _
+    simp only [ic0RealArithmetic, decide_eq_true_eq]
+  rw [hrun] at hr
+  split at hr
+  · next hd =>
+    obtain rfl := Except.ok.inj hr.symm
+    obtain ⟨hzero, hrec⟩ := ic0RowPrefix_real_spec A B i i.val le_rfl
+    change ∀ j : Fin n, i.val ≤ j.val → r j = 0 at hzero
+    change ∀ j : Fin n, j.val < i.val →
+      r j = if A i j = 0 then 0 else (A i j - ic0DotPrefix r (B j) j.val) / B j j at hrec
+    have hold {j : Fin n} (hj : j ≠ i) : D j = B j := ic0SetRow_other _ _ hj
+    have hnew {j : Fin n} (hj : j ≠ i) : D i j = r j := by
+      dsimp only [D]
+      rw [ic0SetRow_same, Function.update_of_ne hj]
+    have hii : D i i = Real.sqrt d := by
+      dsimp only [D]
+      rw [ic0SetRow_same, Function.update_self]
+    have hpre (j : Fin n) (hj : j.val < i.val) : D i j = r j :=
+      hnew (fun h => (Nat.ne_of_lt hj) (congrArg Fin.val h))
+    have hlow (j k : Fin n) (hjk : j < k) : D j k = 0 := by
+      by_cases hj : j = i
+      · subst j
+        rw [hnew (ne_of_gt hjk)]
+        exact hzero k hjk.le
+      · rw [hold hj]
+        exact hB.lower j k hjk
+    refine ⟨hlow, ?_, ?_, ?_, ?_⟩
+    · intro j k hj
+      have hne : j ≠ i := fun h => by rw [h] at hj; omega
+      rw [hold hne]
+      exact hB.untouched j k (by omega)
+    · intro j hj
+      by_cases hji : j = i
+      · subst j
+        rw [hii]
+        exact Real.sqrt_pos.mpr hd
+      · rw [hold hji]
+        have hne : j.val ≠ i.val := fun h => hji (Fin.ext h)
+        exact hB.diag_pos j (by omega)
+    · intro j k h
+      by_cases hj : j = i
+      · subst j
+        rw [hnew h.2.symm]
+        rcases lt_or_ge k i with hk | hk
+        · simpa only [ite_eq_left h.1] using hrec k hk
+        · exact hzero k hk
+      · rw [hold hj]
+        exact hB.dropped j k h
+    · intro j k hj hkj hkeep
+      by_cases hji : j = i
+      · subst j
+        rw [ic0_gram_entry D i k (hlow k)]
+        rcases eq_or_lt_of_le hkj with he | hk
+        · subst k
+          rw [ic0DotPrefix_congr hpre hpre, hii, Real.mul_self_sqrt hd.le]
+          dsimp only [d]
+          ring
+        · have hk' : k ≠ i := ne_of_lt hk
+          have ha : A i k ≠ 0 := fun h => hkeep ⟨h, hk'.symm⟩
+          have hd' : B k k ≠ 0 := (hB.diag_pos k hk).ne'
+          rw [hold hk', ic0DotPrefix_congr (fun p hp => hpre p (hp.trans hk))
+            (fun _ _ => rfl), hpre k hk, hrec k hk, ite_eq_right ha, div_mul_cancel₀ _ hd']
+          ring
+      · have hjne : j.val ≠ i.val := fun h => hji (Fin.ext h)
+        have hjlt : j.val < i.val := by omega
+        have hkne : k ≠ i := fun h => (not_lt_of_ge hkj) (by simpa [h] using hjlt)
+        simp only [Matrix.mul_apply, Matrix.transpose_apply]
+        rw [hold hji, hold hkne]
+        exact hB.agree j k hjlt hkj hkeep
+  · contradiction
+
+private theorem ic0Rows_real_spec (A : Mat) (k : ℕ) {B : Mat}
+    (hk : k ≤ n) (hr : ic0Rows ic0RealArithmetic A k = .ok B) : IC0Prefix A B k := by
+  induction k generalizing B with
+  | zero =>
+    obtain rfl := Except.ok.inj hr.symm
+    exact ⟨fun _ _ _ => rfl, fun _ _ _ => rfl, fun _ h => (Nat.not_lt_zero _ h).elim,
+      fun _ _ _ => rfl, fun _ _ h => (Nat.not_lt_zero _ h).elim⟩
+  | succ k ih =>
+    have hkn : k < n := by omega
+    cases hB : ic0Rows ic0RealArithmetic A k with
+    | error e =>
+      rw [ic0Rows, hB] at hr
+      change Except.error e = Except.ok B at hr
+      contradiction
+    | ok B₀ =>
+      have hp := ih (Nat.le_of_lt hkn) hB
+      have hs : ic0CompleteRow ic0RealArithmetic A B₀ ⟨k, hkn⟩ = .ok B := by
+        rw [ic0Rows, hB] at hr
+        change (if hk : k < n then ic0CompleteRow ic0RealArithmetic A B₀ ⟨k, hk⟩
+          else .ok B₀) = .ok B at hr
+        rwa [dite_eq_left hkn] at hr
+      exact ic0CompleteRow_spec ⟨k, hkn⟩ hp hs
+
+/-- On success the factor is lower triangular, has a positive diagonal, and
+agrees with the symmetric input after multiplying by its transpose at every
+retained entry and on the diagonal. -/
+theorem algorithm_2_3_isIC0 {A G : Mat} (hA : A.IsSymm)
+    (hr : algorithm_2_3 A = .ok G) : A.IsIC0 G ∧ ∀ i, 0 < G i i := by
+  have h := ic0Rows_real_spec A n le_rfl hr
+  refine ⟨⟨h.lower, h.dropped, ?_⟩, fun i => h.diag_pos i i.isLt⟩
+  intro i j hij
+  rcases le_or_gt j i with hji | hji
+  · exact h.agree i j i.isLt hji hij
+  · have hji' : (j, i) ∉ A.zeroPattern := fun ht => hij ⟨(hA.apply j i).trans ht.1, ht.2.symm⟩
+    have hs : (G * Gᵀ).IsSymm := by rw [Matrix.IsSymm, transpose_mul, transpose_transpose]
+    exact (hs.apply j i).trans ((h.agree j i j.isLt hji.le hji').trans (hA.apply i j))
+
+private theorem ic0CompleteRow_eq_factor {A G B : Mat} (hG : A.IsIC0 G)
+    (hdiag : ∀ i, 0 < G i i) (i : Fin n) (hB : ∀ j : Fin n, j < i → B j = G j) :
+    ic0CompleteRow ic0RealArithmetic A B i = .ok (ic0SetRow B i (G i)) := by
+  classical
+  let r := ic0RowPrefix ic0RealArithmetic A B i i.val
+  obtain ⟨hz, hrec⟩ := ic0RowPrefix_real_spec A B i i.val le_rfl
+  change ∀ j : Fin n, i.val ≤ j.val → r j = 0 at hz
+  change ∀ j : Fin n, j.val < i.val →
+    r j = if A i j = 0 then 0 else (A i j - ic0DotPrefix r (B j) j.val) / B j j at hrec
+  have hearlier (t : ℕ) : ∀ j : Fin n, j.val = t → j < i → r j = G i j := by
+    induction t using Nat.strong_induction_on with
+    | h t ih =>
+      intro j hj hji
+      rw [hrec j hji]
+      by_cases ha : A i j = 0
+      · rw [ite_eq_left ha, hG.l_eq_zero_of_mem i j ⟨ha, ne_of_gt hji⟩]
+      · rw [ite_eq_right ha, hB j hji]
+        have hsum : ic0DotPrefix r (G j) j.val = ic0DotPrefix (G i) (G j) j.val := by
+          refine ic0DotPrefix_congr (fun k hk => ?_) (fun _ _ => rfl)
+          exact ih k.val (hk.trans_eq hj) k rfl (hk.trans hji)
+        rw [hsum, div_eq_iff (hdiag j).ne']
+        have hmatch := hG.agree i j (fun h => ha h.1)
+        rw [ic0_gram_entry G i j (hG.l_eq_zero_of_lt j)] at hmatch
+        linarith
+  have hpre (j : Fin n) (hj : j.val < i.val) : r j = G i j :=
+    hearlier j.val j rfl hj
+  let d := A i i - ic0DotPrefix r r i.val
+  have hd : d = G i i ^ 2 := by
+    change A i i - ic0DotPrefix r r i.val = _
+    rw [ic0DotPrefix_congr hpre hpre]
+    have hmatch := hG.agree i i (Matrix.diag_notMem_zeroPattern A i)
+    rw [ic0_gram_entry G i i (hG.l_eq_zero_of_lt i), ← pow_two] at hmatch
+    linarith
+  have hdpos : 0 < d := hd ▸ sq_pos_of_pos (hdiag i)
+  have hrow : Function.update r i (Real.sqrt d) = G i := by
+    funext j
+    by_cases hji : j = i
+    · subst j
+      rw [Function.update_self, hd, Real.sqrt_sq (hdiag i).le]
+    · rw [Function.update_of_ne hji]
+      rcases lt_or_gt_of_ne hji with hj | hj
+      · exact hpre j hj
+      · rw [hz j hj.le, hG.l_eq_zero_of_lt i j hj]
+  change (if ic0RealArithmetic.positive d then
+    Except.ok (ic0SetRow B i (Function.update r i (ic0RealArithmetic.sqrt d)))
+    else Except.error (⟨i, d⟩ : IC0Breakdown n ℝ)) = Except.ok (ic0SetRow B i (G i))
+  simp [ic0RealArithmetic, hdpos, hrow]
+
+/-- Any positive-diagonal factor satisfying the IC(0) equations is computed
+by the row recurrence. This gives completeness as well as uniqueness. -/
+theorem algorithm_2_3_eq_of_isIC0 {A G : Mat} (hG : A.IsIC0 G)
+    (hdiag : ∀ i, 0 < G i i) : algorithm_2_3 A = .ok G := by
+  have hrun (k : ℕ) (hk : k ≤ n) : ∃ B : Mat, ic0Rows ic0RealArithmetic A k = .ok B ∧
+      ∀ i : Fin n, i.val < k → B i = G i := by
+    induction k with
+    | zero =>
+      exact ⟨fun _ _ => 0, rfl, fun i hi => (Nat.not_lt_zero _ hi).elim⟩
+    | succ k ih =>
+      have hkn : k < n := by omega
+      let i : Fin n := ⟨k, hkn⟩
+      obtain ⟨B, hB, happly⟩ := ih (Nat.le_of_lt hkn)
+      refine ⟨ic0SetRow B i (G i), ?_, ?_⟩
+      · rw [ic0Rows, hB]
+        change (if ht : k < n then ic0CompleteRow ic0RealArithmetic A B ⟨k, ht⟩
+          else .ok B) = .ok (ic0SetRow B i (G i))
+        rw [dite_eq_left hkn]
+        exact ic0CompleteRow_eq_factor hG hdiag i happly
+      · intro j hj
+        by_cases hji : j = i
+        · subst j
+          exact ic0SetRow_same _ _ _
+        · rw [ic0SetRow_other _ _ hji]
+          have hv : j.val ≠ k := fun h => hji (Fin.ext h)
+          exact happly j (by omega)
+  obtain ⟨B, hB, happly⟩ := hrun n le_rfl
+  have he : B = G := by ext i j; exact congrFun (happly i i.isLt) j
+  exact he ▸ hB
+
+/-- For a symmetric input, an exact successful run is equivalent to the
+positive-diagonal IC(0) specification. -/
+theorem algorithm_2_3_eq_ok_iff {A G : Mat} (hA : A.IsSymm) :
+    algorithm_2_3 A = .ok G ↔ A.IsIC0 G ∧ ∀ i, 0 < G i i :=
+  ⟨algorithm_2_3_isIC0 hA, fun ⟨hG, hdiag⟩ => algorithm_2_3_eq_of_isIC0 hG hdiag⟩
+
+/-- The exact IC(0) run succeeds on a Stieltjes matrix. Its output is the
+unique incomplete Cholesky factor with a positive diagonal. -/
+theorem algorithm_2_3_stieltjes {A : Mat} (hA : A.IsStieltjes) :
+    ∃! G : Mat, algorithm_2_3 A = .ok G ∧ A.IsIC0 G ∧ ∀ i, 0 < G i i := by
+  obtain ⟨G, hG, hdiag⟩ := hA.exists_isIC (P := A.zeroPattern)
+    (fun i j h => ⟨(hA.isSymm.apply i j).trans h.1, h.2.symm⟩)
+    (Matrix.diag_notMem_zeroPattern A)
+  refine ⟨G, ⟨algorithm_2_3_eq_of_isIC0 hG hdiag, hG, hdiag⟩, ?_⟩
+  intro H hH
+  exact hH.2.1.eq_of_diag_pos hG (Matrix.diag_notMem_zeroPattern A) hH.2.2 hdiag
+
+/-- The preconditioner associated with a lower incomplete Cholesky factor. -/
+def ic0PreconditionerMatrix (G : Mat) : Mat := G * Gᵀ
+
+/-- Return the computed factor and its preconditioner, or report the original
+pivot breakdown. -/
+noncomputable def ic0FactorAndPreconditioner (A : Mat) :
+    Except (IC0Breakdown n ℝ) (Mat × Mat) :=
+  (algorithm_2_3 A).map fun G => (G, ic0PreconditionerMatrix G)
+
+/-- A successful result consists of the original factor and its Gram matrix. -/
+theorem ic0FactorAndPreconditioner_of_ok {A G : Mat} (h : algorithm_2_3 A = .ok G) :
+    ic0FactorAndPreconditioner A = .ok (G, ic0PreconditionerMatrix G) := by
+  rw [ic0FactorAndPreconditioner, h]
+  rfl
+
+/-- On a successful symmetric run the IC(0) preconditioner is SPD, with no
+assumption that the input itself is positive definite. The factor has the
+original sparsity and its Gram product agrees on every retained entry. -/
+theorem ic0_preconditioner_properties {A G : Mat} (hA : A.IsSymm)
+    (hr : algorithm_2_3 A = .ok G) :
+    A.IsIC0 G ∧ (ic0PreconditionerMatrix G).PosDef := by
+  obtain ⟨hG, hdiag⟩ := algorithm_2_3_isIC0 hA hr
+  have hlow : G.IsLowerTriangular := fun i j h => hG.l_eq_zero_of_lt i j h
+  have hunit : IsUnit G := hlow.isUnit_iff.mpr fun i => (hdiag i).ne'
+  refine ⟨hG, ?_⟩
+  have h := Matrix.PosDef.conjTranspose_mul_self Gᵀ
+    (Matrix.mulVec_injective_iff_isUnit.mpr ((Matrix.isUnit_transpose G).mpr hunit))
+  simpa [ic0PreconditionerMatrix, conjTranspose_eq_transpose_of_trivial] using h
+
+/-- Apply the IC(0) preconditioner by forward substitution with $G$ followed
+by backward substitution with $G^T$. -/
+noncomputable def ic0ApplyPreconditioner (G : Mat) (b : Fin n → ℝ) : Fin n → ℝ :=
+  Gᵀ.backSubst (G.forwardSubst b)
+
+/-- The two triangular solves compute the action of $(GG^T)^{-1}$. -/
+theorem ic0ApplyPreconditioner_eq_inv_mulVec {A G : Mat} (hA : A.IsSymm)
+    (hr : algorithm_2_3 A = .ok G) (b : Fin n → ℝ) :
+    ic0ApplyPreconditioner G b = (ic0PreconditionerMatrix G)⁻¹ *ᵥ b := by
+  obtain ⟨hG, hdiag⟩ := algorithm_2_3_isIC0 hA hr
+  have hlo : G.IsLowerTriangular := fun i j hij => hG.l_eq_zero_of_lt i j hij
+  have hup : Gᵀ.IsUpperTriangular := fun i j hij => hG.l_eq_zero_of_lt j i hij
+  have hd : ∀ i, G i i ≠ 0 := fun i => (hdiag i).ne'
+  have hu := (ic0_preconditioner_properties hA hr).2.isUnit
+  apply (Matrix.mulVec_injective_iff_isUnit.mpr hu)
+  have hm : ic0PreconditionerMatrix G *ᵥ ic0ApplyPreconditioner G b = b := by
+    unfold ic0PreconditionerMatrix ic0ApplyPreconditioner
+    rw [← Matrix.mulVec_mulVec, Matrix.mulVec_backSubst _ hup hd,
+      Matrix.mulVec_forwardSubst _ hlo hd]
+  rw [hm, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _
+    ((Matrix.isUnit_iff_isUnit_det _).mp hu), Matrix.one_mulVec]
+
+/-- A modified incomplete Cholesky factor keeps the original lower pattern
+and the original retained off-diagonal equations. On the diagonal, row-sum
+preservation replaces exact agreement. -/
+def modifiedIncompleteCholesky (A G : Mat) : Prop :=
+  G.IsLowerTriangular ∧
+    (∀ i j, (i, j) ∈ A.zeroPattern → G i j = 0) ∧
+    (∀ i j, i ≠ j → (i, j) ∉ A.zeroPattern → (ic0PreconditionerMatrix G) i j = A i j) ∧
+    (ic0PreconditionerMatrix G) *ᵥ (1 : Fin n → ℝ) = A *ᵥ 1
+
+/-- The residual of the modified preconditioner vanishes on the constant
+coefficient vector. -/
+theorem modifiedIncompleteCholesky_residual_mulVec_one {A G : Mat}
+    (h : modifiedIncompleteCholesky A G) :
+    (A - ic0PreconditionerMatrix G) *ᵥ (1 : Fin n → ℝ) = 0 := by
+  rw [Matrix.sub_mulVec, h.2.2.2, sub_self]
+
+private theorem ic0Rows_error_spec (A : Mat) (k : ℕ) (hk : k ≤ n)
+    {e : IC0Breakdown n ℝ} (h : ic0Rows ic0RealArithmetic A k = .error e) :
+    e.row.val < k ∧ ∃ B : Mat, ic0Rows ic0RealArithmetic A e.row.val = .ok B ∧
+      let r := ic0RowPrefix ic0RealArithmetic A B e.row e.row.val
+      e.radicand = A e.row e.row - ic0DotPrefix r r e.row.val ∧ e.radicand ≤ 0 := by
+  induction k generalizing e with
+  | zero => cases h
+  | succ k ih =>
+    have hkn : k < n := by omega
+    cases hB : ic0Rows ic0RealArithmetic A k with
+    | error e₀ =>
+      rw [ic0Rows, hB] at h
+      change Except.error e₀ = Except.error e at h
+      obtain rfl := Except.error.inj h.symm
+      have hh := ih (Nat.le_of_lt hkn) hB
+      exact ⟨hh.1.trans (Nat.lt_succ_self k), hh.2⟩
+    | ok B =>
+      rw [ic0Rows, hB] at h
+      change (if ht : k < n then ic0CompleteRow ic0RealArithmetic A B ⟨k, ht⟩
+        else .ok B) = .error e at h
+      rw [dite_eq_left hkn] at h
+      let i : Fin n := ⟨k, hkn⟩
+      let r := ic0RowPrefix ic0RealArithmetic A B i k
+      let d := A i i - ic0DotPrefix r r k
+      change (if ic0RealArithmetic.positive d then
+        .ok (ic0SetRow B i (Function.update r i (Real.sqrt d)))
+        else .error ⟨i, d⟩) = Except.error e at h
+      by_cases hd : 0 < d
+      · simp [ic0RealArithmetic, hd] at h
+      · have he : (⟨i, d⟩ : IC0Breakdown n ℝ) = e := by
+          simpa [ic0RealArithmetic, hd] using h
+        subst e
+        exact ⟨Nat.lt_succ_self k, B, hB, rfl, le_of_not_gt hd⟩
+
+/-- A real breakdown report identifies the first unsuccessful row and its
+nonpositive diagonal radicand. The earlier rows were completed successfully. -/
+theorem algorithm_2_3_breakdown {A : Mat} {e : IC0Breakdown n ℝ}
+    (h : algorithm_2_3 A = .error e) :
+    ∃ B : Mat, ic0Rows ic0RealArithmetic A e.row.val = .ok B ∧
+      let r := ic0RowPrefix ic0RealArithmetic A B e.row e.row.val
+      e.radicand = A e.row e.row - ic0DotPrefix r r e.row.val ∧ e.radicand ≤ 0 :=
+  (ic0Rows_error_spec A n le_rfl h).2
+
+/-- A sufficiently large positive diagonal shift yields an exact successful
+IC(0) run for a real symmetric matrix with nonpositive off-diagonals. The
+shift makes every row strictly diagonally dominant with positive diagonal. -/
+theorem algorithm_2_3_exists_diagonal_shift_of_nonpos_offDiag (A : Mat) (hA : A.IsSymm)
+    (hZ : ∀ i j, i ≠ j → A i j ≤ 0) :
+    ∃ σ : ℝ, 0 < σ ∧ ∃ G : Mat, algorithm_2_3 (A + σ • 1) = .ok G := by
+  classical
+  let rowBound (i : Fin n) : ℝ := (∑ j ∈ Finset.univ.erase i, ‖A i j‖) + ‖A i i‖
+  have hn (i : Fin n) : 0 ≤ rowBound i :=
+    add_nonneg (Finset.sum_nonneg fun j _ => norm_nonneg _) (norm_nonneg _)
+  let σ := (∑ i, rowBound i) + 1
+  have hσ : 0 < σ := by
+    dsimp only [σ]
+    positivity
+  let S : Mat := A + σ • 1
+  have hdiag (i : Fin n) : S i i = A i i + σ := by simp [S]
+  have hoff (i j : Fin n) (hij : i ≠ j) : S i j = A i j := by
+    simp [S, Matrix.one_apply_ne hij]
+  have hbound (i : Fin n) : (∑ j ∈ Finset.univ.erase i, ‖A i j‖) < S i i := by
+    have hs : rowBound i ≤ ∑ j, rowBound j :=
+      Finset.single_le_sum (fun j _ => hn j) (Finset.mem_univ i)
+    have ha : -‖A i i‖ ≤ A i i := by
+      simpa only [Real.norm_eq_abs] using neg_abs_le (A i i)
+    dsimp only [rowBound] at hs
+    rw [hdiag]
+    dsimp only [σ]
+    linarith
+  have hpos (i : Fin n) : 0 < S i i :=
+    (Finset.sum_nonneg fun j _ => norm_nonneg _).trans_lt (hbound i)
+  have hdom : S.IsStrictDiagDominant := by
+    apply Matrix.isStrictDiagDominant_iff.mpr
+    intro i
+    rw [Real.norm_of_nonneg (hpos i).le]
+    have he : (∑ j ∈ Finset.univ.erase i, ‖S i j‖) =
+        ∑ j ∈ Finset.univ.erase i, ‖A i j‖ := by
+      refine Finset.sum_congr rfl fun j hj => ?_
+      rw [hoff i j (Finset.mem_erase.mp hj).1.symm]
+    rw [he]
+    exact hbound i
+  have hS : S.IsStieltjes := by
+    have hsym : S.IsSymm := hA.add (Matrix.isSymm_one.smul σ)
+    refine ⟨hdom.posDef (Matrix.isHermitian_iff_isSymm.mpr hsym) hpos, ?_⟩
+    intro i j hij
+    rw [hoff i j hij]
+    exact hZ i j hij
+  obtain ⟨G, hG, _⟩ := algorithm_2_3_stieltjes hS
+  exact ⟨σ, hσ, G, hG.1⟩
+
+/-- Row-sum preservation fixes the modified diagonal discrepancy to the
+negative sum of the off-diagonal discrepancies in that row. -/
+theorem modifiedIncompleteCholesky_diagonal {A G : Mat} (h : modifiedIncompleteCholesky A G)
+    (i : Fin n) :
+    (ic0PreconditionerMatrix G - A) i i =
+      -(∑ j ∈ Finset.univ.erase i, (ic0PreconditionerMatrix G - A) i j) := by
+  have hv : (ic0PreconditionerMatrix G - A) *ᵥ (1 : Fin n → ℝ) = 0 := by
+    rw [Matrix.sub_mulVec, h.2.2.2, sub_self]
+  have ht := congrFun hv i
+  have hsum : ∑ j, (ic0PreconditionerMatrix G - A) i j = 0 := by
+    simpa [Matrix.mulVec, dotProduct] using ht
+  have he := Finset.sum_erase_add Finset.univ
+    (fun j => (ic0PreconditionerMatrix G - A) i j) (Finset.mem_univ i)
+  linarith
+
+private abbrev ic0BreakdownExampleMatrix : Matrix (Fin 4) (Fin 4) ℝ :=
+  !![1, -1, 0, -1; -1, 2, -2, 0; 0, -2, 5, 2; -1, 0, 2, 3]
+
+private theorem ic0BreakdownExample_posDef : ic0BreakdownExampleMatrix.PosDef := by
+  let T : Matrix (Fin 4) (Fin 4) ℝ := !![1, 0, 0, 0; -1, 1, 0, 0; 0, -2, 1, 0; -1, -1, 0, 1]
+  have hT : T.IsLowerTriangular := by
+    intro i j hij
+    change (i : Fin 4).val < (j : Fin 4).val at hij
+    fin_cases i <;> fin_cases j <;> norm_num at hij <;> norm_num [T]
+  have hD (i : Fin 4) : T i i ≠ 0 := by fin_cases i <;> norm_num [T]
+  have hgram : T * Tᵀ = ic0BreakdownExampleMatrix := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [T, Matrix.mul_apply, Fin.sum_univ_four]
+  have hunit := (Matrix.isUnit_transpose T).mpr (hT.isUnit_iff.mpr hD)
+  have h := Matrix.PosDef.conjTranspose_mul_self Tᵀ
+    (Matrix.mulVec_injective_iff_isUnit.mpr hunit)
+  rw [← hgram]
+  simpa [conjTranspose_eq_transpose_of_trivial] using h
+
+private theorem ic0BreakdownExample_no_factor {G : Matrix (Fin 4) (Fin 4) ℝ}
+    (hG : ic0BreakdownExampleMatrix.IsIC0 G) (hD : ∀ i, 0 < G i i) : False := by
+  let A := ic0BreakdownExampleMatrix
+  have hentry (i j : Fin 4) (hkeep : (i, j) ∉ A.zeroPattern) :
+      ic0DotPrefix (G i) (G j) j.val + G i j * G j j = A i j :=
+    (ic0_gram_entry G i j (hG.l_eq_zero_of_lt j)).symm.trans (hG.agree i j hkeep)
+  have hsqrt (x : ℝ) (hx : 0 < x) (hs : x * x = 1) : x = 1 := by
+    have he := congrArg Real.sqrt hs
+    rwa [← pow_two, Real.sqrt_sq hx.le, Real.sqrt_one] at he
+  have hz20 : G 2 0 = 0 := hG.l_eq_zero_of_mem _ _ (by norm_num [A])
+  have hz31 : G 3 1 = 0 := hG.l_eq_zero_of_mem _ _ (by norm_num [A])
+  have h00 : G 0 0 = 1 := by
+    apply hsqrt _ (hD 0)
+    have h := hentry 0 0 (Matrix.diag_notMem_zeroPattern A 0)
+    norm_num [ic0DotPrefix, A] at h
+    exact h
+  have h10 : G 1 0 = -1 := by
+    have h := hentry 1 0 (by norm_num [A])
+    norm_num [ic0DotPrefix, A, h00] at h
+    exact h
+  have h30 : G 3 0 = -1 := by
+    have h := hentry 3 0 (by norm_num [A])
+    norm_num [ic0DotPrefix, A, h00] at h
+    exact h
+  have h11 : G 1 1 = 1 := by
+    apply hsqrt _ (hD 1)
+    have h := hentry 1 1 (Matrix.diag_notMem_zeroPattern A 1)
+    norm_num [ic0DotPrefix, A, h10] at h
+    linarith
+  have h21 : G 2 1 = -2 := by
+    have h := hentry 2 1 (by norm_num [A])
+    norm_num [ic0DotPrefix, A, hz20, h11] at h
+    exact h
+  have h22 : G 2 2 = 1 := by
+    apply hsqrt _ (hD 2)
+    have h := hentry 2 2 (Matrix.diag_notMem_zeroPattern A 2)
+    norm_num [ic0DotPrefix, A, hz20, h21] at h
+    linarith
+  have h32 : G 3 2 = 2 := by
+    have h := hentry 3 2 (by norm_num [A])
+    norm_num [ic0DotPrefix, A, h30, hz31, hz20, h22] at h
+    exact h
+  have h := hentry 3 3 (Matrix.diag_notMem_zeroPattern A 3)
+  norm_num [ic0DotPrefix, A, h30, hz31, h32] at h
+  nlinarith [sq_nonneg (G 3 3)]
+
+/-- Positive definiteness of the input alone does not prevent IC(0) pivot
+breakdown. This four-dimensional symmetric example is a positive-definite
+Gram matrix with no positive-diagonal factor in its IC(0) pattern. -/
+theorem algorithm_2_3_spd_breakdown_example :
+    ∃ A : Matrix (Fin 4) (Fin 4) ℝ, A.PosDef ∧ ∃ e, algorithm_2_3 A = .error e := by
+  refine ⟨ic0BreakdownExampleMatrix, ic0BreakdownExample_posDef, ?_⟩
+  cases h : algorithm_2_3 ic0BreakdownExampleMatrix with
+  | error e => exact ⟨e, rfl⟩
+  | ok G =>
+    obtain ⟨hG, hD⟩ := algorithm_2_3_isIC0
+      (Matrix.isHermitian_iff_isSymm.mp ic0BreakdownExample_posDef.isHermitian) h
+    exact (ic0BreakdownExample_no_factor hG hD).elim
 
 end ElmanSilvesterWathen.Chapter02
