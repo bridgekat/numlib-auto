@@ -19,6 +19,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section01
@@ -187,7 +188,7 @@ GMRES bound for exact invertible block preconditioning.
 | §2.5 Multigrid | `Chapter02.Section05` | Galerkin correction, cycles, and smoothing |
 | §3.1 Reference problems | `Chapter03.Section01` | Classical equations, flux, reference flows |
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
-| §3.3 Mixed Galerkin approximation | `Chapter03.Section03` | Saddle matrix, pressure kernel, flux |
+| §3.3 Mixed Galerkin approximation | `Chapter03.Section03`, `Chapter03.RectangularDiscontinuousPressure` | Saddle matrix, pressure kernels, and cell flux |
 | §3.4 Mixed approximation error | `Chapter03.Section04` | Mixed forms and quasi-optimality |
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
 | §4.1 Preconditioned MINRES | `Chapter04.Section01` | Weighted residuals and Uzawa |

@@ -227,6 +227,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section01

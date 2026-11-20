@@ -1,0 +1,154 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesRectReferenceCoord'
+source = 'elman2014finite, (3.59), centered rectangular basis'
+
+[[node]]
+id = 'stokesRectPMinusOneBasis'
+source = 'elman2014finite, (3.59), centered rectangular basis'
+
+[[node]]
+id = 'stokesRectPMinusOnePressure'
+source = 'elman2014finite, (3.57)–(3.58), local affine expansion'
+
+[[node]]
+id = 'stokesRectPMinusOnePressure_eq_sum'
+source = 'elman2014finite, (3.57)–(3.58), local affine expansion'
+
+[[node]]
+id = 'stokesRectPMinusOnePressure_of_constant'
+source = 'elman2014finite, after (3.63), cell-constant restriction'
+
+[[node]]
+id = 'stokesRectPMinusOnePressure_coefficients'
+source = 'elman2014finite, (3.60), centroid value and scaled slopes'
+
+[[node]]
+id = 'stokesRectQ2Bubble'
+source = 'elman2014finite, Figure 3.6 and (3.61)–(3.62), interior nodal velocity shape'
+
+[[node]]
+id = 'stokesRectQ2Bubble_eq_centerShape'
+source = 'elman2014finite, Figure 3.6 and (3.61)–(3.62), interior nodal velocity shape'
+
+[[node]]
+id = 'stokesRectQ2Bubble_zero_faces'
+source = 'elman2014finite, Figure 3.6 and (3.61)–(3.62), interior nodal velocity shape'
+
+[[node]]
+id = 'stokesRectQ2BubblePartial'
+source = 'elman2014finite, (3.61)–(3.63), physical derivatives and volume integral'
+
+[[node]]
+id = 'stokesRectQ2BubblePartial_apply'
+source = 'elman2014finite, (3.61)–(3.63), physical derivatives and volume integral'
+
+[[node]]
+id = 'stokesRectLocalBox'
+source = 'elman2014finite, Figure 3.6 and (3.61)–(3.62), interior nodal velocity shape'
+
+[[node]]
+id = 'stokesRectQ2Bubble_integral'
+source = 'elman2014finite, (3.61)–(3.63), physical derivatives and volume integral'
+
+[[node]]
+id = 'stokesRectPMinusOneDivergenceTranspose'
+source = 'elman2014finite, (3.61)–(3.63), two signed divergence rows'
+
+[[node]]
+id = 'stokesRectPMinusOneDivergenceTranspose_eq'
+source = 'elman2014finite, (3.61)–(3.63), two signed divergence rows'
+
+[[node]]
+id = 'stokesRectPMinusOneDivergenceTranspose_kernel'
+source = 'elman2014finite, after (3.63), one-cell constant kernel'
+
+[[node]]
+id = 'stokesRectPZeroBubbleDivergence'
+source = 'elman2014finite, after (3.63), cell-constant restriction'
+
+[[node]]
+id = 'stokesCellPressureExtension'
+source = 'elman2014finite, (3.56)–(3.59), discontinuous global pressure representatives'
+
+[[node]]
+id = 'stokesCellPressureExtension_ae'
+source = 'elman2014finite, (3.56)–(3.59), discontinuous global pressure representatives'
+
+[[node]]
+id = 'stokesCellConstantPressure'
+source = 'elman2014finite, after (3.63), cell-constant restriction'
+
+[[node]]
+id = 'stokesCellwisePZero'
+source = 'elman2014finite, after (3.63), cell-constant restriction'
+
+[[node]]
+id = 'stokesPressureForm_cellExtension'
+source = 'elman2014finite, (3.64), the cell pressure test and outward flux'
+
+[[node]]
+id = 'stokesCellVelocityRestrict'
+source = 'elman2014finite, (3.64), the cell pressure test and outward flux'
+
+[[node]]
+id = 'stokesCellVelocityRestrict_divergence_ae'
+source = 'elman2014finite, (3.64), the cell pressure test and outward flux'
+
+[[node]]
+id = 'stokesCellConstantPressure_eq_boundaryFlux'
+source = 'elman2014finite, (3.64), the cell pressure test and outward flux'
+
+[[node]]
+id = 'stokesElement_netFlux_zero'
+source = 'elman2014finite, (3.64), the cell pressure test and outward flux'
+
+[[node]]
+id = 'stokesCellwisePZero_netFlux_zero'
+source = 'elman2014finite, (3.64), the cell pressure test and outward flux'
+
+[[node]]
+id = 'stokesRectPMinusOneShape'
+source = 'elman2014finite, (3.59), centered rectangular basis'
+
+[[node]]
+id = 'stokesRectPMinusOneCellPressure'
+source = 'elman2014finite, (3.56)–(3.59), discontinuous global pressure representatives'
+
+[[node]]
+id = 'stokesRectCellwisePMinusOne'
+source = 'elman2014finite, (3.56)–(3.59), discontinuous global pressure representatives'
+
+[[node]]
+id = 'stokesCellwisePZero_le_rectPMinusOne'
+source = 'elman2014finite, §3.4.1, discontinuous affine and constant pairs'
+
+[[node]]
+id = 'stokesRectCellwisePMinusOne_continuity_PZero'
+source = 'elman2014finite, §3.4.1, discontinuous affine and constant pairs'
+
+[[node]]
+id = 'stokesRectDiscontinuousConformingCellRows'
+kind = 'theorem'
+source = 'elman2014finite, (3.61)–(3.64), §3.4.1'
+desc = '''
+Construct the zero-extended conforming Q₂ velocity shapes on a physical
+rectangular partition and identify their assembled weak-divergence entries
+with the Cartesian center-node rows. Instantiate the cell trace families.
+For a pressure space already restricted to zero global mean, justify
+the indicator tests modulo constants using the total flux condition.
+'''
+deps = ["stokesRectPMinusOneDivergenceTranspose_eq", "stokesCellConstantPressure_eq_boundaryFlux"]
+
+[[node]]
+id = 'stokesRectDiscontinuousMeshStability'
+kind = 'theorem'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.130)'
+desc = '''
+Construct mesh-uniform interface velocity tests for the element pressure
+means, combine them with the local slope control, and prove the discrete
+inf–sup and pressure approximation estimates with the required geometric
+hypotheses.
+'''
+deps = ["stokesRectDiscontinuousConformingCellRows", "stokesRectPMinusOneDivergenceTranspose_kernel"]
