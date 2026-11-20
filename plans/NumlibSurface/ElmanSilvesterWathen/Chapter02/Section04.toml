@@ -128,10 +128,11 @@ deps = ['algorithm_2_4']
 
 [[node]]
 id = 'minres_firstCG_breakdown'
-kind = 'theorem'
-desc = 'For symmetric indefinite A, identify the first zero denominator of raw CG after all earlier pivots are nonzero with the singular square Lanczos projection at that step.'
 source = 'elman2014finite, §2.4, after Algorithm 2.4'
-deps = ['minres_shortRecurrence_correct_stagnation']
+
+[[node]]
+id = 'minres_stagnates_of_firstCG_breakdown'
+source = 'elman2014finite, §2.4, after Algorithm 2.4'
 
 [[node]]
 id = 'minres_indefiniteFourthOrderExample'

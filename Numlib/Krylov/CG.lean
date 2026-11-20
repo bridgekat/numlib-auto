@@ -1197,6 +1197,23 @@ private theorem invariant_le (hAs : A.IsSymmetric) {k : ℕ}
   exact absurd hj' (lt_irrefl 0)
 
 omit hA in
+/-- The raw CG directions span the corresponding Krylov space as long as
+all preceding step denominators are nonzero. This requires no sign assumption. -/
+theorem span_direction_eq_of_nonzero_prefix {k : ℕ}
+    (hden : ∀ j < k, inner 𝕜 (A (iterate A b x₀ j).p) (iterate A b x₀ j).p ≠ 0) :
+    Submodule.span 𝕜 (Set.range fun i : Fin (k + 1) => (iterate A b x₀ i).p) =
+      subspace A (b - A x₀) (k + 1) := by
+  refine le_antisymm (dirSpan_le_subspace A b x₀ _) (subspace_le_dirSpan_of_apply b x₀ _ ?_)
+  intro j hj
+  have hjk : j < k := by omega
+  have hp : (iterate A b x₀ j).p ≠ 0 := fun hz =>
+    hden j hjk (by rw [hz, inner_zero_right])
+  have hα : alpha A (iterate A b x₀ j) ≠ 0 :=
+    div_ne_zero (inner_self_ne_zero.mpr
+      (fun hr => hp (direction_eq_zero_of_residual_eq_zero A b x₀ hr))) (hden j hjk)
+  exact apply_direction_mem_dirSpan_of_alpha_ne_zero b x₀ j hα
+
+omit hA in
 /-- Suppose that $\operatorname{Re} \langle A p_j, p_j \rangle > 0$ for all $j < k$. Then the first
 $k + 1$ directions span the Krylov subspace:
 $$\operatorname{span}\{p_0, \dots, p_k\} = \mathcal{K}_{k+1}(A, r_0), \qquad r_0 = b - A x_0.$$
@@ -1204,20 +1221,114 @@ This holds for every operator $A$ that satisfies the positivity hypothesis. -/
 theorem span_direction_eq_of_pos_prefix {k : ℕ}
     (hpos : ∀ j < k, 0 < RCLike.re (inner 𝕜 (A (iterate A b x₀ j).p) (iterate A b x₀ j).p)) :
     Submodule.span 𝕜 (Set.range fun i : Fin (k + 1) => (iterate A b x₀ i).p) =
-      subspace A (b - A x₀) (k + 1) := by
-  refine le_antisymm (dirSpan_le_subspace A b x₀ _) (subspace_le_dirSpan_of_apply b x₀ _ ?_)
-  intro j hj
-  have hjk : j < k := by omega
-  have hp : (iterate A b x₀ j).p ≠ 0 := by
-    intro hz
-    simpa [hz] using hpos j hjk
-  have hden : inner 𝕜 (A (iterate A b x₀ j).p) (iterate A b x₀ j).p ≠ 0 := by
-    intro hz
-    simpa [hz] using hpos j hjk
-  have hα : alpha A (iterate A b x₀ j) ≠ 0 :=
-    div_ne_zero (inner_self_ne_zero.mpr
-      (fun hr => hp (direction_eq_zero_of_residual_eq_zero A b x₀ hr))) hden
-  exact apply_direction_mem_dirSpan_of_alpha_ne_zero b x₀ j hα
+      subspace A (b - A x₀) (k + 1) :=
+  span_direction_eq_of_nonzero_prefix b x₀ fun j hj hn =>
+    (hpos j hj).ne' (by rw [hn, map_zero])
+
+omit hA in
+/-- For a symmetric operator, raw CG with nonzero denominators through step
+$k-1$ produces a Galerkin iterate at step $k$. -/
+theorem isGalerkinIterate_of_nonzero_prefix (hAs : A.IsSymmetric) {k : ℕ}
+    (hden : ∀ j < k, inner 𝕜 (A (iterate A b x₀ j).p) (iterate A b x₀ j).p ≠ 0) :
+    IsGalerkinIterate A b x₀ k (iterate A b x₀ k).x := by
+  refine ⟨iterate_sub_mem b x₀ k, ?_⟩
+  rcases k with _ | k
+  · simp
+  rw [← residual_eq, ← span_direction_eq_of_nonzero_prefix b x₀ (k := k) (fun j hj =>
+    hden j (by omega))]
+  refine Submodule.mem_orthogonal_span.2 ?_
+  rintro _ ⟨i, rfl⟩
+  have hI := invariant_of b x₀ hAs (k + 1) fun j hj he => False.elim (hden j hj he)
+  rw [← inner_conj_symm, hI.rp i i.isLt, map_zero]
+
+omit hA in
+/-- Once the next raw CG step denominator vanishes at a live residual,
+the square Galerkin equations at that next step are inconsistent. -/
+theorem not_exists_isGalerkinIterate_of_zero_denominator (hAs : A.IsSymmetric) {j : ℕ}
+    (hden : ∀ i < j, inner 𝕜 (A (iterate A b x₀ i).p) (iterate A b x₀ i).p ≠ 0)
+    (hr : (iterate A b x₀ j).r ≠ 0)
+    (hz : inner 𝕜 (A (iterate A b x₀ j).p) (iterate A b x₀ j).p = 0) :
+    ¬ ∃ x, IsGalerkinIterate A b x₀ (j + 1) x := by
+  let p := (iterate A b x₀ j).p
+  let K := subspace A (b - A x₀) (j + 1)
+  have hInv := invariant_of b x₀ hAs j fun i hi he => False.elim (hden i hi he)
+  have hAp : A p ∈ Kᗮ := by
+    dsimp only [K]
+    rw [← span_direction_eq_of_nonzero_prefix b x₀ hden]
+    refine Submodule.mem_orthogonal_span.2 ?_
+    rintro _ ⟨i, rfl⟩
+    change inner 𝕜 (iterate A b x₀ (i : ℕ)).p (A p) = 0
+    by_cases hi : (i : ℕ) < j
+    · rw [← inner_conj_symm, show inner 𝕜 (A p) (iterate A b x₀ i).p = 0 from hInv.pp i hi,
+        map_zero]
+    · have hi' : (i : ℕ) = j := by omega
+      rw [hi', ← inner_conj_symm, hz, map_zero]
+  rintro ⟨y, hy⟩
+  have hdiff : y - (iterate A b x₀ j).x ∈ K := by
+    rw [show y - (iterate A b x₀ j).x = (y - x₀) - ((iterate A b x₀ j).x - x₀) by abel]
+    exact K.sub_mem hy.mem (subspace_mono A (b - A x₀) (Nat.le_succ j) (iterate_sub_mem b x₀ j))
+  have hAorth : inner 𝕜 (y - (iterate A b x₀ j).x) (A p) = 0 :=
+    (Submodule.mem_orthogonal _ _).mp hAp _ hdiff
+  have hF : inner 𝕜 (b - A y) p = 0 :=
+    inner_eq_zero_symm.1 ((Submodule.mem_orthogonal _ _).mp hy.orth _
+      (direction_mem_subspace A b x₀ j))
+  have hR : inner 𝕜 (iterate A b x₀ j).r p = 0 := by
+    rw [residual_eq, show b - A (iterate A b x₀ j).x =
+      (b - A y) + A (y - (iterate A b x₀ j).x) by rw [map_sub]; abel,
+      inner_add_left, hF, hAs, hAorth, add_zero]
+  apply hr
+  apply (inner_self_eq_zero (𝕜 := 𝕜)).1
+  exact hInv.diag.symm.trans hR
+
+omit hA in
+private theorem eq_zero_of_orthogonal_of_nonzero_prefix (hAs : A.IsSymmetric)
+    {k : ℕ} (hden : ∀ j < k, inner 𝕜 (A (iterate A b x₀ j).p) (iterate A b x₀ j).p ≠ 0)
+    {x : E} (hx : x ∈ subspace A (b - A x₀) k)
+    (horth : A x ∈ (subspace A (b - A x₀) k)ᗮ) : x = 0 := by
+  rcases k with _ | k
+  · simpa using hx
+  rw [← span_direction_eq_of_nonzero_prefix b x₀ (k := k) (fun j hj => hden j (by omega))] at hx
+  obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun 𝕜).mp hx
+  let p (i : Fin (k + 1)) := (iterate A b x₀ i).p
+  change (∑ j, c j • p j) = x at hc
+  have hI (i : Fin (k + 1)) : Invariant A b x₀ i :=
+    invariant_of b x₀ hAs i fun j hj he => False.elim (hden j (by omega) he)
+  have hconj (i j : Fin (k + 1)) (hij : i ≠ j) : inner 𝕜 (A (p i)) (p j) = 0 := by
+    rcases lt_or_gt_of_ne hij with h | h
+    · have hh := (hI j).pp i h
+      change inner 𝕜 (A (p j)) (p i) = 0 at hh
+      rw [← inner_conj_symm, ← hAs, hh, map_zero]
+    · exact (hI i).pp j h
+  have hz (i : Fin (k + 1)) : c i = 0 := by
+    have hh : inner 𝕜 (A x) (p i) = 0 :=
+      inner_eq_zero_symm.1 ((Submodule.mem_orthogonal _ _).mp horth _
+        (subspace_mono A (b - A x₀) i.isLt (direction_mem_subspace A b x₀ i)))
+    rw [← hc, map_sum, sum_inner, Finset.sum_eq_single i] at hh
+    · rw [map_smul, inner_smul_left] at hh
+      have hc0 := (mul_eq_zero.mp hh).resolve_right (hden i i.isLt)
+      exact (map_eq_zero_iff _ (starRingEnd 𝕜).injective).mp hc0
+    · intro j _ hji
+      rw [map_smul, inner_smul_left, hconj j i hji, mul_zero]
+    · simp
+  rw [← hc]
+  simp [hz]
+
+omit hA in
+/-- Nonzero denominators through step $k-1$ give a unique Galerkin
+iterate at step $k$, even for an indefinite symmetric operator. -/
+theorem existsUnique_isGalerkinIterate_of_nonzero_prefix (hAs : A.IsSymmetric) {k : ℕ}
+    (hden : ∀ j < k, inner 𝕜 (A (iterate A b x₀ j).p) (iterate A b x₀ j).p ≠ 0) :
+    ∃! x, IsGalerkinIterate A b x₀ k x := by
+  let x := (iterate A b x₀ k).x
+  have hx := isGalerkinIterate_of_nonzero_prefix b x₀ hAs hden
+  refine ⟨x, hx, fun y hy => ?_⟩
+  have hmem : y - x ∈ subspace A (b - A x₀) k := by
+    rw [show y - x = (y - x₀) - (x - x₀) by abel]
+    exact Submodule.sub_mem _ hy.mem hx.mem
+  have horth : A (y - x) ∈ (subspace A (b - A x₀) k)ᗮ := by
+    rw [show A (y - x) = (b - A x) - (b - A y) by rw [map_sub]; abel]
+    exact Submodule.sub_mem _ hx.orth hy.orth
+  exact sub_eq_zero.mp (eq_zero_of_orthogonal_of_nonzero_prefix b x₀ hAs hden hmem horth)
 
 omit hA in
 /-- Let $A$ be symmetric, and suppose that $\operatorname{Re} \langle A p_j, p_j \rangle > 0$ for
@@ -1227,15 +1338,9 @@ $$x_k \in x_0 + \mathcal{K}_k(A, r_0), \qquad b - A x_k \perp \mathcal{K}_k(A, r
 -/
 theorem isGalerkinIterate_of_pos_prefix (hAs : A.IsSymmetric) {k : ℕ}
     (hpos : ∀ j < k, 0 < RCLike.re (inner 𝕜 (A (iterate A b x₀ j).p) (iterate A b x₀ j).p)) :
-    IsGalerkinIterate A b x₀ k (iterate A b x₀ k).x := by
-  refine ⟨iterate_sub_mem b x₀ k, ?_⟩
-  rcases k with _ | k
-  · simp
-  rw [← residual_eq, ← span_direction_eq_of_pos_prefix b x₀ (k := k) (fun j hj =>
-    hpos j (by omega))]
-  refine Submodule.mem_orthogonal_span.2 ?_
-  rintro _ ⟨i, rfl⟩
-  rw [← inner_conj_symm, (invariant_le b x₀ hAs hpos le_rfl).rp i i.isLt, map_zero]
+    IsGalerkinIterate A b x₀ k (iterate A b x₀ k).x :=
+  isGalerkinIterate_of_nonzero_prefix b x₀ hAs fun j hj hn =>
+    (hpos j hj).ne' (by rw [hn, map_zero])
 
 omit hA in
 /-- Let $A$ be symmetric, and suppose that $\operatorname{Re} \langle A p_j, p_j \rangle > 0$ for
@@ -1245,34 +1350,9 @@ theorem eq_zero_of_apply_eq_zero_of_mem_subspace_of_pos_prefix
     (hAs : A.IsSymmetric) {k : ℕ}
     (hpos : ∀ j < k, 0 < RCLike.re (inner 𝕜 (A (iterate A b x₀ j).p) (iterate A b x₀ j).p))
     {x : E} (hx : x ∈ subspace A (b - A x₀) k) (hAx : A x = 0) : x = 0 := by
-  rcases k with _ | k
-  · simpa using hx
-  rw [← span_direction_eq_of_pos_prefix b x₀ (k := k) (fun j hj => hpos j (by omega))] at hx
-  obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun 𝕜).mp hx
-  let p (i : Fin (k + 1)) := (iterate A b x₀ i).p
-  change (∑ j, c j • p j) = x at hc
-  have hconj (i j : Fin (k + 1)) (hij : i ≠ j) : inner 𝕜 (A (p i)) (p j) = 0 := by
-    rcases lt_or_gt_of_ne hij with h | h
-    · have hh := (invariant_le b x₀ hAs hpos (show (j : ℕ) ≤ k + 1 by omega)).pp i h
-      change inner 𝕜 (A (p j)) (p i) = 0 at hh
-      rw [← inner_conj_symm, ← hAs, hh, map_zero]
-    · exact (invariant_le b x₀ hAs hpos (show (i : ℕ) ≤ k + 1 by omega)).pp j h
-  have hz (i : Fin (k + 1)) : c i = 0 := by
-    have hh : inner 𝕜 (A x) (p i) = 0 := by rw [hAx, inner_zero_left]
-    rw [← hc, map_sum, sum_inner, Finset.sum_eq_single i] at hh
-    · rw [map_smul, inner_smul_left] at hh
-      have hn : inner 𝕜 (A (p i)) (p i) ≠ 0 := by
-        intro he
-        have hp := hpos i i.isLt
-        change 0 < RCLike.re (inner 𝕜 (A (p i)) (p i)) at hp
-        simp [he] at hp
-      have hc0 := (mul_eq_zero.mp hh).resolve_right hn
-      exact (map_eq_zero_iff _ (starRingEnd 𝕜).injective).mp hc0
-    · intro j _ hji
-      rw [map_smul, inner_smul_left, hconj j i hji, mul_zero]
-    · simp
-  rw [← hc]
-  simp [hz]
+  exact eq_zero_of_orthogonal_of_nonzero_prefix b x₀ hAs
+    (fun j hj hn => (hpos j hj).ne' (by rw [hn, map_zero])) hx
+    (by rw [hAx]; exact Submodule.zero_mem _)
 
 omit hA in
 /-- Let $A$ be symmetric, and suppose that $\operatorname{Re} \langle A p_j, p_j \rangle > 0$ for

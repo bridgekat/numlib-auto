@@ -29,8 +29,7 @@ including when the enclosing interval contains zero.
 
 ## Not formalized
 
-* Explicit diagonal similarity of the two finite residual column matrices
-  and the first breakdown of the raw CG recurrence for indefinite data.
+* Explicit diagonal similarity of the two finite residual column matrices.
 * A state-cached implementation with the textbook's single matrix-vector
   multiplication per step.
 -/
@@ -862,6 +861,57 @@ theorem minres_givensC_eq_zero_iff_lanczos_singular (A : Mat) (b x₀ : Vec) (hA
       Lanczos.tridiag (L A) (b - L A x₀) (j + 1) := by ext; simp
   rw [hm] at h
   simpa only [ne_eq, not_not] using not_congr h.symm
+
+/-- **Section 2.4** of [elman2014finite]. Given nonzero raw CG denominators
+at the previous steps, the next denominator vanishes exactly when the next
+square Lanczos projection is singular. The previous residual is live so long
+as the projected step is at most the grade. -/
+theorem minres_firstCG_breakdown (A : Mat) (b x₀ : Vec) (hA : (L A).IsSymmetric)
+    {j : ℕ} (hj : j + 1 ≤ grade (L A) (b - L A x₀))
+    (hprior : ∀ i < j,
+      ⟪L A (algorithm_2_1 A b x₀ i).p, (algorithm_2_1 A b x₀ i).p⟫ ≠ 0) :
+    ⟪L A (algorithm_2_1 A b x₀ j).p, (algorithm_2_1 A b x₀ j).p⟫ = 0 ↔
+      ¬ IsUnit (Lanczos.tridiag (L A) (b - L A x₀) (j + 1)) := by
+  have hr : (algorithm_2_1 A b x₀ j).r ≠ 0 := by
+    intro hr
+    rw [algorithm_2_1_residual, sub_eq_zero] at hr
+    have hgrade := grade_le_of_apply_eq (CG.iterate_sub_mem (A := L A) b x₀ j) hr.symm
+    omega
+  rw [← lanczos_hessenbergSq A (b - L A x₀) hA,
+    ← existsUnique_isGalerkinIterate_iff_isUnit (A := L A) (b := b) (x₀ := x₀) hj]
+  constructor
+  · intro hz hex
+    exact CG.not_exists_isGalerkinIterate_of_zero_denominator b x₀ hA hprior hr hz hex.exists
+  · intro hno
+    by_contra h
+    apply hno
+    apply CG.existsUnique_isGalerkinIterate_of_nonzero_prefix b x₀ hA
+    intro i hi
+    rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hi) with hEq | hLt
+    · subst i
+      exact h
+    · exact hprior i hLt
+
+/-- A raw CG breakdown with a live residual gives a stationary MINRES
+step, including the zero-pivot terminal case. -/
+theorem minres_stagnates_of_firstCG_breakdown (A : Mat) (b x₀ : Vec)
+    (hA : (L A).IsSymmetric) {j : ℕ} (hj : j + 1 ≤ grade (L A) (b - L A x₀))
+    (hprior : ∀ i < j,
+      ⟪L A (algorithm_2_1 A b x₀ i).p, (algorithm_2_1 A b x₀ i).p⟫ ≠ 0)
+    (hz : ⟪L A (algorithm_2_1 A b x₀ j).p, (algorithm_2_1 A b x₀ j).p⟫ = 0) :
+    (algorithm_2_4 A b x₀ (j + 1)).x = (algorithm_2_4 A b x₀ j).x := by
+  let H := Arnoldi.coeff (L A) (b - L A x₀)
+  by_cases hp : givensRho H j = 0
+  · rw [(algorithm_2_4_terminal_breakdown A b x₀ hA hj hp).1]
+  · have hp' : ∀ i < j + 1, givensRho H i ≠ 0 := by
+      intro i hi
+      rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hi) with he | he
+      · subst i
+        exact hp
+      · exact givensRho_arnoldi_ne_zero (by omega)
+    have hc := (minres_givensC_eq_zero_iff_lanczos_singular A b x₀ hA hj).2
+      ((minres_firstCG_breakdown A b x₀ hA hj hprior).1 hz)
+    exact (minres_shortRecurrence_correct_stagnation A b x₀ hA hj hp' hc).1
 
 /-- At the Lanczos grade on compatible data, the residual is zero and the
 Fischer recovery agrees with the exact MINRES iterate, including for singular systems. -/
