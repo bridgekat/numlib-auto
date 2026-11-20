@@ -374,6 +374,72 @@ local notation "H" => SobolevEuclidean d 1 2 Ω
 local notation "S" => SobolevMultiIndex.fnL ℝ
   (OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin d) ℝ)) 1 2 Ω volume
 
+/-- Velocity functions with every component in the same scalar finite element
+space, as in the expansions preceding (10.39). -/
+def unsteadyComponentVelocitySpace (X : Submodule ℝ H) : Submodule ℝ (StokesVelocity Ω) where
+  carrier := {u | ∀ a, u a ∈ X}
+  zero_mem' := fun _ => X.zero_mem
+  add_mem' := fun hu hv a => X.add_mem (hu a) (hv a)
+  smul_mem' := fun c _ hu a => X.smul_mem c (hu a)
+
+private noncomputable def componentVelocityCoordinates {ι : Type*} [Finite ι] {X : Submodule ℝ H}
+    (φ : Basis ι ℝ X) : unsteadyComponentVelocitySpace Ω X ≃ₗ[ℝ] (ι × Fin d → ℝ) where
+  toFun u ia := φ.equivFun ⟨(u : StokesVelocity Ω) ia.2, u.property ia.2⟩ ia.1
+  invFun y := ⟨WithLp.toLp 2 (fun a => (φ.equivFun.symm (fun i => y (i, a)) : H)),
+    fun a => (φ.equivFun.symm (fun i => y (i, a))).property⟩
+  left_inv u := by
+    apply Subtype.ext
+    apply PiLp.ext
+    intro a
+    change (φ.equivFun.symm (φ.equivFun ⟨(u : StokesVelocity Ω) a, u.property a⟩) : H) =
+      (u : StokesVelocity Ω) a
+    rw [LinearEquiv.symm_apply_apply]
+  right_inv y := by
+    ext ⟨i, a⟩
+    change φ.equivFun (φ.equivFun.symm (fun j => y (j, a))) i = y (i, a)
+    rw [LinearEquiv.apply_symm_apply]
+  map_add' u v := by
+    ext ⟨i, a⟩
+    change φ.equivFun (⟨(u : StokesVelocity Ω) a, u.property a⟩ +
+      ⟨(v : StokesVelocity Ω) a, v.property a⟩) i =
+      φ.equivFun ⟨(u : StokesVelocity Ω) a, u.property a⟩ i +
+      φ.equivFun ⟨(v : StokesVelocity Ω) a, v.property a⟩ i
+    rw [map_add, Pi.add_apply]
+  map_smul' c u := by
+    ext ⟨i, a⟩
+    change φ.equivFun (c • ⟨(u : StokesVelocity Ω) a, u.property a⟩) i =
+      c • φ.equivFun ⟨(u : StokesVelocity Ω) a, u.property a⟩ i
+    rw [map_smul, Pi.smul_apply]
+
+/-- The component basis for (10.39), made from one scalar basis in each
+coordinate direction. -/
+noncomputable def unsteadyComponentVelocityBasis {ι : Type*} [Finite ι] {X : Submodule ℝ H}
+    (φ : Basis ι ℝ X) : Basis (ι × Fin d) ℝ (unsteadyComponentVelocitySpace Ω X) :=
+  Basis.ofEquivFun (componentVelocityCoordinates Ω φ)
+
+/-- Each component basis function is the scalar shape in its chosen
+coordinate direction. -/
+theorem unsteadyComponentVelocityBasis_apply {ι : Type*} [Finite ι] {X : Submodule ℝ H}
+    (φ : Basis ι ℝ X) (i : ι) (a : Fin d) :
+    (unsteadyComponentVelocityBasis Ω φ (i, a) : StokesVelocity Ω) =
+      PiLp.single 2 a (φ i : H) := by
+  classical
+  rw [unsteadyComponentVelocityBasis, Basis.coe_ofEquivFun]
+  apply PiLp.ext
+  intro b
+  change (φ.equivFun.symm (fun j => (Pi.single (i, a) 1 : ι × Fin d → ℝ) (j, b)) : H) =
+    (PiLp.single 2 a (φ i : H) : StokesVelocity Ω) b
+  by_cases h : b = a
+  · subst b
+    have hs : (fun j => (Pi.single (i, a) 1 : ι × Fin d → ℝ) (j, a)) = Pi.single i 1 := by
+      funext j
+      simp [Pi.single_apply, Prod.mk.injEq]
+    rw [PiLp.single_eq_same, hs, Basis.equivFun_symm_single]
+  · rw [PiLp.single_eq_of_ne 2 h,
+      show (fun j => (Pi.single (i, a) 1 : ι × Fin d → ℝ) (j, b)) = 0 by
+        funext j
+        simp [Prod.mk.injEq, h], map_zero, Submodule.coe_zero]
+
 /-- Taking trial and test fields in individual coordinate directions makes
 the velocity mass vanish across distinct components. -/
 theorem unsteadyVelocityMassForm_single (a b : Fin d) (u z : H) :
@@ -434,6 +500,35 @@ theorem unsteadyOseenComponentBlocks {ι : Type*} {X : Submodule ℝ (StokesVelo
   rw [hM, hA, hN]
   ext ⟨i, a⟩ ⟨j, b⟩
   by_cases hab : a = b <;> simp [equation_10_40, blockDiagonal_apply, hab]
+
+/-- The velocity matrix in (10.40) is assembled directly from a basis
+of the scalar velocity space. -/
+theorem unsteadyOseenVelocityBlock_of_scalarBasis {ι : Type*} [Finite ι]
+    {X : Submodule ℝ H} (φ : Basis ι ℝ X) (E : NavierStokesL4Embedding Ω)
+    (w : StokesVelocity Ω) (ν k : ℝ) :
+    let ψ i := (φ i : H)
+    let φV := unsteadyComponentVelocityBasis Ω φ
+    let scalarMass := stokesPressureMass (Ω := Ω) (fun i =>
+      SobolevMultiIndex.fnL ℝ (EuclideanSpace.basisFun (Fin d) ℝ).toBasis 1 2 Ω volume (ψ i))
+    let scalarDiffusion : Matrix ι ι ℝ := Matrix.of fun i j => Elliptic.dirichletForm Ω (ψ j) (ψ i)
+    let scalarConvection := scalarConvectionMatrix Ω ψ w
+    equation_10_40 (unsteadyVelocityMass Ω φV) (mixedStokesStiffness Ω φV)
+      (vectorConvectionMatrix Ω E φV w) ν k =
+        blockDiagonal (fun _ : Fin d =>
+          equation_10_40 scalarMass scalarDiffusion scalarConvection ν k) :=
+  (unsteadyOseenComponentBlocks Ω (unsteadyComponentVelocityBasis Ω φ) (fun i => φ i)
+    (unsteadyComponentVelocityBasis_apply Ω φ) E w ν k).2.2.2
+
+/-- In the same basis, the pressure coupling has the negative divergence
+columns of (10.39). -/
+theorem unsteadyOseenDivergence_of_scalarBasis {ι p : Type*} [Finite ι]
+    {X : Submodule ℝ H} {Y : Submodule ℝ (StokesPressure Ω)}
+    (φ : Basis ι ℝ X) (ψ : Basis p ℝ Y) (r : p) (j : ι) (a : Fin d) :
+    mixedStokesDivergence Ω (unsteadyComponentVelocityBasis Ω φ) ψ r (j, a) =
+      stokesComponentDivergence a (fun i => (ψ i : StokesPressure Ω)) (fun i => (φ i : H)) r j := by
+  change -stokesPressureForm Ω (ψ r) (unsteadyComponentVelocityBasis Ω φ (j, a)) = _
+  rw [unsteadyComponentVelocityBasis_apply]
+  rfl
 
 end ComponentBlocks
 

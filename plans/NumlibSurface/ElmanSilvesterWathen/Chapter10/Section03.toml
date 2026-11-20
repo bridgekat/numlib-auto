@@ -141,3 +141,24 @@ kind = 'theorem'
 desc = """Identify the averaged trace of two accepted velocity steps under the spatial trace map for the ramped boundary data in the reference computations. Use the strict scalar ramp gap where the prescribed boundary profile is nonzero. Determine whether the chosen discrete trace lift preserves the pressure constraint through the reset and relate the ensuing evolution to the next TR step."""
 source = 'elman2014finite, §10.3, footnote 8'
 deps = ['boundaryRamp_midpoint_strict', 'tr_trace_reset_divergence_iff']
+
+
+[[node]]
+id = 'unsteadyComponentVelocitySpace'
+source = 'elman2014finite, §10.3, velocity expansion before (10.39)'
+
+[[node]]
+id = 'unsteadyComponentVelocityBasis'
+source = 'elman2014finite, §10.3, velocity expansion before (10.39)'
+
+[[node]]
+id = 'unsteadyComponentVelocityBasis_apply'
+source = 'elman2014finite, §10.3, velocity expansion before (10.39)'
+
+[[node]]
+id = 'unsteadyOseenVelocityBlock_of_scalarBasis'
+source = 'elman2014finite, (10.40)'
+
+[[node]]
+id = 'unsteadyOseenDivergence_of_scalarBasis'
+source = 'elman2014finite, (10.39)'
