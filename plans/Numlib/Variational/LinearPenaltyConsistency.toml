@@ -1,0 +1,5 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "existsUnique_stabilized_linearGalerkin_consistency"
+source = "elman2014finite, isometric stabilized Galerkin consistency estimate"

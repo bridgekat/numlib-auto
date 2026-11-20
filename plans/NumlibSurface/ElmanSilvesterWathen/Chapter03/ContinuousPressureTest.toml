@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesPressureForm_le_volume_error"
+source = "elman2014finite, Lemma 3.15, integration by parts against a homogeneous velocity"
+
+[[node]]
+id = "exists_lemma_3_15_dual_norm_uniform"
+source = "elman2014finite, Lemma 3.15 and (3.137), homogeneous rectangular meshes and the dual velocity norm"

@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectanglePressureFluctuation"
+source = "elman2014finite, (3.135), fluctuation from the physical cell means"
+
+[[node]]
+id = "stokesRectanglePressureFluctuation_norm_le"
+source = "elman2014finite, (3.135), contraction of the orthogonal complement"
+
+[[node]]
+id = "stokesRectanglePressureProjectionForm"
+source = "elman2014finite, (3.135), projection penalty as a bounded bilinear form"
+
+[[node]]
+id = "stokesRectanglePressureProjectionForm_apply"
+source = "elman2014finite, (3.135), fluctuation pairing"
+
+[[node]]
+id = "stokesRectanglePressureProjectionForm_self"
+source = "elman2014finite, (3.135), squared fluctuation energy"
+
+[[node]]
+id = "stokesRectanglePressureProjectionForm_abs_le"
+source = "elman2014finite, Theorem 3.14, penalty consistency"
+
+[[node]]
+id = "stokesRectanglePressureProjectionForm_eq_integrals"
+source = "elman2014finite, (3.135), exact equality with the sum of physical cell integrals"

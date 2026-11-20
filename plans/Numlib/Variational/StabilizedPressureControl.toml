@@ -1,0 +1,5 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "exists_mixed_bStable_of_pressure_control"
+source = "elman2014finite, uniform mixed stability from velocity coercivity and generalized pressure stability"

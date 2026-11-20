@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectangleQ1MeanZero"
+source = "elman2014finite, Theorem 3.14, physical bilinear pressure in the mean-zero gauge"
+
+[[node]]
+id = "stokesRectanglePressureProjectionPenalty"
+source = "elman2014finite, (3.135), projection penalty on mixed pairs"
+
+[[node]]
+id = "exists_stokesRectangleQ1Projection_bStable"
+source = "elman2014finite, Theorem 3.14, uniform mixed stability on enclosed uniform rectangular grids"

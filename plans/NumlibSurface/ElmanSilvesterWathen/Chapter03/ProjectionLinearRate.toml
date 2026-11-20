@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "existsUnique_stokesRectangleProjection_linear_error"
+source = "elman2014finite, Theorem 3.14, Galerkin comparison with physical pressure projection consistency"

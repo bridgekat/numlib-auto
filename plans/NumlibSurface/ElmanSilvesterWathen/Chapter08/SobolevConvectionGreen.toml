@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "navierStokesDivergencePairing"
+source = "elman2014finite, Problem 8.2, the physical divergence correction"
+
+[[node]]
+id = "navierStokesDivergencePairing_apply"
+source = "elman2014finite, Problem 8.2, its component integrals"
+
+[[node]]
+id = "navierStokesConvection_green_of_zeroTraceTest"
+source = "elman2014finite, Problem 8.2, the Sobolev Green formula with a homogeneous test"
+
+[[node]]
+id = "navierStokesConvection_skew_of_zeroTraceTest"
+source = "elman2014finite, (8.15), skewness for a solenoidal wind"
+
+[[node]]
+id = "navierStokesSkewConvection_corrected_sobolev_enclosed"
+source = "elman2014finite, Problem 8.2, the Sobolev skew correction with a homogeneous test"
+
+[[node]]
+id = "navierStokesConvection_self_eq_zero_of_zeroTrace"
+source = "elman2014finite, (8.15), cancellation of the solenoidal energy term"

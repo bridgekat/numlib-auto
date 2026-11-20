@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "enclosedNavierStokes_existsUnique_of_smallData_of_divergenceLift"
+source = "elman2014finite, §8.2.1, strict small-data existence with physical weak convection and a bounded pressure lift"
