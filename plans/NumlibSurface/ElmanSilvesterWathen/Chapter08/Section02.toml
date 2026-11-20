@@ -81,7 +81,9 @@ id = "exists_weakNavierStokes_enclosed"
 kind = "theorem"
 source = 'elman2014finite, §8.2, text preceding (8.13)'
 desc = '''
-On a connected bounded Lipschitz Ω⊂ℝᵈ, d=2,3, with homogeneous full Dirichlet data, ν>0 and continuous forcing on H¹₀, obtain a weak solution with ‖∇u‖≤‖f‖*/ν and pressure normalized. Use coercive frozen Galerkin or Brouwer and compact H¹₀→L⁴, then continuous divergence inf-sup for pressure.
+On a connected bounded Lipschitz Ω⊂ℝᵈ, d=2,3, with homogeneous full Dirichlet data, ν>0 and continuous forcing on H¹₀, obtain a weak solution with ‖∇u‖≤‖f‖*/ν and pressure normalized. The strict small-data case with stated geometry hypotheses is exists_weakNavierStokes_meanZero_of_smallData.
+For arbitrary data, use coercive frozen Galerkin solves or Brouwer and compact H¹₀→L⁴.
+Derive the divergence range and continuous inf–sup on the physical mean-zero gauge and prove Sobolev convection cancellation.
 '''
 deps = ["IsWeakNavierStokes", "solenoidalForceNorm", "navierStokesConvection_green_sobolev", "equation_8_16"]
 
@@ -90,7 +92,7 @@ id = "equation_8_17"
 kind = "theorem"
 source = 'elman2014finite, Eq. (8.17), small-data uniqueness'
 desc = '''
-For enclosed zero trace and ν>0, if Γ*‖f‖*≤ν², steady weak velocity is unique and pressure unique modulo constants on connected Ω with the pressure inf-sup. For the equality endpoint, testing the difference in both orders shows that distinct velocities would both saturate the energy bound; equality in the Hilbert dual-norm inequality makes both the same Riesz direction with the same norm. This retains the printed non-strict inequality.
+For enclosed zero trace and ν>0, if Γ*‖f‖*≤ν², steady weak velocity is unique and pressure unique modulo constants on connected Ω with the pressure inf-sup. The strict-smallness case with given geometry hypotheses is exists_weakNavierStokes_enclosed_of_smallData. For the equality endpoint, testing the difference in both orders shows that distinct velocities would both saturate the energy bound; equality in the Hilbert dual-norm inequality makes both the same Riesz direction with the same norm. This retains the printed non-strict inequality.
 '''
 deps = ["exists_weakNavierStokes_enclosed", "optimalConvectionConstant"]
 
@@ -214,7 +216,7 @@ id = "navierStokes_picard_global_of_smallData"
 kind = "theorem"
 source = 'elman2014finite, §8.2.2, closing paragraph'
 desc = '''
-The strict-data velocity convergence is available for a supplied weak solution and Oseen trajectory. Obtain those from the full Dirichlet problem, recover pressure convergence by the inf–sup bound, and extend through the equality threshold. For zero full Dirichlet and (8.17), Picard converges from any solenoidal initial H¹₀ velocity to the unique weak pair modulo constants. A general initial wind is allowed provided its first Oseen solve is well posed; the resulting iterate is solenoidal. The printed arbitrary-initial-velocity assertion suppresses this first-solve issue because non-solenoidal convection need not be skew. The strict-smallness contraction factor is Γ*‖f‖*/ν². At threshold, when solution energy saturates, the force is the Riesz functional ν(∇u,∇·); use the Oseen energy identity to exclude equality in the skew bilinear norm bound for nonzero error, and compactness of H¹₀→L⁴ to turn strict decrease into convergence.
+Strict-data existence is available under the geometry hypotheses in exists_weakNavierStokes_meanZero_of_smallData. Strict-data velocity convergence is available for a supplied trajectory. Construct the mixed Oseen trajectory, recover pressure convergence by the inf–sup bound, and extend through the equality threshold. For zero full Dirichlet and (8.17), Picard converges from any solenoidal initial H¹₀ velocity to the unique weak pair modulo constants. A general initial wind is allowed provided its first Oseen solve is well posed; the resulting iterate is solenoidal. The printed arbitrary-initial-velocity assertion suppresses this first-solve issue because non-solenoidal convection need not be skew. The strict-smallness contraction factor is Γ*‖f‖*/ν². At threshold, when solution energy saturates, the force is the Riesz functional ν(∇u,∇·); use the Oseen energy identity to exclude equality in the skew bilinear norm bound for nonzero error, and compactness of H¹₀→L⁴ to turn strict decrease into convergence.
 '''
 deps = ["equation_8_17", "picardCorrection_iff_oseen", "navierStokesConvection_green_sobolev"]
 
@@ -265,10 +267,12 @@ source = 'elman2014finite, §8.2.2, (8.30)–(8.32)'
 
 [[node]]
 id = 'navierStokesNewtonChart_zero'
+desc = 'The Newton chart vanishes at the reference solution.'
 source = 'elman2014finite, §8.2.2, (8.32), affine error coordinates'
 
 [[node]]
 id = 'navierStokesSkewConvection_apply'
+desc = 'Evaluate the skew form as the antisymmetrized convection pairing.'
 source = 'elman2014finite, Chapter 8 discussion, skew convection'
 
 [[node]]
@@ -285,6 +289,7 @@ source = 'elman2014finite, Chapter 8 discussion, skew convection matrix'
 
 [[node]]
 id = 'navierStokesSkewConvection_self'
+desc = 'The skew form vanishes when the advected velocity and test velocity agree.'
 source = 'elman2014finite, Chapter 8 discussion, skew convection'
 
 [[node]]
@@ -301,14 +306,17 @@ source = 'elman2014finite, §8.2, (8.29) and (8.32)'
 
 [[node]]
 id = 'navierStokesWeakJacobian_continuity'
+desc = 'Apply the divergence pairing to the velocity correction in the continuity row.'
 source = 'elman2014finite, §8.2, (8.29) and (8.32)'
 
 [[node]]
 id = 'navierStokesWeakJacobian_momentum'
+desc = 'The momentum row contains both first-order convection terms.'
 source = 'elman2014finite, §8.2, (8.29) and (8.32)'
 
 [[node]]
 id = 'navierStokesWeakResidual_continuity'
+desc = 'The continuity residual is the negative divergence pairing of the current velocity.'
 source = 'elman2014finite, §8.2.2, before (8.30)–(8.31)'
 
 [[node]]
@@ -317,6 +325,7 @@ source = 'elman2014finite, §8.2.2, weak residual'
 
 [[node]]
 id = 'navierStokesWeakResidual_momentum'
+desc = 'Evaluate the momentum residual against a homogeneous velocity test.'
 source = 'elman2014finite, §8.2.2, before (8.30)–(8.31)'
 
 [[node]]

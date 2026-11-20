@@ -36,6 +36,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.ContinuousSmallData
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section03
@@ -122,6 +123,8 @@ Chapter 8 gives the steady Navier–Stokes and Euler models, their scaling, the 
 convection form, and the boundary flux identity for smooth fields. The weak iteration
 analysis gives the residual and mixed Newton derivative, the Picard–Oseen equivalence,
 and local Newton and strict small-data velocity convergence under their stability hypotheses.
+Under continuous coercivity, cancellation and inf–sup hypotheses, the solenoidal Oseen
+fixed point gives a small-data solution and recovers its mean-zero pressure.
 The Galerkin system
 gives Oseen and Newton linearizations and the coefficient Jacobian. The enclosed-flow
 analysis gives the mixed error identity and small-data Galerkin estimates. Chapter 9 gives block
@@ -185,7 +188,7 @@ GMRES bound for exact invertible block preconditioning.
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
 | §7.3 Multigrid | `Chapter07.Section03` | Rediscretized V-cycle and two-grid contraction |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
-| §8.2 Weak formulation | `Chapter08.Section02` | Mixed weak equations and convection |
+| §8.2 Weak formulation | `Chapter08.Section02`, `Chapter08.ContinuousSmallData` | Mixed weak equations and convection |
 | §8.3 Galerkin approximation | `Chapter08.Section03` | Oseen and Newton assembly |
 | §8.4 Error analysis | `Chapter08.Section04` | Mixed error identity and small-data Galerkin estimates |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
@@ -368,7 +371,8 @@ GMRES bound for exact invertible block preconditioning.
   multidirectional sweep estimates, concrete streamline mesh hierarchies, and geometric
   two-grid smoothing and approximation bounds are pending.
 * **Chapter 8.** The step outlet trace regularity, one-sided plate traces, Sobolev
-  convection cancellation, continuous small-data existence, approximation of general
+  convection cancellation, geometric hypotheses for continuous small-data existence,
+  existence for general forcing, approximation of general
   nonsingular branches, geometric rates, and localized residual estimation are pending.
 * **Chapter 9.** Mesh boundary conditions for the pressure models, concrete stabilizers,
   the assembled gauge pressure-operator hypotheses, PCD spectral bounds, and iterative

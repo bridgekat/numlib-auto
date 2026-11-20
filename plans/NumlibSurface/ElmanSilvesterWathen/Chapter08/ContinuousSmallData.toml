@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "stokesDivergenceOnGauge"
+source = 'elman2014finite, §§3.2 and 8.2, continuous pressure gauge'
+
+[[node]]
+id = "stokesDivergenceOnGauge_exists_rightInverse"
+source = 'elman2014finite, Eq. (3.28), applied to §8.2'
+
+[[node]]
+id = "exists_unique_pressure_of_solenoidal_annihilator"
+source = 'elman2014finite, Eqs. (8.10)–(8.13), pressure recovery by Riesz representation'
+
+[[node]]
+id = "exists_solenoidal_navierStokes_of_smallData"
+source = 'elman2014finite, §8.2, Eqs. (8.13)–(8.17), strict small-data existence'
+
+[[node]]
+id = "isEnclosedNavierStokesSolution_iff_weakForLoad"
+source = 'elman2014finite, Eqs. (8.10)–(8.11) and (8.53)–(8.54)'
+
+[[node]]
+id = "exists_weakNavierStokes_enclosed_of_smallData"
+source = 'elman2014finite, §8.2, Eqs. (8.10)–(8.17), strict smallness and given continuous inf–sup'
+
+[[node]]
+id = "exists_weakNavierStokes_meanZero_of_smallData"
+source = 'elman2014finite, §8.2 and Eq. (8.17), zero-mean pressure with given geometry hypotheses'
