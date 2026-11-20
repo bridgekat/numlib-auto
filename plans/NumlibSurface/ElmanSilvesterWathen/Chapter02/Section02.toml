@@ -1,0 +1,133 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+desc = '''
+PCG, incomplete Cholesky, mesh-uniform spectral equivalence, and stationary splittings. Reuse Krylov.PCG in Krylov.Preconditioned, Matrix.IsIC0 and Matrix.IsStieltjes.exists_isIC in Preconditioner.ILU, and Stationary.Splitting/Stationary.SPD. Keep the IC elimination routine separate from its factor specification and permit pivot breakdown on general SPD input.
+'''
+
+[[node]]
+id = 'preconditionedPoissonSystems'
+kind = 'definition'
+desc = '''
+For SPD A,M and M=HHᵀ with H invertible, define the left-preconditioned system (M⁻¹A)u=M⁻¹f and symmetric congruence system (H⁻¹AH⁻ᵀ)v=H⁻¹f, v=Hᵀu.
+'''
+source = 'elman2014finite, §2.2.1, (2.22)–(2.23)'
+
+[[node]]
+id = 'poissonCongruence_energy_spectrum'
+kind = 'theorem'
+desc = '''
+The congruence is SPD and similar to M⁻¹A, and the Hᵀ coordinate map preserves the original A-energy norm as the new energy norm. Define the effective spectral condition number (2.24) as the extremal eigenvalue ratio of the symmetric representative, with nonempty spectrum.
+'''
+deps = ["preconditionedPoissonSystems", "poissonEnergyNorm"]
+source = 'elman2014finite, §2.2.1, (2.23)–(2.24)'
+
+[[node]]
+id = 'algorithm_2_2'
+kind = 'definition'
+desc = '''
+Use r₀=f−Au₀, solve M z₀=r₀ and set p₀=z₀. For live steps α_k=(r_kᵀz_k)/(p_kᵀAp_k), update u and r as in CG, solve M z_{k+1}=r_{k+1}, β_k=(r_{k+1}ᵀz_{k+1})/(r_kᵀz_k), p_{k+1}=z_{k+1}+β_k p_k. Use Krylov.PCG.iterate with the residual-zero convention.
+'''
+deps = ["algorithm_2_1"]
+source = 'elman2014finite, Algorithm 2.2'
+
+[[node]]
+id = 'pcg_poisson_optimality'
+kind = 'theorem'
+desc = '''
+PCG is CG in the symmetric congruence coordinates and minimizes ‖e‖_A in u₀+K_k(M⁻¹A,M⁻¹r₀). Its e_k and r_k are p_k(M⁻¹A)e₀ and p_k(AM⁻¹)r₀ for the same normalized polynomial. Theorem 2.4 applies with (2.24), M=I reduces to CG, and M=A solves in at most one step. Reuse Krylov.PCG.iterate_eq_CG_iterate_withEnergy and isGalerkinIterate.
+'''
+deps = ["algorithm_2_2", "poissonCongruence_energy_spectrum", "theorem_2_4"]
+source = 'elman2014finite, §2.2.1, (2.25) and following text'
+
+[[node]]
+id = 'algorithm_2_3'
+kind = 'definition'
+desc = '''
+For symmetric A on an ordered finite index set, process rows in order. For retained j<i set l_ij=(a_ij−∑_{k<j}l_ik l_jk)/l_jj, and use zero outside the original lower nonzero pattern. For i=j set l_ii=√(a_ii−∑_{k<i}l_ik²). The intended division is on the full difference, as forced by (LLᵀ)_ij=a_ij, whose grouping is ambiguous in print. Return L and LLᵀ on positive pivots, otherwise indicate breakdown. Relate the recurrence to Matrix.IsIC0.
+'''
+source = 'elman2014finite, Algorithm 2.3'
+
+[[node]]
+id = 'ic0_preconditioner_properties'
+kind = 'theorem'
+desc = '''
+On successful execution the positive-diagonal L yields SPD LLᵀ, agrees with A on the retained pattern, and its inverse is applied by two triangular solves. SPD alone allows breakdown, whereas Stieltjes inputs give existence and uniqueness through Matrix.IsStieltjes.exists_isIC and Matrix.IsIC.eq_of_diag_pos, linked to the prescribed elimination by pivot uniqueness. Include the proof strategy for diagonal shifting and distinguish numerical pivot safeguards from exact existence.
+'''
+deps = ["algorithm_2_3"]
+source = 'elman2014finite, §2.2.1, after Algorithm 2.3'
+
+[[node]]
+id = 'poissonDiagonalPreconditioner'
+kind = 'definition'
+desc = '''
+For SPD A use M=diag(A); applying M⁻¹ consists of dividing each coordinate by its positive diagonal entry. Chapter 1 gives the model Poisson mesh scaling and stretched-mesh comparison.
+'''
+source = 'elman2014finite, §2.2.1, approach (i)'
+
+[[node]]
+id = 'poissonSubdomainPreconditioning'
+kind = 'definition'
+desc = '''
+Represent a domain decomposition by a family of subdomains, restriction/prolongation maps for their local degrees of freedom, and local solves with the specified boundary conditions. This paragraph gives the setup for domain decomposition preconditioners and leaves the choice of local coupling to the method. Reuse Numlib.DomainDecomposition.Schwarz and Schur where appropriate.
+'''
+source = 'elman2014finite, §2.2.1, approach (iii)'
+
+[[node]]
+id = 'modifiedIncompleteCholesky'
+kind = 'definition'
+desc = '''
+The modified incomplete factorization imposes row-sum preservation (A−M)1=0 by compensating for discarded fill. Reuse Matrix.IsMILU.residual_mulVec_one when expressed through triangular factors.
+'''
+source = 'elman2014finite, §2.2.1, after Algorithm 2.3'
+
+[[node]]
+id = 'ic0_mic0_poisson_conditionScaling'
+kind = 'theorem'
+desc = '''
+Record the cited O(h⁻²) IC(0) and O(h⁻¹) modified IC condition-number bounds for the model discrete Poisson mesh, ordering and modifications covered by the cited analysis. Pin those hypotheses from Gustafsson [115] before formalizing the asymptotic statements. This is a numerical-analysis backbone gap beyond the existing factor specification.
+'''
+deps = ["ic0_preconditioner_properties", "modifiedIncompleteCholesky"]
+source = 'elman2014finite, §2.2.1, after Algorithm 2.3 and Computational Exercise 2.4'
+
+[[node]]
+id = 'spectrallyEquivalent'
+kind = 'definition'
+desc = '''
+For SPD families A_h,M_h on matching degrees of freedom, there exist h-independent 0<c≤C with c xᵀM_hx≤xᵀA_hx≤C xᵀM_hx for each mesh and vector.
+'''
+source = 'elman2014finite, Remark 2.5, (2.26)'
+
+[[node]]
+id = 'remark_2_5'
+kind = 'theorem'
+desc = '''
+Spectral equivalence puts every eigenvalue of M_h⁻¹A_h in [c,C], and conversely these spectral bounds imply the stated quadratic-form inequalities. Thus the preconditioned condition number is at most C/c uniformly in h.
+'''
+deps = ["spectrallyEquivalent", "poissonCongruence_energy_spectrum"]
+source = 'elman2014finite, Remark 2.5, (2.26)'
+
+[[node]]
+id = 'poissonStationaryIteration'
+kind = 'definition'
+desc = '''
+For A=M−R, invertible M and arbitrary u₀, define u_k=M⁻¹(Ru_{k−1}+f)=u_{k−1}+M⁻¹(f−Au_{k−1}) and G=I−M⁻¹A. Use Stationary.Splitting.
+'''
+source = 'elman2014finite, §2.2.2, (2.27) and (2.29)'
+
+[[node]]
+id = 'poissonStationary_error_convergence'
+kind = 'theorem'
+desc = '''
+With Au=f, e_k=G e_{k−1}=G^k e₀. Convergence to u from every u₀ is equivalent to ρ(G)<1 and to |1−λ|<1 for all eigenvalues λ of M⁻¹A; for real spectrum this is 0<λ<2. Error and residual polynomials are (1−t)^k on M⁻¹A and AM⁻¹ respectively. Derive PCG acceleration in the energy best-approximation sense where the stationary polynomial is an admissible PCG candidate.
+'''
+deps = ["poissonStationaryIteration"]
+source = 'elman2014finite, §2.2.2, (2.28)–(2.29)'
+
+[[node]]
+id = 'poissonJacobiGaussSeidelSplittings'
+kind = 'definition'
+desc = '''
+For A=D+L+Lᵀ with D diagonal and L strictly lower, identify damped Jacobi M=θD and Gauss–Seidel M=D+L, using the matching SPD splitting conventions in Stationary and specializing constant diagonals when M is written as a scalar multiple of I.
+'''
+deps = ["poissonStationaryIteration"]
+source = 'elman2014finite, §2.2.2, examples following (2.29)'

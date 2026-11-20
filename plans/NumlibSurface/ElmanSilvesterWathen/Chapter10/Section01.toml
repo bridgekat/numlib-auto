@@ -1,0 +1,122 @@
+namespace = "ElmanSilvesterWathen.Chapter10"
+desc = '''
+Chapter 10 opening and §10.1. Use Chapter 3's mixed boundary, stream function and vorticity
+conventions, Chapter 6's scalar reference data and Chapter 8's Reynolds scaling and step domain.
+Use Numlib/Analysis/Sobolev/Boundary/{Trace,Divergence} and the curl convention checked against
+BenziGolubLiesen.curlOfJacobian. Classical derivatives suffice for scaling and circulation.
+For the hot-wall discontinuities use face data away from corners and defer the solution class
+for discontinuous Dirichlet data. The obstacle geometry is connected with a hole, despite the
+word “disconnected” in the printed text. Steady, recirculating and shedding profiles in the
+examples are benchmark observations apart from the conditional scalar limit in Section02.
+'''
+
+[[node]]
+id = 'equation_10_1'
+kind = 'definition'
+source = 'elman2014finite, equation (10.1)'
+desc = '''Unsteady incompressible Navier–Stokes system ρ(u_t+(u·∇)u)−μΔu+∇p=ρf and div u=0, with ρ,μ>0; Chapter 10 specializes to f=0.'''
+
+[[node]]
+id = 'kinematicViscosity_reynolds'
+kind = 'definition'
+source = 'elman2014finite, Chapter 10 opening, around (10.2)'
+desc = '''Kinematic viscosity ν=μ/ρ and Reynolds number ℛ=ρUL/μ for positive length L and speed U. Dimensionless viscosity is ℛ⁻¹.'''
+
+[[node]]
+id = 'equation_10_2'
+kind = 'theorem'
+source = 'elman2014finite, equation (10.2)'
+desc = '''For x=Lξ, s=Ut/L, physical u=Uu*, p=ρU²p*, the momentum equation is ∂ₛu*+(u*·∇ξ)u*−ℛ⁻¹Δξu*+∇ξp*=(L/U²)f(Lξ,Ls/U). Prove by the chain rule for sufficiently smooth fields and positive scales.'''
+deps = ["equation_10_1", "kinematicViscosity_reynolds"]
+
+[[node]]
+id = 'equation_10_3'
+kind = 'definition'
+source = 'elman2014finite, equation (10.3)'
+desc = '''Quiescent initial condition u(x,0)=u₀(x)=0 on closure Ω, which is divergence-free.'''
+
+[[node]]
+id = 'equation_10_4'
+kind = 'definition'
+source = 'elman2014finite, equation (10.4)'
+desc = '''For disjoint relatively open Dirichlet and natural boundary pieces covering the boundary up to interfaces, prescribe u=g(t) on Γ_D and ν∂ₙu−np=0 on Γ_N for 0<t≤τ, with outward normal n.'''
+
+[[node]]
+id = 'pressure_gauge_and_flux'
+kind = 'theorem'
+source = 'elman2014finite, Chapter 10 opening, after (10.4)'
+desc = '''On a connected domain, at fixed time two regular pressure fields for the same velocity differ by a spatial constant. A nonempty natural face fixes that constant under zero traction. For all-Dirichlet data pressure retains the time-dependent constant gauge and every divergence-free velocity satisfies ∫∂Ωg(t)·n=0.'''
+deps = ["equation_10_1", "equation_10_4"]
+
+[[node]]
+id = 'equation_10_5'
+kind = 'definition'
+source = 'elman2014finite, equation (10.5)'
+desc = '''Scalar model u_t−εΔu+w·∇u=0 with ε>0, time-independent divergence-free w, and u(0)=0.'''
+
+[[node]]
+id = 'boundaryRamp'
+kind = 'definition'
+source = 'elman2014finite, Chapter 10 opening, after (10.6)'
+desc = '''The smooth ramp sβ(t)=1−exp(−βt) for β>0 has sβ(0)=0, derivative βexp(−βt), limit 1 and values in [0,1) for t≥0.'''
+
+[[node]]
+id = 'equation_10_6'
+kind = 'definition'
+source = 'elman2014finite, equation (10.6)'
+desc = '''Scalar boundary conditions u(t)=s₅(t)g on Γ_D and ∂ₙu(t)=0 on Γ_N.'''
+deps = ["boundaryRamp", "equation_10_5"]
+
+[[node]]
+id = 'localCourantNumber'
+kind = 'definition'
+source = 'elman2014finite, Chapter 10 opening, last paragraph before §10.1'
+desc = '''Local Courant number k‖w‖/h for h>0 and step k>0, using the local cell width and flow speed.'''
+
+[[node]]
+id = 'example_10_1_1'
+kind = 'definition'
+source = 'elman2014finite, Example 10.1.1'
+desc = '''On (−1,1)² use w=(0,1+(x+1)²/4), zero initial field, top natural outflow, and ramped Dirichlet data: base value 1 on the bottom, decreasing quadratically to zero on the right wall and cubically on the left according to Example 6.1.2. Put the profile on wall faces; do not require conflicting corner values.'''
+deps = ["equation_10_6"]
+
+[[node]]
+id = 'example_10_1_2'
+kind = 'definition'
+source = 'elman2014finite, Example 10.1.2'
+desc = '''On (−1,1)² use recirculating w=(2y(1−x²),−2x(1−y²)), zero initial field, and Dirichlet ramp on the right wall with zero data on the other three faces. The two corner jumps are part of the model.'''
+deps = ["equation_10_6"]
+
+[[node]]
+id = 'equation_10_7'
+kind = 'definition'
+source = 'elman2014finite, equation (10.7)'
+desc = '''Velocity boundary ramp u(t)=s₅(t)w_D on Γ_D with natural outflow ν∂ₙu−np=0 on Γ_N.'''
+deps = ["boundaryRamp", "equation_10_4"]
+
+[[node]]
+id = 'example_10_1_3'
+kind = 'definition'
+source = 'elman2014finite, Example 10.1.3'
+desc = '''Use the Chapter 8 backward-facing step Ω=int(cl((-1,ℓ)×(0,1)) ∪ cl((0,ℓ)×(−1,0))) with ℓ=5. At x=−1, 0<y<1 use the horizontal Poiseuille profile of Example 8.1.2 (unit-peak normalization 4y(1−y)); use zero data at the walls, natural outflow at x=ℓ, ramp (10.7), quiescent initial data and reference ν=1/50.'''
+deps = ["equation_10_3", "equation_10_7"]
+
+[[node]]
+id = 'meanVorticity'
+kind = 'definition'
+source = 'elman2014finite, §10.1, before (10.8)'
+desc = '''For planar u=(u_x,u_y) set ω=∂ₓu_y−∂ᵧu_x and ωΩ=∫Ωω, with the sign corresponding to positively oriented boundary tangent and no area normalization.'''
+
+[[node]]
+id = 'equation_10_8'
+kind = 'theorem'
+source = 'elman2014finite, equation (10.8)'
+desc = '''For H¹ velocity on the step polygon, with the prescribed horizontal inflow and no-slip walls, Green–Stokes gives ∫Ωω=∫∂Ωu·t=∫Γ_N u_y because the positive tangent is upward on the right outflow.'''
+deps = ["example_10_1_3", "meanVorticity"]
+
+[[node]]
+id = 'example_10_1_4'
+kind = 'definition'
+source = 'elman2014finite, Example 10.1.4'
+desc = '''On (0,8)×(−1,1) minus the closed obstacle [7/4,9/4]×[−1/4,1/4], use ramped horizontal Poiseuille inflow proportional to 1−y² at x=0, no slip on the obstacle and channel walls, natural outflow at x=8, zero initial velocity, and ν=1/300 for the periodic reference run (ν=1/150 for the steady comparison).'''
+deps = ["equation_10_3", "equation_10_7"]

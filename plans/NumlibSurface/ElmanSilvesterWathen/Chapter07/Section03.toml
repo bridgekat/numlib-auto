@@ -1,0 +1,121 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+desc = '''
+Reuse Numlib/Multigrid/ResidualCycle.lean for nonsymmetric residual correction, transfer pairs and level-dependent V-cycles, and Numlib/Stationary/Sweep.lean for compositions. The SPD energy estimates in Multigrid/Basic.lean and TwoGrid.lean use different hypotheses and norms. The fine and coarse operators here may be independently rediscretized with the Chapter 6 SD weights and need not obey F̄=PᵀFP. Separate conditional algebraic convergence from evidence in figures and numerical tables.
+'''
+
+[[node]]
+id = "convectionDiffusionMultigridHierarchy"
+kind = "definition"
+source = '''
+elman2014finite, §7.3 opening and §7.3.1
+'''
+desc = '''
+Use nested grids of widths 2^i h, stable SD rediscretization with (6.44) on coarse levels, prolongation P by natural inclusion and restriction Pᵀ. Specify the coarse solve, a flow-following line Gauss–Seidel smoother for unidirectional wind and the up/right/down/left block smoother for recirculation with reverse sweep order on postsmoothing. Define the corresponding V-cycle and its action as a preconditioner.
+'''
+deps = ["fourDirectionalBlockSweep", "blockSplittings"]
+
+[[node]]
+id = "convectionDiffusionTwoGridError"
+kind = "theorem"
+source = '''
+elman2014finite, (7.39)
+'''
+desc = '''
+For invertible F and F̄ and k presmoothing steps with invertible M, with no postsmoothing, e⁺=(F⁻¹−P F̄⁻¹Pᵀ)[F(I−M⁻¹F)^k]e. Derive from the residual correction error map and linear composition.
+'''
+deps = ["convectionDiffusionMultigridHierarchy", "stationarySplittingStep"]
+
+[[node]]
+id = "HasNonsymmetricSmoothingProperty"
+kind = "definition"
+source = '''
+elman2014finite, (7.40)
+'''
+desc = '''
+In Euclidean norm define the smoothing property by ‖F(I−M⁻¹F)^k y‖₂≤η(k)‖y‖₂ for all y and η(k)→0, with constants uniform over the specified grid family.
+'''
+
+[[node]]
+id = "HasNonsymmetricApproximationProperty"
+kind = "definition"
+source = '''
+elman2014finite, §7.3.2 following (7.40)
+'''
+desc = '''
+Define the approximation property by ‖(F⁻¹−P F̄⁻¹Pᵀ)y‖₂≤C‖y‖₂ for all y, with C independent of h for the intended family.
+'''
+
+[[node]]
+id = "twoGrid_contraction_of_smoothing_approximation"
+kind = "theorem"
+source = '''
+elman2014finite, §7.3.2, (7.39)–(7.40)
+'''
+desc = '''
+If the two property bounds hold, the iteration map has Euclidean operator norm at most Cη(k), and contracts uniformly in h for a sufficiently large fixed k whenever C is uniform.
+'''
+deps = ["convectionDiffusionTwoGridError", "HasNonsymmetricSmoothingProperty", "HasNonsymmetricApproximationProperty"]
+
+[[node]]
+id = "multigridIterationError"
+kind = "definition"
+source = '''
+elman2014finite, §7.3.3 opening
+'''
+desc = '''
+The coefficient iteration error is the exact discrete solution minus the iterate, with corresponding FE function u_h−ũ_h. Express its restriction and smoothing propagation via the same grid transfers and splitting error maps.
+'''
+
+[[node]]
+id = "coarseFineInverseDifference_bound"
+kind = "theorem"
+source = '''
+elman2014finite, §7.3.4, Galerkin a priori analysis
+'''
+desc = '''
+For conforming nested Galerkin problems with R=Pᵀ, coarse/fine solutions u_{2h},u_h to the same variational load, and SPD mass matrix Q, ‖(F⁻¹−P F̄⁻¹R)y‖₂≤L λ_min(Q)^(-1/2)(‖∇(u_h−u)‖+‖∇(u_{2h}−u)‖). Combine with Chapter 6 Theorem 6.4 and λ_min(Q)≈h² to get O(1+h‖w‖∞/ε)‖D²u‖; in the convection-dominated range this gives O(h/ε) for fixed normalized wind. Further regularity and the load/coordinate norm comparison yield the source's ε-dependent bound conditional on ‖D²u‖≤C ε^(-α)‖f‖.
+'''
+deps = ["HasNonsymmetricApproximationProperty"]
+
+[[node]]
+id = "convectionDiffusionPerturbation"
+kind = "definition"
+source = '''
+elman2014finite, §7.3.4, perturbation arguments
+'''
+desc = '''
+Write L=A+G with A u=−εΔu+u, G u=w·∇u−u. Record the cited perturbation estimate ‖e_h^(k)‖₁≤[1−1/(c(ε) log(1/h))]^k‖e_h^(0)‖₁, c(ε)=O(1/ε), under the coarse-mesh threshold and variational hypotheses of the cited Wang result. Consult the cited theorem for the precise smoother and mesh assumptions before stating a wrapper.
+'''
+
+[[node]]
+id = "semicoarseningConvectionDiffusion"
+kind = "definition"
+source = '''
+elman2014finite, §7.3.4, matrix-analytic approach
+'''
+desc = '''
+Define semicoarsening by doubling the mesh spacing in only one coordinate and use matrix-dependent transfer. For the cited constant-coefficient grid-aligned 2D case, the approximation property has an h- and ε-uniform constant under the specific Reusken transfer and discrete operator hypotheses. Use the Chapter 6 sine transform to reduce to independent 1D operators, and retrieve the exact transfer and bound hypotheses from the cited result.
+'''
+deps = ["HasNonsymmetricApproximationProperty"]
+
+[[node]]
+id = "remark_7_11"
+kind = "definition"
+source = '''
+elman2014finite, Remark 7.11
+'''
+desc = '''
+On an unstructured mesh, replace horizontal lines by a partition into strips or use point relaxation with nodes sorted by y then x, and orient these orderings for the four sweeps. The rediscretization and natural transfers are defined on nested unstructured meshes.
+'''
+deps = ["convectionDiffusionMultigridHierarchy"]
+
+[[node]]
+id = "galerkinCoarse_eq_rediscretization"
+kind = "theorem"
+source = '''
+elman2014finite, Problem 7.8
+'''
+desc = '''
+For nested conforming Galerkin spaces and the same variational form, the coarse matrix is PᵀF^hP by natural inclusion. For SD the same identity requires the stabilized forms to agree on coarse functions, which level-dependent weights can violate.
+'''
+deps = ["convectionDiffusionMultigridHierarchy"]

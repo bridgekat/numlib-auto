@@ -1,0 +1,46 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+desc = 'Use Numlib.Geometry.Triangulation, Numlib.FiniteElement.LagrangeElement, BoundaryInterpolation and Numlib.Variational.Galerkin. Simplicial interfaces already exist. Extend through shared reference-cell nodal unisolvence and trace conformity for product cells. Distinguish the interpolated trace from the exact trace throughout.'
+
+[[node]]
+id = 'poissonDiscreteSpaces'
+kind = 'definition'
+desc = 'Split the global nodal basis into unrestricted and essential boundary nodes. S₀ʰ is the span of free basis functions and S_Eʰ=u_D,h+S₀ʰ with u_D,h prescribed at essential nodes. On a fitted mesh the restriction is the corresponding boundary interpolant.'
+source = 'elman2014finite, §1.3, (1.18)–(1.19)'
+
+[[node]]
+id = 'isPoissonGalerkinSolution'
+kind = 'definition'
+desc = 'Require u_h∈S_Eʰ with the weak Poisson equality restricted to v_h∈S₀ʰ.'
+source = 'elman2014finite, §1.3, (1.19)'
+deps = ["poissonDiscreteSpaces"]
+
+[[node]]
+id = 'poissonGalerkinIffMatrix'
+kind = 'theorem'
+desc = 'In the free nodal basis, Aᵢⱼ=∫∇φⱼ·∇φᵢ and Fᵢ=∫fφᵢ+∫Γ_N g_Nφᵢ−a(u_D,h,φᵢ). The discrete weak equation is equivalent to AU=F, by linearity. A is symmetric positive definite if gradient is a norm on S₀ʰ.'
+source = 'elman2014finite, §1.3, (1.20)–(1.23)'
+deps = ["isPoissonGalerkinSolution"]
+
+[[node]]
+id = 'pureNeumannDiscreteCompatibility'
+kind = 'theorem'
+desc = 'For the complete nodal basis, Σφⱼ=1. On a connected conforming mesh A has kernel span of the constant coefficient vector. The system is solvable iff the sum of loads vanishes, equivalently ∫Ω f+∫∂Ω g=0, and is unique modulo constants.'
+source = 'elman2014finite, §1.3, (1.24)–(1.25)'
+
+[[node]]
+id = 'simplicialNodalSpaces'
+kind = 'definition'
+desc = 'Define continuous piecewise total-degree P₁ and P₂ on triangles and tetrahedra, with vertex and, for P₂, edge midpoint nodes. Include dimensions 3,6 and 4,10 respectively, delta nodality, shared-face conformity, local support, and reproduction of constants.'
+source = 'elman2014finite, §§1.3.1 and 1.3.3, (1.28)'
+
+[[node]]
+id = 'quadrilateralNodalSpaces'
+kind = 'definition'
+desc = 'On [−1,1]² use tensor Q₁ factors (1±ξ)(1±η)/4 in cyclic vertex order and Q₂ factors at −1,0,1. Map by F=ΣχᵢXᵢ and pull basis functions through F⁻¹ for nondegenerate consistently oriented convex quadrilaterals. Use matched shared-edge nodes.'
+source = 'elman2014finite, §1.3.2, (1.26)–(1.27)'
+
+[[node]]
+id = 'brickNodalSpaces'
+kind = 'definition'
+desc = 'Use Q₁ and Q₂ tensor reference bases on [−1,1]³, with 8 vertex nodes and 27 vertex/edge/face/center nodes. State the conformity and interpolation results for rectangular bricks and admissible mapped cells.'
+source = 'elman2014finite, §1.3.4'

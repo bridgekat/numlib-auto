@@ -1,0 +1,151 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+desc = '''
+Use the Chapter 1 domain and trace conventions. This section also houses the mathematical definitions that precede the first section heading. Keep global and local Peclet conventions explicit. The reference problems with jumps specify boundary data on open faces or up to boundary measure zero. A later proof should distinguish rough boundary data from an admissible H¹ trace. Reuse the interval exponential solution in AdvectionDiffusion by rescaling and reflecting for Example 6.1.1.
+'''
+
+[[node]]
+id = "convectionDiffusionOperator"
+kind = "definition"
+source = '''
+elman2014finite, (6.1)–(6.2)
+'''
+desc = '''
+Define L u = −ε Δu + w·∇u for ε>0 on Ω⊂ℝᵈ, d=2 or 3. The boundary-value problem pairs Lu=f with trace u=g_D on Γ_D and outward normal derivative g_N on Γ_N.
+'''
+
+[[node]]
+id = "windBoundaryParts"
+kind = "definition"
+source = '''
+elman2014finite, chapter opening, before (6.3)
+'''
+desc = '''
+Partition the boundary into outflow, characteristic and inflow parts by positive, zero and negative w·n, respectively, where the outward normal is defined.
+'''
+
+[[node]]
+id = "IsStreamline"
+kind = "definition"
+source = '''
+elman2014finite, (6.3)–(6.4)
+'''
+desc = '''
+Define a streamline c by c′(s)=w(c(s)). The reduced problem is w·∇û=f.
+'''
+
+[[node]]
+id = "deriv_reducedAlongStreamline"
+kind = "theorem"
+source = '''
+elman2014finite, (6.4) and following paragraph
+'''
+desc = '''
+For differentiable û solving the reduced equation along a differentiable streamline, (û∘c)′=f∘c. Hence f=0 gives constancy on the parameter interval. With inflow initial data, integration determines the downstream value, and unequal initial values on nearby characteristics persist where f=0.
+'''
+deps = ["IsStreamline"]
+
+[[node]]
+id = "pecletNumber"
+kind = "definition"
+source = '''
+elman2014finite, (6.6)
+'''
+desc = '''
+The global Peclet number is W L/ε for reference wind magnitude W>0 and characteristic length L>0.
+'''
+
+[[node]]
+id = "normalizedConvectionDiffusion"
+kind = "theorem"
+source = '''
+elman2014finite, (6.5)–(6.6)
+'''
+desc = '''
+With ξ=x/L, w(Lξ)=W w*(ξ), u*(ξ)=u(Lξ) and f*(ξ)=(L²/ε)f(Lξ), classical Lu=f is equivalent to −Δu*+Pe w*·∇u*=f* on the scaled domain.
+'''
+deps = ["convectionDiffusionOperator", "pecletNumber"]
+
+[[node]]
+id = "example_6_1_1"
+kind = "definition"
+source = '''
+elman2014finite, Example 6.1.1, (6.7)
+'''
+desc = '''
+On (−1,1)², define the constant upward wind problem with f=0 and Dirichlet trace of u=x[1−exp((y−1)/ε)]/[1−exp(−2/ε)].
+'''
+
+[[node]]
+id = "example_6_1_1_solves"
+kind = "theorem"
+source = '''
+elman2014finite, Example 6.1.1, (6.7)
+'''
+desc = '''
+For ε>0, the displayed u solves Lu=0 and has bottom trace x and top trace 0. Its reduced solution is x, and away from the top the error is exponentially small as ε→0, with fixed-level boundary layer widths O(ε). The PDF prose gives exp((1−y)/ε), while (6.7) gives the decaying exp((y−1)/ε) into the interior.
+'''
+deps = ["example_6_1_1", "convectionDiffusionOperator"]
+
+[[node]]
+id = "example_6_1_2"
+kind = "definition"
+source = '''
+elman2014finite, Example 6.1.2 and Figure 6.3
+'''
+desc = '''
+Square, f=0, w=(0,1+(x+1)²/4), bottom Dirichlet 1, quadratic right and cubic left Dirichlet profiles decreasing to zero, homogeneous Neumann at top. Record reduced solution 1 and characteristic side boundaries. The PDF text and Figure 6.3 label the horizontal conditions and give side degrees and endpoint values. The side polynomial coefficients need a check against the associated benchmark data before fixing them.
+'''
+
+[[node]]
+id = "example_6_1_3"
+kind = "definition"
+source = '''
+elman2014finite, Example 6.1.3, (6.8), Figure 6.4
+'''
+desc = '''
+Square with f=0, w=(−1/2,√3/2), Dirichlet data taking 0 on the left and top and on the negative bottom half, and 1 on the right and positive bottom half, up to jumps. Inflow is bottom/right. Streamlines have y+√3x constant. Reduced solution is 0 left and 1 right of y+√3x=−1.
+'''
+
+[[node]]
+id = "streamFunctionWind"
+kind = "definition"
+source = '''
+elman2014finite, (6.9)–(6.10)
+'''
+desc = '''
+For a C² stream function ψ set w=(−∂yψ,∂xψ). On a simply connected planar region, a C¹ divergence-free wind has such a potential. Streamlines stay on a level set, and regular connected level curves are locally parametrizable by streamlines.
+'''
+deps = ["IsStreamline"]
+
+[[node]]
+id = "example_6_1_4"
+kind = "definition"
+source = '''
+elman2014finite, Example 6.1.4 and Figure 6.5
+'''
+desc = '''
+Double-glazing square with f=0, w=(2y(1−x²),−2x(1−y²)), and hot right wall with constant Dirichlet value 1, other walls 0, ignoring corners. Stream function (1−x²)(1−y²); all open faces are characteristic.
+'''
+deps = ["streamFunctionWind", "windBoundaryParts"]
+
+[[node]]
+id = "boundaryLayerTypes"
+kind = "definition"
+source = '''
+elman2014finite, chapter opening and Examples 6.1.1–6.1.4
+'''
+desc = '''
+Record the reduced solution compatibility tests for exponential outflow layers, characteristic shear layers at tangent boundaries, and interior layers issuing from a jump in inflow data. In the fixed constant-wind model, represent the normal exponential layer through the decaying e^(−distance·|w|/ε) profile; the book gives square-root scaling for the characteristic and interior layers as model descriptions.
+'''
+deps = ["windBoundaryParts", "deriv_reducedAlongStreamline"]
+
+[[node]]
+id = "example_6_1_4_reduced_nonunique"
+kind = "theorem"
+source = '''
+elman2014finite, §6.1 before Example 6.1.4, and Example 6.1.4
+'''
+desc = '''
+For ψ=(1−x²)(1−y²), any differentiable function of ψ solves the homogeneous reduced equation on the square since w·∇ψ=0. As the wind is tangent on every open face, specifying inflow data provides no uniqueness.
+'''
+deps = ["example_6_1_4", "streamFunctionWind"]

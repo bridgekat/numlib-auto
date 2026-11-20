@@ -1,0 +1,253 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+desc = '''
+Geometric two-grid and multigrid and the algebraic multigrid construction. Use Multigrid.Basic (Galerkin projection, correction, smootherOperator, twoGridOperator), TwoGrid (abstract smoothing/approximation), ResidualCycle (repeatResponse, vCycleResponse) and FullMultigrid (nested iteration). Multigrid.ModelProblem supplies 1D interpolation and finite-difference modes, so carry over its stencil infrastructure and use Chapter 1 for the distinct Q₁ FEM spectrum. Chapter 1 also supplies mass estimates (1.116)/(1.117), stiffness, nested conforming spaces and H² regularity. General multilevel convergence and concrete FEM/AMG interfaces need backbone work.
+'''
+
+[[node]]
+id = 'poissonGridTransfer'
+kind = 'definition'
+desc = '''
+For nested conforming nodal spaces S₀^{2h}⊆S₀^h let prolongation be the inclusion, with P_{ij}=φ_j^{2h}(x_i^h). Restriction R=Pᵀ acts on residual/load coordinates, so fine and coarse loads of the same linear functional satisfy f^{2h}=Pᵀ f^h. On nested uniform 1D grids P copies coarse values and averages at midpoints, with boundary values handled by the chosen space, and tensor products give bilinear interpolation on square grids. Compare Multigrid.ModelProblem.linearInterpolation, keeping normalization distinct from full weighting.
+'''
+source = 'elman2014finite, §2.5, (2.42)–(2.44), (2.50)'
+
+[[node]]
+id = 'poissonGridErrorDecomposition'
+kind = 'definition'
+desc = '''
+Split the fine error after k smoothing steps into the coarse interpolant, obtained from the fine error values at coarse nodal locations, and a detail vanishing at coarse nodes. The coarse-only case is e_h^k=I_{2h}^h e_{2h}^k. Keep this nodal decomposition distinct from the energy-orthogonal coarse projection.
+'''
+deps = ["poissonGridTransfer"]
+source = 'elman2014finite, §2.5, (2.45)–(2.47)'
+
+[[node]]
+id = 'poissonCoarseCorrection'
+kind = 'definition'
+desc = '''
+For A SPD and P injective, the coarse stiffness is A_c=PᵀAP, also the stiffness directly assembled in the nested coarse basis. Solve A_c e_c=Pᵀr and add P e_c. The resulting error operator is Q_c=I−P A_c⁻¹Pᵀ A, the A-orthogonal projector onto the A-orthogonal complement of range P. It annihilates coarse errors and the updated residual is in ker Pᵀ. Reuse Multigrid.coarseProjection/coarseCorrection and residual correction. For (2.50), ker Pᵀ has the local midpoint second-difference vectors as a basis.
+'''
+deps = ["poissonGridTransfer"]
+source = 'elman2014finite, §2.5, (2.48)'
+
+[[node]]
+id = 'algorithm_2_5'
+kind = 'definition'
+desc = '''
+Apply k stationary sweeps with G=I−M⁻¹A, restrict the residual, perform the exact coarse solve and prolong the correction. The error map is Q_c G^k=(A⁻¹−P A_c⁻¹Pᵀ)A G^k. Use Multigrid.twoGridStep and its error identity.
+'''
+deps = ["poissonCoarseCorrection", "poissonStationaryIteration"]
+source = 'elman2014finite, Algorithm 2.5 and (2.49)'
+
+[[node]]
+id = 'algorithm_2_6'
+kind = 'definition'
+desc = '''
+Follow Algorithm 2.5 by m sweeps with G*=I−M⁻ᵀ A. The error map is (G*)^m Q_c G^k; for the zero-start response M_MG⁻¹, A⁻¹−M_MG⁻¹=(G*)^m(A⁻¹−P A_c⁻¹Pᵀ)(I−AM⁻¹)^k. Use Multigrid.twoGridOperator and ResidualCycle.response operations.
+'''
+deps = ["algorithm_2_5"]
+source = 'elman2014finite, Algorithm 2.6, (2.51)–(2.52)'
+
+[[node]]
+id = 'remark_2_6'
+kind = 'theorem'
+desc = '''
+For k=m and an energy-contractive two-grid cycle (or strictly energy-contractive smoothing with at least one sweep), its error operator E=(G*)^k Q_c G^k is A-self-adjoint with spectrum in [0,1). The response after any positive fixed number j of cycles from zero, (I−E^j)A⁻¹, is SPD and can be applied as a CG/MINRES preconditioner. Equal sweep counts alone give symmetry and can allow a singular response, for example at zero sweeps.
+'''
+deps = ["algorithm_2_6"]
+source = 'elman2014finite, Remark 2.6 and Problem 2.14'
+
+[[node]]
+id = 'poissonSmoothingProperty'
+kind = 'definition'
+desc = '''
+For d∈{2,3}, define smoothing by ‖A_h G_h^k y‖₂≤η(k)h^{(d−2)/2}‖y‖_{A_h} for all fine meshes and vectors, η(k)→0 independently of h. Use a scaled Euclidean residual norm when instantiating Multigrid.TwoGrid.
+'''
+deps = ["poissonStationaryIteration", "poissonEnergyNorm"]
+source = 'elman2014finite, §2.5.1, (2.53), (2.57)'
+
+[[node]]
+id = 'poissonApproximationProperty'
+kind = 'definition'
+desc = '''
+For d∈{2,3}, define approximation by ‖(A_h⁻¹−P_h A_c⁻¹P_hᵀ)y‖_{A_h}≤C h^{−(d−2)/2}‖y‖₂ with C uniform in h. Relate it to Multigrid.IsApproximationWith or combine it directly with smoothing via the error identity.
+'''
+deps = ["poissonCoarseCorrection", "poissonEnergyNorm"]
+source = 'elman2014finite, §2.5.1, (2.54), (2.58)'
+
+[[node]]
+id = 'theorem_2_7'
+kind = 'theorem'
+desc = '''
+Under uniform 2D smoothing and approximation, the energy operator norm of a basic two-grid step is ≤Cη(k). Choose k* independent of h so all k≥k* give a uniform contraction. The same estimate with the powers of h canceled covers (2.57)–(2.58) in 3D.
+'''
+deps = ["algorithm_2_5", "poissonSmoothingProperty", "poissonApproximationProperty"]
+source = 'elman2014finite, Theorem 2.7, (2.49), (2.53)–(2.54)'
+
+[[node]]
+id = 'lemma_2_8'
+kind = 'theorem'
+desc = '''
+On a quasi-uniform shape-regular 2D mesh, for f_h∈S₀^h, set f_i=∫Ω f_hφ_i and let c>0 be the uniform constant of Q≥c h²I in (1.116). Then h‖f_h‖_{L²}≤‖f‖₂/√c. Use f=Q f̂ and the SPD mass eigenvalue bound, not the nodal coefficient vector in place of f.
+'''
+deps = ["poissonEnergyNorm"]
+source = 'elman2014finite, Lemma 2.8'
+
+[[node]]
+id = 'theorem_2_9'
+kind = 'theorem'
+desc = '''
+For nested fine/coarse low-order spaces at h and 2h on the shape-regular quasi-uniform 2D hierarchy, homogeneous error boundary data and H² regular Poisson (Chapter 1 Definition 1.9), prove (2.54) with 3 C₁ C_Ω/√c by comparing fine and coarse Galerkin solutions to the same continuous solution with f_h giving arbitrary fine loads. The coarse stiffness/load identities come from (2.43)–(2.48).
+'''
+deps = ["poissonApproximationProperty", "lemma_2_8"]
+source = 'elman2014finite, Theorem 2.9, (2.54)'
+
+[[node]]
+id = 'theorem_2_10'
+kind = 'theorem'
+desc = '''
+For M_h=θ_h I with θ_h>0 uniformly bounded in 2D, SPD A_h and σ(I−A_h/θ_h)⊆[−σ,1], 0≤σ<1 independent of h, establish the smoothing property with η(k)² bounded by max{θ_h/(2ke), θ_h σ^{2k}(1+σ)} for k≥1, using the uniform upper bound for θ_h to choose η. Explicitly record the implicit scaling assumption required for h-uniformity. In 3D assume θ_h=O(h) to obtain (2.57).
+'''
+deps = ["poissonSmoothingProperty"]
+source = 'elman2014finite, Theorem 2.10, (2.53)'
+
+[[node]]
+id = 'corollary_2_11'
+kind = 'theorem'
+desc = '''
+With the scalar smoother and spectral hypotheses of 2.10, the pre- and post-smoothing m-fold energy norms coincide and are ≤‖y‖_A for all m and y. Hence postsmoothing preserves the uniform contraction obtained by 2.7.
+'''
+deps = ["theorem_2_10", "algorithm_2_6"]
+source = 'elman2014finite, Corollary 2.11'
+
+[[node]]
+id = 'q1_squareJacobi_spectrum'
+kind = 'theorem'
+desc = '''
+For square Q₁ Poisson on a uniform n×n square mesh with Dirichlet boundary, 1≤r,s<n, eigenvalues of G are 1−8/(3θ)+2(cos(rπ/n)+cos(sπ/n))/(3θ)+4 cos(rπ/n)cos(sπ/n)/(3θ). Set θ=8/3 for standard Jacobi and capture the low/high mode estimates from the cosine formula. Reuse the Chapter 1 eigenvectors rather than using the five-point finite-difference stencil.
+'''
+deps = ["poissonStationaryIteration"]
+source = 'elman2014finite, §2.5.1, (2.55)–(2.56)'
+
+[[node]]
+id = 'proposition_2_12'
+kind = 'theorem'
+desc = '''
+For the uniform square Q₁ family and high frequencies r>n/2 or s>n/2, the mesh-uniform Fourier smoothing factor sup |1−λ/θ| is minimized at θ*=3=(9/8)diag(A) with factor 1/3. Prove this using the closure of the high-frequency stiffness eigenvalues, with extrema 2 and 4, and give the bound on every finite grid. A separately optimized finite-grid parameter generally depends on n.
+'''
+deps = ["q1_squareJacobi_spectrum"]
+source = 'elman2014finite, Proposition 2.12 and Problem 2.16'
+
+[[node]]
+id = 'lemma_2_13'
+kind = 'theorem'
+desc = '''
+For shape-regular quasi-uniform 3D meshes with Q≥c h³I as in (1.117), h^{3/2}‖f_h‖_{L²}≤‖f‖₂/√c for f_i=∫Ωf_hφ_i. Derive the 3D approximation property (2.58) from the analogous nested Galerkin H² estimate.
+'''
+deps = ["poissonApproximationProperty"]
+source = 'elman2014finite, Lemma 2.13'
+
+[[node]]
+id = 'q1_brickJacobi_smoothing'
+kind = 'theorem'
+desc = '''
+For uniform cubic Q₁ elements of side h and homogeneous Dirichlet data, θ*=8h/3=diag(A) optimizes mesh-uniform high-frequency Jacobi smoothing and gives factor 1/2, with high frequency defined by at least one of r,s,t>n/2. Use the 3D stencil of Chapter 1 Problem 1.39, derive extremal values on the closure of the high-frequency set, and get (2.57) with θ_h=O(h).
+'''
+source = 'elman2014finite, §2.5.1, after Lemma 2.13 and Problem 2.17'
+
+[[node]]
+id = 'algorithm_2_7'
+kind = 'definition'
+desc = '''
+Define the recursive V-cycle with k presweeps, one zero-start recursive solve on the restricted residual, a prolongated correction, and m postsweeps, using an exact solve on the coarsest grid. Reuse Multigrid.vCycleResponse and residualCorrection_vCycleResponse_succ.
+'''
+deps = ["algorithm_2_6"]
+source = 'elman2014finite, Algorithm 2.7'
+
+[[node]]
+id = 'poissonWCycle'
+kind = 'definition'
+desc = '''
+The W-cycle replaces the single next-coarser cycle by two successive cycles, the second started at the result of the first. Build the coarse response with Multigrid.repeatResponse.
+'''
+deps = ["algorithm_2_7"]
+source = 'elman2014finite, §2.5.2, after Algorithm 2.7'
+
+[[node]]
+id = 'theorem_2_14'
+kind = 'theorem'
+desc = '''
+For nested shape-regular quasi-uniform low-order Poisson meshes in ℝ² or ℝ³ with H² regularity and the preceding uniform smoothing/approximation bounds (using stable damped Jacobi as analyzed), choose k≥k* uniform in h and level. One W-cycle contracts the finest energy error by η_ℓ uniformly below one. Use η_ℓ≤η₂+(1+η₂)η_{ℓ−1}² and η₂≤1/5 to get η_ℓ≤(5/3)η₂≤1/3. State the recurrence for the presmoothing-only proof, or account for energy-nonexpansive postsmoothing.
+'''
+deps = ["poissonWCycle", "theorem_2_7", "theorem_2_9", "lemma_2_13", "corollary_2_11"]
+source = 'elman2014finite, Theorem 2.14, (2.59)–(2.67) and Problem 2.18'
+
+[[node]]
+id = 'theorem_2_15'
+kind = 'theorem'
+desc = '''
+For the H²-regular nested quasi-uniform shape-regular low-order hierarchy in ℝ² or ℝ³, a symmetric V-cycle with k=m≥1 stable damped Jacobi sweeps satisfies ‖e^{i+1}‖_A≤ρ_ℓ‖e^i‖_A with ρ_ℓ≤C/(C+k)<1 and C independent of level and mesh. Fill the multilevel energy estimate in the backbone using the Braess–Hackbusch/Brenner–Scott proof referenced in the text.
+'''
+deps = ["algorithm_2_7", "theorem_2_9", "lemma_2_13", "corollary_2_11"]
+source = 'elman2014finite, Theorem 2.15, (2.68)'
+
+[[node]]
+id = 'poissonFullMultigrid'
+kind = 'definition'
+desc = '''
+Define nested iteration from an exact coarsest solution, prolonging each level solution as the initial guess and applying prescribed cycles on each finer level. Use Multigrid.FullMultigrid. With fixed work per level proportional to that level dimension and geometric coarsening, total work is linear in the finest dimension. The accuracy assertion additionally uses a uniform contraction and the discretization estimate at consecutive levels.
+'''
+deps = ["algorithm_2_7"]
+source = 'elman2014finite, §2.5.2, Figure 2.6 and its preceding paragraph'
+
+[[node]]
+id = 'remark_2_16'
+kind = 'theorem'
+desc = '''
+For pure Neumann matrices with constants as their nullspaces, Pᵀ maps every fine compatible residual into the coarse compatible space iff P1_c∈span(1_f). Interpolatory P preserves constants. Restricted to the appropriate quotients with compatible smoothing and coarse solves, lift the nonsingular two-grid identities and convergence estimates to the consistent semidefinite problem.
+'''
+deps = ["poissonGridTransfer", "neumannPoisson_compatible_normalization"]
+source = 'elman2014finite, Remark 2.16'
+
+[[node]]
+id = 'remark_2_17'
+kind = 'theorem'
+desc = '''
+Under a common nodal grid identifying Q₂ with the refined Q₁ space, prove spectral equivalence of their stiffness forms on shape-regular meshes using local norm equivalence and assembly. Compose this with the symmetric Q₁ V-cycle equivalence to obtain an SPD, uniform preconditioner for Q₂ CG/MINRES. The cited divergent direct iteration needs the precise Q₂/Q₁ iteration and configuration from Computational Exercise 2.10; record separately as the comparison in the remark.
+'''
+deps = ["theorem_2_15", "spectrallyEquivalent"]
+source = 'elman2014finite, Remark 2.17 and Computational Exercise 2.10'
+
+[[node]]
+id = 'amgAlgebraicallySmoothError'
+kind = 'definition'
+desc = '''
+Use the components barely reduced by the chosen smoother as the algebraically smooth errors; operationalize this via small energy damping or a spectral threshold for a symmetric smoother when a precise predicate is needed. The source supplies a heuristic description without a canonical cutoff.
+'''
+source = 'elman2014finite, §2.5.3, introductory paragraphs'
+
+[[node]]
+id = 'amgStrongConnections'
+kind = 'definition'
+desc = '''
+For a nonsingular M-matrix (reuse Matrix.IsMMatrix where equivalent), 0<θ≤1, and distinct indices i,j with a_ij<0, use −a_ij≥θ max_{k≠i}|a_ik|. Define S_i and the transpose set S_iᵀ. Explicitly exclude absent/self edges, including rows whose off-diagonal entries are all zero.
+'''
+source = 'elman2014finite, §2.5.3, strength criterion'
+
+[[node]]
+id = 'amgCoarsening'
+kind = 'definition'
+desc = '''
+Initialize U to all indices and C=F=∅. The importance of i is |S_iᵀ∩U|+2|S_iᵀ∩F|. Promote a maximal-importance undecided index to C, send S_iᵀ∩U to F, and put all remaining U in F at the all-zero branch. Specify a deterministic tie-break when implementing, and prove finite termination and partition of the index set.
+'''
+deps = ["amgStrongConnections"]
+source = 'elman2014finite, §2.5.3, C/F/U procedure'
+
+[[node]]
+id = 'amgDirectInterpolation'
+kind = 'definition'
+desc = '''
+For i∈C set (Pv)_i=v_i, and for i∈F use ∑_{j∈C∩S_i}−α_i(a_ij/a_ii)v_j. The PDF gives α_i=(∑_j a_ij)/(∑_{j∈C∩S_i}a_ij) with no exclusion on the numerator sum. Preserve that displayed convention explicitly when formalizing the textbook variant. Require nonzero a_ii and a nonzero fine-row denominator or make interpolation partial; the first coarsening pass alone does not guarantee coverage. Set R=Pᵀ and A_c=PᵀAP and reuse the residual hierarchy.
+'''
+deps = ["amgCoarsening", "poissonCoarseCorrection"]
+source = 'elman2014finite, §2.5.3, direct interpolation displays'

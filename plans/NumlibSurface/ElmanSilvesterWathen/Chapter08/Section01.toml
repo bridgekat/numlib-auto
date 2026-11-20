@@ -1,0 +1,105 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+desc = '''
+Steady incompressible Newtonian flow, scaling and reference problems. Include the chapter-opening equations here because they give the common data for §8.1. Use Euclidean coordinates in dimension two or three, Chapter 3 boundary partitions and traction sign, and the Chapter 1 length scale. Use classical derivatives for the explicit examples and trace or weak formulations in §8.2. The plate geometry is a slit domain; the two traces on the plate must be represented separately.
+'''
+
+[[node]]
+id = "IsSteadyNavierStokes"
+kind = "definition"
+source = 'elman2014finite, Eqs. (8.1)–(8.2)'
+desc = '''
+For ν>0, -νΔu+(u·∇)u+∇p=f and div u=0 in Ω, with u=w on ΓD and ν∂ₙu−pn=0 on ΓN. The ith component of (z·∇)u is the sum of zⱼ∂ⱼuᵢ.
+'''
+
+[[node]]
+id = "steadyNavierStokes_add_pressure_const"
+kind = "theorem"
+source = 'elman2014finite, opening text after (8.2)'
+desc = '''
+For ΓN empty, adding any spatial constant to p preserves the strong equations. For fixed u and f on a connected domain, two such pressures differ by a constant.
+'''
+deps = ["IsSteadyNavierStokes"]
+
+[[node]]
+id = "reynoldsNumber"
+kind = "definition"
+source = 'elman2014finite, Eq. (8.4)'
+desc = '''
+For characteristic velocity U>0, length L>0 and kinematic viscosity ν>0, ℛ=UL/ν.
+'''
+
+[[node]]
+id = "equation_8_3"
+kind = "theorem"
+source = 'elman2014finite, Eq. (8.3) and Problem 8.1'
+desc = '''
+Under ξ=x/L, u(Lξ)=Uu*(ξ), p(Lξ)=U²p*(ξ), get −Δu*/ℛ+(u*·∇)u*+∇p*=(L/U²)f(Lξ), with div u*=0. Under p(Lξ)=νU p*(ξ)/L the corresponding coefficients are 1 and ℛ with forcing L²f(Lξ)/(νU). Use the classical chain rule; the vanishing-term Euler and Stokes equations require only coefficient limits, not a convergence claim about solutions.
+'''
+deps = ["IsSteadyNavierStokes", "reynoldsNumber"]
+
+[[node]]
+id = "IsSteadyEuler"
+kind = "definition"
+source = 'elman2014finite, Eq. (8.5)'
+desc = '''
+Inviscid model (u*·∇)u*+∇p*=f*, div u*=0. Euler boundary data constrain normal flow where appropriate.
+'''
+
+[[node]]
+id = "poiseuilleFlow"
+kind = "definition"
+source = 'elman2014finite, Example 8.1.1, Eq. (8.6)'
+desc = '''
+On (−1,1)² set u=(1−y²,0), p=−2νx+c. Use c=2ν for the outflow x=1.
+'''
+
+[[node]]
+id = "example_8_1_1"
+kind = "theorem"
+source = 'elman2014finite, Example 8.1.1, Eqs. (8.6)–(8.7)'
+desc = '''
+For f=0, the Poiseuille pair solves the steady system with parabolic inflow, zero wall velocity, and natural outflow ∂ₓuᵧ=0, ν∂ₓuₓ−p=0 at x=1 when c=2ν. Its convection vanishes and the same velocity with constant pressure solves the zero-force Euler equations.
+'''
+deps = ["poiseuilleFlow", "IsSteadyNavierStokes", "IsSteadyEuler"]
+
+[[node]]
+id = "backwardFacingStepData"
+kind = "definition"
+source = 'elman2014finite, Example 8.1.2'
+desc = '''
+Reuse the Chapter 3 backward-facing-step geometry and parabolic inflow at x=−1, 0≤y≤1, no-slip walls and natural outflow at x=5, −1<y<1. Force is zero. For U=1 and L=2, ℛ=2/ν.
+'''
+
+[[node]]
+id = "backwardFacingStep_mean_outflow_pressure"
+kind = "theorem"
+source = 'elman2014finite, Example 8.1.2'
+desc = '''
+With sufficient trace regularity, div u=0, no normal flow through the channel walls and ν∂ₓuₓ=p on the flat outflow imply zero mean outflow pressure. Integrate ∂ₓuₓ=−∂ᵧuᵧ along the outflow and use the two wall endpoint values.
+'''
+deps = ["backwardFacingStepData", "IsSteadyNavierStokes"]
+
+[[node]]
+id = "regularizedCavityData"
+kind = "definition"
+source = 'elman2014finite, Example 8.1.3'
+desc = '''
+Reuse the Chapter 3 regularized lid profile on the square, homogeneous Dirichlet data on the other three edges and zero forcing.
+'''
+
+[[node]]
+id = "blasiusPlateData"
+kind = "definition"
+source = 'elman2014finite, Example 8.1.4'
+desc = '''
+Remove the slit [0,5]×{0} from the open channel (−1,5)×(−1,1). Set u=(1,0) on inflow and outer horizontal walls, u=0 on each slit face, and natural traction at x=5. Force is zero and ℛ=5/ν.
+'''
+
+[[node]]
+id = "blasius_inviscid_solution"
+kind = "theorem"
+source = 'elman2014finite, Example 8.1.4, inviscid model'
+desc = '''
+The constant velocity (1,0) and constant pressure solve the zero-force Euler equations and have zero normal velocity on the plate. The tangential viscous no-slip condition is absent in this Euler model.
+'''
+deps = ["blasiusPlateData", "IsSteadyEuler"]

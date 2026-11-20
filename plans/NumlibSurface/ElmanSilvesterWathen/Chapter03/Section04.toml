@@ -1,0 +1,194 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+desc = 'Use Numlib.Variational.LaxMilgram for the abstract Babuška–Nečas step and Chapter 1 local interpolation, inverse and residual machinery componentwise. General mixed Babuška–Brezzi with stabilized consistency, macroelement local-to-global control and the coupled a posteriori estimate need backbone work. Normalize pressure consistently for every estimate, require a common essential trace, and use zero momentum body force in the estimator stated in §3.4.2.'
+
+[[node]]
+id = 'stokesMixedForms'
+kind = 'definition'
+desc = 'Define a(u,v)=(∇u,∇v), b(v,q)=−(q,div v), F(v,q)=ℓ(v), and B((u,p),(v,q))=a(u,v)+b(u,q)+b(v,p). Reexpress the exact and discrete equations in this form for admissible essential lifts.'
+source = 'elman2014finite, §3.4, (3.101)–(3.108)'
+
+[[node]]
+id = 'stokesBStability'
+kind = 'definition'
+desc = 'Use product norm ‖v‖_X+‖q‖_M. B-stability means that the supremum of B(w,z)/‖z‖ for z≠0 is at least γ‖w‖ for all w on the homogeneous discrete product space, with γ>0 uniform in h.'
+source = 'elman2014finite, §3.4.1, (3.109)'
+deps = ["stokesMixedForms"]
+
+[[node]]
+id = 'lemma_3_2'
+kind = 'theorem'
+desc = 'If the velocity form a is uniformly bounded and coercive on X₀ʰ with α*>0, and b has uniform discrete inf-sup γ*>0 on the chosen pressure space, then B is uniformly B-stable. Use a signed pressure test and a bounded velocity witness for pressure, as in the text.'
+source = 'elman2014finite, Lemma 3.2, (3.109)–(3.114)'
+deps = ["stokesBStability"]
+
+[[node]]
+id = 'lemma_3_3'
+kind = 'theorem'
+desc = 'For conforming consistent approximation with bounded B and B-stability, mixed Galerkin orthogonality gives ‖u−u_h‖_X+‖p−p_h‖_M≤C(inf_{v_h∈X_Eʰ}‖u−v_h‖_X+inf_{q_h∈Mʰ}‖p−q_h‖_M), with C independent of h.'
+source = 'elman2014finite, Lemma 3.3, (3.105), (3.115)–(3.117)'
+deps = ["stokesBStability"]
+
+[[node]]
+id = 'theorem_3_1'
+kind = 'theorem'
+desc = 'Under the uniform whole-space X₀ʰ-coercivity and discrete pressure inf-sup conditions and mesh-independent continuity, the finite-dimensional mixed problem has a unique solution in the chosen gauge. If (u,p) solves the continuous problem, the estimate of Lemma 3.3 holds.'
+source = 'elman2014finite, Theorem 3.1, (3.105)'
+deps = ["lemma_3_2", "lemma_3_3"]
+
+[[node]]
+id = 'remark_3_4'
+kind = 'theorem'
+desc = 'When ‖v‖_X=‖∇v‖, coercivity has α*=1. Any nonzero pressure kernel on the gauge-fixed space forces the best discrete inf-sup constant to be zero. Track the dependence of the quasi-optimality constant on the inf-sup constant.'
+source = 'elman2014finite, Remark 3.4'
+deps = ["theorem_3_1"]
+
+[[node]]
+id = 'definition_3_5'
+kind = 'definition'
+desc = 'Stokes H² regularity means that for every f∈L²(Ω)^d and homogeneous essential and natural data there exists a solution with u∈(H²)^d, p∈H¹ and ‖u‖H²+‖p‖H¹≤CΩ‖f‖. State the pressure gauge and use the volume load ℓ(v)=(f,v).'
+source = 'elman2014finite, Definition 3.5'
+
+[[node]]
+id = 'macroelementsAndProjection'
+kind = 'definition'
+desc = 'Define shape-regular reference macroelement equivalence, pressure subspace with zero mean on each macroelement, macroelementwise constants Q_h, and their L² projection Π_h. Patch the zero-extended local tests to control (I−Π_h)p_h in L².'
+source = 'elman2014finite, §3.4.1, (3.119)–(3.125)'
+
+[[node]]
+id = 'lemma_3_7'
+kind = 'theorem'
+desc = 'For a reference-equivalent class of stable shape-regular macroelements of fixed type, each q_h∈M₀^M satisfies sup_{v_h∈X₀^M,v_h≠0} b(v_h,q_h)/‖∇v_h‖≥γ_M ‖q_h‖, with positive γ_M common to the class.'
+source = 'elman2014finite, Lemma 3.7, (3.121)'
+deps = ["macroelementsAndProjection", "macroelementStability"]
+
+[[node]]
+id = 'lemma_3_8'
+kind = 'theorem'
+desc = 'For Q₂ velocity on the connected, admissible rectangular macroelement partition and p_h∈M₀ʰ, there exists w_h∈X₀ʰ such that b(w_h,Π_hp_h)=‖Π_hp_h‖² and ‖∇w_h‖≤C₂‖Π_hp_h‖, uniformly in h. The interface velocity node supplies normal flux control.'
+source = 'elman2014finite, Lemma 3.8, (3.126)'
+deps = ["macroelementsAndProjection", "macroelementStability"]
+
+[[node]]
+id = 'macroelementGlobalInfSup'
+kind = 'theorem'
+desc = 'Combine the separate witnesses for pressure fluctuations and macroelement means with a uniform continuity bound to show the Q₂–Q₁ pressure inf-sup. With the appropriate local tests, use the same split for Q₂–P_{−1} and Q₂–P₀.'
+source = 'elman2014finite, §3.4.1, (3.127)–(3.129)'
+deps = ["lemma_3_7", "lemma_3_8"]
+
+[[node]]
+id = 'theorem_3_6'
+kind = 'theorem'
+desc = 'For u∈(H³)^d, p∈H², aspect-ratio-regular rectangular Q₂–Q₁ meshes with uniform inf-sup (for example the admissible macroelement partition), and admissible velocity interpolation, ‖∇(u−u_h)‖+‖p−p_h‖≤C₂ h²(‖D³u‖+‖D²p‖). Use the Chapter 1 tensor interpolants.'
+source = 'elman2014finite, Theorem 3.6, (3.118)–(3.120)'
+deps = ["theorem_3_1", "macroelementGlobalInfSup"]
+
+[[node]]
+id = 'remark_3_9'
+kind = 'theorem'
+desc = 'Q₂–Q₁ contains the Poiseuille polynomials on affine rectangular grids and represents their imposed boundary trace exactly. Hence the exact discrete solution reproduces velocity and gauge-matched pressure with exact integration.'
+source = 'elman2014finite, Remark 3.9'
+deps = ["theorem_3_6", "example_3_1_1"]
+
+[[node]]
+id = 'piecewiseConstantPressureApproximation'
+kind = 'theorem'
+desc = 'For p∈H¹, cell averaging gives ‖p−Π₀p‖≤Ch‖∇p‖ on aspect-ratio-regular rectangular meshes, fixing the L² order used for Q₂–P₀.'
+source = 'elman2014finite, §3.4.1, (3.130)'
+
+[[node]]
+id = 'lemma_3_12'
+kind = 'theorem'
+desc = 'On a connected reference-equivalent P₀ macroelement class with the chosen positive geometric weights, the weighted sum of squared internal jumps is at least γ_M‖q_h‖² on mean-zero pressures, uniformly within the class. Use a finite weighted graph Laplacian and affine scaling.'
+source = 'elman2014finite, Lemma 3.12'
+deps = ["macroelementsAndProjection", "stokesJumpStabilization"]
+
+[[node]]
+id = 'stabilizedStokesMixedForm'
+kind = 'definition'
+desc = 'Set B_h=B−c_h(p,q), using weighted pressure jumps or the cell-projection c. Express the stabilized constraint, its consistency error relative to the continuous solution, and the norm controlling velocity and pressure.'
+source = 'elman2014finite, §3.4.1, (3.133)–(3.135)'
+deps = ["stokesMixedForms", "stokesJumpStabilization", "stokesPressureProjectionStabilization"]
+
+[[node]]
+id = 'theorem_3_11'
+kind = 'theorem'
+desc = 'For H²-regular Stokes with shape-regular rectangular Q₁–P₀ and the connected macroelement partition with an interior velocity node on every shared macroedge, use the jump form with β=1/4. In the matched pressure gauge obtain ‖∇(u−u_h)‖+‖p−p_h‖≤C₁ h(‖D²u‖+‖∇p‖). Use macroelement connectivity plus Lemma 3.12 for B_h stability.'
+source = 'elman2014finite, Theorem 3.11, (3.131)–(3.132)'
+deps = ["definition_3_5", "lemma_3_12", "stabilizedStokesMixedForm", "piecewiseConstantPressureApproximation"]
+
+[[node]]
+id = 'remark_3_13'
+kind = 'theorem'
+desc = 'The Poiseuille velocity and pressure generally lie outside Q₁–P₀, so this discretization cannot reproduce both exactly. The bound in (3.132) has a nonzero right-hand side on this example.'
+source = 'elman2014finite, Remark 3.13'
+deps = ["theorem_3_11", "example_3_1_1"]
+
+[[node]]
+id = 'lemma_3_15'
+kind = 'theorem'
+desc = 'On the uniform square grid, with continuous H¹ discrete pressures in the chosen gauge and velocity space admitting the boundary-preserving stable quasi-interpolant with first-order L² approximation used in the proof, sup_{v_h≠0} b(v_h,q_h)/‖∇v_h‖≥c₁‖q_h‖−c₂ h‖∇q_h‖. Require continuous inf-sup and the Q₁ velocity approximation property. The printed subspace inclusions alone are insufficient.'
+source = 'elman2014finite, Lemma 3.15, (3.137)'
+deps = ["continuousStokesInfSup"]
+
+[[node]]
+id = 'lemma_3_16'
+kind = 'theorem'
+desc = 'For fixed-degree continuous pressures on the uniform square mesh of Lemma 3.15, h‖∇p_h‖≤C‖p_h−Π₀p_h‖ by applying the inverse bound to the cellwise fluctuation. On graded meshes use cell sizes h_T inside the sum.'
+source = 'elman2014finite, Lemma 3.16, (3.138)'
+deps = ["piecewiseConstantPressureApproximation"]
+
+[[node]]
+id = 'theorem_3_14'
+kind = 'theorem'
+desc = 'For H²-regular Stokes and shape-regular rectangular Q₁–Q₁ with c=(p_h−Π₀p_h,q_h−Π₀q_h), obtain ‖∇(u−u_h)‖+‖p−p_h‖≤C₁ h(‖D²u‖+‖∇p‖). Use weak inf-sup plus inverse estimates with local scaling to extend beyond the uniform-square proof.'
+source = 'elman2014finite, Theorem 3.14, (3.135)–(3.136)'
+deps = ["definition_3_5", "stabilizedStokesMixedForm", "lemma_3_15", "lemma_3_16"]
+
+[[node]]
+id = 'remark_3_17'
+kind = 'theorem'
+desc = 'On meshes for which the P₂–P₁ pressure-gradient estimate holds, combine sup b(v_h,q_h)/‖v_h‖≥γ‖∇q_h‖ with the inverse bound and weak inf-sup estimate to recover uniform standard inf-sup.'
+source = 'elman2014finite, Remark 3.17, (3.139)–(3.140)'
+deps = ["lemma_3_15"]
+
+[[node]]
+id = 'stokesAposterioriResiduals'
+kind = 'definition'
+desc = 'Define cell momentum residual Δu_h−∇p_h for zero forcing and divergence residual div u_h. Define stress jump via (∇u_h−p_h I)n across each face with half assigned to each cell. Exterior essential contributes zero; when subtracting the exterior jump use computed traction minus prescribed traction. Derive the localized residual identity by integration by parts.'
+source = 'elman2014finite, §3.4.2, (3.141)–(3.143)'
+deps = ["stokesMixedForms"]
+
+[[node]]
+id = 'stokesLocalEstimator'
+kind = 'definition'
+desc = 'Solve vector componentwise Poisson correction with stress residual on the Chapter 1 bubble space. Set ε_T as the L² projection of div u_h onto total-degree P₁, equal to div u_h for Q₁ rectangles. Define η_T²=‖∇e_T‖²_T+‖ε_T‖²_T and sum in quadrature.'
+source = 'elman2014finite, §3.4.2, (3.144)–(3.146)'
+deps = ["stokesAposterioriResiduals"]
+
+[[node]]
+id = 'proposition_3_19'
+kind = 'theorem'
+desc = 'For the jump-stabilized discrete solution and exact continuous solution, B((u−u_h,p−p_h),(v_h,0))=0 for every discrete velocity test. The stabilization vanishes on zero pressure test.'
+source = 'elman2014finite, Proposition 3.19, (3.149)'
+deps = ["stabilizedStokesMixedForm"]
+
+[[node]]
+id = 'theorem_3_18'
+kind = 'theorem'
+desc = 'For jump-stabilized Q₁–P₀ on shape-regular rectangles with the chapter’s zero momentum residual and compatible traces/data, prove global ‖∇e‖+‖ε‖≤(C/γΩ)(Ση_T²)^(1/2) and local η_T≤C(‖∇e‖_ωT+‖ε‖_ωT) on the cell and edge neighbors. Use positive continuous B-stability γΩ. For the homogeneous-traction setting there is no boundary data oscillation. General traction needs polynomial-representability or an oscillation term, since midpoint sampling need not be exact.'
+source = 'elman2014finite, Theorem 3.18, (3.147)–(3.148), (3.150)'
+deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11"]
+
+[[node]]
+id = 'remark_3_20'
+kind = 'theorem'
+desc = 'Plan the guaranteed upper-bound statement for an equilibrated stress-jump reconstruction combined with the higher order local problems (3.144)–(3.145), under the equilibration conditions referenced in the book. Existing bubble reliability does not supply a guaranteed constant of one.'
+source = 'elman2014finite, Remark 3.20'
+deps = ["theorem_3_18"]
+
+[[node]]
+id = 'remark_3_10'
+kind = 'theorem'
+desc = 'The h² estimate uses H³ velocity and H² pressure. For the reentrant expansion flow, the source reports slower than first-order convergence on uniform grids regardless of polynomial degree. Formalize the latter claim through a nonzero leading corner singular term and a corresponding approximation lower bound. Failure of H² regularity alone cannot give that lower bound.'
+source = 'elman2014finite, Remark 3.10'
+deps = ["theorem_3_6", "example_3_1_2"]

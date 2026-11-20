@@ -1,0 +1,39 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+desc = 'Reuse Numlib.Variational.Galerkin for Gram matrices, Mathlib change of variables and Numlib.Approximation.TriangleQuadrature and Quadrature.exists_gauss for rules. The book stores J transposed relative to the usual derivative matrix. Use signed determinant in the inverse and absolute determinant in integration. The shared element assembly abstraction is a finite sum of scatter maps.'
+
+[[node]]
+id = 'poissonElementData'
+kind = 'definition'
+desc = 'Define reference and local nodal bases, local coefficient restrictions, Aᵀᵢⱼ=∫T∇ψᵢ·∇ψⱼ and Fᵀᵢ=∫T fψᵢ+∫Γ_N∩∂T g_Nψᵢ. Integrals decompose on the mesh with overlaps null.'
+source = 'elman2014finite, §1.4, (1.29)–(1.33)'
+
+[[node]]
+id = 'triangleElementJacobian'
+kind = 'theorem'
+desc = 'The reference triangle with corners (0,0),(1,0),(0,1) has barycentric basis (1−ξ−η,ξ,η). Show the affine map formula, det J=2 area for positive orientation, gradient chain rule, explicit inverse entries, and stiffness via weighted product of transformed gradients.'
+source = 'elman2014finite, §1.4.1, (1.34)–(1.45)'
+
+[[node]]
+id = 'triangleElementQuadrature'
+kind = 'theorem'
+desc = 'P₁ stiffness integrands on affine triangles are constant and P₂ stiffness integrands quadratic. A degree-exact reference rule integrates them exactly. Local loads need the stated polynomial degree of f for exactness.'
+source = 'elman2014finite, §1.4.1'
+
+[[node]]
+id = 'quadrilateralElementJacobian'
+kind = 'theorem'
+desc = 'For the bilinear geometry map show J rows are sums of χ-derivatives times vertex coordinates, give the chain-rule inverse, and transform physical stiffness and loads with the absolute determinant. Require globally valid orientation and nonvanishing determinant. For rectangular cells J is constant diagonal.'
+source = 'elman2014finite, §1.4.2, (1.46)–(1.51)'
+
+[[node]]
+id = 'quadrilateralGaussRule'
+kind = 'definition'
+desc = 'Use the tensor product of m-point Gauss rules on [−1,1], with weights w_s w_t, applied also to the determinant factor. On rectangles 2×2 and 3×3 suffice for Q₁ and Q₂ stiffness. General mapped quadrilateral stiffness involves rational integrands.'
+source = 'elman2014finite, §1.4.2, (1.52)'
+
+[[node]]
+id = 'assemblePoissonGalerkin'
+kind = 'theorem'
+desc = 'With R_T extracting local coefficients, full A=Σ R_Tᵀ A_T R_T and F=Σ R_Tᵀ F_T, using the element connectivity array. Essential elimination restricts the free block and subtracts the free–essential block applied to the prescribed coefficients. Nonoverlapping supports yield zero entries.'
+source = 'elman2014finite, §1.4.3'
+deps = ["poissonElementData"]

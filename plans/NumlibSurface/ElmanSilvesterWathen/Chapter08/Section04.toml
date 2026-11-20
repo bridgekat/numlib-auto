@@ -1,0 +1,208 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+desc = '''
+Enclosed no-slip flow, nonsingular-branch a priori analysis and residual estimators. Reuse Chapter 3 pressure quotient, stable rectangular pairs, Stokes interpolation/error machinery and local Poisson spaces, plus Numlib.Variational.Galerkin for the linear approximation interface and Numlib.Approximation.SobolevInterpolation where applicable. General gaps include nonlinear Galerkin approximation of nonsingular branches and the mixed residual reliability transfer. PDF pp. 349–354 confirm the printed surface-load typo in (8.52). Remarks 8.3 and 8.7 give references or qualitative scope, and Remark 8.11 states an open efficiency question; no unconditional efficiency theorem is planned.
+'''
+
+[[node]]
+id = "navierStokesEnergyForms"
+kind = "definition"
+source = 'elman2014finite, Eq. (8.51)'
+desc = '''
+a(u,v)=ν(∇u,∇v), b(v,q)=−(q,div v). On fully homogeneous velocity traces and connected Ω use mean-zero pressures or the quotient by constants.
+'''
+
+[[node]]
+id = "navierStokesLoad"
+kind = "definition"
+source = 'elman2014finite, Eq. (8.52), corrected via (8.10)'
+desc = '''
+Use ℓ(v)=∫Ω f·v or its continuous dual extension. The PDF prints a boundary integral, which would vanish on all homogeneous tests and does not give the body-force weak problem (8.10).
+'''
+
+[[node]]
+id = "IsEnclosedNavierStokesSolution"
+kind = "definition"
+source = 'elman2014finite, Eqs. (8.53)–(8.54)'
+desc = '''
+Use a(u,v)+c(u;u,v)+b(v,p)=ℓ(v), b(u,q)=0. The conforming discrete predicate restricts both tests, and the stabilized variant changes only the pressure equation as in (8.57). Use velocity norm ‖∇v‖₂ and pressure norm inf over constants of the L² distance.
+'''
+deps = ["navierStokesEnergyForms", "navierStokesLoad", "IsDiscreteNavierStokes"]
+
+[[node]]
+id = "theorem_8_2"
+kind = "theorem"
+source = 'elman2014finite, Theorem 8.2 and Eq. (8.55)'
+desc = '''
+For a nonsingular solution branch on Λ⊂(0,∞), ℛ=1/ν, assume a uniformly positive discrete pressure inf–sup constant γ*, conforming approximation with dense limiting velocity/pressure spaces and the usual compact convective perturbation of the Stokes block. Locally in branch parameter, or uniformly on compact regular subbranches with uniform inverse and approximation bounds, for h small there is a unique nearby discrete nonsingular branch, C¹ in ℛ. For each fixed ℛ its summed X/M error is bounded by C times inf_{v_h∈X₀ʰ}‖u−v_h‖_X + inf_{q_h∈Mʰ}‖p−q_h‖_M, with C independent of h. Read uniqueness in a branch neighborhood and use an open parameter interval or differentiable extension near Λ. Uniform inf–sup alone cannot replace approximation consistency or compact-branch control.
+'''
+deps = ["IsNonsingularNavierStokesBranch", "IsEnclosedNavierStokesSolution"]
+
+[[node]]
+id = "remark_8_3"
+kind = "theorem"
+source = 'elman2014finite, Remark 8.3'
+desc = '''
+Give the analogue of (8.55) at simple limit points and simple symmetry-breaking bifurcations.
+Use the precise nondegeneracy and approximation assumptions in the cited Cliffe et al. [55],
+including any symmetry preservation required of the discrete spaces. Apply regular-branch
+approximation to the augmented system with its null-vector normalization, and recover the
+physical velocity and pressure estimates.
+'''
+deps = ["theorem_8_2"]
+
+[[node]]
+id = "IsNavierStokesHkRegular"
+kind = "definition"
+source = 'elman2014finite, Definition 8.4'
+desc = '''
+For integer k≥1 an enclosed variational solution branch is Hᵏ regular when ℛ↦(u(ℛ),p(ℛ)) is continuous into Hᵏ(Ω)^d×H^{k−1}(Ω), with the same pressure normalization as the branch.
+'''
+deps = ["IsEnclosedNavierStokesSolution"]
+
+[[node]]
+id = "theorem_8_5"
+kind = "theorem"
+source = 'elman2014finite, Theorem 8.5 and Eq. (8.56)'
+desc = '''
+For an H³-regular nonsingular branch with the hypotheses of Theorem 8.2, on aspect-ratio-bounded rectangular meshes use either Q₂–Q₁ or Q₂–P₋₁. For each ℛ∈Λ and all sufficiently small h=max edge length, the summed X/M error is ≤C₂ h²(‖D³u‖₂+‖D²p‖₂), with C₂ independent of h. Use Chapter 3 (3.119)–(3.120) and the elementwise discontinuous linear approximation bound.
+'''
+deps = ["theorem_8_2", "IsNavierStokesHkRegular"]
+
+[[node]]
+id = "remark_8_6"
+kind = "theorem"
+source = 'elman2014finite, Remark 8.6'
+desc = '''
+Poiseuille u and p lie in the two indicated rectangular mixed spaces, so their exact traces and Galerkin equations select the exact branch, for any conforming such mesh. The D³u and D²p seminorms vanish. This example has natural outflow, so show exact representability and consistency directly instead of invoking the enclosed-flow theorem.
+'''
+deps = ["example_8_1_1", "IsDiscreteNavierStokes"]
+
+[[node]]
+id = "remark_8_7"
+kind = "theorem"
+source = 'elman2014finite, Remark 8.7'
+desc = '''
+Formalize the two examples qualifying (8.56). For Example 8.1.4 establish loss of
+viscosity-uniform derivative bounds on layer elements. For Example 8.1.2 establish the
+corner obstruction to H² regularity and the loss of uniform-grid energy convergence
+rate. Establish layer and corner asymptotics with their model solutions and boundary
+geometry before deriving the mesh-rate consequences.
+'''
+deps = ["theorem_8_5"]
+
+[[node]]
+id = "idealNavierStokesPressureJump"
+kind = "definition"
+source = 'elman2014finite, Eq. (8.57)'
+desc = '''
+Use b(u_h,q_h)−(1/(4ν))∑_M |M|∑_{e∈Γ_M} ⟨[p_h]_e,[q_h]_e⟩_{Ē}=0, with the normalized jump inner product of Chapter 3 and at least one interior velocity node on each common macroelement boundary.
+'''
+deps = ["navierStokesEnergyForms"]
+
+[[node]]
+id = "proposition_8_8"
+kind = "theorem"
+source = 'elman2014finite, Proposition 8.8 and Eq. (8.58)'
+desc = '''
+On the H²-regular nonsingular branch, use Q₁–P₀ on aspect-ratio-bounded rectangles with ideal jump (8.57) and the stated macroelement interface node condition. For each ℛ∈Λ and small h=max edge length, the summed X/M error is ≤C₁ h(‖D²u‖₂+‖Dp‖₂), C₁ independent of h. Use the stabilized version of the nonlinear Galerkin perturbation argument and the stability/consistency estimates of Chapter 3.
+'''
+deps = ["idealNavierStokesPressureJump", "IsNavierStokesHkRegular", "IsNonsingularNavierStokesBranch"]
+
+[[node]]
+id = "navierStokesStokesForm"
+kind = "definition"
+source = 'elman2014finite, Eq. (8.59)'
+desc = '''
+B((u,p),(v,q))=a(u,v)+b(u,q)+b(v,p), and F((v,q))=ℓ(v).
+'''
+deps = ["navierStokesEnergyForms", "navierStokesLoad"]
+
+[[node]]
+id = "equation_8_61"
+kind = "theorem"
+source = 'elman2014finite, Eqs. (8.60)–(8.61)'
+desc = '''
+Set e=u−u_h, ε=p−p_h. For all continuous tests, B((e,ε),(v,q))+D(u_h,e,v)=ℓ(v)−a(u_h,v)−c(u_h;u_h,v)−b(v,p_h)−b(u_h,q). This uses only the continuous weak solution and trial errors.
+'''
+deps = ["navierStokesStokesForm", "IsEnclosedNavierStokesSolution", "convectionDifference"]
+
+[[node]]
+id = "navierStokesCellResiduals"
+kind = "definition"
+source = 'elman2014finite, Eq. (8.62) and following text'
+desc = '''
+R_T^vec=(f+νΔu_h−(u_h·∇)u_h−∇p_h)|_T and R_T=(div u_h)|_T, using elementwise derivatives. The shared edge stress residual is half the sum of the two outward tractions, on ΓN use the negative traction and on ΓD zero. The sign on ΓN needs consistency with localization: for the residual convention in (8.63), the displayed minus before R_E* requires positive outward traction, or the ΓN contribution must enter with plus. Enclosed flow has no ΓN.
+'''
+deps = ["navierStokesEnergyForms"]
+
+[[node]]
+id = "equation_8_63"
+kind = "theorem"
+source = 'elman2014finite, Eqs. (8.62)–(8.63)'
+desc = '''
+Under the piecewise Green identities and the enclosed boundary conditions of §8.4, rewrite the right-hand side of (8.61) as Σ_T[(R_T^vec,v)_T−Σ_{E∈E(T)}⟨R_E*,v⟩_E+(R_T,q)_T]. Use the common trace to combine paired outward interior tractions. On Q₁–P₀ rectangles or P₁–P₀ triangles the cell Laplacian and pressure gradient vanish, so R_T^vec=(f−(u_h·∇)u_h)|_T. The P₁ divergence is constant; for rectangular Q₁ it is generally affine, contrary to the blanket piecewise-constant statement.
+'''
+deps = ["equation_8_61", "navierStokesCellResiduals"]
+
+[[node]]
+id = "IsLinearizedNavierStokesError"
+kind = "definition"
+source = 'elman2014finite, Eq. (8.64)'
+desc = '''
+Take (8.63) with the Newton derivative c(e;u_h,v)+c(u_h;e,v) in place of D. Equivalently the global mixed Newton correction solves the localized residual right-hand side, including b(e,q)=Σ_T(R_T,q)_T.
+'''
+deps = ["equation_8_63", "IsNavierStokesNewtonCorrection"]
+
+[[node]]
+id = "linearizedNavierStokesError_wellPosed"
+kind = "theorem"
+source = 'elman2014finite, text after Eq. (8.64)'
+desc = '''
+At u_h sufficiently close in the energy norm to a nonsingular continuous-branch solution, the continuous Newton derivative at u_h remains invertible by continuity and openness of bounded invertibility. Use Theorem 8.2 for that proximity, not discrete nonsingularity alone.
+'''
+deps = ["IsLinearizedNavierStokesError", "theorem_8_2"]
+
+[[node]]
+id = "IsLocalNavierStokesPoissonCorrection"
+kind = "definition"
+source = 'elman2014finite, Eq. (8.65)'
+desc = '''
+On the Chapter 3 enriched local space Q_T², solve ν(∇e_T,∇v)_T=(R_T^vec,v)_T−Σ_E⟨R_E*,v⟩_E for all v∈Q_T². Use the same boundary-dependent bubbles or the appropriate local gradient-kernel convention.
+'''
+deps = ["navierStokesCellResiduals"]
+
+[[node]]
+id = "navierStokesPoissonEstimator"
+kind = "definition"
+source = 'elman2014finite, Eq. (8.66) and following text'
+desc = '''
+ε_T=(div u_h)|_T, η_T=(‖∇e_T‖²_T+‖ε_T‖²_T)^(1/2), and η=(Σ_T η_T²)^(1/2).
+'''
+deps = ["IsLocalNavierStokesPoissonCorrection"]
+
+[[node]]
+id = "lemma_8_10"
+kind = "theorem"
+source = 'elman2014finite, Lemma 8.10 and Eq. (8.68)'
+desc = '''
+Assume (8.17), ν>0 and Γ*>0. Testing the continuous solution by its velocity gives ‖∇u‖≤θ ν/Γ* for some 0<θ≤1. With e=u−u_h, expand D=c(e;u,v)+c(u;e,v)−c(e;e,v). Under (8.16) with Γ* valid on these homogeneous triples, |D|≤(2ν+Γ*‖∇e‖)‖∇e‖‖∇v‖ for all homogeneous v. A constant restricted to solenoidal triples cannot be used here since e need not be exactly divergence-free.
+'''
+deps = ["equation_8_17", "equation_8_21"]
+
+[[node]]
+id = "navierStokes_residual_reliability"
+kind = "theorem"
+source = 'elman2014finite, §8.4.2, display following Eq. (8.67)'
+desc = '''
+For enclosed small-data flow with residual stability and a shape-regular mesh, bound the summed X/M error by C times the square root of Σ_T(h_T²‖R_T^vec‖²+‖R_T‖²+Σ_{E∈E(T)}h_E‖R_E*‖²). Follow the indicated Verfürth residual result and make explicit the small-data margin/inverse stability on which C depends.
+'''
+deps = ["equation_8_63", "lemma_8_10"]
+
+[[node]]
+id = "proposition_8_9"
+kind = "theorem"
+source = 'elman2014finite, Proposition 8.9 and Eq. (8.67)'
+desc = '''
+For enclosed zero trace under (8.17), aspect-ratio-bounded Q₁–P₀ rectangular meshes and the pressure jump stabilization (3.131), the source gives summed X/M error ≤C(Σ_Tη_T²)^(1/2), with C described in terms of aspect ratio and continuous B-stability γΩ. State the estimator-only version with a resolved-residual hypothesis that supplies uniform control via the local tests, and give the general version with data oscillation and the required nonlinear stability constant. Arbitrary L² f can be nonzero, small, solenoidal, and orthogonal to all global discrete and local Poisson tests on a fixed mesh, giving u_h=p_h=e_T=0 and η=0 with nonzero continuous velocity. This is a correction to the printed hypotheses, which provide no force resolution or oscillation condition.
+'''
+deps = ["navierStokesPoissonEstimator", "navierStokes_residual_reliability"]

@@ -1,0 +1,237 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+desc = '''
+Schur approximations in source order (§9.2.1–§9.2.5). Reuse Chapter 3 velocity mass Qv, pressure mass Q, discrete negative divergence B, pressure jump/projection operators and mixed boundary geometry; velocity T=diag(Qv). Use actual equalities for exact commutation and definitions for the approximation formulas. An approximation sign in the book typically describes a design choice and supplies no quantitative error bound. Matrix/Frobenius and least-squares machinery is reusable; pressure convection-diffusion assembly, boundary-weighted LSC and macroelement stabilizers need new general interfaces. The printed chapter uses two possible definitions of A_p and both must remain available.
+'''
+
+[[node]]
+id = "pressureConvectionDiffusionCommutator"
+kind = "definition"
+source = 'elman2014finite, Eqs. (9.12)–(9.13) and Remark 9.3'
+desc = '''
+For wind w_h use L_v=−νΔ+w_h·∇ componentwise and analogous L_p on pressure; E=div∘L_v−L_p∘div, on the common composition domain. Read the last derivative in (9.13) as divergence, consistent with its stated mapping and second-edition Remark 9.3.
+'''
+
+[[node]]
+id = "discretePressureCommutator"
+kind = "definition"
+source = 'elman2014finite, Eq. (9.14) and Problem 9.4'
+desc = '''
+For invertible Q,Qv define E_h=(Q⁻¹B)(Qv⁻¹F)−(Q⁻¹F_p)(Q⁻¹B). In the FE coefficient bases of the L²-Riesz projections, discrete negative divergence and its adjoint have matrices Q⁻¹B and Qv⁻¹Bᵀ. Prove those identifications by testing against basis elements.
+'''
+deps = ["pressureConvectionDiffusionCommutator"]
+
+[[node]]
+id = "pressureConvectionDiffusionMatrix"
+kind = "definition"
+source = 'elman2014finite, Eqs. (9.15), (9.17)'
+desc = '''
+For continuous pressure basis ψ, set A_p[i,j]=(∇ψⱼ,∇ψᵢ), N_p[i,j]=(w_h·∇ψⱼ,ψᵢ), F_p=νA_p+N_p. Permit boundary modifications in the form/domain.
+'''
+
+[[node]]
+id = "schur_eq_of_commutator_eq_zero"
+kind = "theorem"
+source = 'elman2014finite, Eq. (9.16)'
+desc = '''
+Under invertible F,F_p,Q,Qv and E_h=0, multiply the commutation relation by inverse factors and Bᵀ to obtain BF⁻¹Bᵀ=QF_p⁻¹BQv⁻¹Bᵀ. The printed approximation is motivated by this identity.
+'''
+deps = ["discretePressureCommutator"]
+
+[[node]]
+id = "pressureConvectionDiffusionPreconditioner"
+kind = "definition"
+source = 'elman2014finite, Eq. (9.18) and Remark 9.6'
+desc = '''
+Use pressure block M_S=QF_p⁻¹A_p, applied inversely as A_p⁻¹F_pQ⁻¹ on invertible/gauge-fixed factors. A_p can be the assembled pressure Laplacian or the derived BT⁻¹Bᵀ. Diagonal mass can also replace Q in applications.
+'''
+deps = ["pressureConvectionDiffusionMatrix", "navierStokesBlockTriangular"]
+
+[[node]]
+id = "remark_9_5"
+kind = "theorem"
+source = 'elman2014finite, Remark 9.5'
+desc = '''
+Sparse support of the discrete pressure commutator E_h does not force a small matrix norm.
+Exhibit finite matrices in (9.14), with positive definite mass matrices and invertible
+convection–diffusion blocks, for which E_h has a single arbitrarily large entry. The
+observation about effectiveness of the preconditioner is numerical motivation.
+'''
+deps = ["discretePressureCommutator"]
+
+[[node]]
+id = "stabilizedPressureConvectionDiffusionApproximation"
+kind = "definition"
+source = 'elman2014finite, Eqs. (9.19)–(9.20)'
+desc = '''
+Use the same PCD construction for S=BF⁻¹Bᵀ+C via the continuous divergence–inverse–gradient commutation heuristic. The stabilized derivation motivates Q⁻¹S≈F_p⁻¹BQv⁻¹Bᵀ; it does not assert that E_h=0 makes this stabilized equality true for arbitrary C.
+'''
+deps = ["pressureConvectionDiffusionPreconditioner", "navierStokesSchurComplement"]
+
+[[node]]
+id = "directionalPressureJump"
+kind = "definition"
+source = 'elman2014finite, Eqs. (9.21)–(9.23)'
+desc = '''
+For interior edge E with adjacent T,S, use [p_h(w_h·n)]_{E,T}=(p_T−p_S)w_h·n_{E,T}, with a continuous normal wind trace and opposite outward normals. The two outward flux terms combine to this jump; distribute half to each cell. Preserve any physical boundary term and the volume term −∫_T p_h div w_h in the integration-by-parts identity. Equation (9.23) is read as the per-edge equidistribution construction, with a global sum over cells on both sides if summing globally.
+'''
+
+[[node]]
+id = "p0PressureConvectionStencil"
+kind = "definition"
+source = 'elman2014finite, Eqs. (9.24)–(9.27)'
+desc = '''
+For P₀ pressures and Q₁ wind, let (N_pp)_T=½Σ_E h_E(p_T−p_S)w_h(x_E)·n_{E,T} at interior midpoints. Midpoint quadrature is exact for the linear edge integrand. On a uniform rectangular patch the four terms have signed winds +w_y,−w_x,−w_y,+w_x for neighbors 1,2,3,4. With constant wind and after division by h_x h_y this is w_x(p₂−p₄)/(2h_x)+w_y(p₃−p₁)/(2h_y).
+'''
+deps = ["directionalPressureJump"]
+
+[[node]]
+id = "p0PressureLaplacianStencil"
+kind = "definition"
+source = 'elman2014finite, Eqs. (9.28)–(9.30) and Remark 9.4'
+desc = '''
+Define the P₀ pressure Laplacian by the negative normal derivative flux, using pressure jumps divided by center-to-center normal distance and integrated over the edge. On uniform rectangles get (h_y/h_x)(2p₀−p₄−p₂)+(h_x/h_y)(2p₀−p₁−p₃); on squares recover the five-point row. F_p=νA_p+N_p. The extension to discontinuous P₋₁ uses two-sided traces and the higher local pressure basis.
+'''
+deps = ["p0PressureConvectionStencil"]
+
+[[node]]
+id = "pressureGradientBoundaryMatrix"
+kind = "definition"
+source = 'elman2014finite, Eqs. (9.31)–(9.33)'
+desc = '''
+Define G_ℓm=−(ψ_m,div φ_ℓ)+⟨ψ_m,φ_ℓ·n⟩_{ΓN}. Green on a conforming pressure function identifies this with the gradient form when φ has zero trace on ΓD. Replace Bᵀ by G in the auxiliary Stokes gradient/divergence system; G=Bᵀ on pressures with zero ΓN trace.
+'''
+deps = ["discretePressureCommutator"]
+
+[[node]]
+id = "pressureLaplacian_green"
+kind = "theorem"
+source = 'elman2014finite, Eqs. (9.34)–(9.36)'
+desc = '''
+For sufficiently smooth p, ∫Ω∇p·∇ψ=∫Ω(−Δp)ψ+∫∂Ω∂ₙp ψ with outward normal. The PDF prints a minus in (9.34); applying Green with that normal gives the plus. For the conservative operator −νΔp+div(w_hp) on a cell, integration of the strong expression gives outward boundary flux −ν∂ₙp+(w_h·n)p as in (9.36). Distinguish these two identities and account for the p div w_h term if the wind is not pointwise solenoidal.
+'''
+deps = ["pressureConvectionDiffusionMatrix"]
+
+[[node]]
+id = "pcdPressureBoundaryConditions"
+kind = "definition"
+source = 'elman2014finite, Eqs. (9.36)–(9.37), §9.2.2'
+desc = '''
+For A_p impose p=0 on ΓN and homogeneous Neumann on ΓD. For F_p use p=0 on ΓN and −ν∂ₙp+(w_h·n)p=0 on ΓD (homogeneous Neumann on characteristic boundaries). Define the boundary-modified cell face flux or conforming Robin form accordingly.
+'''
+deps = ["pressureGradientBoundaryMatrix", "pressureLaplacian_green"]
+
+[[node]]
+id = "pressureCommutator_oneDimensional"
+kind = "theorem"
+source = 'elman2014finite, Eqs. (9.38)–(9.41)'
+desc = '''
+For constant scalar w and ν>0 on (0,1), let L=L_p=−νd²/dx²+w d/dx and D=d/dx. Their formal products on C³ functions equal −νu‴+wu″. At x=0, put p=u' and v=Lu=−νp'+wp. Then the Dirichlet input v(0)=0 for D gives exactly the Robin input −νp'(0)+wp(0)=0 for L_p, with the inward x-coordinate used in the example.
+'''
+deps = ["pcdPressureBoundaryConditions"]
+
+[[node]]
+id = "pressureCommutator_normal_tangential"
+kind = "definition"
+source = 'elman2014finite, Eq. (9.42), Remarks 9.5–9.6'
+desc = '''
+For a flat boundary chart split the differential operator and divergence into normal and tangential contributions. Expand the commutator into the four normal/tangential compositions and apply the one-dimensional Robin calculation in the normal direction. This is the motivation for the boundary model; no small operator-norm estimate for E_h is assumed.
+'''
+deps = ["pressureCommutator_oneDimensional"]
+
+[[node]]
+id = "weightedPressureCommutatorAdjoint"
+kind = "definition"
+source = 'elman2014finite, Eq. (9.43) and preceding text'
+desc = '''
+For symmetric positive definite Q,Qv use the adjoint Qv⁻¹E_hᵀQ and the induced velocity/pressure mass norms. For each column j of F_pᵀ minimize ‖(Qv⁻¹FᵀQv⁻¹Bᵀ)_:j−Qv⁻¹BᵀQ⁻¹(F_pᵀ)_:j‖_{Qv}. Column minimization realizes the corresponding sum of squared column residuals; it need not minimize the induced operator norm.
+'''
+deps = ["discretePressureCommutator"]
+
+[[node]]
+id = "pressureCommutator_leastSquares_normalEquations"
+kind = "theorem"
+source = 'elman2014finite, text following Eq. (9.43) and Eq. (9.44)'
+desc = '''
+Under full pressure-row rank (or on the gauge) derive the normal equations and F_p=(BQv⁻¹FQv⁻¹Bᵀ)(BQv⁻¹Bᵀ)⁻¹Q. If the middle factor is invertible, substitute in the Schur approximation to get G H⁻¹G, with G=BQv⁻¹Bᵀ and H=BQv⁻¹FQv⁻¹Bᵀ.
+'''
+deps = ["weightedPressureCommutatorAdjoint", "schur_eq_of_commutator_eq_zero"]
+
+[[node]]
+id = "leastSquaresCommutatorPreconditioner"
+kind = "definition"
+source = 'elman2014finite, Eq. (9.45) and Remark 9.7'
+desc = '''
+Set T=diag(Qv), G=BT⁻¹Bᵀ, H=BT⁻¹FT⁻¹Bᵀ and M_S=G H⁻¹G. For invertible factors M_S⁻¹=G⁻¹HG⁻¹ and applying it entails two discrete Laplacian solves. In enclosed flow use the pressure complement construction of §9.3.5.
+'''
+deps = ["pressureCommutator_leastSquares_normalEquations"]
+
+[[node]]
+id = "leastSquaresCommutatorBoundaryWeight"
+kind = "definition"
+source = 'elman2014finite, Eq. (9.46) and Remark 9.8'
+desc = '''
+Fix 0<ε≤1. Define diagonal D with entries ε on velocity basis components tangential to a Dirichlet boundary whose shape functions are nonzero near it, and 1 elsewhere. On the unscaled residual r=(FᵀQv⁻¹Bᵀ)_:j−BᵀQ⁻¹(F_pᵀ)_:j use the weight D¹ᐟ²Qv⁻¹D¹ᐟ²=H_v⁻¹. Equivalently the (9.43) residual Qv⁻¹r has weight Qv D¹ᐟ²Qv⁻¹D¹ᐟ² Qv. The ε=0.1 choice is a numerical parameter.
+'''
+deps = ["weightedPressureCommutatorAdjoint"]
+
+[[node]]
+id = "boundaryAdjustedLeastSquaresCommutator"
+kind = "definition"
+source = 'elman2014finite, Eq. (9.47)'
+desc = '''
+From the weighted normal equations use M_S=(BH_v⁻¹Bᵀ)(BQv⁻¹FH_v⁻¹Bᵀ)⁻¹(BQv⁻¹Bᵀ). The practical variant substitutes T for Qv, including in the definition of H_v. Require invertible indicated factors on the working pressure space.
+'''
+deps = ["leastSquaresCommutatorBoundaryWeight"]
+
+[[node]]
+id = "pressurePotentialPencil"
+kind = "definition"
+source = 'elman2014finite, Eqs. (9.48)–(9.51)'
+desc = '''
+Use continuous mixed potential equations u+∇p=λu, −div u=−λΔp, and discrete pencil [Qv,Bᵀ;B,0] with block metric diag(Qv,A_p). When λ≠1 and Qv is invertible the pressure reduction is BQv⁻¹Bᵀp=λ(λ−1)A_pp. A spurious nonphysical kernel of Bᵀ makes both LSC factors (9.48) singular; relate spectral equivalence on stable spaces to Chapter 3.
+'''
+deps = ["equation_9_5", "leastSquaresCommutatorPreconditioner"]
+
+[[node]]
+id = "pressurePotential_macroelement_spectrum"
+kind = "theorem"
+source = 'elman2014finite, Eqs. (9.52)–(9.53) and Table 9.1'
+desc = '''
+On the four-cell rectangular Q₁–P₀ macroelement with sole interior velocity node and Chapter 3 pressure ordering, compute BQv⁻¹Bᵀ, C₁ and the pressure edge-Laplacian A_p, then apply them to the four modes (3.70). In mode order constant, checkerboard, q₃, q₄, the eigenvalues of BQv⁻¹Bᵀ are 0,0,9h_x/(4h_y),9h_y/(4h_x); those of C₁ are 0,1,1/2,1/2; and those of A_p are 0,2(h_x/h_y+h_y/h_x),2h_x/h_y,2h_y/h_x. On the complement the generalized eigenvalues are 1/[2(h_x/h_y+h_y/h_x)], (9+2h_y/h_x)/8, (9+2h_x/h_y)/8. The PDF gives the correct last aspect ratio, which the OCR repeats incorrectly. The constant-mode 0/0 ratio is excluded by the gauge.
+'''
+deps = ["pressurePotentialPencil", "p0PressureLaplacianStencil", "leastSquaresCommutatorFirstStabilizer"]
+
+[[node]]
+id = "leastSquaresCommutatorFirstStabilizer"
+kind = "definition"
+source = 'elman2014finite, Eqs. (9.54)–(9.56)'
+desc = '''
+C₁ is assembled from ¼Σ_{e∈Γ_M}⟨[p]_e,[q]_e⟩_{Ē} for macroelement Q₁–P₀, or Σ_T |T|⁻¹∫_T(p−Π₀p)(q−Π₀q) for equal-order Q₁–Q₁. The auxiliary incompressibility equation is b(u,q)−c₁(p,q)=0. Reuse Chapter 3 jump and cell P₀ projection.
+'''
+
+[[node]]
+id = "leastSquaresCommutatorSecondStabilizer"
+kind = "definition"
+source = 'elman2014finite, Eqs. (9.57)–(9.58)'
+desc = '''
+C₂ uses ν/(4|M|) times the macroelement normalized jump sum, or Σ_T ν/|T|² times the element inner product of the mean-free projections. Derive area scaling from the Q₁ macroelement identity Qv⁻¹(νA)Qv⁻¹=(81ν/(16(h_x h_y)²))A for the one interior node.
+'''
+deps = ["leastSquaresCommutatorFirstStabilizer"]
+
+[[node]]
+id = "stabilizedLeastSquaresCommutator"
+kind = "definition"
+source = 'elman2014finite, Eq. (9.59)'
+desc = '''
+Use (BT⁻¹Bᵀ+C₁)(BT⁻¹FT⁻¹Bᵀ+C₂)⁻¹(BT⁻¹Bᵀ+C₁), on a pressure space where the indicated inversion is valid.
+'''
+deps = ["leastSquaresCommutatorPreconditioner", "leastSquaresCommutatorFirstStabilizer", "leastSquaresCommutatorSecondStabilizer"]
+
+[[node]]
+id = "boundaryAdjustedStabilizedLeastSquaresCommutator"
+kind = "definition"
+source = 'elman2014finite, Eq. (9.60)'
+desc = '''
+Use (BH_v⁻¹Bᵀ+εC₁)(BT⁻¹FH_v⁻¹Bᵀ+εC₂)⁻¹(BT⁻¹Bᵀ+C₁), with H_v built from T and the boundary weight.
+'''
+deps = ["boundaryAdjustedLeastSquaresCommutator", "stabilizedLeastSquaresCommutator"]

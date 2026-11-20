@@ -1,0 +1,97 @@
+namespace = "ElmanSilvesterWathen.Chapter11"
+desc = '''
+Extend Chapter 10 endpoint trapezoid, affine extrapolation, AB2 and time averaging to
+velocity and temperature on fixed conforming FE spaces. Distinguish velocity increment
+(uⁿ⁺¹−uⁿ)/k from temperature increment 2(θⁿ⁺¹−θⁿ)/k. Use product L² norms for the controller.
+In (11.17) the continuum pressure test is q∈L², as given in the surrounding sentence.
+Use dimensionless ν* and ε* throughout. A block solve should take an invertible temperature
+operator and an invertible or pressure-normalized mixed velocity operator as hypotheses.
+'''
+
+[[node]]
+id = 'boussinesqEndpointRates'
+kind = 'definition'
+source = 'elman2014finite, §11.2, before (11.15)'
+desc = '''For smooth fields, aⁿ=ν*Δuⁿ−(uⁿ·∇)uⁿ−∇pⁿ+θⁿj and bⁿ=ε*Δθⁿ−uⁿ·∇θⁿ. The finite-dimensional form stores the rates through their mass pairings and boundary lifts.'''
+
+[[node]]
+id = 'equation_11_15'
+kind = 'definition'
+source = 'elman2014finite, equation (11.15)'
+desc = '''For kₙ,kₙ₊₁>0 use wⁿ⁺¹=(1+kₙ₊₁/kₙ)uⁿ−(kₙ₊₁/kₙ)uⁿ⁻¹ for both heat and momentum, so the temperature solve is independent of the new velocity.'''
+
+[[node]]
+id = 'equation_11_16'
+kind = 'definition'
+source = 'elman2014finite, equation (11.16)'
+desc = '''For all homogeneous velocity tests v, set (2/k)(uⁿ⁺¹,v)+ν*(∇uⁿ⁺¹,∇v)+(wⁿ⁺¹·∇uⁿ⁺¹,v)−(pⁿ⁺¹,div v)−(θⁿ⁺¹,j·v)=(2/k)(uⁿ,v)+(aⁿ,v), with prescribed velocity trace.'''
+deps = ["equation_11_15", "boussinesqEndpointRates"]
+
+[[node]]
+id = 'equation_11_17'
+kind = 'definition'
+source = 'elman2014finite, equation (11.17)'
+desc = '''At continuum level require (div uⁿ⁺¹,q)=0 for every q∈L². In the Galerkin specialization the tests are q_h∈Mʰ.'''
+deps = ["equation_11_16"]
+
+[[node]]
+id = 'equation_11_18'
+kind = 'definition'
+source = 'elman2014finite, equation (11.18)'
+desc = '''For scalar homogeneous temperature tests v, set (2/k)(θⁿ⁺¹,v)+ε*(∇θⁿ⁺¹,∇v)+(wⁿ⁺¹·∇θⁿ⁺¹,v)=(2/k)(θⁿ,v)+(bⁿ,v). Impose new-time hot/cold trace and the natural zero flux on the insulated wall.'''
+deps = ["equation_11_15", "boussinesqEndpointRates"]
+
+[[node]]
+id = 'boussinesq_tr_sequential_solve'
+kind = 'theorem'
+source = 'elman2014finite, §11.2, after (11.18)'
+desc = '''With frozen w, the coupled endpoint relations are equivalent to first solving the scalar heat step (11.18), then the velocity-pressure step (11.16)–(11.17) with the new temperature on its right side. Use well-posedness assumptions for the individual steps to infer existence and uniqueness up to pressure gauge.'''
+deps = ["equation_11_16", "equation_11_17", "equation_11_18"]
+
+[[node]]
+id = 'equation_11_19'
+kind = 'definition'
+source = 'elman2014finite, equation (11.19)'
+desc = '''Define D=d⃗_hⁿ=(u_hⁿ⁺¹−u_hⁿ)/k and H=d_hⁿ=2(θ_hⁿ⁺¹−θ_hⁿ)/k for k>0. The velocity increment vanishes at the walls, and temperature increment trace is 2(gⁿ⁺¹−gⁿ)/k on the hot/cold faces.'''
+
+[[node]]
+id = 'equation_11_20'
+kind = 'theorem'
+source = 'elman2014finite, equation (11.20)'
+desc = '''Substitute the increments in the Galerkin endpoint momentum. For every v_h∈X₀ʰ, (2D,v_h)+ν*k(∇D,∇v_h)+k(w·∇D,v_h)−(p_hⁿ⁺¹,div v_h)−(k/2)(H,j·v_h)=(a_hⁿ,v_h)−ν*(∇u_hⁿ,∇v_h)−(w·∇u_hⁿ,v_h)+(θ_hⁿ,j·v_h).'''
+deps = ["equation_11_16", "equation_11_19"]
+
+[[node]]
+id = 'equation_11_21'
+kind = 'theorem'
+source = 'elman2014finite, equation (11.21)'
+desc = '''For every q_h∈Mʰ, k(div D,q_h)=−(div u_hⁿ,q_h), equivalent to the new velocity constraint.'''
+deps = ["equation_11_17", "equation_11_19"]
+
+[[node]]
+id = 'equation_11_22'
+kind = 'theorem'
+source = 'elman2014finite, equation (11.22)'
+desc = '''For each v_h∈S₀ʰ, (H,v_h)+(ε*k/2)(∇H,∇v_h)+(k/2)(w·∇H,v_h)=(b_hⁿ,v_h)−ε*(∇θ_hⁿ,∇v_h)−(w·∇θ_hⁿ,v_h). The known temperature increment trace is retained in the affine trial space.'''
+deps = ["equation_11_18", "equation_11_19"]
+
+[[node]]
+id = 'equation_11_23'
+kind = 'theorem'
+source = 'elman2014finite, equation (11.23)'
+desc = '''Trapezoid rates update by a_hⁿ⁺¹=2D−a_hⁿ and b_hⁿ⁺¹=H−b_hⁿ. Field updates are u_hⁿ⁺¹=u_hⁿ+kD and θ_hⁿ⁺¹=θ_hⁿ+(k/2)H.'''
+deps = ["equation_11_19"]
+
+[[node]]
+id = 'equation_11_24'
+kind = 'definition'
+source = 'elman2014finite, equation (11.24)'
+desc = '''With positive tolerance ε_t and combined error E=√(‖eᵘ‖²_L²+‖e^θ‖²_L²)>0, the proposed new step is kₙ₊₂=kₙ₊₁(ε_t/E)^(1/3). Each e is the difference of the corresponding TR and AB2 updates. The denominator is the product-space L² norm.'''
+deps = ["equation_11_23"]
+
+[[node]]
+id = 'equation_11_25'
+kind = 'definition'
+source = 'elman2014finite, equation (11.25)'
+desc = '''At an averaging step save old t*=tₙ, θ*=θ_hⁿ, b*=b_hⁿ. Reset tₙ=tₙ₋₁+kₙ/2, θₙ=(θ*+θₙ₋₁)/2, bₙ=(b*+bₙ₋₁)/2. Set tₙ₊₁=t*+k/2, θₙ₊₁=θ*+(k/4)H, bₙ₊₁=H/2. The latter is the arithmetic mean of old and new TR rates by (11.23). Use the same time reset for velocity.'''
+deps = ["equation_11_23"]

@@ -1,0 +1,337 @@
+namespace = "ElmanSilvesterWathen.Chapter10"
+desc = '''
+Use the Chapter 8 velocity-pressure forms, with the convection trilinear form and sign of the
+pressure term inherited from (8.10)–(8.11). Numlib/Variational/Evolution supplies
+IsSemidiscreteGalerkin energy estimates and IsThetaStep.energy_identity. Numlib/Analysis/PDE/Bochner
+and Bochner/SpaceTime supply time-space notation. Use differentiable L² curves and justified
+testing for the energy equalities. For spatially discrete convection use an exactly solenoidal
+wind or an explicitly skew form when asserting unconditional energy stability. The splitting
+algorithms are relations on stages, so a stage definition does not assert general solvability.
+Numlib/ODE/OneStep and ODE/Multistep give fixed-step methods and order machinery. The
+nonuniform predictor and conservative mixed-space update are new. PDF confirms that
+(10.13)–(10.18) omit a ramp derivative, (10.19)–(10.20) print inclusive θ endpoints, and
+the text asserts a constant-step identification with Simo–Armero. Each node records the
+mathematical conditions or correction.
+'''
+
+[[node]]
+id = 'equation_10_9'
+kind = 'definition'
+source = 'elman2014finite, equation (10.9)'
+desc = '''Weak momentum at time t, with velocity trace g(t): (u_t,v)+((u·∇)u,v)+ν(∇u,∇v)−(p,div v)=0 for all v∈H¹ with zero trace on Γ_D. This encodes the natural homogeneous traction on Γ_N for regular solutions.'''
+
+[[node]]
+id = 'equation_10_10'
+kind = 'definition'
+source = 'elman2014finite, equation (10.10)'
+desc = '''Weak incompressibility (q,div u)=0 for every q∈L²(Ω). If restricting to mean-zero tests in the enclosed case, use zero total flux to recover the constant test.'''
+
+[[node]]
+id = 'kineticEnergy'
+kind = 'definition'
+source = 'elman2014finite, §10.2, after (10.12)'
+desc = '''Velocity kinetic energy k(t)=½‖u(t)‖²_L². The finite-energy class is L∞(0,τ;L²)^d ∩ L²(0,τ;H¹₀)^d for homogeneous all-Dirichlet data, with divergence-free L² initial velocity.'''
+
+[[node]]
+id = 'equation_10_11'
+kind = 'theorem'
+source = 'elman2014finite, equation (10.11)'
+desc = '''Under all-Dirichlet zero trace, ν>0 and enough time/space regularity to test by u,p and apply the chain rule, (u_t,u)+ν‖∇u‖² = d(½‖u‖²)/dt+ν‖∇u‖²=0. Cancel convection by solenoidality and boundary integration and pressure by incompressibility.'''
+deps = ["equation_10_9", "equation_10_10", "kineticEnergy"]
+
+[[node]]
+id = 'equation_10_12'
+kind = 'theorem'
+source = 'elman2014finite, equation (10.12)'
+desc = '''Integrate the preceding identity on [0,t], assuming absolute continuity of energy and integrable dissipation, to obtain ½‖u(t)‖²+ν∫₀ᵗ‖∇u(s)‖² ds=½‖u₀‖².'''
+deps = ["equation_10_11"]
+
+[[node]]
+id = 'rampedLift'
+kind = 'definition'
+source = 'elman2014finite, §10.2.1, definition before (10.13)'
+desc = '''Fix a sufficiently regular spatial lift u_g with trace g on Γ_D and homogeneous normal derivative on Γ_N. Set u*=u−s₅u_g, f=εΔu_g−w·∇u_g and F(t)=s₅(t)f−s₅′(t)u_g. The lift removes the inhomogeneous Dirichlet trace.'''
+
+[[node]]
+id = 'equation_10_13'
+kind = 'theorem'
+source = 'elman2014finite, equation (10.13)'
+desc = '''For the source-free scalar PDE (10.5) with ramped data (10.6), substitution gives (∂ₜ−εΔ+w·∇)u*=F(t)=s₅ f−5e⁻⁵ᵗu_g. The PDF prints s₅ f only, which applies with a stationary multiplier or a compensating source s₅′u_g in the original PDE.'''
+deps = ["rampedLift", "equation_10_6"]
+
+[[node]]
+id = 'equation_10_14'
+kind = 'theorem'
+source = 'elman2014finite, equation (10.14)'
+desc = '''For regular u* with homogeneous mixed data, the weak lifted equation is (u*_t,v)+ε(∇u*,∇v)+(w·∇u*,v)=(F,v) for all v with zero Dirichlet trace. The printed right-hand side corresponds to F=s₅f.'''
+deps = ["equation_10_13"]
+
+[[node]]
+id = 'equation_10_15'
+kind = 'theorem'
+source = 'elman2014finite, equation (10.15)'
+desc = '''For divergence-free w and sufficient regularity for the chain rule and flux integration, energy E=½‖u*‖² obeys E′+ε‖∇u*‖²+½∫Γ_N(u*)²(w·n)=(F,u*). Assume w·n≥0 on Γ_N for the following inequality.'''
+deps = ["equation_10_14"]
+
+[[node]]
+id = 'equation_10_16'
+kind = 'theorem'
+source = 'elman2014finite, equation (10.16)'
+desc = '''For L>0 with ‖v‖≤L‖∇v‖ on the zero-Dirichlet test space and no negative outflow flux, apply Young to obtain E′+(ε/L²)E≤(L²/2ε)‖F(t)‖². With F=s₅f this has precisely the printed squared ramp factor.'''
+deps = ["equation_10_15"]
+
+[[node]]
+id = 'equation_10_17'
+kind = 'theorem'
+source = 'elman2014finite, equation (10.17)'
+desc = '''For u*(0)=0 and integrable forcing norm squared, E(t)+(ε/L²)∫₀ᵗE≤(L²/2ε)∫₀ᵗ‖F‖². In the printed auxiliary case F=s₅f, the right side is ≤t(L²/2ε)‖f‖². Divide by t>0 for the mean-energy bound.'''
+deps = ["equation_10_16"]
+
+[[node]]
+id = 'equation_10_18'
+kind = 'theorem'
+source = 'elman2014finite, equation (10.18)'
+desc = '''For a time-independent steady lift u_g with f=0, the exponential energy inequality E(t)≤E(0)e^(−εt/L²) holds for the steady-state perturbation u−u_g when the boundary profile is fixed (homogeneous perturbation). For the actual ramp apply the integrating-factor convolution to u−s₅u_g with F=−s₅′u_g. Its energy tends to zero as t→∞, and s₅u_g→u_g, yielding the claimed steady limit when the steady lift and energy solution exist.'''
+deps = ["equation_10_16"]
+
+[[node]]
+id = 'equation_10_19'
+kind = 'definition'
+source = 'elman2014finite, equation (10.19)'
+desc = '''Peaceman–Rachford advection-diffusion substep on enclosed Ω: (v−uⁿ)/(θΔt)−ανΔv+(u*·∇)v=βνΔuⁿ−∇pⁿ and v=g^{n+θ} on ∂Ω. Use Δt>0 and 0<θ<1, since both algorithm denominators must be nonzero.'''
+
+[[node]]
+id = 'equation_10_20'
+kind = 'definition'
+source = 'elman2014finite, equation (10.20)'
+desc = '''Peaceman–Rachford Stokes substep: (uⁿ⁺¹−v)/((1−θ)Δt)−βνΔuⁿ⁺¹+∇pⁿ⁺¹=ανΔv−(u*·∇)v, div uⁿ⁺¹=0 and trace uⁿ⁺¹=gⁿ⁺¹. Use the same 0<θ<1 restriction.'''
+
+[[node]]
+id = 'algorithm_10_1'
+kind = 'definition'
+source = 'elman2014finite, Algorithm 10.1'
+desc = '''Peaceman–Rachford step is (10.19) followed by (10.20), initialized with u⁰,p⁰. Require α,β>0 with α+β=1 for consistent diffusion and solenoidal u* for skew convection. u*=uⁿ gives a linear step; θ=1/2 and u*=v gives the nonlinear midpoint variant.'''
+deps = ["equation_10_19", "equation_10_20"]
+
+[[node]]
+id = 'equation_10_21'
+kind = 'definition'
+source = 'elman2014finite, equation (10.21)'
+desc = '''Glowinski first Stokes stage (v−uⁿ)/(θΔt)−ανΔv+∇p_v=βνΔuⁿ−(uⁿ·∇)uⁿ with div v=0 and trace v=g^{n+θ}.'''
+
+[[node]]
+id = 'equation_10_22'
+kind = 'definition'
+source = 'elman2014finite, equation (10.22)'
+desc = '''Glowinski middle convection-diffusion stage (z−v)/((1−2θ)Δt)−βνΔz+(u*·∇)z=ανΔv−∇p_v, with trace z=g^{n+1−θ}.'''
+
+[[node]]
+id = 'equation_10_23'
+kind = 'definition'
+source = 'elman2014finite, equation (10.23)'
+desc = '''Glowinski last Stokes stage (uⁿ⁺¹−z)/(θΔt)−ανΔuⁿ⁺¹+∇pⁿ⁺¹=βνΔz−(u*·∇)z, with div uⁿ⁺¹=0 and trace uⁿ⁺¹=gⁿ⁺¹.'''
+
+[[node]]
+id = 'algorithm_10_2'
+kind = 'definition'
+source = 'elman2014finite, Algorithm 10.2'
+desc = '''Compose (10.21)–(10.23) for Δt>0, 0<θ<1/2, α,β>0 with α+β=1. No initial pressure appears; pressure p_v is solved at stage one. Nonlinear choice u*=z. The distinguished parameters are θ=1−1/√2, α=(1−2θ)/(1−θ), β=θ/(1−θ).'''
+deps = ["equation_10_21", "equation_10_22", "equation_10_23"]
+
+[[node]]
+id = 'equation_10_24'
+kind = 'definition'
+source = 'elman2014finite, equation (10.24)'
+desc = '''Smith–Silvester frozen wind u*=((2θ−1)/θ)uⁿ+((1−θ)/θ)v, with v=u^{n+θ} from (10.21). It is solenoidal if both inputs are, and makes the middle equation linear in z.'''
+deps = ["algorithm_10_2"]
+
+[[node]]
+id = 'thetaInterpolant'
+kind = 'definition'
+source = 'elman2014finite, §10.2.2, after (10.25)'
+desc = '''For any endpoint values aⁿ,aⁿ⁺¹ set a^{n+θ}=(1−θ)aⁿ+θaⁿ⁺¹. Apply to velocity, pressure and compatible boundary traces.'''
+
+[[node]]
+id = 'equation_10_25'
+kind = 'definition'
+source = 'elman2014finite, equation (10.25)'
+desc = '''Implicit θ momentum (uⁿ⁺¹−uⁿ)/Δt+(u*·∇)u^{n+θ}−νΔu^{n+θ}+∇p^{n+θ}=0 with div u^{n+θ}=0 and prescribed trace g^{n+θ}. Use Δt>0 and θ∈[1/2,1].'''
+deps = ["thetaInterpolant"]
+
+[[node]]
+id = 'algorithm_10_3'
+kind = 'definition'
+source = 'elman2014finite, Algorithm 10.3'
+desc = '''Take u*=u^{n+θ} in (10.25) for the nonlinear θ scheme; θ=1 is backward Euler and θ=1/2 the implicit midpoint convection form called Crank–Nicolson in the text. The endpoint-pressure representation requires p⁰ when θ≠1. With u*=uⁿ obtain the frozen linear variant.'''
+deps = ["equation_10_25"]
+
+[[node]]
+id = 'implicit_theta_energy'
+kind = 'theorem'
+source = 'elman2014finite, §10.2.2, stability assertion around Algorithm 10.3'
+desc = '''For homogeneous enclosed data and solenoidal wind, testing by u^{n+θ} gives Eⁿ⁺¹−Eⁿ+(θ−1/2)‖uⁿ⁺¹−uⁿ‖²+νΔt‖∇u^{n+θ}‖²=0. Hence Eⁿ⁺¹≤Eⁿ for all Δt>0, also with a solenoidal lagged wind.'''
+deps = ["algorithm_10_3", "kineticEnergy"]
+
+[[node]]
+id = 'equation_10_26'
+kind = 'definition'
+source = 'elman2014finite, equation (10.26)'
+desc = '''Simo–Armero momentum (uⁿ⁺¹−uⁿ)/Δt+((3uⁿ−uⁿ⁻¹)/2·∇)m−νΔm+∇p^{n+1/2}=0 for m=(uⁿ⁺¹+uⁿ)/2, n≥1 and Δt>0.'''
+deps = ["thetaInterpolant"]
+
+[[node]]
+id = 'equation_10_27'
+kind = 'definition'
+source = 'elman2014finite, equation (10.27)'
+desc = '''The Simo–Armero midpoint is solenoidal, div m=0.'''
+
+[[node]]
+id = 'equation_10_28'
+kind = 'definition'
+source = 'elman2014finite, equation (10.28)'
+desc = '''The Simo–Armero midpoint satisfies trace m=g^{n+1/2} on ∂Ω. Use the arithmetic boundary midpoint if imposing endpoint traces.'''
+
+[[node]]
+id = 'algorithm_10_4'
+kind = 'definition'
+source = 'elman2014finite, Algorithm 10.4'
+desc = '''Given consistent u⁰,u¹, use (10.26)–(10.28) at each n≥1. The midpoint pressure is a stage unknown. A backward Euler step can provide u¹. The fully discrete stage is an Oseen system with a positive time-step mass term.'''
+deps = ["equation_10_26", "equation_10_27", "equation_10_28"]
+
+[[node]]
+id = 'equation_10_29'
+kind = 'theorem'
+source = 'elman2014finite, equation (10.29)'
+desc = '''For homogeneous enclosed data, sufficiently regular velocities and solenoidal extrapolated wind, pair the momentum equation against m to get (uⁿ⁺¹−uⁿ,uⁿ⁺¹+uⁿ)/(2Δt)+ν‖∇m‖²=0. Use u* rather than the isolated uⁿ printed in the derivation of the canceled convection term.'''
+deps = ["algorithm_10_4"]
+
+[[node]]
+id = 'equation_10_30'
+kind = 'theorem'
+source = 'elman2014finite, equation (10.30)'
+desc = '''For Δt=tₙ₊₁−tₙ>0, the last identity gives Eⁿ⁺¹+ν∫_{tₙ}^{tₙ₊₁}‖∇m‖² ds=Eⁿ, with time-constant m, hence unconditional energy nonincrease. If the velocity changes then m≠0 by the momentum equation tested with the solenoidal difference when m=0; Poincaré and ν>0 then yield strict decrease.'''
+deps = ["equation_10_29", "kineticEnergy"]
+
+[[node]]
+id = 'timeGridAndRates'
+kind = 'definition'
+source = 'elman2014finite, §10.2.3, before (10.31)–(10.32)'
+desc = '''Strictly increasing time grid t₀=0,…,t_N=τ with kₙ₊₁=tₙ₊₁−tₙ>0. For the smooth zero-source PDE aⁿ=νΔuⁿ−(uⁿ·∇)uⁿ−∇pⁿ is the stored old rate. In Galerkin use its mass-pairing counterpart with essential trace handled by lifting.'''
+
+[[node]]
+id = 'equation_10_31'
+kind = 'definition'
+source = 'elman2014finite, equation (10.31)'
+desc = '''Extrapolated new-time wind wⁿ⁺¹=(1+kₙ₊₁/kₙ)uⁿ−(kₙ₊₁/kₙ)uⁿ⁻¹ for n≥1. It is the value at tₙ₊₁ of the interpolating affine curve and has quadratic local extrapolation error for C² curves with bounded adjacent step ratio.'''
+deps = ["timeGridAndRates"]
+
+[[node]]
+id = 'equation_10_32'
+kind = 'definition'
+source = 'elman2014finite, equation (10.32)'
+desc = '''Endpoint TR momentum with k=kₙ₊₁: (2/k)(uⁿ⁺¹,v)+ν(∇uⁿ⁺¹,∇v)+(wⁿ⁺¹·∇uⁿ⁺¹,v)−(pⁿ⁺¹,div v)=(2/k)(uⁿ,v)+(aⁿ,v) for all homogeneous velocity tests, with trace uⁿ⁺¹=gⁿ⁺¹.'''
+deps = ["equation_10_31"]
+
+[[node]]
+id = 'equation_10_33'
+kind = 'definition'
+source = 'elman2014finite, equation (10.33)'
+desc = '''Endpoint TR solenoidality: (div uⁿ⁺¹,q)=0 for every L² pressure test.'''
+deps = ["equation_10_32"]
+
+[[node]]
+id = 'endpoint_tr_midpoint_convection'
+kind = 'theorem'
+source = 'elman2014finite, §10.2.3, after (10.33)'
+desc = '''Endpoint TR is trapezoidal integration with endpoint wind extrapolation. At constant steps the average wind is (3uⁿ−uⁿ⁻¹)/2, as in Algorithm 10.4. By bilinearity the averaged endpoint convection differs from convection of the averaged wind and velocity by ¼((wⁿ⁺¹−uⁿ)·∇)(uⁿ⁺¹−uⁿ). Exact reduction holds when that term vanishes; for smooth solutions it is O(k²) in the rate equation. The PDF claims exact reduction without this qualification.'''
+deps = ["equation_10_32", "equation_10_33", "algorithm_10_4"]
+
+[[node]]
+id = 'trVelocityIncrement'
+kind = 'definition'
+source = 'elman2014finite, §10.2.3, just before (10.34)'
+desc = '''For fixed conforming spaces X₀ʰ,Mʰ, d_hⁿ=(u_hⁿ⁺¹−u_hⁿ)/k, with trace (gⁿ⁺¹−gⁿ)/k on Γ_D. Use a compatible FE lift for nonzero boundary data.'''
+deps = ["timeGridAndRates"]
+
+[[node]]
+id = 'equation_10_34'
+kind = 'theorem'
+source = 'elman2014finite, equation (10.34)'
+desc = '''After substituting u_hⁿ⁺¹=u_hⁿ+kd_hⁿ, (2d_hⁿ,v)+νk(∇d_hⁿ,∇v)+k(w_hⁿ⁺¹·∇d_hⁿ,v)−(p_hⁿ⁺¹,div v)=(a_hⁿ,v)−ν(∇u_hⁿ,∇v)−(w_hⁿ⁺¹·∇u_hⁿ,v) for each v∈X₀ʰ.'''
+deps = ["trVelocityIncrement", "equation_10_32"]
+
+[[node]]
+id = 'equation_10_35'
+kind = 'theorem'
+source = 'elman2014finite, equation (10.35)'
+desc = '''The corresponding increment constraint is k(div d_hⁿ,q)=−(div u_hⁿ,q) for each q∈Mʰ. This is equivalent to the new velocity constraint even when the old velocity is not discretely solenoidal.'''
+deps = ["trVelocityIncrement", "equation_10_33"]
+
+[[node]]
+id = 'equation_10_36'
+kind = 'theorem'
+source = 'elman2014finite, equation (10.36)'
+desc = '''Update u_hⁿ⁺¹=u_hⁿ+kd_hⁿ and a_hⁿ⁺¹=2d_hⁿ−a_hⁿ. The second identity is the endpoint trapezoidal relation. Subsequent steps consume velocities and rates rather than the stored pressure.'''
+deps = ["trVelocityIncrement"]
+
+[[node]]
+id = 'trAb2Error'
+kind = 'definition'
+source = 'elman2014finite, §10.2.3, before (10.37)'
+desc = '''With r=kₙ₊₁/kₙ, variable-step AB2 predicts u_AB=u_hⁿ+kₙ₊₁[(1+r/2)a_hⁿ−(r/2)a_hⁿ⁻¹] by integrating the linear interpolant of the rates. Error indicator is ‖u_TR−u_AB‖_L². The fixed-step coefficients match ODE.LinearMultistep.adamsBashforth_one_eq.'''
+
+[[node]]
+id = 'equation_10_37'
+kind = 'definition'
+source = 'elman2014finite, equation (10.37)'
+desc = '''For k=kₙ₊₁>0, positive tolerance ε_t and positive error indicator e, set kₙ₊₂=k(ε_t/e)^(1/3). Zero estimate requires a separate controller branch, which the formula does not specify.'''
+deps = ["trAb2Error"]
+
+[[node]]
+id = 'trAb2_rejection_criterion'
+kind = 'theorem'
+source = 'elman2014finite, §10.2.3, footnote 7'
+desc = '''With positive k, error e and tolerance ε_t, the proposed next step is <0.7k iff e>(1/0.7)³ε_t. Under this condition retry the current step with k replaced by the proposed value.'''
+deps = ["equation_10_37"]
+
+[[node]]
+id = 'equation_10_38'
+kind = 'definition'
+source = 'elman2014finite, equation (10.38)'
+desc = '''Periodic averaging uses old snapshots t*=tₙ,u*=u_hⁿ,a*=a_hⁿ. Reset tₙ to tₙ₋₁+kₙ/2, uₙ to (u*+uₙ₋₁)/2 and aₙ to (a*+aₙ₋₁)/2. Set tₙ₊₁=t*+k/2, uₙ₊₁=u*+(k/2)d_hⁿ and aₙ₊₁=d_hⁿ. This equals pairwise midpoint averaging of the two accepted TR endpoints using (10.36).'''
+deps = ["equation_10_36"]
+
+[[node]]
+id = 'tr_averaging_kills_alternating_mode'
+kind = 'theorem'
+source = 'elman2014finite, §10.2.3, after (10.38)'
+desc = '''The midpoint averaging map sends every pair from zₙ=(−1)ⁿz to zero, both for velocity and rate, and is the algebraic cancellation mechanism for the alternating component.'''
+deps = ["equation_10_38"]
+
+[[node]]
+id = 'small_reynolds_perturbation_decay'
+kind = 'theorem'
+source = 'elman2014finite, §10.2.1, paragraph after (10.18)'
+desc = '''For homogeneous traces on velocity differences and enough regularity for energy testing, assume the linearized convection about a steady state U obeys |c(v;U,v)|≤(ν−δ)‖∇v‖² for all solenoidal perturbations, with 0<δ≤ν; assume the other convection cancels or has nonnegative boundary flux. Then energy decays at rate at least 2δ/L² by Poincaré. For two solutions the same estimate with the reference gradient bound implies uniqueness in that class. A boundary ramp requires a compatible decaying lift residual and a uniform perturbation bound. Existence and open-boundary small-data stability require additional analysis.'''
+deps = ["equation_10_11", "equation_10_18"]
+
+[[node]]
+id = 'peaceman_rachford_diffusion_test_factor'
+kind = 'theorem'
+source = 'elman2014finite, §10.2.2, discussion after Algorithm 10.1'
+desc = '''On one scalar diffusion mode y′=−λy with z=λΔt≥0 the two-stage factor is [(1−θβz)(1−(1−θ)αz)]/[(1+θαz)(1+(1−θ)βz)]. It tends to 1 as z→∞ for interior parameters, so there is no stiff decay. Some interior choices are unstable for finite z, e.g. α=0.99, β=0.01, θ=0.01, z=10. With θ=1/2 it has modulus at most one for this dissipative test, so the printed stability caveat needs method and test parameters.'''
+deps = ["algorithm_10_1"]
+
+[[node]]
+id = 'glowinski_diffusion_test_factor'
+kind = 'theorem'
+source = 'elman2014finite, §10.2.2, discussion after Algorithm 10.2'
+desc = '''On the scalar diffusion mode y′=−λy with z=λΔt≥0, the three-stage factor is [(1−θβz)/(1+θαz)]²[(1−(1−2θ)αz)/(1+(1−2θ)βz)]. At the distinguished parameters in Algorithm 10.2 the denominators coincide, the factor has absolute value at most one for z≥0 and its limit is −β/α. The Taylor coefficient through order z² equals that of exp(−z) when α=β=1/2 or θ=1−1/√2 and α+β=1. This result describes the scalar diffusion test; full mixed PDE order remains a separate argument.'''
+deps = ["algorithm_10_2"]
+
+[[node]]
+id = 'implicit_theta_formal_order'
+kind = 'theorem'
+source = 'elman2014finite, §10.2.2, after Algorithm 10.3'
+desc = '''On a fixed spatial semidiscretization reduced to the solenoidal space, insert an exact C³ solution and compatible data into the method. Backward Euler has O(Δt²) step defect and θ=1/2 with midpoint nonlinear convection has O(Δt³), by midpoint Taylor expansion. Replacing midpoint wind by uⁿ perturbs the midpoint rate by O(Δt) in general, while the Simo–Armero extrapolation approximates the true midpoint wind to O(Δt²) and restores the O(Δt³) step defect.'''
+deps = ["algorithm_10_3", "algorithm_10_4"]

@@ -1,0 +1,67 @@
+namespace = "ElmanSilvesterWathen.Chapter04"
+
+desc = '''
+Discrete Stokes saddle matrix and SPD-preconditioned MINRES. Use Chapter 3 for A, B, C and the enclosed-flow hydrostatic mode, Chapter 2 for the unpreconditioned MINRES algorithm and polynomial normalizations. Reuse Matrix.fromBlocks_transpose_neg_eq_block_ldl, Matrix.IsHermitian.inertia_conj, Krylov.IsMinResidualIterate and Krylov.IsPreconditioner. Keep the textbook recurrence and prove it transports from Algorithm 2.4 in the symmetric coordinates.
+'''
+
+[[node]]
+id = 'discreteStokesMatrix'
+kind = 'definition'
+desc = '''
+For velocity index u and pressure index p, define K=fromBlocks A Bᵀ B (−C) on the sum index. A is the symmetric positive-definite discrete vector Laplacian and C the symmetric positive-semidefinite stabilization, zero for an inf-sup stable discretization. Use the Chapter 3 assembled matrix when instantiating.
+'''
+source = 'elman2014finite, Chapter 4 opening, (4.1)'
+
+[[node]]
+id = 'stokesMatrix_inertia'
+kind = 'theorem'
+desc = '''
+Define congruence by K=L D Lᵀ with invertible L. With S=BA⁻¹Bᵀ+C, L=[I 0; BA⁻¹ I] and D=diag(A,−S). By Sylvester inertia, there are n_u positive eigenvalues, rank S negative eigenvalues and dim ker S zero eigenvalues. In enclosed flow ker S=span(1) gives n_p−1 negative and one zero, and in nonenclosed flow S SPD gives n_p negative. Strict indefiniteness assumes both signs occur. Reuse Matrix.fromBlocks_transpose_neg_eq_block_ldl and Numlib.Eigen.Inertia.
+'''
+deps = ["discreteStokesMatrix"]
+source = 'elman2014finite, Chapter 4 opening, (4.2) and footnote 1'
+
+[[node]]
+id = 'stokesMinRes_polynomial'
+kind = 'theorem'
+desc = '''
+For symmetric K, r₀=b−Kx₀ and kth MINRES residual r_k, r_k lies in r₀+span{Kr₀,…,K^k r₀} and is the minimal-norm vector in that affine space. There is p∈Π_k with p(0)=1 and r_k=p(K)r₀. In an orthogonal eigenbasis r₀=∑α_jw_j, ‖p(K)r₀‖₂²=∑α_j²p(λ_j)²‖w_j‖₂². Taking a minimizing polynomial gives the discrete spectral minimax bound (4.5).
+'''
+deps = ["_root_.ElmanSilvesterWathen.Chapter02.poissonMinResIterate", "_root_.ElmanSilvesterWathen.Chapter02.poissonIterationPolynomials"]
+source = 'elman2014finite, §4.1, (4.3)–(4.5)'
+
+[[node]]
+id = 'preconditionedStokesMinRes'
+kind = 'definition'
+desc = '''
+For SPD M=HHᵀ, define a preconditioned MINRES iterate as the pullback x=H⁻ᵀy of MINRES for K̂=H⁻¹KH⁻ᵀ and b̂=H⁻¹b starting at Hᵀx₀. The congruence keeps inertia while K̂ is similar to M⁻¹K. Equivalently the untransformed iterate belongs to x₀+K_k(M⁻¹K,M⁻¹r₀) and minimizes ‖r‖_{M⁻¹}=‖H⁻¹r‖₂ over r₀+span{KM⁻¹r₀,…,(KM⁻¹)^k r₀}. Use Krylov.IsPreconditioner.isMinResidual_energyEnd_iff.
+'''
+deps = ["_root_.ElmanSilvesterWathen.Chapter02.poissonMinResIterate"]
+source = 'elman2014finite, §4.1, (4.6) and following displays'
+
+[[node]]
+id = 'algorithm_4_1'
+kind = 'definition'
+desc = '''
+Initialize v₀=w₀=w₁=0, γ₀=0, v₁=b−Kx₀, z₁=M⁻¹v₁, γ₁=√⟨z₁,v₁⟩, η=γ₁, c₀=c₁=1 and s₀=s₁=0. At step j use z̃_j=z_j/γ_j, δ_j=⟨Kz̃_j,z̃_j⟩, v_{j+1}=Kz̃_j−(δ_j/γ_j)v_j−(γ_j/γ_{j−1})v_{j−1}, z_{j+1}=M⁻¹v_{j+1}, γ_{j+1}=√⟨z_{j+1},v_{j+1}⟩. Omit the previous-vector term at j=1, where the print divides by γ₀=0, and use one name for the iterate throughout. Use Algorithm 2.4 Givens scalars and updates with z̃_j in place of its normalized Lanczos vector. Carry over the initial-residual, Lanczos and QR breakdown cases.
+'''
+deps = ["_root_.ElmanSilvesterWathen.Chapter02.algorithm_2_4", "preconditionedStokesMinRes"]
+source = 'elman2014finite, Algorithm 4.1'
+
+[[node]]
+id = 'preconditionedStokesMinRes_correct'
+kind = 'theorem'
+desc = '''
+On every defined step of Algorithm 4.1, transporting v by H⁻¹ and normalized z and w by Hᵀ gives the Algorithm 2.4 recurrence on K̂,b̂ with the matching initial guess. Thus x_k realizes the weighted minimization and |η_k| equals ‖r_k‖_{M⁻¹}. The only preconditioning action in the original coordinates is solving Mz=v.
+'''
+deps = ["algorithm_4_1", "preconditionedStokesMinRes", "_root_.ElmanSilvesterWathen.Chapter02.minres_shortRecurrence_correct_stagnation"]
+source = 'elman2014finite, §4.1, Algorithm 4.1 and preceding text'
+
+[[node]]
+id = 'preconditionedStokesMinRes_minimax'
+kind = 'theorem'
+desc = '''
+For symmetric K and SPD M, any kth preconditioned MINRES residual satisfies ‖r_k‖_{M⁻¹}≤‖r₀‖_{M⁻¹} min_{p∈Π_k,p(0)=1} max_{λ∈σ(M⁻¹K)}|p(λ)|. Use r₀≠0 for the ratio form. For consistent Kx=b, the initial transformed residual belongs to range K̂, so the estimate may use only the nonzero spectrum. Use Krylov.Convergence.Polynomial and Krylov.Singular.
+'''
+deps = ["preconditionedStokesMinRes", "stokesMinRes_polynomial"]
+source = 'elman2014finite, §4.1, (4.7)'

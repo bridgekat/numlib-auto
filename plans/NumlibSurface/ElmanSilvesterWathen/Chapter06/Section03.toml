@@ -1,0 +1,199 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+desc = '''
+Treat streamline diffusion as a broken residual form and use the same form on the exact solution for consistency. The residual-free bubble elimination is a Schur complement on the local zero-trace space and is distinct from tuning the element weights. Reuse Galerkin/Petrov-Galerkin, finite element interpolation and the interval AdvectionDiffusion backbone. A two-dimensional broken Laplacian, elementwise streamline term and residual-free bubble space are needed.
+'''
+
+[[node]]
+id = "IsConvectionDiffusionGalerkin"
+kind = "definition"
+source = '''
+elman2014finite, (6.21)
+'''
+desc = '''
+For a conforming lowest-order mesh and admissible Dirichlet lift, u_h∈S_E^h solves a(u_h,v_h)=ℓ(v_h) for every v_h∈S₀^h.
+'''
+deps = ["IsWeakConvectionDiffusionSolution"]
+
+[[node]]
+id = "convectionDiffusionGalerkin_unique"
+kind = "theorem"
+source = '''
+elman2014finite, §6.3.1, (6.21)–(6.23)
+'''
+desc = '''
+Continuous and coercive a on the homogeneous trace space gives a unique conforming discrete solution for a nonempty affine trial space, with gradient-norm quasi-optimality Γ_w/ε=1+Pe as stated again in Theorem 6.3, using W=‖w‖∞ in the global Peclet number.
+'''
+deps = ["IsConvectionDiffusionGalerkin"]
+
+[[node]]
+id = "meshPecletNumber"
+kind = "definition"
+source = '''
+elman2014finite, (6.24)
+'''
+desc = '''
+Define Pe_h=(Pe/2)(h/L)=hW/(2ε) for uniform width h and global reference magnitude W. Theorem 6.4 reuses the symbol with twice this normalization.
+'''
+deps = ["pecletNumber"]
+
+[[node]]
+id = "residualFreeBubbleSpace"
+kind = "definition"
+source = '''
+elman2014finite, (6.25)–(6.26)
+'''
+desc = '''
+Use the direct sum of zero-extended H₀¹(T) over elements as the residual-free bubble component B₀^h. Add it to S₀^h (and to S_E^h for a prescribed lift) and define the enriched Galerkin equation.
+'''
+
+[[node]]
+id = "residualFreeBubble_eq_localSolution"
+kind = "theorem"
+source = '''
+elman2014finite, (6.27)–(6.32)
+'''
+desc = '''
+Restrict the enriched equation to tests supported in T. The bubble part solves Lb_T=f−Lu_h with zero trace on ∂T. For P₁ with constant f,w on T the residual r_T=f−w·∇u_h is constant and b_T=r_T d_T where Ld_T=1 and d_T=0 on ∂T. For elementwise Δv_h=0 and div w=0, a_T(b_T,v_h)=−∫T b_T w·∇v_h.
+'''
+deps = ["residualFreeBubbleSpace"]
+
+[[node]]
+id = "residualFreeBubbleParameter"
+kind = "definition"
+source = '''
+elman2014finite, (6.33)–(6.36)
+'''
+desc = '''
+δ_T is the element average of the unit-load bubble d_T. A local approximate bubble d*_T defines δ*_T by the same average.
+'''
+deps = ["residualFreeBubble_eq_localSolution"]
+
+[[node]]
+id = "streamlineDiffusionForm"
+kind = "definition"
+source = '''
+elman2014finite, (6.35), (6.39)–(6.41)
+'''
+desc = '''
+Define a_sd(u,v)=a(u,v)+∑T δ_T(−εΔ_Tu+w·∇u,w·∇v)_T and ℓ_sd(v)=ℓ(v)+∑T δ_T(f,w·∇v)_T. Define the affine discrete problem a_sd(u_h,v_h)=ℓ_sd(v_h) for every v_h∈S₀^h. For P₁ or axis-aligned rectangular Q₁ the broken discrete Laplacian vanishes.
+'''
+deps = ["convectionForm", "convectionDiffusionLoad"]
+
+[[node]]
+id = "streamlineDiffusion_eq_bubbleElimination"
+kind = "theorem"
+source = '''
+elman2014finite, (6.33)–(6.36)
+'''
+desc = '''
+For elementwise constant f,w on a conforming P₁ mesh, the nodal part of the bubble-enriched solve satisfies (6.35) with δ_T the element mean (6.34). Zero weights recover ordinary Galerkin.
+'''
+deps = ["residualFreeBubbleParameter", "streamlineDiffusionForm"]
+
+[[node]]
+id = "streamlineDiffusion_eq_petrovGalerkin"
+kind = "theorem"
+source = '''
+elman2014finite, (6.37)–(6.41)
+'''
+desc = '''
+Using v_h+δ_T w·∇v_h as the broken Petrov test against the strong residual, integrate diffusion by parts against the conforming v_h component. This yields the stated broken SD terms. For mixed data retain ε⟨g_N,v_h⟩ and track interior normal-flux jumps if interpreting a discrete strong equation distributionally.
+'''
+deps = ["streamlineDiffusionForm"]
+
+[[node]]
+id = "streamlineDiffusionNorm"
+kind = "definition"
+source = '''
+elman2014finite, (6.42)
+'''
+desc = '''
+‖v‖_sd²=ε‖∇v‖²+∑T δ_T‖w·∇v‖_T² with δ_T≥0. This is a norm on the homogeneous trace space with Poincaré and ε>0.
+'''
+
+[[node]]
+id = "streamlineDiffusion_coercive"
+kind = "theorem"
+source = '''
+elman2014finite, (6.43)
+'''
+desc = '''
+For P₁/Q₁ with Δ_Tv_h=0 and nonnegative Neumann wind flux or full Dirichlet data, a_sd(v_h,v_h)≥‖v_h‖_sd². Deduce well-posedness on the affine discrete space.
+'''
+deps = ["streamlineDiffusionNorm", "streamlineDiffusionForm", "convectionDiffusion_coercive"]
+
+[[node]]
+id = "elementPecletNumber"
+kind = "definition"
+source = '''
+elman2014finite, §6.3.2 after (6.44)
+'''
+desc = '''
+Pe_T=|w_T|h_T/(2ε), with centroid wind w_T and streamline length h_T. On an axis-aligned rectangle with nonzero wind, h_T=min(h_x/|ŵ_x|,h_y/|ŵ_y|), omitting the term for a zero component.
+'''
+
+[[node]]
+id = "streamlineDiffusionParameter"
+kind = "definition"
+source = '''
+elman2014finite, (6.44)
+'''
+desc = '''
+δ*_T=h_T(1−1/Pe_T)/(2|w_T|) when Pe_T>1 and 0 otherwise, including zero centroid wind.
+'''
+deps = ["elementPecletNumber"]
+
+[[node]]
+id = "intervalBubble_mean"
+kind = "theorem"
+source = '''
+elman2014finite, (6.45), §6.3.2 and Problem 6.1
+'''
+desc = '''
+For −εu″+wu′=1 on (0,h) with u(0)=u(h)=0, h,ε,w>0, the solution is u(x)=x/w−(h/w)expm1(wx/ε)/expm1(wh/ε). As ε→0 it converges to x/w locally uniformly on [0,h) and u′(h)→−∞. The unit-load bubble mean is (h/(2w))(coth(Pe)−1/Pe), Pe=wh/(2ε). This gives the large-Pe motivation for (6.44). Reuse the rescaled exponential exact solution and the backbone coth identity.
+'''
+deps = ["residualFreeBubbleParameter", "elementPecletNumber"]
+
+[[node]]
+id = "intervalBubble_piecewiseLinearMean"
+kind = "theorem"
+source = '''
+elman2014finite, Figure 6.8 and Problem 6.6
+'''
+desc = '''
+For Pe=wh/(2ε)>1, let x*=h−h/Pe and take the piecewise linear profile x/w up to x*, then the affine decrease to zero at h. Its mean is (h/(2w))(1−1/Pe). The reduced profile x/w has mean h/(2w).
+'''
+deps = ["intervalBubble_mean", "streamlineDiffusionParameter"]
+
+[[node]]
+id = "residualFreeBubbleParameter_pos"
+kind = "theorem"
+source = '''
+elman2014finite, Problem 6.4
+'''
+desc = '''
+On an element with homogeneous Dirichlet data, ε>0 and sufficiently regular divergence-free wind, the weak unit-load bubble d_T is nonnegative by the weak maximum principle, and nonzero by testing its defining equation. Hence its cell mean is positive.
+'''
+deps = ["residualFreeBubbleParameter"]
+
+[[node]]
+id = "streamlineDiffusion_coercive_of_inverseEstimate"
+kind = "theorem"
+source = '''
+elman2014finite, Problem 6.5, (6.88)–(6.89)
+'''
+desc = '''
+If ‖Δv_h‖_T≤C_T h_T⁻¹‖∇v_h‖_T and δ_T≤h_T²/(ε C_T²) on every cell, weighted Cauchy–Schwarz and Young bound the absolute broken Laplacian cross term by half the squared SD norm. With nonnegative Neumann wind flux get a_sd(v_h,v_h)≥½‖v_h‖_sd².
+'''
+deps = ["streamlineDiffusion_coercive", "streamlineDiffusionNorm"]
+
+[[node]]
+id = "intervalGalerkin_streamlineDiffusion_solution"
+kind = "theorem"
+source = '''
+elman2014finite, Problems 6.3 and 6.7
+'''
+desc = '''
+For −εu″+u′=0 on (0,1), u(0)=1,u(1)=0, a uniform P₁ mesh and δ≥0, assembled SD equals the centered recurrence with ε replaced by ε+δ. For effective Pe≠1 use the geometric closed form with ratio (1+Pe)/(1−Pe), reflected in value from the backbone 0-to-1 normalization. At Pe=1 the recurrence gives a constant interior inflow value. Galerkin alternates for Pe>1, while the smart SD choice caps effective Pe at 1.
+'''
+deps = ["streamlineDiffusionParameter"]

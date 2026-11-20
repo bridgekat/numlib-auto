@@ -1,0 +1,158 @@
+namespace = "ElmanSilvesterWathen"
+
+[[node]]
+id = "velocity"
+source = "elman2014finite, Introduction, p. 1"
+
+[[node]]
+id = "continuityEquation"
+source = "elman2014finite, Introduction, p. 2"
+
+[[node]]
+id = "continuityEquation_iff_divergence_eq_zero"
+source = "elman2014finite, Introduction, p. 2"
+
+[[node]]
+id = "continuityEquation_of_massBalance"
+kind = "theorem"
+desc = 'Derive the continuity equation from balance of mass on all fixed subregions with admissible boundary, by differentiation under the integral, the Gauss–Green formula and localization of a continuous integrand.'
+source = "elman2014finite, Introduction, pp. 1–2"
+deps = ["continuityEquation"]
+
+[[node]]
+id = "convectiveDerivative"
+source = "elman2014finite, Introduction, pp. 2–3"
+
+[[node]]
+id = "particle_acceleration"
+source = "elman2014finite, Introduction, pp. 2–3"
+
+[[node]]
+id = "integral_gradient_eq_boundary"
+kind = "theorem"
+desc = 'On a region admitting Gauss–Green, the volume integral of ∇p equals the boundary integral of p n. Apply Gauss–Green to p c for constant vectors c.'
+source = "elman2014finite, Introduction, pp. 2–3"
+
+[[node]]
+id = "EulerEquations"
+source = "elman2014finite, Introduction, pp. 2–3"
+
+[[node]]
+id = "eulerEquations_of_momentumBalance"
+kind = "theorem"
+desc = 'Localize the integral momentum law with constant positive density, outward pressure traction −p n and body force per unit mass f, then pair it with incompressibility.'
+source = "elman2014finite, Introduction, pp. 3–4"
+deps = ["EulerEquations", "integral_gradient_eq_boundary"]
+
+[[node]]
+id = "NoPenetration"
+source = "elman2014finite, Introduction, p. 4"
+
+[[node]]
+id = "vorticity"
+source = "elman2014finite, Introduction, p. 4"
+
+[[node]]
+id = "Irrotational"
+source = "elman2014finite, Introduction, p. 4"
+
+[[node]]
+id = "flowPotential"
+source = "elman2014finite, Introduction, pp. 4–5"
+
+[[node]]
+id = "flowPotential_path_independent"
+kind = "theorem"
+desc = 'For irrotational C¹ flow on a simply connected open domain the potential is independent of the piecewise smooth path. Use the exactness of the corresponding closed one-form.'
+source = "elman2014finite, Introduction, pp. 4–5"
+deps = ["flowPotential", "Irrotational"]
+
+[[node]]
+id = "velocity_eq_neg_gradient_flowPotential"
+kind = "theorem"
+desc = 'At each point of the domain the velocity is the negative gradient of the path-integral potential. Use local line segments and the path-independence result.'
+source = "elman2014finite, Introduction, pp. 4–5"
+deps = ["flowPotential_path_independent"]
+
+[[node]]
+id = "PoissonEquation"
+source = "elman2014finite, Introduction, p. 5"
+
+[[node]]
+id = "laplace_flowPotential"
+source = "elman2014finite, Introduction, p. 5"
+
+[[node]]
+id = "totalPressure"
+source = "elman2014finite, Introduction, p. 5"
+
+[[node]]
+id = "bernoulli"
+kind = "theorem"
+desc = 'For smooth irrotational Euler flow with a conservative force on a spatially connected domain, −∂ₜφ + p_T/ρ is spatially constant when u = −∇φ. Choose a time primitive of this constant to fix the potential gauge and recover the printed pressure formula.'
+source = "elman2014finite, Introduction, p. 5"
+deps = ["EulerEquations", "totalPressure", "laplace_flowPotential",
+        "_root_.EuclideanSpace.transportDeriv_self_eq_gradient_sub_cross_curl"]
+
+[[node]]
+id = "rateOfStrain"
+source = "elman2014finite, Introduction, pp. 6–7"
+
+[[node]]
+id = "newtonianShearStress"
+source = "elman2014finite, Introduction, pp. 6–7"
+
+[[node]]
+id = "newtonianShearStress_of_divergence_eq_zero"
+source = "elman2014finite, Introduction, p. 7"
+
+[[node]]
+id = "newtonianShearStress_divergence"
+kind = "theorem"
+desc = 'For a smooth divergence-free velocity and constant coefficients the row divergence of Newtonian shear stress is μ Δu.'
+source = "elman2014finite, Introduction, pp. 6–7"
+deps = ["newtonianShearStress", "_root_.EuclideanSpace.tensorDivergence_strain",
+        "_root_.EuclideanSpace.trace_strain"]
+
+[[node]]
+id = "NavierStokesEquations"
+source = "elman2014finite, Introduction, pp. 7–8"
+
+[[node]]
+id = "navierStokes_of_momentumBalance"
+kind = "theorem"
+desc = 'Obtain the local Navier–Stokes equation from Newtonian momentum balance using pressure and stress divergence identities and localization.'
+source = "elman2014finite, Introduction, pp. 6–7"
+deps = ["NavierStokesEquations", "newtonianShearStress_divergence", "integral_gradient_eq_boundary"]
+
+[[node]]
+id = "kinematicViscosity"
+source = "elman2014finite, Introduction, pp. 7–8"
+
+[[node]]
+id = "SteadyNavierStokesEquations"
+source = "elman2014finite, Introduction, pp. 7–8"
+
+[[node]]
+id = "steadyNavierStokes_iff_unsteady_const"
+source = "elman2014finite, Introduction, pp. 7–8"
+
+[[node]]
+id = "StokesEquations"
+source = "elman2014finite, Introduction, pp. 7–8"
+
+[[node]]
+id = "stokes_iff_absorb_conservative_force"
+source = "elman2014finite, Introduction, pp. 7–8"
+
+[[node]]
+id = "ConvectionDiffusionEquation"
+source = "elman2014finite, Introduction, pp. 7–8"
+
+[[node]]
+id = "convectionDiffusion_iff_components"
+source = "elman2014finite, Introduction, pp. 7–8"
+
+[[node]]
+id = "AdvectionDiffusionEquation"
+source = "elman2014finite, Introduction, p. 8"

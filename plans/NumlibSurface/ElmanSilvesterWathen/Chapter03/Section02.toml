@@ -1,0 +1,43 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+desc = 'Use the Chapter 1 trace fibers componentwise, Numlib.Analysis.Sobolev.Boundary.Divergence and Numlib.Variational.LaxMilgram. Establish or import a bounded right inverse to divergence on the mean-zero pressure side separately. Record pressure gauges uniformly in the surface across weak, discrete, and matrix forms.'
+
+[[node]]
+id = 'stokesGreenIdentities'
+kind = 'theorem'
+desc = 'For sufficiently regular data transfer ∇p and −Δu to the tests by Green’s identity. The combined boundary term is −∫∂Ω (∂ₙu−pn)·v, and ∇u:∇v is the sum of component gradient pairings.'
+source = 'elman2014finite, §3.2, (3.15)–(3.19)'
+deps = ["stokesBoundaryProblem"]
+
+[[node]]
+id = 'stokesWeakSpaces'
+kind = 'definition'
+desc = 'Define the affine velocity fiber H_E¹={u∈(H¹)^d : tr_D u=w}, its homogeneous test subspace H_E₀¹ and pressure L². For Γ_D=∂Ω fix mean-zero pressure on a connected domain; with positive-measure Γ_N use all L².'
+source = 'elman2014finite, §3.2, (3.20)–(3.21)'
+
+[[node]]
+id = 'isWeakStokesSolution'
+kind = 'definition'
+desc = 'Momentum requires ∫∇u:∇v−∫p div v=∫Γ_N s·v for all v∈H_E₀¹. Incompressibility requires ∫q div u=0 for all pressure tests. In the all-Dirichlet mean-zero form require zero total flux to recover the constant test. Show classical implies weak.'
+source = 'elman2014finite, §3.2, (3.22)–(3.23)'
+deps = ["stokesGreenIdentities", "stokesWeakSpaces"]
+
+[[node]]
+id = 'stokesSaddleCharacterization'
+kind = 'theorem'
+desc = 'For homogeneous essential data stationary points of the saddle energy ½‖∇v‖²−(q,div v)−ℓ(v) solve the weak system. Its velocity minimizes energy on the divergence-free space, with p the multiplier. The PDF coefficient of ‖∇v‖² needs ½ to give (3.22) with the same pressure and load.'
+source = 'elman2014finite, §3.2, (3.24)'
+deps = ["isWeakStokesSolution"]
+
+[[node]]
+id = 'continuousStokesInfSup'
+kind = 'definition'
+desc = 'Define a positive γ by the infimum over nonzero gauge-fixed q of the supremum over nonzero v of abs((q,div v))/(‖v‖H¹‖q‖L²). In the all-essential case use the L² norm of q−mean(q) on pressure classes.'
+source = 'elman2014finite, §3.2, (3.27)–(3.28)'
+deps = ["stokesWeakSpaces"]
+
+[[node]]
+id = 'weakStokesUniqueness'
+kind = 'theorem'
+desc = 'With a connected domain, positive essential boundary measure and continuous inf-sup, the homogeneous test v=u, q=p gives ∇u=0, hence u=0 and p zero in the chosen gauge. Equivalently p is constant in the all-Dirichlet unnormalized problem. For mixed boundaries, eliminating a constant pressure uses a test with nonzero total normal flux on Γ_N.'
+source = 'elman2014finite, §3.2, (3.25)–(3.28)'
+deps = ["isWeakStokesSolution", "continuousStokesInfSup"]

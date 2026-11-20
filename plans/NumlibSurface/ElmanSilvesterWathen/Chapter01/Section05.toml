@@ -1,0 +1,251 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+desc = 'Use SobolevEuclidean and the polygon trace construction, IsGalerkinSolution.energyNorm_sub_le, FiniteElement.sobolevSeminorm_sub_nodalInterp_comp_affine_le and the triangular Dirichlet estimate in Numlib.FiniteElement.Triangle. Extend the reference estimate to tensor cells and build shared Clément patch interpolation, inverse estimates and bubble residual machinery. The book’s a posteriori analysis assumes common essential trace and homogeneous Neumann data.'
+
+[[node]]
+id = 'definition_1_1'
+kind = 'definition'
+desc = 'Use the real L² inner products for scalar fields and componentwise vector fields, (u,v)=∫Ω u·v, and the square-root norm, with its squared norm equal to the sum of component squared norms.'
+source = 'elman2014finite, Definition 1.1'
+
+[[node]]
+id = 'poissonVariationalForms'
+kind = 'definition'
+desc = 'Define a(u,v)=(∇u,∇v) and ℓ(v)=(f,v)+(g_N,tr v)Γ_N. Define exact and discrete variational solutions on the appropriate essential affine spaces.'
+source = 'elman2014finite, §1.5, (1.53)–(1.57)'
+
+[[node]]
+id = 'lemma_1_2'
+kind = 'theorem'
+desc = 'For the full Dirichlet case Ω contained in a square of side L, ‖v‖≤L‖∇v‖ on H¹₀ by the slab bound. For mixed conditions with positive-measure essential part on a bounded connected Lipschitz domain, use a domain-and-boundary dependent constant CΩ,D. The PDF prints L also in the mixed case. The bound by L is false for arbitrarily small Dirichlet patches, as logarithmic cutoffs in dimension two demonstrate.'
+source = 'elman2014finite, Lemma 1.2, (1.54)'
+
+[[node]]
+id = 'weakPoissonWellPosed'
+kind = 'theorem'
+desc = 'For admissible essential trace, L² source and Neumann data and positive essential boundary measure, the weak solution exists uniquely by the trace bound, Poincaré–Friedrichs and Lax–Milgram applied after lifting the trace.'
+source = 'elman2014finite, §1.5 before (1.56)'
+deps = ["poissonVariationalForms", "lemma_1_2"]
+
+[[node]]
+id = 'poissonGalerkinOrthogonality'
+kind = 'theorem'
+desc = 'Subtract the continuous and conforming discrete equations to get a(u−u_h,v_h)=0 for every v_h∈S₀ʰ. For v_h∈S_Eʰ this gives the squared energy Pythagorean identity.'
+source = 'elman2014finite, §1.5.1, (1.58)–(1.61)'
+deps = ["poissonVariationalForms"]
+
+[[node]]
+id = 'theorem_1_3'
+kind = 'theorem'
+desc = 'The gradient-error norm equals the attained minimum of ‖∇(u−v_h)‖ over v_h∈S_Eʰ, for conforming discrete test space and an affine trial space with parallel space S₀ʰ.'
+source = 'elman2014finite, Theorem 1.3, (1.60)'
+deps = ["poissonGalerkinOrthogonality"]
+
+[[node]]
+id = 'definition_1_4'
+kind = 'definition'
+desc = 'Real H¹ inner product is (u,v)+(∇u,∇v), with associated Hilbert norm.'
+source = 'elman2014finite, Definition 1.4, (1.62)–(1.63)'
+
+[[node]]
+id = 'lemma_1_5'
+kind = 'theorem'
+desc = 'For bounded Lipschitz Ω, including polygonal domains, some C∂Ω bounds the boundary L² norm of tr v by C∂Ω‖v‖H¹ for every v∈H¹.'
+source = 'elman2014finite, Lemma 1.5'
+deps = ["definition_1_4"]
+
+[[node]]
+id = 'noL2BoundaryTraceBound'
+kind = 'theorem'
+desc = 'Boundary layers smooth up to a side of a square, with fixed nonzero boundary restriction and vanishing volume L² norms, rule out a continuous L² extension of the classical restriction.'
+source = 'elman2014finite, §1.5.1, after Lemma 1.5'
+
+[[node]]
+id = 'proposition_1_6'
+kind = 'theorem'
+desc = 'Under the corrected Poincaré–Friedrichs hypotheses, ‖∇v‖≤‖v‖H¹≤CΩ,D‖∇v‖ on H_E₀¹.'
+source = 'elman2014finite, Proposition 1.6, (1.64)'
+deps = ["lemma_1_2", "definition_1_4"]
+
+[[node]]
+id = 'theorem_1_7'
+kind = 'theorem'
+desc = 'If the exact and discrete solution have the same essential trace, ‖u−u_h‖H¹≤CΩ,D min_{v_h∈S_Eʰ}‖u−v_h‖H¹. Handle interpolated boundary data separately by a lift or trace discrepancy.'
+source = 'elman2014finite, Theorem 1.7, (1.65)'
+deps = ["proposition_1_6", "theorem_1_3"]
+
+[[node]]
+id = 'definition_1_8'
+kind = 'definition'
+desc = 'H² consists of H¹ functions with generalized second derivatives in L² and is Hilbert with squared norm ‖u‖H¹²+‖D²u‖². In 2D the latter is the sum of squared L² norms of u_xx, u_xy and u_yy, counting the mixed partial once.'
+source = 'elman2014finite, Definition 1.8'
+
+[[node]]
+id = 'definition_1_9'
+kind = 'definition'
+desc = 'H² regularity means a mesh-independent CΩ such that each f∈L² admits a solution u∈H_E¹∩H² with ‖u‖H²≤CΩ‖f‖. Use homogeneous boundary data or formulate this for the homogeneous solution operator, since f=0 forces u=0.'
+source = 'elman2014finite, Definition 1.9'
+
+[[node]]
+id = 'lemma_1_11'
+kind = 'theorem'
+desc = 'For a nondegenerate triangle T with longest edge h_T and reference pullback ū, the squared P₁ interpolation gradient error on T is at most 2h_T²/area(T) times its squared reference gradient error. Match nodal interpolants by the affine change of variables.'
+source = 'elman2014finite, Lemma 1.11, (1.70)'
+
+[[node]]
+id = 'lemma_1_12'
+kind = 'theorem'
+desc = 'For H² data on the reference triangle, ‖∇(ū−I₁ū)‖≤C‖D²(ū−I₁ū)‖=C‖D²ū‖. Use bounded nodal evaluations and Bramble–Hilbert with affine reproduction.'
+source = 'elman2014finite, Lemma 1.12, (1.71)'
+deps = ["definition_1_8"]
+
+[[node]]
+id = 'lemma_1_13'
+kind = 'theorem'
+desc = 'For the affine pullback of H² data, ‖D²ū‖²_ref≤18h_T⁴/area(T) ‖D²u‖²_T in the book’s seminorm convention.'
+source = 'elman2014finite, Lemma 1.13, (1.72)–(1.73)'
+deps = ["definition_1_8"]
+
+[[node]]
+id = 'proposition_1_14'
+kind = 'theorem'
+desc = 'For a nondegenerate triangle of longest edge h_T and smallest angle θ_T, h_T² sin θ_T/4≤area(T)≤h_T² sin θ_T/2.'
+source = 'elman2014finite, Proposition 1.14, (1.74)'
+
+[[node]]
+id = 'definition_1_15'
+kind = 'definition'
+desc = 'Triangular grids are shape regular if one θ_*>0 bounds below every smallest interior angle in the family.'
+source = 'elman2014finite, Definition 1.15'
+
+[[node]]
+id = 'theorem_1_10'
+kind = 'theorem'
+desc = 'For H² exact solution, conforming P₁ triangles with minimum angle θ_* and boundary interpolation in S_Eʰ, ‖∇(u−u_h)‖≤C(θ_*) h‖D²u‖. H² regularity makes the rate uniform in the data.'
+source = 'elman2014finite, Theorem 1.10, (1.67)'
+deps = ["theorem_1_3", "lemma_1_11", "lemma_1_12", "lemma_1_13", "proposition_1_14", "definition_1_15"]
+
+[[node]]
+id = 'proposition_1_16'
+kind = 'theorem'
+desc = 'For H² data and the nodal P₁ interpolant on the conforming triangle mesh, ‖u−I₁u‖²≤C Σ_T h_T⁴‖D²u‖²_T, under the standing angle hypothesis.'
+source = 'elman2014finite, Proposition 1.16, Problem 1.24'
+deps = ["lemma_1_12", "definition_1_15"]
+
+[[node]]
+id = 'proposition_1_17'
+kind = 'theorem'
+desc = 'On an axis-aligned rectangle of positive widths h_x,h_y, write β=max(h_x/h_y,h_y/h_x), h_T=max(h_x,h_y). For Q₁ vertex interpolation, the squared gradient error is bounded by β times the squared reference gradient error, and ‖D²ū‖²_ref≤(h_T²/4)β‖D²u‖²_T, with reference square [−1,1]².'
+source = 'elman2014finite, Proposition 1.17, (1.77)–(1.78)'
+
+[[node]]
+id = 'definition_1_18'
+kind = 'definition'
+desc = 'Rectangular grids are shape regular if every rectangle has edge ratio β_T between 1 and a uniform β_*.'
+source = 'elman2014finite, Definition 1.18'
+
+[[node]]
+id = 'referenceTensorInterpolation'
+kind = 'theorem'
+desc = 'On the reference square, ‖∇(ū−I_mū)‖≤C_m‖D^(m+1)ū‖ for m=1,2 by Bramble–Hilbert, continuity of nodal evaluation and reproduction of total-degree m polynomials. Replace the printed last equality in (1.79) and (1.84) by this estimate. Mixed partials of the Q_m interpolant of total order m+1 can be nonzero.'
+source = 'elman2014finite, §1.5.1, (1.79), (1.84)'
+
+[[node]]
+id = 'theorem_1_19'
+kind = 'theorem'
+desc = 'For an H² solution and conforming Q₁ Galerkin on aspect-ratio-regular rectangles, ‖∇(u−u_h)‖≤C(β_*)h‖D²u‖.'
+source = 'elman2014finite, Theorem 1.19, (1.80)'
+deps = ["theorem_1_3", "proposition_1_17", "definition_1_18", "referenceTensorInterpolation"]
+
+[[node]]
+id = 'remark_1_20'
+kind = 'theorem'
+desc = 'Obtain the same first-order bound on parallelograms with uniform edge ratio and angle bound, and on mildly distorted bilinear quadrilaterals given a precise uniform mapping distortion condition supporting the interpolation estimate.'
+source = 'elman2014finite, Remark 1.20'
+deps = ["theorem_1_19"]
+
+[[node]]
+id = 'theorem_1_21'
+kind = 'theorem'
+desc = 'For fixed m≥2 and u∈H^(m+1), conforming P_m on shape-regular triangles or Q_m on shape-regular rectangles gives ‖∇(u−u_h)‖≤C_m h^m‖D^(m+1)u‖. Require boundary interpolant admissibility. General mapped quadrilaterals need explicit mapping hypotheses.'
+source = 'elman2014finite, Theorem 1.21, (1.81)'
+deps = ["theorem_1_3", "definition_1_15", "definition_1_18"]
+
+[[node]]
+id = 'proposition_1_22'
+kind = 'theorem'
+desc = 'On an axis-aligned square of side h use the nine-node Q₂ interpolant. The squared gradient interpolation error equals its reference value, and ‖D³ū‖²_ref≤(h⁴/16)‖D³u‖²_T.'
+source = 'elman2014finite, Proposition 1.22, (1.82)–(1.83)'
+
+[[node]]
+id = 'poissonEnergyAndEffectivity'
+kind = 'definition'
+desc = 'Define E_h=abs(‖∇u‖²−‖∇u_h‖²)^(1/2) and show it equals the energy error for homogeneous essential data via Galerkin orthogonality. Define η=(Ση_T²)^(1/2), effectivity η/‖∇e‖ for nonzero error, asymptotic exactness as effectivity tending to 1, and global reliability and patch efficiency.'
+source = 'elman2014finite, §§1.5.1–1.5.2, (1.85)–(1.88)'
+deps = ["poissonGalerkinOrthogonality"]
+
+[[node]]
+id = 'poissonResiduals'
+kind = 'definition'
+desc = 'Define the cell residual R_T as the restriction of f+Δu_h to T and R_T⁰ as its cell average. On an interior E shared by T and S use (∇u_h from T minus ∇u_h from S)·n_T, split in half. Exterior Dirichlet contributes zero. When subtracting the exterior jump in the localized Green identity use ∂ₙu_h−g_N, correcting the printed exterior Neumann sign.'
+source = 'elman2014finite, §1.5.2, (1.89)–(1.93)'
+
+[[node]]
+id = 'poissonBubbleEstimator'
+kind = 'definition'
+desc = 'Use the span of midpoint edge bubbles on interior and Neumann edges plus the interior bubble, all vanishing at vertices. Solve (∇e_T,∇v)_T=(R_T⁰,v)_T−Σ_E⟨R_E*,v⟩ and set η_T=‖∇e_T‖_T. Prove uniqueness by coercivity on this span. The unconstrained local Neumann variant requires ∫_T f equal the summed outward half-jump for interior cells.'
+source = 'elman2014finite, §1.5.2, (1.94)–(1.100), Problem 1.28'
+deps = ["poissonResiduals"]
+
+[[node]]
+id = 'remark_1_23'
+kind = 'theorem'
+desc = 'Give the Q₂ analogue of the local finite-dimensional correction problem, using the stated 12-mode reduced Q₄ correction basis and proving absence of constant modes. The source delegates the concrete default basis construction to IFISS.'
+source = 'elman2014finite, Remark 1.23'
+deps = ["poissonBubbleEstimator"]
+
+[[node]]
+id = 'remark_1_25'
+kind = 'theorem'
+desc = 'When f is cellwise constant on affine rectangles, the Q₁ residual has zero oscillation because Δu_h=0. For cellwise H¹ f, local mean-zero Poincaré gives ‖R_T−R_T⁰‖≤C h_T‖∇f‖_T.'
+source = 'elman2014finite, Remark 1.25'
+deps = ["poissonResiduals"]
+
+[[node]]
+id = 'lemma_1_26'
+kind = 'theorem'
+desc = 'For each e∈H_E₀¹ choose one boundary-preserving Clément quasi-interpolant e_h*∈S₀ʰ. Bound the local L² error by C₁ h_T‖∇e‖_ω̃T and the edge L² trace error by C₂ h_E^(1/2)‖∇e‖_ω̃T, with the vertex patch and constants controlled by patch shape regularity.'
+source = 'elman2014finite, Lemma 1.26, (1.102)–(1.103)'
+
+[[node]]
+id = 'lemma_1_27'
+kind = 'theorem'
+desc = 'For fixed polynomial degree on a triangle or rectangle T, ‖∇u_k‖_T≤C h_T⁻¹‖u_k‖_T, with C depending on degree and aspect ratio. Uniformity over unbounded degree is false.'
+source = 'elman2014finite, Lemma 1.27, (1.104)'
+
+[[node]]
+id = 'remark_1_28'
+kind = 'theorem'
+desc = 'Define the explicit local residual estimator by h_T²‖R_T‖²+Σ_E h_E‖R_E*‖². Prove the summed reliability bound and local bubble control of h_T‖R_T⁰‖ and h_E^(1/2)‖R_E*‖. Comparative computational accuracy is empirical.'
+source = 'elman2014finite, Remark 1.28, (1.108)–(1.110)'
+deps = ["poissonBubbleEstimator", "lemma_1_26", "lemma_1_27"]
+
+[[node]]
+id = 'theorem_1_24'
+kind = 'theorem'
+desc = 'For exact and Q₁ solutions with the same essential trace, homogeneous natural data, and shape-regular rectangles, ‖∇e‖≤C(β_*) (Σ_T η_T²+h²Σ_T‖R_T−R_T⁰‖²_T)^(1/2). No H² regularity required.'
+source = 'elman2014finite, Theorem 1.24, (1.101)'
+deps = ["poissonGalerkinOrthogonality", "remark_1_28"]
+
+[[node]]
+id = 'proposition_1_29'
+kind = 'theorem'
+desc = 'For the same rectangular discretization and cellwise constant f, η_T≤C(β_ωT)‖∇e‖_ωT on the cell and its edge neighbors. For general f include (Σ_{K⊆ωT} h_K² ‖R_K−R_K⁰‖²_K)^(1/2). The printed bound omits oscillation. Cell averaging is generally not a bounded functional on H⁻¹ because the cell indicator is not in H¹₀.'
+source = 'elman2014finite, Proposition 1.29, (1.111), Problem 1.30'
+deps = ["poissonBubbleEstimator", "lemma_1_27"]
+
+[[node]]
+id = 'poissonCornerFractionalRate'
+kind = 'theorem'
+desc = 'For the harmonic corner model and quasi-uniform conforming rectangular approximation, obtain an upper bound of order h^(2/3−ε) for 0<ε<2/3 from fractional regularity and interpolation. Numerical rates and stretched-mesh results in the tables are separate observations.'
+source = 'elman2014finite, §1.5.1, (1.86), Problem 1.27'
+deps = ["theorem_1_19"]

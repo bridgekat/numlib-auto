@@ -1,0 +1,137 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+desc = 'Reuse Numlib.LinearAlgebra.Matrix.SchurComplement and SaddlePoint.BlockSolve for elimination and definiteness. Derive weighted singular value statements by whitening with the SPD velocity stiffness and pressure mass matrices. Use the Q-orthogonal complement of the full constant-pressure line in the all-Dirichlet case. Chapter 1 contributes mass/stiffness bounds and matrix conditioning.'
+
+[[node]]
+id = 'stokesMatrixForms'
+kind = 'definition'
+desc = 'Define stiffness A, ordinary pressure Schur S=BA⁻¹Bᵀ, pressure mass Q, stabilized S_c=S+C, and their quadratic form identities in coefficient vectors. A is block diagonal for a componentwise basis. The symmetric saddle matrix is indefinite for a nontrivial coupled pressure space.'
+source = 'elman2014finite, §3.5, (3.151)–(3.156)'
+
+[[node]]
+id = 'theorem_3_21'
+kind = 'theorem'
+desc = 'For a fixed nonempty coercive velocity space on planar shape-regular quasi-uniform meshes and componentwise P₁,P₂,Q₁,Q₂, c h²≤VᵀAV/‖V‖₂²≤C for nonzero V, with h-independent c,C. Apply the scalar Chapter 1 result per component.'
+source = 'elman2014finite, Theorem 3.21, (3.157)'
+deps = ["stokesMatrixForms"]
+
+[[node]]
+id = 'stokesWeightedSingularValues'
+kind = 'theorem'
+desc = 'The nonzero generalized eigenvalues of (0 Bᵀ; B 0) versus diag(A,Q) are ±σ, singular values of Q^(-1/2)BA^(-1/2). The positive squared values are spectra of Q⁻¹BA⁻¹Bᵀ and A⁻¹BᵀQ⁻¹B away from kernels. The smallest positive value equals γ² when gauged against all pressure kernel modes.'
+source = 'elman2014finite, §3.5, (3.158)–(3.163)'
+deps = ["stokesMatrixForms"]
+
+[[node]]
+id = 'stokesDivergenceEnergyBounds'
+kind = 'theorem'
+desc = 'On full zero trace, integration by parts yields ‖∇v‖²=‖div v‖²+‖curl v‖². In mixed planar conditions use pointwise ‖div v‖²≤2‖∇v‖² in L². Combine with Cauchy–Schwarz.'
+source = 'elman2014finite, §3.5.1, (3.166)–(3.168)'
+
+[[node]]
+id = 'theorem_3_22'
+kind = 'theorem'
+desc = 'For full Dirichlet and a uniformly stable mixed pair on a planar shape-regular quasi-uniform mesh with pressure mass scaling, γ²≤PᵀSP/(PᵀQP)≤1 for nonzero P with Q-mean zero. The effective Euclidean condition number of S is at most C/(cγ²) when c h²I≤Q≤C h²I. The printed P≠1 must be replaced by gauge fixing or a quotient denominator.'
+source = 'elman2014finite, Theorem 3.22, (3.164)–(3.168)'
+deps = ["stokesWeightedSingularValues", "stokesDivergenceEnergyBounds"]
+
+[[node]]
+id = 'remark_3_23'
+kind = 'theorem'
+desc = 'On three-dimensional shape-regular quasi-uniform tetrahedra or bricks the gauge-fixed spectral equivalence persists for a uniformly stable pair, with the same upper bound 1 and pressure mass scaling h³.'
+source = 'elman2014finite, Remark 3.23'
+deps = ["theorem_3_22"]
+
+[[node]]
+id = 'proposition_3_24'
+kind = 'theorem'
+desc = 'For positive-measure Γ_N, a coercive velocity space and uniformly stable mixed approximation in 2D, γ_N²≤PᵀSP/(PᵀQP)≤2 for every nonzero P, with uniform γ_N>0. Here the pressure test space includes constants.'
+source = 'elman2014finite, Proposition 3.24, (3.169)'
+deps = ["stokesWeightedSingularValues", "stokesDivergenceEnergyBounds"]
+
+[[node]]
+id = 'stokesPressurePoissonMatrices'
+kind = 'definition'
+desc = 'Define velocity mass Q_v, pressure Laplacian A_p for conforming pressures, and consistent pressure-Poisson BQ_v⁻¹Bᵀ. On all-Dirichlet velocity, derive the pressure-gradient stability quotient using the inf-sup with L² velocity/H¹-pressure seminorms and upper bound 1 by integration by parts. The strict lower bound 1/2 is presented numerically, so a theorem needs an independent mesh-specific bound.'
+source = 'elman2014finite, §3.5.1, (3.170)–(3.174)'
+deps = ["stokesWeightedSingularValues"]
+
+[[node]]
+id = 'remark_3_25'
+kind = 'theorem'
+desc = 'Q_v is d copies of the scalar velocity mass matrix, so apply the scalar mass bounds with the same constants.'
+source = 'elman2014finite, Remark 3.25, (3.175)–(3.176)'
+deps = ["stokesPressurePoissonMatrices"]
+
+[[node]]
+id = 'remark_3_26'
+kind = 'theorem'
+desc = 'On a connected domain the conforming pressure Laplacian has exactly the constant kernel if the pressure space contains constants. The consistent pressure-Poisson matrix uses only the divergence matrix and velocity mass, and exists also for discontinuous pressures.'
+source = 'elman2014finite, Remark 3.26'
+deps = ["stokesPressurePoissonMatrices"]
+
+[[node]]
+id = 'definition_3_27'
+kind = 'definition'
+desc = 'Uniform stabilization means s(q)≥δ‖q‖ for δ>0 independent of h and q in the gauge-fixed space, with s(q)=sup_{v≠0}(q,div v)/‖∇v‖+sqrt(c(q,q)). Define the best δ as the infimum of s(q)/‖q‖ over nonzero q.'
+source = 'elman2014finite, Definition 3.27, (3.178)–(3.181)'
+
+[[node]]
+id = 'remark_3_28'
+kind = 'theorem'
+desc = 'For projection-stabilized Q₁–Q₁, combine the two bounds on s from weak inf-sup and sqrt(c)=‖(I−Π₀)q‖ to obtain s(q)≥c₁/(1+c₃)‖q‖ after renaming constants.'
+source = 'elman2014finite, Remark 3.28, (3.182)–(3.184)'
+deps = ["definition_3_27", "lemma_3_15", "lemma_3_16"]
+
+[[node]]
+id = 'stabilizedSchurRayleigh'
+kind = 'theorem'
+desc = 'With a=PᵀSP and b=PᵀCP, s(q)=sqrt(a)+sqrt(b). If s(q)≥δsqrt(PᵀQP), then a+b≥(δ²/2)PᵀQP. Conversely a+b≥d²PᵀQP implies s(q)≥d sqrt(PᵀQP). These comparisons replace the printed identity (3.187) for the best sum-of-roots constant.'
+source = 'elman2014finite, §3.5.2, (3.185)–(3.189)'
+deps = ["definition_3_27", "stokesMatrixForms"]
+
+[[node]]
+id = 'theorem_3_29'
+kind = 'theorem'
+desc = 'For shape-regular planar approximation with uniform stabilization and the ideal Loewner bound 0≤C≤Q, the gauged full-Dirichlet stabilized Schur quotient lies in [d²,2]. For positive-measure Γ_N it lies in [d_N²,3] on every nonzero pressure. Use d=δ/√2 and d_N=δ_N/√2 if δ is from Definition 3.27, or define d² as the best Schur Rayleigh lower bound. The printed formula uses δ² with the earlier normalization and excludes only the all-ones vector.'
+source = 'elman2014finite, Theorem 3.29, (3.190)–(3.191)'
+deps = ["stabilizedSchurRayleigh", "stokesDivergenceEnergyBounds"]
+
+[[node]]
+id = 'remark_3_30'
+kind = 'theorem'
+desc = 'For 3D shape-regular quasi-uniform tetrahedra or bricks with uniform ideal stabilization, the gauged bound has upper constant 2 for all-Dirichlet. The generic pointwise divergence estimate gives upper constant 4 with natural boundary, so the printed 3 needs an additional bound ‖div v‖²≤2‖∇v‖² or a sharper argument for the stated families.'
+source = 'elman2014finite, Remark 3.30'
+deps = ["theorem_3_29"]
+
+[[node]]
+id = 'remark_3_31'
+kind = 'theorem'
+desc = 'For the specified uniform-square enclosed Q₁–P₀ discretization, the checkerboard mode gives a second zero eigenvalue of the unstabilized scaled Schur complement. Keep the reported O(h) behavior of low positive modes and outflow experiments as numerical observations pending an analytic estimate for the specified families.'
+source = 'elman2014finite, Remark 3.31'
+deps = ["q1p0CheckerboardSpectrum", "stokesWeightedSingularValues"]
+
+[[node]]
+id = 'constitutiveStokesForms'
+kind = 'theorem'
+desc = 'With constant viscosity μ>0, strain ε=(∇u+(∇u)ᵀ)/2 and stress σ=2με−pI, show div σ=μ(Δu+∇div u)−∇p. For div u=0 this gives the strong Stokes momentum equation, with the natural traction σn. With finite Lamé parameter λ and div u+p/λ=0, eliminate p to obtain σ=2με+λ(div u)I. A conservative force is absorbed by shifting pressure when traction data allow it.'
+source = 'elman2014finite, Chapter 3 discussion following §3.5'
+
+[[node]]
+id = 'pipePoiseuille'
+kind = 'theorem'
+desc = 'In a circular pipe, constant viscosity and constant axial pressure gradient give an axisymmetric purely axial velocity proportional to R²−r² and zero wall velocity. Verify the steady Stokes equations with the two-dimensional radial transverse Laplacian.'
+source = 'elman2014finite, Chapter 3 discussion following §3.5'
+
+[[node]]
+id = 'mixedKernelCoercivity'
+kind = 'theorem'
+desc = 'Define the discrete divergence-free space Zʰ=ker b. State the more general Brezzi result using coercivity of a restricted to Zʰ and the pressure inf-sup condition. For the nonsymmetric block system (A,G;B,0), express the separate trial and test inf-sup hypotheses and the required invertibility of the velocity operator restricted between their kernel spaces.'
+source = 'elman2014finite, Chapter 3 discussion following §3.5'
+deps = ["stokesMixedForms", "discretePressureKernel"]
+
+[[node]]
+id = 'hpMixedStokesStability'
+kind = 'theorem'
+desc = 'Define hp-uniform stability as a positive discrete velocity–pressure inf-sup bound independent of both cell size and polynomial degree. Plan the cited Q_k–P_{−(k−1)} result for k≥2 on the mesh classes for which the cited supporting result holds, using discontinuous total-degree pressure and a fixed pressure gauge.'
+source = 'elman2014finite, Chapter 3 discussion following §3.5'
+deps = ["continuousStokesInfSup"]

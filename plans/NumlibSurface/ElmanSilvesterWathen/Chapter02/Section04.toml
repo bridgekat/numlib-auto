@@ -1,0 +1,84 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+desc = '''
+Lanczos and exact-arithmetic MINRES for real symmetric systems. Use Lanczos (Numlib.Krylov.Lanczos), Krylov.CG residual/Lanczos identities, Krylov.IsMinResidualIterate, the Givens/QR backbone and Krylov.Singular. Distinguish an exact residual-zero stop from a zero Lanczos or QR pivot on a singular inconsistent system.
+'''
+
+[[node]]
+id = 'poissonLanczos'
+kind = 'definition'
+desc = '''
+From v₀=0 and unit v₁, use δ_j=⟨Av_j,v_j⟩ and γ_{j+1}v_{j+1}=Av_j−δ_jv_j−γ_j v_{j−1}; normalize until Lanczos breakdown. Either sign for γ is admissible, positive for Algorithm 2.4 and negative for matching CG residuals.
+'''
+source = 'elman2014finite, §2.4, (2.30)'
+
+[[node]]
+id = 'poissonLanczos_tridiagonalization'
+kind = 'theorem'
+desc = '''
+Before breakdown the v_j are an orthonormal basis of K_k(A,v₁). For V_k of these columns and T_k=tridiag(γ_j,δ_j,γ_{j+1}), AV_k=V_kT_k+γ_{k+1}v_{k+1}e_kᵀ and V_kᵀAV_k=T_k. δ_j>0 and T_k SPD when A is SPD. Use Lanczos.apply_vec and apply_sum.
+'''
+deps = ["poissonLanczos", "poissonKrylovSubspace"]
+source = 'elman2014finite, §2.4, (2.31)–(2.32) and Problem 2.10'
+
+[[node]]
+id = 'cg_lanczos_normalizedResiduals'
+kind = 'theorem'
+desc = '''
+Before termination, columns of unnormalized CG residuals obey the tridiagonal recurrence S_k; rescaling by Δ=diag(‖r_j‖₂) gives Δ S_k Δ⁻¹ and a final subdiagonal −√β_{k−1}/α_{k−1}. With negative off-diagonals the normalized residuals are the Lanczos vectors started at r₀/‖r₀‖₂. Reuse CG.residual_succ_eq_three_term, arnoldi_vec_eq (adjust signs), lanczos_alpha_succ_eq and lanczos_beta_eq.
+'''
+deps = ["poissonLanczos_tridiagonalization", "algorithm_2_1"]
+source = 'elman2014finite, §2.4, (2.33)–(2.34)'
+
+[[node]]
+id = 'cg_lanczos_recovery'
+kind = 'theorem'
+desc = '''
+For SPD A and available Lanczos basis started at r₀/‖r₀‖₂, CG u_k=u₀+V_k y with T_k y=‖r₀‖₂e₁. The residual is −γ_{k+1} y_k v_{k+1} and has norm |γ_{k+1} y_k|, including a zero terminal Lanczos remainder.
+'''
+deps = ["theorem_2_2", "poissonLanczos_tridiagonalization"]
+source = 'elman2014finite, §2.4, (2.35)–(2.38)'
+
+[[node]]
+id = 'poissonMinResIterate'
+kind = 'definition'
+desc = '''
+Define MINRES by u_k∈u₀+K_k(A,r₀) and minimal Euclidean residual over r₀+span{Ar₀,…,A^k r₀}. Reuse Krylov.IsMinResidualIterate. The residual always exists and is unique, while uniqueness of the iterate follows from injectivity on the search space.
+'''
+source = 'elman2014finite, §2.4, (2.39)'
+
+[[node]]
+id = 'minres_lanczos_leastSquares'
+kind = 'theorem'
+desc = '''
+For a symmetric A and available Lanczos columns, minimizing the original residual for u=u₀+V_k y is equivalent to minimizing ‖‖r₀‖₂e₁−T̂_k y‖₂, with T̂_k equal to T_k with final row γ_{k+1}e_kᵀ. Handle a vanishing final Lanczos remainder in the reduced least-squares problem. One Givens rotation extends the previous QR factorization by one column.
+'''
+deps = ["poissonMinResIterate", "poissonLanczos_tridiagonalization"]
+source = 'elman2014finite, §2.4, (2.40)'
+
+[[node]]
+id = 'algorithm_2_4'
+kind = 'definition'
+desc = '''
+Encode the source short recurrence for v,δ,γ, Givens c,s, band entries α₀…α₃, w, u and η (including η←−s_{j+1}η) from r₀, w₀=w₁=v₀=0, c₀=c₁=1 and s₀=s₁=0. Normalize each new Lanczos vector only once and use γ₀=0 or omit the previous-vector term at the first step. Specify behavior at zero initial residual and zero Lanczos/QR pivots.
+'''
+deps = ["poissonLanczos", "minres_lanczos_leastSquares"]
+source = 'elman2014finite, Algorithm 2.4'
+
+[[node]]
+id = 'minres_shortRecurrence_correct_stagnation'
+kind = 'theorem'
+desc = '''
+On live symmetric MINRES steps with nonzero QR pivot, the Givens recurrence realizes (2.39) and |η| is the residual norm. If α₀=0, c_{j+1}=0 and u_j=u_{j−1}; when c_{j+1}≠0 and the Galerkin iterate is defined, recover the CG iterate by the stated correction u_j−s_{j+1}η w_{j+1}/c_{j+1} with η taken at the algorithm point specified in the source. Relate stagnation to singular projected T_j; CG recurrence breakdown at a first such step. Search Krylov.Relations and existing Givens implementations before adding a recurrence bridge.
+'''
+deps = ["algorithm_2_4", "poissonMinResIterate"]
+source = 'elman2014finite, §2.4, paragraphs after Algorithm 2.4'
+
+[[node]]
+id = 'minres_poisson_intervalBound'
+kind = 'theorem'
+desc = '''
+For symmetric A and eigenvalues in [a,b], ‖r_k‖₂≤‖r₀‖₂ inf_{p∈Π_k,p(0)=1} sup_{t∈[a,b]}|p(t)|. The inclusion allows 0∈[a,b]; the ratio form needs r₀≠0. Reuse Krylov.IsMinResidualIterate.norm_residual_le_norm_aeval and self-adjoint polynomial bounds.
+'''
+deps = ["poissonMinResIterate", "poissonIterationPolynomials"]
+source = 'elman2014finite, §2.4, (2.41)'

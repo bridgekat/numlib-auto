@@ -1,0 +1,120 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+desc = '''
+Reuse Mathlib Analysis.InnerProductSpace.LaxMilgram and Numlib/Variational/LaxMilgram.lean, Numlib/Variational/Galerkin.lean and Numlib/Analysis/Sobolev/Boundary/{Trace,Divergence,Kernel}.lean plus the Chapter 1 Poincaré/trace interfaces. The new bridge packages a bounded wind form and its Green identity on H¹, with a closed trace-zero test space and an affine trial lift. Start with Lipschitz domains and enough wind/trace regularity for the boundary integral.
+'''
+
+[[node]]
+id = "IsCoercive"
+kind = "definition"
+source = '''
+elman2014finite, Definition 6.1
+'''
+desc = '''
+On a real Hilbert space V a is coercive iff ∃γ>0, ∀u, γ‖u‖²≤a(u,u). Wrap the backbone coercivity predicate.
+'''
+
+[[node]]
+id = "IsContinuousBilinear"
+kind = "definition"
+source = '''
+elman2014finite, Definition 6.2
+'''
+desc = '''
+For a real bilinear form, ∃Γ>0, ∀u v, a(u,v)≤Γ‖u‖‖v‖. Applying also to −u gives the equivalent absolute-value bound.
+'''
+
+[[node]]
+id = "IsContinuousLoad"
+kind = "definition"
+source = '''
+elman2014finite, §6.2 after Definition 6.2
+'''
+desc = '''
+A linear load ℓ is continuous iff ∃Λ≥0, ∀v, ℓ(v)≤Λ‖v‖, equivalently the same with |ℓ(v)|.
+'''
+
+[[node]]
+id = "convectionForm"
+kind = "definition"
+source = '''
+elman2014finite, (6.12)–(6.13)
+'''
+desc = '''
+Define c(u,v)=∫Ω(w·∇u)v and a(u,v)=ε(∇u,∇v)+c(u,v), with w essentially bounded.
+'''
+
+[[node]]
+id = "convectionForm_symm"
+kind = "theorem"
+source = '''
+elman2014finite, (6.14) and following paragraph
+'''
+desc = '''
+For divergence-free wind and u,v in the homogeneous Dirichlet trace space, h(u,v)=c(u,v)+c(v,u)=∫Γ_N uv(w·n). Thus c is skew for full Dirichlet data and h(u,u)≥0 if w·n≥0 on Γ_N. Use Sobolev Green via smooth approximation.
+'''
+deps = ["convectionForm"]
+
+[[node]]
+id = "convectionDiffusionLoad"
+kind = "definition"
+source = '''
+elman2014finite, (6.15)
+'''
+desc = '''
+ℓ(v)=(f,v)+ε⟨g_N,tr v⟩Γ_N for f∈L²(Ω), g_N∈L²(Γ_N). The diffusion factor accompanies normal derivative data.
+'''
+
+[[node]]
+id = "IsWeakConvectionDiffusionSolution"
+kind = "definition"
+source = '''
+elman2014finite, (6.11), (6.16)
+'''
+desc = '''
+u belongs to the affine H¹ trial space with trace g_D on Γ_D and satisfies a(u,v)=ℓ(v) for all v with trace zero on Γ_D.
+'''
+deps = ["convectionForm", "convectionDiffusionLoad", "convectionDiffusionOperator"]
+
+[[node]]
+id = "convectionDiffusion_coercive"
+kind = "theorem"
+source = '''
+elman2014finite, (6.17)
+'''
+desc = '''
+If Γ_D gives Poincaré, ε>0, div w=0 and w·n≥0 a.e. on Γ_N, a(v,v)≥ε‖∇v‖² on the trace-zero space, with equality for full Dirichlet.
+'''
+deps = ["convectionForm_symm", "IsCoercive"]
+
+[[node]]
+id = "convectionDiffusion_continuous"
+kind = "theorem"
+source = '''
+elman2014finite, (6.18)–(6.19)
+'''
+desc = '''
+Bound |c(u,v)|≤‖w‖∞‖∇u‖‖v‖ and |a(u,v)|≤Γ_w‖∇u‖‖∇v‖ for v with zero Dirichlet trace and Poincaré constant L, where Γ_w=ε+L‖w‖∞.
+'''
+deps = ["convectionForm", "IsContinuousBilinear"]
+
+[[node]]
+id = "convectionDiffusionLoad_continuous"
+kind = "theorem"
+source = '''
+elman2014finite, (6.20)
+'''
+desc = '''
+With trace and gradient-norm equivalence, |ℓ(v)|≤CΩ(‖f‖+ε C∂Ω ‖g_N‖Γ_N)‖∇v‖ for homogeneous trace test v.
+'''
+deps = ["convectionDiffusionLoad", "IsContinuousLoad"]
+
+[[node]]
+id = "existsUnique_weakConvectionDiffusionSolution"
+kind = "theorem"
+source = '''
+elman2014finite, §6.2, Lax–Milgram and concluding assertion
+'''
+desc = '''
+A bounded coercive real Hilbert-space form with continuous load has a unique weak solution. The printed proof takes Γ_D of positive surface measure and g_D=0, so the homogeneous trace space has inner product (∇u,∇v). For nonzero g_D, subtract an admissible lift before solving.
+'''
+deps = ["IsWeakConvectionDiffusionSolution", "convectionDiffusion_coercive", "convectionDiffusion_continuous", "convectionDiffusionLoad_continuous"]

@@ -1,0 +1,177 @@
+namespace = "ElmanSilvesterWathen.Chapter11"
+desc = '''
+Chapter 11 opening and §11.1. Reuse the Chapter 10 strong momentum and advection-diffusion
+equations, ramp, vorticity and dimensionless scales. The printed vertical vector j is used
+for both gravitational and buoyancy directions. For the scaling derivation take downward
+gravity −g j with g>0 and upward unit j, then absorb the temperature-independent gravity
+term into pressure. The chapter's quiescent temperature is a zero nondimensional deviation,
+so the corresponding dimensional temperature starts at T₀. Use a classical chain rule
+for scaling and Numlib Sobolev traces and Green's theorem for the diagnostics. Printed
+benchmark transition times, critical values and periodic branches are observational or cited.
+'''
+
+[[node]]
+id = 'equation_11_1'
+kind = 'definition'
+source = 'elman2014finite, equation (11.1)'
+desc = '''Dimensional body-force density as printed: ρf=ρ₀(1−β(T−T₀))g j_g, with constant β and downward unit j_g. Use j_g=−j with j upward when passing to (11.10).'''
+
+[[node]]
+id = 'equation_11_2'
+kind = 'definition'
+source = 'elman2014finite, equation (11.2)'
+desc = '''Dimensional momentum: ρ₀(u_t+(u·∇)u)−μΔu+∇p=ρ₀(1−β(T−T₀))g j_g, with μ,ρ₀>0 and density frozen in inertia.'''
+deps = ["equation_11_1"]
+
+[[node]]
+id = 'equation_11_3'
+kind = 'definition'
+source = 'elman2014finite, equation (11.3)'
+desc = '''Incompressibility div u=0.'''
+
+[[node]]
+id = 'equation_11_4'
+kind = 'definition'
+source = 'elman2014finite, equation (11.4)'
+desc = '''Temperature transport T_t+u·∇T−εΔT=0 with constant thermal diffusivity ε>0.'''
+
+[[node]]
+id = 'equation_11_5'
+kind = 'definition'
+source = 'elman2014finite, equation (11.5)'
+desc = '''Quiescent u(x,0)=0 and zero initial temperature variable on closure Ω. Read the temperature zero as deviation from T₀ for compatibility with the dimensionless ramp, or impose T₀=0 in the dimensional formula.'''
+
+[[node]]
+id = 'equation_11_6'
+kind = 'definition'
+source = 'elman2014finite, equation (11.6)'
+desc = '''For ΔT=T_hot−T_cold>0 and T₀=(T_hot+T_cold)/2, set θ=(T−T₀)/ΔT. This gives θ=+½ and −½ at the respective target wall temperatures.'''
+
+[[node]]
+id = 'equation_11_7'
+kind = 'theorem'
+source = 'elman2014finite, equation (11.7)'
+desc = '''Under x=dξ, s=Ut/d, u=Uu*, positive d,U,ε, and (11.6), the scaled temperature satisfies θ_s+u*·∇ξθ−℘⁻¹Δξθ=0, where ℘=Ud/ε.'''
+deps = ["equation_11_4", "equation_11_6"]
+
+[[node]]
+id = 'equation_11_8'
+kind = 'definition'
+source = 'elman2014finite, equation (11.8)'
+desc = '''At t∈(0,τ], prescribe θ=+½(1−e⁻¹⁰ᵗ) on the hot wall, θ=−½(1−e⁻¹⁰ᵗ) on the cold wall, and ∂ₙθ=0 on insulated faces. The ramp starts at zero.'''
+
+[[node]]
+id = 'prandtlNumber'
+kind = 'definition'
+source = 'elman2014finite, Chapter 11 opening, before (11.9)'
+desc = '''Pr=ν/ε with ν=μ/ρ₀ and ν,ε>0.'''
+
+[[node]]
+id = 'equation_11_9'
+kind = 'definition'
+source = 'elman2014finite, equation (11.9)'
+desc = '''Ra=gβΔT d³/(νε) for positive parameter scales, ΔT=T_hot−T_cold and d the wall separation.'''
+
+[[node]]
+id = 'grashofNumber'
+kind = 'definition'
+source = 'elman2014finite, Chapter 11 opening, footnote 1'
+desc = '''Gr=Ra/Pr for Pr>0, equivalently gβΔT d³/ν².'''
+deps = ["prandtlNumber", "equation_11_9"]
+
+[[node]]
+id = 'buoyancyVelocity'
+kind = 'definition'
+source = 'elman2014finite, Chapter 11 opening, between (11.9) and (11.10)'
+desc = '''Positive characteristic speed U=√(gβΔT d) for positive g,β,ΔT,d. Then ℘=Ud/ε and ℛ=Ud/ν.'''
+deps = ["equation_11_9"]
+
+[[node]]
+id = 'peclet_reynolds_of_rayleigh_prandtl'
+kind = 'theorem'
+source = 'elman2014finite, Chapter 11 opening, after (11.9)'
+desc = '''With positive input parameters the scaling gives ℘=√(Ra Pr) and ℛ=√(Ra/Pr). This Peclet convention uses the full length d and no factor of two.'''
+deps = ["buoyancyVelocity", "prandtlNumber", "equation_11_9"]
+
+[[node]]
+id = 'equation_11_13'
+kind = 'definition'
+source = 'elman2014finite, equation (11.13)'
+desc = '''Dimensionless coefficients ν*=√(Pr/Ra)=1/ℛ and ε*=1/√(Pr Ra)=1/℘ for positive Ra and Pr.'''
+deps = ["peclet_reynolds_of_rayleigh_prandtl"]
+
+[[node]]
+id = 'equation_11_10'
+kind = 'theorem'
+source = 'elman2014finite, equation (11.10)'
+desc = '''Nondimensional Boussinesq momentum u*_s+(u*·∇)u*−ν*Δu*+∇p*=θ j with j upward. Derive from (11.2) with j_g=−j, p*=p/(ρ₀U²)+(gd/U²)(j·ξ), and the scales above. Keeping the same oriented vector in (11.2) and (11.10) would instead leave −θj after subtracting hydrostatic pressure.'''
+deps = ["equation_11_2", "equation_11_6", "buoyancyVelocity", "equation_11_13"]
+
+[[node]]
+id = 'equation_11_11'
+kind = 'theorem'
+source = 'elman2014finite, equation (11.11)'
+desc = '''Under the same scaling, incompressibility is divξ u*=0.'''
+deps = ["equation_11_3", "buoyancyVelocity"]
+
+[[node]]
+id = 'equation_11_12'
+kind = 'theorem'
+source = 'elman2014finite, equation (11.12)'
+desc = '''The temperature equation is θ_s+u*·∇θ−ε*Δθ=0, i.e. (11.7) with ε*=1/℘.'''
+deps = ["equation_11_7", "equation_11_13"]
+
+[[node]]
+id = 'rectangularCavity'
+kind = 'definition'
+source = 'elman2014finite, §11.1, opening paragraph'
+desc = '''Cavity Ω=(0,L)×(0,H) for L,H>0. Partition its faces into hot, cold and insulated parts and impose zero velocity trace on all faces.'''
+
+[[node]]
+id = 'cavity_mean_vorticity_zero'
+kind = 'theorem'
+source = 'elman2014finite, §11.1, before (11.14)'
+desc = '''For planar H¹ velocity with zero cavity wall trace the signed integral ∫Ωω=0 by Green–Stokes.'''
+deps = ["rectangularCavity"]
+
+[[node]]
+id = 'equation_11_14'
+kind = 'definition'
+source = 'elman2014finite, equation (11.14)'
+desc = '''For cavity area 𝒜=LH>0 define average vorticity ω̄Ω=√[(∫Ωω²)/(2𝒜)] and average velocity ūΩ=√[(∫Ωu·u)/(2𝒜)] with the printed factor 2 in both.'''
+deps = ["rectangularCavity"]
+
+[[node]]
+id = 'cavity_conductive_state'
+kind = 'theorem'
+source = 'elman2014finite, Chapter 11 opening, after (11.13)'
+desc = '''For vertically heated no-slip cavity with bottom hot and top cold, the linear steady temperature θ(y)=½−y/H, u=0, and a pressure with ∂ᵧp=θ solve the limit boundary problem at every positive Ra and Pr. For a horizontally heated cavity θ(x) is the unique harmonic mixed-BC profile if u=0; its nonzero horizontal gradient makes θj nonconservative, excluding zero velocity for any regular steady solution.'''
+deps = ["equation_11_10", "equation_11_12", "rectangularCavity"]
+
+[[node]]
+id = 'cavity_small_buoyancy_energy'
+kind = 'theorem'
+source = 'elman2014finite, Chapter 11 opening, stability discussion after (11.13)'
+desc = '''For a regular steady state (U,Θ) with fixed wall data, let v,η be homogeneous perturbations. Test the difference equations by v and η. For some weight a>0, assume the dissipation ν*‖∇v‖²+aε*‖∇η‖² dominates |((v·∇)U,v)|+|(ηj,v)|+a|(v·∇Θ,η)| by a positive multiple of ‖v‖²+a‖η‖². This gives exponential stability for fixed boundary data and asymptotic return under a compatible ramp with decaying lift residual and a uniform dissipation margin. Establish concrete small-Ra sufficient bounds with Poincaré, Young and bounds on the steady gradients. General steady-state existence and precise critical Rayleigh numbers require additional theory.'''
+deps = ["cavity_conductive_state"]
+
+[[node]]
+id = 'example_11_1_1'
+kind = 'definition'
+source = 'elman2014finite, Example 11.1.1'
+desc = '''Rayleigh–Bénard reference: Ω=(0,8)×(0,1), bottom hot, top cold, vertical faces insulated, no-slip velocity, zero initial nondimensional fields, Pr=7.1 and Ra=15000.'''
+deps = ["rectangularCavity", "equation_11_8"]
+
+[[node]]
+id = 'example_11_1_2'
+kind = 'definition'
+source = 'elman2014finite, Example 11.1.2'
+desc = '''Thin laterally heated reference: Ω=(0,4)×(0,1), hot and cold vertical faces, horizontal faces insulated, no slip, zero initial fields, Pr=0.015 and Ra=3000, hence Gr=200000.'''
+deps = ["rectangularCavity", "equation_11_8", "grashofNumber"]
+
+[[node]]
+id = 'example_11_1_3'
+kind = 'definition'
+source = 'elman2014finite, Example 11.1.3'
+desc = '''Tall laterally heated reference: Ω=(0,1)×(0,8), hot and cold vertical faces, horizontal faces insulated, no slip, zero initial fields, Pr=0.71 and Ra=340000. Use the numerical Pr given in the prose.'''
+deps = ["rectangularCavity", "equation_11_8"]

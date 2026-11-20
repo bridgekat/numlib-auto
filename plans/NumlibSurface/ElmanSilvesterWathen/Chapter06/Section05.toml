@@ -1,0 +1,191 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+desc = '''
+Reuse SesqForm.gramMatrix and IsGalerkinSolution.iff_gramMatrix_mulVec, Matrix.symmTridiagonalToeplitz_mulVec_sineVec and Matrix.orthonormal_sineVec. Numlib/FiniteDifference/Stencil.lean provides stencil vocabulary and Numlib/Variational/AdvectionDiffusion.lean provides the interval oscillation prototype. Add tensor-product Q₁ assembly and mode splitting via index transposition. The second subsection fixes the unit square, zero source, vertical unit wind, a uniform grid and a common constant on both characteristic sides. Express oscillation through the alternating characteristic mode, or explicit alternating signs about zero for the boundary data in Theorem 6.16.
+'''
+
+[[node]]
+id = "convectionDiffusionMatrix"
+kind = "definition"
+source = '''
+elman2014finite, (6.67)–(6.69)
+'''
+desc = '''
+For a discrete basis φ, F_ij=a(φ_j,φ_i)=εA_ij+N_ij with A the stiffness matrix and N_ij=(w·∇φ_j,φ_i). Eliminate prescribed boundary DOFs via f_i=ℓ(φ_i)−∑boundary u_j a(φ_j,φ_i). Use εg_N as in (6.15), where (6.67) omits ε.
+'''
+deps = ["IsConvectionDiffusionGalerkin"]
+
+[[node]]
+id = "convectionDiffusionMatrix_symmPart"
+kind = "theorem"
+source = '''
+elman2014finite, (6.70) and following paragraph
+'''
+desc = '''
+For divergence-free wind H=N+Nᵀ with H_ij=∫Γ_N φ_jφ_i w·n. Hence xᵀFx=εxᵀAx+½xᵀHx for homogeneous trial vectors. H=0 for full Dirichlet and H is positive semidefinite for nonnegative Neumann flux.
+'''
+deps = ["convectionDiffusionMatrix", "convectionForm_symm"]
+
+[[node]]
+id = "streamlineDiffusionMatrix"
+kind = "definition"
+source = '''
+elman2014finite, (6.71)
+'''
+desc = '''
+For P₁/Q₁, F_sd=εA+N+S, with S_ij=∑T δ_T(w·∇φ_j,w·∇φ_i)_T. Include stabilized source and both stiffness and stabilization parts of the boundary lift in the right-hand side.
+'''
+deps = ["convectionDiffusionMatrix", "streamlineDiffusionForm"]
+
+[[node]]
+id = "streamlineDiffusionMatrix_stabilization_posSemidef"
+kind = "theorem"
+source = '''
+elman2014finite, §6.5 following (6.71)
+'''
+desc = '''
+For δ_T≥0, S is symmetric positive semidefinite and xᵀSx is the weighted sum of squared streamline derivatives.
+'''
+deps = ["streamlineDiffusionMatrix"]
+
+[[node]]
+id = "convectionDiffusionMolecule"
+kind = "definition"
+source = '''
+elman2014finite, §6.5.1, (6.72), Figures 6.15–6.16
+'''
+desc = '''
+For a constant wind and uniform P₁ triangulation (fixed diagonal orientation) or uniform Q₁ square grid, define the diffusion, convection and SD stencil entries by local assembly. With horizontal-line ordering and boundary elimination, the constant-coefficient interior matrix is block tridiagonal with tridiagonal blocks F₂,F₁,F₃.
+'''
+deps = ["streamlineDiffusionMatrix"]
+
+[[node]]
+id = "proposition_6_12"
+kind = "theorem"
+source = '''
+elman2014finite, Proposition 6.12
+'''
+desc = '''
+For k≥2, T=tridiag(α₂,α₁,α₂) of order k−1, and j=1,…,k−1, the normalized sine vector v_j(p)=√(2/k)sin(jpπ/k) satisfies Tv_j=(α₁+2α₂cos(jπ/k))v_j.
+'''
+deps = ["convectionDiffusionMolecule"]
+
+[[node]]
+id = "proposition_6_13"
+kind = "theorem"
+source = '''
+elman2014finite, Proposition 6.13, (6.73)–(6.75)
+'''
+desc = '''
+If the tridiagonal blocks F₁,F₂,F₃ in (6.72) are each symmetric Toeplitz, blockwise orthogonal sine transform 𝒱 and permutation P swapping spatial and modal indices give Pᵀ𝒱ᵀF𝒱P=diag(T̂_i), T̂_i=tridiag(θ_i,λ_i,σ_i). Here θ_i, λ_i, σ_i are the sine eigenvalues of F₂,F₁,F₃ respectively. Transform the load by Pᵀ𝒱ᵀ.
+'''
+deps = ["proposition_6_12"]
+
+[[node]]
+id = "verticalModeRoots"
+kind = "definition"
+source = '''
+elman2014finite, (6.76)–(6.77), (6.81)–(6.82), (6.84)–(6.85)
+'''
+desc = '''
+For mode i, solve σ_i μ²+λ_i μ+θ_i=0 by the quadratic formula when σ_i≠0. Derive the Galerkin and SD roots from the vertical-wind stencil with c_i=cos(iπ/k), Pe_h=h/(2ε). Treat σ_i=0 by the first-order recurrence.
+'''
+deps = ["proposition_6_13"]
+
+[[node]]
+id = "verticalModeBoundaryFunctions"
+kind = "definition"
+source = '''
+elman2014finite, (6.79)–(6.80)
+'''
+desc = '''
+For distinct roots with μ₁^k≠μ₂^k, define G₁(i,m)=(μ₁^m−μ₂^m)/(μ₁^k−μ₂^k), G₂(i,m)=1−μ₁^m−(1−μ₁^k)G₁(i,m), and F₁,F₂,F₃ as the normalized sine transforms of the top, constant side and bottom values.
+'''
+deps = ["verticalModeRoots"]
+
+[[node]]
+id = "lemma_6_14"
+kind = "theorem"
+source = '''
+elman2014finite, Lemma 6.14, (6.78)–(6.80)
+'''
+desc = '''
+For the unit square boundary setup and the nondegenerate characteristic formulas, y_im=F₃(i)+(F₁(i)−F₃(i))G₁(i,m)+(F₂(i)−F₃(i))G₂(i,m) solves the transformed recurrence with its boundary values. If a leading coefficient vanishes derive the limit or separate recurrence.
+'''
+deps = ["verticalModeBoundaryFunctions"]
+
+[[node]]
+id = "lemma_6_15"
+kind = "theorem"
+source = '''
+elman2014finite, Lemma 6.15, (6.83)
+'''
+desc = '''
+For any Pe_h>0 and 2k/3<i≤k−1, the Q₁ Galerkin roots have 0<μ₁<1 and μ₂<0 with |μ₁/μ₂|<1. For 1≤m≤k, G₁ alternates about zero and G₂ about 1−μ₁^m. More generally the sign criterion is Pe_h>φ_i=(1+2c_i)/(2+c_i).
+'''
+deps = ["verticalModeBoundaryFunctions"]
+
+[[node]]
+id = "theorem_6_16"
+kind = "theorem"
+source = '''
+elman2014finite, Theorem 6.16
+'''
+desc = '''
+For Pe_h>1 on the unit square in Lemma 6.15, there are Dirichlet data producing alternating nodal values in the vertical direction. Choose top interior nodes 1 and all other boundary nodes 0; the first interior vertical line has a sum of same-parity G₁ terms with positive weights for odd i and zero weights for even i.
+'''
+deps = ["lemma_6_14", "lemma_6_15"]
+
+[[node]]
+id = "lemma_6_17"
+kind = "theorem"
+source = '''
+elman2014finite, Lemma 6.17, (6.86)
+'''
+desc = '''
+For the same problem, SD and Pe_h>1, set δ_i^c=(h/2)(1−φ_i/Pe_h). If δ>δ_i^c, the roots contain no negative root and G₁,G₂ have no alternating characteristic component.
+'''
+deps = ["verticalModeBoundaryFunctions"]
+
+[[node]]
+id = "streamlineDiffusionCriticalBounds"
+kind = "theorem"
+source = '''
+elman2014finite, (6.87)
+'''
+desc = '''
+For every interior sine index, δ_lower=(h/2)(1−1/Pe_h)<δ_i^c<δ_upper=(h/2)(1+1/Pe_h). The endpoints are approached by i=1 or i=k−1 as k grows in normalized δ/h with fixed Pe_h.
+'''
+deps = ["lemma_6_17"]
+
+[[node]]
+id = "theorem_6_18"
+kind = "theorem"
+source = '''
+elman2014finite, Theorem 6.18
+'''
+desc = '''
+In the unit-square vertical, zero-source, common-side Dirichlet setting, if δ≥δ_upper=h/2+ε then the Q₁ SD solution has no alternating vertical characteristic modes. State absence of the negative-root oscillations analyzed in the section. Arbitrary horizontal superposition of smooth modes does not give pointwise monotonicity for arbitrary boundary profiles.
+'''
+deps = ["lemma_6_14", "lemma_6_17", "streamlineDiffusionCriticalBounds"]
+
+[[node]]
+id = "scaledConvectionMatrix_norm_le"
+kind = "theorem"
+source = '''
+elman2014finite, Problem 6.11
+'''
+desc = '''
+For SPD stiffness A on homogeneous trials, |vᵀNu|≤‖w‖∞L (uᵀAu)^(1/2)(vᵀAv)^(1/2). Thus the Euclidean operator norm of A⁻¹ᐟ² N A⁻¹ᐟ² is at most ‖w‖∞L.
+'''
+deps = ["convectionDiffusionMatrix"]
+
+[[node]]
+id = "diffusionConvectionTensorStencil"
+kind = "theorem"
+source = '''
+elman2014finite, Figures 6.15–6.16, (6.81), (6.84)
+'''
+desc = '''
+Derive constant-wind P₁ and Q₁ molecules by integrating local basis products. For uniform Q₁ use the one-dimensional assembled mass M, stiffness K, and convection C with convection entry ∫φ_i ∂φ_j. In y-line ordering F=ε(M⊗K+K⊗M)+w_x(M⊗C)+w_y(C⊗M), and for vertical unit wind F_sd adds δ(K⊗M). Extract all nine interior coefficients and the boundary lift. For P₁ use two affine triangle orientations and compare the differently scaled stencil against Figure 6.15.
+'''
+deps = ["convectionDiffusionMolecule", "streamlineDiffusionMatrix"]

@@ -1,0 +1,34 @@
+namespace = "EuclideanSpace"
+
+[[node]]
+id = "jacobian"
+
+[[node]]
+id = "fderiv_apply_eq_jacobian_mulVec"
+
+[[node]]
+id = "divergence"
+
+[[node]]
+id = "tensorDivergence"
+
+[[node]]
+id = "strain"
+
+[[node]]
+id = "trace_strain"
+
+[[node]]
+id = "tensorDivergence_strain"
+kind = "theorem"
+desc = 'For a twice continuously differentiable field the row divergence of strain equals one half of the sum of the vector Laplacian and the gradient of divergence. Use symmetry of the second derivative.'
+deps = ["tensorDivergence", "strain", "divergence"]
+
+[[node]]
+id = "curl"
+
+[[node]]
+id = "transportDeriv_self_eq_gradient_sub_cross_curl"
+
+[[node]]
+id = "divergence_gradient"

@@ -1,0 +1,255 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+desc = '''
+Reuse Numlib/Stationary/{Splitting,Block,Sweep,ConsistentlyOrdered}.lean, Numlib/Preconditioner/ILU.lean and Numlib/Analysis/Normed/Algebra/SpectralRadius.lean. Use Chapter 6 tensor-product Q₁ assembly and the sine transform before taking a complex tridiagonal Toeplitz spectrum. The asymptotic argument needs a generalized PDE spectral-approximation bridge. Numlib/Analysis/PDE/Elliptic/Spectral.lean handles symmetric compact solution operators. Constant wind is similar to a symmetric shifted Laplacian, while the general weak multiplication problem needs compact approximation for nonsymmetric operators.
+'''
+
+[[node]]
+id = "leftRightPreconditionedSystems"
+kind = "definition"
+source = '''
+elman2014finite, (7.15)
+'''
+desc = '''
+For invertible M, specify M⁻¹Fu=M⁻¹f and FM⁻¹y=f with y=Mu. Show system equivalence, similarity of the two coefficient matrices via M, and preservation of the original residual by right preconditioning. The left residual is M⁻¹r.
+'''
+
+[[node]]
+id = "stationarySplittingStep"
+kind = "definition"
+source = '''
+elman2014finite, (7.16)–(7.17)
+'''
+desc = '''
+For F=M−R with M invertible, define u⁺=M⁻¹(Ru+f)=u+M⁻¹(f−Fu). Error propagates by T=M⁻¹R and residual by I−FM⁻¹. Interpret as Richardson on the left-preconditioned system.
+'''
+
+[[node]]
+id = "blockSplittings"
+kind = "definition"
+source = '''
+elman2014finite, §7.2.1, Figure 7.1
+'''
+desc = '''
+Define F=D−L−U by an ordered partition of DOFs into points or lines. Use M=D, D−L, or D/ω−L for block Jacobi, Gauss–Seidel or SOR, with invertible diagonal blocks and ω≠0. On the uniform square use horizontal lines and lexicographic ordering.
+'''
+deps = ["stationarySplittingStep"]
+
+[[node]]
+id = "stationarySpectralRadius"
+kind = "theorem"
+source = '''
+elman2014finite, (7.18) and preceding discussion
+'''
+desc = '''
+In finite dimensions convergence for every initial error is equivalent to ρ(T)<1, and lim_{s→∞}‖T^s‖^(1/s)=ρ(T) for a matrix operator norm. Track that an individual starting error may see a smaller active spectral radius.
+'''
+deps = ["stationarySplittingStep"]
+
+[[node]]
+id = "blockGaussSeidel_spectralRadius_eq_sq"
+kind = "theorem"
+source = '''
+elman2014finite, (7.19)
+'''
+desc = '''
+For the consistently ordered block-tridiagonal line splitting with invertible D, ρ((D−L)⁻¹U)=ρ(D⁻¹R)² with R=L+U. Prove consistent ordering by scaling successive line blocks, or lift the backbone spectral argument to block order.
+'''
+deps = ["blockSplittings", "stationarySpectralRadius"]
+
+[[node]]
+id = "verticalQ1JacobiEigenvalues"
+kind = "theorem"
+source = '''
+elman2014finite, (7.20)–(7.21)
+'''
+desc = '''
+Unit-square Q₁ Galerkin, uniform h=1/k, w=(0,1), full Dirichlet and Pe=h/(2ε). Scale by ε/3 so D has blocks tridiag(−1,8,−1). In sine mode j, D_j=(8−2c_j)I. The two off-diagonals of R_j are 1±2Pe+2(1±Pe/2)c_j. Eigenvalues of D⁻¹R are 2c_m sqrt_C((1−4Pe²)+4(1−Pe²)c_j+(4−Pe²)c_j²)/(8−2c_j), where c_s=cos(sπ/k). Use complex square roots and include a zero off-diagonal via nilpotence.
+'''
+deps = ["blockSplittings"]
+
+[[node]]
+id = "theorem_7_4"
+kind = "theorem"
+source = '''
+elman2014finite, Theorem 7.4
+'''
+desc = '''
+Under the stencil setting (7.20) with 0<Pe≤1, ρ(D⁻¹R)≤√(1−Pe²) for Pe≤√(78/101), and ≤√(23(3−Pe²))/15 for √(78/101)<Pe≤1. Bound |σ(c)| for c∈[−1,1] using the endpoint values and interior critical point.
+'''
+deps = ["verticalQ1JacobiEigenvalues"]
+
+[[node]]
+id = "verticalJacobi_asymptoticUpper"
+kind = "theorem"
+source = '''
+elman2014finite, (7.22)
+'''
+desc = '''
+For fixed ε>0 and h=1/k→0 in the vertical Q₁ model, ρ(D⁻¹R)≤√(1−(2π²+(1/(2ε))²)h²)+o(h²). Use the discrete maxima c_j,c_m≤cos(π/k) and expand.
+'''
+deps = ["verticalQ1JacobiEigenvalues"]
+
+[[node]]
+id = "splittingEigenvalueTransform"
+kind = "theorem"
+source = '''
+elman2014finite, (7.23)–(7.25)
+'''
+desc = '''
+For F=M−R, the nonzero eigenvalues λ of M⁻¹R correspond to eigenpairs of the discrete pencil F u=μ_h h²R u with μ_h=(1−λ)/(λh²), and λ=1/(1+μ_h h²) for 1+μ_h h²≠0.
+'''
+deps = ["stationarySplittingStep"]
+
+[[node]]
+id = "IsWeakMultiplication"
+kind = "definition"
+source = '''
+elman2014finite, (7.26)–(7.29), (7.33)–(7.34)
+'''
+desc = '''
+Model h²R by multiplication by r via h²⟨Ru,v⟩=(ru_h,v_h)+e_h(u_h,v_h), where the defect is small uniformly on H¹-bounded sets. Define the continuous homogeneous Dirichlet eigenproblem Lu=μru and weak form a(u,v)=μ(ru,v). Distinguish this consistency from convergence of selected eigenvalues.
+'''
+deps = ["splittingEigenvalueTransform"]
+
+[[node]]
+id = "theorem_7_8"
+kind = "theorem"
+source = '''
+elman2014finite, Theorem 7.8, (7.33)–(7.34)
+'''
+desc = '''
+In the conforming dense, shape-regular mesh setting, with a coercive continuous form, compact H¹ to L² embedding, r bounded and an isolated least positive real continuous eigenvalue, prove convergence of the appropriate discrete eigenvalue branch via compact solution-operator approximation. Use |e_h(u_h,v_h)|≤η(h)(‖u_h‖₁²+‖v_h‖₁²+‖u_h‖₁+‖v_h‖₁), η(h)→0. The PDF prints equality, which with a bilinear e_h forces η(h)=0 on a nontrivial space by setting one input to zero. For a nonsymmetric problem identify the branch or impose the real-minimum spectral hypothesis explicitly.
+'''
+deps = ["IsWeakMultiplication"]
+
+[[node]]
+id = "theorem_7_5"
+kind = "theorem"
+source = '''
+elman2014finite, Theorem 7.5, (7.29)–(7.30)
+'''
+desc = '''
+In the weak multiplication setting with μ_h^(0)→μ^(0) for the least real pencil eigenvalues and eventually 0<λ_max=ρ(M⁻¹R)<1 attained by a real eigenvalue, ρ=1−μ^(0)h²+o(h²). Compare the two positive eigenvalue transforms at μ_h^(0) and at ρ.
+'''
+deps = ["splittingEigenvalueTransform", "theorem_7_8"]
+
+[[node]]
+id = "lemma_7_6"
+kind = "theorem"
+source = '''
+elman2014finite, Lemma 7.6
+'''
+desc = '''
+On (0,1)², ε>0, constant w=(w_x,w_y) and r>0, the Dirichlet eigenfunctions of Lu=μru are e^((w_x x+w_y y)/(2ε))sin(jπx)sin(mπy), j,m≥1, with μ_jm=(ε/r)[(j²+m²)π²+(w_x/(2ε))²+(w_y/(2ε))²]. Completeness and least eigenvalue μ_11 follow by conjugating to the Dirichlet Laplacian plus constant, using the sine-product basis.
+'''
+deps = ["IsWeakMultiplication"]
+
+[[node]]
+id = "lineSplitting_weakMultiplication"
+kind = "theorem"
+source = '''
+elman2014finite, (7.31)–(7.36)
+'''
+desc = '''
+For horizontal line Jacobi on the uniform unit square with constant wind, derive stencil (7.31) and (Ru)_ij=2εu_ij+O(h) for smooth u. For finite element u_h,v_h prove scaled nodal product h²⟨u,v⟩=(u_h,v_h)+e₁ with |e₁|≤Ch(‖u_h‖₁²+‖v_h‖₁²), and unscaled vertical forward/backward differences have Euclidean norm ≤C‖∇u_h‖₂. Use these for all six off-line terms to verify weak multiplication r=2ε, and use the corresponding uniform P₁ stencils for that case.
+'''
+deps = ["blockSplittings", "IsWeakMultiplication"]
+
+[[node]]
+id = "theorem_7_7"
+kind = "theorem"
+source = '''
+elman2014finite, Theorem 7.7
+'''
+desc = '''
+Under Lemma 7.6 for uniform Q₁ or consistently triangulated P₁ line splittings, let A=2π²+(w_x/(2ε))²+(w_y/(2ε))², with ε fixed and h→0. Then ρ(D⁻¹R)=1−Ah²/2+o(h²) and ρ((D−L)⁻¹U)=1−Ah²+o(h²). For Q₁ prove eventual positivity and the real dominant eigenvalue through the M-matrix splitting. For P₁, use the distinct spectral argument from Parter–Steuerwalt [182, Theorems 4.4 and 5.1] as noted in Remark 7.9. Galerkin coercivity alone gives neither Jacobi convergence nor a positive dominant eigenvalue.
+'''
+deps = ["theorem_7_5", "lemma_7_6", "lineSplitting_weakMultiplication", "blockGaussSeidel_spectralRadius_eq_sq"]
+
+[[node]]
+id = "fourDirectionalBlockSweep"
+kind = "definition"
+source = '''
+elman2014finite, (7.37)
+'''
+desc = '''
+A full sweep composes residual corrections with line Gauss–Seidel in order up, right, down, left. Conjugate the reordered matrices and triangular sweeps by the grid index permutations, specifying the direction of each permutation. The combined response is linear in the input residual and the error map is the ordered product.
+'''
+deps = ["blockSplittings", "stationarySplittingStep"]
+
+[[node]]
+id = "twoDirectionalILUSweep"
+kind = "definition"
+source = '''
+elman2014finite, (7.38)
+'''
+desc = '''
+Use invertible ILU(0) factors for the two grid orderings and apply their solves to the successive residuals in order up, right, mapping the second solve back to original coordinates. Reuse Matrix.IsILU0 and the same correction composition.
+'''
+deps = ["fourDirectionalBlockSweep"]
+
+[[node]]
+id = "remark_7_9"
+kind = "theorem"
+source = '''
+elman2014finite, Remark 7.9
+'''
+desc = '''
+For Q₁ under the fine-grid sign and irreducibility conditions, a regular splitting of the nonsingular M-matrix gives 0<ρ(D⁻¹R)<1 with ρ itself an eigenvalue via Perron–Frobenius. Record the separate argument required on P₁ grids.
+'''
+deps = ["blockSplittings"]
+
+[[node]]
+id = "remark_7_10"
+kind = "theorem"
+source = '''
+elman2014finite, Remark 7.10
+'''
+desc = '''
+The abstract spectral-radius expansion applies on general domains and winds when its splitting and eigenvalue convergence hypotheses hold. The constant-wind square hypotheses supply the explicit principal eigenvalue and resulting coefficient.
+'''
+deps = ["theorem_7_5", "theorem_7_7"]
+
+[[node]]
+id = "stationaryResidualPolynomials"
+kind = "theorem"
+source = '''
+elman2014finite, Problem 7.6
+'''
+desc = '''
+The two residual representations are r_k=(I−FM⁻¹)^k r₀ and M⁻¹r_k=(I−M⁻¹F)^k M⁻¹r₀. Both use p_k(z)=(1−z)^k with p_k(0)=1. In Krylov residual minimization the two norms differ and the minimizing polynomials can differ.
+'''
+deps = ["leftRightPreconditionedSystems", "stationarySplittingStep"]
+
+[[node]]
+id = "verticalSDJacobi_spectralRadius_bound"
+kind = "theorem"
+source = '''
+elman2014finite, Problem 7.7
+'''
+desc = '''
+For the uniform unit-square Q₁ SD stencil with vertical unit wind and full Dirichlet data, use the sine-reduced off-line coefficients θ_i,σ_i and diagonal λ_i from the SD stencil (6.84). The spectral radius is max_{i,m} 2 |cos(mπ/k)| √|θ_iσ_i|/|λ_i|. Bounding cosines by 1 yields the continuous-mode upper bound on c∈[−1,1].
+'''
+deps = ["verticalQ1JacobiEigenvalues"]
+
+[[node]]
+id = "preconditionedSpectrum_disk"
+kind = "theorem"
+source = '''
+elman2014finite, §7.2.2 before (7.18)
+'''
+desc = '''
+For F=M−R with M invertible, spec(FM⁻¹)=1−spec(RM⁻¹)=1−spec(M⁻¹R), so it lies in the disk centered at 1 of radius ρ(M⁻¹R). For radius below 1, p_k(z)=(1−z)^k gives the associated asymptotic spectral minimax bound for diagonalizable preconditioned GMRES, using the Chapter 7 GMRES polynomial argument.
+'''
+deps = ["leftRightPreconditionedSystems", "stationarySpectralRadius", "gmresAsymptoticFactor"]
+
+[[node]]
+id = "lineGridOrderings"
+kind = "definition"
+source = '''
+elman2014finite, §7.2.1 and Figures 7.1, 7.3
+'''
+desc = '''
+Define natural, reversed and line red-black permutations for horizontal slices. The red-black order places one parity of line indices first and preserves the ordering within each color. Reuse the same index equivalence for both rows and columns.
+'''
+deps = ["blockSplittings"]

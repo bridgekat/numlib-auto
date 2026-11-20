@@ -26,6 +26,7 @@ import Numlib.Analysis.Calculus.CurvilinearLaplacian
 import Numlib.Analysis.Calculus.Deriv.Slope
 import Numlib.Analysis.Calculus.DerivativeTest
 import Numlib.Analysis.Calculus.DerivativeTest.Laplacian
+import Numlib.Analysis.Calculus.EuclideanVectorField
 import Numlib.Analysis.Calculus.Gradient
 import Numlib.Analysis.Calculus.HermiteGenocchi
 import Numlib.Analysis.Calculus.HermiteInterpolation
@@ -52,6 +53,7 @@ import Numlib.Analysis.Calculus.SegmentAverage
 import Numlib.Analysis.Calculus.SpaceTime
 import Numlib.Analysis.Calculus.Taylor
 import Numlib.Analysis.Calculus.TaylorSegment
+import Numlib.Analysis.Calculus.Transport
 import Numlib.Analysis.Complex.ContourIntegral
 import Numlib.Analysis.Complex.JordanContours
 import Numlib.Analysis.Complex.Harmonic

@@ -1,0 +1,195 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+desc = '''
+Use the affine-shifted Galerkin Céa interface and Chapter 1 P₁/Q₁ interpolation, rectangle shape regularity, residual local correction, and bubble test estimates. Numlib/Variational/Galerkin.lean already provides the abstract seminorm estimates. For nonhomogeneous data require conforming boundary representation or include its error explicitly. For Theorem 6.6 the printed proof uses δ≈h, which holds uniformly only away from h=2ε. Cover the remaining range using ε≥h/4 to control the convection term directly, or document any required strengthening. Check the residual estimator against the exact printed (6.65) and the conventional diffusion-scaled oscillation term.
+'''
+
+[[node]]
+id = "convectionDiffusionGalerkin_orthogonal"
+kind = "theorem"
+source = '''
+elman2014finite, (6.46)–(6.47)
+'''
+desc = '''
+For weak u and conforming Galerkin u_h with common essential data, a(u−u_h,w_h)=0 for all w_h∈S₀^h. Thus a(e,e)=a(e,u−v_h) for every v_h∈S_E^h.
+'''
+deps = ["IsConvectionDiffusionGalerkin", "IsWeakConvectionDiffusionSolution"]
+
+[[node]]
+id = "theorem_6_3"
+kind = "theorem"
+source = '''
+elman2014finite, Theorem 6.3
+'''
+desc = '''
+For the common-trace weak and Galerkin solutions under (6.17)–(6.19), ‖∇(u−u_h)‖≤(Γ_w/ε) inf_{v_h∈S_E^h}‖∇(u−v_h)‖.
+'''
+deps = ["convectionDiffusionGalerkin_orthogonal", "convectionDiffusion_coercive", "convectionDiffusion_continuous"]
+
+[[node]]
+id = "theorem_6_4"
+kind = "theorem"
+source = '''
+elman2014finite, Theorem 6.4, (6.48)–(6.49)
+'''
+desc = '''
+For u∈H² and shape-regular triangular P₁ or rectangular Q₁, with the interpolant in S_E^h, ‖∇(u−u_h)‖≤max(C₀,C₁)(1+h‖w‖∞/ε)h‖D²u‖. Before interpolation bound by ‖∇(u−v_h)‖+(‖w‖∞/ε)‖u−v_h‖.
+'''
+deps = ["convectionDiffusionGalerkin_orthogonal", "convectionDiffusion_coercive"]
+
+[[node]]
+id = "remark_6_5"
+kind = "theorem"
+source = '''
+elman2014finite, Remark 6.5
+'''
+desc = '''
+For h‖w‖∞/ε≤1 and solutions with uniformly bounded H² seminorm, (6.48) yields uniform O(h) gradient error. For (6.7), ∂yyu contains ε⁻²exp((y−1)/ε) and its L² norm grows on cells containing a strip of layer width comparable to ε and nonzero tangential extent.
+'''
+deps = ["theorem_6_4"]
+
+[[node]]
+id = "uniformStreamlineDiffusionParameter"
+kind = "definition"
+source = '''
+elman2014finite, (6.50)
+'''
+desc = '''
+For unit wind and uniform cells set δ=max(0,(h/2)(1−1/Pe_h)), with Pe_h=h/(2ε).
+'''
+deps = ["streamlineDiffusionParameter"]
+
+[[node]]
+id = "streamlineDiffusion_orthogonal"
+kind = "theorem"
+source = '''
+elman2014finite, (6.52)–(6.55)
+'''
+desc = '''
+For u∈H² solving the PDE a.e., the residual-weighted SD formulation is consistent, a_sd(u,v_h)=ℓ_sd(v_h), and hence a_sd(u−u_h,v_h)=0.
+'''
+deps = ["uniformStreamlineDiffusionParameter", "streamlineDiffusionForm"]
+
+[[node]]
+id = "theorem_6_6"
+kind = "theorem"
+source = '''
+elman2014finite, Theorem 6.6, (6.51), proof (6.52)–(6.58)
+'''
+desc = '''
+For constant unit wind, full Dirichlet data, a uniform P₁ or Q₁ grid, u∈H² with exact discrete trace interpolation and h>2ε>0, the SD solution with (6.50) satisfies ‖u−u_h‖_sd≤C h^(3/2) ‖D²u‖, with C independent of ε and h. Use SD orthogonality, split into interpolation and discrete errors, apply broken consistency and integration by parts. Use δ≈h only for h≥4ε.
+'''
+deps = ["streamlineDiffusion_orthogonal", "uniformStreamlineDiffusionParameter", "streamlineDiffusion_coercive"]
+
+[[node]]
+id = "remark_6_7"
+kind = "theorem"
+source = '''
+elman2014finite, Remark 6.7, (6.59)
+'''
+desc = '''
+Theorem 6.6 bounds √δ ‖w·∇(u−u_h)‖ by C h^(3/2)‖D²u‖. An unweighted uniform O(h) streamline estimate from this argument requires δ≥c h for some fixed c>0.
+'''
+deps = ["theorem_6_6"]
+
+[[node]]
+id = "remark_6_8"
+kind = "theorem"
+source = '''
+elman2014finite, Remark 6.8
+'''
+desc = '''
+For normalized wind, in the convection range with δ comparable to h, the Galerkin gradient estimate scales as Pe_h h, and the SD streamline and crosswind estimates as h and Pe_h^(1/2)h, respectively, all multiplied by ‖D²u‖.
+'''
+deps = ["theorem_6_4", "remark_6_7"]
+
+[[node]]
+id = "shishkinTransition"
+kind = "definition"
+source = '''
+elman2014finite, §6.4.1, Figure 6.11 and Table 6.3
+'''
+desc = '''
+For the exponential layer in Example 6.1.1 take y*=1−2ε log n in the interior of the square, and uniform n by n/2 subgrids on each side of the transition. Define the reported global gradient errors for Galerkin and SD.
+'''
+
+[[node]]
+id = "elementResidual"
+kind = "definition"
+source = '''
+elman2014finite, (6.60)–(6.62)
+'''
+desc = '''
+Set R_T=(f+εΔ_Tu_h−w·∇u_h)|T, reducing to f−w·∇u_h for P₁/Q₁. Let R_T⁰ be its cell mean. Define R_E* as half the interior outward-flux jump, zero on Γ_D, and ∂ₙu_h−g_N on Γ_N for the residual assembled with a minus sign. Check the printed negative Neumann branch against the chosen outward-normal convention and (6.11).
+'''
+
+[[node]]
+id = "convectionDiffusion_residualIdentity"
+kind = "theorem"
+source = '''
+elman2014finite, (6.60)–(6.62)
+'''
+desc = '''
+For any homogeneous trace test v, a(u−u_h,v)=ℓ(v)−a(u_h,v)=∑T[(R_T,v)_T−ε∑_{E⊂∂T}(R_E*,v)_E]. The interior jump occurs twice with weight 1/2. Include nonzero Neumann data through the residual branch.
+'''
+deps = ["elementResidual"]
+
+[[node]]
+id = "localConvectionDiffusionEstimator"
+kind = "definition"
+source = '''
+elman2014finite, (6.63)–(6.64)
+'''
+desc = '''
+On the Chapter 1 correction space Q_T of interior and admissible edge bubbles, let e_T solve ε(∇e_T,∇v)_T=(R_T⁰,v)_T−ε∑E(R_E*,v)_E for all v∈Q_T. Then η_T=‖∇e_T‖_T. Define aggregate η=(∑η_T²)^(1/2) and effectivity η/‖∇(u−u_h)‖ when nonzero.
+'''
+deps = ["elementResidual"]
+
+[[node]]
+id = "theorem_6_9"
+kind = "theorem"
+source = '''
+elman2014finite, Theorem 6.9, (6.65), Problem 6.8
+'''
+desc = '''
+For shape-regular rectangular Q₁ meshes, the printed reliability bound for Galerkin or SD with (6.44) is ‖∇e‖≤C(β*)[∑η_T²+∑(h_T‖w‖_T/ε)²‖R_T−R_T⁰‖_T²]^(1/2). Retain the verified printed formula in source metadata and establish the diffusion-scaled oscillation term h_T/ε using the Chapter 1 interpolation and residual identity. Track SD residual consistency and any additional stabilization assumptions separately.
+'''
+deps = ["convectionDiffusion_residualIdentity", "localConvectionDiffusionEstimator"]
+wrong = '''
+The PDF includes the factor ‖w‖_T in (6.65). At zero wind it discards oscillation entirely. A nonzero L² load orthogonal to all cell constants and the discrete test space gives u_h=0 and η_T=0 on every cell, while the exact Dirichlet Poisson solution is nonzero.
+'''
+
+[[node]]
+id = "remark_6_10"
+kind = "theorem"
+source = '''
+elman2014finite, Remark 6.10
+'''
+desc = '''
+R_T−R_T⁰ vanishes for piecewise constant f and w on affine P₁ cells. For rectangular Q₁, ∇u_h may vary within a cell, so also require w·∇u_h to be cellwise constant. A smooth R_T has oscillation bounded by a local mean-zero Poincaré estimate.
+'''
+deps = ["elementResidual"]
+wrong = '''
+The PDF claims cellwise constant f and w suffice in the surrounding rectangular Q₁ setting. For u_h(x,y)=xy and w=(1,0) a cell residual with f=0 equals −y.
+'''
+
+[[node]]
+id = "proposition_6_11"
+kind = "theorem"
+source = '''
+elman2014finite, Proposition 6.11, (6.66)
+'''
+desc = '''
+Assume ‖w‖∞=1, shape-regular rectangular Q₁ and a Galerkin or SD solution. On the central cell T and its edge-neighbor patch ω_T, η_T≤C(β_{ω_T})[‖∇e‖_{ω_T}+∑_{K⊂ω_T}(h_K/ε)‖w·∇e‖_K+∑_{K⊂ω_T}(h_K/ε)‖R_K−R_K⁰‖_K], with C independent of ε.
+'''
+deps = ["convectionDiffusion_residualIdentity", "localConvectionDiffusionEstimator"]
+
+[[node]]
+id = "theorem_6_9_corrected"
+kind = "theorem"
+source = '''
+elman2014finite, Theorem 6.9, corrected (6.65)
+'''
+desc = '''
+Restore h_T/ε as the weight on the cell oscillation norm. Apply the residual identity to e minus its quasi-interpolant. In the SD case use the residual term of (6.41) and the bound δ_T|w_T|≤h_T/2, controlling representative versus actual cell wind as needed. Require a common essential trace or include an explicit boundary approximation term.
+'''
+deps = ["convectionDiffusion_residualIdentity", "localConvectionDiffusionEstimator"]

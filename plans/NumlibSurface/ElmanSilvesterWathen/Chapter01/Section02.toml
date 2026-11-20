@@ -1,0 +1,46 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+desc = 'Use Numlib.Analysis.Sobolev.Space, WeakDeriv, Boundary.Trace, Boundary.Divergence and Boundary.PolygonTrace. The affine trace fiber may be empty, so require an H¹ lift whenever existence is asserted. Dirichlet and Neumann portions partition the boundary up to surface-null sets.'
+
+[[node]]
+id = 'isClassicalPoissonSolution'
+kind = 'definition'
+desc = 'Define pointwise solutions with u∈C²(Ω)∩C⁰(Ω̄) for Dirichlet data, plus the normal derivative regularity needed on a Neumann or Robin portion.'
+source = 'elman2014finite, §1.2, (1.1)–(1.2)'
+
+[[node]]
+id = 'greenPoisson'
+kind = 'theorem'
+desc = 'From div(v∇u)=∇v·∇u+vΔu and the divergence theorem, obtain ∫Ω v(−Δu)=∫Ω∇v·∇u−∫∂Ω v∂ₙu for smooth data, then extend tests by H¹ density and trace.'
+source = 'elman2014finite, §1.2, (1.8)–(1.9)'
+
+[[node]]
+id = 'weakDerivativeL2'
+kind = 'definition'
+desc = 'Use Lp with p=2 over restricted volume. A weak partial derivative gᵢ∈L² satisfies ∫gᵢφ=−∫u∂ᵢφ for all smooth compactly supported φ. Define H¹ as L² with these partials in L².'
+source = 'elman2014finite, §1.2, (1.10)–(1.12)'
+
+[[node]]
+id = 'poissonEssentialTraceSpaces'
+kind = 'definition'
+desc = 'Define H_E¹={u∈H¹ : tr_D u=g_D} and H_E₀¹=ker tr_D. Nonempty H_E¹ is an affine translate of H_E₀¹. The natural condition is ∂ₙu=g_N on Γ_N.'
+source = 'elman2014finite, §1.2, (1.13)–(1.16)'
+
+[[node]]
+id = 'isWeakPoissonSolution'
+kind = 'definition'
+desc = 'For f∈L²(Ω), g_N∈L²(Γ_N) and an admissible trace g_D, require u∈H_E¹ and ∫∇u·∇v=∫fv+∫Γ_N g_N tr v for all v∈H_E₀¹.'
+source = 'elman2014finite, §1.2, (1.17)'
+deps = ["poissonEssentialTraceSpaces"]
+
+[[node]]
+id = 'weakPoissonOfClassical'
+kind = 'theorem'
+desc = 'With regularity for Green’s identity and matching traces, a classical mixed-boundary solution is weak. The trace bound and Cauchy–Schwarz make the natural load continuous.'
+source = 'elman2014finite, §1.2, after (1.17)'
+deps = ["greenPoisson", "isWeakPoissonSolution"]
+
+[[node]]
+id = 'discontinuousLoadNoClassicalSolution'
+kind = 'theorem'
+desc = 'The step load f=1 for x>0 and f=0 for x<0 inside Ω□ cannot be the negative Laplacian of a C² function.'
+source = 'elman2014finite, §1.2, opening example'
