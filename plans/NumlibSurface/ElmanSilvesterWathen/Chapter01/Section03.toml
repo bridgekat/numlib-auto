@@ -111,10 +111,7 @@ source = 'elman2014finite, §1.3, (1.18)–(1.19)'
 
 [[node]]
 id = 'triangleLagrange_edgeUnisolvent'
-kind = 'theorem'
-desc = 'Discharge reference edge unisolvence for the concrete P1 and P2 triangles to specialize the essential trace interpolation theorem.'
-source = 'elman2014finite, §§1.3 and 1.3.1'
-deps = ['conformingTriangleP1', 'conformingTriangleP2']
+source = 'elman2014finite, §1.3.1, reference P₁ and P₂ edge unisolvence'
 
 [[node]]
 id = 'triangle_mem_essentialNodalSpace_iff'
@@ -151,7 +148,112 @@ source = 'elman2014finite, §1.3, closed essential edges and (1.18)'
 
 [[node]]
 id = 'triangleDirichletSpaces_of_edge_partition'
-kind = 'theorem'
-desc = '''Use the designated closed mesh edges to specify essential nodes, and restrict the measure trace to the prescribed Dirichlet part. Specialize the edge-unisolvence hypothesis to the concrete P₁ and P₂ elements and identify the resulting free space and affine trial lift in poissonDiscreteSpaces.'''
-source = 'elman2014finite, §1.3, (1.18)–(1.19)'
-deps = ['triangleLagrange_edgeUnisolvent', 'triangleFreeNodalSpace_le_traceKer', 'poissonDiscreteSpaces']
+source = 'elman2014finite, §1.3, (1.18)–(1.19), fitted closed exterior edges'
+
+[[node]]
+id = 'poissonP1_isEdgeUnisolvent'
+source = 'elman2014finite, §1.3.1, linear reference-edge unisolvence'
+
+[[node]]
+id = 'quadraticTriangleNode'
+source = 'elman2014finite, §1.3.1, the six reference P₂ nodes'
+
+[[node]]
+id = 'quadraticTriangleShape'
+source = 'elman2014finite, §1.3.1, the six reference P₂ shapes'
+
+[[node]]
+id = 'triangleP2VertexIndex'
+source = 'elman2014finite, §1.3.1, P₂ vertex-node indexing'
+
+[[node]]
+id = 'triangleP2MidpointIndex'
+source = 'elman2014finite, §1.3.1, P₂ side midpoint indexing'
+
+[[node]]
+id = 'quadraticTriangleNode_vertex'
+source = 'elman2014finite, §1.3.1, reference quadratic vertex locations'
+
+[[node]]
+id = 'quadraticTriangleNode_midpoint'
+source = 'elman2014finite, §1.3.1, reference quadratic side locations'
+
+[[node]]
+id = 'referenceTriangleP2Interp_on_edge'
+source = 'elman2014finite, §1.3.1, reference edge interpolation'
+
+[[node]]
+id = 'poissonP2_isEdgeUnisolvent'
+source = 'elman2014finite, §1.3.1, quadratic reference-edge unisolvence'
+
+[[node]]
+id = 'quadraticTriangleNode_mem_edge_iff'
+source = 'elman2014finite, §1.3.1, exactly three reference nodes on a side'
+
+[[node]]
+id = 'triangleP2PhysicalNode_vertex'
+source = 'elman2014finite, §1.3.1, affine image of a vertex node'
+
+[[node]]
+id = 'triangleP2PhysicalNode_midpoint'
+source = 'elman2014finite, §1.3.1, affine image of an edge node'
+
+[[node]]
+id = 'triangleP2PhysicalNode_mem_edge_iff'
+source = 'elman2014finite, §1.3.1, exactly three physical local edge nodes'
+
+[[node]]
+id = 'triangleP2LocalInterp_on_edge'
+source = 'elman2014finite, §1.3.1, physical quadratic edge interpolation'
+
+[[node]]
+id = 'triangleGlobalNode_mem_closedK_iff'
+source = 'elman2014finite, §1.3.1, identification of assembled and local nodes'
+
+[[node]]
+id = 'triangleP2GlobalNode_mem_edge_iff'
+source = 'elman2014finite, §1.3.1, exactly three physical global edge nodes'
+
+[[node]]
+id = 'triangleEssentialEdgeUnion'
+source = 'elman2014finite, §§1.3–1.4, closed fitted essential edges'
+
+[[node]]
+id = 'measurableSet_triangleEssentialEdgeUnion'
+source = 'elman2014finite, §§1.3–1.4, measurability of fitted essential edges'
+
+[[node]]
+id = 'triangleEssentialEdgeUnion_cover'
+source = 'elman2014finite, §§1.3–1.4, essential nodal cover'
+
+[[node]]
+id = 'triangleEssentialEdgeUnion_subset_frontier'
+source = 'elman2014finite, §§1.3–1.4, physical boundary of the essential edges'
+
+[[node]]
+id = 'triangleEssentialEdgeUnion_eq_zero_of_trace'
+source = 'elman2014finite, §§1.3–1.4, zero trace recovers endpoint and interior values'
+
+[[node]]
+id = 'TriangleDirichletEdgeSpaces'
+source = 'elman2014finite, (1.18)–(1.19), exact homogeneous, affine, and trace data'
+
+[[node]]
+id = 'triangleDirichletEdgeSpaces_of_edge_partition'
+source = 'elman2014finite, (1.18)–(1.19), generic edge-unisolvent fitted spaces'
+
+[[node]]
+id = 'triangleDirichletSpaces_of_edge_partition_measured'
+source = 'elman2014finite, (1.18)–(1.19), full arclength on designated edges'
+
+[[node]]
+id = 'triangleEssentialOpenEdgeUnion'
+source = 'elman2014finite, §§1.3–1.4, measured open part of the fitted sides'
+
+[[node]]
+id = 'triangleDirichletSpaces_of_open_edge_partition'
+source = 'elman2014finite, (1.18)–(1.19), same nodal prescription for open measured edges'
+
+[[node]]
+id = 'triangleP2EssentialLift_trace_of_quadratic_edges'
+source = 'elman2014finite, §1.4, exact P₂ trace for edgewise quadratic data'

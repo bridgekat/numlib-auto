@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module
 import Numlib.Analysis.Matrix.ToEuclideanLin
+import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
 import Numlib.Analysis.Sobolev.DenyLions
 import Numlib.Analysis.Sobolev.Triangulation
 import Numlib.FiniteElement.SimplexLagrange
@@ -52,7 +53,7 @@ interpolated trace on a Dirichlet part covered by mesh edges under edge unisolve
 * Global assembly on tetrahedral, quadrilateral and brick meshes is pending, as is
   invertibility of the bilinear map for admissible quadrilaterals.
 * The essential trace comparison assumes that the prescribed boundary part is measurable
-  and covered by whole mesh edges, and uses reference edge unisolvence.
+  and covered by whole mesh edges.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01
@@ -578,7 +579,7 @@ theorem tensor_element_dimensions :
 
 section GlobalTriangleNodes
 
-open EuclideanSpace MvPolynomial MeasureTheory TopologicalSpace
+open EuclideanSpace MvPolynomial MeasureTheory Set TopologicalSpace
 
 variable {Ω : Opens (FlowSpace 2)} (𝒯 : Triangulation Ω)
 
@@ -878,15 +879,46 @@ theorem globalNodalBasis_isPoissonPartitionOfUnity :
   filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx
   exact globalNodalBasis_partitionOfUnity E (subset_closure hx)
 
+/-- The reference linear triangle is unisolvent on each edge. -/
+theorem poissonP1_isEdgeUnisolvent :
+    IsEdgeUnisolvent referenceTriangleVertex baryCoord := by
+  intro a b _ v hv x hx
+  let P := referenceTriangleVertex a
+  let Q := referenceTriangleVertex b
+  change x ∈ segment ℝ P Q at hx
+  rw [segment_eq_image_lineMap] at hx
+  obtain ⟨t, _, rfl⟩ := hx
+  have ha : v P = 0 := hv a (left_mem_segment ℝ _ _)
+  have hb : v Q = 0 := hv b (right_mem_segment ℝ _ _)
+  have hshape (i : Fin 3) : baryCoord i (AffineMap.lineMap P Q t) =
+      (1 - t) * baryCoord i P + t * baryCoord i Q := by
+    rw [AffineMap.lineMap_apply_module]
+    fin_cases i <;> simp [baryCoord, PiLp.add_apply, PiLp.smul_apply]
+    ring
+  change Approximation.nodalInterp referenceTriangleVertex baryCoord v
+    (AffineMap.lineMap P Q t) = 0
+  calc
+    _ = (1 - t) * Approximation.nodalInterp referenceTriangleVertex baryCoord v P +
+        t * Approximation.nodalInterp referenceTriangleVertex baryCoord v Q := by
+      simp only [Approximation.nodalInterp_apply, Finset.mul_sum, ← Finset.sum_add_distrib,
+        hshape, smul_eq_mul]
+      exact Finset.sum_congr rfl fun _ _ => by ring
+    _ = 0 := by
+      rw [show _ = v P from isNodalBasis_baryCoord.nodalInterp_apply_node v a,
+        show _ = v Q from isNodalBasis_baryCoord.nodalInterp_apply_node v b, ha, hb]
+      ring
+
 open SimplexLagrange in
 private noncomputable def quadraticTriangleIndex :
     Fin (Fintype.card (P2Index 2)) ≃ P2Index 2 := (Fintype.equivFin _).symm
 
-private noncomputable def quadraticTriangleNode
+/-- The six vertex and edge-midpoint nodes of the reference quadratic triangle. -/
+noncomputable def quadraticTriangleNode
     (i : Fin (Fintype.card (SimplexLagrange.P2Index 2))) : FlowSpace 2 :=
   WithLp.toLp 2 (SimplexLagrange.p2Node (quadraticTriangleIndex i))
 
-private noncomputable def quadraticTriangleShape
+/-- The quadratic Lagrange shape attached to a reference triangle node. -/
+noncomputable def quadraticTriangleShape
     (i : Fin (Fintype.card (SimplexLagrange.P2Index 2))) (x : FlowSpace 2) : ℝ :=
   eval (fun j => x j) (SimplexLagrange.p2Shape (quadraticTriangleIndex i))
 
@@ -904,17 +936,24 @@ private theorem quadraticTriangleNode_mem i :
   apply mem_closure_referenceTriangle
   exact ⟨h 1, h 2, by have h0 := h 0; change 0 ≤ 1 - _ - _ at h0; linarith⟩
 
+/-- The index of a vertex in the six-node reference quadratic triangle. -/
+noncomputable def triangleP2VertexIndex (a : Fin 3) :
+    Fin (Fintype.card (SimplexLagrange.P2Index 2)) :=
+  quadraticTriangleIndex.symm (.inl a)
+
+/-- The vertex indices recover the actual vertices of the reference triangle. -/
+@[simp] theorem quadraticTriangleNode_vertex (a : Fin 3) :
+    quadraticTriangleNode (triangleP2VertexIndex a) = referenceTriangleVertex a := by
+  apply WithLp.ofLp_injective
+  change SimplexLagrange.p2Node (quadraticTriangleIndex (triangleP2VertexIndex a)) = _
+  rw [triangleP2VertexIndex, Equiv.apply_symm_apply]
+  exact p1Node_eq_referenceTriangleVertex a
+
 private theorem quadraticTriangle_vertex (𝒯 : Triangulation Ω) (T : 𝒯.elems)
     (v : FlowSpace 2 → ℝ) (a : Fin 3) :
     𝒯.localInterp quadraticTriangleNode quadraticTriangleShape T v (T.1 a) = v (T.1 a) := by
-  let i := quadraticTriangleIndex.symm (.inl a)
-  have hi : quadraticTriangleNode i = referenceTriangleVertex a := by
-    apply WithLp.ofLp_injective
-    change SimplexLagrange.p2Node (quadraticTriangleIndex i) = _
-    simp only [i, Equiv.apply_symm_apply]
-    exact p1Node_eq_referenceTriangleVertex a
-  have h := 𝒯.localInterp_apply_node _ _ quadraticTriangleNodal T v i
-  rwa [hi, 𝒯.affine_referenceTriangleVertex] at h
+  have h := 𝒯.localInterp_apply_node _ _ quadraticTriangleNodal T v (triangleP2VertexIndex a)
+  rwa [quadraticTriangleNode_vertex, 𝒯.affine_referenceTriangleVertex] at h
 
 private theorem baryCoord_reference_edge (a b : Fin 3) (hab : a ≠ b) (s : ℝ) (j : Fin 3) :
     baryCoord j (referenceTriangleVertex a + s •
@@ -930,21 +969,21 @@ private noncomputable def referenceEdge (a b : Fin 3) (hab : a ≠ b) :
     SimplexLagrange.Edge 2 :=
   ⟨{a, b}, Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, by simp [hab]⟩⟩
 
-private theorem quadraticTriangle_edge (𝒯 : Triangulation Ω) (T : 𝒯.elems)
-    (v : FlowSpace 2 → ℝ) (a b : Fin 3) (hab : a ≠ b) (s : ℝ) :
-    𝒯.localInterp quadraticTriangleNode quadraticTriangleShape T v
-      (T.1 a + s • (T.1 b - T.1 a)) =
-      (1 - s) * (2 * (1 - s) - 1) * v (T.1 a) +
-      s * (2 * s - 1) * v (T.1 b) +
-      4 * ((1 - s) * s) * v ((1 / 2 : ℝ) • (T.1 a + T.1 b)) := by
+/-- The restriction of the reference quadratic interpolant to a side is the
+one-dimensional quadratic interpolant through the endpoints and midpoint. -/
+theorem referenceTriangleP2Interp_on_edge (v : FlowSpace 2 → ℝ) (a b : Fin 3)
+    (hab : a ≠ b) (s : ℝ) :
+    nodalInterp quadraticTriangleNode quadraticTriangleShape v
+      (referenceTriangleVertex a + s • (referenceTriangleVertex b - referenceTriangleVertex a)) =
+      (1 - s) * (2 * (1 - s) - 1) * v (referenceTriangleVertex a) +
+      s * (2 * s - 1) * v (referenceTriangleVertex b) +
+      4 * ((1 - s) * s) * v ((1 / 2 : ℝ) • (referenceTriangleVertex a + referenceTriangleVertex b)) := by
   let y := referenceTriangleVertex a + s • (referenceTriangleVertex b - referenceTriangleVertex a)
-  have hy : (𝒯.linearPart T).symm (T.1 a + s • (T.1 b - T.1 a) - T.1 0) = y := by
-    rw [← 𝒯.affine_vertex_lineMap, 𝒯.affine_symm]
   let e := referenceEdge a b hab
   let f (j : SimplexLagrange.P2Index 2) :=
     eval (fun l => y l) (SimplexLagrange.p2Shape j) *
-      v (𝒯.linearPart T (WithLp.toLp 2 (SimplexLagrange.p2Node j)) + T.1 0)
-  rw [𝒯.localInterp_apply, hy]
+      v (WithLp.toLp 2 (SimplexLagrange.p2Node j))
+  rw [nodalInterp_apply]
   change ∑ j, f (quadraticTriangleIndex j) = _
   rw [Equiv.sum_comp]
   have hsub : ({.inl a, .inl b, .inr e} : Finset (SimplexLagrange.P2Index 2)) ⊆
@@ -954,21 +993,17 @@ private theorem quadraticTriangle_edge (𝒯 : Triangulation Ω) (T : 𝒯.elems
   · have hv (j : Fin 3) :
         WithLp.toLp 2 (SimplexLagrange.p1Node j) = referenceTriangleVertex j :=
       WithLp.ofLp_injective 2 (p1Node_eq_referenceTriangleVertex j)
-    have hm : 𝒯.linearPart T (WithLp.toLp 2 (SimplexLagrange.p2Node (.inr e))) + T.1 0 =
-        (1 / 2 : ℝ) • (T.1 a + T.1 b) := by
-      rw [SimplexLagrange.p2Node_edge_eq_midpoint e hab rfl,
-        WithLp.toLp_smul, WithLp.toLp_add, hv, hv, map_smul, map_add,
-        ← 𝒯.affine_referenceTriangleVertex T a, ← 𝒯.affine_referenceTriangleVertex T b]
-      module
     have he : e.val = {a, b} := rfl
     have hcoord (j : Fin 3) : eval (fun l => y l) (SimplexLagrange.bary j) =
         (if j = a then 1 - s else if j = b then s else 0) :=
       (eval_bary_eq_baryCoord j y).trans (baryCoord_reference_edge a b hab s j)
-    have hvertex (j : Fin 3) :
-        𝒯.linearPart T (WithLp.toLp 2 (SimplexLagrange.p2Node (.inl j))) + T.1 0 = T.1 j := by
-      change 𝒯.linearPart T (WithLp.toLp 2 (SimplexLagrange.p1Node j)) + T.1 0 = _
-      rw [hv, 𝒯.affine_referenceTriangleVertex]
-    simp [f, SimplexLagrange.p2Shape, hcoord, hab, Ne.symm hab, hm, he, hvertex, add_assoc]
+    have hm : WithLp.toLp 2 (SimplexLagrange.p2Node (.inr e)) =
+        (1 / 2 : ℝ) • (referenceTriangleVertex a + referenceTriangleVertex b) := by
+      rw [SimplexLagrange.p2Node_edge_eq_midpoint e hab rfl, WithLp.toLp_smul,
+        WithLp.toLp_add, hv, hv]
+    have hv' (j : Fin 3) : WithLp.toLp 2 (SimplexLagrange.p2Node (.inl j)) =
+        referenceTriangleVertex j := hv j
+    simp [f, SimplexLagrange.p2Shape, hcoord, hab, Ne.symm hab, hm, he, hv', add_assoc]
   · intro j _ hj
     have hzero : eval (fun l => y l) (SimplexLagrange.p2Shape j) = 0 := by
       rcases j with j | edge
@@ -993,6 +1028,107 @@ private theorem quadraticTriangle_edge (𝒯 : Triangulation Ω) (T : 𝒯.elems
         simp only [SimplexLagrange.p2Shape, map_mul, MvPolynomial.eval_C, map_prod]
         rw [Finset.prod_eq_zero hjin hz, mul_zero]
     exact mul_eq_zero.mpr (Or.inl hzero)
+
+/-- The index of the midpoint of a side in the six-node reference triangle. -/
+noncomputable def triangleP2MidpointIndex (a b : Fin 3) (hab : a ≠ b) :
+    Fin (Fintype.card (SimplexLagrange.P2Index 2)) :=
+  quadraticTriangleIndex.symm (.inr (referenceEdge a b hab))
+
+/-- A quadratic reference edge node is the midpoint of its two vertices. -/
+theorem quadraticTriangleNode_midpoint (a b : Fin 3) (hab : a ≠ b) :
+    quadraticTriangleNode (triangleP2MidpointIndex a b hab) =
+      (1 / 2 : ℝ) • (referenceTriangleVertex a + referenceTriangleVertex b) := by
+  unfold quadraticTriangleNode triangleP2MidpointIndex
+  rw [Equiv.apply_symm_apply, SimplexLagrange.p2Node_edge_eq_midpoint _ hab rfl,
+    WithLp.toLp_smul, WithLp.toLp_add, p1Node_eq_referenceTriangleVertex,
+    p1Node_eq_referenceTriangleVertex]
+
+/-- The reference quadratic triangle is unisolvent on each edge. -/
+theorem poissonP2_isEdgeUnisolvent : IsEdgeUnisolvent quadraticTriangleNode quadraticTriangleShape := by
+  intro a b hab v hv x hx
+  have ha := hv (triangleP2VertexIndex a) (by rw [quadraticTriangleNode_vertex]; exact left_mem_segment ℝ _ _)
+  have hb := hv (triangleP2VertexIndex b) (by rw [quadraticTriangleNode_vertex]; exact right_mem_segment ℝ _ _)
+  have hc := hv (triangleP2MidpointIndex a b hab) (by
+    rw [quadraticTriangleNode_midpoint]
+    simpa only [midpoint_eq_smul_add, invOf_eq_inv, one_div] using
+      midpoint_mem_segment (𝕜 := ℝ) (referenceTriangleVertex a) (referenceTriangleVertex b))
+  rw [quadraticTriangleNode_vertex] at ha hb
+  rw [quadraticTriangleNode_midpoint] at hc
+  rw [segment_eq_image'] at hx
+  obtain ⟨s, _, rfl⟩ := hx
+  rw [referenceTriangleP2Interp_on_edge v a b hab s, ha, hb, hc]
+  ring
+
+/-- The concrete conforming linear and quadratic triangle bases satisfy
+the reference edge hypothesis of the nodal trace interpolation theorem. -/
+theorem triangleLagrange_edgeUnisolvent :
+    IsEdgeUnisolvent referenceTriangleVertex baryCoord ∧
+      IsEdgeUnisolvent quadraticTriangleNode quadraticTriangleShape :=
+  ⟨poissonP1_isEdgeUnisolvent, poissonP2_isEdgeUnisolvent⟩
+
+/-- The nodes of the quadratic reference interpolant on a given edge are
+exactly its two endpoint nodes and its midpoint node. -/
+theorem quadraticTriangleNode_mem_edge_iff (a b : Fin 3) (hab : a ≠ b)
+    (i : Fin (Fintype.card (SimplexLagrange.P2Index 2))) :
+    quadraticTriangleNode i ∈ segment ℝ (referenceTriangleVertex a) (referenceTriangleVertex b) ↔
+      i = triangleP2VertexIndex a ∨ i = triangleP2VertexIndex b ∨
+        i = triangleP2MidpointIndex a b hab := by
+  classical
+  constructor
+  · intro hx
+    rw [segment_eq_image'] at hx
+    obtain ⟨t, _, ht⟩ := hx
+    have hf : SimplexLagrange.p2Node (quadraticTriangleIndex i) ∈
+        SimplexLagrange.referenceFace {a, b} := by
+      refine ⟨SimplexLagrange.p2Node_mem _, fun j hj => ?_⟩
+      have hja : j ≠ a := fun h => hj (by simp [h])
+      have hjb : j ≠ b := fun h => hj (by simp [h])
+      change eval (fun l => quadraticTriangleNode i l) (SimplexLagrange.bary j) = 0
+      rw [eval_bary_eq_baryCoord, ← ht, baryCoord_reference_edge a b hab t j]
+      simp [hja, hjb]
+    have hs := (SimplexLagrange.p2Node_mem_face_iff _ _).mp hf
+    cases he : quadraticTriangleIndex i with
+    | inl j =>
+        rw [he, SimplexLagrange.nodeSupport, Finset.singleton_subset_iff, Finset.mem_insert,
+          Finset.mem_singleton] at hs
+        rcases hs with rfl | rfl
+        · exact Or.inl (quadraticTriangleIndex.eq_symm_apply.mpr he)
+        · exact Or.inr (Or.inl (quadraticTriangleIndex.eq_symm_apply.mpr he))
+    | inr e =>
+        rw [he, SimplexLagrange.nodeSupport] at hs
+        have heq : e = referenceEdge a b hab := by
+          apply Subtype.ext
+          change e.val = {a, b}
+          exact Finset.eq_of_subset_of_card_le hs (by simp [e.card, hab])
+        rw [heq] at he
+        exact Or.inr (Or.inr (quadraticTriangleIndex.eq_symm_apply.mpr he))
+  · rintro (rfl | rfl | rfl)
+    · rw [quadraticTriangleNode_vertex]
+      exact left_mem_segment ℝ _ _
+    · rw [quadraticTriangleNode_vertex]
+      exact right_mem_segment ℝ _ _
+    · rw [quadraticTriangleNode_midpoint]
+      simpa only [midpoint_eq_smul_add, invOf_eq_inv, one_div] using
+        midpoint_mem_segment (𝕜 := ℝ) (referenceTriangleVertex a) (referenceTriangleVertex b)
+
+private theorem quadraticTriangle_edge (𝒯 : Triangulation Ω) (T : 𝒯.elems)
+    (v : FlowSpace 2 → ℝ) (a b : Fin 3) (hab : a ≠ b) (s : ℝ) :
+    𝒯.localInterp quadraticTriangleNode quadraticTriangleShape T v
+      (T.1 a + s • (T.1 b - T.1 a)) =
+      (1 - s) * (2 * (1 - s) - 1) * v (T.1 a) +
+      s * (2 * s - 1) * v (T.1 b) +
+      4 * ((1 - s) * s) * v ((1 / 2 : ℝ) • (T.1 a + T.1 b)) := by
+  let y := referenceTriangleVertex a + s • (referenceTriangleVertex b - referenceTriangleVertex a)
+  have hy : (𝒯.linearPart T).symm (T.1 a + s • (T.1 b - T.1 a) - T.1 0) = y := by
+    rw [← 𝒯.affine_vertex_lineMap, 𝒯.affine_symm]
+  rw [𝒯.localInterp_eq_nodalInterp_comp, hy,
+    referenceTriangleP2Interp_on_edge _ a b hab s]
+  have hm : 𝒯.linearPart T ((1 / 2 : ℝ) • (referenceTriangleVertex a + referenceTriangleVertex b)) +
+      T.1 0 = (1 / 2 : ℝ) • (T.1 a + T.1 b) := by
+    rw [map_smul, map_add, ← 𝒯.affine_referenceTriangleVertex T a,
+      ← 𝒯.affine_referenceTriangleVertex T b]
+    module
+  rw [𝒯.affine_referenceTriangleVertex, 𝒯.affine_referenceTriangleVertex, hm]
 
 /-- The quadratic nodal element is conforming. On a common edge the local interpolants
 are determined by the two shared endpoints and their shared midpoint. -/
@@ -1034,6 +1170,92 @@ noncomputable def conformingTriangleP2 (𝒯 : Triangulation Ω) :
     exact Equiv.sum_comp quadraticTriangleIndex (fun i =>
       eval (fun j => x j) (SimplexLagrange.p2Shape i) • eval (SimplexLagrange.p2Node i) q)
 
+
+/-- The two endpoint indices and the midpoint index identify the actual
+physical quadratic interpolation nodes on a mesh side. -/
+theorem triangleP2PhysicalNode_mem_edge_iff (𝒯 : Triangulation Ω) (T : 𝒯.elems)
+    (a b : Fin 3) (hab : a ≠ b) (i : Fin (Fintype.card (SimplexLagrange.P2Index 2))) :
+    trianglePhysicalNode 𝒯 (conformingTriangleP2 𝒯).node T i ∈ segment ℝ (T.val a) (T.val b) ↔
+      i = triangleP2VertexIndex a ∨ i = triangleP2VertexIndex b ∨
+        i = triangleP2MidpointIndex a b hab := by
+  rw [← quadraticTriangleNode_mem_edge_iff a b hab i]
+  change 𝒯.linearPart T (quadraticTriangleNode i) + T.val 0 ∈ segment ℝ (T.val a) (T.val b) ↔ _
+  rw [segment_eq_image', segment_eq_image']
+  constructor
+  · rintro ⟨s, hs, hx⟩
+    exact ⟨s, hs, (𝒯.linearPart T).injective
+      (add_right_cancel ((𝒯.affine_vertex_lineMap T a b s).trans hx))⟩
+  · rintro ⟨s, hs, hx⟩
+    exact ⟨s, hs, (𝒯.affine_vertex_lineMap T a b s).symm.trans
+      (congrArg (fun y => 𝒯.linearPart T y + T.val 0) hx)⟩
+
+/-- The vertex index of the reference $P_2$ element maps to the physical
+vertex, as does the corresponding $P_1$ index. -/
+theorem triangleP2PhysicalNode_vertex (𝒯 : Triangulation Ω) (T : 𝒯.elems) (a : Fin 3) :
+    trianglePhysicalNode 𝒯 (conformingTriangleP2 𝒯).node T (triangleP2VertexIndex a) = T.val a := by
+  change 𝒯.linearPart T (quadraticTriangleNode (triangleP2VertexIndex a)) + T.val 0 = _
+  rw [quadraticTriangleNode_vertex, 𝒯.affine_referenceTriangleVertex]
+
+/-- The physical $P_2$ side node is the geometric midpoint of that side. -/
+theorem triangleP2PhysicalNode_midpoint (𝒯 : Triangulation Ω) (T : 𝒯.elems)
+    (a b : Fin 3) (hab : a ≠ b) :
+    trianglePhysicalNode 𝒯 (conformingTriangleP2 𝒯).node T (triangleP2MidpointIndex a b hab) =
+      midpoint ℝ (T.val a) (T.val b) := by
+  change 𝒯.linearPart T (quadraticTriangleNode (triangleP2MidpointIndex a b hab)) + T.val 0 = _
+  rw [quadraticTriangleNode_midpoint, midpoint_eq_smul_add, invOf_eq_inv, one_div,
+    map_smul, map_add, ← 𝒯.affine_referenceTriangleVertex T a, ← 𝒯.affine_referenceTriangleVertex T b]
+  module
+
+/-- On each physical edge, the local $P_2$ interpolant uses exactly the data
+at the two endpoint nodes and their geometric midpoint. -/
+theorem triangleP2LocalInterp_on_edge (𝒯 : Triangulation Ω) (T : 𝒯.elems)
+    (g : FlowSpace 2 → ℝ) (a b : Fin 3) (hab : a ≠ b) (s : ℝ) :
+    𝒯.localInterp (conformingTriangleP2 𝒯).node (conformingTriangleP2 𝒯).shape T g
+      (T.val a + s • (T.val b - T.val a)) =
+      (1 - s) * (2 * (1 - s) - 1) * g (T.val a) +
+      s * (2 * s - 1) * g (T.val b) +
+      4 * ((1 - s) * s) * g (midpoint ℝ (T.val a) (T.val b)) := by
+  rw [midpoint_eq_smul_add, invOf_eq_inv]
+  have h := quadraticTriangle_edge 𝒯 T g a b hab s
+  rw [one_div] at h
+  exact h
+
+/-- A global node lying in a closed cell occurs among that cell's local nodes.
+The assembled basis would otherwise both vanish on the cell and take the value one at the node. -/
+theorem triangleGlobalNode_mem_closedK_iff (T : 𝒯.elems)
+    (j : TriangleGlobalNode 𝒯 E.node) :
+    j.val ∈ 𝒯.closedK T ↔ j ∈ Set.range (triangleGlobalNode 𝒯 E.node T) := by
+  classical
+  constructor
+  · intro hx
+    by_contra hn
+    have h0 := globalNodalBasis_eq_zero_on_cell E j T hn hx
+    have h1 : 𝒯.polySpaceRep 2 (globalNodalBasis E j) j.val = 1 := by
+      rw [globalNodalBasis_eval, ite_eq_left rfl]
+    exact zero_ne_one (h0.symm.trans h1)
+  · rintro ⟨a, rfl⟩
+    exact 𝒯.node_mem_closedK E.node E.node_mem T a
+
+/-- The global quadratic nodes on a mesh side are precisely the global
+identifications of its two endpoint nodes and its midpoint node. -/
+theorem triangleP2GlobalNode_mem_edge_iff (𝒯 : Triangulation Ω) (T : 𝒯.elems)
+    (a b : Fin 3) (hab : a ≠ b) (j : TriangleGlobalNode 𝒯 (conformingTriangleP2 𝒯).node) :
+    j.val ∈ segment ℝ (T.val a) (T.val b) ↔
+      j = triangleGlobalNode 𝒯 (conformingTriangleP2 𝒯).node T (triangleP2VertexIndex a) ∨
+      j = triangleGlobalNode 𝒯 (conformingTriangleP2 𝒯).node T (triangleP2VertexIndex b) ∨
+      j = triangleGlobalNode 𝒯 (conformingTriangleP2 𝒯).node T (triangleP2MidpointIndex a b hab) := by
+  constructor
+  · intro hx
+    obtain ⟨i, rfl⟩ := (triangleGlobalNode_mem_closedK_iff (conformingTriangleP2 𝒯) T j).mp
+      (𝒯.segment_subset_closedK T a b hx)
+    rcases (triangleP2PhysicalNode_mem_edge_iff 𝒯 T a b hab i).mp hx with rfl | rfl | rfl
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inr (Or.inr rfl)
+  · rintro (rfl | rfl | rfl)
+    · exact (triangleP2PhysicalNode_mem_edge_iff 𝒯 T a b hab _).mpr (Or.inl rfl)
+    · exact (triangleP2PhysicalNode_mem_edge_iff 𝒯 T a b hab _).mpr (Or.inr (Or.inl rfl))
+    · exact (triangleP2PhysicalNode_mem_edge_iff 𝒯 T a b hab _).mpr (Or.inr (Or.inr rfl))
 
 /-- Essential nodal constraints on a prescribed part of the boundary. -/
 noncomputable def triangleFreeNodalSpace (Γ : Set (FlowSpace 2)) : Submodule ℝ (𝒯.polySpace 2 k) where
@@ -1123,6 +1345,253 @@ theorem triangleFreeNodalSpace_le_traceKer {B : BoundaryData Ω} (tr : B.TraceFa
   apply Lp.eq_zero_iff_ae_eq_zero.mpr
   simpa only [Triangulation.globalInterp_zero] using
     globalNodalTraceInterpolation E tr hΓ hedge hunis (g := 0) w hw
+
+
+/-- The essential nodal set associated with designated whole edges of a triangle mesh.
+It includes the endpoints even when the measured boundary part omits them. -/
+def triangleEssentialEdgeUnion (𝒯 : Triangulation Ω)
+    (edges : Finset (𝒯.elems × Fin 3)) : Set (FlowSpace 2) :=
+  ⋃ e ∈ edges, segment ℝ (e.1.val e.2) (e.1.val (e.2 + 1))
+
+/-- A finite union of closed mesh edges is measurable. -/
+theorem measurableSet_triangleEssentialEdgeUnion (𝒯 : Triangulation Ω)
+    (edges : Finset (𝒯.elems × Fin 3)) : MeasurableSet (triangleEssentialEdgeUnion 𝒯 edges) :=
+  MeasurableSet.biUnion edges.countable_toSet fun _ _ => measurableSet_segment _ _
+
+/-- The designated closed edges give the nodal cover for the measured trace. -/
+theorem triangleEssentialEdgeUnion_cover (𝒯 : Triangulation Ω)
+    (edges : Finset (𝒯.elems × Fin 3)) :
+    ∀ x ∈ triangleEssentialEdgeUnion 𝒯 edges, ∃ (T : 𝒯.elems) (a b : Fin 3),
+      a ≠ b ∧ x ∈ segment ℝ (T.val a) (T.val b) ∧
+        segment ℝ (T.val a) (T.val b) ⊆ triangleEssentialEdgeUnion 𝒯 edges := by
+  intro x hx
+  obtain ⟨⟨T, a⟩, he, hx⟩ := Set.mem_iUnion₂.mp hx
+  exact ⟨T, a, a + 1, by fin_cases a <;> decide, hx, subset_iUnion₂_of_subset _ he subset_rfl⟩
+
+/-- A selection of exterior edges lies on the physical boundary of the domain. -/
+theorem triangleEssentialEdgeUnion_subset_frontier (𝒯 : Triangulation Ω)
+    (edges : Finset (𝒯.elems × Fin 3))
+    (hboundary : ∀ e ∈ edges, 𝒯.IsBoundaryEdge e.1 e.2) :
+    triangleEssentialEdgeUnion 𝒯 edges ⊆ frontier (Ω : Set (FlowSpace 2)) := by
+  intro x hx
+  obtain ⟨e, he, hx⟩ := Set.mem_iUnion₂.mp hx
+  exact 𝒯.segment_subset_frontier_of_isBoundaryEdge (hboundary e he) hx
+
+private theorem triangleEssentialEdgeUnion_eq_zero_of_trace_on_part (𝒯 : Triangulation Ω)
+    (hI : 𝒯.InteriorEdgesSubset) (edges : Finset (𝒯.elems × Fin 3))
+    (hboundary : ∀ e ∈ edges, 𝒯.IsBoundaryEdge e.1 e.2)
+    {Γ : Set (FlowSpace 2)}
+    (hfull : ∀ e ∈ edges, ∀ᵐ x ∂edgeMeasure (e.1.val e.2) (e.1.val (e.2 + 1)), x ∈ Γ)
+    (u : SobolevEuclidean 2 1 2 Ω) {v : FlowSpace 2 → ℝ}
+    (hv : SobolevMultiIndex.fn u =ᵐ[volume.restrict (Ω : Set (FlowSpace 2))] v)
+    (hc : ContinuousOn v (closure (Ω : Set (FlowSpace 2))))
+    (hzero : poissonBoundaryTrace (𝒯.traceFamily hI) Γ u = 0) :
+    Set.EqOn v 0 (triangleEssentialEdgeUnion 𝒯 edges) := by
+  let tr := 𝒯.traceFamily hI
+  have htrace : (poissonBoundaryTrace tr Γ u : FlowSpace 2 → ℝ) =ᵐ[𝒯.boundaryMeasure.restrict Γ] v :=
+    (poissonBoundaryTrace_ae_eq tr Γ u).trans
+      (ae_restrict_of_ae (tr.traceL_ae_eq 2 ENNReal.ofNat_ne_top u v hv hc))
+  have hv₀ : v =ᵐ[𝒯.boundaryMeasure.restrict Γ] 0 :=
+    htrace.symm.trans (Lp.eq_zero_iff_ae_eq_zero.mp hzero)
+  intro x hx
+  obtain ⟨⟨T, a⟩, he, hx⟩ := Set.mem_iUnion₂.mp hx
+  have hμ : edgeMeasure (T.val a) (T.val (a + 1)) ≤ 𝒯.boundaryMeasure.restrict Γ := by
+    calc
+      _ = (edgeMeasure (T.val a) (T.val (a + 1))).restrict Γ :=
+        (Measure.restrict_eq_self_of_ae_mem (hfull (T, a) he)).symm
+      _ ≤ _ := Measure.restrict_mono subset_rfl (𝒯.edgeMeasure_le_boundaryMeasure (hboundary _ he))
+  exact eqOn_segment_of_ae_eq (𝒯.vertex_ne_vertex_add_one T a)
+    (hc.mono ((𝒯.segment_subset_closedK T a (a + 1)).trans (𝒯.closedK_subset_closure T)))
+    continuousOn_const (ae_mono hμ hv₀) hx
+
+/-- A continuous representative with zero Sobolev trace on a union of
+exterior mesh edges vanishes on all of the corresponding closed edges. -/
+theorem triangleEssentialEdgeUnion_eq_zero_of_trace (𝒯 : Triangulation Ω)
+    (hI : 𝒯.InteriorEdgesSubset) (edges : Finset (𝒯.elems × Fin 3))
+    (hboundary : ∀ e ∈ edges, 𝒯.IsBoundaryEdge e.1 e.2)
+    (u : SobolevEuclidean 2 1 2 Ω) {v : FlowSpace 2 → ℝ}
+    (hv : SobolevMultiIndex.fn u =ᵐ[volume.restrict (Ω : Set (FlowSpace 2))] v)
+    (hc : ContinuousOn v (closure (Ω : Set (FlowSpace 2))))
+    (hzero : poissonBoundaryTrace (𝒯.traceFamily hI) (triangleEssentialEdgeUnion 𝒯 edges) u = 0) :
+    Set.EqOn v 0 (triangleEssentialEdgeUnion 𝒯 edges) :=
+  triangleEssentialEdgeUnion_eq_zero_of_trace_on_part 𝒯 hI edges hboundary
+    (fun _ he => (ae_mem_segment _ _).mono (subset_iUnion₂_of_subset _ he subset_rfl))
+    u hv hc hzero
+
+/-- The fitted homogeneous and affine Dirichlet spaces of a conforming
+triangle element, with the nodal set determined by the chosen closed edges. -/
+structure TriangleDirichletEdgeSpaces (hI : 𝒯.InteriorEdgesSubset)
+    (edges : Finset (𝒯.elems × Fin 3)) (Γ : Set (FlowSpace 2)) : Prop where
+  /-- The free nodal space is exactly the trace kernel within the assembled space. -/
+  free_eq : (triangleFreeNodalSpace E (triangleEssentialEdgeUnion 𝒯 edges)).map
+      (𝒯.polySpace 2 k).subtype =
+    𝒯.polySpace 2 k ⊓ (poissonBoundaryTrace (𝒯.traceFamily hI) Γ).ker
+  /-- The affine translate is the assembled space with the interpolated trace imposed. -/
+  trial_eq (g : FlowSpace 2 → ℝ) :
+    poissonDiscreteSpaces
+        ((triangleFreeNodalSpace E (triangleEssentialEdgeUnion 𝒯 edges)).map (𝒯.polySpace 2 k).subtype)
+        (triangleEssentialNodalLift E (triangleEssentialEdgeUnion 𝒯 edges) g).val =
+      (𝒯.polySpace 2 k : Set (SobolevEuclidean 2 1 2 Ω)) ∩
+        poissonEssentialTraceSpaces Ω (poissonBoundaryTrace (𝒯.traceFamily hI) Γ)
+          (poissonBoundaryTrace (𝒯.traceFamily hI) Γ
+            (triangleEssentialNodalLift E (triangleEssentialEdgeUnion 𝒯 edges) g).val)
+  /-- The affine translate imposes precisely the designated nodal data. -/
+  trial_iff_nodal (g : FlowSpace 2 → ℝ) (w : 𝒯.polySpace 2 k) :
+    w.val ∈ poissonDiscreteSpaces
+        ((triangleFreeNodalSpace E (triangleEssentialEdgeUnion 𝒯 edges)).map (𝒯.polySpace 2 k).subtype)
+        (triangleEssentialNodalLift E (triangleEssentialEdgeUnion 𝒯 edges) g).val ↔
+      ∀ i : TriangleGlobalNode 𝒯 E.node, i.val ∈ triangleEssentialEdgeUnion 𝒯 edges →
+        𝒯.polySpaceRep 2 w i.val = g i.val
+  /-- The Sobolev trace of the lift is the trace of the nodal interpolant of the datum. -/
+  lift_trace (g : FlowSpace 2 → ℝ) :
+    (poissonBoundaryTrace (𝒯.traceFamily hI) Γ
+        (triangleEssentialNodalLift E (triangleEssentialEdgeUnion 𝒯 edges) g).val :
+        FlowSpace 2 → ℝ) =ᵐ[𝒯.boundaryMeasure.restrict Γ]
+      𝒯.globalInterp E.node E.shape g
+
+/-- Exact fitted spaces for an edge-unisolvent element. Each designated edge
+is exterior and has full arclength in the measured Dirichlet portion. -/
+theorem triangleDirichletEdgeSpaces_of_edge_partition (hI : 𝒯.InteriorEdgesSubset)
+    (edges : Finset (𝒯.elems × Fin 3))
+    (hboundary : ∀ e ∈ edges, 𝒯.IsBoundaryEdge e.1 e.2)
+    {Γ : Set (FlowSpace 2)} (hΓ : MeasurableSet Γ)
+    (hsub : Γ ⊆ triangleEssentialEdgeUnion 𝒯 edges)
+    (hfull : ∀ e ∈ edges, ∀ᵐ x ∂edgeMeasure (e.1.val e.2) (e.1.val (e.2 + 1)), x ∈ Γ)
+    (hunis : IsEdgeUnisolvent E.node E.shape) : TriangleDirichletEdgeSpaces E hI edges Γ := by
+  let Γnodes := triangleEssentialEdgeUnion 𝒯 edges
+  let tr := poissonBoundaryTrace (𝒯.traceFamily hI) Γ
+  let free := (triangleFreeNodalSpace E Γnodes).map (𝒯.polySpace 2 k).subtype
+  have hcover x (hx : x ∈ Γ) := triangleEssentialEdgeUnion_cover 𝒯 edges x (hsub hx)
+  have htrace : free ≤ tr.ker :=
+    triangleFreeNodalSpace_le_traceKer E (𝒯.traceFamily hI) hΓ hcover hunis
+  have heq : free = 𝒯.polySpace 2 k ⊓ tr.ker := by
+    ext w
+    constructor
+    · intro hw
+      refine ⟨?_, htrace hw⟩
+      obtain ⟨v, _, rfl⟩ := hw
+      exact v.property
+    · rintro ⟨hpoly, htr⟩
+      let v : 𝒯.polySpace 2 k := ⟨w, hpoly⟩
+      have hz := triangleEssentialEdgeUnion_eq_zero_of_trace_on_part 𝒯 hI edges hboundary
+        hfull w (𝒯.fn_ae_eq_polySpaceRep 2 v) (𝒯.continuousOn_polySpaceRep 2 v) htr
+      refine ⟨v, ?_, rfl⟩
+      intro i hi
+      exact (globalSimplicialNodalSpaces_apply E v i).trans (hz hi)
+  refine ⟨heq, ?_, ?_, ?_⟩
+  · intro g
+    let l := triangleEssentialNodalLift E Γnodes g
+    ext w
+    change (w - l.val ∈ free) ↔ w ∈ (𝒯.polySpace 2 k : Set _) ∩
+      poissonEssentialTraceSpaces Ω tr (tr l.val)
+    rw [heq, Submodule.mem_inf, Set.mem_inter_iff,
+      mem_poissonEssentialTraceSpaces_iff_sub_mem Ω rfl]
+    refine and_congr ?_ Iff.rfl
+    exact ⟨fun h => sub_add_cancel w l.val ▸ Submodule.add_mem _ h l.property,
+      fun h => Submodule.sub_mem _ h l.property⟩
+  · intro g w
+    let l := triangleEssentialNodalLift E Γnodes g
+    change w.val - l.val ∈ free ↔ _
+    rw [← triangle_mem_essentialNodalSpace_iff E Γnodes g w]
+    constructor
+    · rintro ⟨z, hz, he⟩
+      exact (Subtype.ext (show z.val = (w - l).val from he)) ▸ hz
+    · intro hw
+      exact ⟨w - l, hw, rfl⟩
+  · intro g
+    let l := triangleEssentialNodalLift E Γnodes g
+    refine globalNodalTraceInterpolation E (𝒯.traceFamily hI) hΓ hcover hunis l ?_
+    exact (triangle_mem_essentialNodalSpace_iff E Γnodes g l).mp (by rw [sub_self]; exact zero_mem _)
+
+/-- The actual $P_1$ and $P_2$ Dirichlet spaces on selected exterior edges,
+allowing the measured part to omit a set of arclength zero on each edge. -/
+theorem triangleDirichletSpaces_of_edge_partition_measured (𝒯 : Triangulation Ω)
+    (hI : 𝒯.InteriorEdgesSubset) (edges : Finset (𝒯.elems × Fin 3))
+    (hboundary : ∀ e ∈ edges, 𝒯.IsBoundaryEdge e.1 e.2)
+    {Γ : Set (FlowSpace 2)} (hΓ : MeasurableSet Γ)
+    (hsub : Γ ⊆ triangleEssentialEdgeUnion 𝒯 edges)
+    (hfull : ∀ e ∈ edges, ∀ᵐ x ∂edgeMeasure (e.1.val e.2) (e.1.val (e.2 + 1)), x ∈ Γ) :
+    TriangleDirichletEdgeSpaces (conformingTriangleP1 𝒯) hI edges Γ ∧
+      TriangleDirichletEdgeSpaces (conformingTriangleP2 𝒯) hI edges Γ :=
+  ⟨triangleDirichletEdgeSpaces_of_edge_partition (conformingTriangleP1 𝒯) hI edges hboundary
+      hΓ hsub hfull poissonP1_isEdgeUnisolvent,
+    triangleDirichletEdgeSpaces_of_edge_partition (conformingTriangleP2 𝒯) hI edges hboundary
+      hΓ hsub hfull poissonP2_isEdgeUnisolvent⟩
+
+/-- **Equations (1.18)–(1.19)** of [elman2014finite] for the concrete linear
+and quadratic triangle elements on a fitted union of closed exterior edges. -/
+theorem triangleDirichletSpaces_of_edge_partition (𝒯 : Triangulation Ω)
+    (hI : 𝒯.InteriorEdgesSubset) (edges : Finset (𝒯.elems × Fin 3))
+    (hboundary : ∀ e ∈ edges, 𝒯.IsBoundaryEdge e.1 e.2) :
+    let Γ := triangleEssentialEdgeUnion 𝒯 edges
+    TriangleDirichletEdgeSpaces (conformingTriangleP1 𝒯) hI edges Γ ∧
+      TriangleDirichletEdgeSpaces (conformingTriangleP2 𝒯) hI edges Γ :=
+  triangleDirichletSpaces_of_edge_partition_measured 𝒯 hI edges hboundary
+    (measurableSet_triangleEssentialEdgeUnion 𝒯 edges) subset_rfl
+    (fun _ he => (ae_mem_segment _ _).mono (subset_iUnion₂_of_subset _ he subset_rfl))
+
+/-- The measured essential part obtained by taking the relative interior of
+each designated edge. Essential nodes are still taken from the closed edges. -/
+def triangleEssentialOpenEdgeUnion (𝒯 : Triangulation Ω)
+    (edges : Finset (𝒯.elems × Fin 3)) : Set (FlowSpace 2) :=
+  ⋃ e ∈ edges, openSegment ℝ (e.1.val e.2) (e.1.val (e.2 + 1))
+
+/-- Using only the open edges for the measured trace still imposes the
+essential values at endpoints and at all edge nodes of the two elements. -/
+theorem triangleDirichletSpaces_of_open_edge_partition (𝒯 : Triangulation Ω)
+    (hI : 𝒯.InteriorEdgesSubset) (edges : Finset (𝒯.elems × Fin 3))
+    (hboundary : ∀ e ∈ edges, 𝒯.IsBoundaryEdge e.1 e.2) :
+    let Γ := triangleEssentialOpenEdgeUnion 𝒯 edges
+    TriangleDirichletEdgeSpaces (conformingTriangleP1 𝒯) hI edges Γ ∧
+      TriangleDirichletEdgeSpaces (conformingTriangleP2 𝒯) hI edges Γ := by
+  refine triangleDirichletSpaces_of_edge_partition_measured 𝒯 hI edges hboundary
+    (MeasurableSet.biUnion edges.countable_toSet fun _ _ => measurableSet_openSegment _ _) ?_ ?_
+  · intro x hx
+    obtain ⟨e, he, hseg⟩ := Set.mem_iUnion₂.mp hx
+    exact Set.mem_iUnion₂.mpr ⟨e, he, openSegment_subset_segment ℝ _ _ hseg⟩
+  · intro e he
+    exact (ae_mem_openSegment (𝒯.vertex_ne_vertex_add_one e.1 e.2)).mono
+      (subset_iUnion₂_of_subset _ he subset_rfl)
+
+/-- The concrete quadratic lift has the prescribed trace when the datum is
+quadratic in the physical edge parameter on every designated side. -/
+theorem triangleP2EssentialLift_trace_of_quadratic_edges (𝒯 : Triangulation Ω)
+    (hI : 𝒯.InteriorEdgesSubset) (edges : Finset (𝒯.elems × Fin 3))
+    (hboundary : ∀ e ∈ edges, 𝒯.IsBoundaryEdge e.1 e.2) (g : FlowSpace 2 → ℝ)
+    (hg : ∀ e ∈ edges, ∃ A B C : ℝ, ∀ s ∈ Set.Icc (0 : ℝ) 1,
+      g (e.1.val e.2 + s • (e.1.val (e.2 + 1) - e.1.val e.2)) = A + B * s + C * s ^ 2) :
+    let Γ := triangleEssentialEdgeUnion 𝒯 edges
+    (poissonBoundaryTrace (𝒯.traceFamily hI) Γ
+        (triangleEssentialNodalLift (conformingTriangleP2 𝒯) Γ g).val : FlowSpace 2 → ℝ)
+        =ᵐ[𝒯.boundaryMeasure.restrict Γ] g := by
+  refine ((triangleDirichletSpaces_of_edge_partition 𝒯 hI edges hboundary).2.lift_trace g).trans ?_
+  filter_upwards [ae_restrict_mem (measurableSet_triangleEssentialEdgeUnion 𝒯 edges)] with x hx
+  obtain ⟨⟨T, a⟩, he, hx⟩ := Set.mem_iUnion₂.mp hx
+  have hab : a ≠ a + 1 := by fin_cases a <;> decide
+  obtain ⟨A, B, C, hquad⟩ := hg (T, a) he
+  let P := T.val a
+  let Q := T.val (a + 1)
+  change x ∈ segment ℝ P Q at hx
+  have hxT := 𝒯.segment_subset_closedK T a (a + 1) hx
+  rw [𝒯.globalInterp_eq_of_mem_closedK _ _ (conformingTriangleP2 𝒯).conforming T _ hxT]
+  rw [segment_eq_image'] at hx
+  obtain ⟨s, hs, rfl⟩ := hx
+  have h0 : g P = A := by
+    simpa [P, Q] using hquad 0 (by norm_num)
+  have h1 : g Q = A + B + C := by
+    simpa [P, Q] using hquad 1 (by norm_num)
+  have hm : g (midpoint ℝ P Q) = A + B * (1 / 2) + C * (1 / 2) ^ 2 := by
+    have hm' : P + (1 / 2 : ℝ) • (Q - P) = midpoint ℝ P Q := by
+      rw [midpoint_eq_smul_add, invOf_eq_inv, one_div]
+      module
+    rw [← hm']
+    exact hquad (1 / 2) (by norm_num)
+  rw [triangleP2LocalInterp_on_edge 𝒯 T g a (a + 1) hab s]
+  change (1 - s) * (2 * (1 - s) - 1) * g P +
+      s * (2 * s - 1) * g Q + 4 * ((1 - s) * s) * g (midpoint ℝ P Q) =
+      g (P + s • (Q - P))
+  rw [h0, h1, hm, show g (P + s • (Q - P)) = A + B * s + C * s ^ 2 from hquad s hs]
+  ring
 
 end GlobalTriangleNodes
 

@@ -212,7 +212,7 @@ GMRES bound for exact invertible block preconditioning.
 | Models of incompressible fluid flow | `Introduction`, `PotentialFlow` | Classical flow equations and potentials |
 | §1.1 Reference problems | `Chapter01.Section01` | Poisson conditions, square solution |
 | §1.2 Weak formulation | `Chapter01.Section02` | Green’s identity and trace spaces |
-| §1.3 Galerkin finite elements | `Chapter01.Section03` | Assembly, tensor and simplex elements |
+| §1.3 Galerkin finite elements | `Chapter01.Section03` | Assembly, simplex and tensor elements, and fitted triangle traces |
 | §1.4 Implementation | `Chapter01.Section04` | Element maps, assembly, and quadrature |
 | §1.5 Error theory | `Chapter01.Section05`, `Chapter01.EstimatorDefinitions`, `Chapter01.ResidualLocalization`, `Chapter01.RectangularBubbleEstimator` | Galerkin error, localized residuals, and fitted rectangular bubble solves |
 | §1.6 Matrix properties | `Chapter01.Section06`, `Chapter01.PlanarStiffness` | Mass, stiffness, and diagonal scaling |

@@ -440,34 +440,6 @@ theorem theorem_1_33_rectangular {G : Type*} {E J : G → Type*}
     (hfree g) (hm g) (hk g)
   exact ⟨hpos, hquad, hcond⟩
 
-private theorem p1_edge_unisolvent :
-    IsEdgeUnisolvent referenceTriangleVertex baryCoord := by
-  intro a b _ v hv x hx
-  let P := referenceTriangleVertex a
-  let Q := referenceTriangleVertex b
-  change x ∈ segment ℝ P Q at hx
-  rw [segment_eq_image_lineMap] at hx
-  obtain ⟨t, _, rfl⟩ := hx
-  have ha : v P = 0 := hv a (left_mem_segment ℝ _ _)
-  have hb : v Q = 0 := hv b (right_mem_segment ℝ _ _)
-  have hshape (i : Fin 3) : baryCoord i (AffineMap.lineMap P Q t) =
-      (1 - t) * baryCoord i P + t * baryCoord i Q := by
-    rw [AffineMap.lineMap_apply_module]
-    fin_cases i <;> simp [baryCoord, PiLp.add_apply, PiLp.smul_apply]
-    ring
-  change Approximation.nodalInterp referenceTriangleVertex baryCoord v
-    (AffineMap.lineMap P Q t) = 0
-  calc
-    _ = (1 - t) * Approximation.nodalInterp referenceTriangleVertex baryCoord v P +
-        t * Approximation.nodalInterp referenceTriangleVertex baryCoord v Q := by
-      simp only [Approximation.nodalInterp_apply, Finset.mul_sum, ← Finset.sum_add_distrib,
-        hshape, smul_eq_mul]
-      exact Finset.sum_congr rfl fun _ _ => by ring
-    _ = 0 := by
-      rw [show _ = v P from isNodalBasis_baryCoord.nodalInterp_apply_node v a,
-        show _ = v Q from isNodalBasis_baryCoord.nodalInterp_apply_node v b, ha, hb]
-      ring
-
 open scoped Classical in
 /-- A triangular nodal basis function at a node away from the essential part
 has zero trace when the essential part is a union of designated whole edges. -/
@@ -480,7 +452,7 @@ theorem poissonP1NodalBasis_mem_traceKer {B : BoundaryData D} (T : B.TraceFamily
   let P := conformingTriangleP1 M
   let Γ := poissonP1EssentialEdges M edges
   apply triangleFreeNodalSpace_le_traceKer P T (measurableSet_poissonP1EssentialEdges M edges)
-    (poissonP1EssentialEdges_cover M edges) p1_edge_unisolvent
+    (poissonP1EssentialEdges_cover M edges) poissonP1_isEdgeUnisolvent
   refine ⟨globalNodalBasis P i, ?_, rfl⟩
   intro j hj
   have hne : j ≠ i := fun hij => hi (hij ▸ hj)

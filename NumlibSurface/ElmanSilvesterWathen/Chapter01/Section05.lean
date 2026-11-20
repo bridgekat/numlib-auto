@@ -1857,32 +1857,6 @@ theorem poissonP1Interpolation_gradNorm_le :
   convert hside using 1
   ring
 
-private theorem poissonP1_isEdgeUnisolvent :
-    IsEdgeUnisolvent referenceTriangleVertex baryCoord := by
-  intro a b _ v hv y hy
-  obtain ⟨L, c, hP⟩ := referenceP1_affine v
-  have hz (j : Fin 3) (hj : referenceTriangleVertex j ∈
-      segment ℝ (referenceTriangleVertex a) (referenceTriangleVertex b)) :
-      L (referenceTriangleVertex j) + c = 0 := by
-    calc
-      _ = poissonReferenceP1 v (referenceTriangleVertex j) := (congrFun hP _).symm
-      _ = v (referenceTriangleVertex j) := isNodalBasis_baryCoord.nodalInterp_apply_node v j
-      _ = 0 := hv j hj
-  have ha := hz a (left_mem_segment ℝ _ _)
-  have hb := hz b (right_mem_segment ℝ _ _)
-  rw [segment_eq_image_lineMap] at hy
-  obtain ⟨t, _, rfl⟩ := hy
-  change poissonReferenceP1 v _ = _
-  rw [hP]
-  change L (AffineMap.lineMap (referenceTriangleVertex a) (referenceTriangleVertex b) t) + c = 0
-  calc
-    _ = (1 - t) * (L (referenceTriangleVertex a) + c) +
-        t * (L (referenceTriangleVertex b) + c) := by
-      rw [AffineMap.lineMap_apply_module, map_add, map_smul, map_smul]
-      simp only [smul_eq_mul]
-      ring
-    _ = 0 := by rw [ha, hb, mul_zero, mul_zero, add_zero]
-
 /-- A P₁ interpolant is in the affine discrete trial space if its essential
 nodal values match those used by the discrete lift. -/
 theorem poissonP1Interpolant_mem_trial {D : Opens Plane} (𝒯 : Triangulation D)
@@ -1953,11 +1927,11 @@ theorem exists_poissonH2_continuous_representative {D : Opens Plane}
 closed mesh edges, including their endpoints for nodal interpolation. -/
 def poissonP1EssentialEdges {D : Opens Plane} (𝒯 : Triangulation D)
     (edges : Finset (𝒯.elems × Fin 3)) : Set Plane :=
-  ⋃ e ∈ edges, segment ℝ (e.1.val e.2) (e.1.val (e.2 + 1))
+  triangleEssentialEdgeUnion 𝒯 edges
 
 theorem measurableSet_poissonP1EssentialEdges {D : Opens Plane} (𝒯 : Triangulation D)
     (edges : Finset (𝒯.elems × Fin 3)) : MeasurableSet (poissonP1EssentialEdges 𝒯 edges) :=
-  MeasurableSet.biUnion edges.countable_toSet fun _ _ => measurableSet_segment _ _
+  measurableSet_triangleEssentialEdgeUnion 𝒯 edges
 
 /-- The designated union of closed edges gives the boundary-cover hypothesis
 for the nodal trace theorem. -/
@@ -1965,10 +1939,8 @@ theorem poissonP1EssentialEdges_cover {D : Opens Plane} (𝒯 : Triangulation D)
     (edges : Finset (𝒯.elems × Fin 3)) :
     ∀ x ∈ poissonP1EssentialEdges 𝒯 edges, ∃ (T : 𝒯.elems) (a b : Fin 3),
       a ≠ b ∧ x ∈ segment ℝ (T.val a) (T.val b) ∧
-        segment ℝ (T.val a) (T.val b) ⊆ poissonP1EssentialEdges 𝒯 edges := by
-  intro x hx
-  obtain ⟨⟨T, a⟩, he, hx⟩ := Set.mem_iUnion₂.mp hx
-  exact ⟨T, a, a + 1, by fin_cases a <;> decide, hx, subset_iUnion₂_of_subset _ he subset_rfl⟩
+        segment ℝ (T.val a) (T.val b) ⊆ poissonP1EssentialEdges 𝒯 edges :=
+  triangleEssentialEdgeUnion_cover 𝒯 edges
 
 /-- On selected edges of a conforming triangular mesh, zero $P_1$ nodal data
 give zero Sobolev trace on the union of those edges. -/
@@ -1991,28 +1963,8 @@ theorem poissonP1EssentialEdges_eq_zero_of_trace {D : Opens Plane} (𝒯 : Trian
     (hv : fn u =ᵐ[volume.restrict (D : Set Plane)] v)
     (hc : ContinuousOn v (closure (D : Set Plane)))
     (hzero : poissonBoundaryTrace (𝒯.traceFamily hI) (poissonP1EssentialEdges 𝒯 edges) u = 0) :
-    EqOn v 0 (poissonP1EssentialEdges 𝒯 edges) := by
-  let Γ := poissonP1EssentialEdges 𝒯 edges
-  let tr := 𝒯.traceFamily hI
-  have htrace : (poissonBoundaryTrace tr Γ u : Plane → ℝ) =ᵐ[𝒯.boundaryMeasure.restrict Γ] v :=
-    (poissonBoundaryTrace_ae_eq tr Γ u).trans
-      (ae_restrict_of_ae (tr.traceL_ae_eq 2 ENNReal.ofNat_ne_top u v hv hc))
-  have hv₀ : v =ᵐ[𝒯.boundaryMeasure.restrict Γ] 0 :=
-    htrace.symm.trans (Lp.eq_zero_iff_ae_eq_zero.mp hzero)
-  intro x hx
-  obtain ⟨⟨T, a⟩, he, hx⟩ := Set.mem_iUnion₂.mp hx
-  have hsub : segment ℝ (T.val a) (T.val (a + 1)) ⊆ Γ :=
-    subset_iUnion₂_of_subset _ he subset_rfl
-  have hμ : edgeMeasure (T.val a) (T.val (a + 1)) ≤ 𝒯.boundaryMeasure.restrict Γ := by
-    calc
-      _ = (edgeMeasure (T.val a) (T.val (a + 1))).restrict Γ :=
-        (Measure.restrict_eq_self_of_ae_mem ((ae_mem_segment _ _).mono hsub)).symm
-      _ ≤ _ := Measure.restrict_mono subset_rfl (𝒯.edgeMeasure_le_boundaryMeasure (hboundary _ he))
-  have hne : T.val a ≠ T.val (a + 1) :=
-    (poissonTriangleSimplex 𝒯 T).independent.injective.ne (by fin_cases a <;> decide)
-  exact eqOn_segment_of_ae_eq hne
-    (hc.mono ((𝒯.segment_subset_closedK T a (a + 1)).trans (𝒯.closedK_subset_closure T)))
-    continuousOn_const (ae_mono hμ hv₀) hx
+    EqOn v 0 (poissonP1EssentialEdges 𝒯 edges) :=
+  triangleEssentialEdgeUnion_eq_zero_of_trace 𝒯 hI edges hboundary u hv hc hzero
 
 /-- **Theorem 1.10** for homogeneous Dirichlet data on a selected union
 of boundary edges. The Sobolev extension hypothesis supplies the continuous
