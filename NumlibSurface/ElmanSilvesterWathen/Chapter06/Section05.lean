@@ -26,6 +26,10 @@ coordinate. The north row therefore has second offset index 2.
   roots. The larger root can be negative. The alternating component is
   governed by the dominant negative root. Theorem 6.16 uses top data in the
   first sine mode to give the existence assertion.
+* The endpoint limits after (6.87) are for $\delta_i^c/h$ as $k$ grows at
+  fixed $P_h$. The stated high-Péclet limit of $1/2$ also uses this
+  normalization. On the unit square $h=1/k$, with $\epsilon=h/(2P_h)$
+  along a refinement sequence at fixed $P_h$.
 
 ## Not formalized
 
@@ -33,8 +37,8 @@ coordinate. The north row therefore has second offset index 2.
   matrices remains open. The square interval moments, separated product
   integrals and common-cell sums, and the affine triangle source moments are
   proved here.
-* The boundary flux formula behind (6.70), the normalized extremal limits of
-  (6.87), and the scaled operator norm conclusion of Problem 6.11 remain open.
+* The boundary flux formula behind (6.70) and the scaled operator norm
+  conclusion of Problem 6.11 remain open.
 * The all-grid constant-top superposition in the proof of Theorem 6.16 remains
   open. The $3\times3$ example proves a strict subcritical sign alternation for
   those data. Theorem 6.18 concerns negative characteristic roots.
@@ -273,6 +277,23 @@ noncomputable def q1ModeFactor (c : ℝ) : ℝ := (1 + 2*c) / (2+c)
 /-- The critical streamline weight (6.86), expressed without dividing by the
 Péclet number. -/
 noncomputable def q1CriticalStreamlineWeight (h ε c : ℝ) : ℝ := h / 2 - ε * q1ModeFactor c
+
+/-- Equation (6.86) in terms of the mesh Péclet number $P_h=h/(2\epsilon)$
+for the unit vertical wind. -/
+theorem q1CriticalStreamlineWeight_div_mesh {h ε : ℝ} (hh : 0 < h) (hε : 0 < ε) (c : ℝ) :
+    q1CriticalStreamlineWeight h ε c / h =
+      1 / 2 * (1 - q1ModeFactor c / AdvectionDiffusion.localPeclet 1 h ε) := by
+  let P := AdvectionDiffusion.localPeclet 1 h ε
+  have hP : 0 < P := by
+    simp only [P, AdvectionDiffusion.localPeclet, abs_one, one_mul]
+    exact div_pos hh (mul_pos (by norm_num) hε)
+  have hscale : ε = h / (2 * P) := by
+    change ε = h / (2 * (|1| * h / (2 * ε)))
+    simp only [abs_one, one_mul]
+    field_simp
+  change (h / 2 - ε * q1ModeFactor c) / h = 1 / 2 * (1 - q1ModeFactor c / P)
+  rw [hscale]
+  field_simp [hh.ne', hP.ne']
 
 theorem q1VerticalMode_upper_eq (h ε δ c : ℝ) (hc : c ≠ -2) :
     (q1VerticalMode h ε δ c).upper = (2+c)/3 * (q1CriticalStreamlineWeight h ε c - δ) := by
@@ -690,12 +711,77 @@ end CoefficientMatrices
 
 section SineTransform
 
-open scoped Kronecker
+open Filter
+open scoped Kronecker Topology
 
 /-- The cosine of the interior horizontal sine angle. The textbook index is
 one greater than the corresponding element of $\operatorname{Fin}(n)$. -/
 noncomputable def interiorSineCosine {n : ℕ} (i : Fin n) : ℝ :=
   Real.cos ((((i : ℕ) : ℝ) + 1) * Real.pi / ((n : ℝ) + 1))
+
+private theorem firstSineCosine_tendsto :
+    Tendsto (fun n : ℕ => interiorSineCosine (0 : Fin (n + 1))) atTop (𝓝 1) := by
+  have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 2) atTop atTop :=
+    tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop
+  have hangle : Tendsto (fun n : ℕ => Real.pi / ((n : ℝ) + 2)) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop hnat
+  simpa [Function.comp_def, interiorSineCosine, Nat.cast_add, add_assoc, one_add_one_eq_two] using
+    (Real.continuous_cos.continuousAt (x := 0)).tendsto.comp hangle
+
+private theorem lastSineCosine_tendsto :
+    Tendsto (fun n : ℕ => interiorSineCosine (Fin.last n)) atTop (𝓝 (-1)) := by
+  convert firstSineCosine_tendsto.neg using 1
+  funext n
+  simp only [interiorSineCosine, Fin.val_last, Fin.val_zero, Nat.cast_zero, zero_add, one_mul]
+  rw [show ((n : ℝ) + 1) * Real.pi / ((↑(n + 1) : ℝ) + 1) =
+      Real.pi - Real.pi / ((↑(n + 1) : ℝ) + 1) by push_cast; field_simp; ring,
+    Real.cos_pi_sub]
+
+private theorem normalizedCriticalWeight_tendsto {P c₀ : ℝ} {c : ℕ → ℝ}
+    (hc : Tendsto c atTop (𝓝 c₀)) (hd : 2 + c₀ ≠ 0) :
+    Tendsto (fun n => 1 / 2 * (1 - q1ModeFactor (c n) / P))
+      atTop (𝓝 (1 / 2 * (1 - q1ModeFactor c₀ / P))) := by
+  have hf : Tendsto (fun n => q1ModeFactor (c n)) atTop (𝓝 (q1ModeFactor c₀)) :=
+    (tendsto_const_nhds.add (tendsto_const_nhds.mul hc)).div
+      (tendsto_const_nhds.add hc) hd
+  exact tendsto_const_nhds.mul (tendsto_const_nhds.sub (hf.div_const P))
+
+/-- The dimensionless critical weights for the first and last interior
+sine angles tend to the lower and upper bounds in (6.87) divided by $h$.
+Here $k=n+2$ is the number of cells on a side and the positive mesh Péclet
+number is held fixed. -/
+theorem streamlineDiffusionCriticalEndpointLimits (h ε : ℕ → ℝ) {P : ℝ}
+    (hh : ∀ n, 0 < h n) (hε : ∀ n, 0 < ε n)
+    (hPe : ∀ n, AdvectionDiffusion.localPeclet 1 (h n) (ε n) = P) :
+    Tendsto (fun n : ℕ =>
+        q1CriticalStreamlineWeight (h n) (ε n) (interiorSineCosine (0 : Fin (n + 1))) / h n)
+      atTop (𝓝 (1 / 2 * (1 - 1 / P))) ∧
+    Tendsto (fun n : ℕ =>
+        q1CriticalStreamlineWeight (h n) (ε n) (interiorSineCosine (Fin.last n)) / h n)
+      atTop (𝓝 (1 / 2 * (1 + 1 / P))) := by
+  have hweight (n : ℕ) (c : ℝ) :
+      q1CriticalStreamlineWeight (h n) (ε n) c / h n = 1 / 2 * (1 - q1ModeFactor c / P) := by
+    rw [q1CriticalStreamlineWeight_div_mesh (hh n) (hε n), hPe n]
+  have hfirst : q1ModeFactor 1 = 1 := by norm_num [q1ModeFactor]
+  have hlast : q1ModeFactor (-1) = -1 := by norm_num [q1ModeFactor]
+  simp_rw [hweight]
+  constructor
+  · simpa only [hfirst] using
+      (normalizedCriticalWeight_tendsto (P := P) firstSineCosine_tendsto (by norm_num))
+  · simpa only [hlast, neg_div, sub_neg_eq_add] using
+      (normalizedCriticalWeight_tendsto (P := P) lastSineCosine_tendsto (by norm_num))
+
+/-- The two bounds in (6.87), divided by $h$, both tend to $1/2$ as the
+mesh Péclet number tends to infinity. -/
+theorem streamlineDiffusionCriticalBounds_highPeclet :
+    Tendsto (fun P : ℝ => 1 / 2 * (1 - 1 / P)) atTop (𝓝 (1 / 2)) ∧
+    Tendsto (fun P : ℝ => 1 / 2 * (1 + 1 / P)) atTop (𝓝 (1 / 2)) := by
+  have h : Tendsto (fun P : ℝ => 1 / P) atTop (𝓝 0) := tendsto_const_nhds.div_atTop tendsto_id
+  constructor
+  · simpa using tendsto_const_nhds.mul (tendsto_const_nhds.sub h :
+      Tendsto (fun P : ℝ => 1 - 1 / P) atTop (𝓝 (1 - 0)))
+  · simpa using tendsto_const_nhds.mul (tendsto_const_nhds.add h :
+      Tendsto (fun P : ℝ => 1 + 1 / P) atTop (𝓝 (1 + 0)))
 
 /-- The square matrix of normalized sine columns in (6.73). -/
 noncomputable def horizontalSineMatrix (n : ℕ) : Matrix (Fin n) (Fin n) ℝ :=
