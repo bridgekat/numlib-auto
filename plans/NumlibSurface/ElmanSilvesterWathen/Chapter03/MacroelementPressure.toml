@@ -91,3 +91,7 @@ source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
 [[node]]
 id = "lemma_3_12"
 source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectanglePressureBasis_ae"
+source = "elman2014finite, Eq. (3.56), cell indicator representation"

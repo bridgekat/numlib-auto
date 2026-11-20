@@ -47,3 +47,7 @@ source = "elman2014finite, Eqs. (8.53)–(8.55) and Theorem 8.2"
 [[node]]
 id = "scaledNavierStokesMixedJacobian"
 source = "elman2014finite, Eqs. (8.53)–(8.55) and Theorem 8.2"
+
+[[node]]
+id = "scaledNavierStokesMixed_apply"
+source = "elman2014finite, Eqs. (8.53)–(8.57), normalized residual evaluation"

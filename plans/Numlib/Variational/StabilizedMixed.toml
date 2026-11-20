@@ -11,3 +11,11 @@ source = "elman2014finite, Theorem 3.11 and Eqs. (3.133)–(3.134)"
 [[node]]
 id = "stabilizedMixedForm_bStable_of_coarsePressure"
 source = "elman2014finite, Theorem 3.11 and Eqs. (3.133)–(3.134)"
+
+[[node]]
+id = "exists_uniform_stabilizedMixedForm_bStable"
+source = "elman2014finite, Theorem 3.11 and Eqs. (3.110)–(3.111)"
+
+[[node]]
+id = "mixedForm_bStable_withLp_one"
+source = "elman2014finite, Theorem 3.11 and Eqs. (3.110)–(3.111)"

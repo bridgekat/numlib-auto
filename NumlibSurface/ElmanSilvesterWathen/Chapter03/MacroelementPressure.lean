@@ -144,7 +144,8 @@ def stokesRectanglePressureBasis (i : I) : P :=
 def stokesRectanglePressureMean (i : I) : P →L[ℝ] ℝ :=
   ((M.cells i).width * (M.cells i).height)⁻¹ • innerSL ℝ (stokesRectanglePressureBasis M i)
 
-private theorem stokesRectanglePressureBasis_ae (i : I) :
+/-- The cell pressure basis is represented by the indicator of its fine rectangle. -/
+theorem stokesRectanglePressureBasis_ae (i : I) :
     (stokesRectanglePressureBasis M i : V → ℝ) =ᵐ[volume.restrict (Ω : Set V)]
       ((M.cells i).cell : Set V).indicator fun _ => 1 := by
   let : IsFiniteMeasure (volume.restrict ((stokesRectangleElementPartition M).cell i : Set V)) :=

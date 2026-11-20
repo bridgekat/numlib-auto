@@ -36,7 +36,7 @@ source = 'elman2014finite, Definition 3.5'
 [[node]]
 id = 'macroelementsAndProjection'
 kind = 'definition'
-desc = 'Define shape-regular reference macroelement equivalence, pressure subspace with zero mean on each macroelement, macroelementwise constants Q_h, and their L² projection Π_h. Patch the zero-extended local tests to control (I−Π_h)p_h in L².'
+desc = 'Define shape-regular reference macroelement equivalence, pressure subspace with zero mean on each macroelement, macroelementwise constants Q_h, and their L² projection Π_h. The rectangular reference equivalence, coarse subspace, projection and assembled jump control of (I−Π_h)p_h are proved. The unstabilized macroelement patching and coarse divergence test construction remain open.'
 source = 'elman2014finite, §3.4.1, (3.119)–(3.125)'
 
 [[node]]
@@ -79,13 +79,6 @@ id = 'piecewiseConstantPressureApproximation'
 kind = 'theorem'
 desc = 'For p∈H¹, cell averaging gives ‖p−Π₀p‖≤Ch‖∇p‖ on aspect-ratio-regular rectangular meshes, fixing the L² order used for Q₂–P₀.'
 source = 'elman2014finite, §3.4.1, (3.130)'
-
-[[node]]
-id = 'stabilizedStokesMixedForm'
-kind = 'definition'
-desc = 'Set B_h=B−c_h(p,q), using weighted pressure jumps or the cell-projection c. Express the stabilized constraint, its consistency error relative to the continuous solution, and the norm controlling velocity and pressure.'
-source = 'elman2014finite, §3.4.1, (3.133)–(3.135)'
-deps = ["stokesMixedForms", "stokesJumpStabilization", "stokesPressureProjectionStabilization"]
 
 [[node]]
 id = 'theorem_3_11'

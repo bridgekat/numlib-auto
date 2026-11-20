@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "idealNavierStokesPressurePenalty_smul_viscosity"
+source = "elman2014finite, Eqs. (8.54) and (8.57)"
+
+[[node]]
+id = "scaledIdealNavierStokesPressurePenalty"
+source = "elman2014finite, Eqs. (8.54) and (8.57)"
+
+[[node]]
+id = "IsIdeallyStabilizedNavierStokes"
+source = "elman2014finite, Eqs. (8.54) and (8.57)"
+
+[[node]]
+id = "scaledIdeallyStabilizedNavierStokes_iff"
+source = "elman2014finite, Eqs. (8.54) and (8.57)"

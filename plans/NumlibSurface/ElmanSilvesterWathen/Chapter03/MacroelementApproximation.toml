@@ -1,0 +1,85 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stabilizedStokesMixedForm"
+source = "elman2014finite, Eq. (3.133)"
+
+[[node]]
+id = "stabilizedStokesMixedForm_apply"
+source = "elman2014finite, Eq. (3.133)"
+
+[[node]]
+id = "StokesRectangleMacroelementReference"
+source = "elman2014finite, Lemmas 3.7 and 3.12"
+
+[[node]]
+id = "exists_stokesRectangleMacroelement_reference_coercivity"
+source = "elman2014finite, Lemma 3.12"
+
+[[node]]
+id = "q1p0FourCellGraph_connected"
+source = "elman2014finite, Fig. 3.10, Lemma 3.12"
+
+[[node]]
+id = "stokesRectangleMacroelementPressureSpace"
+source = "elman2014finite, §3.4.1, macroelement constants"
+
+[[node]]
+id = "stokesRectangleMacroelementPressureSpace_finiteDimensional"
+source = "elman2014finite, §3.4.1, macroelement constants"
+
+[[node]]
+id = "stokesRectangleMacroelementProjection"
+source = "elman2014finite, §3.4.1, coarse pressure projection"
+
+[[node]]
+id = "stokesRectangleMacroelementPressureSpace_le"
+source = "elman2014finite, §3.4.1, coarse pressure subspace"
+
+[[node]]
+id = "stokesRectangleMacroelementProjection_norm_le"
+source = "elman2014finite, §3.4.1, coarse pressure projection"
+
+[[node]]
+id = "stokesRectangleMacroelementPressureForm_eq_zero_of_mem"
+source = "elman2014finite, §3.3.2, null space of the pressure jump"
+
+[[node]]
+id = "stokesRectangleMacroelementProjection_fluctuation_mean_zero"
+source = "elman2014finite, §3.4.1, projection splitting"
+
+[[node]]
+id = "stokesRectangleMacroelementPressureForm_controls_fluctuation"
+source = "elman2014finite, Lemma 3.12, assembled fluctuation bound"
+
+[[node]]
+id = "StokesRectangleMacroelementGeometry"
+source = "elman2014finite, Theorem 3.11, coarse rectangular geometry"
+
+[[node]]
+id = "stokesRectanglePZeroExpansion_ae_cell"
+source = "elman2014finite, Eq. (3.56)"
+
+[[node]]
+id = "exists_stokesRectangleMacroelementProjection_error_le"
+source = "elman2014finite, Eq. (3.130), applied on the coarse cells"
+
+[[node]]
+id = "stokesRectangleMacroelementPressureSpace_one"
+source = "elman2014finite, §3.3.2, constant pressure mode"
+
+[[node]]
+id = "stokesRectangleMacroelementProjection_mem_meanZero"
+source = "elman2014finite, Definition 3.5, pressure gauge"
+
+[[node]]
+id = "stokesRectanglePZeroMeanZero"
+source = "elman2014finite, Theorem 3.11, gauged pressure space"
+
+[[node]]
+id = "stokesRectangleMacroelementGaugedProjection"
+source = "elman2014finite, Theorem 3.11, coarse pressure in the gauge"
+
+[[node]]
+id = "stokesRectangleMacroelementGaugedProjection_norm_le"
+source = "elman2014finite, Theorem 3.11, coarse pressure contraction"

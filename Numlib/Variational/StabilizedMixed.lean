@@ -36,23 +36,26 @@ private theorem weighted_cross_le (δ d x y : ℝ) (hδ : 0 ≤ δ) :
     δ * (d * x * y) ≤ (δ * d ^ 2) * x ^ 2 + (δ / 4) * y ^ 2 := by
   nlinarith only [mul_nonneg hδ (sq_nonneg (d * x - y / 2))]
 
-set_option maxHeartbeats 500000 in
--- Coercivity and the two mixed pairings are combined in the product norm.
-/-- Coercive velocity energy, stable divergence tests for the coarse
-pressure, and a coercive penalty on the pressure fluctuation give mixed
-B-stability. The constant depends on the displayed bounds and is uniform
-when those bounds are fixed. -/
-theorem stabilizedMixedForm_bStable_of_coarsePressure
-    (a : U →L[ℝ] U →L[ℝ] ℝ) (b : Q →L[ℝ] U →L[ℝ] ℝ)
-    (c : Q →L[ℝ] Q →L[ℝ] ℝ) (P : Q →L[ℝ] Q)
-    {α κ L : ℝ} (hα : 0 < α) (hκ : 0 < κ) (hL : 0 ≤ L)
-    (ha : ∀ u, α * ‖u‖ ^ 2 ≤ a u u)
-    (hP : ∀ p, ‖P p‖ ≤ ‖p‖)
-    (htest : ∀ p, ∃ v, ‖v‖ ≤ L * ‖P p‖ ∧ ‖P p‖ ^ 2 ≤ b (P p) v)
-    (hc : ∀ p, κ * ‖p - P p‖ ^ 2 ≤ c p p) :
-    ∃ γ > 0, ∀ x : U × Q, γ * ‖x‖ ≤ ‖stabilizedMixedForm a b c x‖ := by
-  let A := ‖a‖ * L
-  let B := ‖b‖ * L
+set_option maxHeartbeats 550000 in
+-- The estimate combines the coarse-pressure test with the fluctuation energy.
+omit [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup Q] [NormedSpace ℝ Q] in
+/-- Uniform mixed B-stability from prescribed bounds on the velocity
+energy, divergence, and fluctuation penalty. The same constant works
+for every pair of spaces and forms satisfying these bounds. -/
+theorem exists_uniform_stabilizedMixedForm_bStable
+    {α κ L a₀ b₀ : ℝ} (hα : 0 < α) (hκ : 0 < κ) (hL : 0 ≤ L)
+    (ha₀ : 0 ≤ a₀) (hb₀ : 0 ≤ b₀) :
+    ∃ γ > 0, ∀ {U Q : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+      [NormedAddCommGroup Q] [NormedSpace ℝ Q]
+      (a : U →L[ℝ] U →L[ℝ] ℝ) (b : Q →L[ℝ] U →L[ℝ] ℝ)
+      (c : Q →L[ℝ] Q →L[ℝ] ℝ) (P : Q →L[ℝ] Q),
+      ‖a‖ ≤ a₀ → ‖b‖ ≤ b₀ →
+      (∀ u, α * ‖u‖ ^ 2 ≤ a u u) → (∀ p, ‖P p‖ ≤ ‖p‖) →
+      (∀ p, ∃ v, ‖v‖ ≤ L * ‖P p‖ ∧ ‖P p‖ ^ 2 ≤ b (P p) v) →
+      (∀ p, κ * ‖p - P p‖ ^ 2 ≤ c p p) →
+      ∀ x : U × Q, γ * ‖x‖ ≤ ‖stabilizedMixedForm a b c x‖ := by
+  let A := a₀ * L
+  let B := b₀ * L
   let s := A ^ 2 + B ^ 2 + 1
   have hs : 0 < s := by dsimp only [s]; positivity
   let δ := min α κ / (2 * s)
@@ -72,7 +75,8 @@ theorem stabilizedMixedForm_bStable_of_coarsePressure
   have hm : 0 < m := lt_min (by positivity) (lt_min (by positivity) (by positivity))
   let k := 1 + δ * L
   have hk : 0 < k := by dsimp only [k]; positivity
-  refine ⟨(m / 3) / k, by positivity, fun x => ?_⟩
+  refine ⟨(m / 3) / k, by positivity, ?_⟩
+  intro U Q _ _ _ _ a b c P hna hnb ha hP htest hc x
   rcases x with ⟨u, p⟩
   obtain ⟨v, hv, hb⟩ := htest p
   let y : U × Q := (u - δ • v, -p)
@@ -85,13 +89,17 @@ theorem stabilizedMixedForm_bStable_of_coarsePressure
     calc
       _ ≤ ‖a u v‖ := le_abs_self _
       _ ≤ ‖a‖ * ‖u‖ * ‖v‖ := a.le_opNorm₂ _ _
-      _ ≤ ‖a‖ * ‖u‖ * (L * P₀) := by gcongr
+      _ ≤ a₀ * ‖u‖ * ‖v‖ := mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right hna (norm_nonneg _)) (norm_nonneg _)
+      _ ≤ a₀ * ‖u‖ * (L * P₀) := by gcongr
       _ = _ := by dsimp only [A, U₀]; ring
   have hby : -(b (p - P p) v) ≤ B * R₀ * P₀ := by
     calc
       _ ≤ ‖b (p - P p) v‖ := neg_le_abs _
       _ ≤ ‖b‖ * ‖p - P p‖ * ‖v‖ := b.le_opNorm₂ _ _
-      _ ≤ ‖b‖ * ‖p - P p‖ * (L * P₀) := by gcongr
+      _ ≤ b₀ * ‖p - P p‖ * ‖v‖ := mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right hnb (norm_nonneg _)) (norm_nonneg _)
+      _ ≤ b₀ * ‖p - P p‖ * (L * P₀) := by gcongr
       _ = _ := by dsimp only [B, R₀]; ring
   have hbp : P₀ ^ 2 - B * R₀ * P₀ ≤ b p v := by
     have hsplit : b p v = b (P p) v + b (p - P p) v := by
@@ -161,6 +169,55 @@ theorem stabilizedMixedForm_bStable_of_coarsePressure
     rw [div_mul_eq_mul_div, div_le_iff₀ hk]
     apply (mul_le_mul_iff_right₀ ht).mp
     convert hcap using 1 <;> ring
+
+
+/-- Coercive velocity energy, stable divergence tests for the coarse
+pressure, and a coercive penalty on the pressure fluctuation give mixed
+B-stability. The constant depends on the displayed bounds and is uniform
+when those bounds are fixed. -/
+theorem stabilizedMixedForm_bStable_of_coarsePressure
+    (a : U →L[ℝ] U →L[ℝ] ℝ) (b : Q →L[ℝ] U →L[ℝ] ℝ)
+    (c : Q →L[ℝ] Q →L[ℝ] ℝ) (P : Q →L[ℝ] Q)
+    {α κ L : ℝ} (hα : 0 < α) (hκ : 0 < κ) (hL : 0 ≤ L)
+    (ha : ∀ u, α * ‖u‖ ^ 2 ≤ a u u)
+    (hP : ∀ p, ‖P p‖ ≤ ‖p‖)
+    (htest : ∀ p, ∃ v, ‖v‖ ≤ L * ‖P p‖ ∧ ‖P p‖ ^ 2 ≤ b (P p) v)
+    (hc : ∀ p, κ * ‖p - P p‖ ^ 2 ≤ c p p) :
+    ∃ γ > 0, ∀ x : U × Q, γ * ‖x‖ ≤ ‖stabilizedMixedForm a b c x‖ := by
+  obtain ⟨γ, hγ, h⟩ := exists_uniform_stabilizedMixedForm_bStable hα hκ hL
+    (norm_nonneg a) (norm_nonneg b)
+  exact ⟨γ, hγ, h a b c P le_rfl le_rfl ha hP htest hc⟩
+
+/-- A mixed stability bound for the ordinary product transfers to the
+mixed sum norm. Each norm change costs at most a factor of two. -/
+theorem mixedForm_bStable_withLp_one
+    (A : (U × Q) →L[ℝ] (U × Q) →L[ℝ] ℝ) {γ : ℝ} (hγ : 0 ≤ γ)
+    (hA : ∀ x : U × Q, γ * ‖x‖ ≤ ‖A x‖)
+    (z : WithLp 1 (U × Q)) :
+    let e := (WithLp.prodContinuousLinearEquiv 1 ℝ U Q).toContinuousLinearMap
+    (γ / 4) * ‖z‖ ≤ ‖A.bilinearComp e e z‖ := by
+  let e := WithLp.prodContinuousLinearEquiv 1 ℝ U Q
+  let G := A.bilinearComp e.toContinuousLinearMap e.toContinuousLinearMap z
+  have hnorm (w : U × Q) : ‖e.symm w‖ ≤ 2 * ‖w‖ := by
+    change ‖WithLp.toLp 1 w‖ ≤ 2 * ‖w‖
+    rw [WithLp.prod_norm_eq_of_L1]
+    change ‖w.1‖ + ‖w.2‖ ≤ 2 * max ‖w.1‖ ‖w.2‖
+    rw [two_mul]
+    exact add_le_add (le_max_left _ _) (le_max_right _ _)
+  have hdual : ‖A (e z)‖ ≤ 2 * ‖G‖ := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+    intro w
+    calc
+      ‖A (e z) w‖ = ‖G (e.symm w)‖ := by
+        change ‖A (e z) w‖ = ‖A (e z) (e (e.symm w))‖
+        rw [e.apply_symm_apply]
+      _ ≤ ‖G‖ * ‖e.symm w‖ := G.le_opNorm _
+      _ ≤ ‖G‖ * (2 * ‖w‖) := mul_le_mul_of_nonneg_left (hnorm w) (norm_nonneg _)
+      _ = _ := by ring
+  have hnorm' : ‖z‖ ≤ 2 * ‖e z‖ := by simpa only [e.symm_apply_apply] using hnorm (e z)
+  change (γ / 4) * ‖z‖ ≤ ‖G‖
+  nlinarith only [mul_le_mul_of_nonneg_left hnorm' hγ, hA (e z), hdual]
+
 
 end
 end NonlinearGalerkin

@@ -182,7 +182,8 @@ theorem scaledMixedLiftForm_compact (ν : ℝ) (u : U)
 
 set_option maxHeartbeats 5500000 in
 -- The pointwise expansion reduces the nested continuous bilinear maps.
-private theorem scaledNavierStokesMixed_apply (ν : ℝ) (lift : U) (ℓ : U →L[ℝ] ℝ)
+/-- Expanding the normalized residual gives its physical velocity and pressure rows. -/
+theorem scaledNavierStokesMixed_apply (ν : ℝ) (lift : U) (ℓ : U →L[ℝ] ℝ)
     (z w : Pair X Q) :
     stokesDiscreteMixedForm Ω X Q z w +
         (scaledMixedLiftForm Ω E X Q ν lift z w + scaledMixedConvection Ω E X Q ν z z w) -

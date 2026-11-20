@@ -42,6 +42,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementPressure
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
@@ -89,6 +90,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinBranch
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinError
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealPressureJump
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.StabilizedGalerkinForms
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.BranchRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.LinearizedError
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.LowOrderResidual
