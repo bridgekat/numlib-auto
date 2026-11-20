@@ -454,6 +454,14 @@ profile plus a homogeneous correction which cancels its value at outflow. -/
 noncomputable def forcedIntervalLayer (ε β L x : ℝ) : ℝ :=
   (x + L * (outflowLayerProfile ε β 0 L x - 1)) / β
 
+private theorem forcedIntervalLayer_derivative (ε β L : ℝ) :
+    deriv (forcedIntervalLayer ε β L) =
+      fun x => (1 + L * deriv (outflowLayerProfile ε β 0 L) x) / β := by
+  funext x
+  have h := contDiff_outflowLayerProfile ε β 0 L
+  exact (((hasDerivAt_id x).add
+    (((h.differentiable (by decide) x).hasDerivAt.sub_const 1).const_mul L)).div_const β).deriv
+
 /-- For positive diffusion, wind and interval length, the forced profile has zero
 endpoint values and solves $-\epsilon u''+\beta u'=1$. -/
 theorem forcedIntervalLayer_solves {ε β L : ℝ} (hε : 0 < ε) (hβ : 0 < β) (hL : 0 < L) :
@@ -465,12 +473,7 @@ theorem forcedIntervalLayer_solves {ε β L : ℝ} (hε : 0 < ε) (hβ : 0 < β)
   refine ⟨?_, ?_, fun x => ?_⟩
   · simp [forcedIntervalLayer, outflowLayerProfile_lo hε hβ hL]
   · simp [forcedIntervalLayer]
-  have h₁ : deriv (forcedIntervalLayer ε β L) = fun t => (1 + L * deriv g t) / β := by
-    funext y
-    have h := ((hasDerivAt_id y).add
-      (((hg.differentiable (by decide) y).hasDerivAt.sub_const 1).const_mul L)).div_const β
-    exact h.deriv
-  rw [h₁]
+  rw [forcedIntervalLayer_derivative]
   have h₂ : HasDerivAt (fun t => (1 + L * deriv g t) / β)
       (L * deriv (deriv g) x / β) x :=
     (((hg.differentiable_deriv_two x).hasDerivAt.const_mul L).const_add 1).div_const β
@@ -512,6 +515,59 @@ theorem forcedIntervalLayer_tendsto {β L x : ℝ} (hβ : 0 < β) (hL : 0 < L) (
   have h' := ((hc x).add ((hc L).mul (h.sub (hc 1)))).div_const β
   simpa only [forcedIntervalLayer, sub_self, mul_zero, add_zero] using h'
 
+
+/-- The endpoint derivative of the forced interval solution in Problem 6.1.
+The outflow endpoint is $L$, or $1$ on the normalized interval. -/
+theorem forcedIntervalLayer_outflow_derivative (ε β L : ℝ) :
+    deriv (forcedIntervalLayer ε β L) L =
+      β⁻¹ - (L / ε) / (1 - Real.exp (-(β * L) / ε)) := by
+  rw [forcedIntervalLayer_derivative]
+  dsimp only
+  rw [(hasDerivAt_outflowLayerProfile ε β 0 L L).deriv]
+  simp only [sub_self, mul_zero, Real.exp_zero, mul_one, zero_sub]
+  rw [show β / ε * -L = -(β * L) / ε by ring]
+  by_cases h : β = 0
+  · simp [h]
+  · field_simp
+    ring
+
+/-- The steep outflow derivative in Problem 6.1 is of order $epsilon^{-1}$
+with leading coefficient $-L$. -/
+theorem forcedIntervalLayer_outflow_scaledDerivativeLimit {β L : ℝ}
+    (hβ : 0 < β) (hL : 0 < L) :
+    Tendsto (fun ε => ε * deriv (forcedIntervalLayer ε β L) L) (𝓝[>] (0 : ℝ)) (𝓝 (-L)) := by
+  have hx := tendsto_exp_neg_div (neg_neg_of_pos (mul_pos hβ hL))
+  have hc (x : ℝ) : Tendsto (fun _ : ℝ => x) (𝓝[>] (0 : ℝ)) (𝓝 x) := tendsto_const_nhds
+  have hε : Tendsto (fun ε : ℝ => ε) (𝓝[>] (0 : ℝ)) (𝓝 0) := nhdsWithin_le_nhds
+  have hinv := (hc L).div ((hc 1).sub hx) (by norm_num : (1 : ℝ) - 0 ≠ 0)
+  have hlim := (hε.mul (hc β⁻¹)).sub hinv
+  simp only [zero_mul, sub_zero, div_one, zero_sub] at hlim
+  refine hlim.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with ε hε
+  have heps : 0 < ε := hε
+  simp only [Pi.div_apply, forcedIntervalLayer_outflow_derivative]
+  rw [mul_sub, div_eq_mul_inv (L / ε), ← mul_assoc, mul_div_cancel₀ _ heps.ne']
+  simp only [div_eq_mul_inv]
+
+/-- As $epsilon$ approaches zero from the right, the outflow derivative in
+Problem 6.1 tends to negative infinity. -/
+theorem forcedIntervalLayer_outflow_derivativeLimit {β L : ℝ} (hβ : 0 < β) (hL : 0 < L) :
+    Tendsto (fun ε => deriv (forcedIntervalLayer ε β L) L) (𝓝[>] (0 : ℝ)) atBot := by
+  have hlim : Tendsto (fun ε => β⁻¹ + -L * ε⁻¹) (𝓝[>] (0 : ℝ)) atBot :=
+    tendsto_atBot_add_const_left _ _ (tendsto_inv_nhdsGT_zero.const_mul_atTop_of_neg
+      (neg_neg_of_pos hL))
+  refine tendsto_atBot_mono' _ ?_ hlim
+  filter_upwards [self_mem_nhdsWithin] with ε hε
+  have heps : 0 < ε := hε
+  have hD := outflowLayer_den_pos heps hβ hL
+  rw [zero_sub, show β / ε * -L = -(β * L) / ε by ring] at hD
+  rw [forcedIntervalLayer_outflow_derivative]
+  have hle : L / ε ≤ (L / ε) / (1 - Real.exp (-(β * L) / ε)) := by
+    rw [le_div_iff₀ hD]
+    exact mul_le_of_le_one_right (div_nonneg hL.le heps.le)
+      (sub_le_self _ (Real.exp_pos _).le)
+  rw [neg_mul, ← div_eq_mul_inv, ← sub_eq_add_neg]
+  exact sub_le_sub_left hle _
 
 end ExponentialLayer
 

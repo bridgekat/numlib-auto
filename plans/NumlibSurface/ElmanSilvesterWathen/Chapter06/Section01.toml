@@ -111,11 +111,17 @@ id = "forcedIntervalLayer_tendsto"
 source = 'elman2014finite, Problem 6.1, reduced limit at fixed interior points'
 
 [[node]]
+id = "forcedIntervalLayer_outflow_derivative"
+source = 'elman2014finite, Problem 6.1, downstream slope'
+
+[[node]]
+id = "forcedIntervalLayer_outflow_scaledDerivativeLimit"
+source = 'elman2014finite, Problem 6.1, leading outflow slope'
+
+[[node]]
 id = "forcedIntervalLayer_outflow_derivativeLimit"
-kind = "theorem"
-desc = 'For positive wind and length, prove that the derivative at the downstream endpoint L tends to negative infinity as diffusion decreases to zero. The source writes x=1, which is the endpoint on the normalized unit interval.'
-source = 'elman2014finite, Problem 6.1'
-deps = ["forcedIntervalLayer_solves"]
+source = 'elman2014finite, Problem 6.1, outflow slope as diffusion decreases to zero'
+
 
 [[node]]
 id = "example_6_1_2_coefficients"
