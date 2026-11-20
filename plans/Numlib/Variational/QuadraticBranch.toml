@@ -1,0 +1,17 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "parameterizedQuadraticResidual"
+source = "elman2014finite, Theorem 8.2, local continuously differentiable branch"
+
+[[node]]
+id = "parameterizedQuadraticResidual_contDiff"
+source = "elman2014finite, Theorem 8.2, local continuously differentiable branch"
+
+[[node]]
+id = "parameterizedQuadraticResidual_hasFDerivAt_state"
+source = "elman2014finite, Theorem 8.2, local continuously differentiable branch"
+
+[[node]]
+id = "parameterizedQuadraticResidual_exists_contDiff"
+source = "elman2014finite, Theorem 8.2, local continuously differentiable branch"

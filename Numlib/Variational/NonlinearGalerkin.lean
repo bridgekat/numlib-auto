@@ -39,18 +39,19 @@ private theorem norm_bilinear_diag_sub_le (B : Bil) (x y : X) :
       add_le_add (ContinuousLinearMap.le_opNorm₂ B _ _) (ContinuousLinearMap.le_opNorm₂ B _ _)
     _ = _ := by ring
 
-/-- A quadratic equation projected onto a trial space has a unique solution
-in a prescribed ball around a continuous solution, provided its projected
+/-- A quadratic equation with an extra linear term projected onto a trial
+space has a unique solution in a prescribed ball, provided its projected
 linearization is invertible and the projection defect is small. -/
-theorem existsUnique_projectedQuadratic_near (B : Bil) (P : Op) (hP : IsIdempotentElem P)
-    {x₀ f : X} (hx₀ : x₀ + B x₀ x₀ = f)
-    (J : X ≃L[ℝ] X) (hJ : (J : Op) = 1 + P.comp (B x₀ + B.flip x₀))
+theorem existsUnique_projectedQuadratic_near_withLinearPart (B : Bil) (D : Op)
+    (P : Op) (hP : IsIdempotentElem P)
+    {x₀ f : X} (hx₀ : x₀ + (D x₀ + B x₀ x₀) = f)
+    (J : X ≃L[ℝ] X) (hJ : (J : Op) = 1 + P.comp (D + (B x₀ + B.flip x₀)))
     {C r : ℝ} (hC : 0 < C) (hr : 0 < r) (hInv : ‖(J.symm : Op)‖ ≤ C)
     (hsmall : C * ‖P‖ * ‖B‖ * r ≤ 1 / 4)
     (hdefect : 2 * C * ‖P x₀ - x₀‖ ≤ r) :
-    ∃ x : X, P x = x ∧ x + P (B x x) = P f ∧
+    ∃ x : X, P x = x ∧ x + P (D x + B x x) = P f ∧
       ‖x - x₀‖ ≤ 2 * C * ‖P x₀ - x₀‖ ∧
-      ∀ x' : X, ‖x' - x₀‖ ≤ r → x' + P (B x' x') = P f → x' = x := by
+      ∀ x' : X, ‖x' - x₀‖ ≤ r → x' + P (D x' + B x' x') = P f → x' = x := by
   let defect := P x₀ - x₀
   let S := Metric.closedBall (0 : X) r
   let g (e : X) := J.symm (defect - P (B e e))
@@ -115,7 +116,7 @@ theorem existsUnique_projectedQuadratic_near (B : Bil) (P : Op) (hP : IsIdempote
     hgS hz (edist_ne_top _ _)
   have heR : ‖e‖ ≤ r := by simpa only [S, Metric.mem_closedBall, dist_zero_right] using heS
   have heq : g e = e := he
-  have himp (w : X) : x₀ + w + P (B (x₀ + w) (x₀ + w)) - P f =
+  have himp (w : X) : x₀ + w + P (D (x₀ + w) + B (x₀ + w) (x₀ + w)) - P f =
       J w - defect + P (B w w) := by
     have hw := DFunLike.congr_fun hJ w
     change J w = _ at hw
@@ -123,7 +124,7 @@ theorem existsUnique_projectedQuadratic_near (B : Bil) (P : Op) (hP : IsIdempote
     simp only [add_apply, one_apply_eq_self, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.flip_apply, map_add, defect]
     abel
-  have hiff (w : X) : g w = w ↔ x₀ + w + P (B (x₀ + w) (x₀ + w)) = P f := by
+  have hiff (w : X) : g w = w ↔ x₀ + w + P (D (x₀ + w) + B (x₀ + w) (x₀ + w)) = P f := by
     change J.symm (defect - P (B w w)) = w ↔ _
     rw [ContinuousLinearEquiv.symm_apply_eq]
     constructor
@@ -140,7 +141,8 @@ theorem existsUnique_projectedQuadratic_near (B : Bil) (P : Op) (hP : IsIdempote
       exact (eq_sub_of_add_eq (sub_eq_zero.mp hz')).symm
   have hsol := (hiff e).mp heq
   have hfix : P (x₀ + e) = x₀ + e := by
-    have heq' : x₀ + e = P f - P (B (x₀ + e) (x₀ + e)) := eq_sub_of_add_eq hsol
+    have heq' : x₀ + e = P f - P (D (x₀ + e) + B (x₀ + e) (x₀ + e)) :=
+      eq_sub_of_add_eq hsol
     have hp (x : X) : P (P x) = P x := DFunLike.congr_fun hP x
     rw [heq', map_sub, hp, hp]
   have heb : ‖e‖ ≤ 2 * C * ‖defect‖ := by
@@ -156,6 +158,23 @@ theorem existsUnique_projectedQuadratic_near (B : Bil) (P : Op) (hP : IsIdempote
   rw [hge', heq] at h
   have hz' : ‖e' - e‖ = 0 := le_antisymm (by linarith only [h]) (norm_nonneg _)
   rw [← hsum, sub_eq_zero.mp (norm_eq_zero.mp hz')]
+
+/-- A quadratic equation projected onto a trial space has a unique solution
+in a prescribed ball around a continuous solution, provided its projected
+linearization is invertible and the projection defect is small. -/
+theorem existsUnique_projectedQuadratic_near (B : Bil) (P : Op) (hP : IsIdempotentElem P)
+    {x₀ f : X} (hx₀ : x₀ + B x₀ x₀ = f)
+    (J : X ≃L[ℝ] X) (hJ : (J : Op) = 1 + P.comp (B x₀ + B.flip x₀))
+    {C r : ℝ} (hC : 0 < C) (hr : 0 < r) (hInv : ‖(J.symm : Op)‖ ≤ C)
+    (hsmall : C * ‖P‖ * ‖B‖ * r ≤ 1 / 4)
+    (hdefect : 2 * C * ‖P x₀ - x₀‖ ≤ r) :
+    ∃ x : X, P x = x ∧ x + P (B x x) = P f ∧
+      ‖x - x₀‖ ≤ 2 * C * ‖P x₀ - x₀‖ ∧
+      ∀ x' : X, ‖x' - x₀‖ ≤ r → x' + P (B x' x') = P f → x' = x := by
+  simpa only [zero_apply, zero_add] using
+    existsUnique_projectedQuadratic_near_withLinearPart B 0 P hP
+      (by simpa only [zero_apply, zero_add] using hx₀) J
+      (by simpa only [zero_add] using hJ) hC hr hInv hsmall hdefect
 
 omit [CompleteSpace X] in
 /-- The defect of a bounded projection is bounded by the best approximation
@@ -180,23 +199,24 @@ theorem norm_projectionDefect_le_infDist (P : Op) (hP : IsIdempotentElem P) (x :
     _ ≤ ‖P‖ * ‖x - y‖ + ‖x - y‖ := add_le_add (P.le_opNorm _) le_rfl
     _ = _ := by ring
 
-/-- Strongly converging trial projections and a compact quadratic derivative
-give a unique nearby discrete solution for all sufficiently fine levels.
+/-- Strongly converging trial projections and a compact derivative of the
+linear and quadratic perturbation give a unique nearby discrete solution
+for all sufficiently fine levels.
 The discrete Jacobians stay invertible, and the error is bounded uniformly
 by the best approximation distance to the trial ranges. -/
-theorem existsUnique_projectedQuadratic_approximation (B : Bil)
+theorem existsUnique_projectedQuadratic_approximation_withLinearPart (B : Bil) (D : Op)
     (P : ℕ → Op) (hP : ∀ n, IsIdempotentElem (P n))
     (hPt : ∀ x, Tendsto (fun n => P n x) atTop (𝓝 x))
-    {x₀ f : X} (hx₀ : x₀ + B x₀ x₀ = f)
-    (hK : IsCompactOperator (B x₀ + B.flip x₀))
-    (J : X ≃L[ℝ] X) (hJ : (J : Op) = 1 + (B x₀ + B.flip x₀)) :
+    {x₀ f : X} (hx₀ : x₀ + (D x₀ + B x₀ x₀) = f)
+    (hK : IsCompactOperator (D + (B x₀ + B.flip x₀)))
+    (J : X ≃L[ℝ] X) (hJ : (J : Op) = 1 + (D + (B x₀ + B.flip x₀))) :
     ∃ C > 0, ∃ r > 0, ∀ᶠ n in atTop, ∃ x : X,
-      P n x = x ∧ x + P n (B x x) = P n f ∧
+      P n x = x ∧ x + P n (D x + B x x) = P n f ∧
       ‖x - x₀‖ ≤ C * Metric.infDist x₀ (LinearMap.range (P n : X →ₗ[ℝ] X)) ∧
       ‖x - x₀‖ ≤ r ∧
-      (1 + (P n).comp (B x + B.flip x) : Op).IsInvertible ∧
-      ∀ x' : X, ‖x' - x₀‖ ≤ r → x' + P n (B x' x') = P n f → x' = x := by
-  let K := B x₀ + B.flip x₀
+      (1 + (P n).comp (D + (B x + B.flip x)) : Op).IsInvertible ∧
+      ∀ x' : X, ‖x' - x₀‖ ≤ r → x' + P n (D x' + B x' x') = P n f → x' = x := by
+  let K := D + (B x₀ + B.flip x₀)
   let M₀ := ‖(J.symm : Op)‖
   let C := 2 * M₀ + 1
   have hM₀ : 0 ≤ M₀ := norm_nonneg _
@@ -253,13 +273,14 @@ theorem existsUnique_projectedQuadratic_approximation (B : Bil)
       _ ≤ L * r := by dsimp only [L]; gcongr; exact hM n
       _ ≤ _ := hLr
   obtain ⟨x, hPx, hsol, hx, huniq⟩ :=
-    existsUnique_projectedQuadratic_near B (P n) (hP n) hx₀ Jn hJn' hC hr hInv hrn hd.le
+    existsUnique_projectedQuadratic_near_withLinearPart B D (P n) (hP n)
+      hx₀ Jn hJn' hC hr hInv hrn hd.le
   have hxR : ‖x - x₀‖ ≤ r := hx.trans hd.le
-  let Δ := (P n).comp ((B x + B.flip x) - K)
+  let Δ := (P n).comp ((D + (B x + B.flip x)) - K)
   have hΔ : ‖Δ‖ ≤ ‖P n‖ * (2 * ‖B‖ * ‖x - x₀‖) := by
     refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
     apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
-    have he : (B x + B.flip x) - K = B (x - x₀) + B.flip (x - x₀) := by
+    have he : (D + (B x + B.flip x)) - K = B (x - x₀) + B.flip (x - x₀) := by
       simp only [K, map_sub]
       abel
     rw [he]
@@ -276,7 +297,7 @@ theorem existsUnique_projectedQuadratic_approximation (B : Bil)
       _ = 2 * (L * r) := by dsimp only [L]; ring
       _ < 1 := by linarith only [hLr]
   obtain ⟨Jx, hJx, -, -⟩ := ContinuousLinearEquiv.exists_symm_norm_le_of_add Jn Δ hsmallΔ
-  have hJx' : (Jx : Op) = 1 + (P n).comp (B x + B.flip x) := by
+  have hJx' : (Jx : Op) = 1 + (P n).comp (D + (B x + B.flip x)) := by
     rw [hJx, hJn']
     ext y
     simp only [Δ, add_apply, sub_apply, one_apply_eq_self, ContinuousLinearMap.comp_apply, map_sub]
@@ -291,5 +312,26 @@ theorem existsUnique_projectedQuadratic_approximation (B : Bil)
         (mul_le_mul_of_nonneg_right (add_le_add le_rfl (hM n)) Metric.infDist_nonneg)
         (by positivity)
     _ = _ := by ring
+
+/-- Strongly converging trial projections and a compact quadratic derivative
+give a unique nearby discrete solution for all sufficiently fine levels.
+The discrete Jacobians stay invertible, and the error is bounded uniformly
+by the best approximation distance to the trial ranges. -/
+theorem existsUnique_projectedQuadratic_approximation (B : Bil)
+    (P : ℕ → Op) (hP : ∀ n, IsIdempotentElem (P n))
+    (hPt : ∀ x, Tendsto (fun n => P n x) atTop (𝓝 x))
+    {x₀ f : X} (hx₀ : x₀ + B x₀ x₀ = f)
+    (hK : IsCompactOperator (B x₀ + B.flip x₀))
+    (J : X ≃L[ℝ] X) (hJ : (J : Op) = 1 + (B x₀ + B.flip x₀)) :
+    ∃ C > 0, ∃ r > 0, ∀ᶠ n in atTop, ∃ x : X,
+      P n x = x ∧ x + P n (B x x) = P n f ∧
+      ‖x - x₀‖ ≤ C * Metric.infDist x₀ (LinearMap.range (P n : X →ₗ[ℝ] X)) ∧
+      ‖x - x₀‖ ≤ r ∧
+      (1 + (P n).comp (B x + B.flip x) : Op).IsInvertible ∧
+      ∀ x' : X, ‖x' - x₀‖ ≤ r → x' + P n (B x' x') = P n f → x' = x := by
+  simpa only [zero_apply, zero_add] using
+    existsUnique_projectedQuadratic_approximation_withLinearPart B 0 P hP hPt
+      (by simpa only [zero_apply, zero_add] using hx₀)
+      (by simpa only [zero_add] using hK) J (by simpa only [zero_add] using hJ)
 
 end NonlinearGalerkin

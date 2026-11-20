@@ -11,3 +11,11 @@ source = "elman2014finite, Theorem 8.2, fixed-parameter projection argument"
 [[node]]
 id = "existsUnique_projectedQuadratic_approximation"
 source = "elman2014finite, Theorem 8.2, fixed-parameter projection argument"
+
+[[node]]
+id = "existsUnique_projectedQuadratic_near_withLinearPart"
+source = "elman2014finite, Theorem 8.2, fixed essential velocity lift"
+
+[[node]]
+id = "existsUnique_projectedQuadratic_approximation_withLinearPart"
+source = "elman2014finite, Theorem 8.2, fixed essential velocity lift"

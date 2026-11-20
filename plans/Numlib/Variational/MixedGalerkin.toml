@@ -7,3 +7,7 @@ source = "elman2014finite, Theorem 8.2, fixed-parameter mixed approximation"
 [[node]]
 id = "existsUnique_bStable_quadraticGalerkin"
 source = "elman2014finite, Theorem 8.2, fixed-parameter mixed approximation"
+
+[[node]]
+id = "existsUnique_bStable_quadraticGalerkin_withLinearPart"
+source = "elman2014finite, Theorem 8.2, fixed essential velocity lift"
