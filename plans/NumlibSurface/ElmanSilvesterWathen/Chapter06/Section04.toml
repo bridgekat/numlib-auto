@@ -120,14 +120,17 @@ source = 'elman2014finite, (6.61)–(6.62), single cell'
 
 [[node]]
 id = "convectionDiffusion_residualIdentity"
+source = 'elman2014finite, (6.60)–(6.62), conforming planar triangulations'
+
+[[node]]
+id = "convectionDiffusion_residualIdentity_rectangular"
 kind = "theorem"
-source = '''
-elman2014finite, (6.60)–(6.62)
-'''
 desc = '''
-For any homogeneous trace test v, a(u−u_h,v)=ℓ(v)−a(u_h,v)=∑T[(R_T,v)_T−ε∑_{E⊂∂T}(R_E*,v)_E]. The interior jump occurs twice with weight 1/2. Include nonzero Neumann data through the residual branch.
+Derive the four-edge identity on a conforming rectangular mesh, using the
+rectangle restrictions, shared traces and actual outward normal derivatives.
 '''
-deps = ["convectionDiffusion_cellResidualIdentity"]
+deps = ["convectionDiffusion_residualIdentity"]
+source = 'elman2014finite, (6.61)–(6.62), rectangular cells'
 
 [[node]]
 id = "localConvectionDiffusionEstimator"
@@ -163,7 +166,7 @@ elman2014finite, Proposition 6.11, (6.66)
 desc = '''
 Assume ‖w‖∞=1, shape-regular rectangular Q₁ and a Galerkin or SD solution. On the central cell T and its edge-neighbor patch ω_T, η_T≤C(β_{ω_T})[‖∇e‖_{ω_T}+∑_{K⊂ω_T}(h_K/ε)‖w·∇e‖_K+∑_{K⊂ω_T}(h_K/ε)‖R_K−R_K⁰‖_K], with C independent of ε.
 '''
-deps = ["convectionDiffusion_residualIdentity", "localConvectionDiffusionEstimator"]
+deps = ["convectionDiffusion_residualIdentity_rectangular", "localConvectionDiffusionEstimator"]
 
 [[node]]
 id = "theorem_6_9_corrected"
@@ -172,6 +175,27 @@ source = '''
 elman2014finite, Theorem 6.9, corrected (6.65)
 '''
 desc = '''
-Restore h_T/ε as the weight on the cell oscillation norm. Apply the residual identity to e minus its quasi-interpolant. In the SD case use the residual term of (6.41) and the bound δ_T|w_T|≤h_T/2, controlling representative versus actual cell wind as needed. Require a common essential trace or include an explicit boundary approximation term.
+On shape-regular rectangular meshes, construct the coarse quasi-interpolant
+and correction-space tests that reproduce the local mean and edge residual
+pairings and prove their mesh-uniform stability. For streamline diffusion,
+bound the coarse-test defect using (6.41) and (6.44), including representative
+versus actual wind if they differ. Use the corrected oscillation weight h_T/ε.
+Require a common essential trace or include an explicit boundary approximation term.
 '''
-deps = ["convectionDiffusion_residualIdentity", "localConvectionDiffusionEstimator"]
+deps = ["convectionDiffusion_residualIdentity_rectangular", "theorem_6_9_corrected_conditional", "convectionCorrectionBubbleSpace"]
+
+[[node]]
+id = "triangulationResidualAction_eq_cellPairings"
+source = 'elman2014finite, (6.62)–(6.64), actual cell and edge pairings'
+
+[[node]]
+id = "convectionDiffusion_errorForm_eq_zero_of_galerkin"
+source = 'elman2014finite, (6.46), Galerkin coarse test in Problem 6.8'
+
+[[node]]
+id = "theorem_6_9_corrected_conditional"
+source = 'elman2014finite, corrected (6.65), under residual test and bubble stability'
+
+[[node]]
+id = "theorem_6_9_corrected_triangulation"
+source = 'elman2014finite, corrected (6.65), conditional on a triangulation'

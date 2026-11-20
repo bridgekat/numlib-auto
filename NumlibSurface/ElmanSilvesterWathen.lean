@@ -110,8 +110,9 @@ the state Poincaré inequality. Exact block preconditioning gives a three-step M
 bound, and the matched Schur model gives regularization-uniform spectral bounds.
 Chapter 6 gives convection–diffusion scaling, exact outflow profiles, reduced streamline
 transport, the Sobolev convection boundary identity, and mixed weak well-posedness.
-It also gives streamline diffusion and conditional stability, local residual estimators,
-and counterexamples to two printed oscillation claims. The matrix analysis
+It also gives streamline diffusion and conditional stability, global residual localization
+on conforming triangles, conditional estimator reliability, and counterexamples to two
+printed oscillation claims. The matrix analysis
 gives uniform stencil formulas, sine-mode reduction, and modal oscillation criteria.
 Chapter 7 gives GMRES residual estimates, exact-arithmetic GMRES, BiCG and BiCGSTAB
 recurrences, stationary splittings,
@@ -178,7 +179,7 @@ GMRES bound for exact invertible block preconditioning.
 | §6.1 Reference problems | `Chapter06.Section01` | Nondimensionalization and exact layers |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Flux and solvability |
 | §6.3 Streamline diffusion | `Chapter06.Section03` | Interval bubbles and stabilized stencils |
-| §6.4 Theory of errors | `Chapter06.Section04` | Cell residuals and local estimators |
+| §6.4 Theory of errors | `Chapter06.Section04` | Residual assembly and bounds |
 | §6.5 Matrix properties | `Chapter06.Section05` | Stencils, sine modes and oscillation |
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
@@ -283,7 +284,8 @@ GMRES bound for exact invertible block preconditioning.
 * **Equations (6.61)–(6.62)** (correction). The outgoing computed Neumann derivative minus
   the prescribed derivative is the flux residual subtracted in the local equation.
 * **Theorem 6.9 and Remark 6.10** (correction). Zero wind can hide nonzero cell oscillation
-  in (6.65). Constant data on rectangular $Q_1$ cells can still produce oscillation.
+  in (6.65). The corrected weight is $h_T/\epsilon$ under the residual test stability
+  hypotheses. Constant data on rectangular $Q_1$ cells can still produce oscillation.
 * **Section 6.5** (correction). The Neumann load uses the viscosity factor from (6.15).
   At small mesh Péclet number a high Q₁ mode can have two negative roots.
 * **Problem 6.1** (correction). The blow-up of the interval bubble derivative is at
@@ -356,8 +358,9 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 6.** The exact side profiles in Example 6.1.2, characteristic and interior
   layer widths, and the stream-function existence and level parametrization are pending.
   The convection boundary identity for winds of lower regularity and the domain results for
-  general bounded Lipschitz domains are pending, as are the global residual identity and
-  mesh-wide error estimates.
+  general bounded Lipschitz domains are pending. For the error estimators, rectangular
+  residual localization, mesh-uniform stability of the coarse and correction-space tests,
+  the streamline diffusion coarse-test bound, and patch efficiency are pending.
   Section 6.3 still needs concrete mesh inverse constants, the global bubble space,
   mesh condensation, and higher-dimensional bubble positivity.
   Section 6.5 still needs the conforming assembly bridge and general transformed boundary load.

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import Numlib.Analysis.PDE.Elliptic.Spectral
-import Numlib.Analysis.Sobolev.Triangulation
+import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
 import Mathlib.MeasureTheory.Integral.Average
 
 /-!
@@ -13,6 +13,10 @@ import Mathlib.MeasureTheory.Integral.Average
 
 The volume residual, outward diffusive flux residuals, and local correction problem of
 §6.4.2 of [elman2014finite] give a gradient estimator and a cell oscillation term.
+On conforming triangulations without slit edges, element Green identities and
+the agreement of Sobolev test traces assemble the global error equation. The
+corrections use these same residuals. Stable tests and reproduction of the mean
+and edge loads give conditional reliability with an explicit coarse-test defect.
 
 ## Deviations from the source
 
@@ -21,12 +25,14 @@ The volume residual, outward diffusive flux residuals, and local correction prob
 * **Remark 6.10** (correction). Constant source and wind can give a nonconstant residual on
   rectangular $Q_1$ cells.
 * **Theorem 6.9** (correction). Zero wind suppresses the printed oscillation term even for a
-  nonzero exact error with zero local estimators.
+  nonzero exact error with zero local estimators. The corrected weight is
+  $h_T/\epsilon$ under the stated residual test stability bounds.
 
 ## Not formalized
 
-* Mesh-wide localization, corrected reliability, patch efficiency, and the a priori estimates
-  remain open.
+* Rectangular-mesh localization, mesh-uniform interpolation and correction-space
+  estimates, the streamline diffusion bound for the coarse-test defect, patch
+  efficiency, and the a priori estimates remain open.
 -/
 
 open MeasureTheory Set TopologicalSpace SobolevMultiIndex
@@ -246,6 +252,664 @@ theorem convectionDiffusion_cellResidualIdentity {B : BoundaryData T} (F : B.Tra
   ring
 
 end Correction
+
+section TriangulationResidual
+
+open EuclideanSpace
+
+variable {Ω : Opens V} (mesh : Triangulation Ω)
+
+local notation "b₂" => OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin 2) ℝ)
+local notation "H²[" T "]" => SobolevEuclidean 2 2 2 T
+local notation "tr₂" => ENNReal.ofNat_ne_top (n := 2)
+
+/-- Restrict a global $H^1$ function and its weak derivatives to an open triangle. -/
+noncomputable def triangulationRestrictH1 (K : mesh.elems) (v : H[Ω]) :
+    H[mesh.Kopens K] :=
+  restrictL ℝ b₂ 1 2 volume (mesh.Kopens_le K) v
+
+private theorem triangulation_restrictMeasure_le (K : mesh.elems) : μ[mesh.Kopens K] ≤ μ[Ω] :=
+  Measure.restrict_mono (mesh.K_subset K) le_rfl
+
+private noncomputable def triangulationCellSource (K : mesh.elems) (f : L²[Ω]) :
+    L²[mesh.Kopens K] :=
+  Lp.monoMeasureL (triangulation_restrictMeasure_le mesh K) f
+
+private noncomputable def triangulationCellWind (K : mesh.elems) (w : Lp V ⊤ μ[Ω]) :
+    Lp V ⊤ μ[mesh.Kopens K] :=
+  (Lp.memLp w).mono_measure (triangulation_restrictMeasure_le mesh K) |>.toLp w
+
+/-- View a cell $H^2$ function as an $H^1$ function for the transport form. -/
+noncomputable def transportLowerOrder {T : Opens V} (u : H²[T]) : H[T] :=
+  toLowerOrderL ℝ b₂ 2 T volume (by decide : 1 ≤ 2) u
+
+/-- The broken volume residual on a triangle, with the global source and wind restricted
+to that open element. -/
+noncomputable def triangulationCellResidual (ε : ℝ) (f : L²[Ω]) (w : Lp V ⊤ μ[Ω])
+    (K : mesh.elems) (U : H²[mesh.Kopens K]) : L²[mesh.Kopens K] :=
+  elementResidual ε (triangulationCellSource mesh K f) (triangulationCellWind mesh K w)
+    (transportLowerOrder U) (sobolevLaplacianL (mesh.Kopens K) U)
+
+local notation "γ[" K "]" => mesh.elemTraceL 2 tr₂ K
+local notation "γΩ" => mesh.traceL 2 tr₂
+local notation "λ[" K ", " a "]" => edgeMeasure (K.1 a) (K.1 (a + 1))
+local notation "ΓN[" Γ "]" => (frontier (Ω : Set V) \ Γ)
+
+private theorem triangulation_grad_restrict_ae (K : mesh.elems) (u : H[Ω]) :
+    gradFn (triangulationRestrictH1 mesh K u) =ᵐ[μ[mesh.Kopens K]] gradFn u := by
+  filter_upwards [ae_all_iff.2 fun i : Fin 2 =>
+    weakDeriv_restrictL (mesh.Kopens_le K) u (MultiIndexLE.single i)] with x hx
+  ext i
+  simpa only [gradFn_apply, triangulationRestrictH1] using hx i
+
+private theorem triangulation_volumeForm (ε : ℝ) (f : L²[Ω]) (w : Lp V ⊤ μ[Ω]) (u v : H[Ω]) :
+    Elliptic.load Ω f v - convectionDiffusionForm Ω ε w u v =
+      ∑ K, (Elliptic.load (mesh.Kopens K) (triangulationCellSource mesh K f)
+          (triangulationRestrictH1 mesh K v) -
+        convectionDiffusionForm (mesh.Kopens K) ε (triangulationCellWind mesh K w)
+          (triangulationRestrictH1 mesh K u) (triangulationRestrictH1 mesh K v)) := by
+  have hload : Elliptic.load Ω f v = ∑ K, Elliptic.load (mesh.Kopens K)
+      (triangulationCellSource mesh K f) (triangulationRestrictH1 mesh K v) := by
+    simp only [Elliptic.load_apply]
+    have hi : IntegrableOn (fun x => f x * fn v x) (Ω : Set V) :=
+      (Lp.memLp f).integrable_mul (memLp v)
+    rw [mesh.setIntegral_eq_sum_K hi]
+    refine Finset.sum_congr rfl fun K _ => integral_congr_ae ?_
+    filter_upwards [Lp.coeFn_monoMeasureL (triangulation_restrictMeasure_le mesh K) f,
+      fn_restrictL (mesh.Kopens_le K) v] with x hf hv
+    rw [show triangulationCellSource mesh K f x = f x from hf,
+      show fn (triangulationRestrictH1 mesh K v) x = fn v x from hv]
+  have hc : convectionForm Ω w u v = ∑ K, convectionForm (mesh.Kopens K)
+      (triangulationCellWind mesh K w) (triangulationRestrictH1 mesh K u)
+      (triangulationRestrictH1 mesh K v) := by
+    simp only [convectionForm_apply]
+    have hint := ((Lp.memLp (windDerivative Ω w u)).integrable_mul (memLp v)).congr
+      ((coeFn_windDerivative Ω w u).mono fun x hx => congrArg (· * fn v x) hx)
+    rw [mesh.setIntegral_eq_sum_K hint]
+    refine Finset.sum_congr rfl fun K _ => integral_congr_ae ?_
+    have hwind := (Lp.memLp w).mono_measure (triangulation_restrictMeasure_le mesh K)
+    filter_upwards [hwind.coeFn_toLp,
+      triangulation_grad_restrict_ae mesh K u, fn_restrictL (mesh.Kopens_le K) v] with x hw hu hv
+    rw [show triangulationCellWind mesh K w x = w x from hw, hu,
+      show fn (triangulationRestrictH1 mesh K v) x = fn v x from hv]
+  have hd : Elliptic.dirichletForm Ω u v = ∑ K, Elliptic.dirichletForm (mesh.Kopens K)
+      (triangulationRestrictH1 mesh K u) (triangulationRestrictH1 mesh K v) := by
+    simp only [Elliptic.dirichletForm_apply]
+    have hi : IntegrableOn (fun x => ∑ i : Fin 2, weakDeriv u (MultiIndexLE.single i) x *
+        weakDeriv v (MultiIndexLE.single i) x) (Ω : Set V) :=
+      integrable_finsetSum _ fun i _ =>
+        (Lp.memLp (weakDeriv u (MultiIndexLE.single i))).integrable_mul
+          (Lp.memLp (weakDeriv v (MultiIndexLE.single i)))
+    rw [mesh.setIntegral_eq_sum_K hi]
+    refine Finset.sum_congr rfl fun K _ => integral_congr_ae ?_
+    filter_upwards [ae_all_iff.2 (fun i : Fin 2 => weakDeriv_restrictL (mesh.Kopens_le K) u
+      (MultiIndexLE.single i)),
+      ae_all_iff.2 (fun i : Fin 2 => weakDeriv_restrictL (mesh.Kopens_le K) v
+        (MultiIndexLE.single i))] with x hu hv
+    refine Finset.sum_congr rfl fun i _ => ?_
+    exact congrArg₂ (· * ·) (hu i).symm (hv i).symm
+  simp only [convectionDiffusionForm_apply, hload, hc, hd]
+  rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.mul_sum]
+
+/-- The outward normal derivative of the broken $H^2$ field on the boundary of a cell. -/
+noncomputable def triangulationOutwardFlux (U : ∀ K : mesh.elems, H²[mesh.Kopens K])
+    (K : mesh.elems) : V → ℝ :=
+  (mesh.elemTraceFamily K).normalTrace (U K)
+
+/-- The flux residual at a triangle-edge incidence. Interior incidences each carry half
+of the two outward derivatives. Boundary incidences carry the Neumann mismatch on the
+Neumann part and zero on the Dirichlet part. The boundary split may cut an edge. -/
+noncomputable def triangulationEdgeResidual (ΓD : Set V)
+    (gN : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓN[ΓD]))
+    (U : ∀ K : mesh.elems, H²[mesh.Kopens K]) (K : mesh.elems) (a : Fin 3) : V → ℝ := by
+  classical
+  exact if h : mesh.IsBoundaryEdge K a then
+    ΓN[ΓD].indicator (edgeResidual (.neumann (triangulationOutwardFlux mesh U K) (gN : V → ℝ)))
+  else
+    edgeResidual (.interior (triangulationOutwardFlux mesh U K)
+      (triangulationOutwardFlux mesh U (mesh.partner K a h).1))
+
+private theorem triangulation_inner_normalTrace_eq_sum (K : mesh.elems)
+    (U : ∀ K : mesh.elems, H²[mesh.Kopens K]) (v : H[Ω]) :
+    let F := mesh.elemTraceFamily K
+    ⟪(F.memLp_normalTrace (U K)).toLp (F.normalTrace (U K)), γ[K] v⟫_ℝ =
+      ∑ a : Fin 3, ∫ x, triangulationOutwardFlux mesh U K x * γ[K] v x ∂λ[K, a] := by
+  let F := mesh.elemTraceFamily K
+  let q := triangulationOutwardFlux mesh U K
+  let t : Lp ℝ 2 (mesh.elemBoundaryData K).σ := γ[K] v
+  change ⟪(F.memLp_normalTrace (U K)).toLp q, t⟫_ℝ = _
+  rw [L2.inner_eq_integral_mul]
+  have heq : (∫ x, (F.memLp_normalTrace (U K)).toLp q x * t x ∂(mesh.elemBoundaryData K).σ) =
+      ∫ x, q x * t x ∂(mesh.elemBoundaryData K).σ :=
+    integral_congr_ae ((F.memLp_normalTrace (U K)).coeFn_toLp.mono fun x hx =>
+      congrArg (· * t x) hx)
+  rw [heq]
+  have hi := (F.memLp_normalTrace (U K)).integrable_mul (Lp.memLp (γ[K] v))
+  have hE (a : Fin 3) : Integrable (fun x => q x * γ[K] v x) λ[K, a] :=
+    hi.mono_measure (edgeMeasure_le_triangleBoundaryMeasure K.1 a)
+  change (∫ x, q x * t x ∂triangleBoundaryMeasure (K.1 0) (K.1 1) (K.1 2)) =
+    ∑ a : Fin 3, ∫ x, q x * t x ∂λ[K, a]
+  rw [Fin.sum_univ_three]
+  exact integral_triangleBoundaryMeasure (hE 0) (hE 1) (hE 2)
+
+private theorem triangulation_neumann_pairing {ΓD : Set V} (hΓD : MeasurableSet ΓD)
+    (gN : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓN[ΓD])) (v : H[Ω]) :
+    ⟪gN, Lp.monoMeasureL Measure.restrict_le_self (γΩ v)⟫_ℝ =
+      ∑ e ∈ mesh.boundaryEdges,
+        ∫ x, (ΓN[ΓD].indicator (gN : V → ℝ)) x * γ[e.1] v x ∂λ[e.1, e.2] := by
+  have hΓN : MeasurableSet ΓN[ΓD] := isClosed_frontier.measurableSet.diff hΓD
+  rw [L2.inner_eq_integral_mul]
+  have heq : (∫ x, gN x * (Lp.monoMeasureL Measure.restrict_le_self (γΩ v) :
+      Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓN[ΓD])) x ∂mesh.boundaryMeasure.restrict ΓN[ΓD]) =
+      ∫ x in ΓN[ΓD], gN x * γΩ v x ∂mesh.boundaryMeasure := by
+    exact integral_congr_ae ((Lp.coeFn_monoMeasureL Measure.restrict_le_self (γΩ v)).mono
+      fun x hx => congrArg (gN x * ·) hx)
+  rw [heq, ← integral_indicator hΓN]
+  have hf := (memLp_indicator_iff_restrict hΓN.nullMeasurableSet).mpr (Lp.memLp gN)
+  have hi : Integrable (fun x => (ΓN[ΓD].indicator (gN : V → ℝ)) x * γΩ v x)
+      mesh.boundaryMeasure := hf.integrable_mul (Lp.memLp (γΩ v))
+  simp_rw [Set.indicator_mul_left]
+  rw [mesh.integral_boundaryMeasure (fun e he =>
+    hi.mono_measure (mesh.edgeMeasure_le_boundaryMeasure (Triangulation.mem_boundaryEdges.1 he)))]
+  refine Finset.sum_congr rfl fun e he => integral_congr_ae ?_
+  exact (mesh.traceL_ae_eq_triangle tr₂ (Triangulation.mem_boundaryEdges.1 he) v).mono
+    fun x hx => congrArg ((ΓN[ΓD].indicator (gN : V → ℝ)) x * ·) hx
+
+private theorem triangulation_edgeResidual_add_partner (hI : mesh.InteriorEdgesSubset)
+    {ΓD : Set V} (gN : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓN[ΓD]))
+    (U : ∀ K : mesh.elems, H²[mesh.Kopens K]) (v : H[Ω])
+    {K L : mesh.elems} {a b : Fin 3} (h : mesh.IsPartner K a L b) :
+    (∫ x, triangulationEdgeResidual mesh ΓD gN U K a x * γ[K] v x ∂λ[K, a]) +
+      (∫ x, triangulationEdgeResidual mesh ΓD gN U L b x * γ[L] v x ∂λ[L, b]) =
+    (∫ x, triangulationOutwardFlux mesh U K x * γ[K] v x ∂λ[K, a]) +
+      (∫ x, triangulationOutwardFlux mesh U L x * γ[L] v x ∂λ[L, b]) := by
+  classical
+  have hpK := (Triangulation.partner_unique h (mesh.isPartner_partner K a h.not_isBoundaryEdge)).1
+  have hpL := (Triangulation.partner_unique h.symm
+    (mesh.isPartner_partner L b h.symm.not_isBoundaryEdge)).1
+  simp only [triangulationEdgeResidual, dite_eq_right h.not_isBoundaryEdge,
+    dite_eq_right h.symm.not_isBoundaryEdge, hpK, hpL]
+  rw [h.edgeMeasure_eq]
+  let q := triangulationOutwardFlux mesh U K
+  let r := triangulationOutwardFlux mesh U L
+  let t := γ[K] v
+  let s := γ[L] v
+  have ht : (t : V → ℝ) =ᵐ[λ[K, a]] s := mesh.traceL_partner_ae_eq hI tr₂ h v
+  have hq : MemLp q 2 λ[K, a] :=
+    ((mesh.elemTraceFamily K).memLp_normalTrace (U K)).mono_measure
+      (edgeMeasure_le_triangleBoundaryMeasure K.1 a)
+  have hr : MemLp r 2 λ[K, a] := by
+    rw [← h.edgeMeasure_eq]
+    exact ((mesh.elemTraceFamily L).memLp_normalTrace (U L)).mono_measure
+      (edgeMeasure_le_triangleBoundaryMeasure L.1 b)
+  have htLp : MemLp (t : V → ℝ) 2 λ[K, a] :=
+    (Lp.memLp t).mono_measure (edgeMeasure_le_triangleBoundaryMeasure K.1 a)
+  have hsLp : MemLp (s : V → ℝ) 2 λ[K, a] := htLp.ae_eq ht
+  have hhalf (p q : V → ℝ) (hp : MemLp p 2 λ[K, a]) (hq : MemLp q 2 λ[K, a]) :
+      MemLp (edgeResidual (.interior p q)) 2 λ[K, a] := (hp.add hq).const_smul (1 / 2 : ℝ)
+  have h₁ : Integrable (fun x => edgeResidual (.interior q r) x * t x) λ[K, a] :=
+    (hhalf q r hq hr).integrable_mul htLp
+  have h₂ : Integrable (fun x => edgeResidual (.interior r q) x * s x) λ[K, a] :=
+    (hhalf r q hr hq).integrable_mul hsLp
+  have h₃ : Integrable (fun x => q x * t x) λ[K, a] := hq.integrable_mul htLp
+  have h₄ : Integrable (fun x => r x * s x) λ[K, a] := hr.integrable_mul hsLp
+  change (∫ x, _ ∂λ[K, a]) + (∫ x, _ ∂λ[K, a]) = (∫ x, _ ∂λ[K, a]) + (∫ x, _ ∂λ[K, a])
+  rw [← integral_add h₁ h₂, ← integral_add h₃ h₄]
+  refine integral_congr_ae (ht.mono fun x hx => ?_)
+  change edgeResidual (.interior q r) x * t x + edgeResidual (.interior r q) x * s x =
+    q x * t x + r x * s x
+  rw [← hx, ← add_mul, ← add_mul]
+  exact congrArg (fun f : V → ℝ => f x * t x) (edgeResidual_interior_add q r)
+
+private theorem triangulation_boundaryResidual_pairing {ΓD : Set V} (hΓD : MeasurableSet ΓD)
+    (gN : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓN[ΓD]))
+    (U : ∀ K : mesh.elems, H²[mesh.Kopens K]) (v : H[Ω])
+    (hv : Lp.monoMeasureL (μ := mesh.boundaryMeasure) (ν := mesh.boundaryMeasure.restrict ΓD)
+      Measure.restrict_le_self (γΩ v) = (0 : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓD)))
+    {K : mesh.elems} {a : Fin 3} (hb : mesh.IsBoundaryEdge K a) :
+    (∫ x, triangulationEdgeResidual mesh ΓD gN U K a x * γ[K] v x ∂λ[K, a]) =
+      (∫ x, triangulationOutwardFlux mesh U K x * γ[K] v x ∂λ[K, a]) -
+      (∫ x, (ΓN[ΓD].indicator (gN : V → ℝ)) x * γ[K] v x ∂λ[K, a]) := by
+  classical
+  let q := triangulationOutwardFlux mesh U K
+  let t := γ[K] v
+  let g := ΓN[ΓD].indicator (gN : V → ℝ)
+  have hΓN : MeasurableSet ΓN[ΓD] := isClosed_frontier.measurableSet.diff hΓD
+  have hbμ := mesh.edgeMeasure_le_boundaryMeasure hb
+  have ht : MemLp (t : V → ℝ) 2 λ[K, a] :=
+    (Lp.memLp t).mono_measure (edgeMeasure_le_triangleBoundaryMeasure K.1 a)
+  have hq : MemLp q 2 λ[K, a] :=
+    ((mesh.elemTraceFamily K).memLp_normalTrace (U K)).mono_measure
+      (edgeMeasure_le_triangleBoundaryMeasure K.1 a)
+  have hg : MemLp g 2 λ[K, a] :=
+    ((memLp_indicator_iff_restrict hΓN.nullMeasurableSet).mpr (Lp.memLp gN)).mono_measure hbμ
+  have hI₁ : Integrable (fun x => q x * t x) λ[K, a] := hq.integrable_mul ht
+  have hI₂ : Integrable (fun x => g x * t x) λ[K, a] := hg.integrable_mul ht
+  change _ = (∫ x, q x * t x ∂λ[K, a]) - (∫ x, g x * t x ∂λ[K, a])
+  rw [← integral_sub hI₁ hI₂, triangulationEdgeResidual, dite_eq_left hb]
+  have hzero : (γΩ v : V → ℝ) =ᵐ[mesh.boundaryMeasure.restrict ΓD] 0 :=
+    (Lp.coeFn_monoMeasureL Measure.restrict_le_self (γΩ v)).symm.trans
+      (Lp.eq_zero_iff_ae_eq_zero.mp hv)
+  refine integral_congr_ae ?_
+  filter_upwards [ae_mono hbμ ((ae_restrict_iff' hΓD).mp hzero),
+    ae_mono hbμ mesh.boundaryData.ae_mem_frontier, mesh.traceL_ae_eq_triangle tr₂ hb v]
+    with x hd hfr htrace
+  change (ΓN[ΓD].indicator (fun y => q y - gN y)) x * t x = q x * t x - g x * t x
+  by_cases hx : x ∈ ΓD
+  · have hz : t x = 0 := htrace.symm.trans (hd hx)
+    simp [hz]
+  · have hxN : x ∈ ΓN[ΓD] := ⟨hfr, hx⟩
+    simp only [g, Set.indicator_of_mem hxN]
+    ring
+
+private theorem triangulation_residualFlux_sum (hI : mesh.InteriorEdgesSubset)
+    {ΓD : Set V} (hΓD : MeasurableSet ΓD)
+    (gN : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓN[ΓD]))
+    (U : ∀ K : mesh.elems, H²[mesh.Kopens K]) (v : H[Ω])
+    (hv : Lp.monoMeasureL (μ := mesh.boundaryMeasure) (ν := mesh.boundaryMeasure.restrict ΓD)
+      Measure.restrict_le_self (γΩ v) = (0 : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓD))) :
+    (∑ K, ∑ a : Fin 3, ∫ x, triangulationEdgeResidual mesh ΓD gN U K a x * γ[K] v x ∂λ[K, a]) =
+      (∑ K, ∑ a : Fin 3, ∫ x, triangulationOutwardFlux mesh U K x * γ[K] v x ∂λ[K, a]) -
+      ⟪gN, Lp.monoMeasureL Measure.restrict_le_self (γΩ v)⟫_ℝ := by
+  classical
+  let res (K : mesh.elems) (a : Fin 3) := ∫ x, triangulationEdgeResidual mesh ΓD gN U K a x *
+    γ[K] v x ∂λ[K, a]
+  let out (K : mesh.elems) (a : Fin 3) := ∫ x, triangulationOutwardFlux mesh U K x *
+    γ[K] v x ∂λ[K, a]
+  let data (e : mesh.elems × Fin 3) := ∫ x, (ΓN[ΓD].indicator (gN : V → ℝ)) x *
+    γ[e.1] v x ∂λ[e.1, e.2]
+  have hi := mesh.sum_interior_eq_zero_of_add_partner (fun K a => res K a - out K a)
+    (fun K a L b h => by
+      have he : res K a + res L b = out K a + out L b :=
+        triangulation_edgeResidual_add_partner mesh hI gN U v h
+      linarith only [he])
+  have he : (∑ K, ∑ a : Fin 3, (res K a - out K a)) = -(∑ e ∈ mesh.boundaryEdges, data e) := by
+    rw [← Fintype.sum_prod_type', ← Finset.sum_filter_add_sum_filter_not Finset.univ
+      (fun e : mesh.elems × Fin 3 => mesh.IsBoundaryEdge e.1 e.2), hi, add_zero,
+      ← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun e he => ?_
+    have hb : mesh.IsBoundaryEdge e.1 e.2 := (Finset.mem_filter.mp he).2
+    have hh : res e.1 e.2 = out e.1 e.2 - data e :=
+      triangulation_boundaryResidual_pairing mesh hΓD gN U v hv hb
+    linarith only [hh]
+  simp only [Finset.sum_sub_distrib] at he
+  rw [triangulation_neumann_pairing mesh hΓD]
+  change (∑ K, ∑ a : Fin 3, res K a) = (∑ K, ∑ a : Fin 3, out K a) -
+    ∑ e ∈ mesh.boundaryEdges, data e
+  linarith only [he]
+
+/-- The assembled residual action with one term for every triangle and each of its
+three edge incidences. The test uses its actual broken volume and edge traces. -/
+noncomputable def triangulationResidualAction (ε : ℝ) (f : L²[Ω]) (w : Lp V ⊤ μ[Ω])
+    (ΓD : Set V) (gN : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓN[ΓD]))
+    (U : ∀ K : mesh.elems, H²[mesh.Kopens K]) (v : H[Ω]) : ℝ :=
+  ∑ K, (⟪triangulationCellResidual mesh ε f w K (U K),
+        weakDeriv (triangulationRestrictH1 mesh K v) 0⟫_ℝ -
+    ε * ∑ a : Fin 3, ∫ x, triangulationEdgeResidual mesh ΓD gN U K a x * γ[K] v x ∂λ[K, a])
+
+/-- The global load minus the discrete form is the broken residual action on any
+test with zero Dirichlet trace. The open triangles cover the volume almost
+everywhere. The two incidences of an interior edge use their common test trace. -/
+theorem triangulationResidualAction_eq_load_sub_form (hI : mesh.InteriorEdgesSubset)
+    {ΓD : Set V} (hΓD : MeasurableSet ΓD)
+    (ε : ℝ) (f : L²[Ω]) (w : Lp V ⊤ μ[Ω])
+    (gN : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓN[ΓD]))
+    (uh v : H[Ω]) (U : ∀ K : mesh.elems, H²[mesh.Kopens K])
+    (hU : ∀ K, transportLowerOrder (U K) = triangulationRestrictH1 mesh K uh)
+    (hv : Chapter01.poissonBoundaryTrace (mesh.traceFamily hI) ΓD v = 0) :
+    convectionDiffusionLoad Ω ε
+      (Chapter01.poissonBoundaryTrace (mesh.traceFamily hI) ΓN[ΓD]) f gN v -
+      convectionDiffusionForm Ω ε w uh v =
+        triangulationResidualAction mesh ε f w ΓD gN U v := by
+  have hc (K : mesh.elems) :
+      Elliptic.load (mesh.Kopens K) (triangulationCellSource mesh K f)
+          (triangulationRestrictH1 mesh K v) -
+        convectionDiffusionForm (mesh.Kopens K) ε (triangulationCellWind mesh K w)
+          (triangulationRestrictH1 mesh K uh) (triangulationRestrictH1 mesh K v) =
+      ⟪triangulationCellResidual mesh ε f w K (U K),
+        weakDeriv (triangulationRestrictH1 mesh K v) 0⟫_ℝ -
+        ε * ∑ a : Fin 3, ∫ x, triangulationOutwardFlux mesh U K x * γ[K] v x ∂λ[K, a] := by
+    let F := mesh.elemTraceFamily K
+    have he := convectionDiffusion_cellResidualIdentity F ε (triangulationCellSource mesh K f)
+      (triangulationCellWind mesh K w) 0 (U K) (triangulationRestrictH1 mesh K v)
+    dsimp only at he
+    have hload0 : convectionDiffusionLoad (mesh.Kopens K) ε (F.traceL 2 tr₂)
+        (triangulationCellSource mesh K f) 0 (triangulationRestrictH1 mesh K v) =
+      Elliptic.load (mesh.Kopens K) (triangulationCellSource mesh K f)
+        (triangulationRestrictH1 mesh K v) := by
+      have hzero : (innerSL ℝ (0 : Lp ℝ 2 (mesh.elemBoundaryData K).σ)) = 0 := map_zero _
+      unfold convectionDiffusionLoad
+      rw [hzero, ContinuousLinearMap.zero_comp, smul_zero, add_zero]
+    rw [hload0] at he
+    simp only [edgeResidual, sub_zero] at he
+    change Elliptic.load (mesh.Kopens K) _ _ -
+      convectionDiffusionForm (mesh.Kopens K) ε _ (transportLowerOrder (U K)) _ =
+      ⟪triangulationCellResidual mesh ε f w K (U K),
+        weakDeriv (triangulationRestrictH1 mesh K v) 0⟫_ℝ -
+      ε * ⟪(F.memLp_normalTrace (U K)).toLp (F.normalTrace (U K)), γ[K] v⟫_ℝ at he
+    rw [hU K, triangulation_inner_normalTrace_eq_sum mesh K U v] at he
+    exact he
+  have hflux := triangulation_residualFlux_sum mesh hI hΓD gN U v hv
+  have hvol := (triangulation_volumeForm mesh ε f w uh v).trans
+    (Finset.sum_congr rfl fun K _ => hc K)
+  simp only [Finset.sum_sub_distrib, ← Finset.mul_sum] at hvol
+  unfold triangulationResidualAction
+  simp only [Finset.sum_sub_distrib, ← Finset.mul_sum]
+  rw [hflux]
+  change Elliptic.load Ω f v +
+      ε * ⟪gN, Lp.monoMeasureL Measure.restrict_le_self (γΩ v)⟫_ℝ -
+      convectionDiffusionForm Ω ε w uh v = _
+  linarith only [hvol]
+
+/-- **Equations (6.60)–(6.62)** of [elman2014finite] on a conforming triangulation
+without slit edges. The exact error pairs with the assembled volume residual,
+the two half jumps on interior edges, and the outward derivative minus the
+prescribed Neumann datum on the natural boundary. -/
+theorem convectionDiffusion_residualIdentity (hI : mesh.InteriorEdgesSubset)
+    {ΓD : Set V} (hΓD : MeasurableSet ΓD)
+    (ε : ℝ) (f : L²[Ω]) (w : Lp V ⊤ μ[Ω])
+    (gD : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓD))
+    (gN : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓN[ΓD]))
+    (u uh v : H[Ω]) (U : ∀ K : mesh.elems, H²[mesh.Kopens K])
+    (hU : ∀ K, transportLowerOrder (U K) = triangulationRestrictH1 mesh K uh)
+    (hu : IsWeakConvectionDiffusionSolution Ω (mesh.traceFamily hI) ΓD ε w gD gN f u)
+    (hv : Chapter01.poissonBoundaryTrace (mesh.traceFamily hI) ΓD v = 0) :
+    convectionDiffusionForm Ω ε w (u - uh) v =
+      triangulationResidualAction mesh ε f w ΓD gN U v := by
+  have he : convectionDiffusionForm Ω ε w u v =
+      convectionDiffusionLoad Ω ε
+        (Chapter01.poissonBoundaryTrace (mesh.traceFamily hI) ΓN[ΓD]) f gN v := hu.2 v hv
+  rw [map_sub, sub_apply, he]
+  exact triangulationResidualAction_eq_load_sub_form mesh hI hΓD ε f w gN uh v U hU hv
+
+private theorem triangulationOutwardFlux_memLp (U : ∀ K : mesh.elems, H²[mesh.Kopens K])
+    (K : mesh.elems) (a : Fin 3) :
+    MemLp (triangulationOutwardFlux mesh U K) 2 λ[K, a] :=
+  ((mesh.elemTraceFamily K).memLp_normalTrace (U K)).mono_measure
+    (edgeMeasure_le_triangleBoundaryMeasure K.1 a)
+
+private theorem triangulationNeumann_memLp {ΓD : Set V} (hΓD : MeasurableSet ΓD)
+    (gN : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓN[ΓD]))
+    {K : mesh.elems} {a : Fin 3} (hb : mesh.IsBoundaryEdge K a) :
+    MemLp (ΓN[ΓD].indicator (gN : V → ℝ)) 2 λ[K, a] := by
+  have hΓN : MeasurableSet ΓN[ΓD] := isClosed_frontier.measurableSet.diff hΓD
+  exact ((memLp_indicator_iff_restrict hΓN.nullMeasurableSet).mpr (Lp.memLp gN)).mono_measure
+    (mesh.edgeMeasure_le_boundaryMeasure hb)
+
+private theorem triangulationPartnerFlux_memLp (U : ∀ K : mesh.elems, H²[mesh.Kopens K])
+    {K : mesh.elems} {a : Fin 3} (hb : ¬ mesh.IsBoundaryEdge K a) :
+    MemLp (triangulationOutwardFlux mesh U (mesh.partner K a hb).1) 2 λ[K, a] := by
+  rw [← (mesh.isPartner_partner K a hb).edgeMeasure_eq]
+  exact triangulationOutwardFlux_memLp mesh U _ _
+
+private noncomputable def triangulationCorrectionEdgeData {ΓD : Set V} (hΓD : MeasurableSet ΓD)
+    (gN : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓN[ΓD]))
+    (U : ∀ K : mesh.elems, H²[mesh.Kopens K]) (K : mesh.elems) (a : Fin 3) :
+    ResidualEdgeData (Lp ℝ 2 λ[K, a]) := by
+  classical
+  let q := triangulationOutwardFlux mesh U K
+  let hq := triangulationOutwardFlux_memLp mesh U K a
+  have hΓN : MeasurableSet ΓN[ΓD] := isClosed_frontier.measurableSet.diff hΓD
+  exact if hb : mesh.IsBoundaryEdge K a then
+    .neumann ((hq.indicator hΓN.nullMeasurableSet).toLp (ΓN[ΓD].indicator q))
+      ((triangulationNeumann_memLp mesh hΓD gN hb).toLp (ΓN[ΓD].indicator (gN : V → ℝ)))
+  else
+    .interior (hq.toLp q) ((triangulationPartnerFlux_memLp mesh U hb).toLp
+      (triangulationOutwardFlux mesh U (mesh.partner K a hb).1))
+
+/-- Correction face data from the actual triangle traces and flux residuals.
+On a boundary incidence the two input normal derivatives are restricted to
+the Neumann part before subtraction. -/
+noncomputable def triangulationCorrectionFaces {ΓD : Set V} (hΓD : MeasurableSet ΓD)
+    (gN : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓN[ΓD]))
+    (U : ∀ K : mesh.elems, H²[mesh.Kopens K]) (K : mesh.elems) :
+    CorrectionFaces (mesh.Kopens K) (Fin 3) where
+  measure a := λ[K, a]
+  trace a := (Lp.monoMeasureL (edgeMeasure_le_triangleBoundaryMeasure K.1 a)).comp
+    ((mesh.elemTraceFamily K).traceL 2 tr₂)
+  data a := triangulationCorrectionEdgeData mesh hΓD gN U K a
+
+private theorem coeFn_triangulationCorrectionEdgeData {ΓD : Set V} (hΓD : MeasurableSet ΓD)
+    (gN : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓN[ΓD]))
+    (U : ∀ K : mesh.elems, H²[mesh.Kopens K]) (K : mesh.elems) (a : Fin 3) :
+    ((edgeResidual (triangulationCorrectionEdgeData mesh hΓD gN U K a) :
+      Lp ℝ 2 λ[K, a]) : V → ℝ) =ᵐ[λ[K, a]] triangulationEdgeResidual mesh ΓD gN U K a := by
+  classical
+  have hΓN : MeasurableSet ΓN[ΓD] := isClosed_frontier.measurableSet.diff hΓD
+  let q := triangulationOutwardFlux mesh U K
+  let hq := triangulationOutwardFlux_memLp mesh U K a
+  by_cases hb : mesh.IsBoundaryEdge K a
+  · let p := (hq.indicator hΓN.nullMeasurableSet).toLp (ΓN[ΓD].indicator q)
+    let g := (triangulationNeumann_memLp mesh hΓD gN hb).toLp (ΓN[ΓD].indicator (gN : V → ℝ))
+    rw [triangulationCorrectionEdgeData, triangulationEdgeResidual,
+      dite_eq_left hb, dite_eq_left hb]
+    change ⇑(p - g) =ᵐ[λ[K, a]] ΓN[ΓD].indicator (fun x => q x - gN x)
+    filter_upwards [Lp.coeFn_sub p g, (hq.indicator hΓN.nullMeasurableSet).coeFn_toLp,
+      (triangulationNeumann_memLp mesh hΓD gN hb).coeFn_toLp] with x hsub hp hg
+    simp only [Pi.sub_apply] at hsub
+    rw [hsub, show p x = ΓN[ΓD].indicator q x from hp,
+      show g x = ΓN[ΓD].indicator (gN : V → ℝ) x from hg]
+    by_cases hx : x ∈ ΓN[ΓD] <;> simp [hx]
+  · let p := hq.toLp q
+    let r := triangulationOutwardFlux mesh U (mesh.partner K a hb).1
+    let hr := triangulationPartnerFlux_memLp mesh U hb
+    let s := hr.toLp r
+    rw [triangulationCorrectionEdgeData, triangulationEdgeResidual,
+      dite_eq_right hb, dite_eq_right hb]
+    change ⇑((1 / 2 : ℝ) • (p + s)) =ᵐ[λ[K, a]] fun x => (1 / 2 : ℝ) * (q x + r x)
+    filter_upwards [Lp.coeFn_smul (1 / 2 : ℝ) (p + s), Lp.coeFn_add p s,
+      hq.coeFn_toLp, hr.coeFn_toLp] with x hmul hadd hp hr
+    rw [hmul, Pi.smul_apply, smul_eq_mul, hadd, Pi.add_apply,
+      show p x = q x from hp, show s x = r x from hr]
+
+/-- The assembled residual is the sum of full cell loads for the actual
+correction faces evaluated on the restrictions of the test. -/
+theorem triangulationResidualAction_eq_cellPairings {ΓD : Set V} (hΓD : MeasurableSet ΓD)
+    (ε : ℝ) (f : L²[Ω]) (w : Lp V ⊤ μ[Ω])
+    (gN : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓN[ΓD]))
+    (U : ∀ K : mesh.elems, H²[mesh.Kopens K]) (v : H[Ω]) :
+    triangulationResidualAction mesh ε f w ΓD gN U v =
+      ∑ K, let faces := triangulationCorrectionFaces mesh hΓD gN U K
+        let vK := triangulationRestrictH1 mesh K v
+        (⟪triangulationCellResidual mesh ε f w K (U K), weakDeriv vK 0⟫_ℝ -
+          ε * ∑ a, ⟪edgeResidual (faces.data a), faces.trace a vK⟫_ℝ) := by
+  unfold triangulationResidualAction
+  refine Finset.sum_congr rfl fun K _ => ?_
+  congr 2
+  apply Finset.sum_congr rfl
+  intro a _
+  let q := edgeResidual (triangulationCorrectionEdgeData mesh hΓD gN U K a)
+  let t := Lp.monoMeasureL (edgeMeasure_le_triangleBoundaryMeasure K.1 a) (γ[K] v)
+  change (∫ x, _ ∂λ[K, a]) = ⟪q, t⟫_ℝ
+  rw [L2.inner_eq_integral_mul]
+  refine integral_congr_ae ?_
+  filter_upwards [coeFn_triangulationCorrectionEdgeData mesh hΓD gN U K a,
+    Lp.coeFn_monoMeasureL (edgeMeasure_le_triangleBoundaryMeasure K.1 a) (γ[K] v)]
+    with x hq ht
+  rw [show q x = _ from hq, show t x = _ from ht]
+
+end TriangulationResidual
+
+section Reliability
+
+variable {n : ℕ} {T : Opens (FlowSpace n)} {E : Type*} [Fintype E]
+
+/-- A cell's full residual load is the correction load using the mean plus a volume
+pairing with the centered residual. The edge contributions are identical. -/
+theorem localResidual_split [IsFiniteMeasure (μ[T])] (ε : ℝ) (r : L²[T])
+    (faces : CorrectionFaces T E) (v : H[T]) :
+    (⟪r, weakDeriv v 0⟫_ℝ - ε * ∑ a, ⟪edgeResidual (faces.data a), faces.trace a v⟫_ℝ) =
+      localCorrectionLoad ε (elementResidualMean r) faces v +
+        ⟪r - Lp.const 2 (μ[T]) (elementResidualMean r), weakDeriv v 0⟫_ℝ := by
+  rw [localCorrectionLoad_apply, inner_sub_left]
+  ring
+
+/-- Test the local correction with a bubble that reproduces the mean and edge load
+of the residual test. The remaining term is the volume oscillation. -/
+theorem localResidual_le_estimator_add_oscillation [IsFiniteMeasure (μ[T])]
+    {ε : ℝ} (hε : 0 ≤ ε) (r : L²[T]) (faces : CorrectionFaces T E)
+    (Q : Submodule ℝ H[T]) (u v b : H[T])
+    (hu : IsLocalConvectionDiffusionCorrection ε r faces Q u) (hb : b ∈ Q)
+    (hmatch : localCorrectionLoad ε (elementResidualMean r) faces v =
+      localCorrectionLoad ε (elementResidualMean r) faces b) :
+    (⟪r, weakDeriv v 0⟫_ℝ - ε * ∑ a, ⟪edgeResidual (faces.data a), faces.trace a v⟫_ℝ) ≤
+      ε * localConvectionDiffusionEstimator u * gradNorm b +
+        elementResidualOscillation r * ‖weakDeriv v 0‖ := by
+  have he : ε * Elliptic.dirichletForm T u b =
+      localCorrectionLoad ε (elementResidualMean r) faces b := hu.2 b hb
+  rw [localResidual_split, hmatch, ← he, mul_assoc]
+  exact add_le_add (mul_le_mul_of_nonneg_left
+    ((le_abs_self _).trans (Elliptic.abs_dirichletForm_le T u b)) hε)
+    ((le_abs_self _).trans (abs_real_inner_le_norm _ _))
+
+/-- On a homogeneous Dirichlet test shared with the conforming Galerkin space,
+the coarse residual is zero. -/
+theorem convectionDiffusion_errorForm_eq_zero_of_galerkin {Ω : Opens (FlowSpace n)}
+    {σD : Measure (FlowSpace n)} (traceD : H[Ω] →L[ℝ] Lp ℝ 2 σD) (gD : Lp ℝ 2 σD)
+    (a : SesqForm ℝ H[Ω]) (ℓ : H[Ω] →L[ℝ] ℝ)
+    (u uh χ : H[Ω]) (hu : IsWeakConvectionDiffusionSolutionForForm Ω traceD gD a ℓ u)
+    (hχ : traceD χ = 0) (hgal : a uh χ = ℓ χ) : a (u - uh) χ = 0 := by
+  rw [map_sub, sub_apply, hu.2 χ hχ, hgal, sub_self]
+
+end Reliability
+
+section MeshReliability
+
+variable {n : ℕ} {Ω : Opens (FlowSpace n)} {I : Type*} [Fintype I]
+variable {K : I → Opens (FlowSpace n)} [∀ i, IsFiniteMeasure (μ[K i])]
+variable {A : I → Type*} [∀ i, Fintype (A i)]
+
+/-- **Theorem 6.9** of [elman2014finite], conditional reliability with corrected
+oscillation weight. The cell tests are restrictions of the residual test
+$e-\chi$ in the localization identity. A correction-space test reproduces its
+mean and face load on each cell. The stability assumption controls the combined
+squared gradient seminorms of these correction-space tests and the squared
+volume norms of the residual test divided by the cell lengths $h_i$.
+A coarse-test defect bounded by $\epsilon D\|\nabla e\|$ contributes $D$
+to the estimate. For Galerkin, orthogonality gives $D=0$. -/
+theorem theorem_6_9_corrected_conditional (a : SesqForm ℝ H[Ω]) (e χ : H[Ω])
+    {ε C D : ℝ} (hε : 0 < ε) (hC : 0 ≤ C) (hD : 0 ≤ D)
+    (h : I → ℝ) (hh : ∀ i, 0 < h i)
+    (r : ∀ i, L²[K i]) (faces : ∀ i, CorrectionFaces (K i) (A i))
+    (Q : ∀ i, Submodule ℝ H[K i]) (u v b : ∀ i, H[K i])
+    (hu : ∀ i, IsLocalConvectionDiffusionCorrection ε (r i) (faces i) (Q i) (u i))
+    (hb : ∀ i, b i ∈ Q i)
+    (hmatch : ∀ i, localCorrectionLoad ε (elementResidualMean (r i)) (faces i) (v i) =
+      localCorrectionLoad ε (elementResidualMean (r i)) (faces i) (b i))
+    (hlocal : a e (e - χ) = ∑ i, (⟪r i, weakDeriv (v i) 0⟫_ℝ -
+      ε * ∑ j, ⟪edgeResidual ((faces i).data j), (faces i).trace j (v i)⟫_ℝ))
+    (hstab : (∑ i, gradNorm (b i) ^ 2) + (∑ i, (‖weakDeriv (v i) 0‖ / h i) ^ 2) ≤
+      (C * gradNorm e) ^ 2)
+    (hcoer : ε * gradNorm e ^ 2 ≤ a e e)
+    (hdefect : a e χ ≤ ε * D * gradNorm e) :
+    gradNorm e ≤ C * Real.sqrt ((∑ i, localConvectionDiffusionEstimator (u i) ^ 2) +
+      (∑ i, (h i / ε * elementResidualOscillation (r i)) ^ 2)) + D := by
+  let η (i : I) := localConvectionDiffusionEstimator (u i)
+  let ω (i : I) := h i / ε * elementResidualOscillation (r i)
+  let s (i : I) := gradNorm (b i)
+  let t (i : I) := ‖weakDeriv (v i) 0‖ / h i
+  let est := Real.sqrt ((∑ i, η i ^ 2) + ∑ i, ω i ^ 2)
+  change gradNorm e ≤ C * est + D
+  rcases eq_or_lt_of_le (gradNorm_nonneg e) with he | he
+  · rw [← he]
+    exact add_nonneg (mul_nonneg hC (Real.sqrt_nonneg _)) hD
+  have hlocal' : a e (e - χ) ≤ ε * ((∑ i, η i * s i) + ∑ i, ω i * t i) := by
+    rw [hlocal, mul_add, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_le_sum
+    intro i _
+    have hi := localResidual_le_estimator_add_oscillation hε.le (r i) (faces i)
+      (Q i) (u i) (v i) (b i) (hu i) (hb i) (hmatch i)
+    have heq : ε * (ω i * t i) = elementResidualOscillation (r i) * ‖weakDeriv (v i) 0‖ := by
+      dsimp [ω, t]
+      field_simp [(hh i).ne', hε.ne']
+    rw [heq]
+    simpa only [η, s, mul_assoc] using hi
+  have hCS : (∑ i, η i * s i) + (∑ i, ω i * t i) ≤
+      est * Real.sqrt ((∑ i, s i ^ 2) + ∑ i, t i ^ 2) := by
+    simpa only [Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, est] using
+      Real.sum_mul_le_sqrt_mul_sqrt (Finset.univ : Finset (I ⊕ I)) (Sum.elim η ω) (Sum.elim s t)
+  have hsqrt : Real.sqrt ((∑ i, s i ^ 2) + ∑ i, t i ^ 2) ≤ C * gradNorm e :=
+    (Real.sqrt_le_sqrt hstab).trans_eq (Real.sqrt_sq (mul_nonneg hC he.le))
+  have ht := hlocal'.trans (mul_le_mul_of_nonneg_left
+    (hCS.trans (mul_le_mul_of_nonneg_left hsqrt (Real.sqrt_nonneg _))) hε.le)
+  have hsplit : a e e = a e (e - χ) + a e χ := by rw [map_sub]; ring
+  have hbound : ε * gradNorm e ^ 2 ≤ ε * (est * (C * gradNorm e)) + ε * D * gradNorm e :=
+    hcoer.trans (hsplit ▸ add_le_add ht hdefect)
+  refine le_of_mul_le_mul_left (le_of_mul_le_mul_right ?_ he) hε
+  nlinarith only [hbound]
+
+end MeshReliability
+
+section TriangulationReliability
+
+variable {Ω : Opens V} (mesh : Triangulation Ω)
+
+local notation "H²[" T "]" => SobolevEuclidean 2 2 2 T
+local notation "ΓN[" Γ "]" => (frontier (Ω : Set V) \ Γ)
+
+local instance cellFiniteMeasure (K : mesh.elems) : IsFiniteMeasure (μ[mesh.Kopens K]) :=
+  (mesh.elemBoundaryData K).isFiniteMeasure_volume_restrict
+
+/-- Corrected residual reliability on a triangulated mixed problem, with geometric
+outflow coercivity and the actual volume and edge residuals. The hypotheses on
+the coarse test and the local correction-space tests state the stability
+estimates needed for a mesh-uniform result. -/
+theorem theorem_6_9_corrected_triangulation (hI : mesh.InteriorEdgesSubset)
+    (hd : SobolevEuclidean.HasSmoothDensity 2 2 Ω)
+    {W : V → V} (hW₀ : ContinuousOn W (closure (Ω : Set V)))
+    (hW : ContDiffOnClosure ℝ 1 W (Ω : Set V))
+    (hdiv : EuclideanSpace.div W =ᵐ[μ[Ω]] 0)
+    {ΓD : Set V} (hΓD : MeasurableSet ΓD)
+    (hin : ∀ᵐ x ∂mesh.boundaryMeasure, ⟪W x, mesh.boundaryData.ν x⟫_ℝ < 0 → x ∈ ΓD)
+    {ε C D : ℝ} (hε : 0 < ε) (hC : 0 ≤ C) (hD : 0 ≤ D)
+    (f : L²[Ω]) (gD : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓD))
+    (gN : Lp ℝ 2 (mesh.boundaryMeasure.restrict ΓN[ΓD]))
+    (u uh χ : H[Ω]) (U : ∀ K : mesh.elems, H²[mesh.Kopens K])
+    (hU : ∀ K, transportLowerOrder (U K) = triangulationRestrictH1 mesh K uh)
+    (hu : IsWeakConvectionDiffusionSolution Ω (mesh.traceFamily hI) ΓD ε
+      (closureWindLp mesh.boundaryData hW₀) gD gN f u)
+    (huh : Chapter01.poissonBoundaryTrace (mesh.traceFamily hI) ΓD uh = gD)
+    (hχ : Chapter01.poissonBoundaryTrace (mesh.traceFamily hI) ΓD χ = 0)
+    (h : mesh.elems → ℝ) (hh : ∀ K, 0 < h K)
+    (Q : ∀ K : mesh.elems, Submodule ℝ H[mesh.Kopens K])
+    (corr b : ∀ K : mesh.elems, H[mesh.Kopens K]) :
+    let e := u - uh
+    let w := closureWindLp mesh.boundaryData hW₀
+    let a := convectionDiffusionForm Ω ε w
+    let r (K : mesh.elems) := triangulationCellResidual mesh ε f w K (U K)
+    let faces (K : mesh.elems) := triangulationCorrectionFaces mesh hΓD gN U K
+    let v (K : mesh.elems) := triangulationRestrictH1 mesh K (e - χ)
+    (∀ K, IsLocalConvectionDiffusionCorrection ε (r K) (faces K) (Q K) (corr K)) →
+    (∀ K, b K ∈ Q K) →
+    (∀ K, localCorrectionLoad ε (elementResidualMean (r K)) (faces K) (v K) =
+      localCorrectionLoad ε (elementResidualMean (r K)) (faces K) (b K)) →
+    ((∑ K, gradNorm (b K) ^ 2) + (∑ K, (‖weakDeriv (v K) 0‖ / h K) ^ 2) ≤
+      (C * gradNorm e) ^ 2) →
+    a e χ ≤ ε * D * gradNorm e →
+    gradNorm e ≤ C * Real.sqrt ((∑ K, localConvectionDiffusionEstimator (corr K) ^ 2) +
+      (∑ K, (h K / ε * elementResidualOscillation (r K)) ^ 2)) + D := by
+  dsimp only
+  intro hcorr hb hmatch hstab hdefect
+  let w := closureWindLp mesh.boundaryData hW₀
+  let e := u - uh
+  let traceD := Chapter01.poissonBoundaryTrace (mesh.traceFamily hI) ΓD
+  have he : traceD e = 0 := by
+    change traceD (u - uh) = 0
+    rw [map_sub, show traceD u = gD from hu.1, show traceD uh = gD from huh]
+    exact sub_self gD
+  have hv : traceD (e - χ) = 0 := by
+    rw [map_sub, he, show traceD χ = 0 from hχ, sub_self]
+  have hlocal := (convectionDiffusion_residualIdentity mesh hI hΓD ε f w
+    gD gN u uh (e - χ) U hU hu hv).trans
+    (triangulationResidualAction_eq_cellPairings mesh hΓD ε f w gN U (e - χ))
+  have hN := normalWind_nonneg_neumann_of_inflow (B := mesh.boundaryData) hΓD hin
+  have hcoer := convectionDiffusion_coercive (mesh.traceFamily hI) hd hW₀ hW hdiv hΓD hN ε e he
+  exact theorem_6_9_corrected_conditional (convectionDiffusionForm Ω ε w) e χ hε hC hD h hh
+    (fun K => triangulationCellResidual mesh ε f w K (U K))
+    (triangulationCorrectionFaces mesh hΓD gN U) Q corr
+    (fun K => triangulationRestrictH1 mesh K (e - χ)) b hcorr hb hmatch hlocal hstab hcoer hdefect
+
+end TriangulationReliability
 
 section Classical
 
