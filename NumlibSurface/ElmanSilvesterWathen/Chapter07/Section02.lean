@@ -6,6 +6,8 @@ import Numlib.Eigen.Pencil
 import Numlib.Krylov.Subspace
 import Numlib.Stationary.Block
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
+import Mathlib.Analysis.Asymptotics.Lemmas
+import Numlib.Analysis.Sobolev.MultiIndex
 
 /-!
 # Elman, Silvester and Wathen, Section 7.2: Preconditioning and splittings
@@ -20,6 +22,14 @@ matrix propagates the residual [elman2014finite].
 * Equations (7.15)–(7.18) give the system transformations, the stationary step, and
   the spectral radius criterion for convergence from every starting error.
 * Equations (7.23)–(7.25) relate a nonzero iteration eigenvalue to the mesh-scaled pencil.
+* Theorem 7.5 derives the spectral-radius expansion from convergence of the least
+  real pencil eigenvalue.
+
+## Deviations from the source
+
+* **Equations (7.33)–(7.34)** (correction). The weak multiplication defect is bounded
+  in absolute value by the stated expression. In particular, the defect vanishes when
+  either discrete function is zero.
 
 ## Not formalized
 
@@ -29,8 +39,8 @@ matrix propagates the residual [elman2014finite].
 
 namespace ElmanSilvesterWathen.Chapter07
 
-open Matrix Polynomial
-open scoped Matrix.Norms.L2Operator Topology
+open Matrix Polynomial MeasureTheory TopologicalSpace
+open scoped Asymptotics Matrix.Norms.L2Operator Topology
 
 variable {ι 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [Field 𝕜]
 
@@ -260,5 +270,105 @@ theorem splittingEigenvalueTransform_inverse {F : Matrix ι ι 𝕜} (s : Statio
     field_simp
     ring
   rw [he]
+
+/-- If the spectral radius is a positive real eigenvalue, it corresponds under
+(7.25) to the least real eigenvalue of the scaled pencil, provided the latter
+is nonnegative. -/
+theorem splittingRadius_eq_of_leastPencilEigenvalue {F : Matrix ι ι ℝ}
+    (s : Stationary.Splitting F) {h μ : ℝ} (hh : h ≠ 0) (hμ : 0 ≤ μ)
+    (hmin : IsLeast (pencilSpectrum F (h ^ 2 • s.n)) μ)
+    (hρ : 0 < s.iterationOperator.complexSpectralRadius.toReal)
+    (hρmem : s.iterationOperator.complexSpectralRadius.toReal ∈ spectrum ℝ s.iterationOperator) :
+    s.iterationOperator.complexSpectralRadius.toReal = (1 + μ * h ^ 2)⁻¹ := by
+  let T := s.iterationOperator
+  let ρ := T.complexSpectralRadius.toReal
+  have hd : 0 < 1 + μ * h ^ 2 := by positivity
+  rw [← pencilSpectrum_one, mem_pencilSpectrum_iff_exists] at hρmem
+  obtain ⟨u, hu⟩ := hρmem
+  have hμρ : (1 - ρ) / (ρ * h ^ 2) ∈ pencilSpectrum F (h ^ 2 • s.n) :=
+    (mem_pencilSpectrum_iff_exists ..).mpr ⟨u, (splittingEigenvalueTransform s hh hρ.ne' u).mp hu⟩
+  have hupper : ρ ≤ (1 + μ * h ^ 2)⁻¹ := by
+    have hm := (le_div_iff₀ (mul_pos hρ (sq_pos_of_ne_zero hh))).mp (hmin.2 hμρ)
+    rw [← one_div, le_div_iff₀ hd]
+    nlinarith only [hm]
+  obtain ⟨v, hv⟩ := (mem_pencilSpectrum_iff_exists ..).mp hmin.1
+  have hs := (splittingEigenvalueTransform_inverse s hh hd.ne' v).mp hv
+  have hsR : (1 + μ * h ^ 2)⁻¹ ∈ spectrum ℝ T := by
+    rw [← pencilSpectrum_one, mem_pencilSpectrum_iff_exists]
+    exact ⟨v, hs⟩
+  have hsC := (ofReal_mem_spectrum_complexify_iff T _).mpr hsR
+  have hb := ENNReal.toReal_mono (complexSpectralRadius_ne_top T)
+    (nnnorm_le_complexSpectralRadius hsC)
+  have hlower : (1 + μ * h ^ 2)⁻¹ ≤ ρ := by
+    simpa only [ENNReal.coe_toReal, coe_nnnorm, Complex.norm_real,
+      Real.norm_of_nonneg (inv_pos.mpr hd).le] using hb
+  exact le_antisymm hupper hlower
+
+/-- The weighted $L^2$ pairing in (7.27)–(7.28) of [elman2014finite], viewed on $H^1$. -/
+noncomputable def weakMultiplicationPairing {n : ℕ}
+    (Ω : Opens (EuclideanSpace ℝ (Fin n))) (r : EuclideanSpace ℝ (Fin n) → ℝ)
+    (u v : SobolevEuclidean n 1 2 Ω) : ℝ :=
+  ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin n))),
+    r x * SobolevMultiIndex.fn u x * SobolevMultiIndex.fn v x
+
+/-- The weak multiplication property (7.27) and (7.33)–(7.34). The assembly map
+$U_j$ sends nodal coefficients to discrete $H^1$ functions. The scaled matrix pairing
+agrees with weighted volume multiplication up to a defect vanishing uniformly
+on bounded sets in the Sobolev norm. -/
+def IsWeakMultiplication {n : ℕ} {ind : ℕ → Type*} [∀ j, Fintype (ind j)]
+    (Ω : Opens (EuclideanSpace ℝ (Fin n))) (h : ℕ → ℝ)
+    (R : ∀ j, Matrix (ind j) (ind j) ℝ) (U : ∀ j, (ind j → ℝ) →ₗ[ℝ] SobolevEuclidean n 1 2 Ω)
+    (r : EuclideanSpace ℝ (Fin n) → ℝ) : Prop :=
+  MemLp r ⊤ (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin n)))) ∧
+    ∃ η : ℕ → ℝ, (∀ j, 0 ≤ η j) ∧ Filter.Tendsto η Filter.atTop (𝓝 0) ∧
+      ∀ j (x y : ind j → ℝ),
+        |h j ^ 2 * ((R j *ᵥ x) ⬝ᵥ y) - weakMultiplicationPairing Ω r (U j x) (U j y)| ≤
+          η j * (‖U j x‖ ^ 2 + ‖U j y‖ ^ 2 + ‖U j x‖ + ‖U j y‖)
+
+/-- In (7.28), the homogeneous weak eigenproblem pairs the convection–diffusion
+form with weighted volume multiplication. The eigenfunction and tests belong to
+the homogeneous essential-boundary subspace. -/
+def IsWeakConvectionDiffusionEigenpair {n : ℕ} {Ω : Opens (EuclideanSpace ℝ (Fin n))}
+    {V : Submodule ℝ (SobolevEuclidean n 1 2 Ω)}
+    (a : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (r : EuclideanSpace ℝ (Fin n) → ℝ)
+    (μ : ℝ) (u : V) : Prop :=
+  u ≠ 0 ∧ ∀ v : V, a u v = μ * weakMultiplicationPairing Ω r u v
+
+/-- **Theorem 7.5** of [elman2014finite]. Suppose the least real eigenvalue of the
+mesh-scaled pencil converges to the positive value $\mu_0$ in (7.29), and the stationary
+spectral radius is eventually a positive real eigenvalue. Then (7.30) holds along the
+sequence of nonzero mesh sizes tending to zero. The convergence in (7.29) is assumed here
+and is the spectral approximation step connecting the discrete and continuous problems. -/
+theorem theorem_7_5 {ind : ℕ → Type*} [∀ j, Fintype (ind j)] [∀ j, DecidableEq (ind j)]
+    {F : ∀ j, Matrix (ind j) (ind j) ℝ} (s : ∀ j, Stationary.Splitting (F j))
+    {h μ : ℕ → ℝ} {μ₀ : ℝ} (hμ₀ : 0 < μ₀)
+    (hmesh : Filter.Tendsto h Filter.atTop (𝓝 0)) (hh : ∀ᶠ j in Filter.atTop, h j ≠ 0)
+    (hμ : Filter.Tendsto μ Filter.atTop (𝓝 μ₀))
+    (hleast : ∀ᶠ j in Filter.atTop, IsLeast (pencilSpectrum (F j) (h j ^ 2 • (s j).n)) (μ j))
+    (hmax : ∀ᶠ j in Filter.atTop,
+      let T := (s j).iterationOperator
+      let ρ := T.complexSpectralRadius.toReal
+      0 < ρ ∧ ρ ∈ spectrum ℝ T) :
+    (fun j => (s j).iterationOperator.complexSpectralRadius.toReal - (1 - μ₀ * h j ^ 2))
+      =o[Filter.atTop] fun j => h j ^ 2 := by
+  let ρ := fun j => (s j).iterationOperator.complexSpectralRadius.toReal
+  have hμpos : ∀ᶠ j in Filter.atTop, 0 < μ j := hμ.eventually (lt_mem_nhds hμ₀)
+  have hρ : ∀ᶠ j in Filter.atTop, ρ j = (1 + μ j * h j ^ 2)⁻¹ := by
+    filter_upwards [hh, hμpos, hleast, hmax] with j hj hjμ hle hmaxj
+    exact splittingRadius_eq_of_leastPencilEigenvalue (s j) hj hjμ.le hle hmaxj.1 hmaxj.2
+  have hden : Filter.Tendsto (fun j => 1 + μ j * h j ^ 2) Filter.atTop (𝓝 1) := by
+    simpa using tendsto_const_nhds.add (hμ.mul (hmesh.pow 2))
+  have hlim : Filter.Tendsto (fun j => μ₀ - μ j / (1 + μ j * h j ^ 2))
+      Filter.atTop (𝓝 0) := by
+    have hc : Filter.Tendsto (fun _ : ℕ => μ₀) Filter.atTop (𝓝 μ₀) := tendsto_const_nhds
+    simpa using hc.sub (hμ.div hden one_ne_zero)
+  apply Asymptotics.isLittleO_of_tendsto' (hh.mono fun j hj hz => (pow_ne_zero 2 hj hz).elim)
+  refine hlim.congr' ?_
+  filter_upwards [hρ, hh, hμpos] with j hρj hj hμj
+  change μ₀ - μ j / (1 + μ j * h j ^ 2) = (ρ j - (1 - μ₀ * h j ^ 2)) / h j ^ 2
+  rw [hρj]
+  have hd : 1 + μ j * h j ^ 2 ≠ 0 := (show 0 < 1 + μ j * h j ^ 2 by positivity).ne'
+  field_simp
+  ring
 
 end ElmanSilvesterWathen.Chapter07

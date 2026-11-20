@@ -1,7 +1,4 @@
 namespace = "ElmanSilvesterWathen.Chapter07"
-desc = '''
-Reuse Numlib/Stationary/{Splitting,Block,Sweep,ConsistentlyOrdered}.lean, Numlib/Preconditioner/ILU.lean and Numlib/Analysis/Normed/Algebra/SpectralRadius.lean. Use Chapter 6 tensor-product Q₁ assembly and the sine transform before taking a complex tridiagonal Toeplitz spectrum. The asymptotic argument needs a generalized PDE spectral-approximation bridge. Numlib/Analysis/PDE/Elliptic/Spectral.lean handles symmetric compact solution operators. Constant wind is similar to a symmetric shifted Laplacian, while the general weak multiplication problem needs compact approximation for nonsymmetric operators.
-'''
 
 [[node]]
 id = "leftRightPreconditionedSystems"
@@ -81,14 +78,7 @@ source = 'elman2014finite, (7.25)'
 
 [[node]]
 id = "IsWeakMultiplication"
-kind = "definition"
-source = '''
-elman2014finite, (7.26)–(7.29), (7.33)–(7.34)
-'''
-desc = '''
-Model h²R by multiplication by r via h²⟨Ru,v⟩=(ru_h,v_h)+e_h(u_h,v_h), where the defect is small uniformly on H¹-bounded sets. Define the continuous homogeneous Dirichlet eigenproblem Lu=μru and weak form a(u,v)=μ(ru,v). Distinguish this consistency from convergence of selected eigenvalues.
-'''
-deps = ["splittingEigenvalueTransform"]
+source = 'elman2014finite, (7.26)–(7.29), (7.33)–(7.34)'
 
 [[node]]
 id = "theorem_7_8"
@@ -103,14 +93,7 @@ deps = ["IsWeakMultiplication"]
 
 [[node]]
 id = "theorem_7_5"
-kind = "theorem"
-source = '''
-elman2014finite, Theorem 7.5, (7.29)–(7.30)
-'''
-desc = '''
-In the weak multiplication setting with μ_h^(0)→μ^(0) for the least real pencil eigenvalues and eventually 0<λ_max=ρ(M⁻¹R)<1 attained by a real eigenvalue, ρ=1−μ^(0)h²+o(h²). Compare the two positive eigenvalue transforms at μ_h^(0) and at ρ.
-'''
-deps = ["splittingEigenvalueTransform", "theorem_7_8"]
+source = 'elman2014finite, Theorem 7.5, (7.29)–(7.30)'
 
 [[node]]
 id = "lemma_7_6"
@@ -143,7 +126,7 @@ elman2014finite, Theorem 7.7
 desc = '''
 Under Lemma 7.6 for uniform Q₁ or consistently triangulated P₁ line splittings, let A=2π²+(w_x/(2ε))²+(w_y/(2ε))², with ε fixed and h→0. Then ρ(D⁻¹R)=1−Ah²/2+o(h²) and ρ((D−L)⁻¹U)=1−Ah²+o(h²). For Q₁ prove eventual positivity and the real dominant eigenvalue through the M-matrix splitting. For P₁, use the distinct spectral argument from Parter–Steuerwalt [182, Theorems 4.4 and 5.1] as noted in Remark 7.9. Galerkin coercivity alone gives neither Jacobi convergence nor a positive dominant eigenvalue.
 '''
-deps = ["theorem_7_5", "lemma_7_6", "lineSplitting_weakMultiplication", "blockGaussSeidel_spectralRadius_eq_sq"]
+deps = ["theorem_7_5", "theorem_7_8", "lemma_7_6", "lineSplitting_weakMultiplication", "blockGaussSeidel_spectralRadius_eq_sq"]
 
 [[node]]
 id = "fourDirectionalBlockSweep"
@@ -211,3 +194,10 @@ source = 'elman2014finite, §7.2.2 before (7.18)'
 [[node]]
 id = "lineGridOrderings"
 source = 'elman2014finite, §7.2.1 and Figures 7.1, 7.3'
+[[node]]
+id = "splittingRadius_eq_of_leastPencilEigenvalue"
+source = 'elman2014finite, Theorem 7.5'
+
+[[node]]
+id = "IsWeakConvectionDiffusionEigenpair"
+source = 'elman2014finite, (7.28)'
