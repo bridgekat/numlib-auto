@@ -35,6 +35,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesStationary
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesPenalty
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesMinresInertia
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.TriangularPressureMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section03
@@ -205,7 +206,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.4 Mixed approximation error | `Chapter03.Section04` | Mixed forms and quasi-optimality |
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
 | §4.1 Preconditioned MINRES | `Chapter04.Section01` | Weighted residuals and Uzawa |
-| §4.2 Preconditioning | `Chapter04.Section02`, `Chapter04.StokesStationary`, `Chapter04.StokesPenalty` | Schur bounds, stationary contraction, and mass penalties |
+| §4.2 Preconditioning | `Chapter04.Section02`, `Chapter04.StokesStationary`, `Chapter04.StokesPenalty`, `Chapter04.TriangularPressureMass` | Schur bounds, stationary contraction, and pressure mass |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §5.2 Optimization and discretization | `Chapter05.Section02` | Galerkin KKT system and reduction |
 | §5.3 Preconditioning | `Chapter05.Section03` | Ideal MINRES, Richardson, and matched Schur bounds |
@@ -342,6 +343,8 @@ GMRES bound for exact invertible block preconditioning.
   outlet-pressure theorem are separate from this regular solution class.
 * **Equations (8.10) and (8.52)** (correction). A body force pairs with velocity over
   the volume. The mixed weak formulation also accepts any continuous momentum load.
+* **Equation (4.25)** (correction). The consistent affine triangular pressure mass matrix
+  has multiplier \(\lvert K\rvert/12\) when the integer matrix has diagonal entries two.
 * **Section 9.1 and Problem 9.2** (correction). The exact diagonal and triangular
   preconditioners give upper bounds of three and two GMRES steps. The triangular bound
   is attained exactly when the lower block acts nontrivially on the initial residual.

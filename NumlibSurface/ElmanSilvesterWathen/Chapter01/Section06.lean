@@ -476,7 +476,9 @@ private theorem scatter_mass_quadratic (ip : J → I) (M : Matrix J J ℝ) (x : 
   exact dotProduct_comm _ _
 
 omit [Fintype I] in
-private theorem diagonal_scatter [DecidableEq J] {ip : J → I} (hip : Function.Injective ip)
+/-- For injective local node numbering, the diagonal of a scattered cell
+matrix is the scatter of its local diagonal. -/
+theorem diagonal_scatter [DecidableEq J] {ip : J → I} (hip : Function.Injective ip)
     (M : Matrix J J ℝ) :
     diagonal (diag (connectivity ip * M * (connectivity ip)ᵀ)) =
       connectivity ip * diagonal M.diag * (connectivity ip)ᵀ := by

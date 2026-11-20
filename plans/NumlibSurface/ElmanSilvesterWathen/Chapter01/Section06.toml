@@ -107,6 +107,10 @@ id = 'quadrilateralQ1Mass_diagonalBounds'
 source = 'elman2014finite, Problem 1.35, local mass estimate'
 
 [[node]]
+id = 'diagonal_scatter'
+source = 'elman2014finite, Problem 1.35 and (4.26)'
+
+[[node]]
 id = 'poissonMassMatrix_diagonalBounds'
 source = 'elman2014finite, Problem 1.35, assembly of the local bounds'
 

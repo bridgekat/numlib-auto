@@ -243,6 +243,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesStationary
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesPenalty
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesMinresInertia
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.TriangularPressureMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section03

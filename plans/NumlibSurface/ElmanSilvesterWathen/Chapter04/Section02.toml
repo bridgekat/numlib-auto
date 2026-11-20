@@ -112,24 +112,6 @@ id = 'stokesPressureMassPreconditioner_minres_uniform'
 source = 'elman2014finite, §4.2.1, eigenvalue intervals preceding (4.20)'
 
 [[node]]
-id = 'stokesPressureMassDiagonal_assembly'
-kind = 'theorem'
-desc = '''
-For a nondegenerate triangle K and its affine nodal P₁ basis, Q_K is area(K)/12 times the 3×3 matrix with diagonal 2 and off-diagonal 1. Equation (4.25) prints area(K)/6, a common factor which cancels in (4.27). For conforming assembly by injective element restriction of degrees of freedom, diag(Q)=assembled diag(Q_K) and local form inequalities transfer globally by summation. Express (4.26) using the min/max of defined local nonzero-vector quotients or use local spectral extrema when some local vectors vanish. This affine cell integration and assembly comparison is a reusable FEM gap.
-'''
-deps = ["stokesBlockDiagonalPreconditioner"]
-source = 'elman2014finite, §4.2.1, (4.25)–(4.27)'
-
-[[node]]
-id = 'lemma_4_3'
-kind = 'theorem'
-desc = '''
-For a conforming triangular P₁ pressure space in ℝ² with nondegenerate elements, let T=diag(Q). Then (1/2)T≤Q≤2T, equivalently θ=1/√2 and Θ=√2 in (4.24), without quasi-uniformity. The normalized element matrix has diagonal 1 and off-diagonal 1/2 and spectrum 1/2,1/2,2.
-'''
-deps = ["stokesPressureMassDiagonal_assembly"]
-source = 'elman2014finite, Lemma 4.3, (4.24)–(4.27)'
-
-[[node]]
 id = 'remark_4_4'
 kind = 'theorem'
 desc = '''

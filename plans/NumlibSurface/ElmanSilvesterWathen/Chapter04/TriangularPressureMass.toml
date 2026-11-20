@@ -1,0 +1,77 @@
+namespace = "ElmanSilvesterWathen.Chapter04"
+
+[[node]]
+id = 'triangleP1PressureMass_eq_area'
+source = 'elman2014finite, (4.25), corrected area factor'
+
+[[node]]
+id = 'triangleP1PressureMassScaled'
+source = 'elman2014finite, (4.27), Lemma 4.3'
+
+[[node]]
+id = 'triangleP1PressureMassScaled_charpoly'
+source = 'elman2014finite, (4.27), Lemma 4.3'
+
+[[node]]
+id = 'triangleP1PressureMassScaled_roots'
+source = 'elman2014finite, (4.27), Lemma 4.3'
+
+[[node]]
+id = 'stokesPressureMassDiagonal_assembly'
+source = 'elman2014finite, (4.26), Lemma 4.3'
+
+[[node]]
+id = 'triangularP1PressureMass'
+source = 'elman2014finite, (3.155), (4.25)–(4.26)'
+
+[[node]]
+id = 'triangularP1PressureMass_eq_stokesPressureMass'
+source = 'elman2014finite, (3.155), (4.25)–(4.26)'
+
+[[node]]
+id = 'triangularP1PressureMass_cell_diag'
+source = 'elman2014finite, (4.25), corrected area factor'
+
+[[node]]
+id = 'triangularP1PressureMass_cell_scaled'
+source = 'elman2014finite, (4.27), Lemma 4.3'
+
+[[node]]
+id = 'triangularP1PressureMass_cell_roots'
+source = 'elman2014finite, (4.27), Lemma 4.3'
+
+[[node]]
+id = 'triangularP1PressureMass_assembly'
+source = 'elman2014finite, (4.26), Lemma 4.3'
+
+[[node]]
+id = 'triangularP1PressureMass_diagonal_assembly'
+source = 'elman2014finite, (4.26), Lemma 4.3'
+
+[[node]]
+id = 'triangularP1PressureMass_diagonal_entry'
+source = 'elman2014finite, (4.26), Lemma 4.3'
+
+[[node]]
+id = 'triangularP1PressureMass_diagonal_posDef'
+source = 'elman2014finite, (4.24), Lemma 4.3'
+
+[[node]]
+id = 'lemma_4_3_order'
+source = 'elman2014finite, (4.24), Lemma 4.3'
+
+[[node]]
+id = 'lemma_4_3_matrixOrder'
+source = 'elman2014finite, (4.24), Lemma 4.3'
+
+[[node]]
+id = 'lemma_4_3'
+source = 'elman2014finite, (4.24), Lemma 4.3'
+
+[[node]]
+id = 'triangularP1PressureMass_pencilSpectrum'
+source = 'elman2014finite, (4.24), Lemma 4.3'
+
+[[node]]
+id = 'triangularP1PressureMass_two_mem_pencilSpectrum'
+source = 'elman2014finite, (4.24), Lemma 4.3'
