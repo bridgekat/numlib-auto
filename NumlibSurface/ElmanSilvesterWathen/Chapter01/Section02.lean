@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section01
+import Numlib.Analysis.PDE.DirichletLaplacian
 import Numlib.Analysis.Sobolev.Boundary.Data
 import Numlib.Analysis.Sobolev.Boundary.Trace
 
@@ -16,6 +17,8 @@ kernel.
 
 ## Main definitions
 
+* Equations (1.10)–(1.12), `isWeakNeumannPoissonSolution`, `poissonL2` and `norm_poissonL2`:
+  the pure Neumann equation, the Lebesgue space and its norm.
 * Equations (1.15)–(1.16), `poissonEssentialTraceSpaces` and `poissonHomogeneousTraceSpace`:
   the trial fibre and test kernel.
 * Equation (1.17), `isWeakPoissonSolution`: the mixed weak formulation.
@@ -25,24 +28,29 @@ kernel.
 
 * Discontinuous source example, `discontinuousLoadNoClassicalSolution`:
   a jump source on the square precludes a classical solution.
-* Equations (1.8)–(1.9), `ElmanSilvesterWathen.Chapter01.greenPoisson`: Green's formula for
-  sufficiently smooth functions.
+* Equation (1.8), `poissonResidualIntegral_eq_zero`: a classical solution has zero tested
+  residual.
+* Equation (1.9), `greenPoisson_h2`: Green's identity for $H^2$ trials and $H^1$ tests.
 * Section 1.2, `norm_poissonWeakLoad_le`: the mixed load is bounded on the full Sobolev space.
-* Equation (1.17), `ElmanSilvesterWathen.Chapter01.weakPoissonOfClassical`: a classical solution
-  with derivatives extending continuously to the boundary gives a weak solution.
+* Equation (1.17), `weakPoissonOfClassicalOnClosure`: a classical solution of class $C^2$
+  on the closure gives a weak solution.
+* `classicalPoissonData_of_weak`: recovery of the classical interior equation and boundary
+  data for a sufficiently regular weak solution.
 
 ## Proof outline
 
-The full-boundary identity holds first for smooth tests. Density and continuity extend it to
-all Sobolev tests. Restricting to the Dirichlet trace kernel then leaves only the Neumann
-boundary integral.
+The trace family's Green identity holds for all $H^1$ tests. Restricting to the Dirichlet
+trace kernel leaves the Neumann boundary integral. For the converse, zero-boundary tests
+determine the interior source, and admissible boundary traces determine the Neumann data.
 
 ## Deviations from the source
 
 * **Discontinuous source example** (correction). The jump forces the Laplacian to be
   discontinuous. The obstruction follows from continuity of the sum of second derivatives.
-* **Classical-to-weak implication** (reading). Regularity for Green's formula, the trace
-  family, and smooth density are explicit hypotheses.
+* **Classical and weak formulations** (reading). The direct implication uses a trace
+  family on the bounded domain. The converse identifies the data of an $H^2$ weak
+  solution. A $C^2$ representative and continuous forcing give the pointwise interior
+  equation, and the boundary conditions hold almost everywhere for surface measure.
 -/
 
 open MeasureTheory Set TopologicalSpace
@@ -102,7 +110,18 @@ theorem discontinuousLoadNoClassicalSolution {f u : FlowSpace 2 → ℝ}
     subset_closure Subset.rfl (by rw [closure_Ioo (by norm_num)]; norm_num)
   exact one_ne_zero (h₁.symm.trans h₀)
 
-/-- **Equation (1.8)** of [elman2014finite]. For sufficiently smooth $u,v$,
+/-- **Equation (1.8)** of [elman2014finite]. The pointwise Poisson equation gives the
+vanishing interior residual against any test function. -/
+theorem poissonResidualIntegral_eq_zero {Ω : Opens (FlowSpace n)} {u f : FlowSpace n → ℝ}
+    (h : PoissonEquation (Ω : Set (FlowSpace n)) u f) (v : FlowSpace n → ℝ) :
+    (∫ x in (Ω : Set (FlowSpace n)), (Δ u x + f x) * v x) = 0 := by
+  rw [← integral_zero (μ := volume.restrict (Ω : Set (FlowSpace n))) (G := ℝ)]
+  refine integral_congr_ae ((ae_restrict_mem Ω.isOpen.measurableSet).mono ?_)
+  intro x hx
+  simp [← h x hx]
+
+/-- The integration by parts leading to **Equation (1.9)** of [elman2014finite].
+For sufficiently smooth $u,v$,
 the integral of $-v\Delta u$ equals the integral of $\nabla u\cdot\nabla v$
 minus the boundary integral of $v\partial_nu$. The normal derivative is supplied by
 the continuous extension $D_u$ of the derivative of $u$ to the closure of $\Omega$. -/
@@ -127,6 +146,19 @@ theorem greenPoisson {Ω : Opens (FlowSpace n)} (B : BoundaryData Ω)
   simpa only [mul_comm (v _)] using h'
 
 variable (Ω : Opens (FlowSpace n))
+
+/-- **Equation (1.11)** of [elman2014finite]. Square-integrable functions on $\Omega$
+are represented by their almost-everywhere equivalence classes for restricted volume. -/
+noncomputable abbrev poissonL2 := Lp ℝ 2 (volume.restrict (Ω : Set (FlowSpace n)))
+
+/-- **Equation (1.12)** of [elman2014finite]. The $L^2$ norm is the square root of the
+integral of the square. -/
+theorem norm_poissonL2 (u : poissonL2 Ω) :
+    ‖u‖ = Real.sqrt (∫ x in (Ω : Set (FlowSpace n)), u x ^ 2) := by
+  have h := real_inner_self_eq_norm_sq u
+  rw [L2.inner_eq_integral_mul] at h
+  rw [← Real.sqrt_sq (norm_nonneg u), ← h]
+  simp only [pow_two]
 
 /-- The square-integrable partial derivatives used in §1.2 of [elman2014finite] are
 interpreted as weak derivatives. The derivative in coordinate direction $i$ is also
@@ -209,7 +241,28 @@ def isWeakPoissonSolution {σD σN : Measure (FlowSpace n)}
     Prop :=
   u ∈ poissonEssentialTraceSpaces Ω traceD gD ∧
     ∀ v : poissonHomogeneousTraceSpace Ω traceD,
-      Elliptic.dirichletForm Ω u v = Elliptic.load Ω f v + ⟪gN, traceN v⟫_ℝ
+      Elliptic.dirichletForm Ω u v = poissonWeakLoad Ω traceN f gN v
+
+/-- **Equation (1.10)** of [elman2014finite]. For pure Neumann data both the trial
+and test functions range over all of $H^1(\Omega)$. -/
+def isWeakNeumannPoissonSolution {σ : Measure (FlowSpace n)}
+    (trace : SobolevEuclidean n 1 2 Ω →L[ℝ] Lp ℝ 2 σ)
+    (g : Lp ℝ 2 σ) (f : poissonL2 Ω) (u : SobolevEuclidean n 1 2 Ω) : Prop :=
+  ∀ v : SobolevEuclidean n 1 2 Ω,
+    Elliptic.dirichletForm Ω u v = poissonWeakLoad Ω trace f g v
+
+/-- The pure Neumann equation is the mixed weak formulation with zero Dirichlet trace map
+and zero Dirichlet data. -/
+theorem isWeakNeumannPoissonSolution_iff {σD σ : Measure (FlowSpace n)}
+    (trace : SobolevEuclidean n 1 2 Ω →L[ℝ] Lp ℝ 2 σ)
+    (g : Lp ℝ 2 σ) (f : poissonL2 Ω) (u : SobolevEuclidean n 1 2 Ω) :
+    isWeakNeumannPoissonSolution Ω trace g f u ↔
+      isWeakPoissonSolution Ω (0 : SobolevEuclidean n 1 2 Ω →L[ℝ] Lp ℝ 2 σD) trace 0 g f u := by
+  constructor
+  · intro h
+    exact ⟨by simp, fun v => h v⟩
+  · intro h v
+    exact h.2 ⟨v, by change (0 : SobolevEuclidean n 1 2 Ω →L[ℝ] Lp ℝ 2 σD) v = 0; simp⟩
 
 /-- Restrict the full boundary trace to a measurable portion of the boundary, with the measure
 inherited from the full boundary. -/
@@ -226,21 +279,151 @@ theorem poissonBoundaryTrace_ae_eq {Ω : Opens (FlowSpace n)} {B : BoundaryData 
       (T.traceL 2 ENNReal.ofNat_ne_top v : FlowSpace n → ℝ) :=
   Lp.coeFn_monoMeasureL Measure.restrict_le_self _
 
-private theorem memLp_poissonNormalDerivative {Ω : Opens (FlowSpace n)} (B : BoundaryData Ω)
-    {D : FlowSpace n → FlowSpace n →L[ℝ] ℝ}
-    (hD : ContinuousOn D (closure (Ω : Set (FlowSpace n)))) :
-    MemLp (fun x => D x (B.ν x)) 2 B.σ := by
-  have hLp := B.memLp_of_continuousOn hD 2
-  have hEval : Continuous (fun p : (FlowSpace n →L[ℝ] ℝ) × FlowSpace n => p.1 p.2) :=
-    continuous_fst.clm_apply continuous_snd
-  apply hLp.of_le (hEval.comp_aestronglyMeasurable
-    (hLp.aestronglyMeasurable.prodMk B.aestronglyMeasurable_ν))
-  filter_upwards [B.ae_norm_ν] with x hx
-  simpa only [hx, mul_one] using (D x).le_opNorm (B.ν x)
+/-- For an empty Dirichlet part the mixed equation is the pure Neumann equation, with
+the Neumann trace taken on the whole boundary. -/
+theorem isWeakNeumannPoissonSolution_iff_emptyDirichlet {Ω : Opens (FlowSpace n)}
+    {B : BoundaryData Ω} (T : B.TraceFamily)
+    (g : Lp ℝ 2 (B.σ.restrict (∅ : Set (FlowSpace n))ᶜ))
+    (f : poissonL2 Ω) (u : SobolevEuclidean n 1 2 Ω) :
+    isWeakNeumannPoissonSolution Ω (poissonBoundaryTrace T (∅ : Set (FlowSpace n))ᶜ) g f u ↔
+      isWeakPoissonSolution Ω (poissonBoundaryTrace T ∅)
+        (poissonBoundaryTrace T (∅ : Set (FlowSpace n))ᶜ) 0 g f u := by
+  have hz : poissonBoundaryTrace T (∅ : Set (FlowSpace n)) = 0 := by
+    apply ContinuousLinearMap.ext
+    intro v
+    apply Lp.ext
+    simp [Measure.restrict_empty, Filter.EventuallyEq]
+  rw [hz]
+  exact isWeakNeumannPoissonSolution_iff Ω _ g f u
 
-/-- Green's identity for a classical Poisson solution and any $H^1$ test function when the
-smooth restrictions are dense. The boundary functional uses the full trace and the outward
-derivative determined by the extension of the interior differential. -/
+local notation "H₁[" Ω "]" =>
+  SobolevMultiIndex.toLowerOrderL ℝ (OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin _) ℝ))
+    2 Ω volume (by decide : (1 : ℕ) ≤ 2)
+local notation "∂ₛ[" Ω "]" =>
+  SobolevMultiIndex.partialDerivL ℝ (OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin _) ℝ))
+    2 Ω volume
+
+set_option maxHeartbeats 800000 in
+-- Converting the weak Laplacian sum to its L² pairing takes additional elaboration.
+/-- Green's identity for an $H^2$ trial function and every $H^1$ test, with the weak
+Laplacian and the outward normal trace from the same trace family. -/
+theorem greenPoisson_h2 {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω} (T : B.TraceFamily)
+    (w : SobolevEuclidean n 2 2 Ω) (v : SobolevEuclidean n 1 2 Ω) :
+    Elliptic.dirichletForm Ω (H₁[Ω] w) v =
+      poissonWeakLoad Ω (T.traceL 2 ENNReal.ofNat_ne_top) (-sobolevLaplacianL Ω w)
+        ((T.memLp_normalTrace w).toLp (T.normalTrace w)) v := by
+  have hG := T.green_laplacian w v
+  rw [poissonWeakLoad_apply, Elliptic.dirichletForm_apply, Elliptic.load_apply,
+    L2.inner_eq_integral_mul]
+  have hvol : (∫ x in (Ω : Set (FlowSpace n)),
+      (-sobolevLaplacianL Ω w) x * SobolevMultiIndex.fn v x) =
+      -(∫ x in (Ω : Set (FlowSpace n)), (∑ i,
+        SobolevMultiIndex.weakDeriv (∂ₛ[Ω] i w) (MultiIndexLE.single i) x) *
+        SobolevMultiIndex.fn v x) := by
+    rw [← integral_neg]
+    have hw : sobolevLaplacianL Ω w =
+        ∑ i, SobolevMultiIndex.weakDeriv (∂ₛ[Ω] i w) (MultiIndexLE.single i) := by
+      rw [sobolevLaplacianL_apply]
+      simp only [SobolevMultiIndex.partialDerivL_apply, SobolevMultiIndex.weakDeriv_partialDeriv]
+    rw [hw]
+    refine integral_congr_ae ?_
+    filter_upwards [Lp.coeFn_neg (∑ i, SobolevMultiIndex.weakDeriv (∂ₛ[Ω] i w)
+        (MultiIndexLE.single i)), Lp.coeFn_finsetSum Finset.univ fun i =>
+          SobolevMultiIndex.weakDeriv (∂ₛ[Ω] i w) (MultiIndexLE.single i)] with x hx hsum
+    rw [hx, Pi.neg_apply, hsum, Finset.sum_apply, neg_mul]
+  have hbd : (∫ x, (T.memLp_normalTrace w).toLp (T.normalTrace w) x *
+        T.traceL 2 ENNReal.ofNat_ne_top v x ∂B.σ) =
+      ∫ x, T.normalTrace w x * T.traceL 2 ENNReal.ofNat_ne_top v x ∂B.σ :=
+    integral_congr_ae ((T.memLp_normalTrace w).coeFn_toLp.mono fun x hx => congrArg (· * _) hx)
+  rw [hvol, hbd]
+  change _ + (∫ x in (Ω : Set (FlowSpace n)), ∑ i,
+    SobolevMultiIndex.weakDeriv (H₁[Ω] w) (MultiIndexLE.single i) x *
+      SobolevMultiIndex.weakDeriv v (MultiIndexLE.single i) x) = _ at hG
+  linarith only [hG]
+
+private theorem poissonPartial_ae_eq {Ω : Opens (FlowSpace n)} {u : FlowSpace n → ℝ}
+    (hu : ContDiffOn ℝ 1 u (Ω : Set (FlowSpace n))) {w : SobolevEuclidean n 2 2 Ω}
+    (hw : SobolevMultiIndex.fn w =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] u) (i : Fin n) :
+    SobolevMultiIndex.fn (∂ₛ[Ω] i w) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))]
+      fun x => fderiv ℝ u x (EuclideanSpace.single i 1) := by
+  have h := Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn Ω hu
+    (U := H₁[Ω] w) hw i
+  rw [SobolevMultiIndex.partialDerivL_apply, SobolevMultiIndex.fn_partialDeriv]
+  exact h
+
+private theorem poissonLaplacian_ae_eq {Ω : Opens (FlowSpace n)} {u : FlowSpace n → ℝ}
+    (hu : ContDiffOn ℝ 2 u (Ω : Set (FlowSpace n))) {w : SobolevEuclidean n 2 2 Ω}
+    (hw : SobolevMultiIndex.fn w =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] u) :
+    (sobolevLaplacianL Ω w : FlowSpace n → ℝ) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))]
+      Δ u := by
+  have hd (i : Fin n) : (SobolevMultiIndex.weakDeriv (∂ₛ[Ω] i w) (MultiIndexLE.single i) :
+      FlowSpace n → ℝ) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))]
+      fun x => fderiv ℝ (fun y => fderiv ℝ u y (EuclideanSpace.single i 1)) x
+        (EuclideanSpace.single i 1) :=
+    Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn Ω
+      ((hu.fderiv_of_isOpen Ω.isOpen (m := 1) le_rfl).clm_apply contDiffOn_const)
+      (poissonPartial_ae_eq (hu.of_le (by norm_num)) hw i) i
+  rw [sobolevLaplacianL_apply]
+  filter_upwards [Lp.coeFn_finsetSum Finset.univ fun i =>
+    SobolevMultiIndex.weakDeriv w (MultiIndexLE.addSingle i (MultiIndexLE.single i)),
+    ae_all_iff.2 hd, ae_restrict_mem Ω.isOpen.measurableSet] with x hx hdx hΩ
+  rw [hx, Finset.sum_apply, Elliptic.laplacian_eq_sum_fderiv_fderiv Ω hu hΩ]
+  exact Finset.sum_congr rfl fun i _ => by
+    simpa only [SobolevMultiIndex.partialDerivL_apply, SobolevMultiIndex.weakDeriv_partialDeriv]
+      using hdx i
+
+private theorem poissonNormalTrace_ae_eq {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
+    (T : B.TraceFamily) {u : FlowSpace n → ℝ}
+    (hu : ContDiffOn ℝ 1 u (Ω : Set (FlowSpace n))) {w : SobolevEuclidean n 2 2 Ω}
+    (hw : SobolevMultiIndex.fn w =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] u)
+    {D : FlowSpace n → FlowSpace n →L[ℝ] ℝ}
+    (hD : ContinuousOn D (closure (Ω : Set (FlowSpace n))))
+    (hDu : EqOn D (fderiv ℝ u) (Ω : Set (FlowSpace n))) :
+    T.normalTrace w =ᵐ[B.σ] fun x => D x (B.ν x) := by
+  have ht (i : Fin n) :
+      (T.traceL 2 ENNReal.ofNat_ne_top (∂ₛ[Ω] i w) : FlowSpace n → ℝ) =ᵐ[B.σ]
+        fun x => D x (EuclideanSpace.single i 1) := by
+    refine T.traceL_ae_eq 2 ENNReal.ofNat_ne_top _ _
+      ((poissonPartial_ae_eq hu hw i).trans ?_) (hD.clm_apply continuousOn_const)
+    filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx
+    rw [hDu hx]
+  filter_upwards [ae_all_iff.2 ht] with x hx
+  simp only [BoundaryData.TraceFamily.normalTrace, hx]
+  conv_rhs => rw [← (EuclideanSpace.basisFun (Fin n) ℝ).sum_repr (B.ν x)]
+  simp only [map_sum, map_smul, EuclideanSpace.basisFun_repr, EuclideanSpace.basisFun_apply,
+    smul_eq_mul]
+
+/-- The full-boundary weak identity for a classical solution with a continuous extension of
+its interior differential. The trace family supplies Green's identity for all $H^1$ tests. -/
+theorem greenPoisson_of_classical {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
+    (T : B.TraceFamily) {u : FlowSpace n → ℝ}
+    (hu : ContDiffOnClosure ℝ 2 u (Ω : Set (FlowSpace n)))
+    {D : FlowSpace n → FlowSpace n →L[ℝ] ℝ}
+    (hD : ContinuousOn D (closure (Ω : Set (FlowSpace n))))
+    (hDu : EqOn D (fderiv ℝ u) (Ω : Set (FlowSpace n)))
+    {U : SobolevEuclidean n 1 2 Ω}
+    (hU : SobolevMultiIndex.fn U =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] u)
+    {f : poissonL2 Ω}
+    (hf : (f : FlowSpace n → ℝ) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] fun x => -Δ u x)
+    {q : Lp ℝ 2 B.σ} (hq : (q : FlowSpace n → ℝ) =ᵐ[B.σ] fun x => D x (B.ν x))
+    (v : SobolevEuclidean n 1 2 Ω) :
+    Elliptic.dirichletForm Ω U v = poissonWeakLoad Ω (T.traceL 2 ENNReal.ofNat_ne_top) f q v := by
+  obtain ⟨w, hw⟩ := (hu.memSobolevMultiIndex_of_isBounded_of_le Ω B.isBounded 2
+    (by norm_num : ((2 : ℕ) : WithTop ℕ∞) ≤ 2)).exists_sobolevMultiIndex
+  have hUw : U = H₁[Ω] w := SobolevMultiIndex.ext_of_fn_ae_eq (hU.trans hw.symm)
+  have hfw : -sobolevLaplacianL Ω w = f := by
+    apply Lp.ext
+    filter_upwards [Lp.coeFn_neg (sobolevLaplacianL Ω w),
+      poissonLaplacian_ae_eq hu.contDiffOn hw, hf] with x hx hΔ hfx
+    rw [hx, Pi.neg_apply, hΔ, hfx]
+  have hqw : (T.memLp_normalTrace w).toLp (T.normalTrace w) = q :=
+    Lp.ext ((T.memLp_normalTrace w).coeFn_toLp.trans
+      ((poissonNormalTrace_ae_eq T (hu.contDiffOn.of_le (by norm_num)) hw hD hDu).trans hq.symm))
+  simpa only [hUw, hfw, hqw] using greenPoisson_h2 T w v
+
+set_option linter.unusedVariables false in
+/-- Compatibility wrapper for `greenPoisson_of_classical` with the earlier
+smooth-density parameter. The trace family's Green identity suffices. -/
 theorem greenPoisson_sobolev {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
     (T : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity n 2 Ω)
     {u : FlowSpace n → ℝ} (hu : ContDiffOnClosure ℝ 2 u (Ω : Set (FlowSpace n)))
@@ -253,38 +436,8 @@ theorem greenPoisson_sobolev {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
     (hf : (f : FlowSpace n → ℝ) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] fun x => -Δ u x)
     {q : Lp ℝ 2 B.σ} (hq : (q : FlowSpace n → ℝ) =ᵐ[B.σ] fun x => D x (B.ν x))
     (v : SobolevEuclidean n 1 2 Ω) :
-    Elliptic.dirichletForm Ω U v = poissonWeakLoad Ω (T.traceL 2 ENNReal.ofNat_ne_top) f q v := by
-  refine hd.dense_smoothRestrictions.induction
-    (P := fun w : SobolevEuclidean n 1 2 Ω =>
-      Elliptic.dirichletForm Ω U w = poissonWeakLoad Ω (T.traceL 2 ENNReal.ofNat_ne_top) f q w)
-    ?_ (isClosed_eq (Elliptic.dirichletForm Ω U).continuous
-      (poissonWeakLoad Ω (T.traceL 2 ENNReal.ofNat_ne_top) f q).continuous) v
-  rintro V ⟨φ, hφ, -, hV⟩
-  have hφ1 : ContDiff ℝ 1 φ := hφ.of_le (by simp)
-  have hφc := hφ1.continuous.continuousOn (s := closure (Ω : Set (FlowSpace n)))
-  have hgrad : Elliptic.dirichletForm Ω U V =
-      ∫ x in (Ω : Set (FlowSpace n)), ⟪gradient u x, gradient φ x⟫_ℝ := by
-    rw [Elliptic.dirichletForm_apply]
-    have h₁ := ae_all_iff.2 (Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn Ω
-      (hu.contDiffOn.of_le (by norm_num)) hU)
-    have h₂ := ae_all_iff.2 (SobolevEuclidean.weakDeriv_single_ae_eq_fderiv V hφ1 hV)
-    refine integral_congr_ae ?_
-    filter_upwards [h₁, h₂] with x hx₁ hx₂
-    rw [EuclideanSpace.inner_gradient_eq_sum]
-    exact Finset.sum_congr rfl fun i _ => by rw [hx₁ i, hx₂ i]
-  have hload : Elliptic.load Ω f V = ∫ x in (Ω : Set (FlowSpace n)), φ x * (-Δ u x) := by
-    rw [Elliptic.load_apply]
-    refine integral_congr_ae ?_
-    filter_upwards [hf, hV] with x hfx hVx
-    rw [hfx, hVx, mul_comm]
-  have hboundary : ⟪q, T.traceL 2 ENNReal.ofNat_ne_top V⟫_ℝ =
-      ∫ x, φ x * D x (B.ν x) ∂B.σ := by
-    rw [L2.inner_eq_integral_mul]
-    refine integral_congr_ae ?_
-    filter_upwards [hq, T.traceL_ae_eq 2 ENNReal.ofNat_ne_top V φ hV hφc] with x hqx hTx
-    rw [hqx, hTx, mul_comm]
-  rw [poissonWeakLoad_apply, hgrad, hload, hboundary]
-  linarith [greenPoisson B hu hD hDu hφc (hφ1.contDiffOn.contDiffOnClosure Ω.isOpen)]
+    Elliptic.dirichletForm Ω U v = poissonWeakLoad Ω (T.traceL 2 ENNReal.ofNat_ne_top) f q v :=
+  greenPoisson_of_classical T hu hD hDu hU hf hq v
 
 private theorem poissonBoundaryPairing_eq_neumann {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
     (T : B.TraceFamily) {ΓD : Set (FlowSpace n)} (hΓD : MeasurableSet ΓD)
@@ -315,16 +468,211 @@ private theorem poissonBoundaryPairing_eq_neumann {Ω : Opens (FlowSpace n)} {B 
         Measure.restrict_add_restrict_compl hΓD]
     _ = _ := by rw [hD, zero_add, hN]
 
+/-- The mixed weak equation for an $H^2$ trial function whose weak Laplacian and
+traces agree with the data. -/
+theorem weakPoissonOfH2 {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
+    (T : B.TraceFamily) {ΓD : Set (FlowSpace n)} (hΓD : MeasurableSet ΓD)
+    (w : SobolevEuclidean n 2 2 Ω)
+    {gD : Lp ℝ 2 (B.σ.restrict ΓD)} {gN : Lp ℝ 2 (B.σ.restrict ΓDᶜ)}
+    (hgD : poissonBoundaryTrace T ΓD (H₁[Ω] w) = gD)
+    (hgN : T.normalTrace w =ᵐ[B.σ.restrict ΓDᶜ] gN) :
+    isWeakPoissonSolution Ω (poissonBoundaryTrace T ΓD) (poissonBoundaryTrace T ΓDᶜ)
+      gD gN (-sobolevLaplacianL Ω w) (H₁[Ω] w) := by
+  refine ⟨hgD, fun v => ?_⟩
+  have hq₀ : ((T.memLp_normalTrace w).toLp (T.normalTrace w) : FlowSpace n → ℝ)
+      =ᵐ[B.σ.restrict ΓDᶜ] T.normalTrace w :=
+    ae_mono Measure.restrict_le_self (T.memLp_normalTrace w).coeFn_toLp
+  have hq := hq₀.trans hgN
+  rw [poissonWeakLoad_apply, ← poissonBoundaryPairing_eq_neumann T hΓD hq v]
+  exact greenPoisson_h2 T w v
+
+/-- An $H^2$ solution of the mixed weak problem satisfies the interior Poisson equation
+in $L^2$. Zero-boundary tests determine the volume source. -/
+theorem poissonLaplacian_eq_of_weak {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
+    (T : B.TraceFamily) {ΓD : Set (FlowSpace n)} {w : SobolevEuclidean n 2 2 Ω}
+    {f : poissonL2 Ω} {gD : Lp ℝ 2 (B.σ.restrict ΓD)} {gN : Lp ℝ 2 (B.σ.restrict ΓDᶜ)}
+    (h : isWeakPoissonSolution Ω (poissonBoundaryTrace T ΓD) (poissonBoundaryTrace T ΓDᶜ)
+      gD gN f (H₁[Ω] w)) :
+    -sobolevLaplacianL Ω w = f := by
+  refine (SobolevEuclideanZero.denseRange_fnL (N := n) (Ω := Ω)).eq_of_inner_left ℝ ?_
+  intro v
+  have ht := T.traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top v.property
+  have hz (Γ : Set (FlowSpace n)) : poissonBoundaryTrace T Γ v = 0 := by
+    simp [poissonBoundaryTrace, ht]
+  have h₀ := Elliptic.dirichletForm_eq_load_neg_sobolevLaplacianL w
+    (v := H₁[Ω] w) Filter.EventuallyEq.rfl v v.property
+  have h₁ := h.2 ⟨v, hz ΓD⟩
+  change Elliptic.dirichletForm Ω (H₁[Ω] w) v =
+    poissonWeakLoad Ω (poissonBoundaryTrace T ΓDᶜ) f gN v at h₁
+  rw [poissonWeakLoad_apply, hz ΓDᶜ, inner_zero_right, add_zero] at h₁
+  exact h₀.symm.trans h₁
+
+/-- For a classical representative of an $H^2$ weak solution with continuous source data,
+the Poisson equation holds at every interior point. -/
+theorem poissonEquation_of_weak {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
+    (T : B.TraceFamily) {ΓD : Set (FlowSpace n)} {w : SobolevEuclidean n 2 2 Ω}
+    {u f₀ : FlowSpace n → ℝ} (hu : ContDiffOn ℝ 2 u (Ω : Set (FlowSpace n)))
+    (hw : SobolevMultiIndex.fn w =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] u)
+    {f : poissonL2 Ω} (hf : ContinuousOn f₀ (Ω : Set (FlowSpace n)))
+    (hff : (f : FlowSpace n → ℝ) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] f₀)
+    {gD : Lp ℝ 2 (B.σ.restrict ΓD)} {gN : Lp ℝ 2 (B.σ.restrict ΓDᶜ)}
+    (h : isWeakPoissonSolution Ω (poissonBoundaryTrace T ΓD) (poissonBoundaryTrace T ΓDᶜ)
+      gD gN f (H₁[Ω] w)) :
+    PoissonEquation (Ω : Set (FlowSpace n)) u f₀ := by
+  have hL := poissonLaplacian_eq_of_weak T h
+  have hAE : (fun x => -Δ u x) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] f₀ := by
+    filter_upwards [Lp.coeFn_neg (sobolevLaplacianL Ω w),
+      poissonLaplacian_ae_eq hu hw, hff] with x hx hΔ hfx
+    rw [← hΔ, ← Pi.neg_apply, ← hx, hL, hfx]
+  exact Measure.eqOn_open_of_ae_eq hAE Ω.isOpen (Elliptic.continuousOn_laplacian Ω hu).neg hf
+
+/-- If the Dirichlet set is closed, traces of tests vanishing there are dense in the
+Neumann boundary $L^2$ space. Smooth ambient functions supported in its open complement
+give a dense family of such traces. -/
+theorem denseRange_poissonNeumannTrace {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
+    (T : B.TraceFamily) {ΓD : Set (FlowSpace n)} (hΓD : IsClosed ΓD) :
+    DenseRange (fun v : poissonHomogeneousTraceSpace Ω (poissonBoundaryTrace T ΓD) =>
+      poissonBoundaryTrace T ΓDᶜ v) := by
+  let : IsFiniteMeasure B.σ := B.isFiniteMeasure
+  refine (Lp.dense_contDiff_tsupport_subset (F := ℝ) (μ := B.σ) (p := 2)
+    hΓD.isOpen_compl ENNReal.ofNat_ne_top).mono ?_
+  rintro g ⟨ψ, hψg, hψc, hψs, hψN⟩
+  have hψ1 : ContDiff ℝ 1 ψ := hψs.of_le (by norm_num)
+  obtain ⟨v, hv⟩ := hψ1.exists_sobolevMultiIndex_of_hasCompactSupport'
+    (b := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis) (p := 2) (Ω := Ω) (μ := volume) hψc
+  have ht (Γ : Set (FlowSpace n)) :
+      (T.traceL 2 ENNReal.ofNat_ne_top v : FlowSpace n → ℝ) =ᵐ[B.σ.restrict Γ] ψ :=
+    ae_mono Measure.restrict_le_self
+      (T.traceL_ae_eq 2 ENNReal.ofNat_ne_top v ψ hv hψs.continuous.continuousOn)
+  have hD : poissonBoundaryTrace T ΓD v = 0 := by
+    apply Lp.eq_zero_iff_ae_eq_zero.2
+    refine (poissonBoundaryTrace_ae_eq T ΓD v).trans ((ht ΓD).trans ?_)
+    filter_upwards [ae_restrict_mem hΓD.measurableSet] with x hx
+    exact image_eq_zero_of_notMem_tsupport fun hs => (hψN hs) hx
+  refine ⟨⟨v, hD⟩, Lp.ext ?_⟩
+  exact (poissonBoundaryTrace_ae_eq T ΓDᶜ v).trans
+    ((ht ΓDᶜ).trans hψg.symm)
+
+/-- **Equation (1.9)** and the mixed formulation (1.17) of [elman2014finite].
+An $H^2$ trial function solves the mixed weak problem exactly when its weak Laplacian and
+traces match the data, provided traces of admissible tests are dense on the Neumann part.
+The boundary equalities are in the surface-measure sense. -/
+theorem isWeakPoissonSolution_iff_of_H2 {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
+    (T : B.TraceFamily) {ΓD : Set (FlowSpace n)} (hΓD : MeasurableSet ΓD)
+    (hd : DenseRange (fun v : poissonHomogeneousTraceSpace Ω (poissonBoundaryTrace T ΓD) =>
+      poissonBoundaryTrace T ΓDᶜ v))
+    (w : SobolevEuclidean n 2 2 Ω) (f : poissonL2 Ω)
+    (gD : Lp ℝ 2 (B.σ.restrict ΓD)) (gN : Lp ℝ 2 (B.σ.restrict ΓDᶜ)) :
+    isWeakPoissonSolution Ω (poissonBoundaryTrace T ΓD) (poissonBoundaryTrace T ΓDᶜ)
+      gD gN f (H₁[Ω] w) ↔
+    -sobolevLaplacianL Ω w = f ∧ poissonBoundaryTrace T ΓD (H₁[Ω] w) = gD ∧
+      T.normalTrace w =ᵐ[B.σ.restrict ΓDᶜ] gN := by
+  let q := (T.memLp_normalTrace w).toLp (T.normalTrace w)
+  let qN := Lp.monoMeasureL (Measure.restrict_le_self (s := ΓDᶜ)) q
+  have hco : (qN : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓDᶜ] T.normalTrace w := by
+    refine (Lp.coeFn_monoMeasureL Measure.restrict_le_self q).trans ?_
+    exact ae_mono Measure.restrict_le_self (T.memLp_normalTrace w).coeFn_toLp
+  constructor
+  · intro h
+    have hf := poissonLaplacian_eq_of_weak T h
+    refine ⟨hf, h.1, hco.symm.trans ?_⟩
+    have he : qN = gN := hd.eq_of_inner_left ℝ fun v => by
+      have hG := greenPoisson_h2 T w (v : SobolevEuclidean n 1 2 Ω)
+      have hq : (q : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓDᶜ] qN :=
+        (Lp.coeFn_monoMeasureL Measure.restrict_le_self q).symm
+      rw [hf, poissonWeakLoad_apply, poissonBoundaryPairing_eq_neumann T hΓD hq v] at hG
+      have hv := h.2 v
+      change Elliptic.dirichletForm Ω (H₁[Ω] w) v =
+        poissonWeakLoad Ω (poissonBoundaryTrace T ΓDᶜ) f gN v at hv
+      rw [poissonWeakLoad_apply] at hv
+      exact add_left_cancel (hG.symm.trans hv)
+    rw [he]
+  · rintro ⟨rfl, hD, hN⟩
+    exact weakPoissonOfH2 T hΓD w hD hN
+
+/-- The weak formulation recovers the classical interior equation and both boundary data
+for a $C^2$ representative on a closure admitting unique derivatives, continuous forcing,
+and a closed Dirichlet set. The boundary equalities hold almost everywhere for the restricted
+surface measures. -/
+theorem classicalPoissonData_of_weak {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
+    (T : B.TraceFamily) {ΓD : Set (FlowSpace n)} (hΓD : IsClosed ΓD)
+    {w : SobolevEuclidean n 2 2 Ω} {u f₀ : FlowSpace n → ℝ}
+    (hu : ContDiffOn ℝ 2 u (closure (Ω : Set (FlowSpace n))))
+    (hΩ : UniqueDiffOn ℝ (closure (Ω : Set (FlowSpace n))))
+    (hw : SobolevMultiIndex.fn w =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] u)
+    {f : poissonL2 Ω} (hf : ContinuousOn f₀ (Ω : Set (FlowSpace n)))
+    (hff : (f : FlowSpace n → ℝ) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] f₀)
+    {gD : Lp ℝ 2 (B.σ.restrict ΓD)} {gN : Lp ℝ 2 (B.σ.restrict ΓDᶜ)}
+    (h : isWeakPoissonSolution Ω (poissonBoundaryTrace T ΓD) (poissonBoundaryTrace T ΓDᶜ)
+      gD gN f (H₁[Ω] w)) :
+    PoissonEquation (Ω : Set (FlowSpace n)) u f₀ ∧
+      u =ᵐ[B.σ.restrict ΓD] (gD : FlowSpace n → ℝ) ∧
+      (fun x => fderivWithin ℝ u (closure (Ω : Set (FlowSpace n))) x (B.ν x))
+        =ᵐ[B.σ.restrict ΓDᶜ] (gN : FlowSpace n → ℝ) := by
+  have huΩ := hu.mono subset_closure
+  obtain ⟨-, hD, hN⟩ :=
+    (isWeakPoissonSolution_iff_of_H2 T hΓD.measurableSet (denseRange_poissonNeumannTrace T hΓD)
+      w f gD gN).mp h
+  refine ⟨poissonEquation_of_weak T huΩ hw hf hff h, ?_, ?_⟩
+  · have ht : (T.traceL 2 ENNReal.ofNat_ne_top (H₁[Ω] w) : FlowSpace n → ℝ)
+        =ᵐ[B.σ.restrict ΓD] u :=
+      ae_mono Measure.restrict_le_self
+        (T.traceL_ae_eq 2 ENNReal.ofNat_ne_top _ u hw hu.continuousOn)
+    rw [← hD]
+    exact ht.symm.trans (poissonBoundaryTrace_ae_eq T ΓD _).symm
+  · have hN₀ : T.normalTrace w =ᵐ[B.σ.restrict ΓDᶜ]
+        fun x => fderivWithin ℝ u (closure (Ω : Set (FlowSpace n))) x (B.ν x) := by
+      apply ae_mono Measure.restrict_le_self
+      refine poissonNormalTrace_ae_eq T (huΩ.of_le (by norm_num)) hw
+        (hu.continuousOn_fderivWithin hΩ (by norm_num)) ?_
+      intro x hx
+      exact fderivWithin_of_mem_nhds (Filter.mem_of_superset (Ω.isOpen.mem_nhds hx) subset_closure)
+    exact hN₀.symm.trans hN
+
 /-- **Section 1.2** of [elman2014finite], classical-to-weak implication in (1.17).
 Let $u$ be continuous on the closure, $C^2$ up to the boundary in the sense of continuous
 interior derivative extensions, and solve the Poisson equation with $L^2$ source $f$.
 If its boundary values and outward derivative agree almost everywhere with the prescribed
 Dirichlet and Neumann data on the respective boundary parts, its $H^1$ class solves the mixed
-weak formulation.
+weak formulation. -/
+theorem weakPoissonOfClassicalExtension {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
+    (T : B.TraceFamily)
+    {ΓD : Set (FlowSpace n)} (hΓD : MeasurableSet ΓD)
+    {u f : FlowSpace n → ℝ}
+    (hu : ContDiffOnClosure ℝ 2 u (Ω : Set (FlowSpace n)))
+    (huc : ContinuousOn u (closure (Ω : Set (FlowSpace n))))
+    (hf : MemLp f 2 (volume.restrict (Ω : Set (FlowSpace n))))
+    (hP : PoissonEquation (Ω : Set (FlowSpace n)) u f)
+    {D : FlowSpace n → FlowSpace n →L[ℝ] ℝ}
+    (hD : ContinuousOn D (closure (Ω : Set (FlowSpace n))))
+    (hDu : EqOn D (fderiv ℝ u) (Ω : Set (FlowSpace n)))
+    {gD : Lp ℝ 2 (B.σ.restrict ΓD)} {gN : Lp ℝ 2 (B.σ.restrict ΓDᶜ)}
+    (hgD : (gD : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓD] u)
+    (hgN : (gN : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓDᶜ] fun x => D x (B.ν x)) :
+    ∃ U : SobolevEuclidean n 1 2 Ω,
+      SobolevMultiIndex.fn U =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] u ∧
+      isWeakPoissonSolution Ω (poissonBoundaryTrace T ΓD) (poissonBoundaryTrace T ΓDᶜ)
+        gD gN (hf.toLp f) U := by
+  obtain ⟨w, hw⟩ := (hu.memSobolevMultiIndex_of_isBounded_of_le Ω B.isBounded 2
+    (by norm_num : ((2 : ℕ) : WithTop ℕ∞) ≤ 2)).exists_sobolevMultiIndex
+  have hfw : -sobolevLaplacianL Ω w = hf.toLp f := by
+    apply Lp.ext
+    filter_upwards [Lp.coeFn_neg (sobolevLaplacianL Ω w), poissonLaplacian_ae_eq hu.contDiffOn hw,
+      hf.coeFn_toLp, ae_restrict_mem Ω.isOpen.measurableSet] with x hx hΔ hfx hΩ
+    rw [hx, Pi.neg_apply, hΔ, hfx, hP x hΩ]
+  have hD₀ : poissonBoundaryTrace T ΓD (H₁[Ω] w) = gD := by
+    have hTu : (T.traceL 2 ENNReal.ofNat_ne_top (H₁[Ω] w) : FlowSpace n → ℝ)
+        =ᵐ[B.σ.restrict ΓD] u :=
+      ae_mono Measure.restrict_le_self (T.traceL_ae_eq 2 ENNReal.ofNat_ne_top _ u hw huc)
+    exact Lp.ext ((poissonBoundaryTrace_ae_eq T ΓD _).trans (hTu.trans hgD.symm))
+  have hN₀ : T.normalTrace w =ᵐ[B.σ.restrict ΓDᶜ] fun x => D x (B.ν x) :=
+    ae_mono Measure.restrict_le_self
+      (poissonNormalTrace_ae_eq T (hu.contDiffOn.of_le (by norm_num)) hw hD hDu)
+  exact ⟨H₁[Ω] w, hw, hfw ▸ weakPoissonOfH2 T hΓD w hD₀ (hN₀.trans hgN.symm)⟩
 
-**Reading.** The source invokes Green's formula for suitable test functions. The statement
-uses continuous extensions of the interior derivatives, a full boundary trace, and smooth
-density in $H^1$ to pass to all tests in the Dirichlet trace kernel. -/
+set_option linter.unusedVariables false in
+/-- Compatibility wrapper for `weakPoissonOfClassicalExtension` with the earlier
+smooth-density parameter. -/
 theorem weakPoissonOfClassical {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
     (T : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity n 2 Ω)
     {ΓD : Set (FlowSpace n)} (hΓD : MeasurableSet ΓD)
@@ -342,26 +690,44 @@ theorem weakPoissonOfClassical {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
     ∃ U : SobolevEuclidean n 1 2 Ω,
       SobolevMultiIndex.fn U =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] u ∧
       isWeakPoissonSolution Ω (poissonBoundaryTrace T ΓD) (poissonBoundaryTrace T ΓDᶜ)
-        gD gN (hf.toLp f) U := by
-  have hu1 : ContDiffOnClosure ℝ 1 u (Ω : Set (FlowSpace n)) := hu.of_le (by norm_num)
-  obtain ⟨U, hU⟩ := (hu1.memSobolevMultiIndex_of_isBounded Ω B.isBounded 2).exists_sobolevMultiIndex
-  refine ⟨U, hU, ?_, ?_⟩
-  · have hTu : (T.traceL 2 ENNReal.ofNat_ne_top U : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓD] u :=
-      ae_mono Measure.restrict_le_self (T.traceL_ae_eq 2 ENNReal.ofNat_ne_top U u hU huc)
-    exact Lp.ext ((poissonBoundaryTrace_ae_eq T ΓD U).trans (hTu.trans hgD.symm))
-  · intro v
-    have heq : (hf.toLp f : FlowSpace n → ℝ) =ᵐ[volume.restrict (Ω : Set (FlowSpace n))]
-        fun x => -Δ u x := by
-      filter_upwards [hf.coeFn_toLp, ae_restrict_mem Ω.isOpen.measurableSet] with x hx hxΩ
-      exact hx.trans (hP x hxΩ).symm
-    have hm := memLp_poissonNormalDerivative B hD
-    have hG := greenPoisson_sobolev T hd hu hD hDu hU heq hm.coeFn_toLp v
-    have hq : (hm.toLp (fun x => D x (B.ν x)) : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓDᶜ]
-        fun x => D x (B.ν x) :=
-      ae_mono Measure.restrict_le_self hm.coeFn_toLp
-    rw [poissonWeakLoad_apply, poissonBoundaryPairing_eq_neumann T hΓD (hq.trans hgN.symm)] at hG
-    exact hG
+        gD gN (hf.toLp f) U :=
+  weakPoissonOfClassicalExtension T hΓD hu huc hf hP hD hDu hgD hgN
 
+private theorem poissonSource_memLp {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
+    {u f : FlowSpace n → ℝ} (hu : ContDiffOnClosure ℝ 2 u (Ω : Set (FlowSpace n)))
+    (hP : PoissonEquation (Ω : Set (FlowSpace n)) u f) :
+    MemLp f 2 (volume.restrict (Ω : Set (FlowSpace n))) := by
+  obtain ⟨w, hw⟩ := (hu.memSobolevMultiIndex_of_isBounded_of_le Ω B.isBounded 2
+    (by norm_num : ((2 : ℕ) : WithTop ℕ∞) ≤ 2)).exists_sobolevMultiIndex
+  apply (Lp.memLp (-sobolevLaplacianL Ω w)).ae_eq
+  filter_upwards [Lp.coeFn_neg (sobolevLaplacianL Ω w),
+    poissonLaplacian_ae_eq hu.contDiffOn hw, ae_restrict_mem Ω.isOpen.measurableSet] with x hx hΔ hΩ
+  rw [hx, Pi.neg_apply, hΔ, hP x hΩ]
+
+/-- A classical mixed solution of class $C^2$ on the closure gives a weak solution.
+Its normal derivative is computed within the closure, and its interior source belongs to
+$L^2(\Omega)$. -/
+theorem weakPoissonOfClassicalOnClosure {Ω : Opens (FlowSpace n)} {B : BoundaryData Ω}
+    (T : B.TraceFamily) {ΓD : Set (FlowSpace n)} (hΓD : MeasurableSet ΓD)
+    {u f : FlowSpace n → ℝ} (hu : ContDiffOn ℝ 2 u (closure (Ω : Set (FlowSpace n))))
+    (hΩ : UniqueDiffOn ℝ (closure (Ω : Set (FlowSpace n))))
+    (hP : PoissonEquation (Ω : Set (FlowSpace n)) u f)
+    {gD : Lp ℝ 2 (B.σ.restrict ΓD)} {gN : Lp ℝ 2 (B.σ.restrict ΓDᶜ)}
+    (hgD : (gD : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓD] u)
+    (hgN : (gN : FlowSpace n → ℝ) =ᵐ[B.σ.restrict ΓDᶜ]
+      fun x => fderivWithin ℝ u (closure (Ω : Set (FlowSpace n))) x (B.ν x)) :
+    ∃ (hf : MemLp f 2 (volume.restrict (Ω : Set (FlowSpace n)))) (U : SobolevEuclidean n 1 2 Ω),
+      SobolevMultiIndex.fn U =ᵐ[volume.restrict (Ω : Set (FlowSpace n))] u ∧
+      isWeakPoissonSolution Ω (poissonBoundaryTrace T ΓD) (poissonBoundaryTrace T ΓDᶜ)
+        gD gN (hf.toLp f) U := by
+  have hu' := hu.contDiffOnClosure Ω.isOpen
+  have hf := poissonSource_memLp (B := B) hu' hP
+  refine ⟨hf, weakPoissonOfClassicalExtension T hΓD hu' hu.continuousOn hf hP
+    (hu.continuousOn_fderivWithin hΩ (by norm_num)) ?_ hgD hgN⟩
+  intro x hx
+  exact fderivWithin_of_mem_nhds (Filter.mem_of_superset (Ω.isOpen.mem_nhds hx) subset_closure)
+
+set_option linter.unusedVariables false in
 /-- For a mixed problem encoded by the Dirichlet and Neumann weights of (1.2), a classical
 solution of class $C^2$ on the closure gives a weak solution with the same data. When the
 closure admits unique derivatives, the extension of the differential used in Green's formula
@@ -386,7 +752,8 @@ theorem weakPoissonOfClassicalBoundaryProblem {Ω : Opens (FlowSpace n)} {B : Bo
     hu.continuousOn_fderivWithin hΩ (by norm_num)
   have hDu : EqOn D (fderiv ℝ u) (Ω : Set (FlowSpace n)) := fun x hx =>
     fderivWithin_of_mem_nhds (Filter.mem_of_superset (Ω.isOpen.mem_nhds hx) subset_closure)
-  refine weakPoissonOfClassical T hd hΓD (hu.contDiffOnClosure Ω.isOpen) huc hf hP hD hDu ?_ ?_
+  refine weakPoissonOfClassicalExtension T hΓD (hu.contDiffOnClosure Ω.isOpen) huc hf
+    hP hD hDu ?_ ?_
   · filter_upwards [hgD.coeFn_toLp, ae_restrict_mem hΓD,
       ae_mono Measure.restrict_le_self B.ae_mem_frontier] with x hgx hxD hx
     exact hgx.trans (by simpa [Set.indicator, hxD] using (hbc x hx).symm)

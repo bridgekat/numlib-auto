@@ -30,8 +30,9 @@ The introduction contains the unnumbered classical differential operators and po
 equations for incompressible flow, together with the relation between the material derivative
 and particle acceleration. Chapter 1 contains the classical boundary equations, the square and
 L-shaped reference domains, and the rational harmonic solution on the square. It also
-gives Neumann compatibility and uniqueness, the derivation of the mixed-boundary weak
-formulation, tensor-product and local simplex elements, and Galerkin error estimates.
+gives Neumann compatibility and uniqueness, the mixed-boundary weak formulation and its
+classical converse under closure regularity, tensor-product and local simplex elements,
+and Galerkin error estimates.
 Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
 Chebyshev error bound, followed by the preconditioned method and stationary splittings.
 Chapter 3 gives the weak Stokes formulation, its saddle-point characterization,
@@ -80,6 +81,10 @@ comparison of physical GMRES iterates.
 * **Example 1.1.3** (reading). The continuous Dirichlet problem uses the analytic trace as
   boundary data. The source specifies its finite element interpolant as discrete boundary
   data. See `ElmanSilvesterWathen.Chapter01.example_1_1_3`.
+* **Section 1.2, classical converse** (reading). The interior equation follows pointwise
+  for a sufficiently regular representative and continuous source. With a closed
+  Dirichlet part, the boundary equalities hold almost everywhere on their respective
+  surface measures.
 * **Sections 1.3.2 and 1.3.4** (reading). The tensor polynomial spaces are the spans of
   products. The general element is a linear combination of the monomials listed in the text.
 * **Algorithm 2.1** (reading). The sequence is constant after exact convergence.

@@ -5,28 +5,36 @@ id = 'isClassicalPoissonSolution'
 source = 'elman2014finite, §1.2, (1.1)–(1.2)'
 
 [[node]]
+id = 'discontinuousLoadNoClassicalSolution'
+source = 'elman2014finite, §1.2, opening example'
+
+[[node]]
+id = 'poissonResidualIntegral_eq_zero'
+source = 'elman2014finite, §1.2, (1.8)'
+
+[[node]]
 id = 'greenPoisson'
-source = 'elman2014finite, §1.2, (1.8)–(1.9)'
+source = 'elman2014finite, §1.2, integration by parts leading to (1.9)'
+
+[[node]]
+id = 'poissonL2'
+source = 'elman2014finite, §1.2, (1.11)'
+
+[[node]]
+id = 'norm_poissonL2'
+source = 'elman2014finite, §1.2, (1.12)'
 
 [[node]]
 id = 'weakDerivativeL2'
-source = 'elman2014finite, §1.2, (1.10)–(1.12)'
+source = 'elman2014finite, §1.2, discussion of first derivatives following (1.12)'
 
 [[node]]
 id = 'poissonEssentialTraceSpaces'
-source = 'elman2014finite, §1.2, (1.15)–(1.16)'
+source = 'elman2014finite, §1.2, (1.15)'
 
 [[node]]
-id = 'isWeakPoissonSolution'
-source = 'elman2014finite, §1.2, (1.17)'
-
-[[node]]
-id = 'weakPoissonOfClassical'
-source = 'elman2014finite, §1.2, after (1.17)'
-
-[[node]]
-id = 'discontinuousLoadNoClassicalSolution'
-source = 'elman2014finite, §1.2, opening example'
+id = 'poissonHomogeneousTraceSpace'
+source = 'elman2014finite, §1.2, (1.16)'
 
 [[node]]
 id = 'poissonWeakLoad'
@@ -37,12 +45,72 @@ id = 'norm_poissonWeakLoad_le'
 source = 'elman2014finite, §1.2, after (1.12)'
 
 [[node]]
+id = 'isWeakPoissonSolution'
+source = 'elman2014finite, §1.2, (1.17)'
+
+[[node]]
+id = 'isWeakNeumannPoissonSolution'
+source = 'elman2014finite, §1.2, (1.10)'
+
+[[node]]
+id = 'isWeakNeumannPoissonSolution_iff'
+source = 'elman2014finite, §1.2, (1.10) and (1.17)'
+
+[[node]]
 id = 'poissonBoundaryTrace'
 source = 'elman2014finite, §1.2, (1.15)–(1.16)'
 
 [[node]]
+id = 'isWeakNeumannPoissonSolution_iff_emptyDirichlet'
+source = 'elman2014finite, §1.2, (1.10) and (1.17)'
+
+[[node]]
+id = 'greenPoisson_h2'
+source = 'elman2014finite, §1.2, (1.9)'
+
+[[node]]
+id = 'greenPoisson_of_classical'
+source = 'elman2014finite, §1.2, (1.9)'
+
+[[node]]
 id = 'greenPoisson_sobolev'
-source = 'elman2014finite, §1.2, (1.8)–(1.9) and (1.17)'
+source = 'elman2014finite, §1.2, (1.9)'
+
+[[node]]
+id = 'weakPoissonOfH2'
+source = 'elman2014finite, §1.2, (1.17)'
+
+[[node]]
+id = 'poissonLaplacian_eq_of_weak'
+source = 'elman2014finite, §1.2, discussion following (1.9)'
+
+[[node]]
+id = 'poissonEquation_of_weak'
+source = 'elman2014finite, §1.2, discussion following (1.9)'
+
+[[node]]
+id = 'denseRange_poissonNeumannTrace'
+source = 'elman2014finite, §1.2, boundary recovery in the discussion following (1.9)'
+
+[[node]]
+id = 'isWeakPoissonSolution_iff_of_H2'
+source = 'elman2014finite, §1.2, discussion following (1.9), and (1.17)'
+
+[[node]]
+id = 'classicalPoissonData_of_weak'
+source = 'elman2014finite, §1.2, discussion following (1.9), and (1.17)'
+
+[[node]]
+id = 'weakPoissonOfClassicalExtension'
+source = 'elman2014finite, §1.2, following (1.17)'
+
+[[node]]
+id = 'weakPoissonOfClassical'
+source = 'elman2014finite, §1.2, after (1.17)'
+
+[[node]]
+id = 'weakPoissonOfClassicalOnClosure'
+source = 'elman2014finite, §1.2, following (1.17)'
 
 [[node]]
 id = 'weakPoissonOfClassicalBoundaryProblem'
