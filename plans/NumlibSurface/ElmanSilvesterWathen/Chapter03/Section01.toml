@@ -111,13 +111,6 @@ id = 'collidingVelocity_nodalInterp_apply'
 source = 'elman2014finite, Example 3.1.4'
 
 [[node]]
-id = 'colliding_gridBoundaryInterpolation'
-kind = 'definition'
-desc = 'On a specified conforming mesh, construct the boundary nodal interpolants of the exact colliding-flow velocity and stream function and the discrete Dirichlet lifts.'
-source = 'elman2014finite, Example 3.1.4'
-deps = ['example_3_1_4', 'collidingVelocity_nodalInterp_apply']
-
-[[node]]
 id = 'exists_planarStreamFunction_convex'
 source = 'elman2014finite, Eq. (3.9), convex-domain case'
 

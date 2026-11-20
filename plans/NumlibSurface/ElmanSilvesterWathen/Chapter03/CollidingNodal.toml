@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "colliding_gridBoundaryInterpolation"
+source = "elman2014finite, Example 3.1.4"
+
+[[node]]
+id = "colliding_gridBoundaryInterpolation_representatives"
+source = "elman2014finite, Example 3.1.4, exact nodal data"

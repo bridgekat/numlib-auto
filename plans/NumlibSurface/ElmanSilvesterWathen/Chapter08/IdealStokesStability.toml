@@ -1,0 +1,6 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+
+[[node]]
+id = "exists_stokesRectangleIdeal_bStable"
+source = "elman2014finite, Theorem 3.11 and Proposition 8.8, jump and coarse-pressure tests"

@@ -1,0 +1,6 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+
+[[node]]
+id = "poissonRectangle_size_le_sum_size_of_ae_cover"
+source = "elman2014finite, Theorem 3.11, coarse and fine mesh scales"

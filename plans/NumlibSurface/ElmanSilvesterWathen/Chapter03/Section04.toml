@@ -75,12 +75,6 @@ source = 'elman2014finite, Remark 3.9'
 deps = ["theorem_3_6", "example_3_1_1"]
 
 [[node]]
-id = 'piecewiseConstantPressureApproximation'
-kind = 'theorem'
-desc = 'For p∈H¹, cell averaging gives ‖p−Π₀p‖≤Ch‖∇p‖ on aspect-ratio-regular rectangular meshes, fixing the L² order used for Q₂–P₀.'
-source = 'elman2014finite, §3.4.1, (3.130)'
-
-[[node]]
 id = 'theorem_3_11'
 kind = 'theorem'
 desc = 'For H²-regular Stokes with shape-regular rectangular Q₁–P₀ and the connected macroelement partition with an interior velocity node on every shared macroedge, use the jump form with β=1/4. In the matched pressure gauge obtain ‖∇(u−u_h)‖+‖p−p_h‖≤C₁ h(‖D²u‖+‖∇p‖). Use macroelement connectivity plus Lemma 3.12 for B_h stability.'

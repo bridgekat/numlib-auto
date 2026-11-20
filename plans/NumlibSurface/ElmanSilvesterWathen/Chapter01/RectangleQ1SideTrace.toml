@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangle_q1Interp_side_integral"
+source = "elman2014finite, Theorem 3.11, macroelement interface flux"

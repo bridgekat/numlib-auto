@@ -1,0 +1,5 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "existsUnique_stabilized_linearGalerkin"
+source = "elman2014finite, Theorem 3.11, stabilized Galerkin error estimate"
