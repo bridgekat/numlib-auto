@@ -17,9 +17,9 @@ id = "trace_strain"
 
 [[node]]
 id = "tensorDivergence_strain"
-kind = "theorem"
-desc = 'For a twice continuously differentiable field the row divergence of strain equals one half of the sum of the vector Laplacian and the gradient of divergence. Use symmetry of the second derivative.'
-deps = ["tensorDivergence", "strain"]
+
+[[node]]
+id = "tensorDivergence_const_smul"
 
 [[node]]
 id = "curl"

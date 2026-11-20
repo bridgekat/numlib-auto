@@ -3,9 +3,11 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.FDeriv.Add
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Numlib.Analysis.Calculus.Gradient
 import Numlib.Analysis.Calculus.Transport
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.InnerProductSpace.Laplacian
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Data.Matrix.Basis
 import Mathlib.LinearAlgebra.CrossProduct
@@ -20,7 +22,7 @@ is the vector of row divergences. The curl in dimension three extracts the cycli
 of the entries of the Jacobian.
 -/
 
-open scoped BigOperators Gradient InnerProductSpace Matrix
+open scoped BigOperators Gradient InnerProductSpace Laplacian Matrix
 
 namespace EuclideanSpace
 
@@ -91,6 +93,90 @@ divergence of the vector field. -/
   change (∑ i, strain u x i i) = ∑ i, jacobian u x i i
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [strain_apply, ← two_mul, mul_div_cancel_left₀ _ two_ne_zero]
+
+/-- Row divergence commutes with constant scalar multiplication. -/
+theorem tensorDivergence_const_smul (c : ℝ)
+    (T : EuclideanSpace ℝ (Fin n) → Matrix (Fin m) (Fin n) ℝ)
+    (x : EuclideanSpace ℝ (Fin n)) :
+    tensorDivergence (c • T) x = c • tensorDivergence T x := by
+  ext i
+  let F : EuclideanSpace ℝ (Fin n) → (Fin m → Fin n → ℝ) := T
+  have h : fderiv ℝ (c • T) x = c • fderiv ℝ T x := by
+    change fderiv ℝ (c • F) x = c • fderiv ℝ F x
+    exact congrFun (fderiv_const_smul_field (𝕜 := ℝ) (f := F) c) x
+  rw [tensorDivergence_apply, h]
+  simp only [tensorDivergence_apply, smul_apply, Matrix.smul_apply, smul_eq_mul,
+    PiLp.smul_apply, Finset.mul_sum]
+
+/-- For a twice continuously differentiable velocity, the row divergence of
+the symmetric gradient is half the vector Laplacian plus half the gradient
+of the Jacobian trace. -/
+theorem tensorDivergence_strain
+    {u : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)}
+    {x : EuclideanSpace ℝ (Fin n)} (hu : ContDiffAt ℝ 2 u x) :
+    tensorDivergence (strain u) x =
+      (1 / 2 : ℝ) • ((Δ u) x + (∇ fun y => Matrix.trace (jacobian u y)) x) := by
+  let E := EuclideanSpace ℝ (Fin n)
+  let e (j : Fin n) : E := EuclideanSpace.single j 1
+  let DD := fderiv ℝ (fderiv ℝ u) x
+  have hD : DifferentiableAt ℝ (fderiv ℝ u) x :=
+    (hu.fderiv_right (m := 1) (by decide)).differentiableAt one_ne_zero
+  let J (i j : Fin n) : E →L[ℝ] ℝ :=
+    (EuclideanSpace.proj i).comp ((ContinuousLinearMap.apply ℝ E (e j)).comp DD)
+  have hJ (i j : Fin n) : HasFDerivAt (fun y => jacobian u y i j) (J i j) x := by
+    change HasFDerivAt ((EuclideanSpace.proj i) ∘
+      (ContinuousLinearMap.apply ℝ E (e j)) ∘ fderiv ℝ u) _ x
+    exact (EuclideanSpace.proj i).hasFDerivAt.comp x
+      ((ContinuousLinearMap.apply ℝ E (e j)).hasFDerivAt.comp x hD.hasFDerivAt)
+  have hSij (i j : Fin n) : HasFDerivAt (fun y => strain u y i j)
+      ((1 / 2 : ℝ) • (J i j + J j i)) x := by
+    have hfun : (fun y => strain u y i j) =
+        (1 / 2 : ℝ) • (fun y => jacobian u y i j + jacobian u y j i) := by
+      funext y
+      rw [strain_apply]
+      simp only [Pi.smul_apply, smul_eq_mul]
+      ring
+    rw [hfun]
+    exact ((hJ i j).add (hJ j i)).const_smul _
+  have hSi (i : Fin n) : DifferentiableAt ℝ (fun y => strain u y i) x :=
+    differentiableAt_pi.mpr (fun j => (hSij i j).differentiableAt)
+  have hS : DifferentiableAt ℝ (strain u) x := differentiableAt_pi.mpr hSi
+  have hStrain (i j : Fin n) : fderiv ℝ (strain u) x (e j) i j =
+      ((DD (e j) (e j)) i + (DD (e j) (e i)) j) / 2 := by
+    have h₁ := fderiv_apply hS i
+    have h₂ := fderiv_apply (hSi i) j
+    rw [h₁] at h₂
+    have hCoord := congrArg (fun D : E →L[ℝ] ℝ => D (e j)) h₂
+    change fderiv ℝ (fun y => strain u y i j) x (e j) =
+      fderiv ℝ (strain u) x (e j) i j at hCoord
+    rw [← hCoord]
+    rw [(hSij i j).fderiv]
+    simp only [smul_apply, add_apply, smul_eq_mul, J, ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.apply_apply, EuclideanSpace.coe_proj]
+    ring
+  have hLap (i : Fin n) : ((Δ u) x) i = ∑ j, (DD (e j) (e j)) i := by
+    rw [InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis u
+      (EuclideanSpace.basisFun (Fin n) ℝ)]
+    simp [iteratedFDeriv_two_apply, EuclideanSpace.basisFun_apply, DD, e]
+  have hGrad (i : Fin n) : (∇ fun y => Matrix.trace (jacobian u y)) x i =
+      ∑ j, (DD (e i) (e j)) j := by
+    rw [gradient_apply]
+    change fderiv ℝ (fun y => ∑ j, jacobian u y j j) x (e i) = _
+    rw [fderiv_fun_sum (fun j (_ : j ∈ (Finset.univ : Finset (Fin n))) =>
+      (hJ j j).differentiableAt), sum_apply]
+    exact Finset.sum_congr rfl (fun j _ => by rw [(hJ j j).fderiv]; rfl)
+  have hsymm := hu.isSymmSndFDerivAt (by simp)
+  ext i
+  simp only [tensorDivergence_apply, PiLp.smul_apply, PiLp.add_apply, smul_eq_mul, hLap, hGrad]
+  change (∑ j, fderiv ℝ (strain u) x (e j) i j) =
+    1 / 2 * ((∑ j, (DD (e j) (e j)) i) + ∑ j, (DD (e i) (e j)) j)
+  simp only [hStrain]
+  rw [← Finset.sum_add_distrib, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [show (DD (e j) (e i)) j = (DD (e i) (e j)) j from
+    congrArg (fun v : E => v j) (hsymm (e j) (e i))]
+  ring
 
 /-- In three dimensions, curl has the cyclic coordinate differences
 $(\partial_1 u_2-\partial_2 u_1,\partial_2 u_0-\partial_0 u_2,\partial_0 u_1-\partial_1 u_0)$,

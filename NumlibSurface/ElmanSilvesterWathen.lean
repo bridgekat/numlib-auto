@@ -58,9 +58,9 @@ Navier–Stokes equations and buoyancy-driven flow.
 
 ## Coverage
 
-The introduction contains the unnumbered classical differential operators and pointwise
-equations for incompressible flow, together with the relation between the material derivative
-and particle acceleration. Chapter 1 contains the classical boundary equations, the square and
+The introduction gives the classical differential operators and pointwise equations for
+incompressible flow, mass localization on interior control volumes, the pressure-force Green
+identity, and the divergence of Newtonian stress. Chapter 1 contains the classical boundary equations, the square and
 L-shaped reference domains, and the rational harmonic solution on the square. It also
 gives continuous and discrete Neumann compatibility and uniqueness, the mixed-boundary
 weak formulation and its classical converse under closure regularity, tensor-product
@@ -339,8 +339,8 @@ GMRES bound for exact invertible block preconditioning.
 
 ## Not formalized
 
-* **Introduction.** The integral-to-local balance laws, path independence of the potential,
-  the Bernoulli formula and the divergence of the Newtonian stress are pending.
+* **Introduction.** Localization of both momentum balances, path independence of the
+  potential on general fluid regions, and the Bernoulli formula are pending.
 * **Chapter 1.** The square sine-series solution and the regularity of the corner profile
   are pending. Global tetrahedral and tensor-product spaces, concrete essential
   trace assembly for cut edges, stiffness pullback for the resulting mapped shapes,

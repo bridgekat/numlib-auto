@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Calculus.EuclideanVectorField
+import Mathlib.Analysis.Calculus.ParametricIntegral
 import Numlib.Analysis.Sobolev.Boundary.Data
 import Mathlib.Analysis.InnerProductSpace.Laplacian
 import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
@@ -15,7 +16,10 @@ incompressible fluids and for transport of scalar quantities. Flow takes place i
 domain. The velocity, pressure and forcing can depend on time. The equations for steady flow
 use pressure divided by the constant fluid density, while the Stokes equations also absorb
 viscosity into the velocity. The equations below are interior equations evaluated pointwise.
-The no-penetration condition separately specifies vanishing normal velocity at the boundary.
+The no-penetration condition specifies vanishing normal velocity at the boundary.
+Mass balance on interior control volumes yields the continuity equation. Gauss–Green
+identifies the pressure force with its volume-gradient expression.
+The incompressible Newtonian stress has divergence equal to viscosity times the Laplacian.
 
 ## Deviations from the source
 
@@ -28,8 +32,8 @@ The no-penetration condition separately specifies vanishing normal velocity at t
 
 ## Not formalized
 
-* The integral-to-local balance laws, path independence of the potential, the Bernoulli
-  formula and the divergence of the Newtonian stress are pending.
+* Localization of the integral momentum balances, path independence of the potential,
+  and the Bernoulli formula are pending.
 -/
 
 open scoped Gradient InnerProductSpace Laplacian Topology
@@ -92,6 +96,150 @@ def EulerEquations (I : Set ℝ) (Ω : Set (FlowSpace n)) (ρ : ℝ)
   ∀ t ∈ I, ∀ x ∈ Ω,
     convectiveDerivative u u t x = -(1 / ρ) • (∇ fun y => p (t, y)) x + f (t, x) ∧
       EuclideanSpace.div (fun y => u (t, y)) x = 0
+
+open MeasureTheory TopologicalSpace in
+/-- **Pressure-force identity** of [elman2014finite]. Gauss–Green identifies
+the integral of the pressure gradient with the outward surface traction
+before the momentum balance applies its minus sign. -/
+theorem integral_gradient_eq_boundary {Ω : Opens (FlowSpace n)} (B : BoundaryData Ω)
+    {p : FlowSpace n → ℝ}
+    (hp : ContinuousOn p (closure (Ω : Set (FlowSpace n))))
+    (hp' : ContDiffOnClosure ℝ 1 p (Ω : Set (FlowSpace n))) :
+    (∫ x in (Ω : Set (FlowSpace n)), (∇ p) x) =
+      ∫ x, p x • B.ν x ∂B.σ := by
+  obtain ⟨_, _, Dp, hDp, hEq⟩ := contDiffOnClosure_one_iff.mp hp'
+  let toGrad := (InnerProductSpace.toDual ℝ (FlowSpace n)).symm
+  have hvol : IntegrableOn (∇ p) (Ω : Set (FlowSpace n)) := by
+    have hG := B.integrableOn_of_continuousOn (toGrad.continuous.comp_continuousOn hDp)
+    refine hG.congr ?_
+    filter_upwards [ae_restrict_mem Ω.isOpen.measurableSet] with x hx
+    change toGrad (Dp x) = toGrad (fderiv ℝ p x)
+    rw [hEq hx]
+  have hpint : Integrable p B.σ := by
+    have H := hp.integrableOn_compact (B.isBounded.isCompact_closure) (μ := B.σ)
+    have hσ : B.σ.restrict (closure (Ω : Set (FlowSpace n))) = B.σ :=
+      Measure.restrict_eq_self_of_ae_mem (B.ae_mem_frontier.mono fun _ h => frontier_subset_closure h)
+    rwa [IntegrableOn, hσ] at H
+  have hsurf : Integrable (fun x => p x • B.ν x) B.σ :=
+    hpint.smul_bdd 1 B.aestronglyMeasurable_ν (B.ae_norm_ν.mono fun _ h => h.le)
+  ext i
+  let proj : FlowSpace n →L[ℝ] ℝ := EuclideanSpace.proj i
+  have h₁ := proj.integral_comp_comm hvol
+  have h₂ := proj.integral_comp_comm hsurf
+  change proj (∫ x in (Ω : Set (FlowSpace n)), (∇ p) x) =
+    proj (∫ x, p x • B.ν x ∂B.σ)
+  rw [← h₁, ← h₂]
+  have h := B.integral_fderiv_mul_add_eq hp hp' (v := fun _ => (1 : ℝ)) continuousOn_const
+    (contDiff_const.contDiffOn.contDiffOnClosure Ω.isOpen) i
+  simpa only [proj, EuclideanSpace.coe_proj, gradient_apply, fderiv_const_apply, zero_apply,
+    PiLp.smul_apply, smul_eq_mul, mul_one, mul_zero, integral_zero, add_zero] using h
+
+open MeasureTheory Metric TopologicalSpace in
+private theorem eq_zero_of_ball_integrals_eq_zero {Ω : Set (FlowSpace n)}
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    (hΩ : IsOpen Ω) {F : FlowSpace n → H} (hF : ContinuousOn F Ω)
+    (hzero : ∀ x r, 0 < r → closedBall x r ⊆ Ω → (∫ y in ball x r, F y) = 0) :
+    Set.EqOn F 0 Ω := by
+  intro x hx
+  by_contra hxF
+  have hn : 0 < ‖F x‖ := norm_pos_iff.mpr hxF
+  let c := ‖F x‖ ^ 2 / 2
+  let J : H →L[ℝ] ℝ := innerSL ℝ (F x)
+  have hc : 0 < c := by dsimp [c]; positivity
+  have hJx : c < J (F x) := by
+    change ‖F x‖ ^ 2 / 2 < ⟪F x, F x⟫_ℝ
+    rw [real_inner_self_eq_norm_sq]
+    exact half_lt_self (sq_pos_of_pos hn)
+  have hcont : ContinuousAt (fun y => J (F y)) x :=
+    J.continuous.continuousAt.comp (hF.continuousAt (hΩ.mem_nhds hx))
+  have hpos : {y | c < J (F y)} ∈ nhds x := hcont.preimage_mem_nhds (Ioi_mem_nhds hJx)
+  have hN : Ω ∩ {y | c < J (F y)} ∈ nhds x := Filter.inter_mem (hΩ.mem_nhds hx) hpos
+  obtain ⟨r, hr, hsmall⟩ := Metric.mem_nhds_iff.mp hN
+  let s := r / 2
+  have hs : 0 < s := half_pos hr
+  have hclosed : closedBall x s ⊆ Ω := fun y hy =>
+    (hsmall (closedBall_subset_ball (half_lt_self hr) hy)).1
+  have hlocal : ∀ y ∈ ball x s, c ≤ J (F y) := fun y hy =>
+    (hsmall (ball_subset_ball (half_le_self hr.le) hy)).2.le
+  have hInt : IntegrableOn F (ball x s) :=
+    ((hF.mono hclosed).integrableOn_compact (isCompact_closedBall x s)).mono_set
+      ball_subset_closedBall
+  have hIntJ : IntegrableOn (fun y => J (F y)) (ball x s) := J.integrable_comp hInt
+  letI : IsFiniteMeasure (volume.restrict (ball x s)) :=
+    isFiniteMeasure_restrict.mpr (measure_ball_lt_top (μ := volume)).ne
+  have hle := integral_mono_ae (integrable_const (μ := volume.restrict (ball x s)) c) hIntJ
+    ((ae_restrict_mem measurableSet_ball).mono fun y hy => hlocal y hy)
+  have hJI := J.integral_comp_comm hInt
+  rw [hzero x s hs hclosed, map_zero] at hJI
+  have hmass : 0 < volume.real (ball x s) :=
+    ENNReal.toReal_pos (measure_ball_pos volume x hs).ne' measure_ball_lt_top.ne
+  change (∫ y in ball x s, c) ≤ ∫ y in ball x s, J (F y) at hle
+  rw [setIntegral_const, smul_eq_mul, hJI] at hle
+  exact (not_lt_of_ge hle) (mul_pos hmass hc)
+
+open Filter MeasureTheory TopologicalSpace in
+/-- Conditions for differentiating the mass integral of a fixed region under
+the integral sign. The time derivative is locally dominated by an integrable
+function of position. -/
+def HasDominatedDensityDerivative (ρ : ℝ × FlowSpace n → ℝ)
+    (D : Set (FlowSpace n)) (t : ℝ) : Prop :=
+  ∃ S ∈ nhds t, ∃ bound : FlowSpace n → ℝ,
+    (∀ᶠ s in nhds t, AEStronglyMeasurable (fun x => ρ (s, x)) (volume.restrict D)) ∧
+    IntegrableOn (fun x => ρ (t, x)) D ∧
+    AEStronglyMeasurable (fun x => deriv (fun s => ρ (s, x)) t) (volume.restrict D) ∧
+    IntegrableOn bound D ∧
+    (∀ᵐ x ∂volume.restrict D, ∀ s ∈ S,
+      HasDerivAt (fun τ => ρ (τ, x)) (deriv (fun τ => ρ (τ, x)) s) s ∧
+      ‖deriv (fun τ => ρ (τ, x)) s‖ ≤ bound x)
+
+set_option maxHeartbeats 900000 in
+-- Dominated differentiation and Gauss–Green use instances for the restricted volume measure.
+open MeasureTheory Metric TopologicalSpace in
+/-- **Conservation of mass** of [elman2014finite]. Differentiating the mass
+of each fixed interior region and applying Gauss–Green to its outward mass
+flux gives the local continuity equation. -/
+theorem continuityEquation_of_massBalance {I : Set ℝ} {Ω : Set (FlowSpace n)}
+    (hΩ : IsOpen Ω) {ρ : ℝ × FlowSpace n → ℝ} {u : ℝ × FlowSpace n → FlowSpace n}
+    (hρ : ∀ t ∈ I, ContinuousOn (fun x => deriv (fun s => ρ (s, x)) t) Ω)
+    (hflux : ∀ t ∈ I, ContDiffOn ℝ 1 (fun x => ρ (t, x) • u (t, x)) Ω)
+    (hregular : ∀ t ∈ I, ∀ x r, 0 < r → closedBall x r ⊆ Ω →
+      HasDominatedDensityDerivative ρ (ball x r) t)
+    (hbalance : ∀ t ∈ I, ∀ x r, 0 < r → closedBall x r ⊆ Ω →
+      ∃ B : BoundaryData (⟨ball x r, isOpen_ball⟩ : Opens (FlowSpace n)),
+        HasDerivAt (fun s => ∫ y in ball x r, ρ (s, y))
+          (-(∫ y, ⟪ρ (t, y) • u (t, y), B.ν y⟫_ℝ ∂B.σ)) t) :
+    continuityEquation I Ω ρ u := by
+  intro t ht
+  let v := fun y => ρ (t, y) • u (t, y)
+  let d := fun y => deriv (fun s => ρ (s, y)) t
+  have hd : ContinuousOn d Ω := hρ t ht
+  have hV : ContDiffOn ℝ 1 v Ω := hflux t ht
+  have hD : ContinuousOn (fderiv ℝ v) Ω :=
+    (hV.fderiv_of_isOpen hΩ (m := 0) (by decide)).continuousOn
+  have hdivv : ContinuousOn (EuclideanSpace.div v) Ω := by
+    change ContinuousOn (fun y => ∑ i : Fin n, fderiv ℝ v y (EuclideanSpace.single i 1) i) Ω
+    refine continuousOn_finsetSum _ fun i _ => ?_
+    let ei : FlowSpace n := EuclideanSpace.single i 1
+    let eval := (EuclideanSpace.proj i).comp (ContinuousLinearMap.apply ℝ (FlowSpace n) ei)
+    exact eval.continuous.comp_continuousOn hD
+  have h := eq_zero_of_ball_integrals_eq_zero hΩ (hd.add hdivv) (fun x r hr hclosed => by
+    obtain ⟨S, hS, bound, hmeas, hInt, hderivMeas, hbound, hdiff⟩ :=
+      hregular t ht x r hr hclosed
+    obtain ⟨B, hB⟩ := hbalance t ht x r hr hclosed
+    have htime := hasDerivAt_integral_of_dominated_loc_of_deriv_le hS hmeas hInt hderivMeas
+      (hdiff.mono fun y hy s hs => (hy s hs).2) hbound
+      (hdiff.mono fun y hy s hs => (hy s hs).1)
+    have hsubset : closure (ball x r) ⊆ Ω :=
+      (closure_minimal ball_subset_closedBall isClosed_closedBall).trans hclosed
+    have hvC : ContDiffOn ℝ 1 v (closure (ball x r)) := (hflux t ht).mono hsubset
+    have hgreen : (∫ y in ball x r, EuclideanSpace.div v y) = ∫ y, ⟪v y, B.ν y⟫_ℝ ∂B.σ :=
+      B.integral_div_eq v hvC.continuousOn (hvC.contDiffOnClosure isOpen_ball)
+    have hdivInt := B.integrableOn_of_continuousOn (hdivv.mono hsubset)
+    have hEq : (∫ y in ball x r, d y) = -(∫ y, ⟪v y, B.ν y⟫_ℝ ∂B.σ) :=
+      htime.2.unique hB
+    change (∫ y in ball x r, d y + EuclideanSpace.div v y) = 0
+    rw [integral_add htime.1 hdivInt, hEq, hgreen, neg_add_cancel])
+  exact h
 
 /-- The impermeable container condition in the introduction of [elman2014finite] sets the
 normal component of the velocity to zero at each boundary point. -/
@@ -171,6 +319,27 @@ theorem newtonianShearStress_of_divergence_eq_zero (μ κ : ℝ)
     newtonianShearStress μ κ u x = (2 * μ) • rateOfStrain u x := by
   have htrace : Matrix.trace (jacobian u x) = 0 := h
   simp [newtonianShearStress, htrace]
+
+/-- With constant viscosity, the row divergence of the Newtonian shear stress
+is the vector Laplacian times viscosity on an incompressible open domain. -/
+theorem newtonianShearStress_divergence {Ω : Set (FlowSpace n)} (hΩ : IsOpen Ω)
+    (μ κ : ℝ) {u : FlowSpace n → FlowSpace n} (hu : ContDiffOn ℝ 2 u Ω)
+    (hdiv : Set.EqOn (EuclideanSpace.div u) 0 Ω) {x : FlowSpace n} (hx : x ∈ Ω) :
+    tensorDivergence (newtonianShearStress μ κ u) x = μ • Δ u x := by
+  have hΩx : ∀ᶠ y in nhds x, y ∈ Ω := hΩ.mem_nhds hx
+  have hStress : newtonianShearStress μ κ u =ᶠ[nhds x] (2 * μ) • strain u :=
+    hΩx.mono fun _ hy => newtonianShearStress_of_divergence_eq_zero μ κ (hdiv hy)
+  have hTrace : (fun y => Matrix.trace (jacobian u y)) =ᶠ[nhds x] (fun _ => (0 : ℝ)) :=
+    hΩx.mono fun _ hy => hdiv hy
+  have hGradient : (∇ fun y => Matrix.trace (jacobian u y)) x = 0 := by
+    rw [gradient, hTrace.fderiv_eq (𝕜 := ℝ), fderiv_const_apply, map_zero]
+  have hDivergence : tensorDivergence (newtonianShearStress μ κ u) x =
+      tensorDivergence ((2 * μ) • strain u) x := by
+    ext i
+    simp only [tensorDivergence_apply, hStress.fderiv_eq (𝕜 := ℝ)]
+  rw [hDivergence, tensorDivergence_const_smul,
+    tensorDivergence_strain (hu.contDiffAt (hΩ.mem_nhds hx)), hGradient, add_zero, smul_smul,
+    show 2 * μ * (1 / 2) = μ by ring]
 
 /-- The unsteady Navier–Stokes equations in the introduction of [elman2014finite] equate
 $\rho D_t u$ with the sum of the pressure force, viscous force and body force, with
