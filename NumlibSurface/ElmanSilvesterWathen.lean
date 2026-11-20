@@ -35,6 +35,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section03
@@ -108,7 +109,8 @@ and multidirectional residual sweeps. The rediscretized V-cycle and two-grid ide
 give a uniform contraction under common smoothing and approximation bounds.
 Chapter 8 gives the steady Navier–Stokes and Euler models, their scaling, the weak
 convection form, and the boundary flux identity for smooth fields. The Galerkin system
-gives Oseen and Newton linearizations and the coefficient Jacobian. Chapter 9 gives block
+gives Oseen and Newton linearizations and the coefficient Jacobian. The enclosed-flow
+analysis gives the mixed error identity and small-data Galerkin estimates. Chapter 9 gives block
 factorizations, spectral bounds, exact-preconditioner iteration counts, and the
 comparison of physical GMRES iterates. The pressure Schur approximations include the exact
 commutator defect and weighted column minimization for the least-squares formula.
@@ -168,6 +170,7 @@ GMRES bound for exact invertible block preconditioning.
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
 | §8.2 Weak formulation | `Chapter08.Section02` | Mixed weak equations and convection |
 | §8.3 Galerkin approximation | `Chapter08.Section03` | Oseen and Newton assembly |
+| §8.4 Error analysis | `Chapter08.Section04` | Mixed error identity and small-data Galerkin estimates |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
 | §9.2 Schur approximations | `Chapter09.Section02` | Pressure stencils and commutators |
 | §9.3 Solvers and performance | `Chapter09.Section03` | Pressure gauge, GMRES, and SIMPLE |
@@ -342,7 +345,8 @@ GMRES bound for exact invertible block preconditioning.
   multidirectional sweep estimates, concrete streamline mesh hierarchies, and geometric
   two-grid smoothing and approximation bounds are pending.
 * **Chapter 8.** The step outlet trace regularity, one-sided plate traces, Sobolev
-  convection cancellation, small-data well-posedness, and approximation results are pending.
+  convection cancellation, continuous small-data existence, approximation of general
+  nonsingular branches, geometric rates, and localized residual estimation are pending.
 * **Chapter 9.** Mesh boundary conditions for the pressure models, concrete stabilizers,
   the pressure-gauged preconditioner, PCD spectral bounds, and iterative experiments
   are pending.
