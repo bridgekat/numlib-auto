@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "theorem_3_14_enclosed"
+source = "elman2014finite, Theorem 3.14 and (3.136), homogeneous enclosed uniform rectangular meshes"

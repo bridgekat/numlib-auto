@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "PoissonRectangleAveragingVertexConnectivity"
+source = "elman2014finite, Theorem 3.14, side-connected vertex patches"
+
+[[node]]
+id = "poissonRectangleAveragingData_allFree_patch_bound"
+source = "elman2014finite, Theorem 3.14, bounds for all-free nodal averages"
+
+[[node]]
+id = "exists_poissonRectangleAveragingInterpolant_allFree_L2_error_le"
+source = "elman2014finite, Theorem 3.14, conforming pressure volume approximation"

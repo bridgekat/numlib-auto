@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesConstantPressure_mem_rectangleQ1"
+source = "elman2014finite, Theorem 3.14, constants in the physical conforming pressure space"
+
+[[node]]
+id = "exists_stokesRectangleQ1MeanZero_error_le"
+source = "elman2014finite, Theorem 3.14, first-order pressure error in the mean-zero gauge"

@@ -76,20 +76,25 @@ theorem poissonRectangle_averaging_L2_error_le
 
 set_option maxHeartbeats 3000000 in
 -- The cellwise estimates use both the partition and overlapping vertex patches.
-/-- The full-Dirichlet averaging interpolant approximates smooth functions
-to first order in (L^2), uniformly on aspect-ratio-bounded fitted meshes. -/
-theorem exists_poissonRectangleAveragingInterpolant_L2_error_le :
+/-- Bounds for the differences between nodal values and cell means give
+a global volume error bound by the overlap of fitted vertex patches. -/
+theorem exists_poissonRectangle_averaging_L2_error_of_patch_bound :
     ∃ C > 0, ∀ {Ω : Opens V} {I : Type*} [Fintype I] [Nonempty I]
-      (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M)
+      (M : PoissonRectangleQ1Mesh Ω I) (S : Finset (I × Fin 4))
       (u : H[Ω]) {f : V → ℝ} (_hf : ContDiff ℝ 1 f) (_hu : fn u =ᵐ[μ[Ω]] f)
-      (_hz : ∀ e ∈ poissonRectangleDirichletSides M R, Set.EqOn f 0 ((M.cells e.1).edge e.2))
-      {ρ h : ℝ} (_ha : ∀ i, (M.cells i).aspect ≤ ρ) (_hh : ∀ i, (M.cells i).size ≤ h),
-      ‖weakDeriv (u - poissonRectangleAveragingInterpolant M (poissonRectangleDirichletSides M R) f) 0‖ ≤
-        (4 * C + 28 * Real.sqrt ρ) * h * gradNorm u := by
+      {E h : ℝ} (_hE : 0 ≤ E) (_hh : ∀ i, (M.cells i).size ≤ h)
+      (_hnodal : ∀ (G : I → ℝ),
+        (∀ i (a : Fin 2), Real.sqrt (∫ x in ((M.cells i).cell : Set V),
+          (fderiv ℝ f x (EuclideanSpace.single a 1)) ^ 2) ≤ G i) →
+        ∀ (i : I) (a : Fin 4),
+          ‖poissonRectangleAveragingData M S f ((M.cells i).vertex a) -
+            poissonRectangleCellMean (M.cells i) f‖ ≤
+            E * Real.sqrt (∑ j ∈ poissonRectangleVertexPatch M i, G j ^ 2)),
+      ‖weakDeriv (u - poissonRectangleAveragingInterpolant M S f) 0‖ ≤
+        (4 * C + 4 * E) * h * gradNorm u := by
   obtain ⟨C, hC, hP⟩ := poissonRectangle_poincare_centered
   refine ⟨C, hC, ?_⟩
-  intro Ω I _ _ M R u f hf hu hz ρ h ha hh
-  let S := poissonRectangleDirichletSides M R
+  intro Ω I _ _ M S u f hf hu E h hE hh hnodal
   let g := poissonRectangleAveragingData M S f
   let v := M.q1Interp g
   let G (i : I) := gradNorm (restrictH1 (M.cell_le i) u)
@@ -109,7 +114,7 @@ theorem exists_poissonRectangleAveragingInterpolant_L2_error_le :
   have hh' : 0 ≤ h := by
     obtain ⟨i⟩ := (inferInstance : Nonempty I)
     exact ((M.cells i).width_pos.le.trans (le_max_left _ _)).trans (hh i)
-  let B := C + 7 * Real.sqrt ρ
+  let B := C + E
   have hB : 0 ≤ B := by dsimp only [B]; positivity
   have hl (i : I) : ‖weakDeriv (restrictH1 (M.cell_le i) (u - v)) 0‖ ≤ h * B * K i := by
     let T := M.cells i
@@ -120,16 +125,14 @@ theorem exists_poissonRectangleAveragingInterpolant_L2_error_le :
         (hu.filter_mono (ae_mono (Measure.restrict_mono (M.cell_le i) le_rfl)))
     have hv' : fn v' =ᵐ[μ[T.cell]] T.interpolate g :=
       (fn_restrictL (M.cell_le i) v).trans (M.fn_q1Interp_on_cell g i)
-    have hE : 0 ≤ 7 * Real.sqrt ρ * K i :=
-      mul_nonneg (by positivity) (Real.sqrt_nonneg _)
-    have hloc := poissonRectangle_averaging_L2_error_le C hP T u' v' f g hu' hv' hE
-      (fun a => poissonRectangleAveragingData_nodal_patch_bound M R hf hz ha G hG i a)
+    have hEi : 0 ≤ E * K i := mul_nonneg hE (Real.sqrt_nonneg _)
+    have hloc := poissonRectangle_averaging_L2_error_le C hP T u' v' f g hu' hv' hEi (hnodal G hG i)
     change ‖weakDeriv ((restrictL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 volume
       (M.cell_le i)) (u - v)) 0‖ ≤ _
     rw [map_sub]
     refine hloc.trans ?_
-    have hSum : C * gradNorm u' + 7 * Real.sqrt ρ * K i ≤
-        C * K i + 7 * Real.sqrt ρ * K i :=
+    have hSum : C * gradNorm u' + E * K i ≤
+        C * K i + E * K i :=
       add_le_add (mul_le_mul_of_nonneg_left (hGK i) hC.le) le_rfl
     calc
       _ ≤ T.size * (B * K i) := by
@@ -138,7 +141,7 @@ theorem exists_poissonRectangleAveragingInterpolant_L2_error_le :
       _ ≤ (h * B) * K i :=
         (mul_le_mul_of_nonneg_right (hh i) (mul_nonneg hB (Real.sqrt_nonneg _))).trans_eq (by ring)
   change ‖weakDeriv (u - v) 0‖ ≤ _
-  have hbound : 0 ≤ (4 * C + 28 * Real.sqrt ρ) * h * gradNorm u :=
+  have hbound : 0 ≤ (4 * C + 4 * E) * h * gradNorm u :=
     mul_nonneg (mul_nonneg (by positivity) hh') (gradNorm_nonneg _)
   apply (sq_le_sq₀ (norm_nonneg _) hbound).mp
   rw [poissonRectanglePartition_L2_sq_sum M.toPoissonRectanglePartition (u - v)]
@@ -151,11 +154,28 @@ theorem exists_poissonRectangleAveragingInterpolant_L2_error_le :
     _ ≤ (h * B) ^ 2 * (16 * ∑ i, G i ^ 2) :=
       mul_le_mul_of_nonneg_left (poissonRectangle_vertexPatch_energy_sum_le M _ (fun _ => sq_nonneg _))
         (sq_nonneg _)
-    _ = ((4 * C + 28 * Real.sqrt ρ) * h * gradNorm u) ^ 2 := by
+    _ = ((4 * C + 4 * E) * h * gradNorm u) ^ 2 := by
       change (h * B) ^ 2 * (16 * ∑ i, gradNorm (restrictH1 (M.cell_le i) u) ^ 2) = _
       rw [poissonRectanglePartition_gradNorm_sq_sum M.toPoissonRectanglePartition u]
       dsimp only [B]
       ring
+
+/-- The full-Dirichlet averaging interpolant approximates smooth functions
+to first order in (L^2), uniformly on aspect-ratio-bounded fitted meshes. -/
+theorem exists_poissonRectangleAveragingInterpolant_L2_error_le :
+    ∃ C > 0, ∀ {Ω : Opens V} {I : Type*} [Fintype I] [Nonempty I]
+      (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M)
+      (u : H[Ω]) {f : V → ℝ} (_hf : ContDiff ℝ 1 f) (_hu : fn u =ᵐ[μ[Ω]] f)
+      (_hz : ∀ e ∈ poissonRectangleDirichletSides M R, Set.EqOn f 0 ((M.cells e.1).edge e.2))
+      {ρ h : ℝ} (_ha : ∀ i, (M.cells i).aspect ≤ ρ) (_hh : ∀ i, (M.cells i).size ≤ h),
+      ‖weakDeriv (u - poissonRectangleAveragingInterpolant M (poissonRectangleDirichletSides M R) f) 0‖ ≤
+        (4 * C + 28 * Real.sqrt ρ) * h * gradNorm u := by
+  obtain ⟨C, hC, hL⟩ := exists_poissonRectangle_averaging_L2_error_of_patch_bound
+  refine ⟨C, hC, ?_⟩
+  intro Ω I _ _ M R u f hf hu hz ρ h ha hh
+  simpa only [show (4 : ℝ) * (7 * Real.sqrt ρ) = 28 * Real.sqrt ρ by ring] using
+    hL M (poissonRectangleDirichletSides M R) u hf hu (by positivity : 0 ≤ 7 * Real.sqrt ρ)
+      hh (fun G hG i a => poissonRectangleAveragingData_nodal_patch_bound M R hf hz ha G hG i a)
 
 end
 end ElmanSilvesterWathen.Chapter01

@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "lemma_3_15_enclosed"
+source = "elman2014finite, Lemma 3.15 and (3.137), enclosed homogeneous case in the gradient norm"

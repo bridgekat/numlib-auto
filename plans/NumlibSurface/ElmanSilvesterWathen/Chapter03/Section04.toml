@@ -78,14 +78,14 @@ deps = ["definition_3_5", "lemma_3_12", "stabilizedStokesMixedForm", "piecewiseC
 [[node]]
 id = 'lemma_3_15'
 kind = 'theorem'
-desc = 'On the uniform square grid, with continuous H¹ discrete pressures in the chosen gauge and velocity space admitting the boundary-preserving stable quasi-interpolant with first-order L² approximation used in the proof, sup_{v_h≠0} b(v_h,q_h)/‖∇v_h‖≥c₁‖q_h‖−c₂ h‖∇q_h‖. Require continuous inf-sup and the Q₁ velocity approximation property. The actual enclosed dual-norm estimate is proved by exists_lemma_3_15_dual_norm_uniform. The mixed-boundary extension requires control of the integration-by-parts boundary term.'
+desc = 'On the uniform square grid, with continuous H¹ discrete pressures in the chosen gauge and velocity space admitting the boundary-preserving stable quasi-interpolant with first-order L² approximation used in the proof, sup_{v_h≠0} b(v_h,q_h)/‖∇v_h‖≥c₁‖q_h‖−c₂ h‖∇q_h‖. Require continuous inf-sup and the Q₁ velocity approximation property. The enclosed pressure-gradient supremum is proved by lemma_3_15_enclosed. The mixed-boundary extension requires control of the integration-by-parts boundary term.'
 source = 'elman2014finite, Lemma 3.15, (3.137)'
 deps = ["continuousStokesInfSup"]
 
 [[node]]
 id = 'theorem_3_14'
 kind = 'theorem'
-desc = 'For H²-regular Stokes and shape-regular rectangular Q₁–Q₁ with c=(p_h−Π₀p_h,q_h−Π₀q_h), obtain ‖∇(u−u_h)‖+‖p−p_h‖≤C₁ h(‖D²u‖+‖∇p‖). The enclosed uniform-grid mixed stability and physical consistency are proved. Complete the conforming pressure approximation and the locally scaled and mixed-boundary extensions.'
+desc = 'For H²-regular Stokes and shape-regular rectangular Q₁–Q₁ with c=(p_h−Π₀p_h,q_h−Π₀q_h), obtain ‖∇(u−u_h)‖+‖p−p_h‖≤C₁ h(‖D²u‖+‖∇p‖). The enclosed uniform-grid estimate on domains admitting H¹ extension and with side-connected vertex patches is proved by theorem_3_14_enclosed. Complete the locally scaled and mixed-boundary extensions.'
 source = 'elman2014finite, Theorem 3.14, (3.135)–(3.136)'
 deps = ["definition_3_5", "stabilizedStokesMixedForm", "lemma_3_15", "lemma_3_16"]
 

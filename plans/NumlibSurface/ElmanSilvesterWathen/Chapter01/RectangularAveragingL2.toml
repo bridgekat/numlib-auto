@@ -7,3 +7,7 @@ source = "elman2014finite, Lemma 1.26, volume error on a cell"
 [[node]]
 id = "exists_poissonRectangleAveragingInterpolant_L2_error_le"
 source = "elman2014finite, Lemma 1.26, first-order volume error"
+
+[[node]]
+id = "exists_poissonRectangle_averaging_L2_error_of_patch_bound"
+source = "elman2014finite, Lemma 1.26 and Theorem 3.14, from fitted nodal patch bounds to global volume error"
