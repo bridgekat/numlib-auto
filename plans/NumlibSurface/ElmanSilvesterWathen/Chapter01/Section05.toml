@@ -84,7 +84,7 @@ source = 'elman2014finite, Lemma 1.11, (1.70)'
 [[node]]
 id = 'lemma_1_12'
 kind = 'theorem'
-desc = 'For H² data on the reference triangle, ‖∇(ū−I₁ū)‖≤C‖D²(ū−I₁ū)‖=C‖D²ū‖. The tensor Bramble–Hilbert bound and invariance of the weak Hessian under subtracting the interpolant are proved. Transfer the bound to the book’s mixed-once top multi-index seminorm.'
+desc = 'For H² data on the reference triangle, ‖∇(ū−I₁ū)‖≤C‖D²(ū−I₁ū)‖=C‖D²ū‖. The tensor Bramble–Hilbert bound and invariance of the weak Hessian under subtracting the interpolant are proved. The domain-uniform tensor-to-multi-index comparison is proved. State the reference estimate and its invariance clause together in the book’s multi-index norm.'
 source = 'elman2014finite, Lemma 1.12, (1.71)'
 deps = ["definition_1_8"]
 
@@ -125,17 +125,27 @@ source = 'elman2014finite, §1.5.1, (1.70)–(1.74), local interpolation rate'
 
 [[node]]
 id = 'theorem_1_10'
-kind = 'theorem'
-desc = 'For H² exact solution, conforming P₁ triangles with minimum angle θ_* and boundary interpolation in S_Eʰ, ‖∇(u−u_h)‖≤C(θ_*) h‖D²u‖. The local tensor interpolation rate is proved. Assemble the mesh estimate with an H² continuous representative and identify the global P₁ interpolant with an admissible trace-preserving trial function. H² regularity makes the rate uniform in the data.'
 source = 'elman2014finite, Theorem 1.10, (1.67)'
-deps = ["theorem_1_3", "lemma_1_11", "lemma_1_12", "lemma_1_13", "proposition_1_14", "definition_1_15"]
 
 [[node]]
 id = 'proposition_1_16'
-kind = 'theorem'
-desc = 'For H² data and the nodal P₁ interpolant on the conforming triangle mesh, ‖u−I₁u‖²≤C Σ_T h_T⁴‖D²u‖²_T, using the conforming assembly and the continuous representative for the nodal values.'
 source = 'elman2014finite, Proposition 1.16, Problem 1.24'
-deps = ["lemma_1_12"]
+
+[[node]]
+id = 'poissonP1Interpolant_eqOn_cell'
+source = 'elman2014finite, §1.5.1, nodal interpolant preceding (1.69)'
+
+[[node]]
+id = 'poissonP1Interpolation_gradient_le_sum'
+source = 'elman2014finite, Eq. (1.75), tensor gradient estimate'
+
+[[node]]
+id = 'poissonHessian_tensorSq_le'
+source = 'elman2014finite, Definition 1.8, comparison of weak Hessian norms'
+
+[[node]]
+id = 'theorem_1_10_homogeneous_edges'
+source = 'elman2014finite, Theorem 1.10 and (1.66)–(1.69), homogeneous boundary edges'
 
 [[node]]
 id = 'proposition_1_17'

@@ -65,8 +65,9 @@ gives continuous and discrete Neumann compatibility and uniqueness, the mixed-bo
 weak formulation and its classical converse under closure regularity, tensor-product
 and simplex elements, global triangular nodal bases, affine triangle and tensor Gauss quadrature,
 straight-edge Neumann quadrature, bilinear inversion on strictly convex quadrilaterals,
-element assembly, Galerkin error estimates, and the local P₁ triangle interpolation
-rate with minimum-angle geometry. The matrix analysis gives stiffness and mass positivity and
+element assembly, and P₁ triangle interpolation and Galerkin rates on conforming meshes.
+The energy estimate uses the minimum angle and a compatible essential-edge lift.
+The matrix analysis gives stiffness and mass positivity and
 diagonal mass equivalence for selected elements. The mixed weak Poisson problem
 has a unique solution with an admissible lift and a positive-measure essential part
 when the Sobolev inclusion is compact.
@@ -330,8 +331,9 @@ GMRES bound for exact invertible block preconditioning.
   the Bernoulli formula and the divergence of the Newtonian stress are pending.
 * **Chapter 1.** The square sine-series solution and the regularity of the corner profile
   are pending. Global tetrahedral and tensor-product spaces, concrete essential
-  trace assembly, stiffness pullback for the resulting mapped shapes, global interpolation
-  and residual estimates, and mesh-uniform matrix properties are pending.
+  trace assembly for cut edges, stiffness pullback for the resulting mapped shapes,
+  rectangular and higher-order interpolation, residual estimates, and mesh-uniform
+  matrix properties are pending.
 * **Chapter 2.** The link to finite element energy error, attainment of the spectral
   minimum and the sharp mesh-dependent stopping budget are pending. Constructive modified
   elimination, sparse complexity, domain decomposition, and the converse and condition-number
