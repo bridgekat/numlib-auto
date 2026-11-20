@@ -1152,6 +1152,28 @@ theorem theorem_6_4_rectangularQ1 :
 
 end RectangularGalerkinError
 
+open scoped Asymptotics in
+/-- **Remark 6.5** of [elman2014finite]. The Galerkin estimate (6.48)
+gives a uniform first-order gradient rate when the mesh Péclet factor
+is at most one and the Hessian seminorm is uniformly bounded. -/
+theorem remark_6_5_of_boundedHessian {ι : Type*} (l : Filter ι)
+    {error h peclet hessian : ι → ℝ} {C M : ℝ} (hC : 0 ≤ C)
+    (hsize : ∀ᶠ i in l, 0 ≤ h i) (he : ∀ᶠ i in l, 0 ≤ error i)
+    (hP : ∀ᶠ i in l, peclet i ≤ 1)
+    (hH : ∀ᶠ i in l, 0 ≤ hessian i ∧ hessian i ≤ M)
+    (hgal : ∀ᶠ i in l, error i ≤ C * (1 + peclet i) * h i * hessian i) :
+    error =O[l] h := by
+  apply Asymptotics.IsBigO.of_bound (2 * C * M)
+  filter_upwards [hsize, he, hP, hH, hgal] with i hi hei hpi hHi hgi
+  rw [Real.norm_of_nonneg hei, Real.norm_of_nonneg hi]
+  calc
+    _ ≤ C * (1 + peclet i) * h i * hessian i := hgi
+    _ ≤ C * 2 * h i * hessian i :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (by linarith only [hpi]) hC) hi) hHi.1
+    _ ≤ C * 2 * h i * M := mul_le_mul_of_nonneg_left hHi.2 (by positivity)
+    _ = _ := by ring
+
 section MeshReliability
 
 variable {n : ℕ} {Ω : Opens (FlowSpace n)} {I : Type*} [Fintype I]

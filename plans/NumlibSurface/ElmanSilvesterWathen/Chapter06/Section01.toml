@@ -143,3 +143,19 @@ kind = "theorem"
 desc = 'Locally parametrize a regular level curve by streamlines using nonvanishing wind. The tangency and transport identities are already proved.'
 source = 'elman2014finite, (6.10), Problem 6.2'
 deps = ["streamFunctionWind", "IsStreamline"]
+
+[[node]]
+id = "example_6_1_1_laplacian_eq"
+source = "elman2014finite, (6.7) and Remark 6.5, exact outflow second derivative"
+
+[[node]]
+id = "example_6_1_1_laplacian_sq_lower_of_strip"
+source = "elman2014finite, Remark 6.5, local layer strip lower bound"
+
+[[node]]
+id = "example_6_1_1_laplacian_sq_lower"
+source = "elman2014finite, Remark 6.5, squared norm lower bound on the square"
+
+[[node]]
+id = "example_6_1_1_laplacian_sq_tendsto"
+source = "elman2014finite, Remark 6.5, global second derivative norm divergence"

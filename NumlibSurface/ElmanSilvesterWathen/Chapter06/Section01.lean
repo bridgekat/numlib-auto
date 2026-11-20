@@ -569,6 +569,133 @@ theorem forcedIntervalLayer_outflow_derivativeLimit {β L : ℝ} (hβ : 0 < β) 
   rw [neg_mul, ← div_eq_mul_inv, ← sub_eq_add_neg]
   exact sub_le_sub_left hle _
 
+/-- The Laplacian in Example 6.1.1 is the vertical second derivative.
+Its exponential layer has characteristic width $epsilon$. -/
+theorem example_6_1_1_laplacian_eq {ε : ℝ} (hε : 0 < ε) (x : V) :
+    Δ (example_6_1_1 ε) x =
+      -(x 0 * Real.exp ((x 1 - 1) / ε)) / (ε ^ 2 * (1 - Real.exp (-2 / ε))) := by
+  let g := outflowLayerProfile ε 1 (-1) 1
+  have hg := contDiff_outflowLayerProfile ε 1 (-1) 1
+  have heq := outflowLayerProfile_solves hε.ne' 1 (-1) 1 (x 1)
+  change -ε * deriv (deriv g) (x 1) + 1 * deriv g (x 1) = 0 at heq
+  have hder : deriv (deriv g) (x 1) = deriv g (x 1) / ε := by
+    apply (eq_div_iff hε.ne').mpr
+    linarith only [heq]
+  have hfirst := (hasDerivAt_outflowLayerProfile ε 1 (-1) 1 (x 1)).deriv
+  change Δ (fun y : V => y 0 * g (y 1)) x = _
+  rw [laplacian_separated g hg, hder]
+  change x 0 * (deriv (outflowLayerProfile ε 1 (-1) 1) (x 1) / ε) = _
+  rw [hfirst]
+  have hD := outflowLayer_den_pos hε zero_lt_one (by norm_num : (-1 : ℝ) < 1)
+  rw [show 1 / ε * (x 1 - 1) = (x 1 - 1) / ε by ring,
+    show 1 / ε * (-1 - 1) = -2 / ε by ring]
+  rw [show 1 / ε * (-1 - 1) = -2 / ε by ring] at hD
+  field_simp [hD.ne', hε.ne']
+
+open MeasureTheory in
+/-- Any cell in the square containing the indicated strip of width $\epsilon$
+has a squared Laplacian norm bounded below by the strip width, the squared
+tangential coordinate lower bound, and $\epsilon^{-3}$. -/
+theorem example_6_1_1_laplacian_sq_lower_of_strip
+    {ε a b : ℝ} (hε : 0 < ε) (ha : 0 ≤ a) (hab : a < b)
+    {K : Set (ℝ × ℝ)} (hSK : Ioo a b ×ˢ Ioo (1 - ε) 1 ⊆ K)
+    (hK : K ⊆ Ioo (-1 : ℝ) 1 ×ˢ Ioo (-1 : ℝ) 1) :
+    (b - a) * (a * Real.exp (-1)) ^ 2 / ε ^ 3 ≤
+      ∫ x in EuclideanSpace.planeMeasurableEquiv ⁻¹' K, (Δ (example_6_1_1 ε) x) ^ 2 := by
+  let S := Ioo a b ×ˢ Ioo (1 - ε) 1
+  let G := fun z : ℝ × ℝ =>
+    -(z.1 * Real.exp ((z.2 - 1) / ε)) / (ε ^ 2 * (1 - Real.exp (-2 / ε)))
+  let c := (a * Real.exp (-1)) / ε ^ 2
+  have hc : 0 ≤ c := by dsimp [c]; positivity
+  have hD := outflowLayer_den_pos hε zero_lt_one (by norm_num : (-1 : ℝ) < 1)
+  rw [show 1 / ε * (-1 - 1) = -2 / ε by ring] at hD
+  have hcon : Continuous G := by unfold G; fun_prop
+  have hi : IntegrableOn (fun z => G z ^ 2) K := by
+    exact ((hcon.pow 2).continuousOn.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)
+      (μ := volume)).mono_set
+        (hK.trans (prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self))
+  have hm : MeasurableSet S := measurableSet_Ioo.prod measurableSet_Ioo
+  have hvol : volume S = ENNReal.ofReal ((b - a) * ε) := by
+    have hy : (1 : ℝ) - (1 - ε) = ε := by ring
+    change (volume.prod volume) (Ioo a b ×ˢ Ioo (1 - ε) 1) =
+      ENNReal.ofReal ((b - a) * ε)
+    rw [Measure.prod_prod, Real.volume_Ioo, Real.volume_Ioo, hy,
+      ENNReal.ofReal_mul (sub_nonneg.mpr hab.le)]
+  have hlocal (z : ℝ × ℝ) (hz : z ∈ S) : c ^ 2 ≤ G z ^ 2 := by
+    have hz0 : a ≤ z.1 := hz.1.1.le
+    have he : Real.exp (-1) ≤ Real.exp ((z.2 - 1) / ε) := by
+      apply Real.exp_le_exp.mpr
+      rw [le_div_iff₀ hε]
+      linarith [hz.2.1]
+    have hd : 1 - Real.exp (-2 / ε) ≤ 1 := sub_le_self _ (Real.exp_pos _).le
+    have hznum : a * Real.exp (-1) ≤ z.1 * Real.exp ((z.2 - 1) / ε) :=
+      mul_le_mul hz0 he (Real.exp_pos _).le (ha.trans hz0)
+    have heb : c ≤ -G z := by
+      rw [show -G z = z.1 * Real.exp ((z.2 - 1) / ε) /
+          (ε ^ 2 * (1 - Real.exp (-2 / ε))) by unfold G; ring]
+      rw [le_div_iff₀ (mul_pos (sq_pos_of_pos hε) hD)]
+      calc
+        _ ≤ c * ε ^ 2 := by
+          simpa only [mul_one] using mul_le_mul_of_nonneg_left
+            (mul_le_mul_of_nonneg_left hd (sq_nonneg ε)) hc
+        _ = a * Real.exp (-1) := by
+          dsimp [c]
+          field_simp
+        _ ≤ _ := hznum
+    simpa only [neg_sq] using pow_le_pow_left₀ hc heb 2
+  have htest := setIntegral_mono_on (integrableOn_const (C := c ^ 2) (by rw [hvol]; simp))
+    (hi.mono_set hSK) hm hlocal
+  rw [setIntegral_const, Measure.real, hvol, ENNReal.toReal_ofReal (by positivity), smul_eq_mul]
+    at htest
+  have hconst : (b - a) * ε * c ^ 2 = (b - a) * (a * Real.exp (-1)) ^ 2 / ε ^ 3 := by
+    dsimp [c]
+    field_simp
+  rw [hconst] at htest
+  simp_rw [example_6_1_1_laplacian_eq hε]
+  change (b - a) * (a * Real.exp (-1)) ^ 2 / ε ^ 3 ≤
+    ∫ x in EuclideanSpace.planeMeasurableEquiv ⁻¹' K,
+      (fun z => G z ^ 2) (EuclideanSpace.planeMeasurableEquiv x)
+  calc
+    _ ≤ ∫ z in K, G z ^ 2 :=
+      htest.trans (setIntegral_mono_set hi (.of_forall (fun _ => sq_nonneg _))
+        (.of_forall hSK))
+    _ = _ := (EuclideanSpace.measurePreserving_planeMeasurableEquiv.setIntegral_preimage_emb
+      EuclideanSpace.planeMeasurableEquiv.measurableEmbedding (fun z => G z ^ 2) K).symm
+
+
+open MeasureTheory in
+/-- In particular, the squared volume Laplacian norm on the square is
+bounded below by a fixed positive multiple of $\epsilon^{-3}$. -/
+theorem example_6_1_1_laplacian_sq_lower {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1) :
+    Real.exp (-1) ^ 2 / (8 * ε ^ 3) ≤
+      ∫ x in EuclideanSpace.planeMeasurableEquiv ⁻¹' (Ioo (-1 : ℝ) 1 ×ˢ Ioo (-1 : ℝ) 1),
+        (Δ (example_6_1_1 ε) x) ^ 2 := by
+  have hs : Ioo (1 / 2 : ℝ) 1 ×ˢ Ioo (1 - ε) 1 ⊆ Ioo (-1 : ℝ) 1 ×ˢ Ioo (-1 : ℝ) 1 :=
+    prod_mono (Ioo_subset_Ioo_left (by norm_num)) (Ioo_subset_Ioo_left (by linarith))
+  have h := example_6_1_1_laplacian_sq_lower_of_strip hε
+    (by norm_num : 0 ≤ (1 / 2 : ℝ)) (by norm_num : (1 / 2 : ℝ) < 1) hs subset_rfl
+  convert h using 1
+  ring
+
+open MeasureTheory in
+/-- **Remark 6.5** of [elman2014finite]. The squared $L^2$ norm of the
+vertical second derivative diverges as the diffusion coefficient tends to zero. -/
+theorem example_6_1_1_laplacian_sq_tendsto :
+    Tendsto (fun ε : ℝ =>
+      ∫ x in EuclideanSpace.planeMeasurableEquiv ⁻¹' (Ioo (-1 : ℝ) 1 ×ˢ Ioo (-1 : ℝ) 1),
+        (Δ (example_6_1_1 ε) x) ^ 2) (𝓝[>] (0 : ℝ)) atTop := by
+  have hpow := (tendsto_pow_atTop (α := ℝ) (by decide : 3 ≠ 0)).comp
+    (tendsto_inv_nhdsGT_zero (𝕜 := ℝ))
+  have hc : 0 < Real.exp (-1) ^ 2 / 8 := by positivity
+  have hsmall : ∀ᶠ ε : ℝ in 𝓝[>] (0 : ℝ), ε < 1 :=
+    (show ∀ᶠ ε : ℝ in 𝓝 (0 : ℝ), ε < 1 from
+      Iio_mem_nhds (by norm_num : (0 : ℝ) < 1)).filter_mono nhdsWithin_le_nhds
+  exact tendsto_atTop_mono' _ (by
+    filter_upwards [self_mem_nhdsWithin, hsmall] with ε hε hε'
+    change (Real.exp (-1) ^ 2 / 8) * ε⁻¹ ^ 3 ≤ _
+    rw [inv_pow, ← div_eq_mul_inv, div_div]
+    exact example_6_1_1_laplacian_sq_lower hε hε') (hpow.const_mul_atTop hc)
+
 end ExponentialLayer
 
 section SquareBenchmarks

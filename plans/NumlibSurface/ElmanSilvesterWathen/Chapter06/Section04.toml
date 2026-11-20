@@ -47,15 +47,8 @@ source = 'elman2014finite, Theorem 6.4, (6.48)–(6.49), fitted rectangular Q₁
 
 
 [[node]]
-id = "remark_6_5"
-kind = "theorem"
-source = '''
-elman2014finite, Remark 6.5
-'''
-desc = '''
-For h‖w‖∞/ε≤1 and solutions with uniformly bounded H² seminorm, (6.48) yields uniform O(h) gradient error. For (6.7), ∂yyu contains ε⁻²exp((y−1)/ε) and its L² norm grows on cells containing a strip of layer width comparable to ε and nonzero tangential extent.
-'''
-deps = ["theorem_6_4_triangularP1", "theorem_6_4_rectangularQ1"]
+id = "remark_6_5_of_boundedHessian"
+source = 'elman2014finite, Remark 6.5, optimal Galerkin order for small mesh Péclet factor'
 
 [[node]]
 id = "theorem_6_6_rectangularQ1"
