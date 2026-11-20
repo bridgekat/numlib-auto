@@ -1,10 +1,7 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
-desc = 'Use Numlib.Variational.Galerkin Gram form and Numlib.Analysis.Normed.Ring.CondNumber. The mesh-independent reference Gram equivalence and element-to-global nodal coefficient counting are reusable FEM lemmas. Use nonzero coefficient vectors for every Rayleigh quotient, or cross-multiplied inequalities.'
 
 [[node]]
 id = 'poissonMassMatrix'
-kind = 'definition'
-desc = 'Define Qᵢⱼ=(φⱼ,φᵢ), minimum and maximum cell sizes h_min,h. For the nodal expansion v_h of V, VᵀQV=‖v_h‖² and VᵀAV=‖∇v_h‖². Both matrices are SPD on free degrees of freedom with the coercive essential condition.'
 source = 'elman2014finite, §1.6, (1.112)–(1.114)'
 
 [[node]]
@@ -16,8 +13,6 @@ deps = ["poissonMassMatrix"]
 
 [[node]]
 id = 'definition_1_31'
-kind = 'definition'
-desc = 'A family of triangular grids is quasi-uniform if some ρ>0 satisfies h_min≥ρh on every grid. Use the same predicate on rectangles when applying the subsequent bounds.'
 source = 'elman2014finite, Definition 1.31'
 
 [[node]]
@@ -36,15 +31,10 @@ deps = ["quasiUniformMassBounds"]
 
 [[node]]
 id = 'loadProjectionPreservesSolution'
-kind = 'theorem'
-desc = 'The L²-orthogonal projection f_h onto S₀ʰ preserves all load moments and hence the discrete solution. Its coefficients solve Qx=F_vol with F_vol containing only the volume source moments.'
 source = 'elman2014finite, §1.6, (1.118)'
-deps = ["poissonMassMatrix"]
 
 [[node]]
 id = 'poissonMatrixConditionNumber'
-kind = 'definition'
-desc = 'Use the Euclidean induced operator norm and κ(A)=‖A‖₂‖A⁻¹‖₂. For SPD A this is λ_max/λ_min.'
 source = 'elman2014finite, §1.6, following (1.118)'
 
 [[node]]
@@ -74,3 +64,63 @@ kind = 'theorem'
 desc = 'On k×k equal square cells, h=L/k and zero Dirichlet trace, for r,s∈{1,…,k−1} the eigenvectors are sin(riπ/k)sin(sjπ/k) and eigenvalues (8−2(cos(rπ/k)+cos(sπ/k))−4cos(rπ/k)cos(sπ/k))/3. Derive the printed extremal eigenvalues and κ=2L²/(π²h²)−1/6+O(h²).'
 source = 'elman2014finite, §1.6, (1.123)–(1.125), Problem 1.37'
 deps = ["poissonMatrixConditionNumber"]
+
+[[node]]
+id = 'poissonMassMatrix_bilinear'
+source = 'elman2014finite, §1.6, (1.114)'
+
+[[node]]
+id = 'poissonMassMatrix_posDef'
+source = 'elman2014finite, §1.6, following (1.114)'
+
+[[node]]
+id = 'poissonStiffness_bilinear'
+source = 'elman2014finite, §1.6, (1.113)'
+
+[[node]]
+id = 'poissonStiffness_posDef_of_zero_trace'
+source = 'elman2014finite, §1.6, (1.112)–(1.113)'
+
+[[node]]
+id = 'poissonMass_le_stiffness'
+source = 'elman2014finite, §1.6, (1.121)'
+
+[[node]]
+id = 'assemblePoissonMassMatrix'
+source = 'elman2014finite, Problem 1.35'
+
+[[node]]
+id = 'triangleP1Mass_eq'
+source = 'elman2014finite, Problem 1.35'
+
+[[node]]
+id = 'quadrilateralQ1Mass_eq'
+source = 'elman2014finite, Problem 1.35'
+
+[[node]]
+id = 'triangleP1Mass_diagonalBounds'
+source = 'elman2014finite, Problem 1.35, local mass estimate'
+
+[[node]]
+id = 'quadrilateralQ1Mass_diagonalBounds'
+source = 'elman2014finite, Problem 1.35, local mass estimate'
+
+[[node]]
+id = 'poissonMassMatrix_diagonalBounds'
+source = 'elman2014finite, Problem 1.35, assembly of the local bounds'
+
+[[node]]
+id = 'poissonProjectionCoefficients_mulVec'
+source = 'elman2014finite, Problem 1.32'
+
+[[node]]
+id = 'poissonMatrixConditionNumber_eq_eigenvalues'
+source = 'elman2014finite, §1.6, following (1.118)'
+
+[[node]]
+id = 'MassDiagonalBounds.submatrix'
+source = 'elman2014finite, Problem 1.35, free local degrees of freedom'
+
+[[node]]
+id = 'MassDiagonalBounds.of_entrywise_diag'
+source = 'elman2014finite, Proposition 1.30 and Theorem 1.33'

@@ -8,6 +8,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01
@@ -48,7 +49,8 @@ L-shaped reference domains, and the rational harmonic solution on the square. It
 gives continuous and discrete Neumann compatibility and uniqueness, the mixed-boundary
 weak formulation and its classical converse under closure regularity, tensor-product
 and local simplex elements, element assembly, affine triangle and tensor Gauss quadrature,
-and Galerkin error estimates. The mixed weak Poisson problem
+and Galerkin error estimates. The matrix analysis gives stiffness and mass positivity and
+diagonal mass equivalence for selected elements. The mixed weak Poisson problem
 has a unique solution with an admissible lift and a positive-measure essential part
 when the Sobolev inclusion is compact.
 Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
@@ -88,6 +90,7 @@ Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped refer
 | §1.3 Galerkin finite elements | `Chapter01.Section03` | Assembly, tensor and simplex elements |
 | §1.4 Implementation | `Chapter01.Section04` | Element maps, assembly, and quadrature |
 | §1.5 Error theory | `Chapter01.Section05` | Sobolev norms, mixed coercivity, Galerkin error |
+| §1.6 Matrix properties | `Chapter01.Section06` | Stiffness, mass, and diagonal scaling |
 | §2.1 The conjugate gradient method | `Chapter02.Section01` | Algorithm 2.1 and CG bounds |
 | §2.2 Preconditioning | `Chapter02.Section02` | PCG and stationary iteration |
 | §3.1 Reference problems | `Chapter03.Section01` | Classical equations, flux, reference flows |
