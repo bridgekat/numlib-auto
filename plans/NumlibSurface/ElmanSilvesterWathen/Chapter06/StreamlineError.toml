@@ -1,0 +1,89 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "uniformStreamlineDiffusionParameter"
+source = 'elman2014finite, (6.50)'
+
+[[node]]
+id = "uniformStreamlineDiffusionParameter_eq"
+source = 'elman2014finite, (6.50), Péclet form'
+
+[[node]]
+id = "uniformStreamlineDiffusionParameter_near"
+source = 'elman2014finite, (6.50), near-threshold regime'
+
+[[node]]
+id = "uniformStreamlineDiffusionParameter_ge_quarter"
+source = 'elman2014finite, (6.50), convection-dominated regime'
+
+[[node]]
+id = "uniformStreamlineNorm"
+source = 'elman2014finite, (6.42), uniform weight'
+
+[[node]]
+id = "uniformStreamlineNorm_sq"
+source = 'elman2014finite, (6.42), squared energy'
+
+[[node]]
+id = "uniformStreamlineForm"
+source = 'elman2014finite, (6.41), zero element Laplacian'
+
+[[node]]
+id = "uniformStreamlineForm_apply"
+source = 'elman2014finite, (6.41), zero element Laplacian'
+
+[[node]]
+id = "uniformStreamlineLoad"
+source = 'elman2014finite, (6.41), uniform weight and full Dirichlet data'
+
+[[node]]
+id = "uniformStreamlineLoad_apply"
+source = 'elman2014finite, (6.41), uniform weight and full Dirichlet data'
+
+[[node]]
+id = "streamlineCellDerivative_eq_restrict"
+source = 'elman2014finite, (6.52), cell directional derivative'
+
+[[node]]
+id = "streamlineCellOperator_eq_source_of_H2"
+source = 'elman2014finite, (6.52), exact element equation'
+
+[[node]]
+id = "streamlineDiffusionNorm_const_eq"
+source = 'elman2014finite, (6.42), partition decomposition'
+
+[[node]]
+id = "streamlineDiffusionForm_const_of_laplacian_zero"
+source = 'elman2014finite, (6.41), assembled uniform weight'
+
+[[node]]
+id = "streamlineDiffusionLoad_const_dirichlet"
+source = 'elman2014finite, (6.41), assembled full Dirichlet load'
+
+[[node]]
+id = "streamlineDiffusion_orthogonal"
+source = 'elman2014finite, (6.52)–(6.54), actual broken form'
+
+[[node]]
+id = "streamlineDiffusion_hessianBound_of_approximation"
+source = 'elman2014finite, (6.55)–(6.58), with threshold control'
+
+[[node]]
+id = "streamlineDirichletPartition"
+source = 'elman2014finite, Theorem 6.6, physical triangular volume partition'
+
+[[node]]
+id = "theorem_6_6_triangularP1"
+source = 'elman2014finite, Theorem 6.6, triangular P₁ branch'
+
+[[node]]
+id = "remark_6_7"
+source = 'elman2014finite, Remark 6.7 and (6.59), energy implication'
+
+[[node]]
+id = "streamlineDiffusion_streamlineRate"
+source = 'elman2014finite, Remark 6.7, combined viscous and directional control'
+
+[[node]]
+id = "streamlineDiffusion_orthogonal_of_H2"
+source = 'elman2014finite, (6.52)–(6.54), global strong equation'

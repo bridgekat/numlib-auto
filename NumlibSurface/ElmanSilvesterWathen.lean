@@ -31,6 +31,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineError
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
@@ -199,7 +200,7 @@ GMRES bound for exact invertible block preconditioning.
 | §6.1 Reference problems | `Chapter06.Section01` | Nondimensionalization and exact layers |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Flux and solvability |
 | §6.3 Streamline diffusion | `Chapter06.Section03` | Interval bubbles and stabilized stencils |
-| §6.4 Theory of errors | `Chapter06.Section04` | Residual assembly and bounds |
+| §6.4 Theory of errors | `Chapter06.Section04`, `Chapter06.StreamlineError` | Galerkin and streamline rates, residual bounds |
 | §6.5 Matrix properties | `Chapter06.Section05` | Stencils, sine modes and oscillation |
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
@@ -379,8 +380,8 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 6.** The exact side profiles in Example 6.1.2, characteristic and interior
   layer widths, and the stream-function existence and level parametrization are pending.
   The convection boundary identity for winds of lower regularity and the domain results for
-  general bounded Lipschitz domains are pending. The streamline diffusion a priori estimate
-  is pending. For the error estimators, rectangular
+  general bounded Lipschitz domains are pending. The fitted rectangular streamline
+  diffusion rate is pending. For the error estimators, rectangular
   residual localization, mesh-uniform stability of the coarse and correction-space tests,
   the streamline diffusion coarse-test bound, and patch efficiency are pending.
   Section 6.3 still needs higher-order mesh-uniform inverse constants, global

@@ -58,48 +58,17 @@ For h‖w‖∞/ε≤1 and solutions with uniformly bounded H² seminorm, (6.48)
 deps = ["theorem_6_4_triangularP1", "theorem_6_4_rectangularQ1"]
 
 [[node]]
-id = "uniformStreamlineDiffusionParameter"
-kind = "definition"
-source = '''
-elman2014finite, (6.50)
-'''
-desc = '''
-For unit wind and uniform cells set δ=max(0,(h/2)(1−1/Pe_h)), with Pe_h=h/(2ε).
-'''
-deps = ["streamlineDiffusionParameter"]
-
-[[node]]
-id = "streamlineDiffusion_orthogonal"
+id = "theorem_6_6_rectangularQ1"
 kind = "theorem"
-source = '''
-elman2014finite, (6.52)–(6.55)
-'''
-desc = '''
-For u∈H² solving the PDE a.e., the residual-weighted SD formulation is consistent, a_sd(u,v_h)=ℓ_sd(v_h), and hence a_sd(u−u_h,v_h)=0.
-'''
-deps = ["uniformStreamlineDiffusionParameter", "streamlineDiffusionForm"]
-
-[[node]]
-id = "theorem_6_6"
-kind = "theorem"
-source = '''
-elman2014finite, Theorem 6.6, (6.51), proof (6.52)–(6.58)
-'''
-desc = '''
-For constant unit wind, full Dirichlet data, a uniform P₁ or Q₁ grid, u∈H² with exact discrete trace interpolation and h>2ε>0, the SD solution with (6.50) satisfies ‖u−u_h‖_sd≤C h^(3/2) ‖D²u‖, with C independent of ε and h. Use SD orthogonality, split into interpolation and discrete errors, apply broken consistency and integration by parts. Use δ≈h only for h≥4ε. In 2ε<h<4ε use ε≥h/4 to bound the convection term directly or specify a strengthened hypothesis.
-'''
-deps = ["streamlineDiffusion_orthogonal", "uniformStreamlineDiffusionParameter", "streamlineDiffusion_coercive"]
-
-[[node]]
-id = "remark_6_7"
-kind = "theorem"
-source = '''
-elman2014finite, Remark 6.7, (6.59)
-'''
-desc = '''
-Theorem 6.6 bounds √δ ‖w·∇(u−u_h)‖ by C h^(3/2)‖D²u‖. An unweighted uniform O(h) streamline estimate from this argument requires δ≥c h for some fixed c>0.
-'''
-deps = ["theorem_6_6"]
+source = 'elman2014finite, Theorem 6.6, rectangular Q₁ branch'
+desc = """
+Prove the streamline diffusion rate on a conforming physical rectangular Q₁ mesh,
+using the full Dirichlet nodal lift, uniform aspect ratio and a common stabilization
+weight. Use the assembled Q₁ interpolant and exact essential lift, and construct
+the compatible broken H² carrier. The triangular rate and common-weight comparison
+are in StreamlineError.
+"""
+deps = ["streamlineDiffusion_hessianBound_of_approximation", "streamlineDiffusion_rectangularQ1Space"]
 
 [[node]]
 id = "remark_6_8"
@@ -110,7 +79,7 @@ elman2014finite, Remark 6.8
 desc = '''
 For normalized wind, in the convection range with δ comparable to h, the Galerkin gradient estimate scales as Pe_h h, and the SD streamline and crosswind estimates as h and Pe_h^(1/2)h, respectively, all multiplied by ‖D²u‖.
 '''
-deps = ["theorem_6_4_triangularP1", "theorem_6_4_rectangularQ1", "remark_6_7"]
+deps = ["theorem_6_4_triangularP1", "theorem_6_4_rectangularQ1", "theorem_6_6_triangularP1", "theorem_6_6_rectangularQ1", "streamlineDiffusion_streamlineRate"]
 
 [[node]]
 id = "shishkinTransition"

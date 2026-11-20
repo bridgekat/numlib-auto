@@ -42,7 +42,8 @@ and edge loads give conditional reliability with an explicit coarse-test defect.
 
 ## Not formalized
 
-* The streamline diffusion a priori estimate remains open.
+* The fitted rectangular branch of the streamline diffusion rate remains open.
+  The triangular rate is in `ElmanSilvesterWathen.Chapter06.StreamlineError`.
 * Rectangular-mesh residual localization, mesh-uniform coarse and correction-space
   stability, the streamline diffusion bound for the coarse-test defect, and
   patch efficiency remain open.
