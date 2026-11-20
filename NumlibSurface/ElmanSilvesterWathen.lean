@@ -21,6 +21,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
@@ -70,8 +71,9 @@ Chapter 4 gives the Uzawa pressure iteration, weighted MINRES, the natural Stoke
 error norm, and the spectra of the ideal Schur and pressure-mass preconditioned systems.
 Chapter 5 gives the continuous Poisson control problem, its four reference examples,
 and the full and reduced Galerkin optimality systems with their adjoint Schur block.
-Chapter 6 gives the bounded weak convection–diffusion forms, local residual estimators,
-and counterexamples to two printed oscillation claims. Chapter 7 gives GMRES residual
+Chapter 6 gives convection–diffusion scaling, exact outflow profiles, reduced streamline
+transport, bounded weak forms, local residual estimators, and counterexamples to two
+printed oscillation claims. Chapter 7 gives GMRES residual
 estimates, exact-arithmetic GMRES, BiCG and BiCGSTAB recurrences, and stationary splittings.
 Chapter 8 gives the steady Navier–Stokes and Euler models, their scaling, the weak
 convection form, and the boundary flux identity for smooth fields. The Galerkin system
@@ -106,6 +108,7 @@ Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped refer
 | §4.2 Preconditioning | `Chapter04.Section02` | Error norms, Schur blocks, spectral bounds |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §5.2 Optimization and discretization | `Chapter05.Section02` | Galerkin KKT system and reduction |
+| §6.1 Reference problems | `Chapter06.Section01` | Nondimensionalization and exact layers |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
 | §6.4 Theory of errors | `Chapter06.Section04` | Cell residuals and local estimators |
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
@@ -179,6 +182,9 @@ Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped refer
   a pressure gauge. The ideal three-step MINRES bound allows earlier convergence.
 * **Equation (5.11)** (correction). The multiplier Schur block eliminates state
   and control from the full system and state from the reduced system.
+* **Example 6.1.1** (typo). The layer decays with exponent $(y-1)/\epsilon$ as in (6.7).
+* **Examples 6.1.2–6.1.4** (reading). The variable-wind side profiles form a family,
+  and discontinuous wall data are specified pointwise on open faces.
 * **Definitions 6.1 and 6.2** (generalization). The bounds are stated on real normed spaces.
 * **Section 6.2, Lax–Milgram** (generalization). The abstract result allows lifted nonzero
   Dirichlet data and coercivity in the full Sobolev norm on the zero-trace space.
@@ -229,7 +235,9 @@ Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped refer
   enclosed-flow gap, and general stabilized and inexact preconditioner bounds are pending.
 * **Chapter 5.** The reference example trace and analytic optimality proofs, continuous
   optimality conditions, mesh-uniform estimates, Neumann variants, and §5.3 are pending.
-* **Chapter 6.** The convection boundary identity, well-posedness of the concrete
+* **Chapter 6.** The exact side profiles in Example 6.1.2, characteristic and interior
+  layer widths, and the stream-function existence and level parametrization are pending.
+  The convection boundary identity, well-posedness of the concrete
   mixed-boundary problem, global residual identity, and mesh-wide error estimates are pending.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
   multidirectional sweep estimates, and §7.3 are pending.
