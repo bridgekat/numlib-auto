@@ -75,12 +75,39 @@ source = 'elman2014finite, Lemma 2.8'
 
 [[node]]
 id = 'theorem_2_9'
+source = 'elman2014finite, Theorem 2.9, (2.54)'
+
+[[node]]
+id = 'poissonTwoGridDefect_gradNorm'
+source = 'elman2014finite, Theorem 2.9, inverse defect in the energy norm'
+
+[[node]]
+id = 'poissonMassLower_of_diagonal'
+source = 'elman2014finite, (1.116)–(1.117), lower quadratic mass bound'
+
+[[node]]
+id = 'poissonNestedApproximation_of_estimates'
+source = 'elman2014finite, Theorem 2.9 and extension (2.58)'
+
+[[node]]
+id = 'poissonP1_galerkinGradientEstimate'
+source = 'elman2014finite, Theorem 1.10 and Theorem 2.9'
+
+[[node]]
+id = 'theorem_2_9_p1'
+source = 'elman2014finite, Theorem 2.9, conforming P₁ specialization'
+
+[[node]]
+id = 'poissonGalerkinGradientEstimate_q1'
 kind = 'theorem'
 desc = '''
-For nested fine/coarse low-order spaces at h and 2h on the shape-regular quasi-uniform 2D hierarchy, homogeneous error boundary data and H² regular Poisson (Chapter 1 Definition 1.9), prove (2.54) with 3 C₁ C_Ω/√c by comparing fine and coarse Galerkin solutions to the same continuous solution with f_h giving arbitrary fine loads. The coarse stiffness/load identities come from (2.43)–(2.48).
+Supply the mesh-uniform first-order global gradient estimate for nested conforming
+Q₁ rectangles with homogeneous trace data, using the interpolation and energy error
+analysis of Theorem 1.19. Instantiate the nested approximation theorem with the
+result and the fine-basis quadratic mass bound.
 '''
-deps = ["poissonApproximationProperty", "lemma_2_8"]
-source = 'elman2014finite, Theorem 2.9, (2.54)'
+deps = ["theorem_2_9"]
+source = 'elman2014finite, Theorems 1.19 and 2.9, conforming Q₁ specialization'
 
 [[node]]
 id = 'theorem_2_10'
@@ -116,12 +143,19 @@ source = 'elman2014finite, Proposition 2.12, diagonal scaling of the tensor sten
 
 [[node]]
 id = 'poissonApproximationProperty_threeDimensional'
+source = 'elman2014finite, §2.5.1, (2.58) and text following Lemma 2.13'
+
+[[node]]
+id = 'poissonGalerkinGradientEstimate_threeDimensional'
 kind = 'theorem'
 desc = '''
-Derive (2.58) for the nested 3D Poisson hierarchy from the fine and coarse Galerkin H² error estimates and the cubic mass-to-load bound of Lemma 2.13. Trace-preserving global interpolation and uniform Galerkin error estimates are needed on the chosen 3D mesh family.
+Prove the first-order global homogeneous Galerkin gradient estimate on conforming
+tetrahedral or brick hierarchies of the intended shape-regularity class. Establish
+the concrete nested-space inclusion, trace conformity, and cubic lower mass bound
+for the physical bases to instantiate (2.58).
 '''
-deps = ["poissonApproximationProperty", "lemma_2_13"]
-source = 'elman2014finite, §2.5.1, (2.58) and text following Lemma 2.13'
+deps = ["poissonApproximationProperty_threeDimensional"]
+source = 'elman2014finite, §2.5.1, geometric prerequisites of (2.58)'
 
 [[node]]
 id = 'q1_brickJacobi_smoothing'
@@ -288,10 +322,19 @@ source = 'elman2014finite, §2.5.2, Figure 2.6'
 
 [[node]]
 id = 'poissonCoarseMatrix_assembly'
-kind = 'theorem'
 source = 'elman2014finite, (2.48), following paragraph'
-desc = 'For the fine and nested coarse bases, show that assembling the physical Dirichlet form directly in the coarse basis agrees with the algebraic matrix Pᵀ A P. Connect the basis inclusion to concrete finite element spaces.'
-deps = ["poissonCoarseCorrection", "poissonBasisProlongation_transpose_load"]
+
+[[node]]
+id = 'poissonP1_refinement_inclusion'
+kind = 'theorem'
+desc = '''
+Given a compatible conforming triangular refinement with designated homogeneous
+boundary edges for the same trace, construct the inclusion of the coarse free
+P₁ subspace into the fine one. In nodal bases, identify the basis prolongation
+columns with fine nodal values of the corresponding coarse functions.
+'''
+deps = ["poissonCoarseMatrix_assembly", "theorem_2_9_p1", "_root_.ElmanSilvesterWathen.Chapter01.quasiUniformMassBounds"]
+source = 'elman2014finite, (2.42)–(2.44), physical P₁ refinement'
 
 [[node]]
 id = 'poissonNeumannTransfer_kernel'

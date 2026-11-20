@@ -41,6 +41,10 @@ and inverse-defect formulas [elman2014finite].
 * Equations (2.51)–(2.52), `ElmanSilvesterWathen.Chapter02.algorithm_2_6_error` and
   `ElmanSilvesterWathen.Chapter02.algorithm_2_6_inverse_defect`: the post-smoother
   and the residual-coordinate inverse defect.
+* Theorem 2.9, `ElmanSilvesterWathen.Chapter02.theorem_2_9_p1`: nested conforming
+  $P_1$ approximations with common homogeneous trace data, a uniform angle bound,
+  stiffness coercivity and the fine mass bound satisfy (2.54). Equation (2.58)
+  follows from the analogous three-dimensional gradient and mass estimates.
 * Theorem 2.7, `ElmanSilvesterWathen.Chapter02.theorem_2_7`: uniform smoothing and approximation
   imply a mesh-independent basic two-grid contraction.
 * Remark 2.6, `ElmanSilvesterWathen.Chapter02.remark_2_6`: an equal-sweep
@@ -80,9 +84,11 @@ and inverse-defect formulas [elman2014finite].
 
 ## Not formalized
 
-* The geometric approximation property and instantiation of the uniform W-cycle
-  bound on concrete hierarchies, the uniform V-cycle estimate, and full multigrid
-  work and accuracy estimates are pending.
+* The conforming $Q_1$ specialization and the three-dimensional mesh estimates
+  needed to instantiate (2.58) remain open. The concrete P₁ refinement theorem,
+  the remaining geometric mass bounds, and the instantiation of the W-cycle
+  bound on concrete hierarchies also remain open, together with the uniform
+  V-cycle estimate and full multigrid work and accuracy estimates.
 * Positive-definite fixed-repeat V- and W-cycle responses require an additional
   recursive symmetry argument.
 * Identification of the square stencil with the assembled matrix and completeness
@@ -1338,7 +1344,439 @@ theorem lemma_2_13 {Ω : TopologicalSpace.Opens (FlowSpace 3)}
   apply poissonMass_to_load φ hc (by positivity : 0 < h * Real.sqrt h) ?_ a
   simpa only [hscale] using hmass
 
+/-- A uniform lower bound on the assembled mass diagonal supplies the
+quadratic-form input to the volume load estimate. The diagonal equivalence
+is the one established from cell blocks in Chapter 1. -/
+theorem poissonMassLower_of_diagonal [DecidableEq I] (φ : Module.Basis I ℝ S)
+    {m M lo hi : ℝ} (hm : 0 ≤ m) (hM : 0 ≤ M)
+    (hdiag : MassDiagonalBounds m M (poissonMassMatrix φ))
+    (hlo : ∀ i, lo ≤ poissonMassMatrix φ i i)
+    (hhi : ∀ i, poissonMassMatrix φ i i ≤ hi) (a : I → ℝ) :
+    (m * lo) * ‖(WithLp.toLp 2 a : EuclideanSpace ℝ I)‖ ^ 2 ≤
+      a ⬝ᵥ (poissonMassMatrix φ *ᵥ a) := by
+  rw [PiLp.norm_sq_eq_of_L2]
+  simpa only [Real.norm_eq_abs, sq_abs] using (hdiag.of_entrywise_diag hm hM hlo hhi a).1
+
 end MassToLoad
+
+/-! ### Nested Poisson Galerkin approximation -/
+
+section NestedGalerkin
+
+open Chapter01 MeasureTheory SobolevMultiIndex TopologicalSpace
+
+local notation "L" => Matrix.toEuclideanLin
+local notation "H₁[" Ω "]" => SobolevEuclidean _ 1 2 Ω
+local notation "H₂[" Ω "]" => SobolevEuclidean _ 2 2 Ω
+
+variable {d : ℕ} {Ω : Opens (FlowSpace d)} {I J : Type*} [Fintype I] [Fintype J]
+  {S T : Submodule ℝ (SobolevEuclidean d 1 2 Ω)}
+
+/-- The ambient energy-space function represented by a vector in a free basis. -/
+noncomputable def poissonBasisExpansion (φ : Module.Basis I ℝ S) : (I → ℝ) →ₗ[ℝ] H₁[Ω] :=
+  S.subtype.comp φ.equivFun.symm.toLinearMap
+
+private theorem poissonBasisExpansion_apply (φ : Module.Basis I ℝ S) (a : I → ℝ) :
+    poissonBasisExpansion φ a = ∑ i, a i • (φ i : H₁[Ω]) := by
+  change (φ.equivFun.symm a : H₁[Ω]) = _
+  rw [Module.Basis.equivFun_symm_apply]
+  simp only [Submodule.coe_sum, Submodule.coe_smul]
+
+/-- The fine coefficients obtained by prolongation expand to the same ambient
+function as the original coarse coefficients. -/
+theorem poissonBasisProlongation_expand [DecidableEq J] (fine : Module.Basis I ℝ S)
+    (coarse : Module.Basis J ℝ T) (hTS : T ≤ S) (a : J → ℝ) :
+    poissonBasisExpansion fine
+      (poissonBasisProlongation coarse fine (Submodule.inclusion hTS) *ᵥ a) =
+      poissonBasisExpansion coarse a := by
+  let v := coarse.equivFun.symm a
+  have ha : (coarse.repr v : J → ℝ) = a := coarse.equivFun.apply_symm_apply a
+  rw [← ha, poissonBasisProlongation_mulVec]
+  change (fine.equivFun.symm (fine.equivFun (Submodule.inclusion hTS v)) : H₁[Ω]) =
+    (coarse.equivFun.symm (coarse.equivFun v) : H₁[Ω])
+  rw [fine.equivFun.symm_apply_apply, coarse.equivFun.symm_apply_apply]
+  rfl
+
+/-- **Equation (2.48)** of [elman2014finite]. Assembling the same Poisson
+Dirichlet form on a nested coarse space gives $P^T A P$. -/
+theorem poissonCoarseMatrix_assembly [DecidableEq J] (fine : Module.Basis I ℝ S)
+    (coarse : Module.Basis J ℝ T) (hTS : T ≤ S) :
+    poissonCoarseMatrix (poissonStiffness fine)
+      (poissonBasisProlongation coarse fine (Submodule.inclusion hTS)) =
+        poissonStiffness coarse := by
+  let P := poissonBasisProlongation coarse fine (Submodule.inclusion hTS)
+  change poissonCoarseMatrix (poissonStiffness fine) P = poissonStiffness coarse
+  have hbilin (a b : J → ℝ) :
+      b ⬝ᵥ (poissonCoarseMatrix (poissonStiffness fine) P *ᵥ a) =
+        b ⬝ᵥ (poissonStiffness coarse *ᵥ a) := calc
+    _ = (P *ᵥ b) ⬝ᵥ (poissonStiffness fine *ᵥ (P *ᵥ a)) := by
+      rw [poissonCoarseMatrix, ← mulVec_mulVec, ← mulVec_mulVec, dotProduct_transpose_mulVec,
+        dotProduct_comm]
+    _ = _ := by
+      rw [poissonStiffness_bilinear fine, poissonStiffness_bilinear coarse]
+      simp only [← poissonBasisExpansion_apply]
+      rw [poissonBasisProlongation_expand fine coarse hTS a,
+        poissonBasisProlongation_expand fine coarse hTS b]
+  apply Matrix.ext
+  intro i j
+  have hb := hbilin (Pi.single j (1 : ℝ)) (Pi.single i (1 : ℝ))
+  simp only [mulVec_single_one, single_dotProduct, one_mul] at hb
+  exact hb
+
+/-- The homogeneous Galerkin function obtained from a supplied coefficient load
+when the stiffness matrix is invertible. -/
+noncomputable def poissonGalerkinFromLoad [DecidableEq I]
+    (φ : Module.Basis I ℝ S) (r : I → ℝ) : H₁[Ω] :=
+  poissonBasisExpansion φ ((poissonStiffness φ)⁻¹ *ᵥ r)
+
+private theorem poissonGalerkinFromLoad_isSolution [DecidableEq I]
+    (φ : Module.Basis I ℝ S) (hA : (poissonStiffness φ).PosDef) (f : poissonL2 Ω) :
+    isPoissonGalerkinSolution S 0 (Elliptic.load Ω f)
+      (poissonGalerkinFromLoad φ (fun i => Elliptic.load Ω f (φ i))) := by
+  let a := (poissonStiffness φ)⁻¹ *ᵥ (fun i => Elliptic.load Ω f (φ i))
+  have hA' := (isUnit_iff_isUnit_det _).1 hA.isUnit
+  have hs := (poissonGalerkinIffMatrix φ 0 (Elliptic.load Ω f) a).2 (by
+    dsimp only [a]
+    rw [mulVec_mulVec, mul_nonsing_inv _ hA', one_mulVec]
+    simp only [map_zero, zero_apply, sub_zero])
+  simpa only [zero_add, poissonGalerkinFromLoad, poissonBasisExpansion_apply, a] using hs
+
+private theorem poissonStiffness_energyNorm [DecidableEq I]
+    (φ : Module.Basis I ℝ S) (a : I → ℝ) :
+    energyNorm (L (poissonStiffness φ)) (WithLp.toLp 2 a) =
+      gradNorm (poissonBasisExpansion φ a) := by
+  have hi : RCLike.re
+      (inner ℝ (L (poissonStiffness φ) (WithLp.toLp 2 a)) (WithLp.toLp 2 a)) =
+        a ⬝ᵥ (poissonStiffness φ *ᵥ a) := by
+    simp only [RCLike.re_to_real, toEuclideanLin_toLp, EuclideanSpace.real_inner_eq_sum,
+      dotProduct]
+    exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
+  rw [energyNorm, hi, poissonStiffness_quadratic, poissonBasisExpansion_apply,
+    Real.sqrt_sq (gradNorm_nonneg _)]
+
+/-- **Equation (2.54)** of [elman2014finite], before applying an estimate.
+The inverse defect has the gradient norm of the difference between the fine
+and coarse Galerkin functions for the same load. -/
+theorem poissonTwoGridDefect_gradNorm [DecidableEq I] [DecidableEq J]
+    (fine : Module.Basis I ℝ S) (coarse : Module.Basis J ℝ T) (hTS : T ≤ S) (r : I → ℝ) :
+    let A := poissonStiffness fine
+    let P := poissonBasisProlongation coarse fine (Submodule.inclusion hTS)
+    energyNorm (L A) (L (A⁻¹ - poissonCoarseResponse A P) (WithLp.toLp 2 r)) =
+      gradNorm (poissonGalerkinFromLoad fine r - poissonGalerkinFromLoad coarse (Pᵀ *ᵥ r)) := by
+  intro A P
+  let a := A⁻¹ *ᵥ r
+  let b := (poissonStiffness coarse)⁻¹ *ᵥ (Pᵀ *ᵥ r)
+  have hc : poissonCoarseMatrix A P = poissonStiffness coarse :=
+    poissonCoarseMatrix_assembly fine coarse hTS
+  have hmat : (A⁻¹ - poissonCoarseResponse A P) *ᵥ r = a - P *ᵥ b := by
+    rw [sub_mulVec, poissonCoarseResponse, hc, ← mulVec_mulVec, ← mulVec_mulVec]
+  rw [toEuclideanLin_toLp, hmat, poissonStiffness_energyNorm, map_sub]
+  change gradNorm (poissonBasisExpansion fine a - poissonBasisExpansion fine (P *ᵥ b)) = _
+  rw [poissonBasisProlongation_expand fine coarse hTS b]
+  rfl
+
+private theorem poissonLoad_zeroNatural {σ : Measure (FlowSpace d)}
+    (traceN : H₁[Ω] →L[ℝ] Lp ℝ 2 σ) (f : poissonL2 Ω) :
+    poissonLoad traceN f 0 = Elliptic.load Ω f := by
+  ext v
+  simp [poissonLoad]
+
+private theorem poissonWeakSolution_zero_traceKer {σD σD' σN : Measure (FlowSpace d)}
+    {traceD : H₁[Ω] →L[ℝ] Lp ℝ 2 σD} {traceD' : H₁[Ω] →L[ℝ] Lp ℝ 2 σD'}
+    {traceN : H₁[Ω] →L[ℝ] Lp ℝ 2 σN} {f : poissonL2 Ω} {u : H₁[Ω]}
+    (hker : traceD'.ker = traceD.ker)
+    (hu : isWeakPoissonSolution Ω traceD traceN 0 0 f u) :
+    isWeakPoissonSolution Ω traceD' traceN 0 0 f u := by
+  refine ⟨(mem_poissonEssentialTraceSpaces Ω).2 ?_, fun v => ?_⟩
+  · have h : u ∈ traceD.ker := (mem_poissonEssentialTraceSpaces Ω).1 hu.1
+    change u ∈ traceD'.ker
+    rwa [hker]
+  · have hv : (v : H₁[Ω]) ∈ traceD.ker := by
+      rw [← hker]
+      exact v.property
+    exact hu.2 ⟨v, hv⟩
+
+end NestedGalerkin
+
+section NestedApproximation
+
+open Chapter01 MeasureTheory SobolevMultiIndex TopologicalSpace
+
+local notation "L" => Matrix.toEuclideanLin
+local notation "H₁[" Ω "]" => SobolevEuclidean _ 1 2 Ω
+local notation "H₂[" Ω "]" => SobolevEuclidean _ 2 2 Ω
+
+variable {d : ℕ} {Ω : Opens (FlowSpace d)} {σD σN : Measure (FlowSpace d)}
+
+/-- The energy-space representative of a weak $H^2$ function. -/
+noncomputable abbrev poissonH2InEnergy (u : H₂[Ω]) : H₁[Ω] :=
+  toLowerOrder ℝ _ 2 Ω volume (by decide : 1 ≤ 2) u
+
+/-- The first-order gradient bound for homogeneous conforming Galerkin
+solutions, with mesh size $h$ and coefficient $C$. This is a discretization
+estimate for a single space and the same continuous load. -/
+def poissonGalerkinGradientEstimate
+    (traceD : H₁[Ω] →L[ℝ] Lp ℝ 2 σD) (traceN : H₁[Ω] →L[ℝ] Lp ℝ 2 σN)
+    (S : Submodule ℝ H₁[Ω]) (h C : ℝ) : Prop :=
+  ∀ (f : poissonL2 Ω) (u : H₂[Ω]) (uh : H₁[Ω]),
+    isWeakPoissonSolution Ω traceD traceN 0 0 f (poissonH2InEnergy u) →
+    isPoissonGalerkinSolution S 0 (poissonLoad traceN f 0) uh →
+    gradNorm (poissonH2InEnergy u - uh) ≤ C * h * ‖u‖
+
+private theorem poissonGradNorm_sub_rev (x y : H₁[Ω]) :
+    gradNorm (x - y) = gradNorm (y - x) := by
+  rw [← neg_sub, ← neg_one_smul ℝ, gradNorm_smul]
+  simp
+
+private theorem poissonNestedStiffness_posDef {I J : Type*} [Finite I] [Finite J]
+    {S T : Submodule ℝ H₁[Ω]} (fine : Module.Basis I ℝ S)
+    (coarse : Module.Basis J ℝ T) (inc : T ≤ S) (hA : (poissonStiffness fine).PosDef) :
+    (poissonStiffness coarse).PosDef := by
+  classical
+  let _ := Fintype.ofFinite I
+  let _ := Fintype.ofFinite J
+  rw [← poissonCoarseMatrix_assembly fine coarse inc]
+  apply poissonCoarseMatrix_posDef hA
+  intro x y hxy
+  have he : poissonBasisExpansion coarse x = poissonBasisExpansion coarse y := by
+    rw [← poissonBasisProlongation_expand fine coarse inc x,
+      ← poissonBasisProlongation_expand fine coarse inc y, hxy]
+  exact coarse.equivFun.symm.injective (Subtype.val_injective he)
+
+variable {ι : Type*} {I J : ι → Type*} [∀ i, Fintype (I i)] [∀ i, Fintype (J i)]
+  [∀ i, DecidableEq (I i)] [∀ i, DecidableEq (J i)]
+  {S T : ι → Submodule ℝ (SobolevEuclidean d 1 2 Ω)}
+  (fine : ∀ i, Module.Basis (I i) ℝ (S i)) (coarse : ∀ i, Module.Basis (J i) ℝ (T i))
+  (inc : ∀ i, T i ≤ S i)
+  (traceD : H₁[Ω] →L[ℝ] Lp ℝ 2 σD) (traceN : H₁[Ω] →L[ℝ] Lp ℝ 2 σN)
+  (h : ι → ℝ) (hh : ∀ i, 0 < h i)
+  {c C₁ CΩ : ℝ} (hc : 0 < c) (hC₁ : 0 ≤ C₁) (hCΩ : 0 < CΩ)
+  (hA : ∀ i, (poissonStiffness (fine i)).PosDef)
+  (hreg : ∀ f : poissonL2 Ω, ∃ u : H₂[Ω],
+    isWeakPoissonSolution Ω traceD traceN 0 0 f (poissonH2InEnergy u) ∧ ‖u‖ ≤ CΩ * ‖f‖)
+  (hF : ∀ i, poissonGalerkinGradientEstimate traceD traceN (S i) (h i) C₁)
+  (hC : ∀ i, poissonGalerkinGradientEstimate traceD traceN (T i) (2 * h i) C₁)
+
+local notation "A" => (fun i => poissonStiffness (fine i))
+local notation "P" => (fun i => poissonBasisProlongation (coarse i) (fine i)
+  (Submodule.inclusion (inc i)))
+
+include hh hc hC₁ hCΩ hA hreg hF hC
+
+/-- The argument common to (2.54) and (2.58). The fine discrete source realizes
+every fine load vector. The coarse system restricts the same source, so the
+two gradient estimates compare to one homogeneous continuous solution. -/
+theorem poissonNestedApproximation_of_estimates (scale : ι → ℝ) (hs : ∀ i, 0 < scale i)
+    (hmass : ∀ i (a : I i → ℝ), c * (h i * scale i) ^ 2 *
+      ‖(WithLp.toLp 2 a : EuclideanSpace ℝ (I i))‖ ^ 2 ≤
+        a ⬝ᵥ (poissonMassMatrix (fine i) *ᵥ a)) :
+    poissonApproximationProperty A P scale (3 * C₁ * CΩ / Real.sqrt c) := by
+  intro i y
+  let r := WithLp.ofLp y
+  let a := (poissonMassMatrix (fine i))⁻¹ *ᵥ r
+  let f : poissonL2 Ω := poissonVolumeValue (∑ j, a j • (fine i j : H₁[Ω]))
+  have hmUnit := (isUnit_iff_isUnit_det _).1 (poissonMassMatrix_posDef (fine i)).isUnit
+  have hmVec : poissonMassMatrix (fine i) *ᵥ a = r := by
+    dsimp only [a]
+    rw [mulVec_mulVec, mul_nonsing_inv _ hmUnit, one_mulVec]
+  have hload : (fun j => Elliptic.load Ω f (fine i j)) = r := by
+    change (fun j => inner ℝ f (poissonVolumeValue (fine i j : H₁[Ω]))) = r
+    exact (poissonMassLoad_eq (fine i) a).trans hmVec
+  let prolong := poissonBasisProlongation (coarse i) (fine i) (Submodule.inclusion (inc i))
+  have hloadC : prolongᵀ *ᵥ r = fun j => Elliptic.load Ω f (coarse i j) := by
+    rw [← hload]
+    exact poissonBasisProlongation_transpose_load (coarse i) (fine i)
+      (Submodule.inclusion (inc i)) ((Elliptic.load Ω f).toLinearMap.comp (S i).subtype)
+  let uf := poissonGalerkinFromLoad (fine i) r
+  let uc := poissonGalerkinFromLoad (coarse i) (prolongᵀ *ᵥ r)
+  have hf : isPoissonGalerkinSolution (S i) 0 (poissonLoad traceN f 0) uf := by
+    change isPoissonGalerkinSolution (S i) 0 _ (poissonGalerkinFromLoad (fine i) r)
+    rw [poissonLoad_zeroNatural, ← hload]
+    exact poissonGalerkinFromLoad_isSolution (fine i) (hA i) f
+  have hcSol : isPoissonGalerkinSolution (T i) 0 (poissonLoad traceN f 0) uc := by
+    change isPoissonGalerkinSolution (T i) 0 _
+      (poissonGalerkinFromLoad (coarse i) (prolongᵀ *ᵥ r))
+    rw [poissonLoad_zeroNatural, hloadC]
+    exact poissonGalerkinFromLoad_isSolution (coarse i)
+      (poissonNestedStiffness_posDef (fine i) (coarse i) (inc i) (hA i)) f
+  obtain ⟨u, hu, huBound⟩ := hreg f
+  have hgrad : gradNorm (uf - uc) ≤ (3 * C₁ * CΩ) * (h i * ‖f‖) := calc
+    _ = gradNorm ((uf - poissonH2InEnergy u) + (poissonH2InEnergy u - uc)) := by
+      congr 1
+      abel
+    _ ≤ gradNorm (uf - poissonH2InEnergy u) + gradNorm (poissonH2InEnergy u - uc) :=
+      gradNorm_add_le _ _
+    _ ≤ C₁ * h i * ‖u‖ + C₁ * (2 * h i) * ‖u‖ := by
+      rw [poissonGradNorm_sub_rev uf]
+      exact add_le_add (hF i f u uf hu hf) (hC i f u uc hu hcSol)
+    _ = (3 * C₁ * h i) * ‖u‖ := by ring
+    _ ≤ (3 * C₁ * h i) * (CΩ * ‖f‖) :=
+      mul_le_mul_of_nonneg_left huBound
+        (mul_nonneg (mul_nonneg (by norm_num) hC₁) (hh i).le)
+    _ = _ := by ring
+  have hvol := poissonMass_to_load (fine i) hc (mul_pos (hh i) (hs i)) (hmass i) a
+  dsimp only at hvol
+  rw [poissonMassLoad_eq, hmVec, WithLp.toLp_ofLp] at hvol
+  have hscaled : h i * ‖f‖ ≤ (‖y‖ / Real.sqrt c) / scale i := by
+    apply (le_div_iff₀ (hs i)).2
+    calc
+      _ = (h i * scale i) * ‖f‖ := by ring
+      _ ≤ _ := hvol
+  have hdef := poissonTwoGridDefect_gradNorm (fine i) (coarse i) (inc i) r
+  change energyNorm (L (poissonStiffness (fine i)))
+    (L ((poissonStiffness (fine i))⁻¹ - poissonCoarseResponse (poissonStiffness (fine i))
+      prolong) y) = gradNorm (uf - uc) at hdef
+  rw [hdef]
+  calc
+    _ ≤ (3 * C₁ * CΩ) * (h i * ‖f‖) := hgrad
+    _ ≤ (3 * C₁ * CΩ) * ((‖y‖ / Real.sqrt c) / scale i) :=
+      mul_le_mul_of_nonneg_left hscaled
+        (mul_nonneg (mul_nonneg (by norm_num) hC₁) hCΩ.le)
+    _ = _ := by ring
+
+/-- **Theorem 2.9** of [elman2014finite]. In two dimensions the nested
+gradient estimates and quadratic lower mass bound give a uniform
+approximation constant $3C_1 C_Ω/\sqrt c$. -/
+theorem theorem_2_9
+    (hd : d = 2)
+    (hmass : ∀ i (a : I i → ℝ), c * (h i) ^ 2 *
+      ‖(WithLp.toLp 2 a : EuclideanSpace ℝ (I i))‖ ^ 2 ≤
+        a ⬝ᵥ (poissonMassMatrix (fine i) *ᵥ a)) :
+    poissonApproximationProperty A P (fun _ => 1) (3 * C₁ * CΩ / Real.sqrt c) := by
+  subst d
+  apply poissonNestedApproximation_of_estimates fine coarse inc traceD traceN h hh
+    hc hC₁ hCΩ hA hreg hF hC (fun _ => 1) (fun _ => zero_lt_one)
+  simpa only [mul_one] using hmass
+
+/-- **Equation (2.58)** of [elman2014finite]. With the cubic lower mass
+bound and the two global gradient estimates in three dimensions, the
+inverse-defect bound carries the factor $h^{-1/2}$. -/
+theorem poissonApproximationProperty_threeDimensional
+    (hd : d = 3)
+    (hmass : ∀ i (a : I i → ℝ), c * (h i) ^ 3 *
+      ‖(WithLp.toLp 2 a : EuclideanSpace ℝ (I i))‖ ^ 2 ≤
+        a ⬝ᵥ (poissonMassMatrix (fine i) *ᵥ a)) :
+    poissonApproximationProperty A P (fun i => Real.sqrt (h i))
+      (3 * C₁ * CΩ / Real.sqrt c) := by
+  subst d
+  apply poissonNestedApproximation_of_estimates fine coarse inc traceD traceN h hh
+    hc hC₁ hCΩ hA hreg hF hC _ (fun i => Real.sqrt_pos.mpr (hh i))
+  intro i a
+  have he : (h i * Real.sqrt (h i)) ^ 2 = (h i) ^ 3 := by
+    rw [mul_pow, Real.sq_sqrt (hh i).le]
+    ring
+  simpa only [he] using hmass i a
+
+end NestedApproximation
+
+section NestedP1
+
+open Chapter01 MeasureTheory SobolevMultiIndex TopologicalSpace
+
+local notation "L" => Matrix.toEuclideanLin
+local notation "H₁[" Ω "]" => SobolevEuclidean _ 1 2 Ω
+
+/-- A planar conforming triangulation with a selected union of closed
+Dirichlet boundary edges. -/
+structure PoissonP1MeshData (Ω : Opens (FlowSpace 2)) where
+  /-- The conforming planar triangulation. -/
+  mesh : Triangulation Ω
+  /-- Interior edges have the neighborhood property used to build the trace. -/
+  interiorEdges : mesh.InteriorEdgesSubset
+  /-- The edges on which the homogeneous Dirichlet data are prescribed. -/
+  essentialEdges : Finset (mesh.elems × Fin 3)
+  /-- Every designated edge is a boundary edge. -/
+  boundaryEdges : ∀ e ∈ essentialEdges, mesh.IsBoundaryEdge e.1 e.2
+
+variable {Ω : Opens (FlowSpace 2)}
+
+/-- The physical conforming P₁ subspace with zero values at the essential nodes. -/
+noncomputable abbrev PoissonP1MeshData.free (D : PoissonP1MeshData Ω) : Submodule ℝ H₁[Ω] :=
+  (triangleFreeNodalSpace (conformingTriangleP1 D.mesh)
+    (poissonP1EssentialEdges D.mesh D.essentialEdges)).map (D.mesh.polySpace 2 1).subtype
+
+/-- The trace on the selected union of Dirichlet edges. -/
+noncomputable abbrev PoissonP1MeshData.traceD (D : PoissonP1MeshData Ω) :=
+  poissonBoundaryTrace (D.mesh.traceFamily D.interiorEdges)
+    (poissonP1EssentialEdges D.mesh D.essentialEdges)
+
+/-- The homogeneous-edge Chapter 1 estimate supplies the single-grid
+gradient estimate with any upper bound on the mesh size. Equality of trace
+kernels expresses that the meshes discretize the same essential condition. -/
+theorem poissonP1_galerkinGradientEstimate :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ {Ω : Opens (FlowSpace 2)}
+      (D : PoissonP1MeshData Ω) (_hExt : IsSobolevExtensionDomainAll 2 Ω)
+      {σD σN : Measure (FlowSpace 2)}
+      (traceD : H₁[Ω] →L[ℝ] Lp ℝ 2 σD) (traceN : H₁[Ω] →L[ℝ] Lp ℝ 2 σN),
+      D.traceD.ker = traceD.ker →
+      ∀ {θ h : ℝ}, 0 < θ → θ ≤ Real.pi / 3 → 0 ≤ h → D.mesh.meshSize ≤ h →
+      (∀ e : D.mesh.elems, θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex D.mesh e)) →
+      poissonGalerkinGradientEstimate traceD traceN D.free h (K / Real.sin θ) := by
+  obtain ⟨K, hK, hrate⟩ := theorem_1_10_homogeneous_edges
+  refine ⟨K, hK, fun {Ω} D hExt {σD σN} traceD traceN hker {θ h} hθ hθ' hh hsize
+    hAngle f u uh hu hhSol => ?_⟩
+  have hp := hrate D.mesh hExt D.interiorEdges D.essentialEdges D.boundaryEdges
+    u θ hθ hθ' hAngle traceN (poissonWeakSolution_zero_traceKer hker hu) hhSol
+  have hHess : Real.sqrt (poissonHessianSq u) ≤ ‖u‖ := by
+    apply (sq_le_sq₀ (Real.sqrt_nonneg _) (norm_nonneg _)).1
+    have hn : 0 ≤ poissonHessianSq u := Finset.sum_nonneg fun _ _ => sq_nonneg _
+    rw [Real.sq_sqrt hn, definition_1_8]
+    exact le_add_of_nonneg_left (sq_nonneg _)
+  have hSin : 0 ≤ K / Real.sin θ :=
+    div_nonneg hK (Real.sin_pos_of_pos_of_lt_pi hθ (hθ'.trans_lt (by linarith [Real.pi_pos]))).le
+  calc
+    _ ≤ K / Real.sin θ * D.mesh.meshSize * Real.sqrt (poissonHessianSq u) := hp
+    _ ≤ K / Real.sin θ * h * Real.sqrt (poissonHessianSq u) :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hsize hSin) (Real.sqrt_nonneg _)
+    _ ≤ _ := mul_le_mul_of_nonneg_left hHess (mul_nonneg hSin hh)
+
+/-- **Theorem 2.9** on conforming nested P₁ meshes. The homogeneous-side
+conditions and common angle bound allow Theorem 1.10 on both meshes.
+The supplied fine basis must have positive definite stiffness and a uniform
+lower mass comparison. The coarse mesh size is at most twice the fine scale. -/
+theorem theorem_2_9_p1 {ι : Type*} {I J : ι → Type*}
+    [∀ i, Fintype (I i)] [∀ i, Fintype (J i)]
+    [∀ i, DecidableEq (I i)] [∀ i, DecidableEq (J i)]
+    {σD σN : Measure (FlowSpace 2)}
+    (traceD : H₁[Ω] →L[ℝ] Lp ℝ 2 σD) (traceN : H₁[Ω] →L[ℝ] Lp ℝ 2 σN)
+    (hExt : IsSobolevExtensionDomainAll 2 Ω)
+    (F C : ι → PoissonP1MeshData Ω)
+    (fine : ∀ i, Module.Basis (I i) ℝ (F i).free)
+    (coarse : ∀ i, Module.Basis (J i) ℝ (C i).free)
+    (inc : ∀ i, (C i).free ≤ (F i).free)
+    (hTraceF : ∀ i, (F i).traceD.ker = traceD.ker)
+    (hTraceC : ∀ i, (C i).traceD.ker = traceD.ker)
+    (h : ι → ℝ) (hh : ∀ i, 0 < h i)
+    (hSizeF : ∀ i, (F i).mesh.meshSize ≤ h i) (hSizeC : ∀ i, (C i).mesh.meshSize ≤ 2 * h i)
+    {θ c : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 3) (hc : 0 < c)
+    (hAngleF : ∀ i (e : (F i).mesh.elems),
+      θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex (F i).mesh e))
+    (hAngleC : ∀ i (e : (C i).mesh.elems),
+      θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex (C i).mesh e))
+    (hA : ∀ i, (poissonStiffness (fine i)).PosDef)
+    (hmass : ∀ i (a : I i → ℝ), c * (h i) ^ 2 *
+      ‖(WithLp.toLp 2 a : EuclideanSpace ℝ (I i))‖ ^ 2 ≤
+        a ⬝ᵥ (poissonMassMatrix (fine i) *ᵥ a))
+    (hreg : definition_1_9 traceD traceN) :
+    ∃ K : ℝ, 0 ≤ K ∧
+      poissonApproximationProperty (fun i => poissonStiffness (fine i))
+        (fun i => poissonBasisProlongation (coarse i) (fine i) (Submodule.inclusion (inc i)))
+        (fun _ => 1) K := by
+  obtain ⟨K, hK, hrate⟩ := poissonP1_galerkinGradientEstimate
+  obtain ⟨CΩ, hCΩ, hreg'⟩ := hreg
+  have hSin : 0 ≤ K / Real.sin θ :=
+    div_nonneg hK (Real.sin_pos_of_pos_of_lt_pi hθ (hθ'.trans_lt (by linarith [Real.pi_pos]))).le
+  refine ⟨3 * (K / Real.sin θ) * CΩ / Real.sqrt c,
+    div_nonneg (mul_nonneg (mul_nonneg (by norm_num) hSin) hCΩ.le) (Real.sqrt_nonneg _), ?_⟩
+  exact theorem_2_9 fine coarse inc traceD traceN h hh hc hSin hCΩ hA hreg'
+    (fun i => hrate (F i) hExt traceD traceN (hTraceF i) hθ hθ' (hh i).le (hSizeF i) (hAngleF i))
+    (fun i => hrate (C i) hExt traceD traceN (hTraceC i) hθ hθ'
+      (mul_nonneg (by norm_num) (hh i).le) (hSizeC i) (hAngleC i)) rfl hmass
+
+end NestedP1
+
+
+
 /-! ### Uniform scalar Jacobi estimates -/
 
 section UniformScalarJacobi
