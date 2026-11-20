@@ -79,49 +79,63 @@ source = 'elman2014finite, Definition 1.9'
 
 [[node]]
 id = 'lemma_1_11'
-kind = 'theorem'
-desc = 'For a nondegenerate triangle T with longest edge h_T and reference pullback ū, the squared P₁ interpolation gradient error on T is at most 2h_T²/area(T) times its squared reference gradient error. Match nodal interpolants by the affine change of variables.'
 source = 'elman2014finite, Lemma 1.11, (1.70)'
 
 [[node]]
 id = 'lemma_1_12'
 kind = 'theorem'
-desc = 'For H² data on the reference triangle, ‖∇(ū−I₁ū)‖≤C‖D²(ū−I₁ū)‖=C‖D²ū‖. Use bounded nodal evaluations and Bramble–Hilbert with affine reproduction.'
+desc = 'For H² data on the reference triangle, ‖∇(ū−I₁ū)‖≤C‖D²(ū−I₁ū)‖=C‖D²ū‖. The tensor Bramble–Hilbert bound and invariance of the weak Hessian under subtracting the interpolant are proved. Transfer the bound to the book’s mixed-once top multi-index seminorm.'
 source = 'elman2014finite, Lemma 1.12, (1.71)'
 deps = ["definition_1_8"]
 
 [[node]]
 id = 'lemma_1_13'
 kind = 'theorem'
-desc = 'For the affine pullback of H² data, ‖D²ū‖²_ref≤18h_T⁴/area(T) ‖D²u‖²_T in the book’s seminorm convention.'
+desc = 'For the affine pullback of H² data, ‖D²ū‖²_ref≤18h_T⁴/area(T) ‖D²u‖²_T in the book’s seminorm convention, with the mixed derivative counted once. The tensor operator seminorm bound with factor 2h_T⁴/area(T) is proved.'
 source = 'elman2014finite, Lemma 1.13, (1.72)–(1.73)'
 deps = ["definition_1_8"]
 
 [[node]]
 id = 'proposition_1_14'
-kind = 'theorem'
-desc = 'For a nondegenerate triangle of longest edge h_T and smallest angle θ_T, h_T² sin θ_T/4≤area(T)≤h_T² sin θ_T/2.'
 source = 'elman2014finite, Proposition 1.14, (1.74)'
 
 [[node]]
 id = 'definition_1_15'
-kind = 'definition'
-desc = 'Triangular grids are shape regular if one θ_*>0 bounds below every smallest interior angle in the family.'
 source = 'elman2014finite, Definition 1.15'
+
+[[node]]
+id = 'poissonTriangle_affine_norm_bounds'
+source = 'elman2014finite, §1.5.1, (1.69)–(1.73), affine triangle norm bounds'
+
+[[node]]
+id = 'lemma_1_12_tensor'
+source = 'elman2014finite, Lemma 1.12, (1.71), tensor seminorm inequality'
+
+[[node]]
+id = 'lemma_1_13_tensor'
+source = 'elman2014finite, Lemma 1.13, (1.72)–(1.73), tensor seminorm estimate'
+
+[[node]]
+id = 'poissonReferenceP1_hessian'
+source = 'elman2014finite, Lemma 1.12, invariance of the weak Hessian in (1.71)'
+
+[[node]]
+id = 'poissonTriangle_localInterpolation_tensor'
+source = 'elman2014finite, §1.5.1, (1.70)–(1.74), local interpolation rate'
 
 [[node]]
 id = 'theorem_1_10'
 kind = 'theorem'
-desc = 'For H² exact solution, conforming P₁ triangles with minimum angle θ_* and boundary interpolation in S_Eʰ, ‖∇(u−u_h)‖≤C(θ_*) h‖D²u‖. H² regularity makes the rate uniform in the data.'
+desc = 'For H² exact solution, conforming P₁ triangles with minimum angle θ_* and boundary interpolation in S_Eʰ, ‖∇(u−u_h)‖≤C(θ_*) h‖D²u‖. The local tensor interpolation rate is proved. Assemble the mesh estimate with an H² continuous representative and identify the global P₁ interpolant with an admissible trace-preserving trial function. H² regularity makes the rate uniform in the data.'
 source = 'elman2014finite, Theorem 1.10, (1.67)'
 deps = ["theorem_1_3", "lemma_1_11", "lemma_1_12", "lemma_1_13", "proposition_1_14", "definition_1_15"]
 
 [[node]]
 id = 'proposition_1_16'
 kind = 'theorem'
-desc = 'For H² data and the nodal P₁ interpolant on the conforming triangle mesh, ‖u−I₁u‖²≤C Σ_T h_T⁴‖D²u‖²_T, under the standing angle hypothesis.'
+desc = 'For H² data and the nodal P₁ interpolant on the conforming triangle mesh, ‖u−I₁u‖²≤C Σ_T h_T⁴‖D²u‖²_T, using the conforming assembly and the continuous representative for the nodal values.'
 source = 'elman2014finite, Proposition 1.16, Problem 1.24'
-deps = ["lemma_1_12", "definition_1_15"]
+deps = ["lemma_1_12"]
 
 [[node]]
 id = 'proposition_1_17'
@@ -249,3 +263,8 @@ source = 'elman2014finite, Lemma 1.2, counterexample to the stated mixed constan
 [[node]]
 id = 'poissonMixedLogCutoff_eq_one_on_interiorBall'
 source = 'elman2014finite, Lemma 1.2, counterexample to the stated mixed constant'
+
+
+[[node]]
+id = 'referenceTriangle_H2_exists_continuous_representative'
+source = 'elman2014finite, §1.5.1, nodal H² data in Lemmas 1.11–1.12'
