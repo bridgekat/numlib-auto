@@ -214,6 +214,7 @@ import NumlibSurface.ElmanSilvesterWathen.Introduction
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.FongSaunders
 import NumlibSurface.FongSaunders.Section01
 import NumlibSurface.FongSaunders.Section02
