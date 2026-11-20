@@ -92,7 +92,9 @@ gives the saddle matrix, identifies the discrete pressure kernel, proves the ess
 condition, and analyzes the four-cell checkerboard mode and its stabilization. The mixed forms
 also give element assembly and affine triangle quadrature for the divergence and pressure mass.
 Discrete coercivity and inf–sup yield B-stability, solvability, and quasi-optimal approximation.
-The Schur analysis connects the weighted inf–sup quotient to the pressure Rayleigh quotient.
+The Schur analysis connects the weighted inf–sup and Rayleigh quotients, identifies
+the coupling spectrum with the signed singular values of the whitened divergence,
+and bounds the effective Schur condition number on the positive spectrum.
 Chapter 4 gives the Uzawa pressure iteration, the weighted MINRES recurrence
 and residual optimality through termination, the natural Stokes error norm,
 and spectra of the ideal Schur and pressure-mass preconditioned systems. For enclosed

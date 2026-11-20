@@ -14,17 +14,14 @@ source = 'elman2014finite, §3.5, (3.155)'
 
 [[node]]
 id = 'stokesComponentStiffness'
-kind = 'theorem'
-desc = 'Prove the componentwise block diagonal representation in the component basis and recover the scalar stiffness block.'
 source = 'elman2014finite, §3.5, (3.154), (3.156)'
-deps = ["stokesMatrixForms"]
 
 [[node]]
 id = 'theorem_3_21'
 kind = 'theorem'
-desc = 'For a fixed nonempty coercive velocity space on planar shape-regular quasi-uniform meshes and componentwise P₁,P₂,Q₁,Q₂, c h²≤VᵀAV/‖V‖₂²≤C for nonzero V, with h-independent c,C. Apply the scalar Chapter 1 result per component.'
+desc = 'For a fixed nonempty coercive velocity space on planar shape-regular quasi-uniform meshes and componentwise P₁,P₂,Q₁,Q₂, establish the scalar h-uniform coefficient bounds and identify the physical trial basis. The checked componentwise assembly and scalar-to-vector transfer preserve the constants.'
 source = 'elman2014finite, Theorem 3.21, (3.157)'
-deps = ["stokesMatrixForms"]
+deps = ["stokesComponentStiffness", "stokesComponentStiffness_scaling"]
 
 [[node]]
 id = 'stokesWeightedSingularValues'
@@ -48,23 +45,18 @@ source = 'elman2014finite, §3.5, (3.160)–(3.164), (3.188)'
 
 [[node]]
 id = 'stokesWhitenedSingularValues'
-kind = 'theorem'
-desc = 'Identify the positive weighted coupling eigenvalues with the ordinary singular values of the whitened matrix Q^(-1/2)BA^(-1/2), including multiplicities. On the full pressure gauge, under a nonempty positive spectrum, show that the smallest positive Schur eigenvalue equals the square of the optimal inf-sup constant.'
 source = 'elman2014finite, §3.5, (3.158)–(3.163)'
-deps = ["stokesWeightedSingularValues", "stokesInfSup_iff_schurLowerBound"]
 
 [[node]]
 id = 'stokesDivergenceEnergyBounds'
-kind = 'theorem'
-desc = 'On full zero trace, integration by parts yields ‖∇v‖²=‖div v‖²+‖curl v‖². In mixed planar conditions use pointwise ‖div v‖²≤2‖∇v‖² in L². Combine with Cauchy–Schwarz.'
 source = 'elman2014finite, §3.5.1, (3.166)–(3.168)'
 
 [[node]]
 id = 'theorem_3_22'
 kind = 'theorem'
-desc = 'For full Dirichlet and a uniformly stable mixed pair on a planar shape-regular quasi-uniform mesh with pressure mass scaling, γ²≤PᵀSP/(PᵀQP)≤1 for nonzero P with Q-mean zero, with constants as the full Schur kernel. The effective Euclidean condition number of S is at most C/(cγ²) when c h²I≤Q≤C h²I. The printed P≠1 must be replaced by gauge fixing or a quotient denominator.'
+desc = 'On the particular shape-regular quasi-uniform Dirichlet mesh family, identify the homogeneous trace space with componentwise H¹₀, represent the physical constants in the pressure basis, prove the constant vector is annihilated by the coupling, and supply uniform inf–sup on the resulting gauge and pressure mass scaling. The assembled Dirichlet Schur interval and effective Euclidean ratio are proved under the corresponding assumptions.'
 source = 'elman2014finite, Theorem 3.22, (3.164)–(3.168)'
-deps = ["stokesWeightedSingularValues", "stokesDivergenceEnergyBounds"]
+deps = ["stokesMatrixForms_schurRayleigh_dirichlet", "stokesSchur_effectiveCondition_le", "stokesPressureSchur_kernel_eq_line"]
 
 [[node]]
 id = 'remark_3_23'
@@ -76,9 +68,9 @@ deps = ["theorem_3_22"]
 [[node]]
 id = 'proposition_3_24'
 kind = 'theorem'
-desc = 'For positive-measure Γ_N, a coercive velocity space and uniformly stable mixed approximation in 2D, γ_N²≤PᵀSP/(PᵀQP)≤2 for every nonzero P, with uniform γ_N>0. Here the pressure test space includes constants.'
+desc = 'For positive-measure Γ_N and the stated planar mesh family, establish coercivity and a uniform inf–sup lower bound on the full pressure space, including constants. The assembled upper constant 2 is proved for all planar conforming Galerkin pairs with positive velocity stiffness.'
 source = 'elman2014finite, Proposition 3.24, (3.169)'
-deps = ["stokesWeightedSingularValues", "stokesDivergenceEnergyBounds"]
+deps = ["stokesMatrixForms_schur_upper_planar", "stokesInfSup_iff_schurLowerBound"]
 
 [[node]]
 id = 'stokesPressurePoissonMatrices'
@@ -180,3 +172,67 @@ kind = 'theorem'
 desc = 'Define hp-uniform stability as a positive discrete velocity–pressure inf-sup bound independent of both cell size and polynomial degree. Plan the cited Q_k–P_{−(k−1)} result for k≥2 on the mesh classes for which the cited supporting result holds, using discontinuous total-degree pressure and a fixed pressure gauge.'
 source = 'elman2014finite, Chapter 3 discussion following §3.5'
 deps = ["continuousStokesInfSup"]
+
+[[node]]
+id = 'stokesComponentStiffness_scaling'
+source = 'elman2014finite, Theorem 3.21, (3.157), scalar-to-vector transfer'
+
+[[node]]
+id = 'stokesWhitenedDivergence'
+source = 'elman2014finite, §3.5, (3.158), inverse-square-root divergence whitening'
+
+[[node]]
+id = 'stokesCoupling_whitened'
+source = 'elman2014finite, §3.5, (3.158), congruence to the Hermitian dilation'
+
+[[node]]
+id = 'stokesWeightedPencil_roots'
+source = 'elman2014finite, §3.5, (3.158), algebraic multiplicity'
+
+[[node]]
+id = 'stokesWeightedEigenvalue_signs'
+source = 'elman2014finite, §3.5, (3.158)–(3.160), positive, negative and zero modes'
+
+[[node]]
+id = 'stokesWeightedEigenvector_energy_eq'
+source = 'elman2014finite, §3.5, (3.159)'
+
+[[node]]
+id = 'stokesPressureSchur_whitened'
+source = 'elman2014finite, §3.5, (3.160), ordinary pressure Gram matrix'
+
+[[node]]
+id = 'stokesSchurGauge_leastPositive'
+source = 'elman2014finite, §3.5, (3.162), gauge-fixed Rayleigh minimum'
+
+[[node]]
+id = 'stokesSchurGauge_optimalInfSup'
+source = 'elman2014finite, §3.5, (3.161)–(3.162), optimal inf–sup'
+
+[[node]]
+id = 'stokesVelocitySchur_leastPositive'
+source = 'elman2014finite, §3.5, (3.163), velocity Rayleigh minimum'
+
+[[node]]
+id = 'stokesDirichlet_divergence_curl'
+source = 'elman2014finite, §3.5.1, (3.167)–(3.168)'
+
+[[node]]
+id = 'stokesMatrixForms_schurRayleigh_dirichlet'
+source = 'elman2014finite, Theorem 3.22, (3.164), assembled Dirichlet Schur interval'
+
+[[node]]
+id = 'stokesSchur_effectiveCondition_le'
+source = 'elman2014finite, Theorem 3.22, (3.165), Euclidean condition bound from mass scaling'
+
+[[node]]
+id = 'stokesPressureSchur_kernel_eq_line'
+source = 'elman2014finite, Theorem 3.22, algebraic constant-mode kernel from discrete inf–sup'
+
+[[node]]
+id = 'stokesMatrixForms_schur_upper_planar'
+source = 'elman2014finite, Proposition 3.24, (3.169), assembled planar upper bound'
+
+[[node]]
+id = 'stokesVelocitySchur_mulVec_eq_zero_iff'
+source = 'elman2014finite, Eq. (3.163), velocity gauge'
