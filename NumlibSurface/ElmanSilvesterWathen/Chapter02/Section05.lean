@@ -69,6 +69,10 @@ and inverse-defect formulas [elman2014finite].
   bound over high-frequency square-stencil modes is $1/3$, at damping denominator $3$.
 * Equation (2.55), `ElmanSilvesterWathen.Chapter02.q1_squareJacobi_spectrum`: scalar Jacobi
   on the square $Q_1$ tensor stencil acts on each sine mode by the stated cosine factor.
+* Equations (1.123)–(1.124) and Problem 1.37,
+  `ElmanSilvesterWathen.Chapter02.uniformSquareQ1Spectrum`: the assembled interior
+  stiffness and the Jacobi smoother have complete orthogonal tensor sine bases.
+  The stiffness extrema are attained at the frequencies stated in §1.6.
 * Section 2.5.3, `ElmanSilvesterWathen.Chapter02.amgCoarsening_partition`: the first pass
   terminates with a disjoint coarse/fine partition.
 
@@ -98,9 +102,9 @@ and inverse-defect formulas [elman2014finite].
   the remaining geometric mass bounds, the instantiation of the W- and V-cycle
   estimates on concrete hierarchies, and the full multigrid work and accuracy
   estimates also remain open.
-* Identification of the square stencil with the assembled matrix and completeness
-  of its sine modes, the Neumann transfer kernel in (2.50), and the three-dimensional
-  stencil are pending.
+* The geometric realization of the uniform square nodal basis and the
+  condition-number expansion in (1.125) remain open, as do the Neumann transfer
+  kernel in (2.50) and the three-dimensional stencil.
 * AMG coverage repair, automatic multilevel construction with a stopping policy, and
   convergence estimates for algebraically smooth error are pending.
 -/
@@ -394,6 +398,8 @@ end UniformTransfer
 
 section SquareStencil
 
+open scoped InnerProductSpace
+
 /-- The uniform square $Q_1$ Poisson stiffness stencil with $n$ interior nodes in each
 direction. It is the sum of the one-dimensional stiffness–mass and mass–stiffness tensors,
 with the mesh factors canceled. -/
@@ -600,6 +606,469 @@ theorem proposition_2_12 :
     linarith
 
 end SquareSharpness
+
+private theorem linearIndependent_of_orthogonal_dot {I J : Type*} [Fintype J]
+    (v : I → J → ℝ) (hne : ∀ i, v i ≠ 0)
+    (hortho : Pairwise fun i j => v i ⬝ᵥ v j = 0) : LinearIndependent ℝ v := by
+  let e := WithLp.linearEquiv 2 ℝ (J → ℝ)
+  have h : LinearIndependent ℝ (fun i => e.symm (v i)) := by
+    apply linearIndependent_of_ne_zero_of_inner_eq_zero (𝕜 := ℝ)
+    · intro i hi
+      apply hne i
+      simpa using congrArg e hi
+    · intro i j hij
+      rw [EuclideanSpace.inner_eq_star_dotProduct]
+      simpa [e] using hortho hij.symm
+  have hm := h.map' e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)
+  change LinearIndependent ℝ (e ∘ fun i => e.symm (v i)) at hm
+  rwa [show (e ∘ fun i => e.symm (v i)) = v from funext fun i => e.apply_symm_apply _] at hm
+
+/-- The Dirichlet sine vectors form a basis on the one-dimensional interior grid.
+Their dot products are given by `Matrix.dotProduct_sineVec`. -/
+noncomputable def poissonSineBasis (n : ℕ) : Module.Basis (Fin n) ℝ (Fin n → ℝ) :=
+  basisOfLinearIndependentOfCardEqFinrank' (sineVec n)
+    (linearIndependent_of_orthogonal_dot _ (fun i hi => by
+      have h : (0 : ℝ) = ((n : ℝ) + 1) / 2 := by
+        simpa [hi] using dotProduct_sineVec i i
+      exact (ne_of_lt (by positivity)) h) (fun i j hij => by simp [dotProduct_sineVec, hij]))
+    (Module.finrank_fintype_fun_eq_card ℝ).symm
+
+@[simp]
+theorem poissonSineBasis_apply (n : ℕ) (i : Fin n) : poissonSineBasis n i = sineVec n i :=
+  congrFun (coe_basisOfLinearIndependentOfCardEqFinrank' _ _ _) i
+
+/-- Tensor sine modes on the interior nodes of the square Dirichlet grid. -/
+noncomputable def poissonSquareSineMode (n : ℕ) (k : Fin n × Fin n) : Fin n × Fin n → ℝ :=
+  kroneckerVec (sineVec n k.1) (sineVec n k.2)
+
+/-- The exact dot products of the square-grid modes, including their normalization. -/
+theorem poissonSquareSineMode_dot (n : ℕ) (i j : Fin n × Fin n) :
+    poissonSquareSineMode n i ⬝ᵥ poissonSquareSineMode n j =
+      if i = j then (((n : ℝ) + 1) / 2) ^ 2 else 0 := by
+  rw [poissonSquareSineMode, poissonSquareSineMode, kroneckerVec_dotProduct_kroneckerVec,
+    dotProduct_sineVec, dotProduct_sineVec]
+  simp only [Prod.ext_iff]
+  by_cases h₁ : i.1 = j.1 <;> by_cases h₂ : i.2 = j.2 <;> simp [h₁, h₂, pow_two]
+
+/-- The tensor sine modes form a complete orthogonal basis on a square Dirichlet grid. -/
+noncomputable def poissonSquareSineBasis (n : ℕ) :
+    Module.Basis (Fin n × Fin n) ℝ (Fin n × Fin n → ℝ) :=
+  basisOfLinearIndependentOfCardEqFinrank' (poissonSquareSineMode n)
+    (linearIndependent_of_orthogonal_dot _ (fun i hi => by
+      have h : (0 : ℝ) = (((n : ℝ) + 1) / 2) ^ 2 := by
+        simpa [hi] using poissonSquareSineMode_dot n i i
+      exact (ne_of_lt (by positivity)) h) (fun i j hij => by simp [poissonSquareSineMode_dot, hij]))
+    (Module.finrank_fintype_fun_eq_card ℝ).symm
+
+@[simp]
+theorem poissonSquareSineBasis_apply (n : ℕ) (i : Fin n × Fin n) :
+    poissonSquareSineBasis n i = poissonSquareSineMode n i :=
+  congrFun (coe_basisOfLinearIndependentOfCardEqFinrank' _ _ _) i
+
+/-- **Equation (1.123)** of [elman2014finite]. The stiffness eigenvalue of a square sine mode. -/
+noncomputable def poissonSquareQ1Eigenvalue (n : ℕ) (i : Fin n × Fin n) : ℝ :=
+  (8 - 2 * (poissonSineCos i.1 + poissonSineCos i.2) -
+    4 * poissonSineCos i.1 * poissonSineCos i.2) / 3
+
+private theorem hasEigenvalue_iff_of_eigenbasis {I V : Type*} [AddCommGroup V] [Module ℝ V]
+    (b : Module.Basis I ℝ V) (A : Module.End ℝ V) (ev : I → ℝ)
+    (h : ∀ i, A (b i) = ev i • b i) (μ : ℝ) :
+    A.HasEigenvalue μ ↔ ∃ i, ev i = μ := by
+  constructor
+  · intro hμ
+    obtain ⟨v, hv⟩ := hμ.exists_hasEigenvector
+    have hcoord (i : I) : (b.coord i).comp A = ev i • b.coord i := by
+      classical
+      apply b.ext
+      intro j
+      simp only [LinearMap.comp_apply, h, map_smul, LinearMap.smul_apply, smul_eq_mul,
+        Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply]
+      split_ifs with hij
+      · rw [hij]
+      · simp
+    by_contra hn
+    apply (Module.End.hasEigenvector_iff.mp hv).2
+    apply b.repr.injective
+    ext i
+    have he := DFunLike.congr_fun (hcoord i) v
+    simp only [LinearMap.comp_apply, hv.apply_eq_smul, map_smul, LinearMap.smul_apply,
+      smul_eq_mul, Module.Basis.coord_apply] at he
+    have hz := (mul_eq_zero.mp (show (μ - ev i) * b.repr v i = 0 by
+      rw [sub_mul, sub_eq_zero]; exact he)).resolve_left
+        (sub_ne_zero.mpr (fun hEq => hn ⟨i, hEq.symm⟩))
+    simpa using hz
+  · rintro ⟨i, rfl⟩
+    apply Module.End.hasEigenvalue_of_hasEigenvector (x := b i)
+    exact Module.End.hasEigenvector_iff.mpr
+      ⟨Module.End.mem_eigenspace_iff.mpr (h i), b.ne_zero i⟩
+
+/-- **Equations (1.123)–(1.124)** of [elman2014finite]. The complete square Dirichlet
+stiffness spectrum is indexed by pairs of interior sine frequencies. -/
+theorem poissonSquareQ1_hasEigenvalue_iff (n : ℕ) (μ : ℝ) :
+    Module.End.HasEigenvalue (poissonSquareQ1Stencil n).mulVecLin μ ↔
+      ∃ i : Fin n × Fin n, poissonSquareQ1Eigenvalue n i = μ := by
+  refine hasEigenvalue_iff_of_eigenbasis (poissonSquareSineBasis n) _ _ (fun i => ?_) μ
+  simpa only [poissonSquareSineBasis_apply, Matrix.mulVecLin_apply, poissonSquareSineMode,
+    poissonSquareQ1Eigenvalue] using
+    poissonSquareQ1Stencil_sine n i.1 i.2
+
+/-- **Equation (2.55)** of [elman2014finite]. The tensor sine basis exhausts the
+eigenvalues of scalar Jacobi smoothing on the square Dirichlet stencil. -/
+-- The numerical Jacobi weight has θ ≠ 0. At θ = 0 this shift is the identity.
+theorem poissonSquareJacobi_hasEigenvalue_iff (n : ℕ) (θ μ : ℝ) :
+    Module.End.HasEigenvalue (1 - θ⁻¹ • poissonSquareQ1Stencil n : Matrix _ _ ℝ).mulVecLin μ ↔
+      ∃ i : Fin n × Fin n, 1 - θ⁻¹ * poissonSquareQ1Eigenvalue n i = μ := by
+  refine hasEigenvalue_iff_of_eigenbasis (poissonSquareSineBasis n) _ _ (fun i => ?_) μ
+  simp only [poissonSquareSineBasis_apply, Matrix.mulVecLin_apply, sub_mulVec, one_mulVec,
+    smul_mulVec]
+  change poissonSquareSineMode n i - θ⁻¹ •
+    (poissonSquareQ1Stencil n *ᵥ poissonSquareSineMode n i) = _
+  have he : poissonSquareQ1Stencil n *ᵥ poissonSquareSineMode n i =
+      poissonSquareQ1Eigenvalue n i • poissonSquareSineMode n i :=
+    poissonSquareQ1Stencil_sine n i.1 i.2
+  rw [he, smul_smul, sub_smul, one_smul]
+private noncomputable def poissonSquareSymbol (x y : ℝ) : ℝ := (8 - 2 * (x + y) - 4 * x * y) / 3
+
+private theorem affine_mem_Icc_of_endpoints {l r x a b L U : ℝ}
+    (hx : x ∈ Set.Icc l r) (hl : a * l + b ∈ Set.Icc L U) (hr : a * r + b ∈ Set.Icc L U) :
+    a * x + b ∈ Set.Icc L U := by
+  rcases le_or_gt 0 a with ha | ha
+  · exact ⟨hl.1.trans (add_le_add (mul_le_mul_of_nonneg_left hx.1 ha) (le_refl b)),
+      (add_le_add (mul_le_mul_of_nonneg_left hx.2 ha) (le_refl b)).trans hr.2⟩
+  · exact ⟨hr.1.trans (add_le_add (mul_le_mul_of_nonpos_left hx.2 ha.le) (le_refl b)),
+      (add_le_add (mul_le_mul_of_nonpos_left hx.1 ha.le) (le_refl b)).trans hl.2⟩
+
+private theorem square_symbol_mem_Icc {a x y : ℝ} (ha : 0 ≤ a) (ha' : a = 0 ∨ 1 / 2 ≤ a)
+    (hx : x ∈ Set.Icc (-a) a) (hy : y ∈ Set.Icc (-a) a) :
+    poissonSquareSymbol x y ∈ Set.Icc (poissonSquareSymbol a a) (poissonSquareSymbol a (-a)) := by
+  let L := poissonSquareSymbol a a
+  let U := poissonSquareSymbol a (-a)
+  have hLU : L ≤ U := by
+    dsimp [L, U, poissonSquareSymbol]
+    nlinarith [sq_nonneg a]
+  have hcorner : poissonSquareSymbol (-a) (-a) ∈ Set.Icc L U := by
+    constructor
+    · dsimp [L, poissonSquareSymbol]
+      nlinarith
+    · dsimp [U, poissonSquareSymbol]
+      rcases ha' with rfl | h
+      · norm_num
+      · nlinarith [mul_nonneg ha (sub_nonneg.mpr (show 1 ≤ 2 * a by linarith))]
+  have hswap : poissonSquareSymbol (-a) a = U := by dsimp [U, poissonSquareSymbol]; ring
+  have hone (t : ℝ) (ht₁ : poissonSquareSymbol t (-a) ∈ Set.Icc L U)
+      (ht₂ : poissonSquareSymbol t a ∈ Set.Icc L U) :
+      poissonSquareSymbol t y ∈ Set.Icc L U := by
+    have he (s : ℝ) : poissonSquareSymbol t s = ((-2 - 4 * t) / 3) * s + (8 - 2 * t) / 3 := by
+      unfold poissonSquareSymbol
+      ring
+    rw [he] at ht₁ ht₂ ⊢
+    exact affine_mem_Icc_of_endpoints hy ht₁ ht₂
+  have hminus := hone (-a) hcorner (by rw [hswap]; exact ⟨hLU, le_rfl⟩)
+  have hplus := hone a ⟨hLU, le_rfl⟩ ⟨le_rfl, hLU⟩
+  have he (s : ℝ) : poissonSquareSymbol s y = ((-2 - 4 * y) / 3) * s + (8 - 2 * y) / 3 := by
+    unfold poissonSquareSymbol
+    ring
+  rw [he] at hminus hplus ⊢
+  exact affine_mem_Icc_of_endpoints hx hminus hplus
+
+private theorem poissonSineCos_antitone (n : ℕ) : Antitone (@poissonSineCos n) := by
+  intro i j hij
+  apply Real.strictAntiOn_cos.antitoneOn
+  · exact ⟨(angle_pos n i).le, (angle_lt_pi n i).le⟩
+  · exact ⟨(angle_pos n j).le, (angle_lt_pi n j).le⟩
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.succ_le_succ hij) Real.pi_pos.le
+
+private theorem poissonSineCos_first (n : ℕ) :
+    poissonSineCos (0 : Fin (n + 1)) = Real.cos (Real.pi / ((n : ℝ) + 2)) := by
+  unfold poissonSineCos
+  apply congrArg Real.cos
+  norm_num [Fin.val_zero, Nat.cast_add, add_assoc]
+
+private theorem poissonSineCos_last (n : ℕ) :
+    poissonSineCos (Fin.last n) = -Real.cos (Real.pi / ((n : ℝ) + 2)) := by
+  rw [← Real.cos_pi_sub, poissonSineCos]
+  congr 1
+  simp only [Fin.val_last, Nat.cast_add, Nat.cast_one]
+  field_simp
+  ring
+
+private theorem poissonSineCos_first_lower (n : ℕ) :
+    let a := Real.cos (Real.pi / ((n : ℝ) + 2))
+    0 ≤ a ∧ (a = 0 ∨ 1 / 2 ≤ a) := by
+  cases n with
+  | zero =>
+      norm_num [Real.cos_pi_div_two]
+  | succ n =>
+      have hden : (3 : ℝ) ≤ (n.succ : ℝ) + 2 := by push_cast; linarith [Nat.cast_nonneg (α := ℝ) n]
+      have hangle : Real.pi / ((n.succ : ℝ) + 2) ≤ Real.pi / 3 :=
+        div_le_div_of_nonneg_left Real.pi_pos.le (by norm_num) hden
+      have hhalf : 1 / 2 ≤ Real.cos (Real.pi / ((n.succ : ℝ) + 2)) := by
+        rw [← Real.cos_pi_div_three]
+        apply Real.strictAntiOn_cos.antitoneOn _ _ hangle
+        · exact ⟨by positivity, hangle.trans (by linarith [Real.pi_pos])⟩
+        · exact ⟨by positivity, by linarith [Real.pi_pos]⟩
+      exact ⟨by linarith, Or.inr hhalf⟩
+
+/-- The exact smallest and largest eigenvalues in §1.6. Here `n + 1` is the number
+of interior nodes per axis, and one more cell lies along each axis. -/
+theorem poissonSquareQ1Eigenvalue_extrema (n : ℕ) :
+    let a := Real.cos (Real.pi / ((n : ℝ) + 2))
+    let lower := (8 - 4 * a - 4 * a ^ 2) / 3
+    let upper := (8 + 4 * a ^ 2) / 3
+    poissonSquareQ1Eigenvalue (n + 1) (0, 0) = lower ∧
+      poissonSquareQ1Eigenvalue (n + 1) (0, Fin.last n) = upper ∧
+      poissonSquareQ1Eigenvalue (n + 1) (Fin.last n, 0) = upper ∧
+      ∀ i, poissonSquareQ1Eigenvalue (n + 1) i ∈ Set.Icc lower upper := by
+  dsimp only
+  let a := Real.cos (Real.pi / ((n : ℝ) + 2))
+  have hmin : poissonSquareSymbol a a = (8 - 4 * a - 4 * a ^ 2) / 3 := by
+    unfold poissonSquareSymbol
+    ring
+  have hmax : poissonSquareSymbol a (-a) = (8 + 4 * a ^ 2) / 3 := by
+    unfold poissonSquareSymbol
+    ring
+  have hmax' : poissonSquareSymbol (-a) a = (8 + 4 * a ^ 2) / 3 := by
+    unfold poissonSquareSymbol
+    ring
+  have hcos (i : Fin (n + 1)) : poissonSineCos i ∈ Set.Icc (-a) a := by
+    constructor
+    · change -Real.cos (Real.pi / ((n : ℝ) + 2)) ≤ poissonSineCos i
+      rw [← poissonSineCos_last n]
+      exact poissonSineCos_antitone _ (Fin.le_last i)
+    · change poissonSineCos i ≤ Real.cos (Real.pi / ((n : ℝ) + 2))
+      rw [← poissonSineCos_first n]
+      exact poissonSineCos_antitone _ (Fin.zero_le i)
+  refine ⟨?_, ?_, ?_, fun i => ?_⟩
+  · change poissonSquareSymbol (poissonSineCos (0 : Fin (n + 1)))
+      (poissonSineCos (0 : Fin (n + 1))) = _
+    rw [poissonSineCos_first]
+    exact hmin
+  · change poissonSquareSymbol (poissonSineCos (0 : Fin (n + 1)))
+      (poissonSineCos (Fin.last n)) = _
+    rw [poissonSineCos_first, poissonSineCos_last]
+    exact hmax
+  · change poissonSquareSymbol (poissonSineCos (Fin.last n))
+      (poissonSineCos (0 : Fin (n + 1))) = _
+    rw [poissonSineCos_first, poissonSineCos_last]
+    exact hmax'
+  · have ha := poissonSineCos_first_lower n
+    change _ ∈ Set.Icc ((8 - 4 * a - 4 * a ^ 2) / 3) ((8 + 4 * a ^ 2) / 3)
+    rw [← hmin, ← hmax]
+    exact square_symbol_mem_Icc ha.1 ha.2 (hcos i.1) (hcos i.2)
+
+/-- The scatter from the two nodes of a uniform interval cell into interior
+degrees of freedom. Boundary nodes have zero columns in this scatter. -/
+def poissonInteriorAxisScatter (n : ℕ) (cell : Fin (n + 1)) : Matrix (Fin n) (Fin 2) ℝ :=
+  Matrix.of fun i p => if (cell : ℕ) + (p : ℕ) = (i : ℕ) + 1 then 1 else 0
+
+private theorem poissonAxisScatter_sum_slots {n : ℕ} (i j : Fin n) (p q : Fin 2) (z : ℝ) :
+    (∑ c : Fin (n + 1), poissonInteriorAxisScatter n c i p * z *
+      poissonInteriorAxisScatter n c j q) =
+      if (i : ℕ) + (q : ℕ) = (j : ℕ) + (p : ℕ) then z else 0 := by
+  let c₀ : Fin (n + 1) := if p = 0 then i.succ else i.castSucc
+  have hc : (c₀ : ℕ) + (p : ℕ) = (i : ℕ) + 1 := by
+    fin_cases p <;> simp [c₀]
+  have he (c : Fin (n + 1)) : (c : ℕ) + (p : ℕ) = (i : ℕ) + 1 ↔ c = c₀ := by
+    rw [Fin.ext_iff]
+    omega
+  have hj : (c₀ : ℕ) + (q : ℕ) = (j : ℕ) + 1 ↔
+      (i : ℕ) + (q : ℕ) = (j : ℕ) + (p : ℕ) := by omega
+  classical
+  rw [Finset.sum_eq_single c₀]
+  · simp only [poissonInteriorAxisScatter, Matrix.of_apply, hc, hj, ite_true, one_mul]
+    split_ifs <;> simp
+  · intro c _ hne
+    simp [poissonInteriorAxisScatter, he c, hne]
+  · simp
+
+private theorem poissonAxisScatter_entry {n : ℕ} (M : Matrix (Fin 2) (Fin 2) ℝ) (i j : Fin n) :
+    (∑ c : Fin (n + 1), poissonInteriorAxisScatter n c * M *
+      (poissonInteriorAxisScatter n c)ᵀ) i j =
+      (if i = j then M 0 0 + M 1 1 else 0) +
+      (if (i : ℕ) + 1 = j then M 0 1 else 0) +
+      (if (j : ℕ) + 1 = i then M 1 0 else 0) := by
+  simp only [Matrix.sum_apply, Matrix.mul_apply, transpose_apply]
+  simp only [Fin.sum_univ_two, add_mul]
+  simp only [Finset.sum_add_distrib, poissonAxisScatter_sum_slots, Fin.val_zero, Fin.val_one,
+    Nat.add_zero, Nat.add_right_cancel_iff]
+  have he : ((i : ℕ) = (j : ℕ) + 1) ↔ (j : ℕ) + 1 = i := eq_comm
+  simp only [Fin.ext_iff, he]
+  split_ifs <;> ring
+
+private theorem poissonAxisScatter_toeplitz (n : ℕ) (a b : ℝ) :
+    (∑ c : Fin (n + 1), poissonInteriorAxisScatter n c *
+      symmTridiagonalToeplitz 2 a b * (poissonInteriorAxisScatter n c)ᵀ) =
+      symmTridiagonalToeplitz n a (2 * b) := by
+  ext i j
+  rw [poissonAxisScatter_entry]
+  simp only [Fin.ext_iff, symmTridiagonalToeplitz_apply', Fin.val_zero, Fin.val_one]
+  norm_num
+  split_ifs <;> first | omega | ring
+
+/-- The unit-square element stiffness matrix in tensor corner order.
+The one-dimensional stiffness and mass matrices are for the unit interval.
+On a square of any positive side length the two length factors cancel. -/
+noncomputable def poissonSquareQ1ElementStiffness :
+    Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ :=
+  let K := symmTridiagonalToeplitz 2 (-1) 1
+  let M := symmTridiagonalToeplitz 2 (1 / 6) (1 / 3)
+  K ⊗ₖ M + M ⊗ₖ K
+
+/-- The square-grid interior stiffness assembled by scattering its four-corner
+local blocks. The grid has `n + 1` cells and `n` interior nodes along each axis. -/
+noncomputable def poissonSquareQ1AssembledStiffness (n : ℕ) :
+    Matrix (Fin n × Fin n) (Fin n × Fin n) ℝ :=
+  ∑ c : Fin (n + 1) × Fin (n + 1),
+    let S := poissonInteriorAxisScatter n c.1 ⊗ₖ poissonInteriorAxisScatter n c.2
+    S * poissonSquareQ1ElementStiffness * Sᵀ
+
+private theorem poissonSquareQ1Assemble_tensor (n : ℕ) (K M : Matrix (Fin 2) (Fin 2) ℝ) :
+    (∑ c : Fin (n + 1) × Fin (n + 1),
+      let S := poissonInteriorAxisScatter n c.1 ⊗ₖ poissonInteriorAxisScatter n c.2
+      S * (K ⊗ₖ M) * Sᵀ) =
+      (∑ c : Fin (n + 1), poissonInteriorAxisScatter n c * K *
+        (poissonInteriorAxisScatter n c)ᵀ) ⊗ₖ
+      (∑ c : Fin (n + 1), poissonInteriorAxisScatter n c * M *
+        (poissonInteriorAxisScatter n c)ᵀ) := by
+  simp only [← Matrix.kroneckerMap_transpose, ← mul_kronecker_mul]
+  ext i j
+  simp only [Matrix.sum_apply, Matrix.kroneckerMap_apply, Fintype.sum_prod_type]
+  rw [Fintype.sum_mul_sum]
+
+/-- **Problem 1.37** of [elman2014finite]. Explicit tensor-cell assembly with
+homogeneous Dirichlet boundary columns deleted gives the square stencil. -/
+theorem poissonSquareQ1AssembledStiffness_eq (n : ℕ) :
+    poissonSquareQ1AssembledStiffness n = poissonSquareQ1Stencil n := by
+  unfold poissonSquareQ1AssembledStiffness poissonSquareQ1ElementStiffness poissonSquareQ1Stencil
+  simp only [Matrix.mul_add, Matrix.add_mul, Finset.sum_add_distrib,
+    poissonSquareQ1Assemble_tensor, poissonAxisScatter_toeplitz]
+  norm_num
+
+/-- Pointwise nine-point stencil of Problem 1.37, after deleting the boundary columns. -/
+theorem poissonSquareQ1Stencil_apply (n : ℕ) (i j : Fin n × Fin n) :
+    poissonSquareQ1Stencil n i j =
+      if i = j then 8 / 3 else
+        if ((i.1 : ℕ) ≤ (j.1 : ℕ) + 1 ∧ (j.1 : ℕ) ≤ (i.1 : ℕ) + 1) ∧
+          ((i.2 : ℕ) ≤ (j.2 : ℕ) + 1 ∧ (j.2 : ℕ) ≤ (i.2 : ℕ) + 1) then -1 / 3 else 0 := by
+  simp only [poissonSquareQ1Stencil, Matrix.add_apply, Matrix.kroneckerMap_apply,
+    symmTridiagonalToeplitz_apply', Prod.ext_iff, Fin.ext_iff]
+  split_ifs <;> norm_num <;> omega
+
+/-- **Equations (1.123) and (1.124)** of [elman2014finite], for the explicitly
+assembled square grid. The tensor sine basis provides every stiffness eigenvalue,
+with the source's indexing shifted by one in each direction. -/
+theorem uniformSquareQ1Spectrum (n : ℕ) (μ : ℝ) :
+    Module.End.HasEigenvalue (poissonSquareQ1AssembledStiffness n).mulVecLin μ ↔
+      ∃ i : Fin n × Fin n, poissonSquareQ1Eigenvalue n i = μ := by
+  rw [poissonSquareQ1AssembledStiffness_eq, poissonSquareQ1_hasEigenvalue_iff]
+
+section SquareElementForms
+
+open MeasureTheory
+
+private noncomputable def poissonHatIntercept (i : Fin 2) : ℝ := if i = 0 then 1 else 0
+private noncomputable def poissonHatSlope (i : Fin 2) : ℝ := if i = 0 then -1 else 1
+
+/-- The two linear nodal shapes on the unit interval. -/
+noncomputable def poissonUnitIntervalHat (i : Fin 2) (x : ℝ) : ℝ :=
+  poissonHatIntercept i + poissonHatSlope i * x
+
+private theorem poissonUnitIntervalHat_deriv (i : Fin 2) (x : ℝ) :
+    deriv (poissonUnitIntervalHat i) x = poissonHatSlope i := by
+  have h := ((hasDerivAt_id x).const_mul (poissonHatSlope i)).const_add (poissonHatIntercept i)
+  have h' : HasDerivAt (poissonUnitIntervalHat i) (poissonHatSlope i) x := by
+    convert h using 1 <;> first | rfl | simp
+  exact h'.deriv
+
+/-- The entries of the one-dimensional stiffness of the unit-interval $Q_1$ element. -/
+theorem poissonUnitIntervalHat_stiffness (i j : Fin 2) :
+    (∫ x in (0 : ℝ)..1, deriv (poissonUnitIntervalHat i) x *
+        deriv (poissonUnitIntervalHat j) x) = symmTridiagonalToeplitz 2 (-1) 1 i j := by
+  simp_rw [poissonUnitIntervalHat_deriv]
+  rw [intervalIntegral.integral_const]
+  fin_cases i <;> fin_cases j <;>
+    norm_num [poissonHatSlope, symmTridiagonalToeplitz_apply', Fin.val_zero, Fin.val_one]
+
+/-- The entries of the one-dimensional mass of the unit-interval $Q_1$ element. -/
+theorem poissonUnitIntervalHat_mass (i j : Fin 2) :
+    (∫ x in (0 : ℝ)..1, poissonUnitIntervalHat i x * poissonUnitIntervalHat j x) =
+      symmTridiagonalToeplitz 2 (1 / 6) (1 / 3) i j := by
+  let a := poissonHatIntercept i
+  let b := poissonHatSlope i
+  let c := poissonHatIntercept j
+  let d := poissonHatSlope j
+  let F := fun x : ℝ => (a * c) * x + ((a * d + b * c) / 2) * x ^ 2 +
+    (b * d / 3) * x ^ 3
+  have hd (x : ℝ) :
+      HasDerivAt F (poissonUnitIntervalHat i x * poissonUnitIntervalHat j x) x := by
+    have h := (((hasDerivAt_id x).const_mul (a * c)).add
+      ((hasDerivAt_pow 2 x).const_mul ((a * d + b * c) / 2))).add
+      ((hasDerivAt_pow 3 x).const_mul (b * d / 3))
+    refine h.congr_deriv ?_
+    unfold poissonUnitIntervalHat
+    change _ = (a + b * x) * (c + d * x)
+    push_cast
+    ring
+  have hc : Continuous (fun x => poissonUnitIntervalHat i x * poissonUnitIntervalHat j x) := by
+    unfold poissonUnitIntervalHat
+    fun_prop
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hd x)
+    (hc.intervalIntegrable _ _)]
+  fin_cases i <;> fin_cases j <;>
+    norm_num [F, a, b, c, d, poissonHatIntercept, poissonHatSlope,
+      symmTridiagonalToeplitz_apply', Fin.val_zero, Fin.val_one]
+
+/-- The two separated Dirichlet energy terms of the tensor $Q_1$ shapes on a
+unit square give the cell block used by the assembly. -/
+theorem poissonSquareQ1ElementStiffness_integrals (i j : Fin 2 × Fin 2) :
+    poissonSquareQ1ElementStiffness i j =
+      (∫ x in (0 : ℝ)..1, deriv (poissonUnitIntervalHat i.1) x *
+        deriv (poissonUnitIntervalHat j.1) x) *
+        (∫ y in (0 : ℝ)..1, poissonUnitIntervalHat i.2 y * poissonUnitIntervalHat j.2 y) +
+      (∫ x in (0 : ℝ)..1, poissonUnitIntervalHat i.1 x * poissonUnitIntervalHat j.1 x) *
+        (∫ y in (0 : ℝ)..1, deriv (poissonUnitIntervalHat i.2) y *
+          deriv (poissonUnitIntervalHat j.2) y) := by
+  simp only [poissonUnitIntervalHat_stiffness, poissonUnitIntervalHat_mass,
+    poissonSquareQ1ElementStiffness, Matrix.add_apply, Matrix.kroneckerMap_apply]
+
+end SquareElementForms
+
+/-- The explicitly assembled stiffness is diagonal in the square sine basis.
+This also records the frequencies with multiplicity when eigenvalues coincide. -/
+theorem poissonSquareQ1AssembledStiffness_toMatrix (n : ℕ) :
+    let b := poissonSquareSineBasis n
+    LinearMap.toMatrix b b (poissonSquareQ1AssembledStiffness n).mulVecLin =
+      diagonal (poissonSquareQ1Eigenvalue n) := by
+  intro b
+  ext i j
+  have he : (poissonSquareQ1AssembledStiffness n).mulVecLin (b j) =
+      poissonSquareQ1Eigenvalue n j • b j := by
+    change (poissonSquareQ1AssembledStiffness n).mulVecLin (poissonSquareSineBasis n j) =
+      poissonSquareQ1Eigenvalue n j • poissonSquareSineBasis n j
+    rw [poissonSquareQ1AssembledStiffness_eq, poissonSquareSineBasis_apply, Matrix.mulVecLin_apply]
+    exact poissonSquareQ1Stencil_sine n j.1 j.2
+  rw [LinearMap.toMatrix_apply, he, map_smul, Module.Basis.repr_self]
+  by_cases h : i = j
+  · subst h
+    simp
+  · simp [h]
+
+/-- The exact extremal eigenvalues, attained on the nonempty square interior grid. -/
+theorem uniformSquareQ1Spectrum_extrema (n : ℕ) :
+    let A := (poissonSquareQ1AssembledStiffness (n + 1)).mulVecLin
+    let a := Real.cos (Real.pi / ((n : ℝ) + 2))
+    let lower := (8 - 4 * a - 4 * a ^ 2) / 3
+    let upper := (8 + 4 * a ^ 2) / 3
+    Module.End.HasEigenvalue A lower ∧ Module.End.HasEigenvalue A upper ∧
+      ∀ μ, Module.End.HasEigenvalue A μ → μ ∈ Set.Icc lower upper := by
+  intro A a lower upper
+  obtain ⟨hmin, hmax, _, hb⟩ := poissonSquareQ1Eigenvalue_extrema n
+  refine ⟨(uniformSquareQ1Spectrum (n + 1) lower).2 ⟨(0, 0), hmin⟩,
+    (uniformSquareQ1Spectrum (n + 1) upper).2 ⟨(0, Fin.last n), hmax⟩, ?_⟩
+  intro μ hμ
+  obtain ⟨i, rfl⟩ := (uniformSquareQ1Spectrum (n + 1) μ).1 hμ
+  exact hb i
 
 end SquareStencil
 

@@ -21,7 +21,11 @@ diagonals, and the same bounds pass through assembly.
 
 * Verifying local shape and support assumptions for global nodal bases is left
   to their conforming mesh constructions. The shape-regular and quasi-uniform
-  estimates, higher-order and three-dimensional bounds, and square-grid spectrum are pending.
+  estimates and the higher-order and three-dimensional bounds are pending.
+* The explicit uniform square-grid assembly, complete sine spectrum and exact
+  extrema appear in `ElmanSilvesterWathen.Chapter02.uniformSquareQ1Spectrum` and
+  its companion results. The geometric identification with a conforming Sobolev
+  nodal basis and the condition-number expansion (1.125) remain open.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

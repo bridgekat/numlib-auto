@@ -59,11 +59,26 @@ source = 'elman2014finite, Remark 1.35, (1.122)'
 deps = ["quasiUniformMassBounds", "poissonMatrixConditionNumber"]
 
 [[node]]
-id = 'uniformSquareQ1Spectrum'
+id = 'uniformSquareQ1Spectrum_geometric'
 kind = 'theorem'
-desc = 'On k×k equal square cells, h=L/k and zero Dirichlet trace, for r,s∈{1,…,k−1} the eigenvectors are sin(riπ/k)sin(sjπ/k) and eigenvalues (8−2(cos(rπ/k)+cos(sπ/k))−4cos(rπ/k)cos(sπ/k))/3. Derive the printed extremal eigenvalues and κ=2L²/(π²h²)−1/6+O(h²).'
-source = 'elman2014finite, §1.6, (1.123)–(1.125), Problem 1.37'
-deps = ["poissonMatrixConditionNumber"]
+desc = '''
+Construct the conforming Sobolev nodal Q₁ basis on the physical uniform
+square with full homogeneous Dirichlet data. Identify its gradient Gram
+matrix with the explicit tensor-cell assembly by affine pullback, the
+cellwise shape identities and Dirichlet restriction.
+'''
+source = 'elman2014finite, §1.6, Problem 1.37, physical square-grid identification'
+deps = ["_root_.ElmanSilvesterWathen.Chapter02.poissonSquareQ1AssembledStiffness_eq"]
+
+[[node]]
+id = 'uniformSquareQ1_conditionNumber_asymptotic'
+kind = 'theorem'
+desc = '''
+Use the exact finite-grid eigenvalue extrema to derive the condition-number
+expansion 2L²/(π² h²) − 1/6 + O(h²) along the uniform square-grid family h = L/k.
+'''
+source = 'elman2014finite, §1.6, (1.125)'
+deps = ["poissonMatrixConditionNumber", "_root_.ElmanSilvesterWathen.Chapter02.uniformSquareQ1Spectrum_extrema"]
 
 [[node]]
 id = 'poissonMassMatrix_bilinear'

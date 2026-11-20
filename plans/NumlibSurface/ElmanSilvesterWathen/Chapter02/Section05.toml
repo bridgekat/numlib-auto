@@ -376,11 +376,84 @@ desc = 'Include the endpoint degrees of freedom in 1D, reproduce (2.50), and pro
 deps = ["poissonGridTransfer"]
 
 [[node]]
-id = 'poissonSquareQ1_assembly_spectrum'
-kind = 'theorem'
-source = 'elman2014finite, (1.123), (2.55)–(2.56)'
-desc = 'Identify the concrete assembled square Q₁ stiffness matrix with the tensor stencil and prove completeness of the tensor sine modes for the corresponding spectrum.'
-deps = ["q1_squareJacobi_spectrum"]
+id = 'poissonSineBasis'
+source = 'elman2014finite, §1.6, orthogonality and completeness of the interval sine modes'
+
+[[node]]
+id = 'poissonSquareSineMode'
+source = 'elman2014finite, §1.6, (1.124)'
+
+[[node]]
+id = 'poissonSquareSineMode_dot'
+source = 'elman2014finite, §1.6, tensor mode orthogonality'
+
+[[node]]
+id = 'poissonSquareSineBasis'
+source = 'elman2014finite, §1.6, (1.124), completeness'
+
+[[node]]
+id = 'poissonSquareQ1Eigenvalue'
+source = 'elman2014finite, §1.6, (1.123)'
+
+[[node]]
+id = 'poissonSquareQ1_hasEigenvalue_iff'
+source = 'elman2014finite, §1.6, (1.123)–(1.124), spectrum of the stencil'
+
+[[node]]
+id = 'poissonSquareJacobi_hasEigenvalue_iff'
+source = 'elman2014finite, §2.5.1, (2.55)'
+
+[[node]]
+id = 'poissonSquareQ1Eigenvalue_extrema'
+source = 'elman2014finite, §1.6, extrema preceding (1.125)'
+
+[[node]]
+id = 'poissonInteriorAxisScatter'
+source = 'elman2014finite, Problem 1.37, homogeneous Dirichlet restriction'
+
+[[node]]
+id = 'poissonSquareQ1ElementStiffness'
+source = 'elman2014finite, Problem 1.37, tensor-cell stiffness'
+
+[[node]]
+id = 'poissonSquareQ1AssembledStiffness'
+source = 'elman2014finite, Problem 1.37, interior cell-block assembly'
+
+[[node]]
+id = 'poissonSquareQ1AssembledStiffness_eq'
+source = 'elman2014finite, Problem 1.37, assembly equals the tensor stencil'
+
+[[node]]
+id = 'poissonSquareQ1Stencil_apply'
+source = 'elman2014finite, Problem 1.37, nine-point stencil'
+
+[[node]]
+id = 'poissonUnitIntervalHat'
+source = 'elman2014finite, Problem 1.37, interval nodal shapes'
+
+[[node]]
+id = 'poissonUnitIntervalHat_stiffness'
+source = 'elman2014finite, Problem 1.37, interval stiffness factor'
+
+[[node]]
+id = 'poissonUnitIntervalHat_mass'
+source = 'elman2014finite, Problem 1.37, interval mass factor'
+
+[[node]]
+id = 'poissonSquareQ1ElementStiffness_integrals'
+source = 'elman2014finite, Problem 1.37, tensor-cell stiffness integrals'
+
+[[node]]
+id = 'uniformSquareQ1Spectrum'
+source = 'elman2014finite, §1.6, (1.123)–(1.124), spectrum of the explicit assembly'
+
+[[node]]
+id = 'poissonSquareQ1AssembledStiffness_toMatrix'
+source = 'elman2014finite, §1.6, complete tensor sine diagonalization'
+
+[[node]]
+id = 'uniformSquareQ1Spectrum_extrema'
+source = 'elman2014finite, §1.6, exact attained extrema preceding (1.125)'
 
 [[node]]
 id = 'poissonFullMultigrid_work_accuracy'
