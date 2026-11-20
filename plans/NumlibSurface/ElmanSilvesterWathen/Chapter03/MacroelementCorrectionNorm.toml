@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "StokesRectangleInterfaceNode.q1Interp_nodalData"
+source = "elman2014finite, Theorem 3.11, physical Sobolev correction"
+
+[[node]]
+id = "stokesRectangleCorrectionSum_norm_sq_le"
+source = "elman2014finite, Theorem 3.11, assembling bounded local corrections"

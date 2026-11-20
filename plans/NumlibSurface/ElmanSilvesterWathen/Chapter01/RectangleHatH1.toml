@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectanglePartition_H1_sq_sum"
+source = "elman2014finite, Theorem 3.11, additivity of squared Sobolev norms"
+
+[[node]]
+id = "poissonRectanglePartition_sum_H1_sq_le"
+source = "elman2014finite, Theorem 3.11, full-norm correction overlap estimate"
+
+[[node]]
+id = "poissonRectangleQ1VertexHat_norm_sq_le"
+source = "elman2014finite, Theorem 3.11, uniform nodal hat energy"

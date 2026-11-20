@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectangleConservativeVelocityInterpolant"
+source = "elman2014finite, Theorem 3.11, conservative finite element interpolant"
+
+[[node]]
+id = "exists_stokesRectangleConservativeVelocityInterpolant_norm_le"
+source = "elman2014finite, Theorem 3.11, uniform Sobolev stability"

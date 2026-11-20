@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesCellAffinePressureSpace"
+source = "elman2014finite, §3.4.2, local affine pressure space"
+
+[[node]]
+id = "stokesCellDivergence_mem_affinePressureSpace"
+source = "elman2014finite, §3.4.2, affine divergence of rectangular Q₁ velocity"
+
+[[node]]
+id = "stokesLocalPressureCorrection_eq"
+source = "elman2014finite, §3.4.2, (3.145)"
+
+[[node]]
+id = "stokesLocalVelocityCorrection"
+source = "elman2014finite, §3.4.2, local component Poisson corrections"
+
+[[node]]
+id = "stokesLocalVelocityCorrection_apply"
+source = "elman2014finite, §3.4.2, (3.144)"
+
+[[node]]
+id = "stokesLocalEstimator"
+source = "elman2014finite, §3.4.2, local indicator (3.146)"
+
+[[node]]
+id = "stokesLocalEstimator_sq"
+source = "elman2014finite, §3.4.2, local estimator energy"

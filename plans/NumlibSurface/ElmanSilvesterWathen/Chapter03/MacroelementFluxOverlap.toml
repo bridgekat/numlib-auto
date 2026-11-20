@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "mem_stokesRectangleMacroelementPairSides_iff"
+source = "elman2014finite, Theorem 3.11, owners of a macroelement interface incidence"
+
+[[node]]
+id = "stokesRectangleOrientedMacroelementPairs_sum_le"
+source = "elman2014finite, Theorem 3.11, at most one oriented interface per fine side"
+
+[[node]]
+id = "StokesRectangleInterfaceNode.card_pairSides_le"
+source = "elman2014finite, Theorem 3.11, interface side count"
+
+[[node]]
+id = "stokesRectangleActiveInterfaceNodes"
+source = "elman2014finite, Theorem 3.11, support of the corrections on each cell"
+
+[[node]]
+id = "stokesRectangleActiveInterfaceNodes_card_le"
+source = "elman2014finite, Theorem 3.11, two correction directions per vertex"

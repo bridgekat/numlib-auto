@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectangleSubtractedStressResidual"
+source = "elman2014finite, §3.4.2, signed outward contribution to the momentum residual"
+
+[[node]]
+id = "stokesRectangleSubtractedStressResidual_memLp"
+source = "elman2014finite, §3.4.2, square integrability of the fitted side residual"
+
+[[node]]
+id = "stokesRectangleLocalStressJump"
+source = "elman2014finite, §3.4.2, stress in the physical arclength space"
+
+[[node]]
+id = "stokesRectangleEstimator"
+source = "elman2014finite, §3.4.2, global indicator from (3.146)"
+
+[[node]]
+id = "stokesRectangleEstimator_sq"
+source = "elman2014finite, §3.4.2, estimator energy summed over fitted cells"
