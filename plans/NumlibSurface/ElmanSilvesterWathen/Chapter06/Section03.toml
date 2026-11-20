@@ -13,14 +13,44 @@ elman2014finite, (6.24)
 '''
 
 [[node]]
+id = "residualFreeBubbleCellExtension"
+source = 'elman2014finite, (6.25)–(6.26), cell extension'
+
+[[node]]
+id = "residualFreeBubbleCellExtension_mem_zero"
+source = 'elman2014finite, (6.25)–(6.26), homogeneous global space'
+
+[[node]]
+id = "residualFreeBubbleAssembly"
+source = 'elman2014finite, (6.26), sum of extended cell bubbles'
+
+[[node]]
+id = "residualFreeBubbleAssembly_restrict"
+source = 'elman2014finite, (6.26), recovery by restriction'
+
+[[node]]
+id = "residualFreeBubbleAssembly_injective"
+source = 'elman2014finite, (6.26), distinct cell components'
+
+[[node]]
 id = "residualFreeBubbleSpace"
-kind = "definition"
-source = '''
-elman2014finite, (6.25)–(6.26)
-'''
-desc = '''
-Use the direct sum of zero-extended H₀¹(T) over elements as the residual-free bubble component B₀^h. Add it to S₀^h (and to S_E^h for a prescribed lift) and define the enriched Galerkin equation.
-'''
+source = 'elman2014finite, (6.25)–(6.26), direct sum of homogeneous cell bubbles'
+
+[[node]]
+id = "residualFreeBubbleEnrichment_le_traceKer"
+source = 'elman2014finite, (6.25), global conforming enriched test space'
+
+[[node]]
+id = "convectionDiffusionForm_apply_bubbleExtension"
+source = 'elman2014finite, (6.27), restriction of the global form to a cell test'
+
+[[node]]
+id = "residualFreeBubble_localEquation"
+source = 'elman2014finite, (6.27)–(6.28), exact weak residual equation on a cell'
+
+[[node]]
+id = "residualFreeBubbleSpace_disjoint_of_zeroLaplacian"
+source = 'elman2014finite, (6.26), unique decomposition for harmonic discrete shapes'
 
 [[node]]
 id = "residualFreeBubble_eq_localSolution"
@@ -29,9 +59,9 @@ source = '''
 elman2014finite, (6.27)–(6.32)
 '''
 desc = '''
-Restrict the globally enriched equation to tests supported in T. The interval local weak problem and its unique scaled bubble solution have already been proved. The bubble part solves Lb_T=f−Lu_h with zero trace on ∂T. For P₁ with constant f,w on T the residual r_T=f−w·∇u_h is constant and b_T=r_T d_T where Ld_T=1 and d_T=0 on ∂T. The two cell Green identities now yield a_T(b_T,v_h)=−∫T b_T w·∇v_h when the test has zero cell Laplacian and constant directional derivative.
+The globally enriched equation now gives the exact weak cell residual solve, with zero cell trace. For P₁ with constant f,w on T, verify that the physical residual is the constant r_T=f−w·∇u_h and conclude b_T=r_T d_T by weak uniqueness in every dimension. The scaled interval solution and the local Schur term for harmonic tests with constant directional derivative are proved. A strong H² bubble needs a separate regularity argument.
 '''
-deps = ["residualFreeBubbleSpace"]
+deps = ["residualFreeBubble_localEquation"]
 
 [[node]]
 id = "residualFreeBubbleParameter"
@@ -52,7 +82,7 @@ source = '''
 elman2014finite, (6.33)–(6.36)
 '''
 desc = '''
-For elementwise constant f,w on a conforming P₁ mesh, the nodal part of the bubble-enriched solve satisfies (6.35) with δ_T the element mean (6.34). Prove the global assembly on a conforming mesh, including the zero-extension argument. The interval result and the cell Green identity give the local Schur contribution for harmonic tests with constant directional derivative. Zero weights recover ordinary Galerkin.
+For elementwise constant f,w on a conforming P₁ mesh, the nodal part of the bubble-enriched solve satisfies (6.35) with δ_T the element mean (6.34). Prove the global assembly of the condensed nodal equations on a conforming mesh. Sobolev zero extension and recovery of local equations are already available. The interval result and the cell Green identity give the local Schur contribution for harmonic tests with constant directional derivative. Zero weights recover ordinary Galerkin.
 '''
 deps = ["residualFreeBubbleParameter", "streamlineDiffusionForm"]
 
@@ -120,15 +150,29 @@ elman2014finite, (6.34), Problem 6.4
 '''
 
 [[node]]
+id = "convectionDiffusionForm_apply_posPart"
+source = 'elman2014finite, Problem 6.4, Sobolev positive-part test'
+
+[[node]]
+id = "convectionDiffusion_ae_nonneg_of_nonneg_load"
+source = 'elman2014finite, Problem 6.4, full Dirichlet weak comparison with zero'
+
+[[node]]
 id = "residualFreeUnitBubble_ae_nonneg"
+source = 'elman2014finite, Problem 6.4, nonnegativity almost everywhere'
+
+[[node]]
+id = "existsUnique_residualFreeUnitBubble_nonneg_mean"
+source = 'elman2014finite, (6.30), (6.34), Problem 6.4'
+
+[[node]]
+id = "residualFreeUnitBubble_strictInterior"
 kind = "theorem"
-source = '''
-elman2014finite, Problem 6.4
-'''
+source = 'elman2014finite, sentence following (6.30)'
 desc = '''
-Prove the almost everywhere sign of the higher-dimensional bubble, for instance by testing with its negative part in H₀¹. The positive mean is already proved by energy testing. Explicit interval profiles for reflected negative wind and for the zero-wind quadratic diffusion problem remain to be verified.
+On a cell where an appropriate continuous representative exists, prove strict interior positivity for the unit-load solution. The weak sign and strictly positive integral are proved. Explicit interval profiles for reflected negative wind and zero wind remain open.
 '''
-deps = ["existsUnique_residualFreeUnitBubble"]
+deps = ["existsUnique_residualFreeUnitBubble_nonneg_mean"]
 
 [[node]]
 id = "residualFreeBubble_localSchur"

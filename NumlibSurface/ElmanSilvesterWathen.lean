@@ -381,8 +381,9 @@ GMRES bound for exact invertible block preconditioning.
   diffusion a priori estimates are pending. For the error estimators, rectangular
   residual localization, mesh-uniform stability of the coarse and correction-space tests,
   the streamline diffusion coarse-test bound, and patch efficiency are pending.
-  Section 6.3 still needs higher-order mesh-uniform inverse constants, the global
-  bubble space and mesh condensation, and higher-dimensional bubble sign and profiles.
+  Section 6.3 still needs higher-order mesh-uniform inverse constants, global
+  assembly of the condensed nodal system, strict pointwise positivity and explicit
+  two-dimensional bubble profiles.
   Section 6.5 still needs the conforming assembly bridge and general transformed boundary load.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
   multidirectional sweep estimates, concrete streamline mesh hierarchies, and geometric

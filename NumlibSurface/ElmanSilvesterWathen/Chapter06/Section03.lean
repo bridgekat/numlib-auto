@@ -17,8 +17,11 @@ apply to the affine discrete problem on its homogeneous test space. The compatib
 cell lifts are constructed on conforming triangular $P_1$ and on finite-dimensional
 conforming spaces with physical rectangular $Q_1$ representatives. Their cell
 Laplacians vanish. On bounded cells with the stated trace, density and wind
-regularity, the homogeneous unit bubble exists uniquely and has positive mean
-when the cell is nonempty. The two Green identities give the local Schur term.
+regularity, the homogeneous unit bubble exists uniquely, is nonnegative almost
+everywhere, and has positive mean when the cell is nonempty. Zero extension
+assembles the homogeneous cell spaces into the global bubble space. Testing
+with an extended bubble gives the exact cell residual equation. The two Green
+identities give the local Schur term.
 On an interval the unit-load bubble solves the zero-trace weak problem, and eliminating the local
 correction produces the exact coth weight. The uniform piecewise affine stencil
 has the centered recurrence at the effective viscosity.
@@ -43,10 +46,10 @@ has the centered recurrence at the effective viscosity.
 * Higher-order mesh-uniform inverse constants and geometric estimator constants
   require separate estimates. The higher-order stability theorem takes a local
   inverse bound as input.
-* The global conforming rectangular nodal-space construction, zero extension
-  of local bubbles and assembly of the condensed equations remain open. The
-  bubble sign in dimensions greater than one and explicit two-dimensional
-  profiles also remain open.
+* The global conforming rectangular nodal-space construction and assembly of
+  the condensed nodal equations remain open. The local weak solution is
+  nonnegative almost everywhere. Strict interior pointwise positivity and
+  explicit two-dimensional profiles remain open.
 -/
 
 open MeasureTheory Set TopologicalSpace SobolevMultiIndex
@@ -991,6 +994,536 @@ theorem residualFreeBubble_localSchur {n : ℕ} {T : Opens (FlowSpace n)}
       ∫ x, weakDeriv (b : H[T]) 0 x ∂(μ[T]) := hmean
   rw [havg, smul_eq_mul]
   ring
+
+section BubblePositivity
+
+variable {n : ℕ} {T : Opens (FlowSpace n)}
+
+/-- If the test is the positive part of the trial, the convection–diffusion
+pairing equals the energy of the test. The positive-part weak gradient is
+supported on the same positivity set as the test. -/
+theorem convectionDiffusionForm_apply_posPart (ε : ℝ)
+    (w : Lp (FlowSpace n) ⊤ (μ[T])) {u v : H[T]}
+    (hv : fn v =ᵐ[μ[T]] fun x => max (fn u x) 0) :
+    convectionDiffusionForm T ε w u v = convectionDiffusionForm T ε w v v := by
+  have hD : ∀ᵐ x ∂μ[T], ∀ i : Fin n,
+      weakDeriv v (MultiIndexLE.single i) x =
+        {x | 0 < fn u x}.indicator (weakDeriv u (MultiIndexLE.single i)) x :=
+    ae_all_iff.mpr fun i => weakDeriv_single_ae_eq_of_fn_ae_eq_posPart hv i
+  have hdiff : Elliptic.dirichletForm T u v = Elliptic.dirichletForm T v v := by
+    rw [Elliptic.dirichletForm_apply, Elliptic.dirichletForm_apply]
+    refine integral_congr_ae (hD.mono fun x hx => Finset.sum_congr rfl fun i _ => ?_)
+    by_cases hp : 0 < fn u x
+    · rw [show weakDeriv v (MultiIndexLE.single i) x =
+          weakDeriv u (MultiIndexLE.single i) x from
+          (hx i).trans (indicator_of_mem hp _)]
+    · rw [show weakDeriv v (MultiIndexLE.single i) x = 0 from
+          (hx i).trans (indicator_of_notMem hp _), mul_zero, mul_zero]
+  have hconv : convectionForm T w u v = convectionForm T w v v := by
+    rw [convectionForm_apply, convectionForm_apply]
+    apply integral_congr_ae
+    filter_upwards [hv, hD] with x hxval hx
+    by_cases hp : 0 < fn u x
+    · have he : gradFn u x = gradFn v x := by
+        ext i
+        rw [gradFn_apply, gradFn_apply, hx i, indicator_of_mem hp]
+      rw [he]
+    · rw [hxval, max_eq_right (le_of_not_gt hp), mul_zero, mul_zero]
+  rw [convectionDiffusionForm_apply, convectionDiffusionForm_apply, hdiff, hconv]
+
+end BubblePositivity
+
+/-- The weak Dirichlet convection–diffusion problem with nonnegative volume
+source has a nonnegative solution almost everywhere. The test is the negative
+part in the closure of compactly supported smooth functions. The trace family
+and closure-regular solenoidal wind give the full Dirichlet energy identity. -/
+theorem convectionDiffusion_ae_nonneg_of_nonneg_load {d : ℕ} {T : Opens (FlowSpace (d + 1))}
+    {B : BoundaryData T} (F : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity (d + 1) 2 T)
+    {W : FlowSpace (d + 1) → FlowSpace (d + 1)}
+    (hW₀ : ContinuousOn W (closure (T : Set (FlowSpace (d + 1)))))
+    (hW : ContDiffOnClosure ℝ 1 W (T : Set (FlowSpace (d + 1))))
+    (hdiv : EuclideanSpace.div W =ᵐ[μ[T]] 0) {ε : ℝ} (hε : 0 < ε)
+    {f : L²[T]} (hf : ∀ᵐ x ∂μ[T], 0 ≤ f x)
+    (b : SobolevEuclideanZero (d + 1) 1 2 T)
+    (hb : ∀ v : SobolevEuclideanZero (d + 1) 1 2 T,
+      convectionDiffusionForm T ε (closureWindLp B hW₀) b v = Elliptic.load T f v) :
+    ∀ᵐ x ∂μ[T], 0 ≤ fn (b : H[T]) x := by
+  let u : SobolevEuclideanZero (d + 1) 1 2 T := -b
+  obtain ⟨v, hv⟩ := ((memSobolevMultiIndex (u : H[T])).posPart
+    (by norm_num : (1 : ℝ≥0∞) ≤ 2)).exists_sobolevMultiIndex
+  let v₀ : SobolevEuclideanZero (d + 1) 1 2 T :=
+    ⟨v, SobolevEuclideanZero.posPart_mem ENNReal.ofNat_ne_top u hv⟩
+  have htest := hb v₀
+  have hload : 0 ≤ Elliptic.load T f v := by
+    rw [Elliptic.load_apply]
+    exact integral_nonneg_of_ae ((hf.and hv).mono fun x ⟨hx, hxv⟩ => by
+      change 0 ≤ f x * fn v x
+      rw [hxv]
+      exact mul_nonneg hx (le_max_right _ _))
+  have henergy : convectionDiffusionForm T ε (closureWindLp B hW₀) v v ≤ 0 := by
+    rw [← convectionDiffusionForm_apply_posPart ε (closureWindLp B hW₀) hv]
+    change convectionDiffusionForm T ε (closureWindLp B hW₀) (-(b : H[T])) v ≤ 0
+    rw [map_neg, neg_apply, show convectionDiffusionForm T ε (closureWindLp B hW₀) b v =
+      Elliptic.load T f v from htest]
+    exact neg_nonpos.mpr hload
+  have ht := F.traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top v₀.property
+  have htrace : Chapter01.poissonBoundaryTrace F (frontier (T : Set (FlowSpace (d + 1)))) v = 0 :=
+    by simp [Chapter01.poissonBoundaryTrace, show F.traceL 2 ENNReal.ofNat_ne_top v = 0 from ht]
+  rw [convectionDiffusion_self_eq_of_fullDirichlet F hd hW₀ hW hdiv ε v htrace] at henergy
+  have hgrad : gradNorm v = 0 := by
+    by_contra hg
+    exact (not_lt_of_ge henergy) (mul_pos hε (sq_pos_of_ne_zero hg))
+  obtain ⟨r, hr⟩ := (Metric.isBounded_iff_subset_ball (0 : FlowSpace (d + 1))).mp B.isBounded
+  have hR := hr.trans (Metric.ball_subset_ball (le_max_right (1 : ℝ) r))
+  have hP := SobolevEuclideanZero.norm_le_gradNorm ENNReal.ofNat_ne_top
+    (show 0 ≤ max 1 r from zero_le_one.trans (le_max_left _ _)) hR v₀
+  change ‖v‖ ≤ _ * gradNorm v at hP
+  rw [hgrad, mul_zero] at hP
+  have hv₀ : v = 0 := norm_le_zero_iff.mp hP
+  have hu : fn (u : H[T]) =ᵐ[μ[T]] fun x => -fn (b : H[T]) x := by
+    change fn (-(b : H[T])) =ᵐ[μ[T]] _
+    rw [← neg_one_smul ℝ (b : H[T])]
+    exact (fn_smul (-1 : ℝ) (b : H[T])).mono fun x hx => by simpa using hx
+  rw [hv₀] at hv
+  filter_upwards [hv, (fn_zero (F := ℝ) (b := (EuclideanSpace.basisFun
+    (Fin (d + 1)) ℝ).toBasis) (k := 1) (p := 2) (Ω := T) (μ := volume)), hu]
+    with x hx hz hneg
+  have he : max (-fn (b : H[T]) x) 0 = 0 := by rw [← hneg, ← hx, hz]; rfl
+  exact neg_nonpos.mp (he ▸ le_max_left (-fn (b : H[T]) x) 0)
+
+/-- **Problem 6.4** of [elman2014finite]. The weak unit-load bubble is
+nonnegative almost everywhere. On a nonempty cell its average is strictly
+positive by the separate energy and nonzero-load argument. -/
+theorem residualFreeUnitBubble_ae_nonneg {d : ℕ} {T : Opens (FlowSpace (d + 1))}
+    {B : BoundaryData T} (F : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity (d + 1) 2 T)
+    {W : FlowSpace (d + 1) → FlowSpace (d + 1)}
+    (hW₀ : ContinuousOn W (closure (T : Set (FlowSpace (d + 1)))))
+    (hW : ContDiffOnClosure ℝ 1 W (T : Set (FlowSpace (d + 1))))
+    (hdiv : EuclideanSpace.div W =ᵐ[μ[T]] 0) {ε : ℝ} (hε : 0 < ε)
+    (b : SobolevEuclideanZero (d + 1) 1 2 T)
+    (hb : letI := B.isFiniteMeasure_volume_restrict
+      ∀ v : SobolevEuclideanZero (d + 1) 1 2 T,
+        convectionDiffusionForm T ε (closureWindLp B hW₀) b v =
+          Elliptic.load T (Lp.const 2 (μ[T]) (1 : ℝ)) v) :
+    ∀ᵐ x ∂μ[T], 0 ≤ fn (b : H[T]) x := by
+  let := B.isFiniteMeasure_volume_restrict
+  exact convectionDiffusion_ae_nonneg_of_nonneg_load F hd hW₀ hW hdiv hε
+    ((Lp.coeFn_const (p := 2) (μ[T]) (1 : ℝ)).mono fun x hx => by
+      change 0 ≤ (Lp.const 2 (μ[T]) (1 : ℝ)) x
+      rw [hx]; exact zero_le_one) b hb
+
+/-- On a nonempty bounded cell, the uniquely solvable unit-load problem
+produces an almost everywhere nonnegative bubble and a strictly positive
+weight as in (6.34). -/
+theorem existsUnique_residualFreeUnitBubble_nonneg_mean {d : ℕ}
+    {T : Opens (FlowSpace (d + 1))} {B : BoundaryData T}
+    (F : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity (d + 1) 2 T)
+    (hT : (T : Set (FlowSpace (d + 1))).Nonempty)
+    {W : FlowSpace (d + 1) → FlowSpace (d + 1)}
+    (hW₀ : ContinuousOn W (closure (T : Set (FlowSpace (d + 1)))))
+    (hW : ContDiffOnClosure ℝ 1 W (T : Set (FlowSpace (d + 1))))
+    (hdiv : EuclideanSpace.div W =ᵐ[μ[T]] 0) {ε : ℝ} (hε : 0 < ε) :
+    letI := B.isFiniteMeasure_volume_restrict
+    ∃! b : SobolevEuclideanZero (d + 1) 1 2 T,
+      (∀ v : SobolevEuclideanZero (d + 1) 1 2 T,
+        convectionDiffusionForm T ε (closureWindLp B hW₀) b v =
+          Elliptic.load T (Lp.const 2 (μ[T]) (1 : ℝ)) v) ∧
+      (∀ᵐ x ∂μ[T], 0 ≤ fn (b : H[T]) x) ∧ 0 < residualFreeBubbleParameter (b : H[T]) := by
+  let := B.isFiniteMeasure_volume_restrict
+  obtain ⟨b, hb, huniq⟩ := existsUnique_residualFreeUnitBubble F hd hW₀ hW hdiv hε
+  exact ⟨b, ⟨hb, residualFreeUnitBubble_ae_nonneg F hd hW₀ hW hdiv hε b hb,
+    residualFreeBubbleParameter_pos F hd hT hW₀ hW hdiv hε b hb⟩, fun c hc => huniq c hc.1⟩
+
+section AssemblyTopology
+
+open scoped Topology
+
+section GlobalBubbles
+
+variable {n : ℕ} {Ω T U : Opens (FlowSpace n)}
+
+local notation "H₀[" T "]" => SobolevEuclideanZero _ 1 2 T
+
+/-- Extend a homogeneous cell bubble by zero in the ambient domain.
+The zero extension preserves the weak coordinate derivatives. -/
+noncomputable def residualFreeBubbleCellExtension (Ω T : Opens (FlowSpace n)) :
+    H₀[T] →L[ℝ] H[Ω] :=
+  (restrictL ℝ (EuclideanSpace.basisFun (Fin n) ℝ).toBasis 1 2 volume
+    (le_top : Ω ≤ ⊤)).comp (SobolevEuclideanZero.extendZeroL n 2 T)
+
+/-- The volume representative of the bubble extension is zero off the cell. -/
+theorem fn_residualFreeBubbleCellExtension (b : H₀[T]) :
+    fn (residualFreeBubbleCellExtension Ω T b) =ᵐ[μ[Ω]]
+      (T : Set (FlowSpace n)).indicator (fn (b : H[T])) :=
+  (fn_restrictL (le_top : Ω ≤ ⊤) (SobolevEuclideanZero.extendZeroL n 2 T b)).trans
+    (ae_restrict_of_ae (SobolevEuclideanZero.fn_extendZeroL b))
+
+/-- The weak gradient of the extended bubble is its local gradient on the
+cell, extended by zero. -/
+theorem weakDeriv_residualFreeBubbleCellExtension (b : H₀[T]) (i : Fin n) :
+    (weakDeriv (residualFreeBubbleCellExtension Ω T b) (MultiIndexLE.single i) :
+      FlowSpace n → ℝ) =ᵐ[μ[Ω]]
+      (T : Set (FlowSpace n)).indicator (weakDeriv (b : H[T]) (MultiIndexLE.single i)) :=
+  (weakDeriv_restrictL (le_top : Ω ≤ ⊤) (SobolevEuclideanZero.extendZeroL n 2 T b)
+    (MultiIndexLE.single i)).trans
+    (ae_restrict_of_ae (SobolevEuclideanZero.weakDeriv_extendZeroL_single b i))
+
+/-- A zero-extended homogeneous bubble is in the global homogeneous Sobolev
+space. Extend the compactly supported approximating tests and pass to the
+limit using continuity of the zero-extension map. No boundary trace on the
+cell interface is needed for this construction. -/
+theorem residualFreeBubbleCellExtension_mem_zero (h : T ≤ Ω) (b : H₀[T]) :
+    residualFreeBubbleCellExtension Ω T b ∈ H₀[Ω] := by
+  obtain ⟨u, φ, hφ, ht⟩ := SobolevMultiIndexZero.exists_seq_testFunction_tendsto b.property
+  let v : ℕ → H₀[T] :=
+    fun m => ⟨u m, SobolevMultiIndexZero.testFunctions_le ⟨φ m, hφ m⟩⟩
+  have htv : Filter.Tendsto v Filter.atTop (𝓝 b) := tendsto_subtype_rng.mpr ht
+  apply SobolevMultiIndexZero.isClosed.mem_of_tendsto
+    ((residualFreeBubbleCellExtension Ω T).continuous.tendsto b |>.comp htv)
+  apply Filter.Eventually.of_forall
+  intro m
+  apply SobolevMultiIndexZero.testFunctions_le
+  refine ⟨⟨φ m, (φ m).contDiff, (φ m).hasCompactSupport,
+    (φ m).tsupport_subset.trans h⟩, ?_⟩
+  exact (fn_residualFreeBubbleCellExtension (Ω := Ω) (v m)).trans
+    (ae_restrict_of_ae (SobolevMultiIndexZero.indicator_fn_ae_eq_testFunction (hφ m)))
+
+/-- Restriction to the bubble's own element recovers the original
+homogeneous Sobolev function. -/
+theorem residualFreeBubbleCellExtension_restrict (h : T ≤ Ω) (b : H₀[T]) :
+    restrictL ℝ (EuclideanSpace.basisFun (Fin n) ℝ).toBasis 1 2 volume h
+      (residualFreeBubbleCellExtension Ω T b) = (b : H[T]) := by
+  apply ext_of_fn_ae_eq
+  have hm : μ[T] ≤ μ[Ω] := Measure.restrict_mono h le_rfl
+  have he : fn (residualFreeBubbleCellExtension Ω T b) =ᵐ[μ[T]]
+      (T : Set (FlowSpace n)).indicator (fn (b : H[T])) :=
+    ae_mono hm (fn_residualFreeBubbleCellExtension b)
+  exact (fn_restrictL h _).trans
+    (he.trans (indicator_ae_eq_restrict T.isOpen.measurableSet.nullMeasurableSet))
+
+/-- Restriction to a volume-disjoint cell gives the zero Sobolev element. -/
+theorem residualFreeBubbleCellExtension_restrict_of_disjoint (h : T ≤ Ω)
+    (hd : AEDisjoint (volume : Measure (FlowSpace n)) (T : Set (FlowSpace n)) (U : Set _))
+    (b : H₀[U]) :
+    restrictL ℝ (EuclideanSpace.basisFun (Fin n) ℝ).toBasis 1 2 volume h
+      (residualFreeBubbleCellExtension Ω U b) = 0 := by
+  apply ext_of_fn_ae_eq
+  have hm : μ[T] ≤ μ[Ω] := Measure.restrict_mono h le_rfl
+  have hn : ∀ᵐ x ∂μ[T], x ∉ (U : Set (FlowSpace n)) := by
+    rw [ae_iff]
+    change μ[T] ((U : Set (FlowSpace n))ᶜᶜ) = 0
+    rw [compl_compl, Measure.restrict_apply U.isOpen.measurableSet, inter_comm]
+    exact hd
+  have he : fn (residualFreeBubbleCellExtension Ω U b) =ᵐ[μ[T]]
+      (U : Set (FlowSpace n)).indicator (fn (b : H[U])) :=
+    ae_mono hm (fn_residualFreeBubbleCellExtension b)
+  have hz : (U : Set (FlowSpace n)).indicator (fn (b : H[U])) =ᵐ[μ[T]] 0 :=
+    hn.mono fun x hx => indicator_of_notMem hx _
+  exact (fn_restrictL h _).trans (he.trans (hz.trans fn_zero.symm))
+
+variable {σ : Measure (FlowSpace n)} {E : Type*} [Fintype E]
+
+/-- Assemble element bubbles by summing their Sobolev zero extensions. -/
+noncomputable def residualFreeBubbleAssembly (M : Chapter01.PoissonElementPartition Ω σ E) :
+    (∀ e, H₀[M.cell e]) →L[ℝ] H[Ω] :=
+  ∑ e, (residualFreeBubbleCellExtension Ω (M.cell e)).comp
+    (ContinuousLinearMap.proj (R := ℝ) e)
+
+/-- The cell expansion is recovered by the corresponding finite sum. -/
+theorem residualFreeBubbleAssembly_apply (M : Chapter01.PoissonElementPartition Ω σ E)
+    (b : ∀ e, H₀[M.cell e]) :
+    residualFreeBubbleAssembly M b =
+      ∑ e, residualFreeBubbleCellExtension Ω (M.cell e) (b e) := by
+  simp only [residualFreeBubbleAssembly, sum_apply,
+    ContinuousLinearMap.comp_apply, ContinuousLinearMap.proj_apply]
+
+/-- A restriction of the assembled bubble recovers the input in that
+cell. Thus bubbles on distinct cells contribute independently. -/
+theorem residualFreeBubbleAssembly_restrict (M : Chapter01.PoissonElementPartition Ω σ E)
+    (b : ∀ e, H₀[M.cell e]) (e : E) :
+    Chapter01.poissonCellRestriction M e (residualFreeBubbleAssembly M b) =
+      (b e : H[M.cell e]) := by
+  classical
+  rw [residualFreeBubbleAssembly_apply, map_sum, Finset.sum_eq_single e]
+  · exact residualFreeBubbleCellExtension_restrict (M.cell_le e) (b e)
+  · intro k _ hk
+    exact residualFreeBubbleCellExtension_restrict_of_disjoint (M.cell_le e)
+      (M.volume_disjoint hk.symm) (b k)
+  · simp
+
+/-- Each global bubble has a unique tuple of cell bubbles. -/
+theorem residualFreeBubbleAssembly_injective (M : Chapter01.PoissonElementPartition Ω σ E) :
+    Function.Injective (residualFreeBubbleAssembly M) := by
+  intro b c h
+  funext e
+  apply Subtype.ext
+  rw [← residualFreeBubbleAssembly_restrict M b e,
+    ← residualFreeBubbleAssembly_restrict M c e, h]
+
+/-- The bubble space in (6.25)–(6.26), realized as the direct sum of the
+zero-extended homogeneous Sobolev spaces on a finite cell partition. -/
+noncomputable def residualFreeBubbleSpace (M : Chapter01.PoissonElementPartition Ω σ E) :
+    Submodule ℝ H[Ω] :=
+  (residualFreeBubbleAssembly M).toLinearMap.range
+
+/-- Every assembled bubble has zero global Dirichlet trace in the sense of
+membership in the closure of compactly supported smooth functions. -/
+theorem residualFreeBubbleSpace_le_zero (M : Chapter01.PoissonElementPartition Ω σ E) :
+    residualFreeBubbleSpace M ≤ H₀[Ω] := by
+  rintro _ ⟨b, rfl⟩
+  rw [show (residualFreeBubbleAssembly M).toLinearMap b = residualFreeBubbleAssembly M b from rfl,
+    residualFreeBubbleAssembly_apply]
+  exact Submodule.sum_mem _ fun e _ => residualFreeBubbleCellExtension_mem_zero (M.cell_le e) (b e)
+
+/-- Adjoining the residual-free bubbles to a conforming space preserves any
+prescribed essential trace, since every bubble has zero full trace. -/
+theorem residualFreeBubbleEnrichment_le_traceKer {B : BoundaryData Ω} (F : B.TraceFamily)
+    (M : Chapter01.PoissonElementPartition Ω σ E) (Γ : Set (FlowSpace n))
+    (S : Submodule ℝ H[Ω]) (hS : S ≤ (Chapter01.poissonBoundaryTrace F Γ).ker) :
+    S ⊔ residualFreeBubbleSpace M ≤ (Chapter01.poissonBoundaryTrace F Γ).ker := by
+  refine sup_le hS fun v hv => ?_
+  change Chapter01.poissonBoundaryTrace F Γ v = 0
+  simp [Chapter01.poissonBoundaryTrace,
+    F.traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top (residualFreeBubbleSpace_le_zero M hv)]
+
+end GlobalBubbles
+
+
+section BubbleTesting
+
+variable {n : ℕ} {Ω T : Opens (FlowSpace n)}
+
+local notation "H₀[" T "]" => SobolevEuclideanZero _ 1 2 T
+local notation "restrict₁[" h "]" =>
+  (restrictL ℝ (OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin _) ℝ)) 1 2 volume h)
+
+private theorem integral_bubble_indicator (h : T ≤ Ω) (g : FlowSpace n → ℝ) :
+    (∫ x, (T : Set (FlowSpace n)).indicator g x ∂(μ[Ω])) =
+      ∫ x, g x ∂(μ[T]) := by
+  rw [integral_indicator T.isOpen.measurableSet,
+    Measure.restrict_restrict T.isOpen.measurableSet, inter_eq_left.mpr h]
+
+set_option maxHeartbeats 1000000 in
+-- Comparing weak coordinate derivatives across restricted measures takes extra unfolding.
+/-- A global test formed by zero extension yields exactly the cell
+convection–diffusion form with the restricted trial and wind. -/
+theorem convectionDiffusionForm_apply_bubbleExtension (h : T ≤ Ω) (ε : ℝ)
+    (w : Lp (FlowSpace n) ⊤ (μ[Ω])) (u : H[Ω]) (b : H₀[T]) :
+    convectionDiffusionForm Ω ε w u (residualFreeBubbleCellExtension Ω T b) =
+      convectionDiffusionForm T ε (Lp.monoMeasureL (Measure.restrict_mono h le_rfl) w)
+        (restrict₁[h] u) b := by
+  let g (x : FlowSpace n) := ∑ i : Fin n,
+    weakDeriv u (MultiIndexLE.single i) x * weakDeriv (b : H[T]) (MultiIndexLE.single i) x
+  let v := residualFreeBubbleCellExtension Ω T b
+  have hd₀ : ∀ᵐ x ∂μ[Ω], ∀ i : Fin n,
+      weakDeriv v (MultiIndexLE.single i) x =
+        (T : Set (FlowSpace n)).indicator (weakDeriv (b : H[T]) (MultiIndexLE.single i)) x :=
+    ae_all_iff.mpr fun i => weakDeriv_residualFreeBubbleCellExtension b i
+  have hd₁ : ∀ᵐ x ∂μ[T], ∀ i : Fin n,
+      weakDeriv (restrict₁[h] u) (MultiIndexLE.single i) x =
+        weakDeriv u (MultiIndexLE.single i) x :=
+    ae_all_iff.mpr fun i => weakDeriv_restrictL h u (MultiIndexLE.single i)
+  have hD : Elliptic.dirichletForm Ω u v = Elliptic.dirichletForm T (restrict₁[h] u) b := by
+    rw [Elliptic.dirichletForm_apply, Elliptic.dirichletForm_apply]
+    calc
+      _ = ∫ x, (T : Set (FlowSpace n)).indicator g x ∂(μ[Ω]) := by
+        apply integral_congr_ae
+        filter_upwards [hd₀] with x hx
+        by_cases hxT : x ∈ (T : Set (FlowSpace n))
+        · rw [indicator_of_mem hxT]
+          exact Finset.sum_congr rfl fun i _ => by rw [hx i, indicator_of_mem hxT]
+        · rw [indicator_of_notMem hxT]
+          exact Finset.sum_eq_zero fun i _ => by rw [hx i, indicator_of_notMem hxT, mul_zero]
+      _ = ∫ x, g x ∂(μ[T]) := integral_bubble_indicator h g
+      _ = _ := integral_congr_ae (hd₁.mono fun x hx => Finset.sum_congr rfl fun i _ => by
+        rw [hx i])
+  let wT : Lp (FlowSpace n) ⊤ (μ[T]) :=
+    Lp.monoMeasureL (Measure.restrict_mono h le_rfl) w
+  let q (x : FlowSpace n) := ⟪w x, gradFn u x⟫_ℝ * fn (b : H[T]) x
+  have hwind : (wT : FlowSpace n → FlowSpace n) =ᵐ[μ[T]] w :=
+    Lp.coeFn_monoMeasureL (Measure.restrict_mono h le_rfl) w
+  have hC : convectionForm Ω w u v = convectionForm T wT (restrict₁[h] u) b := by
+    rw [convectionForm_apply, convectionForm_apply]
+    calc
+      _ = ∫ x, (T : Set (FlowSpace n)).indicator q x ∂(μ[Ω]) := by
+        apply integral_congr_ae
+        filter_upwards [fn_residualFreeBubbleCellExtension (Ω := Ω) b] with x hx
+        change ⟪w x, gradFn u x⟫_ℝ * fn v x = _
+        by_cases hxT : x ∈ (T : Set (FlowSpace n))
+        · rw [hx, indicator_of_mem hxT, indicator_of_mem hxT]
+        · rw [hx, indicator_of_notMem hxT, indicator_of_notMem hxT, mul_zero]
+      _ = ∫ x, q x ∂(μ[T]) := integral_bubble_indicator h q
+      _ = _ := by
+        apply integral_congr_ae
+        filter_upwards [hd₁, hwind] with x hx hw
+        have he : gradFn (restrict₁[h] u) x = gradFn u x := by
+          ext i
+          rw [gradFn_apply, gradFn_apply, hx i]
+        dsimp [q]
+        rw [he, hw]
+  rw [convectionDiffusionForm_apply, convectionDiffusionForm_apply, hD, hC]
+
+/-- The volume load of a zero-extended test is exactly its cell load. -/
+theorem load_apply_bubbleExtension (h : T ≤ Ω) (f : L²[Ω]) (b : H₀[T]) :
+    Elliptic.load Ω f (residualFreeBubbleCellExtension Ω T b) =
+      Elliptic.load T (Lp.monoMeasureL (Measure.restrict_mono h le_rfl) f) b := by
+  let q (x : FlowSpace n) := f x * fn (b : H[T]) x
+  rw [Elliptic.load_apply, Elliptic.load_apply]
+  calc
+    _ = ∫ x, (T : Set (FlowSpace n)).indicator q x ∂(μ[Ω]) := by
+      apply integral_congr_ae
+      filter_upwards [fn_residualFreeBubbleCellExtension (Ω := Ω) b] with x hx
+      change f x * fn (residualFreeBubbleCellExtension Ω T b) x = _
+      by_cases hxT : x ∈ (T : Set (FlowSpace n))
+      · rw [hx, indicator_of_mem hxT, indicator_of_mem hxT]
+      · rw [hx, indicator_of_notMem hxT, indicator_of_notMem hxT, mul_zero]
+    _ = ∫ x, q x ∂(μ[T]) := integral_bubble_indicator h q
+    _ = _ := by
+      apply integral_congr_ae
+      exact (Lp.coeFn_monoMeasureL (Measure.restrict_mono h le_rfl) f).mono fun x hx => by
+        dsimp [q]
+        rw [hx]
+
+end BubbleTesting
+
+
+section LocalBubbleEquation
+
+variable {n : ℕ} {Ω : Opens (FlowSpace n)} {E : Type*} [Fintype E]
+
+local notation "H₀[" T "]" => SobolevEuclideanZero _ 1 2 T
+local notation "lower[" T "]" =>
+  (toLowerOrderL ℝ (OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin _) ℝ)) 2 T volume
+    (by decide : (1 : ℕ) ≤ 2))
+
+/-- A single extended cell test belongs to the global bubble space. -/
+theorem residualFreeBubbleCellExtension_mem_space {σ : Measure (FlowSpace n)}
+    (M : Chapter01.PoissonElementPartition Ω σ E) (e : E) (c : H₀[M.cell e]) :
+    residualFreeBubbleCellExtension Ω (M.cell e) c ∈ residualFreeBubbleSpace M := by
+  classical
+  refine ⟨Pi.single e c, ?_⟩
+  change residualFreeBubbleAssembly M (Pi.single e c) = _
+  rw [residualFreeBubbleAssembly_apply, Finset.sum_eq_single e]
+  · rw [Pi.single_eq_same]
+  · intro k _ hk
+    rw [Pi.single_eq_of_ne hk, map_zero]
+  · simp
+
+private theorem dirichletForm_apply_bubble {T : Opens (FlowSpace n)} {B : BoundaryData T}
+    (F : B.TraceFamily) (u : H₂[T]) (c : H₀[T]) :
+    Elliptic.dirichletForm T (lower[T] u) c = Elliptic.load T (-sobolevLaplacianL T u) c := by
+  have hc := F.traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top c.property
+  have hg := Chapter01.greenPoisson_h2 F u (c : H[T])
+  rwa [Chapter01.poissonWeakLoad_apply, hc, inner_zero_right, add_zero] at hg
+
+set_option maxHeartbeats 800000 in
+-- Restricting the Sobolev form and identifying the local H² representative needs unfolding.
+/-- Equations (6.27)–(6.28) of [elman2014finite] in weak form. Testing an
+enriched Galerkin solution with a single cell bubble gives the equation
+for its local component, with source equal to the strong residual of its
+discrete part. The natural boundary load on the extended test vanishes. -/
+theorem residualFreeBubble_localEquation {G : BoundaryData Ω} (F : G.TraceFamily)
+    (ΓN : Set (FlowSpace n)) (M : Chapter01.PoissonElementPartition Ω (G.σ.restrict ΓN) E)
+    {X : Submodule ℝ H[Ω]} (B : StreamlineBrokenH2 M X)
+    (w : Lp (FlowSpace n) ⊤ (μ[Ω])) (ε : ℝ) (f : L²[Ω]) (g : Lp ℝ 2 (G.σ.restrict ΓN))
+    (S : Submodule ℝ H[Ω]) (lift : H[Ω]) (u : X) (b : ∀ e, H₀[M.cell e])
+    (hGal : IsConvectionDiffusionGalerkin (convectionDiffusionForm Ω ε w)
+      (convectionDiffusionLoad Ω ε (Chapter01.poissonBoundaryTrace F ΓN) f g)
+      (S ⊔ residualFreeBubbleSpace M) lift ((u : H[Ω]) + residualFreeBubbleAssembly M b))
+    (e : E) {Gₑ : BoundaryData (M.cell e)} (Fₑ : Gₑ.TraceFamily) (c : H₀[M.cell e]) :
+    convectionDiffusionForm (M.cell e) ε (streamlineCellWind M w e) (b e) c =
+      Elliptic.load (M.cell e)
+        (elementResidual ε (streamlineCellSource M f e) (streamlineCellWind M w e)
+          (Chapter01.poissonCellRestriction M e (u : H[Ω])) (streamlineCellLaplacian B e u)) c := by
+  let z := residualFreeBubbleCellExtension Ω (M.cell e) c
+  have hz : z ∈ S ⊔ residualFreeBubbleSpace M :=
+    (show residualFreeBubbleSpace M ≤ S ⊔ residualFreeBubbleSpace M from le_sup_right)
+      (residualFreeBubbleCellExtension_mem_space M e c)
+  have ht : Chapter01.poissonBoundaryTrace F ΓN z = 0 := by
+    have h0 := F.traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top
+      (residualFreeBubbleCellExtension_mem_zero (M.cell_le e) c)
+    simp [Chapter01.poissonBoundaryTrace, z, h0]
+  have he := hGal.2 z hz
+  rw [convectionDiffusionLoad_apply, ht, inner_zero_right, mul_zero, add_zero] at he
+  change convectionDiffusionForm Ω ε w ((u : H[Ω]) + residualFreeBubbleAssembly M b)
+    (residualFreeBubbleCellExtension Ω (M.cell e) c) =
+      Elliptic.load Ω f (residualFreeBubbleCellExtension Ω (M.cell e) c) at he
+  rw [convectionDiffusionForm_apply_bubbleExtension (M.cell_le e),
+    load_apply_bubbleExtension (M.cell_le e)] at he
+  let T := M.cell e
+  let wₑ := streamlineCellWind M w e
+  let fₑ := streamlineCellSource M f e
+  let uₑ := Chapter01.poissonCellRestriction M e (u : H[Ω])
+  let Δu := streamlineCellLaplacian B e u
+  change convectionDiffusionForm T ε wₑ
+    (Chapter01.poissonCellRestriction M e ((u : H[Ω]) + residualFreeBubbleAssembly M b)) c =
+      Elliptic.load T fₑ c at he
+  rw [map_add, residualFreeBubbleAssembly_restrict] at he
+  have hD : Elliptic.dirichletForm T uₑ c = Elliptic.load T (-Δu) c := by
+    rw [show uₑ = lower[T] (B.cellH2 e u) from (B.compatible e u).symm]
+    exact dirichletForm_apply_bubble Fₑ (B.cellH2 e u) c
+  rw [map_add, add_apply] at he
+  change convectionDiffusionForm T ε wₑ (b e) c =
+    Elliptic.load T (elementResidual ε fₑ wₑ uₑ Δu) c
+  calc
+    _ = Elliptic.load T fₑ c - convectionDiffusionForm T ε wₑ uₑ c := by
+      exact eq_sub_of_add_eq
+        ((add_comm (convectionDiffusionForm T ε wₑ (b e) c)
+          (convectionDiffusionForm T ε wₑ uₑ c)).trans he)
+    _ = _ := by
+      rw [convectionDiffusionForm_apply, hD, convectionForm_apply_inner]
+      simp only [elementResidual, Elliptic.load_apply_inner, inner_neg_left, inner_sub_left,
+        inner_add_left, real_inner_smul_left, fnL_eq_weakDeriv_zero]
+      ring
+
+end LocalBubbleEquation
+
+
+section DisjointEnrichment
+
+variable {d : ℕ} {Ω : Opens (FlowSpace (d + 1))} {σ : Measure (FlowSpace (d + 1))}
+  {E : Type*} [Fintype E]
+
+set_option maxHeartbeats 800000 in
+-- The compatible H² cell lift and the homogeneous trace both enter Green's identity.
+/-- The conforming carrier and bubble space in (6.26) intersect only at zero
+when the discrete carriers are harmonic on the cells. Each overlap component
+has zero boundary trace and zero weak Laplacian, so it has zero gradient. -/
+theorem residualFreeBubbleSpace_disjoint_of_zeroLaplacian
+    (M : Chapter01.PoissonElementPartition Ω σ E) {X : Submodule ℝ H[Ω]}
+    (B : StreamlineBrokenH2 M X) (hΔ : ∀ e (u : X), streamlineCellLaplacian B e u = 0)
+    (G : ∀ e, BoundaryData (M.cell e)) (F : ∀ e, (G e).TraceFamily) :
+    Disjoint X (residualFreeBubbleSpace M) := by
+  rw [Submodule.disjoint_def]
+  rintro _ hx ⟨b, rfl⟩
+  let u : X := ⟨residualFreeBubbleAssembly M b, hx⟩
+  have hb (e : E) : b e = 0 := by
+    let T := M.cell e
+    let c := b e
+    have he := dirichletForm_apply_bubble (F e) (B.cellH2 e u) c
+    have hL : toLowerOrderL ℝ (EuclideanSpace.basisFun (Fin (d + 1)) ℝ).toBasis 2 T volume
+        (by decide : (1 : ℕ) ≤ 2) (B.cellH2 e u) = (c : H[T]) :=
+      (B.compatible e u).trans (residualFreeBubbleAssembly_restrict M b e)
+    have hl : sobolevLaplacianL T (B.cellH2 e u) = 0 := hΔ e u
+    rw [hL, hl, neg_zero, Elliptic.load_apply_inner, inner_zero_left,
+      Elliptic.dirichletForm_self_eq_gradNorm_sq] at he
+    have hgrad : gradNorm (c : H[T]) = 0 := sq_eq_zero_iff.mp he
+    obtain ⟨r, hr⟩ :=
+      (Metric.isBounded_iff_subset_ball (0 : FlowSpace (d + 1))).mp (G e).isBounded
+    have hR := hr.trans (Metric.ball_subset_ball (le_max_right (1 : ℝ) r))
+    have hp := SobolevEuclideanZero.norm_le_gradNorm ENNReal.ofNat_ne_top
+      (show 0 ≤ max 1 r from zero_le_one.trans (le_max_left _ _)) hR c
+    rw [hgrad, mul_zero] at hp
+    exact Subtype.ext (norm_le_zero_iff.mp hp)
+  have hz : b = 0 := funext hb
+  change residualFreeBubbleAssembly M b = 0
+  rw [hz]
+  exact (residualFreeBubbleAssembly M).map_zero
+
+end DisjointEnrichment
+
+
+end AssemblyTopology
 
 section TriangleQuadrature
 
