@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectangleOrientedMacroelementPairs"
+source = "elman2014finite, Theorem 3.11, one orientation per interface"
+
+[[node]]
+id = "StokesRectangleMacroelementNodes"
+source = "elman2014finite, Theorem 3.11, interface node family"
+
+[[node]]
+id = "stokesRectanglePairFlux"
+source = "elman2014finite, Theorem 3.11, physical flux across a pair of macroelements"
+
+[[node]]
+id = "stokesRectangleConservativeNodalData"
+source = "elman2014finite, Theorem 3.11, sum of normal flux corrections"
+
+[[node]]
+id = "stokesRectangleConservativeNodalData_zero_of_essential"
+source = "elman2014finite, Theorem 3.11, essential trace of the corrected data"
+
+[[node]]
+id = "stokesRectangleConservativeNodalData_pairFlux_eq"
+source = "elman2014finite, Theorem 3.11, all oriented fluxes match"
+
+[[node]]
+id = "stokesRectangleConservativeNodalData_divergence_preserving"
+source = "elman2014finite, Theorem 3.11, integrated weak divergence preservation"

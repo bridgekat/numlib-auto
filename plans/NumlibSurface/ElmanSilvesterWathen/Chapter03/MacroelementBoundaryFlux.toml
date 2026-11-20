@@ -1,0 +1,37 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectangleSideFlux"
+source = "elman2014finite, Theorem 3.11, signed physical side flux"
+
+[[node]]
+id = "stokesRectangleSideFlux_partner"
+source = "elman2014finite, Theorem 3.11, opposite fine-side fluxes"
+
+[[node]]
+id = "stokesRectangleMacroelementInterfaceSides"
+source = "elman2014finite, Theorem 3.11, macroelement boundary incidences"
+
+[[node]]
+id = "stokesRectangleMacroelement_integral_divergence_eq_interfaceFlux"
+source = "elman2014finite, Theorem 3.11, smooth macroelement flux balance"
+
+[[node]]
+id = "stokesRectangleSideFlux_glued"
+source = "elman2014finite, Theorem 3.11, side flux of glued nodal data"
+
+[[node]]
+id = "stokesRectangleMacroelement_Q1_integral_divergence_eq_interfaceFlux"
+source = "elman2014finite, Theorem 3.11, fitted nodal flux balance"
+
+[[node]]
+id = "stokesRectangleMacroelementPairSides"
+source = "elman2014finite, Theorem 3.11, sides shared by two neighboring macroelements"
+
+[[node]]
+id = "stokesRectangleMacroelement_sum_interfaceFlux_eq_sum_pairFlux"
+source = "elman2014finite, Theorem 3.11, grouping fluxes by neighbor"
+
+[[node]]
+id = "stokesRectangleMacroelement_pairFlux_swap"
+source = "elman2014finite, Theorem 3.11, interface orientation invariance of flux balance"

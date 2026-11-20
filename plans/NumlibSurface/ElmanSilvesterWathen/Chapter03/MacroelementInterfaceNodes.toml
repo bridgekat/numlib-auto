@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectangleNodalSideFlux"
+source = "elman2014finite, Theorem 3.11, linear side flux in nodal data"
+
+[[node]]
+id = "stokesRectangleNodalPairFlux"
+source = "elman2014finite, Theorem 3.11, linear interface flux in nodal data"
+
+[[node]]
+id = "stokesRectangleNodalPairFlux_eq_integral"
+source = "elman2014finite, Theorem 3.11, actual arclength flux of nodal data"
+
+[[node]]
+id = "StokesRectangleInterfaceNode"
+source = "elman2014finite, Theorem 3.11, geometry of an isolated normal correction"
+
+[[node]]
+id = "StokesRectangleInterfaceNode.nodalData"
+source = "elman2014finite, Theorem 3.11, globally fitted unit-normal nodal data"
+
+[[node]]
+id = "StokesRectangleInterfaceNode.nodalData_zero_of_essential"
+source = "elman2014finite, Theorem 3.11, zero essential nodal trace"
+
+[[node]]
+id = "StokesRectangleInterfaceNode.nodalPairFlux_self"
+source = "elman2014finite, Theorem 3.11, unit correction flux"
+
+[[node]]
+id = "StokesRectangleInterfaceNode.nodalPairFlux_other"
+source = "elman2014finite, Theorem 3.11, isolated flux support"

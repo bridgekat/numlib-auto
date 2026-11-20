@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "StokesRectangleMacroelementGeometry.fine_cell_le"
+source = "elman2014finite, Theorem 3.11, containment of fine cells in their macroelement"

@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangleQ1VertexHat_restrict_eq_zero_of_not_vertex"
+source = "elman2014finite, Theorem 3.11, Sobolev support of interface hats"
+
+[[node]]
+id = "poissonRectanglePartition_sum_gradNorm_sq_le"
+source = "elman2014finite, Theorem 3.11, gradient estimate using bounded overlap"

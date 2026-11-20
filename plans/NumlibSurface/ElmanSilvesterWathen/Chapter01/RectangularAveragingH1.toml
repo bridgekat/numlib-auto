@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "exists_poissonRectangleAveragingInterpolant_H1_norm_le"
+source = "elman2014finite, Theorem 3.11, full norm of the preliminary transfer"

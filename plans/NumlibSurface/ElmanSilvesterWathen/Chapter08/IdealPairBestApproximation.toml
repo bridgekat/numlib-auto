@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "stokesRectangleCoarseMeanZero_infDist_le"
+source = "elman2014finite, Theorem 3.11, coarse-pressure best error in the mean-zero gauge"
+
+[[node]]
+id = "exists_stokesRectangleVelocity_inclusion_infDist_le"
+source = "elman2014finite, Theorem 3.11, first-order velocity best approximation"

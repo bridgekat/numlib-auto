@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "poissonRectangleSideLength_eq_endpoint_dist"
+source = "elman2014finite, Theorem 3.11, physical length of an interface side"
+
+[[node]]
+id = "stokesRectangleMacroelement_sideLength_le"
+source = "elman2014finite, Theorem 3.11, uniform within-macroelement length ratio"
