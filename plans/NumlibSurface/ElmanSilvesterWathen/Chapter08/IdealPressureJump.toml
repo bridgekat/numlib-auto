@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "idealNavierStokesPressureJump"
+source = "elman2014finite, Proposition 8.8 and Eq. (8.57)"
+
+[[node]]
+id = "idealNavierStokesPressureJump_eq_zero_of_macroconstant"
+source = "elman2014finite, Proposition 8.8 and Eq. (8.57)"
+
+[[node]]
+id = "idealNavierStokesPressurePenalty"
+source = "elman2014finite, Proposition 8.8 and Eq. (8.57)"
+
+[[node]]
+id = "idealNavierStokesPressurePenalty_expansion"
+source = "elman2014finite, Proposition 8.8 and Eq. (8.57)"

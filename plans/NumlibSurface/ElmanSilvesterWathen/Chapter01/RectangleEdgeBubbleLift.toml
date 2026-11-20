@@ -47,3 +47,7 @@ source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
 [[node]]
 id = "exists_poissonRectangleAdjustedEdgeBubbleLift"
 source = "elman2014finite, Eq. (1.110) and Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleSideMeasure_real_pos"
+source = "elman2014finite, Section 1.5.2 and Eq. (3.84), physical side arclength"

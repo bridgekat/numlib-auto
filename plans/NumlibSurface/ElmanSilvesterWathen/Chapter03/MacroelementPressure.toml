@@ -1,0 +1,93 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "StokesRectangleMacroelementPartition"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectangleMacroelementCells"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectangleMacroelementMeanArea"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectanglePZeroJump"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectangleMacroelementJump"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectangleMacroelementJump_eq_integrals"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectangleMacroelementMeanArea_nonneg"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectangleMacroelementJump_nonneg"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectangleMacroelementJump_eq_zero_of_macroconstant"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectangleElementPartition"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectanglePressureBasis"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectanglePressureMean"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectanglePressureMean_apply"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectanglePressureMean_basis"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectanglePZeroExpansion"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectanglePZeroExpansion_apply"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectanglePZeroExpansion_mean"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectanglePZeroExpansion_range"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectanglePZeroExpansion_norm_sq"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectangleMacroelementPressureForm"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectangleMacroelementPressureForm_apply"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "stokesRectangleMacroelementPressureForm_expansion"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"
+
+[[node]]
+id = "lemma_3_12"
+source = "elman2014finite, Eq. (3.84), Eqs. (3.131)–(3.134), Lemma 3.12"

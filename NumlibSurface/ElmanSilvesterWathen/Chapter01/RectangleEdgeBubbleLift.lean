@@ -39,6 +39,22 @@ private theorem poissonRectangleVertex_injective (T : PoissonRectangle) : Functi
   funext k
   exact q1Axis_injective (congrArg (fun x : V => x k) hnode)
 
+/-- The arclength of each physical rectangular side is positive. -/
+theorem poissonRectangleSideMeasure_real_pos (e : I × Fin 4) :
+    0 < (poissonRectangleSideMeasure M e).real univ := by
+  let p := (poissonRectangleSideEndpoints M e).1
+  let q := (poissonRectangleSideEndpoints M e).2
+  have hneq : q ≠ p := by
+    intro h
+    have hside (a : Fin 4) : PoissonRectangle.edgeEnd a ≠ PoissonRectangle.edgeStart a := by
+      fin_cases a <;> decide
+    exact hside e.2 (poissonRectangleVertex_injective (M.cells e.1) h)
+  change 0 < (edgeMeasure p q).real univ
+  rw [measureReal_def, edgeMeasure_apply p q MeasurableSet.univ]
+  simp only [preimage_univ, univ_inter, Real.volume_Icc, sub_zero, ENNReal.ofReal_one,
+    mul_one, ENNReal.toReal_ofReal (norm_nonneg _)]
+  exact norm_pos_iff.mpr (sub_ne_zero.mpr hneq)
+
 private theorem side_endpoints_index_injective (T : PoissonRectangle) :
     Function.Injective (fun a => (T.vertex (PoissonRectangle.edgeStart a),
       T.vertex (PoissonRectangle.edgeEnd a))) := by

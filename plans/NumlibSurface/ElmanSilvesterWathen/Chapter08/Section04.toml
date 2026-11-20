@@ -62,20 +62,11 @@ geometry before deriving the mesh-rate consequences.
 deps = ["theorem_8_5"]
 
 [[node]]
-id = "idealNavierStokesPressureJump"
-kind = "definition"
-source = 'elman2014finite, Eq. (8.57)'
-desc = '''
-Use b(u_h,q_h)−(1/(4ν))∑_M |M|∑_{e∈Γ_M} ⟨[p_h]_e,[q_h]_e⟩_{Ē}=0, with the normalized jump inner product of Chapter 3 and at least one interior velocity node on each common macroelement boundary.
-'''
-deps = ["navierStokesEnergyForms"]
-
-[[node]]
 id = "proposition_8_8"
 kind = "theorem"
 source = 'elman2014finite, Proposition 8.8 and Eq. (8.58)'
 desc = '''
-On the H²-regular nonsingular branch, use Q₁–P₀ on aspect-ratio-bounded rectangles with ideal jump (8.57) and the stated macroelement interface node condition. For each ℛ∈Λ and small h=max edge length, the summed X/M error is ≤C₁ h(‖D²u‖₂+‖Dp‖₂), C₁ independent of h. Use the stabilized version of the nonlinear Galerkin perturbation argument and the stability/consistency estimates of Chapter 3.
+On the H²-regular nonsingular branch, use Q₁–P₀ on aspect-ratio-bounded rectangles with ideal jump (8.57) and the stated macroelement interface node condition. For each ℛ∈Λ and small h=max edge length, the summed X/M error is ≤C₁ h(‖D²u‖₂+‖Dp‖₂), C₁ independent of h. The physical ideal jump and its vanishing on macroelement constants are proved. The reference-graph fluctuation bound and the abstract stabilized nonlinear Galerkin approximation including a lift are available. Derive the mesh-wide stability and the macroelement-constant pressure approximation before applying the approximation theorem.
 '''
 deps = ["idealNavierStokesPressureJump", "IsNavierStokesHkRegular", "IsNonsingularNavierStokesBranch"]
 

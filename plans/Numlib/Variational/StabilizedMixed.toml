@@ -1,0 +1,13 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "stabilizedMixedForm"
+source = "elman2014finite, Theorem 3.11 and Eqs. (3.133)–(3.134)"
+
+[[node]]
+id = "stabilizedMixedForm_apply"
+source = "elman2014finite, Theorem 3.11 and Eqs. (3.133)–(3.134)"
+
+[[node]]
+id = "stabilizedMixedForm_bStable_of_coarsePressure"
+source = "elman2014finite, Theorem 3.11 and Eqs. (3.133)–(3.134)"
