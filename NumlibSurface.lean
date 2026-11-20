@@ -279,6 +279,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.TimeAccuracy
+import NumlibSurface.ElmanSilvesterWathen.Chapter10.ThetaAccuracy
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02

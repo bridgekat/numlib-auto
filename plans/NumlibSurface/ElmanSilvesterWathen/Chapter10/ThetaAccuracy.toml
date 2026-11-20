@@ -1,0 +1,61 @@
+namespace = "ElmanSilvesterWathen.Chapter10"
+
+[[node]]
+id = 'backwardEuler_increment_defect_le'
+source = 'elman2014finite, Algorithm 10.3, backward Euler increment defect'
+
+[[node]]
+id = 'thetaMidpoint_average_error_le'
+source = 'elman2014finite, Algorithm 10.3, endpoint average at the midpoint'
+
+[[node]]
+id = 'thetaMidpoint_increment_defect_le'
+source = 'elman2014finite, Algorithm 10.3, midpoint quadrature defect'
+
+[[node]]
+id = 'thetaMomentumStepDefect'
+source = 'elman2014finite, (10.25) and (10.26), scaled reduced momentum defect'
+
+[[node]]
+id = 'thetaMomentumStepDefect_eq_smul_rate'
+source = 'elman2014finite, (10.25) and (10.26), relation to the reduced rate equation'
+
+[[node]]
+id = 'backwardEuler_theta_defect_le'
+source = 'elman2014finite, Algorithm 10.3, backward Euler local momentum defect'
+
+[[node]]
+id = 'implicit_theta_formal_order'
+source = 'elman2014finite, Algorithm 10.3, fully implicit midpoint local momentum defect'
+
+[[node]]
+id = 'thetaMidpoint_extrapolation_formula'
+source = 'elman2014finite, Algorithm 10.4, wind interpolation coefficients'
+
+[[node]]
+id = 'thetaMidpoint_frozen_wind_error_le'
+source = 'elman2014finite, §10.2.2, first-order frozen wind at the midpoint'
+
+[[node]]
+id = 'thetaMidpoint_frozen_wind_error_affine'
+source = 'elman2014finite, §10.2.2, exact frozen wind error on affine trajectories'
+
+[[node]]
+id = 'simoArmero_midpoint_wind_error_le'
+source = 'elman2014finite, Algorithm 10.4, second-order extrapolated wind at the midpoint'
+
+[[node]]
+id = 'thetaMomentumStepDefect_sub_wind'
+source = 'elman2014finite, (10.25) and (10.26), change of wind in the reduced momentum defect'
+
+[[node]]
+id = 'frozenWind_midpoint_theta_defect_le'
+source = 'elman2014finite, §10.2.2, local momentum defect with frozen midpoint wind'
+
+[[node]]
+id = 'frozenWind_midpoint_theta_defect_affine'
+source = 'elman2014finite, §10.2.2, quadratic frozen-wind step defect on affine trajectories'
+
+[[node]]
+id = 'simoArmero_theta_defect_le'
+source = 'elman2014finite, Algorithm 10.4, extrapolated midpoint local momentum defect'

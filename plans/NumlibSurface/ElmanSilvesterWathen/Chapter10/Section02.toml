@@ -195,13 +195,6 @@ source = 'elman2014finite, §10.2.2, discussion after Algorithm 10.1'
 id = 'glowinski_diffusion_test_factor'
 source = 'elman2014finite, §10.2.2, discussion after Algorithm 10.2'
 
-[[node]]
-id = 'implicit_theta_formal_order'
-kind = 'theorem'
-source = 'elman2014finite, §10.2.2, after Algorithm 10.3'
-desc = '''On a fixed spatial semidiscretization reduced to the solenoidal space, insert an exact C³ solution and compatible data into the method. Backward Euler has O(Δt²) step defect and θ=1/2 with midpoint nonlinear convection has O(Δt³), by midpoint Taylor expansion. Replacing midpoint wind by uⁿ perturbs the midpoint rate by O(Δt) in general, while the Simo–Armero extrapolation approximates the true midpoint wind to O(Δt²) and restores the O(Δt³) step defect.'''
-deps = ["algorithm_10_3", "algorithm_10_4"]
-
 
 [[node]]
 id = 'kineticEnergy_weak_solution_class'
