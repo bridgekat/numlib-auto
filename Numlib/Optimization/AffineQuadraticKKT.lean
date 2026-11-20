@@ -2,6 +2,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.Order.SaddlePoint
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
@@ -106,5 +107,41 @@ theorem isMinOn_quadraticEnergy_iff_exists_dual (a : V →ₗ[ℝ] V →ₗ[ℝ]
     linarith
   · rintro ⟨multiplier, hmultiplier⟩ v hv
     simpa [hv] using hmultiplier v
+
+/-- A quadratic energy coupled to a linear multiplier is stationary in both
+variables precisely at its saddle points. The energy is minimized in the first
+variable and maximized in the multiplier. -/
+theorem isSaddlePointOn_quadraticEnergy_iff (a : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+    (b : Q →ₗ[ℝ] V →ₗ[ℝ] ℝ) (load : Module.Dual ℝ V) (u : V) (p : Q)
+    (hsymm : ∀ u v, a u v = a v u) (hnonneg : ∀ v, 0 ≤ a v v) :
+    IsSaddlePointOn Set.univ Set.univ (fun v q => quadraticEnergy a (load + b q) v) u p ↔
+      (∀ v, a u v - b p v = load v) ∧ ∀ q, b q u = 0 := by
+  let Z : V →ₗ[ℝ] ℝ := 0
+  have hz (v : V) : Z v = 0 := rfl
+  have hmin := isMinOn_quadraticEnergy_iff_kernel a (load + b p) Z hsymm hnonneg (hz u)
+  constructor
+  · intro h
+    have hmin' : IsMinOn (quadraticEnergy a (load + b p)) {x | Z x = 0} u :=
+      fun _ _ => h _ (Set.mem_univ _) p (Set.mem_univ _)
+    constructor
+    · intro v
+      have he := hmin.mp hmin' v (hz v)
+      rw [LinearMap.add_apply] at he
+      linarith
+    · intro q
+      have h₁ := h u (Set.mem_univ u) (p + q) (Set.mem_univ _)
+      have h₂ := h u (Set.mem_univ u) (p - q) (Set.mem_univ _)
+      simp only [quadraticEnergy_apply, LinearMap.add_apply, LinearMap.sub_apply, map_add,
+        map_sub] at h₁ h₂
+      linarith
+  · rintro ⟨hm, hq⟩ v _ q _
+    have hmin' := hmin.mpr fun v _ => by
+      rw [LinearMap.add_apply]
+      linarith [hm v]
+    have he : quadraticEnergy a (load + b q) u = quadraticEnergy a (load + b p) u := by
+      simp [quadraticEnergy_apply, hq]
+    change quadraticEnergy a (load + b q) u ≤ quadraticEnergy a (load + b p) v
+    rw [he]
+    exact hmin' (hz v)
 
 end LinearMap

@@ -9,6 +9,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
@@ -33,6 +34,8 @@ gives Neumann compatibility and uniqueness, the derivation of the mixed-boundary
 formulation, tensor-product and local simplex elements, and Galerkin error estimates.
 Chapter 2 gives the CG recurrence, its Galerkin characterization, and the
 Chebyshev error bound, followed by the preconditioned method and stationary splittings.
+Chapter 3 gives the weak Stokes formulation, its saddle-point characterization,
+and uniqueness under coercivity and the inf–sup condition.
 Chapter 5 gives
 the continuous Poisson control problem and the data of its four reference examples.
 Chapter 6 gives coercivity and continuity definitions and the bounded weak forms for
@@ -52,6 +55,7 @@ comparison of physical GMRES iterates.
 | §1.5 Error theory | `Chapter01.Section05` | Theorems 1.3 and 1.7 |
 | §2.1 The conjugate gradient method | `Chapter02.Section01` | Algorithm 2.1 and CG bounds |
 | §2.2 Preconditioning | `Chapter02.Section02` | PCG and stationary iteration |
+| §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Variational forms |
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
@@ -89,6 +93,8 @@ comparison of physical GMRES iterates.
   a general complex spectrum and the interval $(0,2)$ for the real-spectrum case.
 * **Equations (2.20)–(2.21)** (generalization). An upper bound on the spectral condition
   number suffices for the residual-to-error estimate.
+* **Equations (3.20) and (3.24)** (correction). The essential trace fibre is closed, and
+  the quadratic term in the saddle functional carries a factor of one half.
 * **Definitions 6.1 and 6.2** (generalization). The bounds are stated on real normed spaces.
 * **Section 6.2, Lax–Milgram** (generalization). The abstract result allows lifted nonzero
   Dirichlet data and coercivity in the full Sobolev norm on the zero-trace space.
@@ -118,7 +124,8 @@ comparison of physical GMRES iterates.
   minimum and the sharp mesh-dependent stopping budget are pending. Algorithm 2.3,
   incomplete factorizations, domain decomposition, and the converse and condition-number
   clauses of Remark 2.5 are pending, as are §§2.3–2.5.
-* **Chapters 3 and 4.** The Stokes discretizations and iterative solvers are pending.
+* **Chapters 3 and 4.** The Stokes reference problems, classical-to-weak implication,
+  discretizations, and iterative solvers are pending.
 * **Chapter 5.** The trace identifications and the analytic optimality proof in the
   reference examples, and §§5.2–5.3, are pending.
 * **Chapter 6.** The convection boundary identity, well-posedness of the concrete

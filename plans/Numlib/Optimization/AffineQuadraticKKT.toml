@@ -8,3 +8,6 @@ id = 'isMinOn_quadraticEnergy_iff_kernel'
 
 [[node]]
 id = 'isMinOn_quadraticEnergy_iff_exists_dual'
+
+[[node]]
+id = 'isSaddlePointOn_quadraticEnergy_iff'
