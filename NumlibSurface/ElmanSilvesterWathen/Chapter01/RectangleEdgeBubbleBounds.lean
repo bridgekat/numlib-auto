@@ -239,5 +239,174 @@ theorem poissonRectangle_meanZeroEdgeBubble (T : PoissonRectangle) (a : Fin 4)
     rw [gradNorm_smul, abs_of_nonpos (by norm_num : -(1 / 4 : ℝ) ≤ 0), neg_neg]
     linarith only [hg, hcg]
 
+/-- The physical parametrization of the two-dimensional reference square. -/
+def poissonUnitReferenceRectangle : PoissonRectangle :=
+  ⟨0, 2, 2, by norm_num, by norm_num⟩
+
+/-- The open physical reference cell is the standard reference square. -/
+@[simp]
+theorem poissonUnitReferenceRectangle_cell :
+    poissonUnitReferenceRectangle.cell = poissonReferenceSquare := by
+  simp [poissonUnitReferenceRectangle, PoissonRectangle.cell, poissonReferenceSquare]
+
+/-- At the reference square the five possible bubble nodal coefficients
+are bounded by their gradient norm uniformly over subsets of sides. -/
+theorem exists_poissonReferenceRectangleBubble_coordinates_le :
+    ∃ C > 0, ∀ (A : Finset (Fin 4))
+      (u : poissonRectangleBubbleSpace poissonUnitReferenceRectangle A),
+      ‖(poissonRectangleBubbleCoordinates poissonUnitReferenceRectangle A).symm u‖ ≤
+        C * gradNorm (u : SobolevEuclidean 2 1 2 poissonUnitReferenceRectangle.cell) := by
+  classical
+  let S := poissonUnitReferenceRectangle
+  have hex (A : Finset (Fin 4)) :
+      ∃ C > 0, ∀ (u : poissonRectangleBubbleSpace S A),
+        ‖(poissonRectangleBubbleCoordinates S A).symm u‖ ≤
+          C * gradNorm (u : SobolevEuclidean 2 1 2 S.cell) := by
+    let K := (poissonRectangleBubbleCoordinates S A).symm.toLinearMap.toContinuousLinearMap
+    obtain ⟨γ, hγ, h⟩ := poissonRectangleBubbleSpace_coercive S A
+    let C := (‖K‖ + 1) / Real.sqrt γ
+    have hsqrt : 0 < Real.sqrt γ := Real.sqrt_pos.mpr hγ
+    refine ⟨C, by dsimp only [C]; positivity, fun u => ?_⟩
+    let v : SobolevEuclidean 2 1 2 S.cell := u
+    have hc : γ * ‖u‖ ^ 2 ≤ Elliptic.dirichletForm S.cell v v := h u
+    rw [Elliptic.dirichletForm_self_eq_gradNorm_sq] at hc
+    have hh := Real.sqrt_le_sqrt hc
+    rw [Real.sqrt_mul hγ.le, Real.sqrt_sq (norm_nonneg u), Real.sqrt_sq (gradNorm_nonneg v)] at hh
+    have hn : ‖u‖ ≤ gradNorm v / Real.sqrt γ := (le_div_iff₀' hsqrt).2 hh
+    change ‖K u‖ ≤ C * gradNorm v
+    calc
+      _ ≤ ‖K‖ * ‖u‖ := K.le_opNorm u
+      _ ≤ (‖K‖ + 1) * (gradNorm v / Real.sqrt γ) := by
+        gcongr
+        exact le_add_of_nonneg_right zero_le_one
+      _ = _ := by dsimp only [C]; ring
+  choose C hC hbound using hex
+  let C₀ := ∑ A : Finset (Fin 4), C A
+  have hle (A : Finset (Fin 4)) : C A ≤ C₀ :=
+    Finset.single_le_sum (fun B _ => (hC B).le) (Finset.mem_univ A)
+  refine ⟨C₀, (hC ∅).trans_le (hle ∅), fun A u => ?_⟩
+  exact (hbound A u).trans (mul_le_mul_of_nonneg_right (hle A) (gradNorm_nonneg _))
+
+private theorem poissonUnitReferenceRectangle_linearPart :
+    poissonUnitReferenceRectangle.linearPart = ContinuousLinearEquiv.refl ℝ V := by
+  ext x j
+  rw [PoissonRectangle.linearPart_apply]
+  fin_cases j <;> simp [poissonUnitReferenceRectangle]
+
+private theorem poissonRectangleBubbleRep_pullback (T : PoissonRectangle) (A : Finset (Fin 4))
+    (u : poissonRectangleBubbleSpace T A) :
+    T.pullback (poissonRectangleBubbleRep T A u) =
+      poissonRectangleBubbleRep poissonUnitReferenceRectangle A
+        (poissonRectangleBubbleCoordinates poissonUnitReferenceRectangle A
+          ((poissonRectangleBubbleCoordinates T A).symm u)) := by
+  funext x
+  simp only [PoissonRectangle.pullback, poissonRectangleBubbleRep, LinearEquiv.symm_apply_apply,
+    poissonRectangleBubbleCombination, poissonRectangleBubble,
+    add_sub_cancel_right, ContinuousLinearEquiv.symm_apply_apply,
+    poissonUnitReferenceRectangle_linearPart]
+  have hz : poissonUnitReferenceRectangle.center = 0 := rfl
+  simp only [hz, sub_zero, ContinuousLinearEquiv.refl_symm, ContinuousLinearEquiv.refl_apply]
+
+set_option maxHeartbeats 800000 in
+-- The physical and reference Sobolev realizations elaborate through different cells.
+/-- All local bubble coefficients are bounded by the physical gradient,
+with growth at most the square root of the rectangle aspect ratio. -/
+theorem exists_poissonRectangleBubble_coordinates_le :
+    ∃ C > 0, ∀ (T : PoissonRectangle) (A : Finset (Fin 4)) (u : poissonRectangleBubbleSpace T A),
+      ‖(poissonRectangleBubbleCoordinates T A).symm u‖ ≤ C * Real.sqrt T.aspect *
+        gradNorm (u : SobolevEuclidean 2 1 2 T.cell) := by
+  obtain ⟨C, hC, hRef⟩ := exists_poissonReferenceRectangleBubble_coordinates_le
+  refine ⟨C, hC, fun T A u => ?_⟩
+  let S := poissonUnitReferenceRectangle
+  let c := (poissonRectangleBubbleCoordinates T A).symm u
+  let v := poissonRectangleBubbleCoordinates S A c
+  let p := poissonRectangleBubbleRep T A u
+  let q := poissonRectangleBubbleRep S A v
+  let w : SobolevEuclidean 2 1 2 S.cell := v
+  have hp := fn_poissonRectangleBubbleRep T A u
+  have hq : fn w =ᵐ[volume.restrict (S.cell : Set V)] q :=
+    fn_poissonRectangleBubbleRep S A v
+  have hm : MemSobolev p 1 2 T.cell volume := (memSobolev_fn _).congr_ae hp
+  have hPull : T.pullback p = q := poissonRectangleBubbleRep_pullback T A u
+  have hpsq : poissonTriangleDerivativeSq T.cell 1 p = gradNorm (u : SobolevEuclidean 2 1 2 T.cell) ^ 2 := by
+    rw [← poissonTriangleDerivativeSq_one (u : SobolevEuclidean 2 1 2 T.cell)]
+    unfold poissonTriangleDerivativeSq
+    rw [sobolevSeminorm_congr_ae hp]
+  have hqsq : poissonTriangleDerivativeSq poissonReferenceSquare 1 q =
+      gradNorm w ^ 2 := by
+    calc
+      _ = poissonTriangleDerivativeSq S.cell 1 q :=
+        congrArg (fun D => poissonTriangleDerivativeSq D 1 q) poissonUnitReferenceRectangle_cell.symm
+      _ = poissonTriangleDerivativeSq S.cell 1 (fn w) := by
+        unfold poissonTriangleDerivativeSq
+        rw [sobolevSeminorm_congr_ae hq]
+      _ = _ := poissonTriangleDerivativeSq_one w
+  have hgrad := poissonRectangle_pullback_gradientSq_le T hm
+  rw [hPull, hpsq, hqsq] at hgrad
+  have hAsp : 0 ≤ T.aspect := zero_le_one.trans T.one_le_aspect
+  have hgrad' : gradNorm w ≤
+      Real.sqrt T.aspect * gradNorm (u : SobolevEuclidean 2 1 2 T.cell) := by
+    have h := Real.sqrt_le_sqrt hgrad
+    exact (by simpa only [Real.sqrt_sq (gradNorm_nonneg _), Real.sqrt_mul hAsp] using h)
+  have href : ‖(poissonRectangleBubbleCoordinates S A).symm v‖ ≤ C * gradNorm w := hRef A v
+  change ‖c‖ ≤ C * Real.sqrt T.aspect * gradNorm (u : SobolevEuclidean 2 1 2 T.cell)
+  have hcoef : (poissonRectangleBubbleCoordinates S A).symm v = c :=
+    (poissonRectangleBubbleCoordinates S A).symm_apply_apply c
+  rw [hcoef] at href
+  rw [mul_assoc]
+  exact href.trans (mul_le_mul_of_nonneg_left hgrad' hC.le)
+
+
+/-- The constant-residual contribution is bounded by the area and the
+largest center or side coefficient of the correction test polynomial. -/
+theorem poissonRectangleBubbleRep_volume_bound (T : PoissonRectangle) (A : Finset (Fin 4))
+    (v : poissonRectangleBubbleSpace T A) (r : ℝ) :
+    |∫ x in (T.cell : Set V), r * poissonRectangleBubbleRep T A v x| ≤
+      5 * (T.width * T.height) * |r| * ‖(poissonRectangleBubbleCoordinates T A).symm v‖ := by
+  classical
+  let μ := volume.restrict (T.cell : Set V)
+  let J := Option ↥A
+  let c : J → ℝ := (poissonRectangleBubbleCoordinates T A).symm v
+  let ψ (j : J) := poissonRectangleBubble T (j.map Subtype.val)
+  let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr
+    (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
+  have hψ (j : J) : Integrable (ψ j) μ := by
+    let u := poissonRectangleBubbleH1 T (j.map Subtype.val)
+    exact (((memSobolev_fn u).memLp).integrable (by norm_num)).congr
+      (fn_poissonRectangleBubbleH1 T (j.map Subtype.val))
+  have hRep (x : V) : r * poissonRectangleBubbleRep T A v x = ∑ j : J, r * (c j * ψ j x) := by
+    change r * (∑ j : J, c j * ψ j x) = _
+    exact Finset.mul_sum _ _ _
+  have hcard : Fintype.card J ≤ 5 := by
+    have h := A.card_le_univ
+    simpa [J, Fintype.card_option, Fintype.card_coe] using Nat.succ_le_succ h
+  let area := T.width * T.height
+  have harea : 0 ≤ area := mul_nonneg T.width_pos.le T.height_pos.le
+  have hbound (j : J) : |∫ x, ψ j x ∂μ| ≤ area := by
+    cases j with
+    | none =>
+      change |∫ x in (T.cell : Set V), poissonRectangleBubble T none x| ≤ area
+      rw [poissonRectangleBubble_center_integral, abs_of_nonneg (mul_nonneg (by norm_num) harea)]
+      exact mul_le_of_le_one_left harea (by norm_num)
+    | some a =>
+      change |∫ x in (T.cell : Set V), poissonRectangleBubble T (some a.val) x| ≤ area
+      rw [poissonRectangleEdgeBubble_integral, abs_of_nonneg (mul_nonneg (by norm_num) harea)]
+      exact mul_le_of_le_one_left harea (by norm_num)
+  rw [show (fun x => r * poissonRectangleBubbleRep T A v x) = _ from funext hRep]
+  rw [integral_finsetSum _ (fun j _ => ((hψ j).const_mul (c j)).const_mul r)]
+  calc
+    _ ≤ ∑ j : J, |∫ x, r * (c j * ψ j x) ∂μ| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _ : J, |r| * (‖c‖ * area) := by
+      refine Finset.sum_le_sum fun j _ => ?_
+      rw [integral_const_mul, integral_const_mul, abs_mul, abs_mul]
+      have hc : |c j| ≤ ‖c‖ := by simpa only [Real.norm_eq_abs] using norm_le_pi_norm c j
+      exact mul_le_mul_of_nonneg_left
+        (mul_le_mul hc (hbound j) (abs_nonneg _) (norm_nonneg _)) (abs_nonneg _)
+    _ ≤ (5 : ℝ) * (|r| * (‖c‖ * area)) := by
+      simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+      exact mul_le_mul_of_nonneg_right (by exact_mod_cast hcard)
+        (mul_nonneg (abs_nonneg _) (mul_nonneg (norm_nonneg _) harea))
+    _ = _ := by change _ = 5 * area * |r| * ‖c‖; ring
+
 end
 end ElmanSilvesterWathen.Chapter01

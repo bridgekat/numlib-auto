@@ -31,3 +31,23 @@ source = "elman2014finite, Eqs. (1.109)–(1.110) and Proposition 1.29"
 [[node]]
 id = "poissonRectangle_meanZeroEdgeBubble"
 source = "elman2014finite, Eqs. (1.109)–(1.110) and Proposition 1.29"
+
+[[node]]
+id = "poissonUnitReferenceRectangle"
+source = "elman2014finite, Eqs. (1.94) and (1.97), Proposition 1.29"
+
+[[node]]
+id = "poissonUnitReferenceRectangle_cell"
+source = "elman2014finite, Eqs. (1.94) and (1.97), Proposition 1.29"
+
+[[node]]
+id = "exists_poissonReferenceRectangleBubble_coordinates_le"
+source = "elman2014finite, Eqs. (1.94) and (1.97), Proposition 1.29"
+
+[[node]]
+id = "exists_poissonRectangleBubble_coordinates_le"
+source = "elman2014finite, Eqs. (1.94) and (1.97), Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleBubbleRep_volume_bound"
+source = "elman2014finite, Eqs. (1.94) and (1.97), Proposition 1.29"

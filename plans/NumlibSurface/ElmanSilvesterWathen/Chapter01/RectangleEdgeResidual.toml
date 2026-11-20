@@ -19,3 +19,27 @@ source = "elman2014finite, Eqs. (1.93)–(1.94) and (1.110)"
 [[node]]
 id = "poissonRectangleEssentialSides_subset_frontier"
 source = "elman2014finite, Section 1.5.2, Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleIncidentCells"
+source = "elman2014finite, Eqs. (1.110)–(1.111), Proposition 1.29"
+
+[[node]]
+id = "poissonRectangle_edge_residual_efficiency"
+source = "elman2014finite, Eqs. (1.110)–(1.111), Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleEdgePatch"
+source = "elman2014finite, Eqs. (1.110)–(1.111), Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleIncidentCells_subset_edgePatch"
+source = "elman2014finite, Eqs. (1.110)–(1.111), Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleIncidentCells_card_le"
+source = "elman2014finite, Eqs. (1.110)–(1.111), Proposition 1.29"
+
+[[node]]
+id = "poissonRectangleEdgePatch_card_le"
+source = "elman2014finite, Eqs. (1.110)–(1.111), Proposition 1.29"

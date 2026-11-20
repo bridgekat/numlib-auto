@@ -23,3 +23,7 @@ source = "elman2014finite, Eq. (1.109) and Proposition 1.29"
 [[node]]
 id = "poissonRectangleSideTrace_of_representative"
 source = "elman2014finite, Eqs. (1.93) and (1.109)–(1.110)"
+
+[[node]]
+id = "poissonRectangle_center_residual_efficiency_of_defect_bound"
+source = "elman2014finite, Eqs. (1.109) and (1.111), Proposition 1.29"

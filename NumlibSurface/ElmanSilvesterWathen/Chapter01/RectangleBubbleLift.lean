@@ -273,22 +273,25 @@ theorem poissonRectangle_center_residual_test (R : PoissonRectangleSideRefinemen
 
 /-- The constant volume residual in (1.109) is controlled by the error on
 its own cell and the oscillation of the unresolved part of the load. -/
-theorem poissonRectangle_center_residual_efficiency (R : PoissonRectangleSideRefinement M)
+theorem poissonRectangle_center_residual_efficiency_of_defect_bound (R : PoissonRectangleSideRefinement M)
     (hI : M.triangulation.InteriorEdgesSubset)
     {Γ : Set V} (hΓ : MeasurableSet Γ) (hsub : Γ ⊆ frontier (Ω : Set V))
-    (f : L²[Ω]) {gD : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict Γ)}
+    (f : L²[Ω]) (C : ℝ) (hC : 0 ≤ C)
+    (hdefect : ∀ (i : I) (v : H[(M.cells i).cell]),
+      |Elliptic.load (M.cells i).cell (poissonRectangleResidualDefect M f i) v| ≤
+        C * (M.cells i).size * poissonRectangleResidualOscillation M f i * gradNorm v)
+    {gD : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict Γ)}
     (gN : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict (frontier (Ω : Set V) \ Γ)))
     {u : H[Ω]} (hu : isWeakPoissonSolution Ω
       (poissonBoundaryTrace (M.triangulation.traceFamily hI) Γ)
       (poissonBoundaryTrace (M.triangulation.traceFamily hI) (frontier (Ω : Set V) \ Γ)) gD gN f u)
     (uh : M.q1Space) :
-    ∃ C > 0, ∀ j : I, let T := M.cells j
+    ∀ j : I, let T := M.cells j
       T.size * Real.sqrt (T.width * T.height) * |poissonRectangleResidualMean M f j| ≤
         (9 / 4 * Real.sqrt (256 / 45)) * T.aspect *
           (gradNorm (poissonRectangleRestrictH1 M j (u - (uh : H[Ω]))) +
             C * T.size * poissonRectangleResidualOscillation M f j) := by
-  obtain ⟨C, hC, hdefect⟩ := poissonRectangleResidualDefect_load_bound
-  refine ⟨C, hC, fun j => ?_⟩
+  intro j
   let T := M.cells j
   let e := poissonRectangleRestrictH1 M j (u - (uh : H[Ω]))
   let r := poissonRectangleResidualMean M f j
@@ -320,8 +323,28 @@ theorem poissonRectangle_center_residual_efficiency (R : PoissonRectangleSideRef
       rw [hrow]
       exact abs_sub _ _
     _ ≤ gradNorm e * gradNorm v + osc * gradNorm v :=
-      add_le_add (Elliptic.abs_dirichletForm_le T.cell e v) (hdefect M f j v)
+      add_le_add (Elliptic.abs_dirichletForm_le T.cell e v) (hdefect j v)
     _ = _ := (add_mul _ _ _).symm
+
+/-- The constant volume residual in (1.109) is controlled by the error on
+its own cell and the oscillation of the unresolved part of the load. -/
+theorem poissonRectangle_center_residual_efficiency (R : PoissonRectangleSideRefinement M)
+    (hI : M.triangulation.InteriorEdgesSubset)
+    {Γ : Set V} (hΓ : MeasurableSet Γ) (hsub : Γ ⊆ frontier (Ω : Set V))
+    (f : L²[Ω]) {gD : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict Γ)}
+    (gN : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict (frontier (Ω : Set V) \ Γ)))
+    {u : H[Ω]} (hu : isWeakPoissonSolution Ω
+      (poissonBoundaryTrace (M.triangulation.traceFamily hI) Γ)
+      (poissonBoundaryTrace (M.triangulation.traceFamily hI) (frontier (Ω : Set V) \ Γ)) gD gN f u)
+    (uh : M.q1Space) :
+    ∃ C > 0, ∀ j : I, let T := M.cells j
+      T.size * Real.sqrt (T.width * T.height) * |poissonRectangleResidualMean M f j| ≤
+        (9 / 4 * Real.sqrt (256 / 45)) * T.aspect *
+          (gradNorm (poissonRectangleRestrictH1 M j (u - (uh : H[Ω]))) +
+            C * T.size * poissonRectangleResidualOscillation M f j) := by
+  obtain ⟨C, hC, hdefect⟩ := poissonRectangleResidualDefect_load_bound
+  exact ⟨C, hC, poissonRectangle_center_residual_efficiency_of_defect_bound M R hI hΓ hsub f C hC.le
+    (hdefect M f) gN hu uh⟩
 
 end ErrorTest
 
