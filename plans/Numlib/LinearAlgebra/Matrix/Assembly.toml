@@ -16,6 +16,9 @@ id = "connectivity_apply_of_injective"
 id = "transpose_connectivity_mulVec"
 
 [[node]]
+id = "connectivity_mul_submatrix_mul_transpose_rect"
+
+[[node]]
 id = "connectivity_mul_submatrix_mul_transpose"
 
 [[node]]

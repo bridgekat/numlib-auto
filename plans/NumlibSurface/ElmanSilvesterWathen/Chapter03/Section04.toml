@@ -1,10 +1,7 @@
 namespace = "ElmanSilvesterWathen.Chapter03"
-desc = 'Use Numlib.Variational.LaxMilgram for the abstract Babuška–Nečas step and Chapter 1 local interpolation, inverse and residual machinery componentwise. General mixed Babuška–Brezzi with stabilized consistency, macroelement local-to-global control and the coupled a posteriori estimate need backbone work. Normalize pressure consistently for every estimate, require a common essential trace, and use zero momentum body force in the estimator stated in §3.4.2.'
 
 [[node]]
 id = 'stokesMixedForms'
-kind = 'definition'
-desc = 'Define a(u,v)=(∇u,∇v), b(v,q)=−(q,div v), F(v,q)=ℓ(v), and B((u,p),(v,q))=a(u,v)+b(u,q)+b(v,p). Reexpress the exact and discrete equations in this form for admissible essential lifts.'
 source = 'elman2014finite, §3.4, (3.101)–(3.108)'
 
 [[node]]
@@ -192,3 +189,53 @@ kind = 'theorem'
 desc = 'The h² estimate uses H³ velocity and H² pressure. For the reentrant expansion flow, the source reports slower than first-order convergence on uniform grids regardless of polynomial degree. Formalize the latter claim through a nonzero leading corner singular term and a corresponding approximation lower bound. Failure of H² regularity alone cannot give that lower bound.'
 source = 'elman2014finite, Remark 3.10'
 deps = ["theorem_3_6", "example_3_1_2"]
+
+[[node]]
+id = 'StokesElementPartition'
+
+[[node]]
+id = 'stokesPressureMass'
+source = 'elman2014finite, §3.5, (3.155)'
+
+[[node]]
+id = 'stokesComponentDivergence'
+source = 'elman2014finite, §3.3, (3.41)–(3.42)'
+
+[[node]]
+id = 'mixedStokesDivergence_apply_of_component'
+source = 'elman2014finite, §3.3, (3.35), (3.39), (3.41)–(3.42)'
+
+[[node]]
+id = 'assembleStokesPressureMass'
+source = 'elman2014finite, §1.4 and §3.5, (3.155)'
+
+[[node]]
+id = 'assembleStokesComponentDivergence'
+source = 'elman2014finite, §1.4 and §3.3, (3.41)–(3.42)'
+
+[[node]]
+id = 'isWeakStokesSolution_iff_mixed'
+source = 'elman2014finite, §3.4, (3.107)'
+
+[[node]]
+id = 'mixedStokesGalerkin_iff_mixed'
+source = 'elman2014finite, §3.4, (3.108)'
+
+[[node]]
+id = 'stokesElementPressureMass_quadrature'
+source = 'elman2014finite, §1.4.1 and §3.5, (3.155)'
+
+[[node]]
+id = 'stokesElementComponentDivergence_quadrature'
+source = 'elman2014finite, §1.4.1 and §3.3, (3.41)–(3.42)'
+
+[[node]]
+id = 'stokesTriangleQuadrature'
+source = 'elman2014finite, §1.4.1'
+
+[[node]]
+id = 'stokesMappedBasisDerivatives'
+kind = 'theorem'
+desc = 'Construct the physical polynomial representatives from concrete reference pressure and velocity bases, including the inverse-Jacobian coefficient in the physical velocity derivatives. Specialize the general quadrature to the triangular P₂–P₁ pair and tensor-product pairs.'
+source = 'elman2014finite, §1.4.1–§1.4.2 and §3.3, (3.41)–(3.42)'
+deps = ['stokesElementPressureMass_quadrature', 'stokesElementComponentDivergence_quadrature']

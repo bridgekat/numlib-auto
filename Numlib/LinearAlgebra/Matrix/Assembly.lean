@@ -105,6 +105,46 @@ section Reconstruct
 
 variable [DecidableEq n] [Fintype κ] [Semiring R]
 
+/-- Scatter the restriction of a rectangular matrix supported on the product of the ranges
+of two injective local-to-global maps. Rows and columns can have different local index sets. -/
+theorem connectivity_mul_submatrix_mul_transpose_rect
+    {m κcol : Type*} [DecidableEq m] [Fintype κcol] {ι : κ → n} {ιcol : κcol → m}
+    (hι : Function.Injective ι) (hιcol : Function.Injective ιcol)
+    {M : Matrix n m R} (hM : ∀ i j, (i ∉ Set.range ι ∨ j ∉ Set.range ιcol) → M i j = 0) :
+    (connectivity ι : Matrix n κ R) * M.submatrix ι ιcol *
+      (connectivity ιcol : Matrix m κcol R)ᵀ = M := by
+  classical
+  ext i j
+  have hexp : ((connectivity ι : Matrix n κ R) * M.submatrix ι ιcol *
+      (connectivity ιcol : Matrix m κcol R)ᵀ) i j
+      = ∑ q : κcol, ∑ p : κ, (connectivity ι : Matrix n κ R) i p * M (ι p) (ιcol q) *
+        (connectivity ιcol : Matrix m κcol R) j q := by
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.submatrix_apply, Finset.sum_mul]
+  rw [hexp]
+  rcases em (∃ p, ι p = i) with ⟨p₀, rfl⟩ | hi
+  · rcases em (∃ q, ιcol q = j) with ⟨q₀, rfl⟩ | hj
+    · have hinner : ∀ q : κcol, (∑ p : κ, (connectivity ι : Matrix n κ R) (ι p₀) p *
+          M (ι p) (ιcol q) * (connectivity ιcol : Matrix m κcol R) (ιcol q₀) q)
+          = M (ι p₀) (ιcol q) * (connectivity ιcol : Matrix m κcol R) (ιcol q₀) q := by
+        intro q
+        refine Finset.sum_eq_single_of_mem p₀ (Finset.mem_univ _) ?_ |>.trans ?_
+        · intro b _ hb
+          rw [connectivity_apply_of_injective hι, ite_eq_right (Ne.symm hb), zero_mul, zero_mul]
+        · rw [connectivity_apply_of_injective hι, ite_eq_left rfl, one_mul]
+      simp only [hinner]
+      refine Finset.sum_eq_single_of_mem q₀ (Finset.mem_univ _) ?_ |>.trans ?_
+      · intro b _ hb
+        rw [connectivity_apply_of_injective hιcol, ite_eq_right (Ne.symm hb), mul_zero]
+      · rw [connectivity_apply_of_injective hιcol, ite_eq_left rfl, mul_one]
+    · rw [hM _ _ (Or.inr (by simpa using hj))]
+      refine Finset.sum_eq_zero fun q _ => Finset.sum_eq_zero fun p _ => ?_
+      have hne : j ≠ ιcol q := fun h => hj ⟨q, h.symm⟩
+      simp [hne]
+  · rw [hM _ _ (Or.inl (by simpa using hi))]
+    refine Finset.sum_eq_zero fun q _ => Finset.sum_eq_zero fun p _ => ?_
+    have hne : i ≠ ι p := fun h => hi ⟨p, h.symm⟩
+    simp [hne]
+
 /-- Let $\iota \colon \kappa \to n$ be injective, with $\kappa$ finite, and let $M$ be an
 $n \times n$ matrix over a semiring with $M_{ij} = 0$ whenever
 $i \notin \operatorname{range} \iota$ or $j \notin \operatorname{range} \iota$. Then the scatter
@@ -118,38 +158,8 @@ implicit; without it, the scatter loses exactly the entries outside the element.
 $M_{\iota\iota}$ is `M.submatrix ι ι`. -/
 theorem connectivity_mul_submatrix_mul_transpose {ι : κ → n} (hι : Function.Injective ι)
     {M : Matrix n n R} (hM : ∀ i j, (i ∉ Set.range ι ∨ j ∉ Set.range ι) → M i j = 0) :
-    (connectivity ι : Matrix n κ R) * M.submatrix ι ι * (connectivity ι : Matrix n κ R)ᵀ = M := by
-  classical
-  ext i j
-  have hexp : ((connectivity ι : Matrix n κ R) * M.submatrix ι ι *
-      (connectivity ι : Matrix n κ R)ᵀ) i j
-      = ∑ q : κ, ∑ p : κ, (connectivity ι : Matrix n κ R) i p * M (ι p) (ι q) *
-        (connectivity ι : Matrix n κ R) j q := by
-    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.submatrix_apply, Finset.sum_mul]
-  rw [hexp]
-  rcases em (∃ p, ι p = i) with ⟨p₀, rfl⟩ | hi
-  · rcases em (∃ q, ι q = j) with ⟨q₀, rfl⟩ | hj
-    · have hinner : ∀ q : κ, (∑ p : κ, (connectivity ι : Matrix n κ R) (ι p₀) p *
-          M (ι p) (ι q) * (connectivity ι : Matrix n κ R) (ι q₀) q)
-          = M (ι p₀) (ι q) * (connectivity ι : Matrix n κ R) (ι q₀) q := by
-        intro q
-        refine Finset.sum_eq_single_of_mem p₀ (Finset.mem_univ _) ?_ |>.trans ?_
-        · intro b _ hb
-          rw [connectivity_apply_of_injective hι, ite_eq_right (Ne.symm hb), zero_mul, zero_mul]
-        · rw [connectivity_apply_of_injective hι, ite_eq_left rfl, one_mul]
-      simp only [hinner]
-      refine Finset.sum_eq_single_of_mem q₀ (Finset.mem_univ _) ?_ |>.trans ?_
-      · intro b _ hb
-        rw [connectivity_apply_of_injective hι, ite_eq_right (Ne.symm hb), mul_zero]
-      · rw [connectivity_apply_of_injective hι, ite_eq_left rfl, mul_one]
-    · rw [hM _ _ (Or.inr (by simpa using hj))]
-      refine Finset.sum_eq_zero fun q _ => Finset.sum_eq_zero fun p _ => ?_
-      have hne : j ≠ ι q := fun h => hj ⟨q, h.symm⟩
-      simp [hne]
-  · rw [hM _ _ (Or.inl (by simpa using hi))]
-    refine Finset.sum_eq_zero fun q _ => Finset.sum_eq_zero fun p _ => ?_
-    have hne : i ≠ ι p := fun h => hi ⟨p, h.symm⟩
-    simp [hne]
+    (connectivity ι : Matrix n κ R) * M.submatrix ι ι * (connectivity ι : Matrix n κ R)ᵀ = M :=
+  connectivity_mul_submatrix_mul_transpose_rect hι hι hM
 
 variable [Fintype E]
 
