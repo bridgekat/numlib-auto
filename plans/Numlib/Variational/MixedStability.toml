@@ -1,0 +1,9 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "le_norm_of_bStable_dense_approximation"
+source = "elman2014finite, Theorem 8.2, dense mixed approximation"
+
+[[node]]
+id = "isInvertible_of_symmetric_lower_bound"
+source = "elman2014finite, Lemma 3.2 and Theorem 8.2, continuous stability"

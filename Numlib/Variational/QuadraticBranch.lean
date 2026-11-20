@@ -28,6 +28,7 @@ def parameterizedQuadraticResidual (A D : X →L[ℝ] Y) (B : X →L[ℝ] X →L
     (f₀ f₁ : Y) (z : ℝ × X) : Y :=
   A z.2 + z.1 • (D z.2 + B z.2 z.2) - (f₀ + z.1 • f₁)
 
+/-- The parameterized residual is smooth in the parameter and state. -/
 theorem parameterizedQuadraticResidual_contDiff
     (A D : X →L[ℝ] Y) (B : X →L[ℝ] X →L[ℝ] Y) (f₀ f₁ : Y) :
     ContDiff ℝ ∞ (parameterizedQuadraticResidual A D B f₀ f₁) := by
@@ -37,6 +38,7 @@ theorem parameterizedQuadraticResidual_contDiff
     (contDiff_fst.smul ((D.contDiff.comp contDiff_snd).add hquad)) |>.sub
       (contDiff_const.add (contDiff_fst.smul contDiff_const))
 
+/-- The state derivative freezes the parameter and differentiates both quadratic slots. -/
 theorem parameterizedQuadraticResidual_hasFDerivAt_state
     (A D : X →L[ℝ] Y) (B : X →L[ℝ] X →L[ℝ] Y) (f₀ f₁ : Y) (r : ℝ) (x : X) :
     HasFDerivAt (fun y => parameterizedQuadraticResidual A D B f₀ f₁ (r, y))

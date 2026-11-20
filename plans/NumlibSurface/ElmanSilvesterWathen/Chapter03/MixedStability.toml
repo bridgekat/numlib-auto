@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesDiscreteMixedForm_symmetric"
+source = "elman2014finite, Eq. (3.106), symmetry of the mixed Stokes form"
+
+[[node]]
+id = "stokesMixedForm_isInvertible_of_BStability"
+source = "elman2014finite, Lemma 3.2 and Theorem 8.2, continuous stability"

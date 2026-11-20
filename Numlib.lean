@@ -931,6 +931,7 @@ import Numlib.Variational.ProjectionMethod
 import Numlib.Variational.NonlinearGalerkin
 import Numlib.Variational.QuadraticBranch
 import Numlib.Variational.MixedGalerkin
+import Numlib.Variational.MixedStability
 import Numlib.Variational.SpaceTimeGalerkin
 import Numlib.Variational.WeakMinimization
 
