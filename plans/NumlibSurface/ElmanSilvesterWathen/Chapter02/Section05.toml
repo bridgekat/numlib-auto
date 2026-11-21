@@ -294,6 +294,7 @@ id = 'theorem_2_15_geometric'
 kind = 'theorem'
 desc = '''
 The physical square Q₁ V-cycle is proved in SquareGeometricApproximation.
+CubicMultigrid proves the V-cycle for the cubic tensor matrices via (2.58).
 Establish the other physical quasi-uniform low-order Poisson hierarchy
 instances in two and three dimensions, including their transfer, scaled
 approximation and Jacobi spectral bounds.
@@ -551,6 +552,7 @@ id = 'theorem_2_14_geometric'
 kind = 'theorem'
 source = 'elman2014finite, Theorem 2.14 and Eqs. (2.59)–(2.67)'
 desc = '''The physical square Q₁ W-cycle is proved in SquareGeometricApproximation.
+CubicMultigrid proves the W-cycle for the cubic tensor matrices via (2.58).
 Extend the result to the other nested low-order conforming Poisson meshes of
 the book, with shape regularity, quasi-uniformity, and homogeneous H² regularity.
 Verify the common approximation constant, the concrete Galerkin prolongations,

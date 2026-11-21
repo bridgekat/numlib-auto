@@ -1,0 +1,61 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'poissonBrickQ1Symbol_eq_directional'
+source = 'elman2014finite, Problem 1.39, three directional energies of the cubic symbol'
+
+[[node]]
+id = 'poissonBrickQ1Symbol_ge_sum'
+source = 'elman2014finite, Problem 1.39 and (2.58), cubic symbol lower bound'
+
+[[node]]
+id = 'poissonBrickQ1ApproximationConstant'
+source = 'elman2014finite, (2.58), a uniform constant for cubic approximation'
+
+[[node]]
+id = 'poissonBrickQ1_coarseOrthogonal_norm'
+source = 'elman2014finite, (2.58), cubic coarse-space orthogonal complement estimate'
+
+[[node]]
+id = 'poissonInverseDefect_bound_of_coarse_orthogonality'
+source = 'elman2014finite, Lemmas 2.8 and 2.13, Galerkin inverse defect from an energy complement bound'
+
+[[node]]
+id = 'poissonBrickQ1Approximation'
+source = 'elman2014finite, (2.58), cubic tensor-matrix approximation property'
+
+[[node]]
+id = 'poissonBrickLevel'
+source = 'elman2014finite, §2.5.2, cubic hierarchy interior grid indices'
+
+[[node]]
+id = 'poissonBrickLevelMatrix'
+source = 'elman2014finite, §2.5.2, cubic stiffness hierarchy'
+
+[[node]]
+id = 'poissonBrickLevelProlong'
+source = 'elman2014finite, §2.5.2, cubic trilinear prolongation hierarchy'
+
+[[node]]
+id = 'poissonBrickLevel_galerkin'
+source = 'elman2014finite, (2.48), exact Galerkin relation for cubic tensors'
+
+[[node]]
+id = 'poissonBrickLevel_approximation'
+source = 'elman2014finite, (2.58), uniform levelwise cubic approximation property'
+
+[[node]]
+id = 'poissonBrickQ1VCycle'
+source = 'elman2014finite, Algorithm 2.7 and Theorem 2.15, cubic Jacobi V-cycle'
+
+[[node]]
+id = 'theorem_2_15_assembledBrickQ1'
+source = 'elman2014finite, Theorem 2.15, cubic tensor-matrix V-cycle contraction'
+
+[[node]]
+id = 'poissonBrickQ1WCycle'
+source = 'elman2014finite, Algorithm 2.7 and Theorem 2.14, cubic Jacobi W-cycle'
+
+[[node]]
+id = 'theorem_2_14_assembledBrickQ1'
+source = 'elman2014finite, Theorem 2.14, cubic tensor-matrix W-cycle contraction'
