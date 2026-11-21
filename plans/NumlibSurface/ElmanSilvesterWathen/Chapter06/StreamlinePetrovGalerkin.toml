@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "streamlineDiffusion_eq_petrovGalerkin"
+source = 'elman2014finite, (6.37)–(6.41), conforming triangular meshes'

@@ -91,33 +91,11 @@ elman2014finite, Theorem 6.18
 '''
 
 [[node]]
-id = "scaledConvectionMatrix_norm_le"
-kind = "theorem"
-source = '''
-elman2014finite, Problem 6.11
-'''
-desc = '''
-Use the proved coefficient pairing bound and the SPD stiffness square root to obtain the Euclidean operator norm bound for A⁻¹ᐟ² N A⁻¹ᐟ².
-'''
-deps = ["convectionDiffusionMatrix"]
-
-[[node]]
 id = "diffusionConvectionTensorStencil"
 source = '''
 elman2014finite, Figures 6.15–6.16, (6.81), (6.84)
 '''
 
-
-[[node]]
-id = "convectionDiffusionBoundaryFluxMatrix"
-kind = "theorem"
-source = '''
-elman2014finite, (6.70)
-'''
-desc = '''
-Prove the boundary flux identity for the Sobolev wind form and identify its assembled entries for divergence-free wind. Deduce zero symmetric convection part for full Dirichlet data and positive semidefiniteness for nonnegative Neumann wind flux.
-'''
-deps = ["convectionDiffusionMatrix_symmPart"]
 
 [[node]]
 id = "convectionDiffusionConformingGridAssembly"

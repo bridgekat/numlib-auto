@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "streamlineDiffusion_geometricInverseEstimate"
+source = 'elman2014finite, Problem 6.5 and (6.88), physical cells'

@@ -77,13 +77,6 @@ id = 'remark_6_10_positive_oscillation'
 source = 'elman2014finite, Remark 6.10'
 
 [[node]]
-id = 'convectionCorrectionBubbleSpace'
-kind = 'definition'
-desc = 'Construct the rectangular cell bubble and admissible edge functions of (1.96), then identify their cell and face trace spaces with those used in the local correction.'
-source = 'elman2014finite, (1.96), §6.4.2, (6.63)'
-deps = ['localConvectionDiffusionEstimator']
-
-[[node]]
 id = "remark_6_10"
 source = '''elman2014finite, Remark 6.10
 '''
@@ -95,12 +88,16 @@ source = '''
 elman2014finite, Theorem 6.9, corrected (6.65)
 '''
 desc = '''
-On shape-regular rectangular meshes, construct the coarse quasi-interpolant
-and correction-space tests that reproduce the local mean and edge residual
-pairings and prove their mesh-uniform stability. For streamline diffusion,
-bound the coarse-test defect using (6.41) and (6.44), including representative
-versus actual wind if they differ. Use the corrected oscillation weight h_T/ε.
-Require a common essential trace or include an explicit boundary approximation term.
+The physical rectangular correction space and solve are available. The
+quadratic edge shape annihilates the affine odd face residual 2t−1 even
+though a cubic trace vanishing at both endpoints detects it. Include a
+face oscillation term or a hypothesis giving stable control of the
+unresolved face components. Construct the boundary-preserving coarse
+quasi-interpolant and establish its mesh-uniform residual test bounds.
+For streamline diffusion, bound the coarse-test defect using (6.41) and
+(6.44), including representative versus actual wind if they differ.
+Use the corrected volume oscillation weight h_T/ε and a common essential
+trace or an explicit boundary approximation term.
 '''
 deps = ["convectionDiffusion_residualIdentity_rectangular", "theorem_6_9_corrected_conditional", "convectionCorrectionBubbleSpace"]
 

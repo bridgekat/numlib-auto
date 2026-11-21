@@ -121,17 +121,6 @@ id = "streamlineDiffusion_eq_bubbleElimination"
 source = 'elman2014finite, (6.34)–(6.35), global two-way condensation'
 
 [[node]]
-id = "streamlineDiffusion_eq_petrovGalerkin"
-kind = "theorem"
-source = '''
-elman2014finite, (6.37)–(6.41)
-'''
-desc = '''
-Using v_h+δ_T w·∇v_h as the broken Petrov test against the strong residual, integrate diffusion by parts against the conforming v_h component. This yields the stated broken SD terms. For mixed data retain ε⟨g_N,v_h⟩ and track interior normal-flux jumps when assembling the local Green identities into a global Petrov characterization.
-'''
-deps = ["streamlineDiffusionForm"]
-
-[[node]]
 id = "streamlineDiffusionNorm"
 source = '''
 elman2014finite, (6.42)
@@ -216,17 +205,6 @@ id = "intervalGalerkin_streamlineDiffusion_solution"
 source = '''
 elman2014finite, Problems 6.3 and 6.7
 '''
-
-[[node]]
-id = "streamlineDiffusion_geometricInverseEstimate"
-kind = "theorem"
-source = '''
-elman2014finite, Problem 6.5, (6.88)
-'''
-desc = '''
-Establish the scaled cell Laplacian inverse inequality and a uniform constant for a higher-order shape-regular polynomial mesh family. The low-order physical spaces have identically zero Laplacian and satisfy the bound for any positive length. The stability theorem already accepts positive cell constants and the corresponding weight cap.
-'''
-deps = ["streamlineDiffusion_coercive_of_inverseEstimate"]
 
 [[node]]
 id = "streamlineDiffusion_lowOrderSpace"

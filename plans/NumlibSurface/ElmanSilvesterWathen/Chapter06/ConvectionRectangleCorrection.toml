@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "convectionCorrectionBubbleSpace"
+source = 'elman2014finite, (1.96) and (6.64), rectangular correction space'
+
+[[node]]
+id = "convectionCorrectionBubbleSpace_sideTrace"
+source = 'elman2014finite, §6.4.2, active and essential edge shapes'
+
+[[node]]
+id = "convectionRectangleCorrection"
+source = 'elman2014finite, (6.64), normalized local Poisson solve'
+
+[[node]]
+id = "convectionRectangleCorrection_eq"
+source = 'elman2014finite, (6.64), physical volume and face pairings'

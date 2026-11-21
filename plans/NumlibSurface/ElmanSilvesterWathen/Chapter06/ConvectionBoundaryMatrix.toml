@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "convectionNormalFluxMatrix"
+source = 'elman2014finite, (6.70), physical normal-flux entries'
+
+[[node]]
+id = "convectionDiffusionBoundaryFluxMatrix"
+source = 'elman2014finite, (6.70), Dirichlet and Neumann consequences'

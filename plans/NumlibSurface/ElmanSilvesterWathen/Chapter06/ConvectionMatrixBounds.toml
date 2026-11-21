@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "scaledConvectionMatrix_norm_le"
+source = 'elman2014finite, Problem 6.11, Euclidean operator bound'
+
+[[node]]
+id = "scaledConvectionMatrix_singularValue_le"
+source = 'elman2014finite, Problem 6.11, largest singular value'
