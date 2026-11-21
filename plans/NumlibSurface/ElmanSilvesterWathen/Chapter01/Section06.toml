@@ -55,19 +55,6 @@ source = 'elman2014finite, Remark 1.35, (1.122)'
 deps = ["quasiUniformMassBounds", "poissonMatrixConditionNumber"]
 
 [[node]]
-id = 'uniformSquareQ1Spectrum_geometric'
-kind = 'theorem'
-desc = """
-The explicit physical cells partition the square up to the grid lines.
-Construct the face-to-face triangular refinement, prove the closed-cell
-intersection laws, and define the owner map. Then obtain the physical
-Dirichlet spectrum and condition-number expansion from the checked
-physical stiffness identity.
-"""
-source = 'elman2014finite, §1.6, (1.123)–(1.125) and Problem 1.37'
-deps = ["_root_.ElmanSilvesterWathen.Chapter02.poissonUniformSquarePartition", "_root_.ElmanSilvesterWathen.Chapter02.PoissonUniformSquareMesh.poissonSquarePhysicalStiffness_eq"]
-
-[[node]]
 id = 'poissonMassMatrix_bilinear'
 source = 'elman2014finite, §1.6, (1.114)'
 

@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen"
+
+[[node]]
+id = 'Chapter02.poissonUniformSquareTriangulation'
+source = 'elman2014finite, §1.3, §1.6 and §2.5, uniform square grid refinement'
+
+[[node]]
+id = 'Chapter02.poissonUniformSquareMesh'
+source = 'elman2014finite, §1.6 and §2.5, fitted physical square cells and triangulation'
+
+[[node]]
+id = 'Chapter01.uniformSquareQ1Spectrum_geometric'
+source = 'elman2014finite, §1.6, (1.123)–(1.124) and Problem 1.37'
+
+[[node]]
+id = 'Chapter01.uniformSquareQ1ConditionNumber_geometric'
+source = 'elman2014finite, §1.6, (1.125) and Problem 1.37'

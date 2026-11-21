@@ -180,8 +180,9 @@ source = 'elman2014finite, Theorem 1.19, boundary data interpolation'
 id = 'poissonRectangleQ1Refinement'
 kind = 'theorem'
 desc = '''
-Construct a conforming triangular refinement and certify the closed-cell
-intersection and polygon boundary data for concrete face-to-face rectangular
+The physical uniform square grid has a certified conforming triangular
+refinement and closed-cell intersections. Construct the corresponding
+refinement and polygon boundary data for general face-to-face rectangular
 tilings. Derive the no-slits and Sobolev extension hypotheses for the intended
 domains. The assembled nodal space and essential lift are proved given these
 certificates. A mesh with hanging nodes requires constraints at the hanging
