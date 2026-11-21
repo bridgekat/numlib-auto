@@ -31,17 +31,6 @@ source = '''elman2014finite, §7.3.3 opening
 '''
 
 [[node]]
-id = "coarseFineInverseDifference_bound"
-kind = "theorem"
-source = '''
-elman2014finite, §7.3.4, Galerkin a priori analysis
-'''
-desc = '''
-For conforming nested Galerkin problems with R=Pᵀ, coarse/fine solutions u_{2h},u_h to the same variational load, and SPD mass matrix Q, ‖(F⁻¹−P F̄⁻¹R)y‖₂≤L λ_min(Q)^(-1/2)(‖∇(u_h−u)‖+‖∇(u_{2h}−u)‖). Combine with Chapter 6 Theorem 6.4 and λ_min(Q)≈h² to get O(1+h‖w‖∞/ε)‖D²u‖; in the convection-dominated range this gives O(h/ε) for fixed normalized wind. Further regularity and the load/coordinate norm comparison yield the source's ε-dependent bound conditional on ‖D²u‖≤C ε^(-α)‖f‖.
-'''
-deps = ["HasNonsymmetricApproximationProperty"]
-
-[[node]]
 id = "galerkinCoarse_eq_rediscretization"
 source = '''elman2014finite, Problem 7.8
 '''
@@ -83,3 +72,13 @@ desc = """
 For the positive reaction shift δ and 0<γ<1/2 in the one-dimensional operators of Reusken [202], prove the Euclidean approximation estimate of Theorem 3.4. It bounds the difference between the fine inverse and the transferred coarse inverse by 5.5 min(1,2/δ). Use the transferred horizontal stencil and the unchanged shift in the coarse matrix, then transport the estimate to the transverse eigenspaces.
 """
 deps = ["semicoarseningConvectionDiffusion_modes", "semicoarseningConvectionDiffusion_transfer_modes"]
+
+[[node]]
+id = "coarseFineInverseDifference_meshInstantiation"
+kind = "theorem"
+source = 'elman2014finite, §7.3.4, geometric mass and regularity hypotheses'
+desc = """
+Instantiate GalerkinCoarseInverse on nested quasi-uniform planar meshes with the physical transfer. Derive the fine mass lower bound proportional to h² from the local basis and geometry. Establish the continuous regularity and load-to-coefficient estimates under the representative outflow conditions.
+"""
+deps = ["coarseFineInverseDifference_bound", "coarseFineInverseDifference_gradientRate",
+  "coarseFineInverseDifference_convectionDominated", "_root_.ElmanSilvesterWathen.Chapter06.theorem_6_4_rectangularQ1"]
