@@ -1,0 +1,37 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'PoissonUniformSquareMesh.poissonSquarePhysicalMass_eq'
+source = 'elman2014finite, Eqs. (1.114) and (7.35), physical square-grid mass factorization'
+
+[[node]]
+id = 'poissonSquareQ1MassDefect_posSemidef'
+source = 'elman2014finite, Eq. (7.35), stiffness bound on the mass defect'
+
+[[node]]
+id = 'PoissonUniformSquareMesh.poissonSquarePhysicalMass_lumped_error'
+source = 'elman2014finite, Eq. (7.35), physical mass pairing error in the gradient norms'
+
+[[node]]
+id = 'squareQ1AxisShift'
+source = 'elman2014finite, Eq. (7.36), unscaled free-grid shifts'
+
+[[node]]
+id = 'squareQ1AxisShift_difference_le'
+source = 'elman2014finite, Eq. (7.36), square-grid difference energy bound'
+
+[[node]]
+id = 'squareQ1OffsetShift'
+source = 'elman2014finite, Eq. (7.31), horizontal, vertical, and diagonal shift matrices'
+
+[[node]]
+id = 'squareQ1OffsetShift_apply'
+source = 'elman2014finite, Eq. (7.31), support of individual displacement matrices'
+
+[[node]]
+id = 'squareQ1OffsetShift_difference_le'
+source = 'elman2014finite, Eqs. (7.34) and (7.36), bound for the diagonal differences'
+
+[[node]]
+id = 'PoissonUniformSquareMesh.squareAxisDifference_norm_le'
+source = 'elman2014finite, Eq. (7.36), actual Sobolev gradient control on the physical grid'
