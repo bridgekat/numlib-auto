@@ -75,10 +75,3 @@ source = 'elman2014finite, Example 8.1.4'
 [[node]]
 id = "blasius_inviscid_solution"
 source = 'elman2014finite, Example 8.1.4, inviscid model'
-
-[[node]]
-id = "blasiusSlitTraces"
-kind = 'definition'
-desc = 'Construct one-sided velocity and pressure traces on the two labelled slit faces with their respective outward normals. Use them to impose the viscous plate data together with the outer boundary conditions.'
-source = 'elman2014finite, Example 8.1.4'
-deps = ["blasiusPlateData"]

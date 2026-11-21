@@ -1,0 +1,65 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = 'blasiusOpens'
+source = 'elman2014finite, Example 8.1.4, the physical open slit channel'
+
+[[node]]
+id = 'blasiusHalfLinear'
+source = 'elman2014finite, Example 8.1.4, orientation of the two fluid-side charts'
+
+[[node]]
+id = 'blasiusHalfChart'
+source = 'elman2014finite, Example 8.1.4, the upper and lower physical channel charts'
+
+[[node]]
+id = 'blasiusHalfChart_coordinates'
+source = 'elman2014finite, Example 8.1.4, the formulas of the physical chart coordinates'
+
+[[node]]
+id = 'blasiusHalfChart_isometry'
+source = 'elman2014finite, Example 8.1.4, unit-speed physical arclength coordinates'
+
+[[node]]
+id = 'blasiusHalfChart_mapsTo'
+source = 'elman2014finite, Example 8.1.4, the open half-channel inclusions'
+
+[[node]]
+id = 'blasiusHalf_exists_sobolevPullback'
+source = 'elman2014finite, Example 8.1.4, affine transport and restriction of Sobolev classes'
+
+[[node]]
+id = 'blasiusHalfPullback'
+source = 'elman2014finite, Example 8.1.4, restriction to a chosen side of the slit'
+
+[[node]]
+id = 'blasiusHalfPullback_fn'
+source = 'elman2014finite, Example 8.1.4, the physical volume representative on the chosen side'
+
+[[node]]
+id = 'blasiusReferencePlate'
+source = 'elman2014finite, Example 8.1.4, the slit subset of the reference half-channel boundary'
+
+[[node]]
+id = 'blasiusPlate_arclength'
+source = 'elman2014finite, Example 8.1.4, physical arclength on each labelled plate face'
+
+[[node]]
+id = 'blasiusHalfLinear_plateNormal'
+source = 'elman2014finite, Example 8.1.4, opposite orientation of the two outward normals'
+
+[[node]]
+id = 'blasiusSlitTraces'
+source = 'elman2014finite, Example 8.1.4, one-sided velocity and pressure traces on the labelled plate faces'
+
+[[node]]
+id = 'blasiusSlitTraces_pressure_ae_eq'
+source = 'elman2014finite, Example 8.1.4, agreement with continuous pressure on the chosen side'
+
+[[node]]
+id = 'blasiusSlitTraces_velocity_ae_eq'
+source = 'elman2014finite, Example 8.1.4, agreement with continuous velocity on the chosen side'
+
+[[node]]
+id = 'blasiusSlitBoundaryConditions'
+source = 'elman2014finite, Example 8.1.4, one-sided no-slip, inlet, exterior wall, and traction data'
