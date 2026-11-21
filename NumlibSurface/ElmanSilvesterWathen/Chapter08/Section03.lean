@@ -149,7 +149,9 @@ private theorem basis_row {V : Type*} [AddCommGroup V] [Module ℝ V]
 
 set_option maxHeartbeats 800000 in
 -- Elaboration of the nested Sobolev continuous-linear-map applications needs extra heartbeats.
-private theorem linearization_action (φ : Basis ι ℝ X) (ψ : Basis κ ℝ Q)
+/-- The unstabilized coefficient block applies the weak linearization and
+negative divergence to the corresponding finite element functions. -/
+theorem navierStokesLinearization_mulVec (φ : Basis ι ℝ X) (ψ : Basis κ ℝ Q)
     (F : StokesVelocity Ω →L[ℝ] StokesVelocity Ω →L[ℝ] ℝ) (x : ι → ℝ) (p : κ → ℝ) :
     let B := mixedStokesDivergence Ω φ ψ
     let δ := (φ.equivFun.symm x : StokesVelocity Ω)
@@ -180,7 +182,7 @@ private theorem correction_iff_blocks (φ : Basis ι ℝ X) (ψ : Basis κ ℝ Q
   intro B
   let δ := (φ.equivFun.symm x : StokesVelocity Ω)
   let ε := (ψ.equivFun.symm p : StokesPressure Ω)
-  rw [linearization_action Ω φ ψ F x p, Sum.elim_eq_iff, funext_iff, funext_iff]
+  rw [navierStokesLinearization_mulVec Ω φ ψ F x p, Sum.elim_eq_iff, funext_iff, funext_iff]
   change (∀ v : X, F δ v - stokesPressureForm Ω ε v = r v) ∧
     (∀ q : Q, stokesPressureForm Ω q δ = -stokesPressureForm Ω q u) ↔ _
   simp only [neg_eq_iff_eq_neg]
@@ -267,7 +269,7 @@ theorem discreteNavierStokes_hasFDerivAt (φ : Basis ι ℝ X) (ψ : Basis κ �
   have action (h : ι ⊕ κ → ℝ) :
       J *ᵥ h = Sum.elim (fun i => F (U h) (φ i) - stokesPressureForm Ω (P h) (φ i))
         (fun j => -stokesPressureForm Ω (ψ j) (U h)) := by
-    have ha := linearization_action Ω φ ψ F (h ∘ Sum.inl) (h ∘ Sum.inr)
+    have ha := navierStokesLinearization_mulVec Ω φ ψ F (h ∘ Sum.inl) (h ∘ Sum.inr)
     rw [Sum.elim_comp_inl_inr] at ha
     have hU : U h = (φ.equivFun.symm (h ∘ Sum.inl) : StokesVelocity Ω) := rfl
     have hP : P h = (ψ.equivFun.symm (h ∘ Sum.inr) : StokesPressure Ω) := rfl

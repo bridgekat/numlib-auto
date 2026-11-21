@@ -93,3 +93,7 @@ kind = 'theorem'
 desc = 'Form the fully assembled lifted additive correction for the concrete jump or projection stabilization and prove equivalence between the stabilized residual equation and the stabilized weak update.'
 source = 'elman2014finite, Eq. (8.50) and Problem 8.5'
 deps = ['stabilizedOseen_continuityResidual']
+
+[[node]]
+id = 'navierStokesLinearization_mulVec'
+source = 'elman2014finite, (8.41) and (8.46), frozen weak coefficient action'

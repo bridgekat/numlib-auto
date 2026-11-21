@@ -74,13 +74,6 @@ id = 'simpleRelaxedIteration_eq_residualCorrection'
 source = 'elman2014finite, displays following Eq. (9.70)'
 
 [[node]]
-id = 'discreteNavierStokesNonlinearMap_eq_assembled_residual'
-kind = 'theorem'
-desc = '''Identify the generic Picard coefficient map in (9.61) with the Chapter 8 assembled nonlinear residual, including the essential lift terms and the contribution of the stabilized pressure block.'''
-source = 'elman2014finite, Eq. (9.61) and (8.44)–(8.50)'
-deps = ['discreteNavierStokesNonlinearMap']
-
-[[node]]
 id = 'pcd_inverse_on_enclosed_pressure_gauge'
 source = 'elman2014finite, Eq. (9.66) and surrounding text'
 

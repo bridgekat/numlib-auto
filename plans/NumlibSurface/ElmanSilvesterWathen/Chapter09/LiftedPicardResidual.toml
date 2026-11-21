@@ -1,0 +1,10 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = 'navierStokesLiftedPicardLoad'
+source = 'elman2014finite, (8.36)–(8.37) and (9.61), frozen momentum and divergence terms of the essential lift'
+
+[[node]]
+id = 'discreteNavierStokesNonlinearMap_eq_assembled_residual'
+kind = 'theorem'
+source = 'elman2014finite, (9.61) and (8.44)–(8.50), equality of the stabilized algebraic and physical residuals'

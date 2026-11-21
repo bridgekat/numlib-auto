@@ -275,6 +275,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.MixedPCD
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureGradient
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureConvectionFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section03
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.LiftedPicardResidual
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.IdealBlockSolve
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.DistributiveRelaxation
