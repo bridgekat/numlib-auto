@@ -89,9 +89,9 @@ id = 'cavity_small_buoyancy_energy'
 kind = 'theorem'
 source = 'elman2014finite, stability discussion after (11.13)'
 desc = '''
-The vertical conductive branch has exponential decay at a strict small Rayleigh threshold. CavitySteadyEnergy verifies the perturbation energy balance and physical decay for both heating orientations under explicit bounds on a steady state. Construct a small-Rayleigh lateral steady state and verify those bounds. For ramped data, establish long-time stability with the decaying thermal forcing defect.
+The vertical conductive branch has exponential decay at a strict small Rayleigh threshold. CavitySteadyEnergy verifies the perturbation energy balance and physical decay for both heating orientations under explicit bounds on a steady state. Construct a small-Rayleigh lateral steady state and verify those bounds. CavityRampEnergy computes the exact decaying thermal lift and its pressure-free forcing terms. Use the forced energy comparison to prove long-time stability of the full ramped evolution.
 '''
-deps = ["cavity_conductive_state_on_surface", "rectangularCavity_steadyDecay"]
+deps = ["cavity_conductive_state_on_surface", "rectangularCavity_steadyDecay", "cavityRampTemperatureDefect_loads"]
 
 [[node]]
 id = 'example_11_1_1'
