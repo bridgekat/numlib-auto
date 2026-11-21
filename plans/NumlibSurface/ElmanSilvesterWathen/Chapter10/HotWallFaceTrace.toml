@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter10"
+
+[[node]]
+id = 'hotWallFaceLift'
+source = 'elman2014finite, Example 10.1.2, explicit bounded data lift'
+
+[[node]]
+id = 'hotWallFaceLift_contDiffOn'
+source = 'elman2014finite, Example 10.1.2, smoothness of the lift in the interior'
+
+[[node]]
+id = 'hotWallFaceLift_mem_unitInterval'
+source = 'elman2014finite, Example 10.1.2, bounds on the data lift'
+
+[[node]]
+id = 'hotWallFaceLift_boundary'
+source = 'elman2014finite, Example 10.1.2, precise values on each open face'
+
+[[node]]
+id = 'hotWallSolutionClass'
+source = 'elman2014finite, Example 10.1.2, bounded interior and one-sided face traces'
+
+[[node]]
+id = 'hotWall_not_continuous_lifting'
+source = 'elman2014finite, Example 10.1.2, corner jump of the arclength trace'
+
+[[node]]
+id = 'hotWallFaceLift_ramp_satisfies_equation_10_6'
+source = 'elman2014finite, Example 10.1.2 and Eq. (10.6), exact ramped face traces'

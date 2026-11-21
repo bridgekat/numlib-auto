@@ -177,13 +177,6 @@ id = 'stepStokes_outlet_pressure_integral'
 source = 'elman2014finite, Example 3.1.2, Stokes pressure mean on physical arclength'
 
 [[node]]
-id = 'hotWallSolutionClass'
-kind = 'definition'
-source = 'elman2014finite, Example 10.1.2'
-desc = 'Specify an admissible solution class for the two hot-wall corner jumps and establish its face trace interpretation. The data in example_10_1_2 alone do not give a continuous or H¹ lifting.'
-deps = ["example_10_1_2", "equation_10_6"]
-
-[[node]]
 id = 'classicalUnsteadyL2_timeRegularity_of_uniform'
 source = 'elman2014finite, Eqs. (10.1), (10.3), (10.9), sufficient uniform time regularity'
 
