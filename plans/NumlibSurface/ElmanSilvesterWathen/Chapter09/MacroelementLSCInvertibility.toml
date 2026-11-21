@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = 'leastSquaresCommutator_macroelement_factors_invertible'
+source = 'elman2014finite, Eq. (9.59), gauged invertibility with control of zero-jump pressures'
