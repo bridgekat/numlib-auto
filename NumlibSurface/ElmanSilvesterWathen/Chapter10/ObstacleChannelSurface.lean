@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
@@ -1241,6 +1242,144 @@ theorem obstacleChannel_rampedSobolevInletLift (A : ℝ) :
       exact congrArg (fun a : ℝ => boundaryRamp 5 t * a) hx
 
 end InletLift
+
+section OutletFluxTest
+
+open Filter
+
+private def outletTestProfile (x : V) : ℝ :=
+  Real.smoothTransition (x 0 - 7) * (1 - x 1 ^ 2)
+
+private theorem outletTestProfile_contDiff : ContDiff ℝ ∞ outletTestProfile := by
+  have h₀ : ContDiff ℝ ∞ (fun x : V => x 0 - 7) :=
+    (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).contDiff.sub contDiff_const
+  have h₁ : ContDiff ℝ ∞ (fun x : V => 1 - x 1 ^ 2) :=
+    contDiff_const.sub ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).contDiff.pow 2)
+  exact (Real.smoothTransition.contDiff.comp h₀).mul h₁
+
+private theorem outletTestProfile_zero_essential {x : V}
+    (hx : x ∈ (obstacleChannelData 1).essentialBoundary) : outletTestProfile x = 0 := by
+  obtain ⟨hfront, hN⟩ := hx
+  rw [frontier, isOpen_obstacleChannelDomain.interior_eq] at hfront
+  have hsub : obstacleChannelDomain ⊆ channelOuter := fun _ hy => hy.1
+  have hcl := closure_mono hsub hfront.1
+  change x ∈ closure (channelBox 0 8 (-1) 1) at hcl
+  rw [channelBox_closure (by norm_num) (by norm_num)] at hcl
+  have hr (h : x 0 ≤ 7) : outletTestProfile x = 0 := by
+    simp [outletTestProfile, Real.smoothTransition.zero_of_nonpos (sub_nonpos.mpr h)]
+  by_cases h : x ∈ channelOuter
+  · have hh : x ∈ channelHole := by_contra fun hh => hfront.2 ⟨h, hh⟩
+    exact hr (hh.1.2.trans (by norm_num))
+  · by_cases h₀ : x 0 = 0
+    · exact hr (by simp [h₀])
+    · have h₁ : x 1 = -1 ∨ x 1 = 1 := by
+        by_contra hn
+        push Not at hn
+        have hy : x 1 ∈ Ioo (-1 : ℝ) 1 :=
+          ⟨lt_of_le_of_ne hcl.2.1 (Ne.symm hn.1), lt_of_le_of_ne hcl.2.2 hn.2⟩
+        have hr : x 0 ≠ 8 := fun he => hN ⟨he, hy⟩
+        exact h ⟨⟨lt_of_le_of_ne hcl.1.1 (Ne.symm h₀), lt_of_le_of_ne hcl.1.2 hr⟩, hy⟩
+      rcases h₁ with h₁ | h₁ <;> norm_num [outletTestProfile, h₁]
+
+private def outletTestField (x : V) : V := planeVector (outletTestProfile x) 0
+
+private theorem outletTestField_boundary_integral :
+    (∫ x, ⟪outletTestField x, obstacleChannelNormal x⟫_ℝ ∂obstacleChannelArclength) = 4 / 3 := by
+  have hc : Continuous outletTestField :=
+    (outletTestProfile_contDiff.continuous.smul continuous_const).add
+      (continuous_const : Continuous (fun _ : V =>
+        (0 : ℝ) • EuclideanSpace.single (1 : Fin 2) (1 : ℝ)))
+  rw [obstacleChannel_boundary_flux_eq hc.continuousOn]
+  have hz (a : ℝ) (ha : a ≤ 7) (y : ℝ) : outletTestProfile (planeVector a y) = 0 := by
+    simp [outletTestProfile, Real.smoothTransition.zero_of_nonpos (sub_nonpos.mpr ha)]
+  have ho (y : ℝ) : outletTestProfile (planeVector 8 y) = 1 - y ^ 2 := by
+    norm_num [outletTestProfile, Real.smoothTransition.one_of_one_le]
+  simp only [channelBoxFlux, outletTestField, planeVector_zero_coord, planeVector_one_coord,
+    intervalIntegral.integral_zero, sub_self, zero_add, ho, hz 0 (by norm_num),
+    hz (7 / 4) (by norm_num), hz (9 / 4) (by norm_num), sub_zero]
+  have hpow : IntervalIntegrable (fun y : ℝ => y ^ 2) volume (-1) 1 :=
+    ((continuous_id : Continuous (fun y : ℝ => y)).pow 2).intervalIntegrable _ _
+  rw [intervalIntegral.integral_sub intervalIntegrable_const hpow,
+    intervalIntegral.integral_const, integral_pow]
+  norm_num
+
+set_option maxHeartbeats 1200000 in
+-- The two component traces use separate restricted and full arclength measures.
+/-- The homogeneous essential velocity space of the perforated channel
+contains a test whose physical outward flux is exactly $4/3$. -/
+theorem obstacleChannel_exists_nonzeroOutletFlux :
+    ∃ v : (stokesBoundaryTrace obstacleChannel obstacleChannelTraceFamily
+      (obstacleChannelData 1).essentialBoundary).ker,
+      (∫ x in (obstacleChannel : Set V), stokesDivergence obstacleChannel v x) = 4 / 3 := by
+  have hF : ∀ i : Fin 2, ContDiff ℝ ∞ (fun x => outletTestField x i) := by
+    refine Fin.forall_fin_two.mpr ⟨?_, ?_⟩
+    · simpa only [outletTestField, planeVector_zero_coord] using outletTestProfile_contDiff
+    · simpa only [outletTestField, planeVector_one_coord] using
+        (contDiff_const : ContDiff ℝ ∞ (fun _ : V => (0 : ℝ)))
+  have hU (i : Fin 2) := SobolevEuclidean.exists_fn_ae_eq_of_contDiff (k := 1) (p := 2)
+    obstacleChannelBoundaryData.isBounded (hF i)
+  choose u hu using hU
+  let v : StokesVelocity obstacleChannel := WithLp.toLp 2 u
+  have htr (i : Fin 2) :
+      (obstacleChannelTraceFamily.traceL 2 ENNReal.ofNat_ne_top (v i) : V → ℝ)
+        =ᵐ[obstacleChannelArclength] fun x => outletTestField x i :=
+    obstacleChannelTraceFamily.traceL_ae_eq 2 ENNReal.ofNat_ne_top (v i) _
+      (hu i) (hF i).continuous.continuousOn
+  have hzero :
+      stokesBoundaryTrace obstacleChannel obstacleChannelTraceFamily
+        (obstacleChannelData 1).essentialBoundary v = 0 := by
+    apply WithLp.ofLp_injective 2
+    funext i
+    change stokesBoundaryTrace obstacleChannel obstacleChannelTraceFamily
+      (obstacleChannelData 1).essentialBoundary v i = 0
+    rw [stokesBoundaryTrace_apply]
+    apply Lp.eq_zero_iff_ae_eq_zero.mpr
+    apply Filter.EventuallyEq.trans
+      (Chapter01.poissonBoundaryTrace_ae_eq obstacleChannelTraceFamily _ (v i))
+    apply Filter.EventuallyEq.trans (ae_restrict_of_ae (htr i))
+    have hm : MeasurableSet (obstacleChannelData 1).essentialBoundary :=
+      isClosed_frontier.measurableSet.diff
+        ((isClosed_eq (EuclideanSpace.proj 0).continuous continuous_const).measurableSet.inter
+          ((EuclideanSpace.proj 1).continuous.measurable measurableSet_Ioo))
+    filter_upwards [ae_restrict_mem hm] with x hx
+    simp [outletTestField, outletTestProfile_zero_essential hx, planeVector]
+  refine ⟨⟨v, hzero⟩, ?_⟩
+  rw [stokesDivergence_integral_eq_flux obstacleChannel obstacleChannelTraceFamily]
+  change (∑ i : Fin 2, ∫ x, obstacleChannelNormal x i *
+    obstacleChannelTraceFamily.traceL 2 ENNReal.ofNat_ne_top (v i) x ∂obstacleChannelArclength)
+    = 4 / 3
+  have he (i : Fin 2) :
+      (∫ x, obstacleChannelNormal x i *
+        obstacleChannelTraceFamily.traceL 2 ENNReal.ofNat_ne_top (v i) x
+        ∂obstacleChannelArclength) =
+      ∫ x, obstacleChannelNormal x i * outletTestField x i ∂obstacleChannelArclength :=
+    integral_congr_ae ((htr i).mono fun x hx => congrArg (obstacleChannelNormal x i * ·) hx)
+  simp only [he, Fin.sum_univ_two, outletTestField, planeVector_zero_coord,
+    planeVector_one_coord, mul_zero, integral_zero, add_zero]
+  rw [← outletTestField_boundary_integral]
+  apply integral_congr_ae
+  filter_upwards [] with x
+  simp [outletTestField, planeVector, real_inner_smul_left,
+    EuclideanSpace.inner_single_left, mul_comm]
+
+set_option maxHeartbeats 1200000 in
+-- The full boundary flux and weak divergence both use the same mass normalization.
+/-- A constant pressure mode cannot annihilate every test with the
+physical essential conditions and a natural outlet. -/
+theorem obstacleChannel_constantPressure_eq_zero {c : ℝ} :
+    letI := obstacleChannelBoundaryData.isFiniteMeasure_volume_restrict
+    (∀ v : (stokesBoundaryTrace obstacleChannel obstacleChannelTraceFamily
+      (obstacleChannelData 1).essentialBoundary).ker,
+      stokesPressureForm obstacleChannel (c • stokesConstantPressure obstacleChannel) v = 0) →
+    c = 0 := by
+  let _ := obstacleChannelBoundaryData.isFiniteMeasure_volume_restrict
+  intro hc
+  obtain ⟨v, hv⟩ := obstacleChannel_exists_nonzeroOutletFlux
+  apply stokesMixed_constant_pressure_eq_zero obstacleChannel obstacleChannelTraceFamily _ v _ hc
+  rw [← stokesDivergence_integral_eq_flux obstacleChannel obstacleChannelTraceFamily, hv]
+  norm_num
+
+end OutletFluxTest
 
 end
 end ElmanSilvesterWathen.Chapter10

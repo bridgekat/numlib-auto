@@ -95,3 +95,11 @@ source = 'elman2014finite, Example 10.1.4, weak divergence and physical inlet tr
 [[node]]
 id = "obstacleChannel_rampedSobolevInletLift"
 source = 'elman2014finite, Example 10.1.4 and Eq. (10.7), ramped physical Sobolev lift'
+
+[[node]]
+id = "obstacleChannel_exists_nonzeroOutletFlux"
+source = 'elman2014finite, §3.2 and Example 10.1.4, homogeneous test with exact net flux'
+
+[[node]]
+id = "obstacleChannel_constantPressure_eq_zero"
+source = 'elman2014finite, discussion after (3.28), pressure gauge on the physical obstacle channel'
