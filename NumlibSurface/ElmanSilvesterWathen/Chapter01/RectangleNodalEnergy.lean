@@ -152,5 +152,46 @@ theorem poissonRectangleQ1VertexHat_gradNorm_sq_le {Ω : Opens V} {I : Type*} [F
   rw [poissonRectangleQ1VertexHat_eq_massBasis]
   exact poissonQ1MassBasis_gradNorm_sq_le M hβ hshape a
 
+/-- A rectangular Q1 corner has physical gradient energy at least
+two thirds. The bound holds for every positive pair of side lengths. -/
+theorem two_thirds_le_rectangleQ1Stiffness_diagonal (T : PoissonRectangle) (j : Fin 4) :
+    (2 / 3 : ℝ) ≤ rectangleQ1Stiffness T j j := by
+  rw [rectangleQ1Stiffness_diagonal]
+  apply (le_div_iff₀ (by norm_num : (0 : ℝ) < 3)).mpr
+  have h : T.height / T.width + T.width / T.height =
+      (T.height ^ 2 + T.width ^ 2) / (T.height * T.width) := by
+    field_simp [T.width_pos.ne', T.height_pos.ne']
+  rw [h]
+  apply (le_div_iff₀ (mul_pos T.height_pos T.width_pos)).mpr
+  nlinarith only [sq_nonneg (T.height - T.width)]
+
+/-- Every fitted rectangular nodal function has a shape-independent
+lower bound on its assembled stiffness diagonal. -/
+theorem two_thirds_le_poissonQ1Stiffness_diagonal {Ω : Opens V} {I : Type*} [Fintype I]
+    (M : PoissonRectangleQ1Mesh Ω I) (a : M.Vertex) :
+    (2 / 3 : ℝ) ≤ poissonStiffness (poissonQ1MassBasis M) a a := by
+  rw [poissonQ1Stiffness_assembly]
+  simp only [Matrix.sum_apply]
+  have hnode (i : I) : Function.Injective (poissonQ1MassNode M i) :=
+    fun _ _ h => physical_vertex_injective (M.cells i) (congrArg Subtype.val h)
+  simp_rw [scatter_diagonal_of_injective (hnode _)]
+  obtain ⟨⟨i, j⟩, ha⟩ := a.property
+  have hj : poissonQ1MassNode M i j = a := Subtype.ext ha
+  let energy (k : I) (l : Fin 4) :=
+    if poissonQ1MassNode M k l = a then rectangleQ1Stiffness (M.cells k) l l else 0
+  change (2 / 3 : ℝ) ≤ ∑ k, ∑ l, energy k l
+  have hnonneg (k : I) (l : Fin 4) : 0 ≤ energy k l := by
+    dsimp only [energy]
+    split_ifs
+    · exact (by norm_num : (0 : ℝ) ≤ 2 / 3).trans (two_thirds_le_rectangleQ1Stiffness_diagonal _ _)
+    · exact le_rfl
+  calc
+    _ ≤ rectangleQ1Stiffness (M.cells i) j j := two_thirds_le_rectangleQ1Stiffness_diagonal _ _
+    _ = energy i j := by simp [energy, hj]
+    _ ≤ ∑ l, energy i l := Finset.single_le_sum (f := energy i)
+      (fun l _ => hnonneg i l) (Finset.mem_univ j)
+    _ ≤ _ := Finset.single_le_sum (f := fun k => ∑ l, energy k l)
+      (fun k _ => Finset.sum_nonneg fun l _ => hnonneg k l) (Finset.mem_univ i)
+
 end
 end ElmanSilvesterWathen.Chapter01

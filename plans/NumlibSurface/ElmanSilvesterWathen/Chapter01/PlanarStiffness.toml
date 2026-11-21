@@ -9,6 +9,10 @@ id = 'poissonFreeNodalStiffness_eq_submatrix'
 source = 'elman2014finite, (1.21), imposing essential nodal values'
 
 [[node]]
+id = 'poissonFreeNodalMass_eq_submatrix'
+source = 'elman2014finite, (5.13), mass on free nodes'
+
+[[node]]
 id = 'PlanarStiffnessBounds'
 source = 'elman2014finite, Theorem 1.33, (1.119)–(1.121)'
 

@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "exists_poissonP1Stiffness_diagonal_lower"
+source = 'elman2014finite, Proposition 1.14, (5.13) nodal stiffness witness'

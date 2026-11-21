@@ -19,3 +19,11 @@ source = "elman2014finite, Theorem 3.11, energy of fitted interface tests"
 [[node]]
 id = "poissonRectangleQ1VertexHat_gradNorm_sq_le"
 source = "elman2014finite, Theorem 3.11, energy of fitted interface tests"
+
+[[node]]
+id = "two_thirds_le_rectangleQ1Stiffness_diagonal"
+source = 'elman2014finite, (5.13), rectangular element energy'
+
+[[node]]
+id = "two_thirds_le_poissonQ1Stiffness_diagonal"
+source = 'elman2014finite, (5.13), assembled rectangular nodal stiffness witness'

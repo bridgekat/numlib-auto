@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter05"
+
+[[node]]
+id = "poissonControlRayleigh_planar_nodal_lower"
+source = 'elman2014finite, §5.2, discussion following (5.12), triangular branch'
+
+[[node]]
+id = "poissonControlRayleigh_rectangular_nodal_lower"
+source = 'elman2014finite, §5.2, discussion following (5.12), rectangular branch'

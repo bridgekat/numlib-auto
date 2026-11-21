@@ -165,13 +165,6 @@ id = 'poissonControlRayleigh_mesh_lower'
 source = 'elman2014finite, §5.2, discussion following (5.12)'
 
 [[node]]
-id = 'poissonControlRayleigh_planar_nodal_lower'
-kind = 'theorem'
-desc = '''For the shape-regular planar P₁/Q₁ families in the discussion after (5.12), assume suitable interior nodal degrees of freedom. Prove the coefficient mass upper scaling and construct an interior nodal vector with a mesh-uniform lower stiffness Rayleigh bound. Apply the algebraic h⁻² lower estimate. A lower bound on the smallest stiffness eigenvalue alone does not give the required uniform stiffness witness.'''
-source = 'elman2014finite, §5.2, discussion following (5.12)'
-deps = ['poissonControlRayleigh_mesh_lower']
-
-[[node]]
 id = 'poissonControlInfSup_uniform'
 source = 'elman2014finite, lower bound in the discussion of equation (5.12)'
 

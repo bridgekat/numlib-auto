@@ -129,7 +129,9 @@ theorem poissonFreeNodalStiffness_eq_submatrix (φ : Module.Basis I ℝ space) (
   simp only [poissonStiffness, SesqForm.gramMatrix_apply, Matrix.submatrix_apply,
     poissonFreeNodalBasis_coe]
 
-private theorem poissonFreeNodalMass_eq_submatrix (φ : Module.Basis I ℝ space) (ip : J ↪ I) :
+/-- The free mass matrix is the principal block of the assembled mass
+matrix in the selected nodal ordering. -/
+theorem poissonFreeNodalMass_eq_submatrix (φ : Module.Basis I ℝ space) (ip : J ↪ I) :
     poissonMassMatrix (poissonFreeNodalBasis φ ip) = (poissonMassMatrix φ).submatrix ip ip := by
   ext i j
   simp only [poissonMassMatrix, SesqForm.gramMatrix_apply, Matrix.submatrix_apply,
