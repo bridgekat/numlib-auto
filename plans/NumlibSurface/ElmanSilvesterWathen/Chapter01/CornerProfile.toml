@@ -27,3 +27,11 @@ source = 'elman2014finite, Example 1.1.4 and Eq. (1.6), physical open L-shaped d
 [[node]]
 id = 'cornerPhysicalProfile_memH1'
 source = 'elman2014finite, Example 1.1.4 and Eq. (1.6), physical first-order Sobolev regularity'
+
+[[node]]
+id = 'cornerPhysicalProfile_not_memH2'
+source = 'elman2014finite, Example 1.1.4 and Eq. (1.6), failure of second-order Sobolev regularity'
+
+[[node]]
+id = 'example_1_1_4'
+source = 'elman2014finite, Example 1.1.4, Eq. (1.6), Problems 1.1 and 1.27'
