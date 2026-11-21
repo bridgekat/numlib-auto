@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter11"
+
+[[node]]
+id = "IsCavityPerturbation"
+source = 'elman2014finite, Eqs. (11.10)–(11.12), subtraction of the steady equations'
+
+[[node]]
+id = "cavityPerturbationEnergy_derivative"
+source = 'elman2014finite, discussion after (11.13), perturbation energy identity'
+
+[[node]]
+id = "cavityBaseTemperatureTransport_le"
+source = 'elman2014finite, Eq. (11.12), base temperature transport bound'
+
+[[node]]
+id = "cavity_small_buoyancy_energy_of_steady"
+source = 'elman2014finite, discussion after (11.13), positive dissipation under a steady-state bound'
+
+[[node]]
+id = "rectangularCavity_H1Poincare"
+source = 'elman2014finite, Proposition 1.6 and (11.8), physical cavity Poincaré inequalities'
+
+[[node]]
+id = "rectangularCavity_steadyDecay"
+source = 'elman2014finite, discussion after (11.13), steady-state bound on the physical cavity'

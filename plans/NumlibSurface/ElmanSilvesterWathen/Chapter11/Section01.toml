@@ -89,9 +89,9 @@ id = 'cavity_small_buoyancy_energy'
 kind = 'theorem'
 source = 'elman2014finite, stability discussion after (11.13)'
 desc = '''
-The vertical conductive branch has a physical Sobolev energy identity, rectangular Poincaré bounds, and exponential decay at a strict small Rayleigh threshold in CavityConductiveEnergy. Extend the weighted inequality to nonzero steady velocities and non-affine temperatures by bounding their gradients. For ramped data, construct the compatible lift and control the decaying forcing defect.
+The vertical conductive branch has exponential decay at a strict small Rayleigh threshold. CavitySteadyEnergy verifies the perturbation energy balance and physical decay for both heating orientations under explicit bounds on a steady state. Construct a small-Rayleigh lateral steady state and verify those bounds. For ramped data, establish long-time stability with the decaying thermal forcing defect.
 '''
-deps = ["cavity_conductive_state_on_surface"]
+deps = ["cavity_conductive_state_on_surface", "rectangularCavity_steadyDecay"]
 
 [[node]]
 id = 'example_11_1_1'
