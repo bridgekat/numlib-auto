@@ -239,3 +239,7 @@ source = 'elman2014finite, Section 11.3, equality with the local polynomial'
 [[node]]
 id = 'RectangularQ2Pressure.Mesh.localShape_contDiff'
 source = 'elman2014finite, Section 11.3, smooth physical cell polynomial'
+
+[[node]]
+id = 'RectangularQ2Pressure.axisShape_polynomial'
+source = 'elman2014finite, §§1.3.2 and 2.5.2, explicit quadratic nodal shapes'

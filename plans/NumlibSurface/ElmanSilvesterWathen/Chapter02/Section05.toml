@@ -309,9 +309,13 @@ source = 'elman2014finite, §2.5.2, Figure 2.6 and its preceding paragraph'
 id = 'remark_2_17'
 kind = 'theorem'
 desc = '''
-Under a common nodal grid identifying Q₂ with the refined Q₁ space, prove spectral equivalence of their stiffness forms on shape-regular meshes using local norm equivalence and assembly. Compose this with the symmetric Q₁ V-cycle equivalence to obtain an SPD, uniform preconditioner for Q₂ CG/MINRES. The cited divergent direct iteration needs the precise Q₂/Q₁ iteration and configuration from Computational Exercise 2.10; record separately as the comparison in the remark.
+The physical rectangular Q₂ stiffness and the refined Q₁ stiffness have
+uniform common-node bounds, including exact identification of the refined
+square matrix. Compose with the symmetric Q₁ V-cycle equivalence to obtain
+an SPD uniform preconditioner for Q₂ CG/MINRES. Give a precise divergent
+undamped direct iteration instance, with its sweep and geometry conditions.
 '''
-deps = ["theorem_2_15_geometric", "spectrallyEquivalent"]
+deps = ["rectangleQ2_refinedQ1_stiffness_bounds", "poissonSquareQ2_refinedQ1_bounds", "theorem_2_15_physicalSquareQ1", "spectrallyEquivalent"]
 source = 'elman2014finite, Remark 2.17 and Computational Exercise 2.10'
 
 [[node]]

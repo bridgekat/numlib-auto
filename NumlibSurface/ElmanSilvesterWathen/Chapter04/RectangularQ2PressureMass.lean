@@ -54,6 +54,12 @@ private theorem axisShape_eq (i : Fin 3) (t : ℝ) :
       Lagrange.basisDivisor, q2Axis, a₀, a₁, a₂]
     ring
 
+/-- The endpoint and midpoint shapes have these quadratic Lagrange coefficients. -/
+theorem axisShape_polynomial (i : Fin 3) (t : ℝ) :
+    axisShape i t = (![1 / 2, -1, 1 / 2] : Fin 3 → ℝ) i * t ^ 2 +
+      (![(-1 : ℝ) / 2, 0, 1 / 2] : Fin 3 → ℝ) i * t + (![0, 1, 0] : Fin 3 → ℝ) i :=
+  axisShape_eq i t
+
 /-- The one-axis Gram matrix uses ordinary volume on the reference interval. -/
 noncomputable def axisMass : Matrix (Fin 3) (Fin 3) ℝ :=
   Matrix.of fun i j => ∫ t in Icc (-1 : ℝ) 1, axisShape i t * axisShape j t

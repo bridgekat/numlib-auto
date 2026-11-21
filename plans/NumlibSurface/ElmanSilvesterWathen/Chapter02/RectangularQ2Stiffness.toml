@@ -1,0 +1,89 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'refinedQ1AxisMass'
+source = 'elman2014finite, Remark 2.17, refined interval mass'
+
+[[node]]
+id = 'refinedQ1AxisStiffness'
+source = 'elman2014finite, Remark 2.17, refined interval stiffness'
+
+[[node]]
+id = 'q2AxisStiffness'
+source = 'elman2014finite, Remark 2.17, quadratic interval stiffness'
+
+[[node]]
+id = 'refinedQ1CellStiffness'
+source = 'elman2014finite, Remark 2.17, refined tensor cell energy'
+
+[[node]]
+id = 'q2CellStiffness'
+source = 'elman2014finite, Remark 2.17, biquadratic tensor energy'
+
+[[node]]
+id = 'q2_refinedQ1Cell_stiffness_bounds'
+source = 'elman2014finite, Remark 2.17, local common-node stiffness bounds'
+
+[[node]]
+id = 'q2_refinedQ1_assembly_bounds'
+source = 'elman2014finite, Remark 2.17, uniform comparison under common-node assembly'
+
+[[node]]
+id = 'rectangleQ2Shape'
+source = 'elman2014finite, Remark 2.17, physical biquadratic nodal shapes'
+
+[[node]]
+id = 'rectangleQ2Stiffness'
+source = 'elman2014finite, Remark 2.17, physical biquadratic stiffness'
+
+[[node]]
+id = 'rectangleQ2Stiffness_eq'
+source = 'elman2014finite, Remark 2.17, integrated aspect-weighted biquadratic stiffness'
+
+[[node]]
+id = 'refinedQ1AxisNode'
+source = 'elman2014finite, Remark 2.17, shared parent and child nodes'
+
+[[node]]
+id = 'poissonRectangleQ2Child'
+source = 'elman2014finite, Remark 2.17, physical refinement quadrants'
+
+[[node]]
+id = 'poissonRectangleQ2Node'
+source = 'elman2014finite, Remark 2.17, physical biquadratic nodes'
+
+[[node]]
+id = 'poissonRectangleQ2Child_vertex'
+source = 'elman2014finite, Remark 2.17, shared physical child vertices'
+
+[[node]]
+id = 'rectangleRefinedQ1Stiffness'
+source = 'elman2014finite, Remark 2.17, physical refined bilinear assembly'
+
+[[node]]
+id = 'rectangleRefinedQ1Stiffness_eq'
+source = 'elman2014finite, Remark 2.17, exact refined bilinear parent stiffness'
+
+[[node]]
+id = 'rectangleQ2_refinedQ1_stiffness_bounds'
+source = 'elman2014finite, Remark 2.17, comparison of physical cell energies'
+
+[[node]]
+id = 'poissonSquareQ2AxisScatter'
+source = 'elman2014finite, Remark 2.17, square free-node biquadratic scatter'
+
+[[node]]
+id = 'poissonSquareQ2AssembledStiffness'
+source = 'elman2014finite, Remark 2.17, free square biquadratic stiffness'
+
+[[node]]
+id = 'poissonSquareRefinedQ1AssembledStiffness_eq'
+source = 'elman2014finite, Remark 2.17, regrouping the assembled square refinement'
+
+[[node]]
+id = 'poissonSquareQ2_refinedQ1_bounds'
+source = 'elman2014finite, Remark 2.17, uniform comparison on free square nodes'
+
+[[node]]
+id = 'poissonSquareQ2AssembledStiffness_posDef'
+source = 'elman2014finite, Remark 2.17, biquadratic stiffness positivity'
