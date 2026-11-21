@@ -1,0 +1,37 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = 'squareQ1LineJacobiRemainder'
+source = 'elman2014finite, Eq. (7.31), horizontal line Jacobi split'
+
+[[node]]
+id = 'squareQ1LineJacobiMolecule'
+source = 'elman2014finite, Eq. (7.31), corrected off-line coefficients'
+
+[[node]]
+id = 'squareQ1LineJacobiRemainder_offset'
+source = 'elman2014finite, Eq. (7.31), entrywise horizontal-line remainder stencil'
+
+[[node]]
+id = 'squareQ1LineJacobiRemainder_zero_of_far'
+source = 'elman2014finite, Eq. (7.31), support of the remainder stencil'
+
+[[node]]
+id = 'squareQ1LineJacobiMolecule_sum'
+source = 'elman2014finite, Eq. (7.32), multiplication coefficient'
+
+[[node]]
+id = 'squareQ1LineJacobiRemainder_lowerRight_correction'
+source = 'elman2014finite, Eq. (7.31), lower-right convection sign correction from Figure 6.16'
+
+[[node]]
+id = 'squareQ1GridOffsetSample'
+source = 'elman2014finite, Eq. (7.31), zero-valued boundary coefficients'
+
+[[node]]
+id = 'squareQ1LineJacobiRemainder_mulVec'
+source = 'elman2014finite, Eq. (7.31), full zero-extended stencil action'
+
+[[node]]
+id = 'squareQ1LineJacobiMolecule_consistency'
+source = 'elman2014finite, Eq. (7.32), pointwise defect in terms of local sample variation'

@@ -69,7 +69,7 @@ source = '''
 elman2014finite, (7.31)–(7.36)
 '''
 desc = '''
-For horizontal line Jacobi on the uniform unit square with constant wind, derive stencil (7.31) and (Ru)_ij=2εu_ij+O(h) for smooth u. For finite element u_h,v_h prove scaled nodal product h²⟨u,v⟩=(u_h,v_h)+e₁ with |e₁|≤Ch(‖u_h‖₁²+‖v_h‖₁²), and unscaled vertical forward/backward differences have Euclidean norm ≤C‖∇u_h‖₂. Use these for all six off-line terms to verify weak multiplication r=2ε, and use the corresponding uniform P₁ stencils for that case.
+The corrected Q₁ stencil (7.31), its action with zero boundary values and its pointwise consistency bound in terms of the local sample variation are proved in SquareLineJacobi. For finite element u_h,v_h prove scaled nodal product h²⟨u,v⟩=(u_h,v_h)+e₁ with |e₁|≤Ch(‖u_h‖₁²+‖v_h‖₁²), and unscaled vertical forward/backward differences have Euclidean norm ≤C‖∇u_h‖₂. Use these for all six off-line terms to verify weak multiplication r=2ε, and use the corresponding uniform P₁ stencils for that case.
 '''
 deps = ["blockSplittings", "IsWeakMultiplication"]
 

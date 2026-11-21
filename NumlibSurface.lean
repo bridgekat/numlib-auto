@@ -373,6 +373,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.VerticalModeNoAlternation
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.VerticalTopPulse
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareLineJacobi
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.BlockLineGaussSeidel
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.VerticalQ1Jacobi
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.VerticalSDJacobi
