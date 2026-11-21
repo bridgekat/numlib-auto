@@ -1,0 +1,9 @@
+namespace = 'AffineNodalAssembly'
+
+[[node]]
+id = 'interpolate_eq_of_node_eq'
+source = 'Global interpolation depends only on the nodal data'
+
+[[node]]
+id = 'interpolate_exists_mem_space'
+source = 'Homogeneous interpolation is in the free conforming space'

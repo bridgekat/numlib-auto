@@ -1,0 +1,9 @@
+namespace = 'SobolevEuclidean'
+
+[[node]]
+id = 'sobolevSeminorm_fn_one_toReal_eq_gradNorm'
+source = 'First-order tensor seminorm and weak gradient'
+
+[[node]]
+id = 'sobolevSeminorm_fn_zero_toReal_eq_norm'
+source = 'Zero-order tensor seminorm and volume L² norm'

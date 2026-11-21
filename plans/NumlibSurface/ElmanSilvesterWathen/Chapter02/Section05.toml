@@ -158,21 +158,6 @@ id = 'poissonApproximationProperty_threeDimensional'
 source = 'elman2014finite, §2.5.1, (2.58) and text following Lemma 2.13'
 
 [[node]]
-id = 'poissonGalerkinGradientEstimate_threeDimensional'
-kind = 'theorem'
-desc = '''
-BrickConformingSpace verifies the nested conforming spaces and exact weak
-mass on uniform cubic Q₁ grids. CubicGalerkinApproximation verifies the
-uniform first-order global homogeneous Galerkin gradient estimate there.
-CubicWeakApproximation obtains the boundary values from membership in the
-homogeneous Sobolev space and proves the estimate for weak Poisson solutions
-in H². Extend to shape-regular tetrahedral and general brick hierarchies,
-with the corresponding trace conformity and mass bounds needed for (2.58).
-'''
-deps = ["poissonApproximationProperty_threeDimensional"]
-source = 'elman2014finite, §2.5.1, geometric prerequisites of (2.58)'
-
-[[node]]
 id = 'algorithm_2_7'
 source = 'elman2014finite, Algorithm 2.7'
 

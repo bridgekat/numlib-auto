@@ -316,6 +316,7 @@ import Numlib.Analysis.PDE.Bochner
 import Numlib.Analysis.PDE.Bochner.SpaceTime
 import Numlib.Analysis.PDE.DirichletLaplacian
 import Numlib.Analysis.PDE.Elliptic.Dirichlet
+import Numlib.Analysis.PDE.Elliptic.DirichletRitz
 import Numlib.Analysis.PDE.Elliptic.MaximumPrinciple
 import Numlib.Analysis.PDE.Elliptic.Obstacle
 import Numlib.Analysis.PDE.Elliptic.Regularity
@@ -380,6 +381,7 @@ import Numlib.Analysis.Sobolev.Poincare
 import Numlib.Analysis.Sobolev.Reflection
 import Numlib.Analysis.Sobolev.RemovableSingularity
 import Numlib.Analysis.Sobolev.SeminormCompare
+import Numlib.Analysis.Sobolev.FirstOrderSeminorm
 import Numlib.Analysis.Sobolev.Simplex
 import Numlib.Analysis.Sobolev.Slobodeckij
 import Numlib.Analysis.Sobolev.Space
@@ -527,6 +529,7 @@ import Numlib.FiniteDifference.Stencil
 import Numlib.FiniteDifference.TwoLevel
 import Numlib.FiniteDifference.VonNeumann
 import Numlib.FiniteElement.AffineNodalAssembly
+import Numlib.FiniteElement.AffineNodalHomogeneous
 import Numlib.FiniteElement.AffineNodalMassAssembly
 import Numlib.FiniteElement.AffinePartitionInterpolation
 import Numlib.FiniteElement.BoundaryInterpolation

@@ -2,6 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.Analysis.PDE.Elliptic.DirichletRitz
+import Numlib.Analysis.Sobolev.FirstOrderSeminorm
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.CubicInterpolation
 
 /-! # Global interpolation and Galerkin approximation on the uniform cubic mesh -/
@@ -267,42 +269,6 @@ theorem poissonBrickQ1GlobalInterpolate_gradient_bound :
   simpa only [brickDerivativeSq, mul_pow] using
     (pow_le_pow_left₀ ENNReal.toReal_nonneg hreal 2)
 
-private theorem sobolevSeminorm_one_eq_gradNorm {d : ℕ} {D : Opens (FlowSpace d)}
-    (u : SobolevEuclidean d 1 2 D) :
-    (sobolevSeminorm (fn u) 1 2 D volume).toReal = gradNorm u := by
-  let E := FlowSpace d
-  let μ := volume.restrict (D : Set E)
-  let L := continuousMultilinearCurryFin1 ℝ E ℝ
-  let w := weakIteratedFDeriv 1 (fn u) D volume
-  have hw := ((memSobolev_fn u).memLp_weakIteratedFDeriv le_rfl).aestronglyMeasurable
-  have hL := L.continuous.comp_aestronglyMeasurable hw
-  have hcoord (i : Fin d) :
-      (fun x => L (w x) (EuclideanSpace.single i 1)) =ᵐ[μ]
-        weakDeriv u (MultiIndexLE.single i) := by
-    let a : Fin 1 → Fin d := fun _ => i
-    have hi : (⟨multiIndexCount a, (sum_multiIndexCount a).le⟩ : MultiIndexLE (Fin d) 1) =
-        MultiIndexLE.single i := by
-      apply Subtype.ext
-      funext j
-      by_cases h : i = j
-      · subst j
-        simp [a, multiIndexCount]
-      · simp [a, multiIndexCount, h]
-    have heq := weakDeriv_multiIndexCount_ae_eq u (by decide : 1 ≤ 1) a
-    rw [hi] at heq
-    filter_upwards [heq] with x hx
-    change continuousMultilinearCurryFin1 ℝ E ℝ (w x) (EuclideanSpace.single i 1) = _
-    rw [continuousMultilinearCurryFin1_apply]
-    refine (congrArg (w x) ?_).trans hx.symm
-    funext j
-    fin_cases j
-    simp [a, basisFun_toBasis_apply]
-  have he := SobolevEuclidean.eLpNorm_eq_gradNorm_of_forall_ae_eq u hL hcoord
-  have hnorm : eLpNorm (fun x => L (w x)) 2 μ = eLpNorm w 2 μ :=
-    eLpNorm_congr_norm_ae hL hw (.of_forall fun x => L.norm_map (w x))
-  rw [hnorm] at he
-  rw [sobolevSeminorm, he, ENNReal.toReal_ofReal (gradNorm_nonneg _)]
-
 /-- A homogeneous cubic Galerkin approximation inherits the uniform
 first-order gradient estimate when the exact solution has a continuous
 $H^2$ representative vanishing on the physical boundary. -/
@@ -321,28 +287,13 @@ theorem poissonBrickQ1Galerkin_gradient_bound :
   refine ⟨C, hC, fun n h hh v => ?_⟩
   intro D hv hcont hz u hu uh horth
   let I := poissonBrickQ1GlobalInterpolant n hh v
-  let e := u - uh.val.val
-  let q := (uh - I).val.val
-  have h0 : Elliptic.dirichletForm D e q = 0 := horth (uh - I)
-  have h0' : Elliptic.dirichletForm D q e = 0 := by
-    rw [Elliptic.dirichletForm_isHermitian D q e, h0, map_zero]
-  have he : u - I.val.val = e + q := by
-    change u - I.val.val = (u - uh.val.val) + (uh.val.val - I.val.val)
-    abel
-  have hp : gradNorm (u - I.val.val) ^ 2 = gradNorm e ^ 2 + gradNorm q ^ 2 := by
-    simp only [← Elliptic.dirichletForm_self_eq_gradNorm_sq]
-    rw [he]
-    simp only [map_add, add_apply, h0, h0', add_zero, zero_add]
-    rfl
-  have hbest : gradNorm e ≤ gradNorm (u - I.val.val) := by
-    apply le_of_pow_le_pow_left₀ (n := 2) two_ne_zero (gradNorm_nonneg _)
-    rw [hp]
-    exact le_add_of_nonneg_right (sq_nonneg _)
+  have hbest := Elliptic.gradNorm_error_le_of_orthogonal
+    (u := u) (v := uh.val.val) (w := I.val.val) (horth (uh - I))
   have hrep : fn (u - I.val.val) =ᵐ[volume.restrict (D : Set V)]
       v - poissonBrickQ1GlobalInterpolate n h v :=
     (fn_sub _ _).trans (hu.sub (poissonBrickQ1GlobalInterpolant_ae_eq n hh v))
   apply hbest.trans
-  rw [← sobolevSeminorm_one_eq_gradNorm, sobolevSeminorm_congr_ae hrep]
+  rw [← SobolevEuclidean.sobolevSeminorm_fn_one_toReal_eq_gradNorm, sobolevSeminorm_congr_ae hrep]
   exact hI n h hh v hv hcont hz
 
 end

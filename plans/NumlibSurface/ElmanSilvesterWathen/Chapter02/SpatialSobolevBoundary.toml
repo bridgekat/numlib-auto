@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter02'
+
+[[node]]
+id = 'poissonH2_continuous_zeroBoundary'
+source = 'elman2014finite, §2.5.1, continuous homogeneous representative for spatial interpolation'
