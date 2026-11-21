@@ -98,15 +98,12 @@ elman2014finite, Figures 6.15–6.16, (6.81), (6.84)
 
 
 [[node]]
-id = "convectionDiffusionConformingGridAssembly"
-kind = "theorem"
-source = '''
-elman2014finite, (6.67), (6.71)–(6.72), Figures 6.15–6.16
-'''
-desc = '''
-Establish physical P₁ conforming assembly on the triangulated grid, including exact free-node restriction and the constant-wind local coefficients of Figure 6.15. The rectangular and constant-wind square Q₁ assemblies are proved.
-'''
-deps = ["p1ConvectionDiffusionMolecule_eq"]
+id = 'p1ConvectionDiffusionMolecule'
+source = 'elman2014finite, Figure 6.15, triangular patch coefficients'
+
+[[node]]
+id = 'p1ConvectionDiffusionMolecule_eq'
+source = 'elman2014finite, Figure 6.15, printed triangular diffusion and convection matrices'
 
 [[node]]
 id = "q1CriticalStreamlineWeight_div_mesh"

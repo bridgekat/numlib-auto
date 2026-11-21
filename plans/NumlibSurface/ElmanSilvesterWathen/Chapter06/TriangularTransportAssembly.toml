@@ -1,0 +1,45 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = 'restrictWindDerivative'
+source = 'elman2014finite, Eq. (6.71), physical cell restriction of the weak streamline derivative'
+
+[[node]]
+id = 'streamlineNodalCellBlock'
+source = 'elman2014finite, Eqs. (6.67) and (6.71), physical nodal cell form'
+
+[[node]]
+id = 'streamlineNodalCellBlock_assembly'
+source = 'elman2014finite, Eqs. (6.67) and (6.71), conforming physical cell assembly'
+
+[[node]]
+id = 'triangleP1Shape'
+source = 'elman2014finite, §1.3.1 and Eq. (6.67), physical barycentric shape'
+
+[[node]]
+id = 'triangleP1ShapeGradient'
+source = 'elman2014finite, §1.3.1 and Eq. (6.67), constant barycentric gradient'
+
+[[node]]
+id = 'triangleP1StreamlineBlock_eq'
+source = 'elman2014finite, Eqs. (6.67) and (6.71), affine triangular constant-wind coefficients'
+
+[[node]]
+id = 'triangularP1_streamlineDiffusion_assembly'
+source = 'elman2014finite, Eqs. (6.67) and (6.71), conforming triangular assembly'
+
+[[node]]
+id = 'triangularP1_streamlineDiffusion_free_assembly'
+source = 'elman2014finite, Eq. (6.72), exact triangular free-node restriction'
+
+[[node]]
+id = 'triangularPatchPoint'
+source = 'elman2014finite, Figure 6.15, physical placement of the triangular patch'
+
+[[node]]
+id = 'FittedP1TrianglePatch'
+source = 'elman2014finite, Figure 6.15, fitted interior triangular patch'
+
+[[node]]
+id = 'FittedP1TrianglePatch.streamlineMatrix_apply'
+source = 'elman2014finite, Eq. (6.72) and Figure 6.15, physical triangular coefficient identification'
