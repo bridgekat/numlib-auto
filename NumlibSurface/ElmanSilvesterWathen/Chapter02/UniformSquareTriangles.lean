@@ -614,6 +614,70 @@ def poissonUniformSquareMesh (n : ℕ) {h : ℝ} (hh : 0 < h) :
     exact ⟨t, congrArg Prod.fst hi, hb⟩
   · exact fun _ _ hne _ he hf => squareCell_meet hh hne he hf
 
+/-- A grid cell and the choice of lower or upper triangle index every
+physical element of the uniform square triangulation. -/
+def poissonUniformSquareTriangulationIndex (n : ℕ) {h : ℝ} (hh : 0 < h) :
+    (Cell[n] × Bool) ≃ (poissonUniformSquareTriangulation n hh).elems := by
+  classical
+  let E := squareTriangleEmbedding n hh
+  let f (p : Cell[n] × Bool) : (poissonUniformSquareTriangulation n hh).elems :=
+    ⟨E p, Finset.mem_map.2 ⟨p, Finset.mem_univ _, rfl⟩⟩
+  refine Equiv.ofBijective f ⟨fun _ _ he => E.injective (congrArg Subtype.val he), ?_⟩
+  intro t
+  obtain ⟨p, _, he⟩ := Finset.mem_map.1 t.property
+  exact ⟨p, Subtype.ext he⟩
+
+/-- The lower and upper triangles use these slots of the four cyclic cell corners. -/
+def poissonSquareTriangleSlot (upper : Bool) : Fin 3 → Fin 4 :=
+  if upper then ![2, 3, 1] else ![0, 1, 3]
+
+/-- The triangle's local nodal map agrees with the physical rectangular cell vertices. -/
+theorem poissonUniformSquareTriangulation_vertex {n : ℕ} {h : ℝ} (hh : 0 < h)
+    (e : Cell[n]) (upper : Bool) (a : Fin 3) :
+    (poissonUniformSquareTriangulationIndex n hh (e, upper)).val a =
+      (poissonUniformSquareCell hh e).vertex (poissonSquareTriangleSlot upper a) := by
+  change squareTriangle h e upper a = _
+  rw [squareCell_vertex_gridPoint hh]
+  cases upper <;> fin_cases a <;>
+    simp [squareTriangle, poissonSquareTriangleSlot, squareVertexOffset]
+
+/-- Both physical triangles have identically oriented Jacobian of determinant (h^2). -/
+theorem poissonUniformSquareTriangulation_jacobian_det {n : ℕ} {h : ℝ} (hh : 0 < h)
+    (e : Cell[n]) (upper : Bool) :
+    let t := (poissonUniformSquareTriangulationIndex n hh (e, upper)).val
+    (triangleJacobian (t 0) (t 1) (t 2)).det = h ^ 2 := by
+  change (triangleJacobian (squareTriangle h e upper 0) (squareTriangle h e upper 1)
+    (squareTriangle h e upper 2)).det = h ^ 2
+  rw [Matrix.det_fin_two]
+  cases upper <;> simp [triangleJacobian, squareTriangle, gridPoint] <;> ring
+
+/-- The square's triangular and rectangular discretizations have the same
+physical nodal points, including their boundary vertices. -/
+theorem poissonUniformSquareTriangulation_vertices_eq (n : ℕ) {h : ℝ} (hh : 0 < h) :
+    ((poissonUniformSquareTriangulation n hh).vertices : Set V) =
+      (poissonUniformSquareMesh n hh).mesh.vertexSet := by
+  let T := poissonUniformSquareTriangulation n hh
+  let M := poissonUniformSquareMesh n hh
+  let E := poissonUniformSquareTriangulationIndex n hh
+  ext x
+  change x ∈ T.vertices ↔ x ∈ M.mesh.vertexSet
+  constructor
+  · intro hx
+    obtain ⟨t, a, ha⟩ := T.exists_vertex_of_mem_vertices hx
+    obtain ⟨⟨e, b⟩, rfl⟩ := E.surjective t
+    refine ⟨⟨e, poissonSquareTriangleSlot b a⟩, ?_⟩
+    change (M.mesh.cells e).vertex (poissonSquareTriangleSlot b a) = x
+    rw [M.cells_eq e, ← poissonUniformSquareTriangulation_vertex hh e b a]
+    exact ha
+  · rintro ⟨⟨e, k⟩, he⟩
+    change (M.mesh.cells e).vertex k = x at he
+    have hc : ∃ (b : Bool) (a : Fin 3), poissonSquareTriangleSlot b a = k := by
+      fin_cases k <;> decide
+    obtain ⟨b, a, hk⟩ := hc
+    have hv := T.vertex_mem_vertices (E (e, b)) a
+    rw [poissonUniformSquareTriangulation_vertex hh e b a, hk, ← M.cells_eq e, he] at hv
+    exact hv
+
 end
 end ElmanSilvesterWathen.Chapter02
 

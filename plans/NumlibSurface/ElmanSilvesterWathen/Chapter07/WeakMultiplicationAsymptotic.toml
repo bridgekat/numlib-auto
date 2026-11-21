@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = 'mem_pencilSpectrum_iff_dotProduct'
+source = 'elman2014finite, (7.25), nodal test pairings'
+
+[[node]]
+id = 'remark_7_10'
+source = 'elman2014finite, Remark 7.10, general conforming stationary expansion'

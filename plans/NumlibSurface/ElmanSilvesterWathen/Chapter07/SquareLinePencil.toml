@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = 'squareQ1LineMatrix_weakForm'
+source = 'elman2014finite, (6.68) and (7.28), physical square form'
+
+[[node]]
+id = 'squareQ1LineJacobi_pencil_converges'
+source = 'elman2014finite, (7.29), Theorem 7.8 and the Q₁ part of Theorem 7.7'
+
+[[node]]
+id = 'squareQ1UnitSquareMatrix_dotProduct_pos'
+source = 'elman2014finite, (6.17) and Remark 7.9, free square matrix positivity'
+
+[[node]]
+id = 'squareQ1UnitSquareLineDiagonal_isUnit'
+source = 'elman2014finite, Figure 7.1 and Remark 7.9, horizontal blocks'

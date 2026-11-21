@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'triangleP1LumpedMass'
+source = 'elman2014finite, §1.6 and (7.35), local P₁ mass lumping'
+
+[[node]]
+id = 'triangleP1LumpedMass_eq'
+source = 'elman2014finite, §1.6 and (7.35), local P₁ mass lumping'
+
+[[node]]
+id = 'triangleP1LumpedMass_defect'
+source = 'elman2014finite, §1.6 and (7.35), local P₁ mass lumping'
+
+[[node]]
+id = 'triangleP1LumpedMass_defect_le'
+source = 'elman2014finite, §1.6 and (7.35), local P₁ mass lumping'
