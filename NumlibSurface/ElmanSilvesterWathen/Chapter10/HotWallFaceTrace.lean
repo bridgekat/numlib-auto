@@ -2,6 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Numlib.Analysis.Sobolev.EmbeddingDomain
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleSquareTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 
 /-! # Ramped hot-wall data on the open square faces -/
@@ -259,6 +262,217 @@ theorem hotWallFaceLift_ramp_satisfies_equation_10_6 (τ : ℝ) :
     exact ⟨(continuousAt_const.mul hc).continuousWithinAt, congrArg (boundaryRamp 5 t * ·) he⟩
   · refine ⟨fderiv ℝ (fun x => boundaryRamp 5 t * hotWallFaceLift x), fun _ _ => rfl, ?_⟩
     simp only [Measure.restrict_empty, ae_zero, Filter.eventually_bot]
+
+private theorem hotWallFaceLift_partials {x : V} (hx : x ∈ (G : Set V)) :
+    let a := (1 + x 0) / 2
+    let b := 1 - x 1 ^ 2
+    let s := 1 - x 0
+    let d := hotWallDenominator x
+    fderiv ℝ hotWallFaceLift x (EuclideanSpace.single 0 1) =
+      (b / d) / 2 + a * (b / d ^ 2) ∧
+    fderiv ℝ hotWallFaceLift x (EuclideanSpace.single 1 1) =
+      a * ((-2 * x 1) * s / d ^ 2) := by
+  intro a b s d
+  let X : V →L[ℝ] ℝ := EuclideanSpace.proj 0
+  let Y : V →L[ℝ] ℝ := EuclideanSpace.proj 1
+  have hX := X.hasFDerivAt (x := x)
+  have hY := Y.hasFDerivAt (x := x)
+  let c (r : ℝ) := hasFDerivAt_const (𝕜 := ℝ) r x
+  have hd : d ≠ 0 := (hotWallDenominator_pos_of_mem_square hx).ne'
+  have hB := (c 1).sub (hY.pow 2)
+  have hS := (c 1).sub hX
+  have hA := ((c 1).add hX).const_mul ((2 : ℝ)⁻¹)
+  have hD := hB.add hS
+  have hI := (hasFDerivAt_inv hd).comp x hD
+  have hF := hA.mul (hB.mul hI)
+  have he : hotWallFaceLift = (fun y : V => (2 : ℝ)⁻¹ * (1 + y 0)) *
+      ((fun y : V => 1 - y 1 ^ 2) * fun y : V => ((1 - y 1 ^ 2) + (1 - y 0))⁻¹) := by
+    funext y
+    simp only [hotWallFaceLift, hotWallDenominator, Pi.mul_apply, div_eq_mul_inv]
+    ring
+  change HasFDerivAt ((fun y : V => (2 : ℝ)⁻¹ * (1 + y 0)) *
+    ((fun y : V => 1 - y 1 ^ 2) * fun y : V => ((1 - y 1 ^ 2) + (1 - y 0))⁻¹)) _ x at hF
+  rw [← he] at hF
+  rw [hF.fderiv]
+  constructor <;>
+    norm_num [X, Y, a, b, s, d, hotWallDenominator, Function.comp_apply, Pi.add_apply,
+      Pi.sub_apply, Pi.mul_apply, ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul,
+      EuclideanSpace.coe_proj, PiLp.single_apply] <;>
+    field_simp [show (1 - x 1 ^ 2 + (1 - x 0)) ≠ 0 from hd] <;> ring
+
+private theorem hotWallFaceLift_partial_bound {x : V} (hx : x ∈ (G : Set V)) (j : Fin 2) :
+    |fderiv ℝ hotWallFaceLift x (EuclideanSpace.single j 1)| ≤
+      1 + 2 / hotWallDenominator x := by
+  let a := (1 + x 0) / 2
+  let b := 1 - x 1 ^ 2
+  let s := 1 - x 0
+  let d := hotWallDenominator x
+  have hd : 0 < d := hotWallDenominator_pos_of_mem_square hx
+  have hder := hotWallFaceLift_partials hx
+  change x 0 ∈ Ioo (-1 : ℝ) 1 ∧ x 1 ∈ Ioo (-1 : ℝ) 1 at hx
+  have ha₀ : 0 ≤ a := by dsimp [a]; linarith [hx.1.1]
+  have ha₁ : a ≤ 1 := by dsimp [a]; linarith [hx.1.2]
+  have hs : 0 ≤ s := sub_nonneg.mpr hx.1.2.le
+  have hy : |x 1| ≤ 1 := abs_le.mpr ⟨hx.2.1.le, hx.2.2.le⟩
+  have hb : 0 ≤ b := by
+    dsimp [b]
+    nlinarith only [sq_le_sq.mpr (show |x 1| ≤ |(1 : ℝ)| by simpa using hy)]
+  have hbd : b ≤ d := by change b ≤ b + s; linarith only [hs]
+  have hsd : s ≤ d := by change s ≤ b + s; linarith only [hb]
+  have hratio {p : ℝ} (hp : p ≤ d) : p / d ^ 2 ≤ d⁻¹ := by
+    rw [div_le_iff₀ (sq_pos_of_pos hd), pow_two, ← mul_assoc, inv_mul_cancel₀ hd.ne', one_mul]
+    exact hp
+  have hB : b / d ≤ 1 := (div_le_one hd).2 hbd
+  have hinv : 0 ≤ d⁻¹ := inv_nonneg.mpr hd.le
+  fin_cases j
+  · have h : fderiv ℝ hotWallFaceLift x (EuclideanSpace.single 0 1) =
+        (b / d) / 2 + a * (b / d ^ 2) := hder.1
+    change |fderiv ℝ hotWallFaceLift x (EuclideanSpace.single 0 1)| ≤ _
+    rw [h, abs_of_nonneg (by positivity)]
+    have hm : a * (b / d ^ 2) ≤ d⁻¹ :=
+      (mul_le_of_le_one_left (by positivity) ha₁).trans (hratio hbd)
+    change (b / d) / 2 + a * (b / d ^ 2) ≤ 1 + 2 / d
+    rw [div_eq_mul_inv 2 d]
+    linarith only [hm, hB, hinv]
+  · have h : fderiv ℝ hotWallFaceLift x (EuclideanSpace.single 1 1) =
+        a * ((-2 * x 1) * s / d ^ 2) := hder.2
+    change |fderiv ℝ hotWallFaceLift x (EuclideanSpace.single 1 1)| ≤ _
+    rw [h, abs_mul, abs_of_nonneg ha₀, abs_div, abs_mul, abs_mul,
+      abs_of_nonneg hs, abs_of_nonneg (sq_nonneg d), show |(-2 : ℝ)| = 2 by norm_num]
+    rw [mul_assoc, mul_div_assoc,
+      show |x 1| * s / d ^ 2 = |x 1| * (s / d ^ 2) by rw [mul_div_assoc]]
+    calc
+      _ ≤ 2 * (1 * (s / d ^ 2)) := by
+        calc
+          _ ≤ 2 * (|x 1| * (s / d ^ 2)) := mul_le_of_le_one_left (by positivity) ha₁
+          _ ≤ _ := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hy (by positivity))
+            (by norm_num)
+      _ ≤ 2 / d := by
+        rw [one_mul, div_eq_mul_inv 2 d]
+        exact mul_le_mul_of_nonneg_left (hratio hsd) (by norm_num)
+      _ ≤ 1 + 2 / hotWallDenominator x := by change 2 / d ≤ _; linarith
+
+private theorem hotWall_norm_sub_planeVector_le (x : V) (a b : ℝ) :
+    ‖x - planeVector a b‖ ≤ |x 0 - a| + |x 1 - b| := by
+  have he : x - planeVector a b = planeVector (x 0 - a) (x 1 - b) := by
+    apply PiLp.ext
+    refine Fin.forall_fin_two.mpr ⟨?_, ?_⟩ <;>
+      simp only [PiLp.sub_apply, planeVector_zero_coord, planeVector_one_coord]
+  rw [he, planeVector]
+  refine (norm_add_le _ _).trans_eq ?_
+  simp [norm_smul, PiLp.norm_single, Real.norm_eq_abs]
+
+private theorem hotWall_inverse_denominator_le {x : V} (hx : x ∈ (G : Set V)) :
+    (hotWallDenominator x)⁻¹ ≤
+      ‖x - planeVector 1 1‖⁻¹ + ‖x - planeVector 1 (-1)‖⁻¹ := by
+  change x 0 ∈ Ioo (-1 : ℝ) 1 ∧ x 1 ∈ Ioo (-1 : ℝ) 1 at hx
+  have hn (b : ℝ) : 0 < ‖x - planeVector 1 b‖ := by
+    apply norm_pos_iff.mpr
+    intro hz
+    have h := congrArg (fun x : V => x 0) (sub_eq_zero.mp hz)
+    simp only [planeVector_zero_coord] at h
+    exact hx.1.2.ne h
+  have hx₀ : x 0 - 1 ≤ 0 := by linarith [hx.1.2]
+  by_cases hy : 0 ≤ x 1
+  · have h : ‖x - planeVector 1 1‖ ≤ hotWallDenominator x := by
+      refine (hotWall_norm_sub_planeVector_le x 1 1).trans ?_
+      rw [abs_of_nonpos hx₀, abs_of_nonpos (sub_nonpos.mpr hx.2.2.le)]
+      unfold hotWallDenominator
+      nlinarith only [mul_nonneg hy (sub_nonneg.mpr hx.2.2.le)]
+    exact (inv_le_inv₀ (hotWallDenominator_pos_of_mem_square hx) (hn 1)).2 h |>.trans
+      (le_add_of_nonneg_right (inv_nonneg.mpr (norm_nonneg _)))
+  · have h : ‖x - planeVector 1 (-1)‖ ≤ hotWallDenominator x := by
+      refine (hotWall_norm_sub_planeVector_le x 1 (-1)).trans ?_
+      rw [abs_of_nonpos hx₀, abs_of_nonneg (sub_nonneg.mpr hx.2.1.le)]
+      unfold hotWallDenominator
+      nlinarith only [mul_nonneg (neg_nonneg.mpr (le_of_not_ge hy))
+        (show 0 ≤ 1 + x 1 by linarith [hx.2.1])]
+    exact (inv_le_inv₀ (hotWallDenominator_pos_of_mem_square hx) (hn (-1))).2 h |>.trans
+      (le_add_of_nonneg_left (inv_nonneg.mpr (norm_nonneg _)))
+
+set_option maxHeartbeats 1500000 in
+-- Translate the radial integrability theorem into the two physical corner coordinates.
+private theorem hotWall_cornerWeight_memLp {p : ℝ≥0∞} (hp₀ : 1 ≤ p) (hp : p < 2)
+    {b : ℝ} (hb : b ∈ Icc (-1 : ℝ) 1) :
+    MemLp (fun x : V => ‖x - planeVector 1 b‖⁻¹) p (volume.restrict (G : Set V)) := by
+  have hp_top : p ≠ ⊤ := (hp.trans (by norm_num)).ne
+  have hp_zero : p ≠ 0 := (zero_lt_one.trans_le hp₀).ne'
+  have hpr : p.toReal < 2 := by
+    exact_mod_cast (ENNReal.toReal_lt_toReal hp_top (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)).2 hp
+  let U := Metric.ball (0 : V) 5
+  have hmeas : AEStronglyMeasurable (fun x : V => ‖x‖⁻¹) (volume.restrict U) :=
+    measurable_norm.inv.aestronglyMeasurable
+  have hI : IntegrableOn (fun x : V => ‖x‖ ^ (-p.toReal)) U :=
+    integrableOn_norm_rpow_ball_zero (μ := (volume : Measure V))
+      (by simp) (by simp; linarith) 5
+  have hL : MemLp (fun x : V => ‖x‖⁻¹) p (volume.restrict U) := by
+    apply (memLp_norm_rpow_iff hmeas hp_zero hp_top).1
+    rw [ENNReal.div_self hp_zero hp_top, memLp_one_iff_integrable]
+    refine hI.congr_fun (fun x _ => ?_) measurableSet_ball
+    change ‖x‖ ^ (-p.toReal) = ‖‖x‖⁻¹‖ ^ p.toReal
+    rw [Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg _)),
+      Real.inv_rpow (norm_nonneg _), Real.rpow_neg (norm_nonneg _)]
+  let c := planeVector 1 b
+  let F : V → V := fun x => x + -c
+  have hpM : MeasurePreserving F := measurePreserving_add_right (volume : Measure V) (-c)
+  have hs : (G : Set V) ⊆ F ⁻¹' U := by
+    intro x hx
+    change x 0 ∈ Ioo (-1 : ℝ) 1 ∧ x 1 ∈ Ioo (-1 : ℝ) 1 at hx
+    have ha : |x 0 - 1| ≤ 2 := abs_le.mpr ⟨by linarith [hx.1.1], by linarith [hx.1.2]⟩
+    have hy : |x 1 - b| ≤ 2 := abs_le.mpr
+      ⟨by linarith [hx.2.1, hb.2], by linarith [hx.2.2, hb.1]⟩
+    have hdist : ‖x - planeVector 1 b‖ < 5 :=
+      (hotWall_norm_sub_planeVector_le x 1 b).trans_lt (by linarith only [ha, hy])
+    have hnear : dist (F x) (0 : V) < (5 : ℝ) := by
+      simpa only [dist_zero_right, F, ← sub_eq_add_neg, c] using hdist
+    exact (Metric.mem_ball.mpr hnear : F x ∈ U)
+  have h := (hL.comp_measurePreserving (hpM.restrict_preimage measurableSet_ball)).mono_measure
+    (Measure.restrict_mono hs le_rfl)
+  change MemLp (fun x : V => ‖x + -c‖⁻¹) p (volume.restrict (G : Set V)) at h
+  simpa only [← sub_eq_add_neg, c] using h
+
+set_option maxHeartbeats 1600000 in
+-- Use the two independent corner centers in the radial integrability estimate.
+/-- The bounded hot-wall lift belongs to the physical $W^{1,p}$ spaces for
+$1 ≤ p < 2$. Its first derivatives are dominated by the sum of the inverse
+distances to the two hot corners. -/
+theorem hotWallFaceLift_memW1p {p : ℝ≥0∞} (hp₀ : 1 ≤ p) (hp : p < 2) :
+    MemSobolevMultiIndex (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis hotWallFaceLift
+      1 p G volume := by
+  let : Fact (1 ≤ p) := ⟨hp₀⟩
+  let : IsFiniteMeasure (volume.restrict (G : Set V)) :=
+    squareStokesBoundaryData.isFiniteMeasure_volume_restrict
+  let μG := volume.restrict (G : Set V)
+  have hC : ContDiffOn ℝ 1 hotWallFaceLift (G : Set V) := hotWallFaceLift_contDiffOn
+  have hm := squareStokesDomain.isOpen.measurableSet
+  have hu : MemLp hotWallFaceLift p μG := by
+    apply MemLp.of_bound (hC.continuousOn.aestronglyMeasurable hm) 1
+    filter_upwards [ae_restrict_mem hm] with x hx
+    have hh := hotWallFaceLift_mem_unitInterval hx
+    simpa only [Real.norm_eq_abs, abs_of_nonneg hh.1] using hh.2
+  have h₁ := hotWall_cornerWeight_memLp hp₀ hp (b := 1) (by norm_num)
+  have h₂ := hotWall_cornerWeight_memLp hp₀ hp (b := -1) (by norm_num)
+  have hW : MemLp (fun x : V => 1 + 2 * (‖x - planeVector 1 1‖⁻¹ +
+      ‖x - planeVector 1 (-1)‖⁻¹)) p μG :=
+    (memLp_const (1 : ℝ)).add ((h₁.add h₂).const_mul 2)
+  have hd (j : Fin 2) : MemLp (fun x => fderiv ℝ hotWallFaceLift x (EuclideanSpace.single j 1))
+      p μG := by
+    have hm' : AEStronglyMeasurable
+        (fun x => fderiv ℝ hotWallFaceLift x (EuclideanSpace.single j 1)) μG :=
+      ((hC.continuousOn_fderiv_of_isOpen squareStokesDomain.isOpen (by decide)).clm_apply
+        continuousOn_const).aestronglyMeasurable hm
+    refine hW.mono' hm' ?_
+    filter_upwards [ae_restrict_mem hm] with x hx
+    change ‖fderiv ℝ hotWallFaceLift x (EuclideanSpace.single j 1)‖ ≤ _
+    rw [Real.norm_eq_abs]
+    refine (hotWallFaceLift_partial_bound hx j).trans ?_
+    rw [div_eq_mul_inv]
+    have h := mul_le_mul_of_nonneg_left (hotWall_inverse_denominator_le hx)
+      (by norm_num : 0 ≤ (2 : ℝ))
+    linarith only [h]
+  exact SobolevEuclidean.memSobolevMultiIndex_one_of_forall hu hd
+    (fun j => hC.hasWeakIteratedLineDerivOn_single G j)
+
 
 end
 end ElmanSilvesterWathen.Chapter10

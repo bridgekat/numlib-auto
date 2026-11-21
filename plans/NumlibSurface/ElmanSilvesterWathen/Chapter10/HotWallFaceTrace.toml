@@ -27,3 +27,7 @@ source = 'elman2014finite, Example 10.1.2, corner jump of the arclength trace'
 [[node]]
 id = 'hotWallFaceLift_ramp_satisfies_equation_10_6'
 source = 'elman2014finite, Example 10.1.2 and Eq. (10.6), exact ramped face traces'
+
+[[node]]
+id = 'hotWallFaceLift_memW1p'
+source = 'elman2014finite, Example 10.1.2, subcritical Sobolev data lifting on the physical square'
