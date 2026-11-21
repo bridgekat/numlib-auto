@@ -1,0 +1,5 @@
+namespace = "Matrix"
+
+[[node]]
+id = 'EntrywiseNonneg.complexSpectralRadius_mem_spectrum'
+source = 'elman2014finite, Remark 7.9, real Perron root'

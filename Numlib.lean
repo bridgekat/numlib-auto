@@ -654,6 +654,7 @@ import Numlib.LinearAlgebra.Matrix.Order
 import Numlib.LinearAlgebra.Matrix.OrthogonalTrace
 import Numlib.LinearAlgebra.Matrix.Permutation
 import Numlib.LinearAlgebra.Matrix.PerronFrobenius
+import Numlib.LinearAlgebra.Matrix.PerronNonnegative
 import Numlib.LinearAlgebra.Matrix.PlaneRotation
 import Numlib.LinearAlgebra.Matrix.Polar
 import Numlib.LinearAlgebra.Matrix.PosDef

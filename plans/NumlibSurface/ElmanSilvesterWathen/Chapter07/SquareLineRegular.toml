@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = 'squareQ1LineMatrix'
+source = 'elman2014finite, Figure 6.16 and (7.31), physical unstabilized square matrix'
+
+[[node]]
+id = 'squareQ1LineMatrix_zero_of_far'
+source = 'elman2014finite, Figure 6.16 and (7.31), stencil support'
+
+[[node]]
+id = 'squareQ1LineMatrix_eventually_isZMatrix'
+source = 'elman2014finite, Remark 7.9, eventual off-diagonal signs'
+
+[[node]]
+id = 'squareQ1LineJacobi_regular_of_isMMatrix'
+source = 'elman2014finite, Remark 7.9, regular square line splitting'
