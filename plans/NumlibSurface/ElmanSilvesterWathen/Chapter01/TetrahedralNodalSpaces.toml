@@ -140,3 +140,31 @@ source = 'elman2014finite, §1.3.3, physical representative of the quadratic Sob
 [[node]]
 id = 'PoissonTetrahedralMesh.globalTetrahedralNodalSpaces_properties'
 source = 'elman2014finite, §1.3.3, the assembled nodal bases and their physical properties'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.tetraNodalDataL'
+source = 'elman2014finite, §1.3.3, zero extension of data off the free nodes'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.tetraNodalDataL_at'
+source = 'elman2014finite, §1.3.3, restriction of the extended data to the free nodes'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.tetraNodalDataL_eqOn_zero'
+source = 'elman2014finite, §1.3.3, zero boundary data'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1FreeExpansion_ae_eq'
+source = 'elman2014finite, §1.3.3, physical representative of the linear expansion'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2FreeExpansion_ae_eq'
+source = 'elman2014finite, §1.3.3, physical representative of the quadratic expansion'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1NodalBasis_apply'
+source = 'elman2014finite, §1.3.3, linear free basis and the coefficient coordinate vector'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2NodalBasis_apply'
+source = 'elman2014finite, §1.3.3, quadratic free basis and the coefficient coordinate vector'

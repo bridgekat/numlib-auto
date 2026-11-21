@@ -21,7 +21,11 @@ source = 'elman2014finite, §1.6, (1.116), shape-regular quasi-uniform triangula
 [[node]]
 id = 'quasiUniformMassBounds_spatial'
 kind = 'theorem'
-desc = 'For shape-regular quasi-uniform tetrahedra or bricks, assemble the physical nodal Gram matrices and prove the h³ Euclidean coefficient norm equivalence.'
+desc = '''
+TetrahedralMass proves the physical h³ norm equivalence for both conforming
+tetrahedral P₁ and P₂ families. Extend it to the physical nodal Gram matrices
+of general shape-regular quasi-uniform brick meshes.
+'''
 source = 'elman2014finite, §1.6, (1.117)'
 deps = ["assemblePoissonMassMatrix"]
 

@@ -1,0 +1,25 @@
+namespace = 'ElmanSilvesterWathen.Chapter01.PoissonTetrahedralMesh'
+
+[[node]]
+id = 'p1MassMatrix'
+source = 'elman2014finite, §1.6, (1.114), linear tetrahedral nodal Gram matrix'
+
+[[node]]
+id = 'p2MassMatrix'
+source = 'elman2014finite, §1.6, (1.114), quadratic tetrahedral nodal Gram matrix'
+
+[[node]]
+id = 'p1MassMatrix_quadratic'
+source = 'elman2014finite, §1.6, (1.114), integral representation of the linear mass quadratic form'
+
+[[node]]
+id = 'p2MassMatrix_quadratic'
+source = 'elman2014finite, §1.6, (1.114), integral representation of the quadratic mass quadratic form'
+
+[[node]]
+id = 'quasiUniformMassBounds_tetrahedralP1'
+source = 'elman2014finite, §1.6, (1.117), homogeneous quasi-uniform linear tetrahedral elements'
+
+[[node]]
+id = 'quasiUniformMassBounds_tetrahedralP2'
+source = 'elman2014finite, §1.6, (1.117), homogeneous quasi-uniform quadratic tetrahedral elements'

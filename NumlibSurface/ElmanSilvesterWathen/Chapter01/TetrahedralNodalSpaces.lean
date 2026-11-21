@@ -374,7 +374,8 @@ theorem p2Interpolate_exists_mem_zero [Finite I] (u : V → ℝ)
 
 open SobolevMultiIndex
 
-private def tetraNodalDataL (S : Set V) : (S → ℝ) →ₗ[ℝ] (V → ℝ) := by
+/-- Extend free nodal coefficients by zero outside their node set. -/
+def tetraNodalDataL (S : Set V) : (S → ℝ) →ₗ[ℝ] (V → ℝ) := by
   classical
   refine
     { toFun := fun a x => if hx : x ∈ S then a ⟨x, hx⟩ else 0
@@ -387,12 +388,14 @@ private def tetraNodalDataL (S : Set V) : (S → ℝ) →ₗ[ℝ] (V → ℝ) :=
     funext x
     by_cases hx : x ∈ S <;> simp [hx]
 
-private theorem tetraNodalDataL_at (S : Set V) (a : S → ℝ) (x : S) :
+/-- The extended data take their prescribed value at every free node. -/
+theorem tetraNodalDataL_at (S : Set V) (a : S → ℝ) (x : S) :
     tetraNodalDataL S a x = a x := by
   classical
   simp [tetraNodalDataL, x.property]
 
-private theorem tetraNodalDataL_eqOn_zero {S F : Set V} (h : Disjoint S F) (a : S → ℝ) :
+/-- The extended data vanish on sets disjoint from the free nodes. -/
+theorem tetraNodalDataL_eqOn_zero {S F : Set V} (h : Disjoint S F) (a : S → ℝ) :
     EqOn (tetraNodalDataL S a) 0 F := by
   classical
   intro x hx
@@ -667,26 +670,46 @@ theorem p2NodalHat_support (a : N₂) :
   exact M.tetraNodalReconstructionL_support SimplexLagrange.p2Node SimplexLagrange.p2Shape
     (tetraNodalDataL N₂ (Pi.single a 1)) a (tetraNodalDataL_single_zero a)
 
+/-- The homogeneous linear expansion has the interpolated
+zero-extended data as representative. -/
+theorem p1FreeExpansion_ae_eq [Finite I] (a : N₁ → ℝ) :
+    fn (M.p1FreeExpansion a).val =ᵐ[volume.restrict (Ω : Set V)]
+      M.p1Interpolate (tetraNodalDataL N₁ a) :=
+  (M.p1FreeFunctionL_lift a).choose_spec
+
+/-- The linear basis expands the coefficient vector supported on a single vertex node. -/
+theorem p1NodalBasis_apply [Finite I] [DecidableEq N₁] (a : N₁) :
+    (M.p1NodalBasis a).val = M.p1FreeExpansion (Pi.single a 1) := by
+  let _ := (M.finite_freeNodes SimplexLagrange.p1Node).fintype
+  change M.p1FreeExpansion (Pi.basisFun ℝ N₁ a) = _
+  rw [Pi.basisFun_apply]
+
 /-- The linear Sobolev basis vector has its physical nodal hat as representative. -/
 theorem p1NodalBasis_ae_eq [Finite I] (a : N₁) :
     fn (M.p1NodalBasis a).val.val =ᵐ[volume.restrict (Ω : Set V)] M.p1NodalHat a := by
   classical
-  have he : (M.p1NodalBasis a).val = M.p1FreeExpansion (Pi.single a 1) := by
-    let _ := (M.finite_freeNodes SimplexLagrange.p1Node).fintype
-    change M.p1FreeExpansion (Pi.basisFun ℝ N₁ a) = _
-    rw [Pi.basisFun_apply]
-  rw [he]
+  rw [M.p1NodalBasis_apply]
   exact (M.p1FreeFunctionL_lift (Pi.single a 1)).choose_spec
+
+/-- The homogeneous quadratic expansion has the interpolated
+zero-extended data as representative. -/
+theorem p2FreeExpansion_ae_eq [Finite I] (a : N₂ → ℝ) :
+    fn (M.p2FreeExpansion a).val =ᵐ[volume.restrict (Ω : Set V)]
+      M.p2Interpolate (tetraNodalDataL N₂ a) :=
+  (M.p2FreeFunctionL_lift a).choose_spec
+
+/-- The quadratic basis expands the coefficient vector supported on a single vertex and midpoint node. -/
+theorem p2NodalBasis_apply [Finite I] [DecidableEq N₂] (a : N₂) :
+    (M.p2NodalBasis a).val = M.p2FreeExpansion (Pi.single a 1) := by
+  let _ := (M.finite_freeNodes SimplexLagrange.p2Node).fintype
+  change M.p2FreeExpansion (Pi.basisFun ℝ N₂ a) = _
+  rw [Pi.basisFun_apply]
 
 /-- The quadratic Sobolev basis vector has its physical nodal hat as representative. -/
 theorem p2NodalBasis_ae_eq [Finite I] (a : N₂) :
     fn (M.p2NodalBasis a).val.val =ᵐ[volume.restrict (Ω : Set V)] M.p2NodalHat a := by
   classical
-  have he : (M.p2NodalBasis a).val = M.p2FreeExpansion (Pi.single a 1) := by
-    let _ := (M.finite_freeNodes SimplexLagrange.p2Node).fintype
-    change M.p2FreeExpansion (Pi.basisFun ℝ N₂ a) = _
-    rw [Pi.basisFun_apply]
-  rw [he]
+  rw [M.p2NodalBasis_apply]
   exact (M.p2FreeFunctionL_lift (Pi.single a 1)).choose_spec
 
 /-- The conforming linear and quadratic homogeneous spaces of the same mesh. -/
