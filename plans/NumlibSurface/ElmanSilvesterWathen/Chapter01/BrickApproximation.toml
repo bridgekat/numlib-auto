@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'poissonBrickTensorInterpolate_gradient_bound'
+source = 'elman2014finite, Theorem 1.21 and §1.4.4, global affine brick gradient approximation'

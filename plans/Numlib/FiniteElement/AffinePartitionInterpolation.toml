@@ -1,0 +1,11 @@
+[[node]]
+id = 'AffineCellPartition.sobolevSeminorm_sq_eq_sum'
+source = 'Additivity of the squared Sobolev seminorm over the open cells'
+
+[[node]]
+id = 'AffineCellPartition.gradient_error_le_of_cell'
+source = 'Assembly of the first derivative estimate over the cells'
+
+[[node]]
+id = 'FiniteElement.affineGradientFactor_le'
+source = 'Uniform interpolation factor for a shape-regular affine mesh'
