@@ -134,6 +134,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamFunctionRegular
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Example612Coefficients
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.BoundaryLayerCompatibility
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.CharacteristicHeatLayer
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineInverse

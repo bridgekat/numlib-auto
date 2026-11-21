@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "characteristicHeatProfile"
+source = 'elman2014finite, Examples 6.1.2–6.1.3 and Problem 6.2, integrated Gaussian profile'
+
+[[node]]
+id = "characteristicHeatLayer"
+source = 'elman2014finite, Examples 6.1.2–6.1.3 and Problem 6.2, downstream transverse-diffusion model'
+
+[[node]]
+id = "characteristicHeatProfile_hasDerivAt"
+source = 'elman2014finite, Examples 6.1.2–6.1.3 and Problem 6.2, Gaussian derivative'
+
+[[node]]
+id = "characteristicHeatProfile_strictMono"
+source = 'elman2014finite, Examples 6.1.2–6.1.3 and Problem 6.2, uniqueness of profile levels'
+
+[[node]]
+id = "characteristicHeatLayer_equation"
+source = 'elman2014finite, Examples 6.1.2–6.1.3 and Problem 6.2, exact reduced heat equation'
+
+[[node]]
+id = "characteristicHeatLayer_levelStrip"
+source = 'elman2014finite, Examples 6.1.2–6.1.3 and Problem 6.2, quantitative square-root width'
