@@ -235,13 +235,6 @@ id = 'equation_10_17_boundaryRamp_bound'
 source = 'elman2014finite, (10.17), upper bound for the auxiliary forcing'
 
 [[node]]
-id = 'rampedLift_mixed_boundary_and_flux'
-kind = 'theorem'
-desc = '''Build the geometric mixed heat traces and the normal derivative of the lifted reference field. Verify that the normal-trace term vanishes under the prescribed lift and recover the exact nonnegative convective outflow term for solenoidal wind on the natural boundary.'''
-source = 'elman2014finite, (10.14)–(10.15), mixed-boundary conditions'
-deps = ['equation_10_14', 'equation_10_15']
-
-[[node]]
 id = 'rampedHeat_forced_decay'
 source = 'elman2014finite, (10.18) and the following steady-state claim'
 

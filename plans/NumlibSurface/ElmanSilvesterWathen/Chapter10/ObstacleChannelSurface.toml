@@ -91,3 +91,7 @@ source = 'elman2014finite, Example 10.1.4, parabolic outlet and zero normal deri
 [[node]]
 id = "obstacleChannel_sobolevInletLift"
 source = 'elman2014finite, Example 10.1.4, weak divergence and physical inlet trace'
+
+[[node]]
+id = "obstacleChannel_rampedSobolevInletLift"
+source = 'elman2014finite, Example 10.1.4 and Eq. (10.7), ramped physical Sobolev lift'

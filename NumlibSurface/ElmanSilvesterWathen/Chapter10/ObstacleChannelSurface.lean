@@ -1214,6 +1214,32 @@ theorem obstacleChannel_sobolevInletLift (A : ℝ) :
   filter_upwards [ae_restrict_mem hm] with x hx
   exact congrArg (fun z : V => z i) (hwall x hx)
 
+/-- **Equation (10.7)** of [elman2014finite] on the obstacle channel.
+The physical Sobolev lift starts at zero, remains solenoidal, and has
+the prescribed ramped trace and actual Sobolev time derivative. -/
+theorem obstacleChannel_rampedSobolevInletLift (A : ℝ) :
+    ∃ v : StokesVelocity obstacleChannel,
+      let u (t : ℝ) := boundaryRamp 5 t • v
+      let Γ := (obstacleChannelData A).essentialBoundary
+      let tr := stokesBoundaryTrace obstacleChannel obstacleChannelTraceFamily Γ
+      u 0 = 0 ∧ ∀ t : ℝ,
+        stokesDivergence obstacleChannel (u t) = 0 ∧
+        HasDerivAt u ((5 * Real.exp (-5 * t)) • v) t ∧
+        ∀ i : Fin 2, (tr (u t) i : V → ℝ) =ᵐ[obstacleChannelArclength.restrict Γ]
+          fun x => equation_10_7 (obstacleChannelData A).wallVelocity t x i := by
+  obtain ⟨U, hdiv, htr⟩ := obstacleChannel_sobolevInletLift A
+  let v := stokesVelocityOfH2 obstacleChannel U
+  refine ⟨v, by simp, fun t => ⟨?_, hasDerivAt_rampedLifting v 5 t, ?_⟩⟩
+  · rw [map_smul, show stokesDivergence obstacleChannel v = 0 from hdiv, smul_zero]
+  · intro i
+    rw [map_smul]
+    simp only [PiLp.smul_apply]
+    apply Filter.EventuallyEq.trans (Lp.coeFn_smul _ _)
+    exact (htr i).mono fun x hx => by
+      change boundaryRamp 5 t * _ = boundaryRamp 5 t *
+        ((obstacleChannelData A).wallVelocity x) i
+      exact congrArg (fun a : ℝ => boundaryRamp 5 t * a) hx
+
 end InletLift
 
 end

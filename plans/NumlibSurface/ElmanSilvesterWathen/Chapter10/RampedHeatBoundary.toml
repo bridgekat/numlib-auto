@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter10"
+
+[[node]]
+id = 'mixedHeat_normalTrace_pairing'
+source = 'elman2014finite, Eq. (10.14), zero natural pairing for a homogeneous normal trace'
+
+[[node]]
+id = 'rampedLift_mixed_boundary_and_flux'
+source = 'elman2014finite, Eqs. (10.14)–(10.15), the physical normal trace and nonnegative outflow term'
