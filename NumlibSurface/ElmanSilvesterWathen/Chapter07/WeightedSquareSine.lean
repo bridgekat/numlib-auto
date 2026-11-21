@@ -479,6 +479,49 @@ private theorem weightedSquareSineEigenvalue_neg_wind (ε r : ℝ) (w : V) (j m 
     weightedSquareSineEigenvalue ε r (-w) j m = weightedSquareSineEigenvalue ε r w j m := by
   simp only [weightedSquareSineEigenvalue, PiLp.neg_apply, neg_div, neg_sq]
 
+private theorem weightedSquareSine_pairing_eq_zero_of_eigenvalue_ne {ε r : ℝ}
+    (hε : 0 < ε) (hr : 0 < r) (w : V) {μ : ℝ} (u : H₀)
+    (hA : ∀ v : H₀, squareConvectionDiffusionDirichletForm ε w u v =
+      μ * weakMultiplicationPairing G (fun _ => r) u.val v.val)
+    (j m : ℕ) (hne : μ ≠ weightedSquareSineEigenvalue ε r w j m) :
+    weakMultiplicationPairing G (fun _ => r) u.val (weightedSquareSineH10 ε (-w) j m).val = 0 := by
+  let v : H₀ := weightedSquareSineH10 ε (-w) j m
+  let P := weakMultiplicationPairing G (fun _ => r) u.val v.val
+  have hP : weakMultiplicationPairing G (fun _ => r) v.val u.val = P := by
+    dsimp only [P]
+    rw [squareWeakMultiplicationPairing_const, squareWeakMultiplicationPairing_const,
+      real_inner_comm]
+  have hAv := (weightedSquareSine_weakEigenpair hε hr (-w) j m).2 u
+  change squareConvectionDiffusionDirichletForm ε (-w) v u =
+    weightedSquareSineEigenvalue ε r (-w) j m *
+      weakMultiplicationPairing G (fun _ => r) v.val u.val at hAv
+  rw [weightedSquareSineEigenvalue_neg_wind, hP] at hAv
+  have hEq := (hA v).symm.trans
+    ((squareConvectionDiffusionDirichletForm_adjoint ε w u v).trans hAv)
+  have hzero : (μ - weightedSquareSineEigenvalue ε r w j m) * P = 0 := by
+    rw [sub_mul, sub_eq_zero]
+    exact hEq
+  exact (mul_eq_zero.mp hzero).resolve_left (sub_ne_zero.mpr hne)
+
+private theorem weightedSquareSine_pairing_separates {r : ℝ} (hr : 0 < r) (ε : ℝ) (w : V) (u : H₀)
+    (hu : ∀ j m, weakMultiplicationPairing G (fun _ => r) u.val
+      (weightedSquareSineH10 ε w j m).val = 0) : u = 0 := by
+  have hperp (j m : ℕ) : ∫ x, fn u.val x * weightedSquareSine ε w j m x ∂μG = 0 := by
+    have h := hu j m
+    rw [weakMultiplicationPairing] at h
+    simp only [mul_assoc, integral_const_mul] at h
+    have h' := (mul_eq_zero.mp h).resolve_left hr.ne'
+    rw [← h']
+    apply integral_congr_ae
+    exact (weightedSquareSineH10_ae_eq ε w j m).mono fun x hx => by
+      change fn u.val x * weightedSquareSine ε w j m x =
+        fn u.val x * fn (weightedSquareSineH10 ε w j m).val x
+      rw [hx]
+  have hz := weightedSquareSine_separatesL2 ε w (SobolevMultiIndex.memLp u.val) hperp
+  have hv : poissonVolumeValue u.val = 0 := Lp.eq_zero_iff_ae_eq_zero.2 hz
+  have hz' : u.val = 0 := fnL_injective (by simpa using hv)
+  exact Subtype.ext hz'
+
 set_option maxHeartbeats 2300000 in
 -- Test against the complete family for the adjoint problem to exclude any other eigenvalue.
 /-- **Lemma 7.6** of [elman2014finite]. The full physical Dirichlet
@@ -491,42 +534,10 @@ theorem weightedSquareSine_weakEigenvalue_iff {ε r : ℝ} (hε : 0 < ε) (hr : 
   constructor
   · rintro ⟨u, hu, hA⟩
     by_contra hne
-    have hperp (j m : ℕ) :
-        ∫ x, fn u.val x * weightedSquareSine ε (-w) j m x ∂μG = 0 := by
-      let v : H₀ := weightedSquareSineH10 ε (-w) j m
-      let lam := weightedSquareSineEigenvalue ε r w j m
-      let P := weakMultiplicationPairing G (fun _ => r) u.val v.val
-      have hP : weakMultiplicationPairing G (fun _ => r) v.val u.val = P := by
-        dsimp only [P]
-        rw [squareWeakMultiplicationPairing_const, squareWeakMultiplicationPairing_const,
-          real_inner_comm]
-      have hAv := (weightedSquareSine_weakEigenpair hε hr (-w) j m).2 u
-      change squareConvectionDiffusionDirichletForm ε (-w) v u =
-        weightedSquareSineEigenvalue ε r (-w) j m *
-          weakMultiplicationPairing G (fun _ => r) v.val u.val at hAv
-      rw [weightedSquareSineEigenvalue_neg_wind, hP] at hAv
-      have hEq := (hA v).symm.trans
-        ((squareConvectionDiffusionDirichletForm_adjoint ε w u v).trans hAv)
-      have hμ : μ ≠ lam := fun h => hne ⟨j, m, h⟩
-      have hP0 : P = 0 :=
-        (mul_eq_zero.mp (by rw [sub_mul, sub_eq_zero]; exact hEq)).resolve_left
-          (sub_ne_zero.mpr hμ)
-      have hp : P = r * (∫ x, fn u.val x * weightedSquareSine ε (-w) j m x ∂μG) := by
-        dsimp only [P]
-        rw [weakMultiplicationPairing]
-        simp only [mul_assoc, integral_const_mul]
-        congr 1
-        apply integral_congr_ae
-        exact (weightedSquareSineH10_ae_eq ε (-w) j m).mono fun x hx => by
-          change fn u.val x * fn (weightedSquareSineH10 ε (-w) j m).val x =
-            fn u.val x * weightedSquareSine ε (-w) j m x
-          rw [hx]
-      rw [hp] at hP0
-      exact (mul_eq_zero.mp hP0).resolve_left hr.ne'
-    have hz := weightedSquareSine_separatesL2 ε (-w) (SobolevMultiIndex.memLp u.val) hperp
-    have hvol : poissonVolumeValue u.val = 0 := Lp.eq_zero_iff_ae_eq_zero.2 hz
-    have hzero : u.val = 0 := fnL_injective (by simpa using hvol)
-    exact hu (Subtype.ext hzero)
+    apply hu (weightedSquareSine_pairing_separates hr ε (-w) u ?_)
+    intro j m
+    exact weightedSquareSine_pairing_eq_zero_of_eigenvalue_ne hε hr w u hA j m
+      (fun he => hne ⟨j, m, he⟩)
   · rintro ⟨j, m, rfl⟩
     exact ⟨weightedSquareSineH10 ε w j m, weightedSquareSine_weakEigenpair hε hr w j m⟩
 
@@ -547,6 +558,118 @@ theorem lemma_7_6 {ε r : ℝ} (hε : 0 < ε) (hr : 0 < r) (w : FlowSpace 2) :
   intro μ u hu
   obtain ⟨j, m, rfl⟩ := (weightedSquareSine_weakEigenvalue_iff hε hr w μ).1 ⟨u, hu⟩
   exact weightedSquareSineEigenvalue_first_le hε hr w j m
+
+/-- The principal weighted sine eigenvalue is positive. -/
+theorem weightedSquareSineEigenvalue_first_pos {ε r : ℝ} (hε : 0 < ε) (hr : 0 < r) (w : V) :
+    0 < weightedSquareSineEigenvalue ε r w 0 0 := by
+  unfold weightedSquareSineEigenvalue
+  norm_num only [Nat.cast_zero, zero_add, one_pow, one_mul]
+  positivity
+
+/-- Every other frequency pair gives a strictly larger eigenvalue than the first mode. -/
+theorem weightedSquareSineEigenvalue_first_lt {ε r : ℝ} (hε : 0 < ε) (hr : 0 < r)
+    (w : V) {j m : ℕ} (hne : (j, m) ≠ (0, 0)) :
+    weightedSquareSineEigenvalue ε r w 0 0 < weightedSquareSineEigenvalue ε r w j m := by
+  have hs (n : ℕ) : (1 : ℝ) ≤ ((n : ℝ) + 1) ^ 2 := by
+    nlinarith only [Nat.cast_nonneg (α := ℝ) n, sq_nonneg (n : ℝ)]
+  have hp (n : ℕ) (hn : n ≠ 0) : (1 : ℝ) < ((n : ℝ) + 1) ^ 2 := by
+    have hn' : (0 : ℝ) < n := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hn)
+    nlinarith only [hn', sq_nonneg (n : ℝ)]
+  unfold weightedSquareSineEigenvalue
+  apply mul_lt_mul_of_pos_left _ (div_pos hε hr)
+  norm_num only [Nat.cast_zero, zero_add, one_pow, one_mul]
+  have hpi : 0 < Real.pi ^ 2 := sq_pos_of_pos Real.pi_pos
+  by_cases hj : j = 0
+  · have hm : m ≠ 0 := fun hm => hne (Prod.ext hj hm)
+    linarith only [mul_le_mul_of_nonneg_right (hs j) hpi.le, mul_lt_mul_of_pos_right (hp m hm) hpi]
+  · linarith only [mul_lt_mul_of_pos_right (hp j hj) hpi, mul_le_mul_of_nonneg_right (hs m) hpi.le]
+
+private theorem weightedSquareSine_first_pos (ε : ℝ) (w : V) {x : V} (hx : x ∈ (G : Set V)) :
+    0 < weightedSquareSine ε w 0 0 x := by
+  have hx₀ : x 0 ∈ Ioo (0 : ℝ) 1 := hx.1
+  have hx₁ : x 1 ∈ Ioo (0 : ℝ) 1 := hx.2
+  have hsin {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) : 0 < Real.sin (Real.pi * t) :=
+    Real.sin_pos_of_pos_of_lt_pi (mul_pos Real.pi_pos ht.1)
+      (by simpa only [mul_one] using mul_lt_mul_of_pos_left ht.2 Real.pi_pos)
+  simp only [weightedSquareSine, exponentialSine, Nat.cast_zero, zero_add, one_mul]
+  exact mul_pos (mul_pos (Real.exp_pos _) (hsin hx₀)) (mul_pos (Real.exp_pos _) (hsin hx₁))
+
+/-- The left and right principal modes have a positive physical mass pairing. -/
+theorem weightedSquareSine_first_pairing_pos (ε : ℝ) {r : ℝ} (hr : 0 < r) (w : V) :
+    0 < weakMultiplicationPairing G (fun _ => r) (weightedSquareSineH10 ε w 0 0).val
+      (weightedSquareSineH10 ε (-w) 0 0).val := by
+  let f (x : V) := r * weightedSquareSine ε w 0 0 x * weightedSquareSine ε (-w) 0 0 x
+  have hfPos (x : V) (hx : x ∈ (G : Set V)) : 0 < f x :=
+    mul_pos (mul_pos hr (weightedSquareSine_first_pos ε w hx))
+      (weightedSquareSine_first_pos ε (-w) hx)
+  have hf₁ : MemLp (weightedSquareSine ε w 0 0) 2 μG :=
+    MemLp.ae_eq (weightedSquareSineH10_ae_eq ε w 0 0)
+      (SobolevMultiIndex.memLp (weightedSquareSineH10 ε w 0 0).val)
+  have hf₂ : MemLp (weightedSquareSine ε (-w) 0 0) 2 μG :=
+    MemLp.ae_eq (weightedSquareSineH10_ae_eq ε (-w) 0 0)
+      (SobolevMultiIndex.memLp (weightedSquareSineH10 ε (-w) 0 0).val)
+  have hfi : Integrable f μG := memLp_one_iff_integrable.1 ((hf₁.const_mul r).fun_mul hf₂)
+  have he : weakMultiplicationPairing G (fun _ => r) (weightedSquareSineH10 ε w 0 0).val
+      (weightedSquareSineH10 ε (-w) 0 0).val = ∫ x, f x ∂μG := by
+    apply integral_congr_ae
+    filter_upwards [weightedSquareSineH10_ae_eq ε w 0 0,
+      weightedSquareSineH10_ae_eq ε (-w) 0 0] with x hx hy
+    change r * fn (weightedSquareSineH10 ε w 0 0).val x *
+      fn (weightedSquareSineH10 ε (-w) 0 0).val x = f x
+    rw [hx, hy]
+  rw [he, integral_pos_iff_support_of_nonneg_ae
+    ((ae_restrict_mem (G).isOpen.measurableSet).mono fun x hx => (hfPos x hx).le) hfi]
+  have hG : 0 < μG (G : Set V) := by
+    rw [Measure.restrict_apply (G).isOpen.measurableSet, inter_self]
+    refine IsOpen.measure_pos volume (G).isOpen ⟨WithLp.toLp 2 ![(1 / 2 : ℝ), (1 / 2 : ℝ)], ?_⟩
+    change (1 / 2 : ℝ) ∈ Ioo 0 1 ∧ (1 / 2 : ℝ) ∈ Ioo 0 1
+    norm_num
+  exact hG.trans_le (measure_mono fun x hx => (hfPos x hx).ne')
+
+/-- Reversing the wind gives the left principal mode of the physical weak form. -/
+theorem weightedSquareSine_first_leftEigenpair {ε r : ℝ} (hε : 0 < ε) (hr : 0 < r) (w : V)
+    (u : H₀) :
+    squareConvectionDiffusionDirichletForm ε w u (weightedSquareSineH10 ε (-w) 0 0) =
+      weightedSquareSineEigenvalue ε r w 0 0 *
+        weakMultiplicationPairing G (fun _ => r) u.val (weightedSquareSineH10 ε (-w) 0 0).val := by
+  rw [squareConvectionDiffusionDirichletForm_adjoint]
+  have h := (weightedSquareSine_weakEigenpair hε hr (-w) 0 0).2 u
+  rw [weightedSquareSineEigenvalue_neg_wind, squareWeakMultiplicationPairing_const,
+    real_inner_comm] at h
+  simpa only [squareWeakMultiplicationPairing_const] using h
+
+set_option maxHeartbeats 1300000 in
+-- Test the difference of two principal modes against the complete adjoint family.
+/-- The first eigenvalue in Lemma 7.6 is simple in the physical weak problem. -/
+theorem weightedSquareSine_first_simple {ε r : ℝ} (hε : 0 < ε) (hr : 0 < r) (w : V) (u : H₀)
+    (hu : ∀ v : H₀, squareConvectionDiffusionDirichletForm ε w u v =
+      weightedSquareSineEigenvalue ε r w 0 0 *
+        weakMultiplicationPairing G (fun _ => r) u.val v.val) :
+    ∃ k : ℝ, u = k • weightedSquareSineH10 ε w 0 0 := by
+  let u₀ := weightedSquareSineH10 ε w 0 0
+  let v₀ := weightedSquareSineH10 ε (-w) 0 0
+  let P (u v : H₀) := weakMultiplicationPairing G (fun _ => r) u.val v.val
+  let k := P u v₀ / P u₀ v₀
+  have hpair : 0 < P u₀ v₀ := weightedSquareSine_first_pairing_pos ε hr w
+  refine ⟨k, sub_eq_zero.mp (weightedSquareSine_pairing_separates hr ε (-w) (u - k • u₀) ?_)⟩
+  intro j m
+  let v := weightedSquareSineH10 ε (-w) j m
+  have he : P (u - k • u₀) v = P u v - k * P u₀ v := by
+    dsimp only [P]
+    simp only [squareWeakMultiplicationPairing_const, Submodule.coe_sub, Submodule.coe_smul,
+      map_sub, map_smul, inner_sub_left, real_inner_smul_left]
+    ring
+  change P (u - k • u₀) v = 0
+  rw [he]
+  by_cases heq : (j, m) = (0, 0)
+  · obtain ⟨rfl, rfl⟩ := Prod.mk.inj heq
+    change P u v₀ - (P u v₀ / P u₀ v₀) * P u₀ v₀ = 0
+    rw [div_mul_cancel₀ _ hpair.ne', sub_self]
+  · have hne := (weightedSquareSineEigenvalue_first_lt hε hr w heq).ne
+    have hP : P u v = 0 := weightedSquareSine_pairing_eq_zero_of_eigenvalue_ne hε hr w u hu j m hne
+    have hP₀ : P u₀ v = 0 := weightedSquareSine_pairing_eq_zero_of_eigenvalue_ne hε hr w u₀
+      (weightedSquareSine_weakEigenpair hε hr w 0 0).2 j m hne
+    rw [hP, hP₀, mul_zero, sub_zero]
 
 end
 end ElmanSilvesterWathen.Chapter07

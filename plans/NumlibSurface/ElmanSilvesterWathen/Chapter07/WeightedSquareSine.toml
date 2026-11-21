@@ -63,3 +63,23 @@ source = 'elman2014finite, Lemma 7.6'
 [[node]]
 id = 'lemma_7_6'
 source = 'elman2014finite, Lemma 7.6'
+
+[[node]]
+id = 'weightedSquareSineEigenvalue_first_pos'
+source = 'elman2014finite, Lemma 7.6 and Theorem 7.8'
+
+[[node]]
+id = 'weightedSquareSineEigenvalue_first_lt'
+source = 'elman2014finite, Lemma 7.6 and Theorem 7.8'
+
+[[node]]
+id = 'weightedSquareSine_first_pairing_pos'
+source = 'elman2014finite, Lemma 7.6 and Theorem 7.8'
+
+[[node]]
+id = 'weightedSquareSine_first_leftEigenpair'
+source = 'elman2014finite, Lemma 7.6 and Theorem 7.8'
+
+[[node]]
+id = 'weightedSquareSine_first_simple'
+source = 'elman2014finite, Lemma 7.6 and Theorem 7.8'

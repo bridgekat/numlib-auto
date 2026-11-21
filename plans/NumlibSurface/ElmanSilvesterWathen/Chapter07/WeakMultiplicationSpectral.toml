@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = 'theorem_7_8'
+source = 'elman2014finite, Theorem 7.8 and (7.33)–(7.34), least positive real branch'
+
+[[node]]
+id = 'weakMultiplication_isolated_eigenvalue_counterexample'
+source = 'elman2014finite, Theorem 7.8, real branch under nonsymmetric perturbation'
