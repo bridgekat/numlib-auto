@@ -678,6 +678,159 @@ theorem poissonUniformSquareTriangulation_vertices_eq (n : ℕ) {h : ℝ} (hh : 
     rw [poissonUniformSquareTriangulation_vertex hh e b a, hk, ← M.cells_eq e, he] at hv
     exact hv
 
+/-- The physical affine Jacobian is multiplication by the signed grid width. -/
+theorem poissonUniformSquareTriangulation_linearPart {n : ℕ} {h : ℝ} (hh : 0 < h)
+    (e : Cell[n]) (b : Bool) (x : V) :
+    (poissonUniformSquareTriangulation n hh).linearPart
+      (poissonUniformSquareTriangulationIndex n hh (e, b)) x = (if b then -h else h) • x := by
+  rw [Triangulation.linearPart, triangleEquiv_apply]
+  change x 0 • (squareTriangle h e b 1 - squareTriangle h e b 0) +
+    x 1 • (squareTriangle h e b 2 - squareTriangle h e b 0) = _
+  ext k
+  cases b <;> fin_cases k <;> simp [squareTriangle, gridPoint, PiLp.add_apply, PiLp.sub_apply,
+    PiLp.smul_apply, smul_eq_mul] <;> ring
+
+/-- Pullback of a displacement from either physical triangle to its reference element. -/
+theorem poissonUniformSquareTriangulation_linearPart_symm {n : ℕ} {h : ℝ} (hh : 0 < h)
+    (e : Cell[n]) (b : Bool) (x : V) :
+    ((poissonUniformSquareTriangulation n hh).linearPart
+      (poissonUniformSquareTriangulationIndex n hh (e, b))).symm x =
+      (if b then -h else h)⁻¹ • x := by
+  apply ((poissonUniformSquareTriangulation n hh).linearPart
+    (poissonUniformSquareTriangulationIndex n hh (e, b))).injective
+  rw [ContinuousLinearEquiv.apply_symm_apply, poissonUniformSquareTriangulation_linearPart,
+    smul_smul, mul_inv_cancel₀, one_smul]
+  cases b <;> simp [hh.ne']
+
+private theorem grid_edge_subset_boundary {n : ℕ} {h : ℝ} (hh : 0 < h)
+    (t : (poissonUniformSquareTriangulation n hh).elems) (a b : Fin 3) (k : Fin 2)
+    {c : ℝ} (hc : c = 0 ∨ c = ((n : ℝ) + 1) * h)
+    (ha : t.val a k = c) (hb : t.val b k = c) :
+    segment ℝ (t.val a) (t.val b) ⊆ frontier (poissonUniformSquareDomain n h : Set V) := by
+  let T := poissonUniformSquareTriangulation n hh
+  let D := poissonUniformSquareDomain n h
+  intro x hx
+  change x ∈ frontier (D : Set V)
+  rw [D.isOpen.frontier_eq]
+  refine ⟨T.closedK_subset_closure t (T.segment_subset_closedK t a b hx), ?_⟩
+  have hk : x k = c := by
+    obtain ⟨s, r, hs, hr, hsr, h⟩ := hx
+    have he := congrArg (fun z : V => z k) h
+    simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, ha, hb] at he
+    calc
+      x k = s * c + r * c := he.symm
+      _ = c := by rw [← add_mul, hsr, one_mul]
+  intro hd
+  fin_cases k <;> rcases hc with rfl | rfl
+  · exact (ne_of_gt hd.1) hk
+  · exact (ne_of_lt hd.2.1) hk
+  · exact (ne_of_gt hd.2.2.1) hk
+  · exact (ne_of_lt hd.2.2.2) hk
+
+/-- The square boundary is covered by full boundary edges of the conforming triangles. -/
+theorem poissonUniformSquareTriangulation_frontierSubsetEdges {n : ℕ} {h : ℝ} (hh : 0 < h) :
+    (poissonUniformSquareTriangulation n hh).FrontierSubsetEdges := by
+  let T := poissonUniformSquareTriangulation n hh
+  let E := poissonUniformSquareTriangulationIndex n hh
+  intro x hx
+  have hxu : x ∈ closure (poissonUniformSquareDomain n h : Set V) := frontier_subset_closure hx
+  rw [T.closure_eq_iUnion_closedK] at hxu
+  obtain ⟨t, ht⟩ := Set.mem_iUnion.1 hxu
+  let eb := E.symm t
+  have hE : E eb = t := E.apply_symm_apply t
+  rw [← hE] at ht
+  change x ∈ closedTriangle (squareTriangle h eb.1 eb.2 0) (squareTriangle h eb.1 eb.2 1)
+    (squareTriangle h eb.1 eb.2 2) at ht
+  obtain ⟨hu, hv⟩ := (mem_closedSquareCell hh eb.1 x).1
+    (squareTriangle_closed_subset_cell hh eb.1 eb.2 ht)
+  let i : ℝ := (eb.1.1 : ℕ)
+  let j : ℝ := (eb.1.2 : ℕ)
+  let L : ℝ := ((n : ℝ) + 1) * h
+  change squareCoordinate h i (x 0) ∈ Icc 0 1 at hu
+  change squareCoordinate h j (x 1) ∈ Icc 0 1 at hv
+  have hi : 0 ≤ i ∧ i ≤ n := ⟨by positivity, by
+    dsimp [i]
+    exact_mod_cast Nat.le_of_lt_succ eb.1.1.isLt⟩
+  have hj : 0 ≤ j ∧ j ≤ n := ⟨by positivity, by
+    dsimp [j]
+    exact_mod_cast Nat.le_of_lt_succ eb.1.2.isLt⟩
+  have haxis (a v : ℝ) (ha : 0 ≤ a ∧ a ≤ n) (hv : squareCoordinate h a v ∈ Icc 0 1) :
+      0 ≤ v ∧ v ≤ L := by
+    obtain ⟨vlo, vhi⟩ := (squareCoordinate_mem_Icc hh).mp hv
+    exact ⟨(mul_nonneg ha.1 hh.le).trans vlo,
+      vhi.trans (mul_le_mul_of_nonneg_right (add_le_add_left ha.2 1) hh.le)⟩
+  obtain ⟨k, hk⟩ : ∃ k : Fin 2, x k = 0 ∨ x k = L := by
+    by_contra! hn
+    let D := poissonUniformSquareDomain n h
+    change x ∈ frontier (D : Set V) at hx
+    rw [D.isOpen.frontier_eq] at hx
+    exact hx.2 ⟨lt_of_le_of_ne (haxis i _ hi hu).1 (hn 0).1.symm,
+      lt_of_le_of_ne (haxis i _ hi hu).2 (hn 0).2,
+      lt_of_le_of_ne (haxis j _ hj hv).1 (hn 1).1.symm,
+      lt_of_le_of_ne (haxis j _ hj hv).2 (hn 1).2⟩
+  have side (a : ℝ) (ha : 0 ≤ a ∧ a ≤ n) (v : ℝ)
+      (hv : squareCoordinate h a v ∈ Icc 0 1) :
+      (v = 0 → a = 0 ∧ squareCoordinate h a v = 0) ∧
+        (v = L → (a + 1) * h = L ∧ squareCoordinate h a v = 1) := by
+    have hcoord := squareCoordinate_eq (i := a) (x := v) hh
+    have hlo := (squareCoordinate_mem_Icc hh).mp hv
+    constructor
+    · intro he
+      have haz : a = 0 := le_antisymm ((nonpos_of_mul_nonpos_left
+        (hlo.1.trans_eq he) hh)) ha.1
+      exact ⟨haz, by simp [squareCoordinate, he, haz]⟩
+    · intro he
+      have htop : (a + 1) * h = L :=
+        le_antisymm (mul_le_mul_of_nonneg_right (add_le_add_left ha.2 1) hh.le)
+          (he.symm.trans_le hlo.2)
+      refine ⟨htop, ?_⟩
+      have := mul_right_cancel₀ hh.ne' (hcoord.trans (he.trans htop.symm))
+      linarith
+  fin_cases k
+  · rcases hk with h0 | h1
+    · obtain ⟨hi0, hcoord⟩ := (side i hi (x 0) hu).1 h0
+      refine ⟨E (eb.1, false), 0, 2, by decide, ?_,
+        grid_edge_subset_boundary hh _ _ _ 0 (Or.inl rfl) ?_ ?_⟩
+      · have hseg := mem_gridPoint_segment hh (a := 0) (b := 0) (c := 0) (d := 1)
+          hv (by rw [hcoord]; ring) (by ring)
+        change x ∈ segment ℝ (gridPoint h i j) (gridPoint h i (j + 1))
+        simpa only [add_zero] using hseg
+      · change i * h = 0
+        simp [hi0]
+      · change i * h = 0
+        simp [hi0]
+    · obtain ⟨hi1, hcoord⟩ := (side i hi (x 0) hu).2 h1
+      refine ⟨E (eb.1, true), 2, 0, by decide, ?_,
+        grid_edge_subset_boundary hh _ _ _ 0 (Or.inr rfl) ?_ ?_⟩
+      · have hseg := mem_gridPoint_segment hh (a := 1) (b := 0) (c := 1) (d := 1)
+          hv (by rw [hcoord]; ring) (by ring)
+        change x ∈ segment ℝ (gridPoint h (i + 1) j) (gridPoint h (i + 1) (j + 1))
+        simpa only [add_zero] using hseg
+      · exact hi1
+      · exact hi1
+  · rcases hk with h0 | h1
+    · obtain ⟨hj0, hcoord⟩ := (side j hj (x 1) hv).1 h0
+      refine ⟨E (eb.1, false), 0, 1, by decide, ?_,
+        grid_edge_subset_boundary hh _ _ _ 1 (Or.inl rfl) ?_ ?_⟩
+      · have hseg := mem_gridPoint_segment hh (a := 0) (b := 0) (c := 1) (d := 0)
+          hu (by ring) (by rw [hcoord]; ring)
+        change x ∈ segment ℝ (gridPoint h i j) (gridPoint h (i + 1) j)
+        simpa only [add_zero] using hseg
+      · change j * h = 0
+        simp [hj0]
+      · change j * h = 0
+        simp [hj0]
+    · obtain ⟨hj1, hcoord⟩ := (side j hj (x 1) hv).2 h1
+      refine ⟨E (eb.1, true), 1, 0, by decide, ?_,
+        grid_edge_subset_boundary hh _ _ _ 1 (Or.inr rfl) ?_ ?_⟩
+      · have hseg := mem_gridPoint_segment hh (a := 0) (b := 1) (c := 1) (d := 1)
+          hu (by ring) (by rw [hcoord]; ring)
+        change x ∈ segment ℝ (gridPoint h i (j + 1)) (gridPoint h (i + 1) (j + 1))
+        simpa only [add_zero] using hseg
+      · exact hj1
+      · exact hj1
+
+
 end
 end ElmanSilvesterWathen.Chapter02
 

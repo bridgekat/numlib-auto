@@ -397,6 +397,24 @@ private theorem triangleP1_axisLegs {Ω : Opens V} (T : Triangulation Ω) (e : T
     change p1BaryLinear j (L.symm (EuclideanSpace.single a 1)) = _
     rw [hI, map_smul, smul_eq_mul, div_eq_inv_mul]
 
+/-- On a right triangle with equal signed axis legs, the area is half their
+squared length and the barycentric gradients scale by the inverse signed leg. -/
+theorem triangleP1_area_gradient_axisLegs {Ω : Opens V} (T : Triangulation Ω) (e : T.elems)
+    {ℓ : ℝ} (hℓ : ℓ ≠ 0)
+    (hx : e.val 1 - e.val 0 = ℓ • EuclideanSpace.single 0 1)
+    (hy : e.val 2 - e.val 0 = ℓ • EuclideanSpace.single 1 1) :
+    volume.real (T.K e) = ℓ ^ 2 / 2 ∧
+      ∀ j : Fin 3, triangleP1ShapeGradient T e j =
+        ℓ⁻¹ • (![WithLp.toLp 2 ![-1, -1], EuclideanSpace.single 0 1,
+          EuclideanSpace.single 1 1] : Fin 3 → V) j := by
+  obtain ⟨ha, hg⟩ := triangleP1_axisLegs T e hℓ hx hy
+  refine ⟨ha, fun j => ?_⟩
+  ext k
+  rw [hg, PiLp.smul_apply]
+  fin_cases j <;> fin_cases k <;>
+    norm_num [p1BaryLinear, EuclideanSpace.coe_proj, sub_apply, neg_apply, PiLp.single_apply,
+      div_eq_mul_inv]
+
 end
 end ElmanSilvesterWathen.Chapter06
 

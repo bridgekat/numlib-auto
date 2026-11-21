@@ -43,3 +43,7 @@ source = 'elman2014finite, Figure 6.15, fitted interior triangular patch'
 [[node]]
 id = 'FittedP1TrianglePatch.streamlineMatrix_apply'
 source = 'elman2014finite, Eq. (6.72) and Figure 6.15, physical triangular coefficient identification'
+
+[[node]]
+id = 'triangleP1_area_gradient_axisLegs'
+source = 'elman2014finite, Eq. (6.67) and Figure 6.15, area and gradient scaling on a physical right triangle'
