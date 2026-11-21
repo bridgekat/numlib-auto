@@ -97,5 +97,46 @@ theorem theorem_2_15_physicalSquareQ1 :
   exact ⟨3 * C ^ 2, by positivity, fun m k hk l u x b hu =>
     theorem_2_15_uniformSquareQ1 m (hC m) k hk l u x b hu⟩
 
+/-- The physical square W-cycle uses Jacobi sweeps with denominator three,
+transpose restriction, and an exact coarsest solve. -/
+def poissonSquareQ1WCycle (m k s l : ℕ) :
+    Module.End ℝ (EuclideanSpace ℝ (poissonSquareLevel m l)) :=
+  let A := poissonSquareLevelMatrix m
+  let B (i : ℕ) := Matrix.toEuclideanLin ((3 : ℝ)⁻¹ •
+    (1 : Matrix (poissonSquareLevel m i) (poissonSquareLevel m i) ℝ))
+  poissonWCycle (fun i => Matrix.toEuclideanLin (A i)) B B
+    (fun i => poissonEuclideanTransfer (poissonSquareLevelProlong m i)) k s
+    (Matrix.toEuclideanLin (A 0)⁻¹) l
+
+/-- **Theorem 2.14** of [elman2014finite] on the assembled physical square
+hierarchy. One presweep threshold gives the bound at every level and for
+every number of postsweeps. -/
+theorem theorem_2_14_physicalSquareQ1 (m : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ k₀ : ℕ, ∀ k ≥ k₀, ∀ s l : ℕ,
+      ∀ x u b : EuclideanSpace ℝ (poissonSquareLevel m l),
+        Matrix.toEuclideanLin (poissonSquareLevelMatrix m l) u = b →
+        let A := Matrix.toEuclideanLin (poissonSquareLevelMatrix m l)
+        let q := 5 / 3 * (C * Real.sqrt (3 * poissonJacobiScalarBound (1 / 3) k))
+        energyNorm A (u - residualCorrection A (poissonSquareQ1WCycle m k s l) b x) ≤
+          q * energyNorm A (u - x) ∧ q ≤ 1 / 3 := by
+  obtain ⟨C, hC, happrox⟩ := poissonSquareQ1Approximation_uniform
+  refine ⟨C, hC, ?_⟩
+  let A := poissonSquareLevelMatrix m
+  have hA (l : ℕ) : (A l).PosDef := by
+    change (poissonSquareLevelMatrix m l).PosDef
+    rw [poissonSquareLevelMatrix, poissonSquareQ1AssembledStiffness_eq]
+    exact poissonSquareQ1Stencil_posDef _
+  have hs (l : ℕ) (t : ℝ)
+      (ht : Module.End.HasEigenvalue (Matrix.toEuclideanLin (1 - (3 : ℝ)⁻¹ • A l)) t) :
+      t ∈ Set.Icc (-((1 : ℝ) / 3)) 1 := by
+    change Module.End.HasEigenvalue
+      (Matrix.toEuclideanLin (1 - (3 : ℝ)⁻¹ • poissonSquareLevelMatrix m l)) t at ht
+    rw [poissonSquareLevelMatrix, poissonSquareQ1AssembledStiffness_eq] at ht
+    exact Set.Ico_subset_Icc_self (poissonSquareQ1Jacobi_spectral_interval _ _ ht)
+  exact theorem_2_14_jacobi A (poissonSquareLevelProlong m) (fun _ => 3) (fun _ => 1)
+    hA (poissonSquareLevel_galerkin m) (fun _ => by norm_num) (fun _ => by norm_num)
+    (Θ := 3) (σ := 1 / 3) (by norm_num) (by norm_num) (by norm_num) hC
+    (fun _ => by norm_num) hs (happrox m)
+
 end
 end ElmanSilvesterWathen.Chapter02

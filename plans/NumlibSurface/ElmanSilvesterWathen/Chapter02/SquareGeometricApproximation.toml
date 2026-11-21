@@ -11,3 +11,11 @@ source = 'elman2014finite, Theorem 2.9, (2.54), physical dyadic square'
 [[node]]
 id = 'theorem_2_15_physicalSquareQ1'
 source = 'elman2014finite, Theorem 2.15, (2.68), unconditional physical square specialization'
+
+[[node]]
+id = 'poissonSquareQ1WCycle'
+source = 'elman2014finite, §2.5.2, physical square W-cycle response'
+
+[[node]]
+id = 'theorem_2_14_physicalSquareQ1'
+source = 'elman2014finite, Theorem 2.14, physical dyadic square specialization'
