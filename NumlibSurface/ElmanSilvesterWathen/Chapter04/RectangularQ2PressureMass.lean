@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.Analysis.Sobolev.Triangulation
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TensorPressureMass
 
 /-!
@@ -502,6 +503,71 @@ theorem shape_on_second (B : AffineQ1Box 2) (i : CellNode) (a : Fin 3) (t : ℝ)
   rw [shape_xy, axisShape_node]
   split_ifs <;> simp
 
+/-- At a maximizer of a linear functional over a cell, a nonzero shape
+must come from a physical node on the same supporting line. -/
+theorem physicalNode_mem_supportingLine_of_shape_ne_zero (B : AffineQ1Box 2)
+    (l : Plane →L[ℝ] ℝ) {x : Plane} (hx : x ∈ B.cell)
+    (hmax : ∀ y ∈ B.cell, l y ≤ l x) (i : CellNode) (hi : shape B i x ≠ 0) :
+    l (physicalNode B i) = l x := by
+  obtain ⟨ξ, hξ, rfl⟩ := hx
+  rw [shape_pullback] at hi
+  let L := l.comp B.linearPart.toContinuousLinearMap
+  have haux (k : Fin 2) :
+      (q2Axis (tensorIndex i k) - ξ k) * L (EuclideanSpace.single k 1) = 0 := by
+    let a := L (EuclideanSpace.single k 1)
+    have hξk : ξ k ∈ Icc (-1 : ℝ) 1 := Set.mem_pi.mp hξ k (mem_univ k)
+    have hc (t : ℝ) (ht : t ∈ Icc (-1 : ℝ) 1) : (t - ξ k) * a ≤ 0 := by
+      let ζ := ξ + (t - ξ k) • EuclideanSpace.single k 1
+      have hζ : ζ ∈ AffineQ1Box.reference 2 := by
+        refine Set.mem_pi.mpr fun j _ => ?_
+        change ζ j ∈ Icc (-1 : ℝ) 1
+        by_cases hj : j = k
+        · subst j
+          have he : ζ k = t := by
+            simp [ζ, PiLp.add_apply, PiLp.smul_apply]
+          rw [he]
+          exact ht
+        · simpa [ζ, PiLp.add_apply, PiLp.smul_apply, PiLp.single_apply, hj, Ne.symm hj]
+            using (show ξ j ∈ Icc (-1 : ℝ) 1 from Set.mem_pi.mp hξ j (mem_univ j))
+      have hm := hmax (B.map ζ) ⟨ζ, hζ, rfl⟩
+      simp only [AffineQ1Box.map, ζ, map_add, map_smul, smul_eq_mul] at hm
+      change (t - ξ k) * l (B.linearPart (EuclideanSpace.single k 1)) ≤ 0
+      linarith only [hm]
+    have hn : axisShape (tensorIndex i k) (ξ k) ≠ 0 := by
+      intro h
+      apply hi
+      exact Finset.prod_eq_zero (Finset.mem_univ k) h
+    have hend (j : Fin 3) (hj : ξ k = q2Axis j) : tensorIndex i k = j := by
+      by_contra hne
+      exact hn (by rw [hj, axisShape_node, ite_eq_right hne])
+    rcases lt_trichotomy a 0 with ha | ha | ha
+    · have h := hc (-1) (by norm_num)
+      have hj : ξ k = q2Axis 0 := by
+        change ξ k = -1
+        have he : -1 - ξ k = 0 :=
+          le_antisymm (sub_nonpos.mpr hξk.1) (nonneg_of_mul_nonpos_left h ha)
+        linarith only [he]
+      rw [hend 0 hj, ← hj, sub_self, zero_mul]
+    · rw [show L (EuclideanSpace.single k 1) = 0 from ha, mul_zero]
+    · have h := hc 1 (by norm_num)
+      have hj : ξ k = q2Axis 2 := by
+        change ξ k = 1
+        have he : 1 - ξ k = 0 :=
+          le_antisymm (nonpos_of_mul_nonpos_left h ha) (sub_nonneg.mpr hξk.2)
+        linarith only [he]
+      rw [hend 2 hj, ← hj, sub_self, zero_mul]
+  let v := poissonReferenceTensorNode q2Axis (tensorIndex i) - ξ
+  have hz : L v = 0 := by
+    conv_lhs => rw [← (EuclideanSpace.basisFun (Fin 2) ℝ).sum_repr v]
+    simp only [map_sum, map_smul, smul_eq_mul, EuclideanSpace.basisFun_repr,
+      EuclideanSpace.basisFun_apply]
+    exact Finset.sum_eq_zero fun k _ => haux k
+  change l (B.linearPart (poissonReferenceTensorNode q2Axis (tensorIndex i)) + B.center) =
+    l (B.linearPart ξ + B.center)
+  simp only [map_add, add_left_inj]
+  simpa only [L, v, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
+    map_sub, sub_eq_zero] using hz
+
 /-- A pairing of the local traces and their active physical nodes at an interface point. -/
 def TraceMatch (B C : AffineQ1Box 2) (p : CellNode ≃ CellNode) (x : Plane) : Prop :=
   ∀ j, shape B j x = shape C (p j) x ∧
@@ -737,6 +803,85 @@ theorem nodalShape_node (i j : M.Node) : M.nodalShape i j.val = if i = j then 1 
   · intro a _ ha
     simp [ha]
   · simp
+
+/-- Off a supporting line, a node's contribution on that line vanishes. -/
+theorem nodalShape_eq_zero_off_supportingLine (i : M.Node) (l : Plane →L[ℝ] ℝ)
+    {x : Plane} (hx : x ∈ M.domain) (hmax : ∀ y ∈ M.domain, l y ≤ l x)
+    (hi : l i.val ≠ l x) : M.nodalShape i x = 0 := by
+  obtain ⟨e, he⟩ := mem_iUnion.mp hx
+  rw [M.nodalShape_on_cell e i he]
+  unfold localShape
+  refine Finset.sum_eq_zero fun j _ => ?_
+  by_cases h : i = M.node e j
+  · rw [ite_eq_left h]
+    by_contra hne
+    apply hi
+    rw [h]
+    exact physicalNode_mem_supportingLine_of_shape_ne_zero (M.cells e) l he
+      (fun y hy => hmax y (mem_iUnion.mpr ⟨e, hy⟩)) j hne
+  · simp [h]
+
+/-- A conforming biquadratic nodal function has a physical $H^1$
+representative when a triangular refinement resolves the rectangular cells. -/
+theorem exists_nodalShape_H1 [Finite E] {Ω : TopologicalSpace.Opens Plane}
+    (T : Triangulation Ω) (owner : T.elems → E)
+    (hΩ : M.domain = closure (Ω : Set Plane))
+    (howner : ∀ K, T.closedK K ⊆ (M.cells (owner K)).cell) (i : M.Node) :
+    ∃ u : SobolevEuclidean 2 1 2 Ω,
+      SobolevMultiIndex.fn u =ᵐ[volume.restrict (Ω : Set Plane)] M.nodalShape i := by
+  have hc (e : E) : ContDiff ℝ 1 (M.localShape e i) := by
+    apply ContDiff.sum
+    intro j _
+    by_cases hij : i = M.node e j
+    · simp only [ite_eq_left hij]
+      exact (referenceTensorShape_contDiff q2Axis (tensorIndex j) 1).comp
+        ((M.cells e).linearPart.symm.contDiff.comp (contDiff_id.sub contDiff_const))
+    · simp only [ite_eq_right hij]
+      exact contDiff_const
+  have hs : MemSobolev (M.nodalShape i) 1 2 Ω volume := T.memSobolev_of_piecewise
+    (hΩ ▸ M.nodalShape_continuousOn i) (fun K => hc (owner K))
+    (fun K _ hx => M.nodalShape_on_cell (owner K) i (howner K (T.K_subset_closedK K hx))) 2
+  exact (hs.memSobolevMultiIndex (b := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis)
+    ).exists_sobolevMultiIndex
+
+/-- The Sobolev representatives of the physical biquadratic nodal functions
+are linearly independent. Nodal evaluation uses the continuous representatives. -/
+theorem linearIndependent_nodalShape_H1 [Finite E] {Ω : TopologicalSpace.Opens Plane}
+    (hΩ : M.domain = closure (Ω : Set Plane))
+    (u : M.Node → SobolevEuclidean 2 1 2 Ω)
+    (hu : ∀ i, SobolevMultiIndex.fn (u i) =ᵐ[volume.restrict (Ω : Set Plane)] M.nodalShape i) :
+    LinearIndependent ℝ u := by
+  classical
+  let _ := Fintype.ofFinite E
+  refine Fintype.linearIndependent_iff.mpr fun a ha i => ?_
+  let F (x : Plane) := ∑ j, a j * M.nodalShape j x
+  have hF : ContinuousOn F (closure (Ω : Set Plane)) := by
+    rw [← hΩ]
+    exact continuousOn_finsetSum _ fun j _ => continuousOn_const.mul (M.nodalShape_continuousOn j)
+  have hs (J : Finset M.Node) :
+      SobolevMultiIndex.fn (∑ j ∈ J, a j • u j)
+        =ᵐ[volume.restrict (Ω : Set Plane)] fun x => ∑ j ∈ J, a j * M.nodalShape j x := by
+    induction J using Finset.induction_on with
+    | empty =>
+      simp only [Finset.sum_empty]
+      change SobolevMultiIndex.fn (0 : SobolevEuclidean 2 1 2 Ω)
+        =ᵐ[volume.restrict (Ω : Set Plane)] (0 : Plane → ℝ)
+      exact SobolevMultiIndex.fn_zero
+    | insert j J hj ih =>
+      simp only [Finset.sum_insert hj]
+      exact (SobolevMultiIndex.fn_add _ _).trans
+        (((SobolevMultiIndex.fn_smul (a j) (u j)).trans ((hu j).const_smul (a j))).add ih)
+  have hzero : F =ᵐ[volume.restrict (Ω : Set Plane)] (fun _ => 0) := by
+    have h := (hs Finset.univ).symm
+    rw [ha] at h
+    exact h.trans (SobolevMultiIndex.fn_zero)
+  have hi : i.val ∈ closure (Ω : Set Plane) := by
+    rw [← hΩ]
+    obtain ⟨⟨e, j⟩, hj⟩ := i.property
+    exact mem_iUnion.mpr ⟨e, hj ▸ physicalNode_mem_cell (M.cells e) j⟩
+  have hz := hF.eqOn_closure_of_ae_eq Ω.isOpen continuousOn_const hzero hi
+  change F i.val = 0 at hz
+  simpa [F, M.nodalShape_node] using hz
 
 /-- The physical pressure Gram matrix of the continuous nodal space. -/
 noncomputable def mass : Matrix M.Node M.Node ℝ :=

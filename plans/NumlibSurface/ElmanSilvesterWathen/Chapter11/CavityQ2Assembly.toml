@@ -1,0 +1,45 @@
+namespace = "ElmanSilvesterWathen.Chapter11"
+
+[[node]]
+id = 'CavityQ2Mesh'
+source = 'elman2014finite, Eq. (11.26), fitted mesh and its physical triangular refinement'
+
+[[node]]
+id = 'CavityQ2Mesh.shape'
+source = 'elman2014finite, Eq. (11.26), Sobolev representative of a biquadratic nodal shape'
+
+[[node]]
+id = 'CavityQ2Mesh.shape_ae_eq'
+source = 'elman2014finite, Eq. (11.26), agreement with the continuous physical shape'
+
+[[node]]
+id = 'CavityQ2Mesh.basis'
+source = 'elman2014finite, Eq. (11.26), common basis of the unconstrained scalar space'
+
+[[node]]
+id = 'CavityQ2Mesh.basis_apply'
+source = 'elman2014finite, Eq. (11.26), physical nodal basis element'
+
+[[node]]
+id = 'CavityQ2Mesh.velocityNodes'
+source = 'elman2014finite, Eq. (11.26), selection of the no-slip velocity nodes'
+
+[[node]]
+id = 'CavityQ2Mesh.temperatureNodes'
+source = 'elman2014finite, Eq. (11.26), selection of the free temperature nodes'
+
+[[node]]
+id = 'CavityQ2Mesh.velocityNodesEmbedding'
+source = 'elman2014finite, Eq. (11.26), no-slip principal block selection'
+
+[[node]]
+id = 'CavityQ2Mesh.temperatureNodesEmbedding'
+source = 'elman2014finite, Eq. (11.26), thermal principal block selection'
+
+[[node]]
+id = 'CavityQ2Mesh.freeSpaces_conforming'
+source = 'elman2014finite, Eq. (11.26), physical Sobolev trace kernels for both of the selections'
+
+[[node]]
+id = 'CavityQ2Mesh.mass_assembly'
+source = 'elman2014finite, Eq. (11.26), physical scalar mass scatter assembly in (11.28)'

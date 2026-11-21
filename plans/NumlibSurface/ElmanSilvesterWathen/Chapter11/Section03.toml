@@ -232,14 +232,12 @@ source = 'elman2014finite, equation (11.30), conditional invertibility of the ga
 id = 'boussinesqTemperatureConformingFamily'
 kind = 'theorem'
 source = 'elman2014finite, equation (11.26)'
-desc = '''Construct the global cavity nodal polynomial family on a specified
-mesh, identify the two selections, and prove the corresponding traces and
-local connectivity/support properties for all assembled blocks. Supply exact
-local integration where needed. The component basis, repeated velocity mass
-and Oseen block, thermal principal submatrix, and conditional cellwise
-thermal mass assembly are available.'''
-deps = ['cavityFreeScalarSpaces_conforming', 'boussinesqComponentVelocityMatrix',
-        'boussinesqFreeTemperatureMatrix', 'assembleBoussinesqTemperatureMass']
+desc = '''The fitted cavity Q2 family, physical wall traces, two free-node selections,
+and exact scalar mass scatter assembly are verified. Derive the cellwise
+stiffness, convection, and buoyancy scatter formulas for this family from
+the piecewise differential and the physical local integrals.'''
+deps = ['CavityQ2Mesh.freeSpaces_conforming', 'CavityQ2Mesh.mass_assembly',
+        'boussinesqComponentVelocityMatrix', 'boussinesqFreeTemperatureMatrix']
 
 [[node]]
 id = 'boussinesqCavityDiscreteStability'

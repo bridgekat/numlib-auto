@@ -203,3 +203,19 @@ source = 'elman2014finite, (4.24) and (4.26), Remark 4.4, physical global mass'
 [[node]]
 id = 'remark_4_4_rectangularQ2'
 source = 'elman2014finite, (4.24), Remark 4.4, rectangular Q₂'
+
+[[node]]
+id = 'RectangularQ2Pressure.physicalNode_mem_supportingLine_of_shape_ne_zero'
+source = 'elman2014finite, Section 11.3, support of the physical Q2 traces'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.nodalShape_eq_zero_off_supportingLine'
+source = 'elman2014finite, Section 11.3, zero wall trace for off-wall Q2 nodes'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.exists_nodalShape_H1'
+source = 'elman2014finite, Eq. (11.26), physical conforming biquadratic shapes'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.linearIndependent_nodalShape_H1'
+source = 'elman2014finite, Eq. (11.26), independence by physical nodal evaluation'

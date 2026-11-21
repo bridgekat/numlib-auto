@@ -245,6 +245,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter10.TraceAveraging
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section03
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityQ2Assembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityConductiveEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavitySteadyEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampEnergy
