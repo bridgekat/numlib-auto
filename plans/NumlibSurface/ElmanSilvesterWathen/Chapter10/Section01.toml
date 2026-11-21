@@ -236,10 +236,3 @@ sufficient time condition. Lower time regularity and spatial corner
 regularity remain open.
 '''
 deps = ['classicalUnsteady_implies_weak', 'classicalUnsteadyL2_timeRegularity_of_uniform']
-
-[[node]]
-id = 'obstacleChannelTraceFamily_geometry'
-kind = 'definition'
-source = 'elman2014finite, Example 10.1.4 and Eq. (10.6)'
-desc = 'Construct the Sobolev trace family for the perforated channel using its verified Gauss–Green data. Prove segment density at the inner reentrant corners and a transversal field on both boundary components.'
-deps = ['obstacleChannelBoundaryData']

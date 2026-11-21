@@ -67,3 +67,11 @@ source = 'elman2014finite, Example 10.1.4, physical Sobolev boundary data'
 [[node]]
 id = "obstacleChannelBoundaryData_surface"
 source = 'elman2014finite, Example 10.1.4, agreement with the oriented Stokes surface'
+
+[[node]]
+id = "obstacleChannel_hasSegmentProperty"
+source = 'elman2014finite, Example 10.1.4, inward shifts at the outer and reentrant corners'
+
+[[node]]
+id = "obstacleChannelTraceFamily"
+source = 'elman2014finite, Example 10.1.4 and Eq. (10.6), physical Sobolev trace'

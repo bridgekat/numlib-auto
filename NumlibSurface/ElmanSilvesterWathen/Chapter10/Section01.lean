@@ -21,12 +21,13 @@ channel is open and has an interior hole given by the closed obstacle.
 
 The step domain has a conforming auxiliary polygon triangulation and an
 associated Sobolev trace family. The inlet and outlet use vertical arclength
-and oppositely directed horizontal normals.
+and oppositely directed horizontal normals. `ObstacleChannelSurface` gives
+the physical boundary geometry and Sobolev trace family for the obstacle
+channel.
 
 ## Not formalized
 
 * Existence in the energy solution class and the steady and periodic benchmark limits.
-* The trace family and the boundary geometry of the obstacle channel.
 * A solution class for the discontinuous hot-wall data, and regularity at reentrant corners.
 * The classical-to-weak implication uses compatible $H^2$ velocity and $H^1$
   pressure representatives and actual componentwise $L^2$ time regularity.

@@ -2,13 +2,14 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 
 /-! # Physical boundary geometry and Gauss–Green on the perforated channel -/
 
 open MeasureTheory Set TopologicalSpace
-open scoped ENNReal InnerProductSpace Interval
+open scoped ENNReal InnerProductSpace Interval Topology ContDiff
 
 namespace ElmanSilvesterWathen.Chapter10
 
@@ -747,6 +748,239 @@ def obstacleChannelBoundaryData : BoundaryData obstacleChannel where
 and exterior and obstacle normals. -/
 theorem obstacleChannelBoundaryData_surface :
     StokesSurface.ofBoundaryData obstacleChannelBoundaryData = obstacleChannelSurface := rfl
+
+private def channelOuter : Set V := channelBox 0 8 (-1) 1
+
+private def channelHole : Set V := channelClosedBox (7 / 4) (9 / 4) (-1 / 4) (1 / 4)
+
+private theorem channelOuter_open : IsOpen channelOuter :=
+  (isOpen_Ioo.preimage (EuclideanSpace.proj 0).continuous).inter
+    (isOpen_Ioo.preimage (EuclideanSpace.proj 1).continuous)
+
+private theorem channelHole_closed : IsClosed channelHole :=
+  (isClosed_Icc.preimage (EuclideanSpace.proj 0).continuous).inter
+    (isClosed_Icc.preimage (EuclideanSpace.proj 1).continuous)
+
+private theorem channelHole_subset_outer : channelHole ⊆ channelOuter := by
+  rintro x ⟨⟨h₀, h₁⟩, ⟨h₂, h₃⟩⟩
+  exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
+
+private theorem channelOuter_segment : HasSegmentProperty channelOuter :=
+  (channelBox_convex 0 8 (-1) 1).hasSegmentProperty channelOuter_open
+    ⟨planeVector 4 0, by norm_num [channelOuter, channelBox, mem_Ioo,
+      planeVector_zero_coord, planeVector_one_coord]⟩
+
+private theorem channel_closure_not_openHole :
+    closure obstacleChannelDomain ⊆ (channelBox (7 / 4) (9 / 4) (-1 / 4) (1 / 4))ᶜ := by
+  apply closure_minimal _ (((isOpen_Ioo.preimage (EuclideanSpace.proj 0).continuous).inter
+    (isOpen_Ioo.preimage (EuclideanSpace.proj 1).continuous)).isClosed_compl)
+  rintro x hx ⟨h₀, h₁⟩
+  exact hx.2 ⟨Ioo_subset_Icc_self h₀, Ioo_subset_Icc_self h₁⟩
+
+set_option maxHeartbeats 1700000 in
+-- The open shift must move away from the hole while staying inside the outer box.
+private theorem channel_segment_at_outer (x : V) (hx : x ∈ frontier channelOuter) :
+    ∃ U ∈ 𝓝 x, ∃ v : V,
+      ∀ z ∈ closure obstacleChannelDomain ∩ U, ∀ t ∈ Ioo (0 : ℝ) 1,
+        z + t • v ∈ obstacleChannelDomain := by
+  have hxo : x ∉ channelOuter := by
+    rw [frontier, channelOuter_open.interior_eq] at hx
+    exact hx.2
+  have hnh : x ∈ channelHoleᶜ := fun h => hxo (channelHole_subset_outer h)
+  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp (channelHole_closed.isOpen_compl.mem_nhds hnh)
+  obtain ⟨U, hU, v, hv⟩ := channelOuter_segment x hx
+  let s := min 1 (r / (2 * (‖v‖ + 1)))
+  have hs : 0 < s := lt_min zero_lt_one (by positivity)
+  have hs₁ : s ≤ 1 := min_le_left _ _
+  have hs₂ : s * ‖v‖ ≤ r / 2 := by
+    have hle : s ≤ r / (2 * (‖v‖ + 1)) := min_le_right _ _
+    have h := (le_div_iff₀ (show 0 < 2 * (‖v‖ + 1) by positivity)).mp hle
+    nlinarith [hs.le]
+  refine ⟨U ∩ Metric.ball x (r / 2), Filter.inter_mem hU (Metric.ball_mem_nhds _ (half_pos hr)),
+    s • v, ?_⟩
+  rintro z ⟨hz, hzU, hzB⟩ t ⟨ht, ht₁⟩
+  have hsubset : obstacleChannelDomain ⊆ channelOuter := fun _ hy => hy.1
+  have hclose : z ∈ closure channelOuter := closure_mono hsubset hz
+  have hts : t * s ∈ Ioo (0 : ℝ) 1 :=
+    ⟨mul_pos ht hs, (mul_le_of_le_one_right ht.le hs₁).trans_lt ht₁⟩
+  refine ⟨?_, ?_⟩
+  · rw [smul_smul]
+    exact hv z ⟨hclose, hzU⟩ (t * s) hts
+  · apply hball
+    rw [Metric.mem_ball, dist_eq_norm, add_sub_right_comm]
+    calc
+      _ ≤ ‖z - x‖ + ‖t • s • v‖ := norm_add_le _ _
+      _ < r / 2 + r / 2 := by
+        have hzdist : ‖z - x‖ < r / 2 := by rwa [← dist_eq_norm]
+        have hvnorm : ‖t • s • v‖ ≤ r / 2 := by
+          rw [norm_smul, norm_smul, Real.norm_of_nonneg ht.le, Real.norm_of_nonneg hs.le]
+          exact (mul_le_of_le_one_left (by positivity) ht₁.le).trans hs₂
+        exact add_lt_add_of_lt_of_le hzdist hvnorm
+      _ = r := by ring
+
+set_option maxHeartbeats 2400000 in
+-- Each nearby fluid point can use an active side of the closed obstacle.
+private theorem channel_segment_at_hole (x : V) (hx : x ∈ channelHole) :
+    ∃ U ∈ 𝓝 x, ∃ v : V,
+      ∀ z ∈ closure obstacleChannelDomain ∩ U, ∀ t ∈ Ioo (0 : ℝ) 1,
+        z + t • v ∈ obstacleChannelDomain := by
+  obtain ⟨⟨hxL, hxR⟩, ⟨hxB, hxT⟩⟩ := hx
+  have himp (p : Prop) (W : Set V) (h : p → W ∈ 𝓝 x) :
+      {z | p → z ∈ W} ∈ 𝓝 x := by
+    by_cases hp : p
+    · exact Filter.mem_of_superset (h hp) fun _ hz _ => hz
+    · simp [hp]
+  let U : Set V := channelBox (3 / 2) (5 / 2) (-1 / 2) (1 / 2) ∩
+    {z | 7 / 4 < x 0 → 7 / 4 < z 0} ∩ {z | x 0 < 9 / 4 → z 0 < 9 / 4} ∩
+    {z | -1 / 4 < x 1 → -1 / 4 < z 1} ∩ {z | x 1 < 1 / 4 → z 1 < 1 / 4}
+  have hU : U ∈ 𝓝 x := by
+    have hOpen : IsOpen (channelBox (3 / 2) (5 / 2) (-1 / 2) (1 / 2)) :=
+      (isOpen_Ioo.preimage (EuclideanSpace.proj 0).continuous).inter
+        (isOpen_Ioo.preimage (EuclideanSpace.proj 1).continuous)
+    have hb := hOpen.mem_nhds (show x ∈ channelBox (3 / 2) (5 / 2) (-1 / 2) (1 / 2) from
+      ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩)
+    have hL := himp (7 / 4 < x 0) {z | 7 / 4 < z 0}
+      (fun h => (isOpen_lt continuous_const (EuclideanSpace.proj 0).continuous).mem_nhds h)
+    have hR := himp (x 0 < 9 / 4) {z | z 0 < 9 / 4}
+      (fun h => (isOpen_lt (EuclideanSpace.proj 0).continuous continuous_const).mem_nhds h)
+    have hB := himp (-1 / 4 < x 1) {z | -1 / 4 < z 1}
+      (fun h => (isOpen_lt continuous_const (EuclideanSpace.proj 1).continuous).mem_nhds h)
+    have hT := himp (x 1 < 1 / 4) {z | z 1 < 1 / 4}
+      (fun h => (isOpen_lt (EuclideanSpace.proj 1).continuous continuous_const).mem_nhds h)
+    exact Filter.inter_mem (Filter.inter_mem (Filter.inter_mem (Filter.inter_mem hb hL) hR) hB) hT
+  let v := x - planeVector 2 0
+  refine ⟨U, hU, v, ?_⟩
+  rintro z ⟨hz, ⟨⟨⟨⟨⟨hz₀, hz₁⟩, hzL⟩, hzR⟩, hzB⟩, hzT⟩⟩ t ⟨ht, ht₁⟩
+  let z' := z + t • v
+  have h0 : z' 0 = z 0 + t * (x 0 - 2) := by
+    simp [z', v, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
+  have h1 : z' 1 = z 1 + t * x 1 := by
+    simp [z', v, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
+  have hb0 : (-1 / 4 : ℝ) ≤ t * (x 0 - 2) ∧ t * (x 0 - 2) ≤ 1 / 4 := by
+    exact ⟨(show (-1 / 4 : ℝ) ≤ t * (-1 / 4) by linarith).trans
+      (mul_le_mul_of_nonneg_left (by linarith) ht.le),
+      (mul_le_mul_of_nonneg_left (show x 0 - 2 ≤ 1 / 4 by linarith) ht.le).trans
+        (by linarith)⟩
+  have hb1 : (-1 / 4 : ℝ) ≤ t * x 1 ∧ t * x 1 ≤ 1 / 4 := by
+    exact ⟨(show (-1 / 4 : ℝ) ≤ t * (-1 / 4) by linarith).trans
+      (mul_le_mul_of_nonneg_left hxB ht.le),
+      (mul_le_mul_of_nonneg_left hxT ht.le).trans (by linarith)⟩
+  have hzext := channel_closure_not_openHole hz
+  refine ⟨⟨⟨by linarith [h0, hz₀.1, hb0.1], by linarith [h0, hz₀.2, hb0.2]⟩,
+    ⟨by linarith [h1, hz₁.1, hb1.1], by linarith [h1, hz₁.2, hb1.2]⟩⟩, ?_⟩
+  intro hhole
+  by_cases hleft : z 0 ≤ 7 / 4
+  · have hxa : x 0 = 7 / 4 := le_antisymm
+      (le_of_not_gt fun h => (not_lt_of_ge hleft) (hzL h)) hxL
+    rw [hxa] at h0
+    linarith [hhole.1.1]
+  by_cases hright : 9 / 4 ≤ z 0
+  · have hxa : x 0 = 9 / 4 := le_antisymm hxR
+      (le_of_not_gt fun h => (not_lt_of_ge hright) (hzR h))
+    rw [hxa] at h0
+    linarith [hhole.1.2]
+  by_cases hbottom : z 1 ≤ -1 / 4
+  · have hxa : x 1 = -1 / 4 := le_antisymm
+      (le_of_not_gt fun h => (not_lt_of_ge hbottom) (hzB h)) hxB
+    rw [hxa] at h1
+    linarith [hhole.2.1]
+  have htop : 1 / 4 ≤ z 1 := by
+    by_contra! h
+    exact hzext ⟨⟨lt_of_not_ge hleft, lt_of_not_ge hright⟩, lt_of_not_ge hbottom, h⟩
+  have hxa : x 1 = 1 / 4 := le_antisymm hxT
+    (le_of_not_gt fun h => (not_lt_of_ge htop) (hzT h))
+  rw [hxa] at h1
+  linarith [hhole.2.2]
+
+/-- The open channel with a square obstacle has the segment property,
+including at the four reentrant corners. -/
+theorem obstacleChannel_hasSegmentProperty : HasSegmentProperty obstacleChannelDomain := by
+  intro x hx
+  rw [frontier, isOpen_obstacleChannelDomain.interior_eq] at hx
+  by_cases houter : x ∈ channelOuter
+  · exact channel_segment_at_hole x (by_contra fun h => hx.2 ⟨houter, h⟩)
+  · have hsubset : obstacleChannelDomain ⊆ channelOuter := fun _ hy => hy.1
+    exact channel_segment_at_outer x
+      ⟨closure_mono hsubset hx.1, fun h => houter (interior_subset h)⟩
+
+private theorem channelHole_compact : IsCompact channelHole := by
+  have he : channelHole = closure (channelBox (7 / 4) (9 / 4) (-1 / 4) (1 / 4)) :=
+    (channelBox_closure (by norm_num) (by norm_num)).symm
+  have hb : Bornology.IsBounded (channelBox (7 / 4) (9 / 4) (-1 / 4) (1 / 4)) := by
+    refine (Metric.isBounded_closedBall.subset
+      (EuclideanSpace.rect_subset_closedBall (7 / 4) (9 / 4) (-1 / 4) (1 / 4))).subset ?_
+    intro x hx
+    rw [EuclideanSpace.mem_rect]
+    exact ⟨hx.1.1, hx.1.2, hx.2.1, hx.2.2⟩
+  rw [he]
+  exact hb.isCompact_closure
+
+private theorem obstacleFacePoint_mem_hole (side : Fin 4) {t : ℝ}
+    (ht : t ∈ obstacleChannelFaceInterval true side) :
+    obstacleChannelFacePoint true side t ∈ channelHole := by
+  fin_cases side <;> norm_num [obstacleChannelFaceInterval, mem_Ioo] at ht
+  · exact planeVector_mem_closedBox (x := 7 / 4) (by norm_num [mem_Icc])
+      ⟨by linarith [ht.1], ht.2.le⟩
+  · exact planeVector_mem_closedBox (x := 9 / 4) (by norm_num [mem_Icc])
+      ⟨by linarith [ht.1], ht.2.le⟩
+  · exact planeVector_mem_closedBox (y := -1 / 4) ⟨ht.1.le, ht.2.le⟩ (by norm_num [mem_Icc])
+  · exact planeVector_mem_closedBox (y := 1 / 4) ⟨ht.1.le, ht.2.le⟩ (by norm_num [mem_Icc])
+
+private theorem obstacleFacePoint_notMem_outer (side : Fin 4) (t : ℝ) :
+    obstacleChannelFacePoint false side t ∉ channelOuter := by
+  fin_cases side <;> norm_num [obstacleChannelFacePoint, channelOuter, channelBox, mem_Ioo,
+    planeVector_zero_coord, planeVector_one_coord]
+
+set_option maxHeartbeats 2200000 in
+-- Two separated smooth cutoffs give the distinct normals on the two boundary components.
+private theorem obstacleChannel_transversal : obstacleChannelBoundaryData.HasTransversalField := by
+  obtain ⟨χ, hχ, hχ₁, hχs, _⟩ :=
+    channelHole_compact.exists_contDiff_eqOn_one channelOuter_open channelHole_subset_outer
+  obtain ⟨r, hr⟩ := obstacleChannel_bounded.closure.subset_closedBall (0 : V)
+  let χout : ContDiffBump (0 : V) :=
+    ⟨max r 0 + 1, max r 0 + 2, by positivity, by linarith⟩
+  let out (x : V) := x - planeVector 4 0
+  let inn (x : V) := (4 : ℝ) • (planeVector 2 0 - x)
+  let X (x : V) := χout x • ((1 - χ x) • out x + χ x • inn x)
+  have hχ' : ContDiff ℝ 1 χ := hχ.of_le (by simp)
+  have ho : ContDiff ℝ 1 out := contDiff_id.sub contDiff_const
+  have hbase : ContDiff ℝ 1 (fun x : V => planeVector 2 0 - x) := contDiff_const.sub contDiff_id
+  have hi : ContDiff ℝ 1 inn := (contDiff_const (c := (4 : ℝ))).smul hbase
+  have hx : ContDiff ℝ 1 X :=
+    χout.contDiff.smul (((contDiff_const.sub hχ').smul ho).add (hχ'.smul hi))
+  refine ⟨X, hx, χout.hasCompactSupport.smul_right, ?_⟩
+  change ∀ᵐ x ∂obstacleChannelArclength, 1 ≤ ⟪X x, obstacleChannelNormal x⟫_ℝ
+  simp only [obstacleChannelArclength, ae_finsetSum_measure_iff]
+  intro inner _ side _
+  apply (ae_map_iff (obstacleChannelFacePoint_continuous inner side).measurable.aemeasurable
+    (measurableSet_le measurable_const
+      (hx.continuous.measurable.inner obstacleChannelNormal_measurable))).mpr
+  filter_upwards [ae_restrict_mem (obstacleChannelFaceInterval_measurable inner side)] with t ht
+  let z := obstacleChannelFacePoint inner side t
+  have hzcl : z ∈ closure obstacleChannelDomain :=
+    (obstacleChannelFacePoint_mem_frontier inner side ht).1
+  have ho₁ : χout z = 1 := χout.one_of_mem_closedBall
+    (Metric.closedBall_subset_closedBall (by linarith [le_max_left r 0]) (hr hzcl))
+  have hχz : χ z = if inner then 1 else 0 := by
+    cases inner
+    · change χ z = 0
+      by_contra hz
+      exact obstacleFacePoint_notMem_outer side t (hχs ((subset_tsupport χ) hz))
+    · exact hχ₁ (obstacleFacePoint_mem_hole side ht)
+  change 1 ≤ ⟪χout z • ((1 - χ z) • out z + χ z • inn z), obstacleChannelNormal z⟫_ℝ
+  rw [ho₁, one_smul, hχz, obstacleChannelNormal_eq_face inner side ht]
+  cases inner <;> fin_cases side <;>
+    norm_num [z, out, inn, obstacleChannelFacePoint, obstacleChannelFaceNormal,
+      EuclideanSpace.inner_single_right, real_inner_smul_left, PiLp.smul_apply, PiLp.sub_apply,
+      planeVector_zero_coord, planeVector_one_coord]
+
+/-- The physical perforated channel has the Sobolev trace family for
+the mixed inflow, wall and natural outlet problem. -/
+def obstacleChannelTraceFamily : obstacleChannelBoundaryData.TraceFamily :=
+  obstacleChannelBoundaryData.traceFamily obstacleChannel_transversal
+    (fun _ _ hp => obstacleChannel_hasSegmentProperty.hasSmoothDensity obstacleChannel_bounded hp)
+    (fun _ _ hp =>
+      obstacleChannel_hasSegmentProperty.hasUniformSmoothDensity obstacleChannel_bounded hp)
 
 end
 end ElmanSilvesterWathen.Chapter10
