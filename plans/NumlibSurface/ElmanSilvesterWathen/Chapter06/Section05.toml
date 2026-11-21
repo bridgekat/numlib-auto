@@ -104,9 +104,9 @@ source = '''
 elman2014finite, (6.67), (6.71)–(6.72), Figures 6.15–6.16
 '''
 desc = '''
-Identify the patch molecules with the matrices of a concrete globally conforming P₁ triangulated grid and Q₁ square grid. Transport the local gradient and pairings to the conforming basis, verify support and boundary elimination, and identify the resulting lexicographic coefficient matrix with its tridiagonal blocks.
+The physical Q₁ convection and streamline diffusion blocks scatter on any fitted rectangular mesh, with exact boundary coefficient elimination. Identify their constant-wind square-grid entries and tridiagonal blocks. Establish the corresponding result for the conforming P₁ triangulated grid.
 '''
-deps = ["diffusionConvectionTensorStencil", "streamlineDiffusionMatrix"]
+deps = ["diffusionConvectionTensorStencil", "rectangularQ1_streamlineDiffusion_free_assembly"]
 
 [[node]]
 id = "q1CriticalStreamlineWeight_div_mesh"

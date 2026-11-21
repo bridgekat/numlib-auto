@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = 'rectangularQ1WindDerivative'
+source = 'elman2014finite, Eqs. (6.67) and (6.71), physical element directional derivative'
+
+[[node]]
+id = 'rectangularQ1Transport'
+source = 'elman2014finite, Eqs. (6.67) and (6.71), local transport block'
+
+[[node]]
+id = 'rectangularQ1CellWindDerivative'
+source = 'elman2014finite, Eq. (6.71), physical cell restriction of the weak directional derivative'
+
+[[node]]
+id = 'rectangularQ1_streamlineDiffusion_assembly'
+source = 'elman2014finite, Eqs. (6.67) and (6.71), conforming Q₁ physical scatter'
+
+[[node]]
+id = 'rectangularQ1_streamlineDiffusion_free_assembly'
+source = 'elman2014finite, Eqs. (6.67) and (6.71)–(6.72), boundary coefficient elimination'
