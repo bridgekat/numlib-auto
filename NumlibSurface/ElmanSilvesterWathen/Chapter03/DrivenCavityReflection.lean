@@ -246,7 +246,10 @@ theorem cavity_pressure_antisymm_classical (lid : CavityLid) {u : V → V} {p : 
   linarith only [h]
 
 
-open SobolevMultiIndex in
+section SobolevReflection
+
+open SobolevMultiIndex
+
 set_option maxHeartbeats 1200000 in
 -- The affine pullback transports both the Sobolev space and its weak differential.
 /-- The centerline reflection acts on physical scalar $H^1$ functions and
@@ -313,6 +316,8 @@ theorem cavityReflection_exists_sobolevPullback (u : SobolevEuclidean 2 1 2 G) :
       rw [cavityReflection_firstBasis, map_neg, hx]
   · exact (hder 1).trans (by simpa only [cavityReflection_secondBasis] using hcoord 1)
 
+
+end SobolevReflection
 
 /-- The physical arclength is invariant under centerline reflection. The
 vertical faces are interchanged, and the two horizontal parametrizations
@@ -385,7 +390,8 @@ theorem cavitySobolevReflection_fn (u : H) :
       fun x => fn u (cavityReflection x) :=
   (Classical.choose_spec (cavityReflection_exists_sobolevPullback u)).1
 
-private theorem cavityReflection_measurePreserving_volume :
+/-- Reflection preserves the volume measure restricted to the physical cavity. -/
+theorem cavityReflection_measurePreserving_volume :
     MeasurePreserving cavityReflection (volume.restrict (G : Set V))
       (volume.restrict (G : Set V)) := by
   have h := cavityReflection.measurePreserving.restrict_preimage
