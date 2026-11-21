@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter10"
+
+[[node]]
+id = 'flowL4Embedding_of_finiteCover'
+source = 'elman2014finite, Eqs. (10.9)–(10.10), physical convection on an open cover'
+
+[[node]]
+id = 'stepL4Embedding'
+source = 'elman2014finite, Example 10.1.3, physical Sobolev embedding on the step'
+
+[[node]]
+id = 'obstacleChannelL4Embedding'
+source = 'elman2014finite, Example 10.1.4, physical Sobolev embedding on the obstacle channel'

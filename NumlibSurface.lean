@@ -451,6 +451,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.AugmentedGradDiv
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.UnsteadyClassicalRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.ObstacleChannelSurface
+import NumlibSurface.ElmanSilvesterWathen.Chapter10.FlowRectangleCoverEmbedding
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.TimeAccuracy
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.ThetaAccuracy
