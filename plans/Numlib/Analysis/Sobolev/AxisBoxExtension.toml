@@ -1,0 +1,26 @@
+[[node]]
+id = 'EuclideanSpace.axisBox'
+source = 'Finite-dimensional coordinate boxes for tensor finite elements'
+
+[[node]]
+id = 'EuclideanSpace.mem_axisBox'
+
+[[node]]
+id = 'EuclideanSpace.closure_axisBox_subset'
+
+[[node]]
+id = 'EuclideanSpace.axisBox_isBounded'
+
+[[node]]
+id = 'isSobolevExtensionDomainAll_axisUnitBox'
+source = 'Extension of brezis2011functional, Chapter 9, Remark 9, coordinate reflections'
+
+[[node]]
+id = 'EuclideanSpace.convex_axisBox'
+
+[[node]]
+id = 'EuclideanSpace.mem_closure_axisBox_iff'
+
+[[node]]
+id = 'EuclideanSpace.isSobolevExtensionDomainAll_axisBox'
+source = 'Affine transport of the unit-box extension'
