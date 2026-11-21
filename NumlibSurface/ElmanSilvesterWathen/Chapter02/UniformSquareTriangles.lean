@@ -3,6 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.UniformSquarePartition
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-! # The conforming triangular refinement of the uniform square grid -/
 
@@ -830,6 +832,78 @@ theorem poissonUniformSquareTriangulation_frontierSubsetEdges {n : ℕ} {h : ℝ
       · exact hj1
       · exact hj1
 
+
+private theorem norm_referenceTriangleVertex_le (a : Fin 3) :
+    ‖referenceTriangleVertex a‖ ≤ (1 : ℝ) := by
+  fin_cases a <;> norm_num [referenceTriangleVertex, EuclideanSpace.norm_eq, Fin.sum_univ_two]
+
+/-- Every triangle has diameter at most twice the square side length. -/
+theorem poissonUniformSquareTriangulation_meshSize_le {n : ℕ} {h : ℝ} (hh : 0 < h) :
+    (poissonUniformSquareTriangulation n hh).meshSize ≤ 2 * h := by
+  let T := poissonUniformSquareTriangulation n hh
+  let E := poissonUniformSquareTriangulationIndex n hh
+  change (sSup (Set.range fun t => Metric.diam (T.K t))) ≤ _
+  refine csSup_le ⟨_, ⟨E ((0, 0), false), rfl⟩⟩ ?_
+  rintro _ ⟨t, rfl⟩
+  obtain ⟨⟨e, b⟩, rfl⟩ := E.surjective t
+  let t := E (e, b)
+  change Metric.diam (T.K t) ≤ _
+  rw [← poissonTriangleSize_eq_diam_K]
+  apply Metric.diam_le_of_forall_dist_le (by positivity : 0 ≤ 2 * h)
+  rintro _ ⟨a, rfl⟩ _ ⟨c, rfl⟩
+  let ℓ : ℝ := if b then -h else h
+  have habs : |ℓ| = h := by cases b <;> simp [ℓ, abs_of_pos hh]
+  have hV (k : Fin 3) :
+      t.val k = ℓ • referenceTriangleVertex k + t.val 0 := by
+    rw [← T.affine_referenceTriangleVertex t k]
+    rw [poissonUniformSquareTriangulation_linearPart]
+  change dist (t.val a) (t.val c) ≤ _
+  rw [hV a, hV c, dist_add_right, dist_eq_norm, ← smul_sub, norm_smul, Real.norm_eq_abs, habs]
+  calc
+    _ ≤ h * (‖referenceTriangleVertex a‖ + ‖referenceTriangleVertex c‖) :=
+      mul_le_mul_of_nonneg_left (norm_sub_le _ _) hh.le
+    _ ≤ _ := by
+      linarith only [mul_le_mul_of_nonneg_left
+        (add_le_add (norm_referenceTriangleVertex_le a) (norm_referenceTriangleVertex_le c)) hh.le]
+
+/-- The fitted square triangular meshes have a common positive angle floor.
+The bound (1/4) is in radians. -/
+theorem poissonUniformSquareTriangulation_minAngle {n : ℕ} {h : ℝ} (hh : 0 < h)
+    (t : (poissonUniformSquareTriangulation n hh).elems) :
+    1 / 4 ≤ poissonTriangleMinAngle
+      (poissonTriangleSimplex (poissonUniformSquareTriangulation n hh) t) := by
+  let T := poissonUniformSquareTriangulation n hh
+  let E := poissonUniformSquareTriangulationIndex n hh
+  let Δ := poissonTriangleSimplex T t
+  let θ := poissonTriangleMinAngle Δ
+  have hθ := poissonTriangleMinAngle_pos Δ
+  have hθ' := poissonTriangleMinAngle_le_pi_div_three Δ
+  have hs : 0 ≤ Real.sin θ := Real.sin_nonneg_of_nonneg_of_le_pi hθ.le (by linarith)
+  have harea : poissonTriangleArea Δ = h ^ 2 / 2 := by
+    have hd := triangleJacobian_area (t.val 0) (t.val 1) (t.val 2) (T.li t)
+    have hj : (triangleJacobian (t.val 0) (t.val 1) (t.val 2)).det = h ^ 2 := by
+      obtain ⟨⟨e, b⟩, rfl⟩ := E.surjective t
+      exact poissonUniformSquareTriangulation_jacobian_det hh e b
+    rw [hj, abs_of_nonneg (sq_nonneg h)] at hd
+    change h ^ 2 = 2 * poissonTriangleArea Δ at hd
+    linarith
+  have hb : poissonTriangleSize Δ ≤ 2 * h := by
+    rw [poissonTriangleSize_eq_diam_K]
+    exact (T.diam_le_meshSize t).trans (poissonUniformSquareTriangulation_meshSize_le hh)
+  have he :
+      h ^ 2 / 2 ≤ (2 * h) ^ 2 / 2 * Real.sin θ := by
+    rw [← harea]
+    exact (proposition_1_14 Δ).2.trans (mul_le_mul_of_nonneg_right
+      (div_le_div_of_nonneg_right (pow_le_pow_left₀ Metric.diam_nonneg hb 2) (by norm_num)) hs)
+  have hsin : 1 / 4 ≤ Real.sin θ := by
+    apply le_of_mul_le_mul_left _ (show 0 < h ^ 2 from by positivity)
+    nlinarith only [he]
+  have hz : (1 / 4 : ℝ) ∈ Icc (-(Real.pi / 2)) (Real.pi / 2) := by
+    constructor <;> linarith [Real.pi_gt_three]
+  have ht : θ ∈ Icc (-(Real.pi / 2)) (Real.pi / 2) := by
+    constructor <;> linarith [Real.pi_pos]
+  exact (Real.strictMonoOn_sin.le_iff_le hz ht).mp
+    ((Real.sin_le (by norm_num : (0 : ℝ) ≤ 1 / 4)).trans hsin)
 
 end
 end ElmanSilvesterWathen.Chapter02

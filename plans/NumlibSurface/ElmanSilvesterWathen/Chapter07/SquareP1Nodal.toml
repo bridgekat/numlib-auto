@@ -1,0 +1,69 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = 'squareP1NodeEquiv'
+source = 'elman2014finite, §1.3.1 and Figure 6.15, physical vertices of the square triangulation'
+
+[[node]]
+id = 'squareP1NodeEquiv_local'
+source = 'elman2014finite, Figure 6.15, triangular vertex slots in square cells'
+
+[[node]]
+id = 'squareP1InteriorEmbedding'
+source = 'elman2014finite, Eq. (1.21) and §7.2.3, free nodes on the square triangulation'
+
+[[node]]
+id = 'range_squareP1InteriorEmbedding'
+source = 'elman2014finite, Eq. (1.21) and §7.2.3, omission of all and only boundary nodes'
+
+[[node]]
+id = 'squareP1NodalMap'
+source = 'elman2014finite, Eq. (1.20), physical interior nodal expansion'
+
+[[node]]
+id = 'squareP1NodalMap_eq_sum'
+source = 'elman2014finite, Eq. (1.20), physical interior nodal expansion'
+
+[[node]]
+id = 'squareP1NodalMap_injective'
+source = 'elman2014finite, Eq. (1.20), uniqueness of the interior nodal coefficients'
+
+[[node]]
+id = 'squareP1NodalMap_mem_zero'
+source = 'elman2014finite, §§1.3.1 and 7.2.3, zero boundary values of the interior hats'
+
+[[node]]
+id = 'squareP1DirichletNodalMap'
+source = 'elman2014finite, Eq. (1.20) and §7.2.3, conforming reconstruction into the Dirichlet space'
+
+[[node]]
+id = 'squareP1DirichletNodalMap_injective'
+source = 'elman2014finite, Eq. (1.20), independence of the free triangular nodal basis'
+
+[[node]]
+id = 'squareP1Scatter_to_cells'
+source = 'elman2014finite, Eq. (1.19) and Figure 6.15, assembly through the square cell corners'
+
+[[node]]
+id = 'squareP1LumpedMass'
+source = 'elman2014finite, §7.2.3, row-summed mass on the free uniform triangular lattice'
+
+[[node]]
+id = 'squareP1LumpedMass_eq'
+source = 'elman2014finite, §7.2.3, exact mesh-area coefficient on the lumped mass diagonal'
+
+[[node]]
+id = 'squareP1Mass'
+source = 'elman2014finite, Eq. (1.114), the fitted consistent free P₁ mass matrix'
+
+[[node]]
+id = 'squareP1Mass_bilinear'
+source = 'elman2014finite, Eq. (1.114), physical volume pairing of the coefficient expansions'
+
+[[node]]
+id = 'squareP1Mass_lower'
+source = 'elman2014finite, Proposition 1.30, uniform lower bound by one quarter of lumped P₁ mass'
+
+[[node]]
+id = 'squareP1DirichletNodalMap_interpolate'
+source = 'elman2014finite, §1.3.1, physical nodal interpolation of homogeneous boundary data'

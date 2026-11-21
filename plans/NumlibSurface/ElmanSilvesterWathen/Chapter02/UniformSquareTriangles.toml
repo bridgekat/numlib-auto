@@ -47,3 +47,11 @@ source = 'elman2014finite, §1.3 and Figure 6.15, affine maps for the two orient
 [[node]]
 id = 'Chapter02.poissonUniformSquareTriangulation_frontierSubsetEdges'
 source = 'elman2014finite, §§1.3 and 6.5, boundary edges of the fitted triangular grid'
+
+[[node]]
+id = 'Chapter02.poissonUniformSquareTriangulation_meshSize_le'
+source = 'elman2014finite, §1.4, uniform element diameters in the square triangulation'
+
+[[node]]
+id = 'Chapter02.poissonUniformSquareTriangulation_minAngle'
+source = 'elman2014finite, Definition 1.15, uniform positive angle floor on the square triangulation'

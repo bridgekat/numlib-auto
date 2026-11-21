@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = 'squareP1TransportMatrix'
+source = 'elman2014finite, Eq. (6.67) and Figure 6.15, unstabilized weak matrix on the fitted square triangles'
+
+[[node]]
+id = 'squareP1TransportMatrix_eq_assemble'
+source = 'elman2014finite, Eq. (6.67) and Figure 6.15, assembly of the two actual triangle blocks per square'
+
+[[node]]
+id = 'squareP1TransportMatrix_eq_molecule'
+source = 'elman2014finite, Figure 6.15, exact unstabilized fitted P₁ stencil after boundary deletion'

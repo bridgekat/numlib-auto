@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'squareCellAssemble_entry'
+source = 'elman2014finite, Eq. (1.19) and Figures 6.15–6.16, square cell scatter by corner'
+
+[[node]]
+id = 'squareCellOffset'
+source = 'elman2014finite, Figures 6.15–6.16, relative displacement of the test and trial nodes'
+
+[[node]]
+id = 'squareCellOffsetCoefficient'
+source = 'elman2014finite, Figures 6.15–6.16, summation of local contributions at each displacement'
+
+[[node]]
+id = 'squareCellAssemble_offsets'
+source = 'elman2014finite, Figures 6.15–6.16, conversion from element blocks to the nine-point stencil'
+
+[[node]]
+id = 'squareAxisCellOffset'
+source = 'elman2014finite, Figures 6.15–6.16, one coordinate of the relative corner displacement'
