@@ -310,6 +310,21 @@ def interiorEmbedding : (Fin n × Fin n) ↪ M.mesh.Vertex where
     exact Prod.ext (Fin.ext (by simpa [interiorCell] using he.1.symm))
       (Fin.ext (by simpa [interiorCell] using he.2.symm))
 
+/-- Each free square vertex has the corresponding positive grid coordinates. -/
+theorem interiorEmbedding_val (i : Fin n × Fin n) :
+    (M.interiorEmbedding i).val = WithLp.toLp 2
+      ![(((i.1 : ℕ) : ℝ) + 1) * h, (((i.2 : ℕ) : ℝ) + 1) * h] :=
+  M.interiorNode_val i
+
+/-- A cell corner represents a free coefficient exactly when its two grid
+indices agree with the corresponding interior vertex. -/
+theorem interiorEmbedding_eq_corner_iff (i : Fin n × Fin n)
+    (e : Fin (n + 1) × Fin (n + 1)) (j : Fin 4) :
+    M.interiorEmbedding i = poissonQ1MassNode M.mesh e j ↔
+      (e.1 : ℕ) + ((poissonSquareCorner j).1 : ℕ) = (i.1 : ℕ) + 1 ∧
+      (e.2 : ℕ) + ((poissonSquareCorner j).2 : ℕ) = (i.2 : ℕ) + 1 :=
+  M.interior_eq_corner_iff i e j
+
 /-- Exactly the vertices strictly inside the physical square survive the
 homogeneous Dirichlet deletion. -/
 theorem range_interiorEmbedding :
@@ -493,7 +508,8 @@ variable {n : ℕ} {h : ℝ} {hh : 0 < h} (M : PoissonUniformSquareMesh n hh)
 attribute [local instance] PoissonRectangleQ1Mesh.vertexFintype
 
 open Classical in
-private theorem interiorNodalBasis_has_zero_boundary_rep (i : Fin n × Fin n) :
+/-- Each free nodal basis function has a continuous representative with zero boundary values. -/
+theorem interiorNodalBasis_has_zero_boundary_rep (i : Fin n × Fin n) :
     let D := poissonUniformSquareDomain n h
     let u := (poissonQ1MassBasis M.mesh (M.interiorEmbedding i) : SobolevEuclidean 2 1 2 D)
     ∃ v : V → ℝ, ContinuousOn v (closure (D : Set V)) ∧

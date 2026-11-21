@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'poissonDyadicSquareCellParent'
+source = 'elman2014finite, §2.5.2, physical parent of a dyadic child cell'
+
+[[node]]
+id = 'poissonUniformSquareDomain_dyadic'
+source = 'elman2014finite, §2.5.2, common domain of neighboring square-grid levels'
+
+[[node]]
+id = 'poissonUniformSquareCell_dyadic_subset'
+source = 'elman2014finite, §2.5.2, containment of a fine physical cell in its coarse parent'
+
+[[node]]
+id = 'poissonRectangle_interpolate_interpolate'
+source = 'elman2014finite, §§1.3.2 and 2.5.2, exact rectangular interpolation of a bilinear polynomial'
+
+[[node]]
+id = 'poissonDyadicSquare_glued_eqOn'
+source = 'elman2014finite, §2.5.2, fine interpolation of the coarse continuous piecewise bilinear function'
+
+[[node]]
+id = 'poissonDyadicSquare_q1Interp'
+source = 'elman2014finite, §2.5.2, equality of the coarse and fine physical Sobolev interpolants'
+
+[[node]]
+id = 'poissonDyadicAxisInterpolation_eq'
+source = 'elman2014finite, §2.5.2, interval prolongation as evaluation of the two parent hats'
