@@ -1,0 +1,41 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "navierStokesImplicitDiffusionBlock"
+source = 'elman2014finite, after (9.81), implicit diffusion block'
+
+[[node]]
+id = "navierStokesExplicitConvectionLoad"
+source = 'elman2014finite, after (9.81), explicit convection and old mass'
+
+[[node]]
+id = "navierStokesImplicitDiffusionFactorization"
+source = 'elman2014finite, after (9.81), exact product of split factors'
+
+[[node]]
+id = "navierStokesFractionalStep_implicitDiffusion"
+source = 'elman2014finite, after (9.81), pressure solve and momentum defect'
+
+[[node]]
+id = "navierStokesFractionalStep_velocity_error_le"
+source = 'elman2014finite, after (9.81), one-step velocity defect'
+
+[[node]]
+id = "navierStokesFractionalStep_pressure_le"
+source = 'elman2014finite, after (9.81), bounded split pressure'
+
+[[node]]
+id = "navierStokesFractionalStep_fixedGrid_quadratic"
+source = 'elman2014finite, after (9.81), fixed-grid local splitting order'
+
+[[node]]
+id = "navierStokesFractionalStep_continuumBoundaryAndGlobalTimeError"
+kind = "theorem"
+source = 'elman2014finite, after (9.81), pressure boundary conditions and time accuracy'
+desc = '''
+The pressure gauge, exact split momentum defect, and fixed-grid
+quadratic one-step velocity discrepancy are proved for compatible
+discrete divergence data. Connect the algebraic correction to the
+physical pressure boundary condition and extend the error estimate
+over a time interval with uniform stability and regularity hypotheses.
+'''

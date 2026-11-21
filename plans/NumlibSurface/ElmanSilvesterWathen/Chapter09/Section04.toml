@@ -122,10 +122,3 @@ kind = 'theorem'
 desc = '''For the physical stable mixed discretization and the pressure gauge, establish the mesh- and Reynolds-uniform spectral bounds cited for the augmented preconditioner with the scaled pressure mass target. Verify the stability, augmentation, and velocity-solver hypotheses. The exact inverse identity alone does not give those bounds.'''
 source = 'elman2014finite, discussion of Benzi–Olshanskii after (9.80)'
 deps = ['augmentedNavierStokesSchurComplement_inv', 'augmentedNavierStokesInverseMassModel']
-
-[[node]]
-id = 'navierStokesFractionalStep_implicitDiffusion'
-kind = 'theorem'
-desc = '''Link the factorization and mass projection to the first-order scheme using F=Qᵥ/k+νA and the correct explicit convection load and pressure boundary conditions. Establish the splitting error in the intended discretization class.'''
-source = 'elman2014finite, after (9.81)'
-deps = ['navierStokesTimeStepBlockFactorization_mul', 'navierStokesFractionalStepVelocity_eq_projection']
