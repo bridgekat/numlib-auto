@@ -33,6 +33,7 @@ import Numlib.Analysis.Calculus.HermiteGenocchi
 import Numlib.Analysis.Calculus.HermiteInterpolation
 import Numlib.Analysis.Calculus.HolderSpace
 import Numlib.Analysis.Calculus.IntegrationByPartsOffSegments
+import Numlib.Analysis.Calculus.IntegrationByPartsOffAffineSubspaces
 import Numlib.Analysis.Calculus.IteratedDeriv.Analytic
 import Numlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Numlib.Analysis.Calculus.IteratedFDeriv
@@ -328,6 +329,7 @@ import Numlib.Analysis.PDE.Transport
 import Numlib.Analysis.PDE.Wave
 import Numlib.Analysis.Sobolev.Affine
 import Numlib.Analysis.Sobolev.AxisBoxExtension
+import Numlib.Analysis.Sobolev.AffineCellPartition
 import Numlib.Analysis.Sobolev.TetrahedronExtension
 import Numlib.Analysis.Sobolev.PolynomialInverse
 import Numlib.Analysis.Sobolev.Boundary.ChartGraph

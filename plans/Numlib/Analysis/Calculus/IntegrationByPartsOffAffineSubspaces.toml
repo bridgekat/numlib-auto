@@ -1,0 +1,7 @@
+[[node]]
+id = 'integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable_off_affineSubspaces'
+source = 'Linewise integration by parts through a finite union of proper affine subspaces'
+
+[[node]]
+id = 'integral_fderiv_smul_eq_neg_smul_fderiv_of_integrable_off_affineSubspaces'
+source = 'Integration by parts in the weak derivative test on affine cell partitions'

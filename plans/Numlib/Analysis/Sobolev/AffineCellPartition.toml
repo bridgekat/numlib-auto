@@ -1,0 +1,33 @@
+[[node]]
+id = 'AffineCellPartition'
+source = 'Finite open-cell partition with negligible affine skeleton'
+
+[[node]]
+id = 'AffineCellPartition.mem_cell_of_off_faces'
+
+[[node]]
+id = 'AffineCellPartition.volume_restrict_eq_sum'
+
+[[node]]
+id = 'AffineCellPartition.Compatible'
+
+[[node]]
+id = 'AffineCellPartition.glue'
+
+[[node]]
+id = 'AffineCellPartition.glue_eqOn'
+
+[[node]]
+id = 'AffineCellPartition.continuousOn_glue'
+
+[[node]]
+id = 'AffineCellPartition.pieceFDeriv'
+
+[[node]]
+id = 'AffineCellPartition.pieceFDeriv_of_mem'
+
+[[node]]
+id = 'AffineCellPartition.hasWeakFDerivOn_of_piecewise'
+
+[[node]]
+id = 'AffineCellPartition.memSobolev_glue'
