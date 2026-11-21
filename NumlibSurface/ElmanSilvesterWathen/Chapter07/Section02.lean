@@ -274,27 +274,32 @@ theorem splittingEigenvalueTransform_inverse {F : Matrix ι ι 𝕜} (s : Statio
     ring
   rw [he]
 
-/-- If the spectral radius is a positive real eigenvalue, it corresponds under
-(7.25) to the least real eigenvalue of the scaled pencil, provided the latter
-is nonnegative. -/
-theorem splittingRadius_eq_of_leastPencilEigenvalue {F : Matrix ι ι ℝ}
-    (s : Stationary.Splitting F) {h μ : ℝ} (hh : h ≠ 0) (hμ : 0 ≤ μ)
-    (hmin : IsLeast (pencilSpectrum F (h ^ 2 • s.n)) μ)
+private theorem splittingRadius_transform_mem_pencilSpectrum {F : Matrix ι ι ℝ}
+    (s : Stationary.Splitting F) {h : ℝ} (hh : h ≠ 0)
     (hρ : 0 < s.iterationOperator.complexSpectralRadius.toReal)
     (hρmem : s.iterationOperator.complexSpectralRadius.toReal ∈ spectrum ℝ s.iterationOperator) :
+    let ρ := s.iterationOperator.complexSpectralRadius.toReal
+    (1 - ρ) / (ρ * h ^ 2) ∈ pencilSpectrum F (h ^ 2 • s.n) := by
+  rw [← pencilSpectrum_one, mem_pencilSpectrum_iff_exists] at hρmem
+  obtain ⟨u, hu⟩ := hρmem
+  exact (mem_pencilSpectrum_iff_exists ..).mpr
+    ⟨u, (splittingEigenvalueTransform s hh hρ.ne' u).mp hu⟩
+
+private theorem splittingRadius_eq_of_pencilEigenvalue_le {F : Matrix ι ι ℝ}
+    (s : Stationary.Splitting F) {h μ : ℝ} (hh : h ≠ 0) (hμ : 0 ≤ μ)
+    (hmem : μ ∈ pencilSpectrum F (h ^ 2 • s.n))
+    (hρ : 0 < s.iterationOperator.complexSpectralRadius.toReal)
+    (hle : let ρ := s.iterationOperator.complexSpectralRadius.toReal
+      μ ≤ (1 - ρ) / (ρ * h ^ 2)) :
     s.iterationOperator.complexSpectralRadius.toReal = (1 + μ * h ^ 2)⁻¹ := by
   let T := s.iterationOperator
   let ρ := T.complexSpectralRadius.toReal
   have hd : 0 < 1 + μ * h ^ 2 := by positivity
-  rw [← pencilSpectrum_one, mem_pencilSpectrum_iff_exists] at hρmem
-  obtain ⟨u, hu⟩ := hρmem
-  have hμρ : (1 - ρ) / (ρ * h ^ 2) ∈ pencilSpectrum F (h ^ 2 • s.n) :=
-    (mem_pencilSpectrum_iff_exists ..).mpr ⟨u, (splittingEigenvalueTransform s hh hρ.ne' u).mp hu⟩
   have hupper : ρ ≤ (1 + μ * h ^ 2)⁻¹ := by
-    have hm := (le_div_iff₀ (mul_pos hρ (sq_pos_of_ne_zero hh))).mp (hmin.2 hμρ)
+    have hm := (le_div_iff₀ (mul_pos hρ (sq_pos_of_ne_zero hh))).mp hle
     rw [← one_div, le_div_iff₀ hd]
     nlinarith only [hm]
-  obtain ⟨v, hv⟩ := (mem_pencilSpectrum_iff_exists ..).mp hmin.1
+  obtain ⟨v, hv⟩ := (mem_pencilSpectrum_iff_exists ..).mp hmem
   have hs := (splittingEigenvalueTransform_inverse s hh hd.ne' v).mp hv
   have hsR : (1 + μ * h ^ 2)⁻¹ ∈ spectrum ℝ T := by
     rw [← pencilSpectrum_one, mem_pencilSpectrum_iff_exists]
@@ -306,6 +311,34 @@ theorem splittingRadius_eq_of_leastPencilEigenvalue {F : Matrix ι ι ℝ}
     simpa only [ENNReal.coe_toReal, coe_nnnorm, Complex.norm_real,
       Real.norm_of_nonneg (inv_pos.mpr hd).le] using hb
   exact le_antisymm hupper hlower
+
+/-- If the spectral radius is a positive real eigenvalue, it corresponds under
+(7.25) to the least real eigenvalue of the scaled pencil, provided the latter
+is nonnegative. -/
+theorem splittingRadius_eq_of_leastPencilEigenvalue {F : Matrix ι ι ℝ}
+    (s : Stationary.Splitting F) {h μ : ℝ} (hh : h ≠ 0) (hμ : 0 ≤ μ)
+    (hmin : IsLeast (pencilSpectrum F (h ^ 2 • s.n)) μ)
+    (hρ : 0 < s.iterationOperator.complexSpectralRadius.toReal)
+    (hρmem : s.iterationOperator.complexSpectralRadius.toReal ∈ spectrum ℝ s.iterationOperator) :
+    s.iterationOperator.complexSpectralRadius.toReal = (1 + μ * h ^ 2)⁻¹ := by
+  exact splittingRadius_eq_of_pencilEigenvalue_le s hh hμ hmin.1 hρ
+    (hmin.2 (splittingRadius_transform_mem_pencilSpectrum s hh hρ hρmem))
+
+/-- For a convergent splitting with positive real spectral radius, the
+largest iteration eigenvalue corresponds to the least positive real
+eigenvalue of the mesh-scaled pencil. -/
+theorem splittingRadius_eq_of_leastPositivePencilEigenvalue {F : Matrix ι ι ℝ}
+    (s : Stationary.Splitting F) {h μ : ℝ} (hh : h ≠ 0)
+    (hmin : IsLeast {p : ℝ | 0 < p ∧ p ∈ pencilSpectrum F (h ^ 2 • s.n)} μ)
+    (hρ : 0 < s.iterationOperator.complexSpectralRadius.toReal)
+    (hρlt : s.iterationOperator.complexSpectralRadius.toReal < 1)
+    (hρmem : s.iterationOperator.complexSpectralRadius.toReal ∈ spectrum ℝ s.iterationOperator) :
+    s.iterationOperator.complexSpectralRadius.toReal = (1 + μ * h ^ 2)⁻¹ := by
+  have hpos : 0 < (1 - s.iterationOperator.complexSpectralRadius.toReal) /
+      (s.iterationOperator.complexSpectralRadius.toReal * h ^ 2) :=
+    div_pos (sub_pos.mpr hρlt) (mul_pos hρ (sq_pos_of_ne_zero hh))
+  exact splittingRadius_eq_of_pencilEigenvalue_le s hh hmin.1.1.le hmin.1.2 hρ
+    (hmin.2 ⟨hpos, splittingRadius_transform_mem_pencilSpectrum s hh hρ hρmem⟩)
 
 /-- The weighted $L^2$ pairing in (7.27)–(7.28) of [elman2014finite], viewed on $H^1$. -/
 noncomputable def weakMultiplicationPairing {n : ℕ}
@@ -337,6 +370,27 @@ def IsWeakConvectionDiffusionEigenpair {n : ℕ} {Ω : Opens (EuclideanSpace ℝ
     (μ : ℝ) (u : V) : Prop :=
   u ≠ 0 ∧ ∀ v : V, a u v = μ * weakMultiplicationPairing Ω r u v
 
+private theorem splittingRadius_asymptotic_of_eventually_eq {h μ ρ : ℕ → ℝ} {μ₀ : ℝ}
+    (hμ₀ : 0 < μ₀)
+    (hmesh : Filter.Tendsto h Filter.atTop (𝓝 0)) (hh : ∀ᶠ j in Filter.atTop, h j ≠ 0)
+    (hμ : Filter.Tendsto μ Filter.atTop (𝓝 μ₀))
+    (hρ : ∀ᶠ j in Filter.atTop, ρ j = (1 + μ j * h j ^ 2)⁻¹) :
+    (fun j => ρ j - (1 - μ₀ * h j ^ 2)) =o[Filter.atTop] fun j => h j ^ 2 := by
+  have hμpos : ∀ᶠ j in Filter.atTop, 0 < μ j := hμ.eventually (lt_mem_nhds hμ₀)
+  have hden : Filter.Tendsto (fun j => 1 + μ j * h j ^ 2) Filter.atTop (𝓝 1) := by
+    simpa using tendsto_const_nhds.add (hμ.mul (hmesh.pow 2))
+  have hlim : Filter.Tendsto (fun j => μ₀ - μ j / (1 + μ j * h j ^ 2))
+      Filter.atTop (𝓝 0) := by
+    have hc : Filter.Tendsto (fun _ : ℕ => μ₀) Filter.atTop (𝓝 μ₀) := tendsto_const_nhds
+    simpa using hc.sub (hμ.div hden one_ne_zero)
+  apply Asymptotics.isLittleO_of_tendsto' (hh.mono fun j hj hz => (pow_ne_zero 2 hj hz).elim)
+  refine hlim.congr' ?_
+  filter_upwards [hρ, hh, hμpos] with j hρj hj hμj
+  rw [hρj]
+  have hd : 1 + μ j * h j ^ 2 ≠ 0 := (show 0 < 1 + μ j * h j ^ 2 by positivity).ne'
+  field_simp
+  ring
+
 /-- **Theorem 7.5** of [elman2014finite]. Suppose the least real eigenvalue of the
 mesh-scaled pencil converges to the positive value $\mu_0$ in (7.29), and the stationary
 spectral radius is eventually a positive real eigenvalue. Then (7.30) holds along the
@@ -359,20 +413,27 @@ theorem theorem_7_5 {ind : ℕ → Type*} [∀ j, Fintype (ind j)] [∀ j, Decid
   have hρ : ∀ᶠ j in Filter.atTop, ρ j = (1 + μ j * h j ^ 2)⁻¹ := by
     filter_upwards [hh, hμpos, hleast, hmax] with j hj hjμ hle hmaxj
     exact splittingRadius_eq_of_leastPencilEigenvalue (s j) hj hjμ.le hle hmaxj.1 hmaxj.2
-  have hden : Filter.Tendsto (fun j => 1 + μ j * h j ^ 2) Filter.atTop (𝓝 1) := by
-    simpa using tendsto_const_nhds.add (hμ.mul (hmesh.pow 2))
-  have hlim : Filter.Tendsto (fun j => μ₀ - μ j / (1 + μ j * h j ^ 2))
-      Filter.atTop (𝓝 0) := by
-    have hc : Filter.Tendsto (fun _ : ℕ => μ₀) Filter.atTop (𝓝 μ₀) := tendsto_const_nhds
-    simpa using hc.sub (hμ.div hden one_ne_zero)
-  apply Asymptotics.isLittleO_of_tendsto' (hh.mono fun j hj hz => (pow_ne_zero 2 hj hz).elim)
-  refine hlim.congr' ?_
-  filter_upwards [hρ, hh, hμpos] with j hρj hj hμj
-  change μ₀ - μ j / (1 + μ j * h j ^ 2) = (ρ j - (1 - μ₀ * h j ^ 2)) / h j ^ 2
-  rw [hρj]
-  have hd : 1 + μ j * h j ^ 2 ≠ 0 := (show 0 < 1 + μ j * h j ^ 2 by positivity).ne'
-  field_simp
-  ring
+  exact splittingRadius_asymptotic_of_eventually_eq hμ₀ hmesh hh hμ hρ
+
+/-- **Theorem 7.5** of [elman2014finite] for the least positive real pencil
+eigenvalue, which is the branch arising from a convergent line splitting. -/
+theorem theorem_7_5_leastPositive {ind : ℕ → Type*} [∀ j, Fintype (ind j)]
+    [∀ j, DecidableEq (ind j)] {F : ∀ j, Matrix (ind j) (ind j) ℝ}
+    (s : ∀ j, Stationary.Splitting (F j))
+    {h μ : ℕ → ℝ} {μ₀ : ℝ} (hμ₀ : 0 < μ₀)
+    (hmesh : Filter.Tendsto h Filter.atTop (𝓝 0)) (hh : ∀ᶠ j in Filter.atTop, h j ≠ 0)
+    (hμ : Filter.Tendsto μ Filter.atTop (𝓝 μ₀))
+    (hleast : ∀ᶠ j in Filter.atTop,
+      IsLeast {p : ℝ | 0 < p ∧ p ∈ pencilSpectrum (F j) (h j ^ 2 • (s j).n)} (μ j))
+    (hmax : ∀ᶠ j in Filter.atTop,
+      let T := (s j).iterationOperator
+      let ρ := T.complexSpectralRadius.toReal
+      0 < ρ ∧ ρ < 1 ∧ ρ ∈ spectrum ℝ T) :
+    (fun j => (s j).iterationOperator.complexSpectralRadius.toReal - (1 - μ₀ * h j ^ 2))
+      =o[Filter.atTop] fun j => h j ^ 2 := by
+  apply splittingRadius_asymptotic_of_eventually_eq hμ₀ hmesh hh hμ
+  filter_upwards [hh, hleast, hmax] with j hj hm hρ
+  exact splittingRadius_eq_of_leastPositivePencilEigenvalue (s j) hj hm hρ.1 hρ.2.1 hρ.2.2
 
 section DirectionalSweeps
 
