@@ -78,7 +78,8 @@ id = "coarseFineInverseDifference_meshInstantiation"
 kind = "theorem"
 source = 'elman2014finite, §7.3.4, geometric mass and regularity hypotheses'
 desc = """
-Instantiate GalerkinCoarseInverse on nested quasi-uniform planar meshes with the physical transfer. Derive the fine mass lower bound proportional to h² from the local basis and geometry. Establish the continuous regularity and load-to-coefficient estimates under the representative outflow conditions.
+For nested quasi-uniform rectangular meshes the actual free-nodal mass bound, physical volume load, and inverse bound follow from the verified local basis and geometry. Use the common continuous weak problem with the physical transfer and prove its Hessian regularity under the representative outflow conditions. Derive the rate for the physical discretization from its fine and coarse Galerkin error bounds.
 """
-deps = ["coarseFineInverseDifference_bound", "coarseFineInverseDifference_gradientRate",
+deps = ["coarseFineInverseDifference_rectangular", "coarseFineInverseDifference_rectangular_volume_load",
+  "coarseFineInverseDifference_gradientRate",
   "coarseFineInverseDifference_convectionDominated", "_root_.ElmanSilvesterWathen.Chapter06.theorem_6_4_rectangularQ1"]

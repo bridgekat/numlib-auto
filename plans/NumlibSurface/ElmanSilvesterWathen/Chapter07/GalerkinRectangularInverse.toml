@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "coarseFineInverseDifference_rectangular_mass"
+source = 'elman2014finite, Proposition 1.30 and §7.3.4, actual free-nodal mass bound'
+
+[[node]]
+id = "coarseFineInverseDifference_rectangular_volume_load"
+source = 'elman2014finite, Lemma 2.8 and §7.3.4, physical representation of discrete loads'
+
+[[node]]
+id = "coarseFineInverseDifference_rectangular"
+source = 'elman2014finite, §7.3.4, inverse bound on the free rectangular nodal block'
