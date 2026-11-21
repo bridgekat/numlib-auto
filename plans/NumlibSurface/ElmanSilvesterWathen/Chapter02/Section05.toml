@@ -161,10 +161,11 @@ source = 'elman2014finite, §2.5.1, (2.58) and text following Lemma 2.13'
 id = 'poissonGalerkinGradientEstimate_threeDimensional'
 kind = 'theorem'
 desc = '''
-Prove the first-order global homogeneous Galerkin gradient estimate on conforming
-tetrahedral or brick hierarchies of the intended shape-regularity class. Establish
-the concrete nested-space inclusion, trace conformity, and cubic lower mass bound
-for the physical bases to instantiate (2.58).
+BrickConformingSpace verifies the nested conforming spaces and exact weak
+mass on uniform cubic Q₁ grids. Prove the first-order global homogeneous
+Galerkin gradient estimate on the intended shape-regular tetrahedral or
+brick hierarchies, with the corresponding trace conformity and mass bounds
+needed to instantiate (2.58).
 '''
 deps = ["poissonApproximationProperty_threeDimensional"]
 source = 'elman2014finite, §2.5.1, geometric prerequisites of (2.58)'

@@ -1,0 +1,89 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'poissonUniformBrickDomain'
+source = 'elman2014finite, §1.3.4, uniform cubic open domain'
+
+[[node]]
+id = 'poissonBrickQ1NodalHat_continuous'
+source = 'elman2014finite, §1.3.4, continuity across brick faces'
+
+[[node]]
+id = 'poissonBrickQ1NodalHat_exists_mem_zero'
+source = 'elman2014finite, §1.3.4, homogeneous Sobolev membership'
+
+[[node]]
+id = 'poissonBrickQ1NodalHat_at_vertex'
+source = 'elman2014finite, §1.3.4, global free nodal values'
+
+[[node]]
+id = 'poissonBrickQ1BasisVector'
+source = 'elman2014finite, §1.3.4, homogeneous Sobolev hat'
+
+[[node]]
+id = 'poissonBrickQ1BasisVector_ae_eq'
+source = 'elman2014finite, §1.3.4, physical representative of the Sobolev hat'
+
+[[node]]
+id = 'poissonBrickQ1BasisVector_linearIndependent'
+source = 'elman2014finite, §1.3.4, independence of the free trilinear hats'
+
+[[node]]
+id = 'poissonBrickQ1NodalSpace'
+source = 'elman2014finite, §1.3.4, conforming uniform cubic trilinear space'
+
+[[node]]
+id = 'poissonBrickQ1NodalBasis'
+source = 'elman2014finite, §1.3.4, conforming basis of the uniform cubic space'
+
+[[node]]
+id = 'poissonUniformBrickDomain_volume'
+source = 'elman2014finite, §1.4.2, physical volume decomposition into cubic cells'
+
+[[node]]
+id = 'poissonBrickQ1NodalHat_refine'
+source = 'elman2014finite, §2.5.2, trilinear physical refinement identity'
+
+[[node]]
+id = 'poissonUniformBrickDomain_refine'
+source = 'elman2014finite, §2.5.2, physical domain under dyadic cubic refinement'
+
+[[node]]
+id = 'poissonBrickQ1RefineDomain'
+source = 'elman2014finite, §2.5.2, domain identification under dyadic refinement'
+
+[[node]]
+id = 'poissonBrickQ1RefineDomain_fn'
+source = 'elman2014finite, §2.5.2, physical representatives under the domain identification'
+
+[[node]]
+id = 'poissonBrickQ1BasisVector_refine'
+source = 'elman2014finite, §2.5.2, exact refined Sobolev basis combination'
+
+[[node]]
+id = 'poissonBrickQ1NodalSpace_le_refine'
+source = 'elman2014finite, §2.5.2, conforming inclusion under cubic refinement'
+
+[[node]]
+id = 'poissonBrickWeakMass'
+source = 'elman2014finite, (1.117), uniform cubic Sobolev mass matrix'
+
+[[node]]
+id = 'poissonBrickWeakMass_eq'
+source = 'elman2014finite, (1.117), exact physical cubic Galerkin mass'
+
+[[node]]
+id = 'poissonBrickWeakStiffness'
+source = 'elman2014finite, Problem 1.38, actual weak Dirichlet matrix'
+
+[[node]]
+id = 'poissonBrickWeakStiffness_eq'
+source = 'elman2014finite, Problem 1.38, cubic weak stiffness equals physical element assembly'
+
+[[node]]
+id = 'poissonBrickWeakStiffness_eq_stencil'
+source = 'elman2014finite, Problems 1.38 and 1.39, actual cubic Dirichlet stencil'
+
+[[node]]
+id = 'poissonBrickWeakLoad_eq'
+source = 'elman2014finite, Problem 1.38, exact physical cubic load for square-integrable sources'
