@@ -21,19 +21,6 @@ id = 'exists_poissonMixedLogCutoff_energy_bound'
 source = 'elman2014finite, Lemma 1.2, correction of the mixed constant'
 
 [[node]]
-id = 'mixedEnclosingSquareBoundCounterexample'
-kind = 'theorem'
-desc = '''
-Take the open unit disk Ω in R², contained in the square of side L = 2, with its smooth-domain trace. Fix z = e₁ on the unit circle. For t ≥ 1 let Γ_D = frontier Ω ∩ ball(z, exp(−t)). The disk's surface measure has full support on the circle, so Γ_D has positive arclength and the natural complement has positive arclength near −z.
-
-Use the translated smooth logarithmic cutoff v_t(x) = θ(1 + log(‖x−z‖²)/(2t)) off z and zero at z, with θ = Real.smoothTransition. It is identically zero on the closed ball of radius exp(−t), identically one when ‖x−z‖ ≥ 1, and smooth at z by local constancy. Take the H¹ representative and use traceL_ae_eq to prove that the restricted essential trace is zero. On the fixed open ball of radius 1/4 centered at −z/2, contained in Ω, the function is one. Its positive volume supplies a lower bound for ‖v_t‖²_L² independent of t.
-
-Bound the ambient derivative by K/(t‖x−z‖), with K a uniform bound on |θ′|, and use its vanishing outside the larger annulus exp(−2t) < ‖x−z‖ < 2. The resulting planar ambient energy bound C/t is exists_poissonMixedLogCutoff_energy_bound. Use translation invariance of volume and transfer the classical partials to the weak partials to obtain ‖∇v_t‖² ≤ C/t on the disk. Choose t large enough that 4‖∇v_t‖² is below the fixed lower bound for ‖v_t‖²_L². Both boundary parts remain of positive measure, so this disproves the printed L bound on a smooth domain.
-'''
-source = 'elman2014finite, Lemma 1.2, correction of the mixed constant'
-deps = ['exists_poissonMixedLogCutoff_energy_bound']
-
-[[node]]
 id = 'weakPoisson_existsUnique'
 source = 'elman2014finite, §1.5 before (1.56)'
 

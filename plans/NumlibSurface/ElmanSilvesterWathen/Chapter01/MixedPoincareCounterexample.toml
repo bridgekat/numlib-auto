@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'mixedCounterexampleDisk'
+source = 'elman2014finite, Lemma 1.2, smooth fixed domain for the mixed constant'
+
+[[node]]
+id = 'mixedCounterexampleDisk_subset_squareDomain'
+source = 'elman2014finite, Lemma 1.2, enclosure by the square of side two'
+
+[[node]]
+id = 'mixedCounterexampleDiskBoundary'
+source = 'elman2014finite, Lemma 1.2, physical arclength of the smooth unit disk'
+
+[[node]]
+id = 'mixedCounterexampleDiskTrace'
+source = 'elman2014finite, Lemma 1.2, actual trace on the smooth disk'
+
+[[node]]
+id = 'mixedEnclosingSquareBoundCounterexample'
+source = 'elman2014finite, Lemma 1.2, counterexample to a uniform enclosing-square constant'

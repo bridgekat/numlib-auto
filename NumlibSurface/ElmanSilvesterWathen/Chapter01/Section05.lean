@@ -58,8 +58,9 @@ discrete essential traces agree and the gradient controls the homogeneous norm.
 ## Deviations from the source
 
 * **Lemma 1.2 and Proposition 1.6** (correction). In the mixed case the constant depends
-  on the domain and the essential boundary part. The enclosing-square bound applies
-  in the full Dirichlet estimate for an axis-aligned square.
+  on the domain and the essential boundary part. `MixedPoincareCounterexample` proves
+  failure of a uniform bound on the smooth unit disk. The enclosing-square bound
+  applies in the full Dirichlet estimate for an axis-aligned square.
 * **Definition 1.9** (reading). The regularity bound uses the homogeneous boundary
   problem because its right-hand side depends only on the interior source.
 * **Theorem 1.10 and Proposition 1.16** (reading). Nodal values use a
@@ -75,10 +76,9 @@ discrete essential traces agree and the gradient controls the homogeneous norm.
 
 ## Not formalized
 
-* Trace and compact inclusion for general bounded Lipschitz domains, the formal
-  counterexample to the printed mixed-boundary constant, geometric verification
-  for essential partitions that cut mesh edges, and a posteriori estimates
-  are pending.
+* Trace and compact inclusion for general bounded Lipschitz domains, geometric
+  verification for essential partitions that cut mesh edges, and a posteriori
+  estimates are pending.
 * Constructing the refinement and boundary certificates for general families
   of rectangular tilings is pending. The assembly applies to edge-to-edge Q₁
   rectangles. Hanging-node constraints and Q₂ and general bilinear-mapped
