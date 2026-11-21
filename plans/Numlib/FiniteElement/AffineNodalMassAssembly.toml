@@ -1,0 +1,3 @@
+[[node]]
+id = 'AffineNodalAssembly.squaredIntegral_bounds'
+source = 'Assemble local nodal mass bounds using the incident-cell volumes'

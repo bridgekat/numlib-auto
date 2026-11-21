@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'SpatialMeshScale'
+source = 'elman2014finite, §1.6, a common inscribed diameter fraction and mesh diameter bound'
+
+[[node]]
+id = 'SpatialMassBounds'
+source = 'elman2014finite, §1.6, (1.117), cubic mass norm equivalence'
+
+[[node]]
+id = 'quasiUniformMassBounds_spatial'
+source = 'elman2014finite, §1.6, (1.117), conforming tetrahedral and brick nodal spaces'

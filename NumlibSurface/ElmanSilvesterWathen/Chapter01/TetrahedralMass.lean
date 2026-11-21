@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.FiniteElement.NodalMass
 import Numlib.FiniteElement.SpatialNodalMass
-import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.ConformingNodalMassMatrix
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TetrahedralNodalSpaces
 
 /-!
@@ -144,64 +144,34 @@ private theorem tetraGlobalNodalMassBounds {J : Type*} [Fintype J]
     rw [hRep i]
     exact (hMass (M.linear i) (M.origin i) (fun j => coeff (P i j))).2
 
-
 variable {Ω : Opens V} {I : Type u} (M : PoissonTetrahedralMesh Ω I)
 
-local notation "H" => SobolevEuclidean 3 1 2 Ω
-local notation "H₀" => SobolevEuclideanZero 3 1 2 Ω
 local notation "N₁" => M.freeNodes SimplexLagrange.p1Node
 local notation "N₂" => M.freeNodes SimplexLagrange.p2Node
 
-private def embedZeroBasis {N : Type*} {S : Submodule ℝ H₀} (B : Module.Basis N ℝ S) :
-    Module.Basis N ℝ (S.map (H₀).subtype) :=
-  B.map (Submodule.equivMapOfInjective (H₀).subtype Subtype.val_injective S)
-
 /-- The volume Gram matrix of the conforming linear tetrahedral basis. -/
 def p1MassMatrix [Finite I] : Matrix N₁ N₁ ℝ :=
-  poissonMassMatrix (embedZeroBasis M.p1NodalBasis)
+  poissonHomogeneousMassMatrix M.p1NodalBasis
 
 /-- The volume Gram matrix of the conforming quadratic tetrahedral basis. -/
 def p2MassMatrix [Finite I] : Matrix N₂ N₂ ℝ :=
-  poissonMassMatrix (embedZeroBasis M.p2NodalBasis)
-
-private theorem nodalMassQuadratic {N : Type*} [Fintype N] [DecidableEq N]
-    {S : Submodule ℝ H₀} (B : Module.Basis N ℝ S) (F : (N → ℝ) →ₗ[ℝ] H₀)
-    (hb : ∀ i, (B i).val = F (Pi.single i 1)) (a : N → ℝ) (g : V → ℝ)
-    (hg : fn (F a).val =ᵐ[volume.restrict (Ω : Set V)] g) :
-    a ⬝ᵥ (poissonMassMatrix (embedZeroBasis B) *ᵥ a) = ∫ x in (Ω : Set V), g x ^ 2 := by
-  have he : (∑ i, a i • (embedZeroBasis B i : H)) = (F a).val := by
-    have ha : (∑ i, a i • Pi.single i (1 : ℝ)) = a := by
-      simpa only [Pi.basisFun_repr, Pi.basisFun_apply] using (Pi.basisFun ℝ N).sum_repr a
-    let L := (H₀).subtype.comp F
-    calc
-      _ = ∑ i, a i • L (Pi.single i 1) := by
-        apply Finset.sum_congr rfl
-        intro i _
-        change a i • (B i).val.val = a i • (F (Pi.single i 1)).val
-        rw [hb]
-      _ = L a := by simp only [← map_smul, ← map_sum, ha]
-      _ = _ := rfl
-  rw [poissonMassMatrix_quadratic, he, ← real_inner_self_eq_norm_sq, poissonL2_inner]
-  apply integral_congr_ae
-  filter_upwards [hg] with x hx
-  change fn (F a).val x * fn (F a).val x = _
-  rw [hx, pow_two]
+  poissonHomogeneousMassMatrix M.p2NodalBasis
 
 /-- The linear mass quadratic form integrates the squared homogeneous nodal expansion. -/
 theorem p1MassMatrix_quadratic [Finite I] [Fintype N₁] (a : N₁ → ℝ) :
     a ⬝ᵥ (M.p1MassMatrix *ᵥ a) =
       ∫ x in (Ω : Set V), (M.p1Interpolate (tetraNodalDataL N₁ a) x) ^ 2 := by
   classical
-  exact nodalMassQuadratic M.p1NodalBasis M.p1FreeExpansion M.p1NodalBasis_apply
-    a _ (M.p1FreeExpansion_ae_eq a)
+  exact poissonHomogeneousMassMatrix_quadratic M.p1NodalBasis M.p1FreeExpansion
+    M.p1NodalBasis_apply a _ (M.p1FreeExpansion_ae_eq a)
 
 /-- The $P_2$ mass quadratic form integrates the squared homogeneous nodal expansion. -/
 theorem p2MassMatrix_quadratic [Finite I] [Fintype N₂] (a : N₂ → ℝ) :
     a ⬝ᵥ (M.p2MassMatrix *ᵥ a) =
       ∫ x in (Ω : Set V), (M.p2Interpolate (tetraNodalDataL N₂ a) x) ^ 2 := by
   classical
-  exact nodalMassQuadratic M.p2NodalBasis M.p2FreeExpansion M.p2NodalBasis_apply
-    a _ (M.p2FreeExpansion_ae_eq a)
+  exact poissonHomogeneousMassMatrix_quadratic M.p2NodalBasis M.p2FreeExpansion
+    M.p2NodalBasis_apply a _ (M.p2FreeExpansion_ae_eq a)
 
 /-- Equation (1.117) for homogeneous tetrahedral $P_1$ elements. The fixed
 inscribed diameter fraction $\theta$ determines uniform constants for the family. -/

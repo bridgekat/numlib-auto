@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'PoissonBrickMesh.massMatrix'
+source = 'elman2014finite, §1.6, (1.114), physical nodal Gram matrix on bricks'
+
+[[node]]
+id = 'PoissonBrickMesh.massMatrix_quadratic'
+source = 'elman2014finite, §1.6, (1.114), squared norm of the physical nodal expansion'
+
+[[node]]
+id = 'quasiUniformMassBounds_brick'
+source = 'elman2014finite, §1.6, (1.117), conforming symmetric tensor nodal families'

@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'poissonHomogeneousMassMatrix'
+source = 'elman2014finite, §1.6, (1.114), mass on a free homogeneous basis'
+
+[[node]]
+id = 'poissonHomogeneousMassMatrix_quadratic'
+source = 'elman2014finite, §1.6, (1.114), physical integral of the coefficient expansion'

@@ -19,17 +19,6 @@ source = 'elman2014finite, §1.6, (1.116), shape-regular quasi-uniform triangula
 
 
 [[node]]
-id = 'quasiUniformMassBounds_spatial'
-kind = 'theorem'
-desc = '''
-TetrahedralMass proves the physical h³ norm equivalence for both conforming
-tetrahedral P₁ and P₂ families. Extend it to the physical nodal Gram matrices
-of general shape-regular quasi-uniform brick meshes.
-'''
-source = 'elman2014finite, §1.6, (1.117)'
-deps = ["assemblePoissonMassMatrix"]
-
-[[node]]
 id = 'remark_1_32'
 kind = 'theorem'
 desc = 'For any fixed order m≥2, the 2D shape-regular quasi-uniform mass bounds persist for P_m and Q_m with c,C allowed to depend on m.'
