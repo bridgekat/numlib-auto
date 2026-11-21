@@ -1,0 +1,29 @@
+namespace = 'Approximation.TensorLagrange'
+
+[[node]]
+id = 'signedReindex'
+source = 'Signed permutation of reference coordinates'
+
+[[node]]
+id = 'signedNodeReindex'
+source = 'Corresponding permutation of indices in a symmetric grid'
+
+[[node]]
+id = 'signedNodeReindex_apply'
+source = 'Index action of a signed coordinate change'
+
+[[node]]
+id = 'node_signedNodeReindex'
+source = 'Tensor nodes transform with their indices'
+
+[[node]]
+id = 'shape_signedNodeReindex'
+source = 'Tensor Lagrange basis under signed coordinate changes'
+
+[[node]]
+id = 'shape_eq_zero_of_off_coordinate'
+source = 'Vanishing of a shape off its own grid coordinate plane'
+
+[[node]]
+id = 'nodalInterp_eq_of_signedReindex_on_face'
+source = 'Matched coordinate face traces from shared nodal data'

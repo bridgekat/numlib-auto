@@ -1,0 +1,49 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'poissonAffineBrick'
+source = 'elman2014finite, §1.3.4, open physical brick'
+
+[[node]]
+id = 'poissonAffineBrick_image'
+source = 'elman2014finite, §1.3.4, affine image of the open reference brick'
+
+[[node]]
+id = 'poissonBrickCoords'
+source = 'elman2014finite, §1.3.4, inverse physical brick coordinates'
+
+[[node]]
+id = 'poissonBrickCoords_apply_map'
+source = 'elman2014finite, §1.3.4, inverse coordinates at a mapped point'
+
+[[node]]
+id = 'mem_poissonAffineBrick_closure'
+source = 'elman2014finite, §1.3.4, closed brick and the reference coordinate inequalities'
+
+[[node]]
+id = 'poissonBrickEndpoint'
+source = 'elman2014finite, §1.3.4, reference endpoint of a brick side'
+
+[[node]]
+id = 'poissonBrickFace'
+source = 'elman2014finite, §1.3.4, closed face with specified fixed coordinates'
+
+[[node]]
+id = 'poissonBrickFacePlane'
+source = 'elman2014finite, §1.3.4, affine plane supporting a brick side'
+
+[[node]]
+id = 'poissonBrickFacePlane_ne_top'
+source = 'elman2014finite, §1.3.4, properness of a side plane'
+
+[[node]]
+id = 'poissonAffineBrick_frontier_subset'
+source = 'elman2014finite, §1.3.4, boundary contained in the affine side planes'
+
+[[node]]
+id = 'PoissonBrickMesh'
+source = 'elman2014finite, §1.3.4, face-to-face affine brick approximation mesh'
+
+[[node]]
+id = 'PoissonBrickMesh.partition'
+source = 'elman2014finite, §1.3.4, finite brick partition with an affine skeleton'
