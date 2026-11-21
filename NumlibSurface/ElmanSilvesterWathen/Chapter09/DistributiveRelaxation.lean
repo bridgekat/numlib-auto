@@ -42,7 +42,7 @@ theorem distributiveRelaxationSmoother_eq_transform [DecidableEq n]
 /-- After one correction, dropping the upper-right block changes the
 velocity residual by precisely the commutator applied to the pressure update.
 Both residuals have the same pressure component. -/
-theorem distributiveRelaxationSmoother_residual [DecidableEq n]
+theorem distributiveRelaxationSmoother_residual
     (F : Matrix n n ℝ) (B : Matrix m n ℝ) (Fp : Matrix m m ℝ)
     (SF : Matrix n n ℝ) (SG : Matrix m m ℝ) (ru : n → ℝ) (rp : m → ℝ) :
     let du := SF *ᵥ ru
@@ -51,6 +51,7 @@ theorem distributiveRelaxationSmoother_residual [DecidableEq n]
     Sum.elim ru rp - K *ᵥ distributiveRelaxationSmoother B Fp SF SG ru rp =
       Sum.elim (ru - F *ᵥ du - (F * Bᵀ - Bᵀ * Fp) *ᵥ dp)
         (rp - (B *ᵥ du + (B * Bᵀ) *ᵥ dp)) := by
+  classical
   simp only [distributiveRelaxationSmoother_eq_transform, mulVec_mulVec,
     distributiveRelaxationTransform_mul, fromBlocks_mulVec,
     Sum.elim_comp_inl, Sum.elim_comp_inr]
