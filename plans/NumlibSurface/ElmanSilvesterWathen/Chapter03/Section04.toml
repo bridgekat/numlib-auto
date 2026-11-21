@@ -90,13 +90,6 @@ source = 'elman2014finite, Theorem 3.14, (3.135)–(3.136)'
 deps = ["definition_3_5", "stabilizedStokesMixedForm", "lemma_3_15", "lemma_3_16"]
 
 [[node]]
-id = 'remark_3_17'
-kind = 'theorem'
-desc = 'On meshes for which the P₂–P₁ pressure-gradient estimate holds, combine sup b(v_h,q_h)/‖v_h‖≥γ‖∇q_h‖ with the inverse bound and weak inf-sup estimate to recover uniform standard inf-sup.'
-source = 'elman2014finite, Remark 3.17, (3.139)–(3.140)'
-deps = ["lemma_3_15"]
-
-[[node]]
 id = 'theorem_3_18'
 kind = 'theorem'
 desc = 'For jump-stabilized Q₁–P₀ on shape-regular rectangles with the chapter’s zero momentum residual and compatible traces/data, prove global ‖∇e‖+‖ε‖≤(C/γΩ)(Ση_T²)^(1/2) and local η_T≤C(‖∇e‖_ωT+‖ε‖_ωT) on the cell and edge neighbors. Use positive continuous B-stability γΩ. For the homogeneous-traction setting there is no boundary data oscillation. General traction needs polynomial-representability or an oscillation term, since midpoint sampling need not be exact.'

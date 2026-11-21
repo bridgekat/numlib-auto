@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesVelocityVolumeNorm"
+source = "elman2014finite, (3.140), volume L² velocity norm"
+
+[[node]]
+id = "remark_3_17"
+source = "elman2014finite, Remark 3.17, (3.137) and (3.140)"
