@@ -43,3 +43,47 @@ source = 'elman2014finite, Eq. (11.26), physical Sobolev trace kernels for both 
 [[node]]
 id = 'CavityQ2Mesh.mass_assembly'
 source = 'elman2014finite, Eq. (11.26), physical scalar mass scatter assembly in (11.28)'
+
+[[node]]
+id = 'CavityQ2Mesh.openCell'
+source = 'elman2014finite, Section 11.3, open physical rectangle'
+
+[[node]]
+id = 'CavityQ2Mesh.openCell_le'
+source = 'elman2014finite, Section 11.3, cell containment in the cavity'
+
+[[node]]
+id = 'CavityQ2Mesh.volume_restrict_eq_sum_openCell'
+source = 'elman2014finite, Section 11.3, cellwise volume decomposition'
+
+[[node]]
+id = 'CavityQ2Mesh.shape_partial_on_cell'
+source = 'elman2014finite, Section 11.3, physical local weak partial derivatives'
+
+[[node]]
+id = 'CavityQ2Mesh.stiffness_eq_sum'
+source = 'elman2014finite, Section 11.3, cellwise stiffness contribution'
+
+[[node]]
+id = 'CavityQ2Mesh.convection_eq_sum'
+source = 'elman2014finite, Section 11.3, cellwise transport contribution'
+
+[[node]]
+id = 'CavityQ2Mesh.buoyancy_eq_scatter'
+source = 'elman2014finite, Section 11.3, physical buoyancy scatter in (11.29)'
+
+[[node]]
+id = 'CavityQ2Mesh.cellStiffness'
+source = 'elman2014finite, Section 11.3, physical cell stiffness matrix'
+
+[[node]]
+id = 'CavityQ2Mesh.stiffness_assembly'
+source = 'elman2014finite, Section 11.3, exact global stiffness scatter'
+
+[[node]]
+id = 'CavityQ2Mesh.cellConvection'
+source = 'elman2014finite, Section 11.3, cell convection matrix under the given wind'
+
+[[node]]
+id = 'CavityQ2Mesh.convection_assembly'
+source = 'elman2014finite, Section 11.3, exact global convection scatter'

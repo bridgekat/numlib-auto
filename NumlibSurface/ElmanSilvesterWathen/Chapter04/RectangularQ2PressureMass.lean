@@ -744,14 +744,17 @@ def node (e : E) (j : CellNode) : M.Node := ⟨physicalNode (M.cells e) j, ⟨(e
 theorem node_injective (e : E) : Function.Injective (M.node e) :=
   fun _ _ h => physicalNode_injective (M.cells e) (congrArg Subtype.val h)
 
-private noncomputable def localShape (e : E) (i : M.Node) (x : Plane) : ℝ :=
+/-- The rectangular polynomial belonging to a global node on a given cell. -/
+noncomputable def localShape (e : E) (i : M.Node) (x : Plane) : ℝ :=
   ∑ j : CellNode, if i = M.node e j then shape (M.cells e) j x else 0
 
-private theorem localShape_incident (e : E) (j : CellNode) (x : Plane) :
+/-- An incident node has its own physical cell polynomial. -/
+theorem localShape_incident (e : E) (j : CellNode) (x : Plane) :
     M.localShape e (M.node e j) x = shape (M.cells e) j x := by
   simp [localShape, (M.node_injective e).eq_iff]
 
-private theorem localShape_absent (e : E) (i : M.Node) (hi : i ∉ Set.range (M.node e)) (x : Plane) :
+/-- A cell without the global node has identically zero local shape. -/
+theorem localShape_absent (e : E) (i : M.Node) (hi : i ∉ Set.range (M.node e)) (x : Plane) :
     M.localShape e i x = 0 := by
   simp [localShape, show ∀ j, i ≠ M.node e j from fun j h => hi ⟨j, h.symm⟩]
 
@@ -772,7 +775,8 @@ open Classical in
 noncomputable def nodalShape (i : M.Node) (x : Plane) : ℝ :=
   if h : ∃ e, x ∈ (M.cells e).cell then M.localShape h.choose i x else 0
 
-private theorem nodalShape_on_cell (e : E) (i : M.Node) {x : Plane}
+/-- The physical nodal function restricts to the corresponding cell polynomial. -/
+theorem nodalShape_on_cell (e : E) (i : M.Node) {x : Plane}
     (hx : x ∈ (M.cells e).cell) : M.nodalShape i x = M.localShape e i x := by
   have h : ∃ f, x ∈ (M.cells f).cell := ⟨e, hx⟩
   rw [nodalShape, dite_eq_left h]
@@ -821,15 +825,8 @@ theorem nodalShape_eq_zero_off_supportingLine (i : M.Node) (l : Plane →L[ℝ] 
       (fun y hy => hmax y (mem_iUnion.mpr ⟨e, hy⟩)) j hne
   · simp [h]
 
-/-- A conforming biquadratic nodal function has a physical $H^1$
-representative when a triangular refinement resolves the rectangular cells. -/
-theorem exists_nodalShape_H1 [Finite E] {Ω : TopologicalSpace.Opens Plane}
-    (T : Triangulation Ω) (owner : T.elems → E)
-    (hΩ : M.domain = closure (Ω : Set Plane))
-    (howner : ∀ K, T.closedK K ⊆ (M.cells (owner K)).cell) (i : M.Node) :
-    ∃ u : SobolevEuclidean 2 1 2 Ω,
-      SobolevMultiIndex.fn u =ᵐ[volume.restrict (Ω : Set Plane)] M.nodalShape i := by
-  have hc (e : E) : ContDiff ℝ 1 (M.localShape e i) := by
+/-- The local biquadratic shape is smooth in physical coordinates. -/
+theorem localShape_contDiff (e : E) (i : M.Node) : ContDiff ℝ 1 (M.localShape e i) := by
     apply ContDiff.sum
     intro j _
     by_cases hij : i = M.node e j
@@ -838,8 +835,17 @@ theorem exists_nodalShape_H1 [Finite E] {Ω : TopologicalSpace.Opens Plane}
         ((M.cells e).linearPart.symm.contDiff.comp (contDiff_id.sub contDiff_const))
     · simp only [ite_eq_right hij]
       exact contDiff_const
+
+/-- A conforming biquadratic nodal function has a physical $H^1$
+representative when a triangular refinement resolves the rectangular cells. -/
+theorem exists_nodalShape_H1 [Finite E] {Ω : TopologicalSpace.Opens Plane}
+    (T : Triangulation Ω) (owner : T.elems → E)
+    (hΩ : M.domain = closure (Ω : Set Plane))
+    (howner : ∀ K, T.closedK K ⊆ (M.cells (owner K)).cell) (i : M.Node) :
+    ∃ u : SobolevEuclidean 2 1 2 Ω,
+      SobolevMultiIndex.fn u =ᵐ[volume.restrict (Ω : Set Plane)] M.nodalShape i := by
   have hs : MemSobolev (M.nodalShape i) 1 2 Ω volume := T.memSobolev_of_piecewise
-    (hΩ ▸ M.nodalShape_continuousOn i) (fun K => hc (owner K))
+    (hΩ ▸ M.nodalShape_continuousOn i) (fun K => M.localShape_contDiff (owner K) i)
     (fun K _ hx => M.nodalShape_on_cell (owner K) i (howner K (T.K_subset_closedK K hx))) 2
   exact (hs.memSobolevMultiIndex (b := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis)
     ).exists_sobolevMultiIndex

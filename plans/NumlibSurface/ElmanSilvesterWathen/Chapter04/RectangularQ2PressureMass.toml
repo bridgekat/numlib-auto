@@ -219,3 +219,23 @@ source = 'elman2014finite, Eq. (11.26), physical conforming biquadratic shapes'
 [[node]]
 id = 'RectangularQ2Pressure.Mesh.linearIndependent_nodalShape_H1'
 source = 'elman2014finite, Eq. (11.26), independence by physical nodal evaluation'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.localShape'
+source = 'elman2014finite, Section 11.3, local polynomial for the global node'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.localShape_incident'
+source = 'elman2014finite, Section 11.3, identification of an incident local node'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.localShape_absent'
+source = 'elman2014finite, Section 11.3, vanishing local polynomial off the incident cells'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.nodalShape_on_cell'
+source = 'elman2014finite, Section 11.3, equality with the local polynomial'
+
+[[node]]
+id = 'RectangularQ2Pressure.Mesh.localShape_contDiff'
+source = 'elman2014finite, Section 11.3, smooth physical cell polynomial'

@@ -229,17 +229,6 @@ id = 'cavityBoussinesq_meanZero_schur_isUnit'
 source = 'elman2014finite, equation (11.30), conditional invertibility of the gauged Schur complement'
 
 [[node]]
-id = 'boussinesqTemperatureConformingFamily'
-kind = 'theorem'
-source = 'elman2014finite, equation (11.26)'
-desc = '''The fitted cavity Q2 family, physical wall traces, two free-node selections,
-and exact scalar mass scatter assembly are verified. Derive the cellwise
-stiffness, convection, and buoyancy scatter formulas for this family from
-the piecewise differential and the physical local integrals.'''
-deps = ['CavityQ2Mesh.freeSpaces_conforming', 'CavityQ2Mesh.mass_assembly',
-        'boussinesqComponentVelocityMatrix', 'boussinesqFreeTemperatureMatrix']
-
-[[node]]
 id = 'boussinesqCavityDiscreteStability'
 kind = 'theorem'
 source = 'elman2014finite, §11.3, equations (11.27)–(11.29)'
@@ -249,7 +238,8 @@ velocity and heat positivity hypotheses for its frozen wind. The constant
 mode and zero eigenvalue follow from no slip and inclusion of constants.
 Exact kernel and pressure-gauge uniqueness are conditional on inf–sup
 and the required block hypotheses.'''
-deps = ['boussinesqTemperatureConformingFamily', 'cavityBoussinesq_zero_eigenvalue',
+deps = ['CavityQ2Mesh.freeSpaces_conforming', 'CavityQ2Mesh.stiffness_assembly',
+        'CavityQ2Mesh.convection_assembly', 'cavityBoussinesq_zero_eigenvalue',
         'cavityBoussinesq_gauge_unique', 'boussinesqTemperatureMatrix_isUnit',
         'cavityBoussinesq_meanZero_schur_isUnit']
 
