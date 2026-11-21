@@ -168,17 +168,3 @@ source = 'elman2014finite, Eqs. (8.53)–(8.54)'
 [[node]]
 id = "enclosedNavierStokes_conforming_iff"
 source = 'elman2014finite, Eqs. (8.53)–(8.54)'
-
-[[node]]
-id = "enclosedNavierStokes_concretePair_conforming"
-kind = "theorem"
-source = 'elman2014finite, §8.4, Eqs. (8.53)–(8.55)'
-desc = 'Identify and verify the componentwise full zero trace of the velocity space assembled from a concrete conforming finite element pair on the enclosure.'
-deps = ["enclosedNavierStokes_conforming_iff"]
-
-[[node]]
-id = "enclosedNavierStokes_gradient_quotient_error_le"
-kind = "theorem"
-source = 'elman2014finite, Eq. (8.55)'
-desc = '''Transfer the fixed-viscosity estimate for scaled velocities and the chosen pressure subspace to the gradient energy and L² pressure quotient norms. Establish the required Poincaré and pressure-gauge norm identifications on the concrete homogeneous setting and record mesh-independent bounds.'''
-deps = ["enclosedNavierStokes_galerkin_error_le", "enclosedNavierStokes_fullTrace_meanZero_equiv"]

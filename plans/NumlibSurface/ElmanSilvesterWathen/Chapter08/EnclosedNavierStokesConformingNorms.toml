@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "enclosedNavierStokes_concretePair_conforming"
+source = 'elman2014finite, §8.4, Eqs. (8.53)–(8.55), physical rectangular pair'
+
+[[node]]
+id = "stokes_meanZero_pressure_quotient_norm"
+source = 'elman2014finite, §8.4, identification of the L² pressure quotient'
+
+[[node]]
+id = "enclosedNavierStokes_gradient_quotient_error_le"
+source = 'elman2014finite, Eq. (8.55), homogeneous gradient and pressure quotient norms'
