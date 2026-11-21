@@ -404,7 +404,9 @@ theorem squareP1Mass_bilinear {n : ℕ} {h : ℝ} (hh : 0 < h)
   exact poissonMassMatrix_bilinear ψ x y
 
 open scoped Classical in
-private theorem squareP1_scatter_bilinear {n : ℕ} {h : ℝ} (hh : 0 < h)
+/-- A bilinear pairing with a free assembled matrix equals the sum of the
+element pairings after extending the nodal vectors by zero on the boundary. -/
+theorem squareP1Scatter_bilinear {n : ℕ} {h : ℝ} (hh : 0 < h)
     (A : (T[n,hh]).elems → Matrix (Fin 3) (Fin 3) ℝ)
     (x y : Fin n × Fin n → ℝ) :
     let T := T[n,hh]
@@ -435,10 +437,10 @@ theorem squareP1Mass_lower {n : ℕ} {h : ℝ} (hh : 0 < h) (x : Fin n × Fin n 
   let L (t : T.elems) := triangleP1LumpedMass (t.val 0) (t.val 1) (t.val 2) (T.li t)
   let M (t : T.elems) := triangleP1Mass (t.val 0) (t.val 1) (t.val 2) (T.li t)
   have hL : x ⬝ᵥ (squareP1LumpedMass hh *ᵥ x) = ∑ t, (v t) ⬝ᵥ (L t *ᵥ v t) :=
-    squareP1_scatter_bilinear hh L x x
+    squareP1Scatter_bilinear hh L x x
   have hM : x ⬝ᵥ (squareP1Mass hh *ᵥ x) = ∑ t, (v t) ⬝ᵥ (M t *ᵥ v t) := by
     rw [squareP1Mass, poissonFreeNodalMass_eq_submatrix, poissonP1Mass_assembly]
-    exact squareP1_scatter_bilinear hh M x x
+    exact squareP1Scatter_bilinear hh M x x
   have hcmp (t : T.elems) : v t ⬝ᵥ (L t *ᵥ v t) ≤ 4 * (v t ⬝ᵥ (M t *ᵥ v t)) := by
     have h := (triangleP1Mass_scaling (t.val 0) (t.val 1) (t.val 2) (T.li t) (v t)).1
     simp only [L, triangleP1LumpedMass_eq, smul_mulVec, one_mulVec, dotProduct_smul, smul_eq_mul]

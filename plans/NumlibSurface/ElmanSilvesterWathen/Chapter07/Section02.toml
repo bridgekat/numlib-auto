@@ -49,17 +49,6 @@ id = "theorem_7_5_leastPositive"
 source = 'elman2014finite, Theorem 7.5, (7.29)–(7.30), least positive real branch'
 
 [[node]]
-id = "lineSplitting_weakMultiplication"
-kind = "theorem"
-source = '''
-elman2014finite, (7.31)–(7.36)
-'''
-desc = '''
-The corrected Q₁ stencil (7.31), its action with zero boundary values, the physical mass and difference bounds (7.35)–(7.36), and weak multiplication by 2ε on fitted square Q₁ families are proved. Establish the corresponding weak multiplication for the P₁ triangulated grid from its physical stencil.
-'''
-deps = ["blockSplittings", "IsWeakMultiplication"]
-
-[[node]]
 id = "theorem_7_7"
 kind = "theorem"
 source = '''

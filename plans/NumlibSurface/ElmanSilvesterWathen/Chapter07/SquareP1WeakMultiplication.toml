@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = 'squareP1LineJacobiRemainder'
+source = 'elman2014finite, §7.2.3, physical triangular off-line block coupling'
+
+[[node]]
+id = 'squareP1LineJacobiMolecule'
+source = 'elman2014finite, Figure 6.15 and §7.2.3, triangular off-line stencil'
+
+[[node]]
+id = 'squareP1LineJacobiRemainder_eq_molecule'
+source = 'elman2014finite, Figure 6.15 and §7.2.3, assembled triangular remainder stencil'
+
+[[node]]
+id = 'squareP1LineJacobiMolecule_sum'
+source = 'elman2014finite, Eq. (7.32), sum of the triangular off-line coefficients'
+
+[[node]]
+id = 'squareP1LineJacobi_weakMultiplication_estimate'
+source = 'elman2014finite, Eqs. (7.32)–(7.36), O(h) product-of-norms defect for fitted P₁'
+
+[[node]]
+id = 'lineSplitting_weakMultiplication'
+source = 'elman2014finite, Eqs. (7.32)–(7.36), triangular weak multiplication by 2ε'

@@ -67,3 +67,7 @@ source = 'elman2014finite, Proposition 1.30, uniform lower bound by one quarter 
 [[node]]
 id = 'squareP1DirichletNodalMap_interpolate'
 source = 'elman2014finite, §1.3.1, physical nodal interpolation of homogeneous boundary data'
+
+[[node]]
+id = 'squareP1Scatter_bilinear'
+source = 'elman2014finite, Eq. (1.19), elementwise bilinear form evaluation on free nodal arrays'

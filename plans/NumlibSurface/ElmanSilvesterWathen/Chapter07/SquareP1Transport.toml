@@ -11,3 +11,35 @@ source = 'elman2014finite, Eq. (6.67) and Figure 6.15, assembly of the two actua
 [[node]]
 id = 'squareP1TransportMatrix_eq_molecule'
 source = 'elman2014finite, Figure 6.15, exact unstabilized fitted P₁ stencil after boundary deletion'
+
+[[node]]
+id = 'squareP1TransportMatrix_bilinear'
+source = 'elman2014finite, Eqs. (6.67)–(6.68), consistent matrix pairing of the physical functions'
+
+[[node]]
+id = 'squareP1TransportMatrix_energy'
+source = 'elman2014finite, Eq. (1.113), physical squared gradient norm of the fitted triangular reconstruction'
+
+[[node]]
+id = 'squareP1TransportMatrix_eq_triangleAssembly'
+source = 'elman2014finite, Eq. (6.67) and Figure 6.15, exact assembly in physical triangle labels'
+
+[[node]]
+id = 'squareP1StiffnessStencil'
+source = 'elman2014finite, Figure 6.15, triangular five-point stiffness stencil'
+
+[[node]]
+id = 'squareP1TransportMatrix_stiffness'
+source = 'elman2014finite, Figure 6.15, identification of the physical P₁ stiffness with the tensor difference operator'
+
+[[node]]
+id = 'squareP1Stiffness_sub_Q1_posSemidef'
+source = 'elman2014finite, Figures 6.15–6.16 and Eq. (7.36), control of square-grid shifts by triangular energy'
+
+[[node]]
+id = 'squareP1MassDefect_quadratic'
+source = 'elman2014finite, §7.2.3, triangular mass-lumping defect bounded by the physical energy'
+
+[[node]]
+id = 'squareP1MassDefect_bilinear'
+source = 'elman2014finite, §7.2.3, bilinear triangular mass defect bound'
