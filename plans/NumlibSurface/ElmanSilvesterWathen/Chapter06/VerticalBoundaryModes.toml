@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "horizontalSineAngle"
+source = "elman2014finite, (6.73), angle of a horizontal sine mode"
+
+[[node]]
+id = "verticalModeSynthesis"
+source = "elman2014finite, (6.75), normalized sine reconstruction at grid nodes"
+
+[[node]]
+id = "verticalModeBoundaryCoefficients"
+source = "elman2014finite, (6.80), transformed top, side, and bottom data"
+
+[[node]]
+id = "verticalModeBoundaryLoadTransform"
+source = "elman2014finite, (6.75)–(6.80), modal recurrence and exact physical reconstruction"

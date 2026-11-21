@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "verticalConstantTopCoefficient_mul_sin"
+source = "elman2014finite, (6.80) and proof of Theorem 6.16, parity of the transformed constant top data"
+
+[[node]]
+id = "theorem_6_16_top_pulse"
+source = "elman2014finite, proof of Theorem 6.16, the constant-top solution"

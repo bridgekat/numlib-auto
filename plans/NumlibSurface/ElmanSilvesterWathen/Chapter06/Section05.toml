@@ -131,28 +131,6 @@ Identify the patch molecules with the matrices of a concrete globally conforming
 deps = ["diffusionConvectionTensorStencil", "streamlineDiffusionMatrix"]
 
 [[node]]
-id = "verticalModeBoundaryLoadTransform"
-kind = "theorem"
-source = '''
-elman2014finite, (6.75)–(6.80)
-'''
-desc = '''
-For arbitrary top and bottom values and a common constant on both characteristic sides, identify the transformed loads in terms of the three normalized sine coefficients F₁, F₂, F₃ and the row sum. Connect this with the boundary solution formula.
-'''
-deps = ["lemma_6_14", "proposition_6_13"]
-
-[[node]]
-id = "theorem_6_16_top_pulse"
-kind = "theorem"
-source = '''
-elman2014finite, proof of Theorem 6.16
-'''
-desc = '''
-Prove strict sign alternation on the first interior line for the constant unit top and zero remaining boundary values on every supercritical uniform grid. The sine parity weights are positive for odd modes and zero for even modes. The first-mode construction proves the existential conclusion, and a specific 3 by 3 example already handles a subcritical constant top.
-'''
-deps = ["theorem_6_16", "verticalModeBoundaryLoadTransform"]
-
-[[node]]
 id = "q1CriticalStreamlineWeight_div_mesh"
 source = 'elman2014finite, (6.86), normalized critical weight'
 
@@ -171,10 +149,3 @@ source = 'elman2014finite, Lemma 6.15, G₁ part'
 [[node]]
 id = 'streamlineDiffusionMatrix_actual_cell_solution_iff'
 source = 'elman2014finite, (6.41) and (6.71)'
-
-[[node]]
-id = 'streamlineDiffusion_root_exclusion_eq_transformed_solution'
-kind = 'theorem'
-desc = '''Transfer the absence of negative roots in Theorem 6.18 to the transformed discrete solution via verified top and bottom boundary loads. Use a modal conclusion about the absent alternating-root component.'''
-source = 'elman2014finite, Theorem 6.18'
-deps = ['theorem_6_18']
