@@ -73,17 +73,6 @@ elman2014finite, Example 6.1.4 and Figure 6.5
 '''
 
 [[node]]
-id = "boundaryLayerTypes"
-kind = "definition"
-source = '''
-elman2014finite, chapter opening and Examples 6.1.1–6.1.4
-'''
-desc = '''
-Record the reduced solution compatibility tests for exponential outflow layers, characteristic shear layers at tangent boundaries, and interior layers issuing from a jump in inflow data. The fixed-wind exponential profile and its exact level width are already proved. The square-root widths for characteristic and interior layers require separate asymptotic hypotheses and estimates.
-'''
-deps = ["windBoundaryParts", "deriv_reducedAlongStreamline"]
-
-[[node]]
 id = "example_6_1_4_reduced_nonunique"
 source = '''
 elman2014finite, §6.1 before Example 6.1.4, and Example 6.1.4
@@ -122,27 +111,6 @@ source = 'elman2014finite, Problem 6.1, leading outflow slope'
 id = "forcedIntervalLayer_outflow_derivativeLimit"
 source = 'elman2014finite, Problem 6.1, outflow slope as diffusion decreases to zero'
 
-
-[[node]]
-id = "example_6_1_2_coefficients"
-kind = "definition"
-desc = 'Instantiate the side-profile family with the coefficients of the numerical benchmark if independently documented. The section and Figure 6.3 specify the degrees and qualitative data.'
-source = 'elman2014finite, Example 6.1.2 and Figure 6.3'
-deps = ["example_6_1_2"]
-
-[[node]]
-id = "streamFunction_exists"
-kind = "theorem"
-desc = 'On a simply connected planar domain obtain a stream function for a C¹ divergence-free wind. For the converse use symmetry of the second derivatives of a C² stream function.'
-source = 'elman2014finite, (6.9)'
-deps = ["streamFunctionWind"]
-
-[[node]]
-id = "streamFunction_regularLevelParametrization"
-kind = "theorem"
-desc = 'Locally parametrize a regular level curve by streamlines using nonvanishing wind. The tangency and transport identities are already proved.'
-source = 'elman2014finite, (6.10), Problem 6.2'
-deps = ["streamFunctionWind", "IsStreamline"]
 
 [[node]]
 id = "example_6_1_1_laplacian_eq"

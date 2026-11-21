@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "streamFunction_exists"
+source = 'elman2014finite, Eq. (6.9), simply connected domains'
+
+[[node]]
+id = "streamFunctionWind_div_eq_zero"
+source = 'elman2014finite, Eq. (6.9), divergence-free converse'
+
+[[node]]
+id = "streamFunction_regularLevelParametrization"
+source = 'elman2014finite, Eq. (6.10) and Problem 6.2'

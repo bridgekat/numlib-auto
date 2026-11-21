@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "example_6_1_2_coefficients"
+source = 'elman2014finite, Example 6.1.2 and Figure 6.3, IFISS CD2'
+
+[[node]]
+id = "example_6_1_2_ifiss"
+source = 'elman2014finite, Example 6.1.2, exact wall data'
+
+[[node]]
+id = "example_6_1_2_ifiss_boundary"
+source = 'elman2014finite, Example 6.1.2, cubic and quadratic wall profiles'

@@ -253,13 +253,6 @@ source = 'elman2014finite, Theorem 1.21, (1.81), conforming Q_m construction'
 deps = ["theorem_1_21_rectangular", "theorem_1_19"]
 
 [[node]]
-id = 'remark_1_23'
-kind = 'theorem'
-desc = 'Give the Q₂ analogue of the local finite-dimensional correction problem, using the stated 12-mode reduced Q₄ correction basis and proving absence of constant modes. The source delegates the concrete default basis construction to IFISS.'
-source = 'elman2014finite, Remark 1.23'
-deps = ["poissonBubbleEstimator"]
-
-[[node]]
 id = 'lemma_1_26'
 kind = 'theorem'
 desc = 'For each e∈H_E₀¹ choose one boundary-preserving Clément quasi-interpolant e_h*∈S₀ʰ. Bound the local L² error by C₁ h_T‖∇e‖_ω̃T and the edge L² trace error by C₂ h_E^(1/2)‖∇e‖_ω̃T, with the vertex patch and constants controlled by patch shape regularity.'

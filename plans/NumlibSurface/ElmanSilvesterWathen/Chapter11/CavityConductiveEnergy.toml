@@ -1,0 +1,45 @@
+namespace = "ElmanSilvesterWathen.Chapter11"
+
+[[node]]
+id = "cavityWeightedEnergyMargin"
+source = 'elman2014finite, discussion after (11.13), positive coupled dissipation'
+
+[[node]]
+id = "exists_cavityWeightedEnergyMargin_of_smallRayleigh"
+source = 'elman2014finite, (11.13), small Rayleigh margin'
+
+[[node]]
+id = "boussinesqTemperatureConvection_self_of_zeroTrace"
+source = 'elman2014finite, (11.12), no-slip thermal cancellation'
+
+[[node]]
+id = "cavityVerticalBuoyancy"
+source = 'elman2014finite, (11.10), vertical component coupling'
+
+[[node]]
+id = "boussinesqTemperatureConvection_conductive"
+source = 'elman2014finite, (11.12), vertical conductive profile'
+
+[[node]]
+id = "IsVerticalCavityPerturbation"
+source = 'elman2014finite, (11.10)–(11.12), vertical conductive perturbation'
+
+[[node]]
+id = "verticalCavityPerturbationEnergy"
+source = 'elman2014finite, stability discussion after (11.13), weighted energy'
+
+[[node]]
+id = "verticalCavityPerturbationEnergy_derivative"
+source = 'elman2014finite, stability discussion after (11.13), energy balance'
+
+[[node]]
+id = "cavity_small_buoyancy_energy_vertical"
+source = 'elman2014finite, stability discussion after (11.13), vertical decay'
+
+[[node]]
+id = "rectangularCavity_verticalPoincare"
+source = 'elman2014finite, Proposition 1.6 and (11.8), cavity trace spaces'
+
+[[node]]
+id = "rectangularCavity_verticalDecay"
+source = 'elman2014finite, discussion after (11.13), physical rectangle'

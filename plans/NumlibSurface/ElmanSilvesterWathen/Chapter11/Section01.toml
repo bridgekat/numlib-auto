@@ -89,7 +89,7 @@ id = 'cavity_small_buoyancy_energy'
 kind = 'theorem'
 source = 'elman2014finite, stability discussion after (11.13)'
 desc = '''
-For sufficiently regular perturbations with homogeneous velocity and temperature tests, derive a weighted coupled energy inequality. Use the steady velocity and temperature gradient bounds, the buoyancy coupling and a positive dissipation margin to prove small-data stability. The ramped result additionally needs a compatible lift with a decaying forcing defect.
+The vertical conductive branch has a physical Sobolev energy identity, rectangular Poincaré bounds, and exponential decay at a strict small Rayleigh threshold in CavityConductiveEnergy. Extend the weighted inequality to nonzero steady velocities and non-affine temperatures by bounding their gradients. For ramped data, construct the compatible lift and control the decaying forcing defect.
 '''
 deps = ["cavity_conductive_state_on_surface"]
 

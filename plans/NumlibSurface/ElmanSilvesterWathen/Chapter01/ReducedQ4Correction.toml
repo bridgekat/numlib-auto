@@ -1,0 +1,65 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "ReducedQ4Node"
+source = 'elman2014finite, Remark 1.23, IFISS level-c nodes'
+
+[[node]]
+id = "reducedQ4Node_card"
+source = 'elman2014finite, Remark 1.23, twelve modes'
+
+[[node]]
+id = "reducedQ4CorrectionSpace"
+source = 'elman2014finite, Remark 1.23, physical biquartic correction space'
+
+[[node]]
+id = "reducedQ4CorrectionCoordinates"
+source = 'elman2014finite, Remark 1.23, nodal coordinates'
+
+[[node]]
+id = "reducedQ4CorrectionSpace_finrank"
+source = 'elman2014finite, Remark 1.23, correction dimension'
+
+[[node]]
+id = "reducedQ4CorrectionRep"
+source = 'elman2014finite, Remark 1.23, polynomial trace'
+
+[[node]]
+id = "fn_reducedQ4CorrectionRep"
+source = 'elman2014finite, Remark 1.23, volume representative'
+
+[[node]]
+id = "reducedQ4Correction_no_constants"
+source = 'elman2014finite, Remark 1.23, constant-mode exclusion'
+
+[[node]]
+id = "reducedQ4CorrectionSpace_coercive"
+source = 'elman2014finite, Remark 1.23, coercivity of (1.94)'
+
+[[node]]
+id = "reducedQ4CorrectionBasis"
+source = 'elman2014finite, Remark 1.23, correction basis'
+
+[[node]]
+id = "reducedQ4CorrectionStiffness_posDef"
+source = 'elman2014finite, Remark 1.23, local stiffness'
+
+[[node]]
+id = "remark_1_23"
+source = 'elman2014finite, Remark 1.23 and (1.94)'
+
+[[node]]
+id = "reducedQ4EdgeMeasure"
+source = 'elman2014finite, Remark 1.23 and (1.94), side arclength'
+
+[[node]]
+id = "reducedQ4CorrectionLoad"
+source = 'elman2014finite, Remark 1.23 and (1.94), residual load'
+
+[[node]]
+id = "reducedQ4CorrectionLoad_apply"
+source = 'elman2014finite, Remark 1.23 and (1.94), physical residual moments'
+
+[[node]]
+id = "reducedQ4Correction_existsUnique"
+source = 'elman2014finite, Remark 1.23, physical load solvability'

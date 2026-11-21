@@ -1,0 +1,28 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "boundaryLayerTypes"
+source = 'elman2014finite, chapter opening and Examples 6.1.1–6.1.4'
+
+[[node]]
+id = "boundaryLayerTypes_exponential_disjoint_characteristic"
+source = 'elman2014finite, §6.1, outflow and characteristic boundary parts'
+
+[[node]]
+id = "boundaryLayerTypes_interior_subset"
+source = 'elman2014finite, Example 6.1.3, layer through the interior'
+
+[[node]]
+id = "example_6_1_2_characteristic_mismatch"
+source = 'elman2014finite, Example 6.1.2, tangential wall mismatch and homogeneous outflow'
+
+[[node]]
+id = "characteristicLayer_sqrt_diffusion"
+kind = "theorem"
+source = 'elman2014finite, Examples 6.1.2–6.1.3 and Problem 6.2, layer width'
+desc = """
+Prove the characteristic or interior layer width on the square-root
+diffusion scale. Specify a quantitative width criterion and the assumptions
+on the wind and limiting boundary profile that yield the scale. The
+compatibility tests and the exact constant-wind outflow width are formalized.
+"""

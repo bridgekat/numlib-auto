@@ -13,6 +13,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.EstimatorDefinitions
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PolynomialInverse
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ResidualLocalization
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularBubbleEstimator
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.ReducedQ4Correction
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleBounds
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleLift
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleEdgeBubbleLift
@@ -129,6 +130,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter05.SineControl
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.ControlReferenceTargets
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamFunctionRegular
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.Example612Coefficients
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.BoundaryLayerCompatibility
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.IntervalBubbleAllWinds
@@ -218,6 +222,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter10.TraceAveraging
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section03
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityConductiveEnergy
 
 /-!
 # Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers*
