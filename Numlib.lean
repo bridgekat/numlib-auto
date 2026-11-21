@@ -541,6 +541,7 @@ import Numlib.Geometry.Euclidean.TriangleShape
 import Numlib.Geometry.Triangulation
 import Numlib.IntegralEquations.Basic
 import Numlib.IntegralEquations.L2Kernel
+import Numlib.IntegralEquations.L2KernelBasis
 import Numlib.IntegralEquations.Nystrom
 import Numlib.IntegralEquations.ProductIntegration
 import Numlib.IntegralEquations.SecondKind

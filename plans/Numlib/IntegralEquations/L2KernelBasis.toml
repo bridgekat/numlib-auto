@@ -1,0 +1,3 @@
+[[node]]
+id = 'IntegralOperator.ae_eq_zero_of_integral_mul_basis_products'
+source = 'elman2014finite, Lemma 7.6, complete square sine products'
