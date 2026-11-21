@@ -52,17 +52,6 @@ id = "theorem_7_5"
 source = 'elman2014finite, Theorem 7.5, (7.29)–(7.30)'
 
 [[node]]
-id = "lemma_7_6"
-kind = "theorem"
-source = '''
-elman2014finite, Lemma 7.6
-'''
-desc = '''
-On (0,1)², ε>0, constant w=(w_x,w_y) and r>0, the Dirichlet eigenfunctions of Lu=μru are e^((w_x x+w_y y)/(2ε))sin(jπx)sin(mπy), j,m≥1, with μ_jm=(ε/r)[(j²+m²)π²+(w_x/(2ε))²+(w_y/(2ε))²]. Completeness and least eigenvalue μ_11 follow by conjugating to the Dirichlet Laplacian plus constant, using the sine-product basis.
-'''
-deps = ["IsWeakMultiplication"]
-
-[[node]]
 id = "lineSplitting_weakMultiplication"
 kind = "theorem"
 source = '''
