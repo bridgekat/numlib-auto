@@ -1,0 +1,53 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "poiseuilleVelocity_q2"
+source = 'elman2014finite, Remark 8.6, velocity reproduction on a physical Q₂ cell'
+
+[[node]]
+id = "poiseuillePressure_q1"
+source = 'elman2014finite, Remark 8.6, pressure reproduction on a physical Q₁ cell'
+
+[[node]]
+id = "poiseuillePressure_pminusOneCoord"
+source = 'elman2014finite, Remark 8.6, physical discontinuous pressure coefficients'
+
+[[node]]
+id = "poiseuillePressure_pminusOne"
+source = 'elman2014finite, Remark 8.6, discontinuous affine pressure reproduction'
+
+[[node]]
+id = "stokesRectangleQ2VelocitySpace"
+source = 'elman2014finite, Remark 8.6, conforming Q₂ velocity carrier'
+
+[[node]]
+id = "poiseuille_representable_q2q1"
+source = 'elman2014finite, Remark 8.6, assembled Q₂–Q₁ trial membership'
+
+[[node]]
+id = "stokesRectanglePMinusOneSpace"
+source = 'elman2014finite, Remark 8.6, physical assembled discontinuous pressure space'
+
+[[node]]
+id = "poiseuille_representable_pminusOne"
+source = 'elman2014finite, Remark 8.6, assembled P₋₁ pressure membership'
+
+[[node]]
+id = "poiseuilleL4Embedding"
+source = 'elman2014finite, Remark 8.6, Sobolev embedding for the mixed square problem'
+
+[[node]]
+id = "poiseuille_weakOnSquare"
+source = 'elman2014finite, Remark 8.6, weak equations with the natural outlet'
+
+[[node]]
+id = "poiseuille_highDerivatives_zero"
+source = 'elman2014finite, Remark 8.6, vanishing seminorms in (8.56)'
+
+[[node]]
+id = "poiseuilleVelocityTests"
+source = 'elman2014finite, Remark 8.6, homogeneous velocity tests at the inlet and walls'
+
+[[node]]
+id = "remark_8_6"
+source = 'elman2014finite, Remark 8.6, exact Galerkin solutions for both mixed pairs'

@@ -40,15 +40,6 @@ For an H³-regular nonsingular branch with the hypotheses of Theorem 8.2, on asp
 deps = ["theorem_8_2", "IsNavierStokesHkRegular"]
 
 [[node]]
-id = "remark_8_6"
-kind = "theorem"
-source = 'elman2014finite, Remark 8.6'
-desc = '''
-Poiseuille u and p lie in the two indicated rectangular mixed spaces, so their exact traces and Galerkin equations select the exact branch, for any conforming such mesh. The D³u and D²p seminorms vanish. This example has natural outflow, so show exact representability and consistency directly instead of invoking the enclosed-flow theorem.
-'''
-deps = ["example_8_1_1", "IsDiscreteNavierStokes"]
-
-[[node]]
 id = "remark_8_7"
 kind = "theorem"
 source = 'elman2014finite, Remark 8.7'
