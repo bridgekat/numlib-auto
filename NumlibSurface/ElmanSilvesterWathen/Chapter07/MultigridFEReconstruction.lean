@@ -64,7 +64,7 @@ theorem convectionDiffusionReconstruct_residual
 /-- Transposed prolongation restricts the fine residual to the coarse
 weak test functions. This holds when the coarse stiffness is assembled
 by rediscretization as well. -/
-theorem convectionDiffusionReconstruct_restriction [Fintype m]
+theorem convectionDiffusionReconstruct_restriction
     (φ : n → U) (ψ : m → U) (P : Matrix n m ℝ)
     (hP : ∀ j, ψ j = convectionDiffusionReconstruct φ (fun i => P i j))
     (r : U →ₗ[ℝ] ℝ) (j : m) :
