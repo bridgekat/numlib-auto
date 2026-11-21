@@ -1,0 +1,18 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'globalBrickNodalSpaces'
+kind = 'definition'
+source = 'elman2014finite, §1.3.4, conforming physical trilinear and triquadratic spaces'
+
+[[node]]
+id = 'globalBrickNodalSpaces_properties'
+source = 'elman2014finite, §1.3.4, physical free nodal bases and incident-cell support'
+
+[[node]]
+id = 'PoissonBrickMesh.nodalAssembly'
+source = 'elman2014finite, §1.3.4, conforming physical brick nodal assembly'
+
+[[node]]
+id = 'PoissonBrickNodalFamily.shape_contDiff'
+source = 'elman2014finite, §1.3.4, smoothness of the physical tensor shapes within each chart'

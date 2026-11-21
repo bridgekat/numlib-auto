@@ -1,0 +1,87 @@
+[[node]]
+id = 'AffineNodalAssembly'
+source = 'Local nodal families with compatible closed-cell and homogeneous boundary traces'
+
+[[node]]
+id = 'AffineNodalAssembly.nodes'
+source = 'Physical nodes of the finite mesh'
+
+[[node]]
+id = 'AffineNodalAssembly.freeNodes'
+source = 'Physical nodes outside the homogeneous boundary'
+
+[[node]]
+id = 'AffineNodalAssembly.interpolate'
+source = 'Glued linear nodal interpolation operator'
+
+[[node]]
+id = 'AffineNodalAssembly.interpolate_eqOn'
+source = 'Local interpolation agrees with the global function on the closed cell'
+
+[[node]]
+id = 'AffineNodalAssembly.interpolate_continuousOn'
+source = 'Continuity on the closed mesh'
+
+[[node]]
+id = 'AffineNodalAssembly.interpolate_memSobolev'
+source = 'First-order Sobolev conformity'
+
+[[node]]
+id = 'AffineNodalAssembly.interpolate_node_value'
+source = 'Prescribed value at a physical node'
+
+[[node]]
+id = 'AffineNodalAssembly.interpolate_exists_mem_zero'
+source = 'Sobolev realization with homogeneous boundary values'
+
+[[node]]
+id = 'AffineNodalAssembly.freeData'
+source = 'Extension of free data by zero'
+
+[[node]]
+id = 'AffineNodalAssembly.freeData_at'
+source = 'Recover the free data at a node'
+
+[[node]]
+id = 'AffineNodalAssembly.freeData_eqOn_zero'
+source = 'Zero values of the free data outside its nodes'
+
+[[node]]
+id = 'AffineNodalAssembly.nodalPatch'
+source = 'Closed cells incident to a physical node'
+
+[[node]]
+id = 'AffineNodalAssembly.nodalHat'
+source = 'Physical nodal hat'
+
+[[node]]
+id = 'AffineNodalAssembly.nodalHat_support'
+source = 'Physical nodal hat supported in the node patch'
+
+[[node]]
+id = 'AffineNodalAssembly.freeExpansion'
+source = 'Expansion in the homogeneous Sobolev space'
+
+[[node]]
+id = 'AffineNodalAssembly.freeExpansion_ae_eq'
+source = 'Physical representative of the Sobolev expansion'
+
+[[node]]
+id = 'AffineNodalAssembly.freeExpansion_injective'
+source = 'Uniqueness of free coefficients'
+
+[[node]]
+id = 'AffineNodalAssembly.space'
+source = 'Range defining the homogeneous finite element space'
+
+[[node]]
+id = 'AffineNodalAssembly.basis'
+source = 'Basis indexed by the free physical nodes'
+
+[[node]]
+id = 'AffineNodalAssembly.basis_apply'
+source = 'The Sobolev basis vector expands its coordinate vector'
+
+[[node]]
+id = 'AffineNodalAssembly.basis_ae_eq'
+source = 'The Sobolev basis vector is represented by its physical nodal hat'

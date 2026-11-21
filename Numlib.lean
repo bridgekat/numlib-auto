@@ -526,6 +526,7 @@ import Numlib.FiniteDifference.Parabolic
 import Numlib.FiniteDifference.Stencil
 import Numlib.FiniteDifference.TwoLevel
 import Numlib.FiniteDifference.VonNeumann
+import Numlib.FiniteElement.AffineNodalAssembly
 import Numlib.FiniteElement.BoundaryInterpolation
 import Numlib.FiniteElement.Interpolation
 import Numlib.FiniteElement.Interval

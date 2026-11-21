@@ -76,17 +76,6 @@ source = 'elman2014finite, §1.3.2'
 deps = ['quadrilateralNodalSpaces', 'quadrilateralMap_injOn_of_convex_vertices']
 
 [[node]]
-id = 'globalBrickNodalSpaces'
-kind = 'definition'
-desc = '''
-BrickConformingSpace constructs the uniform cubic Q1 case with homogeneous
-Dirichlet data. Extend the Q1 and Q2 nodal construction to the general
-face-to-face brick mesh with shared physical traces and Sobolev conformity.
-'''
-source = 'elman2014finite, §1.3.4'
-deps = ['brickNodalSpaces']
-
-[[node]]
 id = 'quadrilateralNodalSpaces'
 source = 'elman2014finite, §1.3.2, (1.26)–(1.27)'
 
