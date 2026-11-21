@@ -236,3 +236,7 @@ sufficient time condition. Lower time regularity and spatial corner
 regularity remain open.
 '''
 deps = ['classicalUnsteady_implies_weak', 'classicalUnsteadyL2_timeRegularity_of_uniform']
+
+[[node]]
+id = 'stepOutlet_verticalVelocity_endpoints'
+source = 'elman2014finite, Examples 3.1.2 and 8.1.2, wall traces at the outlet endpoints'

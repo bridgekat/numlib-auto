@@ -1655,6 +1655,53 @@ theorem stepStokes_outlet_pressure_integral {u : V → V} {p : V → ℝ}
   rw [stepOutlet_integral_arclength p]
   exact step_outlet_pressureMean hU hu houtlet hs hwall₀ hwall₁ htraction
 
+/-- Continuity through the two no-slip walls gives zero vertical velocity at
+the outlet endpoints, even when the prescribed trace is only given almost everywhere. -/
+theorem stepOutlet_verticalVelocity_endpoints {u : V → V}
+    (hu : ContinuousOn u (closure (stepReferenceDomain : Set V)))
+    (hzero : ∀ᵐ x ∂stepBoundaryData.σ.restrict stepOutletᶜ, u x 1 = 0) :
+    u (backwardFacingStepOutletPoint 0) 1 = 0 ∧ u (backwardFacingStepOutletPoint 2) 1 = 0 := by
+  have hwall (i : Fin 4) (hi : i = 1 ∨ i = 3) :
+      EqOn (fun x => u x 1) 0 (segment ℝ ((stepElem i).1 1) ((stepElem i).1 2)) := by
+    let P := (stepElem i).1 1
+    let Q := (stepElem i).1 2
+    let E := openSegment ℝ P Q
+    have hE : E ⊆ stepOutletᶜ := by
+      intro x hx hx'
+      change x 0 = 5 ∧ x 1 ∈ Ioo (-1 : ℝ) 1 at hx'
+      change x ∈ openSegment ℝ P Q at hx
+      rw [openSegment_eq_image_lineMap] at hx
+      obtain ⟨t, _, rfl⟩ := hx
+      rcases hi with rfl | rfl
+      · have hy : AffineMap.lineMap P Q t 1 = 1 := by
+          rw [stepCoord_lineMap]
+          change (1 - t) * (planeVector (-1) 1) 1 + t * (planeVector 5 1) 1 = 1
+          simp only [planeVector_one_coord]
+          ring
+        exact hx'.2.2.not_ge hy.ge
+      · have hy : AffineMap.lineMap P Q t 1 = -1 := by
+          rw [stepCoord_lineMap]
+          change (1 - t) * (planeVector 5 (-1)) 1 + t * (planeVector 0 (-1)) 1 = -1
+          simp only [planeVector_one_coord]
+          ring
+        exact hx'.2.1.not_ge hy.le
+    have hm : stepBoundaryData.σ.restrict E = EuclideanSpace.edgeMeasure P Q :=
+      stepFace_restrict ((stepBoundaryEdge_iff i 1).mpr (Or.inl rfl)) rfl
+    have hz := ae_mono (Measure.restrict_mono hE le_rfl) hzero
+    rw [hm] at hz
+    exact EuclideanSpace.eqOn_segment_of_ae_eq
+      (stepTriangulation.vertex_ne_vertex_add_one (stepElem i) 1)
+      ((EuclideanSpace.proj 1).continuous.comp_continuousOn
+        (hu.mono (stepTriangulation.segment_subset_closure (stepElem i) 1 2)))
+      continuousOn_const hz
+  constructor
+  · have h := hwall 3 (Or.inr rfl) (left_mem_segment ℝ ((stepElem 3).1 1) ((stepElem 3).1 2))
+    change u (planeVector 5 (-1)) 1 = 0 at h
+    simpa only [backwardFacingStepOutletPoint, zero_sub] using h
+  · have h := hwall 1 (Or.inl rfl) (right_mem_segment ℝ ((stepElem 1).1 1) ((stepElem 1).1 2))
+    change u (planeVector 5 1) 1 = 0 at h
+    norm_num [backwardFacingStepOutletPoint, h]
+
 end StepBoundaryIdentities
 
 end ElmanSilvesterWathen.Chapter10

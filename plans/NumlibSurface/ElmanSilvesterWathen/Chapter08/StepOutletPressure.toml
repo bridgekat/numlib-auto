@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = 'backwardFacingStep_outlet_trace'
+source = 'elman2014finite, Example 8.1.2, zero pressure mean for the physical steady outlet'

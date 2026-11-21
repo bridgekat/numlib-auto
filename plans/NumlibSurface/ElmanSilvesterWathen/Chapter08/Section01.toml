@@ -65,13 +65,6 @@ id = "backwardFacingStep_mean_outflow_pressure"
 source = 'elman2014finite, Example 8.1.2'
 
 [[node]]
-id = "backwardFacingStep_outlet_trace"
-kind = 'theorem'
-desc = 'For a sufficiently regular classical solution on an explicit step surface, derive the endpoint values, tangential derivative, outlet incompressibility, and pointwise traction hypotheses of the pressure-mean theorem.'
-source = 'elman2014finite, Example 8.1.2'
-deps = ["backwardFacingStepData", "backwardFacingStep_mean_outflow_pressure", "IsSteadyNavierStokes"]
-
-[[node]]
 id = "regularizedCavityData"
 source = 'elman2014finite, Example 8.1.3'
 
