@@ -420,13 +420,6 @@ deps = ["poissonCoarseMatrix_assembly", "theorem_2_9_p1", "_root_.ElmanSilvester
 source = 'elman2014finite, (2.42)–(2.44), physical P₁ refinement'
 
 [[node]]
-id = 'poissonNeumannTransfer_kernel'
-kind = 'theorem'
-source = 'elman2014finite, (2.50), Figure 2.4'
-desc = 'Include the endpoint degrees of freedom in 1D, reproduce (2.50), and prove that its transpose kernel has the listed midpoint second-difference basis. Distinguish the kernel of Pᵀ from the kernel of Pᵀ A.'
-deps = ["poissonGridTransfer"]
-
-[[node]]
 id = 'poissonSineBasis'
 source = 'elman2014finite, §1.6, orthogonality and completeness of the interval sine modes'
 

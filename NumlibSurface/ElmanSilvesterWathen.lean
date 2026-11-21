@@ -72,6 +72,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.BrickJacobi
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.BrickPhysicalStiffness
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.CubicMultigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.NeumannMultigrid
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.NeumannTransferKernel
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.RectangularQ2Stiffness
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareQ2Multigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.UniformSquareTriangles
@@ -531,6 +532,9 @@ GMRES bound for exact invertible block preconditioning.
   complement with spectral radius below one.
 * **Equation (2.49)** (correction). The kernel of exact coarse correction is the
   prolongated coarse space. A single cycle can also remove error through smoothing.
+* **Figure 2.4** (qualification). The midpoint oscillations span the
+  transpose-restriction kernel. On a five-node Neumann grid, a midpoint
+  oscillation gives a nonzero stiffness-weighted restriction.
 * **Section 2.5.3** (reading). The direct interpolation formula uses the full
   row sum. The checked construction requires a strong coarse neighbor for each
   fine row and establishes positive definiteness of the Galerkin coarse problem.

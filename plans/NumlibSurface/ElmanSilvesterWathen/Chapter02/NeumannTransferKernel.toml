@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'neumannMidpointOscillation'
+source = 'elman2014finite, (2.50) and Figure 2.4, midpoint oscillations'
+
+[[node]]
+id = 'poissonNeumannTransfer_kernel'
+source = 'elman2014finite, (2.50) and Figure 2.4, basis of the restriction kernel'
+
+[[node]]
+id = 'poissonNeumannTransfer_kernel_stiffness_counterexample'
+source = 'elman2014finite, qualification following Figure 2.4, stiffness-weighted restriction'
