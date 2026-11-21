@@ -1,0 +1,37 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "lscMacroelementArea"
+source = 'elman2014finite, Eq. (9.57), macroelement area'
+
+[[node]]
+id = "leastSquaresCommutatorFirstStabilizer"
+source = 'elman2014finite, Eq. (9.55), weighted $Q_1$–$P_0$ pressure pairing'
+
+[[node]]
+id = "leastSquaresCommutatorSecondStabilizer"
+source = 'elman2014finite, Eq. (9.57), weighted $Q_1$–$P_0$ pressure pairing'
+
+[[node]]
+id = "leastSquaresCommutatorStabilizers_expansion"
+source = 'elman2014finite, Eqs. (9.55), (9.57), arclength form on cell constants'
+
+[[node]]
+id = "IsLeastSquaresCommutatorPotentialRow"
+source = 'elman2014finite, Eq. (9.54), auxiliary divergence equation'
+
+[[node]]
+id = "leastSquaresCommutatorPotentialRow_iff"
+source = 'elman2014finite, Eqs. (9.54)–(9.55), normalized jump form of the divergence equation'
+
+[[node]]
+id = "leastSquaresCommutatorMacroelementMatrix"
+source = 'elman2014finite, Eqs. (9.55), (9.57), assembled pressure matrices'
+
+[[node]]
+id = "leastSquaresCommutatorMacroelementMatrix_bilinear"
+source = 'elman2014finite, Eqs. (9.55), (9.57), matrix representation'
+
+[[node]]
+id = "q1p0MacroelementSecondSchur_eq_scaled"
+source = 'elman2014finite, p. 383, rectangular scaling in the Schur comparison'

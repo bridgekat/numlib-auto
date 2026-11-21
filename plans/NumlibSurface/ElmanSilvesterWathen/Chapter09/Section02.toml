@@ -149,23 +149,6 @@ id = "pressurePotential_macroelement_spectrum"
 source = 'elman2014finite, Eqs. (9.52)–(9.53) and Table 9.1'
 
 [[node]]
-id = "leastSquaresCommutatorFirstStabilizer"
-kind = "definition"
-source = 'elman2014finite, Eqs. (9.54)–(9.56)'
-desc = '''
-On the congruent four-cell macroelement the checked C₁ is one quarter of the normalized cycle jump. Assemble this scaling over general Q₁–P₀ macroelement families and connect the assembled stabilizer to the auxiliary incompressibility equation b(u,q)−c₁(p,q)=0. The rectangular Q₁–Q₁ form and its local and assembled matrices are proved.
-'''
-
-[[node]]
-id = "leastSquaresCommutatorSecondStabilizer"
-kind = "definition"
-source = 'elman2014finite, Eqs. (9.57)–(9.58)'
-desc = '''
-The congruent four-cell mass-scaled diffusion factor 81ν/(16(h_x h_y)²) is checked. In the following Schur comparison the printed factor 36ν/(h_x h_y)² is for the square patch. For aspect ratio r=h_x/h_y, verify the factor 9ν(r+1/r)²/(h_x h_y)² using (3.67). Assemble Q₁–P₀ C₂ with ν/(4|M|) times the normalized macroelement jumps. The rectangular equal-order weighted projection and its kernel are proved. The physical inverse hypotheses for the assembled least-squares commutator factors remain to be established.
-'''
-deps = ["leastSquaresCommutatorFirstStabilizer"]
-
-[[node]]
 id = "stabilizedLeastSquaresCommutator"
 source = 'elman2014finite, Eq. (9.59)'
 
@@ -323,3 +306,12 @@ desc = '''
 Realize the conforming pressure basis and its partition of unity from a particular cavity mesh. Identify the physical mass with nodal scatter assembly and verify any wind regularity, tangency, and solenoidality from the chosen iterate. Identify the shared pressure node index with the conforming basis and apply the operators to the physical velocity, divergence and stabilization blocks.
 '''
 deps = ['pcdPressureMass', 'enclosedPCD_neumann_oseen']
+
+[[node]]
+id = "leastSquaresCommutator_macroelement_factors_invertible"
+kind = "theorem"
+source = 'elman2014finite, Eq. (9.59), well-definedness of the physical preconditioner'
+desc = """
+Establish invertibility of the two assembled stabilized factors on a pressure gauge under precise velocity mass, diffusion, convection, and global inter-macroelement divergence hypotheses.
+"""
+deps = ["leastSquaresCommutatorFirstStabilizer", "leastSquaresCommutatorSecondStabilizer"]

@@ -212,6 +212,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.ContinuousSmallData
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.OptimalConstants
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.MacroelementLeastSquaresCommutator
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.MixedPCD
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureGradient
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureConvectionFlux
