@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "squareStokesBoundaryData"
+source = 'elman2014finite, Example 3.1.1 and §3.2, arclength, normal and Gauss–Green formula'
+
+[[node]]
+id = "squareStokesBoundaryData_surface"
+source = 'elman2014finite, Example 3.1.1 and §3.2, agreement with the classical square surface'
+
+[[node]]
+id = "squareStokesTraceFamily"
+source = 'elman2014finite, Example 3.1.1 and §3.2, Sobolev traces on the square'
+
+[[node]]
+id = "squareStokes_isSobolevExtensionDomainAll"
+source = 'elman2014finite, Example 3.1.1 and §3.2, Sobolev extension for the weak velocity fields'
