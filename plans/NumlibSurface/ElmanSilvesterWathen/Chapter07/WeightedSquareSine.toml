@@ -11,52 +11,42 @@ source = 'elman2014finite, Lemma 7.6'
 [[node]]
 id = 'weightedSquareSine_contDiff'
 source = 'elman2014finite, Lemma 7.6'
-deps = ['weightedSquareSine']
 
 [[node]]
 id = 'weightedSquareSine_strongEigenpair'
 source = 'elman2014finite, Lemma 7.6'
-deps = ['weightedSquareSine', 'weightedSquareSineEigenvalue']
 
 [[node]]
 id = 'weightedSquareSine_zero_on_frontier'
 source = 'elman2014finite, Lemma 7.6'
-deps = ['weightedSquareSine']
 
 [[node]]
 id = 'weightedSquareSineH2'
 source = 'elman2014finite, Lemma 7.6'
-deps = ['weightedSquareSine_contDiff']
 
 [[node]]
 id = 'weightedSquareSineH2_ae_eq'
 source = 'elman2014finite, Lemma 7.6'
-deps = ['weightedSquareSineH2']
 
 [[node]]
 id = 'weightedSquareSineH10'
 source = 'elman2014finite, Lemma 7.6'
-deps = ['weightedSquareSine_zero_on_frontier', 'weightedSquareSineH2']
 
 [[node]]
 id = 'weightedSquareSineH10_ae_eq'
 source = 'elman2014finite, Lemma 7.6'
-deps = ['weightedSquareSineH10']
 
 [[node]]
 id = 'weightedSquareSine_trace_eq_zero'
 source = 'elman2014finite, Lemma 7.6'
-deps = ['weightedSquareSineH10']
 
 [[node]]
 id = 'weightedSquareSineH10_ne_zero'
 source = 'elman2014finite, Lemma 7.6'
-deps = ['weightedSquareSineH10_ae_eq']
 
 [[node]]
 id = 'weightedSquareSineEigenvalue_first_le'
 source = 'elman2014finite, Lemma 7.6'
-deps = ['weightedSquareSineEigenvalue']
 
 [[node]]
 id = 'squareConvectionDiffusionDirichletForm'
@@ -65,14 +55,11 @@ source = 'elman2014finite, Lemma 7.6'
 [[node]]
 id = 'weightedSquareSine_weakEigenpair'
 source = 'elman2014finite, Lemma 7.6'
-deps = ['squareConvectionDiffusionDirichletForm', 'weightedSquareSine_strongEigenpair', 'weightedSquareSineH10_ne_zero', 'IsWeakMultiplication']
 
 [[node]]
 id = 'weightedSquareSine_weakEigenvalue_iff'
 source = 'elman2014finite, Lemma 7.6'
-deps = ['weightedSquareSine_weakEigenpair', '_root_.IntegralOperator.ae_eq_zero_of_integral_mul_basis_products']
 
 [[node]]
 id = 'lemma_7_6'
 source = 'elman2014finite, Lemma 7.6'
-deps = ['weightedSquareSine_weakEigenpair', 'weightedSquareSine_weakEigenvalue_iff', 'weightedSquareSineEigenvalue_first_le']

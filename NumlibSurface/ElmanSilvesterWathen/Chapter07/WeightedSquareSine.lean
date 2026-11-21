@@ -198,6 +198,7 @@ private theorem weightedSquareSine_existsH2 (ε : ℝ) (w : V) (j m : ℕ) :
 def weightedSquareSineH2 (ε : ℝ) (w : V) (j m : ℕ) : SobolevEuclidean 2 2 2 G :=
   (weightedSquareSine_existsH2 ε w j m).choose
 
+/-- The physical second-order Sobolev mode agrees almost everywhere with the sine formula. -/
 theorem weightedSquareSineH2_ae_eq (ε : ℝ) (w : V) (j m : ℕ) :
     fn (weightedSquareSineH2 ε w j m) =ᵐ[μG] weightedSquareSine ε w j m :=
   (weightedSquareSine_existsH2 ε w j m).choose_spec
@@ -213,6 +214,7 @@ def weightedSquareSineH10 (ε : ℝ) (w : V) (j m : ℕ) : SobolevEuclideanZero 
     (weightedSquareSine_contDiff (q := 1) ε w j m).continuous.continuousOn
     (fun _ hx => weightedSquareSine_zero_on_frontier ε w j m hx)⟩
 
+/-- The homogeneous first-order Sobolev mode agrees almost everywhere with the sine formula. -/
 theorem weightedSquareSineH10_ae_eq (ε : ℝ) (w : V) (j m : ℕ) :
     fn (weightedSquareSineH10 ε w j m : SobolevEuclidean 2 1 2 G)
       =ᵐ[μG] weightedSquareSine ε w j m :=
@@ -466,7 +468,8 @@ private theorem squareConvectionDiffusionDirichletForm_adjoint (ε : ℝ) (w : V
       -convectionForm G (unitSquareConstantWind w) v.val u.val :=
     convectionForm_skew T unitSquare_hasSmoothDensity continuousOn_const hC hW u.val v.val ht
   have hd : Elliptic.dirichletForm G u.val v.val = Elliptic.dirichletForm G v.val u.val := by
-    simpa only [starRingEnd_apply, star_trivial] using Elliptic.dirichletForm_isHermitian G u.val v.val
+    simpa only [starRingEnd_apply, star_trivial] using
+      Elliptic.dirichletForm_isHermitian G u.val v.val
   change convectionDiffusionForm G ε (unitSquareConstantWind w) u.val v.val =
     convectionDiffusionForm G ε (unitSquareConstantWind (-w)) v.val u.val
   rw [convectionDiffusionForm_apply, convectionDiffusionForm_apply,
