@@ -1,0 +1,34 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'poissonFullMultigrid_energy_bound'
+source = 'elman2014finite, §2.5.2 and Figure 2.6, first-order error propagation through nested iteration'
+
+[[node]]
+id = 'poissonVWork'
+source = 'elman2014finite, §2.5.2 and Algorithm 2.7, V-cycle arithmetic work recurrence'
+
+[[node]]
+id = 'poissonFullVWork'
+source = 'elman2014finite, §2.5.2 and Figure 2.6, nested iteration arithmetic work recurrence'
+
+[[node]]
+id = 'poissonFullVWork_le'
+source = 'elman2014finite, §2.5.2, geometric coarsening gives linear finest-level work'
+
+[[node]]
+id = 'poissonSquareFMGLoad'
+source = 'elman2014finite, (1.19) and Figure 2.6, common physical load on all square levels'
+
+[[node]]
+id = 'poissonSquareFMGExact'
+source = 'elman2014finite, (1.20) and Figure 2.6, exact coefficient solutions on the square hierarchy'
+
+[[node]]
+id = 'poissonSquareFullMultigrid'
+source = 'elman2014finite, Figure 2.6, physical square Q₁ nested iteration using one V-cycle per level'
+
+[[node]]
+id = 'poissonFullMultigrid_work_accuracy'
+kind = 'theorem'
+source = 'elman2014finite, §2.5.2, Figure 2.6 and preceding paragraph'

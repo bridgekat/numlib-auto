@@ -495,13 +495,6 @@ id = 'uniformSquareQ1Spectrum_extrema'
 source = 'elman2014finite, §1.6, exact attained extrema preceding (1.125)'
 
 [[node]]
-id = 'poissonFullMultigrid_work_accuracy'
-kind = 'theorem'
-source = 'elman2014finite, §2.5.2, Figure 2.6 and preceding paragraph'
-desc = 'Prove linear finest-level work under geometric coarsening and proportional fixed work per level. Connect the nested-iteration error recursion to a uniform cycle contraction and the approximation estimates for the physical sequence of Poisson discrete solutions.'
-deps = ["poissonFullMultigrid", "theorem_2_15_geometric"]
-
-[[node]]
 id = 'poissonCoarseMatrix_mulVec_correction'
 source = 'elman2014finite, Algorithm 2.6, coarse solve'
 
@@ -534,3 +527,11 @@ deps = ['theorem_2_14_physicalSquareQ1', 'theorem_2_14_jacobi', 'theorem_2_9', '
 [[node]]
 id = 'poissonAxisScatter_toeplitz'
 source = 'elman2014finite, Problems 1.37 and 1.38, interval assembly of two-slot Toeplitz blocks'
+
+[[node]]
+id = 'poissonGalerkinFromLoad_isSolution'
+source = 'elman2014finite, (1.19)–(1.23) and (2.48), exact assembled Galerkin solutions'
+
+[[node]]
+id = 'poissonStiffness_energyNorm'
+source = 'elman2014finite, (1.113) and (2.64), agreement of physical and stiffness energy norms'

@@ -2373,7 +2373,9 @@ noncomputable def poissonGalerkinFromLoad [DecidableEq I]
     (φ : Module.Basis I ℝ S) (r : I → ℝ) : H₁[Ω] :=
   poissonBasisExpansion φ ((poissonStiffness φ)⁻¹ *ᵥ r)
 
-private theorem poissonGalerkinFromLoad_isSolution [DecidableEq I]
+/-- In a positive definite free basis, solving the stiffness system with
+the physical load entries satisfies the homogeneous Galerkin equations. -/
+theorem poissonGalerkinFromLoad_isSolution [DecidableEq I]
     (φ : Module.Basis I ℝ S) (hA : (poissonStiffness φ).PosDef) (f : poissonL2 Ω) :
     isPoissonGalerkinSolution S 0 (Elliptic.load Ω f)
       (poissonGalerkinFromLoad φ (fun i => Elliptic.load Ω f (φ i))) := by
@@ -2385,7 +2387,9 @@ private theorem poissonGalerkinFromLoad_isSolution [DecidableEq I]
     simp only [map_zero, zero_apply, sub_zero])
   simpa only [zero_add, poissonGalerkinFromLoad, poissonBasisExpansion_apply, a] using hs
 
-private theorem poissonStiffness_energyNorm [DecidableEq I]
+/-- The algebraic stiffness energy norm equals the gradient norm of the
+corresponding conforming finite element function. -/
+theorem poissonStiffness_energyNorm [DecidableEq I]
     (φ : Module.Basis I ℝ S) (a : I → ℝ) :
     energyNorm (L (poissonStiffness φ)) (WithLp.toLp 2 a) =
       gradNorm (poissonBasisExpansion φ a) := by
