@@ -503,6 +503,7 @@ import Numlib.Eigen.NumericalRange
 import Numlib.Eigen.Pencil
 import Numlib.Eigen.PeriodicSchur
 import Numlib.Eigen.Perturbation
+import Numlib.Eigen.CompactEigenvalueBranch
 import Numlib.Eigen.PowerMethod
 import Numlib.Eigen.Pseudospectrum
 import Numlib.Eigen.QRAlgorithm

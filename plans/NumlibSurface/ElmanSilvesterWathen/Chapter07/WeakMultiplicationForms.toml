@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = 'weakMultiplicationForm'
+source = 'elman2014finite, (7.27)–(7.28), bounded physical weighted volume form'
+
+[[node]]
+id = 'weakMultiplicationForm_apply'
+source = 'elman2014finite, (7.27)–(7.28), exact integration formula'
+
+[[node]]
+id = 'isCompactOperator_weakMultiplicationForm'
+source = 'elman2014finite, Theorem 7.8, compact weighted form'
+
+[[node]]
+id = 'IsWeakMultiplication.exists_convergent_solutionOperators'
+source = 'elman2014finite, Theorem 7.8 and (7.33)–(7.34), operator-norm convergence of the physical discrete pencils'

@@ -1,0 +1,9 @@
+namespace = "IsCompactOperator"
+
+[[node]]
+id = 'exists_continuous_eigenpair_of_simple'
+source = 'elman2014finite, Theorem 7.8, persistence of a simple real eigenvalue'
+
+[[node]]
+id = 'tendsto_greatest_real_eigenvalue_of_simple'
+source = 'elman2014finite, Theorem 7.8, ordered compact eigenvalue convergence'
