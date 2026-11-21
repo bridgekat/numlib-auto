@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "exists_solenoidal_navierStokes_of_compactEmbedding"
+source = 'elman2014finite, (8.13), arbitrary-data solenoidal solution'
+
+[[node]]
+id = "exists_weakNavierStokes_enclosed_of_compactEmbedding"
+source = 'elman2014finite, (8.10)–(8.13), pressure recovery'
+
+[[node]]
+id = "enclosedNavierStokes_exists_of_divergenceLift"
+source = 'elman2014finite, §8.2, arbitrary data and mean-zero pressure'
