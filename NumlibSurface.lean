@@ -270,6 +270,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.MinresLocal
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareConditionAsymptotics
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquarePhysicalStencil
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.UniformSquarePartition
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareCoefficientEstimates
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02

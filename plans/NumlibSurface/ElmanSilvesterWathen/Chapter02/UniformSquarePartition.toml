@@ -1,0 +1,10 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'mem_poissonUniformSquareCell'
+source = 'elman2014finite, §1.6 and §2.5, physical uniform square cells'
+
+[[node]]
+id = 'poissonUniformSquarePartition'
+source = 'elman2014finite, §1.6 and §2.5, physical uniform square grid partition'
+deps = ["mem_poissonUniformSquareCell"]
