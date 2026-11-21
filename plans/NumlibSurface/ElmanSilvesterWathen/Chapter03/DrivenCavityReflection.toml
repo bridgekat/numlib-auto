@@ -1,0 +1,65 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'cavityReflection'
+source = 'elman2014finite, Example 3.1.3, physical centerline isometry'
+
+[[node]]
+id = 'cavityReflection_coordinates'
+source = 'elman2014finite, Example 3.1.3, exact reflected coordinates'
+
+[[node]]
+id = 'cavityReflection_mem_square'
+source = 'elman2014finite, Example 3.1.3, invariance of the physical square'
+
+[[node]]
+id = 'cavityLidSpeed_neg'
+source = 'elman2014finite, Example 3.1.3, even lid speeds for all three profiles'
+
+[[node]]
+id = 'cavityLidVelocity_reflect'
+source = 'elman2014finite, Example 3.1.3, invariance of the prescribed lid data'
+
+[[node]]
+id = 'cavityReflectedVelocity'
+source = 'elman2014finite, Example 3.1.3, signed reflected velocity'
+
+[[node]]
+id = 'cavityReflectedPressure'
+source = 'elman2014finite, Example 3.1.3, signed reflected pressure'
+
+[[node]]
+id = 'cavityReflection_stokesEquations'
+source = 'elman2014finite, Example 3.1.3, invariance of the classical Stokes equations'
+
+[[node]]
+id = 'cavityReflectedPressure_integral'
+source = 'elman2014finite, Example 3.1.3, preservation of the mean-zero pressure gauge'
+
+[[node]]
+id = 'cavity_pressure_antisymm_classical'
+source = 'elman2014finite, Example 3.1.3, antisymmetry under uniqueness in the classical class'
+
+[[node]]
+id = 'cavityReflection_exists_sobolevPullback'
+source = 'elman2014finite, Example 3.1.3, weak partials of the physical pullback'
+
+[[node]]
+id = 'cavityReflection_measurePreserving_boundary'
+source = 'elman2014finite, Example 3.1.3, arclength invariance'
+
+[[node]]
+id = 'cavitySobolevReflection'
+source = 'elman2014finite, Example 3.1.3, scalar Sobolev pullback'
+
+[[node]]
+id = 'cavitySobolevReflection_fn'
+source = 'elman2014finite, Example 3.1.3, physical reflected volume representative'
+
+[[node]]
+id = 'cavitySobolevReflection_isometry'
+source = 'elman2014finite, Example 3.1.3, exact Sobolev norm preservation'
+
+[[node]]
+id = 'cavitySobolevReflection_trace'
+source = 'elman2014finite, Example 3.1.3, commutation with the physical Sobolev trace'

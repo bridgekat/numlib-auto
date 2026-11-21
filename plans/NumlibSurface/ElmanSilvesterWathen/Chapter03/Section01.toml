@@ -98,9 +98,9 @@ source = 'elman2014finite, Example 3.1.3'
 [[node]]
 id = 'cavity_pressure_antisymm'
 kind = 'theorem'
-desc = 'For symmetric lid data admitting a unique normalized weak solution, show pressure antisymmetry across the vertical centerline by reflecting the solution and using uniqueness in the mean-zero gauge.'
+desc = 'The physical reflection, its scalar Sobolev isometry and trace covariance, and pressure antisymmetry in the unique normalized classical class are verified. Transport the vector weak momentum and continuity forms and use uniqueness in the mean-zero weak class.'
 source = 'elman2014finite, Example 3.1.3'
-deps = ['example_3_1_3']
+deps = ['example_3_1_3', 'cavitySobolevReflection_trace', 'cavity_pressure_antisymm_classical']
 
 [[node]]
 id = 'example_3_1_4'
