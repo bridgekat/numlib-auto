@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'poissonBrickH2_continuous_zeroBoundary'
+source = 'elman2014finite, §1.3.4 and §2.5.1, boundary admissibility of the cubic interpolant'
+
+[[node]]
+id = 'poissonBrickQ1Galerkin_weak_gradient_bound'
+source = 'elman2014finite, Theorem 1.3 and §2.5.1, first-order estimate for homogeneous cubic weak solutions'
