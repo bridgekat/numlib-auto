@@ -1,0 +1,45 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'poissonSquareLevelWidth_pos'
+source = 'elman2014finite, §2.5.2, positive physical level width'
+
+[[node]]
+id = 'poissonSquareLevelSpace'
+source = 'elman2014finite, §2.5.2, homogeneous physical square level space'
+
+[[node]]
+id = 'poissonSquareLevelBasis'
+source = 'elman2014finite, §2.5.2, physical free-node level basis'
+
+[[node]]
+id = 'poissonSquareLevelSpace_le_succ'
+source = 'elman2014finite, (2.42), nested physical square spaces'
+
+[[node]]
+id = 'poissonSquareLevelBasis_prolong'
+source = 'elman2014finite, (2.42), physical basis realization of assembled prolongation'
+
+[[node]]
+id = 'poissonSquareLevelBasis_stiffness'
+source = 'elman2014finite, (2.48), physical square level stiffness'
+
+[[node]]
+id = 'poissonSquareLevelBasis_mass'
+source = 'elman2014finite, Lemma 2.8, physical square level mass'
+
+[[node]]
+id = 'poissonSquareLevelMesh'
+source = 'elman2014finite, §2.5.2, physical bilinear cell mesh'
+
+[[node]]
+id = 'poissonSquareLevelMesh_cells'
+source = 'elman2014finite, §2.5.2, physical square cell realization'
+
+[[node]]
+id = 'poissonSquareLevelSpace_le_zero'
+source = 'elman2014finite, §2.5.2, homogeneous Dirichlet conformity'
+
+[[node]]
+id = 'poissonSquareLevelMesh_q1Interp_mem'
+source = 'elman2014finite, Theorems 1.19 and 2.9, admissible homogeneous bilinear interpolation'
