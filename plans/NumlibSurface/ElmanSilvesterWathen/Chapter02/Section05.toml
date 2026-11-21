@@ -306,15 +306,6 @@ id = 'poissonFullMultigrid'
 source = 'elman2014finite, §2.5.2, Figure 2.6 and its preceding paragraph'
 
 [[node]]
-id = 'remark_2_16'
-kind = 'theorem'
-desc = '''
-For pure Neumann matrices with constants as their nullspaces, Pᵀ maps every fine compatible residual into the coarse compatible space iff P1_c∈span(1_f). Interpolatory P preserves constants. Restricted to the appropriate quotients with compatible smoothing and coarse solves, lift the nonsingular two-grid identities and convergence estimates to the consistent semidefinite problem.
-'''
-deps = ["poissonGridTransfer", "neumannPoisson_compatible_normalization"]
-source = 'elman2014finite, Remark 2.16'
-
-[[node]]
 id = 'remark_2_17'
 kind = 'theorem'
 desc = '''

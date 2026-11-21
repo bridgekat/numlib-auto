@@ -1,0 +1,53 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'neumannTransposeRestriction_compatible_iff'
+source = 'elman2014finite, Remark 2.16, compatibility iff preserving constants up to a scalar'
+
+[[node]]
+id = 'neumannTransposeRestriction_mem_range'
+source = 'elman2014finite, Remark 2.16, preservation of consistent residuals'
+
+[[node]]
+id = 'singularRangeOperator_starProjection'
+source = 'elman2014finite, Remark 2.16, normalized representatives of the same solution class'
+
+[[node]]
+id = 'poissonNeumannRangeTransfer'
+source = 'elman2014finite, Remark 2.16, prolongation and restriction on compatible ranges'
+
+[[node]]
+id = 'poissonNeumannRangeTransfer_adjoint'
+source = 'elman2014finite, Remark 2.16, adjoint compatible transfer'
+
+[[node]]
+id = 'poissonNeumannRangeTransfer_galerkin'
+source = 'elman2014finite, Remark 2.16 and (2.48), compatible Galerkin identity'
+
+[[node]]
+id = 'neumannLinearInterpolation'
+source = 'elman2014finite, (2.50), endpoint-inclusive interval prolongation'
+
+[[node]]
+id = 'neumannLinearInterpolation_preserves_one'
+source = 'elman2014finite, Remark 2.16 and (2.50), preservation of constants'
+
+[[node]]
+id = 'poissonNeumannLiftResponse'
+source = 'elman2014finite, Remark 2.16, normalized multigrid correction'
+
+[[node]]
+id = 'poissonNeumannResidualCorrection_project'
+source = 'elman2014finite, Remark 2.16, projected residual iteration'
+
+[[node]]
+id = 'poissonNeumannEnergy_eq_range'
+source = 'elman2014finite, Remark 2.16, semidefinite energy of the normalized representative'
+
+[[node]]
+id = 'poissonNeumannResidualCorrection_contraction'
+source = 'elman2014finite, Remark 2.16, transport of contraction bounds from the compatible range'
+
+[[node]]
+id = 'remark_2_16'
+source = 'elman2014finite, Remark 2.16, compatible Neumann multigrid'
