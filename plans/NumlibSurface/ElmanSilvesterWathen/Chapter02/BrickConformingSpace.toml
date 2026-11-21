@@ -87,3 +87,27 @@ source = 'elman2014finite, Problems 1.38 and 1.39, actual cubic Dirichlet stenci
 [[node]]
 id = 'poissonBrickWeakLoad_eq'
 source = 'elman2014finite, Problem 1.38, exact physical cubic load for square-integrable sources'
+
+[[node]]
+id = 'poissonBrickInteriorVertex_mem_domain'
+source = 'elman2014finite, §1.3.4, free cubic nodes lie in the open domain'
+
+[[node]]
+id = 'poissonBrickQ1BasisVector_sum_rep'
+source = 'elman2014finite, §1.3.4, representatives of conforming nodal sums'
+
+[[node]]
+id = 'poissonBrickQ1Interior'
+source = 'elman2014finite, §1.3.4, open coordinate cube'
+
+[[node]]
+id = 'poissonBrickQ1Interior_restrict_eq'
+source = 'elman2014finite, §1.4.2, the closed and open cells have the same volume restriction'
+
+[[node]]
+id = 'poissonBrickQ1Interior_le_domain'
+source = 'elman2014finite, §1.4.2, open cells lie in the physical domain'
+
+[[node]]
+id = 'poissonUniformBrickDomain_open_volume'
+source = 'elman2014finite, §1.4.2, open-cell decomposition of cubic volume'

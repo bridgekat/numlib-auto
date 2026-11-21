@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'poissonReferenceBrick'
+source = 'elman2014finite, §1.3.4, open reference brick'
+
+[[node]]
+id = 'poissonReferenceBrickTensorNode'
+source = 'elman2014finite, §1.3.4, tensor nodal coordinates'
+
+[[node]]
+id = 'poissonBrickTensorInterpolate'
+source = 'elman2014finite, §1.3.4 and (1.77), nodal interpolation on physical affine bricks'
+
+[[node]]
+id = 'poissonBrickTensorInterpolate_affine_bound'
+source = 'elman2014finite, §1.5.2 and (1.79), tensor interpolation on affine bricks'

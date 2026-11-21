@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'poissonBrickQ1Interpolate'
+source = 'elman2014finite, §1.3.4 and (1.77), cubic interpolation using the eight physical vertices'
+
+[[node]]
+id = 'poissonBrickQ1Interpolate_gradient_bound'
+source = 'elman2014finite, (1.79) and (2.58), uniform first-order trilinear local estimate'

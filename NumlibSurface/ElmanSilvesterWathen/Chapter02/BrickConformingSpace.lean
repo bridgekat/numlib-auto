@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Order.Interval.Set.Union
+import Numlib.Analysis.Sobolev.AxisBoxExtension
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.BrickPhysicalStiffness
 
 /-!
@@ -173,7 +174,8 @@ theorem poissonBrickQ1NodalHat_at_vertex (n : ℕ) {h : ℝ} (hh : 0 < h)
   simp only [hf, Prod.ext_iff]
   split_ifs <;> simp_all
 
-private theorem poissonBrickInteriorVertex_mem_domain (n : ℕ) {h : ℝ} (hh : 0 < h)
+/-- Each free grid vertex is strictly inside the physical cube. -/
+theorem poissonBrickInteriorVertex_mem_domain (n : ℕ) {h : ℝ} (hh : 0 < h)
     (i : Fin n × Fin n × Fin n) :
     poissonBrickInteriorVertex n h i ∈ (poissonUniformBrickDomain n h : Set V) := by
   have haxis (j : Fin n) :
@@ -200,7 +202,9 @@ theorem poissonBrickQ1BasisVector_ae_eq (n : ℕ) {h : ℝ} (hh : 0 < h)
       volume.restrict (poissonUniformBrickDomain n h : Set V)] poissonBrickQ1NodalHat n h i :=
   (poissonBrickQ1NodalHat_exists_mem_zero n hh i).choose_spec.2
 
-private theorem poissonBrickQ1BasisVector_sum_rep (n : ℕ) {h : ℝ} (hh : 0 < h)
+/-- A finite homogeneous Sobolev basis combination is represented by
+the same combination of physical hats. -/
+theorem poissonBrickQ1BasisVector_sum_rep (n : ℕ) {h : ℝ} (hh : 0 < h)
     (a : Fin n × Fin n × Fin n → ℝ) (s : Finset (Fin n × Fin n × Fin n)) :
     SobolevMultiIndex.fn ((∑ i ∈ s, a i • poissonBrickQ1BasisVector n hh i).val) =ᵐ[
       volume.restrict (poissonUniformBrickDomain n h : Set V)]
@@ -609,26 +613,29 @@ theorem poissonBrickWeakMass_eq (n : ℕ) {h : ℝ} (hh : 0 < h) :
       simp only [Matrix.mul_apply, Matrix.transpose_apply, Finset.sum_mul]
       exact Finset.sum_comm
 
-private def brickOpenCell (c : V) (h : ℝ) : Opens V :=
-  ⟨⋂ a : Fin 3, (fun x : V => x a) ⁻¹' Ioo (c a - h / 2) (c a + h / 2),
-    isOpen_iInter_of_finite fun a => isOpen_Ioo.preimage (PiLp.continuous_apply 2 _ a)⟩
+/-- The open interior of a physical coordinate cube. -/
+def poissonBrickQ1Interior (c : V) (h : ℝ) : Opens V :=
+  EuclideanSpace.axisBox (fun a => c a - h / 2) (fun a => c a + h / 2)
 
-private theorem brickOpenCell_set (c : V) (h : ℝ) :
-    (brickOpenCell c h : Set V) = brickAxisBox (fun a => Ioo (c a - h / 2) (c a + h / 2)) := by
+private theorem poissonBrickQ1Interior_set (c : V) (h : ℝ) :
+    (poissonBrickQ1Interior c h : Set V) =
+      brickAxisBox (fun a => Ioo (c a - h / 2) (c a + h / 2)) := by
   ext x
   change (x ∈ ⋂ a : Fin 3, (fun y : V => y a) ⁻¹' Ioo (c a - h / 2) (c a + h / 2)) ↔
     x.ofLp ∈ univ.pi (fun a : Fin 3 => Ioo (c a - h / 2) (c a + h / 2))
   simp only [Set.mem_iInter, Set.mem_preimage, Set.mem_univ_pi]
 
-private theorem brickOpenCell_restrict_eq (c : V) (h : ℝ) :
-    (volume : Measure V).restrict (brickOpenCell c h : Set V) =
+/-- The closed cube and its interior have the same restricted volume. -/
+theorem poissonBrickQ1Interior_restrict_eq (c : V) (h : ℝ) :
+    (volume : Measure V).restrict (poissonBrickQ1Interior c h : Set V) =
       volume.restrict (poissonBrickQ1Cell c h) := by
-  rw [brickOpenCell_set]
+  rw [poissonBrickQ1Interior_set]
   exact brickAxisBox_restrict_eq (fun _ => restrict_Ioo_eq_restrict_Icc)
 
-private theorem brickOpenCell_le_domain (n : ℕ) {h : ℝ} (hh : 0 < h)
+/-- Each open grid cell lies in the open uniform cubic domain. -/
+theorem poissonBrickQ1Interior_le_domain (n : ℕ) {h : ℝ} (hh : 0 < h)
     (k : Fin (n + 1) × Fin (n + 1) × Fin (n + 1)) :
-    brickOpenCell (poissonUniformBrickCenter n h k) h ≤ poissonUniformBrickDomain n h := by
+    poissonBrickQ1Interior (poissonUniformBrickCenter n h k) h ≤ poissonUniformBrickDomain n h := by
   let c := poissonUniformBrickCenter n h k
   intro x hx
   have haxis (j : Fin (n + 1)) (t : ℝ)
@@ -652,6 +659,15 @@ private theorem brickOpenCell_le_domain (n : ℕ) {h : ℝ} (hh : 0 < h)
   · exact haxis k.2.1 (x 1) hx'
   · exact haxis k.2.2 (x 2) hx'
 
+/-- The physical volume of the grid also decomposes over the open cells. -/
+theorem poissonUniformBrickDomain_open_volume (n : ℕ) {h : ℝ} (hh : 0 < h) :
+    (volume : Measure V).restrict ↑(poissonUniformBrickDomain n h) =
+      Measure.sum (fun k : Fin (n + 1) × Fin (n + 1) × Fin (n + 1) =>
+        volume.restrict ↑(poissonBrickQ1Interior (poissonUniformBrickCenter n h k) h)) := by
+  refine (poissonUniformBrickDomain_volume n hh).trans (congrArg Measure.sum ?_)
+  funext k
+  exact (poissonBrickQ1Interior_restrict_eq (poissonUniformBrickCenter n h k) h).symm
+
 private theorem brickWeakDeriv_ae_on_cell (n : ℕ) {h : ℝ} (hh : 0 < h)
     (k : Fin (n + 1) × Fin (n + 1) × Fin (n + 1)) (i : Fin n × Fin n × Fin n) (a : Fin 3) :
     let c := poissonUniformBrickCenter n h k
@@ -660,11 +676,11 @@ private theorem brickWeakDeriv_ae_on_cell (n : ℕ) {h : ℝ} (hh : 0 < h)
         ∑ p, poissonBrickCellScatter n k i p *
           fderiv ℝ (poissonBrickQ1Shape c h p) x (EuclideanSpace.single a 1)) := by
   intro c
-  let U := brickOpenCell c h
+  let U := poissonBrickQ1Interior c h
   let S := poissonBrickCellScatter n k
   let u := (poissonBrickQ1BasisVector n hh i).val
   let ψ (x : V) := ∑ p, S i p * poissonBrickQ1Shape c h p x
-  have hle : U ≤ poissonUniformBrickDomain n h := brickOpenCell_le_domain n hh k
+  have hle : U ≤ poissonUniformBrickDomain n h := poissonBrickQ1Interior_le_domain n hh k
   have hu : SobolevMultiIndex.fn u =ᵐ[volume.restrict (U : Set V)] ψ := by
     have hi := (poissonBrickQ1BasisVector_ae_eq n hh i).filter_mono
       (ae_mono (Measure.restrict_mono (SetLike.coe_subset_coe.2 hle) le_rfl))
@@ -672,7 +688,7 @@ private theorem brickWeakDeriv_ae_on_cell (n : ℕ) {h : ℝ} (hh : 0 < h)
     filter_upwards [ae_restrict_mem U.isOpen.measurableSet] with x hx
     have hx' : x ∈ poissonBrickQ1Cell c h := by
       have hmem := Set.mem_pi.mp (show x ∈ brickAxisBox (fun a =>
-          Ioo (c a - h / 2) (c a + h / 2)) from (brickOpenCell_set c h) ▸ hx)
+          Ioo (c a - h / 2) (c a + h / 2)) from (poissonBrickQ1Interior_set c h) ▸ hx)
       exact Set.mem_pi.mpr fun a ha => Ioo_subset_Icc_self (hmem a ha)
     exact poissonBrickQ1NodalHat_on_cell hh k i hx'
   have hw : HasWeakIteratedLineDerivOn ![EuclideanSpace.single a (1 : ℝ)] (SobolevMultiIndex.fn u)
@@ -689,7 +705,7 @@ private theorem brickWeakDeriv_ae_on_cell (n : ℕ) {h : ℝ} (hh : 0 < h)
     simpa only [continuousMultilinearCurryFin1_symm_apply, Matrix.cons_val_zero] using hd
   have huniq := (ae_restrict_iff' U.isOpen.measurableSet).2
     ((hw.congr_ae hu (Filter.EventuallyEq.rfl)).ae_eq hclass)
-  rw [← brickOpenCell_restrict_eq]
+  rw [← poissonBrickQ1Interior_restrict_eq]
   filter_upwards [huniq] with x hx
   rw [hx]
   change fderiv ℝ (fun y => ∑ p, S i p * poissonBrickQ1Shape c h p y) x _ = _
@@ -782,7 +798,8 @@ theorem poissonBrickWeakStiffness_eq_stencil (n : ℕ) {h : ℝ} (hh : 0 < h) :
 load given by its integrals against the conforming nodal basis. -/
 theorem poissonBrickWeakLoad_eq (n : ℕ) {h : ℝ} (hh : 0 < h)
     (f : Lp ℝ 2 (volume.restrict (poissonUniformBrickDomain n h : Set V))) :
-    (fun i => Elliptic.load (poissonUniformBrickDomain n h) f (poissonBrickQ1BasisVector n hh i).val) =
+    (fun i => Elliptic.load (poissonUniformBrickDomain n h) f
+      (poissonBrickQ1BasisVector n hh i).val) =
       poissonBrickPhysicalLoad n h (fun x => f x) := by
   classical
   funext i

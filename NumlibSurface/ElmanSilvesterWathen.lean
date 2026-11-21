@@ -9,6 +9,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickInterpolation
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.EstimatorDefinitions
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PolynomialInverse
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ResidualLocalization
@@ -72,6 +73,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareGeometricApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.BrickJacobi
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.BrickPhysicalStiffness
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.BrickConformingSpace
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.CubicInterpolation
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.CubicMultigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.NeumannMultigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.NeumannTransferKernel
