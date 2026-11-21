@@ -45,6 +45,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleHatH1
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleSource
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.MixedPoincareCounterexample
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.CornerProfile
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PlanarStiffness
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.ConjugateGradientMinimax

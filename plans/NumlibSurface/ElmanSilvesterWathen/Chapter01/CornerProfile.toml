@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'cornerPhysicalProfile'
+source = 'elman2014finite, Example 1.1.4 and Eq. (1.6), polar corner formula in physical coordinates'
+
+[[node]]
+id = 'cornerPhysicalProfile_harmonic'
+source = 'elman2014finite, Example 1.1.4 and Eq. (1.6), harmonicity throughout the L-shaped domain'
+
+[[node]]
+id = 'cornerPhysicalProfile_zero_on_rays'
+source = 'elman2014finite, Example 1.1.4 and Eq. (1.6), zero data on both reentrant rays'
+
+[[node]]
+id = 'cornerProfile_radial_deriv'
+source = 'elman2014finite, Example 1.1.4 and Eq. (1.6), exact first radial derivative'
+
+[[node]]
+id = 'cornerProfile_radial_deriv_tendsto'
+source = 'elman2014finite, Example 1.1.4 and Eq. (1.6), unbounded radial derivative at the corner'
+
+[[node]]
+id = 'cornerOpens'
+source = 'elman2014finite, Example 1.1.4 and Eq. (1.6), physical open L-shaped domain'
+
+[[node]]
+id = 'cornerPhysicalProfile_memH1'
+source = 'elman2014finite, Example 1.1.4 and Eq. (1.6), physical first-order Sobolev regularity'

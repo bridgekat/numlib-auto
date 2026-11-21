@@ -49,5 +49,7 @@ source = 'elman2014finite, Example 1.1.3, (1.7)'
 [[node]]
 id = 'example_1_1_4'
 kind = 'theorem'
-desc = 'The corner profile from Example 1.1.2 solves homogeneous Laplace with its own Dirichlet trace. It vanishes on the two reentrant rays, belongs to H¹ but fails H², and has an unbounded radial derivative at the corner. Prove with the polar Laplacian and volume weight r.'
+desc = 'The physical profile is harmonic, vanishes on the two reentrant rays, belongs to H¹, and has an unbounded radial derivative. Identify the second weak derivatives with their classical values and prove their joint nonintegrability to establish failure of H².'
 source = 'elman2014finite, Example 1.1.4, (1.6), Problems 1.1 and 1.27'
+deps = ['cornerPhysicalProfile_memH1', 'cornerPhysicalProfile_harmonic',
+        'cornerPhysicalProfile_zero_on_rays', 'cornerProfile_radial_deriv_tendsto']
