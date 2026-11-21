@@ -51,16 +51,6 @@ id = "remark_6_5_of_boundedHessian"
 source = 'elman2014finite, Remark 6.5, optimal Galerkin order for small mesh Péclet factor'
 
 [[node]]
-id = "shishkinTransition"
-kind = "definition"
-source = '''
-elman2014finite, §6.4.1, Figure 6.11 and Table 6.3
-'''
-desc = '''
-For the exponential layer in Example 6.1.1 take y*=1−2ε log n in the interior of the square, and uniform n by n/2 subgrids on each side of the transition. Define the reported global gradient errors for Galerkin and SD.
-'''
-
-[[node]]
 id = "elementResidual"
 source = '''elman2014finite, (6.60)–(6.62)
 '''

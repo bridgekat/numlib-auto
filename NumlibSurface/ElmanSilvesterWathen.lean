@@ -139,6 +139,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.IntervalBubbleAllWinds
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.ResidualFreeBubbleInterior
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineNorm
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.ShishkinGrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.ResidualProjection
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.RectangleEfficiency
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineError
