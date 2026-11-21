@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'poissonBrickExpansion_inverse'
+source = 'elman2014finite, Remark 1.35, inverse estimate for brick expansions'
+
+[[node]]
+id = 'poissonTetrahedralP1Expansion_inverse'
+source = 'elman2014finite, Remark 1.35, inverse estimate for P₁ expansions'
+
+[[node]]
+id = 'poissonTetrahedralP2Expansion_inverse'
+source = 'elman2014finite, Remark 1.35, inverse estimate for P₂ expansions'

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.PoissonMatrixRayleigh
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PolynomialInverse
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineError
@@ -140,23 +141,6 @@ theorem poissonFreeNodalMass_eq_submatrix (φ : Module.Basis I ℝ space) (ip : 
 private theorem dotProduct_self_nonnegative [Fintype J] (x : J → ℝ) : 0 ≤ x ⬝ᵥ x :=
   Finset.sum_nonneg fun _ _ => mul_self_nonneg _
 
-private theorem conditionNumber_le_of_quadratic [Fintype J] [DecidableEq J] [Nonempty J]
-    {A : Matrix J J ℝ} (hA : A.PosDef) {l u : ℝ} (hl : 0 < l) (hu : 0 ≤ u)
-    (h : ∀ x : J → ℝ, l * (x ⬝ᵥ x) ≤ x ⬝ᵥ (A *ᵥ x) ∧ x ⬝ᵥ (A *ᵥ x) ≤ u * (x ⬝ᵥ x)) :
-    poissonMatrixConditionNumber A ≤ u / l := by
-  have he (i : J) : l ≤ hA.1.eigenvalues i ∧ hA.1.eigenvalues i ≤ u := by
-    let x := (hA.1.eigenvectorBasis i).ofLp
-    have hx : A *ᵥ x = hA.1.eigenvalues i • x := hA.1.mulVec_eigenvectorBasis i
-    have hn : x ⬝ᵥ x = 1 := by
-      have hn := hA.1.eigenvectorBasis.inner_eq_ite i i
-      simpa only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, ite_eq_left trivial, x]
-        using hn
-    simpa only [hx, dotProduct_smul, smul_eq_mul, hn, mul_one] using h x
-  rw [poissonMatrixConditionNumber_eq_eigenvalues hA]
-  have hlo : l ≤ ⨅ i, hA.1.eigenvalues i := le_ciInf fun i => (he i).1
-  exact (div_le_div_of_nonneg_right (ciSup_le fun i => (he i).2) (hl.trans_le hlo).le).trans
-    (div_le_div_of_nonneg_left hu hl hlo)
-
 private theorem stiffness_of_mass_and_inverse [Fintype I] [Fintype J] [DecidableEq J] [Nonempty J]
     (φ : Module.Basis I ℝ space) (ip : J ↪ I) {B : BoundaryData D} (T : B.TraceFamily)
     {Γ : Set V} {p a b k h : ℝ} (hp : 0 < p) (ha : 0 < a) (hb : 0 < b) (hh : 0 < h)
@@ -206,7 +190,8 @@ private theorem stiffness_of_mass_and_inverse [Fintype I] [Fintype J] [Decidable
       exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _) hb.le)
         (dotProduct_self_nonnegative x)
   refine ⟨hA, hbounds, ?_⟩
-  refine (conditionNumber_le_of_quadratic hA (by positivity) (by positivity) hbounds).trans_eq ?_
+  refine (poissonMatrixConditionNumber_le_of_rayleigh hA (by positivity) (by positivity)
+    hbounds).trans_eq ?_
   field_simp [ha.ne', hp.ne', hh.ne']
 
 end FreeNodes

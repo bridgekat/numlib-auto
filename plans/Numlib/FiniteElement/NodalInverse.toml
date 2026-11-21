@@ -1,0 +1,15 @@
+[[node]]
+id = 'FiniteElement.referenceNodalSpan_inverse'
+source = 'Gradient inverse estimate on a finite reference shape span'
+
+[[node]]
+id = 'FiniteElement.affineNodalSpan_inverse'
+source = 'Affine transport of the inverse estimate with inscribed diameter scaling'
+
+[[node]]
+id = 'AffineCellPartition.gradient_sq_le_of_cell_inverse'
+source = 'Local inverse estimates assemble over the partition'
+
+[[node]]
+id = 'AffineCellPartition.gradient_sq_le_of_affine_nodalSpan'
+source = 'Uniform inverse scaling on an affine cell partition'

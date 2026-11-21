@@ -41,13 +41,6 @@ source = 'elman2014finite, Remark 1.34'
 deps = ["theorem_1_33_triangular_freeNodes", "theorem_1_33_rectangular_freeNodes"]
 
 [[node]]
-id = 'remark_1_35'
-kind = 'theorem'
-desc = 'For shape-regular quasi-uniform tetrahedra or bricks, c h³≤VᵀAV/‖V‖₂²≤C h and κ≤(C/c)h⁻².'
-source = 'elman2014finite, Remark 1.35, (1.122)'
-deps = ["quasiUniformMassBounds", "poissonMatrixConditionNumber"]
-
-[[node]]
 id = 'poissonMassMatrix_bilinear'
 source = 'elman2014finite, §1.6, (1.114)'
 

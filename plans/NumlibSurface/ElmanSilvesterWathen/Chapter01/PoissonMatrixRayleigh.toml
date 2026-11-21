@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'poissonMatrixConditionNumber_le_of_rayleigh'
+source = 'elman2014finite, (1.119) and (1.122), spectral consequence of Rayleigh bounds'

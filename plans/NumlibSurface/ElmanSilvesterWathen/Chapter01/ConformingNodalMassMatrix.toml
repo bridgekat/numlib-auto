@@ -7,3 +7,11 @@ source = 'elman2014finite, §1.6, (1.114), mass on a free homogeneous basis'
 [[node]]
 id = 'poissonHomogeneousMassMatrix_quadratic'
 source = 'elman2014finite, §1.6, (1.114), physical integral of the coefficient expansion'
+
+[[node]]
+id = 'poissonHomogeneousBasis'
+source = 'elman2014finite, §1.6, homogeneous basis inclusion in the energy space'
+
+[[node]]
+id = 'poissonHomogeneousBasis_sum'
+source = 'elman2014finite, §1.6, coefficient expansion in the energy space'

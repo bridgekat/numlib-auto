@@ -11,3 +11,7 @@ source = 'elman2014finite, §1.6, (1.114), squared norm of the physical nodal ex
 [[node]]
 id = 'quasiUniformMassBounds_brick'
 source = 'elman2014finite, §1.6, (1.117), conforming symmetric tensor nodal families'
+
+[[node]]
+id = 'PoissonBrickNodalFamily.referenceShape_contDiff'
+source = 'elman2014finite, §1.6, smooth reference tensor basis'

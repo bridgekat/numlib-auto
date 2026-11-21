@@ -1,0 +1,25 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'SpatialStiffnessBounds'
+source = 'elman2014finite, Remark 1.35, mass scaling and stiffness condition number'
+
+[[node]]
+id = 'spatialStiffnessBounds_of_inverse'
+source = 'elman2014finite, Remark 1.35, stiffness scaling from inverse and Poincaré estimates'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1Stiffness'
+source = 'elman2014finite, (1.113), linear tetrahedral physical stiffness'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2Stiffness'
+source = 'elman2014finite, (1.113), quadratic tetrahedral physical stiffness'
+
+[[node]]
+id = 'PoissonBrickMesh.stiffness'
+source = 'elman2014finite, (1.113), brick physical stiffness'
+
+[[node]]
+id = 'remark_1_35'
+source = 'elman2014finite, Remark 1.35, (1.122), stiffness of tetrahedral and brick spaces'

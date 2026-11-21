@@ -20,6 +20,18 @@ universe u
 
 local notation "V" => EuclideanSpace ℝ (Fin 3)
 
+/-- Each reference tensor basis function is continuously differentiable. -/
+theorem PoissonBrickNodalFamily.referenceShape_contDiff {k : ℕ} (F : PoissonBrickNodalFamily k)
+    (i : Fin 3 → Fin (k + 1)) :
+    ContDiff ℝ 1 (fun x : V => TensorLagrange.shape F.axis i x.ofLp) := by
+  let R := ContinuousLinearEquiv.refl ℝ V
+  have he : F.shape R 0 i = fun x : V => TensorLagrange.shape F.axis i x.ofLp := by
+    funext x
+    unfold PoissonBrickNodalFamily.shape poissonBrickCoords
+    simp only [sub_zero, R, ContinuousLinearEquiv.refl_symm, ContinuousLinearEquiv.refl_apply]
+  rw [← he]
+  exact F.shape_contDiff R 0 i
+
 private theorem brickNodalFamily_volume_bounds {k : ℕ} (F : PoissonBrickNodalFamily k) :
     ∃ c C : ℝ, 0 < c ∧ 0 ≤ C ∧ ∀ (T : V ≃L[ℝ] V) (b : V) (a : (Fin 3 → Fin (k + 1)) → ℝ),
       let K := poissonAffineBrick T b
@@ -35,15 +47,8 @@ private theorem brickNodalFamily_volume_bounds {k : ℕ} (F : PoissonBrickNodalF
   have hy (i : Fin 3 → Fin (k + 1)) : y i ∈ closure (poissonReferenceBrick : Set V) := by
     apply (mem_closure_axisBox_iff (fun _ => -1) (fun _ => 1) (fun _ => by norm_num)).2
     exact fun j => F.axis_mem (i j)
-  have hφ (i : Fin 3 → Fin (k + 1)) : ContDiff ℝ 1 (φ i) := by
-    let R := ContinuousLinearEquiv.refl ℝ V
-    have he : F.shape R 0 i = φ i := by
-      funext x
-      unfold PoissonBrickNodalFamily.shape poissonBrickCoords
-      simp only [sub_zero, R, ContinuousLinearEquiv.refl_symm, ContinuousLinearEquiv.refl_apply]
-      rfl
-    rw [← he]
-    exact F.shape_contDiff R 0 i
+  have hφ (i : Fin 3 → Fin (k + 1)) : ContDiff ℝ 1 (φ i) :=
+    F.referenceShape_contDiff i
   have hb : Bornology.IsBounded (poissonReferenceBrick : Set V) :=
     axisBox_isBounded (fun _ => -1) (fun _ => 1)
   have hvol : 0 < (volume (poissonReferenceBrick : Set V)).toReal := by
