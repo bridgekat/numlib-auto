@@ -1,0 +1,19 @@
+[[node]]
+id = 'toReal_volume_closedBall_fin_three'
+source = 'Volume of a three-dimensional Euclidean ball'
+
+[[node]]
+id = 'toReal_volume_ge_of_closedBall_subset'
+source = 'Lower volume bound from an inscribed ball'
+
+[[node]]
+id = 'subset_closedBall_of_mem_closure_of_diam_le'
+source = 'Diameter bound from a point in the closure'
+
+[[node]]
+id = 'AffineCellPartition.sum_incident_cell_volume_le'
+source = 'Bound the sum of disjoint incident cell volumes by the ball containing the patch'
+
+[[node]]
+id = 'AffineCellPartition.spatialNodalMass_bounds_of_local'
+source = 'Assembly of the local volume-scaled mass inequalities, elman2014finite, §1.6, (1.117)'

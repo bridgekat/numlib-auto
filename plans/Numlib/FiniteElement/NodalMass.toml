@@ -1,0 +1,9 @@
+namespace = 'FiniteElement'
+
+[[node]]
+id = 'referenceNodalMass_bounds'
+source = 'Finite-dimensional norm equivalence for the nodal functions on a fixed reference element'
+
+[[node]]
+id = 'affineNodalMass_bounds'
+source = 'Affine change of variables in the element mass integral, elman2014finite, §1.6'
