@@ -61,6 +61,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.StationaryNeumann
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.MinresLocal
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.AlgebraicMultigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareConditionAsymptotics
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquarePhysicalStencil
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.UniformSquarePartition
@@ -538,6 +539,8 @@ GMRES bound for exact invertible block preconditioning.
 * **Section 2.5.3** (reading). The direct interpolation formula uses the full
   row sum. The checked construction requires a strong coarse neighbor for each
   fine row and establishes positive definiteness of the Galerkin coarse problem.
+  The recursive construction promotes uncovered fine rows and stops when the
+  repaired splitting no longer reduces dimension.
 * **Algorithm 2.2** (reading). The PCG state is fixed after exact termination.
 * **Algorithm 2.3** (correction). The retained off-diagonal formula divides the
   entire difference between the matrix entry and the inner-product sum by the pivot.
@@ -647,8 +650,8 @@ GMRES bound for exact invertible block preconditioning.
   certificates, higher-order conformity, quantitative estimator bounds, and higher-order
   or spatial mass and stiffness scaling remain open.
 * **Chapter 2.** Incomplete Cholesky condition-number scaling, sparse complexity,
-  geometric multigrid approximation and convergence, automatic algebraic multigrid recursion,
-  and coverage repair remain open.
+  broader geometric multigrid approximation and convergence, and concrete
+  algebraic coarse-approximation rates remain open.
 * **Chapter 3.** Corner results, concrete mesh-pair stability, geometric rates,
   stabilized consistency, and coupled residual estimates are pending.
 * **Chapter 4.** Geometric stability and stabilization constants for concrete mixed

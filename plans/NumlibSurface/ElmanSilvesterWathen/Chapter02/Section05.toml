@@ -308,14 +308,6 @@ id = 'poissonFullMultigrid'
 source = 'elman2014finite, §2.5.2, Figure 2.6 and its preceding paragraph'
 
 [[node]]
-id = 'amgAlgebraicallySmoothError'
-kind = 'definition'
-desc = '''
-Use the components barely reduced by the chosen smoother as the algebraically smooth errors; operationalize this via small energy damping or a spectral threshold for a symmetric smoother when a precise predicate is needed. The source supplies a heuristic description without a canonical cutoff.
-'''
-source = 'elman2014finite, §2.5.3, introductory paragraphs'
-
-[[node]]
 id = 'amgStrongConnections'
 source = 'elman2014finite, §2.5.3, strength criterion'
 
@@ -515,30 +507,12 @@ id = 'algorithm_2_7_base'
 source = 'elman2014finite, Algorithm 2.7, coarsest solve'
 
 [[node]]
-id = 'amgCoarsening_repairCoverage'
-kind = 'theorem'
-desc = '''
-Choose and justify an additional coarsening or fallback rule that handles fine variables with no strong coarse neighbor. The first pass alone lacks this property even for the identity M-matrix, and the checked constructor rejects uncovered rows.
-'''
-deps = ['amgCoarsening', 'amgFirstLevelInterpolation_exists_iff']
-source = 'Extension of elman2014finite, §2.5.3, direct interpolation preconditions'
-
-[[node]]
-id = 'amgRecursiveHierarchy'
-kind = 'definition'
-desc = '''
-Build a full AMG hierarchy from repeated checked first levels, with a specified coarse stopping rule and policy for failed interpolation. Where M-matrix arguments are used at subsequent levels, supply the sign hypotheses on those coarse matrices.
-'''
-deps = ['amgFirstLevelInterpolation_recurse', 'amgCoarsening_repairCoverage']
-source = 'elman2014finite, §2.5.3, recursive coarse problems'
-
-[[node]]
 id = 'amgCoarseApproximation'
 kind = 'theorem'
 desc = '''
 For concrete families, quantify how well the algebraic coarse space represents errors left by a chosen smoother. Prove approximation and convergence under suitable hypotheses. The text describes a heuristic and does not assert a general uniform bound.
 '''
-deps = ['amgAlgebraicallySmoothError', 'amgDirectInterpolation']
+deps = ['_root_.ElmanSilvesterWathen.Chapter02.amgAlgebraicallySmoothError', 'amgDirectInterpolation']
 source = 'elman2014finite, §2.5.3, algebraically smooth error'
 
 [[node]]

@@ -269,6 +269,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.StationaryNeumann
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.MinresLocal
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.AlgebraicMultigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareConditionAsymptotics
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquarePhysicalStencil
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.UniformSquarePartition
