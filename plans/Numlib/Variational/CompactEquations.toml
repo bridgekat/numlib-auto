@@ -1,0 +1,5 @@
+namespace = "SesqForm"
+
+[[node]]
+id = "exists_solution_of_compact_energy_cancellation"
+source = 'elman2014finite, §8.2, test-function energy estimate'

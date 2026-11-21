@@ -47,11 +47,10 @@ use the continuity of $T$: differentiability at the one point $v_0$, together wi
 bounded sets, is sufficient. So the hypothesis is weaker than the complete continuity of
 [han2009theoretical].
 
-## Implementation notes
+## Related results
 
-* The fixed-point theorems of Brouwer and Schauder, and the rotation of a completely continuous
-  vector field, are not in this module, because Mathlib has neither the theorem of Brouwer nor
-  degree theory.
+The compact convex approximation proved here is used by the fixed-point
+theorem in `Numlib.Nonlinear.SchauderFixedPoint`.
 -/
 
 open Metric Set Bornology

@@ -1,0 +1,3 @@
+[[node]]
+id = "exists_fixedPoint_of_isCompact_closure_image"
+source = 'brezis2011functional, §6.1, Schauder fixed-point theorem'

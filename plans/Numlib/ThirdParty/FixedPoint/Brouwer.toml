@@ -1,0 +1,6 @@
+namespace = "Numlib.ThirdParty.FixedPoint"
+desc = "Finite-dimensional Brouwer theorem via the cubical Sperner lemma and a convex homeomorphism."
+
+[[node]]
+id = "brouwer_fixed_point"
+source = 'Brouwer fixed-point theorem, prerequisite for elman2014finite §8.2'
