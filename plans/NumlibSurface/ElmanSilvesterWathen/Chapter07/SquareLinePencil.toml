@@ -15,3 +15,23 @@ source = 'elman2014finite, (6.17) and Remark 7.9, free square matrix positivity'
 [[node]]
 id = 'squareQ1UnitSquareLineDiagonal_isUnit'
 source = 'elman2014finite, Figure 7.1 and Remark 7.9, horizontal blocks'
+
+[[node]]
+id = 'squareLinePhysicalPencil_converges'
+source = 'elman2014finite, Lemma 7.6 and Theorem 7.8, consistent square Dirichlet pencils'
+
+[[node]]
+id = 'squareP1UnitSquareForm_weakForm'
+source = 'elman2014finite, Eqs. (7.25) and (7.28), triangular physical square Galerkin form'
+
+[[node]]
+id = 'squareP1UnitSquareMatrix_dotProduct_pos'
+source = 'elman2014finite, §7.2.3, positive quadratic form of the fitted triangular matrix'
+
+[[node]]
+id = 'squareP1UnitSquareLineDiagonal_isUnit'
+source = 'elman2014finite, §7.2.1, invertibility of the physical triangular line blocks'
+
+[[node]]
+id = 'squareP1LineJacobi_pencil_converges'
+source = 'elman2014finite, Eqs. (7.25)–(7.28) and Theorem 7.8, fitted triangular pencil limit'

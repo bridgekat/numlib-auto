@@ -3,3 +3,39 @@ namespace = "ElmanSilvesterWathen.Chapter07"
 [[node]]
 id = 'theorem_7_7_squareQ1'
 source = 'elman2014finite, Theorem 7.7 and Remark 7.9, fitted Q₁ square grid'
+
+[[node]]
+id = 'squareLine_blockGaussSeidel_radius_sq'
+source = 'elman2014finite, §7.2.1 and Theorem 7.7, square relation for adjacent ordered line blocks'
+
+[[node]]
+id = 'squareLine_asymptotic_square'
+source = 'elman2014finite, Theorem 7.7, conversion of the Jacobi expansion to Gauss–Seidel'
+
+[[node]]
+id = 'squareP1LineDiagonal_eq_shifts'
+source = 'elman2014finite, Figure 6.15 and §7.2.3, triangular block diagonal in horizontal shifts'
+
+[[node]]
+id = 'squareP1LineRemainder_eq_shiftProducts'
+source = 'elman2014finite, Figure 6.15 and §7.2.3, factorization of the triangular neighboring line blocks'
+
+[[node]]
+id = 'squareP1LineJacobi_entrywiseNonneg'
+source = 'elman2014finite, Remark 7.9, explicit fine-grid matrix nonnegativity for triangular lines'
+
+[[node]]
+id = 'squareP1LineJacobi_eventually_entrywiseNonneg'
+source = 'elman2014finite, Remark 7.9, eventual nonnegativity of the actual triangular iteration'
+
+[[node]]
+id = 'squareP1TransportMatrix_adjacent_lines'
+source = 'elman2014finite, Figure 6.15 and §7.2.1, triangular nearest-line couplings'
+
+[[node]]
+id = 'remark_7_9'
+source = 'elman2014finite, Remark 7.9, positive real maximal eigenvalue for the fitted triangular square'
+
+[[node]]
+id = 'theorem_7_7'
+source = 'elman2014finite, Theorem 7.7, both spectral radius expansions for the fitted triangular square'

@@ -49,17 +49,6 @@ id = "theorem_7_5_leastPositive"
 source = 'elman2014finite, Theorem 7.5, (7.29)–(7.30), least positive real branch'
 
 [[node]]
-id = "theorem_7_7"
-kind = "theorem"
-source = '''
-elman2014finite, Theorem 7.7
-'''
-desc = '''
-Both expansions on the actual fitted Q₁ square grid are verified. Establish both for consistently triangulated P₁ line splittings with A=2π²+(w_x/(2ε))²+(w_y/(2ε))², ε fixed, and h→0. Use the P₁ spectral argument from Parter–Steuerwalt [182, Theorems 4.4 and 5.1] noted in Remark 7.9.
-'''
-deps = ["theorem_7_7_squareQ1", "theorem_7_5_leastPositive", "theorem_7_8", "lemma_7_6", "lineSplitting_weakMultiplication", "blockGaussSeidel_spectralRadius_eq_sq"]
-
-[[node]]
 id = "fourDirectionalBlockSweep"
 source = '''elman2014finite, (7.37)
 '''
@@ -68,17 +57,6 @@ source = '''elman2014finite, (7.37)
 id = "twoDirectionalILUSweep"
 source = '''elman2014finite, (7.38)
 '''
-
-[[node]]
-id = "remark_7_9"
-kind = "theorem"
-source = '''
-elman2014finite, Remark 7.9
-'''
-desc = '''
-For Q₁, the proof of the square-grid expansion verifies eventual regularity of the M-matrix splitting and 0<ρ(D⁻¹R)<1 with ρ itself a real eigenvalue. Establish the separate P₁ spectral argument.
-'''
-deps = ["blockSplittings", "theorem_7_7_squareQ1"]
 
 [[node]]
 id = "stationaryResidualPolynomials"

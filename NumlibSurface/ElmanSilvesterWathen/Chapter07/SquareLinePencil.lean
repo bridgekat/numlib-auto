@@ -2,6 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareP1WeakMultiplication
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareP1DirichletApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareDirichletNodal
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareLineRegular
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.WeightedSquareSine
@@ -88,6 +90,43 @@ private theorem transportedSquareQ1Nodal_injective {n : ℕ} {h : ℝ} {hh : 0 <
   subst Ω
   exact squareQ1DirichletNodalMap_injective M
 
+set_option maxHeartbeats 2000000 in
+-- Apply the compact Galerkin result to the simple first weighted square sine mode.
+/-- A consistent square Dirichlet line pencil with dense physical trial spaces
+has its least positive real eigenvalue converging to the first square sine value. -/
+theorem squareLinePhysicalPencil_converges {ind : ℕ → Type*}
+    [∀ j, Fintype (ind j)] [∀ j, DecidableEq (ind j)] {h : ℕ → ℝ}
+    {M R : ∀ j, Matrix (ind j) (ind j) ℝ} {ε : ℝ} (hε : 0 < ε) (w : V)
+    (U : ∀ j, (ind j → ℝ) →ₗ[ℝ] H₀) (hU : ∀ j, Function.Injective (U j))
+    (hw : IsWeakMultiplication G h R (fun j => (H₀).subtype.comp (U j)) (fun _ => 2 * ε))
+    (hdense : ∀ (u : H₀) (δ : ℝ), 0 < δ → ∀ᶠ j in atTop, ∃ x, ‖u - U j x‖ < δ)
+    (hA : ∀ (j : ℕ) (x y : ind j → ℝ),
+      squareConvectionDiffusionDirichletSesqForm ε w (U j x) (U j y) = (M j *ᵥ x) ⬝ᵥ y) :
+    ∃ μ : ℕ → ℝ,
+      Tendsto μ atTop (𝓝 (weightedSquareSineEigenvalue ε (2 * ε) w 0 0)) ∧
+      ∀ᶠ j in atTop,
+        IsLeast {p : ℝ | 0 < p ∧ p ∈ pencilSpectrum (M j) (h j ^ 2 • R j)} (μ j) := by
+  obtain ⟨c, hc, hcoer⟩ := squareConvectionDiffusionDirichletSesqForm_isCoercive hε w
+  have hr : 0 < 2 * ε := by positivity
+  let μ₀ := weightedSquareSineEigenvalue ε (2 * ε) w 0 0
+  let A := squareConvectionDiffusionDirichletSesqForm ε w
+  let u₀ := weightedSquareSineH10 ε w 0 0
+  let v₀ := weightedSquareSineH10 ε (-w) 0 0
+  have hmin : IsLeast {m : ℝ | 0 < m ∧ ∃ u : H₀, u ≠ 0 ∧
+      ∀ v : H₀, A u v = m * weakMultiplicationPairing G (fun _ => 2 * ε) u.val v.val} μ₀ := by
+    refine ⟨⟨weightedSquareSineEigenvalue_first_pos hε hr w, u₀,
+      weightedSquareSine_weakEigenpair hε hr w 0 0⟩, ?_⟩
+    rintro m ⟨_, u, hnu, hmode⟩
+    exact (lemma_7_6 hε hr w).2.2 m u ⟨hnu, hmode⟩
+  obtain ⟨μ, hμ, hdisc⟩ :=
+    theorem_7_8 U hU hw A hc hcoer squarePhysicalVolume_compact hdense
+      (u₀ := u₀) (w₀ := v₀) (weightedSquareSine_weakEigenpair hε hr w 0 0).2 hmin
+      (weightedSquareSine_first_simple hε hr w) (weightedSquareSine_first_leftEigenpair hε hr w)
+      (weightedSquareSine_first_pairing_pos ε hr w).ne'
+  refine ⟨μ, hμ, ?_⟩
+  filter_upwards [hdisc] with j hj
+  simpa only [mem_pencilSpectrum_iff_dotProduct, ← hA j] using hj
+
 set_option maxHeartbeats 2400000 in
 -- The varying coefficient spaces are transported to the same physical unit square.
 /-- The physical horizontal line pencils for constant wind have eventually
@@ -97,7 +136,8 @@ theorem squareQ1LineJacobi_pencil_converges (n : ℕ → ℕ) (h : ℕ → ℝ)
     (hpos : ∀ j, 0 < h j) (hsize : ∀ j, h j ≤ 1) (ht : Tendsto h atTop (𝓝 0))
     (d : ∀ j, D[n j,h j] = G) (M : ∀ j, PoissonUniformSquareMesh (n j) (hpos j))
     {ε : ℝ} (hε : 0 < ε) (w : V) :
-    ∃ μ : ℕ → ℝ, Tendsto μ atTop (𝓝 (weightedSquareSineEigenvalue ε (2 * ε) w 0 0)) ∧
+    ∃ μ : ℕ → ℝ,
+      Tendsto μ atTop (𝓝 (weightedSquareSineEigenvalue ε (2 * ε) w 0 0)) ∧
       ∀ᶠ j in atTop, IsLeast {p : ℝ | 0 < p ∧ p ∈ pencilSpectrum
         (squareQ1LineMatrix (n j) (h j) ε w)
         (h j ^ 2 • squareQ1LineJacobiRemainder (n j) (h j) ε w)} (μ j) := by
@@ -124,29 +164,11 @@ theorem squareQ1LineJacobi_pencil_converges (n : ℕ → ℕ) (h : ℕ → ℝ)
       ∀ᶠ j in atTop, ∃ x, ‖u - U j x‖ < δ :=
     squareQ1DirichletNodalMap_eventually_approximate
       (rectangularCavityBoundaryData zero_lt_one zero_lt_one).isBounded n h hpos ht d M u hδ
-  obtain ⟨c, hc, hcoer⟩ := squareConvectionDiffusionDirichletSesqForm_isCoercive hε w
-  have hr : 0 < 2 * ε := by positivity
-  let μ₀ := weightedSquareSineEigenvalue ε (2 * ε) w 0 0
-  let A := squareConvectionDiffusionDirichletSesqForm ε w
-  let u₀ := weightedSquareSineH10 ε w 0 0
-  let v₀ := weightedSquareSineH10 ε (-w) 0 0
-  have hmin : IsLeast {m : ℝ | 0 < m ∧ ∃ u : H₀, u ≠ 0 ∧
-      ∀ v : H₀, A u v = m * weakMultiplicationPairing G (fun _ => 2 * ε) u.val v.val} μ₀ := by
-    refine ⟨⟨weightedSquareSineEigenvalue_first_pos hε hr w, u₀,
-      weightedSquareSine_weakEigenpair hε hr w 0 0⟩, ?_⟩
-    rintro m ⟨_, u, hnu, hmode⟩
-    exact (lemma_7_6 hε hr w).2.2 m u ⟨hnu, hmode⟩
-  obtain ⟨μ, hμ, hdisc⟩ :=
-    theorem_7_8 U hu hw' A hc hcoer squarePhysicalVolume_compact hdense
-      (u₀ := u₀) (w₀ := v₀) (weightedSquareSine_weakEigenpair hε hr w 0 0).2 hmin
-      (weightedSquareSine_first_simple hε hr w) (weightedSquareSine_first_leftEigenpair hε hr w)
-      (weightedSquareSine_first_pairing_pos ε hr w).ne'
-  refine ⟨μ, hμ, ?_⟩
-  filter_upwards [hdisc] with j hj
-  have hA (x y : Fin (n j) × Fin (n j) → ℝ) :
-      A (U j x) (U j y) = (squareQ1LineMatrix (n j) (h j) ε w *ᵥ x) ⬝ᵥ y :=
+  have hA (j : ℕ) (x y : Fin (n j) × Fin (n j) → ℝ) :
+      squareConvectionDiffusionDirichletSesqForm ε w (U j x) (U j y) =
+        (squareQ1LineMatrix (n j) (h j) ε w *ᵥ x) ⬝ᵥ y :=
     squareQ1UnitSquareForm_weakForm (M j) (d j) ε w x y
-  simpa only [mem_pencilSpectrum_iff_dotProduct, ← hA] using hj
+  exact squareLinePhysicalPencil_converges hε w U hu hw' hdense hA
 
 /-- The constant-wind square Galerkin matrix has a positive quadratic
 form on every nonzero free nodal array. -/
@@ -201,6 +223,99 @@ theorem squareQ1UnitSquareLineDiagonal_isUnit {n : ℕ} {h : ℝ} {hh : 0 < h}
     IsUnit (blockDiagPart Prod.snd (squareQ1LineMatrix n h ε w)) :=
   blockDiagPart_isUnit_of_positive_quadratic Prod.snd _
     (squareQ1UnitSquareMatrix_dotProduct_pos M d hε w)
+
+set_option maxHeartbeats 1500000 in
+-- Identify the two bounded constant winds after transporting the domain.
+/-- The fitted P₁ transport matrix pairs the physical Dirichlet reconstructions
+on the unit square. -/
+theorem squareP1UnitSquareForm_weakForm {n : ℕ} {h : ℝ} (hh : 0 < h)
+    (d : D[n,h] = G) (ε : ℝ) (w : V) (x y : Fin n × Fin n → ℝ) :
+    let U : (Fin n × Fin n → ℝ) →ₗ[ℝ] H₀ := d ▸ squareP1DirichletNodalMap hh
+    squareConvectionDiffusionDirichletSesqForm ε w (U x) (U y) =
+      (squareP1TransportMatrix hh ε w *ᵥ x) ⬝ᵥ y := by
+  have he (Z : Opens V) (hZ : D[n,h] = Z) :
+      let U : (Fin n × Fin n → ℝ) →ₗ[ℝ] SobolevEuclideanZero 2 1 2 Z :=
+        hZ ▸ squareP1DirichletNodalMap hh
+      ((convectionDiffusionForm Z ε (constantTransportWind Z w)).restrict
+        (SobolevEuclideanZero 2 1 2 Z)) (U x) (U y) =
+        (squareP1TransportMatrix hh ε w *ᵥ x) ⬝ᵥ y := by
+    subst Z
+    change convectionDiffusionForm D[n,h] ε (constantTransportWind D[n,h] w)
+      (squareP1NodalMap hh x) (squareP1NodalMap hh y) = _
+    rw [dotProduct_comm, squareP1TransportMatrix_bilinear]
+  have hw := he G d
+  rw [constantTransportWind_eq_closureWindLp
+    (rectangularCavityBoundaryData zero_lt_one zero_lt_one) w] at hw
+  exact hw
+
+private theorem transportedSquareP1Nodal_injective {n : ℕ} {h : ℝ} (hh : 0 < h)
+    {Ω : Opens V} (d : D[n,h] = Ω) :
+    Function.Injective
+      (d ▸ squareP1DirichletNodalMap hh :
+        (Fin n × Fin n → ℝ) →ₗ[ℝ] SobolevEuclideanZero 2 1 2 Ω) := by
+  subst Ω
+  exact squareP1DirichletNodalMap_injective hh
+
+/-- Positive diffusivity gives a positive quadratic form on the fitted
+triangular Dirichlet coefficients for every constant wind. -/
+theorem squareP1UnitSquareMatrix_dotProduct_pos {n : ℕ} {h : ℝ} (hh : 0 < h)
+    (d : D[n,h] = G) {ε : ℝ} (hε : 0 < ε) (w : V)
+    (x : Fin n × Fin n → ℝ) (hx : x ≠ 0) :
+    0 < x ⬝ᵥ (squareP1TransportMatrix hh ε w *ᵥ x) := by
+  let U : (Fin n × Fin n → ℝ) →ₗ[ℝ] H₀ := d ▸ squareP1DirichletNodalMap hh
+  have hu : U x ≠ 0 := fun he =>
+    hx ((transportedSquareP1Nodal_injective hh d) (he.trans (map_zero U).symm))
+  obtain ⟨c, hc, ha⟩ := squareConvectionDiffusionDirichletSesqForm_isCoercive hε w
+  have hp : 0 < c * ‖U x‖ ^ 2 := mul_pos hc (sq_pos_of_pos (norm_pos_iff.mpr hu))
+  exact (hp.trans_le (ha (U x))).trans_eq ((squareP1UnitSquareForm_weakForm hh d ε w x x).trans
+    (dotProduct_comm _ _))
+
+/-- Every fitted P₁ horizontal diagonal block is invertible for positive diffusivity. -/
+theorem squareP1UnitSquareLineDiagonal_isUnit {n : ℕ} {h : ℝ} (hh : 0 < h)
+    (d : D[n,h] = G) {ε : ℝ} (hε : 0 < ε) (w : V) :
+    IsUnit (blockDiagPart Prod.snd (squareP1TransportMatrix (n := n) hh ε w)) :=
+  blockDiagPart_isUnit_of_positive_quadratic Prod.snd _
+    (squareP1UnitSquareMatrix_dotProduct_pos hh d hε w)
+
+set_option maxHeartbeats 2200000 in
+-- Align the family of physical triangular trial maps with the fixed unit-square pencil.
+/-- The least positive real eigenvalue of the fitted P₁ line pencil
+converges to the first weighted square sine eigenvalue. -/
+theorem squareP1LineJacobi_pencil_converges (n : ℕ → ℕ) (h : ℕ → ℝ)
+    (hpos : ∀ j, 0 < h j) (hsize : ∀ j, h j ≤ 1) (ht : Tendsto h atTop (𝓝 0))
+    (d : ∀ j, D[n j,h j] = G) {ε : ℝ} (hε : 0 < ε) (w : V) :
+    ∃ μ : ℕ → ℝ,
+      Tendsto μ atTop (𝓝 (weightedSquareSineEigenvalue ε (2 * ε) w 0 0)) ∧
+      ∀ᶠ j in atTop, IsLeast {p : ℝ | 0 < p ∧ p ∈ pencilSpectrum
+        (squareP1TransportMatrix (n := n j) (hpos j) ε w)
+        (h j ^ 2 • squareP1LineJacobiRemainder (hpos j) ε w)} (μ j) := by
+  let U (j : ℕ) : (Fin (n j) × Fin (n j) → ℝ) →ₗ[ℝ] H₀ :=
+    d j ▸ squareP1DirichletNodalMap (hpos j)
+  have hu (j : ℕ) : Function.Injective (U j) :=
+    transportedSquareP1Nodal_injective (hpos j) (d j)
+  have hUeq (j : ℕ) : (H₀).subtype.comp (U j) = d j ▸ squareP1NodalMap (hpos j) := by
+    have he (Z : Opens V) (hZ : D[n j,h j] = Z) :
+        (SobolevEuclideanZero 2 1 2 Z).subtype.comp
+            (hZ ▸ squareP1DirichletNodalMap (hpos j) :
+            (Fin (n j) × Fin (n j) → ℝ) →ₗ[ℝ] SobolevEuclideanZero 2 1 2 Z) =
+          hZ ▸ squareP1NodalMap (hpos j) := by
+      subst Z
+      rfl
+    exact he G (d j)
+  have hw : IsWeakMultiplication G h
+      (fun j => squareP1LineJacobiRemainder (hpos j) ε w)
+      (fun j => (H₀).subtype.comp (U j)) (fun _ => 2 * ε) := by
+    simp_rw [hUeq]
+    exact lineSplitting_weakMultiplication n h hpos hsize ht d ε w
+  have hdense (u : H₀) (δ : ℝ) (hδ : 0 < δ) :
+      ∀ᶠ j in atTop, ∃ x, ‖u - U j x‖ < δ :=
+    squareP1DirichletNodal_approximation
+      (rectangularCavityBoundaryData zero_lt_one zero_lt_one).isBounded n h hpos ht d u hδ
+  have ha (j : ℕ) (x y : Fin (n j) × Fin (n j) → ℝ) :
+      squareConvectionDiffusionDirichletSesqForm ε w (U j x) (U j y) =
+        (squareP1TransportMatrix (hpos j) ε w *ᵥ x) ⬝ᵥ y :=
+    squareP1UnitSquareForm_weakForm (hpos j) (d j) ε w x y
+  exact squareLinePhysicalPencil_converges hε w U hu hw hdense ha
 
 end
 end ElmanSilvesterWathen.Chapter07
