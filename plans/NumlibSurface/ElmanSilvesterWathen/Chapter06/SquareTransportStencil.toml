@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = 'rectangleQ1Transport_tensor'
+source = 'elman2014finite, Eqs. (6.67) and (6.71), physical rectangular transport factors'
+
+[[node]]
+id = 'squareQ1TransportStencil'
+source = 'elman2014finite, Eqs. (6.71)–(6.72), constant-wind square-grid tridiagonal tensor factors'
+
+[[node]]
+id = 'PoissonUniformSquareMesh.streamlineMatrix_eq_stencil'
+source = 'elman2014finite, Eqs. (6.67) and (6.71)–(6.72), free-node physical constant-wind assembly'
+
+[[node]]
+id = 'squareQ1TransportStencil_offset'
+source = 'elman2014finite, Figure 6.16, entrywise identification with the printed molecule'

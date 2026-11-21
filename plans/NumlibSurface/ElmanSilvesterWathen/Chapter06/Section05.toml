@@ -104,9 +104,9 @@ source = '''
 elman2014finite, (6.67), (6.71)–(6.72), Figures 6.15–6.16
 '''
 desc = '''
-The physical Q₁ convection and streamline diffusion blocks scatter on any fitted rectangular mesh, with exact boundary coefficient elimination. Identify their constant-wind square-grid entries and tridiagonal blocks. Establish the corresponding result for the conforming P₁ triangulated grid.
+Establish physical P₁ conforming assembly on the triangulated grid, including exact free-node restriction and the constant-wind local coefficients of Figure 6.15. The rectangular and constant-wind square Q₁ assemblies are proved.
 '''
-deps = ["diffusionConvectionTensorStencil", "rectangularQ1_streamlineDiffusion_free_assembly"]
+deps = ["p1ConvectionDiffusionMolecule_eq"]
 
 [[node]]
 id = "q1CriticalStreamlineWeight_div_mesh"

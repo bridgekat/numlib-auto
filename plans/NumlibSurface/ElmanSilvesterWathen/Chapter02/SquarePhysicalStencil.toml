@@ -51,3 +51,7 @@ source = 'elman2014finite, (1.123)–(1.124), spectrum of the fitted physical ma
 [[node]]
 id = 'poissonSquarePhysicalConditionNumber_asymptotic'
 source = 'elman2014finite, (1.125), fitted physical meshes of common side length'
+
+[[node]]
+id = 'PoissonUniformSquareMesh.submatrix_scatter_eq'
+source = 'elman2014finite, §1.6 and Problem 1.37, tensor connectivity after boundary elimination'

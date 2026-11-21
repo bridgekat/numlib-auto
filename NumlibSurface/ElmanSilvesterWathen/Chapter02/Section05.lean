@@ -889,7 +889,9 @@ private theorem poissonAxisScatter_sum_slots {n : ℕ} (i j : Fin n) (p q : Fin 
     simp [poissonInteriorAxisScatter, he c, hne]
   · simp
 
-private theorem poissonAxisScatter_entry {n : ℕ} (M : Matrix (Fin 2) (Fin 2) ℝ) (i j : Fin n) :
+/-- A two-slot element block scatters to the two adjacent off-diagonals and
+the sum of its diagonal entries at each free interior node. -/
+theorem poissonAxisScatter_entry {n : ℕ} (M : Matrix (Fin 2) (Fin 2) ℝ) (i j : Fin n) :
     (∑ c : Fin (n + 1), poissonInteriorAxisScatter n c * M *
       (poissonInteriorAxisScatter n c)ᵀ) i j =
       (if i = j then M 0 0 + M 1 1 else 0) +
@@ -930,7 +932,9 @@ noncomputable def poissonSquareQ1AssembledStiffness (n : ℕ) :
     let S := poissonInteriorAxisScatter n c.1 ⊗ₖ poissonInteriorAxisScatter n c.2
     S * poissonSquareQ1ElementStiffness * Sᵀ
 
-private theorem poissonSquareQ1Assemble_tensor (n : ℕ) (K M : Matrix (Fin 2) (Fin 2) ℝ) :
+/-- Tensor-product element blocks scatter as a tensor product of interval
+assemblies on the free square grid. -/
+theorem poissonSquareQ1Assemble_tensor (n : ℕ) (K M : Matrix (Fin 2) (Fin 2) ℝ) :
     (∑ c : Fin (n + 1) × Fin (n + 1),
       let S := poissonInteriorAxisScatter n c.1 ⊗ₖ poissonInteriorAxisScatter n c.2
       S * (K ⊗ₖ M) * Sᵀ) =

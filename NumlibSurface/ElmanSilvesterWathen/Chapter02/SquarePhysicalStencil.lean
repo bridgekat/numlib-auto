@@ -27,28 +27,35 @@ def poissonSquareCorner : Fin 4 ≃ (Fin 2 × Fin 2) :=
   Equiv.ofBijective (fun i => (quadrilateralVertexIndex i 0, quadrilateralVertexIndex i 1))
     (by decide)
 
-private def slope (i : Fin 2) : ℝ := if i = 0 then -1 else 1
+/-- The derivative of the unit interval nodal hat in one coordinate. -/
+def rectangleAxisSlope (i : Fin 2) : ℝ := if i = 0 then -1 else 1
 
-private theorem unitHat (i : Fin 2) (t : ℝ) :
-    poissonUnitIntervalHat i t = (if i = 0 then 1 else 0) + slope i * t := rfl
+/-- The unit-interval nodal hat is affine on the element. -/
+theorem poissonUnitIntervalHat_affine (i : Fin 2) (t : ℝ) :
+    poissonUnitIntervalHat i t = (if i = 0 then 1 else 0) + rectangleAxisSlope i * t := rfl
 
-private def axisHat (i : Fin 2) (c w t : ℝ) : ℝ :=
+/-- The affine nodal hat on the interval of width `w` centered at `c`. -/
+def rectangleAxisHat (i : Fin 2) (c w t : ℝ) : ℝ :=
   poissonUnitIntervalHat i ((t - (c - w / 2)) / w)
 
-private theorem axisHat_continuous (i : Fin 2) (c w : ℝ) : Continuous (axisHat i c w) := by
-  change Continuous (fun t : ℝ => (if i = 0 then 1 else 0) + slope i * ((t - (c - w / 2)) / w))
+/-- The affine interval nodal hat is continuous. -/
+theorem rectangleAxisHat_continuous (i : Fin 2) (c w : ℝ) :
+    Continuous (rectangleAxisHat i c w) := by
+  change Continuous (fun t : ℝ =>
+    (if i = 0 then 1 else 0) + rectangleAxisSlope i * ((t - (c - w / 2)) / w))
   fun_prop
 
 private theorem axisHat_fderiv (i : Fin 2) (c w : ℝ) (k : Fin 2) (x : V) :
-    HasFDerivAt (𝕜 := ℝ) (fun y : V => axisHat i c w (y k))
-      ((slope i / w) • (EuclideanSpace.proj k : V →L[ℝ] ℝ)) x := by
+    HasFDerivAt (𝕜 := ℝ) (fun y : V => rectangleAxisHat i c w (y k))
+      ((rectangleAxisSlope i / w) • (EuclideanSpace.proj k : V →L[ℝ] ℝ)) x := by
   let P : V →L[ℝ] ℝ := EuclideanSpace.proj k
   have ht : HasFDerivAt (𝕜 := ℝ) (fun y : V => P y - (c - w / 2)) P x :=
     P.hasFDerivAt.sub_const _
-  have hd := ((ht.const_mul w⁻¹).const_mul (slope i)).const_add (if i = 0 then 1 else 0)
+  have hd := ((ht.const_mul w⁻¹).const_mul (rectangleAxisSlope i)).const_add
+    (if i = 0 then 1 else 0)
   convert hd using 1
   · funext y
-    simp [axisHat, unitHat, P, div_eq_inv_mul]
+    simp [rectangleAxisHat, poissonUnitIntervalHat_affine, P, div_eq_inv_mul]
   · simp [P, div_eq_inv_mul, smul_smul, mul_comm]
 
 private theorem rectangle_inv_coord (R : PoissonRectangle) (x : V) (k : Fin 2) :
@@ -64,10 +71,11 @@ private theorem rectangle_inv_coord (R : PoissonRectangle) (x : V) (k : Fin 2) :
     · exact div_ne_zero R.height_pos.ne' (by norm_num)
   exact (eq_div_iff hn).2 ((mul_comm _ _).trans h)
 
-private theorem rectangle_shape_product (R : PoissonRectangle) (i : Fin 4) :
+/-- The physical rectangle shape function factors into the two interval hats. -/
+theorem rectangleQ1Shape_eq_product (R : PoissonRectangle) (i : Fin 4) :
     rectangleQ1Shape R i = fun x : V =>
-      axisHat (poissonSquareCorner i).1 (R.center 0) R.width (x 0) *
-      axisHat (poissonSquareCorner i).2 (R.center 1) R.height (x 1) := by
+      rectangleAxisHat (poissonSquareCorner i).1 (R.center 0) R.width (x 0) *
+      rectangleAxisHat (poissonSquareCorner i).2 (R.center 1) R.height (x 1) := by
   funext x
   let y := R.linearPart.symm (x - R.center)
   have hy : (fun k => y k) = ![y 0, y 1] := by
@@ -77,19 +85,22 @@ private theorem rectangle_shape_product (R : PoissonRectangle) (i : Fin 4) :
   have h₀ : y 0 = (x 0 - R.center 0) / (R.width / 2) := rectangle_inv_coord R x 0
   have h₁ : y 1 = (x 1 - R.center 1) / (R.height / 2) := rectangle_inv_coord R x 1
   rw [h₀, h₁]
-  fin_cases i <;> simp [poissonSquareCorner, quadrilateralVertexIndex, axisHat, unitHat, slope] <;>
+  fin_cases i <;>
+    simp [poissonSquareCorner, quadrilateralVertexIndex, rectangleAxisHat,
+      poissonUnitIntervalHat_affine, rectangleAxisSlope] <;>
     field_simp [R.width_pos.ne', R.height_pos.ne'] <;> ring
 
-private theorem rectangle_shape_partials (R : PoissonRectangle) (i : Fin 4) (x : V) :
+/-- The two Cartesian derivatives of a physical rectangle shape function. -/
+theorem rectangleQ1Shape_partials (R : PoissonRectangle) (i : Fin 4) (x : V) :
     fderiv ℝ (rectangleQ1Shape R i) x (EuclideanSpace.single 0 1) =
-      (slope (poissonSquareCorner i).1 / R.width) *
-        axisHat (poissonSquareCorner i).2 (R.center 1) R.height (x 1) ∧
+      (rectangleAxisSlope (poissonSquareCorner i).1 / R.width) *
+        rectangleAxisHat (poissonSquareCorner i).2 (R.center 1) R.height (x 1) ∧
     fderiv ℝ (rectangleQ1Shape R i) x (EuclideanSpace.single 1 1) =
-      axisHat (poissonSquareCorner i).1 (R.center 0) R.width (x 0) *
-        (slope (poissonSquareCorner i).2 / R.height) := by
-  let u (y : V) := axisHat (poissonSquareCorner i).1 (R.center 0) R.width (y 0)
-  let v (y : V) := axisHat (poissonSquareCorner i).2 (R.center 1) R.height (y 1)
-  have hs : rectangleQ1Shape R i = u * v := rectangle_shape_product R i
+      rectangleAxisHat (poissonSquareCorner i).1 (R.center 0) R.width (x 0) *
+        (rectangleAxisSlope (poissonSquareCorner i).2 / R.height) := by
+  let u (y : V) := rectangleAxisHat (poissonSquareCorner i).1 (R.center 0) R.width (y 0)
+  let v (y : V) := rectangleAxisHat (poissonSquareCorner i).2 (R.center 1) R.height (y 1)
+  have hs : rectangleQ1Shape R i = u * v := rectangleQ1Shape_eq_product R i
   rw [hs]
   have h₀ := axisHat_fderiv (poissonSquareCorner i).1 (R.center 0) R.width 0 x
   have h₁ := axisHat_fderiv (poissonSquareCorner i).2 (R.center 1) R.height 1 x
@@ -98,7 +109,8 @@ private theorem rectangle_shape_partials (R : PoissonRectangle) (i : Fin 4) (x :
   rw [hd]
   constructor <;> simp [EuclideanSpace.single, mul_comm]
 
-private theorem rectangle_integral_product (R : PoissonRectangle) (f g : ℝ → ℝ) :
+/-- The integral of a coordinate product on a rectangle factors into interval integrals. -/
+theorem rectangle_integral_product (R : PoissonRectangle) (f g : ℝ → ℝ) :
     (∫ x in (R.cell : Set V), f (x 0) * g (x 1)) =
       (∫ x in R.center 0 - R.width / 2..R.center 0 + R.width / 2, f x) *
       (∫ y in R.center 1 - R.height / 2..R.center 1 + R.height / 2, g y) := by
@@ -123,7 +135,7 @@ private theorem rectangle_integral_product (R : PoissonRectangle) (f g : ℝ →
   · linarith [R.width_pos]
 
 private theorem axisHat_mass (i j : Fin 2) (c w : ℝ) (hw : 0 < w) :
-    (∫ x in c - w / 2..c + w / 2, axisHat i c w x * axisHat j c w x) =
+    (∫ x in c - w / 2..c + w / 2, rectangleAxisHat i c w x * rectangleAxisHat j c w x) =
       w * symmTridiagonalToeplitz 2 (1 / 6) (1 / 3) i j := by
   let F (x : ℝ) := poissonUnitIntervalHat i x * poissonUnitIntervalHat j x
   change (∫ x in c - w / 2..c + w / 2, F ((x - (c - w / 2)) / w)) = _
@@ -135,11 +147,12 @@ private theorem axisHat_mass (i j : Fin 2) (c w : ℝ) (hw : 0 < w) :
   exact congrArg (w * ·) (poissonUnitIntervalHat_mass i j)
 
 private theorem slope_mul (i j : Fin 2) :
-    slope i * slope j = symmTridiagonalToeplitz 2 (-1) 1 i j := by
+    rectangleAxisSlope i * rectangleAxisSlope j = symmTridiagonalToeplitz 2 (-1) 1 i j := by
   fin_cases i <;> fin_cases j <;>
-    norm_num [slope, symmTridiagonalToeplitz_apply', Fin.val_zero, Fin.val_one]
+    norm_num [rectangleAxisSlope, symmTridiagonalToeplitz_apply', Fin.val_zero, Fin.val_one]
 
-private theorem integrableOn_rectangle (R : PoissonRectangle) {f : V → ℝ} (hf : Continuous f) :
+/-- A globally continuous scalar function is integrable over a bounded physical rectangle. -/
+theorem integrableOn_rectangle (R : PoissonRectangle) {f : V → ℝ} (hf : Continuous f) :
     IntegrableOn f (R.cell : Set V) :=
   (hf.continuousOn.integrableOn_compact (isCompact_closedBall _ _)).mono_set
     (EuclideanSpace.rect_subset_closedBall _ _ _ _)
@@ -155,28 +168,30 @@ theorem rectangleQ1Stiffness_tensor (R : PoissonRectangle) (i j : Fin 4) :
   dsimp only
   let a := poissonSquareCorner i
   let b := poissonSquareCorner j
-  let f (x : ℝ) := axisHat a.1 (R.center 0) R.width x * axisHat b.1 (R.center 0) R.width x
-  let g (y : ℝ) := axisHat a.2 (R.center 1) R.height y * axisHat b.2 (R.center 1) R.height y
-  let k := slope a.1 / R.width * (slope b.1 / R.width)
-  let l := slope a.2 / R.height * (slope b.2 / R.height)
+  let f (x : ℝ) :=
+    rectangleAxisHat a.1 (R.center 0) R.width x * rectangleAxisHat b.1 (R.center 0) R.width x
+  let g (y : ℝ) :=
+    rectangleAxisHat a.2 (R.center 1) R.height y * rectangleAxisHat b.2 (R.center 1) R.height y
+  let k := rectangleAxisSlope a.1 / R.width * (rectangleAxisSlope b.1 / R.width)
+  let l := rectangleAxisSlope a.2 / R.height * (rectangleAxisSlope b.2 / R.height)
   have hfg : (∫ x in (R.cell : Set V), k * g (x 1) + f (x 0) * l) =
       (∫ x in (R.cell : Set V), k * g (x 1)) + ∫ x in (R.cell : Set V), f (x 0) * l := by
     apply integral_add
     · apply integrableOn_rectangle
-      exact continuous_const.mul (((axisHat_continuous _ _ _).mul
-        (axisHat_continuous _ _ _)).comp ((EuclideanSpace.proj 1 : V →L[ℝ] ℝ).continuous))
+      exact continuous_const.mul (((rectangleAxisHat_continuous _ _ _).mul
+        (rectangleAxisHat_continuous _ _ _)).comp ((EuclideanSpace.proj 1 : V →L[ℝ] ℝ).continuous))
     · apply integrableOn_rectangle
-      exact (((axisHat_continuous _ _ _).mul
-        (axisHat_continuous _ _ _)).comp (EuclideanSpace.proj 0 : V →L[ℝ] ℝ).continuous).mul
+      exact (((rectangleAxisHat_continuous _ _ _).mul
+        (rectangleAxisHat_continuous _ _ _)).comp (EuclideanSpace.proj 0).continuous).mul
         continuous_const
   calc
     rectangleQ1Stiffness R i j = ∫ x in (R.cell : Set V), k * g (x 1) + f (x 0) * l := by
       apply integral_congr_ae
       apply Filter.Eventually.of_forall
       intro x
-      simp only [Fin.sum_univ_two, (rectangle_shape_partials R i x).1,
-        (rectangle_shape_partials R i x).2, (rectangle_shape_partials R j x).1,
-        (rectangle_shape_partials R j x).2, f, g, k, l, a, b]
+      simp only [Fin.sum_univ_two, (rectangleQ1Shape_partials R i x).1,
+        (rectangleQ1Shape_partials R i x).2, (rectangleQ1Shape_partials R j x).1,
+        (rectangleQ1Shape_partials R j x).2, f, g, k, l, a, b]
       ring
     _ = _ := by
       rw [hfg, rectangle_integral_product R (fun _ => k) g,
@@ -370,6 +385,32 @@ private theorem restrict_connectivity (e : Fin (n + 1) × Fin (n + 1)) :
   simp only [poissonInteriorAxisScatter, Matrix.of_apply]
   split_ifs <;> simp_all
 
+/-- Physical square connectivity converts any tensor-ordered cell blocks
+to the products of the two interval scatters on free nodes. -/
+theorem submatrix_scatter_eq
+    (A : (Fin (n + 1) × Fin (n + 1)) → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ) :
+    (∑ e, connectivity (poissonQ1MassNode M.mesh e) *
+      (A e).submatrix poissonSquareCorner poissonSquareCorner *
+      (connectivity (poissonQ1MassNode M.mesh e))ᵀ).submatrix
+      M.interiorEmbedding M.interiorEmbedding =
+      ∑ e, (poissonInteriorAxisScatter n e.1 ⊗ₖ poissonInteriorAxisScatter n e.2) *
+        A e * (poissonInteriorAxisScatter n e.1 ⊗ₖ poissonInteriorAxisScatter n e.2)ᵀ := by
+  classical
+  ext i j
+  simp only [Matrix.submatrix_apply, Matrix.sum_apply]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  let P : Matrix M.mesh.Vertex (Fin 4) ℝ := connectivity (poissonQ1MassNode M.mesh e)
+  let S := poissonInteriorAxisScatter n e.1 ⊗ₖ poissonInteriorAxisScatter n e.2
+  have hblock : (P * (A e).submatrix poissonSquareCorner poissonSquareCorner * Pᵀ).submatrix
+      M.interiorEmbedding M.interiorEmbedding = S * A e * Sᵀ := by
+    rw [Matrix.submatrix_mul _ _ _ poissonSquareCorner.symm _ poissonSquareCorner.symm.bijective,
+      Matrix.submatrix_mul _ _ _ poissonSquareCorner.symm _ poissonSquareCorner.symm.bijective,
+      ← Matrix.transpose_submatrix, M.restrict_connectivity, Matrix.submatrix_submatrix]
+    simp only [Function.comp_def, Equiv.apply_symm_apply]
+    rfl
+  exact congrArg (fun B : Matrix (Fin n × Fin n) (Fin n × Fin n) ℝ => B i j) hblock
+
+
 /-- **Problem 1.37** and §1.6 of [elman2014finite]. For a fitted realization
 of the uniform square cells, physical cell assembly and exact boundary
 deletion give the algebraic tensor stencil. -/
@@ -378,25 +419,13 @@ theorem poissonSquarePhysicalStiffness_eq :
   classical
   rw [poissonSquarePhysicalStiffness, poissonFreeNodalStiffness_eq_submatrix,
     poissonQ1Stiffness_assembly, ← poissonSquareQ1AssembledStiffness_eq]
-  ext i j
-  simp only [Matrix.submatrix_apply, Matrix.sum_apply, poissonSquareQ1AssembledStiffness]
-  refine Finset.sum_congr rfl fun e _ => ?_
-  let P : Matrix M.mesh.Vertex (Fin 4) ℝ := connectivity (poissonQ1MassNode M.mesh e)
-  let A := rectangleQ1Stiffness (M.mesh.cells e)
-  let S := poissonInteriorAxisScatter n e.1 ⊗ₖ poissonInteriorAxisScatter n e.2
-  have hA : A = poissonSquareQ1ElementStiffness.submatrix
-      poissonSquareCorner poissonSquareCorner := by
-    dsimp only [A]
+  have hA (e : Fin (n + 1) × Fin (n + 1)) : rectangleQ1Stiffness (M.mesh.cells e) =
+      poissonSquareQ1ElementStiffness.submatrix poissonSquareCorner poissonSquareCorner := by
     rw [M.cells_eq]
     exact poissonSquareQ1ElementStiffness_physical _ rfl
-  have hblock : (P * A * Pᵀ).submatrix M.interiorEmbedding M.interiorEmbedding =
-      S * poissonSquareQ1ElementStiffness * Sᵀ := by
-    rw [Matrix.submatrix_mul _ _ _ poissonSquareCorner.symm _ poissonSquareCorner.symm.bijective,
-      Matrix.submatrix_mul _ _ _ poissonSquareCorner.symm _ poissonSquareCorner.symm.bijective,
-      ← Matrix.transpose_submatrix, M.restrict_connectivity, hA, Matrix.submatrix_submatrix]
-    simp only [Function.comp_def, Equiv.apply_symm_apply]
-    rfl
-  exact congrArg (fun B : Matrix (Fin n × Fin n) (Fin n × Fin n) ℝ => B i j) hblock
+  simp_rw [hA]
+  rw [M.submatrix_scatter_eq]
+  rfl
 
 end PoissonUniformSquareMesh
 
@@ -437,23 +466,23 @@ private theorem axisHat_outer_zero (p : Fin 2) {c N h x : ℝ} (hh : 0 < h)
     (hc : 0 ≤ c) (hcN : c ≤ N) (hx : c * h ≤ x ∧ x ≤ (c + 1) * h)
     (he : x = 0 ∨ x = (N + 1) * h)
     (hp : 0 < (c + ((p : ℕ) : ℝ)) * h ∧ (c + ((p : ℕ) : ℝ)) * h < (N + 1) * h) :
-    axisHat p ((c + 1 / 2) * h) h x = 0 := by
+    rectangleAxisHat p ((c + 1 / 2) * h) h x = 0 := by
   fin_cases p
   · rcases he with rfl | rfl
     · norm_num at hp
       linarith [hx.1, hp.1]
     · have htop : (N + 1) * h = (c + 1) * h :=
         le_antisymm hx.2 (mul_le_mul_of_nonneg_right (by linarith) hh.le)
-      unfold axisHat
+      unfold rectangleAxisHat
       rw [htop, show ((c + 1) * h - ((c + 1 / 2) * h - h / 2)) / h = 1 by
         field_simp [hh.ne']; ring]
-      norm_num [unitHat, slope]
+      norm_num [poissonUnitIntervalHat_affine, rectangleAxisSlope]
   · rcases he with rfl | rfl
     · have hbot : c * h = 0 := le_antisymm hx.1 (mul_nonneg hc hh.le)
-      unfold axisHat
+      unfold rectangleAxisHat
       rw [show (0 - ((c + 1 / 2) * h - h / 2)) / h = 0 by
         rw [show (c + 1 / 2) * h - h / 2 = c * h by ring, hbot, sub_self, zero_div]]
-      norm_num [unitHat, slope]
+      norm_num [poissonUnitIntervalHat_affine, rectangleAxisSlope]
     · norm_num at hp
       linarith [hx.2, hp.2]
 
@@ -487,9 +516,9 @@ theorem interiorNodalBasis_trace_zero
     let R := M.mesh.cells e
     have hxcell : x ∈ closure (R.cell : Set V) := M.mesh.triangle_in_cell t ht
     have hb (k : Fin 4) : Continuous (rectangleQ1Shape R k) := by
-      rw [rectangle_shape_product]
-      exact ((axisHat_continuous _ _ _).comp (EuclideanSpace.proj 0 : V →L[ℝ] ℝ).continuous).mul
-        ((axisHat_continuous _ _ _).comp (EuclideanSpace.proj 1 : V →L[ℝ] ℝ).continuous)
+      rw [rectangleQ1Shape_eq_product]
+      exact ((rectangleAxisHat_continuous _ _ _).comp (EuclideanSpace.proj 0).continuous).mul
+        ((rectangleAxisHat_continuous _ _ _).comp (EuclideanSpace.proj 1).continuous)
     let F (y : V) := ∑ j : Fin 4, rectangleQ1Shape R j y * a (poissonQ1MassNode M.mesh e j)
     have hFc : Continuous F := continuous_finsetSum _ fun j _ => (hb j).mul continuous_const
     have hrestrict : SobolevMultiIndex.fn (poissonQ1MassBasis M.mesh q).val =ᵐ[
@@ -528,16 +557,16 @@ theorem interiorNodalBasis_trace_zero
       have hle₀ : ((e.1 : ℕ) : ℝ) ≤ (n : ℝ) := by exact_mod_cast Nat.le_of_lt_succ e.1.isLt
       have hle₁ : ((e.2 : ℕ) : ℝ) ≤ (n : ℝ) := by exact_mod_cast Nat.le_of_lt_succ e.2.isLt
       have hshape : rectangleQ1Shape R j x = 0 := by
-        rw [hR, rectangle_shape_product]
+        rw [hR, rectangleQ1Shape_eq_product]
         fin_cases k
         · have hz := axisHat_outer_zero (poissonSquareCorner j).1 hh
             (Nat.cast_nonneg _) hle₀ hx₀ hk ⟨hvD.1, hvD.2.1⟩
-          change axisHat (poissonSquareCorner j).1
+          change rectangleAxisHat (poissonSquareCorner j).1
             ((((e.1 : ℕ) : ℝ) + 1 / 2) * h) h (x 0) * _ = 0
           rw [hz, zero_mul]
         · have hz := axisHat_outer_zero (poissonSquareCorner j).2 hh
             (Nat.cast_nonneg _) hle₁ hx₁ hk ⟨hvD.2.2.1, hvD.2.2.2⟩
-          change _ * axisHat (poissonSquareCorner j).2
+          change _ * rectangleAxisHat (poissonSquareCorner j).2
             ((((e.2 : ℕ) : ℝ) + 1 / 2) * h) h (x 1) = 0
           rw [hz, mul_zero]
       rw [hshape, zero_mul]
