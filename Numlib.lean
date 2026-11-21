@@ -929,6 +929,7 @@ import Numlib.Variational.Inequality.Multiplier
 import Numlib.Variational.Inequality.NormalCone
 import Numlib.Variational.LaxMilgram
 import Numlib.Variational.CompactEquations
+import Numlib.Variational.OseenPicardThreshold
 import Numlib.Variational.Minimax
 import Numlib.Variational.Minimization
 import Numlib.Variational.PLaplacianEnergy

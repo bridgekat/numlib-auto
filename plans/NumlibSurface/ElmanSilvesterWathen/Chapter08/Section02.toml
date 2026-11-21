@@ -107,15 +107,6 @@ id = 'navierStokes_newton_local_quadratic'
 source = "elman2014finite, §8.2.2, Newton convergence text"
 
 [[node]]
-id = "navierStokes_picard_global_of_smallData"
-kind = "theorem"
-source = 'elman2014finite, §8.2.2, closing paragraph'
-desc = '''
-Strict-data existence is available under the geometry hypotheses in exists_weakNavierStokes_meanZero_of_smallData. Strict-data velocity convergence is available for a supplied trajectory. Construct the mixed Oseen trajectory, recover pressure convergence by the inf–sup bound, and extend through the equality threshold. For zero full Dirichlet and (8.17), Picard converges from any solenoidal initial H¹₀ velocity to the unique weak pair modulo constants. A general initial wind is allowed provided its first Oseen solve is well posed; the resulting iterate is solenoidal. The printed arbitrary-initial-velocity assertion suppresses this first-solve issue because non-solenoidal convection need not be skew. The strict-smallness contraction factor is Γ*‖f‖*/ν². At threshold, when solution energy saturates, the force is the Riesz functional ν(∇u,∇·); use the Oseen energy identity to exclude equality in the skew bilinear norm bound for nonzero error, and compactness of H¹₀→L⁴ to turn strict decrease into convergence.
-'''
-deps = ["equation_8_17", "picardCorrection_iff_oseen", "navierStokesConvection_green_sobolev"]
-
-[[node]]
 id = 'navierStokesSkewConvection'
 source = "elman2014finite, Chapter 8 discussion, skew-symmetric formulation"
 

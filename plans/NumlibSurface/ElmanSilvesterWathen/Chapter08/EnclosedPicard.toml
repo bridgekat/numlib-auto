@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "exists_enclosedOseen_of_solenoidalWind"
+source = 'elman2014finite, (8.34)–(8.35), solvable enclosed Oseen step'
+
+[[node]]
+id = "navierStokes_picard_trajectory_of_smallData"
+source = 'elman2014finite, §8.2.2, mixed trajectory and its limits'
+
+[[node]]
+id = "navierStokes_picard_prepend_oseen"
+source = 'elman2014finite, §8.2.2, first Oseen step'
+
+[[node]]
+id = "navierStokes_picard_global_of_smallData"
+source = 'elman2014finite, §8.2.2, closing paragraph and (8.17)'
+
+[[node]]
+id = "navierStokes_picard_initialOseen_arbitraryWind"
+kind = "theorem"
+source = 'elman2014finite, §8.2.2, unrestricted initial wind'
+desc = '''
+Establish whether the unmodified first Oseen system is solvable for an
+arbitrary homogeneous initial wind with nonzero divergence. For any
+initial wind whose first step is well posed, the subsequent mixed Picard
+iteration converges under (8.17). The entire trajectory is proved for
+solenoidal initial winds, including equality in (8.17).
+'''

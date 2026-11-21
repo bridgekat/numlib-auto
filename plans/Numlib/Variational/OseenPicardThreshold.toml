@@ -1,0 +1,5 @@
+namespace = "SesqForm"
+
+[[node]]
+id = "oseen_picard_tendsto_of_smallData"
+source = 'elman2014finite, §8.2.2, Oseen Picard convergence at equality'
