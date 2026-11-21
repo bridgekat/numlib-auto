@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.Analysis.Sobolev.CoverCompactness
 import Numlib.MeasureTheory.Function.LpSeminorm.Basic
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.ObstacleChannelSurface
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
@@ -66,8 +67,9 @@ private def translatedFlowRectangle (a b c d : ℝ) : Opens V :=
     (isOpen_Ioo.preimage (EuclideanSpace.proj 0).continuous).inter
       (isOpen_Ioo.preimage (EuclideanSpace.proj 1).continuous)⟩
 
-private def translatedFlowRectangle_L4Embedding {a b c d : ℝ} (hab : a < b) (hcd : c < d) :
-    NavierStokesL4Embedding (translatedFlowRectangle a b c d) := by
+private theorem translatedFlowRectangle_extension {a b c d : ℝ}
+    (hab : a < b) (hcd : c < d) :
+    IsSobolevExtensionDomainAll 2 (translatedFlowRectangle a b c d) := by
   let S := rectangularCavity (b - a) (d - c)
   let A := ContinuousLinearEquiv.refl ℝ V
   let z := planeVector (-a) (-c)
@@ -78,18 +80,36 @@ private def translatedFlowRectangle_L4Embedding {a b c d : ℝ} (hab : a < b) (h
     simp only [z, PiLp.add_apply, planeVector_zero_coord, planeVector_one_coord, mem_Ioo]
     constructor <;> rintro ⟨⟨hx₀, hx₁⟩, ⟨hy₀, hy₁⟩⟩ <;>
       exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
-  have hh : IsSobolevExtensionDomainAll 2 (translatedFlowRectangle a b c d) :=
-    (rectangularCavity_isSobolevExtensionDomainAll (sub_pos.mpr hab) (sub_pos.mpr hcd)
-      ).of_preimage_affine A z (congrArg (fun O : Opens V => (O : Set V)) he.symm)
-  exact NavierStokesL4Embedding.ofExtensionTwo (hh 2)
+  exact (rectangularCavity_isSobolevExtensionDomainAll (sub_pos.mpr hab) (sub_pos.mpr hcd)
+    ).of_preimage_affine A z (congrArg (fun O : Opens V => (O : Set V)) he.symm)
 
-/-- The physical step has the $H^1$ to $L^4$ embedding required by the weak
-momentum equation, obtained from the upper and right open rectangles. -/
-def stepL4Embedding : NavierStokesL4Embedding stepReferenceDomain := by
+private structure FlowRectangleCover (D : Opens V) (n : ℕ) where
+  part : Fin n → Opens V
+  part_le : ∀ i, part i ≤ D
+  covers : (D : Set V) = ⋃ i, (part i : Set V)
+  extension : ∀ i, IsSobolevExtensionDomainAll 2 (part i)
+
+local notation "inclusion[" D "]" =>
+  fnL ℝ (OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin 2) ℝ)) 1 2 D volume
+
+private theorem FlowRectangleCover.compact_inclusion {D : Opens V} {n : ℕ}
+    [IsFiniteMeasure (μV[D])] (C : FlowRectangleCover D n) :
+    IsCompactOperator (inclusion[D]) := by
+  apply SobolevEuclidean.isCompactOperator_fnL_of_finiteCover C.part C.part_le C.covers
+  intro i
+  have hD : volume (D : Set V) ≠ ⊤ := by
+    simpa only [Measure.restrict_apply_univ] using (measure_lt_top (μV[D]) univ).ne
+  have hpart : volume (C.part i : Set V) ≠ ⊤ :=
+    ne_top_of_le_ne_top hD (measure_mono (C.part_le i))
+  let : Fact (1 ≤ ((2 : NNReal) : ℝ≥0∞)) := ⟨by norm_num⟩
+  have h := (SobolevEuclidean.isCompactEmbedding_toLp_self_of_isSobolevExtensionDomain
+    (p := 2) (C.extension i 2) hpart).isCompactOperator
+  rwa [toLpₗ_self] at h
+
+
+private def stepRectangleCover : FlowRectangleCover stepReferenceDomain 2 := by
   let O : Fin 2 → Opens V := ![translatedFlowRectangle (-1) 5 0 1,
     translatedFlowRectangle 0 5 (-1) 1]
-  let : IsFiniteMeasure (μV[stepReferenceDomain]) :=
-    stepBoundaryData.isFiniteMeasure_volume_restrict
   have hsub (i : Fin 2) : O i ≤ stepReferenceDomain := by
     intro x hx
     change (x 0 ∈ Ioo (-1 : ℝ) 5 ∧ x 1 ∈ Ioo (-1 : ℝ) 1) ∧
@@ -99,7 +119,7 @@ def stepL4Embedding : NavierStokesL4Embedding stepReferenceDomain := by
       exact ⟨⟨hx.1, ⟨by linarith [hx.2.1], hx.2.2⟩⟩, fun h => hx.2.1.not_ge h.2⟩
     · change x 0 ∈ Ioo (0 : ℝ) 5 ∧ x 1 ∈ Ioo (-1 : ℝ) 1 at hx
       exact ⟨⟨⟨by linarith [hx.1.1], hx.1.2⟩, hx.2⟩, fun h => hx.1.1.not_ge h.1⟩
-  refine flowL4Embedding_of_finiteCover O hsub ?_ (fun i => ?_)
+  refine ⟨O, hsub, ?_, fun i => ?_⟩
   · ext x
     rw [mem_iUnion]
     refine ⟨?_, fun ⟨i, hi⟩ => hsub i hi⟩
@@ -108,20 +128,16 @@ def stepL4Embedding : NavierStokesL4Embedding stepReferenceDomain := by
     · exact ⟨1, ⟨⟨h₀, hx.1.2⟩, hx.2⟩⟩
     · exact ⟨0, ⟨hx.1, ⟨lt_of_not_ge fun hn => hnot ⟨le_of_not_gt h₀, hn⟩, hx.2.2⟩⟩⟩
   · refine Fin.cases ?_ (fun j => Fin.cases ?_ finZeroElim j) i
-    · exact translatedFlowRectangle_L4Embedding (by norm_num : (-1 : ℝ) < 5)
+    · exact translatedFlowRectangle_extension (by norm_num : (-1 : ℝ) < 5)
         (by norm_num : (0 : ℝ) < 1)
-    · exact translatedFlowRectangle_L4Embedding (by norm_num : (0 : ℝ) < 5)
+    · exact translatedFlowRectangle_extension (by norm_num : (0 : ℝ) < 5)
         (by norm_num : (-1 : ℝ) < 1)
 
-/-- The perforated physical channel has the $H^1$ to $L^4$ embedding
-required by the convection term. Its four open rectangles cover the fluid. -/
-def obstacleChannelL4Embedding : NavierStokesL4Embedding obstacleChannel := by
+private def obstacleChannelRectangleCover : FlowRectangleCover obstacleChannel 4 := by
   let O : Fin 4 → Opens V := ![translatedFlowRectangle 0 (7 / 4) (-1) 1,
     translatedFlowRectangle (9 / 4) 8 (-1) 1,
     translatedFlowRectangle 0 8 (-1) (-1 / 4),
     translatedFlowRectangle 0 8 (1 / 4) 1]
-  let : IsFiniteMeasure (μV[obstacleChannel]) :=
-    obstacleChannelBoundaryData.isFiniteMeasure_volume_restrict
   have hsub (i : Fin 4) : O i ≤ obstacleChannel := by
     intro x hx
     change (x 0 ∈ Ioo (0 : ℝ) 8 ∧ x 1 ∈ Ioo (-1 : ℝ) 1) ∧
@@ -135,7 +151,7 @@ def obstacleChannelL4Embedding : NavierStokesL4Embedding obstacleChannel := by
       exact ⟨⟨hx.1, ⟨hx.2.1, by linarith [hx.2.2]⟩⟩, fun h => hx.2.2.not_ge h.2.1⟩
     · change x 0 ∈ Ioo (0 : ℝ) 8 ∧ x 1 ∈ Ioo (1 / 4 : ℝ) 1 at hx
       exact ⟨⟨hx.1, ⟨by linarith [hx.2.1], hx.2.2⟩⟩, fun h => hx.2.1.not_ge h.2.2⟩
-  refine flowL4Embedding_of_finiteCover O hsub ?_ (fun i => ?_)
+  refine ⟨O, hsub, ?_, fun i => ?_⟩
   · ext x
     rw [mem_iUnion]
     refine ⟨?_, fun ⟨i, hi⟩ => hsub i hi⟩
@@ -150,14 +166,46 @@ def obstacleChannelL4Embedding : NavierStokesL4Embedding obstacleChannel := by
       ⟨⟨le_of_not_gt h₀, le_of_not_gt h₁⟩, ⟨le_of_not_gt h₂, h₃⟩⟩, hx.2.2⟩⟩⟩
   · refine Fin.cases ?_ (fun j => Fin.cases ?_ (fun k => Fin.cases ?_
       (fun l => Fin.cases ?_ finZeroElim l) k) j) i
-    · exact translatedFlowRectangle_L4Embedding (by norm_num : (0 : ℝ) < 7 / 4)
+    · exact translatedFlowRectangle_extension (by norm_num : (0 : ℝ) < 7 / 4)
         (by norm_num : (-1 : ℝ) < 1)
-    · exact translatedFlowRectangle_L4Embedding (by norm_num : (9 / 4 : ℝ) < 8)
+    · exact translatedFlowRectangle_extension (by norm_num : (9 / 4 : ℝ) < 8)
         (by norm_num : (-1 : ℝ) < 1)
-    · exact translatedFlowRectangle_L4Embedding (by norm_num : (0 : ℝ) < 8)
+    · exact translatedFlowRectangle_extension (by norm_num : (0 : ℝ) < 8)
         (by norm_num : (-1 : ℝ) < -1 / 4)
-    · exact translatedFlowRectangle_L4Embedding (by norm_num : (0 : ℝ) < 8)
+    · exact translatedFlowRectangle_extension (by norm_num : (0 : ℝ) < 8)
         (by norm_num : (1 / 4 : ℝ) < 1)
+
+
+/-- The physical step has the $H^1$ to $L^4$ embedding required by the weak
+momentum equation, obtained from the upper and right open rectangles. -/
+def stepL4Embedding : NavierStokesL4Embedding stepReferenceDomain := by
+  let : IsFiniteMeasure (μV[stepReferenceDomain]) :=
+    stepBoundaryData.isFiniteMeasure_volume_restrict
+  let C := stepRectangleCover
+  exact flowL4Embedding_of_finiteCover C.part C.part_le C.covers
+    (fun i => NavierStokesL4Embedding.ofExtensionTwo (C.extension i 2))
+
+/-- The perforated physical channel has the $H^1$ to $L^4$ embedding
+required by the convection term. Its four open rectangles cover the fluid. -/
+def obstacleChannelL4Embedding : NavierStokesL4Embedding obstacleChannel := by
+  let : IsFiniteMeasure (μV[obstacleChannel]) :=
+    obstacleChannelBoundaryData.isFiniteMeasure_volume_restrict
+  let C := obstacleChannelRectangleCover
+  exact flowL4Embedding_of_finiteCover C.part C.part_le C.covers
+    (fun i => NavierStokesL4Embedding.ofExtensionTwo (C.extension i 2))
+
+/-- Rellich compactness on the physical backward-facing step domain. -/
+theorem step_isCompactOperator_fnL : IsCompactOperator (inclusion[stepReferenceDomain]) := by
+  let : IsFiniteMeasure (μV[stepReferenceDomain]) :=
+    stepBoundaryData.isFiniteMeasure_volume_restrict
+  exact stepRectangleCover.compact_inclusion
+
+/-- Rellich compactness on the physical channel with the square obstacle removed. -/
+theorem obstacleChannel_isCompactOperator_fnL :
+    IsCompactOperator (inclusion[obstacleChannel]) := by
+  let : IsFiniteMeasure (μV[obstacleChannel]) :=
+    obstacleChannelBoundaryData.isFiniteMeasure_volume_restrict
+  exact obstacleChannelRectangleCover.compact_inclusion
 
 end
 end ElmanSilvesterWathen.Chapter10

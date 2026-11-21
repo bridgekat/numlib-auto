@@ -344,6 +344,7 @@ import Numlib.Analysis.Sobolev.Boundary.Trace
 import Numlib.Analysis.Sobolev.Calculus
 import Numlib.Analysis.Sobolev.Chart
 import Numlib.Analysis.Sobolev.Compactness
+import Numlib.Analysis.Sobolev.CoverCompactness
 import Numlib.Analysis.Sobolev.Cutoff
 import Numlib.Analysis.Sobolev.Density
 import Numlib.Analysis.Sobolev.DenyLions

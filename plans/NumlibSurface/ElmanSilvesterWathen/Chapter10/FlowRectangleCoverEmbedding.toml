@@ -11,3 +11,11 @@ source = 'elman2014finite, Example 10.1.3, physical Sobolev embedding on the ste
 [[node]]
 id = 'obstacleChannelL4Embedding'
 source = 'elman2014finite, Example 10.1.4, physical Sobolev embedding on the obstacle channel'
+
+[[node]]
+id = 'step_isCompactOperator_fnL'
+source = 'elman2014finite, Example 10.1.3, compact physical Sobolev inclusion on the step'
+
+[[node]]
+id = 'obstacleChannel_isCompactOperator_fnL'
+source = 'elman2014finite, Example 10.1.4, compact physical Sobolev inclusion on the obstacle channel'
