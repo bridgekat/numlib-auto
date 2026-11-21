@@ -493,14 +493,12 @@ variable {n : ℕ} {h : ℝ} {hh : 0 < h} (M : PoissonUniformSquareMesh n hh)
 attribute [local instance] PoissonRectangleQ1Mesh.vertexFintype
 
 open Classical in
-/-- On every physical boundary point the interior nodal representatives
-vanish. Consequently their Sobolev trace vanishes on the entire boundary. -/
-theorem interiorNodalBasis_trace_zero
-    {B : BoundaryData (poissonUniformSquareDomain n h)} (T : B.TraceFamily)
-    (i : Fin n × Fin n) :
-    poissonBoundaryTrace T (frontier (poissonUniformSquareDomain n h : Set V))
-      (poissonQ1MassBasis M.mesh (M.interiorEmbedding i) :
-        SobolevEuclidean 2 1 2 (poissonUniformSquareDomain n h)) = 0 := by
+private theorem interiorNodalBasis_has_zero_boundary_rep (i : Fin n × Fin n) :
+    let D := poissonUniformSquareDomain n h
+    let u := (poissonQ1MassBasis M.mesh (M.interiorEmbedding i) : SobolevEuclidean 2 1 2 D)
+    ∃ v : V → ℝ, ContinuousOn v (closure (D : Set V)) ∧
+      SobolevMultiIndex.fn u =ᵐ[volume.restrict (D : Set V)] v ∧
+      Set.EqOn v 0 (frontier (D : Set V)) := by
   let D := poissonUniformSquareDomain n h
   let q := M.interiorEmbedding i
   let a : M.mesh.Vertex → ℝ := Pi.single q 1
@@ -572,11 +570,32 @@ theorem interiorNodalBasis_trace_zero
       rw [hshape, zero_mul]
     · have ha : a (poissonQ1MassNode M.mesh e j) = 0 := Pi.single_eq_of_ne hq 1
       rw [ha, mul_zero]
+  exact ⟨v, hvc, hfn, hzero⟩
+
+/-- The free physical nodal hats lie in the homogeneous Sobolev space. -/
+theorem interiorNodalBasis_mem_zero (i : Fin n × Fin n) :
+    (poissonQ1MassBasis M.mesh (M.interiorEmbedding i) :
+      SobolevEuclidean 2 1 2 (poissonUniformSquareDomain n h)) ∈
+        SobolevEuclideanZero 2 1 2 (poissonUniformSquareDomain n h) := by
+  obtain ⟨v, hv, hfn, hz⟩ := M.interiorNodalBasis_has_zero_boundary_rep i
+  exact SobolevEuclideanZero.mem_of_continuousOn_closure_of_eqOn_frontier
+    ENNReal.ofNat_ne_top _ hfn hv hz
+
+/-- On every physical boundary point the interior nodal representatives
+vanish. Consequently their Sobolev trace vanishes on the entire boundary. -/
+theorem interiorNodalBasis_trace_zero
+    {B : BoundaryData (poissonUniformSquareDomain n h)} (T : B.TraceFamily)
+    (i : Fin n × Fin n) :
+    poissonBoundaryTrace T (frontier (poissonUniformSquareDomain n h : Set V))
+      (poissonQ1MassBasis M.mesh (M.interiorEmbedding i) :
+        SobolevEuclidean 2 1 2 (poissonUniformSquareDomain n h)) = 0 := by
+  let D := poissonUniformSquareDomain n h
+  let u := (poissonQ1MassBasis M.mesh (M.interiorEmbedding i) : SobolevEuclidean 2 1 2 D)
+  obtain ⟨v, hv, hfn, hz⟩ := M.interiorNodalBasis_has_zero_boundary_rep i
   apply Lp.eq_zero_iff_ae_eq_zero.mpr
-  have htr := (poissonBoundaryTrace_ae_eq T (frontier (D : Set V))
-    (poissonQ1MassBasis M.mesh q).val).trans
-      (ae_restrict_of_ae (T.traceL_ae_eq 2 ENNReal.ofNat_ne_top _ v hfn hvc))
-  exact htr.trans ((ae_restrict_mem isClosed_frontier.measurableSet).mono hzero)
+  have htr := (poissonBoundaryTrace_ae_eq T (frontier (D : Set V)) u).trans
+      (ae_restrict_of_ae (T.traceL_ae_eq 2 ENNReal.ofNat_ne_top _ v hfn hv))
+  exact htr.trans ((ae_restrict_mem isClosed_frontier.measurableSet).mono hz)
 
 /-- Equations (1.123)–(1.124) for the physical Dirichlet matrix of a fitted
 uniform square realization. -/
