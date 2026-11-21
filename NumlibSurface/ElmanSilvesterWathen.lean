@@ -166,6 +166,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.VerticalJacobiBounds
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.ConvectionSemicoarsening
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.ConvectionMultigridGeometry
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.MultigridFEReconstruction
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StrongToWeak

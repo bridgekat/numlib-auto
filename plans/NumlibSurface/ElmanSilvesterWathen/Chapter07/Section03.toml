@@ -67,13 +67,6 @@ source = 'elman2014finite, §7.3.1'
 deps = ['convectionDiffusionMultigridHierarchy', 'fourDirectionalBlockSweep']
 
 [[node]]
-id = 'convectionDiffusionMultigridError_reconstruction'
-kind = 'theorem'
-desc = '''Identify the multigrid coefficient error with its finite element reconstruction and relate the mesh transfer to the reconstructed error and residual.'''
-source = 'elman2014finite, §7.3.3'
-deps = ['multigridIterationError', 'convectionDiffusionTwoGridError_matrix']
-
-[[node]]
 id = "convectionDiffusionPerturbation_vCycle_bound"
 kind = "theorem"
 source = 'elman2014finite, §7.3.4, Wang [269], DOI 10.1137/0730013'

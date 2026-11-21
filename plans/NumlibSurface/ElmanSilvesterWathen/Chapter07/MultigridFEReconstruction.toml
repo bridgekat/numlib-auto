@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "convectionDiffusionReconstruct"
+source = 'elman2014finite, §7.3.3 and Eq. (7.39), coefficient expansion in the finite element shapes'
+
+[[node]]
+id = "convectionDiffusionMultigridError_reconstruction"
+source = 'elman2014finite, §7.3.3 and Eq. (7.39), functional iteration error'
+
+[[node]]
+id = "convectionDiffusionReconstruct_prolongation"
+source = 'elman2014finite, §7.3.3 and Eq. (7.39), natural prolongation of finite element functions'
+
+[[node]]
+id = "convectionDiffusionReconstruct_residual"
+source = 'elman2014finite, §7.3.3 and Eq. (7.39), residual in weak nodal coordinates'
+
+[[node]]
+id = "convectionDiffusionReconstruct_restriction"
+source = 'elman2014finite, §7.3.3 and Eq. (7.39), restriction to the coarse test space'
