@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter11"
+
+[[node]]
+id = 'rectangularCavity_eqOn_frontier_of_ae_eq_zero'
+source = 'elman2014finite, Theorems 1.19 and 2.9, pointwise boundary values from physical arclength'

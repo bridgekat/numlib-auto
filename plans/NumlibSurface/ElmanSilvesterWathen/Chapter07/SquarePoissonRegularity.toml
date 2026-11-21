@@ -1,0 +1,61 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = 'unitSquare_integral_product'
+source = 'elman2014finite, Definition 1.9 and Lemma 7.6, tensor product integration'
+
+[[node]]
+id = 'poissonSquareFrequency'
+source = 'elman2014finite, Definition 1.9 and Lemma 7.6, separated frequencies'
+
+[[node]]
+id = 'poissonSquareAxisMode'
+source = 'elman2014finite, Definition 1.9 and Lemma 7.6, normalized one-dimensional modes'
+
+[[node]]
+id = 'poissonSquareMode'
+source = 'elman2014finite, Definition 1.9 and Lemma 7.6, normalized tensor products'
+
+[[node]]
+id = 'poissonSquareModeLp'
+source = 'elman2014finite, Definition 1.9 and Lemma 7.6, physical tensor volume classes'
+
+[[node]]
+id = 'poissonSquareModeLp_ae_eq'
+source = 'elman2014finite, Definition 1.9 and Lemma 7.6, tensor mode representatives'
+
+[[node]]
+id = 'orthonormal_poissonSquareModeLp'
+source = 'elman2014finite, Definition 1.9 and Lemma 7.6, tensor orthogonality'
+
+[[node]]
+id = 'poissonSquareModeEigenvalue'
+source = 'elman2014finite, Definition 1.9 and Lemma 7.6, Dirichlet Poisson eigenvalues'
+
+[[node]]
+id = 'poissonSquareSineH2'
+source = 'elman2014finite, Definition 1.9 and Lemma 7.6, normalized Sobolev sine modes'
+
+[[node]]
+id = 'poissonSquareSineH2_ae_eq'
+source = 'elman2014finite, Definition 1.9 and Lemma 7.6, normalized sine representatives'
+
+[[node]]
+id = 'poissonSquareSineH2_weakDeriv'
+source = 'elman2014finite, Definition 1.9 and Lemma 7.6, normalized weak derivatives'
+
+[[node]]
+id = 'poissonSquareSineBasis'
+source = 'elman2014finite, Definition 1.9 and Lemma 7.6, sine completeness in square volume'
+
+[[node]]
+id = 'poissonSquareSineBasis_apply'
+source = 'elman2014finite, Definition 1.9 and Lemma 7.6, Hilbert sine basis vectors'
+
+[[node]]
+id = 'poissonSquareSineSeries_hasSum'
+source = 'elman2014finite, Definition 1.9, convergence in the square Sobolev norm'
+
+[[node]]
+id = 'poissonUnitSquare_dirichletH2'
+source = 'elman2014finite, Definition 1.9 and Theorem 2.9, homogeneous Dirichlet square regularity'

@@ -298,28 +298,15 @@ id = 'poissonSquareQ1Approximation_of_physicalBases'
 source = 'elman2014finite, Theorem 2.9, (2.54), physical-basis bridge'
 
 [[node]]
-id = 'poissonSquareQ1Approximation_uniform'
-kind = 'theorem'
-desc = '''
-Construct the canonical conforming homogeneous square Q₁ spaces on the physical
-dyadic mesh and identify their stiffness, mass and basis inclusion with the
-explicit matrices. Verify the admissible homogeneous nodal interpolant on every
-level and give the square-domain continuous H² regularity estimate. Then use the
-physical-basis bridge to prove (2.54) for the fixed explicit matrix family.
-'''
-deps = ["_root_.ElmanSilvesterWathen.Chapter01.uniformSquareQ1Spectrum_geometric", "poissonGalerkinGradientEstimate_q1_of_admissible_interpolant", "poissonSquareQ1Approximation_of_physicalBases"]
-source = 'elman2014finite, Theorem 2.9, (2.54), physical dyadic square'
-
-[[node]]
 id = 'theorem_2_15_geometric'
 kind = 'theorem'
 desc = '''
-Complete the source specialization for the physical square via the uniform
-approximation property. Establish the other physical quasi-uniform low-order
-Poisson hierarchy instances in two and three dimensions, including their
-transfer, scaled approximation and Jacobi spectral bounds.
+The physical square Q₁ V-cycle is proved in SquareGeometricApproximation.
+Establish the other physical quasi-uniform low-order Poisson hierarchy
+instances in two and three dimensions, including their transfer, scaled
+approximation and Jacobi spectral bounds.
 '''
-deps = ["theorem_2_15_uniformSquareQ1", "poissonSquareQ1Approximation_uniform", "poissonApproximationProperty_threeDimensional"]
+deps = ["theorem_2_15_physicalSquareQ1", "poissonApproximationProperty_threeDimensional"]
 source = 'elman2014finite, Theorem 2.15, geometric hypotheses'
 
 [[node]]

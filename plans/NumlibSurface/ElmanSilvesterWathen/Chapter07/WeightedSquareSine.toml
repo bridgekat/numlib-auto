@@ -95,3 +95,11 @@ source = 'elman2014finite, (6.17), Lemma 7.6 and Theorem 7.8'
 [[node]]
 id = 'squareConvectionDiffusionDirichletSesqForm_isCoercive'
 source = 'elman2014finite, (6.17), Lemma 7.6 and Theorem 7.8'
+
+[[node]]
+id = 'square_product_coordinate_partials'
+source = 'elman2014finite, Lemma 7.6, physical partial derivatives of separated modes'
+
+[[node]]
+id = 'weightedSquareSine_separatesL2'
+source = 'elman2014finite, Lemma 7.6, completeness of weighted sine products'

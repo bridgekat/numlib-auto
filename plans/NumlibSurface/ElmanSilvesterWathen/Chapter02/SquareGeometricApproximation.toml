@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'poissonSquareGalerkinGradientEstimate_uniform'
+source = 'elman2014finite, Theorems 1.19 and 2.9, uniform homogeneous square energy error'
+
+[[node]]
+id = 'poissonSquareQ1Approximation_uniform'
+source = 'elman2014finite, Theorem 2.9, (2.54), physical dyadic square'
+
+[[node]]
+id = 'theorem_2_15_physicalSquareQ1'
+source = 'elman2014finite, Theorem 2.15, (2.68), unconditional physical square specialization'

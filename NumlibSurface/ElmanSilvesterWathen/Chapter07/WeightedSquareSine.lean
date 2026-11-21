@@ -66,7 +66,8 @@ private theorem exponentialSine_ode {ε : ℝ} (hε : ε ≠ 0) (w k s : ℝ) :
   field_simp [hε]
   ring
 
-private theorem product_coordinate_partials {f g : ℝ → ℝ} {f' g' : ℝ} {x : V}
+/-- The physical partial derivatives of a product of separate coordinate functions. -/
+theorem square_product_coordinate_partials {f g : ℝ → ℝ} {f' g' : ℝ} {x : V}
     (hf : HasDerivAt f f' (x 0)) (hg : HasDerivAt g g' (x 1)) :
     fderiv ℝ (fun y : V => f (y 0) * g (y 1)) x (EuclideanSpace.single 0 1) = f' * g (x 1) ∧
     fderiv ℝ (fun y : V => f (y 0) * g (y 1)) x (EuclideanSpace.single 1 1) = f (x 0) * g' := by
@@ -126,11 +127,11 @@ theorem weightedSquareSine_strongEigenpair {ε r : ℝ} (hε : ε ≠ 0) (hr : r
   have hd (z : V) :
       fderiv ℝ u z (EuclideanSpace.single 0 1) = f1 (z 0) * g (z 1) ∧
       fderiv ℝ u z (EuclideanSpace.single 1 1) = f (z 0) * g1 (z 1) :=
-    product_coordinate_partials (exponentialSine_hasDerivAt a k (z 0))
+    square_product_coordinate_partials (exponentialSine_hasDerivAt a k (z 0))
       (exponentialSine_hasDerivAt b l (z 1))
-  have h00 := (product_coordinate_partials (exponentialSineFirst_hasDerivAt a k (x 0))
+  have h00 := (square_product_coordinate_partials (exponentialSineFirst_hasDerivAt a k (x 0))
     (exponentialSine_hasDerivAt b l (x 1))).1
-  have h11 := (product_coordinate_partials (exponentialSine_hasDerivAt a k (x 0))
+  have h11 := (square_product_coordinate_partials (exponentialSine_hasDerivAt a k (x 0))
     (exponentialSineFirst_hasDerivAt b l (x 1))).2
   have hL : Δ u x = f2 (x 0) * g (x 1) + f (x 0) * g2 (x 1) := by
     rw [Elliptic.laplacian_eq_sum_fderiv_fderiv
@@ -260,7 +261,9 @@ local notation "μI" => volume.restrict (Ioo (0 : ℝ) 1)
 
 set_option maxHeartbeats 1800000 in
 -- Transfer the Sobolev square's volume measure to the two copies of the interval.
-private theorem weightedSquareSine_separatesL2 (ε : ℝ) (w : V)
+/-- A physical square $L^2$ function orthogonal to all weighted sine products
+vanishes almost everywhere. -/
+theorem weightedSquareSine_separatesL2 (ε : ℝ) (w : V)
     {f : V → ℝ} (hf : MemLp f 2 μG)
     (hortho : ∀ j m, (∫ x, f x * weightedSquareSine ε w j m x ∂μG) = 0) :
     f =ᵐ[μG] 0 := by
