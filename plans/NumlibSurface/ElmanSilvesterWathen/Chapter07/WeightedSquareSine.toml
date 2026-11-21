@@ -83,3 +83,15 @@ source = 'elman2014finite, Lemma 7.6 and Theorem 7.8'
 [[node]]
 id = 'weightedSquareSine_first_simple'
 source = 'elman2014finite, Lemma 7.6 and Theorem 7.8'
+
+[[node]]
+id = 'squareConvectionDiffusionDirichletSesqForm'
+source = 'elman2014finite, (6.17), Lemma 7.6 and Theorem 7.8'
+
+[[node]]
+id = 'squareConvectionDiffusionDirichletSesqForm_self'
+source = 'elman2014finite, (6.17), Lemma 7.6 and Theorem 7.8'
+
+[[node]]
+id = 'squareConvectionDiffusionDirichletSesqForm_isCoercive'
+source = 'elman2014finite, (6.17), Lemma 7.6 and Theorem 7.8'

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Numlib.Analysis.Fourier.SineBasis
+import Numlib.Analysis.Sobolev.Poincare
 import Numlib.IntegralEquations.L2KernelBasis
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
@@ -358,11 +359,15 @@ private theorem unitSquareConstantWind_ae (w : V) :
     (unitSquareConstantWind w : V → V) =ᵐ[μG] fun _ => w :=
   coeFn_closureWindLp _ _
 
+/-- The continuous constant-wind form on the physical homogeneous square space. -/
+def squareConvectionDiffusionDirichletSesqForm (ε : ℝ) (w : V) : SesqForm ℝ H₀ :=
+  (convectionDiffusionForm G ε (unitSquareConstantWind w)).restrict H₀
+
 /-- The physical weak form for a constant wind on the homogeneous square space. -/
 def squareConvectionDiffusionDirichletForm (ε : ℝ) (w : V) :
     H₀ →ₗ[ℝ] H₀ →ₗ[ℝ] ℝ :=
   (ContinuousLinearMap.coeLM ℝ).comp
-    ((convectionDiffusionForm G ε (unitSquareConstantWind w)).restrict H₀).toLinearMap
+    (squareConvectionDiffusionDirichletSesqForm ε w).toLinearMap
 
 private theorem squareWeakMultiplicationPairing_const (r : ℝ) (u v : H) :
     weakMultiplicationPairing G (fun _ => r) u v =
@@ -670,6 +675,44 @@ theorem weightedSquareSine_first_simple {ε r : ℝ} (hε : 0 < ε) (hr : 0 < r)
     have hP₀ : P u₀ v = 0 := weightedSquareSine_pairing_eq_zero_of_eigenvalue_ne hε hr w u₀
       (weightedSquareSine_weakEigenpair hε hr w 0 0).2 j m hne
     rw [hP, hP₀, mul_zero, sub_zero]
+
+/-- On the homogeneous square space the energy of the constant-wind form
+is exactly its diffusion energy. -/
+theorem squareConvectionDiffusionDirichletSesqForm_self (ε : ℝ) (w : V) (u : H₀) :
+    squareConvectionDiffusionDirichletSesqForm ε w u u = ε * gradNorm u.val ^ 2 := by
+  have he := squareConvectionDiffusionDirichletForm_adjoint ε w u u
+  change convectionDiffusionForm G ε (unitSquareConstantWind w) u.val u.val =
+      convectionDiffusionForm G ε (unitSquareConstantWind (-w)) u.val u.val at he
+  rw [convectionDiffusionForm_apply, convectionDiffusionForm_apply,
+    unitSquareConstantWind_convection_neg] at he
+  change convectionDiffusionForm G ε (unitSquareConstantWind w) u.val u.val = _
+  rw [convectionDiffusionForm_apply, Elliptic.dirichletForm_self_eq_gradNorm_sq]
+  linarith only [he]
+
+/-- For positive diffusivity the physical constant-wind Dirichlet form is
+coercive in the full Sobolev norm. -/
+theorem squareConvectionDiffusionDirichletSesqForm_isCoercive {ε : ℝ} (hε : 0 < ε) (w : V) :
+    (squareConvectionDiffusionDirichletSesqForm ε w).IsCoercive := by
+  obtain ⟨R, hR⟩ := (rectangularCavityBoundaryData zero_lt_one zero_lt_one).isBounded.subset_ball
+    (0 : V)
+  let Q := max R 1
+  have hQ : 0 ≤ Q := zero_le_one.trans (le_max_right R 1)
+  have hΩ : (G : Set V) ⊆ Metric.ball 0 Q := hR.trans (Metric.ball_subset_ball (le_max_left R 1))
+  let C := 1 + (2 * Q) ^ 2
+  have hC : 0 < C := by dsimp only [C]; positivity
+  refine ⟨ε / C, div_pos hε hC, fun u => ?_⟩
+  have hP := SobolevEuclideanZero.norm_sq_le_sum_norm_weakDeriv_single_sq hQ hΩ u
+  have hgrad : gradNorm u.val ^ 2 =
+      ∑ j : Fin 2, ‖weakDeriv u.val (MultiIndexLE.single j)‖ ^ 2 := by
+    rw [Elliptic.gradNorm_eq_sqrt, Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
+  change ε / C * ‖u.val‖ ^ 2 ≤ squareConvectionDiffusionDirichletSesqForm ε w u u
+  rw [squareConvectionDiffusionDirichletSesqForm_self]
+  change ‖u.val‖ ^ 2 ≤ C * _ at hP
+  rw [← hgrad] at hP
+  calc
+    ε / C * ‖u.val‖ ^ 2 ≤ (ε / C) * (C * gradNorm u.val ^ 2) :=
+      mul_le_mul_of_nonneg_left hP (div_nonneg hε.le hC.le)
+    _ = ε * gradNorm u.val ^ 2 := by field_simp
 
 end
 end ElmanSilvesterWathen.Chapter07
