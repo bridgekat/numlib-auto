@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "reuskenTridiagonal"
+source = 'elman2014finite, §7.3.4, reference [202], normalized tridiagonal stencil'
+
+[[node]]
+id = "semicoarseningHorizontalInjection"
+source = 'elman2014finite, §7.3.4, reference [202], horizontal semicoarsening'
+
+[[node]]
+id = "semicoarseningConvectionDiffusion"
+source = 'elman2014finite, §7.3.4, reference [202], matrix-dependent transfers'
+
+[[node]]
+id = "semicoarseningCoarseOperator"
+source = 'elman2014finite, §7.3.4, reference [202], coarse operator'
+
+[[node]]
+id = "semicoarseningCoarseOperator_kronecker"
+source = 'elman2014finite, §7.3.4, reference [202], separation of axes'
+
+[[node]]
+id = "semicoarseningConvectionDiffusion_modes"
+source = 'elman2014finite, §7.3.4, reference [202], one-dimensional reaction blocks'
+
+[[node]]
+id = "semicoarseningConvectionDiffusion_transfer_modes"
+source = 'elman2014finite, §7.3.4, reference [202], modal transfer operators'

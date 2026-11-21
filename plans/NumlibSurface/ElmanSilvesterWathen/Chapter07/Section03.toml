@@ -42,38 +42,6 @@ For conforming nested Galerkin problems with R=Pᵀ, coarse/fine solutions u_{2h
 deps = ["HasNonsymmetricApproximationProperty"]
 
 [[node]]
-id = "convectionDiffusionPerturbation"
-kind = "definition"
-source = '''
-elman2014finite, §7.3.4, perturbation arguments
-'''
-desc = '''
-Write L=A+G with A u=−εΔu+u, G u=w·∇u−u. Record the cited perturbation estimate ‖e_h^(k)‖₁≤[1−1/(c(ε) log(1/h))]^k‖e_h^(0)‖₁, c(ε)=O(1/ε), under the coarse-mesh threshold and variational hypotheses of the cited Wang result. Consult the cited theorem for the precise smoother and mesh assumptions before stating a wrapper.
-'''
-
-[[node]]
-id = "semicoarseningConvectionDiffusion"
-kind = "definition"
-source = '''
-elman2014finite, §7.3.4, matrix-analytic approach
-'''
-desc = '''
-Define semicoarsening by doubling the mesh spacing in only one coordinate and use matrix-dependent transfer. For the cited constant-coefficient grid-aligned 2D case, the approximation property has an h- and ε-uniform constant under the specific Reusken transfer and discrete operator hypotheses. Use the Chapter 6 sine transform to reduce to independent 1D operators, and retrieve the exact transfer and bound hypotheses from the cited result.
-'''
-deps = ["HasNonsymmetricApproximationProperty"]
-
-[[node]]
-id = "remark_7_11"
-kind = "definition"
-source = '''
-elman2014finite, Remark 7.11
-'''
-desc = '''
-On an unstructured mesh, replace horizontal lines by a partition into strips or use point relaxation with nodes sorted by y then x, and orient these orderings for the four sweeps. The rediscretization and natural transfers are defined on nested unstructured meshes.
-'''
-deps = ["convectionDiffusionMultigridHierarchy"]
-
-[[node]]
 id = "galerkinCoarse_eq_rediscretization"
 source = '''elman2014finite, Problem 7.8
 '''
@@ -104,3 +72,21 @@ kind = 'theorem'
 desc = '''Identify the multigrid coefficient error with its finite element reconstruction and relate the mesh transfer to the reconstructed error and residual.'''
 source = 'elman2014finite, §7.3.3'
 deps = ['multigridIterationError', 'convectionDiffusionTwoGridError_matrix']
+
+[[node]]
+id = "convectionDiffusionPerturbation_vCycle_bound"
+kind = "theorem"
+source = 'elman2014finite, §7.3.4, Wang [269], DOI 10.1137/0730013'
+desc = """
+Derive Wang's nonsymmetric V-cycle reduction factor 1−1/(CJ) for sufficiently fine coarsest mesh and J levels under his variational and smoothing hypotheses. Relate the constant C to diffusion and the number of levels to the mesh width for the book's ε-dependent estimate.
+"""
+deps = ["convectionDiffusionPerturbation_weak"]
+
+[[node]]
+id = "semicoarseningConvectionDiffusion_approximation"
+kind = "theorem"
+source = 'elman2014finite, §7.3.4, Reusken [202], DOI 10.1007/s002110100312'
+desc = """
+For the positive reaction shift δ and 0<γ<1/2 in the one-dimensional operators of Reusken [202], prove the Euclidean approximation estimate of Theorem 3.4. It bounds the difference between the fine inverse and the transferred coarse inverse by 5.5 min(1,2/δ). Use the transferred horizontal stencil and the unchanged shift in the coarse matrix, then transport the estimate to the transverse eigenspaces.
+"""
+deps = ["semicoarseningConvectionDiffusion_modes", "semicoarseningConvectionDiffusion_transfer_modes"]

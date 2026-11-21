@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "convectionDiffusionPerturbation"
+source = 'elman2014finite, §7.3.4, strong reaction–diffusion split'
+
+[[node]]
+id = "convectionDiffusionPerturbation_add"
+source = 'elman2014finite, §7.3.4, exact operator sum'
+
+[[node]]
+id = "convectionDiffusionPerturbation_weak"
+source = 'elman2014finite, §7.3.4, symmetric reference form and weak sum'
+
+[[node]]
+id = "remark_7_11"
+source = 'elman2014finite, Remark 7.11, unstructured point orderings'
+
+[[node]]
+id = "remark_7_11_horizontal_lt"
+source = 'elman2014finite, Remark 7.11, forward horizontal ordering'
+
+[[node]]
+id = "convectionDiffusionStrip"
+source = 'elman2014finite, Remark 7.11, unstructured strip partition'
+
+[[node]]
+id = "existsUnique_convectionDiffusionStrip"
+source = 'elman2014finite, Remark 7.11, strip assignment'
