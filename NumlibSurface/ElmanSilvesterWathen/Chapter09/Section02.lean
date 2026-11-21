@@ -236,6 +236,132 @@ theorem pressureCommutator_constantWind {d : ℕ} (ν : ℝ) (w : FlowSpace d)
   rw [pressureCommutator_eq_sum ν hu (differentiableAt_const _)]
   simp
 
+/-- The contribution of coordinate $j$ to the convection–diffusion
+differential expression in (9.42). -/
+noncomputable def pressureDirectionalTransport {d : ℕ} (ν : ℝ) (a : FlowSpace d → ℝ)
+    (j : Fin d) (f : FlowSpace d → ℝ) : FlowSpace d → ℝ :=
+  fun x => -ν * directional (EuclideanSpace.single j 1)
+    (directional (EuclideanSpace.single j 1) f) x +
+      a x * directional (EuclideanSpace.single j 1) f x
+
+/-- The $(i,j)$ term of (9.42), using derivative $i$ in the divergence
+and direction $j$ in the convection–diffusion operator. -/
+noncomputable def pressureCommutatorComponent {d : ℕ} (ν : ℝ)
+    (w u : FlowSpace d → FlowSpace d) (i j : Fin d) (x : FlowSpace d) : ℝ :=
+  let e := EuclideanSpace.single i (1 : ℝ)
+  let a := (EuclideanSpace.proj j) ∘ w
+  let f := (EuclideanSpace.proj i) ∘ u
+  directional e (pressureDirectionalTransport ν a j f) x -
+    pressureDirectionalTransport ν a j (directional e f) x
+
+private theorem directional_triple_comm {d : ℕ} {f : FlowSpace d → ℝ}
+    {x : FlowSpace d} (hi hj : FlowSpace d) (hf : ContDiffAt ℝ 3 f x) :
+    directional hi (directional hj (directional hj f)) x =
+      directional hj (directional hj (directional hi f)) x := by
+  rw [directional_twice_comm hi hj (directional_contDiffAt hj hf (by decide))]
+  have he : directional hi (directional hj f) =ᶠ[𝓝 x]
+      directional hj (directional hi f) := by
+    filter_upwards [hf.eventually (by decide)] with y hy
+    exact directional_twice_comm hi hj (hy.of_le (by decide))
+  exact congrArg (fun D : FlowSpace d →L[ℝ] ℝ => D hj) he.fderiv_eq
+
+private theorem pressureDirectionalTransport_commutator {d : ℕ} (ν : ℝ)
+    {a f : FlowSpace d → ℝ} {x : FlowSpace d} (i j : Fin d)
+    (hf : ContDiffAt ℝ 3 f x) (ha : DifferentiableAt ℝ a x) :
+    directional (EuclideanSpace.single i 1) (pressureDirectionalTransport ν a j f) x -
+        pressureDirectionalTransport ν a j (directional (EuclideanSpace.single i 1) f) x =
+      directional (EuclideanSpace.single i 1) a x *
+        directional (EuclideanSpace.single j 1) f x := by
+  let ei : FlowSpace d := EuclideanSpace.single i 1
+  let ej : FlowSpace d := EuclideanSpace.single j 1
+  have h₁ : DifferentiableAt ℝ (directional ej f) x :=
+    (directional_contDiffAt ej hf (m := 2) (by decide)).differentiableAt (by decide)
+  have h₂ := twice_directional_differentiableAt ej hf
+  have hd : directional ei (pressureDirectionalTransport ν a j f) x =
+      -ν * directional ei (directional ej (directional ej f)) x +
+        (a x * directional ei (directional ej f) x +
+         directional ej f x * directional ei a x) := by
+    change (fderiv ℝ (fun y => -ν * directional ej (directional ej f) y +
+      (a * directional ej f) y) x) ei = _
+    rw [fderiv_fun_add (h₂.const_mul (-ν)) (ha.mul h₁),
+      fderiv_const_mul h₂, fderiv_mul ha h₁]
+    rfl
+  change directional ei (pressureDirectionalTransport ν a j f) x -
+      pressureDirectionalTransport ν a j (directional ei f) x =
+    directional ei a x * directional ej f x
+  rw [hd, directional_triple_comm ei ej hf,
+    directional_twice_comm ei ej (hf.of_le (by decide))]
+  change -ν * directional ej (directional ej (directional ei f)) x +
+      (a x * directional ej (directional ei f) x + directional ej f x * directional ei a x) -
+      (-ν * directional ej (directional ej (directional ei f)) x +
+        a x * directional ej (directional ei f) x) = _
+  ring
+
+/-- The strong defect of each coordinate pair in (9.42) is the product
+$partial_i w_j,partial_j u_i$. -/
+theorem pressureCommutatorComponent_eq {d : ℕ} (ν : ℝ)
+    {w u : FlowSpace d → FlowSpace d} {x : FlowSpace d}
+    (hu : ContDiffAt ℝ 3 u x) (hw : DifferentiableAt ℝ w x) (i j : Fin d) :
+    pressureCommutatorComponent ν w u i j x =
+      fderiv ℝ w x (EuclideanSpace.single i 1) j *
+        fderiv ℝ u x (EuclideanSpace.single j 1) i := by
+  unfold pressureCommutatorComponent
+  dsimp only
+  rw [pressureDirectionalTransport_commutator ν i j
+    ((EuclideanSpace.proj i).contDiff.contDiffAt.comp x hu)
+    ((EuclideanSpace.proj j).differentiableAt.comp x hw),
+    directional_comp_left _ _ hw, directional_comp_left _ _
+      (hu.differentiableAt (by decide))]
+  rfl
+
+/-- **Equation (9.42)** of [elman2014finite]. The planar commutator
+is the sum of the four coordinate derivative and transport compositions. -/
+theorem pressureCommutator_normal_tangential (ν : ℝ)
+    {w u : FlowSpace 2 → FlowSpace 2} {x : FlowSpace 2}
+    (hu : ContDiffAt ℝ 3 u x) (hw : DifferentiableAt ℝ w x) :
+    pressureConvectionDiffusionCommutator ν w u x =
+      (pressureCommutatorComponent ν w u 0 0 x + pressureCommutatorComponent ν w u 0 1 x) +
+      (pressureCommutatorComponent ν w u 1 0 x + pressureCommutatorComponent ν w u 1 1 x) := by
+  rw [pressureCommutator_eq_sum ν hu hw]
+  have hsum (i : Fin 2) : (fderiv ℝ u x (fderiv ℝ w x (EuclideanSpace.single i 1))) i =
+      ∑ j : Fin 2, pressureCommutatorComponent ν w u i j x := by
+    let y := fderiv ℝ w x (EuclideanSpace.single i 1)
+    have hy : ∑ j : Fin 2, y j • EuclideanSpace.single j 1 = y := by
+      simpa only [EuclideanSpace.basisFun_apply, EuclideanSpace.basisFun_repr] using
+        (EuclideanSpace.basisFun (Fin 2) ℝ).sum_repr y
+    change (EuclideanSpace.proj i) (fderiv ℝ u x y) = _
+    rw [← hy, map_sum, map_sum]
+    simp only [map_smul, smul_eq_mul, pressureCommutatorComponent_eq ν hu hw, y]
+    rfl
+  simp only [hsum, Fin.sum_univ_two]
+
+/-- The constant normal-wind model underlying (9.41) and (9.42).
+A zero normal derivative of the normal wind makes the diagonal
+composition commute. The velocity operator trace is the pressure Robin
+trace when the pressure is the normal derivative of the velocity. -/
+theorem pressureNormalCommutator_robin (ν : ℝ)
+    {w u : FlowSpace 2 → FlowSpace 2} {x : FlowSpace 2}
+    (hu : ContDiffAt ℝ 3 u x) (hw : DifferentiableAt ℝ w x) (i : Fin 2)
+    (hwind : fderiv ℝ w x (EuclideanSpace.single i 1) i = 0) :
+    pressureCommutatorComponent ν w u i i x = 0 ∧
+      (pressureDirectionalTransport ν ((EuclideanSpace.proj i) ∘ w) i
+          ((EuclideanSpace.proj i) ∘ u) x = 0 ↔
+        -ν * fderiv ℝ (fun y => fderiv ℝ u y (EuclideanSpace.single i 1) i) x
+            (EuclideanSpace.single i 1) +
+          w x i * fderiv ℝ u x (EuclideanSpace.single i 1) i = 0) := by
+  refine ⟨by rw [pressureCommutatorComponent_eq ν hu hw, hwind, zero_mul], ?_⟩
+  let e : FlowSpace 2 := EuclideanSpace.single i 1
+  have he : directional e ((EuclideanSpace.proj i) ∘ u) =ᶠ[𝓝 x]
+      fun y => fderiv ℝ u y e i := by
+    filter_upwards [hu.eventually (by decide)] with y hy
+    exact directional_comp_left e _ (hy.differentiableAt (by decide))
+  have hd := congrArg (fun D : FlowSpace 2 →L[ℝ] ℝ => D e) he.fderiv_eq
+  change (-ν * directional e (directional e ((EuclideanSpace.proj i) ∘ u)) x +
+      w x i * directional e ((EuclideanSpace.proj i) ∘ u) x = 0) ↔ _
+  change directional e (directional e ((EuclideanSpace.proj i) ∘ u)) x =
+    fderiv ℝ (fun y => fderiv ℝ u y e i) x e at hd
+  rw [hd, he.eq_of_nhds]
+
 variable (Ω : Opens (FlowSpace d)) {m : Type*}
 
 /-- The conforming pressure Laplacian matrix of (9.17). -/

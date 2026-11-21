@@ -101,13 +101,24 @@ id = "pressureCommutator_oneDimensional"
 source = 'elman2014finite, Eqs. (9.38)–(9.41)'
 
 [[node]]
+id = "pressureDirectionalTransport"
+source = 'elman2014finite, Eq. (9.42)'
+
+[[node]]
+id = "pressureCommutatorComponent"
+source = 'elman2014finite, Eq. (9.42)'
+
+[[node]]
+id = "pressureCommutatorComponent_eq"
+source = 'elman2014finite, Eq. (9.42), variable-wind differential defect'
+
+[[node]]
 id = "pressureCommutator_normal_tangential"
-kind = "definition"
 source = 'elman2014finite, Eq. (9.42), Remarks 9.5–9.6'
-desc = '''
-For a flat boundary chart split the differential operator and divergence into normal and tangential contributions. Expand the commutator into the four normal/tangential compositions and apply the one-dimensional Robin calculation in the normal direction. This is the motivation for the boundary model; no small operator-norm estimate for E_h is assumed.
-'''
-deps = ["pressureCommutator_oneDimensional"]
+
+[[node]]
+id = "pressureNormalCommutator_robin"
+source = 'elman2014finite, Eqs. (9.41)–(9.42), constant normal-wind model'
 
 [[node]]
 id = "weightedPressureCommutatorAdjoint"
