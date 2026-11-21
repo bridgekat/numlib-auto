@@ -177,13 +177,6 @@ id = 'stepStokes_outlet_pressure_integral'
 source = 'elman2014finite, Example 3.1.2, Stokes pressure mean on physical arclength'
 
 [[node]]
-id = 'obstacleChannelBoundaryData'
-kind = 'theorem'
-source = 'elman2014finite, Example 10.1.4'
-desc = 'ObstacleChannelSurface verifies connectedness, physical arclength, oriented fluid normals, and the essential versus outlet partition with null corners. Prove the Gauss–Green identity on the square-hole domain to obtain the full Sobolev boundary data and their trace realization.'
-deps = ["example_10_1_4", "obstacleChannelSurface"]
-
-[[node]]
 id = 'hotWallSolutionClass'
 kind = 'definition'
 source = 'elman2014finite, Example 10.1.2'
@@ -243,3 +236,10 @@ sufficient time condition. Lower time regularity and spatial corner
 regularity remain open.
 '''
 deps = ['classicalUnsteady_implies_weak', 'classicalUnsteadyL2_timeRegularity_of_uniform']
+
+[[node]]
+id = 'obstacleChannelTraceFamily_geometry'
+kind = 'definition'
+source = 'elman2014finite, Example 10.1.4 and Eq. (10.6)'
+desc = 'Construct the Sobolev trace family for the perforated channel using its verified Gauss–Green data. Prove segment density at the inner reentrant corners and a transversal field on both boundary components.'
+deps = ['obstacleChannelBoundaryData']

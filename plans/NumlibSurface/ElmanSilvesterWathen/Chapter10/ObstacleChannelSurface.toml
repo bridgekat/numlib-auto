@@ -55,3 +55,15 @@ source = 'elman2014finite, Example 10.1.4, essential and natural boundary partit
 [[node]]
 id = "obstacleChannelArclength_outlet"
 source = 'elman2014finite, Example 10.1.4, exact outlet length'
+
+[[node]]
+id = "obstacleChannel_integral_div_eq"
+source = 'elman2014finite, Example 10.1.4, Gauss–Green on the physical perforated channel'
+
+[[node]]
+id = "obstacleChannelBoundaryData"
+source = 'elman2014finite, Example 10.1.4, physical Sobolev boundary data'
+
+[[node]]
+id = "obstacleChannelBoundaryData_surface"
+source = 'elman2014finite, Example 10.1.4, agreement with the oriented Stokes surface'
