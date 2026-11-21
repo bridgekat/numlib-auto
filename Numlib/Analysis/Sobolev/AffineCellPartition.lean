@@ -48,20 +48,24 @@ theorem mem_cell_of_off_faces {x : V} (hx : x ∈ Ω)
   apply hface
   exact M.cell_frontier_subset i ⟨hi, by rwa [(M.cell i).isOpen.interior_eq]⟩
 
-/-- The volume measure of the domain is the sum of the open-cell measures. -/
-theorem volume_restrict_eq_sum [Fintype I] [Finite J] :
-    volume.restrict (Ω : Set V) = ∑ i, volume.restrict (M.cell i : Set V) := by
+/-- The open cells cover the domain up to the measure-zero faces. -/
+theorem iUnion_cell_ae_eq [Finite J] :
+    (⋃ i, (M.cell i : Set V)) =ᵐ[volume] (Ω : Set V) := by
   have hnull : (volume : Measure V) (⋃ j, (M.face j : Set V)) = 0 :=
     measure_iUnion_null fun j => Measure.addHaar_affineSubspace volume _ (M.face_proper j)
   have hfaces : ∀ᵐ x ∂(volume : Measure V), x ∉ ⋃ j, (M.face j : Set V) := by
     simpa only [ae_iff, not_not, Set.ofPred_mem_eq] using hnull
-  have he : (Ω : Set V) =ᵐ[volume] ⋃ i, (M.cell i : Set V) := by
-    filter_upwards [hfaces] with x hx
-    apply propext
-    exact ⟨fun h => Set.mem_iUnion.2 (M.mem_cell_of_off_faces h hx), fun h => by
-      obtain ⟨i, hi⟩ := Set.mem_iUnion.1 h
-      exact M.cell_le i hi⟩
-  rw [Measure.restrict_congr_set he,
+  filter_upwards [hfaces] with x hx
+  apply propext
+  refine ⟨?_, fun h => Set.mem_iUnion.2 (M.mem_cell_of_off_faces h hx)⟩
+  intro h
+  obtain ⟨i, hi⟩ := Set.mem_iUnion.1 h
+  exact M.cell_le i hi
+
+/-- The volume measure of the domain is the sum of the open-cell measures. -/
+theorem volume_restrict_eq_sum [Fintype I] [Finite J] :
+    volume.restrict (Ω : Set V) = ∑ i, volume.restrict (M.cell i : Set V) := by
+  rw [Measure.restrict_congr_set M.iUnion_cell_ae_eq.symm,
     Measure.restrict_iUnion M.cell_disjoint (fun i => (M.cell i).isOpen.measurableSet),
     Measure.sum_fintype]
 

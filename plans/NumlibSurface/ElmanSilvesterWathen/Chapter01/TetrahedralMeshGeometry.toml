@@ -1,0 +1,41 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'poissonAffineTetrahedron'
+source = 'elman2014finite, §1.3.3, the open affine physical tetrahedron'
+
+[[node]]
+id = 'poissonAffineTetrahedron_image'
+source = 'elman2014finite, §1.3.3, the affine image of the reference tetrahedron'
+
+[[node]]
+id = 'mem_poissonAffineTetrahedron_closure'
+source = 'elman2014finite, §1.3.3, the closed tetrahedron under the inverse affine map'
+
+[[node]]
+id = 'poissonTetrahedronFacePlane'
+source = 'elman2014finite, §1.3.3, affine planes through the tetrahedral faces'
+
+[[node]]
+id = 'poissonTetrahedronFacePlane_ne_top'
+source = 'elman2014finite, §1.3.3, properness of the tetrahedral face planes'
+
+[[node]]
+id = 'poissonAffineTetrahedron_frontier_subset'
+source = 'elman2014finite, §1.3.3, the tetrahedron boundary lies on its face planes'
+
+[[node]]
+id = 'poissonTetrahedronFace'
+source = 'elman2014finite, §1.3.3, physical faces indexed by vertex subsets'
+
+[[node]]
+id = 'poissonTetrahedronVertex'
+source = 'elman2014finite, §1.3.3, the four physical vertices'
+
+[[node]]
+id = 'PoissonTetrahedralMesh'
+source = 'elman2014finite, §1.3.3, finite face-to-face tetrahedral geometry'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.partition'
+source = 'elman2014finite, §1.3.3, the induced affine cell partition'

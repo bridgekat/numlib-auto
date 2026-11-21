@@ -31,3 +31,6 @@ id = 'AffineCellPartition.hasWeakFDerivOn_of_piecewise'
 
 [[node]]
 id = 'AffineCellPartition.memSobolev_glue'
+
+[[node]]
+id = 'AffineCellPartition.iUnion_cell_ae_eq'

@@ -1,0 +1,142 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'globalTetrahedralNodalSpaces'
+kind = 'definition'
+source = 'elman2014finite, §1.3.3, global affine tetrahedral P₁ and P₂ nodal spaces'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1_compatible'
+source = 'elman2014finite, §1.3.3, linear traces agree across shared faces'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2_compatible'
+source = 'elman2014finite, §1.3.3, quadratic traces agree across shared faces'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1Interpolate'
+source = 'elman2014finite, §1.3.3, global linear nodal interpolation'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2Interpolate'
+source = 'elman2014finite, §1.3.3, global quadratic nodal interpolation'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1Interpolate_eqOn'
+source = 'elman2014finite, §1.3.3, linear interpolant on a closed cell'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2Interpolate_eqOn'
+source = 'elman2014finite, §1.3.3, quadratic interpolant on a closed cell'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1Interpolate_continuousOn'
+source = 'elman2014finite, §1.3.3, continuity of the assembled linear interpolant'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2Interpolate_continuousOn'
+source = 'elman2014finite, §1.3.3, continuity of the assembled quadratic interpolant'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1Interpolate_memSobolev'
+source = 'elman2014finite, §1.3.3, Sobolev conformity of the assembled linear interpolant'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2Interpolate_memSobolev'
+source = 'elman2014finite, §1.3.3, Sobolev conformity of the assembled quadratic interpolant'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1Interpolate_eqOn_frontier'
+source = 'elman2014finite, §1.3.3, linear interpolation preserves homogeneous boundary data'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2Interpolate_eqOn_frontier'
+source = 'elman2014finite, §1.3.3, quadratic interpolation preserves homogeneous boundary data'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1Interpolate_exists_mem_zero'
+source = 'elman2014finite, §1.3.3, linear interpolation in the homogeneous energy space'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2Interpolate_exists_mem_zero'
+source = 'elman2014finite, §1.3.3, quadratic interpolation in the homogeneous energy space'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.nodes'
+source = 'elman2014finite, §1.3.3, the physical global nodes for a given reference element'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.freeNodes'
+source = 'elman2014finite, §1.3.3, the physical nodes free of the Dirichlet boundary'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1Interpolate_node_value'
+source = 'elman2014finite, §1.3.3, the linear interpolant recovers prescribed vertex values'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2Interpolate_node_value'
+source = 'elman2014finite, §1.3.3, the quadratic interpolant recovers vertex and midpoint values'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1FreeExpansion'
+source = 'elman2014finite, §1.3.3, assembly of a vector indexed by the free vertices'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2FreeExpansion'
+source = 'elman2014finite, §1.3.3, assembly of a vector indexed by the free vertices and midpoints'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1NodalSpace'
+source = 'elman2014finite, §1.3.3, the global linear homogeneous nodal space'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2NodalSpace'
+source = 'elman2014finite, §1.3.3, the global quadratic homogeneous nodal space'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1NodalBasis'
+source = 'elman2014finite, §1.3.3, the free vertex basis'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2NodalBasis'
+source = 'elman2014finite, §1.3.3, the free vertex and midpoint basis'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1Interpolate_const'
+source = 'elman2014finite, §1.3.3, constant reproduction by the linear interpolant'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2Interpolate_const'
+source = 'elman2014finite, §1.3.3, constant reproduction by the quadratic interpolant'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.nodalPatch'
+source = 'elman2014finite, §1.3.3, the closed patch of a physical node'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1NodalHat'
+source = 'elman2014finite, §1.3.3, the physical linear basis function'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2NodalHat'
+source = 'elman2014finite, §1.3.3, the physical quadratic basis function'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1NodalHat_support'
+source = 'elman2014finite, §1.3.3, linear basis support in the closed vertex patch'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2NodalHat_support'
+source = 'elman2014finite, §1.3.3, quadratic basis support in the closed node patch'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1NodalBasis_ae_eq'
+source = 'elman2014finite, §1.3.3, physical representative of the linear Sobolev basis vector'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2NodalBasis_ae_eq'
+source = 'elman2014finite, §1.3.3, physical representative of the quadratic Sobolev basis vector'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.globalTetrahedralNodalSpaces_properties'
+source = 'elman2014finite, §1.3.3, the assembled nodal bases and their physical properties'

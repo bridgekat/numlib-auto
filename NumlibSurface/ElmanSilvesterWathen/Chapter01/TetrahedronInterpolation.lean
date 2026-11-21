@@ -20,7 +20,9 @@ noncomputable section
 local notation "V" => EuclideanSpace ℝ (Fin 3)
 local notation "K̂" => referenceTetrahedron
 
-private theorem simplexNode_mem_closure {x : Fin 3 → ℝ}
+/-- Cartesian points with nonnegative barycentric coordinates lie in the
+closure of the open reference tetrahedron. -/
+theorem poissonTetrahedronReferencePoint_mem_closure {x : Fin 3 → ℝ}
     (hx : x ∈ SimplexLagrange.referenceSimplex 3) :
     (WithLp.toLp 2 x : V) ∈ closure (K̂ : Set V) := by
   change ∀ i : Fin 4, 0 ≤ eval x (SimplexLagrange.bary i) at hx
@@ -30,18 +32,19 @@ private theorem simplexNode_mem_closure {x : Fin 3 → ℝ}
     simpa only [SimplexLagrange.bary, Fin.cases_zero, map_sub, map_one,
       Fin.sum_univ_three, map_add, eval_X, sub_nonneg, WithLp.ofLp_toLp] using h
 
-private def tetrahedronNodalInterpolate {I : Type*} [Fintype I] (node : I → Fin 3 → ℝ)
+/-- Transport a reference nodal family and interpolate the physical nodal values. -/
+def poissonTetrahedronNodalInterpolate {I : Type*} [Fintype I] (node : I → Fin 3 → ℝ)
     (shape : I → MvPolynomial (Fin 3) ℝ) (T : V ≃L[ℝ] V) (c : V) (u : V → ℝ) : V → ℝ :=
   nodalInterp (fun i => T (WithLp.toLp 2 (node i)) + c)
     (fun i x => eval (fun j => T.symm (x - c) j) (shape i)) u
 
 /-- The affine physical $P_1$ tetrahedral interpolant through the four vertices. -/
 def poissonTetrahedronP1Interpolate (T : V ≃L[ℝ] V) (c : V) (u : V → ℝ) : V → ℝ :=
-  tetrahedronNodalInterpolate SimplexLagrange.p1Node SimplexLagrange.bary T c u
+  poissonTetrahedronNodalInterpolate SimplexLagrange.p1Node SimplexLagrange.bary T c u
 
 /-- The affine physical $P_2$ tetrahedral interpolant through the vertices and edge midpoints. -/
 def poissonTetrahedronP2Interpolate (T : V ≃L[ℝ] V) (c : V) (u : V → ℝ) : V → ℝ :=
-  tetrahedronNodalInterpolate SimplexLagrange.p2Node SimplexLagrange.p2Shape T c u
+  poissonTetrahedronNodalInterpolate SimplexLagrange.p2Node SimplexLagrange.p2Shape T c u
 
 private theorem tetrahedronNodalInterpolate_affine_bound {I : Type*} [Fintype I] {k m : ℕ}
     (hk : (3 : ℝ) / 2 < k + 1) (hm : m ≤ k + 1) (node : I → Fin 3 → ℝ)
@@ -52,13 +55,14 @@ private theorem tetrahedronNodalInterpolate_affine_bound {I : Type*} [Fintype I]
       (fun x => T x + c) '' (K̂ : Set V) = K →
       ∀ {center : V} {ρ : ℝ}, 0 < ρ → Metric.closedBall center (ρ / 2) ⊆ K →
       ∀ u : V → ℝ, MemSobolev u (k + 1) 2 K volume → ContinuousOn u (closure (K : Set V)) →
-        sobolevSeminorm (u - tetrahedronNodalInterpolate node shape T c u) m 2 K volume ≤
+        sobolevSeminorm (u - poissonTetrahedronNodalInterpolate node shape T c u) m 2 K volume ≤
           ENNReal.ofReal (C * Metric.diam (K : Set V) ^ (k + 1) / ρ ^ m) *
             sobolevSeminorm u (k + 1) 2 K volume := by
   let e := (Fintype.equivFin I).symm
   let n := fun i => (WithLp.toLp 2 (node (e i)) : V)
   let φ := fun i (y : V) => eval (fun j => y j) (shape (e i))
-  have hx (i : _) : n i ∈ closure (K̂ : Set V) := simplexNode_mem_closure (hnode (e i))
+  have hx (i : _) : n i ∈ closure (K̂ : Set V) :=
+    poissonTetrahedronReferencePoint_mem_closure (hnode (e i))
   have hφ (i : _) : MemSobolev (φ i) m 2 K̂ volume := by
     let L := (WithLp.linearEquiv 2 ℝ (Fin 3 → ℝ)).toContinuousLinearEquiv
     have h : ContDiff ℝ ∞ (φ i) := (MvPolynomial.contDiff_eval (shape (e i))).comp L.contDiff
@@ -80,9 +84,9 @@ private theorem tetrahedronNodalInterpolate_affine_bound {I : Type*} [Fintype I]
     hball hm hk n φ hx hφ hpoly
   refine ⟨C, hC, fun T c K hK center ρ hρ hball u hu hcont => ?_⟩
   have hI : nodalInterp ((fun y => T y + c) ∘ n) (fun i => φ i ∘ fun y => T.symm (y - c)) u =
-      tetrahedronNodalInterpolate node shape T c u := by
+      poissonTetrahedronNodalInterpolate node shape T c u := by
     funext y
-    simpa only [tetrahedronNodalInterpolate, nodalInterp_apply, smul_eq_mul, n, φ,
+    simpa only [poissonTetrahedronNodalInterpolate, nodalInterp_apply, smul_eq_mul, n, φ,
       Function.comp_apply] using e.sum_comp (fun i =>
         eval (fun j => T.symm (y - c) j) (shape i) * u (T (WithLp.toLp 2 (node i)) + c))
   simpa only [hI] using hmain T c K hK hρ hball u hu hcont

@@ -15,3 +15,11 @@ source = 'elman2014finite, (1.79) and §1.4.4, affine tetrahedral P₁ interpola
 [[node]]
 id = 'poissonTetrahedronP2Interpolate_affine_bound'
 source = 'elman2014finite, (1.79) and §1.4.4, affine tetrahedral P₂ interpolation'
+
+[[node]]
+id = 'poissonTetrahedronReferencePoint_mem_closure'
+source = 'elman2014finite, §1.3.3, membership of the reference simplex in the closed cell'
+
+[[node]]
+id = 'poissonTetrahedronNodalInterpolate'
+source = 'elman2014finite, §1.3.3 and (1.77), affine nodal interpolation'
