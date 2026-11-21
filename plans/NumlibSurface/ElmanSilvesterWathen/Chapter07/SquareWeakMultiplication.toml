@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = 'squareQ1LineJacobi_weakMultiplication_estimate'
+source = 'elman2014finite, Eqs. (7.33)–(7.36), quantitative physical Q₁ weak multiplication'
+
+[[node]]
+id = 'squareQ1LineNodalMap'
+source = 'elman2014finite, Eqs. (7.33)–(7.36), physical reconstruction from free nodal coefficients'
+
+[[node]]
+id = 'squareQ1LineJacobi_isWeakMultiplication'
+source = 'elman2014finite, Eq. (7.27) and Theorem 7.8, Q₁ weak multiplication for fitted families'
