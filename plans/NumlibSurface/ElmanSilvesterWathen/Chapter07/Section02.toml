@@ -43,9 +43,12 @@ source = '''
 elman2014finite, Theorem 7.8, (7.33)–(7.34)
 '''
 desc = '''
-In the conforming dense, shape-regular mesh setting, with a coercive continuous form, compact H¹ to L² embedding, r bounded and an isolated least positive real continuous eigenvalue, prove convergence of the appropriate discrete eigenvalue branch via compact solution-operator approximation. Use |e_h(u_h,v_h)|≤η(h)(‖u_h‖₁²+‖v_h‖₁²+‖u_h‖₁+‖v_h‖₁), η(h)→0. The PDF prints equality, which with a bilinear e_h forces η(h)=0 on a nontrivial space by setting one input to zero. For a nonsymmetric problem identify the branch or impose the real-minimum spectral hypothesis explicitly.
+In the conforming dense, shape-regular mesh setting, with a coercive continuous form, compact H¹ to L² embedding, r bounded and an isolated least positive real continuous eigenvalue, prove convergence of the appropriate discrete eigenvalue branch via compact solution-operator approximation. The corrected estimate with a sum of norms has been rescaled to a product bound, and the Galerkin extensions with a vanishing bounded bilinear defect converge in operator norm. Realize the finite element mass form and defect on the discrete subspaces, then prove convergence of the appropriate eigenvalue branch. The PDF prints equality, which with a bilinear e_h forces η(h)=0 on a nontrivial space by setting one input to zero. For a nonsymmetric problem identify the branch or impose the real-minimum spectral hypothesis explicitly.
 '''
-deps = ["IsWeakMultiplication"]
+deps = [
+  "IsWeakMultiplication.exists_product_bound",
+  "_root_.SesqForm.exists_galerkinOperators_tendsto_of_isCompactOperator"
+]
 
 [[node]]
 id = "theorem_7_5"

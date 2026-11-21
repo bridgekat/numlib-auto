@@ -1,0 +1,3 @@
+[[node]]
+id = 'SesqForm.exists_galerkinOperators_tendsto_of_isCompactOperator'
+source = 'elman2014finite, Theorem 7.8, compact solution operator approximation'

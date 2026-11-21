@@ -1,0 +1,6 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = 'IsWeakMultiplication.exists_product_bound'
+source = 'elman2014finite, (7.33)–(7.34), rescaled defect'
+deps = ["IsWeakMultiplication"]
