@@ -75,3 +75,19 @@ source = 'elman2014finite, Example 10.1.4, inward shifts at the outer and reentr
 [[node]]
 id = "obstacleChannelTraceFamily"
 source = 'elman2014finite, Example 10.1.4 and Eq. (10.6), physical Sobolev trace'
+
+[[node]]
+id = "obstacleChannel_smoothInletLift"
+source = 'elman2014finite, Example 10.1.4, smooth divergence-free lift of the inlet and walls'
+
+[[node]]
+id = "obstacleChannelNormal_outlet"
+source = 'elman2014finite, Example 10.1.4, orientation of the natural outlet'
+
+[[node]]
+id = "obstacleChannel_smoothInletLift_outlet"
+source = 'elman2014finite, Example 10.1.4, parabolic outlet and zero normal derivative'
+
+[[node]]
+id = "obstacleChannel_sobolevInletLift"
+source = 'elman2014finite, Example 10.1.4, weak divergence and physical inlet trace'

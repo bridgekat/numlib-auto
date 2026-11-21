@@ -2,13 +2,14 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 
 /-! # Physical boundary geometry and Gauss–Green on the perforated channel -/
 
-open MeasureTheory Set TopologicalSpace
+open MeasureTheory Set SobolevMultiIndex TopologicalSpace
 open scoped ENNReal InnerProductSpace Interval Topology ContDiff
 
 namespace ElmanSilvesterWathen.Chapter10
@@ -981,6 +982,239 @@ def obstacleChannelTraceFamily : obstacleChannelBoundaryData.TraceFamily :=
     (fun _ _ hp => obstacleChannel_hasSegmentProperty.hasSmoothDensity obstacleChannel_bounded hp)
     (fun _ _ hp =>
       obstacleChannel_hasSegmentProperty.hasUniformSmoothDensity obstacleChannel_bounded hp)
+
+section InletLift
+
+open Filter
+
+/-- The planar velocity obtained by differentiating a scalar stream function. -/
+private def streamVelocity (ψ : V → ℝ) (x : V) : V :=
+  planeVector (planarPartial 1 ψ x) (-planarPartial 0 ψ x)
+
+private theorem streamVelocity_contDiff {ψ : V → ℝ} (hψ : ContDiff ℝ ∞ ψ) :
+    ContDiff ℝ ∞ (streamVelocity ψ) := by
+  have hD := hψ.fderiv_right (m := ∞) (by simp)
+  have hcomp (i : Fin 2) : ContDiff ℝ ∞ (planarPartial i ψ) :=
+    hD.clm_apply contDiff_const
+  exact ((hcomp 1).smul contDiff_const).add ((hcomp 0).neg.smul contDiff_const)
+
+private theorem streamVelocity_div {ψ : V → ℝ} (hψ : ContDiff ℝ ∞ ψ) (x : V) :
+    EuclideanSpace.div (streamVelocity ψ) x = 0 := by
+  have hD := (hψ.fderiv_right (m := 1) (by simp)).differentiable (by decide) x
+  have hmixed (i j : Fin 2) :
+      planarPartial i (planarPartial j ψ) x =
+        fderiv ℝ (fderiv ℝ ψ) x (EuclideanSpace.single i 1) (EuclideanSpace.single j 1) := by
+    unfold planarPartial
+    rw [fderiv_clm_apply hD (differentiableAt_const _)]
+    simp
+  have hh := (hψ.contDiffAt (x := x)).isSymmSndFDerivAt
+    (by simp)
+  rw [planarDivergence_eq ((streamVelocity_contDiff hψ).differentiable (by simp) x)]
+  simp only [streamVelocity, planeVector_zero_coord, planeVector_one_coord]
+  have hneg :
+      planarPartial 1 (fun y => -planarPartial 0 ψ y) x =
+        -planarPartial 1 (planarPartial 0 ψ) x := by
+    change (fderiv ℝ (fun y => -planarPartial 0 ψ y) x) (EuclideanSpace.single 1 1) = _
+    rw [fderiv_fun_neg]
+    rfl
+  rw [hneg, ← sub_eq_add_neg, hmixed, hmixed]
+  exact sub_eq_zero.mpr (hh.eq _ _)
+
+private theorem streamVelocity_eventuallyEq {ψ φ : V → ℝ} {x : V}
+    (h : ψ =ᶠ[𝓝 x] φ) : streamVelocity ψ =ᶠ[𝓝 x] streamVelocity φ := by
+  filter_upwards [h.fderiv (𝕜 := ℝ)] with y hy
+  simp only [streamVelocity, planarPartial, hy]
+
+private theorem streamVelocity_poiseuille (A : ℝ) :
+    streamVelocity (fun x => A * poiseuilleStream x) = fun x => A • poiseuilleVelocity x := by
+  have hs : ContDiff ℝ ∞ poiseuilleStream := by unfold poiseuilleStream; fun_prop
+  funext x
+  have h := (poiseuilleStream_properties univ).1 x (mem_univ x)
+  have hpartial (i : Fin 2) : planarPartial i (fun y => A * poiseuilleStream y) x =
+      A * planarPartial i poiseuilleStream x := by
+    simp [planarPartial, fderiv_const_mul (hs.differentiable (by simp) x) A]
+  apply PiLp.ext
+  refine Fin.forall_fin_two.mpr ⟨?_, ?_⟩
+  · simp only [streamVelocity, planeVector_zero_coord, hpartial, PiLp.smul_apply, smul_eq_mul]
+    rw [h.1]
+  · simp only [streamVelocity, planeVector_one_coord, hpartial, PiLp.smul_apply, smul_eq_mul]
+    rw [h.2.1, mul_neg]
+
+private theorem closedLiftBox_compact :
+    IsCompact (channelClosedBox (3 / 2) (5 / 2) (-1 / 2) (1 / 2)) := by
+  have he : channelClosedBox (3 / 2) (5 / 2) (-1 / 2) (1 / 2) =
+      closure (channelBox (3 / 2) (5 / 2) (-1 / 2) (1 / 2)) :=
+    (channelBox_closure (by norm_num) (by norm_num)).symm
+  have hb : Bornology.IsBounded (channelBox (3 / 2) (5 / 2) (-1 / 2) (1 / 2)) :=
+    (Metric.isBounded_closedBall.subset
+      (EuclideanSpace.rect_subset_closedBall (3 / 2) (5 / 2) (-1 / 2) (1 / 2))).subset
+      (fun x hx => EuclideanSpace.mem_rect.mpr ⟨hx.1.1, hx.1.2, hx.2.1, hx.2.2⟩)
+  rw [he]
+  exact hb.isCompact_closure
+
+set_option maxHeartbeats 1200000 in
+-- The two field identities hold locally at the corresponding closed boundary components.
+/-- **Example 10.1.4** of [elman2014finite]. A smooth solenoidal lift of
+the prescribed inlet and no-slip walls. It vanishes near the obstacle and
+equals the channel Poiseuille field near the whole outer boundary. -/
+theorem obstacleChannel_smoothInletLift (A : ℝ) :
+    ∃ U : V → V, ContDiff ℝ ∞ U ∧ (∀ x, EuclideanSpace.div U x = 0) ∧
+      (∀ x ∈ {x : V | x 0 ∈ Icc (7 / 4 : ℝ) (9 / 4) ∧ x 1 ∈ Icc (-1 / 4 : ℝ) (1 / 4)},
+        U =ᶠ[𝓝 x] (fun _ => 0)) ∧
+      (∀ x ∉ {x : V | x 0 ∈ Ioo (0 : ℝ) 8 ∧ x 1 ∈ Ioo (-1 : ℝ) 1},
+        U =ᶠ[𝓝 x] (fun y => A • poiseuilleVelocity y)) ∧
+      (∀ x ∈ (obstacleChannelData A).essentialBoundary,
+        U x = (obstacleChannelData A).wallVelocity x) := by
+  have hsubset : channelClosedBox (3 / 2) (5 / 2) (-1 / 2) (1 / 2) ⊆ channelOuter := by
+    rintro x ⟨⟨h₀, h₁⟩, ⟨h₂, h₃⟩⟩
+    exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
+  obtain ⟨χ, hχ, hχ₁, hχs, _⟩ :=
+    closedLiftBox_compact.exists_contDiff_eqOn_one channelOuter_open hsubset
+  let ψ (x : V) := A * ((1 - χ x) * poiseuilleStream x)
+  let U := streamVelocity ψ
+  have hs : ContDiff ℝ ∞ poiseuilleStream := by unfold poiseuilleStream; fun_prop
+  have hψ : ContDiff ℝ ∞ ψ := contDiff_const.mul ((contDiff_const.sub hχ).mul hs)
+  have hzero (x : V) (hx : x ∈ channelHole) : U =ᶠ[𝓝 x] (fun _ => 0) := by
+    have hb : IsOpen (channelBox (3 / 2) (5 / 2) (-1 / 2) (1 / 2)) :=
+      (isOpen_Ioo.preimage (EuclideanSpace.proj 0).continuous).inter
+        (isOpen_Ioo.preimage (EuclideanSpace.proj 1).continuous)
+    have hm : x ∈ channelBox (3 / 2) (5 / 2) (-1 / 2) (1 / 2) :=
+      ⟨⟨by linarith [hx.1.1], by linarith [hx.1.2]⟩,
+        ⟨by linarith [hx.2.1], by linarith [hx.2.2]⟩⟩
+    have he : ψ =ᶠ[𝓝 x] (fun _ => 0) := by
+      filter_upwards [hb.mem_nhds hm] with y hy
+      have hy' : y ∈ channelClosedBox (3 / 2) (5 / 2) (-1 / 2) (1 / 2) :=
+        ⟨Ioo_subset_Icc_self hy.1, Ioo_subset_Icc_self hy.2⟩
+      simp [ψ, hχ₁ hy']
+    have hz : streamVelocity (fun _ : V => (0 : ℝ)) = (fun _ => 0) := by
+      funext y
+      apply PiLp.ext
+      refine Fin.forall_fin_two.mpr ⟨?_, ?_⟩ <;> simp [streamVelocity, planarPartial]
+    simpa only [U, hz] using streamVelocity_eventuallyEq he
+  have hOut (x : V) (hx : x ∉ channelOuter) :
+      U =ᶠ[𝓝 x] (fun y => A • poiseuilleVelocity y) := by
+    have hx' : x ∈ (tsupport χ)ᶜ := fun h => hx (hχs h)
+    have he : ψ =ᶠ[𝓝 x] (fun y => A * poiseuilleStream y) := by
+      filter_upwards [(isClosed_tsupport (f := χ)).isOpen_compl.mem_nhds hx'] with y hy
+      have hy₀ : χ y = 0 := by
+        by_contra h
+        exact hy ((subset_tsupport χ) h)
+      simp [ψ, hy₀]
+    simpa only [U, streamVelocity_poiseuille] using streamVelocity_eventuallyEq he
+  refine ⟨U, streamVelocity_contDiff hψ, streamVelocity_div hψ, hzero, hOut, ?_⟩
+  rintro x ⟨hfront, houtlet⟩
+  rw [frontier, isOpen_obstacleChannelDomain.interior_eq] at hfront
+  have hwall : (obstacleChannelData A).wallVelocity x =
+      if x 0 = 0 ∧ x 1 ∈ Icc (-1 : ℝ) 1 then planeVector (A * (1 - x 1 ^ 2)) 0
+      else 0 := rfl
+  rw [hwall]
+  by_cases hout : x ∈ channelOuter
+  · have hh : x ∈ channelHole := by_contra fun h => hfront.2 ⟨hout, h⟩
+    rw [(hzero x hh).eq_of_nhds]
+    simp [ne_of_gt hout.1.1]
+  · have hsub : obstacleChannelDomain ⊆ channelOuter := fun _ hy => hy.1
+    have hbox : x ∈ closure channelOuter := closure_mono hsub hfront.1
+    change x ∈ closure (channelBox 0 8 (-1) 1) at hbox
+    rw [channelBox_closure (by norm_num) (by norm_num)] at hbox
+    have hbox' : x 0 ∈ Icc (0 : ℝ) 8 ∧ x 1 ∈ Icc (-1 : ℝ) 1 := hbox
+    rw [(hOut x hout).eq_of_nhds]
+    by_cases hin : x 0 = 0
+    · rw [ite_eq_left ⟨hin, hbox'.2⟩]
+      ext i
+      fin_cases i <;> simp [poiseuilleVelocity, PiLp.smul_apply]
+    · rw [ite_eq_right fun h => hin h.1]
+      have hy : x 1 = -1 ∨ x 1 = 1 := by
+        by_contra h
+        push Not at h
+        have hy : x 1 ∈ Ioo (-1 : ℝ) 1 :=
+          ⟨lt_of_le_of_ne hbox'.2.1 (Ne.symm h.1), lt_of_le_of_ne hbox'.2.2 h.2⟩
+        have hx₁ : x 0 ≠ 8 := fun hx => houtlet ⟨hx, hy⟩
+        exact hout ⟨⟨lt_of_le_of_ne hbox'.1.1 (Ne.symm hin), lt_of_le_of_ne hbox'.1.2 hx₁⟩, hy⟩
+      rcases hy with hy | hy <;> ext i <;> fin_cases i <;>
+        norm_num [poiseuilleVelocity, PiLp.smul_apply, hy]
+
+/-- The normal of the natural outlet is the outward horizontal unit vector. -/
+theorem obstacleChannelNormal_outlet {x : V} (hx : x ∈ obstacleChannelOutlet) :
+    obstacleChannelNormal x = EuclideanSpace.single 0 1 := by
+  have ht : x 1 ∈ obstacleChannelFaceInterval false 1 := hx.2
+  have he : obstacleChannelFacePoint false 1 (x 1) = x := by
+    apply PiLp.ext
+    refine Fin.forall_fin_two.mpr ⟨?_, ?_⟩
+    · simpa [obstacleChannelFacePoint] using hx.1.symm
+    · simp [obstacleChannelFacePoint]
+  rw [← he, obstacleChannelNormal_eq_face false 1 ht]
+  rfl
+
+/-- The divergence-free inlet extension has zero viscous derivative at the
+natural outlet and the exact outward parabolic normal velocity. -/
+theorem obstacleChannel_smoothInletLift_outlet (A : ℝ) :
+    ∃ U : V → V, ContDiff ℝ ∞ U ∧ (∀ x, EuclideanSpace.div U x = 0) ∧
+      (∀ x ∈ (obstacleChannelData A).essentialBoundary,
+        U x = (obstacleChannelData A).wallVelocity x) ∧
+      ∀ x ∈ obstacleChannelOutlet,
+        fderiv ℝ U x (obstacleChannelNormal x) = 0 ∧
+          ⟪U x, obstacleChannelNormal x⟫_ℝ = A * (1 - x 1 ^ 2) := by
+  obtain ⟨U, hU, hd, _, houter, hw⟩ := obstacleChannel_smoothInletLift A
+  refine ⟨U, hU, hd, hw, fun x hx => ?_⟩
+  have hOut : x ∉ channelOuter := fun h => h.1.2.ne hx.1
+  have he := houter x hOut
+  rw [obstacleChannelNormal_outlet hx]
+  constructor
+  · rw [he.fderiv_eq (𝕜 := ℝ)]
+    let q : V →L[ℝ] ℝ := EuclideanSpace.proj 1
+    let F (t : ℝ) : V := (A * (1 - t ^ 2)) • EuclideanSpace.single 0 1
+    have hF : Differentiable ℝ F := by
+      dsimp only [F]
+      fun_prop
+    have hEq : (fun y => A • poiseuilleVelocity y) = F ∘ q := by
+      funext y
+      apply PiLp.ext
+      refine Fin.forall_fin_two.mpr ⟨?_, ?_⟩ <;>
+        simp [F, q, poiseuilleVelocity, PiLp.smul_apply]
+    rw [hEq, fderiv_comp x (hF (q x)) q.differentiableAt, q.fderiv]
+    change (fderiv ℝ F (q x)) (q (EuclideanSpace.single 0 1)) = 0
+    have hq : q (EuclideanSpace.single 0 1) = 0 := by
+      simp [q]
+    rw [hq, map_zero]
+  · rw [he.eq_of_nhds]
+    simp [poiseuilleVelocity, PiLp.smul_apply, EuclideanSpace.inner_single_right]
+
+/-- The inlet lift has physical Sobolev representatives with vanishing weak
+divergence and the prescribed mixed-boundary trace. -/
+theorem obstacleChannel_sobolevInletLift (A : ℝ) :
+    ∃ U : Fin 2 → SobolevEuclidean 2 2 2 obstacleChannel,
+      let u := stokesVelocityOfH2 obstacleChannel U
+      stokesDivergence obstacleChannel u = 0 ∧
+        ∀ i : Fin 2,
+          (stokesBoundaryTrace obstacleChannel obstacleChannelTraceFamily
+            (obstacleChannelData A).essentialBoundary u i : V → ℝ)
+          =ᵐ[obstacleChannelArclength.restrict (obstacleChannelData A).essentialBoundary]
+            fun x => (obstacleChannelData A).wallVelocity x i := by
+  obtain ⟨F, hF, hdiv, _, _, hwall⟩ := obstacleChannel_smoothInletLift A
+  have hFi (i : Fin 2) : ContDiff ℝ ∞ (fun x => F x i) :=
+    (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff.comp hF
+  have hU (i : Fin 2) := SobolevEuclidean.exists_fn_ae_eq_of_contDiff (k := 2) (p := 2)
+    obstacleChannelBoundaryData.isBounded (hFi i)
+  choose U hU using hU
+  let u := stokesVelocityOfH2 obstacleChannel U
+  have hu (i : Fin 2) : fn (u i) =ᵐ[volume.restrict (obstacleChannel : Set V)] fun x => F x i :=
+    hU i
+  refine ⟨U, stokesClassicalDivergence obstacleChannel
+    (hF.of_le (by simp)).contDiffOn (fun x _ => hdiv x) hu, ?_⟩
+  intro i
+  rw [stokesBoundaryTrace_apply]
+  apply (Chapter01.poissonBoundaryTrace_ae_eq obstacleChannelTraceFamily _ (u i)).trans
+  apply Filter.EventuallyEq.trans (ae_restrict_of_ae
+    (obstacleChannelTraceFamily.traceL_ae_eq 2 ENNReal.ofNat_ne_top
+      (u i) _ (hu i) (hFi i).continuous.continuousOn))
+  have hm : MeasurableSet (obstacleChannelData A).essentialBoundary := by
+    exact isClosed_frontier.measurableSet.diff
+      ((isClosed_eq (EuclideanSpace.proj 0).continuous continuous_const).measurableSet.inter
+        (measurableSet_Ioo.preimage (EuclideanSpace.proj 1).continuous.measurable))
+  filter_upwards [ae_restrict_mem hm] with x hx
+  exact congrArg (fun z : V => z i) (hwall x hx)
+
+end InletLift
 
 end
 end ElmanSilvesterWathen.Chapter10
