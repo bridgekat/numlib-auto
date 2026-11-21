@@ -1,0 +1,27 @@
+namespace = "EuclideanSpace"
+
+[[node]]
+id = 'referenceTetrahedron'
+source = 'The open Cartesian reference simplex in dimension three'
+
+[[node]]
+id = 'mem_referenceTetrahedron'
+
+[[node]]
+id = 'isSobolevExtensionDomainAll_referenceTetrahedron'
+source = 'Extension of brezis2011functional, Chapter 9, Remark 9, ordered-coordinate reflections'
+
+[[node]]
+id = 'referenceTetrahedron_subset_unitBox'
+
+[[node]]
+id = 'isBounded_referenceTetrahedron'
+
+[[node]]
+id = 'convex_referenceTetrahedron'
+
+[[node]]
+id = 'mem_closure_referenceTetrahedron_iff'
+
+[[node]]
+id = 'closedBall_subset_referenceTetrahedron'

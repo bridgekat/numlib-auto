@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'poissonTetrahedronP1Interpolate'
+source = 'elman2014finite, §1.3.3 and Figure 1.8, physical affine tetrahedral vertex interpolant'
+
+[[node]]
+id = 'poissonTetrahedronP2Interpolate'
+source = 'elman2014finite, §1.3.3 and Figure 1.9, physical affine tetrahedral quadratic interpolant'
+
+[[node]]
+id = 'poissonTetrahedronP1Interpolate_affine_bound'
+source = 'elman2014finite, (1.79) and §1.4.4, affine tetrahedral P₁ interpolation'
+
+[[node]]
+id = 'poissonTetrahedronP2Interpolate_affine_bound'
+source = 'elman2014finite, (1.79) and §1.4.4, affine tetrahedral P₂ interpolation'
