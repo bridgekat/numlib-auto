@@ -905,7 +905,9 @@ theorem poissonAxisScatter_entry {n : ℕ} (M : Matrix (Fin 2) (Fin 2) ℝ) (i j
   simp only [Fin.ext_iff, he]
   split_ifs <;> ring
 
-private theorem poissonAxisScatter_toeplitz (n : ℕ) (a b : ℝ) :
+/-- Uniform interval scatter of a symmetric two-slot Toeplitz element
+matrix doubles its diagonal and retains its adjacent coupling. -/
+theorem poissonAxisScatter_toeplitz (n : ℕ) (a b : ℝ) :
     (∑ c : Fin (n + 1), poissonInteriorAxisScatter n c *
       symmTridiagonalToeplitz 2 a b * (poissonInteriorAxisScatter n c)ᵀ) =
       symmTridiagonalToeplitz n a (2 * b) := by

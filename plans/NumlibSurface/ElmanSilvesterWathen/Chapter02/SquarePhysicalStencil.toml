@@ -71,3 +71,15 @@ source = 'elman2014finite, §§1.6 and 2.5.2, incident cell corners for the free
 [[node]]
 id = 'PoissonUniformSquareMesh.interiorNodalBasis_has_zero_boundary_rep'
 source = 'elman2014finite, §§1.3 and 2.5.2, continuous physical nodal hats with homogeneous boundary data'
+
+[[node]]
+id = 'rectangleAxisHat_hasFDerivAt'
+source = 'elman2014finite, (1.26) and (1.29), coordinate derivative of a physical interval hat'
+
+[[node]]
+id = 'rectangleAxisHat_mass'
+source = 'elman2014finite, Problem 1.37, physical interval mass scaling'
+
+[[node]]
+id = 'rectangleAxisSlope_mul'
+source = 'elman2014finite, Problem 1.37, unit interval stiffness entries'

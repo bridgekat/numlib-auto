@@ -69,6 +69,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.DyadicSquareNodal
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareLevelPhysical
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareGeometricApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.BrickJacobi
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.BrickPhysicalStiffness
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.CubicMultigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.NeumannMultigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.RectangularQ2Stiffness
@@ -519,6 +520,9 @@ GMRES bound for exact invertible block preconditioning.
 * **Theorem 1.33** (reading). The mixed problem has a fixed positive-measure essential part
   and compact Sobolev inclusion. Fitted free nodes remain after deleting those on the
   prescribed whole essential edges.
+* **Problem 1.38** (normalization). The exact row load for a constant physical source
+  $a$ on the cubic grid is $h^3 a$. In the displayed convention $h^2 f_{i,j,k}$ this
+  corresponds to $f_{i,j,k}=ha$.
 * **Algorithm 2.1** (reading). The sequence is constant after exact convergence.
 * **Equation (2.11)** (reading). The relative error is zero for an exact initial iterate by
   total division. The finite-spectrum infimum is attained.

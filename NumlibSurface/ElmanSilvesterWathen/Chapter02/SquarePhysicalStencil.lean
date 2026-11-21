@@ -45,11 +45,14 @@ theorem rectangleAxisHat_continuous (i : Fin 2) (c w : ℝ) :
     (if i = 0 then 1 else 0) + rectangleAxisSlope i * ((t - (c - w / 2)) / w))
   fun_prop
 
-private theorem axisHat_fderiv (i : Fin 2) (c w : ℝ) (k : Fin 2) (x : V) :
-    HasFDerivAt (𝕜 := ℝ) (fun y : V => rectangleAxisHat i c w (y k))
-      ((rectangleAxisSlope i / w) • (EuclideanSpace.proj k : V →L[ℝ] ℝ)) x := by
-  let P : V →L[ℝ] ℝ := EuclideanSpace.proj k
-  have ht : HasFDerivAt (𝕜 := ℝ) (fun y : V => P y - (c - w / 2)) P x :=
+/-- An interval hat composed with a coordinate projection has the
+corresponding coordinate derivative in any Euclidean dimension. -/
+theorem rectangleAxisHat_hasFDerivAt {d : ℕ} (i : Fin 2) (c w : ℝ)
+    (k : Fin d) (x : FlowSpace d) :
+    HasFDerivAt (𝕜 := ℝ) (fun y : FlowSpace d => rectangleAxisHat i c w (y k))
+      ((rectangleAxisSlope i / w) • (EuclideanSpace.proj k : FlowSpace d →L[ℝ] ℝ)) x := by
+  let P : FlowSpace d →L[ℝ] ℝ := EuclideanSpace.proj k
+  have ht : HasFDerivAt (𝕜 := ℝ) (fun y : FlowSpace d => P y - (c - w / 2)) P x :=
     P.hasFDerivAt.sub_const _
   have hd := ((ht.const_mul w⁻¹).const_mul (rectangleAxisSlope i)).const_add
     (if i = 0 then 1 else 0)
@@ -102,8 +105,8 @@ theorem rectangleQ1Shape_partials (R : PoissonRectangle) (i : Fin 4) (x : V) :
   let v (y : V) := rectangleAxisHat (poissonSquareCorner i).2 (R.center 1) R.height (y 1)
   have hs : rectangleQ1Shape R i = u * v := rectangleQ1Shape_eq_product R i
   rw [hs]
-  have h₀ := axisHat_fderiv (poissonSquareCorner i).1 (R.center 0) R.width 0 x
-  have h₁ := axisHat_fderiv (poissonSquareCorner i).2 (R.center 1) R.height 1 x
+  have h₀ := rectangleAxisHat_hasFDerivAt (poissonSquareCorner i).1 (R.center 0) R.width 0 x
+  have h₁ := rectangleAxisHat_hasFDerivAt (poissonSquareCorner i).2 (R.center 1) R.height 1 x
   have hd := (h₀.mul h₁).fderiv
   change fderiv ℝ (u * v) x = _ at hd
   rw [hd]
@@ -134,7 +137,8 @@ theorem rectangle_integral_product (R : PoissonRectangle) (f g : ℝ → ℝ) :
   · linarith [R.height_pos]
   · linarith [R.width_pos]
 
-private theorem axisHat_mass (i j : Fin 2) (c w : ℝ) (hw : 0 < w) :
+/-- The interval mass entry scales by its physical width. -/
+theorem rectangleAxisHat_mass (i j : Fin 2) (c w : ℝ) (hw : 0 < w) :
     (∫ x in c - w / 2..c + w / 2, rectangleAxisHat i c w x * rectangleAxisHat j c w x) =
       w * symmTridiagonalToeplitz 2 (1 / 6) (1 / 3) i j := by
   let F (x : ℝ) := poissonUnitIntervalHat i x * poissonUnitIntervalHat j x
@@ -146,7 +150,9 @@ private theorem axisHat_mass (i j : Fin 2) (c w : ℝ) (hw : 0 < w) :
     intervalIntegral.integral_comp_div F hw.ne', zero_div, div_self hw.ne', smul_eq_mul]
   exact congrArg (w * ·) (poissonUnitIntervalHat_mass i j)
 
-private theorem slope_mul (i j : Fin 2) :
+/-- The products of the unit-interval endpoint slopes are the normalized
+interval stiffness entries. -/
+theorem rectangleAxisSlope_mul (i j : Fin 2) :
     rectangleAxisSlope i * rectangleAxisSlope j = symmTridiagonalToeplitz 2 (-1) 1 i j := by
   fin_cases i <;> fin_cases j <;>
     norm_num [rectangleAxisSlope, symmTridiagonalToeplitz_apply', Fin.val_zero, Fin.val_one]
@@ -196,15 +202,15 @@ theorem rectangleQ1Stiffness_tensor (R : PoissonRectangle) (i j : Fin 4) :
     _ = _ := by
       rw [hfg, rectangle_integral_product R (fun _ => k) g,
         rectangle_integral_product R f (fun _ => l)]
-      simp only [f, g, axisHat_mass _ _ _ _ R.width_pos, axisHat_mass _ _ _ _ R.height_pos,
-        intervalIntegral.integral_const, smul_eq_mul,
-        Matrix.kroneckerMap_apply]
+      simp only [f, g, rectangleAxisHat_mass _ _ _ _ R.width_pos,
+        rectangleAxisHat_mass _ _ _ _ R.height_pos, intervalIntegral.integral_const,
+        smul_eq_mul, Matrix.kroneckerMap_apply]
       change _ = R.height / R.width *
           (symmTridiagonalToeplitz 2 (-1) 1 a.1 b.1 *
             symmTridiagonalToeplitz 2 (1 / 6) (1 / 3) a.2 b.2) +
         R.width / R.height * (symmTridiagonalToeplitz 2 (1 / 6) (1 / 3) a.1 b.1 *
           symmTridiagonalToeplitz 2 (-1) 1 a.2 b.2)
-      rw [← slope_mul, ← slope_mul]
+      rw [← rectangleAxisSlope_mul, ← rectangleAxisSlope_mul]
       dsimp only [k, l]
       field_simp [R.width_pos.ne', R.height_pos.ne']
       ring
