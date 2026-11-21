@@ -1,0 +1,81 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'poissonBrickQ1Symbol'
+source = 'elman2014finite, Problem 1.39 and §2.5.1, cubic Fourier symbol'
+
+[[node]]
+id = 'poissonBrickQ1Symbol_mem_Icc'
+source = 'elman2014finite, §2.5.1, full cubic frequency box'
+
+[[node]]
+id = 'poissonBrickQ1Symbol_high_mem_Icc'
+source = 'elman2014finite, Problem 2.17, cubic high-frequency interval'
+
+[[node]]
+id = 'poissonBrickQ1Stencil'
+source = 'elman2014finite, Problem 1.39, cubic tensor stiffness'
+
+[[node]]
+id = 'poissonBrickQ1Stencil_expanded'
+source = 'elman2014finite, Problem 1.39, cubic stencil weights'
+
+[[node]]
+id = 'poissonBrickQ1Stencil_diag'
+source = 'elman2014finite, Problem 2.17, cubic stiffness diagonal'
+
+[[node]]
+id = 'poissonBrickQ1Stencil_sine'
+source = 'elman2014finite, Problems 1.39 and 2.17, cubic sine-mode stiffness'
+
+[[node]]
+id = 'poissonBrickQ1HighFrequencyBound'
+source = 'elman2014finite, Problem 2.17, grid-uniform high-frequency factor'
+
+[[node]]
+id = 'q1_brickJacobi_smoothing'
+source = 'elman2014finite, §2.5.1, after Lemma 2.13 and Problem 2.17'
+
+[[node]]
+id = 'poissonBrickSineMode'
+source = 'elman2014finite, Problem 1.39, cubic tensor sine modes'
+
+[[node]]
+id = 'poissonBrickSineMode_dot'
+source = 'elman2014finite, Problem 1.39, cubic mode orthogonality'
+
+[[node]]
+id = 'poissonBrickSineBasis'
+source = 'elman2014finite, Problem 1.39, complete cubic sine basis'
+
+[[node]]
+id = 'poissonBrickSineBasis_apply'
+source = 'elman2014finite, Problem 1.39, cubic basis vectors'
+
+[[node]]
+id = 'poissonBrickQ1Stencil_posDef'
+source = 'elman2014finite, §2.5.1, homogeneous cubic stiffness positivity'
+
+[[node]]
+id = 'poissonBrickQ1Jacobi_spectral_interval'
+source = 'elman2014finite, §2.5.1, cubic Jacobi spectral interval'
+
+[[node]]
+id = 'poissonBrickQ1Jacobi_smoothing_scaled'
+source = 'elman2014finite, (2.57), cubic scaled smoothing'
+
+[[node]]
+id = 'poissonBrickQ1Prolong'
+source = 'elman2014finite, §2.5.2, trilinear interpolation transfer'
+
+[[node]]
+id = 'poissonBrickQ1CoarseMatrix'
+source = 'elman2014finite, (2.48), exact cubic Galerkin transfer'
+
+[[node]]
+id = 'poissonBrickQ1Mass'
+source = 'elman2014finite, (1.117), assembled cubic mass'
+
+[[node]]
+id = 'poissonBrickQ1Mass_lower'
+source = 'elman2014finite, (1.117) and Lemma 2.13, cubic mass lower bound'

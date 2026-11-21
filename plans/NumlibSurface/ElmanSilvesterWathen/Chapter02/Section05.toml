@@ -170,14 +170,6 @@ deps = ["poissonApproximationProperty_threeDimensional"]
 source = 'elman2014finite, §2.5.1, geometric prerequisites of (2.58)'
 
 [[node]]
-id = 'q1_brickJacobi_smoothing'
-kind = 'theorem'
-desc = '''
-For uniform cubic Q₁ elements of side h and homogeneous Dirichlet data, θ*=8h/3=diag(A) optimizes mesh-uniform high-frequency Jacobi smoothing and gives factor 1/2, with high frequency defined by at least one of r,s,t>n/2. Use the 3D stencil of Chapter 1 Problem 1.39, derive extremal values on the closure of the high-frequency set, and get (2.57) with θ_h=O(h).
-'''
-source = 'elman2014finite, §2.5.1, after Lemma 2.13 and Problem 2.17'
-
-[[node]]
 id = 'algorithm_2_7'
 source = 'elman2014finite, Algorithm 2.7'
 
