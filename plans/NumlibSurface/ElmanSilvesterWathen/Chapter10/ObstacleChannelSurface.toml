@@ -1,0 +1,57 @@
+namespace = "ElmanSilvesterWathen.Chapter10"
+
+[[node]]
+id = "obstacleChannel_isConnected"
+source = 'elman2014finite, Example 10.1.4, connected fluid domain'
+
+[[node]]
+id = "obstacleChannel"
+source = 'elman2014finite, Example 10.1.4, open perforated channel'
+
+[[node]]
+id = "obstacleChannelFacePoint"
+source = 'elman2014finite, Example 10.1.4, unit-speed physical face parametrization'
+
+[[node]]
+id = "obstacleChannelFaceInterval"
+source = 'elman2014finite, Example 10.1.4, parameter intervals'
+
+[[node]]
+id = "obstacleChannelFacePoint_mem_frontier"
+source = 'elman2014finite, Example 10.1.4, membership of each face in the fluid frontier'
+
+[[node]]
+id = "obstacleChannelArclength"
+source = 'elman2014finite, Example 10.1.4, physical arclength on eight faces'
+
+[[node]]
+id = "obstacleChannelFaceNormal"
+source = 'elman2014finite, Example 10.1.4, outward fluid normal for each face'
+
+[[node]]
+id = "obstacleChannelNormal"
+source = 'elman2014finite, Example 10.1.4, outward normal on the fluid frontier'
+
+[[node]]
+id = "obstacleChannelNormal_eq_face"
+source = 'elman2014finite, Example 10.1.4, agreement with each oriented face'
+
+[[node]]
+id = "obstacleChannelSurface"
+source = 'elman2014finite, Example 10.1.4, bounded physical Stokes surface'
+
+[[node]]
+id = "obstacleChannelArclength_singleton"
+source = 'elman2014finite, Example 10.1.4, zero arclength at corners'
+
+[[node]]
+id = "obstacleChannelFacePoint_mem_outlet"
+source = 'elman2014finite, Example 10.1.4, identification of the outlet face'
+
+[[node]]
+id = "obstacleChannel_boundary_partition"
+source = 'elman2014finite, Example 10.1.4, essential and natural boundary partition'
+
+[[node]]
+id = "obstacleChannelArclength_outlet"
+source = 'elman2014finite, Example 10.1.4, exact outlet length'

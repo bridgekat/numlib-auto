@@ -180,8 +180,8 @@ source = 'elman2014finite, Example 3.1.2, Stokes pressure mean on physical arcle
 id = 'obstacleChannelBoundaryData'
 kind = 'theorem'
 source = 'elman2014finite, Example 10.1.4'
-desc = 'Verify the connected open channel with the interior closed square removed. Construct boundary arclength and the outward normals on the channel and obstacle faces, and verify the essential and outlet partition up to surface-null corners.'
-deps = ["example_10_1_4"]
+desc = 'ObstacleChannelSurface verifies connectedness, physical arclength, oriented fluid normals, and the essential versus outlet partition with null corners. Prove the Gauss–Green identity on the square-hole domain to obtain the full Sobolev boundary data and their trace realization.'
+deps = ["example_10_1_4", "obstacleChannelSurface"]
 
 [[node]]
 id = 'hotWallSolutionClass'
