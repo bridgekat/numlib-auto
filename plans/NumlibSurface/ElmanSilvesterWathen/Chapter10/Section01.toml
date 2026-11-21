@@ -228,14 +228,13 @@ id = 'classicalUnsteady_sobolevRegularity'
 kind = 'theorem'
 source = 'elman2014finite, Eqs. (10.1), (10.4) and §10.1'
 desc = '''
-Establish the component H² velocity and H¹ pressure representatives and time
-regularity for concrete reference domains and boundary data. The transfer is
-proved with supplied spatial representatives and actual L² time differentiability.
-Uniform differentiability of bounded continuous representatives gives one
-sufficient time condition. Lower time regularity and spatial corner
-regularity remain open.
+Prove the spatial regularity of solutions for the concrete reference domains
+and boundary data, including the behavior at reentrant corners. The transfer
+from closure-regular spatial slices and square-integrable pointwise velocity
+and acceleration envelopes now constructs the H² velocity and H¹ pressure
+representatives and derives the physical L² time differentiability.
 '''
-deps = ['classicalUnsteady_implies_weak', 'classicalUnsteadyL2_timeRegularity_of_uniform']
+deps = ['classicalUnsteady_implies_weak_of_closureRegularity']
 
 [[node]]
 id = 'stepOutlet_verticalVelocity_endpoints'
