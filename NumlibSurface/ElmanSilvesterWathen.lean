@@ -219,6 +219,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureConvectionFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.IdealBlockSolve
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.DistributiveRelaxation
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.NavierStokesFractionalStep
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.AugmentedGradDiv
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01

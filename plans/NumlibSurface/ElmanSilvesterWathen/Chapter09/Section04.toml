@@ -78,13 +78,6 @@ id = 'distributiveRelaxationTransform_mul'
 source = 'elman2014finite, Eq. (9.79) and following text'
 
 [[node]]
-id = 'distributiveRelaxationSmoother'
-kind = 'definition'
-desc = 'Define the Gauss–Seidel or incomplete-factorization subsidiary smoothers on both transformed blocks. Derive their pressure and velocity update and the small-commutator estimate under the aligned-grid and consistency hypotheses.'
-source = 'elman2014finite, Eq. (9.79) and following text'
-deps = ['distributiveRelaxationTransform_mul']
-
-[[node]]
 id = 'inexactNewton_forcing_converges'
 source = 'elman2014finite, Eq. (9.73) and following text'
 
@@ -122,3 +115,12 @@ kind = 'theorem'
 desc = '''For the physical stable mixed discretization and the pressure gauge, establish the mesh- and Reynolds-uniform spectral bounds cited for the augmented preconditioner with the scaled pressure mass target. Verify the stability, augmentation, and velocity-solver hypotheses. The exact inverse identity alone does not give those bounds.'''
 source = 'elman2014finite, discussion of Benzi–Olshanskii after (9.80)'
 deps = ['augmentedNavierStokesSchurComplement_inv', 'augmentedNavierStokesInverseMassModel']
+
+[[node]]
+id = "distributiveRelaxation_small_commutator"
+kind = "theorem"
+source = 'elman2014finite, discussion after (9.79), aligned-grid Taylor estimate'
+desc = """
+Specify aligned velocity and pressure grids, the boundary closures and coefficient regularity. Prove the mesh-dependent upper-right commutator estimate for those operators.
+"""
+deps = ["distributiveRelaxationTransform_mul", "distributiveRelaxationSmoother_residual"]

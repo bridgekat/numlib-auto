@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "distributiveRelaxationSmoother"
+source = 'elman2014finite, Eq. (9.79) and following text, successive subsidiary inverse responses'
+
+[[node]]
+id = "distributiveRelaxationSmoother_eq_transform"
+source = 'elman2014finite, Eq. (9.79), distributed velocity and pressure correction'
+
+[[node]]
+id = "distributiveRelaxationSmoother_residual"
+source = 'elman2014finite, discussion after (9.79), exact commutator residual'
+
+[[node]]
+id = "distributiveRelaxationGaussSeidel"
+source = 'elman2014finite, discussion after (9.79), subsidiary Gauss–Seidel equations'
