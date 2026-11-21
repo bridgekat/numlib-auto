@@ -162,10 +162,11 @@ id = 'poissonGalerkinGradientEstimate_threeDimensional'
 kind = 'theorem'
 desc = '''
 BrickConformingSpace verifies the nested conforming spaces and exact weak
-mass on uniform cubic Q₁ grids. Prove the first-order global homogeneous
-Galerkin gradient estimate on the intended shape-regular tetrahedral or
-brick hierarchies, with the corresponding trace conformity and mass bounds
-needed to instantiate (2.58).
+mass on uniform cubic Q₁ grids. CubicGalerkinApproximation verifies the
+uniform first-order global homogeneous Galerkin gradient estimate there
+for continuous H² representatives with zero boundary values. Extend to
+shape-regular tetrahedral and general brick hierarchies, with the
+corresponding trace conformity and mass bounds needed for (2.58).
 '''
 deps = ["poissonApproximationProperty_threeDimensional"]
 source = 'elman2014finite, §2.5.1, geometric prerequisites of (2.58)'
