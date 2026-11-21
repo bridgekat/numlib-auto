@@ -45,8 +45,7 @@ inflow give coercivity and mixed weak solvability by the Lax–Milgram lemma.
 
 ## Not formalized
 
-* Green's identity for winds given only by weak divergence and a normal trace,
-  and the geometric hypotheses for general bounded Lipschitz domains.
+* The geometric hypotheses for general bounded Lipschitz domains.
 -/
 
 open MeasureTheory TopologicalSpace
@@ -414,6 +413,110 @@ theorem convectionForm_green (B : BoundaryData Ω) (T : B.TraceFamily)
         ((t.continuous.comp continuous_fst).prodMk (t.continuous.comp continuous_snd))).congr ?_
       intro z
       exact integral_congr_ae (.of_forall fun x => by dsimp [flux]; ring)
+
+/-- An essentially bounded volume wind has weak divergence $d$ and weak normal
+trace $g$ if its Green identity holds against smooth scalar restrictions.
+The volume and boundary data are both essentially bounded. -/
+def HasWeakWindNormalTrace (B : BoundaryData Ω)
+    (w : Lp E[n] ⊤ (volume.restrict (Ω : Set E[n])))
+    (d : Lp ℝ ⊤ (volume.restrict (Ω : Set E[n]))) (g : Lp ℝ ⊤ B.σ) : Prop :=
+  ∀ φ : E[n] → ℝ, ContDiff ℝ 1 φ →
+    (∫ x in (Ω : Set E[n]), ⟪w x, gradient φ x⟫_ℝ) +
+      (∫ x in (Ω : Set E[n]), d x * φ x) = ∫ x, g x * φ x ∂B.σ
+
+private theorem integrable_windDerivative_mul (Ω : Opens E[n])
+    (w : Lp E[n] ⊤ (volume.restrict (Ω : Set E[n]))) (u v : H¹[n] Ω) :
+    Integrable (fun x => ⟪w x, gradFn u x⟫_ℝ * fn v x)
+      (volume.restrict (Ω : Set E[n])) := by
+  have hinner : MemLp (fun x => ⟪w x, gradFn u x⟫_ℝ) 2 (volume.restrict (Ω : Set E[n])) :=
+    (Lp.memLp (windDerivative Ω w u)).ae_eq (coeFn_windDerivative Ω w u)
+  exact hinner.integrable_mul (Lp.memLp (I₂[n] Ω volume v))
+
+private theorem integrable_weightedL2_product {σ : Measure E[n]}
+    (q : Lp ℝ ⊤ σ) (u v : Lp ℝ 2 σ) :
+    Integrable (fun x => q x * u x * v x) σ := by
+  have huv : MemLp (fun x => u x * v x) 1 σ := (Lp.memLp u).fun_mul (Lp.memLp v)
+  exact ((Lp.memLp q).integrable_mul huv).congr (.of_forall fun x => (mul_assoc _ _ _).symm)
+
+/-- All four convection Green terms with bounded wind, divergence and
+normal trace are absolutely integrable on their respective measures. -/
+theorem convectionForm_green_weakWind_integrable (B : BoundaryData Ω) (T : B.TraceFamily)
+    (w : Lp E[n] ⊤ (volume.restrict (Ω : Set E[n])))
+    (d : Lp ℝ ⊤ (volume.restrict (Ω : Set E[n]))) (g : Lp ℝ ⊤ B.σ)
+    (u v : H¹[n] Ω) :
+    let μ := volume.restrict (Ω : Set E[n])
+    let t := T.traceL 2 ENNReal.ofNat_ne_top
+    Integrable (fun x => ⟪w x, gradFn u x⟫_ℝ * fn v x) μ ∧
+      Integrable (fun x => ⟪w x, gradFn v x⟫_ℝ * fn u x) μ ∧
+      Integrable (fun x => d x * fn u x * fn v x) μ ∧
+      Integrable (fun x => g x * t u x * t v x) B.σ :=
+  ⟨integrable_windDerivative_mul Ω w u v, integrable_windDerivative_mul Ω w v u,
+    integrable_weightedL2_product d (I₂[n] Ω volume u) (I₂[n] Ω volume v),
+    integrable_weightedL2_product g _ _⟩
+
+/-- Green's identity (6.14) for an essentially bounded wind specified by
+its weak divergence and normal trace. The products on both measures are
+integrable, and the trace factors are those of the H¹ trial functions. -/
+theorem convectionForm_green_weakWind (B : BoundaryData Ω) (T : B.TraceFamily)
+    (hd : SobolevEuclidean.HasSmoothDensity n 2 Ω)
+    {w : Lp E[n] ⊤ (volume.restrict (Ω : Set E[n]))}
+    {d : Lp ℝ ⊤ (volume.restrict (Ω : Set E[n]))} {g : Lp ℝ ⊤ B.σ}
+    (hw : HasWeakWindNormalTrace B w d g) (u v : H¹[n] Ω) :
+    convectionForm Ω w u v + convectionForm Ω w v u +
+      (∫ x in (Ω : Set E[n]), d x * fn u x * fn v x) =
+        ∫ x, g x * T.traceL 2 ENNReal.ofNat_ne_top u x *
+          T.traceL 2 ENNReal.ofNat_ne_top v x ∂B.σ := by
+  let μ := volume.restrict (Ω : Set E[n])
+  let t := T.traceL 2 ENNReal.ofNat_ne_top
+  let dt (a b : H¹[n] Ω) := ∫ x, d x * fn a x * fn b x ∂μ
+  let ft (a b : H¹[n] Ω) := ∫ x, g x * t a x * t b x ∂B.σ
+  change convectionForm Ω w u v + convectionForm Ω w v u + dt u v = ft u v
+  refine (hd.dense_smoothRestrictions.prod hd.dense_smoothRestrictions).induction
+    (P := fun z : H¹[n] Ω × H¹[n] Ω =>
+      convectionForm Ω w z.1 z.2 + convectionForm Ω w z.2 z.1 + dt z.1 z.2 = ft z.1 z.2)
+    ?_ ?_ (u,v)
+  · rintro ⟨a,b⟩ ⟨⟨f, hf, _, ha⟩, ⟨h, hh, _, hb⟩⟩
+    have hf₁ : ContDiff ℝ 1 f := hf.of_le (by simp)
+    have hh₁ : ContDiff ℝ 1 h := hh.of_le (by simp)
+    have hφ : ContDiff ℝ 1 (fun x => f x * h x) := hf₁.mul hh₁
+    have hGreen := hw (fun x => f x * h x) hφ
+    let A (x : E[n]) := ⟪w x, gradFn a x⟫_ℝ * fn b x
+    let C (x : E[n]) := ⟪w x, gradFn b x⟫_ℝ * fn a x
+    have hv : (∫ x, ⟪w x, gradient (fun y => f y * h y) x⟫_ℝ ∂μ) =
+        (∫ x, A x ∂μ) + ∫ x, C x ∂μ := by
+      rw [← integral_add (integrable_windDerivative_mul Ω w a b) (integrable_windDerivative_mul Ω w b a)]
+      apply integral_congr_ae
+      filter_upwards [ha, hb, gradFn_ae_eq_gradient hf₁.contDiffOn ha,
+        gradFn_ae_eq_gradient hh₁.contDiffOn hb] with x hax hbx hfa hhb
+      change ⟪w x, gradient (fun y => f y * h y) x⟫_ℝ = A x + C x
+      rw [inner_gradient_right, fderiv_fun_mul (hf₁.differentiable one_ne_zero x)
+        (hh₁.differentiable one_ne_zero x)]
+      simp only [A, C, hax, hbx, hfa, hhb, inner_gradient_right, conj_trivial, add_apply, smul_apply, smul_eq_mul]
+      ring
+    have hdt : (∫ x, d x * (f x * h x) ∂μ) = dt a b := by
+      apply integral_congr_ae
+      filter_upwards [ha, hb] with x ha' hb'
+      rw [ha', hb', mul_assoc]
+    have hft : (∫ x, g x * (f x * h x) ∂B.σ) = ft a b := by
+      apply integral_congr_ae
+      filter_upwards [T.traceL_ae_eq 2 ENNReal.ofNat_ne_top a f ha hf₁.continuous.continuousOn,
+        T.traceL_ae_eq 2 ENNReal.ofNat_ne_top b h hb hh₁.continuous.continuousOn]
+        with x ha' hb'
+      rw [show t a x = f x from ha', show t b x = h x from hb', mul_assoc]
+    rw [hv, hdt, hft] at hGreen
+    change convectionForm Ω w a b + convectionForm Ω w b a + dt a b = ft a b
+    rw [convectionForm_apply, convectionForm_apply]
+    exact hGreen
+  · apply isClosed_eq
+    · apply Continuous.add
+      · exact (((convectionForm Ω w).continuous.comp continuous_fst).clm_apply
+          continuous_snd).add (((convectionForm Ω w).continuous.comp continuous_snd).clm_apply
+          continuous_fst)
+      · exact (continuous_weightedL2_integral (Lp.memLp d)).comp
+          (((I₂[n] Ω volume).continuous.comp continuous_fst).prodMk
+            ((I₂[n] Ω volume).continuous.comp continuous_snd))
+    · exact (continuous_weightedL2_integral (Lp.memLp g)).comp
+        ((t.continuous.comp continuous_fst).prodMk (t.continuous.comp continuous_snd))
 
 end BoundaryFlux
 

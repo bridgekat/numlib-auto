@@ -1,0 +1,3 @@
+[[node]]
+id = "BoundaryData.TraceFamily.integral_weakDeriv_eq_trace_normal"
+source = 'elman2014finite, Problem 8.2, constant-test Gauss–Green'

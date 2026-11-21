@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "navierStokesVelocityMagnitude"
+source = 'elman2014finite, text preceding (8.27), pointwise Euclidean speed'
+
+[[node]]
+id = "navierStokesVelocityEssSup"
+source = 'elman2014finite, text preceding (8.27), essential velocity magnitude'
+
+[[node]]
+id = "navierStokesConvection_perturbation_le_of_ae_bound"
+source = 'elman2014finite, text preceding (8.27), sharp perturbation bound'
+
+[[node]]
+id = "navierStokesConvection_perturbation_le_essSup"
+source = 'elman2014finite, text preceding (8.27)'

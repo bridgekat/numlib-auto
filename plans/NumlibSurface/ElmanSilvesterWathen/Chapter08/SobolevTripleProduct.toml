@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "navierStokesL1Product"
+source = 'elman2014finite, Problem 8.2, volume product in Hölder exponents'
+
+[[node]]
+id = "navierStokesL1Product_ae_eq"
+source = 'elman2014finite, Problem 8.2, pointwise convection product'
+
+[[node]]
+id = "navierStokesSobolevTripleProduct"
+source = 'elman2014finite, Problem 8.2, Sobolev convection product'
+
+[[node]]
+id = "navierStokesSobolevTripleProduct_single_ae_eq"
+source = 'elman2014finite, Problem 8.2, weak product rule'
+
+[[node]]
+id = "navierStokesSobolevTripleProduct_ae_eq"
+source = 'elman2014finite, Problem 8.2, volume representative'
+
+[[node]]
+id = "navierStokesSobolevTripleProduct_trace"
+source = 'elman2014finite, Problem 8.2, boundary representative'

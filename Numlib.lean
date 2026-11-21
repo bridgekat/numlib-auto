@@ -331,6 +331,7 @@ import Numlib.Analysis.Sobolev.PolynomialInverse
 import Numlib.Analysis.Sobolev.Boundary.ChartGraph
 import Numlib.Analysis.Sobolev.Boundary.ContDiffDomain
 import Numlib.Analysis.Sobolev.Boundary.Data
+import Numlib.Analysis.Sobolev.Boundary.WeakTraceGaussGreen
 import Numlib.Analysis.Sobolev.Boundary.TensorFlux
 import Numlib.Analysis.Sobolev.Boundary.Density
 import Numlib.Analysis.Sobolev.Boundary.Divergence

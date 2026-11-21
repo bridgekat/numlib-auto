@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter10"
+
+[[node]]
+id = "unsteady_sobolev_kinetic_flux"
+source = 'elman2014finite, (10.11), (10.29) and Problem 8.2, open-boundary Sobolev flux'

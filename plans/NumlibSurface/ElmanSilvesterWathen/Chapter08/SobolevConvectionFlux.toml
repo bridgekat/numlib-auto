@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "navierStokesConvectionBoundaryFlux"
+source = 'elman2014finite, Problem 8.2, boundary transport'
+
+[[node]]
+id = "integrable_navierStokesConvectionBoundaryFlux_component"
+source = 'elman2014finite, Problem 8.2, integrability of normal transport'
+
+[[node]]
+id = "navierStokesConvection_green_sobolev"
+source = 'elman2014finite, Problem 8.2 and Eq. (8.15)'
+
+[[node]]
+id = "navierStokesSkewConvection_corrected_with_flux"
+source = 'elman2014finite, Eq. (8.15) and Problem 8.2, retained boundary flux'
+
+[[node]]
+id = "navierStokesSkewConvection_corrected_sobolev"
+source = 'elman2014finite, Chapter 8 discussion and Problem 8.2'

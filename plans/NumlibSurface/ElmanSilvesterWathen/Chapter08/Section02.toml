@@ -49,15 +49,6 @@ id = "navierStokesConvection_eq_classical"
 source = 'elman2014finite, Eq. (8.12)'
 
 [[node]]
-id = "navierStokesConvection_green_sobolev"
-kind = "theorem"
-source = 'elman2014finite, Problem 8.2 and Eq. (8.15)'
-desc = '''
-Extend the classical flux identity to H¹ triples with compatible smooth approximation and trace-space control of the triple boundary product. The Sobolev Green formula and energy cancellation with a homogeneous test are proved in SobolevConvectionGreen. Extend the flux identity to the case with general boundary traces. Mixed essential traces can leave a natural-boundary flux.
-'''
-deps = ["convection_green", "navierStokesConvection_eq_classical", "frozenConvectionDiffusionForm"]
-
-[[node]]
 id = "equation_8_16"
 source = 'elman2014finite, Eq. (8.16)'
 
@@ -244,14 +235,3 @@ source = 'elman2014finite, §8.2.2, (8.34)–(8.35), strict small-data bound'
 [[node]]
 id = 'weakJacobian_apply_eq_neg_chart_iff'
 source = 'elman2014finite, §8.2.2, (8.32), pressure gauge'
-
-[[node]]
-id = 'navierStokesSkewConvection_corrected_sobolev'
-kind = 'theorem'
-source = 'elman2014finite, Chapter 8 discussion and Problem 8.2'
-desc = '''
-Identify the antisymmetric Sobolev form with ordinary convection plus the half-divergence
-volume term whenever the full-boundary flux vanishes. The smooth representative identity
-and skew matrix result are available. The Sobolev correction is verified with a homogeneous test velocity, including cancellation for solenoidal winds. Complete the version with nonhomogeneous traces and vanishing boundary flux.
-'''
-deps = ['navierStokesSkewConvection_eq_classical_corrected', 'navierStokesConvection_green_sobolev']

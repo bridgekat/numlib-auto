@@ -123,14 +123,3 @@ and normalized energy estimates are verified separately. The physical rescaling
 of weak spaces and traces remains open.
 '''
 deps = ['equation_8_25', 'equation_8_26', 'reynoldsNumber']
-
-[[node]]
-id = 'navierStokesConvection_perturbation_le_essSup'
-kind = 'theorem'
-source = 'elman2014finite, text preceding (8.27)'
-desc = '''
-Prove the sharp-coefficient spatial estimate |c(e;e,u)| ≤ ‖u‖∞ ‖e‖₂ ‖∇e‖₂
-from the weak component integrals and the essential supremum of the pointwise
-Euclidean velocity norm. The decay and comparison theorems assume this estimate.
-'''
-deps = ['equation_8_27']

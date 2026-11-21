@@ -105,14 +105,15 @@ id = "existsUnique_weakConvectionDiffusionSolution_convexPolygon"
 source = 'elman2014finite, §6.2, convex triangulated planar domains'
 
 [[node]]
+id = "HasWeakWindNormalTrace"
+source = 'Extension of elman2014finite, (6.14), weak divergence and normal trace'
+
+[[node]]
+id = "convectionForm_green_weakWind_integrable"
+source = 'Extension of elman2014finite, (6.14), integrability on both measures'
+
+[[node]]
 id = "convectionForm_green_weakWind"
-kind = "theorem"
-desc = '''
-Extend (6.14) to winds specified by weak derivatives or a weak divergence and a suitable
-normal trace. Establish the required multiplication and convergence up to the boundary and
-state the integrability of every product explicitly.
-'''
-deps = ["convectionForm_green"]
 source = 'Extension of elman2014finite, (6.14)'
 
 [[node]]
