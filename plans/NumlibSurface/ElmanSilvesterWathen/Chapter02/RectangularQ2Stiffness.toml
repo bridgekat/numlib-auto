@@ -87,3 +87,7 @@ source = 'elman2014finite, Remark 2.17, uniform comparison on free square nodes'
 [[node]]
 id = 'poissonSquareQ2AssembledStiffness_posDef'
 source = 'elman2014finite, Remark 2.17, biquadratic stiffness positivity'
+
+[[node]]
+id = 'poissonSquareQ2_refinedQ1_center_ratio'
+source = 'elman2014finite, Remark 2.17, the cell-center quotient for direct iteration'

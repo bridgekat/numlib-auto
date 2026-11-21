@@ -545,5 +545,63 @@ theorem poissonSquareQ2AssembledStiffness_posDef (m : ℕ) :
     (poissonSquareQ2_refinedQ1_bounds m).1
   simpa only [sub_add_cancel] using h
 
+private theorem poissonSquareQ2AxisScatter_at_center (m : ℕ) (c : Fin (m + 1)) (j : Fin 3) :
+    poissonSquareQ2AxisScatter m c 0 j = if c = 0 ∧ j = 1 then 1 else 0 := by
+  unfold poissonSquareQ2AxisScatter
+  rw [Matrix.of_apply]
+  apply if_congr ?_ rfl rfl
+  simp only [Fin.ext_iff, Fin.val_zero, Fin.val_one, zero_add]
+  omega
+
+private theorem squareQ2ParentScatter_gather_center (m : ℕ)
+    (c : Fin (m + 1) × Fin (m + 1)) :
+    (squareQ2ParentScatter m c)ᵀ *ᵥ
+        (Pi.single (0, 0) 1 : Fin (2 * m + 1) × Fin (2 * m + 1) → ℝ) =
+      if c = (0, 0) then (Pi.single (1, 1) 1 : Fin 3 × Fin 3 → ℝ) else 0 := by
+  funext i
+  rw [Matrix.mulVec_single_one, Matrix.col_apply, Matrix.transpose_apply, squareQ2ParentScatter,
+    Matrix.kroneckerMap_apply, poissonSquareQ2AxisScatter_at_center, poissonSquareQ2AxisScatter_at_center]
+  simp only [ite_apply, Prod.ext_iff, Pi.single_apply, Pi.zero_apply]
+  split_ifs <;> simp_all
+
+private theorem squareQ2ParentAssembly_center (m : ℕ) (T : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℝ) :
+    let v : Fin (2 * m + 1) × Fin (2 * m + 1) → ℝ := Pi.single (0, 0) 1
+    let A := ∑ c, squareQ2ParentScatter m c * T * (squareQ2ParentScatter m c)ᵀ
+    v ⬝ᵥ (A *ᵥ v) = T (1, 1) (1, 1) := by
+  classical
+  intro v A
+  change v ⬝ᵥ ((∑ c, squareQ2ParentScatter m c * T * (squareQ2ParentScatter m c)ᵀ) *ᵥ v) = _
+  rw [Matrix.sum_mulVec, dotProduct_sum]
+  have hcell (c : Fin (m + 1) × Fin (m + 1)) :
+      v ⬝ᵥ ((squareQ2ParentScatter m c * T * (squareQ2ParentScatter m c)ᵀ) *ᵥ v) =
+        let w := (squareQ2ParentScatter m c)ᵀ *ᵥ v
+        w ⬝ᵥ (T *ᵥ w) := by
+    rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, ← vecMul_transpose (squareQ2ParentScatter m c)ᵀ v,
+      Matrix.transpose_transpose]
+  simp only [hcell, v, squareQ2ParentScatter_gather_center]
+  rw [Finset.sum_eq_single (0, 0)]
+  · simp only [ite_true, mulVec_single_one, single_dotProduct, one_mul, col_apply]
+  · intro c _ hc
+    simp only [ite_eq_right hc, mulVec_zero, zero_dotProduct]
+  · simp
+
+/-- The vector of unit value at the first cell center gives an exact $Q_2$
+to refined $Q_1$ stiffness ratio of $32/15$. -/
+theorem poissonSquareQ2_refinedQ1_center_ratio (m : ℕ) :
+    let v : Fin (2 * m + 1) × Fin (2 * m + 1) → ℝ := Pi.single (0, 0) 1
+    v ≠ 0 ∧
+      v ⬝ᵥ (poissonSquareQ2AssembledStiffness m *ᵥ v) =
+        (32 / 15 : ℝ) * (v ⬝ᵥ (poissonSquareQ1AssembledStiffness (2 * m + 1) *ᵥ v)) := by
+  intro v
+  constructor
+  · intro h
+    have hz := congrFun h (0, 0)
+    simp [v] at hz
+  · rw [poissonSquareQ2AssembledStiffness,
+      ← poissonSquareRefinedQ1AssembledStiffness_eq,
+      squareQ2ParentAssembly_center, squareQ2ParentAssembly_center]
+    norm_num [q2CellStiffness, refinedQ1CellStiffness, q2AxisStiffness, refinedQ1AxisStiffness,
+      refinedQ1AxisMass, Chapter04.RectangularQ2Pressure.axisMass_eq, Matrix.kroneckerMap_apply]
+
 end
 end ElmanSilvesterWathen.Chapter02

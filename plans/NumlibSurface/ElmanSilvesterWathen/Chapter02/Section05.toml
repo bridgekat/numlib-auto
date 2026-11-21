@@ -306,19 +306,6 @@ id = 'poissonFullMultigrid'
 source = 'elman2014finite, §2.5.2, Figure 2.6 and its preceding paragraph'
 
 [[node]]
-id = 'remark_2_17'
-kind = 'theorem'
-desc = '''
-The physical rectangular Q₂ stiffness and the refined Q₁ stiffness have
-uniform common-node bounds, including exact identification of the refined
-square matrix. Compose with the symmetric Q₁ V-cycle equivalence to obtain
-an SPD uniform preconditioner for Q₂ CG/MINRES. Give a precise divergent
-undamped direct iteration instance, with its sweep and geometry conditions.
-'''
-deps = ["rectangleQ2_refinedQ1_stiffness_bounds", "poissonSquareQ2_refinedQ1_bounds", "theorem_2_15_physicalSquareQ1", "spectrallyEquivalent"]
-source = 'elman2014finite, Remark 2.17 and Computational Exercise 2.10'
-
-[[node]]
 id = 'amgAlgebraicallySmoothError'
 kind = 'definition'
 desc = '''
