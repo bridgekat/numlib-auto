@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangleQ2PZero_divergenceTest'
+source = 'elman2014finite, §3.4.1, rectangular Q₂–P₀ stability'
+
+[[node]]
+id = 'stokesRectDiscontinuousGeneralGridStability'
+source = 'elman2014finite, §3.3.1, rectangular Q₂–P₋₁ uniform stability'

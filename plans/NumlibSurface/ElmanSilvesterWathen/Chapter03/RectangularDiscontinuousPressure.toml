@@ -127,15 +127,3 @@ source = 'elman2014finite, §3.4.1, discontinuous affine and constant pairs'
 [[node]]
 id = 'stokesRectCellwisePMinusOne_continuity_PZero'
 source = 'elman2014finite, §3.4.1, discontinuous affine and constant pairs'
-
-[[node]]
-id = 'stokesRectDiscontinuousMeshStability_generalRectangles'
-kind = 'theorem'
-source = 'elman2014finite, §§3.3.1 and 3.4.1, general rectangular grid stability'
-desc = '''
-Mesh-uniform inf–sup is proved for fitted rectangular grids with a four-cell
-macroelement partition and an interior velocity node on each macroelement
-interface. Establish the stated broader rectangular grid result without requiring
-that macroelement structure. The cell-average estimate (3.130) is independently proved.
-'''
-deps = ['stokesRectDiscontinuousMeshStability']

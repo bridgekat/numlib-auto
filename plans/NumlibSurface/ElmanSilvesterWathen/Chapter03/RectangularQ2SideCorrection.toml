@@ -1,0 +1,11 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'StokesRectangleInteriorSide'
+
+[[node]]
+id = 'stokesRectangleInteriorSidePartner'
+
+[[node]]
+id = 'stokesRectangleQ2_sideCorrection'
+source = 'elman2014finite, §3.3.1, physical flux test (3.64)'

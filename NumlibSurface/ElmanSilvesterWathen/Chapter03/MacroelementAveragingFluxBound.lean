@@ -23,7 +23,9 @@ variable {Ω : Opens V} {I J : Type*} [Fintype I] [Fintype J] [LinearOrder J]
   {M : PoissonRectangleQ1Mesh Ω I} {R : PoissonRectangleSideRefinement M}
   (A : StokesRectangleMacroelementPartition (J := J) M R)
 
-private theorem averaging_side_flux_defect_le
+/-- The normal flux defect on a physical fine side is bounded by its length
+and the derivatives on the incident cell's vertex patch. -/
+theorem stokesRectangleAveraging_sideFluxDefect_le
     (f : Fin 2 → V → ℝ) (hf : ∀ k, ContDiff ℝ 1 (f k))
     (hz : ∀ k e, e ∈ poissonRectangleDirichletSides M R →
       Set.EqOn (f k) 0 ((M.cells e.1).edge e.2))
@@ -75,6 +77,7 @@ private theorem averaging_side_flux_defect_le
 
 set_option maxHeartbeats 2500000 in
 -- The flux is the signed sum of physical side integrals with distinct dependent cell patches.
+set_option linter.unusedFintypeInType false in
 /-- The coefficient of the interface hat is controlled by the patch
 derivative norms along that interface. The constant uses only the common
 aspect cap and the four-cell reference incidence. -/
@@ -102,7 +105,8 @@ theorem stokesRectangleAveragingPairFluxDefect_div_le
   have hL : 0 < L := poissonRectangleInterfaceHatIntegral_pos M R F d.vertex d.incident
   have hlen₀ : poissonRectangleSideLength (M.cells f₀.1) f₀.2 ≤ 2 * L := by
     have h := poissonRectangleInterfaceHatIntegral_ge_half_side M R F d.vertex f₀ hf₀ he₀
-    rw [poissonRectangleSideMeasure_real_univ_eq, ← poissonRectangleSideLength_eq_endpoint_dist M f₀] at h
+    rw [poissonRectangleSideMeasure_real_univ_eq,
+      ← poissonRectangleSideLength_eq_endpoint_dist M f₀] at h
     change poissonRectangleSideLength (M.cells f₀.1) f₀.2 / 2 ≤ L at h
     linarith
   have howner (e : I × Fin 4) (he : e ∈ F) : A.owner e.1 = j := by
@@ -120,8 +124,9 @@ theorem stokesRectangleAveragingPairFluxDefect_div_le
   refine (norm_sum_le _ _).trans ?_
   calc
     _ ≤ ∑ e ∈ F, (ρ ^ 4 * (2 * L)) * (8 * Real.sqrt ρ * K e) := by
-      refine Finset.sum_le_sum fun e he => (averaging_side_flux_defect_le (M := M) (R := R) f hf hz ha G hG e).trans ?_
-      exact mul_le_mul_of_nonneg_right (hlen e he) (mul_nonneg (by positivity : 0 ≤ 8 * Real.sqrt ρ) (Real.sqrt_nonneg _))
+      refine Finset.sum_le_sum fun e he =>
+        (stokesRectangleAveraging_sideFluxDefect_le (M := M) (R := R) f hf hz ha G hG e).trans ?_
+      exact mul_le_mul_of_nonneg_right (hlen e he) (by positivity)
     _ = _ := by
       simp only [show ∀ e, ρ ^ 4 * (2 * L) * (8 * Real.sqrt ρ * K e) =
         ((16 * ρ ^ 4 * Real.sqrt ρ) * L) * K e by intro e; ring, ← Finset.mul_sum]
