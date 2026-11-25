@@ -24,3 +24,18 @@ id = "navierStokesRectangularLocalizedResidual_eq"
 [[node]]
 id = "equation_8_63_rectangular"
 source = 'elman2014finite, Eq. (8.63), physical fitted rectangular cells'
+
+[[node]]
+id = "navierStokesRectangleCellResiduals"
+
+[[node]]
+id = "navierStokesRectangleCellResiduals_continuity"
+
+[[node]]
+id = "navierStokesRectangularLocalizedResidual_eq_weak"
+
+[[node]]
+id = "navierStokesRectangleSideResidual"
+
+[[node]]
+id = "navierStokesRectangularLocalizedResidual_eq_sum_sides"

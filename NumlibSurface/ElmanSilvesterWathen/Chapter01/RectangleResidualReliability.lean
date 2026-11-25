@@ -96,35 +96,25 @@ theorem poissonRectangleExplicitEstimator_sq (f : L²[Ω])
   exact Finset.sum_nonneg fun a _ =>
     mul_nonneg (poissonRectangleSideLength_pos (M.cells i) a).le (sq_nonneg _)
 
-/-- Patch-weighted pairing estimate for the physical volume residual and
-half-jump side residuals of the fitted Q₁ discretization. -/
-theorem poissonRectangleResidualAction_abs_le
-    (f : L²[Ω]) (gN : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN))
-    (uh : M.q1Space) (w : H[Ω]) (K : I → ℝ)
-    (hK : ∀ i, 0 ≤ K i) {C : ℝ} (hC : 0 ≤ C)
+/-- Patch-weighted pairing estimate for arbitrary square-integrable physical
+rectangle volume and side residuals against a common Sobolev test. -/
+theorem poissonRectangleVolumeSideAction_abs_le
+    (r : ∀ i, L²[(M.cells i).cell]) (s : ∀ e : I × Fin 4, Lp ℝ 2 σ[e])
+    (w : H[Ω]) (K : I → ℝ) (hK : ∀ i, 0 ≤ K i) {C : ℝ} (hC : 0 ≤ C)
     (hV : ∀ i, ‖weakDeriv (poissonRectangleRestrictH1 M i w) 0‖ ≤
       C * (M.cells i).size * K i)
     (hE : ∀ i a, ‖poissonRectangleSideTraceL M R (i, a) w‖ ≤
       C * Real.sqrt (poissonRectangleSideLength (M.cells i) a) * K i) :
-    |poissonRectangleResidualAction M R ΓD f gN uh w| ≤
+    |∑ i, (⟪r i, weakDeriv (poissonRectangleRestrictH1 M i w) 0⟫_ℝ -
+        ∑ a, ⟪s (i, a), poissonRectangleSideTraceL M R (i, a) w⟫_ℝ)| ≤
       C * Real.sqrt 5 * Real.sqrt (∑ i, K i ^ 2) *
-        Real.sqrt (∑ i, poissonRectangleExplicitEstimatorSq M R D f gN uh i) := by
-  let r (i : I) := poissonRectangleCellResidual M f i
-  let s (e : I × Fin 4) := poissonRectangleEdgeResidualLp M R D gN uh e
+        Real.sqrt (∑ i, ((M.cells i).size ^ 2 * ‖r i‖ ^ 2 +
+          ∑ a, poissonRectangleSideLength (M.cells i) a * ‖s (i, a)‖ ^ 2)) := by
   let V₀ (i : I) := (M.cells i).size * ‖r i‖
   let E₀ (i : I) (a : Fin 4) := Real.sqrt (poissonRectangleSideLength (M.cells i) a) * ‖s (i, a)‖
   have hEpair (i : I) (a : Fin 4) :
-      |∫ x, poissonRectangleEdgeResidual M R ΓD gN uh (i, a) x *
-          poissonRectangleSideTrace M R (i, a) w x ∂σ[(i, a)]| ≤
+      |⟪s (i, a), poissonRectangleSideTraceL M R (i, a) w⟫_ℝ| ≤
         (C * K i) * E₀ i a := by
-    have he : (∫ x, poissonRectangleEdgeResidual M R ΓD gN uh (i, a) x *
-          poissonRectangleSideTrace M R (i, a) w x ∂σ[(i, a)]) =
-        ⟪s (i, a), poissonRectangleSideTraceL M R (i, a) w⟫_ℝ := by
-      rw [L2.inner_eq_integral_mul]
-      exact integral_congr_ae
-        (((poissonRectangleEdgeResidual_memLp M R D gN uh (i, a)).coeFn_toLp).symm.mul
-          (poissonRectangleSideTraceL_ae_eq M R (i, a) w).symm)
-    rw [he]
     calc
       _ ≤ ‖s (i, a)‖ * ‖poissonRectangleSideTraceL M R (i, a) w‖ :=
         abs_real_inner_le_norm _ _
@@ -141,13 +131,11 @@ theorem poissonRectangleResidualAction_abs_le
         mul_le_mul_of_nonneg_left (hV i) (norm_nonneg _)
       _ = _ := by dsimp [V₀]; ring
   have hweights (i : I) : V₀ i ^ 2 + ∑ a, E₀ i a ^ 2 =
-      poissonRectangleExplicitEstimatorSq M R D f gN uh i := by
-    simp only [poissonRectangleExplicitEstimatorSq, V₀, E₀, mul_pow,
-      Real.sq_sqrt (poissonRectangleSideLength_pos _ _).le, r, s]
+      (M.cells i).size ^ 2 * ‖r i‖ ^ 2 +
+        ∑ a, poissonRectangleSideLength (M.cells i) a * ‖s (i, a)‖ ^ 2 := by
+    simp only [V₀, E₀, mul_pow, Real.sq_sqrt (poissonRectangleSideLength_pos _ _).le]
   let q (i : I) := ⟪r i, weakDeriv (poissonRectangleRestrictH1 M i w) 0⟫_ℝ
-  let t (i : I) (a : Fin 4) :=
-    ∫ x, poissonRectangleEdgeResidual M R ΓD gN uh (i, a) x *
-      poissonRectangleSideTrace M R (i, a) w x ∂σ[(i, a)]
+  let t (i : I) (a : Fin 4) := ⟪s (i, a), poissonRectangleSideTraceL M R (i, a) w⟫_ℝ
   change |∑ i, (q i - ∑ a, t i a)| ≤ _
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
   calc
@@ -167,6 +155,33 @@ theorem poissonRectangleResidualAction_abs_le
         Real.sqrt (∑ i, (V₀ i ^ 2 + ∑ a, E₀ i a ^ 2))) :=
       mul_le_mul_of_nonneg_left (rectangleResidual_sum_mul_patch_le K V₀ E₀ hK) hC
     _ = _ := by simp_rw [hweights]; ring
+
+/-- Patch-weighted pairing estimate for the physical volume residual and
+half-jump side residuals of the fitted Q₁ discretization. -/
+theorem poissonRectangleResidualAction_abs_le
+    (f : L²[Ω]) (gN : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN))
+    (uh : M.q1Space) (w : H[Ω]) (K : I → ℝ)
+    (hK : ∀ i, 0 ≤ K i) {C : ℝ} (hC : 0 ≤ C)
+    (hV : ∀ i, ‖weakDeriv (poissonRectangleRestrictH1 M i w) 0‖ ≤
+      C * (M.cells i).size * K i)
+    (hE : ∀ i a, ‖poissonRectangleSideTraceL M R (i, a) w‖ ≤
+      C * Real.sqrt (poissonRectangleSideLength (M.cells i) a) * K i) :
+    |poissonRectangleResidualAction M R ΓD f gN uh w| ≤
+      C * Real.sqrt 5 * Real.sqrt (∑ i, K i ^ 2) *
+        Real.sqrt (∑ i, poissonRectangleExplicitEstimatorSq M R D f gN uh i) := by
+  let r (i : I) := poissonRectangleCellResidual M f i
+  let s (e : I × Fin 4) := poissonRectangleEdgeResidualLp M R D gN uh e
+  have he (i : I) (a : Fin 4) :
+      (∫ x, poissonRectangleEdgeResidual M R ΓD gN uh (i, a) x *
+          poissonRectangleSideTrace M R (i, a) w x ∂σ[(i, a)]) =
+        ⟪s (i, a), poissonRectangleSideTraceL M R (i, a) w⟫_ℝ := by
+    rw [L2.inner_eq_integral_mul]
+    exact integral_congr_ae
+      (((poissonRectangleEdgeResidual_memLp M R D gN uh (i, a)).coeFn_toLp).symm.mul
+        (poissonRectangleSideTraceL_ae_eq M R (i, a) w).symm)
+  unfold poissonRectangleResidualAction
+  simp only [he]
+  exact poissonRectangleVolumeSideAction_abs_le M R r s w K hK hC hV hE
 
 /-- **Equation (1.108)** of [elman2014finite]. A conforming Galerkin error
 satisfies the explicit residual estimate whenever one discrete test

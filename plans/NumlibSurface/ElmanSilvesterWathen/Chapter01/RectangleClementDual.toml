@@ -1,0 +1,16 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangleVolumeSideDual"
+
+[[node]]
+id = "poissonRectangleVolumeSideDual_apply"
+
+[[node]]
+id = "poissonRectangleVolumeSideWeightedSq"
+
+[[node]]
+id = "poissonRectangleVolumeSideWeightedSq_nonneg"
+
+[[node]]
+id = "poissonRectangleVolumeSideDual_bound_of_sideChains"

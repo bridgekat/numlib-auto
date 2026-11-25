@@ -1,0 +1,14 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "navierStokesRectangularExplicitEstimatorSq"
+
+[[node]]
+id = "navierStokesRectangularGaugeResidual_momentum"
+
+[[node]]
+id = "navierStokesRectangularGaugeResidual_le_estimator"
+
+[[node]]
+id = "navierStokes_rectangular_residual_reliability_of_nonsingular"
+source = 'elman2014finite, §8.4.2, fitted rectangular meshes near a nonsingular solution'

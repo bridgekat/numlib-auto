@@ -2,8 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.Analysis.Sobolev.Boundary.PolygonFluxIntegrability
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ResidualLocalization
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleSideTraceBounds
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PoissonRectangleExtension
 
 /-! # Navier–Stokes traction on a rectangular refinement -/
@@ -229,7 +231,8 @@ private theorem momentum_ownerTriangleRestrict_ae (ν : ℝ) (f : Fin 2 → P)
     exact (Lp.coeFn_monoMeasureL _ _).trans hf'.symm
   have hW (j : Fin 2) : fn (navierStokesOwnerTriangleRestrict M K (w j)) =ᵐ[μ[K°[K]]]
       fn (w j) := fn_restrictL h (w j)
-  have hP : (weakDeriv (navierStokesOwnerTriangleRestrict M K p) (MultiIndexLE.single i) : V → ℝ)
+  have hP : (weakDeriv (navierStokesOwnerTriangleRestrict M K p)
+      (MultiIndexLE.single i) : V → ℝ)
       =ᵐ[μ[K°[K]]] weakDeriv p (MultiIndexLE.single i) := weakDeriv_restrictL h p _
   filter_upwards [hT, ae_mono (Measure.restrict_mono h le_rfl) hR, hF,
     laplacian_ownerTriangleRestrict_ae M K (w i), ae_all_iff.2 hW,
@@ -278,11 +281,25 @@ private theorem rectangleL2_ownerTriangle_ae (q : P) (K : M.triangulation.elems)
       =ᵐ[μ[K°[K]]] q := ae_mono (Measure.restrict_mono h le_rfl) hR
   exact (Lp.coeFn_monoMeasureL _ _).trans hR'.symm
 
-private abbrev rectangularResiduals (ν : ℝ) (f : Fin 2 → P)
+/-- Momentum and divergence residuals in the physical cell volume space. -/
+def navierStokesRectangleCellResiduals (ν : ℝ) (f : Fin 2 → P)
     (w : ∀ i, Fin 2 → H[2,C°[i]]) (p : ∀ i, H[1,C°[i]]) (i : I) :
     (Fin 2 → StokesPressure C°[i]) × StokesPressure C°[i] :=
   navierStokesCellResiduals (rectangleEmbedding M i) ν
     (fun j => poissonRectangleCellResidual M (f j) i) (w i) (p i)
+
+/-- The rectangular divergence is the restriction of the global weak divergence
+whenever the broken higher-order field represents a conforming velocity. -/
+theorem navierStokesRectangleCellResiduals_continuity (ν : ℝ) (f : Fin 2 → P)
+    (uh : U) (w : ∀ i, Fin 2 → H[2,C°[i]]) (r : ∀ i, H[1,C°[i]])
+    (hw : ∀ i j, stokesVelocityOfH2 C°[i] (w i) j = poissonRectangleRestrictH1 M i (uh j))
+    (i : I) :
+    (navierStokesRectangleCellResiduals M ν f w r i).2 =
+      poissonRectangleCellResidual M (stokesDivergence D uh) i := by
+  change stokesDivergence C°[i] (stokesVelocityOfH2 C°[i] (w i)) =
+    poissonRectangleCellResidual M (stokesDivergence D uh) i
+  simp only [stokesDivergence_apply, hw, poissonRectangleCellResidual, map_sum]
+  rfl
 
 private abbrev refiningResiduals (ν : ℝ) (f : Fin 2 → P)
     (w : ∀ i, Fin 2 → H[2,C°[i]]) (p : ∀ i, H[1,C°[i]]) (K : M.triangulation.elems) :
@@ -294,7 +311,7 @@ private abbrev refiningResiduals (ν : ℝ) (f : Fin 2 → P)
 
 private theorem rectangleMomentum_eq_sum_refining [Fintype I] (ν : ℝ) (f : Fin 2 → P)
     (w : ∀ i, Fin 2 → H[2,C°[i]]) (p : ∀ i, H[1,C°[i]]) (v : U) :
-    (∑ i, ∑ j, Elliptic.load C°[i] ((rectangularResiduals M ν f w p i).1 j)
+    (∑ i, ∑ j, Elliptic.load C°[i] ((navierStokesRectangleCellResiduals M ν f w p i).1 j)
       (poissonRectangleRestrictH1 M i (v j))) =
     ∑ K, ∑ j, Elliptic.load K°[K] ((refiningResiduals M ν f w p K).1 j)
       (navierStokesCellTest M.triangulation K (v j)) := by
@@ -308,7 +325,8 @@ private theorem rectangleMomentum_eq_sum_refining [Fintype I] (ν : ℝ) (f : Fi
 
 private theorem rectangleContinuity_eq_sum_refining [Fintype I] (ν : ℝ) (f : Fin 2 → P)
     (w : ∀ i, Fin 2 → H[2,C°[i]]) (p : ∀ i, H[1,C°[i]]) (q : P) :
-    (∑ i, ⟪(rectangularResiduals M ν f w p i).2, poissonRectangleCellResidual M q i⟫_ℝ) =
+    (∑ i, ⟪(navierStokesRectangleCellResiduals M ν f w p i).2,
+      poissonRectangleCellResidual M q i⟫_ℝ) =
     ∑ K,
       ⟪(refiningResiduals M ν f w p K).2, navierStokesCellL2 M.triangulation K q⟫_ℝ := by
   exact sum_ownerL2Pairings M _ _ _ _
@@ -320,9 +338,10 @@ def navierStokesRectangularLocalizedResidual [Fintype I] (ν : ℝ) (f : Fin 2 �
     (ΓD : Set V) (gN : StokesBoundaryValues (M.triangulation.boundaryData.σ.restrict ΓN[ΓD]))
     (w : ∀ i, Fin 2 → H[2,C°[i]]) (p : ∀ i, H[1,C°[i]]) (v : U) (q : P) : ℝ := by
   classical
-  exact (∑ i, ∑ j, Elliptic.load C°[i] ((rectangularResiduals M ν f w p i).1 j)
+  exact (∑ i, ∑ j, Elliptic.load C°[i] ((navierStokesRectangleCellResiduals M ν f w p i).1 j)
       (poissonRectangleRestrictH1 M i (v j))) +
-    (∑ i, ⟪(rectangularResiduals M ν f w p i).2, poissonRectangleCellResidual M q i⟫_ℝ) -
+    (∑ i, ⟪(navierStokesRectangleCellResiduals M ν f w p i).2,
+      poissonRectangleCellResidual M q i⟫_ℝ) -
     ∑ e ∈ Finset.univ.filter M.IsPhysicalIncidence,
       navierStokesRectangleSubedgePairing M ν ΓD gN w p v e
 
@@ -366,12 +385,57 @@ theorem navierStokesRectangularLocalizedResidual_eq [Fintype I]
   rw [hM, hC, ← hE]
   let mom := ∑ K, ∑ j, Elliptic.load K°[K] ((refiningResiduals M ν f w p K).1 j)
     (navierStokesCellTest M.triangulation K (v j))
-  let div := ∑ K, ⟪(refiningResiduals M ν f w p K).2, navierStokesCellL2 M.triangulation K q⟫_ℝ
+  let div := ∑ K,
+    ⟪(refiningResiduals M ν f w p K).2, navierStokesCellL2 M.triangulation K q⟫_ℝ
   let edge := ∑ K, ∑ j, ∑ a : Fin 3, ∫ x, M.triangulation.boundaryFluxResidual
     (ownerTriangleTraction M ν w p j) ΓD (gN j) K a x *
     M.triangulation.elemTraceL 2 p₂ K (v j) x ∂λ[K,a]
   change mom + div - edge = mom - edge + div
   abel
+
+private theorem rectangleVelocity_refining_eq (uh : U)
+    (w : ∀ i, Fin 2 → H[2,C°[i]])
+    (hw : ∀ i j, stokesVelocityOfH2 C°[i] (w i) j = poissonRectangleRestrictH1 M i (uh j))
+    (K : M.triangulation.elems) (j : Fin 2) :
+    stokesVelocityOfH2 K°[K]
+      (fun j => navierStokesOwnerTriangleRestrict M K (w (M.owner K) j)) j =
+      navierStokesCellTest M.triangulation K (uh j) := by
+  apply ext_of_fn_ae_eq
+  have htest := (rectangleTest_ownerTriangle_ae M (uh j) K).symm
+  change fn (poissonRectangleRestrictH1 M (M.owner K) (uh j)) =ᵐ[μ[K°[K]]]
+    fn (navierStokesCellTest M.triangulation K (uh j)) at htest
+  rw [← hw (M.owner K) j, stokesVelocityOfH2_fn] at htest
+  rw [stokesVelocityOfH2_fn]
+  exact (fn_restrictL (poissonRectangleTriangle_le_owner M K) (w (M.owner K) j)).trans htest
+
+private theorem rectanglePressure_refining_eq (ph : P) (r : ∀ i, H[1,C°[i]])
+    (hr : ∀ i, weakDeriv (r i) 0 = poissonRectangleCellResidual M ph i)
+    (K : M.triangulation.elems) :
+    weakDeriv (navierStokesOwnerTriangleRestrict M K (r (M.owner K))) 0 =
+      navierStokesCellL2 M.triangulation K ph := by
+  apply Lp.ext
+  have htest := (rectangleL2_ownerTriangle_ae M ph K).symm
+  rw [← hr (M.owner K)] at htest
+  exact (fn_restrictL (poissonRectangleTriangle_le_owner M K) (r (M.owner K))).trans htest
+
+/-- The mixed weak momentum and continuity residuals equal their assembly
+on rectangular volumes and physical refinement subedges. -/
+theorem navierStokesRectangularLocalizedResidual_eq_weak [Fintype I]
+    (A : NavierStokesL4Embedding D) (hI : M.triangulation.InteriorEdgesSubset)
+    {ΓD : Set V} (hΓD : MeasurableSet ΓD) (ν : ℝ) (f : Fin 2 → P)
+    (gN : StokesBoundaryValues (M.triangulation.boundaryData.σ.restrict ΓN[ΓD]))
+    (uh v : U) (ph q : P) (w : ∀ i, Fin 2 → H[2,C°[i]]) (r : ∀ i, H[1,C°[i]])
+    (hw : ∀ i j, stokesVelocityOfH2 C°[i] (w i) j = poissonRectangleRestrictH1 M i (uh j))
+    (hr : ∀ i, weakDeriv (r i) 0 = poissonRectangleCellResidual M ph i)
+    (hv : stokesBoundaryTrace D (M.triangulation.traceFamily hI) ΓD v = 0) :
+    (navierStokesLoad D f +
+      stokesWeakLoad D (stokesBoundaryTrace D (M.triangulation.traceFamily hI) ΓN[ΓD]) gN) v -
+        ν * stokesVelocityForm D uh v - navierStokesConvection D A uh uh v +
+        stokesPressureForm D ph v + stokesPressureForm D q uh =
+      navierStokesRectangularLocalizedResidual M ν f ΓD gN w r v q := by
+  exact (navierStokesMixedLocalizedResidual_eq M.triangulation A hI ν f hΓD gN uh v ph q _ _
+    (rectangleVelocity_refining_eq M uh w hw) (rectanglePressure_refining_eq M ph r hr) hv).trans
+    (navierStokesRectangularLocalizedResidual_eq M hI ν f ΓD gN w r v q).symm
 
 /-- **Equation (8.63)** on fitted physical rectangles, with mixed Dirichlet
 and natural data. The volume terms use the original rectangles. Shared
@@ -394,20 +458,86 @@ theorem equation_8_63_rectangular [Fintype I]
       convectionDifference D A uh (u - uh) v =
         navierStokesRectangularLocalizedResidual M ν f ΓD gN w r v q := by
   rw [navierStokesRectangularLocalizedResidual_eq M hI]
-  refine equation_8_63_mixed M.triangulation A hI hΓD f gN hu uh ph _ _ ?_ ?_ v q hv
-  · intro K j
-    apply ext_of_fn_ae_eq
-    have htest := (rectangleTest_ownerTriangle_ae M (uh j) K).symm
-    change fn (poissonRectangleRestrictH1 M (M.owner K) (uh j)) =ᵐ[μ[K°[K]]]
-      fn (navierStokesCellTest M.triangulation K (uh j)) at htest
-    rw [← hw (M.owner K) j, stokesVelocityOfH2_fn] at htest
-    rw [stokesVelocityOfH2_fn]
-    exact (fn_restrictL (poissonRectangleTriangle_le_owner M K) (w (M.owner K) j)).trans htest
-  · intro K
-    apply Lp.ext
-    have htest := (rectangleL2_ownerTriangle_ae M ph K).symm
-    rw [← hr (M.owner K)] at htest
-    exact (fn_restrictL (poissonRectangleTriangle_le_owner M K) (r (M.owner K))).trans htest
+  exact equation_8_63_mixed M.triangulation A hI hΓD f gN hu uh ph _ _
+    (rectangleVelocity_refining_eq M uh w hw) (rectanglePressure_refining_eq M ph r hr) v q hv
+
+local notation "S" => I × Fin 4
+local notation "σs[" e "]" => poissonRectangleSideMeasure M e
+
+variable (R : PoissonRectangleSideRefinement M)
+
+private noncomputable def sideFlux (ν : ℝ) (ΓD : Set V)
+    (gN : StokesBoundaryValues (M.triangulation.boundaryMeasure.restrict ΓN[ΓD]))
+    (w : ∀ i, Fin 2 → H[2,C°[i]]) (p : ∀ i, H[1,C°[i]]) (j : Fin 2) (e : S) : V → ℝ :=
+  let t := (R.side e).val
+  M.triangulation.boundaryFluxResidual (ownerTriangleTraction M ν w p j) ΓD (gN j) t.1 t.2
+
+private theorem memLp_sideFlux (ν : ℝ) {ΓD : Set V} (hΓD : MeasurableSet ΓD)
+    (gN : StokesBoundaryValues (M.triangulation.boundaryMeasure.restrict ΓN[ΓD]))
+    (w : ∀ i, Fin 2 → H[2,C°[i]]) (p : ∀ i, H[1,C°[i]]) (j : Fin 2) (e : S) :
+    MemLp (sideFlux M R ν ΓD gN w p j e) 2 σs[e] := by
+  rw [← poissonRectangleSideMeasure_eq_triangleEdge M R e]
+  exact M.triangulation.memLp_boundaryFluxResidual (ownerTriangleTraction M ν w p j) hΓD
+    (gN j) (R.side e).val.1 (R.side e).val.2
+
+/-- The momentum flux residual in the physical arclength space on a whole rectangular side. -/
+def navierStokesRectangleSideResidual (ν : ℝ) {ΓD : Set V} (hΓD : MeasurableSet ΓD)
+    (gN : StokesBoundaryValues (M.triangulation.boundaryMeasure.restrict ΓN[ΓD]))
+    (w : ∀ i, Fin 2 → H[2,C°[i]]) (p : ∀ i, H[1,C°[i]]) (j : Fin 2) (e : S) :
+    Lp ℝ 2 σs[e] :=
+  (memLp_sideFlux M R ν hΓD gN w p j e).toLp (sideFlux M R ν ΓD gN w p j e)
+
+private theorem rectangleSidePairing_eq_subedge (ν : ℝ) {ΓD : Set V} (hΓD : MeasurableSet ΓD)
+    (gN : StokesBoundaryValues (M.triangulation.boundaryMeasure.restrict ΓN[ΓD]))
+    (w : ∀ i, Fin 2 → H[2,C°[i]]) (p : ∀ i, H[1,C°[i]]) (v : U) (e : S) :
+    (∑ j, ⟪navierStokesRectangleSideResidual M R ν hΓD gN w p j e,
+        poissonRectangleSideTraceL M R e (v j)⟫_ℝ) =
+      navierStokesRectangleSubedgePairing M ν ΓD gN w p v (R.side e).val := by
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [L2.inner_eq_integral_mul]
+  have hr := (memLp_sideFlux M R ν hΓD gN w p j e).coeFn_toLp
+  have ht := poissonRectangleSideTraceL_ae_eq M R e (v j)
+  refine (integral_congr_ae (hr.mul ht)).trans ?_
+  exact congrArg (fun μ : Measure V =>
+    ∫ x, sideFlux M R ν ΓD gN w p j e x * poissonRectangleSideTrace M R e (v j) x ∂μ)
+    (poissonRectangleSideMeasure_eq_triangleEdge M R e).symm
+
+/-- The mixed rectangular action expressed with residual values and test traces
+in the Hilbert spaces on the physical volumes and whole sides. -/
+theorem navierStokesRectangularLocalizedResidual_eq_sum_sides [Fintype I]
+    (ν : ℝ) (f : Fin 2 → P) {ΓD : Set V} (hΓD : MeasurableSet ΓD)
+    (gN : StokesBoundaryValues (M.triangulation.boundaryMeasure.restrict ΓN[ΓD]))
+    (w : ∀ i, Fin 2 → H[2,C°[i]]) (p : ∀ i, H[1,C°[i]]) (v : U) (q : P) :
+    navierStokesRectangularLocalizedResidual M ν f ΓD gN w p v q =
+      (∑ j, ∑ i, (⟪(navierStokesRectangleCellResiduals M ν f w p i).1 j,
+        weakDeriv (poissonRectangleRestrictH1 M i (v j)) 0⟫_ℝ -
+        ∑ a, ⟪navierStokesRectangleSideResidual M R ν hΓD gN w p j (i, a),
+          poissonRectangleSideTraceL M R (i, a) (v j)⟫_ℝ)) +
+      ∑ i, ⟪(navierStokesRectangleCellResiduals M ν f w p i).2,
+        poissonRectangleCellResidual M q i⟫_ℝ := by
+  classical
+  let g := navierStokesRectangleSubedgePairing M ν ΓD gN w p v
+  have hside : (∑ e ∈ Finset.univ.filter M.IsPhysicalIncidence, g e) =
+      ∑ e : S, g (R.side e).val := by
+    rw [← Finset.sum_subtype_eq_sum_filter, Finset.subtype_univ]
+    exact (Fintype.sum_equiv R.side (fun e => g (R.side e).val) (fun e => g e.val)
+      (fun _ => rfl)).symm
+  have hE :
+      (∑ e ∈ Finset.univ.filter M.IsPhysicalIncidence, g e) =
+        ∑ j, ∑ i, ∑ a, ⟪navierStokesRectangleSideResidual M R ν hΓD gN w p j (i, a),
+          poissonRectangleSideTraceL M R (i, a) (v j)⟫_ℝ := by
+    rw [hside]
+    simp_rw [g, ← rectangleSidePairing_eq_subedge M R ν hΓD gN w p v]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    exact Fintype.sum_prod_type' (fun i a => ⟪navierStokesRectangleSideResidual M R ν hΓD gN
+      w p j (i, a), poissonRectangleSideTraceL M R (i, a) (v j)⟫_ℝ)
+  simp only [navierStokesRectangularLocalizedResidual, Elliptic.load_apply_inner,
+    Finset.sum_sub_distrib]
+  rw [← Finset.sum_comm (s := (Finset.univ : Finset (Fin 2)))]
+  change _ + _ - (∑ e ∈ Finset.univ.filter M.IsPhysicalIncidence, g e) = _
+  rw [hE]
+  abel
 
 end
 end ElmanSilvesterWathen.Chapter08
