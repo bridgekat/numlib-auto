@@ -1,0 +1,22 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectPhysicalPressureExpansion'
+
+[[node]]
+id = 'stokesRectPhysicalPressureExpansion_range'
+
+[[node]]
+id = 'stokesRectPhysicalPressureExpansion_pairing'
+
+[[node]]
+id = 'stokesRectPhysicalPressureExpansion_mean'
+
+[[node]]
+id = 'stokesRectPhysicalPressureExpansion_pzeroProjection'
+
+[[node]]
+id = 'stokesRectanglePZeroProjection_mem_meanZero'
+
+[[node]]
+id = 'stokesRectPhysicalPressureExpansion_slopeNorm_sq_le'

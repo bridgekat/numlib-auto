@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangleQ2VelocitySpace'
+
+[[node]]
+id = 'stokesRectangleQ1VelocityTestSpace_le_q2'
+
+[[node]]
+id = 'stokesRectangle_patchEnergy_sum_le'
+
+[[node]]
+id = 'stokesRectangle_pressureMoments_sq_le'

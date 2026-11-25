@@ -1,0 +1,4 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectDiscontinuous_centerMoment_bound'

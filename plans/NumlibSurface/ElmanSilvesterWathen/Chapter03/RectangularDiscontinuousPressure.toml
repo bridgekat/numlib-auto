@@ -129,14 +129,13 @@ id = 'stokesRectCellwisePMinusOne_continuity_PZero'
 source = 'elman2014finite, §3.4.1, discontinuous affine and constant pairs'
 
 [[node]]
-id = 'stokesRectDiscontinuousMeshStability'
+id = 'stokesRectDiscontinuousMeshStability_generalRectangles'
 kind = 'theorem'
-source = 'elman2014finite, §3.4.1, (3.126)–(3.130)'
+source = 'elman2014finite, §§3.3.1 and 3.4.1, general rectangular grid stability'
 desc = '''
-The assembled Q₂ cell-center and shared-side midpoint tests control the slopes
-and pressure-mean jump on two rectangles. Their common kernel is exactly the
-two-cell constants. Combine the local quantitative controls with a uniformly
-bounded mesh-wide velocity lift for the remaining coarse pressure and prove the
-discrete inf–sup and pressure approximation estimates.
+Mesh-uniform inf–sup is proved for fitted rectangular grids with a four-cell
+macroelement partition and an interior velocity node on each macroelement
+interface. Establish the stated broader rectangular grid result without requiring
+that macroelement structure. The cell-average estimate (3.130) is independently proved.
 '''
-deps = ["stokesRectDiscontinuousAssembledPairKernel", "stokesRectPMinusOneDivergenceTranspose_kernel"]
+deps = ['stokesRectDiscontinuousMeshStability']
