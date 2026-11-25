@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "exists_stokesDivergenceTest_of_scaledNewton_isInvertible"
+source = "elman2014finite, Eq. (8.29), continuous pressure test from the mixed derivative"

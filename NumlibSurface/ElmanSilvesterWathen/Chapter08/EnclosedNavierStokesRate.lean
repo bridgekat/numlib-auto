@@ -30,16 +30,15 @@ local notation "Q" => stokesMeanZeroPressure Ω
 local notation "Pair" => StokesDiscretePair Ω
 
 set_option synthInstance.maxHeartbeats 220000 in
+-- Elaborate the finite-dimensional mixed trial spaces.
 set_option maxHeartbeats 11500000 in
 -- The fitted geometry, trace, and mixed-space data are dependent on the level.
-/-- **Proposition 8.8**, for enclosed homogeneous flow on a bounded
-planar Sobolev extension domain. On the fitted rectangular family, the
-geometric interior-node condition gives stability and mesh refinement
-gives density. The physical pressure includes the viscosity scaling. -/
-theorem proposition_8_8_enclosed
+/-- **Proposition 8.8** at a fixed viscosity. Compactness of the physical
+velocity embedding suffices for the enclosed ideally stabilized rate. -/
+theorem proposition_8_8_enclosed_of_compact
     {r : ℝ} (hr : 0 ≤ r) (hΩ : (Ω : Set V) ⊆ Metric.ball 0 r)
-    (hExtend : IsSobolevExtensionDomainAll 2 Ω)
     {B : BoundaryData Ω} (tr : B.TraceFamily) (E : NavierStokesL4Embedding Ω)
+    (hK : IsCompactOperator E.toL4)
     (ℓ : U →L[ℝ] ℝ) {ν : ℝ} (hν : 0 < ν)
     (u : Fin 2 → SobolevEuclidean 2 2 2 Ω) (p : SobolevEuclidean 2 1 2 Ω)
     (hp : weakDeriv p 0 ∈ Q)
@@ -112,13 +111,61 @@ theorem proposition_8_8_enclosed
   let : CompleteSpace X := (isClosed_stokesZeroBoundaryVelocity Ω).completeSpace_coe
   let : CompleteSpace Q := hclosedQ.completeSpace_coe
   have hS := stokesZeroBoundaryMixedForm_isInvertible hr hΩ hL hdiv
-  have hμ : volume (Ω : Set V) ≠ ⊤ := by
-    simpa only [Measure.restrict_apply_univ] using
-      (measure_lt_top (volume.restrict (Ω : Set V)) Set.univ).ne
-  have hK := E.isCompactOperator_two hExtend hμ
   exact navierStokesIdealGalerkin_firstOrder E
     (stokesZeroBoundaryVelocity_le_ker_trace Ω tr Set.univ) ℓ hν u hu p hp hexact hK hS hNewton
     M R A G hcard Xh hX hU hP hγ hB hρ ha hh f hf hcont hI
+
+set_option synthInstance.maxHeartbeats 220000 in
+-- Elaborate the finite-dimensional mixed trial spaces.
+set_option maxHeartbeats 11500000 in
+-- The fitted geometry, trace, and mixed-space data are dependent on the level.
+/-- **Proposition 8.8**, for enclosed homogeneous flow on a bounded
+planar Sobolev extension domain. On the fitted rectangular family, the
+geometric interior-node condition gives stability and mesh refinement
+gives density. The physical pressure includes the viscosity scaling. -/
+theorem proposition_8_8_enclosed
+    {r : ℝ} (hr : 0 ≤ r) (hΩ : (Ω : Set V) ⊆ Metric.ball 0 r)
+    (hExtend : IsSobolevExtensionDomainAll 2 Ω)
+    {B : BoundaryData Ω} (tr : B.TraceFamily) (E : NavierStokesL4Embedding Ω)
+    (ℓ : U →L[ℝ] ℝ) {ν : ℝ} (hν : 0 < ν)
+    (u : Fin 2 → SobolevEuclidean 2 2 2 Ω) (p : SobolevEuclidean 2 1 2 Ω)
+    (hp : weakDeriv p 0 ∈ Q)
+    (hexact : IsWeakNavierStokesForLoad Ω E (stokesBoundaryTrace Ω tr Set.univ) 0 ν ℓ
+      (stokesVelocityOfH2 Ω u) (weakDeriv p 0))
+    (hNewton : (scaledNavierStokesMixedJacobian Ω E X Q ν (stokesVelocityOfH2 Ω u)).IsInvertible)
+    {L : ℝ} (hL : 0 ≤ L)
+    (hdiv : ∀ q : Q, ∃ v : X,
+      ‖v‖ ≤ L * ‖q‖ ∧ ‖q‖ ^ 2 ≤ stokesPressureForm Ω (q : P) v)
+    {I J : ℕ → Type*} [∀ n, Fintype (I n)] [∀ n, Fintype (J n)]
+    [∀ n, LinearOrder (J n)] [∀ n, Nonempty (I n)]
+    (M : ∀ n, PoissonRectangleQ1Mesh Ω (I n)) (R : ∀ n, PoissonRectangleSideRefinement (M n))
+    (A : ∀ n, StokesRectangleMacroelementPartition (J := J n) (M n) (R n))
+    (G : ∀ n, StokesRectangleMacroelementGeometry (A n))
+    (conn : ∀ n, StokesRectangleMacroelementConnectivity (G n))
+    (refs : ∀ n (j : J n), StokesRectangleMacroelementReference
+      (id : Fin 4 → Fin 4) (fun a => a + 1) (A n) j)
+    {ρ : ℝ} (hρ : 1 ≤ ρ) (ha : ∀ n i, ((M n).cells i).aspect ≤ ρ)
+    (hh : ∀ n, (M n).meshSize ≤ 1)
+    (hmesh : Tendsto (fun n => (M n).meshSize) atTop (𝓝 0))
+    (Xh : ℕ → Submodule ℝ U) [∀ n, FiniteDimensional ℝ (Xh n)]
+    (hX : ∀ n, Xh n ≤ X)
+    (hmem : ∀ n (v : U),
+      (∀ a, v a ∈ (M n).q1TestSpace tr (poissonRectangleDirichletSides (M n) (R n))) → v ∈ Xh n)
+    (f : Fin 2 → V → ℝ)
+    (hf : ∀ a, fn (u a) =ᵐ[volume.restrict (Ω : Set V)] f a)
+    (hcont : ∀ a, ContinuousOn (f a) (closure (Ω : Set V)))
+    (hz : ∀ a, Set.EqOn (f a) 0 (frontier (Ω : Set V))) :
+    ∃ C > 0, ∀ᶠ n in atTop, ∃ y : Pair (Xh n) (stokesRectanglePZeroMeanZero (M n)),
+      IsIdeallyStabilizedNavierStokes Ω E (Xh n) (stokesRectanglePZeroMeanZero (M n)) (A n)
+        ν 0 ℓ y.fst (ν • y.snd) ∧
+      stokesVelocityGradientNorm (stokesVelocityOfH2 Ω u - y.fst.val) +
+        ‖weakDeriv p 0 - ν • (y.snd : P)‖ ≤ C * (M n).meshSize *
+          (Real.sqrt (∑ a : Fin 2, poissonHessianSq (u a)) + gradNorm p) := by
+  have hμ : volume (Ω : Set V) ≠ ⊤ := by
+    simpa only [Measure.restrict_apply_univ] using
+      (measure_lt_top (volume.restrict (Ω : Set V)) Set.univ).ne
+  exact proposition_8_8_enclosed_of_compact hr hΩ tr E (E.isCompactOperator_two hExtend hμ)
+    ℓ hν u p hp hexact hNewton hL hdiv M R A G conn refs hρ ha hh hmesh Xh hX hmem f hf hcont hz
 
 end
 end ElmanSilvesterWathen.Chapter08

@@ -1,0 +1,8 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "NavierStokesL4Embedding.isCompactOperator_of_rectanglePartition"
+
+[[node]]
+id = "proposition_8_8_enclosed_rectangular_q1p0"
+source = "elman2014finite, Proposition 8.8 and Eqs. (8.57)–(8.58), assembled enclosed rectangular Q₁–P₀"

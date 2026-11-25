@@ -3,3 +3,7 @@ namespace = "ElmanSilvesterWathen.Chapter08"
 [[node]]
 id = "proposition_8_8_enclosed"
 source = "elman2014finite, Proposition 8.8, (8.57) and (8.58) with homogeneous enclosed boundary and macroelement geometry"
+
+[[node]]
+id = "proposition_8_8_enclosed_of_compact"
+source = "elman2014finite, Proposition 8.8, rate for the compact physical convection embedding"
