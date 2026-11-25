@@ -1,0 +1,10 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+desc = "Boundary-preserving weak averaging and explicit residual reliability on regular fitted rectangular meshes."
+
+[[node]]
+id = "lemma_1_26"
+source = "elman2014finite, Lemma 1.26, (1.102)–(1.103)"
+
+[[node]]
+id = "remark_1_28"
+source = "elman2014finite, Remark 1.28, (1.108)"

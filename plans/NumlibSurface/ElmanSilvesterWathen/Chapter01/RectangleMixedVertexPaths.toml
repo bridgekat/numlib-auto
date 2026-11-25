@@ -1,0 +1,22 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+desc = "Whole-side vertex chains for mixed boundary data on fitted rectangular meshes."
+
+[[node]]
+id = "PoissonRectangleNoPinchedVertices"
+source = "elman2014finite, Lemma 1.26, local vertex geometry"
+
+[[node]]
+id = "poissonRectangle_vertex_sideChain_of_noPinch"
+source = "elman2014finite, Lemma 1.26, whole-side reachability"
+
+[[node]]
+id = "poissonRectangleAveragingSideChain_mixedDirichlet"
+source = "elman2014finite, Lemma 1.26, mixed Dirichlet vertex geometry"
+
+[[node]]
+id = "poissonRectangle_noPinchedVertices_of_locally_preconnected"
+source = "elman2014finite, Lemma 1.26, geometric criterion at boundary vertices"
+
+[[node]]
+id = "poissonRectangle_noPinchedVertices_of_convex"
+source = "elman2014finite, Lemma 1.26, convex fitted domains"

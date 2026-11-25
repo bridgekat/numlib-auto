@@ -72,6 +72,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleRecovery
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingWeakMeans
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularClement
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleClementReliability
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleMixedVertexPaths
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularMixedClement
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PressureVertexPatch
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingH1
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectanglePatchCorrections
@@ -490,7 +492,7 @@ GMRES bound for exact invertible block preconditioning.
 | §1.2 Weak formulation | `Chapter01.Section02` | Green’s identity and trace spaces |
 | §1.3 Galerkin finite elements | `Chapter01.Section03`, `Chapter01.QuadrilateralMeshGeometry`, `Chapter01.QuadrilateralNodalAssembly` | Assembly, simplex and tensor elements, fitted triangle traces, and conforming mapped quadrilaterals |
 | §1.4 Implementation | `Chapter01.Section04`, `Chapter01.QuadrilateralMappedShapes`, `Chapter01.NodalPoissonAssembly` | Element maps, weak mapped stiffness, assembly, and quadrature |
-| §1.5 Error theory | `Chapter01.Section05`, `Chapter01.RectangularTensorAssembly`, `Chapter01.PoissonRectangleRefinement`, `Chapter01.PoissonRectangleExtension`, `Chapter01.TriangularPolynomialError`, `Chapter01.ParallelogramError`, `Chapter01.ParallelogramShape`, `Chapter01.EstimatorDefinitions`, `Chapter01.ResidualLocalization`, `Chapter01.RectangleSideTraceBounds`, `Chapter01.RectangularPatchError`, `Chapter01.RectangularBubbleEstimator`, `Chapter01.RectangleResidualReliability`, `Chapter01.RectangleBubbleRecovery`, `Chapter01.RectangularClement`, `Chapter01.RectangleClementReliability` | Galerkin error, higher-order conforming approximation, localized residuals, and fitted rectangular bubble solves |
+| §1.5 Error theory | `Chapter01.Section05`, `Chapter01.RectangularTensorAssembly`, `Chapter01.PoissonRectangleRefinement`, `Chapter01.PoissonRectangleExtension`, `Chapter01.TriangularPolynomialError`, `Chapter01.ParallelogramError`, `Chapter01.ParallelogramShape`, `Chapter01.EstimatorDefinitions`, `Chapter01.ResidualLocalization`, `Chapter01.RectangleSideTraceBounds`, `Chapter01.RectangularPatchError`, `Chapter01.RectangularBubbleEstimator`, `Chapter01.RectangleResidualReliability`, `Chapter01.RectangleBubbleRecovery`, `Chapter01.RectangularClement`, `Chapter01.RectangleClementReliability`, `Chapter01.RectangularMixedClement` | Galerkin error, higher-order conforming approximation, localized residuals, and fitted rectangular bubble solves |
 | §1.6 Matrix properties | `Chapter01.Section06`, `Chapter01.PlanarStiffness`, `Chapter01.PlanarPolynomialMass`, `Chapter01.PlanarPolynomialStiffness`, `Chapter01.MappedQuadrilateralStiffness` | Mass, stiffness, and diagonal scaling |
 | §2.1 The conjugate gradient method | `Chapter02.Section01`, `Chapter02.ConjugateGradientMinimax`, `Chapter02.CGIterationBudget`, `Chapter02.PoissonTotalError`, `Chapter02.KrylovCorrection` | CG convergence, mesh-scaled stopping, total gradient error, and exact Krylov correction |
 | §2.2 Preconditioning | `Chapter02.Section02`, `Chapter02.ModifiedCholesky`, `Chapter02.PoissonSubdomain` | PCG, splittings, incomplete Cholesky, and subdomain solves |
@@ -570,6 +572,10 @@ GMRES bound for exact invertible block preconditioning.
 * **Equations (1.93)–(1.94)** (correction). In the subtractive residual convention,
   the natural boundary residual is the outward trial flux minus the prescribed flux.
   The fitted rectangular localization uses matching full sides in a triangular refinement.
+* **Lemma 1.26** (reading). On fitted mixed meshes, side-connected incident
+  cells supply the averaging chains at each vertex. A locally preconnected
+  domain intersection at each boundary vertex suffices. The full Dirichlet
+  case also admits the separate whole-side construction at pinched vertices.
 * **Theorem 1.33** (reading). The mixed problem has a fixed positive-measure essential part
   and compact Sobolev inclusion. Fitted free nodes remain after deleting those on the
   prescribed whole essential edges.
