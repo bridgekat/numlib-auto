@@ -207,6 +207,14 @@ id = 'poissonRectangle_tensorInterpolation_gradient_le'
 source = 'elman2014finite, Theorem 1.21, local interpolation estimate'
 
 [[node]]
+id = 'poissonRectangle_tensorInterpolation_gradient_le_of_order'
+source = 'Extension of elman2014finite, §1.5.1, rectangular interpolation with available order j ≤ k'
+
+[[node]]
+id = 'poissonTensorInterpolation_gradNorm_le_of_order'
+source = 'Extension of elman2014finite, Theorem 1.21, assembled interpolation with available order j ≤ k'
+
+[[node]]
 id = 'theorem_1_21_rectangular'
 source = 'elman2014finite, Theorem 1.21, (1.81), rectangular branch'
 

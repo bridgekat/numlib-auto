@@ -129,6 +129,10 @@ id = 'PoissonRectangleQ1Mesh.agreeOnSideNodes_of_trace'
 source = 'elman2014finite, Theorem 1.21, continuous boundary data agree at all selected nodes'
 
 [[node]]
+id = 'poissonQmInterpolation_gradNorm_le_of_H2'
+source = 'elman2014finite, §1.5.1, first-order assembled tensor approximation from H² data for (1.86)'
+
+[[node]]
 id = 'poissonQmConformingAssembly'
 source = 'elman2014finite, Theorem 1.21, conforming fitted rectangular Galerkin energy estimate (1.81)'
 

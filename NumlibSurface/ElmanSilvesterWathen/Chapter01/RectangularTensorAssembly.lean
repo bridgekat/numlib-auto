@@ -527,6 +527,32 @@ theorem agreeOnSideNodes_of_trace (hI : M.triangulation.InteriorEdgesSubset)
 
 end PoissonRectangleQ1Mesh
 
+/-- For a fixed conforming tensor nodal grid of any positive degree, the assembled
+interpolant of an $H^2$ function with a continuous representative on the closed domain has
+first-order gradient error. The constant depends only on the fixed reference grid. -/
+theorem poissonQmInterpolation_gradNorm_le_of_H2 (hk : 1 ≤ k)
+    (G : PoissonRectangleNodalGrid k) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {D : Opens Plane} {I : Type*} [Fintype I] [Nonempty I]
+      (M : PoissonRectangleQ1Mesh D I) (u : SobolevEuclidean 2 2 2 D) (v : Plane → ℝ),
+      fn u =ᵐ[volume.restrict (D : Set Plane)] v → ContinuousOn v (closure (D : Set Plane)) →
+      ∀ β : ℝ, 0 ≤ β → (∀ i, (M.cells i).aspect ≤ β) →
+      gradNorm (poissonH2ToH1 u - M.tensorInterp G v) ≤
+        C * β * M.meshSize * Real.sqrt (poissonHessianSq u) := by
+  obtain ⟨C, hC, hrate⟩ := poissonTensorInterpolation_gradNorm_le_of_order
+    (j := 1) le_rfl hk G.axis G.injective G.mem_interval
+  refine ⟨C / 2, by positivity, ?_⟩
+  intro D I _ _ M u v hu hv β hβ hasp
+  have hsize : 0 ≤ M.meshSize := by
+    obtain ⟨i⟩ := (inferInstance : Nonempty I)
+    exact ((M.cells i).width_pos.le.trans (le_max_left _ _)).trans (M.size_le_meshSize i)
+  have h := hrate M.toPoissonRectanglePartition u v hu hv (M.tensorInterp G v)
+    (M.fn_tensorInterp_on_cell G v) β M.meshSize hβ hsize hasp M.size_le_meshSize
+  change gradNorm (poissonH2ToH1 u - M.tensorInterp G v) ≤
+    C * β * (M.meshSize / 2) ^ 1 * Real.sqrt (poissonHessianSq u) at h
+  convert h using 1
+  rw [pow_one]
+  ring
+
 /-- **Theorem 1.21** of [elman2014finite] for the assembled positive-degree Qₖ
 space on a fitted rectangular grid. The prescribed continuous Dirichlet data
 give the actual nodal lift on selected sides. The geometry and trace identify
