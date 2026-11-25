@@ -55,7 +55,9 @@ private theorem exists_open_inter_edgeHalfPlane_subset_triangle
     exact mem_closedTriangle.mpr
       ⟨w y 0, w y 1, hy.1.le, nonneg_of_mul_nonneg_left hside hs, hy.2.le, hdecomp y⟩
 
-private theorem openSegment_subset_interior_closedTriangle_union {A B C C' : V}
+/-- The shared open edge of two nondegenerate triangles on opposite sides
+of its line lies in the interior of their closed union. -/
+theorem openSegment_subset_interior_closedTriangle_union {A B C C' : V}
     (h : LinearIndependent ℝ ![B - A, C - A]) (h' : LinearIndependent ℝ ![B - A, C' - A])
     (hopp : ⟪perp (B - A), C - A⟫_ℝ * ⟪perp (B - A), C' - A⟫_ℝ < 0) :
     openSegment ℝ A B ⊆ interior (closedTriangle A B C ∪ closedTriangle A B C') := by

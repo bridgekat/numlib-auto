@@ -1,0 +1,10 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'exists_bilinearCell_q1NodalL'
+
+[[node]]
+id = 'poissonBilinearQ1_interpolation_gradient_le_of_h2'
+
+[[node]]
+id = 'poissonBilinearQ1Interpolation_gradNorm_le_of_cellDensity'

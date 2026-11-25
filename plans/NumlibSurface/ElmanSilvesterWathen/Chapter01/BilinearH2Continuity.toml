@@ -1,0 +1,32 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.IsSharedSide'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.IsSharedSide.segment_eq'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.SharedOpenSidesInDomain'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.VertexSideAdjacent'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.ConnectedVertexStars'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.sharedOpenSidesInDomain_of_interior_closure'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.eqOn_sharedSide_of_cellRepresentatives'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.eqOn_inter_of_cellRepresentatives'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.h2_exists_continuous_representative'
+
+[[node]]
+id = 'remark_1_20_bilinear_mixed_of_connectedVertexStars'
+source = 'elman2014finite, Remark 1.20, isoparametric branch'

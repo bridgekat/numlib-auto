@@ -27,6 +27,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearGalerkinError
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearGeometricScaling
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearDistortion
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearLocalDensity
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearWeakInterpolation
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearH2Continuity
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearVertexStars
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.NodalPoissonAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangularPolynomialError
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickInterpolation
@@ -519,7 +522,7 @@ GMRES bound for exact invertible block preconditioning.
 | §1.4 Implementation | `Chapter01.Section04`, `Chapter01.QuadrilateralMappedShapes`, `Chapter01.NodalPoissonAssembly` | Element maps, weak mapped stiffness, assembly, and quadrature |
 | §1.5 Error theory | `Chapter01.Section05`, `Chapter01.RectangularTensorAssembly`, `Chapter01.RectangleH2Continuity`, `Chapter01.PoissonRectangleRefinement`, `Chapter01.PoissonRectangleExtension`, `Chapter01.TriangularPolynomialError`, `Chapter01.ParallelogramError`, `Chapter01.ParallelogramShape`, `Chapter01.MixedParallelogramError`, `Chapter01.BilinearGalerkinError`, `Chapter01.EstimatorDefinitions`, `Chapter01.ResidualLocalization`, `Chapter01.RectangleSideTraceBounds`, `Chapter01.RectangularPatchError`, `Chapter01.RectangularBubbleEstimator`, `Chapter01.RectangleResidualReliability`, `Chapter01.RectangleBubbleRecovery`, `Chapter01.RectangularClement`, `Chapter01.RectangleClementReliability`, `Chapter01.RectangularMixedClement`, `Chapter01.RectangleBubbleReliability` | Galerkin error, higher-order conforming approximation, localized residuals, and fitted rectangular bubble solves |
 | §1.5 Fitted rectangular domains | `Chapter01.RectangleLipschitzGeometry`, `Chapter01.RectangleFittedSobolevExtension` | Local Lipschitz charts and bounded $H^2$ extension |
-| Remark 1.20 | `Chapter01.BilinearGeometricScaling`, `Chapter01.BilinearDistortion`, `Chapter01.BilinearLocalDensity` | Small-distortion chart bounds and local weak $H^2$ approximation |
+| Remark 1.20 | `Chapter01.BilinearGeometricScaling`, `Chapter01.BilinearDistortion`, `Chapter01.BilinearLocalDensity`, `Chapter01.BilinearH2Continuity` | Small-distortion chart bounds and local weak $H^2$ approximation |
 | §1.5.1 Corner rate | `Chapter01.CornerGalerkinRate`, `Chapter01.CornerDirichletRate`, `Chapter01.CornerFractionalRegularity` | Full Dirichlet triangular and rectangular convergence and fractional regularity on the L-shaped domain |
 | §1.6 Matrix properties | `Chapter01.Section06`, `Chapter01.PlanarStiffness`, `Chapter01.PlanarPolynomialMass`, `Chapter01.PlanarPolynomialStiffness`, `Chapter01.MappedQuadrilateralStiffness` | Mass, stiffness, and diagonal scaling |
 | §2.1 The conjugate gradient method | `Chapter02.Section01`, `Chapter02.ConjugateGradientMinimax`, `Chapter02.CGIterationBudget`, `Chapter02.PoissonTotalError`, `Chapter02.KrylovCorrection` | CG convergence, mesh-scaled stopping, total gradient error, and exact Krylov correction |

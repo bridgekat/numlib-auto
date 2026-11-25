@@ -1,0 +1,4 @@
+namespace = 'ElmanSilvesterWathen.Chapter01.PoissonConvexQuadrilateralMesh'
+
+[[node]]
+id = 'connectedVertexStars_of_local_preconnected'

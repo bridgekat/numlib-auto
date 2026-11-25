@@ -11,3 +11,7 @@ source = 'Regular-open triangulation, frontier including vertices is the union o
 [[node]]
 id = 'frontierSubsetEdges_of_regularOpen'
 source = 'Regular-open triangulation, boundary edge cover for Sobolev traces'
+
+[[node]]
+id = "openSegment_subset_interior_closedTriangle_union"
+source = "elman2014finite, Remark 1.20, shared physical cell sides"

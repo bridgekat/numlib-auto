@@ -1,0 +1,7 @@
+namespace = 'EuclideanSpace'
+
+[[node]]
+id = 'openSegment_subset_interior_union_closedTriangles'
+
+[[node]]
+id = 'eqOn_segment_of_memSobolev_of_two_triangles'
