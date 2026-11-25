@@ -11,3 +11,7 @@ source = "elman2014finite, Theorem 3.11, smooth representatives of coarse flux t
 [[node]]
 id = "poissonRectangleAveragingInterpolant_gradNorm_le"
 source = "elman2014finite, Theorem 3.11, stability of the averaging interpolant"
+
+[[node]]
+id = 'poissonRectangle_restrict_q1_gradNorm_eq_of_centered'
+source = 'elman2014finite, Lemma 1.26, subtracting the cell mean in the local interpolant estimate'

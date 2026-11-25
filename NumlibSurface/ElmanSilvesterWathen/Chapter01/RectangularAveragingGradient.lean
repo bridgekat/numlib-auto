@@ -111,11 +111,12 @@ private theorem q1_interpolate_contDiff (T : PoissonRectangle) (g : V → ℝ) :
   unfold Chapter06.rectangularQ1
   fun_prop
 
-private theorem q1_restrict_gradNorm_eq_of_centered {Ω : Opens V} {I : Type*}
+/-- Subtracting a cell constant from the local interpolant preserves its weak gradient norm. -/
+theorem poissonRectangle_restrict_q1_gradNorm_eq_of_centered {Ω : Opens V} {I : Type*}
     (M : PoissonRectangleQ1Mesh Ω I) (i : I) (g : V → ℝ) (c : ℝ)
     (e : H[(M.cells i).cell]) (he : fn e =ᵐ[volume.restrict ((M.cells i).cell : Set V)]
       (fun x => (M.cells i).interpolate g x - c)) :
-    gradNorm (restrictQ1H1 (M.cell_le i) (M.q1Interp g)) = gradNorm e := by
+    gradNorm (poissonRectangleRestrictH1 M i (M.q1Interp g)) = gradNorm e := by
   let T := (M.cells i).cell
   let w := restrictQ1H1 (M.cell_le i) (M.q1Interp g)
   let v := (M.cells i).interpolate g
@@ -166,7 +167,9 @@ theorem poissonRectangleAveragingInterpolant_gradNorm_le
     obtain ⟨e, he, hle⟩ := exists_poissonRectangle_interpolate_sub_const_gradNorm_le (M.cells i) v
       (poissonRectangleCellMean (M.cells i) f) hE
       (fun a => poissonRectangleAveragingData_nodal_patch_bound M R hf hzero ha G hG i a)
-    rw [q1_restrict_gradNorm_eq_of_centered M i v _ e he]
+    change gradNorm (poissonRectangleRestrictH1 M i (M.q1Interp v)) ≤
+      28 * ρ * Real.sqrt (J i)
+    rw [poissonRectangle_restrict_q1_gradNorm_eq_of_centered M i v _ e he]
     have hq : Real.sqrt ((2 / 3) * (M.cells i).aspect) ≤ Real.sqrt ρ := by
       apply Real.sqrt_le_sqrt
       have h := (zero_le_one.trans (M.cells i).one_le_aspect)
