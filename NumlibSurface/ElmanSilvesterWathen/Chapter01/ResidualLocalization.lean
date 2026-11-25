@@ -358,8 +358,11 @@ def poissonRectangleSideMeasure (e : RectSide) : Measure V :=
   edgeMeasure ((M.cells e.1).vertex (PoissonRectangle.edgeStart e.2))
     ((M.cells e.1).vertex (PoissonRectangle.edgeEnd e.2))
 
-private theorem sideMeasure_eq (e : RectSide) :
-    λ△[liftedSide M R e] = poissonRectangleSideMeasure M e := by
+/-- The physical side measure is the arclength of its triangle incidence. -/
+theorem poissonRectangleSideMeasure_eq_triangleEdge (e : RectSide) :
+    let s := (R.side e).val
+    edgeMeasure (s.1.val s.2) (s.1.val (s.2 + 1)) = poissonRectangleSideMeasure M e := by
+  change λ△[liftedSide M R e] = poissonRectangleSideMeasure M e
   rcases R.endpoints e with ⟨hP, hQ⟩ | ⟨hP, hQ⟩
   · unfold cellEdgeMeasure poissonRectangleSideMeasure
     rw [hP, hQ]
@@ -399,14 +402,16 @@ theorem poissonRectangleSideTrace_partner_ae_eq (hI : M.triangulation.InteriorEd
     (e : RectSide) (he : ¬ poissonRectangleIsBoundarySide M R e) (v : H₁[Ω]) :
     poissonRectangleSideTrace M R e v =ᵐ[poissonRectangleSideMeasure M e]
       poissonRectangleSideTrace M R (poissonRectanglePartner M R e he) v := by
-  rw [← sideMeasure_eq M R e]
+  rw [← poissonRectangleSideMeasure_eq_triangleEdge M R e]
   let trace (s : TriSide) : V → ℝ := M.triangulation.elemTraceL 2 p₂ s.1 v
   change trace (liftedSide M R e) =ᵐ[λ△[liftedSide M R e]]
     trace (liftedSide M R (poissonRectanglePartner M R e he))
   rw [liftedSide_partner M R e he]
   exact M.triangulation.traceL_partner_ae_eq hI p₂ (M.triangulation.isPartner_partner _ _ he) v
 
-private theorem triangle_le_owner (t : M.triangulation.elems) : M.triangulation.Kopens t ≤ C°[M.owner t] := by
+/-- The open triangle of a rectangular refinement lies inside its owner rectangle. -/
+theorem poissonRectangleTriangle_le_owner (t : M.triangulation.elems) :
+    M.triangulation.Kopens t ≤ (M.cells (M.owner t)).cell := by
   let T := M.cells (M.owner t)
   let A : Set V := T.cell
   have hA : IsOpen A := T.cell.isOpen
@@ -492,7 +497,7 @@ private theorem triangleQ1H2_fn (uh : M.q1Space) (t : M.triangulation.elems) :
 private theorem triangleQ1H2_lower (uh : M.q1Space) (t : M.triangulation.elems) :
     transportLowerOrder (triangleQ1H2 M uh t) = triangulationRestrictH1 τ t (uh : H₁[Ω]) := by
   apply ext_of_fn_ae_eq
-  have h := ae_restrict_of_ae_restrict_of_subset (triangle_le_owner M t)
+  have h := ae_restrict_of_ae_restrict_of_subset (poissonRectangleTriangle_le_owner M t)
     (poissonQ1CellPolynomial_ae_eq M uh (M.owner t))
   exact (triangleQ1H2_fn M uh t).trans
     ((fn_restrictL (M.triangulation.Kopens_le t) (uh : H₁[Ω])).trans h).symm
@@ -591,13 +596,13 @@ private theorem union_owner_ae_eq (i : I) :
   constructor
   · intro h
     obtain ⟨t, ht⟩ := Set.mem_iUnion.mp h
-    have hcell : x ∈ (C°[M.owner t.val] : Set V) := triangle_le_owner M t.val ht
+    have hcell : x ∈ (C°[M.owner t.val] : Set V) := poissonRectangleTriangle_le_owner M t.val ht
     rwa [t.property] at hcell
   · intro h
     have hΩ : x ∈ (Ω : Set V) := M.cell_le i h
     have hU : x ∈ ⋃ t : M.triangulation.elems, M.triangulation.K t := hx.mpr hΩ
     obtain ⟨t, ht⟩ := Set.mem_iUnion.mp hU
-    have ho := triangle_le_owner M t ht
+    have ho := poissonRectangleTriangle_le_owner M t ht
     have he : M.owner t = i := by
       by_contra hn
       exact Set.disjoint_left.mp (M.pairwise_disjoint hn) ho h
@@ -758,7 +763,7 @@ private theorem rectangle_edge_sum (ΓD : Set V) (f : L²[Ω])
   change _ = ∑ e, g e
   rw [sum_over_physical_sides M R g]
   · refine Finset.sum_congr rfl fun e _ => ?_
-    rw [← sideMeasure_eq M R e]
+    rw [← poissonRectangleSideMeasure_eq_triangleEdge M R e]
     exact integral_congr_ae ((liftedSide_edgeResidual_ae M R ΓD f gN uh e).symm.mul
       Filter.EventuallyEq.rfl)
   · intro e he
@@ -959,7 +964,7 @@ theorem poissonRectangleCellGreen (hI : M.triangulation.InteriorEdgesSubset)
   simp only [triangleQ1_cellGreen]
   rw [sum_owner_flux_eq_sum_sides M R hI uh v i]
   refine Finset.sum_congr rfl fun a _ => ?_
-  rw [← sideMeasure_eq M R (i, a)]
+  rw [← poissonRectangleSideMeasure_eq_triangleEdge M R (i, a)]
   exact integral_congr_ae ((liftedSide_flux_ae M R uh (i, a)).mul Filter.EventuallyEq.rfl)
 
 /-- **Equation (1.93)** of [elman2014finite] with the energy error pairing

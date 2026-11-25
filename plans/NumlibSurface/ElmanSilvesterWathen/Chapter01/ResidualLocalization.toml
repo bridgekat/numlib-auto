@@ -134,3 +134,11 @@ kind = 'theorem'
 source = 'elman2014finite, §1.5.2, (1.89)–(1.93), arbitrary fitted rectangular meshes'
 desc = 'Extend localization to the fitted Q₁ carrier with a refinement that can subdivide physical sides. Construct or aggregate side traces with physical arclength, match the two traces on each subdivided interior side, and account for every incidence exactly once. A construction of the whole-side refinement from a face-to-face grid would also remove the extra certificate in that case.'
 deps = ["poissonRectangularResidualLocalization"]
+
+[[node]]
+id = 'poissonRectangleSideMeasure_eq_triangleEdge'
+source = 'elman2014finite, §1.5.2, arclength of the refinement incidence'
+
+[[node]]
+id = 'poissonRectangleTriangle_le_owner'
+source = 'elman2014finite, §1.5.2, an open triangle lies in its original rectangle'

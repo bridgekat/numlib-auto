@@ -240,7 +240,8 @@ open EuclideanSpace
 
 local notation "V" => FlowSpace 2
 
-private theorem plane_integral_prod {a b c d : ℝ} (f : V → ℝ) :
+/-- Integrate over a physical rectangle using its Cartesian coordinates. -/
+theorem euclideanRectangle_integral_prod {a b c d : ℝ} (f : V → ℝ) :
     (∫ p in (EuclideanSpace.rect a b c d : Set V), f p) =
       ∫ p in Ioo a b ×ˢ Ioo c d, f (WithLp.toLp 2 ![p.1, p.2]) := by
   let E := planeMeasurableEquiv
@@ -302,14 +303,15 @@ theorem euclideanRectangle_horizontalSide_mean_le {a b c d e : ℝ}
     exact (hg.comp ht).clm_apply continuous_const
   have hd (x y : ℝ) : HasDerivAt (fun t => F (x, t)) (D (x,y)) y :=
     (hf.differentiable (by decide) _).hasFDerivAt.comp_hasDerivAt y (hasDerivAt_toLp_snd x y)
-  rw [integral_horizontalEdge_eq hab hf.continuous, plane_integral_prod f,
-    plane_integral_prod (fun p => (fderiv ℝ f p (EuclideanSpace.single 1 1)) ^ 2)]
+  rw [integral_horizontalEdge_eq hab hf.continuous, euclideanRectangle_integral_prod f,
+    euclideanRectangle_integral_prod (fun p => (fderiv ℝ f p (EuclideanSpace.single 1 1)) ^ 2)]
   exact rectangle_side_mean_sub_volume_mean_le hab hcd he hF hD hd
 
-private theorem plane_integral_prod_swap {a b c d : ℝ} (f : V → ℝ) :
+/-- Integrate over a physical rectangle with the Cartesian coordinates exchanged. -/
+theorem euclideanRectangle_integral_prod_swap {a b c d : ℝ} (f : V → ℝ) :
     (∫ p in (EuclideanSpace.rect a b c d : Set V), f p) =
       ∫ p in Ioo c d ×ˢ Ioo a b, f (WithLp.toLp 2 ![p.2, p.1]) := by
-  rw [plane_integral_prod]
+  rw [euclideanRectangle_integral_prod]
   exact (setIntegral_prod_swap (μ := (volume : Measure ℝ)) (ν := (volume : Measure ℝ))
     (Ioo a b) (Ioo c d) (fun p => f (WithLp.toLp 2 ![p.1, p.2]))).symm
 
@@ -358,8 +360,9 @@ theorem euclideanRectangle_verticalSide_mean_le {a b c d e : ℝ}
     exact (hg.comp ht).clm_apply continuous_const
   have hd (y x : ℝ) : HasDerivAt (fun t => F (y, t)) (D (y, x)) x :=
     (hf.differentiable (by decide) _).hasFDerivAt.comp_hasDerivAt x (hasDerivAt_toLp_fst x y)
-  rw [integral_verticalEdge_eq hcd hf.continuous, plane_integral_prod_swap f,
-    plane_integral_prod_swap (fun p => (fderiv ℝ f p (EuclideanSpace.single 0 1)) ^ 2)]
+  rw [integral_verticalEdge_eq hcd hf.continuous, euclideanRectangle_integral_prod_swap f,
+    euclideanRectangle_integral_prod_swap
+      (fun p => (fderiv ℝ f p (EuclideanSpace.single 0 1)) ^ 2)]
   simpa only [mul_comm (d - c) (b - a)] using rectangle_side_mean_sub_volume_mean_le hcd hab he hF hD hd
 
 private theorem normal_width_div_sqrt_area {l w : ℝ} (hl : 0 < l) (hw : 0 < w) :
@@ -369,7 +372,8 @@ private theorem normal_width_div_sqrt_area {l w : ℝ} (hl : 0 < l) (hw : 0 < w)
   field_simp [(Real.sqrt_pos.2 hl).ne', (Real.sqrt_pos.2 hw).ne']
   nlinarith only [h]
 
-private theorem rectangle_vertex_coordinate (T : PoissonRectangle) (i : Fin 4) (k : Fin 2) :
+/-- The Cartesian coordinate of a physical rectangle vertex. -/
+theorem PoissonRectangle.vertex_coordinate (T : PoissonRectangle) (i : Fin 4) (k : Fin 2) :
     T.vertex i k = (![T.width / 2, T.height / 2] : Fin 2 → ℝ) k *
       q1Axis (quadrilateralVertexIndex i k) + T.center k := by
   change (T.linearPart (poissonReferenceTensorNode q1Axis (quadrilateralVertexIndex i)) +
@@ -440,7 +444,8 @@ theorem poissonRectangle_sideMean_sub_cellMean_le (T : PoissonRectangle) (s : Fi
         WithLp.toLp 2 ![b, d], WithLp.toLp 2 ![a, d]] : Fin 4 → V) s := by
     ext i
     fin_cases s <;> fin_cases i <;>
-      norm_num [rectangle_vertex_coordinate, quadrilateralVertexIndex, q1Axis, a, b, c, d] <;> ring
+      norm_num [PoissonRectangle.vertex_coordinate, quadrilateralVertexIndex,
+        q1Axis, a, b, c, d] <;> ring
   dsimp only
   rw [hnode (PoissonRectangle.edgeStart s), hnode (PoissonRectangle.edgeEnd s)]
   fin_cases s
@@ -555,7 +560,7 @@ theorem euclideanRectangle_integral_horizontalDerivative {a b c d : ℝ}
     have hl : Continuous (fun p : ℝ × ℝ => (WithLp.toLp 2 ![p.2, p.1] : V)) := by fun_prop
     exact hD.comp hl
   change (∫ p in (EuclideanSpace.rect a b c d : Set V), D p) = _
-  rw [plane_integral_prod_swap D, rectangle_integral_iterated _ h,
+  rw [euclideanRectangle_integral_prod_swap D, rectangle_integral_iterated _ h,
     integral_verticalEdge_eq hcd hf.continuous, integral_verticalEdge_eq hcd hf.continuous]
   have hInt (x : ℝ) : IntegrableOn (fun y => f (WithLp.toLp 2 ![x, y])) (Ioo c d) :=
     ((hf.continuous.comp (continuous_toLp₂ continuous_const continuous_id)).continuousOn.integrableOn_compact
@@ -588,7 +593,8 @@ theorem poissonRectangle_integral_partial_eq_side_flux (T : PoissonRectangle) (i
         WithLp.toLp 2 ![b, d], WithLp.toLp 2 ![a, d]] : Fin 4 → V) s := by
     ext j
     fin_cases s <;> fin_cases j <;>
-      norm_num [rectangle_vertex_coordinate, quadrilateralVertexIndex, q1Axis, a, b, c, d] <;> ring
+      norm_num [PoissonRectangle.vertex_coordinate, quadrilateralVertexIndex,
+        q1Axis, a, b, c, d] <;> ring
   dsimp only
   rw [hnode (PoissonRectangle.edgeStart (![1, 2] i)),
     hnode (PoissonRectangle.edgeEnd (![1, 2] i)),

@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'rectangle_side_square_integral_le'
+source = 'elman2014finite, (1.103), Cartesian normal-width trace estimate'
+
+[[node]]
+id = 'euclideanRectangle_horizontalSide_square_le'
+source = 'elman2014finite, (1.103), horizontal arclength trace inequality'
+
+[[node]]
+id = 'euclideanRectangle_verticalSide_square_le'
+source = 'elman2014finite, (1.103), vertical arclength trace inequality'
+
+[[node]]
+id = 'poissonRectangle_side_square_le'
+source = 'elman2014finite, (1.103), smooth physical side inequality'
+
+[[node]]
+id = 'poissonRectangleSideTraceL'
+source = 'elman2014finite, (1.103), weak physical side trace'
+
+[[node]]
+id = 'poissonRectangleSideTraceL_ae_eq'
+source = 'elman2014finite, §1.5.2, agreement with the residual trace'
+
+[[node]]
+id = 'poissonRectangleSideTraceL_sq_le'
+source = 'elman2014finite, (1.103), weak side trace bound with local normal-width scaling'

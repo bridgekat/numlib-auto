@@ -456,6 +456,7 @@ def diagonalIndex (hF : P.FaceToFace) : (I × Bool) ≃ (P.diagonalTriangulation
   obtain ⟨p, _, hp⟩ := Finset.mem_map.mp t.property
   exact ⟨p, Subtype.ext hp⟩
 
+/-- The triangle index uses the physical vertices of its diagonal half. -/
 @[simp] theorem diagonalIndex_val (hF : P.FaceToFace) (p : I × Bool) :
     (P.diagonalIndex hF p).val = (P.cells p.1).diagonalTriangle p.2 := rfl
 
@@ -478,6 +479,7 @@ def diagonalMesh (hF : P.FaceToFace) : PoissonRectangleQ1Mesh D I where
       congrArg Prod.fst ((P.diagonalIndex hF).symm_apply_apply _), hb⟩
   meet := hF
 
+/-- Each diagonal half belongs to its original rectangle. -/
 @[simp] theorem diagonalMesh_owner (hF : P.FaceToFace) (p : I × Bool) :
     (P.diagonalMesh hF).owner (P.diagonalIndex hF p) = p.1 := by
   exact congrArg Prod.fst ((P.diagonalIndex hF).symm_apply_apply p)
