@@ -1,0 +1,69 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesReferenceFaceCentroid'
+source = 'elman2014finite, §3.3.3–§3.3.4, reference face centroid'
+
+[[node]]
+id = 'stokesSimplexFaceBubble'
+source = 'elman2014finite, §3.3.3–§3.3.4, face and interior bubble polynomials'
+
+[[node]]
+id = 'stokesSimplexFaceBubble_centroid'
+source = 'elman2014finite, §3.3.3–§3.3.4, bubble normalization'
+
+[[node]]
+id = 'stokesSimplexFaceBubble_zero_on_face'
+source = 'elman2014finite, §3.3.3–§3.3.4, bubble traces'
+
+[[node]]
+id = 'stokesSimplexFaceBubble_degree'
+source = 'elman2014finite, §3.3.3–§3.3.4, polynomial degree bound'
+
+[[node]]
+id = 'stokesReferenceFaceCentroid_mem'
+source = 'elman2014finite, §3.3.3–§3.3.4, barycentric reference faces'
+
+[[node]]
+id = 'stokesSimplexFaceBubble_degree_eq'
+source = 'elman2014finite, §3.3.3–§3.3.4, cubic face and quartic interior degrees'
+
+[[node]]
+id = 'stokesSimplexFaceBubble_zero_at_p2Node'
+source = 'elman2014finite, §3.3.3–§3.3.4, separation from standard velocity nodes'
+
+[[node]]
+id = 'stokesSimplexFaceBubble_not_mem_p2'
+source = 'elman2014finite, §3.3.3–§3.3.4, quadratic enrichment'
+
+[[node]]
+id = 'stokesTriangleP2Star'
+source = 'elman2014finite, §3.3.3, Figure 3.18'
+
+[[node]]
+id = 'stokesTetrahedronP2StarBubble'
+source = 'elman2014finite, §3.3.4, four face and one interior bubbles'
+
+[[node]]
+id = 'stokesTetrahedronP2Star'
+source = 'elman2014finite, §3.3.4, tetrahedral enriched velocity space'
+
+[[node]]
+id = 'stokesTetrahedronP2StarBubble_at_faceCentroid'
+source = 'elman2014finite, §3.3.4, local face degrees of freedom'
+
+[[node]]
+id = 'stokesTetrahedronP2StarBubble_independent'
+source = 'elman2014finite, §3.3.4, independent enriched modes'
+
+[[node]]
+id = 'stokesTetrahedronP2StarBubble_zero_at_p2Node'
+source = 'elman2014finite, §3.3.4, preservation of quadratic nodal values'
+
+[[node]]
+id = 'finrank_stokesTriangleP2Star'
+source = 'elman2014finite, §3.3.3, Figure 3.18, seven scalar local coefficients'
+
+[[node]]
+id = 'finrank_stokesTetrahedronP2Star'
+source = 'elman2014finite, §3.3.4, fifteen scalar local coefficients'

@@ -170,6 +170,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1PressureRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodPatches
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.SimplexVelocityBubbles
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementStability
@@ -627,7 +628,7 @@ GMRES bound for exact invertible block preconditioning.
 | §2.5 Multigrid | `Chapter02.Section05`, `Chapter02.PlanarP1Refinement`, `Chapter02.RectangularGeometricApproximation` | Galerkin correction, physical prolongation, rectangular two-grid approximation, cycles, and smoothing |
 | §3.1 Reference problems | `Chapter03.Section01` | Classical equations, flux, reference flows |
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
-| §3.3 Mixed Galerkin approximation | `Chapter03.Section03`, `Chapter03.RectangularPMinusOneCoordinates` | Saddle matrix, pressure coordinates and kernels, and cell flux |
+| §3.3 Mixed Galerkin approximation | `Chapter03.Section03`, `Chapter03.RectangularPMinusOneCoordinates`, `Chapter03.SimplexVelocityBubbles` | Saddle matrix, local kernels, cell flux, and simplicial velocity enrichments |
 | §3.4 Mixed approximation error | `Chapter03.Section04`, `Chapter03.EnclosedTaylorHoodRate` | Mixed forms, quasi-optimality and the enclosed rectangular Taylor–Hood rate |
 | §3.4.1 Discontinuous pressure cell tests | `Chapter03.RectangularDiscontinuousCellRows`, `Chapter03.RectangularDiscontinuousAssembledRows` | Assembled Q₂ weak divergence rows and the centered cell flux test |
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |

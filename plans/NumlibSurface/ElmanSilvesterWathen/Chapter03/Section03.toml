@@ -123,16 +123,16 @@ source = 'elman2014finite, §3.3.2, (3.90)–(3.93)'
 [[node]]
 id = 'triangularStokesPairs'
 kind = 'theorem'
-desc = 'The physical edge midpoint rows in (3.97)–(3.99), the arbitrary adjacent triangle kernel, and both three-cell configurations of Figure 3.17 are proved. Assemble the stable patch argument and a uniform estimate on general triangular P₂–P₁ grids. Formalize P₂–P₀ and cubic-bubble enrichments, the continuous-linear plus discontinuous-constant pressure pair, and fitted interior-edge jump stabilization for P₁–P₀.'
+desc = 'The physical edge midpoint rows in (3.97)–(3.99), the arbitrary adjacent triangle kernel, and both three-cell configurations of Figure 3.17 are proved. The cubic interior P₂* enrichment and its seven local velocity coefficients are defined. Assemble the stable patch argument and a uniform estimate on general triangular P₂–P₁ grids. Establish global conformity and stability for the bubble-enriched pair, P₂–P₀, the hybrid continuous-linear plus cell-constant pressure pair, and fitted interior-edge jump stabilization for P₁–P₀.'
 source = 'elman2014finite, §3.3.3, (3.97)–(3.99)'
-deps = ["macroelementStability"]
+deps = ["macroelementStability", "finrank_stokesTriangleP2Star"]
 
 [[node]]
 id = 'spatialStokesPairs'
 kind = 'definition'
-desc = 'Use Q₂–Q₁ and Q₂–P_{−1} or Q₂–P₀ on bricks, and P₂–P₁ or bubble-enriched MINI on tetrahedra, with appropriate stability configurations. Extend pressure jumps to internal faces, including the 8-brick macroelement and its multiple null patterns. Record weak inf-sup degradation of the unstabilized lowest-order brick pair as a separate estimate under its mesh hypotheses.'
+desc = 'The tetrahedral P₂* velocity space has the four cubic face bubbles, the quartic interior bubble, and fifteen local coefficients per component. Establish global conformity and stability for this enriched discontinuous affine pair and the tetrahedral P₂–P₁ pair. Prove stability for brick Q₂–Q₁ and Q₂–P_{−1}, internal-face stabilization for the eight-brick macroelement, and the growth of the unstabilized Q₁–P₀ pressure kernel on cubical grids.'
 source = 'elman2014finite, §3.3.4, (3.100)'
-deps = ["macroelementStability", "stokesJumpStabilization"]
+deps = ["macroelementStability", "stokesJumpStabilization", "finrank_stokesTetrahedronP2Star"]
 
 [[node]]
 id = 'q1p0MacroelementCellIntegral_eq_cartesian'
