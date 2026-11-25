@@ -1,0 +1,8 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonReferenceSquare_exists_small_load_of_mean_one"
+
+[[node]]
+id = "proposition_1_29_allL2_counterexample"
+source = "elman2014finite, Proposition 1.29, Equation (1.111), counterexample for general L² data"

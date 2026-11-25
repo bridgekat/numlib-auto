@@ -78,6 +78,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleMixedVertexPaths
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularMixedClement
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleSideOscillation
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleReliability
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBoundaryBasics
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleMidpointCounterexampleMesh
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleMidpointCounterexample
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleEfficiencyCounterexample
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleH2Continuity
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PressureVertexPatch
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingH1
@@ -582,10 +586,14 @@ GMRES bound for exact invertible block preconditioning.
   domain intersection at each boundary vertex suffices. The full Dirichlet
   case also admits the separate whole-side construction at pinched vertices.
 * **Theorem 1.24** (correction). A rectangular $Q_1$ flux jump can be
-  affine along a side. The midpoint correction controls its weighted
-  constant, and the energy reliability bound includes the side oscillation
-  around that constant. With constant side residuals the estimate has the
-  form (1.101).
+  affine along a side. Two unit squares give zero midpoint corrections and
+  positive energy error in `Chapter01.RectangleMidpointCounterexample`.
+  The reliability theorem includes side oscillation around the midpoint-weighted
+  constant. With constant side residuals the estimate has the form (1.101).
+* **Proposition 1.29** (correction). On a fixed square, a sequence of mean-one
+  sources gives positive midpoint estimators and arbitrarily small energy
+  errors in `Chapter01.RectangleBubbleEfficiencyCounterexample`. The general
+  efficiency estimate includes volume oscillation.
 * **Theorem 1.33** (reading). The mixed problem has a fixed positive-measure essential part
   and compact Sobolev inclusion. Fitted free nodes remain after deleting those on the
   prescribed whole essential edges.
@@ -715,7 +723,7 @@ GMRES bound for exact invertible block preconditioning.
   are pending. Global tetrahedral and tensor-product spaces, concrete essential
   trace assembly for cut edges, stiffness pullback for the resulting mapped shapes,
   construction of the canonical uniform square grid and other rectangular refinement
-  certificates, higher-order conformity, quantitative estimator bounds, and higher-order
+  certificates, higher-order conformity, and higher-order
   or spatial mass and stiffness scaling remain open.
 * **Chapter 2.** Incomplete Cholesky condition-number scaling, sparse complexity,
   broader geometric multigrid approximation and convergence, and concrete

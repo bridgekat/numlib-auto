@@ -211,13 +211,6 @@ id = 'theorem_1_21_rectangular'
 source = 'elman2014finite, Theorem 1.21, (1.81), rectangular branch'
 
 [[node]]
-id = 'theorem_1_24'
-kind = 'theorem'
-desc = 'The printed inequality is proved for constant side residuals. For general square-integrable residuals the verified bound includes side oscillation. Resolve the status of the printed inequality for nonconstant affine flux jumps using an actual fitted full-Dirichlet Galerkin example.'
-source = 'elman2014finite, Theorem 1.24, (1.101)'
-deps = ["poissonGalerkinOrthogonality", "remark_1_28"]
-
-[[node]]
 id = 'poissonCornerFractionalRate'
 kind = 'theorem'
 desc = 'For the harmonic corner model and quasi-uniform conforming rectangular approximation, obtain an upper bound of order h^(2/3−ε) for 0<ε<2/3 from fractional regularity and interpolation. Numerical rates and stretched-mesh results in the tables are separate observations.'

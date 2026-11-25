@@ -1,0 +1,14 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+desc = "Basic physical rectangle and nodal trace facts used by the estimator counterexamples."
+
+[[node]]
+id = 'PoissonRectangle.convex_cell'
+source = 'elman2014finite, §§1.3.2 and 1.5, physical rectangle geometry'
+
+[[node]]
+id = 'PoissonRectangle.regularOpen_cell'
+source = 'elman2014finite, §§1.3.2 and 1.5, physical rectangle geometry'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.q1TestSpace_eq_bot_of_vertexSet_subset_essentialSides'
+source = 'elman2014finite, (1.57), nodal space with prescribed values at every vertex'

@@ -1,0 +1,46 @@
+namespace = "ElmanSilvesterWathen.Chapter01.PoissonMidpointCounterexample"
+
+[[node]]
+id = "trial"
+
+[[node]]
+id = "dirichletData"
+
+[[node]]
+id = "discrete_tests_eq_bot"
+
+[[node]]
+id = "trial_galerkin"
+source = "elman2014finite, (1.57) on the two-square counterexample"
+
+[[node]]
+id = "trial_on_cell"
+
+[[node]]
+id = "dirichletData_ae_eq"
+
+[[node]]
+id = "interface_half_jump"
+
+[[node]]
+id = "midpoint_moments_zero"
+
+[[node]]
+id = "volume_oscillation_zero"
+
+[[node]]
+id = "corrections_zero"
+source = "elman2014finite, (1.94) and (1.97) on the two-square counterexample"
+
+[[node]]
+id = "estimators_zero"
+
+[[node]]
+id = "odd_test_residual_action"
+
+[[node]]
+id = "weak_solution_exists"
+
+[[node]]
+id = "theorem_1_24_midpoint_counterexample"
+source = "elman2014finite, counterexample to Theorem 1.24, (1.101), with the rectangular correction space (1.97)"
