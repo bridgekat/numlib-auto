@@ -37,34 +37,41 @@ section LocalBranch
 
 variable (E : NavierStokesL4Embedding Ω)
 variable (X : Submodule ℝ (StokesVelocity Ω)) (Q : Submodule ℝ (StokesPressure Ω))
-set_option maxHeartbeats 1800000 in
 set_option synthInstance.maxHeartbeats 200000 in
--- The residual curries the mixed Sobolev convection form over the discrete state.
-private def reynoldsMixedResidual (lift : U) (ℓ : U →L[ℝ] ℝ)
+-- Synthesize the norm and scalar-action instances for the mixed Sobolev spaces.
+set_option maxHeartbeats 1800000 in
+-- Elaborate the Sobolev mixed state and its dual.
+/-- The mixed weak residual in the Reynolds number and the viscosity-normalized pressure. -/
+def reynoldsMixedResidual (lift : U) (ℓ : U →L[ℝ] ℝ)
     (z : ℝ × Pair X Q) : Dual[Pair X Q] :=
   NonlinearGalerkin.parameterizedQuadraticResidual (stokesDiscreteMixedForm Ω X Q)
     (scaledMixedLiftForm Ω E X Q 1 lift) (scaledMixedConvection Ω E X Q 1)
     (-((stokesMixedForms Ω (lift, 0)).comp (stokesMixedPairInclusion Ω X Q)))
     ((ℓ - navierStokesConvection Ω E lift lift).comp (stokesMixedPairVelocity Ω X Q)) z
 
-set_option maxHeartbeats 6500000 in
 set_option synthInstance.maxHeartbeats 200000 in
+-- Synthesize the norm and scalar-action instances for the mixed Sobolev spaces.
+set_option maxHeartbeats 6500000 in
 -- The mixed lift form has nested continuous-linear-map coefficients.
 private theorem scaledMixedLiftForm_reynolds (R : ℝ) (u : U) :
     scaledMixedLiftForm Ω E X Q R⁻¹ u = R • scaledMixedLiftForm Ω E X Q 1 u := by
   simp only [scaledMixedLiftForm, inv_inv, inv_one, one_smul]
 
-set_option maxHeartbeats 6500000 in
 set_option synthInstance.maxHeartbeats 200000 in
+-- Synthesize the norm and scalar-action instances for the mixed Sobolev spaces.
+set_option maxHeartbeats 6500000 in
 -- The trilinear form uses the nested mixed Sobolev dual spaces.
 private theorem scaledMixedConvection_reynolds (R : ℝ) :
     scaledMixedConvection Ω E X Q R⁻¹ = R • scaledMixedConvection Ω E X Q 1 := by
   simp only [scaledMixedConvection, inv_inv, inv_one, one_smul]
 
-set_option maxHeartbeats 6500000 in
 set_option synthInstance.maxHeartbeats 200000 in
--- The scalar weak equations compare the normalized Sobolev functionals.
-private theorem reynoldsMixedResidual_eq_zero_iff (lift : U) (ℓ : U →L[ℝ] ℝ)
+-- Synthesize the norm and scalar-action instances for the mixed Sobolev spaces.
+set_option maxHeartbeats 6500000 in
+-- The scalar equations use nested Sobolev dual spaces.
+/-- The normalized residual vanishes precisely when the weak equations hold at the
+physical pressure obtained by multiplying by viscosity. -/
+theorem reynoldsMixedResidual_eq_zero_iff (lift : U) (ℓ : U →L[ℝ] ℝ)
     {R : ℝ} (hR : R ≠ 0) (z : Pair X Q) :
     reynoldsMixedResidual Ω E X Q lift ℓ (R, z) = 0 ↔
       IsDiscreteNavierStokes Ω E ℓ R⁻¹ lift z.fst (R⁻¹ • z.snd) := by
@@ -96,10 +103,26 @@ private theorem reynoldsMixedResidual_eq_zero_iff (lift : U) (ℓ : U →L[ℝ] 
     apply heq.trans
     exact sub_eq_zero.mpr (ContinuousLinearMap.ext (hiff.mpr hh))
 
+set_option synthInstance.maxHeartbeats 200000 in
+-- Synthesize the norm and scalar-action instances for the mixed Sobolev spaces.
+set_option maxHeartbeats 4000000 in
+-- The Reynolds identity uses nested continuous-linear-map coefficients.
+/-- The Reynolds polynomial's convective linearization at a normalized state is
+the viscosity-scaled lift form based at the total velocity. -/
+theorem scaledMixedLiftForm_reynolds_linearization (R : ℝ) (lift : U) (z : Pair X Q) :
+    scaledMixedLiftForm Ω E X Q R⁻¹ (lift + z.fst) =
+      R • (scaledMixedLiftForm Ω E X Q 1 lift +
+        (scaledMixedConvection Ω E X Q 1 z + (scaledMixedConvection Ω E X Q 1).flip z)) := by
+  calc
+    _ = R • scaledMixedLiftForm Ω E X Q 1 (lift + z.fst) :=
+      scaledMixedLiftForm_reynolds Ω E X Q R _
+    _ = _ := congrArg (R • ·) (scaledMixedLiftForm_add Ω E X Q 1 lift z)
+
 variable [FiniteDimensional ℝ X] [FiniteDimensional ℝ Q]
 
-set_option maxHeartbeats 6500000 in
 set_option synthInstance.maxHeartbeats 200000 in
+-- Synthesize the norm and scalar-action instances for the mixed Sobolev spaces.
+set_option maxHeartbeats 6500000 in
 -- The implicit-function chart uses the finite-dimensional mixed pair and its dual.
 /-- The Galerkin weak equations determine a locally unique $C^1$ branch
 near each nonsingular discrete Navier–Stokes solution at positive Reynolds
@@ -122,11 +145,8 @@ theorem navierStokesGalerkin_exists_contDiff_branch (lift : U) (ℓ : U →L[ℝ
   have hroot : NonlinearGalerkin.parameterizedQuadraticResidual A D N f₀ f₁ (R, z) = 0 :=
     (reynoldsMixedResidual_eq_zero_iff Ω E X Q lift ℓ hR.ne' z).mpr hsol
   have hsum : scaledMixedLiftForm Ω E X Q R⁻¹ (lift + z.fst) =
-      R • (D + (N z + N.flip z)) := by
-    calc
-      _ = R • scaledMixedLiftForm Ω E X Q 1 (lift + z.fst) :=
-        scaledMixedLiftForm_reynolds Ω E X Q R _
-      _ = _ := congrArg (R • ·) (scaledMixedLiftForm_add Ω E X Q 1 lift z)
+      R • (D + (N z + N.flip z)) :=
+    scaledMixedLiftForm_reynolds_linearization Ω E X Q R lift z
   have hlin : scaledNavierStokesMixedJacobian Ω E X Q R⁻¹ (lift + z.fst) =
       A + R • (D + (N z + N.flip z)) := congrArg (A + ·) hsum
   have hJ' : (A + R • (D + (N z + N.flip z))).IsInvertible := hlin ▸ hJ

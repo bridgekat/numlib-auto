@@ -24,7 +24,8 @@ namespace ElmanSilvesterWathen.Chapter08
 variable {U P : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
   [NormedAddCommGroup P] [NormedSpace ℝ P]
 
-private theorem sum_approximation_error_unscale_pressure (V : Submodule ℝ U) (Q : Submodule ℝ P)
+/-- Convert a normalized mixed best-approximation estimate to physical pressure. -/
+theorem sum_approximation_error_unscale_pressure (V : Submodule ℝ U) (Q : Submodule ℝ P)
     {ν C : ℝ} (hν : 0 < ν) (hC : 0 ≤ C) (u uh : U) (p ph : P)
     (h : ‖u - uh‖ + ‖p - ph‖ ≤
       C * (Metric.infDist u (V : Set U) + Metric.infDist p (Q : Set P))) :
@@ -81,6 +82,7 @@ local notation "Pair" => StokesDiscretePair Ω
 
 set_option backward.isDefEq.respectTransparency false in
 set_option synthInstance.maxHeartbeats 200000 in
+-- Synthesize the norm and scalar-action instances for the mixed Sobolev spaces.
 set_option maxHeartbeats 7500000 in
 -- The viscosity change of coordinates uses both Sobolev subspaces and their mixed norm.
 /-- The fixed-parameter error bound (8.55) for the physical, unscaled

@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "theorem_8_2_enclosed_compact_reynolds"
+source = "elman2014finite, Theorem 8.2 and Eq. (8.55), common open Reynolds neighborhood of a compact regular enclosed branch"

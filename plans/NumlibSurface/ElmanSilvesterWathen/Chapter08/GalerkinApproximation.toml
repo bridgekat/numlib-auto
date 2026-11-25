@@ -3,3 +3,7 @@ namespace = "ElmanSilvesterWathen.Chapter08"
 [[node]]
 id = "navierStokesGalerkin_fixedReynolds"
 source = "elman2014finite, Theorem 8.2, fixed-Reynolds Galerkin existence, uniqueness and estimate (8.55)"
+
+[[node]]
+id = "conformingJacobian_isInvertible"
+source = "elman2014finite, Theorem 8.2, transport of nonsingularity to the conforming discrete pair"

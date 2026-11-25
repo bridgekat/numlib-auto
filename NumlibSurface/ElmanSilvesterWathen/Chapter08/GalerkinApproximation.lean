@@ -55,10 +55,13 @@ private theorem isInvertible_of_injective_dual {F : Type*} [NormedAddCommGroup F
     (LinearMap.range_eq_top.mpr hs), rfl⟩
 
 set_option synthInstance.maxHeartbeats 200000 in
+-- Synthesize the norm and scalar-action instances for the mixed Sobolev spaces.
 set_option maxHeartbeats 4000000 in
--- Transport the discrete Sobolev Jacobian through the isometry onto the conforming range.
+-- Transport the discrete Jacobian through the isometry onto the conforming range.
 omit [CompleteSpace X] [CompleteSpace Q] in
-private theorem conformingJacobian_isInvertible
+/-- Injectivity of the Newton form restricted to the conforming mixed range
+implies invertibility of the discrete Newton operator. -/
+theorem conformingJacobian_isInvertible
     {Xh : Submodule ℝ (StokesVelocity Ω)} {Qh : Submodule ℝ (StokesPressure Ω)}
     [FiniteDimensional ℝ Xh] [FiniteDimensional ℝ Qh]
     (hu : Xh ≤ X) (hp : Qh ≤ Q) (ν : ℝ) (u : U)
@@ -78,6 +81,7 @@ private theorem conformingJacobian_isInvertible
   exact e.injective (hz.trans e.map_zero.symm)
 
 set_option synthInstance.maxHeartbeats 200000 in
+-- Synthesize the norm and scalar-action instances for the mixed Sobolev spaces.
 set_option maxHeartbeats 12500000 in
 -- Elaborate the continuous, discrete, and subspace Sobolev duals in the Galerkin argument.
 /-- The fixed-Reynolds-number part of Theorem 8.2 of [elman2014finite], in
@@ -121,7 +125,8 @@ theorem navierStokesGalerkin_fixedReynolds
   let : ∀ n, FiniteDimensional ℝ (Pair (Xh n) (Qh n)) := fun n =>
     (WithLp.prodContinuousLinearEquiv 1 ℝ (Xh n) (Qh n)).symm.toLinearEquiv.finiteDimensional
   let : ∀ n, FiniteDimensional ℝ (V n) := fun n => (e n).toLinearEquiv.finiteDimensional
-  have hV (x : Pair X Q) : Tendsto (fun n => Metric.infDist x (V n : Set (Pair X Q))) atTop (𝓝 0) := by
+  have hV (x : Pair X Q) :
+      Tendsto (fun n => Metric.infDist x (V n : Set (Pair X Q))) atTop (𝓝 0) := by
     simpa only [V, i, stokesConformingPair_infDist, add_zero] using (hdu x.fst).add (hdp x.snd)
   let M := ‖stokesVelocityForm Ω‖
   let γ := stokesBStabilityConstant α β M
