@@ -27,3 +27,15 @@ source = 'elman2014finite, §1.5.2, agreement with the residual trace'
 [[node]]
 id = 'poissonRectangleSideTraceL_sq_le'
 source = 'elman2014finite, (1.103), weak side trace bound with local normal-width scaling'
+
+[[node]]
+id = 'poissonRectangleCellSideTraceL'
+source = 'elman2014finite, Lemma 1.26, (1.102)–(1.103), bounded trace on the incident cell'
+
+[[node]]
+id = 'poissonRectangleCellSideTraceL_ae_eq_of_representative'
+source = 'elman2014finite, Lemma 1.26, (1.102)–(1.103), trace of a continuous cell representative'
+
+[[node]]
+id = 'poissonRectangleSideTraceL_eq_cellSideTraceL'
+source = 'elman2014finite, Lemma 1.26, (1.102)–(1.103), agreement with the trace of the global function'

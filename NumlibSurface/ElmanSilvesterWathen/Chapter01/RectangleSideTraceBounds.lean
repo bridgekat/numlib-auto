@@ -216,6 +216,31 @@ private theorem sideMeasure_le (e : I × Fin 4) :
   rw [← poissonRectangleSideMeasure_eq_triangleEdge M R e]
   exact edgeMeasure_le_triangleBoundaryMeasure s.1.val s.2
 
+private theorem poissonRectangleSideTriangle_le_cell (e : I × Fin 4) :
+    M.triangulation.Kopens (R.side e).val.1 ≤ (M.cells e.1).cell := by
+  rw [← R.owner_side e]
+  exact poissonRectangleTriangle_le_owner M _
+
+/-- The bounded arclength trace of a Sobolev function on the incident rectangle. -/
+def poissonRectangleCellSideTraceL (e : I × Fin 4) :
+    H[(M.cells e.1).cell] →L[ℝ] Lp ℝ 2 (poissonRectangleSideMeasure M e) :=
+  (Lp.monoMeasureL (sideMeasure_le M R e)).comp
+    (((M.triangulation.elemTraceFamily (R.side e).val.1).traceL 2 ENNReal.ofNat_ne_top).comp
+      (restrictL ℝ Basis2 1 2 volume (poissonRectangleSideTriangle_le_cell M R e)))
+
+/-- The cell arclength trace of a continuous representative equals its pointwise values. -/
+theorem poissonRectangleCellSideTraceL_ae_eq_of_representative
+    (e : I × Fin 4) (w : H[(M.cells e.1).cell]) {f : V → ℝ}
+    (hf : Continuous f) (hw : fn w =ᵐ[μ[(M.cells e.1).cell]] f) :
+    (poissonRectangleCellSideTraceL M R e w : V → ℝ) =ᵐ[poissonRectangleSideMeasure M e] f := by
+  let t := (R.side e).val.1
+  let h := poissonRectangleSideTriangle_le_cell M R e
+  have hz : fn (restrictL ℝ Basis2 1 2 volume h w) =ᵐ[μ[M.triangulation.Kopens t]] f :=
+    (fn_restrictL h w).trans (hw.filter_mono (ae_mono (Measure.restrict_mono h le_rfl)))
+  exact (Lp.coeFn_monoMeasureL (sideMeasure_le M R e) _).trans
+    (((M.triangulation.elemTraceFamily t).traceL_ae_eq 2 ENNReal.ofNat_ne_top _ _ hz
+      hf.continuousOn).filter_mono (ae_mono (sideMeasure_le M R e)))
+
 /-- The bounded weak trace on the physical side chosen by the refinement. -/
 def poissonRectangleSideTraceL (e : I × Fin 4) :
     H[Ω] →L[ℝ] Lp ℝ 2 (poissonRectangleSideMeasure M e) :=
@@ -227,6 +252,23 @@ theorem poissonRectangleSideTraceL_ae_eq (e : I × Fin 4) (u : H[Ω]) :
     (poissonRectangleSideTraceL M R e u : V → ℝ) =ᵐ[poissonRectangleSideMeasure M e]
       poissonRectangleSideTrace M R e u :=
   Lp.coeFn_monoMeasureL (sideMeasure_le M R e) _
+
+/-- Computing the arclength trace on the incident rectangle gives the global side trace. -/
+theorem poissonRectangleSideTraceL_eq_cellSideTraceL (e : I × Fin 4) (u : H[Ω]) :
+    poissonRectangleSideTraceL M R e u =
+      poissonRectangleCellSideTraceL M R e (poissonRectangleRestrictH1 M e.1 u) := by
+  let t := (R.side e).val.1
+  let h := poissonRectangleSideTriangle_le_cell M R e
+  let v := poissonRectangleRestrictH1 M e.1 u
+  have heq : restrictL ℝ Basis2 1 2 volume h v =
+      restrictL ℝ Basis2 1 2 volume (M.triangulation.Kopens_le t) u := by
+    apply ext_of_fn_ae_eq
+    refine (fn_restrictL h v).trans ?_
+    have h' := (fn_restrictL (M.cell_le e.1) u).filter_mono
+      (ae_mono (Measure.restrict_mono h le_rfl))
+    exact h'.trans (fn_restrictL (M.triangulation.Kopens_le t) u).symm
+  exact congrArg (fun q : H[M.triangulation.Kopens t] => (Lp.monoMeasureL (sideMeasure_le M R e))
+    ((M.triangulation.elemTraceFamily t).traceL 2 ENNReal.ofNat_ne_top q)) heq.symm
 
 private theorem norm_lp_sq_of_ae_rep {μ : Measure V} (v : Lp ℝ 2 μ) {f : V → ℝ}
     (hv : (v : V → ℝ) =ᵐ[μ] f) : ‖v‖ ^ 2 = ∫ x, f x ^ 2 ∂μ := by
@@ -245,27 +287,8 @@ theorem poissonRectangleSideTraceL_sq_le (e : I × Fin 4) (u : H[Ω]) :
     ‖poissonRectangleSideTraceL M R e u‖ ^ 2 ≤
       2 / w * ‖weakDeriv v 0‖ ^ 2 + w * ‖weakDeriv v (MultiIndexLE.single ν)‖ ^ 2 := by
   intro T w ν v
-  let t := (R.side e).val.1
-  let K := M.triangulation.Kopens t
-  have hK : K ≤ T.cell := by
-    change K ≤ (M.cells e.1).cell
-    rw [← R.owner_side e]
-    exact poissonRectangleTriangle_le_owner M t
-  let F : H[T.cell] →L[ℝ] H[K] := restrictL ℝ Basis2 1 2 volume hK
-  let B := M.triangulation.elemTraceFamily t
-  let S : H[T.cell] →L[ℝ] Lp ℝ 2 (poissonRectangleSideMeasure M e) :=
-    (Lp.monoMeasureL (sideMeasure_le M R e)).comp
-      ((B.traceL 2 ENNReal.ofNat_ne_top).comp F)
-  have heq : F v = restrictL ℝ Basis2 1 2 volume (M.triangulation.Kopens_le t) u := by
-    apply ext_of_fn_ae_eq
-    refine (fn_restrictL hK v).trans ?_
-    have h := (fn_restrictL (M.cell_le e.1) u).filter_mono
-      (ae_mono (Measure.restrict_mono hK le_rfl))
-    exact h.trans (fn_restrictL (M.triangulation.Kopens_le t) u).symm
-  have hs : poissonRectangleSideTraceL M R e u = S v := by
-    exact congrArg (fun q : H[K] => (Lp.monoMeasureL (sideMeasure_le M R e))
-      (B.traceL 2 ENNReal.ofNat_ne_top q)) heq.symm
-  rw [hs]
+  let S := poissonRectangleCellSideTraceL M R e
+  rw [poissonRectangleSideTraceL_eq_cellSideTraceL]
   have hD : SobolevEuclidean.HasSmoothDensity 2 2 T.cell :=
     (T.isSobolevExtensionDomainAll.isSobolevExtensionDomain 2).hasSmoothDensity
       ENNReal.ofNat_ne_top
@@ -279,15 +302,8 @@ theorem poissonRectangleSideTraceL_sq_le (e : I × Fin 4) (u : H[Ω]) :
   refine le_of_tendsto_of_tendsto' ((lhs.tendsto v).comp hlim) ((rhs.tendsto v).comp hlim) ?_
   intro j
   have hf₁ : ContDiff ℝ 1 (f j) := (hf j).of_le (by simp)
-  have hzK : fn (F (z j)) =ᵐ[μ[K]] f j :=
-    (fn_restrictL hK (z j)).trans
-      ((hz j).filter_mono (ae_mono (Measure.restrict_mono hK le_rfl)))
-  have hrep : (B.traceL 2 ENNReal.ofNat_ne_top (F (z j)) : V → ℝ)
-      =ᵐ[triangleBoundaryMeasure (t.val 0) (t.val 1) (t.val 2)] f j :=
-    B.traceL_ae_eq 2 ENNReal.ofNat_ne_top _ _ hzK hf₁.continuous.continuousOn
-  have ht : (S (z j) : V → ℝ) =ᵐ[poissonRectangleSideMeasure M e] f j :=
-    (Lp.coeFn_monoMeasureL (sideMeasure_le M R e) _).trans
-      (hrep.filter_mono (ae_mono (sideMeasure_le M R e)))
+  have ht := poissonRectangleCellSideTraceL_ae_eq_of_representative M R e (z j)
+    hf₁.continuous (hz j)
   have hm := norm_lp_sq_of_ae_rep (weakDeriv (z j) 0) (hz j)
   have hd := norm_lp_sq_of_ae_rep (weakDeriv (z j) (MultiIndexLE.single ν))
     (Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn T.cell hf₁.contDiffOn (hz j) ν)

@@ -3,3 +3,7 @@ namespace = "ElmanSilvesterWathen.Chapter01"
 [[node]]
 id = 'exists_poissonRectangle_patchInterpolation_error_of_nodal_bound'
 source = 'elman2014finite, Lemma 1.26, (1.102)–(1.103), local weak error estimates from a nodal patch discrepancy bound'
+
+[[node]]
+id = 'exists_poissonRectangle_patchInterpolation_error_of_local_nodal_bound'
+source = 'elman2014finite, Lemma 1.26, (1.102)–(1.103), local estimates with cell-dependent patch aspect caps'

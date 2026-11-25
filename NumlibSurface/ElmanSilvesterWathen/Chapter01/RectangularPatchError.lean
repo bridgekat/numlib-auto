@@ -61,19 +61,21 @@ set_option maxHeartbeats 700000 in
 /-- One common rectangular interpolant satisfies local volume and side
 error estimates once its nodal data are controlled by patch energies.
 The constants depend on the aspect cap and the nodal discrepancy factor. -/
-theorem exists_poissonRectangle_patchInterpolation_error_of_nodal_bound :
+theorem exists_poissonRectangle_patchInterpolation_error_of_local_nodal_bound :
     ∃ C : ℝ, 0 < C ∧ ∀ {Ω : Opens V} {I : Type*} [Fintype I]
       (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M)
-      (u : H[Ω]) (g : V → ℝ) {ρ η : ℝ}, 0 ≤ ρ → 0 ≤ η →
-      (∀ i, (M.cells i).aspect ≤ ρ) →
+      (u : H[Ω]) (g : V → ℝ) (ρ η : I → ℝ),
+      (∀ i, 0 ≤ ρ i) → (∀ i, 0 ≤ η i) →
+      (∀ i, (M.cells i).aspect ≤ ρ i) →
       let K (i : I) := Real.sqrt (∑ j ∈ poissonRectangleVertexPatch M i,
         gradNorm (poissonRectangleRestrictH1 M j u) ^ 2)
-      (∀ i a, ‖g ((M.cells i).vertex a) - poissonRectangleCellMean (M.cells i) (fn u)‖ ≤ η * K i) →
+      (∀ i a, ‖g ((M.cells i).vertex a) - poissonRectangleCellMean (M.cells i) (fn u)‖ ≤
+        η i * K i) →
       let error := u - M.q1Interp g
       (∀ i, ‖weakDeriv (poissonRectangleRestrictH1 M i error) 0‖ ≤
-        (C + η) * (M.cells i).size * K i) ∧
+        (C + η i) * (M.cells i).size * K i) ∧
       (∀ i a, ‖poissonRectangleSideTraceL M R (i, a) error‖ ≤
-        Real.sqrt (ρ * (2 * (C + η) ^ 2 + (1 + 4 * Real.sqrt ρ * η) ^ 2)) *
+        Real.sqrt (ρ i * (2 * (C + η i) ^ 2 + (1 + 4 * Real.sqrt (ρ i) * η i) ^ 2)) *
           Real.sqrt (poissonRectangleSideLength (M.cells i) a) * K i) := by
   obtain ⟨C, hC, hP⟩ := poissonRectangle_poincare_centered
   refine ⟨C, hC, ?_⟩
@@ -89,11 +91,11 @@ theorem exists_poissonRectangle_patchInterpolation_error_of_nodal_bound :
       poissonRectangleRestrictH1 M i u - poissonRectangleRestrictH1 M i (M.q1Interp g) :=
     (restrictL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 volume (M.cell_le i)).map_sub _ _
   have hL (i : I) : ‖weakDeriv (poissonRectangleRestrictH1 M i error) 0‖ ≤
-      (C + η) * (M.cells i).size * K i := by
+      (C + η i) * (M.cells i).size * K i := by
     let T := M.cells i
     let U := poissonRectangleRestrictH1 M i u
     let W := poissonRectangleRestrictH1 M i (M.q1Interp g)
-    have hE : 0 ≤ η * K i := mul_nonneg hη (Real.sqrt_nonneg _)
+    have hE : 0 ≤ η i * K i := mul_nonneg (hη i) (Real.sqrt_nonneg _)
     have hU : fn U =ᵐ[μ[T.cell]] fn u := fn_restrictL (M.cell_le i) u
     have hW : fn W =ᵐ[μ[T.cell]] T.interpolate g :=
       (fn_restrictL (M.cell_le i) (M.q1Interp g)).trans (M.fn_q1Interp_on_cell g i)
@@ -101,29 +103,29 @@ theorem exists_poissonRectangle_patchInterpolation_error_of_nodal_bound :
     refine (poissonRectangle_averaging_L2_error_le C hP T U W (fn u) g hU hW hE
       (hnodal i)).trans ?_
     calc
-      _ ≤ T.size * (C * K i + η * K i) :=
+      _ ≤ T.size * (C * K i + η i * K i) :=
         mul_le_mul_of_nonneg_left (add_le_add
           (mul_le_mul_of_nonneg_left (hGK i) hC.le) le_rfl)
           (T.width_pos.le.trans (le_max_left _ _))
       _ = _ := by ring
   have hG (i : I) : gradNorm (poissonRectangleRestrictH1 M i error) ≤
-      (1 + 4 * Real.sqrt ρ * η) * K i := by
+      (1 + 4 * Real.sqrt (ρ i) * η i) * K i := by
     let T := M.cells i
-    let E := η * K i
-    have hE : 0 ≤ E := mul_nonneg hη (Real.sqrt_nonneg _)
+    let E := η i * K i
+    have hE : 0 ≤ E := mul_nonneg (hη i) (Real.sqrt_nonneg _)
     obtain ⟨v, hv, hvg⟩ := exists_poissonRectangle_interpolate_sub_const_gradNorm_le T g
       (poissonRectangleCellMean T (fn u)) hE (hnodal i)
     rw [hsub i]
     refine (rectangle_gradNorm_sub_le _ _).trans ?_
     rw [poissonRectangle_restrict_q1_gradNorm_eq_of_centered M i g _ v hv]
-    have hsqrt : Real.sqrt ((2 / 3) * T.aspect) ≤ Real.sqrt ρ := by
+    have hsqrt : Real.sqrt ((2 / 3) * T.aspect) ≤ Real.sqrt (ρ i) := by
       apply Real.sqrt_le_sqrt
       have h₀ := zero_le_one.trans T.one_le_aspect
       have h₁ := ha i
       linarith
     calc
       _ ≤ K i + 4 * Real.sqrt ((2 / 3) * T.aspect) * E := add_le_add (hGK i) hvg
-      _ ≤ K i + 4 * Real.sqrt ρ * E :=
+      _ ≤ K i + 4 * Real.sqrt (ρ i) * E :=
         add_le_add le_rfl (mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_left hsqrt (by norm_num : (0 : ℝ) ≤ 4)) hE)
       _ = _ := by dsimp [E]; ring
@@ -132,16 +134,18 @@ theorem exists_poissonRectangle_patchInterpolation_error_of_nodal_bound :
   let T := M.cells i
   let w := (![T.height, T.width, T.height, T.width] : Fin 4 → ℝ) a
   let ℓ := poissonRectangleSideLength T a
-  let A := C + η
-  let B := 1 + 4 * Real.sqrt ρ * η
-  have hA : 0 ≤ A := add_nonneg hC.le hη
+  let A := C + η i
+  let B := 1 + 4 * Real.sqrt (ρ i) * η i
+  have hρi := hρ i
+  have hηi := hη i
+  have hA : 0 ≤ A := add_nonneg hC.le hηi
   have hB : 0 ≤ B := by dsimp [B]; positivity
   have hK : 0 ≤ K i := Real.sqrt_nonneg _
   have hℓ : 0 < ℓ := poissonRectangleSideLength_pos T a
   have hh : 0 ≤ T.size := T.width_pos.le.trans (le_max_left _ _)
   obtain ⟨hw, hsize, hwidth⟩ := rectangle_side_scaling T a (ha i)
   have hw' : 0 < w := hw
-  have hsize' : T.size ^ 2 / w ≤ ρ * ℓ := by
+  have hsize' : T.size ^ 2 / w ≤ ρ i * ℓ := by
     apply (div_le_iff₀ hw').2
     exact hsize.trans_eq (by ring)
   have hQ₁ := pow_le_pow_left₀ (norm_nonneg _) (hL i) 2
@@ -155,14 +159,35 @@ theorem exists_poissonRectangle_patchInterpolation_error_of_nodal_bound :
       hSq.trans (add_le_add (mul_le_mul_of_nonneg_left hQ₁ (by positivity))
         (mul_le_mul_of_nonneg_left hQ₂ hw'.le))
     _ = (T.size ^ 2 / w) * (2 * A ^ 2 * K i ^ 2) + w * (B ^ 2 * K i ^ 2) := by ring
-    _ ≤ (ρ * ℓ) * (2 * A ^ 2 * K i ^ 2) + (ρ * ℓ) * (B ^ 2 * K i ^ 2) :=
+    _ ≤ (ρ i * ℓ) * (2 * A ^ 2 * K i ^ 2) + (ρ i * ℓ) * (B ^ 2 * K i ^ 2) :=
       add_le_add (mul_le_mul_of_nonneg_right hsize' (by positivity))
         (mul_le_mul_of_nonneg_right hwidth (by positivity))
     _ = _ := by
-      change _ = (Real.sqrt (ρ * (2 * A ^ 2 + B ^ 2)) * Real.sqrt ℓ * K i) ^ 2
-      rw [mul_pow, mul_pow, Real.sq_sqrt (show 0 ≤ ρ * (2 * A ^ 2 + B ^ 2) by positivity),
+      change _ = (Real.sqrt (ρ i * (2 * A ^ 2 + B ^ 2)) * Real.sqrt ℓ * K i) ^ 2
+      rw [mul_pow, mul_pow, Real.sq_sqrt (show 0 ≤ ρ i * (2 * A ^ 2 + B ^ 2) by positivity),
         Real.sq_sqrt hℓ.le]
       ring
+
+
+/-- The local weak patch estimates with a common aspect cap and nodal discrepancy factor. -/
+theorem exists_poissonRectangle_patchInterpolation_error_of_nodal_bound :
+    ∃ C : ℝ, 0 < C ∧ ∀ {Ω : Opens V} {I : Type*} [Fintype I]
+      (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M)
+      (u : H[Ω]) (g : V → ℝ) {ρ η : ℝ}, 0 ≤ ρ → 0 ≤ η →
+      (∀ i, (M.cells i).aspect ≤ ρ) →
+      let K (i : I) := Real.sqrt (∑ j ∈ poissonRectangleVertexPatch M i,
+        gradNorm (poissonRectangleRestrictH1 M j u) ^ 2)
+      (∀ i a, ‖g ((M.cells i).vertex a) - poissonRectangleCellMean (M.cells i) (fn u)‖ ≤ η * K i) →
+      let error := u - M.q1Interp g
+      (∀ i, ‖weakDeriv (poissonRectangleRestrictH1 M i error) 0‖ ≤
+        (C + η) * (M.cells i).size * K i) ∧
+      (∀ i a, ‖poissonRectangleSideTraceL M R (i, a) error‖ ≤
+        Real.sqrt (ρ * (2 * (C + η) ^ 2 + (1 + 4 * Real.sqrt ρ * η) ^ 2)) *
+          Real.sqrt (poissonRectangleSideLength (M.cells i) a) * K i) := by
+  obtain ⟨C, hC, h⟩ := exists_poissonRectangle_patchInterpolation_error_of_local_nodal_bound
+  refine ⟨C, hC, ?_⟩
+  intro Ω I _ M R u g ρ η hρ hη ha
+  exact h M R u g (fun _ => ρ) (fun _ => η) (fun _ => hρ) (fun _ => hη) ha
 
 end
 

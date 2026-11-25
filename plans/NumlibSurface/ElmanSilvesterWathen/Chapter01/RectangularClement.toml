@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'lemma_1_26_rectangular_local_of_sideChains'
+source = 'elman2014finite, Lemma 1.26, (1.102)–(1.103), the physical volume and side estimates with local aspect caps'
+
+[[node]]
+id = 'lemma_1_26_rectangular_of_sideChains'
+source = 'elman2014finite, Lemma 1.26, (1.102)–(1.103), uniform mesh aspect cap'
+
+[[node]]
+id = 'lemma_1_26_rectangular_fullDirichlet'
+source = 'elman2014finite, Lemma 1.26, (1.102)–(1.103), full Dirichlet boundary'

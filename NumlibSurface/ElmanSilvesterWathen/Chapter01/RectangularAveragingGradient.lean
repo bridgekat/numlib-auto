@@ -24,8 +24,109 @@ local notation "H[" Ω "]" => SobolevEuclidean 2 1 2 Ω
 private abbrev restrictQ1H1 {T Ω : Opens V} (h : T ≤ Ω) (u : H[Ω]) : H[T] :=
   restrictL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 volume h u
 
-set_option maxHeartbeats 800000 in
+/-- A chain of at most three whole sides from a cell at a vertex to the
+averaging cell at a free vertex, or to a cell with a selected side at
+an essential vertex. Every cell of the chain contains the vertex. -/
+def PoissonRectangleAveragingSideChain {Ω : Opens V} {I : Type*}
+    (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M)
+    (sides : Finset (I × Fin 4)) (i : I) (a : Fin 4) : Prop :=
+  let z : M.Vertex := ⟨(M.cells i).vertex a, ⟨(i, a), rfl⟩⟩
+  ∃ (cells : ℕ → I) (m : ℕ), m ≤ 3 ∧ cells 0 = i ∧
+    (∀ k ≤ m, ∃ b : Fin 4, (M.cells (cells k)).vertex b = z.val) ∧
+    (∀ k < m, ∃ e : I × Fin 4, ∃ he : ¬ poissonRectangleIsBoundarySide M R e,
+      cells k = e.1 ∧ cells (k + 1) = (poissonRectanglePartner M R e he).1) ∧
+    ((z.val ∈ M.essentialSides sides ∧ ∃ e : Fin 4, (cells m, e) ∈ sides) ∨
+      (z.val ∉ M.essentialSides sides ∧ cells m = poissonRectangleAveragingCell M z))
+
+/-- On a fitted full-Dirichlet mesh, the free and essential vertex
+geometry supplies the chain required by incident-cell averaging. -/
+theorem poissonRectangleAveragingSideChain_fullDirichlet {Ω : Opens V} {I : Type*} [Fintype I]
+    (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M) (i : I) (a : Fin 4) :
+    PoissonRectangleAveragingSideChain M R (poissonRectangleDirichletSides M R) i a := by
+  let z : M.Vertex := ⟨(M.cells i).vertex a, ⟨(i, a), rfl⟩⟩
+  by_cases hz : z.val ∈ M.essentialSides (poissonRectangleDirichletSides M R)
+  · obtain ⟨cells, m, e, hm, hstart, he, _, hnodes, hpath⟩ :=
+      poissonRectangle_essential_vertex_sideChain M R z hz i ⟨a, rfl⟩
+    exact ⟨cells, m, hm, hstart, hnodes, hpath, Or.inl ⟨hz, e, he⟩⟩
+  · obtain ⟨cells, m, hm, hstart, hend, hnodes, hpath⟩ :=
+      poissonRectangle_free_vertex_sideChain M R z hz i (poissonRectangleAveragingCell M z) ⟨a, rfl⟩
+        (poissonRectangleAveragingCell_hasVertex M z)
+    exact ⟨cells, m, hm, hstart, fun k _ => hnodes k, hpath,
+      Or.inr ⟨hz, hend⟩⟩
+
+set_option maxHeartbeats 900000 in
 -- The side-chain estimates are applied in both trace cases on one physical patch.
+/-- Given an incident-cell averaging chain, the neighbor and terminal
+cell mean estimates imply a nodal discrepancy bound on the vertex patch. -/
+theorem poissonRectangleAveragingData_nodal_patch_bound_of_sideBounds
+    {Ω : Opens V} {I : Type*} [Fintype I] (M : PoissonRectangleQ1Mesh Ω I)
+    (R : PoissonRectangleSideRefinement M) (sides : Finset (I × Fin 4))
+    (f : V → ℝ) (i : I) (a : Fin 4)
+    (hgeometry : PoissonRectangleAveragingSideChain M R sides i a)
+    (ρ : ℝ) (G : I → ℝ) (hG : ∀ j, 0 ≤ G j)
+    (hneighbor : ∀ (e : I × Fin 4) (he : ¬ poissonRectangleIsBoundarySide M R e),
+      e.1 ∈ poissonRectangleVertexPatch M i →
+      (poissonRectanglePartner M R e he).1 ∈ poissonRectangleVertexPatch M i →
+      ‖poissonRectangleCellMean (M.cells e.1) f -
+        poissonRectangleCellMean (M.cells (poissonRectanglePartner M R e he).1) f‖ ≤
+        Real.sqrt ρ * (G e.1 + G (poissonRectanglePartner M R e he).1))
+    (hboundary : ∀ e ∈ sides,
+      e.1 ∈ poissonRectangleVertexPatch M i →
+      ‖poissonRectangleCellMean (M.cells e.1) f‖ ≤ Real.sqrt ρ * G e.1) :
+    ‖poissonRectangleAveragingData M sides f ((M.cells i).vertex a) -
+      poissonRectangleCellMean (M.cells i) f‖ ≤
+      7 * Real.sqrt ρ * Real.sqrt (∑ j ∈ poissonRectangleVertexPatch M i, G j ^ 2) := by
+  classical
+  let z : M.Vertex := ⟨(M.cells i).vertex a, ⟨(i, a), rfl⟩⟩
+  let K := Real.sqrt (∑ j ∈ poissonRectangleVertexPatch M i, G j ^ 2)
+  let A (j : I) := poissonRectangleCellMean (M.cells j) f
+  have hk : 0 ≤ K := Real.sqrt_nonneg _
+  have hmem (j : I) (hj : ∃ b : Fin 4, (M.cells j).vertex b = z.val) :
+      j ∈ poissonRectangleVertexPatch M i := by
+    obtain ⟨b, hb⟩ := hj
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, a, b, hb.symm⟩
+  have hVertex (j : I) (hj : ∃ b : Fin 4, (M.cells j).vertex b = z.val) : G j ≤ K := by
+    apply (sq_le_sq₀ (hG j) hk).mp
+    rw [Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
+    exact Finset.single_le_sum (fun _ _ => sq_nonneg _) (hmem j hj)
+  have hChain (cells : ℕ → I) (m : ℕ) (hm : m ≤ 3)
+      (hnodes : ∀ k ≤ m, ∃ b : Fin 4, (M.cells (cells k)).vertex b = z.val)
+      (hpath : ∀ k < m, ∃ e : I × Fin 4, ∃ he : ¬ poissonRectangleIsBoundarySide M R e,
+        cells k = e.1 ∧ cells (k + 1) = (poissonRectanglePartner M R e he).1) :
+      ‖A (cells 0) - A (cells m)‖ ≤ 6 * Real.sqrt ρ * K := by
+    change dist (A (cells 0)) (A (cells m)) ≤ _
+    calc
+      _ ≤ ∑ _ ∈ Finset.range m, Real.sqrt ρ * (2 * K) := by
+        refine dist_le_range_sum_of_dist_le (f := fun k => A (cells k)) m ?_
+        intro k hk
+        have hleft := hmem _ (hnodes k hk.le)
+        have hright := hmem _ (hnodes (k + 1) hk)
+        have hsum := add_le_add (hVertex _ (hnodes k hk.le)) (hVertex _ (hnodes (k + 1) hk))
+        obtain ⟨e, he, h₀, h₁⟩ := hpath k hk
+        simp only [h₀, h₁] at hleft hright hsum ⊢
+        rw [dist_eq_norm]
+        exact (hneighbor e he hleft hright).trans
+          (mul_le_mul_of_nonneg_left (hsum.trans_eq (by ring)) (Real.sqrt_nonneg _))
+      _ = (m : ℝ) * (Real.sqrt ρ * (2 * K)) := by
+        rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+      _ ≤ (3 : ℝ) * (Real.sqrt ρ * (2 * K)) :=
+        mul_le_mul_of_nonneg_right (by exact_mod_cast hm) (by positivity)
+      _ = _ := by ring
+  change ‖poissonRectangleAveragingData M sides f z.val - A i‖ ≤ 7 * Real.sqrt ρ * K
+  obtain ⟨cells, m, hm, hstart, hnodes, hpath, hterminal⟩ := hgeometry
+  rcases hterminal with ⟨hz, e, he⟩ | ⟨hz, hend⟩
+  · have hb := (hboundary (cells m, e) he (hmem _ (hnodes m le_rfl))).trans
+      (mul_le_mul_of_nonneg_left (hVertex _ (hnodes m le_rfl)) (Real.sqrt_nonneg _))
+    rw [poissonRectangleAveragingData, ite_eq_left hz, zero_sub, norm_neg, ← hstart]
+    calc
+      ‖A (cells 0)‖ = ‖(A (cells 0) - A (cells m)) + A (cells m)‖ := by rw [sub_add_cancel]
+      _ ≤ ‖A (cells 0) - A (cells m)‖ + ‖A (cells m)‖ := norm_add_le _ _
+      _ ≤ 6 * Real.sqrt ρ * K + Real.sqrt ρ * K := add_le_add (hChain cells m hm hnodes hpath) hb
+      _ = _ := by ring
+  · rw [poissonRectangleAveragingData_free M sides f z hz, ← hend, norm_sub_rev, ← hstart]
+    exact (hChain cells m hm hnodes hpath).trans (by
+      nlinarith only [mul_nonneg (Real.sqrt_nonneg ρ) hk])
+
 /-- Each nodal value of the full-Dirichlet averaging interpolant differs
 from the cell mean by at most seven times the square root of the aspect
 cap times the patch derivative norm. -/
@@ -40,51 +141,17 @@ theorem poissonRectangleAveragingData_nodal_patch_bound
     ‖poissonRectangleAveragingData M (poissonRectangleDirichletSides M R) f ((M.cells i).vertex a) -
       poissonRectangleCellMean (M.cells i) f‖ ≤
       7 * Real.sqrt ρ * Real.sqrt (∑ j ∈ poissonRectangleVertexPatch M i, G j ^ 2) := by
-  classical
-  let z : M.Vertex := ⟨(M.cells i).vertex a, ⟨(i, a), rfl⟩⟩
-  let S := poissonRectangleDirichletSides M R
-  let K := Real.sqrt (∑ j ∈ poissonRectangleVertexPatch M i, G j ^ 2)
-  have hk : 0 ≤ K := Real.sqrt_nonneg _
-  have hVertex (j : I) (hj : ∃ b : Fin 4, (M.cells j).vertex b = z.val) : G j ≤ K := by
-    obtain ⟨b, hb⟩ := hj
-    have hm : j ∈ poissonRectangleVertexPatch M i :=
-      Finset.mem_filter.mpr ⟨Finset.mem_univ _, a, b, hb.symm⟩
-    have hn : 0 ≤ G j := (Real.sqrt_nonneg _).trans (hG j 0)
-    apply (sq_le_sq₀ hn hk).mp
-    rw [Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
-    exact Finset.single_le_sum (fun _ _ => sq_nonneg _) hm
-  have hChain (cells : ℕ → I) (m : ℕ) (hm : m ≤ 3)
-      (h : ∀ k ≤ m, ∃ b : Fin 4, (M.cells (cells k)).vertex b = z.val) :
-      (∑ k ∈ Finset.range m, (G (cells k) + G (cells (k + 1)))) ≤ 6 * K := by
-    calc
-      _ ≤ ∑ _ ∈ Finset.range m, 2 * K := by
-        refine Finset.sum_le_sum fun k hₖ => ?_
-        have hₖ := Finset.mem_range.mp hₖ
-        exact (add_le_add (hVertex _ (h k hₖ.le))
-          (hVertex _ (h (k + 1) (Nat.succ_le_of_lt hₖ)))).trans_eq (by ring)
-      _ = (m : ℝ) * (2 * K) := by rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-      _ ≤ (3 : ℝ) * (2 * K) := mul_le_mul_of_nonneg_right (by exact_mod_cast hm) (by positivity)
-      _ = _ := by ring
-  change ‖poissonRectangleAveragingData M S f z.val - poissonRectangleCellMean (M.cells i) f‖ ≤
-    7 * Real.sqrt ρ * K
-  by_cases hz : z.val ∈ M.essentialSides S
-  · obtain ⟨cells, m, e, hm, hstart, he, _, hnodes, hpath⟩ :=
-      poissonRectangle_essential_vertex_sideChain M R z hz i ⟨a, rfl⟩
-    have h := poissonRectangleAveragingData_essential_error_le M R S hf z hz ha G hG cells m e
-      (hzero (cells m, e) he) hpath
-    rw [hstart] at h
-    refine h.trans ((mul_le_mul_of_nonneg_left (add_le_add (hChain cells m hm hnodes)
-      (hVertex _ (hnodes m le_rfl))) (Real.sqrt_nonneg _)).trans_eq ?_)
-    ring
-  · let j := poissonRectangleAveragingCell M z
-    obtain ⟨cells, m, hm, hstart, hend, hnodes, hpath⟩ :=
-      poissonRectangle_free_vertex_sideChain M R z hz i j ⟨a, rfl⟩
-        (poissonRectangleAveragingCell_hasVertex M z)
-    have h := poissonRectangleAveragingData_free_error_le M R S hf z hz ha G hG cells m hend hpath
-    rw [hstart] at h
-    refine h.trans ((mul_le_mul_of_nonneg_left (hChain cells m hm (fun k _ => hnodes k))
-      (Real.sqrt_nonneg _)).trans ?_)
-    nlinarith only [mul_nonneg (Real.sqrt_nonneg ρ) hk]
+  refine poissonRectangleAveragingData_nodal_patch_bound_of_sideBounds M R _ f i a
+    (poissonRectangleAveragingSideChain_fullDirichlet M R i a) ρ G
+    (fun j => (Real.sqrt_nonneg _).trans (hG j 0)) ?_ ?_
+  · intro e he _ _
+    rw [mul_add]
+    refine (poissonRectangle_neighbor_cellMean_le M R e he hf).trans (add_le_add ?_ ?_)
+    · exact mul_le_mul (Real.sqrt_le_sqrt (ha _)) (hG _ _) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+    · exact mul_le_mul (Real.sqrt_le_sqrt (ha _)) (hG _ _) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  · intro e he _
+    exact (poissonRectangle_cellMean_le_of_zero_on_side (M.cells e.1) e.2 hf (hzero e he)).trans
+      (mul_le_mul (Real.sqrt_le_sqrt (ha _)) (hG _ _) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
 
 /-- A coordinate derivative of a smooth representative is controlled
 by the physical Sobolev gradient on the cell. -/

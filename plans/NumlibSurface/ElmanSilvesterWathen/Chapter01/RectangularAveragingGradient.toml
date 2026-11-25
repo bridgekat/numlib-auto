@@ -1,6 +1,15 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
 
 [[node]]
+id = "PoissonRectangleAveragingSideChain"
+
+[[node]]
+id = "poissonRectangleAveragingSideChain_fullDirichlet"
+
+[[node]]
+id = "poissonRectangleAveragingData_nodal_patch_bound_of_sideBounds"
+
+[[node]]
 id = "poissonRectangleAveragingData_nodal_patch_bound"
 source = "elman2014finite, Lemma 1.26, local nodal averaging"
 

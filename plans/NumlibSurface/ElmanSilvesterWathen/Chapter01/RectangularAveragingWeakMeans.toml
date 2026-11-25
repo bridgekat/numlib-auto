@@ -1,0 +1,37 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangleSideMean"
+source = "elman2014finite, Lemma 1.26, weak trace and cell averages"
+
+[[node]]
+id = "poissonRectangle_sideMean_sub_cellMean_le_weak"
+source = "elman2014finite, Lemma 1.26, weak trace and cell averages"
+
+[[node]]
+id = "poissonRectangleSideMean_partner_eq"
+source = "elman2014finite, Lemma 1.26, weak trace and cell averages"
+
+[[node]]
+id = "poissonRectangle_neighbor_cellMean_le_weak"
+source = "elman2014finite, Lemma 1.26, weak trace and cell averages"
+
+[[node]]
+id = "poissonRectangleSideTrace_ae_eq_zero_of_boundaryTrace_eq_zero"
+source = "elman2014finite, Lemma 1.26, weak trace and cell averages"
+
+[[node]]
+id = "poissonRectangle_cellMean_le_of_zero_sideTrace"
+source = "elman2014finite, Lemma 1.26, weak trace and cell averages"
+
+[[node]]
+id = "poissonRectangleAveragingData_nodal_patch_bound_weak_of_sideChain"
+source = "elman2014finite, Lemma 1.26, weak trace and cell averages"
+
+[[node]]
+id = "poissonRectangleAveragingData_nodal_patch_bound_weak"
+source = "elman2014finite, Lemma 1.26, local nodal averaging"
+
+[[node]]
+id = "poissonRectangleAveragingInterpolant_fullDirichlet_spec"
+source = "elman2014finite, Lemma 1.26, conforming local averaging"

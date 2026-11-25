@@ -213,13 +213,13 @@ source = 'elman2014finite, Theorem 1.21, (1.81), rectangular branch'
 [[node]]
 id = 'lemma_1_26'
 kind = 'theorem'
-desc = 'For each e∈H_E₀¹ choose one boundary-preserving Clément quasi-interpolant e_h*∈S₀ʰ. Bound the local L² error by C₁ h_T‖∇e‖_ω̃T and the edge L² trace error by C₂ h_E^(1/2)‖∇e‖_ω̃T, with the vertex patch and constants controlled by patch shape regularity.'
+desc = 'The actual conforming Clément interpolant satisfies both physical patch estimates for full Dirichlet data and for mixed data with the required whole-side vertex chains. Discharge those chains for regular fitted mixed domains.'
 source = 'elman2014finite, Lemma 1.26, (1.102)–(1.103)'
 
 [[node]]
 id = 'remark_1_28'
 kind = 'theorem'
-desc = 'The physical indicator and its summed bound from one conforming interpolant are verified. The solved correction controls the projected volume residual and the weighted midpoint side moment. Discharge the interpolation premise and resolve recovery of the full side residual, including its odd affine component. Comparative computational accuracy is empirical.'
+desc = 'The physical indicator and summed reliability bound (1.108) are verified for the full Dirichlet and side-chain cases. The solved correction controls the projected volume residual and the weighted midpoint side moment. Resolve recovery of the full side residual, including its odd affine component. Comparative computational accuracy is empirical.'
 source = 'elman2014finite, Remark 1.28, (1.108)–(1.110)'
 deps = ["poissonBubbleEstimator", "lemma_1_26", "lemma_1_27_rectangle"]
 

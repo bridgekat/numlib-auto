@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'poissonRectangle_explicitResidual_reliable_of_sideChains'
+source = 'elman2014finite, Remark 1.28, (1.108), using the rectangular Clément interpolant'
+
+[[node]]
+id = 'poissonRectangle_explicitResidual_reliable_fullDirichlet'
+source = 'elman2014finite, Remark 1.28, (1.108), full Dirichlet boundary'
