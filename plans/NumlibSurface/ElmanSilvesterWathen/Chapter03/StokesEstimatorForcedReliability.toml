@@ -1,0 +1,15 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangleResidualOscillationSq'
+
+[[node]]
+id = 'stokesRectangleForcedEstimatorSq'
+
+[[node]]
+id = 'stokesRectangleWeightedSq_le_correction_oscillation'
+source = 'elman2014finite, §3.4.2, (3.147) and (3.150), extension to L² residuals'
+
+[[node]]
+id = 'stokesRectangleReliability_of_momentumDual'
+source = 'elman2014finite, §3.4.2, (3.147), (3.149)–(3.150), extension to L² residuals'

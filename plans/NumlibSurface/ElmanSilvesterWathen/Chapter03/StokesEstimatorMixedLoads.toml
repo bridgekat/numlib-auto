@@ -1,0 +1,22 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangleMixedMomentumLoad'
+source = 'elman2014finite, §3.4.2, (3.140)–(3.143), with an added L² body force'
+
+[[node]]
+id = 'stokesRectangleForcedMomentum'
+
+[[node]]
+id = 'stokesRectangleMixedStress'
+
+[[node]]
+id = 'stokesRectangleMixedStress_eq_zero_of_essential'
+
+[[node]]
+id = 'stokesRectangleMixedMomentum_eq_dual'
+source = 'elman2014finite, §3.4.2, (3.143), with an added L² body force'
+
+[[node]]
+id = 'theorem_3_18_reliability_with_oscillation'
+source = 'elman2014finite, §3.4.2, (3.147)–(3.150), oscillation-corrected extension'

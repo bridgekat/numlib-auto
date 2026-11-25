@@ -72,14 +72,14 @@ deps = ["definition_3_5", "stabilizedStokesMixedForm", "lemma_3_15", "lemma_3_16
 id = 'theorem_3_18'
 kind = 'theorem'
 desc = """
-For fitted, shape-regular rectangular Q₁–P₀ with zero volume force and matching
-full Dirichlet data, the physical solved estimator has the global
-C/γΩ reliability and the cell-and-neighbors efficiency bounds. The pressure and
-gradient norms, arclength stress residual, and generally affine velocity
-divergence are verified on the fitted cells. Extend the solved-estimator
-reliability to mixed essential–natural data. Tractions with a component
-invisible to the midpoint moment require a separate boundary residual term or
-a representability condition.
+The physical solved estimator has global C/γΩ reliability and local
+cell-and-neighbors efficiency for matching full Dirichlet data and zero
+body force. The fitted mixed-boundary Q₁–P₀ reliability extension allows
+L² body force and natural traction, with volume and side oscillation,
+actual arclength and control of the physical gradient and pressure
+error. Establish mixed unaugmented reliability when the odd stresses
+can be absorbed and local mixed efficiency under the appropriate data
+oscillation conditions.
 """
 source = 'elman2014finite, Theorem 3.18, (3.147)–(3.148), (3.150)'
 deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11"]
