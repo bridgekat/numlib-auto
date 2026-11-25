@@ -1,0 +1,5 @@
+namespace = 'EuclideanSpace'
+
+[[node]]
+id = 'integral_axisBox_prod'
+source = 'elman2014finite, §3.3.4, Cartesian tensor element integration'

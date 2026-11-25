@@ -779,6 +779,7 @@ import Numlib.MeasureTheory.Function.LpSpace.Convergence
 import Numlib.MeasureTheory.Function.LpSpace.Duality
 import Numlib.MeasureTheory.Function.LpSpace.KolmogorovRiesz
 import Numlib.MeasureTheory.Function.LpSpace.Order
+import Numlib.MeasureTheory.Integral.AxisBox
 import Numlib.MeasureTheory.Integral.Bochner.Basic
 import Numlib.MeasureTheory.Integral.Bochner.Set
 import Numlib.MeasureTheory.Integral.IntegrableOn

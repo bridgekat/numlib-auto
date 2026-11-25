@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.MeasureTheory.Integral.Pi
+import Numlib.MeasureTheory.Integral.AxisBox
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickInterpolation
 
 /-! # Cartesian brick midpoint divergence rows -/
@@ -15,26 +15,6 @@ open scoped Interval
 noncomputable section
 
 local notation "V" => EuclideanSpace ℝ (Fin 3)
-
-private theorem axisBox_integral_prod {d : ℕ} (a b : Fin d → ℝ) (f : Fin d → ℝ → ℝ) :
-    (∫ x in (axisBox a b : Set (EuclideanSpace ℝ (Fin d))), ∏ i, f i (x i)) =
-      ∏ i, ∫ t in Ioo (a i) (b i), f i t := by
-  let e := (MeasurableEquiv.toLp 2 (Fin d → ℝ)).symm
-  let s : Set (Fin d → ℝ) := Set.pi Set.univ (fun i => Ioo (a i) (b i))
-  have he : e ⁻¹' s = (axisBox a b : Set (EuclideanSpace ℝ (Fin d))) := by
-    ext x
-    simp [s, e]
-  rw [← he]
-  calc
-    _ = (∫ x in s, ∏ i, f i (x i)) :=
-      (PiLp.volume_preserving_ofLp (Fin d)).setIntegral_preimage_emb
-        e.measurableEmbedding (fun x => ∏ i, f i (x i)) s
-    _ = _ := by
-      have hm : (volume : Measure (Fin d → ℝ)) =
-          Measure.pi (fun _ : Fin d => (volume : Measure ℝ)) := volume_pi
-      dsimp only [s]
-      rw [hm, Measure.restrict_pi_pi]
-      exact integral_fintype_prod_eq_prod f
 
 /-- The affine shape on an interval, with value one at the endpoint selected
 by the octant sign. The sign is negative below the common node and positive
@@ -106,7 +86,7 @@ theorem stokesBrickMacroelementCenterShape_pressureRow
     intro i hi
     simp only [ite_eq_right (Finset.mem_erase.mp hi).1]
   simp_rw [hf]
-  rw [axisBox_integral_prod, ← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ a)]
+  rw [integral_axisBox_prod, ← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ a)]
   have h₀ : (∫ t in Ioo 0 (h a), f a t) = -sign a := by
     simp only [f, eq_self, ite_true, setIntegral_const,
       Real.volume_real_Ioo_of_le (hh a).le, sub_zero, smul_eq_mul]
@@ -144,7 +124,7 @@ theorem stokesBrickMacroelementFaceMeasure_real_univ (h : Fin 3 → ℝ)
           h (a.succAbove j) := by
         rw [setIntegral_const, Real.volume_real_Ioo_of_le (hh _).le, sub_zero, smul_eq_mul, mul_one]
       simpa only [Finset.prod_const_one, hlen] using
-        (axisBox_integral_prod (fun _ : Fin 2 => 0) (fun j => h (a.succAbove j))
+        (integral_axisBox_prod (fun _ : Fin 2 => 0) (fun j => h (a.succAbove j))
           (fun _ _ => 1))
 
 end
