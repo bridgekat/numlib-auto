@@ -80,6 +80,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.StationaryNeumann
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.MinresLocal
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.PlanarP1Refinement
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.AlgebraicMultigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareConditionAsymptotics
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquarePhysicalStencil
@@ -474,7 +475,7 @@ GMRES bound for exact invertible block preconditioning.
 | §2.2 Preconditioning | `Chapter02.Section02`, `Chapter02.ModifiedCholesky`, `Chapter02.PoissonSubdomain` | PCG, splittings, incomplete Cholesky, and subdomain solves |
 | §2.3 Singular systems | `Chapter02.Section03`, `Chapter02.StationaryNeumann` | Compatible range solve, CG, and PCG |
 | §2.4 Lanczos and MINRES | `Chapter02.Section04`, `Chapter02.MinresLocal` | Short recurrence and spectral bounds |
-| §2.5 Multigrid | `Chapter02.Section05` | Galerkin correction, cycles, and smoothing |
+| §2.5 Multigrid | `Chapter02.Section05`, `Chapter02.PlanarP1Refinement` | Galerkin correction, physical prolongation, cycles, and smoothing |
 | §3.1 Reference problems | `Chapter03.Section01` | Classical equations, flux, reference flows |
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
 | §3.3 Mixed Galerkin approximation | `Chapter03.Section03`, `Chapter03.RectangularDiscontinuousPressure` | Saddle matrix, pressure kernels, and cell flux |

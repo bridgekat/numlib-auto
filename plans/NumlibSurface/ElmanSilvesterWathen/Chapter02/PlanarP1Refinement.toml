@@ -1,0 +1,49 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'PoissonP1MeshData.freeRep'
+source = 'elman2014finite, (2.43), continuous representative of the free nodal space'
+
+[[node]]
+id = 'PoissonP1MeshData.Refines'
+source = 'elman2014finite, (2.42), geometric refinement and common homogeneous trace'
+
+[[node]]
+id = 'poissonP1_refinement_inclusion'
+source = 'elman2014finite, (2.42), inclusion of the coarse homogeneous space'
+
+[[node]]
+id = 'PoissonP1MeshData.freeRep_inclusion'
+source = 'elman2014finite, (2.43), inclusion preserves the continuous representative'
+
+[[node]]
+id = 'PoissonP1MeshData.FreeNode'
+source = 'elman2014finite, (2.43), physical free nodal indices'
+
+[[node]]
+id = 'PoissonP1MeshData.freeNodalCoords'
+source = 'elman2014finite, (2.43), evaluation gives free nodal coordinates'
+
+[[node]]
+id = 'PoissonP1MeshData.freeNodalBasis'
+source = 'elman2014finite, (2.43), free physical nodal basis'
+
+[[node]]
+id = 'PoissonP1MeshData.freeNodalBasis_repr'
+source = 'elman2014finite, (2.43), nodal basis coordinates'
+
+[[node]]
+id = 'poissonP1Prolongation'
+source = 'elman2014finite, (2.43), coarse-to-fine physical nodal interpolation matrix'
+
+[[node]]
+id = 'poissonP1Prolongation_apply'
+source = 'elman2014finite, (2.43), entries are coarse hat values at fine nodes'
+
+[[node]]
+id = 'poissonP1Prolongation_expand'
+source = 'elman2014finite, (2.43), fine nodal expansion of each coarse hat'
+
+[[node]]
+id = 'poissonP1Prolongation_transpose_load'
+source = 'elman2014finite, (2.44), physical load restriction by the transpose'

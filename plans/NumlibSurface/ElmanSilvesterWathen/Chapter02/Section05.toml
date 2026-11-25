@@ -388,18 +388,6 @@ id = 'poissonCoarseMatrix_assembly'
 source = 'elman2014finite, (2.48), following paragraph'
 
 [[node]]
-id = 'poissonP1_refinement_inclusion'
-kind = 'theorem'
-desc = '''
-Given a compatible conforming triangular refinement with designated homogeneous
-boundary edges for the same trace, construct the inclusion of the coarse free
-P₁ subspace into the fine one. In nodal bases, identify the basis prolongation
-columns with fine nodal values of the corresponding coarse functions.
-'''
-deps = ["poissonCoarseMatrix_assembly", "theorem_2_9_p1", "_root_.ElmanSilvesterWathen.Chapter01.quasiUniformMassBounds"]
-source = 'elman2014finite, (2.42)–(2.44), physical P₁ refinement'
-
-[[node]]
 id = 'poissonSineBasis'
 source = 'elman2014finite, §1.6, orthogonality and completeness of the interval sine modes'
 

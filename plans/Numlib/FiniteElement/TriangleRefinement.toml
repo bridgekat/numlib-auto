@@ -1,0 +1,3 @@
+[[node]]
+id = "Triangulation.IsPiecewisePoly.of_refinement"
+source = "elman2014finite, equations (2.42)–(2.43), chart composition on refined triangles"

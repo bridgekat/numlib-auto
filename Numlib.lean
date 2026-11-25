@@ -544,6 +544,7 @@ import Numlib.FiniteElement.SpatialNodalMass
 import Numlib.FiniteElement.TensorLagrange
 import Numlib.FiniteElement.TensorSignedFaces
 import Numlib.FiniteElement.Triangle
+import Numlib.FiniteElement.TriangleRefinement
 import Numlib.FloatingPoint.Givens
 import Numlib.FloatingPoint.Householder
 import Numlib.FloatingPoint.InnerProduct
