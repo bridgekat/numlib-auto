@@ -179,3 +179,15 @@ source = 'elman2014finite, §1.5.2, arclength of the refinement incidence'
 [[node]]
 id = 'poissonRectangleTriangle_le_owner'
 source = 'elman2014finite, §1.5.2, an open triangle lies in its original rectangle'
+
+[[node]]
+id = "poissonRectanglePhysicalIncidence_iff_of_partner"
+
+[[node]]
+id = "poissonRectangle_integral_eq_sum_owner"
+
+[[node]]
+id = "poissonRectangle_sum_over_owners"
+
+[[node]]
+id = "poissonRectangle_sum_over_physical_incidences"

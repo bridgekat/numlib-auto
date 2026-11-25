@@ -115,12 +115,12 @@ id = "navierStokesResidualLocalizationOtherMeshes"
 kind = "theorem"
 source = 'elman2014finite, Eqs. (8.62)–(8.63), remaining geometry and boundary branches'
 desc = """
-The enclosed and mixed identities on physical triangulations are proved. Extend the
-localization to the physical rectangular cell volumes and skeleton, cancelling the
-traction jumps on refinement edges inside a single rectangle. Use the same sign for
-any further conforming cell geometry.
+Both the enclosed and mixed identities are proved on physical triangulations and on
+fitted rectangular meshes, including split sides and cancellation inside each physical
+rectangle. Extend to other conforming polygonal or three-dimensional geometries with
+the corresponding Sobolev Green and trace identities.
 """
-deps = ["equation_8_63_mixed"]
+deps = ["equation_8_63_mixed", "equation_8_63_rectangular"]
 
 [[node]]
 id = "lemma_8_10"

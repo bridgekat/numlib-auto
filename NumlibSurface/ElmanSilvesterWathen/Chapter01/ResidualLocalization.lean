@@ -322,7 +322,8 @@ def PoissonRectangleQ1Mesh.IsPhysicalIncidence (e : TriSide) : Prop :=
   M.triangulation.IsBoundaryEdge e.1 e.2 ∨
     ∃ S b, M.triangulation.IsPartner e.1 e.2 S b ∧ M.owner e.1 ≠ M.owner S
 
-private theorem physicalIncidence_iff_of_partner {T S : M.triangulation.elems} {a b : Fin 3}
+/-- A paired incidence lies on the rectangular skeleton exactly when its owners differ. -/
+theorem poissonRectanglePhysicalIncidence_iff_of_partner {T S : M.triangulation.elems} {a b : Fin 3}
     (h : M.triangulation.IsPartner T a S b) :
     M.IsPhysicalIncidence (T, a) ↔ M.owner T ≠ M.owner S := by
   constructor
@@ -373,8 +374,8 @@ def poissonRectangleIsBoundarySide (e : RectSide) : Prop :=
 private theorem partner_physical {T S : M.triangulation.elems} {a b : Fin 3}
     (h : M.triangulation.IsPartner T a S b) (hp : M.IsPhysicalIncidence (T, a)) :
     M.IsPhysicalIncidence (S, b) :=
-  (physicalIncidence_iff_of_partner M h.symm).mpr
-    ((physicalIncidence_iff_of_partner M h).mp hp).symm
+  (poissonRectanglePhysicalIncidence_iff_of_partner M h.symm).mpr
+    ((poissonRectanglePhysicalIncidence_iff_of_partner M h).mp hp).symm
 
 /-- The other rectangular incidence across an interior whole side. -/
 def poissonRectanglePartner (e : RectSide) (he : ¬ poissonRectangleIsBoundarySide M R e) :
@@ -606,8 +607,9 @@ private theorem union_owner_ae_eq (i : I) :
     exact Set.mem_iUnion.mpr ⟨⟨t, he⟩, ht⟩
 
 open Classical in
-private theorem rectangle_integral_eq_sum_owner (i : I) (g : V → ℝ)
-    (hg : IntegrableOn g (Ω : Set V)) :
+/-- Integration on a physical rectangle splits over its open refinement triangles. -/
+theorem poissonRectangle_integral_eq_sum_owner (i : I) (g : V → ℝ)
+    (hg : IntegrableOn g (C°[i] : Set V)) :
     (∫ x, g x ∂μ[C°[i]]) =
       ∑ t : {t : M.triangulation.elems // M.owner t = i}, ∫ x, g x ∂μ[M.triangulation.Kopens t.val] := by
   classical
@@ -623,13 +625,18 @@ private theorem rectangle_integral_eq_sum_owner (i : I) (g : V → ℝ)
         (Measure.sum_fintype _))
   rw [hm]
   exact integral_finsetSum_measure (fun t _ =>
-    (show Integrable g μ[Ω] from hg).mono_measure
-      (Measure.restrict_mono (M.triangulation.Kopens_le t.val) le_rfl))
+    hg.mono_set (by
+      intro x hx
+      have hcell := poissonRectangleTriangle_le_owner M t.val hx
+      change x ∈ (M.cells (M.owner t.val)).cell at hcell
+      rw [t.property] at hcell
+      exact hcell))
 
 variable [Fintype I]
 
 open Classical in
-private theorem sum_over_owners (g : M.triangulation.elems → ℝ) :
+/-- A sum over the fibers of the owner map partitions the sum over refinement triangles. -/
+theorem poissonRectangle_sum_over_owners (g : M.triangulation.elems → ℝ) :
     (∑ i, ∑ t : {t : M.triangulation.elems // M.owner t = i}, g t.val) = ∑ t, g t := by
   classical
   let e : (Σ i, {t : M.triangulation.elems // M.owner t = i}) ≃ M.triangulation.elems :=
@@ -659,8 +666,9 @@ private theorem rectangle_load_sum (ΓD : Set V) (f : L²[Ω])
     exact integral_congr_ae ((Lp.coeFn_monoMeasureL _ _).mul (fn_restrictL (M.triangulation.Kopens_le t) v))
   have hi : IntegrableOn (fun x => f x * fn v x) (Ω : Set V) :=
     (Lp.memLp f).integrable_mul (Lp.memLp (weakDeriv v 0))
-  simp only [hrect, htri, rectangle_integral_eq_sum_owner M _ _ hi]
-  exact sum_over_owners M (fun t => ∫ x, f x * fn v x ∂μ[M.triangulation.Kopens t])
+  simp only [hrect, htri]
+  simp_rw [fun i => poissonRectangle_integral_eq_sum_owner M i _ (hi.mono_set (M.cell_le i))]
+  exact poissonRectangle_sum_over_owners M (fun t => ∫ x, f x * fn v x ∂μ[M.triangulation.Kopens t])
 
 
 /-- Each physical interior side carries half the sum of the two outward fluxes.
@@ -704,7 +712,7 @@ private theorem triangleQ1_edgeResidual_zero (ΓD : Set V) (f : L²[Ω])
   have hp : M.triangulation.IsPartner t a s.1 s.2 :=
     M.triangulation.isPartner_partner t a hb
   have ho : M.owner t = M.owner s.1 := not_not.mp fun hn =>
-    he ((physicalIncidence_iff_of_partner M hp).mpr hn)
+    he ((poissonRectanglePhysicalIncidence_iff_of_partner M hp).mpr hn)
   filter_upwards [triangleQ1_flux_neg_of_same_owner M uh hp ho] with x hx
   rw [poissonResiduals_interior τ ΓD f gN _ hp x, hx, add_neg_cancel, zero_div]
 
@@ -764,7 +772,8 @@ theorem PoissonRectangleQ1Mesh.physicalIncidence_segment_subset_frontier
 
 open scoped Classical in
 omit [Fintype I] in
-private theorem sum_over_physical_incidences (g : TriSide → ℝ)
+/-- A sum supported on physical incidences omits all internal refinement edges. -/
+theorem poissonRectangle_sum_over_physical_incidences (g : TriSide → ℝ)
     (hg : ∀ e, ¬ M.IsPhysicalIncidence e → g e = 0) :
     ∑ e, g e = ∑ e ∈ Finset.univ.filter (M.IsPhysicalIncidence), g e := by
   classical
@@ -909,7 +918,7 @@ private theorem rectangle_subedge_sum (ΓD : Set V) (f : L²[Ω])
     _ = ∑ e, poissonRectangleSubedgePairing M ΓD gN uh v e := by
       refine Finset.sum_congr rfl fun e _ => integral_congr_ae ?_
       exact (poissonTriangleResidual_subedge_ae_eq M ΓD f gN uh e).mul Filter.EventuallyEq.rfl
-    _ = _ := sum_over_physical_incidences M (poissonRectangleSubedgePairing M ΓD gN uh v)
+    _ = _ := poissonRectangle_sum_over_physical_incidences M (poissonRectangleSubedgePairing M ΓD gN uh v)
       (poissonRectangleSubedgePairing_eq_zero M ΓD gN uh v)
 
 /-- **Equation (1.93)** of [elman2014finite] on the physical rectangular cell
@@ -937,7 +946,7 @@ private theorem sum_over_physical_sides (g : TriSide → ℝ)
     (hg : ∀ e, ¬ M.IsPhysicalIncidence e → g e = 0) :
     ∑ e, g e = ∑ e : RectSide, g (liftedSide M R e) := by
   classical
-  rw [sum_over_physical_incidences M g hg, ← Finset.sum_subtype_eq_sum_filter, Finset.subtype_univ]
+  rw [poissonRectangle_sum_over_physical_incidences M g hg, ← Finset.sum_subtype_eq_sum_filter, Finset.subtype_univ]
   exact (Fintype.sum_equiv R.side (fun e => g (liftedSide M R e))
     (fun e => g e.val) (fun _ => rfl)).symm
 
@@ -1091,7 +1100,8 @@ private theorem rectangle_dirichletForm_eq_sum (uh v : H₁[Ω]) (i : I) :
         Elliptic.dirichletForm (M.triangulation.Kopens t.val)
           (triangulationRestrictH1 τ t.val uh) (triangulationRestrictH1 τ t.val v) := by
   simp only [poissonRectangleRestrictH1, triangulationRestrictH1, dirichletForm_restrict_eq_integral]
-  exact rectangle_integral_eq_sum_owner M i _ (poissonEnergyDensity_integrable uh v)
+  exact poissonRectangle_integral_eq_sum_owner M i _
+    ((poissonEnergyDensity_integrable uh v).mono_measure (Measure.restrict_mono (M.cell_le i) le_rfl))
 
 omit [Fintype I] in
 private theorem triangleFluxPairing_neg_of_same_owner (hI : M.triangulation.InteriorEdgesSubset)
@@ -1128,15 +1138,15 @@ private theorem sum_owner_flux_eq_sum_sides (hI : M.triangulation.InteriorEdgesS
     have hcancel := M.triangulation.sum_interior_eq_zero_of_add_partner
       (fun t a => inside (t, a)) (fun t a s b hp => by
         by_cases ho : M.owner t = M.owner s
-        · have ht := (physicalIncidence_iff_of_partner M hp).not.2 (not_not.mpr ho)
-          have hs := (physicalIncidence_iff_of_partner M hp.symm).not.2 (not_not.mpr ho.symm)
+        · have ht := (poissonRectanglePhysicalIncidence_iff_of_partner M hp).not.2 (not_not.mpr ho)
+          have hs := (poissonRectanglePhysicalIncidence_iff_of_partner M hp.symm).not.2 (not_not.mpr ho.symm)
           simp only [inside, ht, hs, ite_false, g]
           by_cases hi : M.owner s = i
           · rw [ho, ite_eq_left hi, ite_eq_left hi, triangleFluxPairing_neg_of_same_owner M hI uh v hp ho,
               add_neg_cancel]
           · simp [ho, hi]
-        · simp [inside, (physicalIncidence_iff_of_partner M hp).2 ho,
-            (physicalIncidence_iff_of_partner M hp.symm).2 (Ne.symm ho)])
+        · simp [inside, (poissonRectanglePhysicalIncidence_iff_of_partner M hp).2 ho,
+            (poissonRectanglePhysicalIncidence_iff_of_partner M hp.symm).2 (Ne.symm ho)])
     rw [← Finset.sum_filter_add_sum_filter_not Finset.univ
       (fun e : TriSide => ¬ M.triangulation.IsBoundaryEdge e.1 e.2)]
     rw [hcancel, zero_add]

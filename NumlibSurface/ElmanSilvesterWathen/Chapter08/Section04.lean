@@ -35,9 +35,10 @@ trace, and the conforming discrete velocity space lies in this kernel.
 * Approximation and differentiability of a general nonsingular branch, stabilized
   mesh rates, and estimator reliability. The low-order cell reductions are in
   `Chapter08.LowOrderResidual`.
-* Localization is proved for physical planar triangulations with no slit edges,
-  broken $H^2$ velocity and broken $H^1$ pressure. Other cell geometries and
-  mixed-boundary localization are pending.
+* Localization is proved for enclosed and mixed problems on physical planar
+  triangulations with no slit edges, broken $H^2$ velocity and broken $H^1$
+  pressure. Fitted rectangular cells are handled in
+  `Chapter08.RectangularNavierStokesResidual`.
 -/
 
 namespace ElmanSilvesterWathen.Chapter08
