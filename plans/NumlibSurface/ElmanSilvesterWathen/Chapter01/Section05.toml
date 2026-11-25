@@ -219,7 +219,7 @@ source = 'elman2014finite, Lemma 1.26, (1.102)–(1.103)'
 [[node]]
 id = 'remark_1_28'
 kind = 'theorem'
-desc = 'Define the explicit local residual estimator by h_T²‖R_T‖²+Σ_E h_E‖R_E*‖². Prove the summed reliability bound and local bubble control of h_T‖R_T⁰‖ and h_E^(1/2)‖R_E*‖. Comparative computational accuracy is empirical.'
+desc = 'The physical indicator and its summed bound from one conforming interpolant are verified. Discharge the interpolation premise and establish the local bubble recovery for the volume and side residuals. Comparative computational accuracy is empirical.'
 source = 'elman2014finite, Remark 1.28, (1.108)–(1.110)'
 deps = ["poissonBubbleEstimator", "lemma_1_26", "lemma_1_27_rectangle"]
 

@@ -211,3 +211,7 @@ source = "elman2014finite, Eqs. (1.94) and (1.97)"
 [[node]]
 id = "exists_poissonRectangle_centered_H1"
 source = "elman2014finite, Lemma 3.16, constant subtraction on a cell"
+
+[[node]]
+id = 'poissonRectangleEdgeResidual_memLp'
+source = 'elman2014finite, (1.93), square-integrability on physical side incidences'

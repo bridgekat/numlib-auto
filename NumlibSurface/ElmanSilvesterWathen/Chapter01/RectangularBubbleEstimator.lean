@@ -540,20 +540,8 @@ theorem poissonRectangleBubbleRep_zero_on_essential (i : I) (v : Q[i]) {a : Fin 
 
 private theorem sideMeasure_le_boundary {e : I × Fin 4}
     (he : poissonRectangleIsBoundarySide M R e) : λ[e] ≤ M.triangulation.boundaryMeasure := by
-  let t := (R.side e).val
-  have h : M.triangulation.IsBoundaryEdge t.1 t.2 := he
-  have hm : edgeMeasure (t.1.val t.2) (t.1.val (t.2 + 1)) = λ[e] := by
-    rcases R.endpoints e with ⟨hP, hQ⟩ | ⟨hP, hQ⟩
-    · unfold poissonRectangleSideMeasure
-      change t.1.val t.2 = _ at hP
-      change t.1.val (t.2 + 1) = _ at hQ
-      rw [hP, hQ]
-    · unfold poissonRectangleSideMeasure
-      change t.1.val t.2 = _ at hP
-      change t.1.val (t.2 + 1) = _ at hQ
-      rw [hP, hQ, edgeMeasure_symm]
-  rw [← hm]
-  exact M.triangulation.edgeMeasure_le_boundaryMeasure h
+  rw [← poissonRectangleSideMeasure_eq_triangleEdge M R e]
+  exact M.triangulation.edgeMeasure_le_boundaryMeasure he
 
 private theorem continuous_outwardFlux (uh : M.q1Space) (e : I × Fin 4) :
     Continuous (poissonRectangleOutwardFlux M R uh e) := by
@@ -572,7 +560,9 @@ private theorem memLp_continuous_side (e : I × Fin 4) {f : V → ℝ} (hf : Con
   obtain ⟨B, hB⟩ := (isCompact_segment P Q).exists_bound_of_continuousOn hf.continuousOn
   exact MemLp.of_bound hf.aestronglyMeasurable B ((ae_mem_segment P Q).mono fun x hx => hB x hx)
 
-private theorem memLp_rectangle_edgeResidual
+/-- The physical side residual is square-integrable for square-integrable
+natural data, including on the essential and shared incidences. -/
+theorem poissonRectangleEdgeResidual_memLp
     (gN : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN))
     (uh : M.q1Space) (e : I × Fin 4) :
     MemLp (poissonRectangleEdgeResidual M R ΓD gN uh e) 2 λ[e] := by
@@ -622,7 +612,7 @@ private theorem integrable_edgeResidual_mul_bubble
     (g : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN)) (v : Q[i]) (a : Fin 4) :
     Integrable (fun x => poissonRectangleEdgeResidual M R ΓD g uh (i, a) x * rep[i] v x)
       λ[(i, a)] := by
-  exact (memLp_rectangle_edgeResidual M R D g uh (i, a)).integrable_mul
+  exact (poissonRectangleEdgeResidual_memLp M R D g uh (i, a)).integrable_mul
     (memLp_continuous_side M (i, a) (bubbleRep_continuous M D i v))
 
 private def bubbleMoment (r : V → ℝ) (ν : Measure V)

@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'poissonRectangleExplicitEstimatorSq'
+source = 'elman2014finite, Remark 1.28 and (1.108)'
+
+[[node]]
+id = 'poissonRectangleExplicitEstimator'
+source = 'elman2014finite, Remark 1.28 and (1.108)'
+
+[[node]]
+id = 'poissonRectangleExplicitEstimator_sq'
+source = 'elman2014finite, Remark 1.28 and (1.108)'
+
+[[node]]
+id = 'poissonRectangleResidualAction_abs_le'
+source = 'elman2014finite, (1.108), global estimate of the localized residual action'
+
+[[node]]
+id = 'poissonRectangle_explicitResidual_reliable_of_interpolant'
+source = 'elman2014finite, (1.108), explicit reliability from one conforming quasi-interpolant'
