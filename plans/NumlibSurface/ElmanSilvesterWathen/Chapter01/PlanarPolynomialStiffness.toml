@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'poissonPk_inverse_family'
+source = 'elman2014finite, Lemma 1.27 and Remark 1.34, triangular inverse inequality'
+
+[[node]]
+id = 'poissonQk_inverse_family'
+source = 'elman2014finite, Lemma 1.27 and Remark 1.34, rectangular inverse inequality'
+
+[[node]]
+id = 'poissonPkNodalBasis_mem_traceKer'
+source = 'elman2014finite, Remark 1.34, homogeneous traces of triangular free nodal functions'
+
+[[node]]
+id = 'poissonQkNodalBasis_mem_traceKer'
+source = 'elman2014finite, Remark 1.34, homogeneous traces of rectangular free nodal functions'
+
+[[node]]
+id = 'remark_1_34'
+source = 'elman2014finite, Remark 1.34, (1.119), arbitrary fixed degree free planar stiffness bounds'

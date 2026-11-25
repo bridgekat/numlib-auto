@@ -131,3 +131,11 @@ source = 'elman2014finite, Theorem 1.21, continuous boundary data agree at all s
 [[node]]
 id = 'poissonQmConformingAssembly'
 source = 'elman2014finite, Theorem 1.21, conforming fitted rectangular Galerkin energy estimate (1.81)'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorNodalData'
+source = 'elman2014finite, Theorem 1.21, extend physical Cartesian coefficients'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorNodalData_apply'
+source = 'elman2014finite, Theorem 1.21, local nodal coefficient values'

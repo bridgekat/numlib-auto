@@ -19,26 +19,12 @@ source = 'elman2014finite, §1.6, (1.116), shape-regular quasi-uniform triangula
 
 
 [[node]]
-id = 'remark_1_32'
-kind = 'theorem'
-desc = 'For any fixed order m≥2, the 2D shape-regular quasi-uniform mass bounds persist for P_m and Q_m with c,C allowed to depend on m.'
-source = 'elman2014finite, Remark 1.32'
-deps = ["quasiUniformMassBounds"]
-
-[[node]]
 id = 'loadProjectionPreservesSolution'
 source = 'elman2014finite, §1.6, (1.118)'
 
 [[node]]
 id = 'poissonMatrixConditionNumber'
 source = 'elman2014finite, §1.6, following (1.118)'
-
-[[node]]
-id = 'remark_1_34'
-kind = 'theorem'
-desc = 'The same stiffness bounds and scaling hold for fixed m≥2, with constants depending on m.'
-source = 'elman2014finite, Remark 1.34'
-deps = ["theorem_1_33_triangular_freeNodes", "theorem_1_33_rectangular_freeNodes"]
 
 [[node]]
 id = 'poissonMassMatrix_bilinear'

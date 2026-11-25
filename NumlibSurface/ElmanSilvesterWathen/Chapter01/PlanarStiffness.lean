@@ -94,7 +94,8 @@ private theorem volumeNorm_sq_eq_sum {E : Type*} [Fintype E] (U : E → Opens V)
   exact (sum_cell_integrals U hU hcover hdisj hf).trans (Finset.sum_congr rfl fun e _ =>
     integral_congr_ae ((fn_restrictL (hU e) u).symm.mul (fn_restrictL (hU e) u).symm))
 
-private theorem gradNorm_sq_le_of_local_inverse {E : Type*} [Finite E] (U : E → Opens V)
+/-- Cellwise weak gradient inverse bounds sum to a mesh-wide squared estimate. -/
+theorem planarGradNorm_sq_le_of_local_inverse {E : Type*} [Finite E] (U : E → Opens V)
     (hU : ∀ e, U e ≤ D)
     (hcover : (⋃ e, (U e : Set V)) =ᵐ[volume] (D : Set V))
     (hdisj : Pairwise (fun e e' => AEDisjoint volume (U e : Set V) (U e' : Set V)))
@@ -141,7 +142,9 @@ theorem poissonFreeNodalMass_eq_submatrix (φ : Module.Basis I ℝ space) (ip : 
 private theorem dotProduct_self_nonnegative [Fintype J] (x : J → ℝ) : 0 ≤ x ⬝ᵥ x :=
   Finset.sum_nonneg fun _ _ => mul_self_nonneg _
 
-private theorem stiffness_of_mass_and_inverse [Fintype I] [Fintype J] [DecidableEq J] [Nonempty J]
+/-- Mass bounds, the mesh inverse estimate, and trace coercivity imply the
+stiffness Rayleigh and condition-number bounds on the free nodal span. -/
+theorem planarStiffness_of_mass_and_inverse [Fintype I] [Fintype J] [DecidableEq J] [Nonempty J]
     (φ : Module.Basis I ℝ space) (ip : J ↪ I) {B : BoundaryData D} (T : B.TraceFamily)
     {Γ : Set V} {p a b k h : ℝ} (hp : 0 < p) (ha : 0 < a) (hb : 0 < b) (hh : 0 < h)
     (hP : ∀ v ∈ (poissonBoundaryTrace T Γ).ker, ‖poissonVolumeValue v‖ ≤ p * gradNorm v)
@@ -200,7 +203,8 @@ section MeshInverse
 
 open MvPolynomial
 
-private lemma triangle_meshSize_pos (T : Triangulation D) [Nonempty T.elems] :
+/-- A nonempty triangulation has positive mesh diameter. -/
+theorem poissonTriangleMeshSize_pos (T : Triangulation D) [Nonempty T.elems] :
     0 < T.meshSize := by
   let e : T.elems := Classical.choice inferInstance
   let K := poissonTriangleSimplex T e
@@ -252,8 +256,8 @@ private theorem triangle_inverse_family {G : Type*} (T : G → Triangulation D)
     ((min_le_right _ _).trans_lt (by linarith [Real.pi_pos]))
   refine ⟨C / (ρ * Real.sin θ), fun g u => ?_⟩
   let M := T g
-  have hh := triangle_meshSize_pos M
-  apply gradNorm_sq_le_of_local_inverse M.Kopens M.Kopens_le M.ae_eq_iUnion_K
+  have hh := poissonTriangleMeshSize_pos M
+  apply planarGradNorm_sq_le_of_local_inverse M.Kopens M.Kopens_le M.ae_eq_iUnion_K
     M.pairwise_disjoint_K.aedisjoint
   intro e
   let K := poissonTriangleSimplex M e
@@ -309,7 +313,8 @@ theorem poissonRectangleQ1_restrict_polynomial {E : Type*}
       rw [he]
       simp [p, Chapter06.rectangularQ1])
 
-private theorem rectangle_meshSize_pos {E : Type*} [Fintype E] [Nonempty E]
+/-- A nonempty rectangular tiling has positive longest edge. -/
+theorem poissonRectangleMeshSize_pos {E : Type*} [Fintype E] [Nonempty E]
     (M : PoissonRectangleQ1Mesh D E) : 0 < M.meshSize := by
   let e : E := Classical.choice inferInstance
   exact (M.cells e).width_pos.trans_le ((le_max_left _ _).trans (M.size_le_meshSize e))
@@ -327,8 +332,8 @@ private theorem rectangle_inverse_family {G : Type*} {E : G → Type*}
   have hβ : 0 ≤ β := zero_le_one.trans (le_max_right _ _)
   refine ⟨C * β / ρ, fun g u => ?_⟩
   let T := M g
-  have hh := rectangle_meshSize_pos T
-  apply gradNorm_sq_le_of_local_inverse (fun e => (T.cells e).cell) T.cell_le T.ae_union
+  have hh := poissonRectangleMeshSize_pos T
+  apply planarGradNorm_sq_le_of_local_inverse (fun e => (T.cells e).cell) T.cell_le T.ae_union
     T.pairwise_disjoint.aedisjoint
   intro e
   let K := T.cells e
@@ -396,9 +401,9 @@ theorem theorem_1_33_triangular {G : Type*} {J : G → Type*}
   obtain ⟨p, hp, hP⟩ := lemma_1_2 T hΓ hD hcpt
   obtain ⟨k, hk⟩ := triangle_inverse_family M hs hq
   refine ⟨a / p ^ 2, max (k ^ 2) 1 * b, by positivity, by positivity, fun g => ?_⟩
-  obtain ⟨hpos, hquad, hcond⟩ := stiffness_of_mass_and_inverse
+  obtain ⟨hpos, hquad, hcond⟩ := planarStiffness_of_mass_and_inverse
     (globalNodalBasis (conformingTriangleP1 (M g))) (free g) T hp ha hb
-      (triangle_meshSize_pos (M g)) hP (hfree g) (hm g) (hk g)
+      (poissonTriangleMeshSize_pos (M g)) hP (hfree g) (hm g) (hk g)
   exact ⟨hpos, hquad, hcond⟩
 
 attribute [local instance] PoissonRectangleQ1Mesh.vertexFintype
@@ -426,8 +431,8 @@ theorem theorem_1_33_rectangular {G : Type*} {E J : G → Type*}
   obtain ⟨p, hp, hP⟩ := lemma_1_2 T hΓ hD hcpt
   obtain ⟨k, hk⟩ := rectangle_inverse_family M hs hρ hq
   refine ⟨a / p ^ 2, max (k ^ 2) 1 * b, by positivity, by positivity, fun g => ?_⟩
-  obtain ⟨hpos, hquad, hcond⟩ := stiffness_of_mass_and_inverse
-    (poissonQ1MassBasis (M g)) (free g) T hp ha hb (rectangle_meshSize_pos (M g)) hP
+  obtain ⟨hpos, hquad, hcond⟩ := planarStiffness_of_mass_and_inverse
+    (poissonQ1MassBasis (M g)) (free g) T hp ha hb (poissonRectangleMeshSize_pos (M g)) hP
     (hfree g) (hm g) (hk g)
   exact ⟨hpos, hquad, hcond⟩
 

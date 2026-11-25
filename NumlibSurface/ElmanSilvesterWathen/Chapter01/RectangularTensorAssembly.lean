@@ -377,7 +377,8 @@ theorem tensorInterp_congr_nodes {u v : Plane → ℝ} (h : EqOn u v (M.tensorNo
   exact (M.fn_tensorInterp G u).trans (hg.symm ▸ (M.fn_tensorInterp G v).symm)
 
 open Classical in
-private noncomputable def extendTensorData : (M.TensorNode G → ℝ) →ₗ[ℝ] (Plane → ℝ) where
+/-- Extend the physical tensor coefficients by zero off their common nodal set. -/
+noncomputable def tensorNodalData : (M.TensorNode G → ℝ) →ₗ[ℝ] (Plane → ℝ) where
   toFun a x := if hx : x ∈ M.tensorNodeSet G then a ⟨x, hx⟩ else 0
   map_add' a b := by
     funext x
@@ -386,44 +387,45 @@ private noncomputable def extendTensorData : (M.TensorNode G → ℝ) →ₗ[ℝ
     funext x
     by_cases hx : x ∈ M.tensorNodeSet G <;> simp [hx]
 
-private theorem extendTensorData_apply (a : M.TensorNode G → ℝ) (x : M.TensorNode G) :
-    M.extendTensorData G a x.val = a x := by
+/-- The extension restricts to the prescribed data at each physical tensor node. -/
+theorem tensorNodalData_apply (a : M.TensorNode G → ℝ) (x : M.TensorNode G) :
+    M.tensorNodalData G a x.val = a x := by
   classical
-  simp [extendTensorData, x.property]
+  simp [tensorNodalData, x.property]
 
-private theorem tensorGlued_extendTensorData (a : M.TensorNode G → ℝ) (x : M.TensorNode G) :
-    M.tensorGlued G (M.extendTensorData G a) x.val = a x := by
+private theorem tensorGlued_tensorNodalData (a : M.TensorNode G → ℝ) (x : M.TensorNode G) :
+    M.tensorGlued G (M.tensorNodalData G a) x.val = a x := by
   obtain ⟨⟨i, j⟩, hx⟩ := x.property
   change (M.cells i).tensorNode G j = x.val at hx
-  rw [← hx, M.tensorGlued_node, hx, M.extendTensorData_apply G a x]
+  rw [← hx, M.tensorGlued_node, hx, M.tensorNodalData_apply G a x]
 
 /-- The conforming Qₖ space has a single degree of freedom at each
 identified physical node. The nodal equivalence determines its Lagrange basis. -/
 noncomputable def tensorNodalInterpolation : (M.TensorNode G → ℝ) ≃ₗ[ℝ] M.tensorSpace G := by
-  let interpolation := ((M.tensorInterpLinear G).comp (M.extendTensorData G)).codRestrict
-    (M.tensorSpace G) (fun a => M.tensorInterp_mem G (M.extendTensorData G a))
+  let interpolation := ((M.tensorInterpLinear G).comp (M.tensorNodalData G)).codRestrict
+    (M.tensorSpace G) (fun a => M.tensorInterp_mem G (M.tensorNodalData G a))
   refine LinearEquiv.ofBijective interpolation ⟨?_, ?_⟩
   · intro a b hab
-    have hw : M.tensorInterp G (M.extendTensorData G a) =
-        M.tensorInterp G (M.extendTensorData G b) :=
+    have hw : M.tensorInterp G (M.tensorNodalData G a) =
+        M.tensorInterp G (M.tensorNodalData G b) :=
       congrArg Subtype.val hab
-    have hrep : M.tensorGlued G (M.extendTensorData G a) =ᵐ[volume.restrict (D : Set Plane)]
-        M.tensorGlued G (M.extendTensorData G b) :=
+    have hrep : M.tensorGlued G (M.tensorNodalData G a) =ᵐ[volume.restrict (D : Set Plane)]
+        M.tensorGlued G (M.tensorNodalData G b) :=
       (M.fn_tensorInterp G _).symm.trans (hw.symm ▸ M.fn_tensorInterp G _)
-    have he := (M.continuousOn_tensorGlued G (M.extendTensorData G a)).eqOn_closure_of_ae_eq
-      D.isOpen (M.continuousOn_tensorGlued G (M.extendTensorData G b)) hrep
+    have he := (M.continuousOn_tensorGlued G (M.tensorNodalData G a)).eqOn_closure_of_ae_eq
+      D.isOpen (M.continuousOn_tensorGlued G (M.tensorNodalData G b)) hrep
     funext x
     obtain ⟨⟨i, j⟩, hx⟩ := x.property
     change (M.cells i).tensorNode G j = x.val at hx
     have hmem : x.val ∈ closure (D : Set Plane) :=
       hx ▸ closure_mono (M.cell_le i) ((M.cells i).tensorNode_mem_closure_cell G j)
-    exact (M.tensorGlued_extendTensorData G a x).symm.trans
-      ((he hmem).trans (M.tensorGlued_extendTensorData G b x))
+    exact (M.tensorGlued_tensorNodalData G a x).symm.trans
+      ((he hmem).trans (M.tensorGlued_tensorNodalData G b x))
   · rintro ⟨w, ⟨u, rfl⟩⟩
     refine ⟨fun x => u x.val, Subtype.ext ?_⟩
     apply M.tensorInterp_congr_nodes G
     intro x hx
-    exact M.extendTensorData_apply G _ ⟨x, hx⟩
+    exact M.tensorNodalData_apply G _ ⟨x, hx⟩
 
 /-- The global Cartesian Lagrange basis of the assembled conforming space. -/
 noncomputable def tensorNodalBasis [Finite I] :
@@ -436,8 +438,8 @@ theorem tensorNodalInterpolation_hasRepresentative (a : M.TensorNode G → ℝ) 
     ∃ v : Plane → ℝ, ContinuousOn v (closure (D : Set Plane)) ∧
       fn (M.tensorNodalInterpolation G a).val =ᵐ[volume.restrict (D : Set Plane)] v ∧
       ∀ x : M.TensorNode G, v x.val = a x :=
-  ⟨M.tensorGlued G (M.extendTensorData G a), M.continuousOn_tensorGlued G _,
-    M.fn_tensorInterp G _, M.tensorGlued_extendTensorData G a⟩
+  ⟨M.tensorGlued G (M.tensorNodalData G a), M.continuousOn_tensorGlued G _,
+    M.fn_tensorInterp G _, M.tensorGlued_tensorNodalData G a⟩
 
 /-- The glued interpolant takes the prescribed datum at each side node. -/
 theorem tensorGlued_sideNode (u : Plane → ℝ) (i : I) (e : Fin 4) (a : Fin (k + 1)) :

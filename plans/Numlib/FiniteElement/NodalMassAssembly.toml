@@ -1,0 +1,13 @@
+
+
+[[node]]
+id = 'FiniteElement.subset_closedBall_of_mem_closure_of_diam_le'
+source = 'elman2014finite, Remark 1.32, containment of incident cells in a ball'
+
+[[node]]
+id = 'FiniteElement.sum_incident_cell_volume_le'
+source = 'elman2014finite, Remark 1.32, upper bound on incident cell volumes'
+
+[[node]]
+id = 'FiniteElement.nodalMass_bounds_of_local'
+source = 'elman2014finite, Remarks 1.32 and 1.35, global mass estimate from cell bounds'

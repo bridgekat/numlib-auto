@@ -358,3 +358,7 @@ source = 'elman2014finite, §1.5.1, weak derivative seminorm of a representative
 [[node]]
 id = 'exists_poissonHigher_continuous_representative'
 source = 'elman2014finite, Theorem 1.21, continuity of higher-order interpolation data'
+
+[[node]]
+id = 'referenceSquare_mem_closure'
+source = 'elman2014finite, §1.5.1, closed reference Cartesian nodal grid'

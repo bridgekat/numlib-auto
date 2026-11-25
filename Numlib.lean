@@ -539,6 +539,7 @@ import Numlib.FiniteElement.Interval
 import Numlib.FiniteElement.LagrangeElement
 import Numlib.FiniteElement.NodalInverse
 import Numlib.FiniteElement.NodalMass
+import Numlib.FiniteElement.NodalMassAssembly
 import Numlib.FiniteElement.SimplexLagrange
 import Numlib.FiniteElement.SpatialNodalMass
 import Numlib.FiniteElement.TensorLagrange

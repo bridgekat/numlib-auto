@@ -2546,7 +2546,8 @@ private theorem referenceSquare_preconnected : IsPreconnected (poissonReferenceS
   rw [he]
   exact ((h 0).inter (h 1)).isPreconnected
 
-private theorem referenceSquare_mem_closure {x : Plane}
+/-- Cartesian coordinates in the closed reference interval determine a point of the closed square. -/
+theorem referenceSquare_mem_closure {x : Plane}
     (hx : ∀ i : Fin 2, x i ∈ Icc (-1 : ℝ) 1) : x ∈ closure (poissonReferenceSquare : Set Plane) := by
   have ht : (1 : ℝ) ∈ closure (Ioo (0 : ℝ) 1) := by rw [closure_Ioo (by norm_num)]; simp
   have hsub : (fun t : ℝ => t • x) '' Ioo (0 : ℝ) 1 ⊆ (poissonReferenceSquare : Set Plane) := by

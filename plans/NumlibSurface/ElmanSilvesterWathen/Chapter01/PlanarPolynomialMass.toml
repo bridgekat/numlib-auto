@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'quasiUniformMassBounds_pk'
+source = 'elman2014finite, Remark 1.32, quasi-uniform triangular mass matrix'
+
+[[node]]
+id = 'poissonRectangle_diam_cell_le'
+source = 'elman2014finite, Remark 1.32, rectangular upper diameter bound'
+
+[[node]]
+id = 'poissonRectangle_closedBall_subset_cell'
+source = 'elman2014finite, Remarks 1.32 and 1.34, aspect bound and interior ball'
+
+[[node]]
+id = 'quasiUniformMassBounds_qk'
+source = 'elman2014finite, Remark 1.32, quasi-uniform rectangular tensor mass matrix'
+
+[[node]]
+id = 'PlanarMassBounds'
+source = 'elman2014finite, Remark 1.32, (1.116), two-sided coefficient mass estimate'
+
+[[node]]
+id = 'PlanarMassBounds.submatrix'
+source = 'elman2014finite, Remark 1.32, bounds for free principal mass blocks'
+
+[[node]]
+id = 'remark_1_32'
+source = 'elman2014finite, Remark 1.32, (1.116), arbitrary fixed degree planar mass bounds'
