@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'macroelementInfSup_of_pressureSplit'
+source = 'elman2014finite, Eqs. (3.127)–(3.129), ambient L² projection and fine/coarse pressure tests'

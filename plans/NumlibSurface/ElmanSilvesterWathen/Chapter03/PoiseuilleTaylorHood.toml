@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'remark_3_9'
+source = 'elman2014finite, Remark 3.9 and Example 3.1.1, exact mixed-boundary Taylor–Hood reproduction'
