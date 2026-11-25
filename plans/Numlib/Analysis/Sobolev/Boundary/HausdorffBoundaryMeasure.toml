@@ -1,0 +1,12 @@
+[[node]]
+id = "LipschitzGraphAtlas.localMeasure_eq_restrict_euclideanHausdorffMeasure"
+
+[[node]]
+id = "LipschitzGraphAtlas.measure_eq_restrict_euclideanHausdorffMeasure"
+source = "Surface measure of a Lipschitz boundary"
+
+[[node]]
+id = "IsLipschitzDomain.boundaryData_σ_eq_restrict_euclideanHausdorffMeasure"
+
+[[node]]
+id = "IsLipschitzDomain.boundaryData_σ_eq_restrict_hausdorffArclength"

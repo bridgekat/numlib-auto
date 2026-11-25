@@ -1,0 +1,19 @@
+[[node]]
+id = "EuclideanSpace.gram_eq_normDet"
+
+[[node]]
+id = "EuclideanSpace.lipschitzWith_graphParam"
+
+[[node]]
+id = "EuclideanSpace.dist_le_dist_graphParam"
+
+[[node]]
+id = "EuclideanSpace.euclideanHausdorffMeasure_image_graphParam"
+source = "Surface area of a Lipschitz graph"
+
+[[node]]
+id = "EuclideanSpace.graphMeasure_eq_restrict_euclideanHausdorffMeasure"
+source = "Surface area of a Lipschitz graph"
+
+[[node]]
+id = "MeasureTheory.Measure.euclideanHausdorffMeasure_one"

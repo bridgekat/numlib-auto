@@ -350,6 +350,8 @@ import Numlib.Analysis.Sobolev.Boundary.LipschitzDivergence
 import Numlib.Analysis.Sobolev.Boundary.SegmentDomainCompactness
 import Numlib.Analysis.Sobolev.Boundary.LipschitzGraphOverlap
 import Numlib.Analysis.Sobolev.Boundary.LipschitzAtlas
+import Numlib.Analysis.Sobolev.Boundary.HausdorffGraphMeasure
+import Numlib.Analysis.Sobolev.Boundary.HausdorffBoundaryMeasure
 import Numlib.Analysis.Sobolev.Boundary.Kernel
 import Numlib.Analysis.Sobolev.Boundary.Polygon
 import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
@@ -744,6 +746,7 @@ import Numlib.LinearAlgebra.Tensor.Tucker
 import Numlib.LinearAlgebra.Tensor.Unfolding
 import Numlib.MeasureTheory.Constructions.Pi
 import Numlib.MeasureTheory.Function.ContinuousOnClosure
+import Numlib.MeasureTheory.Function.InjectiveAreaFormula
 import Numlib.MeasureTheory.Function.EssSupport
 import Numlib.MeasureTheory.Function.LpInterpolation
 import Numlib.MeasureTheory.Function.LpSeminorm.Basic

@@ -1,0 +1,9 @@
+[[node]]
+id = "ApproximatesLinearOn.norm_fderiv_sub_le_of_codomain"
+
+[[node]]
+id = "LipschitzOnWith.euclideanHausdorffMeasure_image_le"
+
+[[node]]
+id = "MeasureTheory.euclideanHausdorffMeasure_image_eq_lintegral_normDet"
+source = "Area formula for injective Lipschitz parametrizations"
