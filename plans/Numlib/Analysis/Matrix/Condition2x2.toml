@@ -4,3 +4,7 @@ desc = "Spectral condition-number bounds from Frobenius norms and determinants f
 [[node]]
 id = 'condNumberLp_two_le_frobenius_sq_div_abs_det'
 source = 'elman2014finite, Remark 1.20, two-dimensional affine chart condition number'
+
+[[node]]
+id = "frobenius_norm_inv_fin_two"
+source = "elman2014finite, Remark 1.20, inverse Jacobian scaling"

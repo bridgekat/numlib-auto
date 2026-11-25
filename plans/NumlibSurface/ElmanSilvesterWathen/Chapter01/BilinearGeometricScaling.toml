@@ -1,0 +1,65 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "quadrilateralLongestSide"
+source = "elman2014finite, Remark 1.20, physical longest-side and corner Jacobian bounds"
+
+[[node]]
+id = "dist_vertex_succ_le_quadrilateralLongestSide"
+source = "elman2014finite, Remark 1.20, physical longest-side and corner Jacobian bounds"
+
+[[node]]
+id = "quadrilateralLongestSide_le_iff"
+source = "elman2014finite, Remark 1.20, physical longest-side and corner Jacobian bounds"
+
+[[node]]
+id = "exists_eq_quadrilateralLongestSide"
+source = "elman2014finite, Remark 1.20, physical longest-side and corner Jacobian bounds"
+
+[[node]]
+id = "quadrilateralLongestSide_nonneg"
+source = "elman2014finite, Remark 1.20, physical longest-side and corner Jacobian bounds"
+
+[[node]]
+id = "quadrilateralLongestSide_pos"
+source = "elman2014finite, Remark 1.20, physical longest-side and corner Jacobian bounds"
+
+[[node]]
+id = "quadrilateralReferenceVertex_mem_cell"
+source = "elman2014finite, Remark 1.20, physical longest-side and corner Jacobian bounds"
+
+[[node]]
+id = "quadrilateralJacobian_abs_det_lower_of_corners"
+source = "elman2014finite, Remark 1.20, physical longest-side and corner Jacobian bounds"
+
+[[node]]
+id = "quadrilateralElement_fderiv_norm_le_longestSide"
+source = "elman2014finite, Remark 1.20, physical longest-side and corner Jacobian bounds"
+
+[[node]]
+id = "quadrilateralJacobian_abs_det_le_longestSide"
+source = "elman2014finite, Remark 1.20, physical longest-side and corner Jacobian bounds"
+
+[[node]]
+id = "quadrilateralElement_iteratedFDeriv_two_norm_le_longestSide"
+source = "elman2014finite, Remark 1.20, physical longest-side and corner Jacobian bounds"
+
+[[node]]
+id = "quadrilateralJacobian_inv_norm_le_of_abs_det_lower"
+source = "elman2014finite, Remark 1.20, physical longest-side and corner Jacobian bounds"
+
+[[node]]
+id = "BilinearCellScaling.of_corner_det_lower"
+source = "elman2014finite, Remark 1.20, physical longest-side and corner Jacobian bounds"
+
+[[node]]
+id = "bilinearCellScaling_iff_corner_det_lower"
+source = "elman2014finite, Remark 1.20, physical longest-side and corner Jacobian bounds"
+
+[[node]]
+id = "PoissonConvexQuadrilateralMesh.bilinearCellScaling_of_corner_det_lower"
+source = "elman2014finite, Remark 1.20, physical longest-side and corner Jacobian bounds"
+
+[[node]]
+id = "PoissonConvexQuadrilateralMesh.BilinearBounds.of_corner_det_lower"
+source = "elman2014finite, Remark 1.20, physical longest-side and corner Jacobian bounds"

@@ -186,7 +186,7 @@ deps = ["theorem_1_19"]
 [[node]]
 id = 'remark_1_20'
 kind = 'theorem'
-desc = 'The homogeneous parallelogram estimate is proved with a chart condition number bounded by physical edge length ratios and minimum angles. The bilinear branch gives a mixed first-order weak H² rate under common scaled chart bounds, a first-order Sobolev embedding hypothesis and order-two smooth density supplied by extension. Verify the chart bounds directly from physical geometry and obtain cellwise analytic hypotheses for fitted polygonal domains. The fitted parallelogram estimate also holds in the mixed variational setting with the physical essential trace and nodal lift.'
+desc = 'The homogeneous parallelogram estimate is proved with a chart condition number bounded by physical edge length ratios and minimum angles. The bilinear branch gives a mixed first-order weak H² rate under common scaled chart bounds, a first-order Sobolev embedding hypothesis and order-two smooth density supplied by extension. A relative determinant bound at the four chart corners gives all the scaled chart bounds at the physical longest-side length. Obtain the cellwise analytic hypotheses needed for fitted polygonal domains. The fitted parallelogram estimate also holds in the mixed variational setting with the physical essential trace and nodal lift.'
 source = 'elman2014finite, Remark 1.20'
 deps = ["theorem_1_19"]
 
