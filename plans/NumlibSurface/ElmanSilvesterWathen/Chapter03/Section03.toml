@@ -123,9 +123,9 @@ source = 'elman2014finite, §3.3.2, (3.90)–(3.93)'
 [[node]]
 id = 'triangularStokesPairs'
 kind = 'theorem'
-desc = 'The physical edge midpoint rows in (3.97)–(3.99), the arbitrary adjacent triangle kernel, and both three-cell configurations of Figure 3.17 are proved. The cubic interior P₂* enrichment and its seven local velocity coefficients are defined. Assemble the stable patch argument and a uniform estimate on general triangular P₂–P₁ grids. Establish global conformity and stability for the bubble-enriched pair, P₂–P₀, the hybrid continuous-linear plus cell-constant pressure pair, and fitted interior-edge jump stabilization for P₁–P₀.'
+desc = 'The physical edge midpoint rows in (3.97)–(3.99), the arbitrary adjacent triangle kernel, and both three-cell configurations of Figure 3.17 are proved. The actual conforming triangular P₂–P₁ pair has a mesh-uniform pressure inf–sup bound with bounded edge incidence, a uniform affine shape bound, and a coarse divergence test. The one-patch case uses the mean-zero gauge alone. Construct a uniform multigroup coarse divergence transfer on general shape-regular grids. Establish global conformity and stability for the bubble-enriched pair, P₂–P₀, the hybrid continuous-linear plus cell-constant pressure pair, and fitted interior-edge jump stabilization for P₁–P₀.'
 source = 'elman2014finite, §3.3.3, (3.97)–(3.99)'
-deps = ["macroelementStability", "finrank_stokesTriangleP2Star"]
+deps = ["macroelementStability", "finrank_stokesTriangleP2Star", "stokesTriangleP2P1_uniformInfSup"]
 
 [[node]]
 id = 'spatialStokesPairs'

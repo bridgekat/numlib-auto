@@ -170,6 +170,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1PressureRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodPatches
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodAssembly
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodGeometry
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodEdgeTests
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodMacroPressure
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.SimplexVelocityBubbles
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementPressure
@@ -574,6 +580,9 @@ divergence rows leave four alternating modes and a constant. The normalized inte
 jump form is positive on every nonconstant pressure. On a congruent cube grid with $k\ge 2$
 cells per axis the unstabilized interior-node pressure transpose has nullity $3k-1$.
 A four-brick Taylor–Hood plate has only the constant pressure mode.
+The conforming triangular Taylor–Hood spaces have a quantitative midpoint estimate
+on fitted macroelements with interior edges joining a common vertex. Enclosed stability
+follows from a uniform coarse divergence test, or from the mean-zero gauge on one group.
 The mixed forms
 also give element assembly and affine triangle quadrature for the divergence and pressure mass.
 Discrete coercivity and inf–sup yield B-stability, solvability, and quasi-optimal approximation.
@@ -808,6 +817,9 @@ GMRES bound for exact invertible block preconditioning.
   cross in `Chapter03.CartesianPatchObstruction` refute the universal
   disjoint macroelement tiling assertions. The fitted enclosed Taylor–Hood
   bound uses overlapping neighboring cells and bounded aspect ratios.
+* **Section 3.3.3** (reading). The triangular Taylor–Hood stability theorem states
+  explicit geometry of fitted macroelements and a coarse divergence bound.
+  See `ElmanSilvesterWathen.Chapter03.stokesTriangleP2P1_uniformInfSup`.
 * **Section 3.3.2, jump stabilization** (reading). The four-cell parameter $1/4$ is
   sharp on the four-cell patch. A two-by-three equal-area patch has a jump mode
   with relative eigenvalue $5/4$ at that parameter.

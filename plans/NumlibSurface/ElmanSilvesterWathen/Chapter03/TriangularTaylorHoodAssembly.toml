@@ -1,0 +1,41 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesTriangleAffinePartition"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleNodalAssembly"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleP1Assembly"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleP2Assembly"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleP2Velocity"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleP2Velocity_le_zeroBoundary"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleP1Pressure"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleP1MeanZero"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleNodalAssembly_space_eq"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "mem_stokesTriangleP2Velocity_iff"
+source = "elman2014finite, §§3.3.3, 3.4.1"

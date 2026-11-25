@@ -1,0 +1,61 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesTriangleLocalBarycentric"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleLocalBarycentric_eq"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleLocalBarycentric_vertex"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleLocalBarycentric_contDiff"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleMidpointShape"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "quadraticTriangleShape_midpoint"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleMidpointShape_deriv_tangent"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleTwiceArea"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleTwiceArea_pos"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleMidpoint_tangential_cell"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleTwiceArea_eq_measure"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleLocalBarycentric_sum"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleLocalBarycentric_mem_unit"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleMidpointShape_fderiv_norm_le"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangle_edge_length_mul_inverse_le"
+source = "elman2014finite, §§3.3.3, 3.4.1"

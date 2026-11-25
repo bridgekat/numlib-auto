@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesTriangleMacroExpansion"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleMacroExpansion_ae"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleMacroPressure"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleMacroExpansion_one"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesConstantPressure_mem_triangleMacroPressure"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleMacroPressure_onePatch_eq_zero"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleMacroPressure_project_meanZero"
+source = "elman2014finite, §§3.3.3, 3.4.1"

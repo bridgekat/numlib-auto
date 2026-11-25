@@ -1,0 +1,41 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "StokesTriangleInteriorEdge"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "StokesTriangleInteriorEdge.tangent"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "StokesTriangleInteriorEdge.node"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "StokesTriangleInteriorEdge.hat"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "StokesTriangleInteriorEdge.test"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "StokesTriangleInteriorEdge.hat_ae_left"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "StokesTriangleInteriorEdge.hat_ae_right"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "StokesTriangleInteriorEdge.hat_ae_zero"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleP1Pressure_cell"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "StokesTriangleInteriorEdge.test_row"
+source = "elman2014finite, §§3.3.3, 3.4.1"
