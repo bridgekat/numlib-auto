@@ -1,0 +1,26 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+desc = "Glue the local H² representatives along shared rectangular sides and use their nodal data in the Galerkin convergence estimate."
+
+[[node]]
+id = 'poissonRectangle_closedCells_inter_subset_sharedSide'
+source = 'elman2014finite, Theorem 1.19, intersection geometry for rectangle traces'
+
+[[node]]
+id = 'poissonRectangleSideTrace_ae_eq_of_cellRepresentative'
+source = 'elman2014finite, Theorem 1.19, the trace of a continuous cell representative'
+
+[[node]]
+id = 'poissonRectangle_eqOn_side_of_cellRepresentatives'
+source = 'elman2014finite, Theorem 1.19, pointwise agreement on the common closed side'
+
+[[node]]
+id = 'poissonRectangle_eqOn_inter_of_cellRepresentatives'
+source = 'elman2014finite, Theorem 1.19, pointwise agreement on all cell intersections'
+
+[[node]]
+id = 'poissonRectangle_H2_exists_continuous_representative_of_noPinch'
+source = 'elman2014finite, Theorem 1.19, glued continuous H² representative'
+
+[[node]]
+id = 'theorem_1_19_rectangular_of_noPinch'
+source = 'elman2014finite, Theorem 1.19, physical Q₁ convergence with interpolated mixed data'

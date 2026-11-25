@@ -43,3 +43,7 @@ source = "elman2014finite, Theorem 3.11, touching coordinate endpoint"
 [[node]]
 id = "poissonRectangle_side_endpoints_normal_coord"
 source = "elman2014finite, Theorem 3.11, common normal coordinate of side endpoints"
+
+[[node]]
+id = 'PoissonRectangle.vertex_apply'
+source = 'elman2014finite, §1.3.2, Cartesian coordinate of a physical rectangular vertex'

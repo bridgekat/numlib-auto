@@ -140,7 +140,8 @@ theorem poissonRectangle_touching_coord (T S : PoissonRectangle) (k : Fin 2)
   · exact Or.inr ⟨by linarith [hp.1, hq.2], by linarith [hp.1, hq.2]⟩
   · exact (hs.not_ge h).elim
 
-private theorem vertex_apply (T : PoissonRectangle) (i : Fin 4) (k : Fin 2) :
+/-- A physical vertex coordinate is the reference corner scaled about the center. -/
+theorem PoissonRectangle.vertex_apply (T : PoissonRectangle) (i : Fin 4) (k : Fin 2) :
     T.vertex i k = (![T.width / 2, T.height / 2] : Fin 2 → ℝ) k *
       q1Axis (quadrilateralVertexIndex i k) + T.center k := by
   change (T.linearPart (poissonReferenceTensorNode q1Axis (quadrilateralVertexIndex i)) + T.center) k = _
@@ -153,7 +154,7 @@ theorem poissonRectangle_side_endpoints_normal_coord (T : PoissonRectangle) (e :
     let c := if 0 < poissonRectangleSideNormalSign e then T.coordUpper k else T.coordLower k
     T.vertex (PoissonRectangle.edgeStart e) k = c ∧
       T.vertex (PoissonRectangle.edgeEnd e) k = c := by
-  fin_cases e <;> norm_num [vertex_apply, PoissonRectangle.edgeStart, PoissonRectangle.edgeEnd,
+  fin_cases e <;> norm_num [PoissonRectangle.vertex_apply, PoissonRectangle.edgeStart, PoissonRectangle.edgeEnd,
     quadrilateralVertexIndex, q1Axis, poissonRectangleSideNormalSign, PoissonRectangle.coordLower,
     PoissonRectangle.coordUpper] <;> ring
 
