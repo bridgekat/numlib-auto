@@ -45,13 +45,6 @@ id = 'theorem_1_33_rectangular_freeNodes'
 source = 'elman2014finite, Theorem 1.33, all free nodes of the fitted rectangular Q₁ space'
 
 [[node]]
-id = 'theorem_1_33_mappedQuadrilaterals'
-kind = 'theorem'
-source = 'elman2014finite, Theorem 1.33, extension to mapped Q₁ from §1.4.2'
-desc = 'Extend the free-nodal bounds to conforming mapped quadrilateral meshes by constructing the global mapped Q₁ basis and proving the physical mass and inverse estimates under uniform mapped-cell shape and quasi-uniformity bounds.'
-deps = ["theorem_1_33_rectangular_freeNodes"]
-
-[[node]]
 id = "poissonGradNorm_le_of_seminorm_inverse"
 source = "elman2014finite, Lemma 3.16, representative to Sobolev norm"
 

@@ -288,7 +288,8 @@ private theorem referenceInterpolate_contDiff (i : I) (u : V → ℝ) :
   exact ContDiff.sum fun b _ => (referenceTensorShape_contDiff G.axis b 1).smul contDiff_const
 
 include hrev in
-private theorem referenceInterpolate_on_cell [Finite I] (i : I) (u : V → ℝ) :
+/-- The assembled function restricts to its inverse-mapped reference interpolant. -/
+theorem referenceInterpolate_on_cell [Finite I] (i : I) (u : V → ℝ) :
     EqOn ((M.assembly G hrev).interpolate u)
       (M.referenceInterpolate G i u ∘ quadrilateralReferenceCoords (M.strictConvex i))
       (quadrilateralCell (M.vertex i)) := by

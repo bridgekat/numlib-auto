@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.mappedQuadrilateralMass_bounds'
+source = 'elman2014finite, (1.116), homogeneous mapped nodal mass bounds'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.mappedQuadrilateralInverse_bound'
+source = 'elman2014finite, (1.104), physical mapped inverse bounds under explicit uniform Jacobian scaling'
+
+[[node]]
+id = 'theorem_1_33_mappedQuadrilaterals'
+source = 'elman2014finite, Theorem 1.33, Remark 1.34 and (1.119), homogeneous mapped tensor elements'

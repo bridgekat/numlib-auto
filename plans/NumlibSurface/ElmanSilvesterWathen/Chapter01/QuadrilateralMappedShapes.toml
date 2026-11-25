@@ -27,3 +27,23 @@ source = 'elman2014finite, §1.4.2, closure of the weak integration cell'
 [[node]]
 id = 'quadrilateralMappedShape_localStiffness'
 source = 'elman2014finite, (1.50), weak mapped element stiffness'
+
+[[node]]
+id = 'continuous_quadrilateralJacobian_det'
+source = 'elman2014finite, (1.48), continuity of the bilinear determinant'
+
+[[node]]
+id = 'nonempty_interior_quadrilateralReferenceCell'
+source = 'elman2014finite, §1.4.2, reference square interior'
+
+[[node]]
+id = 'volume_restrict_quadrilateralReferenceInterior'
+source = 'elman2014finite, (1.50), reference volume ignores the square sides'
+
+[[node]]
+id = 'volume_restrict_quadrilateralOpenCell'
+source = 'elman2014finite, (1.50), physical volume ignores the cell sides'
+
+[[node]]
+id = 'poissonPlanarDirichletForm_eq_integral_gradient'
+source = 'elman2014finite, (1.50), weak form with differentiable representatives'

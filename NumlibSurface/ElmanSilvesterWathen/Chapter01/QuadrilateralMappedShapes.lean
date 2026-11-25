@@ -38,7 +38,8 @@ private theorem quadrilateralElementMap_contDiff (v : Fin 4 → V) :
       ((Polynomial.contDiff_eval _ _).comp (EuclideanSpace.proj 1 : V →L[ℝ] ℝ).contDiff)
   exact hφ.smul (contDiff_const : ContDiff ℝ 1 (fun _ : V => v i))
 
-private theorem continuous_quadrilateralJacobian_det (v : Fin 4 → V) :
+/-- The determinant of the bilinear reference Jacobian is continuous. -/
+theorem continuous_quadrilateralJacobian_det (v : Fin 4 → V) :
     Continuous (fun x : V => (quadrilateralJacobian v x).det) := by
   rw [funext (quadrilateralJacobian_det v)]
   fun_prop
@@ -134,7 +135,8 @@ theorem exists_contDiff_quadrilateralReferenceCoords {v : Fin 4 → V}
     rw [hχx, one_smul, hleft (hCU hx)]
     exact (quadrilateralReferenceCoords_leftInvOn hv hx).symm
 
-private theorem nonempty_interior_quadrilateralReferenceCell :
+/-- The reference cell has nonempty interior. -/
+theorem nonempty_interior_quadrilateralReferenceCell :
     (interior (quadrilateralReferenceCell : Set V)).Nonempty := by
   have hball : ball (0 : V) 1 ⊆ quadrilateralReferenceCell := by
     intro x hx i
@@ -186,21 +188,30 @@ theorem closure_quadrilateralOpenCell {v : Fin 4 → V} (hv : IsCyclicStrictConv
     (nonempty_interior_quadrilateralCell hv)
   exact he.trans (compact_quadrilateralCell v).isClosed.closure_eq
 
-private theorem volume_restrict_quadrilateralOpenCell {v : Fin 4 → V}
-    (hv : IsCyclicStrictConvexQuadrilateral v) :
-    volume.restrict (quadrilateralOpenCell v : Set V) = volume.restrict (quadrilateralCell v) := by
-  have hc : Convex ℝ (quadrilateralCell v) := by
-    rw [quadrilateralCell_eq_convexHull hv]
-    exact convex_convexHull ℝ _
+private theorem volume_restrict_interior_convex {K : Set V} (hc : Convex ℝ K) :
+    volume.restrict (interior K) = volume.restrict K := by
   have hnull := hc.addHaar_frontier (volume : Measure V)
-  have hAE : ∀ᵐ x ∂(volume : Measure V), x ∉ frontier (quadrilateralCell v) := by
+  have hAE : ∀ᵐ x ∂(volume : Measure V), x ∉ frontier K := by
     simpa only [ae_iff, not_not, Set.ofPred_mem_eq] using hnull
   apply Measure.restrict_congr_set
   filter_upwards [hAE] with x hx
   apply propext
-  change x ∈ interior (quadrilateralCell v) ↔ x ∈ quadrilateralCell v
   exact ⟨fun h => interior_subset h, fun h =>
     Classical.byContradiction fun hn => hx ⟨subset_closure h, hn⟩⟩
+
+/-- Open and closed reference squares have the same restricted volume. -/
+theorem volume_restrict_quadrilateralReferenceInterior :
+    volume.restrict (interior quadrilateralReferenceCell) =
+      volume.restrict quadrilateralReferenceCell :=
+  volume_restrict_interior_convex convex_quadrilateralReferenceCell
+
+/-- Open and closed physical quadrilaterals have the same restricted volume. -/
+theorem volume_restrict_quadrilateralOpenCell {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) :
+    volume.restrict (quadrilateralOpenCell v : Set V) = volume.restrict (quadrilateralCell v) := by
+  apply volume_restrict_interior_convex
+  rw [quadrilateralCell_eq_convexHull hv]
+  exact convex_convexHull ℝ _
 
 private theorem gradient_congr_quadrilateralReferenceCell {f g : V → ℝ}
     (hf : Differentiable ℝ f) (hg : Differentiable ℝ g)
@@ -215,7 +226,8 @@ private theorem gradient_congr_quadrilateralReferenceCell {f g : V → ℝ}
   have hf' := ((hf x).hasFDerivAt.hasFDerivWithinAt (s := quadrilateralReferenceCell))
   exact (hf'.fderivWithin (huniq x hx)).symm.trans (h.fderivWithin (huniq x hx))
 
-private theorem dirichletForm_eq_integral_gradient {D : Opens V}
+/-- The weak Dirichlet form of continuously differentiable representatives. -/
+theorem poissonPlanarDirichletForm_eq_integral_gradient {D : Opens V}
     (u w : SobolevEuclidean 2 1 2 D) {g h : V → ℝ}
     (hg : ContDiff ℝ 1 g) (hh : ContDiff ℝ 1 h)
     (hu : fn u =ᵐ[volume.restrict (D : Set V)] g)
@@ -265,7 +277,7 @@ theorem quadrilateralMappedShape_localStiffness {v : Fin 4 → V}
     filter_upwards [ae_restrict_mem D.isOpen.measurableSet] with x hx
     exact congrArg f (he (interior_subset hx))
   refine ⟨u, w, hu.trans (hrep φ), hw.trans (hrep ψ), ?_⟩
-  rw [dirichletForm_eq_integral_gradient u w hU hW hu hw,
+  rw [poissonPlanarDirichletForm_eq_integral_gradient u w hU hW hu hw,
     volume_restrict_quadrilateralOpenCell hv,
     quadrilateralElement_stiffness v (quadrilateralMap_injOn_of_convex_vertices hv)
       (quadrilateralJacobian_det_ne_zero_of_convex_vertices hv)
