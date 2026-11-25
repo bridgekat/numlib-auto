@@ -43,10 +43,8 @@ tensor Lagrange quadrilateral shapes.
   strictly convex cyclic vertices. Collinearity of incident edges makes the
   Jacobian singular at the corresponding corner.
 
-## Not formalized
-
-* Verification of the assembly support and Neumann trace hypotheses for
-  global nodal bases remains pending.
+The companion module `NodalPoissonAssembly` verifies cell and Neumann trace
+support for conforming physical nodal bases on finite affine-sided meshes.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

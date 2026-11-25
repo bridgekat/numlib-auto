@@ -13,6 +13,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularTensorAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralMappedShapes
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralMeshGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralNodalAssembly
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.NodalPoissonAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangularPolynomialError
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickInterpolation
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickMeshGeometry
@@ -476,7 +477,7 @@ GMRES bound for exact invertible block preconditioning.
 | §1.1 Reference problems | `Chapter01.Section01` | Poisson conditions, square solution |
 | §1.2 Weak formulation | `Chapter01.Section02` | Green’s identity and trace spaces |
 | §1.3 Galerkin finite elements | `Chapter01.Section03`, `Chapter01.QuadrilateralMeshGeometry`, `Chapter01.QuadrilateralNodalAssembly` | Assembly, simplex and tensor elements, fitted triangle traces, and conforming mapped quadrilaterals |
-| §1.4 Implementation | `Chapter01.Section04`, `Chapter01.QuadrilateralMappedShapes` | Element maps, weak mapped stiffness, assembly, and quadrature |
+| §1.4 Implementation | `Chapter01.Section04`, `Chapter01.QuadrilateralMappedShapes`, `Chapter01.NodalPoissonAssembly` | Element maps, weak mapped stiffness, assembly, and quadrature |
 | §1.5 Error theory | `Chapter01.Section05`, `Chapter01.RectangularTensorAssembly`, `Chapter01.TriangularPolynomialError`, `Chapter01.EstimatorDefinitions`, `Chapter01.ResidualLocalization`, `Chapter01.RectangularBubbleEstimator` | Galerkin error, higher-order conforming approximation, localized residuals, and fitted rectangular bubble solves |
 | §1.6 Matrix properties | `Chapter01.Section06`, `Chapter01.PlanarStiffness`, `Chapter01.PlanarPolynomialMass`, `Chapter01.PlanarPolynomialStiffness` | Mass, stiffness, and diagonal scaling |
 | §2.1 The conjugate gradient method | `Chapter02.Section01`, `Chapter02.ConjugateGradientMinimax`, `Chapter02.CGIterationBudget`, `Chapter02.PoissonTotalError`, `Chapter02.KrylovCorrection` | CG convergence, mesh-scaled stopping, total gradient error, and exact Krylov correction |

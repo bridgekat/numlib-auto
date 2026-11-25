@@ -109,13 +109,6 @@ id = 'triangleNeumannQuadrature'
 source = 'elman2014finite, §1.4.3, Neumann term of (1.23)'
 
 [[node]]
-id = 'poissonNodalAssemblySupport'
-kind = 'theorem'
-desc = 'Verify the cell and trace support hypotheses and the correspondence of the restricted global nodal family with the local shape functions on a conforming mesh.'
-source = 'elman2014finite, §1.4.3'
-deps = ['assemblePoissonGalerkin']
-
-[[node]]
 id = 'quadrilateralElementMap_secant'
 source = 'elman2014finite, §1.4.2, (1.47)–(1.48)'
 
