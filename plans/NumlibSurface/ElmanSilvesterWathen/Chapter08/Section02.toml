@@ -63,11 +63,13 @@ source = 'elman2014finite, §8.2, text preceding (8.13)'
 desc = '''
 The bounded connected planar Lipschitz case has a physical weak solution for every
 positive viscosity and continuous momentum load, with zero full trace, mean-zero
-pressure, and the solenoidal gradient bound ‖∇u‖≤‖f‖*/ν. Extend the construction
-to dimension three using the corresponding divergence lift and compact embedding.
+pressure, and the solenoidal gradient bound ‖∇u‖≤‖f‖*/ν. The physical compact
+embedding is also proved in three dimensions. Extend the connected divergence lift
+to obtain the spatial weak solution.
 '''
 deps = ["IsWeakNavierStokes", "solenoidalForceNorm", "navierStokesConvection_green_sobolev",
-        "equation_8_16", "exists_weakNavierStokes_enclosed_lipschitzPlanar_forLoad"]
+        "equation_8_16", "exists_weakNavierStokes_enclosed_lipschitzPlanar_forLoad",
+        "NavierStokesL4Embedding.exists_compact_ofLipschitzDomain_three"]
 
 [[node]]
 id = "convectionDifference"

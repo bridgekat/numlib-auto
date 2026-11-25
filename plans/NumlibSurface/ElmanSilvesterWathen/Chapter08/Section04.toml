@@ -132,13 +132,13 @@ id = "enclosedNavierStokes_continuous_smallData_exists"
 kind = "theorem"
 source = 'elman2014finite, §§8.2.1 and 8.4'
 desc = '''
-Arbitrary-force weak existence is proved in the physical full homogeneous trace
-on bounded connected planar Lipschitz domains. Instantiate the quantitative
-small-data estimates in that trace with the physical divergence lift, coercivity,
-and Sobolev convection cancellation, and extend the geometric inputs to three dimensions.
+Physical weak existence for arbitrary forcing and normalized uniqueness under the
+non-strict small-data condition hold on bounded connected planar Lipschitz domains.
+Instantiate the quantitative Newton estimates in that trace and extend the small-data
+solution theory to connected spatial Lipschitz domains.
 '''
 deps = ["IsEnclosedNavierStokesSolution", "enclosedNavierStokes_smallData_unique",
-        "exists_weakNavierStokes_enclosed_lipschitzPlanar"]
+        "existsUnique_weakNavierStokes_enclosed_lipschitzPlanar_of_smallData"]
 
 [[node]]
 id = "enclosedNavierStokes_fullTrace_meanZero_equiv"
