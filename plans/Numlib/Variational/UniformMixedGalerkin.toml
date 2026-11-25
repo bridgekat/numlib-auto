@@ -1,0 +1,5 @@
+namespace = 'NonlinearGalerkin'
+
+[[node]]
+id = 'exists_bStable_quadraticGalerkin_contDiffOn_of_isCompact'
+source = 'elman2014finite, Theorem 8.2, uniform mixed Galerkin approximation on compact regular parameter sets'

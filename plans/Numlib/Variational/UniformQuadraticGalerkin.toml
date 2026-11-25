@@ -1,0 +1,17 @@
+namespace = 'NonlinearGalerkin'
+
+[[node]]
+id = '_root_.tendstoUniformlyOn_comp_of_isCompact_of_isCompactOperator'
+
+[[node]]
+id = 'projectedQuadraticResidual'
+
+[[node]]
+id = 'projectedQuadraticResidual_eq_zero_iff'
+
+[[node]]
+id = 'projectedQuadraticResidual_hasFDerivAt_state'
+
+[[node]]
+id = 'exists_projectedQuadratic_contDiffOn_of_isCompact'
+source = 'elman2014finite, Theorem 8.2, compact regular subbranch'

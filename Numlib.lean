@@ -973,6 +973,8 @@ import Numlib.Variational.CompactGalerkinConsistency
 import Numlib.Variational.NonlinearGalerkin
 import Numlib.Variational.QuadraticBranch
 import Numlib.Variational.MixedGalerkin
+import Numlib.Variational.UniformQuadraticGalerkin
+import Numlib.Variational.UniformMixedGalerkin
 import Numlib.Variational.MixedStability
 import Numlib.Variational.StabilizedMixed
 import Numlib.Variational.StabilizedGalerkin
