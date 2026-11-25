@@ -85,3 +85,67 @@ source = 'The Sobolev basis vector expands its coordinate vector'
 [[node]]
 id = 'AffineNodalAssembly.basis_ae_eq'
 source = 'The Sobolev basis vector is represented by its physical nodal hat'
+
+[[node]]
+id = 'AffineNodalAssembly.nodeData'
+source = 'Extend global physical nodal values'
+
+[[node]]
+id = 'AffineNodalAssembly.nodeData_at'
+source = 'Recover a coefficient from the data extension'
+
+[[node]]
+id = 'AffineNodalAssembly.expansion'
+source = 'Expand physical nodal values on the mesh'
+
+[[node]]
+id = 'AffineNodalAssembly.expansion_at'
+source = 'Interpolation of a global coefficient'
+
+[[node]]
+id = 'AffineNodalAssembly.expansion_injective'
+source = 'Uniqueness of physical interpolation coefficients'
+
+[[node]]
+id = 'AffineNodalAssembly.physicalSpace'
+source = 'Full conforming space of continuous representatives'
+
+[[node]]
+id = 'AffineNodalAssembly.physicalBasis'
+source = 'Basis indexed by all physical nodes'
+
+[[node]]
+id = 'AffineNodalAssembly.physicalBasis_at'
+source = 'Global nodal Kronecker property'
+
+[[node]]
+id = 'AffineNodalAssembly.interpolate_mem_physicalSpace'
+source = 'Nodal interpolation lies in the full space'
+
+[[node]]
+id = 'AffineNodalAssembly.continuousOn_mem_physicalSpace'
+source = 'Closure continuity of physical finite element functions'
+
+[[node]]
+id = 'AffineNodalAssembly.memSobolev_of_mem_physicalSpace'
+source = 'Sobolev conformity of physical finite element functions'
+
+[[node]]
+id = 'AffineNodalAssembly.nodeIndex'
+source = 'Local-to-global nodal index'
+
+[[node]]
+id = 'AffineNodalAssembly.node_injective'
+source = 'Distinct local nodal coordinates'
+
+[[node]]
+id = 'AffineNodalAssembly.nodeIndex_injective'
+source = 'Injective element connectivity'
+
+[[node]]
+id = 'AffineNodalAssembly.physicalBasis_eqOn_shape'
+source = 'Restriction to the incident local shape'
+
+[[node]]
+id = 'AffineNodalAssembly.physicalBasis_eqOn_zero'
+source = 'Restriction to a cell outside the nodal patch'

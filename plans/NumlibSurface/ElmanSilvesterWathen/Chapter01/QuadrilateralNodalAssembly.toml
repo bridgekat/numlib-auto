@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.node'
+source = 'elman2014finite, §1.3.2, physical images of tensor nodes'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.shape'
+source = 'elman2014finite, §1.3.2, local mapped shape functions'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.assembly'
+source = 'elman2014finite, §1.3.2, conforming mapped tensor assembly'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.referenceInterpolate'
+source = 'elman2014finite, §1.3.2, reference interpolation of physical nodal data'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.quadrilateralMappedShapeStiffness'
+source = 'elman2014finite, §1.4.2, (1.49)–(1.50), assembled weak stiffness formula'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.q1Assembly'
+source = 'elman2014finite, §1.3.2, mapped bilinear element'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.q2Assembly'
+source = 'elman2014finite, §1.3.2, mapped biquadratic element'
+
+[[node]]
+id = 'globalQuadrilateralNodalSpaces'
+source = 'elman2014finite, §1.3.2, global conforming Q₁ and Q₂ spaces'

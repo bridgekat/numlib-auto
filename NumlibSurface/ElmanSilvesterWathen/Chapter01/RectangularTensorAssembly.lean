@@ -176,6 +176,26 @@ noncomputable def evenlySpaced (hk : 1 ≤ k) : PoissonRectangleNodalGrid k wher
     field_simp
     ring
 
+/-- Reversing the equally spaced node index negates its abscissa. -/
+theorem evenlySpaced_axis_rev {k : ℕ} (hk : 1 ≤ k) (a : Fin (k + 1)) :
+    (evenlySpaced hk).axis a.rev = -(evenlySpaced hk).axis a := by
+  have hk' : (k : ℝ) ≠ 0 := by exact_mod_cast (show k ≠ 0 by omega)
+  have ha : a.val ≤ k := Nat.le_of_lt_succ a.isLt
+  change 2 * (a.rev.val : ℝ) / k - 1 = -(2 * (a.val : ℝ) / k - 1)
+  rw [Fin.val_rev, show k + 1 - (a.val + 1) = k - a.val by omega, Nat.cast_sub ha]
+  field_simp
+  ring
+
+/-- Degree one gives the two endpoint abscissae of Q₁. -/
+theorem evenlySpaced_one_axis : (evenlySpaced (k := 1) (by decide)).axis = q1Axis := by
+  funext a
+  fin_cases a <;> norm_num [evenlySpaced, q1Axis]
+
+/-- Degree two gives the endpoint and midpoint abscissae of Q₂. -/
+theorem evenlySpaced_two_axis : (evenlySpaced (k := 2) (by decide)).axis = q2Axis := by
+  funext a
+  fin_cases a <;> norm_num [evenlySpaced, q2Axis]
+
 end PoissonRectangleNodalGrid
 
 namespace PoissonRectangle

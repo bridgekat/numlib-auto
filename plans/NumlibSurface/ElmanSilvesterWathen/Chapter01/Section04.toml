@@ -116,13 +116,6 @@ source = 'elman2014finite, §1.4.3'
 deps = ['assemblePoissonGalerkin']
 
 [[node]]
-id = 'quadrilateralMappedShapeStiffness'
-kind = 'theorem'
-desc = 'For physical basis functions defined by the inverse closed-square map, use the interior gradient or derivative within the cell to prove the bilinear-cell stiffness pullback and identify it with the assembled Sobolev form. Establish the needed trace and weak-gradient properties of the physical shape functions.'
-source = 'elman2014finite, §1.4.2, (1.49)–(1.50)'
-deps = ['quadrilateralMap_injOn_of_convex_vertices']
-
-[[node]]
 id = 'quadrilateralElementMap_secant'
 source = 'elman2014finite, §1.4.2, (1.47)–(1.48)'
 
@@ -165,3 +158,27 @@ source = 'elman2014finite, §§1.4.2–1.4.3, Neumann term of (1.23)'
 [[node]]
 id = 'quadrilateralReferenceCoords_hasFDerivWithinAt'
 source = 'elman2014finite, §1.4.2, (1.49)'
+
+[[node]]
+id = 'convex_quadrilateralReferenceCell'
+source = 'elman2014finite, §1.4.2, convex closed reference square'
+
+[[node]]
+id = 'quadrilateralElementMap_injOn_convex'
+source = 'elman2014finite, (1.47)–(1.48), secant injectivity on convex sets'
+
+[[node]]
+id = 'isCompact_quadrilateralReferenceCell'
+source = 'elman2014finite, §1.4.2, compact reference geometry'
+
+[[node]]
+id = 'quadrilateralReferenceEdgePoint_mem'
+source = 'elman2014finite, §1.4.2, reference side parametrization'
+
+[[node]]
+id = 'quadrilateralEdge_subset_cell'
+source = 'elman2014finite, §1.4.2, inclusion of physical edges'
+
+[[node]]
+id = 'quadrilateralTensorPolynomial_exists_edgeRestriction'
+source = 'elman2014finite, §1.4.3, restrictions of mapped tensor polynomial shapes'

@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'exists_contDiff_quadrilateralReferenceCoords'
+source = 'elman2014finite, (1.47)–(1.50), smooth extension of the inverse chart'
+
+[[node]]
+id = 'quadrilateralElementMap_mem_interior'
+source = 'elman2014finite, §1.4.2, interior of the mapped cell'
+
+[[node]]
+id = 'nonempty_interior_quadrilateralCell'
+source = 'elman2014finite, §1.4.2, physical cell interior'
+
+[[node]]
+id = 'quadrilateralOpenCell'
+source = 'elman2014finite, §1.4.2, weak integration cell'
+
+[[node]]
+id = 'compact_quadrilateralCell'
+source = 'elman2014finite, §1.4.2, compact physical cell'
+
+[[node]]
+id = 'closure_quadrilateralOpenCell'
+source = 'elman2014finite, §1.4.2, closure of the weak integration cell'
+
+[[node]]
+id = 'quadrilateralMappedShape_localStiffness'
+source = 'elman2014finite, (1.50), weak mapped element stiffness'

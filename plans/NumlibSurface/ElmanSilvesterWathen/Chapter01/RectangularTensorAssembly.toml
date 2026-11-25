@@ -139,3 +139,15 @@ source = 'elman2014finite, Theorem 1.21, extend physical Cartesian coefficients'
 [[node]]
 id = 'PoissonRectangleQ1Mesh.tensorNodalData_apply'
 source = 'elman2014finite, Theorem 1.21, local nodal coefficient values'
+
+[[node]]
+id = 'PoissonRectangleNodalGrid.evenlySpaced_axis_rev'
+source = 'elman2014finite, §1.3.2, symmetric tensor abscissae'
+
+[[node]]
+id = 'PoissonRectangleNodalGrid.evenlySpaced_one_axis'
+source = 'elman2014finite, §1.3.2, Q₁ abscissae'
+
+[[node]]
+id = 'PoissonRectangleNodalGrid.evenlySpaced_two_axis'
+source = 'elman2014finite, §1.3.2, Q₂ abscissae'

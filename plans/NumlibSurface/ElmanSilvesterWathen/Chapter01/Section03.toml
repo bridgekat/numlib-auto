@@ -69,13 +69,6 @@ id = 'globalNodalBasis_isPoissonPartitionOfUnity'
 source = 'elman2014finite, §1.3.1'
 
 [[node]]
-id = 'globalQuadrilateralNodalSpaces'
-kind = 'definition'
-desc = 'Construct the global Q1 and Q2 nodal spaces with shared physical edge traces on a conforming quadrilateral mesh.'
-source = 'elman2014finite, §1.3.2'
-deps = ['quadrilateralNodalSpaces', 'quadrilateralMap_injOn_of_convex_vertices']
-
-[[node]]
 id = 'quadrilateralNodalSpaces'
 source = 'elman2014finite, §1.3.2, (1.26)–(1.27)'
 

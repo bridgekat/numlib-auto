@@ -1187,20 +1187,22 @@ theorem quadrilateralElementMap_secant (v : Fin 4 → V) (x y : V) :
     Fin.sum_univ_two, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
   ring
 
-/-- Nonsingularity of the Jacobian throughout the reference square gives
-injectivity of the bilinear map on that square. -/
-theorem quadrilateralElementMap_injOn_of_det_ne_zero (v : Fin 4 → V)
-    (hJ : ∀ x ∈ quadrilateralReferenceCell, (quadrilateralJacobian v x).det ≠ 0) :
-    InjOn (quadrilateralElementMap v) quadrilateralReferenceCell := by
+/-- The closed reference square is convex. -/
+theorem convex_quadrilateralReferenceCell :
+    Convex ℝ (quadrilateralReferenceCell : Set V) := by
+  intro x hx y hy a b ha hb hab i
+  change a * x i + b * y i ∈ Icc (-1 : ℝ) 1
+  exact convex_Icc (-1 : ℝ) 1 (hx i) (hy i) ha hb hab
+
+/-- A bilinear element map with nonsingular Jacobian on a convex set is injective there. -/
+theorem quadrilateralElementMap_injOn_convex (v : Fin 4 → V) {U : Set V}
+    (hconv : Convex ℝ U) (hJ : ∀ x ∈ U, (quadrilateralJacobian v x).det ≠ 0) :
+    InjOn (quadrilateralElementMap v) U := by
   intro x hx y hy he
   let mid : V := (1 / 2 : ℝ) • (x + y)
-  have hm : mid ∈ quadrilateralReferenceCell := by
-    change ∀ i, (WithLp.ofLp mid : Fin 2 → ℝ) i ∈ Icc (-1 : ℝ) 1
-    intro i
-    have hx' : x i ∈ Icc (-1 : ℝ) 1 := hx i
-    have hy' : y i ∈ Icc (-1 : ℝ) 1 := hy i
-    change (1 / 2 : ℝ) * (x i + y i) ∈ Icc (-1 : ℝ) 1
-    exact ⟨by linarith [hx'.1, hy'.1], by linarith [hx'.2, hy'.2]⟩
+  have hm : mid ∈ U := by
+    rw [show mid = (1 / 2 : ℝ) • x + (1 / 2 : ℝ) • y from smul_add _ _ _]
+    exact hconv hx hy (by norm_num) (by norm_num) (by norm_num)
   have hu : IsUnit (quadrilateralJacobian v mid)ᵀ := by
     apply (Matrix.isUnit_iff_isUnit_det _).2
     rw [Matrix.det_transpose]
@@ -1211,6 +1213,13 @@ theorem quadrilateralElementMap_injOn_of_det_ne_zero (v : Fin 4 → V)
   have hh := congrArg ((quadrilateralJacobian v mid)ᵀ)⁻¹.toEuclideanLin hs
   rw [map_zero, Matrix.toEuclideanLin_nonsing_inv_mul_apply hu] at hh
   exact sub_eq_zero.mp hh.symm
+
+/-- Nonsingularity of the Jacobian throughout the reference square gives
+injectivity of the bilinear map on that square. -/
+theorem quadrilateralElementMap_injOn_of_det_ne_zero (v : Fin 4 → V)
+    (hJ : ∀ x ∈ quadrilateralReferenceCell, (quadrilateralJacobian v x).det ≠ 0) :
+    InjOn (quadrilateralElementMap v) quadrilateralReferenceCell :=
+  quadrilateralElementMap_injOn_convex v convex_quadrilateralReferenceCell hJ
 
 /-- The reference square vertices in the cyclic order used by the bilinear map. -/
 def quadrilateralReferenceVertex (i : Fin 4) : V :=
@@ -1498,7 +1507,8 @@ theorem quadrilateralCell_eq_convexHull {v : Fin 4 → V} (hv : IsCyclicStrictCo
       intro i j hji hnext
       simpa only [orientedEdgeSide, neg_mul, one_mul, neg_pos] using h i j hji hnext)
 
-private theorem isCompact_quadrilateralReferenceCell : IsCompact quadrilateralReferenceCell := by
+/-- The closed reference square is compact. -/
+theorem isCompact_quadrilateralReferenceCell : IsCompact quadrilateralReferenceCell := by
   unfold quadrilateralReferenceCell
   rw [quadrilateralReferenceSquare_eq_pi]
   exact (PiLp.homeomorph 2 (fun _ : Fin 2 => ℝ)).isCompact_preimage.mpr
@@ -1739,7 +1749,8 @@ private theorem quadrilateralReferenceEdgePolynomial_eval (i : Fin 4) (t : ℝ) 
       AffineMap.lineMap_apply_module', PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply,
       smul_eq_mul] <;> ring
 
-private theorem quadrilateralReferenceEdgePoint_mem (i : Fin 4) {t : ℝ}
+/-- The cyclic edge parametrization takes values in the closed reference square. -/
+theorem quadrilateralReferenceEdgePoint_mem (i : Fin 4) {t : ℝ}
     (ht : t ∈ Icc (-1 : ℝ) 1) :
     affineEdgePoint (quadrilateralReferenceVertex i) (quadrilateralReferenceVertex (i + 1)) t ∈
       quadrilateralReferenceCell := by
@@ -1779,7 +1790,8 @@ theorem quadrilateralElementMap_affineEdgePoint (v : Fin 4 → V) (i : Fin 4) (t
     rw [affineEdgePoint, AffineMap.lineMap_apply_module]
     module
 
-private theorem quadrilateralEdge_subset_cell (v : Fin 4 → V) (i : Fin 4) :
+/-- The four physical side segments belong to the closed bilinear cell. -/
+theorem quadrilateralEdge_subset_cell (v : Fin 4 → V) (i : Fin 4) :
     segment ℝ (v i) (v (i + 1)) ⊆ quadrilateralCell v := by
   rw [← affineEdgePoint_image]
   rintro _ ⟨t, ht, rfl⟩
@@ -1801,7 +1813,9 @@ theorem continuousOn_quadrilateralMappedPolynomial {v : Fin 4 → V}
     ContinuousOn (quadrilateralMappedPolynomial hv p) (quadrilateralCell v) :=
   (contDiff_evalBasis _ p).continuous.comp_continuousOn (continuousOn_quadrilateralReferenceCoords hv)
 
-private theorem quadrilateralTensorPolynomial_exists_edgeRestriction {k : ℕ}
+/-- A tensor Lagrange shape restricts to a univariate polynomial of at most
+its tensor degree along each cyclic edge. -/
+theorem quadrilateralTensorPolynomial_exists_edgeRestriction {k : ℕ}
     {axis : Fin (k + 1) → ℝ} (haxis : Function.Injective axis)
     (a : Fin 2 → Fin (k + 1)) (i : Fin 4) :
     ∃ p : Polynomial ℝ, p.natDegree ≤ k ∧ ∀ t,
