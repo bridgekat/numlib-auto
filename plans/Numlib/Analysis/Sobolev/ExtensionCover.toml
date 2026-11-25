@@ -1,0 +1,29 @@
+desc = "Construct bounded Sobolev extensions by partition of unity on finite covers."
+
+[[node]]
+id = 'SobolevMultiIndex.mulConstOffCompactL'
+
+[[node]]
+id = 'SobolevMultiIndex.fn_mulConstOffCompactL'
+
+[[node]]
+id = 'SobolevEuclidean.extensionOfCoverL'
+
+[[node]]
+id = 'SobolevEuclidean.norm_extensionOfCoverL_le'
+
+[[node]]
+id = 'SobolevEuclidean.fn_extensionOfCoverL'
+
+[[node]]
+id = 'SobolevEuclidean.fn_extensionOfCoverL_ae_eq'
+
+[[node]]
+id = 'SobolevEuclidean.restrictL_comp_extensionOfCoverL'
+
+[[node]]
+id = 'IsSobolevExtensionDomainOfOrder.of_partitionOfUnity'
+
+[[node]]
+id = 'IsSobolevExtensionDomainOfOrder.of_finiteCover'
+source = 'elman2014finite, Theorem 1.19, extension on fitted polygonal domains'
