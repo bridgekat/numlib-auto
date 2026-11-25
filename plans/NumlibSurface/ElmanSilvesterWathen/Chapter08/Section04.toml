@@ -21,7 +21,12 @@ Compose these results into a common-interval physical Galerkin construction
 with a common positive viscosity bound, and verify reflection and augmented
 stability for a concrete domain and mesh family.
 '''
-deps = ["remark_8_3_enclosed_quadratic_fold", "enclosedNavierStokes_symmetryBreaking_branches", "SymmetryQuadraticData.exists_uniform_galerkinAmplitudeBranch", "enclosedNavierStokes_of_involutionRows_with_error"]
+deps = [
+  "remark_8_3_enclosed_quadratic_fold",
+  "enclosedNavierStokes_symmetryBreaking_branches",
+  "NonlinearGalerkin.SymmetryQuadraticData.exists_uniform_galerkinAmplitudeBranch",
+  "enclosedNavierStokes_of_involutionRows_with_error",
+]
 
 [[node]]
 id = "remark_8_7"
