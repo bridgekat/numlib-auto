@@ -1,0 +1,11 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'poiseuilleOutletProfile'
+
+[[node]]
+id = 'poiseuilleOutletProfile_q2'
+
+[[node]]
+id = 'poiseuilleOutlet_exists_nodalTest'
+source = 'elman2014finite, §3.1.1 and §3.2, natural outflow'

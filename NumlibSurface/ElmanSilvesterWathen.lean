@@ -178,6 +178,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.CubicalStokesPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.CubicalStokesNullity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedTaylorHoodRate
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.FullPressureOutletStability
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularMixedTaylorHood
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleOutletTest
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleOutletStability
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleOutletSchur
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedTaylorHoodLiftEstimate
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleOutletTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementCoarseDivergence
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementPressureSplit
@@ -553,6 +560,11 @@ cells per axis the unstabilized interior-node pressure transpose has nullity $3k
 The mixed forms
 also give element assembly and affine triangle quadrature for the divergence and pressure mass.
 Discrete coercivity and inf–sup yield B-stability, solvability, and quasi-optimal approximation.
+The fitted square with a Poiseuille outlet has a uniform full-pressure inf–sup bound,
+a second-order Taylor–Hood estimate with matching essential data, and a uniformly
+positive pressure Schur pencil.
+The solved mixed rectangular estimator has unaugmented reliability for zero body force
+and sidewise constant natural traction.
 The Schur analysis connects the weighted inf–sup and Rayleigh quotients, identifies
 the coupling spectrum with the signed singular values of the whitened divergence,
 and bounds the effective Schur condition number on the positive spectrum.
@@ -887,8 +899,8 @@ GMRES bound for exact invertible block preconditioning.
   broader geometric multigrid approximation and convergence, and concrete
   algebraic coarse-approximation rates remain open.
 * **Chapter 3.** Corner regularity, general triangular and spatial stability,
-  and mixed-boundary geometric rates remain pending. Unaugmented mixed estimator
-  bounds are proved for zero body force with sidewise constant natural traction.
+  geometric rates on broader mixed-boundary domains, and local estimator efficiency
+  beyond the fitted zero-volume-residual cells remain pending.
 * **Chapter 4.** Geometric stability and stabilization constants for further mixed
   families and practical multigrid remain pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,

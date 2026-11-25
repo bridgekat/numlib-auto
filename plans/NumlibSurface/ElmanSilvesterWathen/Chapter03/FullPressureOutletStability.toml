@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesFullPressureInfSup_of_constantTest'
+source = 'elman2014finite, §3.2–3.4, prescribed and natural boundary portions'

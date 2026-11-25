@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'theorem_3_6_poiseuilleOutlet'
+source = 'elman2014finite, Theorem 3.6, (3.118)–(3.120)'

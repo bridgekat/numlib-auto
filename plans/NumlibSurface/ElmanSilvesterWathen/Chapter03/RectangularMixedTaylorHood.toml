@@ -1,0 +1,18 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangleQ1PressureSpace'
+
+[[node]]
+id = 'stokesRectangleQ2MixedTestSpace'
+source = 'elman2014finite, §3.2, (3.20)–(3.21)'
+
+[[node]]
+id = 'mem_stokesRectangleQ2MixedTestSpace'
+
+[[node]]
+id = 'stokesRectangleQ2VelocitySpace_le_mixed'
+
+[[node]]
+id = 'stokesRectQ2Q1MixedUniformInfSup_of_flux'
+source = 'elman2014finite, §3.4.1, Theorem 3.6 prerequisite'
