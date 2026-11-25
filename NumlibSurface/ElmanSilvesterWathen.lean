@@ -412,6 +412,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevConvectionFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevConvectionSmallData
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.NavierStokesCompactNonlinearity
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedNavierStokesExistence
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedNavierStokesC1
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedPicard
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedSmallDataNewton
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedSmallDataResidual
@@ -581,6 +582,8 @@ analysis gives the residual and mixed Newton derivative, the Picard–Oseen equi
 and local Newton and strict small-data velocity convergence under their stability hypotheses.
 Under continuous coercivity, cancellation and inf–sup hypotheses, the solenoidal Oseen
 fixed point gives a small-data solution and recovers its mean-zero pressure.
+On bounded connected planar $C^1$ enclosures, every continuous momentum load
+has a weak solution with mean-zero pressure at each positive viscosity.
 The Galerkin system
 gives Oseen and Newton linearizations and the coefficient Jacobian. The enclosed-flow
 analysis gives the mixed error identity and small-data Galerkin estimates. Chapter 9 gives block
@@ -889,9 +892,9 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
   multidirectional sweep estimates, concrete streamline mesh hierarchies, and geometric
   two-grid smoothing and approximation bounds are pending.
-* **Chapter 8.** The step outlet trace regularity, one-sided plate traces, Sobolev
-  convection cancellation, geometric hypotheses for continuous small-data existence,
-  existence for general forcing, approximation of general nonsingular branches,
+* **Chapter 8.** The step outlet trace regularity, one-sided plate traces, and weak
+  existence on general Lipschitz and spatial domains remain pending, along with
+  approximation of general nonsingular branches,
   geometric rates beyond the fitted enclosures, and reliability for general mixed-boundary
   and nonrectangular meshes are pending.
 * **Chapter 9.** Mesh boundary conditions for the pressure models, the remaining pressure stabilizers,

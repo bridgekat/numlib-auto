@@ -351,6 +351,7 @@ import Numlib.Analysis.Sobolev.Boundary.Gram
 import Numlib.Analysis.Sobolev.Boundary.GraphMeasure
 import Numlib.Analysis.Sobolev.Boundary.ClosureGaussGreen
 import Numlib.Analysis.Sobolev.Boundary.LipschitzDivergence
+import Numlib.Analysis.Sobolev.Boundary.ContDiffLipschitz
 import Numlib.Analysis.Sobolev.Boundary.SegmentDomainCompactness
 import Numlib.Analysis.Sobolev.Boundary.LipschitzGraphOverlap
 import Numlib.Analysis.Sobolev.Boundary.LipschitzAtlas

@@ -62,7 +62,7 @@ kind = "theorem"
 source = 'elman2014finite, §8.2, text preceding (8.13)'
 desc = '''
 On a connected bounded Lipschitz Ω⊂ℝᵈ, d=2,3, with homogeneous full Dirichlet data, ν>0 and continuous forcing on H¹₀, obtain a weak solution with ‖∇u‖≤‖f‖*/ν and pressure normalized. The strict small-data case with stated geometry hypotheses is exists_weakNavierStokes_meanZero_of_smallData.
-The compact nonlinear problem, pressure recovery, and sharp force-norm bound for arbitrary data are proved in EnclosedNavierStokesExistence under the bounded divergence lift and full homogeneous trace hypotheses. Complete the geometric divergence lift and continuous inf–sup for the general bounded Lipschitz class.
+The compact nonlinear problem, pressure recovery, and sharp force-norm bound for arbitrary data are proved in EnclosedNavierStokesExistence under the bounded divergence lift and full homogeneous trace hypotheses. The physical bounded connected planar C¹ case is proved in EnclosedNavierStokesC1. The planar Lipschitz divergence lift is proved in StokesLipschitzDivergence. For the general Lipschitz class, supply the physical trace kernel and compact Sobolev input, and extend the divergence lift to three dimensions.
 '''
 deps = ["IsWeakNavierStokes", "solenoidalForceNorm", "navierStokesConvection_green_sobolev", "equation_8_16"]
 
