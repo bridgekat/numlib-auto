@@ -148,7 +148,8 @@ theorem cornerProfile_radial_deriv_tendsto :
 /-- The open L-shaped domain of the corner example. -/
 def cornerOpens : Opens V := ⟨lShapedDomain, isOpen_lShapedDomain⟩
 
-private theorem corner_subset_ball : lShapedDomain ⊆ Metric.ball (0 : V) 2 := by
+/-- The physical L-shaped domain is contained in the radius-two origin ball. -/
+theorem lShapedDomain_subset_ball_two : lShapedDomain ⊆ Metric.ball (0 : V) 2 := by
   intro x hx
   have h : x 0 ∈ Ioo (-1 : ℝ) 1 ∧ x 1 ∈ Ioo (-1 : ℝ) 1 := hx.1
   have hzero := abs_lt.mpr h.1
@@ -229,7 +230,7 @@ theorem cornerPhysicalProfile_memH1 :
     fun x hx => (cornerPhysicalProfile_harmonic x hx).1.contDiffWithinAt
   have h₁ : ContDiffOn ℝ 1 cornerPhysicalProfile (cornerOpens : Set V) := hC.of_le (by decide)
   have hμ : volume.restrict (cornerOpens : Set V) ≤ volume.restrict (Metric.ball (0 : V) 2) :=
-    Measure.restrict_mono corner_subset_ball le_rfl
+    Measure.restrict_mono lShapedDomain_subset_ball_two le_rfl
   have hLp (s : ℝ) (hs : -(2 : ℝ) < s * 2) :
       MemLp (fun x : V => ‖x‖ ^ s) 2 (volume.restrict (cornerOpens : Set V)) :=
     (memLp_norm_rpow_ball (N := 2) (by decide) hs 2).mono_measure hμ

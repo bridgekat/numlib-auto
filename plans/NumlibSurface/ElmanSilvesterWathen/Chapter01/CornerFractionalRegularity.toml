@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "cornerGradient_weighted_holder"
+source = "elman2014finite, §1.5.1, gradient estimate for fractional regularity"
+
+[[node]]
+id = "exists_cornerPhysicalProfile_sobolevSlobodeckij"
+source = "elman2014finite, §1.5.1, footnote 12 and Problem 1.27"

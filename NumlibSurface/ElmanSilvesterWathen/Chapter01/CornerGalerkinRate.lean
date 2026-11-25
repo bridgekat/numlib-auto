@@ -474,28 +474,22 @@ private theorem cutoff_agreeOnSideVertices {I : Type*}
   exact ⟨cornerCutoffProfile_eqOn_frontier hδ hδ₁ (hfront (left_mem_segment ℝ _ _)),
     cornerCutoffProfile_eqOn_frontier hδ hδ₁ (hfront (right_mem_segment ℝ _ _))⟩
 
-/-- The physical L-shaped corner profile has rectangular $Q_1$ Galerkin energy
-error bounded by $C(1+\beta)h^{2/3}$ on fitted meshes with aspect cap $\beta$.
-The essential vertex values are those of the corner profile. -/
-theorem poissonCornerGalerkinRate :
+/-- The cutoff interpolant is an admissible $Q_1$ trial function within
+$C(1+\beta)h^{2/3}$ of the L-shaped corner profile in the energy seminorm. -/
+theorem exists_poissonCornerQ1Trial :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {I : Type*} [Fintype I] [Nonempty I]
       (M : PoissonRectangleQ1Mesh D₀ I) (hI : M.triangulation.InteriorEdgesSubset)
       (sides : Finset (I × Fin 4)), M.AreBoundarySides sides →
       ∀ β : ℝ, 0 ≤ β → (∀ i, (M.cells i).aspect ≤ β) → M.meshSize ≤ 1 / 2 →
-      ∀ {σN : Measure V} (traceN : SobolevEuclidean 2 1 2 D₀ →L[ℝ] Lp ℝ 2 σN)
-        {gD : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict (M.essentialSides sides))}
-        {gN : Lp ℝ 2 σN} {f : Lp ℝ 2 μ₀} {u uh : SobolevEuclidean 2 1 2 D₀},
-      fn u =ᵐ[μ₀] cornerPhysicalProfile →
-      isWeakPoissonSolution D₀ (poissonBoundaryTrace
-        (M.triangulation.traceFamily hI) (M.essentialSides sides)) traceN gD gN f u →
-      isPoissonGalerkinSolution (M.q1TestSpace (M.triangulation.traceFamily hI) sides)
-        (M.q1EssentialLift cornerPhysicalProfile) (poissonLoad traceN f gN) uh →
-      gradNorm (u - uh) ≤ C * (1 + β) * M.meshSize ^ (2 / 3 : ℝ) := by
+      ∀ (u : SobolevEuclidean 2 1 2 D₀), fn u =ᵐ[μ₀] cornerPhysicalProfile →
+      ∃ vh ∈ poissonDiscreteSpaces (M.q1TestSpace (M.triangulation.traceFamily hI) sides)
+        (M.q1EssentialLift cornerPhysicalProfile),
+        gradNorm (u - vh) ≤ C * (1 + β) * M.meshSize ^ (2 / 3 : ℝ) := by
   obtain ⟨A, hA, hinterp⟩ := poissonQ1Interpolation_gradNorm_le
   obtain ⟨B, hB, hhess⟩ := cutoff_hessian_le
   obtain ⟨K, hK, hnear⟩ := cornerNearProfile_gradient_integral_le
   refine ⟨Real.sqrt K + A * B, by positivity, ?_⟩
-  intro I _ _ M hI sides hs β hβ haspect hsmall σN traceN gD gN f u uh hu hweak hdisc
+  intro I _ _ M hI sides hs β hβ haspect hsmall u hu
   let h := M.meshSize
   have hh : 0 < h := by
     obtain ⟨i⟩ := (inferInstance : Nonempty I)
@@ -505,10 +499,8 @@ theorem poissonCornerGalerkinRate :
   obtain ⟨z, hz⟩ := ((near_memSobolev hh).memSobolevMultiIndex
     (b := 𝓑)).exists_sobolevMultiIndex
   let vh := M.q1Interp (cornerCutoffProfile h)
-  have hfree : M.q1TestSpace (M.triangulation.traceFamily hI) sides ≤ _ := inf_le_right
   have htrial := M.q1Interp_mem_trial (M.triangulation.traceFamily hI) sides
     (cutoff_agreeOnSideVertices M hs hh hsmall)
-  have hbest := (theorem_1_3 hfree hweak hdisc).2 ⟨vh, htrial, rfl⟩
   have hdiff : u - poissonH2ToH1 w = z := by
     apply ext_of_fn_ae_eq
     have hw' : fn (poissonH2ToH1 w) =ᵐ[μ₀] cornerCutoffProfile h := hw
@@ -535,8 +527,7 @@ theorem poissonCornerGalerkinRate :
         hb.trans (mul_le_mul_of_nonneg_left (hhess h hh w hw) (by positivity))
       _ = _ := by rw [← he]; ring
   have hsum : u - vh = (u - poissonH2ToH1 w) + (poissonH2ToH1 w - vh) := by abel
-  refine hbest.trans ?_
-  change gradNorm (u - vh) ≤ _
+  refine ⟨vh, htrial, ?_⟩
   rw [hsum]
   calc
     _ ≤ gradNorm (u - poissonH2ToH1 w) + gradNorm (poissonH2ToH1 w - vh) := gradNorm_add_le _ _
@@ -548,6 +539,28 @@ theorem poissonCornerGalerkinRate :
       gcongr
       nlinarith [Real.sqrt_nonneg K, mul_nonneg hA hB, mul_nonneg (Real.sqrt_nonneg K) hβ]
 
+/-- The physical L-shaped corner profile has rectangular $Q_1$ Galerkin energy
+error bounded by $C(1+\beta)h^{2/3}$ on fitted meshes with aspect cap $\beta$.
+The essential vertex values are those of the corner profile. -/
+theorem poissonCornerGalerkinRate :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {I : Type*} [Fintype I] [Nonempty I]
+      (M : PoissonRectangleQ1Mesh D₀ I) (hI : M.triangulation.InteriorEdgesSubset)
+      (sides : Finset (I × Fin 4)), M.AreBoundarySides sides →
+      ∀ β : ℝ, 0 ≤ β → (∀ i, (M.cells i).aspect ≤ β) → M.meshSize ≤ 1 / 2 →
+      ∀ {σN : Measure V} (traceN : SobolevEuclidean 2 1 2 D₀ →L[ℝ] Lp ℝ 2 σN)
+        {gD : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict (M.essentialSides sides))}
+        {gN : Lp ℝ 2 σN} {f : Lp ℝ 2 μ₀} {u uh : SobolevEuclidean 2 1 2 D₀},
+      fn u =ᵐ[μ₀] cornerPhysicalProfile →
+      isWeakPoissonSolution D₀ (poissonBoundaryTrace
+        (M.triangulation.traceFamily hI) (M.essentialSides sides)) traceN gD gN f u →
+      isPoissonGalerkinSolution (M.q1TestSpace (M.triangulation.traceFamily hI) sides)
+        (M.q1EssentialLift cornerPhysicalProfile) (poissonLoad traceN f gN) uh →
+      gradNorm (u - uh) ≤ C * (1 + β) * M.meshSize ^ (2 / 3 : ℝ) := by
+  obtain ⟨C, hC, htrial⟩ := exists_poissonCornerQ1Trial
+  refine ⟨C, hC, ?_⟩
+  intro I _ _ M hI sides hs β hβ haspect hsmall σN traceN gD gN f u uh hu hweak hdisc
+  obtain ⟨vh, hvh, hrate⟩ := htrial M hI sides hs β hβ haspect hsmall u hu
+  exact ((theorem_1_3 inf_le_right hweak hdisc).2 ⟨vh, hvh, rfl⟩).trans hrate
 end
 
 end ElmanSilvesterWathen.Chapter01

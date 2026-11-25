@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "cornerPhysicalProfile_dirichletForm_eq_zero"
+source = "elman2014finite, Example 1.1.4, weak harmonic identity"
+
+[[node]]
+id = "PoissonRectangleQ1Mesh.q1TestSpace_le_sobolevZero_of_cover"
+source = "elman2014finite, §1.3, full Dirichlet test space"
+
+[[node]]
+id = "poissonCornerGalerkinRate_fullDirichlet"
+source = "elman2014finite, Example 1.1.4 and (1.86), physical full Dirichlet Q₁ rate"

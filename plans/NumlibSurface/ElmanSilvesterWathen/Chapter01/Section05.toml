@@ -213,7 +213,7 @@ source = 'elman2014finite, Theorem 1.21, (1.81), rectangular branch'
 [[node]]
 id = 'poissonCornerFractionalRate'
 kind = 'theorem'
-desc = 'The fitted rectangular Q₁ method has a cutoff-based energy upper bound of order h^(2/3) in CornerGalerkinRate. Verify the fractional Sobolev regularity in Problem 1.27 and instantiate (1.86) for the higher-order conforming spaces with the prescribed corner datum. The tabulated rates are numerical observations.'
+desc = 'The fitted rectangular Q₁ method has a cutoff-based energy upper bound of order h^(2/3) in CornerGalerkinRate. The full Dirichlet Q₁ case and the fractional Sobolev regularity of Problem 1.27 are proved. Instantiate (1.86) for the higher-order conforming spaces with the prescribed corner datum. The tabulated rates are numerical observations.'
 source = 'elman2014finite, §1.5.1, (1.86), Problem 1.27'
 deps = ["theorem_1_19"]
 

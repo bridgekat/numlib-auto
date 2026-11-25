@@ -27,3 +27,7 @@ source = "elman2014finite, §1.5.1, integrated cutoff Hessian bound"
 [[node]]
 id = "poissonCornerGalerkinRate"
 source = "elman2014finite, §1.5.1, (1.86), rectangular Q₁ Galerkin energy upper bound"
+
+[[node]]
+id = "exists_poissonCornerQ1Trial"
+source = "elman2014finite, §1.5.1, (1.86), quantitative admissible trial approximation"

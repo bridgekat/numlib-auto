@@ -67,3 +67,7 @@ source = "elman2014finite, §1.5.1, preservation of the essential data"
 [[node]]
 id = "continuousOn_cornerCutoffProfile"
 source = "elman2014finite, §1.5.1, continuity of the regularized representative"
+
+[[node]]
+id = "lShapedDomain_subset_ball_two"
+source = "elman2014finite, Example 1.1.4, bounded physical domain"
