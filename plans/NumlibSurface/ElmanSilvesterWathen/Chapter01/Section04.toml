@@ -175,3 +175,11 @@ source = 'elman2014finite, §1.4.2, inclusion of physical edges'
 [[node]]
 id = 'quadrilateralTensorPolynomial_exists_edgeRestriction'
 source = 'elman2014finite, §1.4.3, restrictions of mapped tensor polynomial shapes'
+
+[[node]]
+id = "quadrilateralBilinearTwist"
+source = "elman2014finite, (1.47) and Remark 1.20, physical nonaffine displacement"
+
+[[node]]
+id = "quadrilateralMixedCoefficient"
+source = "elman2014finite, (1.47), mixed term in the bilinear chart"

@@ -209,12 +209,13 @@ theorem quadrilateralJacobian_abs_det_le_longestSide (v : Fin 4 → V) {x : V}
     (norm_nonneg _) (div_nonneg (quadrilateralLongestSide_nonneg v) (by norm_num))).trans_eq ?_)
   ring
 
-private def mixedCoefficient (v : Fin 4 → V) : V :=
-  (1 / 4 : ℝ) • ((v 2 - v 3) - (v 1 - v 0))
-
 private theorem norm_mixedCoefficient_le (v : Fin 4 → V) :
-    ‖mixedCoefficient v‖ ≤ quadrilateralLongestSide v / 2 := by
-  rw [mixedCoefficient, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 4)]
+    ‖quadrilateralMixedCoefficient v‖ ≤ quadrilateralLongestSide v / 2 := by
+  have he : quadrilateralBilinearTwist v = (v 2 - v 3) - (v 1 - v 0) := by
+    unfold quadrilateralBilinearTwist
+    abel
+  rw [quadrilateralMixedCoefficient, he, norm_smul,
+    Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 4)]
   have h := (norm_sub_le (v 2 - v 3) (v 1 - v 0)).trans
     (add_le_add (norm_edge_diff_rev_le v 2) (norm_edge_diff_le v 0))
   exact (mul_le_mul_of_nonneg_left h (by norm_num)).trans_eq (by ring)
@@ -233,18 +234,19 @@ private theorem fderiv_quad_apply (v : Fin 4 → V) (x z : V) :
 private theorem fderiv_quad_apply_expand (v : Fin 4 → V) (x z : V) :
     fderiv ℝ (quadrilateralElementMap v) x z =
       z 0 • jacobianRow v 0 0 + z 1 • jacobianRow v 0 1 +
-        (x 1 * z 0 + x 0 * z 1) • mixedCoefficient v := by
+        (x 1 * z 0 + x 0 * z 1) • quadrilateralMixedCoefficient v := by
   rw [fderiv_quad_apply, jacobianRow_zero v x, jacobianRow_one v x, jacobianRow_zero v 0,
     jacobianRow_one v 0]
   ext j
-  simp only [mixedCoefficient, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, PiLp.zero_apply,
+  simp only [quadrilateralMixedCoefficient, quadrilateralBilinearTwist, PiLp.add_apply,
+    PiLp.smul_apply, PiLp.sub_apply, PiLp.zero_apply,
     smul_eq_mul]
   ring
 
 private theorem quadrilateralElement_iteratedFDeriv_two_apply (v : Fin 4 → V) (x : V)
     (z : Fin 2 → V) :
     iteratedFDeriv ℝ 2 (quadrilateralElementMap v) x z =
-      (z 0 0 * z 1 1 + z 0 1 * z 1 0) • mixedCoefficient v := by
+      (z 0 0 * z 1 1 + z 0 1 * z 1 0) • quadrilateralMixedCoefficient v := by
   let F := quadrilateralElementMap v
   have hD : ContDiff ℝ 1 (fderiv ℝ F) :=
     (quadrilateralElementMap_contDiff_order v 2).fderiv_right (by decide)
@@ -252,7 +254,7 @@ private theorem quadrilateralElement_iteratedFDeriv_two_apply (v : Fin 4 → V) 
   let c := z 1 0 • jacobianRow v 0 0 + z 1 1 • jacobianRow v 0 1
   have hL (y : V) : L y = z 1 0 * y 1 + z 1 1 * y 0 := by
     simp only [L, add_apply, smul_apply, EuclideanSpace.coe_proj, smul_eq_mul]
-  have he : (fun y => fderiv ℝ F y (z 1)) = fun y => c + L y • mixedCoefficient v := by
+  have he : (fun y => fderiv ℝ F y (z 1)) = fun y => c + L y • quadrilateralMixedCoefficient v := by
     funext y
     rw [fderiv_quad_apply_expand, hL]
     congr 2
@@ -262,10 +264,10 @@ private theorem quadrilateralElement_iteratedFDeriv_two_apply (v : Fin 4 → V) 
   have hEval' : fderiv ℝ (fun y => fderiv ℝ F y (z 1)) x (z 0) =
       fderiv ℝ (fderiv ℝ F) x (z 0) (z 1) := by
     exact congrArg (fun T : V →L[ℝ] V => T (z 0)) hEval.fderiv
-  have hLin := (hasFDerivAt_const c x).add (L.hasFDerivAt.smul_const (mixedCoefficient v))
-  have hLin' : fderiv ℝ (fun y => c + L y • mixedCoefficient v) x =
-      L.smulRight (mixedCoefficient v) := by
-    change fderiv ℝ ((fun _ : V => c) + (fun y => L y • mixedCoefficient v)) x = _
+  have hLin := (hasFDerivAt_const c x).add (L.hasFDerivAt.smul_const (quadrilateralMixedCoefficient v))
+  have hLin' : fderiv ℝ (fun y => c + L y • quadrilateralMixedCoefficient v) x =
+      L.smulRight (quadrilateralMixedCoefficient v) := by
+    change fderiv ℝ ((fun _ : V => c) + (fun y => L y • quadrilateralMixedCoefficient v)) x = _
     rw [hLin.fderiv, zero_add]
   rw [iteratedFDeriv_two_apply, ← hEval', he, hLin', ContinuousLinearMap.smulRight_apply, hL]
   congr 1

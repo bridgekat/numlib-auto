@@ -647,8 +647,15 @@ private noncomputable def quadrilateralXiCoefficient (v : Fin 4 → V) : V :=
 private noncomputable def quadrilateralEtaCoefficient (v : Fin 4 → V) : V :=
   (1 / 4 : ℝ) • (-v 0 - v 1 + v 2 + v 3)
 
-private noncomputable def quadrilateralMixedCoefficient (v : Fin 4 → V) : V :=
-  (1 / 4 : ℝ) • (v 0 - v 1 + v 2 - v 3)
+/-- The displacement of vertex 2 from the opposite corner of the
+parallelogram determined by vertices 0, 1 and 3. -/
+def quadrilateralBilinearTwist (v : Fin 4 → V) : V :=
+  v 0 - v 1 + v 2 - v 3
+
+/-- The mixed coefficient of the bilinear element map is one quarter of the
+displacement from the parallelogram corner. -/
+noncomputable def quadrilateralMixedCoefficient (v : Fin 4 → V) : V :=
+  (1 / 4 : ℝ) • quadrilateralBilinearTwist v
 
 private theorem quadrilateralShape_euclidean (k : Fin 4) (x : V) :
     quadrilateralShape k (WithLp.ofLp x) =
@@ -668,7 +675,8 @@ private theorem quadrilateralElementMap_expand (v : Fin 4 → V) (x : V) :
   ext j
   simp [quadrilateralElementMap, quadrilateralMap, Fin.sum_univ_four, quadrilateralShape_euclidean,
     quadrilateralCenter, quadrilateralXiCoefficient, quadrilateralEtaCoefficient,
-    quadrilateralMixedCoefficient, PiLp.add_apply, PiLp.sub_apply, PiLp.neg_apply,
+    quadrilateralMixedCoefficient, quadrilateralBilinearTwist, PiLp.add_apply,
+    PiLp.sub_apply, PiLp.neg_apply,
     PiLp.smul_apply, smul_eq_mul]
   ring
 
@@ -776,7 +784,7 @@ theorem quadrilateralElement_gradient_inverse (v : Fin 4 → V) (x : V) {u : V �
 private theorem quadrilateralMixedCoefficient_eq_zero (v : Fin 4 → V) (hv : v 0 + v 2 = v 1 + v 3) :
     quadrilateralMixedCoefficient v = 0 := by
   have he : v 0 - v 1 + v 2 - v 3 = v 0 + v 2 - (v 1 + v 3) := by abel
-  rw [quadrilateralMixedCoefficient, he, hv, sub_self, smul_zero]
+  rw [quadrilateralMixedCoefficient, quadrilateralBilinearTwist, he, hv, sub_self, smul_zero]
 
 /-- **Problem 1.12** of [elman2014finite]. The Jacobian of a parallelogram is constant. -/
 theorem quadrilateralJacobian_of_parallelogram (v : Fin 4 → V)
@@ -795,7 +803,7 @@ theorem quadrilateralJacobian_rectangle (o : V) (hₓ hᵧ : ℝ) (x : V) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [quadrilateralJacobian, quadrilateralXiCoefficient, quadrilateralEtaCoefficient,
-      quadrilateralMixedCoefficient, PiLp.add_apply, PiLp.sub_apply,
+      quadrilateralMixedCoefficient, quadrilateralBilinearTwist, PiLp.add_apply, PiLp.sub_apply,
       PiLp.neg_apply, PiLp.smul_apply, smul_eq_mul] <;> ring
 
 /-- The reference domain corresponding to the square of §1.3 in the Euclidean coordinates
@@ -1240,7 +1248,8 @@ theorem quadrilateralJacobian_det_at_vertex (v : Fin 4 → V) (i : Fin 4) :
   fin_cases i <;>
     norm_num [quadrilateralReferenceVertex, quadrilateralVertexIndex, q1Axis,
       quadrilateralJacobian, quadrilateralXiCoefficient, quadrilateralEtaCoefficient,
-      quadrilateralMixedCoefficient, triangleJacobian, Matrix.det_fin_two,
+      quadrilateralMixedCoefficient, quadrilateralBilinearTwist, triangleJacobian,
+      Matrix.det_fin_two,
       PiLp.add_apply, PiLp.sub_apply, PiLp.neg_apply, PiLp.smul_apply, smul_eq_mul] <;>
     ring
 
@@ -1349,7 +1358,8 @@ theorem quadrilateralElementMap_horizontalSlice (v : Fin 4 → V) (s t : ℝ) :
   rw [quadrilateralElementMap_expand]
   ext i
   simp [quadrilateralCenter, quadrilateralXiCoefficient, quadrilateralEtaCoefficient,
-    quadrilateralMixedCoefficient, AffineMap.lineMap_apply_module', PiLp.add_apply,
+    quadrilateralMixedCoefficient, quadrilateralBilinearTwist,
+    AffineMap.lineMap_apply_module', PiLp.add_apply,
     PiLp.sub_apply, PiLp.neg_apply, PiLp.smul_apply, smul_eq_mul]
   ring
 

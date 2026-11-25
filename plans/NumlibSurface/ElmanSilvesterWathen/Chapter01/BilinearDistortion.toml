@@ -1,0 +1,20 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'quadrilateralJacobian_det_at_vertex_eq_base_add_twist'
+
+[[node]]
+id = 'quadrilateralJacobian_det_at_vertex_sub_base_le'
+
+[[node]]
+id = 'isCyclicStrictConvexQuadrilateral_iff_corner_det_sign'
+
+[[node]]
+id = 'quadrilateral_corner_det_lower_of_small_twist'
+source = 'elman2014finite, quantitative sufficient condition for the small distortion in Remark 1.20'
+
+[[node]]
+id = 'BilinearCellScaling.of_small_twist'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.BilinearBounds.of_small_twist'
