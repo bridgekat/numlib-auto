@@ -42,3 +42,6 @@ id = "navierStokesRectangularLocalizedResidual_eq_sum_sides"
 
 [[node]]
 id = "navierStokesRectangleSideResidual_eq_zero_of_essential"
+
+[[node]]
+id = "navierStokesRectangleSideResidual_zero_fields"

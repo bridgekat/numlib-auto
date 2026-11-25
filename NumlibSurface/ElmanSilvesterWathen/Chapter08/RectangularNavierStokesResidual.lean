@@ -561,5 +561,69 @@ theorem navierStokesRectangleSideResidual_eq_zero_of_essential
   have hxN : x ∉ ΓN[M.essentialSides B] := fun h => h.2 hD
   exact indicator_of_notMem hxN _
 
+/-- A vanishing broken velocity, pressure, and natural datum have zero
+physical traction residual on every fitted rectangle side. -/
+theorem navierStokesRectangleSideResidual_zero_fields (ν : ℝ)
+    {ΓD : Set V} (hΓD : MeasurableSet ΓD) (j : Fin 2) (e : S) :
+    navierStokesRectangleSideResidual M R ν hΓD 0 0 0 j e = 0 := by
+  have hq (K : M.triangulation.elems) : ownerTriangleTraction M ν 0 0 j K = 0 := by
+    let tr := M.triangulation.elemTraceFamily K
+    have hz : tr.normalTrace (0 : H[2,K°[K]]) =ᵐ[(M.triangulation.elemBoundaryData K).σ] 0 := by
+      simpa only [zero_smul] using tr.normalTrace_smul (0 : ℝ) (0 : H[2,K°[K]])
+    have ht : (tr.traceL 2 p₂ (0 : H[1,K°[K]]) : V → ℝ)
+        =ᵐ[(M.triangulation.elemBoundaryData K).σ] 0 := by
+      rw [map_zero]
+      exact Lp.coeFn_zero ℝ 2 _
+    apply Lp.eq_zero_iff_ae_eq_zero.2
+    simp only [ownerTriangleTraction, Pi.zero_apply, navierStokesOwnerTriangleRestrict, map_zero]
+    refine (navierStokesOutwardTraction_ae_eq tr ν 0 0 j).trans ?_
+    filter_upwards [hz, ht] with x hx hy
+    simp only [Pi.zero_apply] at hx hy
+    change ν * tr.normalTrace 0 x - (tr.traceL 2 p₂ 0 : V → ℝ) x * _ = 0
+    rw [hx, hy, mul_zero, zero_mul, sub_zero]
+  apply Lp.eq_zero_iff_ae_eq_zero.2
+  refine (memLp_sideFlux M R ν hΓD 0 0 0 j e).coeFn_toLp.trans ?_
+  rw [← poissonRectangleSideMeasure_eq_triangleEdge M R e]
+  let K := (R.side e).val.1
+  let a := (R.side e).val.2
+  let q := ownerTriangleTraction M ν 0 0 j
+  let g : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN[ΓD]) := 0
+  change M.triangulation.boundaryFluxResidual q ΓD g K a =ᵐ[λ[K,a]] (0 : V → ℝ)
+  have hqa : (q K : V → ℝ) =ᵐ[λ[K,a]] 0 := by
+    change ((ownerTriangleTraction M ν 0 0 j K : Lp ℝ 2 _) : V → ℝ) =ᵐ[λ[K,a]] 0
+    rw [hq K]
+    exact ae_mono (edgeMeasure_le_triangleBoundaryMeasure K.val a) (Lp.coeFn_zero ℝ 2 _)
+  by_cases hb : M.triangulation.IsBoundaryEdge K a
+  · rw [M.triangulation.boundaryFluxResidual_boundary q g hb]
+    have hgRestr : (g : V → ℝ) =ᵐ[M.triangulation.boundaryMeasure.restrict ΓN[ΓD]] 0 :=
+      Lp.coeFn_zero ℝ 2 _
+    have hg : ΓN[ΓD].indicator (g : V → ℝ) =ᵐ[λ[K,a]] 0 := by
+      have hΓN : MeasurableSet ΓN[ΓD] := isClosed_frontier.measurableSet.diff hΓD
+      have hg' := (ae_eq_restrict_iff_indicator_ae_eq hΓN).mp hgRestr
+      rw [Set.indicator_zero'] at hg'
+      exact ae_mono (M.triangulation.edgeMeasure_le_boundaryMeasure hb) hg'
+    filter_upwards [hqa, hg] with x hqx hgx
+    change q K x = 0 at hqx
+    by_cases hx : x ∈ ΓN[ΓD]
+    · simp only [Set.indicator_of_mem hx, Pi.zero_apply] at hgx
+      rw [Set.indicator_of_mem hx]
+      change q K x - g x = 0
+      rw [hqx, hgx, sub_zero]
+    · simp [hx]
+  · let L := M.triangulation.partner K a hb
+    have hp : M.triangulation.IsPartner K a L.1 L.2 :=
+      M.triangulation.isPartner_partner K a hb
+    have hqL : (q L.1 : V → ℝ) =ᵐ[λ[K,a]] 0 := by
+      have hmeas : λ[L.1,L.2] = λ[K,a] := hp.edgeMeasure_eq
+      rw [← hmeas]
+      change ((ownerTriangleTraction M ν 0 0 j L.1 : Lp ℝ 2 _) : V → ℝ) =ᵐ[λ[L.1,L.2]] 0
+      rw [hq L.1]
+      exact ae_mono (edgeMeasure_le_triangleBoundaryMeasure L.1.val L.2) (Lp.coeFn_zero ℝ 2 _)
+    filter_upwards [hqa, hqL] with x hqx hqLx
+    change M.triangulation.boundaryFluxResidual q ΓD g K a x = 0
+    rw [M.triangulation.boundaryFluxResidual_interior q g hp,
+      show q K x = 0 from hqx, show q L.1 x = 0 from hqLx, add_zero, zero_div]
+
+
 end
 end ElmanSilvesterWathen.Chapter08

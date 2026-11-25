@@ -118,13 +118,15 @@ For enclosed small-data flow with residual stability and a shape-regular mesh, b
 deps = ["equation_8_63", "lemma_8_10", "navierStokes_rectangular_residual_reliability_of_nonsingular"]
 
 [[node]]
-id = "proposition_8_9"
+id = "proposition_8_9_smallData_with_oscillation"
 kind = "theorem"
-source = 'elman2014finite, Proposition 8.9 and Eq. (8.67)'
-desc = '''
-For enclosed zero trace under (8.17), aspect-ratio-bounded Q₁–P₀ rectangular meshes and the pressure jump stabilization (3.131), the source gives summed X/M error ≤C(Σ_Tη_T²)^(1/2), with C described in terms of aspect ratio and continuous B-stability γΩ. The verified nonsingular version controls the physical error by the implicit estimator plus physical volume and side oscillation, with the estimator-only bound when that oscillation vanishes. The quantitative stability argument under the printed small-data hypotheses remains to be formalized. A counterexample to the printed estimator-only claim for arbitrary L² forcing can use a nonzero small solenoidal force orthogonal to all global discrete and local Poisson tests on a fixed mesh, giving u_h=p_h=e_T=0 and η=0 with nonzero continuous velocity.
-'''
-deps = ["proposition_8_9_rectangular_with_oscillation", "navierStokes_residual_reliability"]
+source = 'elman2014finite, Proposition 8.9 and Eq. (8.67), corrected small-data bound'
+desc = """
+The printed estimator-only bound fails for unresolved forcing: a verified counterexample has arbitrarily small source force norm, a zero stabilized Q₁–P₀ pair and estimator, and strictly positive continuous error on a fitted enclosure admitting the continuous divergence lift. The verified corrected bound near a nonsingular solution controls the error by the implicit estimator plus physical volume and side oscillation. Derive a quantitative bound from the source's small-data norm and continuous B-stability constant for the resolved or oscillation-corrected variant.
+"""
+deps = ["proposition_8_9_rectangular_with_oscillation",
+  "proposition_8_9_estimator_only_counterexample_of_divergenceLift",
+  "navierStokes_residual_reliability"]
 
 [[node]]
 id = "enclosedNavierStokes_smallData_unique"

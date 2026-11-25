@@ -1,0 +1,18 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "exists_small_force_vanishing_on_rectangle_tests"
+
+[[node]]
+id = "weakNavierStokes_velocity_ne_zero_of_positive_solenoidal_load"
+
+[[node]]
+id = "navierStokesRectangleImplicitEstimator_zero_of_load_annihilation"
+
+[[node]]
+id = "proposition_8_9_estimator_only_counterexample"
+source = 'elman2014finite, Proposition 8.9, counterexample to Eq. (8.67) for unresolved forcing'
+
+[[node]]
+id = "proposition_8_9_estimator_only_counterexample_of_divergenceLift"
+source = 'elman2014finite, Proposition 8.9, failure of Eq. (8.67) for arbitrarily small data'

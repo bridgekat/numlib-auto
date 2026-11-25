@@ -2,18 +2,11 @@ namespace = "ElmanSilvesterWathen.Chapter08"
 
 [[node]]
 id = "navierStokesRectangularOscillationSq"
-deps = ["rectangleCenterWeightedProjection",
-  "ElmanSilvesterWathen.Chapter01.rectangleMidpointWeightedProjection"]
 
 [[node]]
 id = "navierStokesRectangularExplicitEstimatorSq_le_implicit_oscillation"
 source = 'elman2014finite, Eqs. (8.66)–(8.68), with physical residual oscillation'
-deps = ["navierStokesRectangularOscillationSq", "navierStokesRectangle_volumeResidual_le_correction",
-  "navierStokesRectangle_sideMoment_le_correction",
-  "ElmanSilvesterWathen.Chapter01.rectangle_sideResidual_le_of_midpoint_moment"]
 
 [[node]]
 id = "proposition_8_9_rectangular_with_oscillation"
 source = 'elman2014finite, Proposition 8.9, local nonsingular version with physical residual oscillation'
-deps = ["navierStokesRectangularExplicitEstimatorSq_le_implicit_oscillation",
-  "navierStokes_rectangular_residual_reliability_of_nonsingular"]
