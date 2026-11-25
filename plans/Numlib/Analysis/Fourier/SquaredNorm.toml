@@ -1,0 +1,11 @@
+[[node]]
+id = "MeasureTheory.eLpNorm_two_sq_eq_lintegral"
+
+[[node]]
+id = "Real.lintegral_enorm_fourier_sq"
+
+[[node]]
+id = "Real.fourier_fderiv_apply_of_hasCompactSupport"
+
+[[node]]
+id = "Real.exists_norm_fourier_le_div_one_add_norm_sq"

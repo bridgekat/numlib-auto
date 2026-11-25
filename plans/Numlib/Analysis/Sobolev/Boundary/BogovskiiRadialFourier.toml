@@ -1,0 +1,17 @@
+[[node]]
+id = "EuclideanSpace.bogovskiiRadialAverage"
+
+[[node]]
+id = "EuclideanSpace.bogovskiiRadialAverage_eq_zero_outside"
+
+[[node]]
+id = "EuclideanSpace.hasCompactSupport_bogovskiiRadialAverage"
+
+[[node]]
+id = "EuclideanSpace.contDiff_bogovskiiRadialAverage"
+
+[[node]]
+id = "EuclideanSpace.fourier_bogovskiiRadialAverage"
+
+[[node]]
+id = "EuclideanSpace.bogovskiiRadialAverage_ofReal"

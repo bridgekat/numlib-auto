@@ -1,0 +1,18 @@
+[[node]]
+id = "ElmanSilvesterWathen.Chapter03.stokesDivergence_mem_meanZero_of_zeroBoundary"
+
+[[node]]
+id = "ElmanSilvesterWathen.Chapter03.stokesZeroBoundaryDivergence"
+
+[[node]]
+id = "ElmanSilvesterWathen.Chapter03.stokesZeroBoundaryDivergence_coe_apply"
+
+[[node]]
+id = "ElmanSilvesterWathen.Chapter03.exists_uniform_stokesDivergenceLift_starShapedBall"
+
+[[node]]
+id = "ElmanSilvesterWathen.Chapter03.exists_stokesDivergenceRightInverse_starShapedBall"
+
+[[node]]
+id = "ElmanSilvesterWathen.Chapter03.continuousStokesInfSup_starShapedBall"
+source = "elman2014finite, Eq. (3.28), enclosed bounded planar star-shaped domains"

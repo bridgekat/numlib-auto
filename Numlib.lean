@@ -195,6 +195,7 @@ import Numlib.Analysis.Distributions.TestFunctionApprox
 import Numlib.Analysis.Distributions.TestFunctionOps
 import Numlib.Analysis.Fourier.Aliasing
 import Numlib.Analysis.Fourier.AffineDilation
+import Numlib.Analysis.Fourier.SquaredNorm
 import Numlib.Analysis.Fourier.Circulant
 import Numlib.Analysis.Fourier.CosineBasis
 import Numlib.Analysis.Fourier.DFT
@@ -306,6 +307,7 @@ import Numlib.Analysis.Normed.Operator.Scaling
 import Numlib.Analysis.Normed.Operator.Unbounded.Adjoint
 import Numlib.Analysis.Normed.Operator.Unbounded.Basic
 import Numlib.Analysis.Normed.Operator.Unbounded.ClosedRange
+import Numlib.Analysis.Normed.Operator.HilbertRightInverse
 import Numlib.Analysis.Normed.Operator.Unbounded.Reflexive
 import Numlib.Analysis.Normed.Ring.CondNumber
 import Numlib.Analysis.Normed.Ring.Inverse
@@ -356,6 +358,11 @@ import Numlib.Analysis.Sobolev.Boundary.HausdorffGraphMeasure
 import Numlib.Analysis.Sobolev.Boundary.HausdorffBoundaryMeasure
 import Numlib.Analysis.Sobolev.Boundary.BogovskiiDilationBound
 import Numlib.Analysis.Sobolev.Boundary.BogovskiiSmooth
+import Numlib.Analysis.Sobolev.Boundary.BogovskiiBoundedSmooth
+import Numlib.Analysis.Sobolev.Boundary.BogovskiiGradientBound
+import Numlib.Analysis.Sobolev.Boundary.BogovskiiRadialFourier
+import Numlib.Analysis.Sobolev.Boundary.BogovskiiRadialL2
+import Numlib.Analysis.Sobolev.Boundary.BogovskiiRegularBound
 import Numlib.Analysis.Sobolev.Boundary.Kernel
 import Numlib.Analysis.Sobolev.Boundary.Polygon
 import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
