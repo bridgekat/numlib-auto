@@ -213,7 +213,7 @@ source = 'elman2014finite, Theorem 1.21, (1.81), rectangular branch'
 [[node]]
 id = 'theorem_1_24'
 kind = 'theorem'
-desc = 'For exact and Q₁ solutions with the same essential trace, homogeneous natural data, and shape-regular rectangles, ‖∇e‖≤C(β_*) (Σ_T η_T²+h²Σ_T‖R_T−R_T⁰‖²_T)^(1/2). No H² regularity required.'
+desc = 'The printed inequality is proved for constant side residuals. For general square-integrable residuals the verified bound includes side oscillation. Resolve the status of the printed inequality for nonconstant affine flux jumps using an actual fitted full-Dirichlet Galerkin example.'
 source = 'elman2014finite, Theorem 1.24, (1.101)'
 deps = ["poissonGalerkinOrthogonality", "remark_1_28"]
 

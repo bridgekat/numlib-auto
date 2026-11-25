@@ -1,6 +1,10 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
 
 [[node]]
+id = 'poissonRectangleEdgeResidualLp'
+source = 'elman2014finite, (1.93) and (1.108), physical square-integrable residual'
+
+[[node]]
 id = 'poissonRectangleExplicitEstimatorSq'
 source = 'elman2014finite, Remark 1.28 and (1.108)'
 

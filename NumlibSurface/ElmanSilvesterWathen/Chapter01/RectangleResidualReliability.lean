@@ -62,14 +62,20 @@ local notation "ΓD" => M.essentialSides D
 local notation "ΓN" => (frontier (Ω : Set V) \ ΓD)
 local notation "σ[" e "]" => poissonRectangleSideMeasure M e
 
+/-- The (L^2) representative of the physical side residual. -/
+def poissonRectangleEdgeResidualLp
+    (gN : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN)) (uh : M.q1Space) (e : I × Fin 4) :
+    Lp ℝ 2 σ[e] :=
+  (poissonRectangleEdgeResidual_memLp M R D gN uh e).toLp
+    (poissonRectangleEdgeResidual M R ΓD gN uh e)
+
 /-- The square of the explicit residual indicator in (1.108). -/
 def poissonRectangleExplicitEstimatorSq (f : L²[Ω])
     (gN : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN))
     (uh : M.q1Space) (i : I) : ℝ :=
   (M.cells i).size ^ 2 * ‖poissonRectangleCellResidual M f i‖ ^ 2 +
     ∑ a : Fin 4, poissonRectangleSideLength (M.cells i) a *
-      ‖(poissonRectangleEdgeResidual_memLp M R D gN uh (i, a)).toLp
-        (poissonRectangleEdgeResidual M R ΓD gN uh (i, a))‖ ^ 2
+      ‖poissonRectangleEdgeResidualLp M R D gN uh (i, a)‖ ^ 2
 
 /-- The explicit local estimator of Remark 1.28, formed from the volume
 residual and the arclength residuals on the four sides. -/
@@ -104,9 +110,7 @@ theorem poissonRectangleResidualAction_abs_le
       C * Real.sqrt 5 * Real.sqrt (∑ i, K i ^ 2) *
         Real.sqrt (∑ i, poissonRectangleExplicitEstimatorSq M R D f gN uh i) := by
   let r (i : I) := poissonRectangleCellResidual M f i
-  let s (e : I × Fin 4) : Lp ℝ 2 σ[e] :=
-    (poissonRectangleEdgeResidual_memLp M R D gN uh e).toLp
-      (poissonRectangleEdgeResidual M R ΓD gN uh e)
+  let s (e : I × Fin 4) := poissonRectangleEdgeResidualLp M R D gN uh e
   let V₀ (i : I) := (M.cells i).size * ‖r i‖
   let E₀ (i : I) (a : Fin 4) := Real.sqrt (poissonRectangleSideLength (M.cells i) a) * ‖s (i, a)‖
   have hEpair (i : I) (a : Fin 4) :

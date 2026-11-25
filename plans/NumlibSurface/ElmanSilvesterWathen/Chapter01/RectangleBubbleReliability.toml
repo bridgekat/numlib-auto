@@ -1,0 +1,18 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+desc = "Global reliability of the solved rectangular midpoint corrections with volume and side oscillation."
+
+[[node]]
+id = 'poissonRectangleBubbleEstimator_controls_volume_with_oscillation'
+source = 'elman2014finite, Theorem 1.24, (1.101), with the physical oscillation terms'
+
+[[node]]
+id = 'poissonRectangleExplicitEstimatorSq_le_bubbles_oscillation'
+source = 'elman2014finite, Theorem 1.24, (1.101), with the physical oscillation terms'
+
+[[node]]
+id = 'theorem_1_24_rectangular_with_sideOscillation'
+source = 'elman2014finite, Theorem 1.24, (1.101), with the physical oscillation terms'
+
+[[node]]
+id = 'theorem_1_24_rectangular_of_constant_side_residuals'
+source = 'elman2014finite, Theorem 1.24, (1.101), with the physical oscillation terms'
