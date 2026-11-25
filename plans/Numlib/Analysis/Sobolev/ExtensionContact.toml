@@ -1,0 +1,7 @@
+[[node]]
+id = 'not_isSobolevExtensionDomain_four_of_disjoint_contact'
+source = 'Sobolev extension obstruction at a planar contact of disjoint open components'
+
+[[node]]
+id = 'not_isSobolevExtensionDomainAll_of_disjoint_contact'
+source = 'The planar contact obstruction rules out the extension property for all exponents'

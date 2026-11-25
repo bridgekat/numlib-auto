@@ -357,6 +357,7 @@ import Numlib.Analysis.Sobolev.DenyLions
 import Numlib.Analysis.Sobolev.Domain
 import Numlib.Analysis.Sobolev.Embedding
 import Numlib.Analysis.Sobolev.EmbeddingDomain
+import Numlib.Analysis.Sobolev.ExtensionContact
 import Numlib.Analysis.Sobolev.Extension
 import Numlib.Analysis.Sobolev.ExtensionHigher
 import Numlib.Analysis.Sobolev.FourierCharacterization

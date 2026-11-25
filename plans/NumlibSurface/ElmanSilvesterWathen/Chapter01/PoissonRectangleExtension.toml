@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'PoissonRectangle.isSobolevExtensionDomainAll'
+source = 'elman2014finite, Theorem 1.19, extension property on one physical rectangle'
