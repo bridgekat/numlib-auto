@@ -390,6 +390,7 @@ import Numlib.Analysis.Sobolev.PunctureBumpSecondDerivative
 import Numlib.Analysis.Sobolev.SeminormCompare
 import Numlib.Analysis.Sobolev.FirstOrderSeminorm
 import Numlib.Analysis.Sobolev.SmoothSeminorm
+import Numlib.Analysis.Sobolev.ConvexDensity
 import Numlib.Analysis.Sobolev.Simplex
 import Numlib.Analysis.Sobolev.Slobodeckij
 import Numlib.Analysis.Sobolev.Space

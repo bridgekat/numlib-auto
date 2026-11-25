@@ -25,6 +25,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearCentering
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearInterpolationError
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearGalerkinError
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearGeometricScaling
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearLocalDensity
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.NodalPoissonAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangularPolynomialError
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickInterpolation
@@ -509,7 +510,7 @@ GMRES bound for exact invertible block preconditioning.
 | §1.3 Galerkin finite elements | `Chapter01.Section03`, `Chapter01.QuadrilateralMeshGeometry`, `Chapter01.QuadrilateralNodalAssembly` | Assembly, simplex and tensor elements, fitted triangle traces, and conforming mapped quadrilaterals |
 | §1.4 Implementation | `Chapter01.Section04`, `Chapter01.QuadrilateralMappedShapes`, `Chapter01.NodalPoissonAssembly` | Element maps, weak mapped stiffness, assembly, and quadrature |
 | §1.5 Error theory | `Chapter01.Section05`, `Chapter01.RectangularTensorAssembly`, `Chapter01.RectangleH2Continuity`, `Chapter01.PoissonRectangleRefinement`, `Chapter01.PoissonRectangleExtension`, `Chapter01.TriangularPolynomialError`, `Chapter01.ParallelogramError`, `Chapter01.ParallelogramShape`, `Chapter01.MixedParallelogramError`, `Chapter01.BilinearGalerkinError`, `Chapter01.EstimatorDefinitions`, `Chapter01.ResidualLocalization`, `Chapter01.RectangleSideTraceBounds`, `Chapter01.RectangularPatchError`, `Chapter01.RectangularBubbleEstimator`, `Chapter01.RectangleResidualReliability`, `Chapter01.RectangleBubbleRecovery`, `Chapter01.RectangularClement`, `Chapter01.RectangleClementReliability`, `Chapter01.RectangularMixedClement`, `Chapter01.RectangleBubbleReliability` | Galerkin error, higher-order conforming approximation, localized residuals, and fitted rectangular bubble solves |
-| Remark 1.20 | `Chapter01.BilinearGeometricScaling` | Relative corner determinant bounds for fitted bilinear charts |
+| Remark 1.20 | `Chapter01.BilinearGeometricScaling`, `Chapter01.BilinearLocalDensity` | Physical chart bounds and local weak $H^2$ approximation |
 | §1.5.1 Corner rate | `Chapter01.CornerGalerkinRate` | Rectangular Q₁ energy convergence on the L-shaped domain |
 | §1.6 Matrix properties | `Chapter01.Section06`, `Chapter01.PlanarStiffness`, `Chapter01.PlanarPolynomialMass`, `Chapter01.PlanarPolynomialStiffness`, `Chapter01.MappedQuadrilateralStiffness` | Mass, stiffness, and diagonal scaling |
 | §2.1 The conjugate gradient method | `Chapter02.Section01`, `Chapter02.ConjugateGradientMinimax`, `Chapter02.CGIterationBudget`, `Chapter02.PoissonTotalError`, `Chapter02.KrylovCorrection` | CG convergence, mesh-scaled stopping, total gradient error, and exact Krylov correction |

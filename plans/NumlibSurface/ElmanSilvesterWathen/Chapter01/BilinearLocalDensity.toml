@@ -1,0 +1,20 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'quadrilateralElementMap_image_referenceSquare'
+
+[[node]]
+id = 'exists_quadrilateralCell_diffeo'
+
+[[node]]
+id = 'exists_quadrilateralCell_h2Pullback'
+
+[[node]]
+id = 'exists_quadrilateralCell_h2ContinuousMap'
+
+[[node]]
+id = 'exists_quadrilateralCell_h2_representative_uniformly'
+
+[[node]]
+id = 'quadrilateralCell_h2_smoothDensity'
+source = 'elman2014finite, supporting local approximation for Remark 1.20'
