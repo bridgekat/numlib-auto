@@ -177,13 +177,6 @@ id = 'PoissonRectangleQ1Mesh.agreeOnSideVertices_of_trace'
 source = 'elman2014finite, Theorem 1.19, boundary data interpolation'
 
 [[node]]
-id = 'remark_1_20'
-kind = 'theorem'
-desc = 'The homogeneous parallelogram estimate is proved with a chart condition number bounded by physical edge length ratios and minimum angles. The bilinear branch gives a mixed first-order weak H² rate under common scaled chart bounds, a first-order Sobolev embedding hypothesis and order-two smooth density supplied by extension. A relative determinant bound at the four chart corners gives all the scaled chart bounds at the physical longest-side length. Each physical weak H² cell class has smooth dense approximants and a continuous representative on the closed cell. The local weak energy estimate and its assembly on connected vertex stars are proved. Combine the small-distortion criterion with the geometric vertex-star criterion for a direct physical statement. The fitted parallelogram estimate also holds in the mixed variational setting with the physical essential trace and nodal lift.'
-source = 'elman2014finite, Remark 1.20'
-deps = ["theorem_1_19"]
-
-[[node]]
 id = 'proposition_1_22'
 source = 'elman2014finite, Proposition 1.22, (1.82)–(1.83)'
 

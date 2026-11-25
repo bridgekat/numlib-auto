@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "remark_1_20"
+source = "elman2014finite, Remark 1.20, physical isoparametric branch"
