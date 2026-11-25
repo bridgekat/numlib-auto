@@ -1,0 +1,39 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "blasiusLayerScale"
+
+[[node]]
+id = "blasiusSimilarityHorizontal"
+
+[[node]]
+id = "blasiusSimilarityHorizontal_rescaled"
+
+[[node]]
+id = "iteratedDeriv_streamwise_blasiusSimilarityHorizontal_rescaled"
+
+[[node]]
+id = "iteratedDeriv_blasiusSimilarityHorizontal"
+
+[[node]]
+id = "integral_sq_iteratedDeriv_blasiusSimilarityHorizontal"
+
+[[node]]
+id = "integral_sq_thirdDeriv_blasiusSimilarityHorizontal"
+source = 'elman2014finite, Remark 8.7, Blasius similarity model'
+
+[[node]]
+id = "tendsto_thirdDeriv_blasiusSimilarityHorizontal_layerEnergy"
+
+[[node]]
+id = "exists_blasiusSimilarity_thirdDeriv_band"
+
+[[node]]
+id = "blasiusSimilarityThirdLayerEnergy"
+
+[[node]]
+id = "blasiusSimilarityThirdLayerEnergy_eq"
+
+[[node]]
+id = "exists_tendsto_blasiusSimilarityThirdLayerEnergy"
+source = 'elman2014finite, Remark 8.7, Blasius similarity model'

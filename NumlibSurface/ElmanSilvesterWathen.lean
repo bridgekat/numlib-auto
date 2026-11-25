@@ -292,6 +292,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.GalerkinRectangularInverse
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StepOutletPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.BlasiusSlitTrace
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.BlasiusSimilarity
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StrongToWeak
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.PoiseuilleReproduction

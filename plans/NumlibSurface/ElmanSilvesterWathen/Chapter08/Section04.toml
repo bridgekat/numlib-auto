@@ -44,11 +44,12 @@ id = "remark_8_7"
 kind = "theorem"
 source = 'elman2014finite, Remark 8.7'
 desc = '''
-Formalize the two examples qualifying (8.56). For Example 8.1.4 establish loss of
-viscosity-uniform derivative bounds on layer elements. For Example 8.1.2 establish the
-corner obstruction to H² regularity and the loss of uniform-grid energy convergence
-rate. Establish layer and corner asymptotics with their model solutions and boundary
-geometry before deriving the mesh-rate consequences.
+The Blasius similarity model of Example 8.1.4 has squared transverse third-derivative
+energy proportional to ν⁻⁵ᐟ² on a strip scaled by √ν. Its streamwise derivatives are
+viscosity-independent at corresponding scaled heights. Establish an asymptotic estimate
+for the physical finite-channel Navier–Stokes solution and its implication for layer
+elements. For Example 8.1.2 establish the corner obstruction to H² and the resulting
+loss of the uniform-grid energy convergence rate.
 '''
 deps = ["theorem_8_5"]
 
