@@ -354,6 +354,7 @@ import Numlib.Analysis.Sobolev.Boundary.LipschitzDivergence
 import Numlib.Analysis.Sobolev.Boundary.SegmentDomainCompactness
 import Numlib.Analysis.Sobolev.Boundary.LipschitzGraphOverlap
 import Numlib.Analysis.Sobolev.Boundary.LipschitzAtlas
+import Numlib.Analysis.Sobolev.LipschitzStarShapedCover
 import Numlib.Analysis.Sobolev.Boundary.HausdorffGraphMeasure
 import Numlib.Analysis.Sobolev.Boundary.HausdorffBoundaryMeasure
 import Numlib.Analysis.Sobolev.Boundary.BogovskiiDilationBound
@@ -423,6 +424,7 @@ import Numlib.Analysis.Sobolev.TranslationCurve
 import Numlib.Analysis.Sobolev.Triangulation
 import Numlib.Analysis.Sobolev.WeakDeriv
 import Numlib.Analysis.Sobolev.Zero
+import Numlib.Analysis.Sobolev.ZeroExtensionWithin
 import Numlib.Analysis.SpecialFunctions.Chebyshev
 import Numlib.Analysis.SpecialFunctions.ChebyshevIntegral
 import Numlib.Analysis.SpecialFunctions.EulerMaclaurin
@@ -966,6 +968,7 @@ import Numlib.Topology.ContinuousMap.ArzelaAscoli
 import Numlib.Topology.ContinuousMap.Compact
 import Numlib.Topology.Instances.Matrix.UnitaryGroup
 import Numlib.Topology.MetricSpace.Bounded
+import Numlib.Topology.OpenCoverSpanningTree
 import Numlib.Topology.Order.IntermediateValue
 import Numlib.Topology.Separation.Regular
 import Numlib.Topology.TietzeExtension

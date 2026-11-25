@@ -1,0 +1,14 @@
+[[node]]
+id = "SimpleGraph.Connected.exists_adj_crossing_of_mem_notMem"
+
+[[node]]
+id = "SimpleGraph.Connected.finset_induction_of_adj"
+
+[[node]]
+id = "TopologicalSpace.Opens.overlapGraph"
+
+[[node]]
+id = "TopologicalSpace.Opens.overlapGraph_connected_of_isConnected"
+
+[[node]]
+id = "TopologicalSpace.Opens.property_of_finite_connected_cover"

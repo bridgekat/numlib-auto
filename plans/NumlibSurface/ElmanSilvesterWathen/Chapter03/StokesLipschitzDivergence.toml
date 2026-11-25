@@ -1,0 +1,9 @@
+[[node]]
+id = "ElmanSilvesterWathen.Chapter03.stokesHasBoundedDivergenceRightInverse_lipschitzDomain"
+
+[[node]]
+id = "ElmanSilvesterWathen.Chapter03.exists_stokesDivergenceRightInverse_lipschitzDomain"
+
+[[node]]
+id = "ElmanSilvesterWathen.Chapter03.continuousStokesInfSup_lipschitzDomain"
+source = "elman2014finite, Eq. (3.28), bounded connected planar Lipschitz domains"
