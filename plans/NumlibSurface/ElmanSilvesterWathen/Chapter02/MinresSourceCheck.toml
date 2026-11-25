@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter02'
+
+[[node]]
+id = 'algorithm_2_4_intervalBound'
+source = 'elman2014finite, Algorithm 2.4 and Equation (2.41)'

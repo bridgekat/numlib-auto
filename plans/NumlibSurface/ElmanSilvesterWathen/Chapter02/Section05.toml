@@ -464,15 +464,6 @@ id = 'algorithm_2_7_base'
 source = 'elman2014finite, Algorithm 2.7, coarsest solve'
 
 [[node]]
-id = 'amgCoarseApproximation'
-kind = 'theorem'
-desc = '''
-For concrete families, quantify how well the algebraic coarse space represents errors left by a chosen smoother. Prove approximation and convergence under suitable hypotheses. The text describes a heuristic and does not assert a general uniform bound.
-'''
-deps = ['_root_.ElmanSilvesterWathen.Chapter02.amgAlgebraicallySmoothError', 'amgDirectInterpolation']
-source = 'elman2014finite, §2.5.3, algebraically smooth error'
-
-[[node]]
 id = 'theorem_2_14_geometric'
 kind = 'theorem'
 source = 'elman2014finite, Theorem 2.14 and Eqs. (2.59)–(2.67)'

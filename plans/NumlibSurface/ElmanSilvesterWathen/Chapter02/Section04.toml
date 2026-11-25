@@ -145,14 +145,6 @@ id = 'minres_stagnates_iff_firstCG_breakdown'
 source = 'elman2014finite, §2.4, after Algorithm 2.4'
 
 [[node]]
-id = 'minres_indefiniteFourthOrderExample'
-kind = 'theorem'
-desc = 'Formalize an explicit symmetric indefinite fourth-order example once the intended operator, discretization and data are identified. The edition’s §2.4 and Computational Exercise 2.5 supply no such example.'
-source = 'Project extension to elman2014finite, §2.4'
-deps = ['algorithm_2_4_isMinResidual']
-
-
-[[node]]
 id = 'minres_poisson_intervalBound_undivided'
 source = 'elman2014finite, (2.41), including the zero-residual case'
 
