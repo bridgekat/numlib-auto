@@ -111,9 +111,14 @@ id = "navierStokes_residual_reliability"
 kind = "theorem"
 source = 'elman2014finite, §8.4.2, display following Eq. (8.67)'
 desc = '''
-For enclosed small-data flow with residual stability and a shape-regular mesh, bound the summed X/M error by C times the square root of Σ_T(h_T²‖R_T^vec‖²+‖R_T‖²+Σ_{E∈E(T)}h_E‖R_E*‖²). For aspect-ratio bounded fitted rectangular meshes the physical momentum and traction residuals, Clément interpolation, and cell divergence norms give the exact mixed dual bound. The summed physical gradient and pressure error estimate holds locally at a nonsingular solution under the explicit quadratic absorption condition. The strict small-data Newton inverse and local quadratic absorption radius are proved in EnclosedSmallDataNewton and EnclosedSmallDataResidual. Extend the weighted estimate to physical triangular meshes.
+The weighted physical residual bounds the summed gradient and pressure error near
+a nonsingular enclosed solution on fitted rectangular meshes. The fitted triangular
+small-data theorem uses actual assembled vertex averages, a minimum-angle overlap
+bound, and local Clément volume and side defect estimates. Derive those local
+estimates with shape-only constants for a general fitted triangular family.
 '''
-deps = ["equation_8_63", "lemma_8_10", "navierStokes_rectangular_residual_reliability_of_nonsingular"]
+deps = ["equation_8_63", "lemma_8_10", "navierStokes_rectangular_residual_reliability_of_nonsingular",
+        "proposition_8_9_triangular_weighted_of_strictSmallData"]
 
 [[node]]
 id = "enclosedNavierStokes_smallData_unique"

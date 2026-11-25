@@ -1,0 +1,16 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'poissonTriangleP1AveragingInterpolant'
+source = 'elman2014finite, Lemma 1.26, assembled triangular averaging'
+
+[[node]]
+id = 'poissonTriangleP1AveragingInterpolant_mem_closed'
+
+[[node]]
+id = 'poissonTriangleVertexPatchEnergy_sum_le'
+source = 'elman2014finite, Def. 1.15 and Lemma 1.26, minimum-angle patch overlap'
+
+[[node]]
+id = 'poissonTriangleP1WeightedApproximation_of_localBounds'
+source = 'elman2014finite, Lemma 1.26, aggregation of the local triangular bounds'

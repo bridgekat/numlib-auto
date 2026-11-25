@@ -1,0 +1,16 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'poissonTriangleIncidenceTraceL'
+
+[[node]]
+id = 'poissonTriangleVolumeEdgeWeightedSq'
+source = 'elman2014finite, §1.5.2, Eq. (1.108)'
+
+[[node]]
+id = 'PoissonTriangleP1WeightedApproximation'
+source = 'elman2014finite, Lemma 1.26, weighted triangular interpolation property'
+
+[[node]]
+id = 'poissonTriangleVolumeEdgeDual_bound'
+source = 'elman2014finite, Lemma 1.26 and Eq. (1.108), triangular weighted duality'

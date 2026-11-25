@@ -89,6 +89,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingWeakMean
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularClement
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleClementReliability
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleClementDual
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangleResidualDual
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangleClementAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleMixedVertexPaths
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularMixedClement
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleSideOscillation
@@ -413,6 +415,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.RectangularQ2PMinusOneGenera
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.RectangularNavierStokesResidual
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.NavierStokesRectangularReliability
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.TriangularNavierStokesReliability
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealPressureJump
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealPicardCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StabilizedGalerkinForms
@@ -634,7 +637,9 @@ has a weak solution with mean-zero pressure at each positive viscosity. The phys
 $H^1$ extension gives the compact planar inclusion into $L^4$ used in this proof.
 The Galerkin system
 gives Oseen and Newton linearizations and the coefficient Jacobian. The enclosed-flow
-analysis gives the mixed error identity and small-data Galerkin estimates. Chapter 9 gives block
+analysis gives the mixed error identity and small-data Galerkin estimates. The physical
+weighted residual bounds cover fitted triangular enclosures with local Clément estimates.
+Chapter 9 gives block
 factorizations, spectral bounds, exact-preconditioner iteration counts, and the
 comparison of physical GMRES iterates. The pressure Schur approximations include the exact
 commutator defect, weighted column minimization for the least-squares formula, and
