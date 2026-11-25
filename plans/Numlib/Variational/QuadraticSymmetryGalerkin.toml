@@ -1,0 +1,21 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "exists_quadraticGalerkin_amplitude_branch"
+source = "Discrete implicit branch at a regular augmented zero"
+
+[[node]]
+id = "existsUnique_quadraticGalerkin_regularRoot"
+source = "Quasi-optimal Galerkin approximation at an augmented zero"
+
+[[node]]
+id = "symmetryTrial_infDist_le"
+source = "Approximation of the augmented unknown"
+
+[[node]]
+id = "SymmetryQuadraticData.isGalerkinAmplitude_iff"
+source = "Exact parity-restricted Galerkin rows"
+
+[[node]]
+id = "SymmetryQuadraticData.exists_galerkinAmplitudeBranch"
+source = "Stability and convergence of the normalized discretization"

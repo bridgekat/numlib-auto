@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "enclosedNavierStokes_of_involutionRows"
+source = "Exact mixed weak equations on the original trial and test spaces"
+
+[[node]]
+id = "enclosedNavierStokes_of_involutionRows_with_error"
+source = "Physical Galerkin solution and signed-amplitude error transfer"

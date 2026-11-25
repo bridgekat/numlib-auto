@@ -1,0 +1,29 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "IsSimpleQuadraticSymmetryBreaking"
+source = "Simple odd crossing and even regularity"
+
+[[node]]
+id = "symmetryBordered_isInvertible"
+source = "Cliffe, Spence and Tavener (2000), Theorem 3.4(iv)"
+
+[[node]]
+id = "isSimpleQuadraticSymmetryBreaking_of_bordered"
+source = "Recover odd simplicity from a regular bordered system"
+
+[[node]]
+id = "SymmetryQuadraticData.equation_rows"
+source = "Exact even and normalized odd quadratic residual"
+
+[[node]]
+id = "SymmetryQuadraticData.residual_eq_zero_iff"
+source = "Normalized quadratic system and its three rows"
+
+[[node]]
+id = "SymmetryQuadraticData.jacobian_rows"
+source = "Derivative of the normalized quadratic system"
+
+[[node]]
+id = "SymmetryQuadraticData.jacobian_isInvertible"
+source = "Invertible augmented derivative at a simple crossing"

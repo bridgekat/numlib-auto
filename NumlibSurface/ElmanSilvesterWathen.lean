@@ -364,6 +364,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinForms
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinBranch
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.SymmetryBreakingPhysical
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.SymmetryBreakingError
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinSymmetryPhysicalRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinCompactBranch
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinPhysicalQuadratic
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinSimpleFold
@@ -644,7 +647,7 @@ GMRES bound for exact invertible block preconditioning.
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
 | §8.2 Weak formulation | `Chapter08.Section02`, `Chapter08.StrongToWeak`, `Chapter08.ContinuousSmallData`, `Chapter08.PerturbationEnergy`, `Chapter08.OptimalConstants`, `Chapter08.StabilityEigenmodes` | Weak equations, optimal constants, and stability |
 | §8.3 Galerkin approximation | `Chapter08.Section03` | Oseen and Newton assembly |
-| §8.4 Error analysis | `Chapter08.Section04`, `Chapter08.LinearizedError`, `Chapter08.GalerkinSimpleFold`, `Chapter08.EnclosedSmallDataEstimatorRate` | Mixed error identity, simple quadratic folds, and corrected small-data reliability |
+| §8.4 Error analysis | `Chapter08.Section04`, `Chapter08.GalerkinSimpleFold`, `Chapter08.GalerkinSymmetryPhysicalRows`, `Chapter08.EnclosedSmallDataEstimatorRate` | Mixed error identity, simple folds, symmetry breaking, and corrected small-data reliability |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
 | §9.2 Schur approximations | `Chapter09.Section02`, `Chapter09.MixedPCD`, `Chapter09.PressureConvectionFlux`, `Chapter09.PressurePotential`, `Chapter09.StabilizedPCDMotivation` | Physical pressure stencils, commutators, and the mixed pressure-potential pencil |
 | §9.2.2 Pressure gradient | `Chapter09.PressureGradient` | Physical boundary correction |
@@ -793,6 +796,9 @@ GMRES bound for exact invertible block preconditioning.
   outlet-pressure theorem are separate from this regular solution class.
 * **Equations (8.10) and (8.52)** (correction). A body force pairs with velocity over
   the volume. The mixed weak formulation also accepts any continuous momentum load.
+* **Remark 8.3** (reading). The local enclosed symmetry-breaking construction uses
+  a transverse odd range-complement crossing and compares Galerkin branches at the
+  same signed amplitude under uniform stability of the augmented derivative.
 * **Proposition 8.9** (correction). Unresolved forcing can yield positive error with
   a zero estimator. The reliability bound includes physical cell and side oscillation,
   uses the strict small-data condition with the homogeneous-velocity convection constant,

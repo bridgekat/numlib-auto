@@ -994,6 +994,11 @@ import Numlib.Variational.PLaplacianEnergy
 import Numlib.Variational.ProjectionMethod
 import Numlib.Variational.CompactGalerkinConsistency
 import Numlib.Variational.NonlinearGalerkin
+import Numlib.Variational.QuadraticSymmetryBreaking
+import Numlib.Variational.QuadraticSymmetryBranches
+import Numlib.Variational.QuadraticInvolution
+import Numlib.Variational.QuadraticSymmetryGalerkin
+import Numlib.Variational.QuadraticAmplitudeUniform
 import Numlib.Variational.QuadraticBranch
 import Numlib.Variational.QuadraticFold
 import Numlib.Variational.QuadraticFoldGalerkin

@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "enclosedNavierStokes_symmetryBreaking_branches"
+source = "elman2014finite, Remark 8.3, continuous enclosed branches"

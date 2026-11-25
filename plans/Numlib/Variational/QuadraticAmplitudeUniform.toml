@@ -1,0 +1,13 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "exists_uniform_projectedQuadratic_amplitude"
+source = "Uniform contraction near zero odd amplitude"
+
+[[node]]
+id = "exists_uniform_quadraticGalerkin_amplitude"
+source = "Common-neighborhood mixed Galerkin approximation"
+
+[[node]]
+id = "SymmetryQuadraticData.exists_uniform_galerkinAmplitudeBranch"
+source = "Uniform parity-restricted amplitude approximation"

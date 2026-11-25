@@ -1,0 +1,13 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "exists_quadratic_amplitude_branch"
+source = "Implicit branch for a squared-amplitude correction"
+
+[[node]]
+id = "SymmetryQuadraticData.exists_evenBranch"
+source = "Cliffe, Spence and Tavener (2000), Theorem 3.4(i)"
+
+[[node]]
+id = "SymmetryQuadraticData.exists_amplitudeBranch"
+source = "Local asymmetric branch with normalized amplitude"

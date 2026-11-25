@@ -1,0 +1,37 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "IsQuadraticInvolution"
+source = "Equivariance of the quadratic equation and force"
+
+[[node]]
+id = "involution_split"
+source = "Even and odd test decomposition on an invariant Galerkin space"
+
+[[node]]
+id = "involutionEven_infDist_le"
+source = "Project full-space approximation to the even trial space"
+
+[[node]]
+id = "involutionOdd_infDist_le"
+source = "Project full-space approximation to the odd trial space"
+
+[[node]]
+id = "involutionFullResidual_rows"
+source = "Exact restriction of the physical residual to the two parities"
+
+[[node]]
+id = "involutionFullResidual_galerkin"
+source = "Reconstruct the full Galerkin weak equations"
+
+[[node]]
+id = "involution_reconstruct"
+source = "Reflection and nonzero odd component of the reconstructed solution"
+
+[[node]]
+id = "involution_reconstruct_amplitude"
+source = "Normalization recovers the signed odd amplitude"
+
+[[node]]
+id = "involution_reconstruct_error_le"
+source = "Reconstructed state error controlled by the augmented error"
