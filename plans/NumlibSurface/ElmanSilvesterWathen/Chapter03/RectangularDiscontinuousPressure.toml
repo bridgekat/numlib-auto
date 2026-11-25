@@ -129,17 +129,6 @@ id = 'stokesRectCellwisePMinusOne_continuity_PZero'
 source = 'elman2014finite, §3.4.1, discontinuous affine and constant pairs'
 
 [[node]]
-id = 'stokesRectDiscontinuousAssembledCellRows'
-kind = 'theorem'
-source = 'elman2014finite, (3.61)–(3.64), §3.4.1'
-desc = '''
-The physical zero-extended velocity functions and their weak divergence rows
-are proved in RectangularDiscontinuousCellRows. Identify both component
-lifts as elements of the assembled homogeneous Q₂ velocity test space.
-'''
-deps = ["stokesRectDiscontinuousConformingCellRows"]
-
-[[node]]
 id = 'stokesRectDiscontinuousMeshStability'
 kind = 'theorem'
 source = 'elman2014finite, §3.4.1, (3.126)–(3.130)'
@@ -149,4 +138,4 @@ means, combine them with the local slope control, and prove the discrete
 inf–sup and pressure approximation estimates with the required geometric
 hypotheses.
 '''
-deps = ["stokesRectDiscontinuousConformingCellRows", "stokesRectPMinusOneDivergenceTranspose_kernel"]
+deps = ["stokesRectDiscontinuousAssembledCellRows", "stokesRectPMinusOneDivergenceTranspose_kernel"]

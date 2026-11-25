@@ -1,0 +1,23 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectCenterNodalData"
+
+[[node]]
+id = "stokesRectCenterNodalData_glued_on_cell"
+
+[[node]]
+id = "stokesRectCenterNodalData_glued_eqOn_indicator"
+
+[[node]]
+id = "stokesRectCenterNodalData_tensorInterp_eq_of_ae_eq"
+
+[[node]]
+id = "stokesRectCenterNodalData_glued_on_edge"
+
+[[node]]
+id = "stokesRectCenterNodalData_mem_tensorTestSpace"
+
+[[node]]
+id = "stokesRectDiscontinuousAssembledCellRows"
+source = "elman2014finite, (3.61)–(3.63), §3.4.1"
