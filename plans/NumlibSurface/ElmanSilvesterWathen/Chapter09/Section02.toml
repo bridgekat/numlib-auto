@@ -229,13 +229,6 @@ id = 'pressureCommutator_weightedColumnMinimizers'
 source = 'elman2014finite, (9.43)–(9.44)'
 
 [[node]]
-id = 'stabilizedPressureConvectionDiffusion_motivation'
-kind = 'theorem'
-desc = 'Derive the continuous divergence, inverse transport and gradient composition used to motivate the stabilized PCD heuristic.'
-source = 'elman2014finite, (9.19)–(9.20)'
-deps = ['stabilizedPressureConvectionDiffusionApproximation']
-
-[[node]]
 id = 'pressureCommutator_existsUnique_weightedColumnMinimizer'
 source = 'elman2014finite, (9.43)–(9.44)'
 
