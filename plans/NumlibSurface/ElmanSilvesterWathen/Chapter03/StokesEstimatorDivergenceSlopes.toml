@@ -1,0 +1,4 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangle_q1_sideSlope_sq_le_divergence'

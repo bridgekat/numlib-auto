@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'continuous_stokesEstimatorBubble'
+
+[[node]]
+id = 'stokesCellStressMoment'
+
+[[node]]
+id = 'stokesLocalVelocityCorrection_gradNorm_le_moments'
+
+[[node]]
+id = 'stokesRectangleStressMoment'

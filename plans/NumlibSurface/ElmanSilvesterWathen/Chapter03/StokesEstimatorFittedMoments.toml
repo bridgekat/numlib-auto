@@ -1,0 +1,7 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesCellStressMoment_eq_fitted'
+
+[[node]]
+id = 'stokesRectangleVelocityCorrection_gradNorm_le_moments'

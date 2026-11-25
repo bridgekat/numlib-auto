@@ -1,0 +1,7 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangleEnclosedCorrection'
+
+[[node]]
+id = 'stokesRectangleEnclosedCorrection_controls_midpoint'

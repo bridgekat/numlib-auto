@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectanglePhysicalStress'
+
+[[node]]
+id = 'stokesRectanglePhysicalStress_ae'
+
+[[node]]
+id = 'stokesRectangle_cellTrace_ae_of_smooth'
+
+[[node]]
+id = 'stokesRectangleMomentumError_eq_dual'

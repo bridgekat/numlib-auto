@@ -1,0 +1,11 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectanglePatchGradientNorm'
+
+[[node]]
+id = 'stokesRectanglePatchPressureNorm'
+
+[[node]]
+id = 'theorem_3_18_localEfficiency_enclosed'
+source = 'elman2014finite, Theorem 3.18, (3.148)'

@@ -1,0 +1,7 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangleAffineSide_scaledNorm_sq'
+
+[[node]]
+id = 'stokesRectangleAffineCell_integral_sq'

@@ -92,7 +92,16 @@ deps = ["definition_3_5", "stabilizedStokesMixedForm", "lemma_3_15", "lemma_3_16
 [[node]]
 id = 'theorem_3_18'
 kind = 'theorem'
-desc = 'For jump-stabilized Q₁–P₀ on shape-regular rectangles with the chapter’s zero momentum residual and compatible traces/data, prove global ‖∇e‖+‖ε‖≤(C/γΩ)(Ση_T²)^(1/2) and local η_T≤C(‖∇e‖_ωT+‖ε‖_ωT) on the cell and edge neighbors. Use positive continuous B-stability γΩ. For the homogeneous-traction setting there is no boundary data oscillation. General traction needs polynomial-representability or an oscillation term, since midpoint sampling need not be exact.'
+desc = """
+For fitted, shape-regular rectangular Q₁–P₀ with zero volume force and matching
+full Dirichlet data, the physical solved estimator has the global
+C/γΩ reliability and the cell-and-neighbors efficiency bounds. The pressure and
+gradient norms, arclength stress residual, and generally affine velocity
+divergence are verified on the fitted cells. Extend the solved-estimator
+reliability to mixed essential–natural data. Tractions with a component
+invisible to the midpoint moment require a separate boundary residual term or
+a representability condition.
+"""
 source = 'elman2014finite, Theorem 3.18, (3.147)–(3.148), (3.150)'
 deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11"]
 

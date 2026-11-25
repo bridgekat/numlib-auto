@@ -1,0 +1,7 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangleStressMoment_partner'
+
+[[node]]
+id = 'stokesRectangle_stressMoment_efficiency'
