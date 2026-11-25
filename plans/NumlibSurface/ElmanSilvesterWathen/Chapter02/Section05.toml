@@ -110,18 +110,6 @@ id = 'theorem_2_9_p1'
 source = 'elman2014finite, Theorem 2.9, conforming P₁ specialization'
 
 [[node]]
-id = 'poissonGalerkinGradientEstimate_q1'
-kind = 'theorem'
-desc = '''
-Supply the mesh-uniform first-order global gradient estimate for nested conforming
-Q₁ rectangles with homogeneous trace data, using the interpolation and energy error
-analysis of Theorem 1.19. Instantiate the nested approximation theorem with the
-result and the fine-basis quadratic mass bound.
-'''
-deps = ["theorem_2_9"]
-source = 'elman2014finite, Theorems 1.19 and 2.9, conforming Q₁ specialization'
-
-[[node]]
 id = 'theorem_2_10'
 source = 'elman2014finite, Theorem 2.10, (2.53), (2.57)'
 
