@@ -57,6 +57,7 @@ import Numlib.Analysis.Calculus.SpaceTime
 import Numlib.Analysis.Calculus.Taylor
 import Numlib.Analysis.Calculus.TaylorSegment
 import Numlib.Analysis.Calculus.Transport
+import Numlib.Analysis.Calculus.CompactParametricIntegral
 import Numlib.Analysis.Complex.ContourIntegral
 import Numlib.Analysis.Complex.JordanContours
 import Numlib.Analysis.Complex.Harmonic
@@ -193,6 +194,7 @@ import Numlib.Analysis.Convolution.Lp
 import Numlib.Analysis.Distributions.TestFunctionApprox
 import Numlib.Analysis.Distributions.TestFunctionOps
 import Numlib.Analysis.Fourier.Aliasing
+import Numlib.Analysis.Fourier.AffineDilation
 import Numlib.Analysis.Fourier.Circulant
 import Numlib.Analysis.Fourier.CosineBasis
 import Numlib.Analysis.Fourier.DFT
@@ -352,6 +354,8 @@ import Numlib.Analysis.Sobolev.Boundary.LipschitzGraphOverlap
 import Numlib.Analysis.Sobolev.Boundary.LipschitzAtlas
 import Numlib.Analysis.Sobolev.Boundary.HausdorffGraphMeasure
 import Numlib.Analysis.Sobolev.Boundary.HausdorffBoundaryMeasure
+import Numlib.Analysis.Sobolev.Boundary.BogovskiiDilationBound
+import Numlib.Analysis.Sobolev.Boundary.BogovskiiSmooth
 import Numlib.Analysis.Sobolev.Boundary.Kernel
 import Numlib.Analysis.Sobolev.Boundary.Polygon
 import Numlib.Analysis.Sobolev.Boundary.PolygonTrace

@@ -1,0 +1,29 @@
+[[node]]
+id = "EuclideanSpace.bogovskiiPlanarRadial"
+
+[[node]]
+id = "EuclideanSpace.contDiff_bogovskiiPlanarRadial"
+
+[[node]]
+id = "EuclideanSpace.div_bogovskiiPlanarRadial"
+
+[[node]]
+id = "EuclideanSpace.bogovskiiPlanar"
+
+[[node]]
+id = "EuclideanSpace.contDiff_bogovskiiPlanar"
+
+[[node]]
+id = "EuclideanSpace.div_bogovskiiPlanar"
+
+[[node]]
+id = "EuclideanSpace.bogovskiiPlanar_hasCompactSupport_on_segments"
+
+[[node]]
+id = "EuclideanSpace.exists_normalized_bump_ball"
+
+[[node]]
+id = "EuclideanSpace.exists_compactSupport_div_eq_on_starShapedBall"
+
+[[node]]
+id = "EuclideanSpace.norm_fderiv_bogovskiiPlanarRadial_le"

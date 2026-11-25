@@ -59,9 +59,9 @@ source = 'elman2014finite, §3.2, (3.25)–(3.28)'
 [[node]]
 id = 'stokesPressureGaugeGeometry'
 kind = 'theorem'
-desc = 'Construct the bounded right inverse of divergence on the physical connected domain. The lifting-to-inf–sup implication, zero-flux identity, and conditional pressure annihilator conclusions are proved. Example 10.1.4 supplies an actual homogeneous test with nonzero outlet flux and rules out constant pressures in its mixed gauge.'
+desc = 'Construct the bounded L² right inverse of divergence on the physical connected domain. For a bounded planar domain star-shaped with respect to a ball, the constructive lift on compactly supported C¹ data proves the enclosed pressure annihilator and dense mean-zero divergence range. The uniform L² derivative estimate needed for a closed range remains open. Example 10.1.4 supplies a homogeneous test with nonzero outlet flux and rules out constant pressures in its mixed gauge.'
 source = 'elman2014finite, §3.2, (3.27) and discussion after (3.28)'
-deps = ['continuousStokesInfSup_of_divergenceLift', 'stokesFullDirichlet_pressureAnnihilator_iff', 'stokesMixed_constant_pressure_eq_zero']
+deps = ['continuousStokesInfSup_of_divergenceLift', 'stokesFullDirichlet_pressureAnnihilator_iff_of_starShapedBall', 'stokesMixed_constant_pressure_eq_zero']
 
 [[node]]
 id = 'stokesClassicalSolutionImpliesWeak'

@@ -1,0 +1,8 @@
+[[node]]
+id = "MeasureTheory.lintegral_sq_dilationAverage_le"
+
+[[node]]
+id = "MeasureTheory.lintegral_dilationDecay_le_one"
+
+[[node]]
+id = "MeasureTheory.lintegral_sq_dilationDecay_le"
