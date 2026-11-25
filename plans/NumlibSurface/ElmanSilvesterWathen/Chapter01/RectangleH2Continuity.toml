@@ -1,5 +1,4 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
-desc = "Glue the local H² representatives along shared rectangular sides and use their nodal data in the Galerkin convergence estimate."
 
 [[node]]
 id = 'poissonRectangle_closedCells_inter_subset_sharedSide'
@@ -24,3 +23,6 @@ source = 'elman2014finite, Theorem 1.19, glued continuous H² representative'
 [[node]]
 id = 'theorem_1_19_rectangular_of_noPinch'
 source = 'elman2014finite, Theorem 1.19, physical Q₁ convergence with interpolated mixed data'
+
+[[node]]
+id = 'poissonRectangle_frontier_subset_edges'

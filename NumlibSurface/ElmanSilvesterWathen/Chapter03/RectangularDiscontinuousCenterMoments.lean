@@ -23,7 +23,8 @@ local notation "Xh" => stokesRectangleQ2VelocitySpace M
 
 omit [Fintype I] in
 open Classical in
-private theorem component_restriction (j i : I) :
+/-- The assembled center shape restricts to its cell bubble or to zero. -/
+theorem stokesRectCenterComponent_restriction (j i : I) :
     fn (poissonRectangleRestrictH1 M i
       (M.tensorInterp G₂ (stokesRectCenterNodalData (M.cells j)))) =ᵐ[
         volume.restrict ((M.cells i).cell : Set V)]
@@ -38,7 +39,8 @@ private theorem component_restriction (j i : I) :
       stokesRectCenterNodalData_glued_on_cell M j i (subset_closure hx)))
 
 omit [Fintype I] in
-private theorem center_energy [Finite I] (j : I) :
+/-- The assembled center shape has energy bounded by its cell aspect ratio. -/
+theorem stokesRectCenterComponent_gradNorm_sq_le [Finite I] (j : I) :
     gradNorm (M.tensorInterp G₂ (stokesRectCenterNodalData (M.cells j))) ^ 2 ≤
       (256 / 45) * (M.cells j).aspect := by
   classical
@@ -48,9 +50,9 @@ private theorem center_energy [Finite I] (j : I) :
   · change gradNorm (poissonRectangleRestrictH1 M j
       (M.tensorInterp G₂ (stokesRectCenterNodalData (M.cells j)))) ^ 2 ≤ _
     apply poissonRectangleBubble_center_energy_le_aspect
-    simpa only [ite_true] using component_restriction M j j
+    simpa only [ite_true] using stokesRectCenterComponent_restriction M j j
   · intro i _ hi
-    have h := component_restriction M j i
+    have h := stokesRectCenterComponent_restriction M j i
     rw [ite_eq_right hi] at h
     have hz := ext_of_fn_ae_eq (h.trans fn_zero.symm)
     change gradNorm (poissonRectangleRestrictH1 M i
@@ -116,7 +118,7 @@ theorem stokesRectDiscontinuous_centerMoment_bound
       apply ext_of_fn_ae_eq
       have hi : i ≠ e.1 := fun hi => he (Finset.mem_image.mpr
         ⟨e.2, Finset.mem_univ _, Prod.ext hi rfl⟩)
-      have hw := component_restriction M e.1 i
+      have hw := stokesRectCenterComponent_restriction M e.1 i
       rw [ite_eq_right hi] at hw
       exact hw.trans fn_zero.symm
     · rw [PiLp.single_eq_of_ne 2 h]
@@ -124,7 +126,8 @@ theorem stokesRectDiscontinuous_centerMoment_bound
   have hB (e : I × Fin 2) : stokesVelocityForm Ω (u e) (u e) ≤ (256 / 45) * ρ := by
     change stokesVelocityForm Ω (v e) (v e) ≤ _
     rw [hv, stokesVelocityForm_single, ite_eq_left rfl, Elliptic.dirichletForm_self_eq_gradNorm_sq]
-    exact (center_energy M e.1).trans (mul_le_mul_of_nonneg_left (ha e.1) (by norm_num))
+    exact (stokesRectCenterComponent_gradNorm_sq_le M e.1).trans
+      (mul_le_mul_of_nonneg_left (ha e.1) (by norm_num))
   have hmoment :=
     stokesRectangle_pressureMoments_sq_le Xh u hα (by positivity : 0 ≤ 2 * ((256 / 45) * ρ))
       (fun v => hcoer v (fun a => (v.property a).2))

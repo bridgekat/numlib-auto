@@ -171,6 +171,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1PressureRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodPatches
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementCoarseDivergence
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementPressureSplit
@@ -243,6 +244,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousMesh
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2SideCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2PZeroTransfer
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousGeneralGrid
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1LocalControl
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1AssembledTests
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1UniformInfSup
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1Connected
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementNodeGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesZeroBoundaryVelocity
@@ -616,7 +621,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.1 Reference problems | `Chapter03.Section01` | Classical equations, flux, reference flows |
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
 | §3.3 Mixed Galerkin approximation | `Chapter03.Section03`, `Chapter03.RectangularDiscontinuousPressure` | Saddle matrix, pressure kernels, and cell flux |
-| §3.4 Mixed approximation error | `Chapter03.Section04` | Mixed forms and quasi-optimality |
+| §3.4 Mixed approximation error | `Chapter03.Section04`, `Chapter03.EnclosedTaylorHoodRate` | Mixed forms, quasi-optimality and the enclosed rectangular Taylor–Hood rate |
 | §3.4.1 Discontinuous pressure cell tests | `Chapter03.RectangularDiscontinuousCellRows`, `Chapter03.RectangularDiscontinuousAssembledRows` | Assembled Q₂ weak divergence rows and the centered cell flux test |
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
 | §4.1 Preconditioned MINRES | `Chapter04.Section01` | Weighted residuals and Uzawa |
@@ -737,6 +742,10 @@ GMRES bound for exact invertible block preconditioning.
 * **Section 3.1** (reading). The smooth classical predicate uses continuous velocity,
   pressure, and velocity-derivative traces on the closure. The step geometry and data
   are defined separately, permitting singularities in later solution theories.
+* **Section 3.3.1 and Lemma 3.7** (correction). The four-cell T and five-cell
+  cross in `Chapter03.CartesianPatchObstruction` refute the universal
+  disjoint macroelement tiling assertions. The fitted enclosed Taylor–Hood
+  bound uses overlapping neighboring cells and bounded aspect ratios.
 * **Section 3.3.2, jump stabilization** (reading). The four-cell parameter $1/4$ is
   sharp on the four-cell patch. A two-by-three equal-area patch has a jump mode
   with relative eigenvalue $5/4$ at that parameter.
@@ -833,8 +842,9 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 2.** Incomplete Cholesky condition-number scaling, sparse complexity,
   broader geometric multigrid approximation and convergence, and concrete
   algebraic coarse-approximation rates remain open.
-* **Chapter 3.** Corner results, concrete mesh-pair stability, geometric rates,
-  stabilized consistency, and coupled residual estimates are pending.
+* **Chapter 3.** Corner regularity, general triangular and spatial stability,
+  mixed-boundary geometric rates, and unaugmented mixed estimator bounds
+  remain pending.
 * **Chapter 4.** Geometric stability and stabilization constants for concrete mixed
   families, practical multigrid, and remaining inexact block estimates are pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,

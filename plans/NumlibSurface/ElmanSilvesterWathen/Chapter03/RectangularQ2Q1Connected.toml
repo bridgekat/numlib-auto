@@ -1,0 +1,12 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangle_exists_interiorSide_of_isPreconnected'
+
+[[node]]
+id = 'stokesRectQ2Q1UniformInfSup_connected'
+source = 'elman2014finite, §3.4.1, Theorem 3.6 prerequisite'
+
+[[node]]
+id = 'stokesRectQ2Q1UniformInfSup_starShapedBall'
+source = 'elman2014finite, §3.4.1, Theorem 3.6 prerequisite'

@@ -9,3 +9,9 @@ id = 'stokesRectangleInteriorSidePartner'
 [[node]]
 id = 'stokesRectangleQ2_sideCorrection'
 source = 'elman2014finite, §3.3.1, physical flux test (3.64)'
+
+[[node]]
+id = 'stokesRectangleInteriorSide_incident_card_le'
+
+[[node]]
+id = 'stokesRectangleQ2_single_mem'

@@ -1,0 +1,14 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'q2q1CornerAverage'
+
+[[node]]
+id = 'q2q1SideTransverseLength'
+
+[[node]]
+id = 'q2q1SharedTangentialRow'
+
+[[node]]
+id = 'q2q1CornerDeviation_sq_le'
+source = 'elman2014finite, §3.3.1, (3.53)–(3.55)'

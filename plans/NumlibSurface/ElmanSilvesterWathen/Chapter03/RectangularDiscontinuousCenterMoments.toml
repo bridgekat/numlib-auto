@@ -2,3 +2,9 @@ namespace = 'ElmanSilvesterWathen.Chapter03'
 
 [[node]]
 id = 'stokesRectDiscontinuous_centerMoment_bound'
+
+[[node]]
+id = 'stokesRectCenterComponent_restriction'
+
+[[node]]
+id = 'stokesRectCenterComponent_gradNorm_sq_le'

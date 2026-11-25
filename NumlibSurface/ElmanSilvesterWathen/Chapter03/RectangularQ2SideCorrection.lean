@@ -53,7 +53,8 @@ private theorem edgeMoment_norm (e : E) : ‖edgeMoment e‖ = (2 / 3 : ℝ) * e
   rw [Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2 / 3), Real.norm_of_nonneg h]
 
 open Classical in
-private theorem incident_card_le [Fintype I] (i : I) :
+/-- At most eight oriented interior incidences involve any rectangle. -/
+theorem stokesRectangleInteriorSide_incident_card_le [Fintype I] (i : I) :
     ((Finset.univ : Finset E).filter
       (fun e => e.val.1 = i ∨ (opp e).val.1 = i)).card ≤ 8 := by
   let L : Finset (I × Fin 4) := Finset.univ.image (Prod.mk i)
@@ -78,7 +79,8 @@ private theorem incident_card_le [Fintype I] (i : I) :
   have hS : S.card ≤ 4 := Finset.card_image_le.trans_eq (by simp)
   exact h.trans ((Finset.card_union_le _ _).trans (Nat.add_le_add hL hS))
 
-private theorem side_test_mem (n : Fin 2) (w : H[Ω]) (hw : w ∈ M.tensorSpace G₂)
+/-- A homogeneous scalar tensor shape gives a homogeneous one-component velocity. -/
+theorem stokesRectangleQ2_single_mem (n : Fin 2) (w : H[Ω]) (hw : w ∈ M.tensorSpace G₂)
     (hz : w ∈ SobolevEuclideanZero 2 1 2 Ω) :
     (PiLp.single 2 n w : StokesVelocity Ω) ∈ X := by
   intro a
@@ -171,7 +173,7 @@ theorem stokesRectangleQ2_sideCorrection [Fintype I]
   have hw0 (e : E) : w e ∈ SobolevEuclideanZero 2 1 2 Ω := by
     obtain ⟨F, h, _, _, _, _, _⟩ := stokesRectSharedSideMidpoint M R hreg e.val e.property
     exact h
-  let u (e : E) : X := ⟨v e, (hv e).symm ▸ side_test_mem (n e) (w e)
+  let u (e : E) : X := ⟨v e, (hv e).symm ▸ stokesRectangleQ2_single_mem (n e) (w e)
     (M.tensorInterp_mem G₂ _) (hw0 e)⟩
   let s (i : I) : Finset E := Finset.univ.filter (fun e => e.val.1 = i ∨ (opp e).val.1 = i)
   have hloc (i : I) (e : E) (he : e ∉ s i) (a : Fin 2) :
@@ -203,7 +205,8 @@ theorem stokesRectangleQ2_sideCorrection [Fintype I]
   refine ⟨z, ?_, ?_⟩
   · have hz : (z : StokesVelocity Ω) = ∑ e, coeff e • (u e : StokesVelocity Ω) := by
       exact map_sum (stokesRectangleQ2VelocitySpace M).subtype (fun e => coeff e • u e) Finset.univ
-    have h := stokesRectangle_patchEnergy_sum_le M s 8 (incident_card_le (M := M) (R := R))
+    have h := stokesRectangle_patchEnergy_sum_le M s 8
+      (stokesRectangleInteriorSide_incident_card_le (M := M) (R := R))
       (fun e => (u e : StokesVelocity Ω)) hloc (8 * ρ) hB coeff
     have hc (e : E) : coeff e ^ 2 = (9 / 16 : ℝ) * (δ e / edgeLength e) ^ 2 := by
       have hn : ‖coeff e‖ = (3 / 4 : ℝ) * ‖δ e / edgeLength e‖ := by

@@ -75,3 +75,6 @@ source = 'elman2014finite, §3.3.1, physical constant kernel on the pair in Figu
 [[node]]
 id = 'q2q1PhysicalCenter_extend_constant'
 source = 'elman2014finite, §3.3.1, physical center tests on an attached third cell'
+
+[[node]]
+id = 'q2q1RectangleInterpolate_contDiff'

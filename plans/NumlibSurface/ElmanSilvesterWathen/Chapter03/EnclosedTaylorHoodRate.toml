@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesEnclosedTaylorHoodSecondOrder'
+source = 'elman2014finite, Theorem 3.6, physical second-order estimate and uniform solvability property'
+
+[[node]]
+id = 'theorem_3_6_enclosed'
+source = 'elman2014finite, Theorem 3.6 and (3.118)–(3.120), connected fitted rectangular enclosure'
+
+[[node]]
+id = 'theorem_3_6_enclosed_lipschitz'
+source = 'elman2014finite, Theorem 3.6 and Eq. (3.28), bounded connected planar Lipschitz domain'

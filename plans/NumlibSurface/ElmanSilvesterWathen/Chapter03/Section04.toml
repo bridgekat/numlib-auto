@@ -36,14 +36,14 @@ deps = ["macroelementsAndProjection", "macroelementStability"]
 [[node]]
 id = 'macroelementGlobalInfSup'
 kind = 'theorem'
-desc = 'The ambient L² orthogonal pressure split and exact coarse test are proved. Assemble the uniform local fluctuation witnesses on the physical continuous bilinear pressure carrier or derive a general fitted Taylor–Hood inf-sup bound by overlapping patches.'
+desc = 'The ambient L² split, exact coarse test, and physical uniform pressure stability are proved for the enclosed fitted rectangular Taylor–Hood pair. Extend the pressure stability argument to mixed boundaries and full-pressure gauges when there is natural outflow.'
 source = 'elman2014finite, §3.4.1, (3.127)–(3.129)'
 deps = ["lemma_3_7", "lemma_3_8_fitted_rectangles"]
 
 [[node]]
 id = 'theorem_3_6'
 kind = 'theorem'
-desc = 'The homogeneous enclosed physical second-order rate and unique discrete solvability are proved assuming a uniform pressure inf-sup constant. Derive that stability for the general fitted Q₂–Q₁ mesh class, and extend the rate to admissible mixed boundaries and matching nonhomogeneous velocity data.'
+desc = 'The homogeneous enclosed physical second-order rate and mesh-uniform pressure inf-sup are proved for connected regular-open fitted rectangular domains with at least two cells, including bounded planar Lipschitz enclosures. Extend the rate to admissible mixed boundaries and matching nonhomogeneous velocity data.'
 source = 'elman2014finite, Theorem 3.6, (3.118)–(3.120)'
 deps = ["theorem_3_1", "macroelementGlobalInfSup"]
 

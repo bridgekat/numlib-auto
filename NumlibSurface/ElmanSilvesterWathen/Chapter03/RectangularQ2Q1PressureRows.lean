@@ -219,7 +219,8 @@ theorem q2q1Bubble_pressureDivergence_eq_gradient (T : PoissonRectangle) (a : Op
     ∫ x in (T.cell : Set V), B x * (gradient p x) i
   linarith only [hflux]
 
-private theorem rectangleInterpolate_contDiff (T : PoissonRectangle) (u : V → ℝ) :
+/-- A single rectangular bilinear interpolant is smooth on the physical plane. -/
+theorem q2q1RectangleInterpolate_contDiff (T : PoissonRectangle) (u : V → ℝ) :
     ContDiff ℝ 1 (T.interpolate u) := by
   obtain ⟨a, b, c, d, h⟩ := Chapter06.poissonRectangle_interpolate_eq_rectangularQ1 T u
   rw [h]
@@ -281,7 +282,7 @@ theorem q2q1CenterPressureDivergenceRows_eq_physical (T : PoissonRectangle) (u :
   rw [← q2q1CenterPressureRows_eq_physical T u]
   funext i
   exact q2q1Bubble_pressureDivergence_eq_gradient T none i (by simp)
-    (rectangleInterpolate_contDiff T u)
+    (q2q1RectangleInterpolate_contDiff T u)
 
 set_option maxHeartbeats 3000000 in
 -- Evaluate the physical nodal differences on the two possible vertical sides.
@@ -448,10 +449,10 @@ theorem q2q1VerticalPairMidpointPressureDivergenceRow_eq_physical (L R : Poisson
         (q2q1VerticalPairNodalPressure L R u) := by
   rw [q2q1Bubble_pressureDivergence_eq_gradient L (some 1) 1
     (fun e he => Option.some.inj he ▸ (by decide : poissonRectangleSideTangent 1 = 1))
-    (rectangleInterpolate_contDiff L u),
+    (q2q1RectangleInterpolate_contDiff L u),
     q2q1Bubble_pressureDivergence_eq_gradient R (some 3) 1
       (fun e he => Option.some.inj he ▸ (by decide : poissonRectangleSideTangent 3 = 1))
-      (rectangleInterpolate_contDiff R u)]
+      (q2q1RectangleInterpolate_contDiff R u)]
   exact q2q1VerticalPairMidpointPressureRow_eq_physical L R hbottom htop u
 
 set_option maxHeartbeats 3000000 in

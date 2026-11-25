@@ -72,6 +72,33 @@ private theorem rectangle_mem_side_of_normal_eq (T : PoissonRectangle) (a : Fin 
     rw [show t * (Q k - P k) = x k - P k from div_mul_cancel₀ _ (sub_ne_zero.mpr hpq.ne')]
     ring
 
+/-- The boundary of a physical rectangle is covered by its four closed sides. -/
+theorem poissonRectangle_frontier_subset_edges (T : PoissonRectangle) :
+    frontier (T.cell : Set V) ⊆ ⋃ a, T.edge a := by
+  intro x hx
+  rw [T.cell.isOpen.frontier_eq] at hx
+  have hclosed (k : Fin 2) := T.coords_of_mem_closure k hx.1
+  have hend : ∃ k : Fin 2, x k = T.coordLower k ∨ x k = T.coordUpper k := by
+    by_contra! h
+    exact hx.2 ((T.mem_cell_iff_coords x).2 fun k =>
+      ⟨lt_of_le_of_ne (hclosed k).1 (h k).1.symm, lt_of_le_of_ne (hclosed k).2 (h k).2⟩)
+  obtain ⟨k, hk⟩ := hend
+  fin_cases k
+  · rcases hk with hk | hk
+    · exact mem_iUnion.mpr ⟨3, rectangle_mem_side_of_normal_eq T 3 hx.1 (by
+        norm_num [poissonRectangleSideNormalSign] at hk ⊢
+        exact hk)⟩
+    · exact mem_iUnion.mpr ⟨1, rectangle_mem_side_of_normal_eq T 1 hx.1 (by
+        norm_num [poissonRectangleSideNormalSign] at hk ⊢
+        exact hk)⟩
+  · rcases hk with hk | hk
+    · exact mem_iUnion.mpr ⟨0, rectangle_mem_side_of_normal_eq T 0 hx.1 (by
+        norm_num [poissonRectangleSideNormalSign] at hk ⊢
+        exact hk)⟩
+    · exact mem_iUnion.mpr ⟨2, rectangle_mem_side_of_normal_eq T 2 hx.1 (by
+        norm_num [poissonRectangleSideNormalSign] at hk ⊢
+        exact hk)⟩
+
 /-- Disjoint open rectangles sharing both endpoints of a side meet only
 on that side. -/
 theorem poissonRectangle_closedCells_inter_subset_sharedSide (T S : PoissonRectangle) (a : Fin 4)
