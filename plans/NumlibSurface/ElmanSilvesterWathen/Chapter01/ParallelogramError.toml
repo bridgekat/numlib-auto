@@ -1,0 +1,57 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'parallelogramLinearPart'
+source = 'elman2014finite, Remark 1.20, the affine chart of a physical parallelogram'
+
+[[node]]
+id = 'parallelogramLinearPart_add_center'
+source = 'elman2014finite, Remark 1.20, affine chart and the bilinear element map agree'
+
+[[node]]
+id = 'parallelogram_image_referenceSquare'
+source = 'elman2014finite, Remark 1.20, the physical open cell is the affine square image'
+
+[[node]]
+id = 'parallelogramLinearPart_norm_le_max_edge'
+source = 'elman2014finite, Remark 1.20, forward chart norm and maximum physical edge'
+
+[[node]]
+id = 'parallelogramQ1Interpolate'
+source = 'elman2014finite, Remark 1.20, local physical mapped bilinear interpolant'
+
+[[node]]
+id = 'parallelogramQ1Interpolate_comp'
+source = 'elman2014finite, Remark 1.20, pullback of the physical interpolant'
+
+[[node]]
+id = 'parallelogramQ1Interpolate_apply_vertex'
+source = 'elman2014finite, Remark 1.20, interpolation at the four physical vertices'
+
+[[node]]
+id = 'poissonParallelogram_interpolation_gradient_le'
+source = 'elman2014finite, Remark 1.20, local physical first-order gradient error'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.q1Interpolate_eqOn_parallelogram'
+source = 'elman2014finite, Remark 1.20, physical interpolant of the conforming assembly'
+
+[[node]]
+id = 'PoissonConvexQuadrilateralMesh.ParallelogramBounds'
+source = 'elman2014finite, Remark 1.20, uniform chart shape and maximum edge length'
+
+[[node]]
+id = 'poissonParallelogramQ1Interpolation_gradNorm_le'
+source = 'elman2014finite, Remark 1.20, summed physical gradient estimate'
+
+[[node]]
+id = 'remark_1_20_parallelogram'
+source = 'elman2014finite, Remark 1.20, assembled homogeneous Q₁ Galerkin rate'
+
+[[node]]
+id = 'poissonH1_eqOn_frontier_of_mem_zero'
+source = 'elman2014finite, Remark 1.20, pointwise homogeneous values of continuous test-space representatives'
+
+[[node]]
+id = 'remark_1_20_parallelogram_of_trace'
+source = 'elman2014finite, Remark 1.20, homogeneous estimate with the domain and trace hypotheses'

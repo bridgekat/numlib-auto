@@ -186,7 +186,7 @@ deps = ["theorem_1_19"]
 [[node]]
 id = 'remark_1_20'
 kind = 'theorem'
-desc = 'Obtain the same first-order bound on parallelograms with uniform edge ratio and angle bound, and on mildly distorted bilinear quadrilaterals given a precise uniform mapping distortion condition supporting the interpolation estimate.'
+desc = 'The homogeneous parallelogram estimate is proved under a uniform affine chart condition number. Relate the chart bound to the edge length ratio and minimum angle, and prove the first-order rate for mildly distorted bilinear quadrilaterals with a precise distortion condition. Extend the fitted estimate to the mixed essential–natural setting of Theorem 1.19.'
 source = 'elman2014finite, Remark 1.20'
 deps = ["theorem_1_19"]
 
