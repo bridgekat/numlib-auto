@@ -1,0 +1,13 @@
+namespace = "Triangulation"
+
+[[node]]
+id = 'interiorEdgesSubset_of_regularOpen'
+source = 'Regular-open triangulation, shared open edges lie inside the domain'
+
+[[node]]
+id = 'frontier_eq_iUnion_boundaryEdges_of_regularOpen'
+source = 'Regular-open triangulation, frontier including vertices is the union of closed boundary edges'
+
+[[node]]
+id = 'frontierSubsetEdges_of_regularOpen'
+source = 'Regular-open triangulation, boundary edge cover for Sobolev traces'

@@ -1,0 +1,81 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'PoissonRectangle.diagonalTriangle'
+source = 'elman2014finite, §1.3.2, two triangles in a physical rectangle'
+
+[[node]]
+id = 'PoissonRectangle.mem_closure_cell_iff_coords'
+source = 'elman2014finite, §1.3.2, closed rectangular cell'
+
+[[node]]
+id = 'PoissonRectangle.openDiagonalTriangle_subset_cell'
+source = 'elman2014finite, §1.3.2, triangles lie in the physical cell'
+
+[[node]]
+id = 'PoissonRectangle.union_closedDiagonalTriangle_eq_closure_cell'
+source = 'elman2014finite, §1.3.2, cover by the closed halves'
+
+[[node]]
+id = 'PoissonRectangle.volume_frontier_cell'
+source = 'elman2014finite, §1.3.2, the rectangle frontier is volume-null'
+
+[[node]]
+id = 'PoissonRectangle.diagonalSide'
+source = 'elman2014finite, §1.5.2, side incidence of each rectangular half'
+
+[[node]]
+id = 'PoissonRectanglePartition.FaceToFace'
+source = 'elman2014finite, §1.3.2, closed-cell side and corner contacts'
+
+[[node]]
+id = 'PoissonRectanglePartition.ofFitted'
+source = 'elman2014finite, Theorem 1.19, partition of the fitted physical domain'
+
+[[node]]
+id = 'PoissonRectanglePartition.closure_eq_iUnion_closedCells'
+source = 'elman2014finite, Theorem 1.19, closed physical cell cover'
+
+[[node]]
+id = 'PoissonRectanglePartition.diagonalTriangulation'
+source = 'elman2014finite, Theorem 1.19, conforming triangular refinement'
+
+[[node]]
+id = 'PoissonRectanglePartition.diagonalIndex'
+source = 'elman2014finite, Theorem 1.19, each half gives one triangle'
+
+[[node]]
+id = 'PoissonRectanglePartition.diagonalIndex_val'
+source = 'elman2014finite, Theorem 1.19, physical vertices of a half'
+
+[[node]]
+id = 'PoissonRectanglePartition.diagonalMesh'
+source = 'elman2014finite, Theorem 1.19, fitted Q₁ mesh with triangle owners'
+
+[[node]]
+id = 'PoissonRectanglePartition.diagonalMesh_owner'
+source = 'elman2014finite, Theorem 1.19, rectangle owner of a triangle'
+
+[[node]]
+id = 'PoissonRectanglePartition.diagonalSideRefinement'
+source = 'elman2014finite, §1.5.2, whole-side incidence equivalence'
+
+[[node]]
+id = 'PoissonRectanglePartition.diagonalSideRefinement_segment'
+source = 'elman2014finite, §1.5.2, exact physical segment equality'
+
+[[node]]
+id = 'PoissonRectanglePartition.diagonalMesh_frontier_eq_iUnion_boundarySides'
+source = 'elman2014finite, §1.5.2, exterior rectangular boundary'
+
+[[node]]
+id = 'PoissonRectanglePartition.diagonalMesh_areBoundarySides_iff'
+source = 'elman2014finite, Theorem 1.19, exterior sides carry the essential data'
+
+[[node]]
+id = 'poissonRectangleQ1Refinement'
+source = 'elman2014finite, §1.3.2 and Theorem 1.19, whole-side fitted refinement'
+
+[[node]]
+id = 'poissonRectangleQ1Refinement_of_fitted'
+source = 'elman2014finite, Theorem 1.19, refinement and polygon trace certificates for the fitted domain'

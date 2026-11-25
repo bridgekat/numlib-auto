@@ -177,19 +177,10 @@ id = 'PoissonRectangleQ1Mesh.agreeOnSideVertices_of_trace'
 source = 'elman2014finite, Theorem 1.19, boundary data interpolation'
 
 [[node]]
-id = 'poissonRectangleQ1Refinement'
+id = 'poissonRectangleFittedSobolevExtension'
 kind = 'theorem'
-desc = '''
-The physical uniform square grid has a certified conforming triangular
-refinement and closed-cell intersections. Construct the corresponding
-refinement and polygon boundary data for general face-to-face rectangular
-tilings. Derive the no-slits and Sobolev extension hypotheses for the intended
-domains. The assembled nodal space and essential lift are proved given these
-certificates. A mesh with hanging nodes requires constraints at the hanging
-vertices. The Q₂ and general bilinear-mapped quadrilateral spaces have separate
-assembly obligations.
-'''
-source = 'elman2014finite, §1.3.2 and Theorem 1.19'
+desc = 'Construct the uniform Sobolev extension property needed by Theorem 1.19 for non-pinched fitted polygonal rectangular domains with a suitable local boundary hypothesis. The diagonal refinement and polygon trace conditions are proved for finite face-to-face domains fitted to the closed-cell union. A pair of disjoint components touching at a corner shows that fitted regular-open geometry alone does not guarantee extension.'
+source = 'elman2014finite, Theorem 1.19, analytic extension hypothesis on fitted domains'
 deps = ["theorem_1_19"]
 
 [[node]]
