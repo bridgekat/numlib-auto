@@ -130,11 +130,11 @@ deps = ["macroelementStability", "finrank_stokesTriangleP2Star"]
 [[node]]
 id = 'spatialStokesPairs'
 kind = 'definition'
-desc = 'The tetrahedral P₂* velocity space has the four cubic face bubbles, the quartic interior bubble, and fifteen local coefficients per component. Establish global conformity and stability for this enriched discontinuous affine pair and the tetrahedral P₂–P₁ pair. The normalized internal-face jump penalty on eight congruent bricks vanishes exactly on constants. The unstabilized cubical Q₁–P₀ interior-node transpose has pressure nullity 3k−1 for k≥2 cells per direction. A one-by-two-by-two unit-brick Taylor–Hood plate has only the constant pressure mode. Establish global brick Q₂–Q₁ and Q₂–P_{−1} stability.'
+desc = 'The tetrahedral P₂* velocity space has the four cubic face bubbles, the quartic interior bubble, and fifteen local coefficients per component. Establish global conformity and stability for this enriched discontinuous affine pair and the tetrahedral P₂–P₁ pair. The normalized internal-face jump penalty on eight congruent bricks vanishes exactly on constants. The unstabilized cubical Q₁–P₀ interior-node transpose has pressure nullity 3k−1 for k≥2 cells per direction. A one-by-two-by-two unit-brick Taylor–Hood plate has only the constant pressure mode. The five-brick single-face attachment refutes unconditional preservation of that kernel. Establish global brick Q₂–Q₁ and Q₂–P_{−1} stability.'
 source = 'elman2014finite, §3.3.4, (3.100)'
 deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "stokesBrickMacroelementJump_self_eq_zero_iff", "stokesCubicalPressureOperator_finrank_ker",
-        "stokesBrickTaylorHoodPlateAssembled_kernel"]
+        "stokesBrickTaylorHoodPlateAssembled_kernel", "problem_3_9_single_face_append_counterexample"]
 
 [[node]]
 id = 'q1p0MacroelementCellIntegral_eq_cartesian'

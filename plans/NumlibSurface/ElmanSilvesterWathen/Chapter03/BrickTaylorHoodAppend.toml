@@ -1,0 +1,45 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesUnitBrickQ2Q1PressureRow'
+source = 'elman2014finite, Problem 3.9, normalized physical cell transpose row'
+
+[[node]]
+id = 'stokesBrickFaceExtensionPressure'
+source = 'elman2014finite, Problem 3.9, pressure coefficients of the new brick'
+
+[[node]]
+id = 'stokesBrickFaceExtensionPressure_zero_on_attachedFace'
+source = 'elman2014finite, Problem 3.9, match the pressure trace on the attaching face'
+
+[[node]]
+id = 'stokesBrickFaceExtensionPressure_nonconstant'
+source = 'elman2014finite, Problem 3.9, nonconstant alternating pressure coefficients'
+
+[[node]]
+id = 'stokesUnitBrickQ2Q1PressureRow_faceExtension'
+source = 'elman2014finite, Problem 3.9, null coupling at the two tangential midpoints'
+
+[[node]]
+id = 'stokesBrickPlateAppendPressure'
+source = 'elman2014finite, Problem 3.9, physical continuous counterexample pressure'
+
+[[node]]
+id = 'stokesBrickPlateAppendPressure_continuous'
+source = 'elman2014finite, Problem 3.9, global continuity of the pressure'
+
+[[node]]
+id = 'stokesBrickPlateAppendPressure_zero_of_le'
+source = 'elman2014finite, Problem 3.9, zero pressure on the old plate'
+
+[[node]]
+id = 'stokesBrickFaceExtensionPressure_eq_physical'
+source = 'elman2014finite, Problem 3.9, actual physical coefficient values'
+
+[[node]]
+id = 'stokesBrickPlateAppendPressureRow'
+source = 'elman2014finite, Problem 3.9, assembled free-node row of the attached patch'
+
+[[node]]
+id = 'stokesBrickPlateAppendPressureRow_eq_zero'
+source = 'elman2014finite, Problem 3.9, nonconstant mode in the full free-node kernel'

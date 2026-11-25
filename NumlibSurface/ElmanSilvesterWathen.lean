@@ -180,6 +180,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodMoments
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPhysicalRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlateAssembly
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAttachmentGeometry
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAppend
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAttachmentPairings
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FullPressureOutletStability
@@ -810,6 +813,9 @@ GMRES bound for exact invertible block preconditioning.
   the physical divergence controls the remaining stress oscillation.
 * **Equation (3.187)** (correction). A sum-of-roots lower bound with constant
   $\delta$ gives a squared Schur lower bound with constant $\delta^2/2$.
+* **Problem 3.9** (correction). The one-by-two-by-two unit-brick plate has only
+  constant pressure in its kernel. Adding a unit brick normal to the broad face
+  at a corner leaves a nonconstant pressure that alternates on the new outer face.
 * **Section 4.2** (reading). The positive enclosed-flow Schur lower bound uses
   a pressure gauge. The ideal three-step MINRES bound allows earlier convergence.
 * **Equation (5.11)** (correction). The multiplier Schur block eliminates state
