@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'theorem_3_18_localEfficiency_mixed_zero_volume'
+source = 'elman2014finite, Theorem 3.18, (3.148), mixed boundary'

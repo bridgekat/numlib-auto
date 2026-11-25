@@ -210,9 +210,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorMomentsCore
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorFittedMoments
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorEfficiency
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorPatchEfficiency
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorMixedMoments
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorMixedPatchEfficiency
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorResidualDual
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorExplicitReliability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorPolynomialMoments
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorTractionOscillation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorDivergenceSlopes
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorMomentRecovery
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorAffineTraction
@@ -439,6 +442,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorForcedCorrect
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorForcedReliability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorMixedLoads
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorForcedQ1PZero
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorMixedSideComparison
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorMixedReliability
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.ContinuousSmallData
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.OptimalConstants
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
@@ -773,6 +778,12 @@ GMRES bound for exact invertible block preconditioning.
 * **Section 3.3.2, jump stabilization** (reading). The four-cell parameter $1/4$ is
   sharp on the four-cell patch. A two-by-three equal-area patch has a jump mode
   with relative eigenvalue $5/4$ at that parameter.
+* **Equations (3.142)–(3.146)** (correction). The natural residual is the computed
+  outward traction minus the prescribed traction, so its subtraction supplies the weak
+  boundary load. The discrete divergence of a rectangular $Q_1$ velocity can be affine.
+* **Equation (3.147)** (correction). The reliability factor is $C/\gamma_\Omega$ for
+  the lower B-stability bound. For zero body force and sidewise constant natural traction,
+  the physical divergence controls the remaining stress oscillation.
 * **Equation (3.187)** (correction). A sum-of-roots lower bound with constant
   $\delta$ gives a squared Schur lower bound with constant $\delta^2/2$.
 * **Section 4.2** (reading). The positive enclosed-flow Schur lower bound uses
@@ -876,8 +887,8 @@ GMRES bound for exact invertible block preconditioning.
   broader geometric multigrid approximation and convergence, and concrete
   algebraic coarse-approximation rates remain open.
 * **Chapter 3.** Corner regularity, general triangular and spatial stability,
-  mixed-boundary geometric rates, and unaugmented mixed estimator bounds
-  remain pending.
+  and mixed-boundary geometric rates remain pending. Unaugmented mixed estimator
+  bounds are proved for zero body force with sidewise constant natural traction.
 * **Chapter 4.** Geometric stability and stabilization constants for further mixed
   families and practical multigrid remain pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,

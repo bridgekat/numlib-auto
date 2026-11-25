@@ -77,12 +77,16 @@ cell-and-neighbors efficiency for matching full Dirichlet data and zero
 body force. The fitted mixed-boundary Q₁–P₀ reliability extension allows
 L² body force and natural traction, with volume and side oscillation,
 actual arclength and control of the physical gradient and pressure
-error. Establish mixed unaugmented reliability when the odd stresses
-can be absorbed and local mixed efficiency under the appropriate data
-oscillation conditions.
+error. The unaugmented mixed reliability theorem includes zero body
+force and sidewise constant natural traction. The whole-side patch
+efficiency theorem allows arbitrary L² traction and zero cell momentum
+residual. Complete efficiency for nonzero body force and the extension
+to nonrectangular cells.
 """
 source = 'elman2014finite, Theorem 3.18, (3.147)–(3.148), (3.150)'
-deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11"]
+deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11",
+        "theorem_3_18_reliability_mixed_constant_traction_gradient",
+        "theorem_3_18_localEfficiency_mixed_zero_volume"]
 
 [[node]]
 id = 'remark_3_20'

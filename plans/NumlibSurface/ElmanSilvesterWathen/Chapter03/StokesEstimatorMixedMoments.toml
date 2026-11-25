@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangle_mixedStressMoment_efficiency'
+source = 'Physical moment bound at every active side'
+
+[[node]]
+id = 'stokesRectangleMomentumCorrection_eq_fitted_of_zero'
+source = 'Identifies the two actual local solvers'

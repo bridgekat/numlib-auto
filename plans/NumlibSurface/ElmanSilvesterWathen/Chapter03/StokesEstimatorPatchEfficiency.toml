@@ -9,3 +9,7 @@ id = 'stokesRectanglePatchPressureNorm'
 [[node]]
 id = 'theorem_3_18_localEfficiency_enclosed'
 source = 'elman2014finite, Theorem 3.18, (3.148)'
+
+[[node]]
+id = 'stokesRectanglePatchGradientNorm_le'
+source = 'Control by the physical gradient patch norm'

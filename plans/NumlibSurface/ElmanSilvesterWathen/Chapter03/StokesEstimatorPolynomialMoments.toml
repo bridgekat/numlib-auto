@@ -5,3 +5,11 @@ id = 'stokesRectangleAffineSide_scaledNorm_sq'
 
 [[node]]
 id = 'stokesRectangleAffineCell_integral_sq'
+
+[[node]]
+id = 'rectangleMidpointResidualMoment_eq_of_affine'
+source = 'Physical midpoint quadrature for affine stress'
+
+[[node]]
+id = 'rectangleMidpointDefect_sq_of_affine'
+source = 'Exact squared arclength defect of affine stress'

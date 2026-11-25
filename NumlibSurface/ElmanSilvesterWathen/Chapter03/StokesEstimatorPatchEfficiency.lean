@@ -39,7 +39,8 @@ private theorem le_sqrt_sum_sq {E : Type*} (s : Finset E) (g : E → ℝ)
   rw [Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
   exact Finset.single_le_sum (fun _ _ => sq_nonneg _) he
 
-private theorem patchGradientNorm_le [Fintype I] (M : PoissonRectangleQ1Mesh Ω I)
+/-- The gradient norm of one cell and one component is bounded by the patch norm. -/
+theorem stokesRectanglePatchGradientNorm_le [Fintype I] (M : PoissonRectangleQ1Mesh Ω I)
     {i j : I} (hj : j ∈ poissonRectangleEdgePatch M i)
     (u : StokesVelocity Ω) (k : Fin 2) :
     gradNorm (stokesRectangleRestrictVelocity M j u k) ≤
@@ -122,7 +123,7 @@ theorem theorem_3_18_localEfficiency_enclosed (ρ : ℝ) (hρ : 1 ≤ ρ) :
   have hErr (j : I) (hj : j ∈ S) (k : Fin 2) :
       gradNorm (stokesRectangleRestrictVelocity M j (u - w) k) +
         ‖stokesRectangleRestrictPressure M j (p - ph)‖ ≤ X :=
-    add_le_add (patchGradientNorm_le M hj (u - w) k)
+    add_le_add (stokesRectanglePatchGradientNorm_le M hj (u - w) k)
       (le_sqrt_sum_sq S (fun a => ‖stokesRectangleRestrictPressure M a (p - ph)‖)
         j hj (norm_nonneg _))
   have hi : i ∈ S := Finset.mem_insert_self _ _
@@ -181,7 +182,8 @@ theorem theorem_3_18_localEfficiency_enclosed (ρ : ℝ) (hρ : 1 ≤ ρ) :
     rw [he, norm_neg] at hbound
     refine hbound.trans ?_
     calc
-      _ ≤ ∑ _k : Fin 2, F := Finset.sum_le_sum fun k _ => patchGradientNorm_le M hi (u - w) k
+      _ ≤ ∑ _k : Fin 2, F := Finset.sum_le_sum fun k _ =>
+        stokesRectanglePatchGradientNorm_le M hi (u - w) k
       _ = 2 * F := by simp [two_mul]
       _ ≤ 2 * X := mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hP) zero_le_two
   let η := stokesLocalEstimator T A (B := B i) (tr i) jump (wT i)

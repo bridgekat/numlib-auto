@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangleNaturalTractionOscillationSq'
+source = 'Projection defect of the given natural load'
+
+[[node]]
+id = 'stokesRectangleMixedOscillationSq_le_divergence_traction'
+source = 'Separates the given data defect from the computed stress'

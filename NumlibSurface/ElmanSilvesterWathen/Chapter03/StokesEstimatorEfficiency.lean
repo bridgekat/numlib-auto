@@ -88,7 +88,8 @@ private theorem bubble_zero_on_other_side (T : PoissonRectangle) {a b : Fin 4} (
   rw [poissonRectangleBubble_on_side, ite_eq_right (fun hh => h (Option.some.inj hh))]
   rfl
 
-private theorem restrictVelocity_single (i : I) (u : H[Ω]) (k : Fin 2) :
+/-- Restricting a velocity with one active component restricts that scalar component. -/
+theorem stokesRectangleRestrictVelocity_single (i : I) (u : H[Ω]) (k : Fin 2) :
     stokesRectangleRestrictVelocity M i (PiLp.single 2 k u) =
       PiLp.single 2 k (poissonRectangleRestrictH1 M i u) := by
   apply PiLp.ext
@@ -108,7 +109,9 @@ private theorem viscous_single {T : Opens V} (u : StokesVelocity T) (v : H[T]) (
     rw [PiLp.single_eq_of_ne 2 hj, map_zero]
   · simp
 
-private theorem stress_add_single_abs_le {T : Opens V}
+/-- The momentum error against a single-component test is bounded by that
+component's gradient error and the pressure error. -/
+theorem stokesCellMomentum_single_abs_le {T : Opens V}
     (e : StokesVelocity T) (q : StokesPressure T) (v : H[T]) (k : Fin 2) :
     |stokesVelocityForm T e (PiLp.single 2 k v) -
       stokesPressureForm T q (PiLp.single 2 k v)| ≤
@@ -178,7 +181,7 @@ theorem stokesRectangle_stressMoment_efficiency
     · simpa only [v, PiLp.single_eq_of_ne 2 h] using
         (SobolevEuclideanZero 2 1 2 Ω).zero_mem
   have hrestriction (i : I) : stokesRectangleRestrictVelocity M i v = PiLp.single 2 k (z i) :=
-    restrictVelocity_single i b k
+    stokesRectangleRestrictVelocity_single i b k
   have hfn (i : I) : fn (z i) =ᵐ[μ[(M.cells i).cell]] F :=
     (fn_restrictL (M.cell_le i) b).trans (ae_restrict_of_ae_restrict_of_subset (M.cell_le i) hFb)
   have hcont (i : I) : ContinuousOn F (closure ((M.cells i).cell : Set V)) := by
@@ -345,7 +348,7 @@ theorem stokesRectangle_stressMoment_efficiency
     have hzrep := (hfn i).trans ((ae_restrict_mem (M.cells i).cell.isOpen.measurableSet).mono
       fun _ hx => hi (subset_closure hx))
     calc
-      _ ≤ err i * gradNorm (z i) := stress_add_single_abs_le _ _ _ _
+      _ ≤ err i * gradNorm (z i) := stokesCellMomentum_single_abs_le _ _ _ _
       _ ≤ err i * (2 * Real.sqrt (M.cells i).aspect) :=
         mul_le_mul_of_nonneg_left (poissonRectangleEdgeBubble_gradNorm_le _ _ _ hzrep) he
       _ = _ := by ring

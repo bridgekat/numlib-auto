@@ -161,12 +161,46 @@ theorem stokesRectangleWeightedSq_le_correction_oscillation (ρ : ℝ) (hρ : 0 
     square_bounds H (g i) (o i) (v i) (d i) (t i) (mul_nonneg (hsize i) (norm_nonneg _))
       (fun a => mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)) (hv i) (hd i)
 
+/-- The physical velocity-gradient norm of the two momentum components. -/
+def stokesVelocityGradientNorm {Ω : Opens V} (v : StokesVelocity Ω) : ℝ :=
+  Real.sqrt (∑ k : Fin 2, gradNorm (v k) ^ 2)
+
+/-- The gradient-pressure energy used in the continuous stability condition in
+[elman2014finite], §3.4.2. -/
+def stokesMixedGradientEnergy {Ω : Opens V} {X : Submodule ℝ (StokesVelocity Ω)}
+    {Q : Submodule ℝ (StokesPressure Ω)} (z : StokesDiscretePair Ω X Q) : ℝ :=
+  Real.sqrt (stokesVelocityGradientNorm (z.fst : StokesVelocity Ω) ^ 2 + ‖z.snd‖ ^ 2)
+
+/-- Continuous B-stability in the gradient-pressure energy of
+[elman2014finite], §3.4.2, with the signed test supremum used there. -/
+def stokesGradientBStability (Ω : Opens V) (X : Submodule ℝ (StokesVelocity Ω))
+    (Q : Submodule ℝ (StokesPressure Ω)) (γ : ℝ) : Prop :=
+  ∀ y : StokesDiscretePair Ω X Q, γ * stokesMixedGradientEnergy y ≤
+    ⨆ z : {z : StokesDiscretePair Ω X Q // 0 < stokesMixedGradientEnergy z},
+      stokesDiscreteMixedForm Ω X Q y z.1 / stokesMixedGradientEnergy z.1
+
+private theorem gradNorm_component_le_velocityGradientNorm {Ω : Opens V}
+    (v : StokesVelocity Ω) (k : Fin 2) : gradNorm (v k) ≤ stokesVelocityGradientNorm v := by
+  unfold stokesVelocityGradientNorm
+  apply (sq_le_sq₀ (gradNorm_nonneg _) (Real.sqrt_nonneg _)).mp
+  have hsum : 0 ≤ ∑ j : Fin 2, gradNorm (v j) ^ 2 :=
+    Finset.sum_nonneg fun _ _ => sq_nonneg _
+  rw [Real.sq_sqrt hsum]
+  exact Finset.single_le_sum (f := fun j : Fin 2 => gradNorm (v j) ^ 2)
+    (fun _ _ => sq_nonneg _) (Finset.mem_univ k)
+
+private theorem velocityGradientNorm_le_norm {Ω : Opens V} (v : StokesVelocity Ω) :
+    stokesVelocityGradientNorm v ≤ ‖v‖ := by
+  rw [PiLp.norm_eq_of_L2]
+  exact Real.sqrt_le_sqrt (Finset.sum_le_sum fun k _ =>
+    pow_le_pow_left₀ (gradNorm_nonneg _) (gradNorm_le_norm _) 2)
+
 set_option maxHeartbeats 7000000 in
 -- The vector velocity trace kernel and its two scalar component traces interact.
 /-- Mesh-uniform reliability from a physical momentum residual identity.
 The discrete hypothesis is the stabilized mixed equation on the assembled
 homogeneous Q₁ tests with the same load as the exact momentum equation. -/
-theorem stokesRectangleReliability_of_momentumDual (ρ : ℝ) (hρ : 0 ≤ ρ) :
+theorem stokesRectangleReliability_of_momentumDual_of_stability (ρ : ℝ) (hρ : 0 ≤ ρ) :
     ∃ C > 0, ∀ {Ω : Opens V} {I : Type*} [Fintype I]
       (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M)
       (hI : M.triangulation.InteriorEdgesSubset) (D : Finset (I × Fin 4)),
@@ -182,7 +216,7 @@ theorem stokesRectangleReliability_of_momentumDual (ρ : ℝ) (hρ : 0 ≤ ρ) :
         (ℓ : StokesVelocity Ω →L[ℝ] ℝ) {γ : ℝ}, 0 < γ →
       let tr := M.triangulation.traceFamily hI
       let X := (stokesBoundaryTrace Ω tr (M.essentialSides D)).ker
-      stokesBStability Ω X Q γ →
+      (stokesBStability Ω X Q γ ∨ stokesGradientBStability Ω X Q γ) →
       (u - w) ∈ X → (p - ph) ∈ Q →
       (∀ v : X, stokesVelocityForm Ω u v - stokesPressureForm Ω p v = ℓ v) →
       stokesDivergence Ω u = 0 →
@@ -197,8 +231,9 @@ theorem stokesRectangleReliability_of_momentumDual (ρ : ℝ) (hρ : 0 ≤ ρ) :
   obtain ⟨K, hK, hWeighted⟩ := stokesRectangleWeightedSq_le_correction_oscillation ρ hρ
   let C := max (2 * L) 1 * Real.sqrt K
   have hK₀ : 0 ≤ K := zero_le_one.trans hK
-  refine ⟨C, mul_pos (zero_lt_one.trans_le (le_max_right _ _))
-    (Real.sqrt_pos.2 (zero_lt_one.trans_le hK)), ?_⟩
+  have hC : 0 < C := mul_pos (zero_lt_one.trans_le (le_max_right _ _))
+    (Real.sqrt_pos.2 (zero_lt_one.trans_le hK))
+  refine ⟨4 * C, by positivity, ?_⟩
   intro Ω I _ M R hI D hD hchains ha r s hs u w p ph Q Qh c ℓ γ hγ tr X hstab he hp
     hMom hDiv hdisc hdual
   classical
@@ -268,7 +303,7 @@ theorem stokesRectangleReliability_of_momentumDual (ρ : ℝ) (hρ : 0 ≤ ρ) :
       simp only [a, PiLp.single_eq_of_ne 2 hj, map_zero]
     · simp
   have hM (v : X) : |stokesVelocityForm Ω (u - w) v - stokesPressureForm Ω (p - ph) v| ≤
-      (2 * L) * (Real.sqrt K * η) * ‖v‖ := by
+      (2 * L) * (Real.sqrt K * η) * stokesVelocityGradientNorm (v : StokesVelocity Ω) := by
     have hm :
         stokesVelocityForm Ω (u - w) v - stokesPressureForm Ω (p - ph) v =
           ∑ k, F k ((v : StokesVelocity Ω) k) := by
@@ -277,33 +312,37 @@ theorem stokesRectangleReliability_of_momentumDual (ρ : ℝ) (hρ : 0 ≤ ρ) :
     rw [hm]
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
     calc
-      _ ≤ ∑ _k : Fin 2, L * ‖v‖ * (Real.sqrt K * η) := by
+      _ ≤ ∑ _k : Fin 2,
+          L * stokesVelocityGradientNorm (v : StokesVelocity Ω) * (Real.sqrt K * η) := by
         refine Finset.sum_le_sum fun k _ => ?_
         let z := (v : StokesVelocity Ω) k
         have hz := hdualBound M R hI D hD hchains ha (r k) (s k) (horth k) z (htrace v k)
         exact hz.trans (mul_le_mul
-          (mul_le_mul_of_nonneg_left ((gradNorm_le_norm z).trans (PiLp.norm_apply_le _ k)) hL.le)
-          (hη k) (Real.sqrt_nonneg _) (by positivity))
+          (mul_le_mul_of_nonneg_left
+            (gradNorm_component_le_velocityGradientNorm (v : StokesVelocity Ω) k) hL.le)
+          (hη k) (Real.sqrt_nonneg _) (mul_nonneg hL.le (Real.sqrt_nonneg _)))
       _ = _ := by rw [Fin.sum_univ_two]; ring
   let y : StokesDiscretePair Ω X Q := WithLp.toLp 1 (⟨u - w, he⟩, ⟨p - ph, hp⟩)
-  have hnorm : ‖stokesDiscreteMixedForm Ω X Q y‖ ≤ C * η := by
-    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
-    intro z
-    rw [Real.norm_eq_abs, stokesDiscreteMixedForm_apply, stokesMixedForms_apply]
+  let N (z : StokesDiscretePair Ω X Q) :=
+    stokesVelocityGradientNorm (z.fst : StokesVelocity Ω) + ‖z.snd‖
+  have hres (z : StokesDiscretePair Ω X Q) :
+      |stokesDiscreteMixedForm Ω X Q y z| ≤ C * η * N z := by
+    rw [stokesDiscreteMixedForm_apply, stokesMixedForms_apply]
     change |stokesVelocityForm Ω (u - w) z.fst - stokesPressureForm Ω z.snd (u - w) -
-      stokesPressureForm Ω (p - ph) z.fst| ≤ C * η * ‖z‖
+      stokesPressureForm Ω (p - ph) z.fst| ≤ C * η * N z
     have hpress : -stokesPressureForm Ω z.snd (u - w) =
         ⟪(z.snd : StokesPressure Ω), stokesDivergence Ω w⟫_ℝ := by
       change -⟪(z.snd : StokesPressure Ω), stokesDivergence Ω (u - w)⟫_ℝ = _
       rw [map_sub, hDiv, zero_sub, inner_neg_right, neg_neg]
-    rw [sub_right_comm, sub_eq_add_neg, hpress, WithLp.prod_norm_eq_of_L1]
+    rw [sub_right_comm, sub_eq_add_neg, hpress]
     refine (abs_add_le _ _).trans ?_
+    dsimp only [N]
     rw [mul_add]
     refine add_le_add ((hM z.fst).trans ?_) ((abs_real_inner_le_norm _ _).trans ?_)
     · dsimp only [C]
       rw [mul_assoc (max (2 * L) 1)]
       exact mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)) (norm_nonneg _)
+        (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)) (Real.sqrt_nonneg _)
     · have hCK : 1 ≤ C := by
         simpa only [one_mul] using mul_le_mul (le_max_right (2 * L) 1)
           (by simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt hK) zero_le_one
@@ -313,16 +352,97 @@ theorem stokesRectangleReliability_of_momentumDual (ρ : ℝ) (hρ : 0 ≤ ρ) :
         _ = 1 * η * ‖z.snd‖ := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_right hCK (Real.sqrt_nonneg _)) (norm_nonneg _)
-  have hgrad : Real.sqrt (∑ k : Fin 2, gradNorm ((u - w) k) ^ 2) ≤ ‖u - w‖ := by
-    rw [PiLp.norm_eq_of_L2]
-    exact Real.sqrt_le_sqrt (Finset.sum_le_sum fun k _ =>
-      pow_le_pow_left₀ (gradNorm_nonneg _) (gradNorm_le_norm _) 2)
-  have hy : ‖y‖ = ‖u - w‖ + ‖p - ph‖ := WithLp.prod_norm_eq_of_L1 y
-  calc
-    _ ≤ ‖y‖ := hy ▸ add_le_add hgrad le_rfl
-    _ ≤ (C / γ) * η := by
-      rw [div_mul_eq_mul_div, le_div_iff₀' hγ]
-      exact (hstab y).trans hnorm
+  change N y ≤ (4 * C / γ) * η
+  rw [div_mul_eq_mul_div, le_div_iff₀' hγ]
+  have hNnorm (z : StokesDiscretePair Ω X Q) : N z ≤ ‖z‖ := by
+    rw [WithLp.prod_norm_eq_of_L1]
+    exact add_le_add (velocityGradientNorm_le_norm _) le_rfl
+  rcases hstab with hfull | henergy
+  · have hnorm : ‖stokesDiscreteMixedForm Ω X Q y‖ ≤ C * η := by
+      apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+      intro z
+      rw [Real.norm_eq_abs]
+      exact (hres z).trans (mul_le_mul_of_nonneg_left (hNnorm z) (by positivity))
+    calc
+      γ * N y ≤ γ * ‖y‖ := mul_le_mul_of_nonneg_left (hNnorm y) hγ.le
+      _ ≤ C * η := (hfull y).trans hnorm
+      _ ≤ (4 * C) * η := mul_le_mul_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
+  · have hNenergy (z : StokesDiscretePair Ω X Q) :
+        N z ≤ 2 * stokesMixedGradientEnergy z := by
+      let a := stokesVelocityGradientNorm (z.fst : StokesVelocity Ω)
+      let b := ‖z.snd‖
+      have ha : 0 ≤ a := Real.sqrt_nonneg _
+      have hb : 0 ≤ b := norm_nonneg _
+      change a + b ≤ 2 * Real.sqrt (a ^ 2 + b ^ 2)
+      have ha' : a ≤ Real.sqrt (a ^ 2 + b ^ 2) :=
+        (Real.sqrt_sq ha).symm.le.trans (Real.sqrt_le_sqrt
+          (le_add_of_nonneg_right (sq_nonneg _)))
+      have hb' : b ≤ Real.sqrt (a ^ 2 + b ^ 2) :=
+        (Real.sqrt_sq hb).symm.le.trans (Real.sqrt_le_sqrt
+          (le_add_of_nonneg_left (sq_nonneg _)))
+      rw [two_mul]
+      exact add_le_add ha' hb'
+    let E := stokesMixedGradientEnergy (Ω := Ω) (X := X) (Q := Q)
+    have hEN (z : StokesDiscretePair Ω X Q) : 0 ≤ E z := Real.sqrt_nonneg _
+    by_cases hy : E y = 0
+    · have hy' := hNenergy y
+      change N y ≤ 2 * E y at hy'
+      rw [hy, mul_zero] at hy'
+      exact (mul_nonpos_of_nonneg_of_nonpos hγ.le hy').trans (by positivity)
+    · let : Nonempty {z : StokesDiscretePair Ω X Q // 0 < E z} :=
+        ⟨y, lt_of_le_of_ne (hEN y) (Ne.symm hy)⟩
+      have hb : (⨆ z : {z : StokesDiscretePair Ω X Q // 0 < E z},
+          stokesDiscreteMixedForm Ω X Q y z.1 / E z.1) ≤ 2 * (C * η) := by
+        apply ciSup_le
+        intro z
+        apply (div_le_iff₀ z.2).2
+        calc
+          _ ≤ |stokesDiscreteMixedForm Ω X Q y z.1| := le_abs_self _
+          _ ≤ C * η * N z.1 := hres z.1
+          _ ≤ C * η * (2 * E z.1) :=
+            mul_le_mul_of_nonneg_left (hNenergy z.1) (by positivity)
+          _ = _ := by ring
+      have hs : γ * E y ≤ 2 * (C * η) := (henergy y).trans hb
+      calc
+        γ * N y ≤ γ * (2 * E y) := mul_le_mul_of_nonneg_left (hNenergy y) hγ.le
+        _ = 2 * (γ * E y) := by ring
+        _ ≤ 2 * (2 * (C * η)) := mul_le_mul_of_nonneg_left hs zero_le_two
+        _ = _ := by ring
+
+set_option maxHeartbeats 4000000 in
+-- The stability wrapper elaborates the full dependent fitted mesh data.
+/-- The same bound in the full Sobolev sum norm. -/
+theorem stokesRectangleReliability_of_momentumDual (ρ : ℝ) (hρ : 0 ≤ ρ) :
+    ∃ C > 0, ∀ {Ω : Opens V} {I : Type*} [Fintype I]
+      (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M)
+      (hI : M.triangulation.InteriorEdgesSubset) (D : Finset (I × Fin 4)),
+      (∀ e ∈ D, poissonRectangleIsBoundarySide M R e) →
+      (∀ i a, PoissonRectangleAveragingSideChain M R D i a) →
+      (∀ i, (M.cells i).aspect ≤ ρ) →
+      ∀ (r : Fin 2 → ∀ i, StokesPressure (M.cells i).cell)
+        (s : Fin 2 → ∀ e, Lp ℝ 2 (poissonRectangleSideMeasure M e)),
+      (∀ k e, e ∈ D → s k e = 0) →
+      ∀ (u w : StokesVelocity Ω) (p ph : StokesPressure Ω)
+        (Q Qh : Submodule ℝ (StokesPressure Ω))
+        (c : StokesPressure Ω →L[ℝ] StokesPressure Ω →L[ℝ] ℝ)
+        (ℓ : StokesVelocity Ω →L[ℝ] ℝ) {γ : ℝ}, 0 < γ →
+      let tr := M.triangulation.traceFamily hI
+      let X := (stokesBoundaryTrace Ω tr (M.essentialSides D)).ker
+      stokesBStability Ω X Q γ →
+      (u - w) ∈ X → (p - ph) ∈ Q →
+      (∀ v : X, stokesVelocityForm Ω u v - stokesPressureForm Ω p v = ℓ v) →
+      stokesDivergence Ω u = 0 →
+      (∀ (v : StokesVelocity Ω), (∀ k, v k ∈ M.q1TestSpace tr D) → ∀ q : Qh,
+        stabilizedStokesMixedForm Ω c (w, ph) (v, q) = stokesMixedLoad Ω ℓ (v, q)) →
+      (∀ v : X, ℓ v - stokesVelocityForm Ω w v + stokesPressureForm Ω ph v =
+        ∑ k, poissonRectangleVolumeSideDual M R (r k) (s k) ((v : StokesVelocity Ω) k)) →
+      Real.sqrt (∑ k : Fin 2, gradNorm ((u - w) k) ^ 2) + ‖p - ph‖ ≤
+        (C / γ) * Real.sqrt (stokesRectangleForcedEstimatorSq M R D r s w +
+          stokesRectangleResidualOscillationSq M r s) := by
+  obtain ⟨C, hC, h⟩ := stokesRectangleReliability_of_momentumDual_of_stability ρ hρ
+  refine ⟨C, hC, ?_⟩
+  intro Ω I _ M R hI D hD hchains ha r s hs u w p ph Q Qh c ℓ γ hγ tr X hstab
+  exact h M R hI D hD hchains ha r s hs u w p ph Q Qh c ℓ hγ (.inl hstab)
 
 end
 

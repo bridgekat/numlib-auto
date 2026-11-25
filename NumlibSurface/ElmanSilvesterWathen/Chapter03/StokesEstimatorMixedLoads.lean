@@ -271,6 +271,57 @@ sides. The local equations use the full residual. The reliability bound adds
 the center-moment volume oscillation and midpoint side oscillation. The
 essential-side geometry and continuous mixed stability are explicit
 hypotheses. -/
+theorem theorem_3_18_reliability_with_oscillation_of_stability (ρ : ℝ) (hρ : 0 ≤ ρ) :
+    ∃ C > 0, ∀ {Ω : Opens V} {I : Type*} [Fintype I]
+      (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M)
+      (hI : M.triangulation.InteriorEdgesSubset) (D : Finset (I × Fin 4)),
+      (∀ e ∈ D, poissonRectangleIsBoundarySide M R e) →
+      (∀ i a, PoissonRectangleAveragingSideChain M R D i a) →
+      (∀ i, (M.cells i).aspect ≤ ρ) →
+      ∀ (B : ∀ i, BoundaryData (M.cells i).cell) (tr : ∀ i, (B i).TraceFamily),
+      (∀ i, (B i).σ = ∑ a : Fin 4, poissonRectangleSideMeasure M (i, a)) →
+      ∀ (hσs : ∀ e : I × Fin 4,
+          (B e.1).σ.restrict ((M.cells e.1).edge e.2) = poissonRectangleSideMeasure M e)
+        (f : Fin 2 → StokesPressure Ω)
+        (n : ∀ e, Fin 2 → Lp ℝ 2 (poissonRectangleSideMeasure M e))
+        (u w : StokesVelocity Ω) (p ph : StokesPressure Ω)
+        (wT : ∀ i : I, Fin 2 → H₂[(M.cells i).cell]) (pT : ∀ i : I, H[(M.cells i).cell]),
+      (∀ i, stokesRectangleRestrictVelocity M i w =
+        stokesVelocityOfH2 (M.cells i).cell (wT i)) →
+      (∀ i, stokesRectangleRestrictPressure M i ph = weakDeriv (pT i) 0) →
+      ∀ (Q Qh : Submodule ℝ (StokesPressure Ω))
+        (c : StokesPressure Ω →L[ℝ] StokesPressure Ω →L[ℝ] ℝ) {γ : ℝ}, 0 < γ →
+      let tg := M.triangulation.traceFamily hI
+      let T_D := stokesBoundaryTrace Ω tg (M.essentialSides D)
+      let X := T_D.ker
+      let ℓ := stokesRectangleMixedMomentumLoad R D f n
+      let r := stokesRectangleForcedMomentum M f wT pT
+      let s := stokesRectangleMixedStress R B tr D wT pT hσs n
+      (stokesBStability Ω X Q γ ∨ stokesGradientBStability Ω X Q γ) →
+      T_D u = T_D w → (p - ph) ∈ Q →
+      (∀ v : X, stokesVelocityForm Ω u v - stokesPressureForm Ω p v = ℓ v) →
+      stokesDivergence Ω u = 0 →
+      (∀ (v : StokesVelocity Ω), (∀ k, v k ∈ M.q1TestSpace tg D) → ∀ q : Qh,
+        stabilizedStokesMixedForm Ω c (w, ph) (v, q) = stokesMixedLoad Ω ℓ (v, q)) →
+      Real.sqrt (∑ k : Fin 2, gradNorm ((u - w) k) ^ 2) + ‖p - ph‖ ≤
+        (C / γ) * Real.sqrt (stokesRectangleForcedEstimatorSq M R D r s w +
+          stokesRectangleResidualOscillationSq M r s) := by
+  obtain ⟨C, hC, hbound⟩ := stokesRectangleReliability_of_momentumDual_of_stability ρ hρ
+  refine ⟨C, hC, ?_⟩
+  intro Ω I _ M R hI D hD hchain ha B tr hσ hσs f n u w p ph wT pT hw hp Q Qh c γ hγ
+    tg T_D X ℓ r s hstable htrace hgauge hweak hDiv hdisc
+  have he : u - w ∈ X := by
+    change T_D (u - w) = 0
+    rw [map_sub, htrace, sub_self]
+  exact hbound M R hI D hD hchain ha r s
+    (stokesRectangleMixedStress_eq_zero_of_essential R B tr D wT pT hσs n hD)
+    u w p ph Q Qh c ℓ hγ hstable he hgauge hweak hDiv hdisc
+    (fun v => stokesRectangleMixedMomentum_eq_dual R B tr D wT pT hσs n hI hD hσ
+      f w v ph hw hp v.property)
+
+set_option maxHeartbeats 4000000 in
+-- The stability wrapper elaborates the full dependent fitted mesh data.
+/-- The same bound in the full Sobolev sum norm. -/
 theorem theorem_3_18_reliability_with_oscillation (ρ : ℝ) (hρ : 0 ≤ ρ) :
     ∃ C > 0, ∀ {Ω : Opens V} {I : Type*} [Fintype I]
       (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M)
@@ -306,18 +357,11 @@ theorem theorem_3_18_reliability_with_oscillation (ρ : ℝ) (hρ : 0 ≤ ρ) :
       Real.sqrt (∑ k : Fin 2, gradNorm ((u - w) k) ^ 2) + ‖p - ph‖ ≤
         (C / γ) * Real.sqrt (stokesRectangleForcedEstimatorSq M R D r s w +
           stokesRectangleResidualOscillationSq M r s) := by
-  obtain ⟨C, hC, hbound⟩ := stokesRectangleReliability_of_momentumDual ρ hρ
+  obtain ⟨C, hC, h⟩ := theorem_3_18_reliability_with_oscillation_of_stability ρ hρ
   refine ⟨C, hC, ?_⟩
   intro Ω I _ M R hI D hD hchain ha B tr hσ hσs f n u w p ph wT pT hw hp Q Qh c γ hγ
-    tg T_D X ℓ r s hstable htrace hgauge hweak hDiv hdisc
-  have he : u - w ∈ X := by
-    change T_D (u - w) = 0
-    rw [map_sub, htrace, sub_self]
-  exact hbound M R hI D hD hchain ha r s
-    (stokesRectangleMixedStress_eq_zero_of_essential R B tr D wT pT hσs n hD)
-    u w p ph Q Qh c ℓ hγ hstable he hgauge hweak hDiv hdisc
-    (fun v => stokesRectangleMixedMomentum_eq_dual R B tr D wT pT hσs n hI hD hσ
-      f w v ph hw hp v.property)
+    tg T_D X ℓ r s hstable
+  exact h M R hI D hD hchain ha B tr hσ hσs f n u w p ph wT pT hw hp Q Qh c hγ (.inl hstable)
 
 end
 

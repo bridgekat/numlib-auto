@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'theorem_3_18_reliability_mixed_constant_traction'
+source = 'elman2014finite, Theorem 3.18, (3.147), constant traction'
+
+[[node]]
+id = 'theorem_3_18_reliability_mixed_constant_traction_of_stability'
+source = 'Unaugmented mixed reliability using either stability norm'
+
+[[node]]
+id = 'theorem_3_18_reliability_mixed_constant_traction_gradient'
+source = 'elman2014finite, Theorem 3.18, (3.147), constant traction and book B-stability'

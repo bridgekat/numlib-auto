@@ -5,3 +5,11 @@ id = 'stokesRectangleStressMoment_partner'
 
 [[node]]
 id = 'stokesRectangle_stressMoment_efficiency'
+
+[[node]]
+id = 'stokesRectangleRestrictVelocity_single'
+source = 'Restriction of a single-component physical test'
+
+[[node]]
+id = 'stokesCellMomentum_single_abs_le'
+source = 'Cellwise Cauchy–Schwarz for the momentum form'
