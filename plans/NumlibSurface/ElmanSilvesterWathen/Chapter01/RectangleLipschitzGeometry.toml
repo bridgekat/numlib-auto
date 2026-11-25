@@ -1,0 +1,7 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangle_isLipschitzDomain_of_noPinchedVertices"
+
+[[node]]
+id = "PoissonRectangle.isLipschitzDomain_cell"

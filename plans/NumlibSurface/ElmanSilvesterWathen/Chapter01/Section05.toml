@@ -179,7 +179,7 @@ source = 'elman2014finite, Theorem 1.19, boundary data interpolation'
 [[node]]
 id = 'poissonRectangleFittedSobolevExtension'
 kind = 'theorem'
-desc = 'Construct a global bounded Sobolev extension on non-pinched fitted polygonal rectangular domains. Theorem 1.19 on these meshes already follows from the local H² representatives joined by their shared traces. The diagonal refinement and polygon trace conditions are proved for finite face-to-face domains fitted to the closed-cell union. A pair of disjoint components touching at a corner shows that fitted regular-open geometry alone does not guarantee extension.'
+desc = 'Construct a global bounded Sobolev extension on non-pinched fitted polygonal rectangular domains. Theorem 1.19 on these meshes already follows from the local H² representatives joined by their shared traces. The diagonal refinement and Lipschitz boundary charts are proved for fitted face-to-face domains without pinched vertices. Bounded patch extensions are needed before the finite-cover construction in ExtensionCover applies. A pair of disjoint components touching at a corner shows that fitted regular-open geometry alone does not guarantee extension.'
 source = 'elman2014finite, Theorem 1.19, analytic extension hypothesis on fitted domains'
 deps = ["theorem_1_19"]
 
