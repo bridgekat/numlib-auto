@@ -1,0 +1,10 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+desc = "Physical mixed-boundary Galerkin convergence with interpolated essential data."
+
+[[node]]
+id = "remark_1_20_parallelogram_mixed_of_representative"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "remark_1_20_parallelogram_mixed"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"

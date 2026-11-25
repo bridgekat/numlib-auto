@@ -1,0 +1,106 @@
+namespace = "ElmanSilvesterWathen.Chapter01.PoissonConvexQuadrilateralMesh"
+desc = "Define essential sides, nodal lifts and the trace-compatible spaces for mapped Q₁."
+
+[[node]]
+id = "EssentialBoundarySides"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "EssentialBoundarySides.carrier"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "EssentialBoundarySides.vertices"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "EssentialBoundarySides.measurableSet_carrier"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "EssentialBoundarySides.carrier_subset_frontier"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "EssentialBoundarySides.left_mem_vertices"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "EssentialBoundarySides.right_mem_vertices"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "EssentialBoundarySides.vertices_subset_carrier"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "EssentialBoundarySides.carrier_subset_support_of_edgeMeasure_ac"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "q1Assembly_interpolate_affineEdgePoint"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "q1Assembly_interpolate_vertex"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "q1Assembly_interpolate_eqOn_essentialSides"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "q1SobolevInterpolate"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "q1EssentialLift"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "q1EssentialTestSpace"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "mem_q1EssentialTestSpace_iff"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "q1EssentialTestSpace_le_range"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "freeExpansion_mem_q1EssentialTestSpace"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "q1SobolevInterpolate_trace_ae_eq"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "q1EssentialTestSpace_le_traceKer"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "mem_q1EssentialTrial_iff"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "q1SobolevInterpolate_mem_trial"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "agreeOn_essentialVertices_of_trace"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "q1EssentialLift_trace_ae_eq"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "q1EssentialTrial_trace_ae_eq"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "q1EssentialTestSpace_eq_inf_of_support"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"

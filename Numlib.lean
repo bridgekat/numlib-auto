@@ -534,6 +534,7 @@ import Numlib.FiniteDifference.TwoLevel
 import Numlib.FiniteDifference.VonNeumann
 import Numlib.FiniteElement.AffineNodalAssembly
 import Numlib.FiniteElement.AffineNodalHomogeneous
+import Numlib.FiniteElement.AffineNodalSobolev
 import Numlib.FiniteElement.AffineNodalMassAssembly
 import Numlib.FiniteElement.AffinePartitionInterpolation
 import Numlib.FiniteElement.BoundaryInterpolation
