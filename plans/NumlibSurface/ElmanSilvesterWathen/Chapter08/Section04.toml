@@ -114,8 +114,11 @@ desc = '''
 The weighted physical residual bounds the summed gradient and pressure error near
 a nonsingular enclosed solution on fitted rectangular meshes. The fitted triangular
 small-data theorem uses actual assembled vertex averages, a minimum-angle overlap
-bound, and local Clément volume and side defect estimates. Derive those local
-estimates with shape-only constants for a general fitted triangular family.
+bound, and local Clément volume and side defect estimates. The triangular trace
+stability theorem supplies the continuous coercivity and inf–sup inputs on a
+fixed connected Lipschitz polygon. The centered Clément theorem derives the
+local defects from mean, trace and nodal comparison bounds. Establish these
+comparison bounds with shape-only constants for a general fitted triangular family.
 '''
 deps = ["equation_8_63", "lemma_8_10", "navierStokes_rectangular_residual_reliability_of_nonsingular",
         "proposition_8_9_triangular_weighted_of_strictSmallData"]

@@ -1,0 +1,8 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesTriangulatedFullTrace_ker_eq_zeroBoundary'
+
+[[node]]
+id = 'exists_stokesTriangulatedFullTrace_coercive_BStable'
+source = 'elman2014finite, Eq. (3.28), homogeneous physical triangulated trace'

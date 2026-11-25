@@ -1,0 +1,12 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'poissonTriangleP1Interpolant_abs_sub_le'
+
+[[node]]
+id = 'poissonTriangleP1Interpolant_centered_bounds'
+source = 'elman2014finite, Lemma 1.26, local triangular interpolation'
+
+[[node]]
+id = 'poissonTriangleP1Averaging_localBounds_of_centered'
+source = 'elman2014finite, Lemma 1.26, reduction to triangle-mean and nodal bounds'
