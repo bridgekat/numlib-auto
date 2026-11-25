@@ -1,0 +1,25 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "foldTrialState"
+source = "The state in the conforming subspace"
+
+[[node]]
+id = "foldTrialNull"
+source = "The null vector in the conforming subspace"
+
+[[node]]
+id = "foldTrialMk"
+source = "Augmented state constructor"
+
+[[node]]
+id = "restrictedFoldStateJacobian"
+source = "Restriction of the state derivative"
+
+[[node]]
+id = "IsDiscreteSimpleQuadraticFold"
+source = "Geometric nondegeneracy on the discrete subspace"
+
+[[node]]
+id = "isDiscreteSimpleQuadraticFold_of_injective"
+source = "Discrete simple fold criterion"

@@ -1,0 +1,25 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "foldTrial"
+source = "Conforming mixed trial and null subspaces"
+
+[[node]]
+id = "mem_foldTrial"
+source = "Characterization of augmented trial membership"
+
+[[node]]
+id = "foldTrial_infDist_le"
+source = "State and null-vector best approximation"
+
+[[node]]
+id = "IsGalerkinFold"
+source = "Normalized weak augmented equation"
+
+[[node]]
+id = "isGalerkinFold_iff"
+source = "Conforming row equations"
+
+[[node]]
+id = "existsUnique_quadraticFold_galerkin"
+source = "elman2014finite, Remark 8.3, simple quadratic fold"

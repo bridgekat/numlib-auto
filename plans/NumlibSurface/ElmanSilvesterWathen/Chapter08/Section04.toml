@@ -13,13 +13,14 @@ id = "remark_8_3"
 kind = "theorem"
 source = 'elman2014finite, Remark 8.3'
 desc = '''
-Give the analogue of (8.55) at simple limit points and simple symmetry-breaking bifurcations.
-Use the precise nondegeneracy and approximation assumptions in the cited Cliffe et al. [55],
-including any symmetry preservation required of the discrete spaces. Apply regular-branch
-approximation to the augmented system with its null-vector normalization, and recover the
-physical velocity and pressure estimates.
+The enclosed simple quadratic fold is proved with a normalized Jacobian null
+vector, conforming approximation, and uniform stability of the discrete
+augmented derivative. The remaining case is a simple symmetry-breaking
+bifurcation. Use symmetric trial states, antisymmetric null vectors, and
+the nondegeneracy and symmetry-preserving approximation hypotheses from
+Cliffe et al. [55] to recover the physical velocity and pressure estimates.
 '''
-deps = ["theorem_8_2_enclosed_compact_reynolds"]
+deps = ["theorem_8_2_enclosed_compact_reynolds", "remark_8_3_enclosed_quadratic_fold"]
 
 [[node]]
 id = "remark_8_7"

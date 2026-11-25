@@ -1,0 +1,49 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "IsSimpleQuadraticFold"
+source = "Geometric kernel, cokernel, transversality and curvature conditions"
+
+[[node]]
+id = "foldStateJacobian"
+source = "State derivative of the quadratic equation"
+
+[[node]]
+id = "foldLinear"
+source = "Linear terms of the normalized augmented equation"
+
+[[node]]
+id = "foldQuadratic"
+source = "Quadratic terms of the normalized augmented equation"
+
+[[node]]
+id = "foldLoad"
+source = "Normalization and mixed row loads"
+
+[[node]]
+id = "foldLoad_apply"
+source = "Evaluation of the assembled row load"
+
+[[node]]
+id = "foldEquation_rows"
+source = "Cliffe, Spence and Tavener (2000), Eq. (3.14)"
+
+[[node]]
+id = "foldJacobian"
+source = "Derivative of the normalized augmented equation"
+
+[[node]]
+id = "foldJacobian_rows"
+source = "Cliffe, Spence and Tavener (2000), Eq. (7.10)"
+
+[[node]]
+id = "hasFDerivAt_foldStateJacobian"
+source = "State derivative of the affine-parameter quadratic residual"
+
+[[node]]
+id = "hasFDerivAt_foldJacobian"
+source = "Fréchet derivative of the augmented residual"
+
+[[node]]
+id = "foldJacobian_isInvertible"
+source = "Regularity of the normalized augmented equation at a simple quadratic fold"

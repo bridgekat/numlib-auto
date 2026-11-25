@@ -985,6 +985,9 @@ import Numlib.Variational.ProjectionMethod
 import Numlib.Variational.CompactGalerkinConsistency
 import Numlib.Variational.NonlinearGalerkin
 import Numlib.Variational.QuadraticBranch
+import Numlib.Variational.QuadraticFold
+import Numlib.Variational.QuadraticFoldGalerkin
+import Numlib.Variational.QuadraticFoldDiscrete
 import Numlib.Variational.MixedGalerkin
 import Numlib.Variational.UniformQuadraticGalerkin
 import Numlib.Variational.UniformMixedGalerkin
