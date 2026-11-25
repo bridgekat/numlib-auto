@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'theorem_3_6_enclosed_of_infSup'
+source = 'elman2014finite, Theorem 3.6 and (3.118)–(3.120), homogeneous enclosed Taylor–Hood rate under uniform pressure stability'

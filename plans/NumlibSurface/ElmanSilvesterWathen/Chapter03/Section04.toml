@@ -57,7 +57,7 @@ deps = ["lemma_3_7", "lemma_3_8"]
 [[node]]
 id = 'theorem_3_6'
 kind = 'theorem'
-desc = 'For u∈(H³)^d, p∈H², aspect-ratio-regular rectangular Q₂–Q₁ meshes with uniform inf-sup (for example the admissible macroelement partition), and admissible velocity interpolation, ‖∇(u−u_h)‖+‖p−p_h‖≤C₂ h²(‖D³u‖+‖D²p‖). Use the Chapter 1 tensor interpolants.'
+desc = 'The homogeneous enclosed physical second-order rate and unique discrete solvability are proved assuming a uniform pressure inf-sup constant. Derive that stability for the general fitted Q₂–Q₁ mesh class, and extend the rate to admissible mixed boundaries and matching nonhomogeneous velocity data.'
 source = 'elman2014finite, Theorem 3.6, (3.118)–(3.120)'
 deps = ["theorem_3_1", "macroelementGlobalInfSup"]
 
