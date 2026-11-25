@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'cartesianUnitCellGraph'
+source = 'elman2014finite, §3.3.1 and §3.4.1, macroelement partition claim after (3.55) and Lemma 3.7'
+
+[[node]]
+id = 'CartesianMacroelementPartition'
+source = 'elman2014finite, §3.3.1 and §3.4.1, macroelement partition claim after (3.55) and Lemma 3.7'
+
+[[node]]
+id = 'cartesianCrossCells'
+source = 'elman2014finite, §3.3.1 and §3.4.1, macroelement partition claim after (3.55) and Lemma 3.7'
+
+[[node]]
+id = 'cartesianTCells'
+source = 'elman2014finite, §3.3.1 and §3.4.1, macroelement partition claim after (3.55) and Lemma 3.7'
+
+[[node]]
+id = 'cartesianT_no_pair_macroelementPartition'
+source = 'elman2014finite, §3.3.1 and §3.4.1, macroelement partition claim after (3.55) and Lemma 3.7'
+
+[[node]]
+id = 'cartesianCross_no_small_macroelementPartition'
+source = 'elman2014finite, §3.3.1 and §3.4.1, macroelement partition claim after (3.55) and Lemma 3.7'
