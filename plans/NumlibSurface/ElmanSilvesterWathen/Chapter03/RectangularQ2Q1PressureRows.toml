@@ -1,0 +1,77 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'q2q1CenterPressureRows'
+source = 'elman2014finite, Eq. (3.53)'
+
+[[node]]
+id = 'q2q1CenterPressureRows_mulVec_eq_zero_iff'
+source = 'elman2014finite, §3.3.1, one-cell kernel after (3.54)'
+
+[[node]]
+id = 'q2q1CenterPressureRows_kernel_modes'
+source = 'elman2014finite, §3.3.1, two modes of the one-cell kernel'
+
+[[node]]
+id = 'q2q1CenterPressureRows_horizontal_eq_centeredDifference'
+source = 'elman2014finite, Eq. (3.54)'
+
+[[node]]
+id = 'q2q1VerticalPairMidpointPressureRow'
+source = 'elman2014finite, Eq. (3.55), including unequal widths'
+
+[[node]]
+id = 'q2q1VerticalPairPressureRows_kernel'
+source = 'elman2014finite, §3.3.1, Figure 3.7 and the paragraph after (3.55)'
+
+[[node]]
+id = 'q2q1CenterPressureRows_extend_constant'
+source = 'elman2014finite, §3.3.1, three-element macroelement'
+
+[[node]]
+id = 'q2q1Bubble_pressureDivergence_eq_gradient'
+source = 'elman2014finite, §3.3.1, integration by parts after (3.52) and before (3.55)'
+
+[[node]]
+id = 'q2q1CenterPressureRows_eq_physical'
+source = 'elman2014finite, Eq. (3.53), physical tests'
+
+[[node]]
+id = 'q2q1CenterPressureDivergenceRows_eq_physical'
+source = 'elman2014finite, Eqs. (3.51)–(3.53), physical divergence tests'
+
+[[node]]
+id = 'q2q1VerticalSidePressureRow_eq_physical'
+source = 'elman2014finite, Eq. (3.55), one side of the common vertical edge'
+
+[[node]]
+id = 'q2q1HorizontalSidePressureRow_eq_physical'
+source = 'elman2014finite, §3.3.1, rotated pair after (3.55)'
+
+[[node]]
+id = 'q2q1HorizontalPairMidpointPressureRow_eq_physical'
+source = 'elman2014finite, §3.3.1, midpoint row for the rotated pair'
+
+[[node]]
+id = 'q2q1HorizontalPairPhysicalPressure_kernel'
+source = 'elman2014finite, §3.3.1, physical constant kernel on the rotated pair'
+
+[[node]]
+id = 'q2q1VerticalPairNodalPressure'
+source = 'elman2014finite, Figure 3.7, pressure vertex numbering'
+
+[[node]]
+id = 'q2q1VerticalPairMidpointPressureRow_eq_physical'
+source = 'elman2014finite, Eq. (3.55), actual midpoint test'
+
+[[node]]
+id = 'q2q1VerticalPairMidpointPressureDivergenceRow_eq_physical'
+source = 'elman2014finite, Eq. (3.55), actual midpoint divergence test'
+
+[[node]]
+id = 'q2q1VerticalPairPhysicalPressure_kernel'
+source = 'elman2014finite, §3.3.1, physical constant kernel on the pair in Figure 3.7'
+
+[[node]]
+id = 'q2q1PhysicalCenter_extend_constant'
+source = 'elman2014finite, §3.3.1, physical center tests on an attached third cell'

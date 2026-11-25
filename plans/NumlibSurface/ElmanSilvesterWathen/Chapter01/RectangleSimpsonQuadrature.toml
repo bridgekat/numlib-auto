@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'rectangleSimpsonNode'
+source = 'elman2014finite, §3.3.1, tensor Simpson quadrature after (3.52)'
+
+[[node]]
+id = 'rectangleSimpsonWeight'
+source = 'elman2014finite, §3.3.1, tensor Simpson quadrature after (3.52)'
+
+[[node]]
+id = 'poissonRectangle_integral_separable_simpson'
+source = 'elman2014finite, §3.3.1, tensor Simpson quadrature after (3.52)'
+
+[[node]]
+id = 'poissonRectangle_integral_tensor_simpson'
+source = 'elman2014finite, §3.3.1, tensor Simpson quadrature after (3.52)'
+
+[[node]]
+id = 'poissonRectangleBubble_center_mul_affineCoordinate'
+source = 'elman2014finite, §3.3.1, center shape integrals before (3.53)'
+
+[[node]]
+id = 'poissonRectangleBubble_side_mul_affineNormalCoordinate'
+source = 'elman2014finite, §3.3.1, midpoint shape integral before (3.55)'
+
+[[node]]
+id = 'poissonRectangleBubble_verticalSide_mul_affineCoordinate'
+source = 'elman2014finite, §3.3.1, vertical side in Figure 3.7'
+
+[[node]]
+id = 'poissonRectangleBubble_horizontalSide_mul_affineCoordinate'
+source = 'elman2014finite, §3.3.1, rotated pair after (3.55)'
