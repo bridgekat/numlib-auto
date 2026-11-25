@@ -129,17 +129,15 @@ id = 'stokesRectCellwisePMinusOne_continuity_PZero'
 source = 'elman2014finite, §3.4.1, discontinuous affine and constant pairs'
 
 [[node]]
-id = 'stokesRectDiscontinuousConformingCellRows'
+id = 'stokesRectDiscontinuousAssembledCellRows'
 kind = 'theorem'
 source = 'elman2014finite, (3.61)–(3.64), §3.4.1'
 desc = '''
-Construct the zero-extended conforming Q₂ velocity shapes on a physical
-rectangular partition and identify their assembled weak-divergence entries
-with the Cartesian center-node rows. Instantiate the cell trace families.
-For a pressure space already restricted to zero global mean, justify
-the indicator tests modulo constants using the total flux condition.
+The physical zero-extended velocity functions and their weak divergence rows
+are proved in RectangularDiscontinuousCellRows. Identify both component
+lifts as elements of the assembled homogeneous Q₂ velocity test space.
 '''
-deps = ["stokesRectPMinusOneDivergenceTranspose_eq", "stokesCellConstantPressure_eq_boundaryFlux"]
+deps = ["stokesRectDiscontinuousConformingCellRows"]
 
 [[node]]
 id = 'stokesRectDiscontinuousMeshStability'

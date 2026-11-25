@@ -1,0 +1,45 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectangleCellBoundaryData"
+
+[[node]]
+id = "stokesRectangleCellTraceFamily"
+
+[[node]]
+id = "stokesRectPhysicalPressureBasis"
+source = "elman2014finite, (3.56)–(3.59), physical cell basis"
+
+[[node]]
+id = "stokesRectPhysicalPressureBasis_ae"
+
+[[node]]
+id = "stokesRectPhysicalPMinusOne"
+
+[[node]]
+id = "stokesRectDiscontinuousConformingCellRows"
+source = "elman2014finite, (3.61)–(3.63), §3.4.1"
+
+[[node]]
+id = "stokesRectCenteredCellIndicator_mem"
+source = "elman2014finite, (3.64), enclosed-flow gauge in §3.4.1"
+
+[[node]]
+id = "stokesRectPressureForm_centeredCellIndicator_eq_flux"
+source = "elman2014finite, (3.64), enclosed-flow gauge in §3.4.1"
+
+[[node]]
+id = "stokesRectDiscontinuous_netFlux_zero_of_meanZero"
+source = "elman2014finite, (3.64), enclosed-flow gauge in §3.4.1"
+
+[[node]]
+id = "stokesRectPhysicalPressureBasis_mem"
+source = "elman2014finite, §3.4.1, physical basis membership"
+
+[[node]]
+id = "stokesRectPhysicalPressureBasis_zero"
+source = "elman2014finite, §3.4.1, physical cell indicator"
+
+[[node]]
+id = "stokesConstantPressure_mem_rectPhysicalPMinusOne"
+source = "elman2014finite, §3.4.1, constant pressure membership"

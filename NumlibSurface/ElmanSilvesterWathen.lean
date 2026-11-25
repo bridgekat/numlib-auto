@@ -153,6 +153,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.DrivenCavityReflection
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.DrivenCavityWeakReflection
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousPressure
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousCellRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PressureApproximation
@@ -525,6 +526,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
 | §3.3 Mixed Galerkin approximation | `Chapter03.Section03`, `Chapter03.RectangularDiscontinuousPressure` | Saddle matrix, pressure kernels, and cell flux |
 | §3.4 Mixed approximation error | `Chapter03.Section04` | Mixed forms and quasi-optimality |
+| §3.4.1 Discontinuous pressure cell tests | `Chapter03.RectangularDiscontinuousCellRows` | Weak divergence rows and the centered cell flux test |
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
 | §4.1 Preconditioned MINRES | `Chapter04.Section01` | Weighted residuals and Uzawa |
 | §4.2 Preconditioning | `Chapter04.Section02`, `Chapter04.StokesStationary`, `Chapter04.StokesPenalty`, `Chapter04.StokesErrorNorm`, `Chapter04.TensorPressureMass`, `Chapter04.TriangularPressureMass`, `Chapter04.ChebyshevPressure`, `Chapter04.PressurePCG`, `Chapter04.TwoIntervalMinimax` | Schur bounds, error norms, pressure mass, and MINRES |
