@@ -83,3 +83,6 @@ source = "elman2014finite, Theorem 3.11, coarse pressure in the gauge"
 [[node]]
 id = "stokesRectangleMacroelementGaugedProjection_norm_le"
 source = "elman2014finite, Theorem 3.11, coarse pressure contraction"
+
+[[node]]
+id = "stokesRectangleMacroelementPressureForm_eq_zero_right_of_mem"

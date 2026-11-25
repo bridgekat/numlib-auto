@@ -220,6 +220,13 @@ private theorem stokesRectangleMacroelementPressureForm_symm (β : ℝ) (p q : P
   congr 1
   exact Finset.sum_congr rfl fun e _ => mul_comm _ _
 
+/-- Testing the pressure jump form with a macroelement constant gives zero. -/
+theorem stokesRectangleMacroelementPressureForm_eq_zero_right_of_mem (β : ℝ) (p : P)
+    {q : P} (hq : q ∈ stokesRectangleMacroelementPressureSpace A) :
+    stokesRectangleMacroelementPressureForm A β p q = 0 := by
+  rw [stokesRectangleMacroelementPressureForm_symm A β p q,
+    stokesRectangleMacroelementPressureForm_eq_zero_of_mem A β hq, zero_apply]
+
 /-- The fine-cell fluctuation of a pressure after coarse projection has
 area-weighted mean zero independently on every macroelement. -/
 theorem stokesRectangleMacroelementProjection_fluctuation_mean_zero (p : P)

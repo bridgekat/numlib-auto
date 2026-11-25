@@ -151,13 +151,6 @@ source = 'elman2014finite, §3.3.2, (3.85)–(3.86), Problem 3.5'
 deps = ['stokesJumpStabilization', 'macroelementStability']
 
 [[node]]
-id = 'stokesMacroelementMassConservation'
-kind = 'theorem'
-desc = 'In jump-stabilized Q₁–P₀, use a macroelement indicator as pressure test. Stabilization jumps of that test vanish on each internal macroelement edge, so the net velocity flux across the macroelement boundary is zero.'
-source = 'elman2014finite, §3.3.2, (3.87)'
-deps = ["stokesJumpStabilization"]
-
-[[node]]
 id = 'stokesPressureProjectionStabilization'
 source = 'elman2014finite, §3.3.2, (3.90)–(3.93)'
 

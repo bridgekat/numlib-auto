@@ -35,3 +35,9 @@ source = "elman2014finite, Theorem 3.11, grouping fluxes by neighbor"
 [[node]]
 id = "stokesRectangleMacroelement_pairFlux_swap"
 source = "elman2014finite, Theorem 3.11, interface orientation invariance of flux balance"
+
+[[node]]
+id = "stokesRectangleMacroelementBoundarySides"
+
+[[node]]
+id = "stokesRectangleMacroelement_Q1_integral_divergence_eq_boundaryFlux"

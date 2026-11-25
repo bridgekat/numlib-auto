@@ -1,0 +1,20 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesMacroelementMassConservation"
+source = 'elman2014finite, Eq. (3.87), integrated fine-cell divergence'
+
+[[node]]
+id = "stokesMacroelementMassConservation_meanZero"
+source = 'elman2014finite, Eq. (3.87), mean-zero pressure gauge'
+
+[[node]]
+id = "stokesMacroelementMassConservation_coarseRectangle"
+source = 'elman2014finite, Eq. (3.87), integral on the physical coarse rectangle'
+
+[[node]]
+id = "stokesMacroelementMassConservation_q1_interfaceFlux"
+
+[[node]]
+id = "stokesMacroelementMassConservation_q1_boundaryFlux"
+source = 'elman2014finite, Eq. (3.87), total outward flux'

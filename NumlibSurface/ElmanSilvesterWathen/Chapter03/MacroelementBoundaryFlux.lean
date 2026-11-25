@@ -63,64 +63,85 @@ def stokesRectangleMacroelementInterfaceSides
     ∃ he : ¬ poissonRectangleIsBoundarySide M R e,
       A.owner (poissonRectanglePartner M R e he).1 ≠ j
 
+/-- The outward fine-side incidences of a macroelement, including any
+physical exterior sides of the domain. -/
+def stokesRectangleMacroelementBoundarySides
+    (A : StokesRectangleMacroelementPartition (J := J) M R) (j : J) : Finset E[I] := by
+  classical
+  exact ((stokesRectangleMacroelementCells A j).product Finset.univ).filter fun e =>
+    poissonRectangleIsBoundarySide M R e ∨
+      ∃ he : ¬ poissonRectangleIsBoundarySide M R e,
+        A.owner (poissonRectanglePartner M R e he).1 ≠ j
+
+private theorem stokesRectangleMacroelement_sum_cellFlux_eq_boundaryFlux
+    (A : StokesRectangleMacroelementPartition (J := J) M R) (j : J) (f : Fin 2 → V → ℝ) :
+    (∑ i ∈ stokesRectangleMacroelementCells A j, ∑ a : Fin 4, stokesRectangleSideFlux M f (i, a)) =
+      ∑ e ∈ stokesRectangleMacroelementBoundarySides A j, stokesRectangleSideFlux M f e := by
+  classical
+  let all := (stokesRectangleMacroelementCells A j).product (Finset.univ : Finset (Fin 4))
+  let isBoundary (e : E[I]) := poissonRectangleIsBoundarySide M R e ∨
+    ∃ he : ¬ poissonRectangleIsBoundarySide M R e,
+      A.owner (poissonRectanglePartner M R e he).1 ≠ j
+  let remaining := all.filter fun e => ¬ isBoundary e
+  let opposite (e : E[I]) := if he : ¬ poissonRectangleIsBoundarySide M R e then
+    poissonRectanglePartner M R e he else e
+  have hnb (e : E[I]) (he : e ∈ remaining) : ¬ poissonRectangleIsBoundarySide M R e :=
+    fun hb => (Finset.mem_filter.mp he).2 (Or.inl hb)
+  have hmem (e : E[I]) (he : e ∈ remaining) : opposite e ∈ remaining := by
+    have he' := Finset.mem_filter.mp he
+    have hj : A.owner e.1 = j :=
+      (Finset.mem_filter.mp (Finset.mem_product.mp he'.1).1).2
+    let q := poissonRectanglePartner M R e (hnb e he)
+    have hq : ¬ poissonRectangleIsBoundarySide M R q :=
+      poissonRectanglePartner_not_boundary M R e (hnb e he)
+    have hj' : A.owner q.1 = j := by
+      by_contra hn
+      exact he'.2 (Or.inr ⟨hnb e he, hn⟩)
+    rw [show opposite e = q from dite_eq_left (hnb e he)]
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_product.mpr
+      ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj'⟩, Finset.mem_univ _⟩, ?_⟩
+    rintro (hb | ⟨hq', hc⟩)
+    · exact hq hb
+    · have hh : poissonRectanglePartner M R q hq' = e :=
+        poissonRectanglePartner_partner M R e (hnb e he)
+      exact hc ((congrArg (fun g : E[I] => A.owner g.1) hh).trans hj)
+  have hzero : (∑ e ∈ remaining, stokesRectangleSideFlux M f e) = 0 := by
+    refine Finset.sum_involution (fun e _ => opposite e) ?_ ?_ hmem ?_
+    · intro e he
+      rw [show opposite e = poissonRectanglePartner M R e (hnb e he) from dite_eq_left (hnb e he),
+        stokesRectangleSideFlux_partner M R f e (hnb e he), add_neg_cancel]
+    · intro e he _ hn
+      have heq : poissonRectanglePartner M R e (hnb e he) = e := by
+        simpa only [opposite, dite_eq_left (hnb e he)] using hn
+      exact (poissonRectanglePartner_endpoints M R e (hnb e he)).2 (congrArg Prod.fst heq)
+    · intro e he
+      have hq := poissonRectanglePartner_not_boundary M R e (hnb e he)
+      simpa only [opposite, dite_eq_left (hnb e he), dite_eq_left hq] using
+        (poissonRectanglePartner_partner M R e (hnb e he))
+  have hs := Finset.sum_filter_add_sum_filter_not all isBoundary (stokesRectangleSideFlux M f)
+  change (∑ e ∈ stokesRectangleMacroelementBoundarySides A j, stokesRectangleSideFlux M f e) +
+    (∑ e ∈ remaining, stokesRectangleSideFlux M f e) = _ at hs
+  rw [hzero, add_zero] at hs
+  rw [← Finset.sum_product]
+  exact hs.symm
+
 private theorem stokesRectangleMacroelement_sum_cellFlux_eq_interfaceFlux
     (A : StokesRectangleMacroelementPartition (J := J) M R) (j : J) (f : Fin 2 → V → ℝ)
     (hb : ∀ e, poissonRectangleIsBoundarySide M R e → stokesRectangleSideFlux M f e = 0) :
     (∑ i ∈ stokesRectangleMacroelementCells A j, ∑ a : Fin 4, stokesRectangleSideFlux M f (i, a)) =
       ∑ e ∈ stokesRectangleMacroelementInterfaceSides A j, stokesRectangleSideFlux M f e := by
   classical
-  let all := (stokesRectangleMacroelementCells A j).product (Finset.univ : Finset (Fin 4))
-  let cross (e : E[I]) := ∃ he : ¬ poissonRectangleIsBoundarySide M R e,
-    A.owner (poissonRectanglePartner M R e he).1 ≠ j
-  let remaining := all.filter fun e => ¬ cross e
-  let opposite (e : E[I]) := if he : ¬ poissonRectangleIsBoundarySide M R e then
-    poissonRectanglePartner M R e he else e
-  have hsum : (∑ e ∈ all, stokesRectangleSideFlux M f e) =
-      ∑ e ∈ all.filter cross, stokesRectangleSideFlux M f e := by
-    have hzero : (∑ e ∈ remaining, stokesRectangleSideFlux M f e) = 0 := by
-      have hmem (e : E[I]) (he : e ∈ remaining) : opposite e ∈ remaining := by
-        have he' := Finset.mem_filter.mp he
-        have hj : A.owner e.1 = j :=
-          (Finset.mem_filter.mp (Finset.mem_product.mp he'.1).1).2
-        by_cases h : poissonRectangleIsBoundarySide M R e
-        · simp only [opposite, dite_eq_right (not_not_intro h)]
-          exact he
-        · let q := poissonRectanglePartner M R e h
-          have hq : ¬ poissonRectangleIsBoundarySide M R q :=
-            poissonRectanglePartner_not_boundary M R e h
-          have hj' : A.owner q.1 = j := by
-            by_contra hn
-            exact he'.2 ⟨h, hn⟩
-          rw [show opposite e = q from dite_eq_left h]
-          apply Finset.mem_filter.mpr
-          refine ⟨Finset.mem_product.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj'⟩,
-            Finset.mem_univ _⟩, ?_⟩
-          rintro ⟨hq', hc⟩
-          have hh : poissonRectanglePartner M R q hq' = e := poissonRectanglePartner_partner M R e h
-          exact hc (congrArg (fun g : E[I] => A.owner g.1) hh |>.trans hj)
-      refine Finset.sum_involution (fun e _ => opposite e) ?_ ?_ hmem ?_
-      · intro e he
-        by_cases h : poissonRectangleIsBoundarySide M R e
-        · rw [show opposite e = e from dite_eq_right (not_not_intro h), hb e h, add_zero]
-        · rw [show opposite e = poissonRectanglePartner M R e h from dite_eq_left h,
-            stokesRectangleSideFlux_partner M R f e h, add_neg_cancel]
-      · intro e he hn
-        have h : ¬ poissonRectangleIsBoundarySide M R e := fun hb' => hn (hb e hb')
-        rw [show opposite e = poissonRectanglePartner M R e h from dite_eq_left h]
-        exact fun hh => (poissonRectanglePartner_endpoints M R e h).2 (congrArg Prod.fst hh)
-      · intro e he
-        by_cases h : poissonRectangleIsBoundarySide M R e
-        · simp only [opposite, dite_eq_right (not_not_intro h)]
-        · have h' := poissonRectanglePartner_not_boundary M R e h
-          simp only [opposite, dite_eq_left h, dite_eq_left h']
-          exact poissonRectanglePartner_partner M R e h
-    have h := Finset.sum_filter_add_sum_filter_not all cross (stokesRectangleSideFlux M f)
-    change (∑ e ∈ all.filter cross, stokesRectangleSideFlux M f e) +
-        (∑ e ∈ remaining, stokesRectangleSideFlux M f e) = _ at h
-    rw [hzero, add_zero] at h
-    exact h.symm
-  rw [← Finset.sum_product]
-  exact hsum
+  rw [stokesRectangleMacroelement_sum_cellFlux_eq_boundaryFlux A j f]
+  symm
+  apply Finset.sum_subset
+  · intro e he
+    obtain ⟨hmem, hcross⟩ := Finset.mem_filter.mp he
+    exact Finset.mem_filter.mpr ⟨hmem, Or.inr hcross⟩
+  · intro e he hn
+    obtain ⟨hmem, hb' | hc⟩ := Finset.mem_filter.mp he
+    · exact hb e hb'
+    · exact False.elim (hn (Finset.mem_filter.mpr ⟨hmem, hc⟩))
 
 /-- A smooth velocity with zero exterior flux has macroelement divergence
 equal to its total flux to the neighboring macroelements. -/
@@ -138,7 +159,8 @@ theorem stokesRectangleMacroelement_integral_divergence_eq_interfaceFlux
 
 /-- The signed flux of the fitted nodal velocity depends only on its
 normal component at the two physical endpoints of the side. -/
-theorem stokesRectangleSideFlux_glued (R : PoissonRectangleSideRefinement M) (v : Fin 2 → V → ℝ) (e : E[I]) :
+theorem stokesRectangleSideFlux_glued (R : PoissonRectangleSideRefinement M)
+    (v : Fin 2 → V → ℝ) (e : E[I]) :
     stokesRectangleSideFlux M (fun k => M.glued (v k)) e =
       let P := (poissonRectangleSideEndpoints M e).1
       let Q := (poissonRectangleSideEndpoints M e).2
@@ -150,6 +172,21 @@ theorem stokesRectangleSideFlux_glued (R : PoissonRectangleSideRefinement M) (v 
   unfold stokesRectangleSideFlux
   exact congrArg (poissonRectangleSideNormalSign e.2 * ·)
     ((integral_congr_ae ht).symm.trans (poissonRectangle_q1Interp_side_integral M R g e))
+
+/-- The integrated divergence of a fitted nodal velocity equals the
+outward flux over all physical sides of the macroelement. -/
+theorem stokesRectangleMacroelement_Q1_integral_divergence_eq_boundaryFlux
+    (A : StokesRectangleMacroelementPartition (J := J) M R) (j : J)
+    (v : Fin 2 → V → ℝ) :
+    (∑ i ∈ stokesRectangleMacroelementCells A j,
+      ∫ x in ((M.cells i).cell : Set V),
+        stokesDivergence Ω (WithLp.toLp 2 fun k => M.q1Interp (v k)) x) =
+      ∑ e ∈ stokesRectangleMacroelementBoundarySides A j,
+        stokesRectangleSideFlux M (fun k => M.glued (v k)) e := by
+  refine Eq.trans (Finset.sum_congr rfl fun i _ => ?_)
+    (stokesRectangleMacroelement_sum_cellFlux_eq_boundaryFlux A j _)
+  rw [stokesRectangleQ1_integral_divergence_eq_nodalFlux M R]
+  exact Finset.sum_congr rfl fun a _ => (stokesRectangleSideFlux_glued R v (i, a)).symm
 
 /-- The macroelement divergence of a fitted nodal velocity equals
 the interface flux assembled from its physical endpoint data. -/
