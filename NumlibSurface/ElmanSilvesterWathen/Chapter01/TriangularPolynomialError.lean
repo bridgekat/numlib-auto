@@ -146,24 +146,25 @@ theorem poissonTriangle_exists_closedBall (M : Triangulation D) (T : M.elems) {�
     exact hy
   exact ⟨y, closedBall_subset_referenceTriangle hy', by simp [y, b, L]⟩
 
-private theorem localPkInterpolation_gradient_le (hk : 0 < k) :
+private theorem localPkInterpolation_gradient_le_of_order {j : ℕ}
+    (hk : 0 < k) (hj : 0 < j) (hjk : j ≤ k) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {D : Opens Plane} (M : Triangulation D)
-      (T : M.elems) (v : Plane → ℝ), MemSobolev v (k + 1) 2 (M.Kopens T) volume →
+      (T : M.elems) (v : Plane → ℝ), MemSobolev v (j + 1) 2 (M.Kopens T) volume →
       ContinuousOn v (closure (M.K T)) →
       ∀ θ : ℝ, 0 < θ → θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex M T) →
       sobolevSeminorm (v - M.localInterp (LagrangeElement.node k) (LagrangeElement.shape k) T v)
           1 2 (M.Kopens T) volume ≤
-        ENNReal.ofReal (C / Real.sin θ * diam (M.K T) ^ k) *
-          sobolevSeminorm v (k + 1) 2 (M.Kopens T) volume := by
-  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
+        ENNReal.ofReal (C / Real.sin θ * diam (M.K T) ^ j) *
+          sobolevSeminorm v (j + 1) 2 (M.Kopens T) volume := by
+  have hj' : (0 : ℝ) < j := by exact_mod_cast hj
   obtain ⟨C, hC, hloc⟩ := FiniteElement.sobolevSeminorm_sub_nodalInterp_comp_affine_le
     isSobolevExtensionDomainAll_referenceTriangle isBounded_referenceTriangle
     convex_referenceTriangle.isPreconnected (by norm_num : (0 : ℝ) < 1 / 4)
-    closedBall_subset_referenceTriangle (k := k) (m := 1) (by omega) (by norm_num; linarith)
+    closedBall_subset_referenceTriangle (k := j) (m := 1) (by omega) (by norm_num; linarith)
     (LagrangeElement.node k) (LagrangeElement.shape k) (LagrangeElement.node_mem_closure hk)
     (fun i => ((LagrangeElement.contDiff_shape k i).of_le (by simp)).memSobolev_of_isBounded
       isBounded_referenceTriangle 2)
-    (fun q hq x _ => LagrangeElement.nodalInterp_eval hk q hq x)
+    (fun q hq x _ => LagrangeElement.nodalInterp_eval hk q (hq.trans hjk) x)
   refine ⟨16 * C, by positivity, fun {D} M T v hv hc θ hθ ha => ?_⟩
   let h := diam (M.K T)
   have hh : 0 < h := by
@@ -180,33 +181,34 @@ private theorem localPkInterpolation_gradient_le (hk : 0 < k) :
     exact hcT
   have hest := hloc (M.linearPart T) (T.val 0) (M.Kopens T)
     (M.image_referenceTriangle T) hr hball v hv hc
-  have hscale : C * h ^ (k + 1) / (h * Real.sin θ / 16) ^ (1 : ℕ) =
-      16 * C / Real.sin θ * h ^ k := by
+  have hscale : C * h ^ (j + 1) / (h * Real.sin θ / 16) ^ (1 : ℕ) =
+      16 * C / Real.sin θ * h ^ j := by
     rw [pow_one, pow_succ]
     field_simp
-  change _ ≤ ENNReal.ofReal (C * h ^ (k + 1) / (h * Real.sin θ / 16) ^ (1 : ℕ)) * _ at hest
+  change _ ≤ ENNReal.ofReal (C * h ^ (j + 1) / (h * Real.sin θ / 16) ^ (1 : ℕ)) * _ at hest
   rw [hscale] at hest
   exact hest
 
-/-- The conforming triangular Pₖ interpolant has the order-$k$ weak gradient bound
-under a common positive minimum angle. -/
-theorem poissonPkInterpolation_gradNorm_le (hk : 0 < k) :
+/-- On a shape-regular triangular mesh, fixed degree-$k$ lattice interpolation
+has order-$j$ weak gradient error for $H^{j+1}$ data and $1 \le j \le k$. -/
+theorem poissonPkInterpolation_gradNorm_le_of_order {j : ℕ}
+    (hk : 0 < k) (hj : 0 < j) (hjk : j ≤ k) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {D : Opens Plane} (M : Triangulation D)
-      (u : SobolevEuclidean 2 (k + 1) 2 D) (v : Plane → ℝ),
+      (u : SobolevEuclidean 2 (j + 1) 2 D) (v : Plane → ℝ),
       fn u =ᵐ[volume.restrict (D : Set Plane)] v → ContinuousOn v (closure (D : Set Plane)) →
       ∀ θ : ℝ, 0 < θ → θ ≤ Real.pi / 3 →
       (∀ T, θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex M T)) →
       gradNorm (poissonHigherToH1 u - (poissonPkInterpolant M hk v).val) ≤
-        C / Real.sin θ * M.meshSize ^ k * Real.sqrt (poissonTopDerivativeSq u) := by
-  obtain ⟨A, hA, hloc⟩ := localPkInterpolation_gradient_le hk
-  obtain ⟨B, hB, htop⟩ := poissonTopDerivative_tensorSq_le (k + 1)
+        C / Real.sin θ * M.meshSize ^ j * Real.sqrt (poissonTopDerivativeSq u) := by
+  obtain ⟨A, hA, hloc⟩ := localPkInterpolation_gradient_le_of_order hk hj hjk
+  obtain ⟨B, hB, htop⟩ := poissonTopDerivative_tensorSq_le (j + 1)
   refine ⟨A * Real.sqrt B, by positivity, fun {D} M u v hv hcv θ hθ hθ' ha => ?_⟩
   have hsin : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [Real.pi_pos])
   let iv := poissonPkInterpolant M hk v
   let err := poissonHigherToH1 u - iv.val
-  let Q := A / Real.sin θ * M.meshSize ^ k
+  let Q := A / Real.sin θ * M.meshSize ^ j
   have hQ : 0 ≤ Q := by dsimp [Q]; positivity [M.meshSize_nonneg]
-  have hu : MemSobolev v (k + 1) 2 D volume := (memSobolev_fn u).congr_ae hv
+  have hu : MemSobolev v (j + 1) 2 D volume := (memSobolev_fn u).congr_ae hv
   have herr (T : M.elems) : fn err =ᵐ[volume.restrict (M.K T)]
       v - M.localInterp (LagrangeElement.node k) (LagrangeElement.shape k) T v := by
     have hrep : fn err =ᵐ[volume.restrict (D : Set Plane)] v - M.polySpaceRep 2 iv :=
@@ -217,16 +219,16 @@ theorem poissonPkInterpolation_gradNorm_le (hk : 0 < k) :
     filter_upwards [ae_restrict_mem (M.isOpen_K T).measurableSet] with x hx
     exact congrArg (v x - ·) (poissonPkInterpolant_eqOn_cell M hk v T (M.K_subset_closedK T hx))
   have hs : poissonTriangleDerivativeSq D 1 (fn err) ≤
-      Q ^ 2 * poissonTriangleDerivativeSq D (k + 1) v := by
+      Q ^ 2 * poissonTriangleDerivativeSq D (j + 1) v := by
     rw [triangleDerivativeSq_eq_sum M (memSobolev_fn err), triangleDerivativeSq_eq_sum M hu,
       Finset.mul_sum]
     refine Finset.sum_le_sum fun T _ => ?_
     have hvT := hu.mono_set (M.Kopens_le T)
     have h := hloc M T v hvT (hcv.mono (closure_mono (M.K_subset T))) θ hθ (ha T)
-    have hle : A / Real.sin θ * diam (M.K T) ^ k ≤ Q :=
-      mul_le_mul_of_nonneg_left (pow_le_pow_left₀ diam_nonneg (M.diam_le_meshSize T) k)
+    have hle : A / Real.sin θ * diam (M.K T) ^ j ≤ Q :=
+      mul_le_mul_of_nonneg_left (pow_le_pow_left₀ diam_nonneg (M.diam_le_meshSize T) j)
         (by positivity)
-    have he : _ ≤ ENNReal.ofReal Q * sobolevSeminorm v (k + 1) 2 (M.Kopens T) volume :=
+    have he : _ ≤ ENNReal.ofReal Q * sobolevSeminorm v (j + 1) 2 (M.Kopens T) volume :=
       h.trans (by gcongr)
     have hr := ENNReal.toReal_mono
       (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hvT.sobolevSeminorm_ne_top) he
@@ -244,6 +246,34 @@ theorem poissonPkInterpolation_gradNorm_le (hk : 0 < k) :
   convert hout using 1
   dsimp only [Q]
   ring
+
+/-- The conforming triangular Pₖ interpolant has the order-$k$ weak gradient bound
+under a common positive minimum angle. -/
+theorem poissonPkInterpolation_gradNorm_le (hk : 0 < k) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {D : Opens Plane} (M : Triangulation D)
+      (u : SobolevEuclidean 2 (k + 1) 2 D) (v : Plane → ℝ),
+      fn u =ᵐ[volume.restrict (D : Set Plane)] v → ContinuousOn v (closure (D : Set Plane)) →
+      ∀ θ : ℝ, 0 < θ → θ ≤ Real.pi / 3 →
+      (∀ T, θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex M T)) →
+      gradNorm (poissonHigherToH1 u - (poissonPkInterpolant M hk v).val) ≤
+        C / Real.sin θ * M.meshSize ^ k * Real.sqrt (poissonTopDerivativeSq u) :=
+  poissonPkInterpolation_gradNorm_le_of_order hk hk le_rfl
+
+/-- Every fixed positive-degree triangular lattice interpolant has first-order
+gradient error for weak $H^2$ data with a continuous closure representative. -/
+theorem poissonPkInterpolation_gradNorm_le_of_H2 (hk : 0 < k) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {D : Opens Plane} (M : Triangulation D)
+      (u : SobolevEuclidean 2 2 2 D) (v : Plane → ℝ),
+      fn u =ᵐ[volume.restrict (D : Set Plane)] v → ContinuousOn v (closure (D : Set Plane)) →
+      ∀ θ : ℝ, 0 < θ → θ ≤ Real.pi / 3 →
+      (∀ T, θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex M T)) →
+      gradNorm (poissonH2ToH1 u - (poissonPkInterpolant M hk v).val) ≤
+        C / Real.sin θ * M.meshSize * Real.sqrt (poissonHessianSq u) := by
+  obtain ⟨C, hC, hrate⟩ := poissonPkInterpolation_gradNorm_le_of_order hk (j := 1)
+    (by decide) hk
+  refine ⟨C, hC, fun M u v hu hc θ hθ hθ' ha => ?_⟩
+  simpa only [pow_one, poissonH2ToH1, poissonHigherToH1, poissonHessianSq,
+    poissonTopDerivativeSq] using hrate M u v hu hc θ hθ hθ' ha
 
 /-- **Theorem 1.21** of [elman2014finite], equation (1.81) on triangular meshes.
 For each fixed positive degree, conforming lattice interpolation gives the

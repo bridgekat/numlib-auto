@@ -4,12 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.PDE.Elliptic.DirichletRitz
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.CornerGalerkinRate
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangularPolynomialError
 
 /-! # The full Dirichlet energy rate for the harmonic corner
 
 Compactly supported tests give the weak equation directly for the corner profile.
-On a fitted rectangular mesh, the continuous discrete test functions have zero
-boundary values and belong to the zero-boundary Sobolev space.
+The continuous discrete test functions on fitted triangular and rectangular meshes
+have zero boundary values and belong to the zero-boundary Sobolev space.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01
@@ -163,5 +164,101 @@ theorem poissonCornerFractionalRate {k : ℕ} (hk : 1 ≤ k) (G : PoissonRectang
   exact mul_le_mul_of_nonneg_left
     (Real.rpow_le_rpow_of_exponent_ge hh (hsmall.trans (by norm_num))
       (sub_le_self _ hε.le)) (by positivity)
+
+private theorem cornerTriangleMeshSize_pos (M : Triangulation D₀) :
+    0 < M.meshSize := by
+  let x : V := WithLp.toLp 2 ![(1 / 2 : ℝ), 1 / 2]
+  have hx : x ∈ (D₀ : Set V) := by
+    change x ∈ lShapedDomain
+    norm_num [x, lShapedDomain, squareDomain]
+  obtain ⟨T, _⟩ := mem_iUnion.mp (M.subset_iUnion_closedK hx)
+  have ht := (poissonTriangleSimplex M T).diam_pos
+  change 0 < poissonTriangleSize (poissonTriangleSimplex M T) at ht
+  rw [poissonTriangleSize_eq_diam_K M T] at ht
+  exact ht.trans_le (M.diam_le_meshSize T)
+
+/-- Homogeneous triangular lattice nodal values on all physical exterior sides
+give a test in the zero-boundary Sobolev space. -/
+theorem triangleFreeNodalSpace_le_sobolevZero_of_cover
+    {D : Opens V} {k : ℕ} (M : Triangulation D) (hk : 0 < k)
+    (hI : M.InteriorEdgesSubset) (edges : Finset (M.elems × Fin 3))
+    (he : ∀ e ∈ edges, M.IsBoundaryEdge e.1 e.2)
+    (hc : frontier (D : Set V) ⊆ triangleEssentialEdgeUnion M edges) :
+    ((triangleFreeNodalSpace (conformingTrianglePk M hk) (triangleEssentialEdgeUnion M edges)).map
+      (M.polySpace 2 k).subtype) ≤ SobolevEuclideanZero 2 1 2 D := by
+  rintro _ ⟨w, hw, rfl⟩
+  let Γ := triangleEssentialEdgeUnion M edges
+  let tr := M.traceFamily hI
+  have ht : poissonBoundaryTrace tr Γ w.val = 0 :=
+    triangleFreeNodalSpace_le_traceKer (conformingTrianglePk M hk) tr
+      (measurableSet_triangleEssentialEdgeUnion M edges)
+      (triangleEssentialEdgeUnion_cover M edges) (LagrangeElement.isEdgeUnisolvent hk)
+      ⟨w, hw, rfl⟩
+  have hz : EqOn (M.polySpaceRep 2 w) 0 Γ := by
+    refine triangleEssentialEdgeUnion_eqOn_of_trace M hI edges he w.val
+      (M.fn_ae_eq_polySpaceRep 2 w) (M.continuousOn_polySpaceRep 2 w) continuousOn_const ?_
+    rw [ht]
+    exact Lp.coeFn_zero _ _ _
+  exact SobolevEuclideanZero.mem_of_continuousOn_closure_of_eqOn_frontier (by norm_num)
+    w.val (M.fn_ae_eq_polySpaceRep 2 w) (M.continuousOn_polySpaceRep 2 w) (hz.mono hc)
+
+/-- The full Dirichlet problem of Example 1.1.4 has an order-$h^{2/3}$ energy
+error for fixed positive-degree triangular lattice interpolation on meshes
+with a common positive minimum angle. -/
+theorem poissonCornerTriangularGalerkinRate_fullDirichlet {k : ℕ} (hk : 0 < k) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (M : Triangulation D₀) (_hI : M.InteriorEdgesSubset)
+      (edges : Finset (M.elems × Fin 3)), (∀ e ∈ edges, M.IsBoundaryEdge e.1 e.2) →
+      frontier lShapedDomain ⊆ triangleEssentialEdgeUnion M edges →
+      ∀ θ : ℝ, 0 < θ → θ ≤ Real.pi / 3 →
+      (∀ T, θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex M T)) → M.meshSize ≤ 1 / 2 →
+      ∀ (u uh : SobolevEuclidean 2 1 2 D₀), fn u =ᵐ[μ₀] cornerPhysicalProfile →
+      let Γ := triangleEssentialEdgeUnion M edges
+      let E := conformingTrianglePk M hk
+      isPoissonGalerkinSolution ((triangleFreeNodalSpace E Γ).map (M.polySpace 2 k).subtype)
+        (triangleEssentialNodalLift E Γ cornerPhysicalProfile).val 0 uh →
+      gradNorm (u - uh) ≤ C * (1 + (Real.sin θ)⁻¹) * M.meshSize ^ (2 / 3 : ℝ) := by
+  obtain ⟨A, hA, hinterp⟩ := poissonPkInterpolation_gradNorm_le_of_H2 hk
+  obtain ⟨C, hC, hrate⟩ := gradNorm_cornerCutoffInterpolation_le A hA
+  refine ⟨C, hC, ?_⟩
+  intro M hI edges he hcover θ hθ hθ' hangle hsmall u uh hu Γ E hdisc
+  have hh := cornerTriangleMeshSize_pos M
+  have hsin : 0 < Real.sin θ :=
+    Real.sin_pos_of_pos_of_lt_pi hθ (hθ'.trans_lt (by linarith [Real.pi_pos]))
+  let v := cornerCutoffProfile M.meshSize
+  let vh := (poissonPkInterpolant M hk v).val
+  have hvh := poissonPkInterpolant_mem_trial M hk Γ v cornerPhysicalProfile
+    ((cornerCutoffProfile_eqOn_frontier hh hsmall).mono
+      (triangleEssentialEdgeUnion_subset_frontier M edges he))
+  have hbest := cornerGradNorm_error_le_of_sobolevZero
+    (triangleFreeNodalSpace_le_sobolevZero_of_cover M hk hI edges he hcover) hu hdisc hvh
+  refine hbest.trans (hrate hh (inv_nonneg.mpr hsin.le) u vh hu ?_)
+  intro w hw
+  simpa only [div_eq_mul_inv] using
+    hinterp M w v hw (continuousOn_cornerCutoffProfile _) θ hθ hθ' hangle
+
+/-- **Equation (1.86)** of [elman2014finite] for conforming triangular $P_k$
+with the physical Dirichlet data of Example 1.1.4. -/
+theorem poissonCornerTriangularFractionalRate {k : ℕ} (hk : 0 < k) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (M : Triangulation D₀) (_hI : M.InteriorEdgesSubset)
+      (edges : Finset (M.elems × Fin 3)), (∀ e ∈ edges, M.IsBoundaryEdge e.1 e.2) →
+      frontier lShapedDomain ⊆ triangleEssentialEdgeUnion M edges →
+      ∀ θ : ℝ, 0 < θ → θ ≤ Real.pi / 3 →
+      (∀ T, θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex M T)) → M.meshSize ≤ 1 / 2 →
+      ∀ (u uh : SobolevEuclidean 2 1 2 D₀), fn u =ᵐ[μ₀] cornerPhysicalProfile →
+      let Γ := triangleEssentialEdgeUnion M edges
+      let E := conformingTrianglePk M hk
+      isPoissonGalerkinSolution ((triangleFreeNodalSpace E Γ).map (M.polySpace 2 k).subtype)
+        (triangleEssentialNodalLift E Γ cornerPhysicalProfile).val 0 uh →
+      ∀ ε : ℝ, 0 < ε →
+        gradNorm (u - uh) ≤ C * (1 + (Real.sin θ)⁻¹) * M.meshSize ^ ((2 / 3 : ℝ) - ε) := by
+  obtain ⟨C, hC, hrate⟩ := poissonCornerTriangularGalerkinRate_fullDirichlet hk
+  refine ⟨C, hC, ?_⟩
+  intro M hI edges he hcover θ hθ hθ' hangle hsmall u uh hu Γ E hdisc ε hε
+  have hsin : 0 < Real.sin θ :=
+    Real.sin_pos_of_pos_of_lt_pi hθ (hθ'.trans_lt (by linarith [Real.pi_pos]))
+  refine (hrate M hI edges he hcover θ hθ hθ' hangle hsmall u uh hu hdisc).trans ?_
+  exact mul_le_mul_of_nonneg_left
+    (Real.rpow_le_rpow_of_exponent_ge (cornerTriangleMeshSize_pos M)
+      (hsmall.trans (by norm_num)) (sub_le_self _ hε.le)) (by positivity)
 
 end ElmanSilvesterWathen.Chapter01

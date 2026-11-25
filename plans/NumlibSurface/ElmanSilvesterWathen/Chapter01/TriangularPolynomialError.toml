@@ -31,3 +31,11 @@ source = 'elman2014finite, Theorem 1.21, shape-regular higher-order gradient int
 [[node]]
 id = 'theorem_1_21'
 source = 'elman2014finite, Theorem 1.21, (1.81), higher-order triangular Galerkin estimate'
+
+[[node]]
+id = "poissonPkInterpolation_gradNorm_le_of_order"
+source = "elman2014finite, Theorem 1.21, available weak regularity"
+
+[[node]]
+id = "poissonPkInterpolation_gradNorm_le_of_H2"
+source = "elman2014finite, §1.5.1, triangular cutoff approximation with H² data"

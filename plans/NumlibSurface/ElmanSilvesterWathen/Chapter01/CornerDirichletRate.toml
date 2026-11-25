@@ -23,3 +23,15 @@ source = "elman2014finite, §1.5.1, (1.86), full Dirichlet tensor endpoint estim
 [[node]]
 id = "poissonCornerFractionalRate"
 source = "elman2014finite, §1.5.1, (1.86), rectangular tensor case of the book exponent"
+
+[[node]]
+id = "triangleFreeNodalSpace_le_sobolevZero_of_cover"
+source = "elman2014finite, §1.3, full Dirichlet triangular nodal tests"
+
+[[node]]
+id = "poissonCornerTriangularGalerkinRate_fullDirichlet"
+source = "elman2014finite, §1.5.1, triangular endpoint estimate for (1.86)"
+
+[[node]]
+id = "poissonCornerTriangularFractionalRate"
+source = "elman2014finite, §1.5.1, triangular case of (1.86)"

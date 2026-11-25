@@ -219,13 +219,6 @@ id = 'theorem_1_21_rectangular'
 source = 'elman2014finite, Theorem 1.21, (1.81), rectangular branch'
 
 [[node]]
-id = 'poissonCornerTriangularFractionalRate'
-kind = 'theorem'
-source = 'elman2014finite, §1.5.1, (1.86), triangular branch'
-desc = 'For the harmonic corner problem, use cutoff trial functions to derive the energy rate for conforming triangular Pₖ with fixed positive degree and the physical boundary nodal lift. The rectangular tensor estimate and the fractional regularity of the exact profile are proved.'
-deps = ['gradNorm_cornerCutoffInterpolation_le']
-
-[[node]]
 id = 'poissonMixedLogCutoff_energy_tendsto'
 source = 'elman2014finite, Lemma 1.2, counterexample to the stated mixed constant'
 
