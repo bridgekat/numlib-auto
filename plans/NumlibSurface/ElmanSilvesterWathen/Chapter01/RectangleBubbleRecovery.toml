@@ -7,3 +7,9 @@ source = 'elman2014finite, (1.109), recovery by the solved rectangular bubble co
 [[node]]
 id = 'poissonRectangleBubbleEstimator_controls_edgeMoment'
 source = 'elman2014finite, (1.110), recovery of the weighted midpoint moment'
+
+[[node]]
+id = "poissonRectangleBubbleRep_of_single"
+
+[[node]]
+id = "poissonRectangleBubble_sideMoment_eq_zero"

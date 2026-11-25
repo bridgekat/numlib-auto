@@ -539,5 +539,27 @@ theorem navierStokesRectangularLocalizedResidual_eq_sum_sides [Fintype I]
   rw [hE]
   abel
 
+open scoped Classical in
+/-- The mixed traction residual vanishes on each selected essential exterior side. -/
+theorem navierStokesRectangleSideResidual_eq_zero_of_essential
+    (B : Finset (I × Fin 4))
+    (hB : ∀ e ∈ B, poissonRectangleIsBoundarySide M R e)
+    (ν : ℝ)
+    (gN : StokesBoundaryValues (M.triangulation.boundaryMeasure.restrict ΓN[M.essentialSides B]))
+    (w : ∀ i, Fin 2 → H[2,C°[i]]) (p : ∀ i, H[1,C°[i]]) (j : Fin 2)
+    (e : I × Fin 4) (he : e ∈ B) :
+    navierStokesRectangleSideResidual M R ν (M.measurableSet_essentialSides B) gN w p j e = 0 := by
+  apply Lp.eq_zero_iff_ae_eq_zero.mpr
+  have hr := (memLp_sideFlux M R ν (M.measurableSet_essentialSides B) gN w p j e).coeFn_toLp
+  have hs := ae_mem_segment ((M.cells e.1).vertex (PoissonRectangle.edgeStart e.2))
+    ((M.cells e.1).vertex (PoissonRectangle.edgeEnd e.2))
+  have hb : M.triangulation.IsBoundaryEdge (R.side e).val.1 (R.side e).val.2 := hB e he
+  refine hr.trans ?_
+  filter_upwards [hs] with x hx
+  have hD : x ∈ M.essentialSides B := mem_iUnion₂.mpr ⟨e, he, hx⟩
+  simp only [sideFlux, M.triangulation.boundaryFluxResidual_boundary _ (gN j) hb]
+  have hxN : x ∉ ΓN[M.essentialSides B] := fun h => h.2 hD
+  exact indicator_of_notMem hxN _
+
 end
 end ElmanSilvesterWathen.Chapter08

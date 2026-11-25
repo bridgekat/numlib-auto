@@ -1,0 +1,27 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "rectangleCenterWeightedMean"
+
+[[node]]
+id = "rectangleCenterWeightedProjection"
+deps = ["rectangleCenterWeightedMean"]
+
+[[node]]
+id = "rectangleCenterWeightedProjection_ae_eq"
+deps = ["rectangleCenterWeightedProjection"]
+
+[[node]]
+id = "rectangle_volumeResidual_le_of_center_test"
+deps = ["rectangleCenterWeightedProjection_ae_eq"]
+
+[[node]]
+id = "navierStokesRectangle_volumeResidual_le_correction"
+source = 'elman2014finite, Eq. (8.65), volume moment'
+deps = ["rectangle_volumeResidual_le_of_center_test", "navierStokesRectangleLocalPoissonCorrection_spec"]
+
+[[node]]
+id = "navierStokesRectangle_sideMoment_le_correction"
+source = 'elman2014finite, Eq. (8.65), side moments'
+deps = ["navierStokesRectangleLocalPoissonCorrection_spec",
+  "ElmanSilvesterWathen.Chapter01.poissonRectangleBubble_sideMoment_eq_zero"]

@@ -21,7 +21,8 @@ local notation "V" => FlowSpace 2
 local notation "H[" Ω "]" => SobolevEuclidean 2 1 2 Ω
 local notation "μ[" Ω "]" => volume.restrict (Ω : Set V)
 
-private theorem poissonRectangleBubbleRep_of_single (T : PoissonRectangle)
+/-- The coordinate unit vector represents the corresponding center or side bubble. -/
+theorem poissonRectangleBubbleRep_of_single (T : PoissonRectangle)
     (A : Finset (Fin 4)) (a : Option ↥A) :
     poissonRectangleBubbleRep T A ((poissonRectangleBubbleCoordinates T A) (Pi.single a 1)) =
       poissonRectangleBubble T (a.map Subtype.val) := by
@@ -42,7 +43,8 @@ variable {Ω : Opens V} {I : Type*} (M : PoissonRectangleQ1Mesh Ω I)
 
 local notation "ΓN" => frontier (Ω : Set V) \ M.essentialSides D
 
-private theorem poissonRectangleBubble_sideMoment_eq_zero (T : PoissonRectangle)
+/-- A bubble whose index differs from the side midpoint has zero moment on that side. -/
+theorem poissonRectangleBubble_sideMoment_eq_zero (T : PoissonRectangle)
     (r : V → ℝ) (a : Option (Fin 4)) (b : Fin 4) (h : a ≠ some b) :
     (∫ x, r x * poissonRectangleBubble T a x ∂edgeMeasure
       (T.vertex (PoissonRectangle.edgeStart b)) (T.vertex (PoissonRectangle.edgeEnd b))) = 0 := by
