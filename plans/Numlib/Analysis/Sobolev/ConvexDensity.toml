@@ -1,5 +1,3 @@
-desc = "Approximate weak Sobolev functions on bounded convex domains by restrictions of ambient smooth functions."
-
 [[node]]
 id = 'SobolevEuclidean.exists_seq_contDiff_hasCompactSupport_tendsto_of_convex'
 source = "elman2014finite, Remark 1.20, density in a strictly convex physical cell"

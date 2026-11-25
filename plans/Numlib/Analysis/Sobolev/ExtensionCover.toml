@@ -1,5 +1,3 @@
-desc = "Construct bounded Sobolev extensions by partition of unity on finite covers."
-
 [[node]]
 id = 'SobolevMultiIndex.mulConstOffCompactL'
 

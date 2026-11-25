@@ -27,10 +27,12 @@ local notation "V" => FlowSpace 2
 def quadrilateralLongestSide (v : Fin 4 → V) : ℝ :=
   Finset.univ.sup' Finset.univ_nonempty (fun i : Fin 4 => dist (v i) (v (i + 1)))
 
+/-- Each cyclic side is bounded by the longest-side scale. -/
 theorem dist_vertex_succ_le_quadrilateralLongestSide (v : Fin 4 → V) (i : Fin 4) :
     dist (v i) (v (i + 1)) ≤ quadrilateralLongestSide v :=
   Finset.le_sup' (fun j : Fin 4 => dist (v j) (v (j + 1))) (Finset.mem_univ i)
 
+/-- A bound on the longest side bounds every cyclic side, and conversely. -/
 theorem quadrilateralLongestSide_le_iff (v : Fin 4 → V) (h : ℝ) :
     quadrilateralLongestSide v ≤ h ↔ ∀ i, dist (v i) (v (i + 1)) ≤ h := by
   simp [quadrilateralLongestSide, Finset.sup'_le_iff]
@@ -42,6 +44,7 @@ theorem exists_eq_quadrilateralLongestSide (v : Fin 4 → V) :
     (fun j : Fin 4 => dist (v j) (v (j + 1)))
   exact ⟨i, hi⟩
 
+/-- The longest-side scale is nonnegative for any four vertices. -/
 theorem quadrilateralLongestSide_nonneg (v : Fin 4 → V) : 0 ≤ quadrilateralLongestSide v :=
   dist_nonneg.trans (dist_vertex_succ_le_quadrilateralLongestSide v 0)
 
