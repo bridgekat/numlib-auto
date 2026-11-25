@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "poissonRectangleFittedSobolevExtension"
+source = "elman2014finite, Theorem 1.19, analytic extension hypothesis on fitted domains"

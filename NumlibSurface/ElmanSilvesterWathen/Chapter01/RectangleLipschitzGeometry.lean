@@ -30,6 +30,72 @@ local notation "LipGraphs" => (Set.ofPred (fun g : W → ℝ => ∃ K, Lipschitz
 private abbrev closedCells {Ω : Opens V} {I : Type*} (M : PoissonRectangleQ1Mesh Ω I) : Set V :=
   ⋃ i, closure ((M.cells i).cell : Set V)
 
+/-- The possible boundary cones of a non-pinched, face-to-face rectangular mesh. Signs
+point toward the occupied side, or away from the missing quadrant. -/
+inductive RectangleBoundaryCone
+  | halfPlane (axis : Fin 2) (sign : ℝ) (hsign : sign = 1 ∨ sign = -1)
+  | quadrant (sign : Fin 2 → ℝ) (hsign : ∀ i, sign i = 1 ∨ sign i = -1)
+  | reentrant (sign : Fin 2 → ℝ) (hsign : ∀ i, sign i = 1 ∨ sign i = -1)
+
+/-- The defining height for a rectangular boundary cone. Its nonnegative set is the closed
+cone, and its positive set is the open cone. -/
+def RectangleBoundaryCone.height (C : RectangleBoundaryCone) (z x : V) : ℝ :=
+  match C with
+  | .halfPlane i s _ => s * (x i - z i)
+  | .quadrant s _ => min (s 0 * (x 0 - z 0)) (s 1 * (x 1 - z 1))
+  | .reentrant s _ => max (s 0 * (x 0 - z 0)) (s 1 * (x 1 - z 1))
+
+private theorem RectangleBoundaryCone.continuous_height (C : RectangleBoundaryCone) (z : V) :
+    Continuous (C.height z) := by
+  have h (i : Fin 2) (s : ℝ) : Continuous (fun x : V => s * (x i - z i)) :=
+    continuous_const.mul ((EuclideanSpace.proj i).continuous.sub continuous_const)
+  cases C with
+  | halfPlane i s _ => exact h i s
+  | quadrant s _ => exact (h 0 (s 0)).min (h 1 (s 1))
+  | reentrant s _ => exact (h 0 (s 0)).max (h 1 (s 1))
+
+private theorem RectangleBoundaryCone.exists_height_direction (C : RectangleBoundaryCone) (z : V) :
+    ∃ v : V, ∀ (x : V) (t : ℝ), C.height z (x + t • v) = C.height z x - t := by
+  have h (s : Fin 2 → ℝ) (i : Fin 2) (hs : s i = 1 ∨ s i = -1) (x : V) (t : ℝ) :
+      s i * ((x + t • WithLp.toLp 2 (fun j => -s j)) i - z i) =
+        s i * (x i - z i) - t := by
+    simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+    rcases hs with hs | hs <;> rw [hs] <;> ring
+  cases C with
+  | halfPlane i s hs =>
+    exact ⟨WithLp.toLp 2 (fun _ => -s), fun x t => h (fun _ => s) i hs x t⟩
+  | quadrant s hs =>
+    refine ⟨WithLp.toLp 2 (fun j => -s j), fun x t => ?_⟩
+    rw [RectangleBoundaryCone.height, h s 0 (hs 0), h s 1 (hs 1), min_sub_sub_right]
+    rfl
+  | reentrant s hs =>
+    refine ⟨WithLp.toLp 2 (fun j => -s j), fun x t => ?_⟩
+    rw [RectangleBoundaryCone.height, h s 0 (hs 0), h s 1 (hs 1), max_sub_sub_right]
+    rfl
+
+private theorem RectangleBoundaryCone.interior_nonneg_height (C : RectangleBoundaryCone) (z : V) :
+    interior {x | 0 ≤ C.height z x} = {x | 0 < C.height z x} := by
+  have hopen_pos : IsOpen {x | 0 < C.height z x} :=
+    isOpen_lt continuous_const (C.continuous_height z)
+  have hsub : {x | 0 < C.height z x} ⊆ {x | 0 ≤ C.height z x} :=
+    fun _ hx => (show 0 < C.height z _ from hx).le
+  refine Subset.antisymm ?_ (hopen_pos.subset_interior_iff.mpr hsub)
+  intro x hx
+  obtain ⟨v, hv⟩ := C.exists_height_direction z
+  let U := (fun t : ℝ => x + t • v) ⁻¹' interior {w | 0 ≤ C.height z w}
+  have hopen : IsOpen U := isOpen_interior.preimage (continuous_const.add
+    (continuous_id.smul continuous_const))
+  have hzero : (0 : ℝ) ∈ U := by
+    change x + (0 : ℝ) • v ∈ interior {w | 0 ≤ C.height z w}
+    simpa using hx
+  obtain ⟨ε, hε, hU⟩ := Metric.isOpen_iff.mp hopen 0 hzero
+  have hmem : ε / 2 ∈ Metric.ball (0 : ℝ) ε := by
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos (half_pos hε)]
+    exact half_lt_self hε
+  have hnonneg : 0 ≤ C.height z (x + (ε / 2) • v) := interior_subset (hU hmem)
+  rw [hv] at hnonneg
+  exact (half_pos hε).trans_le (sub_nonneg.mp hnonneg)
+
 private def activeFaces (T : PoissonRectangle) (z : V) : Set V :=
   {x | ∀ k : Fin 2, (T.coordLower k = z k → z k ≤ x k) ∧
       (T.coordUpper k = z k → x k ≤ z k)}
@@ -178,11 +244,12 @@ private theorem activeFaces_cover_of_two_incident_nonvertex
   · rw [activeFaces_at_lower _ z x k (hv i) hiL, activeFaces_at_upper _ z x k (hv j) hjH]
     exact le_total _ _
 
-private theorem rectangleBoundaryGraphAt_nonvertex {Ω : Opens V} {I : Type*} [Finite I]
+private theorem rectangleBoundaryConeAt_nonvertex {Ω : Opens V} {I : Type*} [Finite I]
     (M : PoissonRectangleQ1Mesh Ω I)
     (hfit : interior (closedCells M) = (Ω : Set V)) {z : V}
     (hz : z ∈ frontier (Ω : Set V)) (hnv : z ∉ M.vertexSet) :
-    ∃ r > 0, IsBoundaryGraphAt (d := 1) LipGraphs (Ω : Set V) z r := by
+    ∃ r > 0, ∃ C : RectangleBoundaryCone,
+      ∀ x ∈ Metric.ball z r, x ∈ closedCells M ↔ 0 ≤ C.height z x := by
   rw [Ω.isOpen.frontier_eq, mem_sdiff,
     M.toPoissonRectanglePartition.closure_eq_iUnion_closedCells] at hz
   obtain ⟨i, hi⟩ := mem_iUnion.mp hz.1
@@ -208,16 +275,12 @@ private theorem rectangleBoundaryGraphAt_nonvertex {Ω : Opens V} {I : Type*} [F
   have hv (a : Fin 4) : (M.cells i).vertex a ≠ z := fun he => hnv ⟨(i, a), he⟩
   obtain ⟨k, hk | hk⟩ := exists_tight_axis_of_boundary (M.cells i) hi
     (fun h => hz.2 (M.cell_le i h))
-  · refine ⟨r, hr, ?_⟩
-    rw [← hfit]
-    apply rectangleBoundaryGraphAt_of_halfPlane k 1 (Or.inl rfl)
-    intro x hx
-    rw [hshape x hx, activeFaces_at_lower _ z x k hv hk, one_mul, sub_nonneg]
-  · refine ⟨r, hr, ?_⟩
-    rw [← hfit]
-    apply rectangleBoundaryGraphAt_of_halfPlane k (-1) (Or.inr rfl)
-    intro x hx
-    rw [hshape x hx, activeFaces_at_upper _ z x k hv hk, neg_one_mul, neg_nonneg, sub_nonpos]
+  · refine ⟨r, hr, .halfPlane k 1 (Or.inl rfl), fun x hx => ?_⟩
+    rw [hshape x hx, activeFaces_at_lower _ _ _ k hv hk]
+    simp [RectangleBoundaryCone.height, sub_nonneg]
+  · refine ⟨r, hr, .halfPlane k (-1) (Or.inr rfl), fun x hx => ?_⟩
+    rw [hshape x hx, activeFaces_at_upper _ _ _ k hv hk]
+    simp [RectangleBoundaryCone.height]
 
 private def cornerSign (a : Fin 4) (k : Fin 2) : ℝ :=
   if quadrilateralVertexIndex a k = 0 then 1 else -1
@@ -342,11 +405,12 @@ private theorem cornerSector_covers (z x : V) : ∃ a, cornerSector z a x := by
     simpa [cornerSector, cornerSign, Fin.forall_fin_two, quadrilateralVertexIndex,
       sub_nonneg, sub_nonpos] using And.intro hx hy
 
-private theorem rectangleBoundaryGraphAt_vertex {Ω : Opens V} {I : Type*} [Finite I]
+private theorem rectangleBoundaryConeAt_vertex {Ω : Opens V} {I : Type*} [Finite I]
     (M : PoissonRectangleQ1Mesh Ω I) (hfit : interior (closedCells M) = (Ω : Set V))
     (hno : PoissonRectangleNoPinchedVertices M)
     (z : M.Vertex) (hz : z.val ∈ frontier (Ω : Set V)) :
-    ∃ r > 0, IsBoundaryGraphAt (d := 1) LipGraphs (Ω : Set V) z.val r := by
+    ∃ r > 0, ∃ C : RectangleBoundaryCone,
+      ∀ x ∈ Metric.ball z.val r, x ∈ closedCells M ↔ 0 ≤ C.height z.val x := by
   classical
   let s : Finset (Fin 4) := Finset.univ.filter (occupied M z)
   have hs (a : Fin 4) : a ∈ s ↔ occupied M z a := by simp [s]
@@ -360,18 +424,12 @@ private theorem rectangleBoundaryGraphAt_vertex {Ω : Opens V} {I : Type*} [Fini
       x ∈ closedCells M ↔ ∃ a, a ∈ s ∧ cornerSector z.val a x := by
     simpa only [hs] using hlocal x hx
   rcases occupied_corner_cases s hne hconn with ⟨a, ha⟩ | ⟨a, ha⟩ | ⟨a, ha⟩ | hall
-  · refine ⟨r, hr, ?_⟩
-    rw [← hfit]
-    apply rectangleBoundaryGraphAt_of_quadrant (cornerSign a) (cornerSign_cases a)
-    intro x hx
+  · refine ⟨r, hr, .quadrant (cornerSign a) (cornerSign_cases a), fun x hx => ?_⟩
     rw [hshape x hx]
-    simp [ha, cornerSector, Fin.forall_fin_two]
+    simp [ha, cornerSector, Fin.forall_fin_two, RectangleBoundaryCone.height]
   · obtain ⟨k, sign, hsign, hhalf⟩ := cornerSector_adjacent z.val a
-    refine ⟨r, hr, ?_⟩
-    rw [← hfit]
-    apply rectangleBoundaryGraphAt_of_halfPlane k sign hsign
-    intro x hx
-    rw [hshape x hx, ← hhalf x]
+    refine ⟨r, hr, .halfPlane k sign hsign, fun x hx => ?_⟩
+    rw [hshape x hx, RectangleBoundaryCone.height, ← hhalf x]
     simp only [ha]
     constructor
     · rintro ⟨b, rfl | rfl, h⟩
@@ -382,12 +440,9 @@ private theorem rectangleBoundaryGraphAt_vertex {Ω : Opens V} {I : Type*} [Fini
       · exact ⟨a + 1, Or.inr rfl, h⟩
   · have hsign (k : Fin 2) : -cornerSign a k = 1 ∨ -cornerSign a k = -1 := by
       rcases cornerSign_cases a k with h | h <;> simp [h]
-    refine ⟨r, hr, ?_⟩
-    rw [← hfit]
-    apply rectangleBoundaryGraphAt_of_three_quadrants (fun k => -cornerSign a k) hsign
-    intro x hx
+    refine ⟨r, hr, .reentrant (fun k => -cornerSign a k) hsign, fun x hx => ?_⟩
     rw [hshape x hx]
-    simp only [ha, cornerSector_three]
+    simp only [ha, cornerSector_three, RectangleBoundaryCone.height, le_max_iff]
   · have hball : Metric.ball z.val r ⊆ closedCells M := by
       intro x hx
       obtain ⟨a, ha⟩ := cornerSector_covers z.val x
@@ -396,6 +451,36 @@ private theorem rectangleBoundaryGraphAt_vertex {Ω : Opens V} {I : Type*} [Fini
       mem_interior.mpr ⟨Metric.ball z.val r, hball, Metric.isOpen_ball, Metric.mem_ball_self hr⟩
     rw [Ω.isOpen.frontier_eq, mem_sdiff] at hz
     exact (hz.2 (hfit ▸ hzIn)).elim
+
+private theorem exists_closed_boundary_cone
+    {Ω : Opens V} {I : Type*} [Finite I] (M : PoissonRectangleQ1Mesh Ω I)
+    (hfit : interior (closedCells M) = (Ω : Set V))
+    (hno : PoissonRectangleNoPinchedVertices M) {z : V} (hz : z ∈ frontier (Ω : Set V)) :
+    ∃ r > 0, ∃ C : RectangleBoundaryCone,
+      ∀ x ∈ Metric.ball z r, x ∈ closedCells M ↔ 0 ≤ C.height z x := by
+  by_cases hv : z ∈ M.vertexSet
+  · exact rectangleBoundaryConeAt_vertex M hfit hno ⟨z, hv⟩ hz
+  · exact rectangleBoundaryConeAt_nonvertex M hfit hz hv
+
+/-- In a neighborhood of each boundary point, the fitted open domain agrees with the open
+coordinate cone determined by its incident rectangles. -/
+theorem poissonRectangle_exists_boundary_cone
+    {Ω : Opens V} {I : Type*} [Finite I] (M : PoissonRectangleQ1Mesh Ω I)
+    (hfit : interior (⋃ i, closure ((M.cells i).cell : Set V)) = (Ω : Set V))
+    (hno : PoissonRectangleNoPinchedVertices M) {z : V} (hz : z ∈ frontier (Ω : Set V)) :
+    ∃ r > 0, ∃ C : RectangleBoundaryCone,
+      ∀ x ∈ Metric.ball z r, x ∈ Ω ↔ 0 < C.height z x := by
+  obtain ⟨r, hr, C, hC⟩ := exists_closed_boundary_cone M hfit hno hz
+  have heq : closedCells M ∩ Metric.ball z r = {x | 0 ≤ C.height z x} ∩ Metric.ball z r := by
+    ext x
+    exact and_congr_left fun hb => hC x hb
+  have hi := congrArg interior heq
+  rw [interior_inter, interior_inter, Metric.isOpen_ball.interior_eq,
+    C.interior_nonneg_height, hfit] at hi
+  refine ⟨r, hr, C, fun x hx => ?_⟩
+  have h := Set.ext_iff.mp hi x
+  change x ∈ (Ω : Set V) ↔ 0 < C.height z x
+  simpa only [mem_inter_iff, mem_ofPred_eq, hx, and_true] using h
 
 /-- A finite face-to-face rectangular mesh fitted to the interior of its
 closed-cell union has a Lipschitz domain if the occupied corner slots
@@ -406,10 +491,17 @@ theorem poissonRectangle_isLipschitzDomain_of_noPinchedVertices
     (hno : PoissonRectangleNoPinchedVertices M) :
     IsLipschitzDomain (d := 1) (Ω : Set V) := by
   refine ⟨Ω.isOpen, fun z hz => ?_⟩
-  by_cases hv : z ∈ M.vertexSet
-  · exact rectangleBoundaryGraphAt_vertex M hfit hno ⟨z, hv⟩ hz
-  · exact rectangleBoundaryGraphAt_nonvertex M hfit hz hv
-
+  obtain ⟨r, hr, C, hC⟩ := exists_closed_boundary_cone M hfit hno hz
+  refine ⟨r, hr, ?_⟩
+  rw [← hfit]
+  cases C with
+  | halfPlane i s hs => exact rectangleBoundaryGraphAt_of_halfPlane i s hs hC
+  | quadrant s hs =>
+    apply rectangleBoundaryGraphAt_of_quadrant s hs
+    simpa [RectangleBoundaryCone.height] using hC
+  | reentrant s hs =>
+    apply rectangleBoundaryGraphAt_of_three_quadrants s hs
+    simpa [RectangleBoundaryCone.height] using hC
 
 /-- The open cell of a physical rectangle is a Lipschitz domain. -/
 theorem PoissonRectangle.isLipschitzDomain_cell (T : PoissonRectangle) :

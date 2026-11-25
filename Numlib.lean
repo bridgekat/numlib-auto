@@ -364,6 +364,7 @@ import Numlib.Analysis.Sobolev.ExtensionContact
 import Numlib.Analysis.Sobolev.Extension
 import Numlib.Analysis.Sobolev.ExtensionHigher
 import Numlib.Analysis.Sobolev.ExtensionCover
+import Numlib.Analysis.Sobolev.RectangularExtensionHigher
 import Numlib.Analysis.Sobolev.FourierCharacterization
 import Numlib.Analysis.Sobolev.Friedrichs
 import Numlib.Analysis.Sobolev.HolderEmbedding

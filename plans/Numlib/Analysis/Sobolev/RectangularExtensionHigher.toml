@@ -1,0 +1,22 @@
+namespace = "SobolevEuclidean"
+
+[[node]]
+id = 'reentrantUnitBox'
+
+[[node]]
+id = 'mem_reentrantUnitBox'
+
+[[node]]
+id = 'exists_reentrantUnitBoxExtensionH2'
+
+[[node]]
+id = 'isSobolevExtensionDomainOfOrder_axisBoxH2'
+
+[[node]]
+id = 'isSobolevExtensionDomainOfOrder_reentrantUnitBox'
+
+[[node]]
+id = 'isSobolevExtensionDomainOfOrder_affinePreimageH2'
+
+[[node]]
+id = 'isSobolevExtensionDomainOfOrder_reentrantAxisBoxH2'

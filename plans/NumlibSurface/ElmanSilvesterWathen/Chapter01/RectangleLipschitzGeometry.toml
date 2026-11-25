@@ -1,6 +1,15 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
 
 [[node]]
+id = "RectangleBoundaryCone"
+
+[[node]]
+id = "RectangleBoundaryCone.height"
+
+[[node]]
+id = "poissonRectangle_exists_boundary_cone"
+
+[[node]]
 id = "poissonRectangle_isLipschitzDomain_of_noPinchedVertices"
 
 [[node]]

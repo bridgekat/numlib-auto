@@ -92,6 +92,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleEfficiencyCou
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleH2Continuity
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBoundaryWedges
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleLipschitzGeometry
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleFittedSobolevExtension
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PressureVertexPatch
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingH1
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectanglePatchCorrections
@@ -516,7 +517,7 @@ GMRES bound for exact invertible block preconditioning.
 | §1.3 Galerkin finite elements | `Chapter01.Section03`, `Chapter01.QuadrilateralMeshGeometry`, `Chapter01.QuadrilateralNodalAssembly` | Assembly, simplex and tensor elements, fitted triangle traces, and conforming mapped quadrilaterals |
 | §1.4 Implementation | `Chapter01.Section04`, `Chapter01.QuadrilateralMappedShapes`, `Chapter01.NodalPoissonAssembly` | Element maps, weak mapped stiffness, assembly, and quadrature |
 | §1.5 Error theory | `Chapter01.Section05`, `Chapter01.RectangularTensorAssembly`, `Chapter01.RectangleH2Continuity`, `Chapter01.PoissonRectangleRefinement`, `Chapter01.PoissonRectangleExtension`, `Chapter01.TriangularPolynomialError`, `Chapter01.ParallelogramError`, `Chapter01.ParallelogramShape`, `Chapter01.MixedParallelogramError`, `Chapter01.BilinearGalerkinError`, `Chapter01.EstimatorDefinitions`, `Chapter01.ResidualLocalization`, `Chapter01.RectangleSideTraceBounds`, `Chapter01.RectangularPatchError`, `Chapter01.RectangularBubbleEstimator`, `Chapter01.RectangleResidualReliability`, `Chapter01.RectangleBubbleRecovery`, `Chapter01.RectangularClement`, `Chapter01.RectangleClementReliability`, `Chapter01.RectangularMixedClement`, `Chapter01.RectangleBubbleReliability` | Galerkin error, higher-order conforming approximation, localized residuals, and fitted rectangular bubble solves |
-| §1.5 Fitted rectangular domains | `Chapter01.RectangleLipschitzGeometry` | Local Lipschitz charts across edges and corners |
+| §1.5 Fitted rectangular domains | `Chapter01.RectangleLipschitzGeometry`, `Chapter01.RectangleFittedSobolevExtension` | Local Lipschitz charts and bounded $H^2$ extension |
 | Remark 1.20 | `Chapter01.BilinearGeometricScaling`, `Chapter01.BilinearLocalDensity` | Physical chart bounds and local weak $H^2$ approximation |
 | §1.5.1 Corner rate | `Chapter01.CornerGalerkinRate`, `Chapter01.CornerDirichletRate`, `Chapter01.CornerFractionalRegularity` | Full Dirichlet triangular and rectangular convergence and fractional regularity on the L-shaped domain |
 | §1.6 Matrix properties | `Chapter01.Section06`, `Chapter01.PlanarStiffness`, `Chapter01.PlanarPolynomialMass`, `Chapter01.PlanarPolynomialStiffness`, `Chapter01.MappedQuadrilateralStiffness` | Mass, stiffness, and diagonal scaling |
