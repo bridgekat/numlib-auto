@@ -137,7 +137,7 @@ source = 'elman2014finite, §3.3.2, (3.90)–(3.93)'
 [[node]]
 id = 'triangularStokesPairs'
 kind = 'theorem'
-desc = 'For the rectangular two-triangle macroelement P₂–P₁ compute the displayed edge midpoint Bᵀ rows with prefactors h_y/6,h_x/6, and show the local checkerboard and constant kernel. Describe larger stable P₂–P₁ patches, P₂–P₀ stability, MINI enrichment with a cubic λ₁λ₂λ₃ bubble per element, and interior-edge jump stabilization for P₁–P₀.'
+desc = 'The physical edge midpoint rows in (3.97)–(3.99), the arbitrary adjacent triangle kernel, and both three-cell configurations of Figure 3.17 are proved. Assemble the stable patch argument and a uniform estimate on general triangular P₂–P₁ grids. Formalize P₂–P₀ and cubic-bubble enrichments, the continuous-linear plus discontinuous-constant pressure pair, and fitted interior-edge jump stabilization for P₁–P₀.'
 source = 'elman2014finite, §3.3.3, (3.97)–(3.99)'
 deps = ["macroelementStability"]
 

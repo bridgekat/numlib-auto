@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesTriangularPairP2P1PressureRows'
+source = 'elman2014finite, §3.3.3, physical two-triangle pressure transpose'
+
+[[node]]
+id = 'stokesTriangularPairP2P1PressureRows_kernel'
+source = 'elman2014finite, §3.3.3, arbitrary geometry after (3.99)'
+
+[[node]]
+id = 'stokesTriangularTripleP2P1_kernel_alongAC'
+source = 'elman2014finite, Figure 3.17, first three-triangle patch'
+
+[[node]]
+id = 'stokesTriangularTripleP2P1_kernel_alongAB'
+source = 'elman2014finite, Figure 3.17, second three-triangle patch'

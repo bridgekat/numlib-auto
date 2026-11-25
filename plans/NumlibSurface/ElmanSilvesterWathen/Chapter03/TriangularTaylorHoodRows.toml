@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesTriangleBarycentric'
+source = 'elman2014finite, §3.3.3, physical P₁ triangle shape'
+
+[[node]]
+id = 'stokesTriangleReferenceCoordinate'
+source = 'elman2014finite, §3.3.3, inverse affine triangle coordinates'
+
+[[node]]
+id = 'stokesTriangleEdgeMidpointShape'
+source = 'elman2014finite, §3.3.3, quadratic common-side midpoint shape'
+
+[[node]]
+id = 'stokesTriangleP2P1EdgeCellRow'
+source = 'elman2014finite, Eqs. (3.97)–(3.98), one physical cell contribution'
+
+[[node]]
+id = 'stokesTriangleP2P1EdgeCellRow_eq'
+source = 'elman2014finite, Eqs. (3.97)–(3.98), physical triangle mass evaluation'
+
+[[node]]
+id = 'stokesRectangleTriangularP2P1PressureRows'
+source = 'elman2014finite, Figure 3.16, assembled physical two-triangle patch'
+
+[[node]]
+id = 'stokesRectangleTriangularP2P1PressureRows_eq'
+source = 'elman2014finite, Eq. (3.99)'
+
+[[node]]
+id = 'stokesRectangleTriangularP2P1PressureRows_kernel'
+source = 'elman2014finite, §3.3.3, checkerboard and constant pressure modes after (3.99)'
