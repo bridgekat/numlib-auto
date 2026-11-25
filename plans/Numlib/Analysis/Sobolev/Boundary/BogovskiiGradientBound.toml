@@ -3,3 +3,9 @@ id = "EuclideanSpace.bogovskiiPlanarRadial_apply_eq_sub_averages"
 
 [[node]]
 id = "EuclideanSpace.exists_bogovskiiPlanarRadial_fderiv_apply_eLpNorm_le"
+
+[[node]]
+id = "EuclideanSpace.bogovskiiRadial_apply_eq_sub_averages"
+
+[[node]]
+id = "EuclideanSpace.exists_bogovskiiRadial_fderiv_apply_eLpNorm_le"

@@ -577,6 +577,9 @@ Componentwise Green identities give the weak equations
 for Sobolev-strong data and closure-regular classical fields. The weak saddle formulation
 gives uniqueness under coercivity and the inf–sup condition. On bounded Lipschitz domains
 the full Dirichlet trace kernel is the componentwise homogeneous Sobolev space.
+In every Euclidean dimension at least two, a bounded connected Lipschitz domain has
+a bounded divergence right inverse on mean-zero $L^2$ and satisfies the quotient-pressure
+inf–sup bound.
 The mixed Galerkin analysis
 gives the saddle matrix, identifies the discrete pressure kernel, proves the essential flux
 condition, and gives the rectangular four-cell divergence, mass, stiffness, and jump

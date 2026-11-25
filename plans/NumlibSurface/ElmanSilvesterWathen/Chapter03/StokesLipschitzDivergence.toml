@@ -6,4 +6,12 @@ id = "ElmanSilvesterWathen.Chapter03.exists_stokesDivergenceRightInverse_lipschi
 
 [[node]]
 id = "ElmanSilvesterWathen.Chapter03.continuousStokesInfSup_lipschitzDomain"
-source = "elman2014finite, Eq. (3.28), bounded connected planar Lipschitz domains"
+source = "elman2014finite, Eq. (3.28), bounded connected Lipschitz domains in dimensions at least two"
+
+[[node]]
+id = "ElmanSilvesterWathen.Chapter03.stokesFullDirichlet_pressureAnnihilator_iff_of_lipschitzDomain"
+source = "elman2014finite, Eq. (3.27), physical full Dirichlet boundary"
+
+[[node]]
+id = "ElmanSilvesterWathen.Chapter03.continuousStokesInfSup_quotient_lipschitzDomain"
+source = "elman2014finite, Eq. (3.28), norm of the pressure modulo constants"

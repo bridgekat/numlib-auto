@@ -1,2 +1,5 @@
 [[node]]
 id = "EuclideanSpace.exists_bogovskiiPlanar_fderiv_apply_eLpNorm_le"
+
+[[node]]
+id = "EuclideanSpace.exists_bogovskii_fderiv_apply_eLpNorm_le"

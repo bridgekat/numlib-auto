@@ -14,7 +14,9 @@ noncomputable section
 
 namespace ElmanSilvesterWathen.Chapter03
 
-local notation "V" => FlowSpace 2
+variable {d : ℕ}
+
+local notation "V" => FlowSpace (d + 2)
 local notation "μ[" Ω "]" => Measure.restrict (volume : Measure V) (Ω : Set V)
 
 /-- A compactly supported C¹ field gives a homogeneous velocity whose weak
@@ -22,19 +24,19 @@ coordinate derivatives agree with those of the field. -/
 theorem exists_stokesZeroBoundaryVelocity_hasClassicalPartials {Ω : Opens V} {F : V → V}
     (hF : ContDiff ℝ 1 F) (hFc : HasCompactSupport F) (hFs : tsupport F ⊆ Ω) :
     ∃ v : stokesZeroBoundaryVelocity Ω,
-      ∀ i j : Fin 2,
+      ∀ i j : Fin (d + 2),
         (⇑(weakDeriv ((v : StokesVelocity Ω) j) (MultiIndexLE.single i)) : V → ℝ) =ᵐ[μ[Ω]]
           fun x ↦ fderiv ℝ F x (EuclideanSpace.single i 1) j := by
-  have hreg (j : Fin 2) : ContDiff ℝ 1 (fun x ↦ F x j) :=
+  have hreg (j : Fin (d + 2)) : ContDiff ℝ 1 (fun x ↦ F x j) :=
     (EuclideanSpace.proj (𝕜 := ℝ) j).contDiff.comp hF
-  have hsupp (j : Fin 2) : Function.support (fun x ↦ F x j) ⊆ Function.support F := by
+  have hsupp (j : Fin (d + 2)) : Function.support (fun x ↦ F x j) ⊆ Function.support F := by
     intro x hx
     by_contra hn
     apply hx
     change F x j = 0
     rw [show F x = 0 from not_not.mp hn]
     rfl
-  have hex (j : Fin 2) := SobolevEuclidean.mem_zero_of_contDiff_hasCompactSupport
+  have hex (j : Fin (d + 2)) := SobolevEuclidean.mem_zero_of_contDiff_hasCompactSupport
     (Ω := Ω) (p := 2) ENNReal.ofNat_ne_top (hreg j) (hFc.mono (hsupp j))
     ((closure_mono (hsupp j)).trans hFs)
   choose u hzero hu using hex
@@ -49,6 +51,8 @@ theorem exists_stokesZeroBoundaryVelocity_hasClassicalPartials {Ω : Opens V} {F
       ContinuousLinearMap.fderiv]
     rfl
 
+set_option maxHeartbeats 1400000 in
+-- The estimate sums coordinate bounds in the physical Sobolev norm.
 /-- The Bogovskiĭ formula gives exact divergence and a full H¹ norm bound
 on compactly supported C¹ pressures in a bounded domain star-shaped with
 respect to a ball. The constant is fixed before choosing the pressure. -/
@@ -62,12 +66,12 @@ theorem exists_uniform_stokesDivergenceLift_of_compactSupport {Ω : Opens V}
       ∃ v : stokesZeroBoundaryVelocity Ω, stokesDivergence Ω v = q ∧ ‖v‖ ≤ L * ‖q‖ := by
   obtain ⟨η, hη, hηc, hηs, hηint⟩ := EuclideanSpace.exists_normalized_bump_ball (c := c) hr
   have hη₁ : ContDiff ℝ 1 η := hη.of_le (by simp)
-  have bounds (i j : Fin 2) := EuclideanSpace.exists_bogovskiiPlanar_fderiv_apply_eLpNorm_le
+  have bounds (i j : Fin (d + 2)) := EuclideanSpace.exists_bogovskii_fderiv_apply_eLpNorm_le
     hη hηc Ω.isOpen.measurableSet hR (hΩ.trans Metric.ball_subset_closedBall)
     (EuclideanSpace.single i 1) j
   choose C hC hbound using bounds
   obtain ⟨α, hα, hcoer⟩ := exists_stokesZeroBoundaryVelocity_coercivity hR hΩ
-  let K := ∑ j : Fin 2, ∑ i : Fin 2, C i j ^ 2
+  let K := ∑ j : Fin (d + 2), ∑ i : Fin (d + 2), C i j ^ 2
   have hK : 0 ≤ K := Finset.sum_nonneg fun _ _ ↦ Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
   refine ⟨√(K / α) + 1, by positivity, fun q {f} hf hfc hfs hq ↦ ?_⟩
   have hmean : ∫ x, f x = 0 := by
@@ -75,9 +79,9 @@ theorem exists_uniform_stokesDivergenceLift_of_compactSupport {Ω : Opens V}
       (fun x hx ↦ image_eq_zero_of_notMem_tsupport (fun hx' ↦ hx (hfs hx'))),
       ← integral_congr_ae hq]
     exact (mem_stokesMeanZeroPressure Ω q).mp q.property
-  let F := EuclideanSpace.bogovskiiPlanar η f
-  have hF := EuclideanSpace.contDiff_bogovskiiPlanar hη₁ hf hηc hfc
-  obtain ⟨hFc, hFs⟩ := EuclideanSpace.bogovskiiPlanar_hasCompactSupport_on_segments hηc hfc
+  let F := EuclideanSpace.bogovskii η f
+  have hF := EuclideanSpace.contDiff_bogovskii hη₁ hf hηc hfc
+  obtain ⟨hFc, hFs⟩ := EuclideanSpace.bogovskii_hasCompactSupport_on_segments hηc hfc
     (fun y hy z hz ↦ (hstar y (hηs hy)).segment_subset (hfs hz))
   obtain ⟨v, hv⟩ := exists_stokesZeroBoundaryVelocity_hasClassicalPartials hF hFc hFs
   refine ⟨v, ?_, ?_⟩
@@ -89,9 +93,9 @@ theorem exists_uniform_stokesDivergenceLift_of_compactSupport {Ω : Opens V}
     calc
       _ = EuclideanSpace.div F x := Finset.sum_congr rfl fun i _ ↦ hx i
       _ = f x := by
-        rw [EuclideanSpace.div_bogovskiiPlanar hη₁ hf hηc hfc, hηint, hmean,
+        rw [EuclideanSpace.div_bogovskii hη₁ hf hηc hfc, hηint, hmean,
           mul_one, mul_zero, sub_zero]
-  · have hj (i j : Fin 2) :
+  · have hj (i j : Fin (d + 2)) :
         ‖weakDeriv ((v : StokesVelocity Ω) j) (MultiIndexLE.single i)‖ ≤ C i j * ‖q‖ := by
       apply (ENNReal.ofReal_le_ofReal_iff (mul_nonneg (hC i j) (norm_nonneg _))).mp
       rw [ofReal_norm, Lp.enorm_def, eLpNorm_congr_ae (hv i j), ENNReal.ofReal_mul (hC i j)]
@@ -101,8 +105,8 @@ theorem exists_uniform_stokesDivergenceLift_of_compactSupport {Ω : Opens V}
     have hen : stokesVelocityForm Ω v v ≤ K * ‖q‖ ^ 2 := by
       rw [stokesVelocityForm_apply]
       simp only [Elliptic.dirichletForm_self_eq_gradNorm_sq, Elliptic.gradNorm_eq_sqrt]
-      have he (j : Fin 2) : 0 ≤
-          ∑ i : Fin 2, ‖weakDeriv ((v : StokesVelocity Ω) j) (MultiIndexLE.single i)‖ ^ 2 :=
+      have he (j : Fin (d + 2)) : 0 ≤
+          ∑ i : Fin (d + 2), ‖weakDeriv ((v : StokesVelocity Ω) j) (MultiIndexLE.single i)‖ ^ 2 :=
         Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
       simp only [Real.sq_sqrt (he _)]
       unfold K

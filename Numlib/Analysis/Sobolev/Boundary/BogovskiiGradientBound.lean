@@ -6,7 +6,7 @@ import Numlib.Analysis.Sobolev.Boundary.BogovskiiSmooth
 import Numlib.Analysis.Sobolev.Boundary.BogovskiiRadialL2
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 
-/-! # Uniform derivative bounds for the planar Bogovskiĭ lift -/
+/-! # Uniform derivative bounds for the Bogovskiĭ lift -/
 
 open MeasureTheory Set Function
 open scoped ContDiff ENNReal
@@ -15,7 +15,9 @@ noncomputable section
 
 namespace EuclideanSpace
 
-local notation "V" => EuclideanSpace ℝ (Fin 2)
+variable {d : ℕ}
+
+local notation "V" => EuclideanSpace ℝ (Fin (d + 2))
 local notation "I" => Set.Icc (1 : ℝ) 2
 private abbrev radialMeasure : Measure (ℝ × V) := (volume : Measure ℝ).prod (volume : Measure V)
 
@@ -40,19 +42,19 @@ private theorem exists_bogovskiiRadialAverage_real_fderiv_eLpNorm_le {g : V → 
   let fc (x : V) := (f x : ℂ)
   have hfc' : ContDiff ℝ 1 fc := Complex.ofRealCLM.contDiff.comp hf
   let A := bogovskiiRadialAverage f g
-  let d (x : V) := fderiv ℝ A x a
+  let derivative (x : V) := fderiv ℝ A x a
   have hA : ContDiff ℝ 1 A := contDiff_bogovskiiRadialAverage hf hg.continuous hgc
-  have hd : Continuous d := ((contDiff_one_iff_fderiv.1 hA).2.clm_apply continuous_const)
+  have hd : Continuous derivative := ((contDiff_one_iff_fderiv.1 hA).2.clm_apply continuous_const)
   have hcomp :
       bogovskiiRadialAverage fc gc = Complex.ofRealCLM ∘ A :=
     funext (bogovskiiRadialAverage_ofReal f g)
   have he (x : V) :
-      fderiv ℝ (bogovskiiRadialAverage fc gc) x a = (d x : ℂ) := by
+      fderiv ℝ (bogovskiiRadialAverage fc gc) x a = (derivative x : ℂ) := by
     rw [hcomp, ((Complex.ofRealCLM.hasFDerivAt).comp x
       (hA.differentiable one_ne_zero x).hasFDerivAt).fderiv]
     rfl
   have h := hb hfc' (hasCompactSupport_ofReal hfc)
-  have h' : (∫⁻ x, ‖d x‖ₑ ^ (2 : ℕ)) ≤ ENNReal.ofReal B * ∫⁻ x, ‖f x‖ₑ ^ (2 : ℕ) := by
+  have h' : (∫⁻ x, ‖derivative x‖ₑ ^ (2 : ℕ)) ≤ ENNReal.ofReal B * ∫⁻ x, ‖f x‖ₑ ^ (2 : ℕ) := by
     simpa only [he, fc, lintegral_enorm_ofReal_sq] using h
   rw [← eLpNorm_two_sq_eq_lintegral hd.aestronglyMeasurable,
     ← eLpNorm_two_sq_eq_lintegral hf.continuous.aestronglyMeasurable,
@@ -60,34 +62,34 @@ private theorem exists_bogovskiiRadialAverage_real_fderiv_eLpNorm_le {g : V → 
   exact (ENNReal.rpow_le_rpow_iff (by norm_num : (0 : ℝ) < 2)).1
     (by simpa only [ENNReal.rpow_two] using h')
 
-private theorem tsupport_coord_mul_subset (j : Fin 2) (f : V → ℝ) :
+private theorem tsupport_coord_mul_subset (j : Fin (d + 2)) (f : V → ℝ) :
     tsupport (fun x ↦ x j * f x) ⊆ tsupport f := by
   apply closure_mono
   intro x hx
   by_contra hn
   exact hx (by change x j * f x = 0; rw [show f x = 0 from not_not.mp hn, mul_zero])
 
-private theorem hasCompactSupport_coord_mul (j : Fin 2) {f : V → ℝ}
+private theorem hasCompactSupport_coord_mul (j : Fin (d + 2)) {f : V → ℝ}
     (hf : HasCompactSupport f) : HasCompactSupport (fun x ↦ x j * f x) :=
   hf.of_isClosed_subset (isClosed_tsupport _) (tsupport_coord_mul_subset j f)
 
-private theorem contDiff_coord_mul {k : WithTop ℕ∞} (j : Fin 2) {f : V → ℝ}
+private theorem contDiff_coord_mul {k : WithTop ℕ∞} (j : Fin (d + 2)) {f : V → ℝ}
     (hf : ContDiff ℝ k f) : ContDiff ℝ k (fun x ↦ x j * f x) :=
   (EuclideanSpace.proj (𝕜 := ℝ) j).contDiff.mul hf
 
 /-- A component of the datum-differentiated radial half is the difference of
 two scalar averages. Its coordinate factor is the physical displacement
 between the dilated input and the center. -/
-theorem bogovskiiPlanarRadial_apply_eq_sub_averages {f g : V → ℝ}
-    (hf : Continuous f) (hg : Continuous g) (hgc : HasCompactSupport g) (j : Fin 2) (x : V) :
-    bogovskiiPlanarRadial f g x j =
+theorem bogovskiiRadial_apply_eq_sub_averages {f g : V → ℝ}
+    (hf : Continuous f) (hg : Continuous g) (hgc : HasCompactSupport g) (j : Fin (d + 2)) (x : V) :
+    bogovskiiRadial f g x j =
       bogovskiiRadialAverage (fun z ↦ z j * f z) g x -
         bogovskiiRadialAverage f (fun y ↦ y j * g y) x := by
   let S := I ×ˢ tsupport g
   let z (p : ℝ × V) : V := p.2 + p.1 • (x - p.2)
-  let K (p : ℝ × V) : V := (g p.2 * p.1 * f (z p)) • (x - p.2)
-  let A (p : ℝ × V) : ℝ := g p.2 * (z p j * f (z p))
-  let B (p : ℝ × V) : ℝ := (p.2 j * g p.2) * f (z p)
+  let K (p : ℝ × V) : V := (g p.2 * p.1 ^ (d + 1) * f (z p)) • (x - p.2)
+  let A (p : ℝ × V) : ℝ := p.1 ^ d * (g p.2 * (z p j * f (z p)))
+  let B (p : ℝ × V) : ℝ := p.1 ^ d * ((p.2 j * g p.2) * f (z p))
   have hS : MeasurableSet S := measurableSet_Icc.prod (isClosed_tsupport _).measurableSet
   have hSc : IsCompact S := isCompact_Icc.prod hgc
   have hK : Continuous K := by unfold K z; fun_prop
@@ -104,20 +106,20 @@ theorem bogovskiiPlanarRadial_apply_eq_sub_averages {f g : V → ℝ}
       (prod_mono_right (tsupport_coord_mul_subset j g)) ?_
     intro p hp
     have h : p.2 ∉ tsupport (fun y ↦ y j * g y) := fun hy ↦ hp.2 ⟨hp.1.1, hy⟩
-    change (p.2 j * g p.2) * f (z p) = 0
-    rw [image_eq_zero_of_notMem_tsupport h, zero_mul]
+    change p.1 ^ d * ((p.2 j * g p.2) * f (z p)) = 0
+    rw [image_eq_zero_of_notMem_tsupport h, zero_mul, mul_zero]
   rw [← hB', ← integral_sub (hA.continuousOn.integrableOn_compact hSc)
     (hB.continuousOn.integrableOn_compact hSc)]
   apply setIntegral_congr_fun hS
   intro p _
-  change (g p.2 * p.1 * f (z p)) * (x j - p.2 j) = _
+  change (g p.2 * p.1 ^ (d + 1) * f (z p)) * (x j - p.2 j) = _
   have he : z p j = p.2 j + p.1 * (x j - p.2 j) := rfl
   dsimp only [A, B]
-  rw [he]
+  rw [he, pow_succ]
   ring
 
 private theorem coord_mul_eLpNorm_le {f : V → ℝ} (hf : Continuous f) {R : ℝ}
-    (hR : 0 ≤ R) (hfs : tsupport f ⊆ Metric.closedBall 0 R) (j : Fin 2) :
+    (hR : 0 ≤ R) (hfs : tsupport f ⊆ Metric.closedBall 0 R) (j : Fin (d + 2)) :
     eLpNorm (fun x ↦ x j * f x) 2 volume ≤ ENNReal.ofReal R * eLpNorm f 2 volume := by
   rw [show ENNReal.ofReal R = ‖R‖ₑ from by rw [← ofReal_norm, Real.norm_of_nonneg hR],
     ← eLpNorm_const_smul]
@@ -134,12 +136,12 @@ private theorem coord_mul_eLpNorm_le {f : V → ℝ} (hf : Continuous f) {R : �
 /-- Uniform L² bound for each physical component of a directional derivative
 of the datum-differentiated radial half. The constant depends on the fixed
 weight, the direction and a radius for the datum support. -/
-theorem exists_bogovskiiPlanarRadial_fderiv_apply_eLpNorm_le {g : V → ℝ}
+theorem exists_bogovskiiRadial_fderiv_apply_eLpNorm_le {g : V → ℝ}
     (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g) {R : ℝ} (hR : 0 ≤ R)
-    (a : V) (j : Fin 2) :
+    (a : V) (j : Fin (d + 2)) :
     ∃ C ≥ 0, ∀ {f : V → ℝ}, ContDiff ℝ 1 f → HasCompactSupport f →
       tsupport f ⊆ Metric.closedBall 0 R →
-      eLpNorm (fun x ↦ fderiv ℝ (bogovskiiPlanarRadial f g) x a j) 2 volume ≤
+      eLpNorm (fun x ↦ fderiv ℝ (bogovskiiRadial f g) x a j) 2 volume ≤
         ENNReal.ofReal C * eLpNorm f 2 volume := by
   let g₁ (x : V) := x j * g x
   have hg₁ : ContDiff ℝ ∞ g₁ := contDiff_coord_mul j hg
@@ -155,13 +157,13 @@ theorem exists_bogovskiiPlanarRadial_fderiv_apply_eLpNorm_le {g : V → ℝ}
   let dB (x : V) := fderiv ℝ B x a
   have hA : ContDiff ℝ 1 A := contDiff_bogovskiiRadialAverage hf₁ hg.continuous hgc
   have hB : ContDiff ℝ 1 B := contDiff_bogovskiiRadialAverage hf hg₁.continuous hg₁c
-  have hRad := contDiff_bogovskiiPlanarRadial hf hg.continuous hgc
+  have hRad := contDiff_bogovskiiRadial hf hg.continuous hgc
   let L := EuclideanSpace.proj (𝕜 := ℝ) j
-  have heq : (fun x ↦ L (bogovskiiPlanarRadial f g x)) = A - B :=
-    funext (bogovskiiPlanarRadial_apply_eq_sub_averages hf.continuous hg.continuous hgc j)
-  have hd (x : V) : fderiv ℝ (bogovskiiPlanarRadial f g) x a j = (dA - dB) x := by
+  have heq : (fun x ↦ L (bogovskiiRadial f g x)) = A - B :=
+    funext (bogovskiiRadial_apply_eq_sub_averages hf.continuous hg.continuous hgc j)
+  have hd (x : V) : fderiv ℝ (bogovskiiRadial f g) x a j = (dA - dB) x := by
     have he := (L.hasFDerivAt.comp x (hRad.differentiable one_ne_zero x).hasFDerivAt).fderiv
-    rw [show (L ∘ bogovskiiPlanarRadial f g) = (fun x ↦ L (bogovskiiPlanarRadial f g x)) from rfl,
+    rw [show (L ∘ bogovskiiRadial f g) = (fun x ↦ L (bogovskiiRadial f g x)) from rfl,
       heq, ((hA.differentiable one_ne_zero x).hasFDerivAt.sub
         (hB.differentiable one_ne_zero x).hasFDerivAt).fderiv] at he
     exact congrArg (fun F : V →L[ℝ] ℝ ↦ F a) he.symm
@@ -177,5 +179,29 @@ theorem exists_bogovskiiPlanarRadial_fderiv_apply_eLpNorm_le {g : V → ℝ}
     _ = _ := by
       rw [← mul_assoc, ← ENNReal.ofReal_mul hC₀, ← add_mul,
         ← ENNReal.ofReal_add (mul_nonneg hC₀ hR) hC₁]
+
+section Planar
+
+local notation "V₂" => EuclideanSpace ℝ (Fin 2)
+
+@[inherit_doc bogovskiiRadial_apply_eq_sub_averages]
+theorem bogovskiiPlanarRadial_apply_eq_sub_averages {f g : V₂ → ℝ}
+    (hf : Continuous f) (hg : Continuous g) (hgc : HasCompactSupport g) (j : Fin 2) (x : V₂) :
+    bogovskiiPlanarRadial f g x j =
+      bogovskiiRadialAverage (fun z ↦ z j * f z) g x -
+        bogovskiiRadialAverage f (fun y ↦ y j * g y) x :=
+  bogovskiiRadial_apply_eq_sub_averages hf hg hgc j x
+
+@[inherit_doc exists_bogovskiiRadial_fderiv_apply_eLpNorm_le]
+theorem exists_bogovskiiPlanarRadial_fderiv_apply_eLpNorm_le {g : V₂ → ℝ}
+    (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g) {R : ℝ} (hR : 0 ≤ R)
+    (a : V₂) (j : Fin 2) :
+    ∃ C ≥ 0, ∀ {f : V₂ → ℝ}, ContDiff ℝ 1 f → HasCompactSupport f →
+      tsupport f ⊆ Metric.closedBall 0 R →
+      eLpNorm (fun x ↦ fderiv ℝ (bogovskiiPlanarRadial f g) x a j) 2 volume ≤
+        ENNReal.ofReal C * eLpNorm f 2 volume :=
+  exists_bogovskiiRadial_fderiv_apply_eLpNorm_le hg hgc hR a j
+
+end Planar
 
 end EuclideanSpace

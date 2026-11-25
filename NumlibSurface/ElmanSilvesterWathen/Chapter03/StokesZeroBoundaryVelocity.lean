@@ -67,23 +67,25 @@ theorem stokesSmoothZeroBoundaryVelocities_hasRepresentative (u : stokesZeroBoun
   by_contra hn
   have ht : x ∈ tsupport (φ a : FlowSpace n → ℝ) :=
     subset_tsupport (φ a : FlowSpace n → ℝ) (Function.mem_support.2 hn)
-  exact Set.disjoint_left.mp (disjoint_frontier_iff_isOpen.mpr Ω.isOpen) hx ((φ a).tsupport_subset ht)
+  exact Set.disjoint_left.mp (disjoint_frontier_iff_isOpen.mpr Ω.isOpen) hx
+    ((φ a).tsupport_subset ht)
 
-/-- A bounded planar enclosed velocity space has a uniform positive
+/-- A bounded enclosed velocity space has a uniform positive
 coercivity constant in the full Sobolev norm. -/
-theorem exists_stokesZeroBoundaryVelocity_coercivity {D : Opens (FlowSpace 2)}
-    {R : ℝ} (hR : 0 ≤ R) (hD : (D : Set (FlowSpace 2)) ⊆ Metric.ball 0 R) :
+theorem exists_stokesZeroBoundaryVelocity_coercivity {D : Opens (FlowSpace (n + 1))}
+    {R : ℝ} (hR : 0 ≤ R) (hD : (D : Set (FlowSpace (n + 1))) ⊆ Metric.ball 0 R) :
     ∃ α > 0, ∀ v ∈ stokesZeroBoundaryVelocity D, α * ‖v‖ ^ 2 ≤ stokesVelocityForm D v v := by
   let C := 1 + (2 * R) ^ 2
   have hC : 0 < C := by dsimp only [C]; positivity
   refine ⟨C⁻¹, inv_pos.mpr hC, ?_⟩
   intro v hv
-  have h (a : Fin 2) : ‖v a‖ ^ 2 ≤ C * gradNorm (v a) ^ 2 := by
-    let x : SobolevEuclideanZero 2 1 2 D := ⟨v a, hv a⟩
+  have h (a : Fin (n + 1)) : ‖v a‖ ^ 2 ≤ C * gradNorm (v a) ^ 2 := by
+    let x : SobolevEuclideanZero (n + 1) 1 2 D := ⟨v a, hv a⟩
     have hx := SobolevEuclideanZero.norm_le_gradNorm (p := 2)
-      (d := 1) ENNReal.ofNat_ne_top hR hD x
+      (d := n) ENNReal.ofNat_ne_top hR hD x
     rw [ENNReal.toReal_ofNat, Real.rpow_two, ← Real.sqrt_eq_rpow] at hx
-    have hs := (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg _) (gradNorm_nonneg _))).mpr hx
+    have hs := (sq_le_sq₀ (norm_nonneg _)
+      (mul_nonneg (Real.sqrt_nonneg _) (gradNorm_nonneg _))).mpr hx
     rw [mul_pow, Real.sq_sqrt hC.le] at hs
     exact hs
   have hsum : ‖v‖ ^ 2 ≤ C * stokesVelocityForm D v v := by

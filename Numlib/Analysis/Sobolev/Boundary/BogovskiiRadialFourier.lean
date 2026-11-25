@@ -6,7 +6,7 @@ import Numlib.Analysis.Calculus.CompactParametricIntegral
 import Numlib.Analysis.Fourier.AffineDilation
 import Mathlib.Analysis.Fourier.FourierTransformDeriv
 
-/-! # Fourier representation of the planar radial average
+/-! # Fourier representation of the radial average
 
 The near-identity half of the Bogovskiĭ construction splits coordinatewise
 into scalar averages. Fourier transformation turns each average into a
@@ -20,7 +20,9 @@ noncomputable section
 
 namespace EuclideanSpace
 
-local notation "V" => EuclideanSpace ℝ (Fin 2)
+variable {d : ℕ}
+
+local notation "V" => EuclideanSpace ℝ (Fin (d + 2))
 local notation "P" => ℝ × V
 local notation "I" => Set.Icc (1 : ℝ) 2
 private abbrev radialMeasure : Measure P := (volume : Measure ℝ).prod (volume : Measure V)
@@ -28,10 +30,12 @@ private abbrev radialMeasure : Measure P := (volume : Measure ℝ).prod (volume 
 private def radialPoint (r : ℝ) (x y : V) : V :=
   y + r • (x - y)
 
-private def averageKernel {A : Type*} [Mul A] (f g : V → A) (x : V) (p : P) : A :=
-  g p.2 * f (radialPoint p.1 x p.2)
+private def averageKernel {A : Type*} [RCLike A] (f g : V → A) (x : V) (p : P) : A :=
+  p.1 ^ d • (g p.2 * f (radialPoint p.1 x p.2))
 
-/-- Scalar dilation average for the near-identity half of the planar lift. -/
+/-- Scalar dilation average for the near-identity half of the lift.
+In dimension `d + 2` the scalar coefficient is `r ^ d` after the displacement
+has been absorbed into the scalar inputs. -/
 def bogovskiiRadialAverage {A : Type*} [RCLike A] (f g : V → A) (x : V) : A :=
   ∫ p in I ×ˢ tsupport g, averageKernel f g x p ∂radialMeasure
 
@@ -71,8 +75,8 @@ private theorem averageKernel_eq_zero_outside {A : Type*} [RCLike A] {f g : V �
       apply hx
       exact mem_closedBall_zero_iff.mpr (norm_le_of_radialPoint_mem_closedBall hp
         (mem_closedBall_zero_iff.mp (hg hy)) (mem_closedBall_zero_iff.mp (hf hz)))
-    rw [image_eq_zero_of_notMem_tsupport harg, mul_zero]
-  · rw [image_eq_zero_of_notMem_tsupport hy, zero_mul]
+    rw [image_eq_zero_of_notMem_tsupport harg, mul_zero, smul_zero]
+  · rw [image_eq_zero_of_notMem_tsupport hy, zero_mul, smul_zero]
 
 /-- Smooth scalar averages agree with zero outside any common centered closed ball
 containing the two supports. -/
@@ -100,7 +104,7 @@ theorem hasCompactSupport_bogovskiiRadialAverage {A : Type*} [RCLike A] {f g : V
 
 private def averageKernelDerivative {A : Type*} [RCLike A] (f g : V → A)
     (x : V) (p : P) : V →L[ℝ] A :=
-  g p.2 • ((fderiv ℝ f (radialPoint p.1 x p.2)) ∘L (p.1 • ContinuousLinearMap.id ℝ V))
+  p.1 ^ d • (g p.2 • ((fderiv ℝ f (radialPoint p.1 x p.2)) ∘L (p.1 • ContinuousLinearMap.id ℝ V)))
 
 /-- The scalar dilation average preserves one continuous derivative. -/
 theorem contDiff_bogovskiiRadialAverage {A : Type*} [RCLike A] {f g : V → A}
@@ -117,7 +121,8 @@ theorem contDiff_bogovskiiRadialAverage {A : Type*} [RCLike A] {f g : V → A}
     have harg : HasFDerivAt (fun z ↦ radialPoint p.1 z p.2)
         (p.1 • ContinuousLinearMap.id ℝ V) x :=
       (((hasFDerivAt_id x).sub_const p.2).const_smul p.1).const_add p.2
-    exact ((hf.differentiable one_ne_zero _).hasFDerivAt.comp x harg).const_smul (g p.2)
+    exact (((hf.differentiable one_ne_zero _).hasFDerivAt.comp x harg).const_smul
+      (g p.2)).const_smul (p.1 ^ d)
 
 private def fourierKernel (f g : V → ℂ) (ξ : V) (p : V × P) : ℂ :=
   𝐞 (-⟪p.1, ξ⟫) • averageKernel f g p.1 p.2
@@ -147,8 +152,9 @@ private theorem integrable_fourierKernel {f g : V → ℂ} (hf : Continuous f) (
     (subset_union_left.trans hR) (subset_union_right.trans hR) hx hp.2.1, smul_zero]
 
 
-/-- Fourier representation of the scalar radial average, with the planar
-dilation Jacobian and the complementary frequency of the weight. -/
+/-- Fourier representation of the scalar radial average, with the complementary
+frequency of the weight. The radial coefficient cancels all but two of the
+Jacobian powers of the scale. -/
 theorem fourier_bogovskiiRadialAverage {f g : V → ℂ} (hf : Continuous f) (hg : Continuous g)
     (hfc : HasCompactSupport f) (hgc : HasCompactSupport g) (ξ : V) :
     𝓕 (bogovskiiRadialAverage f g) ξ =
@@ -178,15 +184,22 @@ theorem fourier_bogovskiiRadialAverage {f g : V → ℂ} (hf : Continuous f) (hg
       have hSlice (y : V) : (∫ x : V, fourierKernel f g ξ (x, (r, y))) =
           (r ^ 2)⁻¹ • ((𝐞 (-⟪y, (1 - r⁻¹) • ξ⟫) • g y) * 𝓕 f (r⁻¹ • ξ)) := by
         calc
-          _ = g y * 𝓕 (fun x ↦ f (y + r • (x - y))) ξ := by
-            rw [Real.fourier_eq, ← integral_const_mul]
+          _ = r ^ d • (g y * 𝓕 (fun x ↦ f (y + r • (x - y))) ξ) := by
+            rw [Real.fourier_eq, ← integral_const_mul, ← integral_smul]
             apply integral_congr_ae
             exact .of_forall fun x ↦ by
               simp only [fourierKernel, averageKernel, radialPoint, Circle.smul_def, smul_eq_mul,
-                mul_left_comm]
+                mul_left_comm, mul_comm, mul_assoc, Algebra.smul_def]
           _ = _ := by
             rw [Real.fourierIntegral_comp_affine_dilation hpos]
-            simp only [finrank_euclideanSpace, Fintype.card_fin, Algebra.smul_def, Circle.smul_def]
+            simp only [finrank_euclideanSpace, Fintype.card_fin]
+            rw [mul_smul_comm, ← mul_smul]
+            rw [show r ^ d * (r ^ (d + 2))⁻¹ = (r ^ 2)⁻¹ by
+              rw [pow_add, mul_inv_rev]
+              calc
+                _ = (r ^ d * (r ^ d)⁻¹) * (r ^ 2)⁻¹ := by ring
+                _ = _ := by rw [mul_inv_cancel₀ (pow_ne_zero _ hpos.ne'), one_mul]]
+            simp only [Circle.smul_def, Algebra.smul_def]
             ring
       simp_rw [hSlice, integral_smul, integral_mul_const]
       congr 2
@@ -204,7 +217,7 @@ theorem bogovskiiRadialAverage_ofReal (f g : V → ℝ) (x : V) :
     apply congrArg closure
     ext y
     simp [Function.mem_support]
-  simp only [bogovskiiRadialAverage, hs, averageKernel, ← Complex.ofReal_mul,
-    integral_complex_ofReal]
+  simp only [bogovskiiRadialAverage, hs, averageKernel, Complex.real_smul, smul_eq_mul,
+    ← Complex.ofReal_mul, integral_complex_ofReal]
 
 end EuclideanSpace

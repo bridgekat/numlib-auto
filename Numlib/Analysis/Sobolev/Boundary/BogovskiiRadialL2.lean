@@ -6,7 +6,7 @@ import Numlib.Analysis.Fourier.SquaredNorm
 import Numlib.Analysis.Sobolev.Boundary.BogovskiiDilationBound
 import Numlib.Analysis.Sobolev.Boundary.BogovskiiRadialFourier
 
-/-! # An L² estimate for the differentiated planar radial average -/
+/-! # An L² estimate for the differentiated radial average -/
 
 open MeasureTheory Set Function
 open scoped ContDiff ENNReal FourierTransform RealInnerProductSpace
@@ -15,7 +15,9 @@ noncomputable section
 
 namespace EuclideanSpace
 
-local notation "V" => EuclideanSpace ℝ (Fin 2)
+variable {d : ℕ}
+
+local notation "V" => EuclideanSpace ℝ (Fin (d + 2))
 local notation "I" => Set.Icc (1 : ℝ) 2
 
 private def dilationWeight (r : ℝ) (ξ : V) : ℝ :=
@@ -128,12 +130,12 @@ theorem exists_bogovskiiRadialAverage_fderiv_lintegral_le {g : V → ℂ}
   obtain ⟨K, hK, hDecay⟩ := Real.exists_norm_fourier_le_div_one_add_norm_sq hg hgc
   let B := 8 * Real.pi * ‖a‖ * K
   have hB : 0 ≤ B := by dsimp [B]; positivity
-  refine ⟨B ^ 2 * 8, by positivity, fun {f} hf hfc ↦ ?_⟩
-  let d (x : V) := fderiv ℝ (bogovskiiRadialAverage f g) x a
-  have hd : Continuous d :=
+  refine ⟨B ^ 2 * 2 ^ (d + 2 + 1), by positivity, fun {f} hf hfc ↦ ?_⟩
+  let derivative (x : V) := fderiv ℝ (bogovskiiRadialAverage f g) x a
+  have hd : Continuous derivative :=
     ((contDiff_one_iff_fderiv.1
       (contDiff_bogovskiiRadialAverage hf hg.continuous hgc)).2.clm_apply continuous_const)
-  have hdc : HasCompactSupport d :=
+  have hdc : HasCompactSupport derivative :=
     (hasCompactSupport_bogovskiiRadialAverage hfc hgc).fderiv_apply ℝ a
   have hi : Integrable f (volume : Measure V) :=
     hf.continuous.integrable_of_hasCompactSupport hfc
@@ -158,12 +160,11 @@ theorem exists_bogovskiiRadialAverage_fderiv_lintegral_le {g : V → ℂ}
     _ = ENNReal.ofReal (B ^ 2) * ∫⁻ ξ, Q ξ ^ (2 : ℕ) := by
       simp_rw [mul_pow, ← ENNReal.ofReal_pow hB,
         lintegral_const_mul'' _ (hQ.pow_const _).aemeasurable]
-    _ ≤ ENNReal.ofReal (B ^ 2) * (ENNReal.ofReal 8 * ∫⁻ ξ, ‖𝓕 f ξ‖ₑ ^ (2 : ℕ)) := by
+    _ ≤ ENNReal.ofReal (B ^ 2) * (ENNReal.ofReal (2 ^ (d + 2 + 1)) * ∫⁻ ξ, ‖𝓕 f ξ‖ₑ ^ (2 : ℕ)) := by
       apply mul_le_mul_right
       have hhom (r : ℝ) (hr : r ∈ I) (ξ : V) : ‖r • ξ‖ = r * ‖ξ‖ := by
         rw [norm_smul, Real.norm_of_nonneg (zero_le_one.trans hr.1)]
-      simpa only [Q, dilationWeight, finrank_euclideanSpace, Fintype.card_fin,
-        show (2 : ℝ) ^ (2 + 1 : ℕ) = 8 by norm_num] using
+      simpa only [Q, dilationWeight, finrank_euclideanSpace, Fintype.card_fin] using
         lintegral_sq_dilationDecay_le (volume : Measure V) (fun ξ ↦ ‖ξ‖)
           continuous_norm.measurable norm_nonneg hhom hF
     _ = _ := by rw [← mul_assoc, ← ENNReal.ofReal_mul (sq_nonneg B)]

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.Analysis.Sobolev.Boundary.BogovskiiSmooth
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 
-/-! # L² estimate for the regular radial half of the planar Bogovskiĭ lift -/
+/-! # L² estimate for the regular radial half of the Bogovskiĭ lift -/
 
 open MeasureTheory Set Function
 open scoped ContDiff ENNReal
@@ -14,23 +14,25 @@ noncomputable section
 
 namespace EuclideanSpace
 
-local notation "V" => EuclideanSpace ℝ (Fin 2)
+variable {d : ℕ}
+
+local notation "V" => EuclideanSpace ℝ (Fin (d + 2))
 
 /-- The regular radial half has a uniform L² derivative bound on a bounded
 measurable domain. Hölder's inequality supplies the L¹ norm in the
 pointwise estimate. -/
-theorem exists_bogovskiiPlanarRadial_regular_fderiv_apply_eLpNorm_le {g : V → ℝ}
+theorem exists_bogovskiiRadial_regular_fderiv_apply_eLpNorm_le {g : V → ℝ}
     (hg : ContDiff ℝ 1 g) (hgc : HasCompactSupport g) {s : Set V} (hs : MeasurableSet s)
-    {R : ℝ} (hR : 0 ≤ R) (hbounded : s ⊆ Metric.closedBall 0 R) (a : V) (j : Fin 2) :
+    {R : ℝ} (hR : 0 ≤ R) (hbounded : s ⊆ Metric.closedBall 0 R) (a : V) (j : Fin (d + 2)) :
     ∃ C ≥ 0, ∀ {f : V → ℝ}, Continuous f → HasCompactSupport f → tsupport f ⊆ s →
-      eLpNorm (fun x ↦ fderiv ℝ (bogovskiiPlanarRadial g f) x a j) 2 (volume.restrict s) ≤
+      eLpNorm (fun x ↦ fderiv ℝ (bogovskiiRadial g f) x a j) 2 (volume.restrict s) ≤
         ENNReal.ofReal C * eLpNorm f 2 (volume.restrict s) := by
   obtain ⟨M, hM⟩ := hg.continuous.bounded_above_of_compact_support hgc
   obtain ⟨L, hL⟩ :=
     (contDiff_one_iff_fderiv.1 hg).2.bounded_above_of_compact_support (hgc.fderiv ℝ)
   have hM₀ : 0 ≤ M := (norm_nonneg _).trans (hM 0)
   have hL₀ : 0 ≤ L := (norm_nonneg _).trans (hL 0)
-  let N := (2 * M + 4 * (2 * R) * L) * ‖a‖
+  let N := (2 ^ (d + 1) * M + 2 ^ (d + 2) * (2 * R) * L) * ‖a‖
   have hN : 0 ≤ N := by dsimp [N]; positivity
   let ν := (volume : Measure V).restrict s
   let m := ν univ
@@ -39,25 +41,25 @@ theorem exists_bogovskiiPlanarRadial_regular_fderiv_apply_eLpNorm_le {g : V → 
     rw [Measure.restrict_apply_univ]
     exact ((measure_mono hbounded).trans_lt (isCompact_closedBall 0 R).measure_lt_top).ne
   refine ⟨N * m.toReal, by positivity, fun {f} hf hfc hfs ↦ ?_⟩
-  let d (x : V) := fderiv ℝ (bogovskiiPlanarRadial g f) x a j
+  let derivative (x : V) := fderiv ℝ (bogovskiiRadial g f) x a j
   let A := ∫ y : V, ‖f y‖
   have hA : 0 ≤ A := integral_nonneg fun _ ↦ norm_nonneg _
-  have hd : Continuous d := by
-    unfold d
-    have h := (contDiff_one_iff_fderiv.1 (contDiff_bogovskiiPlanarRadial hg hf hfc)).2
+  have hd : Continuous derivative := by
+    unfold derivative
+    have h := (contDiff_one_iff_fderiv.1 (contDiff_bogovskiiRadial hg hf hfc)).2
     exact (EuclideanSpace.proj (𝕜 := ℝ) j).continuous.comp (h.clm_apply continuous_const)
-  have hr (x : V) (hx : x ∈ s) : ‖d x‖ ≤ N * A := by
+  have hr (x : V) (hx : x ∈ s) : ‖derivative x‖ ≤ N * A := by
     have hD (y : V) (hy : y ∈ tsupport f) : ‖x - y‖ ≤ 2 * R := by
       exact (norm_sub_le x y).trans (by
         have h₁ := mem_closedBall_zero_iff.mp (hbounded hx)
         have h₂ := mem_closedBall_zero_iff.mp (hbounded (hfs hy))
         linarith only [h₁, h₂])
     calc
-      _ ≤ ‖(fderiv ℝ (bogovskiiPlanarRadial g f) x) a‖ := PiLp.norm_apply_le _ j
-      _ ≤ ‖fderiv ℝ (bogovskiiPlanarRadial g f) x‖ * ‖a‖ := ContinuousLinearMap.le_opNorm _ _
-      _ ≤ ((2 * M + 4 * (2 * R) * L) * A) * ‖a‖ :=
+      _ ≤ ‖(fderiv ℝ (bogovskiiRadial g f) x) a‖ := PiLp.norm_apply_le _ j
+      _ ≤ ‖fderiv ℝ (bogovskiiRadial g f) x‖ * ‖a‖ := ContinuousLinearMap.le_opNorm _ _
+      _ ≤ ((2 ^ (d + 1) * M + 2 ^ (d + 2) * (2 * R) * L) * A) * ‖a‖ :=
         mul_le_mul_of_nonneg_right
-          (norm_fderiv_bogovskiiPlanarRadial_le hg hf hfc hM hL x hD) (norm_nonneg _)
+          (norm_fderiv_bogovskiiRadial_le hg hf hfc hM hL x hD) (norm_nonneg _)
       _ = _ := by dsimp only [N]; ring
   have hIA : A = ∫ y, ‖f y‖ ∂ν := by
     symm
@@ -89,5 +91,20 @@ theorem exists_bogovskiiPlanarRadial_regular_fderiv_apply_eLpNorm_le {g : V → 
     _ = ENNReal.ofReal N * (m ^ (1 / (2 : ℝ)) * m ^ (1 / (2 : ℝ))) * eLpNorm f 2 ν := by
       ac_rfl
     _ = _ := by rw [hm₁, ENNReal.ofReal_mul hN, ENNReal.ofReal_toReal hm]
+
+section Planar
+
+local notation "V₂" => EuclideanSpace ℝ (Fin 2)
+
+@[inherit_doc exists_bogovskiiRadial_regular_fderiv_apply_eLpNorm_le]
+theorem exists_bogovskiiPlanarRadial_regular_fderiv_apply_eLpNorm_le {g : V₂ → ℝ}
+    (hg : ContDiff ℝ 1 g) (hgc : HasCompactSupport g) {s : Set V₂} (hs : MeasurableSet s)
+    {R : ℝ} (hR : 0 ≤ R) (hbounded : s ⊆ Metric.closedBall 0 R) (a : V₂) (j : Fin 2) :
+    ∃ C ≥ 0, ∀ {f : V₂ → ℝ}, Continuous f → HasCompactSupport f → tsupport f ⊆ s →
+      eLpNorm (fun x ↦ fderiv ℝ (bogovskiiPlanarRadial g f) x a j) 2 (volume.restrict s) ≤
+        ENNReal.ofReal C * eLpNorm f 2 (volume.restrict s) :=
+  exists_bogovskiiRadial_regular_fderiv_apply_eLpNorm_le hg hgc hs hR hbounded a j
+
+end Planar
 
 end EuclideanSpace

@@ -14,10 +14,10 @@ noncomputable section
 
 namespace ElmanSilvesterWathen.Chapter03
 
-local notation "V" => FlowSpace 2
-private abbrev domMeasure (D : Opens V) : Measure V := volume.restrict (D : Set V)
+variable {d : ℕ} {U W Ω : Opens (FlowSpace (d + 2))}
 
-variable {U W Ω : Opens V}
+local notation "V" => FlowSpace (d + 2)
+private abbrev domMeasure (D : Opens V) : Measure V := volume.restrict (D : Set V)
 
 private theorem restrictedPressure_zeroExtend_of_zero_off (hU : U ≤ Ω) (p : (StokesPressure Ω))
     (hp : ∀ᵐ x ∂(domMeasure Ω), x ∉ (U : Set V) → p x = 0) :

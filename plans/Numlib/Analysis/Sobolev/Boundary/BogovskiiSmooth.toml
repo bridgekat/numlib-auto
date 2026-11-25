@@ -27,3 +27,27 @@ id = "EuclideanSpace.exists_compactSupport_div_eq_on_starShapedBall"
 
 [[node]]
 id = "EuclideanSpace.norm_fderiv_bogovskiiPlanarRadial_le"
+
+[[node]]
+id = "EuclideanSpace.bogovskiiRadial"
+
+[[node]]
+id = "EuclideanSpace.contDiff_bogovskiiRadial"
+
+[[node]]
+id = "EuclideanSpace.div_bogovskiiRadial"
+
+[[node]]
+id = "EuclideanSpace.bogovskii"
+
+[[node]]
+id = "EuclideanSpace.contDiff_bogovskii"
+
+[[node]]
+id = "EuclideanSpace.div_bogovskii"
+
+[[node]]
+id = "EuclideanSpace.bogovskii_hasCompactSupport_on_segments"
+
+[[node]]
+id = "EuclideanSpace.norm_fderiv_bogovskiiRadial_le"

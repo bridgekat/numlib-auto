@@ -9,7 +9,7 @@ import Numlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedContinuousStokes
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesBogovskiiBoundedSmooth
 
-/-! # Physical divergence lifts on planar domains star-shaped with respect to a ball
+/-! # Physical divergence lifts on domains star-shaped with respect to a ball
 
 A normalized bump gives a continuous correction from the dense compactly
 supported smooth pressures to the mean-zero pressure space. The compactly
@@ -25,7 +25,9 @@ noncomputable section
 
 namespace ElmanSilvesterWathen.Chapter03
 
-local notation "V" => FlowSpace 2
+variable {d : ℕ}
+
+local notation "V" => FlowSpace (d + 2)
 local notation "μ[" Ω "]" => Measure.restrict (volume : Measure V) (Ω : Set V)
 
 /-- Homogeneous Sobolev velocities have mean-zero divergence, by testing on
@@ -117,7 +119,7 @@ private theorem dense_stokesMeanZero_compactSupport {Ω : Opens V}
 
 set_option maxHeartbeats 2400000 in
 -- Construct the dense residual approximants in the two Sobolev subtypes.
-/-- A bounded planar domain star-shaped with respect to a ball admits exact
+/-- A bounded domain star-shaped with respect to a ball admits exact
 physical divergence lifts in the homogeneous Sobolev space for every
 mean-zero L² pressure. -/
 theorem exists_uniform_stokesDivergenceLift_starShapedBall {Ω : Opens V}
@@ -161,7 +163,7 @@ theorem exists_uniform_stokesDivergenceLift_starShapedBall {Ω : Opens V}
 
 set_option maxHeartbeats 2400000 in
 -- The right inverse uses the Hilbert structure on the homogeneous Sobolev subtype.
-/-- A bounded planar domain star-shaped with respect to a ball has a bounded
+/-- A bounded domain star-shaped with respect to a ball has a bounded
 linear right inverse of the physical divergence on mean-zero L² pressures. -/
 theorem exists_stokesDivergenceRightInverse_starShapedBall {Ω : Opens V}
     [IsFiniteMeasure μ[Ω]] (hbounded : Bornology.IsBounded (Ω : Set V))
@@ -181,7 +183,7 @@ theorem exists_stokesDivergenceRightInverse_starShapedBall {Ω : Opens V}
   obtain ⟨G, hG, hn⟩ := D.exists_rightInverse_norm_le_of_preimages hL.le hpre
   exact ⟨L, hL, G, hn, hG⟩
 
-/-- **Equation (3.28)** for enclosed planar flow on a bounded domain star-shaped
+/-- **Equation (3.28)** for enclosed flow on a bounded domain star-shaped
 with respect to a ball, using the physical boundary trace. -/
 theorem continuousStokesInfSup_starShapedBall {Ω : Opens V} {B : BoundaryData Ω}
     (T : B.TraceFamily) {c : V} {r : ℝ} (hr : 0 < r)

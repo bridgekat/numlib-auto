@@ -15,4 +15,4 @@ id = "ElmanSilvesterWathen.Chapter03.exists_stokesDivergenceRightInverse_starSha
 
 [[node]]
 id = "ElmanSilvesterWathen.Chapter03.continuousStokesInfSup_starShapedBall"
-source = "elman2014finite, Eq. (3.28), enclosed bounded planar star-shaped domains"
+source = "elman2014finite, Eq. (3.28), enclosed bounded star-shaped domains in dimensions at least two"

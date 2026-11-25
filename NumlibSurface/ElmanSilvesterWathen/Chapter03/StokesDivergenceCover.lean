@@ -16,10 +16,10 @@ noncomputable section
 
 namespace ElmanSilvesterWathen.Chapter03
 
-local notation "V" => FlowSpace 2
-local notation "μ[" Ω "]" => Measure.restrict (volume : Measure V) (Ω : Set V)
+variable {d : ℕ} {U W Ω : Opens (FlowSpace (d + 2))}
 
-variable {U W Ω : Opens V}
+local notation "V" => FlowSpace (d + 2)
+local notation "μ[" Ω "]" => Measure.restrict (volume : Measure V) (Ω : Set V)
 
 /-- A finite-volume domain carries a bounded linear right inverse of weak
 divergence from mean-zero pressures to homogeneous velocities. -/
@@ -94,7 +94,7 @@ theorem of_finite_connected_cover {ι : Type*} [Finite ι] [IsFiniteMeasure μ[�
     isFiniteMeasure_of_le μ[Ω] (Measure.restrict_mono (sup_le hA hB) le_rfl)
   exact ha.sup hb hab
 
-/-- A finite star-shaped cover of a bounded connected planar domain gives
+/-- A finite star-shaped cover of a bounded connected domain gives
 a bounded linear right inverse on the whole domain. Each subdomain uses the
 bounded star-shaped right inverse. -/
 theorem of_finite_starShaped_cover {ι : Type*} [Finite ι] [IsFiniteMeasure μ[Ω]]
