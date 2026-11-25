@@ -1,0 +1,12 @@
+namespace = "NonlinearGalerkin"
+
+[[node]]
+id = "involutionAmplitudeTrial"
+source = "Normalized even-state and odd-null-vector trial space for an invariant family"
+
+[[node]]
+id = "mem_involutionAmplitudeTrial"
+
+[[node]]
+id = "exists_uniform_involutionAmplitudeBranch"
+source = "Common signed amplitude and a positive parameter bound"

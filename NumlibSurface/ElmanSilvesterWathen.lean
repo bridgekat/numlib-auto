@@ -404,6 +404,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinBranch
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.SymmetryBreakingPhysical
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.SymmetryBreakingError
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinSymmetryPhysicalRows
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinSymmetryBreakingUniform
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinCompactBranch
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinPhysicalQuadratic
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinSimpleFold
@@ -644,6 +645,9 @@ The Galerkin system
 gives Oseen and Newton linearizations and the coefficient Jacobian. The enclosed-flow
 analysis gives the mixed error identity and small-data Galerkin estimates. The physical
 weighted residual bounds cover fitted triangular enclosures with local Clément estimates.
+The physical symmetry-preserving Galerkin branches share a signed-amplitude interval
+and positive viscosity bound, with error controlled by even-state and normalized
+odd-direction approximation under the augmented stability assumptions.
 Chapter 9 gives block
 factorizations, spectral bounds, exact-preconditioner iteration counts, and the
 comparison of physical GMRES iterates. The pressure Schur approximations include the exact

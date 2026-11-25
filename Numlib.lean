@@ -1010,6 +1010,7 @@ import Numlib.Variational.QuadraticSymmetryBranches
 import Numlib.Variational.QuadraticInvolution
 import Numlib.Variational.QuadraticSymmetryGalerkin
 import Numlib.Variational.QuadraticAmplitudeUniform
+import Numlib.Variational.QuadraticSymmetryConforming
 import Numlib.Variational.QuadraticBranch
 import Numlib.Variational.QuadraticFold
 import Numlib.Variational.QuadraticFoldGalerkin

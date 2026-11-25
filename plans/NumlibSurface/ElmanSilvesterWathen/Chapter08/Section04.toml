@@ -15,17 +15,17 @@ source = 'elman2014finite, Remark 8.3'
 desc = '''
 The enclosed simple fold and continuous symmetry-breaking branches are proved
 under their respective augmented stability and transversality hypotheses.
-The abstract symmetry-preserving Galerkin estimate holds on a common signed
-amplitude interval, and physical row and error transfer are proved separately.
-Compose these results into a common-interval physical Galerkin construction
-with a common positive viscosity bound, and verify reflection and augmented
-stability for a concrete domain and mesh family.
+The physical symmetry-preserving Galerkin estimate is proved on a common
+signed-amplitude interval with a common positive viscosity bound, under
+equivariance and uniform augmented stability. Verify the physical reflection,
+invariant trial spaces and augmented stability for a concrete domain and mesh family.
 '''
 deps = [
   "remark_8_3_enclosed_quadratic_fold",
   "enclosedNavierStokes_symmetryBreaking_branches",
   "NonlinearGalerkin.SymmetryQuadraticData.exists_uniform_galerkinAmplitudeBranch",
   "enclosedNavierStokes_of_involutionRows_with_error",
+  "remark_8_3_enclosed_symmetry_breaking_uniform",
 ]
 
 [[node]]
