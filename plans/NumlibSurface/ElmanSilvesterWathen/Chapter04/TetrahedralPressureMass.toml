@@ -1,0 +1,62 @@
+namespace = 'ElmanSilvesterWathen.Chapter04'
+desc = 'Exact physical pressure mass and diagonal bounds on face-to-face tetrahedral meshes.'
+
+[[node]]
+id = 'poissonTetrahedronP1PressureShape'
+source = 'elman2014finite, Remark 4.4, physical affine barycentric pressure shape'
+
+[[node]]
+id = 'poissonTetrahedronP1PressureMass'
+source = 'elman2014finite, Remark 4.4, local pressure Gram matrix'
+
+[[node]]
+id = 'poissonTetrahedronP1PressureMass_eq'
+source = 'elman2014finite, Remark 4.4, exact barycentric Gram matrix'
+
+[[node]]
+id = 'poissonTetrahedronP1PressureMass_diagonalBounds'
+source = 'elman2014finite, Remark 4.4, local mass and diagonal comparison'
+
+[[node]]
+id = 'TetrahedralPressure.node'
+source = 'elman2014finite, Remark 4.4, local-to-global pressure node map'
+
+[[node]]
+id = 'TetrahedralPressure.hat'
+source = 'elman2014finite, Remark 4.4, full physical pressure nodal hat'
+
+[[node]]
+id = 'TetrahedralPressure.hat_at_node'
+source = 'elman2014finite, Remark 4.4, Kronecker nodal values'
+
+[[node]]
+id = 'TetrahedralPressure.mass'
+source = 'elman2014finite, Remark 4.4, physical pressure mass matrix'
+
+[[node]]
+id = 'TetrahedralPressure.mass_assembly'
+source = 'elman2014finite, Remark 4.4, scatter sum of physical cell Gram matrices'
+
+[[node]]
+id = 'TetrahedralPressure.mass_diagonalBounds'
+source = 'elman2014finite, Remark 4.4, assembled diagonal bounds'
+
+[[node]]
+id = 'TetrahedralPressure.mass_diagonal_pos'
+source = 'elman2014finite, Remark 4.4, positive assembled pressure diagonal entries'
+
+[[node]]
+id = 'TetrahedralPressure.diagonal_posDef'
+source = 'elman2014finite, Remark 4.4, positive definite assembled pressure diagonal'
+
+[[node]]
+id = 'TetrahedralPressure.rayleigh'
+source = 'elman2014finite, Remark 4.4, diagonal pressure mass Rayleigh quotient'
+
+[[node]]
+id = 'TetrahedralPressure.mass_pencilSpectrum'
+source = 'elman2014finite, Remark 4.4, spectral enclosure for the pressure mass and diagonal'
+
+[[node]]
+id = 'remark_4_4'
+source = 'elman2014finite, Remark 4.4, tetrahedral linear pressure constants'

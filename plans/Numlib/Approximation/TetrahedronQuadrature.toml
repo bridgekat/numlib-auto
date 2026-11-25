@@ -1,0 +1,6 @@
+namespace = 'Quadrature'
+desc = 'Exact barycentric moments on the reference tetrahedron.'
+
+[[node]]
+id = 'integral_closedReferenceTetrahedron_barycentric'
+source = 'Dirichlet integral for the barycentric coordinates on a tetrahedron'

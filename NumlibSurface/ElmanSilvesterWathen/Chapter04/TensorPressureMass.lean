@@ -13,7 +13,7 @@ Lagrange mass integrals and a tensor diagonalization. The constants are independ
 of each cell's affine Jacobian.
 
 The rectangular $Q_2$ comparison is in `Chapter04.RectangularQ2PressureMass`.
-The tetrahedral $P_1$ case remains open.
+The tetrahedral $P_1$ comparison is in `Chapter04.TetrahedralPressureMass`.
 -/
 
 namespace ElmanSilvesterWathen.Chapter04

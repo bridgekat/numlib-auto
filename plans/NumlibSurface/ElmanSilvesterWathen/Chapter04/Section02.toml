@@ -101,15 +101,6 @@ id = 'stokesPressureMassPreconditioner_minres_uniform'
 source = 'elman2014finite, §4.2.1, eigenvalue intervals preceding (4.20)'
 
 [[node]]
-id = 'remark_4_4'
-kind = 'theorem'
-desc = '''
-The conforming affine rectangular and brick Q₁ results are in TensorPressureMass. The conforming rectangular Q₂ result, including the endpoint and midpoint tensor integrals and the global diagonal over vertices, edge midpoints, and cell centers, is in RectangularQ2PressureMass. For affine tetrahedral P₁ in ℝ³, derive the local barycentric Gram matrix and the global diagonal bounds with (θ,Θ)=(1/√2,√(5/2)). Tetrahedral P₁ is affine despite the printed trilinear terminology.
-'''
-deps = ["stokesPressureMassDiagonal_assembly", "remark_4_4_rectangularQ1", "remark_4_4_brickQ1", "remark_4_4_rectangularQ2"]
-source = 'elman2014finite, Remark 4.4'
-
-[[node]]
 id = 'lemma_4_6'
 source = 'elman2014finite, Lemma 4.6 and Problem 4.5'
 

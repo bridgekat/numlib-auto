@@ -456,6 +456,7 @@ import Numlib.Approximation.SingularIntegral
 import Numlib.Approximation.SobolevInterpolation
 import Numlib.Approximation.Spline
 import Numlib.Approximation.TrapezoidExactness
+import Numlib.Approximation.TetrahedronQuadrature
 import Numlib.Approximation.TriangleQuadrature
 import Numlib.Approximation.Trigonometric
 import Numlib.Approximation.TrigonometricInterpolation
