@@ -131,9 +131,9 @@ id = "proposition_8_9"
 kind = "theorem"
 source = 'elman2014finite, Proposition 8.9 and Eq. (8.67)'
 desc = '''
-For enclosed zero trace under (8.17), aspect-ratio-bounded Q₁–P₀ rectangular meshes and the pressure jump stabilization (3.131), the source gives summed X/M error ≤C(Σ_Tη_T²)^(1/2), with C described in terms of aspect ratio and continuous B-stability γΩ. State the estimator-only version with a resolved-residual hypothesis that supplies uniform control via the local tests, and give the general version with data oscillation and the required nonlinear stability constant. Arbitrary L² f can be nonzero, small, solenoidal, and orthogonal to all global discrete and local Poisson tests on a fixed mesh, giving u_h=p_h=e_T=0 and η=0 with nonzero continuous velocity. This is a correction to the printed hypotheses, which provide no force resolution or oscillation condition.
+For enclosed zero trace under (8.17), aspect-ratio-bounded Q₁–P₀ rectangular meshes and the pressure jump stabilization (3.131), the source gives summed X/M error ≤C(Σ_Tη_T²)^(1/2), with C described in terms of aspect ratio and continuous B-stability γΩ. The actual local rectangular Poisson corrections and global implicit estimator are defined and verified. State the estimator-only version with a resolved-residual hypothesis that supplies uniform control via the local tests, and give the general version with data oscillation and the required nonlinear stability constant. Arbitrary L² f can be nonzero, small, solenoidal, and orthogonal to all global discrete and local Poisson tests on a fixed mesh, giving u_h=p_h=e_T=0 and η=0 with nonzero continuous velocity. This is a correction to the printed hypotheses, which provide no force resolution or oscillation condition.
 '''
-deps = ["navierStokesPoissonEstimator", "navierStokes_residual_reliability"]
+deps = ["navierStokesRectangleImplicitEstimator", "navierStokes_residual_reliability"]
 
 [[node]]
 id = "enclosedNavierStokes_smallData_unique"
