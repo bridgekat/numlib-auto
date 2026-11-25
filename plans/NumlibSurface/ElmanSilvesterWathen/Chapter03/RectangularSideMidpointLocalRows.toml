@@ -1,0 +1,16 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesRectSideNormalCoord'
+
+[[node]]
+id = 'stokesRectSideMidpointRow'
+
+[[node]]
+id = 'stokesRectPhysicalSlope_integral_zero'
+
+[[node]]
+id = 'stokesRectSideMidpoint_integral'
+
+[[node]]
+id = 'stokesRectSideMidpoint_weakRow'

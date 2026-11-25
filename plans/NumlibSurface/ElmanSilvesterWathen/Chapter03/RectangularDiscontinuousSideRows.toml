@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesRectSideMidpointNodalData'
+
+[[node]]
+id = 'stokesRectSharedSideMidpoint'
+
+[[node]]
+id = 'stokesRectSharedSideMidpoint_gradNorm_sq_le'
+
+[[node]]
+id = 'stokesRectSideLength_partner'
+
+[[node]]
+id = 'stokesRectDiscontinuousAssembledSideRows'
+source = 'Interface tests for elman2014finite, §3.4.1, (3.126)–(3.129)'
