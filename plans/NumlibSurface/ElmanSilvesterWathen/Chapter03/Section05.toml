@@ -137,9 +137,9 @@ deps = ["theorem_3_29"]
 [[node]]
 id = 'remark_3_31'
 kind = 'theorem'
-desc = 'For the specified uniform-square enclosed Q₁–P₀ discretization, the checkerboard mode gives a second zero eigenvalue of the unstabilized scaled Schur complement. Keep the reported O(h) behavior of low positive modes and outflow experiments as numerical observations pending an analytic estimate for the specified families.'
+desc = 'The physical Cartesian checkerboard annihilates the enclosed Q₁ nodal velocity tests and lies outside the constant-pressure line. This gives a second zero mode of the unstabilized pressure coupling. The reported O(h) behavior of the low positive modes and the outflow runs are numerical observations pending an analytic estimate for the stated families.'
 source = 'elman2014finite, Remark 3.31'
-deps = ["q1p0CheckerboardSpectrum", "stokesWeightedSingularValues"]
+deps = ["stokesQ1P0CartesianCheckerboard_pressureForm_eq_zero", "stokesQ1P0CartesianCheckerboard_ne_constant", "stokesWeightedSingularValues"]
 
 [[node]]
 id = 'constitutiveStokesForms'

@@ -144,13 +144,6 @@ id = 'q1p0MacroelementAssembly'
 source = 'elman2014finite, §3.3.2, (3.65), (3.67)'
 
 [[node]]
-id = 'stokesJumpStabilizationGrid'
-kind = 'theorem'
-desc = 'Assemble the macroelement jump form on a connected mesh partition and prove the global stabilized pressure nullspace and the checkerboard normalization in (3.86), with the appropriate boundary conditions.'
-source = 'elman2014finite, §3.3.2, (3.85)–(3.86), Problem 3.5'
-deps = ['stokesJumpStabilization', 'macroelementStability']
-
-[[node]]
 id = 'stokesPressureProjectionStabilization'
 source = 'elman2014finite, §3.3.2, (3.90)–(3.93)'
 

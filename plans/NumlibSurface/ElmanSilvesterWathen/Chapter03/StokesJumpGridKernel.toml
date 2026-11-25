@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesJumpStabilizationGrid_kernel"
+source = 'elman2014finite, Eq. (3.85), physical jump-stabilized grid kernel'
+
+[[node]]
+id = "stokesJumpStabilizationGrid_kernel_enclosed"
+source = 'elman2014finite, Eq. (3.85), enclosed hydrostatic nullspace'
+
+[[node]]
+id = "stokesJumpStabilizationGrid_kernel_of_outlet"
+source = 'elman2014finite, Eq. (3.85), nonzero discrete outlet flux'
+
+[[node]]
+id = "stokesJumpStabilizationGrid_kernel_of_coarseTests"
+source = 'elman2014finite, Eqs. (3.85) and (3.131), coarse-pressure and macroelement tests'

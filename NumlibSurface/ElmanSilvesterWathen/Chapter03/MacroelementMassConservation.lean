@@ -24,7 +24,8 @@ local notation "P" => StokesPressure D
 local notation "U" => StokesVelocity D
 
 omit [Fintype I] in
-private theorem rectanglePressureBasis_row (u : U) (i : I) :
+/-- The pressure basis of a physical rectangle tests the integrated divergence on that cell. -/
+theorem stokesRectanglePressureBasis_pressureForm_eq_cellIntegral (u : U) (i : I) :
     stokesPressureForm D (stokesRectanglePressureBasis M i) u =
       ∫ x in ((M.cells i).cell : Set V), stokesDivergence D u x := by
   have h := stokesRectanglePressureMean_apply M (stokesDivergence D u) i
@@ -51,7 +52,7 @@ theorem stokesMacroelementMassConservation (β : ℝ) (u : U) (p : P)
   rw [hstab, sub_zero] at hz
   change stokesPressureForm D (stokesRectanglePZeroExpansion M (c ∘ A.owner)) u = 0 at hz
   rw [stokesRectanglePZeroExpansion_apply] at hz
-  simpa only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul, rectanglePressureBasis_row,
+  simpa only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul, stokesRectanglePressureBasis_pressureForm_eq_cellIntegral,
     Function.comp_apply, c, ite_mul, one_mul, zero_mul, stokesRectangleMacroelementCells,
     Finset.sum_filter] using hz
 
