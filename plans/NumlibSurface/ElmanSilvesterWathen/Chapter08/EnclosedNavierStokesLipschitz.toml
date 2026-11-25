@@ -1,0 +1,8 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "exists_weakNavierStokes_enclosed_lipschitzPlanar_forLoad"
+
+[[node]]
+id = "exists_weakNavierStokes_enclosed_lipschitzPlanar"
+source = "elman2014finite, Eqs. (8.10)–(8.13), enclosed planar Lipschitz case"

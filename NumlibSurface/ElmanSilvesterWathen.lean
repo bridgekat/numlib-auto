@@ -427,6 +427,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.NavierStokesCompactNonlinear
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.LipschitzCompactVelocityEmbedding
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedNavierStokesExistence
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedNavierStokesC1
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedNavierStokesLipschitz
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedPicard
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedSmallDataNewton
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedSmallDataResidual
@@ -608,10 +609,9 @@ analysis gives the residual and mixed Newton derivative, the Picard–Oseen equi
 and local Newton and strict small-data velocity convergence under their stability hypotheses.
 Under continuous coercivity, cancellation and inf–sup hypotheses, the solenoidal Oseen
 fixed point gives a small-data solution and recovers its mean-zero pressure.
-On bounded connected planar $C^1$ enclosures, every continuous momentum load
-has a weak solution with mean-zero pressure at each positive viscosity.
-The bounded Lipschitz extension of $H^1$ also gives the compact physical planar
-inclusion into $L^4$.
+On bounded connected planar Lipschitz enclosures, every continuous momentum load
+has a weak solution with mean-zero pressure at each positive viscosity. The physical
+$H^1$ extension gives the compact planar inclusion into $L^4$ used in this proof.
 The Galerkin system
 gives Oseen and Newton linearizations and the coefficient Jacobian. The enclosed-flow
 analysis gives the mixed error identity and small-data Galerkin estimates. Chapter 9 gives block
@@ -926,11 +926,10 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
   multidirectional sweep estimates, concrete streamline mesh hierarchies, and geometric
   two-grid smoothing and approximation bounds are pending.
-* **Chapter 8.** The step outlet trace regularity, one-sided plate traces, and weak
-  existence on general Lipschitz and spatial domains remain pending, along with
-  approximation of general nonsingular branches,
-  geometric rates beyond the fitted enclosures, and reliability for general mixed-boundary
-  and nonrectangular meshes are pending.
+* **Chapter 8.** The step outlet trace regularity, one-sided plate traces, weak existence
+  on spatial domains, approximation of general nonsingular branches, geometric rates beyond
+  the fitted enclosures, and reliability on general mixed-boundary and nonrectangular meshes
+  remain pending.
 * **Chapter 9.** Mesh boundary conditions for the pressure models, the remaining pressure stabilizers,
   the assembled gauge pressure-operator hypotheses, PCD spectral bounds, and iterative
   experiments are pending.

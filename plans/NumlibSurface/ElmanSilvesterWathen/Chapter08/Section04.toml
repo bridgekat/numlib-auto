@@ -132,9 +132,13 @@ id = "enclosedNavierStokes_continuous_smallData_exists"
 kind = "theorem"
 source = 'elman2014finite, §§8.2.1 and 8.4'
 desc = '''
-Instantiate the strict continuous small-data theorem in the full homogeneous trace kernel on the physical domain. Verify continuous inf–sup for the mean-zero pressure realization and the divergence range, Sobolev convection cancellation, and energy-norm bounds used by exists_weakNavierStokes_meanZero_of_smallData.
+Arbitrary-force weak existence is proved in the physical full homogeneous trace
+on bounded connected planar Lipschitz domains. Instantiate the quantitative
+small-data estimates in that trace with the physical divergence lift, coercivity,
+and Sobolev convection cancellation, and extend the geometric inputs to three dimensions.
 '''
-deps = ["IsEnclosedNavierStokesSolution", "enclosedNavierStokes_smallData_unique"]
+deps = ["IsEnclosedNavierStokesSolution", "enclosedNavierStokes_smallData_unique",
+        "exists_weakNavierStokes_enclosed_lipschitzPlanar"]
 
 [[node]]
 id = "enclosedNavierStokes_fullTrace_meanZero_equiv"
