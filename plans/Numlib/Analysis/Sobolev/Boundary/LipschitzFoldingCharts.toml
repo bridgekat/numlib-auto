@@ -1,0 +1,4 @@
+namespace = "IsLipschitzDomain"
+
+[[node]]
+id = "exists_local_fold"

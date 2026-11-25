@@ -1,0 +1,8 @@
+namespace = "BoundaryData.TraceFamily"
+
+[[node]]
+id = "hasWeakIteratedLineDerivOn_indicator_of_traceL_eq_zero"
+
+[[node]]
+id = "indicator_memSobolevMultiIndex_of_traceL_eq_zero"
+source = "brezis2011functional, Chapter 9, Comments 7(ii)"

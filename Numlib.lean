@@ -355,6 +355,11 @@ import Numlib.Analysis.Sobolev.Boundary.ContDiffLipschitz
 import Numlib.Analysis.Sobolev.Boundary.SegmentDomainCompactness
 import Numlib.Analysis.Sobolev.Boundary.LipschitzGraphOverlap
 import Numlib.Analysis.Sobolev.Boundary.LipschitzAtlas
+import Numlib.Analysis.Sobolev.Boundary.LipschitzGraphReflection
+import Numlib.Analysis.Sobolev.Boundary.LipschitzSobolev
+import Numlib.Analysis.Sobolev.Boundary.LipschitzFoldingCharts
+import Numlib.Analysis.Sobolev.Boundary.LocalFoldExtension
+import Numlib.Analysis.Sobolev.Boundary.LipschitzExtension
 import Numlib.Analysis.Sobolev.LipschitzStarShapedCover
 import Numlib.Analysis.Sobolev.Boundary.HausdorffGraphMeasure
 import Numlib.Analysis.Sobolev.Boundary.HausdorffBoundaryMeasure
@@ -366,6 +371,9 @@ import Numlib.Analysis.Sobolev.Boundary.BogovskiiRadialFourier
 import Numlib.Analysis.Sobolev.Boundary.BogovskiiRadialL2
 import Numlib.Analysis.Sobolev.Boundary.BogovskiiRegularBound
 import Numlib.Analysis.Sobolev.Boundary.Kernel
+import Numlib.Analysis.Sobolev.Boundary.TraceZeroExtension
+import Numlib.Analysis.Sobolev.Boundary.SegmentDomainKernel
+import Numlib.Analysis.Sobolev.Boundary.LipschitzKernel
 import Numlib.Analysis.Sobolev.Boundary.Polygon
 import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
 import Numlib.Analysis.Sobolev.Boundary.PolygonFluxResidual
@@ -376,6 +384,7 @@ import Numlib.Analysis.Sobolev.Boundary.Trace
 import Numlib.Analysis.Sobolev.Calculus
 import Numlib.Analysis.Sobolev.Chart
 import Numlib.Analysis.Sobolev.Compactness
+import Numlib.Analysis.Sobolev.PlanarCompactness
 import Numlib.Analysis.Sobolev.CoverCompactness
 import Numlib.Analysis.Sobolev.Cutoff
 import Numlib.Analysis.Sobolev.Density

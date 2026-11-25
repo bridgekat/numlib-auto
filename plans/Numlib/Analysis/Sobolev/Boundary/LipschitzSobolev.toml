@@ -1,0 +1,10 @@
+namespace = "LipschitzWith"
+
+[[node]]
+id = "exists_lipschitzWith_mul_of_bound"
+
+[[node]]
+id = "hasWeakIteratedLineDerivOn_fderiv_apply_of_hasCompactSupport"
+
+[[node]]
+id = "memSobolevEuclidean_one_of_hasCompactSupport"

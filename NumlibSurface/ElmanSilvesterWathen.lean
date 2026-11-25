@@ -233,6 +233,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesBogovskiiBoundedSmooth
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesBogovskiiRightInverse
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesDivergenceCover
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesLipschitzDivergence
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesLipschitzTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesPressureOverlap
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesZeroExtension
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangleCellDivergence
@@ -371,6 +372,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.StepOutletPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.BlasiusSlitTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.BlasiusSimilarity
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.PlanarCompactVelocityEmbedding
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StrongToWeak
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.PoiseuilleReproduction
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.PressureGauge
@@ -422,6 +424,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevTripleProduct
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevConvectionFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevConvectionSmallData
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.NavierStokesCompactNonlinearity
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.LipschitzCompactVelocityEmbedding
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedNavierStokesExistence
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedNavierStokesC1
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedPicard
@@ -550,7 +553,9 @@ A simply connected open planar domain admits a stream function for a $C^1$
 divergence-free velocity.
 Componentwise Green identities give the weak equations
 for Sobolev-strong data and closure-regular classical fields. The weak saddle formulation
-gives uniqueness under coercivity and the inf–sup condition. The mixed Galerkin analysis
+gives uniqueness under coercivity and the inf–sup condition. On bounded Lipschitz domains
+the full Dirichlet trace kernel is the componentwise homogeneous Sobolev space.
+The mixed Galerkin analysis
 gives the saddle matrix, identifies the discrete pressure kernel, proves the essential flux
 condition, and gives the rectangular four-cell divergence, mass, stiffness, and jump
 matrices and their checkerboard stabilization. On eight congruent bricks the physical
@@ -605,6 +610,8 @@ Under continuous coercivity, cancellation and inf–sup hypotheses, the solenoid
 fixed point gives a small-data solution and recovers its mean-zero pressure.
 On bounded connected planar $C^1$ enclosures, every continuous momentum load
 has a weak solution with mean-zero pressure at each positive viscosity.
+The bounded Lipschitz extension of $H^1$ also gives the compact physical planar
+inclusion into $L^4$.
 The Galerkin system
 gives Oseen and Newton linearizations and the coefficient Jacobian. The enclosed-flow
 analysis gives the mixed error identity and small-data Galerkin estimates. Chapter 9 gives block

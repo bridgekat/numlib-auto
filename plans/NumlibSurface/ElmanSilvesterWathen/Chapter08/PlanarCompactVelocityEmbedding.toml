@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "NavierStokesL4Embedding.exists_compact_ofExtensionTwo"
+source = "elman2014finite, Section 8.2"

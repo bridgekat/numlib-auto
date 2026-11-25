@@ -1,0 +1,5 @@
+namespace = "HasSegmentProperty"
+
+[[node]]
+id = "mem_zero_of_indicator_memSobolev"
+source = "brezis2011functional, Proposition 9.18, segment-domain version"

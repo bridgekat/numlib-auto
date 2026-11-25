@@ -1,0 +1,8 @@
+namespace = "IsLipschitzDomain"
+
+[[node]]
+id = "exists_extensionL_two"
+source = "han2009theoretical, Section 7.3, Lipschitz extension at exponent two"
+
+[[node]]
+id = "isSobolevExtensionDomain_two"

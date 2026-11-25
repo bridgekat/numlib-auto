@@ -1,0 +1,25 @@
+namespace = "EuclideanSpace"
+
+[[node]]
+id = "graphVerticalReflection"
+
+[[node]]
+id = "graphVerticalFold"
+
+[[node]]
+id = "graphVerticalFold_of_ge"
+
+[[node]]
+id = "graphVerticalFold_of_le"
+
+[[node]]
+id = "continuous_graphVerticalReflection"
+
+[[node]]
+id = "lipschitzWith_graphVerticalFold"
+
+[[node]]
+id = "measurePreserving_graphVerticalReflection"
+
+[[node]]
+id = "map_volume_graphVerticalFold"

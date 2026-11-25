@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Sobolev.Boundary.ContDiffDomain
-import Numlib.Analysis.Sobolev.Zero
+import Numlib.Analysis.Sobolev.Boundary.TraceZeroExtension
 import Numlib.MeasureTheory.Integral.Bochner.Basic
 import Numlib.MeasureTheory.Integral.IntervalIntegral
 
@@ -124,41 +124,8 @@ theorem hasWeakIteratedLineDerivOn_indicator_of_traceL_eq_zero (p : ℝ≥0∞) 
     (i : Fin (d + 1)) :
     HasWeakIteratedLineDerivOn ![EuclideanSpace.single i (1 : ℝ)]
       ((Ω : Set 𝔼).indicator (fn u))
-      ((Ω : Set 𝔼).indicator (weakDeriv u (MultiIndexLE.single i))) ⊤ volume where
-  locallyIntegrableOn :=
-    ((SobolevMultiIndexZero.memLp_indicator_fn u).locallyIntegrable Fact.out).locallyIntegrableOn _
-  locallyIntegrableOn_weakDeriv :=
-    ((SobolevMultiIndexZero.memLp_indicator_weakDeriv u _).locallyIntegrable
-      Fact.out).locallyIntegrableOn _
-  integral_smul_eq φ := by
-    have hG := hΩ.green_contDiff hb p hp u (φ.contDiff.of_le (by simp)) φ.hasCompactSupport i
-    have h0 : ∫ x, (hΩ.traceL hb p hp u : 𝔼 → ℝ) x * φ x * hΩ.outwardNormal hb x i
-        ∂(hΩ.boundaryMeasure hb) = 0 := by
-      rw [hu]
-      refine integral_eq_zero_of_ae ?_
-      filter_upwards [Lp.coeFn_zero ℝ p (hΩ.boundaryMeasure hb)] with x hx
-      rw [hx, Pi.zero_apply, zero_mul, zero_mul]
-    rw [h0] at hG
-    have hΩm := Ω.isOpen.measurableSet
-    simp only [Opens.coe_top, Measure.restrict_univ, iteratedFDeriv_one_apply,
-      Matrix.cons_val_zero, smul_eq_mul, pow_one]
-    have e1 : (fun x ↦ fderiv ℝ φ x (EuclideanSpace.single i 1) * (Ω : Set 𝔼).indicator (fn u) x)
-        = (Ω : Set 𝔼).indicator fun x ↦ fderiv ℝ φ x (EuclideanSpace.single i 1) * fn u x := by
-      funext x
-      rw [Set.indicator_mul_right]
-    have e2 : (fun x ↦ φ x * (Ω : Set 𝔼).indicator (weakDeriv u (MultiIndexLE.single i)) x)
-        = (Ω : Set 𝔼).indicator fun x ↦ φ x * weakDeriv u (MultiIndexLE.single i) x := by
-      funext x
-      rw [Set.indicator_mul_right]
-    rw [e1, e2, integral_indicator hΩm, integral_indicator hΩm]
-    have e3 : ∫ x in (Ω : Set 𝔼), fderiv ℝ φ x (EuclideanSpace.single i 1) * fn u x
-        = ∫ x in (Ω : Set 𝔼), fn u x * fderiv ℝ φ x (EuclideanSpace.single i 1) :=
-      integral_congr_ae (Eventually.of_forall fun x ↦ mul_comm _ _)
-    have e4 : ∫ x in (Ω : Set 𝔼), φ x * weakDeriv u (MultiIndexLE.single i) x
-        = ∫ x in (Ω : Set 𝔼), weakDeriv u (MultiIndexLE.single i) x * φ x :=
-      integral_congr_ae (Eventually.of_forall fun x ↦ mul_comm _ _)
-    rw [e3, e4]
-    linarith
+      ((Ω : Set 𝔼).indicator (weakDeriv u (MultiIndexLE.single i))) ⊤ volume :=
+  (hΩ.traceFamily hb).hasWeakIteratedLineDerivOn_indicator_of_traceL_eq_zero p hp hu i
 
 /-- Let $\Omega \subseteq \mathbb{R}^{d+1}$ be a bounded open set of class $C^1$, let
 $1 \le p < \infty$, and let $u \in W^{1,p}(\Omega)$ have trace $\gamma u = 0$. Then the
@@ -172,14 +139,8 @@ membership of the extensions by zero of $u$ and of its partial derivatives. -/
 theorem indicator_memSobolevMultiIndex_of_traceL_eq_zero (p : ℝ≥0∞) [Fact (1 ≤ p)]
     (hp : p ≠ ⊤) {u : SobolevEuclidean (d + 1) 1 p Ω} (hu : hΩ.traceL hb p hp u = 0) :
     MemSobolevMultiIndex (EuclideanSpace.basisFun (Fin (d + 1)) ℝ).toBasis
-      ((Ω : Set 𝔼).indicator (fn u)) 1 p ⊤ volume := by
-  refine SobolevEuclidean.memSobolevMultiIndex_one_of_forall (Ω := ⊤) ?_
-    (G := fun i ↦ (Ω : Set 𝔼).indicator (weakDeriv u (MultiIndexLE.single i))) (fun i ↦ ?_)
-    fun i ↦ hΩ.hasWeakIteratedLineDerivOn_indicator_of_traceL_eq_zero hb p hp hu i
-  · simpa only [Opens.coe_top, Measure.restrict_univ] using
-      SobolevMultiIndexZero.memLp_indicator_fn u
-  · simpa only [Opens.coe_top, Measure.restrict_univ] using
-      SobolevMultiIndexZero.memLp_indicator_weakDeriv u (MultiIndexLE.single i)
+      ((Ω : Set 𝔼).indicator (fn u)) 1 p ⊤ volume :=
+  (hΩ.traceFamily hb).indicator_memSobolevMultiIndex_of_traceL_eq_zero p hp hu
 
 /-- Let $\Omega \subseteq \mathbb{R}^{d+1}$ be a bounded open set of class $C^1$ and let
 $1 \le p < \infty$. If $u \in W^{1,p}(\Omega)$ has trace $\gamma u = 0$, then

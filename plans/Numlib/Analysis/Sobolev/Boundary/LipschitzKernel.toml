@@ -1,0 +1,11 @@
+namespace = "IsLipschitzDomain"
+
+[[node]]
+id = "mem_zero_of_traceL_eq_zero"
+
+[[node]]
+id = "traceL_eq_zero_iff_mem_zero"
+source = "han2009theoretical, Theorem 7.3.11"
+
+[[node]]
+id = "ker_traceL_eq_zero"
