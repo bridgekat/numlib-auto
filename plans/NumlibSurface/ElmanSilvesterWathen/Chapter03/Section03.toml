@@ -130,9 +130,9 @@ deps = ["macroelementStability", "finrank_stokesTriangleP2Star"]
 [[node]]
 id = 'spatialStokesPairs'
 kind = 'definition'
-desc = 'The tetrahedral P₂* velocity space has the four cubic face bubbles, the quartic interior bubble, and fifteen local coefficients per component. Establish global conformity and stability for this enriched discontinuous affine pair and the tetrahedral P₂–P₁ pair. Prove stability for brick Q₂–Q₁ and Q₂–P_{−1}, internal-face stabilization for the eight-brick macroelement, and the growth of the unstabilized Q₁–P₀ pressure kernel on cubical grids.'
+desc = 'The tetrahedral P₂* velocity space has the four cubic face bubbles, the quartic interior bubble, and fifteen local coefficients per component. Establish global conformity and stability for this enriched discontinuous affine pair and the tetrahedral P₂–P₁ pair. The eight-brick Q₁–P₀ patch has four alternating null modes besides the constant, and its normalized internal-face jump penalty vanishes exactly on constants. Establish global brick Q₂–Q₁ and Q₂–P_{−1} stability and the growth of the unstabilized Q₁–P₀ pressure kernel on cubical grids.'
 source = 'elman2014finite, §3.3.4, (3.100)'
-deps = ["macroelementStability", "stokesJumpStabilization", "finrank_stokesTetrahedronP2Star"]
+deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star", "stokesBrickMacroelementPressureRows_kernel", "stokesBrickMacroelementJump_self_eq_zero_iff"]
 
 [[node]]
 id = 'q1p0MacroelementCellIntegral_eq_cartesian'

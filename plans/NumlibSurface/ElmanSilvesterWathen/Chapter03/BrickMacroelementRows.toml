@@ -1,0 +1,25 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesBrickLinearHat'
+source = 'elman2014finite, §3.3.4, (3.100), physical affine endpoint shape'
+
+[[node]]
+id = 'stokesBrickLinearHat_endpoints'
+source = 'elman2014finite, §3.3.4, (3.100), affine endpoint values'
+
+[[node]]
+id = 'stokesBrickMacroelementCenterShape'
+source = 'elman2014finite, §3.3.4, (3.100), local Cartesian Q₁ shape'
+
+[[node]]
+id = 'stokesBrickMacroelementCenterShape_pressureRow'
+source = 'elman2014finite, §3.3.4, (3.100), signed integrated trilinear shape derivative'
+
+[[node]]
+id = 'stokesBrickMacroelementFaceMeasure'
+source = 'elman2014finite, §3.3.4, (3.100), physical planar arclength-product measure'
+
+[[node]]
+id = 'stokesBrickMacroelementFaceMeasure_real_univ'
+source = 'elman2014finite, §3.3.4, (3.100), total internal face area'

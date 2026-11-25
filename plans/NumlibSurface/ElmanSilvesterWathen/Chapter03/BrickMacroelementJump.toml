@@ -1,0 +1,21 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesBrickMacroelementFaceCells'
+source = 'elman2014finite, §3.3.4, (3.100), twelve interior face incidences'
+
+[[node]]
+id = 'stokesBrickMacroelementFaceJump'
+source = 'elman2014finite, §3.3.4, (3.100), oriented constant-pressure jump'
+
+[[node]]
+id = 'stokesBrickMacroelementJump'
+source = 'elman2014finite, §3.3.4, (3.100), normalized physical jump stabilization'
+
+[[node]]
+id = 'stokesBrickMacroelementJump_eq'
+source = 'elman2014finite, §3.3.4, (3.100), pressure jump form on the congruent macroelement'
+
+[[node]]
+id = 'stokesBrickMacroelementJump_self_eq_zero_iff'
+source = 'elman2014finite, §3.3.4, (3.100), constant kernel of the physical jump penalty'

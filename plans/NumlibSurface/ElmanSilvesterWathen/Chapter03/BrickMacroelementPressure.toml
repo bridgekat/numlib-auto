@@ -1,0 +1,25 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesBrickPressureModes'
+source = 'elman2014finite, §3.3.4, (3.100), eight sign modes'
+
+[[node]]
+id = 'stokesBrickMacroelementCellSign'
+source = 'elman2014finite, §3.3.4, (3.100), cell octant signs'
+
+[[node]]
+id = 'stokesBrickMacroelementPressureRows'
+source = 'elman2014finite, §3.3.4, (3.100), assembled center-node divergence rows'
+
+[[node]]
+id = 'stokesBrickMacroelementPressureRows_eq'
+source = 'elman2014finite, §3.3.4, (3.100), orientation and quarter-face weights'
+
+[[node]]
+id = 'stokesBrickPressureModes_expansion'
+source = 'elman2014finite, §3.3.4, (3.100), orthogonal pressure decomposition'
+
+[[node]]
+id = 'stokesBrickMacroelementPressureRows_kernel'
+source = 'elman2014finite, §3.3.4, (3.100), constant and four alternating null modes'
