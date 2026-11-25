@@ -380,7 +380,7 @@ incompressible flow, mass localization on interior control volumes, the pressure
 identity, and the divergence of Newtonian stress. Its potential-flow analysis gives
 path independence of the signed line integral on simply connected open domains
 and Bernoulli's pressure formula for smooth potential flow.
-Chapter 1 contains the classical boundary equations, the square and
+Chapter 1 contains the classical boundary equations, the square sine-series solution, and the
 L-shaped reference domains, and the rational harmonic solution on the square. It also
 gives continuous and discrete Neumann compatibility and uniqueness, the mixed-boundary
 weak formulation and its classical converse under closure regularity, tensor-product
@@ -724,8 +724,7 @@ GMRES bound for exact invertible block preconditioning.
 
 ## Not formalized
 
-* **Chapter 1.** The square sine-series solution and the regularity of the corner profile
-  are pending. Global tetrahedral and tensor-product spaces, concrete essential
+* **Chapter 1.** The regularity of the corner profile is pending. Global tetrahedral and tensor-product spaces, concrete essential
   trace assembly for cut edges, stiffness pullback for the resulting mapped shapes,
   construction of the canonical uniform square grid and other rectangular refinement
   certificates, higher-order conformity, and higher-order

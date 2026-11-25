@@ -201,6 +201,7 @@ import Numlib.Analysis.Fourier.FourierIntegral
 import Numlib.Analysis.Fourier.LogSingleLayer
 import Numlib.Analysis.Fourier.OddExtension
 import Numlib.Analysis.Fourier.Periodisation
+import Numlib.Analysis.Fourier.QuadraticSineSeries
 import Numlib.Analysis.Fourier.SineBasis
 import Numlib.Analysis.Fourier.SineCosineTransform
 import Numlib.Analysis.Fourier.TrigonometricBasis

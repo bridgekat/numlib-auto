@@ -21,6 +21,54 @@ id = 'squareDomain'
 source = 'elman2014finite, §1.1'
 
 [[node]]
+id = "mem_closure_squareDomain_iff"
+source = "elman2014finite, Example 1.1.1 and (1.5)"
+
+[[node]]
+id = "squarePoissonSeriesTerm"
+source = "elman2014finite, Example 1.1.1 and (1.5)"
+
+[[node]]
+id = "squarePoissonCorrection"
+source = "elman2014finite, Example 1.1.1 and (1.5)"
+
+[[node]]
+id = "squarePoissonSeriesSolution"
+source = "elman2014finite, Example 1.1.1 and (1.5)"
+
+[[node]]
+id = "squarePoissonSeriesTerm_eq_sinh"
+source = "elman2014finite, Example 1.1.1 and (1.5)"
+
+[[node]]
+id = "tendstoUniformlyOn_squarePoissonCorrection"
+source = "elman2014finite, Example 1.1.1 and (1.5)"
+
+[[node]]
+id = "tendstoUniformlyOn_squarePoissonSeriesSolution"
+source = "elman2014finite, Example 1.1.1 and (1.5)"
+
+[[node]]
+id = "continuousOn_squarePoissonSeriesSolution"
+source = "elman2014finite, Example 1.1.1 and (1.5)"
+
+[[node]]
+id = "squarePoissonSeriesSolution_zero_on_frontier"
+source = "elman2014finite, Example 1.1.1 and (1.5)"
+
+[[node]]
+id = "squarePoissonSeriesSolution_eq_series"
+source = "elman2014finite, Example 1.1.1 and (1.5)"
+
+[[node]]
+id = "harmonicOnNhd_squarePoissonCorrection"
+source = "elman2014finite, Example 1.1.1 and (1.5)"
+
+[[node]]
+id = 'example_1_1_1'
+source = 'elman2014finite, Example 1.1.1, (1.5)'
+
+[[node]]
 id = 'lShapedDomain'
 source = 'elman2014finite, §1.1'
 
@@ -31,12 +79,6 @@ source = 'elman2014finite, §1.1, (1.6)'
 [[node]]
 id = 'squareAnalyticSolution'
 source = 'elman2014finite, §1.1, (1.7)'
-
-[[node]]
-id = 'example_1_1_1'
-kind = 'theorem'
-desc = 'The constant unit source and zero trace square problem has the stated odd-k sine–hyperbolic-sine series solution. Subtract 16/π³ times the sum of sin(kπ(1+x)/2)(sinh(kπ(1+y)/2)+sinh(kπ(1−y)/2))/(k³ sinh(kπ)) from (1−x²)/2. Justify differentiation on compact interior sets and convergence at the boundary.'
-source = 'elman2014finite, Example 1.1.1, (1.5)'
 
 [[node]]
 id = 'example_1_1_2'

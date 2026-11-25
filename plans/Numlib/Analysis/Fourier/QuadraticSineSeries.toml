@@ -1,0 +1,17 @@
+desc = "The half-range sine series of a quadratic on the reference interval."
+
+[[node]]
+id = "quadraticSineCoefficient"
+source = "elman2014finite, Example 1.1.1 and (1.5)"
+
+[[node]]
+id = "quadraticSineCoefficient_nonneg"
+source = "elman2014finite, Example 1.1.1 and (1.5)"
+
+[[node]]
+id = "quadraticSineCoefficient_summable"
+source = "elman2014finite, Example 1.1.1 and (1.5)"
+
+[[node]]
+id = "hasSum_quadratic_sine_series"
+source = "elman2014finite, Example 1.1.1 and (1.5)"
