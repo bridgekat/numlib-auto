@@ -59,3 +59,7 @@ source = 'elman2014finite, Remark 1.20, homogeneous estimate with the domain and
 [[node]]
 id = 'parallelogramLinearPart_single'
 source = 'elman2014finite, Remark 1.20, affine chart columns from incident edges'
+
+[[node]]
+id = 'poissonPartitionDerivativeSq_eq_sum'
+source = 'elman2014finite, Remark 1.20, summation of physical cell estimates'

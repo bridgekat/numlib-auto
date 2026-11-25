@@ -1,0 +1,22 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+desc = "Sum the physical local estimates, extend the bounds to weak H², and apply Galerkin best approximation."
+
+[[node]]
+id = "PoissonConvexQuadrilateralMesh.BilinearBounds"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "poissonBilinearQ1Interpolation_gradNorm_le_of_contDiff"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "remark_1_20_bilinear_mixed_of_contDiff"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "poissonBilinearQ1Interpolation_gradNorm_le"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "remark_1_20_bilinear_mixed"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"

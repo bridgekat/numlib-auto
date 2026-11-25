@@ -1,0 +1,26 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+desc = "Physical and reference L² estimates under bilinear change of variables."
+
+[[node]]
+id = "poissonReferenceSquare_eq_quadInterior"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "volume_restrict_poissonReferenceSquare"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "quadrilateralElement_lintegral"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "bilinearCell_eLpNorm_pullback_le"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "bilinearCell_eLpNorm_le_pullback"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "bilinearCell_sobolevSeminorm_one_le_pullback"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"

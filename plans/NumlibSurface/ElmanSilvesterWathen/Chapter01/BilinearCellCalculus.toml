@@ -1,0 +1,34 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+desc = "Identify the assembled Q₁ interpolant with physical bilinear cell interpolation."
+
+[[node]]
+id = "quadrilateralElementMap_contDiff_order"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "bilinearQ1Interpolate"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "bilinearQ1Interpolate_pullback"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "referenceQ1_contDiff"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "referenceQ1_reproduces_bilinear_affine"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "bilinearQ1Interpolate_reproduces_affine"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "referenceQ1_sub"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "PoissonConvexQuadrilateralMesh.q1Interpolate_eqOn_bilinear"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"

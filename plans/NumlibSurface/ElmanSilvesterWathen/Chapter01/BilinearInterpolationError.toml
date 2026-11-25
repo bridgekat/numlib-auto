@@ -1,0 +1,18 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+desc = "Control the smooth local error by the physical Hessian and scaled chart data."
+
+[[node]]
+id = "bilinearCell_centered_hessian_le"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "BilinearCellScaling"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "poissonBilinearQ1_interpolation_gradient_le"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "poissonBilinearQ1_assembled_cell_gradient_le"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"

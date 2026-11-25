@@ -1,0 +1,6 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+desc = "Reference Poincaré estimates for the pulled-back first derivative."
+
+[[node]]
+id = "referenceSquare_eLpNorm_sub_const_le"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"

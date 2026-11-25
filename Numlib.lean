@@ -19,6 +19,7 @@ import Numlib.Analysis.Calculus.AddTorsor.AffineMap
 import Numlib.Analysis.Calculus.AnchoredLipschitz
 import Numlib.Analysis.Calculus.AnchoredLipschitzDerivs
 import Numlib.Analysis.Calculus.ClosedOneForm
+import Numlib.Analysis.Calculus.SecondOrderChainRule
 import Numlib.Analysis.Calculus.ContDiffConstOffCompact
 import Numlib.Analysis.Calculus.ContDiffMapIcc
 import Numlib.Analysis.Calculus.ContDiffOnClosure
@@ -385,6 +386,7 @@ import Numlib.Analysis.Sobolev.Reflection
 import Numlib.Analysis.Sobolev.RemovableSingularity
 import Numlib.Analysis.Sobolev.SeminormCompare
 import Numlib.Analysis.Sobolev.FirstOrderSeminorm
+import Numlib.Analysis.Sobolev.SmoothSeminorm
 import Numlib.Analysis.Sobolev.Simplex
 import Numlib.Analysis.Sobolev.Slobodeckij
 import Numlib.Analysis.Sobolev.Space

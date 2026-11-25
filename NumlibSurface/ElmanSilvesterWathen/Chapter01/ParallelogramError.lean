@@ -260,7 +260,8 @@ theorem PoissonConvexQuadrilateralMesh.q1Interpolate_eqOn_parallelogram
       rw [hG]]
   exact (congrFun (parallelogramQ1Interpolate_comp (M.strictConvex i) hp u) x).symm
 
-private theorem partitionDerivativeSq_eq_sum {Ω : Opens V} {I J : Type*}
+/-- The physical squared weak derivative seminorm is additive over a fitted finite partition. -/
+theorem poissonPartitionDerivativeSq_eq_sum {Ω : Opens V} {I J : Type*}
     [Fintype I] [Finite J] (P : AffineCellPartition Ω I J) {m : ℕ} {v : V → ℝ}
     (hv : MemSobolev v m 2 Ω volume) :
     poissonTriangleDerivativeSq Ω m v = ∑ i, poissonTriangleDerivativeSq (P.cell i) m v := by
@@ -307,7 +308,8 @@ theorem poissonParallelogramQ1Interpolation_gradNorm_le :
   have heu : fn (poissonH2ToH1 u) =ᵐ[volume.restrict (Ω : Set V)] v := hv
   have htotal : poissonTriangleDerivativeSq Ω 1 (fn e) ≤
       (A * β * h) ^ 2 * poissonTriangleDerivativeSq Ω 2 v := by
-    rw [partitionDerivativeSq_eq_sum P (memSobolev_fn e), partitionDerivativeSq_eq_sum P hu,
+    rw [poissonPartitionDerivativeSq_eq_sum P (memSobolev_fn e),
+      poissonPartitionDerivativeSq_eq_sum P hu,
       Finset.mul_sum]
     refine Finset.sum_le_sum fun i _ => ?_
     let T := parallelogramLinearPart (M.strictConvex i)
