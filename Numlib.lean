@@ -348,6 +348,7 @@ import Numlib.Analysis.Sobolev.Boundary.GraphMeasure
 import Numlib.Analysis.Sobolev.Boundary.Kernel
 import Numlib.Analysis.Sobolev.Boundary.Polygon
 import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
+import Numlib.Analysis.Sobolev.Boundary.PolygonFluxResidual
 import Numlib.Analysis.Sobolev.Boundary.RegularOpenTriangulation
 import Numlib.Analysis.Sobolev.Boundary.SharedTriangleTrace
 import Numlib.Analysis.Sobolev.Boundary.Trace

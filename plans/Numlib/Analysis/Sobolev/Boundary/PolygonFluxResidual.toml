@@ -1,0 +1,13 @@
+namespace = "Triangulation"
+
+[[node]]
+id = "boundaryFluxResidual"
+
+[[node]]
+id = "boundaryFluxResidual_interior"
+
+[[node]]
+id = "boundaryFluxResidual_boundary"
+
+[[node]]
+id = "sum_boundaryFluxResidual_pairing"

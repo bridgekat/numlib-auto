@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCellResiduals
-import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
+import Numlib.Analysis.Sobolev.Boundary.PolygonFluxResidual
 import Mathlib.Topology.MetricSpace.Contracting
 
 /-!
@@ -915,6 +915,49 @@ private theorem cellMomentumPairing (ν : ℝ) (f : Fin 2 → StokesPressure D)
 
 set_option maxHeartbeats 1600000 in
 -- Elaborating the weak derivatives and Sobolev trace restrictions needs extra heartbeats.
+private theorem navierStokesResidual_eq_cellTractionPairings (A : NavierStokesL4Embedding D)
+    (ν : ℝ) (f : Fin 2 → StokesPressure D)
+    (uh v : StokesVelocity D) (ph q : StokesPressure D)
+    (w : ∀ K : mesh.elems, Fin 2 → H₂[K°[K]]) (p : ∀ K : mesh.elems, H₁[K°[K]])
+    (hw : ∀ K i, stokesVelocityOfH2 K°[K] (w K) i = navierStokesCellTest mesh K (uh i))
+    (hp : ∀ K, weakDeriv (p K) 0 = navierStokesCellL2 mesh K ph) :
+    navierStokesLoad D f v - ν * stokesVelocityForm D uh v -
+        navierStokesConvection D A uh uh v + stokesPressureForm D ph v +
+        stokesPressureForm D q uh =
+      ∑ K, (
+        let r := navierStokesCellResiduals (cellEmbedding mesh K) ν
+          (fun i => navierStokesCellL2 mesh K (f i)) (w K) (p K)
+        (∑ i, (Elliptic.load K°[K] (r.1 i) (navierStokesCellTest mesh K (v i)) -
+          cellTractionPairing mesh ν w p K i (v i))) + ⟪r.2, navierStokesCellL2 mesh K q⟫_ℝ) := by
+  have hF : navierStokesLoad D f v = ∑ K, ∑ i : Fin 2,
+      Elliptic.load K°[K] (navierStokesCellL2 mesh K (f i)) (navierStokesCellTest mesh K (v i)) := by
+    simp only [navierStokesLoad, sum_apply, ContinuousLinearMap.comp_apply]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun i _ => sum_cellLoad mesh (f i) (v i)
+  have hD : stokesVelocityForm D uh v = ∑ K, ∑ i : Fin 2,
+      Elliptic.dirichletForm K°[K] (stokesVelocityOfH2 K°[K] (w K) i)
+        (navierStokesCellTest mesh K (v i)) := by
+    simp only [stokesVelocityForm_apply, hw]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun i _ => sum_cellDiffusion mesh (uh i) (v i)
+  have hM := Finset.sum_congr (s₁ := (Finset.univ : Finset mesh.elems)) rfl
+    (fun K _ => Finset.sum_congr (s₁ := (Finset.univ : Finset (Fin 2))) rfl
+      fun i _ => cellMomentumPairing mesh ν f w p K i (v i))
+  rw [hF, hD, sum_cellConvection mesh A uh v w hw, sum_cellPressure mesh ph v p hp,
+    sum_cellContinuity mesh q uh w hw]
+  simp only [navierStokesCellResiduals,
+    Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.mul_sum]
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum] at hM
+  simp only [navierStokesCellResiduals] at hM
+  simp only [← Finset.mul_sum]
+  have hc : (∑ K, ⟪stokesDivergence K°[K] (stokesVelocityOfH2 K°[K] (w K)),
+      navierStokesCellL2 mesh K q⟫_ℝ) =
+      ∑ K, ⟪navierStokesCellL2 mesh K q,
+        stokesDivergence K°[K] (stokesVelocityOfH2 K°[K] (w K))⟫_ℝ :=
+    Finset.sum_congr rfl (fun _ _ => real_inner_comm _ _)
+  rw [hc]
+  linarith only [hM]
+
 /-- The ambient nonlinear residual is the sum of the physical cell momentum
 and continuity residuals and the negative outward traction jumps. The proof
 uses common Sobolev traces on interior edges and zero trace on exterior edges.
@@ -930,17 +973,6 @@ theorem navierStokesLocalizedResidual_eq (A : NavierStokesL4Embedding D)
         navierStokesConvection D A uh uh v + stokesPressureForm D ph v +
         stokesPressureForm D q uh =
       navierStokesLocalizedResidual mesh ν f w p v q := by
-  have hF : navierStokesLoad D f v = ∑ K, ∑ i : Fin 2,
-      Elliptic.load K°[K] (navierStokesCellL2 mesh K (f i)) (navierStokesCellTest mesh K (v i)) := by
-    simp only [navierStokesLoad, sum_apply, ContinuousLinearMap.comp_apply]
-    rw [Finset.sum_comm]
-    exact Finset.sum_congr rfl fun i _ => sum_cellLoad mesh (f i) (v i)
-  have hD : stokesVelocityForm D uh v = ∑ K, ∑ i : Fin 2,
-      Elliptic.dirichletForm K°[K] (stokesVelocityOfH2 K°[K] (w K) i)
-        (navierStokesCellTest mesh K (v i)) := by
-    simp only [stokesVelocityForm_apply, hw]
-    rw [Finset.sum_comm]
-    exact Finset.sum_congr rfl fun i _ => sum_cellDiffusion mesh (uh i) (v i)
   have hE :
       (∑ K, ∑ i : Fin 2, ∑ e : Fin 3, ∫ x,
         navierStokesTractionJump mesh ν w p K e i x * γ[K] (v i) x ∂λ[K,e]) =
@@ -949,25 +981,9 @@ theorem navierStokesLocalizedResidual_eq (A : NavierStokesL4Embedding D)
     rw [Finset.sum_comm (s := (Finset.univ : Finset mesh.elems)),
       Finset.sum_comm (s := (Finset.univ : Finset mesh.elems))]
     exact Finset.sum_congr rfl fun i _ => sum_tractionJump mesh hI ν w p i (v i) (hv i)
-  have hM := Finset.sum_congr (s₁ := (Finset.univ : Finset mesh.elems)) rfl
-    (fun K _ => Finset.sum_congr (s₁ := (Finset.univ : Finset (Fin 2))) rfl
-      fun i _ => cellMomentumPairing mesh ν f w p K i (v i))
-  rw [hF, hD, sum_cellConvection mesh A uh v w hw, sum_cellPressure mesh ph v p hp,
-    sum_cellContinuity mesh q uh w hw]
-  simp only [navierStokesLocalizedResidual, navierStokesCellResiduals,
-    Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.mul_sum]
+  rw [navierStokesResidual_eq_cellTractionPairings mesh A ν f uh v ph q w p hw hp]
+  simp only [navierStokesLocalizedResidual, Finset.sum_add_distrib, Finset.sum_sub_distrib]
   rw [hE]
-  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum] at hM
-  simp only [navierStokesCellResiduals] at hM
-  simp only [← Finset.mul_sum]
-  have hc : (∑ K, ⟪stokesDivergence K°[K] (stokesVelocityOfH2 K°[K] (w K)),
-      navierStokesCellL2 mesh K q⟫_ℝ) =
-      ∑ K, ⟪navierStokesCellL2 mesh K q,
-        stokesDivergence K°[K] (stokesVelocityOfH2 K°[K] (w K))⟫_ℝ :=
-    Finset.sum_congr rfl (fun _ _ => real_inner_comm _ _)
-  rw [hc]
-  linarith only [hM]
-
 
 /-- **Equation (8.63)** of [elman2014finite] on an enclosed planar triangulation.
 The pressure may jump across cells. Each test is conforming and has zero outer
@@ -986,6 +1002,107 @@ theorem equation_8_63 (A : NavierStokesL4Embedding D) (hI : mesh.InteriorEdgesSu
       navierStokesLocalizedResidual mesh ν f w r v q :=
   (equation_8_61 D A hu uh ph v q).trans
     (navierStokesLocalizedResidual_eq mesh A hI ν f uh v ph q w r hw hr hv)
+
+local notation "ΓN[" ΓD "]" => frontier (D : Set V₂) \ ΓD
+
+/-- The contribution of every triangle to the mixed-boundary residual,
+including outward traction minus the prescribed natural traction on the
+exterior part that is free for the test. -/
+noncomputable def navierStokesMixedLocalizedResidual (ν : ℝ) (f : Fin 2 → StokesPressure D)
+    (ΓD : Set V₂) (gN : StokesBoundaryValues (mesh.boundaryData.σ.restrict ΓN[ΓD]))
+    (w : ∀ K : mesh.elems, Fin 2 → H₂[K°[K]]) (p : ∀ K : mesh.elems, H₁[K°[K]])
+    (v : StokesVelocity D) (q : StokesPressure D) : ℝ :=
+  ∑ K, (
+    let r := navierStokesCellResiduals (cellEmbedding mesh K) ν
+      (fun i => navierStokesCellL2 mesh K (f i)) (w K) (p K)
+    (∑ i, (Elliptic.load K°[K] (r.1 i) (navierStokesCellTest mesh K (v i)) -
+      ∑ e : Fin 3, ∫ x, mesh.boundaryFluxResidual
+        (fun L => navierStokesOutwardTraction (mesh.elemTraceFamily L) ν (w L) (p L) i)
+        ΓD (gN i) K e x * γ[K] (v i) x ∂λ[K,e])) + ⟪r.2, navierStokesCellL2 mesh K q⟫_ℝ)
+
+private theorem sum_mixedTractionResidual (hI : mesh.InteriorEdgesSubset) (ν : ℝ)
+    {ΓD : Set V₂} (hΓD : MeasurableSet ΓD)
+    (gN : StokesBoundaryValues (mesh.boundaryData.σ.restrict ΓN[ΓD]))
+    (w : ∀ K : mesh.elems, Fin 2 → H₂[K°[K]]) (p : ∀ K : mesh.elems, H₁[K°[K]])
+    (v : StokesVelocity D) (hv : stokesBoundaryTrace D (mesh.traceFamily hI) ΓD v = 0) :
+    (∑ K, ∑ i : Fin 2, ∑ e : Fin 3, ∫ x, mesh.boundaryFluxResidual
+      (fun L => navierStokesOutwardTraction (mesh.elemTraceFamily L) ν (w L) (p L) i)
+      ΓD (gN i) K e x * γ[K] (v i) x ∂λ[K,e]) =
+      (∑ K, ∑ i : Fin 2, cellTractionPairing mesh ν w p K i (v i)) -
+        stokesWeakLoad D (stokesBoundaryTrace D (mesh.traceFamily hI) ΓN[ΓD]) gN v := by
+  have htrace (i : Fin 2) :
+      Lp.monoMeasureL (μ := mesh.boundaryMeasure) (ν := mesh.boundaryMeasure.restrict ΓD)
+        Measure.restrict_le_self (mesh.traceL 2 p₂ (v i)) = 0 := by
+    have ht := congrArg (fun z : StokesBoundaryValues (mesh.boundaryMeasure.restrict ΓD) => z i) hv
+    exact ht
+  have h (i : Fin 2) :=
+    mesh.sum_boundaryFluxResidual_pairing hI
+      (fun L => navierStokesOutwardTraction (mesh.elemTraceFamily L) ν (w L) (p L) i)
+      hΓD (gN i) (v i) (htrace i)
+  rw [Finset.sum_comm (s := (Finset.univ : Finset mesh.elems)),
+    Finset.sum_comm (s := (Finset.univ : Finset mesh.elems))]
+  have hload : stokesWeakLoad D
+      (stokesBoundaryTrace D (mesh.traceFamily hI) ΓN[ΓD]) gN v =
+      ∑ i : Fin 2,
+        ⟪gN i, Chapter01.poissonBoundaryTrace (mesh.traceFamily hI) ΓN[ΓD] (v i)⟫_ℝ := by
+    change ⟪gN, stokesBoundaryTrace D (mesh.traceFamily hI) ΓN[ΓD] v⟫_ℝ = _
+    simp only [PiLp.inner_apply, stokesBoundaryTrace_apply]
+  rw [hload, ← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun i _ => h i
+
+set_option maxHeartbeats 1000000 in
+-- Rewriting the sum of boundary pairings elaborates dependent trace measures.
+/-- The ambient residual including prescribed natural traction equals the
+broken momentum, divergence, and mixed boundary traction residual pairings. -/
+theorem navierStokesMixedLocalizedResidual_eq (A : NavierStokesL4Embedding D)
+    (hI : mesh.InteriorEdgesSubset) (ν : ℝ) (f : Fin 2 → StokesPressure D)
+    {ΓD : Set V₂} (hΓD : MeasurableSet ΓD)
+    (gN : StokesBoundaryValues (mesh.boundaryData.σ.restrict ΓN[ΓD]))
+    (uh v : StokesVelocity D) (ph q : StokesPressure D)
+    (w : ∀ K : mesh.elems, Fin 2 → H₂[K°[K]]) (p : ∀ K : mesh.elems, H₁[K°[K]])
+    (hw : ∀ K i, stokesVelocityOfH2 K°[K] (w K) i = navierStokesCellTest mesh K (uh i))
+    (hp : ∀ K, weakDeriv (p K) 0 = navierStokesCellL2 mesh K ph)
+    (hv : stokesBoundaryTrace D (mesh.traceFamily hI) ΓD v = 0) :
+    (navierStokesLoad D f +
+      stokesWeakLoad D (stokesBoundaryTrace D (mesh.traceFamily hI) ΓN[ΓD]) gN) v -
+        ν * stokesVelocityForm D uh v - navierStokesConvection D A uh uh v +
+        stokesPressureForm D ph v + stokesPressureForm D q uh =
+      navierStokesMixedLocalizedResidual mesh ν f ΓD gN w p v q := by
+  have hR := navierStokesResidual_eq_cellTractionPairings mesh A ν f uh v ph q w p hw hp
+  have hE := sum_mixedTractionResidual mesh hI ν hΓD gN w p v hv
+  simp only [navierStokesMixedLocalizedResidual, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  rw [hE]
+  simp only [add_apply]
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib] at hR
+  linarith only [hR]
+
+/-- **Equation (8.63)** of [elman2014finite] on physical planar triangulations
+with mixed essential and natural data. The exterior residual subtracts the
+prescribed traction, and the pressure may jump across shared cell sides. -/
+theorem equation_8_63_mixed (A : NavierStokesL4Embedding D) (hI : mesh.InteriorEdgesSubset)
+    {ΓD : Set V₂} (hΓD : MeasurableSet ΓD) {ν : ℝ}
+    (f : Fin 2 → StokesPressure D)
+    (gN : StokesBoundaryValues (mesh.boundaryData.σ.restrict ΓN[ΓD]))
+    {gD : StokesBoundaryValues (mesh.boundaryMeasure.restrict ΓD)}
+    {u : StokesVelocity D} {p : StokesPressure D}
+    (hu : IsWeakNavierStokesForLoad D A
+      (stokesBoundaryTrace D (mesh.traceFamily hI) ΓD) gD ν
+      (navierStokesLoad D f +
+        stokesWeakLoad D (stokesBoundaryTrace D (mesh.traceFamily hI) ΓN[ΓD]) gN) u p)
+    (uh : StokesVelocity D) (ph : StokesPressure D)
+    (w : ∀ K : mesh.elems, Fin 2 → H₂[K°[K]]) (r : ∀ K : mesh.elems, H₁[K°[K]])
+    (hw : ∀ K i, stokesVelocityOfH2 K°[K] (w K) i = navierStokesCellTest mesh K (uh i))
+    (hr : ∀ K, weakDeriv (r K) 0 = navierStokesCellL2 mesh K ph)
+    (v : StokesVelocity D) (q : StokesPressure D)
+    (hv : stokesBoundaryTrace D (mesh.traceFamily hI) ΓD v = 0) :
+    navierStokesStokesForm D ν (u - uh) (p - ph) v q +
+      convectionDifference D A uh (u - uh) v =
+        navierStokesMixedLocalizedResidual mesh ν f ΓD gN w r v q := by
+  rw [← navierStokesMixedLocalizedResidual_eq mesh A hI ν f hΓD gN uh v ph q w r hw hr hv]
+  have hvel := hu.2.1 ⟨v, hv⟩
+  have hpres := hu.2.2 q
+  simp only [navierStokesStokesForm_apply, convectionDifference, add_sub_cancel, map_sub, sub_apply]
+  linarith only [hvel, hpres]
 
 end ResidualLocalization
 

@@ -95,6 +95,18 @@ id = "equation_8_63"
 source = 'elman2014finite, Eq. (8.63), physical planar triangulation'
 
 [[node]]
+id = "navierStokesMixedLocalizedResidual"
+source = 'elman2014finite, Eqs. (8.62)–(8.63), mixed essential and natural data'
+
+[[node]]
+id = "navierStokesMixedLocalizedResidual_eq"
+source = 'elman2014finite, Eqs. (8.61)–(8.63), mixed residual localization'
+
+[[node]]
+id = "equation_8_63_mixed"
+source = 'elman2014finite, Eq. (8.63), mixed physical planar triangulations'
+
+[[node]]
 id = "navierStokesCellResiduals_momentum_ae"
 source = "elman2014finite, §8.4.2, Eq. (8.63)"
 
@@ -103,12 +115,12 @@ id = "navierStokesResidualLocalizationOtherMeshes"
 kind = "theorem"
 source = 'elman2014finite, Eqs. (8.62)–(8.63), remaining geometry and boundary branches'
 desc = """
-Extend the localization to rectangular and other conforming cells with their physical
-Green and trace identities. For a mixed boundary extension and the minus sign in
-(8.63), use the discrete outward traction minus the prescribed natural traction.
-The enclosed-flow proof contains no natural boundary incidences.
+The enclosed and mixed identities on physical triangulations are proved. Extend the
+localization to the physical rectangular cell volumes and skeleton, cancelling the
+traction jumps on refinement edges inside a single rectangle. Use the same sign for
+any further conforming cell geometry.
 """
-deps = ["equation_8_63"]
+deps = ["equation_8_63_mixed"]
 
 [[node]]
 id = "lemma_8_10"
