@@ -1377,22 +1377,26 @@ theorem triangleEssentialEdgeUnion_subset_frontier (𝒯 : Triangulation Ω)
   obtain ⟨e, he, hx⟩ := Set.mem_iUnion₂.mp hx
   exact 𝒯.segment_subset_frontier_of_isBoundaryEdge (hboundary e he) hx
 
-private theorem triangleEssentialEdgeUnion_eq_zero_of_trace_on_part (𝒯 : Triangulation Ω)
+/-- A continuous boundary datum agrees pointwise with the continuous representative
+on any selected exterior edge covered almost everywhere by the measured part. -/
+theorem triangleEssentialEdgeUnion_eqOn_of_trace_on_part (𝒯 : Triangulation Ω)
     (hI : 𝒯.InteriorEdgesSubset) (edges : Finset (𝒯.elems × Fin 3))
     (hboundary : ∀ e ∈ edges, 𝒯.IsBoundaryEdge e.1 e.2)
     {Γ : Set (FlowSpace 2)}
     (hfull : ∀ e ∈ edges, ∀ᵐ x ∂edgeMeasure (e.1.val e.2) (e.1.val (e.2 + 1)), x ∈ Γ)
-    (u : SobolevEuclidean 2 1 2 Ω) {v : FlowSpace 2 → ℝ}
+    (u : SobolevEuclidean 2 1 2 Ω) {v g : FlowSpace 2 → ℝ}
     (hv : SobolevMultiIndex.fn u =ᵐ[volume.restrict (Ω : Set (FlowSpace 2))] v)
     (hc : ContinuousOn v (closure (Ω : Set (FlowSpace 2))))
-    (hzero : poissonBoundaryTrace (𝒯.traceFamily hI) Γ u = 0) :
-    Set.EqOn v 0 (triangleEssentialEdgeUnion 𝒯 edges) := by
+    (hcg : ContinuousOn g (triangleEssentialEdgeUnion 𝒯 edges))
+    (ht : (poissonBoundaryTrace (𝒯.traceFamily hI) Γ u : FlowSpace 2 → ℝ)
+      =ᵐ[𝒯.boundaryMeasure.restrict Γ] g) :
+    Set.EqOn v g (triangleEssentialEdgeUnion 𝒯 edges) := by
   let tr := 𝒯.traceFamily hI
-  have htrace : (poissonBoundaryTrace tr Γ u : FlowSpace 2 → ℝ) =ᵐ[𝒯.boundaryMeasure.restrict Γ] v :=
+  have htrace : (poissonBoundaryTrace tr Γ u : FlowSpace 2 → ℝ)
+      =ᵐ[𝒯.boundaryMeasure.restrict Γ] v :=
     (poissonBoundaryTrace_ae_eq tr Γ u).trans
       (ae_restrict_of_ae (tr.traceL_ae_eq 2 ENNReal.ofNat_ne_top u v hv hc))
-  have hv₀ : v =ᵐ[𝒯.boundaryMeasure.restrict Γ] 0 :=
-    htrace.symm.trans (Lp.eq_zero_iff_ae_eq_zero.mp hzero)
+  have hv_eq := htrace.symm.trans ht
   intro x hx
   obtain ⟨⟨T, a⟩, he, hx⟩ := Set.mem_iUnion₂.mp hx
   have hμ : edgeMeasure (T.val a) (T.val (a + 1)) ≤ 𝒯.boundaryMeasure.restrict Γ := by
@@ -1402,7 +1406,36 @@ private theorem triangleEssentialEdgeUnion_eq_zero_of_trace_on_part (𝒯 : Tria
       _ ≤ _ := Measure.restrict_mono subset_rfl (𝒯.edgeMeasure_le_boundaryMeasure (hboundary _ he))
   exact eqOn_segment_of_ae_eq (𝒯.vertex_ne_vertex_add_one T a)
     (hc.mono ((𝒯.segment_subset_closedK T a (a + 1)).trans (𝒯.closedK_subset_closure T)))
-    continuousOn_const (ae_mono hμ hv₀) hx
+    (hcg.mono (subset_iUnion₂_of_subset _ he subset_rfl)) (ae_mono hμ hv_eq) hx
+
+/-- On a union of exterior edges, equal measured continuous boundary data give
+equal pointwise values, including at all higher-order interpolation nodes. -/
+theorem triangleEssentialEdgeUnion_eqOn_of_trace (M : Triangulation Ω)
+    (hI : M.InteriorEdgesSubset) (edges : Finset (M.elems × Fin 3))
+    (hboundary : ∀ e ∈ edges, M.IsBoundaryEdge e.1 e.2)
+    (u : SobolevEuclidean 2 1 2 Ω) {v g : FlowSpace 2 → ℝ}
+    (hv : SobolevMultiIndex.fn u =ᵐ[volume.restrict (Ω : Set (FlowSpace 2))] v)
+    (hcv : ContinuousOn v (closure (Ω : Set (FlowSpace 2))))
+    (hcg : ContinuousOn g (triangleEssentialEdgeUnion M edges))
+    (ht : (poissonBoundaryTrace (M.traceFamily hI) (triangleEssentialEdgeUnion M edges) u :
+      FlowSpace 2 → ℝ) =ᵐ[M.boundaryMeasure.restrict (triangleEssentialEdgeUnion M edges)] g) :
+    Set.EqOn v g (triangleEssentialEdgeUnion M edges) :=
+  triangleEssentialEdgeUnion_eqOn_of_trace_on_part M hI edges hboundary
+    (fun _ he => (ae_mem_segment _ _).mono (subset_iUnion₂_of_subset _ he subset_rfl))
+    u hv hcv hcg ht
+
+private theorem triangleEssentialEdgeUnion_eq_zero_of_trace_on_part (𝒯 : Triangulation Ω)
+    (hI : 𝒯.InteriorEdgesSubset) (edges : Finset (𝒯.elems × Fin 3))
+    (hboundary : ∀ e ∈ edges, 𝒯.IsBoundaryEdge e.1 e.2)
+    {Γ : Set (FlowSpace 2)}
+    (hfull : ∀ e ∈ edges, ∀ᵐ x ∂edgeMeasure (e.1.val e.2) (e.1.val (e.2 + 1)), x ∈ Γ)
+    (u : SobolevEuclidean 2 1 2 Ω) {v : FlowSpace 2 → ℝ}
+    (hv : SobolevMultiIndex.fn u =ᵐ[volume.restrict (Ω : Set (FlowSpace 2))] v)
+    (hc : ContinuousOn v (closure (Ω : Set (FlowSpace 2))))
+    (hzero : poissonBoundaryTrace (𝒯.traceFamily hI) Γ u = 0) :
+    Set.EqOn v 0 (triangleEssentialEdgeUnion 𝒯 edges) :=
+  triangleEssentialEdgeUnion_eqOn_of_trace_on_part 𝒯 hI edges hboundary hfull u hv hc
+    continuousOn_const (Lp.eq_zero_iff_ae_eq_zero.mp hzero)
 
 /-- A continuous representative with zero Sobolev trace on a union of
 exterior mesh edges vanishes on all of the corresponding closed edges. -/

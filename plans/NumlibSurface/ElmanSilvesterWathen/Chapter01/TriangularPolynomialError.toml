@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'conformingTrianglePk'
+source = 'elman2014finite, Theorem 1.21, conforming principal-lattice Lagrange element of degree k'
+
+[[node]]
+id = 'poissonPkInterpolant'
+source = 'elman2014finite, Theorem 1.21, global triangular nodal interpolant'
+
+[[node]]
+id = 'poissonPkInterpolant_apply_node'
+source = 'elman2014finite, Theorem 1.21, interpolation at physical lattice nodes'
+
+[[node]]
+id = 'poissonPkInterpolant_eqOn_cell'
+source = 'elman2014finite, Theorem 1.21, affine-mapped pieces of the conforming interpolant'
+
+[[node]]
+id = 'poissonPkInterpolant_mem_trial'
+source = 'elman2014finite, Theorem 1.21, fitted essential nodal constraints'
+
+[[node]]
+id = 'poissonTriangle_exists_closedBall'
+source = 'elman2014finite, Proposition 1.14 and Theorem 1.21, scaled interior ball from the minimum angle'
+
+[[node]]
+id = 'poissonPkInterpolation_gradNorm_le'
+source = 'elman2014finite, Theorem 1.21, shape-regular higher-order gradient interpolation'
+
+[[node]]
+id = 'theorem_1_21'
+source = 'elman2014finite, Theorem 1.21, (1.81), higher-order triangular Galerkin estimate'

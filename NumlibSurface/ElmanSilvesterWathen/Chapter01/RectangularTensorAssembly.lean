@@ -190,11 +190,13 @@ def tensorNode (T : PoissonRectangle) (i : Fin 2 → Fin (k + 1)) : Plane :=
 def sideNode (T : PoissonRectangle) (e : Fin 4) (a : Fin (k + 1)) : Plane :=
   AffineMap.lineMap (T.vertex (edgeStart e)) (T.vertex (edgeEnd e)) ((G.axis a + 1) / 2)
 
+/-- Each side grid parameter lies in the closed physical segment. -/
 theorem sideNode_mem_edge (T : PoissonRectangle) (e : Fin 4) (a : Fin (k + 1)) :
     T.sideNode G e a ∈ T.edge e := by
   rw [edge, segment_eq_image_lineMap]
   exact ⟨_, ⟨by linarith [(G.mem_interval a).1], by linarith [(G.mem_interval a).2]⟩, rfl⟩
 
+/-- Every side node is one of the Cartesian tensor nodes of the cell. -/
 theorem exists_tensorNode_eq_sideNode (T : PoissonRectangle) (e : Fin 4) (a : Fin (k + 1)) :
     ∃ i, T.tensorNode G i = T.sideNode G e a := by
   refine ⟨![![a, G.left], ![G.right, a], ![a, G.right], ![G.left, a]] e, ?_⟩
@@ -220,6 +222,7 @@ theorem tensorInterpolate_eqOn_shared_edge {T S : PoissonRectangle} {e f : Fin 4
   refine Finset.sum_congr rfl fun a _ => congrArg _ ?_
   simpa only [sideNode, h₀, h₁] using huv a
 
+/-- The tensor interpolant takes the prescribed values at the rectangle corners. -/
 theorem tensorInterpolate_vertex (T : PoissonRectangle) (u : Plane → ℝ) (i : Fin 4) :
     T.tensorInterpolate G.axis u (T.vertex i) = u (T.vertex i) := by
   let j (a : Fin 2) := if quadrilateralVertexIndex i a = 0 then G.left else G.right
@@ -234,10 +237,12 @@ theorem tensorInterpolate_vertex (T : PoissonRectangle) (u : Plane → ℝ) (i :
   rw [← h]
   exact T.tensorInterpolate_apply_node G.injective u j
 
+/-- All mapped Cartesian tensor nodes lie in the closed physical cell. -/
 theorem tensorNode_mem_closure_cell (T : PoissonRectangle) (i : Fin 2 → Fin (k + 1)) :
     T.tensorNode G i ∈ closure (T.cell : Set Plane) :=
   T.mappedTensorNode_mem_closure_cell G.axis G.mem_interval i
 
+/-- Only the sampled Cartesian data affect the physical cell interpolant. -/
 theorem tensorInterpolate_congr_nodes (T : PoissonRectangle) {u v : Plane → ℝ}
     (h : ∀ i, u (T.tensorNode G i) = v (T.tensorNode G i)) :
     T.tensorInterpolate G.axis u = T.tensorInterpolate G.axis v := by
@@ -272,6 +277,7 @@ private theorem tensorCompatible (u : Plane → ℝ) :
 noncomputable def tensorGlued (u : Plane → ℝ) : Plane → ℝ :=
   M.triangulation.glue (fun t => (M.cells (M.owner t)).tensorInterpolate G.axis u)
 
+/-- The assembled representative restricts pointwise to each closed rectangle. -/
 theorem tensorGlued_on_cell (u : Plane → ℝ) (i : I) :
     EqOn (M.tensorGlued G u) ((M.cells i).tensorInterpolate G.axis u)
       (closure ((M.cells i).cell : Set Plane)) := by
@@ -280,6 +286,7 @@ theorem tensorGlued_on_cell (u : Plane → ℝ) (i : I) :
   exact (M.triangulation.glue_eq_of_mem_closedK (M.tensorCompatible G u) t hxt).trans
     (congrArg (fun j => (M.cells j).tensorInterpolate G.axis u x) ht)
 
+/-- Matching polynomial traces give continuity on the closed domain. -/
 theorem continuousOn_tensorGlued (u : Plane → ℝ) :
     ContinuousOn (M.tensorGlued G u) (closure (D : Set Plane)) :=
   M.triangulation.continuousOn_glue (M.tensorCompatible G u)
@@ -296,10 +303,12 @@ private theorem exists_tensorInterp (u : Plane → ℝ) :
 noncomputable def tensorInterp (u : Plane → ℝ) : SobolevEuclidean 2 1 2 D :=
   (M.exists_tensorInterp G u).choose
 
+/-- The weak interpolant has the glued tensor polynomial as its almost-everywhere representative. -/
 theorem fn_tensorInterp (u : Plane → ℝ) :
     fn (M.tensorInterp G u) =ᵐ[volume.restrict (D : Set Plane)] M.tensorGlued G u :=
   (M.exists_tensorInterp G u).choose_spec
 
+/-- The weak interpolant has the physical tensor interpolant as its cellwise representative. -/
 theorem fn_tensorInterp_on_cell (u : Plane → ℝ) (i : I) :
     fn (M.tensorInterp G u) =ᵐ[volume.restrict ((M.cells i).cell : Set Plane)]
       (M.cells i).tensorInterpolate G.axis u := by
@@ -350,11 +359,13 @@ abbrev TensorNode := {x : Plane // x ∈ M.tensorNodeSet G}
 @[instance_reducible] noncomputable def tensorNodeFintype [Finite I] : Fintype (M.TensorNode G) :=
   (finite_range (fun p : I × (Fin 2 → Fin (k + 1)) => (M.cells p.1).tensorNode G p.2)).fintype
 
+/-- At a physical Cartesian node, the glued interpolant takes the prescribed datum. -/
 theorem tensorGlued_node (u : Plane → ℝ) (i : I) (j : Fin 2 → Fin (k + 1)) :
     M.tensorGlued G u ((M.cells i).tensorNode G j) = u ((M.cells i).tensorNode G j) :=
   (M.tensorGlued_on_cell G u i ((M.cells i).tensorNode_mem_closure_cell G j)).trans
     ((M.cells i).tensorInterpolate_apply_node G.injective u j)
 
+/-- The weak interpolant is determined by the data at the identified physical nodes. -/
 theorem tensorInterp_congr_nodes {u v : Plane → ℝ} (h : EqOn u v (M.tensorNodeSet G)) :
     M.tensorInterp G u = M.tensorInterp G v := by
   have hg : M.tensorGlued G u = M.tensorGlued G v := by
@@ -428,6 +439,7 @@ theorem tensorNodalInterpolation_hasRepresentative (a : M.TensorNode G → ℝ) 
   ⟨M.tensorGlued G (M.extendTensorData G a), M.continuousOn_tensorGlued G _,
     M.fn_tensorInterp G _, M.tensorGlued_extendTensorData G a⟩
 
+/-- The glued interpolant takes the prescribed datum at each side node. -/
 theorem tensorGlued_sideNode (u : Plane → ℝ) (i : I) (e : Fin 4) (a : Fin (k + 1)) :
     M.tensorGlued G u ((M.cells i).sideNode G e a) = u ((M.cells i).sideNode G e a) := by
   obtain ⟨j, hj⟩ := (M.cells i).exists_tensorNode_eq_sideNode G e a
@@ -446,6 +458,7 @@ noncomputable def tensorTestSpace {B : BoundaryData D} (tr : B.TraceFamily)
 noncomputable def tensorEssentialLift (g : Plane → ℝ) : SobolevEuclidean 2 1 2 D :=
   M.tensorInterp G g
 
+/-- The essential trace of the interpolant depends only on the selected side data. -/
 theorem tensorInterp_trace_eq_of_agree {B : BoundaryData D} (tr : B.TraceFamily)
     (sides : Finset (I × Fin 4)) {u v : Plane → ℝ} (huv : M.AgreeOnSideNodes G sides u v) :
     poissonBoundaryTrace tr (M.essentialSides sides) (M.tensorInterp G u) =
@@ -476,6 +489,7 @@ theorem tensorInterp_mem_trial {B : BoundaryData D} (tr : B.TraceFamily)
     (M.tensorInterp G u - M.tensorInterp G g) = 0
   rw [map_sub, M.tensorInterp_trace_eq_of_agree G tr sides h, sub_self]
 
+/-- Equality of continuous boundary data in trace gives equality at every selected side node. -/
 theorem agreeOnSideNodes_of_trace (hI : M.triangulation.InteriorEdgesSubset)
     (sides : Finset (I × Fin 4)) (hside : M.AreBoundarySides sides)
     (u : SobolevEuclidean 2 1 2 D) {v g : Plane → ℝ}
@@ -490,18 +504,6 @@ theorem agreeOnSideNodes_of_trace (hI : M.triangulation.InteriorEdgesSubset)
     (mem_iUnion₂.mpr ⟨e, he, (M.cells e.1).sideNode_mem_edge G e.2 a⟩)
 
 end PoissonRectangleQ1Mesh
-
-/-- A bounded Sobolev extension domain provides the continuous representative
-for interpolation of a positive-degree H⁽ᵏ⁺¹⁾ datum in two dimensions. -/
-theorem exists_poissonHigher_continuous_representative (hk : 1 ≤ k) {D : Opens Plane}
-    (hD : IsSobolevExtensionDomainAll 2 D) (hb : Bornology.IsBounded (D : Set Plane))
-    (u : SobolevEuclidean 2 (k + 1) 2 D) :
-    ∃ v : Plane → ℝ, fn u =ᵐ[volume.restrict (D : Set Plane)] v ∧
-      ContinuousOn v (closure (D : Set Plane)) := by
-  let w : SobolevEuclidean 2 2 2 D :=
-    SobolevMultiIndex.toLowerOrder ℝ (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
-      2 D volume (by omega : 2 ≤ k + 1) u
-  exact exists_poissonH2_continuous_representative hD hb w
 
 /-- **Theorem 1.21** of [elman2014finite] for the assembled positive-degree Qₖ
 space on a fitted rectangular grid. The prescribed continuous Dirichlet data

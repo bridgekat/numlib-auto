@@ -80,9 +80,9 @@ discrete essential traces agree and the gradient controls the homogeneous norm.
   verification for essential partitions that cut mesh edges, and a posteriori
   estimates are pending.
 * Edge-to-edge rectangular assembly uses a supplied refinement and boundary certificate.
-  The higher-order construction is in `RectangularTensorAssembly`. Hanging-node constraints,
-  general bilinear-mapped quadrilaterals, and the higher-degree triangular branch of Theorem 1.21
-  are pending.
+  The higher-order construction is in `RectangularTensorAssembly`. Hanging-node constraints
+  and general bilinear-mapped quadrilaterals are pending. The higher-order triangular branch
+  of Theorem 1.21 is in `TriangularPolynomialError`.
 -/
 
 open MeasureTheory Set TopologicalSpace
@@ -1464,7 +1464,8 @@ private theorem triangle_pullback_continuousOn (T : Cell) {u : Plane → ℝ}
     exact mem_image_of_mem _ hx
   exact hu.comp hf.continuousOn (hm.closure hf)
 
-private theorem triangleDerivativeSq_eq_sum {D : Opens Plane} (𝒯 : Triangulation D) {m : ℕ}
+/-- A squared planar Sobolev seminorm sums over the cells of a conforming triangulation. -/
+theorem triangleDerivativeSq_eq_sum {D : Opens Plane} (𝒯 : Triangulation D) {m : ℕ}
     {v : Plane → ℝ} (hv : MemSobolev v m 2 D volume) :
     poissonTriangleDerivativeSq D m v = ∑ T, poissonTriangleDerivativeSq (𝒯.Kopens T) m v := by
   have h := 𝒯.sobolevSeminorm_rpow_eq_sum (p := 2) ENNReal.ofNat_ne_top hv
@@ -1691,7 +1692,8 @@ theorem poissonHessian_tensorSq_le :
       poissonTriangleDerivativeSq D 2 (SobolevMultiIndex.fn u) ≤ C * poissonHessianSq u :=
   poissonTopDerivative_tensorSq_le 2
 
-private theorem triangleDerivativeSq_ae_eq {D : Opens Plane} {m : ℕ} {v w : Plane → ℝ}
+/-- The weak derivative seminorm depends only on the almost-everywhere equivalence class. -/
+theorem triangleDerivativeSq_ae_eq {D : Opens Plane} {m : ℕ} {v w : Plane → ℝ}
     (h : v =ᵐ[volume.restrict (D : Set Plane)] w) :
     poissonTriangleDerivativeSq D m v = poissonTriangleDerivativeSq D m w := by
   rw [poissonTriangleDerivativeSq, poissonTriangleDerivativeSq, sobolevSeminorm_congr_ae h]
@@ -1921,6 +1923,18 @@ theorem exists_poissonH2_continuous_representative {D : Opens Plane}
       1 hD (Or.inl le_rfl) (by norm_num) (K := closure (D : Set Plane)) subset_closure
   obtain ⟨v, hv, h, _⟩ := hrep u
   exact ⟨v, h, hv.continuousOn⟩
+
+/-- A bounded Sobolev extension domain provides the continuous representative
+for interpolation of a positive-degree H⁽ᵏ⁺¹⁾ datum in two dimensions. -/
+theorem exists_poissonHigher_continuous_representative {k : ℕ} (hk : 1 ≤ k) {D : Opens Plane}
+    (hD : IsSobolevExtensionDomainAll 2 D) (hb : Bornology.IsBounded (D : Set Plane))
+    (u : SobolevEuclidean 2 (k + 1) 2 D) :
+    ∃ v : Plane → ℝ, fn u =ᵐ[volume.restrict (D : Set Plane)] v ∧
+      ContinuousOn v (closure (D : Set Plane)) := by
+  let w : SobolevEuclidean 2 2 2 D :=
+    SobolevMultiIndex.toLowerOrder ℝ (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
+      2 D volume (by omega : 2 ≤ k + 1) u
+  exact exists_poissonH2_continuous_representative hD hb w
 
 /-- Essential boundary data may be prescribed on a selection of entire
 closed mesh edges, including their endpoints for nodal interpolation. -/
@@ -2663,6 +2677,7 @@ theorem PoissonRectangle.tensorInterpolate_apply_node (T : PoissonRectangle)
   rw [T.pullback_tensorInterpolate]
   exact poissonReferenceTensor_apply_node haxis (T.pullback u) i
 
+/-- Physical tensor interpolation preserves addition of nodal data. -/
 theorem PoissonRectangle.tensorInterpolate_add (T : PoissonRectangle)
     {k : ℕ} (axis : Fin (k + 1) → ℝ) (u v : Plane → ℝ) (x : Plane) :
     T.tensorInterpolate axis (u + v) x =
@@ -2670,6 +2685,7 @@ theorem PoissonRectangle.tensorInterpolate_add (T : PoissonRectangle)
   simp only [PoissonRectangle.tensorInterpolate, poissonReferenceTensor, nodalInterp_apply,
     Function.comp_apply, PoissonRectangle.pullback, Pi.add_apply, smul_add, Finset.sum_add_distrib]
 
+/-- Physical tensor interpolation preserves scalar multiplication of nodal data. -/
 theorem PoissonRectangle.tensorInterpolate_smul (T : PoissonRectangle)
     {k : ℕ} (axis : Fin (k + 1) → ℝ) (a : ℝ) (u : Plane → ℝ) (x : Plane) :
     T.tensorInterpolate axis (a • u) x = a * T.tensorInterpolate axis u x := by

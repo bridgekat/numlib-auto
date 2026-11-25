@@ -200,13 +200,6 @@ source = 'elman2014finite, Remark 1.20'
 deps = ["theorem_1_19"]
 
 [[node]]
-id = 'theorem_1_21'
-kind = 'theorem'
-desc = 'Complete the triangular P_m branch for fixed m≥2 and u∈H^(m+1), including reference P_m reproduction, uniform shape-regular affine transfer, conforming assembly and boundary admissibility. The rectangular tensor Q_m branch is proved for the assembled fitted grids in poissonQmConformingAssembly.'
-source = 'elman2014finite, Theorem 1.21, (1.81)'
-deps = ["theorem_1_3", "definition_1_15", "poissonQmConformingAssembly"]
-
-[[node]]
 id = 'proposition_1_22'
 source = 'elman2014finite, Proposition 1.22, (1.82)–(1.83)'
 
@@ -353,3 +346,15 @@ source = 'elman2014finite, Theorems 1.19 and 1.21, physical tensor nodes in the 
 [[node]]
 id = 'PoissonRectangleQ1Mesh.eqOn_essentialSides_of_trace'
 source = 'elman2014finite, Theorems 1.19 and 1.21, continuous representatives on fitted Dirichlet sides'
+
+[[node]]
+id = 'triangleDerivativeSq_eq_sum'
+source = 'elman2014finite, §1.5.1, cell summation for the squared derivative seminorm'
+
+[[node]]
+id = 'triangleDerivativeSq_ae_eq'
+source = 'elman2014finite, §1.5.1, weak derivative seminorm of a representative'
+
+[[node]]
+id = 'exists_poissonHigher_continuous_representative'
+source = 'elman2014finite, Theorem 1.21, continuity of higher-order interpolation data'

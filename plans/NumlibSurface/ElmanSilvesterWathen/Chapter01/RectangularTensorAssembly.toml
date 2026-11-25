@@ -129,9 +129,5 @@ id = 'PoissonRectangleQ1Mesh.agreeOnSideNodes_of_trace'
 source = 'elman2014finite, Theorem 1.21, continuous boundary data agree at all selected nodes'
 
 [[node]]
-id = 'exists_poissonHigher_continuous_representative'
-source = 'elman2014finite, Theorem 1.21, continuity of H^(m+1) nodal data on a bounded extension domain'
-
-[[node]]
 id = 'poissonQmConformingAssembly'
 source = 'elman2014finite, Theorem 1.21, conforming fitted rectangular Galerkin energy estimate (1.81)'
