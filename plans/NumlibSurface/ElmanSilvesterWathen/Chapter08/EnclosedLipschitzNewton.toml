@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'enclosedNavierStokesWeakJacobian_inverse_le_lipschitzPlanar'
+source = 'elman2014finite, Eq. (8.17) and Proposition 8.9, quantitative physical linearization stability'
