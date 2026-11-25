@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.NavierStokesResidualStability
 
 /-!
 # Linearized Navier–Stokes error equation
@@ -41,8 +41,7 @@ local notation "H₂[" K "]" => SobolevEuclidean 2 2 2 K
 continuity tested on the pressure gauge. -/
 def navierStokesLinearizedErrorLoad (f : Fin 2 → StokesPressure D)
     (uh : StokesVelocity D) (ph : StokesPressure D) : Y :=
-  let r := navierStokesWeakResidual D E traceD ν (navierStokesLoad D f) uh ph
-  (r.1, r.2.comp Q.subtypeL)
+  navierStokesGaugeResidual E traceD Q ν (navierStokesLoad D f) uh ph
 
 /-- **Equation (8.64)** of [elman2014finite] on an enclosed physical
 triangulation. The mixed correction uses both Newton convection terms
@@ -73,8 +72,8 @@ theorem isLinearizedNavierStokesError_iff (hI : mesh.InteriorEdgesSubset)
   let r := navierStokesLinearizedErrorLoad E traceD Q ν f uh ph
   have hres (v : V₀) (q : Q) : navierStokesLocalizedResidual mesh ν f w p v q = r.1 v - r.2 q := by
     rw [← navierStokesLocalizedResidual_eq mesh E hI ν f uh v ph q w p hw hp (hv v)]
-    simp only [r, navierStokesLinearizedErrorLoad, navierStokesWeakResidual_momentum,
-      ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply,
+    simp only [r, navierStokesLinearizedErrorLoad, navierStokesGaugeResidual,
+      navierStokesWeakResidual_momentum, ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply,
       navierStokesWeakResidual_continuity]
     ring
   have hJ (v : V₀) (q : Q) : navierStokesStokesForm D ν e ε v q +

@@ -131,9 +131,9 @@ id = "navierStokes_residual_reliability"
 kind = "theorem"
 source = 'elman2014finite, §8.4.2, display following Eq. (8.67)'
 desc = '''
-For enclosed small-data flow with residual stability and a shape-regular mesh, bound the summed X/M error by C times the square root of Σ_T(h_T²‖R_T^vec‖²+‖R_T‖²+Σ_{E∈E(T)}h_E‖R_E*‖²). Follow the indicated Verfürth residual result and make explicit the small-data margin/inverse stability on which C depends.
+For enclosed small-data flow with residual stability and a shape-regular mesh, bound the summed X/M error by C times the square root of Σ_T(h_T²‖R_T^vec‖²+‖R_T‖²+Σ_{E∈E(T)}h_E‖R_E*‖²). A local quantitative bound by the exact nonlinear dual residual is proved at a nonsingular solution under an explicit quadratic absorption condition. Use physical volume and side pairings, Galerkin momentum orthogonality and Clément interpolation to bound that residual, and derive the required nonlinear stability margin in the stated small-data setting.
 '''
-deps = ["equation_8_63", "lemma_8_10"]
+deps = ["equation_8_63", "lemma_8_10", "navierStokesGaugeResidual_controls_error_of_nonsingular"]
 
 [[node]]
 id = "proposition_8_9"
