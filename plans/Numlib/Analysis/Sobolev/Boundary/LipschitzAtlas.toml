@@ -1,0 +1,35 @@
+[[node]]
+id = 'LipschitzGraphAtlas'
+
+[[node]]
+id = 'IsLipschitzDomain.exists_lipschitzGraphAtlas'
+
+[[node]]
+id = 'LipschitzGraphAtlas.localMeasure'
+
+[[node]]
+id = 'LipschitzGraphAtlas.measure'
+
+[[node]]
+id = 'LipschitzGraphAtlas.normal'
+
+[[node]]
+id = 'LipschitzGraphAtlas.ae_normal_eq_of_mem_chart'
+
+[[node]]
+id = 'LipschitzGraphAtlas.integral_div_eq_of_contDiff'
+
+[[node]]
+id = 'LipschitzGraphAtlas.boundaryData'
+
+[[node]]
+id = 'LipschitzGraphAtlas.hasTransversalField'
+
+[[node]]
+id = 'IsLipschitzDomain.lipschitzGraphAtlas'
+
+[[node]]
+id = 'IsLipschitzDomain.boundaryData'
+
+[[node]]
+id = 'IsLipschitzDomain.traceFamily'

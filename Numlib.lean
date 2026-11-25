@@ -345,6 +345,11 @@ import Numlib.Analysis.Sobolev.Boundary.Density
 import Numlib.Analysis.Sobolev.Boundary.Divergence
 import Numlib.Analysis.Sobolev.Boundary.Gram
 import Numlib.Analysis.Sobolev.Boundary.GraphMeasure
+import Numlib.Analysis.Sobolev.Boundary.ClosureGaussGreen
+import Numlib.Analysis.Sobolev.Boundary.LipschitzDivergence
+import Numlib.Analysis.Sobolev.Boundary.SegmentDomainCompactness
+import Numlib.Analysis.Sobolev.Boundary.LipschitzGraphOverlap
+import Numlib.Analysis.Sobolev.Boundary.LipschitzAtlas
 import Numlib.Analysis.Sobolev.Boundary.Kernel
 import Numlib.Analysis.Sobolev.Boundary.Polygon
 import Numlib.Analysis.Sobolev.Boundary.PolygonTrace

@@ -25,11 +25,13 @@ local notation "J[" D "]" => fnL ℝ 𝓑 1 2 D volume
 
 set_option maxHeartbeats 2000000 in
 -- Prove that the simultaneous L² restrictions have closed image and pull back the compact sets.
-/-- If the local physical inclusions $H^1	o L^2$ on a finite open cover are
-compact, the global physical inclusion is compact. -/
-theorem isCompactOperator_fnL_of_finiteCover {D : Opens V} {I : Type*} [Finite I]
+/-- If the maps from $H^1(D)$ to the $L^2$ spaces of a finite open cover
+are compact, the global physical inclusion is compact. -/
+theorem isCompactOperator_fnL_of_finiteCover_restrict {D : Opens V} {I : Type*} [Finite I]
     (O : I → Opens V) (hOD : ∀ i, O i ≤ D) (hcover : (D : Set V) = ⋃ i, (O i : Set V))
-    (hlocal : ∀ i, IsCompactOperator (J[O i])) : IsCompactOperator (J[D]) := by
+    (hlocal : ∀ i, IsCompactOperator
+      ((J[O i]).comp (restrictL ℝ 𝓑 1 2 volume (hOD i)))) :
+    IsCompactOperator (J[D]) := by
   classical
   let : Fintype I := Fintype.ofFinite I
   let hle (i : I) : μV[O i] ≤ μV[D] := Measure.restrict_mono (hOD i) le_rfl
@@ -76,9 +78,7 @@ theorem isCompactOperator_fnL_of_finiteCover {D : Opens V} {I : Type*} [Finite I
     rw [dist_eq_norm, dist_eq_norm, ← map_sub]
     exact hbound (u - v)
   have hc : IsClosedEmbedding R := hanti.isClosedEmbedding R.uniformContinuous
-  have hc' (i : I) : IsCompactOperator ((J[O i]).comp (r i)) :=
-    (hlocal i).comp_clm (r i)
-  choose Q hQ hsub using fun i => (hc' i).image_closedBall_subset_compact (1 : ℝ)
+  choose Q hQ hsub using fun i => (hlocal i).image_closedBall_subset_compact (1 : ℝ)
   apply (isCompactOperator_iff_image_closedBall_subset_compact (J[D]).toLinearMap zero_lt_one).2
   refine ⟨R ⁻¹' Set.pi univ Q, hc.isCompact_preimage (isCompact_univ_pi hQ), ?_⟩
   rintro _ ⟨u, hu, rfl⟩
@@ -86,6 +86,14 @@ theorem isCompactOperator_fnL_of_finiteCover {D : Opens V} {I : Type*} [Finite I
   change R (J[D] u) i ∈ Q i
   rw [hR]
   exact hsub i ⟨u, hu, rfl⟩
+
+/-- If $H^1 \to L^2$ is compact on each open set of a finite cover, the global
+physical inclusion is compact. -/
+theorem isCompactOperator_fnL_of_finiteCover {D : Opens V} {I : Type*} [Finite I]
+    (O : I → Opens V) (hOD : ∀ i, O i ≤ D) (hcover : (D : Set V) = ⋃ i, (O i : Set V))
+    (hlocal : ∀ i, IsCompactOperator (J[O i])) : IsCompactOperator (J[D]) :=
+  isCompactOperator_fnL_of_finiteCover_restrict O hOD hcover
+    (fun i ↦ (hlocal i).comp_clm (restrictL ℝ 𝓑 1 2 volume (hOD i)))
 
 end
 end SobolevEuclidean

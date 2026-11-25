@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "existsUnique_weakConvectionDiffusionSolution_lipschitzTriangulation"
+source = "elman2014finite, §6.2, Lipschitz planar domain with a conforming triangulation"
+
+[[node]]
+id = "existsUnique_weakConvectionDiffusionSolution_fittedRectangles"
+source = "elman2014finite, §6.2, fitted rectangular polygons"
+
+[[node]]
+id = "poissonRectangle_ae_boundaryMeasure_iff_exteriorSides"
+source = "elman2014finite, §6.2, boundary arclength on exterior rectangle sides"

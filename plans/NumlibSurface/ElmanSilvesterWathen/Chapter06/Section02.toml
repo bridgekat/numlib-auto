@@ -117,17 +117,6 @@ id = "convectionForm_green_weakWind"
 source = 'Extension of elman2014finite, (6.14)'
 
 [[node]]
-id = "existsUnique_weakConvectionDiffusionSolution_lipschitzDomain"
-kind = "theorem"
-desc = '''
-Obtain the matching outward normal, Gauss–Green formula, bounded traces and compact
-Sobolev inclusion for the general bounded connected Lipschitz class, and apply the
-mixed well-posedness result on positive-measure essential boundary parts.
-'''
-deps = ["existsUnique_weakConvectionDiffusionSolution"]
-source = 'Extension of elman2014finite, §6.2 to general bounded connected Lipschitz domains'
-
-[[node]]
 id = "IsConvectionDiffusionGalerkin"
 source = '''
 elman2014finite, (6.21)

@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "existsUnique_weakConvectionDiffusionSolution_lipschitzDomain"
+source = "elman2014finite, §6.2, general bounded connected Lipschitz domains"

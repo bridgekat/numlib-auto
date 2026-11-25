@@ -1,0 +1,5 @@
+[[node]]
+id = 'HasSegmentProperty.interior_closure_eq'
+
+[[node]]
+id = 'SobolevEuclidean.isCompactEmbedding_fnL_of_hasSegmentProperty'
