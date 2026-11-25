@@ -22,15 +22,6 @@ physical velocity and pressure estimates.
 deps = ["theorem_8_2_enclosed_compact_reynolds"]
 
 [[node]]
-id = "theorem_8_5"
-kind = "theorem"
-source = 'elman2014finite, Theorem 8.5 and Eq. (8.56)'
-desc = '''
-For an H³-regular nonsingular branch with the hypotheses of Theorem 8.2, on aspect-ratio-bounded rectangular meshes use either Q₂–Q₁ or Q₂–P₋₁. For each ℛ∈Λ and all sufficiently small h=max edge length, the summed X/M error is ≤C₂ h²(‖D³u‖₂+‖D²p‖₂), with C₂ independent of h. The fixed-Reynolds enclosed Q₂–Q₁ case is proved with the actual conforming spaces, uniform inf–sup hypothesis, physical seminorms, and a locally unique differentiable branch. Establish the corresponding Q₂–P₋₁ and remaining boundary realizations.
-'''
-deps = ["theorem_8_2_enclosed_compact_reynolds", "IsNavierStokesHkRegular"]
-
-[[node]]
 id = "remark_8_7"
 kind = "theorem"
 source = 'elman2014finite, Remark 8.7'
@@ -42,7 +33,7 @@ for the physical finite-channel Navier–Stokes solution and its implication for
 elements. For Example 8.1.2 establish the corner obstruction to H² and the resulting
 loss of the uniform-grid energy convergence rate.
 '''
-deps = ["theorem_8_5"]
+deps = ["theorem_8_5_fixed_reynolds_rectangular_q2q1", "theorem_8_5_fixed_reynolds_rectangular_q2_pminusone"]
 
 [[node]]
 id = "proposition_8_8"
