@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "fittedTaylorHoodGaugeRestrictedJacobiMass"
+source = "elman2014finite, Chapter 9 discussion following (9.80), physical nodal mass diagonal restricted to the gauge"
+
+[[node]]
+id = "fittedTaylorHoodGaugeRestrictedJacobiMass_bounds"
+source = "elman2014finite, (4.24) and §9.4, physical gauge-restricted diagonal comparison"
+
+[[node]]
+id = "fittedTaylorHoodAugmentedStokesJacobi_spectrum"
+source = "elman2014finite, Chapter 9 discussion following (9.80), fitted zero-wind diagonal-mass specialization"

@@ -477,6 +477,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.LiftedPicardResidual
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.IdealBlockSolve
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedAugmentedStokes
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedAugmentedStokesJacobi
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.DistributiveRelaxation
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.NavierStokesFractionalStep
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.AugmentedGradDiv
@@ -632,6 +634,9 @@ projected PCD, compatible singular GMRES termination, and the SIMPLE splitting.
 The nonlinear analysis gives the Galerkin correction system,
 residual stopping rule, and local inexact Newton convergence. The chapter discussion
 gives Vanka patches, the distributive change of variables, and augmented block algebra.
+On fitted enclosed Taylor–Hood meshes, the physical zero-wind pressure
+preconditioner has viscosity-uniform spectral bounds for the full mass
+and the restriction of the nodal mass diagonal to the mean-zero gauge.
 Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped reference data.
 The temporal discretization gives the split stages and their scalar diffusion stability,
 convergence to a steady heat lift under the mixed energy assumptions. For

@@ -112,9 +112,17 @@ source = 'elman2014finite, projection discussion following (9.81)'
 [[node]]
 id = 'augmentedNavierStokes_meshUniform_spectrum'
 kind = 'theorem'
-desc = '''For the physical stable mixed discretization and the pressure gauge, establish the mesh- and Reynolds-uniform spectral bounds cited for the augmented preconditioner with the scaled pressure mass target. Verify the stability, augmentation, and velocity-solver hypotheses. The exact inverse identity alone does not give those bounds.'''
+desc = '''
+The fitted enclosed Taylor–Hood pressure block has a common zero-wind spectral
+bound using either the full pressure mass or the physical nodal mass diagonal
+restricted to the mean-zero gauge. The nonsymmetric pressure bound is proved
+under explicit estimates on the unaugmented inverse Schur spectrum. Verify those
+estimates for nonzero physical winds and analyze uniform augmented velocity solves.
+'''
 source = 'elman2014finite, discussion of Benzi–Olshanskii after (9.80)'
-deps = ['augmentedNavierStokesSchurComplement_inv', 'augmentedNavierStokesInverseMassModel']
+deps = ['augmentedNavierStokesSchurComplement_inv', 'augmentedNavierStokesInverseMassModel',
+        'fittedTaylorHoodAugmentedStokesJacobi_spectrum',
+        'augmentedNavierStokes_tunedPressureSpectrum_annulus']
 
 [[node]]
 id = "distributiveRelaxation_small_commutator"
