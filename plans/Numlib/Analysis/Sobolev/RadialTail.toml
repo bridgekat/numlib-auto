@@ -1,0 +1,9 @@
+desc = "Integrate homogeneous radial powers outside a ball."
+
+[[node]]
+id = "integrableOn_norm_rpow_compl_ball_zero"
+source = "elman2014finite, §1.5.1, Hessian estimate for the cutoff corner"
+
+[[node]]
+id = "setIntegral_norm_rpow_compl_ball_zero"
+source = "elman2014finite, §1.5.1, scaling of the cutoff Hessian integral"

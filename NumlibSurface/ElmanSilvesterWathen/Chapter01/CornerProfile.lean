@@ -2,12 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import Numlib.Analysis.Calculus.MultivariateTaylor.Coord
 import Numlib.Analysis.Sobolev.EmbeddingDomain
+import Numlib.Analysis.Sobolev.RemovableSingularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section01
 
 /-! # Sobolev regularity of the L-shaped corner profile -/
@@ -376,6 +379,179 @@ private theorem cornerPartialX_fderiv_eq {x : V} (hx : x ∈ lShapedDomain) (v :
     exact cornerPartialX_eq hy
   rw [he.fderiv_eq (𝕜 := ℝ), hF.fderiv]
   rfl
+
+/-- The corner profile is bounded by its radial power on the whole plane. -/
+theorem abs_cornerPhysicalProfile_le (x : V) :
+    |cornerPhysicalProfile x| ≤ ‖x‖ ^ (2 / 3 : ℝ) := by
+  simp only [cornerPhysicalProfile, cornerProfile, abs_mul,
+    abs_of_nonneg (Real.rpow_nonneg (norm_nonneg x) _)]
+  exact mul_le_of_le_one_right (Real.rpow_nonneg (norm_nonneg x) _) (Real.abs_sin_le_one _)
+
+/-- The gradient of the physical corner profile has the classical radial singularity. -/
+theorem norm_fderiv_cornerPhysicalProfile_le {x : V} (hx : x ∈ lShapedDomain) :
+    ‖fderiv ℝ cornerPhysicalProfile x‖ ≤ (2 / 3) * ‖x‖ ^ (-(1 / 3) : ℝ) := by
+  let e := cornerComplexCoordinates
+  let z := e x
+  have hz : z ∈ Complex.slitPlane := cornerComplex_in_slitPlane hx
+  have hn : z ≠ 0 := (Complex.mem_slitPlane_iff_arg.mp hz).2
+  have hp : 0 < ‖z‖ := norm_pos_iff.mpr hn
+  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+  intro v
+  rw [cornerPhysicalProfile_fderiv_apply hx, Real.norm_eq_abs]
+  refine (Complex.abs_im_le_norm _).trans_eq ?_
+  change ‖e v * (cornerHolomorphic z * (z⁻¹ * (2 / 3 : ℂ)))‖ = _
+  rw [norm_mul, e.norm_map, norm_mul, norm_mul, norm_inv, cornerHolomorphic_norm hn]
+  have hpow : ‖z‖ ^ (2 / 3 : ℝ) * ‖z‖⁻¹ = ‖z‖ ^ (-(1 / 3) : ℝ) := by
+    rw [show (-(1 / 3) : ℝ) = (2 / 3) - 1 by ring, Real.rpow_sub hp, Real.rpow_one]
+    exact (div_eq_mul_inv _ _).symm
+  rw [← mul_assoc (‖z‖ ^ (2 / 3 : ℝ)), hpow]
+  norm_num [norm_div, z, e]
+  ring
+
+private theorem cornerDirectionalDeriv_fderiv_apply {x : V} (hx : x ∈ lShapedDomain)
+    (u v : V) :
+    fderiv ℝ (fun y => fderiv ℝ cornerPhysicalProfile y u) x v =
+      (cornerComplexCoordinates u *
+        (cornerComplexCoordinates v * cornerComplexD2 (cornerComplexCoordinates x))).im := by
+  let e := cornerComplexCoordinates
+  let z := e x
+  have hz : z ∈ Complex.slitPlane := cornerComplex_in_slitPlane hx
+  have hF := (Complex.imCLM.hasFDerivAt.comp z
+    (((cornerComplexD1_hasDerivAt hz).const_mul (e u)).hasFDerivAt.restrictScalars ℝ)).comp x
+      e.toContinuousLinearEquiv.toContinuousLinearMap.hasFDerivAt
+  have he : (fun y => fderiv ℝ cornerPhysicalProfile y u) =ᶠ[𝓝 x]
+      ((Complex.imCLM ∘ fun z => e u * cornerComplexD1 z) ∘
+        e.toContinuousLinearEquiv.toContinuousLinearMap) := by
+    filter_upwards [isOpen_lShapedDomain.mem_nhds hx] with y hy
+    exact cornerPhysicalProfile_fderiv_apply hy u
+  rw [he.fderiv_eq (𝕜 := ℝ), hF.fderiv]
+  change (e v * (e u * cornerComplexD2 z)).im = _
+  congr 1
+  ring
+
+/-- The Hessian of the physical corner profile has operator norm at most
+$2r^{-4/3}/9$ on the open L-shaped domain. -/
+theorem norm_iteratedFDeriv_two_cornerPhysicalProfile_le {x : V} (hx : x ∈ lShapedDomain) :
+    ‖iteratedFDeriv ℝ 2 cornerPhysicalProfile x‖ ≤
+      (2 / 9) * ‖x‖ ^ (-(4 / 3) : ℝ) := by
+  let E := cornerComplexCoordinates
+  have hD : DifferentiableAt ℝ (fderiv ℝ cornerPhysicalProfile) x :=
+    ((cornerPhysicalProfile_harmonic x hx).1.fderiv_right (m := 1) (by decide))
+      |>.differentiableAt one_ne_zero
+  apply ContinuousMultilinearMap.opNorm_le_bound (by positivity)
+  intro z
+  have hC := congrArg (fun A : V →L[ℝ] ℝ => A (z 0))
+    (fderiv_clm_apply hD (differentiableAt_const (c := z 1) (x := x)))
+  rw [iteratedFDeriv_two_apply]
+  have hh : fderiv ℝ (fun y => fderiv ℝ cornerPhysicalProfile y (z 1)) x (z 0) =
+      fderiv ℝ (fderiv ℝ cornerPhysicalProfile) x (z 0) (z 1) := by
+    have hzero : fderiv ℝ (fun _ : V => z 1) x = 0 := by simp
+    simpa only [hzero, ContinuousLinearMap.comp_zero, zero_add,
+      ContinuousLinearMap.flip_apply] using hC
+  rw [← hh, cornerDirectionalDeriv_fderiv_apply hx, Real.norm_eq_abs]
+  have hn := (Complex.mem_slitPlane_iff_arg.mp (cornerComplex_in_slitPlane hx)).2
+  refine (Complex.abs_im_le_norm _).trans_eq ?_
+  change ‖E (z 1) * (E (z 0) * cornerComplexD2 (E x))‖ = _
+  rw [norm_mul, norm_mul, norm_cornerComplexD2 hn, E.norm_map, E.norm_map, E.norm_map,
+    Fin.prod_univ_two]
+  ring
+
+private theorem cornerClosure_subset_nonnegative_halfPlanes :
+    closure lShapedDomain ⊆ {x : V | 0 ≤ x 0 ∨ 0 ≤ x 1} := by
+  apply closure_minimal _ ((isClosed_le continuous_const (EuclideanSpace.proj 0).continuous).union
+    (isClosed_le continuous_const (EuclideanSpace.proj 1).continuous))
+  intro x hx
+  change 0 ≤ x 0 ∨ 0 ≤ x 1
+  by_contra! h
+  exact hx.2 ⟨h.1.le, h.2.le⟩
+
+/-- The corner profile vanishes on the part of the actual boundary with radius
+less than one. These boundary points lie on the two sides of the reentrant corner. -/
+theorem cornerPhysicalProfile_zero_on_frontier_of_norm_lt_one {x : V}
+    (hx : x ∈ frontier lShapedDomain) (hr : ‖x‖ < 1) : cornerPhysicalProfile x = 0 := by
+  rw [isOpen_lShapedDomain.frontier_eq] at hx
+  have hn : x ∈ squareDomain := by
+    change x 0 ∈ Ioo (-1 : ℝ) 1 ∧ x 1 ∈ Ioo (-1 : ℝ) 1
+    exact ⟨abs_lt.mp ((EuclideanSpace.abs_apply_le_norm x 0).trans_lt hr),
+      abs_lt.mp ((EuclideanSpace.abs_apply_le_norm x 1).trans_lt hr)⟩
+  have hQuadrant : x 0 ≤ 0 ∧ x 1 ≤ 0 := by
+    by_contra hnQ
+    exact hx.2 ⟨hn, hnQ⟩
+  rcases cornerClosure_subset_nonnegative_halfPlanes hx.1 with h | h
+  · exact cornerPhysicalProfile_zero_on_rays x (Or.inr ⟨le_antisymm hQuadrant.1 h, hQuadrant.2⟩)
+  · exact cornerPhysicalProfile_zero_on_rays x (Or.inl ⟨hQuadrant.1, le_antisymm hQuadrant.2 h⟩)
+
+/-- The physical profile has a continuous representative on the entire
+closed L-shape, including the two rays and the reentrant vertex. -/
+theorem continuousOn_cornerPhysicalProfile :
+    ContinuousOn cornerPhysicalProfile (closure lShapedDomain) := by
+  intro x hx
+  by_cases hzero : x = 0
+  · subst x
+    apply ContinuousAt.continuousWithinAt
+    have hval : cornerPhysicalProfile (0 : V) = 0 :=
+      cornerPhysicalProfile_zero_on_rays _ (by simp)
+    change Tendsto cornerPhysicalProfile (𝓝 0) (𝓝 (cornerPhysicalProfile 0))
+    rw [hval, tendsto_zero_iff_norm_tendsto_zero]
+    have hrad : Tendsto (fun x : V => ‖x‖ ^ (2 / 3 : ℝ)) (𝓝 0) (𝓝 0) := by
+      have hC : Continuous (fun x : V => ‖x‖ ^ (2 / 3 : ℝ)) :=
+        continuous_norm.rpow_const (fun _ => Or.inr (by norm_num))
+      simpa [Real.zero_rpow (by norm_num : (2 / 3 : ℝ) ≠ 0)] using
+        hC.continuousAt.tendsto (x := (0 : V))
+    exact squeeze_zero (fun _ => norm_nonneg _) (fun y => by
+      rw [Real.norm_eq_abs]
+      exact abs_cornerPhysicalProfile_le y) hrad
+  let e := cornerComplexCoordinates
+  let z := e x
+  have hre (y : V) : (e y).re = y 0 := by
+    simp [e, cornerComplexCoordinates, Complex.orthonormalBasisOneI_repr_symm_apply, Complex.mul_re]
+  have him (y : V) : (e y).im = y 1 := by
+    simp [e, cornerComplexCoordinates, Complex.orthonormalBasisOneI_repr_symm_apply, Complex.mul_im]
+  have harg : ContinuousWithinAt (fun y => (e y).arg) (closure lShapedDomain) x := by
+    by_cases hslit : z ∈ Complex.slitPlane
+    · have he : ContinuousWithinAt (e : V → ℂ) (closure lShapedDomain) x :=
+        e.continuous.continuousWithinAt
+      exact (Complex.continuousAt_arg (x := e x) hslit).comp_continuousWithinAt he
+    rw [Complex.mem_slitPlane_iff, not_or, not_lt] at hslit
+    have hIm : z.im = 0 := not_ne_iff.mp hslit.2
+    have hRe : z.re < 0 := lt_of_le_of_ne hslit.1 (fun h => hzero
+      (e.map_eq_zero_iff.mp (Complex.ext h hIm)))
+    have hx₀ : x 0 < 0 := hre x ▸ hRe
+    have hn : ∀ᶠ y in 𝓝[closure lShapedDomain] x, y 0 < 0 :=
+      (EuclideanSpace.proj 0 : V →L[ℝ] ℝ).continuous.continuousWithinAt.tendsto (gt_mem_nhds hx₀)
+    have ht : Tendsto e (𝓝[closure lShapedDomain] x) (𝓝[{w : ℂ | 0 ≤ w.im}] z) := by
+      apply tendsto_nhdsWithin_iff.mpr
+      refine ⟨e.continuous.continuousWithinAt.tendsto, ?_⟩
+      filter_upwards [self_mem_nhdsWithin, hn] with y hy hy₀
+      rw [him]
+      exact (cornerClosure_subset_nonnegative_halfPlanes hy).resolve_left (not_le.mpr hy₀)
+    exact (Complex.continuousWithinAt_arg_of_re_neg_of_im_zero hRe hIm).tendsto.comp ht
+  have hn : ContinuousWithinAt (fun y : V => ‖y‖ ^ (2 / 3 : ℝ))
+      (closure lShapedDomain) x :=
+    continuous_norm.continuousWithinAt.rpow_const (Or.inr (by norm_num))
+  unfold cornerPhysicalProfile cornerProfile
+  exact hn.mul (Real.continuous_sin.continuousAt.comp_continuousWithinAt
+    (((continuousWithinAt_const.sub harg).const_mul 2).add continuousWithinAt_const |>.div_const 3))
+
+/-- A smooth cutoff of the singularity, equal to the original profile outside
+the ball of radius $2δ$ and zero inside the ball of radius $δ$. -/
+def cornerCutoffProfile (δ : ℝ) (x : V) : ℝ :=
+  (1 - punctureBump (0 : V) δ x) * cornerPhysicalProfile x
+
+/-- Cutting off the vertex preserves the Dirichlet data of the corner profile. -/
+theorem cornerCutoffProfile_eqOn_frontier {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 2) :
+    EqOn (cornerCutoffProfile δ) cornerPhysicalProfile (frontier lShapedDomain) := by
+  intro x hx
+  by_cases hr : 2 * δ ≤ ‖x‖
+  · rw [cornerCutoffProfile, punctureBump_eq_zero hδ (by simpa using hr), sub_zero, one_mul]
+  · rw [cornerCutoffProfile, cornerPhysicalProfile_zero_on_frontier_of_norm_lt_one hx (by linarith),
+      mul_zero]
+
+/-- The cutoff profile remains continuous on the closed L-shaped domain. -/
+theorem continuousOn_cornerCutoffProfile (δ : ℝ) :
+    ContinuousOn (cornerCutoffProfile δ) (closure lShapedDomain) :=
+  (continuousOn_const.sub (contDiff_punctureBump (0 : V) δ).continuous.continuousOn).mul
+    continuousOn_cornerPhysicalProfile
 
 
 section SecondOrder

@@ -35,3 +35,35 @@ source = 'elman2014finite, Example 1.1.4 and Eq. (1.6), failure of second-order 
 [[node]]
 id = 'example_1_1_4'
 source = 'elman2014finite, Example 1.1.4, Eq. (1.6), Problems 1.1 and 1.27'
+
+[[node]]
+id = "abs_cornerPhysicalProfile_le"
+source = "elman2014finite, Example 1.1.4, radial bound on the profile"
+
+[[node]]
+id = "norm_fderiv_cornerPhysicalProfile_le"
+source = "elman2014finite, Example 1.1.4, physical derivative bound"
+
+[[node]]
+id = "norm_iteratedFDeriv_two_cornerPhysicalProfile_le"
+source = "elman2014finite, Example 1.1.4, physical Hessian bound"
+
+[[node]]
+id = "cornerPhysicalProfile_zero_on_frontier_of_norm_lt_one"
+source = "elman2014finite, Example 1.1.4, local boundary data"
+
+[[node]]
+id = "continuousOn_cornerPhysicalProfile"
+source = "elman2014finite, Example 1.1.4, continuous closure representative"
+
+[[node]]
+id = "cornerCutoffProfile"
+source = "elman2014finite, §1.5.1, regularization of the corner profile"
+
+[[node]]
+id = "cornerCutoffProfile_eqOn_frontier"
+source = "elman2014finite, §1.5.1, preservation of the essential data"
+
+[[node]]
+id = "continuousOn_cornerCutoffProfile"
+source = "elman2014finite, §1.5.1, continuity of the regularized representative"

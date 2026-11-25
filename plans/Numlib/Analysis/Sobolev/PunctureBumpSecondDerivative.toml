@@ -1,0 +1,9 @@
+desc = "Control the Hessian of the smooth cutoff around a point."
+
+[[node]]
+id = "exists_norm_iteratedFDeriv_two_punctureBump_le"
+source = "elman2014finite, §1.5.1, scaled derivatives of the corner cutoff"
+
+[[node]]
+id = "iteratedFDeriv_two_punctureBump_eq_zero"
+source = "elman2014finite, §1.5.1, Hessian support of the corner cutoff"

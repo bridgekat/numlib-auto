@@ -97,6 +97,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangularMassLumping
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.MixedPoincareCounterexample
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.CornerProfile
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.CornerGalerkinRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PlanarStiffness
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PlanarPolynomialMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PlanarPolynomialStiffness
@@ -502,11 +503,12 @@ GMRES bound for exact invertible block preconditioning.
 | Source | Module | Subject |
 |---|---|---|
 | Models of incompressible fluid flow | `Introduction`, `PotentialFlow` | Classical flow equations and potentials |
-| §1.1 Reference problems | `Chapter01.Section01` | Poisson conditions, square solution |
+| §1.1 Reference problems | `Chapter01.Section01`, `Chapter01.CornerProfile` | Poisson conditions, square solution, and the L-shaped corner |
 | §1.2 Weak formulation | `Chapter01.Section02` | Green’s identity and trace spaces |
 | §1.3 Galerkin finite elements | `Chapter01.Section03`, `Chapter01.QuadrilateralMeshGeometry`, `Chapter01.QuadrilateralNodalAssembly` | Assembly, simplex and tensor elements, fitted triangle traces, and conforming mapped quadrilaterals |
 | §1.4 Implementation | `Chapter01.Section04`, `Chapter01.QuadrilateralMappedShapes`, `Chapter01.NodalPoissonAssembly` | Element maps, weak mapped stiffness, assembly, and quadrature |
 | §1.5 Error theory | `Chapter01.Section05`, `Chapter01.RectangularTensorAssembly`, `Chapter01.RectangleH2Continuity`, `Chapter01.PoissonRectangleRefinement`, `Chapter01.PoissonRectangleExtension`, `Chapter01.TriangularPolynomialError`, `Chapter01.ParallelogramError`, `Chapter01.ParallelogramShape`, `Chapter01.MixedParallelogramError`, `Chapter01.BilinearGalerkinError`, `Chapter01.EstimatorDefinitions`, `Chapter01.ResidualLocalization`, `Chapter01.RectangleSideTraceBounds`, `Chapter01.RectangularPatchError`, `Chapter01.RectangularBubbleEstimator`, `Chapter01.RectangleResidualReliability`, `Chapter01.RectangleBubbleRecovery`, `Chapter01.RectangularClement`, `Chapter01.RectangleClementReliability`, `Chapter01.RectangularMixedClement`, `Chapter01.RectangleBubbleReliability` | Galerkin error, higher-order conforming approximation, localized residuals, and fitted rectangular bubble solves |
+| §1.5.1 Corner rate | `Chapter01.CornerGalerkinRate` | Rectangular Q₁ energy convergence on the L-shaped domain |
 | §1.6 Matrix properties | `Chapter01.Section06`, `Chapter01.PlanarStiffness`, `Chapter01.PlanarPolynomialMass`, `Chapter01.PlanarPolynomialStiffness`, `Chapter01.MappedQuadrilateralStiffness` | Mass, stiffness, and diagonal scaling |
 | §2.1 The conjugate gradient method | `Chapter02.Section01`, `Chapter02.ConjugateGradientMinimax`, `Chapter02.CGIterationBudget`, `Chapter02.PoissonTotalError`, `Chapter02.KrylovCorrection` | CG convergence, mesh-scaled stopping, total gradient error, and exact Krylov correction |
 | §2.2 Preconditioning | `Chapter02.Section02`, `Chapter02.ModifiedCholesky`, `Chapter02.PoissonSubdomain` | PCG, splittings, incomplete Cholesky, and subdomain solves |

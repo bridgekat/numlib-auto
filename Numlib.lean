@@ -385,6 +385,8 @@ import Numlib.Analysis.Sobolev.Periodic.Smooth
 import Numlib.Analysis.Sobolev.Poincare
 import Numlib.Analysis.Sobolev.Reflection
 import Numlib.Analysis.Sobolev.RemovableSingularity
+import Numlib.Analysis.Sobolev.RadialTail
+import Numlib.Analysis.Sobolev.PunctureBumpSecondDerivative
 import Numlib.Analysis.Sobolev.SeminormCompare
 import Numlib.Analysis.Sobolev.FirstOrderSeminorm
 import Numlib.Analysis.Sobolev.SmoothSeminorm

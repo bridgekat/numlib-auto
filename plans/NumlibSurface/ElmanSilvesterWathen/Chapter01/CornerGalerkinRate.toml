@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "norm_iteratedFDeriv_two_cornerCutoffProfile_le"
+source = "elman2014finite, §1.5.1, pointwise Hessian weight of the cutoff"
+
+[[node]]
+id = "cornerNearProfile"
+source = "elman2014finite, §1.5.1, the discarded corner contribution"
+
+[[node]]
+id = "norm_fderiv_cornerNearProfile_le"
+source = "elman2014finite, §1.5.1, gradient weight of the discarded profile"
+
+[[node]]
+id = "cornerCutoffProfile_add_cornerNearProfile"
+source = "elman2014finite, §1.5.1, exact cutoff decomposition"
+
+[[node]]
+id = "cornerNearProfile_gradient_integral_le"
+source = "elman2014finite, §1.5.1, integrated discarded gradient bound"
+
+[[node]]
+id = "cornerCutoffProfile_hessian_integral_le"
+source = "elman2014finite, §1.5.1, integrated cutoff Hessian bound"
+
+[[node]]
+id = "poissonCornerGalerkinRate"
+source = "elman2014finite, §1.5.1, (1.86), rectangular Q₁ Galerkin energy upper bound"
