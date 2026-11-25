@@ -1,0 +1,30 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'stokesRectangleQ2ZeroBoundarySpace'
+
+[[node]]
+id = 'stokesRectangleQ2ZeroBoundarySpace_le'
+
+[[node]]
+id = 'stokesRectangleQ2VelocityInterpolant'
+
+[[node]]
+id = 'stokesRectangleQ2VelocityInterpolant_mem_zeroBoundary'
+
+[[node]]
+id = 'exists_stokesRectangleQ2VelocityInterpolation_gradNorm_le'
+source = 'elman2014finite, (3.119)'
+
+[[node]]
+id = 'exists_stokesRectangleQ2Velocity_secondOrder_infDist_le'
+
+[[node]]
+id = 'finiteDimensional_stokesRectangleQ1MeanZero'
+
+[[node]]
+id = 'exists_stokesRectangleQ1MeanZero_bestApproximation'
+
+[[node]]
+id = 'exists_stokesRectangleQ1MeanZero_secondOrder_error_le'
+source = 'elman2014finite, (3.120) in the mean-zero gauge'

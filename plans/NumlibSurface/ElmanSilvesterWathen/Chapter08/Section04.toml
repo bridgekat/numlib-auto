@@ -35,7 +35,7 @@ id = "theorem_8_5"
 kind = "theorem"
 source = 'elman2014finite, Theorem 8.5 and Eq. (8.56)'
 desc = '''
-For an H³-regular nonsingular branch with the hypotheses of Theorem 8.2, on aspect-ratio-bounded rectangular meshes use either Q₂–Q₁ or Q₂–P₋₁. For each ℛ∈Λ and all sufficiently small h=max edge length, the summed X/M error is ≤C₂ h²(‖D³u‖₂+‖D²p‖₂), with C₂ independent of h. Use Chapter 3 (3.119)–(3.120) and the elementwise discontinuous linear approximation bound.
+For an H³-regular nonsingular branch with the hypotheses of Theorem 8.2, on aspect-ratio-bounded rectangular meshes use either Q₂–Q₁ or Q₂–P₋₁. For each ℛ∈Λ and all sufficiently small h=max edge length, the summed X/M error is ≤C₂ h²(‖D³u‖₂+‖D²p‖₂), with C₂ independent of h. The fixed-Reynolds enclosed Q₂–Q₁ case is proved with the actual conforming spaces, uniform inf–sup hypothesis, physical seminorms, and a locally unique differentiable branch. Establish the corresponding Q₂–P₋₁ and remaining boundary realizations.
 '''
 deps = ["theorem_8_2", "IsNavierStokesHkRegular"]
 
