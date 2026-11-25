@@ -197,6 +197,38 @@ theorem navierStokesConvection_apply (E : NavierStokesL4Embedding Ω)
   rfl
 
 set_option maxHeartbeats 1800000 in
+-- The Sobolev derivative and the two Hölder factors enter a Banach adjoint.
+/-- For a fixed wind, the weak convection operator from velocities to velocity
+functionals is compact if the scalar Sobolev embedding into $L^4$ is compact.
+The compact factor is in the test slot, and Schauder's theorem passes it
+to the advected slot. -/
+theorem navierStokesConvection_isCompactOperator
+    (E : NavierStokesL4Embedding Ω) (hE : IsCompactOperator E.toL4) (z : StokesVelocity Ω) :
+    IsCompactOperator (navierStokesConvection Ω E z) := by
+  let U := StokesVelocity Ω
+  let P := StokesPressure Ω
+  let L := Lp ℝ 4 (volume.restrict (Ω : Set (FlowSpace n)))
+  let H : L →L[ℝ] L →L[ℝ] P := (ContinuousLinearMap.mul ℝ ℝ).holderL
+    (volume.restrict (Ω : Set (FlowSpace n))) 4 4 2
+  let A (i : Fin n) : U →L[ℝ] L := E.toL4.comp (velocityComponent Ω i)
+  have hA (i : Fin n) : IsCompactOperator (A i) := hE.comp_clm (velocityComponent Ω i)
+  let K := compactOperator (RingHom.id ℝ) U (U →L[ℝ] ℝ)
+  have hadv (i j : Fin n) : convectionComponent Ω E i j z ∈ K := by
+    let T : L →L[ℝ] (U →L[ℝ] ℝ) :=
+      (innerSL ℝ (E := P)).bilinearComp (H (A j z)) (velocityPartial Ω i j)
+    let B := T.comp (A i)
+    have hB : IsCompactOperator B := (hA i).clm_comp T
+    have hfac : convectionComponent Ω E i j z =
+        B.strongDualMap.comp (NormedSpace.inclusionInDoubleDual ℝ U) := by
+      ext u v
+      rfl
+    rw [hfac]
+    exact hB.strongDualMap.comp_clm (NormedSpace.inclusionInDoubleDual ℝ U)
+  change navierStokesConvection Ω E z ∈ K
+  simp only [navierStokesConvection, sum_apply]
+  exact K.sum_mem fun i _ => K.sum_mem fun j _ => hadv i j
+
+set_option maxHeartbeats 1800000 in
 -- The nested Sobolev maps in the factorizations require extra elaboration heartbeats.
 /-- The linearized convection term is compact when the scalar Sobolev
 embedding into $L^4$ is compact. In the wind slot this follows by direct
@@ -223,17 +255,6 @@ theorem navierStokesConvection_derivative_isCompactOperator
       rfl
     rw [hfac]
     exact (hA j).clm_comp T
-  have hadv (i j : Fin n) : convectionComponent Ω E i j u ∈ K := by
-    let T : L →L[ℝ] (U →L[ℝ] ℝ) :=
-      (innerSL ℝ (E := P)).bilinearComp (H (A j u)) (velocityPartial Ω i j)
-    let B := T.comp (A i)
-    have hB : IsCompactOperator B := (hA i).clm_comp T
-    have hfac : convectionComponent Ω E i j u =
-        B.strongDualMap.comp (NormedSpace.inclusionInDoubleDual ℝ U) := by
-      ext z v
-      rfl
-    rw [hfac]
-    exact hB.strongDualMap.comp_clm (NormedSpace.inclusionInDoubleDual ℝ U)
   have hwindSum : (navierStokesConvection Ω E).flip u ∈ K := by
     have heq : (navierStokesConvection Ω E).flip u =
         ∑ i : Fin n, ∑ j : Fin n, (convectionComponent Ω E i j).flip u := by
@@ -241,10 +262,7 @@ theorem navierStokesConvection_derivative_isCompactOperator
       simp only [navierStokesConvection, ContinuousLinearMap.flip_apply, sum_apply]
     rw [heq]
     exact K.sum_mem fun i _ => K.sum_mem fun j _ => hwind i j
-  have hadvSum : navierStokesConvection Ω E u ∈ K := by
-    simp only [navierStokesConvection, sum_apply]
-    exact K.sum_mem fun i _ => K.sum_mem fun j _ => hadv i j
-  exact K.add_mem hadvSum hwindSum
+  exact (navierStokesConvection_isCompactOperator Ω E hE u).add hwindSum
 
 /-- **Equation (8.8)** of [elman2014finite]. The fibre of the essential trace. -/
 noncomputable def essentialVelocitySpace {σD : Measure (FlowSpace n)}
