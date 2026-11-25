@@ -55,3 +55,6 @@ source = 'elman2014finite, §1.4, uniform element diameters in the square triang
 [[node]]
 id = 'Chapter02.poissonUniformSquareTriangulation_minAngle'
 source = 'elman2014finite, Definition 1.15, uniform positive angle floor on the square triangulation'
+
+[[node]]
+id = 'Chapter02.poissonUniformSquareTriangulation_mem_closedK'

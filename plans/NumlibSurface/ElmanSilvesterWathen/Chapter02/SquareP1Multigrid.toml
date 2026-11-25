@@ -1,0 +1,31 @@
+namespace = 'ElmanSilvesterWathen.Chapter02'
+
+[[node]]
+id = 'poissonSquareP1LevelMatrix'
+
+[[node]]
+id = 'poissonSquareP1LevelMatrix_diag'
+
+[[node]]
+id = 'poissonSquareP1LevelJacobi_spectral_interval'
+
+[[node]]
+id = 'poissonSquareP1GalerkinGradientEstimate_uniform'
+
+[[node]]
+id = 'poissonSquareP1Approximation_uniform'
+source = 'elman2014finite, Eq. (2.54), physical right-triangle square hierarchy'
+
+[[node]]
+id = 'poissonSquareP1VCycle'
+
+[[node]]
+id = 'poissonSquareP1WCycle'
+
+[[node]]
+id = 'theorem_2_15_physicalSquareP1'
+source = 'elman2014finite, Theorem 2.15, physical right-triangle square hierarchy'
+
+[[node]]
+id = 'theorem_2_14_physicalSquareP1'
+source = 'elman2014finite, Theorem 2.14, physical right-triangle square hierarchy'

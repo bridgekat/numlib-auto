@@ -1,0 +1,54 @@
+namespace = 'ElmanSilvesterWathen.Chapter02'
+
+[[node]]
+id = 'poissonUniformSquareTriangulation_dyadic_subset'
+
+[[node]]
+id = 'poissonSquareP1LevelMesh'
+
+[[node]]
+id = 'poissonSquareP1LevelNodal'
+
+[[node]]
+id = 'poissonSquareP1LevelSpace'
+
+[[node]]
+id = 'poissonSquareP1LevelBasis'
+
+[[node]]
+id = 'poissonSquareP1LevelBasis_sum'
+
+[[node]]
+id = 'poissonSquareP1LevelSpace_le_zero'
+
+[[node]]
+id = 'poissonSquareP1LevelNodal_interpolant'
+
+[[node]]
+id = 'poissonSquareP1LevelRep'
+
+[[node]]
+id = 'poissonSquareP1LevelSpace_eq'
+
+[[node]]
+id = 'poissonSquareP1LevelSpace_le_succ'
+
+[[node]]
+id = 'poissonSquareP1LevelProlong'
+
+[[node]]
+id = 'poissonSquareP1LevelProlong_mulVec'
+source = 'elman2014finite, Eq. (2.43), physical right-triangle nodal transfer'
+
+[[node]]
+id = 'poissonSquareP1Level_galerkin'
+source = 'elman2014finite, Eq. (2.48), physical right-triangle Galerkin coarsening'
+
+[[node]]
+id = 'poissonSquareP1LevelBasis_stiffness'
+
+[[node]]
+id = 'poissonSquareP1LevelBasis_mass_lower'
+
+[[node]]
+id = 'poissonSquareP1LevelMesh_geometry'

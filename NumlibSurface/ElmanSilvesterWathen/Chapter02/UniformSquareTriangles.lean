@@ -643,6 +643,31 @@ theorem poissonUniformSquareTriangulation_vertex {n : ℕ} {h : ℝ} (hh : 0 < h
   cases upper <;> fin_cases a <;>
     simp [squareTriangle, poissonSquareTriangleSlot, squareVertexOffset]
 
+/-- In cell coordinates, the two closed triangles lie on either side of the
+antidiagonal $X + Y = 1$ of the closed unit square. -/
+theorem poissonUniformSquareTriangulation_mem_closedK {n : ℕ} {h : ℝ} (hh : 0 < h)
+    (e : Cell[n]) (upper : Bool) (x : V) :
+    x ∈ (poissonUniformSquareTriangulation n hh).closedK
+        (poissonUniformSquareTriangulationIndex n hh (e, upper)) ↔
+      let X := x 0 / h - (e.1 : ℕ)
+      let Y := x 1 / h - (e.2 : ℕ)
+      (0 ≤ X ∧ X ≤ 1) ∧ (0 ≤ Y ∧ Y ≤ 1) ∧
+        (if upper then 1 ≤ X + Y else X + Y ≤ 1) := by
+  change x ∈ closedTriangle (squareTriangle h e upper 0) (squareTriangle h e upper 1)
+    (squareTriangle h e upper 2) ↔ _
+  rw [squareTriangle_mem_closed hh]
+  dsimp only [squareCoordinate]
+  cases upper <;> simp only [triangleScale, Bool.false_eq_true, ite_false, ite_true]
+  · constructor
+    · rintro ⟨hX, hY, hXY⟩
+      exact ⟨⟨hX, by linarith⟩, ⟨hY, by linarith⟩, hXY⟩
+    · exact fun ⟨⟨hX, _⟩, ⟨hY, _⟩, hXY⟩ => ⟨hX, hY, hXY⟩
+  · constructor
+    · rintro ⟨hX, hY, hXY⟩
+      exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, by linarith⟩
+    · rintro ⟨⟨_, hX⟩, ⟨_, hY⟩, hXY⟩
+      exact ⟨by linarith, by linarith, by linarith⟩
+
 /-- Both physical triangles have identically oriented Jacobian of determinant (h^2). -/
 theorem poissonUniformSquareTriangulation_jacobian_det {n : ℕ} {h : ℝ} (hh : 0 < h)
     (e : Cell[n]) (upper : Bool) :
