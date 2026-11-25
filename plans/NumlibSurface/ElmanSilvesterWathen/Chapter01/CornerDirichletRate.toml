@@ -11,3 +11,15 @@ source = "elman2014finite, §1.3, full Dirichlet test space"
 [[node]]
 id = "poissonCornerGalerkinRate_fullDirichlet"
 source = "elman2014finite, Example 1.1.4 and (1.86), physical full Dirichlet Q₁ rate"
+
+[[node]]
+id = "PoissonRectangleQ1Mesh.tensorTestSpace_le_sobolevZero_of_cover"
+source = "elman2014finite, §1.5.1, (1.86), full Dirichlet tensor test space"
+
+[[node]]
+id = "poissonCornerTensorGalerkinRate_fullDirichlet"
+source = "elman2014finite, §1.5.1, (1.86), full Dirichlet tensor endpoint estimate"
+
+[[node]]
+id = "poissonCornerFractionalRate"
+source = "elman2014finite, §1.5.1, (1.86), rectangular tensor case of the book exponent"

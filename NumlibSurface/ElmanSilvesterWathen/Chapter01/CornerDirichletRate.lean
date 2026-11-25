@@ -39,6 +39,22 @@ theorem cornerPhysicalProfile_dirichletForm_eq_zero
   rw [(cornerPhysicalProfile_harmonic x hx).2.self_of_nhds]
   simp
 
+private theorem rectangular_mem_sobolevZero_of_cover
+    {D : Opens V} {I : Type*} (M : PoissonRectangleQ1Mesh D I)
+    (hI : M.triangulation.InteriorEdgesSubset) (sides : Finset (I × Fin 4))
+    (hs : M.AreBoundarySides sides) (hc : frontier (D : Set V) ⊆ M.essentialSides sides)
+    (v : SobolevEuclidean 2 1 2 D) {r : V → ℝ}
+    (hr : fn v =ᵐ[volume.restrict (D : Set V)] r)
+    (hcont : ContinuousOn r (closure (D : Set V)))
+    (hz : poissonBoundaryTrace (M.triangulation.traceFamily hI) (M.essentialSides sides) v = 0) :
+    v ∈ SobolevEuclideanZero 2 1 2 D := by
+  have he : EqOn r 0 (M.essentialSides sides) := by
+    refine M.eqOn_essentialSides_of_trace hI sides hs v hr hcont continuousOn_const ?_
+    rw [hz]
+    exact Lp.coeFn_zero _ _ _
+  exact SobolevEuclideanZero.mem_of_continuousOn_closure_of_eqOn_frontier (by norm_num)
+    v hr hcont (he.mono hc)
+
 /-- On a fitted rectangular mesh whose essential sides cover the whole frontier,
 every homogeneous discrete test belongs to $H^1_0$. -/
 theorem PoissonRectangleQ1Mesh.q1TestSpace_le_sobolevZero_of_cover
@@ -50,16 +66,40 @@ theorem PoissonRectangleQ1Mesh.q1TestSpace_le_sobolevZero_of_cover
   obtain ⟨⟨g, hg⟩, ht⟩ := hv
   change M.q1Interp g = v at hg
   subst v
-  have hz : poissonBoundaryTrace (M.triangulation.traceFamily hI) (M.essentialSides sides)
-      (M.q1Interp g) = 0 := ht
-  have he : EqOn (M.glued g) 0 (M.essentialSides sides) := by
-    refine M.eqOn_essentialSides_of_trace hI sides hs _ (M.fn_q1Interp g)
-      (M.continuousOn_glued g) continuousOn_const ?_
-    rw [hz]
-    exact Lp.coeFn_zero _ _ _
-  exact SobolevEuclideanZero.mem_of_continuousOn_closure_of_eqOn_frontier (by norm_num)
-    (M.q1Interp g) (M.fn_q1Interp g) (M.continuousOn_glued g) (he.mono hc)
+  exact rectangular_mem_sobolevZero_of_cover M hI sides hs hc _ (M.fn_q1Interp g)
+    (M.continuousOn_glued g) ht
 
+/-- The assembled positive-degree tensor test space with all boundary sides
+essential is contained in the zero-boundary Sobolev space. -/
+theorem PoissonRectangleQ1Mesh.tensorTestSpace_le_sobolevZero_of_cover
+    {D : Opens V} {I : Type*} {k : ℕ} (G : PoissonRectangleNodalGrid k)
+    (M : PoissonRectangleQ1Mesh D I) (hI : M.triangulation.InteriorEdgesSubset)
+    (sides : Finset (I × Fin 4)) (hs : M.AreBoundarySides sides)
+    (hc : frontier (D : Set V) ⊆ M.essentialSides sides) :
+    M.tensorTestSpace G (M.triangulation.traceFamily hI) sides ≤ SobolevEuclideanZero 2 1 2 D := by
+  intro v hv
+  obtain ⟨⟨g, hg⟩, ht⟩ := hv
+  change M.tensorInterp G g = v at hg
+  subst v
+  exact rectangular_mem_sobolevZero_of_cover M hI sides hs hc _ (M.fn_tensorInterp G g)
+    (M.continuousOn_tensorGlued G g) ht
+
+private theorem cornerGradNorm_error_le_of_sobolevZero
+    {u uh vh lift : SobolevEuclidean 2 1 2 D₀}
+    {free : Submodule ℝ (SobolevEuclidean 2 1 2 D₀)}
+    (hfree : free ≤ SobolevEuclideanZero 2 1 2 D₀)
+    (hu : fn u =ᵐ[μ₀] cornerPhysicalProfile)
+    (hdisc : isPoissonGalerkinSolution free lift 0 uh)
+    (hvh : vh ∈ poissonDiscreteSpaces free lift) :
+    gradNorm (u - uh) ≤ gradNorm (u - vh) := by
+  have hdifference : uh - vh ∈ free := by
+    have he : uh - vh = (uh - lift) - (vh - lift) := by abel
+    rw [he]
+    exact Submodule.sub_mem _ hdisc.1 hvh
+  refine Elliptic.gradNorm_error_le_of_orthogonal ?_
+  rw [map_sub (Elliptic.dirichletForm D₀) u uh, sub_apply,
+    cornerPhysicalProfile_dirichletForm_eq_zero hu (hfree hdifference),
+    hdisc.2 _ hdifference, zero_apply, sub_self]
 
 /-- The full Dirichlet Galerkin approximation to the harmonic corner problem
 of Example 1.1.4 attains the cutoff rate with the physical nodal boundary lift. -/
@@ -77,17 +117,51 @@ theorem poissonCornerGalerkinRate_fullDirichlet :
   refine ⟨C, hC, ?_⟩
   intro I _ _ M hI sides hs hcover β hβ haspect hsmall u uh hu hdisc
   obtain ⟨vh, hvh, hrate⟩ := htrial M hI sides hs β hβ haspect hsmall u hu
-  have hdifference :
-      uh - vh ∈ M.q1TestSpace (M.triangulation.traceFamily hI) sides := by
-    have he : uh - vh =
-        (uh - M.q1EssentialLift cornerPhysicalProfile) -
-          (vh - M.q1EssentialLift cornerPhysicalProfile) := by abel
-    rw [he]
-    exact Submodule.sub_mem _ hdisc.1 hvh
-  refine (Elliptic.gradNorm_error_le_of_orthogonal ?_).trans hrate
-  rw [map_sub (Elliptic.dirichletForm D₀) u uh, sub_apply,
-    cornerPhysicalProfile_dirichletForm_eq_zero hu
-      (M.q1TestSpace_le_sobolevZero_of_cover hI sides hs hcover hdifference),
-    hdisc.2 _ hdifference, zero_apply, sub_self]
+  exact (cornerGradNorm_error_le_of_sobolevZero
+    (M.q1TestSpace_le_sobolevZero_of_cover hI sides hs hcover) hu hdisc hvh).trans hrate
+
+/-- The full Dirichlet problem of Example 1.1.4 has energy error of order
+$h^{2/3}$ for every fixed positive-degree conforming rectangular tensor grid. -/
+theorem poissonCornerTensorGalerkinRate_fullDirichlet {k : ℕ} (hk : 1 ≤ k)
+    (G : PoissonRectangleNodalGrid k) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {I : Type*} [Fintype I] [Nonempty I]
+      (M : PoissonRectangleQ1Mesh D₀ I) (hI : M.triangulation.InteriorEdgesSubset)
+      (sides : Finset (I × Fin 4)), M.AreBoundarySides sides →
+      frontier lShapedDomain ⊆ M.essentialSides sides →
+      ∀ β : ℝ, 0 ≤ β → (∀ i, (M.cells i).aspect ≤ β) → M.meshSize ≤ 1 / 2 →
+      ∀ (u uh : SobolevEuclidean 2 1 2 D₀), fn u =ᵐ[μ₀] cornerPhysicalProfile →
+      isPoissonGalerkinSolution (M.tensorTestSpace G (M.triangulation.traceFamily hI) sides)
+        (M.tensorEssentialLift G cornerPhysicalProfile) 0 uh →
+      gradNorm (u - uh) ≤ C * (1 + β) * M.meshSize ^ (2 / 3 : ℝ) := by
+  obtain ⟨C, hC, htrial⟩ := exists_poissonCornerTensorTrial hk G
+  refine ⟨C, hC, ?_⟩
+  intro I _ _ M hI sides hs hcover β hβ haspect hsmall u uh hu hdisc
+  obtain ⟨vh, hvh, hrate⟩ := htrial M hI sides hs β hβ haspect hsmall u hu
+  exact (cornerGradNorm_error_le_of_sobolevZero
+    (M.tensorTestSpace_le_sobolevZero_of_cover G hI sides hs hcover) hu hdisc hvh).trans hrate
+
+/-- **Equation (1.86)** of [elman2014finite] for the conforming rectangular
+$Q_k$ spaces with the physical Dirichlet data of Example 1.1.4. -/
+theorem poissonCornerFractionalRate {k : ℕ} (hk : 1 ≤ k) (G : PoissonRectangleNodalGrid k) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {I : Type*} [Fintype I] [Nonempty I]
+      (M : PoissonRectangleQ1Mesh D₀ I) (hI : M.triangulation.InteriorEdgesSubset)
+      (sides : Finset (I × Fin 4)), M.AreBoundarySides sides →
+      frontier lShapedDomain ⊆ M.essentialSides sides →
+      ∀ β : ℝ, 0 ≤ β → (∀ i, (M.cells i).aspect ≤ β) → M.meshSize ≤ 1 / 2 →
+      ∀ (u uh : SobolevEuclidean 2 1 2 D₀), fn u =ᵐ[μ₀] cornerPhysicalProfile →
+      isPoissonGalerkinSolution (M.tensorTestSpace G (M.triangulation.traceFamily hI) sides)
+        (M.tensorEssentialLift G cornerPhysicalProfile) 0 uh →
+      ∀ ε : ℝ, 0 < ε →
+        gradNorm (u - uh) ≤ C * (1 + β) * M.meshSize ^ ((2 / 3 : ℝ) - ε) := by
+  obtain ⟨C, hC, hrate⟩ := poissonCornerTensorGalerkinRate_fullDirichlet hk G
+  refine ⟨C, hC, ?_⟩
+  intro I _ _ M hI sides hs hcover β hβ haspect hsmall u uh hu hdisc ε hε
+  have hh : 0 < M.meshSize := by
+    obtain ⟨i⟩ := (inferInstance : Nonempty I)
+    exact ((M.cells i).width_pos.trans_le (le_max_left _ _)).trans_le (M.size_le_meshSize i)
+  refine (hrate M hI sides hs hcover β hβ haspect hsmall u uh hu hdisc).trans ?_
+  exact mul_le_mul_of_nonneg_left
+    (Real.rpow_le_rpow_of_exponent_ge hh (hsmall.trans (by norm_num))
+      (sub_le_self _ hε.le)) (by positivity)
 
 end ElmanSilvesterWathen.Chapter01

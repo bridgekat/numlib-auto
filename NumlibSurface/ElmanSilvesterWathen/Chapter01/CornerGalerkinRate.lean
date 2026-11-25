@@ -6,13 +6,14 @@ import Numlib.Analysis.Calculus.AnchoredLipschitz
 import Numlib.Analysis.Sobolev.PunctureBumpSecondDerivative
 import Numlib.Analysis.Sobolev.RadialTail
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.CornerProfile
-import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularTensorAssembly
 
 /-! # Galerkin energy rate for the L-shaped corner profile
 
 The truncated profile keeps the boundary values of Example 1.1.4.
 The radial bounds on its Hessian and on the discarded gradient give the
-energy bound of order $h^{2/3}$, strengthening (1.86) for assembled rectangular Q₁.
+energy bound of order $h^{2/3}$ for rectangular tensor elements of any fixed
+positive degree, strengthening the corresponding case of (1.86).
 -/
 
 namespace ElmanSilvesterWathen.Chapter01
@@ -474,33 +475,23 @@ private theorem cutoff_agreeOnSideVertices {I : Type*}
   exact ⟨cornerCutoffProfile_eqOn_frontier hδ hδ₁ (hfront (left_mem_segment ℝ _ _)),
     cornerCutoffProfile_eqOn_frontier hδ hδ₁ (hfront (right_mem_segment ℝ _ _))⟩
 
-/-- The cutoff interpolant is an admissible $Q_1$ trial function within
-$C(1+\beta)h^{2/3}$ of the L-shaped corner profile in the energy seminorm. -/
-theorem exists_poissonCornerQ1Trial :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ {I : Type*} [Fintype I] [Nonempty I]
-      (M : PoissonRectangleQ1Mesh D₀ I) (hI : M.triangulation.InteriorEdgesSubset)
-      (sides : Finset (I × Fin 4)), M.AreBoundarySides sides →
-      ∀ β : ℝ, 0 ≤ β → (∀ i, (M.cells i).aspect ≤ β) → M.meshSize ≤ 1 / 2 →
-      ∀ (u : SobolevEuclidean 2 1 2 D₀), fn u =ᵐ[μ₀] cornerPhysicalProfile →
-      ∃ vh ∈ poissonDiscreteSpaces (M.q1TestSpace (M.triangulation.traceFamily hI) sides)
-        (M.q1EssentialLift cornerPhysicalProfile),
-        gradNorm (u - vh) ≤ C * (1 + β) * M.meshSize ^ (2 / 3 : ℝ) := by
-  obtain ⟨A, hA, hinterp⟩ := poissonQ1Interpolation_gradNorm_le
+/-- A first-order energy bound for interpolation of the regularized corner
+profile gives an order-$h^{2/3}$ bound for approximating the original profile. -/
+theorem gradNorm_cornerCutoffInterpolation_le (A : ℝ) (hA : 0 ≤ A) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {h β : ℝ}, 0 < h → 0 ≤ β →
+      ∀ (u vh : SobolevEuclidean 2 1 2 D₀), fn u =ᵐ[μ₀] cornerPhysicalProfile →
+      (∀ w : SobolevEuclidean 2 2 2 D₀,
+        fn w =ᵐ[μ₀] cornerCutoffProfile h →
+          gradNorm (poissonH2ToH1 w - vh) ≤ A * β * h * Real.sqrt (poissonHessianSq w)) →
+      gradNorm (u - vh) ≤ C * (1 + β) * h ^ (2 / 3 : ℝ) := by
   obtain ⟨B, hB, hhess⟩ := cutoff_hessian_le
   obtain ⟨K, hK, hnear⟩ := cornerNearProfile_gradient_integral_le
   refine ⟨Real.sqrt K + A * B, by positivity, ?_⟩
-  intro I _ _ M hI sides hs β hβ haspect hsmall u hu
-  let h := M.meshSize
-  have hh : 0 < h := by
-    obtain ⟨i⟩ := (inferInstance : Nonempty I)
-    exact ((M.cells i).width_pos.trans_le (le_max_left _ _)).trans_le (M.size_le_meshSize i)
+  intro h β hh hβ u vh hu hinterp
   obtain ⟨w, hw⟩ := ((cutoff_memSobolev hh).memSobolevMultiIndex
     (b := 𝓑)).exists_sobolevMultiIndex
   obtain ⟨z, hz⟩ := ((near_memSobolev hh).memSobolevMultiIndex
     (b := 𝓑)).exists_sobolevMultiIndex
-  let vh := M.q1Interp (cornerCutoffProfile h)
-  have htrial := M.q1Interp_mem_trial (M.triangulation.traceFamily hI) sides
-    (cutoff_agreeOnSideVertices M hs hh hsmall)
   have hdiff : u - poissonH2ToH1 w = z := by
     apply ext_of_fn_ae_eq
     have hw' : fn (poissonH2ToH1 w) =ᵐ[μ₀] cornerCutoffProfile h := hw
@@ -516,9 +507,7 @@ theorem exists_poissonCornerQ1Trial :
       ← Real.rpow_mul hh.le, show (2 / 3 : ℝ) * 2 = 4 / 3 by ring]
     exact (hnear h hh).2
   have hsecond : gradNorm (poissonH2ToH1 w - vh) ≤ A * B * β * h ^ (2 / 3 : ℝ) := by
-    have hb := hinterp M.toPoissonRectanglePartition w (cornerCutoffProfile h) hw
-      (continuousOn_cornerCutoffProfile h) vh (M.fn_q1Interp_on_cell _) β h hβ hh.le
-      haspect M.size_le_meshSize
+    have hb := hinterp w hw
     have he : h * h ^ (-(1 / 3) : ℝ) = h ^ (2 / 3 : ℝ) := by
       conv_lhs => lhs; rw [← Real.rpow_one h]
       rw [← Real.rpow_add hh, show (1 : ℝ) + -(1 / 3) = 2 / 3 by ring]
@@ -527,17 +516,75 @@ theorem exists_poissonCornerQ1Trial :
         hb.trans (mul_le_mul_of_nonneg_left (hhess h hh w hw) (by positivity))
       _ = _ := by rw [← he]; ring
   have hsum : u - vh = (u - poissonH2ToH1 w) + (poissonH2ToH1 w - vh) := by abel
-  refine ⟨vh, htrial, ?_⟩
   rw [hsum]
   calc
     _ ≤ gradNorm (u - poissonH2ToH1 w) + gradNorm (poissonH2ToH1 w - vh) := gradNorm_add_le _ _
     _ ≤ Real.sqrt K * h ^ (2 / 3 : ℝ) + A * B * β * h ^ (2 / 3 : ℝ) :=
       add_le_add hfirst hsecond
     _ ≤ _ := by
-      change _ ≤ (Real.sqrt K + A * B) * (1 + β) * h ^ (2 / 3 : ℝ)
       rw [← add_mul]
       gcongr
       nlinarith [Real.sqrt_nonneg K, mul_nonneg hA hB, mul_nonneg (Real.sqrt_nonneg K) hβ]
+
+/-- The cutoff interpolant is an admissible $Q_1$ trial function within
+$C(1+\beta)h^{2/3}$ of the L-shaped corner profile in the energy seminorm. -/
+theorem exists_poissonCornerQ1Trial :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {I : Type*} [Fintype I] [Nonempty I]
+      (M : PoissonRectangleQ1Mesh D₀ I) (hI : M.triangulation.InteriorEdgesSubset)
+      (sides : Finset (I × Fin 4)), M.AreBoundarySides sides →
+      ∀ β : ℝ, 0 ≤ β → (∀ i, (M.cells i).aspect ≤ β) → M.meshSize ≤ 1 / 2 →
+      ∀ (u : SobolevEuclidean 2 1 2 D₀), fn u =ᵐ[μ₀] cornerPhysicalProfile →
+      ∃ vh ∈ poissonDiscreteSpaces (M.q1TestSpace (M.triangulation.traceFamily hI) sides)
+        (M.q1EssentialLift cornerPhysicalProfile),
+        gradNorm (u - vh) ≤ C * (1 + β) * M.meshSize ^ (2 / 3 : ℝ) := by
+  obtain ⟨A, hA, hinterp⟩ := poissonQ1Interpolation_gradNorm_le
+  obtain ⟨C, hC, hrate⟩ := gradNorm_cornerCutoffInterpolation_le A hA
+  refine ⟨C, hC, ?_⟩
+  intro I _ _ M hI sides hs β hβ haspect hsmall u hu
+  let h := M.meshSize
+  have hh : 0 < h := by
+    obtain ⟨i⟩ := (inferInstance : Nonempty I)
+    exact ((M.cells i).width_pos.trans_le (le_max_left _ _)).trans_le (M.size_le_meshSize i)
+  let vh := M.q1Interp (cornerCutoffProfile h)
+  have hvh := M.q1Interp_mem_trial (M.triangulation.traceFamily hI) sides
+    (cutoff_agreeOnSideVertices M hs hh hsmall)
+  exact ⟨vh, hvh, hrate hh hβ u vh hu fun w hw =>
+    hinterp M.toPoissonRectanglePartition w (cornerCutoffProfile h) hw
+      (continuousOn_cornerCutoffProfile h) vh (M.fn_q1Interp_on_cell _) β h hβ hh.le
+      haspect M.size_le_meshSize⟩
+
+/-- With any fixed positive-degree rectangular tensor nodes, interpolating the
+cutoff profile gives an admissible trial function with energy error of order $h^{2/3}$. -/
+theorem exists_poissonCornerTensorTrial {k : ℕ} (hk : 1 ≤ k)
+    (G : PoissonRectangleNodalGrid k) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {I : Type*} [Fintype I] [Nonempty I]
+      (M : PoissonRectangleQ1Mesh D₀ I) (hI : M.triangulation.InteriorEdgesSubset)
+      (sides : Finset (I × Fin 4)), M.AreBoundarySides sides →
+      ∀ β : ℝ, 0 ≤ β → (∀ i, (M.cells i).aspect ≤ β) → M.meshSize ≤ 1 / 2 →
+      ∀ (u : SobolevEuclidean 2 1 2 D₀), fn u =ᵐ[μ₀] cornerPhysicalProfile →
+      ∃ vh ∈ poissonDiscreteSpaces (M.tensorTestSpace G (M.triangulation.traceFamily hI) sides)
+        (M.tensorEssentialLift G cornerPhysicalProfile),
+        gradNorm (u - vh) ≤ C * (1 + β) * M.meshSize ^ (2 / 3 : ℝ) := by
+  obtain ⟨A, hA, hinterp⟩ := poissonQmInterpolation_gradNorm_le_of_H2 hk G
+  obtain ⟨C, hC, hrate⟩ := gradNorm_cornerCutoffInterpolation_le A hA
+  refine ⟨C, hC, ?_⟩
+  intro I _ _ M hI sides hs β hβ haspect hsmall u hu
+  let h := M.meshSize
+  have hh : 0 < h := by
+    obtain ⟨i⟩ := (inferInstance : Nonempty I)
+    exact ((M.cells i).width_pos.trans_le (le_max_left _ _)).trans_le (M.size_le_meshSize i)
+  let vh := M.tensorInterp G (cornerCutoffProfile h)
+  have hagree : M.AgreeOnSideNodes G sides (cornerCutoffProfile h) cornerPhysicalProfile := by
+    intro e he i
+    obtain ⟨t, a, hb, ha⟩ := hs e he
+    have hfront : (M.cells e.1).edge e.2 ⊆ frontier lShapedDomain := by
+      rw [ha]
+      exact M.triangulation.segment_subset_frontier_of_isBoundaryEdge hb
+    exact cornerCutoffProfile_eqOn_frontier hh hsmall
+      (hfront ((M.cells e.1).sideNode_mem_edge G e.2 i))
+  have hvh := M.tensorInterp_mem_trial G (M.triangulation.traceFamily hI) sides hagree
+  exact ⟨vh, hvh, hrate hh hβ u vh hu fun w hw =>
+    hinterp M w (cornerCutoffProfile h) hw (continuousOn_cornerCutoffProfile h) β hβ haspect⟩
 
 /-- The physical L-shaped corner profile has rectangular $Q_1$ Galerkin energy
 error bounded by $C(1+\beta)h^{2/3}$ on fitted meshes with aspect cap $\beta$.
