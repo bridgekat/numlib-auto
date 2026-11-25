@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'lemma_3_8_fitted_rectangles'
+source = 'elman2014finite, Lemma 3.8 and (3.126), physical coarse pressure test on a fitted enclosed grid'

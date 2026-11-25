@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'macroelementStability'
+source = 'elman2014finite, §3.3.1 and §3.4.1, local stable-pressure kernel'
+
+[[node]]
+id = 'macroelementStability_iff'
+source = 'elman2014finite, §3.3.1, pointwise kernel criterion'
+
+[[node]]
+id = 'macroelementStability_exists_localDivergenceTest'
+source = 'elman2014finite, Lemma 3.7 and (3.121)–(3.122), fixed physical patch'
+
+[[node]]
+id = 'macroelementStability_uniform_localDivergenceTest_of_reference'
+source = 'elman2014finite, Lemma 3.7, normalized reference transport'
+
+[[node]]
+id = 'stokesVelocityForm_self_eq_gradientNorm_sq'
+source = 'elman2014finite, Remark 3.4, gradient-form coercivity'
+
+[[node]]
+id = 'stokesBStability_nonpos_of_pressureKernel'
+source = 'elman2014finite, Remark 3.4, loss of discrete stability with spurious pressure'

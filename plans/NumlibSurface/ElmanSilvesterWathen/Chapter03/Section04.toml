@@ -21,30 +21,16 @@ id = 'theorem_3_1'
 source = 'elman2014finite, Theorem 3.1, (3.105)'
 
 [[node]]
-id = 'remark_3_4'
-kind = 'theorem'
-desc = 'When ‖v‖_X=‖∇v‖, coercivity has α*=1. Any nonzero pressure kernel on the gauge-fixed space forces the best discrete inf-sup constant to be zero. Track the dependence of the quasi-optimality constant on the inf-sup constant.'
-source = 'elman2014finite, Remark 3.4'
-deps = ["theorem_3_1"]
-
-[[node]]
 id = 'macroelementsAndProjection'
 kind = 'definition'
-desc = 'Define shape-regular reference macroelement equivalence, pressure subspace with zero mean on each macroelement, macroelementwise constants Q_h, and their L² projection Π_h. The rectangular reference equivalence, coarse subspace, projection and assembled jump control of (I−Π_h)p_h are proved. The unstabilized macroelement patching and coarse divergence test construction remain open.'
+desc = 'Define shape-regular reference macroelement equivalence, pressure subspace with zero mean on each macroelement, macroelementwise constants Q_h, and their L² projection Π_h. The rectangular reference equivalence, coarse subspace, projection and assembled jump control of (I−Π_h)p_h are proved. The exact coarse divergence test is proved on the whole-side fitted rectangular mesh. Uniform local pressure tests and physical patching for the continuous bilinear pressure remain.'
 source = 'elman2014finite, §3.4.1, (3.119)–(3.125)'
 
 [[node]]
 id = 'lemma_3_7'
 kind = 'theorem'
-desc = 'For a reference-equivalent class of stable shape-regular macroelements of fixed type, each q_h∈M₀^M satisfies sup_{v_h∈X₀^M,v_h≠0} b(v_h,q_h)/‖∇v_h‖≥γ_M ‖q_h‖, with positive γ_M common to the class.'
+desc = 'The fixed physical patch test and its transport under normalized pressure isometry, gradient contraction and uniformly positive pairing scale are proved. Derive a common bound for general shape-regular noncongruent Taylor–Hood patch geometries.'
 source = 'elman2014finite, Lemma 3.7, (3.121)'
-deps = ["macroelementsAndProjection", "macroelementStability"]
-
-[[node]]
-id = 'lemma_3_8'
-kind = 'theorem'
-desc = 'For Q₂ velocity on the connected, admissible rectangular macroelement partition and p_h∈M₀ʰ, there exists w_h∈X₀ʰ such that b(w_h,Π_hp_h)=‖Π_hp_h‖² and ‖∇w_h‖≤C₂‖Π_hp_h‖, uniformly in h. The interface velocity node supplies normal flux control.'
-source = 'elman2014finite, Lemma 3.8, (3.126)'
 deps = ["macroelementsAndProjection", "macroelementStability"]
 
 [[node]]
@@ -52,7 +38,7 @@ id = 'macroelementGlobalInfSup'
 kind = 'theorem'
 desc = 'Combine the separate witnesses for pressure fluctuations and macroelement means with a uniform continuity bound to show the Q₂–Q₁ pressure inf-sup. With the appropriate local tests, use the same split for Q₂–P_{−1} and Q₂–P₀.'
 source = 'elman2014finite, §3.4.1, (3.127)–(3.129)'
-deps = ["lemma_3_7", "lemma_3_8"]
+deps = ["lemma_3_7", "lemma_3_8_fitted_rectangles"]
 
 [[node]]
 id = 'theorem_3_6'
