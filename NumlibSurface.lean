@@ -217,6 +217,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularTensorAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickInterpolation
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickMeshGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickLocalNodal

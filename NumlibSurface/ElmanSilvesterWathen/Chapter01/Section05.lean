@@ -79,11 +79,10 @@ discrete essential traces agree and the gradient controls the homogeneous norm.
 * Trace and compact inclusion for general bounded Lipschitz domains, geometric
   verification for essential partitions that cut mesh edges, and a posteriori
   estimates are pending.
-* Constructing the refinement and boundary certificates for general families
-  of rectangular tilings is pending. The assembly applies to edge-to-edge Q₁
-  rectangles. Hanging-node constraints and Q₂ and general bilinear-mapped
-  quadrilateral assembly and the higher-degree triangular branch of Theorem
-  1.21 are pending.
+* Edge-to-edge rectangular assembly uses a supplied refinement and boundary certificate.
+  The higher-order construction is in `RectangularTensorAssembly`. Hanging-node constraints,
+  general bilinear-mapped quadrilaterals, and the higher-degree triangular branch of Theorem 1.21
+  are pending.
 -/
 
 open MeasureTheory Set TopologicalSpace
@@ -2664,19 +2663,38 @@ theorem PoissonRectangle.tensorInterpolate_apply_node (T : PoissonRectangle)
   rw [T.pullback_tensorInterpolate]
   exact poissonReferenceTensor_apply_node haxis (T.pullback u) i
 
-private theorem rectangle_tensorInterp_memSobolev (T : PoissonRectangle)
+theorem PoissonRectangle.tensorInterpolate_add (T : PoissonRectangle)
+    {k : ℕ} (axis : Fin (k + 1) → ℝ) (u v : Plane → ℝ) (x : Plane) :
+    T.tensorInterpolate axis (u + v) x =
+      T.tensorInterpolate axis u x + T.tensorInterpolate axis v x := by
+  simp only [PoissonRectangle.tensorInterpolate, poissonReferenceTensor, nodalInterp_apply,
+    Function.comp_apply, PoissonRectangle.pullback, Pi.add_apply, smul_add, Finset.sum_add_distrib]
+
+theorem PoissonRectangle.tensorInterpolate_smul (T : PoissonRectangle)
+    {k : ℕ} (axis : Fin (k + 1) → ℝ) (a : ℝ) (u : Plane → ℝ) (x : Plane) :
+    T.tensorInterpolate axis (a • u) x = a * T.tensorInterpolate axis u x := by
+  simp only [PoissonRectangle.tensorInterpolate, poissonReferenceTensor, nodalInterp_apply,
+    Function.comp_apply, PoissonRectangle.pullback, Pi.smul_apply, smul_eq_mul,
+    Finset.mul_sum, mul_left_comm]
+
+/-- The physical tensor interpolant is smooth because its shapes are affine pullbacks
+of products of univariate polynomials. -/
+theorem PoissonRectangle.tensorInterpolate_contDiff (T : PoissonRectangle)
     {k : ℕ} (axis : Fin (k + 1) → ℝ) (u : Plane → ℝ) (m : ℕ) :
-    MemSobolev (T.tensorInterpolate axis u) m 2 T.cell volume := by
+    ContDiff ℝ m (T.tensorInterpolate axis u) := by
   have h (i : Fin 2 → Fin (k + 1)) :
       ContDiff ℝ m (fun y : Plane =>
         TensorLagrange.shape axis i (fun j => T.linearPart.symm (y - T.center) j) *
           T.pullback u (poissonReferenceTensorNode axis i)) :=
     ((referenceTensorShape_contDiff axis i m).comp
       (T.linearPart.symm.contDiff.comp (contDiff_id.sub contDiff_const))).mul contDiff_const
-  have hc : ContDiff ℝ m (T.tensorInterpolate axis u) := by
-    simpa only [PoissonRectangle.tensorInterpolate, Function.comp_def, poissonReferenceTensor,
-      nodalInterp_apply, smul_eq_mul] using (ContDiff.sum (s := Finset.univ) fun i _ => h i)
-  exact hc.memSobolev_of_isBounded
+  simpa only [PoissonRectangle.tensorInterpolate, Function.comp_def, poissonReferenceTensor,
+    nodalInterp_apply, smul_eq_mul] using (ContDiff.sum (s := Finset.univ) fun i _ => h i)
+
+private theorem rectangle_tensorInterp_memSobolev (T : PoissonRectangle)
+    {k : ℕ} (axis : Fin (k + 1) → ℝ) (u : Plane → ℝ) (m : ℕ) :
+    MemSobolev (T.tensorInterpolate axis u) m 2 T.cell volume :=
+  (T.tensorInterpolate_contDiff axis u m).memSobolev_of_isBounded
     (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)) 2
 
 /-- The physical vertex interpolant with the reference tensor shapes evaluated
@@ -3616,7 +3634,8 @@ theorem theorem_1_21_rectangular {k : ℕ} (hk : 1 ≤ k)
 
 namespace PoissonRectangle
 
-private def refVertex (i : Fin 4) : Plane :=
+/-- The reference corners in the same order as the physical rectangle vertices. -/
+def refVertex (i : Fin 4) : Plane :=
   poissonReferenceTensorNode q1Axis (quadrilateralVertexIndex i)
 
 /-- The physical corners in cyclic order, starting at the lower-left corner. -/
@@ -3645,13 +3664,15 @@ private theorem referenceQ1_eval_quadMap (u : Plane → ℝ) (x : Plane) :
     (e.sum_comp (fun i => TensorLagrange.shape q1Axis i (fun j => x j) •
       u (poissonReferenceTensorNode q1Axis i))).symm
 
-private theorem affine_lineMap_image (T : PoissonRectangle) (x y : Plane) (t : ℝ) :
+/-- The affine chart sends a reference edge parametrization to the physical one. -/
+theorem affine_lineMap_image (T : PoissonRectangle) (x y : Plane) (t : ℝ) :
     T.linearPart (AffineMap.lineMap x y t) + T.center =
       AffineMap.lineMap (T.linearPart x + T.center) (T.linearPart y + T.center) t := by
   simp only [AffineMap.lineMap_apply_module, map_add, map_smul]
   module
 
-private theorem refEdge_coords (e : Fin 4) (t : ℝ) :
+/-- Cartesian coordinates along the four oriented sides of the reference square. -/
+theorem refEdge_coords (e : Fin 4) (t : ℝ) :
     (fun j => AffineMap.lineMap (refVertex (edgeStart e)) (refVertex (edgeEnd e)) t j) =
       ![![2 * t - 1, -1], ![1, 2 * t - 1], ![2 * t - 1, 1], ![-1, 2 * t - 1]] e := by
   funext j
@@ -3723,6 +3744,15 @@ private theorem mapsTo_closedCell (T : PoissonRectangle) :
   rw [← T.image_ref]
   exact Set.mem_image_of_mem _ hx
 
+/-- A Cartesian node with reference coordinates in the closed square belongs to the
+closure of its physical cell. -/
+theorem mappedTensorNode_mem_closure_cell (T : PoissonRectangle) {k : ℕ}
+    (axis : Fin (k + 1) → ℝ) (haxis : ∀ a, axis a ∈ Icc (-1 : ℝ) 1)
+    (i : Fin 2 → Fin (k + 1)) :
+    T.linearPart (poissonReferenceTensorNode axis i) + T.center ∈
+      closure (T.cell : Set Plane) :=
+  T.mapsTo_closedCell (referenceSquare_mem_closure (fun j => haxis (i j)))
+
 theorem vertex_mem_closure_cell (T : PoissonRectangle) (i : Fin 4) :
     T.vertex i ∈ closure (T.cell : Set Plane) := by
   apply T.mapsTo_closedCell
@@ -3753,28 +3783,16 @@ theorem edge_subset_closure_cell (T : PoissonRectangle) (e : Fin 4) :
 end PoissonRectangle
 
 private theorem rectangle_q1_add (T : PoissonRectangle) (u v : Plane → ℝ) (x : Plane) :
-    T.interpolate (u + v) x = T.interpolate u x + T.interpolate v x := by
-  simp only [PoissonRectangle.interpolate, PoissonRectangle.tensorInterpolate,
-    poissonReferenceTensor, Approximation.nodalInterp_apply, Function.comp_apply,
-    PoissonRectangle.pullback, Pi.add_apply, smul_add, Finset.sum_add_distrib]
+    T.interpolate (u + v) x = T.interpolate u x + T.interpolate v x :=
+  T.tensorInterpolate_add q1Axis u v x
 
 private theorem rectangle_q1_smul (T : PoissonRectangle) (a : ℝ) (u : Plane → ℝ) (x : Plane) :
-    T.interpolate (a • u) x = a * T.interpolate u x := by
-  simp only [PoissonRectangle.interpolate, PoissonRectangle.tensorInterpolate,
-    poissonReferenceTensor, Approximation.nodalInterp_apply, Function.comp_apply,
-    PoissonRectangle.pullback, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, mul_left_comm]
+    T.interpolate (a • u) x = a * T.interpolate u x :=
+  T.tensorInterpolate_smul q1Axis a u x
 
 private theorem rectangle_q1_contDiff (T : PoissonRectangle) (u : Plane → ℝ) :
-    ContDiff ℝ 1 (T.interpolate u) := by
-  have h (i : Fin 2 → Fin 2) :
-      ContDiff ℝ 1 (fun y : Plane =>
-        TensorLagrange.shape q1Axis i (fun j => T.linearPart.symm (y - T.center) j) *
-          T.pullback u (poissonReferenceTensorNode q1Axis i)) :=
-    ((referenceTensorShape_contDiff q1Axis i 1).comp
-      (T.linearPart.symm.contDiff.comp (contDiff_id.sub contDiff_const))).mul contDiff_const
-  simpa only [PoissonRectangle.interpolate, PoissonRectangle.tensorInterpolate, Function.comp_def,
-    poissonReferenceTensor, Approximation.nodalInterp_apply, smul_eq_mul] using
-    (ContDiff.sum (s := Finset.univ) fun i _ => h i)
+    ContDiff ℝ 1 (T.interpolate u) :=
+  T.tensorInterpolate_contDiff q1Axis u 1
 
 /-- A face-to-face axis-aligned rectangular mesh with a conforming triangular refinement.
 The closed cells meet only at common vertices or along a common whole side.
@@ -4077,6 +4095,41 @@ def AreBoundarySides (sides : Finset (I × Fin 4)) : Prop :=
     M.triangulation.IsBoundaryEdge t a ∧
     (M.cells e.1).edge e.2 = segment ℝ (t.val a) (t.val (a + 1))
 
+/-- The physical traces of continuous representatives agree over each selected whole side. -/
+theorem eqOn_essentialSides_of_trace (hI : M.triangulation.InteriorEdgesSubset)
+    (sides : Finset (I × Fin 4)) (hside : M.AreBoundarySides sides)
+    (u : SobolevEuclidean 2 1 2 D) {v g : Plane → ℝ}
+    (hv : fn u =ᵐ[volume.restrict (D : Set Plane)] v)
+    (hcv : ContinuousOn v (closure (D : Set Plane)))
+    (hcg : ContinuousOn g (M.essentialSides sides))
+    (ht : (poissonBoundaryTrace (M.triangulation.traceFamily hI) (M.essentialSides sides) u :
+      Plane → ℝ) =ᵐ[M.triangulation.boundaryMeasure.restrict (M.essentialSides sides)] g) :
+    EqOn v g (M.essentialSides sides) := by
+  let Γ := M.essentialSides sides
+  let tr := M.triangulation.traceFamily hI
+  have htrace : (poissonBoundaryTrace tr Γ u : Plane → ℝ)
+      =ᵐ[M.triangulation.boundaryMeasure.restrict Γ] v :=
+    (poissonBoundaryTrace_ae_eq tr Γ u).trans
+      (ae_restrict_of_ae (tr.traceL_ae_eq 2 ENNReal.ofNat_ne_top u v hv hcv))
+  have heq := htrace.symm.trans ht
+  intro x hx
+  obtain ⟨e, he, hxe⟩ := mem_iUnion₂.mp hx
+  obtain ⟨t, a, hb, hseg⟩ := hside e he
+  have hsub : segment ℝ (t.val a) (t.val (a + 1)) ⊆ Γ := by
+    rw [← hseg]
+    exact subset_iUnion₂_of_subset _ he subset_rfl
+  have hμ : EuclideanSpace.edgeMeasure (t.val a) (t.val (a + 1)) ≤
+      M.triangulation.boundaryMeasure.restrict Γ := calc
+    _ = (EuclideanSpace.edgeMeasure (t.val a) (t.val (a + 1))).restrict Γ :=
+      (Measure.restrict_eq_self_of_ae_mem ((EuclideanSpace.ae_mem_segment _ _).mono hsub)).symm
+    _ ≤ _ := Measure.restrict_mono subset_rfl (M.triangulation.edgeMeasure_le_boundaryMeasure hb)
+  have hne : t.val a ≠ t.val (a + 1) :=
+    (poissonTriangleSimplex M.triangulation t).independent.injective.ne (by fin_cases a <;> decide)
+  have hcl := (M.triangulation.segment_subset_closedK t a (a + 1)).trans
+    (M.triangulation.closedK_subset_closure t)
+  exact EuclideanSpace.eqOn_segment_of_ae_eq hne (hcv.mono hcl) (hcg.mono hsub)
+    (ae_mono hμ heq) (hseg ▸ hxe)
+
 /-- Equality of continuous boundary traces on the selected physical sides
 implies equality of their endpoint values. -/
 theorem agreeOnSideVertices_of_trace (hI : M.triangulation.InteriorEdgesSubset)
@@ -4088,28 +4141,10 @@ theorem agreeOnSideVertices_of_trace (hI : M.triangulation.InteriorEdgesSubset)
     (ht : (poissonBoundaryTrace (M.triangulation.traceFamily hI) (M.essentialSides sides) u :
       Plane → ℝ) =ᵐ[M.triangulation.boundaryMeasure.restrict (M.essentialSides sides)] g) :
     M.AgreeOnSideVertices sides v g := by
-  let Γ := M.essentialSides sides
-  let tr := M.triangulation.traceFamily hI
-  have htrace : (poissonBoundaryTrace tr Γ u : Plane → ℝ) =ᵐ[M.triangulation.boundaryMeasure.restrict Γ] v :=
-    (poissonBoundaryTrace_ae_eq tr Γ u).trans
-      (ae_restrict_of_ae (tr.traceL_ae_eq 2 ENNReal.ofNat_ne_top u v hv hcv))
-  have heq := htrace.symm.trans ht
+  have h := M.eqOn_essentialSides_of_trace hI sides hside u hv hcv hcg ht
   intro e he
-  obtain ⟨t, a, hb, hseg⟩ := hside e he
-  have hsub : segment ℝ (t.val a) (t.val (a + 1)) ⊆ Γ := by
-    rw [← hseg]
-    exact subset_iUnion₂_of_subset _ he subset_rfl
-  have hμ : edgeMeasure (t.val a) (t.val (a + 1)) ≤ M.triangulation.boundaryMeasure.restrict Γ := calc
-    _ = (edgeMeasure (t.val a) (t.val (a + 1))).restrict Γ :=
-      (Measure.restrict_eq_self_of_ae_mem ((ae_mem_segment _ _).mono hsub)).symm
-    _ ≤ _ := Measure.restrict_mono subset_rfl (M.triangulation.edgeMeasure_le_boundaryMeasure hb)
-  have hne : t.val a ≠ t.val (a + 1) :=
-    (poissonTriangleSimplex M.triangulation t).independent.injective.ne (by fin_cases a <;> decide)
-  have hcl := (M.triangulation.segment_subset_closedK t a (a + 1)).trans
-    (M.triangulation.closedK_subset_closure t)
-  have hsegEq := eqOn_segment_of_ae_eq hne (hcv.mono hcl) (hcg.mono hsub) (ae_mono hμ heq)
-  rw [← hseg] at hsegEq
-  exact ⟨hsegEq (left_mem_segment ℝ _ _), hsegEq (right_mem_segment ℝ _ _)⟩
+  refine ⟨h (mem_iUnion₂.mpr ⟨e, he, left_mem_segment ℝ _ _⟩), ?_⟩
+  exact h (mem_iUnion₂.mpr ⟨e, he, right_mem_segment ℝ _ _⟩)
 
 end PoissonRectangleQ1Mesh
 

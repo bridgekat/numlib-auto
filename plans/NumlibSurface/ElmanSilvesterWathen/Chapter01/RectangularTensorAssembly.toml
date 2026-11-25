@@ -1,0 +1,137 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'PoissonRectangle.tensorInterpolate_lineMap'
+source = 'elman2014finite, Theorem 1.21, one-dimensional Lagrange restriction to a physical side'
+
+[[node]]
+id = 'PoissonRectangleNodalGrid'
+source = 'elman2014finite, Theorem 1.21, Cartesian nodal grid on the reference square'
+
+[[node]]
+id = 'PoissonRectangleNodalGrid.evenlySpaced'
+source = 'elman2014finite, Theorem 1.21, equally spaced tensor nodes including both endpoints'
+
+[[node]]
+id = 'PoissonRectangle.tensorNode'
+source = 'elman2014finite, Theorem 1.21, physical Cartesian grid nodes'
+
+[[node]]
+id = 'PoissonRectangle.sideNode'
+source = 'elman2014finite, Theorem 1.21, shared side grid nodes'
+
+[[node]]
+id = 'PoissonRectangle.sideNode_mem_edge'
+source = 'elman2014finite, Theorem 1.21, side nodes belong to the oriented physical side'
+
+[[node]]
+id = 'PoissonRectangle.exists_tensorNode_eq_sideNode'
+source = 'elman2014finite, Theorem 1.21, edge degrees of freedom among the tensor nodes'
+
+[[node]]
+id = 'PoissonRectangle.tensorInterpolate_eqOn_shared_edge'
+source = 'elman2014finite, Theorem 1.21, polynomial interpolation agrees on shared sides'
+
+[[node]]
+id = 'PoissonRectangle.tensorInterpolate_vertex'
+source = 'elman2014finite, Theorem 1.21, nodal values at the physical corners'
+
+[[node]]
+id = 'PoissonRectangle.tensorNode_mem_closure_cell'
+source = 'elman2014finite, Theorem 1.21, tensor nodes in the closed physical cell'
+
+[[node]]
+id = 'PoissonRectangle.tensorInterpolate_congr_nodes'
+source = 'elman2014finite, Theorem 1.21, cell interpolation depends only on its nodal data'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorGlued'
+source = 'elman2014finite, Theorem 1.21, pointwise mesh-wide tensor interpolant'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorGlued_on_cell'
+source = 'elman2014finite, Theorem 1.21, restriction to each closed mesh cell'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.continuousOn_tensorGlued'
+source = 'elman2014finite, Theorem 1.21, global continuity from shared polynomial traces'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorInterp'
+source = 'elman2014finite, Theorem 1.21, assembled tensor interpolant in weak H¹'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.fn_tensorInterp'
+source = 'elman2014finite, Theorem 1.21, the pointwise representative of the weak interpolant'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.fn_tensorInterp_on_cell'
+source = 'elman2014finite, Theorem 1.21, weak interpolant matches its physical polynomial pieces'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorInterpLinear'
+source = 'elman2014finite, Theorem 1.21, linear mesh-wide interpolation'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorSpace'
+source = 'elman2014finite, Theorem 1.21, conforming rectangular Q_m space'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorNodeSet'
+source = 'elman2014finite, Theorem 1.21, identified physical Cartesian degrees of freedom'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorGlued_node'
+source = 'elman2014finite, Theorem 1.21, global nodal interpolation property'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorInterp_congr_nodes'
+source = 'elman2014finite, Theorem 1.21, global interpolant depends only on identified node data'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorNodalInterpolation'
+source = 'elman2014finite, Theorem 1.21, nodal linear equivalence for conforming Q_m'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorNodalBasis'
+source = 'elman2014finite, Theorem 1.21, global rectangular Q_m Lagrange basis'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorNodalInterpolation_hasRepresentative'
+source = 'elman2014finite, Theorem 1.21, continuous representative realizing the nodal data'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorGlued_sideNode'
+source = 'elman2014finite, Theorem 1.21, exact interpolation at the physical side nodes'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.AgreeOnSideNodes'
+source = 'elman2014finite, Theorem 1.21, Dirichlet nodal agreement on selected fitted sides'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorTestSpace'
+source = 'elman2014finite, Theorem 1.21, homogeneous conforming rectangular test space'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorEssentialLift'
+source = 'elman2014finite, Theorem 1.21, discrete Dirichlet lift from nodal data'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorInterp_trace_eq_of_agree'
+source = 'elman2014finite, Theorem 1.21, essential trace is determined by the selected side nodes'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.tensorInterp_mem_trial'
+source = 'elman2014finite, Theorem 1.21, admissible tensor interpolant in the discrete trial space'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.agreeOnSideNodes_of_trace'
+source = 'elman2014finite, Theorem 1.21, continuous boundary data agree at all selected nodes'
+
+[[node]]
+id = 'exists_poissonHigher_continuous_representative'
+source = 'elman2014finite, Theorem 1.21, continuity of H^(m+1) nodal data on a bounded extension domain'
+
+[[node]]
+id = 'poissonQmConformingAssembly'
+source = 'elman2014finite, Theorem 1.21, conforming fitted rectangular Galerkin energy estimate (1.81)'

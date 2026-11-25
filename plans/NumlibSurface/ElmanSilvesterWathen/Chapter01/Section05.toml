@@ -202,7 +202,7 @@ deps = ["theorem_1_19"]
 [[node]]
 id = 'theorem_1_21'
 kind = 'theorem'
-desc = 'Complete the triangular P_m branch for fixed m≥2 and u∈H^(m+1), including reference P_m reproduction, uniform shape-regular affine transfer, conforming assembly and boundary admissibility. The rectangular tensor Q_m branch is proved under explicit assembly and admissibility hypotheses in theorem_1_21_rectangular. The concrete rectangular assembly remains a separate node.'
+desc = 'Complete the triangular P_m branch for fixed m≥2 and u∈H^(m+1), including reference P_m reproduction, uniform shape-regular affine transfer, conforming assembly and boundary admissibility. The rectangular tensor Q_m branch is proved for the assembled fitted grids in poissonQmConformingAssembly.'
 source = 'elman2014finite, Theorem 1.21, (1.81)'
 deps = ["theorem_1_3", "definition_1_15", "poissonQmConformingAssembly"]
 
@@ -225,20 +225,6 @@ source = 'elman2014finite, Theorem 1.21, local interpolation estimate'
 [[node]]
 id = 'theorem_1_21_rectangular'
 source = 'elman2014finite, Theorem 1.21, (1.81), rectangular branch'
-
-[[node]]
-id = 'poissonQmConformingAssembly'
-kind = 'theorem'
-desc = '''
-For conforming fitted rectangular grids, assemble the higher-order Q_m basis
-from consistent Cartesian edge nodes. Prove edge polynomial agreement,
-global H¹ membership, and the cell restrictions of the interpolant.
-Verify the essential trace of the discrete lift, including boundary-edge
-nodes, and provide the closure-continuous H^(m+1) representative from
-the domain geometry when needed.
-'''
-source = 'elman2014finite, Theorem 1.21, (1.81), conforming Q_m construction'
-deps = ["theorem_1_21_rectangular", "theorem_1_19"]
 
 [[node]]
 id = 'lemma_1_26'
@@ -335,3 +321,35 @@ source = "elman2014finite, §1.5.2 and Proposition 1.29"
 [[node]]
 id = "poissonRectangle_pullback_gradientSq_le"
 source = "elman2014finite, §1.5.2 and Proposition 1.29"
+
+[[node]]
+id = 'PoissonRectangle.tensorInterpolate_add'
+source = 'elman2014finite, Theorems 1.19 and 1.21, linearity of the physical tensor interpolant'
+
+[[node]]
+id = 'PoissonRectangle.tensorInterpolate_smul'
+source = 'elman2014finite, Theorems 1.19 and 1.21, linearity of the physical tensor interpolant'
+
+[[node]]
+id = 'PoissonRectangle.tensorInterpolate_contDiff'
+source = 'elman2014finite, Theorems 1.19 and 1.21, smooth local tensor interpolation'
+
+[[node]]
+id = 'PoissonRectangle.refVertex'
+source = 'elman2014finite, Theorems 1.19 and 1.21, ordered reference square corners'
+
+[[node]]
+id = 'PoissonRectangle.affine_lineMap_image'
+source = 'elman2014finite, Theorems 1.19 and 1.21, physical edge parametrization'
+
+[[node]]
+id = 'PoissonRectangle.refEdge_coords'
+source = 'elman2014finite, Theorems 1.19 and 1.21, oriented reference side coordinates'
+
+[[node]]
+id = 'PoissonRectangle.mappedTensorNode_mem_closure_cell'
+source = 'elman2014finite, Theorems 1.19 and 1.21, physical tensor nodes in the closed cell'
+
+[[node]]
+id = 'PoissonRectangleQ1Mesh.eqOn_essentialSides_of_trace'
+source = 'elman2014finite, Theorems 1.19 and 1.21, continuous representatives on fitted Dirichlet sides'

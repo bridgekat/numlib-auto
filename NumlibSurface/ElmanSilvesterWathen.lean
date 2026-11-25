@@ -9,6 +9,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularTensorAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickInterpolation
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickMeshGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickLocalNodal
@@ -466,7 +467,7 @@ GMRES bound for exact invertible block preconditioning.
 | §1.2 Weak formulation | `Chapter01.Section02` | Green’s identity and trace spaces |
 | §1.3 Galerkin finite elements | `Chapter01.Section03` | Assembly, simplex and tensor elements, and fitted triangle traces |
 | §1.4 Implementation | `Chapter01.Section04` | Element maps, assembly, and quadrature |
-| §1.5 Error theory | `Chapter01.Section05`, `Chapter01.EstimatorDefinitions`, `Chapter01.ResidualLocalization`, `Chapter01.RectangularBubbleEstimator` | Galerkin error, localized residuals, and fitted rectangular bubble solves |
+| §1.5 Error theory | `Chapter01.Section05`, `Chapter01.RectangularTensorAssembly`, `Chapter01.EstimatorDefinitions`, `Chapter01.ResidualLocalization`, `Chapter01.RectangularBubbleEstimator` | Galerkin error, conforming tensor elements, localized residuals, and fitted rectangular bubble solves |
 | §1.6 Matrix properties | `Chapter01.Section06`, `Chapter01.PlanarStiffness` | Mass, stiffness, and diagonal scaling |
 | §2.1 The conjugate gradient method | `Chapter02.Section01`, `Chapter02.ConjugateGradientMinimax`, `Chapter02.CGIterationBudget`, `Chapter02.PoissonTotalError`, `Chapter02.KrylovCorrection` | CG convergence, mesh-scaled stopping, total gradient error, and exact Krylov correction |
 | §2.2 Preconditioning | `Chapter02.Section02`, `Chapter02.ModifiedCholesky`, `Chapter02.PoissonSubdomain` | PCG, splittings, incomplete Cholesky, and subdomain solves |
