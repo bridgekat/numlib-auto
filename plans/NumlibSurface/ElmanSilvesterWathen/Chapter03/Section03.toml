@@ -53,20 +53,6 @@ id = 'discreteEssentialFluxCompatibility'
 source = 'elman2014finite, §3.3, (3.49)–(3.50)'
 
 [[node]]
-id = 'discontinuousRectangularPressure'
-kind = 'definition'
-desc = 'For the geometric discontinuous P_{−1} space identify each cell with its physical Cartesian rectangle, prove positive side lengths and uniqueness of its three centered coefficients. The affine zero-extended span, local slopes and the P₀ inclusion are already proved.'
-source = 'elman2014finite, §3.3.1, (3.56)–(3.60)'
-deps = ["stokesRectCellwisePMinusOne", "stokesRectPMinusOnePressure_coefficients"]
-
-[[node]]
-id = 'rectangularDiscontinuousLocalKernels'
-kind = 'theorem'
-desc = 'Instantiate the proved signed center-node rows and constant local coefficient kernel in the physical conforming weak velocity space. For the gauge-restricted pressure space justify the element-indicator tests, then apply the proved local flux identity.'
-source = 'elman2014finite, §3.3.1, (3.61)–(3.64)'
-deps = ["discontinuousRectangularPressure", "stokesRectDiscontinuousConformingCellRows", "macroelementStability"]
-
-[[node]]
 id = 'q1p0CheckerboardSpectrum'
 source = 'elman2014finite, §3.3.2, (3.65)–(3.70)'
 
