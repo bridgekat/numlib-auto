@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'theorem_8_5_fixed_reynolds_rectangular_q2_pminusone_of_macroelements'
+source = 'elman2014finite, Theorem 8.5 and Eq. (8.56), four-cell macroelement stability from Eqs. (3.126)–(3.129)'
