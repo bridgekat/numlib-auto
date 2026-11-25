@@ -78,7 +78,8 @@ private theorem elementMap_referenceVertex (v : Fin 4 → V) (j : Fin 4) :
   rw [← he, quadrilateralElementMap_affineEdgePoint]
   simp [affineEdgePoint]
 
-private theorem parallelogramLinearPart_single {v : Fin 4 → V}
+/-- The columns of the affine chart derivative are half the incident edge vectors. -/
+theorem parallelogramLinearPart_single {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) (hp : v 0 + v 2 = v 1 + v 3) (i : Fin 2) :
     parallelogramLinearPart hv (EuclideanSpace.single i 1) =
       (1 / 2 : ℝ) • (v (![1, 3] i) - v 0) := by

@@ -255,6 +255,7 @@ import Numlib.Analysis.Matrix.Function.Sign
 import Numlib.Analysis.Matrix.Function.Sqrt
 import Numlib.Analysis.Matrix.Function.Triangular
 import Numlib.Analysis.Matrix.OperatorNorm
+import Numlib.Analysis.Matrix.Condition2x2
 import Numlib.Analysis.Matrix.SingularValues
 import Numlib.Analysis.Matrix.SpectralNorm
 import Numlib.Analysis.Matrix.ToEuclideanLin

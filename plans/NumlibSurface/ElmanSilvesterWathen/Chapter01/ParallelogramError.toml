@@ -55,3 +55,7 @@ source = 'elman2014finite, Remark 1.20, pointwise homogeneous values of continuo
 [[node]]
 id = 'remark_1_20_parallelogram_of_trace'
 source = 'elman2014finite, Remark 1.20, homogeneous estimate with the domain and trace hypotheses'
+
+[[node]]
+id = 'parallelogramLinearPart_single'
+source = 'elman2014finite, Remark 1.20, affine chart columns from incident edges'
