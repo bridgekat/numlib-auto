@@ -105,7 +105,7 @@ id = "navierStokes_residual_reliability"
 kind = "theorem"
 source = 'elman2014finite, §8.4.2, display following Eq. (8.67)'
 desc = '''
-For enclosed small-data flow with residual stability and a shape-regular mesh, bound the summed X/M error by C times the square root of Σ_T(h_T²‖R_T^vec‖²+‖R_T‖²+Σ_{E∈E(T)}h_E‖R_E*‖²). For aspect-ratio bounded fitted rectangular meshes the physical momentum and traction residuals, Clément interpolation, and cell divergence norms give the exact mixed dual bound. The summed physical gradient and pressure error estimate holds locally at a nonsingular solution under the explicit quadratic absorption condition. Extend the weighted estimate to physical triangular meshes and verify the required stability margin in the stated small-data setting.
+For enclosed small-data flow with residual stability and a shape-regular mesh, bound the summed X/M error by C times the square root of Σ_T(h_T²‖R_T^vec‖²+‖R_T‖²+Σ_{E∈E(T)}h_E‖R_E*‖²). For aspect-ratio bounded fitted rectangular meshes the physical momentum and traction residuals, Clément interpolation, and cell divergence norms give the exact mixed dual bound. The summed physical gradient and pressure error estimate holds locally at a nonsingular solution under the explicit quadratic absorption condition. The strict small-data Newton inverse and local quadratic absorption radius are proved in EnclosedSmallDataNewton and EnclosedSmallDataResidual. Extend the weighted estimate to physical triangular meshes.
 '''
 deps = ["equation_8_63", "lemma_8_10", "navierStokes_rectangular_residual_reliability_of_nonsingular"]
 
@@ -114,7 +114,7 @@ id = "proposition_8_9_smallData_with_oscillation"
 kind = "theorem"
 source = 'elman2014finite, Proposition 8.9 and Eq. (8.67), corrected small-data bound'
 desc = """
-The printed estimator-only bound fails for unresolved forcing: a verified counterexample has arbitrarily small source force norm, a zero stabilized Q₁–P₀ pair and estimator, and strictly positive continuous error on a fitted enclosure admitting the continuous divergence lift. The verified corrected bound near a nonsingular solution controls the error by the implicit estimator plus physical volume and side oscillation. Derive a quantitative bound from the source's small-data norm and continuous B-stability constant for the resolved or oscillation-corrected variant.
+The printed estimator-only bound fails for unresolved forcing: a verified counterexample has arbitrarily small source force norm, a zero stabilized Q₁–P₀ pair and estimator, and strictly positive continuous error on a fitted enclosure admitting the continuous divergence lift. The verified corrected bound near a nonsingular solution controls the error by the implicit estimator plus physical volume and side oscillation. The source's strict small-data norm and continuous Stokes bound now give an explicit Jacobian inverse bound and local radius. Combine them with the physical oscillation-corrected estimator and verify when the discrete solution is in the certified neighborhood.
 """
 deps = ["proposition_8_9_rectangular_with_oscillation",
   "proposition_8_9_estimator_only_counterexample_of_divergenceLift",

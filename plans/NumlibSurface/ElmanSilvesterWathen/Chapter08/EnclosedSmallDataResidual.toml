@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "enclosedNavierStokesGaugeResidual_controls_error_of_strictSmallData"
+source = "elman2014finite, §8.4.2, stability input to the corrected Proposition 8.9"

@@ -1,0 +1,5 @@
+[[node]]
+id = "ContinuousLinearMap.exists_rightInverse_norm_le_of_adjoint_lowerBound"
+
+[[node]]
+id = "ContinuousLinearMap.exists_equiv_of_mixed_kernel_coercive"

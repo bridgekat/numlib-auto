@@ -999,6 +999,7 @@ import Numlib.Variational.MixedGalerkin
 import Numlib.Variational.UniformQuadraticGalerkin
 import Numlib.Variational.UniformMixedGalerkin
 import Numlib.Variational.MixedStability
+import Numlib.Variational.MixedKernelCoercivity
 import Numlib.Variational.StabilizedMixed
 import Numlib.Variational.StabilizedGalerkin
 import Numlib.Variational.StabilizedPressureControl

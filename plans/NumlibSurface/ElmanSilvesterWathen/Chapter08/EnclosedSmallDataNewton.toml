@@ -1,0 +1,37 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "stokesDivergenceOnGauge_exists_rightInverse_norm_le"
+source = "elman2014finite, §3.2, continuous divergence inf–sup condition"
+
+[[node]]
+id = "continuousStokesInfSup_of_stokesBStability"
+source = "elman2014finite, Theorem 3.18 and Eq. (3.28)"
+
+[[node]]
+id = "navierStokes_gradient_le_solenoidalForceNorm"
+source = "elman2014finite, Eq. (8.17) and Lemma 8.10"
+
+[[node]]
+id = "navierStokesSmallDataCoercivityMargin"
+source = "elman2014finite, strict Eq. (8.17)"
+
+[[node]]
+id = "navierStokesSmallDataInverseBound"
+source = "elman2014finite, strict Eq. (8.17) and the stability input to §8.4.2"
+
+[[node]]
+id = "navierStokesWeakJacobian_exists_equiv_of_strictSmallData"
+source = "elman2014finite, Eq. (8.29) under strict Eq. (8.17)"
+
+[[node]]
+id = "enclosedNavierStokesWeakJacobian_inverse_le_of_strictSmallData"
+source = "elman2014finite, strict Eq. (8.17) and Eq. (8.29)"
+
+[[node]]
+id = "enclosedNavierStokesWeakJacobian_inverse_le_of_strictSmallData_of_BStability"
+source = "elman2014finite, Theorem 3.18, strict Eq. (8.17), and Eq. (8.29)"
+
+[[node]]
+id = "enclosedNavierStokesWeakJacobian_inverse_le_C1FullTrace"
+source = "elman2014finite, strict Eq. (8.17) and Eq. (8.29)"
