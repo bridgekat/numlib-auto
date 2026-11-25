@@ -483,6 +483,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.UniformPressureStabilization
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedTaylorHoodSchur
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesStationary
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesPenalty
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesSpectralGap

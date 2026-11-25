@@ -177,12 +177,12 @@ id = 'stokesSchur_finiteElementUniformBounds'
 kind = 'theorem'
 source = 'elman2014finite, §4.2, (4.9)–(4.12), (4.28) and discussion following (4.44)'
 desc = '''
-For specified finite element families and mesh assumptions, obtain a positive mesh-uniform
-stabilized or ordinary inf–sup constant on the normalized discrete pressure space, identify
-the hydrostatic line in enclosed flow, and obtain the source's divergence and stabilization
-upper constants. The spectral theorems apply pointwise to assembled matrices given these
-bounds. The multigrid velocity and diagonal pressure approximations have separate obligations
+The assembled enclosed fitted Taylor–Hood system has mesh-uniform Schur and block
+spectral bounds in an actual mean-zero pressure basis, with checked stiffness and
+pressure-mass forms. Establish concrete uniform bounds for the remaining stable or
+stabilized pairs, including their pressure gauge and upper stabilization constants.
+The multigrid velocity and diagonal pressure approximations have separate obligations
 in Lemmas 4.2 and 4.3 and Remark 4.4.
 '''
 deps = ["stokesPressureSchur_of_stabilized_infSup", "stokesSchur_velocityPressure_equivalence",
-        "stokesStabilizationBound", "theorem_4_7"]
+        "stokesStabilizationBound", "theorem_4_7", "stokesFittedTaylorHoodSpectralEquivalence"]

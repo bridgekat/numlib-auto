@@ -271,6 +271,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.UniformPressureStabilization
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedTaylorHoodSchur
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesStationary
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesPenalty
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesSpectralGap
@@ -557,6 +558,9 @@ flow, the nonzero pressure-mass spectrum obeys the stabilized gap estimates, and
 compatible singular systems admit the exact two-interval Chebyshev bound.
 The logarithmic MINRES pair budget is uniform for fixed spectral endpoints and
 has the corrected $\delta^{-3/4}$ dependence under the inner endpoint comparisons.
+The fitted enclosed Taylor–Hood assembly in `Chapter04.FittedTaylorHoodSchur` gives
+the physical mean-zero pressure basis, uniform Schur equivalence, and exact
+and inexact block spectral intervals.
 Chapter 5 gives the continuous Poisson control problem, its four reference examples,
 the weak optimality characterization, and the full and reduced Galerkin systems.
 The shared-basis Schur analysis gives a mesh-uniform inf–sup lower bound under
@@ -874,8 +878,8 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 3.** Corner regularity, general triangular and spatial stability,
   mixed-boundary geometric rates, and unaugmented mixed estimator bounds
   remain pending.
-* **Chapter 4.** Geometric stability and stabilization constants for concrete mixed
-  families, practical multigrid, and remaining inexact block estimates are pending.
+* **Chapter 4.** Geometric stability and stabilization constants for further mixed
+  families and practical multigrid remain pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,
   the concrete planar nodal Rayleigh estimate and quantitative
   bounds for a concrete inexact multigrid realization of the preconditioners are pending.
