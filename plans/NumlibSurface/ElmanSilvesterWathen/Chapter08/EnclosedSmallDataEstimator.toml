@@ -1,0 +1,11 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "navierStokesGaugeResidual_norm_le_of_ker_le"
+
+[[node]]
+id = "enclosedNavierStokesSmallDataResidualRadius"
+
+[[node]]
+id = "proposition_8_9_smallData_with_oscillation"
+source = "elman2014finite, Proposition 8.9 and Eq. (8.67), corrected small-data bound"

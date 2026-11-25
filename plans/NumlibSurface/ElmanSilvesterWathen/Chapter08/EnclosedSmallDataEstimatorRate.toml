@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "existsUnique_enclosed_weakNavierStokes_of_strictSmallData_of_BStability"
+source = "elman2014finite, Eqs. (8.10)–(8.17), physical enclosed small data"
+
+[[node]]
+id = "proposition_8_9_smallData_with_oscillation_eventually"
+source = "elman2014finite, Proposition 8.9 on the fine-mesh branch of Proposition 8.8"

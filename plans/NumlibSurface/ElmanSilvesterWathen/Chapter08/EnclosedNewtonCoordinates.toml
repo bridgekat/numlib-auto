@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter08"
+
+[[node]]
+id = "scaledNavierStokesMixedJacobian_isInvertible_of_weak"
+source = "elman2014finite, Eqs. (8.29) and (8.53), viscosity normalization"
