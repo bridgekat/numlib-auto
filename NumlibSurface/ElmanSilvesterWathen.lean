@@ -295,6 +295,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.MacroelementLeastSquaresComm
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.MacroelementLSCInvertibility
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.MixedPCD
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureGradient
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressurePotential
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureConvectionFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.LiftedPicardResidual
@@ -500,7 +501,7 @@ GMRES bound for exact invertible block preconditioning.
 | §8.3 Galerkin approximation | `Chapter08.Section03` | Oseen and Newton assembly |
 | §8.4 Error analysis | `Chapter08.Section04`, `Chapter08.LinearizedError` | Mixed error identity and small-data Galerkin estimates |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
-| §9.2 Schur approximations | `Chapter09.Section02`, `Chapter09.MixedPCD`, `Chapter09.PressureConvectionFlux` | Physical pressure stencils, commutators, and conforming mixed pressure operators |
+| §9.2 Schur approximations | `Chapter09.Section02`, `Chapter09.MixedPCD`, `Chapter09.PressureConvectionFlux`, `Chapter09.PressurePotential` | Physical pressure stencils, commutators, and the mixed pressure-potential pencil |
 | §9.2.2 Pressure gradient | `Chapter09.PressureGradient` | Physical boundary correction |
 | §9.3 Solvers and performance | `Chapter09.Section03` | Pressure gauge, GMRES, and SIMPLE |
 | §9.4 Nonlinear iteration | `Chapter09.Section04`, `Chapter09.AugmentedGradDiv` | Inexact Newton, relaxation, and grad–div augmentation |

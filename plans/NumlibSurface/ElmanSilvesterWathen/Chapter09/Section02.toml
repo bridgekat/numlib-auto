@@ -142,7 +142,7 @@ source = 'elman2014finite, Eq. (9.47)'
 
 [[node]]
 id = "pressurePotentialPencil"
-source = 'elman2014finite, Eqs. (9.48)–(9.51)'
+source = 'elman2014finite, Eqs. (9.50)'
 
 [[node]]
 id = "pressurePotential_macroelement_spectrum"
@@ -227,13 +227,6 @@ source = 'elman2014finite, (9.13)'
 [[node]]
 id = 'pressureCommutator_weightedColumnMinimizers'
 source = 'elman2014finite, (9.43)–(9.44)'
-
-[[node]]
-id = 'pressurePotential_continuousMixed'
-kind = 'theorem'
-desc = 'State the continuous mixed potential equations and derive the discrete pencil from their weak form and essential boundary conditions.'
-source = 'elman2014finite, (9.48)–(9.51)'
-deps = ['pressurePotentialPencil']
 
 [[node]]
 id = 'stabilizedPressureConvectionDiffusion_motivation'

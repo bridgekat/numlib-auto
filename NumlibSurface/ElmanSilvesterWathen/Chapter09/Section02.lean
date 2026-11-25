@@ -1062,15 +1062,15 @@ theorem leastSquaresCommutatorPreconditioner_eq_pcd
   rw [hi]
   simp only [Matrix.mul_assoc, mul_nonsing_inv_cancel_left _ _ hQdet]
 
-/-- The mixed pressure-potential pencil of (9.51) uses velocity mass in both
+/-- The mixed pressure-potential pencil of (9.50) uses velocity mass in both
 velocity blocks and a pressure Laplacian in the metric. -/
 def pressurePotentialPencil (Qv : Matrix n n ℝ) (B : Matrix m n ℝ) (Ap : Matrix m m ℝ) :
     Matrix (n ⊕ m) (n ⊕ m) ℝ × Matrix (n ⊕ m) (n ⊕ m) ℝ :=
   (navierStokesSystemMatrix Qv B 0, navierStokesBlockDiagonal Qv Ap)
 
 omit [DecidableEq m] in
-/-- Away from one, the mixed pencil in (9.51) reduces to the pressure pencil
-with eigenvalue $z(z-1)$. -/
+/-- Away from one, the mixed pencil (9.50) reduces to the pressure pencil
+(9.51) with eigenvalue $z(z-1)$. -/
 theorem pressurePotentialPencil_eigenvector_iff (Qv : Matrix n n ℝ) (B : Matrix m n ℝ)
     (Ap : Matrix m m ℝ) (hQv : IsUnit Qv) {z : ℝ} (hz : z ≠ 1)
     (u : n → ℝ) (p : m → ℝ) :
