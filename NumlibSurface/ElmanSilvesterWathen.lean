@@ -174,6 +174,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.SimplexVelocityBubbles
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementJump
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.CubicalStokesPressure
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.CubicalStokesNullity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementStability
@@ -539,7 +541,9 @@ gives the saddle matrix, identifies the discrete pressure kernel, proves the ess
 condition, and gives the rectangular four-cell divergence, mass, stiffness, and jump
 matrices and their checkerboard stabilization. On eight congruent bricks the physical
 divergence rows leave four alternating modes and a constant. The normalized interior-face
-jump form is positive on every nonconstant pressure. The mixed forms
+jump form is positive on every nonconstant pressure. On a congruent cube grid with $k\ge 2$
+cells per axis the unstabilized interior-node pressure transpose has nullity $3k-1$.
+The mixed forms
 also give element assembly and affine triangle quadrature for the divergence and pressure mass.
 Discrete coercivity and inf–sup yield B-stability, solvability, and quasi-optimal approximation.
 The Schur analysis connects the weighted inf–sup and Rayleigh quotients, identifies

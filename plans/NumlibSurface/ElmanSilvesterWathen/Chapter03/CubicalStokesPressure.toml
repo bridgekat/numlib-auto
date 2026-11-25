@@ -1,0 +1,33 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesCubicalAdjacentCells'
+source = 'elman2014finite, §3.3.4, physical node and cell incidences'
+
+[[node]]
+id = 'stokesCubicalPressureRows'
+source = 'elman2014finite, §3.3.4, assembled physical Q₁–P₀ pressure-divergence stencil'
+
+[[node]]
+id = 'stokesCubicalAlternatingSign'
+source = 'elman2014finite, §3.3.4, alternating cell-index sign'
+
+[[node]]
+id = 'stokesCubicalNullModes'
+source = 'elman2014finite, §3.3.4, constant and separated alternating pressure modes'
+
+[[node]]
+id = 'stokesCubicalPressureRows_nullModes'
+source = 'elman2014finite, §3.3.4, null modes on the cubical grid'
+
+[[node]]
+id = 'stokesCubicalNullModes_injective'
+source = 'elman2014finite, §3.3.4, independent pressure modes'
+
+[[node]]
+id = 'stokesCubicalPressureOperator'
+source = 'elman2014finite, §3.3.4, physical pressure-divergence transpose'
+
+[[node]]
+id = 'stokesCubicalPressureOperator_finrank_ker_lower'
+source = 'elman2014finite, §3.3.4, linear growth of the pressure nullity'
