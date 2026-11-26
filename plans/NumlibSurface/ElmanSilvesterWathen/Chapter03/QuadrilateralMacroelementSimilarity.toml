@@ -1,0 +1,45 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'quadrilateralElementMap_similarity'
+source = 'elman2014finite, (1.27), physical chart similarity'
+
+[[node]]
+id = 'quadrilateralCell_similarity'
+source = 'elman2014finite, (1.27), physical cell similarity'
+
+[[node]]
+id = 'stokesQuadrilateralPatch_closure_similarity'
+source = 'elman2014finite, Lemma 3.7, closed fitted patch similarity'
+
+[[node]]
+id = 'quadrilateralJacobian_similarity'
+source = 'elman2014finite, (1.48), translated and rescaled quadrilateral chart'
+
+[[node]]
+id = 'stokesBilinearQ1MassGauss_similarity'
+source = 'elman2014finite, (3.155), physical mass scaling'
+
+[[node]]
+id = 'stokesBilinearQ2Q1DivergenceGauss_similarity'
+source = 'elman2014finite, (3.41)–(3.42), signed physical divergence scaling'
+
+[[node]]
+id = 'StokesQuadrilateralMacroelementBasis'
+source = 'elman2014finite, Lemma 3.7, labeled physical patch bases'
+
+[[node]]
+id = 'stokesQuadrilateralMacroelement_basisForms_similarity'
+source = 'elman2014finite, Lemma 3.7, physical nodal matrix scaling'
+
+[[node]]
+id = 'stokesQuadrilateralMacroelement_similarityForms'
+source = 'elman2014finite, Lemma 3.7, scaling on the physical discrete spaces'
+
+[[node]]
+id = 'stokesQuadrilateralMacroelement_localDivergenceTest_of_similarity'
+source = 'elman2014finite, Lemma 3.7, (3.121)–(3.122), exact scale transport'
+
+[[node]]
+id = 'stokesQuadrilateralMacroelement_uniform_localDivergenceTest_of_normalizedFamily'
+source = 'elman2014finite, Lemma 3.7, (3.121)–(3.122), arbitrary physical scales over a compact normalized family'

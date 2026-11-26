@@ -189,6 +189,24 @@ private theorem scatter_entry {α β α' β' : Type*} [Fintype α] [Fintype β]
       ∑ r, (∑ l, (if i = p l then 1 else 0) * A l r) * (if k = v r then 1 else 0) := by
   simp only [Matrix.mul_apply, transpose_apply, connectivity_apply]
 
+omit [TopologicalSpace J] [Finite ι] [∀ j, IsFiniteMeasure (volume.restrict (D j : Set V))] in
+include hQ hz hp in
+open Classical in
+/-- Physical pressure mass in common nodal labels is the scatter sum of the local Gauss entries. -/
+theorem stokesBilinearMacroelement_pressureMass_eq_gauss [Fintype I] (j : J) (i l : ι) :
+    ⟪(ψ) j i, (ψ) j l⟫_ℝ =
+      ∑ e : I, ∑ r : LP, (∑ t : LP, (if i = π e t then 1 else 0) *
+          stokesBilinearQ1MassGauss ((M j).vertex e) w z t r) *
+        (if l = π e r then 1 else 0) := by
+  let : Fintype (M j).q1Assembly.nodes := Fintype.ofFinite _
+  change stokesPressureMass (stokesQuadrilateralQ1NodalPressure (M j))
+    (pnode j i) (pnode j l) = _
+  rw [stokesBilinearQuadrilateralMappedPressureMassAssembly (M j) hQ hz, Matrix.sum_apply]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  refine (scatter_entry ((M j).q1Assembly.nodeIndex e) ((M j).q1Assembly.nodeIndex e)
+    (stokesBilinearQ1MassGauss ((M j).vertex e) w z) (pnode j i) (pnode j l)).trans ?_
+  simp only [hp, Equiv.apply_eq_iff_eq]
+
 omit [Finite ι] [∀ j, IsFiniteMeasure (volume.restrict (D j : Set V))] in
 include hQ hz hvertex hp in
 /-- The actual physical pressure mass entries vary continuously for fixed pressure incidence. -/
@@ -196,18 +214,7 @@ theorem stokesBilinearMacroelement_continuousOn_pressureMass (i l : ι) :
     ContinuousOn (fun j => ⟪(ψ) j i, (ψ) j l⟫_ℝ) S := by
   classical
   let : Fintype I := Fintype.ofFinite I
-  have he (j : J) : ⟪(ψ) j i, (ψ) j l⟫_ℝ =
-      ∑ e : I, ∑ r : LP, (∑ t : LP, (if i = π e t then 1 else 0) *
-          stokesBilinearQ1MassGauss ((M j).vertex e) w z t r) *
-        (if l = π e r then 1 else 0) := by
-    let : Fintype (M j).q1Assembly.nodes := Fintype.ofFinite _
-    change stokesPressureMass (stokesQuadrilateralQ1NodalPressure (M j))
-      (pnode j i) (pnode j l) = _
-    rw [stokesBilinearQuadrilateralMappedPressureMassAssembly (M j) hQ hz, Matrix.sum_apply]
-    refine Finset.sum_congr rfl fun e _ => ?_
-    refine (scatter_entry ((M j).q1Assembly.nodeIndex e) ((M j).q1Assembly.nodeIndex e)
-      (stokesBilinearQ1MassGauss ((M j).vertex e) w z) (pnode j i) (pnode j l)).trans ?_
-    simp only [hp, Equiv.apply_eq_iff_eq]
+  have he (j : J) := stokesBilinearMacroelement_pressureMass_eq_gauss M pnode π hQ hz hp j i l
   simp_rw [he]
   refine continuousOn_finsetSum _ fun e _ => continuousOn_finsetSum _ fun r _ => ?_
   exact (continuousOn_finsetSum _ fun t _ =>
@@ -227,6 +234,30 @@ theorem stokesBilinearMacroelement_continuousOn_pressureMean (i : ι) :
   exact continuousOn_finsetSum _ fun l _ =>
     stokesBilinearMacroelement_continuousOn_pressureMass M pnode π hQ hz hvertex hp i l
 
+omit [TopologicalSpace J] [Finite ι] [∀ j, IsFiniteMeasure (volume.restrict (D j : Set V))] in
+include hQ hz hp hv in
+open Classical in
+/-- The physical pairing is the negative of the assembled signed component Gauss entries. -/
+theorem stokesBilinearMacroelement_pressureDivergence_eq_gauss [Fintype I]
+    (j : J) (a : Fin 2) (i : ι) (k : κ) :
+    stokesPressureForm (D j) ((ψ) j i) ((φ) j a k) =
+      -(∑ e : I, ∑ r : LV, (∑ t : LP, (if i = π e t then 1 else 0) *
+          stokesBilinearQ2Q1DivergenceGauss ((M j).vertex e) a w z t r) *
+        (if adjacent e k r then 1 else 0)) := by
+  let : Fintype (M j).q1Assembly.nodes := Fintype.ofFinite _
+  let : Fintype (M j).q2Assembly.nodes := Fintype.ofFinite _
+  have h := congrArg (fun A : Matrix (M j).q1Assembly.nodes (M j).q2Assembly.nodes ℝ =>
+    A (pnode j i) (vnode j k))
+    (stokesBilinearQuadrilateralMappedBasisAssembly (M j) a hQ hz)
+  change -stokesPressureForm (D j) ((ψ) j i) ((φ) j a k) = _ at h
+  have hh := congrArg Neg.neg h
+  rw [neg_neg, Matrix.sum_apply] at hh
+  refine hh.trans (congrArg Neg.neg (Finset.sum_congr rfl fun e _ => ?_))
+  refine (scatter_entry ((M j).q1Assembly.nodeIndex e) ((M j).q2Assembly.nodeIndex e)
+    (stokesBilinearQ2Q1DivergenceGauss ((M j).vertex e) a w z)
+    (pnode j i) (vnode j k)).trans ?_
+  simp only [hp, Equiv.apply_eq_iff_eq, hv]
+
 omit [Finite ι] [∀ j, IsFiniteMeasure (volume.restrict (D j : Set V))] in
 include hQ hz hvertex hp hv in
 /-- The physical pressure/velocity pairing entries vary continuously for fixed incidences
@@ -235,23 +266,8 @@ theorem stokesBilinearMacroelement_continuousOn_pressureDivergence (a : Fin 2) (
     ContinuousOn (fun j => stokesPressureForm (D j) ((ψ) j i) ((φ) j a k)) S := by
   classical
   let : Fintype I := Fintype.ofFinite I
-  have he (j : J) : stokesPressureForm (D j) ((ψ) j i) ((φ) j a k) =
-      -(∑ e : I, ∑ r : LV, (∑ t : LP, (if i = π e t then 1 else 0) *
-          stokesBilinearQ2Q1DivergenceGauss ((M j).vertex e) a w z t r) *
-        (if adjacent e k r then 1 else 0)) := by
-    let : Fintype (M j).q1Assembly.nodes := Fintype.ofFinite _
-    let : Fintype (M j).q2Assembly.nodes := Fintype.ofFinite _
-    have h := congrArg (fun A : Matrix (M j).q1Assembly.nodes (M j).q2Assembly.nodes ℝ =>
-      A (pnode j i) (vnode j k))
-      (stokesBilinearQuadrilateralMappedBasisAssembly (M j) a hQ hz)
-    change -stokesPressureForm (D j) ((ψ) j i) ((φ) j a k) = _ at h
-    have hh := congrArg Neg.neg h
-    rw [neg_neg, Matrix.sum_apply] at hh
-    refine hh.trans (congrArg Neg.neg (Finset.sum_congr rfl fun e _ => ?_))
-    refine (scatter_entry ((M j).q1Assembly.nodeIndex e) ((M j).q2Assembly.nodeIndex e)
-      (stokesBilinearQ2Q1DivergenceGauss ((M j).vertex e) a w z)
-      (pnode j i) (vnode j k)).trans ?_
-    simp only [hp, Equiv.apply_eq_iff_eq, hv]
+  have he (j : J) := stokesBilinearMacroelement_pressureDivergence_eq_gauss
+    M pnode vnode π adjacent hQ hz hp hv j a i k
   simp_rw [he]
   refine (continuousOn_finsetSum _ fun e _ => continuousOn_finsetSum _ fun r _ => ?_).neg
   exact (continuousOn_finsetSum _ fun t _ => continuousOn_const.mul
@@ -273,13 +289,14 @@ variable {J I κ : Type*} [TopologicalSpace J] [Finite I]
   (hv : ∀ j e k r, vnode j k = (M j).q2Assembly.nodeIndex e r ↔ adjacent e k r)
 
 open Classical in
-private def referenceVelocity (e : I) (k : κ) (x : V) : ℝ :=
+/-- The reference restriction of a labeled velocity hat from its local node incidence. -/
+def stokesBilinearMacroelement_referenceVelocity (e : I) (k : κ) (x : V) : ℝ :=
   ∑ r : LV, (if adjacent e k r then 1 else 0) *
     TensorLagrange.shape q2Axis r (fun a => x a)
 
 omit [Finite I] in
 private theorem referenceVelocity_contDiff (e : I) (k : κ) :
-    ContDiff ℝ 1 (referenceVelocity adjacent e k) :=
+    ContDiff ℝ 1 (stokesBilinearMacroelement_referenceVelocity adjacent e k) :=
   ContDiff.sum fun r _ => contDiff_const.mul (referenceTensorShape_contDiff q2Axis r 1)
 
 local notation "G₂" => PoissonRectangleNodalGrid.evenlySpaced (k := 2) (by decide)
@@ -291,11 +308,11 @@ omit [TopologicalSpace J] in
 include hv in
 private theorem referenceInterpolate_eq_referenceVelocity (j : J) (e : I) (k : κ) :
     (M j).referenceInterpolate G₂ e (velocityData M vnode j k) =
-      referenceVelocity adjacent e k := by
+      stokesBilinearMacroelement_referenceVelocity adjacent e k := by
   classical
   funext x
   simp only [PoissonConvexQuadrilateralMesh.referenceInterpolate, poissonReferenceTensor,
-    nodalInterp_apply, Function.comp_apply, referenceVelocity]
+    nodalInterp_apply, Function.comp_apply, stokesBilinearMacroelement_referenceVelocity]
   refine Finset.sum_congr rfl fun r _ => ?_
   have hh : (velocityData M vnode j k) ((M j).node G₂ e r) = if adjacent e k r then 1 else 0 := by
     change (velocityData M vnode j k) (↑((M j).q2Assembly.nodeIndex e r) : V) = _
@@ -365,6 +382,26 @@ private theorem continuousOn_integral_reference {F : J × V → ℝ}
     exact hF.comp (continuous_id.prodMk continuous_const).continuousOn
       (fun _ hy => ⟨hy, hx⟩) j hj
 
+omit [TopologicalSpace J] [FirstCountableTopology J] in
+include hv in
+/-- The physical gradient pairing of two velocity hats is its reference-cell scatter integral. -/
+theorem stokesBilinearMacroelement_velocityEnergy_eq_reference [Fintype I]
+    (j : J) (k l : κ) :
+    Elliptic.dirichletForm (D j)
+      (stokesQuadrilateralQ2NodalVelocity (M j) (vnode j k))
+      (stokesQuadrilateralQ2NodalVelocity (M j) (vnode j l)) =
+      ∑ e, ∫ x in quadrilateralReferenceCell,
+        |(quadrilateralJacobian ((M j).vertex e) x).det| *
+          ⟪(quadrilateralJacobian ((M j).vertex e) x)⁻¹.toEuclideanLin
+              (gradient (stokesBilinearMacroelement_referenceVelocity adjacent e k) x),
+            (quadrilateralJacobian ((M j).vertex e) x)⁻¹.toEuclideanLin
+              (gradient (stokesBilinearMacroelement_referenceVelocity adjacent e l) x)⟫_ℝ := by
+  have hf (r : κ) : fn (stokesQuadrilateralQ2NodalVelocity (M j) (vnode j r))
+      =ᵐ[volume.restrict (D j : Set V)] (M j).q2Assembly.interpolate (velocityData M vnode j r) :=
+    (M j).q2Assembly.fn_sobolevInterpolate (by decide) 2 _
+  rw [(M j).quadrilateralMappedShapeStiffness G₂ rev₂ _ _ (hf k) (hf l)]
+  simp only [referenceInterpolate_eq_referenceVelocity M vnode adjacent hv]
+
 include hS hvertex hv in
 /-- The actual mapped velocity energies vary continuously on a compact family
 of strictly convex geometries with fixed free-node incidence. -/
@@ -373,18 +410,11 @@ theorem stokesBilinearMacroelement_continuousOn_velocityEnergy (k l : κ) :
       (stokesQuadrilateralQ2NodalVelocity (M j) (vnode j k))
       (stokesQuadrilateralQ2NodalVelocity (M j) (vnode j l))) S := by
   let : Fintype I := Fintype.ofFinite I
-  have he (j : J) : Elliptic.dirichletForm (D j)
-      (stokesQuadrilateralQ2NodalVelocity (M j) (vnode j k))
-      (stokesQuadrilateralQ2NodalVelocity (M j) (vnode j l)) =
-      ∑ e, ∫ x in quadrilateralReferenceCell, geometryEnergy (fun y => (M y).vertex e)
-        (referenceVelocity adjacent e k) (referenceVelocity adjacent e l) (j, x) := by
-    have hf (r : κ) : fn (stokesQuadrilateralQ2NodalVelocity (M j) (vnode j r))
-        =ᵐ[volume.restrict (D j : Set V)] (M j).q2Assembly.interpolate (velocityData M vnode j r) :=
-      (M j).q2Assembly.fn_sobolevInterpolate (by decide) 2 _
-    rw [(M j).quadrilateralMappedShapeStiffness G₂ rev₂ _ _ (hf k) (hf l)]
-    simp only [referenceInterpolate_eq_referenceVelocity M vnode adjacent hv, geometryEnergy]
+  have he (j : J) := stokesBilinearMacroelement_velocityEnergy_eq_reference
+    M vnode adjacent hv j k l
   simp_rw [he]
-  exact continuousOn_finsetSum _ fun e _ => continuousOn_integral_reference hS
+  refine continuousOn_finsetSum _ fun e _ => ?_
+  exact continuousOn_integral_reference hS
     (continuousOn_geometryEnergy (hvertex e) (fun j _ => (M j).strictConvex e)
       (referenceVelocity_contDiff adjacent e k) (referenceVelocity_contDiff adjacent e l))
 
@@ -392,7 +422,8 @@ end AssembledEnergy
 
 section PhysicalTest
 
-private theorem exists_twoPointLegendreRule :
+/-- An exact two-node tensor rule can use nodes in the closed reference interval. -/
+theorem exists_stokesMacroelement_twoPointLegendreRule :
     ∃ w z : Fin 2 → ℝ,
       Quadrature.IsExactOnMeasure μL w z 3 ∧
       ∀ l, z l ∈ Icc (-1 : ℝ) 1 := by
@@ -446,7 +477,7 @@ theorem stokesBilinearMacroelement_uniform_localDivergenceTest (hS : IsCompact S
     ∃ β > 0, ∀ j ∈ S, ∀ q : ↥(Q j ⊓ stokesMeanZeroPressure (D j)), ∃ v : X j,
       stokesVelocityGradientNorm (v : StokesVelocity (D j)) ≤ ‖q‖ ∧
       β * ‖q‖ ^ 2 ≤ stokesPressureForm (D j) (q : StokesPressure (D j)) v := by
-  obtain ⟨w, z, hQ, hz⟩ := exists_twoPointLegendreRule
+  obtain ⟨w, z, hQ, hz⟩ := exists_stokesMacroelement_twoPointLegendreRule
   refine macroelementStability_uniform_localDivergenceTest_of_compact_matrices
     D X Q velocity pressure S hS hstable ?_ ?_ ?_ ?_
   · intro i

@@ -7,16 +7,36 @@ id = 'stokesQuadrilateralQ1NodalPressure_sum'
 id = 'stokesQuadrilateralQ1NodalPressure_mean_eq_mass_row'
 
 [[node]]
+id = 'stokesBilinearMacroelement_pressureMass_eq_gauss'
+source = 'elman2014finite, (3.155), exact mass entries'
+
+[[node]]
 id = 'stokesBilinearMacroelement_continuousOn_pressureMass'
 
 [[node]]
 id = 'stokesBilinearMacroelement_continuousOn_pressureMean'
 
 [[node]]
+id = 'stokesBilinearMacroelement_pressureDivergence_eq_gauss'
+source = 'elman2014finite, (3.41)–(3.42), exact signed divergence entries'
+
+[[node]]
 id = 'stokesBilinearMacroelement_continuousOn_pressureDivergence'
 
 [[node]]
+id = 'stokesBilinearMacroelement_referenceVelocity'
+source = 'elman2014finite, (1.49), reference nodal restrictions'
+
+[[node]]
+id = 'stokesBilinearMacroelement_velocityEnergy_eq_reference'
+source = 'elman2014finite, (1.50), exact velocity energy entries'
+
+[[node]]
 id = 'stokesBilinearMacroelement_continuousOn_velocityEnergy'
+
+[[node]]
+id = 'exists_stokesMacroelement_twoPointLegendreRule'
+source = 'elman2014finite, Lemma 3.7, degree-three rule on the reference interval'
 
 [[node]]
 id = 'stokesBilinearMacroelement_uniform_localDivergenceTest'
