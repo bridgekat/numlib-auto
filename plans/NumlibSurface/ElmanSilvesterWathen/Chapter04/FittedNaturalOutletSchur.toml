@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter04'
+
+[[node]]
+id = 'stokesRectangularNaturalOutletQ2Q1_uniform_schur'
+source = 'elman2014finite, §4.2, fitted rectangular Taylor–Hood Schur spectrum with an exposed outlet'
+
+[[node]]
+id = 'stokesTriangularNaturalOutletP2P1_uniform_schur'
+source = 'elman2014finite, §4.2, fitted triangular Taylor–Hood Schur spectrum with an exposed outlet'

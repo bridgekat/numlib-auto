@@ -204,8 +204,12 @@ on sufficiently fine, shape-regular meshes of a fixed rectangle with a fitted
 fixed outlet subinterval. Enclosed tetrahedral Taylor–Hood has a uniform
 physical pressure-mass Schur bound on the shape-regular facet-patch class,
 with its coefficient gauge given by physical mean zero. Extend the physical
-Schur and block bounds to
-other stable and stabilized pairs and broader mixed-boundary geometries.
+Schur and block bounds to other stable pairs. On bounded connected
+planar Lipschitz domains with whole-side fitted essentials and an exposed
+open natural boundary, rectangular and triangular Taylor–Hood use a
+uniform full-pressure pencil interval. The two fitted rectangular
+stabilized pairs have the analogous full-pressure intervals with
+upper constants three and two plus the eighth power of the aspect bound.
 The multigrid velocity and diagonal pressure approximations have separate
 obligations in Lemmas 4.2 and 4.3 and Remark 4.4.
 '''
@@ -214,6 +218,10 @@ deps = ["theorem_4_7", "stokesFittedTaylorHoodSpectralEquivalence",
         "stokesTriangleP2P0FullSchur_uniform", "stokesRectAffineFullSchur_uniform",
         "stokesFittedQ1Q1FullSchur_uniform", "stokesRectangularOutletSubintervalQ2Q1_uniform_schur",
         "stokesRectangularOutletSubintervalQ1Q1_uniform_schur",
+        "stokesRectangularNaturalOutletQ2Q1_uniform_schur",
+        "stokesTriangularNaturalOutletP2P1_uniform_schur",
+        "stokesRectangularNaturalOutletQ1Q1_uniform_schur",
+        "stokesRectangularNaturalOutletQ1P0_uniform_schur",
         "stokesRectangularOutletSubintervalQ1P0_uniform_schurForm", "TetrahedralTaylorHood.schur_uniform"]
 
 [[node]]
