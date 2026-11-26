@@ -56,10 +56,9 @@ theorem poissonRectangleVolumeSideWeightedSq_nonneg (r : ∀ i, L²[i])
     (Finset.sum_nonneg fun a _ =>
       mul_nonneg (poissonRectangleSideLength_pos (M.cells i) a).le (sq_nonneg _))
 
-/-- The Clément interpolant and bounded vertex overlap give a dual bound for
-any physical volume and side residual that vanishes on the homogeneous
-conforming rectangular Q₁ tests. -/
-theorem poissonRectangleVolumeSideDual_bound_of_sideChains (ρ : ℝ) (hρ : 0 ≤ ρ) :
+/-- The fitted Clément interpolant gives a uniform dual estimate on the
+part of a homogeneous Sobolev test left after averaging onto the coarse space. -/
+theorem poissonRectangleVolumeSideDual_bound_sub_averaging_of_sideChains (ρ : ℝ) (hρ : 0 ≤ ρ) :
     ∃ C : ℝ, 0 < C ∧ ∀ {D : Opens V} {I : Type*} [Fintype I]
       (M : PoissonRectangleQ1Mesh D I) (R : PoissonRectangleSideRefinement M)
       (hI : M.triangulation.InteriorEdgesSubset) (B : Finset (I × Fin 4)),
@@ -68,17 +67,17 @@ theorem poissonRectangleVolumeSideDual_bound_of_sideChains (ρ : ℝ) (hρ : 0 �
       (∀ i, (M.cells i).aspect ≤ ρ) →
       ∀ (r : ∀ i, Lp ℝ 2 (volume.restrict ((M.cells i).cell : Set V)))
         (s : ∀ e : I × Fin 4, Lp ℝ 2 (poissonRectangleSideMeasure M e)),
-      (∀ w ∈ M.q1TestSpace (M.triangulation.traceFamily hI) B,
-        poissonRectangleVolumeSideDual M R r s w = 0) →
       ∀ v : H[D],
       poissonBoundaryTrace (M.triangulation.traceFamily hI) (M.essentialSides B) v = 0 →
-      |poissonRectangleVolumeSideDual M R r s v| ≤
+      let w := poissonRectangleAveragingInterpolant M B (fn v)
+      w ∈ M.q1TestSpace (M.triangulation.traceFamily hI) B ∧
+      |poissonRectangleVolumeSideDual M R r s (v - w)| ≤
         C * gradNorm v * Real.sqrt (poissonRectangleVolumeSideWeightedSq M r s) := by
   obtain ⟨C₁, C₂, h₁, _, hC⟩ := lemma_1_26_rectangular_of_sideChains ρ hρ
   let A := max C₁ C₂
   have hA : 0 < A := h₁.trans_le (le_max_left _ _)
   refine ⟨4 * A * Real.sqrt 5, by positivity, ?_⟩
-  intro D I _ M R hI B hB hchains ha r s horth v hv
+  intro D I _ M R hI B hB hchains ha r s v hv
   let K (i : I) := Real.sqrt (∑ j ∈ poissonRectangleVertexPatch M i,
     gradNorm (poissonRectangleRestrictH1 M j v) ^ 2)
   let w := poissonRectangleAveragingInterpolant M B (fn v)
@@ -108,10 +107,8 @@ theorem poissonRectangleVolumeSideDual_bound_of_sideChains (ρ : ℝ) (hρ : 0 �
     exact h
   have hbound := poissonRectangleVolumeSideAction_abs_le M R r s (v - w) K
     (fun _ => Real.sqrt_nonneg _) hA.le hvV' hvE'
-  have he : poissonRectangleVolumeSideDual M R r s (v - w) =
-      poissonRectangleVolumeSideDual M R r s v := by
-    rw [map_sub, horth w hw, sub_zero]
-  rw [← he, poissonRectangleVolumeSideDual_apply]
+  refine ⟨hw, ?_⟩
+  rw [poissonRectangleVolumeSideDual_apply]
   refine hbound.trans ?_
   calc
     _ ≤ A * Real.sqrt 5 * (4 * gradNorm v) *
@@ -119,6 +116,34 @@ theorem poissonRectangleVolumeSideDual_bound_of_sideChains (ρ : ℝ) (hρ : 0 �
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hpatch (by positivity))
         (Real.sqrt_nonneg _)
     _ = _ := by ring
+
+/-- The Clément interpolant and bounded vertex overlap give a dual bound for
+any physical volume and side residual that vanishes on the homogeneous
+conforming rectangular Q₁ tests. -/
+theorem poissonRectangleVolumeSideDual_bound_of_sideChains (ρ : ℝ) (hρ : 0 ≤ ρ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {D : Opens V} {I : Type*} [Fintype I]
+      (M : PoissonRectangleQ1Mesh D I) (R : PoissonRectangleSideRefinement M)
+      (hI : M.triangulation.InteriorEdgesSubset) (B : Finset (I × Fin 4)),
+      (∀ e ∈ B, poissonRectangleIsBoundarySide M R e) →
+      (∀ i a, PoissonRectangleAveragingSideChain M R B i a) →
+      (∀ i, (M.cells i).aspect ≤ ρ) →
+      ∀ (r : ∀ i, Lp ℝ 2 (volume.restrict ((M.cells i).cell : Set V)))
+        (s : ∀ e : I × Fin 4, Lp ℝ 2 (poissonRectangleSideMeasure M e)),
+      (∀ w ∈ M.q1TestSpace (M.triangulation.traceFamily hI) B,
+        poissonRectangleVolumeSideDual M R r s w = 0) →
+      ∀ v : H[D],
+      poissonBoundaryTrace (M.triangulation.traceFamily hI) (M.essentialSides B) v = 0 →
+      |poissonRectangleVolumeSideDual M R r s v| ≤
+        C * gradNorm v * Real.sqrt (poissonRectangleVolumeSideWeightedSq M r s) := by
+  obtain ⟨C, hC, h⟩ := poissonRectangleVolumeSideDual_bound_sub_averaging_of_sideChains ρ hρ
+  refine ⟨C, hC, ?_⟩
+  intro D I _ M R hI B hB hchains ha r s horth v hv
+  let w := poissonRectangleAveragingInterpolant M B (fn v)
+  obtain ⟨hw, hest⟩ := h M R hI B hB hchains ha r s v hv
+  have he : poissonRectangleVolumeSideDual M R r s (v - w) =
+      poissonRectangleVolumeSideDual M R r s v := by
+    rw [map_sub, horth w hw, sub_zero]
+  exact he ▸ hest
 
 end
 end ElmanSilvesterWathen.Chapter01

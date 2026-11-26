@@ -88,18 +88,19 @@ source = '''
 elman2014finite, Theorem 6.9, corrected (6.65)
 '''
 desc = '''
-The physical rectangular correction space and solve are available. The
-quadratic edge shape annihilates the affine odd face residual 2t−1 even
-though a cubic trace vanishing at both endpoints detects it. Include a
-face oscillation term or a hypothesis giving stable control of the
-unresolved face components. Construct the boundary-preserving coarse
-quasi-interpolant and establish its mesh-uniform residual test bounds.
-For streamline diffusion, bound the coarse-test defect using (6.41) and
-(6.44), including representative versus actual wind if they differ.
-Use the corrected volume oscillation weight h_T/ε and a common essential
-trace or an explicit boundary approximation term.
-'''
-deps = ["convectionDiffusion_residualIdentity_rectangular", "theorem_6_9_corrected_conditional", "convectionCorrectionBubbleSpace"]
+The fitted rectangular Q₁ correction and the corrected uniform upper
+bound are proved for conforming Galerkin and the assembled streamline
+method with (6.44). The Clément interpolant preserves trace and has
+physical gradient stability. The streamline defect is bounded through
+the actual cell wind and its specified comparison with the representative
+wind. The estimator weights volume oscillation by h_T/ε and includes
+the arclength residual components unresolved by the midpoint shapes.
+For fitted triangles, supply the stable physical correction tests and
+solved estimator and realize the corresponding uniform bounds.
+"""
+deps = ["convectionDiffusion_residualIdentity_rectangular", "theorem_6_9_corrected_conditional",
+        "convectionCorrectionBubbleSpace", "theorem_6_9_rectangular_galerkin",
+        "theorem_6_9_rectangularQ1"]
 
 [[node]]
 id = "triangulationResidualAction_eq_cellPairings"

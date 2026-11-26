@@ -80,7 +80,8 @@ theorem poissonRectangle_sideMean_sub_cellMean_le_weak (e : I × Fin 4) (u : H[�
   have hnorm_cont : Continuous (fun v : H[T.cell] => Real.sqrt T.aspect * ‖D v‖) :=
     continuous_const.mul D.continuous.norm
   have hrhs := (hnorm_cont.tendsto w).comp hlim
-  have hbound : ‖sideMean w - poissonRectangleCellMean T (fn w)‖ ≤ Real.sqrt T.aspect * ‖D w‖ := by
+  have hbound :
+      ‖sideMean w - poissonRectangleCellMean T (fn w)‖ ≤ Real.sqrt T.aspect * ‖D w‖ := by
     refine le_of_tendsto_of_tendsto' hlhs hrhs ?_
     intro n
     have htrace := poissonRectangleCellSideTraceL_ae_eq_of_representative M R e (z n)
@@ -263,6 +264,25 @@ theorem poissonRectangleAveragingInterpolant_fullDirichlet_spec
   intro i a ρ ha
   rw [M.glued_vertex]
   exact poissonRectangleAveragingData_nodal_patch_bound_weak M R hI u hu i a ha
+
+omit [Fintype I] in
+/-- The same mixed-trace averaging interpolant satisfies a uniform gradient
+bound for arbitrary physical Sobolev data. -/
+theorem poissonRectangleAveragingInterpolant_gradNorm_le_weak_of_sideChains [Finite I]
+    (hI : M.triangulation.InteriorEdgesSubset) (sides : Finset (I × Fin 4))
+    (hexterior : ∀ e ∈ sides, poissonRectangleIsBoundarySide M R e)
+    (hchain : ∀ i a, PoissonRectangleAveragingSideChain M R sides i a)
+    (u : H[Ω])
+    (hu : poissonBoundaryTrace (M.triangulation.traceFamily hI) (M.essentialSides sides) u = 0)
+    {ρ : ℝ} (hρ : 0 ≤ ρ) (ha : ∀ i, (M.cells i).aspect ≤ ρ) :
+    gradNorm (poissonRectangleAveragingInterpolant M sides (fn u)) ≤ 112 * ρ * gradNorm u := by
+  let := Fintype.ofFinite I
+  exact poissonRectangle_q1Interp_gradNorm_le_of_nodal_patch_bound M u
+    (poissonRectangleAveragingData M sides (fn u))
+    (fun i => poissonRectangleCellMean (M.cells i) (fn u)) hρ ha
+      (fun i a => poissonRectangleAveragingData_nodal_patch_bound_weak_of_sideChain
+        M R hI sides hexterior u hu i a (hchain i a) (fun j _ => ha j))
+
 
 end VertexPatch
 end

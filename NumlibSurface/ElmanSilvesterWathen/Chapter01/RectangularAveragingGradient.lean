@@ -167,7 +167,8 @@ theorem poissonRectangle_classicalPartial_norm_le_gradNorm (T : PoissonRectangle
   have hI : ‖d‖ ^ 2 =
       ∫ x in (T.cell : Set V), (fderiv ℝ g x (EuclideanSpace.single a 1)) ^ 2 := by
     rw [← real_inner_self_eq_norm_sq, L2.inner_eq_integral_mul]
-    exact integral_congr_ae ((hd.mul hd).mono (fun _ h => by simpa only [Pi.mul_apply, pow_two] using h))
+    exact integral_congr_ae ((hd.mul hd).mono (fun _ h => by
+      simpa only [Pi.mul_apply, pow_two] using h))
   rw [← hI, Real.sqrt_sq (norm_nonneg _)]
   exact norm_weakDeriv_single_le_gradNorm w a
 
@@ -190,7 +191,8 @@ theorem poissonRectangle_restrict_q1_gradNorm_eq_of_centered {Ω : Opens V} {I :
   have hv : ContDiff ℝ 1 v := q1_interpolate_contDiff (M.cells i) g
   have hw : fn w =ᵐ[volume.restrict (T : Set V)] v :=
     (fn_restrictL (M.cell_le i) (M.q1Interp g)).trans (M.fn_q1Interp_on_cell g i)
-  have hwh (a : Fin 2) : weakDeriv w (MultiIndexLE.single a) = weakDeriv e (MultiIndexLE.single a) := by
+  have hwh (a : Fin 2) :
+      weakDeriv w (MultiIndexLE.single a) = weakDeriv e (MultiIndexLE.single a) := by
     apply Lp.ext
     refine (Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn T hv.contDiffOn hw a).trans ?_
     have hd := Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn T
@@ -201,6 +203,60 @@ theorem poissonRectangle_restrict_q1_gradNorm_eq_of_centered {Ω : Opens V} {I :
     exact (congrArg (fun L : V →L[ℝ] ℝ => L (EuclideanSpace.single a 1)) hh).symm
   change gradNorm w = gradNorm e
   simp only [Elliptic.gradNorm_eq_sqrt, hwh]
+
+set_option maxHeartbeats 2500000 in
+-- The local Sobolev restrictions and physical patch sums use dependent cell domains.
+/-- An aspect-uniform nodal discrepancy bound from cell constants gives
+gradient stability of the conforming fitted rectangular Q₁ interpolant. -/
+theorem poissonRectangle_q1Interp_gradNorm_le_of_nodal_patch_bound
+    {Ω : Opens V} {I : Type*} [Fintype I] (M : PoissonRectangleQ1Mesh Ω I)
+    (u : H[Ω]) (v : V → ℝ) (mean : I → ℝ) {ρ : ℝ} (hρ : 0 ≤ ρ)
+    (ha : ∀ i, (M.cells i).aspect ≤ ρ)
+    (hnodal : ∀ i a, ‖v ((M.cells i).vertex a) - mean i‖ ≤
+      7 * Real.sqrt ρ * Real.sqrt (∑ j ∈ poissonRectangleVertexPatch M i,
+        gradNorm (poissonRectangleRestrictH1 M j u) ^ 2)) :
+    gradNorm (M.q1Interp v) ≤ 112 * ρ * gradNorm u := by
+  let G (i : I) := gradNorm (restrictQ1H1 (M.cell_le i) u)
+  let J (i : I) := ∑ j ∈ poissonRectangleVertexPatch M i, G j ^ 2
+  have hJ (i : I) : 0 ≤ J i := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hg (i : I) : gradNorm (restrictQ1H1 (M.cell_le i) (M.q1Interp v)) ≤
+      28 * ρ * Real.sqrt (J i) := by
+    let E := 7 * Real.sqrt ρ * Real.sqrt (J i)
+    have hE : 0 ≤ E := by dsimp only [E]; positivity
+    obtain ⟨e, he, hle⟩ := exists_poissonRectangle_interpolate_sub_const_gradNorm_le (M.cells i) v
+      (mean i) hE (hnodal i)
+    change gradNorm (poissonRectangleRestrictH1 M i (M.q1Interp v)) ≤
+      28 * ρ * Real.sqrt (J i)
+    rw [poissonRectangle_restrict_q1_gradNorm_eq_of_centered M i v _ e he]
+    have hq : Real.sqrt ((2 / 3) * (M.cells i).aspect) ≤ Real.sqrt ρ := by
+      apply Real.sqrt_le_sqrt
+      have h := (zero_le_one.trans (M.cells i).one_le_aspect)
+      have hle := ha i
+      linarith
+    have hb : 4 * Real.sqrt ((2 / 3) * (M.cells i).aspect) * E ≤ 4 * Real.sqrt ρ * E :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hq (by norm_num)) hE
+    refine hle.trans (hb.trans_eq ?_)
+    dsimp only [E]
+    rw [show 4 * Real.sqrt ρ * (7 * Real.sqrt ρ * Real.sqrt (J i)) =
+      28 * Real.sqrt ρ ^ 2 * Real.sqrt (J i) by ring, Real.sq_sqrt hρ]
+  have hbound : 0 ≤ 112 * ρ * gradNorm u :=
+    mul_nonneg (mul_nonneg (by norm_num) hρ) (gradNorm_nonneg _)
+  apply (sq_le_sq₀ (gradNorm_nonneg _) hbound).mp
+  rw [← poissonRectanglePartition_gradNorm_sq_sum M.toPoissonRectanglePartition (M.q1Interp v)]
+  calc
+    _ ≤ ∑ i, (28 * ρ) ^ 2 * J i := by
+      refine Finset.sum_le_sum fun i _ => ?_
+      simpa only [mul_pow, Real.sq_sqrt (hJ i)] using
+        (sq_le_sq₀ (gradNorm_nonneg _) (mul_nonneg (mul_nonneg (by norm_num) hρ)
+          (Real.sqrt_nonneg _))).mpr (hg i)
+    _ = (28 * ρ) ^ 2 * ∑ i, J i := by rw [Finset.mul_sum]
+    _ ≤ (28 * ρ) ^ 2 * (16 * ∑ i, G i ^ 2) :=
+      mul_le_mul_of_nonneg_left
+        (poissonRectangle_vertexPatch_energy_sum_le M _ (fun _ => sq_nonneg _)) (sq_nonneg _)
+    _ = _ := by
+      change (28 * ρ) ^ 2 * (16 * ∑ i, gradNorm (restrictQ1H1 (M.cell_le i) u) ^ 2) = _
+      rw [poissonRectanglePartition_gradNorm_sq_sum M.toPoissonRectanglePartition u]
+      ring
 
 set_option maxHeartbeats 2500000 in
 -- The local Sobolev restrictions and physical patch sums use dependent cell domains.
@@ -217,8 +273,6 @@ theorem poissonRectangleAveragingInterpolant_gradNorm_le
   let S := poissonRectangleDirichletSides M R
   let v := poissonRectangleAveragingData M S f
   let G (i : I) := gradNorm (restrictQ1H1 (M.cell_le i) u)
-  let J (i : I) := ∑ j ∈ poissonRectangleVertexPatch M i, G j ^ 2
-  have hJ (i : I) : 0 ≤ J i := Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hρ : 0 ≤ ρ := by
     obtain ⟨i⟩ := (inferInstance : Nonempty I)
     exact ((zero_le_one.trans (M.cells i).one_le_aspect).trans (ha i))
@@ -227,46 +281,9 @@ theorem poissonRectangleAveragingInterpolant_gradNorm_le
     apply poissonRectangle_classicalPartial_norm_le_gradNorm _ _ hf _ a
     exact (fn_restrictL (M.cell_le i) u).trans
       (hu.filter_mono (ae_mono (Measure.restrict_mono (M.cell_le i) le_rfl)))
-  have hg (i : I) : gradNorm (restrictQ1H1 (M.cell_le i) (M.q1Interp v)) ≤
-      28 * ρ * Real.sqrt (J i) := by
-    let E := 7 * Real.sqrt ρ * Real.sqrt (J i)
-    have hE : 0 ≤ E := by dsimp only [E]; positivity
-    obtain ⟨e, he, hle⟩ := exists_poissonRectangle_interpolate_sub_const_gradNorm_le (M.cells i) v
-      (poissonRectangleCellMean (M.cells i) f) hE
-      (fun a => poissonRectangleAveragingData_nodal_patch_bound M R hf hzero ha G hG i a)
-    change gradNorm (poissonRectangleRestrictH1 M i (M.q1Interp v)) ≤
-      28 * ρ * Real.sqrt (J i)
-    rw [poissonRectangle_restrict_q1_gradNorm_eq_of_centered M i v _ e he]
-    have hq : Real.sqrt ((2 / 3) * (M.cells i).aspect) ≤ Real.sqrt ρ := by
-      apply Real.sqrt_le_sqrt
-      have h := (zero_le_one.trans (M.cells i).one_le_aspect)
-      have hle := ha i
-      linarith
-    have hb : 4 * Real.sqrt ((2 / 3) * (M.cells i).aspect) * E ≤ 4 * Real.sqrt ρ * E :=
-      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hq (by norm_num)) hE
-    refine hle.trans (hb.trans_eq ?_)
-    dsimp only [E]
-    rw [show 4 * Real.sqrt ρ * (7 * Real.sqrt ρ * Real.sqrt (J i)) =
-      28 * Real.sqrt ρ ^ 2 * Real.sqrt (J i) by ring, Real.sq_sqrt hρ]
-  change gradNorm (M.q1Interp v) ≤ _
-  have hbound : 0 ≤ 112 * ρ * gradNorm u :=
-    mul_nonneg (mul_nonneg (by norm_num) hρ) (gradNorm_nonneg _)
-  apply (sq_le_sq₀ (gradNorm_nonneg _) hbound).mp
-  rw [← poissonRectanglePartition_gradNorm_sq_sum M.toPoissonRectanglePartition (M.q1Interp v)]
-  calc
-    _ ≤ ∑ i, (28 * ρ) ^ 2 * J i := by
-      refine Finset.sum_le_sum fun i _ => ?_
-      simpa only [mul_pow, Real.sq_sqrt (hJ i)] using
-        (sq_le_sq₀ (gradNorm_nonneg _) (mul_nonneg (mul_nonneg (by norm_num) hρ)
-          (Real.sqrt_nonneg _))).mpr (hg i)
-    _ = (28 * ρ) ^ 2 * ∑ i, J i := by rw [Finset.mul_sum]
-    _ ≤ (28 * ρ) ^ 2 * (16 * ∑ i, G i ^ 2) :=
-      mul_le_mul_of_nonneg_left (poissonRectangle_vertexPatch_energy_sum_le M _ (fun _ => sq_nonneg _))
-        (sq_nonneg _)
-    _ = _ := by
-      change (28 * ρ) ^ 2 * (16 * ∑ i, gradNorm (restrictQ1H1 (M.cell_le i) u) ^ 2) = _
-      rw [poissonRectanglePartition_gradNorm_sq_sum M.toPoissonRectanglePartition u]
-      ring
+  exact poissonRectangle_q1Interp_gradNorm_le_of_nodal_patch_bound M u v
+    (fun i => poissonRectangleCellMean (M.cells i) f) hρ ha
+      (fun i a => poissonRectangleAveragingData_nodal_patch_bound M R hf hzero ha G hG i a)
 
 end
 end ElmanSilvesterWathen.Chapter01

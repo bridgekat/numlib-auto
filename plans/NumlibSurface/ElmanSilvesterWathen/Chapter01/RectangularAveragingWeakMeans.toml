@@ -35,3 +35,7 @@ source = "elman2014finite, Lemma 1.26, local nodal averaging"
 [[node]]
 id = "poissonRectangleAveragingInterpolant_fullDirichlet_spec"
 source = "elman2014finite, Lemma 1.26, conforming local averaging"
+
+[[node]]
+id = "poissonRectangleAveragingInterpolant_gradNorm_le_weak_of_sideChains"
+source = 'elman2014finite, Lemma 1.26 and Problem 6.8, gradient stability for mixed-trace H¹ data'

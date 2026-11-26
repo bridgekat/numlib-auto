@@ -24,3 +24,7 @@ source = "elman2014finite, Theorem 3.11, stability of the averaging interpolant"
 [[node]]
 id = 'poissonRectangle_restrict_q1_gradNorm_eq_of_centered'
 source = 'elman2014finite, Lemma 1.26, subtracting the cell mean in the local interpolant estimate'
+
+[[node]]
+id = "poissonRectangle_q1Interp_gradNorm_le_of_nodal_patch_bound"
+source = 'elman2014finite, Lemma 1.26 and Problem 6.8, physical averaging gradient stability'

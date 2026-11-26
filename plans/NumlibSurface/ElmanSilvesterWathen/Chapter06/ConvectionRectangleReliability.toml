@@ -1,0 +1,49 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "convectionDiffusionRectangle_residualDual_eq"
+source = 'elman2014finite, (6.61)–(6.62), fitted rectangular residual dual'
+
+[[node]]
+id = "convectionDiffusionRectangle_normalized_oscillation"
+source = 'elman2014finite, (6.65), physical volume oscillation after division by diffusivity'
+
+[[node]]
+id = "convectionRectangleReliabilitySq"
+source = 'elman2014finite, corrected (6.65), solved correction with volume and arclength oscillation'
+
+[[node]]
+id = "convectionDiffusionRectangleCellWind"
+source = 'elman2014finite, (6.38)–(6.44), actual physical cell wind'
+
+[[node]]
+id = "streamlineDiffusionParameter_mul_cellWind_norm_le"
+source = 'elman2014finite, (6.44), representative versus actual cell wind'
+
+[[node]]
+id = "convectionRectangle_streamlineDefect_abs_le"
+source = 'elman2014finite, Problem 6.8, control of the coarse streamline test defect'
+
+[[node]]
+id = "theorem_6_9_rectangular_streamline"
+source = 'elman2014finite, corrected Theorem 6.9 and Problem 6.8, fitted rectangular streamline residual'
+
+[[node]]
+id = "theorem_6_9_rectangular_galerkin"
+source = 'elman2014finite, corrected Theorem 6.9 and Problem 6.8, fitted conforming rectangular Galerkin'
+
+[[node]]
+id = "poissonRectangle_streamlineLength_bounds"
+source = 'elman2014finite, footnote to (6.44), physical longest chord bound'
+
+[[node]]
+id = "convectionRectangleStreamlineLoad"
+source = 'elman2014finite, (6.35)–(6.41), fitted mixed Neumann and Petrov load'
+
+[[node]]
+id = "convectionRectangle_streamline_eq_residual"
+source = 'elman2014finite, (6.41) and (6.61), assembled bilinear rectangle residual'
+
+[[node]]
+id = "theorem_6_9_rectangularQ1"
+source = 'elman2014finite, corrected Theorem 6.9 and Problem 6.8, fitted Q₁ with the actual (6.44) weight'
