@@ -525,6 +525,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.EnclosedPCDPressureBound
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedEnclosedPCDPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.SmallWindPCDAnnulus
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.BoundedWindPCDAnnulus
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.MacroelementLeastSquaresCommutator
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.MacroelementLSCInvertibility
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.MixedPCD
@@ -825,7 +826,7 @@ GMRES bound for exact invertible block preconditioning.
 | §9.2 Enclosed PCD | `Chapter09.FittedEnclosedPCDPressure` | Fitted auxiliary pressure matrices, gauge and mass transport bounds |
 | §9.2.2 Pressure gradient | `Chapter09.PressureGradient` | Physical boundary correction |
 | §9.3 Solvers and performance | `Chapter09.Section03` | Pressure gauge, GMRES, and SIMPLE |
-| §9.3.4 | `Chapter09.SmallWindPCDAnnulus` | Small-pressure-wind PCD annulus |
+| §9.3.4 | `Chapter09.BoundedWindPCDAnnulus` | Enclosed PCD annulus for bounded pressure wind |
 | §9.4 Nonlinear iteration | `Chapter09.Section04`, `Chapter09.AugmentedGradDiv` | Inexact Newton, relaxation, and grad–div augmentation |
 | §10.1 Reference problems | `Chapter10.Section01` | Unsteady models, ramps, circulation, and weak transfer |
 | §10.2 Temporal discretization | `Chapter10.Section02`, `Chapter10.TimeAccuracy`, `Chapter10.ThetaAccuracy` | Split stages, energy, and temporal accuracy |
@@ -1040,9 +1041,10 @@ GMRES bound for exact invertible block preconditioning.
   is attained exactly when the lower block acts nontrivially on the initial residual.
 * **Problem 9.1** (reading). Each pressure mode gives two distinct roots. The additional
   eigenvalues are counted with multiplicity across modes.
-* **Theorem 9.9** (reading). The enclosed PCD annulus uses an explicit smallness
-  condition on the pressure wind and velocity continuity in the stiffness metric.
-  See `ElmanSilvesterWathen.Chapter09.fittedRectanglePCD_smallWind_spectrum_annulus`.
+* **Theorem 9.9** (reading). The enclosed annulus uses matched conforming pressure
+  operators, a bounded conservative tangential wind, and velocity continuity
+  and accretivity in the stiffness metric. The fitted result uses the physical
+  mean-zero pressure coordinates. See `Chapter09.BoundedWindPCDAnnulus`.
 * **Equation (9.73)** (correction). Residual-power forcing with exponent $\alpha>0$
   guarantees local order $\min(2,1+\alpha)$.
 * **Equation (9.75)** (correction). The nonlinear residual evaluates the Picard
@@ -1110,8 +1112,8 @@ GMRES bound for exact invertible block preconditioning.
   the fitted enclosures, and reliability on general mixed-boundary and nonrectangular meshes
   remain pending.
 * **Chapter 9.** Mesh boundary conditions for the pressure models, the remaining pressure stabilizers,
-  the remaining assembled gauge hypotheses, PCD spectral bounds beyond the enclosed small-wind
-  case, augmented velocity multigrid estimates, and iterative experiments are pending.
+  the remaining assembled gauge hypotheses, PCD spectral bounds beyond the matched
+  enclosed case, augmented velocity multigrid estimates, and iterative experiments are pending.
 * **Chapter 10.** Obstacle-domain traces and Sobolev regularity for the reference domains,
   existence, open-boundary Sobolev kinetic fluxes, and global temporal and spatial
   approximation analysis remain pending.

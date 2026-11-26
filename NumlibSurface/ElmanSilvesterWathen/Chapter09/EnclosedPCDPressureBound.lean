@@ -9,8 +9,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 # Mass norm of the enclosed pressure transport in PCD
 
 On a conforming pressure space with a volume Poincaré inequality, the
-Neumann inverse followed by the weak pressure transport of §9.2 of
-[elman2014finite] is bounded in the physical pressure mass norm.
+Neumann stiffness inverse applied to the weak pressure operator of
+§9.2 of [elman2014finite] is bounded in the physical pressure mass norm. The inverse transport
+bound at positive viscosity uses accretivity of the pressure solve and
+the conservative convection estimate in the mixed mass and stiffness norms.
 -/
 
 namespace ElmanSilvesterWathen.Chapter09
@@ -55,6 +57,50 @@ private theorem energy_pair_le {A : Matrix m m ℝ} (hA : A.PosDef) (x y : m →
 set_option maxSynthPendingDepth 6 in
 set_option maxRecDepth 800 in
 set_option maxHeartbeats 1500000 in
+-- The two norms are those of different physical Gram matrices.
+/-- The conservative pressure convection pairs the pressure mass norm of the
+trial coefficients with the stiffness norm of the test coefficients. -/
+theorem enclosedPCD_pressure_convection_mixedBound
+    {d : ℕ} (Ω : Opens (FlowSpace d)) {P : Submodule ℝ (SobolevEuclidean d 1 2 Ω)}
+    {B : BoundaryData Ω} (T : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity d 2 Ω)
+    (W : EnclosedPCDWind B) (φ : Module.Basis m ℝ P) (ν : ℝ) (x y : m → ℝ) :
+    let ψ := fun i => (φ i : SobolevEuclidean d 1 2 Ω)
+    let Q := pcdPressureMass Ω φ
+    let A := pressureLaplacianMatrix Ω ψ
+    let F := pressureConvectionDiffusionMatrix Ω ν W.toLp ψ
+    |x ⬝ᵥ ((F - ν • A) *ᵥ y)| ≤ ‖W.toLp‖ * enorm A x * enorm Q y := by
+  intro ψ Q A F
+  have hQ : enorm Q y = ‖poissonVolumeValue (∑ i, y i • ψ i)‖ := by
+    rw [show Q = poissonMassMatrix φ from pcdPressureMass_eq_poissonMassMatrix Ω φ,
+      poissonMassMatrix_quadratic, Real.sqrt_sq (norm_nonneg _)]
+  have hA : enorm A x = gradNorm (∑ i, x i • ψ i) := by
+    rw [show A = poissonStiffness φ from rfl, poissonStiffness_quadratic,
+      Real.sqrt_sq (gradNorm_nonneg _)]
+  have hN : F - ν • A = (Chapter06.convectionForm Ω W.toLp).gramMatrix ψ := by
+    ext i j
+    change Chapter06.convectionDiffusionForm Ω ν W.toLp (ψ j) (ψ i) -
+      ν * Elliptic.dirichletForm Ω (ψ j) (ψ i) = Chapter06.convectionForm Ω W.toLp (ψ j) (ψ i)
+    rw [Chapter06.convectionDiffusionForm_apply]
+    ring
+  rw [hN, SesqForm.dotProduct_gramMatrix_mulVec_real,
+    enclosedPCD_convection_skew T hd W (∑ i, y i • ψ i) (∑ i, x i • ψ i), abs_neg, hA, hQ]
+  exact Chapter06.abs_convectionForm_le Ω W.toLp (∑ i, x i • ψ i) (∑ i, y i • ψ i)
+
+private theorem pressure_basis_massNorm_poincare
+    {d : ℕ} (Ω : Opens (FlowSpace d)) {P : Submodule ℝ (SobolevEuclidean d 1 2 Ω)}
+    (φ : Module.Basis m ℝ P) {C : ℝ}
+    (hP : ∀ p : P, ‖poissonVolumeValue (p : SobolevEuclidean d 1 2 Ω)‖ ≤
+      C * gradNorm (p : SobolevEuclidean d 1 2 Ω)) (x : m → ℝ) :
+    enorm (pcdPressureMass Ω φ) x ≤
+      C * enorm (pressureLaplacianMatrix Ω (fun i => (φ i : SobolevEuclidean d 1 2 Ω))) x := by
+  change enorm (pcdPressureMass Ω φ) x ≤ C * enorm (poissonStiffness φ) x
+  rw [pcdPressureMass_eq_poissonMassMatrix, poissonMassMatrix_quadratic, poissonStiffness_quadratic,
+    Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (gradNorm_nonneg _)]
+  simpa only [Submodule.coe_sum, Submodule.coe_smul] using hP (∑ i, x i • φ i)
+
+set_option maxSynthPendingDepth 6 in
+set_option maxRecDepth 800 in
+set_option maxHeartbeats 1500000 in
 -- The volume Gram form and the Sobolev weak derivative use the same pressure basis.
 /-- **Section 9.2.2** of [elman2014finite]. Let the pressure basis belong to a
 conforming subspace with $\|p\|_2\le C\|\nabla p\|_2$. For a conservative tangential
@@ -76,26 +122,6 @@ theorem enclosedPCD_pressure_advection_massBound [DecidableEq m]
   let N := F - ν • A
   have hQ := pcdPressureMass_posDef φ
   have hA : A.PosDef := poissonStiffness_posDef_of_poincare φ C hP
-  let u (b : m → ℝ) : P := ∑ i, b i • φ i
-  have hu (b : m → ℝ) : (u b : SobolevEuclidean d 1 2 Ω) = ∑ i, b i • ψ i := by simp [u, ψ]
-  have hQE (b : m → ℝ) : enorm Q b = ‖poissonVolumeValue (u b : SobolevEuclidean d 1 2 Ω)‖ := by
-    rw [show Q = poissonMassMatrix φ from pcdPressureMass_eq_poissonMassMatrix Ω φ,
-      poissonMassMatrix_quadratic, ← hu, Real.sqrt_sq (norm_nonneg _)]
-  have hAE (b : m → ℝ) : enorm A b = gradNorm (u b : SobolevEuclidean d 1 2 Ω) := by
-    rw [show A = poissonStiffness φ from rfl, poissonStiffness_quadratic,
-      ← hu, Real.sqrt_sq (gradNorm_nonneg _)]
-  have hN : N = (Chapter06.convectionForm Ω W.toLp).gramMatrix ψ := by
-    ext i j
-    change Chapter06.convectionDiffusionForm Ω ν W.toLp (ψ j) (ψ i) -
-      ν * Elliptic.dirichletForm Ω (ψ j) (ψ i) = Chapter06.convectionForm Ω W.toLp (ψ j) (ψ i)
-    rw [Chapter06.convectionDiffusionForm_apply]
-    ring
-  have hconv (a b : m → ℝ) :
-      |a ⬝ᵥ (N *ᵥ b)| ≤ ‖W.toLp‖ * enorm A a * enorm Q b := by
-    rw [hN, SesqForm.dotProduct_gramMatrix_mulVec_real, ← hu, ← hu,
-      enclosedPCD_convection_skew T hd W (u b) (u a), abs_neg,
-      hAE, hQE]
-    exact Chapter06.abs_convectionForm_le Ω W.toLp (u a) (u b)
   let y := A⁻¹ *ᵥ (N *ᵥ x)
   let z := A⁻¹ *ᵥ (Q *ᵥ y)
   have hy : A *ᵥ y = N *ᵥ x := mulVec_nonsing_inv_mulVec hA.isUnit _
@@ -110,7 +136,7 @@ theorem enclosedPCD_pressure_advection_massBound [DecidableEq m]
       _ ≤ |z ⬝ᵥ (Q *ᵥ y)| := le_abs_self _
       _ ≤ enorm Q z * enorm Q y := energy_pair_le hQ _ _
       _ ≤ (C * enorm A z) * enorm Q y :=
-        mul_le_mul_of_nonneg_right (by rw [hQE, hAE]; exact hP (u z)) (Real.sqrt_nonneg _)
+        mul_le_mul_of_nonneg_right (pressure_basis_massNorm_poincare Ω φ hP z) (Real.sqrt_nonneg _)
       _ = _ := by ring
   change enorm Q y ≤ _
   rcases (Real.sqrt_nonneg (eform Q y)).eq_or_lt with h0 | hpos
@@ -123,7 +149,8 @@ theorem enclosedPCD_pressure_advection_massBound [DecidableEq m]
     enorm Q y * enorm Q y = z ⬝ᵥ (N *ᵥ x) := by
       rw [← pow_two, energy_sq hQ, ← hz, hAcomm, hy]
     _ ≤ |z ⬝ᵥ (N *ᵥ x)| := le_abs_self _
-    _ ≤ ‖W.toLp‖ * enorm A z * enorm Q x := hconv z x
+    _ ≤ ‖W.toLp‖ * enorm A z * enorm Q x :=
+      enclosedPCD_pressure_convection_mixedBound Ω T hd W φ ν z x
     _ ≤ ‖W.toLp‖ * (C * enorm Q y) * enorm Q x :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hZ (norm_nonneg _))
         (Real.sqrt_nonneg _)
@@ -186,6 +213,118 @@ theorem enclosedPCD_pressure_transport_massBounds [DecidableEq m]
     exact (norm_add_le _ _).trans (by
       rw [norm_smul, Real.norm_of_nonneg hν]
       linarith only [hb])
+
+private theorem energyNorm_sub_le {Q : Matrix m m ℝ} (hQ : Q.PosDef) (x y : m → ℝ) :
+    enorm Q (x - y) ≤ enorm Q x + enorm Q y := by
+  apply (sq_le_sq₀ (Real.sqrt_nonneg _) (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))).mp
+  rw [energy_sq hQ, mulVec_sub, sub_dotProduct, dotProduct_sub, dotProduct_sub, add_sq]
+  have hxy := (neg_le_abs (x ⬝ᵥ (Q *ᵥ y))).trans (energy_pair_le hQ x y)
+  have hyx := (neg_le_abs (y ⬝ᵥ (Q *ᵥ x))).trans (energy_pair_le hQ y x)
+  nlinarith only [energy_sq hQ x, energy_sq hQ y, hxy, hyx]
+
+private theorem energyNorm_smul_of_nonneg (Q : Matrix m m ℝ) {a : ℝ} (ha : 0 ≤ a)
+    (x : m → ℝ) : enorm Q (a • x) = a * enorm Q x := by
+  rw [mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul,
+    ← mul_assoc, ← pow_two, Real.sqrt_mul (sq_nonneg a), Real.sqrt_sq ha]
+
+set_option maxSynthPendingDepth 6 in
+set_option maxRecDepth 850 in
+set_option maxHeartbeats 1700000 in
+-- The two Galerkin matrices share one conforming Sobolev pressure basis.
+/-- For positive viscosity, conservative enclosed convection gives an invertible
+pressure convection–diffusion matrix on a conforming pressure space with a
+physical Poincaré inequality. The inverse of $A_p^{-1}F_p$ has mass norm
+bounded by $(1+C_p\|w\|_\infty/ν)/ν$. -/
+theorem enclosedPCD_pressure_transport_inverse_massBound [DecidableEq m]
+    {d : ℕ} (Ω : Opens (FlowSpace d)) {P : Submodule ℝ (SobolevEuclidean d 1 2 Ω)}
+    {B : BoundaryData Ω} (T : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity d 2 Ω)
+    (W : EnclosedPCDWind B) (φ : Module.Basis m ℝ P) {ν C : ℝ} (hν : 0 < ν) (hC : 0 ≤ C)
+    (hP : ∀ p : P, ‖poissonVolumeValue (p : SobolevEuclidean d 1 2 Ω)‖ ≤
+      C * gradNorm (p : SobolevEuclidean d 1 2 Ω)) :
+    let ψ := fun i => (φ i : SobolevEuclidean d 1 2 Ω)
+    let Q := pcdPressureMass Ω φ
+    let A := pressureLaplacianMatrix Ω ψ
+    let F := pressureConvectionDiffusionMatrix Ω ν W.toLp ψ
+    A.PosDef ∧ IsUnit F ∧ ∀ y, enorm Q ((A⁻¹ * F)⁻¹ *ᵥ y) ≤
+      ((1 + C * ‖W.toLp‖ / ν) / ν) * enorm Q y := by
+  intro ψ Q A F
+  have hQ : Q.PosDef := pcdPressureMass_posDef φ
+  have hA : A.PosDef := poissonStiffness_posDef_of_poincare φ C hP
+  have hFenergy (v : m → ℝ) : eform F v = ν * eform A v :=
+    enclosedPCD_oseen_energy T hd W ν ψ v
+  have hF : IsUnit F := by
+    rw [isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
+    intro hdet
+    obtain ⟨v, hv, hvz⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdet
+    have hpos : 0 < eform A v := by simpa only [star_trivial] using hA.dotProduct_mulVec_pos hv
+    have h := hFenergy v
+    rw [hvz, dotProduct_zero] at h
+    exact (mul_pos hν hpos).ne' h.symm
+  refine ⟨hA, hF, fun y => ?_⟩
+  rw [Matrix.mul_inv_rev, Matrix.nonsing_inv_nonsing_inv _ ((isUnit_iff_isUnit_det A).mp hA.isUnit),
+    ← mulVec_mulVec]
+  let N := F - ν • A
+  let z := F⁻¹ *ᵥ (N *ᵥ y)
+  let x := F⁻¹ *ᵥ (A *ᵥ y)
+  have hz : F *ᵥ z = N *ᵥ y := mulVec_nonsing_inv_mulVec hF _
+  have hsolve : ν • x = y - z := by
+    dsimp only [x, z, N]
+    rw [sub_mulVec, smul_mulVec, mulVec_sub, mulVec_smul, nonsing_inv_mulVec_mulVec hF]
+    abel
+  have htest : enorm A z ≤ (‖W.toLp‖ / ν) * enorm Q y := by
+    rcases (Real.sqrt_nonneg (eform A z)).eq_or_lt with h0 | hpos
+    · rw [← h0]
+      exact mul_nonneg (div_nonneg (norm_nonneg _) hν.le) (Real.sqrt_nonneg _)
+    rw [div_mul_eq_mul_div, le_div_iff₀ hν]
+    apply le_of_mul_le_mul_right _ hpos
+    calc
+      (enorm A z * ν) * enorm A z = ν * enorm A z ^ 2 := by ring
+      _ = ν * eform A z := by rw [energy_sq hA z]
+      _ = z ⬝ᵥ (N *ᵥ y) := (hFenergy z).symm.trans (by rw [hz])
+      _ ≤ |z ⬝ᵥ (N *ᵥ y)| := le_abs_self _
+      _ ≤ ‖W.toLp‖ * enorm A z * enorm Q y :=
+        enclosedPCD_pressure_convection_mixedBound Ω T hd W φ ν z y
+      _ = (‖W.toLp‖ * enorm Q y) * enorm A z := by ring
+  have hmass : enorm Q z ≤ (C * ‖W.toLp‖ / ν) * enorm Q y := by
+    exact ((pressure_basis_massNorm_poincare Ω φ hP z).trans
+      (mul_le_mul_of_nonneg_left htest hC)).trans_eq (by ring)
+  change enorm Q x ≤ _
+  rw [div_mul_eq_mul_div, le_div_iff₀ hν]
+  calc
+    enorm Q x * ν = enorm Q (ν • x) := (mul_comm _ _).trans
+      (energyNorm_smul_of_nonneg Q hν.le x).symm
+    _ = enorm Q (y - z) := by rw [hsolve]
+    _ ≤ enorm Q y + enorm Q z := energyNorm_sub_le hQ y z
+    _ ≤ enorm Q y + (C * ‖W.toLp‖ / ν) * enorm Q y := add_le_add (le_refl _) hmass
+    _ = (1 + C * ‖W.toLp‖ / ν) * enorm Q y := by ring
+
+/-- The mass norm of $A_p^{-1}F_p$ is bounded below by
+$ν/(1+C_p\|w\|_\infty/ν)$ and above by $ν+C_p\|w\|_\infty$. -/
+theorem enclosedPCD_pressure_transport_boundedWind_massBounds [DecidableEq m]
+    {d : ℕ} (Ω : Opens (FlowSpace d)) {P : Submodule ℝ (SobolevEuclidean d 1 2 Ω)}
+    {B : BoundaryData Ω} (T : B.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity d 2 Ω)
+    (W : EnclosedPCDWind B) (φ : Module.Basis m ℝ P) {ν C : ℝ} (hν : 0 < ν) (hC : 0 ≤ C)
+    (hP : ∀ p : P, ‖poissonVolumeValue (p : SobolevEuclidean d 1 2 Ω)‖ ≤
+      C * gradNorm (p : SobolevEuclidean d 1 2 Ω)) :
+    let ψ := fun i => (φ i : SobolevEuclidean d 1 2 Ω)
+    let Q := pcdPressureMass Ω φ
+    let A := pressureLaplacianMatrix Ω ψ
+    let F := pressureConvectionDiffusionMatrix Ω ν W.toLp ψ
+    A.PosDef ∧ IsUnit F ∧ ∀ x,
+      (ν / (1 + C * ‖W.toLp‖ / ν)) * enorm Q x ≤ enorm Q (A⁻¹ *ᵥ (F *ᵥ x)) ∧
+        enorm Q (A⁻¹ *ᵥ (F *ᵥ x)) ≤ (ν + C * ‖W.toLp‖) * enorm Q x := by
+  intro ψ Q A F
+  obtain ⟨hA, hF, hInv⟩ :=
+    enclosedPCD_pressure_transport_inverse_massBound Ω T hd W φ hν hC hP
+  refine ⟨hA, hF, fun x => ⟨?_,
+    (enclosedPCD_pressure_transport_massBounds Ω T hd W φ hν.le hC hP x).2⟩⟩
+  have hden : 0 < 1 + C * ‖W.toLp‖ / ν := by positivity
+  have hTransport : IsUnit (A⁻¹ * F) := (isUnit_nonsing_inv_iff.mpr hA.isUnit).mul hF
+  have h := hInv ((A⁻¹ * F) *ᵥ x)
+  rw [nonsing_inv_mulVec_mulVec hTransport, div_mul_eq_mul_div, le_div_iff₀ hν] at h
+  rw [← mulVec_mulVec] at h
+  rw [div_mul_eq_mul_div, div_le_iff₀ hden, mul_comm ν]
+  exact h.trans_eq (mul_comm _ _)
 
 end
 
