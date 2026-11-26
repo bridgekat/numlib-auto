@@ -247,3 +247,19 @@ source = 'elman2014finite, §3.3.4, printed p. 153, physical facet height and ch
 [[node]]
 id = 'stokesTetrahedron_norm_sub_vertex_le'
 source = 'elman2014finite, §3.3.4, printed p. 153, physical facet height and chart scaling'
+
+[[node]]
+id = 'stokesTetrahedronBarycentric_hasFDerivAt'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronBarycentricDerivative_norm_le'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronBarycentricDerivative_vertex_sub'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronCell_volume_real'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'

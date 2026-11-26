@@ -1,0 +1,17 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'exists_stokesTetrahedronP1Averaging_local_bounds'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'exists_stokesTetrahedron_affineFacetTransfer_of_shape'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronInteriorFacetGraph_connected'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronP2StarPMinusOne_uniformInfSup_of_shape'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'

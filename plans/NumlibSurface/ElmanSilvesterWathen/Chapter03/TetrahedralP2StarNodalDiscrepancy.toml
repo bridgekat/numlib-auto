@@ -1,0 +1,29 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesTetrahedronChartScale_pos'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'StokesTetrahedronInteriorFace.chartScale_comparable'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'exists_stokesTetrahedron_volume_area_bounds'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedron_exterior_mean_sq_mul_area_le'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronP1AveragingData'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedron_cellComponent_energy_le_vertexPatch'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'exists_stokesTetrahedronP1Averaging_nodal_discrepancy'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'

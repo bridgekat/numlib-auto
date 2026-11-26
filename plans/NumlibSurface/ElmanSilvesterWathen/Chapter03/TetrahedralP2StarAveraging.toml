@@ -75,3 +75,7 @@ source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
 [[node]]
 id = 'stokesTetrahedronVertexPatchEnergy_sum_le_of_shape'
 source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'exists_stokesTetrahedron_centeredCellMass'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'

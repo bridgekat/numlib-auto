@@ -222,6 +222,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarCoarseTrans
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarMeshFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarFacetTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarAveraging
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarVertexStars
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarNodalDiscrepancy
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarUniformAveraging
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularJumpStabilization
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularBisectedEdgeFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedMacroelement
@@ -918,6 +921,9 @@ GMRES bound for exact invertible block preconditioning.
 | §3.3.4 | `Chapter03.TetrahedralP2StarMeshFlux` | Shared facet geometry and assembled signed Gauss–Green rows |
 | §3.3.4 | `Chapter03.TetrahedralP2StarFacetTrace` | Physical cell traces, chart scaling, and weak Gauss–Green |
 | §3.3.4 | `Chapter03.TetrahedralP2StarAveraging` | Affine cell-mean averaging and shape-uniform vertex-star overlap |
+| §3.3.4 | `Chapter03.TetrahedralP2StarVertexStars` | Whole-facet vertex stars and exterior facets of conforming tetrahedral meshes |
+| §3.3.4 | `Chapter03.TetrahedralP2StarNodalDiscrepancy` | Shape-uniform discrepancies of physical cell-mean nodal coefficients |
+| §3.3.4 | `Chapter03.TetrahedralP2StarUniformAveraging` | Uniform affine averaging, physical facet residuals and tetrahedral inf–sup |
 | §3.3 Rectangular assembly | `Chapter03.StokesTensorMappedAssembly` | Exact tensor Gauss assembly of the pressure mass and signed divergence |
 | §1.4.2 and §3.3 | `Chapter03.ParallelogramStokesAssembly` | Conforming mapped pressure mass and signed divergence assembly on parallelograms |
 | §1.4.2 and §3.3 | `Chapter03.BilinearStokesAssembly` | Exact conforming pressure mass and divergence assembly on strictly convex quadrilaterals |
@@ -1242,8 +1248,12 @@ GMRES bound for exact invertible block preconditioning.
   with center-moment volume oscillation.
   The physical tetrahedral facet traces give the signed weak Gauss–Green rows.
   The incident-cell averaging map takes values in the homogeneous conforming affine
-  space, and shape regularity bounds the vertex-star overlap. Its uniform norm and
-  local interpolation residual estimates for the full enriched pair remain open.
+  space, and shape regularity bounds the vertex-star overlap.
+  Finite conforming meshes of a Lipschitz domain have connected whole-facet vertex
+  stars and the exterior-facet anchors at essential vertices. Shape-regular chart
+  bounds give uniform volume, gradient and facet residual estimates for the actual
+  homogeneous averaging map. On a fixed bounded connected Lipschitz domain the
+  resulting physical enriched pair has a mesh-uniform inf–sup constant.
 * **Chapter 4.** Geometric stability and stabilization constants for further mixed
   families and practical multigrid remain pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,

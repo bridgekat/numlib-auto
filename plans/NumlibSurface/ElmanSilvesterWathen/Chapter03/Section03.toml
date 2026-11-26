@@ -186,8 +186,12 @@ the same facet measures and opposite outward normals. The signed Gauss–Green r
 are assembled on the actual interior facets and pass to the homogeneous Sobolev
 space with the constructed chart-scaled physical facet traces. A physical
 boundary-preserving affine map uses means on chosen incident cells and the
-vertex-star energy has shape-uniform overlap. The uniform operator norm and
-local residual bounds for this map remain open. The tetrahedral P₂–P₁ stability theorem also remains open.
+vertex-star energy has shape-uniform overlap.
+Finite conforming meshes of a Lipschitz domain have connected whole-facet vertex
+stars and the exterior-facet anchors at essential vertices. Shape-regular chart
+bounds give uniform volume, gradient and facet residual estimates for the actual
+homogeneous averaging map. On a fixed bounded connected Lipschitz domain the
+resulting physical enriched pair has a mesh-uniform inf–sup constant. The tetrahedral P₂–P₁ stability theorem also remains open.
 The normalized internal-face jump penalty on eight congruent bricks vanishes exactly on constants.
 The unstabilized cubical Q₁–P₀ interior-node transpose has pressure nullity 3k−1 for k≥2 cells per
 direction. A one-by-two-by-two unit-brick Taylor–Hood plate has only the constant pressure mode.
@@ -207,6 +211,13 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "stokesTetrahedronCellFluxBalance_physical",
         "stokesTetrahedronP1VelocityAveragingL_nodal",
         "stokesTetrahedronVertexPatchEnergy_sum_le_of_shape",
+        "stokesTetrahedronConnectedVertexStars_of_isLipschitzDomain",
+        "stokesTetrahedron_exists_exteriorFacet_at_vertex",
+        "exists_stokesTetrahedronP1Averaging_nodal_discrepancy",
+        "exists_stokesTetrahedronP1Averaging_local_bounds",
+        "exists_stokesTetrahedron_affineFacetTransfer_of_shape",
+        "stokesTetrahedronInteriorFacetGraph_connected",
+        "stokesTetrahedronP2StarPMinusOne_uniformInfSup_of_shape",
         "stokesBrickMacroelementJump_self_eq_zero_iff", "stokesCubicalPressureOperator_finrank_ker",
         "stokesBrickTaylorHoodPlateAssembled_kernel", "problem_3_9_single_face_append_counterexample"]
 

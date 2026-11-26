@@ -181,6 +181,7 @@ def stokesTetrahedronFacetConstant (i : I) (r : Fin 4) (c : ℝ) :
 
 private theorem exists_centered_cell (i : I) (u : H (K(i))) :
     ∃ w : H (K(i)),
+      (fn w =ᵐ[volumeMeasure(i)] fun x => fn u x - stokesTetrahedronCellMeanL M i u) ∧
       (∫ x in (K(i) : Set V), fn w x) = 0 ∧
       gradNorm w = gradNorm u ∧
       ∀ r : Fin 4, stokesTetrahedronCellTraceL M i r w =
@@ -200,10 +201,10 @@ private theorem exists_centered_cell (i : I) (u : H (K(i))) :
     (contDiff_const : ContDiff ℝ 1 fun _ : V => c).memSobolev_of_isBounded hb 2
   obtain ⟨z, hz⟩ := (hm.memSobolevMultiIndex
     (b := (basisFun (Fin 3) ℝ).toBasis)).exists_sobolevMultiIndex
-  refine ⟨u - z, ?_, ?_, ?_⟩
-  · have hu : fn (u - z) =ᵐ[volumeMeasure(i)] fun x => fn u x - c :=
-      (fn_sub u z).trans ((EventuallyEq.refl _ _).sub hz)
-    have hi : Integrable (fn u) (volumeMeasure(i)) :=
+  have hu : fn (u - z) =ᵐ[volumeMeasure(i)] fun x => fn u x - c :=
+    (fn_sub u z).trans ((EventuallyEq.refl _ _).sub hz)
+  refine ⟨u - z, hu, ?_, ?_, ?_⟩
+  · have hi : Integrable (fn u) (volumeMeasure(i)) :=
       (Lp.memLp (weakDeriv u 0)).integrable (by norm_num)
     rw [integral_congr_ae hu, integral_sub hi (integrable_const _), integral_const, smul_eq_mul]
     rw [Measure.real, Measure.restrict_apply MeasurableSet.univ, Set.univ_inter, ← Measure.real]
@@ -244,7 +245,7 @@ theorem exists_stokesTetrahedron_centeredFacetTrace :
   obtain ⟨C, hC, hP⟩ := exists_stokesTetrahedron_cell_meanZero_poincare
   refine ⟨3 * (5 * C ^ 2 + 2), by positivity, ?_⟩
   intro D J N i r u
-  obtain ⟨w, hmean, hgrad, htrace⟩ := exists_centered_cell N i u
+  obtain ⟨w, _, hmean, hgrad, htrace⟩ := exists_centered_cell N i u
   rw [← htrace r]
   let a := stokesTetrahedronChartScale N i
   let b := ‖(N.linear i).symm.toContinuousLinearMap‖
@@ -265,6 +266,23 @@ theorem exists_stokesTetrahedron_centeredFacetTrace :
       change 3 * b * (5 * (C * a * gradNorm u) ^ 2 + 2 * a ^ 2 * gradNorm u ^ 2) =
         3 * (5 * C ^ 2 + 2) * (a * b) * a * gradNorm u ^ 2
       ring
+
+/-- The volume fluctuation about the actual cell mean satisfies the
+reference Poincaré bound at the physical chart size. -/
+theorem exists_stokesTetrahedron_centeredCellMass :
+    ∃ C : ℝ, 0 < C ∧ ∀ {D : Opens V} {J : Type*} (N : PoissonTetrahedralMesh D J)
+      (i : J) (u : H (N.partition.cell i)),
+      (∫ x in (N.partition.cell i : Set V), (fn u x - stokesTetrahedronCellMeanL N i u) ^ 2) ≤
+        C * stokesTetrahedronChartScale N i ^ 2 * gradNorm u ^ 2 := by
+  obtain ⟨C, hC, hP⟩ := exists_stokesTetrahedron_cell_meanZero_poincare
+  refine ⟨C ^ 2, by positivity, ?_⟩
+  intro D J N i u
+  obtain ⟨w, hw, hz, hg, _⟩ := exists_centered_cell N i u
+  have hi := SobolevEuclidean.integral_abs_rpow_eq_norm_fnL p₂ w hw
+  simp only [ENNReal.toReal_ofNat, Real.rpow_two, sq_abs] at hi
+  rw [hi, ← hg]
+  have hp := pow_le_pow_left₀ (norm_nonneg _) (hP N i w hz) 2
+  simpa only [mul_pow] using hp
 
 private theorem facet_norm_sq {μ : Measure V} (f : Lp ℝ 2 μ) :
     ‖f‖ ^ 2 = ∫ x, ‖f x‖ ^ 2 ∂μ := by

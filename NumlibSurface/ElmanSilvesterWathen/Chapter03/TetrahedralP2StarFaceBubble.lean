@@ -332,6 +332,18 @@ private theorem referenceBarycentricDerivative_norm_le (r : Fin 4) :
   · change ‖p k‖ ≤ 3
     exact (hp k).trans (by norm_num)
 
+/-- The physical barycentric coordinate has its constant chart derivative. -/
+theorem stokesTetrahedronBarycentric_hasFDerivAt (i : I) (r : Fin 4) (x : V) :
+    HasFDerivAt (λₚ(i, r)) (Dλ(i, r)) x :=
+  physicalBarycentric_hasFDerivAt M i r x
+
+/-- The physical barycentric derivative is bounded by the inverse chart norm
+times the reference dimension. -/
+theorem stokesTetrahedronBarycentricDerivative_norm_le (i : I) (r : Fin 4) :
+    ‖Dλ(i, r)‖ ≤ 3 * ‖(M.linear i).symm.toContinuousLinearMap‖ :=
+  (ContinuousLinearMap.opNorm_comp_le _ _).trans
+    (mul_le_mul_of_nonneg_right (referenceBarycentricDerivative_norm_le r) (norm_nonneg _))
+
 /-- The physical cubic gradient on a cell is bounded by a fixed constant
 times the inverse affine chart norm. -/
 theorem stokesTetrahedronLocalFaceBubble_fderiv_norm_le (i : I) (r : Fin 4) {x : V}
@@ -547,6 +559,13 @@ private theorem physicalBarycentric_vertex (i : I) (j k : Fin 4) :
   rw [stokesTetrahedronPhysicalBarycentric, poissonTetrahedronVertex, add_sub_cancel_right,
     ContinuousLinearEquiv.symm_apply_apply]
   exact eval_bary_p1Node j k
+
+/-- The barycentric derivative on a chord of two vertices is their nodal
+coordinate difference. -/
+theorem stokesTetrahedronBarycentricDerivative_vertex_sub (i : I) (r s t : Fin 4) :
+    Dλ(i, r) (vertex(i, s) - vertex(i, t)) =
+      (if r = s then 1 else 0) - (if r = t then 1 else 0) := by
+  rw [← physicalBarycentric_sub, physicalBarycentric_vertex, physicalBarycentric_vertex]
 
 private theorem physicalBarycentric_faceChart (i : I) (r j : Fin 4) (t : W) :
     λₚ(i, j) (faceChart M i r t) =
@@ -1634,6 +1653,11 @@ private theorem cellVolume_real (i : I) :
   have he := integral_cell_pullback M i (fun _ => 1)
   rw [hvol, setIntegral_const, smul_eq_mul, mul_one] at he
   exact he.trans (by ring)
+
+/-- The physical tetrahedron has volume one sixth of its absolute chart determinant. -/
+theorem stokesTetrahedronCell_volume_real (i : I) :
+    volume.real (K i) = |LinearMap.det (M.linear i : V →ₗ[ℝ] V)| / 6 :=
+  cellVolume_real M i
 
 private theorem one_le_barycentricDerivative_mul_chartNorm (i : I) (r : Fin 4) :
     1 ≤ ‖Dλ(i, r)‖ * ‖(M.linear i).toContinuousLinearMap‖ := by
