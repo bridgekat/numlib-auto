@@ -114,37 +114,57 @@ private theorem squarePerturbation_complement_l2 (m l : ℕ) {C : ℝ} (hC : 0 �
         mul_le_mul_of_nonneg_left (hD e) (energyNorm_nonneg _ _)
       _ = _ := by ring))
 
-/-- A coarse projection on the actual Galerkin convection–diffusion
-matrix differs from the diffusion projection by at most
-$C |s|h/epsilon$ in gradient energy. The factor $h$ comes from the
-Poisson inverse approximation and the physical convection load. -/
-theorem squarePerturbation_restriction_difference (m l : ℕ) {C ε : ℝ} (hC : 0 ≤ C)
+/-- A real skew perturbation leaves the diffusion quadratic form intact,
+so every assembled level has an exact inverse at positive diffusivity. -/
+theorem squareSkewPerturbation_isUnit (m l : ℕ) {ε : ℝ} (hε : 0 < ε)
+    (K : Matrix N[m,l] N[m,l] ℝ) (hK : Kᵀ = -K) :
+    IsUnit (ε • A[m,l] + K) := by
+  have hA := squarePerturbation_stiffness_posDef m l
+  have hs : A[m,l]ᵀ = A[m,l] := by
+    simpa only [Matrix.IsHermitian, conjTranspose_eq_transpose_of_trivial] using hA.isHermitian
+  apply Matrix.isUnit_of_posDef_add_transpose
+  rw [transpose_add, transpose_smul, hs, hK]
+  have he : (ε • A[m,l] + K) + (ε • A[m,l] + -K) = (2 * ε) • A[m,l] := by
+    calc
+      _ = ε • A[m,l] + ε • A[m,l] := by abel
+      _ = (2 * ε) • A[m,l] := by rw [← add_smul]; congr 1; ring
+  rw [he]
+  exact hA.smul (by positivity)
+
+/-- The coarse Petrov--Galerkin projection changes by at most `C w h / ε`.
+The Poisson inverse approximation bounds the coefficient norm of the orthogonal
+complement. Skew symmetry places the convection derivative on the coarse test. -/
+theorem squareSkewPerturbation_restriction_difference (m l : ℕ) {C ε w : ℝ} (hC : 0 ≤ C)
     (ha : poissonApproximationProperty (fun j => A[m,j + 1])
       (poissonSquareLevelProlong m) (fun _ => 1) C)
-    (hε : 0 < ε) (speed : ℝ) :
+    (hε : 0 < ε) (hw : 0 ≤ w) (wind : ∀ j, Matrix N[m,j] N[m,j] ℝ)
+    (hskew : ∀ j, (wind j)ᵀ = -wind j)
+    (hwind : ∀ x : X[m,l + 1], ‖L (wind (l + 1)) x‖ ≤
+      (w * poissonSquareLevelWidth m (l + 1) 1) * energyNorm (L A[m,l + 1]) x)
+    (hgal : let P := poissonSquareLevelProlong m l
+      ε • A[m,l] + wind l = Pᵀ * (ε • A[m,l + 1] + wind (l + 1)) * P) :
     let P := poissonSquareLevelProlong m l
-    let F j := squareStreamlineLevelMatrix m j ε speed 0
+    let F j := ε • A[m,j] + wind j
     let r₀ := (L A[m,l]⁻¹).comp ((L Pᵀ).comp (L A[m,l + 1]))
     let r₁ := (L (F l)⁻¹).comp ((L Pᵀ).comp (L (F (l + 1))))
     EnergyOperatorBound (L A[m,l + 1]) (L A[m,l]) (r₁ - r₀)
-      (C * |speed| * poissonSquareLevelWidth m (l + 1) 1 / ε) := by
+      (C * w * poissonSquareLevelWidth m (l + 1) 1 / ε) := by
   intro P F r₀ r₁ x
   let A := A[m,l + 1]
   let Ac := A[m,l]
-  let K := squarePerturbationWindMatrix m (l + 1) speed
-  let Kc := squarePerturbationWindMatrix m l speed
+  let K := wind (l + 1)
+  let Kc := wind l
   let z := r₁ x - r₀ x
   let e := x - L P (r₀ x)
   let h := poissonSquareLevelWidth m (l + 1) 1
   have hAp := squarePerturbation_stiffness_posDef m l
   have hAc := hAp.isSymmetricCoercive_toEuclideanLin
-  have hFunit : IsUnit (F l) := squareStreamlineLevelMatrix_isUnit m l hε le_rfl speed
+  have hFunit : IsUnit (F l) := squareSkewPerturbation_isUnit m l hε (wind l) (hskew l)
   have hgalA : Ac = Pᵀ * A * P := poissonSquareLevel_galerkin m l
   have hgalF : F l = Pᵀ * F (l + 1) * P :=
-    squareStreamlineLevelMatrix_galerkin m l ε speed 0
-  have hFsplit : F (l + 1) = ε • A + K :=
-    squarePerturbation_matrix_split m (l + 1) ε speed
-  have hFsplitc : F l = ε • Ac + Kc := squarePerturbation_matrix_split m l ε speed
+    hgal
+  have hFsplit : F (l + 1) = ε • A + K := rfl
+  have hFsplitc : F l = ε • Ac + Kc := rfl
   have haR : L Ac (r₀ x) = L Pᵀ (L A x) :=
     toEuclideanLin_mul_nonsing_inv_apply hAp.isUnit _
   have hfR : L (F l) (r₁ x) = L Pᵀ (L (F (l + 1)) x) :=
@@ -165,12 +185,12 @@ theorem squarePerturbation_restriction_difference (m l : ℕ) {C ε : ℝ} (hC :
           hae, smul_zero, zero_add]
   have hksk (u v : X[m,l + 1]) : ⟪L K u, v⟫_ℝ = -⟪u, L K v⟫_ℝ := by
     have he := toEuclideanLin_transpose_inner_left K v u
-    rw [show Kᵀ = -K from squarePerturbationWindMatrix_transpose m (l + 1) speed,
+    rw [show Kᵀ = -K from hskew (l + 1),
       map_neg, LinearMap.neg_apply, inner_neg_left] at he
     linarith
   have hkc : ⟪L Kc z, z⟫_ℝ = 0 := by
     have hz := toEuclideanLin_transpose_inner_left Kc z z
-    rw [show Kcᵀ = -Kc from squarePerturbationWindMatrix_transpose m l speed,
+    rw [show Kcᵀ = -Kc from hskew l,
       map_neg, LinearMap.neg_apply, inner_neg_left] at hz
     rw [real_inner_comm (L Kc z) z] at hz
     linarith
@@ -183,27 +203,50 @@ theorem squarePerturbation_restriction_difference (m l : ℕ) {C ε : ℝ} (hC :
     exact h
   have he : ‖e‖ ≤ C * energyNorm (L A) x :=
     squarePerturbation_complement_l2 m l hC ha x
-  have hk : ‖L K (L P z)‖ ≤ (|speed| * h) * energyNorm (L A) (L P z) :=
-    squarePerturbationWindMatrix_l2_le m (l + 1) speed (L P z)
+  have hk : ‖L K (L P z)‖ ≤ (w * h) * energyNorm (L A) (L P z) :=
+    hwind (L P z)
   rw [squarePerturbation_prolong_energy m l z] at hk
   have hquad' : ε * energyNorm (L Ac) z ^ 2 ≤
-      (C * |speed| * h * energyNorm (L A) x) * energyNorm (L Ac) z := by
+      (C * w * h * energyNorm (L A) x) * energyNorm (L Ac) z := by
     rw [hquad, hksk]
     calc
       -⟪e, L K (L P z)⟫_ℝ ≤ |⟪e, L K (L P z)⟫_ℝ| := neg_le_abs _
       _ ≤ ‖e‖ * ‖L K (L P z)‖ := abs_real_inner_le_norm _ _
-      _ ≤ (C * energyNorm (L A) x) * ((|speed| * h) * energyNorm (L Ac) z) :=
+      _ ≤ (C * energyNorm (L A) x) * ((w * h) * energyNorm (L Ac) z) :=
         mul_le_mul he hk (norm_nonneg _) (mul_nonneg hC (energyNorm_nonneg _ _))
       _ = _ := by ring
   have hh : 0 ≤ h := (poissonSquareLevelWidth_pos m (l + 1)).le
-  change energyNorm (L Ac) z ≤ (C * |speed| * h / ε) * energyNorm (L A) x
+  change energyNorm (L Ac) z ≤ (C * w * h / ε) * energyNorm (L A) x
   apply nonneg_le_of_sq_le_mul (energyNorm_nonneg _ _)
-    (mul_nonneg (div_nonneg (mul_nonneg (mul_nonneg hC (abs_nonneg _)) hh) hε.le)
+    (mul_nonneg (div_nonneg (mul_nonneg (mul_nonneg hC hw) hh) hε.le)
       (energyNorm_nonneg _ _))
-  have heq : (C * |speed| * h / ε) * energyNorm (L A) x * energyNorm (L Ac) z =
-      ((C * |speed| * h * energyNorm (L A) x) * energyNorm (L Ac) z) / ε := by ring
+  have heq : (C * w * h / ε) * energyNorm (L A) x * energyNorm (L Ac) z =
+      ((C * w * h * energyNorm (L A) x) * energyNorm (L Ac) z) / ε := by ring
   rw [heq, le_div_iff₀ hε, mul_comm _ ε]
   exact hquad'
+
+/-- A coarse projection on the actual Galerkin convection–diffusion
+matrix differs from the diffusion projection by at most
+$C |s|h/epsilon$ in gradient energy. The factor $h$ comes from the
+Poisson inverse approximation and the physical convection load. -/
+theorem squarePerturbation_restriction_difference (m l : ℕ) {C ε : ℝ} (hC : 0 ≤ C)
+    (ha : poissonApproximationProperty (fun j => A[m,j + 1])
+      (poissonSquareLevelProlong m) (fun _ => 1) C)
+    (hε : 0 < ε) (speed : ℝ) :
+    let P := poissonSquareLevelProlong m l
+    let F j := squareStreamlineLevelMatrix m j ε speed 0
+    let r₀ := (L A[m,l]⁻¹).comp ((L Pᵀ).comp (L A[m,l + 1]))
+    let r₁ := (L (F l)⁻¹).comp ((L Pᵀ).comp (L (F (l + 1))))
+    EnergyOperatorBound (L A[m,l + 1]) (L A[m,l]) (r₁ - r₀)
+      (C * |speed| * poissonSquareLevelWidth m (l + 1) 1 / ε) := by
+  have h := squareSkewPerturbation_restriction_difference m l hC ha hε (abs_nonneg speed)
+    (fun j => squarePerturbationWindMatrix m j speed)
+    (fun j => squarePerturbationWindMatrix_transpose m j speed)
+    (squarePerturbationWindMatrix_l2_le m (l + 1) speed) (by
+      dsimp only
+      simp only [← squarePerturbation_matrix_split]
+      exact squareStreamlineLevelMatrix_galerkin m l ε speed 0)
+  simpa only [← squarePerturbation_matrix_split] using h
 
 end
 

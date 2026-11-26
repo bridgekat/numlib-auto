@@ -794,6 +794,7 @@ import Numlib.MeasureTheory.Integral.MeanValue
 import Numlib.MeasureTheory.Integral.SetIntegralCLM
 import Numlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Numlib.Multigrid.PerturbationCycle
+import Numlib.Multigrid.VariationalSmoothing
 import Numlib.Multigrid.Basic
 import Numlib.Multigrid.FullMultigrid
 import Numlib.Multigrid.ModelProblem

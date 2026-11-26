@@ -534,6 +534,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.FittedHorizontalStreamlineHi
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquarePerturbationEstimates
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquarePerturbationProjection
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquarePerturbationVCycle
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareSolenoidalVCycle
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StepOutletPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.BlasiusSlitTrace
@@ -866,10 +867,12 @@ Chapter 7 gives GMRES residual estimates, exact-arithmetic GMRES, BiCG and BiCGS
 recurrences, stationary splittings,
 and multidirectional residual sweeps. The rediscretized V-cycle and two-grid identity
 give a uniform contraction under common smoothing and approximation bounds.
-On fully Dirichlet dyadic square meshes with constant horizontal wind, one damped
+On fully Dirichlet dyadic square meshes with smooth solenoidal wind, one damped
 point Jacobi sweep on each side of the Galerkin correction gives a V-cycle
-rate uniform in depth when the coarsest width is sufficiently small
-relative to diffusivity divided by wind speed.
+rate uniform in depth. The coarsest-width condition uses diffusivity and
+the essential supremum of the wind. The variational loss estimate gives a
+`1 - 1 / (C J)` rate for one-postsweep cycles under discrete approximation
+and smoothing-loss hypotheses.
 On constructed dyadic square meshes with constant horizontal wind, physical forward
 line sweeps give two-grid and V-cycle contraction with a level-dependent sweep count
 on sufficiently fine levels. Given conforming fitted outflow refinements, the same
@@ -1032,7 +1035,7 @@ GMRES bound for exact invertible block preconditioning.
 | §7.3.4 Galerkin regularity | `Chapter07.GalerkinDirichletRegularity` | Continuous primal and adjoint Hessian bounds for smooth divergence-free wind on the fully Dirichlet unit square |
 | §7.3.4, natural outlet | `Chapter07.OutflowHessianRegularity` | Continuous primal and adjoint Hessian bounds on the half-square with constant horizontal wind, essential inlet and walls, and a natural right outlet |
 | §7.3.4, tangent variable wind | `Chapter07.OutflowVariableWind` | Half-square primal and adjoint Hessian bounds for arbitrary smooth solenoidal perturbations tangent to the outlet |
-| §7.3.4 Perturbation V-cycle | `Chapter07.SquarePerturbationVCycle` | Fully Dirichlet dyadic square, constant horizontal wind, explicit coarse-width condition, and a depth-uniform gradient-energy rate |
+| §7.3.4 Perturbation V-cycle | `Chapter07.SquarePerturbationVCycle`, `Chapter07.SquareSolenoidalVCycle` | Fully Dirichlet dyadic square, smooth solenoidal wind, and an explicit coarse-width condition for depth-uniform gradient-energy convergence |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
 | §8.2 Weak formulation | `Chapter08.Section02`, `Chapter08.StrongToWeak`, `Chapter08.ContinuousSmallData`, `Chapter08.PerturbationEnergy`, `Chapter08.OptimalConstants`, `Chapter08.StabilityEigenmodes` | Weak equations, optimal constants, and stability |
 | §8.2 Enclosed flow | `Chapter08.EnclosedNavierStokesLipschitz` | Weak existence and uniqueness |

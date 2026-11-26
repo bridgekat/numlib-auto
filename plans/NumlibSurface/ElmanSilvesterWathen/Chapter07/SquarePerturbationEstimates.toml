@@ -27,3 +27,15 @@ source = 'elman2014finite, §7.3.4, skew convection under zero trace'
 [[node]]
 id = "squarePerturbationWindMatrix_l2_le"
 source = 'elman2014finite, §7.3.4, weak convection and the assembled mass bound'
+
+[[node]]
+id = "squareVariationalWindMatrix"
+source = 'elman2014finite, §7.3.4, physical nodal convection Gram matrix'
+
+[[node]]
+id = "squareVariationalWindMatrix_l2_le"
+source = 'elman2014finite, §7.3.4, physical convection load and mass estimate'
+
+[[node]]
+id = "squarePerturbationWindMatrix_eq_variational"
+source = 'elman2014finite, §7.3.4, constant-wind stencil realization'

@@ -31,3 +31,23 @@ source = 'elman2014finite, §7.3.4, existence of an admissible coarsest square g
 [[node]]
 id = "convectionDiffusionPerturbation_vCycle_bound"
 source = 'elman2014finite, §7.3.4, constant horizontal wind and homogeneous Dirichlet square subcase'
+
+[[node]]
+id = "squareSkewPerturbationVCycle"
+source = 'elman2014finite, §7.3.4, square Galerkin residual V-cycle'
+
+[[node]]
+id = "squareSkewPerturbation_smoothing_difference"
+source = 'elman2014finite, §7.3.4, energy difference of Jacobi error maps'
+
+[[node]]
+id = "squareSkewPerturbation_vCycle_oneStep"
+source = 'elman2014finite, §7.3.4, finite-depth square gradient-energy factor'
+
+[[node]]
+id = "squareSkewPerturbationJacobi_eq_weightedDiagonal"
+source = 'elman2014finite, §7.3.4, exact damped point Jacobi for skew convection'
+
+[[node]]
+id = "squareSkewPerturbation_vCycle_bound"
+source = 'elman2014finite, §7.3.4, iterated gradient-energy contraction for square skew convection'

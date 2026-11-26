@@ -11,3 +11,11 @@ source = 'elman2014finite, §7.3.4, Poisson energy projection'
 [[node]]
 id = "squarePerturbation_restriction_difference"
 source = 'elman2014finite, §7.3.4, physical Galerkin perturbation from the Poisson approximation estimate'
+
+[[node]]
+id = "squareSkewPerturbation_isUnit"
+source = 'elman2014finite, §7.3.4, invertibility of skew-perturbed diffusion'
+
+[[node]]
+id = "squareSkewPerturbation_restriction_difference"
+source = 'elman2014finite, §7.3.4, Galerkin coarse projection bound'

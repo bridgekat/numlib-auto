@@ -175,16 +175,65 @@ theorem squarePerturbationWindMatrix_transpose (m l : ℕ) (speed : ℝ) :
   ext i j
   simp [Matrix.kroneckerMap_apply]
 
+/-- The actual convection form assembled on the square's free (Q_1) nodes. -/
+def squareVariationalWindMatrix (m l : ℕ)
+    (W : Lp (FlowSpace 2) ⊤ (volume.restrict (G : Set (FlowSpace 2)))) : Matrix N[m,l] N[m,l] ℝ :=
+  (convectionForm G W).gramMatrix (fun i => (poissonSquareLevelBasis m l i).val)
+
 set_option maxHeartbeats 1200000 in
--- Elaborate the bilinear form after transporting it to the physical square basis.
-/-- In the physical coefficient norm the convection load is at most
-$|s|h$ times the gradient energy of its trial function. -/
+-- Elaborate the weak convection pairing after transport to the square nodal basis.
+/-- The Euclidean norm of the convection load is bounded using the physical
+assembled mass matrix. No derivatives of the wind enter the bound. -/
+theorem squareVariationalWindMatrix_l2_le (m l : ℕ)
+    (W : Lp (FlowSpace 2) ⊤ (volume.restrict (G : Set (FlowSpace 2))))
+    (x : EuclideanSpace ℝ N[m,l]) :
+    ‖L (squareVariationalWindMatrix m l W) x‖ ≤
+      (‖W‖ * poissonSquareLevelWidth m l 1) * energyNorm (L A[m,l]) x := by
+  let h := poissonSquareLevelWidth m l 1
+  have hbil (y : EuclideanSpace ℝ N[m,l]) :
+      ⟪L (squareVariationalWindMatrix m l W) x, y⟫_ℝ =
+        convectionForm G W (squareCoefficientFunction m l x) (squareCoefficientFunction m l y) := by
+    rw [inner_square_coefficients, squareVariationalWindMatrix,
+      SesqForm.dotProduct_gramMatrix_mulVec_real]
+    rfl
+  let y := L (squareVariationalWindMatrix m l W) x
+  have he := abs_convectionForm_le G W (squareCoefficientFunction m l x)
+    (squareCoefficientFunction m l y)
+  rw [← hbil, real_inner_self_eq_norm_sq, abs_of_nonneg (sq_nonneg _),
+    squareCoefficientFunction_energy] at he
+  have hn := (he.trans (mul_le_mul
+    le_rfl
+    (squareCoefficientFunction_volume m l y) (norm_nonneg _)
+      (mul_nonneg (norm_nonneg W) (energyNorm_nonneg _ _))))
+  by_cases hy : ‖y‖ = 0
+  · rw [show L (squareVariationalWindMatrix m l W) x = y from rfl, hy]
+    exact mul_nonneg (mul_nonneg (norm_nonneg W) (poissonSquareLevelWidth_pos m l).le)
+      (energyNorm_nonneg _ _)
+  · apply le_of_mul_le_mul_right (_ : ‖y‖ * ‖y‖ ≤ _ * ‖y‖)
+      (lt_of_le_of_ne (norm_nonneg _) (Ne.symm hy))
+    calc
+      _ ≤ (‖W‖ * energyNorm (L A[m,l]) x) * (h * ‖y‖) := by
+        simpa only [pow_two, y] using hn
+      _ = _ := by ring
+
+
+/-- The constant horizontal stencil is the variational assembly for the
+corresponding constant wind. -/
+theorem squarePerturbationWindMatrix_eq_variational (m l : ℕ) (speed : ℝ) :
+    squarePerturbationWindMatrix m l speed =
+      squareVariationalWindMatrix m l (constantTransportWind G (planeVector speed 0)) := by
+  rw [squarePerturbationWindMatrix, squareStreamlineLevelMatrix_gram]
+  ext i j
+  simp only [squareVariationalWindMatrix, SesqForm.gramMatrix_apply, uniformStreamlineForm_apply,
+    convectionDiffusionForm_apply, zero_mul, zero_add, add_zero]
+
+/-- In the physical coefficient norm the constant horizontal convection load
+is at most `|s| h` times the gradient energy of its trial function. -/
 theorem squarePerturbationWindMatrix_l2_le (m l : ℕ) (speed : ℝ)
     (x : EuclideanSpace ℝ N[m,l]) :
     ‖L (squarePerturbationWindMatrix m l speed) x‖ ≤
       (|speed| * poissonSquareLevelWidth m l 1) * energyNorm (L A[m,l]) x := by
   let W := constantTransportWind G (planeVector speed 0)
-  let h := poissonSquareLevelWidth m l 1
   let : IsFiniteMeasure (volume.restrict (G : Set (FlowSpace 2))) :=
     isFiniteMeasure_restrict.mpr
       ((rectangularCavityBoundaryData zero_lt_one zero_lt_one).isBounded.measure_lt_top.ne)
@@ -195,32 +244,11 @@ theorem squarePerturbationWindMatrix_l2_le (m l : ℕ) (speed : ℝ)
         rw [hz]
         simp [planeVector, norm_smul, Real.norm_eq_abs, PiLp.norm_single]
     simpa using Lp.norm_le_of_ae_bound (abs_nonneg speed) hW
-  have hbil (y : EuclideanSpace ℝ N[m,l]) :
-      ⟪L (squarePerturbationWindMatrix m l speed) x, y⟫_ℝ =
-        convectionForm G W (squareCoefficientFunction m l x) (squareCoefficientFunction m l y) := by
-    rw [inner_square_coefficients, squarePerturbationWindMatrix, squareStreamlineLevelMatrix_gram,
-      SesqForm.dotProduct_gramMatrix_mulVec_real, uniformStreamlineForm_apply,
-      convectionDiffusionForm_apply, zero_mul, zero_add, zero_mul, add_zero]
-    rfl
-  let y := L (squarePerturbationWindMatrix m l speed) x
-  have he := abs_convectionForm_le G W (squareCoefficientFunction m l x)
-    (squareCoefficientFunction m l y)
-  rw [← hbil, real_inner_self_eq_norm_sq, abs_of_nonneg (sq_nonneg _),
-    squareCoefficientFunction_energy] at he
-  have hn := (he.trans (mul_le_mul
-    (mul_le_mul_of_nonneg_right hw (energyNorm_nonneg _ _))
-    (squareCoefficientFunction_volume m l y) (norm_nonneg _)
-      (mul_nonneg (abs_nonneg _) (energyNorm_nonneg _ _))))
-  by_cases hy : ‖y‖ = 0
-  · rw [show L (squarePerturbationWindMatrix m l speed) x = y from rfl, hy]
-    exact mul_nonneg (mul_nonneg (abs_nonneg _) (poissonSquareLevelWidth_pos m l).le)
-      (energyNorm_nonneg _ _)
-  · apply le_of_mul_le_mul_right (_ : ‖y‖ * ‖y‖ ≤ _ * ‖y‖)
-      (lt_of_le_of_ne (norm_nonneg _) (Ne.symm hy))
-    calc
-      _ ≤ (|speed| * energyNorm (L A[m,l]) x) * (h * ‖y‖) := by
-        simpa only [pow_two, y] using hn
-      _ = _ := by ring
+  rw [squarePerturbationWindMatrix_eq_variational]
+  exact (squareVariationalWindMatrix_l2_le m l W x).trans
+    (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right hw (poissonSquareLevelWidth_pos m l).le)
+      (energyNorm_nonneg _ _))
 
 end
 

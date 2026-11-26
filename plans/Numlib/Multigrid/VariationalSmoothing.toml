@@ -1,0 +1,33 @@
+namespace = "Multigrid"
+
+[[node]]
+id = "variationalErrorProduct"
+source = 'Bramble, Pasciak, Wang and Xu, §3, DOI 10.1090/S0025-5718-1991-1079008-4'
+
+[[node]]
+id = "variationalSmoothing_loss_of_inner_le"
+source = 'Bramble, Pasciak, Wang and Xu, §3, DOI 10.1090/S0025-5718-1991-1079008-4'
+
+[[node]]
+id = "variationalSmoothing_pairing_of_scaled_residual"
+source = 'Bramble, Pasciak, Wang and Xu, §3, DOI 10.1090/S0025-5718-1991-1079008-4'
+
+[[node]]
+id = "variationalErrorProduct_contraction"
+source = 'Bramble, Pasciak, Wang and Xu, §3, DOI 10.1090/S0025-5718-1991-1079008-4'
+
+[[node]]
+id = "variationalGalerkinProjections_compatible"
+source = 'Bramble, Pasciak, Wang and Xu, §3, DOI 10.1090/S0025-5718-1991-1079008-4'
+
+[[node]]
+id = "variationalLevelCorrections"
+source = 'Bramble, Pasciak, Wang and Xu, §3, DOI 10.1090/S0025-5718-1991-1079008-4'
+
+[[node]]
+id = "vCycleResponse_post_eq_variationalErrorProduct"
+source = 'Bramble, Pasciak, Wang and Xu, §3, DOI 10.1090/S0025-5718-1991-1079008-4'
+
+[[node]]
+id = "vCycleResponse_post_variational_contraction"
+source = 'Bramble, Pasciak, Wang and Xu, §3, DOI 10.1090/S0025-5718-1991-1079008-4'
