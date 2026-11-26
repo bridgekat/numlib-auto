@@ -53,8 +53,16 @@ id = 'poissonSquareSineBasis_apply'
 source = 'elman2014finite, Definition 1.9 and Lemma 7.6, Hilbert sine basis vectors'
 
 [[node]]
+id = 'poissonSquareShiftedSineSeries_hasSum'
+source = 'elman2014finite, Definition 1.9 and §5.3, sine series for the positive Helmholtz factor'
+
+[[node]]
 id = 'poissonSquareSineSeries_hasSum'
 source = 'elman2014finite, Definition 1.9, convergence in the square Sobolev norm'
+
+[[node]]
+id = 'poissonUnitSquare_shiftedDirichletH2'
+source = 'elman2014finite, §5.3, square Dirichlet regularity for the definite Helmholtz factor'
 
 [[node]]
 id = 'poissonUnitSquare_dirichletH2'

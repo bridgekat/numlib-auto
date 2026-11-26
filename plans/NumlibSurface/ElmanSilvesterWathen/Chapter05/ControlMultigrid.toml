@@ -1,0 +1,73 @@
+namespace = "ElmanSilvesterWathen.Chapter05"
+
+[[node]]
+id = 'controlSquareLevelMass'
+source = 'elman2014finite, §5.3, Q1 volume mass in (5.21)'
+
+[[node]]
+id = 'controlSquareLevelMatrix'
+source = 'elman2014finite, §5.3, definite Helmholtz factor in (5.21)'
+
+[[node]]
+id = 'controlSquareLevel_posDef'
+source = 'elman2014finite, §5.3, definiteness of the Helmholtz matrix in (5.21)'
+
+[[node]]
+id = 'controlSquareLevelMass_galerkin'
+source = 'elman2014finite, §2.5.2 and §5.3, Galerkin transfer of the mass matrix'
+
+[[node]]
+id = 'controlSquareLevel_galerkin'
+source = 'elman2014finite, §2.5.2 and §5.3, Galerkin transfer of the definite Helmholtz factor'
+
+[[node]]
+id = 'controlSquareReaction'
+source = 'elman2014finite, §5.3, cell scaling of the Helmholtz mass shift'
+
+[[node]]
+id = 'controlSquareJacobiDenominator'
+source = 'elman2014finite, Algorithm 2.7 and §5.3, scalar damping for the shifted square cycle'
+
+[[node]]
+id = 'controlSquareLevel_rayleigh'
+source = 'elman2014finite, §5.3, coefficient form bounds from stiffness and mass'
+
+[[node]]
+id = 'controlSquareLevel_smoothing_spectrum'
+source = 'elman2014finite, §2.5.2 and §5.3, normalized smoothing for the shifted factor'
+
+[[node]]
+id = 'controlSquareScale'
+source = 'elman2014finite, (2.53)–(2.54) and §5.3, shifted smoothing and approximation scale'
+
+[[node]]
+id = 'controlSquareApproximation_uniform'
+source = 'elman2014finite, (2.54) and §5.3, shifted coarse approximation'
+
+[[node]]
+id = 'controlSquareLevel_scaledRayleigh'
+source = 'elman2014finite, §5.3, mesh scaling for the shifted Euclidean error bound'
+
+[[node]]
+id = 'controlSquareVCycle'
+source = 'elman2014finite, Algorithm 2.7 and §5.3, geometric cycle for (5.21)'
+
+[[node]]
+id = 'controlSquareVCycle_energy'
+source = 'elman2014finite, Theorem 2.15 and §5.3, contraction for the shifted cycle'
+
+[[node]]
+id = 'controlSquareRepeatedResponse'
+source = 'elman2014finite, §5.3, fixed repetitions of the shifted solve in (5.21)'
+
+[[node]]
+id = 'controlSquareRepeatedResponse_posDef'
+source = 'elman2014finite, Problem 2.14 and §5.3, positive-definite response for the shifted factor'
+
+[[node]]
+id = 'controlSquareVCycle_euclidean'
+source = 'elman2014finite, (5.18) and (5.21), Euclidean error after repeated shifted cycles'
+
+[[node]]
+id = 'controlMultigrid_realization'
+source = 'elman2014finite, §5.3, after Theorem 5.1 and equation (5.21)'

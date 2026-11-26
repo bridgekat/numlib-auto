@@ -35,10 +35,48 @@ private theorem unitSquareH2_trace_zero_representative (u : H₂)
       (m := 2) (p := 2) (rectangularCavity_isSobolevExtensionDomainAll zero_lt_one zero_lt_one)
       (Or.inl (le_refl (2 : ℕ))) (by norm_num)
   obtain ⟨v, hvc, hvae, _, _⟩ := hrep u
-  refine ⟨v, hvc, hvae, rectangularCavity_eqOn_frontier_of_ae_eq_zero zero_lt_one zero_lt_one hvc ?_⟩
+  refine ⟨v, hvc, hvae,
+    rectangularCavity_eqOn_frontier_of_ae_eq_zero zero_lt_one zero_lt_one hvc ?_⟩
   have ht := (T).traceL_ae_eq 2 ENNReal.ofNat_ne_top (poissonH2InEnergy u) v hvae hvc.continuousOn
   rw [hu] at ht
   exact ht.symm.trans (Lp.coeFn_zero ℝ 2 (rectangularCavityArclength 1 1))
+
+/-- Every zero-trace $H^2$ function has a homogeneous bilinear nodal interpolant
+on each square level with first-order gradient and second-order volume error. -/
+theorem poissonSquareLevel_h2Approximation :
+    ∃ C D : ℝ, 0 ≤ C ∧ 0 ≤ D ∧ ∀ m l (u : H₂),
+      traceD (poissonH2InEnergy u) = 0 →
+      ∃ v : poissonSquareLevelSpace m l,
+        gradNorm (poissonH2InEnergy u - v.val) ≤ C * poissonSquareLevelWidth m l 1 * ‖u‖ ∧
+        ‖poissonVolumeValue (poissonH2InEnergy u - v.val)‖ ≤
+          D * poissonSquareLevelWidth m l 1 ^ 2 * ‖u‖ := by
+  obtain ⟨C, hC, hgrad⟩ := poissonQ1Interpolation_gradNorm_le
+  obtain ⟨D, hD, hvol⟩ := poissonQ1Interpolation_L2_le
+  refine ⟨C, D, hC, hD, fun m l u hu => ?_⟩
+  obtain ⟨v, hvc, hv, hb⟩ := unitSquareH2_trace_zero_representative u hu
+  let M := poissonSquareLevelMesh m l
+  let h := poissonSquareLevelWidth m l 1
+  have hh : 0 < h := poissonSquareLevelWidth_pos m l
+  have ha i : (M.cells i).aspect ≤ 1 := by
+    rw [poissonSquareLevelMesh_cells]
+    change max (h / h) (h / h) ≤ 1
+    simp [hh.ne']
+  have hs i : (M.cells i).size ≤ h := by
+    rw [poissonSquareLevelMesh_cells]
+    simp [PoissonRectangle.size, poissonUniformSquareCell, h]
+  have hHess : Real.sqrt (poissonHessianSq u) ≤ ‖u‖ := by
+    apply (sq_le_sq₀ (Real.sqrt_nonneg _) (norm_nonneg _)).1
+    have hn : 0 ≤ poissonHessianSq u := Finset.sum_nonneg fun _ _ => sq_nonneg _
+    rw [Real.sq_sqrt hn, definition_1_8]
+    exact le_add_of_nonneg_left (sq_nonneg _)
+  refine ⟨⟨M.q1Interp v, poissonSquareLevelMesh_q1Interp_mem m l v hb⟩, ?_, ?_⟩
+  · have he := hgrad M.toPoissonRectanglePartition u v hv hvc.continuousOn _
+      (M.fn_q1Interp_on_cell v) 1 h zero_le_one hh.le ha hs
+    rw [mul_one] at he
+    exact he.trans (mul_le_mul_of_nonneg_left hHess (mul_nonneg hC hh.le))
+  · have he := hvol M.toPoissonRectanglePartition u v hv hvc.continuousOn _
+      (M.fn_q1Interp_on_cell v) h hs
+    exact he.trans (mul_le_mul_of_nonneg_left hHess (mul_nonneg hD (sq_nonneg h)))
 
 /-- The homogeneous Galerkin gradient estimate is uniform over all initial
 square grids and all their dyadic levels. -/
@@ -53,13 +91,12 @@ theorem poissonSquareGalerkinGradientEstimate_uniform :
   have hh : 0 < h := poissonSquareLevelWidth_pos m l
   refine hgrad traceD traceN M.toPoissonRectanglePartition (poissonSquareLevelSpace m l)
     h hh.le (fun u hu => ?_) (fun i => ?_) (fun i => ?_) (fun f u hu => ?_)
-  · exact (T).traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top (poissonSquareLevelSpace_le_zero m l hu)
-  · change (M.cells i).aspect ≤ 1
-    rw [poissonSquareLevelMesh_cells]
+  · exact (T).traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top
+      (poissonSquareLevelSpace_le_zero m l hu)
+  · rw [poissonSquareLevelMesh_cells]
     change max (h / h) (h / h) ≤ 1
     simp only [div_self hh.ne', max_self, le_refl]
-  · change (M.cells i).size ≤ h
-    rw [poissonSquareLevelMesh_cells]
+  · rw [poissonSquareLevelMesh_cells]
     simp [PoissonRectangle.size, poissonUniformSquareCell, h]
   · obtain ⟨v, hvc, hv, hb⟩ := unitSquareH2_trace_zero_representative u hu.1
     exact ⟨v, hv, hvc.continuousOn, ⟨M.q1Interp v, poissonSquareLevelMesh_q1Interp_mem m l v hb⟩,

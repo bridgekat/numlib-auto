@@ -7,7 +7,7 @@ import Numlib.Analysis.Fourier.CosineBasis
 import Numlib.Analysis.PDE.Elliptic.Regularity
 import Mathlib.Analysis.Real.Pi.Bounds
 
-/-! # Square Dirichlet Poisson regularity from the sine expansion -/
+/-! # Square Dirichlet regularity for Poisson and its nonnegative shifts -/
 
 open Filter MeasureTheory Set TopologicalSpace
 open scoped ENNReal InnerProductSpace Topology
@@ -136,7 +136,8 @@ theorem orthonormal_poissonSquareModeLp (a b : Bool) :
     _ = ∫ x : V, (poissonSquareAxisMode a j.1 (x 0) * poissonSquareAxisMode a k.1 (x 0)) *
           (poissonSquareAxisMode b j.2 (x 1) * poissonSquareAxisMode b k.2 (x 1)) ∂μG := by
         apply integral_congr_ae
-        filter_upwards [poissonSquareModeLp_ae_eq a b j, poissonSquareModeLp_ae_eq a b k] with x hj hk
+        filter_upwards [poissonSquareModeLp_ae_eq a b j,
+          poissonSquareModeLp_ae_eq a b k] with x hj hk
         rw [hj, hk, poissonSquareMode, poissonSquareMode]
         ring
     _ = _ := by
@@ -162,7 +163,8 @@ private theorem poissonSquareFrequency_one_le (j : ℕ) : 1 ≤ poissonSquareFre
   simpa only [poissonSquareFrequency, one_mul] using
     (mul_le_mul hj hπ zero_le_one (by positivity))
 
-private theorem poissonSquareModeEigenvalue_one_le (j : ℕ × ℕ) : 1 ≤ poissonSquareModeEigenvalue j := by
+private theorem poissonSquareModeEigenvalue_one_le (j : ℕ × ℕ) :
+    1 ≤ poissonSquareModeEigenvalue j := by
   have h := pow_le_pow_left₀ zero_le_one (poissonSquareFrequency_one_le j.1) 2
   simp only [one_pow] at h
   exact h.trans (le_add_of_nonneg_right (sq_nonneg _))
@@ -189,6 +191,7 @@ private theorem poissonSquareAxisMode_hasDerivAt (a : Bool) (j : ℕ) (x : ℝ) 
     · ring
 
 set_option maxHeartbeats 1000000 in
+-- Elaborate the smooth coordinate functions and the trigonometric compositions.
 private theorem poissonSquareMode_contDiff {q : ℕ∞} (a b : Bool) (j : ℕ × ℕ) :
     ContDiff ℝ q (poissonSquareMode a b j) := by
   have h (a : Bool) (k : ℕ) : ContDiff ℝ q (poissonSquareAxisMode a k) := by
@@ -374,20 +377,22 @@ theorem poissonSquareSineBasis_apply (j : ℕ × ℕ) :
     orthogonal_span_poissonSquareSine_eq_bot) j
 
 private theorem poissonSquare_inverseEigenvalue_derivative_hasSum
-    (f : poissonL2 G) (α : MultiIndexLE (Fin 2) 2) :
+    {τ : ℝ} (hτ : 0 ≤ τ) (f : poissonL2 G) (α : MultiIndexLE (Fin 2) 2) :
     ∃ z : poissonL2 G, ‖z‖ ≤ ‖f‖ ∧
-      HasSum (fun j => (poissonSquareSineBasis.repr f j / poissonSquareModeEigenvalue j) •
+      HasSum (fun j => (poissonSquareSineBasis.repr f j / (poissonSquareModeEigenvalue j + τ)) •
         weakDeriv (poissonSquareSineH2 j) α) z := by
   obtain ⟨a, b, k, hk, hd⟩ := poissonSquareSineH2_weakDeriv α
   let c := poissonSquareSineBasis.repr f
-  let e (j : ℕ × ℕ) := c j / poissonSquareModeEigenvalue j * k j
+  let e (j : ℕ × ℕ) := c j / (poissonSquareModeEigenvalue j + τ) * k j
   have he (j : ℕ × ℕ) : ‖e j‖ ≤ ‖c j‖ := by
-    have hp : 0 < poissonSquareModeEigenvalue j := zero_lt_one.trans_le
-      (poissonSquareModeEigenvalue_one_le j)
-    change ‖c j / poissonSquareModeEigenvalue j * k j‖ ≤ ‖c j‖
-    rw [norm_mul, norm_div, Real.norm_eq_abs (k j), Real.norm_eq_abs (poissonSquareModeEigenvalue j),
+    have hp : 0 < poissonSquareModeEigenvalue j + τ :=
+      add_pos_of_pos_of_nonneg (zero_lt_one.trans_le (poissonSquareModeEigenvalue_one_le j)) hτ
+    change ‖c j / (poissonSquareModeEigenvalue j + τ) * k j‖ ≤ ‖c j‖
+    rw [norm_mul, norm_div, Real.norm_eq_abs (k j),
+      Real.norm_eq_abs (poissonSquareModeEigenvalue j + τ),
       abs_of_pos hp, div_mul_eq_mul_div, div_le_iff₀ hp]
-    exact mul_le_mul_of_nonneg_left (hk j) (norm_nonneg _)
+    exact mul_le_mul_of_nonneg_left
+      ((hk j).trans (le_add_of_nonneg_right hτ)) (norm_nonneg _)
   have hm : Memℓp e 2 := by
     apply memℓp_gen
     exact Summable.of_nonneg_of_le (fun j => Real.rpow_nonneg (norm_nonneg _) _)
@@ -403,18 +408,18 @@ private theorem poissonSquare_inverseEigenvalue_derivative_hasSum
     rw [hd, smul_smul]
     rfl
 
-/-- Dividing the sine coefficients of an (L^2) load by the Dirichlet
-eigenvalues yields a convergent series in the physical (H^2) space.
-Each weak derivative through order two has (L^2) norm at most the load norm. -/
-theorem poissonSquareSineSeries_hasSum (f : poissonL2 G) :
+/-- Dividing the sine coefficients of an $L^2$ load by the Dirichlet eigenvalues plus
+a nonnegative shift $\tau$ yields a convergent series in $H^2$. Each weak derivative
+through order two has $L^2$ norm at most the load norm. -/
+theorem poissonSquareShiftedSineSeries_hasSum {τ : ℝ} (hτ : 0 ≤ τ) (f : poissonL2 G) :
     ∃ u : H₂,
-      HasSum (fun j => (poissonSquareSineBasis.repr f j / poissonSquareModeEigenvalue j) •
+      HasSum (fun j => (poissonSquareSineBasis.repr f j / (poissonSquareModeEigenvalue j + τ)) •
         poissonSquareSineH2 j) u ∧
       ‖u‖ ≤ Real.sqrt (Fintype.card (MultiIndexLE (Fin 2) 2)) * ‖f‖ := by
   classical
   let v (j : ℕ × ℕ) :=
-    (poissonSquareSineBasis.repr f j / poissonSquareModeEigenvalue j) • poissonSquareSineH2 j
-  choose z hnorm hz using poissonSquare_inverseEigenvalue_derivative_hasSum f
+    (poissonSquareSineBasis.repr f j / (poissonSquareModeEigenvalue j + τ)) • poissonSquareSineH2 j
+  choose z hnorm hz using poissonSquare_inverseEigenvalue_derivative_hasSum hτ f
   let T := SobolevMultiIndexTuple ℝ (Fin 2) 2 2 G volume
   have hcoord (α : MultiIndexLE (Fin 2) 2) : HasSum (fun j => weakDeriv (v j) α) (z α) := by
     simpa only [v, ← weakDerivL_apply, map_smul] using hz α
@@ -437,6 +442,15 @@ theorem poissonSquareSineSeries_hasSum (f : poissonL2 G) :
   let u : H₂ := ⟨w, hmem⟩
   refine ⟨u, ?_, norm_le_sqrt_card_mul_of_forall_norm_weakDeriv_le u hnorm⟩
   exact tendsto_subtype_rng.2 hw
+
+/-- The sine coefficients divided by the Dirichlet eigenvalues give the unshifted
+Poisson solution as a convergent $H^2$ series. -/
+theorem poissonSquareSineSeries_hasSum (f : poissonL2 G) :
+    ∃ u : H₂,
+      HasSum (fun j => (poissonSquareSineBasis.repr f j / poissonSquareModeEigenvalue j) •
+        poissonSquareSineH2 j) u ∧
+      ‖u‖ ≤ Real.sqrt (Fintype.card (MultiIndexLE (Fin 2) 2)) * ‖f‖ := by
+  simpa only [add_zero] using poissonSquareShiftedSineSeries_hasSum (τ := 0) le_rfl f
 
 local notation "H₁" => SobolevEuclidean 2 1 2 G
 local notation "energy" => toLowerOrderL ℝ B 2 G volume (by decide : 1 ≤ 2)
@@ -478,8 +492,66 @@ private theorem poissonSquareSineH2_trace (j : ℕ × ℕ) :
   rw [he, map_smul, (T).traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top
     (weightedSquareSineH10 1 0 j.1 j.2).prop, smul_zero]
 
+private theorem poissonSquareSineH2_volumeValue (j : ℕ × ℕ) :
+    poissonVolumeValue (energy (poissonSquareSineH2 j)) = poissonSquareSineBasis j := by
+  apply Lp.ext
+  rw [poissonSquareSineBasis_apply]
+  exact (poissonSquareSineH2_ae_eq j).trans (poissonSquareModeLp_ae_eq false false j).symm
+
 set_option maxHeartbeats 1300000 in
--- Pass both the Laplacian and the trace through the convergent Sobolev series.
+-- Pass the shifted operator and the trace through the convergent Sobolev series.
+/-- The Dirichlet problem for $-\Delta + \tau$ on the unit square, with
+$\tau \geq 0$ and $L^2$ load $f$, has an $H^2$ solution. Its $H^2$ bound
+is independent of $\tau$. The weak equation tests the gradient and volume
+forms against all $H^1$ functions of zero trace. -/
+theorem poissonUnitSquare_shiftedDirichletH2 {τ : ℝ} (hτ : 0 ≤ τ) (f : poissonL2 G) :
+    ∃ u : H₂, trace (energy u) = 0 ∧
+      (∀ v : (trace).ker, Elliptic.dirichletForm G (energy u) v.val +
+        τ * inner ℝ (poissonVolumeValue (energy u)) (poissonVolumeValue v.val) =
+          Elliptic.load G f v.val) ∧
+      ‖u‖ ≤ Real.sqrt (Fintype.card (MultiIndexLE (Fin 2) 2)) * ‖f‖ := by
+  classical
+  obtain ⟨u, hu, hbound⟩ := poissonSquareShiftedSineSeries_hasSum hτ f
+  let Q : H₂ →L[ℝ] poissonL2 G := -sobolevLaplacianL G + τ • poissonVolumeValue.comp energy
+  have hQ : Q u = f := by
+    apply HasSum.unique (hu.mapL Q)
+    have hterms (j : ℕ × ℕ) : Q ((poissonSquareSineBasis.repr f j /
+        (poissonSquareModeEigenvalue j + τ)) • poissonSquareSineH2 j) =
+        poissonSquareSineBasis.repr f j • poissonSquareSineBasis j := by
+      rw [map_smul]
+      have he : Q (poissonSquareSineH2 j) =
+          (poissonSquareModeEigenvalue j + τ) • poissonSquareSineBasis j := by
+        change -sobolevLaplacianL G (poissonSquareSineH2 j) +
+          τ • poissonVolumeValue (energy (poissonSquareSineH2 j)) = _
+        rw [poissonSquareSineH2_neg_laplacian, poissonSquareSineH2_volumeValue, add_smul]
+      rw [he, smul_smul, div_mul_cancel₀]
+      exact (add_pos_of_pos_of_nonneg
+        (zero_lt_one.trans_le (poissonSquareModeEigenvalue_one_le j)) hτ).ne'
+    simpa only [hterms] using poissonSquareSineBasis.hasSum_repr f
+  let tr := ContinuousLinearMap.comp trace energy
+  have htr : tr u = 0 := by
+    apply HasSum.unique (hu.mapL tr)
+    have hterms (j : ℕ × ℕ) : tr ((poissonSquareSineBasis.repr f j /
+        (poissonSquareModeEigenvalue j + τ)) • poissonSquareSineH2 j) = 0 := by
+      rw [map_smul]
+      change _ • trace (energy (poissonSquareSineH2 j)) = _
+      rw [poissonSquareSineH2_trace, smul_zero]
+    have hz : HasSum (fun _ : ℕ × ℕ =>
+        (0 : Lp ℝ 2 (rectangularCavityBoundaryData zero_lt_one zero_lt_one).σ)) 0 := hasSum_zero
+    simpa only [hterms] using hz
+  refine ⟨u, htr, fun v => ?_, hbound⟩
+  have he : trace v.val = 0 := v.prop
+  have hv := greenPoisson_h2 T u v.val
+  rw [poissonWeakLoad_apply, he, inner_zero_right, add_zero] at hv
+  rw [hv]
+  change inner ℝ (-sobolevLaplacianL G u) (poissonVolumeValue v.val) +
+    τ * inner ℝ (poissonVolumeValue (energy u)) (poissonVolumeValue v.val) =
+      inner ℝ f (poissonVolumeValue v.val)
+  rw [← hQ]
+  change _ = inner ℝ (-sobolevLaplacianL G u + τ • poissonVolumeValue (energy u))
+    (poissonVolumeValue v.val)
+  rw [inner_add_left, real_inner_smul_left]
+
 /-- On the unit square the homogeneous Dirichlet problem with any $L^2$
 load has a weak solution in $H^2$. The bound uses one $L^2$ estimate for
 each weak derivative through order two. -/
@@ -487,38 +559,10 @@ theorem poissonUnitSquare_dirichletH2 {σN : Measure V}
     (traceN : H₁ →L[ℝ] Lp ℝ 2 σN) (f : poissonL2 G) :
     ∃ u : H₂, isWeakPoissonSolution G trace traceN 0 0 f (energy u) ∧
       ‖u‖ ≤ Real.sqrt (Fintype.card (MultiIndexLE (Fin 2) 2)) * ‖f‖ := by
-  classical
-  obtain ⟨u, hu, hbound⟩ := poissonSquareSineSeries_hasSum f
-  let Q := -sobolevLaplacianL G
-  have hQ : Q u = f := by
-    apply HasSum.unique (hu.mapL Q)
-    have hterms (j : ℕ × ℕ) : Q ((poissonSquareSineBasis.repr f j /
-        poissonSquareModeEigenvalue j) • poissonSquareSineH2 j) =
-        poissonSquareSineBasis.repr f j • poissonSquareSineBasis j := by
-      rw [map_smul]
-      change _ • (-sobolevLaplacianL G (poissonSquareSineH2 j)) = _
-      rw [poissonSquareSineH2_neg_laplacian, smul_smul, div_mul_cancel₀]
-      exact (zero_lt_one.trans_le (poissonSquareModeEigenvalue_one_le j)).ne'
-    simpa only [hterms] using poissonSquareSineBasis.hasSum_repr f
-  let tr := ContinuousLinearMap.comp trace energy
-  have htr : tr u = 0 := by
-    apply HasSum.unique (hu.mapL tr)
-    have hterms (j : ℕ × ℕ) : tr ((poissonSquareSineBasis.repr f j /
-        poissonSquareModeEigenvalue j) • poissonSquareSineH2 j) = 0 := by
-      rw [map_smul]
-      change _ • trace (energy (poissonSquareSineH2 j)) = _
-      rw [poissonSquareSineH2_trace, smul_zero]
-    have hz : HasSum (fun _ : ℕ × ℕ =>
-        (0 : Lp ℝ 2 (rectangularCavityBoundaryData zero_lt_one zero_lt_one).σ)) 0 := hasSum_zero
-    simpa only [hterms] using hz
-  refine ⟨u, ⟨htr, ?_⟩, hbound⟩
-  intro v
-  have he : trace v.val = 0 := v.prop
-  have hv := greenPoisson_h2 T u v.val
-  change -sobolevLaplacianL G u = f at hQ
-  rw [hQ, poissonWeakLoad_apply, he, inner_zero_right, add_zero] at hv
+  obtain ⟨u, htr, hweak, hbound⟩ := poissonUnitSquare_shiftedDirichletH2 (τ := 0) le_rfl f
+  refine ⟨u, ⟨htr, fun v => ?_⟩, hbound⟩
   rw [poissonWeakLoad_apply, inner_zero_left, add_zero]
-  exact hv
+  simpa only [zero_mul, add_zero] using hweak v
 
 end
 end ElmanSilvesterWathen.Chapter07

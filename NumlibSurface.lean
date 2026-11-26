@@ -542,6 +542,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter05.ControlNodalLower
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.SineControl
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.ControlReferenceTargets
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section03
+import NumlibSurface.ElmanSilvesterWathen.Chapter05.ControlMultigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamFunctionRegular
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Example612Coefficients

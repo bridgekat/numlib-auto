@@ -1,6 +1,10 @@
 namespace = "ElmanSilvesterWathen.Chapter02"
 
 [[node]]
+id = 'poissonSquareLevel_h2Approximation'
+source = 'elman2014finite, Theorem 1.19 and §5.3, square Q1 gradient and volume interpolation'
+
+[[node]]
 id = 'poissonSquareGalerkinGradientEstimate_uniform'
 source = 'elman2014finite, Theorems 1.19 and 2.9, uniform homogeneous square energy error'
 

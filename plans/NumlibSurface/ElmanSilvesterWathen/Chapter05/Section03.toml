@@ -121,13 +121,6 @@ id = 'controlMass_chebyshev_factor_strictAnti'
 source = 'elman2014finite, §5.3 after (5.15)'
 
 [[node]]
-id = 'controlMultigrid_realization'
-kind = 'theorem'
-source = 'elman2014finite, §5.3, after Theorem 5.1 and equation (5.21)'
-desc = 'Verify the mesh scaling and a uniform energy contraction for a concrete shifted Poisson multigrid cycle, and identify when the operator obtained by finitely many cycles is a nonsingular symmetric preconditioner. A uniform Euclidean factor then gives the inexact Schur bounds. The two-cycle AMG and ten-step Chebyshev counts in Tables 5.1–5.2 are measurements.'
-deps = ['inexact_control_schur_spectrum', 'energy_contraction_to_euclidean', 'poissonControl_logarithmic_cycles']
-
-[[node]]
 id = 'poissonControlIdealPreconditioner_eq'
 source = 'elman2014finite, equations (5.11) and (5.15)'
 

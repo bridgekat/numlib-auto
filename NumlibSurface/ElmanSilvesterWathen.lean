@@ -328,6 +328,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter05.ControlNodalLower
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.SineControl
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.ControlReferenceTargets
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section03
+import NumlibSurface.ElmanSilvesterWathen.Chapter05.ControlMultigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamFunctionRegular
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Example612Coefficients
@@ -751,7 +752,8 @@ GMRES bound for exact invertible block preconditioning.
 | §4.2.4 MINRES convergence | `Chapter04.MinresIterationScaling`, `Chapter04.MinresIntervalEnclosures` | Residual tolerances and spectral enclosures |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §5.2 Optimization and discretization | `Chapter05.Section02` | Galerkin KKT system and reduction |
-| §5.3 Preconditioning | `Chapter05.Section03` | Ideal MINRES, Richardson, and matched Schur bounds |
+| §5.3 Preconditioning | `Chapter05.Section03` | Ideal MINRES and matched Schur bounds |
+| §5.3 Shifted multigrid | `Chapter05.ControlMultigrid` | Unit-square geometric V-cycles |
 | §6.1 Reference problems | `Chapter06.Section01` | Nondimensionalization and exact layers |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Flux and solvability |
 | §6.3 Streamline diffusion | `Chapter06.Section03` | Residual-free bubble condensation and stabilized stencils |
