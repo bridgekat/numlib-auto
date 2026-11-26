@@ -1,0 +1,25 @@
+namespace = "Multigrid"
+
+[[node]]
+id = "SymmetricSmoother"
+source = "Residual response symmetry, energy domination, and norm comparison"
+
+[[node]]
+id = "SymmetricSmoother.of_inverse"
+source = "Quadratic comparison for an inverse response"
+
+[[node]]
+id = "SymmetricSmoother.nonexpansive"
+source = "Energy nonexpansiveness under residual smoothing"
+
+[[node]]
+id = "SymmetricSmoother.energy_loss"
+source = "Squared residual controlled by total smoothing loss"
+
+[[node]]
+id = "SymmetricSmoother.smoothing"
+source = "Uniform decay of the remaining residual"
+
+[[node]]
+id = "sqrt_smoothingFactor_tendsto"
+source = "Null sequence for the common residual estimate"

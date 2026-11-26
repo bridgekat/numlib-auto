@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = "PoissonP1RedHierarchy.pointJacobiWCycle"
+source = "elman2014finite, §2.5, physical point Jacobi with two recursive corrections"
+
+[[node]]
+id = "PoissonP1RedHierarchy.pointJacobiVCycle"
+source = "elman2014finite, Algorithm 2.7, physical point Jacobi with paired sweeps"
+
+[[node]]
+id = "poissonP1RedFamily_pointJacobi_smoothing"
+source = "elman2014finite, §2.5, common residual smoothing and energy-loss bounds"
+
+[[node]]
+id = "theorem_2_14_planarP1Red_pointJacobi"
+source = "elman2014finite, Theorem 2.14, physical planar W-cycle with damped point Jacobi"
+
+[[node]]
+id = "theorem_2_15_planarP1Red_pointJacobi"
+source = "elman2014finite, Theorem 2.15, physical planar symmetric V-cycle with damped point Jacobi"

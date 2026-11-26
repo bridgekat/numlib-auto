@@ -7,3 +7,15 @@ source = "elman2014finite, §2.5, damping from Rayleigh and diagonal bounds"
 [[node]]
 id = "poissonP1RedFamily_dampedJacobi_spectral"
 source = "elman2014finite, §2.5, common damping for the physical point Jacobi spectrum"
+
+[[node]]
+id = "poissonPointJacobiResponse"
+source = "elman2014finite, §2.5, inverse assembled diagonal with damping"
+
+[[node]]
+id = "poissonPointJacobi_symmetricSmoother"
+source = "elman2014finite, §2.5, energy loss from diagonal and stiffness comparisons"
+
+[[node]]
+id = "poissonP1RedFamily_stiffness_diagonal_comparison"
+source = "elman2014finite, (1.119) and §2.5, common bounds on the physical diagonal"

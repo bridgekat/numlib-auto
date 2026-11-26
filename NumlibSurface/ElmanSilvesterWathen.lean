@@ -146,6 +146,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.PlanarP1RedConstruction
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.PlanarP1Multigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.PlanarP1Jacobi
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.PlanarP1RedConstruction
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.GalerkinSymmetricSmoothing
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.PlanarP1JacobiCycles
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.RectangularGeometricApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.AlgebraicMultigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareConditionAsymptotics
@@ -658,7 +660,9 @@ Physical triangular P₁ red hierarchies satisfy the unscaled planar approximati
 on a fixed homogeneous trace space under H² regularity. A common damping factor
 gives a real spectral enclosure for point Jacobi using the assembled diagonal.
 The full Dirichlet hierarchy is constructed from an initial fitted triangulation.
-The recursive V- and W-cycle estimates use the scalar relaxation of Theorem 2.10.
+The recursive V- and W-cycle estimates cover the scalar relaxation of Theorem 2.10
+and damped point Jacobi. The point-Jacobi estimate uses the decrease of the
+stiffness energy to control the remaining residual after smoothing.
 The algebraic construction gives the first-level strength graph, coarsening pass,
 and checked direct interpolation.
 Chapter 3 gives the classical Stokes equations and four reference problems, including
@@ -816,7 +820,7 @@ GMRES bound for exact invertible block preconditioning.
 | §2.3 Singular systems | `Chapter02.Section03`, `Chapter02.StationaryNeumann` | Compatible range solve, CG, and PCG |
 | §2.4 Lanczos and MINRES | `Chapter02.Section04`, `Chapter02.MinresLocal` | Short recurrence and spectral bounds |
 | §2.5 Multigrid | `Chapter02.Section05`, `Chapter02.PlanarP1Refinement`, `Chapter02.RectangularGeometricApproximation` | Galerkin correction, physical prolongation, rectangular two-grid approximation, cycles, and smoothing |
-| Theorems 2.14–2.15, planar red refinement | `Chapter02.PlanarP1Multigrid`, `Chapter02.PlanarP1Jacobi`, `Chapter02.PlanarP1RedConstruction` | Physical transfer, approximation, Jacobi spectra, and scalar-relaxation W- and V-cycles |
+| Theorems 2.14–2.15, planar red refinement | `Chapter02.PlanarP1Multigrid`, `Chapter02.PlanarP1Jacobi`, `Chapter02.PlanarP1RedConstruction`, `Chapter02.PlanarP1JacobiCycles` | Physical transfer, approximation, Jacobi spectra, and scalar-relaxation and point-Jacobi W- and V-cycles |
 | §2.5, triangular P₁ | `Chapter02.PlanarP1Multigrid`, `Chapter02.PlanarP1RedConstruction`, `Chapter02.PlanarP1Jacobi` | Planar red-hierarchy approximation, scalar-relaxation cycles, and point-Jacobi spectrum |
 | §3.1 Reference problems | `Chapter03.Section01` | Classical equations, flux, reference flows |
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
