@@ -77,13 +77,16 @@ The physical half-square has explicit bounds for the diffusivity, coercivity
 margin, wind norms, and a smooth outlet profile. A nonconstant physical
 polynomial wind realizes the variable outlet coefficient and satisfies
 the primal and adjoint bounds, including translations and positive
-dilations with explicit dependence on the physical length. Extend the
-estimates to less regular outlet profiles and coordinate rectangles of
-other aspect ratios with whole-side conditions. Analyze other corner
-angles and interior Dirichlet–Neumann junctions.
+dilations with explicit dependence on the physical length. Tensor modes
+give a physical mixed Poisson H² inverse and constant horizontal-wind
+primal and adjoint bounds for independent rectangular side lengths.
+Extend variable outlet estimates to this rectangular class and to less
+regular profiles. Analyze other corner angles and interior
+Dirichlet–Neumann junctions.
 """
 deps = ["convectionDiffusionOutflowHessianRegularity",
         "convectionDiffusionOutflowHessianRegularity_tangentVariableWind",
         "convectionDiffusionOutflowHessianRegularity_nonnegativeOutlet",
         "convectionDiffusionOutflowHessianRegularity_quantitativeProfile",
-        "outflowPolynomialWind_hessian", "scaledOutflowPolynomial_hessian"]
+        "outflowPolynomialWind_hessian", "scaledOutflowPolynomial_hessian",
+        "outflowRectangle_poissonH2", "outflowRectangle_horizontal_convectionH2"]
