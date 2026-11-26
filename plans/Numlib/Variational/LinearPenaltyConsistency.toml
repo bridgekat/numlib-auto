@@ -3,3 +3,7 @@ namespace = "NonlinearGalerkin"
 [[node]]
 id = "existsUnique_stabilized_linearGalerkin_consistency"
 source = "elman2014finite, isometric stabilized Galerkin consistency estimate"
+
+[[node]]
+id = "existsUnique_stabilized_linearGalerkin_affine_consistency"
+source = "elman2014finite, stabilized Galerkin consistency with a prescribed affine lift"

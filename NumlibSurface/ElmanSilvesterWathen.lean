@@ -351,6 +351,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousMesh
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2SideCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2PZeroTransfer
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousGeneralGrid
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1PZeroOutletStability
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1PZeroOutletRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1LocalControl
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1AssembledTests
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1UniformInfSup
@@ -927,6 +929,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.3.4 | `Chapter03.TetrahedralP2StarNodalDiscrepancy` | Shape-uniform discrepancies of physical cell-mean nodal coefficients |
 | §3.3.4 | `Chapter03.TetrahedralP2StarUniformAveraging` | Uniform affine averaging, physical facet residuals and tetrahedral inf–sup |
 | §3.3 Rectangular assembly | `Chapter03.StokesTensorMappedAssembly` | Exact tensor Gauss assembly of the pressure mass and signed divergence |
+| Theorem 3.11, fitted rectangular outlet | `Chapter03.FittedQ1PZeroOutletStability`, `Chapter03.FittedQ1PZeroOutletRate` | Uniform full-pressure ideal jump stability and the first-order physical error estimate |
 | §1.4.2 and §3.3 | `Chapter03.ParallelogramStokesAssembly` | Conforming mapped pressure mass and signed divergence assembly on parallelograms |
 | §1.4.2 and §3.3 | `Chapter03.BilinearStokesAssembly` | Exact conforming pressure mass and divergence assembly on strictly convex quadrilaterals |
 | §3.3.3 and (3.84) | `Chapter03.TriangularRedLiftEnergy` | Uniform inf–sup bound with physical triangular pressure jumps |

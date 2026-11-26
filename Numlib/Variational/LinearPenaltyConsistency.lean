@@ -51,5 +51,31 @@ theorem existsUnique_stabilized_linearGalerkin_consistency
     _ ≤ ‖i y - i w‖ + ‖i w - x‖ := norm_add_le _ _
     _ ≤ _ := (add_le_add hdist le_rfl).trans_eq (by ring)
 
+/-- A lift in the kernel of the penalty transports the stabilized estimate
+to an affine trial space. The penalty residual is measured on the comparison. -/
+theorem existsUnique_stabilized_linearGalerkin_affine_consistency
+    (i : Y →ₗᵢ[ℝ] X) (A C : X →L[ℝ] X →L[ℝ] ℝ)
+    {γ : ℝ} (hγ : 0 < γ)
+    (hB : ∀ y, γ * ‖y‖ ≤ ‖((A - C).bilinearComp i.toContinuousLinearMap i.toContinuousLinearMap) y‖)
+    (x lift : X) (hC : C lift = 0) :
+    let row := fun (y z : Y) =>
+      A (lift + i y) (i z) - C (lift + i y) (i z) = A x (i z)
+    ∃ y : Y, (∀ z, row y z) ∧
+      (∀ w : Y, ‖lift + i y - x‖ ≤
+        (1 + ‖A‖ / γ) * ‖lift + i w - x‖ + ‖C (i w)‖ / γ) ∧
+      ∀ w : Y, (∀ z, row w z) → w = y := by
+  intro row
+  obtain ⟨y, hy, herr, hu⟩ :=
+    existsUnique_stabilized_linearGalerkin_consistency i A C hγ hB (x - lift)
+  have hrow (w z : Y) :
+      row w z ↔ A (i w) (i z) - C (i w) (i z) = A (x - lift) (i z) := by
+    dsimp only [row]
+    rw [map_add, add_apply, map_add, add_apply, hC, zero_apply, zero_add, map_sub, sub_apply]
+    constructor <;> intro h <;> linarith only [h]
+  exact ⟨y, fun z => (hrow y z).mpr (hy z), fun w => by
+    simpa only [show ∀ v : Y, i v - (x - lift) = lift + i v - x from fun v => by abel]
+      using herr w, fun w hw => hu w fun z => (hrow w z).mp (hw z)⟩
+
+
 end
 end NonlinearGalerkin

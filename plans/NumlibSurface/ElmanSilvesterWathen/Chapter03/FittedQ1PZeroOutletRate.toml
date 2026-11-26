@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'theorem_3_11_rectangularOutletSubintervalQ1PZero'
+source = 'elman2014finite, (3.131)–(3.132), fitted mixed Q₁–P₀ convergence with prescribed nodal data'
