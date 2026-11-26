@@ -358,6 +358,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.ParallelogramStokesAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BilinearStokesQuadrature
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BilinearStokesAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1ProjectionPressure
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1ProjectionOutlet
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletGradedMesh
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletLift
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.UniformPressureStabilization
@@ -706,6 +709,8 @@ a second-order Taylor–Hood estimate with matching essential data, and a unifor
 positive pressure Schur pencil.
 On any axis-aligned rectangle, the full-pressure inf–sup bound and Taylor–Hood rate
 also hold for a whole-side outlet or a fixed fitted outlet subinterval.
+The pressure-projection stabilized equal-order pair has full-pressure B-stability
+on fitted square outlet grids that resolve the midpoint of the outlet.
 The solved mixed rectangular estimator has unaugmented reliability for zero body force
 and sidewise constant natural traction.
 The Schur analysis connects the weighted inf–sup and Rayleigh quotients, identifies

@@ -2,7 +2,7 @@ namespace = 'ElmanSilvesterWathen.Chapter08'
 
 [[node]]
 id = 'stokesFittedQ1Q1_stokesSchurBounds'
-source = 'elman2014finite, (3.90), (3.96), (3.185)–(3.186)'
+source = 'elman2014finite, Theorem 3.14 and (3.185)–(3.186), graded fitted rectangles'
 
 [[node]]
 id = 'stokesFittedQ1Q1Linearization_isUnit_of_smallWind'
@@ -10,4 +10,4 @@ source = 'elman2014finite, (8.50) and Proposition 8.1'
 
 [[node]]
 id = 'stokesFittedQ1Q1_linearization_schurBounds'
-source = 'elman2014finite, (8.50) and Proposition 8.1'
+source = 'elman2014finite, (8.50) and Proposition 8.1, graded fitted rectangles'

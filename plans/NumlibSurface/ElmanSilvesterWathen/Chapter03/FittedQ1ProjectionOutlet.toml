@@ -1,0 +1,17 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangleQ1MixedTestSpace'
+source = 'elman2014finite, (3.104), mixed essential trace'
+
+[[node]]
+id = 'stokesRectangleQ1VelocityTestSpace_le_mixed'
+source = 'elman2014finite, (3.104), enclosed velocity subspace'
+
+[[node]]
+id = 'exists_stokesRectangleQ1Projection_fullPressureControl_of_flux'
+source = 'elman2014finite, (3.135) and (3.139), full pressure with an outlet'
+
+[[node]]
+id = 'exists_stokesRectangleQ1Projection_mixed_bStable_of_flux'
+source = 'elman2014finite, (3.135) and Theorem 3.14, mixed essential trace'

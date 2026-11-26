@@ -2,7 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.LipschitzKernel
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.LocallyWeightedProjectionStability
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesLipschitzDivergence
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedQ1ProjectionLinearization
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedStabilizedLinearization
 
@@ -19,7 +20,7 @@ comparison transfers these estimates to the linearization (8.50) of
 namespace ElmanSilvesterWathen.Chapter08
 
 open Chapter01 Chapter03 Chapter04 Matrix MeasureTheory Module Set TopologicalSpace
-open scoped ENNReal InnerProductSpace RealInnerProductSpace
+open scoped InnerProductSpace RealInnerProductSpace
 
 noncomputable section
 
@@ -113,17 +114,17 @@ set_option maxHeartbeats 4600000 in
 -- Resolve the domain-level divergence lift and the mesh-level homogeneous trace together.
 /-- The fitted pressure-projected Stokes Schur form is uniformly comparable
 to the consistent pressure mass in the volume-mean-zero gauge. The lower
-bound uses the common cell size at each mesh level and the uniform aspect
-bound. The upper bound is twice the mass by the physical projection. -/
+bound uses the locally weighted pressure test and inverse estimate on
+whole-side matched rectangles with a uniform aspect bound. The upper
+bound is twice the mass by the physical projection. -/
 theorem stokesFittedQ1Q1_stokesSchurBounds
-    {ι : ℕ → Type*} [∀ k, Fintype (ι k)] [∀ k, Nonempty (ι k)]
+    {ι : ℕ → Type*} [∀ k, Fintype (ι k)]
     (hLipschitz : IsLipschitzDomain (Ω : Set V))
     (hb : Bornology.IsBounded (Ω : Set V)) (hc : IsConnected (Ω : Set V))
     (hreg : interior (closure (Ω : Set V)) = (Ω : Set V))
     (M : ∀ k, PoissonRectangleQ1Mesh Ω (ι k))
     (R : ∀ k, PoissonRectangleSideRefinement (M k))
-    {ρ : ℝ} (hρ : 1 ≤ ρ) (ha : ∀ k i, ((M k).cells i).aspect ≤ ρ)
-    (hh : ∀ k, (M k).meshSize ≤ 1) (hs : ∀ k i, ((M k).cells i).size = (M k).meshSize) :
+    {ρ : ℝ} (hρ : 1 ≤ ρ) (ha : ∀ k i, ((M k).cells i).aspect ≤ ρ) :
     ∃ γ > 0, ∀ k {v p : Type*} [Fintype v] [Fintype p] [DecidableEq v],
       let hI := (M k).triangulation.interiorEdgesSubset_of_regularOpen hreg
       ∀ (φ : Basis v ℝ (stokesRectangleQ1VelocityTestSpace (M k) (R k) hI))
@@ -152,30 +153,8 @@ theorem stokesFittedQ1Q1_stokesSchurBounds
     rw [show stokesDivergence Ω (G q) = (q : P) from congrArg Subtype.val (hG q),
       real_inner_self_eq_norm_sq]
     rfl
-  let data := hLipschitz.boundaryData hb
-  let tr := hLipschitz.traceFamily hb
-  have hmem (k : ℕ) (v : U)
-      (hv : ∀ a, v a ∈ (M k).q1TestSpace tr (poissonRectangleDirichletSides (M k) (R k))) :
-      v ∈ X k := by
-    intro a
-    refine ⟨(hv a).1, ?_⟩
-    let Γ := (M k).essentialSides (poissonRectangleDirichletSides (M k) (R k))
-    have hσ : data.σ.restrict Γ = data.σ :=
-      Measure.restrict_eq_self_of_ae_mem (data.ae_mem_frontier.mono fun _ hx => hcover k hx)
-    have htr : poissonBoundaryTrace tr Γ (v a) = 0 := (hv a).2
-    have hzero : tr.traceL 2 ENNReal.ofNat_ne_top (v a) = 0 := by
-      apply Lp.eq_zero_iff_ae_eq_zero.mpr
-      have h := (poissonBoundaryTrace_ae_eq tr Γ (v a)).symm.trans
-        (Lp.eq_zero_iff_ae_eq_zero.mp htr)
-      exact h.filter_mono (ae_mono hσ.ge)
-    have hx := hLipschitz.mem_zero_of_traceL_eq_zero hb 2 ENNReal.ofNat_ne_top hzero
-    let localTrace := (M k).triangulation.traceFamily (hI k)
-    change poissonBoundaryTrace localTrace Γ (v a) = 0
-    unfold poissonBoundaryTrace
-    rw [ContinuousLinearMap.comp_apply,
-      localTrace.traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top hx, map_zero]
-  obtain ⟨β, hβ, hstable⟩ := exists_stokesRectangleQ1Projection_bStable M R X hX tr hmem
-    hρ ha hh hs hL.le hr.le hball hdiv
+  obtain ⟨β, hβ, hstable⟩ := exists_stokesRectangleQ1Projection_bStable_of_regularOpen
+    M R hreg hρ ha hL.le hr.le hball hdiv
   refine ⟨β ^ 2 / 2, by positivity, ?_⟩
   intro k v p _ _ _ iEdge φ ψ K S
   have hzero (u : X k) := hX k u.property
@@ -325,18 +304,17 @@ set_option maxHeartbeats 4700000 in
 /-- For the fitted enclosed $Q_1$–$Q_1$ family in (8.50), a viscosity-relative
 bound on the two physical $H^1$ winds gives a nonsingular gauged linearization
 and pressure Schur bounds independent of mesh level and basis. The uniform
-Stokes lower constant uses the common-size and aspect assumptions of the
-physical projection stability estimate. Setting the second wind to zero
-gives the Oseen case. -/
+Stokes lower constant uses the locally weighted projection stability
+estimate for whole-side matched, aspect-bounded rectangles. Setting
+the second wind to zero gives the Oseen case. -/
 theorem stokesFittedQ1Q1_linearization_schurBounds
-    {ι : ℕ → Type*} [∀ k, Fintype (ι k)] [∀ k, Nonempty (ι k)]
+    {ι : ℕ → Type*} [∀ k, Fintype (ι k)]
     (hLipschitz : IsLipschitzDomain (Ω : Set V))
     (hb : Bornology.IsBounded (Ω : Set V)) (hc : IsConnected (Ω : Set V))
     (hreg : interior (closure (Ω : Set V)) = (Ω : Set V))
     (M : ∀ k, PoissonRectangleQ1Mesh Ω (ι k))
     (R : ∀ k, PoissonRectangleSideRefinement (M k))
     {ρ : ℝ} (hρ : 1 ≤ ρ) (ha : ∀ k i, ((M k).cells i).aspect ≤ ρ)
-    (hh : ∀ k, (M k).meshSize ≤ 1) (hs : ∀ k i, ((M k).cells i).size = (M k).meshSize)
     (E : NavierStokesL4Embedding Ω) :
     ∃ α > 0, ∃ γ > 0, ∀ k {v p : Type*} [Fintype v] [Fintype p] [DecidableEq v] [DecidableEq p],
       let hI := (M k).triangulation.interiorEdgesSubset_of_regularOpen hreg
@@ -355,7 +333,7 @@ theorem stokesFittedQ1Q1_linearization_schurBounds
   obtain ⟨r, hr, hball⟩ := hb.subset_ball_lt 0 (0 : V)
   obtain ⟨α, hα, hcoer⟩ := exists_stokesZeroBoundaryVelocity_coercivity hr.le hball
   obtain ⟨γ, hγ, hStokes⟩ := stokesFittedQ1Q1_stokesSchurBounds hLipschitz hb hc hreg
-    M R hρ ha hh hs
+    M R hρ ha
   refine ⟨α, hα, γ, hγ, ?_⟩
   intro k v p _ _ _ _ hI φ ψ z w ν δ hδ hδν hwind K F S
   have hν := hδ.trans_lt hδν
