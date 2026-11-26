@@ -1,0 +1,25 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesBrickTensorCoarseTransferFactor'
+source = 'elman2014finite, Lemma 3.8 and (3.126)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorTiling.correctedAveraging_tileMoments'
+source = 'elman2014finite, Lemma 3.8 and (3.126)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorTiling.exists_coarseLift_of_commonWidths'
+source = 'elman2014finite, Lemma 3.8 and (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesBrickTaylorHood_uniformCoarseLift_tensorBox'
+source = 'elman2014finite, Lemma 3.8 and (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesBrickTaylorHood_uniformCoarsePressureTest_tensorBox'
+source = 'elman2014finite, Lemma 3.8 and (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesBrickTaylorHood_uniformInfSup_tensorBox'
+source = 'elman2014finite, Lemma 3.8 and (3.126)–(3.129)'

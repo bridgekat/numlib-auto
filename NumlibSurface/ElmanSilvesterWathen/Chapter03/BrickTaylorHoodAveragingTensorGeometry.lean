@@ -102,7 +102,8 @@ theorem averagingNear_of_mem_closures {i j : J} {x : V}
     have ht := G.knot_lt k (Nat.lt_of_not_ge hn) (stokesBrickFineTensorCoord_lt j k).le
     exact (not_lt_of_ge (hr.1.trans hl.2)) ht
 
-private theorem exterior_face_of_endpoint (i : J) (a : Fin 3) (upper : Bool)
+/-- A local face on a global tensor endpoint lies in the exterior frontier. -/
+theorem exterior_face_of_endpoint (i : J) (a : Fin 3) (upper : Bool)
     (he : G.lower i a + (if upper then G.width i a else 0) =
       G.knot a (if upper then stokesBrickFineTensorCount nx ny nz a else 0)) :
     ∀ y ∈ C[i].traceParameterBox a, C[i].tracePoint a upper y ∈ frontier (Ω : Set V) := by

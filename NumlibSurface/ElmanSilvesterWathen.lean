@@ -292,6 +292,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAveragingEsti
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAveragingTensorGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAveragingDiscrepancy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAveragingStability
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorFineFaces
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorTileBalance
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodApproximation
@@ -1374,8 +1377,12 @@ GMRES bound for exact invertible block preconditioning.
   bricks. The integrated physical traces agree on shared faces and control
   the mean differences. Under common comparable widths, the gradient and
   weighted face residual bounds are mesh-uniform. The tensor geometry
-  derives common widths from a per-brick aspect ratio bound. The coarse
-  lift requires the signed assembly of the tile trace rows.
+  derives common widths from a per-brick aspect ratio bound. The signed
+  fine-face rows assemble into the physical tile divergence moments.
+  Faces inside a tile cancel and homogeneous exterior traces vanish.
+  The corrected Q₂ map and the continuous inverse give a uniform full H¹
+  coarse lift and enclosed inf–sup on fixed Cartesian boxes with the
+  fitted tensor grid and shape-comparable physical plate certificates.
 * **Section 4.2** (reading). The enclosed-flow lower bound (4.9) is on the
   mass-orthogonal complement of the hydrostatic pressure line. The ideal
   three-step MINRES bound allows earlier convergence.

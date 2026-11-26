@@ -15,7 +15,8 @@ noncomputable section
 
 local notation "V" => FlowSpace 3
 
-private theorem hOne_norm_le_gradient {Ω : Opens V} {α : ℝ} (hα : 0 < α)
+/-- Stokes energy coercivity bounds the full Sobolev norm by the gradient norm. -/
+theorem stokesBrickTaylorHood_norm_le_gradient_of_coercivity {Ω : Opens V} {α : ℝ} (hα : 0 < α)
     (v : StokesVelocity Ω) (hv : α * ‖v‖ ^ 2 ≤ stokesVelocityForm Ω v v) :
     ‖v‖ ≤ (Real.sqrt α)⁻¹ * stokesVelocityGradientNorm v := by
   have hs := (le_div_iff₀ hα).2 ((mul_comm _ _).trans_le hv)
@@ -57,7 +58,7 @@ theorem stokesBrickTaylorHood_uniformInfSup_of_tileFluxLift
   intro I A _ _ M T h hh hshape hlift
   let X := stokesBrickTaylorHoodVelocity M
   have hnorm (v : X) : ‖v‖ ≤ C * stokesVelocityGradientNorm v.val :=
-    hOne_norm_le_gradient hα v.val (hcoer v.val
+    stokesBrickTaylorHood_norm_le_gradient_of_coercivity hα v.val (hcoer v.val
       (stokesBrickTaylorHoodVelocity_le_zeroBoundary M v.property))
   refine hsplit X (stokesBrickTaylorHoodMeanZero M) T.coarseSpace ?_ ?_
   · intro p
