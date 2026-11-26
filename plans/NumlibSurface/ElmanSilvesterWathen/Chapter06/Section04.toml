@@ -82,29 +82,6 @@ source = '''elman2014finite, Remark 6.10
 '''
 
 [[node]]
-id = "theorem_6_9_corrected"
-kind = "theorem"
-source = '''
-elman2014finite, Theorem 6.9, corrected (6.65)
-'''
-desc = '''
-The fitted rectangular Q₁ correction and the corrected uniform upper
-bound are proved for conforming Galerkin and the assembled streamline
-method with (6.44). The Clément interpolant preserves trace and has
-physical gradient stability. The streamline defect is bounded through
-the actual cell wind and its specified comparison with the representative
-wind. The estimator weights volume oscillation by h_T/ε and includes
-the arclength residual components unresolved by the midpoint shapes.
-For fitted triangles the physical cubic and edge correction solve and
-its cell residual and arclength bounds are proved. Assemble the fitted
-triangular streamline bound using the weighted averaging defects.
-'''
-deps = ["convectionDiffusion_residualIdentity_rectangular", "theorem_6_9_corrected_conditional",
-        "convectionCorrectionBubbleSpace", "theorem_6_9_rectangular_galerkin",
-        "theorem_6_9_rectangularQ1",
-        "exists_convectionTriangleCorrection_controls_weightedResidual"]
-
-[[node]]
 id = "triangulationResidualAction_eq_cellPairings"
 source = 'elman2014finite, (6.62)–(6.64), actual cell and edge pairings'
 

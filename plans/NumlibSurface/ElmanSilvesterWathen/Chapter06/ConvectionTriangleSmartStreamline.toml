@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "convectionTriangleP1BrokenH2"
+source = 'elman2014finite, (6.21), (6.40), (6.44), triangular extension of Theorem 6.9'
+
+[[node]]
+id = "convectionTriangleP1BrokenH2_laplacian_zero"
+source = 'elman2014finite, (6.21), (6.40), (6.44), triangular extension of Theorem 6.9'
+
+[[node]]
+id = "theorem_6_9_triangularP1"
+source = 'elman2014finite, (6.21), (6.40), (6.44), triangular extension of Theorem 6.9'
+
+[[node]]
+id = "theorem_6_9_triangularP1_galerkin"
+source = 'elman2014finite, (6.21), (6.40), (6.44), triangular extension of Theorem 6.9'

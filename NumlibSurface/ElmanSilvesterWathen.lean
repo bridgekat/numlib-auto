@@ -530,6 +530,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.ConvectionRectangleCorrectio
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.ConvectionRectangleReliability
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.ConvectionTriangleCorrectionShapes
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.ConvectionTriangleCorrectionRecovery
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.ConvectionTriangleResidualDual
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.ConvectionTriangleReliability
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.TriangleStreamlineLength
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.ConvectionTriangleSmartStreamline
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.ConvectionReliabilityTheorem
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.ConvectionFaceMoments
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineError
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section05
@@ -1363,8 +1368,11 @@ GMRES bound for exact invertible block preconditioning.
 * **Equations (6.61)–(6.62)** (correction). The outgoing computed Neumann derivative minus
   the prescribed derivative is the flux residual subtracted in the local equation.
 * **Theorem 6.9 and Remark 6.10** (correction). Zero wind can hide nonzero cell oscillation
-  in (6.65). The corrected weight is $h_T/\epsilon$ under the residual test stability
-  hypotheses. Constant data on rectangular $Q_1$ cells can still produce oscillation.
+  in (6.65). The corrected estimate uses the volume weight $h_T/\epsilon$ and the
+  arclength residual outside the midpoint test direction. Both fitted rectangular
+  $Q_1$ methods use this estimate. The fitted triangular $P_1$ extension treats
+  full essential trace and uses the physical directional chord in (6.44).
+  Constant data on rectangular $Q_1$ cells can still produce oscillation.
 * **Section 6.5** (correction). The Neumann load uses the viscosity factor from (6.15).
   At small mesh Péclet number a high Q₁ mode can have two negative roots.
 * **Problem 6.1** (correction). The blow-up of the interval bubble derivative is at

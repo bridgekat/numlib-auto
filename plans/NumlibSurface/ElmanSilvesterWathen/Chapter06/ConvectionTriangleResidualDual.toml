@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "convectionTriangleReliabilitySq"
+source = 'elman2014finite, (6.62), (6.64), Problem 6.8, triangular residual weights'
+
+[[node]]
+id = "exists_convectionTriangleWeightedSq_le_reliabilitySq"
+source = 'elman2014finite, (6.62), (6.64), Problem 6.8, triangular residual weights'
+
+[[node]]
+id = "convectionDiffusionTriangle_residualDual_eq"
+source = 'elman2014finite, (6.62), (6.64), Problem 6.8, triangular residual weights'
+
+[[node]]
+id = "convectionStreamlineDefect_abs_le"
+source = 'elman2014finite, (6.62), (6.64), Problem 6.8, triangular residual weights'
