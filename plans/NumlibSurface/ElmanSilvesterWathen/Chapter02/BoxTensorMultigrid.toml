@@ -1,0 +1,125 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = "poissonBoxQ1Cell"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxQ1Shape"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxQ1ElementMass"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxQ1ElementStiffness"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxQ1ElementMass_tensor"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxQ1ElementStiffness_tensor"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxDirectionalWeights"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxTensorStencil"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxCellCenter"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxPhysicalStiffness"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxPhysicalStiffness_eq"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxPhysicalMass"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxPhysicalMass_eq"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxTensorStencil_posDef"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxDirectionalWeights_smul"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxQ1NodalHat"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxInteriorVertex"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxQ1Prolong_physical"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxLevelMatrix"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxLevel_extent"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxLevelMatrix_eq"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxLevel_galerkin"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxLevelScale"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxLevelScale_pos"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxLevelMatrix_posDef"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxTensorStencil_cube"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxJacobiConstant"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxJacobiDenominator"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxJacobiDenominator_pos"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxJacobiDenominator_eq"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"
+
+[[node]]
+id = "poissonBoxLevelJacobi_spectral"
+source = "elman2014finite, §2.5.3, fixed-box geometry, assembly and smoothing"

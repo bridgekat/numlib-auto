@@ -280,11 +280,15 @@ RectangularTensorMultigrid supplies the physical assembly, Galerkin transfer,
 point-Jacobi enclosure and scaled mass bound for fixed rectangular dyadic grids.
 RectangularTensorCycles proves (2.54) by comparison in the common tensor sine
 basis and the corresponding uniform cycle contraction on those grids.
+BoxTensorMultigrid verifies physical assembly, Galerkin transfer and
+point-Jacobi smoothing for fixed boxes with independent side lengths.
+BoxTensorCycles transfers (2.58) from the cube and proves the physical
+W- and V-cycle estimates for simultaneous dyadic refinement of the axes.
 Establish the other physical quasi-uniform low-order Poisson hierarchy
 instances in two and three dimensions, including their transfer, scaled
 approximation and Jacobi spectral bounds.
 '''
-deps = ["theorem_2_15_physicalSquareQ1", "poissonApproximationProperty_threeDimensional", "PoissonP1RedHierarchy.approximation", "poissonP1RedFamily_dampedJacobi_spectral", "theorem_2_15_planarP1Red", "theorem_2_15_planarP1Red_pointJacobi", "theorem_2_15_physicalRectangleQ1"]
+deps = ["theorem_2_15_physicalSquareQ1", "poissonApproximationProperty_threeDimensional", "PoissonP1RedHierarchy.approximation", "poissonP1RedFamily_dampedJacobi_spectral", "theorem_2_15_planarP1Red", "theorem_2_15_planarP1Red_pointJacobi", "theorem_2_15_physicalRectangleQ1", "theorem_2_15_physicalBoxQ1"]
 source = 'elman2014finite, Theorem 2.15, geometric hypotheses'
 
 [[node]]
@@ -486,11 +490,15 @@ RectangularTensorMultigrid supplies the physical assembly, Galerkin transfer,
 point-Jacobi enclosure and scaled mass bound for fixed rectangular dyadic grids.
 RectangularTensorCycles proves (2.54) by comparison in the common tensor sine
 basis and the corresponding uniform cycle contraction on those grids.
+BoxTensorMultigrid verifies physical assembly, Galerkin transfer and
+point-Jacobi smoothing for fixed boxes with independent side lengths.
+BoxTensorCycles transfers (2.58) from the cube and proves the physical
+W- and V-cycle estimates for simultaneous dyadic refinement of the axes.
 Extend the result to the other nested low-order conforming Poisson meshes of
 the book, with shape regularity, quasi-uniformity, and homogeneous H² regularity.
 Verify the common approximation constant, the concrete Galerkin prolongations,
 and the common Jacobi spectral enclosure at the correct dimensional scale.'''
-deps = ['theorem_2_14_physicalSquareQ1', 'theorem_2_14_jacobi', 'theorem_2_9', 'poissonApproximationProperty_threeDimensional', 'poissonCoarseMatrix_assembly', "PoissonP1RedHierarchy.approximation", "poissonP1RedFamily_dampedJacobi_spectral", "theorem_2_14_planarP1Red", "theorem_2_14_planarP1Red_pointJacobi", "theorem_2_14_physicalRectangleQ1"]
+deps = ['theorem_2_14_physicalSquareQ1', 'theorem_2_14_jacobi', 'theorem_2_9', 'poissonApproximationProperty_threeDimensional', 'poissonCoarseMatrix_assembly', "PoissonP1RedHierarchy.approximation", "poissonP1RedFamily_dampedJacobi_spectral", "theorem_2_14_planarP1Red", "theorem_2_14_planarP1Red_pointJacobi", "theorem_2_14_physicalRectangleQ1", "theorem_2_14_physicalBoxQ1"]
 
 [[node]]
 id = 'poissonAxisScatter_toeplitz'

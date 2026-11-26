@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = "poissonBoxQ1Approximation_of_weights"
+source = "elman2014finite, (2.58), cubic comparison on a physical fixed box"
+
+[[node]]
+id = "poissonBoxQ1Approximation_uniform"
+source = "elman2014finite, (2.58), cubic comparison on a physical fixed box"
+
+[[node]]
+id = "poissonBoxQ1VCycle"
+source = "elman2014finite, Algorithm 2.7, physical point-Jacobi cycle on a box"
+
+[[node]]
+id = "poissonBoxQ1WCycle"
+source = "elman2014finite, Algorithm 2.7, physical point-Jacobi cycle on a box"
+
+[[node]]
+id = "theorem_2_15_physicalBoxQ1"
+source = "elman2014finite, Theorem 2.15, physical point-Jacobi V-cycle on a box"
+
+[[node]]
+id = "theorem_2_14_physicalBoxQ1"
+source = "elman2014finite, Theorem 2.14, physical point-Jacobi W-cycle on a box"
