@@ -1,0 +1,29 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.refinedKnot'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.refinedKnot_even'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.refinedKnot_odd'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.refinedKnot_strictMonoOn'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.q1_node_coordinate'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.q2_node_coordinate'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.q2_node_ordinal_eq'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'

@@ -286,6 +286,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileFaceTrans
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorGrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorTileIndex
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorInterfaces
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorKnotNodes
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorKnotPlates
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodIntegratedTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPhysicalTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodNodalAveraging
@@ -296,6 +298,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAveragingStab
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorFineFaces
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorTileBalance
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorInfSup
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorKnotInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodApproximation
@@ -1390,6 +1393,9 @@ GMRES bound for exact invertible block preconditioning.
   The corrected Q₂ map and the continuous inverse give a uniform full H¹
   coarse lift and enclosed inf–sup on fixed Cartesian boxes with the
   fitted tensor grid and shape-comparable physical plate certificates.
+  Ordered knots and the fitted Cartesian charts construct the paired plates
+  with exact pressure-vertex and free velocity-node incidences. A per-brick
+  aspect bound suffices for uniform enclosed Q₂–Q₁ stability on these grids.
 * **Section 4.2** (reading). The enclosed-flow lower bound (4.9) is on the
   mass-orthogonal complement of the hydrostatic pressure line. The ideal
   three-step MINRES bound allows earlier convergence.

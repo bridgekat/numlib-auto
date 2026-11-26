@@ -229,8 +229,10 @@ traces. The concrete corrected Q₂ velocity preserves the physical tile moments
 On a fixed positive-width box it gives a uniform full H¹ coarse lift, the
 projected-pressure test of (3.126), and the uniform enclosed Q₂–Q₁ inf–sup
 bound under the fitted tensor and shape-comparable physical plate hypotheses.
-Constructing the physical plate certificates directly from tensor knots and
-Q₂–P_{−1} stability remain open.
+Ordered knots and the fitted Cartesian charts construct the paired plates with
+exact pressure-vertex and free velocity-node incidences. The resulting uniform
+brick Q₂–Q₁ bound uses only the per-brick aspect bound on the fitted grids.
+Q₂–P_{−1} stability remains open.
 '''
 source = 'elman2014finite, §3.3.4, (3.100)'
 deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
@@ -299,7 +301,11 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "StokesBrickTaylorHoodTensorTiling.averagingNormalResidual_tileBalance",
         "stokesBrickTaylorHood_uniformCoarseLift_tensorBox",
         "stokesBrickTaylorHood_uniformCoarsePressureTest_tensorBox",
-        "stokesBrickTaylorHood_uniformInfSup_tensorBox"]
+        "stokesBrickTaylorHood_uniformInfSup_tensorBox",
+        "StokesBrickTaylorHoodTensorGrid.pairedPlate",
+        "StokesBrickTaylorHoodTensorGrid.pairedPlate_width",
+        "StokesBrickTaylorHoodTensorGrid.pairedTiling",
+        "stokesBrickTaylorHood_uniformInfSup_tensorKnots"]
 
 [[node]]
 id = 'q1p0MacroelementCellIntegral_eq_cartesian'

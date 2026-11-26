@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesBrickTaylorHood_uniformInfSup_tensorKnots'
+source = 'elman2014finite, §3.3.4 and Lemma 3.8'
