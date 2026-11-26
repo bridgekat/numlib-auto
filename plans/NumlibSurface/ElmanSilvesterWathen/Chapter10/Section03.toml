@@ -109,23 +109,6 @@ id = 'unsteadyOseenComponentBlocks'
 source = 'elman2014finite, (10.40)'
 
 [[node]]
-id = 'unsteadyOseenPreconditionerOtherGeometry'
-kind = 'theorem'
-source = 'elman2014finite, §10.3, Example 10.1.3 and Figure 10.11'
-desc = '''
-Extend the strong-outlet full pressure completion and comparison to the
-backward-facing step and other element or boundary geometries using the
-appropriate stability and auxiliary boundary assumptions. On fitted rectangular
-Taylor–Hood meshes of bounded connected planar Lipschitz domains with an
-exposed natural boundary region, the exact Oseen Schur limit and the full
-diagonal-mass pressure Laplacian satisfy the uniform quadratic comparison.
-The fitted Poiseuille square is treated by unsteadyOseenPreconditionerGeometry.
-The iteration histories in Figure 10.11 are numerical results.
-'''
-deps = ["unsteadyOseenPreconditionerGeometry",
-        "fittedNaturalOutlet_unsteadyOseen_smallStep_schur"]
-
-[[node]]
 id = 'boundaryRamp_midpoint_strict'
 source = 'elman2014finite, §10.3, footnote 8'
 

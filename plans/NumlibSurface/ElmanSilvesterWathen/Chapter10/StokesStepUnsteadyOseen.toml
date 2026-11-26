@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter10'
+
+[[node]]
+id = 'stokesStep_unsteadyOseen_smallStep_schur'
+source = 'elman2014finite, Section 10.3 and Example 10.1.3, physical step Oseen Schur comparison'

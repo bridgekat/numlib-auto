@@ -27,14 +27,22 @@ section BlockMass
 
 variable {f o : Type*} [Fintype f] [Fintype o] [DecidableEq f] [DecidableEq o]
 
-private def massSplit (Q : Matrix (f ⊕ o) (f ⊕ o) ℝ) : Matrix (f ⊕ o) (f ⊕ o) ℝ :=
+/-- The triangular coordinate map separates a volume mass into the
+free mass and the mass of the orthogonal outlet lift. -/
+def strongOutletMassCoordinates (Q : Matrix (f ⊕ o) (f ⊕ o) ℝ) : Matrix (f ⊕ o) (f ⊕ o) ℝ :=
   fromBlocks 1 (Q.toBlocks₁₁⁻¹ * Q.toBlocks₁₂) 0 1
 
-private theorem massSplit_isUnit (Q : Matrix (f ⊕ o) (f ⊕ o) ℝ) : IsUnit (massSplit Q) :=
+/-- The mass-orthogonal coordinate change is invertible. -/
+theorem strongOutletMassCoordinates_isUnit (Q : Matrix (f ⊕ o) (f ⊕ o) ℝ) :
+    IsUnit (strongOutletMassCoordinates Q) :=
   isUnit_fromBlocks_zero₂₁.mpr ⟨isUnit_one, isUnit_one⟩
 
-private theorem massSplit_factor {Q : Matrix (f ⊕ o) (f ⊕ o) ℝ} (hQ : Q.PosDef) :
-    (massSplit Q)ᵀ * fromBlocks Q.toBlocks₁₁ 0 0 Q.schurComplement * massSplit Q = Q := by
+/-- Congruence recovers the full physical mass from the free and orthogonal
+outlet lift masses. -/
+theorem strongOutletMassCoordinates_factor {Q : Matrix (f ⊕ o) (f ⊕ o) ℝ}
+    (hQ : Q.PosDef) :
+    (strongOutletMassCoordinates Q)ᵀ * fromBlocks Q.toBlocks₁₁ 0 0 Q.schurComplement *
+      strongOutletMassCoordinates Q = Q := by
   let A := Q.toBlocks₁₁
   let X := A⁻¹ * Q.toBlocks₁₂
   have hA : A.PosDef := hQ.submatrix Sum.inl_injective
@@ -101,7 +109,7 @@ private theorem splitMass_free : (splitMass M).toBlocks₁₁ = poiseuillePCDPre
 outlet coordinate represents its volume-mass-orthogonal lift off the
 free zero-trace pressure space. -/
 def poiseuilleStrongOutletPressureCoordinates : Matrix (J ⊕ O) (J ⊕ O) ℝ :=
-  massSplit (splitMass M)
+  strongOutletMassCoordinates (splitMass M)
 
 /-- The physical volume Gram of the outlet trace lifts orthogonal to the
 free pressure space, expressed on the constrained nodal coordinates. -/
@@ -112,7 +120,7 @@ def poiseuilleStrongOutletLiftMass : Matrix O O ℝ :=
 theorem poiseuilleStrongOutletPressureCoordinates_outlet
     (x : J ⊕ O → ℝ) (i : O) :
     (poiseuilleStrongOutletPressureCoordinates M *ᵥ x) (Sum.inr i) = x (Sum.inr i) := by
-  rw [poiseuilleStrongOutletPressureCoordinates, massSplit, fromBlocks_mulVec,
+  rw [poiseuilleStrongOutletPressureCoordinates, strongOutletMassCoordinates, fromBlocks_mulVec,
     Sum.elim_inr, zero_mulVec, zero_add, one_mulVec]
   rfl
 
@@ -125,7 +133,7 @@ theorem poiseuilleStrongOutletPressureCoordinates_mass :
       (poiseuilleFullPCDMass M).reindex e.symm e.symm := by
   intro e U
   rw [← splitMass_free]
-  exact massSplit_factor (splitMass_posDef M)
+  exact strongOutletMassCoordinates_factor (splitMass_posDef M)
 
 /-- The mass of the outlet lifts is strictly positive definite. -/
 theorem poiseuilleStrongOutletLiftMass_posDef : (poiseuilleStrongOutletLiftMass M).PosDef :=
@@ -203,7 +211,8 @@ theorem poiseuilleStrongOutletPCDReaction_submatrix (ν k : ℝ) (w : W) :
   rw [← he]
   dsimp only [e]
   rw [poiseuilleStrongOutletPCDReaction_blocks]
-  simp only [poiseuilleStrongOutletPressureCoordinates, massSplit, fromBlocks_transpose,
+  simp only [poiseuilleStrongOutletPressureCoordinates, strongOutletMassCoordinates,
+    fromBlocks_transpose,
     transpose_one, transpose_zero, fromBlocks_multiply, Matrix.one_mul, Matrix.mul_one,
     Matrix.zero_mul, Matrix.mul_zero, add_zero, zero_add, toBlocks_fromBlocks₁₁]
 
@@ -214,7 +223,7 @@ theorem poiseuilleStrongOutletPCDReaction_isUnit (ν k : ℝ) (w : W)
     IsUnit (poiseuilleStrongOutletPCDReaction M ν k w) := by
   let e := poiseuilleStrongOutletPressureIndex M
   let U := poiseuilleStrongOutletPressureCoordinates M
-  have hU : IsUnit U := massSplit_isUnit _
+  have hU : IsUnit U := strongOutletMassCoordinates_isUnit _
   have hUt : IsUnit Uᵀ := by simpa only [isUnit_transpose] using hU
   have hO := ((poiseuilleStrongOutletLiftMass_posDef M).smul ho).isUnit
   have hD : IsUnit (fromBlocks (poiseuillePCDReactionMatrix M ν k w) 0 0

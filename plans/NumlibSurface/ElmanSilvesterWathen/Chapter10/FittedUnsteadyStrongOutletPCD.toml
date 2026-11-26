@@ -1,0 +1,29 @@
+namespace = 'ElmanSilvesterWathen.Chapter10'
+
+[[node]]
+id = 'fittedUnsteadyPCDAuxiliaryOseen'
+source = 'elman2014finite, Section 10.3 and (9.37), fitted conservative auxiliary Oseen form'
+
+[[node]]
+id = 'fittedUnsteadyStrongOutletPCDReaction'
+source = 'elman2014finite, Section 10.3, completed fitted auxiliary pressure reaction'
+
+[[node]]
+id = 'fittedUnsteadyStrongOutletPCDReaction_submatrix'
+source = 'elman2014finite, Section 10.3, exact free auxiliary reaction block'
+
+[[node]]
+id = 'fittedUnsteadyStrongOutletPCDReaction_tendsto'
+source = 'elman2014finite, Section 10.3, full reaction limit'
+
+[[node]]
+id = 'fittedUnsteadyStrongOutletPCD_smallStep'
+source = 'elman2014finite, Section 10.3, small-step invertibility and limit of pressure action'
+
+[[node]]
+id = 'fittedUnsteadyStrongOutletPCD'
+source = 'elman2014finite, Section 10.3 and (9.18), completed full pressure action'
+
+[[node]]
+id = 'fittedNaturalOutlet_unsteadyStrongPCD_smallStep_schur'
+source = 'elman2014finite, Section 10.3, fitted Lipschitz natural outlets'

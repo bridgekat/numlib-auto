@@ -183,3 +183,35 @@ source = 'elman2014finite, Example 3.1.2, positive essential surface measure'
 [[node]]
 id = 'stokesStep_exists_openNaturalOutlet'
 source = 'elman2014finite, Example 3.1.2, exposed right outlet of the actual step'
+
+[[node]]
+id = 'stokesStepSideRefinement'
+source = 'elman2014finite, Example 10.1.3, whole-side triangular refinement of physical step squares'
+
+[[node]]
+id = 'stokesStepCell_nontrivial'
+source = 'elman2014finite, Example 10.1.3, distinct cells of the physical step mesh'
+
+[[node]]
+id = 'stokesStepQ1Mesh_aspect'
+source = 'elman2014finite, Example 10.1.3, aspect ratio of the step squares'
+
+[[node]]
+id = 'stokesStepQ1Mesh_meshSize'
+source = 'elman2014finite, Example 10.1.3, width of the step squares'
+
+[[node]]
+id = 'stokesStepQ1Mesh_essentialBoundaryFitted'
+source = 'elman2014finite, Example 10.1.3, five fitted essential walls'
+
+[[node]]
+id = 'stokesStep_naturalBoundary_closure'
+source = 'elman2014finite, Example 10.1.3, physical closed outlet'
+
+[[node]]
+id = 'stokesStepQ1Mesh_naturalOutletFitted'
+source = 'elman2014finite, Example 10.1.3, whole-side fitting of the closed outlet'
+
+[[node]]
+id = 'stokesStep_naturalBoundary_closure_ae_eq'
+source = 'elman2014finite, Example 10.1.3, zero arclength of the outlet endpoints'

@@ -75,3 +75,15 @@ source = 'elman2014finite, §10.3, both PCD bullets after (10.41), fitted Poiseu
 [[node]]
 id = 'poiseuilleStrongOutletPCD_isUnit_of_boundedWind'
 source = 'elman2014finite, §10.3, full pressure action under the viscosity-relative step bound'
+
+[[node]]
+id = 'strongOutletMassCoordinates'
+source = 'elman2014finite, Section 10.3, mass-orthogonal pressure outlet coordinates'
+
+[[node]]
+id = 'strongOutletMassCoordinates_isUnit'
+source = 'elman2014finite, Section 10.3, invertibility of the physical outlet coordinate map'
+
+[[node]]
+id = 'strongOutletMassCoordinates_factor'
+source = 'elman2014finite, Section 10.3, full mass recovery by congruence'

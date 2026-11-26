@@ -2,12 +2,14 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.Analysis.Sobolev.Boundary.HausdorffBoundaryMeasure
 import Numlib.Analysis.Sobolev.Boundary.LipschitzBoundarySupport
 import Numlib.Analysis.Sobolev.DenyLions
 import Numlib.LinearAlgebra.Matrix.SaddlePoint
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PoissonRectangleRefinement
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleLipschitzGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementMassConservation
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletSubinterval
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 
 /-!
@@ -1474,4 +1476,340 @@ theorem stokesStep_exists_openNaturalOutlet (A : ℝ) :
 end StepGeometry
 
 end
+
+noncomputable section
+
+local notation "V" => FlowSpace 2
+
+/-- The physical square cells of the step split along their diagonals
+into a whole-side conforming triangulation. -/
+def stokesStepSideRefinement {m : ℕ} (hm : 0 < m) :
+    PoissonRectangleSideRefinement (stokesStepQ1Mesh hm) :=
+  (stokesStepPartition hm).diagonalSideRefinement (stokesStepPartition_faceToFace hm)
+
+/-- Two distinct physical cells are present on every positive resolution of the step grid. -/
+theorem stokesStepCell_nontrivial {m : ℕ} (hm : 0 < m) : Nontrivial (StokesStepCell m) := by
+  let c : StokesStepCell m := ⟨(⟨m, by omega⟩, ⟨0, by omega⟩), Or.inl le_rfl⟩
+  let d : StokesStepCell m := ⟨(⟨m + 1, by omega⟩, ⟨0, by omega⟩), Or.inl (show m ≤ m + 1 by omega)⟩
+  refine ⟨⟨c, d, ?_⟩⟩
+  intro he
+  have h := congrArg (fun e : StokesStepCell m => e.val.1.val) he
+  change m = m + 1 at h
+  omega
+
+/-- The physical cells have aspect one. -/
+theorem stokesStepQ1Mesh_aspect {m : ℕ} (hm : 0 < m) (i : StokesStepCell m) :
+    ((stokesStepQ1Mesh hm).cells i).aspect = 1 := by
+  change max (stokesStepWidth m / stokesStepWidth m) (stokesStepWidth m / stokesStepWidth m) = 1
+  simp only [div_self (step_width_pos hm).ne', max_self]
+
+/-- The longest edge of the step mesh has length $1/m$. -/
+theorem stokesStepQ1Mesh_meshSize {m : ℕ} (hm : 0 < m) [Nonempty (StokesStepCell m)] :
+    (stokesStepQ1Mesh hm).meshSize = stokesStepWidth m := by
+  apply le_antisymm
+  · unfold PoissonRectangleQ1Mesh.meshSize
+    apply Finset.sup'_le
+    intro i _
+    change max (stokesStepWidth m) (stokesStepWidth m) ≤ stokesStepWidth m
+    rw [max_self]
+  · obtain ⟨i⟩ := (inferInstance : Nonempty (StokesStepCell m))
+    have h := (stokesStepQ1Mesh hm).size_le_meshSize i
+    change max (stokesStepWidth m) (stokesStepWidth m) ≤ _ at h
+    rwa [max_self] at h
+
+private def stepAxisSegment (i j : Fin 2) (c a b : ℝ) : Set V :=
+  {x | x i = c ∧ a ≤ x j ∧ x j ≤ b}
+
+private theorem stepAxisSegment_convex (i j : Fin 2) (c a b : ℝ) :
+    Convex ℝ (stepAxisSegment i j c a b) := by
+  let L (k : Fin 2) := (EuclideanSpace.proj k : V →L[ℝ] ℝ).toLinearMap
+  change Convex ℝ (L i ⁻¹' {c} ∩ L j ⁻¹' Icc a b)
+  exact ((convex_singleton c).linear_preimage (L i)).inter
+    ((convex_Icc a b).linear_preimage (L j))
+
+set_option maxHeartbeats 5200000 in
+-- Each wall side is selected using the exact physical coordinate subdivisions.
+private theorem stepWall_exists_cellSide {m : ℕ} (hm : 0 < m) {x : V} (hx : stepWall x) :
+    ∃ (c : StokesStepCell m) (e : Fin 4), x ∈ (stokesStepRectangle hm c).edge e ∧
+      ∀ y ∈ (stokesStepRectangle hm c).edge e, stepWall y := by
+  let hmono := (stepCoord_strictMono hm).monotone
+  rcases hx with ⟨hfix, hlo, hup⟩ | ⟨hfix, hlo, hup⟩ | ⟨hfix, hlo, hup⟩ |
+      ⟨hfix, hlo, hup⟩ | ⟨hfix, hlo, hup⟩
+  · have hy : x 1 ∈ Icc (stepCoord m m) (stepCoord m (2 * m)) := by
+      simpa only [stepCoord_step hm, stepCoord_top hm, mem_Icc] using And.intro hlo hup
+    obtain ⟨j, hj, hj', hy'⟩ := stepCoord_exists_closed_cell hm (by omega) hy
+    let c : StokesStepCell m := ⟨(⟨0, by omega⟩, ⟨j, hj'⟩), Or.inr hj⟩
+    refine ⟨c, 3, ?_, ?_⟩
+    · simpa [c, PoissonRectangle.edge, PoissonRectangle.edgeStart, PoissonRectangle.edgeEnd,
+        stokesStepRectangle_vertex] using step_vsegment hm
+          (by simpa only [stepCoord_zero] using hfix) hy'
+    · have hh (l : ℕ) (hl : m ≤ l) (hl' : l ≤ 2 * m) :
+          stokesStepVertex m 0 l ∈ stepAxisSegment 0 1 (-1) 0 1 := by
+        simp only [stepAxisSegment, mem_ofPred_eq, stokesStepVertex,
+          planeVector_zero_coord, planeVector_one_coord]
+        change stepCoord m 0 = -1 ∧ 0 ≤ stepCoord m l ∧ stepCoord m l ≤ 1
+        rw [stepCoord_zero, ← stepCoord_step hm, ← stepCoord_top hm]
+        exact ⟨rfl, hmono hl, hmono hl'⟩
+      have hsub := (stepAxisSegment_convex 0 1 (-1) 0 1).segment_subset
+        (hh j hj hj'.le) (hh (j + 1) (by omega) (by omega))
+      intro y hy
+      exact Or.inl (hsub (by
+        simpa [c, PoissonRectangle.edge, PoissonRectangle.edgeStart, PoissonRectangle.edgeEnd,
+          stokesStepRectangle_vertex] using hy))
+  · have hx' : x 0 ∈ Icc (stepCoord m 0) (stepCoord m (6 * m)) := by
+      simpa only [stepCoord_zero, stepCoord_right hm, mem_Icc] using And.intro hlo hup
+    obtain ⟨i, _, hi', hx''⟩ := stepCoord_exists_closed_cell hm (by omega) hx'
+    have hj : 2 * m - 1 + 1 = 2 * m := by omega
+    let c : StokesStepCell m :=
+      ⟨(⟨i, hi'⟩, ⟨2 * m - 1, by omega⟩), Or.inr (show m ≤ 2 * m - 1 by omega)⟩
+    refine ⟨c, 2, ?_, ?_⟩
+    · simpa [c, PoissonRectangle.edge, PoissonRectangle.edgeStart, PoissonRectangle.edgeEnd,
+        stokesStepRectangle_vertex, hj] using step_hsegment hm hx''
+          (by simpa only [stepCoord_top hm] using hfix)
+    · have hh (l : ℕ) (hl : l ≤ 6 * m) :
+          stokesStepVertex m l (2 * m) ∈ stepAxisSegment 1 0 1 (-1) 5 := by
+        simp only [stepAxisSegment, mem_ofPred_eq, stokesStepVertex,
+          planeVector_zero_coord, planeVector_one_coord]
+        change stepCoord m (2 * m) = 1 ∧ -1 ≤ stepCoord m l ∧ stepCoord m l ≤ 5
+        rw [stepCoord_top hm, ← stepCoord_zero m, ← stepCoord_right hm]
+        exact ⟨rfl, hmono (Nat.zero_le _), hmono hl⟩
+      have hsub := (stepAxisSegment_convex 1 0 1 (-1) 5).segment_subset
+        (hh i hi'.le) (hh (i + 1) (by omega))
+      intro y hy
+      exact Or.inr (Or.inl (hsub (by
+        simpa [c, PoissonRectangle.edge, PoissonRectangle.edgeStart, PoissonRectangle.edgeEnd,
+          stokesStepRectangle_vertex, hj] using hy)))
+  · have hx' : x 0 ∈ Icc (stepCoord m m) (stepCoord m (6 * m)) := by
+      simpa only [stepCoord_step hm, stepCoord_right hm, mem_Icc] using And.intro hlo hup
+    obtain ⟨i, hi, hi', hx''⟩ := stepCoord_exists_closed_cell hm (by omega) hx'
+    let c : StokesStepCell m := ⟨(⟨i, hi'⟩, ⟨0, by omega⟩), Or.inl hi⟩
+    refine ⟨c, 0, ?_, ?_⟩
+    · simpa [c, PoissonRectangle.edge, PoissonRectangle.edgeStart, PoissonRectangle.edgeEnd,
+        stokesStepRectangle_vertex] using step_hsegment hm hx''
+          (by simpa only [stepCoord_zero] using hfix)
+    · have hh (l : ℕ) (hl : m ≤ l) (hl' : l ≤ 6 * m) :
+          stokesStepVertex m l 0 ∈ stepAxisSegment 1 0 (-1) 0 5 := by
+        simp only [stepAxisSegment, mem_ofPred_eq, stokesStepVertex,
+          planeVector_zero_coord, planeVector_one_coord]
+        change stepCoord m 0 = -1 ∧ 0 ≤ stepCoord m l ∧ stepCoord m l ≤ 5
+        rw [stepCoord_zero, ← stepCoord_step hm, ← stepCoord_right hm]
+        exact ⟨rfl, hmono hl, hmono hl'⟩
+      have hsub := (stepAxisSegment_convex 1 0 (-1) 0 5).segment_subset
+        (hh i hi hi'.le) (hh (i + 1) (by omega) (by omega))
+      intro y hy
+      exact Or.inr (Or.inr (Or.inl (hsub (by
+        simpa [c, PoissonRectangle.edge, PoissonRectangle.edgeStart, PoissonRectangle.edgeEnd,
+          stokesStepRectangle_vertex] using hy))))
+  · have hy : x 1 ∈ Icc (stepCoord m 0) (stepCoord m m) := by
+      simpa only [stepCoord_zero, stepCoord_step hm, mem_Icc] using And.intro hlo hup
+    obtain ⟨j, _, hj, hy'⟩ := stepCoord_exists_closed_cell hm hm hy
+    let c : StokesStepCell m := ⟨(⟨m, by omega⟩, ⟨j, by omega⟩), Or.inl le_rfl⟩
+    refine ⟨c, 3, ?_, ?_⟩
+    · simpa [c, PoissonRectangle.edge, PoissonRectangle.edgeStart, PoissonRectangle.edgeEnd,
+        stokesStepRectangle_vertex] using step_vsegment hm
+          (by simpa only [stepCoord_step hm] using hfix) hy'
+    · have hh (l : ℕ) (hl : l ≤ m) :
+          stokesStepVertex m m l ∈ stepAxisSegment 0 1 0 (-1) 0 := by
+        simp only [stepAxisSegment, mem_ofPred_eq, stokesStepVertex,
+          planeVector_zero_coord, planeVector_one_coord]
+        change stepCoord m m = 0 ∧ -1 ≤ stepCoord m l ∧ stepCoord m l ≤ 0
+        rw [← stepCoord_zero m, ← stepCoord_step hm]
+        exact ⟨rfl, hmono (Nat.zero_le _), hmono hl⟩
+      have hsub := (stepAxisSegment_convex 0 1 0 (-1) 0).segment_subset
+        (hh j hj.le) (hh (j + 1) (by omega))
+      intro y hy
+      exact Or.inr (Or.inr (Or.inr (Or.inl (hsub (by
+        simpa [c, PoissonRectangle.edge, PoissonRectangle.edgeStart, PoissonRectangle.edgeEnd,
+          stokesStepRectangle_vertex] using hy)))))
+  · have hx' : x 0 ∈ Icc (stepCoord m 0) (stepCoord m m) := by
+      simpa only [stepCoord_zero, stepCoord_step hm, mem_Icc] using And.intro hlo hup
+    obtain ⟨i, _, hi, hx''⟩ := stepCoord_exists_closed_cell hm hm hx'
+    let c : StokesStepCell m := ⟨(⟨i, by omega⟩, ⟨m, by omega⟩), Or.inr le_rfl⟩
+    refine ⟨c, 0, ?_, ?_⟩
+    · simpa [c, PoissonRectangle.edge, PoissonRectangle.edgeStart, PoissonRectangle.edgeEnd,
+        stokesStepRectangle_vertex] using step_hsegment hm hx''
+          (by simpa only [stepCoord_step hm] using hfix)
+    · have hh (l : ℕ) (hl : l ≤ m) :
+          stokesStepVertex m l m ∈ stepAxisSegment 1 0 0 (-1) 0 := by
+        simp only [stepAxisSegment, mem_ofPred_eq, stokesStepVertex,
+          planeVector_zero_coord, planeVector_one_coord]
+        change stepCoord m m = 0 ∧ -1 ≤ stepCoord m l ∧ stepCoord m l ≤ 0
+        rw [← stepCoord_zero m, ← stepCoord_step hm]
+        exact ⟨rfl, hmono (Nat.zero_le _), hmono hl⟩
+      have hsub := (stepAxisSegment_convex 1 0 0 (-1) 0).segment_subset
+        (hh i hi.le) (hh (i + 1) (by omega))
+      intro y hy
+      exact Or.inr (Or.inr (Or.inr (Or.inr (hsub (by
+        simpa [c, PoissonRectangle.edge, PoissonRectangle.edgeStart, PoissonRectangle.edgeEnd,
+          stokesStepRectangle_vertex] using hy)))))
+
+private theorem stepWall_mem_essential {A : ℝ} {x : V}
+    (hc : x ∈ closure stepDomain) (hx : stepWall x) :
+    x ∈ (example_3_1_2 A).essentialBoundary := by
+  have hD : x ∉ stepDomain := by
+    rintro ⟨⟨⟨hlx, _⟩, hly, huy⟩, hcut⟩
+    rcases hx with ⟨he, hlo, hup⟩ | ⟨he, hlo, hup⟩ | ⟨he, hlo, hup⟩ |
+        ⟨he, hlo, hup⟩ | ⟨he, hlo, hup⟩
+    · linarith
+    · linarith
+    · linarith
+    · exact hcut (by constructor <;> linarith)
+    · exact hcut (by constructor <;> linarith)
+  have hf : x ∈ frontier stepDomain := by
+    rw [isOpen_stepDomain.frontier_eq]
+    exact ⟨hc, hD⟩
+  refine ⟨hf, ?_⟩
+  rintro ⟨hxo, hlo, hup⟩
+  rcases hx with ⟨he, hl, hu⟩ | ⟨he, hl, hu⟩ | ⟨he, hl, hu⟩ |
+    ⟨he, hl, hu⟩ | ⟨he, hl, hu⟩ <;> linarith
+
+/-- All five walls of the physical step are covered by entire sides
+of the fitted mesh. The two outlet endpoints lie on the horizontal walls. -/
+theorem stokesStepQ1Mesh_essentialBoundaryFitted {m : ℕ} (hm : 0 < m) (A : ℝ) :
+    stokesRectangleEssentialBoundaryFitted (stokesStepQ1Mesh hm)
+      (example_3_1_2 A).essentialBoundary := by
+  classical
+  let M := stokesStepQ1Mesh hm
+  let Γ := (example_3_1_2 A).essentialBoundary
+  let sides : Finset (StokesStepCell m × Fin 4) :=
+    Finset.univ.filter fun e => (M.cells e.1).edge e.2 ⊆ Γ
+  refine ⟨sides, Set.Subset.antisymm ?_ ?_⟩
+  · intro x hx
+    obtain ⟨e, he, heₓ⟩ := mem_iUnion₂.mp hx
+    have hΓ : x ∈ Γ := (Finset.mem_filter.mp he).2 heₓ
+    exact ⟨hΓ.1, hΓ⟩
+  · rintro x ⟨_, hx⟩
+    obtain ⟨c, e, he, hwall⟩ := stepWall_exists_cellSide hm (stepWall_of_essential hx)
+    refine mem_iUnion₂.mpr ⟨(c, e), Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, he⟩
+    intro y hy
+    exact stepWall_mem_essential
+      (closure_mono (M.cell_le c) ((M.cells c).edge_subset_closure_cell e hy)) (hwall y hy)
+
+private theorem step_eq_rightVector {x : V} (hx : x 0 = 5) :
+    x = planeVector 5 (x 1) := by
+  apply PiLp.ext
+  intro i
+  fin_cases i
+  · change x 0 = planeVector 5 (x 1) 0
+    simpa only [planeVector_zero_coord] using hx
+  · change x 1 = planeVector 5 (x 1) 1
+    rw [planeVector_one_coord]
+
+private theorem stepNaturalBoundary_eq_image (A : ℝ) :
+    (example_3_1_2 A).naturalBoundary = planeVector 5 '' Ioo (-1 : ℝ) 1 := by
+  ext x
+  constructor
+  · rintro ⟨hx, hy⟩
+    exact ⟨x 1, hy, (step_eq_rightVector hx).symm⟩
+  · rintro ⟨y, hy, rfl⟩
+    exact ⟨planeVector_zero_coord _ _, by rwa [planeVector_one_coord]⟩
+
+/-- The closure of the step's physical open outlet is the entire vertical
+segment at $x=5$ from $y=-1$ to $y=1$. -/
+theorem stokesStep_naturalBoundary_closure (A : ℝ) :
+    closure (example_3_1_2 A).naturalBoundary = {x : V | x 0 = 5 ∧ x 1 ∈ Icc (-1 : ℝ) 1} := by
+  let S := stepAxisSegment 0 1 5 (-1) 1
+  have hS : IsClosed S :=
+    (isClosed_eq (EuclideanSpace.proj (0 : Fin 2)).continuous continuous_const).inter
+      (isClosed_Icc.preimage (EuclideanSpace.proj (1 : Fin 2)).continuous)
+  have hsub : (example_3_1_2 A).naturalBoundary ⊆ S :=
+    fun _ hx => ⟨hx.1, hx.2.1.le, hx.2.2.le⟩
+  apply Set.Subset.antisymm (closure_minimal hsub hS)
+  intro x hx
+  rw [stepNaturalBoundary_eq_image]
+  have hcont : Continuous (planeVector 5) := by unfold planeVector; fun_prop
+  apply image_closure_subset_closure_image hcont
+  refine ⟨x 1, ?_, ?_⟩
+  · rw [closure_Ioo (by norm_num : (-1 : ℝ) < 1).ne]
+    exact hx.2
+  · exact (step_eq_rightVector hx.1).symm
+
+set_option maxHeartbeats 3200000 in
+-- Use each physical right side in the last column, including its endpoints.
+/-- The closed auxiliary pressure outlet is covered by fitted exterior sides,
+and the open physical outlet lies in the step frontier. -/
+theorem stokesStepQ1Mesh_naturalOutletFitted {m : ℕ} (hm : 0 < m) (A : ℝ) :
+    (example_3_1_2 A).naturalBoundary ⊆ frontier stepDomain ∧
+      stokesRectangleEssentialBoundaryFitted (stokesStepQ1Mesh hm)
+        (closure (example_3_1_2 A).naturalBoundary) := by
+  classical
+  let M := stokesStepQ1Mesh hm
+  let S := stepAxisSegment 0 1 5 (-1) 1
+  let sides : Finset (StokesStepCell m × Fin 4) :=
+    Finset.univ.filter fun e => (M.cells e.1).edge e.2 ⊆ S
+  have hCover : S ⊆ M.essentialSides sides := by
+    intro x hx
+    have hx0 : x 0 = stepCoord m (6 * m) := hx.1.trans (stepCoord_right hm).symm
+    have hx1 : x 1 ∈ Icc (stepCoord m 0) (stepCoord m (2 * m)) := by
+      simpa only [stepCoord_zero, stepCoord_top hm]
+        using (show x 1 ∈ Icc (-1 : ℝ) 1 from hx.2)
+    obtain ⟨j, _, hj, hxj⟩ := stepCoord_exists_closed_cell hm (by omega) hx1
+    have hi : 6 * m - 1 + 1 = 6 * m := by omega
+    let c : StokesStepCell m :=
+      ⟨(⟨6 * m - 1, by omega⟩, ⟨j, hj⟩), Or.inl (show m ≤ 6 * m - 1 by omega)⟩
+    have hedge : (M.cells c).edge 1 =
+        segment ℝ (stokesStepVertex m (6 * m) j) (stokesStepVertex m (6 * m) (j + 1)) := by
+      change (stokesStepRectangle hm c).edge 1 = _
+      simp [c, PoissonRectangle.edge, PoissonRectangle.edgeStart, PoissonRectangle.edgeEnd,
+        stokesStepRectangle_vertex, hi]
+    have hmono := (stepCoord_strictMono hm).monotone
+    have hV (l : ℕ) (hl : l ≤ 2 * m) : stokesStepVertex m (6 * m) l ∈ S := by
+      simp only [S, stepAxisSegment, mem_ofPred_eq, stokesStepVertex,
+        planeVector_zero_coord, planeVector_one_coord]
+      change stepCoord m (6 * m) = 5 ∧ -1 ≤ stepCoord m l ∧ stepCoord m l ≤ 1
+      exact ⟨stepCoord_right hm, (stepCoord_zero m).symm ▸ hmono (Nat.zero_le l),
+        stepCoord_top hm ▸ hmono hl⟩
+    have he : (M.cells c).edge 1 ⊆ S := by
+      rw [hedge]
+      exact (stepAxisSegment_convex 0 1 5 (-1) 1).segment_subset
+        (hV j hj.le) (hV (j + 1) (by omega))
+    exact mem_iUnion₂.mpr ⟨(c, 1), Finset.mem_filter.mpr ⟨Finset.mem_univ _, he⟩,
+      hedge.symm ▸ step_vsegment hm hx0 hxj⟩
+  have hSide : M.essentialSides sides ⊆ frontier stepDomain ∩ S := by
+    intro x hx
+    obtain ⟨e, he, hx⟩ := mem_iUnion₂.mp hx
+    have hS : x ∈ S := (Finset.mem_filter.mp he).2 hx
+    have hcl : x ∈ closure stepDomain :=
+      closure_mono (M.cell_le e.1) ((M.cells e.1).edge_subset_closure_cell e.2 hx)
+    refine ⟨?_, hS⟩
+    rw [isOpen_stepDomain.frontier_eq]
+    refine ⟨hcl, fun h => ?_⟩
+    exact h.1.1.2.ne hS.1
+  rw [stokesStep_naturalBoundary_closure]
+  exact ⟨fun _ hx => (hSide (hCover ⟨hx.1, hx.2.1.le, hx.2.2.le⟩)).1,
+    ⟨sides, Set.Subset.antisymm hSide fun _ hx => hCover hx.2⟩⟩
+
+/-- Closing the physical open outlet changes only two arclength-null endpoints. -/
+theorem stokesStep_naturalBoundary_closure_ae_eq (A : ℝ) :
+    closure (example_3_1_2 A).naturalBoundary =ᵐ[stokesStepBoundaryData.σ]
+      (example_3_1_2 A).naturalBoundary := by
+  rw [ae_eq_set]
+  refine ⟨?_, measure_mono_null (fun _ hx => hx.2 (subset_closure hx.1)) measure_empty⟩
+  rw [stokesStep_naturalBoundary_closure]
+  have hsubset :
+      {x : V | x 0 = 5 ∧ x 1 ∈ Icc (-1 : ℝ) 1} \ (example_3_1_2 A).naturalBoundary ⊆
+        ({planeVector 5 (-1)} : Set V) ∪ {planeVector 5 1} := by
+    rintro x ⟨⟨hx, hlo, hup⟩, h⟩
+    by_cases hl : x 1 = -1
+    · left
+      exact (step_eq_rightVector hx).trans (congrArg (planeVector 5) hl)
+    · right
+      have hu : x 1 = 1 := by
+        by_contra hn
+        exact h ⟨hx, lt_of_le_of_ne hlo (Ne.symm hl), lt_of_le_of_ne hup hn⟩
+      exact (step_eq_rightVector hx).trans (congrArg (planeVector 5) hu)
+  apply measure_mono_null hsubset
+  have hσ : stokesStepBoundaryData.σ = μH[1].restrict (frontier stepDomain) :=
+    stokesStepDomain_isLipschitzDomain.boundaryData_σ_eq_restrict_hausdorffArclength
+      (Ω := stokesStepOpenDomain) stokesStepDomain_bounded
+  rw [hσ]
+  let μ : Measure V := μH[1]
+  have : NullSingletonClass μ := Measure.nullSingletonClass_hausdorff V (by norm_num)
+  have hnull : μ (({planeVector 5 (-1)} : Set V) ∪ {planeVector 5 1}) = 0 :=
+    measure_union_null (measure_singleton _) (measure_singleton _)
+  rw [Measure.restrict_apply (by measurability)]
+  exact measure_mono_null inter_subset_left hnull
+
+end
+
 end ElmanSilvesterWathen.Chapter03
