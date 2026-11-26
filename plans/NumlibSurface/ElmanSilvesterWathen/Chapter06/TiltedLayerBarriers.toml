@@ -1,0 +1,65 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "tiltedLayerCoordinate"
+source = 'elman2014finite, Example 6.1.3, (6.8) and Figure 6.4'
+
+[[node]]
+id = "tiltedLayerSideBarrier"
+source = 'elman2014finite, Example 6.1.3, (6.8) and Figure 6.4'
+
+[[node]]
+id = "tiltedLayerTopBarrier"
+source = 'elman2014finite, Example 6.1.3, (6.8) and Figure 6.4'
+
+[[node]]
+id = "tiltedLayerLeftBarrier"
+source = 'elman2014finite, Example 6.1.3, (6.8) and Figure 6.4'
+
+[[node]]
+id = "tiltedLayerStrictTest"
+source = 'elman2014finite, Example 6.1.3, (6.8) and Figure 6.4'
+
+[[node]]
+id = "tiltedLayerBarriers_regular"
+source = 'elman2014finite, Example 6.1.3, (6.8) and Figure 6.4'
+
+[[node]]
+id = "tiltedLayerSideBarrier_operator"
+source = 'elman2014finite, Example 6.1.3, (6.8) and Figure 6.4'
+
+[[node]]
+id = "tiltedLayerSideBarrier_supersolution"
+source = 'elman2014finite, Example 6.1.3, (6.8) and Figure 6.4'
+
+[[node]]
+id = "tiltedLayerOutflowBarriers_operator"
+source = 'elman2014finite, Example 6.1.3, (6.8) and Figure 6.4'
+
+[[node]]
+id = "tiltedLayerOperator_add"
+source = 'elman2014finite, Example 6.1.3, (6.8) and Figure 6.4'
+
+[[node]]
+id = "tiltedLayerOperator_sub"
+source = 'elman2014finite, Example 6.1.3, (6.8) and Figure 6.4'
+
+[[node]]
+id = "tiltedLayerOperator_smul"
+source = 'elman2014finite, Example 6.1.3, (6.8) and Figure 6.4'
+
+[[node]]
+id = "tiltedLayerOperator_const"
+source = 'elman2014finite, Example 6.1.3, (6.8) and Figure 6.4'
+
+[[node]]
+id = "tiltedLayerStrictTest_regular"
+source = 'elman2014finite, Example 6.1.3, (6.8) and Figure 6.4'
+
+[[node]]
+id = "tiltedLayerStrictTest_operator"
+source = 'elman2014finite, Example 6.1.3, (6.8) and Figure 6.4'
+
+[[node]]
+id = "tiltedLayer_strictComparison"
+source = 'elman2014finite, Example 6.1.3, (6.8) and Figure 6.4'

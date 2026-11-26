@@ -481,6 +481,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.BoundaryLayerCompatibility
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.CharacteristicHeatLayer
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.CharacteristicEllipticLayer
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.CharacteristicWeakSolution
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.TiltedLayerBarriers
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.TiltedInteriorLayer
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.MixedWeakComparison
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.LipschitzConvectionDiffusion
@@ -901,6 +903,9 @@ the state Poincaré inequality. Exact block preconditioning gives a three-step M
 bound, and the matched Schur model gives regularization-uniform spectral bounds.
 Chapter 6 gives convection–diffusion scaling, exact outflow profiles, reduced streamline
 transport, the Sobolev convection boundary identity, and mixed weak well-posedness.
+For the tilted discontinuous Dirichlet problem, full elliptic comparison gives
+an explicit square-root strip around the jump at each positive error level
+separated from the physical outflow walls.
 Mixed-boundary Galerkin analysis gives gradient quasi-optimality and an explicit
 mesh Péclet error bound on conforming $P_1$ triangles and fitted $Q_1$ rectangles.
 It also gives streamline diffusion, vanishing cell Laplacians for triangular $P_1$ and
@@ -1083,6 +1088,7 @@ GMRES bound for exact invertible block preconditioning.
 | §5.3 Preconditioning | `Chapter05.Section03` | Ideal MINRES and matched Schur bounds |
 | §5.3 Shifted multigrid | `Chapter05.ControlMultigrid` | Unit-square geometric V-cycles |
 | §6.1 Reference problems | `Chapter06.Section01` | Nondimensionalization and exact layers |
+| Example 6.1.3 | `Chapter06.TiltedInteriorLayer` | Full elliptic barriers and an explicit upper width for the transported jump away from the outflows |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Flux and solvability |
 | §6.3 Streamline diffusion | `Chapter06.Section03` | Residual-free bubble condensation and stabilized stencils |
 | §6.4 Theory of errors | `Chapter06.Section04`, `Chapter06.StreamlineError` | Galerkin and streamline rates, residual bounds |
@@ -1419,8 +1425,8 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,
   the concrete planar nodal Rayleigh estimate and quantitative
   bounds for a concrete inexact multigrid realization of the preconditioners are pending.
-* **Chapter 6.** The exact side profiles in Example 6.1.2, characteristic and interior
-  layer widths, and the stream-function existence and level parametrization are pending.
+* **Chapter 6.** General characteristic layer widths, sharp interior-layer profiles,
+  and stream-function existence and level parametrization are pending.
   The convection boundary identity for winds of lower regularity and the domain results for
   general bounded Lipschitz domains are pending. The fitted rectangular rate is proved in `Chapter06.StreamlineError`. For the error estimators, rectangular
   residual localization, mesh-uniform stability of the coarse and correction-space tests,
