@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "fittedMixedPCDPressureGradientNorm"
+source = "elman2014finite, (9.17), physical pressure stiffness norm"
+
+[[node]]
+id = "fittedMixedPCDRichardsonError"
+source = "elman2014finite, §§9.2.2 and 9.3.4, diffusion-preconditioned auxiliary iteration"
+
+[[node]]
+id = "fittedMixedPCDRichardsonError_eq"
+source = "elman2014finite, §§9.2.2 and 9.3.4, one auxiliary Richardson error step"
+
+[[node]]
+id = "fittedMixedPCDRichardsonError_iterate_le"
+source = "elman2014finite, (6.18) and §9.3.4, mesh-uniform auxiliary contraction for small wind"

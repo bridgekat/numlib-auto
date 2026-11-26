@@ -1,0 +1,41 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "fittedMixedPCDOutletVertex"
+source = "elman2014finite, §9.2.2, eliminated auxiliary vertices in the full ordering"
+
+[[node]]
+id = "fittedMixedPCDComplete"
+source = "elman2014finite, §9.2.2, full-coordinate completion with an explicit complementary block"
+
+[[node]]
+id = "fittedMixedPCDComplete_submatrix"
+source = "elman2014finite, §9.2.2, exact free principal block"
+
+[[node]]
+id = "fittedMixedPCDComplete_outlet_submatrix"
+source = "elman2014finite, §9.2.2, complementary diagonal block"
+
+[[node]]
+id = "fittedMixedPCDComplete_isUnit"
+source = "elman2014finite, §9.2.2, invertibility of the full-coordinate completion"
+
+[[node]]
+id = "fittedMixedPCDFullPreconditioner"
+source = "elman2014finite, (9.18), explicit full pressure completion"
+
+[[node]]
+id = "fittedMixedPCDFullPreconditioner_isUnit"
+source = "elman2014finite, (9.18), invertibility on the full Taylor–Hood coefficient space"
+
+[[node]]
+id = "fittedMixedPCDFullPreconditioner_zeroWind"
+source = "elman2014finite, (9.18), Stokes limit of the full-coordinate completion"
+
+[[node]]
+id = "fittedMixedPCDZeroExtend"
+source = "elman2014finite, §9.2.2, coefficient embedding with outlet values zero"
+
+[[node]]
+id = "fittedMixedPCDZeroExtend_volume"
+source = "elman2014finite, §9.2.2, physical expansion in the original full coefficients"

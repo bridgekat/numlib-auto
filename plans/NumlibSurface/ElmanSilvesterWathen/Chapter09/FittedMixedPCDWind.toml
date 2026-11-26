@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "fittedMixedPCDOseen_advective"
+source = "elman2014finite, (9.36)–(9.37), exact matrix boundary identity"
+
+[[node]]
+id = "fittedMixedPCDOseen_isUnit_of_solenoidal_complement_inflow"
+source = "elman2014finite, (6.14) and (9.37), conservative energy with signed normal wind"

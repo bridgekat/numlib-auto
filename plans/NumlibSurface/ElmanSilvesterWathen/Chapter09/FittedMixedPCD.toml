@@ -1,0 +1,49 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "fittedPCDOutlet_subinterval"
+source = "elman2014finite, §9.2.2, any fixed subinterval or whole side"
+
+[[node]]
+id = "fittedMixedPCDMass"
+source = "elman2014finite, (9.18), physical auxiliary pressure mass"
+
+[[node]]
+id = "fittedMixedPCDMass_eq_submatrix"
+source = "elman2014finite, (9.18), compatibility with full Taylor–Hood pressure mass"
+
+[[node]]
+id = "fittedMixedPCDLaplacian"
+source = "elman2014finite, (9.17) and §9.2.2, mixed auxiliary pressure Laplacian"
+
+[[node]]
+id = "fittedMixedPCDOseen"
+source = "elman2014finite, (9.15) and (9.36)–(9.37), conservative mixed Oseen matrix"
+
+[[node]]
+id = "fittedMixedPCDOseen_apply"
+source = "elman2014finite, (9.15), exact mixed physical entries"
+
+[[node]]
+id = "fittedMixedPCDOseen_bilinear"
+source = "elman2014finite, (9.15), exact pairing in nodal coordinates"
+
+[[node]]
+id = "exists_fittedMixedPCD_pressure_poincare"
+source = "elman2014finite, Proposition 1.6 and §9.2.2, fixed outlet"
+
+[[node]]
+id = "fittedMixedPCDLaplacian_posDef"
+source = "elman2014finite, (9.17), positive mixed diffusion"
+
+[[node]]
+id = "fittedMixedPCDOseen_energy"
+source = "elman2014finite, (6.18) and §9.2.2, viscosity-relative bounded wind coercivity"
+
+[[node]]
+id = "fittedMixedPCDOseen_isUnit"
+source = "elman2014finite, §9.2.2, sufficiently small bounded physical winds"
+
+[[node]]
+id = "fittedMixedPCD_factor_through_free_not_isUnit"
+source = "elman2014finite, §9.2.2, strict nodal restriction and full pressure compatibility"

@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "stokesRectangleOutletSubinterval_surfaceFitting"
+source = "elman2014finite, §9.2.2, open velocity outlet and closed fitted pressure trace"

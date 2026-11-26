@@ -135,9 +135,19 @@ id = 'pcdMixedMeshOperatorAndConvergence'
 kind = 'theorem'
 source = 'elman2014finite, §§9.2.2, 9.3.4–9.3.5'
 desc = '''
-Realize the mixed auxiliary pressure basis on a particular mesh and
-specify its relation to the original Schur coefficient space. Verify
-invertibility or the appropriate solvability assumptions for the
-mixed Oseen block and establish iteration bounds where justified.
+The actual free Q₁ auxiliary pressure basis on a fixed rectangular outlet
+is obtained by setting the outlet nodal coordinates to zero. The physical
+mass and Laplacian blocks are positive definite. The Oseen block is
+invertible under the stated convection bound or a solenoidal inflow
+condition on the complementary sides. The full-coordinate completion
+is invertible under the convection bound and reduces to the scaled
+physical mass action at zero wind. The diffusive Richardson iteration
+for the auxiliary Oseen problem contracts in the pressure-gradient norm.
+Prove an outer Krylov bound for the completed physical Schur
+preconditioner and extend the geometry beyond fitted rectangular outlets.
 '''
-deps = ['pcdPressureBoundaryConditions', 'pcdMixedOseenMatrix_bilinear']
+deps = ['pcdPressureBoundaryConditions', 'pcdMixedOseenMatrix_bilinear',
+        'fittedMixedPCDPressureBasis', 'fittedMixedPCDOseen_isUnit',
+        'fittedMixedPCDOseen_isUnit_of_solenoidal_complement_inflow',
+        'fittedMixedPCDFullPreconditioner_isUnit',
+        'fittedMixedPCDRichardsonError_iterate_le']
