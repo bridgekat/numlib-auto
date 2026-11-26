@@ -304,8 +304,8 @@ local instance : IsFiniteMeasure (volume.restrict (rectangularCavity L H : Set V
 
 attribute [local instance] PoissonRectangleQ1Mesh.vertexFintype
 
-local instance {I : Type*} (mesh : PoissonRectangleQ1Mesh (rectangularCavity L H) I) :
-    DecidableEq mesh.Vertex :=
+local instance cavityPCDVertexDecidableEq {I : Type*}
+    (mesh : PoissonRectangleQ1Mesh (rectangularCavity L H) I) : DecidableEq mesh.Vertex :=
   Classical.decEq _
 
 section Candidate
