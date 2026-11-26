@@ -89,15 +89,13 @@ id = 'cavity_small_buoyancy_energy'
 kind = 'theorem'
 source = 'elman2014finite, stability discussion after (11.13)'
 desc = '''
-The vertical conductive branch has exponential decay at a strict small Rayleigh threshold.
-The laterally heated cavity has a nonzero steady branch at small Rayleigh number for
-fixed positive Prandtl number, with velocity of order √Ra and thermal correction of
-order Ra. Use these bounds in the perturbation energy estimate. The exact thermal
-ramp lift and its pressure-free forcing terms are available for proving long-time
-stability of the full ramped evolution.
+The vertical conductive and lateral steady branches have exponential decay for regular
+homogeneous perturbations at sufficiently small Rayleigh number. The exact thermal
+ramp lift and its pressure-free forcing terms are available. Prove the forced comparison
+and construct the time-dependent weak solution with the specified ramped wall data.
 '''
 deps = ["cavity_conductive_state_on_surface", "rectangularCavity_steadyDecay",
-        "rectangularCavity_lateral_steady_exists_smallRayleigh", "cavityRampTemperatureDefect_loads"]
+        "rectangularCavity_lateral_steady_exists_exponentialDecay", "cavityRampTemperatureDefect_loads"]
 
 [[node]]
 id = 'example_11_1_1'

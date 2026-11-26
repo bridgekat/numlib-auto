@@ -27,6 +27,8 @@ open Chapter03 Chapter08 ContinuousLinearMap Filter MeasureTheory Set SobolevMul
 open TopologicalSpace
 open scoped ContDiff Distributions ENNReal InnerProductSpace Topology
 
+section LateralSteadyConstruction
+
 variable {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
 
 local notation "G" => rectangularCavity L H
@@ -480,5 +482,44 @@ theorem rectangularCavity_lateral_steady_exists_smallRayleigh {Pr : ℝ} (hPr : 
   · dsimp only [θ]
     rw [add_sub_cancel_left, norm_smul, Real.norm_of_nonneg hr.le, mul_comm C]
     exact mul_le_mul_of_nonneg_left ht hr.le
+
+end LateralSteadyConstruction
+
+/-- At a fixed positive Prandtl number, the small-Rayleigh lateral cavity has a
+nonzero steady state with exponential decay of the energy of every regular
+homogeneous perturbation. -/
+theorem rectangularCavity_lateral_steady_exists_exponentialDecay {L H Pr : ℝ}
+    (hL : 0 < L) (hH : 0 < H) (hPr : 0 < Pr) :
+    let G := rectangularCavity L H
+    let T := rectangularCavity_traceFamily hL hH
+    let Γ := cavityThermalDirichlet L H .lateral
+    let E := cavityL4Embedding hL hH
+    ∃ δ > 0, ∀ Ra : ℝ, 0 < Ra → Ra < δ →
+      let νε := equation_11_13 Ra Pr
+      ∃ (U : StokesVelocity G) (P : StokesPressure G) (Θ : BoussinesqTemperature G),
+        IsWeakLateralCavitySteady hL hH νε.1 νε.2 U P Θ ∧ U ≠ 0 ∧
+        ∃ γ > 0, ∀ {t : ℝ} {e : ℝ → StokesVelocity G} {θ : ℝ → BoussinesqTemperature G}
+          {a : ℝ → Fin 2 → StokesPressure G} {b p : ℝ → StokesPressure G},
+          0 ≤ t →
+          ContinuousOn (fun s => verticalCavityPerturbationEnergy 1 (e s) (θ s)) (Icc 0 t) →
+          (∀ s ∈ Ioo 0 t,
+            IsCavityPerturbation T Γ E νε.1 νε.2 U (e s) Θ (θ s) (a s) (b s) (p s)) →
+          (∀ s ∈ Ioo 0 t, ∀ j,
+            HasDerivAt (fun r => Chapter10.velocityL2Component G j (e r)) (a s j) s) →
+          (∀ s ∈ Ioo 0 t, HasDerivAt (fun r => temperatureToL2 G (θ r)) (b s) s) →
+          verticalCavityPerturbationEnergy 1 (e t) (θ t) ≤
+            verticalCavityPerturbationEnergy 1 (e 0) (θ 0) * Real.exp (-γ * t) := by
+  intro G T Γ E
+  obtain ⟨K, hK, δ₀, hδ₀, hsteady⟩ :=
+    rectangularCavity_lateral_steady_exists_smallRayleigh hL hH hPr
+  obtain ⟨δ₁, hδ₁, hdecay⟩ :=
+    rectangularCavity_lateral_steadyDecay_smallRayleigh hL hH hPr hK.le
+      (cavityLateralProfileH1 hL hH)
+  refine ⟨min δ₀ δ₁, lt_min hδ₀ hδ₁, ?_⟩
+  intro Ra hRa hRaδ νε
+  obtain ⟨U, P, Θ, hs, hn, hvel, htemp⟩ :=
+    hsteady Ra hRa (hRaδ.trans_le (min_le_left _ _))
+  refine ⟨U, P, Θ, hs, hn, ?_⟩
+  exact hdecay Ra hRa (hRaδ.trans_le (min_le_right _ _)) hs.noSlip hs.divergence hvel htemp
 
 end ElmanSilvesterWathen.Chapter11

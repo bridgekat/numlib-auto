@@ -23,3 +23,7 @@ source = 'elman2014finite, Proposition 1.6 and (11.8), physical cavity Poincaré
 [[node]]
 id = "rectangularCavity_steadyDecay"
 source = 'elman2014finite, discussion after (11.13), steady-state bound on the physical cavity'
+
+[[node]]
+id = "rectangularCavity_lateral_steadyDecay_smallRayleigh"
+source = 'elman2014finite, discussion after (11.13) and §11.1.2, small-Rayleigh lateral stability'

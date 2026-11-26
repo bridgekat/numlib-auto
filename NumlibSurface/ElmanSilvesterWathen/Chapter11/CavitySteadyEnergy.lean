@@ -355,5 +355,121 @@ theorem rectangularCavity_steadyDecay {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
   exact cavity_small_buoyancy_energy_of_steady T Γ E hd hU hdiv hε hW hC hC
     hvel htemp hκ₀ hκ₁
 
+private theorem smallRayleigh_transport_margin {Pr A B : ℝ} (hPr : 0 < Pr) (hA : 0 ≤ A) :
+    ∃ δ > 0, δ ≤ 1 ∧ ∀ {Ra loss : ℝ}, 0 < Ra → Ra < δ → loss ≤ A * Real.sqrt Ra →
+      let νε := equation_11_13 Ra Pr
+      let ν' := νε.1 - loss
+      0 < ν' ∧ B ≤ Real.sqrt ν' * Real.sqrt νε.2 := by
+  let δ := min 1 (min (Real.sqrt Pr / (2 * (A + 1))) (1 / (2 * (B ^ 2 + 1))))
+  refine ⟨δ, lt_min zero_lt_one (lt_min (by positivity) (by positivity)),
+    min_le_left _ _, ?_⟩
+  intro Ra loss hRa hRaδ hloss νε ν'
+  obtain ⟨hν, hε⟩ := equation_11_13_pos hRa hPr
+  have hroot := Real.sqrt_pos.2 hRa
+  have hνscale : νε.1 * Real.sqrt Ra = Real.sqrt Pr := by
+    dsimp only [νε, equation_11_13]
+    rw [Real.sqrt_div hPr.le, div_mul_cancel₀ _ hroot.ne']
+  have hνε : νε.1 * νε.2 = Ra⁻¹ := by
+    dsimp only [νε, equation_11_13]
+    rw [Real.sqrt_div hPr.le, Real.sqrt_mul hPr.le]
+    calc
+      _ = (Real.sqrt Ra * Real.sqrt Ra)⁻¹ := by
+        field_simp [(Real.sqrt_pos.2 hPr).ne', hroot.ne']
+      _ = _ := by rw [Real.mul_self_sqrt hRa.le]
+  have hRaA : Ra ≤ Real.sqrt Pr / (2 * (A + 1)) :=
+    hRaδ.le.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have hloss' : loss * Real.sqrt Ra ≤ Real.sqrt Pr / 2 := calc
+    _ ≤ (A * Real.sqrt Ra) * Real.sqrt Ra := mul_le_mul_of_nonneg_right hloss hroot.le
+    _ = A * Ra := by rw [mul_assoc, Real.mul_self_sqrt hRa.le]
+    _ ≤ _ := by
+      have h := (le_div_iff₀ (show 0 < 2 * (A + 1) by positivity)).1 hRaA
+      nlinarith only [h, hRa]
+  have hhalf : νε.1 / 2 ≤ ν' := by
+    apply (mul_le_mul_iff_of_pos_right hroot).1
+    dsimp only [ν']
+    rw [div_mul_eq_mul_div, sub_mul, hνscale]
+    linarith only [hloss']
+  have hν' : 0 < ν' := (half_pos hν).trans_le hhalf
+  have hprod : 1 / (2 * Ra) ≤ ν' * νε.2 := calc
+    _ = (νε.1 / 2) * νε.2 := by
+      rw [div_mul_eq_mul_div, hνε]
+      field_simp [hRa.ne']
+    _ ≤ _ := mul_le_mul_of_nonneg_right hhalf hε.le
+  have hRaB : Ra ≤ 1 / (2 * (B ^ 2 + 1)) :=
+    hRaδ.le.trans ((min_le_right _ _).trans (min_le_right _ _))
+  have hBsq : B ^ 2 ≤ 1 / (2 * Ra) := by
+    apply (le_div_iff₀ (show 0 < 2 * Ra by positivity)).2
+    have h := (le_div_iff₀ (show 0 < 2 * (B ^ 2 + 1) by positivity)).1 hRaB
+    nlinarith only [h, hRa]
+  refine ⟨hν', ?_⟩
+  rw [← Real.sqrt_mul hν'.le]
+  exact Real.le_sqrt_of_sq_le (hBsq.trans hprod)
+
+set_option maxHeartbeats 1200000 in
+-- The bounds specialize the convection operator to the physical Sobolev spaces.
+/-- For the lateral cavity of [elman2014finite], §11.1.2, the steady branch rates
+$\|U\|_{H^1} \le K\sqrt{\mathrm{Ra}}$ and
+$\|\Theta - \Theta_0\|_{H^1} \le K\,\mathrm{Ra}$ relative to a fixed reference
+temperature imply exponential decay of the sum of the kinetic and thermal
+perturbation energies. The Rayleigh threshold depends on the cavity, the fixed
+Prandtl number, the reference temperature and the rate constant. The estimate
+holds for every perturbation satisfying the homogeneous weak perturbation
+equations and the stated time regularity. -/
+theorem rectangularCavity_lateral_steadyDecay_smallRayleigh
+    {L H Pr K : ℝ} (hL : 0 < L) (hH : 0 < H) (hPr : 0 < Pr) (hK : 0 ≤ K)
+    (Θ₀ : BoussinesqTemperature (rectangularCavity L H)) :
+    let G := rectangularCavity L H
+    let T := rectangularCavity_traceFamily hL hH
+    let Γ := cavityThermalDirichlet L H .lateral
+    let E := cavityL4Embedding hL hH
+    ∃ δ > 0, ∀ Ra : ℝ, 0 < Ra → Ra < δ →
+      let νε := equation_11_13 Ra Pr
+      ∀ {U : StokesVelocity G} {Θ : BoussinesqTemperature G},
+        stokesBoundaryTrace G T univ U = 0 → stokesDivergence G U = 0 →
+        ‖U‖ ≤ K * Real.sqrt Ra → ‖Θ - Θ₀‖ ≤ K * Ra →
+        ∃ γ > 0, ∀ {t : ℝ} {e : ℝ → StokesVelocity G} {θ : ℝ → BoussinesqTemperature G}
+          {a : ℝ → Fin 2 → StokesPressure G} {b p : ℝ → StokesPressure G},
+          0 ≤ t →
+          ContinuousOn (fun s => verticalCavityPerturbationEnergy 1 (e s) (θ s)) (Icc 0 t) →
+          (∀ s ∈ Ioo 0 t,
+            IsCavityPerturbation T Γ E νε.1 νε.2 U (e s) Θ (θ s) (a s) (b s) (p s)) →
+          (∀ s ∈ Ioo 0 t, ∀ j, HasDerivAt (fun r => velocityL2Component G j (e r)) (a s j) s) →
+          (∀ s ∈ Ioo 0 t, HasDerivAt (fun r => temperatureToL2 G (θ r)) (b s) s) →
+          verticalCavityPerturbationEnergy 1 (e t) (θ t) ≤
+            verticalCavityPerturbationEnergy 1 (e 0) (θ 0) * Real.exp (-γ * t) := by
+  intro G T Γ E
+  let c := navierStokesConvection G E
+  obtain ⟨C, hC, hdecay⟩ := rectangularCavity_steadyDecay hL hH .lateral
+  let A := ‖c‖ * K * C ^ 2
+  let B := C * C * (1 + ‖c‖ * (K + ‖Θ₀‖))
+  obtain ⟨δ, hδ, hδ₁, hmargin⟩ := smallRayleigh_transport_margin (B := B) hPr
+    (show 0 ≤ A by dsimp [A]; positivity)
+  refine ⟨δ, hδ, ?_⟩
+  intro Ra hRa hRaδ νε U Θ hU hdiv hvel htemp
+  have hflip (z : StokesVelocity G) : ‖c.flip z‖ ≤ ‖c‖ * ‖z‖ := by
+    simpa only [ContinuousLinearMap.opNorm_flip] using c.flip.le_opNorm z
+  have hM : ‖c.flip U‖ * C ^ 2 ≤ A * Real.sqrt Ra := calc
+    _ ≤ (‖c‖ * (K * Real.sqrt Ra)) * C ^ 2 :=
+      mul_le_mul_of_nonneg_right
+        ((hflip U).trans (mul_le_mul_of_nonneg_left hvel (norm_nonneg c))) (sq_nonneg C)
+    _ = _ := by dsimp [A]; ring
+  have hΘ : ‖Θ‖ ≤ K + ‖Θ₀‖ := calc
+    _ = ‖(Θ - Θ₀) + Θ₀‖ := by rw [sub_add_cancel]
+    _ ≤ ‖Θ - Θ₀‖ + ‖Θ₀‖ := norm_add_le _ _
+    _ ≤ _ := by
+      rw [← mul_one K]
+      exact add_le_add_left (htemp.trans (mul_le_mul_of_nonneg_left
+        (hRaδ.le.trans hδ₁) hK)) _
+  have hN : ‖c.flip (PiLp.single 2 (1 : Fin 2) Θ)‖ ≤ ‖c‖ * (K + ‖Θ₀‖) := by
+    refine (hflip _).trans ?_
+    rw [PiLp.norm_single]
+    exact mul_le_mul_of_nonneg_left hΘ (norm_nonneg c)
+  have hQ : C * C * (1 + ‖c.flip (PiLp.single 2 (1 : Fin 2) Θ)‖) ≤ B :=
+    mul_le_mul_of_nonneg_left (add_le_add_right hN 1) (mul_nonneg hC.le hC.le)
+  obtain ⟨hν', hcross⟩ := hmargin hRa hRaδ hM
+  refine hdecay (ν := νε.1) (ε := νε.2) (W := 1) (κ := 1 / 2)
+    (equation_11_13_pos hRa hPr).2 zero_lt_one (by norm_num) (by norm_num) hU hdiv hν' ?_
+  simpa only [one_mul, show (2 : ℝ) * (1 / 2) = 1 by norm_num] using hQ.trans hcross
+
 end
 end ElmanSilvesterWathen.Chapter11

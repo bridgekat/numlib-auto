@@ -1004,6 +1004,8 @@ GMRES bound for exact invertible block preconditioning.
   existence, open-boundary Sobolev kinetic fluxes, and global temporal and spatial
   approximation analysis remain pending.
 * **Chapter 11.** Concrete conforming cavity spaces and pressure blocks, discrete stability,
-  and periodic branches are pending. For the laterally heated cavity, existence at arbitrary
-  positive Rayleigh numbers and long-time stability remain open.
+  and periodic branches are pending. At fixed positive Prandtl number the laterally heated
+  cavity has a nonzero small-Rayleigh equilibrium with exponential decay of regular
+  homogeneous perturbations. Steady existence at arbitrary positive Rayleigh number and
+  stability for the full ramped evolution remain open.
 -/
