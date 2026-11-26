@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.Analysis.PDE.Elliptic.MaximumPrinciple
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.ConstantWindInteriorRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.TiltedJumpWeakCorrection
 
@@ -215,6 +216,29 @@ theorem example613TotalField_exists_classical {ε : ℝ} (hε : 0 < ε) (u : H)
       (example613TotalField_memSobolevLoc u) (example613TotalField_hasWeakPartial u)
       (example613TotalField_weak_equation ε u hu)
   exact ⟨v, hv, hAE, hL⟩
+
+/-- The physical tilted solution has a bounded smooth representative solving
+the full equation in the interior, with values between zero and one. -/
+theorem example613TotalField_exists_boundedClassical {ε : ℝ} (hε : 0 < ε) :
+    ∃ (u : H) (v : V → ℝ),
+      poissonBoundaryTrace T univ u = 0 ∧
+      (∀ w : H, poissonBoundaryTrace T univ w = 0 →
+        convectionDiffusionForm S ε example613WindLp u w =
+          ∫ x, example613LiftCorrectionSource ε x * fn w x ∂μS) ∧
+      ContDiffOn ℝ ∞ v (S : Set V) ∧ example613TotalField u =ᵐ[μS] v ∧
+      ∀ x ∈ (S : Set V), v x ∈ Icc (0 : ℝ) 1 ∧
+        convectionDiffusionOperator ε example_6_1_3.wind v x = 0 := by
+  obtain ⟨u, ⟨hu, hweak⟩, _⟩ := example613_existsUnique_weakCorrection hε
+  obtain ⟨v, hv, hae, hL⟩ := example613TotalField_exists_classical hε u hweak
+  have h : ∀ᵐ x ∂μS, v x ∈ Icc (0 : ℝ) 1 := by
+    filter_upwards [hae, example613TotalField_mem_Icc_ae hε hu hweak] with x hx hy
+    exact hx ▸ hy
+  have hup := Elliptic.forall_le_of_ae_le_of_continuousOn (Ω := S) hv.continuousOn
+    (h.mono fun _ hx => hx.2)
+  have hlow := Elliptic.forall_le_of_ae_le_of_continuousOn (Ω := S) hv.continuousOn.neg
+    (h.mono fun _ hx => neg_nonpos.mpr hx.1)
+  exact ⟨u, v, hu, hweak, hv, hae, fun x hx => ⟨⟨neg_nonpos.mp (hlow x hx), hup x hx⟩, hL x hx⟩⟩
+
 
 end
 

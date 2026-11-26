@@ -27,3 +27,7 @@ source = 'elman2014finite, Example 6.1.3, physical volume formula for the load'
 [[node]]
 id = "example613_existsUnique_weakCorrection"
 source = 'elman2014finite, Example 6.1.3, unique homogeneous-trace energy correction'
+
+[[node]]
+id = "example613TotalField_mem_Icc_ae"
+source = 'elman2014finite, Example 6.1.3, weak maximum principle for the singular lift solution'

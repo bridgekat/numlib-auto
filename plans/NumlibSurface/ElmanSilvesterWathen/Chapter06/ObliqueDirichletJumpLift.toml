@@ -59,3 +59,35 @@ source = 'elman2014finite, Example 6.1.3, bounded full diffusion of the localize
 [[node]]
 id = "example613BoundaryLift_fderiv_memLp"
 source = 'elman2014finite, Example 6.1.3, integrability of the singular gradient'
+
+[[node]]
+id = "example613RegularizedLift"
+source = 'elman2014finite, Example 6.1.3, approximation by outward displacement of the two poles'
+
+[[node]]
+id = "example613RegularizedLift_zero"
+source = 'elman2014finite, Example 6.1.3, zero displacement and the original lift'
+
+[[node]]
+id = "example613RegularizedLift_contDiffAt"
+source = 'elman2014finite, Example 6.1.3, smoothness of the approximate lift at each closed-square point'
+
+[[node]]
+id = "example613RegularizedLift_contDiffOnClosure"
+source = 'elman2014finite, Example 6.1.3, regularity of approximate lifts on the closed square'
+
+[[node]]
+id = "example613RegularizedLift_boundary_mem_Icc"
+source = 'elman2014finite, Example 6.1.3, physical boundary values of the approximate lifts'
+
+[[node]]
+id = "example613RegularizedLift_tendsto"
+source = 'elman2014finite, Example 6.1.3, pointwise convergence of the lift, gradient, and Laplacian'
+
+[[node]]
+id = "example613RegularizedLift_laplacian_uniform"
+source = 'elman2014finite, Example 6.1.3, common diffusion bound for the approximate lifts'
+
+[[node]]
+id = "example613RegularizedLift_fderiv_majorant"
+source = 'elman2014finite, Example 6.1.3, common integrable gradient majorant for the approximate lifts'

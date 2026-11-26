@@ -32,9 +32,12 @@ give an upper square-root strip at fixed defect levels for bounded classical
 solutions away from the outflows. The exact Dirichlet jumps admit a bounded
 lift with a unique homogeneous H¹ correction. The total field satisfies the
 physical distributional equation and has a smooth representative in the
-open square. Establish boundedness and continuity to the prescribed faces
-away from the jumps, and a matching lower width for the tilted layer.
+open square. Outward displacement of the two singular poles, convergence of
+the weak corrections, and the maximum principle bound this representative
+between zero and one. Establish continuity to the prescribed faces away from
+the jumps and a matching lower width for the tilted layer.
 """
 deps = ["characteristicEllipticLayer_example_6_1_2", "example612_existsUnique_weak_solution",
         "convectionDiffusion_nonpos_of_weak_subsolution", "example612_weak_characteristicLayer_bounds", "tiltedInteriorLayer_level_strip",
-        "example613_existsUnique_weakCorrection", "example613TotalField_exists_classical"]
+        "example613_existsUnique_weakCorrection", "example613TotalField_exists_classical",
+        "example613TotalField_exists_boundedClassical"]

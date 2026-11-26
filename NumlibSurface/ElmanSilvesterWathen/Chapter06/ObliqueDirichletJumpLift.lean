@@ -693,6 +693,479 @@ theorem example613BoundaryLift_fderiv_memLp :
 
 end Integrability
 
+section RegularizedLift
+
+private def shiftedInletAngle (δ : ℝ) (z : ℂ) : ℂ := inletAnglePoint z + δ
+
+private def shiftedCornerAngle (δ : ℝ) (z : ℂ) : ℂ := cornerAnglePoint z + δ
+
+private def regularizedInletLift (δ : ℝ) (x : V) : ℝ :=
+  1 / 2 - (shiftedInletAngle δ (cplane x)).arg / Real.pi
+
+private def regularizedCornerLift (δ : ℝ) (x : V) : ℝ :=
+  (2 / Real.pi) * (shiftedCornerAngle δ (cplane x)).arg
+
+/-- Smooth lift approximants formed by moving the two angle singularities
+outward from their boundary faces. -/
+def example613RegularizedLift (δ : ℝ) (x : V) : ℝ :=
+  inletCutoff x * regularizedInletLift δ x +
+    cornerCutoff x * regularizedCornerLift δ x + example613SmoothLift x
+
+/-- At zero outward displacement the regularization recovers the exact lift. -/
+theorem example613RegularizedLift_zero :
+    example613RegularizedLift 0 = example613BoundaryLift := by
+  funext x
+  simp [example613RegularizedLift, regularizedInletLift, regularizedCornerLift, shiftedInletAngle,
+    shiftedCornerAngle, example613BoundaryLift, example613InletJumpLift, example613CornerJumpLift]
+
+private theorem shiftedInletAngle_re (δ : ℝ) (x : V) :
+    (shiftedInletAngle δ (cplane x)).re = x 1 + 1 + δ := by
+  rw [shiftedInletAngle, Complex.add_re, inletAnglePoint_re, Complex.ofReal_re]
+
+private theorem shiftedCornerAngle_re (δ : ℝ) (x : V) :
+    (shiftedCornerAngle δ (cplane x)).re = 1 - x 0 + δ := by
+  rw [shiftedCornerAngle, Complex.add_re, cornerAnglePoint_re, Complex.ofReal_re]
+
+private theorem shiftedCornerAngle_im (δ : ℝ) (x : V) :
+    (shiftedCornerAngle δ (cplane x)).im = 1 - x 1 := by
+  rw [shiftedCornerAngle, Complex.add_im, cornerAnglePoint_im, Complex.ofReal_im, add_zero]
+
+private theorem regularizedLift_angles_pos {δ : ℝ} (hδ : 0 < δ) {x : V}
+    (hx : x ∈ closure (S : Set V)) :
+    0 < (shiftedInletAngle δ (cplane x)).re ∧ 0 < (shiftedCornerAngle δ (cplane x)).re := by
+  obtain ⟨hx₀, hx₁⟩ := (mem_closure_squareDomain_iff x).mp hx
+  rw [shiftedInletAngle_re, shiftedCornerAngle_re]
+  exact ⟨by linarith [hx₁.1], by linarith [hx₀.2]⟩
+
+private theorem harmonic_shiftedInlet {δ : ℝ} {x : V}
+    (hx : shiftedInletAngle δ (cplane x) ∈ slitPlane) :
+    HarmonicAt (fun y : V => (shiftedInletAngle δ (cplane y)).arg) x := by
+  have hu := (analytic_inletAnglePoint (cplane x)).add (analyticAt_const (v := (δ : ℂ)))
+  have hs : AnalyticAt ℂ (shiftedInletAngle δ) (cplane x) := hu
+  have ha : HarmonicAt (fun z : ℂ => (shiftedInletAngle δ z).arg) (cplane x) := by
+    simpa only [Function.comp_apply, log_im] using ((analyticAt_clog hx).comp hs).harmonicAt_im
+  exact harmonicAt_plane ha
+
+private theorem harmonic_shiftedCorner {δ : ℝ} {x : V}
+    (hx : shiftedCornerAngle δ (cplane x) ∈ slitPlane) :
+    HarmonicAt (fun y : V => (shiftedCornerAngle δ (cplane y)).arg) x := by
+  have hu := (analytic_cornerAnglePoint (cplane x)).add (analyticAt_const (v := (δ : ℂ)))
+  have hs : AnalyticAt ℂ (shiftedCornerAngle δ) (cplane x) := hu
+  have ha : HarmonicAt (fun z : ℂ => (shiftedCornerAngle δ z).arg) (cplane x) := by
+    simpa only [Function.comp_apply, log_im] using ((analyticAt_clog hx).comp hs).harmonicAt_im
+  exact harmonicAt_plane ha
+
+/-- Each displaced lift is twice continuously differentiable in a
+neighborhood of every point of the closed square. -/
+theorem example613RegularizedLift_contDiffAt {δ : ℝ} (hδ : 0 < δ) {x : V}
+    (hx : x ∈ closure (S : Set V)) :
+    ContDiffAt ℝ 2 (example613RegularizedLift δ) x := by
+  obtain ⟨h₁, h₂⟩ := regularizedLift_angles_pos hδ hx
+  have hIn := (harmonic_shiftedInlet (Or.inl h₁)).1
+  have hCorner := (harmonic_shiftedCorner (Or.inl h₂)).1
+  have hi : ContDiffAt ℝ 2 (regularizedInletLift δ) x :=
+    contDiffAt_const.sub (hIn.div_const _)
+  have hc : ContDiffAt ℝ 2 (regularizedCornerLift δ) x := contDiffAt_const.mul hCorner
+  exact (((inletCutoff_smooth.contDiffAt.of_le (by simp)).mul hi).add
+    ((cornerCutoff_smooth.contDiffAt.of_le (by simp)).mul hc)).add
+      (example613SmoothLift_smooth.contDiffAt.of_le (by simp))
+
+/-- Each positive displacement yields a classical lift on the closed square. -/
+theorem example613RegularizedLift_contDiffOnClosure {δ : ℝ} (hδ : 0 < δ) :
+    ContDiffOnClosure ℝ 2 (example613RegularizedLift δ) (S : Set V) := by
+  refine ⟨fun x hx =>
+    (example613RegularizedLift_contDiffAt hδ (subset_closure hx)).contDiffWithinAt,
+    fun m hm => ⟨iteratedFDeriv ℝ m (example613RegularizedLift δ), ?_, fun _ _ => rfl⟩⟩
+  exact fun x hx =>
+    ((example613RegularizedLift_contDiffAt hδ hx).continuousAt_iteratedFDeriv hm).continuousWithinAt
+
+private theorem regularizedInletLift_mem_Icc {δ : ℝ} {x : V}
+    (h : 0 ≤ (shiftedInletAngle δ (cplane x)).re) :
+    regularizedInletLift δ x ∈ Icc (0 : ℝ) 1 := by
+  obtain ⟨hl, hr⟩ := abs_le.mp (abs_arg_le_pi_div_two_iff.mpr h)
+  have hL := (le_div_iff₀ Real.pi_pos).2
+    (show -(1 / 2 : ℝ) * Real.pi ≤ (shiftedInletAngle δ (cplane x)).arg by linarith)
+  have hR := (div_le_iff₀ Real.pi_pos).2
+    (show (shiftedInletAngle δ (cplane x)).arg ≤ (1 / 2 : ℝ) * Real.pi by linarith)
+  constructor <;> unfold regularizedInletLift <;> linarith only [hL, hR]
+
+private theorem regularizedCornerLift_mem_Icc {δ : ℝ} {x : V}
+    (hr : 0 ≤ (shiftedCornerAngle δ (cplane x)).re)
+    (hi : 0 ≤ (shiftedCornerAngle δ (cplane x)).im) :
+    regularizedCornerLift δ x ∈ Icc (0 : ℝ) 1 := by
+  have h₁ := arg_nonneg_iff.mpr hi
+  have h₂ := arg_le_pi_div_two_iff.mpr (Or.inl hr)
+  refine ⟨mul_nonneg (by positivity) h₁, ?_⟩
+  unfold regularizedCornerLift
+  rw [div_mul_eq_mul_div, div_le_iff₀ Real.pi_pos]
+  linarith only [h₂]
+
+private theorem regularizedLift_mem_Icc_on_sides {δ : ℝ} (hδ : 0 < δ) {s : ℝ}
+    (hs : s ∈ Icc (-1 : ℝ) 1) :
+    regularizedInletLift δ (referenceSquareFacePoint .bottom s) ∈ Icc (0 : ℝ) 1 ∧
+      regularizedCornerLift δ (referenceSquareFacePoint .right s) ∈ Icc (0 : ℝ) 1 := by
+  constructor
+  · apply regularizedInletLift_mem_Icc
+    rw [shiftedInletAngle_re]
+    norm_num [referenceSquareFacePoint, hδ.le]
+  · apply regularizedCornerLift_mem_Icc
+    · rw [shiftedCornerAngle_re]
+      norm_num [referenceSquareFacePoint, hδ.le]
+    · rw [shiftedCornerAngle_im]
+      exact sub_nonneg.mpr hs.2
+
+/-- The smoothed Dirichlet values are between zero and one on the whole
+physical boundary, including at the original jumps. -/
+theorem example613RegularizedLift_boundary_mem_Icc {δ : ℝ} (hδ : 0 < δ)
+    {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 1) (face : ReferenceSquareFace) :
+    example613RegularizedLift δ (referenceSquareFacePoint face s) ∈ Icc (0 : ℝ) 1 := by
+  obtain ⟨hB, hR⟩ := regularizedLift_mem_Icc_on_sides hδ hs
+  cases face
+  · let a := regularizedInletLift δ (referenceSquareFacePoint .bottom s)
+    have h : example613RegularizedLift δ (referenceSquareFacePoint .bottom s) =
+        jumpCutoff s * a + bottomContinuousDatum s := by
+      norm_num [example613RegularizedLift, inletCutoff, cornerCutoff, example613SmoothLift,
+        referenceSquareFacePoint, jumpCutoff_at_zero, jumpCutoff_at_minus_two,
+        rightContinuousDatum_minus_one, a]
+    rw [h]
+    by_cases hs' : 0 < s
+    · simp only [bottomContinuousDatum, hs', ↓reduceIte]
+      have hδ := jumpCutoff_mem_Icc s
+      exact ⟨add_nonneg (mul_nonneg hδ.1 hB.1) (sub_nonneg.mpr hδ.2),
+        by linarith [mul_le_of_le_one_right hδ.1 hB.2]⟩
+    · simp only [bottomContinuousDatum, hs', ↓reduceIte, add_zero]
+      exact ⟨mul_nonneg (jumpCutoff_mem_Icc _).1 hB.1,
+        mul_le_one_of_mem_Icc (jumpCutoff_mem_Icc _) hB⟩
+  · have hc : regularizedCornerLift δ (referenceSquareFacePoint .top s) = 0 := by
+      have harg : (shiftedCornerAngle δ (cplane (referenceSquareFacePoint .top s))).arg = 0 := by
+        apply arg_eq_zero_iff.mpr
+        rw [shiftedCornerAngle_re, shiftedCornerAngle_im]
+        exact ⟨add_nonneg (sub_nonneg.mpr hs.2) hδ.le, by norm_num [referenceSquareFacePoint]⟩
+      rw [regularizedCornerLift, harg, mul_zero]
+    rw [example613RegularizedLift, hc]
+    norm_num [inletCutoff, example613SmoothLift, referenceSquareFacePoint, jumpCutoff_at_two,
+      rightContinuousDatum_one]
+  · norm_num [example613RegularizedLift, inletCutoff, cornerCutoff, example613SmoothLift,
+      referenceSquareFacePoint, jumpCutoff_at_minus_one, jumpCutoff_at_minus_two,
+      bottomContinuousDatum_minus_one]
+  · let a := regularizedCornerLift δ (referenceSquareFacePoint .right s)
+    have h : example613RegularizedLift δ (referenceSquareFacePoint .right s) =
+        jumpCutoff (s - 1) * a + (1 - jumpCutoff (s - 1)) := by
+      norm_num [example613RegularizedLift, inletCutoff, cornerCutoff, example613SmoothLift,
+        referenceSquareFacePoint, jumpCutoff_at_one, jumpCutoff_at_zero, bottomContinuousDatum_one,
+        rightContinuousDatum, a]
+    rw [h]
+    have hδ := jumpCutoff_mem_Icc (s - 1)
+    exact ⟨add_nonneg (mul_nonneg hδ.1 hR.1) (sub_nonneg.mpr hδ.2),
+      by linarith [mul_le_of_le_one_right hδ.1 hR.2]⟩
+
+private theorem regularizedLift_joint_contDiffAt {q : ℝ × V}
+    (hb : shiftedInletAngle q.1 (cplane q.2) ∈ slitPlane)
+    (hc : shiftedCornerAngle q.1 (cplane q.2) ∈ slitPlane) :
+    ContDiffAt ℝ 2 (fun t : ℝ × V => example613RegularizedLift t.1 t.2) q := by
+  let zB (t : ℝ × V) := shiftedInletAngle t.1 (cplane t.2)
+  let zC (t : ℝ × V) := shiftedCornerAngle t.1 (cplane t.2)
+  have hplane : ContDiff ℝ 2 (fun t : ℝ × V => cplane t.2) :=
+    (cplane).contDiff.comp contDiff_snd
+  have hdisp : ContDiff ℝ 2 (fun t : ℝ × V => (t.1 : ℂ)) :=
+    Complex.ofRealCLM.contDiff.comp contDiff_fst
+  have hB : ContDiff ℝ 2 zB :=
+    ((contDiff_const.mul (hplane.add contDiff_const)).add hdisp)
+  have hC : ContDiff ℝ 2 zC :=
+    ((contDiff_const.sub hplane).add hdisp)
+  have harg {z : (ℝ × V) → ℂ} (hz : ContDiff ℝ 2 z) (hq : z q ∈ slitPlane) :
+      ContDiffAt ℝ 2 (fun t => (z t).arg) q := by
+    have hlog : ContDiffAt ℝ 2 Complex.log (z q) :=
+      ((analyticAt_clog hq).contDiffAt (n := 2)).restrict_scalars ℝ
+    have hcl := (hlog.comp q hz.contDiffAt).continuousLinearMap_comp Complex.imCLM
+    change ContDiffAt ℝ 2 (fun t => (Complex.log (z t)).im) q at hcl
+    simpa only [log_im] using hcl
+  have hi : ContDiffAt ℝ 2 (fun t : ℝ × V => regularizedInletLift t.1 t.2) q :=
+    contDiffAt_const.sub ((harg hB hb).div_const _)
+  have hj : ContDiffAt ℝ 2 (fun t : ℝ × V => regularizedCornerLift t.1 t.2) q :=
+    contDiffAt_const.mul (harg hC hc)
+  have hBn : ContDiffAt ℝ 2 (fun t : ℝ × V => inletCutoff t.2) q :=
+    (inletCutoff_smooth.of_le (by simp)).contDiffAt.comp q contDiffAt_snd
+  have hCn : ContDiffAt ℝ 2 (fun t : ℝ × V => cornerCutoff t.2) q :=
+    (cornerCutoff_smooth.of_le (by simp)).contDiffAt.comp q contDiffAt_snd
+  have hL : ContDiffAt ℝ 2 (fun t : ℝ × V => example613SmoothLift t.2) q :=
+    (example613SmoothLift_smooth.of_le (by simp)).contDiffAt.comp q contDiffAt_snd
+  exact ((hBn.mul hi).add (hCn.mul hj)).add hL
+
+private theorem contDiffAt_joint_fderiv {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {f : ℝ → V → F} {q : ℝ × V} {m n : WithTop ℕ∞}
+    (hf : ContDiffAt ℝ n (fun t : ℝ × V => f t.1 t.2) q) (hm : m + 1 ≤ n) :
+    ContDiffAt ℝ m (fun t : ℝ × V => fderiv ℝ (f t.1) t.2) q := by
+  let g (p : ℝ × V) (y : V) := f p.1 y
+  apply ContDiffAt.fderiv (f := g) _ (g := Prod.snd) contDiffAt_snd hm
+  have hmap : ContDiff ℝ n (fun t : (ℝ × V) × V => (t.1.1, t.2)) := by fun_prop
+  exact hf.comp (q, q.2) hmap.contDiffAt
+
+private theorem regularizedLift_joint_continuous_laplacian {q : ℝ × V}
+    (hb : shiftedInletAngle q.1 (cplane q.2) ∈ slitPlane)
+    (hc : shiftedCornerAngle q.1 (cplane q.2) ∈ slitPlane) :
+    ContinuousAt (fun t : ℝ × V => Δ (example613RegularizedLift t.1) t.2) q := by
+  have h₁ := contDiffAt_joint_fderiv (f := example613RegularizedLift) (m := 1) (n := 2)
+    (regularizedLift_joint_contDiffAt hb hc) (by decide)
+  have h₂ := contDiffAt_joint_fderiv (f := fun δ => fderiv ℝ (example613RegularizedLift δ))
+    (m := 0) (n := 1) h₁ (by decide)
+  have he (i : Fin 2) :
+      ContinuousAt (fun t : ℝ × V =>
+        fderiv ℝ (fderiv ℝ (example613RegularizedLift t.1)) t.2
+          (EuclideanSpace.single i 1) (EuclideanSpace.single i 1)) q :=
+    (h₂.continuousAt.clm_apply continuousAt_const).clm_apply continuousAt_const
+  have hrep : (fun t : ℝ × V => Δ (example613RegularizedLift t.1) t.2) =
+      fun t => fderiv ℝ (fderiv ℝ (example613RegularizedLift t.1)) t.2
+          (EuclideanSpace.single 0 1) (EuclideanSpace.single 0 1) +
+        fderiv ℝ (fderiv ℝ (example613RegularizedLift t.1)) t.2
+          (EuclideanSpace.single 1 1) (EuclideanSpace.single 1 1) := by
+    funext t
+    rw [EuclideanSpace.laplacian_eq_sum_fderiv_fderiv_single, Fin.sum_univ_two]
+  rw [hrep]
+  exact (he 0).add (he 1)
+
+private theorem tendsto_slice {A : Type*} [TopologicalSpace A] {F : ℝ × V → A}
+    {x : V} (h : ContinuousAt F ((0 : ℝ), x)) :
+    Tendsto (fun δ : ℝ => F (δ, x)) (𝓝 0) (𝓝 (F (0, x))) := by
+  have ht : Continuous (fun δ : ℝ => (δ, x)) := continuous_id.prodMk continuous_const
+  exact h.tendsto.comp (ht.tendsto 0)
+
+/-- The displaced lift, its spatial derivative and its spatial Laplacian
+converge pointwise at every interior point as the pole displacement vanishes. -/
+theorem example613RegularizedLift_tendsto {x : V} (hx : x ∈ (S : Set V)) :
+    Tendsto (fun δ : ℝ => example613RegularizedLift δ x) (𝓝 0) (𝓝 (example613BoundaryLift x)) ∧
+      Tendsto (fun δ : ℝ => fderiv ℝ (example613RegularizedLift δ) x)
+        (𝓝 0) (𝓝 (fderiv ℝ example613BoundaryLift x)) ∧
+      Tendsto (fun δ : ℝ => Δ (example613RegularizedLift δ) x)
+        (𝓝 0) (𝓝 (Δ example613BoundaryLift x)) := by
+  have hb : shiftedInletAngle 0 (cplane x) ∈ slitPlane :=
+    Or.inl (by rw [shiftedInletAngle_re]; linarith only [hx.2.1])
+  have hc : shiftedCornerAngle 0 (cplane x) ∈ slitPlane :=
+    Or.inl (by rw [shiftedCornerAngle_re]; linarith only [hx.1.2])
+  have h₁ : ContinuousAt (fun t : ℝ × V => example613RegularizedLift t.1 t.2) ((0 : ℝ), x) :=
+    (regularizedLift_joint_contDiffAt (q := (0, x)) hb hc).continuousAt
+  have h₂ : ContinuousAt (fun t : ℝ × V => fderiv ℝ (example613RegularizedLift t.1) t.2)
+      ((0 : ℝ), x) :=
+    (contDiffAt_joint_fderiv (f := example613RegularizedLift) (m := 1) (n := 2)
+      (regularizedLift_joint_contDiffAt (q := (0, x)) hb hc) (by decide)).continuousAt
+  have h₃ : ContinuousAt (fun t : ℝ × V => Δ (example613RegularizedLift t.1) t.2) ((0 : ℝ), x) :=
+    regularizedLift_joint_continuous_laplacian (q := (0, x)) hb hc
+  refine ⟨?_, ?_, ?_⟩
+  · have h := tendsto_slice h₁
+    rwa [example613RegularizedLift_zero] at h
+  · have h := tendsto_slice h₂
+    rwa [example613RegularizedLift_zero] at h
+  · have h := tendsto_slice h₃
+    rwa [example613RegularizedLift_zero] at h
+
+private theorem slitPlane_add_nonneg {z : ℂ} (hz : z ∈ slitPlane) {δ : ℝ} (hδ : 0 ≤ δ) :
+    z + δ ∈ slitPlane := by
+  rw [mem_slitPlane_iff, Complex.add_re, Complex.add_im, Complex.ofReal_re, Complex.ofReal_im,
+    add_zero]
+  rcases hz with h | h
+  · exact Or.inl (add_pos_of_pos_of_nonneg h hδ)
+  · exact Or.inr h
+
+private theorem regularizedInlet_harmonic {δ : ℝ} {x : V}
+    (hx : shiftedInletAngle δ (cplane x) ∈ slitPlane) :
+    HarmonicAt (regularizedInletLift δ) x := by
+  have he : regularizedInletLift δ = (fun _ : V => (1 / 2 : ℝ)) -
+      Real.pi⁻¹ • (fun y : V => (shiftedInletAngle δ (cplane y)).arg) := by
+    funext y
+    simp only [regularizedInletLift, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, div_eq_inv_mul]
+  rw [he]
+  exact (harmonicAt_const _).sub ((harmonic_shiftedInlet hx).const_smul)
+
+private theorem regularizedCorner_harmonic {δ : ℝ} {x : V}
+    (hx : shiftedCornerAngle δ (cplane x) ∈ slitPlane) :
+    HarmonicAt (regularizedCornerLift δ) x :=
+  (harmonic_shiftedCorner hx).const_smul
+
+private theorem regularizedLift_eq_inlet (δ : ℝ) {x : V} (hx : x ∈ inletJumpNeighborhood) :
+    example613RegularizedLift δ x = regularizedInletLift δ x + example613SmoothLift x := by
+  have h₀ : |x 0| < 1 / 4 := hx.1
+  have h₁ : |x 1 + 1| < 1 / 4 := hx.2
+  have hfar : 1 / 2 ≤ |x 0 - 1| := by
+    have h := le_abs_self (1 - x 0)
+    rw [show (1 - x 0 : ℝ) = -(x 0 - 1) by ring, abs_neg] at h
+    linarith [h, le_abs_self (x 0)]
+  simp only [example613RegularizedLift, inletCutoff, cornerCutoff, jumpCutoff_one h₀.le,
+    jumpCutoff_one h₁.le, jumpCutoff_zero hfar, one_mul, zero_mul, add_zero]
+
+private theorem regularizedLift_eq_corner (δ : ℝ) {x : V} (hx : x ∈ cornerJumpNeighborhood) :
+    example613RegularizedLift δ x = regularizedCornerLift δ x + example613SmoothLift x := by
+  have h₀ : |x 0 - 1| < 1 / 4 := hx.1
+  have h₁ : |x 1 - 1| < 1 / 4 := hx.2
+  have hfar : 1 / 2 ≤ |x 0| := by linarith [(abs_lt.mp h₀).1, le_abs_self (x 0)]
+  simp only [example613RegularizedLift, inletCutoff, cornerCutoff, jumpCutoff_one h₀.le,
+    jumpCutoff_one h₁.le, jumpCutoff_zero hfar, one_mul, zero_mul, zero_add]
+
+set_option maxHeartbeats 1100000 in
+-- Each angle remains harmonic in the neighborhood where its cutoff is one.
+/-- The full lift and its displaced approximants have a common bound on
+the spatial Laplacian, for displacements between zero and one. -/
+theorem example613RegularizedLift_laplacian_uniform :
+    ∃ M : ℝ, ∀ δ ∈ Icc (0 : ℝ) 1, ∀ x ∈ (S : Set V),
+      |Δ (example613RegularizedLift δ) x| ≤ M := by
+  let U := inletJumpNeighborhood ∪ cornerJumpNeighborhood
+  let K := (Icc (0 : ℝ) 1 ×ˢ closure (S : Set V)) \ Prod.snd ⁻¹' U
+  have hK₀ : IsCompact (closure (S : Set V)) :=
+    squareStokesBoundaryData.isBounded.isCompact_closure
+  have hU : IsOpen U := isOpen_inletJumpNeighborhood.union isOpen_cornerJumpNeighborhood
+  have hK : IsCompact K := (isCompact_Icc.prod hK₀).diff (hU.preimage continuous_snd)
+  have hbot : referenceSquareFacePoint .bottom 0 ∈ U := Or.inl (by
+    norm_num [inletJumpNeighborhood, referenceSquareFacePoint])
+  have htop : referenceSquareFacePoint .top 1 ∈ U := Or.inr (by
+    norm_num [cornerJumpNeighborhood, referenceSquareFacePoint])
+  have hCD : ContinuousOn (fun t : ℝ × V => Δ (example613RegularizedLift t.1) t.2) K := by
+    rintro ⟨δ, x⟩ ⟨⟨hδ, hx⟩, hxu⟩
+    change x ∉ U at hxu
+    have hb : shiftedInletAngle δ (cplane x) ∈ slitPlane := slitPlane_add_nonneg
+      (square_inletAnglePoint_slit hx (fun h => hxu (by change x = _ at h; rwa [h]))) hδ.1
+    have hc : shiftedCornerAngle δ (cplane x) ∈ slitPlane := slitPlane_add_nonneg
+      (square_cornerAnglePoint_slit hx (fun h => hxu (by change x = _ at h; rwa [h]))) hδ.1
+    exact (regularizedLift_joint_continuous_laplacian (q := (δ, x)) hb hc).continuousWithinAt
+  obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn hCD
+  have hLs : Continuous (Δ example613SmoothLift) :=
+    continuous_iff_continuousAt.2 fun _ =>
+      continuousAt_laplacian_plane (example613SmoothLift_smooth.contDiffAt.of_le (by simp))
+  obtain ⟨D, hD⟩ := hK₀.exists_bound_of_continuousOn hLs.continuousOn
+  refine ⟨max C D, fun δ hδ x hx => ?_⟩
+  by_cases hn : x ∈ U
+  · have hL : ContDiffAt ℝ 2 example613SmoothLift x :=
+      example613SmoothLift_smooth.contDiffAt.of_le (by simp)
+    have heq : Δ (example613RegularizedLift δ) x = Δ example613SmoothLift x := by
+      rcases hn with hb' | hc'
+      · have hz : shiftedInletAngle δ (cplane x) ∈ slitPlane :=
+          Or.inl (by rw [shiftedInletAngle_re]; linarith only [hδ.1, hx.2.1])
+        have h := regularizedInlet_harmonic hz
+        have he : example613RegularizedLift δ =ᶠ[𝓝 x]
+            regularizedInletLift δ + example613SmoothLift :=
+          eventually_of_mem (isOpen_inletJumpNeighborhood.mem_nhds hb') fun _ hy =>
+            regularizedLift_eq_inlet δ hy
+        have hzero : Δ (regularizedInletLift δ) x = 0 := h.2.eq_of_nhds
+        rw [(laplacian_congr_nhds he).eq_of_nhds, h.1.laplacian_add hL, hzero, zero_add]
+      · have hz : shiftedCornerAngle δ (cplane x) ∈ slitPlane :=
+          Or.inl (by rw [shiftedCornerAngle_re]; linarith only [hδ.1, hx.1.2])
+        have h := regularizedCorner_harmonic hz
+        have he : example613RegularizedLift δ =ᶠ[𝓝 x]
+            regularizedCornerLift δ + example613SmoothLift :=
+          eventually_of_mem (isOpen_cornerJumpNeighborhood.mem_nhds hc') fun _ hy =>
+            regularizedLift_eq_corner δ hy
+        have hzero : Δ (regularizedCornerLift δ) x = 0 := h.2.eq_of_nhds
+        rw [(laplacian_congr_nhds he).eq_of_nhds, h.1.laplacian_add hL, hzero, zero_add]
+    rw [heq, ← Real.norm_eq_abs]
+    exact (hD x (subset_closure hx)).trans (le_max_right _ _)
+  · rw [← Real.norm_eq_abs]
+    exact (hC (δ, x) ⟨⟨hδ, subset_closure hx⟩, hn⟩).trans (le_max_left _ _)
+
+private theorem norm_le_norm_add_shift {z : ℂ} (hz : 0 ≤ z.re) {δ : ℝ} (hδ : 0 ≤ δ) :
+    ‖z‖ ≤ ‖z + δ‖ := by
+  apply le_of_sq_le_sq _ (norm_nonneg _)
+  rw [Complex.sq_norm, Complex.sq_norm, Complex.normSq_apply, Complex.normSq_apply,
+    Complex.add_re, Complex.add_im, Complex.ofReal_re, Complex.ofReal_im, add_zero]
+  nlinarith [mul_nonneg hz hδ, sq_nonneg δ]
+
+private theorem norm_fderiv_shifted_arg {F : ℂ → ℂ} {d : ℂ} {x : V}
+    (hF : HasDerivAt F d (cplane x)) (hd : ‖d‖ = 1)
+    (hx : 0 < (F (cplane x)).re) {δ : ℝ} (hδ : 0 ≤ δ) :
+    ‖fderiv ℝ (fun y : V => (F (cplane y) + (δ : ℂ)).arg) x‖ ≤ ‖F (cplane x)‖⁻¹ := by
+  have hslit : F (cplane x) + (δ : ℂ) ∈ slitPlane := slitPlane_add_nonneg (Or.inl hx) hδ
+  have h := norm_fderiv_complexIm (x := x) ((hF.add_const (δ : ℂ)).clog hslit)
+  rw [norm_div, hd, one_div] at h
+  have hne : F (cplane x) ≠ 0 := fun he => by rw [he, Complex.zero_re] at hx; exact (lt_irrefl 0) hx
+  have hpos : 0 < ‖F (cplane x)‖ := norm_pos_iff.mpr hne
+  exact (by simpa only [log_im] using h :
+    ‖fderiv ℝ (fun y : V => (F (cplane y) + (δ : ℂ)).arg) x‖ ≤
+      ‖F (cplane x) + (δ : ℂ)‖⁻¹).trans
+        (inv_anti₀ hpos (norm_le_norm_add_shift hx.le hδ))
+
+private theorem shiftedAngles_norm_fderiv {x : V} (hx : x ∈ (S : Set V))
+    {δ : ℝ} (hδ : 0 ≤ δ) :
+    ‖fderiv ℝ (regularizedInletLift δ) x‖ ≤
+      Real.pi⁻¹ * ‖x - referenceSquareFacePoint .bottom 0‖⁻¹ ∧
+    ‖fderiv ℝ (regularizedCornerLift δ) x‖ ≤
+      (2 / Real.pi) * ‖x - referenceSquareFacePoint .top 1‖⁻¹ := by
+  let z := cplane x
+  have hB : HasDerivAt inletAnglePoint (-I) z := by
+    change HasDerivAt (fun t : ℂ => -I * (t + I)) (-I) z
+    simpa only [mul_one, id_eq] using (((hasDerivAt_id z).add_const I).const_mul (-I))
+  have hC : HasDerivAt cornerAnglePoint (-1) z := (hasDerivAt_id z).const_sub (1 + I)
+  have hBp : 0 < (inletAnglePoint z).re := by rw [inletAnglePoint_re]; linarith only [hx.2.1]
+  have hCp : 0 < (cornerAnglePoint z).re := by rw [cornerAnglePoint_re]; linarith only [hx.1.2]
+  have hdB := norm_fderiv_shifted_arg hB (by simp) hBp hδ
+  have hdC := norm_fderiv_shifted_arg hC (by simp) hCp hδ
+  rw [inletAnglePoint_norm] at hdB
+  rw [cornerAnglePoint_norm] at hdC
+  let f (y : V) := (shiftedInletAngle δ (cplane y)).arg
+  let g (y : V) := (shiftedCornerAngle δ (cplane y)).arg
+  have hf : DifferentiableAt ℝ f x :=
+    (harmonic_shiftedInlet (slitPlane_add_nonneg (Or.inl hBp) hδ)).1.differentiableAt (by decide)
+  have hg : DifferentiableAt ℝ g x :=
+    (harmonic_shiftedCorner (slitPlane_add_nonneg (Or.inl hCp) hδ)).1.differentiableAt (by decide)
+  have hInlet : regularizedInletLift δ = (fun _ : V => (1 / 2 : ℝ)) - Real.pi⁻¹ • f := by
+    funext y
+    simp only [regularizedInletLift, f, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, div_eq_inv_mul]
+  have hCorner : regularizedCornerLift δ = (2 / Real.pi) • g := rfl
+  constructor
+  · rw [hInlet, fderiv_sub (differentiableAt_const _) (hf.const_smul _),
+      fderiv_const_apply, zero_sub, fderiv_const_smul hf, norm_neg, norm_smul, Real.norm_eq_abs,
+      abs_of_nonneg (inv_nonneg.mpr Real.pi_pos.le)]
+    exact mul_le_mul_of_nonneg_left hdB (inv_nonneg.mpr Real.pi_pos.le)
+  · rw [hCorner, fderiv_const_smul hg, norm_smul, Real.norm_eq_abs,
+      abs_of_nonneg (div_nonneg (by norm_num) Real.pi_pos.le)]
+    exact mul_le_mul_of_nonneg_left hdC (div_nonneg (by norm_num) Real.pi_pos.le)
+
+set_option maxHeartbeats 1000000 in
+-- The product rules involve derivatives in the concrete Euclidean plane.
+/-- The displacements share a single spatial-gradient majorant in
+$L^{4/3}$, including zero displacement. -/
+theorem example613RegularizedLift_fderiv_majorant :
+    ∃ G : V → ℝ, MemLp G (4 / 3 : ℝ≥0∞) (volume.restrict (S : Set V)) ∧
+      ∀ δ ≥ 0, ∀ x ∈ (S : Set V), ‖fderiv ℝ (example613RegularizedLift δ) x‖ ≤ G x := by
+  let rb (x : V) := Real.pi⁻¹ * ‖x - referenceSquareFacePoint .bottom 0‖⁻¹
+  let rc (x : V) := (2 / Real.pi) * ‖x - referenceSquareFacePoint .top 1‖⁻¹
+  let G (x : V) :=
+    (‖fderiv ℝ inletCutoff x‖ + rb x) + (‖fderiv ℝ cornerCutoff x‖ + rc x) +
+      ‖fderiv ℝ example613SmoothLift x‖
+  have hb := (memLp_jump_inverse_distance (referenceSquareFacePoint .bottom 0)).const_mul Real.pi⁻¹
+  have hc := (memLp_jump_inverse_distance (referenceSquareFacePoint .top 1)).const_mul (2 / Real.pi)
+  refine ⟨G, (((memLp_fderiv_smooth inletCutoff_smooth).norm.add hb).add
+    ((memLp_fderiv_smooth cornerCutoff_smooth).norm.add hc)).add
+      (memLp_fderiv_smooth example613SmoothLift_smooth).norm, ?_⟩
+  intro δ hδ x hx
+  have hB : 0 < (shiftedInletAngle δ (cplane x)).re := by
+    rw [shiftedInletAngle_re]
+    linarith only [hx.2.1, hδ]
+  have hC : 0 < (shiftedCornerAngle δ (cplane x)).re := by
+    rw [shiftedCornerAngle_re]
+    linarith only [hx.1.2, hδ]
+  have hi' := (regularizedInlet_harmonic (Or.inl hB)).1.differentiableAt (by decide)
+  have hj' := (regularizedCorner_harmonic (Or.inl hC)).1.differentiableAt (by decide)
+  have hb' := inletCutoff_smooth.differentiable (by simp) x
+  have hc' := cornerCutoff_smooth.differentiable (by simp) x
+  have hL' := example613SmoothLift_smooth.differentiable (by simp) x
+  obtain ⟨hBI, hCI⟩ := jumpCutoffs_bounds x
+  have hi := regularizedInletLift_mem_Icc hB.le
+  have hj := regularizedCornerLift_mem_Icc hC.le (by
+    rw [shiftedCornerAngle_im]
+    exact sub_nonneg.mpr hx.2.2.le)
+  obtain ⟨hdB, hdC⟩ := shiftedAngles_norm_fderiv hx hδ
+  let f := fun y => inletCutoff y * regularizedInletLift δ y
+  let g := fun y => cornerCutoff y * regularizedCornerLift δ y
+  have hf : ‖fderiv ℝ f x‖ ≤ ‖fderiv ℝ inletCutoff x‖ + rb x :=
+    (localized_norm_fderiv_le hb' hi' hBI hi).trans (add_le_add le_rfl hdB)
+  have hg : ‖fderiv ℝ g x‖ ≤ ‖fderiv ℝ cornerCutoff x‖ + rc x :=
+    (localized_norm_fderiv_le hc' hj' hCI hj).trans (add_le_add le_rfl hdC)
+  have hf' : DifferentiableAt ℝ f x := hb'.mul hi'
+  have hg' : DifferentiableAt ℝ g x := hc'.mul hj'
+  change ‖fderiv ℝ (f + g + example613SmoothLift) x‖ ≤ G x
+  rw [fderiv_add (hf'.add hg') hL', fderiv_add hf' hg']
+  exact (norm_add_le _ _).trans
+    (add_le_add ((norm_add_le _ _).trans (add_le_add hf hg)) le_rfl)
+
+end RegularizedLift
+
 end
 
 end ElmanSilvesterWathen.Chapter06
