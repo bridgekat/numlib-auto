@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "example612Essential"
+source = 'elman2014finite, Example 6.1.2, essential faces'
+
+[[node]]
+id = "example612Lift"
+source = 'elman2014finite, Example 6.1.2, polynomial Dirichlet lift'
+
+[[node]]
+id = "example612Lift_face_values"
+source = 'elman2014finite, Example 6.1.2, cubic and quadratic wall data and unit inlet'
+
+[[node]]
+id = "example612Wind_div"
+source = 'elman2014finite, Example 6.1.2, conservation of the vertical wind'
+
+[[node]]
+id = "example612WindLp"
+source = 'elman2014finite, Example 6.1.2, bounded physical wind'
+
+[[node]]
+id = "example612WindLp_ae_eq"
+source = 'elman2014finite, Example 6.1.2, physical representative of the bounded wind'
+
+[[node]]
+id = "example612_convectionDiffusion_coercive"
+source = 'elman2014finite, Example 6.1.2, coercivity with natural top outflow'
+
+[[node]]
+id = "example612_existsUnique_weak_solution"
+source = 'elman2014finite, Example 6.1.2, existence and uniqueness for the physical mixed weak problem'

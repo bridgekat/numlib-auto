@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "convectionDiffusion_trace_nonneg"
+source = 'elman2014finite, §6.2 and Example 6.1.2, nonnegative traces of Sobolev tests'
+
+[[node]]
+id = "convectionDiffusion_nonpos_of_weak_subsolution"
+source = 'elman2014finite, §6.2 and Example 6.1.2, weak comparison on a mixed test space'
