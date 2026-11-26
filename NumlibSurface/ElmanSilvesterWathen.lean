@@ -528,6 +528,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityQ2Assembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityConductiveEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityDiscreteStability
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityExtrapolatedWind
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavitySteadyEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLateralSteady
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampEnergy
@@ -706,7 +707,8 @@ The mixed Green identities use the physical no-slip and thermal wall traces. The
 formulation gives the coupled trapezoidal increments, adaptive controls, and the assembled
 block system with both essential lift contributions. The fitted rectangular
 $Q_2$–$Q_1$–$Q_2$ step has a unique gauged endpoint for an exactly solenoidal
-no-slip frozen wind. The perturbation energy decays under
+no-slip frozen wind. With the extrapolated wind (11.15), the fitted endpoint is
+also unique for sufficiently small steps on each fixed mesh. The perturbation energy decays under
 the stated coupled production and dissipation bounds. The solver analysis
 gives block elimination, a gauge for consistent enclosed systems, and a two-step
 GMRES bound for exact invertible block preconditioning.

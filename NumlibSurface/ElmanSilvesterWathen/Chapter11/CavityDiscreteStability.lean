@@ -347,14 +347,11 @@ set_option synthInstance.maxHeartbeats 200000 in
 -- Infer the coefficient instances from the three fitted spaces.
 set_option maxHeartbeats 1200000 in
 -- The coordinate system and endpoint equations use two different trace measures.
-/-- The nonsingular increment system supplies a unique fitted step with the
-ramped physical thermal trace at the new time. The weak momentum, continuity,
-and heat rows are tested on the three fitted spaces. -/
-theorem cavityFittedBoussinesqStep_existsUnique (R : PoissonRectangleSideRefinement A)
-    {ρ : ℝ} (hρ : 1 ≤ ρ)
-    (ha : ∀ i, (A.cells i).aspect ≤ ρ)
-    (hk : 0 < D.step) (hν : 0 ≤ D.viscosity) (hε : 0 ≤ D.diffusivity)
-    (hdiv : stokesDivergence G D.wind = 0) (hw : D.wind ∈ cavityVelocityTests hL hH)
+omit nontriv in
+/-- Invertibility of the physical coefficient matrix gives a unique fitted
+weak endpoint with the prescribed new-time thermal wall trace. -/
+theorem cavityFittedBoussinesqStep_existsUnique_of_isUnit
+    (hk : 0 < D.step) (hK : IsUnit (cavityFittedBoussinesqMatrix hL hH A heating anchor D))
     (t₀ t₁ : ℝ) (hu : D.velocity ∈ Xh)
     (hθ : D.temperature ∈ A.tensorSpace G₂)
     (hθ₀ : D.temperature ∈ cavityTemperatureTrial hL hH
@@ -373,8 +370,6 @@ theorem cavityFittedBoussinesqStep_existsUnique (R : PoissonRectangleSideRefinem
     (cavityTemperatureLift hL hH heating t₁ - cavityTemperatureLift hL hH heating t₀)
   let K := cavityFittedBoussinesqMatrix hL hH A heating anchor D
   let f := boussinesqBlockLoad E D Xh Ph Sh φ ψ χ 0 lt
-  have hK : IsUnit K := boussinesqCavityDiscreteStability hL hH A heating anchor D R
-    hρ ha hk hν hε hdiv hw
   have hX := cavityFittedVelocity_le_tests A hL hH
   have hS : Sh ≤ cavityTemperatureTests hL hH heating := inf_le_right
   have hlt : lt ∈ A.tensorSpace G₂ :=
@@ -421,6 +416,35 @@ theorem cavityFittedBoussinesqStep_existsUnique (R : PoissonRectangleSideRefinem
   exact Prod.ext (funext fun i => congrFun he (Sum.inl (Sum.inl i)))
     (Prod.ext (funext fun j => congrFun he (Sum.inl (Sum.inr j)))
       (funext fun l => congrFun he (Sum.inr l)))
+
+set_option synthInstance.maxHeartbeats 200000 in
+-- Infer the coefficient instances from the three fitted spaces.
+set_option maxHeartbeats 1200000 in
+-- The coordinate system and endpoint equations use two different trace measures.
+/-- The nonsingular increment system supplies a unique fitted step with the
+ramped physical thermal trace at the new time. The weak momentum, continuity,
+and heat rows are tested on the three fitted spaces. -/
+theorem cavityFittedBoussinesqStep_existsUnique (R : PoissonRectangleSideRefinement A)
+    {ρ : ℝ} (hρ : 1 ≤ ρ)
+    (ha : ∀ i, (A.cells i).aspect ≤ ρ)
+    (hk : 0 < D.step) (hν : 0 ≤ D.viscosity) (hε : 0 ≤ D.diffusivity)
+    (hdiv : stokesDivergence G D.wind = 0) (hw : D.wind ∈ cavityVelocityTests hL hH)
+    (t₀ t₁ : ℝ) (hu : D.velocity ∈ Xh)
+    (hθ : D.temperature ∈ A.tensorSpace G₂)
+    (hθ₀ : D.temperature ∈ cavityTemperatureTrial hL hH
+      (cavityTemperatureDatum hL hH heating t₀)) :
+    let lt := (2 / D.step) •
+      (cavityTemperatureLift hL hH heating t₁ - cavityTemperatureLift hL hH heating t₀)
+    ∃! a : (UIndex → ℝ) × (PIndex → ℝ) × (TIndex → ℝ),
+      let z := boussinesqIncrementCoordinates Xh Ph Sh φ ψ χ 0 lt a.1 a.2.1 a.2.2
+      let u := D.velocity + D.step • z.1
+      let θ := D.temperature + (D.step / 2) • z.2.2
+      IsBoussinesqEndpoint E D Xh Ph Sh (cavityVelocityTests hL hH : Set (StokesVelocity G))
+        (cavityTemperatureTrial hL hH (cavityTemperatureDatum hL hH heating t₁)) u z.2.1 θ ∧
+        u ∈ Xh ∧ θ ∈ A.tensorSpace G₂ :=
+  cavityFittedBoussinesqStep_existsUnique_of_isUnit hL hH A heating anchor D hk
+    (boussinesqCavityDiscreteStability hL hH A heating anchor D R hρ ha hk hν hε hdiv hw)
+    t₀ t₁ hu hθ hθ₀
 
 end System
 

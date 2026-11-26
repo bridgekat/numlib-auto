@@ -71,3 +71,7 @@ source = 'elman2014finite, §11.3, anchor for the mean-zero Q1 basis'
 [[node]]
 id = 'cavityTwoSquare_step_isUnit'
 source = 'elman2014finite, (11.27)–(11.29), two-square cavity with zero wind'
+
+[[node]]
+id = 'cavityFittedBoussinesqStep_existsUnique_of_isUnit'
+source = 'elman2014finite, (11.26) and (11.27), endpoint reconstruction'

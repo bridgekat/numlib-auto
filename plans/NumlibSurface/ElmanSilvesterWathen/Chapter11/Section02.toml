@@ -183,15 +183,3 @@ source = 'elman2014finite, §11.1.2 and (11.18), lateral thermal space'
 [[node]]
 id = 'exists_cavityFrozenHistory'
 source = 'elman2014finite, (11.15)–(11.18), old spatial fields and rates'
-
-[[node]]
-id = 'cavityBoussinesqConformingMixedApproximation'
-kind = 'theorem'
-source = 'elman2014finite, §11.2, after (11.19), and §11.3, equation (11.26)'
-desc = """The fitted rectangular Q2–Q1–Q2 step has physical trace constraints and
-a mean-zero pressure gauge. It has a unique endpoint for an exactly solenoidal
-no-slip frozen wind. Verify well-posedness for the extrapolated Galerkin wind
-of (11.15) under a suitable step or convection bound."""
-deps = ["boussinesq_tr_sequential_solve", "boussinesqIncrement_iff_blockSystem",
-        "cavityBoussinesqMixedGreenIdentity", "cavityTemperatureLift_step",
-        "cavityFittedBoussinesqStep_existsUnique"]
