@@ -1,0 +1,73 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "outflowPolynomialWind"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomialRobinProfile"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomialWind_smooth"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomialWind_div"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomialWind_normal_right"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomialRobinProfile_bounds"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomialRobinProfile_strictMono"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomialWind_other_faces"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomialWind_normal_sign"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomialWind_norm_bounds"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomialRobinProfile_deriv_bounds"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomialWind_grad_coercive"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomial_halfSquare_poincare"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomialWind_coercive"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomialWind_robinWeight"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomialWind_hessian"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomialWind_primal_neumann"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"
+
+[[node]]
+id = "outflowPolynomialWind_adjoint_lift"
+source = "elman2014finite, §7.3.4, constructed half-square benchmark"

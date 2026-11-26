@@ -74,11 +74,13 @@ kind = "theorem"
 source = 'elman2014finite, §7.3.4, continuous regularity and outflow'
 desc = """
 The physical half-square has explicit bounds for the diffusivity, coercivity
-margin, wind norms, and a smooth outlet profile. Extend the estimates to
-less regular outlet profiles and to other coordinate rectangles with whole-side
+margin, wind norms, and a smooth outlet profile. A nonconstant physical
+polynomial wind realizes the variable outlet coefficient and satisfies
+the primal and adjoint bounds. Extend the estimates to less regular outlet profiles and to other coordinate rectangles with whole-side
 conditions. Analyze other corner angles and interior Dirichlet–Neumann junctions.
 """
 deps = ["convectionDiffusionOutflowHessianRegularity",
         "convectionDiffusionOutflowHessianRegularity_tangentVariableWind",
         "convectionDiffusionOutflowHessianRegularity_nonnegativeOutlet",
-        "convectionDiffusionOutflowHessianRegularity_quantitativeProfile"]
+        "convectionDiffusionOutflowHessianRegularity_quantitativeProfile",
+        "outflowPolynomialWind_hessian"]
