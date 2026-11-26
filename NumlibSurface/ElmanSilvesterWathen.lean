@@ -659,6 +659,7 @@ On bounded connected Lipschitz enclosures in dimensions two and three, every
 continuous momentum load has a weak solution with zero boundary velocity and mean-zero
 pressure at each positive viscosity. The physical $H^1$ inclusion into $L^4$ supplies
 compactness. The normalized pair is unique under the non-strict small-data bound (8.17).
+For strict small data the physical gauged Newton inverse is bounded in both dimensions.
 Spatial dilation and viscous time scaling transport the physical full-Dirichlet
 perturbation equations and the spatial $L^2$ time derivative to (8.26).
 The Galerkin system

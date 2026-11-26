@@ -137,22 +137,6 @@ id = "enclosedNavierStokes_galerkin_error_le"
 source = 'elman2014finite, Eq. (8.55), fixed-viscosity small-data specialization'
 
 [[node]]
-id = "enclosedNavierStokes_continuous_smallData_exists"
-kind = "theorem"
-source = 'elman2014finite, §§8.2.1 and 8.4'
-desc = '''
-Physical weak existence for arbitrary forcing and normalized uniqueness under the
-non-strict small-data condition hold on bounded connected Lipschitz domains in
-dimensions two and three. The quantitative Newton inverse bound holds under strict
-small data with the physical planar trace and pressure gauge. The spatial Newton
-inverse bound remains open.
-'''
-deps = ["IsEnclosedNavierStokesSolution", "enclosedNavierStokes_smallData_unique",
-        "existsUnique_weakNavierStokes_enclosed_lipschitzPlanar_of_smallData",
-        "existsUnique_weakNavierStokes_enclosed_lipschitzThree_of_smallData",
-        "enclosedNavierStokesWeakJacobian_inverse_le_lipschitzPlanar"]
-
-[[node]]
 id = "enclosedNavierStokes_fullTrace_meanZero_equiv"
 source = 'elman2014finite, Eqs. (8.53)–(8.54)'
 
