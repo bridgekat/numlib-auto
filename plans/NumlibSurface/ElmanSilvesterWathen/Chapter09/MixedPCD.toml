@@ -131,7 +131,13 @@ mesh- and viscosity-uniform weighted GMRES estimates for both the outer
 pressure Schur iteration and the full right-preconditioned saddle system.
 The same fitted outlet geometry admits mesh-uniform weighted outer pressure
 and full right saddle GMRES estimates with the physical advective momentum
-operator under an explicit positive wind-to-viscosity threshold. The
+operator under an explicit positive wind-to-viscosity threshold. In the
+additional pressure residual weight, a fixed inexact velocity solve,
+free auxiliary diffusion solve with exact outlet diagonal, and full
+mass solve have a joint mesh-uniform error budget and a geometric
+outer GMRES rate on the physical saddle residual. Damped Jacobi with the
+full consistent mass diagonal certifies the mass error by a power of 4/5
+in the same viscous pressure weight. The
 completed physical preconditioner has a mesh-uniform spectral modulus
 annulus for bounded conservative winds satisfying the two complementary
 normal signs on the same fitted rectangular outlet. Extend the weighted
@@ -144,4 +150,5 @@ deps = ['pcdPressureBoundaryConditions', 'pcdMixedOseenMatrix_bilinear',
         'fittedMixedPCDFullPreconditioner_isUnit',
         'fittedMixedPCDRichardsonError_iterate_le',
         'fittedMixedPCDStokesOuter_gmres', 'fittedMixedPCDOseenOuter_gmres',
-        'fittedMixedPCD_solenoidal_spectrum_annulus']
+        'fittedMixedPCD_solenoidal_spectrum_annulus', 'fittedMixedPCD_inexact_outerGMRES',
+        'fittedMixedPCD_inexact_outerGMRES_massJacobi_of_inputs']

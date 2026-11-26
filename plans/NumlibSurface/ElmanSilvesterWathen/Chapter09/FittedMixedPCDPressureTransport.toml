@@ -23,3 +23,11 @@ source = "elman2014finite, (6.14) and (9.37), viscous pressure accretivity from 
 [[node]]
 id = "fittedMixedPCDPressureTransport_boundedWind_massBounds"
 source = "elman2014finite, (9.18) and §9.3.4, two-sided mass bounds for the completed conservative pressure transport"
+
+[[node]]
+id = "fittedMixedPCDComplete_diffusionDefect_mulVec"
+source = "elman2014finite, (9.18), exact unit outlet action and free diffusion defect extension"
+
+[[node]]
+id = "fittedMixedPCDComplete_diffusionDefect_norm_le"
+source = "elman2014finite, (9.18), lifting the free diffusion error to full mass coordinates"

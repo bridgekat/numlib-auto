@@ -169,6 +169,97 @@ private theorem restricted_mass (x : M.Vertex → ℝ) :
     _ ≤ (9 / 4) * (x ⬝ᵥ (D *ᵥ x)) := mul_le_mul_of_nonneg_left hz (by norm_num)
     _ ≤ _ := by linarith only [(hmass x).1]
 
+set_option maxHeartbeats 3000000 in
+-- Compare the same completed rows before and after the approximate free solve.
+/-- The completed diffusion solve defect is the zero extension of the
+free solve defect. The outlet diagonal is applied exactly. -/
+theorem fittedMixedPCDComplete_diffusionDefect_mulVec (X : Matrix J J ℝ) (x : M.Vertex → ℝ) :
+    let A := fittedMixedPCDLaplacian hfit
+    let L := fittedMixedPCDComplete M Γ A 1
+    let Xc := fittedMixedPCDComplete M Γ X 1
+    (Xc * L - 1) *ᵥ x =
+      fittedMixedPCDZeroExtend M Γ ((X * A - 1) *ᵥ fun i : J => x i.val) := by
+  intro A L Xc
+  let r : J → ℝ := fun i => x i.val
+  have ha := fittedMixedPCDComplete_mulVec M Γ A 1 x
+  have hx := fittedMixedPCDComplete_mulVec M Γ X 1 (L *ᵥ x)
+  have hfree : (fun i : J => (L *ᵥ x) i.val) = A *ᵥ r := funext ha.1
+  funext i
+  change ((Xc * L - 1) *ᵥ x) i =
+    fittedMixedPCDZeroExtend M Γ ((X * A - 1) *ᵥ r) i
+  rw [sub_mulVec, ← mulVec_mulVec, one_mulVec, Pi.sub_apply]
+  by_cases hi : i.val ∉ closure Γ
+  · let j : J := ⟨i, hi⟩
+    change (Xc *ᵥ (L *ᵥ x)) j.val - x j.val =
+      fittedMixedPCDZeroExtend M Γ ((X * A - 1) *ᵥ r) j.val
+    rw [hx.1 j, hfree, fittedMixedPCDZeroExtend, dite_eq_left hi, sub_mulVec,
+      ← mulVec_mulVec, one_mulVec]
+    rfl
+  · let j : fittedMixedPCDOutletVertex M Γ := ⟨i, hi⟩
+    change (Xc *ᵥ (L *ᵥ x)) j.val - x j.val =
+      fittedMixedPCDZeroExtend M Γ ((X * A - 1) *ᵥ r) j.val
+    rw [hx.2 j, ha.2 j, one_mul, one_mul, sub_self]
+    change 0 = fittedMixedPCDZeroExtend M Γ ((X * A - 1) *ᵥ r) i
+    rw [fittedMixedPCDZeroExtend, dite_eq_right hi]
+
+private theorem freeMassNorm_bound_of_normalized {E : Matrix J J ℝ} {e : ℝ}
+    (he : ‖CFC.sqrt (fittedMixedPCDMass hfit) * E * (CFC.sqrt (fittedMixedPCDMass hfit))⁻¹‖ ≤ e)
+    (p : J → ℝ) :
+    enorm (fittedMixedPCDMass hfit) (E *ᵥ p) ≤ e * enorm (fittedMixedPCDMass hfit) p := by
+  let Q := fittedMixedPCDMass hfit
+  let S := CFC.sqrt Q
+  have hQ : Q.PosDef := poissonMassMatrix_posDef φ
+  have hS : IsUnit S := (pcdOuterSqrt_spec hQ).1
+  let x : EuclideanSpace ℝ J := WithLp.toLp 2 (S *ᵥ p)
+  have h := (norm_toEuclideanLin_apply_le (S * E * S⁻¹) x).trans
+    (mul_le_mul_of_nonneg_right he (norm_nonneg x))
+  dsimp only [x] at h
+  rw [toEuclideanLin_toLp, Matrix.mul_assoc, ← mulVec_mulVec, ← mulVec_mulVec,
+    nonsing_inv_mulVec_mulVec hS, pcdOuterSqrt_norm_mulVec hQ, pcdOuterSqrt_norm_mulVec hQ] at h
+  exact h
+
+set_option maxHeartbeats 3000000 in
+-- Transfer the free solve error through the original consistent mass coordinates.
+/-- The completed diffusion inverse approximation has weighted full
+pressure defect at most three times the free mass-norm defect. -/
+theorem fittedMixedPCDComplete_diffusionDefect_norm_le
+    (X : Matrix J J ℝ) {ν e : ℝ} (hν : 0 < ν)
+    (he : let A := fittedMixedPCDLaplacian hfit
+      let U := CFC.sqrt (fittedMixedPCDMass hfit)
+      ‖U * (X * A - 1) * U⁻¹‖ ≤ e) :
+    let A := fittedMixedPCDComplete M Γ (fittedMixedPCDLaplacian hfit) 1
+    let Xc := fittedMixedPCDComplete M Γ X 1
+    let Q := pcdPressureMass R.cell (poissonQ1MassBasis M)
+    let R₀ := CFC.sqrt (ν⁻¹ • Q)
+    ‖R₀ * Xc * A * R₀⁻¹ - 1‖ ≤ 3 * e := by
+  intro A Xc Q R₀
+  let P₀ := ν⁻¹ • Q
+  let E := Xc * A - 1
+  let Efree := X * fittedMixedPCDLaplacian hfit - 1
+  have he₀ : 0 ≤ e := (norm_nonneg _).trans he
+  have hP₀ : P₀.PosDef := (pcdPressureMass_posDef (poissonQ1MassBasis M)).smul (inv_pos.mpr hν)
+  have hV : IsUnit R₀ := (pcdOuterSqrt_spec hP₀).1
+  have hVd := (isUnit_iff_isUnit_det _).mp hV
+  have hbound : ‖R₀ * E * R₀⁻¹‖ ≤ 3 * e := by
+    apply pcdOuterNormalizedTransport_norm_le hP₀ E (by positivity)
+    intro x
+    have h0 : enorm Q (E *ᵥ x) ≤ 3 * e * enorm Q x := by
+      change enorm Q ((Xc * A - 1) *ᵥ x) ≤ _
+      rw [fittedMixedPCDComplete_diffusionDefect_mulVec hfit X x, zeroExtend_mass hfit]
+      calc
+        _ ≤ e * enorm (fittedMixedPCDMass hfit) (fun i : J => x i.val) :=
+          freeMassNorm_bound_of_normalized hfit (E := Efree) he _
+        _ ≤ e * (3 * enorm Q x) :=
+          mul_le_mul_of_nonneg_left (restricted_mass hfit x) he₀
+        _ = _ := by ring
+    rw [pcdOuterEnergyNorm_smul Q _ (inv_nonneg.mpr hν.le),
+      pcdOuterEnergyNorm_smul Q x (inv_nonneg.mpr hν.le), mul_left_comm (3 * e)]
+    exact mul_le_mul_of_nonneg_left h0 (Real.sqrt_nonneg _)
+  change ‖R₀ * (Xc * A - 1) * R₀⁻¹‖ ≤ _ at hbound
+  rw [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, mul_nonsing_inv R₀ hVd,
+    ← Matrix.mul_assoc R₀ Xc A] at hbound
+  exact hbound
+
 /-- The full inverse pressure transport correction is bounded in the
 original volume mass norm. The factor three is the stability constant
 of clipping the pressure array to its free nodal coordinates. -/
