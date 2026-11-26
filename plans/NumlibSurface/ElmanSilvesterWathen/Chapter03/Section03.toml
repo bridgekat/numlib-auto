@@ -236,8 +236,10 @@ For brick Q₂–P_{−1}, assembled homogeneous Q₂ center tests see precisely
 the three affine slopes of their own physical brick. Normal face tests
 match the cellwise constants across the certified interfaces. The six center
 tests and one normal face test give precisely the common constant kernel
-on the two incident bricks. Whole-grid coupling and a uniform inf–sup
-bound for this pair remain open.
+on the two incident bricks. The tensor knots give all actual fine-face
+rows, a trivial mean-zero kernel, and fixed-mesh enclosed Q₂–P_{−1}
+inf–sup. The signed fine-face interpolation residual has a uniform
+weighted bound. Mesh-uniform inf–sup for this pair remains open.
 '''
 source = 'elman2014finite, §3.3.4, (3.100)'
 deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
@@ -315,7 +317,12 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "stokesBrickQ2CenterVelocity_pressureRow",
         "stokesBrickPMinusOne_centerKernel",
         "stokesBrickPMinusOne_twoCellKernel",
-        "stokesBrickPMinusOne_kernel_constants_match"]
+        "stokesBrickPMinusOne_kernel_constants_match",
+        "StokesBrickTaylorHoodTensorGrid.interiorFineFaceCorrection_cellFlux",
+        "StokesBrickTaylorHoodTensorGrid.fineFaceNormalResidual_balance",
+        "StokesBrickTaylorHoodTensorGrid.fineFaceNormalResidual_sq_sum_le",
+        "stokesBrickQ2PMinusOne_tensorMeanZero_kernel",
+        "stokesBrickQ2PMinusOne_finiteTensorInfSup"]
 
 [[node]]
 id = 'q1p0MacroelementCellIntegral_eq_cartesian'

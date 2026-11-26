@@ -1,0 +1,17 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.stokesBrickAveragingResidualVelocity'
+source = 'elman2014finite, §3.3.4'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.fineFaceNormalResidual'
+source = 'elman2014finite, §3.3.4'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.fineFaceNormalResidual_balance'
+source = 'elman2014finite, §3.3.4'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.fineFaceNormalResidual_sq_sum_le'
+source = 'elman2014finite, §3.3.4'

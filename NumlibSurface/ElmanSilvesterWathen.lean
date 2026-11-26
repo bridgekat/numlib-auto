@@ -302,6 +302,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAveragingDisc
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAveragingStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorFineFaces
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorTileBalance
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTensorFineFaceVelocity
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTensorFineFaceResidual
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickDiscontinuousAffineTensorKernel
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorKnotInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
@@ -1425,6 +1428,11 @@ GMRES bound for exact invertible block preconditioning.
   isolate the three slopes of each physical discontinuous affine pressure.
   A shared normal face test couples the two constants, giving the exact
   two-brick pressure kernel on a certified whole face.
+  The fitted tensor knots give actual normal tests on all interior fine faces,
+  including those inside plates. The volume-gauged Q₂–P₋₁ kernel vanishes,
+  giving a positive inf–sup constant on each fixed fitted tensor grid.
+  The averaging residual also has a mesh-uniform weighted estimate across
+  all fine faces. A mesh-uniform inf–sup estimate remains open.
 * **Section 4.2** (reading). The enclosed-flow lower bound (4.9) is on the
   mass-orthogonal complement of the hydrostatic pressure line. The ideal
   three-step MINRES bound allows earlier convergence.
