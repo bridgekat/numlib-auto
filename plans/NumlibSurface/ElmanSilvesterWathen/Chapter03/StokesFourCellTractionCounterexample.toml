@@ -65,3 +65,11 @@ source = 'elman2014finite, (3.146)'
 [[node]]
 id = 'no_unaugmented_reliability'
 source = 'elman2014finite, counterexample to (3.147) for general affine prescribed traction'
+
+[[node]]
+id = 'exists_continuum_solution'
+source = 'elman2014finite, (3.102)–(3.103), exact weak solution for the four-cell example'
+
+[[node]]
+id = 'exists_counterexample'
+source = 'elman2014finite, failure of (3.147) for general affine prescribed traction'

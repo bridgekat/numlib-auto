@@ -2,8 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.Variational.MixedKernelCoercivity
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.UniformSquareTriangles
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorPaired
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesMixedLipschitzDivergence
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.NavierStokesRectanglePoissonCorrection
 
 /-! # A fitted counterexample for the unaugmented rectangular Stokes estimator -/
@@ -481,20 +483,24 @@ private def profile (x : V) : ℝ := x 1 * x 0 * (1 - x 0) * (2 * x 0 - 1)
 
 private theorem profile_contDiff : ContDiff ℝ 1 profile := by unfold profile; fun_prop
 
-private theorem profile_zero_on_essential : EqOn profile 0 (mesh.essentialSides essential) := by
-  intro x hx
+private theorem essential_coordinate_zero {x : V} (hx : x ∈ mesh.essentialSides essential) :
+    x 0 = 0 ∨ x 0 = 1 ∨ x 1 = 0 := by
   obtain ⟨e, he, hx⟩ := mem_iUnion₂.mp hx
-  obtain ⟨k,c,h,hP,hQ⟩ := essential_extreme e he
+  obtain ⟨k, c, h, hP, hQ⟩ := essential_extreme e he
   change x ∈ segment ℝ P[e] Q[e] at hx
   rw [segment_eq_image_lineMap] at hx
   obtain ⟨t, _, rfl⟩ := hx
   have hxk : (AffineMap.lineMap P[e] Q[e] t : V) k = c := by
-    rw [line_coord, hP,hQ]
+    rw [line_coord, hP, hQ]
     ring
-  rcases h with ⟨rfl, h | h⟩ | ⟨rfl,rfl⟩
-  · simp [profile, hxk, h]
-  · simp [profile, hxk, h]
-  · simp [profile, hxk]
+  rcases h with ⟨rfl, rfl | rfl⟩ | ⟨rfl, rfl⟩
+  · exact Or.inl hxk
+  · exact Or.inr (Or.inl hxk)
+  · exact Or.inr (Or.inr hxk)
+
+private theorem profile_zero_on_essential : EqOn profile 0 (mesh.essentialSides essential) := by
+  intro x hx
+  rcases essential_coordinate_zero hx with h | h | h <;> simp [profile, h]
 
 private theorem integral_profile_top (s : Bool) :
     (∫ t in (0 : ℝ)..1, (2 * t - 1) * profile (point ((if s then 1 / 2 else 0) + t / 2) 1)) =
@@ -514,6 +520,30 @@ private def essentialTrace := stokesBoundaryTrace Ω (mesh.triangulation.traceFa
 /-- The physical continuous velocity test space with homogeneous essential trace. -/
 def testSpace : Submodule ℝ (StokesVelocity Ω) := essentialTrace.ker
 
+private theorem single_mem_testSpace (k : Fin 2) (z : H[Ω]) {f : V → ℝ}
+    (hf : Continuous f) (hz : fn z =ᵐ[μ[Ω]] f)
+    (hzero : EqOn f 0 (mesh.essentialSides essential)) :
+    PiLp.single 2 k z ∈ testSpace := by
+  have htrace : poissonBoundaryTrace (mesh.triangulation.traceFamily interiorEdges)
+      (mesh.essentialSides essential) z = 0 := by
+    apply Lp.eq_zero_iff_ae_eq_zero.mpr
+    refine (poissonBoundaryTrace_ae_eq _ _ z).trans ?_
+    have hae := (mesh.triangulation.traceFamily interiorEdges).traceL_ae_eq 2
+      ENNReal.ofNat_ne_top z _ hz hf.continuousOn
+    refine Filter.EventuallyEq.trans (ae_restrict_of_ae hae) ?_
+    exact (ae_restrict_mem (mesh.measurableSet_essentialSides essential)).mono
+      fun x hx => hzero hx
+  change essentialTrace (PiLp.single 2 k z) = 0
+  apply PiLp.ext
+  intro j
+  change poissonBoundaryTrace (mesh.triangulation.traceFamily interiorEdges)
+    (mesh.essentialSides essential) ((PiLp.single 2 k z : StokesVelocity Ω) j) = 0
+  by_cases h : j = k
+  · subst j
+    simpa [PiLp.single_apply] using htrace
+  · have hv : (PiLp.single 2 k z : StokesVelocity Ω) j = 0 := by simp [h]
+    rw [hv, map_zero]
+
 set_option maxHeartbeats 1600000 in
 -- The polynomial witness is represented in the physical Sobolev trace kernel.
 /-- A smooth admissible continuous velocity test has physical traction load 1/240. -/
@@ -523,29 +553,8 @@ theorem exists_continuous_test_load : ∃ v : testSpace, load v = 1 / 240 := by
   obtain ⟨z, hz⟩ := (hmem.memSobolevMultiIndex
     (b := (basisFun (Fin 2) ℝ).toBasis)).exists_sobolevMultiIndex
   let v : StokesVelocity Ω := PiLp.single 2 (0 : Fin 2) z
-  have htrace : poissonBoundaryTrace (mesh.triangulation.traceFamily interiorEdges)
-      (mesh.essentialSides essential) z = 0 := by
-    apply Lp.eq_zero_iff_ae_eq_zero.mpr
-    refine (poissonBoundaryTrace_ae_eq _ _ z).trans ?_
-    have hae := (mesh.triangulation.traceFamily interiorEdges).traceL_ae_eq 2
-      ENNReal.ofNat_ne_top z _ hz profile_contDiff.continuous.continuousOn
-    refine Filter.EventuallyEq.trans (ae_restrict_of_ae hae) ?_
-    exact (ae_restrict_mem (mesh.measurableSet_essentialSides essential)).mono
-      fun x hx => profile_zero_on_essential hx
-  have hv : v ∈ testSpace := by
-    change essentialTrace v = 0
-    apply PiLp.ext
-    intro k
-    change poissonBoundaryTrace (mesh.triangulation.traceFamily interiorEdges)
-      (mesh.essentialSides essential) (v k) = 0
-    fin_cases k
-    · simpa [v] using htrace
-    · have hv₁ : v 1 = 0 := by simp [v]
-      change poissonBoundaryTrace (mesh.triangulation.traceFamily interiorEdges)
-        (mesh.essentialSides essential) (v (1 : Fin 2)) = 0
-      rw [hv₁]
-      exact (poissonBoundaryTrace (mesh.triangulation.traceFamily interiorEdges)
-        (mesh.essentialSides essential)).map_zero
+  have hv : v ∈ testSpace :=
+    single_mem_testSpace 0 z profile_contDiff.continuous hz profile_zero_on_essential
   refine ⟨⟨v, hv⟩, ?_⟩
   change load v = 1 / 240
   rw [load_pairings]
@@ -885,6 +894,188 @@ theorem no_unaugmented_reliability (u : StokesVelocity Ω) (p : StokesPressure �
   have hc := hweak v
   rw [hz, hp, map_zero, zero_apply, sub_zero, hv] at hc
   norm_num at hc
+
+section Continuum
+
+local notation "ΓD" => mesh.essentialSides essential
+local notation "X" => testSpace
+local notation "P" => StokesPressure Ω
+
+private theorem essential_measure_ne_zero : mesh.triangulation.boundaryData.σ ΓD ≠ 0 := by
+  let e : E := ((0, 0), 0)
+  have he : e ∈ essential := by decide
+  have hle : λ[e] ≤ mesh.triangulation.boundaryMeasure := by
+    rw [← poissonRectangleSideMeasure_eq_triangleEdge mesh refinement e]
+    exact mesh.triangulation.edgeMeasure_le_boundaryMeasure (essential_boundary e he)
+  have hs : (λ[e]).restrict ΓD = λ[e] :=
+    Measure.restrict_eq_self_of_ae_mem ((ae_mem_segment P[e] Q[e]).mono fun x hx =>
+      mem_iUnion₂.mpr ⟨e, he, hx⟩)
+  have hq : P[e] ≠ Q[e] := by
+    intro h
+    exact (poissonRectangle_side_tangent_coord_lt (mesh.cells e.1) e.2).ne
+      (congrArg (fun x : V => x (poissonRectangleSideTangent e.2)) h)
+  have hpos : 0 < λ[e] univ := by
+    change 0 < edgeMeasure P[e] Q[e] univ
+    rw [edgeMeasure_apply _ _ MeasurableSet.univ]
+    simp only [preimage_univ, univ_inter, Real.volume_Icc, sub_zero, ENNReal.ofReal_one, mul_one]
+    exact ENNReal.ofReal_pos.mpr (norm_pos_iff.mpr (sub_ne_zero.mpr hq.symm))
+  apply ne_of_gt
+  calc
+    0 < λ[e] univ := hpos
+    _ = (λ[e]).restrict ΓD univ := congrArg (fun m : Measure V => m univ) hs.symm
+    _ = λ[e] ΓD := Measure.restrict_apply_univ ΓD
+    _ ≤ mesh.triangulation.boundaryData.σ ΓD := hle ΓD
+
+private theorem center_mem_domain : enclosure.center ∈ (Ω : Set V) := by
+  rw [mem_domain_iff]
+  intro k
+  fin_cases k <;>
+    norm_num [enclosure, PoissonRectangle.coordLower, PoissonRectangle.coordUpper, point]
+
+private theorem domain_connected : IsConnected (Ω : Set V) := by
+  refine ⟨⟨enclosure.center, center_mem_domain⟩, ?_⟩
+  rw [domain_eq]
+  exact enclosure.convex_cell.isPreconnected
+
+private theorem viscosity_coercive :
+    ∃ α > 0, ∀ v : X, α * ‖v‖ ^ 2 ≤ stokesVelocityForm Ω v v := by
+  obtain ⟨C, hC, hP⟩ := proposition_1_6_triangulation mesh.triangulation interiorEdges
+    domain_connected.isPreconnected essential_measure_ne_zero
+  refine ⟨(C ^ 2)⁻¹, inv_pos.mpr (sq_pos_of_pos hC), fun v => ?_⟩
+  have hz : essentialTrace (v : StokesVelocity Ω) = 0 := v.property
+  have hnorm (a : Fin 2) : ‖(v : StokesVelocity Ω) a‖ ≤
+      C * gradNorm ((v : StokesVelocity Ω) a) := by
+    apply (hP _ ?_).2
+    have ht := congrArg (fun w : StokesBoundaryValues
+      (mesh.triangulation.boundaryData.σ.restrict ΓD) => w a) hz
+    apply LinearMap.mem_ker.mpr
+    change poissonBoundaryTrace (mesh.triangulation.traceFamily interiorEdges) ΓD
+      ((v : StokesVelocity Ω) a) = 0
+    simpa only [essentialTrace, stokesBoundaryTrace_apply, PiLp.zero_apply] using ht
+  have hsum : ‖v‖ ^ 2 ≤ C ^ 2 * stokesVelocityForm Ω v v := by
+    rw [← Submodule.norm_coe, PiLp.norm_sq_eq_of_L2, stokesVelocityForm_apply, Finset.mul_sum]
+    simp only [Elliptic.dirichletForm_self_eq_gradNorm_sq]
+    refine Finset.sum_le_sum fun a _ => ?_
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ (norm_nonneg _) (hnorm a) 2
+  rwa [inv_mul_eq_div, div_le_iff₀ (sq_pos_of_pos hC), mul_comm]
+
+private def fluxProfile (x : V) : ℝ := x 1 * (x 0 * (1 - x 0))
+
+private theorem fluxProfile_contDiff : ContDiff ℝ 1 fluxProfile := by
+  unfold fluxProfile
+  fun_prop
+
+private theorem fluxProfile_zero : EqOn fluxProfile 0 ΓD := by
+  intro x hx
+  rcases essential_coordinate_zero hx with h | h | h <;> simp [fluxProfile, h]
+
+private theorem fluxProfile_deriv (x : V) :
+    fderiv ℝ fluxProfile x (EuclideanSpace.single 1 1) = x 0 * (1 - x 0) := by
+  let Y : V →L[ℝ] ℝ := EuclideanSpace.proj 1
+  let Z : V →L[ℝ] ℝ := EuclideanSpace.proj 0
+  have hdiff := ((Y.hasFDerivAt (x := x)).mul
+    (Z.hasFDerivAt.mul (Z.hasFDerivAt.const_sub 1))).fderiv
+  rw [show fluxProfile = ⇑Y * (⇑Z * fun y => 1 - Z y) from rfl, hdiff]
+  simp [Y, Z, EuclideanSpace.single, smul_eq_mul]
+
+private theorem exists_positive_flux :
+    ∃ w : X, 0 < ∫ x in (Ω : Set V), stokesDivergence Ω w x := by
+  have hm := fluxProfile_contDiff.memSobolev_of_isBounded (μ := volume)
+    mesh.triangulation.isBounded 2
+  obtain ⟨z, hz⟩ := (hm.memSobolevMultiIndex
+    (b := (basisFun (Fin 2) ℝ).toBasis)).exists_sobolevMultiIndex
+  let w : X :=
+    ⟨PiLp.single 2 1 z,
+      single_mem_testSpace 1 z fluxProfile_contDiff.continuous hz fluxProfile_zero⟩
+  refine ⟨w, ?_⟩
+  change 0 < ∫ x in (Ω : Set V), stokesDivergence Ω (PiLp.single 2 1 z) x
+  rw [stokesDivergence_single]
+  let g (x : V) := x 0 * (1 - x 0)
+  have hderiv : (weakDeriv z (MultiIndexLE.single 1) : V → ℝ) =ᵐ[μ[Ω]] g :=
+    (Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn Ω
+      fluxProfile_contDiff.contDiffOn hz 1).trans (Eventually.of_forall fluxProfile_deriv)
+  let : IsFiniteMeasure μ[Ω] := mesh.triangulation.boundaryData.isFiniteMeasure_volume_restrict
+  have hgi : Integrable g μ[Ω] :=
+    ((Lp.memLp (weakDeriv z (MultiIndexLE.single 1))).integrable (by norm_num)).congr hderiv
+  have hg (x : V) (hx : x ∈ (Ω : Set V)) : 0 < g x := by
+    have h := (mem_domain_iff x).mp hx 0
+    have h' : 0 < x 0 ∧ x 0 < 1 := by
+      norm_num [enclosure, PoissonRectangle.coordLower, PoissonRectangle.coordUpper, point] at h
+      constructor
+      · exact h.1
+      · linarith [h.2]
+    exact mul_pos h'.1 (sub_pos.mpr h'.2)
+  have hOpen : IsOpen (Ω : Set V) := (poissonUniformSquareDomain 1 (1 / 2 : ℝ)).isOpen
+  rw [integral_congr_ae hderiv]
+  apply (integral_pos_iff_support_of_nonneg_ae
+    ((ae_restrict_mem hOpen.measurableSet).mono fun x hx => (hg x hx).le) hgi).2
+  have hvol : 0 < μ[Ω] (Ω : Set V) := by
+    rw [Measure.restrict_apply_self]
+    exact hOpen.measure_pos volume ⟨enclosure.center, center_mem_domain⟩
+  exact hvol.trans_le (measure_mono fun x hx => (hg x hx).ne')
+
+set_option maxHeartbeats 2800000 in
+-- The weak operator acts on the closed physical trace kernel and the full pressure space.
+/-- The four-cell traction problem has a weak Stokes solution with homogeneous
+essential trace and full physical pressure. -/
+theorem exists_continuum_solution :
+    ∃ (u : X) (p : P), stokesDivergence Ω u = 0 ∧
+      ∀ v : X, stokesVelocityForm Ω u v - stokesPressureForm Ω p v = load v := by
+  let _ : CompleteSpace X := essentialTrace.isClosed_ker.completeSpace_coe
+  obtain ⟨α, hα, hA⟩ := viscosity_coercive
+  obtain ⟨w, hw⟩ := exists_positive_flux
+  have hΩ : IsLipschitzDomain (d := 1) (Ω : Set V) := by
+    rw [domain_eq]
+    exact enclosure.isLipschitzDomain_cell
+  obtain ⟨R, hR⟩ := exists_mixed_stokesDivergenceRightInverse_lipschitzDomain
+    (mesh.triangulation.traceFamily interiorEdges) ΓD hΩ domain_connected w hw.ne'
+  let D : X →L[ℝ] P := (stokesDivergence Ω).comp testSpace.subtypeL
+  let A : X →L[ℝ] X →L[ℝ] ℝ :=
+    (stokesVelocityForm Ω).bilinearComp testSpace.subtypeL testSpace.subtypeL
+  let B : P →L[ℝ] X →L[ℝ] ℝ :=
+    (stokesPressureForm Ω).bilinearComp (ContinuousLinearMap.id ℝ P) testSpace.subtypeL
+  let π₁ := ContinuousLinearMap.fst ℝ X P
+  let π₂ := ContinuousLinearMap.snd ℝ X P
+  let J := (A.comp π₁ - B.comp π₂).prod ((innerSL ℝ).comp (D.comp π₁))
+  have h₁ (s : X × P) (v : X) : (J s).1 v = A s.1 v - ⟪s.2, D v⟫_ℝ := rfl
+  have h₂ (s : X × P) (q : P) : (J s).2 q = ⟪D s.1, q⟫_ℝ := rfl
+  obtain ⟨S, hS, _⟩ := ContinuousLinearMap.exists_equiv_of_mixed_kernel_coercive A D R J
+    hα (le_refl ‖A‖) (le_refl ‖R‖) (fun v => hA v.1) hR h₁ h₂
+  let y : (X →L[ℝ] ℝ) × (P →L[ℝ] ℝ) := (load.comp testSpace.subtypeL, 0)
+  let z := S.symm y
+  have hz : J z = y := by
+    rw [← hS]
+    exact S.apply_symm_apply y
+  refine ⟨z.1, z.2, ?_, fun v => ?_⟩
+  · have he := (h₂ z (D z.1)).symm
+    rw [hz] at he
+    change ⟪D z.1, D z.1⟫_ℝ = 0 at he
+    exact inner_self_eq_zero.mp he
+  · have he := h₁ z v
+    rw [hz] at he
+    exact he.symm
+
+/-- The unaugmented reliability estimate fails on four fitted squares
+for a realized exact Stokes solution and the zero discrete pair. -/
+theorem exists_counterexample :
+    ∃ (u : X) (p : P), stokesDivergence Ω u = 0 ∧
+      (∀ v : X, stokesVelocityForm Ω u v - stokesPressureForm Ω p v = load v) ∧
+      (∀ (v : StokesVelocity Ω),
+        (∀ k, v k ∈ mesh.q1TestSpace
+          (mesh.triangulation.traceFamily interiorEdges) essential) →
+        ∀ q : P,
+          stabilizedStokesMixedForm Ω
+            (stokesRectangleMacroelementPressureForm macroelement (1 / 4)) (0, 0) (v, q) =
+              stokesMixedLoad Ω load (v, q)) ∧
+      stokesRectangleForcedEstimatorSq mesh refinement essential 0 stress 0 = 0 ∧
+      ∀ C γ : ℝ, ¬ stokesVelocityGradientNorm (u : StokesVelocity Ω) + ‖p‖ ≤ (C / γ) *
+        Real.sqrt (stokesRectangleForcedEstimatorSq mesh refinement essential 0 stress 0) := by
+  obtain ⟨u, p, hd, hw⟩ := exists_continuum_solution
+  exact ⟨u, p, hd, hw, zero_solves_pressure_jump, solvedEstimatorSq_eq_zero,
+    no_unaugmented_reliability u p hw⟩
+
+end Continuum
 
 end
 end ElmanSilvesterWathen.Chapter03.StokesFourCellTraction
