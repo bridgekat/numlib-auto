@@ -1,0 +1,14 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stepDomain_starConvex"
+
+[[node]]
+id = "stepDomain_isSimplyConnected"
+
+[[node]]
+id = "stokesStep_exists_stream_of_classicalComponents"
+
+[[node]]
+id = "example_3_1_2_exists_weakSolution_with_smoothStream"
+source = "elman2014finite, Remark 3.10 and Example 3.1.2"
