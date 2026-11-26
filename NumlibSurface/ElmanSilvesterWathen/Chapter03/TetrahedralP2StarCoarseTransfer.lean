@@ -41,9 +41,10 @@ Gauss–Green formula for that cell's actual weak divergence.
 
 ## Not formalized
 
-* §3.3.4. The uniform bound still requires a boundary-preserving conforming
-  affine quasi-interpolation construction with the stated local facet residual
-  estimates and bounded traces on the physical facet measures.
+* §3.3.4. The uniform bound still requires a mesh-uniform operator norm and the
+  local facet residual estimates for the boundary-preserving conforming affine
+  averaging map. The physical trace data are constructed in
+  `Chapter03.TetrahedralP2StarFacetTrace`.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

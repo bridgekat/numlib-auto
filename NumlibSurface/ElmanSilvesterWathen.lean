@@ -220,6 +220,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarFaceBubble
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarKernel
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarCoarseTransfer
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarMeshFlux
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarFacetTrace
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarAveraging
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularJumpStabilization
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularBisectedEdgeFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedMacroelement
@@ -888,6 +890,8 @@ GMRES bound for exact invertible block preconditioning.
 | §3.3.4 | `Chapter03.TetrahedralP2StarKernel` | Pressure kernel, fixed-mesh inf–sup and lift, uniform affine fluctuation |
 | §3.3.4 | `Chapter03.TetrahedralP2StarCoarseTransfer` | Shape-uniform face correction and conditional uniform coarse transfer |
 | §3.3.4 | `Chapter03.TetrahedralP2StarMeshFlux` | Shared facet geometry and assembled signed Gauss–Green rows |
+| §3.3.4 | `Chapter03.TetrahedralP2StarFacetTrace` | Physical cell traces, chart scaling, and weak Gauss–Green |
+| §3.3.4 | `Chapter03.TetrahedralP2StarAveraging` | Affine cell-mean averaging and shape-uniform vertex-star overlap |
 | §3.3 Rectangular assembly | `Chapter03.StokesTensorMappedAssembly` | Exact tensor Gauss assembly of the pressure mass and signed divergence |
 | §1.4.2 and §3.3 | `Chapter03.ParallelogramStokesAssembly` | Conforming mapped pressure mass and signed divergence assembly on parallelograms |
 | §1.4.2 and §3.3 | `Chapter03.BilinearStokesAssembly` | Exact conforming pressure mass and divergence assembly on strictly convex quadrilaterals |
@@ -1206,10 +1210,10 @@ GMRES bound for exact invertible block preconditioning.
   on general nonrectangular meshes remain pending. The parallelogram results
   establish mixed single-cell efficiency and a patch estimate under the
   localized center and midpoint weak balances.
-  Uniform enriched tetrahedral stability still requires a bounded conforming affine
-  quasi-interpolant with local facet residual estimates and a bounded physical
-  facet trace construction. The signed mesh Gauss–Green rows are proved for
-  smooth fields and extend to homogeneous Sobolev velocities with those traces.
+  The physical tetrahedral facet traces give the signed weak Gauss–Green rows.
+  The incident-cell averaging map takes values in the homogeneous conforming affine
+  space, and shape regularity bounds the vertex-star overlap. Its uniform norm and
+  local interpolation residual estimates for the full enriched pair remain open.
 * **Chapter 4.** Geometric stability and stabilization constants for further mixed
   families and practical multigrid remain pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,

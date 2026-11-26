@@ -1,0 +1,77 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'exists_stokesTetrahedron_cell_meanZero_poincare'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronCellMeanL'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronCellMeanL_apply'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronFacetConstant'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'exists_stokesTetrahedron_centeredFacetTrace'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'StokesTetrahedronInteriorFace.cellMean_jump_sq_mul_area_le'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronAveragingVertexCell'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronAveragingVertexCell_vertex'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronVertexMeanL'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronVertexMeanL_apply'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronP1AveragingL'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronP1AveragingL_apply'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronP1VelocityAveragingL'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronP1VelocityAveragingL_nodal'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronCellVelocityGradientSq_sum'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronVertexPatchEnergy'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronVertexPatchEnergy_sum_le'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedron_vertexIncidence_card_le_of_shape'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronVertexPatchEnergy_sum_le_of_shape'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'

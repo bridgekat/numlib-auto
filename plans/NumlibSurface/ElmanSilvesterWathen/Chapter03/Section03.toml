@@ -184,10 +184,10 @@ bound yields uniform control of the affine fluctuation. Four-facet overlap gives
 a shape-uniform energy bound for the physical face correction. The two charts give
 the same facet measures and opposite outward normals. The signed Gauss–Green rows
 are assembled on the actual interior facets and pass to the homogeneous Sobolev
-space with bounded physical facet traces. Complete uniform stability by constructing
-these traces and a boundary-preserving affine quasi-interpolant with the local
-facet residual estimates. The
-tetrahedral P₂–P₁ stability theorem also remains open.
+space with the constructed chart-scaled physical facet traces. A physical
+boundary-preserving affine map uses means on chosen incident cells and the
+vertex-star energy has shape-uniform overlap. The uniform operator norm and
+local residual bounds for this map remain open. The tetrahedral P₂–P₁ stability theorem also remains open.
 The normalized internal-face jump penalty on eight congruent bricks vanishes exactly on constants.
 The unstabilized cubical Q₁–P₀ interior-node transpose has pressure nullity 3k−1 for k≥2 cells per
 direction. A one-by-two-by-two unit-brick Taylor–Hood plate has only the constant pressure mode.
@@ -204,6 +204,9 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "stokesTetrahedronP2StarPMinusOne_uniformInfSup_of_coarseLift",
         "stokesTetrahedronP2StarPMinusOne_uniformInfSup_of_affineFacetTransfer",
         "stokesTetrahedronCellFluxBalance",
+        "stokesTetrahedronCellFluxBalance_physical",
+        "stokesTetrahedronP1VelocityAveragingL_nodal",
+        "stokesTetrahedronVertexPatchEnergy_sum_le_of_shape",
         "stokesBrickMacroelementJump_self_eq_zero_iff", "stokesCubicalPressureOperator_finrank_ker",
         "stokesBrickTaylorHoodPlateAssembled_kernel", "problem_3_9_single_face_append_counterexample"]
 

@@ -26,9 +26,10 @@ covering family on every finite mesh satisfying the face-to-face geometry.
 
 ## Not formalized
 
-* §3.3.4. The weak rows use a supplied bounded trace into physical facet
-  $L^2$ that agrees with smooth restriction. Constructing those traces and
-  the affine quasi-interpolant with uniform local residual bounds is open.
+* §3.3.4. The weak rows use a bounded trace into physical facet $L^2$
+  agreeing with smooth restriction. See `Chapter03.TetrahedralP2StarFacetTrace`
+  for the physical trace construction. Uniform interpolation residual bounds
+  for the coarse transfer remain open.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

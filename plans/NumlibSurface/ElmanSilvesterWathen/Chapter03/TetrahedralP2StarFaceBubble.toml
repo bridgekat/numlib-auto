@@ -227,3 +227,23 @@ source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
 [[node]]
 id = 'StokesTetrahedronInteriorFace.velocity_weakDeriv_ae_zero'
 source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronFaceHeight'
+source = 'elman2014finite, §3.3.4, printed p. 153, physical facet height and chart scaling'
+
+[[node]]
+id = 'stokesTetrahedronFaceHeight_pos'
+source = 'elman2014finite, §3.3.4, printed p. 153, physical facet height and chart scaling'
+
+[[node]]
+id = 'stokesTetrahedronFaceHeight_inv_le'
+source = 'elman2014finite, §3.3.4, printed p. 153, physical facet height and chart scaling'
+
+[[node]]
+id = 'stokesTetrahedron_inner_outward_sub_vertex'
+source = 'elman2014finite, §3.3.4, printed p. 153, physical facet height and chart scaling'
+
+[[node]]
+id = 'stokesTetrahedron_norm_sub_vertex_le'
+source = 'elman2014finite, §3.3.4, printed p. 153, physical facet height and chart scaling'

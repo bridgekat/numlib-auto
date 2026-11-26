@@ -1055,6 +1055,83 @@ theorem stokesTetrahedronFaceOutwardNormal_geometry (i : I) (r : Fin 4) :
   · rw [outwardNormal_inner M i r, barycentricDerivative_across M i r, mul_one]
     exact neg_lt_zero.2 (inv_pos.2 hp)
 
+/-- The perpendicular height of a tetrahedron over the specified facet. -/
+def stokesTetrahedronFaceHeight (i : I) (r : Fin 4) : ℝ :=
+  ‖barycentricGradient M i r‖⁻¹
+
+/-- Each height is positive since its physical barycentric derivative is nonzero. -/
+theorem stokesTetrahedronFaceHeight_pos (i : I) (r : Fin 4) :
+    0 < stokesTetrahedronFaceHeight M i r :=
+  inv_pos.2 (norm_pos_iff.2 (barycentricGradient_ne_zero M i r))
+
+/-- The reciprocal height is bounded by three times the inverse chart norm. -/
+theorem stokesTetrahedronFaceHeight_inv_le (i : I) (r : Fin 4) :
+    (stokesTetrahedronFaceHeight M i r)⁻¹ ≤ 3 * ‖(M.linear i).symm.toContinuousLinearMap‖ := by
+  rw [stokesTetrahedronFaceHeight, inv_inv,
+    show ‖barycentricGradient M i r‖ = ‖Dλ(i, r)‖ from
+      (InnerProductSpace.toDual ℝ V).symm.norm_map _]
+  exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
+    (mul_le_mul_of_nonneg_right (referenceBarycentricDerivative_norm_le r) (norm_nonneg _))
+
+/-- The radial vector from vertex `r` has normal component equal to the height
+on the opposite facet, and is tangent to each facet containing that vertex. -/
+theorem stokesTetrahedron_inner_outward_sub_vertex (i : I) (r s : Fin 4) {x : V}
+    (hx : x ∈ openFace(i, s)) :
+    ⟪normal(i, s), x - vertex(i, r)⟫_ℝ =
+      if s = r then stokesTetrahedronFaceHeight M i r else 0 := by
+  have hz : λₚ(i, s) x = 0 := hx.1.2 s (Finset.notMem_erase _ _)
+  rw [outwardNormal_inner, ← physicalBarycentric_sub, hz, physicalBarycentric_vertex]
+  by_cases h : s = r
+  · subst s
+    simp [stokesTetrahedronFaceHeight]
+  · simp [h]
+
+/-- A point of the open cell is at distance at most twice the forward chart
+norm from each of its vertices. -/
+theorem stokesTetrahedron_norm_sub_vertex_le (i : I) (r : Fin 4) {x : V} (hx : x ∈ K i) :
+    ‖x - vertex(i, r)‖ ≤ 2 * ‖(M.linear i).toContinuousLinearMap‖ := by
+  let y := (M.linear i).symm (x - M.origin i)
+  have hy : y ∈ Kref := by
+    change (M.linear i).symm x + -(M.linear i).symm (M.origin i) ∈ Kref at hx
+    simpa only [y, map_sub, sub_eq_add_neg] using hx
+  obtain ⟨hnonneg, hsum⟩ := mem_referenceTetrahedron.1 hy
+  have hsum' : ∑ k, y k ≤ 1 := by
+    simpa only [Fin.sum_univ_three] using hsum.le
+  have hy₁ (k : Fin 3) : y k ≤ 1 :=
+    (Finset.single_le_sum (f := fun j : Fin 3 => y j) (fun j _ => (hnonneg j).le)
+      (Finset.mem_univ k)).trans hsum'
+  have hnormy : ‖y‖ ≤ 1 := by
+    rw [PiLp.norm_eq_of_L2]
+    apply Real.sqrt_le_one.2
+    calc
+      (∑ k : Fin 3, ‖y k‖ ^ 2) ≤ ∑ k : Fin 3, y k := by
+        apply Finset.sum_le_sum
+        intro k _
+        rw [Real.norm_of_nonneg (hnonneg k).le, sq]
+        exact (mul_le_mul_of_nonneg_left (hy₁ k) (hnonneg k).le).trans_eq (mul_one _)
+      _ ≤ 1 := hsum'
+  have hnormv : ‖referenceVertex r‖ ≤ 1 := by
+    refine Fin.cases ?_ (fun k => ?_) r
+    · have he : referenceVertex 0 = 0 := by
+        ext k
+        simp [referenceVertex, p1Node, point]
+      simp [he]
+    · have he : referenceVertex k.succ = single k 1 := by
+        ext l
+        simp [referenceVertex, p1Node, point, eq_comm]
+      simp [he, PiLp.norm_single]
+  have hmap : x - vertex(i, r) = M.linear i (y - referenceVertex r) := by
+    simp [poissonTetrahedronVertex, y, referenceVertex, map_sub]
+    abel
+  rw [hmap]
+  calc
+    ‖M.linear i (y - referenceVertex r)‖ ≤
+        ‖(M.linear i).toContinuousLinearMap‖ * ‖y - referenceVertex r‖ :=
+      (M.linear i).toContinuousLinearMap.le_opNorm _
+    _ ≤ 2 * ‖(M.linear i).toContinuousLinearMap‖ := by
+      rw [mul_comm 2]
+      exact mul_le_mul_of_nonneg_left ((norm_sub_le _ _).trans (by linarith)) (norm_nonneg _)
+
 private def crossVector (u v : V) : V := WithLp.toLp 2 (u.ofLp ⨯₃ v.ofLp)
 
 private theorem cross_inner_eq_det (u v a : V) :
