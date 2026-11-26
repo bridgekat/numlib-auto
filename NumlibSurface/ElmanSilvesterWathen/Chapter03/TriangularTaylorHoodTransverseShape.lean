@@ -105,6 +105,14 @@ private theorem cellSize_mul_inverseNorm_le (i : T.elems) (hθ : 0 < θ)
       exact (div_le_div_iff₀ (by positivity : 0 < 2 * A)
         (sin_pos_of_minAngle_le i hθ hangle)).2 (by linarith only [harea])
 
+/-- A common minimum-angle bound controls the product of the triangle diameter
+and the norm of its inverse affine chart. -/
+theorem stokesTriangle_size_mul_inverseNorm_le (i : T.elems) (hθ : 0 < θ)
+    (hangle : θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex T i)) :
+    poissonTriangleSize (poissonTriangleSimplex T i) *
+      ‖(T.linearPart i).symm.toContinuousLinearMap‖ ≤ 3 / Real.sin θ :=
+  cellSize_mul_inverseNorm_le i hθ hangle
+
 namespace StokesTriangleInteriorEdge
 
 variable (e : StokesTriangleInteriorEdge T)

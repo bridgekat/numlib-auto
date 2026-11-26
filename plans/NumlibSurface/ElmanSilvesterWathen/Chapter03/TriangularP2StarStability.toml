@@ -1,0 +1,25 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesTriangleP2StarVelocity'
+source = 'elman2014finite, §3.3.3, Figure 3.18, assembled homogeneous enriched velocity'
+
+[[node]]
+id = 'stokesTriangleP2Velocity_le_p2Star'
+source = 'elman2014finite, §3.3.3, inclusion of the quadratic velocity'
+
+[[node]]
+id = 'stokesTriangleP2StarVelocity_le_zeroBoundary'
+source = 'elman2014finite, §3.3.3, homogeneous enriched velocity'
+
+[[node]]
+id = 'stokesTriangleP2StarVelocity_cellPolynomial'
+source = 'elman2014finite, §3.3.3, cell restriction to the reference enriched space'
+
+[[node]]
+id = 'exists_stokesTriangleBubbleFluctuationTest'
+source = 'elman2014finite, §3.3.3, one-cell control of affine fluctuations'
+
+[[node]]
+id = 'stokesTriangleP2StarPMinusOne_uniformInfSup_lipschitz'
+source = 'elman2014finite, §3.3.3, Figure 3.18, uniform inf–sup stability'

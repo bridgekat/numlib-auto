@@ -1,0 +1,21 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesTrianglePMinusOne'
+source = 'elman2014finite, §3.3.3, Figure 3.18, physical discontinuous affine space'
+
+[[node]]
+id = 'stokesTrianglePMinusOneMeanZero'
+source = 'elman2014finite, §3.3.3, physical mean-zero pressure gauge'
+
+[[node]]
+id = 'stokesTriangleCellConstants_le_pMinusOne'
+source = 'elman2014finite, §3.3.3, piecewise constant pressure inclusion'
+
+[[node]]
+id = 'stokesTriangle_pressureFluctuation_sq_le'
+source = 'elman2014finite, §3.3.3, squared physical pressure fluctuation'
+
+[[node]]
+id = 'stokesPressureForm_triangleBubble_of_cellAffine'
+source = 'elman2014finite, §3.3.3, ambient pressure pairing with an interior bubble'

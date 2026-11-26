@@ -1,0 +1,21 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesTriangleLocalBubble_fderiv_eq'
+source = 'elman2014finite, §3.3.3, affine chain rule for the cubic'
+
+[[node]]
+id = 'exists_stokesTriangleLocalBubble_fderiv_norm_le'
+source = 'elman2014finite, §3.3.3, reference derivative bound'
+
+[[node]]
+id = 'stokesTriangleBubbleSum'
+source = 'elman2014finite, §3.3.3, assembled interior bubbles'
+
+[[node]]
+id = 'stokesTriangleBubbleSum_weakDeriv_ae_eq'
+source = 'elman2014finite, §3.3.3, disjoint gradient support'
+
+[[node]]
+id = 'exists_stokesTriangleBubbleSum_energy_le'
+source = 'elman2014finite, §3.3.3, shape-uniform area scaling'

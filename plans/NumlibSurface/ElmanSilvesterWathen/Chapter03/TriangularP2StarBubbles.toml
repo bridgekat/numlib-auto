@@ -1,11 +1,6 @@
 namespace = 'ElmanSilvesterWathen.Chapter03'
-# Next stability step for §3.3.3 and Figure 3.18, printed p. 152.
-# Choose the bubble amplitude proportional to minus the physical pressure
-# gradient times the squared cell diameter. Bound the affine fluctuation by the
-# cell diameter times its gradient and use a common angle bound to control the
-# bubble energy. Sum using cellwise derivative support. Combine this local test
-# with stokesTriangle_coarseDivergenceTest_lipschitz for the cell means, bounding
-# the coarse test's pairing with the affine fluctuations.
+# The physical gradient estimate and uniform inf–sup theorem are in
+# TriangularP2StarBubbleEnergy and TriangularP2StarStability, respectively.
 
 [[node]]
 id = 'stokesTriangleReferenceBubble'
