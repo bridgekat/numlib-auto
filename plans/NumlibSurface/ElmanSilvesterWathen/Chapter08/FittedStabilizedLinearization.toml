@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'accretiveVelocityInverse_comparison'
+source = 'elman2014finite, §8.3, velocity hypothesis of Proposition 8.1'
+
+[[node]]
+id = 'accretiveStabilizedSchur_comparison'
+source = 'elman2014finite, §8.3, Proposition 8.1, quantitative Schur comparison'
+
+[[node]]
+id = 'stokesFittedQ1P0_linearization_schurBounds'
+source = 'elman2014finite, (3.85), (8.50), Proposition 8.1 and (8.57)'

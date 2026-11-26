@@ -73,15 +73,15 @@ id = "navierStokesPressureStabilizationGeometry"
 kind = "theorem"
 source = 'elman2014finite, §8.3, Eq. (8.50) and Proposition 8.1'
 desc = '''
-Construct the supplied pressure matrix for concrete Q1–P0 or Q1–Q1 mesh
-families from the Chapter 3 jump or projection forms. Identify the joint
-pressure kernel with the geometric pressure gauge under the relevant boundary
-conditions. Establish discrete coercivity or quantitative mixed stability
-for the linearized system under explicit wind, viscosity and mesh hypotheses.
-Strict accretivity of the velocity block does not follow from discrete weak
-divergence cancellation alone.
+The enclosed fitted rectangular Q1–P0 pair uses the physical four-cell
+jump and the volume mean-zero pressure gauge. The small H¹ wind condition
+gives a nonsingular Oseen or Newton matrix with uniform Schur mass bounds.
+Construct the corresponding Q1–Q1 projection-stabilized blocks and treat
+broader mixed boundaries. Identify the joint kernel in ungauged pressure
+coordinates and verify accretivity or mixed stability beyond small winds.
 '''
-deps = ["stabilizedOseenMatrix", "stabilizedNewtonMatrix", "proposition_8_1"]
+deps = ["stabilizedOseenMatrix", "stabilizedNewtonMatrix", "proposition_8_1",
+        "stokesFittedQ1P0_linearization_schurBounds"]
 
 [[node]]
 id = 'stabilizedOseen_continuityResidual'
