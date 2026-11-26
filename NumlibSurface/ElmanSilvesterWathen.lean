@@ -266,6 +266,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodScaledCell
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlateCover
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlateIncidence
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorCover
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlateCoefficientControl
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlateMass
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlateEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlateFluctuation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodApproximation
@@ -1260,6 +1264,9 @@ GMRES bound for exact invertible block preconditioning.
   cover by physical plates yields fixed-mesh enclosed Q₂–Q₁ stability.
   The tensor indices supply coverage and overlap from the physical plate
   incidences. See `Chapter03.BrickTaylorHoodTensorCover`.
+  Comparable-width plates have a uniform physical pressure-fluctuation test.
+  Mesh-wide stability still needs a disjoint macroelement construction and
+  an energy-bounded coarse divergence lift.
 * **Section 4.2** (reading). The enclosed-flow lower bound (4.9) is on the
   mass-orthogonal complement of the hydrostatic pressure line. The ideal
   three-step MINRES bound allows earlier convergence.

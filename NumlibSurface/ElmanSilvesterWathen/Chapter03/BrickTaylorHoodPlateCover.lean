@@ -101,7 +101,8 @@ private def partition : StokesElementPartition Ω I where
 def stokesBrickTaylorHoodScalarHat (z : (E₂).freeNodes) : H₀ Ω :=
   (E₂).freeExpansion (by decide) (Pi.single z 1)
 
-private theorem plateTest_mem (z : (E₂).freeNodes) (a : Fin 3) :
+/-- An actual free scalar hat in one component is a homogeneous Q₂ test. -/
+theorem stokesBrickTaylorHoodScalarHat_single_mem (z : (E₂).freeNodes) (a : Fin 3) :
     PiLp.single 2 a (stokesBrickTaylorHoodScalarHat M z).val ∈ stokesBrickTaylorHoodVelocity M := by
   classical
   rw [stokesBrickTaylorHoodVelocity, Submodule.mem_iInf]
@@ -115,7 +116,8 @@ private theorem plateTest_mem (z : (E₂).freeNodes) (a : Fin 3) :
   · rw [PiLp.single_eq_of_ne 2 (Ne.symm h)]
     exact Submodule.zero_mem _
 
-private theorem pressure_ae_cell (q : (E₁).nodes → ℝ) (e : I) :
+/-- The physical Q₁ pressure on an open cell has its actual nodal expansion. -/
+theorem stokesBrickTaylorHoodPressure_ae_cell (q : (E₁).nodes → ℝ) (e : I) :
     (stokesBrickTaylorHoodPressure M q : V → ℝ) =ᵐ[volume.restrict (K e)]
       fun x => ∑ b, q ((E₁).nodeIndex e b) * (E₁).shape e b x := by
   have hμ := Measure.restrict_mono (M.partition.cell_le e) (μ := (volume : Measure V)) le_rfl
@@ -127,7 +129,8 @@ private theorem pressure_ae_cell (q : (E₁).nodes → ℝ) (e : I) :
     rw [show (E₁).node e b = ((E₁).nodeIndex e b : V) from rfl,
       (E₁).nodeData_at, smul_eq_mul, mul_comm]
 
-private theorem test_ae_cell (z : (E₂).freeNodes) (e : I) :
+/-- The physical Sobolev hat has the fitted nodal representative on each cell. -/
+theorem stokesBrickTaylorHoodScalarHat_ae_cell (z : (E₂).freeNodes) (e : I) :
     fn (stokesBrickTaylorHoodScalarHat M z).val =ᵐ[volume.restrict (K e)] (E₂).nodalHat z :=
   ((E₂).freeExpansion_ae_eq (by decide) (Pi.single z 1)).filter_mono
     (ae_mono (Measure.restrict_mono (M.partition.cell_le e) le_rfl))
@@ -138,7 +141,8 @@ private theorem ae_of_eqOn_cell {f g : V → ℝ} {e : I} (h : EqOn f g (K e)) :
   filter_upwards [ae_restrict_mem (M.partition.cell e).isOpen.measurableSet] with x hx
   exact h hx
 
-private theorem scaledQ2_contDiff (l h : Fin 3 → ℝ) (a : Fin 3 → Fin 3) :
+/-- The normalized physical Q₂ shape is continuously differentiable. -/
+theorem stokesBrickScaledQ2Shape_contDiff (l h : Fin 3 → ℝ) (a : Fin 3 → Fin 3) :
     ContDiff ℝ 1 (stokesUnitBrickQ2Shape a ∘ stokesBrickUnitCoordinates l h) := by
   change ContDiff ℝ 1 (fun x : V =>
     ∏ k, (stokesUnitP2Polynomial (a k)).eval ((x k - l k) / h k))
@@ -243,12 +247,12 @@ private theorem physicalCell_integral (P : StokesBrickTaylorHoodPlatePatch M)
     dsimp only [t]
     cases stokesBrickPlateLocalNode i j c with
     | none => exact contDiff_const
-    | some r => exact scaledQ2_contDiff l h r
-  have he := (test_ae_cell M (P.test i j) (P.cell c)).trans
+    | some r => exact stokesBrickScaledQ2Shape_contDiff l h r
+  have he := (stokesBrickTaylorHoodScalarHat_ae_cell M (P.test i j) (P.cell c)).trans
     (ae_of_eqOn_cell M (P.test_on i j c))
   have hd := (partition M).weakDeriv_eq_fderiv (P.cell c)
     (stokesBrickTaylorHoodScalarHat M (P.test i j)).val ht.contDiffOn he a
-  have hp := pressure_ae_cell M q (P.cell c)
+  have hp := stokesBrickTaylorHoodPressure_ae_cell M q (P.cell c)
   have hI :
       (∫ x in K (P.cell c), stokesBrickTaylorHoodPressure M q x *
           weakDeriv (stokesBrickTaylorHoodScalarHat M (P.test i j)).val (MultiIndexLE.single a) x) =
@@ -308,7 +312,8 @@ theorem stokesBrickTaylorHoodPlatePatch_row (P : StokesBrickTaylorHoodPlatePatch
   · intro e _ he
     have he' : e ∉ range P.cell := by simpa using he
     have hh := (partition M).weakDeriv_eq_zero e (stokesBrickTaylorHoodScalarHat M (P.test i j)).val
-      ((test_ae_cell M (P.test i j) e).trans (ae_of_eqOn_cell M (P.test_off i j e he'))) a
+      ((stokesBrickTaylorHoodScalarHat_ae_cell M (P.test i j) e).trans
+        (ae_of_eqOn_cell M (P.test_off i j e he'))) a
     unfold f
     rw [show (∫ x in K e, stokesBrickTaylorHoodPressure M q x *
         weakDeriv (stokesBrickTaylorHoodScalarHat M (P.test i j)).val
@@ -330,7 +335,7 @@ theorem stokesBrickTaylorHood_pressureKernel_of_plateCover {A : Type*} [Nonempty
       (fun b k l => q ((C.plate z).vertex b k l))).1 ?_
     intro a i j
     rw [← stokesBrickTaylorHoodPlatePatch_row M (C.plate z) q a i j]
-    rw [hq ⟨_, plateTest_mem M ((C.plate z).test i j) a⟩, mul_zero]
+    rw [hq ⟨_, stokesBrickTaylorHoodScalarHat_single_mem M ((C.plate z).test i j) a⟩, mul_zero]
   choose t ht using hp
   obtain ⟨z⟩ := ‹Nonempty A›
   have ht' (y : A) : t y = t z := by
@@ -346,7 +351,8 @@ theorem stokesBrickTaylorHood_pressureKernel_of_plateCover {A : Type*} [Nonempty
   rw [(C.plate y).vertex_eq]
   exact (ht _ _ _ _).trans (ht' y)
 
-private theorem unitQ1_partitionOfUnity (x : V) :
+/-- The unit-brick trilinear nodal shapes form a partition of unity. -/
+theorem stokesUnitBrickQ1Shape_sum (x : V) :
     (∑ b, stokesUnitBrickQ1Shape b x) = 1 := by
   classical
   unfold stokesUnitBrickQ1Shape
@@ -374,7 +380,7 @@ theorem stokesBrickTaylorHoodPressure_eq_const_of_plateCover
     refine Measure.ae_sum_iff.2 (fun e => ?_)
     obtain ⟨z, c, rfl⟩ := C.covers e
     let P := C.plate z
-    filter_upwards [pressure_ae_cell M q (P.cell c),
+    filter_upwards [stokesBrickTaylorHoodPressure_ae_cell M q (P.cell c),
       ae_restrict_mem (M.partition.cell (P.cell c)).isOpen.measurableSet] with x hx hmem
     change stokesBrickTaylorHoodPressure M q x = t
     rw [hx]
@@ -382,7 +388,7 @@ theorem stokesBrickTaylorHoodPressure_eq_const_of_plateCover
     simp_rw [ht, hshape, ← Finset.mul_sum]
     change t * (∑ b, stokesUnitBrickQ1Shape b (stokesBrickUnitCoordinates (P.lower c)
       (widths P.width c) x)) = t
-    rw [unitQ1_partitionOfUnity, mul_one]
+    rw [stokesUnitBrickQ1Shape_sum, mul_one]
   refine he.trans ?_
   have hone : (stokesConstantPressure Ω : V → ℝ) =ᵐ[mΩ Ω] fun _ => 1 :=
     (memLp_const (1 : ℝ)).coeFn_toLp

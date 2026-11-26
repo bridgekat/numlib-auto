@@ -205,8 +205,11 @@ Scaled Cartesian Taylor–Hood plates with independent positive widths have
 the constant pressure kernel. A connected physical plate cover gives the
 global kernel and a fixed-mesh mean-zero inf–sup bound. Sliding indices
 verify tensor-slot coverage and overlap from physical local plate data.
-Construct the physical cover directly from arbitrary tensor grid knots,
-derive the uniform Taylor–Hood bound, and establish Q₂–P_{−1} stability.
+Comparable-width plates have a uniform physical local fluctuation test.
+The global uniform Taylor–Hood bound still needs a disjoint physical plate
+partition or an alternative uniform assembly and an energy-bounded coarse
+divergence lift. Construction directly from arbitrary tensor grid knots and
+the Q₂–P_{−1} stability result remain open.
 '''
 source = 'elman2014finite, §3.3.4, (3.100)'
 deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
@@ -247,7 +250,8 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "stokesBrickTaylorHoodPlateAssembled_kernel", "problem_3_9_single_face_append_counterexample",
         "stokesBrickTaylorHoodScaledPlateRows_kernel", "stokesBrickTaylorHoodPlatePatch_row",
         "stokesBrickTaylorHood_finiteMeshInfSup_of_plateCover", "stokesBrickTaylorHoodTensorPlateCover",
-        "StokesBrickTaylorHoodPlatePatch.ofNodalIncidences"]
+        "StokesBrickTaylorHoodPlatePatch.ofNodalIncidences",
+        "stokesBrickTaylorHood_uniformPlateFluctuation"]
 
 [[node]]
 id = 'q1p0MacroelementCellIntegral_eq_cartesian'

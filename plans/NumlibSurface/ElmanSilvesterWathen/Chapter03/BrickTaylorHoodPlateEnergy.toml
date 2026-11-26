@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesBrickTaylorHoodPlateHat_weakDeriv_off'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'stokesBrickTaylorHoodPlateHat_grad_le'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'

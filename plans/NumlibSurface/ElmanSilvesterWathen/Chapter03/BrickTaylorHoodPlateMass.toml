@@ -1,0 +1,69 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.cellWidths'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.cellWidths_pos'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.domain'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.cell_le_domain'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.domain_le'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.volume_restrict_eq_sum'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.finiteVolume'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.volumeReal'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.volumeReal_eq'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.volumeReal_pos'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.volumeReal_le'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.unitCoord_mem'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.pressure'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.fluctuation'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.pressure_const'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.fluctuation_eq_shift'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.fluctuation_norm_le'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'

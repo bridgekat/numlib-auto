@@ -55,3 +55,23 @@ source = 'elman2014finite, §3.3.4 and Problem 3.9'
 [[node]]
 id = 'stokesBrickTaylorHood_finiteMeshInfSup_of_plateCover'
 source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'stokesBrickTaylorHoodScalarHat_single_mem'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'stokesBrickTaylorHoodPressure_ae_cell'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'stokesBrickTaylorHoodScalarHat_ae_cell'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'stokesBrickScaledQ2Shape_contDiff'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'stokesUnitBrickQ1Shape_sum'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'

@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesBrickPlateCoefficientFluctuation'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
+
+[[node]]
+id = 'exists_stokesBrickTaylorHoodPlateRow_control'
+source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'

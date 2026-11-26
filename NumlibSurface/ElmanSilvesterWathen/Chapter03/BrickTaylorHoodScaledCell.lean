@@ -29,7 +29,10 @@ private theorem interval_scale (f : ℝ → ℝ) (s h : ℝ) (hh : 0 < h) :
   rw [sub_self, he, intervalIntegral.integral_of_le han, integral_Ioc_eq_integral_Ioo]
   rfl
 
-private theorem scaledShape_partial (lo h : Fin 3 → ℝ) (a : Fin 3 → Fin 3) (x : V) (j : Fin 3) :
+/-- A partial derivative of a physical Q₂ shape scales inversely with the
+width of its own coordinate interval. -/
+theorem stokesBrickScaledQ2Shape_partial (lo h : Fin 3 → ℝ)
+    (a : Fin 3 → Fin 3) (x : V) (j : Fin 3) :
     fderiv ℝ (stokesUnitBrickQ2Shape a ∘ stokesBrickUnitCoordinates lo h) x (single j 1) =
       ((stokesUnitP2Polynomial (a j)).derivative.eval ((x j - lo j) / h j) / h j) *
         ∏ i ∈ Finset.univ.erase j, (stokesUnitP2Polynomial (a i)).eval ((x i - lo i) / h i) := by
@@ -76,7 +79,8 @@ theorem stokesBrickScaledCell_pairing (lo h : Fin 3 → ℝ) (hh : ∀ k, 0 < h 
     have he : (∏ k, f k (x k)) =
         (∏ k, D k) * stokesUnitBrickQ1Shape b (stokesBrickUnitCoordinates lo h x) :=
       Finset.prod_mul_distrib
-    rw [he, scaledShape_partial, ← Finset.mul_prod_erase Finset.univ D (a := j) (Finset.mem_univ j)]
+    rw [he, stokesBrickScaledQ2Shape_partial,
+      ← Finset.mul_prod_erase Finset.univ D (a := j) (Finset.mem_univ j)]
     have hj : D j = (stokesUnitP2Polynomial (a j)).derivative.eval ((x j - lo j) / h j) / h j := by
       simp [D]
     rw [hj]
