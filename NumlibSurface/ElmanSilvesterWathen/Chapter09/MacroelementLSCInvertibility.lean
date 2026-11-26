@@ -58,10 +58,11 @@ private theorem lscMacroelement_jumpEnergy_pos {w : J → ℝ}
     (fun k _ => mul_nonneg (hw k) (Finset.sum_nonneg fun _ _ => sq_nonneg _))
     (Finset.mem_univ j)
 
-private theorem lscCompression_energy {k l : Type*} [Fintype k] [Fintype l]
-    (D : Matrix k l ℝ) (F : Matrix l l ℝ) (q : k → ℝ) :
-    q ⬝ᵥ ((D * F * Dᵀ) *ᵥ q) = (Dᵀ *ᵥ q) ⬝ᵥ (F *ᵥ (Dᵀ *ᵥ q)) := by
-  have h : q ᵥ* D = Dᵀ *ᵥ q := by
+/-- A compressed velocity form pairs the two transpose-divergence lifts. -/
+theorem lscCompression_pair {k l : Type*} [Fintype k] [Fintype l]
+    (D : Matrix k l ℝ) (F : Matrix l l ℝ) (x y : k → ℝ) :
+    y ⬝ᵥ ((D * F * Dᵀ) *ᵥ x) = (Dᵀ *ᵥ y) ⬝ᵥ (F *ᵥ (Dᵀ *ᵥ x)) := by
+  have h : y ᵥ* D = Dᵀ *ᵥ y := by
     rw [← Matrix.vecMul_transpose, Matrix.transpose_transpose]
   rw [Matrix.mul_assoc, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, h,
     ← Matrix.mulVec_mulVec]
@@ -70,7 +71,7 @@ private theorem lscGauge_energy {k : Type*} [Fintype k]
     (E : Matrix I k ℝ) (C : Matrix I I ℝ) (q : k → ℝ) :
     q ⬝ᵥ ((Eᵀ * C * E) *ᵥ q) = (E *ᵥ q) ⬝ᵥ (C *ᵥ (E *ᵥ q)) := by
   rw [← Matrix.transpose_transpose E]
-  exact lscCompression_energy Eᵀ C q
+  exact lscCompression_pair Eᵀ C q q
 
 private theorem lsc_isUnit_of_energy {k : Type*} [Fintype k] [DecidableEq k]
     {F : Matrix k k ℝ} (h : ∀ q, q ≠ 0 → 0 < q ⬝ᵥ (F *ᵥ q)) : IsUnit F := by
@@ -140,11 +141,11 @@ theorem leastSquaresCommutator_macroelement_factors_invertible
   have hS (q : k → ℝ) :
       q ⬝ᵥ ((pressureDivergenceLaplacian T B) *ᵥ q) =
         (Bᵀ *ᵥ q) ⬝ᵥ (T⁻¹ *ᵥ (Bᵀ *ᵥ q)) :=
-    lscCompression_energy B T⁻¹ q
+    lscCompression_pair B T⁻¹ q q
   have hH (q : k → ℝ) :
       q ⬝ᵥ ((pressureCommutatorCompressed T F B) *ᵥ q) =
         (T⁻¹ *ᵥ (Bᵀ *ᵥ q)) ⬝ᵥ (F *ᵥ (T⁻¹ *ᵥ (Bᵀ *ᵥ q))) := by
-    have h := lscCompression_energy (B * T⁻¹) F q
+    have h := lscCompression_pair (B * T⁻¹) F q q
     simpa only [transpose_mul, hSym, ← mulVec_mulVec, Matrix.mul_assoc,
       pressureCommutatorCompressed] using h
   have hpos (q : k → ℝ) (hq : q ≠ 0) :

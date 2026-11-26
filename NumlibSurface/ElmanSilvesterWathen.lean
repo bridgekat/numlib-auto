@@ -557,6 +557,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.SmallWindPCDAnnulus
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.BoundedWindPCDAnnulus
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.MacroelementLeastSquaresCommutator
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.MacroelementLSCInvertibility
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.LeastSquaresCommutatorSpectrum
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.MixedPCD
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureGradient
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressurePotential
@@ -605,6 +606,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityHeatMaximumPrinciple
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityConductiveEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityDiscreteStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityPCDSpectrum
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLSCSpectrum
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityExtrapolatedWind
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavitySteadyEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLateralSteady
@@ -874,6 +876,7 @@ GMRES bound for exact invertible block preconditioning.
 | §9.2 Enclosed PCD | `Chapter09.FittedEnclosedPCDPressure` | Fitted auxiliary pressure matrices, gauge and mass transport bounds |
 | §9.2.2 Pressure gradient | `Chapter09.PressureGradient` | Physical boundary correction |
 | §9.3 Solvers and performance | `Chapter09.Section03` | Pressure gauge, GMRES, and SIMPLE |
+| §9.2.3 | `Chapter09.LeastSquaresCommutatorSpectrum` | Mass-based LSC positivity and spectrum |
 | §9.3.4 | `Chapter09.BoundedWindPCDAnnulus` | Enclosed PCD annulus for bounded pressure wind |
 | §9.4 Nonlinear iteration | `Chapter09.Section04`, `Chapter09.AugmentedGradDiv` | Inexact Newton, relaxation, and grad–div augmentation |
 | §10.1 Reference problems | `Chapter10.Section01` | Unsteady models, ramps, circulation, and weak transfer |
@@ -884,7 +887,7 @@ GMRES bound for exact invertible block preconditioning.
 | §11.1 Ramped heating | `Chapter11.CavityRampStability` | Exponential decay under lateral and vertical wall ramps |
 | §11.1 Stationary heat | `Chapter11.CavityHeatMaximumPrinciple` | Weak maximum principle |
 | §11.2 Weak and discrete formulations | `Chapter11.Section02` | Physical Green identities and coupled steps |
-| §11.3 Iterative solvers | `Chapter11.Section03`, `Chapter11.CavityDiscreteStability`, `Chapter11.CavityPCDSpectrum` | Fitted cavity step, elimination, and exact-block PCD spectrum |
+| §11.3 Iterative solvers | `Chapter11.Section03`, `Chapter11.CavityDiscreteStability`, `Chapter11.CavityPCDSpectrum`, `Chapter11.CavityLSCSpectrum` | Fitted cavity step and exact-block PCD and LSC spectra |
 
 ## Conventions
 

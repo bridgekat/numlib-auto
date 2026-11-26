@@ -3,3 +3,7 @@ namespace = "ElmanSilvesterWathen.Chapter09"
 [[node]]
 id = 'leastSquaresCommutator_macroelement_factors_invertible'
 source = 'elman2014finite, Eq. (9.59), gauged invertibility with control of zero-jump pressures'
+
+[[node]]
+id = 'lscCompression_pair'
+source = 'elman2014finite, (9.45) and (9.59), pairing on transpose-divergence lifts'

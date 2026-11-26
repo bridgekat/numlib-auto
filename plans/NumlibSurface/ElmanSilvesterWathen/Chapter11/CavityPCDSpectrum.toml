@@ -31,3 +31,15 @@ source = 'elman2014finite, (11.30), exact coupled blocks and matched pressure ap
 [[node]]
 id = 'fittedCavityPCD_spectrum_annulus'
 source = 'elman2014finite, §11.3, conditional fitted cavity PCD spectrum'
+
+[[node]]
+id = 'boussinesqTemperatureConvection_enclosed_self'
+source = 'elman2014finite, (11.28), vanishing conservative heat convection quadratic'
+
+[[node]]
+id = 'boussinesqVelocityConvection_enclosed_self'
+source = 'elman2014finite, (11.27), vanishing conservative momentum convection quadratic'
+
+[[node]]
+id = 'boussinesq_basis_form_pair'
+source = 'elman2014finite, (11.27)–(11.29), coefficient pairing on reconstructed fields'

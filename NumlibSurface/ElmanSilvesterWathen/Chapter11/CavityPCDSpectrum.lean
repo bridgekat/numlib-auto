@@ -93,12 +93,25 @@ theorem boussinesqVelocityConvection_enclosed_bound
         Real.sum_mul_le_sqrt_mul_sqrt Finset.univ
           (fun i => gradNorm (u i)) (fun i => ‖poissonVolumeValue (v i)‖)
 
-private theorem boussinesqTemperatureConvection_enclosed_self
+/-- The conservative tangential representative makes the heat convection
+quadratic vanish on the full scalar Sobolev space. -/
+theorem boussinesqTemperatureConvection_enclosed_self
     (tr : BD.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity 2 2 G)
     (hw : ∀ j, fn (w j) =ᵐ[μ] fun x => W.field x j) (u : BoussinesqTemperature G) :
     boussinesqTemperatureConvection G E w u u = 0 := by
   rw [boussinesqTemperatureConvection_eq_enclosed E w W hw]
   linarith [enclosedPCD_convection_skew tr hd W u u]
+
+/-- The conservative tangential representative cancels the momentum convection
+quadratic componentwise. -/
+theorem boussinesqVelocityConvection_enclosed_self
+    (tr : BD.TraceFamily) (hd : SobolevEuclidean.HasSmoothDensity 2 2 G)
+    (hw : ∀ j, fn (w j) =ᵐ[μ] fun x => W.field x j) (u : StokesVelocity G) :
+    navierStokesConvection G E w u u = 0 := by
+  rw [boussinesqVelocityConvection_eq_sum E w W hw]
+  apply Finset.sum_eq_zero
+  intro j _
+  linarith [enclosedPCD_convection_skew tr hd W (u j) (u j)]
 
 end Wind
 
@@ -145,7 +158,9 @@ theorem boussinesqVelocity_poincare (hb : Bornology.IsBounded (G : Set (FlowSpac
     Real.sq_sqrt (stokesVelocityForm_self_nonneg G v)]
   exact (le_inv_mul_iff₀ hα).2 (by simpa only [mul_comm] using hcoer v hv)
 
-private theorem basis_form_pair {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+/-- The coefficient pairing of an assembled form evaluates the form on
+the reconstructed trial and test functions. -/
+theorem boussinesq_basis_form_pair {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
     {ι : Type*} [Fintype ι] {X : Submodule ℝ U} (φ : Basis ι ℝ X)
     (a : SesqForm ℝ U) (x y : ι → ℝ) :
     y ⬝ᵥ (Matrix.of (fun i j => a (φ j) (φ i)) *ᵥ x) =
@@ -187,20 +202,15 @@ theorem boussinesqVelocityMatrix_enclosed_energy {ι : Type*} [Fintype ι]
     change _ = _ + η * (y ⬝ᵥ (Matrix.of (fun i j =>
       stokesVelocityForm G (φ j) (φ i)) *ᵥ x)) + _
     rw [show F = Matrix.of (fun i j => D.velocityOperator E (φ j) (φ i)) from rfl,
-      basis_form_pair φ (D.velocityOperator E) x y,
-      basis_form_pair φ (stokesVelocityForm G) x y]
+      boussinesq_basis_form_pair φ (D.velocityOperator E) x y,
+      boussinesq_basis_form_pair φ (stokesVelocityForm G) x y]
     rfl
   have henergy (x : ι → ℝ) : energy A x = stokesVelocityForm G (u x) (u x) :=
-    basis_form_pair φ (stokesVelocityForm G) x x
+    boussinesq_basis_form_pair φ (stokesVelocityForm G) x x
   have hnonneg (x : ι → ℝ) : 0 ≤ energy A x :=
     by rw [henergy]; exact stokesVelocityForm_self_nonneg G (u x)
   refine ⟨fun x => ?_, fun x y => ?_⟩
-  · have hN : navierStokesConvection G E D.wind (u x) (u x) = 0 := by
-      rw [boussinesqVelocityConvection_eq_sum E D.wind W hw]
-      apply Finset.sum_eq_zero
-      intro j _
-      linarith [enclosedPCD_convection_skew tr hd W ((u x : StokesVelocity G) j)
-        ((u x : StokesVelocity G) j)]
+  · have hN := boussinesqVelocityConvection_enclosed_self E D.wind W tr hd hw (u x)
     have hm : 0 ≤ boussinesqVelocityMass G (u x) (u x) := by
       change 0 ≤ ⟪velocityToL2 G (u x), velocityToL2 G (u x)⟫_ℝ
       exact real_inner_self_nonneg
@@ -449,7 +459,7 @@ theorem fittedCavityPCD_spectrum_annulus {ρ : ℝ} (hρ : 1 ≤ ρ) :
   have hHeat : IsUnit Ht := boussinesqTemperatureMatrix_isUnit Sh χ E D hε hk.le (fun x => by
     change 0 ≤ x ⬝ᵥ (Matrix.of (fun i j =>
       boussinesqTemperatureConvection G E D.wind (χ j) (χ i)) *ᵥ x)
-    rw [basis_form_pair χ (boussinesqTemperatureConvection G E D.wind) x x,
+    rw [boussinesq_basis_form_pair χ (boussinesqTemperatureConvection G E D.wind) x x,
       boussinesqTemperatureConvection_enclosed_self E D.wind W tr hd hw])
   have hFluid := enclosedPCD_boundedWind_spectrum_annulus G tr hd W ζ hCₚ.le hP hν hA B
     hη hΛ hγ zero_le_one hcoer hcont hS

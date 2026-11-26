@@ -1,0 +1,41 @@
+namespace = "ElmanSilvesterWathen.Chapter11"
+
+[[node]]
+id = 'boussinesqVelocityMass_eq_unsteady'
+source = 'elman2014finite, (10.40) and (11.27), common physical momentum mass'
+
+[[node]]
+id = 'boussinesqVelocityMatrix_enclosed_mass_energy'
+source = 'elman2014finite, (11.27), mass-metric shifted momentum bounds'
+
+[[node]]
+id = 'cavityFittedLSCWeight'
+source = 'elman2014finite, (9.45), cavity diagonal of the physical momentum mass'
+
+[[node]]
+id = 'cavityFittedLSCWeight_posDef'
+source = 'elman2014finite, (9.45), positive physical mass diagonal'
+
+[[node]]
+id = 'cavityFittedLSCPressureBlock'
+source = 'elman2014finite, (9.45) and §11.3, gauged cavity pressure stage'
+
+[[node]]
+id = 'cavityFittedLSCPreconditioner'
+source = 'elman2014finite, (11.30), full triangular LSC factor'
+
+[[node]]
+id = 'fittedCavityLSC_factors'
+source = 'elman2014finite, §11.3, positivity and invertibility of the fitted LSC factors'
+
+[[node]]
+id = 'fittedCavityLSC_spectrum_annulus'
+source = 'elman2014finite, §11.3, quantitative exact-block LSC spectrum'
+
+[[node]]
+id = 'fittedCavityLSC_finite_spectrum_annulus'
+source = 'elman2014finite, §11.3, fixed-mesh exact-block LSC spectral comparison'
+
+[[node]]
+id = 'fittedCavityLSC_massDominated_spectrum_annulus'
+source = 'elman2014finite, §11.3, annulus under the stated mass-dominance step condition'
