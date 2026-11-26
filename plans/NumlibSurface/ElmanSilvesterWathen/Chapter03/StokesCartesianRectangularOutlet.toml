@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesQ1P0CartesianRectangularMass'
+source = 'elman2014finite, Remark 3.31, fitted congruent rectangular outlet'
+
+[[node]]
+id = 'stokesQ1P0CartesianRectangularMass_physical'
+source = 'elman2014finite, Remark 3.31, fitted congruent rectangular outlet'
+
+[[node]]
+id = 'remark_3_31_rectangularOutlet_tentEnvelope_lowEigenvalue'
+source = 'elman2014finite, Remark 3.31, fitted congruent rectangular outlet'

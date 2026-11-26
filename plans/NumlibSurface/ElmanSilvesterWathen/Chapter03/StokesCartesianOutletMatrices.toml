@@ -59,3 +59,23 @@ source = 'elman2014finite, Remark 3.31, nonenclosed boundary'
 [[node]]
 id = 'q1p0SquareOutlet_envelope_minmax'
 source = 'elman2014finite, Remark 3.31, geometric trial spaces for nonenclosed flow'
+
+[[node]]
+id = 'stokesQ1P0CartesianOutletVelocity_posDef_rectangular'
+source = 'elman2014finite, Remark 3.31, fitted congruent rectangular outlet'
+
+[[node]]
+id = 'stokesQ1P0CartesianOutletDivergence_interiorRows_eq_zero'
+source = 'elman2014finite, Remark 3.31, fitted congruent rectangular outlet'
+
+[[node]]
+id = 'stokesQ1P0CartesianOutletDivergence_transpose_injective_rectangular'
+source = 'elman2014finite, Remark 3.31, fitted congruent rectangular outlet'
+
+[[node]]
+id = 'stokesQ1P0CartesianOutletSchur_posDef_rectangular'
+source = 'elman2014finite, Remark 3.31, fitted congruent rectangular outlet'
+
+[[node]]
+id = 'stokesQ1P0CartesianOutletEnvelope_schur_le_rectangular'
+source = 'elman2014finite, Remark 3.31, fitted congruent rectangular outlet'

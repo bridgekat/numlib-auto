@@ -166,6 +166,119 @@ theorem stokesQ1Cartesian_eastColumn_eq_of_zeroEnergy
   | zero => rfl
   | succ k ih => exact (hedge k).trans ih
 
+private def rectangleNodalEdgeEnergy (T : PoissonRectangle) (z : Fin 4 → ℝ) : ℝ :=
+  (T.height / T.width / 6) * ((z 1 - z 0) ^ 2 + (z 2 - z 3) ^ 2 +
+    ((z 1 - z 0) + (z 2 - z 3)) ^ 2) +
+  (T.width / T.height / 6) * ((z 3 - z 0) ^ 2 + (z 2 - z 1) ^ 2 +
+    ((z 3 - z 0) + (z 2 - z 1)) ^ 2)
+
+private theorem rectangleNodalEdgeEnergy_eq (T : PoissonRectangle)
+    (z : Fin 4 → ℝ) : z ⬝ᵥ (rectangleQ1Stiffness T *ᵥ z) = rectangleNodalEdgeEnergy T z := by
+  norm_num [rectangleNodalEdgeEnergy, dotProduct, Matrix.mulVec, Fin.sum_univ_four,
+    rectangleQ1Stiffness_tensor, Matrix.kroneckerMap_apply, poissonSquareCorner,
+    symmTridiagonalToeplitz_apply', quadrilateralVertexIndex]
+  ring
+
+private theorem rectangleNodalEdgeEnergy_nonneg (T : PoissonRectangle) (z : Fin 4 → ℝ) :
+    0 ≤ rectangleNodalEdgeEnergy T z := by
+  have hwidth := T.width_pos
+  have hheight := T.height_pos
+  unfold rectangleNodalEdgeEnergy
+  positivity
+
+private theorem rectangleNodalEdgeEnergy_vertical_left (T : PoissonRectangle) (z : Fin 4 → ℝ) :
+    (T.width / T.height / 6) * (z 3 - z 0) ^ 2 ≤ rectangleNodalEdgeEnergy T z := by
+  have hwidth := T.width_pos
+  have hheight := T.height_pos
+  unfold rectangleNodalEdgeEnergy
+  refine le_trans ?_ (le_add_of_nonneg_left (by positivity))
+  refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+  exact (le_add_of_nonneg_right (sq_nonneg _)).trans (le_add_of_nonneg_right (sq_nonneg _))
+
+private theorem rectangleNodalEdgeEnergy_vertical_right (T : PoissonRectangle) (z : Fin 4 → ℝ) :
+    (T.width / T.height / 6) * (z 2 - z 1) ^ 2 ≤ rectangleNodalEdgeEnergy T z := by
+  have hwidth := T.width_pos
+  have hheight := T.height_pos
+  unfold rectangleNodalEdgeEnergy
+  refine le_trans ?_ (le_add_of_nonneg_left (by positivity))
+  refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+  exact (le_add_of_nonneg_left (sq_nonneg _)).trans (le_add_of_nonneg_right (sq_nonneg _))
+
+set_option maxHeartbeats 1600000 in
+-- Apply the physical one-cell edge estimate in every selected interior column.
+/-- For congruent rectangular cells, vertical differences in the interior columns
+are controlled by the physical gradient energy with the exact cell aspect factor. -/
+theorem stokesQ1PCartesian_interiorVerticalEnergy_le_rectangular
+    {D : Opens V} {nx ny : ℕ}
+    (M : PoissonRectangleQ1Mesh D (Fin (nx + 1) × Fin (ny + 1)))
+    (P : Fin (nx + 2) → Fin (ny + 2) → V)
+    {hx hy : ℝ}
+    (hw : ∀ ij, (M.cells ij).width = hx) (hh : ∀ ij, (M.cells ij).height = hy)
+    (hcorner : ∀ i j k, (M.cells (i, j)).vertex k =
+      ![P i.castSucc j.castSucc, P i.succ j.castSucc, P i.succ j.succ, P i.castSucc j.succ] k)
+    (g : V → ℝ) :
+    (hx / hy / 6) * (∑ i : Fin nx, ∑ j : Fin (ny + 1),
+      (g (P i.succ.castSucc j.succ) - g (P i.succ.castSucc j.castSucc)) ^ 2) ≤
+      gradNorm (M.q1Interp g) ^ 2 := by
+  rw [squarePhysicalEnergy_sum]
+  simp only [Fintype.sum_prod_type, rectangleNodalEdgeEnergy_eq, Finset.mul_sum]
+  let E (i : Fin (nx + 1)) (j : Fin (ny + 1)) :=
+    rectangleNodalEdgeEnergy (M.cells (i, j)) (fun a => g ((M.cells (i, j)).vertex a))
+  change _ ≤ ∑ i : Fin (nx + 1), ∑ j : Fin (ny + 1), E i j
+  rw [Fin.sum_univ_succ]
+  apply le_trans _ (le_add_of_nonneg_left _)
+  · refine Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => ?_
+    have he := rectangleNodalEdgeEnergy_vertical_left
+      (M.cells (i.succ, j)) (fun a => g ((M.cells (i.succ, j)).vertex a))
+    have hsw : (M.cells (i.succ, j)).vertex 0 = P i.succ.castSucc j.castSucc := by
+      rw [hcorner]
+      rfl
+    have hnw : (M.cells (i.succ, j)).vertex 3 = P i.succ.castSucc j.succ := by
+      rw [hcorner]
+      rfl
+    simpa only [hw, hh, hsw, hnw, E] using he
+  · exact Finset.sum_nonneg fun j _ => rectangleNodalEdgeEnergy_nonneg _ _
+
+/-- Vanishing physical Q₁ gradient energy makes each non-left column constant,
+including the free outlet column, on a fitted rectangular mesh. -/
+theorem stokesQ1Cartesian_eastColumn_eq_of_zeroEnergy_rectangular
+    {D : Opens V} {nx ny : ℕ}
+    (M : PoissonRectangleQ1Mesh D (Fin (nx + 1) × Fin (ny + 1)))
+    (P : Fin (nx + 2) → Fin (ny + 2) → V)
+    (hcorner : ∀ i j k, (M.cells (i, j)).vertex k =
+      ![P i.castSucc j.castSucc, P i.succ j.castSucc, P i.succ j.succ, P i.castSucc j.succ] k)
+    (g : V → ℝ) (hg : gradNorm (M.q1Interp g) ^ 2 = 0)
+    (i : Fin (nx + 1)) (j : Fin (ny + 2)) :
+    g (P i.succ j) = g (P i.succ 0) := by
+  rw [squarePhysicalEnergy_sum] at hg
+  simp only [rectangleNodalEdgeEnergy_eq] at hg
+  let z (e : Fin (nx + 1) × Fin (ny + 1)) (a : Fin 4) := g ((M.cells e).vertex a)
+  have hlocal (e : Fin (nx + 1) × Fin (ny + 1)) : rectangleNodalEdgeEnergy (M.cells e) (z e) = 0 :=
+    (Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => rectangleNodalEdgeEnergy_nonneg _ _)).mp hg
+      e (Finset.mem_univ e)
+  have hedge (k : Fin (ny + 1)) : g (P i.succ k.succ) = g (P i.succ k.castSucc) := by
+    let q := z (i, k)
+    let T := M.cells (i, k)
+    have h := rectangleNodalEdgeEnergy_vertical_right T q
+    rw [hlocal (i, k)] at h
+    have hwidth := T.width_pos
+    have hheight := T.height_pos
+    have hz : (q 2 - q 1) ^ 2 = 0 := le_antisymm
+      (nonpos_of_mul_nonpos_right h (by positivity : 0 < T.width / T.height / 6)) (sq_nonneg _)
+    have ha : q 2 = g (P i.succ k.succ) := by
+      dsimp [q, z]
+      rw [hcorner]
+      rfl
+    have hb : q 1 = g (P i.succ k.castSucc) := by
+      dsimp [q, z]
+      rw [hcorner]
+      rfl
+    rw [← ha, ← hb]
+    exact sub_eq_zero.mp (sq_eq_zero_iff.mp hz)
+  induction j using Fin.induction with
+  | zero => rfl
+  | succ k ih => exact (hedge k).trans ih
+
 end
 
 end ElmanSilvesterWathen.Chapter03

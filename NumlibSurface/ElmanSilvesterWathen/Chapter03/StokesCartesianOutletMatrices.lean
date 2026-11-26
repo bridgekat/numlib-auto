@@ -14,40 +14,43 @@ open scoped Matrix
 noncomputable section
 
 local notation "V" => FlowSpace 2
-private abbrev OutletCellIndex (n : ℕ) := Fin (n + 1) × Fin (n + 1)
-private abbrev OutletFreeNode (n : ℕ) := Fin (n + 1) × Fin n
-private abbrev OutletVelocityIndex (n : ℕ) := Fin 2 × OutletFreeNode n
+private abbrev OutletRectCellIndex (n ny : ℕ) := Fin (n + 1) × Fin (ny + 1)
+private abbrev OutletRectFreeNode (n ny : ℕ) := Fin (n + 1) × Fin ny
+private abbrev OutletRectVelocityIndex (n ny : ℕ) := Fin 2 × OutletRectFreeNode n ny
+private abbrev OutletCellIndex (n : ℕ) := OutletRectCellIndex n n
+private abbrev OutletVelocityIndex (n : ℕ) := OutletRectVelocityIndex n n
 
-private def outletNode {n : ℕ} (i : OutletFreeNode n) : Fin (n + 2) × Fin (n + 2) :=
+private def outletNode {n ny : ℕ} (i : OutletRectFreeNode n ny) : Fin (n + 2) × Fin (ny + 2) :=
   (i.1.succ, i.2.succ.castSucc)
 
-private theorem outletNode_injective (n : ℕ) : Function.Injective (@outletNode n) := by
+private theorem outletNode_injective (n ny : ℕ) : Function.Injective (@outletNode n ny) := by
   intro i j h
   apply Prod.ext
   · exact Fin.succ_injective _ (congrArg Prod.fst h)
   · exact Fin.succ_injective _ (Fin.castSucc_injective _ (congrArg Prod.snd h))
 
-private def outletData {n : ℕ} (P : Fin (n + 2) → Fin (n + 2) → V)
-    (x : OutletVelocityIndex n → ℝ) (a : Fin 2) (y : V) : ℝ := by
+private def outletData {n ny : ℕ} (P : Fin (n + 2) → Fin (ny + 2) → V)
+    (x : OutletRectVelocityIndex n ny → ℝ) (a : Fin 2) (y : V) : ℝ := by
   classical
-  exact ∑ i : OutletFreeNode n, if y = P (outletNode i).1 (outletNode i).2 then x (a, i) else 0
+  exact ∑ i : OutletRectFreeNode n ny,
+    if y = P (outletNode i).1 (outletNode i).2 then x (a, i) else 0
 
-private theorem outletData_free {n : ℕ} (P : Fin (n + 2) → Fin (n + 2) → V)
-    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (n + 2) => P z.1 z.2))
-    (x : OutletVelocityIndex n → ℝ) (a : Fin 2) (i : OutletFreeNode n) :
+private theorem outletData_free {n ny : ℕ} (P : Fin (n + 2) → Fin (ny + 2) → V)
+    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (ny + 2) => P z.1 z.2))
+    (x : OutletRectVelocityIndex n ny → ℝ) (a : Fin 2) (i : OutletRectFreeNode n ny) :
     outletData P x a (P (outletNode i).1 (outletNode i).2) = x (a, i) := by
   classical
   unfold outletData
   rw [Finset.sum_eq_single i]
   · simp
   · intro j _ hj
-    exact ite_eq_right (fun h => hj ((outletNode_injective n (hP h)).symm))
+    exact ite_eq_right (fun h => hj ((outletNode_injective n ny (hP h)).symm))
   · simp
 
-private theorem outletData_zero {n : ℕ} (P : Fin (n + 2) → Fin (n + 2) → V)
-    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (n + 2) => P z.1 z.2))
-    (x : OutletVelocityIndex n → ℝ) (a : Fin 2) (j : Fin (n + 2) × Fin (n + 2))
-    (hj : j.1 = 0 ∨ j.2 = 0 ∨ j.2 = Fin.last (n + 1)) :
+private theorem outletData_zero {n ny : ℕ} (P : Fin (n + 2) → Fin (ny + 2) → V)
+    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (ny + 2) => P z.1 z.2))
+    (x : OutletRectVelocityIndex n ny → ℝ) (a : Fin 2) (j : Fin (n + 2) × Fin (ny + 2))
+    (hj : j.1 = 0 ∨ j.2 = 0 ∨ j.2 = Fin.last (ny + 1)) :
     outletData P x a (P j.1 j.2) = 0 := by
   unfold outletData
   refine Finset.sum_eq_zero fun i _ => ite_eq_right fun he => ?_
@@ -66,9 +69,9 @@ private theorem outletData_zero {n : ℕ} (P : Fin (n + 2) → Fin (n + 2) → V
 
 /-- Interpolate the physical velocity with zero coefficients on the three
 essential sides and arbitrary coefficients at the remaining nodes. -/
-def stokesQ1CartesianOutletVelocityMap {D : Opens V} {n : ℕ}
-    (M : PoissonRectangleQ1Mesh D (OutletCellIndex n)) (P : Fin (n + 2) → Fin (n + 2) → V) :
-    (OutletVelocityIndex n → ℝ) →ₗ[ℝ] StokesVelocity D where
+def stokesQ1CartesianOutletVelocityMap {D : Opens V} {n ny : ℕ}
+    (M : PoissonRectangleQ1Mesh D (OutletRectCellIndex n ny)) (P : Fin (n + 2) → Fin (ny + 2) → V) :
+    (OutletRectVelocityIndex n ny → ℝ) →ₗ[ℝ] StokesVelocity D where
   toFun x := WithLp.toLp 2 (fun a => M.q1Interp (outletData P x a))
   map_add' x y := by
     apply PiLp.ext
@@ -97,15 +100,15 @@ def stokesQ1CartesianOutletVelocityMap {D : Opens V} {n : ℕ}
 /-- The mixed nodal velocity has zero physical trace on the fitted
 essential sides when their endpoints belong to the three essential grid lines. -/
 theorem stokesQ1CartesianOutletVelocityMap_mem_q1TestSpace
-    {D : Opens V} {n : ℕ} (M : PoissonRectangleQ1Mesh D (OutletCellIndex n))
-    (P : Fin (n + 2) → Fin (n + 2) → V)
-    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (n + 2) => P z.1 z.2))
-    {B : BoundaryData D} (T : B.TraceFamily) (sides : Finset (OutletCellIndex n × Fin 4))
+    {D : Opens V} {n ny : ℕ} (M : PoissonRectangleQ1Mesh D (OutletRectCellIndex n ny))
+    (P : Fin (n + 2) → Fin (ny + 2) → V)
+    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (ny + 2) => P z.1 z.2))
+    {B : BoundaryData D} (T : B.TraceFamily) (sides : Finset (OutletRectCellIndex n ny × Fin 4))
     (hsides : ∀ e ∈ sides, ∀ a : Fin 4,
       a = PoissonRectangle.edgeStart e.2 ∨ a = PoissonRectangle.edgeEnd e.2 →
-      ∃ j : Fin (n + 2) × Fin (n + 2), (M.cells e.1).vertex a = P j.1 j.2 ∧
-        (j.1 = 0 ∨ j.2 = 0 ∨ j.2 = Fin.last (n + 1)))
-    (x : OutletVelocityIndex n → ℝ) (b : Fin 2) :
+      ∃ j : Fin (n + 2) × Fin (ny + 2), (M.cells e.1).vertex a = P j.1 j.2 ∧
+        (j.1 = 0 ∨ j.2 = 0 ∨ j.2 = Fin.last (ny + 1)))
+    (x : OutletRectVelocityIndex n ny → ℝ) (b : Fin 2) :
     (stokesQ1CartesianOutletVelocityMap M P x) b ∈ M.q1TestSpace T sides := by
   let g := outletData P x b
   change M.q1Interp g ∈ M.q1TestSpace T sides
@@ -121,14 +124,14 @@ theorem stokesQ1CartesianOutletVelocityMap_mem_q1TestSpace
   change poissonBoundaryTrace T (M.essentialSides sides) (M.q1InterpLinear 0) = 0
   rw [map_zero, map_zero]
 
-private def outletVelocityHat {D : Opens V} {n : ℕ}
-    (M : PoissonRectangleQ1Mesh D (OutletCellIndex n)) (P : Fin (n + 2) → Fin (n + 2) → V)
-    (a : OutletVelocityIndex n) : StokesVelocity D :=
+private def outletVelocityHat {D : Opens V} {n ny : ℕ}
+    (M : PoissonRectangleQ1Mesh D (OutletRectCellIndex n ny)) (P : Fin (n + 2) → Fin (ny + 2) → V)
+    (a : OutletRectVelocityIndex n ny) : StokesVelocity D :=
   stokesQ1CartesianOutletVelocityMap M P (Pi.single a 1)
 
-private theorem outletVelocityHat_sum {D : Opens V} {n : ℕ}
-    (M : PoissonRectangleQ1Mesh D (OutletCellIndex n)) (P : Fin (n + 2) → Fin (n + 2) → V)
-    (x : OutletVelocityIndex n → ℝ) :
+private theorem outletVelocityHat_sum {D : Opens V} {n ny : ℕ}
+    (M : PoissonRectangleQ1Mesh D (OutletRectCellIndex n ny)) (P : Fin (n + 2) → Fin (ny + 2) → V)
+    (x : OutletRectVelocityIndex n ny → ℝ) :
     (∑ a, x a • outletVelocityHat M P a) = stokesQ1CartesianOutletVelocityMap M P x := by
   simp only [outletVelocityHat, ← map_smul, ← map_sum]
   congr 1
@@ -136,22 +139,22 @@ private theorem outletVelocityHat_sum {D : Opens V} {n : ℕ}
   simp [Finset.sum_apply, Pi.single_apply]
 
 /-- The actual physical mixed velocity stiffness matrix. -/
-def stokesQ1P0CartesianOutletVelocity {D : Opens V} {n : ℕ}
-    (M : PoissonRectangleQ1Mesh D (OutletCellIndex n)) (P : Fin (n + 2) → Fin (n + 2) → V) :
-    Matrix (OutletVelocityIndex n) (OutletVelocityIndex n) ℝ :=
+def stokesQ1P0CartesianOutletVelocity {D : Opens V} {n ny : ℕ}
+    (M : PoissonRectangleQ1Mesh D (OutletRectCellIndex n ny)) (P : Fin (n + 2) → Fin (ny + 2) → V) :
+    Matrix (OutletRectVelocityIndex n ny) (OutletRectVelocityIndex n ny) ℝ :=
   SesqForm.gramMatrix (stokesVelocityForm D) (outletVelocityHat M P)
 
 /-- The rectangular cell pressure rows paired with the actual mixed nodal velocity hats. -/
-def stokesQ1P0CartesianOutletDivergence {D : Opens V} {n : ℕ}
-    (M : PoissonRectangleQ1Mesh D (OutletCellIndex n)) (P : Fin (n + 2) → Fin (n + 2) → V) :
-    Matrix (OutletCellIndex n) (OutletVelocityIndex n) ℝ :=
+def stokesQ1P0CartesianOutletDivergence {D : Opens V} {n ny : ℕ}
+    (M : PoissonRectangleQ1Mesh D (OutletRectCellIndex n ny)) (P : Fin (n + 2) → Fin (ny + 2) → V) :
+    Matrix (OutletRectCellIndex n ny) (OutletRectVelocityIndex n ny) ℝ :=
   Matrix.of fun i a =>
     stokesPressureForm D (stokesRectanglePressureBasis M i) (outletVelocityHat M P a)
 
 /-- The physical stiffness quadratic is the sum of squared velocity gradient seminorms. -/
-theorem stokesQ1P0CartesianOutletVelocity_quadratic {D : Opens V} {n : ℕ}
-    (M : PoissonRectangleQ1Mesh D (OutletCellIndex n)) (P : Fin (n + 2) → Fin (n + 2) → V)
-    (x : OutletVelocityIndex n → ℝ) :
+theorem stokesQ1P0CartesianOutletVelocity_quadratic {D : Opens V} {n ny : ℕ}
+    (M : PoissonRectangleQ1Mesh D (OutletRectCellIndex n ny)) (P : Fin (n + 2) → Fin (ny + 2) → V)
+    (x : OutletRectVelocityIndex n ny → ℝ) :
     x ⬝ᵥ (stokesQ1P0CartesianOutletVelocity M P *ᵥ x) =
       ∑ a : Fin 2, gradNorm (M.q1Interp (outletData P x a)) ^ 2 := by
   rw [stokesQ1P0CartesianOutletVelocity, SesqForm.dotProduct_gramMatrix_mulVec_real,
@@ -159,9 +162,9 @@ theorem stokesQ1P0CartesianOutletVelocity_quadratic {D : Opens V} {n : ℕ}
   exact Finset.sum_congr rfl fun a _ => Elliptic.dirichletForm_self_eq_gradNorm_sq D _
 
 /-- The physical divergence matrix gives the pressure work against the mixed nodal velocity. -/
-theorem stokesQ1P0CartesianOutletDivergence_work {D : Opens V} {n : ℕ}
-    (M : PoissonRectangleQ1Mesh D (OutletCellIndex n)) (P : Fin (n + 2) → Fin (n + 2) → V)
-    (p : OutletCellIndex n → ℝ) (x : OutletVelocityIndex n → ℝ) :
+theorem stokesQ1P0CartesianOutletDivergence_work {D : Opens V} {n ny : ℕ}
+    (M : PoissonRectangleQ1Mesh D (OutletRectCellIndex n ny)) (P : Fin (n + 2) → Fin (ny + 2) → V)
+    (p : OutletRectCellIndex n ny → ℝ) (x : OutletRectVelocityIndex n ny → ℝ) :
     p ⬝ᵥ (stokesQ1P0CartesianOutletDivergence M P *ᵥ x) =
       stokesPressureForm D (stokesRectanglePZeroExpansion M p)
         (stokesQ1CartesianOutletVelocityMap M P x) := by
@@ -171,6 +174,40 @@ theorem stokesQ1P0CartesianOutletDivergence_work {D : Opens V} {n : ℕ}
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun i _ =>
     Finset.sum_congr rfl fun a _ => by ring
+
+
+set_option maxHeartbeats 1100000 in
+-- A zero-energy component is constant along each free column and has zero bottom values.
+/-- The velocity stiffness is positive definite with the three essential sides
+and the full free right-side velocity coordinates. -/
+theorem stokesQ1P0CartesianOutletVelocity_posDef_rectangular {D : Opens V} {n ny : ℕ}
+    (M : PoissonRectangleQ1Mesh D (OutletRectCellIndex n ny))
+    (P : Fin (n + 2) → Fin (ny + 2) → V)
+    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (ny + 2) => P z.1 z.2))
+    (hcorner : ∀ i j k, (M.cells (i, j)).vertex k =
+      ![P i.castSucc j.castSucc, P i.succ j.castSucc, P i.succ j.succ, P i.castSucc j.succ] k) :
+    (stokesQ1P0CartesianOutletVelocity M P).PosDef := by
+  refine PosDef.of_dotProduct_mulVec_pos (isHermitian_iff_isSymm.mpr ?_) ?_
+  · change (stokesQ1P0CartesianOutletVelocity M P)ᵀ = stokesQ1P0CartesianOutletVelocity M P
+    ext i j
+    simp only [stokesQ1P0CartesianOutletVelocity, transpose_apply, SesqForm.gramMatrix_apply]
+    exact stokesVelocityForm_symmetric D _ _
+  · intro x hx
+    rw [star_trivial, stokesQ1P0CartesianOutletVelocity_quadratic]
+    refine lt_of_le_of_ne (Finset.sum_nonneg fun _ _ => sq_nonneg _) ?_
+    intro hzero
+    apply hx
+    funext ai
+    rcases ai with ⟨a, i, j⟩
+    have hz := (Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => sq_nonneg _)).mp hzero.symm
+      a (Finset.mem_univ a)
+    have hcol := stokesQ1Cartesian_eastColumn_eq_of_zeroEnergy_rectangular M P hcorner
+      (outletData P x a) hz i j.succ.castSucc
+    have hbot := outletData_zero P hP x a (i.succ, 0) (Or.inr (Or.inl rfl))
+    rw [hbot] at hcol
+    simpa only [← show (outletNode (i, j)).1 = i.succ from rfl,
+      ← show (outletNode (i, j)).2 = j.succ.castSucc from rfl,
+      outletData_free P hP, Pi.zero_apply] using hcol
 
 
 set_option maxHeartbeats 1100000 in
@@ -208,9 +245,9 @@ theorem stokesQ1P0CartesianOutletVelocity_posDef {D : Opens V} {n : ℕ}
       outletData_free P hP, Pi.zero_apply] using hcol
 
 
-private theorem outletData_single_away {n : ℕ} (P : Fin (n + 2) → Fin (n + 2) → V)
-    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (n + 2) => P z.1 z.2))
-    (ai : OutletVelocityIndex n) (b : Fin 2) (j : Fin (n + 2) × Fin (n + 2))
+private theorem outletData_single_away {n ny : ℕ} (P : Fin (n + 2) → Fin (ny + 2) → V)
+    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (ny + 2) => P z.1 z.2))
+    (ai : OutletRectVelocityIndex n ny) (b : Fin 2) (j : Fin (n + 2) × Fin (ny + 2))
     (hj : j ≠ outletNode ai.2) :
     outletData P (Pi.single ai 1) b (P j.1 j.2) = 0 := by
   classical
@@ -226,6 +263,73 @@ set_option maxHeartbeats 2100000 in
 -- Each interior hat is also a mixed-space test and vanishes on the outlet nodes.
 /-- A pressure invisible to the full right-outlet velocity space is
 invisible to the physical enclosed Cartesian stencil. -/
+theorem stokesQ1P0CartesianOutletDivergence_interiorRows_eq_zero
+    {D : Opens V} {n ny : ℕ}
+    (M : PoissonRectangleQ1Mesh D (OutletRectCellIndex n ny))
+    (R : PoissonRectangleSideRefinement M)
+    (P : Fin (n + 2) → Fin (ny + 2) → V)
+    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (ny + 2) => P z.1 z.2))
+    {hx hy : ℝ} (hw : ∀ i, (M.cells i).width = hx) (hh : ∀ i, (M.cells i).height = hy)
+    (hcorner : ∀ i j k, (M.cells (i, j)).vertex k =
+      ![P i.castSucc j.castSucc, P i.succ j.castSucc, P i.succ j.succ, P i.castSucc j.succ] k)
+    (p : OutletRectCellIndex n ny → ℝ)
+    (hp : (stokesQ1P0CartesianOutletDivergence M P)ᵀ *ᵥ p = 0) :
+    q1p0CartesianPressureTranspose hx hy p = 0 := by
+  classical
+  let B := stokesQ1P0CartesianOutletDivergence M P
+  funext ij a
+  obtain ⟨i, j⟩ := ij
+  change q1p0CartesianPressureTranspose hx hy p (i, j) a = 0
+  let x : OutletRectVelocityIndex n ny → ℝ := Pi.single (a, (i.castSucc, j)) 1
+  let g := outletData P x
+  have hl (b : Fin 2) (l : Fin (ny + 2)) : g b (P 0 l) = 0 :=
+    outletData_zero P hP x b (0, l) (Or.inl rfl)
+  have hr (b : Fin 2) (l : Fin (ny + 2)) : g b (P (Fin.last (n + 1)) l) = 0 := by
+    refine outletData_single_away P hP (a, (i.castSucc, j)) b (Fin.last (n + 1), l) ?_
+    intro h'
+    have ht := congrArg (fun q => q.1.val) h'
+    simp only [outletNode, Fin.val_last, Fin.val_castSucc, Fin.val_succ] at ht
+    omega
+  have hwall (b : Fin 2) (k : Fin (n + 2)) :
+      g b (P k 0) = 0 ∧ g b (P k (Fin.last (ny + 1))) = 0 :=
+    ⟨outletData_zero P hP x b (k, 0) (Or.inr (Or.inl rfl)),
+      outletData_zero P hP x b (k, Fin.last (ny + 1)) (Or.inr (Or.inr rfl))⟩
+  have hf (b : Fin 2) (k : Fin n) (l : Fin ny) :
+      g b (P k.succ.castSucc l.succ.castSucc) = x (b, (k.castSucc, l)) :=
+    outletData_free P hP x b (k.castSucc, l)
+  have hwork : p ⬝ᵥ (B *ᵥ x) = 0 := by
+    rw [← transpose_transpose B, dotProduct_transpose_mulVec, hp, dotProduct_zero]
+  rw [stokesQ1P0CartesianOutletDivergence_work M P] at hwork
+  change stokesPressureForm D (stokesRectanglePZeroExpansion M p)
+    (WithLp.toLp 2 fun b => M.q1Interp (g b)) = 0 at hwork
+  rw [stokesQ1P0CartesianPressureForm_eq_stencil M R P hw hh hcorner p g
+    (fun b l => ⟨hl b l, hr b l⟩) hwall] at hwork
+  change (∑ k : Fin n, ∑ l : Fin ny, ∑ b : Fin 2,
+    q1p0CartesianPressureTranspose hx hy p (k, l) b *
+      g b (P k.succ.castSucc l.succ.castSucc)) = 0 at hwork
+  simp only [hf] at hwork
+  have hsel (b : Fin 2) (k : Fin n) (l : Fin ny) :
+      x (b, (k.castSucc, l)) = if b = a ∧ k = i ∧ l = j then 1 else 0 := by
+    simp [x, Pi.single_apply, Prod.mk.injEq, Fin.castSucc_inj]
+  have hsingle :
+      (∑ k : Fin n, ∑ l : Fin ny, ∑ b : Fin 2,
+        q1p0CartesianPressureTranspose hx hy p (k, l) b * x (b, (k.castSucc, l))) =
+          q1p0CartesianPressureTranspose hx hy p (i, j) a := by
+    simp only [hsel, mul_ite, mul_zero, mul_one]
+    rw [Finset.sum_eq_single i]
+    · rw [Finset.sum_eq_single j]
+      · simp
+      · intro l _ hl'
+        simp [hl']
+      · simp
+    · intro k _ hk
+      simp [hk]
+    · simp
+  rwa [hsingle] at hwork
+
+
+/-- A pressure invisible to the square mixed velocity is invisible
+to the enclosed square stencil. -/
 theorem stokesQ1P0CartesianOutletDivergence_kernel_subset_enclosed
     {D : Opens V} {n : ℕ}
     (M : PoissonRectangleQ1Mesh D (OutletCellIndex n))
@@ -238,59 +342,13 @@ theorem stokesQ1P0CartesianOutletDivergence_kernel_subset_enclosed
     (p : OutletCellIndex n → ℝ)
     (hp : (stokesQ1P0CartesianOutletDivergence M P)ᵀ *ᵥ p = 0) :
     (stokesQ1P0SquareDivergence n h)ᵀ *ᵥ p = 0 := by
-  classical
-  let B := stokesQ1P0CartesianOutletDivergence M P
+  have he := stokesQ1P0CartesianOutletDivergence_interiorRows_eq_zero
+    M R P hP hw hh hcorner p hp
   rw [stokesQ1P0SquareDivergence, transpose_transpose, LinearMap.toMatrix'_mulVec]
   funext ai
   rcases ai with ⟨a, i, j⟩
   change -q1p0CartesianPressureTranspose h h p (i, j) a = 0
-  let x : OutletVelocityIndex n → ℝ := Pi.single (a, (i.castSucc, j)) 1
-  let g := outletData P x
-  have hl (b : Fin 2) (l : Fin (n + 2)) : g b (P 0 l) = 0 :=
-    outletData_zero P hP x b (0, l) (Or.inl rfl)
-  have hr (b : Fin 2) (l : Fin (n + 2)) : g b (P (Fin.last (n + 1)) l) = 0 := by
-    refine outletData_single_away P hP (a, (i.castSucc, j)) b (Fin.last (n + 1), l) ?_
-    intro h'
-    have ht := congrArg (fun q => q.1.val) h'
-    simp only [outletNode, Fin.val_last, Fin.val_castSucc, Fin.val_succ] at ht
-    omega
-  have hy (b : Fin 2) (k : Fin (n + 2)) :
-      g b (P k 0) = 0 ∧ g b (P k (Fin.last (n + 1))) = 0 :=
-    ⟨outletData_zero P hP x b (k, 0) (Or.inr (Or.inl rfl)),
-      outletData_zero P hP x b (k, Fin.last (n + 1)) (Or.inr (Or.inr rfl))⟩
-  have hf (b : Fin 2) (k l : Fin n) :
-      g b (P k.succ.castSucc l.succ.castSucc) = x (b, (k.castSucc, l)) :=
-    outletData_free P hP x b (k.castSucc, l)
-  have hwork : p ⬝ᵥ (B *ᵥ x) = 0 := by
-    rw [← transpose_transpose B, dotProduct_transpose_mulVec, hp, dotProduct_zero]
-  rw [stokesQ1P0CartesianOutletDivergence_work M P] at hwork
-  change stokesPressureForm D (stokesRectanglePZeroExpansion M p)
-    (WithLp.toLp 2 fun b => M.q1Interp (g b)) = 0 at hwork
-  rw [stokesQ1P0CartesianPressureForm_eq_stencil M R P hw hh hcorner p g
-    (fun b l => ⟨hl b l, hr b l⟩) hy] at hwork
-  change (∑ k : Fin n, ∑ l : Fin n, ∑ b : Fin 2,
-    q1p0CartesianPressureTranspose h h p (k, l) b *
-      g b (P k.succ.castSucc l.succ.castSucc)) = 0 at hwork
-  simp only [hf] at hwork
-  have hsel (b : Fin 2) (k l : Fin n) :
-      x (b, (k.castSucc, l)) = if b = a ∧ k = i ∧ l = j then 1 else 0 := by
-    simp [x, Pi.single_apply, Prod.mk.injEq, Fin.castSucc_inj]
-  have hsingle :
-      (∑ k : Fin n, ∑ l : Fin n, ∑ b : Fin 2,
-        q1p0CartesianPressureTranspose h h p (k, l) b * x (b, (k.castSucc, l))) =
-          q1p0CartesianPressureTranspose h h p (i, j) a := by
-    simp only [hsel, mul_ite, mul_zero, mul_one]
-    rw [Finset.sum_eq_single i]
-    · rw [Finset.sum_eq_single j]
-      · simp
-      · intro l _ hl'
-        simp [hl']
-      · simp
-    · intro k _ hk
-      simp [hk]
-    · simp
-  rw [hsingle] at hwork
-  rw [hwork, neg_zero]
+  rw [he, Pi.zero_apply, Pi.zero_apply, neg_zero]
 
 
 set_option maxHeartbeats 2000000 in
@@ -399,24 +457,24 @@ theorem remark_3_31_squareOutlet_smallestPositive
 
 set_option maxHeartbeats 1200000 in
 -- Collect the four signed physical Q₁ side fluxes before summing cell pressure work.
-private theorem squareMixedPressureWork_eq_corners {D : Opens V} {n : ℕ}
-    (M : PoissonRectangleQ1Mesh D (OutletCellIndex n)) (R : PoissonRectangleSideRefinement M)
-    (P : Fin (n + 2) → Fin (n + 2) → V) {hx hy : ℝ}
+private theorem rectangularMixedPressureWork_eq_corners {D : Opens V} {n ny : ℕ}
+    (M : PoissonRectangleQ1Mesh D (OutletRectCellIndex n ny)) (R : PoissonRectangleSideRefinement M)
+    (P : Fin (n + 2) → Fin (ny + 2) → V) {hx hy : ℝ}
     (hw : ∀ ij, (M.cells ij).width = hx) (hh : ∀ ij, (M.cells ij).height = hy)
     (hcorner : ∀ i j k, (M.cells (i, j)).vertex k =
       ![P i.castSucc j.castSucc, P i.succ j.castSucc, P i.succ j.succ, P i.castSucc j.succ] k)
-    (p : OutletCellIndex n → ℝ) (g : Fin 2 → V → ℝ) :
-    let u (a : Fin 2) (i j : Fin (n + 2)) := g a (P i j)
+    (p : OutletRectCellIndex n ny → ℝ) (g : Fin 2 → V → ℝ) :
+    let u (a : Fin 2) (i : Fin (n + 2)) (j : Fin (ny + 2)) := g a (P i j)
     stokesPressureForm D (stokesRectanglePZeroExpansion M p)
       (WithLp.toLp 2 fun a => M.q1Interp (g a)) =
-      ∑ i : Fin (n + 1), ∑ j : Fin (n + 1), p (i, j) *
+      ∑ i : Fin (n + 1), ∑ j : Fin (ny + 1), p (i, j) *
         (hy / 2 * (u 0 i.succ j.castSucc - u 0 i.castSucc j.castSucc +
           u 0 i.succ j.succ - u 0 i.castSucc j.succ) +
         hx / 2 * (u 1 i.castSucc j.succ - u 1 i.castSucc j.castSucc +
           u 1 i.succ j.succ - u 1 i.succ j.castSucc)) := by
   intro u
   let U : StokesVelocity D := WithLp.toLp 2 fun a => M.q1Interp (g a)
-  have hlen (i : OutletCellIndex n) (a : Fin 4) :
+  have hlen (i : OutletRectCellIndex n ny) (a : Fin 4) :
       ‖(M.cells i).vertex (PoissonRectangle.edgeEnd a) -
         (M.cells i).vertex (PoissonRectangle.edgeStart a)‖ =
         poissonRectangleSideLength (M.cells i) a := by
@@ -437,9 +495,9 @@ private theorem squareMixedPressureWork_eq_corners {D : Opens V} {n : ℕ}
     hcorner, hw, hh, u, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three]
   ring
 
-private theorem outletData_rightHat {n : ℕ} (P : Fin (n + 2) → Fin (n + 2) → V)
-    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (n + 2) => P z.1 z.2))
-    (a b : Fin 2) (t : Fin n) (i j : Fin (n + 2)) :
+private theorem outletData_rightHat {n ny : ℕ} (P : Fin (n + 2) → Fin (ny + 2) → V)
+    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (ny + 2) => P z.1 z.2))
+    (a b : Fin 2) (t : Fin ny) (i : Fin (n + 2)) (j : Fin (ny + 2)) :
     outletData P (Pi.single (a, (Fin.last n, t)) 1) b (P i j) =
       if b = a ∧ i = Fin.last (n + 1) ∧ j = t.succ.castSucc then 1 else 0 := by
   classical
@@ -464,27 +522,27 @@ set_option maxHeartbeats 2100000 in
 the average of the two adjacent pressures in the normal component and
 their signed jump in the tangential component. -/
 theorem stokesQ1P0CartesianOutletDivergence_rightRows
-    {D : Opens V} {n : ℕ}
-    (M : PoissonRectangleQ1Mesh D (OutletCellIndex n)) (R : PoissonRectangleSideRefinement M)
-    (P : Fin (n + 2) → Fin (n + 2) → V)
-    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (n + 2) => P z.1 z.2))
+    {D : Opens V} {n ny : ℕ}
+    (M : PoissonRectangleQ1Mesh D (OutletRectCellIndex n ny)) (R : PoissonRectangleSideRefinement M)
+    (P : Fin (n + 2) → Fin (ny + 2) → V)
+    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (ny + 2) => P z.1 z.2))
     {hx hy : ℝ} (hw : ∀ i, (M.cells i).width = hx) (hh : ∀ i, (M.cells i).height = hy)
     (hcorner : ∀ i j k, (M.cells (i, j)).vertex k =
       ![P i.castSucc j.castSucc, P i.succ j.castSucc, P i.succ j.succ, P i.castSucc j.succ] k)
-    (p : OutletCellIndex n → ℝ) (a : Fin 2) (t : Fin n) :
+    (p : OutletRectCellIndex n ny → ℝ) (a : Fin 2) (t : Fin ny) :
     ((stokesQ1P0CartesianOutletDivergence M P)ᵀ *ᵥ p) (a, (Fin.last n, t)) =
       if a = 0 then hy / 2 * (p (Fin.last n, t.castSucc) + p (Fin.last n, t.succ))
         else hx / 2 * (p (Fin.last n, t.castSucc) - p (Fin.last n, t.succ)) := by
   classical
   let B := stokesQ1P0CartesianOutletDivergence M P
-  let x : OutletVelocityIndex n → ℝ := Pi.single (a, (Fin.last n, t)) 1
+  let x : OutletRectVelocityIndex n ny → ℝ := Pi.single (a, (Fin.last n, t)) 1
   have hwork : p ⬝ᵥ (B *ᵥ x) = (Bᵀ *ᵥ p) (a, (Fin.last n, t)) := by
     rw [← transpose_transpose B, dotProduct_transpose_mulVec]
     simp [x]
   rw [← hwork, stokesQ1P0CartesianOutletDivergence_work]
   change stokesPressureForm D (stokesRectanglePZeroExpansion M p)
     (WithLp.toLp 2 fun b => M.q1Interp (outletData P x b)) = _
-  rw [squareMixedPressureWork_eq_corners M R P hw hh hcorner]
+  rw [rectangularMixedPressureWork_eq_corners M R P hw hh hcorner]
   dsimp only [x]
   have hl (i : Fin (n + 1)) : i.castSucc ≠ Fin.last (n + 1) := by
     intro h
@@ -493,8 +551,8 @@ theorem stokesQ1P0CartesianOutletDivergence_rightRows
     omega
   have hr (i : Fin (n + 1)) : i.succ = Fin.last (n + 1) ↔ i = Fin.last n := by
     rw [← Fin.succ_last, Fin.succ_inj]
-  have hb (j : Fin (n + 1)) : j.castSucc = t.succ.castSucc ↔ j = t.succ := Fin.castSucc_inj
-  have ht (j : Fin (n + 1)) : j.succ = t.succ.castSucc ↔ j = t.castSucc := by
+  have hb (j : Fin (ny + 1)) : j.castSucc = t.succ.castSucc ↔ j = t.succ := Fin.castSucc_inj
+  have ht (j : Fin (ny + 1)) : j.succ = t.succ.castSucc ↔ j = t.castSucc := by
     rw [← show t.castSucc.succ = t.succ.castSucc from Fin.ext rfl, Fin.succ_inj]
   simp only [outletData_rightHat P hP, hl, hr, hb, ht, false_and, and_false, ite_false,
     sub_zero, zero_add]
@@ -513,6 +571,56 @@ set_option maxHeartbeats 1700000 in
 -- Use the two outlet components to eliminate the two enclosed null modes separately.
 /-- A free whole right side eliminates both the constant and checkerboard
 kernel modes, so the physical pressure transpose is injective. -/
+theorem stokesQ1P0CartesianOutletDivergence_transpose_injective_rectangular
+    {D : Opens V} {n ny : ℕ} (hn : n ≠ 0) (hny : ny ≠ 0)
+    (M : PoissonRectangleQ1Mesh D (OutletRectCellIndex n ny)) (R : PoissonRectangleSideRefinement M)
+    (P : Fin (n + 2) → Fin (ny + 2) → V)
+    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (ny + 2) => P z.1 z.2))
+    {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    (hw : ∀ i, (M.cells i).width = hx) (hh : ∀ i, (M.cells i).height = hy)
+    (hcorner : ∀ i j k, (M.cells (i, j)).vertex k =
+      ![P i.castSucc j.castSucc, P i.succ j.castSucc, P i.succ j.succ, P i.castSucc j.succ] k) :
+    Function.Injective (stokesQ1P0CartesianOutletDivergence M P)ᵀ.mulVec := by
+  obtain ⟨r, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
+  obtain ⟨s, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hny
+  let n := r + 1
+  let ny := s + 1
+  let B := stokesQ1P0CartesianOutletDivergence M P
+  change Function.Injective Bᵀ.mulVecLin
+  apply LinearMap.ker_eq_bot.mp
+  rw [LinearMap.ker_eq_bot']
+  intro p hp
+  change Bᵀ *ᵥ p = 0 at hp
+  have ht := stokesQ1P0CartesianOutletDivergence_interiorRows_eq_zero M R P hP hw hh hcorner p hp
+  let c := q1p0CartesianCheckerboard n ny
+  let α := (p (0, 0) + p (1, 0)) / 2
+  let β := (p (0, 0) - p (1, 0)) / 2
+  have hkernel (i : Fin (n + 1)) (j : Fin (ny + 1)) : p (i, j) = α + β * c (i, j) :=
+    (q1p0CartesianPressureTranspose_kernel (nx := r) (ny := s) hxpos.ne' hypos.ne' p).mp ht i j
+  have h0 := stokesQ1P0CartesianOutletDivergence_rightRows M R P hP hw hh hcorner p 0 0
+  have h1 := stokesQ1P0CartesianOutletDivergence_rightRows M R P hP hw hh hcorner p 1 0
+  change (Bᵀ *ᵥ p) (0, (Fin.last n, 0)) = _ at h0
+  change (Bᵀ *ᵥ p) (1, (Fin.last n, 0)) = _ at h1
+  rw [hp, Pi.zero_apply] at h0 h1
+  rw [ite_eq_left rfl] at h0
+  rw [ite_eq_right (by decide : (1 : Fin 2) ≠ 0)] at h1
+  have ha : (0 : Fin ny).castSucc = (0 : Fin (ny + 1)) := rfl
+  have hb : (0 : Fin ny).succ = (1 : Fin (ny + 1)) := Fin.ext rfl
+  rw [ha, hb, hkernel (Fin.last n) 0, hkernel (Fin.last n) 1] at h0 h1
+  have hc : c (Fin.last n, 1) = -c (Fin.last n, 0) := by
+    have hlt : 1 < ny + 1 := by dsimp [ny]; omega
+    simp [c, q1p0CartesianCheckerboard, n, Fin.val_last, Nat.mod_eq_of_lt hlt, pow_succ]
+  rw [hc] at h0 h1
+  have hz0 := (mul_eq_zero.mp h0.symm).resolve_left (show hy / 2 ≠ 0 by positivity)
+  have hz1 := (mul_eq_zero.mp h1.symm).resolve_left (show hx / 2 ≠ 0 by positivity)
+  have ha0 : α = 0 := by linarith only [hz0]
+  have hb0 : β = 0 := by
+    have hh' : β * c (Fin.last n, 0) = 0 := by linarith only [hz1]
+    exact (mul_eq_zero.mp hh').resolve_right (pow_ne_zero _ (by norm_num : (-1 : ℝ) ≠ 0))
+  funext ij
+  rw [hkernel ij.1 ij.2, ha0, hb0, zero_mul, add_zero, Pi.zero_apply]
+
+/-- The square specialization of full pressure rank at the fitted right outlet. -/
 theorem stokesQ1P0CartesianOutletDivergence_transpose_injective
     {D : Opens V} {n : ℕ} (hn : n ≠ 0)
     (M : PoissonRectangleQ1Mesh D (OutletCellIndex n)) (R : PoissonRectangleSideRefinement M)
@@ -523,51 +631,30 @@ theorem stokesQ1P0CartesianOutletDivergence_transpose_injective
     (hcorner : ∀ i j k, (M.cells (i, j)).vertex k =
       ![P i.castSucc j.castSucc, P i.succ j.castSucc, P i.succ j.succ, P i.castSucc j.succ] k) :
     Function.Injective (stokesQ1P0CartesianOutletDivergence M P)ᵀ.mulVec := by
-  obtain ⟨r, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
-  let n := r + 1
-  let B := stokesQ1P0CartesianOutletDivergence M P
-  change Function.Injective Bᵀ.mulVecLin
-  apply LinearMap.ker_eq_bot.mp
-  rw [LinearMap.ker_eq_bot']
-  intro p hp
-  change Bᵀ *ᵥ p = 0 at hp
-  have he := stokesQ1P0CartesianOutletDivergence_kernel_subset_enclosed M R P hP hw hh hcorner p hp
-  rw [stokesQ1P0SquareDivergence, transpose_transpose, LinearMap.toMatrix'_mulVec] at he
-  have ht : q1p0CartesianPressureTranspose h h p = 0 := by
-    funext ij a
-    have hh' := congrFun he ⟨a, ij⟩
-    change -q1p0CartesianPressureTranspose h h p ij a = 0 at hh'
-    rwa [neg_eq_zero] at hh'
-  let c := q1p0CartesianCheckerboard n n
-  let α := (p (0, 0) + p (1, 0)) / 2
-  let β := (p (0, 0) - p (1, 0)) / 2
-  have hkernel (i j : Fin (n + 1)) : p (i, j) = α + β * c (i, j) :=
-    (q1p0CartesianPressureTranspose_kernel (nx := r) (ny := r) hpos.ne' hpos.ne' p).mp ht i j
-  have h0 := stokesQ1P0CartesianOutletDivergence_rightRows M R P hP hw hh hcorner p 0 0
-  have h1 := stokesQ1P0CartesianOutletDivergence_rightRows M R P hP hw hh hcorner p 1 0
-  change (Bᵀ *ᵥ p) (0, (Fin.last n, 0)) = _ at h0
-  change (Bᵀ *ᵥ p) (1, (Fin.last n, 0)) = _ at h1
-  rw [hp, Pi.zero_apply] at h0 h1
-  rw [ite_eq_left rfl] at h0
-  rw [ite_eq_right (by decide : (1 : Fin 2) ≠ 0)] at h1
-  have ha : (0 : Fin n).castSucc = (0 : Fin (n + 1)) := rfl
-  have hb : (0 : Fin n).succ = (1 : Fin (n + 1)) := Fin.ext rfl
-  rw [ha, hb, hkernel (Fin.last n) 0, hkernel (Fin.last n) 1] at h0 h1
-  have hc : c (Fin.last n, 1) = -c (Fin.last n, 0) := by
-    simp [c, q1p0CartesianCheckerboard, n, Fin.val_last, pow_succ]
-  rw [hc] at h0 h1
-  have hcoef : (h / 2 : ℝ) ≠ 0 := by positivity
-  have hz0 := (mul_eq_zero.mp h0.symm).resolve_left hcoef
-  have hz1 := (mul_eq_zero.mp h1.symm).resolve_left hcoef
-  have ha0 : α = 0 := by linarith only [hz0]
-  have hb0 : β = 0 := by
-    have hh' : β * c (Fin.last n, 0) = 0 := by linarith only [hz1]
-    exact (mul_eq_zero.mp hh').resolve_right (pow_ne_zero _ (by norm_num : (-1 : ℝ) ≠ 0))
-  funext ij
-  rw [hkernel ij.1 ij.2, ha0, hb0, zero_mul, add_zero, Pi.zero_apply]
+  exact stokesQ1P0CartesianOutletDivergence_transpose_injective_rectangular
+    hn hn M R P hP hpos hpos hw hh hcorner
 
 /-- The fully assembled pressure Schur factor is positive definite on
-all physical cell coordinates on a fitted square grid with a free right side. -/
+all physical cell coordinates on a fitted congruent rectangular grid with a free right side. -/
+theorem stokesQ1P0CartesianOutletSchur_posDef_rectangular
+    {D : Opens V} {n ny : ℕ} (hn : n ≠ 0) (hny : ny ≠ 0)
+    (M : PoissonRectangleQ1Mesh D (OutletRectCellIndex n ny)) (R : PoissonRectangleSideRefinement M)
+    (P : Fin (n + 2) → Fin (ny + 2) → V)
+    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (ny + 2) => P z.1 z.2))
+    {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    (hw : ∀ i, (M.cells i).width = hx) (hh : ∀ i, (M.cells i).height = hy)
+    (hcorner : ∀ i j k, (M.cells (i, j)).vertex k =
+      ![P i.castSucc j.castSucc, P i.succ j.castSucc, P i.succ j.succ, P i.castSucc j.succ] k) :
+    (stokesPressureSchur (stokesQ1P0CartesianOutletVelocity M P)
+      (stokesQ1P0CartesianOutletDivergence M P)).PosDef := by
+  have hA := stokesQ1P0CartesianOutletVelocity_posDef_rectangular M P hP hcorner
+  have hB := stokesQ1P0CartesianOutletDivergence_transpose_injective_rectangular
+    hn hny M R P hP hxpos hypos hw hh hcorner
+  simpa only [stokesPressureSchur, conjTranspose_eq_transpose_of_trivial, transpose_transpose]
+    using hA.inv.conjTranspose_mul_mul_same hB
+
+
+/-- The square specialization of pressure Schur positivity at the fitted right outlet. -/
 theorem stokesQ1P0CartesianOutletSchur_posDef
     {D : Opens V} {n : ℕ} (hn : n ≠ 0)
     (M : PoissonRectangleQ1Mesh D (OutletCellIndex n)) (R : PoissonRectangleSideRefinement M)
@@ -579,54 +666,50 @@ theorem stokesQ1P0CartesianOutletSchur_posDef
       ![P i.castSucc j.castSucc, P i.succ j.castSucc, P i.succ j.succ, P i.castSucc j.succ] k) :
     (stokesPressureSchur (stokesQ1P0CartesianOutletVelocity M P)
       (stokesQ1P0CartesianOutletDivergence M P)).PosDef := by
-  have hA := stokesQ1P0CartesianOutletVelocity_posDef M P hP
-    (fun i => (hw i).trans (hh i).symm) hcorner
-  have hB := stokesQ1P0CartesianOutletDivergence_transpose_injective hn M R P hP hpos
-    hw hh hcorner
-  simpa only [stokesPressureSchur, conjTranspose_eq_transpose_of_trivial, transpose_transpose]
-    using hA.inv.conjTranspose_mul_mul_same hB
+  exact stokesQ1P0CartesianOutletSchur_posDef_rectangular
+    hn hn M R P hP hpos hpos hw hh hcorner
 
 
 set_option maxHeartbeats 1600000 in
 -- Test the physical mixed work bound with the inverse-stiffness Schur velocity.
 /-- The mixed Schur quadratic of an outlet-supported checkerboard envelope
-is controlled by the sum of squared jumps of its cell amplitudes. -/
-theorem stokesQ1P0CartesianOutletEnvelope_schur_le
-    {D : Opens V} {n : ℕ}
-    (M : PoissonRectangleQ1Mesh D (OutletCellIndex n)) (R : PoissonRectangleSideRefinement M)
-    (P : Fin (n + 2) → Fin (n + 2) → V)
-    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (n + 2) => P z.1 z.2))
-    (hw : ∀ i, (M.cells i).width = 1 / ((n : ℝ) + 1))
-    (hh : ∀ i, (M.cells i).height = 1 / ((n : ℝ) + 1))
+is controlled by the squared column jumps times the area of a grid column. -/
+theorem stokesQ1P0CartesianOutletEnvelope_schur_le_rectangular
+    {D : Opens V} {n ny : ℕ}
+    (M : PoissonRectangleQ1Mesh D (OutletRectCellIndex n ny)) (R : PoissonRectangleSideRefinement M)
+    (P : Fin (n + 2) → Fin (ny + 2) → V)
+    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (ny + 2) => P z.1 z.2))
+    {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
+    (hw : ∀ i, (M.cells i).width = hx) (hh : ∀ i, (M.cells i).height = hy)
     (hcorner : ∀ i j k, (M.cells (i, j)).vertex k =
       ![P i.castSucc j.castSucc, P i.succ j.castSucc, P i.succ j.succ, P i.castSucc j.succ] k)
     (f : Fin (n + 1) → ℝ) (hf : f (Fin.last n) = 0) :
-    let h : ℝ := 1 / ((n : ℝ) + 1)
-    let p := q1p0SquareEnvelopePressure f
+    let p := q1p0CartesianColumnEnvelopePressure (ny := ny) f
     let S := stokesPressureSchur (stokesQ1P0CartesianOutletVelocity M P)
       (stokesQ1P0CartesianOutletDivergence M P)
-    p ⬝ᵥ (S *ᵥ p) ≤ ((3 / 2 : ℝ) * h) * ∑ i : Fin n, (f i.castSucc - f i.succ) ^ 2 := by
-  let h : ℝ := 1 / ((n : ℝ) + 1)
+    p ⬝ᵥ (S *ᵥ p) ≤ ((3 / 2 : ℝ) * (hx * hy * ((ny : ℝ) + 1))) *
+      ∑ i : Fin n, (f i.castSucc - f i.succ) ^ 2 := by
   let A := stokesQ1P0CartesianOutletVelocity M P
   let B := stokesQ1P0CartesianOutletDivergence M P
   let S := stokesPressureSchur A B
-  let p := q1p0SquareEnvelopePressure f
-  let C := ((3 / 2 : ℝ) * h) * ∑ i : Fin n, (f i.castSucc - f i.succ) ^ 2
+  let p := q1p0CartesianColumnEnvelopePressure (ny := ny) f
+  let C := ((3 / 2 : ℝ) * (hx * hy * ((ny : ℝ) + 1))) *
+    ∑ i : Fin n, (f i.castSucc - f i.succ) ^ 2
   have hC : 0 ≤ C := by
     dsimp [C]
     exact mul_nonneg (by positivity) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
-  have hA : A.PosDef := stokesQ1P0CartesianOutletVelocity_posDef M P hP
-    (fun i => (hw i).trans (hh i).symm) hcorner
-  have hB (x : OutletVelocityIndex n → ℝ) :
+  have hA : A.PosDef := stokesQ1P0CartesianOutletVelocity_posDef_rectangular M P hP hcorner
+  have hB (x : OutletRectVelocityIndex n ny → ℝ) :
       (p ⬝ᵥ (B *ᵥ x)) ^ 2 ≤ C * (x ⬝ᵥ (A *ᵥ x)) := by
     rw [stokesQ1P0CartesianOutletDivergence_work]
     change (stokesPressureForm D (stokesRectanglePZeroExpansion M p)
       (WithLp.toLp 2 fun a => M.q1Interp (outletData P x a))) ^ 2 ≤ _
-    have hw' := stokesQ1P0CartesianOutletEnvelope_work_sq_le M R P hP hw hh hcorner f hf
+    have hw' := stokesQ1P0CartesianOutletEnvelope_work_sq_le_rectangular M R P hP
+      hxpos hypos hw hh hcorner f hf
       (outletData P x)
       (fun a j => outletData_zero P hP x a (0, j) (Or.inl rfl))
       (fun a i => ⟨outletData_zero P hP x a (i, 0) (Or.inr (Or.inl rfl)),
-        outletData_zero P hP x a (i, Fin.last (n + 1)) (Or.inr (Or.inr rfl))⟩)
+        outletData_zero P hP x a (i, Fin.last (ny + 1)) (Or.inr (Or.inr rfl))⟩)
     refine hw'.trans (mul_le_mul_of_nonneg_left ?_ hC)
     rw [stokesQ1P0CartesianOutletVelocity_quadratic, Fin.sum_univ_two]
     exact le_add_of_nonneg_left (sq_nonneg _)
@@ -647,6 +730,31 @@ theorem stokesQ1P0CartesianOutletEnvelope_schur_le
   change (g ⬝ᵥ x) ^ 2 ≤ C * (g ⬝ᵥ x) at hb
   apply (mul_le_mul_iff_right₀ hpos).mp
   simpa only [pow_two, mul_comm (g ⬝ᵥ x) C] using hb
+
+/-- The physical Schur energy uses the common mesh width on the unit square. -/
+theorem stokesQ1P0CartesianOutletEnvelope_schur_le
+    {D : Opens V} {n : ℕ}
+    (M : PoissonRectangleQ1Mesh D (OutletCellIndex n)) (R : PoissonRectangleSideRefinement M)
+    (P : Fin (n + 2) → Fin (n + 2) → V)
+    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (n + 2) => P z.1 z.2))
+    (hw : ∀ i, (M.cells i).width = 1 / ((n : ℝ) + 1))
+    (hh : ∀ i, (M.cells i).height = 1 / ((n : ℝ) + 1))
+    (hcorner : ∀ i j k, (M.cells (i, j)).vertex k =
+      ![P i.castSucc j.castSucc, P i.succ j.castSucc, P i.succ j.succ, P i.castSucc j.succ] k)
+    (f : Fin (n + 1) → ℝ) (hf : f (Fin.last n) = 0) :
+    let h : ℝ := 1 / ((n : ℝ) + 1)
+    let p := q1p0SquareEnvelopePressure f
+    let S := stokesPressureSchur (stokesQ1P0CartesianOutletVelocity M P)
+      (stokesQ1P0CartesianOutletDivergence M P)
+    p ⬝ᵥ (S *ᵥ p) ≤ ((3 / 2 : ℝ) * h) * ∑ i : Fin n, (f i.castSucc - f i.succ) ^ 2 := by
+  let h : ℝ := 1 / ((n : ℝ) + 1)
+  have hpos : 0 < h := by positivity
+  have hwidth : h * ((n : ℝ) + 1) = 1 := div_mul_cancel₀ 1 (by positivity)
+  have hcoef : h * h * ((n : ℝ) + 1) = h := by rw [mul_assoc, hwidth, mul_one]
+  have hrect := stokesQ1P0CartesianOutletEnvelope_schur_le_rectangular
+    M R P hP hpos hpos hw hh hcorner f hf
+  rw [hcoef] at hrect
+  exact hrect
 
 set_option maxHeartbeats 2500000 in
 -- Map the mean-zero envelope space into the full-rank physical mixed pencil.
@@ -697,7 +805,8 @@ theorem q1p0SquareOutlet_envelope_minmax
     rw [hv.2, dotProduct_smul, smul_eq_mul] at ha
     exact pos_of_mul_pos_left ha hb.le
   · refine ⟨U, ?_, ?_⟩
-    · rw [hdim]
+    · change Module.finrank ℝ U = Fintype.card (OutletCellIndex n) - i.val
+      rw [hdim]
       dsimp [i]
       omega
     intro p hp hp₀
