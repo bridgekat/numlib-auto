@@ -652,6 +652,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLSCSpectrum
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityNodalVelocity
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityNodalLSC
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityBoundaryLSC
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityInexactGMRES
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityExtrapolatedWind
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavitySteadyEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLateralSteady
@@ -952,6 +953,7 @@ GMRES bound for exact invertible block preconditioning.
 | §11.3 Iterative solvers | `Chapter11.Section03`, `Chapter11.CavityDiscreteStability`, `Chapter11.CavityPCDSpectrum`, `Chapter11.CavityLSCSpectrum` | Fitted cavity step and exact-block PCD and LSC spectra |
 | §11.3 Nodal LSC | `Chapter11.CavityNodalVelocity`, `Chapter11.CavityNodalLSC` | Physical mass comparisons and mesh-scaled exact-block spectrum |
 | §§9.2.4 and 11.3 | `Chapter09.BoundaryAdjustedLSC`, `Chapter11.CavityBoundaryLSC` | Physical wall weights, invertible factors and the two-square limit |
+| §§9.4 and 11.3 | `Chapter11.CavityInexactGMRES` | Fixed-mesh LSC minimum-residual contraction with inexact linear block solves |
 
 ## Conventions
 
