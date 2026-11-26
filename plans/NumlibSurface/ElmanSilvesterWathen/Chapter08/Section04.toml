@@ -37,13 +37,17 @@ The Blasius similarity model of Example 8.1.4 has squared transverse third-deriv
 energy proportional to ν⁻⁵ᐟ² on a strip scaled by √ν. Its streamwise derivatives are
 viscosity-independent at corresponding scaled heights. The transverse squared gradient
 error of any fixed-degree polynomial on an element spanning a fixed similarity band
-diverges as viscosity decreases whenever the profile derivative has positive distance
-from derivatives of those polynomials. Establish an asymptotic estimate for the
-physical finite-channel Navier–Stokes solution and its implication for layer elements. For Example 8.1.2 establish the corner obstruction to H² and the resulting
+diverges as viscosity decreases. The no-slip value and the free-stream limit
+supply a wall-adjacent similarity band with that obstruction for every fixed degree.
+The same squared-error lower bound transfers to physical velocity gradients
+converging in L² after similarity rescaling. Prove this limiting behavior for
+the physical finite-channel Navier–Stokes solution. For Example 8.1.2 establish the corner obstruction to H² and the resulting
 loss of the uniform-grid energy convergence rate.
 '''
 deps = ["theorem_8_5_fixed_reynolds_rectangular_q2q1", "theorem_8_5_fixed_reynolds_rectangular_q2_pminusone",
-        "blasiusSimilarity_transverse_polynomial_error_tendsto_atTop"]
+        "blasiusSimilarity_transverse_polynomial_error_tendsto_atTop",
+        "exists_blasiusSimilarity_polynomialError_tendsto_atTop",
+        "blasius_transverse_error_tendsto_atTop_of_rescaledL2"]
 
 [[node]]
 id = "navierStokesStokesForm"

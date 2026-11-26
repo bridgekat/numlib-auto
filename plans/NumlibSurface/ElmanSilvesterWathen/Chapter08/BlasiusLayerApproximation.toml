@@ -11,3 +11,11 @@ source = 'elman2014finite, Remark 8.7, physical transverse gradient error across
 [[node]]
 id = 'blasiusSimilarity_transverse_polynomial_error_tendsto_atTop'
 source = 'elman2014finite, Remark 8.7, viscosity limit of the fixed-degree transverse gradient error'
+
+[[node]]
+id = 'blasius_transverse_error_eventually_lower_of_rescaledL2'
+source = 'elman2014finite, Remark 8.7, transfer from normalized L² gradient convergence to the physical lower bound'
+
+[[node]]
+id = 'blasius_transverse_error_tendsto_atTop_of_rescaledL2'
+source = 'elman2014finite, Remark 8.7, divergent physical approximation error under a similarity limit'
