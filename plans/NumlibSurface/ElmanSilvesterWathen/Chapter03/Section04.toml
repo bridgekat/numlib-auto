@@ -109,13 +109,6 @@ deps = ["definition_3_5", "lemma_3_12", "stabilizedStokesMixedForm", "piecewiseC
         "theorem_3_11_rectangularOutletSubintervalQ1PZero"]
 
 [[node]]
-id = 'lemma_3_15'
-kind = 'theorem'
-desc = 'On the uniform square grid, with continuous H¹ discrete pressures in the chosen gauge and velocity space admitting the boundary-preserving stable quasi-interpolant with first-order L² approximation used in the proof, sup_{v_h≠0} b(v_h,q_h)/‖∇v_h‖≥c₁‖q_h‖−c₂ h‖∇q_h‖. Require continuous inf-sup and the Q₁ velocity approximation property. The enclosed pressure-gradient supremum is proved by lemma_3_15_enclosed. The locally weighted bound uses the individual cell sizes of fitted rectangular meshes. For each fixed axis-aligned rectangle with a fixed fitted outlet subinterval, the mixed estimate follows by testing the mean-free pressure with enclosed velocities and the pressure constant with a uniform positive-flux lift. General mixed geometries remain open.'
-source = 'elman2014finite, Lemma 3.15, (3.137)'
-deps = ["continuousStokesInfSup"]
-
-[[node]]
 id = 'theorem_3_14'
 kind = 'theorem'
 desc = 'For H²-regular Stokes and shape-regular rectangular Q₁–Q₁ with c=(p_h−Π₀p_h,q_h−Π₀q_h), obtain ‖∇(u−u_h)‖+‖p−p_h‖≤C₁ h(‖D²u‖+‖∇p‖). The enclosed locally weighted estimate holds on graded aspect-bounded whole-side fitted rectangles with the pressure vertex chains and the stated nodal approximation hypotheses. Graded aspect-bounded meshes of any fixed axis-aligned rectangle with a fitted fixed outlet subinterval, including a whole open side, have full-pressure stabilized B-stability and the first-order velocity and pressure rate under weak H² and H¹ regularity, respectively, on sufficiently fine meshes. The discrete essential velocity trace is the nodal interpolant of the prescribed data and agrees with it for sidewise affine data. Extend the rate to broader admissible mixed-boundary domains.'
