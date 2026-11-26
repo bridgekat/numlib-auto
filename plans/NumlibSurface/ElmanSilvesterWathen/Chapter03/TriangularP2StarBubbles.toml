@@ -1,0 +1,72 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+# Next stability step for §3.3.3 and Figure 3.18, printed p. 152.
+# Choose the bubble amplitude proportional to minus the physical pressure
+# gradient times the squared cell diameter. Bound the affine fluctuation by the
+# cell diameter times its gradient and use a common angle bound to control the
+# bubble energy. Sum using cellwise derivative support. Combine this local test
+# with stokesTriangle_coarseDivergenceTest_lipschitz for the cell means, bounding
+# the coarse test's pairing with the affine fluctuations.
+
+[[node]]
+id = 'stokesTriangleReferenceBubble'
+source = 'elman2014finite, §3.3.3, Figure 3.18, normalized reference interior bubble'
+
+[[node]]
+id = 'stokesTriangleLocalBubble'
+source = 'elman2014finite, §3.3.3, Figure 3.18, mapped interior shape'
+
+[[node]]
+id = 'stokesTriangleLocalBubble_polynomial'
+source = 'elman2014finite, §3.3.3, Figure 3.18, cubic enrichment'
+
+[[node]]
+id = 'stokesTriangleBubble'
+source = 'elman2014finite, §3.3.3, Figure 3.18, zero extended interior shape'
+
+[[node]]
+id = 'stokesTriangleBubble_at_centroid'
+source = 'elman2014finite, §3.3.3, Figure 3.18, interior nodal value'
+
+[[node]]
+id = 'stokesTriangleBubbleVelocity'
+source = 'elman2014finite, §3.3.3, Figure 3.18, conforming homogeneous bubble velocity'
+
+[[node]]
+id = 'stokesTriangleBubbleVelocity_fullTrace'
+source = 'elman2014finite, §3.3.3, homogeneous boundary trace'
+
+[[node]]
+id = 'stokesTriangleBubbleVelocity_cellPolynomial'
+source = 'elman2014finite, §3.3.3, Figure 3.18, physical velocity shape restrictions'
+
+[[node]]
+id = 'stokesTriangleBubbleVelocity_weakDeriv_ae_eq'
+source = 'elman2014finite, §3.3.3, cellwise weak derivatives'
+
+[[node]]
+id = 'stokesTriangleBubbleVelocity_integral_divergence'
+source = 'elman2014finite, §3.3.3, cell constant pressure pairing'
+
+[[node]]
+id = 'stokesTriangleReferenceBubble_integral'
+source = 'elman2014finite, §3.3.3, normalized reference bubble mass'
+
+[[node]]
+id = 'stokesTriangleLocalBubble_integral'
+source = 'elman2014finite, §3.3.3, physical bubble mass'
+
+[[node]]
+id = 'stokesTriangleAffineCellPressure'
+source = 'elman2014finite, §3.3.3, Figure 3.18, discontinuous affine pressure'
+
+[[node]]
+id = 'stokesPressureForm_triangleAffinePressure_bubble'
+source = 'elman2014finite, §3.3.3, Figure 3.18, same-cell affine pressure pairing'
+
+[[node]]
+id = 'stokesPressureForm_triangleAffinePressure_bubble_of_ne'
+source = 'elman2014finite, §3.3.3, Figure 3.18, cross-cell affine pressure pairing'
+
+[[node]]
+id = 'stokesTriangleAffineCellPressure_bubble_kernel'
+source = 'elman2014finite, §3.3.3, one-element affine pressure kernel'
