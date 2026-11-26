@@ -115,7 +115,7 @@ source = 'elman2014finite, §9.2.2, (9.17), (9.34), outward normal convention'
 [[node]]
 id = 'pcdMixedMeshOperatorAndConvergence'
 kind = 'theorem'
-source = 'elman2014finite, §§9.2.2, 9.3.4–9.3.5'
+source = 'elman2014finite, §§9.2.2, 9.3.3–9.3.5'
 desc = '''
 The actual free Q₁ auxiliary pressure basis on a fixed rectangular outlet
 is obtained by setting the outlet nodal coordinates to zero. The physical
@@ -137,8 +137,10 @@ free auxiliary diffusion solve with exact outlet diagonal, and full
 mass solve have a joint mesh-uniform error budget and a geometric
 outer GMRES rate on the physical saddle residual. Damped Jacobi with the
 full consistent mass diagonal certifies the mass error by a power of 4/5
-in the same viscous pressure weight. The
-completed physical preconditioner has a mesh-uniform spectral modulus
+in the same viscous pressure weight. Free diffusion uses fixed Richardson
+steps with diagonal mass scaling and row-sum damping. Its stopping count
+depends on the mesh through the scaled stiffness, and the outlet diagonal
+is still applied exactly. The completed physical preconditioner has a mesh-uniform spectral modulus
 annulus for bounded conservative winds satisfying the two complementary
 normal signs on the same fitted rectangular outlet. Extend the weighted
 GMRES estimate to larger winds and the geometric results to other mixed
@@ -151,4 +153,5 @@ deps = ['pcdPressureBoundaryConditions', 'pcdMixedOseenMatrix_bilinear',
         'fittedMixedPCDRichardsonError_iterate_le',
         'fittedMixedPCDStokesOuter_gmres', 'fittedMixedPCDOseenOuter_gmres',
         'fittedMixedPCD_solenoidal_spectrum_annulus', 'fittedMixedPCD_inexact_outerGMRES',
-        'fittedMixedPCD_inexact_outerGMRES_massJacobi_of_inputs']
+        'fittedMixedPCD_inexact_outerGMRES_massJacobi_of_inputs',
+        'fittedMixedPCD_inexact_outerGMRES_stationaryPressure']

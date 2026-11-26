@@ -1,0 +1,37 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "pcdDiffusionRichardsonInverse"
+source = "elman2014finite, (9.17)–(9.18) and §9.3.3, stationary auxiliary diffusion application"
+
+[[node]]
+id = "pcdDiffusionRichardsonInverse_mulVec_succ"
+source = "elman2014finite, §9.3.3, applying one fixed diffusion update"
+
+[[node]]
+id = "pcdDiffusionRichardsonUpper"
+source = "elman2014finite, §9.3.3, assembled damping bound for the pressure diffusion iteration"
+
+[[node]]
+id = "pcdDiffusionRichardsonUpper_eq"
+source = "elman2014finite, §9.3.3, explicit scaled-stiffness row-sum evaluation of the damping bound"
+
+[[node]]
+id = "fittedMixedPCD_diffusion_mass_lower"
+source = "elman2014finite, (9.17) and (9.36), outlet Poincaré lower bound for the physical free diffusion"
+
+[[node]]
+id = "fittedMixedPCD_diffusionRichardson_defect_le"
+source = "elman2014finite, (9.18) and §9.3.3, fixed diffusion solve defect in consistent mass coordinates"
+
+[[node]]
+id = "fittedMixedPCD_diffusionRichardson_steps"
+source = "elman2014finite, §9.3.3, a certified fixed diffusion iteration count"
+
+[[node]]
+id = "fittedMixedPCD_inexact_outerGMRES_stationaryPressure_of_inputs"
+source = "elman2014finite, (9.18) and §9.3.3, outer GMRES with stationary fitted diffusion and mass applications"
+
+[[node]]
+id = "fittedMixedPCD_inexact_outerGMRES_stationaryPressure"
+source = "elman2014finite, (9.18) and §9.3.3, stationary pressure applications on a fixed fitted outlet family"
