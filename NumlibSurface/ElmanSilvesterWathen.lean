@@ -377,6 +377,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianRectangularOu
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepCartesian
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepTentSpectrum
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepSchurLower
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCornerApproximationLower
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementInterfaceNodes
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementFluxTransfer
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementCellContainment
@@ -1094,6 +1095,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.3.3 and (3.84) | `Chapter03.TriangularRedLiftEnergy` | Uniform inf–sup bound with physical triangular pressure jumps |
 | Definitions 1.15 and 1.31, §3.3.3 | `Chapter03.TriangularRedConstruction` | Conforming midpoint refinement and explicit pressure obstructions as the mesh size tends to zero |
 | §3.4 Mixed approximation error | `Chapter03.Section04`, `Chapter03.EnclosedTaylorHoodRate` | Mixed forms, quasi-optimality and the enclosed rectangular Taylor–Hood rate |
+| Remark 3.10 | `Chapter03.StokesCornerApproximationLower` | Conditional velocity energy lower bound from a nonzero homogeneous mode on the fitted step corner cell |
 | Lemma 3.7 | `Chapter03.CompactMacroelement`, `Chapter03.RectangularQ2Q1LocalInfSup` | Compact normalized families and quantitative tests on whole-side rectangular pairs |
 | §3.4 Triangular Taylor–Hood approximation | `Chapter03.TriangularTaylorHoodRate` | Second-order enclosed velocity and pressure error for weak Sobolev solutions |
 | Theorem 3.14 | `Chapter03.LocallyWeightedProjectionRate` | Enclosed projection-stabilized error on graded whole-side fitted rectangular meshes |

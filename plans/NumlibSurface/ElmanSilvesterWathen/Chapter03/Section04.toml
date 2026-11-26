@@ -154,9 +154,17 @@ deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11",
 [[node]]
 id = 'remark_3_10'
 kind = 'theorem'
-desc = 'The h² estimate uses H³ velocity and H² pressure. For the reentrant expansion flow, the source reports slower than first-order convergence on uniform grids regardless of polynomial degree. Formalize the latter claim through a nonzero leading corner singular term and a corresponding approximation lower bound. Failure of H² regularity alone cannot give that lower bound.'
+desc = '''
+The second-order upper estimate uses H³ velocity and H² pressure. A nonzero
+homogeneous velocity term of degree 0 < α < 1 forces an energy error at least
+c h^α on the actual fitted corner square for every fixed polynomial degree,
+provided the normalized remainder tends to zero in the reference energy
+seminorm. This excludes O(h) under the expansion hypotheses. For the
+prescribed expansion flow of Example 3.1.2, establish the expansion and show
+that its leading coefficient is nonzero. Failure of H² alone is insufficient.
+'''
 source = 'elman2014finite, Remark 3.10'
-deps = ["theorem_3_6", "example_3_1_2"]
+deps = ["theorem_3_6", "example_3_1_2", "remark_3_10_step_approximation_lower"]
 
 [[node]]
 id = 'StokesElementPartition'
