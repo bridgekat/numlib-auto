@@ -113,16 +113,20 @@ id = 'unsteadyOseenPreconditionerGeometry'
 kind = 'theorem'
 source = 'elman2014finite, §10.3, after (10.41) and Figure 10.11'
 desc = '''
-Extend the reduced Poiseuille PCD pressure action to the full divergence index
-for the choice of Laplacian used after (10.41). The fitted rectangular Q2–Q1
-Poiseuille spaces give the full divergence rank, shape-independent velocity
-mass bounds, and the small-step Schur limit for any fixed wind. Develop
-quantitative wind and step bounds and address other element and boundary geometries.
+The fitted rectangular Q2–Q1 Poiseuille spaces give the full divergence rank,
+shape-independent velocity mass bounds, and the small-step exact Schur limit
+for any fixed wind. The full pressure PCD factor uses the diagonal velocity
+mass divergence Laplacian, and its pressure reaction principal submatrix
+recovers the reduced essential outlet realization in the absence of the
+added stabilization. The book's strong outlet constraint for the pressure
+Oseen block is covered on the reduced pressure space. Specify its extension
+to a full-index action with the divergence Laplacian, develop quantitative
+wind and step bounds, and address other element and boundary geometries.
 Figure 10.11 and the IFISS iteration counts are numerical results.
 '''
 deps = ["unsteady_oseen_nonsingular", "unsteadyOseenPressurePreconditioner",
         "unsteady_ap_posDef", "unsteadyPressureGram_massComparison", "small_step_lsc_schur",
-        "poiseuillePCD_small_step", "poiseuilleOutlet_unsteadyOseen_smallStep_schur"]
+        "poiseuillePCD_small_step", "poiseuilleOutlet_unsteadyOseen_smallStep_schur", "poiseuilleFullPCD_smallStep_schur"]
 
 
 [[node]]

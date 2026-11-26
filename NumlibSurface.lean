@@ -738,6 +738,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.PoiseuilleMixedPCD
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.RectangularQ2VelocityMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.FittedUnsteadyOseen
+import NumlibSurface.ElmanSilvesterWathen.Chapter10.PoiseuilleFullPCD
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.TraceAveraging
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.RectangularTraceValues
