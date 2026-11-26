@@ -72,6 +72,15 @@ private theorem rectangle_mem_side_of_normal_eq (T : PoissonRectangle) (a : Fin 
     rw [show t * (Q k - P k) = x k - P k from div_mul_cancel₀ _ (sub_ne_zero.mpr hpq.ne')]
     ring
 
+/-- A point in the closed cell with the outward extreme coordinate of a
+side belongs to that closed side. -/
+theorem poissonRectangle_mem_side_of_normal_eq (T : PoissonRectangle) (a : Fin 4)
+    {x : V} (hx : x ∈ closure (T.cell : Set V))
+    (hxn : x (normalCoord a) = if 0 < poissonRectangleSideNormalSign a
+      then T.coordUpper (normalCoord a) else T.coordLower (normalCoord a)) :
+    x ∈ T.edge a :=
+  rectangle_mem_side_of_normal_eq T a hx hxn
+
 /-- The boundary of a physical rectangle is covered by its four closed sides. -/
 theorem poissonRectangle_frontier_subset_edges (T : PoissonRectangle) :
     frontier (T.cell : Set V) ⊆ ⋃ a, T.edge a := by

@@ -1,0 +1,24 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'squareQ1Outlet_essential_cover'
+source = 'elman2014finite, (3.104), coverage by whole essential cell sides'
+
+[[node]]
+id = 'squareQ1Outlet_nodalTrace_congr'
+source = 'elman2014finite, (3.104), dependence only on prescribed essential values'
+
+[[node]]
+id = 'squareQ1Outlet_nodalTrace_eq_of_affine'
+source = 'elman2014finite, (3.104), exact essential trace for edgewise affine data'
+[[node]]
+id = 'squareOutlet_cellBounds'
+source = 'elman2014finite, geometry of the fitted square'
+
+[[node]]
+id = 'squareQ1Outlet_eqOn_essential_of_ae_eq'
+source = 'elman2014finite, (3.104), continuous representatives of the prescribed arclength trace'
+
+[[node]]
+id = 'squareQ1Outlet_nodalTrace_congr_of_ae_eq'
+source = 'elman2014finite, (3.104), nodal boundary data determined by the continuous arclength class'

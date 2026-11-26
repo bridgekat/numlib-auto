@@ -26,3 +26,7 @@ source = 'elman2014finite, Theorem 1.19, physical Q₁ convergence with interpol
 
 [[node]]
 id = 'poissonRectangle_frontier_subset_edges'
+
+[[node]]
+id = 'poissonRectangle_mem_side_of_normal_eq'
+source = 'elman2014finite, fitted rectangular side geometry for the prescribed trace'

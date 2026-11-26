@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'existsUnique_stokesRectangleProjection_lifted_error'
+source = 'elman2014finite, (3.135)–(3.136), affine velocity lift and pressure consistency estimate'

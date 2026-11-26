@@ -7,3 +7,7 @@ source = "elman2014finite, Theorem 3.11, fitted velocity interpolation"
 [[node]]
 id = "exists_stokesRectangleQ1VelocityInterpolant_error_le"
 source = "elman2014finite, Theorem 3.11, first-order velocity approximation"
+
+[[node]]
+id = 'exists_stokesRectangleQ1VelocityInterpolant_error_le_of_meshSize_le'
+source = 'elman2014finite, Theorems 3.11 and 3.14, full norm with a domain-dependent upper bound'

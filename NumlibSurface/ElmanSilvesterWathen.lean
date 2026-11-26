@@ -363,6 +363,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1ProjectionPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1ProjectionOutlet
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletGradedMesh
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletLift
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletRate
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletTrace
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletConvergence
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedKernelCoercivity
@@ -725,7 +728,8 @@ positive pressure Schur pencil.
 On any axis-aligned rectangle, the full-pressure inf–sup bound and Taylor–Hood rate
 also hold for a whole-side outlet or a fixed fitted outlet subinterval.
 The pressure-projection stabilized equal-order pair has full-pressure B-stability
-on fitted square outlet grids that resolve the midpoint of the outlet.
+and a first-order velocity and pressure estimate on fitted square outlet grids
+that resolve the midpoint of the outlet.
 The solved mixed rectangular estimator has unaugmented reliability for zero body force
 and sidewise constant natural traction. Whole-side rectangular local efficiency
 allows $L^2$ body force and natural traction with patch volume oscillation.

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularClement
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionPressureApproximation
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularMixedTaylorHood
 
 /-!
 # Approximation of physical H¹ pressures by all-free rectangular averaging
@@ -28,21 +29,21 @@ local notation "H[" Ω "]" => SobolevEuclidean 2 1 2 Ω
 set_option maxHeartbeats 4500000 in
 -- The cellwise interpolation errors and the pressure projection use different carriers.
 /-- For side-connected all-free patches, the local weak Clément estimate
-gives first-order physical pressure approximation in the volume-mean-zero
-Q₁ space of Theorem 3.14. The construction works directly on H¹ pressures. -/
-theorem exists_stokesRectangleQ1MeanZero_error_le_of_sideChains (ρ : ℝ) (hρ : 0 ≤ ρ) :
-    ∃ C > 0, ∀ {Ω : Opens V} [IsFiniteMeasure (volume.restrict (Ω : Set V))]
+gives first-order physical pressure approximation in the full conforming
+Q₁ space of Theorem 3.14, including the ungauged outlet pressure. -/
+theorem exists_stokesRectangleQ1Pressure_error_le_of_sideChains (ρ : ℝ) (hρ : 0 ≤ ρ) :
+    ∃ C > 0, ∀ {Ω : Opens V}
       {I : Type*} [Fintype I] [Nonempty I]
       (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M)
       (_hI : M.triangulation.InteriorEdgesSubset),
       PoissonRectangleAveragingVertexConnectivity M R →
       (∀ i, (M.cells i).aspect ≤ ρ) →
-      ∀ p : H[Ω], weakDeriv p 0 ∈ stokesMeanZeroPressure Ω →
-        ∃ y : stokesRectangleQ1MeanZero M,
+      ∀ p : H[Ω],
+        ∃ y : stokesRectangleQ1PressureSpace M,
           ‖weakDeriv p 0 - (y : StokesPressure Ω)‖ ≤ C * M.meshSize * gradNorm p := by
   obtain ⟨A, _, hA, _, hCl⟩ := lemma_1_26_rectangular_of_sideChains ρ hρ
   refine ⟨4 * A, by positivity, ?_⟩
-  intro Ω _ I _ _ M R hI hpatch ha p hp
+  intro Ω I _ _ M R hI hpatch ha p
   let v := poissonRectangleAveragingInterpolant M ∅ (fn p)
   let K (i : I) := Real.sqrt (∑ j ∈ poissonRectangleVertexPatch M i,
     gradNorm (poissonRectangleRestrictH1 M j p) ^ 2)
@@ -83,6 +84,30 @@ theorem exists_stokesRectangleQ1MeanZero_error_le_of_sideChains (ρ : ℝ) (hρ 
         exact poissonRectangle_vertexPatch_energy_sum_le M _ (fun _ => sq_nonneg _)
       _ = _ := by ring
   let L := fnL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 Ω volume
+  refine ⟨⟨L v, ⟨v, M.q1Interp_mem _, rfl⟩⟩, ?_⟩
+  have he : ‖L (p - v)‖ ≤ 4 * A * M.meshSize * gradNorm p := herror
+  rwa [map_sub] at he
+
+set_option maxHeartbeats 4500000 in
+-- The cellwise interpolation errors and the pressure projection use different carriers.
+/-- For side-connected all-free patches, the local weak Clément estimate
+gives first-order physical pressure approximation in the volume-mean-zero
+Q₁ space of Theorem 3.14. The construction works directly on H¹ pressures. -/
+theorem exists_stokesRectangleQ1MeanZero_error_le_of_sideChains (ρ : ℝ) (hρ : 0 ≤ ρ) :
+    ∃ C > 0, ∀ {Ω : Opens V} [IsFiniteMeasure (volume.restrict (Ω : Set V))]
+      {I : Type*} [Fintype I] [Nonempty I]
+      (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M)
+      (_hI : M.triangulation.InteriorEdgesSubset),
+      PoissonRectangleAveragingVertexConnectivity M R →
+      (∀ i, (M.cells i).aspect ≤ ρ) →
+      ∀ p : H[Ω], weakDeriv p 0 ∈ stokesMeanZeroPressure Ω →
+        ∃ y : stokesRectangleQ1MeanZero M,
+          ‖weakDeriv p 0 - (y : StokesPressure Ω)‖ ≤ C * M.meshSize * gradNorm p := by
+  obtain ⟨C, hC, happ⟩ := exists_stokesRectangleQ1Pressure_error_le_of_sideChains ρ hρ
+  refine ⟨C, hC, ?_⟩
+  intro Ω _ I _ _ M R hI hpatch ha p hp
+  obtain ⟨v, hv⟩ := happ M R hI hpatch ha p
+  let L := fnL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 Ω volume
   let S := M.q1Space.map L.toLinearMap
   let : Fintype M.Vertex := M.vertexFintype
   let : FiniteDimensional ℝ M.q1Space := M.q1NodalInterpolation.finiteDimensional
@@ -97,13 +122,10 @@ theorem exists_stokesRectangleQ1MeanZero_error_le_of_sideChains (ρ : ℝ) (hρ 
     exact horth
   let y : stokesRectangleQ1MeanZero M := ⟨G q, S.starProjection_apply_mem q, hgage⟩
   refine ⟨y, ?_⟩
-  have hv : L v ∈ S := ⟨v, M.q1Interp_mem _, rfl⟩
-  have hmin : ‖q - G q‖ ≤ ‖q - L v‖ := by
+  have hmin : ‖q - G q‖ ≤ ‖q - (v : StokesPressure Ω)‖ := by
     rw [S.starProjection_minimal]
-    exact ciInf_le ⟨0, fun _ ⟨t, ht⟩ => ht ▸ norm_nonneg _⟩ (⟨L v, hv⟩ : S)
-  have he : ‖L (p - v)‖ ≤ 4 * A * M.meshSize * gradNorm p := herror
-  rw [map_sub] at he
-  exact hmin.trans he
+    exact ciInf_le ⟨0, fun _ ⟨t, ht⟩ => ht ▸ norm_nonneg _⟩ (⟨v, v.property⟩ : S)
+  exact hmin.trans hv
 
 end
 end ElmanSilvesterWathen.Chapter03

@@ -30,19 +30,20 @@ def stokesRectangleQ1VelocityInterpolant {Ω : Opens V} {I : Type*}
 
 /-- The fitted rectangular $Q_1$ Stokes velocity interpolant is first-order
 in the full velocity norm for componentwise $H^2$ velocities. On meshes
-with $h\le1$, the separate second-order volume error obeys the same bound. -/
-theorem exists_stokesRectangleQ1VelocityInterpolant_error_le :
+with a fixed upper bound on $h$, the second-order volume error has the same rate. -/
+theorem exists_stokesRectangleQ1VelocityInterpolant_error_le_of_meshSize_le
+    {L : ℝ} (hL : 0 ≤ L) :
     ∃ C > 0, ∀ {Ω : Opens V} {I : Type*} [Fintype I] [Nonempty I]
       (M : PoissonRectangleQ1Mesh Ω I) (u : Fin 2 → SobolevEuclidean 2 2 2 Ω)
       (v : Fin 2 → V → ℝ),
       (∀ k, fn (u k) =ᵐ[volume.restrict (Ω : Set V)] v k) →
       (∀ k, ContinuousOn (v k) (closure (Ω : Set V))) →
-      ∀ β : ℝ, 1 ≤ β → M.meshSize ≤ 1 → (∀ i, (M.cells i).aspect ≤ β) →
+      ∀ β : ℝ, 1 ≤ β → M.meshSize ≤ L → (∀ i, (M.cells i).aspect ≤ β) →
       ‖stokesVelocityOfH2 Ω u - stokesRectangleQ1VelocityInterpolant M v‖ ≤
         C * β * M.meshSize * Real.sqrt (∑ k : Fin 2, poissonHessianSq (u k)) := by
   obtain ⟨A, hA, hgrad⟩ := poissonQ1Interpolation_gradNorm_le
   obtain ⟨B, hB, hvol⟩ := poissonQ1Interpolation_L2_le
-  let C := A + B + 1
+  let C := A + B * L + 1
   have hC : 0 < C := by dsimp only [C]; positivity
   refine ⟨C, hC, ?_⟩
   intro Ω I _ _ M u v hur hcont β hβ hmesh haspect
@@ -71,18 +72,21 @@ theorem exists_stokesRectangleQ1VelocityInterpolant_error_le :
     have hmg : ‖e k‖ ≤ m + g := by
       apply (sq_le_sq₀ (norm_nonneg _) (add_nonneg (norm_nonneg _) (gradNorm_nonneg _))).mp
       rw [hsq]
-      nlinarith only [mul_nonneg (show 0 ≤ m from norm_nonneg _) (show 0 ≤ g from gradNorm_nonneg _)]
-    have hb : B * h ^ 2 * H ≤ B * β * h * H := by
-      have h₂ : h ^ 2 ≤ β * h := by
-        simpa only [pow_two] using mul_le_mul_of_nonneg_right (hmesh.trans hβ) hh
+      nlinarith only [mul_nonneg (show 0 ≤ m from norm_nonneg _)
+        (show 0 ≤ g from gradNorm_nonneg _)]
+    have hb : B * h ^ 2 * H ≤ B * L * β * h * H := by
+      have h₂ : h ^ 2 ≤ L * (β * h) := by
+        rw [pow_two]
+        exact mul_le_mul hmesh (le_mul_of_one_le_left hh hβ) hh hL
       simpa only [mul_assoc] using mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left h₂ hB) (Real.sqrt_nonneg _)
     refine (hmg.trans (add_le_add (hm.trans hb) hg)).trans ?_
     calc
-      _ = (A + B) * β * h * H := by ring
+      _ = (A + B * L) * β * h * H := by ring
       _ ≤ _ := by
         exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) β₀) hh) (Real.sqrt_nonneg _)
+          (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) β₀) hh)
+          (Real.sqrt_nonneg _)
   change ‖e‖ ≤ C * β * h * Real.sqrt _
   have hH (k : Fin 2) : 0 ≤ poissonHessianSq (u k) := Finset.sum_nonneg fun _ _ => sq_nonneg _
   apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
@@ -91,6 +95,20 @@ theorem exists_stokesRectangleQ1VelocityInterpolant_error_le :
   refine Finset.sum_le_sum fun k _ => ?_
   simpa only [mul_pow, Real.sq_sqrt (hH k)] using
     (sq_le_sq₀ (norm_nonneg _) (by positivity)).mpr (hcomp k)
+
+/-- The fitted rectangular $Q_1$ Stokes velocity interpolant is first-order
+in the full velocity norm for componentwise $H^2$ velocities. On meshes
+with $h\le1$, the separate second-order volume error obeys the same bound. -/
+theorem exists_stokesRectangleQ1VelocityInterpolant_error_le :
+    ∃ C > 0, ∀ {Ω : Opens V} {I : Type*} [Fintype I] [Nonempty I]
+      (M : PoissonRectangleQ1Mesh Ω I) (u : Fin 2 → SobolevEuclidean 2 2 2 Ω)
+      (v : Fin 2 → V → ℝ),
+      (∀ k, fn (u k) =ᵐ[volume.restrict (Ω : Set V)] v k) →
+      (∀ k, ContinuousOn (v k) (closure (Ω : Set V))) →
+      ∀ β : ℝ, 1 ≤ β → M.meshSize ≤ 1 → (∀ i, (M.cells i).aspect ≤ β) →
+      ‖stokesVelocityOfH2 Ω u - stokesRectangleQ1VelocityInterpolant M v‖ ≤
+        C * β * M.meshSize * Real.sqrt (∑ k : Fin 2, poissonHessianSq (u k)) := by
+  exact exists_stokesRectangleQ1VelocityInterpolant_error_le_of_meshSize_le zero_le_one
 
 end
 end ElmanSilvesterWathen.Chapter03
