@@ -56,6 +56,47 @@ def stokesRectangleCellTraceFamily (T : PoissonRectangle) :
   (rectangleCellTriangulation T).traceFamily
     ((rectangleCellTriangulation T).interiorEdgesSubset_of_regularOpen T.regularOpen_cell)
 
+set_option maxHeartbeats 1400000 in
+-- The physical side refinement identifies the four rectangle sides with exterior triangle edges.
+/-- The physical boundary measure of a rectangle is exactly the sum of the
+arclength measures of its four whole sides. -/
+theorem stokesRectangleCellBoundaryData_measure_eq_sum_sides (T : PoissonRectangle) :
+    (stokesRectangleCellBoundaryData T).σ =
+      ∑ a : Fin 4, edgeMeasure (T.vertex (PoissonRectangle.edgeStart a))
+        (T.vertex (PoissonRectangle.edgeEnd a)) := by
+  classical
+  let P := singletonRectanglePartition T
+  let hP := singletonRectanglePartition_faceToFace T
+  let M := P.diagonalMesh hP
+  let R := P.diagonalSideRefinement hP
+  let τ := M.triangulation
+  have hphysical (e : τ.elems × Fin 3) :
+      M.IsPhysicalIncidence e ↔ e ∈ τ.boundaryEdges := by
+    rw [Triangulation.mem_boundaryEdges]
+    constructor
+    · rintro (h | ⟨S, b, _, hne⟩)
+      · exact h
+      · exact (hne (Subsingleton.elim _ _)).elim
+    · exact Or.inl
+  let equiv : Unit × Fin 4 ≃ {e // e ∈ τ.boundaryEdges} :=
+    R.side.trans (Equiv.subtypeEquivRight hphysical)
+  let sideMeasure (e : τ.elems × Fin 3) :=
+    edgeMeasure (e.1.val e.2) (e.1.val (e.2 + 1))
+  calc
+    (stokesRectangleCellBoundaryData T).σ =
+        ∑ e ∈ τ.boundaryEdges, sideMeasure e := rfl
+    _ = ∑ e : {e // e ∈ τ.boundaryEdges}, sideMeasure e.val :=
+      Finset.sum_subtype _ (fun _ => Iff.rfl) _
+    _ = ∑ e : Unit × Fin 4, sideMeasure (equiv e).val :=
+      (Equiv.sum_comp equiv (fun e => sideMeasure e.val)).symm
+    _ = ∑ e : Unit × Fin 4, poissonRectangleSideMeasure M e := by
+      refine Finset.sum_congr rfl fun e _ => ?_
+      exact poissonRectangleSideMeasure_eq_triangleEdge M R e
+    _ = ∑ a : Fin 4, edgeMeasure (T.vertex (PoissonRectangle.edgeStart a))
+        (T.vertex (PoissonRectangle.edgeEnd a)) := by
+      rw [Fintype.sum_prod_type, Fintype.sum_unique]
+      rfl
+
 private def rectangleLowerLeft (T : PoissonRectangle) : ℝ × ℝ :=
   (T.coordLower 0, T.coordLower 1)
 

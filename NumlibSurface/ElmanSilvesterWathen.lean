@@ -637,6 +637,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureGradient
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressurePotential
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.StabilizedPCDMotivation
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureConvectionFlux
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.RectangularPressureCellFlux
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.RectangularPressureNumericalFlux
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.RectangularPressureBoundaryRows
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.RectangularPressureAuxiliaryMatrix
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.LiftedPicardResidual
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.IdealBlockSolve
@@ -990,6 +994,7 @@ GMRES bound for exact invertible block preconditioning.
 | §9.2 Schur approximations | `Chapter09.Section02`, `Chapter09.MixedPCD`, `Chapter09.PressureConvectionFlux`, `Chapter09.PressurePotential`, `Chapter09.StabilizedPCDMotivation` | Physical pressure stencils, commutators, and the mixed pressure-potential pencil |
 | §9.2 Enclosed PCD | `Chapter09.FittedEnclosedPCDPressure` | Fitted auxiliary pressure matrices, gauge and mass transport bounds |
 | §9.2.2 Pressure gradient | `Chapter09.PressureGradient` | Physical boundary correction |
+| §9.2.2 Discontinuous pressure | `Chapter09.RectangularPressureCellFlux`, `Chapter09.RectangularPressureNumericalFlux`, `Chapter09.RectangularPressureBoundaryRows`, `Chapter09.RectangularPressureAuxiliaryMatrix` | Whole-side Robin data, conservative cell pressure jumps, and the diffusion kernel |
 | §9.3 Solvers and performance | `Chapter09.Section03` | Pressure gauge, GMRES, and SIMPLE |
 | §9.2.3 | `Chapter09.LeastSquaresCommutatorSpectrum` | Mass-based LSC positivity and spectrum |
 | §9.3.4 | `Chapter09.BoundedWindPCDAnnulus` | Enclosed PCD annulus for bounded pressure wind |

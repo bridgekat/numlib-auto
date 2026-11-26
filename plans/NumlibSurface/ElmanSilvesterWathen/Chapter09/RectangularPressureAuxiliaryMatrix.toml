@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "pcdRectangleCellPressureMap"
+source = 'elman2014finite, §9.2.1–2, (9.24)–(9.30), (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectangleCellPressureMatrix"
+source = 'elman2014finite, §9.2.1–2, (9.24)–(9.30), (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectangleCellPressureMatrix_mulVec"
+source = 'elman2014finite, §9.2.1–2, (9.24)–(9.30), (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectangleCellPressureMatrix_diffusionEnergy"
+source = 'elman2014finite, §9.2.1–2, (9.24)–(9.30), (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectangleCellPressureMatrix_diffusionKernel_iff_faces"
+source = 'elman2014finite, §9.2.1–2, (9.24)–(9.30), (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectangleCellPressure_eq_of_faceAgreement"
+source = 'elman2014finite, §9.2.1–2, (9.24)–(9.30), (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectangleCellPressureMatrix_diffusionKernel_iff_constant"
+source = 'elman2014finite, §9.2.1–2, (9.24)–(9.30), (9.35)–(9.37)'

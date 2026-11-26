@@ -43,3 +43,7 @@ source = "elman2014finite, §3.4.1, physical cell indicator"
 [[node]]
 id = "stokesConstantPressure_mem_rectPhysicalPMinusOne"
 source = "elman2014finite, §3.4.1, constant pressure membership"
+
+[[node]]
+id = "stokesRectangleCellBoundaryData_measure_eq_sum_sides"
+source = 'elman2014finite, §9.2.2, (9.35)–(9.37)'
