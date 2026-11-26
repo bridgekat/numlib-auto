@@ -495,6 +495,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.IdealBlockSolve
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedAugmentedStokes
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedAugmentedStokesJacobi
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.AugmentedOseen
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedAugmentedOseen
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.DistributiveRelaxation
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.NavierStokesFractionalStep
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.AugmentedGradDiv
@@ -670,9 +672,11 @@ projected PCD, compatible singular GMRES termination, and the SIMPLE splitting.
 The nonlinear analysis gives the Galerkin correction system,
 residual stopping rule, and local inexact Newton convergence. The chapter discussion
 gives Vanka patches, the distributive change of variables, and augmented block algebra.
-On fitted enclosed Taylor–Hood meshes, the physical zero-wind pressure
-preconditioner has viscosity-uniform spectral bounds for the full mass
-and the restriction of the nodal mass diagonal to the mean-zero gauge.
+On fitted enclosed rectangular Taylor–Hood meshes, the augmented Oseen
+pressure preconditioner at inverse-viscosity tuning has mesh- and
+viscosity-uniform spectral annuli for bounded solenoidal Sobolev winds.
+The pressure metrics are the full gauged mass and the restriction of
+the physical nodal mass diagonal to the mean-zero gauge.
 Chapter 10 gives unsteady Navier–Stokes models, time scaling, and ramped reference data.
 The temporal discretization gives the split stages and their scalar diffusion stability,
 convergence to a steady heat lift under the mixed energy assumptions. For
@@ -953,6 +957,9 @@ GMRES bound for exact invertible block preconditioning.
 * **Problem 9.4** (correction). The Riesz gradient uses the velocity mass inverse.
 * **Section 9.4, augmented velocity equation** (correction). The positive weak grad–div
   term has strong form `-γ ∇(div u)` when the test velocity has homogeneous trace.
+* **Chapter 9, discussion following (9.80)** (reading). The viscosity-independent
+  annuli on fitted enclosed rectangular meshes hold at a fixed Sobolev wind bound.
+  See `ElmanSilvesterWathen.Chapter09.fittedTaylorHoodAugmentedOseen_spectrum`.
 
 ## Not formalized
 
@@ -990,8 +997,8 @@ GMRES bound for exact invertible block preconditioning.
   the fitted enclosures, and reliability on general mixed-boundary and nonrectangular meshes
   remain pending.
 * **Chapter 9.** Mesh boundary conditions for the pressure models, the remaining pressure stabilizers,
-  the assembled gauge pressure-operator hypotheses, PCD spectral bounds, and iterative
-  experiments are pending.
+  the assembled gauge pressure-operator hypotheses, PCD spectral bounds, augmented velocity
+  multigrid estimates, and iterative experiments are pending.
 * **Chapter 10.** Obstacle-domain traces and Sobolev regularity for the reference domains,
   existence, open-boundary Sobolev kinetic fluxes, and global temporal and spatial
   approximation analysis remain pending.

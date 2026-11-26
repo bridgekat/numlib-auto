@@ -1,0 +1,8 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+[[node]]
+id = "oseenInverseSchur_forms"
+source = "elman2014finite, Chapter 9 discussion following (9.80), inverse Oseen Schur estimates"
+
+[[node]]
+id = "augmentedOseen_tunedPressureSpectrum_annulus"
+source = "elman2014finite, Chapter 9 discussion following (9.80), tuned pressure annulus"

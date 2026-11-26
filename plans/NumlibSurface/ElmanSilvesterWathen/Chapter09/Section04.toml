@@ -110,19 +110,14 @@ id = 'navierStokesFractionalStepVelocity_eq_projection'
 source = 'elman2014finite, projection discussion following (9.81)'
 
 [[node]]
-id = 'augmentedNavierStokes_meshUniform_spectrum'
+id = 'augmentedNavierStokes_augmentedVelocity_meshUniform'
 kind = 'theorem'
 desc = '''
-The fitted enclosed Taylor–Hood pressure block has a common zero-wind spectral
-bound using either the full pressure mass or the physical nodal mass diagonal
-restricted to the mean-zero gauge. The nonsymmetric pressure bound is proved
-under explicit estimates on the unaugmented inverse Schur spectrum. Verify those
-estimates for nonzero physical winds and analyze uniform augmented velocity solves.
+Specify the augmented velocity multigrid hierarchy, transfer operators, and smoothers
+for enclosed Oseen flow. Prove a mesh-uniform estimate for the augmented velocity solve.
 '''
 source = 'elman2014finite, discussion of Benzi–Olshanskii after (9.80)'
-deps = ['augmentedNavierStokesSchurComplement_inv', 'augmentedNavierStokesInverseMassModel',
-        'fittedTaylorHoodAugmentedStokesJacobi_spectrum',
-        'augmentedNavierStokes_tunedPressureSpectrum_annulus']
+deps = ['fittedTaylorHoodOseenVelocity']
 
 [[node]]
 id = "distributiveRelaxation_small_commutator"

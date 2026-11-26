@@ -253,6 +253,52 @@ theorem augmentedNavierStokes_pressureSpectrum_transfer
   rw [sub_add_cancel]
   field_simp [hpos, hμ₀]
 
+/-- At the source tuning `γ = 1 / ν`, the inverse Schur spectral bounds
+give an annulus in the pressure mass. The upper radius allows for a mass
+comparison constant `b ≥ 1`. -/
+theorem augmentedNavierStokes_tunedPressureSpectrum_annulus_of_massComparison
+    (F : Matrix n n ℝ) (B : Matrix p n ℝ) (T : Matrix p p ℝ) {ν b C : ℝ}
+    (hν : 0 < ν) (hb : 1 ≤ b) (hC : 0 ≤ C)
+    (hF : IsUnit F) (hG : IsUnit (F + ν⁻¹ • (Bᵀ * T⁻¹ * B))) (hT : IsUnit T)
+    (hS : IsUnit (navierStokesSchurComplement F B 0))
+    (hSa : IsUnit (augmentedNavierStokesSchurComplement F B T ν⁻¹))
+    (hσ : ∀ z ∈ spectrum ℂ (complexify ((navierStokesSchurComplement F B 0)⁻¹ * T)),
+      ν / b ≤ z.re ∧ ‖z‖ ≤ C * (ν + ν⁻¹)) :
+    ∀ μ ∈ spectrum ℂ (complexify (augmentedNavierStokesInverseMassModel T ν ν⁻¹ *
+      augmentedNavierStokesSchurComplement F B T ν⁻¹)), (1 + C)⁻¹ ≤ ‖μ‖ ∧ ‖μ‖ ≤ b := by
+  intro μ hμ
+  have hc : 0 < ν + ν⁻¹ := by positivity
+  have h := augmentedNavierStokes_pressureSpectrum_transfer F B T ν ν⁻¹ hF hG hT hS hSa hc.ne'
+  obtain ⟨z, hz, rfl⟩ := h hμ
+  obtain ⟨hre, habs⟩ := hσ z hz
+  have hb₀ : 0 < b := zero_lt_one.trans_le hb
+  have hl : ν / b + ν⁻¹ ≤ ‖z + (ν⁻¹ : ℝ)‖ := by
+    calc
+      _ ≤ (z + (ν⁻¹ : ℝ)).re := by
+        rw [Complex.add_re, Complex.ofReal_re]
+        exact add_le_add hre le_rfl
+      _ ≤ _ := Complex.re_le_norm _
+  have hh : ‖z + (ν⁻¹ : ℝ)‖ ≤ (1 + C) * (ν + ν⁻¹) := by
+    calc
+      _ ≤ ‖z‖ + ‖((ν⁻¹ : ℝ) : ℂ)‖ := norm_add_le _ _
+      _ ≤ C * (ν + ν⁻¹) + ν⁻¹ := by
+        rw [Complex.norm_real, Real.norm_of_nonneg (inv_nonneg.mpr hν.le)]
+        exact add_le_add habs le_rfl
+      _ ≤ _ := by nlinarith
+  rw [norm_div, ← Complex.ofReal_add, Complex.norm_real, Real.norm_of_nonneg hc.le]
+  have hden : 0 < ‖z + (ν⁻¹ : ℝ)‖ :=
+    (add_pos (div_pos hν hb₀) (inv_pos.mpr hν)).trans_le hl
+  refine ⟨(le_div_iff₀ hden).mpr ?_, (div_le_iff₀ hden).mpr ?_⟩
+  · calc
+      _ ≤ (1 + C)⁻¹ * ((1 + C) * (ν + ν⁻¹)) :=
+        mul_le_mul_of_nonneg_left hh (by positivity)
+      _ = _ := by rw [← mul_assoc, inv_mul_cancel₀ (by positivity : 1 + C ≠ 0), one_mul]
+  · calc
+      ν + ν⁻¹ ≤ b * (ν / b + ν⁻¹) := by
+        rw [mul_add, mul_div_cancel₀ _ hb₀.ne']
+        exact add_le_add_right (le_mul_of_one_le_left (inv_nonneg.mpr hν.le) hb) _
+      _ ≤ b * _ := mul_le_mul_of_nonneg_left hl hb₀.le
+
 /-- At the source tuning `γ = 1 / ν`, an inverse Schur spectral bound
 of size `C (ν + 1 / ν)` and real part at least `ν` give a uniform
 annulus for the preconditioned pressure spectrum. The hypotheses here
@@ -267,31 +313,9 @@ theorem augmentedNavierStokes_tunedPressureSpectrum_annulus
       ν ≤ z.re ∧ ‖z‖ ≤ C * (ν + ν⁻¹)) :
     ∀ μ ∈ spectrum ℂ (complexify (augmentedNavierStokesInverseMassModel T ν ν⁻¹ *
       augmentedNavierStokesSchurComplement F B T ν⁻¹)), (1 + C)⁻¹ ≤ ‖μ‖ ∧ ‖μ‖ ≤ 1 := by
-  intro μ hμ
-  have hc : 0 < ν + ν⁻¹ := by positivity
-  have h := augmentedNavierStokes_pressureSpectrum_transfer F B T ν ν⁻¹ hF hG hT hS hSa hc.ne'
-  obtain ⟨z, hz, rfl⟩ := h hμ
-  obtain ⟨hre, habs⟩ := hσ z hz
-  have hl : ν + ν⁻¹ ≤ ‖z + (ν⁻¹ : ℝ)‖ := by
-    calc
-      _ ≤ (z + (ν⁻¹ : ℝ)).re := by
-        rw [Complex.add_re, Complex.ofReal_re]
-        exact add_le_add hre le_rfl
-      _ ≤ _ := Complex.re_le_norm _
-  have hh : ‖z + (ν⁻¹ : ℝ)‖ ≤ (1 + C) * (ν + ν⁻¹) := by
-    calc
-      _ ≤ ‖z‖ + ‖((ν⁻¹ : ℝ) : ℂ)‖ := norm_add_le _ _
-      _ ≤ C * (ν + ν⁻¹) + ν⁻¹ := by
-        rw [Complex.norm_real, Real.norm_of_nonneg (inv_nonneg.mpr hν.le)]
-        exact add_le_add habs le_rfl
-      _ ≤ _ := by nlinarith
-  rw [norm_div, ← Complex.ofReal_add, Complex.norm_real, Real.norm_of_nonneg hc.le]
-  have hden := hc.trans_le hl
-  refine ⟨(le_div_iff₀ hden).mpr ?_, (div_le_iff₀ hden).mpr (by simpa using hl)⟩
-  calc
-    _ ≤ (1 + C)⁻¹ * ((1 + C) * (ν + ν⁻¹)) :=
-      mul_le_mul_of_nonneg_left hh (by positivity)
-    _ = _ := by rw [← mul_assoc, inv_mul_cancel₀ (by positivity : 1 + C ≠ 0), one_mul]
+  apply augmentedNavierStokes_tunedPressureSpectrum_annulus_of_massComparison
+    F B T hν le_rfl hC hF hG hT hS hSa
+  simpa only [div_one] using hσ
 
 attribute [local instance] PoissonRectangleQ1Mesh.vertexFintype
 
