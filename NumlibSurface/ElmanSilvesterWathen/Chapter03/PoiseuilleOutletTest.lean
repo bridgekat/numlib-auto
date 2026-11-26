@@ -39,49 +39,62 @@ private theorem affine_natDegree_le (a b : ℝ) :
       (Polynomial.natDegree_mul_le (p := Polynomial.C a) (q := (Polynomial.X : ℝ[X])))
   exact Polynomial.natDegree_add_le_of_degree_le h (by simp)
 
-/-- Every physical rectangular nine-node interpolant reproduces the
-outlet test. Its reference coordinate degrees are at most one and two. -/
-theorem poiseuilleOutletProfile_q2 (R : PoissonRectangle) :
-    R.tensorInterpolate q2Axis poiseuilleOutletProfile = poiseuilleOutletProfile := by
-  let p₀ : ℝ[X] := Polynomial.C (R.width / 2) * Polynomial.X + Polynomial.C (R.center 0 + 1)
-  let q₁ : ℝ[X] := Polynomial.C (R.height / 2) * Polynomial.X + Polynomial.C (R.center 1)
-  let p₁ : ℝ[X] := 1 - q₁ ^ 2
-  let p : Fin 2 → ℝ[X] := ![p₀, p₁]
-  have h₀ : p₀.natDegree ≤ 1 := affine_natDegree_le _ _
-  have h₁ : p₁.natDegree ≤ 2 := by
-    have hq : q₁.natDegree ≤ 1 := affine_natDegree_le _ _
-    have hpw : (q₁ ^ 2).natDegree ≤ 2 := by
-      simpa only [mul_one] using Polynomial.natDegree_pow_le_of_le 2 hq
-    change (1 - q₁ ^ 2).natDegree ≤ 2
-    exact Polynomial.natDegree_sub_le_of_le (show (1 : ℝ[X]).natDegree ≤ 2 by simp) hpw
-  have hp (i : Fin 2) : (p i).degree < (Fintype.card (Fin 3) : ℕ) := by
-    have hd (q : ℝ[X]) (hq : q.natDegree ≤ 2) : q.degree < (Fintype.card (Fin 3) : ℕ) :=
-      (Polynomial.degree_le_of_natDegree_le hq).trans_lt (by norm_num)
-    fin_cases i
-    · exact hd p₀ (h₀.trans (by norm_num))
-    · exact hd p₁ h₁
-  have hrep : R.pullback poiseuilleOutletProfile =
-      fun x : V => ∏ i, (p i).eval (x i) := by
+set_option maxHeartbeats 2300000 in
+-- The affine-coordinate pullback and tensor-space membership share polynomial degree bounds.
+/-- A product of two physical coordinate polynomials of degree at most two
+is reproduced by the mapped Cartesian nine-node interpolant of any rectangle. -/
+theorem poissonRectangle_tensorInterpolate_q2_of_coordinatePolynomials
+    (R : PoissonRectangle) (p : Fin 2 → ℝ[X]) (hp : ∀ i, (p i).natDegree ≤ 2) :
+    R.tensorInterpolate q2Axis (fun x => ∏ i, (p i).eval (x i)) =
+      fun x => ∏ i, (p i).eval (x i) := by
+  let a (i : Fin 2) : ℝ[X] :=
+    Polynomial.C ((![R.width / 2, R.height / 2] : Fin 2 → ℝ) i) * Polynomial.X +
+      Polynomial.C (R.center i)
+  let q (i : Fin 2) : ℝ[X] := (p i).comp (a i)
+  have hq (i : Fin 2) : (q i).degree < (Fintype.card (Fin 3) : ℕ) := by
+    have ha : (a i).natDegree ≤ 1 := affine_natDegree_le _ _
+    have hn : (q i).natDegree ≤ 2 :=
+      (Polynomial.natDegree_comp_le (p := p i) (q := a i)).trans
+        ((Nat.mul_le_mul (hp i) ha).trans_eq (Nat.mul_one 2))
+    exact (Polynomial.degree_le_of_natDegree_le hn).trans_lt (by norm_num)
+  let f : V → ℝ := fun x => ∏ i, (p i).eval (x i)
+  have hpull : R.pullback f = fun x : V => ∏ i, (q i).eval (x i) := by
     funext x
-    simp only [PoissonRectangle.pullback, poiseuilleOutletProfile, PiLp.add_apply,
-      PoissonRectangle.linearPart_apply, Fin.prod_univ_two]
-    change _ = p₀.eval (x 0) * p₁.eval (x 1)
-    simp only [p₀, p₁, q₁, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul,
-      Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_one,
-      Matrix.cons_val_zero, Matrix.cons_val_one]
-    ring
-  have hmem : (fun z : Fin 2 → ℝ => ∏ i, (p i).eval (z i)) ∈
+    simp only [PoissonRectangle.pullback, f, PiLp.add_apply, PoissonRectangle.linearPart_apply,
+      q, a, Polynomial.eval_comp, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
+      Polynomial.eval_X]
+  have hmem : (fun z : Fin 2 → ℝ => ∏ i, (q i).eval (z i)) ∈
       TensorLagrange.space ℝ (Fin 2) (Fintype.card (Fin 3)) :=
-    Submodule.subset_span ⟨p, hp, rfl⟩
+    Submodule.subset_span ⟨q, hq, rfl⟩
   have hcard := TensorLagrange.nodalInterp_eq q2Axis_injective hmem
   funext x
   let ξ := R.linearPart.symm (x - R.center)
-  change poissonReferenceTensor q2Axis (R.pullback poiseuilleOutletProfile) ξ = _
-  rw [hrep]
+  change poissonReferenceTensor q2Axis (R.pullback f) ξ = f x
+  rw [hpull]
   change nodalInterp (TensorLagrange.node q2Axis) (TensorLagrange.shape q2Axis)
-    (fun z : Fin 2 → ℝ => ∏ i, (p i).eval (z i)) (WithLp.ofLp ξ) = _
-  rw [congrFun hcard (WithLp.ofLp ξ), ← congrFun hrep ξ]
+    (fun z : Fin 2 → ℝ => ∏ i, (q i).eval (z i)) (WithLp.ofLp ξ) = f x
+  rw [congrFun hcard (WithLp.ofLp ξ), ← congrFun hpull ξ]
   simp [ξ, PoissonRectangle.pullback]
+
+/-- Every physical rectangular nine-node interpolant reproduces the
+outlet test. Its coordinate degrees are at most one and two. -/
+theorem poiseuilleOutletProfile_q2 (R : PoissonRectangle) :
+    R.tensorInterpolate q2Axis poiseuilleOutletProfile = poiseuilleOutletProfile := by
+  let p : Fin 2 → ℝ[X] := ![Polynomial.X + 1, 1 - Polynomial.X ^ 2]
+  have hrep : poiseuilleOutletProfile = fun x => ∏ i, (p i).eval (x i) := by
+    funext x
+    simp [p, poiseuilleOutletProfile, Fin.prod_univ_two]
+  rw [hrep]
+  apply poissonRectangle_tensorInterpolate_q2_of_coordinatePolynomials
+  intro i
+  fin_cases i
+  · change (Polynomial.X + (1 : ℝ[X])).natDegree ≤ 2
+    exact Polynomial.natDegree_add_le_of_degree_le
+      (show (Polynomial.X : ℝ[X]).natDegree ≤ 2 by simp)
+      (show (1 : ℝ[X]).natDegree ≤ 2 by simp)
+  · change (1 - (Polynomial.X : ℝ[X]) ^ 2).natDegree ≤ 2
+    exact Polynomial.natDegree_sub_le_of_le (show (1 : ℝ[X]).natDegree ≤ 2 by simp)
+      (show ((Polynomial.X : ℝ[X]) ^ 2).natDegree ≤ 2 by simp)
 
 private theorem profile_eq_zero_on_essential {x : V}
     (hx : x ∈ frontier (S : Set V)) (he : x ∈ Γ) :

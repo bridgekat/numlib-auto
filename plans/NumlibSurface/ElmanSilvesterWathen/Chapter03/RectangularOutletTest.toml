@@ -1,0 +1,49 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesRectangleEnclosureBoundaryData'
+source = 'elman2014finite, §§3.2 and 3.4.1, physical rectangular boundary'
+
+[[node]]
+id = 'stokesRectangleEnclosureTraceFamily'
+source = 'elman2014finite, §§3.2 and 3.4.1, physical rectangular trace'
+
+[[node]]
+id = 'stokesRectangleOutlet'
+source = 'elman2014finite, §§3.2 and 3.4.1, open natural side'
+
+[[node]]
+id = 'measurableSet_stokesRectangleOutlet'
+source = 'elman2014finite, §§3.2 and 3.4.1, measurable natural side'
+
+[[node]]
+id = 'stokesRectangleOutlet_compl_measure_pos'
+source = 'elman2014finite, §§3.2 and 3.4.1, positive essential surface measure'
+
+[[node]]
+id = 'stokesRectangleOutletProfile'
+source = 'elman2014finite, §3.4.1, outward flux test on a rectangular side'
+
+[[node]]
+id = 'stokesRectangleOutletProfile_q2'
+source = 'elman2014finite, §3.4.1, exact Cartesian interpolation of the outlet profile'
+
+[[node]]
+id = 'stokesRectangleOutletProfile_eq_zero_on_essential'
+source = 'elman2014finite, §3.4.1, homogeneous essential trace of the flux test'
+
+[[node]]
+id = 'stokesRectangleOutlet_exists_nodalTest'
+source = 'elman2014finite, §3.4.1, fixed discrete test for constant pressure'
+
+[[node]]
+id = 'stokesRectangleEnclosureQ2Q1_uniformInfSup_of_flux'
+source = 'elman2014finite, §3.4.1, full-pressure bound from one outlet flux test'
+
+[[node]]
+id = 'stokesRectangleOutletQ2Q1_uniform_infSup'
+source = 'elman2014finite, §§3.3.1 and 3.4.1, uniform full-pressure stability'
+
+[[node]]
+id = 'stokesRectangleEnclosure_mixedVelocity_coercive'
+source = 'elman2014finite, Proposition 1.6 and §3.4.1, positive essential side measure'

@@ -247,6 +247,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleOutletStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleOutletSchur
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedTaylorHoodLiftEstimate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleOutletTaylorHoodRate
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletTest
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletSubinterval
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.CompactMacroelement
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementCoarseDivergence
@@ -699,6 +702,8 @@ Discrete coercivity and inf–sup yield B-stability, solvability, and quasi-opti
 The fitted square with a Poiseuille outlet has a uniform full-pressure inf–sup bound,
 a second-order Taylor–Hood estimate with matching essential data, and a uniformly
 positive pressure Schur pencil.
+On any axis-aligned rectangle, the full-pressure inf–sup bound and Taylor–Hood rate
+also hold for a whole-side outlet or a fixed fitted outlet subinterval.
 The solved mixed rectangular estimator has unaugmented reliability for zero body force
 and sidewise constant natural traction.
 The Schur analysis connects the weighted inf–sup and Rayleigh quotients, identifies

@@ -3,3 +3,7 @@ namespace = 'ElmanSilvesterWathen.Chapter03'
 [[node]]
 id = 'theorem_3_6_poiseuilleOutlet'
 source = 'elman2014finite, Theorem 3.6, (3.118)–(3.120)'
+
+[[node]]
+id = 'theorem_3_6_rectangularMixed_of_uniformInfSup'
+source = 'elman2014finite, §3.4.1, the mixed-boundary estimate from (3.105) and (3.118)–(3.120)'

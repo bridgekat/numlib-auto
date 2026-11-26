@@ -9,3 +9,7 @@ id = 'poiseuilleOutletProfile_q2'
 [[node]]
 id = 'poiseuilleOutlet_exists_nodalTest'
 source = 'elman2014finite, §3.1.1 and §3.2, natural outflow'
+
+[[node]]
+id = 'poissonRectangle_tensorInterpolate_q2_of_coordinatePolynomials'
+source = 'elman2014finite, §3.4.1, fixed tensor quadratic test on Cartesian rectangles'
