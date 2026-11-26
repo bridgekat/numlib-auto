@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'StepCornerArcTraces'
+
+[[node]]
+id = 'stokesStepCornerArcTraces'
+
+[[node]]
+id = 'StepCornerArcExpansion'
+
+[[node]]
+id = 'stokesStepCornerDualTraceWeight'
+
+[[node]]
+id = 'stokesStepStreamGreenFlux_residual_of_arcExpansion'
+
+[[node]]
+id = 'stokesStepStreamGreenFlux_nonzero_coefficient_of_observation'
+
+[[node]]
+id = 'stokesStepStreamGreenFlux_annular_nonzero_of_observation'
+source = 'elman2014finite, Remark 3.10 and Example 3.1.2'
+
+[[node]]
+id = 'stokesStep_stream_biharmonic'
+
+[[node]]
+id = 'stokesStepCornerStream_biharmonic'
+
+[[node]]
+id = 'stokesStepStreamGreenFlux_identifies_coefficient'
+source = 'elman2014finite, Remark 3.10 and Example 3.1.2'

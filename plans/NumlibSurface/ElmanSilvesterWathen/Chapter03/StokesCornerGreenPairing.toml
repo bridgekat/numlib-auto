@@ -47,3 +47,6 @@ id = 'stokesStepInletDualMoment'
 
 [[node]]
 id = 'example_3_1_2_inletDualLoad'
+
+[[node]]
+id = 'stokesStepCornerStream_polar_traces'

@@ -242,7 +242,8 @@ def stokesStepStreamGreenFlux (u v : V → ℝ) (r : ℝ) : ℝ :=
       u (arc r θ) * deriv (fun t ↦ Δ v (arc t θ)) r +
       Δ v (arc r θ) * deriv (fun t ↦ u (arc t θ)) r)
 
-private theorem stepGreen_stream_traces (α : ℝ) {r θ : ℝ} (hr : 0 < r)
+/-- The physical step stream and its Cartesian Laplacian have the separated polar traces. -/
+theorem stokesStepCornerStream_polar_traces (α : ℝ) {r θ : ℝ} (hr : 0 < r)
     (hθ : θ ∈ Ioo (-Real.pi) Real.pi) :
     stokesStepCornerStream α (arc r θ) = stokesCornerCircleStream (1 + α) (F α) r θ ∧
       Δ (stokesStepCornerStream α) (arc r θ) = stokesCornerCircleLap (1 + α) (F α) r θ := by
@@ -269,22 +270,22 @@ theorem stokesStepStreamGreenFlux_eq_pairing (α : ℝ) {r : ℝ} (hr : 0 < r) :
   have hU : (fun t ↦ stokesStepCornerStream α (arc t θ)) =ᶠ[𝓝 r]
       (fun t ↦ stokesCornerCircleStream (1 + α) (F α) t θ) := by
     filter_upwards [Ioi_mem_nhds hr] with t hp
-    exact (stepGreen_stream_traces α hp ht).1
+    exact (stokesStepCornerStream_polar_traces α hp ht).1
   have hΔU : (fun t ↦ Δ (stokesStepCornerStream α) (arc t θ)) =ᶠ[𝓝 r]
       (fun t ↦ stokesCornerCircleLap (1 + α) (F α) t θ) := by
     filter_upwards [Ioi_mem_nhds hr] with t hp
-    exact (stepGreen_stream_traces α hp ht).2
+    exact (stokesStepCornerStream_polar_traces α hp ht).2
   have hV : (fun t ↦ (-stokesStepCornerStream (-α)) (arc t θ)) =ᶠ[𝓝 r]
       (fun t ↦ stokesCornerCircleStream (1 - α) (F α) t θ) := by
     filter_upwards [Ioi_mem_nhds hr] with t hp
-    have hs := (stepGreen_stream_traces (-α) hp ht).1
+    have hs := (stokesStepCornerStream_polar_traces (-α) hp ht).1
     rw [stokesCornerAngular_negExponent, ← sub_eq_add_neg] at hs
     rw [Pi.neg_apply, hs]
     simp [stokesCornerCircleStream]
   have hΔV : (fun t ↦ Δ (-stokesStepCornerStream (-α)) (arc t θ)) =ᶠ[𝓝 r]
       (fun t ↦ stokesCornerCircleLap (1 - α) (F α) t θ) := by
     filter_upwards [Ioi_mem_nhds hr] with t hp
-    have hs := (stepGreen_stream_traces (-α) hp ht).2
+    have hs := (stokesStepCornerStream_polar_traces (-α) hp ht).2
     rw [stokesCornerAngular_negExponent, ← sub_eq_add_neg] at hs
     rw [laplacian_neg, Pi.neg_apply, hs]
     simp only [stokesCornerCircleLap, stokesCornerAngularLap,
