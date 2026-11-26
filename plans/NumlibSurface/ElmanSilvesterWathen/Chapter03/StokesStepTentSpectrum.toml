@@ -1,0 +1,41 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesStepTentPressure'
+source = 'elman2014finite, Remark 3.31, disjoint downstream tensor tent trial levels'
+
+[[node]]
+id = 'stokesStepTentPressure_injective'
+source = 'elman2014finite, Remark 3.31, independence of the physical tent pressure directions'
+
+[[node]]
+id = 'stokesStepTentPressure_support_box'
+source = 'elman2014finite, Remark 3.31, closed support cells in a fixed interior box'
+
+[[node]]
+id = 'stokesStepTentPressure_support'
+source = 'elman2014finite, Remark 3.31, support strictly inside the physical downstream rectangle'
+
+[[node]]
+id = 'stokesStepTentPressure_ae_zero_outside'
+source = 'elman2014finite, Remark 3.31, physical pressure expansion supported in the interior box'
+
+[[node]]
+id = 'stokesStepTentPressure_work_sq'
+source = 'elman2014finite, Remark 3.31, squared checkerboard flux estimate in the exact forms'
+
+[[node]]
+id = 'stokesStepTentPressure_schur_le'
+source = 'elman2014finite, Remark 3.31, quadratic upper bound on the physical Schur trial space'
+
+[[node]]
+id = 'remark_3_31_step_tentEnvelope_lowEigenvalue'
+source = 'elman2014finite, Remark 3.31, positive bottom k step eigenvalues with the tent bound'
+
+[[node]]
+id = 'remark_3_31_step_tentEnvelope_aligned'
+source = 'elman2014finite, Remark 3.31, aligned refinement with explicit 24 constant'
+
+[[node]]
+id = 'remark_3_31_step_tentEnvelope_quadratic'
+source = 'elman2014finite, Remark 3.31, quadratic upper bound for every sufficiently fine step mesh'

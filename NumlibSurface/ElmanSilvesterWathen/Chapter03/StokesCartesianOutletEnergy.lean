@@ -32,7 +32,9 @@ attribute [local instance] PoissonRectangleQ1Mesh.vertexFintype
 
 set_option maxHeartbeats 1500000 in
 -- Pass from the conforming nodal coefficient vector to each finite cell scatter.
-private theorem squarePhysicalEnergy_sum {D : Opens V} {I : Type*} [Fintype I]
+/-- The exact physical gradient norm is the sum of the local rectangular
+bilinear gradient quadratics. -/
+theorem stokesRectangleQ1_gradNorm_sq_eq_cellEnergy_sum {D : Opens V} {I : Type*} [Fintype I]
     (M : PoissonRectangleQ1Mesh D I) (g : V → ℝ) :
     gradNorm (M.q1Interp g) ^ 2 =
       ∑ i, (fun a => g ((M.cells i).vertex a)) ⬝ᵥ
@@ -81,6 +83,22 @@ private theorem squareNodalEdgeEnergy_nonneg (z : Fin 4 → ℝ) : 0 ≤ squareN
   unfold squareNodalEdgeEnergy
   positivity
 
+/-- The mixed corner difference on a physical square is controlled by
+six times the exact local bilinear energy. -/
+theorem squareQ1_mixedDifference_sq_le_cellEnergy (T : PoissonRectangle) (hsq : T.width = T.height)
+    (z : Fin 4 → ℝ) :
+    (z 2 - z 1 - z 3 + z 0) ^ 2 ≤ 6 * (z ⬝ᵥ (rectangleQ1Stiffness T *ᵥ z)) := by
+  rw [squareNodalEdgeEnergy_eq T hsq]
+  unfold squareNodalEdgeEnergy
+  nlinarith only [sq_nonneg (z 1 - z 0 + (z 2 - z 3)),
+    sq_nonneg (z 3 - z 0 + (z 2 - z 1))]
+
+/-- Each local gradient quadratic on a square is nonnegative. -/
+theorem squareQ1_cellEnergy_nonneg (T : PoissonRectangle) (hsq : T.width = T.height)
+    (z : Fin 4 → ℝ) : 0 ≤ z ⬝ᵥ (rectangleQ1Stiffness T *ᵥ z) := by
+  rw [squareNodalEdgeEnergy_eq T hsq]
+  exact squareNodalEdgeEnergy_nonneg z
+
 private theorem sq_vertical_le_squareNodalEdgeEnergy (z : Fin 4 → ℝ) :
     (z 3 - z 0) ^ 2 ≤ 6 * squareNodalEdgeEnergy z := by
   unfold squareNodalEdgeEnergy
@@ -104,7 +122,7 @@ theorem stokesQ1PCartesian_interiorVerticalEnergy_le
     (∑ i : Fin n, ∑ j : Fin (n + 1),
       (g (P i.succ.castSucc j.succ) - g (P i.succ.castSucc j.castSucc)) ^ 2) ≤
       6 * gradNorm (M.q1Interp g) ^ 2 := by
-  rw [squarePhysicalEnergy_sum]
+  rw [stokesRectangleQ1_gradNorm_sq_eq_cellEnergy_sum]
   simp only [Fintype.sum_prod_type, squareNodalEdgeEnergy_eq _ (hw _), Finset.mul_sum]
   let E (i j : Fin (n + 1)) :=
     squareNodalEdgeEnergy (fun a => g ((M.cells (i, j)).vertex a))
@@ -136,7 +154,7 @@ theorem stokesQ1Cartesian_eastColumn_eq_of_zeroEnergy
     (g : V → ℝ) (hg : gradNorm (M.q1Interp g) ^ 2 = 0)
     (i : Fin (n + 1)) (j : Fin (n + 2)) :
     g (P i.succ j) = g (P i.succ 0) := by
-  rw [squarePhysicalEnergy_sum] at hg
+  rw [stokesRectangleQ1_gradNorm_sq_eq_cellEnergy_sum] at hg
   simp only [squareNodalEdgeEnergy_eq _ (hw _)] at hg
   let z (e : Fin (n + 1) × Fin (n + 1)) (a : Fin 4) := g ((M.cells e).vertex a)
   have hlocal (e : Fin (n + 1) × Fin (n + 1)) : squareNodalEdgeEnergy (z e) = 0 :=
@@ -220,7 +238,7 @@ theorem stokesQ1PCartesian_interiorVerticalEnergy_le_rectangular
     (hx / hy / 6) * (∑ i : Fin nx, ∑ j : Fin (ny + 1),
       (g (P i.succ.castSucc j.succ) - g (P i.succ.castSucc j.castSucc)) ^ 2) ≤
       gradNorm (M.q1Interp g) ^ 2 := by
-  rw [squarePhysicalEnergy_sum]
+  rw [stokesRectangleQ1_gradNorm_sq_eq_cellEnergy_sum]
   simp only [Fintype.sum_prod_type, rectangleNodalEdgeEnergy_eq, Finset.mul_sum]
   let E (i : Fin (nx + 1)) (j : Fin (ny + 1)) :=
     rectangleNodalEdgeEnergy (M.cells (i, j)) (fun a => g ((M.cells (i, j)).vertex a))
@@ -250,7 +268,7 @@ theorem stokesQ1Cartesian_eastColumn_eq_of_zeroEnergy_rectangular
     (g : V → ℝ) (hg : gradNorm (M.q1Interp g) ^ 2 = 0)
     (i : Fin (nx + 1)) (j : Fin (ny + 2)) :
     g (P i.succ j) = g (P i.succ 0) := by
-  rw [squarePhysicalEnergy_sum] at hg
+  rw [stokesRectangleQ1_gradNorm_sq_eq_cellEnergy_sum] at hg
   simp only [rectangleNodalEdgeEnergy_eq] at hg
   let z (e : Fin (nx + 1) × Fin (ny + 1)) (a : Fin 4) := g ((M.cells e).vertex a)
   have hlocal (e : Fin (nx + 1) × Fin (ny + 1)) : rectangleNodalEdgeEnergy (M.cells e) (z e) = 0 :=

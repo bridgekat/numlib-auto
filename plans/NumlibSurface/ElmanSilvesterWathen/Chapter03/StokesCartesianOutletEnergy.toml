@@ -15,3 +15,15 @@ source = 'elman2014finite, Remark 3.31, fitted congruent rectangular outlet'
 [[node]]
 id = 'stokesQ1Cartesian_eastColumn_eq_of_zeroEnergy_rectangular'
 source = 'elman2014finite, Remark 3.31, fitted congruent rectangular outlet'
+
+[[node]]
+id = 'stokesRectangleQ1_gradNorm_sq_eq_cellEnergy_sum'
+source = 'elman2014finite, Remark 3.31, exact physical nodal stiffness assembly'
+
+[[node]]
+id = 'squareQ1_mixedDifference_sq_le_cellEnergy'
+source = 'elman2014finite, Remark 3.31, mixed corner difference controlled by local energy'
+
+[[node]]
+id = 'squareQ1_cellEnergy_nonneg'
+source = 'elman2014finite, Remark 3.31, nonnegative physical cell gradient quadratic'

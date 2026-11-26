@@ -22,7 +22,8 @@ functions, including at the inlet.
   on the step is injective for at least two cells across the inlet.
   Neighboring interior rows transfer both local parity classes to the
   free outlet. The pressure Schur complement is positive definite at
-  each such resolution. The small-eigenvalue rate is a separate question.
+  each such resolution. The downstream tent estimate is in
+  `Chapter03.StokesStepTentSpectrum`.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03
@@ -1138,6 +1139,83 @@ theorem stokesStepDivergence_not_injective_one :
   intro hi
   have hq := congrFun (hi (hp.trans (Matrix.mulVec_zero _).symm)) c
   simp [p] at hq
+
+/-- Nodal data for one component of an assembled velocity on the step. -/
+def stokesStepVelocityNodalData {m : ℕ} (z : StokesStepVelocityIndex m → ℝ) (a : Fin 2) : V → ℝ :=
+  ∑ v, z v • stepVelocityData v a
+
+/-- Assembly of the free vector hats is componentwise nodal interpolation. -/
+theorem stokesStepVelocityHat_sum {m : ℕ} (hm : 0 < m) (z : StokesStepVelocityIndex m → ℝ) :
+    (∑ v, z v • stokesStepVelocityHat hm v) =
+      WithLp.toLp 2 fun a => (stokesStepQ1Mesh hm).q1Interp (stokesStepVelocityNodalData z a) := by
+  apply PiLp.ext
+  intro a
+  change _ = (stokesStepQ1Mesh hm).q1InterpLinear (stokesStepVelocityNodalData z a)
+  rw [stokesStepVelocityNodalData, map_sum]
+  simp [stokesStepVelocityHat, PoissonRectangleQ1Mesh.q1InterpLinear]
+
+/-- The physical stiffness quadratic is the sum of the component gradient norms. -/
+theorem stokesStepVelocityStiffness_quadratic {m : ℕ} (hm : 0 < m)
+    (z : StokesStepVelocityIndex m → ℝ) :
+    z ⬝ᵥ (stokesStepVelocityStiffness hm *ᵥ z) =
+      ∑ a : Fin 2, SobolevMultiIndex.gradNorm
+        ((stokesStepQ1Mesh hm).q1Interp (stokesStepVelocityNodalData z a)) ^ 2 := by
+  rw [stokesStepVelocityStiffness, SesqForm.dotProduct_gramMatrix_mulVec_real,
+    stokesStepVelocityHat_sum, stokesVelocityForm_apply]
+  simp only [Elliptic.dirichletForm_self_eq_gradNorm_sq]
+
+/-- The full divergence evaluated on a coefficient vector is the signed
+flux on each square cell, using the exact four vertex values. -/
+theorem stokesStepDivergence_mulVec_cellFlux {m : ℕ} (hm : 0 < m)
+    (z : StokesStepVelocityIndex m → ℝ) (c : StokesStepCell m) :
+    let u (a : Fin 2) (i j : ℕ) := stokesStepVelocityNodalData z a (stokesStepVertex m i j)
+    let i := c.val.1.val
+    let j := c.val.2.val
+    (stokesStepDivergence m *ᵥ z) c =
+      stokesStepWidth m / 2 *
+        (u 0 (i + 1) j + u 0 (i + 1) (j + 1) - u 0 i j - u 0 i (j + 1) +
+          (u 1 i (j + 1) + u 1 (i + 1) (j + 1) - u 1 i j - u 1 (i + 1) j)) := by
+  intro u i j
+  let M := stokesStepQ1Mesh hm
+  let R := (stokesStepPartition hm).diagonalSideRefinement (stokesStepPartition_faceToFace hm)
+  have hwork : (stokesStepDivergence m *ᵥ z) c =
+      stokesPressureForm _ (stokesRectanglePressureBasis M c)
+        (∑ v, z v • stokesStepVelocityHat hm v) := by
+    rw [mulVec, dotProduct, map_sum]
+    refine Finset.sum_congr rfl fun v _ => ?_
+    rw [stokesStepDivergence_eq_pressureForm hm, map_smul, smul_eq_mul, mul_comm]
+  rw [hwork, stokesStepVelocityHat_sum, stokesRectanglePressureBasis_pressureForm_eq_cellIntegral,
+    stokesRectangleQ1_integral_divergence_eq_nodalFlux M R]
+  have hlen (a : Fin 4) :
+      ‖(M.cells c).vertex (PoissonRectangle.edgeEnd a) -
+        (M.cells c).vertex (PoissonRectangle.edgeStart a)‖ = stokesStepWidth m := by
+    rw [poissonRectangle_side_chord_eq_tangent, norm_smul, Real.norm_eq_abs,
+      abs_of_pos (poissonRectangleSideLength_pos _ _)]
+    have hh : poissonRectangleSideLength (M.cells c) a = stokesStepWidth m := by
+      fin_cases a <;> rfl
+    simp [EuclideanSpace.single, hh]
+  simp only [hlen]
+  change (∑ a : Fin 4, poissonRectangleSideNormalSign a *
+    (stokesStepWidth m * ((stokesStepVelocityNodalData z (![1, 0, 1, 0] a)
+      ((stokesStepRectangle hm c).vertex (PoissonRectangle.edgeStart a)) +
+      stokesStepVelocityNodalData z (![1, 0, 1, 0] a)
+        ((stokesStepRectangle hm c).vertex (PoissonRectangle.edgeEnd a))) / 2))) = _
+  norm_num [Fin.sum_univ_succ, poissonRectangleSideNormalSign, PoissonRectangle.edgeStart,
+    PoissonRectangle.edgeEnd, stokesStepRectangle_vertex, u, i, j, Matrix.cons_val_one,
+    Matrix.cons_val_two, Matrix.cons_val_three]
+  ring
+
+/-- The closed cell is the product of its exact physical coordinate intervals. -/
+theorem stokesStepRectangle_mem_closure_iff {m : ℕ} (hm : 0 < m) (c : StokesStepCell m) (x : V) :
+    x ∈ closure ((stokesStepRectangle hm c).cell : Set V) ↔
+    let h := stokesStepWidth m
+    let i : ℝ := c.val.1.val
+    let j : ℝ := c.val.2.val
+    x 0 ∈ Icc (-1 + i * h) (-1 + (i + 1) * h) ∧
+      x 1 ∈ Icc (-1 + j * h) (-1 + (j + 1) * h) := by
+  rw [PoissonRectangle.mem_closure_cell_iff_coords, Fin.forall_fin_two,
+    stepLower0, stepLower1, stepUpper0, stepUpper1]
+  simp only [stepCoord, Nat.cast_add, Nat.cast_one]
 
 end
 end ElmanSilvesterWathen.Chapter03

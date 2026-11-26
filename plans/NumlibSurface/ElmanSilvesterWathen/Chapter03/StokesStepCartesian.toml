@@ -115,3 +115,23 @@ source = 'elman2014finite, Example 3.1.2 and Remark 3.31, full ungauged physical
 [[node]]
 id = 'stokesStepDivergence_not_injective_one'
 source = 'elman2014finite, Example 3.1.2 and Remark 3.31, exact unresolved upstream cell on the coarsest grid'
+
+[[node]]
+id = 'stokesStepVelocityNodalData'
+source = 'elman2014finite, Remark 3.31, actual nodal velocity coefficient field'
+
+[[node]]
+id = 'stokesStepVelocityHat_sum'
+source = 'elman2014finite, Remark 3.31, physical vector hat assembly'
+
+[[node]]
+id = 'stokesStepVelocityStiffness_quadratic'
+source = 'elman2014finite, Remark 3.31, assembled physical gradient quadratic'
+
+[[node]]
+id = 'stokesStepDivergence_mulVec_cellFlux'
+source = 'elman2014finite, Remark 3.31, exact local flux work of a full velocity vector'
+
+[[node]]
+id = 'stokesStepRectangle_mem_closure_iff'
+source = 'elman2014finite, Remark 3.31, closed physical cell coordinate intervals'
