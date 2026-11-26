@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter11"
+
+[[node]]
+id = "cavityLateralProfileH1"
+source = 'elman2014finite, §11.1, affine lateral conductive temperature'
+
+[[node]]
+id = "cavityLateralProfileH1_isWeak"
+source = 'elman2014finite, Eqs. (11.8) and (11.12), limiting conductive problem'
+
+[[node]]
+id = "IsWeakLateralCavitySteady"
+source = 'elman2014finite, Eqs. (11.8) and (11.10)–(11.12), stationary weak problem'
+
+[[node]]
+id = "IsWeakLateralCavitySteady.velocity_ne_zero"
+source = 'elman2014finite, discussion after Eq. (11.13), nonzero lateral steady velocity'
+
+[[node]]
+id = "rectangularCavity_lateral_steady_exists_smallRayleigh"
+source = 'elman2014finite, discussion after Eq. (11.13) and Example 11.1.2, small-Rayleigh lateral steady existence'

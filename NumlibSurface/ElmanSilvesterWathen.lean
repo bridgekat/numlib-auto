@@ -525,6 +525,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityQ2Assembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityConductiveEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavitySteadyEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLateralSteady
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampEnergy
 
 /-!
@@ -753,7 +754,7 @@ GMRES bound for exact invertible block preconditioning.
 | §10.2 Temporal discretization | `Chapter10.Section02`, `Chapter10.TimeAccuracy`, `Chapter10.ThetaAccuracy` | Split stages, energy, and temporal accuracy |
 | §10.2 Kinetic energy | `Chapter10.UnsteadyEnergy`, `Chapter10.UnsteadyPerturbation` | No-slip convection, energy class, and perturbation decay |
 | §10.3 Iterative solvers | `Chapter10.Section03` | Oseen blocks and mass limits |
-| §11.1 Reference problems | `Chapter11.Section01` | Boussinesq scaling, cavity traces and profiles |
+| §11.1 Reference problems | `Chapter11.Section01`, `Chapter11.CavityLateralSteady` | Boussinesq scaling, cavity traces and small-Rayleigh steady flow |
 | §11.2 Weak and discrete formulations | `Chapter11.Section02` | Physical Green identities and coupled steps |
 | §11.3 Iterative solvers | `Chapter11.Section03` | Elimination and block preconditioning |
 
@@ -1002,7 +1003,7 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 10.** Obstacle-domain traces and Sobolev regularity for the reference domains,
   existence, open-boundary Sobolev kinetic fluxes, and global temporal and spatial
   approximation analysis remain pending.
-* **Chapter 11.** Concrete conforming cavity spaces and pressure blocks,
-  discrete stability, and periodic
-  branches are pending.
+* **Chapter 11.** Concrete conforming cavity spaces and pressure blocks, discrete stability,
+  and periodic branches are pending. For the laterally heated cavity, existence at arbitrary
+  positive Rayleigh numbers and long-time stability remain open.
 -/
