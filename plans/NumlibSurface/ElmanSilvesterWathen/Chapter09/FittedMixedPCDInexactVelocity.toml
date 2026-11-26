@@ -1,0 +1,61 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "pcdStationaryInverse"
+source = "elman2014finite, §9.3.3, fixed linear residual-correction application"
+
+[[node]]
+id = "pcdStationaryInverse_mulVec_succ"
+source = "elman2014finite, §9.3.3, vector update for a fixed stationary inverse application"
+
+[[node]]
+id = "pcdStationaryInverse_residual_pow"
+source = "elman2014finite, §9.3.3, exact right-preconditioning residual power"
+
+[[node]]
+id = "pcdVelocityDiffusionRate"
+source = "elman2014finite, §9.3.3, stiffness-dependent scalar Richardson contraction certificate"
+
+[[node]]
+id = "pcdVelocityDiffusionRate_le_of_coercivity"
+source = "elman2014finite, §9.3.3, contraction from a certified stiffness Rayleigh bound"
+
+[[node]]
+id = "pcdVelocityDiffusionRate_lt_one"
+source = "elman2014finite, §9.3.3, strict contraction of the assembled SPD velocity diffusion step"
+
+[[node]]
+id = "pcdVelocityDiffusionApply"
+source = "elman2014finite, §9.3.3, fixed polynomial application for viscous diffusion"
+
+[[node]]
+id = "pcdVelocityDiffusionApply_mulVec_succ"
+source = "elman2014finite, §9.3.3, stiffness-only application of a viscous diffusion sweep"
+
+[[node]]
+id = "pcdVelocityDiffusionApply_weighted_defect_le"
+source = "elman2014finite, §9.3.3, viscosity-scaled diffusion defect in the momentum norm"
+
+[[node]]
+id = "pcdVelocityRichardsonInverse"
+source = "elman2014finite, §9.3.3, Oseen momentum residual correction with a fixed diffusion polynomial"
+
+[[node]]
+id = "pcdVelocityRichardsonInverse_mulVec_succ"
+source = "elman2014finite, §9.3.3, one physical Oseen residual update"
+
+[[node]]
+id = "pcdVelocityRichardsonInverse_weighted_residual_le"
+source = "elman2014finite, §9.3.3, quantitative weighted Oseen momentum solve defect"
+
+[[node]]
+id = "pcdVelocityDiffusionRate_pow_le_third"
+source = "elman2014finite, §9.3.3, a fixed stiffness-dependent stopping count"
+
+[[node]]
+id = "fittedMixedPCD_velocityRichardson_residual_le_of_inputs"
+source = "elman2014finite, §9.3.3, weighted residual for the actual fitted outlet momentum matrix"
+
+[[node]]
+id = "fittedMixedPCD_inexact_outerGMRES_stationary"
+source = "elman2014finite, §9.3.3 and (9.18), fixed stationary momentum, free pressure diffusion and full mass applications"

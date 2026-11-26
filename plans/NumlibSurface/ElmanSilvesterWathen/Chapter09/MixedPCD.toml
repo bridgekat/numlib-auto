@@ -140,7 +140,11 @@ full consistent mass diagonal certifies the mass error by a power of 4/5
 in the same viscous pressure weight. Free diffusion uses fixed Richardson
 steps with diagonal mass scaling and row-sum damping. Its stopping count
 depends on the mesh through the scaled stiffness, and the outlet diagonal
-is still applied exactly. The completed physical preconditioner has a mesh-uniform spectral modulus
+is still applied exactly. The momentum solve uses repeated Oseen residual
+corrections with a fixed polynomial on the viscous stiffness. The
+momentum correction and full mass counts are mesh-uniform under the
+small-wind threshold. Both diffusion polynomial degrees can depend on
+the stiffness of the actual mesh. The completed physical preconditioner has a mesh-uniform spectral modulus
 annulus for bounded conservative winds satisfying the two complementary
 normal signs on the same fitted rectangular outlet. Extend the weighted
 GMRES estimate to larger winds and the geometric results to other mixed
@@ -154,4 +158,5 @@ deps = ['pcdPressureBoundaryConditions', 'pcdMixedOseenMatrix_bilinear',
         'fittedMixedPCDStokesOuter_gmres', 'fittedMixedPCDOseenOuter_gmres',
         'fittedMixedPCD_solenoidal_spectrum_annulus', 'fittedMixedPCD_inexact_outerGMRES',
         'fittedMixedPCD_inexact_outerGMRES_massJacobi_of_inputs',
-        'fittedMixedPCD_inexact_outerGMRES_stationaryPressure']
+        'fittedMixedPCD_inexact_outerGMRES_stationaryPressure',
+        'fittedMixedPCD_inexact_outerGMRES_stationary']
