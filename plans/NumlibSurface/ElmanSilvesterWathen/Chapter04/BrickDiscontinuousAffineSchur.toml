@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter04'
+
+[[node]]
+id = 'stokesConstantPressure_mem_brickPMinusOne'
+source = 'elman2014finite, Section 4.2 and Remark 4.13, actual hydrostatic pressure in the brick affine space'
+
+[[node]]
+id = 'stokesBrickQ2PMinusOne_schur_load_inertia'
+source = 'elman2014finite, Section 4.2 and Remark 4.13, mesh-uniform brick pencil, load compatibility and inertia'

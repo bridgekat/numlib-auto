@@ -203,8 +203,9 @@ Q₁–P₀ pressure Schur bounds also hold
 on sufficiently fine, shape-regular meshes of a fixed rectangle with a fitted
 fixed outlet subinterval. Enclosed tetrahedral Taylor–Hood has a uniform
 physical pressure-mass Schur bound on the shape-regular facet-patch class,
-with its coefficient gauge given by physical mean zero. Extend the physical
-Schur and block bounds to other stable pairs. On bounded connected
+with its coefficient gauge given by physical mean zero. On fixed Cartesian boxes the enclosed brick Q₂–P₋₁ pair has
+the physical interval on arbitrary-count tensor meshes with a common
+shape bound. Extend the physical Schur and block bounds to other stable pairs. On bounded connected
 planar Lipschitz domains with whole-side fitted essentials and an exposed
 open natural boundary, rectangular and triangular Taylor–Hood use a
 uniform full-pressure pencil interval. The two fitted rectangular
@@ -222,7 +223,8 @@ deps = ["theorem_4_7", "stokesFittedTaylorHoodSpectralEquivalence",
         "stokesTriangularNaturalOutletP2P1_uniform_schur",
         "stokesRectangularNaturalOutletQ1Q1_uniform_schur",
         "stokesRectangularNaturalOutletQ1P0_uniform_schur",
-        "stokesRectangularOutletSubintervalQ1P0_uniform_schurForm", "TetrahedralTaylorHood.schur_uniform"]
+        "stokesRectangularOutletSubintervalQ1P0_uniform_schurForm", "TetrahedralTaylorHood.schur_uniform",
+        "stokesBrickQ2PMinusOne_schur_load_inertia"]
 
 [[node]]
 id = 'stokesRectangleQ1P0JumpMatrix'

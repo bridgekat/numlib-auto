@@ -173,7 +173,7 @@ set_option maxHeartbeats 2500000 in
 /-- With an arbitrary hydrostatic coefficient vector, compatibility of the
 assembled lifted load is equivalent to zero total outward flux. -/
 theorem stokesMatrixForms_enclosed_load_iff_flux
-    {D : Opens (FlowSpace 2)} [IsFiniteMeasure (volume.restrict (D : Set (FlowSpace 2)))]
+    {D : Opens (FlowSpace d)} [IsFiniteMeasure (volume.restrict (D : Set (FlowSpace d)))]
     {U : Submodule ℝ (StokesVelocity D)} {P : Submodule ℝ (StokesPressure D)}
     [DecidableEq p] (φ : Basis v ℝ U) (ψ : Basis p ℝ P)
     {B : BoundaryData D} (T : B.TraceFamily) (C : Matrix p p ℝ) (hC : C.PosSemidef)
