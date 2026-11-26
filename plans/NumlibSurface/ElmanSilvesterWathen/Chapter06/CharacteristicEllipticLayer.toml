@@ -1,0 +1,37 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "characteristicEllipticOperator"
+source = 'elman2014finite, §6.1, full diffusion and vertical convection'
+
+[[node]]
+id = "characteristicElliptic_nonpos"
+source = 'elman2014finite, Example 6.1.2, mixed-boundary comparison on a downstream strip'
+
+[[node]]
+id = "CharacteristicEllipticRegular"
+source = 'elman2014finite, Example 6.1.2, classical coordinate regularity for comparison'
+
+[[node]]
+id = "characteristicElliptic_nonneg_of_data"
+source = 'elman2014finite, Example 6.1.2, nonnegative wall defect'
+
+[[node]]
+id = "characteristicEllipticUpper"
+source = 'elman2014finite, Example 6.1.2, exponential transverse upper barrier'
+
+[[node]]
+id = "characteristicElliptic_defect_le_upper"
+source = 'elman2014finite, Example 6.1.2, upper comparison under mixed boundary data'
+
+[[node]]
+id = "example612VerticalSpeed"
+source = 'elman2014finite, Example 6.1.2, vertical wind'
+
+[[node]]
+id = "example612_ifiss_wind_distance_coordinates"
+source = 'elman2014finite, Example 6.1.2, translation to wall and inlet distances'
+
+[[node]]
+id = "characteristicEllipticLayer_example_6_1_2"
+source = 'elman2014finite, Example 6.1.2, two-sided square-root width for the full elliptic problem'
