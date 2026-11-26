@@ -287,53 +287,63 @@ theorem exists_stokesRectangleOutletSubinterval_H2_fluxTest (R : PoissonRectangl
     toLowerOrder ℝ (basisFun (Fin 2) ℝ).toBasis 2 R.cell volume (by decide : 2 ≤ 3) (u i)
   exact ⟨u₂, f, hrep, hcont, hzero, hflux⟩
 
-set_option maxHeartbeats 7200000 in
--- Compare physical fluxes by the continuous pressure row in the full Sobolev norm.
-/-- A prescribed nonempty outlet subinterval gives mesh-uniform full-pressure
-inf–sup on all sufficiently fine aspect-bounded meshes fitting its essential
-complement with full sides. The mesh-size threshold and the stability constant
-depend only on the fixed rectangle, outlet and aspect bound. -/
-theorem stokesRectangleOutletSubintervalQ2Q1_uniform_infSup
-    (R : PoissonRectangle) (k : Fin 2) (upper : Bool) {a b ρ : ℝ}
-    (ha : R.coordLower (k + 1) ≤ a) (hab : a < b) (hb : b ≤ R.coordUpper (k + 1))
-    (hρ : 1 ≤ ρ) :
-    let Γ := (stokesRectangleOutletSubinterval R k upper a b)ᶜ
+set_option maxHeartbeats 8300000 in
+-- Use an enclosed mean-free divergence test and a fitted interpolation of the fixed flux field.
+/-- On a bounded connected Lipschitz domain, a smooth homogeneous essential
+velocity with positive physical outlet flux yields mesh-uniform full-pressure
+Taylor–Hood stability on sufficiently fine aspect-bounded fitted rectangles. -/
+theorem stokesRectQ2Q1MixedUniformInfSup_of_smoothField
+    {Ω : Opens V} {B : BoundaryData Ω} (T : B.TraceFamily)
+    (hLipschitz : IsLipschitzDomain (Ω : Set V)) (hconn : IsConnected (Ω : Set V))
+    (hreg : interior (closure (Ω : Set V)) = (Ω : Set V))
+    {Γ : Set V} (hΓ : MeasurableSet Γ) (hessential : B.σ Γ ≠ 0)
+    {ρ : ℝ} (hρ : 1 ≤ ρ)
+    (u : Fin 2 → SobolevEuclidean 2 3 2 Ω) (f : Fin 2 → V → ℝ)
+    (hrep : ∀ i, fn (u i) =ᵐ[volume.restrict (Ω : Set V)] f i)
+    (hfc : ∀ i, ContinuousOn (f i) (closure (Ω : Set V)))
+    (hzero : ∀ i, EqOn (f i) 0 (frontier (Ω : Set V) ∩ Γ))
+    (htrace : H3to1 (WithLp.toLp 2 u) ∈ (stokesBoundaryTrace Ω T Γ).ker)
+    (hflux : 0 < stokesBoundaryFlux Ω B T (H3to1 (WithLp.toLp 2 u))) :
     ∃ ε > 0, ∃ β > 0, ∀ {I : Type*} [Fintype I] [Nontrivial I]
-      (M : PoissonRectangleQ1Mesh R.cell I) (_S : PoissonRectangleSideRefinement M),
+      (M : PoissonRectangleQ1Mesh Ω I) (_S : PoissonRectangleSideRefinement M),
       (∀ i, (M.cells i).aspect ≤ ρ) → stokesRectangleEssentialBoundaryFitted M Γ →
       M.meshSize ≤ ε →
       ∀ p : stokesRectangleQ1PressureSpace M,
-        β * ‖p‖ ≤ ‖(stokesPressureForm R.cell (p : StokesPressure R.cell)).comp
-          (stokesRectangleQ2MixedTestSpace M T[R] Γ).subtypeL‖ := by
-  let Γ := (stokesRectangleOutletSubinterval R k upper a b)ᶜ
-  have hΓ : MeasurableSet Γ := (measurableSet_stokesRectangleOutletSubinterval R k upper a b).compl
-  have hpos : 0 < (B[R]).σ Γ :=
-    (stokesRectangleOutlet_compl_measure_pos R k upper).trans_le
-      (measure_mono (compl_subset_compl.mpr inter_subset_left))
-  obtain ⟨α, hα, hcoer⟩ := stokesRectangleEnclosure_mixedVelocity_coercive R hpos.ne'
-  obtain ⟨u, f, hrep, hfc, hzero, htrace, hflux⟩ :=
-    exists_smoothOutletSubinterval_test R k upper ha hab hb
+        β * ‖p‖ ≤ ‖(stokesPressureForm Ω (p : StokesPressure Ω)).comp
+          (stokesRectangleQ2MixedTestSpace M T Γ).subtypeL‖ := by
+  let := B.isFiniteMeasure_volume_restrict
+  obtain ⟨α, hα, hcoer⟩ := stokesMixedVelocity_coercive T hLipschitz hconn.isPreconnected hessential
   obtain ⟨C, hC, happrox⟩ := exists_stokesRectangleQ2VelocityInterpolation_gradNorm_le
   let U := H3to1 (WithLp.toLp 2 u)
-  let F := stokesPressureForm R.cell (stokesConstantPressure R.cell)
-  let δ := stokesBoundaryFlux R.cell B[R] T[R] U / 2
+  let F := stokesPressureForm Ω (stokesConstantPressure Ω)
+  let δ := stokesBoundaryFlux Ω B T U / 2
   have hδ : 0 < δ := by dsimp [δ]; positivity
   let L := C * ρ * Real.sqrt (∑ i, poissonTopDerivativeSq (u i)) / Real.sqrt α
   have hL : 0 ≤ L := by dsimp [L]; positivity
   let ε := min 1 (δ / ((‖F‖ + 1) * (L + 1)))
   have hε : 0 < ε := lt_min zero_lt_one (by positivity)
-  obtain ⟨β, hβ, hinf⟩ := stokesRectangleEnclosureQ2Q1_uniformInfSup_of_flux R Γ
-    hρ hδ (show 0 ≤ ‖U‖ + L from add_nonneg (norm_nonneg _) hL)
+  obtain ⟨D, hD, G, hGnorm, hG⟩ := exists_stokesDivergenceRightInverse_lipschitzDomain
+    hLipschitz B.isBounded hconn
+  have hdiv (p : stokesMeanZeroPressure Ω) : ∃ v : stokesZeroBoundaryVelocity Ω,
+      ‖v‖ ≤ D * ‖p‖ ∧ ‖p‖ ^ 2 ≤ stokesPressureForm Ω (p : StokesPressure Ω) v := by
+    refine ⟨G p, (G.le_opNorm p).trans (mul_le_mul_of_nonneg_right hGnorm (norm_nonneg _)), ?_⟩
+    change ‖p‖ ^ 2 ≤ ⟪(p : StokesPressure Ω), stokesDivergence Ω (G p)⟫_ℝ
+    rw [show stokesDivergence Ω (G p) = (p : StokesPressure Ω) from
+      congrArg Subtype.val (hG p)]
+    exact (real_inner_self_eq_norm_sq (p : StokesPressure Ω)).ge
+  obtain ⟨β, hβ, hinf⟩ := stokesRectQ2Q1MixedUniformInfSup_of_flux Ω T Γ
+    hreg hconn.isPreconnected hρ hD.le hδ
+    (show 0 ≤ ‖U‖ + L from add_nonneg (norm_nonneg _) hL) hdiv
   refine ⟨ε, hε, β, hβ, ?_⟩
   intro I _ _ M S hshape hfit hm p
   refine hinf M S hshape ?_ p
   let W := stokesRectangleQ2VelocityInterpolant M f
-  have hW : W ∈ stokesRectangleQ2MixedTestSpace M T[R] Γ :=
-    stokesRectangleQ2VelocityInterpolant_mem_mixed_of_fitted M T[R] hΓ hfit f hzero
+  have hW : W ∈ stokesRectangleQ2MixedTestSpace M T Γ :=
+    stokesRectangleQ2VelocityInterpolant_mem_mixed_of_fitted M T hΓ hfit f hzero
   let e := U - W
-  have he : e ∈ (stokesBoundaryTrace R.cell T[R] Γ).ker := sub_mem htrace hW.2
+  have he : e ∈ (stokesBoundaryTrace Ω T Γ).ker := sub_mem htrace hW.2
   have hco := hcoer ⟨e, he⟩
-  change α * ‖e‖ ^ 2 ≤ stokesVelocityForm R.cell e e at hco
+  change α * ‖e‖ ^ 2 ≤ stokesVelocityForm Ω e e at hco
   rw [stokesVelocityForm_self_eq_gradientNorm_sq] at hco
   have hgrad : ‖e‖ ≤ stokesVelocityGradientNorm e / Real.sqrt α := by
     apply (sq_le_sq₀ (norm_nonneg _) (by unfold stokesVelocityGradientNorm; positivity)).mp
@@ -362,20 +372,55 @@ theorem stokesRectangleOutletSubintervalQ2Q1_uniform_infSup
     _ ≤ δ := by
       have ht := hm.trans (min_le_right (1 : ℝ) (δ / ((‖F‖ + 1) * (L + 1))))
       exact (le_div_iff₀' (by positivity)).mp ht
-  have hpair (v : StokesVelocity R.cell) : F v = stokesBoundaryFlux R.cell B[R] T[R] v :=
-    stokesPressureForm_one_eq_boundaryFlux R.cell B[R] T[R] (stokesConstantPressure R.cell)
+  have hpair (v : StokesVelocity Ω) : F v = stokesBoundaryFlux Ω B T v :=
+    stokesPressureForm_one_eq_boundaryFlux Ω B T (stokesConstantPressure Ω)
       (memLp_const (1 : ℝ)).coeFn_toLp v
   refine ⟨⟨W, hW⟩, ?_, ?_⟩
   · change ‖W‖ ≤ ‖U‖ + L
     rw [show W = U - e by dsimp [e]; abel]
     exact (norm_sub_le U e).trans (add_le_add le_rfl he1)
-  · change δ ≤ stokesBoundaryFlux R.cell B[R] T[R] W
+  · change δ ≤ stokesBoundaryFlux Ω B T W
     rw [← hpair]
     have h : F e ≤ δ := (le_abs_self (F e)).trans (by simpa only [Real.norm_eq_abs] using heflux)
     change F (U - W) ≤ δ at h
     rw [map_sub, hpair U] at h
     dsimp only [δ] at h ⊢
     linarith only [h]
+
+set_option maxHeartbeats 7200000 in
+-- Compare physical fluxes by the continuous pressure row in the full Sobolev norm.
+/-- A prescribed nonempty outlet subinterval gives mesh-uniform full-pressure
+inf–sup on all sufficiently fine aspect-bounded meshes fitting its essential
+complement with full sides. The mesh-size threshold and the stability constant
+depend only on the fixed rectangle, outlet and aspect bound. -/
+theorem stokesRectangleOutletSubintervalQ2Q1_uniform_infSup
+    (R : PoissonRectangle) (k : Fin 2) (upper : Bool) {a b ρ : ℝ}
+    (ha : R.coordLower (k + 1) ≤ a) (hab : a < b) (hb : b ≤ R.coordUpper (k + 1))
+    (hρ : 1 ≤ ρ) :
+    let Γ := (stokesRectangleOutletSubinterval R k upper a b)ᶜ
+    ∃ ε > 0, ∃ β > 0, ∀ {I : Type*} [Fintype I] [Nontrivial I]
+      (M : PoissonRectangleQ1Mesh R.cell I) (_S : PoissonRectangleSideRefinement M),
+      (∀ i, (M.cells i).aspect ≤ ρ) → stokesRectangleEssentialBoundaryFitted M Γ →
+      M.meshSize ≤ ε →
+      ∀ p : stokesRectangleQ1PressureSpace M,
+        β * ‖p‖ ≤ ‖(stokesPressureForm R.cell (p : StokesPressure R.cell)).comp
+          (stokesRectangleQ2MixedTestSpace M T[R] Γ).subtypeL‖ := by
+  let Γ := (stokesRectangleOutletSubinterval R k upper a b)ᶜ
+  have hΓ : MeasurableSet Γ := (measurableSet_stokesRectangleOutletSubinterval R k upper a b).compl
+  have hpos : 0 < (B[R]).σ Γ :=
+    (stokesRectangleOutlet_compl_measure_pos R k upper).trans_le
+      (measure_mono (compl_subset_compl.mpr inter_subset_left))
+  obtain ⟨u, f, hrep, hfc, hzero, htrace, hflux⟩ :=
+    exists_smoothOutletSubinterval_test R k upper ha hab hb
+  have hconn : IsConnected (R.cell : Set V) := by
+    refine ⟨⟨R.center, ?_⟩, R.convex_cell.isPreconnected⟩
+    rw [R.mem_cell_iff_coords]
+    intro i
+    fin_cases i <;>
+      dsimp [PoissonRectangle.coordLower, PoissonRectangle.coordUpper, mem_Ioo] <;>
+      constructor <;> linarith [R.width_pos, R.height_pos]
+  exact stokesRectQ2Q1MixedUniformInfSup_of_smoothField T[R] R.isLipschitzDomain_cell
+    hconn R.regularOpen_cell hΓ hpos.ne' hρ u f hrep hfc hzero htrace hflux
 
 end
 end ElmanSilvesterWathen.Chapter03

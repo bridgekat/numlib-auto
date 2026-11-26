@@ -11,3 +11,7 @@ source = 'elman2014finite, (3.135) and Theorem 3.14, physical Q₁ outlet flux'
 [[node]]
 id = 'stokesRectangleOutletSubintervalQ1Q1_uniform_bStable'
 source = 'elman2014finite, (3.135) and Theorem 3.14, full-pressure outlet B-stability'
+
+[[node]]
+id = 'stokesQ1_exists_uniform_fluxLift_of_smoothField'
+source = 'elman2014finite, Theorems 3.11 and 3.14, homogeneous fitted bilinear flux transfer'

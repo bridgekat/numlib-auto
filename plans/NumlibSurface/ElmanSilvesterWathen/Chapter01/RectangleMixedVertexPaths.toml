@@ -1,5 +1,4 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
-desc = "Whole-side vertex chains for mixed boundary data on fitted rectangular meshes."
 
 [[node]]
 id = "PoissonRectangleNoPinchedVertices"
@@ -20,3 +19,7 @@ source = "elman2014finite, Lemma 1.26, geometric criterion at boundary vertices"
 [[node]]
 id = "poissonRectangle_noPinchedVertices_of_convex"
 source = "elman2014finite, Lemma 1.26, convex fitted domains"
+
+[[node]]
+id = 'poissonRectangle_noPinchedVertices_of_isLipschitzDomain'
+source = 'elman2014finite, Theorems 1.19 and 3.6, fitted vertex regularity on planar Lipschitz domains'

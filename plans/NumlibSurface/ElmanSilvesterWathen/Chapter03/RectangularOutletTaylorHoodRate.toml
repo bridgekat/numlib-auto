@@ -7,3 +7,7 @@ source = 'elman2014finite, §3.4.1, Theorem 3.6 and (3.118)–(3.120) with a ful
 [[node]]
 id = 'theorem_3_6_rectangularOutletSubinterval'
 source = 'elman2014finite, §3.4.1, Theorem 3.6 on sufficiently fine fitted subinterval meshes'
+
+[[node]]
+id = 'stokesFittedRectangles_secondOrder_of_uniformInfSup'
+source = 'elman2014finite, Theorem 3.6, fitted nodal representatives and physical mixed error rate'

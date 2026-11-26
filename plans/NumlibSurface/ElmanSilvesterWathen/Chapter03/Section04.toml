@@ -76,20 +76,22 @@ deps = ["macroelementsAndProjection", "macroelementStability",
 [[node]]
 id = 'macroelementGlobalInfSup'
 kind = 'theorem'
-desc = 'The ambient L² split, exact coarse test, and physical uniform pressure stability are proved for the enclosed fitted rectangular Taylor–Hood pair and for fitted conforming angle-regular triangular Taylor–Hood meshes with at least three cells. A physical flux test gives full pressure stability for whole-side rectangular outlets and for a fixed fitted outlet subinterval on sufficiently fine meshes. Extend the uniform flux test to more general mixed-boundary domains.'
+desc = 'The ambient L² split, exact coarse test, and physical uniform pressure stability are proved for the enclosed fitted rectangular Taylor–Hood pair and for fitted conforming angle-regular triangular Taylor–Hood meshes with at least three cells. A physical flux test gives full pressure stability for whole-side rectangular outlets and for a fixed fitted outlet subinterval on sufficiently fine meshes. On fitted rectangular meshes of bounded connected planar Lipschitz domains, a local natural ball with a uniformly outward velocity component gives the full-pressure Taylor–Hood bound. Extend the result to broader mixed boundary splits.'
 source = 'elman2014finite, §3.4.1, (3.127)–(3.129)'
 deps = ["lemma_3_7", "lemma_3_8_fitted_rectangles", "poiseuilleOutletQ2Q1_uniform_infSup",
         "stokesTriangleP2P1_uniformInfSup_overlappingTriples",
-        "stokesRectangleOutletQ2Q1_uniform_infSup", "stokesRectangleOutletSubintervalQ2Q1_uniform_infSup"]
+        "stokesRectangleOutletQ2Q1_uniform_infSup", "stokesRectangleOutletSubintervalQ2Q1_uniform_infSup",
+        "stokesRectQ2Q1MixedUniformInfSup_of_naturalOutletPatch"]
 
 [[node]]
 id = 'theorem_3_6'
 kind = 'theorem'
-desc = 'The homogeneous enclosed physical second-order rate and mesh-uniform pressure inf-sup are proved for connected regular-open fitted rectangular domains with at least two cells, including bounded planar Lipschitz enclosures. The triangular analogue gives a second-order H¹ velocity and L² pressure rate on fitted angle-regular triangulations with at least three cells. Fitted rectangular whole-side outlets and fixed fitted subinterval outlets have the second-order rate in the full pressure norm for matching nonhomogeneous essential velocity data. Extend the rate to broader admissible mixed boundaries.'
+desc = 'The homogeneous enclosed physical second-order rate and mesh-uniform pressure inf-sup are proved for connected regular-open fitted rectangular domains with at least two cells, including bounded planar Lipschitz enclosures. The triangular analogue gives a second-order H¹ velocity and L² pressure rate on fitted angle-regular triangulations with at least three cells. Fitted rectangular whole-side outlets and fixed fitted subinterval outlets have the second-order rate in the full pressure norm for matching nonhomogeneous essential velocity data. On planar Lipschitz domains with whole-side fitted rectangular meshes and a positive-measure outward natural patch, the full-pressure rate uses continuous physical nodal representatives from the no-pinched-vertex property. Extend the rate to broader admissible mixed boundaries.'
 source = 'elman2014finite, Theorem 3.6, (3.118)–(3.120)'
 deps = ["theorem_3_1", "macroelementGlobalInfSup", "theorem_3_6_poiseuilleOutlet",
         "theorem_3_6_enclosed_triangular_lipschitz", "theorem_3_6_rectangularOutlet",
-        "theorem_3_6_rectangularOutletSubinterval"]
+        "theorem_3_6_rectangularOutletSubinterval",
+        "theorem_3_6_rectangularMeshes_naturalOutletPatch"]
 
 [[node]]
 id = 'theorem_3_11'

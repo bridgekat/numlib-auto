@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.Analysis.Sobolev.LipschitzStarShapedCover
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleCoordinates
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleEdgeResidual
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingGradient
@@ -312,6 +313,19 @@ theorem poissonRectangle_noPinchedVertices_of_convex {Ω : Opens V} {I : Type*}
   intro z _ r hr
   exact ⟨Metric.ball z.val r, Metric.isOpen_ball, Metric.mem_ball_self hr, Subset.rfl,
     (hΩ.inter (convex_ball z.val r)).isPreconnected⟩
+
+/-- Boundary graph neighborhoods exclude pinched vertices on a whole-side
+fitted rectangular mesh of a planar Lipschitz domain. -/
+theorem poissonRectangle_noPinchedVertices_of_isLipschitzDomain
+    {Ω : Opens V} {I : Type*} (M : PoissonRectangleQ1Mesh Ω I)
+    (hΩ : IsLipschitzDomain (d := 1) (Ω : Set V)) : PoissonRectangleNoPinchedVertices M := by
+  apply poissonRectangle_noPinchedVertices_of_locally_preconnected M
+  intro z hz r hr
+  obtain ⟨δ, hδ, hgraph⟩ := hΩ.isBoundaryOfClass z.val hz
+  obtain ⟨U, hU, hzU, hUr, c, ρ, hρ, hball, hstar⟩ :=
+    hgraph.exists_starShaped_neighborhood_subset_ball Ω.isOpen hz hδ hr
+  have hc : c ∈ Metric.ball c ρ := Metric.mem_ball_self hρ
+  exact ⟨U, hU, hzU, hUr, ((hstar c hc).isPathConnected (hball hc)).isConnected.isPreconnected⟩
 
 end
 

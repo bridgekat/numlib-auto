@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleH2Continuity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleOutletTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletSubinterval
 
@@ -31,50 +32,59 @@ local notation "H3to1" => navierStokesVelocityToH1 _ (by decide : 1 ≤ 3)
 
 set_option maxHeartbeats 6600000 in
 -- Both boundary restrictions and the interpolants are evaluated in physical Sobolev spaces.
-private theorem rectangularEnclosure_secondOrder_of_infSup (R : PoissonRectangle)
+/-- On Lipschitz domains the physical fitted rectangles furnish the continuous
+nodal representatives needed for the uniform mixed Taylor–Hood rate. -/
+theorem stokesFittedRectangles_secondOrder_of_uniformInfSup
+    {Ω : Opens V} {B : BoundaryData Ω} (T : B.TraceFamily)
+    (hLipschitz : IsLipschitzDomain (Ω : Set V))
+    (hreg : interior (closure (Ω : Set V)) = (Ω : Set V))
     (Γ : Set V) {ρ α β : ℝ} (hρ : 1 ≤ ρ) (hα : 0 < α) (hβ : 0 < β)
-    (hcoer : ∀ v : (stokesBoundaryTrace R.cell T[R] Γ).ker,
-      α * ‖v‖ ^ 2 ≤ stokesVelocityForm R.cell v v) :
+    (hcoer : ∀ v : (stokesBoundaryTrace Ω T Γ).ker,
+      α * ‖v‖ ^ 2 ≤ stokesVelocityForm Ω v v) :
     ∃ C > 0, ∀ {I : Type*} [Fintype I] [Nontrivial I]
-      (M : PoissonRectangleQ1Mesh R.cell I) (_S : PoissonRectangleSideRefinement M),
+      (M : PoissonRectangleQ1Mesh Ω I) (_S : PoissonRectangleSideRefinement M),
       (∀ i, (M.cells i).aspect ≤ ρ) →
       (∀ p : stokesRectangleQ1PressureSpace M,
-        β * ‖p‖ ≤ ‖(stokesPressureForm R.cell (p : StokesPressure R.cell)).comp
-          (stokesRectangleQ2MixedTestSpace M T[R] Γ).subtypeL‖) →
-      ∀ (u : Fin 2 → H[3,R]) (p : H[2,R])
-        (wD : StokesBoundaryValues ((B[R]).σ.restrict Γ))
-        (sN : StokesBoundaryValues ((B[R]).σ.restrict Γᶜ))
-        (body : StokesVelocity R.cell →L[ℝ] ℝ),
-      stokesBoundaryTrace R.cell T[R] Γ (H3to1 (WithLp.toLp 2 u)) = wD →
-      let ℓ := body + stokesWeakLoad R.cell (stokesBoundaryTrace R.cell T[R] Γᶜ) sN
-      (∀ (v : (stokesBoundaryTrace R.cell T[R] Γ).ker) (q : StokesPressure R.cell),
-        stokesMixedForms R.cell (H3to1 (WithLp.toLp 2 u), weakDeriv p 0) (v, q) = ℓ v) →
+        β * ‖p‖ ≤ ‖(stokesPressureForm Ω (p : StokesPressure Ω)).comp
+          (stokesRectangleQ2MixedTestSpace M T Γ).subtypeL‖) →
+      ∀ (u : Fin 2 → SobolevEuclidean 2 3 2 Ω) (p : SobolevEuclidean 2 2 2 Ω)
+        (wD : StokesBoundaryValues (B.σ.restrict Γ))
+        (sN : StokesBoundaryValues (B.σ.restrict Γᶜ))
+        (body : StokesVelocity Ω →L[ℝ] ℝ),
+      stokesBoundaryTrace Ω T Γ (H3to1 (WithLp.toLp 2 u)) = wD →
+      let ℓ := body + stokesWeakLoad Ω (stokesBoundaryTrace Ω T Γᶜ) sN
+      (∀ (v : (stokesBoundaryTrace Ω T Γ).ker) (q : StokesPressure Ω),
+        stokesMixedForms Ω (H3to1 (WithLp.toLp 2 u), weakDeriv p 0) (v, q) = ℓ v) →
       ∃ f : Fin 2 → V → ℝ,
-        (∀ a, fn (u a) =ᵐ[μ[R]] f a) ∧
-        (∀ a, ContinuousOn (f a) (closure (R.cell : Set V))) ∧
-        (∀ a, (wD a : V → ℝ) =ᵐ[(B[R]).σ.restrict Γ] f a) ∧
+        (∀ a, fn (u a) =ᵐ[volume.restrict (Ω : Set V)] f a) ∧
+        (∀ a, ContinuousOn (f a) (closure (Ω : Set V))) ∧
+        (∀ a, (wD a : V → ℝ) =ᵐ[B.σ.restrict Γ] f a) ∧
         let lift := stokesRectangleQ2VelocityInterpolant M f
-        ∃! y : StokesDiscretePair R.cell (stokesRectangleQ2MixedTestSpace M T[R] Γ)
+        ∃! y : StokesDiscretePair Ω (stokesRectangleQ2MixedTestSpace M T Γ)
             (stokesRectangleQ1PressureSpace M),
-          mixedStokesGalerkin R.cell ℓ lift y.fst y.snd ∧
+          mixedStokesGalerkin Ω ℓ lift y.fst y.snd ∧
           stokesVelocityGradientNorm (H3to1 (WithLp.toLp 2 u) - (lift + y.fst.val)) +
-            ‖weakDeriv p 0 - (y.snd : StokesPressure R.cell)‖ ≤ C * M.meshSize ^ 2 *
+            ‖weakDeriv p 0 - (y.snd : StokesPressure Ω)‖ ≤ C * M.meshSize ^ 2 *
               (Real.sqrt (∑ a : Fin 2, poissonTopDerivativeSq (u a)) +
                 Real.sqrt (poissonHessianSq p)) := by
-  obtain ⟨C, hC, hrate⟩ := theorem_3_6_rectangularMixed_of_uniformInfSup T[R] Γ hρ hα hβ hcoer
+  obtain ⟨C, hC, hrate⟩ := theorem_3_6_rectangularMixed_of_uniformInfSup T Γ hρ hα hβ hcoer
   refine ⟨C, hC, ?_⟩
   intro I _ _ M S ha hstab u p wD sN body hw ℓ hweak
-  let u₂ (a : Fin 2) : H[2,R] :=
-    toLowerOrder ℝ (basisFun (Fin 2) ℝ).toBasis 2 R.cell volume (by decide : 2 ≤ 3) (u a)
-  choose f hf hfc using fun a => poissonRectangle_H2_exists_continuous_representative R (u₂ a)
-  obtain ⟨g, hg, hgc⟩ := poissonRectangle_H2_exists_continuous_representative R p
+  let u₂ (a : Fin 2) : SobolevEuclidean 2 2 2 Ω :=
+    toLowerOrder ℝ (basisFun (Fin 2) ℝ).toBasis 2 Ω volume (by decide : 2 ≤ 3) (u a)
+  have hI := M.triangulation.interiorEdgesSubset_of_regularOpen hreg
+  have hno := poissonRectangle_noPinchedVertices_of_isLipschitzDomain M hLipschitz
+  choose f hf hfc using fun a =>
+    poissonRectangle_H2_exists_continuous_representative_of_noPinch M S hI hno (u₂ a)
+  obtain ⟨g, hg, hgc⟩ :=
+    poissonRectangle_H2_exists_continuous_representative_of_noPinch M S hI hno p
   refine ⟨f, hf, hfc, fun a => ?_, hrate M S ha hstab u p f g hf hg hfc hgc _ hweak⟩
   let U := H3to1 (WithLp.toLp 2 u)
-  have hwa : wD a = poissonBoundaryTrace T[R] Γ (U a) := by
+  have hwa : wD a = poissonBoundaryTrace T Γ (U a) := by
     rw [← hw, stokesBoundaryTrace_apply]
   rw [hwa]
-  exact (poissonBoundaryTrace_ae_eq T[R] Γ (U a)).trans
-    (ae_restrict_of_ae (T[R].traceL_ae_eq 2 ENNReal.ofNat_ne_top (U a) (f a) (hf a) (hfc a)))
+  exact (poissonBoundaryTrace_ae_eq T Γ (U a)).trans
+    (ae_restrict_of_ae (T.traceL_ae_eq 2 ENNReal.ofNat_ne_top (U a) (f a) (hf a) (hfc a)))
 
 set_option maxHeartbeats 6600000 in
 -- The essential and natural trace spaces use different restricted surface measures.
@@ -115,7 +125,8 @@ theorem theorem_3_6_rectangularOutlet (R : PoissonRectangle) (k : Fin 2) (upper 
   obtain ⟨β, hβ, hinf⟩ := stokesRectangleOutletQ2Q1_uniform_infSup R k upper hρ
   obtain ⟨α, hα, hcoer⟩ := stokesRectangleEnclosure_mixedVelocity_coercive R
     (stokesRectangleOutlet_compl_measure_pos R k upper).ne'
-  obtain ⟨C, hC, hrate⟩ := rectangularEnclosure_secondOrder_of_infSup R Γ hρ hα hβ hcoer
+  obtain ⟨C, hC, hrate⟩ := stokesFittedRectangles_secondOrder_of_uniformInfSup T[R]
+    R.isLipschitzDomain_cell R.regularOpen_cell Γ hρ hα hβ hcoer
   exact ⟨C, hC, fun M S ha => hrate M S ha (hinf M S ha)⟩
 
 set_option maxHeartbeats 6600000 in
@@ -161,7 +172,8 @@ theorem theorem_3_6_rectangularOutletSubinterval (R : PoissonRectangle)
     (stokesRectangleOutlet_compl_measure_pos R k upper).trans_le
       (measure_mono (compl_subset_compl.mpr inter_subset_left))
   obtain ⟨α, hα, hcoer⟩ := stokesRectangleEnclosure_mixedVelocity_coercive R hΓ.ne'
-  obtain ⟨C, hC, hrate⟩ := rectangularEnclosure_secondOrder_of_infSup R Γ hρ hα hβ hcoer
+  obtain ⟨C, hC, hrate⟩ := stokesFittedRectangles_secondOrder_of_uniformInfSup T[R]
+    R.isLipschitzDomain_cell R.regularOpen_cell Γ hρ hα hβ hcoer
   exact ⟨ε, hε, C, hC, fun M S hshape hfit hm => hrate M S hshape (hinf M S hshape hfit hm)⟩
 
 end

@@ -47,3 +47,7 @@ source = 'elman2014finite, §§3.3.1 and 3.4.1, uniform full-pressure stability'
 [[node]]
 id = 'stokesRectangleEnclosure_mixedVelocity_coercive'
 source = 'elman2014finite, Proposition 1.6 and §3.4.1, positive essential side measure'
+
+[[node]]
+id = 'stokesMixedVelocity_coercive'
+source = 'elman2014finite, §3.4, full-norm coercivity with positive essential trace'

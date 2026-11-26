@@ -37,6 +37,71 @@ theorem stokesRectangleOutletSubinterval_full (R : PoissonRectangle)
   inter_eq_left.mpr fun _ hx => hx.2
 
 set_option maxHeartbeats 6500000 in
+-- The fixed physical pressure row controls the change in boundary flux.
+/-- A fixed H² velocity with positive physical flux and vanishing fitted
+essential data gives uniformly bounded Q₁ outlet lifts on fine meshes. -/
+theorem stokesQ1_exists_uniform_fluxLift_of_smoothField
+    {Ω : Opens V} {B : BoundaryData Ω} (T : B.TraceFamily)
+    {Γ : Set V} (hΓ : MeasurableSet Γ) {ρ : ℝ} (hρ : 1 ≤ ρ)
+    (u : Fin 2 → SobolevEuclidean 2 2 2 Ω) (f : Fin 2 → V → ℝ)
+    (hf : ∀ i, fn (u i) =ᵐ[volume.restrict (Ω : Set V)] f i)
+    (hcont : ∀ i, ContinuousOn (f i) (closure (Ω : Set V)))
+    (hzero : ∀ i, EqOn (f i) 0 (frontier (Ω : Set V) ∩ Γ))
+    (hflux : 0 < stokesBoundaryFlux Ω B T (stokesVelocityOfH2 Ω u)) :
+    ∃ ε > 0, ε ≤ 1 ∧ ∃ K ≥ 0, ∃ δ > 0, ∀ {I : Type*} [Fintype I] [Nonempty I]
+      (M : PoissonRectangleQ1Mesh Ω I),
+      (∀ i, (M.cells i).aspect ≤ ρ) → stokesRectangleEssentialBoundaryFitted M Γ →
+      M.meshSize ≤ ε →
+      ∃ w : stokesRectangleQ1MixedTestSpace M T Γ,
+        ‖w‖ ≤ K ∧ δ ≤ stokesBoundaryFlux Ω B T (w : StokesVelocity Ω) := by
+  let := B.isFiniteMeasure_volume_restrict
+  obtain ⟨C, hC, happ⟩ := exists_stokesRectangleQ1VelocityInterpolant_error_le
+  let U := stokesVelocityOfH2 Ω u
+  let F := stokesPressureForm Ω (stokesConstantPressure Ω)
+  let δ := stokesBoundaryFlux Ω B T U / 2
+  let L := C * ρ * Real.sqrt (∑ i, poissonHessianSq (u i))
+  have hL : 0 ≤ L := mul_nonneg (mul_nonneg hC.le (zero_le_one.trans hρ)) (Real.sqrt_nonneg _)
+  have hδ : 0 < δ := div_pos hflux (by norm_num)
+  let D := (‖F‖ + 1) * (L + 1)
+  have hD : 0 < D := mul_pos (add_pos_of_nonneg_of_pos (norm_nonneg _) zero_lt_one)
+    (add_pos_of_nonneg_of_pos hL zero_lt_one)
+  let ε := min 1 (δ / D)
+  refine ⟨ε, lt_min zero_lt_one (div_pos hδ hD), min_le_left _ _, ‖U‖ + L,
+    add_nonneg (norm_nonneg _) hL, δ, hδ, ?_⟩
+  intro I _ _ M hshape hfit hm
+  let W := stokesRectangleQ1VelocityInterpolant M f
+  have hW : W ∈ stokesRectangleQ1MixedTestSpace M T Γ :=
+    stokesRectangleQ1VelocityInterpolant_mem_mixed_of_fitted M T hΓ hfit f hzero
+  have hm₁ : M.meshSize ≤ 1 := hm.trans (min_le_left _ _)
+  have hm₀ : 0 ≤ M.meshSize := by
+    obtain ⟨i⟩ := (inferInstance : Nonempty I)
+    exact ((M.cells i).width_pos.le.trans (le_max_left _ _)).trans (M.size_le_meshSize i)
+  have he : ‖U - W‖ ≤ L * M.meshSize :=
+    (happ M u f hf hcont ρ hρ hm₁ hshape).trans_eq (by dsimp only [L]; ring)
+  have he₁ : ‖U - W‖ ≤ L := he.trans
+    ((mul_le_mul_of_nonneg_left hm₁ hL).trans_eq (mul_one L))
+  have heflux : ‖F (U - W)‖ ≤ δ := calc
+    _ ≤ ‖F‖ * ‖U - W‖ := F.le_opNorm _
+    _ ≤ ‖F‖ * (L * M.meshSize) := mul_le_mul_of_nonneg_left he (norm_nonneg _)
+    _ = (‖F‖ * L) * M.meshSize := by ring
+    _ ≤ D * M.meshSize := mul_le_mul_of_nonneg_right
+      (mul_le_mul (le_add_of_nonneg_right zero_le_one) (le_add_of_nonneg_right zero_le_one)
+        hL (add_nonneg (norm_nonneg _) zero_le_one)) hm₀
+    _ ≤ δ := (le_div_iff₀' hD).mp (hm.trans (min_le_right _ _))
+  have hpair (v : StokesVelocity Ω) : F v = stokesBoundaryFlux Ω B T v :=
+    stokesPressureForm_one_eq_boundaryFlux Ω B T (stokesConstantPressure Ω)
+      (memLp_const (1 : ℝ)).coeFn_toLp v
+  refine ⟨⟨W, hW⟩, ?_, ?_⟩
+  · change ‖W‖ ≤ ‖U‖ + L
+    rw [show W = U - (U - W) by abel]
+    exact (norm_sub_le U (U - W)).trans (add_le_add le_rfl he₁)
+  · change δ ≤ stokesBoundaryFlux Ω B T W
+    have h := (le_abs_self (F (U - W))).trans (by simpa only [Real.norm_eq_abs] using heflux)
+    rw [map_sub, hpair U, hpair W] at h
+    dsimp only [δ] at h ⊢
+    linarith only [h]
+
+set_option maxHeartbeats 6500000 in
 -- The velocity interpolation compares the lifted Sobolev representatives.
 /-- A fixed nontrivial outlet admits a conforming physical Q₁ test of
 uniformly positive outward flux and uniformly bounded H¹ norm. The
@@ -59,51 +124,8 @@ theorem stokesRectangleOutletSubintervalQ1_exists_uniform_fluxLift
     (measurableSet_stokesRectangleOutletSubinterval R k upper a b).compl
   obtain ⟨u, f, hf, hcont, hzero, hflux⟩ :=
     exists_stokesRectangleOutletSubinterval_H2_fluxTest R k upper ha hab hb
-  obtain ⟨C, hC, happ⟩ := exists_stokesRectangleQ1VelocityInterpolant_error_le
-  let U := stokesVelocityOfH2 R.cell u
-  let F := stokesPressureForm R.cell (stokesConstantPressure R.cell)
-  let δ := stokesBoundaryFlux R.cell B[R] T[R] U / 2
-  let L := C * ρ * Real.sqrt (∑ i, poissonHessianSq (u i))
-  have hL : 0 ≤ L := mul_nonneg (mul_nonneg hC.le (zero_le_one.trans hρ)) (Real.sqrt_nonneg _)
-  have hδ : 0 < δ := div_pos hflux (by norm_num)
-  let D := (‖F‖ + 1) * (L + 1)
-  have hD : 0 < D := mul_pos (add_pos_of_nonneg_of_pos (norm_nonneg _) zero_lt_one)
-    (add_pos_of_nonneg_of_pos hL zero_lt_one)
-  let ε := min 1 (δ / D)
-  refine ⟨ε, lt_min zero_lt_one (div_pos hδ hD), min_le_left _ _, ‖U‖ + L,
-    add_nonneg (norm_nonneg _) hL, δ, hδ, ?_⟩
-  intro I _ _ M hshape hfit hm
-  let W := stokesRectangleQ1VelocityInterpolant M f
-  have hW : W ∈ stokesRectangleQ1MixedTestSpace M T[R] Γ :=
-    stokesRectangleQ1VelocityInterpolant_mem_mixed_of_fitted M T[R] hΓ hfit f hzero
-  have hm₁ : M.meshSize ≤ 1 := hm.trans (min_le_left _ _)
-  have hm₀ : 0 ≤ M.meshSize := by
-    obtain ⟨i⟩ := (inferInstance : Nonempty I)
-    exact ((M.cells i).width_pos.le.trans (le_max_left _ _)).trans (M.size_le_meshSize i)
-  have he : ‖U - W‖ ≤ L * M.meshSize :=
-    (happ M u f hf hcont ρ hρ hm₁ hshape).trans_eq (by dsimp only [L]; ring)
-  have he₁ : ‖U - W‖ ≤ L := he.trans
-    ((mul_le_mul_of_nonneg_left hm₁ hL).trans_eq (mul_one L))
-  have heflux : ‖F (U - W)‖ ≤ δ := calc
-    _ ≤ ‖F‖ * ‖U - W‖ := F.le_opNorm _
-    _ ≤ ‖F‖ * (L * M.meshSize) := mul_le_mul_of_nonneg_left he (norm_nonneg _)
-    _ = (‖F‖ * L) * M.meshSize := by ring
-    _ ≤ D * M.meshSize := mul_le_mul_of_nonneg_right
-      (mul_le_mul (le_add_of_nonneg_right zero_le_one) (le_add_of_nonneg_right zero_le_one)
-        hL (add_nonneg (norm_nonneg _) zero_le_one)) hm₀
-    _ ≤ δ := (le_div_iff₀' hD).mp (hm.trans (min_le_right _ _))
-  have hpair (v : U[R]) : F v = stokesBoundaryFlux R.cell B[R] T[R] v :=
-    stokesPressureForm_one_eq_boundaryFlux R.cell B[R] T[R] (stokesConstantPressure R.cell)
-      (memLp_const (1 : ℝ)).coeFn_toLp v
-  refine ⟨⟨W, hW⟩, ?_, ?_⟩
-  · change ‖W‖ ≤ ‖U‖ + L
-    rw [show W = U - (U - W) by abel]
-    exact (norm_sub_le U (U - W)).trans (add_le_add le_rfl he₁)
-  · change δ ≤ stokesBoundaryFlux R.cell B[R] T[R] W
-    have h := (le_abs_self (F (U - W))).trans (by simpa only [Real.norm_eq_abs] using heflux)
-    rw [map_sub, hpair U, hpair W] at h
-    dsimp only [δ] at h ⊢
-    linarith only [h]
+  exact stokesQ1_exists_uniform_fluxLift_of_smoothField
+    T[R] hΓ hρ u f hf hcont hzero hflux
 
 private theorem outletRect_connected (R : PoissonRectangle) : IsConnected (R.cell : Set V) := by
   refine ⟨⟨R.center, ?_⟩, R.convex_cell.isPreconnected⟩

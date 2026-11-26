@@ -318,6 +318,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleOutletTaylorHoodRa
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletTest
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletSubinterval
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletTaylorHoodRate
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.NaturalOutletTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.CompactMacroelement
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementCoarseDivergence
@@ -472,6 +473,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletConvergence
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1RectangularOutletTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1RectangularOutletFlux
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.SmoothNaturalOutletFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1RectangularOutletData
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1RectangularOutletRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedRectangularOutletPressureGradient
@@ -1182,6 +1184,7 @@ GMRES bound for exact invertible block preconditioning.
 | Chapter 3 discussion | `Chapter03.MixedKernelCoercivity`, `Chapter03.StokesConstitutive`, `Chapter03.PipePoiseuille` | Solvability on the divergence kernel, stress and traction, and circular pipe flow |
 | §4.1 Preconditioned MINRES | `Chapter04.Section01` | Weighted residuals and Uzawa |
 | §4.2 Preconditioning | `Chapter04.Section02`, `Chapter04.StokesStationary`, `Chapter04.StokesPenalty`, `Chapter04.StokesErrorNorm`, `Chapter04.TensorPressureMass`, `Chapter04.TriangularPressureMass`, `Chapter04.ChebyshevPressure`, `Chapter04.PressurePCG`, `Chapter04.TwoIntervalMinimax` | Schur bounds, error norms, pressure mass, and MINRES |
+| §3.4.1 Fitted natural outlets | `Chapter03.SmoothNaturalOutletFlux`, `Chapter03.NaturalOutletTaylorHoodRate` | Local positive flux, full-pressure Taylor–Hood stability, and the second-order fitted rate on planar Lipschitz domains |
 | §4.2 Finite element Schur bounds | `Chapter04.PhysicalStokesSchurControls`, `Chapter04.TriangularTaylorHoodSchur`, `Chapter04.TriangularP2P0Schur`, `Chapter04.FittedQ1ProjectionSchur`, `Chapter04.FittedRectangularOutletSchur`, `Chapter04.FittedRectangularOutletProjectionSchur`, `Chapter04.RectangularDiscontinuousUngauged` | Physical pressure mass comparison, hydrostatic compatibility, and uniform generalized spectra |
 | §4.2 Tetrahedral Taylor–Hood | `Chapter04.TetrahedralTaylorHoodCoordinates`, `Chapter04.TetrahedralTaylorHoodSchur` | Physical nodal bases, mass gauge, uniform Schur bounds and lifted flux compatibility on the facet-patch class |
 | §4.2.4 MINRES convergence | `Chapter04.MinresIterationScaling`, `Chapter04.MinresIntervalEnclosures` | Residual tolerances and spectral enclosures |

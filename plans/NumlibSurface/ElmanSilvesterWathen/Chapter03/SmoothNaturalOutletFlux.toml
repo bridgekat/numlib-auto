@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'exists_stokesSmoothNaturalOutletFlux'
+source = 'elman2014finite, §3.4.1, a smooth flux lift supported near an outward natural patch'
+
+[[node]]
+id = 'stokesRectQ2Q1MixedUniformInfSup_of_naturalOutletPatch'
+source = 'elman2014finite, Theorem 3.6, uniform fitted full-pressure inf–sup for a natural patch'
+
+[[node]]
+id = 'stokesQ1_exists_uniform_fluxLift_of_naturalOutletPatch'
+source = 'elman2014finite, Theorems 3.11 and 3.14, a uniform bilinear velocity flux lift on fitted meshes'

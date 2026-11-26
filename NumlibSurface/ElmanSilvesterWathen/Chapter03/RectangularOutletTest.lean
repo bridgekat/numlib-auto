@@ -350,32 +350,41 @@ theorem stokesRectangleOutletQ2Q1_uniform_infSup (R : PoissonRectangle) (k : Fin
 
 set_option maxHeartbeats 3700000 in
 -- The compact volume inclusion and the essential restriction use different measures.
-/-- Positive essential surface measure gives a fixed coercivity constant in
-the full $H^1$ norm for all homogeneous velocity tests on the rectangle. -/
-theorem stokesRectangleEnclosure_mixedVelocity_coercive (R : PoissonRectangle) {Γ : Set V}
-    (hΓ : (B[R]).σ Γ ≠ 0) :
-    ∃ α > 0, ∀ v : (stokesBoundaryTrace R.cell T[R] Γ).ker,
-      α * ‖v‖ ^ 2 ≤ stokesVelocityForm R.cell v v := by
-  have hb := rectangleEnclosure_bounded R
+/-- On a bounded connected Lipschitz domain, a positive-measure essential
+trace controls the full velocity norm by the physical gradient energy. -/
+theorem stokesMixedVelocity_coercive {Ω : Opens V} {B : BoundaryData Ω}
+    (T : B.TraceFamily) (hLipschitz : IsLipschitzDomain (Ω : Set V))
+    (hconn : IsPreconnected (Ω : Set V)) {Γ : Set V} (hΓ : B.σ Γ ≠ 0) :
+    ∃ α > 0, ∀ v : (stokesBoundaryTrace Ω T Γ).ker,
+      α * ‖v‖ ^ 2 ≤ stokesVelocityForm Ω v v := by
+  have hb := B.isBounded
   have hc := SobolevEuclidean.isCompactEmbedding_toLp_self_of_isSobolevExtensionDomain
-    (p := (2 : NNReal)) (R.isLipschitzDomain_cell.isSobolevExtensionDomain_two hb)
+    (p := (2 : NNReal)) (hLipschitz.isSobolevExtensionDomain_two hb)
     hb.measure_lt_top.ne
   rw [toLpₗ_self] at hc
-  obtain ⟨C, hC, hP⟩ := proposition_1_6 T[R] hΓ R.convex_cell.isPreconnected hc
+  obtain ⟨C, hC, hP⟩ := proposition_1_6 T hΓ hconn hc
   refine ⟨(C ^ 2)⁻¹, inv_pos.mpr (sq_pos_of_pos hC), fun v => ?_⟩
-  have hz : stokesBoundaryTrace R.cell T[R] Γ (v : StokesVelocity R.cell) = 0 := v.property
-  have hnorm (a : Fin 2) : ‖(v : StokesVelocity R.cell) a‖ ≤
-      C * gradNorm ((v : StokesVelocity R.cell) a) := by
+  have hz : stokesBoundaryTrace Ω T Γ (v : StokesVelocity Ω) = 0 := v.property
+  have hnorm (a : Fin 2) : ‖(v : StokesVelocity Ω) a‖ ≤
+      C * gradNorm ((v : StokesVelocity Ω) a) := by
     apply (hP _ ?_).2
-    have ht := congrArg (fun w : StokesBoundaryValues ((B[R]).σ.restrict Γ) => w a) hz
+    have ht := congrArg (fun w : StokesBoundaryValues (B.σ.restrict Γ) => w a) hz
     rwa [stokesBoundaryTrace_apply, PiLp.zero_apply] at ht
-  have hsum : ‖v‖ ^ 2 ≤ C ^ 2 * stokesVelocityForm R.cell v v := by
+  have hsum : ‖v‖ ^ 2 ≤ C ^ 2 * stokesVelocityForm Ω v v := by
     rw [← Submodule.norm_coe, PiLp.norm_sq_eq_of_L2, stokesVelocityForm_apply, Finset.mul_sum]
     simp only [Elliptic.dirichletForm_self_eq_gradNorm_sq]
     refine Finset.sum_le_sum fun a _ => ?_
     rw [← mul_pow]
     exact pow_le_pow_left₀ (norm_nonneg _) (hnorm a) 2
   rwa [inv_mul_eq_div, div_le_iff₀ (sq_pos_of_pos hC), mul_comm]
+
+/-- Positive essential surface measure gives a fixed coercivity constant in
+the full $H^1$ norm for all homogeneous velocity tests on the rectangle. -/
+theorem stokesRectangleEnclosure_mixedVelocity_coercive (R : PoissonRectangle) {Γ : Set V}
+    (hΓ : (B[R]).σ Γ ≠ 0) :
+    ∃ α > 0, ∀ v : (stokesBoundaryTrace R.cell T[R] Γ).ker,
+      α * ‖v‖ ^ 2 ≤ stokesVelocityForm R.cell v v :=
+  stokesMixedVelocity_coercive T[R] R.isLipschitzDomain_cell R.convex_cell.isPreconnected hΓ
 
 end
 end ElmanSilvesterWathen.Chapter03

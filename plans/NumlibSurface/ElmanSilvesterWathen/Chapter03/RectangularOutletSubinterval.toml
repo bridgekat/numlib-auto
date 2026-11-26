@@ -23,3 +23,7 @@ source = 'elman2014finite, §§3.3.1 and 3.4.1, full-pressure stability for a pr
 [[node]]
 id = 'exists_stokesRectangleOutletSubinterval_H2_fluxTest'
 source = 'elman2014finite, Theorem 3.14, smooth physical outlet flux test in the H² carrier'
+
+[[node]]
+id = 'stokesRectQ2Q1MixedUniformInfSup_of_smoothField'
+source = 'elman2014finite, §3.4.1, full-pressure fitted rectangular Taylor–Hood stability from physical flux'
