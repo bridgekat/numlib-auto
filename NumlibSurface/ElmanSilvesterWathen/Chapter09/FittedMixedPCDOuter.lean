@@ -42,24 +42,6 @@ section Coefficients
 
 variable {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
 
-private theorem scaledRightResidual
-    {l : Type*} [Fintype l] [DecidableEq l] {K M W : Matrix l l ℝ}
-    (hM : IsUnit M) (hW : IsUnit W) (b x : EuclideanSpace ℝ l) :
-    let L := (W * (K * M⁻¹) * W⁻¹).toEuclideanLin
-    W.toEuclideanLin b - L ((W * M).toEuclideanLin x) =
-      W.toEuclideanLin (b - K.toEuclideanLin x) := by
-  intro L
-  have hMd := (isUnit_iff_isUnit_det _).mp hM
-  have hWd := (isUnit_iff_isUnit_det _).mp hW
-  have he : W * (K * M⁻¹) * W⁻¹ * (W * M) = W * K := by
-    simp only [Matrix.mul_assoc, nonsing_inv_mul_cancel_left W M hWd,
-      nonsing_inv_mul M hMd, Matrix.mul_one]
-  rw [map_sub]
-  change W.toEuclideanLin b -
-      (W * (K * M⁻¹) * W⁻¹).toEuclideanLin ((W * M).toEuclideanLin x) =
-    W.toEuclideanLin b - W.toEuclideanLin (K.toEuclideanLin x)
-  rw [← toEuclideanLin_mul_apply, he, toEuclideanLin_mul_apply]
-
 /-- Mesh-relative outer convergence in the Schur and full saddle residual
 norms associated with the viscous block and the completed pressure factor. -/
 def PCDStokesOuterGMRESBound (F : Matrix n n ℝ) (B : Matrix m n ℝ) (P : Matrix m m ℝ)
@@ -119,7 +101,8 @@ private theorem pcdStokesOuterGMRESBound_of_rayleigh {F : Matrix n n ℝ} {P : M
       ((W * M).toEuclideanLin x₀) (j + 1) ((W * M).toEuclideanLin x) at hx
     have hx' := hscale ▸ hx
     have hr := pcdOuter_scaledTriangular_gmres D ha.le ha₁ hGram hx'
-    rw [← hscale, scaledRightResidual hM hW b x, scaledRightResidual hM hW b x₀] at hr
+    rw [← hscale, pcdOuterScaledRightResidual hM hW b x,
+      pcdOuterScaledRightResidual hM hW b x₀] at hr
     exact hr
 
 set_option maxHeartbeats 3100000 in
@@ -135,19 +118,8 @@ theorem pcdStokesOuterGMRESBound_of_mass_scaled (A : Matrix n n ℝ) (B : Matrix
     PCDStokesOuterGMRESBound (ν • A) B P a := by
   have hνi : 0 < ν⁻¹ := inv_pos.mpr hν
   apply pcdStokesOuterGMRESBound_of_rayleigh (hA.smul hν) (hP.symm ▸ hQ.smul hνi) B ha ha₁
-  have hFinv : (ν • A)⁻¹ = ν⁻¹ • A⁻¹ :=
-    Matrix.inv_smul' A (Units.mk0 ν hν.ne') ((isUnit_iff_isUnit_det _).mp hA.isUnit)
-  have hS : Chapter03.stokesPressureSchur (ν • A) B = ν⁻¹ • Chapter03.stokesPressureSchur A B := by
-    simp only [Chapter03.stokesPressureSchur, hFinv, Matrix.mul_smul, Matrix.smul_mul]
-  intro p
-  rw [hP, hS]
-  simp only [smul_mulVec, dotProduct_smul, smul_eq_mul]
-  obtain ⟨hlo, hhi⟩ := hB p
-  constructor
-  · rw [← mul_assoc, mul_comm a ν⁻¹, mul_assoc]
-    exact mul_le_mul_of_nonneg_left hlo hνi.le
-  · rw [← mul_assoc, mul_comm 2 ν⁻¹, mul_assoc]
-    exact mul_le_mul_of_nonneg_left hhi hνi.le
+  rw [hP]
+  exact pcdOuter_viscousRayleighBounds hA B hν hB
 
 end Coefficients
 

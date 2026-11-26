@@ -11,3 +11,7 @@ source = "elman2014finite, (4.24) and §9.4, physical gauge-restricted diagonal 
 [[node]]
 id = "fittedTaylorHoodAugmentedStokesJacobi_spectrum"
 source = "elman2014finite, Chapter 9 discussion following (9.80), fitted zero-wind diagonal-mass specialization"
+
+[[node]]
+id = "fittedFullNodalMass_diagonalBounds"
+source = "elman2014finite, (9.8) and §9.3.4, matrix energy and outer residual bounds"

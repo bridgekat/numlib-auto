@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "fittedMixedPCDOseenOuter_gmres"
+source = "elman2014finite, (9.8), (9.18) and §9.3.4, physical mixed-outlet outer convergence under a mesh-uniform small-wind condition"
+
+[[node]]
+id = "fittedMixedPCDOseenOuter_of_poincare"
+source = "elman2014finite, (9.8) and (9.18), outer bound from certified trace and Schur constants"

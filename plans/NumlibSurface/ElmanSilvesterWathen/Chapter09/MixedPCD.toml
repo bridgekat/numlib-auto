@@ -129,11 +129,14 @@ In zero wind the completed Schur factor is the scaled physical mass.
 On sufficiently fine fitted meshes, the Taylor–Hood Schur bounds give
 mesh- and viscosity-uniform weighted GMRES estimates for both the outer
 pressure Schur iteration and the full right-preconditioned saddle system.
-Extend the outer estimates to nonzero wind and other mixed geometries.
+The same fitted outlet geometry admits mesh-uniform weighted outer pressure
+and full right saddle GMRES estimates with the physical advective momentum
+operator under an explicit positive wind-to-viscosity threshold. Extend
+the estimates to larger winds and other mixed geometries.
 '''
 deps = ['pcdPressureBoundaryConditions', 'pcdMixedOseenMatrix_bilinear',
         'fittedMixedPCDPressureBasis', 'fittedMixedPCDOseen_isUnit',
         'fittedMixedPCDOseen_isUnit_of_solenoidal_complement_inflow',
         'fittedMixedPCDFullPreconditioner_isUnit',
         'fittedMixedPCDRichardsonError_iterate_le',
-        'fittedMixedPCDStokesOuter_gmres']
+        'fittedMixedPCDStokesOuter_gmres', 'fittedMixedPCDOseenOuter_gmres']

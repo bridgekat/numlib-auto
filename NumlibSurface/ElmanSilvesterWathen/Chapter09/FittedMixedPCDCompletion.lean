@@ -109,6 +109,78 @@ private theorem fittedMixedPCDComplete_smul (A : Matrix J J ℝ) (s t : ℝ) :
     s * fromBlocks A 0 0 (t • 1) (e i) (e j)
   cases e i <;> cases e j <;> simp [Matrix.fromBlocks, Matrix.smul_apply, mul_assoc]
 
+set_option maxHeartbeats 2400000 in
+-- Transport the coefficient action through the free and outlet index equivalence.
+/-- The completed block acts by the auxiliary matrix on the free
+coordinates and by the prescribed scalar on the outlet coordinates. -/
+theorem fittedMixedPCDComplete_mulVec [Finite I] (A : Matrix J J ℝ) (c : ℝ) (x : M.Vertex → ℝ) :
+    (∀ i : J, (fittedMixedPCDComplete M Γ A c *ᵥ x) i.val = (A *ᵥ fun j => x j.val) i) ∧
+    ∀ i : J₀, (fittedMixedPCDComplete M Γ A c *ᵥ x) i.val = c * x i.val := by
+  let e := fullIndex M Γ
+  let G := fromBlocks A 0 0 (c • (1 : Matrix J₀ J₀ ℝ))
+  have hre (i : J ⊕ J₀) :
+      (fittedMixedPCDComplete M Γ A c *ᵥ x) (e i) = (G *ᵥ (x ∘ e)) i := by
+    unfold Matrix.mulVec dotProduct
+    change (∑ j, G (e.symm (e i)) (e.symm j) * x j) = _
+    rw [e.symm_apply_apply]
+    exact (Fintype.sum_equiv e _ _ fun j => by rw [e.symm_apply_apply]; rfl).symm
+  have hsum : x ∘ e = Sum.elim (fun i : J => x i.val) (fun i : J₀ => x i.val) := by
+    funext i
+    cases i <;> rfl
+  constructor
+  · intro i
+    have h := hre (Sum.inl i)
+    rw [hsum, show G = _ from rfl, fromBlocks_mulVec, Sum.elim_comp_inl, Sum.elim_comp_inr,
+      zero_mulVec, add_zero] at h
+    exact h
+  · intro i
+    have h := hre (Sum.inr i)
+    rw [hsum, show G = _ from rfl, fromBlocks_mulVec, Sum.elim_comp_inl, Sum.elim_comp_inr] at h
+    rw [show e (Sum.inr i) = i.val from fittedMixedPCDIndexEquiv_inr M Γ i] at h
+    simpa only [zero_mulVec, zero_add, smul_mulVec, one_mulVec, Sum.elim_inr, Pi.smul_apply,
+      smul_eq_mul] using h
+
+set_option maxHeartbeats 2900000 in
+-- The eliminated outlet block is exactly viscosity times the completed diffusion.
+/-- The completed transport correction is the zero extension of the free
+diffusion solve with the conservative pressure transport row. -/
+theorem fittedMixedPCDComplete_transport_mulVec [Finite I]
+    (A F : Matrix J J ℝ) (hA : IsUnit A) (ν : ℝ) (x : M.Vertex → ℝ) :
+    let L := fittedMixedPCDComplete M Γ A 1
+    let G := fittedMixedPCDComplete M Γ F ν
+    (L⁻¹ * (G - ν • L)) *ᵥ x =
+      fittedMixedPCDZeroExtend M Γ (A⁻¹ *ᵥ ((F - ν • A) *ᵥ fun i => x i.val)) := by
+  intro L G
+  let r : J → ℝ := fun i => x i.val
+  let z := A⁻¹ *ᵥ ((F - ν • A) *ᵥ r)
+  let y := fittedMixedPCDZeroExtend M Γ z
+  have hz : A *ᵥ z = (F - ν • A) *ᵥ r := mulVec_nonsing_inv_mulVec hA _
+  have hL := fittedMixedPCDComplete_isUnit M Γ A hA zero_lt_one
+  have hrow (i : M.Vertex) :
+      ((G - ν • L) *ᵥ x) i = (G *ᵥ x) i - ν * (L *ᵥ x) i := by
+    rw [sub_mulVec, smul_mulVec]
+    rfl
+  change (L⁻¹ * (G - ν • L)) *ᵥ x = y
+  rw [← mulVec_mulVec]
+  apply nonsing_inv_mulVec_eq hL
+  have hAx := fittedMixedPCDComplete_mulVec M Γ A 1 x
+  have hAy := fittedMixedPCDComplete_mulVec M Γ A 1 y
+  have hFx := fittedMixedPCDComplete_mulVec M Γ F ν x
+  have hy (i : J) : y i.val = z i := dite_eq_left i.property
+  funext i
+  by_cases hi : i.val ∉ closure Γ
+  · let j : J := ⟨i, hi⟩
+    change (L *ᵥ y) j.val = ((G - ν • L) *ᵥ x) j.val
+    rw [hrow j.val]
+    rw [hAy.1 j, show (fun i : J => y i.val) = z from funext hy, hFx.1 j, hAx.1 j, hz,
+      sub_mulVec, smul_mulVec]
+    rfl
+  · let j : J₀ := ⟨i, hi⟩
+    change (L *ᵥ y) j.val = ((G - ν • L) *ᵥ x) j.val
+    rw [hrow j.val]
+    rw [hAy.2 j, hFx.2 j, hAx.2 j, show y j.val = 0 from dite_eq_right hi]
+    ring
+
 variable [Fintype I] {M Γ} (hfit : FittedPCDOutlet M Γ)
 
 set_option maxHeartbeats 3000000 in

@@ -39,3 +39,11 @@ source = "elman2014finite, §9.2.2, coefficient embedding with outlet values zer
 [[node]]
 id = "fittedMixedPCDZeroExtend_volume"
 source = "elman2014finite, §9.2.2, physical expansion in the original full coefficients"
+
+[[node]]
+id = "fittedMixedPCDComplete_mulVec"
+source = "elman2014finite, §9.2.2, action of the full-index completion"
+
+[[node]]
+id = "fittedMixedPCDComplete_transport_mulVec"
+source = "elman2014finite, §9.2.2, conservative completed inverse pressure transport"

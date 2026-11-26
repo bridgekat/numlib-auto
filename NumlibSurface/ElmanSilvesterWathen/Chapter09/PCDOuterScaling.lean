@@ -19,7 +19,9 @@ noncomputable section
 variable {n m : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m]
 
 omit [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m] in
-private theorem outerSqrt_spec {ι : Type*} [Fintype ι] [DecidableEq ι]
+/-- The positive definite inverse square root is a symmetric unit and
+transports the weighted quadratic form to the Euclidean one. -/
+theorem pcdOuterInverseSqrt_spec {ι : Type*} [Fintype ι] [DecidableEq ι]
     {M : Matrix ι ι ℝ} (hM : M.PosDef) :
     let W := (CFC.sqrt M)⁻¹
     IsUnit W ∧ Wᵀ = W ∧ W * M * W = 1 ∧ W * W = M⁻¹ := by
@@ -45,7 +47,53 @@ def pcdOuterResidualScaling (F : Matrix n n ℝ) (P : Matrix m m ℝ) :
 /-- The Euclidean norm after scaling is a norm on the full right residual. -/
 theorem pcdOuterResidualScaling_isUnit {F : Matrix n n ℝ} {P : Matrix m m ℝ}
     (hF : F.PosDef) (hP : P.PosDef) : IsUnit (pcdOuterResidualScaling F P) :=
-  isUnit_fromBlocks_zero₂₁.mpr ⟨(outerSqrt_spec hF).1, (outerSqrt_spec hP).1⟩
+  isUnit_fromBlocks_zero₂₁.mpr ⟨(pcdOuterInverseSqrt_spec hF).1, (pcdOuterInverseSqrt_spec hP).1⟩
+
+omit [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m] in
+/-- The exact right coordinate change sends the algebraic residual to
+the scaled physical residual at the corresponding iterate. -/
+theorem pcdOuterScaledRightResidual
+    {l : Type*} [Fintype l] [DecidableEq l] {K M W : Matrix l l ℝ}
+    (hM : IsUnit M) (hW : IsUnit W) (b x : EuclideanSpace ℝ l) :
+    let L := (W * (K * M⁻¹) * W⁻¹).toEuclideanLin
+    W.toEuclideanLin b - L ((W * M).toEuclideanLin x) =
+      W.toEuclideanLin (b - K.toEuclideanLin x) := by
+  intro L
+  have hMd := (isUnit_iff_isUnit_det _).mp hM
+  have hWd := (isUnit_iff_isUnit_det _).mp hW
+  have he : W * (K * M⁻¹) * W⁻¹ * (W * M) = W * K := by
+    simp only [Matrix.mul_assoc, nonsing_inv_mul_cancel_left W M hWd,
+      nonsing_inv_mul M hMd, Matrix.mul_one]
+  rw [map_sub]
+  change W.toEuclideanLin b -
+      (W * (K * M⁻¹) * W⁻¹).toEuclideanLin ((W * M).toEuclideanLin x) =
+    W.toEuclideanLin b - W.toEuclideanLin (K.toEuclideanLin x)
+  rw [← toEuclideanLin_mul_apply, he, toEuclideanLin_mul_apply]
+
+omit [DecidableEq m] in
+/-- Viscous scaling of the velocity and pressure weights preserves the
+same mass-relative Schur interval. -/
+theorem pcdOuter_viscousRayleighBounds {A : Matrix n n ℝ} {Q : Matrix m m ℝ}
+    (hA : A.PosDef) (B : Matrix m n ℝ) {ν a : ℝ} (hν : 0 < ν)
+    (hB : ∀ p : m → ℝ,
+      a * (p ⬝ᵥ (Q *ᵥ p)) ≤ p ⬝ᵥ (Chapter03.stokesPressureSchur A B *ᵥ p) ∧
+      p ⬝ᵥ (Chapter03.stokesPressureSchur A B *ᵥ p) ≤ 2 * (p ⬝ᵥ (Q *ᵥ p))) :
+    ∀ p : m → ℝ,
+      a * (p ⬝ᵥ ((ν⁻¹ • Q) *ᵥ p)) ≤ p ⬝ᵥ (Chapter03.stokesPressureSchur (ν • A) B *ᵥ p) ∧
+      p ⬝ᵥ (Chapter03.stokesPressureSchur (ν • A) B *ᵥ p) ≤ 2 * (p ⬝ᵥ ((ν⁻¹ • Q) *ᵥ p)) := by
+  have hνi : 0 < ν⁻¹ := inv_pos.mpr hν
+  have hFinv : (ν • A)⁻¹ = ν⁻¹ • A⁻¹ :=
+    Matrix.inv_smul' A (Units.mk0 ν hν.ne') ((isUnit_iff_isUnit_det _).mp hA.isUnit)
+  have hS : Chapter03.stokesPressureSchur (ν • A) B = ν⁻¹ • Chapter03.stokesPressureSchur A B := by
+    simp only [Chapter03.stokesPressureSchur, hFinv, Matrix.mul_smul, Matrix.smul_mul]
+  intro p
+  rw [hS]
+  simp only [smul_mulVec, dotProduct_smul, smul_eq_mul]
+  obtain ⟨hlo, hhi⟩ := hB p
+  exact ⟨by rw [← mul_assoc, mul_comm a ν⁻¹, mul_assoc]
+            exact mul_le_mul_of_nonneg_left hlo hνi.le,
+          by rw [← mul_assoc, mul_comm 2 ν⁻¹, mul_assoc]
+             exact mul_le_mul_of_nonneg_left hhi hνi.le⟩
 
 omit [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m] in
 private theorem inverse_mul_invSqrt_inv {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -67,8 +115,8 @@ theorem pcdOuter_rightTriangular_scaled {F : Matrix n n ℝ} {P : Matrix m m ℝ
   intro K M W D
   let V := (CFC.sqrt F)⁻¹
   let Q := (CFC.sqrt P)⁻¹
-  obtain ⟨hV, _, _, hV₂⟩ := outerSqrt_spec hF
-  obtain ⟨hQ, _, _, hQ₂⟩ := outerSqrt_spec hP
+  obtain ⟨hV, _, _, hV₂⟩ := pcdOuterInverseSqrt_spec hF
+  obtain ⟨hQ, _, _, hQ₂⟩ := pcdOuterInverseSqrt_spec hP
   have hFv : F⁻¹ * V⁻¹ = V := inverse_mul_invSqrt_inv hV hV₂
   have hPq : P⁻¹ * Q⁻¹ = Q := inverse_mul_invSqrt_inv hQ hQ₂
   have hV1 := mul_nonsing_inv V ((isUnit_iff_isUnit_det _).mp hV)
@@ -109,7 +157,7 @@ theorem pcdOuter_normalizedSchurBounds {F : Matrix n n ℝ} {P : Matrix m m ℝ}
       q ⬝ᵥ ((D * Dᵀ) *ᵥ q) ≤ b * (q ⬝ᵥ q) := by
   intro D q
   let Q := (CFC.sqrt P)⁻¹
-  obtain ⟨_, hQt, hQQ, _⟩ := outerSqrt_spec hP
+  obtain ⟨_, hQt, hQQ, _⟩ := pcdOuterInverseSqrt_spec hP
   let p := Q *ᵥ q
   have hprod (S : Matrix m m ℝ) : q ⬝ᵥ ((Q * S * Q) *ᵥ q) = p ⬝ᵥ (S *ᵥ p) := by
     rw [Matrix.mul_assoc, ← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec,

@@ -52,7 +52,9 @@ variable [IsFiniteMeasure (volume.restrict (Ω : Set V))]
 variable (M : PoissonRectangleQ1Mesh Ω I)
 
 omit [IsFiniteMeasure (volume.restrict (Ω : Set V))] in
-private theorem fittedFullNodalMass_diagonalBounds :
+/-- The full consistent bilinear mass is uniformly comparable to its
+nodal diagonal on whole-side matching physical rectangles. -/
+theorem fittedFullNodalMass_diagonalBounds :
     MassDiagonalBounds (1 / 4) (9 / 4) (poissonMassMatrix (poissonQ1MassBasis M)) := by
   classical
   rw [poissonQ1Mass_assembly]

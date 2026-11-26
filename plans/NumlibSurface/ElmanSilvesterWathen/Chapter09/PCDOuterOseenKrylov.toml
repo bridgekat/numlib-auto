@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "PCDOseenOuterGMRESBound"
+source = "elman2014finite, (9.8) and §9.3.4, exact right Oseen Schur and saddle residuals"
+
+[[node]]
+id = "pcdOseenOuterGMRESBound_of_rayleigh"
+source = "elman2014finite, (9.8) and §9.3.4, small-perturbation bound for the two exact right factors"

@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "fittedMixedPCDVelocityConvection"
+source = "elman2014finite, §§8.1 and 9.1, actual mixed Taylor–Hood momentum convection"
+
+[[node]]
+id = "fittedMixedPCDVelocityConvection_bilinear"
+source = "elman2014finite, §§8.1 and 9.1, physical trial and test pairing of momentum convection"
+
+[[node]]
+id = "fittedMixedPCDVelocityConvection_norm_le"
+source = "elman2014finite, (6.18) and §9.3.4, viscosity-relative momentum transport bound on mixed velocity tests"

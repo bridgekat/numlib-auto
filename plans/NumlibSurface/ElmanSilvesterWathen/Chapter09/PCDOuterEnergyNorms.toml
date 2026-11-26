@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "pcdOuterSqrt_spec"
+source = "elman2014finite, (9.8), square-root residual weighting"
+
+[[node]]
+id = "pcdOuterSqrt_norm_mulVec"
+source = "elman2014finite, (9.8), exact Euclidean realization of the energy norm"
+
+[[node]]
+id = "pcdOuterNormalizedTransport_norm_le"
+source = "elman2014finite, §9.3.4, pressure mass operator bound in scaled coordinates"
+
+[[node]]
+id = "pcdOuterNormalizedForm_norm_le"
+source = "elman2014finite, §9.3.4, bounded momentum form in scaled coordinates"
+
+[[node]]
+id = "pcdOuterEnergyNorm_smul"
+source = "elman2014finite, (9.8), scaling coefficient norms with the viscosity weight"

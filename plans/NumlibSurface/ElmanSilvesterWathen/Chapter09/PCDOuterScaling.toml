@@ -15,3 +15,15 @@ source = "elman2014finite, (9.8), normalized exact right triangular matrix"
 [[node]]
 id = "pcdOuter_normalizedSchurBounds"
 source = "elman2014finite, (9.8) and Proposition 3.24, normalized pressure Gram bounds"
+
+[[node]]
+id = "pcdOuterInverseSqrt_spec"
+source = "elman2014finite, (9.8) and §9.3.4, matrix energy and outer residual bounds"
+
+[[node]]
+id = "pcdOuterScaledRightResidual"
+source = "elman2014finite, (9.8), physical residual at the exact right-preconditioned iterate"
+
+[[node]]
+id = "pcdOuter_viscousRayleighBounds"
+source = "elman2014finite, (9.8) and Proposition 3.24, common viscosity scaling of the Schur interval"
