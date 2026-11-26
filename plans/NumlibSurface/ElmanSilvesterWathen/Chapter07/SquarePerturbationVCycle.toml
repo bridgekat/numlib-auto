@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "squarePerturbationJacobi"
+source = 'elman2014finite, §7.3.4, physical square point-Jacobi response'
+
+[[node]]
+id = "squarePerturbationVCycle"
+source = 'elman2014finite, §7.3.4, the recursive physical square V-cycle'
+
+[[node]]
+id = "squarePerturbation_smoothing_difference"
+source = 'elman2014finite, §7.3.4, energy perturbation of damped Jacobi'
+
+[[node]]
+id = "squarePerturbation_vCycle_oneStep"
+source = 'elman2014finite, §7.3.4, explicit finite-depth gradient-energy factor'
+
+[[node]]
+id = "squarePerturbationJacobi_eq_weightedDiagonal"
+source = 'elman2014finite, §7.3.4, damped Jacobi with the actual matrix diagonal'
+
+[[node]]
+id = "squarePerturbation_resolved"
+source = 'elman2014finite, §7.3.4, coarse resolution implies zero clipped streamline weight on every level'
+
+[[node]]
+id = "squarePerturbation_exists_coarsest"
+source = 'elman2014finite, §7.3.4, existence of an admissible coarsest square grid'
+
+[[node]]
+id = "convectionDiffusionPerturbation_vCycle_bound"
+source = 'elman2014finite, §7.3.4, constant horizontal wind and homogeneous Dirichlet square subcase'

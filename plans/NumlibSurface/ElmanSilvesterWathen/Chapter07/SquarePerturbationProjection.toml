@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "squarePerturbation_prolong_energy"
+source = 'elman2014finite, §7.3.4, exact physical Galerkin energy'
+
+[[node]]
+id = "squarePerturbation_referenceRestriction_bound"
+source = 'elman2014finite, §7.3.4, Poisson energy projection'
+
+[[node]]
+id = "squarePerturbation_restriction_difference"
+source = 'elman2014finite, §7.3.4, physical Galerkin perturbation from the Poisson approximation estimate'

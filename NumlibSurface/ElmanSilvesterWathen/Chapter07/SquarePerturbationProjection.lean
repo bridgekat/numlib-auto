@@ -1,0 +1,210 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import Numlib.Multigrid.PerturbationCycle
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareHorizontalStreamlineHierarchy
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquarePerturbationEstimates
+
+/-! # Coarse projection and smoothing perturbations on the physical square -/
+
+open Matrix Multigrid
+open scoped InnerProductSpace
+
+namespace ElmanSilvesterWathen.Chapter07
+
+open Chapter02
+
+noncomputable section
+
+local notation "L" => Matrix.toEuclideanLin
+local notation "A[" m "," l "]" => poissonSquareLevelMatrix m l
+local notation "N[" m "," l "]" => poissonSquareLevel m l
+local notation "X[" m "," l "]" => EuclideanSpace ℝ N[m,l]
+
+private theorem energyInner_abs_le {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    {A : Module.End ℝ X} (hA : A.IsSymmetricCoercive) (x y : X) :
+    |⟪A x, y⟫_ℝ| ≤ energyNorm A x * energyNorm A y := by
+  have h := abs_real_inner_le_norm (WithEnergy.equiv A hA x) (WithEnergy.equiv A hA y)
+  simpa only [WithEnergy.inner_equiv, WithEnergy.norm_equiv, energyInner] using h
+
+private theorem nonneg_le_of_sq_le_mul {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (h : a ^ 2 ≤ b * a) : a ≤ b := by
+  by_cases hz : a = 0
+  · rwa [hz]
+  · apply le_of_mul_le_mul_right _ (lt_of_le_of_ne ha (Ne.symm hz))
+    simpa only [pow_two] using h
+
+/-- Natural bilinear prolongation preserves the reference gradient energy. -/
+theorem squarePerturbation_prolong_energy (m l : ℕ) (z : X[m,l]) :
+    energyNorm (L A[m,l + 1]) (L (poissonSquareLevelProlong m l) z) =
+      energyNorm (L A[m,l]) z := by
+  let P := poissonSquareLevelProlong m l
+  have hf := (squarePerturbation_stiffness_posDef m (l + 1)).isSymmetricCoercive_toEuclideanLin
+  have hc := (squarePerturbation_stiffness_posDef m l).isSymmetricCoercive_toEuclideanLin
+  apply (sq_eq_sq₀ (energyNorm_nonneg _ _) (energyNorm_nonneg _ _)).mp
+  rw [hf.energyNorm_sq, hc.energyNorm_sq]
+  change ⟪L A[m,l + 1] (L P z), L P z⟫_ℝ = ⟪L A[m,l] z, z⟫_ℝ
+  have hg : A[m,l] = Pᵀ * A[m,l + 1] * P := poissonSquareLevel_galerkin m l
+  rw [hg, ← conjTranspose_eq_transpose_of_trivial P]
+  exact (inner_toEuclideanLin_conjTranspose_mul_mul_apply _ _ _).symm
+
+/-- The reference restricted Galerkin projection is nonexpansive in
+gradient energy. -/
+theorem squarePerturbation_referenceRestriction_bound (m l : ℕ) :
+    let P := poissonSquareLevelProlong m l
+    EnergyOperatorBound (L A[m,l + 1]) (L A[m,l])
+      ((L A[m,l]⁻¹).comp ((L Pᵀ).comp (L A[m,l + 1]))) 1 := by
+  intro P x
+  let c := L A[m,l]⁻¹ (L Pᵀ (L A[m,l + 1] x))
+  have hf := (squarePerturbation_stiffness_posDef m (l + 1)).isSymmetricCoercive_toEuclideanLin
+  have hc := (squarePerturbation_stiffness_posDef m l).isSymmetricCoercive_toEuclideanLin
+  have hsolve : L A[m,l] c = L Pᵀ (L A[m,l + 1] x) :=
+    toEuclideanLin_mul_nonsing_inv_apply (squarePerturbation_stiffness_posDef m l).isUnit _
+  have he : energyNorm (L A[m,l]) c ^ 2 = ⟪L A[m,l + 1] x, L P c⟫_ℝ := by
+    rw [hc.energyNorm_sq]
+    change ⟪L A[m,l] c, c⟫_ℝ = _
+    rw [hsolve, toEuclideanLin_transpose_inner_left]
+  change energyNorm (L A[m,l]) c ≤ 1 * energyNorm (L A[m,l + 1]) x
+  rw [one_mul]
+  apply nonneg_le_of_sq_le_mul (energyNorm_nonneg _ _) (energyNorm_nonneg _ _)
+  rw [he, ← squarePerturbation_prolong_energy m l c]
+  exact (le_abs_self _).trans (energyInner_abs_le hf x _)
+
+private theorem squarePerturbation_complement_l2 (m l : ℕ) {C : ℝ} (hC : 0 ≤ C)
+    (ha : poissonApproximationProperty (fun j => A[m,j + 1])
+      (poissonSquareLevelProlong m) (fun _ => 1) C) (x : X[m,l + 1]) :
+    let P := poissonSquareLevelProlong m l
+    let c := L A[m,l]⁻¹ (L Pᵀ (L A[m,l + 1] x))
+    ‖x - L P c‖ ≤ C * energyNorm (L A[m,l + 1]) x := by
+  intro P c
+  let A := A[m,l + 1]
+  let Ac := A[m,l]
+  let D := A⁻¹ - P * Ac⁻¹ * Pᵀ
+  let e := x - L P c
+  have ha0 := squarePerturbation_stiffness_posDef m (l + 1)
+  have hc0 := squarePerturbation_stiffness_posDef m l
+  have hg : Ac = poissonCoarseMatrix A P := poissonSquareLevel_galerkin m l
+  have hD (y : X[m,l + 1]) : energyNorm (L A) (L D y) ≤ C * ‖y‖ := by
+    have he : D = A⁻¹ - poissonCoarseResponse A P := by rw [poissonCoarseResponse, ← hg]
+    rw [he]
+    simpa only [div_one] using ha l y
+  have hsA : Aᵀ = A := by
+    simpa only [Matrix.IsHermitian, conjTranspose_eq_transpose_of_trivial] using ha0.isHermitian
+  have hsC : Acᵀ = Ac := by
+    simpa only [Matrix.IsHermitian, conjTranspose_eq_transpose_of_trivial] using hc0.isHermitian
+  have hsD : Dᵀ = D := by
+    change (A⁻¹ - P * Ac⁻¹ * Pᵀ)ᵀ = _
+    rw [transpose_sub, transpose_mul, transpose_mul, transpose_transpose,
+      transpose_nonsing_inv, transpose_nonsing_inv, hsA, hsC, ← Matrix.mul_assoc]
+  have he : e = L D (L A x) := by
+    change x - L P (L Ac⁻¹ (L Pᵀ (L A x))) = _
+    rw [show D = A⁻¹ - P * Ac⁻¹ * Pᵀ from rfl, map_sub, LinearMap.sub_apply,
+      toEuclideanLin_nonsing_inv_mul_apply ha0.isUnit,
+      toEuclideanLin_mul_apply, toEuclideanLin_mul_apply]
+  change ‖e‖ ≤ C * energyNorm (L A) x
+  apply nonneg_le_of_sq_le_mul (norm_nonneg _) (mul_nonneg hC (energyNorm_nonneg _ _))
+  have hpair : ‖e‖ ^ 2 = ⟪L A x, L D e⟫_ℝ := by
+    rw [← real_inner_self_eq_norm_sq, ← toEuclideanLin_transpose_inner_left D e (L A x),
+      hsD, ← he]
+  rw [hpair]
+  exact (le_abs_self _).trans ((energyInner_abs_le ha0.isSymmetricCoercive_toEuclideanLin x _).trans
+    (calc
+      _ ≤ energyNorm (L A) x * (C * ‖e‖) :=
+        mul_le_mul_of_nonneg_left (hD e) (energyNorm_nonneg _ _)
+      _ = _ := by ring))
+
+/-- A coarse projection on the actual Galerkin convection–diffusion
+matrix differs from the diffusion projection by at most
+$C |s|h/epsilon$ in gradient energy. The factor $h$ comes from the
+Poisson inverse approximation and the physical convection load. -/
+theorem squarePerturbation_restriction_difference (m l : ℕ) {C ε : ℝ} (hC : 0 ≤ C)
+    (ha : poissonApproximationProperty (fun j => A[m,j + 1])
+      (poissonSquareLevelProlong m) (fun _ => 1) C)
+    (hε : 0 < ε) (speed : ℝ) :
+    let P := poissonSquareLevelProlong m l
+    let F j := squareStreamlineLevelMatrix m j ε speed 0
+    let r₀ := (L A[m,l]⁻¹).comp ((L Pᵀ).comp (L A[m,l + 1]))
+    let r₁ := (L (F l)⁻¹).comp ((L Pᵀ).comp (L (F (l + 1))))
+    EnergyOperatorBound (L A[m,l + 1]) (L A[m,l]) (r₁ - r₀)
+      (C * |speed| * poissonSquareLevelWidth m (l + 1) 1 / ε) := by
+  intro P F r₀ r₁ x
+  let A := A[m,l + 1]
+  let Ac := A[m,l]
+  let K := squarePerturbationWindMatrix m (l + 1) speed
+  let Kc := squarePerturbationWindMatrix m l speed
+  let z := r₁ x - r₀ x
+  let e := x - L P (r₀ x)
+  let h := poissonSquareLevelWidth m (l + 1) 1
+  have hAp := squarePerturbation_stiffness_posDef m l
+  have hAc := hAp.isSymmetricCoercive_toEuclideanLin
+  have hFunit : IsUnit (F l) := squareStreamlineLevelMatrix_isUnit m l hε le_rfl speed
+  have hgalA : Ac = Pᵀ * A * P := poissonSquareLevel_galerkin m l
+  have hgalF : F l = Pᵀ * F (l + 1) * P :=
+    squareStreamlineLevelMatrix_galerkin m l ε speed 0
+  have hFsplit : F (l + 1) = ε • A + K :=
+    squarePerturbation_matrix_split m (l + 1) ε speed
+  have hFsplitc : F l = ε • Ac + Kc := squarePerturbation_matrix_split m l ε speed
+  have haR : L Ac (r₀ x) = L Pᵀ (L A x) :=
+    toEuclideanLin_mul_nonsing_inv_apply hAp.isUnit _
+  have hfR : L (F l) (r₁ x) = L Pᵀ (L (F (l + 1)) x) :=
+    toEuclideanLin_mul_nonsing_inv_apply hFunit _
+  have hgalApply (M : Matrix N[m,l + 1] N[m,l + 1] ℝ) (v : X[m,l]) :
+      L (Pᵀ * M * P) v = L Pᵀ (L M (L P v)) := by
+    simp only [toEuclideanLin_mul_apply]
+  have hae : L Pᵀ (L A e) = 0 := by
+    change L Pᵀ (L A (x - L P (r₀ x))) = _
+    rw [map_sub, map_sub, ← hgalApply, ← hgalA, haR, sub_self]
+  have hze : L (F l) z = L Pᵀ (L K e) := by
+    calc
+      _ = L Pᵀ (L (F (l + 1)) e) := by
+        change L (F l) (r₁ x - r₀ x) = L Pᵀ (L (F (l + 1)) (x - L P (r₀ x)))
+        rw [map_sub, hfR, map_sub, map_sub, ← hgalApply, ← hgalF]
+      _ = _ := by
+        rw [hFsplit, map_add, LinearMap.add_apply, toEuclideanLin_smul_apply, map_add, map_smul,
+          hae, smul_zero, zero_add]
+  have hksk (u v : X[m,l + 1]) : ⟪L K u, v⟫_ℝ = -⟪u, L K v⟫_ℝ := by
+    have he := toEuclideanLin_transpose_inner_left K v u
+    rw [show Kᵀ = -K from squarePerturbationWindMatrix_transpose m (l + 1) speed,
+      map_neg, LinearMap.neg_apply, inner_neg_left] at he
+    linarith
+  have hkc : ⟪L Kc z, z⟫_ℝ = 0 := by
+    have hz := toEuclideanLin_transpose_inner_left Kc z z
+    rw [show Kcᵀ = -Kc from squarePerturbationWindMatrix_transpose m l speed,
+      map_neg, LinearMap.neg_apply, inner_neg_left] at hz
+    rw [real_inner_comm (L Kc z) z] at hz
+    linarith
+  have hquad : ε * energyNorm (L Ac) z ^ 2 = ⟪L K e, L P z⟫_ℝ := by
+    rw [hAc.energyNorm_sq]
+    change ε * ⟪L Ac z, z⟫_ℝ = _
+    have h := congrArg (fun v => ⟪v, z⟫_ℝ) hze
+    rw [hFsplitc, map_add, LinearMap.add_apply, toEuclideanLin_smul_apply, inner_add_left,
+      real_inner_smul_left, hkc, add_zero, toEuclideanLin_transpose_inner_left] at h
+    exact h
+  have he : ‖e‖ ≤ C * energyNorm (L A) x :=
+    squarePerturbation_complement_l2 m l hC ha x
+  have hk : ‖L K (L P z)‖ ≤ (|speed| * h) * energyNorm (L A) (L P z) :=
+    squarePerturbationWindMatrix_l2_le m (l + 1) speed (L P z)
+  rw [squarePerturbation_prolong_energy m l z] at hk
+  have hquad' : ε * energyNorm (L Ac) z ^ 2 ≤
+      (C * |speed| * h * energyNorm (L A) x) * energyNorm (L Ac) z := by
+    rw [hquad, hksk]
+    calc
+      -⟪e, L K (L P z)⟫_ℝ ≤ |⟪e, L K (L P z)⟫_ℝ| := neg_le_abs _
+      _ ≤ ‖e‖ * ‖L K (L P z)‖ := abs_real_inner_le_norm _ _
+      _ ≤ (C * energyNorm (L A) x) * ((|speed| * h) * energyNorm (L Ac) z) :=
+        mul_le_mul he hk (norm_nonneg _) (mul_nonneg hC (energyNorm_nonneg _ _))
+      _ = _ := by ring
+  have hh : 0 ≤ h := (poissonSquareLevelWidth_pos m (l + 1)).le
+  change energyNorm (L Ac) z ≤ (C * |speed| * h / ε) * energyNorm (L A) x
+  apply nonneg_le_of_sq_le_mul (energyNorm_nonneg _ _)
+    (mul_nonneg (div_nonneg (mul_nonneg (mul_nonneg hC (abs_nonneg _)) hh) hε.le)
+      (energyNorm_nonneg _ _))
+  have heq : (C * |speed| * h / ε) * energyNorm (L A) x * energyNorm (L Ac) z =
+      ((C * |speed| * h * energyNorm (L A) x) * energyNorm (L Ac) z) / ε := by ring
+  rw [heq, le_div_iff₀ hε, mul_comm _ ε]
+  exact hquad'
+
+end
+
+end ElmanSilvesterWathen.Chapter07

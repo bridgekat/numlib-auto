@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "squarePerturbation_stiffness_posDef"
+source = 'elman2014finite, §7.3.4, physical assembled Q1 diffusion'
+
+[[node]]
+id = "squarePerturbation_energy_le"
+source = 'elman2014finite, §7.3.4, square Q1 stiffness spectral upper bound'
+
+[[node]]
+id = "squarePerturbation_energy_eq_gradient"
+source = 'elman2014finite, §7.3.4, exact physical finite-element gradient norm'
+
+[[node]]
+id = "squarePerturbationWindMatrix"
+source = 'elman2014finite, §7.3.4, constant horizontal wind'
+
+[[node]]
+id = "squarePerturbation_matrix_split"
+source = 'elman2014finite, §7.3.4, physical diffusion and wind splitting'
+
+[[node]]
+id = "squarePerturbationWindMatrix_transpose"
+source = 'elman2014finite, §7.3.4, skew convection under zero trace'
+
+[[node]]
+id = "squarePerturbationWindMatrix_l2_le"
+source = 'elman2014finite, §7.3.4, weak convection and the assembled mass bound'

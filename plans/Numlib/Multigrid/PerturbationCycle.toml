@@ -1,0 +1,10 @@
+namespace = "Multigrid"
+
+[[node]]
+id = "EnergyOperatorBound"
+
+[[node]]
+id = "vCycleError_eq_coarseFactor"
+
+[[node]]
+id = "vCyclePerturbation_energyBound"

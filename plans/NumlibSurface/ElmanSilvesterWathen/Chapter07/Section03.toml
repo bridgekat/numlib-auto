@@ -57,13 +57,15 @@ source = 'elman2014finite, §7.3.1'
 deps = ['rectangularOutflowStreamlineMeshHierarchy', 'fourDirectionalBlockSweep']
 
 [[node]]
-id = "convectionDiffusionPerturbation_vCycle_bound"
+id = "convectionDiffusionPerturbation_vCycle_bound_general"
 kind = "theorem"
 source = 'elman2014finite, §7.3.4, Wang [269], DOI 10.1137/0730013'
 desc = """
-Derive Wang's nonsymmetric V-cycle reduction factor 1−1/(CJ) for sufficiently fine coarsest mesh and J levels under his variational and smoothing hypotheses. Relate the constant C to diffusion and the number of levels to the mesh width for the book's ε-dependent estimate.
+Extend the constant-horizontal-wind square result to the variational and smoothing
+hypotheses of Wang [269]. Prove the factor 1−1/(CJ) for a sufficiently fine coarsest
+mesh and J levels, and relate C and J to the book's diffusivity and mesh-width bound.
 """
-deps = ["convectionDiffusionPerturbation_weak"]
+deps = ["convectionDiffusionPerturbation_weak", "convectionDiffusionPerturbation_vCycle_bound"]
 
 [[node]]
 id = "convectionDiffusionOutflowHessianRegularity_variableWind"
