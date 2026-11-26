@@ -1,0 +1,24 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+[[node]]
+id = 'exists_stokesRectangleAffineTraction_zero_midpointMoment'
+source = 'elman2014finite, limitation of the midpoint row in (3.144)'
+
+[[node]]
+id = 'stokesRectangleSolvedLocalEstimator'
+source = 'elman2014finite, (3.144)–(3.146)'
+
+[[node]]
+id = 'stokesRectangleForcedEstimatorSq_eq_sum_solvedLocalEstimator_sq'
+source = 'elman2014finite, (3.146)'
+
+[[node]]
+id = 'stokesRectangleSolvedLocalEstimator_eq_fitted'
+source = 'elman2014finite, (3.144)–(3.146)'
+
+[[node]]
+id = 'stokesRectangleNaturalTractionOscillationSq_eq_affine'
+source = 'elman2014finite, (3.142) and midpoint evaluation of (3.144)'
+
+[[node]]
+id = 'theorem_3_18_rectangular_q1pzero'
+source = 'elman2014finite, (3.147)–(3.148), zero volume and physical natural load'

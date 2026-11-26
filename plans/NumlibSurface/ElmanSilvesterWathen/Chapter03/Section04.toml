@@ -112,6 +112,19 @@ The physical mixed affine solved estimator, with these oscillations,
 bounds the gradient and pressure errors by C/γΩ. The whole-side
 condition supplies essential midpoint uniqueness and follows from
 regular openness of the domain.
+The paired axis-aligned Q₁–P₀ result uses the same zero-body-force solved
+indicator for the upper and lower bounds. Lipschitz fitted geometry gives
+the averaging chains. The upper bound requires only prescribed traction
+oscillation and has the printed form for sidewise constant traction.
+Affine natural data contribute their exact odd affine energies.
+"""
+wrong = """
+The unaugmented estimate (3.147) with general natural traction in (3.102)
+misses odd affine data. On a 2×2 square grid with natural top and essential
+bottom and vertical sides, the top tangential traction with components
+4x-1 on the left and 4x-3 on the right cancels on the Q₁ trace space.
+Its midpoint moments vanish. Its pairing with the smooth test whose
+first component is y*x*(1-x)*(2x-1) and whose second is zero is 1/240.
 """
 source = 'elman2014finite, Theorem 3.18, (3.147)–(3.148), (3.150)'
 deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11",
@@ -124,7 +137,10 @@ deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11",
         "exists_stokesParallelogramQ1PZeroCellData",
         "theorem_3_18_explicitReliability_mixed_parallelogram_q1pzero",
         "theorem_3_18_parallelogram_explicit_le_solved_oscillation",
-        "theorem_3_18_reliability_mixed_parallelogram_q1pzero"]
+        "theorem_3_18_reliability_mixed_parallelogram_q1pzero",
+        "theorem_3_18_rectangular_q1pzero",
+        "stokesRectangleNaturalTractionOscillationSq_eq_affine",
+        "exists_stokesRectangleAffineTraction_zero_midpointMoment"]
 
 [[node]]
 id = 'remark_3_10'
