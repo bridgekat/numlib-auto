@@ -154,11 +154,27 @@ private theorem reweightedBlock_eq (W : Matrix (n ⊕ m) (n ⊕ m) ℝ)
       rw [fromBlocks_multiply, fromBlocks_multiply]
       simp [Matrix.smul_mul, Matrix.mul_smul, smul_smul, ht.ne']
 
+set_option maxHeartbeats 2500000 in
+-- The extra pressure weight only changes the lower off-diagonal block.
+/-- The exact reweighted right saddle matrix has its usual pressure block
+and a lower coupling scaled by $a/16$. -/
+theorem pcdOuterOseen_weightedBlock_eq {F₀ F : Matrix n n ℝ} {P₀ P : Matrix m m ℝ}
+    (hF₀ : F₀.PosDef) (hP₀ : P₀.PosDef) (hF : IsUnit F) (hP : IsUnit P)
+    (B : Matrix m n ℝ) {a : ℝ} (ha : 0 < a) :
+    let K := navierStokesSystemMatrix F B 0
+    let M := navierStokesBlockTriangular F B P
+    let W := pcdOuterNumericalRangeScaling F₀ P₀ a
+    let D := Chapter03.stokesWhitenedDivergence F₀ B P₀
+    let G := CFC.sqrt F₀ * F⁻¹ * CFC.sqrt F₀
+    let R := CFC.sqrt P₀ * P⁻¹ * CFC.sqrt P₀
+    W * (K * M⁻¹) * W⁻¹ = fromBlocks 1 0 ((a / 16) • (D * G)) (D * G * Dᵀ * R) :=
+  reweightedBlock_eq _ _ _ (pcdOuterOseen_right_scaled hF₀ hP₀ hF hP B) (by positivity)
+
 set_option maxHeartbeats 4200000 in
--- Pair the real block estimate with the complex numerical range.
-/-- With the additional pressure scaling, the full right-preconditioned
-saddle numerical range lies in the half-plane $operatorname{Re} zge a/4$. -/
-theorem pcdOuterOseen_weightedNumericalRange {F₀ F : Matrix n n ℝ} {P₀ P : Matrix m m ℝ}
+-- Apply the real block estimate in the reweighted actual right coordinates.
+/-- The real quadratic form of the full right-preconditioned saddle matrix
+has coercivity $a/4$ in the additional pressure residual weight. -/
+theorem pcdOuterOseen_weightedQuadratic {F₀ F : Matrix n n ℝ} {P₀ P : Matrix m m ℝ}
     (hF₀ : F₀.PosDef) (hP₀ : P₀.PosDef) (B : Matrix m n ℝ)
     {a δ : ℝ} (ha : 0 < a) (ha₁ : a ≤ 1) (hδ : δ ≤ (1 - √(1 - a / 2)) / 8)
     (hB : ∀ p : m → ℝ,
@@ -169,8 +185,8 @@ theorem pcdOuterOseen_weightedNumericalRange {F₀ F : Matrix n n ℝ} {P₀ P :
     let K := navierStokesSystemMatrix F B 0
     let M := navierStokesBlockTriangular F B P
     let W := pcdOuterNumericalRangeScaling F₀ P₀ a
-    ∀ ζ ∈ (complexify (W * (K * M⁻¹) * W⁻¹)).toEuclideanLin.numericalRange, a / 4 ≤ ζ.re := by
-  intro K M W ζ hζ
+    ∀ x, a / 4 * (x ⬝ᵥ x) ≤ x ⬝ᵥ ((W * (K * M⁻¹) * W⁻¹) *ᵥ x) := by
+  intro K M W x
   let D := Chapter03.stokesWhitenedDivergence F₀ B P₀
   let G := CFC.sqrt F₀ * F⁻¹ * CFC.sqrt F₀
   let R := CFC.sqrt P₀ * P⁻¹ * CFC.sqrt P₀
@@ -188,9 +204,26 @@ theorem pcdOuterOseen_weightedNumericalRange {F₀ F : Matrix n n ℝ} {P₀ P :
   have hH : ∀ p : m → ℝ, a / 2 * (p ⬝ᵥ p) ≤ p ⬝ᵥ (H *ᵥ p) :=
     pressure_quadratic_of_perturbation D H ha ha₁ hδ (fun p => (hGram p).1) hdiff
   have hscale : W * (K * M⁻¹) * W⁻¹ = fromBlocks 1 0 ((a / 16) • (D * G)) H :=
-    reweightedBlock_eq _ _ _ (pcdOuterOseen_right_scaled hF₀ hP₀ hF hP B) (by positivity)
-  rw [hscale] at hζ
-  exact numericalRange_re_lower (fromBlocks_reweighted_quadratic (D * G) H ha.le ha₁ hDG hH) hζ
+    pcdOuterOseen_weightedBlock_eq hF₀ hP₀ hF hP B ha
+  rw [hscale]
+  exact fromBlocks_reweighted_quadratic (D * G) H ha.le ha₁ hDG hH x
+
+/-- With the additional pressure scaling, the full right-preconditioned
+saddle numerical range lies in the half-plane $operatorname{Re} zge a/4$. -/
+theorem pcdOuterOseen_weightedNumericalRange {F₀ F : Matrix n n ℝ} {P₀ P : Matrix m m ℝ}
+    (hF₀ : F₀.PosDef) (hP₀ : P₀.PosDef) (B : Matrix m n ℝ)
+    {a δ : ℝ} (ha : 0 < a) (ha₁ : a ≤ 1) (hδ : δ ≤ (1 - √(1 - a / 2)) / 8)
+    (hB : ∀ p : m → ℝ,
+      a * (p ⬝ᵥ (P₀ *ᵥ p)) ≤ p ⬝ᵥ (Chapter03.stokesPressureSchur F₀ B *ᵥ p) ∧
+      p ⬝ᵥ (Chapter03.stokesPressureSchur F₀ B *ᵥ p) ≤ 2 * (p ⬝ᵥ (P₀ *ᵥ p)))
+    (hE : ‖(CFC.sqrt F₀)⁻¹ * F * (CFC.sqrt F₀)⁻¹ - 1‖ ≤ δ)
+    (hGM : PCDOseenOuterGMRESBound F₀ F B P₀ P a δ) :
+    let K := navierStokesSystemMatrix F B 0
+    let M := navierStokesBlockTriangular F B P
+    let W := pcdOuterNumericalRangeScaling F₀ P₀ a
+    ∀ ζ ∈ (complexify (W * (K * M⁻¹) * W⁻¹)).toEuclideanLin.numericalRange, a / 4 ≤ ζ.re := by
+  intro K M W ζ hζ
+  exact numericalRange_re_lower (pcdOuterOseen_weightedQuadratic hF₀ hP₀ B ha ha₁ hδ hB hE hGM) hζ
 
 /-- The exact weighted Schur and saddle GMRES bounds, together with the
 full saddle numerical-range bound in the additional pressure weight. -/
@@ -216,6 +249,28 @@ theorem pcdOseenOuterWeightedBounds_of_rayleigh {F₀ F : Matrix n n ℝ} {P₀ 
   have hGM := pcdOseenOuterGMRESBound_of_rayleigh hF₀ hP₀ hP B ha ha₁ hδ hB hE hR
   exact ⟨hGM, pcdOuterNumericalRangeScaling_isUnit hF₀ hP₀ ha,
     pcdOuterOseen_weightedNumericalRange hF₀ hP₀ B ha ha₁ hδ hB hE hGM⟩
+
+/-- Physical inputs shared by exact and inexact weighted Oseen PCD bounds. -/
+structure PCDOseenOuterInputs (F₀ F : Matrix n n ℝ) (B : Matrix m n ℝ)
+    (P₀ P : Matrix m m ℝ) (a δ : ℝ) : Prop where
+  viscous_posDef : F₀.PosDef
+  mass_posDef : P₀.PosDef
+  pressure_isUnit : IsUnit P
+  lower_pos : 0 < a
+  lower_le_one : a ≤ 1
+  wind_small : δ ≤ (1 - √(1 - a / 2)) / 8
+  schur_rayleigh : ∀ p : m → ℝ,
+    a * (p ⬝ᵥ (P₀ *ᵥ p)) ≤ p ⬝ᵥ (Chapter03.stokesPressureSchur F₀ B *ᵥ p) ∧
+      p ⬝ᵥ (Chapter03.stokesPressureSchur F₀ B *ᵥ p) ≤ 2 * (p ⬝ᵥ (P₀ *ᵥ p))
+  momentum_defect : ‖(CFC.sqrt F₀)⁻¹ * F * (CFC.sqrt F₀)⁻¹ - 1‖ ≤ δ
+  pressure_defect : ‖CFC.sqrt P₀ * P⁻¹ * CFC.sqrt P₀ - 1‖ ≤ δ
+
+/-- The exact weighted bounds follow from the shared physical inputs. -/
+theorem PCDOseenOuterInputs.weightedBounds {F₀ F : Matrix n n ℝ} {B : Matrix m n ℝ}
+    {P₀ P : Matrix m m ℝ} {a δ : ℝ} (h : PCDOseenOuterInputs F₀ F B P₀ P a δ) :
+    PCDOseenOuterWeightedBounds F₀ F B P₀ P a δ :=
+  pcdOseenOuterWeightedBounds_of_rayleigh h.viscous_posDef h.mass_posDef h.pressure_isUnit B
+    h.lower_pos h.lower_le_one h.wind_small h.schur_rayleigh h.momentum_defect h.pressure_defect
 
 end
 end ElmanSilvesterWathen.Chapter09

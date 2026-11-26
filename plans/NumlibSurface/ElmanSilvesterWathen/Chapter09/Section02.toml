@@ -310,11 +310,13 @@ in mesh-uniform modulus annuli at positive viscosity. A certified small
 wind-to-viscosity regime gives mesh-uniform weighted outer GMRES on the
 same physical Schur and saddle systems. An additional fixed pressure
 residual weight places the full complex numerical range in a positive
-half-plane.
+half-plane. In these weights, fixed linear inexact velocity, quotient
+diffusion and mass inverse applications have certified mesh-uniform
+tolerances and an outer GMRES rate for the original saddle residual.
 Verify wind regularity, tangency and conservative transport from the chosen
 discrete iterate.
 '''
 deps = ['pcdPressureMass', 'enclosedPCD_neumann_oseen', 'fittedPCD_pressure_gauged_isomorphisms',
         'enclosedPCD_pressure_transport_massBounds', 'triangularPCDPreconditionerEquiv_apply_eq',
         'triangularPCDTransport_uniform_massBounds', 'triangularPCDVolumeGauge_stokesSchur_uniform',
-        'triangularPCD_boundedWind_spectrum_annulus', 'triangularPCD_smallWind_outerGMRES']
+        'triangularPCD_boundedWind_spectrum_annulus', 'triangularPCD_smallWind_outerGMRES', 'triangularPCD_inexact_outerGMRES']

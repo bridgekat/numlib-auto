@@ -164,13 +164,10 @@ theorem triangularPCDVelocity_normalized_sub_one_norm_le
 
 set_option maxHeartbeats 5400000 in
 -- Use the original triangular stiffness and the pressure congruence in one system.
-/-- The actual right triangular saddle and pressure Schur solves have
-mesh-uniform weighted outer GMRES for sufficiently small relative wind.
-The rate uses the full saddle residual in viscous stiffness and physical
-pressure-mass coordinates. Multiplying the pressure residual weight by
-$a/16$ also yields a positive real-part bound for the full complex
-numerical range. -/
-theorem triangularPCD_smallWind_outerGMRES
+/-- Fixed enclosed geometry and the fitted angle and overlap hypotheses
+supply the actual small-wind inputs in the triangular velocity and pressure
+coordinates. -/
+theorem triangularPCD_smallWind_outerInputs
     [IsFiniteMeasure μ[D]]
     (hD : IsLipschitzDomain (D : Set V)) (hb : Bornology.IsBounded (D : Set V))
     (hc : IsConnected (D : Set V)) {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 3) :
@@ -187,7 +184,7 @@ theorem triangularPCD_smallWind_outerGMRES
           let B := triangularPCDQuotientDivergence T hfront
           let P₀ := ν⁻¹ • Q[T]
           let P := triangularPCDQuotientPreconditioner T ν W
-          PCDOseenOuterWeightedBounds F₀ F B P₀ P a δ := by
+          PCDOseenOuterInputs F₀ F B P₀ P a δ := by
   obtain ⟨β, hβ, hStokes⟩ := triangularPCDVolumeGauge_stokesSchur_uniform hD hb hc hθ hθ'
   obtain ⟨Cₚ, hCₚ, hP⟩ := enclosedPCD_volumeMean_poincare_lipschitz D hD hb hc
   obtain ⟨r, hr, hball⟩ := hb.subset_ball_lt 0 (0 : V)
@@ -230,8 +227,38 @@ theorem triangularPCD_smallWind_outerGMRES
   have hCpδ : Cₚ * ‖W.toLp‖ / ν ≤ δ := by
     apply div_le_div_of_nonneg_right _ hν.le
     exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_left (by positivity)) (norm_nonneg _)
-  exact pcdOseenOuterWeightedBounds_of_rayleigh (hA.smul hν) (hQ.smul (inv_pos.mpr hν)) hPc B
-    ha ha₁ hδ (pcdOuter_viscousRayleighBounds hA B hν hB) (hE.trans hCvδ) (hR.trans hCpδ)
+  exact ⟨hA.smul hν, hQ.smul (inv_pos.mpr hν), hPc, ha, ha₁, hδ,
+    pcdOuter_viscousRayleighBounds hA B hν hB, hE.trans hCvδ, hR.trans hCpδ⟩
+
+/-- The actual right triangular saddle and pressure Schur solves have
+mesh-uniform weighted outer GMRES for sufficiently small relative wind.
+The rate uses the full saddle residual in viscous stiffness and physical
+pressure-mass coordinates. Multiplying the pressure residual weight by
+$a/16$ also yields a positive real-part bound for the full complex
+numerical range. -/
+theorem triangularPCD_smallWind_outerGMRES
+    [IsFiniteMeasure μ[D]]
+    (hD : IsLipschitzDomain (D : Set V)) (hb : Bornology.IsBounded (D : Set V))
+    (hc : IsConnected (D : Set V)) {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 3) :
+    ∃ a ∈ Ioc (0 : ℝ) 1, ∃ Cᵥ > 0, ∃ Cₚ > 0,
+      0 < (1 - √(1 - a / 2)) / (8 * (Cᵥ + Cₚ)) ∧
+      ∀ (T : Triangulation D) (hfront : T.FrontierSubsetEdges),
+        (stokesTriangleDualGraph T).Connected → 3 ≤ Fintype.card T.elems →
+        (∀ i, θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex T i)) →
+        ∀ (W : EnclosedPCDWind (hD.boundaryData hb)) {ν : ℝ}, 0 < ν →
+          let δ := (Cᵥ + Cₚ) * ‖W.toLp‖ / ν
+          δ ≤ (1 - √(1 - a / 2)) / 8 →
+          let F₀ := ν • (stokesTriangleTaylorHoodFullMatrices T hfront).velocity
+          let F := triangularPCDVelocityOseen T hfront ν W
+          let B := triangularPCDQuotientDivergence T hfront
+          let P₀ := ν⁻¹ • Q[T]
+          let P := triangularPCDQuotientPreconditioner T ν W
+          PCDOseenOuterWeightedBounds F₀ F B P₀ P a δ := by
+  obtain ⟨a, ha, Cv, hCv, Cp, hCp, htol, hmesh⟩ :=
+    triangularPCD_smallWind_outerInputs hD hb hc hθ hθ'
+  refine ⟨a, ha, Cv, hCv, Cp, hCp, htol, ?_⟩
+  intro T hfront hconn hcard hangle W ν hν δ hw F₀ F B P₀ P
+  exact (hmesh T hfront hconn hcard hangle W hν hw).weightedBounds
 
 set_option maxHeartbeats 2000000 in
 -- Unfold the original right-preconditioned saddle matrix in its own coordinates.

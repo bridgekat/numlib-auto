@@ -13,6 +13,10 @@ id = "triangularPCDVelocity_normalized_sub_one_norm_le"
 source = "elman2014finite, (6.18) and (9.63), normalized full triangular momentum convection"
 
 [[node]]
+id = "triangularPCD_smallWind_outerInputs"
+source = "elman2014finite, §9.3.4, fitted physical inputs for the weighted Oseen system"
+
+[[node]]
 id = "triangularPCD_smallWind_outerGMRES"
 source = "elman2014finite, (9.8) and §9.3.4, physical fitted triangular outer GMRES and weighted saddle numerical range"
 

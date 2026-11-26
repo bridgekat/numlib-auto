@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "PCDInexactOuterGMRESBound"
+source = "elman2014finite, §9.3.4, fixed inexact right application and weighted physical residuals"
+
+[[node]]
+id = "pcdOuterInexactGMRES_of_defect"
+source = "elman2014finite, §9.3.4, GMRES with a weighted operator defect below the coercivity margin"
+
+[[node]]
+id = "PCDOseenOuterInputs.pressure_inv_norm_le"
+source = "elman2014finite, (9.18), exact normalized pressure inverse norm"
+
+[[node]]
+id = "PCDOseenOuterInputs.velocity_inverse_error_of_residual"
+source = "elman2014finite, (9.9), weighted velocity solve residual certification"
+
+[[node]]
+id = "pcdInexact_separateTolerances"
+source = "elman2014finite, §9.3.4, individual tolerances sufficient for the joint defect budget"
+
+[[node]]
+id = "pcdOuterInexactGMRES_of_factors"
+source = "elman2014finite, (9.8) and §9.3.4, physical residual rate under normalized solve errors"

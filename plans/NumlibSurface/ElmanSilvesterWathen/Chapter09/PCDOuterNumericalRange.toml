@@ -9,6 +9,14 @@ id = "pcdOuterNumericalRangeScaling_isUnit"
 source = "elman2014finite, §9.3.4, invertibility of the weighted saddle coordinate map"
 
 [[node]]
+id = "pcdOuterOseen_weightedBlock_eq"
+source = "elman2014finite, (9.8), exact reweighted triangular blocks"
+
+[[node]]
+id = "pcdOuterOseen_weightedQuadratic"
+source = "elman2014finite, §9.3.4, real quadratic lower margin"
+
+[[node]]
 id = "pcdOuterOseen_weightedNumericalRange"
 source = "elman2014finite, §9.3.4, a small-wind half-plane for the complex saddle numerical range"
 
@@ -19,3 +27,11 @@ source = "elman2014finite, (9.8) and §9.3.4, joint numerical-range and exact re
 [[node]]
 id = "pcdOseenOuterWeightedBounds_of_rayleigh"
 source = "elman2014finite, §9.3.4, joint certificate from stiffness and mass estimates"
+
+[[node]]
+id = "PCDOseenOuterInputs"
+source = "elman2014finite, §9.3.4, common physical bounds for exact and fixed inexact applications"
+
+[[node]]
+id = "PCDOseenOuterInputs.weightedBounds"
+source = "elman2014finite, §9.3.4, exact weighted certificate from the physical inputs"
