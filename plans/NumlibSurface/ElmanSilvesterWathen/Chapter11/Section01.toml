@@ -90,12 +90,27 @@ kind = 'theorem'
 source = 'elman2014finite, stability discussion after (11.13)'
 desc = '''
 The vertical conductive and lateral steady branches have exponential decay for regular
-homogeneous perturbations at sufficiently small Rayleigh number. The exact thermal
-ramp lift and its pressure-free forcing terms are available. Prove the forced comparison
-and construct the time-dependent weak solution with the specified ramped wall data.
+homogeneous perturbations at sufficiently small Rayleigh number. For lateral heating,
+the physical wall ramp has an exponential velocity and temperature error bound for
+regular weak solutions. Establish the analogous estimate under vertical heating and
+construct time-dependent weak solutions with the specified ramped initial and wall data.
 '''
 deps = ["cavity_conductive_state_on_surface", "rectangularCavity_steadyDecay",
-        "rectangularCavity_lateral_steady_exists_exponentialDecay", "cavityRampTemperatureDefect_loads"]
+        "rectangularCavity_lateral_steady_exists_exponentialDecay", "cavityRampTemperatureDefect_loads",
+        "rectangularCavity_lateral_ramped_stability"]
+
+[[node]]
+id = 'lateralCavity_nonzeroSteady_positiveRayleigh'
+kind = 'theorem'
+source = 'elman2014finite, lateral steady-flow discussion following (11.13)'
+desc = '''
+Construct a nonzero physical steady flow in the lateral cavity for every positive
+Rayleigh number at fixed positive Prandtl number. The small-Rayleigh branch and
+nonzero-velocity obstruction are proved. Extend existence using the weak heat
+equation and a global a priori bound.
+'''
+deps = ['rectangularCavity_lateral_steady_exists_smallRayleigh',
+        'IsWeakLateralCavitySteady.velocity_ne_zero']
 
 [[node]]
 id = 'example_11_1_1'

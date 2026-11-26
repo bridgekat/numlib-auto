@@ -27,3 +27,20 @@ source = 'elman2014finite, discussion after (11.13), steady-state bound on the p
 [[node]]
 id = "rectangularCavity_lateral_steadyDecay_smallRayleigh"
 source = 'elman2014finite, discussion after (11.13) and §11.1.2, small-Rayleigh lateral stability'
+
+[[node]]
+id = 'cavitySteadyProduction_le'
+source = 'elman2014finite, stability discussion after (11.13)'
+desc = 'The physical production and diffusion terms leave a definite dissipation fraction under the same strict steady energy margin.'
+
+[[node]]
+id = 'cavityPerturbationEnergy_derivative_of_forcedEquations'
+source = 'elman2014finite, stability discussion after (11.13)'
+
+[[node]]
+id = 'rectangularCavity_hasSmoothDensity'
+source = 'Physical rectangular-cavity Sobolev realization'
+
+[[node]]
+id = 'smallRayleigh_transport_margin'
+source = 'elman2014finite, (11.13) and following stability discussion'

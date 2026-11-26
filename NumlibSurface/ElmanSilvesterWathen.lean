@@ -531,6 +531,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityDiscreteStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavitySteadyEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLateralSteady
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampStability
 
 /-!
 # Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers*
@@ -1014,6 +1015,8 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 11.** Concrete conforming cavity spaces and pressure blocks, discrete stability,
   and periodic branches are pending. At fixed positive Prandtl number the laterally heated
   cavity has a nonzero small-Rayleigh equilibrium with exponential decay of regular
-  homogeneous perturbations. Steady existence at arbitrary positive Rayleigh number and
-  stability for the full ramped evolution remain open.
+  homogeneous perturbations. At the physical lateral wall ramp, regular weak solutions
+  obey exponential velocity and temperature error bounds. The construction of ramped
+  time-dependent solutions and steady existence at arbitrary positive Rayleigh number
+  remain open.
 -/

@@ -72,6 +72,59 @@ private theorem cavityVelocityConvectionDiagonal_zero
 
 set_option maxHeartbeats 1700000 in
 -- The weak velocity and heat rows have different physical trace test spaces.
+/-- Testing the forced perturbation equations gives the buoyancy and steady-field
+transport terms together with the work of the two forces. -/
+theorem cavityPerturbationEnergy_derivative_of_forcedEquations
+    (hd : SobolevEuclidean.HasSmoothDensity 2 2 Ω)
+    {ν ε W : ℝ} {U : X} {Θ : Y}
+    (hU : Tu U = 0) (hD : stokesDivergence Ω U = 0)
+    {e : ℝ → X} {θ : ℝ → Y} {t : ℝ} {a : Fin 2 → P} {b p : P}
+    (hTu : Tu (e t) = 0) (hTθ : Tθ (θ t) = 0) (hdiv : stokesDivergence Ω (e t) = 0)
+    {F : X → ℝ} {H : Y → ℝ}
+    (hm : ∀ v : (Tu).ker, navierStokesLoad Ω a v + ν * Au (e t) v +
+      Cu U (e t) v + Cu (e t) U v + Cu (e t) (e t) v - stokesPressureForm Ω p v =
+        Bu (θ t) v + F v)
+    (ht : ∀ s : (Tθ).ker, ⟪b, temperatureToL2 Ω s⟫_ℝ + ε * At (θ t) s +
+      Ct U (θ t) s + Ct (e t) Θ s + Ct (e t) (θ t) s = H s)
+    (he : ∀ j, HasDerivAt (fun s => velocityL2Component Ω j (e s)) (a j) t)
+    (hθ : HasDerivAt (fun s => temperatureToL2 Ω (θ s)) b t) :
+    HasDerivAt (fun s => verticalCavityPerturbationEnergy W (e s) (θ s))
+      (Bu (θ t) (e t) - Cu (e t) U (e t) - W * Ct (e t) Θ (θ t) -
+        (ν * Au (e t) (e t) + W * ε * At (θ t) (θ t)) + (F (e t) + W * H (θ t))) t := by
+  have hv := hm ⟨e t, hTu⟩
+  have hs := ht ⟨θ t, hTθ⟩
+  have hz₁ := cavityVelocityConvectionDiagonal_zero T E hd U (e t) hD hU
+  have hz₂ := cavityVelocityConvectionDiagonal_zero T E hd (e t) (e t) hdiv hTu
+  have hq : stokesPressureForm Ω p (e t) = 0 := by
+    change ⟪p, stokesDivergence Ω (e t)⟫_ℝ = 0
+    rw [hdiv, inner_zero_right]
+  change navierStokesLoad Ω a (e t) + ν * Au (e t) (e t) +
+    Cu U (e t) (e t) + Cu (e t) U (e t) + Cu (e t) (e t) (e t) -
+      stokesPressureForm Ω p (e t) = Bu (θ t) (e t) + F (e t) at hv
+  rw [hz₁, hz₂, hq, add_zero, add_zero, sub_zero] at hv
+  change ⟪b, temperatureToL2 Ω (θ t)⟫_ℝ + ε * At (θ t) (θ t) +
+    Ct U (θ t) (θ t) + Ct (e t) Θ (θ t) + Ct (e t) (θ t) (θ t) = H (θ t) at hs
+  rw [boussinesqTemperatureConvection_self_of_zeroTrace T E hd U (θ t) hD hU,
+    boussinesqTemperatureConvection_self_of_zeroTrace T E hd (e t) (θ t) hdiv hTu,
+    add_zero, add_zero] at hs
+  have hb : HasDerivAt (fun s => ‖temperatureToL2 Ω (θ s)‖ ^ 2 / 2)
+      ⟪b, temperatureToL2 Ω (θ t)⟫_ℝ t := by
+    have h := hθ.norm_sq.div_const 2
+    convert h using 1
+    rw [real_inner_comm]
+    ring
+  have hsum := (kineticEnergy_derivative Ω he).add (hb.const_mul W)
+  have hm := congrArg (W * ·) hs
+  rw [mul_add, mul_add, ← mul_assoc W ε] at hm
+  have hder : navierStokesLoad Ω a (e t) + W * ⟪b, temperatureToL2 Ω (θ t)⟫_ℝ =
+      Bu (θ t) (e t) - Cu (e t) U (e t) - W * Ct (e t) Θ (θ t) -
+        (ν * Au (e t) (e t) + W * ε * At (θ t) (θ t)) + (F (e t) + W * H (θ t)) := by
+    linarith only [hv, hm]
+  rw [hder] at hsum
+  exact hsum
+
+set_option maxHeartbeats 1700000 in
+-- The weak velocity and heat rows have different physical trace test spaces.
 /-- Testing the perturbation equations retains only buoyancy and the two
 terms that transport the steady fields. -/
 theorem cavityPerturbationEnergy_derivative
@@ -86,37 +139,10 @@ theorem cavityPerturbationEnergy_derivative
       (Bu (θ t) (e t) - Cu (e t) U (e t) - W * Ct (e t) Θ (θ t) -
         (ν * Au (e t) (e t) + W * ε * At (θ t) (θ t))) t := by
   obtain ⟨hTu, hTθ, hdiv, hm, ht⟩ := h
-  have hv := hm ⟨e t, hTu⟩
-  have hs := ht ⟨θ t, hTθ⟩
-  have hz₁ := cavityVelocityConvectionDiagonal_zero T E hd U (e t) hD hU
-  have hz₂ := cavityVelocityConvectionDiagonal_zero T E hd (e t) (e t) hdiv hTu
-  have hq : stokesPressureForm Ω p (e t) = 0 := by
-    change ⟪p, stokesDivergence Ω (e t)⟫_ℝ = 0
-    rw [hdiv, inner_zero_right]
-  change navierStokesLoad Ω a (e t) + ν * Au (e t) (e t) +
-    Cu U (e t) (e t) + Cu (e t) U (e t) + Cu (e t) (e t) (e t) -
-      stokesPressureForm Ω p (e t) = Bu (θ t) (e t) at hv
-  rw [hz₁, hz₂, hq, add_zero, add_zero, sub_zero] at hv
-  change ⟪b, temperatureToL2 Ω (θ t)⟫_ℝ + ε * At (θ t) (θ t) +
-    Ct U (θ t) (θ t) + Ct (e t) Θ (θ t) + Ct (e t) (θ t) (θ t) = 0 at hs
-  rw [boussinesqTemperatureConvection_self_of_zeroTrace T E hd U (θ t) hD hU,
-    boussinesqTemperatureConvection_self_of_zeroTrace T E hd (e t) (θ t) hdiv hTu,
-    add_zero, add_zero] at hs
-  have hb : HasDerivAt (fun s => ‖temperatureToL2 Ω (θ s)‖ ^ 2 / 2)
-      ⟪b, temperatureToL2 Ω (θ t)⟫_ℝ t := by
-    have h := hθ.norm_sq.div_const 2
-    convert h using 1
-    rw [real_inner_comm]
-    ring
-  have hsum := (kineticEnergy_derivative Ω he).add (hb.const_mul W)
-  have hm := congrArg (W * ·) hs
-  rw [mul_add, mul_add, ← mul_assoc W ε, mul_zero] at hm
-  have hder : navierStokesLoad Ω a (e t) + W * ⟪b, temperatureToL2 Ω (θ t)⟫_ℝ =
-      Bu (θ t) (e t) - Cu (e t) U (e t) - W * Ct (e t) Θ (θ t) -
-        (ν * Au (e t) (e t) + W * ε * At (θ t) (θ t)) := by
-    linarith only [hv, hm]
-  rw [hder] at hsum
-  exact hsum
+  have hm' := fun v => (hm v).trans (add_zero _).symm
+  simpa only [mul_zero, add_zero] using
+    cavityPerturbationEnergy_derivative_of_forcedEquations T Γ E hd hU hD
+      (W := W) (F := fun _ => 0) (H := fun _ => 0) hTu hTθ hdiv hm' ht he hθ
 
 set_option maxHeartbeats 1200000 in
 -- Restriction to one velocity component retains its Sobolev norm.
@@ -138,6 +164,73 @@ private theorem mass_norm_le (e : X) : ‖velocityToL2 Ω e‖ ≤ ‖e‖ := by
     PiLp.norm_sq_eq_of_L2, PiLp.norm_sq_eq_of_L2]
   exact Finset.sum_le_sum (fun i _ =>
     pow_le_pow_left₀ (norm_nonneg _) (norm_weakDeriv_le (e i) 0) 2)
+
+set_option maxHeartbeats 1900000 in
+-- Combine the velocity and mixed thermal Poincaré inequalities with the production estimates.
+/-- A strict steady energy margin leaves a positive fraction of the effective
+dissipation after accounting for buoyancy and transport of the reference fields. -/
+theorem cavitySteadyProduction_le
+    {U u : X} {Θ f : Y} (hu₀ : Tu u = 0) (hf₀ : Tθ f = 0)
+    {ν ε W Su St κ : ℝ} (hε : 0 < ε) (hW : 0 < W) (hSu : 0 < Su)
+    (hPu : ∀ e : X, Tu e = 0 → ‖e‖ ≤ Su * Gu e)
+    (hPt : ∀ θ : Y, Tθ θ = 0 → ‖θ‖ ≤ St * Gt θ)
+    (hκ₀ : 0 ≤ κ) :
+    let ν' := ν - ‖(Cu).flip U‖ * Su ^ 2
+    0 < ν' →
+    Su * St * (1 + W * ‖(Cu).flip (PiLp.single 2 (1 : Fin 2) Θ)‖) ≤
+      2 * κ * (Real.sqrt ν' * Real.sqrt (W * ε)) →
+    Bu f u - Cu u U u - W * Ct u Θ f - (ν * Au u u + W * ε * At f f) ≤
+      -(1 - κ) * (ν' * Gu u ^ 2 + W * ε * Gt f ^ 2) := by
+  intro ν' hν' hsmall
+  let x := Gu u
+  let y := Gt f
+  let M := ‖(Cu).flip U‖
+  let N := ‖(Cu).flip (PiLp.single 2 (1 : Fin 2) Θ)‖
+  have hx : 0 ≤ x := Real.sqrt_nonneg _
+  have hy : 0 ≤ y := Real.sqrt_nonneg _
+  have hx₂ : x ^ 2 = Au u u := Real.sq_sqrt (stokesVelocityForm_self_nonneg Ω u)
+  have hy₂ : y ^ 2 = At f f := Real.sq_sqrt (Elliptic.dirichletForm_self_nonneg Ω f)
+  have hu : ‖u‖ ≤ Su * x := hPu u hu₀
+  have hf : ‖f‖ ≤ St * y := hPt f hf₀
+  have hul : ‖velocityToL2 Ω u‖ ≤ Su * x := (mass_norm_le u).trans hu
+  have hfl : ‖temperatureToL2 Ω f‖ ≤ St * y := (norm_weakDeriv_le f 0).trans hf
+  have hUbound : -Cu u U u ≤ M * Su ^ 2 * x ^ 2 := by
+    have hc' : |Cu u U u| ≤ M * ‖u‖ * ‖u‖ := ((Cu).flip U).le_opNorm₂ u u
+    calc
+      _ ≤ |Cu u U u| := neg_le_abs _
+      _ ≤ M * ‖u‖ * ‖u‖ := hc'
+      _ ≤ M * (Su * x) * (Su * x) := mul_le_mul
+        (mul_le_mul_of_nonneg_left hu (norm_nonneg _)) hu (norm_nonneg _) (by positivity)
+      _ = _ := by ring
+  have hTbound : -Ct u Θ f ≤ N * (Su * x) * (St * y) := by
+    calc
+      _ ≤ |Ct u Θ f| := neg_le_abs _
+      _ ≤ N * ‖u‖ * ‖f‖ := cavityBaseTemperatureTransport_le E Θ f u
+      _ ≤ _ := mul_le_mul (mul_le_mul_of_nonneg_left hu (norm_nonneg _)) hf
+        (norm_nonneg _) (by positivity)
+  have hBbound : Bu f u ≤ (Su * x) * (St * y) :=
+    (le_abs_self _).trans ((verticalBuoyancy_abs_le f u).trans
+      (mul_le_mul hul hfl (norm_nonneg _) (mul_nonneg hSu.le hx)))
+  have hcross : Bu f u - W * Ct u Θ f ≤ κ * (ν' * x ^ 2 + W * ε * y ^ 2) := by
+    calc
+      _ ≤ (Su * St * (1 + W * N)) * (x * y) := by
+        have h := mul_le_mul_of_nonneg_left hTbound hW.le
+        linarith only [hBbound, h, show (Su * St * (1 + W * N)) * (x * y) =
+          (Su * x) * (St * y) + W * (N * (Su * x) * (St * y)) by ring]
+      _ ≤ (2 * κ * (Real.sqrt ν' * Real.sqrt (W * ε))) * (x * y) :=
+        mul_le_mul_of_nonneg_right hsmall (mul_nonneg hx hy)
+      _ ≤ _ := by
+        have hp₁ := Real.sq_sqrt hν'.le
+        have hp₂ := Real.sq_sqrt (mul_nonneg hW.le hε.le)
+        have hs₁ := sq_nonneg (Real.sqrt ν' * x - Real.sqrt (W * ε) * y)
+        have hp := mul_nonneg hκ₀ hs₁
+        nlinarith only [hp, congrArg (fun z => κ * z * x ^ 2) hp₁,
+          congrArg (fun z => κ * z * y ^ 2) hp₂]
+  change Bu f u - Cu u U u - W * Ct u Θ f - (ν * Au u u + W * ε * At f f) ≤ _
+  rw [← hx₂, ← hy₂]
+  have hνeq : ν = ν' + M * Su ^ 2 := by dsimp [ν', M]; ring
+  rw [hνeq]
+  nlinarith only [hcross, hUbound]
 
 set_option maxHeartbeats 1900000 in
 -- Steady convection enters through its operator norms and homogeneous Poincaré bounds.
@@ -183,54 +276,12 @@ theorem cavity_small_buoyancy_energy_of_steady
   let y := Gt f
   let ul := ‖velocityToL2 Ω u‖
   let fl := ‖temperatureToL2 Ω f‖
-  let M := ‖(Cu).flip U‖
-  let N := ‖(Cu).flip (PiLp.single 2 (1 : Fin 2) Θ)‖
   have hx : 0 ≤ x := Real.sqrt_nonneg _
-  have hy : 0 ≤ y := Real.sqrt_nonneg _
-  have hx₂ : x ^ 2 = Au u u := Real.sq_sqrt (stokesVelocityForm_self_nonneg Ω u)
-  have hy₂ : y ^ 2 = At f f := Real.sq_sqrt (Elliptic.dirichletForm_self_nonneg Ω f)
-  have hu : ‖u‖ ≤ Su * x := hPu u (hp s hs).1
-  have hf : ‖f‖ ≤ St * y := hPt f (hp s hs).2.1
-  have hul : ul ≤ Su * x := (mass_norm_le u).trans hu
-  have hfl : fl ≤ St * y := (norm_weakDeriv_le f 0).trans hf
-  have hUbound : -Cu u U u ≤ M * Su ^ 2 * x ^ 2 := by
-    have hc' : |Cu u U u| ≤ M * ‖u‖ * ‖u‖ := ((Cu).flip U).le_opNorm₂ u u
-    calc
-      _ ≤ |Cu u U u| := neg_le_abs _
-      _ ≤ M * ‖u‖ * ‖u‖ := hc'
-      _ ≤ M * (Su * x) * (Su * x) := mul_le_mul
-        (mul_le_mul_of_nonneg_left hu (norm_nonneg _)) hu (norm_nonneg _) (by positivity)
-      _ = _ := by ring
-  have hTbound : -Ct u Θ f ≤ N * (Su * x) * (St * y) := by
-    calc
-      _ ≤ |Ct u Θ f| := neg_le_abs _
-      _ ≤ N * ‖u‖ * ‖f‖ := cavityBaseTemperatureTransport_le E Θ f u
-      _ ≤ _ := mul_le_mul (mul_le_mul_of_nonneg_left hu (norm_nonneg _)) hf
-        (norm_nonneg _) (by positivity)
-  have hBbound : Bu f u ≤ (Su * x) * (St * y) :=
-    (le_abs_self _).trans ((verticalBuoyancy_abs_le f u).trans
-      (mul_le_mul hul hfl (norm_nonneg _) (mul_nonneg hSu.le hx)))
-  have hcross : Bu f u - W * Ct u Θ f ≤ κ * (ν' * x ^ 2 + W * ε * y ^ 2) := by
-    calc
-      _ ≤ (Su * St * (1 + W * N)) * (x * y) := by
-        have h := mul_le_mul_of_nonneg_left hTbound hW.le
-        linarith only [hBbound, h, show (Su * St * (1 + W * N)) * (x * y) =
-          (Su * x) * (St * y) + W * (N * (Su * x) * (St * y)) by ring]
-      _ ≤ (2 * κ * (Real.sqrt ν' * Real.sqrt (W * ε))) * (x * y) :=
-        mul_le_mul_of_nonneg_right hsmall (mul_nonneg hx hy)
-      _ ≤ _ := by
-        have hp₁ := Real.sq_sqrt hν'.le
-        have hp₂ := Real.sq_sqrt (mul_nonneg hW.le hε.le)
-        have hs₁ := sq_nonneg (Real.sqrt ν' * x - Real.sqrt (W * ε) * y)
-        have hp := mul_nonneg hκ₀ hs₁
-        nlinarith only [hp, congrArg (fun z => κ * z * x ^ 2) hp₁,
-          congrArg (fun z => κ * z * y ^ 2) hp₂]
-  have hDiss : D s ≤ -(1 - κ) * (ν' * x ^ 2 + W * ε * y ^ 2) := by
-    change Bu f u - Cu u U u - W * Ct u Θ f - (ν * Au u u + W * ε * At f f) ≤ _
-    rw [← hx₂, ← hy₂]
-    have hνeq : ν = ν' + M * Su ^ 2 := by dsimp [ν', M]; ring
-    rw [hνeq]
-    nlinarith only [hcross, hUbound]
+  have hul : ul ≤ Su * x := (mass_norm_le u).trans (hPu u (hp s hs).1)
+  have hfl : fl ≤ St * y := (norm_weakDeriv_le f 0).trans (hPt f (hp s hs).2.1)
+  have hDiss : D s ≤ -(1 - κ) * (ν' * x ^ 2 + W * ε * y ^ 2) :=
+    cavitySteadyProduction_le T Γ E (hp s hs).1 (hp s hs).2.1
+      hε hW hSu hPu hPt hκ₀ hν' hsmall
   have hxL : r * ul ^ 2 ≤ ν' * x ^ 2 := by
     calc
       _ ≤ (ν' / Su ^ 2) * ul ^ 2 :=
@@ -312,6 +363,24 @@ theorem rectangularCavity_H1Poincare {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
 
 set_option maxHeartbeats 2500000 in
 -- The physical embedding and trace norms are fixed before the stability coefficients.
+/-- Smooth functions are dense in the physical $H^1$ space of the rectangular cavity. -/
+theorem rectangularCavity_hasSmoothDensity {L H : ℝ} (hL : 0 < L) (hH : 0 < H) :
+    SobolevEuclidean.HasSmoothDensity 2 2 (rectangularCavity L H) := by
+  let G := rectangularCavity L H
+  have hConvex : Convex ℝ (G : Set V) :=
+    ((convex_Ioo 0 L).linear_preimage (EuclideanSpace.proj 0).toLinearMap).inter
+      ((convex_Ioo 0 H).linear_preimage (EuclideanSpace.proj 1).toLinearMap)
+  have hne : (G : Set V).Nonempty := by
+    refine ⟨planeVector (L / 2) (H / 2), ?_⟩
+    change (planeVector (L / 2) (H / 2)) 0 ∈ Ioo 0 L ∧
+      (planeVector (L / 2) (H / 2)) 1 ∈ Ioo 0 H
+    simp only [planeVector_zero_coord, planeVector_one_coord, mem_Ioo]
+    exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
+  exact Convex.hasSmoothDensity (rectangularCavityBoundaryData hL hH).isBounded hConvex hne
+      ENNReal.ofNat_ne_top
+
+set_option maxHeartbeats 2500000 in
+-- Use the cavity trace spaces and the common physical H¹ stability constant.
 /-- The steady-state energy stability condition on a physical rectangular
 cavity, with either pair of heated walls. -/
 theorem rectangularCavity_steadyDecay {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
@@ -339,23 +408,15 @@ theorem rectangularCavity_steadyDecay {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
           verticalCavityPerturbationEnergy W (e 0) (θ 0) * Real.exp (-γ * t) := by
   intro G T Γ E c
   obtain ⟨C, hC, hvel, htemp⟩ := rectangularCavity_H1Poincare hL hH heating
-  have hConvex : Convex ℝ (G : Set V) :=
-    ((convex_Ioo 0 L).linear_preimage (EuclideanSpace.proj 0).toLinearMap).inter
-      ((convex_Ioo 0 H).linear_preimage (EuclideanSpace.proj 1).toLinearMap)
-  have hne : (G : Set V).Nonempty := by
-    refine ⟨planeVector (L / 2) (H / 2), ?_⟩
-    change (planeVector (L / 2) (H / 2)) 0 ∈ Ioo 0 L ∧
-      (planeVector (L / 2) (H / 2)) 1 ∈ Ioo 0 H
-    simp only [planeVector_zero_coord, planeVector_one_coord, mem_Ioo]
-    exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
-  have hd : SobolevEuclidean.HasSmoothDensity 2 2 G :=
-    Convex.hasSmoothDensity (rectangularCavityBoundaryData hL hH).isBounded hConvex hne
-      ENNReal.ofNat_ne_top
+  have hd := rectangularCavity_hasSmoothDensity hL hH
   refine ⟨C, hC, fun hε hW hκ₀ hκ₁ hU hdiv => ?_⟩
   exact cavity_small_buoyancy_energy_of_steady T Γ E hd hU hdiv hε hW hC hC
     hvel htemp hκ₀ hκ₁
 
-private theorem smallRayleigh_transport_margin {Pr A B : ℝ} (hPr : 0 < Pr) (hA : 0 ≤ A) :
+/-- If the convection loss is of order $\sqrt{\mathrm{Ra}}$, then at fixed
+Prandtl number the effective momentum and thermal diffusion can absorb any
+fixed production bound for sufficiently small Rayleigh number. -/
+theorem smallRayleigh_transport_margin {Pr A B : ℝ} (hPr : 0 < Pr) (hA : 0 ≤ A) :
     ∃ δ > 0, δ ≤ 1 ∧ ∀ {Ra loss : ℝ}, 0 < Ra → Ra < δ → loss ≤ A * Real.sqrt Ra →
       let νε := equation_11_13 Ra Pr
       let ν' := νε.1 - loss
