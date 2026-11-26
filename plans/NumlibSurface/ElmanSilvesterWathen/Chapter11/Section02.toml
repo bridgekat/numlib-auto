@@ -188,9 +188,10 @@ source = 'elman2014finite, (11.15)–(11.18), old spatial fields and rates'
 id = 'cavityBoussinesqConformingMixedApproximation'
 kind = 'theorem'
 source = 'elman2014finite, §11.2, after (11.19), and §11.3, equation (11.26)'
-desc = """Instantiate the weak and assembled step on the concrete enclosed-flow mesh. Construct
-the Q2 velocity and thermal subspaces and Q1 pressure from a geometric cavity mesh.
-Realize the physical trace constraints on those polynomial bases, and establish the
-pressure gauge and well-posedness hypotheses for the chosen mixed pair and frozen wind."""
+desc = """The fitted rectangular Q2–Q1–Q2 step has physical trace constraints and
+a mean-zero pressure gauge. It has a unique endpoint for an exactly solenoidal
+no-slip frozen wind. Verify well-posedness for the extrapolated Galerkin wind
+of (11.15) under a suitable step or convection bound."""
 deps = ["boussinesq_tr_sequential_solve", "boussinesqIncrement_iff_blockSystem",
-        "cavityBoussinesqMixedGreenIdentity", "cavityTemperatureLift_step"]
+        "cavityBoussinesqMixedGreenIdentity", "cavityTemperatureLift_step",
+        "cavityFittedBoussinesqStep_existsUnique"]

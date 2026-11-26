@@ -527,6 +527,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityQ2Assembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityConductiveEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityDiscreteStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavitySteadyEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLateralSteady
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampEnergy
@@ -701,7 +702,9 @@ cavity data with arclength traces, the vertical conductive profile, classical la
 thermal uniqueness, and the obstruction to a motionless laterally heated equilibrium.
 The mixed Green identities use the physical no-slip and thermal wall traces. The weak
 formulation gives the coupled trapezoidal increments, adaptive controls, and the assembled
-block system with both essential lift contributions. The perturbation energy decays under
+block system with both essential lift contributions. The fitted rectangular
+$Q_2$–$Q_1$–$Q_2$ step has a unique gauged endpoint for an exactly solenoidal
+no-slip frozen wind. The perturbation energy decays under
 the stated coupled production and dissipation bounds. The solver analysis
 gives block elimination, a gauge for consistent enclosed systems, and a two-step
 GMRES bound for exact invertible block preconditioning.
@@ -761,7 +764,7 @@ GMRES bound for exact invertible block preconditioning.
 | §10.3 Iterative solvers | `Chapter10.Section03` | Oseen blocks and mass limits |
 | §11.1 Reference problems | `Chapter11.Section01`, `Chapter11.CavityLateralSteady` | Boussinesq scaling, cavity traces and small-Rayleigh steady flow |
 | §11.2 Weak and discrete formulations | `Chapter11.Section02` | Physical Green identities and coupled steps |
-| §11.3 Iterative solvers | `Chapter11.Section03` | Elimination and block preconditioning |
+| §11.3 Iterative solvers | `Chapter11.Section03`, `Chapter11.CavityDiscreteStability` | Fitted cavity step, elimination, and block preconditioning |
 
 ## Conventions
 

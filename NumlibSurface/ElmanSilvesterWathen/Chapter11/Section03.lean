@@ -26,9 +26,9 @@ uses independent heat and pressure solves followed by a velocity solve.
 
 ## Not formalized
 
-The common scalar finite element family and the wall conditions of its retained
-shapes are inputs. Mesh construction, discrete inf–sup or stabilization for
-specific cavity pairs, and practical PCD and LSC convergence remain open.
+The fitted rectangular Taylor–Hood case with the physical thermal trace is
+treated in `Chapter11.CavityDiscreteStability`. Practical PCD and LSC convergence
+for the cavity remains open.
 -/
 
 noncomputable section

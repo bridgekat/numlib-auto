@@ -1,0 +1,73 @@
+namespace = "ElmanSilvesterWathen.Chapter11"
+
+[[node]]
+id = 'cavityFittedTemperatureSpace'
+source = 'elman2014finite, (11.26), fitted Q2 temperature with physical essential trace'
+
+[[node]]
+id = 'mem_cavityFittedTemperatureSpace'
+source = 'elman2014finite, (11.26), the physical homogeneous thermal trace'
+
+[[node]]
+id = 'cavityFittedTemperatureBasis'
+source = 'elman2014finite, (11.26), a basis of the constrained fitted temperature space'
+
+[[node]]
+id = 'cavityFittedTemperatureLift_mem_tensorSpace'
+source = 'elman2014finite, (11.8) and (11.26), the affine ramp lift in fitted Q2'
+
+[[node]]
+id = 'cavityFittedPressureBasis_integral_zero'
+source = 'elman2014finite, (11.27), the enclosed physical pressure gauge'
+
+[[node]]
+id = 'cavityFittedVelocity_le_tests'
+source = 'elman2014finite, (11.16) and (11.27), full no-slip physical trace'
+
+[[node]]
+id = 'cavityFittedTaylorHood_infSup'
+source = 'elman2014finite, Theorem 3.22 and (11.27), fitted cavity pressure stability'
+
+[[node]]
+id = 'cavityFittedTaylorHood_transpose_injective'
+source = 'elman2014finite, (11.27), transpose divergence in the mean-zero gauge'
+
+[[node]]
+id = 'cavityFrozenConvection_self_eq_zero'
+source = 'elman2014finite, (11.20) and (11.22), convection for a no-slip solenoidal wind'
+
+[[node]]
+id = 'boussinesqVelocityMatrix_quadratic_pos_of_convection_self_eq_zero'
+source = 'elman2014finite, (11.20), positivity of the assembled momentum block'
+
+[[node]]
+id = 'cavityFittedBoussinesqMatrix'
+source = 'elman2014finite, (11.27)–(11.29), fitted pressure-gauged increment matrix'
+
+[[node]]
+id = 'boussinesqCavityDiscreteStability'
+source = 'elman2014finite, §11.3, nonsingularity of (11.27) in the mean-zero gauge'
+
+[[node]]
+id = 'boussinesqCavityDiscreteStability_zeroWind'
+source = 'elman2014finite, §11.3, zero-wind fitted increment system'
+
+[[node]]
+id = 'cavityFittedBoussinesqStep_existsUnique'
+source = 'elman2014finite, (11.16)–(11.18) and (11.27), the uniquely solvable fitted step'
+
+[[node]]
+id = 'cavityTwoSquareMesh'
+source = 'elman2014finite, §11.3, two-square fitted cavity example'
+
+[[node]]
+id = 'cavityTwoSquareRefinement'
+source = 'elman2014finite, §11.3, whole-side incidence of the two-square mesh'
+
+[[node]]
+id = 'cavityTwoSquarePressureAnchor'
+source = 'elman2014finite, §11.3, anchor for the mean-zero Q1 basis'
+
+[[node]]
+id = 'cavityTwoSquare_step_isUnit'
+source = 'elman2014finite, (11.27)–(11.29), two-square cavity with zero wind'
