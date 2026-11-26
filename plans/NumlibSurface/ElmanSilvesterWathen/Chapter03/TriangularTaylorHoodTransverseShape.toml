@@ -7,4 +7,20 @@ id = "StokesTriangleInteriorEdge.transverseTest_energy_le_of_minAngle"
 id = "StokesTriangleInteriorEdge.transverseFlux_ge_of_minAngle"
 
 [[node]]
+id = 'stokesTriangle_size_mul_inverseNorm_le_of_minAngle'
+source = 'elman2014finite, §3.3.3, Figure 3.17'
+
+[[node]]
+id = 'StokesTriangleInteriorEdge.rightSize_le_tangent_of_minAngle'
+source = 'elman2014finite, §3.3.3, Figure 3.17'
+
+[[node]]
+id = 'StokesTriangleInteriorEdge.left_twiceArea_le_right_of_minAngle'
+source = 'elman2014finite, §3.3.3, Figure 3.17'
+
+[[node]]
+id = 'StokesTriangleInteriorEdge.normalizedMidpointVelocity_energy_le_of_minAngle'
+source = 'elman2014finite, §3.3.3, Figure 3.17'
+
+[[node]]
 id = "stokesTriangle_size_mul_inverseNorm_le"

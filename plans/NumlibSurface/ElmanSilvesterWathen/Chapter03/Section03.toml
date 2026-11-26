@@ -133,7 +133,9 @@ stable under the quantitative macroelement cover conditions, and P₂–P₀ is
 uniformly stable in the mean-zero gauge. Derive Taylor–Hood stability on
 admissible meshes beyond the cover estimates, including boundary fans.
 A conforming nonagon refutes the disjoint 3–5 cell partition reduction.
-Quantify local tests and their overlap for a cover of the mesh.
+The exact directed midpoint identities control the three physical cell gradients
+from two length-weighted shared-side moments with a shape-uniform constant.
+Quantify the overlap for a cover of the mesh.
 The hybrid continuous-linear plus cell-constant pressure pair is uniformly
 stable under the same local cover estimates, with the two independent
 constant modes in the separate ungauged pressure fields. Analyze mesh
@@ -148,6 +150,7 @@ deps = ['macroelementStability', 'finrank_stokesTriangleP2Star',
         'stokesTriangleP2P1_uniformInfSup_lipschitz', 'stokesTriangleP2P0_uniformInfSup_lipschitz',
         'stokesTriangleP2Hybrid_uniformInfSup_lipschitz',
         'stokesNonagon_no_small_macroelementPartition',
+        'stokesTriangleP1ScaledDerivativeNorm_le_chain',
         'stokesTriangleP2StarPMinusOne_uniformInfSup_lipschitz']
 
 [[node]]

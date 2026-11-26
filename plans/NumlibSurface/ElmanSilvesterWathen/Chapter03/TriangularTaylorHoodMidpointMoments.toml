@@ -1,0 +1,37 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesTriangleP1CellDerivative'
+source = 'elman2014finite, §3.3.3, (3.97)–(3.99) and Figure 3.17'
+
+[[node]]
+id = 'stokesTriangleP1CellDerivative_edge'
+source = 'elman2014finite, §3.3.3, (3.97)–(3.99) and Figure 3.17'
+
+[[node]]
+id = 'stokesTriangleP1CellDerivative_norm_le_twoSides'
+source = 'elman2014finite, §3.3.3, (3.97)–(3.99) and Figure 3.17'
+
+[[node]]
+id = 'stokesTriangleP1CellDerivative_ae'
+source = 'elman2014finite, §3.3.3, (3.97)–(3.99) and Figure 3.17'
+
+[[node]]
+id = 'StokesTriangleInteriorEdge.midpointPressureMoment'
+source = 'elman2014finite, §3.3.3, (3.97)–(3.99) and Figure 3.17'
+
+[[node]]
+id = 'StokesTriangleInteriorEdge.midpointPressureMoment_apply'
+source = 'elman2014finite, §3.3.3, (3.97)–(3.99) and Figure 3.17'
+
+[[node]]
+id = 'StokesTriangleInteriorEdge.pressureDerivative_tangent_eq'
+source = 'elman2014finite, §3.3.3, (3.97)–(3.99) and Figure 3.17'
+
+[[node]]
+id = 'StokesTriangleInteriorEdge.midpointPressureMoment_tangent'
+source = 'elman2014finite, §3.3.3, (3.97)–(3.99) and Figure 3.17'
+
+[[node]]
+id = 'StokesTriangleInteriorEdge.normalizedMidpointVelocity_row'
+source = 'elman2014finite, §3.3.3, (3.97)–(3.99) and Figure 3.17'

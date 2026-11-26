@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesTriangleP1ScaledDerivativeNorm'
+source = 'elman2014finite, §3.3.3, Figure 3.17'
+
+[[node]]
+id = 'stokesTriangleP1ScaledDerivativeNorm_eq_gradNorm'
+source = 'elman2014finite, §3.3.3, Figure 3.17'
+
+[[node]]
+id = 'stokesTriangleP1ScaledDerivativeNorm_le_chain'
+source = 'elman2014finite, §3.3.3, Figure 3.17'

@@ -180,6 +180,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodEdgeTests
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodMidpointMoments
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodThreeCell
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodMacroPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodCoarseTransfer
@@ -903,6 +905,10 @@ GMRES bound for exact invertible block preconditioning.
   uses explicit local macroelement cover bounds. On a bounded connected Lipschitz
   enclosure, the minimum-angle bound supplies the coarse divergence test.
   See `ElmanSilvesterWathen.Chapter03.stokesTriangleP2P1_uniformInfSup_lipschitz`.
+* **Section 3.3.3, Figure 3.17** (typo). The pressure kernel in the attachment
+  argument satisfies $B^T p=0$. The directed midpoint pressure pairing uses
+  positive divergence, so its negative agrees with the source row convention.
+  The angle bound gives a quantitative three-cell estimate.
 * **Section 3.3.3** (correction for disjoint patches). A conforming convex nonagon
   with seven triangles admits no disjoint partition into whole-edge-connected
   patches of three to five cells. Three overlapping triples cover its cells and

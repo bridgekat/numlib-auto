@@ -78,9 +78,12 @@ private theorem cellSize_le_of_minAngle (i : T.elems) {a b : Fin 3} (hab : a ≠
   have h := le_of_mul_le_mul_right hmul (poissonTriangleSimplex T i).diam_pos
   exact (le_div_iff₀ (sin_pos_of_minAngle_le i hθ hangle)).2 (by linarith only [h])
 
-private theorem cellSize_mul_inverseNorm_le (i : T.elems) (hθ : 0 < θ)
+/-- The cell diameter times the inverse affine chart norm is at most
+three divided by the sine of a common positive lower angle bound. -/
+theorem stokesTriangle_size_mul_inverseNorm_le_of_minAngle (i : T.elems) (hθ : 0 < θ)
     (hangle : θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex T i)) :
-    cellSize i * ‖(T.linearPart i).symm.toContinuousLinearMap‖ ≤ 3 / Real.sin θ := by
+    poissonTriangleSize (poissonTriangleSimplex T i) *
+      ‖(T.linearPart i).symm.toContinuousLinearMap‖ ≤ 3 / Real.sin θ := by
   let K := poissonTriangleSimplex T i
   let d := cellSize i
   let A := stokesTriangleTwiceArea T i
@@ -125,6 +128,44 @@ private theorem tangent_norm_eq_right :
     ‖e.tangent‖ = dist (e.right.val e.rightEnd) (e.right.val e.rightStart) := by
   rw [e.end_eq, e.start_eq, e.tangent_norm_eq_left]
 
+/-- The diameter of the right cell is bounded by its shared edge length
+times two divided by the sine of its lower angle bound. -/
+theorem rightSize_le_tangent_of_minAngle (hθ : 0 < θ)
+    (hright : θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex T e.right)) :
+    poissonTriangleSize (poissonTriangleSimplex T e.right) ≤ 2 * ‖e.tangent‖ / Real.sin θ := by
+  rw [e.tangent_norm_eq_right]
+  exact cellSize_le_of_minAngle e.right e.right_ne hθ hright
+
+/-- The left area is at most $4/\sin^2\theta$ times the right area when
+both cells have minimum angle at least $\theta>0$. -/
+theorem left_twiceArea_le_right_of_minAngle (hθ : 0 < θ)
+    (hleft : θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex T e.left))
+    (hright : θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex T e.right)) :
+    stokesTriangleTwiceArea T e.left ≤
+      (4 / Real.sin θ ^ 2) * stokesTriangleTwiceArea T e.right := by
+  let s := Real.sin θ
+  let ℓ := ‖e.tangent‖
+  have hs : 0 < s := sin_pos_of_minAngle_le e.left hθ hleft
+  have h₁ : stokesTriangleTwiceArea T e.left ≤ ℓ * cellSize e.left := by
+    rw [show ℓ = _ from e.tangent_norm_eq_left]
+    exact twiceArea_le_edgeLength_mul_size e.left e.left_ne
+  have h₂ : cellSize e.left ≤ 2 * ℓ / s := by
+    rw [show ℓ = _ from e.tangent_norm_eq_left]
+    exact cellSize_le_of_minAngle e.left e.left_ne hθ hleft
+  have h₃ : ℓ ≤ cellSize e.right := by
+    rw [show ℓ = _ from e.tangent_norm_eq_right]
+    exact (poissonTriangleSimplex T e.right).dist_le_diam _ _
+  have h₄ : ℓ ^ 2 * s / 2 ≤ stokesTriangleTwiceArea T e.right :=
+    (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
+      (pow_le_pow_left₀ (norm_nonneg _) h₃ 2) hs.le) (by norm_num)).trans
+      (twiceArea_lower e.right hθ hright)
+  calc
+    _ ≤ ℓ * (2 * ℓ / s) := h₁.trans (mul_le_mul_of_nonneg_left h₂ (norm_nonneg _))
+    _ = (4 / s ^ 2) * (ℓ ^ 2 * s / 2) := by
+      field_simp [hs.ne']
+      ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left h₄ (by positivity)
+
 private theorem transverseDirection_norm_le :
     ‖e.transverseDirection‖ ≤ cellSize e.left := by
   rw [transverseDirection, ← dist_eq_norm]
@@ -150,8 +191,33 @@ private theorem transverseDirection_mul_inverseNorm_le (i : T.elems) (hθ : 0 < 
       mul_le_mul_of_nonneg_right hdir (norm_nonneg _)
     _ ≤ (2 / s) * (3 / s) := by
       rw [mul_assoc]
-      exact mul_le_mul_of_nonneg_left (cellSize_mul_inverseNorm_le i hθ hangle) (by positivity)
+      exact mul_le_mul_of_nonneg_left
+        (stokesTriangle_size_mul_inverseNorm_le_of_minAngle i hθ hangle) (by positivity)
     _ = _ := by ring
+
+/-- Every area-normalized midpoint velocity whose direction has length
+at most the shared edge length has energy at most $512(3/\sin\theta)^2$
+when both incident minimum angles are at least $\theta>0$. -/
+theorem normalizedMidpointVelocity_energy_le_of_minAngle
+    (hfront : T.FrontierSubsetEdges) (direction : V) (hd : ‖direction‖ ≤ ‖e.tangent‖)
+    (hθ : 0 < θ)
+    (hleft : θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex T e.left))
+    (hright : θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex T e.right)) :
+    stokesVelocityForm Ω (e.normalizedMidpointVelocity hfront direction).val
+      (e.normalizedMidpointVelocity hfront direction).val ≤
+        512 * (3 / Real.sin θ) ^ 2 := by
+  have hs := sin_pos_of_minAngle_le e.left hθ hleft
+  have hshape (i : T.elems) (hi : θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex T i))
+      (hsize : ‖e.tangent‖ ≤ cellSize i) :
+      ‖direction‖ * ‖(T.linearPart i).symm.toContinuousLinearMap‖ ≤ 3 / Real.sin θ :=
+    (mul_le_mul_of_nonneg_right (hd.trans hsize) (norm_nonneg _)).trans
+      (stokesTriangle_size_mul_inverseNorm_le_of_minAngle i hθ hi)
+  refine e.normalizedMidpointVelocity_energy_le hfront direction (by positivity)
+    (hshape e.left hleft ?_) (hshape e.right hright ?_)
+  · rw [e.tangent_norm_eq_left]
+    exact (poissonTriangleSimplex T e.left).dist_le_diam _ _
+  · rw [e.tangent_norm_eq_right]
+    exact (poissonTriangleSimplex T e.right).dist_le_diam _ _
 
 /-- The normalized transverse midpoint test on an actual interior edge has
 viscous energy at most $512(6/sin^2\theta)^2$ when $\theta>0$ bounds both
