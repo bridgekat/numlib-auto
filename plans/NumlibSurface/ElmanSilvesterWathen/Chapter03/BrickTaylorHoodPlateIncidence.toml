@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesBrickTaylorHoodNodalHat_eqOn_of_incidence'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.ofNodalIncidences'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'

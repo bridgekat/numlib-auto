@@ -1,0 +1,57 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesBrickPlateLocalNode'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlatePatch.Overlap'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'StokesBrickTaylorHoodPlateCover'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'stokesBrickTaylorHoodPressure'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'stokesBrickTaylorHoodVelocity'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'stokesBrickTaylorHoodScalarHat'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'stokesBrickTaylorHoodPlatePatch_row'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'stokesBrickTaylorHood_pressureKernel_of_plateCover'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'stokesBrickTaylorHoodPressure_eq_const_of_plateCover'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'stokesBrickTaylorHoodVelocity_le_zeroBoundary'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'stokesBrickTaylorHood_pressureForm_eq_zero_iff_of_plateCover'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'stokesBrickTaylorHoodMeanZero'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'stokesBrickTaylorHood_finiteMeshInfSup_of_plateCover'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'

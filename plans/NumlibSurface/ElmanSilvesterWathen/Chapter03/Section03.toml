@@ -201,7 +201,12 @@ The normalized internal-face jump penalty on eight congruent bricks vanishes exa
 The unstabilized cubical Q₁–P₀ interior-node transpose has pressure nullity 3k−1 for k≥2 cells per
 direction. A one-by-two-by-two unit-brick Taylor–Hood plate has only the constant pressure mode.
 The five-brick single-face attachment refutes unconditional preservation of that kernel.
-Establish global brick Q₂–Q₁ and Q₂–P_{−1} stability.
+Scaled Cartesian Taylor–Hood plates with independent positive widths have
+the constant pressure kernel. A connected physical plate cover gives the
+global kernel and a fixed-mesh mean-zero inf–sup bound. Sliding indices
+verify tensor-slot coverage and overlap from physical local plate data.
+Construct the physical cover directly from arbitrary tensor grid knots,
+derive the uniform Taylor–Hood bound, and establish Q₂–P_{−1} stability.
 '''
 source = 'elman2014finite, §3.3.4, (3.100)'
 deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
@@ -239,7 +244,10 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "stokesTetrahedronWeightedPressureGradientSq_le_facetPatch",
         "stokesTetrahedronTaylorHood_uniformInfSup_of_facetPatch",
         "stokesBrickMacroelementJump_self_eq_zero_iff", "stokesCubicalPressureOperator_finrank_ker",
-        "stokesBrickTaylorHoodPlateAssembled_kernel", "problem_3_9_single_face_append_counterexample"]
+        "stokesBrickTaylorHoodPlateAssembled_kernel", "problem_3_9_single_face_append_counterexample",
+        "stokesBrickTaylorHoodScaledPlateRows_kernel", "stokesBrickTaylorHoodPlatePatch_row",
+        "stokesBrickTaylorHood_finiteMeshInfSup_of_plateCover", "stokesBrickTaylorHoodTensorPlateCover",
+        "StokesBrickTaylorHoodPlatePatch.ofNodalIncidences"]
 
 [[node]]
 id = 'q1p0MacroelementCellIntegral_eq_cartesian'

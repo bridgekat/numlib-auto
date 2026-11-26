@@ -1,0 +1,17 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesBrickScaledAxisMoment'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'StokesBrickPlateWidths'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'stokesBrickTaylorHoodScaledPlateRow'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'stokesBrickTaylorHoodScaledPlateRows_kernel'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'

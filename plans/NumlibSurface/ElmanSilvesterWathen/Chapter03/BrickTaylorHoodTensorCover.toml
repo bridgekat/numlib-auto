@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesBrickPlateCellSlot'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'stokesBrickPlateVertexSlot'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'
+
+[[node]]
+id = 'stokesBrickTaylorHoodTensorPlateCover'
+source = 'elman2014finite, §3.3.4 and Problem 3.9'

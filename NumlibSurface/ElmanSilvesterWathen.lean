@@ -261,6 +261,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlateAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAttachmentGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAppend
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAttachmentPairings
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodScaledPlate
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodScaledCell
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlateCover
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlateIncidence
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorCover
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodApproximation
@@ -1238,6 +1243,10 @@ GMRES bound for exact invertible block preconditioning.
 * **Problem 3.9** (correction). The one-by-two-by-two unit-brick plate has only
   constant pressure in its kernel. Adding a unit brick normal to the broad face
   at a corner leaves a nonconstant pressure that alternates on the new outer face.
+  Unequal positive Cartesian widths preserve the plate kernel. A connected
+  cover by physical plates yields fixed-mesh enclosed Q₂–Q₁ stability.
+  The tensor indices supply coverage and overlap from the physical plate
+  incidences. See `Chapter03.BrickTaylorHoodTensorCover`.
 * **Section 4.2** (reading). The enclosed-flow lower bound (4.9) is on the
   mass-orthogonal complement of the hydrostatic pressure line. The ideal
   three-step MINRES bound allows earlier convergence.
