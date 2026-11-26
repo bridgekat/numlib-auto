@@ -483,6 +483,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.VerticalJacobiAsymptotic
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.VerticalJacobiBounds
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.ConvectionSemicoarsening
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.ReuskenApproximation
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.ReuskenTwoGrid
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.ReuskenTensorApproximation
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.ReuskenUpwindApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.ConvectionMultigridGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.MultigridFEReconstruction
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.GalerkinCoarseInverse
@@ -811,6 +815,10 @@ line sweeps give two-grid and V-cycle contraction with a level-dependent sweep c
 on sufficiently fine levels. Given conforming fitted outflow refinements, the same
 line relaxation applies and the resolved half-square levels share a physical
 coarse inverse approximation bound.
+For grid-aligned semicoarsening the matrix-dependent transfers give a uniform
+normalized inverse defect estimate. Restoring the horizontal stencil scale gives
+the physical upwind bound. The tensor two-grid iteration with half-damped
+block Jacobi has a Euclidean reduction bound independent of diffusivity and grid size.
 Chapter 8 gives the steady Navier–Stokes and Euler models, their scaling, the weak
 convection form, and the boundary flux identity for smooth fields. The weak iteration
 analysis gives the residual and mixed Newton derivative, the Picard–Oseen equivalence,
@@ -944,6 +952,7 @@ GMRES bound for exact invertible block preconditioning.
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
 | §7.3 Multigrid | `Chapter07.Section03`, `Chapter07.FittedQ1InverseApproximation`, `Chapter07.FittedQ1StreamlineHierarchy` | Physical streamline V-cycle, two-grid contraction criterion, and fitted rectangular Galerkin inverse approximation under continuous primal and adjoint Hessian regularity |
 | §7.3.1 Horizontal line V-cycles | `Chapter07.SquareHorizontalStreamlineHierarchy`, `Chapter07.FittedHorizontalStreamlineHierarchy` | Constructed square refinements and supplied fitted outflow refinements, physical ordered line solves, exact coarse transfer, and fixed-level contraction |
+| §7.3.4 Grid-aligned semicoarsening | `Chapter07.ReuskenTensorApproximation`, `Chapter07.ReuskenUpwindApproximation` | Uniform Euclidean inverse approximation and two-grid reduction for the physical upwind tensor operator |
 | §7.3.4 Galerkin regularity | `Chapter07.GalerkinDirichletRegularity` | Continuous primal and adjoint Hessian bounds for smooth divergence-free wind on the fully Dirichlet unit square |
 | §7.3.4, natural outlet | `Chapter07.OutflowHessianRegularity` | Continuous primal and adjoint Hessian bounds on the half-square with constant horizontal wind, essential inlet and walls, and a natural right outlet |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |

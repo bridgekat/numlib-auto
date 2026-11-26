@@ -1,0 +1,9 @@
+namespace = "Multigrid"
+
+[[node]]
+id = "averagedContraction_residual_bound"
+source = 'residual decay for the average of the identity and a contraction'
+
+[[node]]
+id = "averagedMatrixContraction_residual_bound"
+source = 'Reusken (2002), Lemma 3.6, Euclidean smoothing bound'

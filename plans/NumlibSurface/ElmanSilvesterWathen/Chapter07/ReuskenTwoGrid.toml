@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "semicoarseningConvectionDiffusion_twoGrid_1d"
+source = 'Reusken (2002), (2.27) and Theorem 3.9, modal half-damped Jacobi'

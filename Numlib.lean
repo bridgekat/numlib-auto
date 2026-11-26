@@ -797,6 +797,8 @@ import Numlib.Multigrid.Basic
 import Numlib.Multigrid.FullMultigrid
 import Numlib.Multigrid.ModelProblem
 import Numlib.Multigrid.ResidualCycle
+import Numlib.Multigrid.AveragedSmoothing
+import Numlib.Multigrid.TwoColorApproximation
 import Numlib.Multigrid.SymmetricSmoothing
 import Numlib.Multigrid.TwoGrid
 import Numlib.Nonlinear.Bisection

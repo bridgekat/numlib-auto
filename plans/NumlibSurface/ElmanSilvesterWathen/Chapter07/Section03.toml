@@ -66,15 +66,6 @@ Derive Wang's nonsymmetric V-cycle reduction factor 1−1/(CJ) for sufficiently 
 deps = ["convectionDiffusionPerturbation_weak"]
 
 [[node]]
-id = "semicoarseningConvectionDiffusion_approximation"
-kind = "theorem"
-source = 'elman2014finite, §7.3.4, Reusken [202], DOI 10.1007/s002110100312'
-desc = """
-For the positive reaction shift δ and 0<γ<1/2 in the one-dimensional operators of Reusken [202], prove the Euclidean approximation estimate of Theorem 3.4. It bounds the difference between the fine inverse and the transferred coarse inverse by 5.5 min(1,2/δ). Use the transferred horizontal stencil and the unchanged shift in the coarse matrix, then transport the estimate to the transverse eigenspaces.
-"""
-deps = ["semicoarseningConvectionDiffusion_modes", "semicoarseningConvectionDiffusion_transfer_modes"]
-
-[[node]]
 id = "convectionDiffusionOutflowHessianRegularity_variableWind"
 kind = "theorem"
 source = 'elman2014finite, §7.3.4, continuous regularity and outflow'

@@ -1,0 +1,9 @@
+namespace = "Matrix"
+
+[[node]]
+id = "twoColor_inverseDefect_factor"
+source = 'Reusken (2002), §3, exact shifted two-color factorization'
+
+[[node]]
+id = "twoColor_inverseDefect_bound"
+source = 'Reusken (2002), Theorem 3.4, uniform inverse defect'

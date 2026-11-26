@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "semicoarseningConvectionDiffusion_blockJacobi_matrix"
+source = 'Reusken (2002), (2.13), exact transverse line blocks'
+
+[[node]]
+id = "semicoarseningConvectionDiffusion_twoGrid"
+source = 'Reusken (2002), (2.18), tensor half-damped block Jacobi'
+
+[[node]]
+id = "semicoarseningConvectionDiffusion_modal_bound"
+source = 'Reusken (2002), Lemma 2.2 and Theorem 3.4'
+
+[[node]]
+id = "semicoarseningConvectionDiffusion_approximation"
+source = 'elman2014finite, §7.3.4, uniform tensor inverse approximation'

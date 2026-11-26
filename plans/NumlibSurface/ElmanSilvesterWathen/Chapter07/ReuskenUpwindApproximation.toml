@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "reuskenUpwindScale"
+source = 'Reusken (2002), (2.5), physical horizontal stencil scale'
+
+[[node]]
+id = "reuskenUpwindWeight"
+source = 'Reusken (2002), (2.5), upwind normalized weight'
+
+[[node]]
+id = "reuskenUpwindHorizontal"
+source = 'Reusken (2002), (2.5), physical horizontal matrix'
+
+[[node]]
+id = "reuskenUpwindWeight_pos_lt_half"
+source = 'Reusken (2002), (2.5), positive upwind parameter range'
+
+[[node]]
+id = "reuskenUpwindHorizontal_eq"
+source = 'Reusken (2002), (2.5), exact normalized stencil'
+
+[[node]]
+id = "reuskenUpwindSemicoarsening_twoGrid"
+source = 'Reusken (2002), (2.5) and (2.18), uniform physical two-grid bound'
+
+[[node]]
+id = "reuskenUpwindSemicoarsening_approximation"
+source = 'elman2014finite, §7.3.4, actual upwind inverse estimate'
