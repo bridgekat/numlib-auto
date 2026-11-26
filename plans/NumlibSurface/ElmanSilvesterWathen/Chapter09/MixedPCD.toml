@@ -113,24 +113,6 @@ id = 'pcdMixedLaplacianMatrix_posDef'
 source = 'elman2014finite, §9.2.2, (9.17), (9.34), outward normal convention'
 
 [[node]]
-id = 'pcdDiscontinuousBoundaryFlux'
-kind = 'theorem'
-source = 'elman2014finite, §9.2.2, (9.35)–(9.37)'
-desc = '''
-Fitted whole-side rectangles have the physical four-side Robin identity
-for piecewise regular winds, including the volume divergence contribution.
-For cell-constant tests, the assembled conservative numerical flux pairs
-with the pressure test jump. The homogeneous Robin matrix is linear, and
-its purely diffusive kernel is exactly constant on a connected domain.
-Extend the assembly to all discontinuous affine pressure test moments
-and verify mixed-boundary auxiliary solvability and its Schur application.
-'''
-deps = ['pressureLaplacian_green', 'pcdPressureOseen_green',
-        'pcdRectanglePressureRobinRow_eq_volume_add_replacements',
-        'pcdRectanglePressureFluxRow_pairing',
-        'pcdRectangleCellPressureMatrix_diffusionKernel_iff_constant']
-
-[[node]]
 id = 'pcdMixedMeshOperatorAndConvergence'
 kind = 'theorem'
 source = 'elman2014finite, §§9.2.2, 9.3.4–9.3.5'

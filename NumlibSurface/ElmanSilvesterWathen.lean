@@ -648,6 +648,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.RectangularPressureCellFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.RectangularPressureNumericalFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.RectangularPressureBoundaryRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.RectangularPressureAuxiliaryMatrix
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.RectangularPressureBrokenGreen
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.RectangularPressureBrokenFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.LiftedPicardResidual
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.IdealBlockSolve
@@ -1004,6 +1006,7 @@ GMRES bound for exact invertible block preconditioning.
 | §9.2.2 Pressure gradient | `Chapter09.PressureGradient` | Physical boundary correction |
 | §9.2.2 Fitted mixed PCD | `Chapter09.FittedMixedPCD`, `Chapter09.FittedMixedPCDCompletion`, `Chapter09.FittedMixedPCDIteration`, `Chapter09.FittedMixedPCDWind` | Outlet-zero pressure basis, Robin form, pressure iteration, and full-coordinate completion |
 | §9.2.2 Discontinuous pressure | `Chapter09.RectangularPressureCellFlux`, `Chapter09.RectangularPressureNumericalFlux`, `Chapter09.RectangularPressureBoundaryRows`, `Chapter09.RectangularPressureAuxiliaryMatrix` | Whole-side Robin data, conservative cell pressure jumps, and the diffusion kernel |
+| Remark 9.4 and §9.2.2 Affine pressure | `Chapter09.RectangularPressureBrokenGreen`, `Chapter09.RectangularPressureBrokenFlux` | Physical affine basis tests, conservative face moments, and broken pressure rows |
 | §9.3 Solvers and performance | `Chapter09.Section03` | Pressure gauge, GMRES, and SIMPLE |
 | §9.2.3 | `Chapter09.LeastSquaresCommutatorSpectrum` | Mass-based LSC positivity and spectrum |
 | §9.3.4 | `Chapter09.BoundedWindPCDAnnulus` | Enclosed PCD annulus for bounded pressure wind |

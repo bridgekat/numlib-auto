@@ -1,0 +1,37 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "pcdRectangleBrokenInteriorFlux"
+source = 'elman2014finite, Remark 9.4 and §9.2.2, (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectangleBrokenInteriorFlux_opposite"
+source = 'elman2014finite, Remark 9.4 and §9.2.2, (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectangleBrokenInteriorFlux_memLp"
+source = 'elman2014finite, Remark 9.4 and §9.2.2, (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectangleBrokenInteriorMoment"
+source = 'elman2014finite, Remark 9.4 and §9.2.2, (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectangleBrokenInteriorMoment_pair"
+source = 'elman2014finite, Remark 9.4 and §9.2.2, (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectangleBrokenPressureRow"
+source = 'elman2014finite, Remark 9.4 and §9.2.2, (9.35)–(9.37)'
+
+[[node]]
+id = "pcdDiscontinuousBoundaryFlux"
+source = 'elman2014finite, Remark 9.4 and §9.2.2, (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectangleAffinePressureLift"
+source = 'elman2014finite, Remark 9.4 and §9.2.2, (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectangleAffinePressureRows"
+source = 'elman2014finite, Remark 9.4 and §9.2.2, (9.35)–(9.37)'

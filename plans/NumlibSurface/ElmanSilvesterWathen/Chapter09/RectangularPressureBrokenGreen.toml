@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "pcdRectanglePressureSideRobinPairing"
+source = 'elman2014finite, Remark 9.4 and §9.2.2, (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectanglePressureVolumePairing"
+source = 'elman2014finite, Remark 9.4 and §9.2.2, (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectanglePressure_conservativeGreen_bySides"
+source = 'elman2014finite, Remark 9.4 and §9.2.2, (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectangleAffinePressureShape"
+source = 'elman2014finite, Remark 9.4 and §9.2.2, (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectangleAffinePressureTest"
+source = 'elman2014finite, Remark 9.4 and §9.2.2, (9.35)–(9.37)'
+
+[[node]]
+id = "fn_pcdRectangleAffinePressureTest"
+source = 'elman2014finite, Remark 9.4 and §9.2.2, (9.35)–(9.37)'
+
+[[node]]
+id = "pcdRectangleAffinePressureTest_ae_eq_basis"
+source = 'elman2014finite, Remark 9.4 and §9.2.2, (9.35)–(9.37)'
