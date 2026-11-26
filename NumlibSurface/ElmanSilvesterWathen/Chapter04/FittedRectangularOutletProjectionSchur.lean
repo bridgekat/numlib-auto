@@ -32,10 +32,9 @@ local instance rectangularOutletProjectionSchurMeasureFinite (R : PoissonRectang
 
 set_option maxHeartbeats 7000000 in
 -- The mixed trace, projection control and assembled pressure matrices share the fitted geometry.
-/-- **Equations (4.9)–(4.11)** of [elman2014finite] for the rectangular mixed
-projection pair. The positive spectral interval is uniform on sufficiently
-fine aspect-bounded meshes resolving the fixed outlet endpoints. -/
-theorem stokesRectangularOutletSubintervalQ1Q1_uniform_schur
+/-- The actual full-pressure quadratic bounds on aspect-bounded meshes of
+a rectangle resolving the fixed outlet subinterval. -/
+theorem stokesRectangularOutletSubintervalQ1Q1_uniform_schurForm
     (R : PoissonRectangle) (k : Fin 2) (upper : Bool) {a b ρ : ℝ}
     (ha : R.coordLower (k + 1) ≤ a) (hab : a < b) (hb : b ≤ R.coordUpper (k + 1))
     (hρ : 1 ≤ ρ) :
@@ -49,8 +48,9 @@ theorem stokesRectangularOutletSubintervalQ1Q1_uniform_schur
         (ψ : Basis p ℝ (stokesRectangleQ1PressureSpace M)),
         let K := stokesFittedQ1Q1Matrices M φ ψ
         let S := Chapter04.stokesPressureSchur K.velocity K.divergence K.stabilization
-        K.velocity.PosDef ∧ K.pressureMass.PosDef ∧ S.PosDef ∧
-          pencilSpectrum S K.pressureMass ⊆ Icc (β ^ 2 / 2) 3 := by
+        K.velocity.PosDef ∧ K.pressureMass.PosDef ∧ K.stabilization.PosSemidef ∧ S.PosDef ∧
+          ∀ q, (β ^ 2 / 2) * (q ⬝ᵥ (K.pressureMass *ᵥ q)) ≤ q ⬝ᵥ (S *ᵥ q) ∧
+            q ⬝ᵥ (S *ᵥ q) ≤ 3 * (q ⬝ᵥ (K.pressureMass *ᵥ q)) := by
   let Γ := (stokesRectangleOutletSubinterval R k upper a b)ᶜ
   obtain ⟨ε, hε, -, K, hK, δ, hδ, hflux⟩ :=
     stokesRectangleOutletSubintervalQ1_exists_uniform_fluxLift R k upper ha hab hb hρ
@@ -120,14 +120,45 @@ theorem stokesRectangularOutletSubintervalQ1Q1_uniform_schur
     refine PosDef.of_dotProduct_mulVec_pos hS.1 fun q hq => ?_
     have hw : 0 < q ⬝ᵥ (K.pressureMass *ᵥ q) := by simpa using hQ.dotProduct_mulVec_pos hq
     exact (mul_pos (div_pos (sq_pos_of_pos hβ) (by norm_num)) hw).trans_le (hlo q)
+  exact ⟨hA, hQ, hC, hS, fun q => ⟨hlo q, hhi q⟩⟩
+
+set_option maxHeartbeats 900000 in
+-- Transport the established quadratic inequalities to each pencil eigenvector.
+/-- **Equations (4.9)–(4.11)** of [elman2014finite] for the rectangular mixed
+projection pair. The positive spectral interval is uniform on sufficiently
+fine aspect-bounded meshes resolving the fixed outlet endpoints. -/
+theorem stokesRectangularOutletSubintervalQ1Q1_uniform_schur
+    (R : PoissonRectangle) (k : Fin 2) (upper : Bool) {a b ρ : ℝ}
+    (ha : R.coordLower (k + 1) ≤ a) (hab : a < b) (hb : b ≤ R.coordUpper (k + 1))
+    (hρ : 1 ≤ ρ) :
+    let Γ := (stokesRectangleOutletSubinterval R k upper a b)ᶜ
+    ∃ ε > 0, ∃ β > 0, ∀ {I : Type*} [Fintype I] [Nonempty I]
+      (M : PoissonRectangleQ1Mesh R.cell I) (_S : PoissonRectangleSideRefinement M),
+      (∀ i, (M.cells i).aspect ≤ ρ) → stokesRectangleEssentialBoundaryFitted M Γ →
+      M.meshSize ≤ ε →
+      ∀ {v p : Type*} [Fintype v] [Fintype p] [DecidableEq v] [DecidableEq p]
+        (φ : Basis v ℝ (stokesRectangleQ1MixedTestSpace M T[R] Γ))
+        (ψ : Basis p ℝ (stokesRectangleQ1PressureSpace M)),
+        let K := stokesFittedQ1Q1Matrices M φ ψ
+        let S := Chapter04.stokesPressureSchur K.velocity K.divergence K.stabilization
+        K.velocity.PosDef ∧ K.pressureMass.PosDef ∧ S.PosDef ∧
+          pencilSpectrum S K.pressureMass ⊆ Icc (β ^ 2 / 2) 3 := by
+  obtain ⟨ε, hε, β, hβ, hForm⟩ :=
+    stokesRectangularOutletSubintervalQ1Q1_uniform_schurForm R k upper ha hab hb hρ
+  refine ⟨ε, hε, β, hβ, ?_⟩
+  intro I _ _ M E hshape hfit hsize v p _ _ _ _ φ ψ K S
+  obtain ⟨hA, hQ, _, hS, hForm'⟩ := hForm M E hshape hfit hsize φ ψ
   refine ⟨hA, hQ, hS, ?_⟩
   intro μ hμ
   obtain ⟨q, hq, he⟩ := (mem_pencilSpectrum_iff_exists S K.pressureMass μ).mp hμ
-  have hw : 0 < q ⬝ᵥ (K.pressureMass *ᵥ q) := by simpa using hQ.dotProduct_mulVec_pos hq
-  have hl := hlo q
-  have hu := hhi q
+  have hw : 0 < q ⬝ᵥ (K.pressureMass *ᵥ q) := by
+    simpa only [star_trivial] using hQ.dotProduct_mulVec_pos hq
+  obtain ⟨hl, hu⟩ := hForm' q
+  change (β ^ 2 / 2) * (q ⬝ᵥ (K.pressureMass *ᵥ q)) ≤ q ⬝ᵥ (S *ᵥ q) at hl
+  change q ⬝ᵥ (S *ᵥ q) ≤ 3 * (q ⬝ᵥ (K.pressureMass *ᵥ q)) at hu
   rw [he, dotProduct_smul, smul_eq_mul] at hl hu
   exact ⟨le_of_mul_le_mul_right hl hw, le_of_mul_le_mul_right hu hw⟩
+
 
 end
 

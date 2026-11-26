@@ -11,3 +11,11 @@ source = 'elman2014finite, §8.3, Proposition 8.1, quantitative Schur comparison
 [[node]]
 id = 'stokesFittedQ1P0_linearization_schurBounds'
 source = 'elman2014finite, (3.85), (8.50), Proposition 8.1 and (8.57)'
+
+[[node]]
+id = 'viscosity_relativeConvection'
+source = 'elman2014finite, (8.41), (8.46), and (8.50), physical wind bounds'
+
+[[node]]
+id = 'stabilizedLinearization_bounds_of_stokesBounds'
+source = 'elman2014finite, (8.50) and Proposition 8.1, pressure mass comparison under small winds'

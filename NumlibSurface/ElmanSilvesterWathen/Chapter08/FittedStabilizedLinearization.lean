@@ -161,7 +161,9 @@ variable {X : Submodule ℝ (StokesVelocity Ω)}
 
 set_option maxHeartbeats 1800000 in
 -- The Gram form represents continuous trilinear applications in two coordinate vectors.
-private theorem viscosity_relativeConvection (φ : Basis n ℝ X)
+/-- The physical Oseen and Newton wind terms perturb the stiffness
+coercivity and continuity by at most the viscosity-relative bound. -/
+theorem viscosity_relativeConvection (φ : Basis n ℝ X)
     (z w : StokesVelocity Ω) {ν α δ : ℝ} (hν : 0 < ν) (hα : 0 < α) (hδ : 0 ≤ δ)
     (hphys : ∀ u : X, α * ‖(u : StokesVelocity Ω)‖ ^ 2 ≤ stokesVelocityForm Ω u u)
     (hsmall : ‖navierStokesConvection Ω E‖ * (‖z‖ + ‖w‖) ≤ α * δ) :
@@ -258,6 +260,64 @@ private theorem viscosity_relativeConvection (φ : Basis n ℝ X)
     rw [sq_abs, mul_pow, mul_pow, Real.sq_sqrt (hA0 u), Real.sq_sqrt (hA0 v)] at h
     simpa only [mul_assoc] using h
 
+set_option maxHeartbeats 3800000 in
+-- Compare the exact physical matrices in the same supplied bases.
+/-- Positive Stokes pressure mass bounds transfer to the stabilized Oseen
+and Newton matrices under a viscosity-relative Sobolev wind bound. The
+same physical bases and stabilization are used in both systems. -/
+theorem stabilizedLinearization_bounds_of_stokesBounds [DecidableEq n] [DecidableEq p]
+    {Y : Submodule ℝ (StokesPressure Ω)}
+    (φ : Basis n ℝ X) (ψ : Basis p ℝ Y) (C : Matrix p p ℝ)
+    (z w : StokesVelocity Ω) {ν δ α γ Cmax : ℝ} (hα : 0 < α) (hγ : 0 < γ)
+    (hδ : 0 ≤ δ) (hδν : δ < ν)
+    (hphys : ∀ u : X, α * ‖(u : StokesVelocity Ω)‖ ^ 2 ≤ stokesVelocityForm Ω u u)
+    (hwind : ‖navierStokesConvection Ω E‖ * (‖z‖ + ‖w‖) ≤ α * δ) :
+    let K := stokesMatrixForms Ω φ ψ C
+    K.velocity.PosDef → K.pressureMass.PosDef → K.stabilization.PosSemidef →
+    (∀ q,
+      γ * energy K.pressureMass q ≤
+        energy (Chapter04.stokesPressureSchur K.velocity K.divergence K.stabilization) q ∧
+      energy (Chapter04.stokesPressureSchur K.velocity K.divergence K.stabilization) q ≤
+        Cmax * energy K.pressureMass q) →
+    let F := ν • K.velocity + (vectorConvectionMatrix Ω E φ z +
+      newtonDerivativeMatrix Ω E φ w)
+    let S := Chapter04.stokesPressureSchur F K.divergence (ν⁻¹ • K.stabilization)
+    IsUnit (stabilizedNewtonMatrix ν K.velocity (vectorConvectionMatrix Ω E φ z)
+      (newtonDerivativeMatrix Ω E φ w) K.divergence K.stabilization) ∧
+      ∀ q, (((ν - δ) / (ν + δ) ^ 2) * γ) * energy K.pressureMass q ≤ energy S q ∧
+        energy S q ≤ (Cmax / (ν - δ)) * energy K.pressureMass q := by
+  intro K hA hQ hC hbnd F S
+  have hν := hδ.trans_lt hδν
+  obtain ⟨hFlo, hFhi⟩ := viscosity_relativeConvection Ω E φ z w hν hα hδ hphys hwind
+  have hS0 (q : p → ℝ) (hq : q ≠ 0) :
+      0 < energy (Chapter04.stokesPressureSchur K.velocity K.divergence K.stabilization) q := by
+    have hqp : 0 < energy K.pressureMass q := by
+      simpa only [star_trivial] using hQ.dotProduct_mulVec_pos hq
+    exact (mul_pos hγ hqp).trans_le (hbnd q).1
+  obtain ⟨hunit, hcomp⟩ := accretiveStabilizedSchur_comparison hA K.divergence hC
+    (sub_pos.mpr hδν) (add_pos_of_pos_of_nonneg hν hδ) (inv_pos.mpr hν)
+    hFlo hFhi hS0
+  have hmin : min ((ν - δ) / (ν + δ) ^ 2) ν⁻¹ = (ν - δ) / (ν + δ) ^ 2 := by
+    apply min_eq_left
+    rw [← one_div ν]
+    apply (div_le_div_iff₀ (sq_pos_of_pos (add_pos_of_pos_of_nonneg hν hδ)) hν).2
+    rw [one_mul]
+    calc
+      (ν - δ) * ν ≤ ν ^ 2 := by
+        rw [pow_two]
+        exact mul_le_mul_of_nonneg_right (sub_le_self _ hδ) hν.le
+      _ ≤ (ν + δ) ^ 2 := (sq_le_sq₀ hν.le (by positivity)).mpr (le_add_of_nonneg_right hδ)
+  have hmax : max (ν - δ)⁻¹ ν⁻¹ = (ν - δ)⁻¹ :=
+    max_eq_left ((inv_le_inv₀ hν (sub_pos.mpr hδν)).2 (sub_le_self _ hδ))
+  refine ⟨hunit, fun q => ⟨?_, ?_⟩⟩
+  · rw [mul_assoc]
+    have hm : 0 ≤ (ν - δ) / (ν + δ) ^ 2 :=
+      div_nonneg (sub_nonneg.mpr hδν.le) (sq_nonneg _)
+    exact (mul_le_mul_of_nonneg_left (hbnd q).1 hm).trans (hmin ▸ (hcomp q).1)
+  · rw [div_eq_inv_mul, mul_assoc]
+    exact (hmax ▸ (hcomp q).2).trans
+      (mul_le_mul_of_nonneg_left (hbnd q).2 (inv_nonneg.mpr (sub_pos.mpr hδν).le))
+
 end Physical
 
 section Fitted
@@ -314,7 +374,6 @@ theorem stokesFittedQ1P0_linearization_schurBounds
     stokesFittedQ1P0SpectralEquivalence hLipschitz hb hc hreg M R D nodes refs hρ ha hh
   refine ⟨α, hα, γ, hγ, ?_⟩
   intro k v p _ _ _ _ hI φ ψ z w ν δ hδ hsmall hwind K N W S
-  have hν := hδ.trans_lt hsmall
   have hcover : frontier (Ω : Set V) ⊆
       (M k).essentialSides (poissonRectangleDirichletSides (M k) (R k)) := by
     rw [poissonRectangleDirichletSides_essential_eq_triangular,
@@ -324,35 +383,8 @@ theorem stokesFittedQ1P0_linearization_schurBounds
     hcoer u (stokesRectangleQ1VelocityTestSpace_le_zeroBoundary
       (M k) (R k) hI hcover u.property)
   obtain ⟨hA, hQ, hC, hstokes, _, _⟩ := hspectral k φ ψ
-  have hStokesPos (q : p → ℝ) (hq : q ≠ 0) :
-      0 < energy (stokesPressureSchur K.velocity K.divergence K.stabilization) q := by
-    have hp : 0 < energy K.pressureMass q := by
-      simpa only [star_trivial] using hQ.dotProduct_mulVec_pos hq
-    exact (mul_pos (sq_pos_of_pos hγ) hp).trans_le (hstokes q).1
-  obtain ⟨hcoerF, hcontF⟩ := viscosity_relativeConvection Ω E φ z w hν hα hδ hphys hwind
-  obtain ⟨hunit, hcomparison⟩ := accretiveStabilizedSchur_comparison hA K.divergence hC.1
-    (sub_pos.mpr hsmall) (add_pos_of_pos_of_nonneg hν hδ) (inv_pos.mpr hν)
-    hcoerF hcontF hStokesPos
-  have hmin : min ((ν - δ) / (ν + δ) ^ 2) ν⁻¹ = (ν - δ) / (ν + δ) ^ 2 := by
-    apply min_eq_left
-    rw [← one_div ν]
-    apply (div_le_div_iff₀ (sq_pos_of_pos (add_pos_of_pos_of_nonneg hν hδ)) hν).2
-    rw [one_mul]
-    calc
-      (ν - δ) * ν ≤ ν ^ 2 := by
-        rw [pow_two]
-        exact mul_le_mul_of_nonneg_right (sub_le_self _ hδ) hν.le
-      _ ≤ (ν + δ) ^ 2 := (sq_le_sq₀ hν.le (by positivity)).mpr (le_add_of_nonneg_right hδ)
-  have hmax : max (ν - δ)⁻¹ ν⁻¹ = (ν - δ)⁻¹ :=
-    max_eq_left ((inv_le_inv₀ hν (sub_pos.mpr hsmall)).2 (sub_le_self _ hδ))
-  refine ⟨hunit, fun q => ⟨?_, ?_⟩⟩
-  · rw [mul_assoc]
-    have hm : 0 ≤ (ν - δ) / (ν + δ) ^ 2 :=
-      div_nonneg (sub_nonneg.mpr hsmall.le) (sq_nonneg _)
-    exact (mul_le_mul_of_nonneg_left (hstokes q).1 hm).trans (hmin ▸ (hcomparison q).1)
-  · rw [div_eq_inv_mul, mul_assoc]
-    exact (hmax ▸ (hcomparison q).2).trans (mul_le_mul_of_nonneg_left (hstokes q).2
-      (inv_nonneg.mpr (sub_nonneg.mpr hsmall.le)))
+  exact stabilizedLinearization_bounds_of_stokesBounds Ω E φ ψ K.stabilization (Cmax := 1 + ρ ^ 8)
+    z w hα (sq_pos_of_pos hγ) hδ hsmall hphys hwind hA hQ hC.1 hstokes
 
 end Fitted
 
