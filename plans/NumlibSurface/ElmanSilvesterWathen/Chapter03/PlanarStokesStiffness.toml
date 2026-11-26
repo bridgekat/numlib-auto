@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesPlanarComponentBasis'
+source = 'elman2014finite, (3.156), physical component basis'
+
+[[node]]
+id = 'stokesPlanarNodalStiffness'
+source = 'elman2014finite, (3.156), actual assembled velocity stiffness'
+
+[[node]]
+id = 'stokesPlanarNodalStiffness_eq_blocks'
+source = 'elman2014finite, (3.156), identical scalar stiffness blocks'
+
+[[node]]
+id = 'StokesPlanarStiffnessBounds'
+source = 'elman2014finite, (3.157), planar Stokes Rayleigh interval'
+
+[[node]]
+id = 'stokesPlanarNodalStiffness_bounds'
+source = 'elman2014finite, (3.157), scalar-to-vector Rayleigh transfer'
+
+[[node]]
+id = 'theorem_3_21'
+source = 'elman2014finite, Theorem 3.21, physical triangular stiffness bounds'
+
+[[node]]
+id = 'theorem_3_21_rectangular'
+source = 'elman2014finite, Theorem 3.21, physical rectangular stiffness bounds'

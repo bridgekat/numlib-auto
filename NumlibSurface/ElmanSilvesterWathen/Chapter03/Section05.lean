@@ -33,14 +33,12 @@ bounds, and pressure mass estimates imply the effective condition-number bound.
   factor one half. The converse uses the square root of the Schur lower bound,
   so the two optimal constants satisfy inequalities.
 
-## Not formalized
-
-* The mesh-uniform scalar stiffness and pressure mass estimates, stability of
-  specific mixed pairs, and identification of the physical constant pressure
-  in a concrete basis remain open. The bounded-domain Dirichlet result uses
-  a supplied componentwise $H^1_0$ Galerkin space.
-* The three-dimensional extension, pressure-Poisson bounds, and concrete
-  stabilized mesh claims remain open.
+The physical nodal stiffness bounds are in `Chapter03.PlanarStokesStiffness`.
+`Chapter03.StokesDirichletSchurBounds` proves the assembled Dirichlet bounds
+in arbitrary dimension and the mixed-boundary bounds from discrete stability.
+`Chapter03.StokesPressurePoisson` identifies the velocity mass and conforming
+pressure Laplacian, relates them to the consistent pressure-Poisson operator,
+and proves the upper bound using the vanishing normal velocity trace.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

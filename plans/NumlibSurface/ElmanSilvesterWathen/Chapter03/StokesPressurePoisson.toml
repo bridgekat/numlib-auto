@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'StokesPressurePoissonForms'
+source = 'elman2014finite, §3.5.1, pressure-gradient matrices'
+
+[[node]]
+id = 'stokesPressurePoissonMatrices'
+source = 'elman2014finite, (3.171)–(3.173), consistent pressure Poisson matrices'
+
+[[node]]
+id = 'stokesPressurePoisson_quotient'
+source = 'elman2014finite, (3.173), pressure-gradient inf–sup quotient'
+
+[[node]]
+id = 'stokesPressurePoisson_le_laplacian'
+source = 'elman2014finite, (3.174), upper bound for the consistent pressure Poisson form'
+
+[[node]]
+id = 'remark_3_26'
+source = 'elman2014finite, Remark 3.26, the conforming Neumann pressure nullspace'
+
+[[node]]
+id = 'stokesConsistentPressurePoisson'
+source = 'elman2014finite, Remark 3.26, consistent operator for volume pressure spaces'
+
+[[node]]
+id = 'remark_3_25'
+source = 'elman2014finite, Remark 3.25, repeated scalar velocity mass blocks'
+
+[[node]]
+id = 'stokesComponentMass_scaling'
+source = 'elman2014finite, (3.175)–(3.176), scalar coefficient bounds'

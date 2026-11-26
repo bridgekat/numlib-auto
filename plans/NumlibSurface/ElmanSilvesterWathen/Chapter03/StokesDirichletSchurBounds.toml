@@ -1,0 +1,45 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesDirichlet_divergence_energy_dimension'
+source = 'elman2014finite, (3.167)–(3.168), arbitrary-dimensional homogeneous divergence'
+
+[[node]]
+id = 'stokesDivergenceEnergyBounds_dimension'
+source = 'elman2014finite, (3.169), dimension-dependent mixed velocity energy'
+
+[[node]]
+id = 'stokesMatrixForms_schur_upper_dirichlet_dimension'
+source = 'elman2014finite, (3.164) and Remark 3.23, enclosed Schur upper bound'
+
+[[node]]
+id = 'stokesMatrixForms_stabilizedSchur_upper_dirichlet_dimension'
+source = 'elman2014finite, (3.190) and Remark 3.30, enclosed ideal stabilization'
+
+[[node]]
+id = 'stokesMatrixForms_velocity_posDef_of_zeroTrace_dimension'
+source = 'elman2014finite, (3.151) and Remark 3.23, Dirichlet stiffness positivity'
+
+[[node]]
+id = 'proposition_3_24'
+source = 'elman2014finite, Proposition 3.24, (3.169), full-pressure Schur interval'
+
+[[node]]
+id = 'theorem_3_29'
+source = 'elman2014finite, Theorem 3.29, (3.190), enclosed ideally stabilized Schur interval'
+
+[[node]]
+id = 'stokesStabilizedSchurRayleigh_mixed'
+source = 'elman2014finite, (3.191), mixed ideally stabilized Schur interval'
+
+[[node]]
+id = 'StokesDirichletSchurComparison'
+source = 'elman2014finite, (3.164)–(3.165), gauged comparison and effective condition bound'
+
+[[node]]
+id = 'theorem_3_22'
+source = 'elman2014finite, Theorem 3.22, gauged Dirichlet Schur bounds'
+
+[[node]]
+id = 'remark_3_23'
+source = 'elman2014finite, Remark 3.23, spatial Dirichlet Schur bounds'
