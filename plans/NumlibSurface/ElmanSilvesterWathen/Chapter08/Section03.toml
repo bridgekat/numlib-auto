@@ -76,12 +76,17 @@ desc = '''
 The enclosed fitted rectangular Q1–P0 pair uses the physical four-cell
 jump and the volume mean-zero pressure gauge. The small H¹ wind condition
 gives a nonsingular Oseen or Newton matrix with uniform Schur mass bounds.
-Construct the corresponding Q1–Q1 projection-stabilized blocks and treat
-broader mixed boundaries. Identify the joint kernel in ungauged pressure
-coordinates and verify accretivity or mixed stability beyond small winds.
+The fitted Q1–Q1 pair has a physical cell-average projection stabilizer.
+For strictly accretive velocity and positive viscosity the ungauged kernel
+consists of zero velocity and constant pressure, and every load has a unique
+solution in the mean-zero coordinates. Common-size fitted rectangular meshes
+with a uniform aspect bound have small-wind mesh-uniform Schur bounds.
+Extend to broader mixed boundaries, locally varying sizes for Q1–Q1, and
+cases without known velocity accretivity or stabilized mixed stability.
 '''
 deps = ["stabilizedOseenMatrix", "stabilizedNewtonMatrix", "proposition_8_1",
-        "stokesFittedQ1P0_linearization_schurBounds"]
+        "stokesFittedQ1P0_linearization_schurBounds", "stokesFittedQ1Q1Linearization_kernel",
+        "stokesFittedQ1Q1_linearization_schurBounds"]
 
 [[node]]
 id = 'stabilizedOseen_continuityResidual'

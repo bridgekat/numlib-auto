@@ -328,6 +328,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.CollidingNodal
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesMappedBases
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesTensorMappedAssembly
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1ProjectionPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.UniformPressureStabilization
@@ -340,6 +341,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesPenalty
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesSpectralGap
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesErrorNorm
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesMinresInertia
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedQ1ProjectionMatrix
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedQ1ProjectionAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TensorPressureMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TetrahedralPressureMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.RectangularQ2PressureMass
@@ -435,6 +438,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.ReynoldsContinuation
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StabilityEigenmodes
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedStabilizedLinearization
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedQ1ProjectionLinearization
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedQ1ProjectionSchur
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinForms
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinBranch
@@ -813,6 +818,7 @@ GMRES bound for exact invertible block preconditioning.
 | §8.2 Enclosed flow | `Chapter08.EnclosedNavierStokesLipschitz` | Weak existence and uniqueness |
 | §8.3 Galerkin approximation | `Chapter08.Section03` | Oseen and Newton assembly |
 | §8.3 Jump stabilization | `Chapter08.FittedStabilizedLinearization` | Fitted $Q_1$–$P_0$ Oseen and Newton Schur bounds |
+| §§3.3.2 and 8.3 | `Chapter04.FittedQ1ProjectionAssembly`, `Chapter08.FittedQ1ProjectionSchur` | Fitted $Q_1$–$Q_1$ projection, pressure kernel and linearized Schur bounds |
 | §8.4 Error analysis | `Chapter08.Section04`, `Chapter08.GalerkinSimpleFold`, `Chapter08.GalerkinSymmetryPhysicalRows`, `Chapter08.EnclosedSmallDataEstimatorRate` | Mixed error identity, simple folds, symmetry breaking, and corrected small-data reliability |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
 | §9.2 Schur approximations | `Chapter09.Section02`, `Chapter09.MixedPCD`, `Chapter09.PressureConvectionFlux`, `Chapter09.PressurePotential`, `Chapter09.StabilizedPCDMotivation` | Physical pressure stencils, commutators, and the mixed pressure-potential pencil |

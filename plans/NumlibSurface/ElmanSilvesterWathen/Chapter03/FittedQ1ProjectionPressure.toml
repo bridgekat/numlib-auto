@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectanglePressureFluctuation_constant'
+source = 'elman2014finite, (3.90)–(3.91)'
+
+[[node]]
+id = 'stokesRectangleQ1Projection_self_eq_zero_iff'
+source = 'elman2014finite, global kernel discussion following (3.94)'
+
+[[node]]
+id = 'stokesRectangleQ1Projection_self_pos'
+source = 'elman2014finite, (3.90) and the enclosed pressure gauge'

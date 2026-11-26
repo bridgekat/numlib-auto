@@ -1,0 +1,29 @@
+namespace = 'ElmanSilvesterWathen.Chapter04'
+
+[[node]]
+id = 'stokesFittedQ1Q1ProjectionMatrix'
+source = 'elman2014finite, (3.90)–(3.95)'
+
+[[node]]
+id = 'stokesFittedQ1Q1ProjectionMatrix_pairing'
+source = 'elman2014finite, (3.90) and (3.93)'
+
+[[node]]
+id = 'stokesFittedQ1Q1Matrices'
+source = 'elman2014finite, (3.95)'
+
+[[node]]
+id = 'stokesFittedQ1Q1ProjectionMatrix_posSemidef'
+source = 'elman2014finite, (3.90)'
+
+[[node]]
+id = 'stokesFittedQ1Q1ProjectionMatrix_le_mass'
+source = 'elman2014finite, (3.96)'
+
+[[node]]
+id = 'stokesFittedQ1Q1ProjectionMatrix_mulVec_eq_zero_iff'
+source = 'elman2014finite, global kernel discussion following (3.94)'
+
+[[node]]
+id = 'stokesFittedQ1Q1ProjectionMatrix_posDef'
+source = 'elman2014finite, (3.90) and the enclosed gauge'
