@@ -3,7 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepTentSpectrum
-import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.OutletAnchoredPressureChains
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesSchurCoefficientBounds
 
 /-!
 # The smallest pressure Schur eigenvalue on the backward-facing step
@@ -26,71 +27,6 @@ open Chapter01 Matrix Set SobolevMultiIndex TopologicalSpace
 open scoped Matrix
 
 noncomputable section
-
-private theorem chain_sq_le (u : ℕ → ℝ) {L N : ℕ} (hu : u N = 0) :
-    (∑ i ∈ Finset.Ico L N, u i ^ 2) ≤
-      (N : ℝ) ^ 2 * ∑ i ∈ Finset.Ico L N, (u i - u (i + 1)) ^ 2 := by
-  let E := ∑ i ∈ Finset.Ico L N, (u i - u (i + 1)) ^ 2
-  have hN : 0 ≤ (N : ℝ) := by positivity
-  have hE : 0 ≤ E := Finset.sum_nonneg fun _ _ => sq_nonneg _
-  have htel (i : ℕ) (hi : i ≤ N) : (∑ j ∈ Finset.Ico i N, (u j - u (j + 1))) = u i := by
-    rw [Finset.sum_Ico_eq_sub _ hi, Finset.sum_range_sub', Finset.sum_range_sub', hu]
-    ring
-  have hpoint (i : ℕ) (hi : i ∈ Finset.Ico L N) : u i ^ 2 ≤ (N : ℝ) * E := by
-    obtain ⟨hil, hin⟩ := Finset.mem_Ico.mp hi
-    have hcs := Finset.sum_mul_sq_le_sq_mul_sq (R := ℝ) (Finset.Ico i N)
-      (fun _ => 1) (fun j => u j - u (j + 1))
-    simp only [one_mul, one_pow, Finset.sum_const, nsmul_eq_mul, mul_one] at hcs
-    rw [htel i hin.le, Nat.card_Ico] at hcs
-    have hsub : (∑ j ∈ Finset.Ico i N, (u j - u (j + 1)) ^ 2) ≤ E :=
-      Finset.sum_le_sum_of_subset_of_nonneg
-        (fun j hj => Finset.mem_Ico.mpr ⟨hil.trans (Finset.mem_Ico.mp hj).1,
-          (Finset.mem_Ico.mp hj).2⟩) (fun _ _ _ => sq_nonneg _)
-    exact hcs.trans (mul_le_mul (by exact_mod_cast Nat.sub_le N i) hsub
-      (Finset.sum_nonneg fun _ _ => sq_nonneg _) hN)
-  calc
-    _ ≤ ∑ _ ∈ Finset.Ico L N, (N : ℝ) * E := Finset.sum_le_sum fun i hi => hpoint i hi
-    _ = ((N - L : ℕ) : ℝ) * ((N : ℝ) * E) := by simp [nsmul_eq_mul, Nat.card_Ico]
-    _ ≤ (N : ℝ) * ((N : ℝ) * E) :=
-      mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.sub_le N L) (mul_nonneg hN hE)
-    _ = _ := by rw [pow_two, mul_assoc]
-
-private theorem interlaced_sq_le (u v : ℕ → ℝ) {L N : ℕ} (hu : u N = 0) (hv : v N = 0) :
-    (∑ i ∈ Finset.Ico L N, (u i ^ 2 + v i ^ 2)) ≤
-      (N : ℝ) ^ 2 * ∑ i ∈ Finset.Ico L N,
-        ((u i - v (i + 1)) ^ 2 + (v i - u (i + 1)) ^ 2) := by
-  let a (i : ℕ) := if i % 2 = 0 then u i else v i
-  let b (i : ℕ) := if i % 2 = 0 then v i else u i
-  have ha : a N = 0 := by simp [a, hu, hv]
-  have hb : b N = 0 := by simp [b, hu, hv]
-  have h₀ (i : ℕ) : a i ^ 2 + b i ^ 2 = u i ^ 2 + v i ^ 2 := by
-    by_cases h : i % 2 = 0 <;> simp [a, b, h, add_comm]
-  have h₁ (i : ℕ) :
-      (a i - a (i + 1)) ^ 2 + (b i - b (i + 1)) ^ 2 =
-        (u i - v (i + 1)) ^ 2 + (v i - u (i + 1)) ^ 2 := by
-    by_cases hi : i % 2 = 0
-    · have hn : (i + 1) % 2 ≠ 0 := by omega
-      simp [a, b, hi, hn]
-    · have hn : (i + 1) % 2 = 0 := by omega
-      simp [a, b, hi, hn, add_comm]
-  have h := add_le_add (chain_sq_le a (L := L) ha) (chain_sq_le b (L := L) hb)
-  rw [← Finset.sum_add_distrib, ← mul_add, ← Finset.sum_add_distrib] at h
-  simpa only [h₀, h₁] using h
-
-private theorem pair_cover (f : ℕ → ℝ) {L H : ℕ} (hLH : L + 2 ≤ H) :
-    (∑ j ∈ Finset.Ico L H, f j ^ 2) ≤
-      ∑ j ∈ Finset.Ico L (H - 1), (f j ^ 2 + f (j + 1) ^ 2) := by
-  have htop : H - 1 + 1 = H := by omega
-  have h12 : H - 2 + 1 = H - 1 := by omega
-  have hsum := Finset.sum_Ico_add_eq_sum_Ico_add_one (show L ≤ H - 1 by omega)
-    (fun j => f j ^ 2)
-  rw [htop] at hsum
-  have hlast := Finset.single_le_sum (s := Finset.Ico L (H - 1))
-    (f := fun j => f (j + 1) ^ 2) (fun _ _ => sq_nonneg _)
-    (Finset.mem_Ico.mpr (show L ≤ H - 2 ∧ H - 2 < H - 1 by omega))
-  rw [h12] at hlast
-  rw [← hsum, Finset.sum_add_distrib]
-  exact add_le_add_right hlast _
 
 private def stepDiagonalSq {m : ℕ} (p : StokesStepCell m → ℝ) (j i : ℕ) : ℝ :=
   (stokesStepPressureAt p i j - stokesStepPressureAt p (i + 1) (j + 1)) ^ 2 +
@@ -117,19 +53,8 @@ private theorem stepBand_sq_le {m : ℕ} (p : StokesStepCell m → ℝ) {L J H :
     (∑ j ∈ Finset.Ico J H, ∑ i ∈ Finset.Ico L (6 * m), stokesStepPressureAt p i j ^ 2) ≤
       ((6 * m : ℕ) : ℝ) ^ 2 *
         ∑ j ∈ Finset.Ico J (H - 1), ∑ i ∈ Finset.Ico L (6 * m), stepDiagonalSq p j i := by
-  have hrow :
-      (∑ j ∈ Finset.Ico J H, ∑ i ∈ Finset.Ico L (6 * m), stokesStepPressureAt p i j ^ 2) ≤
-        ∑ j ∈ Finset.Ico J (H - 1), ∑ i ∈ Finset.Ico L (6 * m),
-          (stokesStepPressureAt p i j ^ 2 + stokesStepPressureAt p i (j + 1) ^ 2) := by
-    rw [Finset.sum_comm, Finset.sum_comm
-      (s := Finset.Ico J (H - 1)) (t := Finset.Ico L (6 * m))]
-    exact Finset.sum_le_sum fun i _ => pair_cover (stokesStepPressureAt p i) hJH
-  refine hrow.trans ?_
-  rw [Finset.mul_sum]
-  refine Finset.sum_le_sum fun j _ => ?_
-  exact interlaced_sq_le (fun i => stokesStepPressureAt p i j)
-    (fun i => stokesStepPressureAt p i (j + 1))
-    (stepPressure_outside_col p le_rfl) (stepPressure_outside_col p le_rfl)
+  exact outletAnchoredPressureGrid_sq_le (stokesStepPressureAt p) hJH
+    (fun _ => stepPressure_outside_col p le_rfl)
 
 private theorem stepPressure_sum_on_bands {m : ℕ} (p : StokesStepCell m → ℝ) :
     (∑ c, p c ^ 2) =
@@ -351,28 +276,9 @@ private theorem stepSchur_least_euclidean {m : ℕ} (hm : 0 < m) (p : StokesStep
     let g := Bᵀ *ᵥ p
     (g ⬝ᵥ g) / 4 ≤ p ⬝ᵥ (stokesPressureSchur A B *ᵥ p) := by
   intro A B g
-  let S := stokesPressureSchur A B
-  have hA : A.PosDef := stokesStepVelocityStiffness_posDef hm
-  have hS : 0 ≤ p ⬝ᵥ (S *ᵥ p) := by
-    simpa only [star_trivial] using (stokesPressureSchur_posSemidef hA B).dotProduct_mulVec_nonneg p
-  by_cases hg : g = 0
-  · simpa [hg] using hS
-  have hgp : 0 < g ⬝ᵥ g := by
-    simpa only [star_trivial] using dotProduct_self_star_pos_iff.mpr hg
-  have hgA : 0 < g ⬝ᵥ (A *ᵥ g) := by simpa only [star_trivial] using hA.dotProduct_mulVec_pos hg
-  have hpB : p ⬝ᵥ (B *ᵥ g) = g ⬝ᵥ g := by
-    rw [← transpose_transpose B, dotProduct_transpose_mulVec]
-  have hv := (stokesPressureSchur_isGreatest hA B p).2 (Set.mem_range_self g)
-  change |p ⬝ᵥ (B *ᵥ g)| / Real.sqrt (g ⬝ᵥ (A *ᵥ g)) ≤ Real.sqrt (p ⬝ᵥ (S *ᵥ p)) at hv
-  rw [hpB, abs_of_pos hgp] at hv
-  have he := (div_le_iff₀ (Real.sqrt_pos.mpr hgA)).mp hv
-  have hsq := pow_le_pow_left₀ hgp.le he 2
-  rw [mul_pow, Real.sq_sqrt hS, Real.sq_sqrt hgA.le, pow_two] at hsq
-  have hbound := hsq.trans
-    (mul_le_mul_of_nonneg_left (stokesStepVelocityStiffness_coeffBound hm g) hS)
-  rw [← mul_assoc] at hbound
-  exact (div_le_iff₀ (by norm_num : (0 : ℝ) < 4)).mpr
-    ((mul_le_mul_iff_left₀ hgp).mp hbound)
+  exact stokesPressureSchur_ge_transpose_of_velocityUpper
+    (stokesStepVelocityStiffness_posDef hm) B (by norm_num)
+    (stokesStepVelocityStiffness_coeffBound hm) p
 
 private theorem stepSchurPressureMass_form {m : ℕ} (p : StokesStepCell m → ℝ) :
     p ⬝ᵥ (stokesStepPressureMass m *ᵥ p) = stokesStepWidth m ^ 2 * (p ⬝ᵥ p) := by

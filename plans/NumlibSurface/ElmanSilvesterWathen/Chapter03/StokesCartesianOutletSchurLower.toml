@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesQ1P0CartesianOutletSchur_quadratic_lower"
+source = 'elman2014finite, Remark 3.31, two-sided rectangular outlet spectrum'
+
+[[node]]
+id = "stokesQ1P0CartesianOutletSchur_eigenvalue_lower"
+source = 'elman2014finite, Remark 3.31, two-sided rectangular outlet spectrum'
+
+[[node]]
+id = "remark_3_31_rectangularOutlet_tentEnvelope_quadratic"
+source = 'elman2014finite, Remark 3.31, two-sided rectangular outlet spectrum'

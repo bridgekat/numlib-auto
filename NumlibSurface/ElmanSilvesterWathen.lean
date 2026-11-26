@@ -388,11 +388,16 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianOutletPressur
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianOutletEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianOutletEnvelope
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianOutletMatrices
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.OutletAnchoredPressureChains
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesSchurCoefficientBounds
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianOutletDivergenceLower
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianEnvelopeTents
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianRectangularOutlet
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianOutletSchurLower
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepCartesian
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepTentSpectrum
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepSchurLower
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesPressureRefinementModes
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCornerApproximationLower
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementInterfaceNodes
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementFluxTransfer
@@ -1138,7 +1143,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
 | Theorem 3.21 | `Chapter03.PlanarStokesStiffness` | Physical triangular and rectangular nodal stiffness |
 | §3.5 Dirichlet and mixed bounds | `Chapter03.StokesDirichletSchurBounds` | Velocity divergence energy and Schur comparison |
-| Remark 3.31 | `Chapter03.EnclosedSquareSchurLower` | Square-grid null modes and two-sided positive eigenvalue bounds |
+| Remark 3.31 | `Chapter03.StokesPressureRefinementModes` | Enclosed and outlet refinement |
 | Remark 3.31, mixed outlet | `Chapter03.StokesCartesianOutletMatrices` | Physical three-essential-side velocity assembly and the small positive pressure eigenvalue on fitted square grids |
 | Remark 3.31, backward-facing step | `Chapter03.StokesStepCartesian` | Fitted L-shaped mesh, actual velocity and pressure matrices, and full pressure rank with an open outlet |
 | Remark 3.31, step eigenvalues | `Chapter03.StokesStepTentSpectrum` | Quadratic upper bounds for the lowest positive physical pressure eigenvalues using downstream tent trials |
@@ -1383,6 +1388,10 @@ GMRES bound for exact invertible block preconditioning.
 * **Equation (6.14)** (reading). One zero essential trace suffices to restrict the
   flux to the Neumann boundary. The wind is continuous on the closure with a
   continuous extension of its derivative. Outflow yields a nonnegative flux.
+* **Remark 3.31** (quantitative bounds). The enclosed square and the actual fitted
+  backward-facing step have matching quadratic bounds for their lowest positive
+  pressure eigenvalues. Congruent rectangles with a fully free right side have
+  analogous bounds in the inverse column count with an explicit aspect factor.
 * **Section 6.2, Lax–Milgram** (generalization). An admissible lift allows nonzero
   Dirichlet data. The mixed Poincaré–Friedrichs inequality with constant $C$
   gives full Sobolev-norm coercivity with constant $\epsilon/C^2$.

@@ -6,6 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedSquareSchurDivergenc
 import Numlib.Analysis.Matrix.ToEuclideanLin
 import Numlib.Eigen.Inertia
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianEnvelopeTents
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesSchurCoefficientBounds
 
 /-! # Quadratic order of the least positive enclosed-square pressure eigenvalue -/
 
@@ -49,7 +50,8 @@ private theorem squareVelocity_quadratic_sum (n : ℕ) (z : V[n] → ℝ) :
         (poissonSquareQ1Stencil n *ᵥ fun i => z ⟨a, i⟩) := by
   simp only [stokesQ1P0SquareVelocity, dotProduct, Fintype.sum_sigma, blockDiagonal'_mulVec]
 
-private theorem squareVelocity_posDef (n : ℕ) : (stokesQ1P0SquareVelocity n).PosDef := by
+/-- The assembled enclosed square velocity stiffness is positive definite. -/
+theorem stokesQ1P0SquareVelocity_posDef (n : ℕ) : (stokesQ1P0SquareVelocity n).PosDef := by
   have hK := poissonSquareQ1Stencil_posDef n
   refine PosDef.of_dotProduct_mulVec_pos (isHermitian_iff_isSymm.mpr ?_) ?_
   · change (stokesQ1P0SquareVelocity n)ᵀ = stokesQ1P0SquareVelocity n
@@ -79,26 +81,8 @@ private theorem squareSchur_ge_transpose_quad {n : ℕ} (h : ℝ) (p : P[n] → 
     let g := Bᵀ *ᵥ p
     (g ⬝ᵥ g) / 4 ≤ p ⬝ᵥ (stokesPressureSchur A B *ᵥ p) := by
   intro A B g
-  let S := stokesPressureSchur A B
-  have hA : A.PosDef := squareVelocity_posDef n
-  have hS : 0 ≤ p ⬝ᵥ (S *ᵥ p) := by
-    simpa only [star_trivial] using (stokesPressureSchur_posSemidef hA B).dotProduct_mulVec_nonneg p
-  by_cases hg : g = 0
-  · simpa [hg] using hS
-  have hgp : 0 < g ⬝ᵥ g := by
-    simpa only [star_trivial] using dotProduct_self_star_pos_iff.mpr hg
-  have hgA : 0 < g ⬝ᵥ (A *ᵥ g) := by simpa only [star_trivial] using hA.dotProduct_mulVec_pos hg
-  have hpB : p ⬝ᵥ (B *ᵥ g) = g ⬝ᵥ g := by
-    rw [← transpose_transpose B, dotProduct_transpose_mulVec]
-  have hv := (stokesPressureSchur_isGreatest hA B p).2 (Set.mem_range_self g)
-  change |p ⬝ᵥ (B *ᵥ g)| / Real.sqrt (g ⬝ᵥ (A *ᵥ g)) ≤ Real.sqrt (p ⬝ᵥ (S *ᵥ p)) at hv
-  rw [hpB, abs_of_pos hgp] at hv
-  have he := (div_le_iff₀ (Real.sqrt_pos.mpr hgA)).mp hv
-  have hsq := pow_le_pow_left₀ hgp.le he 2
-  rw [mul_pow, Real.sq_sqrt hS, Real.sq_sqrt hgA.le, pow_two] at hsq
-  have hc := hsq.trans (mul_le_mul_of_nonneg_left (squareVelocity_quadratic_le n g) hS)
-  rw [← mul_assoc] at hc
-  exact (div_le_iff₀ (by norm_num : (0 : ℝ) < 4)).mpr ((mul_le_mul_iff_left₀ hgp).mp hc)
+  exact stokesPressureSchur_ge_transpose_of_velocityUpper
+    (stokesQ1P0SquareVelocity_posDef n) B (by norm_num) (squareVelocity_quadratic_le n) p
 
 /-- On the orthogonal complement of the constant and checkerboard
 pressures, the assembled Schur form is at least $h^2/200$ times
@@ -134,7 +118,7 @@ theorem stokesQ1P0SquareSchur_pos_eigenvalue_lower {n m : ℕ} (hn : n + 1 = 2 *
     change (h ^ 2 • (1 : Matrix P[n] P[n] ℝ)).PosDef
     exact Matrix.PosDef.one.smul (pow_pos hh 2)
   have hS : S.IsSymm :=
-    (stokesPressureSchur_posSemidef (squareVelocity_posDef n) B).isHermitian.isSymm
+    (stokesPressureSchur_posSemidef (stokesQ1P0SquareVelocity_posDef n) B).isHermitian.isSymm
   obtain ⟨p, hp, hpEq⟩ := (mem_pencilSpectrum_iff_exists S Q t).mp hspec
   have hmass : Q *ᵥ p = h ^ 2 • p := by
     change (h ^ 2 • (1 : Matrix P[n] P[n] ℝ)) *ᵥ p = _
@@ -207,7 +191,7 @@ private theorem sortedPencil_zero_count {ι : Type*} [Fintype ι] [DecidableEq �
 
 private theorem squarePencil_positive_before_kernel {n : ℕ} (hn : 0 < n) {h : ℝ}
     (hh : 0 < h) (i : Fin (Fintype.card P[n])) (hi : i.val + 2 < Fintype.card P[n]) :
-    have hS := stokesPressureSchur_posSemidef (squareVelocity_posDef n)
+    have hS := stokesPressureSchur_posSemidef (stokesQ1P0SquareVelocity_posDef n)
       (stokesQ1P0SquareDivergence n h)
     have hQ := (Matrix.PosDef.one.smul (pow_pos hh 2) : (stokesQ1P0SquareMass n h).PosDef)
     0 < pencilEigenvalues hS.1 hQ i := by
@@ -250,7 +234,7 @@ The two zero modes are excluded by the exact kernel count. -/
 theorem remark_3_31_square_tentEnvelope_quadratic {n k r : ℕ}
     (hgrid : n + 1 = k * (4 * r)) (hk : 2 ≤ k) (hr : 0 < r) :
     let h : ℝ := 1 / ((n : ℝ) + 1)
-    let hS := stokesPressureSchur_posSemidef (squareVelocity_posDef n)
+    let hS := stokesPressureSchur_posSemidef (stokesQ1P0SquareVelocity_posDef n)
       (stokesQ1P0SquareDivergence n h)
     let hQ := (Matrix.PosDef.one.smul (by positivity) : (stokesQ1P0SquareMass n h).PosDef)
     ∃ i : Fin (Fintype.card P[n]), i.val + (k + 1) = Fintype.card P[n] ∧

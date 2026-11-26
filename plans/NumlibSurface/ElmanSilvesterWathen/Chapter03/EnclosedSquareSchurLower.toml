@@ -15,3 +15,7 @@ source = 'elman2014finite, Remark 3.31, two-sided bounds for the positive pressu
 [[node]]
 id = "remark_3_31_square_tentEnvelope_quadratic"
 source = 'elman2014finite, Remark 3.31, two-sided bounds for the positive pressure pencil'
+
+[[node]]
+id = "stokesQ1P0SquareVelocity_posDef"
+source = 'elman2014finite, Remark 3.31, enclosed square stiffness'

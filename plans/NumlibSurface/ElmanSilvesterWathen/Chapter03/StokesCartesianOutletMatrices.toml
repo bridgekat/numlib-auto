@@ -79,3 +79,19 @@ source = 'elman2014finite, Remark 3.31, fitted congruent rectangular outlet'
 [[node]]
 id = 'stokesQ1P0CartesianOutletEnvelope_schur_le_rectangular'
 source = 'elman2014finite, Remark 3.31, fitted congruent rectangular outlet'
+
+[[node]]
+id = "CartesianOutletCellIndex"
+source = 'elman2014finite, Remark 3.31, physical Cartesian outlet rows and energy'
+
+[[node]]
+id = "rectangleQ1_cellEnergy_le_aspect_sum_sq"
+source = 'elman2014finite, Remark 3.31, physical Cartesian outlet rows and energy'
+
+[[node]]
+id = "stokesQ1P0CartesianOutletVelocity_coeffBound_rectangular"
+source = 'elman2014finite, Remark 3.31, physical Cartesian outlet rows and energy'
+
+[[node]]
+id = "stokesQ1P0CartesianOutletDivergence_interiorRows"
+source = 'elman2014finite, Remark 3.31, physical Cartesian outlet rows and energy'
