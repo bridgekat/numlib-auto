@@ -3,9 +3,15 @@ namespace = 'ElmanSilvesterWathen.Chapter11'
 [[node]]
 id = 'IsWeakLateralCavityRamped'
 source = 'elman2014finite, eqs. (11.8), (11.10)–(11.12)'
-desc = 'The no-slip weak Boussinesq equations with the time-dependent lateral temperature traces.'
 
 [[node]]
 id = 'rectangularCavity_lateral_ramped_stability'
 source = 'elman2014finite, stability discussion after (11.13)'
-desc = 'A regular weak solution with the physical ramp converges to the lateral equilibrium when the steady energy margin absorbs all reference temperatures during the ramp.'
+
+[[node]]
+id = 'IsWeakCavityRamped'
+source = 'elman2014finite, eqs. (11.8), (11.10)–(11.12)'
+
+[[node]]
+id = 'rectangularCavity_vertical_ramped_stability'
+source = 'elman2014finite, stability discussion after (11.13)'

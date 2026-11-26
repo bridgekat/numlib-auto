@@ -555,6 +555,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavitySteadyEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLateralSteady
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampStability
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityWeakEquilibrium
 
 /-!
 # Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers*
@@ -799,6 +800,7 @@ GMRES bound for exact invertible block preconditioning.
 | §10.2 Kinetic energy | `Chapter10.UnsteadyEnergy`, `Chapter10.UnsteadyPerturbation` | No-slip convection, energy class, and perturbation decay |
 | §10.3 Iterative solvers | `Chapter10.Section03`, `Chapter10.FittedUnsteadyOseen`, `Chapter10.PoiseuilleFullPCD` | Oseen blocks, fitted mass bounds, and PCD Schur limits |
 | §11.1 Reference problems | `Chapter11.Section01`, `Chapter11.CavityLateralSteady` | Boussinesq scaling, cavity traces and nonzero steady flow |
+| §11.1 Ramped heating | `Chapter11.CavityRampStability` | Exponential decay under lateral and vertical wall ramps |
 | §11.1 Stationary heat | `Chapter11.CavityHeatMaximumPrinciple` | Weak maximum principle |
 | §11.2 Weak and discrete formulations | `Chapter11.Section02` | Physical Green identities and coupled steps |
 | §11.3 Iterative solvers | `Chapter11.Section03`, `Chapter11.CavityDiscreteStability` | Fitted cavity step, elimination, and block preconditioning |
@@ -1054,10 +1056,12 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 10.** Obstacle-domain traces and Sobolev regularity for the reference domains,
   existence, open-boundary Sobolev kinetic fluxes, and global temporal and spatial
   approximation analysis remain pending.
-* **Chapter 11.** Concrete conforming cavity spaces and pressure blocks, discrete stability,
-  and periodic branches are pending. At fixed positive Prandtl number the laterally heated
+* **Chapter 11.** The fitted conforming cavity step has a gauged pressure and
+  a unique solution under the stated discretization and step conditions. Practical
+  pressure preconditioner bounds and periodic branches remain open. At fixed positive Prandtl number the laterally heated
   cavity has a nonzero steady flow for every positive Rayleigh number. For small Rayleigh
   numbers the steady branch has exponential decay of regular homogeneous perturbations.
-  At the physical lateral wall ramp, regular weak solutions obey exponential velocity and
-  temperature error bounds. Constructing the ramped time-dependent solutions remains open.
+  Regular weak solutions obey exponential velocity and temperature error bounds under
+  the physical wall ramp for either heating orientation. Construction of the ramped
+  time-dependent solutions remains open.
 -/

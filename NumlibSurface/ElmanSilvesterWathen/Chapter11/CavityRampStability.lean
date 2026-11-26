@@ -4,8 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLateralSteady
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityWeakEquilibrium
 
-/-! # Convergence under the lateral cavity temperature ramp -/
+/-!
+# Convergence under the physical cavity temperature ramp
+
+Regular weak solutions with the wall ramp of (11.8) in [elman2014finite] have
+exponentially decaying physical velocity and temperature errors for both heating
+orientations at sufficiently small Rayleigh number. Existence for the ramped
+evolution remains open.
+-/
 
 namespace ElmanSilvesterWathen.Chapter11
 
@@ -78,17 +86,13 @@ local notation "X" => StokesVelocity G
 local notation "Y" => BoussinesqTemperature G
 local notation "P" => StokesPressure G
 local notation "T" => rectangularCavity_traceFamily hL hH
-local notation "Γ" => cavityThermalDirichlet L H CavityHeating.lateral
 local notation "E" => cavityL4Embedding hL hH
 local notation "W" => cavityVelocityTests hL hH
-local notation "S" => cavityTemperatureTests hL hH CavityHeating.lateral
 local notation "Au" => stokesVelocityForm G
 local notation "At" => Elliptic.dirichletForm G
 local notation "Cu" => navierStokesConvection G E
 local notation "Ct" => boussinesqTemperatureConvection G E
 local notation "Bu" => cavityVerticalBuoyancy (Ω := G)
-local notation "φ" => cavityTemperatureLiftLimit hL hH CavityHeating.lateral
-local notation "δ" => cavityRampTemperatureDefect hL hH CavityHeating.lateral
 
 /-- The physical weak Boussinesq equations with no slip, the prescribed lateral
 wall ramp, and zero natural heat flux on the insulated horizontal walls. -/
@@ -105,7 +109,36 @@ structure IsWeakLateralCavityRamped (ν ε t : ℝ) (u : X) (p : P) (θ : Y)
   momentum : ∀ v : W, navierStokesLoad G a v + ν * Au u v + Cu u u v -
     stokesPressureForm G p v = Bu θ v
   /-- The balance of thermal rate, diffusion and transport. -/
-  heat : ∀ s : S, ⟪b, temperatureToL2 G s⟫_ℝ + ε * At θ s + Ct u θ s = 0
+  heat : ∀ s : cavityTemperatureTests hL hH .lateral,
+    ⟪b, temperatureToL2 G s⟫_ℝ + ε * At θ s + Ct u θ s = 0
+
+/-- The weak ramped Boussinesq equations on a physical rectangular cavity.
+The selected hot and cold walls have their prescribed temperature, and the
+other walls have zero natural heat flux. -/
+structure IsWeakCavityRamped (heating : CavityHeating) (ν ε t : ℝ)
+    (u : X) (p : P) (θ : Y) (a : Fin 2 → P) (b : P) : Prop where
+  /-- Velocity vanishes on the entire wall. -/
+  noSlip : u ∈ W
+  /-- The spatial weak divergence vanishes. -/
+  divergence : stokesDivergence G u = 0
+  /-- The hot and cold walls have their ramped trace. -/
+  temperatureTrace : θ ∈ cavityTemperatureTrial hL hH (heating := heating)
+    (cavityTemperatureDatum hL hH heating t)
+  /-- Weak momentum balance. -/
+  momentum : ∀ v : W, navierStokesLoad G a v + ν * Au u v + Cu u u v -
+    stokesPressureForm G p v = Bu θ v
+  /-- Weak heat balance with natural insulation. -/
+  heat : ∀ s : cavityTemperatureTests hL hH heating,
+    ⟪b, temperatureToL2 G s⟫_ℝ + ε * At θ s + Ct u θ s = 0
+
+private structure IsWeakCavityRampEquilibrium (heating : CavityHeating) (ν ε : ℝ)
+    (u : X) (p : P) (θ : Y) : Prop where
+  noSlip : u ∈ W
+  divergence : stokesDivergence G u = 0
+  temperatureTrace : cavityTemperatureTrace hL hH heating θ =
+    cavityTemperatureTrace hL hH heating (cavityTemperatureLiftLimit hL hH heating)
+  momentum : ∀ v : W, ν * Au u v + Cu u u v - stokesPressureForm G p v = Bu θ v
+  heat : ∀ s : cavityTemperatureTests hL hH heating, ε * At θ s + Ct u θ s = 0
 
 private theorem temperatureConvection_add_wind (u v : X) (f s : Y) :
     Ct (u + v) f s = Ct u f s + Ct v f s := by
@@ -115,33 +148,39 @@ private theorem temperatureConvection_add_wind (u v : X) (f s : Y) :
     simpa only [f', s', ite_true] using boussinesqVelocityConvection_single E u 1 1 f s
   simp only [← he, map_add, add_apply]
 
-private theorem lateral_ramp_errors_zeroTrace
+section Heating
+
+variable (heating : CavityHeating)
+
+local notation "Γ" => cavityThermalDirichlet L H heating
+local notation "S" => cavityTemperatureTests hL hH heating
+local notation "φ" => cavityTemperatureLiftLimit hL hH heating
+local notation "δ" => cavityRampTemperatureDefect hL hH heating
+
+private theorem ramp_errors_zeroTrace
     {ν ε t : ℝ} {U u : X} {Pₛ p : P} {Θ θ : Y} {a : Fin 2 → P} {b : P}
-    (hbase : IsWeakLateralCavitySteady hL hH ν ε U Pₛ Θ)
-    (hu : IsWeakLateralCavityRamped hL hH ν ε t u p θ a b) :
+    (hbase : IsWeakCavityRampEquilibrium hL hH heating ν ε U Pₛ Θ)
+    (hu : IsWeakCavityRamped hL hH heating ν ε t u p θ a b) :
     stokesBoundaryTrace G T univ (u - U) = 0 ∧
       poissonBoundaryTrace T Γ (θ - Θ - δ t) = 0 := by
   have hU : stokesBoundaryTrace G T univ U = 0 := hbase.noSlip
   have hTu : stokesBoundaryTrace G T univ u = 0 := hu.noSlip
   have hTe : stokesBoundaryTrace G T univ (u - U) = 0 := by simp [map_sub, hTu, hU]
-  have hφ : cavityTemperatureTrace hL hH .lateral φ = cavityLateralDatum hL hH :=
-    (cavityLateralProfileH1_isWeak hL hH).1
-  have hTθ : cavityTemperatureTrace hL hH .lateral θ =
-      cavityTemperatureDatum hL hH .lateral t := hu.temperatureTrace
-  have hTΘ : cavityTemperatureTrace hL hH .lateral Θ = cavityLateralDatum hL hH :=
-    hbase.temperatureTrace
+  have hTθ : cavityTemperatureTrace hL hH heating θ =
+      cavityTemperatureDatum hL hH heating t := hu.temperatureTrace
   have hTf : poissonBoundaryTrace T Γ (θ - Θ - δ t) = 0 := by
-    change cavityTemperatureTrace hL hH .lateral (θ - Θ - δ t) = 0
-    rw [map_sub, map_sub, hTθ, hTΘ, cavityRampTemperatureDefect_trace, hφ, sub_self]
+    change cavityTemperatureTrace hL hH heating (θ - Θ - δ t) = 0
+    rw [map_sub, map_sub, hTθ, hbase.temperatureTrace, cavityRampTemperatureDefect_trace, sub_self]
   exact ⟨hTe, hTf⟩
 
 set_option maxHeartbeats 7500000 in
 -- Subtract the physical steady state and the exact exponential lift in the original test spaces.
-private theorem lateral_ramp_energy_derivative
-    {ν ε : ℝ} {U : X} {Pₛ : P} {Θ : Y} (hbase : IsWeakLateralCavitySteady hL hH ν ε U Pₛ Θ)
+private theorem ramp_energy_derivative
+    {ν ε : ℝ} {U : X} {Pₛ : P} {Θ : Y}
+    (hbase : IsWeakCavityRampEquilibrium hL hH heating ν ε U Pₛ Θ)
     (hd : SobolevEuclidean.HasSmoothDensity 2 2 G)
     {u : ℝ → X} {p : ℝ → P} {θ : ℝ → Y} {t : ℝ} {a : Fin 2 → P} {b : P}
-    (hu : IsWeakLateralCavityRamped hL hH ν ε t (u t) (p t) (θ t) a b)
+    (hu : IsWeakCavityRamped hL hH heating ν ε t (u t) (p t) (θ t) a b)
     (he : ∀ j, HasDerivAt (fun s => velocityL2Component G j (u s)) (a j) t)
     (hf : HasDerivAt (fun s => temperatureToL2 G (θ s)) b t) :
     let e (s : ℝ) := u s - U
@@ -154,7 +193,7 @@ private theorem lateral_ramp_energy_derivative
           ε * At φ (f t) + Ct U φ (f t)))) t := by
   intro e f q
   have hU : stokesBoundaryTrace G T univ U = 0 := hbase.noSlip
-  obtain ⟨hTe, hTf⟩ := lateral_ramp_errors_zeroTrace hL hH hbase hu
+  obtain ⟨hTe, hTf⟩ := ramp_errors_zeroTrace hL hH heating hbase hu
   have hDe : stokesDivergence G (e t) = 0 := by simp [e, hu.divergence, hbase.divergence]
   have hsu : u t = U + e t := by simp [e]
   have hsf : θ t = Θ + δ t + f t := by dsimp [f]; abel
@@ -165,7 +204,7 @@ private theorem lateral_ramp_energy_derivative
       Cu (e t) U v + Cu (e t) (e t) v - stokesPressureForm G (p t - Pₛ) v = Bu (f t) v + F v := by
     have hm := hu.momentum v
     rw [hsu, hsf] at hm
-    have hD := (cavityRampTemperatureDefect_loads hL hH .lateral t ε E U v (f t)).1
+    have hD := (cavityRampTemperatureDefect_loads hL hH heating t ε E U v (f t)).1
     change Bu (δ t) v = F v at hD
     change _ = boussinesqBuoyancy G (planeVector 0 1) (Θ + δ t + f t) v at hm
     simp only [map_add, add_apply, mul_add] at hm
@@ -183,7 +222,7 @@ private theorem lateral_ramp_energy_derivative
       map_add, add_apply,
       (Ct (e t)).map_add, add_apply, (Ct U).map_add,
       add_apply, (Ct U).map_add, add_apply] at hh
-    have hj := (cavityRampTemperatureDefect_loads hL hH .lateral t ε E U (e t) s).2
+    have hj := (cavityRampTemperatureDefect_loads hL hH heating t ε E U (e t) s).2
     change -⟪bd, temperatureToL2 G s⟫_ℝ - ε * At (δ t) s - Ct U (δ t) s = J s at hj
     simp only [map_add, add_apply, mul_add] at hh
     rw [inner_sub_left, (Ct (e t)).map_add (Θ) (δ t), add_apply]
@@ -193,7 +232,7 @@ private theorem lateral_ramp_energy_derivative
     simpa only [e, map_sub] using (he i).sub_const (velocityL2Component G i U)
   have had : HasDerivAt (fun s => temperatureToL2 G (f s)) (b - bd) t := by
     have hbd : HasDerivAt (fun s => temperatureToL2 G (δ s)) bd t :=
-      cavityRampTemperatureDefect_hasDerivAt hL hH .lateral t
+      cavityRampTemperatureDefect_hasDerivAt hL hH heating t
     convert (hf.sub_const (temperatureToL2 G Θ)).sub hbd using 1
     funext s
     simp only [f, map_sub, Pi.sub_apply]
@@ -203,8 +242,9 @@ private theorem lateral_ramp_energy_derivative
 
 set_option maxHeartbeats 7500000 in
 -- Use the steady dissipation bound with the time-dependent reference temperature Θ + δ.
-private theorem lateral_ramp_energy_le
-    {ν ε C : ℝ} {U : X} {Pₛ : P} {Θ : Y} (hbase : IsWeakLateralCavitySteady hL hH ν ε U Pₛ Θ)
+private theorem ramp_energy_le
+    {ν ε C : ℝ} {U : X} {Pₛ : P} {Θ : Y}
+    (hbase : IsWeakCavityRampEquilibrium hL hH heating ν ε U Pₛ Θ)
     (hd : SobolevEuclidean.HasSmoothDensity 2 2 G) (hε : 0 < ε) (hC : 0 < C)
     (hvel : ∀ v : X, stokesBoundaryTrace G T univ v = 0 →
       ‖v‖ ≤ C * Real.sqrt (Au v v))
@@ -217,7 +257,7 @@ private theorem lateral_ramp_energy_le
       {a : ℝ → Fin 2 → P} {b : ℝ → P},
       let err (s : ℝ) := verticalCavityPerturbationEnergy 1 (u s - U) (θ s - Θ - δ s)
       0 ≤ t → ContinuousOn err (Icc 0 t) →
-      (∀ s ∈ Ioo 0 t, IsWeakLateralCavityRamped hL hH ν ε s (u s) (p s) (θ s) (a s) (b s)) →
+      (∀ s ∈ Ioo 0 t, IsWeakCavityRamped hL hH heating ν ε s (u s) (p s) (θ s) (a s) (b s)) →
       (∀ s ∈ Ioo 0 t, ∀ j, HasDerivAt (fun r => velocityL2Component G j (u r)) (a s j) s) →
       (∀ s ∈ Ioo 0 t, HasDerivAt (fun r => temperatureToL2 G (θ r)) (b s) s) →
       err t ≤ err 0 * Real.exp (-γ * t) + F * Real.exp (-β * t) := by
@@ -243,10 +283,10 @@ private theorem lateral_ramp_energy_le
     (-q s * Bu φ (e s) + q s * (-10 * ⟪temperatureToL2 G φ, temperatureToL2 G (f s)⟫_ℝ +
       ε * At φ (f s) + Ct U φ (f s)))
   refine hbound (x := x) (y := y) ht hc
-    (deriv := D) (fun s hs => lateral_ramp_energy_derivative hL hH hbase hd
+    (deriv := D) (fun s hs => ramp_energy_derivative hL hH heating hbase hd
       (hstep s hs) (hu s hs) (hf s hs)) ?_ ?_
   · intro s hs
-    obtain ⟨hTe, hTf⟩ := lateral_ramp_errors_zeroTrace hL hH hbase (hstep s hs)
+    obtain ⟨hTe, hTf⟩ := ramp_errors_zeroTrace hL hH heating hbase (hstep s hs)
     have hmass : ‖velocityToL2 G (e s)‖ ≤ ‖e s‖ := by
       rw [← sq_le_sq₀ (norm_nonneg _) (norm_nonneg _),
         PiLp.norm_sq_eq_of_L2, PiLp.norm_sq_eq_of_L2]
@@ -269,7 +309,7 @@ private theorem lateral_ramp_energy_le
       _ = m * ‖velocityToL2 G (e s)‖ ^ 2 + m * ‖temperatureToL2 G (f s)‖ ^ 2 := by ring
       _ ≤ _ := hL2
   · intro s hs
-    obtain ⟨hTe, hTf⟩ := lateral_ramp_errors_zeroTrace hL hH hbase (hstep s hs)
+    obtain ⟨hTe, hTf⟩ := ramp_errors_zeroTrace hL hH heating hbase (hstep s hs)
     have hx : 0 ≤ x s := Real.sqrt_nonneg _
     have hy : 0 ≤ y s := Real.sqrt_nonneg _
     have he' : ‖e s‖ ≤ C * x s := hvel _ hTe
@@ -326,7 +366,7 @@ private theorem lateral_ramp_energy_le
       _ = _ := by change _ = C * (B + J) * q s * (x s + y s); ring
     exact add_le_add hprod hwork
 
-private theorem lateral_unshifted_energy_le (u : X) (θ : Y) (t : ℝ) :
+private theorem ramp_unshifted_energy_le (u : X) (θ : Y) (t : ℝ) :
     verticalCavityPerturbationEnergy 1 u θ ≤
       2 * verticalCavityPerturbationEnergy 1 u (θ - δ t) +
         ‖temperatureToL2 G φ‖ ^ 2 * Real.exp (-20 * t) := by
@@ -351,6 +391,11 @@ private theorem lateral_unshifted_energy_le (u : X) (θ : Y) (t : ℝ) :
   change ‖velocityToL2 G u‖ ^ 2 / 2 + 1 * (‖temperatureToL2 G θ‖ ^ 2 / 2) ≤
     2 * (‖velocityToL2 G u‖ ^ 2 / 2 + 1 * (a ^ 2 / 2)) + _
   nlinarith only [hb, sq_nonneg (a - b), hδ, sq_nonneg ‖velocityToL2 G u‖]
+
+end Heating
+
+local notation "φ" => cavityTemperatureLiftLimit hL hH CavityHeating.lateral
+local notation "δ" => cavityRampTemperatureDefect hL hH CavityHeating.lateral
 
 set_option maxHeartbeats 5200000 in
 -- Choose the Rayleigh threshold before the steady state and the time interval.
@@ -420,14 +465,99 @@ theorem rectangularCavity_lateral_ramped_stability {Pr : ℝ} (hPr : 0 < Pr) :
         exact mul_le_mul_of_nonneg_left hΘδ (norm_nonneg _))
     exact (mul_le_mul_of_nonneg_left (add_le_add (le_refl (1 : ℝ)) hN)
       (mul_nonneg hC.le hC.le)).trans hB
-  obtain ⟨γ, hγ, β, hβ, F, hF, hbound⟩ := lateral_ramp_energy_le hL hH hs
+  have hbase : IsWeakCavityRampEquilibrium hL hH .lateral νε.1 νε.2 U Pₛ Θ :=
+    ⟨hs.noSlip, hs.divergence, hs.temperatureTrace.trans
+      (cavityLateralProfileH1_isWeak hL hH).1.symm, hs.momentum, hs.heat⟩
+  obtain ⟨γ, hγ, β, hβ, F, hF, hbound⟩ := ramp_energy_le hL hH .lateral hbase
     (rectangularCavity_hasSmoothDensity hL hH) (equation_11_13_pos hRa hPr).2 hC
     hvel htemp hν' hsmall
   refine ⟨γ, hγ, β, hβ, F, hF, ?_⟩
   intro t u p θ a b err ht hcont hstep he hf
-  exact (lateral_unshifted_energy_le hL hH (u t - U) (θ t - Θ) t).trans
-    (add_le_add (mul_le_mul_of_nonneg_left (hbound ht hcont hstep he hf)
+  have hstep' (s : ℝ) (hs : s ∈ Ioo 0 t) :
+      IsWeakCavityRamped hL hH .lateral νε.1 νε.2 s (u s) (p s) (θ s) (a s) (b s) :=
+    let h := hstep s hs
+    ⟨h.noSlip, h.divergence, h.temperatureTrace, h.momentum, h.heat⟩
+  exact (ramp_unshifted_energy_le hL hH .lateral (u t - U) (θ t - Θ) t).trans
+    (add_le_add (mul_le_mul_of_nonneg_left (hbound ht hcont hstep' he hf)
       (by norm_num : (0 : ℝ) ≤ 2)) le_rfl)
+
+section Vertical
+
+local notation "Θv" => cavityTemperatureLiftLimit hL hH CavityHeating.vertical
+local notation "δv" => cavityRampTemperatureDefect hL hH CavityHeating.vertical
+
+set_option maxHeartbeats 5900000 in
+-- The hydrostatic solution and the perturbation energy have separate pressure and thermal spaces.
+/-- For a fixed positive Prandtl number and sufficiently small positive
+Rayleigh number, every regular weak solution with the vertical wall ramp
+(11.8) obeys an exponentially decaying squared $L^2$ error bound about the
+motionless conductive equilibrium. -/
+theorem rectangularCavity_vertical_ramped_stability {Pr : ℝ} (hPr : 0 < Pr) :
+    ∃ τ > 0, ∀ Ra : ℝ, 0 < Ra → Ra < τ →
+      let νε := equation_11_13 Ra Pr
+      ∃ γ > 0, ∃ β > 0, ∃ F ≥ 0,
+        ∀ {t : ℝ} {u : ℝ → X} {p : ℝ → P} {θ : ℝ → Y} {a : ℝ → Fin 2 → P} {b : ℝ → P},
+          let err (s : ℝ) := verticalCavityPerturbationEnergy 1 (u s) (θ s - Θv - δv s)
+          0 ≤ t → ContinuousOn err (Icc 0 t) →
+          (∀ s ∈ Ioo 0 t, IsWeakCavityRamped hL hH .vertical νε.1 νε.2 s
+            (u s) (p s) (θ s) (a s) (b s)) →
+          (∀ s ∈ Ioo 0 t, ∀ j, HasDerivAt (fun r => velocityL2Component G j (u r)) (a s j) s) →
+          (∀ s ∈ Ioo 0 t, HasDerivAt (fun r => temperatureToL2 G (θ r)) (b s) s) →
+          verticalCavityPerturbationEnergy 1 (u t) (θ t - Θv) ≤
+            2 * (err 0 * Real.exp (-γ * t) + F * Real.exp (-β * t)) +
+              ‖temperatureToL2 G Θv‖ ^ 2 * Real.exp (-20 * t) := by
+  obtain ⟨C, hC, hvel, htemp⟩ := rectangularCavity_H1Poincare hL hH .vertical
+  obtain ⟨Pₛ, hp⟩ := verticalCavity_conductive_weakMomentum hL hH
+  let B := C * C * (1 + ‖Cu‖ * (‖Θv‖ + ‖Θv‖))
+  obtain ⟨τ, hτ, _, hmargin⟩ :=
+    smallRayleigh_transport_margin (B := B) hPr (A := 0) le_rfl
+  refine ⟨τ, hτ, ?_⟩
+  intro Ra hRa hRaτ νε
+  obtain ⟨hν, hε⟩ := equation_11_13_pos hRa hPr
+  have hbase : IsWeakCavityRampEquilibrium hL hH .vertical νε.1 νε.2 0 Pₛ Θv := by
+    refine ⟨(W).zero_mem, map_zero _, rfl, ?_, ?_⟩
+    · intro v
+      simpa only [map_zero, zero_apply, mul_zero, add_zero, zero_add, zero_sub] using hp v
+    · intro s
+      have hc : Ct (0 : X) Θv s = 0 := by
+        have h := boussinesqVelocityConvection_single E
+          (0 : X) (1 : Fin 2) (1 : Fin 2) Θv (s : Y)
+        simpa only [map_zero, zero_apply, ite_true] using h.symm
+      rw [verticalCavity_conductive_weakHeat hL hH s, hc, mul_zero, zero_add]
+  have hB : B ≤ Real.sqrt νε.1 * Real.sqrt νε.2 := by
+    have h := hmargin (loss := 0) hRa hRaτ (by rw [zero_mul])
+    simpa only [sub_zero] using h.2
+  have hsmall (s : ℝ) (hs : 0 ≤ s) : C * C *
+      (1 + ‖(Cu).flip (PiLp.single 2 (1 : Fin 2) (Θv + δv s))‖) ≤
+        Real.sqrt νε.1 * Real.sqrt νε.2 := by
+    have he : Real.exp (-10 * s) ≤ 1 := Real.exp_le_one_iff.mpr
+      (mul_nonpos_of_nonpos_of_nonneg (by norm_num) hs)
+    have hδ : ‖δv s‖ ≤ ‖Θv‖ := by
+      rw [cavityRampTemperatureDefect_norm]
+      exact (mul_le_mul_of_nonneg_right he (norm_nonneg _)).trans_eq (one_mul _)
+    have hΘδ : ‖Θv + δv s‖ ≤ ‖Θv‖ + ‖Θv‖ :=
+      (norm_add_le _ _).trans (add_le_add le_rfl hδ)
+    have hN : ‖(Cu).flip (PiLp.single 2 (1 : Fin 2) (Θv + δv s))‖ ≤
+        ‖Cu‖ * (‖Θv‖ + ‖Θv‖) := by
+      have he := (Cu).flip.le_opNorm (PiLp.single 2 (1 : Fin 2) (Θv + δv s))
+      rw [ContinuousLinearMap.opNorm_flip, PiLp.norm_single] at he
+      exact he.trans (mul_le_mul_of_nonneg_left hΘδ (norm_nonneg _))
+    exact (mul_le_mul_of_nonneg_left (add_le_add le_rfl hN) (by positivity)).trans hB
+  obtain ⟨γ, hγ, β, hβ, F, hF, hbound⟩ := ramp_energy_le hL hH .vertical hbase
+    (rectangularCavity_hasSmoothDensity hL hH) hε hC hvel htemp
+    (by simpa only [map_zero, norm_zero, zero_mul, sub_zero] using hν)
+    (by simpa only [map_zero, norm_zero, zero_mul, sub_zero] using hsmall)
+  refine ⟨γ, hγ, β, hβ, F, hF, ?_⟩
+  intro t u p θ a b err ht hcont hstep hu hf
+  have hcu : ContinuousOn
+      (fun s => verticalCavityPerturbationEnergy 1 (u s - 0) (θ s - Θv - δv s)) (Icc 0 t) := by
+    simpa only [sub_zero] using hcont
+  have hdec := hbound ht hcu hstep hu hf
+  simp only [sub_zero] at hdec
+  exact (ramp_unshifted_energy_le hL hH .vertical (u t) (θ t - Θv) t).trans
+    (add_le_add (mul_le_mul_of_nonneg_left hdec (by norm_num : (0 : ℝ) ≤ 2)) le_rfl)
+
+end Vertical
 
 end Physical
 

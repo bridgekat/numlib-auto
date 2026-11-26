@@ -763,6 +763,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavitySteadyEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLateralSteady
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampStability
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityWeakEquilibrium
 import NumlibSurface.FongSaunders
 import NumlibSurface.FongSaunders.Section01
 import NumlibSurface.FongSaunders.Section02
