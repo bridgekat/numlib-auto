@@ -494,6 +494,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.TriangularP2P0Schur
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedQ1ProjectionSchur
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedRectangularOutletSchur
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedRectangularOutletProjectionSchur
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedRectangularOutletJumpSchur
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.RectangularDiscontinuousUngauged
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesStationary
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesPenalty
@@ -654,6 +655,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedStabilizedLinearizatio
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedQ1ProjectionLinearization
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedQ1ProjectionSchur
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedRectangularOutletProjectionLinearization
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedRectangularOutletJumpLinearization
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinForms
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinBranch
@@ -1199,6 +1201,7 @@ GMRES bound for exact invertible block preconditioning.
 | §8.2 Enclosed flow | `Chapter08.EnclosedNavierStokesLipschitz` | Weak existence and uniqueness |
 | §8.3 Galerkin approximation | `Chapter08.Section03` | Oseen and Newton assembly |
 | §8.3 Jump stabilization | `Chapter08.FittedStabilizedLinearization` | Fitted $Q_1$–$P_0$ Oseen and Newton Schur bounds |
+| §§4.2 and 8.3 | `Chapter04.FittedRectangularOutletJumpSchur`, `Chapter08.FittedRectangularOutletJumpLinearization` | Full-pressure Schur bounds for the fitted four-cell jump method with a fixed outlet subinterval |
 | §§3.3.2 and 8.3 | `Chapter04.FittedQ1ProjectionAssembly`, `Chapter08.FittedQ1ProjectionSchur`, `Chapter08.FittedRectangularOutletProjectionLinearization` | Fitted $Q_1$–$Q_1$ projection, enclosed pressure kernel and linearized Schur bounds with a fitted mixed outlet |
 | §8.4 Error analysis | `Chapter08.Section04`, `Chapter08.GalerkinSimpleFold`, `Chapter08.GalerkinSymmetryPhysicalRows`, `Chapter08.EnclosedSmallDataEstimatorRate` | Mixed error identity, simple folds, symmetry breaking, and corrected small-data reliability |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |

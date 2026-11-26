@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'stokesRectangularOutletSubintervalQ1P0_linearization_schurBounds'
+source = 'elman2014finite, (8.50), (8.57), and Proposition 8.1, mixed jump-stabilized velocity and full pressure'

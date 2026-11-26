@@ -7,3 +7,7 @@ source = 'elman2014finite, (3.133)–(3.134), full P₀ pressure control from ma
 [[node]]
 id = 'stokesRectangleOutletSubintervalQ1PZero_uniform_bStable'
 source = 'elman2014finite, Theorem 3.11, physical stabilized mixed stability with full P₀ pressure'
+
+[[node]]
+id = 'stokesRectangleOutletSubintervalQ1PZero_uniform_pressureControl'
+source = 'elman2014finite, (3.133)–(3.134), uniform full-pressure estimate for a fixed fitted outlet'

@@ -82,14 +82,17 @@ consists of zero velocity and constant pressure, and every load has a unique
 solution in the mean-zero coordinates. On graded whole-side matched,
 aspect-bounded fitted rectangles, the small-wind Schur bounds are
 mesh-uniform. For a fixed outlet subinterval the full Q1 pressure has the
-same type of uniform estimates on sufficiently fine fitted meshes. Extend
-to broader mixed boundaries, the mixed four-cell jump and cases without
-known velocity accretivity or stabilized mixed stability.
+same type of uniform estimates on sufficiently fine fitted meshes. The
+physical four-cell jump also yields full-pressure bounds on this outlet
+class under the macroelement connectivity condition. Extend to broader
+mixed boundaries and cases without known velocity accretivity or
+stabilized mixed stability.
 '''
 deps = ["stabilizedOseenMatrix", "stabilizedNewtonMatrix", "proposition_8_1",
         "stokesFittedQ1P0_linearization_schurBounds", "stokesFittedQ1Q1Linearization_kernel",
         "stokesFittedQ1Q1_linearization_schurBounds",
-        "stokesRectangularOutletSubintervalQ1Q1_linearization_schurBounds"]
+        "stokesRectangularOutletSubintervalQ1Q1_linearization_schurBounds",
+        "stokesRectangularOutletSubintervalQ1P0_linearization_schurBounds"]
 
 [[node]]
 id = 'stabilizedOseen_continuityResidual'

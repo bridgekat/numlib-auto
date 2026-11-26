@@ -198,7 +198,8 @@ enclosed rectangular and triangular Taylor–Hood pairs, triangular P₂–P₀,
 rectangular Q₂–P₋₁, rectangular projection-stabilized Q₁–Q₁, and the
 enclosed rectangular four-cell macroelement Q₁–P₀ jump method. The last case
 uses the physical interface-node condition and fine-mesh size cap.
-The rectangular Taylor–Hood and projection-stabilized Q₁–Q₁ bounds also hold
+The rectangular Taylor–Hood, projection-stabilized Q₁–Q₁, and four-cell
+Q₁–P₀ pressure Schur bounds also hold
 on sufficiently fine, shape-regular meshes of a fixed rectangle with a fitted
 fixed outlet subinterval. Enclosed tetrahedral Taylor–Hood has a uniform
 physical pressure-mass Schur bound on the shape-regular facet-patch class,
@@ -212,4 +213,25 @@ deps = ["theorem_4_7", "stokesFittedTaylorHoodSpectralEquivalence",
         "stokesFittedQ1P0SpectralEquivalence", "stokesTriangleTaylorHoodFullSchur_uniform",
         "stokesTriangleP2P0FullSchur_uniform", "stokesRectAffineFullSchur_uniform",
         "stokesFittedQ1Q1FullSchur_uniform", "stokesRectangularOutletSubintervalQ2Q1_uniform_schur",
-        "stokesRectangularOutletSubintervalQ1Q1_uniform_schur", "TetrahedralTaylorHood.schur_uniform"]
+        "stokesRectangularOutletSubintervalQ1Q1_uniform_schur",
+        "stokesRectangularOutletSubintervalQ1P0_uniform_schurForm", "TetrahedralTaylorHood.schur_uniform"]
+
+[[node]]
+id = 'stokesRectangleQ1P0JumpMatrix'
+source = 'elman2014finite, (3.85) and (4.28), physical jump matrix'
+
+[[node]]
+id = 'stokesRectangleQ1P0JumpMatrix_pairing'
+source = 'elman2014finite, (3.85), pressure jump Gram pairing'
+
+[[node]]
+id = 'stokesRectangleQ1P0JumpMatrix_posSemidef'
+source = 'elman2014finite, (3.85), jump positivity'
+
+[[node]]
+id = 'stokesRectangleMacroelementMeanArea_le_cellArea'
+source = 'elman2014finite, (4.28), weighted macroelement area comparison'
+
+[[node]]
+id = 'stokesRectangleQ1P0_jump_upper'
+source = 'elman2014finite, (4.28), physical upper bound in the full pressure space'

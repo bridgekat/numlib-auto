@@ -240,6 +240,46 @@ private theorem rectQ1PZero_cell_connected (R : PoissonRectangle) :
     constructor <;> linarith [R.width_pos, R.height_pos]
 
 set_option maxHeartbeats 10000000 in
+-- One uniform flux lift supplies the missing constant-pressure test.
+/-- The full pressure is controlled by the mixed weak divergence and four-cell
+jump on fine, fitted meshes with a fixed rectangular outlet subinterval. -/
+theorem stokesRectangleOutletSubintervalQ1PZero_uniform_pressureControl
+    (R : PoissonRectangle) (k : Fin 2) (upper : Bool) {a b ρ : ℝ}
+    (ha : R.coordLower (k + 1) ≤ a) (hab : a < b) (hb : b ≤ R.coordUpper (k + 1))
+    (hρ : 1 ≤ ρ) :
+    let Γ := (stokesRectangleOutletSubinterval R k upper a b)ᶜ
+    ∃ ε > 0, ε ≤ 1 ∧ ∃ β > 0,
+      ∀ {I J : Type*} [Fintype I] [Fintype J] [LinearOrder J] [Nonempty I]
+      {M : PoissonRectangleQ1Mesh R.cell I} {S : PoissonRectangleSideRefinement M}
+      (A : StokesRectangleMacroelementPartition (J := J) M S)
+      (G : StokesRectangleMacroelementGeometry A), StokesRectangleMacroelementConnectivity G →
+      (∀ j, StokesRectangleMacroelementReference
+        (id : Fin 4 → Fin 4) (fun i => i + 1) A j) →
+      (∀ i, (M.cells i).aspect ≤ ρ) → stokesRectangleEssentialBoundaryFitted M Γ →
+      M.meshSize ≤ ε →
+      let X := stokesRectangleQ1MixedTestSpace M T[R] Γ
+      ∀ p : Q[M], β * ‖p‖ ≤
+        ‖(stokesPressureForm R.cell (p : StokesPressure R.cell)).comp X.subtypeL‖ +
+          Real.sqrt (stokesRectangleMacroelementPressureForm A (1 / 4) p p) := by
+  let Γ := (stokesRectangleOutletSubinterval R k upper a b)ᶜ
+  obtain ⟨ε, hε, hε₁, K, hK, δ, hδ, hflux⟩ :=
+    stokesRectangleOutletSubintervalQ1_exists_uniform_fluxLift R k upper ha hab hb hρ
+  obtain ⟨L, hL, H, hHnorm, hH⟩ := exists_stokesDivergenceRightInverse_lipschitzDomain
+    R.isLipschitzDomain_cell (B[R]).isBounded (rectQ1PZero_cell_connected R)
+  have hdiv (p : stokesMeanZeroPressure R.cell) : ∃ v : stokesZeroBoundaryVelocity R.cell,
+      ‖v‖ ≤ L * ‖p‖ ∧ ‖p‖ ^ 2 ≤ stokesPressureForm R.cell (p : StokesPressure R.cell) v := by
+    refine ⟨H p, (H.le_opNorm p).trans (mul_le_mul_of_nonneg_right hHnorm (norm_nonneg _)), ?_⟩
+    change ‖p‖ ^ 2 ≤ ⟪(p : StokesPressure R.cell), stokesDivergence R.cell (H p)⟫_ℝ
+    rw [show stokesDivergence R.cell (H p) = (p : StokesPressure R.cell) from
+      congrArg Subtype.val (hH p)]
+    exact (real_inner_self_eq_norm_sq (p : StokesPressure R.cell)).ge
+  obtain ⟨β, hβ, hp⟩ := exists_stokesRectangleIdeal_fullPressureControl_of_flux
+    T[R] Γ R.regularOpen_cell hρ hL.le hK hδ hdiv
+  refine ⟨ε, hε, hε₁, β, hβ, ?_⟩
+  intro I J _ _ _ _ M S A G hc refs hshape hfit hm X p
+  exact hp A G hc refs hshape (hm.trans hε₁) (hflux M hshape hfit hm) p
+
+set_option maxHeartbeats 10000000 in
 -- The fine pressure control supplies the mixed form on the two physical subspaces.
 /-- The physical ideally stabilized Q₁–P₀ form with coefficient 1/4 is
 uniformly B-stable for a fixed rectangular outlet on sufficiently fine
@@ -263,23 +303,12 @@ theorem stokesRectangleOutletSubintervalQ1PZero_uniform_bStable
         γ * ‖z‖ ≤ ‖(stokesDiscreteMixedForm R.cell X Q[M] -
           scaledIdealNavierStokesPressurePenalty R.cell X Q[M] A) z‖ := by
   let Γ := (stokesRectangleOutletSubinterval R k upper a b)ᶜ
-  obtain ⟨ε, hε, hε₁, K, hK, δ, hδ, hflux⟩ :=
-    stokesRectangleOutletSubintervalQ1_exists_uniform_fluxLift R k upper ha hab hb hρ
   have hpos : 0 < (B[R]).σ Γ :=
     (stokesRectangleOutlet_compl_measure_pos R k upper).trans_le
       (measure_mono (compl_subset_compl.mpr inter_subset_left))
   obtain ⟨α, hα, hcoer⟩ := stokesRectangleEnclosure_mixedVelocity_coercive R hpos.ne'
-  obtain ⟨L, hL, H, hHnorm, hH⟩ := exists_stokesDivergenceRightInverse_lipschitzDomain
-    R.isLipschitzDomain_cell (B[R]).isBounded (rectQ1PZero_cell_connected R)
-  have hdiv (p : stokesMeanZeroPressure R.cell) : ∃ v : stokesZeroBoundaryVelocity R.cell,
-      ‖v‖ ≤ L * ‖p‖ ∧ ‖p‖ ^ 2 ≤ stokesPressureForm R.cell (p : StokesPressure R.cell) v := by
-    refine ⟨H p, (H.le_opNorm p).trans (mul_le_mul_of_nonneg_right hHnorm (norm_nonneg _)), ?_⟩
-    change ‖p‖ ^ 2 ≤ ⟪(p : StokesPressure R.cell), stokesDivergence R.cell (H p)⟫_ℝ
-    rw [show stokesDivergence R.cell (H p) = (p : StokesPressure R.cell) from
-      congrArg Subtype.val (hH p)]
-    exact (real_inner_self_eq_norm_sq (p : StokesPressure R.cell)).ge
-  obtain ⟨β, hβ, hp⟩ := exists_stokesRectangleIdeal_fullPressureControl_of_flux
-    T[R] Γ R.regularOpen_cell hρ hL.le hK hδ hdiv
+  obtain ⟨ε, hε, hε₁, β, hβ, hp⟩ :=
+    stokesRectangleOutletSubintervalQ1PZero_uniform_pressureControl R k upper ha hab hb hρ
   obtain ⟨γ, hγ, hstab⟩ := NonlinearGalerkin.exists_mixed_bStable_of_pressure_control
     hα hβ (norm_nonneg (stokesVelocityForm R.cell))
   refine ⟨ε, hε, hε₁, γ, hγ, ?_⟩
@@ -302,7 +331,7 @@ theorem stokesRectangleOutletSubintervalQ1PZero_uniform_bStable
     exact stokesRectangleMacroelementJump_nonneg A (by norm_num) _
   have hα' (u : X) : α * ‖u‖ ^ 2 ≤ Vform u u := hcoer ⟨u, u.property.2⟩
   have hp' (p : Q) : β * ‖p‖ ≤ ‖Pform p‖ + Real.sqrt (Jform p p) :=
-    hp A G hc refs hshape (hm.trans hε₁) (hflux M hshape hfit hm) p
+    hp A G hc refs hshape hfit hm p
   have hz := hstab Vform Pform Jform hV hα' hJ hp' z
   exact idealMixedForm_eq A X Q z ▸ hz
 

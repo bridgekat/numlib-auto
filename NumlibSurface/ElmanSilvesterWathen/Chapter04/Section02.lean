@@ -1478,6 +1478,14 @@ variable {Ω : Opens V} [IsFiniteMeasure (volume.restrict (Ω : Set V))]
 variable {I J : Type*} [Fintype I] [Fintype J]
 variable {M : PoissonRectangleQ1Mesh Ω I} {R : PoissonRectangleSideRefinement M}
 
+/-- The physical four-cell stabilization matrix in any pressure basis. -/
+def stokesRectangleQ1P0JumpMatrix
+    (D : StokesRectangleMacroelementPartition (J := J) M R)
+    {Y : Submodule ℝ (StokesPressure Ω)} (ψ : Basis m ℝ Y) :
+    Matrix m m ℝ :=
+  SesqForm.gramMatrix (stokesRectangleMacroelementPressureForm D (1 / 4))
+    (fun i => (ψ i : StokesPressure Ω))
+
 /-- Assemble the enclosed fitted Q₁–P₀ matrices with the physical jump of
 (3.84) and (8.57). The pressure basis belongs to the cellwise constant
 carrier intersected with the physical volume-mean-zero space. -/
@@ -1485,11 +1493,27 @@ def stokesFittedQ1P0Matrices (D : StokesRectangleMacroelementPartition (J := J) 
     (hI : M.triangulation.InteriorEdgesSubset)
     (φ : Basis n ℝ (stokesRectangleQ1VelocityTestSpace M R hI))
     (ψ : Basis m ℝ (stokesRectanglePZeroMeanZero M)) : StokesMatrixForms n m :=
-  stokesMatrixForms Ω φ ψ <|
-    SesqForm.gramMatrix (stokesRectangleMacroelementPressureForm D (1 / 4))
-      (fun i => (ψ i : StokesPressure Ω))
+  stokesMatrixForms Ω φ ψ (stokesRectangleQ1P0JumpMatrix D ψ)
 
 variable (D : StokesRectangleMacroelementPartition (J := J) M R)
+
+omit [DecidableEq m] [IsFiniteMeasure (volume.restrict (Ω : Set V))] in
+/-- The assembled stabilization pairs the represented pressures by their
+physical jumps, with the trial pressure in the column slot. -/
+theorem stokesRectangleQ1P0JumpMatrix_pairing {Y : Submodule ℝ (StokesPressure Ω)}
+    (ψ : Basis m ℝ Y) (q r : m → ℝ) :
+    r ⬝ᵥ (stokesRectangleQ1P0JumpMatrix D ψ *ᵥ q) =
+      stokesRectangleMacroelementPressureForm D (1 / 4)
+        (ψ.equivFun.symm q) (ψ.equivFun.symm r) := by
+  have hsum (x : m → ℝ) : (ψ.equivFun.symm x : StokesPressure Ω) =
+      ∑ i, x i • (ψ i : StokesPressure Ω) := by
+    change Y.subtype (ψ.equivFun.symm x) = _
+    rw [ψ.equivFun_symm_apply, map_sum]
+    simp
+  rw [hsum q, hsum r]
+  exact SesqForm.dotProduct_gramMatrix_mulVec_real
+    (stokesRectangleMacroelementPressureForm D (1 / 4))
+    (fun i => (ψ i : StokesPressure Ω)) q r
 
 omit [Fintype n] [DecidableEq n] [DecidableEq m] in
 /-- The assembled stabilization pairs the represented pressures by their
@@ -1500,16 +1524,8 @@ theorem stokesFittedQ1P0_stabilization_pairing
     (ψ : Basis m ℝ (stokesRectanglePZeroMeanZero M)) (q r : m → ℝ) :
     r ⬝ᵥ ((stokesFittedQ1P0Matrices D hI φ ψ).stabilization *ᵥ q) =
       stokesRectangleMacroelementPressureForm D (1 / 4)
-        (ψ.equivFun.symm q) (ψ.equivFun.symm r) := by
-  have hsum (x : m → ℝ) : (ψ.equivFun.symm x : StokesPressure Ω) =
-      ∑ i, x i • (ψ i : StokesPressure Ω) := by
-    change (stokesRectanglePZeroMeanZero M).subtype (ψ.equivFun.symm x) = _
-    rw [ψ.equivFun_symm_apply, map_sum]
-    simp
-  rw [hsum q, hsum r]
-  exact SesqForm.dotProduct_gramMatrix_mulVec_real
-    (stokesRectangleMacroelementPressureForm D (1 / 4))
-    (fun i => (ψ i : StokesPressure Ω)) q r
+        (ψ.equivFun.symm q) (ψ.equivFun.symm r) :=
+  stokesRectangleQ1P0JumpMatrix_pairing D ψ q r
 
 private theorem fourCycle_jump_le (p : Fin 4 → ℝ) :
     (∑ k, (p k - p (k + 1)) ^ 2) ≤ 4 * ∑ k, p k ^ 2 := by
@@ -1518,7 +1534,8 @@ private theorem fourCycle_jump_le (p : Fin 4 → ℝ) :
     sq_nonneg (p 2 + p 3), sq_nonneg (p 3 + p 0)]
 
 omit [Fintype J] [IsFiniteMeasure (volume.restrict (Ω : Set V))] in
-private theorem macroelement_meanArea_le [Finite J]
+/-- Four-cell macroelement mean area is controlled by each cell area and the aspect cap. -/
+theorem stokesRectangleMacroelementMeanArea_le_cellArea [Finite J]
     (j : J) (ref : StokesRectangleMacroelementReference (id : Fin 4 → Fin 4)
       (fun k => k + 1) D j)
     {ρ : ℝ} (hρ : 1 ≤ ρ) (ha : ∀ i, (M.cells i).aspect ≤ ρ)
@@ -1587,16 +1604,18 @@ private theorem macroelement_jump_le_weighted_sum
       Finset.sum_le_sum fun i hi => mul_le_mul_of_nonneg_right (hmean i hi) (sq_nonneg _)
     _ = _ := by rw [Finset.mul_sum]; simp only [mul_assoc, S]
 
-private theorem fittedQ1P0_jump_upper
+omit [IsFiniteMeasure (volume.restrict (Ω : Set V))] in
+/-- The physical four-cell jump is bounded in the full cellwise constant pressure norm. -/
+theorem stokesRectangleQ1P0_jump_upper
     (refs : ∀ j, StokesRectangleMacroelementReference (id : Fin 4 → Fin 4)
       (fun k => k + 1) D j)
     {Υ : ℝ} (hmean : ∀ j i, i ∈ stokesRectangleMacroelementCells D j →
       stokesRectangleMacroelementMeanArea D j ≤ Υ * ((M.cells i).width * (M.cells i).height))
-    (q : stokesRectanglePZeroMeanZero M) :
+    (q : LinearMap.range (stokesRectanglePZeroExpansion M)) :
     stokesRectangleMacroelementPressureForm D (1 / 4) q q ≤
       Υ * ‖(q : StokesPressure Ω)‖ ^ 2 := by
   classical
-  obtain ⟨p, hp⟩ := q.property.1
+  obtain ⟨p, hp⟩ := q.property
   rw [← hp, stokesRectangleMacroelementPressureForm_expansion,
     stokesRectanglePZeroExpansion_norm_sq, stokesRectangleMacroelementJump, Finset.mul_sum]
   simp only [← pow_two]
@@ -1604,12 +1623,11 @@ private theorem fittedQ1P0_jump_upper
   rw [Finset.mul_sum]
   exact Finset.sum_le_sum fun j _ => macroelement_jump_le_weighted_sum D j (refs j) (hmean j) p
 
-omit [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m] in
-private theorem fittedQ1P0_stabilization_posSemidef [Finite m]
-    (hI : M.triangulation.InteriorEdgesSubset)
-    (φ : Basis n ℝ (stokesRectangleQ1VelocityTestSpace M R hI))
-    (ψ : Basis m ℝ (stokesRectanglePZeroMeanZero M)) :
-    (stokesFittedQ1P0Matrices D hI φ ψ).stabilization.PosSemidef := by
+omit [Fintype m] [DecidableEq m] [IsFiniteMeasure (volume.restrict (Ω : Set V))] in
+/-- The physical four-cell jump matrix is positive semidefinite. -/
+theorem stokesRectangleQ1P0JumpMatrix_posSemidef [Finite m]
+    {Y : Submodule ℝ (StokesPressure Ω)} (ψ : Basis m ℝ Y) :
+    (stokesRectangleQ1P0JumpMatrix D ψ).PosSemidef := by
   let : Fintype m := Fintype.ofFinite m
   apply PosSemidef.of_dotProduct_mulVec_nonneg
   · rw [isHermitian_iff_isSymm]
@@ -1623,7 +1641,7 @@ private theorem fittedQ1P0_stabilization_posSemidef [Finite m]
     congr 1
     exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
   · intro q
-    rw [star_trivial, stokesFittedQ1P0_stabilization_pairing]
+    rw [star_trivial, stokesRectangleQ1P0JumpMatrix_pairing]
     rw [stokesRectangleMacroelementPressureForm_apply]
     exact stokesRectangleMacroelementJump_nonneg D (by norm_num) _
 
@@ -1644,12 +1662,13 @@ theorem stokesFittedQ1P0_stabilization_bound [Finite n]
     stokesStabilizationBound K.stabilization K.pressureMass Υ := by
   let : Fintype n := Fintype.ofFinite n
   let K := stokesFittedQ1P0Matrices D hI φ ψ
-  refine ⟨fittedQ1P0_stabilization_posSemidef D hI φ ψ, fun q => ?_⟩
+  refine ⟨stokesRectangleQ1P0JumpMatrix_posSemidef D ψ, fun q => ?_⟩
   change q ⬝ᵥ ((stokesFittedQ1P0Matrices D hI φ ψ).stabilization *ᵥ q) ≤
     Υ * (q ⬝ᵥ ((stokesMatrixForms Ω φ ψ K.stabilization).pressureMass *ᵥ q))
   rw [stokesFittedQ1P0_stabilization_pairing,
     (stokesMatrixForms_quadratic Ω φ ψ K.stabilization 0 q).2]
-  exact fittedQ1P0_jump_upper D refs hmean (ψ.equivFun.symm q)
+  exact stokesRectangleQ1P0_jump_upper D refs hmean
+    ⟨ψ.equivFun.symm q, (ψ.equivFun.symm q).property.1⟩
 
 set_option maxHeartbeats 1800000 in
 -- Bound the mixed residual of a pure pressure vector in the two assembled energies.
@@ -1906,7 +1925,7 @@ theorem stokesFittedQ1P0SpectralEquivalence
   have hQ : K.pressureMass.PosDef := stokesMatrixForms_pressureMass_posDef Ω φ ψ K.stabilization
   have hC : stokesStabilizationBound K.stabilization K.pressureMass (ρ ^ 8) :=
     stokesFittedQ1P0_stabilization_bound (D k) hI φ ψ (refs k)
-      (fun j => macroelement_meanArea_le (D k) j (refs k j) hρ (ha k))
+      (fun j => stokesRectangleMacroelementMeanArea_le_cellArea (D k) j (refs k j) hρ (ha k))
   have hC' : stokesStabilizationBound K.stabilization K.pressureMass ((ρ ^ 4) ^ 2) := by
     rw [← pow_mul]
     exact hC
