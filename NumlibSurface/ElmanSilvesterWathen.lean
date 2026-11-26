@@ -464,6 +464,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.QuadrilateralMacroelementSim
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TrapezoidPairMacroelement
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.QuadrilateralMacroelementNeighborhood
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.QuadrilateralVertexUniformInfSup
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.FourCellQuadrilateralMacroelement
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1ProjectionPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1ProjectionOutlet
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletGradedMesh
@@ -1166,7 +1167,7 @@ GMRES bound for exact invertible block preconditioning.
 | Definitions 1.15 and 1.31, §3.3.3 | `Chapter03.TriangularRedConstruction` | Conforming midpoint refinement and explicit pressure obstructions as the mesh size tends to zero |
 | §3.4 Mixed approximation error | `Chapter03.Section04`, `Chapter03.EnclosedTaylorHoodRate` | Mixed forms, quasi-optimality and the enclosed rectangular Taylor–Hood rate |
 | Remark 3.10 | `Chapter03.StokesCornerApproximationLower` | Conditional velocity energy lower bound from a nonzero homogeneous mode on the fitted step corner cell |
-| Lemma 3.7 | `Chapter03.FittedQuadrilateralCompactMacroelement`, `Chapter03.QuadrilateralMacroelementSimilarity`, `Chapter03.TrapezoidPairMacroelement`, `Chapter03.QuadrilateralMacroelementNeighborhood`, `Chapter03.QuadrilateralVertexUniformInfSup`, `Chapter03.RectangularQ2Q1LocalInfSup` | Compact fitted quadrilateral families, physical similarity transport, and whole-side trapezoid and rectangular pairs |
+| Lemma 3.7 | `Chapter03.FittedQuadrilateralCompactMacroelement`, `Chapter03.QuadrilateralMacroelementSimilarity`, `Chapter03.TrapezoidPairMacroelement`, `Chapter03.QuadrilateralMacroelementNeighborhood`, `Chapter03.QuadrilateralVertexUniformInfSup`, `Chapter03.FourCellQuadrilateralMacroelement`, `Chapter03.RectangularQ2Q1LocalInfSup` | Compact fitted quadrilateral families, physical similarity transport, and whole-side trapezoid and rectangular pairs |
 | §3.4 Triangular Taylor–Hood approximation | `Chapter03.TriangularTaylorHoodRate` | Second-order enclosed velocity and pressure error for weak Sobolev solutions |
 | Theorem 3.14 | `Chapter03.LocallyWeightedProjectionRate` | Enclosed projection-stabilized error on graded whole-side fitted rectangular meshes |
 | Theorem 3.14 | `Chapter03.FittedQ1RectangularOutletRate` | First-order full-pressure error on a graded rectangle with a fitted outlet |

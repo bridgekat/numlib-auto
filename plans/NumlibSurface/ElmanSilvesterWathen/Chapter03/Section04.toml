@@ -57,8 +57,12 @@ on first-countable Hausdorff fitted parameter spaces. A single physical test
 constant also works on a full fitted vertex neighborhood of any stable
 enclosed center. Over the entire normalized trapezoid class, both the
 vertex radius and the physical test constant can be chosen uniformly.
-Construct additional four-cell centers and admissible normalized families
-to cover general shape-regular equivalence classes.
+The fitted two-by-two square is a second actual stable center. The two
+row pairs share physical pressure vertices, so their exact divergence
+kernels give one constant on the block. Six interior scalar velocity
+hats are sufficient. The physical test is uniform in a fitted vertex
+neighborhood with the selected nodal incidence. General shape-regular
+families, and physical tilings with the required coarse test, remain open.
 '''
 source = 'elman2014finite, Lemma 3.7, (3.121)'
 deps = ["macroelementsAndProjection", "macroelementStability",
@@ -68,6 +72,7 @@ deps = ["macroelementsAndProjection", "macroelementStability",
         "trapezoidPair_concrete_uniform_localDivergenceTest",
         "trapezoidPair_exists_vertexBall_stable",
         "trapezoidPair_uniform_localDivergenceTest_near_class",
+        "fourCellQuad_uniform_localDivergenceTest_near",
         "stokesBilinearMacroelement_continuous_forms",
         "stokesBilinearMacroelement_uniform_localDivergenceTest_near",
         "stokesQuadrilateralMacroelement_uniform_localDivergenceTest_of_normalizedFamily",
