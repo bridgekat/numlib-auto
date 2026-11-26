@@ -316,6 +316,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickQ2LocalizedEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTensorFineFaceCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickDiscontinuousAffineSlopeEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTensorFineMomentTransfer
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickDiscontinuousAffinePressureSplit
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickDiscontinuousAffineUniformInfSup
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickDiscontinuousAffineTensorInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorKnotInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
@@ -1478,7 +1481,11 @@ GMRES bound for exact invertible block preconditioning.
   Width-scaled center tests control the volume-weighted affine slopes.
   The corrected homogeneous Q₂ averaging map preserves every fine-brick
   divergence moment with a mesh-uniform gradient bound.
-  A mesh-uniform inf–sup estimate for this pair remains open.
+  The orthogonal physical pressure split preserves the global mean and
+  bounds the affine fluctuation by the center tests. Combining the two
+  components gives mesh-uniform enclosed Q₂–P₋₁ inf–sup on fixed
+  positive-width Cartesian boxes with fitted tensor grids and bounded
+  per-brick aspect ratio.
 * **Section 4.2** (reading). The enclosed-flow lower bound (4.9) is on the
   mass-orthogonal complement of the hydrostatic pressure line. The ideal
   three-step MINRES bound allows earlier convergence.

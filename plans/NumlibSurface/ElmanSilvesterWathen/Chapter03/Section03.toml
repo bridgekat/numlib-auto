@@ -244,7 +244,11 @@ All-fine-face correction energy is bounded using the six incident face slots.
 Width-scaled center tests attain and control the physical slope energy.
 The corrected averaging velocity preserves each physical fine-cell
 divergence moment with a mesh-uniform gradient bound.
-Mesh-uniform inf–sup for this pair remains open.
+The orthogonal physical pressure split preserves the volume-mean gauge
+and controls the affine fluctuation by the volume-weighted center rows.
+The fine-cell constant test and the affine bound imply mesh-uniform
+enclosed brick Q₂–P_{−1} inf–sup on fixed Cartesian boxes for fitted
+tensor grids with a bounded per-brick aspect ratio.
 '''
 source = 'elman2014finite, §3.3.4, (3.100)'
 deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
@@ -330,7 +334,11 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "stokesBrickQ2PMinusOne_finiteTensorInfSup",
         "StokesBrickTaylorHoodTensorGrid.fineFaceCorrectionSum_grad_sq_le",
         "stokesBrickAffineSlope_test",
-        "StokesBrickTaylorHoodTensorGrid.correctedFineAveraging_grad_le"]
+        "StokesBrickTaylorHoodTensorGrid.correctedFineAveraging_grad_le",
+        "stokesBrickCellConstants_project_meanZero",
+        "stokesBrickAffinePressure_fluctuation_sq_le",
+        "stokesBrickQ2PMinusOne_uniformInfSup_of_rightInverse",
+        "stokesBrickQ2PMinusOne_uniformInfSup_tensorBox"]
 
 [[node]]
 id = 'q1p0MacroelementCellIntegral_eq_cartesian'
