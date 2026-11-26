@@ -766,6 +766,108 @@ theorem remark_3_10_stokesCornerMode :
     stokesCornerWedge_mem_polar zero_lt_one hθ, ?_⟩
   exact stokesCornerVelocity_bisector_nonzero (by linarith) (by linarith) zero_lt_one
 
+/-- Away from the logarithm's slit, all three fields are smooth, including
+at positive-radius points of the two wedge walls. -/
+theorem stokesCornerMode_contDiffAt_of_slit (α : ℝ) {x : V}
+    (hx : Complex.orthonormalBasisOneI.repr.symm x ∈ Complex.slitPlane) :
+    ContDiffAt ℝ ∞ (stokesCornerVelocity α) x ∧
+      ContDiffAt ℝ ∞ (stokesCornerPressure α) x ∧
+      ContDiffAt ℝ ∞ (stokesCornerStream α) x :=
+  ⟨contDiffAt_cornerSeparated (contDiff_cornerVelocityAngular α) α hx,
+    contDiffAt_cornerSeparated (contDiff_cornerPressureAngular α) (α - 1) hx,
+    contDiffAt_cornerSeparated (contDiff_cornerAngular α) (α + 1) hx⟩
+
+private theorem stokesCornerFDeriv_scale (α : ℝ) {r θ : ℝ} (hr : 0 < r)
+    (hθ : θ ∈ Ioo (-Real.pi) Real.pi) :
+    fderiv ℝ (stokesCornerVelocity α) (point r θ) =
+      r ^ (α - 1) • fderiv ℝ (stokesCornerVelocity α) (point 1 θ) := by
+  let A := stokesCornerVelocityAngular α
+  let f := stokesCornerVelocity α
+  let D := fderiv ℝ f (point r θ)
+  let D₁ := fderiv ℝ f (point 1 θ)
+  have hA : ContDiff ℝ 1 A := (contDiff_cornerVelocityAngular α).of_le (by simp)
+  have hder := hasDerivAt_cornerVelocityAngular α θ
+  have hR : D (stokesCornerRadial θ) = r ^ (α - 1) • D₁ (stokesCornerRadial θ) := by
+    change fderiv ℝ (separated α A) (point r θ) (stokesCornerRadial θ) =
+      r ^ (α - 1) • fderiv ℝ (separated α A) (point 1 θ) (stokesCornerRadial θ)
+    rw [fderiv_separated_radial α hA hr hθ, fderiv_separated_radial α hA zero_lt_one hθ,
+      Real.one_rpow, mul_one, smul_smul, mul_comm α]
+  have hT : D (cornerTangential θ) = r ^ (α - 1) • D₁ (cornerTangential θ) := by
+    change fderiv ℝ (separated α A) (point r θ) (cornerTangential θ) =
+      r ^ (α - 1) • fderiv ℝ (separated α A) (point 1 θ) (cornerTangential θ)
+    rw [fderiv_separated_tangential α hA hr hθ hder,
+      fderiv_separated_tangential α hA zero_lt_one hθ hder, Real.one_rpow, one_smul]
+  change D = r ^ (α - 1) • D₁
+  have hlin : D.toLinearMap = (r ^ (α - 1) • D₁).toLinearMap := by
+    apply Module.Basis.ext (OrthonormalBasis.toBasis frame)
+    intro i
+    fin_cases i
+    · change D (frame 0) = r ^ (α - 1) • D₁ (frame 0)
+      rw [(frame_eq_radialTangential θ).1]
+      simp only [map_sub, map_smul, hR, hT, smul_sub, smul_smul]
+      rw [mul_comm (Real.cos θ), mul_comm (Real.sin θ)]
+    · change D (frame 1) = r ^ (α - 1) • D₁ (frame 1)
+      rw [(frame_eq_radialTangential θ).2]
+      simp only [map_add, map_smul, hR, hT, smul_add, smul_smul]
+      rw [mul_comm (Real.sin θ), mul_comm (Real.cos θ)]
+  exact ContinuousLinearMap.ext fun v ↦ LinearMap.congr_fun hlin v
+
+/-- The separated velocity and pressure satisfy uniform radial bounds up to
+the two real wedge rays. The derivative bound uses the physical operator norm. -/
+theorem stokesCornerMode_radial_bounds (α : ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ stokesCornerWedge,
+      ‖stokesCornerVelocity α x‖ ≤ C * ‖x‖ ^ α ∧
+      ‖fderiv ℝ (stokesCornerVelocity α) x‖ ≤ C * ‖x‖ ^ (α - 1) ∧
+      ‖stokesCornerPressure α x‖ ≤ C * ‖x‖ ^ (α - 1) := by
+  let H (θ : ℝ) := ‖stokesCornerVelocity α (point 1 θ)‖ +
+    ‖fderiv ℝ (stokesCornerVelocity α) (point 1 θ)‖ + ‖stokesCornerPressure α (point 1 θ)‖
+  have hβ : 0 < β := by linarith [Real.pi_pos]
+  have hinterval (θ : ℝ) (hθ : θ ∈ Icc (-β) β) : θ ∈ Ioo (-Real.pi) Real.pi :=
+    ⟨lt_of_lt_of_le (by linarith [Real.pi_pos]) hθ.1, hθ.2.trans_lt (by linarith [Real.pi_pos])⟩
+  have hcont : ContinuousOn H (Icc (-β) β) := by
+    intro θ hθ
+    have hz := (cornerPolar_coordinates zero_lt_one (hinterval θ hθ)).2.2
+    obtain ⟨hu, hp, _⟩ := stokesCornerMode_contDiffAt_of_slit α hz
+    have he := (Curvilinear.hasDerivAt_polarPoint_snd frame 1 θ).continuousAt
+    have hu₁ := (hu.of_le (show (2 : WithTop ℕ∞) ≤ ∞ by simp)).fderiv_right (m := 1) le_rfl
+    have hh : ContinuousAt H θ :=
+      (((hu.continuousAt.comp he).norm.add (hu₁.continuousAt.comp he).norm).add
+        (hp.continuousAt.comp he).norm)
+    exact hh.continuousWithinAt
+  obtain ⟨C, hC⟩ := isCompact_Icc.bddAbove_image hcont
+  have hC₀ : 0 ≤ C := (show 0 ≤ H 0 by dsimp only [H]; positivity).trans
+    (hC ⟨0, ⟨(neg_nonpos.mpr hβ.le), hβ.le⟩, rfl⟩)
+  refine ⟨C, hC₀, fun x hx ↦ ?_⟩
+  let r := cornerRadius x
+  let θ := cornerAngle x
+  have hθ : θ ∈ Icc (-β) β := Ioo_subset_Icc_self hx.2
+  have hr : 0 < r := cornerRadius_pos hx.1
+  have hre : r = ‖x‖ := cornerCoordinates.norm_map x
+  have hpoint : point r θ = x := cornerPoint_coordinates x
+  have hu : stokesCornerVelocity α x = r ^ α • stokesCornerVelocity α (point 1 θ) := by
+    rw [← hpoint, stokesCornerVelocity, cornerSeparated_polar _ _ hr (hinterval θ hθ),
+      stokesCornerVelocity, cornerSeparated_polar _ _ zero_lt_one (hinterval θ hθ),
+      Real.one_rpow, one_smul]
+  have hd := stokesCornerFDeriv_scale α hr (hinterval θ hθ)
+  rw [hpoint] at hd
+  have hp : stokesCornerPressure α x = r ^ (α - 1) • stokesCornerPressure α (point 1 θ) := by
+    change separated (α - 1) (stokesCornerPressureAngular α) x =
+      r ^ (α - 1) • separated (α - 1) (stokesCornerPressureAngular α) (point 1 θ)
+    rw [← hpoint, separated, cornerSeparated_polar _ _ hr (hinterval θ hθ),
+      separated, cornerSeparated_polar _ _ zero_lt_one (hinterval θ hθ),
+      Real.one_rpow, one_smul]
+  have hh : H θ ≤ C := hC ⟨θ, hθ, rfl⟩
+  have hm (z : ℝ) (hz : z ≤ C) (q : ℝ) : r ^ q * z ≤ C * ‖x‖ ^ q := by
+    rw [← hre, mul_comm C]
+    exact mul_le_mul_of_nonneg_left hz (Real.rpow_nonneg hr.le _)
+  rw [hu, hd, hp, norm_smul, norm_smul, norm_smul]
+  simp only [Real.norm_of_nonneg (Real.rpow_nonneg hr.le _)]
+  dsimp only [H] at hh
+  have hu₀ := norm_nonneg (stokesCornerVelocity α (point 1 θ))
+  have hd₀ := norm_nonneg (fderiv ℝ (stokesCornerVelocity α) (point 1 θ))
+  have hp₀ := norm_nonneg (stokesCornerPressure α (point 1 θ))
+  refine ⟨hm _ ?_ α, hm _ ?_ (α - 1), hm _ ?_ (α - 1)⟩ <;> linarith
+
 end
 
 end ElmanSilvesterWathen.Chapter03

@@ -66,3 +66,9 @@ id = 'stokesCornerVelocity_bisector_nonzero'
 [[node]]
 id = 'remark_3_10_stokesCornerMode'
 source = 'elman2014finite, Remark 3.10'
+
+[[node]]
+id = 'stokesCornerMode_contDiffAt_of_slit'
+
+[[node]]
+id = 'stokesCornerMode_radial_bounds'
