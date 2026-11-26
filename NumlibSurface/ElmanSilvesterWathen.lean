@@ -156,6 +156,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.PlanarP1Jacobi
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.PlanarP1RedConstruction
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.GalerkinSymmetricSmoothing
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.PlanarP1JacobiCycles
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.PlanarP1NestedCycles
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareP1NestedCycles
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.RectangularGeometricApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.RectangularTensorMultigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.RectangularTensorCycles
@@ -1154,6 +1156,7 @@ GMRES bound for exact invertible block preconditioning.
 | §2.4 Lanczos and MINRES | `Chapter02.Section04`, `Chapter02.MinresLocal` | Short recurrence and spectral bounds |
 | §2.5 Multigrid | `Chapter02.Section05`, `Chapter02.PlanarP1Refinement`, `Chapter02.RectangularGeometricApproximation` | Galerkin correction, physical prolongation, rectangular two-grid approximation, cycles, and smoothing |
 | Theorems 2.14–2.15, planar red refinement | `Chapter02.PlanarP1Multigrid`, `Chapter02.PlanarP1Jacobi`, `Chapter02.PlanarP1RedConstruction`, `Chapter02.PlanarP1JacobiCycles` | Physical transfer, approximation, Jacobi spectra, and scalar-relaxation and point-Jacobi W- and V-cycles |
+| Theorems 2.14–2.15, nested triangular P₁ | `Chapter02.PlanarP1NestedCycles`, `Chapter02.SquareP1NestedCycles` | Physical Galerkin cycles with bounded adjacent mesh-size ratios, including full-Dirichlet square hierarchies from an arbitrary seed |
 | §2.5, triangular P₁ | `Chapter02.PlanarP1Multigrid`, `Chapter02.PlanarP1RedConstruction`, `Chapter02.PlanarP1Jacobi` | Planar red-hierarchy approximation, scalar-relaxation cycles, and point-Jacobi spectrum |
 | §3.1 Reference problems | `Chapter03.Section01` | Classical equations, flux, reference flows |
 | Remark 3.10, corner mode | `Chapter03.StokesCornerMode` | Nonzero separated no-slip Stokes mode for the reentrant wedge, with an exact exponent enclosure |
