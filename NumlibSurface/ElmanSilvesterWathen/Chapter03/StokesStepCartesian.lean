@@ -1217,5 +1217,53 @@ theorem stokesStepRectangle_mem_closure_iff {m : ℕ} (hm : 0 < m) (c : StokesSt
     stepLower0, stepLower1, stepUpper0, stepUpper1]
   simp only [stepCoord, Nat.cast_add, Nat.cast_one]
 
+/-- A squared assembled nodal value is the corresponding squared free
+coefficient. The value is zero when the grid point is essential. -/
+theorem stokesStepVelocityNodalData_vertex_sq {m : ℕ} (hm : 0 < m)
+    (z : StokesStepVelocityIndex m → ℝ) (a : Fin 2) (i j : ℕ) :
+    stokesStepVelocityNodalData z a (stokesStepVertex m i j) ^ 2 =
+      ∑ v : StokesStepFreeNode m,
+        if i = v.val.1.val ∧ j = v.val.2.val then z (a, v) ^ 2 else 0 := by
+  classical
+  by_cases h : ∃ v : StokesStepFreeNode m, i = v.val.1.val ∧ j = v.val.2.val
+  · obtain ⟨v, hv⟩ := h
+    have hcoords (w : StokesStepFreeNode m) :
+        (i = w.val.1.val ∧ j = w.val.2.val) ↔ v = w := by
+      rw [hv.1, hv.2]
+      constructor
+      · rintro ⟨h₁, h₂⟩
+        exact Subtype.ext (Prod.ext (Fin.ext h₁) (Fin.ext h₂))
+      · rintro rfl
+        exact ⟨rfl, rfl⟩
+    have hdata (w : StokesStepVelocityIndex m) :
+        stepVelocityData w a (stokesStepVertex m i j) = if w = (a, v) then 1 else 0 := by
+      have he : (a = w.1 ∧ v = w.2) ↔ w = (a, v) := by
+        constructor
+        · rintro ⟨h₁, h₂⟩
+          exact Prod.ext h₁.symm h₂.symm
+        · rintro rfl
+          exact ⟨rfl, rfl⟩
+      simp [stepVelocityData, step_vertex_injective hm, hcoords w.2, he]
+    have heval : stokesStepVelocityNodalData z a (stokesStepVertex m i j) = z (a, v) := by
+      rw [stokesStepVelocityNodalData, Finset.sum_apply, Finset.sum_eq_single (a, v)]
+      · simp [hdata]
+      · intro w _ hw
+        simp [hdata, hw]
+      · simp
+    rw [heval, Finset.sum_eq_single v]
+    · simp [hv]
+    · intro w _ hw
+      simp [(hcoords w).not.mpr (Ne.symm hw)]
+    · simp
+  · have hnot (v : StokesStepFreeNode m) : ¬ (i = v.val.1.val ∧ j = v.val.2.val) :=
+      fun hv => h ⟨v, hv⟩
+    have heval : stokesStepVelocityNodalData z a (stokesStepVertex m i j) = 0 := by
+      rw [stokesStepVelocityNodalData, Finset.sum_apply]
+      apply Finset.sum_eq_zero
+      intro w _
+      simp [stepVelocityData, step_vertex_injective hm, hnot w.2]
+    rw [heval]
+    simp [hnot]
+
 end
 end ElmanSilvesterWathen.Chapter03

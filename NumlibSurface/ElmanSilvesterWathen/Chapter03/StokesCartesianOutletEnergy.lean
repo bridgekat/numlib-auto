@@ -99,6 +99,16 @@ theorem squareQ1_cellEnergy_nonneg (T : PoissonRectangle) (hsq : T.width = T.hei
   rw [squareNodalEdgeEnergy_eq T hsq]
   exact squareNodalEdgeEnergy_nonneg z
 
+/-- The local physical square gradient energy is at most the squared
+Euclidean norm of its four nodal values. -/
+theorem squareQ1_cellEnergy_le_sum_sq (T : PoissonRectangle) (hsq : T.width = T.height)
+    (z : Fin 4 → ℝ) :
+    z ⬝ᵥ (rectangleQ1Stiffness T *ᵥ z) ≤ ∑ a, z a ^ 2 := by
+  rw [squareNodalEdgeEnergy_eq T hsq]
+  unfold squareNodalEdgeEnergy
+  simp only [Fin.sum_univ_four]
+  nlinarith only [sq_nonneg (z 0 + z 1 + z 2 + z 3), sq_nonneg (z 0 - z 1 + z 2 - z 3)]
+
 private theorem sq_vertical_le_squareNodalEdgeEnergy (z : Fin 4 → ℝ) :
     (z 3 - z 0) ^ 2 ≤ 6 * squareNodalEdgeEnergy z := by
   unfold squareNodalEdgeEnergy

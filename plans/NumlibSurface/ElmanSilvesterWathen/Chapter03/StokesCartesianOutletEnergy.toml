@@ -27,3 +27,7 @@ source = 'elman2014finite, Remark 3.31, mixed corner difference controlled by lo
 [[node]]
 id = 'squareQ1_cellEnergy_nonneg'
 source = 'elman2014finite, Remark 3.31, nonnegative physical cell gradient quadratic'
+
+[[node]]
+id = 'squareQ1_cellEnergy_le_sum_sq'
+source = 'elman2014finite, Remark 3.31, local square stiffness and four nodal coefficients'

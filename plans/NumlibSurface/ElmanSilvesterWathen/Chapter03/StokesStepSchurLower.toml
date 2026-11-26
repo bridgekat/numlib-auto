@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesStepDivergence_transpose_norm_sq_lower'
+source = 'elman2014finite, Remark 3.31, outlet-anchored diagonal chain estimate'
+
+[[node]]
+id = 'stokesStepVelocityStiffness_coeffBound'
+source = 'elman2014finite, Remark 3.31, exact fitted velocity stiffness upper bound'
+
+[[node]]
+id = 'stokesStepSchur_quadratic_lower'
+source = 'elman2014finite, Remark 3.31, physical pressure mass lower Rayleigh bound'
+
+[[node]]
+id = 'stokesStepSchur_eigenvalues_lower'
+source = 'elman2014finite, Remark 3.31, lower bound for the full pressure pencil'
+
+[[node]]
+id = 'remark_3_31_step_leastEigenvalue_quadratic'
+source = 'elman2014finite, Remark 3.31, matching quadratic mesh scaling of the least eigenvalue'
+
+[[node]]
+id = 'remark_3_31_step_no_fixed_index_gap'
+source = 'elman2014finite, Remark 3.31, arbitrarily many fixed bottom eigenvalues below any positive threshold'

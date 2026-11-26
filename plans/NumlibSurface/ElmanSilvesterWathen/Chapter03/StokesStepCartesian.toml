@@ -135,3 +135,7 @@ source = 'elman2014finite, Remark 3.31, exact local flux work of a full velocity
 [[node]]
 id = 'stokesStepRectangle_mem_closure_iff'
 source = 'elman2014finite, Remark 3.31, closed physical cell coordinate intervals'
+
+[[node]]
+id = 'stokesStepVelocityNodalData_vertex_sq'
+source = 'elman2014finite, Remark 3.31, exact free-node values of the fitted assembly'
