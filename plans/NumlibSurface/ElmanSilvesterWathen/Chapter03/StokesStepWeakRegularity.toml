@@ -1,0 +1,28 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesStep_memSobolevLoc_one_of_distributionalLaplacian_zero'
+
+[[node]]
+id = 'stokesStep_exists_smooth_of_distributionalLaplacian_zero'
+
+[[node]]
+id = 'example_3_1_2_exists_weakSolution_with_localPressureVorticityH1'
+source = 'elman2014finite, Remark 3.10 and Example 3.1.2'
+
+[[node]]
+id = 'example_3_1_2_exists_weakSolution_with_smoothPressureVorticity'
+source = 'elman2014finite, Remark 3.10 and Example 3.1.2'
+
+[[node]]
+id = 'stokesStep_exists_smooth_velocityComponent_of_pressure'
+
+[[node]]
+id = 'stokesStep_smoothMomentum_of_distributional'
+
+[[node]]
+id = 'stokesStep_smoothDivergence_of_weak'
+
+[[node]]
+id = 'example_3_1_2_exists_weakSolution_with_classicalInterior'
+source = 'elman2014finite, Remark 3.10 and Example 3.1.2'

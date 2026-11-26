@@ -1,0 +1,22 @@
+namespace = "Elliptic"
+
+[[node]]
+id = 'denseRange_shiftedLaplacian_testFunction'
+
+[[node]]
+id = 'exists_sobolevOne_of_shiftedLaplacian_testFunction'
+
+[[node]]
+id = 'exists_sobolevOne_cutoff_of_harmonic_testFunction'
+
+[[node]]
+id = 'memSobolevMultiIndexLoc_one_of_harmonic_testFunction'
+
+[[node]]
+id = 'testFunction_negLaplacian_eq_neg_laplacian'
+
+[[node]]
+id = 'weakGradient_integral_eq_negLaplacian_testFunction'
+
+[[node]]
+id = 'exists_contDiffOn_of_harmonic_testFunction'

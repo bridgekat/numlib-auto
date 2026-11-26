@@ -436,6 +436,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepWeakSolution
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepDualCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepExteriorReciprocity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepWeakInterior
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepWeakRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepTentSpectrum
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepSchurLower
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesPressureRefinementModes
@@ -1228,6 +1229,7 @@ GMRES bound for exact invertible block preconditioning.
 | Remark 3.10, weak dual correction | `Chapter03.StokesStepDualCorrection` | Finite-energy mixed correction and annular volume observation of the prescribed weak solution |
 | Remark 3.10, exterior reciprocal work | `Chapter03.StokesStepExteriorReciprocity` | Physical annular traction balance and its match to the weak inlet load |
 | Example 3.1.2, interior distributions | `Chapter03.StokesStepWeakInterior` | Distributional Stokes equations with harmonic pressure and vorticity |
+| Example 3.1.2, interior regularity | `Chapter03.StokesStepWeakRegularity` | Smooth representatives and pointwise Stokes equations in the open fluid |
 | Remark 3.10 | `Chapter03.StokesCornerApproximationLower` | Conditional velocity energy lower bound from a nonzero homogeneous mode on the fitted step corner cell |
 | Lemma 3.7 | `Chapter03.FittedQuadrilateralCompactMacroelement`, `Chapter03.QuadrilateralMacroelementSimilarity`, `Chapter03.TrapezoidPairMacroelement`, `Chapter03.QuadrilateralMacroelementNeighborhood`, `Chapter03.QuadrilateralVertexUniformInfSup`, `Chapter03.FourCellQuadrilateralMacroelement`, `Chapter03.RectangularQ2Q1LocalInfSup` | Compact fitted quadrilateral families, physical similarity transport, and whole-side trapezoid and rectangular pairs |
 | §3.4 Triangular Taylor–Hood approximation | `Chapter03.TriangularTaylorHoodRate`, `Chapter03.TriangularMixedTaylorHoodRate` | Second-order velocity and pressure error for enclosed flow and fitted natural outlets |

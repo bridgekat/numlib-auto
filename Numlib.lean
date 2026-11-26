@@ -324,6 +324,7 @@ import Numlib.Analysis.PDE.Bochner.SpaceTime
 import Numlib.Analysis.PDE.DirichletLaplacian
 import Numlib.Analysis.PDE.Elliptic.Dirichlet
 import Numlib.Analysis.PDE.Elliptic.DirichletRitz
+import Numlib.Analysis.PDE.Elliptic.HarmonicDistribution
 import Numlib.Analysis.PDE.Elliptic.MaximumPrinciple
 import Numlib.Analysis.PDE.Elliptic.Obstacle
 import Numlib.Analysis.PDE.Elliptic.Regularity

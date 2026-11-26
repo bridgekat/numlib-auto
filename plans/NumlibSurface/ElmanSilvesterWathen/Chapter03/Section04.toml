@@ -195,7 +195,9 @@ primal solution. Under the stated classical closed-sector regularity and
 no-slip wall hypotheses, the physical arc traction flux equals the weak
 inlet conormal. For the prescribed weak solution the interior equations
 give distributionally harmonic pressure and vorticity and biharmonic
-velocity. Establish the regularity up to the radial walls and the
+velocity. The prescribed weak pair has smooth representatives on the
+open fluid satisfying the classical Stokes equations there. Establish
+the regularity up to the radial walls and the
 prescribed expansion, and verify a nonzero leading coefficient.
 '''
 source = 'elman2014finite, Remark 3.10'
@@ -208,7 +210,8 @@ deps = ["theorem_3_6", "example_3_1_2", "remark_3_10_step_approximation_lower",
         "example_3_1_2_existsUnique_weakSolution",
         "example_3_1_2_dualWeakInletLoad", "stokesStepDual_exists_localInletObserver",
         "stokesStepReciprocalTractionFlux_eq_weakInletConormal",
-        "example_3_1_2_exists_weakSolution_with_interiorEquations"]
+        "example_3_1_2_exists_weakSolution_with_interiorEquations",
+        "example_3_1_2_exists_weakSolution_with_classicalInterior"]
 
 [[node]]
 id = 'StokesElementPartition'
