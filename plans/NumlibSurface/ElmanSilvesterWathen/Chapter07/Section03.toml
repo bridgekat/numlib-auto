@@ -75,12 +75,13 @@ For the positive reaction shift δ and 0<γ<1/2 in the one-dimensional operators
 deps = ["semicoarseningConvectionDiffusion_modes", "semicoarseningConvectionDiffusion_transfer_modes"]
 
 [[node]]
-id = "convectionDiffusionOutflowHessianRegularity"
+id = "convectionDiffusionOutflowHessianRegularity_variableWind"
 kind = "theorem"
 source = 'elman2014finite, §7.3.4, continuous regularity and outflow'
 desc = """
-Establish the continuous primal and adjoint Hessian estimates under representative fitted
-outflow conditions, accounting for the adjoint boundary term and the junctions between
-essential and natural sides. Quantify the dependence on diffusivity.
+Extend the half-square constant horizontal-wind result to nonconstant divergence-free winds on
+coordinate rectangles with whole-side Dirichlet inflow and wall conditions. Control the adjoint
+Robin outlet and quantify the dependence on diffusivity. Other corner angles and interior
+Dirichlet–Neumann junctions require their own regularity analysis.
 """
-deps = ["GalerkinHessianRegularity"]
+deps = ["convectionDiffusionOutflowHessianRegularity"]

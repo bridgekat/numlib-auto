@@ -480,6 +480,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.GalerkinVolumeApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.GalerkinDirichletRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.FittedQ1InverseApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.FittedQ1StreamlineHierarchy
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.RectangularOutflow
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowSquareReflection
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowMixedPoissonRegularity
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowConvectionRegularity
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowAdjointWeight
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowHessianRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StepOutletPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.BlasiusSlitTrace
@@ -908,6 +914,7 @@ GMRES bound for exact invertible block preconditioning.
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
 | §7.3 Multigrid | `Chapter07.Section03`, `Chapter07.FittedQ1InverseApproximation`, `Chapter07.FittedQ1StreamlineHierarchy` | Physical streamline V-cycle, two-grid contraction criterion, and fitted rectangular Galerkin inverse approximation under continuous primal and adjoint Hessian regularity |
 | §7.3.4 Galerkin regularity | `Chapter07.GalerkinDirichletRegularity` | Continuous primal and adjoint Hessian bounds for smooth divergence-free wind on the fully Dirichlet unit square |
+| §7.3.4, natural outlet | `Chapter07.OutflowHessianRegularity` | Continuous primal and adjoint Hessian bounds on the half-square with constant horizontal wind, essential inlet and walls, and a natural right outlet |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
 | §8.2 Weak formulation | `Chapter08.Section02`, `Chapter08.StrongToWeak`, `Chapter08.ContinuousSmallData`, `Chapter08.PerturbationEnergy`, `Chapter08.OptimalConstants`, `Chapter08.StabilityEigenmodes` | Weak equations, optimal constants, and stability |
 | §8.2 Enclosed flow | `Chapter08.EnclosedNavierStokesLipschitz` | Weak existence and uniqueness |

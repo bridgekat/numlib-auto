@@ -67,3 +67,11 @@ source = 'elman2014finite, §5.3, square Dirichlet regularity for the definite H
 [[node]]
 id = 'poissonUnitSquare_dirichletH2'
 source = 'elman2014finite, Definition 1.9 and Theorem 2.9, homogeneous Dirichlet square regularity'
+
+[[node]]
+id = "poissonSquareMode_contDiff"
+source = 'elman2014finite, §7.3.4, classical smoothness of the square tensor sine and cosine modes'
+
+[[node]]
+id = "poissonSquareSineH2_neg_laplacian"
+source = 'elman2014finite, §7.3.4, physical Laplace eigenmode identity'

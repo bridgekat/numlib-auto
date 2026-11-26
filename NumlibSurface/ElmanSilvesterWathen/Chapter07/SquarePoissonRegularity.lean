@@ -192,7 +192,8 @@ private theorem poissonSquareAxisMode_hasDerivAt (a : Bool) (j : ℕ) (x : ℝ) 
 
 set_option maxHeartbeats 1000000 in
 -- Elaborate the smooth coordinate functions and the trigonometric compositions.
-private theorem poissonSquareMode_contDiff {q : ℕ∞} (a b : Bool) (j : ℕ × ℕ) :
+/-- Every square tensor mode is smooth in physical coordinates. -/
+theorem poissonSquareMode_contDiff {q : ℕ∞} (a b : Bool) (j : ℕ × ℕ) :
     ContDiff ℝ q (poissonSquareMode a b j) := by
   have h (a : Bool) (k : ℕ) : ContDiff ℝ q (poissonSquareAxisMode a k) := by
     have hk : ContDiff ℝ q (fun t : ℝ => poissonSquareFrequency k * t) :=
@@ -463,7 +464,9 @@ private theorem poissonSquareModeEigenvalue_eq_weighted (j : ℕ × ℕ) :
     div_one, PiLp.zero_apply, zero_div, zero_pow (by decide : (2 : ℕ) ≠ 0), add_zero, one_mul]
   ring
 
-private theorem poissonSquareSineH2_neg_laplacian (j : ℕ × ℕ) :
+/-- The physical negative Laplacian of a normalized sine mode is its eigenvalue
+ times the volume mode. -/
+theorem poissonSquareSineH2_neg_laplacian (j : ℕ × ℕ) :
     -sobolevLaplacianL G (poissonSquareSineH2 j) =
       poissonSquareModeEigenvalue j • poissonSquareSineBasis j := by
   rw [poissonSquareSineBasis_apply, poissonSquareSineH2, map_smul, ← smul_neg]
