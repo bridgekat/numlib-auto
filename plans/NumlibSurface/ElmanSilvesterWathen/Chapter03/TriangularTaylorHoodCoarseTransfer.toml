@@ -51,3 +51,11 @@ source = "elman2014finite, §3.4.1"
 [[node]]
 id = "stokesTriangleP2P1_uniformInfSup_twoGroups"
 source = "elman2014finite, §§3.3.3, 3.4.1, Equation (3.126)"
+
+[[node]]
+id = 'StokesTriangleInteriorEdge.normalizedTest_integral_eq_zero'
+source = 'elman2014finite, §3.3.3, tangential midpoint test applied to cell constants'
+
+[[node]]
+id = 'StokesTriangleInteriorEdge.normalizedTest_cellConstant_pairing_zero'
+source = 'elman2014finite, §3.3.3, hybrid pressure tangential moment'

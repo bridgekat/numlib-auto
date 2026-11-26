@@ -132,13 +132,17 @@ bounded connected Lipschitz domains. The conforming P₂–P₁ pair is uniforml
 stable under the quantitative macroelement cover conditions, and P₂–P₀ is
 uniformly stable in the mean-zero gauge. Derive Taylor–Hood stability on
 admissible meshes beyond the cover estimates, including boundary fans.
-Establish global conformity and stability for the bubble-enriched pair, the hybrid continuous-linear plus
-cell-constant pressure pair, and fitted interior-edge jump stabilization for
-P₁–P₀.
+The hybrid continuous-linear plus cell-constant pressure pair is uniformly
+stable under the same local cover estimates, with the two independent
+constant modes in the separate ungauged pressure fields. Analyze mesh
+admissibility for this hybrid pair beyond the cover assumptions.
+Establish global conformity and stability for the bubble-enriched pair
+and fitted interior-edge jump stabilization for P₁–P₀.
 '''
 source = 'elman2014finite, §3.3.3, (3.97)–(3.99)'
 deps = ['macroelementStability', 'finrank_stokesTriangleP2Star',
-        'stokesTriangleP2P1_uniformInfSup_lipschitz', 'stokesTriangleP2P0_uniformInfSup_lipschitz']
+        'stokesTriangleP2P1_uniformInfSup_lipschitz', 'stokesTriangleP2P0_uniformInfSup_lipschitz',
+        'stokesTriangleP2Hybrid_uniformInfSup_lipschitz']
 
 [[node]]
 id = 'spatialStokesPairs'

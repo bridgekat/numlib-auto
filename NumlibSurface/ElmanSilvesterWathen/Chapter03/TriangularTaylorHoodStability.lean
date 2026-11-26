@@ -185,10 +185,13 @@ private theorem fluctuation_norm_sq_le_moments (hfront : T.FrontierSubsetEdges)
     _ = _ := by ring
 
 
-/-- The normalized physical midpoint tests control the (L^2) fluctuation
-orthogonal to the macroelement constants. -/
-theorem fluctuation_le_dual (hfront : T.FrontierSubsetEdges)
-    (w : T.polySpace 2 1) {ρ σ α : ℝ} (hρ : 0 ≤ ρ) (hσ : 0 ≤ σ) (hα : 0 < α)
+/-- The midpoint fluctuation bound applies to the dual norm of another
+pressure with the same physical tangential midpoint moments. -/
+theorem fluctuation_le_dual_of_agree (hfront : T.FrontierSubsetEdges)
+    (w : T.polySpace 2 1) (q : P[Ω])
+    (hagree : ∀ e, let u := ((G.side e).normalizedTest hfront).val
+      stokesPressureForm Ω (weakDeriv (w : H[Ω]) 0) u = stokesPressureForm Ω q u)
+    {ρ σ α : ℝ} (hρ : 0 ≤ ρ) (hσ : 0 ≤ σ) (hα : 0 < α)
     (hshape : ∀ e, let s := G.side e
       ‖s.tangent‖ * ‖(T.linearPart s.left).symm.toContinuousLinearMap‖ ≤ ρ ∧
         ‖s.tangent‖ * ‖(T.linearPart s.right).symm.toContinuousLinearMap‖ ≤ ρ)
@@ -202,7 +205,7 @@ theorem fluctuation_le_dual (hfront : T.FrontierSubsetEdges)
     let A := stokesTriangleMacroPressure T G.owner
     ‖p - A.starProjection p‖ ≤
       Real.sqrt ((54 * σ * K) * (N * (512 * ρ ^ 2) / α)) *
-        ‖(stokesPressureForm Ω p).comp X.subtypeL‖ := by
+        ‖(stokesPressureForm Ω q).comp X.subtypeL‖ := by
   let p := weakDeriv (w : H[Ω]) 0
   let X := stokesTriangleP2Velocity T hfront
   let A := stokesTriangleMacroPressure T G.owner
@@ -221,13 +224,38 @@ theorem fluctuation_le_dual (hfront : T.FrontierSubsetEdges)
     dsimp only [B]
     positivity) hcoer
       (stokesTriangle_patchEnergy_sum_le T G.incidentRows N hN (fun e => (u e).val)
-        hlocal _ hb) p
-  have h := (G.fluctuation_norm_sq_le_moments hfront w hσ harea K hK).trans
+        hlocal _ hb) q
+  have hdiff := G.fluctuation_norm_sq_le_moments hfront w hσ harea K hK
+  dsimp only at hdiff
+  simp_rw [hagree] at hdiff
+  have h := hdiff.trans
     (mul_le_mul_of_nonneg_left hm (show 0 ≤ (54 * σ * K) by positivity))
   change ‖p - A.starProjection p‖ ≤ Real.sqrt ((54 * σ * K) * (B / α)) * _
   apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
   rw [mul_pow, Real.sq_sqrt (by dsimp only [B]; positivity)]
   simpa only [mul_assoc] using h
+
+
+/-- The normalized physical midpoint tests control the (L^2) fluctuation
+orthogonal to the macroelement constants. -/
+theorem fluctuation_le_dual (hfront : T.FrontierSubsetEdges)
+    (w : T.polySpace 2 1) {ρ σ α : ℝ} (hρ : 0 ≤ ρ) (hσ : 0 ≤ σ) (hα : 0 < α)
+    (hshape : ∀ e, let s := G.side e
+      ‖s.tangent‖ * ‖(T.linearPart s.left).symm.toContinuousLinearMap‖ ≤ ρ ∧
+        ‖s.tangent‖ * ‖(T.linearPart s.right).symm.toContinuousLinearMap‖ ≤ ρ)
+    (harea : ∀ i j, stokesTriangleTwiceArea T i ≤ σ * (G.side (G.row (i, j))).weight)
+    (N K : ℕ) (hN : ∀ i, (G.incidentRows i).card ≤ N)
+    (hK : ∀ e, (G.assignedVertices e).card ≤ K)
+    (hcoer : ∀ v : stokesTriangleP2Velocity T hfront,
+      α * ‖v‖ ^ 2 ≤ stokesVelocityForm Ω v.val v.val) :
+    let p := weakDeriv (w : H[Ω]) 0
+    let X := stokesTriangleP2Velocity T hfront
+    let A := stokesTriangleMacroPressure T G.owner
+    ‖p - A.starProjection p‖ ≤
+      Real.sqrt ((54 * σ * K) * (N * (512 * ρ ^ 2) / α)) *
+        ‖(stokesPressureForm Ω p).comp X.subtypeL‖ :=
+  G.fluctuation_le_dual_of_agree hfront w (weakDeriv (w : H[Ω]) 0)
+    (fun _ => rfl) hρ hσ hα hshape harea N K hN hK hcoer
 
 end StokesTriangleMacroelementCover
 

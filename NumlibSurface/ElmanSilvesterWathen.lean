@@ -187,6 +187,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodTransver
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularCellFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularFortinCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularFortinTransfer
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularHybridPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.SimplexVelocityBubbles
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementPressure
@@ -623,7 +624,8 @@ on fitted macroelements with interior edges joining a common vertex. A physical 
 transfer preserves every cell divergence moment and yields the uniform coarse test on
 minimum-angle triangulations of bounded connected Lipschitz domains. This proves
 enclosed Taylor–Hood stability under the cover estimates and quadratic-velocity
-cell-constant pressure stability on the angle-regular triangulations.
+cell-constant pressure stability on the angle-regular triangulations. The hybrid
+affine and cell-constant pressure pair is stable under the local cover bounds.
 The mixed forms
 also give element assembly and affine triangle quadrature for the divergence and pressure mass.
 Discrete coercivity and inf–sup yield B-stability, solvability, and quasi-optimal approximation.

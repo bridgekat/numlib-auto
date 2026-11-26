@@ -23,3 +23,7 @@ source = "elman2014finite, §§3.3.3, 3.4.1"
 [[node]]
 id = "stokesTriangleP2P1_uniformInfSup_onePatch"
 source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = 'StokesTriangleMacroelementCover.fluctuation_le_dual_of_agree'
+source = 'elman2014finite, §3.3.3 and §3.4.1, affine fluctuation from tangential moments'

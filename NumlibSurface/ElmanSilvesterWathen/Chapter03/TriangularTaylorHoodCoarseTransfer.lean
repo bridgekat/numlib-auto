@@ -48,12 +48,13 @@ theorem transverseFlux_pos : 0 < e.transverseFlux := by
   exact mul_pos (inv_pos.mpr (Real.sqrt_pos.2 e.weight_pos))
     (div_pos (mul_pos two_pos (stokesTriangleTwiceArea_pos T _)) (by norm_num))
 
-private theorem transverseTest_integral (hfront : T.FrontierSubsetEdges) (i : T.elems) :
-    (∫ x in T.K i, stokesDivergence Ω (e.transverseTest hfront).val x) =
+private theorem normalizedMidpointVelocity_integral (hfront : T.FrontierSubsetEdges) (direction : V)
+    (i : T.elems) :
+    (∫ x in T.K i, stokesDivergence Ω (e.normalizedMidpointVelocity hfront direction).val x) =
       (Real.sqrt e.weight)⁻¹ *
         (∫ x in T.K i, stokesDivergence Ω
-          (e.midpointVelocity hfront e.transverseDirection).val x) := by
-  let v := (e.midpointVelocity hfront e.transverseDirection).val
+          (e.midpointVelocity hfront direction).val x) := by
+  let v := (e.midpointVelocity hfront direction).val
   let r := (Real.sqrt e.weight)⁻¹
   change (∫ x in T.K i, stokesDivergence Ω (r • v) x) = _
   rw [map_smul, ← integral_const_mul]
@@ -65,7 +66,8 @@ private theorem transverseTest_integral (hfront : T.FrontierSubsetEdges) (i : T.
 theorem transverseTest_integral_left (hfront : T.FrontierSubsetEdges) :
     (∫ x in T.K e.left, stokesDivergence Ω (e.transverseTest hfront).val x) =
       e.transverseFlux := by
-  rw [e.transverseTest_integral, integral_congr_ae (e.midpointVelocity_divergence_ae_left hfront _)]
+  rw [transverseTest, e.normalizedMidpointVelocity_integral,
+    integral_congr_ae (e.midpointVelocity_divergence_ae_left hfront _)]
   unfold transverseDirection transverseFlux
   rw [stokesTriangleMidpoint_integral_fderiv_transverse T e.left e.left_ne
     (exists_opposite e.leftStart e.leftEnd).choose_spec.1
@@ -75,7 +77,7 @@ theorem transverseTest_integral_left (hfront : T.FrontierSubsetEdges) :
 theorem transverseTest_integral_zero (hfront : T.FrontierSubsetEdges) (i : T.elems)
     (hi : i ≠ e.left) (hj : i ≠ e.right) :
     (∫ x in T.K i, stokesDivergence Ω (e.transverseTest hfront).val x) = 0 := by
-  rw [e.transverseTest_integral, integral_congr_ae
+  rw [transverseTest, e.normalizedMidpointVelocity_integral, integral_congr_ae
     (e.midpointVelocity_divergence_ae_zero hfront _ i hi hj)]
   simp
 
@@ -88,6 +90,20 @@ private theorem sum_incidentCells (f : T.elems → ℝ)
       Finset.sum_singleton]
   · intro i _ hi
     exact hf i (fun h => hi (by simp [h])) (fun h => hi (by simp [h]))
+
+private theorem normalizedTest_integral_left_zero (hfront : T.FrontierSubsetEdges) :
+    (∫ x in T.K e.left, stokesDivergence Ω (e.normalizedTest hfront).val x) = 0 := by
+  have h := stokesTriangleMidpoint_tangential_cell T e.left e.left_ne (fun _ => 1)
+  simp only [one_mul, stokesTriangleLocalBarycentric_sum, sub_self, mul_zero] at h
+  rw [normalizedTest, e.normalizedMidpointVelocity_integral,
+    integral_congr_ae (e.midpointVelocity_divergence_ae_left hfront _), tangent, h, mul_zero]
+
+private theorem normalizedTest_integral_off_edge (hfront : T.FrontierSubsetEdges) (i : T.elems)
+    (hl : i ≠ e.left) (hr : i ≠ e.right) :
+    (∫ x in T.K i, stokesDivergence Ω (e.normalizedTest hfront).val x) = 0 := by
+  rw [normalizedTest, e.normalizedMidpointVelocity_integral,
+    integral_congr_ae (e.midpointVelocity_divergence_ae_zero hfront _ i hl hr)]
+  simp
 
 variable [IsFiniteMeasure (volume.restrict (Ω : Set V))]
 
@@ -107,6 +123,35 @@ theorem transverseTest_integral_right (hfront : T.FrontierSubsetEdges) :
   rw [e.sum_incidentCells _ (e.transverseTest_integral_zero hfront),
     e.transverseTest_integral_left] at hzero
   linarith only [hzero]
+
+/-- The normalized tangential test has zero weak divergence moment on
+each triangle. It therefore tests the continuous part of an enriched pressure
+without coupling to its cell-constant part. -/
+theorem normalizedTest_integral_eq_zero (hfront : T.FrontierSubsetEdges) (i : T.elems) :
+    (∫ x in T.K i, stokesDivergence Ω (e.normalizedTest hfront).val x) = 0 := by
+  by_cases hl : i = e.left
+  · exact hl ▸ e.normalizedTest_integral_left_zero hfront
+  by_cases hr : i = e.right
+  · subst i
+    let v := (e.normalizedTest hfront).val
+    have hm := stokesDivergence_mem_meanZero_of_zeroBoundary (Ω := Ω)
+      ⟨v, stokesTriangleP2Velocity_le_zeroBoundary T hfront (e.normalizedTest hfront).property⟩
+    have hzero : stokesPressureForm Ω (stokesConstantPressure Ω) v = 0 :=
+      (mem_stokesMeanZeroPressure_iff_inner Ω (stokesDivergence Ω v)).mp hm
+    rw [← stokesTriangleMacroExpansion_one T (fun _ => ()),
+      stokesPressureForm_triangleMacroExpansion] at hzero
+    simp only [one_mul] at hzero
+    rwa [e.sum_incidentCells _ (e.normalizedTest_integral_off_edge hfront),
+      e.normalizedTest_integral_left_zero hfront, zero_add] at hzero
+  · exact e.normalizedTest_integral_off_edge hfront i hl hr
+
+/-- Every cell-constant pressure annihilates a normalized tangential midpoint test. -/
+theorem normalizedTest_cellConstant_pairing_zero (hfront : T.FrontierSubsetEdges)
+    (q : stokesTriangleMacroPressure T id) :
+    stokesPressureForm Ω q.val (e.normalizedTest hfront).val = 0 := by
+  obtain ⟨c, hc⟩ := q.property
+  rw [← hc, stokesPressureForm_triangleMacroExpansion]
+  simp [e.normalizedTest_integral_eq_zero hfront]
 
 /-- For any grouping, the transverse test couples the signed coarse pressure
 jump across its edge to the positive flux through that edge. -/
