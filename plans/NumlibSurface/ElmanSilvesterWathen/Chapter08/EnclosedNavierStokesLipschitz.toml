@@ -10,3 +10,19 @@ source = "elman2014finite, Eqs. (8.10)–(8.13), enclosed planar Lipschitz case"
 [[node]]
 id = 'existsUnique_weakNavierStokes_enclosed_lipschitzPlanar_of_smallData'
 source = 'elman2014finite, (8.17), normalized uniqueness on bounded connected planar Lipschitz domains'
+
+[[node]]
+id = "exists_weakNavierStokes_enclosed_lipschitzThree_forLoad"
+source = "elman2014finite, §8.2, arbitrary forcing in a bounded connected spatial Lipschitz enclosure"
+
+[[node]]
+id = "exists_weakNavierStokes_enclosed_lipschitzThree"
+source = "elman2014finite, Eqs. (8.10)–(8.11), spatial Lipschitz enclosure with L² body force"
+
+[[node]]
+id = "existsUnique_weakNavierStokes_enclosed_lipschitzThree_forLoad_of_smallData"
+source = "elman2014finite, Eq. (8.17), non-strict uniqueness with normalized pressure"
+
+[[node]]
+id = "existsUnique_weakNavierStokes_enclosed_lipschitzThree_of_smallData"
+source = "elman2014finite, Eq. (8.17), spatial Lipschitz enclosure with L² body force"

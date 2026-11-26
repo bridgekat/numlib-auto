@@ -645,9 +645,10 @@ analysis gives the residual and mixed Newton derivative, the Picard–Oseen equi
 and local Newton and strict small-data velocity convergence under their stability hypotheses.
 Under continuous coercivity, cancellation and inf–sup hypotheses, the solenoidal Oseen
 fixed point gives a small-data solution and recovers its mean-zero pressure.
-On bounded connected planar Lipschitz enclosures, every continuous momentum load
-has a weak solution with mean-zero pressure at each positive viscosity. The physical
-$H^1$ extension gives the compact planar inclusion into $L^4$ used in this proof.
+On bounded connected Lipschitz enclosures in dimensions two and three, every
+continuous momentum load has a weak solution with zero boundary velocity and mean-zero
+pressure at each positive viscosity. The physical $H^1$ inclusion into $L^4$ supplies
+compactness. The normalized pair is unique under the non-strict small-data bound (8.17).
 The Galerkin system
 gives Oseen and Newton linearizations and the coefficient Jacobian. The enclosed-flow
 analysis gives the mixed error identity and small-data Galerkin estimates. The physical
@@ -732,6 +733,7 @@ GMRES bound for exact invertible block preconditioning.
 | §7.3 Multigrid | `Chapter07.Section03` | Rediscretized V-cycle and two-grid contraction |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
 | §8.2 Weak formulation | `Chapter08.Section02`, `Chapter08.StrongToWeak`, `Chapter08.ContinuousSmallData`, `Chapter08.PerturbationEnergy`, `Chapter08.OptimalConstants`, `Chapter08.StabilityEigenmodes` | Weak equations, optimal constants, and stability |
+| §8.2 Enclosed flow | `Chapter08.EnclosedNavierStokesLipschitz` | Weak existence and uniqueness |
 | §8.3 Galerkin approximation | `Chapter08.Section03` | Oseen and Newton assembly |
 | §8.4 Error analysis | `Chapter08.Section04`, `Chapter08.GalerkinSimpleFold`, `Chapter08.GalerkinSymmetryPhysicalRows`, `Chapter08.EnclosedSmallDataEstimatorRate` | Mixed error identity, simple folds, symmetry breaking, and corrected small-data reliability |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block algebra, Theorem 9.2 |
@@ -979,8 +981,8 @@ GMRES bound for exact invertible block preconditioning.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
   multidirectional sweep estimates, concrete streamline mesh hierarchies, and geometric
   two-grid smoothing and approximation bounds are pending.
-* **Chapter 8.** The step outlet trace regularity, one-sided plate traces, weak existence
-  on spatial domains, approximation of general nonsingular branches, geometric rates beyond
+* **Chapter 8.** The step outlet trace regularity, one-sided plate traces, the spatial
+  quantitative Newton inverse, approximation of general nonsingular branches, geometric rates beyond
   the fitted enclosures, and reliability on general mixed-boundary and nonrectangular meshes
   remain pending.
 * **Chapter 9.** Mesh boundary conditions for the pressure models, the remaining pressure stabilizers,

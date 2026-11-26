@@ -141,12 +141,14 @@ kind = "theorem"
 source = 'elman2014finite, §§8.2.1 and 8.4'
 desc = '''
 Physical weak existence for arbitrary forcing and normalized uniqueness under the
-non-strict small-data condition hold on bounded connected planar Lipschitz domains.
-The quantitative Newton inverse bound holds under strict small data with the actual
-planar trace and pressure gauge. Extend these results to connected spatial Lipschitz domains.
+non-strict small-data condition hold on bounded connected Lipschitz domains in
+dimensions two and three. The quantitative Newton inverse bound holds under strict
+small data with the physical planar trace and pressure gauge. The spatial Newton
+inverse bound remains open.
 '''
 deps = ["IsEnclosedNavierStokesSolution", "enclosedNavierStokes_smallData_unique",
         "existsUnique_weakNavierStokes_enclosed_lipschitzPlanar_of_smallData",
+        "existsUnique_weakNavierStokes_enclosed_lipschitzThree_of_smallData",
         "enclosedNavierStokesWeakJacobian_inverse_le_lipschitzPlanar"]
 
 [[node]]
