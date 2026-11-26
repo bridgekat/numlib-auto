@@ -1,0 +1,33 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesMacroelementRestrictPressure'
+source = 'elman2014finite, (3.121), physical pressure restriction'
+
+[[node]]
+id = 'stokesMacroelement_pressureForm_zeroExtension'
+source = 'elman2014finite, (3.123)–(3.124), zero extension of the physical pressure pairing'
+
+[[node]]
+id = 'stokesMacroelement_zeroExtension_sum_gradientNorm_sq'
+source = 'elman2014finite, (3.125), orthogonality of the assembled gradients'
+
+[[node]]
+id = 'stokesMacroelement_assemble_fluctuation'
+source = 'elman2014finite, (3.123)–(3.125), physical disjoint patch tests'
+
+[[node]]
+id = 'stokesMacroelement_coarse_pairing_eq_of_integratedDivergence'
+source = 'elman2014finite, (3.126), preservation of actual coarse pressure pairings'
+
+[[node]]
+id = 'stokesMacroelement_coarse_complete'
+source = 'elman2014finite, §3.4.1, orthogonal projection onto the coarse constants'
+
+[[node]]
+id = 'stokesFourCellMacroelement_uniform_fluctuation'
+source = 'elman2014finite, (3.121)–(3.125), physical assembly of the four-cell criterion'
+
+[[node]]
+id = 'stokesMacroelement_uniform_infSup_of_conservativeTransfer'
+source = 'elman2014finite, (3.127)–(3.129), global physical pressure stability under conservative transfer'
