@@ -52,8 +52,9 @@ theorem poiseuilleOutletQ2Q1_uniform_infSup {ρ : ℝ} (hρ : 1 ≤ ρ) :
       (_ha : ∀ i, (M.cells i).aspect ≤ ρ) (p : stokesRectangleQ1PressureSpace M),
       β * ‖p‖ ≤ ‖(stokesPressureForm S (p : StokesPressure S)).comp
         (stokesRectangleQ2MixedTestSpace M T Γ).subtypeL‖ := by
-  obtain ⟨L, hL, hlift⟩ := exists_uniform_stokesDivergenceLift_starShapedBall
-    squareStokesBoundaryData.isBounded zero_lt_one poiseuilleSquare_contains_ball
+  obtain ⟨L, hL, hlift⟩ := @exists_uniform_stokesDivergenceLift_starShapedBall 0 S
+    squareStokesBoundaryData.isFiniteMeasure_volume_restrict squareStokesBoundaryData.isBounded
+    0 1 zero_lt_one poiseuilleSquare_contains_ball
     (fun _ hy => poiseuilleSquare_convex.starConvex (poiseuilleSquare_contains_ball hy))
   have hdiv (q : stokesMeanZeroPressure S) : ∃ v : stokesZeroBoundaryVelocity S,
       ‖v‖ ≤ L * ‖q‖ ∧ ‖q‖ ^ 2 ≤ stokesPressureForm S (q : StokesPressure S) v := by
