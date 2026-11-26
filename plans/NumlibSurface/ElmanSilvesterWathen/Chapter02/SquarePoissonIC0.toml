@@ -1,0 +1,37 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = 'poissonSquareIC0Matrix'
+source = 'elman2014finite, §2.2.1, naturally ordered five-point Dirichlet square'
+
+[[node]]
+id = 'poissonSquareIC0Predecessor'
+source = 'elman2014finite, §2.2.1, lower neighbours in the natural grid ordering'
+
+[[node]]
+id = 'poissonSquareIC0Matrix_isStieltjes'
+source = 'elman2014finite, §2.2.1, positive model stencil and nonpositive edges'
+
+[[node]]
+id = 'poissonSquareIC0_factor_entries'
+source = 'elman2014finite, Algorithm 2.3, positive pivots and retained entries on the square'
+
+[[node]]
+id = 'poissonSquareIC0_preconditioner_rayleigh'
+source = 'elman2014finite, §2.2.1, mesh-independent comparison of the IC(0) Gram matrix with the identity'
+
+[[node]]
+id = 'poissonSquareIC0_conditionScaling'
+source = 'elman2014finite, §2.2.1 p. 84 and Computational Exercise 2.4, standard IC(0); Gustafsson 1978, DOI 10.1007/BF01931691'
+
+[[node]]
+id = 'poissonSquareIC0_exists'
+source = 'elman2014finite, Algorithm 2.3, exact factor on every square grid'
+
+[[node]]
+id = 'poissonSquareIC0_pivot_recurrence'
+source = 'elman2014finite, Algorithm 2.3, exact pivot recurrence on the square'
+
+[[node]]
+id = 'poissonSquareIC0_positive_scale'
+source = 'elman2014finite, §2.2.1, invariance under positive scalar normalization'

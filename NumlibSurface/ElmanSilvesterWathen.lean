@@ -136,6 +136,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.IncompleteCholeskyRounding
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.ModifiedCholesky
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.PoissonModifiedIC
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquarePoissonIC0
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquarePoissonICComparison
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.PoissonSubdomain
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.StationaryNeumann
@@ -983,7 +985,7 @@ GMRES bound for exact invertible block preconditioning.
 | §2.1 The conjugate gradient method | `Chapter02.Section01`, `Chapter02.ConjugateGradientMinimax`, `Chapter02.CGIterationBudget`, `Chapter02.PoissonTotalError`, `Chapter02.KrylovCorrection` | CG convergence, mesh-scaled stopping, total gradient error, and exact Krylov correction |
 | §2.2 Preconditioning | `Chapter02.Section02`, `Chapter02.ModifiedCholesky`, `Chapter02.PoissonSubdomain` | PCG, splittings, incomplete Cholesky, and subdomain solves |
 | Algorithm 2.3 rounding | `Chapter02.IncompleteCholeskyRounding` | Componentwise retained-entry error for successful modeled IC(0) runs |
-| §2.2.1 Modified incomplete Cholesky | `Chapter02.PoissonModifiedIC` | Linear grid-size condition bound for the row-sum-preserving five-point Poisson factor |
+| §2.2.1 Incomplete Cholesky on the Dirichlet square | `Chapter02.SquarePoissonICComparison` | Exact ordinary and modified IC(0) factors and their spectral condition-number comparison |
 | §2.3 Singular systems | `Chapter02.Section03`, `Chapter02.StationaryNeumann` | Compatible range solve, CG, and PCG |
 | §2.4 Lanczos and MINRES | `Chapter02.Section04`, `Chapter02.MinresLocal` | Short recurrence and spectral bounds |
 | §2.5 Multigrid | `Chapter02.Section05`, `Chapter02.PlanarP1Refinement`, `Chapter02.RectangularGeometricApproximation` | Galerkin correction, physical prolongation, rectangular two-grid approximation, cycles, and smoothing |

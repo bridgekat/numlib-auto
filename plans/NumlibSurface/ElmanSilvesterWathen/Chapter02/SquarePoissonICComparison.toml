@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter02'
+
+[[node]]
+id = 'ic0_mic0_poisson_conditionScaling'
+source = 'elman2014finite, §2.2.1, after Algorithm 2.3 and Computational Exercise 2.4'
