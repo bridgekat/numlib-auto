@@ -1,0 +1,77 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = "poissonRectangleTensorCell"
+source = "elman2014finite, §2.5.3, physical cells of a uniform rectangular tensor grid"
+
+[[node]]
+id = "mem_poissonRectangleTensorCell"
+source = "elman2014finite, §2.5.3, physical cell coordinate endpoints"
+
+[[node]]
+id = "poissonRectangleTensorAssembled"
+source = "elman2014finite, (1.113) and §2.5.3, scatter assembly of physical cell stiffnesses"
+
+[[node]]
+id = "poissonRectangleTensorStencil"
+source = "elman2014finite, (1.113), aspect-weighted tensor stiffness"
+
+[[node]]
+id = "poissonRectangleTensorAssembled_eq"
+source = "elman2014finite, §2.5.3, exact tensor form of the assembled rectangular stiffness"
+
+[[node]]
+id = "poissonRectangleTensorStencil_posDef"
+source = "elman2014finite, §2.5.3, positive definiteness of the free-node rectangular stiffness"
+
+[[node]]
+id = "poissonRectangleTensorMass"
+source = "elman2014finite, §2.5.3, physical rectangular consistent mass"
+
+[[node]]
+id = "poissonRectangleTensorMass_eq"
+source = "elman2014finite, §2.5.3, cell area in the exact consistent mass"
+
+[[node]]
+id = "poissonRectangleTensorMass_lower"
+source = "elman2014finite, §2.5.3, physical area lower coefficient bound"
+
+[[node]]
+id = "poissonRectangleTensorMass_scaled_lower"
+source = "elman2014finite, §2.5.3, aspect-bounded mass scaling for (2.54)"
+
+[[node]]
+id = "poissonRectangleTensorProlong_physical"
+source = "elman2014finite, §2.5.3, physical bilinear transfer evaluated at the fine free nodes"
+
+[[node]]
+id = "poissonRectangleTensorLevelMatrix"
+source = "elman2014finite, Algorithm 2.7, physical stiffness on the fixed rectangular hierarchy"
+
+[[node]]
+id = "poissonRectangleTensorLevelCell_aspect"
+source = "elman2014finite, Definition 1.18, common aspect bound of the rectangular hierarchy"
+
+[[node]]
+id = "poissonRectangleTensorLevelMatrix_eq"
+source = "elman2014finite, §2.5.3, fixed aspect factors on every level"
+
+[[node]]
+id = "poissonRectangleTensorLevelMatrix_posDef"
+source = "elman2014finite, §2.5.3, positive definite homogeneous level stiffness"
+
+[[node]]
+id = "poissonRectangleTensorLevel_galerkin"
+source = "elman2014finite, Algorithm 2.7, exact Galerkin identity on the rectangular hierarchy"
+
+[[node]]
+id = "poissonRectangleTensorStencil_norm_le"
+source = "elman2014finite, §2.5.3, level-uniform tensor stiffness upper bound"
+
+[[node]]
+id = "poissonRectangleTensorLevel_diag"
+source = "elman2014finite, §2.5.3, physical diagonal used by point Jacobi"
+
+[[node]]
+id = "poissonRectangleTensorLevelJacobi_spectral"
+source = "elman2014finite, Theorems 2.14 and 2.15, level-uniform point-Jacobi interval"

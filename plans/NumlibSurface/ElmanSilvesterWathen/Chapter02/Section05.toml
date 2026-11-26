@@ -276,6 +276,9 @@ The scalar-relaxation V-cycle estimate is proved in PlanarP1Multigrid.
 PlanarP1JacobiCycles proves the physical V-cycle bound with damped point Jacobi.
 CubicMultigrid proves the V-cycle using (2.58) on the uniform cubes whose
 physical stiffness matrices and trilinear transfer are verified in BrickPhysicalStiffness.
+RectangularTensorMultigrid supplies the physical assembly, Galerkin transfer,
+point-Jacobi enclosure and scaled mass bound for fixed rectangular dyadic grids.
+The corresponding uniform approximation property (2.54) is still needed.
 Establish the other physical quasi-uniform low-order Poisson hierarchy
 instances in two and three dimensions, including their transfer, scaled
 approximation and Jacobi spectral bounds.
@@ -478,6 +481,9 @@ The scalar-relaxation W-cycle estimate is proved in PlanarP1Multigrid.
 PlanarP1JacobiCycles proves the physical W-cycle bound with damped point Jacobi.
 CubicMultigrid proves the W-cycle using (2.58) on the uniform cubes whose
 physical stiffness matrices and trilinear transfer are verified in BrickPhysicalStiffness.
+RectangularTensorMultigrid supplies the physical assembly, Galerkin transfer,
+point-Jacobi enclosure and scaled mass bound for fixed rectangular dyadic grids.
+The corresponding uniform approximation property (2.54) is still needed.
 Extend the result to the other nested low-order conforming Poisson meshes of
 the book, with shape regularity, quasi-uniformity, and homogeneous H² regularity.
 Verify the common approximation constant, the concrete Galerkin prolongations,
