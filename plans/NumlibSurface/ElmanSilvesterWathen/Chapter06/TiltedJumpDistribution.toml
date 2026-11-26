@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "example613TotalField"
+source = 'elman2014finite, Example 6.1.3, total physical field'
+
+[[node]]
+id = "example613TotalPartial"
+source = 'elman2014finite, Example 6.1.3, weak partial derivative of the total field'
+
+[[node]]
+id = "example613TotalField_hasWeakPartial"
+source = 'elman2014finite, Example 6.1.3, weak derivatives of lift plus correction'
+
+[[node]]
+id = "example613TotalField_memSobolevLoc"
+source = 'elman2014finite, Example 6.1.3, local finite energy'
+
+[[node]]
+id = "example613TotalField_weak_equation"
+source = 'elman2014finite, Example 6.1.3, exact zero-source physical distributional equation'
+
+[[node]]
+id = "example613TotalField_exists_classical"
+source = 'elman2014finite, Example 6.1.3, smooth solution of the full interior equation'

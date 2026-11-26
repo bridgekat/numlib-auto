@@ -1,0 +1,8 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+[[node]]
+id = "memSobolevMultiIndexLoc_of_constantWind_test"
+source = 'elman2014finite, (6.1) and Example 6.1.3'
+
+[[node]]
+id = "exists_contDiffOn_convectionDiffusionOperator_eq_zero_of_constantWind_test"
+source = 'elman2014finite, (6.1) and Example 6.1.3'
