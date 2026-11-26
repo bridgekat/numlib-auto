@@ -31,7 +31,8 @@ private theorem edgeMeasure_real_univ (P Q : V) :
   rw [measureReal_def, edgeMeasure_apply P Q MeasurableSet.univ]
   simp [Real.volume_Icc]
 
-private theorem poissonRectangleSide_midpoint_integral (T : PoissonRectangle) (a : Fin 4) :
+/-- A quadratic midpoint bubble has physical arclength integral two thirds of the side length. -/
+theorem poissonRectangleSide_midpoint_integral (T : PoissonRectangle) (a : Fin 4) :
     (∫ x, poissonRectangleBubble T (some a) x ∂edgeMeasure
       (T.vertex (PoissonRectangle.edgeStart a)) (T.vertex (PoissonRectangle.edgeEnd a))) =
       (2 / 3) * poissonRectangleSideLength T a := by

@@ -1,0 +1,24 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangleExteriorTraction'
+
+[[node]]
+id = 'stokesRectangleEssentialSideTraction'
+
+[[node]]
+id = 'stokesRectangleEssentialSideTraction_spec'
+
+[[node]]
+id = 'stokesRectangleCellResultant_eq_moments'
+
+[[node]]
+id = 'stokesRectangleEssentialSideTraction_anchor_eq_moments'
+
+[[node]]
+id = 'stokesRectangleEquilibratedStress_exists_of_essentialSide'
+source = 'elman2014finite, Remark 3.20'
+
+[[node]]
+id = 'remark_3_20_fitted_essentialSide'
+source = 'elman2014finite, Remark 3.20'

@@ -16,3 +16,7 @@ source = 'elman2014finite, (1.110), side residual oscillation'
 [[node]]
 id = 'poissonRectangleBubbleEstimator_controls_side_with_oscillation'
 source = 'elman2014finite, (1.110), side residual oscillation'
+
+[[node]]
+id = 'poissonRectangleSide_midpoint_integral'
+source = 'elman2014finite, §1.5.2, side midpoint test'

@@ -111,13 +111,6 @@ deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11",
         "exists_stokesParallelogramQ1PZeroCellData"]
 
 [[node]]
-id = 'remark_3_20'
-kind = 'theorem'
-desc = 'Plan the guaranteed upper-bound statement for an equilibrated stress-jump reconstruction combined with the higher order local problems (3.144)–(3.145), under the equilibration conditions referenced in the book. Existing bubble reliability does not supply a guaranteed constant of one.'
-source = 'elman2014finite, Remark 3.20'
-deps = ["theorem_3_18"]
-
-[[node]]
 id = 'remark_3_10'
 kind = 'theorem'
 desc = 'The h² estimate uses H³ velocity and H² pressure. For the reentrant expansion flow, the source reports slower than first-order convergence on uniform grids regardless of polynomial degree. Formalize the latter claim through a nonzero leading corner singular term and a corresponding approximation lower bound. Failure of H² regularity alone cannot give that lower bound.'
