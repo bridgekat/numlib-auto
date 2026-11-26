@@ -73,12 +73,12 @@ id = "convectionDiffusionOutflowHessianRegularity_variableWind"
 kind = "theorem"
 source = 'elman2014finite, §7.3.4, continuous regularity and outflow'
 desc = """
-The half-square conjugation treats smooth variable outlet profiles under
-coercivity. Extend the regularity estimates to lower regularity of the
-outlet profile, quantify diffusivity dependence, and extend the geometry
-to other coordinate rectangles with whole-side conditions and to domains
-with other corner angles or interior Dirichlet–Neumann junctions.
+The physical half-square has explicit bounds for the diffusivity, coercivity
+margin, wind norms, and a smooth outlet profile. Extend the estimates to
+less regular outlet profiles and to other coordinate rectangles with whole-side
+conditions. Analyze other corner angles and interior Dirichlet–Neumann junctions.
 """
 deps = ["convectionDiffusionOutflowHessianRegularity",
         "convectionDiffusionOutflowHessianRegularity_tangentVariableWind",
-        "convectionDiffusionOutflowHessianRegularity_nonnegativeOutlet"]
+        "convectionDiffusionOutflowHessianRegularity_nonnegativeOutlet",
+        "convectionDiffusionOutflowHessianRegularity_quantitativeProfile"]

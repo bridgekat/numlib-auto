@@ -43,3 +43,23 @@ source = 'elman2014finite, §7.3.4, coercive half-square with prescribed smooth 
 [[node]]
 id = "convectionDiffusionOutflowHessianRegularity_nonnegativeOutlet"
 source = 'elman2014finite, §7.3.4, half-square solenoidal winds with nonnegative variable outlet flux'
+
+[[node]]
+id = "outflowRobinPrimalHessianBound"
+source = 'elman2014finite, §7.3.4, explicit half-square primal estimate'
+
+[[node]]
+id = "outflowRobinAdjointHessianBound"
+source = 'elman2014finite, §7.3.4, physical quantitative adjoint multiplier estimate'
+
+[[node]]
+id = "convectionDiffusionOutflowHessianRegularity_quantitativeRobin"
+source = 'elman2014finite, §7.3.4, quantitative regularity from physical coefficient bounds'
+
+[[node]]
+id = "outflowRobinAdjointProfileHessianBound"
+source = 'elman2014finite, §7.3.4, explicit profile-dependent adjoint estimate'
+
+[[node]]
+id = "convectionDiffusionOutflowHessianRegularity_quantitativeProfile"
+source = 'elman2014finite, §7.3.4, explicit smooth-profile half-square estimates'
