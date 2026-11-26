@@ -178,8 +178,10 @@ The tetrahedral P₂* local space has four cubic face bubbles, the quartic inter
 and fifteen coefficients per component. The physical interior extension lies in H¹₀ and
 its exact pressure pairing detects affine slopes. The physical cubic glues across a whole
 interior face and gives the oriented weak flux and exact jump action on cellwise constants.
-Assemble a coarse pressure lift and establish uniform stability for the enriched pair and
-the tetrahedral P₂–P₁ pair.
+The connected whole-facet graph gives the exact pressure kernel, a positive fixed-mesh
+gauged inf–sup constant and an exact finite-mesh coarse lift. An inverse chart shape
+bound yields uniform control of the affine fluctuation. Establish a uniform coarse
+lift energy bound for the enriched pair and full tetrahedral P₂–P₁ stability.
 The normalized internal-face jump penalty on eight congruent bricks vanishes exactly on constants.
 The unstabilized cubical Q₁–P₀ interior-node transpose has pressure nullity 3k−1 for k≥2 cells per
 direction. A one-by-two-by-two unit-brick Taylor–Hood plate has only the constant pressure mode.
@@ -190,6 +192,10 @@ source = 'elman2014finite, §3.3.4, (3.100)'
 deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "stokesTetrahedronAffineCellPressure_interiorBubble_kernel",
         "StokesTetrahedronInteriorFace.pressureForm_outwardNormal",
+        "stokesTetrahedronP2StarPMinusOne_finiteMeshInfSup",
+        "stokesTetrahedronP2Star_finiteMeshCoarseLift",
+        "exists_stokesTetrahedronBubbleFluctuationTest",
+        "stokesTetrahedronP2StarPMinusOne_uniformInfSup_of_coarseLift",
         "stokesBrickMacroelementJump_self_eq_zero_iff", "stokesCubicalPressureOperator_finrank_ker",
         "stokesBrickTaylorHoodPlateAssembled_kernel", "problem_3_9_single_face_append_counterexample"]
 

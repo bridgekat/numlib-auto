@@ -213,6 +213,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularPMinusOneInstabili
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularP2StarStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarInteriorBubble
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarFaceBubble
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarKernel
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularJumpStabilization
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularBisectedEdgeFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedMacroelement
@@ -821,6 +822,7 @@ GMRES bound for exact invertible block preconditioning.
 | §§3.3.3 and 3.4.1 | `Chapter03.TriangularTaylorHoodConnected` | Uniform triangular Taylor–Hood inf–sup from overlapping triples |
 | §3.3.4 | `Chapter03.TetrahedralP2StarInteriorBubble` | Quartic bubble and pressure action |
 | §3.3.4 | `Chapter03.TetrahedralP2StarFaceBubble` | Cubic face gluing, oriented flux, and cellwise constant pressure coupling |
+| §3.3.4 | `Chapter03.TetrahedralP2StarKernel` | Pressure kernel, fixed-mesh inf–sup and lift, uniform affine fluctuation |
 | §3.3 Rectangular assembly | `Chapter03.StokesTensorMappedAssembly` | Exact tensor Gauss assembly of the pressure mass and signed divergence |
 | §3.3.3 and (3.84) | `Chapter03.TriangularRedLiftEnergy` | Uniform inf–sup bound with physical triangular pressure jumps |
 | Definitions 1.15 and 1.31, §3.3.3 | `Chapter03.TriangularRedConstruction` | Conforming midpoint refinement and explicit pressure obstructions as the mesh size tends to zero |
@@ -1120,8 +1122,8 @@ GMRES bound for exact invertible block preconditioning.
   geometric rates on broader mixed-boundary domains, and local estimator efficiency
   beyond the fitted zero-volume-residual cells remain pending. Conforming mixed
   assembly on fitted nonrectangular parallelograms needs a global affine nodal basis.
-  The mesh-wide coarse pressure lifting and uniform stability of the enriched
-  tetrahedral pair remain open.
+  A mesh-independent coarse-lift energy bound and the resulting full uniform
+  inf–sup estimate for the enriched tetrahedral pair remain open.
 * **Chapter 4.** Geometric stability and stabilization constants for further mixed
   families and practical multigrid remain pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,
