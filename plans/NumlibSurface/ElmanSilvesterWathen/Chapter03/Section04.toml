@@ -205,7 +205,9 @@ coefficient in terms of a measured flux and residual. The physical
 annular balance transfers it between radii with the volume term
 and clamped radial-wall conditions. A vanishing normalized Cartesian
 stream trace residual identifies the coefficient with the fixed-arc
-flux. The inlet moment is known for the prescribed velocity of
+flux. On smooth clamped arc traces, that stream flux equals the
+physical reciprocal Stokes traction flux. The inlet moment is known
+for the prescribed velocity of
 Example 3.1.2. Establish the prescribed expansion and verify a nonzero
 leading coefficient.
 '''
@@ -214,7 +216,8 @@ deps = ["theorem_3_6", "example_3_1_2", "remark_3_10_step_approximation_lower",
         "remark_3_10_stokesCornerMode", "remark_3_10_step_manufactured_corner",
         "stokesStepStreamGreenFlux_coefficient_bound", "example_3_1_2_inletDualLoad",
         "stokesStepStreamGreenFlux_annular_coefficient_bound",
-        "stokesStepStreamGreenFlux_identifies_coefficient"]
+        "stokesStepStreamGreenFlux_identifies_coefficient",
+        "stokesStepStreamGreenFlux_eq_physicalStokesTraction"]
 
 [[node]]
 id = 'StokesElementPartition'
