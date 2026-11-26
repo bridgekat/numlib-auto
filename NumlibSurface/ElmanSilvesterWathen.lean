@@ -312,6 +312,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesNodalLift
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.CollidingNodal
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesMappedBases
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesTensorMappedAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.UniformPressureStabilization
@@ -764,6 +765,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.3 Mixed Galerkin approximation | `Chapter03.Section03`, `Chapter03.RectangularPMinusOneCoordinates`, `Chapter03.SimplexVelocityBubbles` | Saddle matrix, local kernels, cell flux, and simplicial velocity enrichments |
 | §3.3.3 | `Chapter03.TriangularP2StarBubbles` | Cubic bubbles and affine pressure pairing |
 | §3.3.3 | `Chapter03.TriangularP2StarStability` | Uniform enriched triangle inf–sup |
+| §3.3 Rectangular assembly | `Chapter03.StokesTensorMappedAssembly` | Exact tensor Gauss assembly of the pressure mass and signed divergence |
 | §3.4 Mixed approximation error | `Chapter03.Section04`, `Chapter03.EnclosedTaylorHoodRate` | Mixed forms, quasi-optimality and the enclosed rectangular Taylor–Hood rate |
 | §3.4.1 Discontinuous pressure cell tests | `Chapter03.RectangularDiscontinuousCellRows`, `Chapter03.RectangularDiscontinuousAssembledRows` | Assembled Q₂ weak divergence rows and the centered cell flux test |
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
@@ -1022,7 +1024,8 @@ GMRES bound for exact invertible block preconditioning.
   algebraic coarse-approximation rates remain open.
 * **Chapter 3.** Corner regularity, general triangular and spatial stability,
   geometric rates on broader mixed-boundary domains, and local estimator efficiency
-  beyond the fitted zero-volume-residual cells remain pending.
+  beyond the fitted zero-volume-residual cells remain pending. Conforming mixed
+  assembly on fitted nonrectangular parallelograms needs a global affine nodal basis.
 * **Chapter 4.** Geometric stability and stabilization constants for further mixed
   families and practical multigrid remain pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,
