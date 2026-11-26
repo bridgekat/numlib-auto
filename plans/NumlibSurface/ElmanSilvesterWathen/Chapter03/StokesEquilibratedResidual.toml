@@ -32,3 +32,6 @@ source = 'elman2014finite, Remark 3.20, strict estimate with stability slack'
 
 [[node]]
 id = 'remark_3_20_enclosed_quotient'
+
+[[node]]
+id = 'stokesEquilibrated_momentum_bound'

@@ -129,6 +129,45 @@ private theorem testStress_sq (v : StokesVelocity Ω) :
   simp only [testStress, ← real_inner_self_eq_norm_sq]
   rw [← dirichlet_eq_sum_of_derivatives M, Elliptic.dirichletForm_self_eq_gradNorm_sq]
 
+
+set_option maxHeartbeats 3500000 in
+-- The broken stress and the restricted Sobolev gradient lie in a dependent Hilbert product.
+/-- Equilibrium bounds the signed weak momentum defect of any comparison fields.
+The test uses the physical velocity gradient and the estimate requires only
+the comparison fields and the given load. -/
+theorem stokesEquilibrated_momentum_bound (X : Submodule ℝ (StokesVelocity Ω))
+    (ℓ : StokesVelocity Ω →L[ℝ] ℝ) (S : StokesBrokenStress M)
+    (hS : stokesEquilibratedStress M X ℓ S)
+    (w : StokesVelocity Ω) (ph : StokesPressure Ω) (v : X) :
+    |ℓ v - stokesVelocityForm Ω w v + stokesPressureForm Ω ph v| ≤
+      stokesEquilibratedIndicator M S w ph * stokesVelocityGradientNorm (v : StokesVelocity Ω) := by
+  let D : StokesBrokenStress M := fun i k j => S i k j - stokesDiscreteBrokenStress M w ph i k j
+  have hm : stokesStressPairing M D v =
+      ℓ v - stokesVelocityForm Ω w v + stokesPressureForm Ω ph v := by
+    simp only [D, stokesStressPairing, inner_sub_left, Finset.sum_sub_distrib]
+    change stokesStressPairing M S v -
+      stokesStressPairing M (stokesDiscreteBrokenStress M w ph) v = _
+    rw [hS v, discreteStress_pairing]
+    ring
+  have hη : ‖stressEnergy M D 0‖ ≤ stokesEquilibratedIndicator M S w ph := by
+    rw [stressEnergy_norm]
+    simp only [norm_zero, zero_pow (by decide : (2 : ℕ) ≠ 0), add_zero]
+    exact Real.sqrt_le_sqrt (le_add_of_nonneg_right (sq_nonneg _))
+  have htest : ‖stressEnergy M (testStress M v) 0‖ =
+      stokesVelocityGradientNorm (v : StokesVelocity Ω) := by
+    rw [stressEnergy_norm, testStress_sq]
+    simp only [norm_zero, zero_pow (by decide : (2 : ℕ) ≠ 0), add_zero]
+    exact Real.sqrt_sq (Real.sqrt_nonneg _)
+  have h := abs_real_inner_le_norm (stressEnergy M D 0) (stressEnergy M (testStress M v) 0)
+  rw [htest] at h
+  rw [← hm]
+  have hb : |stokesStressPairing M D v| ≤ ‖stressEnergy M D 0‖ *
+      stokesVelocityGradientNorm (v : StokesVelocity Ω) := by
+    simpa only [WithLp.prod_inner_apply, stressEnergy, WithLp.toLp_fst, WithLp.toLp_snd,
+      PiLp.inner_apply, PiLp.toLp_apply, inner_zero_right, add_zero, testStress,
+      stokesStressPairing] using h
+  exact hb.trans (mul_le_mul_of_nonneg_right hη (Real.sqrt_nonneg _))
+
 set_option maxHeartbeats 2400000 in
 -- Normalize the velocity and pressure subtype coercions before subtracting the forms.
 private theorem momentum_error (X : Submodule ℝ (StokesVelocity Ω))
