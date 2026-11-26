@@ -1,0 +1,7 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+desc = 'A centered affine polynomial estimate and vertex-patch overlap give global Sobolev gradient stability of physical vertex averaging.'
+
+[[node]]
+id = 'exists_poissonTriangleP1Averaging_gradNorm_le_of_minAngle'
+source = 'elman2014finite, §1.5 averaging estimates and §3.4 coarse divergence transfer'
+desc = 'On shape-regular conforming triangulations the physical homogeneous vertex-averaged P1 operator is bounded in the global gradient norm.'

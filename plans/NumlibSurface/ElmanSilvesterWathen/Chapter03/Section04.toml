@@ -23,7 +23,7 @@ source = 'elman2014finite, Theorem 3.1, (3.105)'
 [[node]]
 id = 'macroelementsAndProjection'
 kind = 'definition'
-desc = 'Define shape-regular reference macroelement equivalence, pressure subspace with zero mean on each macroelement, macroelementwise constants Q_h, and their L² projection Π_h. The rectangular reference equivalence, coarse subspace, projection and assembled jump control of (I−Π_h)p_h are proved. The exact coarse divergence test is proved on the whole-side fitted rectangular mesh. Uniform local pressure tests and physical patching for the continuous bilinear pressure remain.'
+desc = 'Define shape-regular reference macroelement equivalence, pressure subspace with zero mean on each macroelement, macroelementwise constants Q_h, and their L² projection Π_h. The rectangular reference equivalence, coarse subspace, projection and assembled jump control of (I−Π_h)p_h are proved. The exact coarse divergence test is proved on whole-side fitted rectangular meshes and on minimum-angle fitted triangular meshes of bounded connected Lipschitz domains. Uniform local pressure tests and physical patching for the continuous bilinear pressure remain.'
 source = 'elman2014finite, §3.4.1, (3.119)–(3.125)'
 
 [[node]]

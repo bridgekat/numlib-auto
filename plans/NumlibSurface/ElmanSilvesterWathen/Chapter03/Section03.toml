@@ -123,9 +123,22 @@ source = 'elman2014finite, §3.3.2, (3.90)–(3.93)'
 [[node]]
 id = 'triangularStokesPairs'
 kind = 'theorem'
-desc = 'The physical edge midpoint rows in (3.97)–(3.99), the arbitrary adjacent triangle kernel, and both three-cell configurations of Figure 3.17 are proved. The actual conforming triangular P₂–P₁ pair has a mesh-uniform pressure inf–sup bound with bounded edge incidence, a uniform affine shape bound, and a coarse divergence test. The one-patch case uses the mean-zero gauge alone. For two groups the transverse midpoint tests supply the coarse bound under a geometric interface area bound. Construct a uniform multigroup coarse divergence transfer on general shape-regular grids. Establish global conformity and stability for the bubble-enriched pair, P₂–P₀, the hybrid continuous-linear plus cell-constant pressure pair, and fitted interior-edge jump stabilization for P₁–P₀.'
+desc = '''
+The midpoint rows (3.97)–(3.99), the adjacent triangle kernel, and both
+three-cell configurations of Figure 3.17 are proved. Physical averaging and
+transverse midpoint flux correction give a uniform coarse divergence test
+for any macroelement partition on angle-regular fitted triangulations of
+bounded connected Lipschitz domains. The conforming P₂–P₁ pair is uniformly
+stable under the quantitative macroelement cover conditions, and P₂–P₀ is
+uniformly stable in the mean-zero gauge. Derive Taylor–Hood stability on
+admissible meshes beyond the cover estimates, including boundary fans.
+Establish global conformity and stability for the bubble-enriched pair, the hybrid continuous-linear plus
+cell-constant pressure pair, and fitted interior-edge jump stabilization for
+P₁–P₀.
+'''
 source = 'elman2014finite, §3.3.3, (3.97)–(3.99)'
-deps = ["macroelementStability", "finrank_stokesTriangleP2Star", "stokesTriangleP2P1_uniformInfSup", "stokesTriangleP2P1_uniformInfSup_twoGroups"]
+deps = ['macroelementStability', 'finrank_stokesTriangleP2Star',
+        'stokesTriangleP2P1_uniformInfSup_lipschitz', 'stokesTriangleP2P0_uniformInfSup_lipschitz']
 
 [[node]]
 id = 'spatialStokesPairs'

@@ -94,6 +94,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangleClementAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangleClementLocal
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangleClementVertex
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangleClementCentered
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangleClementGradient
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleMixedVertexPaths
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularMixedClement
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleSideOscillation
@@ -183,6 +184,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodMacroPre
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodCoarseTransfer
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodTransverseShape
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularCellFlux
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularFortinCorrection
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularFortinTransfer
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.SimplexVelocityBubbles
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementPressure
@@ -611,9 +615,11 @@ jump form is positive on every nonconstant pressure. On a congruent cube grid wi
 cells per axis the unstabilized interior-node pressure transpose has nullity $3k-1$.
 A four-brick Taylor–Hood plate has only the constant pressure mode.
 The conforming triangular Taylor–Hood spaces have a quantitative midpoint estimate
-on fitted macroelements with interior edges joining a common vertex. Enclosed stability
-follows from a uniform coarse divergence test, from the mean-zero gauge on one group,
-or from the transverse midpoint construction under an interface area bound on two groups.
+on fitted macroelements with interior edges joining a common vertex. A physical Fortin
+transfer preserves every cell divergence moment and yields the uniform coarse test on
+minimum-angle triangulations of bounded connected Lipschitz domains. This proves
+enclosed Taylor–Hood stability under the cover estimates and quadratic-velocity
+cell-constant pressure stability on the angle-regular triangulations.
 The mixed forms
 also give element assembly and affine triangle quadrature for the divergence and pressure mass.
 Discrete coercivity and inf–sup yield B-stability, solvability, and quasi-optimal approximation.
@@ -874,9 +880,10 @@ GMRES bound for exact invertible block preconditioning.
   cross in `Chapter03.CartesianPatchObstruction` refute the universal
   disjoint macroelement tiling assertions. The fitted enclosed Taylor–Hood
   bound uses overlapping neighboring cells and bounded aspect ratios.
-* **Section 3.3.3** (reading). The triangular Taylor–Hood stability theorem states
-  explicit geometry of fitted macroelements and a coarse divergence bound.
-  See `ElmanSilvesterWathen.Chapter03.stokesTriangleP2P1_uniformInfSup`.
+* **Sections 3.3.3 and 3.4.1** (reading). The triangular Taylor–Hood stability theorem
+  uses explicit local macroelement cover bounds. On a bounded connected Lipschitz
+  enclosure, the minimum-angle bound supplies the coarse divergence test.
+  See `ElmanSilvesterWathen.Chapter03.stokesTriangleP2P1_uniformInfSup_lipschitz`.
 * **Section 3.3.2, jump stabilization** (reading). The four-cell parameter $1/4$ is
   sharp on the four-cell patch. A two-by-three equal-area patch has a jump mode
   with relative eigenvalue $5/4$ at that parameter.

@@ -1,0 +1,39 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+desc = 'Oriented triangle incidences realize the weak normal flux. Interior partner traces cancel, and full homogeneous traces remove the exterior flux.'
+
+[[node]]
+id = 'stokesTriangleIncidenceFlux'
+source = 'elman2014finite, §3.4, physical macroelement interface flux'
+
+[[node]]
+id = 'stokesTriangle_integral_divergence_eq_incidenceFlux'
+source = 'elman2014finite, §3.4, flux realization of (3.126)'
+
+[[node]]
+id = 'stokesTriangleIncidenceFlux_partner'
+source = 'elman2014finite, §3.4, interior interface flux cancellation'
+
+[[node]]
+id = 'stokesTriangleIncidenceFlux_abs_le'
+source = 'elman2014finite, §3.4, weighted bound for coarse divergence transfer'
+
+[[node]]
+id = 'StokesTriangleInteriorIncidence'
+
+[[node]]
+id = 'StokesTriangleInteriorIncidence.partner'
+
+[[node]]
+id = 'StokesTriangleInteriorIncidence.isPartner'
+
+[[node]]
+id = 'StokesTriangleInteriorIncidence.partner_involutive'
+
+[[node]]
+id = 'StokesTriangleInteriorIncidence.toMidpointEdge'
+
+[[node]]
+id = 'stokesTriangleIncidenceFlux_eq_zero_of_boundary'
+
+[[node]]
+id = 'stokesTriangleP1AveragingVelocity'
