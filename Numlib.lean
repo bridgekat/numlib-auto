@@ -383,6 +383,7 @@ import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
 import Numlib.Analysis.Sobolev.Boundary.PolygonFluxResidual
 import Numlib.Analysis.Sobolev.Boundary.PolygonFluxIntegrability
 import Numlib.Analysis.Sobolev.Boundary.RegularOpenTriangulation
+import Numlib.Analysis.Sobolev.Boundary.TriangleVertexPaths
 import Numlib.Analysis.Sobolev.Boundary.SharedTriangleTrace
 import Numlib.Analysis.Sobolev.Boundary.Trace
 import Numlib.Analysis.Sobolev.Calculus

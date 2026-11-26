@@ -64,14 +64,17 @@ private theorem norm_L2_le_sqrt_measure_mul {μ : Measure V} [IsFiniteMeasure μ
   rw [htwo] at h
   exact h
 
-private theorem sqrt_cellMeasure_le_size (K : M.elems) :
-    Real.sqrt (volume.real (M.K K)) ≤ poissonTriangleSize (poissonTriangleSimplex M K) := by
+/-- The closed and open physical triangle have the same area. -/
+theorem poissonTriangleCell_volume_real (K : M.elems) :
+    volume.real (M.K K) = poissonTriangleArea (poissonTriangleSimplex M K) := by
   have hn : volume (frontier (M.K K)) = 0 := volume_frontier_openTriangle _ _ _
   rw [frontier, (M.isOpen_K K).interior_eq, M.closure_K] at hn
-  have harea : volume.real (M.K K) = poissonTriangleArea (poissonTriangleSimplex M K) := by
-    change volume.real (M.K K) = volume.real (M.closedK K)
-    exact measureReal_congr (ae_eq_set.2 ⟨by simp [sdiff_eq_empty.mpr (M.K_subset_closedK K)], hn⟩)
-  rw [harea]
+  change volume.real (M.K K) = volume.real (M.closedK K)
+  exact measureReal_congr (ae_eq_set.2 ⟨by simp [sdiff_eq_empty.mpr (M.K_subset_closedK K)], hn⟩)
+
+private theorem sqrt_cellMeasure_le_size (K : M.elems) :
+    Real.sqrt (volume.real (M.K K)) ≤ poissonTriangleSize (poissonTriangleSimplex M K) := by
+  rw [poissonTriangleCell_volume_real]
   apply (Real.sqrt_le_left (poissonTriangleCellSize_pos M K).le).2
   have h := (proposition_1_14 (poissonTriangleSimplex M K)).2
   have hs := Real.sin_le_one (poissonTriangleMinAngle (poissonTriangleSimplex M K))
@@ -79,7 +82,8 @@ private theorem sqrt_cellMeasure_le_size (K : M.elems) :
     rw [mul_one]
     linarith only [sq_nonneg (poissonTriangleSize (poissonTriangleSimplex M K))]))
 
-private theorem edgeMeasure_real_univ (K : M.elems) (a : Fin 3) :
+/-- Physical arclength assigns the incidence edge its Euclidean length. -/
+theorem poissonTriangleIncidenceMeasure_real_univ (K : M.elems) (a : Fin 3) :
     (σ[K,a]).real univ = poissonTriangleIncidenceLength M K a := by
   rw [Measure.real, poissonTriangleIncidenceMeasure, edgeMeasure_apply _ _ MeasurableSet.univ]
   simp [poissonTriangleIncidenceLength, dist_eq_norm, norm_sub_rev]
@@ -144,29 +148,41 @@ theorem poissonTriangleP1Interpolant_centered_bounds (g : V → ℝ) (K : M.elem
           ae_mem_segment (K.1 a) (K.1 (a + 1))] with x h₁ h₂ h₃ hx
         rw [h₁, Pi.sub_apply, h₂, h₃]
         exact hF (segment_subset_closedTriangle_rot K.1 a hx))
-    rwa [edgeMeasure_real_univ] at hb
+    rwa [poissonTriangleIncidenceMeasure_real_univ] at hb
 
-/-- The triangle's gradient norm is controlled by its vertex-patch energy. -/
-theorem poissonTriangle_cellGrad_le_patchEnergy (v : H[D]) (K : M.elems) :
-    gradNorm (triangulationRestrictH1 M K v) ≤
+/-- The gradient on any cell sharing a vertex with the given triangle is
+controlled by its vertex-patch energy. -/
+theorem poissonTriangle_cellGrad_le_patchEnergy_of_vertex (v : H[D]) (K L : M.elems) (i b : Fin 3)
+    (h : L.val b = K.val i) :
+    gradNorm (triangulationRestrictH1 M L v) ≤
       Real.sqrt (poissonTriangleVertexPatchEnergy M v K) := by
   classical
   apply le_of_pow_le_pow_left₀ (n := 2) two_ne_zero (Real.sqrt_nonneg _)
   rw [Real.sq_sqrt (poissonTriangleVertexPatchEnergy_nonneg M v K)]
-  let f (a : Fin 3) (L : M.elems) (b : Fin 3) :=
+  let f (a : Fin 3) (T : M.elems) (j : Fin 3) :=
     if triangleGlobalNode M (conformingTriangleP1 M).node K a =
-        triangleGlobalNode M (conformingTriangleP1 M).node L b then
-      gradNorm (triangulationRestrictH1 M L v) ^ 2 else 0
-  have hf (a : Fin 3) (L : M.elems) (b : Fin 3) : 0 ≤ f a L b :=
+        triangleGlobalNode M (conformingTriangleP1 M).node T j then
+      gradNorm (triangulationRestrictH1 M T v) ^ 2 else 0
+  have hf (a : Fin 3) (T : M.elems) (j : Fin 3) : 0 ≤ f a T j :=
     ite_nonneg (sq_nonneg _) le_rfl
+  have hn : triangleGlobalNode M (conformingTriangleP1 M).node K i =
+      triangleGlobalNode M (conformingTriangleP1 M).node L b :=
+    Subtype.ext ((M.affine_referenceTriangleVertex K i).trans
+      (h.symm.trans (M.affine_referenceTriangleVertex L b).symm))
   calc
-    _ = f 0 K 0 := by simp [f]
-    _ ≤ ∑ b : Fin 3, f 0 K b := Finset.single_le_sum (fun b _ => hf 0 K b) (Finset.mem_univ 0)
-    _ ≤ ∑ L : M.elems, ∑ b : Fin 3, f 0 L b :=
-      Finset.single_le_sum (fun L _ => Finset.sum_nonneg fun b _ => hf 0 L b) (Finset.mem_univ K)
+    _ = f i L b := by simp [f, hn]
+    _ ≤ ∑ j : Fin 3, f i L j := Finset.single_le_sum (fun j _ => hf i L j) (Finset.mem_univ b)
+    _ ≤ ∑ T : M.elems, ∑ j : Fin 3, f i T j :=
+      Finset.single_le_sum (fun T _ => Finset.sum_nonneg fun j _ => hf i T j) (Finset.mem_univ L)
     _ ≤ _ := Finset.single_le_sum
-      (fun a _ => Finset.sum_nonneg fun L _ => Finset.sum_nonneg fun b _ => hf a L b)
-      (Finset.mem_univ 0)
+      (fun a _ => Finset.sum_nonneg fun T _ => Finset.sum_nonneg fun j _ => hf a T j)
+      (Finset.mem_univ i)
+
+/-- The triangle's gradient norm is controlled by its vertex-patch energy. -/
+theorem poissonTriangle_cellGrad_le_patchEnergy (v : H[D]) (K : M.elems) :
+    gradNorm (triangulationRestrictH1 M K v) ≤
+      Real.sqrt (poissonTriangleVertexPatchEnergy M v K) :=
+  poissonTriangle_cellGrad_le_patchEnergy_of_vertex M v K K 0 0 rfl
 
 set_option maxHeartbeats 2400000 in
 -- The centered element and arclength estimates use different dependent L² measures.

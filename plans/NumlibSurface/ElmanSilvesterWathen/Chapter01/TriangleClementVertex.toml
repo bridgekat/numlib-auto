@@ -1,0 +1,17 @@
+namespace = 'ElmanSilvesterWathen.Chapter01'
+
+[[node]]
+id = 'poissonTriangleIncidenceMean'
+
+[[node]]
+id = 'poissonTriangleIncidenceMean_sub_le'
+
+[[node]]
+id = 'poissonTriangleIncidenceMean_partner'
+
+[[node]]
+id = 'poissonTriangleIncidenceTraceL_eq_zero_of_boundary'
+
+[[node]]
+id = 'poissonTriangleP1Averaging_nodalBounds'
+source = 'elman2014finite, Lemma 1.26, nodal comparison along vertex paths'

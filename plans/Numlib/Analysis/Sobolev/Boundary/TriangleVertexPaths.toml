@@ -1,0 +1,22 @@
+namespace = 'Triangulation'
+
+[[node]]
+id = 'VertexStar'
+
+[[node]]
+id = 'vertexStarGraph'
+
+[[node]]
+id = 'vertexStarGraph_adj_iff'
+
+[[node]]
+id = 'ConnectedVertexStars'
+
+[[node]]
+id = 'mem_range_of_mem_vertices_of_mem_closedK'
+
+[[node]]
+id = 'exists_boundaryEdge_at_vertex'
+
+[[node]]
+id = 'connectedVertexStars_of_local_preconnected'

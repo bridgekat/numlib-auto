@@ -116,12 +116,14 @@ a nonsingular enclosed solution on fitted rectangular meshes. The fitted triangu
 small-data theorem uses actual assembled vertex averages, a minimum-angle overlap
 bound, and local Clément volume and side defect estimates. The triangular trace
 stability theorem supplies the continuous coercivity and inf–sup inputs on a
-fixed connected Lipschitz polygon. The centered Clément theorem derives the
-local defects from mean, trace and nodal comparison bounds. Establish these
-comparison bounds with shape-only constants for a general fitted triangular family.
+fixed connected Lipschitz polygon. The physical triangular Clément estimates
+supply a shape-only weighted approximation constant on regular-open meshes
+with connected shared-edge vertex stars. The punctured neighborhood criterion
+supplies those paths when its local preconnectedness hypothesis holds.
 '''
 deps = ["equation_8_63", "lemma_8_10", "navierStokes_rectangular_residual_reliability_of_nonsingular",
-        "proposition_8_9_triangular_weighted_of_strictSmallData"]
+        "proposition_8_9_triangular_weighted_of_strictSmallData",
+        "ElmanSilvesterWathen.Chapter01.exists_poissonTriangleP1WeightedApproximation_of_minAngle"]
 
 [[node]]
 id = "enclosedNavierStokes_smallData_unique"

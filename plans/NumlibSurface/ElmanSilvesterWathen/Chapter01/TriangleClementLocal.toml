@@ -10,3 +10,12 @@ source = 'elman2014finite, Lemma 1.26, local triangular interpolation'
 [[node]]
 id = 'poissonTriangleP1Averaging_localBounds_of_centered'
 source = 'elman2014finite, Lemma 1.26, reduction to triangle-mean and nodal bounds'
+
+[[node]]
+id = 'poissonTriangleCell_volume_real'
+
+[[node]]
+id = 'poissonTriangleIncidenceMeasure_real_univ'
+
+[[node]]
+id = 'poissonTriangle_cellGrad_le_patchEnergy_of_vertex'
