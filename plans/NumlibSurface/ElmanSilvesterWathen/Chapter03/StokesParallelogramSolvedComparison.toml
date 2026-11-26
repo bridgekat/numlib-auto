@@ -1,0 +1,24 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesParallelogramSideProjection'
+
+[[node]]
+id = 'stokesParallelogramSideProjection_preserves_moment'
+
+[[node]]
+id = 'stokesParallelogramSideResidual_le_moment_oscillation'
+
+[[node]]
+id = 'stokesParallelogramLocalWeightedSq_le_correction_oscillation'
+
+[[node]]
+id = 'stokesParallelogramSolvedEstimatorSq'
+source = 'elman2014finite, Eqs. (3.144)–(3.146), affine parallelograms'
+
+[[node]]
+id = 'stokesParallelogramResidualOscillationSq'
+
+[[node]]
+id = 'theorem_3_18_parallelogram_explicit_le_solved_oscillation'
+source = 'elman2014finite, Theorem 3.18, comparison of (3.150) and (3.147)'

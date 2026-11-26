@@ -104,9 +104,10 @@ The explicit weighted reliability step extends to fitted affine
 parallelograms with L² body force and natural traction. It uses the
 physical cell Laplacian, compatible whole-side traces, uniform Q₁
 averaging path and overlap bounds, and ambient gradient B-stability
-in the stated pressure gauge. The affine comparison from the explicit
-weighted upper indicator to the solved local correction indicator
-requires a separate proof.
+in the stated pressure gauge. The explicit affine indicator is bounded
+by the solved local correction energies and the center- and
+midpoint-moment oscillations. Inactive midpoint tests correspond to
+zero essential-side residuals under the stated fit hypothesis.
 """
 source = 'elman2014finite, Theorem 3.18, (3.147)–(3.148), (3.150)'
 deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11",
@@ -117,7 +118,8 @@ deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11",
         "theorem_3_18_localEfficiency_parallelogram_patch_of_rows",
         "theorem_3_18_localEfficiency_assembled_parallelogram",
         "exists_stokesParallelogramQ1PZeroCellData",
-        "theorem_3_18_explicitReliability_mixed_parallelogram_q1pzero"]
+        "theorem_3_18_explicitReliability_mixed_parallelogram_q1pzero",
+        "theorem_3_18_parallelogram_explicit_le_solved_oscillation"]
 
 [[node]]
 id = 'remark_3_10'
