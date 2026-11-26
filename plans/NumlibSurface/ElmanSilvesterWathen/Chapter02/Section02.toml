@@ -152,12 +152,3 @@ source = 'elman2014finite, §2.2.1, magnitude-threshold incomplete factorization
 [[node]]
 id = 'IsThresholdCholesky.gram_eq_of_zero'
 source = 'elman2014finite, §2.2.1, magnitude-threshold incomplete factorization'
-
-[[node]]
-id = 'ic0_float_error'
-kind = 'theorem'
-desc = '''
-Relate floating-point factors to the retained-entry equations under a rounding model and suitable pivot bounds. The exact theorem concerns the real arithmetic instance.
-'''
-deps = ['algorithm_2_3_float', 'algorithm_2_3_eq_ok_iff']
-source = 'Floating-point extension of elman2014finite, Algorithm 2.3'

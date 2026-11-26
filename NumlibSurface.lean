@@ -342,6 +342,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.CGIterationBudget
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.PoissonTotalError
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.KrylovCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.IncompleteCholeskyRounding
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.ModifiedCholesky
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.PoissonSubdomain
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section03

@@ -1,0 +1,37 @@
+namespace = 'ElmanSilvesterWathen.Chapter02'
+
+[[node]]
+id = 'IC0PrefixIndex'
+source = 'elman2014finite, Algorithm 2.3, prefix dot products'
+
+[[node]]
+id = 'ic0PrefixIndex_card'
+source = 'elman2014finite, Algorithm 2.3, prefix dot products'
+
+[[node]]
+id = 'RoundsIC0'
+source = 'Floating-point extension of elman2014finite, Algorithm 2.3'
+
+[[node]]
+id = 'RoundsIC0.diagonal_pos'
+source = 'Floating-point extension of elman2014finite, Algorithm 2.3, rounded pivot'
+
+[[node]]
+id = 'ic0RoundedNumerator'
+source = 'Floating-point extension of elman2014finite, Algorithm 2.3, rounded numerator'
+
+[[node]]
+id = 'ic0RoundedFactor'
+source = 'Floating-point extension of elman2014finite, Algorithm 2.3, modeled successful runs'
+
+[[node]]
+id = 'roundsIC0_of_mem_run'
+source = 'Floating-point extension of elman2014finite, Algorithm 2.3, retained-entry semantics'
+
+[[node]]
+id = 'RoundsIC0.retained_error'
+source = 'Floating-point extension of elman2014finite, Algorithm 2.3, componentwise backward error'
+
+[[node]]
+id = 'ic0_float_error'
+source = 'Floating-point extension of elman2014finite, Algorithm 2.3'
