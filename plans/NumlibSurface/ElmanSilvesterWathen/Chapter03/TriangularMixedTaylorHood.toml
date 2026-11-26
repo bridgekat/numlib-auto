@@ -1,0 +1,25 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesTriangleP2MixedVelocity'
+source = 'elman2014finite, §3.3.3, fitted quadratic velocity with essential trace'
+
+[[node]]
+id = 'stokesTriangleP2Velocity_le_mixed'
+source = 'elman2014finite, §3.4.1, enclosed velocity tests in the mixed space'
+
+[[node]]
+id = 'stokesTriangleP2VelocityInterpolant'
+source = 'elman2014finite, §3.4.1, actual triangular quadratic nodal interpolant'
+
+[[node]]
+id = 'stokesTriangleP2VelocityInterpolant_mem_mixed'
+source = 'elman2014finite, §3.4.1, homogeneous essential trace of the nodal interpolant'
+
+[[node]]
+id = 'exists_stokesTriangleP2VelocityInterpolant_gradient_error_le'
+source = 'elman2014finite, §3.4.1, triangular analogue of (3.119)'
+
+[[node]]
+id = 'stokesTriangleP2P1Mixed_uniformInfSup_of_openNaturalOutlet'
+source = 'elman2014finite, §3.4.1, fitted full-pressure inf–sup on triangular meshes'

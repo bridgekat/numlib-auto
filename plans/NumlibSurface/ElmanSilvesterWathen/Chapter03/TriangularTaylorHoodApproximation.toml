@@ -15,3 +15,7 @@ source = 'elman2014finite, §3.4.1, triangular analogue of (3.119)'
 [[node]]
 id = 'exists_stokesTriangleP1MeanZero_secondOrder_error_le'
 source = 'elman2014finite, §3.4.1, triangular analogue of (3.120)'
+
+[[node]]
+id = 'finiteDimensional_stokesTriangleP1Pressure'
+source = 'elman2014finite, §3.3.3, finite dimension of the physical full continuous affine pressure space'

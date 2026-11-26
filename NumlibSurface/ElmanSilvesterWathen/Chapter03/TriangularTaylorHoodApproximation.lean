@@ -49,7 +49,8 @@ theorem finiteDimensional_stokesTriangleP2Velocity (T : Triangulation D)
   intro a
   exact congrArg (fun f : Fin 2 → S => (f a : H[1,D])) h
 
-private theorem finiteDimensional_stokesTriangleP1Pressure (T : Triangulation D) :
+/-- The full physical continuous affine pressure space has finite dimension. -/
+theorem finiteDimensional_stokesTriangleP1Pressure (T : Triangulation D) :
     FiniteDimensional ℝ (stokesTriangleP1Pressure T) := by
   let E := conformingTriangleP1 T
   let : Fintype (TriangleGlobalNode T E.node) := Fintype.ofFinite _
