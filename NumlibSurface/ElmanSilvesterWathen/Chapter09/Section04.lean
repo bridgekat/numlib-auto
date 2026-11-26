@@ -28,8 +28,10 @@ solve can use a tolerance proportional to the current nonlinear residual.
 ## Not formalized
 
 * The common-grid periodic estimate is in `Chapter09.PeriodicDistributiveRelaxation`.
-  Nonperiodic commutator estimates, weak grad–div identification,
-  mesh-uniform augmented preconditioning, and mesh-uniform Vanka smoothing remain pending.
+  The homogeneous interval trace example in `Chapter09.DirichletDistributiveRelaxation`
+  gives an explicit boundary obstruction to the full norm estimate.
+* Further boundary closures, weak grad–div identification, mesh-uniform augmented
+  preconditioning, and mesh-uniform Vanka smoothing remain pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter09

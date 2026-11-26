@@ -120,3 +120,4 @@ source = 'elman2014finite, discussion of Benzi–Olshanskii after (9.80)'
 deps = ['fittedTaylorHoodOseenVelocity']
 
 # The aligned-grid periodic estimate is in PeriodicDistributiveRelaxation.toml.
+# The homogeneous-trace interval obstruction is in DirichletDistributiveRelaxation.toml.

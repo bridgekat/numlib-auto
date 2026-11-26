@@ -724,6 +724,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.AugmentedOseen
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedAugmentedOseen
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.DistributiveRelaxation
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PeriodicDistributiveRelaxation
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.DirichletDistributiveRelaxation
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.NavierStokesFractionalStep
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.AugmentedGradDiv
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
@@ -963,6 +964,9 @@ residual stopping rule, and local inexact Newton convergence. The chapter discus
 gives Vanka patches, the distributive change of variables, and augmented block algebra.
 The common-grid periodic discretization gives a maximum-norm commutator bound
 for the diffusive scaling of the distributive transform.
+On a common interval grid with homogeneous endpoint traces, the scaled
+commutator contains a first- and last-row viscosity term with norm
+$|\nu|/h$. Its Lipschitz-wind remainder has norm at most $Lh$.
 On fitted enclosed rectangular Taylor–Hood meshes, the augmented Oseen
 pressure preconditioner at inverse-viscosity tuning has mesh- and
 viscosity-uniform spectral annuli for bounded solenoidal Sobolev winds.
