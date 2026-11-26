@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesNonagonVertex'
+source = 'elman2014finite, §3.3.3, p. 151'
+
+[[node]]
+id = 'stokesNonagonDomain'
+source = 'elman2014finite, §3.3.3, p. 151'
+
+[[node]]
+id = 'stokesNonagonTriangulation'
+source = 'elman2014finite, §3.3.3, p. 151'
+
+[[node]]
+id = 'stokesNonagonCellEquiv'
+source = 'elman2014finite, §3.3.3, p. 151'
+
+[[node]]
+id = 'closure_stokesNonagonDomain'
+source = 'elman2014finite, §3.3.3, p. 151'
+
+[[node]]
+id = 'stokesNonagonCellGraph'
+source = 'elman2014finite, §3.3.3, p. 151'
+
+[[node]]
+id = 'stokesNonagonCellGraph_eq'
+source = 'elman2014finite, §3.3.3, p. 151'
+
+[[node]]
+id = 'stokesNonagon_no_small_macroelementPartition'
+source = 'elman2014finite, §3.3.3, p. 151'

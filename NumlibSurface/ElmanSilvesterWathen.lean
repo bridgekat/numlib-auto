@@ -188,6 +188,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularCellFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularFortinCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularFortinTransfer
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularHybridPressure
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularPatchObstruction
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularPatchRealization
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.SimplexVelocityBubbles
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementPressure
@@ -891,6 +893,10 @@ GMRES bound for exact invertible block preconditioning.
   uses explicit local macroelement cover bounds. On a bounded connected Lipschitz
   enclosure, the minimum-angle bound supplies the coarse divergence test.
   See `ElmanSilvesterWathen.Chapter03.stokesTriangleP2P1_uniformInfSup_lipschitz`.
+* **Section 3.3.3** (correction for disjoint patches). A conforming convex nonagon
+  with seven triangles admits no disjoint partition into whole-edge-connected
+  patches of three to five cells. Three overlapping triples cover its cells and
+  interior edges. See `Chapter03.TriangularPatchRealization`.
 * **Section 3.3.2, jump stabilization** (reading). The four-cell parameter $1/4$ is
   sharp on the four-cell patch. A two-by-three equal-area patch has a jump mode
   with relative eigenvalue $5/4$ at that parameter.
