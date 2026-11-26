@@ -1,0 +1,149 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "triangularPCD_nodes_nonempty"
+source = "elman2014finite, §1.6 and §9.2.2, conforming triangular pressure coordinates and partition of unity"
+
+[[node]]
+id = "triangularPCD_pressure_basis_volume"
+source = "elman2014finite, §1.6 and §9.2.2, conforming triangular pressure coordinates and partition of unity"
+
+[[node]]
+id = "triangularPCD_pressure_partitionOfUnity"
+source = "elman2014finite, §1.6 and §9.2.2, conforming triangular pressure coordinates and partition of unity"
+
+[[node]]
+id = "triangularPCDMass"
+source = "elman2014finite, §1.6 and §9.2.2, physical pressure mass and exact triangular assembly"
+
+[[node]]
+id = "triangularPCDLaplacian"
+source = "elman2014finite, (9.17) and §9.2.2, homogeneous Neumann pressure diffusion"
+
+[[node]]
+id = "triangularPCDOseen"
+source = "elman2014finite, (9.17)–(9.18) and §9.2.2, physical pressure Oseen form and quotient solves"
+
+[[node]]
+id = "triangularPCDMass_posDef"
+source = "elman2014finite, §1.6 and §9.2.2, physical pressure mass and exact triangular assembly"
+
+[[node]]
+id = "triangularPCDMass_eq_stokes"
+source = "elman2014finite, §1.6 and §9.2.2, physical pressure mass and exact triangular assembly"
+
+[[node]]
+id = "triangularPCDMass_assembly"
+source = "elman2014finite, §1.6 and §9.2.2, physical pressure mass and exact triangular assembly"
+
+[[node]]
+id = "triangularPCDCellLaplacian"
+source = "elman2014finite, (9.17) and §9.2.2, homogeneous Neumann pressure diffusion"
+
+[[node]]
+id = "triangularPCDLaplacian_assembly"
+source = "elman2014finite, (9.17) and §9.2.2, homogeneous Neumann pressure diffusion"
+
+[[node]]
+id = "triangularPCDLaplacian_kernel"
+source = "elman2014finite, (9.17) and §9.2.2, homogeneous Neumann pressure diffusion"
+
+[[node]]
+id = "triangularPCDIntegral"
+source = "elman2014finite, §9.2.2, physical volume mean and compatible algebraic loads"
+
+[[node]]
+id = "triangularPCDVolumeGauge"
+source = "elman2014finite, §9.2.2, physical volume mean and compatible algebraic loads"
+
+[[node]]
+id = "mem_triangularPCDVolumeGauge"
+source = "elman2014finite, §9.2.2, physical volume mean and compatible algebraic loads"
+
+[[node]]
+id = "triangularPCDMass_norm"
+source = "elman2014finite, §1.6 and §9.2.2, physical pressure mass and exact triangular assembly"
+
+[[node]]
+id = "triangularPCDIntegral_eq"
+source = "elman2014finite, §9.2.2, physical volume mean and compatible algebraic loads"
+
+[[node]]
+id = "triangularPCDVolumeGauge_iff_stokes"
+source = "elman2014finite, §9.2.2, physical volume mean and compatible algebraic loads"
+
+[[node]]
+id = "triangularPCDVolumeGaugeEquiv"
+source = "elman2014finite, §9.2.2, physical volume mean and compatible algebraic loads"
+
+[[node]]
+id = "triangularPCDVolumeGaugeEquiv_apply"
+source = "elman2014finite, §9.2.2, physical volume mean and compatible algebraic loads"
+
+[[node]]
+id = "triangularPCDMassEquiv"
+source = "elman2014finite, §9.2.2, physical volume mean and compatible algebraic loads"
+
+[[node]]
+id = "triangularPCDMassEquiv_apply"
+source = "elman2014finite, §9.2.2, physical volume mean and compatible algebraic loads"
+
+[[node]]
+id = "triangularPCDVolumeProjection"
+source = "elman2014finite, §9.2.2, pressure quotient by constants in physical coordinates"
+
+[[node]]
+id = "triangularPCDVolumeProjection_apply"
+source = "elman2014finite, §9.2.2, pressure quotient by constants in physical coordinates"
+
+[[node]]
+id = "triangularPCDVolumeProjection_fixed"
+source = "elman2014finite, §9.2.2, pressure quotient by constants in physical coordinates"
+
+[[node]]
+id = "triangularPCDVolumeProjection_kernel"
+source = "elman2014finite, §9.2.2, pressure quotient by constants in physical coordinates"
+
+[[node]]
+id = "triangularPCDQuotientEquiv"
+source = "elman2014finite, §9.2.2, pressure quotient by constants in physical coordinates"
+
+[[node]]
+id = "triangularPCDQuotientEquiv_mk"
+source = "elman2014finite, §9.2.2, pressure quotient by constants in physical coordinates"
+
+[[node]]
+id = "triangularPCDVolumeToLoadGauge"
+source = "elman2014finite, §9.2.2, physical volume mean and compatible algebraic loads"
+
+[[node]]
+id = "triangularPCDLaplacianEquiv"
+source = "elman2014finite, (9.17)–(9.18) and §9.2.2, physical pressure Oseen form and quotient solves"
+
+[[node]]
+id = "triangularPCDLaplacianEquiv_apply"
+source = "elman2014finite, (9.17)–(9.18) and §9.2.2, physical pressure Oseen form and quotient solves"
+
+[[node]]
+id = "triangularPCDOseenEquiv"
+source = "elman2014finite, (9.17)–(9.18) and §9.2.2, physical pressure Oseen form and quotient solves"
+
+[[node]]
+id = "triangularPCDOseenEquiv_apply"
+source = "elman2014finite, (9.17)–(9.18) and §9.2.2, physical pressure Oseen form and quotient solves"
+
+[[node]]
+id = "triangularPCDTransportEquiv"
+source = "elman2014finite, (9.17)–(9.18) and §9.2.2, physical pressure Oseen form and quotient solves"
+
+[[node]]
+id = "triangularPCDTransportEquiv_apply_eq"
+source = "elman2014finite, (9.17)–(9.18) and §9.2.2, physical pressure Oseen form and quotient solves"
+
+[[node]]
+id = "triangularPCDPreconditionerEquiv"
+source = "elman2014finite, (9.17)–(9.18) and §9.2.2, physical pressure Oseen form and quotient solves"
+
+[[node]]
+id = "triangularPCDPreconditionerEquiv_apply_eq"
+source = "elman2014finite, (9.17)–(9.18) and §9.2.2, physical pressure Oseen form and quotient solves"

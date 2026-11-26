@@ -294,9 +294,18 @@ Q1 Stokes pressure hats. Their partition of unity, exact mass and Neumann
 stiffness assembly, and gauged pressure inverses are proved for conservative
 tangential wind. The mean-zero rectangle supplies the pressure Poincaré
 constant for mass bounds on the ordered pressure transport factor.
+The fitted triangular branch uses the physical continuous P1 Taylor–Hood
+pressure hats, with exact mass and Neumann diffusion assembly and the
+physical volume-mean representative of the quotient by constants. For
+conservative tangential winds, the pressure factors act as invertible maps
+between this gauge and the compatible loads. Their ordered transport has
+mesh-uniform mass bounds on a fixed connected bounded Lipschitz enclosure.
+The full triangular Taylor–Hood Stokes Schur comparison uses the same mass
+and volume gauge under the minimum-angle and connected-cover hypotheses.
 Verify wind regularity, tangency and conservative transport from the chosen
-discrete iterate, and couple the pressure model to the full velocity and
-divergence blocks for the spectral estimate.
+discrete iterate, and couple the pressure model to the full Oseen velocity
+and divergence blocks for the PCD spectral estimate.
 '''
 deps = ['pcdPressureMass', 'enclosedPCD_neumann_oseen', 'fittedPCD_pressure_gauged_isomorphisms',
-        'enclosedPCD_pressure_transport_massBounds']
+        'enclosedPCD_pressure_transport_massBounds', 'triangularPCDPreconditionerEquiv_apply_eq',
+        'triangularPCDTransport_uniform_massBounds', 'triangularPCDVolumeGauge_stokesSchur_uniform']
