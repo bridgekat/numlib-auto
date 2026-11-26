@@ -24,10 +24,10 @@ def stokesBrickTensorCoarseTransferFactor (ρ : ℝ) : ℝ :=
 namespace StokesBrickTaylorHoodTensorTiling
 
 variable {Ω : Opens V} {I : Type*} [Finite I] {M : PoissonBrickMesh Ω I} {nx ny nz : ℕ}
-  {G : StokesBrickTaylorHoodTensorGrid M nx ny nz} (S : StokesBrickTaylorHoodTensorTiling G)
+  {G : StokesBrickTaylorHoodPairedTensorGrid M nx ny nz} (S : StokesBrickTaylorHoodTensorTiling G)
 
 local notation "mΩ" => volume.restrict (Ω : Set V)
-local notation "J" => StokesBrickFineTensorIndex nx ny nz
+local notation "J" => StokesBrickFineTensorIndex nx (2 * ny) (2 * nz)
 local notation "Tiles" => StokesBrickTensorTileIndex nx ny nz
 local notation "U₀" => stokesZeroBoundaryVelocity Ω
 local notation "X" => stokesBrickTaylorHoodVelocity M
@@ -88,8 +88,8 @@ private theorem tensorBox_hasDivergenceInverse [IsFiniteMeasure mD] (hbox : ∀ 
     (axisBox_isBounded lo hi) hr hball fun y hy => (convex_axisBox lo hi).starConvex (hball hy)
 
 private theorem fineIndex_nonempty {I : Type*} {nx ny nz : ℕ} {M : PoissonBrickMesh D I}
-    (G : StokesBrickTaylorHoodTensorGrid M nx ny nz) (hbox : ∀ k, lo k < hi k) :
-    Nonempty (StokesBrickFineTensorIndex nx ny nz) := by
+    (G : StokesBrickTaylorHoodPairedTensorGrid M nx ny nz) (hbox : ∀ k, lo k < hi k) :
+    Nonempty (StokesBrickFineTensorIndex nx (2 * ny) (2 * nz)) := by
   obtain ⟨x, hx⟩ := tensorBox_nonempty lo hi hbox
   have h : x ∈ closure (D : Set V) := subset_closure hx
   rw [M.partition.closure_eq] at h
@@ -106,7 +106,8 @@ physical plate certificates. -/
 theorem stokesBrickTaylorHood_uniformCoarseLift_tensorBox (hbox : ∀ k, lo k < hi k)
     {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ L > 0, ∀ {I : Type*} [Finite I] {M : PoissonBrickMesh D I} {nx ny nz : ℕ}
-      {G : StokesBrickTaylorHoodTensorGrid M nx ny nz} (S : StokesBrickTaylorHoodTensorTiling G)
+      {G : StokesBrickTaylorHoodPairedTensorGrid M nx ny nz}
+      (S : StokesBrickTaylorHoodTensorTiling G)
       (h : StokesBrickTensorTileIndex nx ny nz → ℝ),
       (∀ a s k, h a ≤ (S.plate a).cellWidths s k ∧ (S.plate a).cellWidths s k ≤ ρ * h a) →
       ∀ c : StokesBrickTensorTileIndex nx ny nz → ℝ,
@@ -142,7 +143,8 @@ theorem stokesBrickTaylorHood_uniformCoarsePressureTest_tensorBox (hbox : ∀ k,
     {ρ : ℝ} (hρ : 0 < ρ) :
     let _ : IsFiniteMeasure mD := tensorBox_finiteMeasure lo hi
     ∃ L > 0, ∀ {I : Type*} [Finite I] {M : PoissonBrickMesh D I} {nx ny nz : ℕ}
-      {G : StokesBrickTaylorHoodTensorGrid M nx ny nz} (S : StokesBrickTaylorHoodTensorTiling G)
+      {G : StokesBrickTaylorHoodPairedTensorGrid M nx ny nz}
+      (S : StokesBrickTaylorHoodTensorTiling G)
       (h : StokesBrickTensorTileIndex nx ny nz → ℝ),
       (∀ a s k, h a ≤ (S.plate a).cellWidths s k ∧ (S.plate a).cellWidths s k ≤ ρ * h a) →
       ∀ p : stokesBrickTaylorHoodMeanZero M,
@@ -178,7 +180,8 @@ theorem stokesBrickTaylorHood_uniformInfSup_tensorBox (hbox : ∀ k, lo k < hi k
     {ρ : ℝ} (hρ : 0 < ρ) :
     let _ : IsFiniteMeasure mD := tensorBox_finiteMeasure lo hi
     ∃ β > 0, ∀ {I : Type*} [Finite I] {M : PoissonBrickMesh D I} {nx ny nz : ℕ}
-      {G : StokesBrickTaylorHoodTensorGrid M nx ny nz} (S : StokesBrickTaylorHoodTensorTiling G)
+      {G : StokesBrickTaylorHoodPairedTensorGrid M nx ny nz}
+      (S : StokesBrickTaylorHoodTensorTiling G)
       (h : StokesBrickTensorTileIndex nx ny nz → ℝ),
       (∀ a s k, h a ≤ (S.plate a).cellWidths s k ∧ (S.plate a).cellWidths s k ≤ ρ * h a) →
       ∀ p : stokesBrickTaylorHoodMeanZero M,

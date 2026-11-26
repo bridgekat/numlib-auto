@@ -1492,8 +1492,9 @@ GMRES bound for exact invertible block preconditioning.
   The orthogonal physical pressure split preserves the global mean and
   bounds the affine fluctuation by the center tests. Combining the two
   components gives mesh-uniform enclosed Q₂–P₋₁ inf–sup on fixed
-  positive-width Cartesian boxes with fitted tensor grids and bounded
-  per-brick aspect ratio.
+  positive-width Cartesian boxes with fitted tensor grids of arbitrary
+  cell counts and bounded per-brick aspect ratio. The even counts used
+  in the Q₂–Q₁ plate construction are particular to that layout.
 * **Section 4.2** (reading). The enclosed-flow lower bound (4.9) is on the
   mass-orthogonal complement of the hydrostatic pressure line. The ideal
   three-step MINRES bound allows earlier convergence.

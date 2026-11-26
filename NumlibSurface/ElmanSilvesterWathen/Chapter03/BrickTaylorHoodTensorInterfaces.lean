@@ -26,17 +26,19 @@ variable {Ω : Opens V} {I : Type*} {M : PoissonBrickMesh Ω I} {nx ny nz : ℕ}
 
 local notation "Tiles" => StokesBrickTensorTileIndex nx ny nz
 local notation "FaceIx" => StokesBrickTensorTileFaceIndex nx ny nz
-local notation "Fine" => StokesBrickFineTensorIndex nx ny nz
+local notation "Fine" => StokesBrickFineTensorIndex nx (2 * ny) (2 * nz)
 local notation "E₂" => M.nodalAssembly poissonQ2BrickFamily
 
 /-- Physical plates at the paired positions of the fitted tensor grid. -/
-structure StokesBrickTaylorHoodTensorTiling (G : StokesBrickTaylorHoodTensorGrid M nx ny nz) where
+structure StokesBrickTaylorHoodTensorTiling
+    (G : StokesBrickTaylorHoodPairedTensorGrid M nx ny nz) where
   plate : Tiles → StokesBrickTaylorHoodPlatePatch M
   cell_eq : ∀ a s, (plate a).cell s = G.cells (stokesBrickTensorTileCell a s)
 
 namespace StokesBrickTaylorHoodTensorTiling
 
-variable {G : StokesBrickTaylorHoodTensorGrid M nx ny nz} (S : StokesBrickTaylorHoodTensorTiling G)
+variable {G : StokesBrickTaylorHoodPairedTensorGrid M nx ny nz}
+  (S : StokesBrickTaylorHoodTensorTiling G)
 
 /-- The disjoint physical tile partition induced by the paired slots. -/
 def partition : StokesBrickTaylorHoodTilePartition (A := Tiles) M :=

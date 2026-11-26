@@ -18,14 +18,14 @@ local notation "V" => FlowSpace 3
 namespace StokesBrickTaylorHoodTensorGrid
 
 variable {Ω : Opens V} {I : Type*} {M : PoissonBrickMesh Ω I} {nx ny nz : ℕ}
-  (G : StokesBrickTaylorHoodTensorGrid M nx ny nz)
+  (G : StokesBrickTaylorHoodPairedTensorGrid M nx ny nz)
 
 local notation "Tiles" => StokesBrickTensorTileIndex nx ny nz
-local notation "Fine" => StokesBrickFineTensorIndex nx ny nz
+local notation "Fine" => StokesBrickFineTensorIndex nx (2 * ny) (2 * nz)
 local notation "Slot" => Fin 2 × Fin 2
 local notation "ix[" a "," c "]" => stokesBrickTensorTileCell a c
 local notation "ord[" i "]" => stokesBrickFineTensorCoord i
-local notation "ncell" => stokesBrickFineTensorCount nx ny nz
+local notation "ncell" => stokesBrickFineTensorCount nx (2 * ny) (2 * nz)
 local notation "E₁" => M.nodalAssembly poissonQ1BrickFamily
 local notation "E₂" => M.nodalAssembly poissonQ2BrickFamily
 

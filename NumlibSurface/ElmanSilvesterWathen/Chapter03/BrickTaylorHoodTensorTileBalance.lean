@@ -17,12 +17,12 @@ noncomputable section
 local notation "V" => FlowSpace 3
 
 variable {Ω : Opens V} {I : Type*} {M : PoissonBrickMesh Ω I} {nx ny nz : ℕ}
-  {G : StokesBrickTaylorHoodTensorGrid M nx ny nz}
+  {G : StokesBrickTaylorHoodPairedTensorGrid M nx ny nz}
 
-local notation "J" => StokesBrickFineTensorIndex nx ny nz
+local notation "J" => StokesBrickFineTensorIndex nx (2 * ny) (2 * nz)
 local notation "Tiles" => StokesBrickTensorTileIndex nx ny nz
 local notation "E" => StokesBrickTensorTileFaceIndex nx ny nz
-local notation "F" => StokesBrickInteriorFineFace nx ny nz
+local notation "F" => StokesBrickInteriorFineFace nx (2 * ny) (2 * nz)
 local notation "Slot" => Fin 2 × Fin 2
 local notation "U₀" => stokesZeroBoundaryVelocity Ω
 local notation "K[" i "]" => (M.partition.cell (G.cells i) : Set V)

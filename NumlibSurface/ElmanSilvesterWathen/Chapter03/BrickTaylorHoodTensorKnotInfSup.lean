@@ -30,7 +30,7 @@ theorem stokesBrickTaylorHood_uniformInfSup_tensorKnots (hbox : ∀ k, lo k < hi
     let _ : IsFiniteMeasure mD :=
       isFiniteMeasure_restrict.2 (axisBox_isBounded lo hi).measure_lt_top.ne
     ∃ β > 0, ∀ {I : Type*} [Finite I] {M : PoissonBrickMesh D I} {nx ny nz : ℕ}
-      (G : StokesBrickTaylorHoodTensorGrid M nx ny nz),
+      (G : StokesBrickTaylorHoodPairedTensorGrid M nx ny nz),
       (∀ i k l, G.width i k ≤ ρ * G.width i l) →
       ∀ p : stokesBrickTaylorHoodMeanZero M,
         β * ‖p‖ ≤

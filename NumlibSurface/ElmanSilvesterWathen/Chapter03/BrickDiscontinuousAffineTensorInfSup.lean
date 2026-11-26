@@ -23,7 +23,8 @@ set_option maxHeartbeats 1300000 in
 /-- **Section 3.3.4** of [elman2014finite]. The enclosed physical brick
 Q₂–P₋₁ pair has a mesh-uniform inf–sup constant on a fixed positive-width
 Cartesian box, over the fitted tensor grids with a common per-brick aspect
-bound. The pressure gauge is its physical global volume mean. -/
+bound. The three cell counts are arbitrary. The pressure gauge is its
+physical global volume mean. -/
 theorem stokesBrickQ2PMinusOne_uniformInfSup_tensorBox (hbox : ∀ k, lo k < hi k)
     {σ : ℝ} (hσ : 0 < σ) :
     ∃ β > 0, ∀ {I : Type*} [Finite I] {M : PoissonBrickMesh D I} {nx ny nz : ℕ}

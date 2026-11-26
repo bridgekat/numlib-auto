@@ -18,10 +18,14 @@ noncomputable section
 local notation "V" => FlowSpace 3
 
 variable {Ω : Opens V} {I : Type*} {M : PoissonBrickMesh Ω I} {nx ny nz : ℕ}
-  (G : StokesBrickTaylorHoodTensorGrid M nx ny nz)
+
+local notation "U₀" => stokesZeroBoundaryVelocity Ω
+
+section FineGrid
+
+variable (G : StokesBrickTaylorHoodTensorGrid M nx ny nz)
 
 local notation "J" => StokesBrickFineTensorIndex nx ny nz
-local notation "U₀" => stokesZeroBoundaryVelocity Ω
 local notation "C[" i "]" => G.cartesianCell i (e := G.cells i) rfl
 local notation "K[" i "]" => (M.partition.cell (G.cells i) : Set V)
 local notation "mΩ" => volume.restrict (Ω : Set V)
@@ -162,10 +166,15 @@ theorem averagingTraceResidual_scaled_sq_le {h ρ : ℝ} (hh : 0 < h) (hρ : 0 <
     _ = _ := by ring
 
 end StokesBrickTaylorHoodTensorGrid
+end FineGrid
 
 namespace StokesBrickTaylorHoodTensorTiling
 
-variable {G} [Finite I] (S : StokesBrickTaylorHoodTensorTiling G)
+variable {G : StokesBrickTaylorHoodPairedTensorGrid M nx ny nz} [Finite I]
+  (S : StokesBrickTaylorHoodTensorTiling G)
+
+local notation "J" => StokesBrickFineTensorIndex nx (2 * ny) (2 * nz)
+local notation "C[" i "]" => G.cartesianCell i (e := G.cells i) rfl
 
 local notation "E" => StokesBrickTensorTileFaceIndex nx ny nz
 local notation "H" => SobolevEuclidean 3 1 2 Ω

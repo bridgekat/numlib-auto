@@ -45,18 +45,18 @@ local notation "ord[" i "]" => stokesBrickFineTensorCoord i
 private theorem constant_along_fine_faces (c : J → ℝ) (h : ∀ e : F, c e.low = c e.high)
     (i j : J) : c i = c j := by
   let H : SimpleGraph J :=
-    (pathGraph nx).boxProd ((pathGraph (2 * ny)).boxProd (pathGraph (2 * nz)))
+    (pathGraph nx).boxProd ((pathGraph ny).boxProd (pathGraph nz))
   have step {x y : J} (a : Fin 3) (hs : ∀ k, ord[y] k =
       ord[x] k + if k = a then 1 else 0) : c x = c y := h ⟨(x, y, a), hs⟩
-  have sx (a b : Fin nx) (y : Fin (2 * ny)) (z : Fin (2 * nz)) (hab : a.val + 1 = b.val) :
+  have sx (a b : Fin nx) (y : Fin ny) (z : Fin nz) (hab : a.val + 1 = b.val) :
       c (a, y, z) = c (b, y, z) := step 0 (by
     intro k
     fin_cases k <;> simp [stokesBrickFineTensorCoord, hab])
-  have sy (x : Fin nx) (a b : Fin (2 * ny)) (z : Fin (2 * nz)) (hab : a.val + 1 = b.val) :
+  have sy (x : Fin nx) (a b : Fin ny) (z : Fin nz) (hab : a.val + 1 = b.val) :
       c (x, a, z) = c (x, b, z) := step 1 (by
     intro k
     fin_cases k <;> simp [stokesBrickFineTensorCoord, hab])
-  have sz (x : Fin nx) (y : Fin (2 * ny)) (a b : Fin (2 * nz)) (hab : a.val + 1 = b.val) :
+  have sz (x : Fin nx) (y : Fin ny) (a b : Fin nz) (hab : a.val + 1 = b.val) :
       c (x, y, a) = c (x, y, b) := step 2 (by
     intro k
     fin_cases k <;> simp [stokesBrickFineTensorCoord, hab])

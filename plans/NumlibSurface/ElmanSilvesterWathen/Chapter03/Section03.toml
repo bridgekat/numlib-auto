@@ -248,7 +248,8 @@ The orthogonal physical pressure split preserves the volume-mean gauge
 and controls the affine fluctuation by the volume-weighted center rows.
 The fine-cell constant test and the affine bound imply mesh-uniform
 enclosed brick Q₂–P_{−1} inf–sup on fixed Cartesian boxes for fitted
-tensor grids with a bounded per-brick aspect ratio.
+tensor grids with arbitrary cell counts and a bounded per-brick aspect
+ratio. The paired plate counts are used only by the Q₂–Q₁ plate layout.
 '''
 source = 'elman2014finite, §3.3.4, (3.100)'
 deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",

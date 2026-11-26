@@ -28,7 +28,7 @@ def stokesBrickTensorTileCount (nx ny nz : ℕ) : Fin 3 → ℕ := ![nx, ny, nz]
 
 /-- The fine brick in a tile, at the two long-axis slots. -/
 def stokesBrickTensorTileCell {nx ny nz : ℕ} (a : StokesBrickTensorTileIndex nx ny nz)
-    (s : Fin 2 × Fin 2) : StokesBrickFineTensorIndex nx ny nz :=
+    (s : Fin 2 × Fin 2) : StokesBrickFineTensorIndex nx (2 * ny) (2 * nz) :=
   (a.1, stokesBrickPairedCellSlot a.2.1 s.1, stokesBrickPairedCellSlot a.2.2 s.2)
 
 /-- All positive normal fine faces across distinct tiles. The two
@@ -75,10 +75,12 @@ def highSlot : Fin 2 × Fin 2 :=
   (if e.axis = 1 then 0 else e.lowSlot.1, if e.axis = 2 then 0 else e.lowSlot.2)
 
 /-- The fine brick on the lower side of the face. -/
-abbrev lowFine : StokesBrickFineTensorIndex nx ny nz := stokesBrickTensorTileCell e.low e.lowSlot
+abbrev lowFine : StokesBrickFineTensorIndex nx (2 * ny) (2 * nz) :=
+  stokesBrickTensorTileCell e.low e.lowSlot
 
 /-- The fine brick on the upper side of the face. -/
-abbrev highFine : StokesBrickFineTensorIndex nx ny nz := stokesBrickTensorTileCell e.high e.highSlot
+abbrev highFine : StokesBrickFineTensorIndex nx (2 * ny) (2 * nz) :=
+  stokesBrickTensorTileCell e.high e.highSlot
 
 /-- Coarse ordinals advance only in the oriented normal direction. -/
 theorem high_coord (k : Fin 3) :
@@ -122,7 +124,8 @@ def atStep (a : StokesBrickTensorTileIndex nx ny nz) (k : Fin 3)
     h, fun hk => ite_eq_left hk, fun hk => ite_eq_left hk⟩
 
 private theorem fineCoord_injective :
-    Function.Injective (stokesBrickFineTensorCoord (nx := nx) (ny := ny) (nz := nz)) := by
+    Function.Injective
+      (stokesBrickFineTensorCoord (nx := nx) (ny := 2 * ny) (nz := 2 * nz)) := by
   intro a b h
   exact Prod.ext (Fin.ext (congrFun h 0))
     (Prod.ext (Fin.ext (congrFun h 1)) (Fin.ext (congrFun h 2)))
@@ -132,8 +135,8 @@ private theorem tileCell_injective :
       stokesBrickTensorTileCell p.1 p.2) := by
   rintro ⟨⟨x, y, z⟩, s, t⟩ ⟨⟨x', y', z'⟩, s', t'⟩ h
   have hx := congrArg Prod.fst h
-  have hy := congrArg (fun i : StokesBrickFineTensorIndex nx ny nz => i.2.1.val) h
-  have hz := congrArg (fun i : StokesBrickFineTensorIndex nx ny nz => i.2.2.val) h
+  have hy := congrArg (fun i : StokesBrickFineTensorIndex nx (2 * ny) (2 * nz) => i.2.1.val) h
+  have hz := congrArg (fun i : StokesBrickFineTensorIndex nx (2 * ny) (2 * nz) => i.2.2.val) h
   change x = x' at hx
   change 2 * y.val + s.val = 2 * y'.val + s'.val at hy
   change 2 * z.val + t.val = 2 * z'.val + t'.val at hz

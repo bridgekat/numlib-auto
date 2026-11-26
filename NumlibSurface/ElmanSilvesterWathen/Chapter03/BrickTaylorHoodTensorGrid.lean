@@ -14,12 +14,12 @@ noncomputable section
 
 local notation "V" => FlowSpace 3
 
-/-- The fine Cartesian cell numbering for a one-by-two-by-two plate tiling. -/
-abbrev StokesBrickFineTensorIndex (nx ny nz : ℕ) := Fin nx × Fin (2 * ny) × Fin (2 * nz)
+/-- The Cartesian cell numbering uses the literal interval count in each direction. -/
+abbrev StokesBrickFineTensorIndex (nx ny nz : ℕ) := Fin nx × Fin ny × Fin nz
 
 /-- The number of fine cells in each physical direction. -/
 def stokesBrickFineTensorCount (nx ny nz : ℕ) : Fin 3 → ℕ :=
-  ![nx, 2 * ny, 2 * nz]
+  ![nx, ny, nz]
 
 /-- The fine-brick lower knot indices, one in each physical direction. -/
 def stokesBrickFineTensorCoord {nx ny nz : ℕ} (i : StokesBrickFineTensorIndex nx ny nz) :
@@ -50,6 +50,10 @@ structure StokesBrickTaylorHoodTensorGrid (M : PoissonBrickMesh Ω I) (nx ny nz 
     poissonBrickCoords (M.linear (cells i)) (M.origin (cells i)) x k =
       2 * ((x k - knot k (stokesBrickFineTensorCoord i k)) /
         (knot k (stokesBrickFineTensorCoord i k + 1) - knot k (stokesBrickFineTensorCoord i k))) - 1
+
+/-- The paired plate layout has twice the plate count in its two long directions. -/
+abbrev StokesBrickTaylorHoodPairedTensorGrid (M : PoissonBrickMesh Ω I) (nx ny nz : ℕ) :=
+  StokesBrickTaylorHoodTensorGrid M nx (2 * ny) (2 * nz)
 
 namespace StokesBrickTaylorHoodTensorGrid
 
