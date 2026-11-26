@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'stokesRectangularOutletNaturalQ1Q1_linearization_of_outflow'
+source = 'elman2014finite, §8.3, (8.50), projection-stabilized Sobolev outlet linearizations'
+
+[[node]]
+id = 'stokesRectangularOutletNaturalQ1P0_linearization_of_outflow'
+source = 'elman2014finite, §8.3, Proposition 8.1, physical jump-stabilized Sobolev outlet linearizations'

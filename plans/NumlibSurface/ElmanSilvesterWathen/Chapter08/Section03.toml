@@ -87,8 +87,11 @@ physical four-cell jump also yields full-pressure bounds on this outlet
 class under the macroelement connectivity condition. On the same fitted
 outlets the weakly solenoidal frozen wind may have arbitrary size when
 its normal velocity trace is nonnegative. The Newton derivative is
-controlled separately in the stiffness metric. Extend to broader mixed
-geometries and characterize cases without a velocity accretivity bound.
+controlled separately in the stiffness metric. Both results hold on
+bounded connected planar Lipschitz domains with whole-side fitted essential
+trace and an exposed open natural region. The Lipschitz Sobolev embedding
+and smooth density are realized by the physical domain. Characterize
+cases without a velocity accretivity bound.
 '''
 deps = ["stabilizedOseenMatrix", "stabilizedNewtonMatrix", "proposition_8_1",
         "stokesFittedQ1P0_linearization_schurBounds", "stokesFittedQ1Q1Linearization_kernel",
@@ -96,7 +99,9 @@ deps = ["stabilizedOseenMatrix", "stabilizedNewtonMatrix", "proposition_8_1",
         "stokesRectangularOutletSubintervalQ1Q1_linearization_schurBounds",
         "stokesRectangularOutletSubintervalQ1P0_linearization_schurBounds",
         "stokesRectangularOutletSubintervalQ1Q1_linearization_of_outflow",
-        "stokesRectangularOutletSubintervalQ1P0_linearization_of_outflow"]
+        "stokesRectangularOutletSubintervalQ1P0_linearization_of_outflow",
+        "stokesRectangularOutletNaturalQ1Q1_linearization_of_outflow",
+        "stokesRectangularOutletNaturalQ1P0_linearization_of_outflow"]
 
 [[node]]
 id = 'stabilizedOseen_continuityResidual'
