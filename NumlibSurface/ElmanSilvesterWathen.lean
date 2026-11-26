@@ -205,6 +205,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularPMinusOnePressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularPMinusOneInstability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularP2StarStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarInteriorBubble
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarFaceBubble
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularJumpStabilization
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularBisectedEdgeFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedMacroelement
@@ -795,6 +796,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.3.3 | `Chapter03.TriangularP2StarStability` | Uniform enriched triangle inf–sup |
 | §§3.3.3 and 3.4.1 | `Chapter03.TriangularTaylorHoodConnected` | Uniform triangular Taylor–Hood inf–sup from overlapping triples |
 | §3.3.4 | `Chapter03.TetrahedralP2StarInteriorBubble` | Quartic bubble and pressure action |
+| §3.3.4 | `Chapter03.TetrahedralP2StarFaceBubble` | Cubic face gluing, oriented flux, and cellwise constant pressure coupling |
 | §3.3 Rectangular assembly | `Chapter03.StokesTensorMappedAssembly` | Exact tensor Gauss assembly of the pressure mass and signed divergence |
 | §3.3.3 and (3.84) | `Chapter03.TriangularRedLiftEnergy` | Uniform inf–sup bound with physical triangular pressure jumps |
 | §3.3.3, Figures 3.18–3.19 | `Chapter03.TriangularRedBoundaryLeaf` | Persistent pressure obstructions under conforming midpoint refinement |
@@ -1091,7 +1093,8 @@ GMRES bound for exact invertible block preconditioning.
   geometric rates on broader mixed-boundary domains, and local estimator efficiency
   beyond the fitted zero-volume-residual cells remain pending. Conforming mixed
   assembly on fitted nonrectangular parallelograms needs a global affine nodal basis.
-  Tetrahedral face-bubble conformity and uniform stability of the enriched pair remain open.
+  The mesh-wide coarse pressure lifting and uniform stability of the enriched
+  tetrahedral pair remain open.
 * **Chapter 4.** Geometric stability and stabilization constants for further mixed
   families and practical multigrid remain pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,

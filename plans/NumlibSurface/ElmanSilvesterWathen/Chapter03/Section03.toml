@@ -173,9 +173,10 @@ kind = 'definition'
 desc = '''
 The tetrahedral P₂* local space has four cubic face bubbles, the quartic interior bubble,
 and fifteen coefficients per component. The physical interior extension lies in H¹₀ and
-its exact pressure pairing detects affine slopes. Match the face-bubble traces, assemble
-intercell pressure tests, and establish uniform stability for this enriched pair and the
-tetrahedral P₂–P₁ pair.
+its exact pressure pairing detects affine slopes. The physical cubic glues across a whole
+interior face and gives the oriented weak flux and exact jump action on cellwise constants.
+Assemble a coarse pressure lift and establish uniform stability for the enriched pair and
+the tetrahedral P₂–P₁ pair.
 The normalized internal-face jump penalty on eight congruent bricks vanishes exactly on constants.
 The unstabilized cubical Q₁–P₀ interior-node transpose has pressure nullity 3k−1 for k≥2 cells per
 direction. A one-by-two-by-two unit-brick Taylor–Hood plate has only the constant pressure mode.
@@ -185,6 +186,7 @@ Establish global brick Q₂–Q₁ and Q₂–P_{−1} stability.
 source = 'elman2014finite, §3.3.4, (3.100)'
 deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "stokesTetrahedronAffineCellPressure_interiorBubble_kernel",
+        "StokesTetrahedronInteriorFace.pressureForm_outwardNormal",
         "stokesBrickMacroelementJump_self_eq_zero_iff", "stokesCubicalPressureOperator_finrank_ker",
         "stokesBrickTaylorHoodPlateAssembled_kernel", "problem_3_9_single_face_append_counterexample"]
 
