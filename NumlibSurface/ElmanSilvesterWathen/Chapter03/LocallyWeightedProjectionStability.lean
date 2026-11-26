@@ -51,6 +51,59 @@ local notation "Q" => stokesMeanZeroPressure Ω
 local notation "Pair" => StokesDiscretePair Ω
 
 set_option synthInstance.maxHeartbeats 200000 in
+-- The family of discrete pressure and velocity spaces has level-dependent norms.
+set_option maxHeartbeats 12000000 in
+-- The locally weighted pressure gradient is computed on the Sobolev representative.
+/-- **Remark 3.28** of [elman2014finite]. On an enclosed family of fitted
+rectangular $Q_1$–$Q_1$ pairs, the locally weighted weak test and the
+cell-average projection yield a mesh-uniform generalized inf–sup bound.
+The meshes have a common aspect bound and matching whole sides. -/
+theorem remark_3_28
+    {I : ℕ → Type*} [∀ n, Fintype (I n)]
+    (M : ∀ n, PoissonRectangleQ1Mesh Ω (I n))
+    (R : ∀ n, PoissonRectangleSideRefinement (M n))
+    (hI : ∀ n, (M n).triangulation.InteriorEdgesSubset)
+    (hcover : ∀ n, frontier (Ω : Set V) ⊆
+      (M n).essentialSides (poissonRectangleDirichletSides (M n) (R n)))
+    (Xh : ℕ → Submodule ℝ U)
+    (hY : ∀ n, stokesRectangleQ1VelocityTestSpace (M n) (R n) (hI n) ≤ Xh n)
+    {ρ : ℝ} (hρ : 1 ≤ ρ) (ha : ∀ n i, ((M n).cells i).aspect ≤ ρ)
+    {L r : ℝ} (hL : 0 ≤ L) (hr : 0 ≤ r) (hΩ : (Ω : Set V) ⊆ Metric.ball 0 r)
+    (hdiv : ∀ p : Q, ∃ u : X, ‖u‖ ≤ L * ‖p‖ ∧ ‖p‖ ^ 2 ≤ stokesPressureForm Ω (p : P) u) :
+    definition_3_27
+      (fun n => (stokesPressureForm Ω).bilinearComp
+        (stokesRectangleQ1MeanZero (M n)).subtypeL (Xh n).subtypeL)
+      (fun n => (stokesRectanglePressureProjectionForm (M n)).bilinearComp
+        (stokesRectangleQ1MeanZero (M n)).subtypeL (stokesRectangleQ1MeanZero (M n)).subtypeL) := by
+  let Qh (n : ℕ) := stokesRectangleQ1MeanZero (M n)
+  let B (n : ℕ) := (stokesPressureForm Ω).bilinearComp (Qh n).subtypeL (Xh n).subtypeL
+  let C (n : ℕ) := (stokesRectanglePressureProjectionForm (M n)).bilinearComp
+    (Qh n).subtypeL (Qh n).subtypeL
+  let err (n : ℕ) (p : Qh n) := ‖(p : P) - stokesRectanglePZeroProjection (M n) p‖
+  obtain ⟨c₁, hc₁, c₂, hc₂, htest⟩ :=
+    exists_lemma_3_15_dual_norm_locally_weighted ρ L r (zero_le_one.trans hρ) hL hr
+  obtain ⟨D, hD, hinv⟩ := exists_stokesRectangleQ1Projection_inverse_locally_weighted
+  have hweak (n : ℕ) (p : Qh n) : c₁ * ‖p‖ - (c₂ * (D * ρ)) * err n p ≤ ‖B n p‖ := by
+    obtain ⟨w, hw, he⟩ := p.property.1
+    let q : (M n).q1Space := ⟨w, hw⟩
+    have heq : weakDeriv w 0 = (p : P) := he
+    have hq : weakDeriv w 0 ∈ Q := heq.symm ▸ p.property.2
+    have ht := htest (M n) (R n) (hI n) (Xh n) (hY n) (hcover n) (ha n) hΩ hdiv w hq
+    have hi := hinv (M n) q hρ (ha n)
+    change stokesRectangleWeightedPressureGradient (M n) w ≤
+      D * ρ * ‖weakDeriv w 0 - stokesRectanglePZeroProjection (M n) (weakDeriv w 0)‖ at hi
+    rw [heq] at ht hi
+    change c₁ * ‖p‖ - c₂ * stokesRectangleWeightedPressureGradient (M n) w ≤ ‖B n p‖ at ht
+    have ht' := (sub_le_sub_left (mul_le_mul_of_nonneg_left hi hc₂.le) (c₁ * ‖p‖)).trans ht
+    simpa only [mul_assoc] using ht'
+  have henergy (n : ℕ) (p : Qh n) : C n p p = err n p ^ 2 :=
+    stokesRectanglePressureProjectionForm_self (M n) p
+  have hdefect (n : ℕ) (p : Qh n) : err n p ≤ Real.sqrt (C n p p) := by
+    rw [henergy, Real.sqrt_sq (norm_nonneg _)]
+  exact stokesUniformStabilization_of_projection_bound B C err hc₁
+    (mul_nonneg hc₂.le (mul_nonneg hD.le (zero_le_one.trans hρ))) hweak hdefect
+
+set_option synthInstance.maxHeartbeats 200000 in
 -- The mixed continuous bilinear maps use both gauged subspaces.
 set_option maxHeartbeats 12000000 in
 -- The physical Q₁ pressure representative is distinct from its L² value.
@@ -78,29 +131,11 @@ theorem exists_stokesRectangleQ1Projection_bStable_locally_weighted
   let B (n : ℕ) := (stokesPressureForm Ω).bilinearComp (Qh n).subtypeL (Xh n).subtypeL
   let C (n : ℕ) := (stokesRectanglePressureProjectionForm (M n)).bilinearComp
     (Qh n).subtypeL (Qh n).subtypeL
-  let err (n : ℕ) (p : Qh n) := ‖(p : P) - stokesRectanglePZeroProjection (M n) p‖
-  obtain ⟨c₁, hc₁, c₂, hc₂, htest⟩ :=
-    exists_lemma_3_15_dual_norm_locally_weighted ρ L r (zero_le_one.trans hρ) hL hr
-  obtain ⟨D, hD, hinv⟩ := exists_stokesRectangleQ1Projection_inverse_locally_weighted
-  have hweak (n : ℕ) (p : Qh n) : c₁ * ‖p‖ - (c₂ * (D * ρ)) * err n p ≤ ‖B n p‖ := by
-    obtain ⟨w, hw, he⟩ := p.property.1
-    let q : (M n).q1Space := ⟨w, hw⟩
-    have heq : weakDeriv w 0 = (p : P) := he
-    have hq : weakDeriv w 0 ∈ Q := heq.symm ▸ p.property.2
-    have ht := htest (M n) (R n) (hI n) (Xh n) (hY n) (hcover n) (ha n) hΩ hdiv w hq
-    have hi := hinv (M n) q hρ (ha n)
-    change stokesRectangleWeightedPressureGradient (M n) w ≤
-      D * ρ * ‖weakDeriv w 0 - stokesRectanglePZeroProjection (M n) (weakDeriv w 0)‖ at hi
-    rw [heq] at ht hi
-    change c₁ * ‖p‖ - c₂ * stokesRectangleWeightedPressureGradient (M n) w ≤ ‖B n p‖ at ht
-    have ht' := (sub_le_sub_left (mul_le_mul_of_nonneg_left hi hc₂.le) (c₁ * ‖p‖)).trans ht
-    simpa only [mul_assoc] using ht'
-  have henergy (n : ℕ) (p : Qh n) : C n p p = err n p ^ 2 :=
+  obtain ⟨δ, hδ, hcontrol⟩ :=
+    remark_3_28 M R hI hcover Xh hY hρ ha hL hr hΩ hdiv
+  have henergy (n : ℕ) (p : Qh n) :
+      C n p p = ‖(p : P) - stokesRectanglePZeroProjection (M n) p‖ ^ 2 :=
     stokesRectanglePressureProjectionForm_self (M n) p
-  have hdefect (n : ℕ) (p : Qh n) : err n p ≤ Real.sqrt (C n p p) := by
-    rw [henergy, Real.sqrt_sq (norm_nonneg _)]
-  obtain ⟨δ, hδ, hcontrol⟩ := stokesUniformStabilization_of_projection_bound B C err hc₁
-    (mul_nonneg hc₂.le (mul_nonneg hD.le (zero_le_one.trans hρ))) hweak hdefect
   obtain ⟨α, hα, hcoer⟩ := exists_stokesZeroBoundaryVelocity_coercivity hr hΩ
   obtain ⟨γ, hγ, hstab⟩ := NonlinearGalerkin.exists_mixed_bStable_of_pressure_control
     hα hδ (norm_nonneg (stokesVelocityForm Ω))

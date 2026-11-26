@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesDiscreteDivergenceFree'
+source = 'elman2014finite, Chapter 3 discussion, discrete divergence-free space'
+
+[[node]]
+id = 'mem_stokesDiscreteDivergenceFree'
+source = 'elman2014finite, Chapter 3 discussion, kernel membership'
+
+[[node]]
+id = 'mixedSaddleOperator'
+source = 'elman2014finite, Chapter 3 discussion, nonsymmetric saddle block'
+
+[[node]]
+id = 'mixedVelocityKernelOperator'
+source = 'elman2014finite, Chapter 3 discussion, restriction to the discrete velocity kernel'
+
+[[node]]
+id = 'mixedSaddleOperator_bijective_iff'
+source = 'elman2014finite, Chapter 3 discussion, exact nonsymmetric solvability criterion'
+
+[[node]]
+id = 'mixedSaddleOperator_bijective_of_two_infSup'
+source = 'elman2014finite, Chapter 3 discussion, separate discrete gradient and divergence bounds'
+
+[[node]]
+id = 'mixedKernelCoercivity'
+source = 'elman2014finite, Chapter 3 discussion, discrete Brezzi kernel coercivity'

@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesStress'
+source = 'elman2014finite, Chapter 3 discussion, total stress'
+
+[[node]]
+id = 'stokesPhysicalTraction'
+source = 'elman2014finite, Chapter 3 discussion, physical traction'
+
+[[node]]
+id = 'constitutiveStokesForms'
+source = 'elman2014finite, Chapter 3 discussion, divergence of the total stress'
+
+[[node]]
+id = 'stokesStress_divergence_eq_zero_iff'
+source = 'elman2014finite, Chapter 3 discussion, stress form of the incompressible equation'
+
+[[node]]
+id = 'stokesStress_eq_lame'
+source = 'elman2014finite, Chapter 3 discussion, Lamé penalty'
+
+[[node]]
+id = 'stokesPhysicalTraction_pressure_shift'
+source = 'elman2014finite, Chapter 3 discussion, pressure shift and traction'

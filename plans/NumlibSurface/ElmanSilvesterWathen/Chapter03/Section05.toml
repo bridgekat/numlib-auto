@@ -94,13 +94,6 @@ source = 'elman2014finite, Remark 3.26'
 deps = ["stokesPressurePoissonMatrices"]
 
 [[node]]
-id = 'remark_3_28'
-kind = 'theorem'
-desc = 'For projection-stabilized Q₁–Q₁, combine the two bounds on s from weak inf-sup and sqrt(c)=‖(I−Π₀)q‖ to obtain s(q)≥c₁/(1+c₃)‖q‖ after renaming constants.'
-source = 'elman2014finite, Remark 3.28, (3.182)–(3.184)'
-deps = ["definition_3_27", "lemma_3_15", "lemma_3_16"]
-
-[[node]]
 id = 'stabilizedSchurRayleigh'
 source = 'elman2014finite, §3.5.2, (3.185)–(3.187)'
 
@@ -140,25 +133,6 @@ kind = 'theorem'
 desc = 'The physical Cartesian checkerboard annihilates the enclosed Q₁ nodal velocity tests and lies outside the constant-pressure line. This gives a second zero mode of the unstabilized pressure coupling. The reported O(h) behavior of the low positive modes and the outflow runs are numerical observations pending an analytic estimate for the stated families.'
 source = 'elman2014finite, Remark 3.31'
 deps = ["stokesQ1P0CartesianCheckerboard_pressureForm_eq_zero", "stokesQ1P0CartesianCheckerboard_ne_constant", "stokesWeightedSingularValues"]
-
-[[node]]
-id = 'constitutiveStokesForms'
-kind = 'theorem'
-desc = 'With constant viscosity μ>0, strain ε=(∇u+(∇u)ᵀ)/2 and stress σ=2με−pI, show div σ=μ(Δu+∇div u)−∇p. For div u=0 this gives the strong Stokes momentum equation, with the natural traction σn. With finite Lamé parameter λ and div u+p/λ=0, eliminate p to obtain σ=2με+λ(div u)I. A conservative force is absorbed by shifting pressure when traction data allow it.'
-source = 'elman2014finite, Chapter 3 discussion following §3.5'
-
-[[node]]
-id = 'pipePoiseuille'
-kind = 'theorem'
-desc = 'In a circular pipe, constant viscosity and constant axial pressure gradient give an axisymmetric purely axial velocity proportional to R²−r² and zero wall velocity. Verify the steady Stokes equations with the two-dimensional radial transverse Laplacian.'
-source = 'elman2014finite, Chapter 3 discussion following §3.5'
-
-[[node]]
-id = 'mixedKernelCoercivity'
-kind = 'theorem'
-desc = 'Define the discrete divergence-free space Zʰ=ker b. State the more general Brezzi result using coercivity of a restricted to Zʰ and the pressure inf-sup condition. For the nonsymmetric block system (A,G;B,0), express the separate trial and test inf-sup hypotheses and the required invertibility of the velocity operator restricted between their kernel spaces.'
-source = 'elman2014finite, Chapter 3 discussion following §3.5'
-deps = ["stokesMixedForms", "discretePressureKernel"]
 
 [[node]]
 id = 'hpMixedStokesStability'

@@ -365,6 +365,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletGradedMesh
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletLift
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedKernelCoercivity
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesConstitutive
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.PipePoiseuille
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.UniformPressureStabilization
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
@@ -864,6 +867,7 @@ GMRES bound for exact invertible block preconditioning.
 | Theorem 3.14 | `Chapter03.LocallyWeightedProjectionRate` | Enclosed projection-stabilized error on graded whole-side fitted rectangular meshes |
 | §3.4.1 Discontinuous pressure cell tests | `Chapter03.RectangularDiscontinuousCellRows`, `Chapter03.RectangularDiscontinuousAssembledRows` | Assembled Q₂ weak divergence rows and the centered cell flux test |
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
+| Chapter 3 discussion | `Chapter03.MixedKernelCoercivity`, `Chapter03.StokesConstitutive`, `Chapter03.PipePoiseuille` | Solvability on the divergence kernel, stress and traction, and circular pipe flow |
 | §4.1 Preconditioned MINRES | `Chapter04.Section01` | Weighted residuals and Uzawa |
 | §4.2 Preconditioning | `Chapter04.Section02`, `Chapter04.StokesStationary`, `Chapter04.StokesPenalty`, `Chapter04.StokesErrorNorm`, `Chapter04.TensorPressureMass`, `Chapter04.TriangularPressureMass`, `Chapter04.ChebyshevPressure`, `Chapter04.PressurePCG`, `Chapter04.TwoIntervalMinimax` | Schur bounds, error norms, pressure mass, and MINRES |
 | §4.2.4 MINRES convergence | `Chapter04.MinresIterationScaling`, `Chapter04.MinresIntervalEnclosures` | Residual tolerances and spectral enclosures |

@@ -11,3 +11,7 @@ source = 'elman2014finite, Theorem 3.14, (3.139)'
 [[node]]
 id = 'exists_stokesRectangleQ1Projection_bStable_of_regularOpen'
 source = 'elman2014finite, Theorem 3.14, physical enclosed velocity space'
+
+[[node]]
+id = 'remark_3_28'
+source = 'elman2014finite, Remark 3.28, (3.182)–(3.184), physical graded rectangular Q₁–Q₁'
