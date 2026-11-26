@@ -2,9 +2,11 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.Analysis.Sobolev.Boundary.LipschitzBoundarySupport
 import Numlib.Analysis.Sobolev.DenyLions
 import Numlib.LinearAlgebra.Matrix.SaddlePoint
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PoissonRectangleRefinement
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleLipschitzGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementMassConservation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 
@@ -1264,6 +1266,212 @@ theorem stokesStepVelocityNodalData_vertex_sq {m : ℕ} (hm : 0 < m)
       simp [stepVelocityData, step_vertex_injective hm, hnot w.2]
     rw [heval]
     simp [hnot]
+
+section StepGeometry
+
+/-- The open backward-facing step equals the interior of its closure. -/
+theorem stokesStepDomain_regularOpen : interior (closure stepDomain) = stepDomain := by
+  let R : PoissonRectangle := ⟨planeVector 2 0, 6, 2, by norm_num, by norm_num⟩
+  let C : Set V := {x | 0 ≤ max (x 0) (x 1)}
+  have hc : IsClosed C := isClosed_le continuous_const
+    ((EuclideanSpace.proj (0 : Fin 2)).continuous.max (EuclideanSpace.proj 1).continuous)
+  have hm (x : V) : x ∈ (R.cell : Set V) ↔
+      (-1 < x 0 ∧ x 0 < 5) ∧ -1 < x 1 ∧ x 1 < 1 := by
+    rw [R.mem_cell_iff_coords, Fin.forall_fin_two]
+    norm_num [R, PoissonRectangle.coordLower, PoissonRectangle.coordUpper]
+  have hC (x : V) (hx : x ∈ interior C) : 0 < x 0 ∨ 0 < x 1 := by
+    by_contra! h
+    let f (t : ℝ) : V := x - t • planeVector 1 1
+    have hfc : Continuous f := continuous_const.sub (continuous_id.smul continuous_const)
+    have hf : (0 : ℝ) ∈ f ⁻¹' interior C := by simpa [f] using hx
+    obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp (isOpen_interior.preimage hfc) 0 hf
+    have ht : r / 2 ∈ Metric.ball (0 : ℝ) r := by
+      rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos (half_pos hr)]
+      exact half_lt_self hr
+    have hz : f (r / 2) ∈ C := interior_subset (hball ht)
+    have hz₀ : f (r / 2) 0 < 0 := by
+      dsimp [f]
+      simp only [planeVector_zero_coord, mul_one]
+      linarith only [h.1, hr]
+    have hz₁ : f (r / 2) 1 < 0 := by
+      dsimp [f]
+      simp only [planeVector_one_coord, mul_one]
+      linarith only [h.2, hr]
+    exact (not_le_of_gt (max_lt hz₀ hz₁)) hz
+  refine Subset.antisymm ?_ (isOpen_stepDomain.subset_interior_iff.mpr subset_closure)
+  have hs : stepDomain ⊆ closure (R.cell : Set V) ∩ C := by
+    rintro x ⟨hx, hcut⟩
+    refine ⟨subset_closure ((hm x).2 hx), ?_⟩
+    change 0 ≤ max (x 0) (x 1)
+    by_contra! h
+    exact hcut ⟨(lt_of_le_of_lt (le_max_left _ _) h).le, (lt_of_le_of_lt (le_max_right _ _) h).le⟩
+  have hsubset := interior_mono (closure_minimal hs (isClosed_closure.inter hc))
+  rw [interior_inter, R.regularOpen_cell] at hsubset
+  intro x hx
+  obtain ⟨hrect, hcorner⟩ := hsubset hx
+  refine ⟨(hm x).1 hrect, ?_⟩
+  rintro ⟨hx₀, hx₁⟩
+  rcases hC x hcorner with hpos | hpos
+  · exact hpos.not_ge hx₀
+  · exact hpos.not_ge hx₁
+
+set_option maxHeartbeats 3500000 in
+-- The active cells are upward closed in the two Cartesian index coordinates.
+/-- At two occupied opposite corners of the physical step mesh, at least
+one intervening slot is occupied. -/
+theorem stokesStepQ1Mesh_noPinchedVertices {m : ℕ} (hm : 0 < m) :
+    PoissonRectangleNoPinchedVertices (stokesStepQ1Mesh hm) := by
+  let M := stokesStepQ1Mesh hm
+  have hbase₀ (z : M.Vertex) (p q : StokesStepCell m)
+      (hp : (stokesStepRectangle hm p).vertex 0 = z.val)
+      (hq : (stokesStepRectangle hm q).vertex 2 = z.val) :
+      ∃ v : StokesStepCell m, (stokesStepRectangle hm v).vertex 1 = z.val := by
+    have he := hp.trans hq.symm
+    rw [stokesStepRectangle_vertex, stokesStepRectangle_vertex] at he
+    change stokesStepVertex m p.val.1.val p.val.2.val =
+      stokesStepVertex m (q.val.1.val + 1) (q.val.2.val + 1) at he
+    have h := (step_vertex_injective hm).mp he
+    let v : StokesStepCell m := ⟨(q.val.1, p.val.2), by
+      rcases q.property with hcol | hrow
+      · exact Or.inl hcol
+      · exact Or.inr (by change m ≤ p.val.2.val; omega)⟩
+    refine ⟨v, ?_⟩
+    rw [← hp]
+    rw [stokesStepRectangle_vertex, stokesStepRectangle_vertex]
+    change stokesStepVertex m (q.val.1.val + 1) p.val.2.val =
+      stokesStepVertex m p.val.1.val p.val.2.val
+    exact (step_vertex_injective hm).mpr ⟨h.1.symm, rfl⟩
+  have hbase₁ (z : M.Vertex) (p q : StokesStepCell m)
+      (hp : (stokesStepRectangle hm p).vertex 1 = z.val)
+      (hq : (stokesStepRectangle hm q).vertex 3 = z.val) :
+      ∃ v : StokesStepCell m, (stokesStepRectangle hm v).vertex 0 = z.val := by
+    have he := hp.trans hq.symm
+    rw [stokesStepRectangle_vertex, stokesStepRectangle_vertex] at he
+    change stokesStepVertex m (p.val.1.val + 1) p.val.2.val =
+      stokesStepVertex m q.val.1.val (q.val.2.val + 1) at he
+    have h := (step_vertex_injective hm).mp he
+    let v : StokesStepCell m := ⟨(q.val.1, p.val.2), by
+      rcases p.property with hcol | hrow
+      · exact Or.inl (by change m ≤ q.val.1.val; omega)
+      · exact Or.inr hrow⟩
+    refine ⟨v, ?_⟩
+    rw [← hp]
+    rw [stokesStepRectangle_vertex, stokesStepRectangle_vertex]
+    change stokesStepVertex m q.val.1.val p.val.2.val =
+      stokesStepVertex m (p.val.1.val + 1) p.val.2.val
+    exact (step_vertex_injective hm).mpr ⟨h.1.symm, rfl⟩
+  intro z k
+  fin_cases k
+  · rintro ⟨p, hp⟩ ⟨q, hq⟩
+    exact Or.inl (hbase₀ z p q hp hq)
+  · rintro ⟨p, hp⟩ ⟨q, hq⟩
+    exact Or.inr (hbase₁ z p q hp hq)
+  · rintro ⟨p, hp⟩ ⟨q, hq⟩
+    exact Or.inr (hbase₀ z q p hq hp)
+  · rintro ⟨p, hp⟩ ⟨q, hq⟩
+    exact Or.inl (hbase₁ z q p hq hp)
+
+/-- The actual backward-facing step of Example 3.1.2 has Lipschitz boundary. -/
+theorem stokesStepDomain_isLipschitzDomain : IsLipschitzDomain (d := 1) stepDomain := by
+  let M := stokesStepQ1Mesh (m := 1) (by decide)
+  exact poissonRectangle_isLipschitzDomain_of_noPinchedVertices M
+    (M.toPoissonRectanglePartition.closure_eq_iUnion_closedCells ▸ stokesStepDomain_regularOpen)
+    (stokesStepQ1Mesh_noPinchedVertices (by decide))
+
+/-- The open Sobolev domain of the physical backward-facing step. -/
+def stokesStepOpenDomain : Opens V := ⟨stepDomain, isOpen_stepDomain⟩
+
+/-- The backward-facing step is spatially bounded. -/
+theorem stokesStepDomain_bounded : Bornology.IsBounded stepDomain :=
+  Metric.isBounded_closedBall.subset
+    ((show stepDomain ⊆ (EuclideanSpace.rect (-1) 5 (-1) 1 : Set V) from
+      fun _ hx => EuclideanSpace.mem_rect.mpr ⟨hx.1.1.1, hx.1.1.2, hx.1.2.1, hx.1.2.2⟩).trans
+      (EuclideanSpace.rect_subset_closedBall _ _ _ _))
+
+/-- The step has one connected fluid region. -/
+theorem stokesStepDomain_isConnected : IsConnected stepDomain := by
+  refine ⟨⟨planeVector 1 0, ?_⟩, stepDomain_isPreconnected⟩
+  norm_num [stepDomain, planeVector_zero_coord, planeVector_one_coord]
+
+/-- The physical surface measure and normal of the backward-facing step. -/
+def stokesStepBoundaryData : BoundaryData stokesStepOpenDomain :=
+  stokesStepDomain_isLipschitzDomain.boundaryData stokesStepDomain_bounded
+
+/-- The physical Sobolev trace of the backward-facing step. -/
+def stokesStepTraceFamily : stokesStepBoundaryData.TraceFamily :=
+  stokesStepDomain_isLipschitzDomain.traceFamily stokesStepDomain_bounded
+
+/-- The essential inlet and walls are a measurable part of the step boundary. -/
+theorem measurableSet_stokesStepEssential (A : ℝ) :
+    MeasurableSet (example_3_1_2 A).essentialBoundary := by
+  have hh : IsClosed {x : V | x 0 = 5} :=
+    isClosed_eq (EuclideanSpace.proj (0 : Fin 2)).continuous continuous_const
+  exact isClosed_frontier.measurableSet.diff
+    (hh.measurableSet.inter
+      (isOpen_Ioo.preimage (EuclideanSpace.proj (1 : Fin 2)).continuous).measurableSet)
+
+private theorem step_midOutlet_mem_frontier : planeVector 5 0 ∈ frontier stepDomain := by
+  have hc := step_vertex_closed (m := 1) (by decide) (i := 6) (j := 1)
+    (by decide) (by decide) (by decide) (by decide) (by decide : 1 < 6 ∨ 1 < 1)
+  have hp : stokesStepVertex 1 6 1 = planeVector 5 0 := by
+    norm_num [stokesStepVertex, stokesStepWidth]
+  rw [hp] at hc
+  rw [isOpen_stepDomain.frontier_eq]
+  exact ⟨hc, by norm_num [stepDomain, planeVector_zero_coord, planeVector_one_coord]⟩
+
+private theorem step_topPoint_mem_frontier : planeVector 1 1 ∈ frontier stepDomain := by
+  have hc := step_vertex_closed (m := 1) (by decide) (i := 2) (j := 2)
+    (by decide) (by decide) (by decide) (by decide) (by decide : 1 < 2 ∨ 1 < 2)
+  have hp : stokesStepVertex 1 2 2 = planeVector 1 1 := by
+    norm_num [stokesStepVertex, stokesStepWidth]
+  rw [hp] at hc
+  rw [isOpen_stepDomain.frontier_eq]
+  exact ⟨hc, by norm_num [stepDomain, planeVector_zero_coord, planeVector_one_coord]⟩
+
+/-- The essential part of the physical step surface has positive measure. -/
+theorem stokesStepEssential_measure_pos (A : ℝ) :
+    0 < stokesStepBoundaryData.σ (example_3_1_2 A).essentialBoundary := by
+  let O : Set V := {x | x 0 ≠ 5}
+  have hO : IsOpen O := (isClosed_eq (EuclideanSpace.proj (0 : Fin 2)).continuous
+    continuous_const).isOpen_compl
+  have hne : (O ∩ frontier stepDomain).Nonempty :=
+    ⟨planeVector 1 1, by norm_num [O, planeVector_zero_coord], step_topPoint_mem_frontier⟩
+  have hpos : 0 < stokesStepBoundaryData.σ O :=
+    stokesStepDomain_isLipschitzDomain.boundaryData_σ_pos_of_isOpen
+      stokesStepDomain_bounded hO hne
+  refine hpos.trans_le (measure_mono_ae ?_)
+  filter_upwards [stokesStepBoundaryData.ae_mem_frontier] with x hx hxo
+  exact ⟨hx, fun h => hxo h.1⟩
+
+/-- An ambient open neighborhood of the center of the physical right outlet
+meets the frontier only in the natural part of Example 3.1.2. -/
+theorem stokesStep_exists_openNaturalOutlet (A : ℝ) :
+    ∃ O : Set V, IsOpen O ∧ frontier stepDomain ∩ O ⊆ (example_3_1_2 A).essentialBoundaryᶜ ∧
+      (O ∩ frontier stepDomain).Nonempty := by
+  let O : Set V := {x | 4 < x 0} ∩ (EuclideanSpace.proj (1 : Fin 2)) ⁻¹' Ioo (-1 : ℝ) 1
+  have hO : IsOpen O := (isOpen_lt continuous_const
+    (EuclideanSpace.proj (0 : Fin 2)).continuous).inter
+    (isOpen_Ioo.preimage (EuclideanSpace.proj (1 : Fin 2)).continuous)
+  refine ⟨O, hO, ?_, ⟨planeVector 5 0, ?_, step_midOutlet_mem_frontier⟩⟩
+  · intro x hx hessential
+    have hc : x ∈ closure stepDomain := frontier_subset_closure hx.1
+    have hsub : stepDomain ⊆ {y : V | y 0 ≤ 5} := fun _ h => h.1.1.2.le
+    have hle : x 0 ≤ 5 := closure_minimal hsub
+      (isClosed_le (EuclideanSpace.proj (0 : Fin 2)).continuous continuous_const) hc
+    rcases hle.eq_or_lt with he | hl
+    · exact hessential.2 ⟨he, hx.2.2⟩
+    · have hini : x ∈ stepDomain := by
+        refine ⟨⟨⟨?_, hl⟩, hx.2.2⟩, ?_⟩
+        · have ht : 4 < x 0 := hx.2.1
+          linarith
+        · intro h
+          have ht : 4 < x 0 := hx.2.1
+          linarith only [h.1, ht]
+      exact (isOpen_stepDomain.frontier_eq ▸ hx.1).2 hini
+  · norm_num [O, planeVector_zero_coord, planeVector_one_coord]
+
+
+end StepGeometry
 
 end
 end ElmanSilvesterWathen.Chapter03

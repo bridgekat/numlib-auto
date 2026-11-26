@@ -139,3 +139,47 @@ source = 'elman2014finite, Remark 3.31, closed physical cell coordinate interval
 [[node]]
 id = 'stokesStepVelocityNodalData_vertex_sq'
 source = 'elman2014finite, Remark 3.31, exact free-node values of the fitted assembly'
+
+[[node]]
+id = 'stokesStepDomain_regularOpen'
+source = 'elman2014finite, Example 3.1.2, regular-open step geometry'
+
+[[node]]
+id = 'stokesStepQ1Mesh_noPinchedVertices'
+source = 'elman2014finite, Example 3.1.2, physical rectangular vertex geometry'
+
+[[node]]
+id = 'stokesStepDomain_isLipschitzDomain'
+source = 'elman2014finite, Example 3.1.2, Lipschitz boundary of the physical step'
+
+[[node]]
+id = 'stokesStepOpenDomain'
+source = 'elman2014finite, Example 3.1.2, open Sobolev domain'
+
+[[node]]
+id = 'stokesStepDomain_bounded'
+source = 'elman2014finite, Example 3.1.2, bounded step geometry'
+
+[[node]]
+id = 'stokesStepDomain_isConnected'
+source = 'elman2014finite, Example 3.1.2, connected fluid region'
+
+[[node]]
+id = 'stokesStepBoundaryData'
+source = 'elman2014finite, Example 3.1.2, physical step surface and normal'
+
+[[node]]
+id = 'stokesStepTraceFamily'
+source = 'elman2014finite, Example 3.1.2, physical step Sobolev trace'
+
+[[node]]
+id = 'measurableSet_stokesStepEssential'
+source = 'elman2014finite, Example 3.1.2, essential inlet and walls'
+
+[[node]]
+id = 'stokesStepEssential_measure_pos'
+source = 'elman2014finite, Example 3.1.2, positive essential surface measure'
+
+[[node]]
+id = 'stokesStep_exists_openNaturalOutlet'
+source = 'elman2014finite, Example 3.1.2, exposed right outlet of the actual step'
