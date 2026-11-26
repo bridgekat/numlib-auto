@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'example_3_1_2_existsUnique_weakSolution'
+source = 'elman2014finite, Example 3.1.2, existence and uniqueness of the weak velocity and full pressure'

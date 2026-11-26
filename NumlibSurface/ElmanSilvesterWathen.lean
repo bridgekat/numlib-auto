@@ -416,6 +416,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianEnvelopeTents
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianRectangularOutlet
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianOutletSchurLower
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepCartesian
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepInletLift
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepWeakSolution
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepTentSpectrum
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepSchurLower
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesPressureRefinementModes
@@ -1179,6 +1181,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.3.3 and (3.84) | `Chapter03.TriangularRedLiftEnergy` | Uniform inf–sup bound with physical triangular pressure jumps |
 | Definitions 1.15 and 1.31, §3.3.3 | `Chapter03.TriangularRedConstruction` | Conforming midpoint refinement and explicit pressure obstructions as the mesh size tends to zero |
 | §3.4 Mixed approximation error | `Chapter03.Section04`, `Chapter03.EnclosedTaylorHoodRate` | Mixed forms, quasi-optimality and the enclosed rectangular Taylor–Hood rate |
+| Example 3.1.2 | `Chapter03.StokesStepWeakSolution` | Unique physical weak Stokes velocity and full pressure for the prescribed inlet, stationary walls, and zero outlet traction |
 | Remark 3.10 | `Chapter03.StokesCornerApproximationLower` | Conditional velocity energy lower bound from a nonzero homogeneous mode on the fitted step corner cell |
 | Lemma 3.7 | `Chapter03.FittedQuadrilateralCompactMacroelement`, `Chapter03.QuadrilateralMacroelementSimilarity`, `Chapter03.TrapezoidPairMacroelement`, `Chapter03.QuadrilateralMacroelementNeighborhood`, `Chapter03.QuadrilateralVertexUniformInfSup`, `Chapter03.FourCellQuadrilateralMacroelement`, `Chapter03.RectangularQ2Q1LocalInfSup` | Compact fitted quadrilateral families, physical similarity transport, and whole-side trapezoid and rectangular pairs |
 | §3.4 Triangular Taylor–Hood approximation | `Chapter03.TriangularTaylorHoodRate` | Second-order enclosed velocity and pressure error for weak Sobolev solutions |
