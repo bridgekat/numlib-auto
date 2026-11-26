@@ -9,8 +9,7 @@ id = "CG.energyNorm_error_le_spectralMinimax"
 
 [[node]]
 id = "CG.exists_eq_spectralMinimax"
-kind = "theorem"
-desc = '''Produce an attaining initial error using an extremal minimax certificate for the real spectrum.'''
+source = "liesen2013krylov, Theorem 5.6.6, equality in (5.6.19)"
 
 [[node]]
 id = "CG.energyNorm_error_le_truncated"

@@ -3,7 +3,6 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Order.Interval.Finset.Fin
-import Numlib.Approximation.FiniteMinimaxWeights
 import Numlib.Krylov.Convergence.CG
 import Numlib.Krylov.Convergence.CGError
 import Numlib.Krylov.Convergence.CGSpectrum
@@ -248,54 +247,8 @@ theorem theorem_5_6_6_sharp [FiniteDimensional 𝕜 E] {N : ℕ} [NeZero N]
     ∃ y₀ : E, energyNorm A (x - y₀) = 1 ∧
       energyNorm A (x - (CG.iterate A b y₀ n).x) / energyNorm A (x - y₀) =
         ⨅ p : {p : 𝕜[X] // p.degree ≤ n ∧ p.eval 0 = 1},
-          ⨆ i, ‖p.1.eval (hA.isSymmetric.eigenvalues hN i : 𝕜)‖ := by
-  let μ := hA.isSymmetric.eigenvalues hN
-  let B := hA.isSymmetric.eigenvectorBasis hN
-  let M : ℝ := ⨅ p : {p : 𝕜[X] // p.degree ≤ n ∧ p.eval 0 = 1},
-    ⨆ i, ‖p.1.eval (μ i : 𝕜)‖
-  obtain ⟨w, hw, hsum, hmin⟩ :=
-    Polynomial.exists_probability_weights_eval_minimax_sq_le (fun i => (μ i : 𝕜)) n
-  have hμ (i : Fin N) : 0 < μ i := by
-    simpa only [RCLike.ofReal_re] using
-      hA.re_pos_of_hasEigenvalue (hA.isSymmetric.hasEigenvalue_eigenvalues hN i)
-  let e := B.repr.symm (WithLp.toLp 2 (fun i => (Real.sqrt (w i / μ i) : 𝕜)))
-  have hre (i : Fin N) : B.repr e i = (Real.sqrt (w i / μ i) : 𝕜) := by
-    have h := B.repr.apply_symm_apply (WithLp.toLp 2 (fun i => (Real.sqrt (w i / μ i) : 𝕜)))
-    exact congrArg (fun z : EuclideanSpace 𝕜 (Fin N) => z i) h
-  have hmode (i : Fin N) : μ i * ‖B.repr e i‖ ^ 2 = w i := by
-    rw [hre, RCLike.norm_ofReal, sq_abs, Real.sq_sqrt (div_nonneg (hw i) (hμ i).le)]
-    field_simp [(hμ i).ne']
-  have hnorm_sq : energyNorm A e ^ 2 = 1 := by
-    rw [hA.energyNorm_sq, hA.isSymmetric.re_inner_apply_self_eq_sum hN]
-    change (∑ i, μ i * ‖B.repr e i‖ ^ 2) = _
-    simp only [hmode, hsum]
-  have hnorm : energyNorm A e = 1 := by
-    nlinarith [energyNorm_nonneg A e]
-  let y₀ := x - e
-  have he : x - y₀ = e := sub_sub_cancel x e
-  have hg := CG.isGalerkinIterate b y₀ hA n
-  obtain ⟨p, hp, hp₀, hres⟩ := exists_residual_poly hg.mem
-  have herr := error_eq_aeval_of_injective hA.isCoercive.injective hx hres
-  rw [he] at herr
-  have hsquare : energyNorm A (x - (CG.iterate A b y₀ n).x) ^ 2 =
-      ∑ i, w i * ‖p.eval (μ i : 𝕜)‖ ^ 2 := by
-    rw [herr, hA.energyNorm_sq, hA.isSymmetric.re_inner_apply_self_eq_sum hN]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    have hrep : B.repr (aeval A p e) i = p.eval (μ i : 𝕜) * B.repr e i :=
-      hA.isSymmetric.repr_aeval_apply hN p e i
-    change μ i * ‖B.repr (aeval A p e) i‖ ^ 2 = _
-    rw [hrep, norm_mul, mul_pow, mul_left_comm, hmode, mul_comm]
-  have hupper := CG.energyNorm_error_le_spectralMinimax (x₀ := y₀) hN hA hx n
-  rw [he, hnorm, div_one] at hupper
-  change energyNorm A (x - (CG.iterate A b y₀ n).x) ≤ M at hupper
-  have hnonneg := energyNorm_nonneg A (x - (CG.iterate A b y₀ n).x)
-  have hlower : M ≤ energyNorm A (x - (CG.iterate A b y₀ n).x) := by
-    apply (sq_le_sq₀ (hnonneg.trans hupper) hnonneg).1
-    rw [hsquare]
-    exact hmin p hp hp₀
-  refine ⟨y₀, by rw [he, hnorm], ?_⟩
-  rw [he, hnorm, div_one]
-  exact hupper.antisymm hlower
+          ⨆ i, ‖p.1.eval (hA.isSymmetric.eigenvalues hN i : 𝕜)‖ :=
+  CG.exists_eq_spectralMinimax hN hA hx n
 
 /-- **Corollary 5.6.7** of [liesen2013krylov]. Let $A$ be symmetric on an inner product space over
 the real or complex numbers with quadratic form between $\alpha\|v\|^2$ and $\beta\|v\|^2$, where
