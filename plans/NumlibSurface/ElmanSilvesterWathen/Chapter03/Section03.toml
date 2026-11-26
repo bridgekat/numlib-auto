@@ -191,7 +191,10 @@ Finite conforming meshes of a Lipschitz domain have connected whole-facet vertex
 stars and the exterior-facet anchors at essential vertices. Shape-regular chart
 bounds give uniform volume, gradient and facet residual estimates for the actual
 homogeneous averaging map. On a fixed bounded connected Lipschitz domain the
-resulting physical enriched pair has a mesh-uniform inf–sup constant. The tetrahedral P₂–P₁ stability theorem also remains open.
+resulting physical enriched pair has a mesh-uniform inf–sup constant. The unenriched tetrahedral P₂–P₁ pair has a mesh-uniform inf–sup constant on a
+fixed bounded connected Lipschitz domain when the local free midpoint edges
+connect all four vertices of every cell and the shape bound holds. The wider
+mesh classes without this local condition remain open.
 The normalized internal-face jump penalty on eight congruent bricks vanishes exactly on constants.
 The unstabilized cubical Q₁–P₀ interior-node transpose has pressure nullity 3k−1 for k≥2 cells per
 direction. A one-by-two-by-two unit-brick Taylor–Hood plate has only the constant pressure mode.
@@ -218,6 +221,15 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "exists_stokesTetrahedron_affineFacetTransfer_of_shape",
         "stokesTetrahedronInteriorFacetGraph_connected",
         "stokesTetrahedronP2StarPMinusOne_uniformInfSup_of_shape",
+        "stokesTetrahedronP2Node_edge_match",
+        "stokesTetrahedron_midpoint_free_of_interior_vertex",
+        "stokesTetrahedronP2Velocity",
+        "IsTetrahedronTaylorHoodPressure",
+        "stokesTetrahedronChordTest_pressureForm",
+        "stokesTetrahedronP1Derivative_sq_le_chordEnergy",
+        "stokesTetrahedronChordTest_energy_le",
+        "exists_stokesTetrahedronTaylorHood_weightedPressureGradient_le",
+        "stokesTetrahedronTaylorHood_uniformInfSup",
         "stokesBrickMacroelementJump_self_eq_zero_iff", "stokesCubicalPressureOperator_finrank_ker",
         "stokesBrickTaylorHoodPlateAssembled_kernel", "problem_3_9_single_face_append_counterexample"]
 

@@ -57,7 +57,9 @@ private theorem grad_sq_sub_le {A : Opens V} (u v : H A) :
   exact (pow_le_pow_left₀ (norm_nonneg _) (norm_sub_le _ _) 2).trans
     (by nlinarith only [sq_nonneg (‖x‖ - ‖y‖)])
 
-private theorem grad_sq_le_of_deriv_bound (i : I) (u : H (K(i))) {f : V → ℝ}
+/-- The weak gradient energy of a smooth cell representative is bounded
+by its squared derivative bound times three times the physical cell volume. -/
+theorem stokesTetrahedronCell_gradNorm_sq_le_of_fderiv_bound (i : I) (u : H (K(i))) {f : V → ℝ}
     (hf : ContDiff ℝ 1 f) (hrep : fn u =ᵐ[Vμ(i)] f) {B : ℝ}
     (hbound : ∀ x ∈ (K(i) : Set V), ‖fderiv ℝ f x‖ ≤ B) :
     gradNorm u ^ 2 ≤ 3 * (volume.real (K(i) : Set V) * B ^ 2) := by
@@ -236,7 +238,7 @@ private theorem component_local_bounds [Fintype I] (u : U₀) (k : Fin 3) (i : I
     refine (mul_le_mul_of_nonneg_left (add_le_add hfbound (hpart.trans hgbound))
       (show 0 ≤ (2 : ℝ) by norm_num)).trans_eq ?_
     ring
-  · have hd := grad_sq_le_of_deriv_bound M i _ hp hrep
+  · have hd := stokesTetrahedronCell_gradNorm_sq_le_of_fderiv_bound M i _ hp hrep
       (fun x _ => (hder x).fderiv.symm ▸ hDnorm)
     refine hd.trans ?_
     rw [mul_pow, mul_pow, Real.sq_sqrt harg]

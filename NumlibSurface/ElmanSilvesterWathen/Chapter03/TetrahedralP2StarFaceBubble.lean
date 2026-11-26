@@ -1659,6 +1659,20 @@ theorem stokesTetrahedronCell_volume_real (i : I) :
     volume.real (K i) = |LinearMap.det (M.linear i : V →ₗ[ℝ] V)| / 6 :=
   cellVolume_real M i
 
+/-- The physical product of two distinct barycentric coordinates integrates
+to one twentieth of the cell volume. -/
+theorem stokesTetrahedronBarycentric_pair_integral (i : I) {r s : Fin 4} (hrs : r ≠ s) :
+    (∫ x in K i, stokesTetrahedronPhysicalBarycentric M i r x *
+      stokesTetrahedronPhysicalBarycentric M i s x) = volume.real (K i) / 20 := by
+  rw [cellVolume_real, integral_cell_pullback]
+  change |LinearMap.det (M.linear i : V →ₗ[ℝ] V)| *
+    (∫ x in (Kref : Set V), referenceBarycentric r ((M.linear i).symm
+      (M.linear i x + M.origin i - M.origin i)) * referenceBarycentric s ((M.linear i).symm
+        (M.linear i x + M.origin i - M.origin i))) = _
+  simp_rw [add_sub_cancel_right, ContinuousLinearEquiv.symm_apply_apply]
+  rw [referenceBarycentric_pair_integral hrs]
+  ring
+
 private theorem one_le_barycentricDerivative_mul_chartNorm (i : I) (r : Fin 4) :
     1 ≤ ‖Dλ(i, r)‖ * ‖(M.linear i).toContinuousLinearMap‖ := by
   have href : ∃ k : Fin 3, |referenceBarycentricDerivative r (single k 1)| = 1 := by

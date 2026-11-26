@@ -15,3 +15,7 @@ source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
 [[node]]
 id = 'stokesTetrahedronP2StarPMinusOne_uniformInfSup_of_shape'
 source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronCell_gradNorm_sq_le_of_fderiv_bound'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'

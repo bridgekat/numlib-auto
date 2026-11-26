@@ -225,6 +225,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarAveraging
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarVertexStars
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarNodalDiscrepancy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarUniformAveraging
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralTaylorHoodEdges
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralTaylorHoodSpaces
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralTaylorHoodMoments
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralTaylorHoodPressureControl
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralTaylorHoodEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralTaylorHoodStability
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralTaylorHoodInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularJumpStabilization
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularBisectedEdgeFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedMacroelement
@@ -953,6 +960,13 @@ GMRES bound for exact invertible block preconditioning.
 | §3.3.4 | `Chapter03.TetrahedralP2StarVertexStars` | Whole-facet vertex stars and exterior facets of conforming tetrahedral meshes |
 | §3.3.4 | `Chapter03.TetrahedralP2StarNodalDiscrepancy` | Shape-uniform discrepancies of physical cell-mean nodal coefficients |
 | §3.3.4 | `Chapter03.TetrahedralP2StarUniformAveraging` | Uniform affine averaging, physical facet residuals and tetrahedral inf–sup |
+| §3.3.4 | `Chapter03.TetrahedralTaylorHoodEdges` | Physical quadratic midpoint identity and global chord coefficients |
+| §3.3.4 | `Chapter03.TetrahedralTaylorHoodSpaces` | Conforming unenriched velocity and continuous affine pressure spaces |
+| §3.3.4 | `Chapter03.TetrahedralTaylorHoodMoments` | Exact physical pressure work of assembled quadratic edge tests |
+| §3.3.4 | `Chapter03.TetrahedralTaylorHoodPressureControl` | Chart-scaled pressure gradient control from connected free edges |
+| §3.3.4 | `Chapter03.TetrahedralTaylorHoodEnergy` | Shape-uniform Dirichlet energy of the assembled quadratic test |
+| §3.3.4 | `Chapter03.TetrahedralTaylorHoodStability` | Uniform weighted pressure estimate and physical pressure residual bound |
+| §3.3.4 | `Chapter03.TetrahedralTaylorHoodInfSup` | Uniform inf–sup on the connected-free-edge mesh class |
 | §3.3 Rectangular assembly | `Chapter03.StokesTensorMappedAssembly` | Exact tensor Gauss assembly of the pressure mass and signed divergence |
 | Theorem 3.11, fitted rectangular outlet | `Chapter03.FittedQ1PZeroOutletStability`, `Chapter03.FittedQ1PZeroOutletRate` | Uniform full-pressure ideal jump stability and the first-order physical error estimate |
 | §1.4.2 and §3.3 | `Chapter03.ParallelogramStokesAssembly` | Conforming mapped pressure mass and signed divergence assembly on parallelograms |
@@ -1291,6 +1305,9 @@ GMRES bound for exact invertible block preconditioning.
   bounds give uniform volume, gradient and facet residual estimates for the actual
   homogeneous averaging map. On a fixed bounded connected Lipschitz domain the
   resulting physical enriched pair has a mesh-uniform inf–sup constant.
+  The unenriched tetrahedral pair has a uniform inf–sup bound under the shape bound
+  and connected free midpoint edges on every cell of a fixed bounded connected
+  Lipschitz domain. The wider mesh classes remain open.
 * **Chapter 4.** Geometric stability and stabilization constants for further mixed
   families and practical multigrid remain pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,
