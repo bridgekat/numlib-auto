@@ -1,0 +1,37 @@
+namespace = 'ElmanSilvesterWathen.Chapter10'
+
+[[node]]
+id = 'rectangularQ2Mass_assembly'
+source = 'elman2014finite, Section 10.3, Eq. (10.40), physical scalar assembly'
+
+[[node]]
+id = 'rectangularQ2Mass_diagonalBounds'
+source = 'elman2014finite, Section 10.3, discussion after Eq. (10.41), scalar comparison'
+
+[[node]]
+id = 'rectangularQ2VelocityMass_eq_blockDiagonal'
+source = 'elman2014finite, Section 10.3, Eq. (10.40), component mass blocks'
+
+[[node]]
+id = 'rectangularQ2VelocityMass_diagonalBounds'
+source = 'elman2014finite, Section 10.3, discussion after Eq. (10.41), free-node velocity comparison'
+
+[[node]]
+id = 'PoiseuilleQ2FreeNode'
+source = 'elman2014finite, Section 10.3, Eq. (10.39), free mixed velocity nodes'
+
+[[node]]
+id = 'poiseuilleQ2ComponentSpace_eq_mixed'
+source = 'elman2014finite, Section 10.3, Eq. (10.39), physical essential-trace constraint'
+
+[[node]]
+id = 'poiseuilleQ2VelocityBasis'
+source = 'elman2014finite, Section 10.3, Eq. (10.39), mixed velocity basis'
+
+[[node]]
+id = 'poiseuilleQ2VelocityMass_eq_blockDiagonal'
+source = 'elman2014finite, Section 10.3, Eq. (10.40), physical mixed velocity mass blocks'
+
+[[node]]
+id = 'poiseuilleQ2VelocityMass_diagonalBounds'
+source = 'elman2014finite, Section 10.3, discussion after Eq. (10.41), mixed velocity comparison'
