@@ -219,3 +219,6 @@ source = 'elman2014finite, §8.2.2, (8.34)–(8.35), strict small-data bound'
 [[node]]
 id = 'weakJacobian_apply_eq_neg_chart_iff'
 source = 'elman2014finite, §8.2.2, (8.32), pressure gauge'
+
+[[node]]
+id = "navierStokesConvection_wind_isCompactOperator"

@@ -229,6 +229,35 @@ theorem navierStokesConvection_isCompactOperator
   exact K.sum_mem fun i _ => K.sum_mem fun j _ => hadv i j
 
 set_option maxHeartbeats 1800000 in
+-- The component factorization elaborates several nested Sobolev operator spaces.
+/-- On a domain with compact scalar $H^1$ to $L^4$ inclusion, convection as a map from
+the wind to the bounded bilinear transport form is compact in operator norm. Each wind
+component enters the form through its $L^4$ representative. -/
+theorem navierStokesConvection_wind_isCompactOperator
+    (E : NavierStokesL4Embedding Ω) (hE : IsCompactOperator E.toL4) :
+    IsCompactOperator (navierStokesConvection Ω E) := by
+  let U := StokesVelocity Ω
+  let P := StokesPressure Ω
+  let L := Lp ℝ 4 (volume.restrict (Ω : Set (FlowSpace n)))
+  let A (i : Fin n) : U →L[ℝ] L := E.toL4.comp (velocityComponent Ω i)
+  let H : L →L[ℝ] L →L[ℝ] P := (ContinuousLinearMap.mul ℝ ℝ).holderL
+    (volume.restrict (Ω : Set (FlowSpace n))) 4 4 2
+  have hcomp (i j : Fin n) : IsCompactOperator (convectionComponent Ω E i j) := by
+    let pair := (innerSL ℝ).bilinearComp (ContinuousLinearMap.id ℝ P) (velocityPartial Ω i j)
+    let swap := (ContinuousLinearMap.flipₗᵢ ℝ U U ℝ).toContinuousLinearEquiv.toContinuousLinearMap
+    let B : L →L[ℝ] U →L[ℝ] P := H.bilinearComp (ContinuousLinearMap.id ℝ L) (A i)
+    let T : L →L[ℝ] U →L[ℝ] U →L[ℝ] ℝ :=
+      swap.comp ((ContinuousLinearMap.compL ℝ U P (U →L[ℝ] ℝ) pair).comp B)
+    have hfactor : convectionComponent Ω E i j = T.comp (A j) := by
+      ext z u v
+      rfl
+    rw [hfactor]
+    exact (hE.comp_clm (velocityComponent Ω j)).clm_comp T
+  let K := compactOperator (RingHom.id ℝ) U (U →L[ℝ] U →L[ℝ] ℝ)
+  change (∑ i : Fin n, ∑ j : Fin n, convectionComponent Ω E i j) ∈ K
+  exact K.sum_mem fun i _ ↦ K.sum_mem fun j _ ↦ hcomp i j
+
+set_option maxHeartbeats 1800000 in
 -- The nested Sobolev maps in the factorizations require extra elaboration heartbeats.
 /-- The linearized convection term is compact when the scalar Sobolev
 embedding into $L^4$ is compact. In the wind slot this follows by direct

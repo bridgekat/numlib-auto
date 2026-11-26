@@ -4,19 +4,21 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.BumpFunction.Normed
 import Numlib.Analysis.Normed.Lp.PiLpDual
+import Numlib.Nonlinear.SchauderFixedPoint
 import Numlib.Variational.QuadraticBranch
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesBogovskiiRightInverse
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.ContinuousSmallData
-import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavitySteadyEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityHeatMaximumPrinciple
 
 /-!
-# Small-Rayleigh steady flow in a laterally heated cavity
+# Steady flow in a laterally heated cavity
 
-For fixed positive Prandtl number and sufficiently small positive Rayleigh number, the
-stationary Boussinesq equations admit a weak solution with nonzero velocity, no slip,
-hot and cold vertical walls, and insulated horizontal walls. The $H^1$ velocity and
-thermal departure from the affine conductive profile are bounded by constants times
-$\sqrt{\mathrm{Ra}}$ and $\mathrm{Ra}$, respectively.
+For positive Prandtl and Rayleigh numbers, the stationary Boussinesq equations admit a weak
+solution with nonzero velocity, no slip, hot and cold vertical walls, and insulated horizontal
+walls. The fixed-point argument uses the heat maximum principle and compactness of convection
+in the wind. For sufficiently small Rayleigh numbers the $H^1$ velocity and thermal departure
+from the affine conductive profile are bounded by constants times $\sqrt{\mathrm{Ra}}$ and
+$\mathrm{Ra}$, respectively.
 -/
 
 noncomputable section
@@ -482,6 +484,224 @@ theorem rectangularCavity_lateral_steady_exists_smallRayleigh {Pr : ℝ} (hPr : 
   · dsimp only [θ]
     rw [add_sub_cancel_left, norm_smul, Real.norm_of_nonneg hr.le, mul_comm C]
     exact mul_le_mul_of_nonneg_left ht hr.le
+
+section ArbitraryRayleigh
+
+open scoped Chapter08
+
+local notation "T" => rectangularCavity_traceFamily hL hH
+local notation "Transport" => (X →L[ℝ] Dual[X])
+
+private theorem inverseSolve_continuousOn {Q U : Type*} [TopologicalSpace Q]
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [CompleteSpace U] {D : Set Q}
+    {a : Q → U →L[ℝ] Dual[U]} {f : Q → Dual[U]}
+    (ha : ContinuousOn a D) (hf : ContinuousOn f D)
+    (hA : ∀ q ∈ D, (a q).IsInvertible) :
+    ContinuousOn (fun q ↦ (a q).inverse (f q)) D := by
+  refine ContinuousOn.clm_apply (fun q hq ↦ ?_) hf
+  exact ((hA q hq).contDiffAt_map_inverse (n := 0)).continuousAt.comp_continuousWithinAt (ha q hq)
+
+private theorem invertible_of_coercive {U : Type*} [NormedAddCommGroup U]
+    [InnerProductSpace ℝ U] [CompleteSpace U] (a : SesqForm ℝ U) {c : ℝ}
+    (hc : 0 < c) (ha : a.IsCoerciveWith c) : a.IsInvertible := by
+  have h := coercive_bijective a hc ha
+  exact ⟨ContinuousLinearEquiv.ofBijective a (LinearMap.ker_eq_bot.mpr h.injective)
+    (LinearMap.range_eq_top.mpr h.surjective), rfl⟩
+
+private theorem lateralBuoyancyLoad_bounded :
+    ∃ M ≥ (0 : ℝ), ∀ θ : Y,
+      (∀ᵐ x ∂volume.restrict (G : Set (FlowSpace 2)), fn θ x ∈ Icc (-(1 / 2)) (1 / 2)) →
+        ‖(Bu θ).comp (K).subtypeL‖ ≤ M := by
+  let B := rectangularCavityBoundaryData hL hH
+  let μ := volume.restrict (G : Set (FlowSpace 2))
+  let := B.isFiniteMeasure_volume_restrict
+  let W₁ := Chapter10.velocityL2Component G 1
+  let half : FlowSpace 2 → ℝ := fun _ ↦ 1 / 2
+  have hhalf : MemLp half 2 μ := memLp_const _
+  let m := hhalf.toLp half
+  refine ⟨‖m‖ * ‖W₁‖, mul_nonneg (norm_nonneg _) (norm_nonneg _), fun θ hθ ↦ ?_⟩
+  have hθ₂ : ‖temperatureToL2 G θ‖ ≤ ‖m‖ := by
+    apply Lp.norm_le_norm_of_ae_le
+    filter_upwards [hθ, hhalf.coeFn_toLp] with x hx hm
+    change ‖fn θ x‖ ≤ ‖m x‖
+    change m x = 1 / 2 at hm
+    rw [hm, Real.norm_eq_abs, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)]
+    exact abs_le.mpr hx
+  refine ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+    fun v ↦ ?_
+  change ‖cavityVerticalBuoyancy θ (v : X)‖ ≤ _
+  rw [Real.norm_eq_abs, cavityVerticalBuoyancy_eq_inner]
+  calc
+    _ ≤ ‖temperatureToL2 G θ‖ * ‖W₁ (v : X)‖ := abs_real_inner_le_norm _ _
+    _ ≤ ‖m‖ * (‖W₁‖ * ‖v‖) :=
+      mul_le_mul hθ₂ (W₁.le_opNorm (v : X)) (norm_nonneg _) (norm_nonneg _)
+    _ = _ := (mul_assoc _ _ _).symm
+
+set_option maxHeartbeats 3000000 in
+-- The two resolvents are continuous in the operator norm of the common transport form.
+private theorem lateralSteady_frozen_exists {ν ε : ℝ} (hν : 0 < ν) (hε : 0 < ε) :
+    ∃ (u : K) (θ : Y),
+      θ ∈ cavityTemperatureTrial hL hH (heating := .lateral) (cavityLateralDatum hL hH) ∧
+      (∀ s : S, ε * At θ s + Ct u θ s = 0) ∧
+      (∀ v : K, ν * Au u v + Cu u u v = Bu θ v) := by
+  have hK := (cavityVelocityTrace hL hH).isClosed_ker.inter (stokesDivergence G).isClosed_ker
+  let : CompleteSpace K := hK.completeSpace_coe
+  let : CompleteSpace S := (cavityTemperatureTrace hL hH .lateral).isClosed_ker.completeSpace_coe
+  obtain ⟨C, hC, hu, ht⟩ := rectangularCavity_H1Poincare hL hH .lateral
+  let α := ν / C ^ 2
+  let β := ε / C ^ 2
+  have hα : 0 < α := div_pos hν (sq_pos_of_pos hC)
+  have hβ : 0 < β := div_pos hε (sq_pos_of_pos hC)
+  let du : K →L[ℝ] Dual[K] := lateralVelocityDiffusion hL hH ν
+  let dt : S →L[ℝ] Dual[S] := lateralTemperatureDiffusion hL hH ε
+  have hdu : SesqForm.IsCoerciveWith du α := scaledCoercivity
+    (a := (Au).bilinearComp (K).subtypeL (K).subtypeL) hC hν
+    (fun u : K ↦ stokesVelocityForm_self_nonneg G u) fun u ↦ hu u u.property.1
+  have hdt : SesqForm.IsCoerciveWith dt β := scaledCoercivity
+    (a := (At).bilinearComp (S).subtypeL (S).subtypeL) hC hε
+    (fun s : S ↦ Elliptic.dirichletForm_self_nonneg G s) fun s ↦ ht s s.property
+  let single : Y →L[ℝ] X := @PiLp.singleL (Fin 2) _ (fun _ ↦ Y) _ _ 2 1
+  let insert := single.comp (S).subtypeL
+  let idQ := ContinuousLinearMap.id ℝ Transport
+  let cu := restrictTrilinear idQ idQ (K).subtypeL (K).subtypeL
+  let ct := restrictTrilinear idQ idQ insert insert
+  let lift := (restrictTrilinear idQ idQ single insert).flip Θ
+  let heatForm (q : Transport) : S →L[ℝ] Dual[S] := dt + ct q
+  let momentumForm (q : Transport) : K →L[ℝ] Dual[K] := du + cu q
+  let D : Set Transport := ⋂ v : X, {q | q v v = 0}
+  have hD : IsClosed D := isClosed_iInter fun v ↦
+    isClosed_eq ((continuous_id.clm_apply continuous_const).clm_apply continuous_const)
+      continuous_const
+  have hdiagonal {q : Transport} (hq : q ∈ D) (v : X) : q v v = 0 :=
+    mem_iInter.mp hq v
+  have hheatCoer (q : Transport) (hq : q ∈ D) : SesqForm.IsCoerciveWith (heatForm q) β := by
+    refine (SesqForm.isCoerciveWith_real_iff (heatForm q) _).2 fun s ↦ ?_
+    change β * ‖s‖ ^ 2 ≤ dt s s + q (insert s) (insert s)
+    rw [hdiagonal hq, add_zero]
+    exact hdt s
+  have hmomCoer (q : Transport) (hq : q ∈ D) : SesqForm.IsCoerciveWith (momentumForm q) α := by
+    refine (SesqForm.isCoerciveWith_real_iff (momentumForm q) _).2 fun v ↦ ?_
+    change α * ‖v‖ ^ 2 ≤ du v v + q v v
+    rw [hdiagonal hq, add_zero]
+    exact hdu v
+  have hheatInv (q : Transport) (hq : q ∈ D) : (heatForm q).IsInvertible :=
+    invertible_of_coercive _ hβ (hheatCoer q hq)
+  have hmomInv (q : Transport) (hq : q ∈ D) : (momentumForm q).IsInvertible :=
+    invertible_of_coercive _ hα (hmomCoer q hq)
+  let correction (q : Transport) : S := (heatForm q).inverse (-lift q)
+  let temperature (q : Transport) : Y := Θ + (correction q : Y)
+  let load (q : Transport) : Dual[K] := (Bu (temperature q)).comp (K).subtypeL
+  let velocity (q : Transport) : K := (momentumForm q).inverse (load q)
+  have hc : ContinuousOn correction D :=
+    inverseSolve_continuousOn (continuous_const.add ct.continuous).continuousOn
+      lift.continuous.neg.continuousOn hheatInv
+  have hθc : ContinuousOn temperature D :=
+    continuousOn_const.add ((S).subtypeL.continuous.comp_continuousOn hc)
+  have hlc : ContinuousOn load D :=
+    ((Bu).bilinearComp (ContinuousLinearMap.id ℝ Y) (K).subtypeL).continuous.comp_continuousOn hθc
+  have hvc : ContinuousOn velocity D :=
+    inverseSolve_continuousOn (continuous_const.add cu.continuous).continuousOn hlc hmomInv
+  -- Actual winds give transport forms with zero energy diagonal.
+  let wind : K →L[ℝ] Transport := (Cu).comp (K).subtypeL
+  have hwD (w : K) : wind w ∈ D := by
+    refine mem_iInter.mpr fun v ↦ ?_
+    exact cavityVelocityConvectionDiagonal_zero T E (rectangularCavity_hasSmoothDensity hL hH)
+      w v w.property.2 w.property.1
+  have hbase := (isWeakLateralCavityConductive_iff hL hH Θ).1 (cavityLateralProfileH1_isWeak hL hH)
+  have htrace (q : Transport) :
+      temperature q ∈ cavityTemperatureTrial hL hH (heating := .lateral)
+        (cavityLateralDatum hL hH) := by
+    change cavityTemperatureTrace hL hH .lateral (temperature q) = _
+    have hz : cavityTemperatureTrace hL hH .lateral (correction q) = 0 := (correction q).property
+    have hdatum : cavityTemperatureTrace hL hH .lateral Θ = _ := hbase.1
+    rw [show temperature q = Θ + (correction q : Y) from rfl, map_add, hz, add_zero]
+    exact hdatum
+  have htransport (w : K) (θ s : Y) :
+      wind w (single θ) (single s) = Ct w θ s := by
+    simpa only [wind, comp_apply, Submodule.subtypeL_apply, single, PiLp.singleL_apply, ite_true]
+      using boussinesqVelocityConvection_single E (w : X) 1 1 θ s
+  have hheat (w : K) (s : S) :
+      ε * At (temperature (wind w)) s + Ct w (temperature (wind w)) s = 0 := by
+    have hinv := (hheatInv (wind w) (hwD w)).self_apply_inverse (-lift (wind w))
+    have hh := DFunLike.congr_fun hinv s
+    change ε * At (correction (wind w)) s +
+      wind w (single (correction (wind w))) (single s) = -wind w (single Θ) (single s) at hh
+    simp only [htransport] at hh
+    dsimp only [temperature]
+    simp only [map_add, add_apply, hbase.2 s, zero_add]
+    linarith only [hh]
+  have hmom (w : K) (v : K) :
+      momentumForm (wind w) (velocity (wind w)) v = load (wind w) v :=
+    DFunLike.congr_fun ((hmomInv (wind w) (hwD w)).self_apply_inverse (load (wind w))) v
+  -- The heat maximum principle bounds the momentum load uniformly in the wind.
+  obtain ⟨M, hM, hload⟩ := lateralBuoyancyLoad_bounded hL hH
+  let R := M / α
+  have hR : 0 ≤ R := div_nonneg hM hα.le
+  let ball := Metric.closedBall (0 : K) R
+  let F (w : K) := velocity (wind w)
+  have hmaps : MapsTo F ball ball := by
+    intro w _
+    rw [Metric.mem_closedBall, dist_zero_right]
+    have hmax := rectangularCavity_lateralTemperature_bounds hL hH hε
+      w.property.1 w.property.2 (htrace (wind w)) (hheat w)
+    have hb : ‖load (wind w)‖ ≤ M := hload _ hmax
+    exact (SesqForm.norm_le_of_forall_apply_eq (momentumForm (wind w)) (load (wind w)) hα
+      (hmomCoer (wind w) (hwD w)) (hmom w)).trans (div_le_div_of_nonneg_right hb hα.le)
+  have hE := (E).isCompactOperator_two (rectangularCavity_isSobolevExtensionDomainAll hL hH)
+    (rectangularCavityBoundaryData hL hH).isBounded.measure_lt_top.ne
+  have hwind : IsCompactOperator wind :=
+    (navierStokesConvection_wind_isCompactOperator G E hE).comp_clm (K).subtypeL
+  have hcompact : IsCompact (closure (wind '' ball)) := hwind.isCompact_closure_image_closedBall R
+  have hsub : closure (wind '' ball) ⊆ D :=
+    closure_minimal (by rintro _ ⟨w, _, rfl⟩; exact hwD w) hD
+  have hF : ContinuousOn F ball :=
+    hvc.comp wind.continuous.continuousOn (fun w _ ↦ hwD w)
+  have hFc : IsCompact (closure (F '' ball)) := by
+    apply (hcompact.image_of_continuousOn (hvc.mono hsub)).closure_of_subset
+    rintro _ ⟨w, hw, rfl⟩
+    exact ⟨wind w, subset_closure (mem_image_of_mem wind hw), rfl⟩
+  obtain ⟨u, _, hfix⟩ := exists_fixedPoint_of_isCompact_closure_image
+    (convex_closedBall _ _) Metric.isClosed_closedBall ⟨0, Metric.mem_closedBall_self hR⟩
+    hF hmaps hFc
+  refine ⟨u, temperature (wind u), htrace _, hheat u, fun v ↦ ?_⟩
+  have hm := hmom u v
+  change velocity (wind u) = u at hfix
+  rw [hfix] at hm
+  exact hm
+
+set_option maxHeartbeats 1000000 in
+-- The mixed equations use coercions from both Sobolev test spaces.
+/-- At every positive viscosity and thermal diffusivity the laterally heated rectangle
+admits a stationary weak Boussinesq solution. The pressure has zero mean and the velocity
+is nonzero. -/
+theorem rectangularCavity_lateral_steady_exists_of_pos {ν ε : ℝ} (hν : 0 < ν) (hε : 0 < ε) :
+    ∃ (u : X) (p : StokesPressure G) (θ : Y),
+      IsWeakLateralCavitySteady hL hH ν ε u p θ ∧ u ≠ 0 := by
+  obtain ⟨u, θ, htrace, hheat, hmomentum⟩ := lateralSteady_frozen_exists hL hH hν hε
+  let F : Dual[W] := (ν • Au u + Cu u u - Bu θ).comp (W).subtypeL
+  have hF (v : W) (hv : stokesDivergence G (v : X) = 0) : F v = 0 := by
+    change ν * Au u v + Cu u u v - Bu θ v = 0
+    exact sub_eq_zero.mpr (hmomentum ⟨v, v.property, hv⟩)
+  obtain ⟨p, hmean, hp⟩ := lateralSteady_pressure hL hH F hF
+  have hs : IsWeakLateralCavitySteady hL hH ν ε u p θ := by
+    refine ⟨u.property.1, u.property.2, hmean, htrace, fun v ↦ ?_, hheat⟩
+    have hv := hp v
+    change stokesPressureForm G p v = ν * Au u v + Cu u u v - Bu θ v at hv
+    rw [hv]
+    ring
+  exact ⟨u, p, θ, hs, hs.velocity_ne_zero hL hH hε⟩
+
+/-- The laterally heated cavity has a nonzero weak steady flow for every
+positive Rayleigh and Prandtl number with the diffusivities of (11.13).
+See the discussion immediately following (11.13) in [elman2014finite, §11.1]. -/
+theorem lateralCavity_nonzeroSteady_positiveRayleigh {Pr Ra : ℝ} (hPr : 0 < Pr) (hRa : 0 < Ra) :
+    ∃ (u : X) (p : StokesPressure G) (θ : Y),
+      IsWeakLateralCavitySteady hL hH (equation_11_13 Ra Pr).1 (equation_11_13 Ra Pr).2 u p θ ∧
+        u ≠ 0 :=
+  let ⟨hν, hε⟩ := equation_11_13_pos hRa hPr
+  rectangularCavity_lateral_steady_exists_of_pos hL hH hν hε
+
+end ArbitraryRayleigh
 
 end LateralSteadyConstruction
 

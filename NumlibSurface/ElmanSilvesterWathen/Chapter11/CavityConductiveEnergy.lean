@@ -154,7 +154,8 @@ theorem boussinesqTemperatureConvection_self_of_zeroTrace (T : B.TraceFamily)
 def cavityVerticalBuoyancy (θ : Y) (v : X) : ℝ :=
   boussinesqBuoyancy Ω (planeVector 0 1) θ v
 
-private theorem cavityVerticalBuoyancy_eq_inner (θ : Y) (v : X) :
+/-- The vertical buoyancy load is the $L^2$ pairing with the vertical test component. -/
+theorem cavityVerticalBuoyancy_eq_inner (θ : Y) (v : X) :
     cavityVerticalBuoyancy θ v = ⟪temperatureToL2 Ω θ, velocityL2Component Ω 1 v⟫_ℝ := by
   unfold cavityVerticalBuoyancy
   rw [boussinesqBuoyancy_apply, Fin.sum_univ_two, planeVector_zero_coord,

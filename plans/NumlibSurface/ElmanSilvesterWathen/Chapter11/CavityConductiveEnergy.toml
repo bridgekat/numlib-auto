@@ -43,3 +43,6 @@ source = 'elman2014finite, Proposition 1.6 and (11.8), cavity trace spaces'
 [[node]]
 id = "rectangularCavity_verticalDecay"
 source = 'elman2014finite, discussion after (11.13), physical rectangle'
+
+[[node]]
+id = "cavityVerticalBuoyancy_eq_inner"

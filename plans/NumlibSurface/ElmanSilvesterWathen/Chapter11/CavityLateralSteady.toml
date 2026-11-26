@@ -24,3 +24,11 @@ source = 'elman2014finite, discussion after Eq. (11.13) and Example 11.1.2, smal
 id = 'rectangularCavity_lateral_steady_exists_exponentialDecay'
 source = 'elman2014finite, stability discussion following (11.13)'
 desc = 'At fixed positive Pr, the small-Rayleigh lateral cavity has a nonzero weak steady state and exponential decay of regular homogeneous perturbations.'
+
+[[node]]
+id = "rectangularCavity_lateral_steady_exists_of_pos"
+source = 'elman2014finite, Eqs. (11.8), (11.10)–(11.12), and the discussion after (11.13)'
+
+[[node]]
+id = "lateralCavity_nonzeroSteady_positiveRayleigh"
+source = 'elman2014finite, discussion after Eq. (11.13)'

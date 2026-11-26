@@ -44,3 +44,6 @@ source = 'Physical rectangular-cavity Sobolev realization'
 [[node]]
 id = 'smallRayleigh_transport_margin'
 source = 'elman2014finite, (11.13) and following stability discussion'
+
+[[node]]
+id = "cavityVelocityConvectionDiagonal_zero"

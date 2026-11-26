@@ -59,7 +59,8 @@ private theorem verticalBuoyancy_abs_le (θ : Y) (v : X) :
 
 set_option maxHeartbeats 1000000 in
 -- The componentwise scalar cancellation is summed in the velocity convention.
-private theorem cavityVelocityConvectionDiagonal_zero
+/-- A no-slip solenoidal wind has zero kinetic convection energy on any $H^1$ velocity. -/
+theorem cavityVelocityConvectionDiagonal_zero
     (hd : SobolevEuclidean.HasSmoothDensity 2 2 Ω) (z v : X)
     (hz : stokesDivergence Ω z = 0) (htrace : Tu z = 0) :
     Cu z v v = 0 := by
