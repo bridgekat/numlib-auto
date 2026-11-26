@@ -94,12 +94,19 @@ actual arclength and control of the physical gradient and pressure
 error. The unaugmented mixed reliability theorem includes zero body
 force and sidewise constant natural traction. Whole-side patch efficiency
 holds with L² body force and natural traction, with center-moment volume
-oscillation on the patch. For Q₁–P₀ the local momentum residual is the
-restricted body force. The affine parallelogram extension proves
+oscillation on the patch. For axis-aligned rectangular Q₁–P₀ the local
+momentum residual is the restricted body force. The affine parallelogram extension proves
 shape-uniform whole-side patch efficiency from the global mixed weak
 formulation with physical trace measures. Assembled biquadratic
 lifts give the center and midpoint balances. The mapped Q₁–P₀
 approximant supplies the compatible broken Sobolev cell data.
+The explicit weighted reliability step extends to fitted affine
+parallelograms with L² body force and natural traction. It uses the
+physical cell Laplacian, compatible whole-side traces, uniform Q₁
+averaging path and overlap bounds, and ambient gradient B-stability
+in the stated pressure gauge. The affine comparison from the explicit
+weighted upper indicator to the solved local correction indicator
+requires a separate proof.
 """
 source = 'elman2014finite, Theorem 3.18, (3.147)–(3.148), (3.150)'
 deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11",
@@ -109,7 +116,8 @@ deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11",
         "theorem_3_18_localEfficiency_mixed_parallelogram_cell",
         "theorem_3_18_localEfficiency_parallelogram_patch_of_rows",
         "theorem_3_18_localEfficiency_assembled_parallelogram",
-        "exists_stokesParallelogramQ1PZeroCellData"]
+        "exists_stokesParallelogramQ1PZeroCellData",
+        "theorem_3_18_explicitReliability_mixed_parallelogram_q1pzero"]
 
 [[node]]
 id = 'remark_3_10'

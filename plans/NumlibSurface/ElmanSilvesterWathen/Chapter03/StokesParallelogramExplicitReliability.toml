@@ -1,0 +1,19 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesParallelogramExplicitEstimatorSq'
+source = 'elman2014finite, Eq. (3.150), affine parallelograms and mixed loads'
+
+[[node]]
+id = 'stokesParallelogramDivergenceSq_eq'
+
+[[node]]
+id = 'stokesParallelogramMomentumErrorTest_eq_dual'
+source = 'elman2014finite, Eqs. (3.141)–(3.142)'
+
+[[node]]
+id = 'stokesParallelogramExplicitReliability_of_weightedApproximation'
+
+[[node]]
+id = 'theorem_3_18_explicitReliability_mixed_parallelogram_q1pzero'
+source = 'elman2014finite, Theorem 3.18 and Eq. (3.150), affine parallelograms and mixed loads'
