@@ -87,3 +87,15 @@ source = 'elman2014finite, Remark 3.31'
 [[node]]
 id = "exists_q1p0SquareOutletEnvelope"
 source = 'elman2014finite, Remark 3.31, nonenclosed boundary'
+
+[[node]]
+id = "q1p0SquareEnvelopeLinear"
+source = 'elman2014finite, Remark 3.31, nonenclosed boundary'
+
+[[node]]
+id = "q1p0SquareEnvelopeLinear_injective"
+source = 'elman2014finite, Remark 3.31, nonenclosed boundary'
+
+[[node]]
+id = "exists_q1p0SquareOutletEnvelopeSubspace"
+source = 'elman2014finite, Remark 3.31, nonenclosed boundary'

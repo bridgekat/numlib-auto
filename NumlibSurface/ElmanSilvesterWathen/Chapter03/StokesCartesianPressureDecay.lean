@@ -949,7 +949,8 @@ theorem remark_3_31_square_quadratic_condition {n m : ℕ} (hn : n + 1 = m + m) 
     _ ≤ Λ / μ := div_le_div_of_nonneg_right hΛ hμpos.le
 
 
-private def envelopeLinear (n : ℕ) : (Fin (n + 1) → ℝ) →ₗ[ℝ] Cells n → ℝ where
+/-- The alternating pressure envelope as a linear map into cell coefficients. -/
+def q1p0SquareEnvelopeLinear (n : ℕ) : (Fin (n + 1) → ℝ) →ₗ[ℝ] Cells n → ℝ where
   toFun := q1p0SquareEnvelopePressure
   map_add' u v := by
     funext i
@@ -958,7 +959,9 @@ private def envelopeLinear (n : ℕ) : (Fin (n + 1) → ℝ) →ₗ[ℝ] Cells n
     funext i
     simp [q1p0SquareEnvelopePressure, mul_left_comm]
 
-private theorem envelopeLinear_injective (n : ℕ) : Function.Injective (envelopeLinear n) := by
+/-- The envelope map preserves the amplitude dimension. -/
+theorem q1p0SquareEnvelopeLinear_injective (n : ℕ) :
+    Function.Injective (q1p0SquareEnvelopeLinear n) := by
   intro u v h
   funext i
   have hv := congrFun h (i, 0)
@@ -1055,11 +1058,11 @@ theorem q1p0SquareEnvelopePressure_minmax {n : ℕ} (he : Even (n + 1))
   have hn : n ≠ 0 := by obtain ⟨r, hr⟩ := he; omega
   have hS := stokesPressureSchur_posSemidef (squareVelocity_posDef n) B
   have hQ : Q.PosDef := squareMass_posDef n hpos
-  let U := E.map (envelopeLinear n)
+  let U := E.map (q1p0SquareEnvelopeLinear n)
   let K := LinearMap.ker S.mulVecLin
   have hU (p : Cells n → ℝ) (hp : p ∈ U) :
       p ∈ stokesSchurGauge S Q ∧ p ⬝ᵥ (S *ᵥ p) ≤ (3 / 4 : ℝ) * L * (p ⬝ᵥ (Q *ᵥ p)) := by
-    obtain ⟨f, hf, rfl⟩ : ∃ f ∈ E, envelopeLinear n f = p := hp
+    obtain ⟨f, hf, rfl⟩ : ∃ f ∈ E, q1p0SquareEnvelopeLinear n f = p := hp
     let p := q1p0SquareEnvelopePressure f
     obtain ⟨hg, hm⟩ := q1p0SquareEnvelopePressure_gauge he f (hmean f hf)
     change p ⬝ᵥ (Q *ᵥ p) = h * ∑ i, (f i) ^ 2 at hm
@@ -1081,7 +1084,7 @@ theorem q1p0SquareEnvelopePressure_minmax {n : ℕ} (he : Even (n + 1))
     rw [star_trivial, hq] at hq'
     exact lt_irrefl _ hq'
   have hdimU : Module.finrank ℝ U = Module.finrank ℝ E := by
-    let e := Submodule.equivMapOfInjective _ (envelopeLinear_injective n) E
+    let e := Submodule.equivMapOfInjective _ (q1p0SquareEnvelopeLinear_injective n) E
     exact e.finrank_eq.symm
   have hdimK : Module.finrank ℝ K = 2 :=
     stokesQ1P0SquareSchur_kernel_finrank hn hpos.ne'
@@ -1282,6 +1285,67 @@ theorem exists_q1p0SquareOutletEnvelope {n m : ℕ} (hgrid : n + 1 = 4 * m) (hm 
     rw [ha2] at h
     norm_num at h
     exact h
+
+
+private def appendZeroBlock (k : ℕ) : (Fin k → ℝ) →ₗ[ℝ] Fin (k + 1) → ℝ where
+  toFun f := Fin.lastCases 0 f
+  map_add' f g := by
+    funext i
+    refine Fin.lastCases ?_ (fun j => ?_) i <;> simp
+  map_smul' a f := by
+    funext i
+    refine Fin.lastCases ?_ (fun j => ?_) i <;> simp
+
+private theorem appendZeroBlock_injective (k : ℕ) : Function.Injective (appendZeroBlock k) := by
+  intro f g h
+  funext i
+  have he := congrFun h i.castSucc
+  simpa [appendZeroBlock] using he
+
+set_option maxHeartbeats 1300000 in
+-- The zero block lies next to the outlet, and the first k amplitudes satisfy one mean constraint.
+/-- Equal-width columns admit a low-jump amplitude space of dimension
+$k-1$ on $k+1$ blocks, with zero pressure in the entire final block. -/
+theorem exists_q1p0SquareOutletEnvelopeSubspace {n k m : ℕ}
+    (hgrid : n + 1 = (k + 1) * m) (hk : 0 < k) (hm : 0 < m) :
+    ∃ E : Submodule ℝ (Fin (n + 1) → ℝ),
+      Module.finrank ℝ E = k - 1 ∧
+      ∀ f ∈ E, f (Fin.last n) = 0 ∧ (∑ i, f i) = 0 ∧
+        (∑ i : Fin n, (f i.castSucc - f i.succ) ^ 2) ≤ (4 / (m : ℝ)) * ∑ i, (f i) ^ 2 := by
+  let L := (columnBlockMap hgrid).comp (appendZeroBlock k)
+  let E := (LinearMap.ker (blockSum k)).map L
+  have hinj : Function.Injective L :=
+    (columnBlockMap_injective hgrid hm).comp (appendZeroBlock_injective k)
+  let e := Submodule.equivMapOfInjective L hinj (LinearMap.ker (blockSum k))
+  have hdim : Module.finrank ℝ E = k - 1 :=
+    e.finrank_eq.symm.trans (blockSum_ker_finrank hk)
+  have hindex : columnBlockIndex hgrid (Fin.last n) = Fin.last k := by
+    apply Fin.ext
+    change n / m = k
+    have hplus : k * m + m = n + 1 := by rw [hgrid, Nat.succ_mul]
+    have hupper : n / m < k + 1 := (Nat.div_lt_iff_lt_mul hm).mpr (by omega)
+    have hlower : k ≤ n / m := (Nat.le_div_iff_mul_le hm).mpr (by omega)
+    omega
+  refine ⟨E, hdim, ?_⟩
+  intro f hf
+  obtain ⟨g, hg, rfl⟩ : ∃ g ∈ LinearMap.ker (blockSum k), L g = f := hf
+  let a := appendZeroBlock k g
+  have ha : ∑ j, a j = 0 := by
+    change ∑ j, g j = 0 at hg
+    rw [Fin.sum_univ_castSucc]
+    simpa [a, appendZeroBlock] using hg
+  refine ⟨?_, ?_, ?_⟩
+  · change a (columnBlockIndex hgrid (Fin.last n)) = 0
+    simp [hindex, a, appendZeroBlock]
+  · change ∑ i, a (columnBlockIndex hgrid i) = 0
+    rw [columnBlock_sum, ha, mul_zero]
+  · have hs : (∑ i, ((columnBlockMap hgrid a) i) ^ 2) = (m : ℝ) * ∑ j, (a j) ^ 2 :=
+      columnBlock_sum hgrid (fun j => (a j) ^ 2)
+    have hm' : (m : ℝ) ≠ 0 := by positivity
+    change (∑ i : Fin n, ((columnBlockMap hgrid a) i.castSucc -
+      (columnBlockMap hgrid a) i.succ) ^ 2) ≤ (4 / (m : ℝ)) * ∑ i, ((columnBlockMap hgrid a) i) ^ 2
+    rw [hs, ← mul_assoc, div_mul_cancel₀ _ hm']
+    exact columnBlock_jumpSq_sum_le hgrid a
 
 end
 
