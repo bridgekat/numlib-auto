@@ -713,6 +713,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedAugmentedStokesJacobi
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.AugmentedOseen
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedAugmentedOseen
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.DistributiveRelaxation
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.PeriodicDistributiveRelaxation
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.NavierStokesFractionalStep
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.AugmentedGradDiv
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
@@ -946,6 +947,8 @@ projected PCD, compatible singular GMRES termination, and the SIMPLE splitting.
 The nonlinear analysis gives the Galerkin correction system,
 residual stopping rule, and local inexact Newton convergence. The chapter discussion
 gives Vanka patches, the distributive change of variables, and augmented block algebra.
+The common-grid periodic discretization gives a maximum-norm commutator bound
+for the diffusive scaling of the distributive transform.
 On fitted enclosed rectangular Taylor–Hood meshes, the augmented Oseen
 pressure preconditioner at inverse-viscosity tuning has mesh- and
 viscosity-uniform spectral annuli for bounded solenoidal Sobolev winds.

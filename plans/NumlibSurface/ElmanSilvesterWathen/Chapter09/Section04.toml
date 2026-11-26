@@ -119,11 +119,4 @@ for enclosed Oseen flow. Prove a mesh-uniform estimate for the augmented velocit
 source = 'elman2014finite, discussion of Benzi–Olshanskii after (9.80)'
 deps = ['fittedTaylorHoodOseenVelocity']
 
-[[node]]
-id = "distributiveRelaxation_small_commutator"
-kind = "theorem"
-source = 'elman2014finite, discussion after (9.79), aligned-grid Taylor estimate'
-desc = """
-Specify aligned velocity and pressure grids, the boundary closures and coefficient regularity. Prove the mesh-dependent upper-right commutator estimate for those operators.
-"""
-deps = ["distributiveRelaxationTransform_mul", "distributiveRelaxationSmoother_residual"]
+# The aligned-grid periodic estimate is in PeriodicDistributiveRelaxation.toml.

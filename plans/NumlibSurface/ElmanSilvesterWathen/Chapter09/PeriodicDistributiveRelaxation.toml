@@ -1,0 +1,117 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = 'PeriodicCartesianGrid'
+source = 'elman2014finite, §9.4, common collocated periodic grid'
+
+[[node]]
+id = 'periodicCartesianAxis'
+source = 'elman2014finite, §9.4, wrapped nearest neighbors'
+
+[[node]]
+id = 'periodicCartesianShift'
+source = 'elman2014finite, §9.4, periodic translation matrix'
+
+[[node]]
+id = 'periodicCartesianShift_mulVec'
+source = 'elman2014finite, §9.4, periodic translation action'
+
+[[node]]
+id = 'periodicCartesianDifference'
+source = 'elman2014finite, §9.4, compatible centered first difference'
+
+[[node]]
+id = 'periodicCartesianLaplacian'
+source = 'elman2014finite, §9.4, Cartesian five-point negative Laplacian'
+
+[[node]]
+id = 'periodicCartesianDifference_stencil'
+source = 'elman2014finite, §9.4, periodic realization of the three-point central stencil'
+
+[[node]]
+id = 'periodicCartesianOseen'
+source = 'elman2014finite, §9.4, scalar advective convection–diffusion'
+
+[[node]]
+id = 'periodicCartesianGradient'
+source = 'elman2014finite, (9.79), the common-grid gradient'
+
+[[node]]
+id = 'periodicCartesianMomentum'
+source = 'elman2014finite, (9.79), component velocity operator'
+
+[[node]]
+id = 'periodicCartesianDivergence'
+source = 'elman2014finite, (9.79), transpose of the common-grid gradient'
+
+[[node]]
+id = 'periodicDistributiveUpper'
+source = 'elman2014finite, (9.79), upper-right block of the transformed matrix'
+
+[[node]]
+id = 'periodicDistributiveUpper_eq'
+source = 'elman2014finite, (9.79), commutator in the upper-right block'
+
+[[node]]
+id = 'periodicDistributiveUpper_component'
+source = 'elman2014finite, (9.79), exact coefficient-commutator decomposition'
+
+[[node]]
+id = 'PeriodicCartesianWindLipschitz'
+source = 'elman2014finite, §9.4, coefficient differences across periodic grid edges'
+
+[[node]]
+id = 'periodicDistributiveUpper_eq_zero_of_const'
+source = 'elman2014finite, §9.4, exact cancellation for constant coefficients'
+
+[[node]]
+id = 'periodicDistributiveUpper_norm_le'
+source = 'elman2014finite, §9.4, unscaled maximum-norm estimate'
+
+[[node]]
+id = 'distributiveRelaxation_small_commutator'
+source = 'elman2014finite, discussion after (9.79), diffusive scaling on an aligned periodic grid'
+
+[[node]]
+id = 'periodicCartesianDivergence_mulVec'
+source = 'elman2014finite, (9.79), signed centered discrete divergence'
+
+[[node]]
+id = 'periodicCartesianPressureGram_eq'
+source = 'elman2014finite, (9.79), exact pressure diagonal block'
+
+[[node]]
+id = 'periodicCartesianGradient_mulVec_one'
+source = 'elman2014finite, §9.4, constant pressure kernel on the periodic grid'
+
+[[node]]
+id = 'periodicCartesianOseen_scaled_norm_le'
+source = 'elman2014finite, §9.4, scaled convection–diffusion norm with bounded wind'
+
+[[node]]
+id = 'periodicCartesianMomentum_scaled_norm_le'
+source = 'elman2014finite, §9.4, scaled full velocity block under bounded wind'
+
+[[node]]
+id = 'periodicCartesianPressureGram_scaled_norm_le'
+source = 'elman2014finite, (9.79), scaled pressure diagonal norm'
+
+[[node]]
+id = 'periodicDistributive_blockTriangular_defect'
+source = 'elman2014finite, (9.79), scaled full-matrix block triangular approximation'
+
+[[node]]
+id = 'periodicCartesianWidth'
+source = 'elman2014finite, §9.4, unit periodic square mesh width'
+
+[[node]]
+id = 'periodicCartesianSampleWind'
+source = 'elman2014finite, §9.4, physical coordinate samples'
+
+[[node]]
+id = 'periodicCartesianSampleWind_lipschitz'
+source = 'elman2014finite, §9.4, sampled Lipschitz bound across both seams'
+
+[[node]]
+id = 'periodicDistributiveUpper_sample_norm_le'
+source = 'elman2014finite, §9.4, 2L/N bound for periodic physical data'

@@ -27,9 +27,9 @@ solve can use a tolerance proportional to the current nonlinear residual.
 
 ## Not formalized
 
-* The small-commutator estimate for distributive relaxation, the
-  weak grad–div identification, the mesh-uniform augmented preconditioner
-  estimate, and mesh-uniform Vanka smoothing remain pending.
+* The common-grid periodic estimate is in `Chapter09.PeriodicDistributiveRelaxation`.
+  Nonperiodic commutator estimates, weak grad–div identification,
+  mesh-uniform augmented preconditioning, and mesh-uniform Vanka smoothing remain pending.
 -/
 
 namespace ElmanSilvesterWathen.Chapter09
