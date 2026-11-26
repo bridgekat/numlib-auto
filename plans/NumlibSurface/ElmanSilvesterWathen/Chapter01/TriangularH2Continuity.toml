@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'poissonTriangle_H2_exists_continuous_representative'
+source = 'elman2014finite, §1.5.1, nodal values for Proposition 1.16 and Theorem 1.21'
+
+[[node]]
+id = 'poissonTriangle_eqOn_frontier_of_mem_zero'
+source = 'elman2014finite, §1.5.1, homogeneous nodal interpolation'

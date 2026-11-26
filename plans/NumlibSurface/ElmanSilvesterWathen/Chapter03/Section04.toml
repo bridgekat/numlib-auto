@@ -44,9 +44,10 @@ deps = ["lemma_3_7", "lemma_3_8_fitted_rectangles", "poiseuilleOutletQ2Q1_unifor
 [[node]]
 id = 'theorem_3_6'
 kind = 'theorem'
-desc = 'The homogeneous enclosed physical second-order rate and mesh-uniform pressure inf-sup are proved for connected regular-open fitted rectangular domains with at least two cells, including bounded planar Lipschitz enclosures. The fitted square Poiseuille outlet case has the second-order rate in the full pressure norm for matching nonhomogeneous essential velocity data. Extend the rate to broader admissible mixed boundaries.'
+desc = 'The homogeneous enclosed physical second-order rate and mesh-uniform pressure inf-sup are proved for connected regular-open fitted rectangular domains with at least two cells, including bounded planar Lipschitz enclosures. The triangular analogue gives a second-order H¹ velocity and L² pressure rate on fitted angle-regular triangulations with at least three cells. The fitted square Poiseuille outlet case has the second-order rate in the full pressure norm for matching nonhomogeneous essential velocity data. Extend the rate to broader admissible mixed boundaries.'
 source = 'elman2014finite, Theorem 3.6, (3.118)–(3.120)'
-deps = ["theorem_3_1", "macroelementGlobalInfSup", "theorem_3_6_poiseuilleOutlet"]
+deps = ["theorem_3_1", "macroelementGlobalInfSup", "theorem_3_6_poiseuilleOutlet",
+        "theorem_3_6_enclosed_triangular_lipschitz"]
 
 [[node]]
 id = 'theorem_3_11'

@@ -33,6 +33,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearVertexStars
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearFittedError
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.NodalPoissonAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangularPolynomialError
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangularH2Continuity
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickInterpolation
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickMeshGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickLocalNodal
@@ -228,6 +229,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAppend
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAttachmentPairings
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedTaylorHoodRate
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodApproximation
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FullPressureOutletStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularMixedTaylorHood
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleOutletTest
@@ -802,6 +805,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.3.3 and (3.84) | `Chapter03.TriangularRedLiftEnergy` | Uniform inf–sup bound with physical triangular pressure jumps |
 | Definitions 1.15 and 1.31, §3.3.3 | `Chapter03.TriangularRedConstruction` | Conforming midpoint refinement and explicit pressure obstructions as the mesh size tends to zero |
 | §3.4 Mixed approximation error | `Chapter03.Section04`, `Chapter03.EnclosedTaylorHoodRate` | Mixed forms, quasi-optimality and the enclosed rectangular Taylor–Hood rate |
+| §3.4 Triangular Taylor–Hood approximation | `Chapter03.TriangularTaylorHoodRate` | Second-order enclosed velocity and pressure error for weak Sobolev solutions |
 | §3.4.1 Discontinuous pressure cell tests | `Chapter03.RectangularDiscontinuousCellRows`, `Chapter03.RectangularDiscontinuousAssembledRows` | Assembled Q₂ weak divergence rows and the centered cell flux test |
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
 | §4.1 Preconditioned MINRES | `Chapter04.Section01` | Weighted residuals and Uzawa |
