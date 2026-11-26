@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.CrossProduct
-import Numlib.Analysis.Sobolev.Boundary.Gram
+import Numlib.Analysis.Sobolev.Boundary.HausdorffGraphMeasure
 import Numlib.Approximation.TetrahedronQuadrature
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TetrahedralNodalSpaces
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
@@ -38,6 +38,11 @@ outward flux of the weak divergence.
   identifies the pointwise traces across the whole closed facet.
 * `ElmanSilvesterWathen.Chapter03.stokesTetrahedronLocalFaceBubble_integral_face`
   gives the coefficient $9/20$ times physical face area.
+* `ElmanSilvesterWathen.Chapter03.StokesTetrahedronInteriorFace.exists_of_openFace_intersects`
+  recovers the whole two-cell incidence from a local facet meeting the open domain.
+* `ElmanSilvesterWathen.Chapter03.StokesTetrahedronInteriorFace.faceMeasure_eq` and
+  `ElmanSilvesterWathen.Chapter03.StokesTetrahedronInteriorFace.outwardNormal_eq_neg`
+  identify the intrinsic surface measures and the opposite outward normals.
 * `ElmanSilvesterWathen.Chapter03.StokesTetrahedronInteriorFace.pressureForm_outwardNormal`
   gives the corresponding pressure jump action in the positive divergence convention.
 
@@ -185,6 +190,26 @@ def stokesTetrahedronOpenFace (i : I) (r : Fin 4) : Set V :=
   {x ∈ face(i, r) | ∀ k ≠ r, 0 < λₚ(i, k) x}
 
 local notation "openFace(" i ", " r ")" => stokesTetrahedronOpenFace M i r
+
+private theorem poissonFace_subset_closure (i : I) (s : Finset (Fin 4)) :
+    poissonTetrahedronFace (M.linear i) (M.origin i) s ⊆ closure (K i) := by
+  intro x hx
+  apply (mem_poissonAffineTetrahedron_closure (M.linear i) (M.origin i) x).2
+  apply mem_closure_referenceTetrahedron_iff.2
+  refine ⟨fun k => ?_, ?_⟩
+  · simpa only [stokesTetrahedronPhysicalBarycentric, eval_bary_succ] using hx.1 k.succ
+  · apply sub_nonneg.1
+    simpa only [stokesTetrahedronPhysicalBarycentric, eval_bary_zero] using hx.1 0
+
+/-- Every point of the relative interior of a facet lies in the closed tetrahedron. -/
+theorem stokesTetrahedronOpenFace_subset_closure (i : I) (r : Fin 4) :
+    openFace(i, r) ⊆ closure (K i) :=
+  fun _ hx => poissonFace_subset_closure M i _ hx.1
+
+/-- Distinct relative-open facet slots of a tetrahedron are disjoint. -/
+theorem stokesTetrahedronOpenFace_disjoint (i : I) {r s : Fin 4} (hrs : r ≠ s) :
+    Disjoint (openFace(i, r)) (openFace(i, s)) :=
+  Set.disjoint_left.2 fun _ hxr hxs => (hxs.2 r hrs).ne' (hxr.1.2 r (Finset.notMem_erase _ _))
 
 private theorem localFaceBubble_ne_zero_iff_of_frontier (i : I) (r : Fin 4) {x : V}
     (hx : x ∈ frontier (K i)) : β(i, r) x ≠ 0 ↔ x ∈ openFace(i, r) := by
@@ -630,6 +655,37 @@ def stokesTetrahedronFaceMeasure (i : I) (r : Fin 4) : Measure V :=
   ENNReal.ofReal (gram (faceLinear M i r)) •
     Measure.map (faceChart M i r) (volume.restrict (Tref : Set W))
 
+private theorem hausdorff_faceChart (i : I) (r : Fin 4) (t : Set W) :
+    (μHE[2] : Measure V) (faceChart M i r '' t) =
+      ENNReal.ofReal (gram (faceLinear M i r)) * volume t := by
+  let c := vertex(i, r.succAbove 0)
+  have himage : faceChart M i r '' t =
+      (fun x : V => c + x) '' (faceLinear M i r '' t) :=
+    (image_image (fun x : V => c + x) (faceLinear M i r) t).symm
+  have hc : Isometry (fun x : V => c + x) := by
+    apply Isometry.of_dist_eq
+    intro x y
+    simp only [dist_eq_norm, add_sub_add_left_eq_sub]
+  rw [himage, hc.euclideanHausdorffMeasure_image, gram_eq_normDet]
+  have h := (faceLinear M i r).toLinearMap.euclideanHausdorffMeasure_image_eq_normDet_mul_volume t
+  simpa only [finrank_euclideanSpace_fin, ContinuousLinearMap.coe_coe] using h
+
+/-- The Gram-weighted affine chart measure is the intrinsic normalized two-dimensional
+Hausdorff measure restricted to the relative interior of the physical facet. -/
+theorem stokesTetrahedronFaceMeasure_eq_hausdorff (i : I) (r : Fin 4) :
+    stokesTetrahedronFaceMeasure M i r = (μHE[2] : Measure V).restrict (openFace(i, r)) := by
+  refine Measure.ext fun s hs => ?_
+  have hpre := (faceChart_continuous M i r).measurable hs
+  calc
+    stokesTetrahedronFaceMeasure M i r s =
+        ENNReal.ofReal (gram (faceLinear M i r)) *
+          volume (faceChart M i r ⁻¹' s ∩ (Tref : Set W)) := by
+      rw [stokesTetrahedronFaceMeasure, Measure.smul_apply, smul_eq_mul,
+        Measure.map_apply (faceChart_continuous M i r).measurable hs, Measure.restrict_apply hpre]
+    _ = (μHE[2] : Measure V) (faceChart M i r '' (faceChart M i r ⁻¹' s ∩ (Tref : Set W))) :=
+      (hausdorff_faceChart M i r _).symm
+    _ = _ := by rw [image_preimage_inter, faceChart_image, Measure.restrict_apply hs]
+
 /-- Physical area of the triangular facet, measured using its affine surface chart. -/
 def stokesTetrahedronFaceArea (i : I) (r : Fin 4) : ℝ :=
   (stokesTetrahedronFaceMeasure M i r).real univ
@@ -651,14 +707,8 @@ theorem stokesTetrahedronFaceMeasure_compl_openFace (i : I) (r : Fin 4) :
       · exact h₂
     exact ((faceChart_continuous M i r).measurable.measurableEmbedding hi).measurableSet_image.2
       referenceTriangle.isOpen.measurableSet
-  rw [stokesTetrahedronFaceMeasure, Measure.smul_apply,
-    Measure.map_apply (faceChart_continuous M i r).measurable hm.compl,
-    Measure.restrict_apply ((faceChart_continuous M i r).measurable hm.compl)]
-  have h : (faceChart M i r ⁻¹' (openFace(i, r))ᶜ) ∩ (Tref : Set W) = ∅ := by
-    refine eq_empty_iff_forall_notMem.2 fun t ht => ht.1 ?_
-    rw [← faceChart_image M i r]
-    exact mem_image_of_mem _ ht.2
-  rw [h, measure_empty, smul_zero]
+  rw [stokesTetrahedronFaceMeasure_eq_hausdorff, Measure.restrict_apply hm.compl,
+    compl_inter_self, measure_empty]
 
 private theorem referenceTriangle_volume_real : volume.real (Tref : Set W) = 1 / 2 := by
   calc
@@ -712,6 +762,261 @@ private theorem barycentricDerivative_across (i : I) (r : Fin 4) :
     Dλ(i, r) (vertex(i, r) - vertex(i, r.succAbove 0)) = 1 := by
   rw [← physicalBarycentric_sub, physicalBarycentric_vertex, physicalBarycentric_vertex]
   simp [Ne.symm (Fin.succAbove_ne r (0 : Fin 3))]
+
+private theorem vertex_mem_poissonFace (i : I) (s : Finset (Fin 4)) (k : Fin 4) :
+    vertex(i, k) ∈ poissonTetrahedronFace (M.linear i) (M.origin i) s ↔ k ∈ s := by
+  change (fun j : Fin 3 => (M.linear i).symm
+    (vertex(i, k) - M.origin i) j) ∈ referenceFace s ↔ _
+  rw [poissonTetrahedronVertex, add_sub_cancel_right, ContinuousLinearEquiv.symm_apply_apply]
+  exact p1Node_mem_face_iff s k
+
+private theorem facet_subset_vertices_of_mem (i : I) (r : Fin 4)
+    {u : Finset (Fin 4)} {x : V} (hx : x ∈ openFace(i, r))
+    (hu : x ∈ poissonTetrahedronFace (M.linear i) (M.origin i) u) : facet r ⊆ u := by
+  intro k hk
+  by_contra hn
+  exact (hx.2 k (Finset.mem_erase.1 hk).1).ne' (hu.2 k hn)
+
+private theorem shared_face_is_facet (i j : I) (r : Fin 4) (hij : i ≠ j)
+    {x : V} (hx : x ∈ openFace(i, r)) (hj : x ∈ closure (K j)) :
+    ∃ s : Fin 4, closure (K i) ∩ closure (K j) = face(i, r) ∧
+      closure (K i) ∩ closure (K j) = face(j, s) ∧
+      (fun k => vertex(i, k)) '' (facet r : Set (Fin 4)) =
+        (fun k => vertex(j, k)) '' (facet s : Set (Fin 4)) := by
+  classical
+  obtain ⟨u, v, huv, hv⟩ := M.shared_faces i j
+  change closure (K i) ∩ closure (K j) =
+    poissonTetrahedronFace (M.linear i) (M.origin i) u at huv
+  obtain ⟨u', v', huv', _⟩ := M.shared_faces j i
+  change closure (K j) ∩ closure (K i) =
+    poissonTetrahedronFace (M.linear j) (M.origin j) u' at huv'
+  rw [inter_comm] at huv'
+  have proper {a b : I} {w : Finset (Fin 4)} (hab : a ≠ b)
+      (hw : closure (K a) ∩ closure (K b) =
+        poissonTetrahedronFace (M.linear a) (M.origin a) w) : w ≠ Finset.univ := by
+    intro he
+    let z : V := WithLp.toLp 2 (fun _ : Fin 3 => (1 / 4 : ℝ))
+    have hz : z ∈ Kref := mem_referenceTetrahedron.2 (by
+      constructor <;> norm_num [z])
+    let y := M.linear a z + M.origin a
+    have hy : y ∈ K a := (poissonAffineTetrahedron_image (M.linear a) (M.origin a)) ▸
+      (mem_image_of_mem _ hz)
+    have hyc := subset_closure hy
+    have hyw : y ∈ poissonTetrahedronFace (M.linear a) (M.origin a) w := by
+      refine ⟨fun k => barycentric_nonneg M a hyc k, ?_⟩
+      simp [he]
+    exact ((M.partition.cell a).isOpen.frontier_eq ▸
+      frontier_of_mem_closed_inter M hab (hw ▸ hyw)).2 hy
+  have hru : facet r = u := by
+    have hsub := facet_subset_vertices_of_mem M i r hx
+      (huv ▸ (show x ∈ closure (K i) ∩ closure (K j) from
+        ⟨stokesTetrahedronOpenFace_subset_closure M i r hx, hj⟩))
+    apply Finset.Subset.antisymm hsub
+    intro k hk
+    by_contra hn
+    have hkr : k = r := by simpa using hn
+    subst k
+    apply proper hij huv
+    exact Finset.eq_univ_of_forall fun a => by
+      by_cases har : a = r
+      · exact har ▸ hk
+      · exact hsub (Finset.mem_erase.2 ⟨har, Finset.mem_univ _⟩)
+  have hsub : v ⊆ u' := by
+    intro k hk
+    have hmem : vertex(j, k) ∈ (fun l => vertex(j, l)) '' (v : Set (Fin 4)) :=
+      mem_image_of_mem _ hk
+    rw [← hv] at hmem
+    obtain ⟨l, hl, he⟩ := hmem
+    apply (vertex_mem_poissonFace M j u' k).1
+    rw [← he, ← huv', huv]
+    exact (vertex_mem_poissonFace M i u l).2 hl
+  have hcard : u.card = v.card := by
+    have h := congrArg Set.ncard hv
+    simpa only [Set.ncard_image_of_injective _ (vertex_injective M _), Set.ncard_coe_finset]
+      using h
+  have hvc : v.card = 3 := by
+    rw [← hcard, ← hru, Finset.card_erase_of_mem (Finset.mem_univ r)]
+    decide
+  have hproper := proper hij.symm (inter_comm _ _ ▸ huv')
+  have hu'c : u'.card ≤ 3 := by
+    have hn := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.2
+      ⟨Finset.subset_univ u', hproper⟩)
+    simpa using Nat.le_of_lt_succ hn
+  have hvu' : v = u' := Finset.eq_of_subset_of_card_le hsub (hvc ▸ hu'c)
+  obtain ⟨s, hs⟩ : ∃ s : Fin 4, s ∉ u' := by
+    by_contra! he
+    exact hproper (Finset.eq_univ_of_forall he)
+  have hsu' : u' = facet s := by
+    apply Finset.eq_of_subset_of_card_le
+    · exact fun k hk => Finset.mem_erase.2 ⟨fun h => hs (h ▸ hk), Finset.mem_univ _⟩
+    · rw [← hvu', hvc, Finset.card_erase_of_mem (Finset.mem_univ s)]
+      decide
+  refine ⟨s, hru ▸ huv, hsu' ▸ huv', ?_⟩
+  rw [hru, ← hsu', ← hvu', hv]
+
+private theorem mem_openFace_of_shared {i j : I} {r s : Fin 4} {x : V}
+    (hi : closure (K i) ∩ closure (K j) = face(i, r))
+    (hj : closure (K i) ∩ closure (K j) = face(j, s))
+    (hv : (fun k => vertex(i, k)) '' (facet r : Set (Fin 4)) =
+      (fun k => vertex(j, k)) '' (facet s : Set (Fin 4)))
+    (hx : x ∈ openFace(i, r)) : x ∈ openFace(j, s) := by
+  have hcommon : x ∈ closure (K i) ∩ closure (K j) := hi.symm ▸ hx.1
+  refine ⟨hj ▸ hcommon, fun k hk => ?_⟩
+  have hmem : vertex(j, k) ∈ (fun l => vertex(j, l)) '' (facet s : Set (Fin 4)) :=
+    mem_image_of_mem _ (Finset.mem_erase.2 ⟨hk, Finset.mem_univ _⟩)
+  rw [← hv] at hmem
+  obtain ⟨l, hl, he⟩ := hmem
+  exact (barycentric_eq_on_overlap M he hcommon) ▸ hx.2 l (Finset.mem_erase.1 hl).1
+
+private theorem barycentric_along (i : I) (r : Fin 4) (x a : V) (t : ℝ) :
+    λₚ(i, r) (x + t • a) = λₚ(i, r) x + t * Dλ(i, r) a := by
+  have h := physicalBarycentric_sub M i r (x + t • a) x
+  rw [add_sub_cancel_left, map_smul, smul_eq_mul] at h
+  linarith
+
+private theorem eventually_barycentric_pos (i : I) (r : Fin 4) {x : V}
+    (hx : x ∈ openFace(i, r)) (a : V) :
+    ∀ᶠ t : ℝ in 𝓝 0, ∀ k ≠ r, 0 < λₚ(i, k) (x + t • a) := by
+  apply Filter.eventually_all.2
+  intro k
+  by_cases hk : k = r
+  · exact Filter.Eventually.of_forall (fun _ h => (h hk).elim)
+  have hc : Continuous (fun t : ℝ => λₚ(i, k) x + t * Dλ(i, k) a) :=
+    continuous_const.add (continuous_id.mul continuous_const)
+  have h : ∀ᶠ t : ℝ in 𝓝 0, 0 < λₚ(i, k) x + t * Dλ(i, k) a :=
+    hc.continuousAt (Ioi_mem_nhds (by simpa using hx.2 k hk))
+  exact h.mono fun t ht _ => (barycentric_along M i k x a t).symm ▸ ht
+
+private theorem exists_pos_of_eventually_zero {p : ℝ → Prop} (h : ∀ᶠ t in 𝓝 0, p t) :
+    ∃ t > 0, p t := by
+  have hh : ∀ᶠ t : ℝ in 𝓝[>] 0, t ∈ Ioi 0 := self_mem_nhdsWithin
+  exact (hh.and (h.filter_mono nhdsWithin_le_nhds)).exists
+
+private theorem barycentricDerivative_to_opposite (i : I) (r : Fin 4) {x : V}
+    (hx : x ∈ openFace(i, r)) : Dλ(i, r) (vertex(i, r) - x) = 1 := by
+  have hz : λₚ(i, r) x = 0 := hx.1.2 r (Finset.notMem_erase _ _)
+  rw [← physicalBarycentric_sub, physicalBarycentric_vertex, hz, sub_zero]
+  simp
+
+private theorem inward_step_mem_cell (i : I) (r : Fin 4) {x a : V} {t : ℝ}
+    (hx : x ∈ openFace(i, r)) (ht : 0 < t) (ha : 0 < Dλ(i, r) a)
+    (hnear : ∀ k ≠ r, 0 < λₚ(i, k) (x + t • a)) : x + t • a ∈ K i := by
+  apply mem_cell_of_barycentric_pos M i
+  intro k
+  by_cases hk : k = r
+  · subst k
+    have hz : λₚ(i, r) x = 0 := hx.1.2 r (Finset.notMem_erase _ _)
+    simpa only [barycentric_along, hz, zero_add] using mul_pos ht ha
+  · exact hnear k hk
+
+private theorem derivative_opposes_of_shared_facet {i j : I} {r s : Fin 4} {x : V}
+    (hij : i ≠ j) (hface : face(i, r) = face(j, s))
+    (hxi : x ∈ openFace(i, r)) (hxj : x ∈ openFace(j, s)) :
+    ∃ c : ℝ, c < 0 ∧ Dλ(j, s) = c • Dλ(i, r) := by
+  have hzi : λₚ(i, r) x = 0 := hxi.1.2 r (Finset.notMem_erase _ _)
+  have hzj : λₚ(j, s) x = 0 := hxj.1.2 s (Finset.notMem_erase _ _)
+  have hker (a : V) (ha : Dλ(i, r) a = 0) : Dλ(j, s) a = 0 := by
+    obtain ⟨t, ht, hnear⟩ := exists_pos_of_eventually_zero
+      (eventually_barycentric_pos M i r hxi a)
+    have hi : λₚ(i, r) (x + t • a) = 0 := by
+      rw [barycentric_along, hzi, ha, mul_zero, add_zero]
+    have hm : x + t • a ∈ face(i, r) := by
+      refine ⟨fun k => ?_, fun k hk => ?_⟩
+      · change 0 ≤ λₚ(i, k) (x + t • a)
+        by_cases hk : k = r
+        · simpa only [hk, hi] using (le_refl (0 : ℝ))
+        · exact (hnear k hk).le
+      · change λₚ(i, k) (x + t • a) = 0
+        have hkr : k = r := by simpa using hk
+        simpa only [hkr] using hi
+    rw [hface] at hm
+    have hz := hm.2 s (Finset.notMem_erase _ _)
+    change λₚ(j, s) (x + t • a) = 0 at hz
+    rw [barycentric_along, hzj, zero_add] at hz
+    exact (mul_eq_zero.1 hz).resolve_left ht.ne'
+  let a := vertex(i, r) - x
+  have ha : Dλ(i, r) a = 1 := barycentricDerivative_to_opposite M i r hxi
+  let c := Dλ(j, s) a
+  have hc : Dλ(j, s) = c • Dλ(i, r) := by
+    ext b
+    have hk := hker (b - Dλ(i, r) b • a) (by
+      rw [map_sub, map_smul, smul_eq_mul, ha, mul_one, sub_self])
+    rw [map_sub, map_smul, smul_eq_mul] at hk
+    change Dλ(j, s) b = c * Dλ(i, r) b
+    change Dλ(j, s) b - Dλ(i, r) b * c = 0 at hk
+    linarith
+  refine ⟨c, ?_, hc⟩
+  have hc0 : c ≠ 0 := by
+    intro hz
+    rw [hz, zero_smul] at hc
+    have h := barycentricDerivative_across M j s
+    rw [hc, zero_apply] at h
+    exact zero_ne_one h
+  by_contra! hnonneg
+  have hpos := lt_of_le_of_ne hnonneg (Ne.symm hc0)
+  obtain ⟨t, ht, hi, hj⟩ := exists_pos_of_eventually_zero
+    ((eventually_barycentric_pos M i r hxi a).and (eventually_barycentric_pos M j s hxj a))
+  have hdi : 0 < Dλ(i, r) a := by rw [ha]; exact zero_lt_one
+  exact Set.disjoint_left.1 (M.partition.cell_disjoint hij)
+    (inward_step_mem_cell M i r hxi ht hdi hi) (inward_step_mem_cell M j s hxj ht hpos hj)
+
+private theorem exists_other_closed_cell_of_openFace [Finite I] {i : I} {r : Fin 4}
+    {x : V} (hx : x ∈ openFace(i, r)) (hΩ : x ∈ (Ω : Set V)) :
+    ∃ j ≠ i, x ∈ closure (K j) := by
+  classical
+  by_contra! hn
+  let rival := ⋃ j : {j : I // j ≠ i}, closure (K j.val)
+  let N := (Ω : Set V) \ rival
+  have hopen : IsOpen N := Ω.isOpen.sdiff (isClosed_iUnion_of_finite (fun _ => isClosed_closure))
+  have hxN : x ∈ N := ⟨hΩ, fun h => by
+    obtain ⟨j, hj⟩ := mem_iUnion.1 h
+    exact hn j.val j.property hj⟩
+  have hN : N ⊆ closure (K i) := by
+    intro y hy
+    have hcl : y ∈ closure (Ω : Set V) := subset_closure hy.1
+    rw [M.partition.closure_eq] at hcl
+    obtain ⟨j, hj⟩ := mem_iUnion.1 hcl
+    by_cases hji : j = i
+    · exact hji ▸ hj
+    · exact (hy.2 (mem_iUnion.2 ⟨⟨j, hji⟩, hj⟩)).elim
+  let a := vertex(i, r) - x
+  have ha : Dλ(i, r) a = 1 := barycentricDerivative_to_opposite M i r hx
+  have hc : Continuous (fun t : ℝ => x + t • (-a)) :=
+    continuous_const.add (continuous_id.smul continuous_const)
+  have ht : ∀ᶠ t : ℝ in 𝓝 0, x + t • (-a) ∈ N :=
+    hc.continuousAt (hopen.mem_nhds (by simpa using hxN))
+  obtain ⟨t, hp, htN⟩ := exists_pos_of_eventually_zero ht
+  have hnonneg := barycentric_nonneg M i (hN htN) r
+  have hz : λₚ(i, r) x = 0 := hx.1.2 r (Finset.notMem_erase _ _)
+  rw [barycentric_along, hz, map_neg, ha] at hnonneg
+  linarith
+
+private theorem only_two_of_shared_facet {i j : I} {r s : Fin 4}
+    (hij : i ≠ j) (hi : closure (K i) ∩ closure (K j) = face(i, r))
+    (hj : closure (K i) ∩ closure (K j) = face(j, s))
+    (hv : (fun k => vertex(i, k)) '' (facet r : Set (Fin 4)) =
+      (fun k => vertex(j, k)) '' (facet s : Set (Fin 4)))
+    (l : I) (hli : l ≠ i) (hlj : l ≠ j) :
+    Disjoint (openFace(i, r)) (closure (K l)) := by
+  refine Set.disjoint_left.2 fun x hxi hxl => ?_
+  have hxj := mem_openFace_of_shared M hi hj hv hxi
+  obtain ⟨w, hi', hl, hv'⟩ := shared_face_is_facet M i l r hli.symm hxi hxl
+  have hxw := mem_openFace_of_shared M hi' hl hv' hxi
+  obtain ⟨c, hc, he⟩ := derivative_opposes_of_shared_facet M hij (hi.symm.trans hj) hxi hxj
+  obtain ⟨d, hd, he'⟩ := derivative_opposes_of_shared_facet M hli.symm (hi'.symm.trans hl) hxi hxw
+  let a := -(vertex(i, r) - x)
+  have ha : Dλ(i, r) a = -1 := by
+    rw [show a = -(vertex(i, r) - x) from rfl, map_neg, barycentricDerivative_to_opposite M i r hxi]
+  have hja : 0 < Dλ(j, s) a := by
+    rw [he, smul_apply, smul_eq_mul, ha, mul_neg_one]
+    exact neg_pos.2 hc
+  have hla : 0 < Dλ(l, w) a := by
+    rw [he', smul_apply, smul_eq_mul, ha, mul_neg_one]
+    exact neg_pos.2 hd
+  obtain ⟨t, ht, hnearj, hnearl⟩ := exists_pos_of_eventually_zero
+    ((eventually_barycentric_pos M j s hxj a).and (eventually_barycentric_pos M l w hxw a))
+  exact Set.disjoint_left.1 (M.partition.cell_disjoint hlj)
+    (inward_step_mem_cell M l w hxw ht hla hnearl) (inward_step_mem_cell M j s hxj ht hja hnearj)
 
 private theorem barycentricGradient_ne_zero (i : I) (r : Fin 4) :
     barycentricGradient M i r ≠ 0 := by
@@ -1349,6 +1654,42 @@ def ofVertexImages (i j : I) (hij : i ≠ j) (r s : Fin 4)
   have he : (e₂ (e k)).val = (e₁ k).val := by simp [e]
   exact he.symm
 
+/-- A local facet whose relative interior meets the open domain has exactly
+two cells along its whole physical face. This supplies its actual shared
+vertices and excludes every third incident cell from the relative interior. -/
+theorem exists_of_openFace_intersects [Finite I] (i : I) (r : Fin 4)
+    (hx : (openFace(i, r) ∩ (Ω : Set V)).Nonempty) :
+    ∃ F : StokesTetrahedronInteriorFace M, F.left = i ∧ F.leftOpposite = r := by
+  obtain ⟨x, hxi, hxΩ⟩ := hx
+  obtain ⟨j, hji, hxj⟩ := exists_other_closed_cell_of_openFace M hxi hxΩ
+  obtain ⟨s, hi, hj, hv⟩ := shared_face_is_facet M i j r hji.symm hxi hxj
+  have only_two := only_two_of_shared_facet M hji.symm hi hj hv
+  have hΩ : openFace(i, r) ⊆ (Ω : Set V) := by
+    intro y hy
+    by_contra hyΩ
+    have hyf : y ∈ frontier (Ω : Set V) :=
+      Ω.isOpen.frontier_eq ▸ ⟨closure_mono (M.cell_le i)
+        (stokesTetrahedronOpenFace_subset_closure M i r hy), hyΩ⟩
+    obtain ⟨k, w, hykw, hw⟩ := M.boundary_faces y hyf
+    have hk : k = i ∨ k = j := by
+      by_contra! hn
+      exact Set.disjoint_left.1 (only_two k hn.1 hn.2) hy (poissonFace_subset_closure M k w hykw)
+    have x_on_frontier (a : I) (b : Fin 4) (hyab : y ∈ openFace(a, b))
+        (hxab : x ∈ openFace(a, b))
+        (hyw : y ∈ poissonTetrahedronFace (M.linear a) (M.origin a) w)
+        (hboundary : poissonTetrahedronFace (M.linear a) (M.origin a) w ⊆ frontier (Ω : Set V)) :
+        x ∈ frontier (Ω : Set V) := by
+      have hs := facet_subset_vertices_of_mem M a b hyab hyw
+      apply hboundary
+      exact ⟨hxab.1.1, fun l hl => hxab.1.2 l (fun hh => hl (hs hh))⟩
+    have hxf : x ∈ frontier (Ω : Set V) := by
+      rcases hk with rfl | rfl
+      · exact x_on_frontier k r hy hxi hykw hw
+      · exact x_on_frontier k s (mem_openFace_of_shared M hi hj hv hy)
+          (mem_openFace_of_shared M hi hj hv hxi) hykw hw
+    exact (Ω.isOpen.frontier_eq ▸ hxf).2 hxΩ
+  exact ⟨ofVertexImages M i j hji.symm r s hi hj hv hΩ only_two, rfl, rfl⟩
+
 variable {M} (F : StokesTetrahedronInteriorFace M)
 
 local notation "L" => F.left
@@ -1374,6 +1715,45 @@ theorem openFace_eq : openFace(L, rL) = openFace(R, rR) := by
         (frontier_of_mem_closed_inter M F.distinct.symm ⟨hi.2, hi.1⟩),
       F.localBubble_eqOn_shared_face hx]
   · exact ⟨fun h => (hx h.1).elim, fun h => (hx (hface ▸ h.1)).elim⟩
+
+/-- The two incident charts induce the same physical surface measure on the shared facet. -/
+theorem faceMeasure_eq :
+    stokesTetrahedronFaceMeasure M R rR = stokesTetrahedronFaceMeasure M L rL := by
+  rw [stokesTetrahedronFaceMeasure_eq_hausdorff, stokesTetrahedronFaceMeasure_eq_hausdorff,
+    F.openFace_eq]
+
+/-- The outward unit normals of two tetrahedra on a common facet are opposite.
+The cells lie on opposite sides of their common affine facet plane. -/
+theorem outwardNormal_eq_neg :
+    normal(R, rR) = -normal(L, rL) := by
+  have hnonempty : (openFace(L, rL)).Nonempty := by
+    rw [← faceChart_image M L rL]
+    let t : W := WithLp.toLp 2 (fun _ : Fin 2 => (1 / 3 : ℝ))
+    have ht : t ∈ Tref := mem_referenceTriangle.2 (by norm_num [t])
+    exact ⟨_, mem_image_of_mem _ ht⟩
+  obtain ⟨x, hx⟩ := hnonempty
+  obtain ⟨c, hc, hder⟩ := derivative_opposes_of_shared_facet M F.distinct
+    (F.left_face.symm.trans F.right_face) hx (F.openFace_eq ▸ hx)
+  have hg : barycentricGradient M R rR = c • barycentricGradient M L rL := by
+    apply ext_inner_right ℝ
+    intro a
+    rw [barycentricGradient_inner, real_inner_smul_left, barycentricGradient_inner, hder]
+    rfl
+  have hn : ‖barycentricGradient M L rL‖ ≠ 0 :=
+    norm_ne_zero_iff.2 (barycentricGradient_ne_zero M L rL)
+  have hneg : ((-c) * ‖barycentricGradient M L rL‖)⁻¹ * c =
+      -‖barycentricGradient M L rL‖⁻¹ := by
+    field_simp [hc.ne, hn]
+  simp only [stokesTetrahedronFaceOutwardNormal, hg, norm_smul, Real.norm_eq_abs,
+    abs_of_neg hc, smul_smul, hneg, neg_smul, neg_neg]
+
+/-- A whole shared facet has the same physical area in either cell ordering, and
+opposite outward unit normals. -/
+theorem area_eq_and_normal_eq_neg :
+    stokesTetrahedronFaceArea M R rR = stokesTetrahedronFaceArea M L rL ∧
+      normal(R, rR) = -normal(L, rL) := by
+  exact ⟨by rw [stokesTetrahedronFaceArea, stokesTetrahedronFaceArea, F.faceMeasure_eq],
+    F.outwardNormal_eq_neg⟩
 
 private def piece (i : I) : V → ℝ := by
   classical
@@ -1784,34 +2164,6 @@ theorem velocity_integral_divergence_right_eq_area (a : V) :
   rw [F.velocity_integral_divergence_eq_rightSurfaceFlux, integral_mul_const,
     integral_congr_ae F.bubble_ae_eq_on_rightFaceMeasure,
     stokesTetrahedronLocalFaceBubble_integral_face]
-
-/-- A whole shared facet has the same physical area in either cell ordering, and
-opposite outward unit normals. -/
-theorem area_eq_and_normal_eq_neg :
-    stokesTetrahedronFaceArea M R rR = stokesTetrahedronFaceArea M L rL ∧
-      normal(R, rR) = -normal(L, rL) := by
-  let Aₗ := stokesTetrahedronFaceArea M L rL
-  let Aᵣ := stokesTetrahedronFaceArea M R rR
-  have hv : Aᵣ • normal(R, rR) = -(Aₗ • normal(L, rL)) := by
-    apply ext_inner_right ℝ
-    intro a
-    have h := F.velocity_integral_divergence_balance a
-    rw [F.velocity_integral_divergence_right_eq_area,
-      F.velocity_integral_divergence_left_eq_area] at h
-    simp only [real_inner_smul_left, inner_neg_left]
-    dsimp only [Aₗ, Aᵣ]
-    linarith
-  have ha := congrArg (‖·‖) hv
-  simp only [norm_smul, norm_neg, Real.norm_eq_abs,
-    (stokesTetrahedronFaceOutwardNormal_geometry M L rL).1,
-    (stokesTetrahedronFaceOutwardNormal_geometry M R rR).1, mul_one] at ha
-  have hₗ : 0 < Aₗ := stokesTetrahedronFaceArea_pos M L rL
-  have hᵣ : 0 < Aᵣ := stokesTetrahedronFaceArea_pos M R rR
-  rw [abs_of_pos hₗ, abs_of_pos hᵣ] at ha
-  refine ⟨ha, ?_⟩
-  rw [ha, ← smul_neg] at hv
-  have he := congrArg (fun x : V => Aₗ⁻¹ • x) hv
-  simpa only [smul_smul, inv_mul_cancel₀ hₗ.ne', one_smul] using he
 
 /-- The left outward normal test pairs with the cellwise constant pressure
 jump using the exact strictly positive coefficient $9/20$ times physical face area. -/

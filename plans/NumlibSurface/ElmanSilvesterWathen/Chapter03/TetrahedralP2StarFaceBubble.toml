@@ -29,6 +29,14 @@ id = 'stokesTetrahedronOpenFace'
 source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
 
 [[node]]
+id = 'stokesTetrahedronOpenFace_subset_closure'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100), physical facet geometry'
+
+[[node]]
+id = 'stokesTetrahedronOpenFace_disjoint'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
 id = 'StokesTetrahedronInteriorFace'
 source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
 
@@ -43,6 +51,10 @@ source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
 [[node]]
 id = 'stokesTetrahedronFaceMeasure'
 source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronFaceMeasure_eq_hausdorff'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100), physical surface measure'
 
 [[node]]
 id = 'stokesTetrahedronFaceArea'
@@ -77,11 +89,27 @@ id = 'StokesTetrahedronInteriorFace.ofVertexImages'
 source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
 
 [[node]]
+id = 'StokesTetrahedronInteriorFace.exists_of_openFace_intersects'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
 id = 'StokesTetrahedronInteriorFace.localBubble_eqOn_shared_face'
 source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
 
 [[node]]
 id = 'StokesTetrahedronInteriorFace.openFace_eq'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'StokesTetrahedronInteriorFace.faceMeasure_eq'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100), independence of facet chart'
+
+[[node]]
+id = 'StokesTetrahedronInteriorFace.outwardNormal_eq_neg'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'StokesTetrahedronInteriorFace.area_eq_and_normal_eq_neg'
 source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
 
 [[node]]
@@ -166,10 +194,6 @@ source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
 
 [[node]]
 id = 'StokesTetrahedronInteriorFace.velocity_integral_divergence_right_eq_area'
-source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
-
-[[node]]
-id = 'StokesTetrahedronInteriorFace.area_eq_and_normal_eq_neg'
 source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
 
 [[node]]

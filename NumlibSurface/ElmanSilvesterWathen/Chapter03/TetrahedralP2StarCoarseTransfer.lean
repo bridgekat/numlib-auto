@@ -43,8 +43,7 @@ Gauss–Green formula for that cell's actual weak divergence.
 
 * §3.3.4. The uniform bound still requires a boundary-preserving conforming
   affine quasi-interpolation construction with the stated local facet residual
-  estimates, together with bounded traces on the physical facet measures and
-  assembly of the signed mesh rows from the separate cell formulas.
+  estimates and bounded traces on the physical facet measures.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03
