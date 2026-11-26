@@ -1,0 +1,7 @@
+# A physical flux test on an exposed natural boundary region
+
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "exists_stokesMixed_nonzero_flux_of_open"
+source = "elman2014finite, §3.2, natural-boundary case of Eq. (3.27)"

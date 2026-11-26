@@ -40,10 +40,10 @@ divergence. In an enclosed flow the pressure space can be restricted to mean-zer
   representatives. The separate closure-regular corollary constructs these representatives
   for $C^2$ velocity and $C^1$ pressure on the closure with unique derivatives there.
 
-## Not formalized
-
-* Constructing a bounded right inverse of divergence on concrete domains and a
-  nonzero-flux test at a natural outflow are pending.
+* **Equation (3.27)** (qualification). On bounded connected Lipschitz domains,
+  `Chapter03.StokesLipschitzDivergence` gives the enclosed pressure gauge.
+  `Chapter03.StokesMixedLipschitzDivergence` gives the mixed pressure gauge when
+  the natural boundary contains a nonempty relatively open patch.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

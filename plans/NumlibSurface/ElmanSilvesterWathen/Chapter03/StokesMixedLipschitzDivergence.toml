@@ -1,0 +1,23 @@
+# The continuous pressure gauge on mixed Lipschitz domains
+
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "exists_mixed_stokesDivergenceRightInverse_lipschitzDomain"
+source = "elman2014finite, §3.2, discussion following Eq. (3.28)"
+
+[[node]]
+id = "continuousStokesInfSup_mixed_lipschitzDomain_of_flux"
+source = "elman2014finite, Eq. (3.28), full-pressure form"
+
+[[node]]
+id = "stokesMixed_pressureAnnihilator_iff_lipschitzDomain_of_flux"
+source = "elman2014finite, Eq. (3.27), natural-boundary case"
+
+[[node]]
+id = "continuousStokesInfSup_mixed_lipschitzDomain"
+source = "elman2014finite, Eq. (3.28), full-pressure form with an open natural boundary patch"
+
+[[node]]
+id = "stokesMixed_pressureAnnihilator_iff_lipschitzDomain"
+source = "elman2014finite, Eq. (3.27), natural-boundary case with an open natural boundary patch"

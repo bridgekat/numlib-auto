@@ -57,13 +57,6 @@ id = 'weakStokes_eq_of_same_data'
 source = 'elman2014finite, §3.2, (3.25)–(3.28)'
 
 [[node]]
-id = 'stokesPressureGaugeGeometry'
-kind = 'theorem'
-desc = 'Construct the bounded L² right inverse of divergence on the physical connected domain. The bounded linear mean-zero L² right inverse, pressure annihilator, and Eq. (3.28) in quotient form are proved on bounded connected Lipschitz domains in every Euclidean dimension at least two, with the canonical geometric trace. Example 10.1.4 supplies a homogeneous test with nonzero outlet flux and rules out constant pressures in its mixed gauge.'
-source = 'elman2014finite, §3.2, (3.27) and discussion after (3.28)'
-deps = ['continuousStokesInfSup_of_divergenceLift', 'stokesFullDirichlet_pressureAnnihilator_iff_of_starShapedBall', 'stokesMixed_constant_pressure_eq_zero']
-
-[[node]]
 id = 'stokesClassicalSolutionImpliesWeak'
 source = 'elman2014finite, §3.2, (3.18)–(3.23)'
 

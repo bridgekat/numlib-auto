@@ -249,6 +249,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesBogovskiiBoundedSmooth
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesBogovskiiRightInverse
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesDivergenceCover
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesLipschitzDivergence
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesNaturalBoundaryFlux
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesMixedLipschitzDivergence
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesTriangulatedClosedStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesLipschitzTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesPressureOverlap
@@ -578,9 +580,10 @@ Componentwise Green identities give the weak equations
 for Sobolev-strong data and closure-regular classical fields. The weak saddle formulation
 gives uniqueness under coercivity and the inf–sup condition. On bounded Lipschitz domains
 the full Dirichlet trace kernel is the componentwise homogeneous Sobolev space.
-In every Euclidean dimension at least two, a bounded connected Lipschitz domain has
+In every Euclidean dimension at least two, a bounded connected Lipschitz enclosure has
 a bounded divergence right inverse on mean-zero $L^2$ and satisfies the quotient-pressure
-inf–sup bound.
+inf–sup bound. A relatively open natural boundary patch supplies a test with nonzero
+flux and gives the full $L^2$ pressure inf–sup bound in the mixed case.
 The mixed Galerkin analysis
 gives the saddle matrix, identifies the discrete pressure kernel, proves the essential flux
 condition, and gives the rectangular four-cell divergence, mass, stiffness, and jump
@@ -827,6 +830,9 @@ GMRES bound for exact invertible block preconditioning.
 * **Section 3.1** (reading). The smooth classical predicate uses continuous velocity,
   pressure, and velocity-derivative traces on the closure. The step geometry and data
   are defined separately, permitting singularities in later solution theories.
+* **Equations (3.27)–(3.28)** (qualification). The mixed pressure result uses a
+  relatively open natural boundary patch. Removing a surface-null set from the
+  essential boundary leaves the almost-everywhere trace condition unchanged.
 * **Section 3.3.1 and Lemma 3.7** (correction). The four-cell T and five-cell
   cross in `Chapter03.CartesianPatchObstruction` refute the universal
   disjoint macroelement tiling assertions. The fitted enclosed Taylor–Hood

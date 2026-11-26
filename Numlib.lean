@@ -363,6 +363,7 @@ import Numlib.Analysis.Sobolev.Boundary.LipschitzExtension
 import Numlib.Analysis.Sobolev.LipschitzStarShapedCover
 import Numlib.Analysis.Sobolev.Boundary.HausdorffGraphMeasure
 import Numlib.Analysis.Sobolev.Boundary.HausdorffBoundaryMeasure
+import Numlib.Analysis.Sobolev.Boundary.LipschitzBoundarySupport
 import Numlib.Analysis.Sobolev.Boundary.BogovskiiDilationBound
 import Numlib.Analysis.Sobolev.Boundary.BogovskiiSmooth
 import Numlib.Analysis.Sobolev.Boundary.BogovskiiBoundedSmooth
