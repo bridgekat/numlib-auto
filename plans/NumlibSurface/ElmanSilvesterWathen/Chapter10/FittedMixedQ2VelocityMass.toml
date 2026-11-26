@@ -1,0 +1,25 @@
+namespace = 'ElmanSilvesterWathen.Chapter10'
+
+[[node]]
+id = 'eqOn_zero_of_fittedBoundaryTrace_zero'
+source = 'elman2014finite, Section 10.3, zero Sobolev trace on fitted physical sides'
+
+[[node]]
+id = 'FittedMixedQ2FreeNode'
+source = 'elman2014finite, Section 10.3, free biquadratic velocity nodes'
+
+[[node]]
+id = 'fittedMixedQ2FreeNodes'
+source = 'elman2014finite, Section 10.3, inclusion of the free velocity indices'
+
+[[node]]
+id = 'fittedMixedQ2ComponentSpace_eq'
+source = 'elman2014finite, Section 10.3, the free nodal velocity is the physical trace space'
+
+[[node]]
+id = 'fittedMixedQ2VelocityBasis'
+source = 'elman2014finite, Section 10.3, physical fitted velocity basis'
+
+[[node]]
+id = 'fittedMixedQ2VelocityMass_diagonalBounds'
+source = 'elman2014finite, Section 10.3, diagonal velocity mass comparison'
