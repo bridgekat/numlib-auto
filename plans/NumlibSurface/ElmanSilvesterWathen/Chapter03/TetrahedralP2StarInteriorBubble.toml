@@ -1,0 +1,105 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesTetrahedronReferenceInteriorBubble'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronLocalInteriorBubble'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronInteriorBubble'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronInteriorBubble_eqOn_cell'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronInteriorBubble_eqOn_zero'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronInteriorBubble_at_centroid'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronInteriorBubble_at_vertexCentroid'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronReferenceInteriorBubble_integral'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronLocalInteriorBubble_integral'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronInteriorBubbleSobolev'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronInteriorBubbleSobolev_ae_eq'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronInteriorBubbleVelocity'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronInteriorBubbleVelocity_ae_eq'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronInteriorBubbleVelocity_fullTrace'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronInteriorBubbleVelocity_cellPolynomial'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronInteriorBubbleVelocity_divergence_ae_eq'
+source = 'elman2014finite, §3.3.4 and (3.101), local pressure action'
+
+[[node]]
+id = 'stokesTetrahedronInteriorBubbleVelocity_divergence_ae_zero'
+source = 'elman2014finite, §3.3.4 and (3.101), local pressure action'
+
+[[node]]
+id = 'stokesTetrahedronInteriorBubbleVelocity_integral_divergence'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronAffineCellPressure'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronAffineCellPressure_ae_eq'
+source = 'elman2014finite, §3.3.4, tetrahedral enrichment after (3.100)'
+
+[[node]]
+id = 'stokesPressureForm_tetrahedronAffinePressure_interiorBubble'
+source = 'elman2014finite, §3.3.4 and (3.101), local pressure action'
+
+[[node]]
+id = 'stokesPressureForm_tetrahedronAffinePressure_interiorBubble_of_ne'
+source = 'elman2014finite, §3.3.4 and (3.101), local pressure action'
+
+[[node]]
+id = 'stokesPressureForm_tetrahedronInteriorBubble_of_ae_eq'
+source = 'elman2014finite, §3.3.4 and (3.101), local pressure action'
+
+[[node]]
+id = 'stokesTetrahedronAffineCellPressure_interiorBubble_kernel'
+source = 'elman2014finite, §3.3.4 and (3.101), local pressure action'
+
+[[node]]
+id = 'stokesTetrahedronInteriorBubbleVelocity_energy'
+source = 'elman2014finite, §3.3.4 and (3.101), physical bubble energy'
+
+[[node]]
+id = 'stokesTetrahedronInteriorBubbleVelocity_energy_le'
+source = 'elman2014finite, §3.3.4 and (3.101), physical bubble energy'

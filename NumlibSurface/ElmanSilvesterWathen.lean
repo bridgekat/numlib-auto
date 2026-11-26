@@ -200,6 +200,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularP2StarBubbleEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularPMinusOnePressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularPMinusOneInstability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularP2StarStability
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralP2StarInteriorBubble
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularJumpStabilization
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularBisectedEdgeFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedMacroelement
@@ -778,6 +779,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.3 Mixed Galerkin approximation | `Chapter03.Section03`, `Chapter03.RectangularPMinusOneCoordinates`, `Chapter03.SimplexVelocityBubbles` | Saddle matrix, local kernels, cell flux, and simplicial velocity enrichments |
 | §3.3.3 | `Chapter03.TriangularP2StarBubbles` | Cubic bubbles and affine pressure pairing |
 | §3.3.3 | `Chapter03.TriangularP2StarStability` | Uniform enriched triangle inf–sup |
+| §3.3.4 | `Chapter03.TetrahedralP2StarInteriorBubble` | Quartic bubble and pressure action |
 | §3.3 Rectangular assembly | `Chapter03.StokesTensorMappedAssembly` | Exact tensor Gauss assembly of the pressure mass and signed divergence |
 | §3.3.3 and (3.84) | `Chapter03.TriangularRedStokesLift` | Physical red-mesh jump bounds and exact affine coarse tests |
 | §3.4 Mixed approximation error | `Chapter03.Section04`, `Chapter03.EnclosedTaylorHoodRate` | Mixed forms, quasi-optimality and the enclosed rectangular Taylor–Hood rate |
@@ -1061,6 +1063,7 @@ GMRES bound for exact invertible block preconditioning.
   geometric rates on broader mixed-boundary domains, and local estimator efficiency
   beyond the fitted zero-volume-residual cells remain pending. Conforming mixed
   assembly on fitted nonrectangular parallelograms needs a global affine nodal basis.
+  Tetrahedral face-bubble conformity and uniform stability of the enriched pair remain open.
 * **Chapter 4.** Geometric stability and stabilization constants for further mixed
   families and practical multigrid remain pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,
