@@ -162,5 +162,19 @@ theorem poiseuilleFullPCD_smallStep_schur [Nontrivial I] {ρ : ℝ} (hρ : 1 ≤
   rw [hP]
   exact hbounds q
 
+/-- Every full pressure action factoring through the essential-outlet
+auxiliary space is singular. The free solve must be supplemented by an
+action on the outlet coordinates to precondition the full pressure system. -/
+theorem poiseuillePCD_factor_through_free_not_isUnit {I : Type*} [Finite I]
+    (M : PoissonRectangleQ1Mesh squareStokesDomain I) :
+    let J := poiseuillePCDFreeVertex M
+    ∀ (L : Matrix M.Vertex J ℝ) (R : Matrix J M.Vertex ℝ), ¬ IsUnit (L * R) := by
+  classical
+  intro J L R h
+  have hr : (L * R).rank ≤ Fintype.card J :=
+    (rank_mul_le_left L R).trans (rank_le_card_width L)
+  exact (not_le_of_gt (card_poiseuillePCDFreeVertex_lt M))
+    ((rank_of_isUnit (L * R) h).symm ▸ hr)
+
 end
 end ElmanSilvesterWathen.Chapter10

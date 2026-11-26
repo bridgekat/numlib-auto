@@ -119,14 +119,18 @@ for any fixed wind. The full pressure PCD factor uses the diagonal velocity
 mass divergence Laplacian, and its pressure reaction principal submatrix
 recovers the reduced essential outlet realization in the absence of the
 added stabilization. The book's strong outlet constraint for the pressure
-Oseen block is covered on the reduced pressure space. Specify its extension
-to a full-index action with the divergence Laplacian, develop quantitative
-wind and step bounds, and address other element and boundary geometries.
+Oseen block is covered on the reduced pressure space. A full action that
+factors only through the free pressure space is singular. Specify a
+complementary outlet action for the strong enforcement variant. The fitted
+velocity system is invertible for nonnegative steps k with kM² < 8ν when
+the essential wind speed is bounded by M. Address other element and
+boundary geometries.
 Figure 10.11 and the IFISS iteration counts are numerical results.
 '''
 deps = ["unsteady_oseen_nonsingular", "unsteadyOseenPressurePreconditioner",
         "unsteady_ap_posDef", "unsteadyPressureGram_massComparison", "small_step_lsc_schur",
-        "poiseuillePCD_small_step", "poiseuilleOutlet_unsteadyOseen_smallStep_schur", "poiseuilleFullPCD_smallStep_schur"]
+        "poiseuillePCD_small_step", "poiseuilleOutlet_unsteadyOseen_smallStep_schur", "poiseuilleFullPCD_smallStep_schur", "poiseuillePCD_factor_through_free_not_isUnit",
+        "poiseuilleOutlet_unsteadyOseen_injective_of_boundedWind"]
 
 
 [[node]]

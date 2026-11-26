@@ -15,3 +15,7 @@ source = 'elman2014finite, text preceding (8.27), sharp perturbation bound'
 [[node]]
 id = "navierStokesConvection_perturbation_le_essSup"
 source = 'elman2014finite, text preceding (8.27)'
+
+[[node]]
+id = 'navierStokesConvection_self_le_of_ae_wind_bound'
+source = 'elman2014finite, spatial convection estimate underlying (10.40)'
