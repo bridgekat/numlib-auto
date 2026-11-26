@@ -11,3 +11,15 @@ source = 'elman2014finite, §3.3 and Remark 4.13, physical ungauged pressure ker
 [[node]]
 id = 'enclosedStokes_load_iff_zeroFlux'
 source = 'elman2014finite, (3.43)–(3.50), lifted load compatibility and total flux'
+
+[[node]]
+id = 'enclosedStokes_pressureAnnihilator_dimension'
+source = 'elman2014finite, (3.43)–(3.50), enclosed pressure annihilator in positive dimension'
+
+[[node]]
+id = 'enclosedStokes_schur_kernel_dimension'
+source = 'elman2014finite, §3.3 and Remark 4.13, enclosed pressure kernel in positive dimension'
+
+[[node]]
+id = 'enclosedStokes_load_iff_zeroFlux_dimension'
+source = 'elman2014finite, (3.43)–(3.50), enclosed lift and total flux in positive dimension'

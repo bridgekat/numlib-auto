@@ -437,6 +437,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedQ1ProjectionMatrix
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedQ1ProjectionAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TensorPressureMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TetrahedralPressureMass
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.TetrahedralTaylorHoodCoordinates
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.TetrahedralTaylorHoodSchur
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.RectangularQ2PressureMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TriangularPressureMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.ChebyshevPressure
@@ -1024,6 +1026,7 @@ GMRES bound for exact invertible block preconditioning.
 | §4.1 Preconditioned MINRES | `Chapter04.Section01` | Weighted residuals and Uzawa |
 | §4.2 Preconditioning | `Chapter04.Section02`, `Chapter04.StokesStationary`, `Chapter04.StokesPenalty`, `Chapter04.StokesErrorNorm`, `Chapter04.TensorPressureMass`, `Chapter04.TriangularPressureMass`, `Chapter04.ChebyshevPressure`, `Chapter04.PressurePCG`, `Chapter04.TwoIntervalMinimax` | Schur bounds, error norms, pressure mass, and MINRES |
 | §4.2 Finite element Schur bounds | `Chapter04.PhysicalStokesSchurControls`, `Chapter04.TriangularTaylorHoodSchur`, `Chapter04.TriangularP2P0Schur`, `Chapter04.FittedQ1ProjectionSchur`, `Chapter04.FittedRectangularOutletSchur`, `Chapter04.FittedRectangularOutletProjectionSchur`, `Chapter04.RectangularDiscontinuousUngauged` | Physical pressure mass comparison, hydrostatic compatibility, and uniform generalized spectra |
+| §4.2 Tetrahedral Taylor–Hood | `Chapter04.TetrahedralTaylorHoodCoordinates`, `Chapter04.TetrahedralTaylorHoodSchur` | Physical nodal bases, mass gauge, uniform Schur bounds and lifted flux compatibility on the facet-patch class |
 | §4.2.4 MINRES convergence | `Chapter04.MinresIterationScaling`, `Chapter04.MinresIntervalEnclosures` | Residual tolerances and spectral enclosures |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §5.2 Optimization and discretization | `Chapter05.Section02` | Galerkin KKT system and reduction |
@@ -1218,8 +1221,9 @@ GMRES bound for exact invertible block preconditioning.
 * **Problem 3.9** (correction). The one-by-two-by-two unit-brick plate has only
   constant pressure in its kernel. Adding a unit brick normal to the broad face
   at a corner leaves a nonconstant pressure that alternates on the new outer face.
-* **Section 4.2** (reading). The positive enclosed-flow Schur lower bound uses
-  a pressure gauge. The ideal three-step MINRES bound allows earlier convergence.
+* **Section 4.2** (reading). The enclosed-flow lower bound (4.9) is on the
+  mass-orthogonal complement of the hydrostatic pressure line. The ideal
+  three-step MINRES bound allows earlier convergence.
 * **Equation (5.11)** (correction). The multiplier Schur block eliminates state
   and control from the full system and state from the reduced system.
 * **Example 6.1.1** (typo). The layer decays with exponent $(y-1)/\epsilon$ as in (6.7).
@@ -1349,8 +1353,10 @@ GMRES bound for exact invertible block preconditioning.
   the cell and its whole-interior-facet neighbors. It requires connectivity of
   the four central vertices within that patch and remains uniform under the same
   shape bound. Mesh classes beyond the facet-patch condition remain open here.
-* **Chapter 4.** Geometric stability and stabilization constants for further mixed
-  families and practical multigrid remain pending.
+* **Chapter 4.** The enclosed tetrahedral Taylor–Hood pair has a uniform
+  pressure-mass Schur bound on the shape-regular facet-patch mesh class.
+  Geometric stability and stabilization constants for further mixed families
+  and practical multigrid remain pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,
   the concrete planar nodal Rayleigh estimate and quantitative
   bounds for a concrete inexact multigrid realization of the preconditioners are pending.

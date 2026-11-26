@@ -423,6 +423,14 @@ private def tetraNodalReconstructionL {Ω : Opens V} {I J : Type*} [Fintype J]
       exact Finset.sum_congr rfl fun i _ => by ring
     · exact (smul_zero r).symm
 
+/-- The full physical affine nodal interpolation as a linear map on nodal data. -/
+def p1InterpolateL : (V → ℝ) →ₗ[ℝ] (V → ℝ) :=
+  tetraNodalReconstructionL M SimplexLagrange.p1Node SimplexLagrange.bary
+
+/-- The linear nodal operator evaluates to the existing fitted interpolant. -/
+theorem p1InterpolateL_apply (u : V → ℝ) :
+    M.p1InterpolateL u = M.p1Interpolate u := rfl
+
 private def tetraNodalEnergyL {Ω : Opens V} {S : Set V} (F : (S → ℝ) →ₗ[ℝ] (V → ℝ))
     (h : ∀ a, ∃ w : SobolevEuclideanZero 3 1 2 Ω,
       fn w.val =ᵐ[volume.restrict (Ω : Set V)] F a) :
@@ -467,7 +475,8 @@ private theorem tetraNodalEnergyL_injective {Ω : Opens V} {S : Set V}
 def nodes {J : Type*} (node : J → Fin 3 → ℝ) : Set V :=
   Set.range fun ia : I × J => M.linear ia.1 (WithLp.toLp 2 (node ia.2)) + M.origin ia.1
 
-private theorem nodes_subset_closure {J : Type*} {node : J → Fin 3 → ℝ}
+/-- Physical nodes from reference nodes in the simplex lie in the closed domain. -/
+theorem nodes_subset_closure {J : Type*} {node : J → Fin 3 → ℝ}
     (hnode : ∀ a, node a ∈ SimplexLagrange.referenceSimplex 3) :
     M.nodes node ⊆ closure (Ω : Set V) := by
   rintro x ⟨⟨i, a⟩, rfl⟩
@@ -484,7 +493,8 @@ private theorem freeNodes_disjoint_frontier {J : Type*} (node : J → Fin 3 → 
     Disjoint (M.freeNodes node) (frontier (Ω : Set V)) :=
   Set.disjoint_left.2 fun _ hx hy => hx.2 hy
 
-private theorem finite_freeNodes {J : Type*} [Finite J] [Finite I] (node : J → Fin 3 → ℝ) :
+/-- On a finite mesh with finitely many reference nodes the free nodes are finite. -/
+theorem finite_freeNodes {J : Type*} [Finite J] [Finite I] (node : J → Fin 3 → ℝ) :
     (M.freeNodes node).Finite :=
   (Set.finite_range (fun ia : I × J => M.linear ia.1 (WithLp.toLp 2 (node ia.2)) +
     M.origin ia.1)).subset Set.sdiff_subset
@@ -556,7 +566,8 @@ private theorem p1FreeExpansion_injective [Finite I] : Function.Injective M.p1Fr
   exact (M.p1Interpolate_node_value (tetraNodalDataL N₁ a) x.property.1).trans
     (tetraNodalDataL_at N₁ a x)
 
-private theorem p2FreeExpansion_injective [Finite I] : Function.Injective M.p2FreeExpansion := by
+/-- The homogeneous quadratic expansion determines every free nodal value. -/
+theorem p2FreeExpansion_injective [Finite I] : Function.Injective M.p2FreeExpansion := by
   apply tetraNodalEnergyL_injective M.p2FreeFunctionL M.p2FreeFunctionL_lift
     (fun a => M.p2Interpolate_continuousOn (tetraNodalDataL N₂ a))
     (Set.sdiff_subset.trans (M.nodes_subset_closure SimplexLagrange.p2Node_mem))
@@ -698,7 +709,8 @@ theorem p2FreeExpansion_ae_eq [Finite I] (a : N₂ → ℝ) :
       M.p2Interpolate (tetraNodalDataL N₂ a) :=
   (M.p2FreeFunctionL_lift a).choose_spec
 
-/-- The quadratic basis expands the coefficient vector supported on a single vertex and midpoint node. -/
+/-- The quadratic basis expands the coefficient vector at a single
+free vertex or midpoint node. -/
 theorem p2NodalBasis_apply [Finite I] [DecidableEq N₂] (a : N₂) :
     (M.p2NodalBasis a).val = M.p2FreeExpansion (Pi.single a 1) := by
   let _ := (M.finite_freeNodes SimplexLagrange.p2Node).fintype

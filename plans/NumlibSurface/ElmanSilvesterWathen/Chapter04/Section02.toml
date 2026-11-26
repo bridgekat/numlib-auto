@@ -200,7 +200,10 @@ enclosed rectangular four-cell macroelement Q₁–P₀ jump method. The last ca
 uses the physical interface-node condition and fine-mesh size cap.
 The rectangular Taylor–Hood and projection-stabilized Q₁–Q₁ bounds also hold
 on sufficiently fine, shape-regular meshes of a fixed rectangle with a fitted
-fixed outlet subinterval. Extend the physical Schur and block bounds to
+fixed outlet subinterval. Enclosed tetrahedral Taylor–Hood has a uniform
+physical pressure-mass Schur bound on the shape-regular facet-patch class,
+with its coefficient gauge given by physical mean zero. Extend the physical
+Schur and block bounds to
 other stable and stabilized pairs and broader mixed-boundary geometries.
 The multigrid velocity and diagonal pressure approximations have separate
 obligations in Lemmas 4.2 and 4.3 and Remark 4.4.
@@ -209,4 +212,4 @@ deps = ["theorem_4_7", "stokesFittedTaylorHoodSpectralEquivalence",
         "stokesFittedQ1P0SpectralEquivalence", "stokesTriangleTaylorHoodFullSchur_uniform",
         "stokesTriangleP2P0FullSchur_uniform", "stokesRectAffineFullSchur_uniform",
         "stokesFittedQ1Q1FullSchur_uniform", "stokesRectangularOutletSubintervalQ2Q1_uniform_schur",
-        "stokesRectangularOutletSubintervalQ1Q1_uniform_schur"]
+        "stokesRectangularOutletSubintervalQ1Q1_uniform_schur", "TetrahedralTaylorHood.schur_uniform"]

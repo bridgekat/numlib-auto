@@ -2,7 +2,6 @@ namespace = "ElmanSilvesterWathen.Chapter01"
 
 [[node]]
 id = 'globalTetrahedralNodalSpaces'
-kind = 'definition'
 source = 'elman2014finite, §1.3.3, global affine tetrahedral P₁ and P₂ nodal spaces'
 
 [[node]]
@@ -168,3 +167,23 @@ source = 'elman2014finite, §1.3.3, linear free basis and the coefficient coordi
 [[node]]
 id = 'PoissonTetrahedralMesh.p2NodalBasis_apply'
 source = 'elman2014finite, §1.3.3, quadratic free basis and the coefficient coordinate vector'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.nodes_subset_closure'
+source = 'elman2014finite, §1.3.3, physical nodes lie in the domain closure'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.finite_freeNodes'
+source = 'elman2014finite, §1.3.3, physical finiteness of free nodal coordinates'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1InterpolateL'
+source = 'elman2014finite, §1.3.3, physical linear nodal reconstruction'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p1InterpolateL_apply'
+source = 'elman2014finite, §1.3.3, physical evaluation of the linear reconstruction'
+
+[[node]]
+id = 'PoissonTetrahedralMesh.p2FreeExpansion_injective'
+source = 'elman2014finite, §1.3.3, physical uniqueness of free quadratic nodal coordinates'
