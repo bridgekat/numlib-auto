@@ -10,13 +10,14 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularBisectedEdgeFlux
 
 A conforming fine triangulation given by the four midpoint children of
 each coarse triangle has quarter-cell areas. Its internal edges are
-exactly the three center-to-outer edges.
+exactly the three center-to-outer edges. Each subdivision halves the mesh
+parameter and preserves the lower angle bound and fitted frontiers.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03
 
-open Chapter01 EuclideanSpace Function MeasureTheory Set TopologicalSpace
-open scoped ENNReal
+open AffineMap Chapter01 EuclideanSpace Function MeasureTheory Set TopologicalSpace
+open scoped ENNReal NNReal
 
 noncomputable section
 
@@ -98,6 +99,29 @@ private theorem redNode_injective (K : C.elems) :
   intro i j h
   rw [← redNode_eq_affine K i, ← redNode_eq_affine K j] at h
   exact reference_redNode_injective ((C.linearPart K).injective (add_right_cancel h))
+
+/-- The child at a given coarse vertex has that vertex and the midpoints
+of its two incident coarse sides. -/
+theorem cornerChild_vertices (K : C.elems) (a : Fin 3) :
+    (R.cells (K, a.succ)).val 0 = K.val a ∧
+      (R.cells (K, a.succ)).val 1 = midpoint ℝ (K.val a) (K.val (a + 1)) ∧
+      (R.cells (K, a.succ)).val 2 = midpoint ℝ (K.val a) (K.val (a + 2)) := by
+  constructor
+  · fin_cases a <;> exact R.vertices _ _ 0
+  constructor
+  · fin_cases a <;> exact R.vertices _ _ 1
+  · fin_cases a <;> rw [R.vertices] <;> exact midpoint_comm _ _
+
+/-- The fixed coarse vertex appears in exactly the corresponding corner
+child, at its first vertex. -/
+theorem child_vertex_eq_coarse_vertex_iff (K : C.elems) (i : Fin 4) (j a : Fin 3) :
+    (R.cells (K, i)).val j = K.val a ↔ i = a.succ ∧ j = 0 := by
+  have hv : redNode (K.val 0) (K.val 1) (K.val 2) (Fin.castLE (by decide : 3 ≤ 6) a) =
+      K.val a := by
+    fin_cases a <;> rfl
+  rw [R.vertices, stokesTriangleRedChildVertices, ← hv, (redNode_injective K).eq_iff]
+  exact (by decide : ∀ (i : Fin 4) (j a : Fin 3),
+    redChildNode i j = Fin.castLE (by decide : 3 ≤ 6) a ↔ i = a.succ ∧ j = 0) i j a
 
 private theorem redChild_det (A B C : V) (i : Fin 4) :
     (triangleJacobian (redNode A B C (redChildNode i 0))
@@ -190,7 +214,8 @@ def bisectedSide (K : C.elems) (a : Fin 3) :
   right_end_eq := by
     fin_cases a <;> simp [R.vertices, stokesTriangleRedChildVertices, redChildNode, redNode]
 
-private theorem closedChild_subset (K : C.elems) (i : Fin 4) :
+/-- Each closed child of the fine mesh lies in the physical closed coarse cell. -/
+theorem closedChild_subset (K : C.elems) (i : Fin 4) :
     F.closedK (R.cells (K, i)) ⊆ C.closedK K := by
   let child := R.cells (K, i)
   have hc : Convex ℝ (C.closedK K) := convex_closedTriangle _ _ _
@@ -275,7 +300,215 @@ theorem macroExpansion_eq_coarse (c : C.elems → ℝ) :
   rw [howner] at hf
   exact hf.trans (((stokesTriangleMacroExpansion_ae C id c K).filter_mono (ae_mono hμ)).symm)
 
+private theorem child_similarity (K : C.elems) (i : Fin 4) :
+    ∃ (c : ℝ) (t : V) (a : Fin 3), |c| = 1 / 2 ∧
+      ∀ j, (R.cells (K, i)).val j = c • K.val (j + a) + t := by
+  have corner (a : Fin 3) :
+      ∃ (c : ℝ) (t : V) (b : Fin 3), |c| = 1 / 2 ∧
+        ∀ j, (R.cells (K, a.succ)).val j = c • K.val (j + b) + t := by
+    refine ⟨1 / 2, (1 / 2 : ℝ) • K.val a, a, by norm_num, fun j => ?_⟩
+    obtain ⟨h₀, h₁, h₂⟩ := R.cornerChild_vertices K a
+    fin_cases j
+    · change (R.cells (K, a.succ)).val 0 =
+        (1 / 2 : ℝ) • K.val (0 + a) + (1 / 2 : ℝ) • K.val a
+      rw [h₀, zero_add]
+      module
+    · change (R.cells (K, a.succ)).val 1 =
+        (1 / 2 : ℝ) • K.val (1 + a) + (1 / 2 : ℝ) • K.val a
+      simp only [h₁, midpoint_eq_smul_add, invOf_eq_inv, add_comm 1 a]
+      module
+    · change (R.cells (K, a.succ)).val 2 =
+        (1 / 2 : ℝ) • K.val (2 + a) + (1 / 2 : ℝ) • K.val a
+      simp only [h₂, midpoint_eq_smul_add, invOf_eq_inv, add_comm 2 a]
+      module
+  fin_cases i
+  · refine ⟨-(1 / 2), (1 / 2 : ℝ) • (K.val 0 + K.val 1 + K.val 2),
+      1, by norm_num, fun j => ?_⟩
+    fin_cases j <;> rw [R.vertices]
+    · change midpoint ℝ (K.val 2) (K.val 0) =
+        -(1 / 2 : ℝ) • K.val 1 + (1 / 2 : ℝ) • (K.val 0 + K.val 1 + K.val 2)
+      simp only [midpoint_eq_smul_add, invOf_eq_inv]
+      module
+    · change midpoint ℝ (K.val 0) (K.val 1) =
+        -(1 / 2 : ℝ) • K.val 2 + (1 / 2 : ℝ) • (K.val 0 + K.val 1 + K.val 2)
+      simp only [midpoint_eq_smul_add, invOf_eq_inv]
+      module
+    · change midpoint ℝ (K.val 1) (K.val 2) =
+        -(1 / 2 : ℝ) • K.val 0 + (1 / 2 : ℝ) • (K.val 0 + K.val 1 + K.val 2)
+      simp only [midpoint_eq_smul_add, invOf_eq_inv]
+      module
+  · exact corner 0
+  · exact corner 1
+  · exact corner 2
+
+/-- The diameter of each midpoint child is half that of its parent. -/
+theorem child_diam_eq_half (K : C.elems) (i : Fin 4) :
+    Metric.diam (F.K (R.cells (K, i))) = Metric.diam (C.K K) / 2 := by
+  obtain ⟨c, t, a, habs, he⟩ := R.child_similarity K i
+  let f : V → V := fun x => c • x + t
+  have hf (x y : V) : dist (f x) (f y) = (1 / 2 : ℝ≥0) * dist x y := by
+    rw [dist_eq_norm, dist_eq_norm]
+    simp [f, add_sub_add_right_eq_sub, ← smul_sub, norm_smul, Real.norm_eq_abs, habs]
+  let d := Dilation.mkOfDistEq f ⟨1 / 2, by norm_num, hf⟩
+  obtain ⟨x, y, hxy⟩ := exists_pair_ne V
+  have hd : Dilation.ratio d = 1 / 2 :=
+    (Dilation.ratio_unique_of_dist_ne_zero (dist_ne_zero.mpr hxy)
+      (show dist (d x) (d y) = (1 / 2 : ℝ≥0) * dist x y from hf x y)).symm
+  have hr : range (R.cells (K, i)).val = (d : V → V) '' range K.val := by
+    ext z
+    constructor
+    · rintro ⟨j, rfl⟩
+      exact ⟨K.val (j + a), ⟨j + a, rfl⟩, (he j).symm⟩
+    · rintro ⟨_, ⟨j, rfl⟩, rfl⟩
+      obtain ⟨k, rfl⟩ := (Equiv.addRight a).surjective j
+      exact ⟨k, he k⟩
+  rw [← poissonTriangleSize_eq_diam_K, ← poissonTriangleSize_eq_diam_K]
+  change Metric.diam (range (R.cells (K, i)).val) = Metric.diam (range K.val) / 2
+  rw [hr, Dilation.diam_image, hd]
+  norm_num
+  ring
+
+/-- Midpoint subdivision preserves the smallest angle of each parent triangle. -/
+theorem child_minAngle_eq (K : C.elems) (i : Fin 4) :
+    poissonTriangleMinAngle (poissonTriangleSimplex F (R.cells (K, i))) =
+      poissonTriangleMinAngle (poissonTriangleSimplex C K) := by
+  obtain ⟨c, t, a, habs, he⟩ := R.child_similarity K i
+  have hc : c ≠ 0 := by
+    intro h
+    rw [h, abs_zero] at habs
+    norm_num at habs
+  let S := poissonTriangleSimplex F (R.cells (K, i))
+  let T := poissonTriangleSimplex C K
+  have ha (j : Fin 3) : S.triangleAngle j = T.triangleAngle (j + a) := by
+    change EuclideanGeometry.angle ((R.cells (K, i)).val (j + 1)) ((R.cells (K, i)).val j)
+      ((R.cells (K, i)).val (j + 2)) =
+      EuclideanGeometry.angle (K.val (j + a + 1)) (K.val (j + a)) (K.val (j + a + 2))
+    have hidx (b : Fin 3) : j + b + a = j + a + b := by ac_rfl
+    simp only [he, hidx, EuclideanGeometry.angle, vsub_eq_sub, add_sub_add_right_eq_sub,
+      ← smul_sub]
+    exact InnerProductGeometry.angle_smul_smul hc _ _
+  apply le_antisymm
+  · obtain ⟨j, hj⟩ := poissonTriangleMinAngle_attained T
+    obtain ⟨k, hk⟩ := (Equiv.addRight a).surjective j
+    change k + a = j at hk
+    rw [show poissonTriangleMinAngle (poissonTriangleSimplex C K) = T.triangleAngle j from hj,
+      ← hk, ← ha k]
+    exact poissonTriangleMinAngle_le S k
+  · obtain ⟨j, hj⟩ := poissonTriangleMinAngle_attained S
+    rw [show poissonTriangleMinAngle (poissonTriangleSimplex F (R.cells (K, i))) =
+      S.triangleAngle j from hj, ha j]
+    exact poissonTriangleMinAngle_le T (j + a)
+
+include R in
+/-- Conforming midpoint subdivision halves the mesh parameter. -/
+theorem meshSize_eq_half : F.meshSize = C.meshSize / 2 := by
+  classical
+  by_cases h : Nonempty C.elems
+  · let _ : Nonempty F.elems :=
+      ⟨R.cells (Classical.choice h, 0)⟩
+    apply le_antisymm
+    · refine csSup_le (range_nonempty _) ?_
+      rintro _ ⟨f, rfl⟩
+      obtain ⟨⟨K, i⟩, rfl⟩ := R.cells.surjective f
+      change Metric.diam (F.K (R.cells (K, i))) ≤ C.meshSize / 2
+      rw [R.child_diam_eq_half K i]
+      exact div_le_div_of_nonneg_right (C.diam_le_meshSize K) (by norm_num)
+    · apply (div_le_iff₀ (by norm_num : (0 : ℝ) < 2)).mpr
+      refine csSup_le (range_nonempty _) ?_
+      rintro _ ⟨K, rfl⟩
+      have hK := F.diam_le_meshSize (R.cells (K, 0))
+      rw [R.child_diam_eq_half K 0] at hK
+      linarith only [hK]
+  · have _ : IsEmpty C.elems := not_nonempty_iff.mp h
+    have _ : IsEmpty F.elems := ⟨fun f => isEmptyElim (R.cells.symm f).1⟩
+    simp [Triangulation.meshSize, range_eq_empty]
+
+include R in
+/-- A boundary fitted by whole coarse edges is fitted by their midpoint subdivisions. -/
+theorem frontierSubsetEdges (hC : C.FrontierSubsetEdges) : F.FrontierSubsetEdges := by
+  intro x hx
+  obtain ⟨K, a, b, hab, hxedge, hfront⟩ := hC x hx
+  have cyclic (c : Fin 3) (hm : x ∈ segment ℝ (K.val c) (K.val (c + 1)))
+      (hbdy : segment ℝ (K.val c) (K.val (c + 1)) ⊆ frontier (D : Set V)) :
+      ∃ (L : F.elems) (i j : Fin 3), i ≠ j ∧ x ∈ segment ℝ (L.val i) (L.val j) ∧
+        segment ℝ (L.val i) (L.val j) ⊆ frontier (D : Set V) := by
+    let A := K.val c
+    let B := K.val (c + 1)
+    let M := midpoint ℝ A B
+    let e := R.bisectedSide K c
+    have hM : M ∈ segment ℝ A B := midpoint_mem_segment _ _
+    have hleft := ((convex_segment A B).segment_subset (left_mem_segment ℝ A B) hM).trans hbdy
+    have hright := ((convex_segment A B).segment_subset hM (right_mem_segment ℝ A B)).trans hbdy
+    rw [segment_eq_image_lineMap] at hm
+    obtain ⟨t, ht, rfl⟩ := hm
+    by_cases ht₀ : t ≤ 1 / 2
+    · refine ⟨e.left, e.leftStart, e.leftEnd, (by decide : (0 : Fin 3) ≠ 1), ?_, ?_⟩
+      · rw [e.left_start_eq, e.left_end_eq, segment_eq_image_lineMap]
+        refine ⟨2 * t, ⟨by linarith only [ht.1], by linarith only [ht₀]⟩, ?_⟩
+        simp only [lineMap_eq, midpoint_eq_smul_add, invOf_eq_inv]
+        module
+      · rw [e.left_start_eq, e.left_end_eq]
+        exact hleft
+    · refine ⟨e.right, e.rightStart, e.rightEnd, (by decide : (2 : Fin 3) ≠ 0), ?_, ?_⟩
+      · rw [e.right_start_eq, e.right_end_eq, segment_eq_image_lineMap]
+        refine ⟨2 * t - 1, ⟨by linarith only [le_of_not_ge ht₀], by linarith only [ht.2]⟩, ?_⟩
+        simp only [lineMap_eq, midpoint_eq_smul_add, invOf_eq_inv]
+        module
+      · rw [e.right_start_eq, e.right_end_eq]
+        exact hright
+  have hcyclic : ∀ (a b : Fin 3), a ≠ b → b = a + 1 ∨ a = b + 1 := by decide
+  rcases hcyclic a b hab with h | h
+  · subst b
+    exact cyclic a hxedge hfront
+  · subst a
+    rw [segment_symm] at hxedge hfront
+    exact cyclic b hxedge hfront
+
 end StokesTriangleRedRefinement
+
+/-- At refinement level $n$, the mesh parameter is $2^{-n}$ times its initial value. -/
+theorem stokesTriangleRedFamily_meshSize (T : ℕ → Triangulation D)
+    (R : ∀ n, StokesTriangleRedRefinement (T n) (T (n + 1))) (n : ℕ) :
+    (T n).meshSize = (T 0).meshSize * (1 / 2 : ℝ) ^ n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [(R n).meshSize_eq_half, ih, pow_succ]
+    ring
+
+/-- The mesh parameters of successive midpoint subdivisions tend to zero. -/
+theorem stokesTriangleRedFamily_meshSize_tendsto (T : ℕ → Triangulation D)
+    (R : ∀ n, StokesTriangleRedRefinement (T n) (T (n + 1))) :
+    Filter.Tendsto (fun n => (T n).meshSize) Filter.atTop (nhds 0) := by
+  rw [show (fun n => (T n).meshSize) = fun n => (T 0).meshSize * (1 / 2 : ℝ) ^ n from
+    funext (stokesTriangleRedFamily_meshSize T R)]
+  simpa only [mul_zero] using
+    (tendsto_const_nhds (x := (T 0).meshSize)).mul
+      (tendsto_pow_atTop_nhds_zero_of_lt_one
+        (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (1 / 2 : ℝ) < 1))
+
+/-- A positive lower angle bound on the initial triangulation remains valid
+at every level of successive midpoint subdivision. -/
+theorem stokesTriangleRedFamily_shapeRegular (T : ℕ → Triangulation D)
+    (R : ∀ n, StokesTriangleRedRefinement (T n) (T (n + 1))) {θ : ℝ} (hθ : 0 < θ)
+    (hangle : ∀ K : (T 0).elems, θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex (T 0) K)) :
+    definition_1_15 T := by
+  refine ⟨θ, hθ, fun n => ?_⟩
+  induction n with
+  | zero => exact hangle
+  | succ n ih =>
+    intro j
+    obtain ⟨⟨K, i⟩, rfl⟩ := (R n).cells.surjective j
+    rw [(R n).child_minAngle_eq K i]
+    exact ih K
+/-- Every level is fitted by whole boundary edges when the initial level is fitted. -/
+theorem stokesTriangleRedFamily_frontierSubsetEdges (T : ℕ → Triangulation D)
+    (R : ∀ n, StokesTriangleRedRefinement (T n) (T (n + 1)))
+    (hfront : (T 0).FrontierSubsetEdges) (n : ℕ) : (T n).FrontierSubsetEdges := by
+  induction n with
+  | zero => exact hfront
+  | succ n ih => exact (R n).frontierSubsetEdges ih
+
 
 end
 end ElmanSilvesterWathen.Chapter03

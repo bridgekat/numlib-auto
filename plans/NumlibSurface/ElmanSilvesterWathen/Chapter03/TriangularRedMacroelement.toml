@@ -27,3 +27,47 @@ source = "elman2014finite, §3.3.3 and (3.84), physical coarse volume"
 [[node]]
 id = "StokesTriangleRedRefinement.macroExpansion_eq_coarse"
 source = "elman2014finite, §3.3.3 and (3.84), physical coarse pressure"
+
+[[node]]
+id = "StokesTriangleRedRefinement.cornerChild_vertices"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, corner-child vertices"
+
+[[node]]
+id = "StokesTriangleRedRefinement.child_vertex_eq_coarse_vertex_iff"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, incidence of coarse vertices"
+
+[[node]]
+id = "StokesTriangleRedRefinement.closedChild_subset"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, closed child in its coarse cell"
+
+[[node]]
+id = "StokesTriangleRedRefinement.child_diam_eq_half"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, child diameter"
+
+[[node]]
+id = "StokesTriangleRedRefinement.child_minAngle_eq"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, preservation of the minimum angle"
+
+[[node]]
+id = "StokesTriangleRedRefinement.meshSize_eq_half"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, mesh parameter after subdivision"
+
+[[node]]
+id = "StokesTriangleRedRefinement.frontierSubsetEdges"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, preservation of boundary fitting"
+
+[[node]]
+id = "stokesTriangleRedFamily_meshSize"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, exact level mesh parameter"
+
+[[node]]
+id = "stokesTriangleRedFamily_meshSize_tendsto"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, vanishing mesh parameter"
+
+[[node]]
+id = "stokesTriangleRedFamily_shapeRegular"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, shape regularity of a red refinement sequence"
+
+[[node]]
+id = "stokesTriangleRedFamily_frontierSubsetEdges"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, fitted boundary through successive refinements"

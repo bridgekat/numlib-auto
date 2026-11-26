@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "StokesTriangleBoundaryLeaf.tip_not_mem_other_closedCell"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, exclusive tip in the closed mesh"
+
+[[node]]
+id = "StokesTriangleBoundaryLeaf.tip_frontier_sides"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, the two exterior sides at the unique tip"
+
+[[node]]
+id = "StokesTriangleRedRefinement.cornerChild_frontier_sides"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, inherited exterior segments"
+
+[[node]]
+id = "StokesTriangleRedRefinement.boundaryLeaf"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, refined boundary leaf"
+
+[[node]]
+id = "StokesTriangleRedRefinement.boundaryLeaf_no_infSup"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, pressure obstructions on a red refinement"
+
+[[node]]
+id = "stokesTriangleRedFamily_no_infSup"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, pressure obstructions through successive midpoint refinements"
