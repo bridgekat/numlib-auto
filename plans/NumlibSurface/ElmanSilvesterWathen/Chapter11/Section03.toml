@@ -232,10 +232,11 @@ source = 'elman2014finite, equation (11.30), conditional invertibility of the ga
 id = 'boussinesqCavityPCDLSCConvergence'
 kind = 'theorem'
 source = 'elman2014finite, §11.3, after (11.30)'
-desc = '''Verify the practical pressure Oseen, Laplacian and compressed blocks
-with their boundary conditions on the pressure-gauged spaces. Derive convergence
-bounds for the inexact right-preconditioned GMRES operator under appropriate
-commutator or spectral hypotheses. The iteration histories in Figure 11.11 are
-numerical measurements.'''
+desc = '''The fitted matched-pressure PCD candidate with exact velocity, heat,
+and buoyancy blocks has a full-matrix spectral annulus for the specified
+conservative tangential winds. Verify the remaining practical pressure and
+compressed blocks with their boundary conditions on the pressure-gauged spaces.
+Derive inexact right-preconditioned GMRES convergence bounds under appropriate
+hypotheses. The iteration histories in Figure 11.11 are numerical measurements.'''
 deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
-        'boussinesq_lsc_solve', 'boussinesq_rightPreconditioned']
+        'boussinesq_lsc_solve', 'boussinesq_rightPreconditioned', 'fittedCavityPCD_spectrum_annulus']
