@@ -1,0 +1,20 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'navierStokesParallelogramTractionResidual'
+
+[[node]]
+id = 'navierStokesParallelogramExplicitEstimatorSq'
+
+[[node]]
+id = 'navierStokesParallelogramGaugeResidual_le_estimator'
+
+[[node]]
+id = 'navierStokes_parallelogram_weighted_of_nonsingular'
+
+[[node]]
+id = 'navierStokes_mixed_parallelogram_q1pzero_weighted_of_nonsingular'
+source = 'elman2014finite, §8.4.2, display following Eq. (8.67), affine parallelograms'
+desc = '''
+For actual mapped Q1 and cellwise P0 comparisons, the near-solution physical gradient and pressure errors are bounded by the weighted convection, traction, and divergence estimator. The pressure difference lies in the chosen gauge, the essential traces agree, and exact weak momentum orthogonality holds on the assembled Q1 tests.
+'''

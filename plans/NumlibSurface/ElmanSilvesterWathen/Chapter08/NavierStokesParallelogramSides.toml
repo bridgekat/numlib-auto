@@ -35,3 +35,9 @@ source = 'elman2014finite, Eq. (8.63), affine parallelograms'
 [[node]]
 id = 'equation_8_63_parallelogram_sides'
 source = 'elman2014finite, §8.4.2, (8.62)–(8.63), fitted affine parallelograms'
+
+[[node]]
+id = 'navierStokesParallelogramSideTrace_partner'
+
+[[node]]
+id = 'navierStokesParallelogramSideTrace_essential'

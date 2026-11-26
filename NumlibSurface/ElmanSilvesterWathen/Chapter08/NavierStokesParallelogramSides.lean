@@ -192,7 +192,8 @@ private theorem sideTrace_global (hd : SobolevEuclidean.HasSmoothDensity 2 2 Ω)
   rwa [hr] at h
 
 include hpar in
-private theorem sideTrace_partner (hd : SobolevEuclidean.HasSmoothDensity 2 2 Ω)
+/-- The cell traces on both incidences agree almost everywhere on the physical side. -/
+theorem navierStokesParallelogramSideTrace_partner (hd : SobolevEuclidean.HasSmoothDensity 2 2 Ω)
     (hσT : ∀ i, (BT i).σ = ∑ a : Fin 4, λ[(i, a)])
     (e : S) (v : H[1,Ω]) :
     navierStokesParallelogramSideTrace M t (F.partner e) v =ᵐ[λ[e]]
@@ -201,7 +202,8 @@ private theorem sideTrace_partner (hd : SobolevEuclidean.HasSmoothDensity 2 2 Ω
   exact traces_match_of_smoothDensity hd (M.cell_le (F.partner e).1) (M.cell_le e.1)
     (t (F.partner e).1) (t e.1) (h ▸ side_le_cell M hσT (F.partner e)) (side_le_cell M hσT e) v
 
-private theorem sideTrace_essential (hd : SobolevEuclidean.HasSmoothDensity 2 2 Ω)
+/-- A homogeneous essential trace vanishes on each selected whole side. -/
+theorem navierStokesParallelogramSideTrace_essential (hd : SobolevEuclidean.HasSmoothDensity 2 2 Ω)
     (hσ : B.σ = ∑ e ∈ F.exterior, λ[e])
     (hσT : ∀ i, (BT i).σ = ∑ a : Fin 4, λ[(i, a)])
     (D : M.EssentialBoundarySides) (e : S) (he : e ∈ F.exterior) (hD : e ∈ D.sides)
@@ -270,7 +272,7 @@ theorem navierStokesParallelogramSidePairing_eq
     · have hp : F.partner e ∈ F.exterior := (partnerExterior M F e).2 he
       by_cases heD : e ∈ D.sides
       · have hz : W e =ᵐ[λ[e]] fun _ => 0 :=
-          sideTrace_essential M F tg t hd hσ hσT D e he heD v hv
+          navierStokesParallelogramSideTrace_essential M F tg t hd hσ hσT D e he heD v hv
         have hzero (d : V → ℝ) : (∫ x, d x * W e x ∂λ[e]) = 0 := by
           apply integral_eq_zero_of_ae
           filter_upwards [hz] with x hx
@@ -288,7 +290,8 @@ theorem navierStokesParallelogramSidePairing_eq
     · have hp : F.partner e ∉ F.exterior := fun h => he ((partnerExterior M F e).1 h)
       have hμ := poissonParallelogramSideMeasure_eq_of_midpoint_eq M hpar _ _ (F.same_midpoint e)
       have hτp : MemLp (τ (F.partner e)) 2 λ[e] := hμ ▸ hτ (F.partner e)
-      have hW' : W (F.partner e) =ᵐ[λ[e]] W e := sideTrace_partner M F hpar t hd hσT e v
+      have hW' : W (F.partner e) =ᵐ[λ[e]] W e :=
+        navierStokesParallelogramSideTrace_partner M F hpar t hd hσT e v
       have hcross : (∫ x, τ (F.partner e) x * W e x ∂λ[e]) = q (F.partner e) := by
         unfold q
         rw [hμ]

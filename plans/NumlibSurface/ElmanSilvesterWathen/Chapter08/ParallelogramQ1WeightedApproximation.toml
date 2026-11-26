@@ -1,0 +1,14 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'ParallelogramQ1AveragingPaths'
+desc = '''
+Bounded whole-side paths in finite cell patches lead to a common nodal mean owner or a selected essential side at the node. Each cell occurs in at most the prescribed number of patches. The trace pairing is on the physical side arclength.
+'''
+
+[[node]]
+id = 'exists_poissonParallelogramQ1WeightedApproximation'
+source = 'elman2014finite, Lemma 1.26, fitted affine parallelograms'
+desc = '''
+A single conforming mapped Q1 interpolant controls both normalized defects with one constant over the mesh family. The constant depends on the chart condition bound, path length, and patch overlap.
+'''

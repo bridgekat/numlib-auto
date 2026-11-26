@@ -97,11 +97,14 @@ source = 'elman2014finite, Eqs. (8.62)–(8.63), further geometric extensions'
 desc = '''
 The exact mixed identity covers fitted physical triangles, rectangles, and
 affine parallelograms. The parallelogram side formula uses compatible
-whole-side pairing and physical arclength trace data. Other polygonal
+whole-side pairing and physical arclength trace data. Bounded vertex paths
+and overlap give a shape-uniform physical Q₁ approximation and weighted
+Q₁–P₀ reliability within the nonsingular mixed-solution neighborhood. Other polygonal
 or three-dimensional geometries require corresponding local Green and
 trace assembly.
 '''
-deps = ["equation_8_63_mixed", "equation_8_63_rectangular", "equation_8_63_parallelogram_sides"]
+deps = ["equation_8_63_mixed", "equation_8_63_rectangular", "equation_8_63_parallelogram_sides",
+        "navierStokes_mixed_parallelogram_q1pzero_weighted_of_nonsingular"]
 
 [[node]]
 id = "lemma_8_10"
