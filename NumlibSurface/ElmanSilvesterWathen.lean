@@ -17,6 +17,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralMeshGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralNodalAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ParallelogramError
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ParallelogramShape
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.ParallelogramBubbleSpace
+import NumlibSurface.ElmanSilvesterWathen.Chapter01.ParallelogramBubbleBounds
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralEssentialBoundary
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.MixedParallelogramError
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearCellCalculus
@@ -292,6 +294,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorPatchEfficien
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorMixedMoments
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorMixedPatchEfficiency
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorForcedPatchEfficiency
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesParallelogramEstimatorEfficiency
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesParallelogramPatchRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorResidualDual
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorExplicitReliability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorPolynomialMoments
@@ -1174,7 +1178,9 @@ GMRES bound for exact invertible block preconditioning.
   algebraic coarse-approximation rates remain open.
 * **Chapter 3.** Corner regularity, general triangular and spatial stability,
   geometric rates on broader mixed-boundary domains, and local estimator efficiency
-  beyond the fitted whole-side rectangular setting remain pending.
+  on general nonrectangular meshes remain pending. The parallelogram results
+  establish mixed single-cell efficiency and a patch estimate under the
+  localized center and midpoint weak balances.
   Uniform enriched tetrahedral stability still requires a bounded conforming affine
   quasi-interpolant with local facet residual estimates and a bounded physical
   facet trace construction. The signed mesh Gauss–Green rows are proved for

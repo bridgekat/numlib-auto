@@ -94,13 +94,18 @@ error. The unaugmented mixed reliability theorem includes zero body
 force and sidewise constant natural traction. Whole-side patch efficiency
 holds with L² body force and natural traction, with center-moment volume
 oscillation on the patch. For Q₁–P₀ the local momentum residual is the
-restricted body force. Extend the result to nonrectangular cells.
+restricted body force. The affine parallelogram extension proves mixed
+single-cell efficiency and shape-uniform whole-side patch efficiency
+under the exact localized center and midpoint weak balances. Derive
+these balances for assembled fitted parallelogram meshes.
 """
 source = 'elman2014finite, Theorem 3.18, (3.147)–(3.148), (3.150)'
 deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11",
         "theorem_3_18_reliability_mixed_constant_traction_gradient",
         "theorem_3_18_localEfficiency_mixed_zero_volume",
-        "theorem_3_18_localEfficiency_q1pzero_with_oscillation"]
+        "theorem_3_18_localEfficiency_q1pzero_with_oscillation",
+        "theorem_3_18_localEfficiency_mixed_parallelogram_cell",
+        "theorem_3_18_localEfficiency_parallelogram_patch_of_rows"]
 
 [[node]]
 id = 'remark_3_20'

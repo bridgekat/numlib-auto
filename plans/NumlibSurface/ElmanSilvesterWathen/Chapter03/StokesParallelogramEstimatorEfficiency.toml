@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesParallelogramEssentialSides"
+source = "elman2014finite, §3.4, (3.143)–(3.148), affine parallelogram extension"
+
+[[node]]
+id = "stokesParallelogramMomentumCorrection"
+source = "elman2014finite, §3.4, (3.143)–(3.148), affine parallelogram extension"
+
+[[node]]
+id = "stokesParallelogramMomentumCorrection_spec"
+source = "elman2014finite, §3.4, (3.143)–(3.148), affine parallelogram extension"
+
+[[node]]
+id = "theorem_3_18_localEfficiency_mixed_parallelogram_cell"
+source = "elman2014finite, §3.4, (3.143)–(3.148), affine parallelogram extension"
+
+[[node]]
+id = "stokesParallelogramMidpointMoment"
+source = "elman2014finite, §3.4, (3.143)–(3.148), affine parallelogram extension"
+
+[[node]]
+id = "stokesParallelogramMomentumCorrection_generator_row"
+source = "elman2014finite, §3.4, (3.143)–(3.148), affine parallelogram extension"
