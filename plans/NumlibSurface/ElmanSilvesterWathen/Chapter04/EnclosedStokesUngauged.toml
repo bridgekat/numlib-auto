@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter04"
+
+[[node]]
+id = 'enclosedStokes_pressureAnnihilator'
+source = 'elman2014finite, (3.43)–(3.50), constant pressure annihilator'
+
+[[node]]
+id = 'enclosedStokes_schur_kernel'
+source = 'elman2014finite, §3.3 and Remark 4.13, physical ungauged pressure kernel'
+
+[[node]]
+id = 'enclosedStokes_load_iff_zeroFlux'
+source = 'elman2014finite, (3.43)–(3.50), lifted load compatibility and total flux'

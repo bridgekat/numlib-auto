@@ -368,7 +368,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.UniformPressureStabilization
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedTaylorHoodSchur
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.EnclosedStokesUngauged
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedTaylorHoodUngauged
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.TriangularTaylorHoodUngauged
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedQ1ProjectionUngauged
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesStationary
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesPenalty
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesSpectralGap
@@ -717,9 +720,10 @@ and sidewise constant natural traction.
 The Schur analysis connects the weighted inf–sup and Rayleigh quotients, identifies
 the coupling spectrum with the signed singular values of the whitened divergence,
 and bounds the effective Schur condition number on the positive spectrum.
-For the ungauged enclosed fitted Taylor–Hood system, the pressure Schur kernel is
-the hydrostatic line. The assembled lift is compatible exactly when its net outward
-flux is zero, and the inertia has one zero mode.
+For the ungauged enclosed fitted rectangular and triangular Taylor–Hood pairs and
+the fitted rectangular pressure-projection pair, the Schur kernel is the hydrostatic
+line. The lifted load is consistent exactly when its net outward flux is zero, and
+the inertia has one zero mode.
 Chapter 4 gives the Uzawa pressure iteration, the weighted MINRES recurrence
 and residual optimality through termination, the natural Stokes error norm,
 and spectra of the ideal Schur and pressure-mass preconditioned systems. For enclosed

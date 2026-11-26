@@ -73,12 +73,14 @@ id = 'enclosedStokesGeometricSchurAndLoad'
 kind = 'theorem'
 source = 'elman2014finite, §3.3, (3.43)–(3.50), and Remark 4.13'
 desc = '''
-For the fitted enclosed rectangular Taylor–Hood pair, the physical nodal
-coefficient vector of the constant pressure spans the entire ungauged Schur
-kernel. Consistency of the assembled lifted load is equivalent to zero
-total outward flux, and the saddle inertia has one hydrostatic zero mode.
-Identify the corresponding kernel and load for the other stable and
-stabilized pairs.
+The fitted enclosed rectangular and triangular Taylor–Hood pairs and the
+rectangular projection-stabilized Q₁–Q₁ pair have the constant nodal pressure
+line as their full Schur kernel. The assembled lifted load is consistent
+exactly at zero total outward flux, and there is one hydrostatic zero mode.
+Identify the corresponding kernel, lifted load, and inertia for the other
+stable and stabilized pairs.
 '''
 deps = ['stokesMatrix_consistent_enclosed_iff', 'stokesMatrix_inertia_enclosed',
-        'stokesFittedTaylorHoodFullSchur_kernel', 'stokesFittedTaylorHoodFull_load_iff_zeroFlux']
+        'stokesFittedTaylorHoodFullSchur_kernel', 'stokesFittedTaylorHoodFull_load_iff_zeroFlux',
+        'stokesTriangleTaylorHoodFullSchur_kernel', 'stokesTriangleTaylorHoodFull_load_iff_zeroFlux',
+        'stokesFittedQ1Q1FullSchur_kernel', 'stokesFittedQ1Q1Full_load_iff_zeroFlux']
