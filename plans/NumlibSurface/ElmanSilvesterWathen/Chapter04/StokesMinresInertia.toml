@@ -73,11 +73,12 @@ id = 'enclosedStokesGeometricSchurAndLoad'
 kind = 'theorem'
 source = 'elman2014finite, §3.3, (3.43)–(3.50), and Remark 4.13'
 desc = '''
-Identify the supplied discrete pressure constant and the load pairing with
-the actual boundary flux of the velocity lift for the chosen mesh and
-basis. Establish that the assembled stabilized or unstabilized Schur kernel
-is exactly that line from geometric stability and trace results. The
-algebraic inertia, compatibility and MINRES conclusions are available once
-these facts are proved.
+For the fitted enclosed rectangular Taylor–Hood pair, the physical nodal
+coefficient vector of the constant pressure spans the entire ungauged Schur
+kernel. Consistency of the assembled lifted load is equivalent to zero
+total outward flux, and the saddle inertia has one hydrostatic zero mode.
+Identify the corresponding kernel and load for the other stable and
+stabilized pairs.
 '''
-deps = ['stokesMatrix_consistent_enclosed_iff', 'stokesMatrix_inertia_enclosed']
+deps = ['stokesMatrix_consistent_enclosed_iff', 'stokesMatrix_inertia_enclosed',
+        'stokesFittedTaylorHoodFullSchur_kernel', 'stokesFittedTaylorHoodFull_load_iff_zeroFlux']

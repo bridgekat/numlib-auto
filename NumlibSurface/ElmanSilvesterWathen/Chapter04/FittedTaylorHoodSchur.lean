@@ -69,6 +69,12 @@ private theorem fittedQ1PressureNodalMap_one :
     exact hg.eqOn_closure_of_ae_eq Ω.isOpen continuousOn_const he hmem
   rwa [hag] at ha
 
+/-- Interpolating unit nodal data gives the constant pressure in the physical volume space. -/
+theorem stokesFittedTaylorHood_nodal_one :
+    fnL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 Ω volume
+      (M.q1NodalInterpolation (fun _ => 1)).val = stokesConstantPressure Ω :=
+  fittedQ1PressureNodalMap_one M
+
 private def extendNonanchorVertexData (anchor : M.Vertex) (a : {v : M.Vertex // v ≠ anchor} → ℝ) :
     M.Vertex → ℝ :=
   fun v => if hv : v = anchor then 0 else a ⟨v, hv⟩
