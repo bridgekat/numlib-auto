@@ -298,6 +298,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorMixedPatchEff
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorForcedPatchEfficiency
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesParallelogramEstimatorEfficiency
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesParallelogramPatchRows
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesParallelogramAssembledPatchEfficiency
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesParallelogramEstimatorCellData
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorResidualDual
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorExplicitReliability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorPolynomialMoments
@@ -1223,9 +1225,9 @@ GMRES bound for exact invertible block preconditioning.
   algebraic coarse-approximation rates remain open.
 * **Chapter 3.** Corner regularity, general triangular and spatial stability,
   geometric rates on broader mixed-boundary domains, and local estimator efficiency
-  on general nonrectangular meshes remain pending. The parallelogram results
-  establish mixed single-cell efficiency and a patch estimate under the
-  localized center and midpoint weak balances.
+  on general bilinear quadrilateral meshes remain pending. On fitted affine
+  parallelograms the assembled center and midpoint tests give local efficiency
+  with center-moment volume oscillation.
   The physical tetrahedral facet traces give the signed weak Gauss–Green rows.
   The incident-cell averaging map takes values in the homogeneous conforming affine
   space, and shape regularity bounds the vertex-star overlap. Its uniform norm and

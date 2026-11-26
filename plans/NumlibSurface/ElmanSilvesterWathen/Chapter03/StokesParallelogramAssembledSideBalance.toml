@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesParallelogram_midpoint_trace_pairing"
+source = "elman2014finite, §3.4, (3.141)–(3.148), assembled parallelogram estimator"
+
+[[node]]
+id = "stokesParallelogram_assembled_midpoint_balance"
+source = "elman2014finite, §3.4, (3.141)–(3.148), assembled parallelogram estimator"
