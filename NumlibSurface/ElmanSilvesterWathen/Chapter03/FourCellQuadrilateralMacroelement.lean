@@ -351,6 +351,80 @@ private theorem rectangleSide_endpoints (T S : PoissonRectangle) (a b : Fin 4)
     first | exact Or.inl ⟨ha, hb⟩ | exact Or.inl ⟨hb, ha⟩ |
       exact Or.inr ⟨ha, hb⟩ | exact Or.inr ⟨hb, ha⟩
 
+
+private theorem rectangleVertices (T : PoissonRectangle) :
+    T.vertex = ![WithLp.toLp 2 ![T.coordLower 0, T.coordLower 1],
+      WithLp.toLp 2 ![T.coordLower 0, T.coordLower 1] + EuclideanSpace.single 0 T.width,
+      WithLp.toLp 2 ![T.coordLower 0, T.coordLower 1] + EuclideanSpace.single 0 T.width +
+        EuclideanSpace.single 1 T.height,
+      WithLp.toLp 2 ![T.coordLower 0, T.coordLower 1] + EuclideanSpace.single 1 T.height] := by
+  funext i
+  ext k
+  fin_cases i <;> fin_cases k <;>
+    norm_num [PoissonRectangle.vertex_apply, quadrilateralVertexIndex, q1Axis,
+      PoissonRectangle.coordLower, PiLp.add_apply, EuclideanSpace.single] <;> ring
+
+private theorem rectangleStrictConvex (T : PoissonRectangle) :
+    IsCyclicStrictConvexQuadrilateral T.vertex := by
+  apply (isCyclicStrictConvexQuadrilateral_iff_corner_det_sign _).mpr
+  refine Or.inl fun i => ?_
+  rw [rectangleVertices T, quadrilateralJacobian_rectangle, Matrix.det_fin_two]
+  change 0 < T.width / 2 * (T.height / 2) - 0 * 0
+  rw [mul_zero, sub_zero]
+  exact mul_pos (half_pos T.width_pos) (half_pos T.height_pos)
+
+/-- An axis-aligned face-to-face rectangular partition is a fitted bilinear
+quadrilateral mesh on the same regular open domain. -/
+def PoissonRectanglePartition.toFittedQuadrilateralMesh {Ω : Opens V} {C : Type*} [Finite C]
+    (R : PoissonRectanglePartition Ω C) (hF : R.FaceToFace)
+    (hreg : interior (closure (Ω : Set V)) = (Ω : Set V)) :
+    PoissonConvexQuadrilateralMesh Ω C := by
+  let : Fintype C := Fintype.ofFinite _
+  have hc (c : C) : quadrilateralOpenCell (R.cells c).vertex = (R.cells c).cell := by
+    apply Opens.ext
+    change interior (quadrilateralCell (R.cells c).vertex) = _
+    rw [rectangleCell, PoissonRectangle.regularOpen_cell]
+  refine
+    { vertex := fun c => (R.cells c).vertex
+      strictConvex := fun c => rectangleStrictConvex (R.cells c)
+      cell_le := fun c => hc c ▸ R.cell_le c
+      closure_eq := by simp_rw [rectangleCell, R.closure_eq_iUnion_closedCells]
+      cell_disjoint := ?_
+      shared_faces := ?_
+      boundary_faces := ?_ }
+  · intro c d hcd
+    rw [hc c, hc d]
+    exact R.pairwise_disjoint hcd
+  · intro c d hcd x hx
+    have hh := hF c d hcd x (rectangleCell (R.cells c) ▸ hx.1)
+      (rectangleCell (R.cells d) ▸ hx.2)
+    rcases hh with h | ⟨a, b, ha, hb, hx⟩
+    · exact Or.inl h
+    · exact Or.inr ⟨a, b, rectangleSide (R.cells c) a ▸ hx,
+        rectangleSide_endpoints (R.cells c) (R.cells d) a b ha hb⟩
+  · intro x hx
+    have hΩ : interior (⋃ c, closure ((R.cells c).cell : Set V)) = (Ω : Set V) := by
+      rw [← R.closure_eq_iUnion_closedCells, hreg]
+    have hedge := R.diagonalMesh_frontier_eq_iUnion_boundarySides hF hΩ
+    rw [hedge] at hx
+    obtain ⟨⟨c, a⟩, he, hx⟩ := mem_iUnion₂.mp hx
+    refine ⟨c, a, rectangleSide _ _ ▸ hx, ?_⟩
+    rw [← rectangleSide, hedge]
+    exact subset_iUnion₂_of_subset (c, a) he Subset.rfl
+
+/-- The fitted quadrilateral chart of an axis-aligned rectangle agrees with
+its physical affine chart. -/
+theorem quadrilateralElementMap_rectangle_eq_linearPart (T : PoissonRectangle) (x : V) :
+    quadrilateralElementMap T.vertex x = T.linearPart x + T.center := by
+  ext k
+  rw [rectangleChart, PiLp.add_apply, PoissonRectangle.linearPart_apply]
+  change T.center k + halfSide T k * x k = halfSide T k * x k + T.center k
+  exact add_comm _ _
+
+/-- The closed fitted quadrilateral cell and the closed physical rectangle coincide. -/
+theorem quadrilateralCell_rectangle_eq_closure (T : PoissonRectangle) :
+    quadrilateralCell T.vertex = closure (T.cell : Set V) := rectangleCell T
+
 private theorem one_pos_real : (0 : ℝ) < 1 := zero_lt_one
 
 /-- The open square occupied by the four unit cells. -/

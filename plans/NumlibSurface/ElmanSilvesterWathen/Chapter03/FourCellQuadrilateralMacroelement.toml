@@ -17,6 +17,18 @@ id = 'fourCellQuad_macroelementStability'
 source = 'elman2014finite, (3.116), exact four-cell physical pressure kernel'
 
 [[node]]
+id = 'PoissonRectanglePartition.toFittedQuadrilateralMesh'
+source = 'elman2014finite, §3.4.1'
+
+[[node]]
+id = 'quadrilateralElementMap_rectangle_eq_linearPart'
+source = 'elman2014finite, §3.4.1'
+
+[[node]]
+id = 'quadrilateralCell_rectangle_eq_closure'
+source = 'elman2014finite, §3.4.1'
+
+[[node]]
 id = 'fourCellQuadDomain'
 source = 'elman2014finite, Lemma 3.7, open physical domain of the reference patch'
 
