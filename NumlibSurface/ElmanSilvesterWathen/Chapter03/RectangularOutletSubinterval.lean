@@ -31,7 +31,7 @@ local notation "T[" R "]" => stokesRectangleEnclosureTraceFamily R
 local notation "G₂" => PoissonRectangleNodalGrid.evenlySpaced (k := 2) (by decide)
 local notation "H3to1" => navierStokesVelocityToH1 _ (by decide : 1 ≤ 3)
 
-local instance rectangularOutletSubintervalMeasureFinite (R : PoissonRectangle) : IsFiniteMeasure μ[R] :=
+local instance rectOutletSubintervalMeasureFinite (R : PoissonRectangle) : IsFiniteMeasure μ[R] :=
   (B[R]).isFiniteMeasure_volume_restrict
 
 /-- The open natural outlet with prescribed tangential endpoints $a,b$. -/
