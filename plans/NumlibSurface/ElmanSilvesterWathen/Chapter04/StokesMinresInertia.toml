@@ -73,9 +73,10 @@ id = 'enclosedStokesGeometricSchurAndLoad'
 kind = 'theorem'
 source = 'elman2014finite, §3.3, (3.43)–(3.50), and Remark 4.13'
 desc = '''
-The fitted enclosed rectangular and triangular Taylor–Hood pairs, triangular
-P₂–P₀, rectangular Q₂–P₋₁, and rectangular projection-stabilized Q₁–Q₁
-have the constant pressure coefficient line as their full Schur kernel.
+The fitted enclosed rectangular and triangular Taylor–Hood pairs, tetrahedral
+Taylor–Hood on the facet-patch mesh class, triangular P₂–P₀, rectangular
+Q₂–P₋₁, and rectangular projection-stabilized Q₁–Q₁ have the constant
+pressure coefficient line as their full Schur kernel.
 For Q₂–P₋₁ that line is one on the cell constant slots and zero on both
 slope slots. The physical load criterion applies in arbitrary pressure
 coordinates that represent the hydrostatic constant. The assembled lifted load is consistent
@@ -89,4 +90,5 @@ deps = ['stokesMatrix_consistent_enclosed_iff', 'stokesMatrix_inertia_enclosed',
         'stokesFittedQ1Q1FullSchur_kernel', 'stokesFittedQ1Q1Full_load_iff_zeroFlux',
         'stokesTriangleP2P0FullSchur_kernel', 'stokesTriangleP2P0Full_load_iff_zeroFlux',
         'stokesRectAffineFullSchur_uniform', 'stokesRectAffineFull_inertia',
-        'stokesMatrixForms_enclosed_load_iff_flux']
+        'stokesMatrixForms_enclosed_load_iff_flux', 'TetrahedralTaylorHood.schur_kernel',
+        'TetrahedralTaylorHood.load_iff_zeroFlux', 'TetrahedralTaylorHood.inertia']
