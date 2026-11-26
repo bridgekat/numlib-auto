@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.Analysis.Sobolev.Boundary.RegularOpenTriangulation
 import Numlib.Eigen.Pencil
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.DirectFactorization
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.ScalarDiagonal
@@ -9,12 +10,18 @@ import Numlib.Preconditioner.BlockSaddle
 import Numlib.Krylov.Preconditioned
 import Numlib.Krylov.Convergence.MinRes
 import Numlib.LinearAlgebra.Matrix.WeightedAdjoint
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedQ1Velocity
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementSideComparison
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularCoarsePressureStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesLipschitzDivergence
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesStationary
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.ChebyshevPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.PressurePCG
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TwoIntervalMinimax
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealStokesStability
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.StokesHomogeneousFirstOrder
 
 /-!
 # Elman, Silvester and Wathen, Section 4.2: Preconditioning
@@ -65,13 +72,14 @@ separate velocity and pressure solves.
 ## Deviations from the source
 
 * Equation (4.9) (correction). The lower bound is on a pressure gauge in enclosed flow.
+* Equation (4.28) uses the physical cell-area weights on fitted Q₁–P₀ grids.
+  The unit stabilization bound follows for equal areas within each four-cell patch.
 * Equation (4.17) (reading). The displayed condition $C=0$ specifies unstabilized approximation.
 * Section 4.2.1, ideal Schur preconditioning (reading). Three iterations are an upper bound.
 
 ## Not formalized
 
-* The finite element hypotheses ensuring mesh-uniform constants for specific families,
-  pressure geometry, and reconstruction of the natural error norm.
+* Mesh-uniform comparisons for other finite element pairs and boundary conditions.
 * Multigrid and element mass comparisons, the residual/error norm equivalence,
   and the extension of the matrix bound to a singleton spectral interval.
 
@@ -170,6 +178,7 @@ theorem stokesErrorNormMatrix_quadratic (A : Matrix n n ℝ) (Q : Matrix m m ℝ
       u ⬝ᵥ (A *ᵥ u) + p ⬝ᵥ (Q *ᵥ p) := by
   simpa using blockDiagonal_quadratic A Q (Sum.elim u p)
 
+set_option linter.unusedFintypeInType false in
 omit [DecidableEq n] [DecidableEq m] in
 /-- The block diagonal preconditioner is positive definite when both blocks are. -/
 theorem stokesBlockDiagonalPreconditioner_posDef {P : Matrix n n ℝ} {T : Matrix m m ℝ}
@@ -304,6 +313,7 @@ theorem stokesSchur_velocityPressure_charpoly (A : Matrix n n ℝ) (B : Matrix m
   simpa [stokesPressureSchur, stokesVelocitySchur, Matrix.mul_assoc] using
     (charpoly_mul_comm' (A⁻¹ * Bᵀ) (Q⁻¹ * B))
 
+set_option linter.unusedFintypeInType false in
 omit [DecidableEq m] in
 /-- The unstabilized pressure Schur matrix is positive semidefinite, including when
 the pressure space contains a hydrostatic mode. -/
@@ -799,13 +809,13 @@ private theorem stokesPencil_exists_components {A P : Matrix n n ℝ} {B : Matri
 
 omit [DecidableEq m] in
 private theorem negative_pencil_eliminate {A P : Matrix n n ℝ} {B : Matrix m n ℝ}
-    {C T : Matrix m m ℝ} (hA : A.PosDef) (hP : P.PosSemidef) {τ : ℝ} (hτ : 0 < τ)
+    {C T : Matrix m m ℝ} (hA : A.PosDef) (hP : P.PosSemidef) {τ : ℝ} (hτ : 0 ≤ τ)
     {u : n → ℝ} {p : m → ℝ}
     (hu : A *ᵥ u + Bᵀ *ᵥ p = (-τ) • (P *ᵥ u))
     (hp : B *ᵥ u - C *ᵥ p = (-τ) • (T *ᵥ p)) :
     form (A + τ • P)⁻¹ (Bᵀ *ᵥ p) + form C p = τ * form T p := by
   let V := A + τ • P
-  have hV : V.PosDef := hA.add_posSemidef (hP.smul hτ.le)
+  have hV : V.PosDef := hA.add_posSemidef (hP.smul hτ)
   have hv : V *ᵥ u = -(Bᵀ *ᵥ p) := by
     rw [add_mulVec, smul_mulVec]
     rw [neg_smul] at hu
@@ -843,7 +853,7 @@ private theorem negative_pencil_bounds {A P : Matrix n n ℝ} {B : Matrix m n �
   have hVform (v : n → ℝ) : form V v = form A v + τ * form P v := by
     dsimp [V]
     rw [add_mulVec, dotProduct_add, form_smul]
-  have hdual := negative_pencil_eliminate hA hP.posSemidef hτ hu he
+  have hdual := negative_pencil_eliminate hA hP.posSemidef hτ.le hu he
   change form V⁻¹ f + form C p = τ * form T p at hdual
   have hVlo (v : n → ℝ) : form A v ≤ form V v := by
     rw [hVform]
@@ -1453,5 +1463,479 @@ theorem stokesPressureMassPreconditioner_minres_uniform {γ Γ ε : ℝ}
     (energyNorm_nonneg _ _))
 
 end GeneralizedBounds
+
+
+section FittedQ1P0
+
+open Chapter01 Chapter03 MeasureTheory Module TopologicalSpace
+open scoped InnerProductSpace
+
+noncomputable section
+
+local notation "V" => FlowSpace 2
+
+variable {Ω : Opens V} [IsFiniteMeasure (volume.restrict (Ω : Set V))]
+variable {I J : Type*} [Fintype I] [Fintype J]
+variable {M : PoissonRectangleQ1Mesh Ω I} {R : PoissonRectangleSideRefinement M}
+
+/-- Assemble the enclosed fitted Q₁–P₀ matrices with the physical jump of
+(3.84) and (8.57). The pressure basis belongs to the cellwise constant
+carrier intersected with the physical volume-mean-zero space. -/
+def stokesFittedQ1P0Matrices (D : StokesRectangleMacroelementPartition (J := J) M R)
+    (hI : M.triangulation.InteriorEdgesSubset)
+    (φ : Basis n ℝ (stokesRectangleQ1VelocityTestSpace M R hI))
+    (ψ : Basis m ℝ (stokesRectanglePZeroMeanZero M)) : StokesMatrixForms n m :=
+  stokesMatrixForms Ω φ ψ <|
+    SesqForm.gramMatrix (stokesRectangleMacroelementPressureForm D (1 / 4))
+      (fun i => (ψ i : StokesPressure Ω))
+
+variable (D : StokesRectangleMacroelementPartition (J := J) M R)
+
+omit [Fintype n] [DecidableEq n] [DecidableEq m] in
+/-- The assembled stabilization pairs the represented pressures by their
+physical jumps, with the trial pressure in the column slot. -/
+theorem stokesFittedQ1P0_stabilization_pairing
+    (hI : M.triangulation.InteriorEdgesSubset)
+    (φ : Basis n ℝ (stokesRectangleQ1VelocityTestSpace M R hI))
+    (ψ : Basis m ℝ (stokesRectanglePZeroMeanZero M)) (q r : m → ℝ) :
+    r ⬝ᵥ ((stokesFittedQ1P0Matrices D hI φ ψ).stabilization *ᵥ q) =
+      stokesRectangleMacroelementPressureForm D (1 / 4)
+        (ψ.equivFun.symm q) (ψ.equivFun.symm r) := by
+  have hsum (x : m → ℝ) : (ψ.equivFun.symm x : StokesPressure Ω) =
+      ∑ i, x i • (ψ i : StokesPressure Ω) := by
+    change (stokesRectanglePZeroMeanZero M).subtype (ψ.equivFun.symm x) = _
+    rw [ψ.equivFun_symm_apply, map_sum]
+    simp
+  rw [hsum q, hsum r]
+  exact SesqForm.dotProduct_gramMatrix_mulVec_real
+    (stokesRectangleMacroelementPressureForm D (1 / 4))
+    (fun i => (ψ i : StokesPressure Ω)) q r
+
+private theorem fourCycle_jump_le (p : Fin 4 → ℝ) :
+    (∑ k, (p k - p (k + 1)) ^ 2) ≤ 4 * ∑ k, p k ^ 2 := by
+  simp [Fin.sum_univ_succ]
+  nlinarith only [sq_nonneg (p 0 + p 1), sq_nonneg (p 1 + p 2),
+    sq_nonneg (p 2 + p 3), sq_nonneg (p 3 + p 0)]
+
+omit [Fintype J] [IsFiniteMeasure (volume.restrict (Ω : Set V))] in
+private theorem macroelement_meanArea_le [Finite J]
+    (j : J) (ref : StokesRectangleMacroelementReference (id : Fin 4 → Fin 4)
+      (fun k => k + 1) D j)
+    {ρ : ℝ} (hρ : 1 ≤ ρ) (ha : ∀ i, (M.cells i).aspect ≤ ρ)
+    (i : I) (hi : i ∈ stokesRectangleMacroelementCells D j) :
+    stokesRectangleMacroelementMeanArea D j ≤ ρ ^ 8 * ((M.cells i).width * (M.cells i).height) := by
+  classical
+  let : Fintype J := Fintype.ofFinite J
+  let S := stokesRectangleMacroelementCells D j
+  let area (k : I) := (M.cells k).width * (M.cells k).height
+  have hcard : 0 < (S.card : ℝ) := Nat.cast_pos.mpr (Finset.card_pos.mpr ⟨i, hi⟩)
+  have howner (k : I) (hk : k ∈ S) : D.owner k = j := (Finset.mem_filter.mp hk).2
+  apply (div_le_iff₀ hcard).2
+  calc
+    ∑ k ∈ S, area k ≤ ∑ _k ∈ S, ρ ^ 8 * area i := by
+      apply Finset.sum_le_sum
+      intro k hk
+      have hw : (M.cells k).width ≤ ρ ^ 4 * (M.cells i).width :=
+        stokesRectangleMacroelement_sideLength_le ref hρ ha (k, 0) (i, 0)
+          (howner k hk) (howner i hi)
+      have hh : (M.cells k).height ≤ ρ ^ 4 * (M.cells i).height :=
+        stokesRectangleMacroelement_sideLength_le ref hρ ha (k, 1) (i, 1)
+          (howner k hk) (howner i hi)
+      calc
+        area k ≤ (ρ ^ 4 * (M.cells i).width) * (ρ ^ 4 * (M.cells i).height) :=
+          mul_le_mul hw hh (M.cells k).height_pos.le
+            (mul_nonneg (pow_nonneg (zero_le_one.trans hρ) _) (M.cells i).width_pos.le)
+        _ = _ := by dsimp only [area]; ring
+    _ = _ := by simp [area, nsmul_eq_mul, mul_comm]
+
+omit [Fintype J] [IsFiniteMeasure (volume.restrict (Ω : Set V))] in
+private theorem macroelement_jump_le_weighted_sum
+    (j : J) (ref : StokesRectangleMacroelementReference (id : Fin 4 → Fin 4)
+      (fun k => k + 1) D j) {Υ : ℝ}
+    (hmean : ∀ i ∈ stokesRectangleMacroelementCells D j,
+      stokesRectangleMacroelementMeanArea D j ≤ Υ * ((M.cells i).width * (M.cells i).height))
+    (p : I → ℝ) :
+    (1 / 4 : ℝ) * (stokesRectangleMacroelementMeanArea D j *
+        ∑ e : ↥(D.internal j), stokesRectanglePZeroJump D p j e ^ 2) ≤
+      Υ * ∑ i ∈ stokesRectangleMacroelementCells D j,
+        ((M.cells i).width * (M.cells i).height) * p i ^ 2 := by
+  classical
+  let S := stokesRectangleMacroelementCells D j
+  let a := stokesRectangleMacroelementMeanArea D j
+  let f (k : Fin 4) := p (ref.cells k).val
+  have ha₀ : 0 ≤ a := by
+    apply div_nonneg _ (Nat.cast_nonneg _)
+    exact Finset.sum_nonneg fun i _ => mul_nonneg (M.cells i).width_pos.le (M.cells i).height_pos.le
+  have hj : (∑ k, (f k - f (k + 1)) ^ 2) =
+      ∑ e : ↥(D.internal j), stokesRectanglePZeroJump D p j e ^ 2 := by
+    refine Fintype.sum_equiv ref.sides _ _ fun k => ?_
+    dsimp only [f]
+    unfold stokesRectanglePZeroJump
+    rcases ref.endpoints k with ⟨hl, hr⟩ | ⟨hl, hr⟩ <;>
+      simp only [id_eq] at hl <;> rw [hl, hr]
+    ring
+  have hc : (∑ k, f k ^ 2) = ∑ i ∈ S, p i ^ 2 := by
+    calc
+      _ = ∑ i : ↥S, p i.val ^ 2 := Fintype.sum_equiv ref.cells _ _ (fun _ => rfl)
+      _ = _ := by rw [Finset.univ_eq_attach]; exact Finset.sum_attach S (fun i => p i ^ 2)
+  calc
+    _ = (1 / 4 : ℝ) * (a * ∑ k, (f k - f (k + 1)) ^ 2) := by rw [hj]
+    _ ≤ (1 / 4 : ℝ) * (a * (4 * ∑ k, f k ^ 2)) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (fourCycle_jump_le f) ha₀) (by norm_num)
+    _ = ∑ i ∈ S, a * p i ^ 2 := by rw [hc, ← Finset.mul_sum]; ring
+    _ ≤ ∑ i ∈ S, (Υ * ((M.cells i).width * (M.cells i).height)) * p i ^ 2 :=
+      Finset.sum_le_sum fun i hi => mul_le_mul_of_nonneg_right (hmean i hi) (sq_nonneg _)
+    _ = _ := by rw [Finset.mul_sum]; simp only [mul_assoc, S]
+
+private theorem fittedQ1P0_jump_upper
+    (refs : ∀ j, StokesRectangleMacroelementReference (id : Fin 4 → Fin 4)
+      (fun k => k + 1) D j)
+    {Υ : ℝ} (hmean : ∀ j i, i ∈ stokesRectangleMacroelementCells D j →
+      stokesRectangleMacroelementMeanArea D j ≤ Υ * ((M.cells i).width * (M.cells i).height))
+    (q : stokesRectanglePZeroMeanZero M) :
+    stokesRectangleMacroelementPressureForm D (1 / 4) q q ≤
+      Υ * ‖(q : StokesPressure Ω)‖ ^ 2 := by
+  classical
+  obtain ⟨p, hp⟩ := q.property.1
+  rw [← hp, stokesRectangleMacroelementPressureForm_expansion,
+    stokesRectanglePZeroExpansion_norm_sq, stokesRectangleMacroelementJump, Finset.mul_sum]
+  simp only [← pow_two]
+  rw [← Finset.sum_fiberwise Finset.univ D.owner]
+  rw [Finset.mul_sum]
+  exact Finset.sum_le_sum fun j _ => macroelement_jump_le_weighted_sum D j (refs j) (hmean j) p
+
+omit [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m] in
+private theorem fittedQ1P0_stabilization_posSemidef [Finite m]
+    (hI : M.triangulation.InteriorEdgesSubset)
+    (φ : Basis n ℝ (stokesRectangleQ1VelocityTestSpace M R hI))
+    (ψ : Basis m ℝ (stokesRectanglePZeroMeanZero M)) :
+    (stokesFittedQ1P0Matrices D hI φ ψ).stabilization.PosSemidef := by
+  let : Fintype m := Fintype.ofFinite m
+  apply PosSemidef.of_dotProduct_mulVec_nonneg
+  · rw [isHermitian_iff_isSymm]
+    ext i j
+    change stokesRectangleMacroelementPressureForm D (1 / 4) (ψ i) (ψ j) =
+      stokesRectangleMacroelementPressureForm D (1 / 4) (ψ j) (ψ i)
+    simp only [stokesRectangleMacroelementPressureForm_apply, stokesRectangleMacroelementJump]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro k _
+    congr 1
+    exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
+  · intro q
+    rw [star_trivial, stokesFittedQ1P0_stabilization_pairing]
+    rw [stokesRectangleMacroelementPressureForm_apply]
+    exact stokesRectangleMacroelementJump_nonneg D (by norm_num) _
+
+omit [Fintype n] [DecidableEq n] [DecidableEq m] in
+/-- **Equation (4.28)** for the assembled four-cell Q₁–P₀ jump.
+Any uniform bound for the ratio of macroelement mean area to fine-cell
+area bounds the penalty relative to the pressure mass. This gives
+$\Upsilon=1$ when the cells within each macroelement have equal area. -/
+theorem stokesFittedQ1P0_stabilization_bound [Finite n]
+    (hI : M.triangulation.InteriorEdgesSubset)
+    (φ : Basis n ℝ (stokesRectangleQ1VelocityTestSpace M R hI))
+    (ψ : Basis m ℝ (stokesRectanglePZeroMeanZero M))
+    (refs : ∀ j, StokesRectangleMacroelementReference (id : Fin 4 → Fin 4)
+      (fun k => k + 1) D j)
+    {Υ : ℝ} (hmean : ∀ j i, i ∈ stokesRectangleMacroelementCells D j →
+      stokesRectangleMacroelementMeanArea D j ≤ Υ * ((M.cells i).width * (M.cells i).height)) :
+    let K := stokesFittedQ1P0Matrices D hI φ ψ
+    stokesStabilizationBound K.stabilization K.pressureMass Υ := by
+  let : Fintype n := Fintype.ofFinite n
+  let K := stokesFittedQ1P0Matrices D hI φ ψ
+  refine ⟨fittedQ1P0_stabilization_posSemidef D hI φ ψ, fun q => ?_⟩
+  change q ⬝ᵥ ((stokesFittedQ1P0Matrices D hI φ ψ).stabilization *ᵥ q) ≤
+    Υ * (q ⬝ᵥ ((stokesMatrixForms Ω φ ψ K.stabilization).pressureMass *ᵥ q))
+  rw [stokesFittedQ1P0_stabilization_pairing,
+    (stokesMatrixForms_quadratic Ω φ ψ K.stabilization 0 q).2]
+  exact fittedQ1P0_jump_upper D refs hmean (ψ.equivFun.symm q)
+
+set_option maxHeartbeats 1800000 in
+-- Bound the mixed residual of a pure pressure vector in the two assembled energies.
+omit [DecidableEq m] in
+private theorem fittedQ1P0_stabilizedInfSup
+    (hI : M.triangulation.InteriorEdgesSubset)
+    (φ : Basis n ℝ (stokesRectangleQ1VelocityTestSpace M R hI))
+    (ψ : Basis m ℝ (stokesRectanglePZeroMeanZero M))
+    {c t : ℝ} (ht : 1 ≤ t)
+    (hstable : ∀ z : StokesDiscretePair Ω (stokesRectangleQ1VelocityTestSpace M R hI)
+        (stokesRectanglePZeroMeanZero M),
+      c * ‖z‖ ≤ ‖(stokesDiscreteMixedForm Ω (stokesRectangleQ1VelocityTestSpace M R hI)
+        (stokesRectanglePZeroMeanZero M) -
+        Chapter08.scaledIdealNavierStokesPressurePenalty Ω
+          (stokesRectangleQ1VelocityTestSpace M R hI) (stokesRectanglePZeroMeanZero M) D) z‖)
+    (hA : (stokesFittedQ1P0Matrices D hI φ ψ).velocity.PosDef)
+    (hC : stokesStabilizationBound (stokesFittedQ1P0Matrices D hI φ ψ).stabilization
+      (stokesFittedQ1P0Matrices D hI φ ψ).pressureMass (t ^ 2)) (q : m → ℝ) :
+    let K := stokesFittedQ1P0Matrices D hI φ ψ
+    (c / t) * Real.sqrt (q ⬝ᵥ (K.pressureMass *ᵥ q)) ≤
+      Chapter03.stokesStabilizedInfSup K.velocity K.divergence K.stabilization q := by
+  let X := stokesRectangleQ1VelocityTestSpace M R hI
+  let Y := stokesRectanglePZeroMeanZero M
+  let K := stokesFittedQ1P0Matrices D hI φ ψ
+  let S₀ := Chapter03.stokesPressureSchur K.velocity K.divergence
+  let s := Real.sqrt (q ⬝ᵥ (S₀ *ᵥ q))
+  let j := Real.sqrt (q ⬝ᵥ (K.stabilization *ᵥ q))
+  let z : StokesDiscretePair Ω X Y := WithLp.toLp 1 (0, ψ.equivFun.symm q)
+  let F := stokesDiscreteMixedForm Ω X Y - Chapter08.scaledIdealNavierStokesPressurePenalty Ω X Y D
+  have ht₀ := zero_le_one.trans ht
+  have hs : 0 ≤ s := Real.sqrt_nonneg _
+  have hj : 0 ≤ j := Real.sqrt_nonneg _
+  have hmass (r : m → ℝ) : r ⬝ᵥ (K.pressureMass *ᵥ r) = ‖ψ.equivFun.symm r‖ ^ 2 :=
+    (stokesMatrixForms_quadratic Ω φ ψ K.stabilization 0 r).2
+  have hz : ‖z‖ = Real.sqrt (q ⬝ᵥ (K.pressureMass *ᵥ q)) := by
+    rw [hmass, Real.sqrt_sq (norm_nonneg _), WithLp.prod_norm_eq_of_L1]
+    change ‖(0 : X)‖ + ‖ψ.equivFun.symm q‖ = _
+    rw [norm_zero, zero_add]
+  have hdiv (v : X) : |stokesPressureForm Ω (ψ.equivFun.symm q) v| ≤ s * ‖v‖ := by
+    by_cases hv : v = 0
+    · simp [hv]
+    let x := φ.equivFun v
+    have hx : x ≠ 0 := fun hx => hv (φ.equivFun.injective (hx.trans φ.equivFun.map_zero.symm))
+    have he : 0 < x ⬝ᵥ (K.velocity *ᵥ x) := by simpa using hA.dotProduct_mulVec_pos hx
+    have hquot := (Chapter03.stokesPressureSchur_isGreatest hA K.divergence q).2
+      (Set.mem_range_self x)
+    have hmul := (div_le_iff₀ (Real.sqrt_pos.2 he)).mp hquot
+    have hv' : φ.equivFun.symm x = v := φ.equivFun.symm_apply_apply v
+    have hg : Real.sqrt (x ⬝ᵥ (K.velocity *ᵥ x)) ≤ ‖v‖ := by
+      change Real.sqrt (x ⬝ᵥ ((stokesMatrixForms Ω φ ψ K.stabilization).velocity *ᵥ x)) ≤ _
+      rw [(stokesMatrixForms_quadratic Ω φ ψ K.stabilization x q).1, hv',
+        stokesVelocityForm_apply]
+      simp only [Elliptic.dirichletForm_self_eq_gradNorm_sq]
+      exact Chapter08.stokesVelocityGradientNorm_le _
+    rw [← abs_neg (stokesPressureForm Ω (ψ.equivFun.symm q) v),
+      ← hv', ← stokesMatrixForms_divergence_pairing Ω φ ψ K.stabilization x q, hv']
+    exact hmul.trans (mul_le_mul_of_nonneg_left hg hs)
+  have hpen (r : Y) : |stokesRectangleMacroelementPressureForm D (1 / 4) (ψ.equivFun.symm q) r| ≤
+      t * j * ‖r‖ := by
+    let y := ψ.equivFun r
+    have hr' : ψ.equivFun.symm y = r := ψ.equivFun.symm_apply_apply r
+    have hqr : 0 ≤ q ⬝ᵥ (K.stabilization *ᵥ q) := by
+      simpa using hC.1.dotProduct_mulVec_nonneg q
+    have hyy := hC.2 y
+    rw [hmass y, hr'] at hyy
+    have hsq := (hC.1.sq_dotProduct_mulVec_le y q).trans (mul_le_mul_of_nonneg_right hyy hqr)
+    rw [← hr', ← stokesFittedQ1P0_stabilization_pairing D hI φ ψ q y, hr']
+    apply (sq_le_sq₀ (abs_nonneg _) (by positivity)).mp
+    rw [sq_abs, mul_pow, mul_pow, show j ^ 2 = q ⬝ᵥ (K.stabilization *ᵥ q) from Real.sq_sqrt hqr]
+    exact hsq.trans_eq (by ring)
+  have hF : ‖F z‖ ≤ t * (s + j) := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg ht₀ (add_nonneg hs hj))
+    intro w
+    have hrow : F z w = -stokesPressureForm Ω (ψ.equivFun.symm q) w.fst -
+        stokesRectangleMacroelementPressureForm D (1 / 4) (ψ.equivFun.symm q) w.snd := by
+      change stokesDiscreteMixedForm Ω X Y z w -
+        stokesRectangleMacroelementPressureForm D (1 / 4) (ψ.equivFun.symm q) w.snd = _
+      rw [stokesDiscreteMixedForm_apply, stokesMixedForms_apply]
+      change stokesVelocityForm Ω 0 w.fst - stokesPressureForm Ω w.snd 0 -
+        stokesPressureForm Ω (ψ.equivFun.symm q) w.fst - _ = _
+      simp
+    rw [hrow, Real.norm_eq_abs, WithLp.prod_norm_eq_of_L1]
+    have h₁ : s ≤ t * (s + j) :=
+      calc
+        s = 1 * s := (one_mul _).symm
+        _ ≤ t * s := mul_le_mul_of_nonneg_right ht hs
+        _ ≤ _ := mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hj) ht₀
+    have h₂ : t * j ≤ t * (s + j) :=
+      mul_le_mul_of_nonneg_left (le_add_of_nonneg_left hs) ht₀
+    have hw := abs_sub (-stokesPressureForm Ω (ψ.equivFun.symm q) w.fst)
+      (stokesRectangleMacroelementPressureForm D (1 / 4) (ψ.equivFun.symm q) w.snd)
+    rw [abs_neg] at hw
+    refine hw.trans ((add_le_add (hdiv w.fst) (hpen w.snd)).trans ?_)
+    rw [mul_add (t * (s + j))]
+    exact add_le_add (mul_le_mul_of_nonneg_right h₁ (norm_nonneg _))
+      (mul_le_mul_of_nonneg_right h₂ (norm_nonneg _))
+  change (c / t) * Real.sqrt (q ⬝ᵥ (K.pressureMass *ᵥ q)) ≤ s + j
+  rw [div_mul_eq_mul_div, ← hz]
+  apply (div_le_iff₀ (zero_lt_one.trans_le ht)).mpr
+  rw [mul_comm (s + j) t]
+  exact (hstable z).trans hF
+
+set_option maxHeartbeats 5500000 in
+-- Use the same enclosed trace, smooth tests, and macroelement stability as Proposition 8.8.
+private theorem fittedQ1P0_mixed_stability
+    {I J : ℕ → Type*} [∀ k, Fintype (I k)] [∀ k, Fintype (J k)]
+    [∀ k, LinearOrder (J k)] [∀ k, Nonempty (I k)]
+    (hLipschitz : IsLipschitzDomain (Ω : Set V))
+    (hb : Bornology.IsBounded (Ω : Set V)) (hc : IsConnected (Ω : Set V))
+    (hreg : interior (closure (Ω : Set V)) = (Ω : Set V))
+    (M : ∀ k, PoissonRectangleQ1Mesh Ω (I k))
+    (R : ∀ k, PoissonRectangleSideRefinement (M k))
+    (D : ∀ k, StokesRectangleMacroelementPartition (J := J k) (M k) (R k))
+    (nodes : ∀ k, StokesRectangleMacroelementNodes (D k))
+    (refs : ∀ k j, StokesRectangleMacroelementReference (id : Fin 4 → Fin 4)
+      (fun a => a + 1) (D k) j)
+    {ρ : ℝ} (hρ : 1 ≤ ρ) (ha : ∀ k i, ((M k).cells i).aspect ≤ ρ)
+    (hh : ∀ k, (M k).meshSize ≤ 1) :
+    let hI := fun k => (M k).triangulation.interiorEdgesSubset_of_regularOpen hreg
+    let X := fun k => stokesRectangleQ1VelocityTestSpace (M k) (R k) (hI k)
+    let Y := fun k => stokesRectanglePZeroMeanZero (M k)
+    ∃ c > 0, ∀ k (z : StokesDiscretePair Ω (X k) (Y k)),
+      c * ‖z‖ ≤ ‖(stokesDiscreteMixedForm Ω (X k) (Y k) -
+        Chapter08.scaledIdealNavierStokesPressurePenalty Ω (X k) (Y k) (D k)) z‖ := by
+  dsimp only
+  let hI := fun k => (M k).triangulation.interiorEdgesSubset_of_regularOpen hreg
+  let X := fun k => stokesRectangleQ1VelocityTestSpace (M k) (R k) (hI k)
+  have hcover (k : ℕ) : frontier (Ω : Set V) ⊆
+      (M k).essentialSides (poissonRectangleDirichletSides (M k) (R k)) := by
+    rw [poissonRectangleDirichletSides_essential_eq_triangular,
+      (M k).triangulation.frontier_eq_iUnion_boundaryEdges_of_regularOpen hreg]
+    rfl
+  obtain ⟨r, hr, hball⟩ := hb.subset_ball_lt 0 (0 : V)
+  obtain ⟨α, hα, hcoercive⟩ := exists_stokesZeroBoundaryVelocity_coercivity hr.le hball
+  obtain ⟨Ldiv, hL, G, hGnorm, hG⟩ :=
+    exists_stokesDivergenceRightInverse_lipschitzDomain hLipschitz hb hc
+  have hdiv (q : stokesMeanZeroPressure Ω) : ∃ v : stokesZeroBoundaryVelocity Ω,
+      ‖v‖ ≤ Ldiv * ‖q‖ ∧ ‖q‖ ^ 2 ≤ stokesPressureForm Ω (q : StokesPressure Ω) v := by
+    refine ⟨G q, (G.le_opNorm q).trans (mul_le_mul_of_nonneg_right hGnorm (norm_nonneg _)), ?_⟩
+    change ‖q‖ ^ 2 ≤ ⟪(q : StokesPressure Ω), stokesDivergence Ω (G q)⟫_ℝ
+    have he : stokesDivergence Ω (G q) = (q : StokesPressure Ω) := congrArg Subtype.val (hG q)
+    rw [he]
+    exact (real_inner_self_eq_norm_sq (q : StokesPressure Ω)).ge
+  obtain ⟨C, hC, htest⟩ := exists_stokesRectangle_coarseDivergenceTest_of_macroelement_nodes
+    ρ Ldiv hρ hL.le
+  apply Chapter08.exists_stokesRectangleIdeal_bStable M R D (fun k j => ⟨refs k j⟩) X hα hC.le
+  · intro k v
+    exact hcoercive v (stokesRectangleQ1VelocityTestSpace_le_zeroBoundary
+      (M k) (R k) (hI k) (hcover k) v.property)
+  · intro k p
+    apply htest (D k) (nodes k) (refs k) (ha k) (hh k) (stokesZeroBoundaryVelocity Ω) (X k)
+      ((M k).triangulation.traceFamily (hI k)) (fun _ hv => hv)
+      (stokesSmoothZeroBoundaryVelocities Ω)
+      (dense_stokesSmoothZeroBoundaryVelocities Ω) _ hdiv p
+    intro v hv
+    obtain ⟨g, hg, hrep, hzero⟩ :=
+      stokesSmoothZeroBoundaryVelocities_hasRepresentative Ω v hv
+    have hSides := poissonRectangleEssentialSides_subset_frontier (M k) (R k)
+      (poissonRectangleDirichletSides (M k) (R k)) (fun e he => by
+        simpa only [poissonRectangleDirichletSides, Finset.mem_filter, Finset.mem_univ, true_and]
+          using he)
+    exact ⟨g, hg, hrep, fun a e he x hx => hzero a (hSides (Set.mem_iUnion₂.mpr ⟨e, he, hx⟩))⟩
+
+local macro "form" ppSpace A:term:max ppSpace x:term:max : term => `($x ⬝ᵥ ($A *ᵥ $x))
+
+private theorem fittedQ1P0_blockPencil_subset
+    {A : Matrix n n ℝ} {B : Matrix m n ℝ} {C Q : Matrix m m ℝ}
+    (hA : A.PosDef) (hQ : Q.PosDef) {γ Υ : ℝ} (hγ : 0 < γ)
+    (hlo : ∀ q, γ ^ 2 * form Q q ≤ form (stokesPressureSchur A B C) q)
+    (hhi : ∀ q, form (stokesPressureSchur A B 0) q ≤ form Q q)
+    (hC : stokesStabilizationBound C Q Υ) :
+    pencilSpectrum K[A,B,C] (stokesBlockDiagonalPreconditioner A Q) ⊆
+      Set.Icc (-(1 + Υ)) ((1 - Real.sqrt (1 + 4 * γ ^ 2)) / 2) ∪ Set.Icc 1 2 := by
+  intro μ hμ
+  have hvel := (stokesSchur_upper_iff hA hQ B 1).mp (by simpa only [one_pow, one_mul] using hhi)
+  have h := theorem_4_7 hA hA hQ hQ
+    (show Bᵀ *ᵥ 0 = 0 by simp) (show C *ᵥ 0 = 0 by simp)
+    (δ := 1) (Δ := 1) (θ := 1) (Θ := 1) (γ := γ)
+    zero_lt_one zero_le_one zero_lt_one (fun v => by simp) (fun q => by simp)
+    (fun q _ => hlo q) hvel hC hμ
+  rcases h with he | h
+  · subst μ
+    obtain ⟨u, q, hn, hu, hq⟩ := stokesPencil_exists_components hμ
+    have hzero : form (stokesPressureSchur A B C) q = 0 := by
+      have hel := negative_pencil_eliminate hA hA.posSemidef (τ := 0) le_rfl
+        (by simpa only [neg_zero] using hu) (by simpa only [neg_zero] using hq)
+      simpa only [stokesPressureSchur_form, zero_smul, add_zero, zero_mul] using hel
+    have hq₀ : q = 0 := by
+      by_contra hne
+      have hpos : 0 < γ ^ 2 * form Q q :=
+        mul_pos (pow_pos hγ 2) (by simpa using hQ.dotProduct_mulVec_pos hne)
+      exact hpos.not_ge (hzero ▸ hlo q)
+    have hu₀ : A *ᵥ u = 0 := by simpa [hq₀] using hu
+    have heq := congrArg (A⁻¹ *ᵥ ·) hu₀
+    rw [nonsing_inv_mulVec_mulVec hA.isUnit, mulVec_zero] at heq
+    exact (hn (by rw [heq, hq₀]; ext i; cases i <;> rfl)).elim
+  · simpa only [Set.mem_union, one_pow, one_mul, mul_one, one_add_one_eq_two] using h
+
+set_option maxHeartbeats 5500000 in
+-- The selected mesh level carries two independent coefficient spaces and the physical trace.
+/-- **Equations (4.9), (4.11)–(4.12), (4.28), and (4.44)** of [elman2014finite] for
+fitted enclosed rectangular Q₁–P₀ with the four-cell jump of (8.57) at
+$\beta=1/4$. One lower constant works for every level and every choice of
+bases of the physical zero-trace velocity and mean-zero pressure spaces.
+For aspect cap $\rho$ the stabilization comparison uses $\Upsilon=\rho^8$,
+accounting for the cell-area weights in the pressure mass. The block pencil
+uses the exact stiffness and pressure mass preconditioner. -/
+theorem stokesFittedQ1P0SpectralEquivalence
+    {I J : ℕ → Type*} [∀ k, Fintype (I k)] [∀ k, Fintype (J k)]
+    [∀ k, LinearOrder (J k)] [∀ k, Nonempty (I k)]
+    (hLipschitz : IsLipschitzDomain (Ω : Set V))
+    (hb : Bornology.IsBounded (Ω : Set V)) (hc : IsConnected (Ω : Set V))
+    (hreg : interior (closure (Ω : Set V)) = (Ω : Set V))
+    (M : ∀ k, PoissonRectangleQ1Mesh Ω (I k))
+    (R : ∀ k, PoissonRectangleSideRefinement (M k))
+    (D : ∀ k, StokesRectangleMacroelementPartition (J := J k) (M k) (R k))
+    (nodes : ∀ k, StokesRectangleMacroelementNodes (D k))
+    (refs : ∀ k j, StokesRectangleMacroelementReference (id : Fin 4 → Fin 4)
+      (fun a => a + 1) (D k) j)
+    {ρ : ℝ} (hρ : 1 ≤ ρ) (ha : ∀ k i, ((M k).cells i).aspect ≤ ρ)
+    (hh : ∀ k, (M k).meshSize ≤ 1) :
+    ∃ γ > 0, ∀ k {v p : Type*} [Fintype v] [Fintype p] [DecidableEq v] [DecidableEq p],
+      let hI := (M k).triangulation.interiorEdgesSubset_of_regularOpen hreg
+      ∀ (φ : Basis v ℝ (stokesRectangleQ1VelocityTestSpace (M k) (R k) hI))
+        (ψ : Basis p ℝ (stokesRectanglePZeroMeanZero (M k))),
+        let K := stokesFittedQ1P0Matrices (D k) hI φ ψ
+        let S := stokesPressureSchur K.velocity K.divergence K.stabilization
+        K.velocity.PosDef ∧ K.pressureMass.PosDef ∧
+        stokesStabilizationBound K.stabilization K.pressureMass (ρ ^ 8) ∧
+        (∀ q, γ ^ 2 * form K.pressureMass q ≤ form S q ∧
+          form S q ≤ (1 + ρ ^ 8) * form K.pressureMass q) ∧
+        pencilSpectrum S K.pressureMass ⊆ Set.Icc (γ ^ 2) (1 + ρ ^ 8) ∧
+        pencilSpectrum K[K.velocity,K.divergence,K.stabilization]
+            (stokesBlockDiagonalPreconditioner K.velocity K.pressureMass) ⊆
+          Set.Icc (-(1 + ρ ^ 8)) ((1 - Real.sqrt (1 + 4 * γ ^ 2)) / 2) ∪ Set.Icc 1 2 := by
+  obtain ⟨c, hc₀, hstable⟩ :=
+    fittedQ1P0_mixed_stability hLipschitz hb hc hreg M R D nodes refs hρ ha hh
+  have ht : 1 ≤ ρ ^ 4 := one_le_pow₀ hρ
+  let d := c / ρ ^ 4
+  have hd : 0 < d := div_pos hc₀ (zero_lt_one.trans_le ht)
+  let γ := d / Real.sqrt 2
+  have hγ : 0 < γ := div_pos hd (Real.sqrt_pos.2 (by norm_num))
+  refine ⟨γ, hγ, ?_⟩
+  intro k v p _ _ _ _ hI φ ψ K S
+  have hcover : frontier (Ω : Set V) ⊆
+      (M k).essentialSides (poissonRectangleDirichletSides (M k) (R k)) := by
+    rw [poissonRectangleDirichletSides_essential_eq_triangular,
+      (M k).triangulation.frontier_eq_iUnion_boundaryEdges_of_regularOpen hreg]
+    rfl
+  have hzero (u : stokesRectangleQ1VelocityTestSpace (M k) (R k) hI) :=
+    stokesRectangleQ1VelocityTestSpace_le_zeroBoundary (M k) (R k) hI hcover u.property
+  have hA : K.velocity.PosDef :=
+    stokesMatrixForms_velocity_posDef_of_zeroTrace Ω hb φ ψ K.stabilization hzero
+  have hQ : K.pressureMass.PosDef := stokesMatrixForms_pressureMass_posDef Ω φ ψ K.stabilization
+  have hC : stokesStabilizationBound K.stabilization K.pressureMass (ρ ^ 8) :=
+    stokesFittedQ1P0_stabilization_bound (D k) hI φ ψ (refs k)
+      (fun j => macroelement_meanArea_le (D k) j (refs k j) hρ (ha k))
+  have hC' : stokesStabilizationBound K.stabilization K.pressureMass ((ρ ^ 4) ^ 2) := by
+    rw [← pow_mul]
+    exact hC
+  have hlo : stokesSchurLowerBound S K.pressureMass ⊤ γ :=
+    stokesPressureSchur_of_stabilized_infSup hA K.divergence hC.1 hQ.posSemidef ⊤ hd.le
+      (fun q _ => fittedQ1P0_stabilizedInfSup (D k) hI φ ψ ht (hstable k) hA hC' q)
+  have hhi (q : p → ℝ) : form (stokesPressureSchur K.velocity K.divergence 0) q ≤
+      form K.pressureMass q := by
+    rw [stokesPressureSchur, add_zero]
+    exact stokesMatrixForms_schur_upper_dirichlet Ω φ ψ K.stabilization hzero hA q
+  have hform (q : p → ℝ) : γ ^ 2 * form K.pressureMass q ≤ form S q ∧
+      form S q ≤ (1 + ρ ^ 8) * form K.pressureMass q := by
+    refine ⟨hlo q (Submodule.mem_top), ?_⟩
+    change form (stokesPressureSchur K.velocity K.divergence K.stabilization) q ≤ _
+    rw [stokesPressureSchur_form, add_mul, one_mul]
+    have hq := hhi q
+    rw [stokesPressureSchur_form, zero_mulVec, dotProduct_zero, add_zero] at hq
+    exact add_le_add hq (hC.2 q)
+  refine ⟨hA, hQ, hC, hform, ?_, fittedQ1P0_blockPencil_subset hA hQ hγ
+    (fun q => (hform q).1) hhi hC⟩
+  intro μ hm
+  obtain ⟨q, hq, he⟩ := (mem_pencilSpectrum_iff_exists S K.pressureMass μ).mp hm
+  have hp : 0 < form K.pressureMass q := by simpa using hQ.dotProduct_mulVec_pos hq
+  obtain ⟨hl, hu⟩ := hform q
+  rw [he, dotProduct_smul, smul_eq_mul] at hl hu
+  exact ⟨le_of_mul_le_mul_right hl hp, le_of_mul_le_mul_right hu hp⟩
+
+end
+
+end FittedQ1P0
 
 end ElmanSilvesterWathen.Chapter04

@@ -173,16 +173,36 @@ id = 'stokesPressureMassPreconditioner_pencil_iff'
 source = 'elman2014finite, §4.2, (4.18)–(4.19), exact mass preconditioning'
 
 [[node]]
+id = 'stokesFittedQ1P0Matrices'
+source = 'elman2014finite, (3.84), (3.85), and (8.57)'
+
+[[node]]
+id = 'stokesFittedQ1P0_stabilization_pairing'
+source = 'elman2014finite, (3.84) and (8.57)'
+
+[[node]]
+id = 'stokesFittedQ1P0_stabilization_bound'
+source = 'elman2014finite, (3.84) and (4.28), physical mean-area weighting'
+
+[[node]]
+id = 'stokesFittedQ1P0SpectralEquivalence'
+source = 'elman2014finite, (4.9), (4.11)–(4.12), (4.28), and (4.44)'
+
+[[node]]
 id = 'stokesSchur_finiteElementUniformBounds'
 kind = 'theorem'
 source = 'elman2014finite, §4.2, (4.9)–(4.12), (4.28) and discussion following (4.44)'
 desc = '''
-The assembled enclosed fitted Taylor–Hood system has mesh-uniform Schur and block
-spectral bounds in an actual mean-zero pressure basis, with checked stiffness and
-pressure-mass forms. Establish concrete uniform bounds for the remaining stable or
-stabilized pairs, including their pressure gauge and upper stabilization constants.
-The multigrid velocity and diagonal pressure approximations have separate obligations
-in Lemmas 4.2 and 4.3 and Remark 4.4.
+The fitted enclosed rectangular Q2–Q1 Taylor–Hood case and the enclosed
+rectangular four-cell macroelement Q1–P0 jump-stabilized case have separate
+spectral equivalence results. The Q1–P0 result uses the fine-mesh size cap and
+the physical interface-node condition from the Chapter 8 stability argument.
+Concrete uniform Schur and block bounds in physical pressure coordinates remain
+open here for other stable or stabilized pairs and for geometries or boundary
+conditions outside these fitted enclosures. These include triangular
+Taylor–Hood, rectangular Q2–P₋₁, stabilized Q1–Q1, and mixed/outflow variants.
+The multigrid velocity and diagonal pressure approximations have separate
+obligations in Lemmas 4.2 and 4.3 and Remark 4.4.
 '''
-deps = ["stokesPressureSchur_of_stabilized_infSup", "stokesSchur_velocityPressure_equivalence",
-        "stokesStabilizationBound", "theorem_4_7", "stokesFittedTaylorHoodSpectralEquivalence"]
+deps = ["theorem_4_7", "stokesFittedTaylorHoodSpectralEquivalence",
+        "stokesFittedQ1P0SpectralEquivalence"]
