@@ -19,3 +19,15 @@ source = 'elman2014finite, §7.3.4, invertibility of skew-perturbed diffusion'
 [[node]]
 id = "squareSkewPerturbation_restriction_difference"
 source = 'elman2014finite, §7.3.4, Galerkin coarse projection bound'
+
+[[node]]
+id = "squareCoercivePerturbation_isUnit"
+source = 'elman2014finite, §7.3.4, positive nonsymmetric quadratic bound'
+
+[[node]]
+id = "squareSkewPerturbation_quadratic"
+source = 'elman2014finite, §7.3.4, skew convection energy cancellation'
+
+[[node]]
+id = "squareCoercivePerturbation_restriction_difference"
+source = 'elman2014finite, §7.3.4, adjoint Galerkin coarse projection perturbation'

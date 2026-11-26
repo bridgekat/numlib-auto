@@ -51,3 +51,15 @@ source = 'elman2014finite, §7.3.4, exact damped point Jacobi for skew convectio
 [[node]]
 id = "squareSkewPerturbation_vCycle_bound"
 source = 'elman2014finite, §7.3.4, iterated gradient-energy contraction for square skew convection'
+
+[[node]]
+id = "squarePerturbationMatrixVCycle"
+source = 'elman2014finite, §7.3.4, square residual V-cycle with diffusion Jacobi'
+
+[[node]]
+id = "squareCoercivePerturbation_vCycle_oneStep"
+source = 'elman2014finite, §7.3.4, finite-depth bound under a coercivity margin'
+
+[[node]]
+id = "squareCoercivePerturbation_vCycle_bound"
+source = 'elman2014finite, §7.3.4, iteration estimate under a coercivity margin'

@@ -97,8 +97,14 @@ private theorem assembledSquareMass_l2_le (n : ℕ) (h : ℝ) :
     (mul_le_mul hm hm (norm_nonneg _) zero_le_one) (sq_nonneg h) using 1
   simp
 
-private def squareCoefficientFunction (m l : ℕ) (x : EuclideanSpace ℝ N[m,l]) :
+/-- Reconstruct the homogeneous square finite-element function from its free coefficients. -/
+def squareCoefficientFunction (m l : ℕ) (x : EuclideanSpace ℝ N[m,l]) :
     SobolevEuclidean 2 1 2 G := ∑ i, x i • (poissonSquareLevelBasis m l i).val
+
+/-- The reconstructed coefficient function is in the physical free space. -/
+theorem squareCoefficientFunction_mem (m l : ℕ) (x : EuclideanSpace ℝ N[m,l]) :
+    squareCoefficientFunction m l x ∈ poissonSquareLevelSpace m l :=
+  Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (poissonSquareLevelBasis m l i).property
 
 private theorem inner_square_coefficients {ι : Type*} [Fintype ι] [DecidableEq ι]
     (K : Matrix ι ι ℝ) (x y : EuclideanSpace ℝ ι) :
@@ -122,7 +128,8 @@ theorem squarePerturbation_energy_eq_gradient (m l : ℕ) (x : EuclideanSpace �
       gradNorm (∑ i, x i • (poissonSquareLevelBasis m l i).val) :=
   (squareCoefficientFunction_energy m l x).symm
 
-private theorem squareCoefficientFunction_volume (m l : ℕ) (x : EuclideanSpace ℝ N[m,l]) :
+/-- The physical volume norm is bounded by the cell width times the coefficient norm. -/
+theorem squareCoefficientFunction_volume (m l : ℕ) (x : EuclideanSpace ℝ N[m,l]) :
     ‖poissonVolumeValue (squareCoefficientFunction m l x)‖ ≤
       poissonSquareLevelWidth m l 1 * ‖x‖ := by
   let h := poissonSquareLevelWidth m l 1
@@ -180,6 +187,16 @@ def squareVariationalWindMatrix (m l : ℕ)
     (W : Lp (FlowSpace 2) ⊤ (volume.restrict (G : Set (FlowSpace 2)))) : Matrix N[m,l] N[m,l] ℝ :=
   (convectionForm G W).gramMatrix (fun i => (poissonSquareLevelBasis m l i).val)
 
+/-- The weak convection bilinear form equals its coefficient-space pairing. -/
+theorem squareVariationalWindMatrix_pairing (m l : ℕ)
+    (W : Lp (FlowSpace 2) ⊤ (volume.restrict (G : Set (FlowSpace 2))))
+    (x y : EuclideanSpace ℝ N[m,l]) :
+    ⟪L (squareVariationalWindMatrix m l W) x, y⟫_ℝ =
+      convectionForm G W (squareCoefficientFunction m l x) (squareCoefficientFunction m l y) := by
+  rw [inner_square_coefficients, squareVariationalWindMatrix,
+    SesqForm.dotProduct_gramMatrix_mulVec_real]
+  rfl
+
 set_option maxHeartbeats 1200000 in
 -- Elaborate the weak convection pairing after transport to the square nodal basis.
 /-- The Euclidean norm of the convection load is bounded using the physical
@@ -190,16 +207,11 @@ theorem squareVariationalWindMatrix_l2_le (m l : ℕ)
     ‖L (squareVariationalWindMatrix m l W) x‖ ≤
       (‖W‖ * poissonSquareLevelWidth m l 1) * energyNorm (L A[m,l]) x := by
   let h := poissonSquareLevelWidth m l 1
-  have hbil (y : EuclideanSpace ℝ N[m,l]) :
-      ⟪L (squareVariationalWindMatrix m l W) x, y⟫_ℝ =
-        convectionForm G W (squareCoefficientFunction m l x) (squareCoefficientFunction m l y) := by
-    rw [inner_square_coefficients, squareVariationalWindMatrix,
-      SesqForm.dotProduct_gramMatrix_mulVec_real]
-    rfl
   let y := L (squareVariationalWindMatrix m l W) x
   have he := abs_convectionForm_le G W (squareCoefficientFunction m l x)
     (squareCoefficientFunction m l y)
-  rw [← hbil, real_inner_self_eq_norm_sq, abs_of_nonneg (sq_nonneg _),
+  rw [← squareVariationalWindMatrix_pairing m l W, real_inner_self_eq_norm_sq,
+    abs_of_nonneg (sq_nonneg _),
     squareCoefficientFunction_energy] at he
   have hn := (he.trans (mul_le_mul
     le_rfl

@@ -14,6 +14,7 @@ perturbation independent of the number of levels.
 -/
 
 open Matrix Multigrid
+open scoped InnerProductSpace
 
 namespace ElmanSilvesterWathen.Chapter07
 
@@ -42,9 +43,9 @@ def squarePerturbationVCycle (m : ℕ) (ε speed : ℝ) (l : ℕ) : Module.End �
     (fun j => convectionDiffusionGridTransfer (poissonSquareLevelProlong m j))
     (fun _ => 1) (fun _ => 1) (L (F 0)⁻¹) l
 
-/-- The same residual V-cycle for a hierarchy of skew perturbations of
-the assembled square diffusion matrices. -/
-def squareSkewPerturbationVCycle (m : ℕ) (ε : ℝ) (wind : ∀ j, Matrix N[m,j] N[m,j] ℝ)
+/-- The V-cycle for a square matrix perturbation, using the diffusion
+diagonal as the smoothing response on both sides. -/
+def squarePerturbationMatrixVCycle (m : ℕ) (ε : ℝ) (wind : ∀ j, Matrix N[m,j] N[m,j] ℝ)
     (l : ℕ) : Module.End ℝ X[m,l] :=
   let F j := ε • A[m,j] + wind j
   convectionDiffusionMultigridHierarchy (fun j => L (F j))
@@ -52,10 +53,15 @@ def squareSkewPerturbationVCycle (m : ℕ) (ε : ℝ) (wind : ∀ j, Matrix N[m,
     (fun j => convectionDiffusionGridTransfer (poissonSquareLevelProlong m j))
     (fun _ => 1) (fun _ => 1) (L (F 0)⁻¹) l
 
+/-- The residual cycle on skew perturbations of square diffusion. -/
+def squareSkewPerturbationVCycle (m : ℕ) (ε : ℝ) (wind : ∀ j, Matrix N[m,j] N[m,j] ℝ)
+    (l : ℕ) : Module.End ℝ X[m,l] :=
+  squarePerturbationMatrixVCycle m ε wind l
+
 private theorem squarePerturbationVCycle_eq_skew (m : ℕ) (ε speed : ℝ) (l : ℕ) :
     squarePerturbationVCycle m ε speed l =
       squareSkewPerturbationVCycle m ε (fun j => squarePerturbationWindMatrix m j speed) l := by
-  simp only [squarePerturbationVCycle, squareSkewPerturbationVCycle,
+  simp only [squarePerturbationVCycle, squareSkewPerturbationVCycle, squarePerturbationMatrixVCycle,
     ← squarePerturbation_matrix_split]
 
 private theorem squarePerturbation_referenceSmooth_nonexpansive (m l : ℕ) :
@@ -151,20 +157,22 @@ private theorem squarePerturbation_coarse_condition {C ε : ℝ} (hε : 0 < ε)
 
 set_option maxHeartbeats 1500000 in
 -- Match the normalized Poisson cycle and perturbed inverse families to the recursion.
-/-- A finite-depth bound for the V-cycle for any square skew load with
-the stated coefficient estimate and exact Galerkin transfer. -/
-theorem squareSkewPerturbation_vCycle_oneStep (m : ℕ) {C ε w : ℝ} (hC : 0 ≤ C)
+/-- A finite-depth V-cycle bound for a square Galerkin hierarchy with a positive
+energy margin and coefficient bounds on the lower-order load and its adjoint. -/
+theorem squareCoercivePerturbation_vCycle_oneStep (m : ℕ) {C ε κ w : ℝ} (hC : 0 ≤ C)
     (ha : poissonApproximationProperty (fun j => A[m,j + 1]) (poissonSquareLevelProlong m)
       (fun _ => 1) C)
-    (hε : 0 < ε) (hw : 0 ≤ w) (wind : ∀ j, Matrix N[m,j] N[m,j] ℝ)
-    (hskew : ∀ j, (wind j)ᵀ = -wind j)
+    (hκ : 0 < κ) (hκε : κ ≤ ε) (hw : 0 ≤ w) (wind : ∀ j, Matrix N[m,j] N[m,j] ℝ)
+    (hcoerc : ∀ j (z : X[m,j]), κ * energyNorm (L A[m,j]) z ^ 2 ≤
+      ⟪L (ε • A[m,j] + wind j) z, z⟫_ℝ)
+    (hwindAdj : ∀ j (x : X[m,j]), ‖L (wind j)ᵀ x‖ ≤ (w * h[m,j]) * energyNorm (L A[m,j]) x)
     (hwind : ∀ j (x : X[m,j]), ‖L (wind j) x‖ ≤ (w * h[m,j]) * energyNorm (L A[m,j]) x)
     (hgal : ∀ j, let P := poissonSquareLevelProlong m j
       ε • A[m,j] + wind j = Pᵀ * (ε • A[m,j + 1] + wind (j + 1)) * P)
-    (hmesh : 40 * (C + 1) * (3 * C ^ 2 + 1) * w * h[m,0] ≤ ε) :
+    (hmesh : 40 * (C + 1) * (3 * C ^ 2 + 1) * w * h[m,0] ≤ κ) :
     ∀ l, EnergyOperatorBound (L A[m,l]) (L A[m,l])
-      (residualError (L (ε • A[m,l] + wind l)) (squareSkewPerturbationVCycle m ε wind l))
-      (3 * C ^ 2 / (3 * C ^ 2 + 1) + 20 * ((C + 1) * w / ε) * (h[m,0] - h[m,l])) := by
+      (residualError (L (ε • A[m,l] + wind l)) (squarePerturbationMatrixVCycle m ε wind l))
+      (3 * C ^ 2 / (3 * C ^ 2 + 1) + 20 * ((C + 1) * w / κ) * (h[m,0] - h[m,l])) := by
   let A (j : ℕ) := L A[m,j]
   let F (j : ℕ) := L (ε • A[m,j] + wind j)
   let B₀ (j : ℕ) := squarePerturbationJacobi m j 1
@@ -172,15 +180,15 @@ theorem squareSkewPerturbation_vCycle_oneStep (m : ℕ) {C ε w : ℝ} (hC : 0 �
   let solve₀ (j : ℕ) := L A[m,j]⁻¹
   let solve₁ (j : ℕ) := L (ε • A[m,j] + wind j)⁻¹
   let tr (j : ℕ) := convectionDiffusionGridTransfer (poissonSquareLevelProlong m j)
-  let a := (C + 1) * w / ε
+  let a := (C + 1) * w / κ
   let q := 3 * C ^ 2 / (3 * C ^ 2 + 1)
   let e (j : ℕ) := a * h[m,j + 1]
   let d (j : ℕ) := 20 * a * (h[m,0] - h[m,j])
-  have ha0 : 0 ≤ a := div_nonneg (mul_nonneg (by positivity) hw) hε.le
+  have ha0 : 0 ≤ a := div_nonneg (mul_nonneg (by positivity) hw) hκ.le
   have hq : 0 ≤ q := by dsimp only [q]; positivity
   have hq' : q ≤ 1 := (div_le_one₀ (by positivity)).2 (by linarith)
   have hbase : 20 * a * h[m,0] ≤ (1 - q) / 2 :=
-    squarePerturbation_coarse_condition hε w hmesh
+    squarePerturbation_coarse_condition hκ w hmesh
   have hsmall (j : ℕ) : d j ≤ (1 - q) / 2 := by
     exact (mul_le_mul_of_nonneg_left (sub_le_self _ (poissonSquareLevelWidth_pos m j).le)
       (by positivity : 0 ≤ 20 * a)).trans hbase
@@ -204,36 +212,38 @@ theorem squareSkewPerturbation_vCycle_oneStep (m : ℕ) {C ε w : ℝ} (hC : 0 �
     ⟨toEuclideanLin_nonsing_inv_mul_apply h, toEuclideanLin_mul_nonsing_inv_apply h⟩
   have hleftRight₁ (j : ℕ) : Function.LeftInverse (solve₁ j) (F j) ∧
       Function.RightInverse (solve₁ j) (F j) :=
-    let h := squareSkewPerturbation_isUnit m j hε (wind j) (hskew j)
+    let h := squareCoercivePerturbation_isUnit m j hκ (ε • A[m,j] + wind j) (hcoerc j)
     ⟨toEuclideanLin_nonsing_inv_mul_apply h, toEuclideanLin_mul_nonsing_inv_apply h⟩
   have hrDiff (j : ℕ) : EnergyOperatorBound (A (j + 1)) (A j)
       ((solve₁ j).comp ((tr j).restrict.comp (F (j + 1))) -
         (solve₀ j).comp ((tr j).restrict.comp (A (j + 1)))) (e j) := by
     intro x
-    refine (squareSkewPerturbation_restriction_difference m j hC ha hε hw wind hskew
-      (hwind (j + 1)) (hgal j) x).trans
+    refine (squareCoercivePerturbation_restriction_difference m j hC ha hκ hw wind
+      (hcoerc j) (hwindAdj (j + 1)) (hgal j) x).trans
       (mul_le_mul_of_nonneg_right ?_ (energyNorm_nonneg _ _))
     have h := mul_le_mul_of_nonneg_right (show C ≤ C + 1 by linarith)
       (show 0 ≤ w * h[m,j + 1] from
         mul_nonneg hw (poissonSquareLevelWidth_pos m (j + 1)).le)
     calc
-      _ ≤ ((C + 1) * (w * h[m,j + 1])) / ε := by
-        exact div_le_div_of_nonneg_right (by simpa only [mul_assoc] using h) hε.le
+      _ ≤ ((C + 1) * (w * h[m,j + 1])) / κ := by
+        exact div_le_div_of_nonneg_right (by simpa only [mul_assoc] using h) hκ.le
       _ = e j := by dsimp only [e, a]; ring
   have hsDiff (j : ℕ) : EnergyOperatorBound (A (j + 1)) (A (j + 1))
       (residualError (F (j + 1)) (B₁ (j + 1)) -
         residualError (A (j + 1)) (B₀ (j + 1))) (e j) := by
     intro x
-    have hh := squareSkewPerturbation_smoothing_difference m (j + 1) hε (wind (j + 1))
-      (hwind (j + 1)) x
+    have hh := squareSkewPerturbation_smoothing_difference m (j + 1) (hκ.trans_le hκε)
+      (wind (j + 1)) (hwind (j + 1)) x
     refine hh.trans
       (mul_le_mul_of_nonneg_right ?_ (energyNorm_nonneg _ _))
     have h := mul_le_mul_of_nonneg_right (show 1 ≤ C + 1 by linarith)
       (show 0 ≤ w * h[m,j + 1] from
         mul_nonneg hw (poissonSquareLevelWidth_pos m (j + 1)).le)
     calc
-      _ ≤ ((C + 1) * (w * h[m,j + 1])) / ε :=
-        div_le_div_of_nonneg_right (by simpa only [one_mul] using h) hε.le
+      _ ≤ (w * h[m,j + 1]) / κ := div_le_div_of_nonneg_left
+        (mul_nonneg hw (poissonSquareLevelWidth_pos m (j + 1)).le) hκ hκε
+      _ ≤ ((C + 1) * (w * h[m,j + 1])) / κ :=
+        div_le_div_of_nonneg_right (by simpa only [one_mul] using h) hκ.le
       _ = e j := by dsimp only [e, a]; ring
   let V₀ := vCycleResponse A B₀ B₀ tr (fun _ => 1) (fun _ => 1) (fun _ => 1) (solve₀ 0)
   have hv (j : ℕ) : V₀ j = poissonSquareQ1VCycle m 1 j := by
@@ -256,6 +266,26 @@ theorem squareSkewPerturbation_vCycle_oneStep (m : ℕ) {C ε w : ℝ} (hC : 0 �
     (squarePerturbation_referenceRestriction_bound m) hrDiff
     (fun j => squarePerturbation_referenceSmooth_nonexpansive m (j + 1)) hsDiff hv₀ l
   exact hstep.2 x
+
+/-- A finite-depth bound for the V-cycle for any square skew load with
+the stated coefficient estimate and exact Galerkin transfer. -/
+theorem squareSkewPerturbation_vCycle_oneStep (m : ℕ) {C ε w : ℝ} (hC : 0 ≤ C)
+    (ha : poissonApproximationProperty (fun j => A[m,j + 1]) (poissonSquareLevelProlong m)
+      (fun _ => 1) C)
+    (hε : 0 < ε) (hw : 0 ≤ w) (wind : ∀ j, Matrix N[m,j] N[m,j] ℝ)
+    (hskew : ∀ j, (wind j)ᵀ = -wind j)
+    (hwind : ∀ j (x : X[m,j]), ‖L (wind j) x‖ ≤ (w * h[m,j]) * energyNorm (L A[m,j]) x)
+    (hgal : ∀ j, let P := poissonSquareLevelProlong m j
+      ε • A[m,j] + wind j = Pᵀ * (ε • A[m,j + 1] + wind (j + 1)) * P)
+    (hmesh : 40 * (C + 1) * (3 * C ^ 2 + 1) * w * h[m,0] ≤ ε) :
+    ∀ l, EnergyOperatorBound (L A[m,l]) (L A[m,l])
+      (residualError (L (ε • A[m,l] + wind l)) (squareSkewPerturbationVCycle m ε wind l))
+      (3 * C ^ 2 / (3 * C ^ 2 + 1) + 20 * ((C + 1) * w / ε) * (h[m,0] - h[m,l])) := by
+  exact squareCoercivePerturbation_vCycle_oneStep m hC ha hε le_rfl hw wind
+    (fun j z => (squareSkewPerturbation_quadratic m j ε (wind j) (hskew j) z).ge)
+    (fun j x => by
+      rw [hskew j, map_neg, LinearMap.neg_apply, norm_neg]
+      exact hwind j x) hwind hgal hmesh
 
 /-- The one-cycle energy factor consists of the reference Poisson factor and
 the accumulated perturbation over the levels through `l`. -/
@@ -353,6 +383,52 @@ theorem squarePerturbation_exists_coarsest {C ε : ℝ} (hε : 0 < ε) (speed : 
   linarith
 
 /-- Iterated physical-energy convergence for a square hierarchy of
+coercive Galerkin perturbations, with a coarse condition independent of the depth. -/
+theorem squareCoercivePerturbation_vCycle_bound (m : ℕ) {C ε κ w : ℝ} (hC : 0 ≤ C)
+    (ha : poissonApproximationProperty (fun j => A[m,j + 1]) (poissonSquareLevelProlong m)
+      (fun _ => 1) C)
+    (hκ : 0 < κ) (hκε : κ ≤ ε) (hw : 0 ≤ w) (wind : ∀ j, Matrix N[m,j] N[m,j] ℝ)
+    (hcoerc : ∀ j (z : X[m,j]), κ * energyNorm (L A[m,j]) z ^ 2 ≤
+      ⟪L (ε • A[m,j] + wind j) z, z⟫_ℝ)
+    (hwindAdj : ∀ j (x : X[m,j]), ‖L (wind j)ᵀ x‖ ≤ (w * h[m,j]) * energyNorm (L A[m,j]) x)
+    (hwind : ∀ j (x : X[m,j]), ‖L (wind j) x‖ ≤ (w * h[m,j]) * energyNorm (L A[m,j]) x)
+    (hgal : ∀ j, let P := poissonSquareLevelProlong m j
+      ε • A[m,j] + wind j = Pᵀ * (ε • A[m,j + 1] + wind (j + 1)) * P)
+    (hmesh : 40 * (C + 1) * (3 * C ^ 2 + 1) * w * h[m,0] ≤ κ) :
+    ∀ l k : ℕ, ∀ b u x : X[m,l],
+      let F := L (ε • A[m,l] + wind l)
+      let V := squarePerturbationMatrixVCycle m ε wind l
+      let ρ := (1 + 3 * C ^ 2 / (3 * C ^ 2 + 1)) / 2
+      F u = b →
+      energyNorm (L A[m,l]) (u - ((residualCorrection F V b)^[k]) x) ≤
+        ρ ^ k * energyNorm (L A[m,l]) (u - x) ∧ ρ < 1 := by
+  intro l k b u x F V ρ hu
+  have hρ₀ : 0 ≤ ρ := by dsimp only [ρ]; positivity
+  have hρ₁ : ρ < 1 := by
+    have h := (div_lt_one (by positivity : (0 : ℝ) < 3 * C ^ 2 + 1)).2
+      (lt_add_one _)
+    dsimp only [ρ]
+    linarith
+  refine ⟨?_, hρ₁⟩
+  rw [residualCorrection_iterate_error F V hu]
+  have hs (y : X[m,l]) : energyNorm (L A[m,l]) (residualError F V y) ≤
+      ρ * energyNorm (L A[m,l]) y :=
+    (squareCoercivePerturbation_vCycle_oneStep m hC ha hκ hκε hw
+      wind hcoerc hwindAdj hwind hgal hmesh l y).trans
+      (mul_le_mul_of_nonneg_right (by
+        have hb := squarePerturbation_coarse_condition hκ w hmesh
+        have ha : 0 ≤ 20 * ((C + 1) * w / κ) := by positivity
+        have hl := mul_le_mul_of_nonneg_left
+          (sub_le_self h[m,0] (poissonSquareLevelWidth_pos m l).le) ha
+        dsimp only [ρ]
+        linarith) (energyNorm_nonneg _ _))
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ' (residualError F V), Module.End.mul_apply, pow_succ' ρ, mul_assoc]
+    exact (hs _).trans (mul_le_mul_of_nonneg_left ih hρ₀)
+
+/-- Iterated physical-energy convergence for a square hierarchy of
 skew Galerkin perturbations, with a coarse condition independent of the depth. -/
 theorem squareSkewPerturbation_vCycle_bound (m : ℕ) {C ε w : ℝ} (hC : 0 ≤ C)
     (ha : poissonApproximationProperty (fun j => A[m,j + 1]) (poissonSquareLevelProlong m)
@@ -370,30 +446,11 @@ theorem squareSkewPerturbation_vCycle_bound (m : ℕ) {C ε w : ℝ} (hC : 0 ≤
       F u = b →
       energyNorm (L A[m,l]) (u - ((residualCorrection F V b)^[k]) x) ≤
         ρ ^ k * energyNorm (L A[m,l]) (u - x) ∧ ρ < 1 := by
-  intro l k b u x F V ρ hu
-  have hρ₀ : 0 ≤ ρ := by dsimp only [ρ]; positivity
-  have hρ₁ : ρ < 1 := by
-    have h := (div_lt_one (by positivity : (0 : ℝ) < 3 * C ^ 2 + 1)).2
-      (lt_add_one _)
-    dsimp only [ρ]
-    linarith
-  refine ⟨?_, hρ₁⟩
-  rw [residualCorrection_iterate_error F V hu]
-  have hs (y : X[m,l]) : energyNorm (L A[m,l]) (residualError F V y) ≤
-      ρ * energyNorm (L A[m,l]) y :=
-    (squareSkewPerturbation_vCycle_oneStep m hC ha hε hw wind hskew hwind hgal hmesh l y).trans
-      (mul_le_mul_of_nonneg_right (by
-        have hb := squarePerturbation_coarse_condition hε w hmesh
-        have ha : 0 ≤ 20 * ((C + 1) * w / ε) := by positivity
-        have hl := mul_le_mul_of_nonneg_left
-          (sub_le_self h[m,0] (poissonSquareLevelWidth_pos m l).le) ha
-        dsimp only [ρ]
-        linarith) (energyNorm_nonneg _ _))
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [pow_succ' (residualError F V), Module.End.mul_apply, pow_succ' ρ, mul_assoc]
-    exact (hs _).trans (mul_le_mul_of_nonneg_left ih hρ₀)
+  exact squareCoercivePerturbation_vCycle_bound m hC ha hε le_rfl hw wind
+    (fun j z => (squareSkewPerturbation_quadratic m j ε (wind j) (hskew j) z).ge)
+    (fun j x => by
+      rw [hskew j, map_neg, LinearMap.neg_apply, norm_neg]
+      exact hwind j x) hwind hgal hmesh
 
 /-- **Section 7.3.4** of [elman2014finite], for constant horizontal wind
 and homogeneous Dirichlet data on the dyadic unit square. With the fixed

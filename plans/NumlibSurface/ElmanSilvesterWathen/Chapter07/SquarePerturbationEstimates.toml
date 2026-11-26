@@ -39,3 +39,19 @@ source = 'elman2014finite, §7.3.4, physical convection load and mass estimate'
 [[node]]
 id = "squarePerturbationWindMatrix_eq_variational"
 source = 'elman2014finite, §7.3.4, constant-wind stencil realization'
+
+[[node]]
+id = "squareCoefficientFunction"
+source = 'elman2014finite, §7.3.4, reconstruction in the free nodal basis'
+
+[[node]]
+id = "squareCoefficientFunction_mem"
+source = 'elman2014finite, §7.3.4, exact fine-element membership'
+
+[[node]]
+id = "squareCoefficientFunction_volume"
+source = 'elman2014finite, §7.3.4, assembled mass upper bound'
+
+[[node]]
+id = "squareVariationalWindMatrix_pairing"
+source = 'elman2014finite, §7.3.4, exact weak convection coefficients'
