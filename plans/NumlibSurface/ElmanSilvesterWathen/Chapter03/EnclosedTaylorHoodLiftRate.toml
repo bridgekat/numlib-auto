@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'theorem_3_6_enclosed_nonhomogeneous_lipschitz'
+source = 'elman2014finite, Theorem 3.6, physical enclosed flow with the prescribed essential trace'
