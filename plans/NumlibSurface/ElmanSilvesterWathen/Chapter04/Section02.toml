@@ -193,16 +193,20 @@ id = 'stokesSchur_finiteElementUniformBounds'
 kind = 'theorem'
 source = 'elman2014finite, §4.2, (4.9)–(4.12), (4.28) and discussion following (4.44)'
 desc = '''
-The fitted enclosed rectangular Q2–Q1 Taylor–Hood case and the enclosed
-rectangular four-cell macroelement Q1–P0 jump-stabilized case have separate
-spectral equivalence results. The Q1–P0 result uses the fine-mesh size cap and
-the physical interface-node condition from the Chapter 8 stability argument.
-Concrete uniform Schur and block bounds in physical pressure coordinates remain
-open here for other stable or stabilized pairs and for geometries or boundary
-conditions outside these fitted enclosures. These include triangular
-Taylor–Hood, rectangular Q2–P₋₁, stabilized Q1–Q1, and mixed/outflow variants.
+Uniform Schur bounds in the physical pressure mass form hold for the fitted
+enclosed rectangular and triangular Taylor–Hood pairs, triangular P₂–P₀,
+rectangular Q₂–P₋₁, rectangular projection-stabilized Q₁–Q₁, and the
+enclosed rectangular four-cell macroelement Q₁–P₀ jump method. The last case
+uses the physical interface-node condition and fine-mesh size cap.
+The rectangular Taylor–Hood and projection-stabilized Q₁–Q₁ bounds also hold
+on sufficiently fine, shape-regular meshes of a fixed rectangle with a fitted
+fixed outlet subinterval. Extend the physical Schur and block bounds to
+other stable and stabilized pairs and broader mixed-boundary geometries.
 The multigrid velocity and diagonal pressure approximations have separate
 obligations in Lemmas 4.2 and 4.3 and Remark 4.4.
 '''
 deps = ["theorem_4_7", "stokesFittedTaylorHoodSpectralEquivalence",
-        "stokesFittedQ1P0SpectralEquivalence"]
+        "stokesFittedQ1P0SpectralEquivalence", "stokesTriangleTaylorHoodFullSchur_uniform",
+        "stokesTriangleP2P0FullSchur_uniform", "stokesRectAffineFullSchur_uniform",
+        "stokesFittedQ1Q1FullSchur_uniform", "stokesRectangularOutletSubintervalQ2Q1_uniform_schur",
+        "stokesRectangularOutletSubintervalQ1Q1_uniform_schur"]

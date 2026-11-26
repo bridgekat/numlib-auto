@@ -405,6 +405,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedTaylorHoodUngauged
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TriangularTaylorHoodUngauged
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TriangularP2P0Ungauged
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedQ1ProjectionUngauged
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.PhysicalStokesSchurControls
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.TriangularTaylorHoodSchur
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.TriangularP2P0Schur
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedQ1ProjectionSchur
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedRectangularOutletSchur
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.FittedRectangularOutletProjectionSchur
+import NumlibSurface.ElmanSilvesterWathen.Chapter04.RectangularDiscontinuousUngauged
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesStationary
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesPenalty
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesSpectralGap
@@ -949,6 +956,7 @@ GMRES bound for exact invertible block preconditioning.
 | Chapter 3 discussion | `Chapter03.MixedKernelCoercivity`, `Chapter03.StokesConstitutive`, `Chapter03.PipePoiseuille` | Solvability on the divergence kernel, stress and traction, and circular pipe flow |
 | §4.1 Preconditioned MINRES | `Chapter04.Section01` | Weighted residuals and Uzawa |
 | §4.2 Preconditioning | `Chapter04.Section02`, `Chapter04.StokesStationary`, `Chapter04.StokesPenalty`, `Chapter04.StokesErrorNorm`, `Chapter04.TensorPressureMass`, `Chapter04.TriangularPressureMass`, `Chapter04.ChebyshevPressure`, `Chapter04.PressurePCG`, `Chapter04.TwoIntervalMinimax` | Schur bounds, error norms, pressure mass, and MINRES |
+| §4.2 Finite element Schur bounds | `Chapter04.PhysicalStokesSchurControls`, `Chapter04.TriangularTaylorHoodSchur`, `Chapter04.TriangularP2P0Schur`, `Chapter04.FittedQ1ProjectionSchur`, `Chapter04.FittedRectangularOutletSchur`, `Chapter04.FittedRectangularOutletProjectionSchur`, `Chapter04.RectangularDiscontinuousUngauged` | Physical pressure mass comparison, hydrostatic compatibility, and uniform generalized spectra |
 | §4.2.4 MINRES convergence | `Chapter04.MinresIterationScaling`, `Chapter04.MinresIntervalEnclosures` | Residual tolerances and spectral enclosures |
 | §5.1 Reference problems | `Chapter05.Section01` | Tracking objective and reference data |
 | §5.2 Optimization and discretization | `Chapter05.Section02` | Galerkin KKT system and reduction |

@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter04"
+
+[[node]]
+id = 'stokesFittedQ1Q1FullSchur_uniform'
+source = 'elman2014finite, (4.9)–(4.11), fitted enclosed projection stabilization'

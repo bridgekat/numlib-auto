@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter04"
+
+[[node]]
+id = 'stokesRectangularOutletSubintervalQ2Q1_uniform_schur'
+source = 'elman2014finite, (4.9)–(4.11), fitted rectangular outlet Taylor–Hood'
