@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter04'
+
+[[node]]
+id = 'stokesFittedQ1P0Full_enclosed_kernel_load_inertia'
+source = 'elman2014finite, Remark 4.13, hydrostatic mode, actual load compatibility and inertia for the fitted enclosed jump pair'
