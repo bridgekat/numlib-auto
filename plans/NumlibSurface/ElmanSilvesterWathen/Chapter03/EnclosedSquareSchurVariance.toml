@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "squareGrid_variance_le_neighborDifferences"
+source = 'elman2014finite, Remark 3.31, pressure coefficient variance'

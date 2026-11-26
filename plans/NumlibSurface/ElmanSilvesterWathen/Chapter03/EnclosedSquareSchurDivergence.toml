@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesQ1P0SquareDivergence_transpose_apply"
+source = 'elman2014finite, Remark 3.31, assembled square transpose divergence'
+
+[[node]]
+id = "stokesQ1P0SquareDivergence_transpose_sq_lower"
+source = 'elman2014finite, Remark 3.31, assembled square transpose divergence'

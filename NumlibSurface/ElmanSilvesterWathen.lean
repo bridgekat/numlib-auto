@@ -373,6 +373,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesJumpGridKernel
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianCheckerboard
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianPressureKernel
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianPressureDecay
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedSquareSchurVariance
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedSquareSchurCheckerboard
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedSquareSchurDivergence
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedSquareSchurLower
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianOutletPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianOutletEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianOutletEnvelope
@@ -1126,7 +1130,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
 | Theorem 3.21 | `Chapter03.PlanarStokesStiffness` | Physical triangular and rectangular nodal stiffness |
 | §3.5 Dirichlet and mixed bounds | `Chapter03.StokesDirichletSchurBounds` | Velocity divergence energy and Schur comparison |
-| Remark 3.31 | `Chapter03.StokesCartesianPressureDecay` | Square-grid zero modes and condition-number growth |
+| Remark 3.31 | `Chapter03.EnclosedSquareSchurLower` | Square-grid null modes and two-sided positive eigenvalue bounds |
 | Remark 3.31, mixed outlet | `Chapter03.StokesCartesianOutletMatrices` | Physical three-essential-side velocity assembly and the small positive pressure eigenvalue on fitted square grids |
 | Remark 3.31, backward-facing step | `Chapter03.StokesStepCartesian` | Fitted L-shaped mesh, actual velocity and pressure matrices, and full pressure rank with an open outlet |
 | Remark 3.31, step eigenvalues | `Chapter03.StokesStepTentSpectrum` | Quadratic upper bounds for the lowest positive physical pressure eigenvalues using downstream tent trials |

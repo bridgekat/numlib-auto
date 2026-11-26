@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesQ1P0SquareSchur_quadratic_lower"
+source = 'elman2014finite, Remark 3.31, two-sided bounds for the positive pressure pencil'
+
+[[node]]
+id = "stokesQ1P0SquareSchur_pos_eigenvalue_lower"
+source = 'elman2014finite, Remark 3.31, two-sided bounds for the positive pressure pencil'
+
+[[node]]
+id = "remark_3_31_square_leastPositive_quadratic"
+source = 'elman2014finite, Remark 3.31, two-sided bounds for the positive pressure pencil'
+
+[[node]]
+id = "remark_3_31_square_tentEnvelope_quadratic"
+source = 'elman2014finite, Remark 3.31, two-sided bounds for the positive pressure pencil'
