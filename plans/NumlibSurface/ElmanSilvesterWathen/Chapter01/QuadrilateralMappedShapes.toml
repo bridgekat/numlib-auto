@@ -47,3 +47,7 @@ source = 'elman2014finite, (1.50), physical volume ignores the cell sides'
 [[node]]
 id = 'poissonPlanarDirichletForm_eq_integral_gradient'
 source = 'elman2014finite, (1.50), weak form with differentiable representatives'
+
+[[node]]
+id = 'quadrilateralMappedPolynomial_exists_contDiff'
+source = 'elman2014finite, (1.47)–(1.50), smooth mapped polynomial and its physical gradient'

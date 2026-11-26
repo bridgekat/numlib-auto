@@ -348,7 +348,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.CollidingNodal
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesMappedBases
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesTensorMappedAssembly
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.QuadrilateralStokesBases
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ParallelogramStokesAssembly
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BilinearStokesQuadrature
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BilinearStokesAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1ProjectionPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
@@ -826,6 +829,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.3.4 | `Chapter03.TetrahedralP2StarKernel` | Pressure kernel, fixed-mesh inf–sup and lift, uniform affine fluctuation |
 | §3.3 Rectangular assembly | `Chapter03.StokesTensorMappedAssembly` | Exact tensor Gauss assembly of the pressure mass and signed divergence |
 | §1.4.2 and §3.3 | `Chapter03.ParallelogramStokesAssembly` | Conforming mapped pressure mass and signed divergence assembly on parallelograms |
+| §1.4.2 and §3.3 | `Chapter03.BilinearStokesAssembly` | Exact conforming pressure mass and divergence assembly on strictly convex quadrilaterals |
 | §3.3.3 and (3.84) | `Chapter03.TriangularRedLiftEnergy` | Uniform inf–sup bound with physical triangular pressure jumps |
 | Definitions 1.15 and 1.31, §3.3.3 | `Chapter03.TriangularRedConstruction` | Conforming midpoint refinement and explicit pressure obstructions as the mesh size tends to zero |
 | §3.4 Mixed approximation error | `Chapter03.Section04`, `Chapter03.EnclosedTaylorHoodRate` | Mixed forms, quasi-optimality and the enclosed rectangular Taylor–Hood rate |

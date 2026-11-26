@@ -2,9 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.FiniteElement.AffineNodalSobolev
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ParallelogramError
-import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralNodalAssembly
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.QuadrilateralStokesBases
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesMappedBases
 
 /-!
@@ -28,29 +27,6 @@ local notation "H[" Ω "]" => SobolevEuclidean 2 1 2 Ω
 local notation "q₁" => quadrilateralTensorPolynomial q1Axis
 local notation "q₂" => quadrilateralTensorPolynomial q2Axis
 
-section Nodal
-
-variable {Ω : Opens V} {I S J : Type*} [Finite I] [Finite S] [Fintype J]
-  {P : AffineCellPartition Ω I S} (E : AffineNodalAssembly P J)
-
-private def quadNodalSobolev (z : E.nodes) : H[Ω] :=
-  E.sobolevInterpolate (by decide) 2 (E.nodeData (Pi.basisFun ℝ E.nodes z))
-
-private theorem quadNodalSobolev_ae (z : E.nodes) :
-    fn (quadNodalSobolev E z) =ᵐ[volume.restrict (Ω : Set V)] (E.physicalBasis z).val :=
-  E.fn_sobolevInterpolate (by decide) 2 _
-
-private theorem quadNodalSobolev_off_cell (i : I) (z : E.nodes)
-    (hz : z ∉ range (E.nodeIndex i)) :
-    fn (quadNodalSobolev E z) =ᵐ[volume.restrict (P.cell i : Set V)] 0 := by
-  have hle : volume.restrict (P.cell i : Set V) ≤ volume.restrict (Ω : Set V) :=
-    Measure.restrict_mono (P.cell_le i) le_rfl
-  refine Filter.EventuallyEq.trans (ae_mono hle (quadNodalSobolev_ae E z)) ?_
-  exact (ae_restrict_mem (P.cell i).isOpen.measurableSet).mono fun x hx =>
-    E.physicalBasis_eqOn_zero i z hz (subset_closure hx)
-
-end Nodal
-
 variable {Ω : Opens V} {I : Type*} [Finite I] (M : PoissonConvexQuadrilateralMesh Ω I)
 
 local notation "K[" e "]" => (M.partition.cell e : Set V)
@@ -58,19 +34,16 @@ local notation "μ[" e "]" => volume.restrict K[e]
 local notation "Vtx" => M.vertex
 
 /-- The fitted parallelogram volume partition used to assemble Stokes terms. -/
-def stokesParallelogramPartition : StokesElementPartition Ω I where
-  cell := M.partition.cell
-  cell_le := M.partition.cell_le
-  cover := M.partition.iUnion_cell_ae_eq
-  disjoint := M.partition.cell_disjoint.aedisjoint
+abbrev stokesParallelogramPartition : StokesElementPartition Ω I :=
+  stokesQuadrilateralPartition M
 
 /-- The physical volume pressure associated to a conforming mapped $Q_1$ node. -/
-def stokesParallelogramQ1NodalPressure (z : M.q1Assembly.nodes) : StokesPressure Ω :=
-  weakDeriv (quadNodalSobolev M.q1Assembly z) 0
+abbrev stokesParallelogramQ1NodalPressure (z : M.q1Assembly.nodes) : StokesPressure Ω :=
+  stokesQuadrilateralQ1NodalPressure M z
 
 /-- The physical scalar Sobolev function for each conforming mapped $Q_2$ velocity node. -/
-def stokesParallelogramQ2NodalVelocity (z : M.q2Assembly.nodes) : H[Ω] :=
-  quadNodalSobolev M.q2Assembly z
+abbrev stokesParallelogramQ2NodalVelocity (z : M.q2Assembly.nodes) : H[Ω] :=
+  stokesQuadrilateralQ2NodalVelocity M z
 
 omit [Finite I] in
 private theorem chartJacobian_ne_zero (e : I) :
@@ -105,29 +78,20 @@ private theorem chartGeomCoords_eq_affine (e : I)
       (chartJacobian_ne_zero M e) x).symm
 
 omit [Finite I] in
-private theorem shape_eq_affine {k : ℕ} (G : PoissonRectangleNodalGrid k) (e : I)
-    (hpar : Vtx e 0 + Vtx e 2 = Vtx e 1 + Vtx e 3) (j : Fin 2 → Fin (k + 1)) :
-    EqOn (M.shape G e j)
-      (quadrilateralAffineMappedPolynomial (Vtx e) (quadrilateralTensorPolynomial G.axis j))
-      (quadrilateralCell (Vtx e)) := by
+private theorem mappedPolynomial_eq_affine (e : I)
+    (hpar : Vtx e 0 + Vtx e 2 = Vtx e 1 + Vtx e 3) (p : MvPolynomial (Fin 2) ℝ) :
+    EqOn (quadrilateralMappedPolynomial (M.strictConvex e) p)
+      (quadrilateralAffineMappedPolynomial (Vtx e) p) (quadrilateralCell (Vtx e)) := by
   intro x hx
-  rw [M.shape_apply_of_mem_cell G e j hx, chartGeomCoords_eq_affine M e hpar hx,
-    quadrilateralAffineMappedPolynomial, Function.comp_apply, evalBasis_basisFun,
-    eval_quadrilateralTensorPolynomial]
+  rw [quadrilateralMappedPolynomial, quadrilateralAffineMappedPolynomial, Function.comp_apply,
+    Function.comp_apply, chartGeomCoords_eq_affine M e hpar hx]
 
-private theorem nodalSobolev_on_cell {k : ℕ} (G : PoissonRectangleNodalGrid k)
-    (hrev : ∀ i, G.axis i.rev = -G.axis i) (e : I)
-    (hpar : Vtx e 0 + Vtx e 2 = Vtx e 1 + Vtx e 3) (j : Fin 2 → Fin (k + 1)) :
-    fn (quadNodalSobolev (M.assembly G hrev) ((M.assembly G hrev).nodeIndex e j)) =ᵐ[μ[e]]
-      quadrilateralAffineMappedPolynomial (Vtx e) (quadrilateralTensorPolynomial G.axis j) := by
-  let E := M.assembly G hrev
-  have hle : μ[e] ≤ volume.restrict (Ω : Set V) :=
-    Measure.restrict_mono (M.partition.cell_le e) le_rfl
-  refine Filter.EventuallyEq.trans (ae_mono hle (quadNodalSobolev_ae E (E.nodeIndex e j))) ?_
-  refine (ae_restrict_mem (M.partition.cell e).isOpen.measurableSet).mono fun x hx => ?_
-  have he : x ∈ closure K[e] := subset_closure hx
-  have hc : x ∈ quadrilateralCell (Vtx e) := closure_quadrilateralOpenCell (M.strictConvex e) ▸ he
-  exact (E.physicalBasis_eqOn_shape e j he).trans (shape_eq_affine M G e hpar j hc)
+private theorem ae_mappedPolynomial_eq_affine (e : I)
+    (hpar : Vtx e 0 + Vtx e 2 = Vtx e 1 + Vtx e 3) (p : MvPolynomial (Fin 2) ℝ) :
+    quadrilateralMappedPolynomial (M.strictConvex e) p =ᵐ[μ[e]]
+      quadrilateralAffineMappedPolynomial (Vtx e) p :=
+  (ae_restrict_mem (M.partition.cell e).isOpen.measurableSet).mono fun _ hx =>
+    mappedPolynomial_eq_affine M e hpar p (interior_subset hx)
 
 variable (hpar : ∀ e : I, M.vertex e 0 + M.vertex e 2 = M.vertex e 1 + M.vertex e 3)
 
@@ -143,25 +107,17 @@ include hpar in
 /-- On an incident cell a global conforming pressure hat is the affine
 pullback of the corresponding bilinear reference shape. -/
 theorem stokesParallelogramQ1NodalPressure_onCell (e : I) (i : Fin 2 → Fin 2) :
-    (ψ (PNode e i) : V → ℝ) =ᵐ[μ[e]] Q₁[e,i] := by
-  let G := PoissonRectangleNodalGrid.evenlySpaced (k := 1) (by decide)
-  let E := M.assembly G (PoissonRectangleNodalGrid.evenlySpaced_axis_rev (by decide))
-  change fn (quadNodalSobolev E (E.nodeIndex e i)) =ᵐ[μ[e]] Q₁[e,i]
-  simpa only [G, PoissonRectangleNodalGrid.evenlySpaced_one_axis] using
-    nodalSobolev_on_cell M G (PoissonRectangleNodalGrid.evenlySpaced_axis_rev (by decide))
-      e (hpar e) i
+    (ψ (PNode e i) : V → ℝ) =ᵐ[μ[e]] Q₁[e,i] :=
+  (stokesQuadrilateralQ1NodalPressure_onCell M e i).trans
+    (ae_mappedPolynomial_eq_affine M e (hpar e) (q₁ i))
 
 include hpar in
 /-- On an incident cell a global conforming velocity hat is the affine
 pullback of the corresponding biquadratic reference shape. -/
 theorem stokesParallelogramQ2NodalVelocity_onCell (e : I) (j : Fin 2 → Fin 3) :
-    fn (φ (VNode e j)) =ᵐ[μ[e]] Q₂[e,j] := by
-  let G := PoissonRectangleNodalGrid.evenlySpaced (k := 2) (by decide)
-  let E := M.assembly G (PoissonRectangleNodalGrid.evenlySpaced_axis_rev (by decide))
-  change fn (quadNodalSobolev E (E.nodeIndex e j)) =ᵐ[μ[e]] Q₂[e,j]
-  simpa only [G, PoissonRectangleNodalGrid.evenlySpaced_two_axis] using
-    nodalSobolev_on_cell M G (PoissonRectangleNodalGrid.evenlySpaced_axis_rev (by decide))
-      e (hpar e) j
+    fn (φ (VNode e j)) =ᵐ[μ[e]] Q₂[e,j] :=
+  (stokesQuadrilateralQ2NodalVelocity_onCell M e j).trans
+    (ae_mappedPolynomial_eq_affine M e (hpar e) (q₂ j))
 
 include hpar in
 /-- The physical weak velocity derivative is the affine-mapped polynomial
@@ -183,16 +139,6 @@ theorem stokesParallelogramQ2NodalVelocity_weakDeriv_onCell
       ((parallelogramLinearPart (M.strictConvex e)).symm.contDiff.comp
         (contDiff_id.sub contDiff_const))).contDiffOn
   · exact stokesParallelogramQ2NodalVelocity_onCell M hpar e j
-
-omit hpar in
-private theorem pressure_off_cell (e : I) (i : M.q1Assembly.nodes)
-    (hi : i ∉ range (PNode e)) : (ψ i : V → ℝ) =ᵐ[μ[e]] 0 :=
-  quadNodalSobolev_off_cell M.q1Assembly e i hi
-
-omit hpar in
-private theorem velocity_off_cell (e : I) (j : M.q2Assembly.nodes)
-    (hj : j ∉ range (VNode e)) : fn (φ j) =ᵐ[μ[e]] 0 :=
-  quadNodalSobolev_off_cell M.q2Assembly e j hj
 
 omit hpar in
 private theorem parallelogram_cell_ae_eq (e : I) :
@@ -268,8 +214,10 @@ theorem stokesParallelogramElementComponentDivergence_gauss (e : I) (a : Fin 2)
 
 variable [Fintype I]
 
-noncomputable local instance : Fintype M.q1Assembly.nodes := Fintype.ofFinite _
-noncomputable local instance : Fintype M.q2Assembly.nodes := Fintype.ofFinite _
+noncomputable local instance stokesParallelogramQ1NodesFintype : Fintype M.q1Assembly.nodes :=
+  Fintype.ofFinite _
+noncomputable local instance stokesParallelogramQ2NodesFintype : Fintype M.q2Assembly.nodes :=
+  Fintype.ofFinite _
 
 open scoped Classical in
 include hpar in
@@ -280,7 +228,7 @@ theorem stokesAffineQuadrilateralMappedPressureMassAssembly
     stokesPressureMass ψ = ∑ e, connectivity (PNode e) *
       stokesParallelogramQ1MassGauss (Vtx e) w z * (connectivity (PNode e))ᵀ := by
   rw [assembleStokesPressureMass S ψ PNode
-    M.q1Assembly.nodeIndex_injective (pressure_off_cell M)]
+    M.q1Assembly.nodeIndex_injective (stokesQuadrilateralQ1NodalPressure_offCell M)]
   simp_rw [stokesParallelogramElementPressureMass_gauss M hpar _ hQ]
 
 open scoped Classical in
@@ -294,7 +242,7 @@ theorem stokesAffineQuadrilateralMappedBasisAssembly (a : Fin 2)
       stokesParallelogramQ2Q1DivergenceGauss (Vtx e) a w z * (connectivity (VNode e))ᵀ := by
   rw [assembleStokesComponentDivergence S a ψ φ PNode VNode
     M.q1Assembly.nodeIndex_injective M.q2Assembly.nodeIndex_injective
-    (pressure_off_cell M) (velocity_off_cell M)]
+    (stokesQuadrilateralQ1NodalPressure_offCell M) (stokesQuadrilateralQ2NodalVelocity_offCell M)]
   simp_rw [stokesParallelogramElementComponentDivergence_gauss M hpar _ a hQ]
 
 open scoped Classical in

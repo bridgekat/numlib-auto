@@ -20,6 +20,7 @@ the stiffness transformation in (1.50) of [elman2014finite].
 namespace ElmanSilvesterWathen.Chapter01
 
 open Approximation ContinuousLinearMap EuclideanSpace Filter Matrix MeasureTheory Metric Set
+open MvPolynomial
 open SobolevMultiIndex TopologicalSpace
 open scoped ContDiff ENNReal InnerProductSpace Gradient Topology
 
@@ -225,6 +226,36 @@ private theorem gradient_congr_quadrilateralReferenceCell {f g : V → ℝ}
   have h := ((hg x).hasFDerivAt.hasFDerivWithinAt).congr he (he hx)
   have hf' := ((hf x).hasFDerivAt.hasFDerivWithinAt (s := quadrilateralReferenceCell))
   exact (hf'.fderivWithin (huniq x hx)).symm.trans (h.fderivWithin (huniq x hx))
+
+/-- A mapped polynomial has a globally C¹ representative agreeing on the physical
+cell. The representative's gradient on the cell is the inverse-Jacobian transform
+of the reference gradient. -/
+theorem quadrilateralMappedPolynomial_exists_contDiff {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) (p : MvPolynomial (Fin 2) ℝ) :
+    ∃ u : V → ℝ, ContDiff ℝ 1 u ∧ EqOn u (quadrilateralMappedPolynomial hv p)
+        (quadrilateralCell v) ∧
+      ∀ x ∈ quadrilateralReferenceCell,
+        gradient u (quadrilateralElementMap v x) =
+          (quadrilateralJacobian v x)⁻¹.toEuclideanLin
+            (gradient (evalBasis (basisFun (Fin 2) ℝ).toBasis p) x) := by
+  obtain ⟨G, hG, he⟩ := exists_contDiff_quadrilateralReferenceCoords hv
+  let φ := evalBasis (basisFun (Fin 2) ℝ).toBasis p
+  let F := quadrilateralElementMap v
+  have hφ : ContDiff ℝ 1 φ := (contDiff_evalBasis _ _).of_le (by simp)
+  have hU : ContDiff ℝ 1 (φ ∘ G) := hφ.comp hG
+  have hrep : EqOn (φ ∘ G) (quadrilateralMappedPolynomial hv p) (quadrilateralCell v) :=
+    fun _ hx => congrArg φ (he hx)
+  have hpull : EqOn ((φ ∘ G) ∘ F) φ quadrilateralReferenceCell := by
+    intro x hx
+    change φ (G (F x)) = φ x
+    rw [he ⟨x, hx, rfl⟩, quadrilateralReferenceCoords_leftInvOn hv hx]
+  have hg := gradient_congr_quadrilateralReferenceCell
+    ((hU.differentiable one_ne_zero).comp ((quadrilateralElementMap_contDiff v).differentiable
+      one_ne_zero)) (hφ.differentiable one_ne_zero) hpull
+  refine ⟨φ ∘ G, hU, hrep, fun x hx => ?_⟩
+  rw [quadrilateralElement_gradient_inverse v x
+    (quadrilateralJacobian_det_ne_zero_of_convex_vertices hv x hx)
+    (hU.differentiable one_ne_zero _), hg hx]
 
 /-- The weak Dirichlet form of continuously differentiable representatives. -/
 theorem poissonPlanarDirichletForm_eq_integral_gradient {D : Opens V}
