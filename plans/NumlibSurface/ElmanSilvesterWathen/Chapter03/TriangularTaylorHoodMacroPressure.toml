@@ -27,3 +27,23 @@ source = "elman2014finite, §§3.3.3, 3.4.1"
 [[node]]
 id = "stokesTriangleMacroPressure_project_meanZero"
 source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleMacroExpansion_inner"
+source = "elman2014finite, §3.4.1"
+
+[[node]]
+id = "stokesPressureForm_triangleMacroExpansion"
+source = "elman2014finite, §3.4.1"
+
+[[node]]
+id = "stokesTriangleMacroArea"
+source = "elman2014finite, §3.4.1"
+
+[[node]]
+id = "stokesTriangleMacroExpansion_norm_sq"
+source = "elman2014finite, §3.4.1"
+
+[[node]]
+id = "stokesTriangleMacroExpansion_mem_meanZero_iff"
+source = "elman2014finite, §3.4.1"

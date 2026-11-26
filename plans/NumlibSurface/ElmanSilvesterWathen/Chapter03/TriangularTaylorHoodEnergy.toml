@@ -27,3 +27,15 @@ source = "elman2014finite, §§3.3.3, 3.4.1"
 [[node]]
 id = "StokesTriangleInteriorEdge.normalizedTest_energy_le"
 source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "StokesTriangleInteriorEdge.normalizedMidpointVelocity"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "StokesTriangleInteriorEdge.normalizedMidpointVelocity_energy_le"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "StokesTriangleInteriorEdge.normalizedMidpointVelocity_ae_zero"
+source = "elman2014finite, §§3.3.3, 3.4.1"

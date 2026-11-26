@@ -68,6 +68,55 @@ theorem stokesTriangleMacroExpansion_ae (c : M → ℝ) (i : T.elems) :
     simp
   · simp
 
+/-- Pairing a macroelement-constant pressure against an $L^2$ field sums the
+physical cell integrals weighted by the assigned constants. -/
+theorem stokesTriangleMacroExpansion_inner (c : M → ℝ) (g : P[Ω]) :
+    ⟪stokesTriangleMacroExpansion T owner c, g⟫_ℝ =
+      ∑ i, c (owner i) * (∫ x in T.K i, g x) := by
+  rw [L2.inner_eq_integral_mul,
+    (StokesElementPartition.ofTriangulation T).integral_mul_eq_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  change (∫ x in T.K i, stokesTriangleMacroExpansion T owner c x * g x) = _
+  rw [integral_congr_ae ((stokesTriangleMacroExpansion_ae T owner c i).mono
+    fun x hx => congrArg (· * g x) hx), integral_const_mul]
+
+/-- The physical divergence pairing against a macroelement-constant pressure
+uses only the integrated weak divergence on the open cells. -/
+theorem stokesPressureForm_triangleMacroExpansion (c : M → ℝ) (u : StokesVelocity Ω) :
+    stokesPressureForm Ω (stokesTriangleMacroExpansion T owner c) u =
+      ∑ i, c (owner i) * (∫ x in T.K i, stokesDivergence Ω u x) :=
+  stokesTriangleMacroExpansion_inner T owner c (stokesDivergence Ω u)
+
+/-- The real area of a macroelement is the sum of the areas of its open triangles. -/
+def stokesTriangleMacroArea (m : M) : ℝ := by
+  classical
+  exact ∑ i ∈ Finset.univ.filter (fun i => owner i = m), volume.real (T.K i)
+
+/-- The cell sum of a coefficient times the area groups by macroelement. -/
+theorem stokesTriangle_sum_cellArea [Fintype M] (c : M → ℝ) :
+    (∑ i, c (owner i) * volume.real (T.K i)) =
+      ∑ m, c m * stokesTriangleMacroArea T owner m := by
+  classical
+  rw [← Finset.sum_fiberwise Finset.univ owner]
+  refine Finset.sum_congr rfl fun m _ => ?_
+  rw [stokesTriangleMacroArea, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  rw [(Finset.mem_filter.mp hi).2]
+
+/-- The squared physical pressure norm is the area-weighted sum of squared
+macroelement coefficients. -/
+theorem stokesTriangleMacroExpansion_norm_sq [Fintype M] (c : M → ℝ) :
+    ‖stokesTriangleMacroExpansion T owner c‖ ^ 2 =
+      ∑ m, c m ^ 2 * stokesTriangleMacroArea T owner m := by
+  rw [← real_inner_self_eq_norm_sq, stokesTriangleMacroExpansion_inner]
+  calc
+    _ = ∑ i, c (owner i) ^ 2 * volume.real (T.K i) := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [integral_congr_ae (stokesTriangleMacroExpansion_ae T owner c i),
+        integral_const, smul_eq_mul, measureReal_restrict_apply_univ]
+      ring
+    _ = _ := stokesTriangle_sum_cellArea T owner (fun m => c m ^ 2)
+
 /-- The physical subspace of constants on the specified macroelements. -/
 def stokesTriangleMacroPressure : Submodule ℝ P[Ω] :=
   LinearMap.range (stokesTriangleMacroExpansion T owner)
@@ -91,6 +140,21 @@ theorem stokesTriangleMacroExpansion_one [IsFiniteMeasure (volume.restrict (Ω :
   have hc := (memLp_const (μ := volume.restrict (Ω : Set V)) (p := 2) (1 : ℝ)).coeFn_toLp
   exact (stokesTriangleMacroExpansion_ae T owner (fun _ => 1) i).trans
     (hc.symm.filter_mono (ae_mono (Measure.restrict_mono (T.K_subset i) le_rfl)))
+
+/-- The gauge on the physical macroelement constants is the vanishing
+of the area-weighted sum of their coefficients. -/
+theorem stokesTriangleMacroExpansion_mem_meanZero_iff [Fintype M]
+    [IsFiniteMeasure (volume.restrict (Ω : Set V))] (c : M → ℝ) :
+    stokesTriangleMacroExpansion T owner c ∈ stokesMeanZeroPressure Ω ↔
+      (∑ m, c m * stokesTriangleMacroArea T owner m) = 0 := by
+  rw [mem_stokesMeanZeroPressure_iff_inner, real_inner_comm,
+    ← stokesTriangleMacroExpansion_one T owner, stokesTriangleMacroExpansion_inner,
+    ← stokesTriangle_sum_cellArea]
+  apply Iff.of_eq
+  apply congrArg (fun t : ℝ => t = 0)
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [integral_congr_ae (stokesTriangleMacroExpansion_ae T owner (fun _ => 1) i),
+    integral_const, smul_eq_mul, mul_one, measureReal_restrict_apply_univ]
 
 /-- The macroelement pressure space contains the constant on the whole domain. -/
 theorem stokesConstantPressure_mem_triangleMacroPressure

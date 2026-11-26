@@ -181,6 +181,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodEdgeTest
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodMacroPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodStability
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodCoarseTransfer
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.SimplexVelocityBubbles
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementPressure
@@ -609,7 +610,8 @@ cells per axis the unstabilized interior-node pressure transpose has nullity $3k
 A four-brick Taylor–Hood plate has only the constant pressure mode.
 The conforming triangular Taylor–Hood spaces have a quantitative midpoint estimate
 on fitted macroelements with interior edges joining a common vertex. Enclosed stability
-follows from a uniform coarse divergence test, or from the mean-zero gauge on one group.
+follows from a uniform coarse divergence test, from the mean-zero gauge on one group,
+or from the transverse midpoint construction under an interface area bound on two groups.
 The mixed forms
 also give element assembly and affine triangle quadrature for the divergence and pressure mass.
 Discrete coercivity and inf–sup yield B-stability, solvability, and quasi-optimal approximation.

@@ -127,9 +127,14 @@ def weight : ℝ := stokesTriangleTwiceArea T e.left + stokesTriangleTwiceArea T
 theorem weight_pos : 0 < e.weight :=
   add_pos (stokesTriangleTwiceArea_pos T _) (stokesTriangleTwiceArea_pos T _)
 
+/-- Scale the directed midpoint velocity by the inverse square root of the two-cell area factor. -/
+def normalizedMidpointVelocity (hfront : T.FrontierSubsetEdges) (direction : V) :
+    stokesTriangleP2Velocity T hfront :=
+  (Real.sqrt e.weight)⁻¹ • e.midpointVelocity hfront direction
+
 /-- The length-scaled midpoint test divided by the square root of the two-cell area factor. -/
 def normalizedTest (hfront : T.FrontierSubsetEdges) : stokesTriangleP2Velocity T hfront :=
-  (Real.sqrt e.weight)⁻¹ • e.test hfront
+  e.normalizedMidpointVelocity hfront e.tangent
 
 /-- The signed pressure moment for the normalized test. -/
 theorem normalizedTest_row (hfront : T.FrontierSubsetEdges) (w : T.polySpace 2 1) :
@@ -145,47 +150,52 @@ theorem normalizedTest_row (hfront : T.FrontierSubsetEdges) (w : T.polySpace 2 1
   field_simp [hs]
   rw [hm]
 
-/-- Each normalized test vanishes off the two physical incident cells. -/
-theorem normalizedTest_ae_zero (hfront : T.FrontierSubsetEdges) (i : T.elems)
-    (hi : i ≠ e.left) (hj : i ≠ e.right) (a : Fin 2) :
-    fn ((e.normalizedTest hfront).val a) =ᵐ[volume.restrict (T.K i)] 0 := by
-  have hs : (e.normalizedTest hfront).val a =
-    ((Real.sqrt e.weight)⁻¹ * e.tangent a) • (e.hat hfront).val := by
-    change (Real.sqrt e.weight)⁻¹ • (e.tangent a • (e.hat hfront).val) = _
-    rw [smul_smul]
-  rw [hs]
+private theorem normalizedMidpointVelocity_component (hfront : T.FrontierSubsetEdges)
+    (direction : V) (a : Fin 2) :
+    (e.normalizedMidpointVelocity hfront direction).val a =
+      ((Real.sqrt e.weight)⁻¹ * direction a) • (e.hat hfront).val := by
+  change (Real.sqrt e.weight)⁻¹ • (direction a • (e.hat hfront).val) = _
+  rw [smul_smul]
+
+/-- The normalized directed midpoint velocity vanishes off its two incident cells. -/
+theorem normalizedMidpointVelocity_ae_zero (hfront : T.FrontierSubsetEdges) (direction : V)
+    (i : T.elems) (hi : i ≠ e.left) (hj : i ≠ e.right) (a : Fin 2) :
+    fn ((e.normalizedMidpointVelocity hfront direction).val a)
+      =ᵐ[volume.restrict (T.K i)] 0 := by
+  rw [e.normalizedMidpointVelocity_component]
   refine ((fn_smul _ _).filter_mono
     (ae_mono (Measure.restrict_mono (T.K_subset i) le_rfl))).trans ?_
   exact (e.hat_ae_zero hfront i hi hj).mono fun x hx => by simp [hx]
 
-private theorem normalizedTest_component (hfront : T.FrontierSubsetEdges) (a : Fin 2) :
-    (e.normalizedTest hfront).val a =
-      ((Real.sqrt e.weight)⁻¹ * e.tangent a) • (e.hat hfront).val := by
-  change (Real.sqrt e.weight)⁻¹ • (e.tangent a • (e.hat hfront).val) = _
-  rw [smul_smul]
+/-- Each normalized tangential test vanishes off the two physical incident cells. -/
+theorem normalizedTest_ae_zero (hfront : T.FrontierSubsetEdges) (i : T.elems)
+    (hi : i ≠ e.left) (hj : i ≠ e.right) (a : Fin 2) :
+    fn ((e.normalizedTest hfront).val a) =ᵐ[volume.restrict (T.K i)] 0 :=
+  e.normalizedMidpointVelocity_ae_zero hfront e.tangent i hi hj a
 
-
-private theorem integral_derivative_bound (hfront : T.FrontierSubsetEdges)
+private theorem integral_derivative_bound (hfront : T.FrontierSubsetEdges) (direction : V)
     (i : T.elems) (a b : Fin 3)
     (hh : fn (e.hat hfront).val =ᵐ[volume.restrict (T.K i)]
       stokesTriangleMidpointShape T i a b)
     {ρ : ℝ} (hρ : 0 ≤ ρ)
-    (hshape : ‖e.tangent‖ * ‖(T.linearPart i).symm.toContinuousLinearMap‖ ≤ ρ)
+    (hshape : ‖direction‖ * ‖(T.linearPart i).symm.toContinuousLinearMap‖ ≤ ρ)
     (j k : Fin 2) :
-    ‖weakDeriv (restrictComponent T i j (e.normalizedTest hfront).val)
+    ‖weakDeriv (restrictComponent T i j (e.normalizedMidpointVelocity hfront direction).val)
       (MultiIndexLE.single k)‖ ^ 2 ≤
       (16 * ρ / Real.sqrt e.weight) ^ 2 * volume.real (T.K i) := by
   let X := T.Kopens i
-  let v := restrictComponent T i j (e.normalizedTest hfront).val
-  let h := (Real.sqrt e.weight)⁻¹ * e.tangent j
+  let u := (e.normalizedMidpointVelocity hfront direction).val
+  let v := restrictComponent T i j u
+  let h := (Real.sqrt e.weight)⁻¹ * direction j
   let f := stokesTriangleMidpointShape T i a b
   have hs : ContDiff ℝ 1 f :=
     (contDiff_const (c := (4 : ℝ))).mul
       ((stokesTriangleLocalBarycentric_contDiff T i a).mul
         (stokesTriangleLocalBarycentric_contDiff T i b))
   have hu : fn v =ᵐ[volume.restrict (T.K i)] fun x => h * f x := by
-    refine (fn_restrictL (T.Kopens_le i) ((e.normalizedTest hfront).val j)).trans ?_
-    rw [e.normalizedTest_component]
+    refine (fn_restrictL (T.Kopens_le i) (u j)).trans ?_
+    dsimp only [u]
+    rw [e.normalizedMidpointVelocity_component]
     exact ((fn_smul _ _).filter_mono
       (ae_mono (Measure.restrict_mono (T.K_subset i) le_rfl))).trans
         (hh.mono fun _ hx => congrArg (h * ·) hx)
@@ -205,15 +215,15 @@ private theorem integral_derivative_bound (hfront : T.FrontierSubsetEdges)
     rw [← sq_abs (h * _)]
     apply (sq_le_sq₀ (abs_nonneg _) (by positivity)).2
     rw [abs_mul]
-    have hj : |h| ≤ (Real.sqrt e.weight)⁻¹ * ‖e.tangent‖ := by
+    have hj : |h| ≤ (Real.sqrt e.weight)⁻¹ * ‖direction‖ := by
       rw [abs_mul, abs_of_nonneg (inv_nonneg.mpr hr.le)]
-      exact mul_le_mul_of_nonneg_left (PiLp.norm_apply_le e.tangent j) (inv_nonneg.mpr hr.le)
+      exact mul_le_mul_of_nonneg_left (PiLp.norm_apply_le direction j) (inv_nonneg.mpr hr.le)
     calc
-      _ ≤ ((Real.sqrt e.weight)⁻¹ * ‖e.tangent‖) *
+      _ ≤ ((Real.sqrt e.weight)⁻¹ * ‖direction‖) *
           (16 * ‖(T.linearPart i).symm.toContinuousLinearMap‖) :=
         mul_le_mul hj hφ (abs_nonneg _) (by positivity)
       _ = (16 / Real.sqrt e.weight) *
-          (‖e.tangent‖ * ‖(T.linearPart i).symm.toContinuousLinearMap‖) := by ring
+          (‖direction‖ * ‖(T.linearPart i).symm.toContinuousLinearMap‖) := by ring
       _ ≤ _ := (mul_le_mul_of_nonneg_left hshape
         (by positivity : 0 ≤ 16 / Real.sqrt e.weight)).trans_eq (by ring)
   change ‖g‖ ^ 2 ≤ _
@@ -231,48 +241,59 @@ private theorem integral_derivative_bound (hfront : T.FrontierSubsetEdges)
       integral_mono_ae hIntegrable (integrable_const _) hder
     _ = _ := by rw [integral_const, smul_eq_mul, measureReal_restrict_apply_univ, mul_comm]
 
-private theorem localEnergy_le (hfront : T.FrontierSubsetEdges)
+private theorem localEnergy_le (hfront : T.FrontierSubsetEdges) (direction : V)
     (i : T.elems) (a b : Fin 3)
     (hh : fn (e.hat hfront).val =ᵐ[volume.restrict (T.K i)]
       stokesTriangleMidpointShape T i a b)
     {ρ : ℝ} (hρ : 0 ≤ ρ)
-    (hshape : ‖e.tangent‖ * ‖(T.linearPart i).symm.toContinuousLinearMap‖ ≤ ρ) :
-    (∑ j, gradNorm (restrictComponent T i j (e.normalizedTest hfront).val) ^ 2) ≤
+    (hshape : ‖direction‖ * ‖(T.linearPart i).symm.toContinuousLinearMap‖ ≤ ρ) :
+    (∑ j, gradNorm (restrictComponent T i j
+      (e.normalizedMidpointVelocity hfront direction).val) ^ 2) ≤
       512 * ρ ^ 2 * (stokesTriangleTwiceArea T i / e.weight) := by
   simp_rw [← Elliptic.dirichletForm_self_eq_gradNorm_sq, Elliptic.dirichletForm_self_eq]
   refine (Finset.sum_le_sum fun j _ => Finset.sum_le_sum fun k _ =>
-    e.integral_derivative_bound hfront i a b hh hρ hshape j k).trans_eq ?_
+    e.integral_derivative_bound hfront direction i a b hh hρ hshape j k).trans_eq ?_
   simp only [Fin.sum_univ_two, stokesTriangleTwiceArea_eq_measure, div_pow,
     Real.sq_sqrt e.weight_pos.le]
   ring
 
-/-- A geometric length-times-inverse-chart bound on both incident cells
-gives a uniform viscous energy bound for the normalized midpoint test. -/
-theorem normalizedTest_energy_le (hfront : T.FrontierSubsetEdges)
+/-- A bound on the direction length times the inverse chart norm on each incident
+cell bounds the viscous energy of the normalized directed midpoint velocity. -/
+theorem normalizedMidpointVelocity_energy_le (hfront : T.FrontierSubsetEdges) (direction : V)
     {ρ : ℝ} (hρ : 0 ≤ ρ)
-    (hleft : ‖e.tangent‖ * ‖(T.linearPart e.left).symm.toContinuousLinearMap‖ ≤ ρ)
-    (hright : ‖e.tangent‖ * ‖(T.linearPart e.right).symm.toContinuousLinearMap‖ ≤ ρ) :
-    stokesVelocityForm Ω (e.normalizedTest hfront).val (e.normalizedTest hfront).val ≤
-      512 * ρ ^ 2 := by
+    (hleft : ‖direction‖ * ‖(T.linearPart e.left).symm.toContinuousLinearMap‖ ≤ ρ)
+    (hright : ‖direction‖ * ‖(T.linearPart e.right).symm.toContinuousLinearMap‖ ≤ ρ) :
+    stokesVelocityForm Ω (e.normalizedMidpointVelocity hfront direction).val
+      (e.normalizedMidpointVelocity hfront direction).val ≤ 512 * ρ ^ 2 := by
   classical
   rw [energy_eq_sum_gradNorm T]
   rw [← Finset.sum_subset (Finset.subset_univ ({e.left, e.right} : Finset T.elems))]
   · rw [Finset.sum_insert (by simpa only [Finset.mem_singleton] using e.ne_cells),
       Finset.sum_singleton]
     refine (add_le_add
-      (e.localEnergy_le hfront _ _ _ (e.hat_ae_left hfront) hρ hleft)
-      (e.localEnergy_le hfront _ _ _ (e.hat_ae_right hfront) hρ hright)).trans_eq ?_
+      (e.localEnergy_le hfront direction _ _ _ (e.hat_ae_left hfront) hρ hleft)
+      (e.localEnergy_le hfront direction _ _ _ (e.hat_ae_right hfront) hρ hright)).trans_eq ?_
     rw [← mul_add, ← add_div]
     change 512 * ρ ^ 2 * (e.weight / e.weight) = _
     rw [div_self e.weight_pos.ne', mul_one]
   · intro i _ hi
     refine Finset.sum_eq_zero fun a _ => ?_
-    have hz : restrictComponent T i a (e.normalizedTest hfront).val = 0 := by
+    have hz : restrictComponent T i a (e.normalizedMidpointVelocity hfront direction).val = 0 := by
       apply ext_of_fn_ae_eq
       refine (fn_restrictL (T.Kopens_le i) _).trans ?_
-      exact (e.normalizedTest_ae_zero hfront i (fun h => hi (by simp [h]))
+      exact (e.normalizedMidpointVelocity_ae_zero hfront direction i (fun h => hi (by simp [h]))
         (fun h => hi (by simp [h])) a).trans fn_zero.symm
     rw [hz, ← Elliptic.dirichletForm_self_eq_gradNorm_sq, map_zero]
+
+/-- A bound on the edge length times the inverse chart norm on each incident
+cell bounds the viscous energy of the normalized tangential test. -/
+theorem normalizedTest_energy_le (hfront : T.FrontierSubsetEdges)
+    {ρ : ℝ} (hρ : 0 ≤ ρ)
+    (hleft : ‖e.tangent‖ * ‖(T.linearPart e.left).symm.toContinuousLinearMap‖ ≤ ρ)
+    (hright : ‖e.tangent‖ * ‖(T.linearPart e.right).symm.toContinuousLinearMap‖ ≤ ρ) :
+    stokesVelocityForm Ω (e.normalizedTest hfront).val (e.normalizedTest hfront).val ≤
+      512 * ρ ^ 2 :=
+  e.normalizedMidpointVelocity_energy_le hfront e.tangent hρ hleft hright
 
 end StokesTriangleInteriorEdge
 

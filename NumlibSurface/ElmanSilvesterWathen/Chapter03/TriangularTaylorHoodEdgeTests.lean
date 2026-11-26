@@ -56,14 +56,19 @@ def node (hfront : T.FrontierSubsetEdges) : (stokesTriangleP2Assembly T hfront).
 def hat (hfront : T.FrontierSubsetEdges) : SobolevEuclideanZero 2 1 2 Ω :=
   ((stokesTriangleP2Assembly T hfront).basis (by decide) (e.node hfront)).val
 
-/-- The conforming vector midpoint hat multiplied by the oriented edge vector. -/
-def test (hfront : T.FrontierSubsetEdges) : stokesTriangleP2Velocity T hfront :=
-  ⟨WithLp.toLp 2 fun a => e.tangent a • (e.hat hfront).val, by
-    change (fun a : Fin 2 => e.tangent a • (e.hat hfront).val) ∈ Submodule.pi univ _
+/-- The conforming quadratic midpoint hat multiplied by a constant vector. -/
+def midpointVelocity (hfront : T.FrontierSubsetEdges) (direction : V) :
+    stokesTriangleP2Velocity T hfront :=
+  ⟨WithLp.toLp 2 fun a => direction a • (e.hat hfront).val, by
+    change (fun a : Fin 2 => direction a • (e.hat hfront).val) ∈ Submodule.pi univ _
     apply Submodule.mem_pi.mpr
     intro a _
-    refine ⟨e.tangent a • e.hat hfront, Submodule.smul_mem _ _
+    refine ⟨direction a • e.hat hfront, Submodule.smul_mem _ _
       ((stokesTriangleP2Assembly T hfront).basis (by decide) (e.node hfront)).property, rfl⟩⟩
+
+/-- The conforming vector midpoint hat multiplied by the oriented edge vector. -/
+def test (hfront : T.FrontierSubsetEdges) : stokesTriangleP2Velocity T hfront :=
+  e.midpointVelocity hfront e.tangent
 
 private theorem hat_eqOn_shape (hfront : T.FrontierSubsetEdges)
     (i : T.elems) (j : Fin (Fintype.card (SimplexLagrange.P2Index 2)))
@@ -190,6 +195,50 @@ private theorem divergence_ae_on_cell (i : T.elems) (w : StokesVelocity Ω)
   ext a
   fin_cases a <;> simp [Fin.sum_univ_two, PiLp.smul_apply]
 
+namespace StokesTriangleInteriorEdge
+
+variable {T} (e : StokesTriangleInteriorEdge T)
+
+/-- The component of a directed midpoint velocity is the scalar hat times that component
+of the direction. -/
+theorem midpointVelocity_component (hfront : T.FrontierSubsetEdges) (direction : V) (a : Fin 2) :
+    (e.midpointVelocity hfront direction).val a = direction a • (e.hat hfront).val :=
+  rfl
+
+/-- On the left triangle, the weak divergence is the directional derivative of the
+physical midpoint shape. -/
+theorem midpointVelocity_divergence_ae_left (hfront : T.FrontierSubsetEdges) (direction : V) :
+    (stokesDivergence Ω (e.midpointVelocity hfront direction).val : V → ℝ)
+      =ᵐ[volume.restrict (T.K e.left)] fun x =>
+        fderiv ℝ (stokesTriangleMidpointShape T e.left e.leftStart e.leftEnd) x direction := by
+  apply divergence_ae_on_cell T
+  · exact (contDiff_const (c := (4 : ℝ))).mul
+      ((stokesTriangleLocalBarycentric_contDiff T e.left e.leftStart).mul
+        (stokesTriangleLocalBarycentric_contDiff T e.left e.leftEnd))
+  · intro a
+    rw [e.midpointVelocity_component]
+    exact ((fn_smul (direction a) (e.hat hfront).val).filter_mono
+      (ae_mono (Measure.restrict_mono (T.K_subset e.left) le_rfl))).trans
+      ((e.hat_ae_left hfront).mono fun _ hx => congrArg (direction a * ·) hx)
+
+/-- The weak divergence vanishes on every triangle off the two-cell support. -/
+theorem midpointVelocity_divergence_ae_zero (hfront : T.FrontierSubsetEdges) (direction : V)
+    (i : T.elems) (hi : i ≠ e.left) (hj : i ≠ e.right) :
+    (stokesDivergence Ω (e.midpointVelocity hfront direction).val : V → ℝ)
+      =ᵐ[volume.restrict (T.K i)] 0 := by
+  have hv (a : Fin 2) : fn ((e.midpointVelocity hfront direction).val a)
+      =ᵐ[volume.restrict (T.K i)] fun _ => direction a * (0 : ℝ) := by
+    rw [e.midpointVelocity_component]
+    exact ((fn_smul (direction a) (e.hat hfront).val).filter_mono
+      (ae_mono (Measure.restrict_mono (T.K_subset i) le_rfl))).trans
+      ((e.hat_ae_zero hfront i hi hj).mono fun _ hx => congrArg (direction a * ·) hx)
+  change _ =ᵐ[volume.restrict (T.K i)] (fun _ => (0 : ℝ))
+  simpa only [fderiv_const_apply, zero_apply] using
+    divergence_ae_on_cell T i (e.midpointVelocity hfront direction).val
+      (fun _ => (0 : ℝ)) direction contDiff_const hv
+
+end StokesTriangleInteriorEdge
+
 /-- Summing the physical cell pairings gives the exact global tangential
 Taylor–Hood moment. The direction runs from the start to the end vertex and
 the sign is for the positive pressure-divergence pairing. -/
@@ -232,14 +281,7 @@ theorem StokesTriangleInteriorEdge.test_row {T} (e : StokesTriangleInteriorEdge 
       (stokesTriangleMidpoint_tangential_cell T i hab (c i))
   have hzero (i : T.elems) (hi : i ≠ e.left) (hj : i ≠ e.right) :
       (∫ x in T.K i, p x * q x) = 0 := by
-    have hv (a : Fin 2) : fn (v a) =ᵐ[volume.restrict (T.K i)]
-        fun x => e.tangent a * (0 : ℝ) :=
-      ((fn_smul (e.tangent a) (e.hat hfront).val).filter_mono
-        (ae_mono (Measure.restrict_mono (T.K_subset i) le_rfl))).trans
-          ((e.hat_ae_zero hfront i hi hj).mono fun _ hx =>
-            congrArg ((e.tangent a) * ·) hx)
-    have hq := divergence_ae_on_cell T i v _ _ contDiff_const hv
-    simp only [fderiv_const_apply, zero_apply] at hq
+    have hq := e.midpointVelocity_divergence_ae_zero hfront e.tangent i hi hj
     exact (integral_congr_ae (hq.mono fun x hx => congrArg (p x * ·) hx)).trans
       (by simp)
   change ⟪p, q⟫_ℝ = _

@@ -39,3 +39,15 @@ source = "elman2014finite, §§3.3.3, 3.4.1"
 [[node]]
 id = "StokesTriangleInteriorEdge.test_row"
 source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "StokesTriangleInteriorEdge.midpointVelocity"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "StokesTriangleInteriorEdge.midpointVelocity_divergence_ae_zero"
+source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "StokesTriangleInteriorEdge.midpointVelocity_divergence_ae_left"
+source = "elman2014finite, §§3.3.3, 3.4.1"

@@ -59,3 +59,7 @@ source = "elman2014finite, §§3.3.3, 3.4.1"
 [[node]]
 id = "stokesTriangle_edge_length_mul_inverse_le"
 source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleMidpoint_integral_fderiv_transverse"
+source = "elman2014finite, §§3.3.3, 3.4.1"

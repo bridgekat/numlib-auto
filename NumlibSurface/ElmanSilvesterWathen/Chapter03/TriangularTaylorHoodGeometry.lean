@@ -213,6 +213,41 @@ theorem stokesTriangleLocalBarycentric_sum (i : T.elems) (x : V) :
   simp only [← eval_reference_bary]
   exact sum_bary _
 
+private theorem integral_localBarycentric (i : T.elems) (a : Fin 3) :
+    (∫ x in T.K i, stokesTriangleLocalBarycentric T i a x) =
+      stokesTriangleTwiceArea T i / 6 := by
+  have hprod (j : Fin 3) :
+      IntegrableOn (fun x => stokesTriangleLocalBarycentric T i a x *
+        stokesTriangleLocalBarycentric T i j x) (T.K i) :=
+    (((localBary_continuous T i a).mul (localBary_continuous T i j)).continuousOn
+      |>.integrableOn_compact (T.isBounded_K i).isCompact_closure).mono_set subset_closure
+  calc
+    _ = ∫ x in T.K i, ∑ j, stokesTriangleLocalBarycentric T i a x *
+        stokesTriangleLocalBarycentric T i j x := by
+      simp only [← Finset.mul_sum, stokesTriangleLocalBarycentric_sum, mul_one]
+    _ = ∑ j, triangleP1Mass (i.val 0) (i.val 1) (i.val 2) (T.li i) a j := by
+      rw [integral_finsetSum _ (fun j _ => hprod j)]
+      simp only [stokesTriangleLocalBarycentric_eq]
+      rfl
+    _ = _ := by
+      simp only [triangleP1Mass_apply, stokesTriangleTwiceArea, Fin.sum_univ_three]
+      fin_cases a <;> norm_num <;> ring
+
+/-- Along the vector from the opposite vertex to the start vertex, the derivative
+of the midpoint shape integrates to two thirds of the physical determinant factor. -/
+theorem stokesTriangleMidpoint_integral_fderiv_transverse (i : T.elems)
+    {a b c : Fin 3} (hab : a ≠ b) (hca : c ≠ a) (hcb : c ≠ b) :
+    (∫ x in T.K i, fderiv ℝ (stokesTriangleMidpointShape T i a b) x (i.val a - i.val c)) =
+      2 * stokesTriangleTwiceArea T i / 3 := by
+  have hd (x : V) :
+      fderiv ℝ (stokesTriangleMidpointShape T i a b) x (i.val a - i.val c) =
+        4 * stokesTriangleLocalBarycentric T i b x := by
+    rw [(localMidpoint_hasFDerivAt T i a b x).fderiv]
+    simp [smul_eq_mul, localBary_tangent T i, hab.symm, hca.symm, hcb.symm]
+  simp_rw [hd]
+  rw [integral_const_mul, integral_localBarycentric]
+  ring
+
 private theorem localBary_nonneg (i : T.elems) {x : V} (hx : x ∈ T.K i) (j : Fin 3) :
     0 ≤ stokesTriangleLocalBarycentric T i j x := by
   change x ∈ (T.Kopens i : Set V) at hx
