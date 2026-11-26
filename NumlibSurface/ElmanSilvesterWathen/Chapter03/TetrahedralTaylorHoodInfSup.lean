@@ -68,16 +68,20 @@ private theorem scaled_residual_le {m w d u D a b : ℝ}
 
 set_option maxHeartbeats 2000000 in
 -- The assembled estimate combines the homogeneous averaging and pressure lift.
-/-- The physical tetrahedral Taylor–Hood pair has one positive inf–sup
-constant on each fixed bounded connected Lipschitz domain for all finite
-shape-regular fitted meshes with connected free edges in every cell. -/
-theorem stokesTetrahedronTaylorHood_uniformInfSup
+/-- On a fixed bounded connected Lipschitz domain, a uniform weighted
+affine-pressure gradient estimate implies a uniform inf–sup constant.
+The quantitative premise uses the exact physical quadratic velocity dual. -/
+theorem stokesTetrahedronTaylorHood_uniformInfSup_of_weightedPressureGradient
     (hΩ : IsLipschitzDomain (d := 2) (Ω : Set V))
     (hb : Bornology.IsBounded (Ω : Set V)) (hc : IsConnected (Ω : Set V))
-    {σ : ℝ} (hσ : 0 < σ) :
+    {σ : ℝ} (hσ : 0 < σ) {Cw : ℝ} (hCw : 0 ≤ Cw) :
     ∃ β > 0, ∀ {I' : Type*} [Fintype I'] (N : PoissonTetrahedralMesh Ω I'),
       (∀ i, stokesTetrahedronChartScale N i * ‖(N.linear i).symm.toContinuousLinearMap‖ ≤ σ) →
-      StokesTetrahedronFreeEdgeConnected N →
+      (∀ (p : V → ℝ) (w : H Ω),
+        fn w =ᵐ[volume.restrict (Ω : Set V)] N.p1Interpolate p →
+        Real.sqrt (stokesTetrahedronWeightedPressureGradientSq N p) ≤
+          Cw * ‖(stokesPressureForm Ω (weakDeriv w 0)).comp
+            (stokesTetrahedronP2Velocity N).subtypeL‖) →
       ∀ q : StokesPressure Ω, IsTetrahedronTaylorHoodPressure N q →
         β * ‖q‖ ≤ ‖(stokesPressureForm Ω q).comp (stokesTetrahedronP2Velocity N).subtypeL‖ := by
   let _ : IsFiniteMeasure (volume.restrict (Ω : Set V)) :=
@@ -87,7 +91,6 @@ theorem stokesTetrahedronTaylorHood_uniformInfSup
   obtain ⟨r, hr, hball⟩ := hb.subset_ball_lt 0 (0 : V)
   obtain ⟨α, hα, hco⟩ := exists_stokesZeroBoundaryVelocity_coercivity hr.le hball
   obtain ⟨Cm, Cg, hCm, hCg, hloc⟩ := exists_stokesTetrahedronP1Averaging_local_bounds hσ
-  obtain ⟨Cw, hCw, hweight⟩ := exists_stokesTetrahedronTaylorHood_weightedPressureGradient_le hb hσ
   let B : ℝ := 4 * (48 * (σ + 1)) ^ (3 : ℕ)
   let A := ‖stokesVelocityForm Ω‖
   let D := B * A
@@ -100,7 +103,7 @@ theorem stokesTetrahedronTaylorHood_uniformInfSup
   have hR₀ : 0 ≤ R₀ := by dsimp [R₀]; positivity
   have hC : 0 < C := by dsimp [C]; positivity
   refine ⟨C⁻¹, inv_pos.mpr hC, ?_⟩
-  intro I' _ N hshape hedge q hq
+  intro I' _ N hshape hweight q hq
   obtain ⟨hq₀, p, hp⟩ := hq
   obtain ⟨w, hw⟩ := exists_stokesTetrahedronP1Pressure N p
   have hwq : weakDeriv w 0 = q := by
@@ -140,12 +143,12 @@ theorem stokesTetrahedronTaylorHood_uniformInfSup
     have ht := stokesTetrahedronP1PressureForm_weighted_le N p w hw (u - j) η hη hCm.le
       (fun i => (hloc N hΩ hshape u i).1)
     rw [hwq] at ht
-    have hW := hweight N hshape hedge p w hw
+    have hW := hweight p w hw
     rw [hwq] at hW
     have hs : Real.sqrt (∑ i, η i) ≤ Real.sqrt D * ‖u‖ :=
       (Real.sqrt_le_sqrt hsum).trans_eq (by
         rw [Real.sqrt_mul hD, Real.sqrt_sq (norm_nonneg _)])
-    exact ht.trans (scaled_residual_le hCw.le (norm_nonneg d) (Real.sqrt_nonneg _) hW hs)
+    exact ht.trans (scaled_residual_le hCw (norm_nonneg d) (Real.sqrt_nonneg _) hW hs)
   have hjpair : stokesPressureForm Ω q j.val ≤ (J₀ * ‖d‖) * ‖u‖ := by
     change d v ≤ _
     have ht : ‖v‖ ≤ J₀ * ‖u‖ := hnorm
@@ -159,6 +162,23 @@ theorem stokesTetrahedronTaylorHood_uniformInfSup
   have hpair : ‖q‖ ^ 2 ≤ (J₀ * ‖d‖) * ‖u‖ + (R₀ * ‖d‖) * ‖u‖ :=
     (hbq.symm.trans hsplit).le.trans (add_le_add hjpair ((le_abs_self _).trans hres))
   exact pressure_bound_of_scaled_test rfl hJ₀ hR₀ (norm_nonneg _) (norm_nonneg _) hC hu hpair
+
+/-- The physical tetrahedral Taylor–Hood pair has one positive inf–sup
+constant on each fixed bounded connected Lipschitz domain for all finite
+shape-regular fitted meshes with connected free edges in every cell. -/
+theorem stokesTetrahedronTaylorHood_uniformInfSup
+    (hΩ : IsLipschitzDomain (d := 2) (Ω : Set V))
+    (hb : Bornology.IsBounded (Ω : Set V)) (hc : IsConnected (Ω : Set V))
+    {σ : ℝ} (hσ : 0 < σ) :
+    ∃ β > 0, ∀ {I' : Type*} [Fintype I'] (N : PoissonTetrahedralMesh Ω I'),
+      (∀ i, stokesTetrahedronChartScale N i * ‖(N.linear i).symm.toContinuousLinearMap‖ ≤ σ) →
+      StokesTetrahedronFreeEdgeConnected N →
+      ∀ q : StokesPressure Ω, IsTetrahedronTaylorHoodPressure N q →
+        β * ‖q‖ ≤ ‖(stokesPressureForm Ω q).comp (stokesTetrahedronP2Velocity N).subtypeL‖ := by
+  obtain ⟨C, hC, hweight⟩ := exists_stokesTetrahedronTaylorHood_weightedPressureGradient_le hb hσ
+  obtain ⟨β, hβ, hinf⟩ :=
+    stokesTetrahedronTaylorHood_uniformInfSup_of_weightedPressureGradient hΩ hb hc hσ hC.le
+  exact ⟨β, hβ, fun N hs ht => hinf N hs (hweight N hs ht)⟩
 
 end
 end ElmanSilvesterWathen.Chapter03

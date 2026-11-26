@@ -47,12 +47,13 @@ Every pair of vertices of every tetrahedron is joined by free local edges. -/
 def StokesTetrahedronFreeEdgeConnected : Prop :=
   ∀ i, (stokesTetrahedronFreeEdgeGraph M i).Preconnected
 
-/-- One interior vertex on each cell suffices for the free-edge condition. -/
-theorem stokesTetrahedronFreeEdgeConnected_of_interior_vertex
-    (h : ∀ i, ∃ a : Fin 4, v(i, a) ∈ (Ω : Set V)) :
-    StokesTetrahedronFreeEdgeConnected M := by
-  intro i b c
-  obtain ⟨a, ha⟩ := h i
+/-- An interior vertex connects the four vertices of its tetrahedron by
+the actual free midpoint edges. -/
+theorem stokesTetrahedronFreeEdgeGraph_preconnected_of_interior_vertex
+    (i : I) (h : ∃ a : Fin 4, v(i, a) ∈ (Ω : Set V)) :
+    (stokesTetrahedronFreeEdgeGraph M i).Preconnected := by
+  intro b c
+  obtain ⟨a, ha⟩ := h
   have hreach (r : Fin 4) : (stokesTetrahedronFreeEdgeGraph M i).Reachable a r := by
     by_cases hr : a = r
     · subst r
@@ -60,6 +61,12 @@ theorem stokesTetrahedronFreeEdgeConnected_of_interior_vertex
     · exact SimpleGraph.Adj.reachable ⟨hr, (mem_stokesTetrahedronFreeEdges M).2
         (stokesTetrahedron_midpoint_free_of_interior_vertex M i a r hr ha)⟩
   exact (hreach b).symm.trans (hreach c)
+
+/-- One interior vertex on each cell suffices for the free-edge condition. -/
+theorem stokesTetrahedronFreeEdgeConnected_of_interior_vertex
+    (h : ∀ i, ∃ a : Fin 4, v(i, a) ∈ (Ω : Set V)) :
+    StokesTetrahedronFreeEdgeConnected M :=
+  fun i => stokesTetrahedronFreeEdgeGraph_preconnected_of_interior_vertex M i (h i)
 
 /-- The sum of squared pressure differences over the free physical edges
 of a cell. Each summand uses the actual symmetric midpoint coefficient. -/
@@ -88,7 +95,9 @@ theorem stokesTetrahedron_abs_edgeDifference_le (p : V → ℝ) (i : I) {e : Edg
     ← stokesTetrahedronP1Derivative_edgeCoefficient M p i e hab he]
   exact Finset.single_le_sum (fun e _ => edge_energy_nonneg M p i e) hm
 
-private theorem dist_le_walk_length_mul {X : Type*} {G : SimpleGraph X}
+/-- If each edge pressure jump is bounded, the pressure difference along
+a walk is bounded by that edge bound times the walk length. -/
+theorem stokesPressureDist_le_walk_length_mul {X : Type*} {G : SimpleGraph X}
     (f : X → ℝ) {B : ℝ} (h : ∀ ⦃a b'⦄, G.Adj a b' → dist (f a) (f b') ≤ B)
     {a b' : X} (w : G.Walk a b') : dist (f a) (f b') ≤ (w.length : ℝ) * B := by
   induction w with
@@ -111,7 +120,7 @@ private theorem vertex_difference_le (p : V → ℝ) (i : I)
     rw [dist_comm, Real.dist_eq]
     exact stokesTetrahedron_abs_edgeDifference_le M p i hm hne rfl
   rw [← Real.dist_eq]
-  exact (dist_le_walk_length_mul (fun q => p (v(i, q))) (fun {_ _} e => hs e) w).trans
+  exact (stokesPressureDist_le_walk_length_mul (fun q => p (v(i, q))) (fun {_ _} e => hs e) w).trans
     (mul_le_mul_of_nonneg_right (by exact_mod_cast hl) (Real.sqrt_nonneg _))
 
 private theorem sum_bary_derivative (i : I) : ∑ r : Fin 4, Db(i, r) = 0 := by
@@ -123,24 +132,33 @@ private theorem sum_bary_derivative (i : I) : ∑ r : Fin 4, Db(i, r) = 0 := by
   rw [← h.fderiv]
   simp
 
+/-- The cell derivative is controlled by the four nodal differences
+from vertex zero and the norm of the inverse physical chart. -/
+theorem stokesTetrahedronP1Derivative_norm_le_vertexDifferences
+    (p : V → ℝ) (i : I) {B : ℝ} (hB : ∀ r : Fin 4, |p (v(i, r)) - p (v(i, 0))| ≤ B) :
+    ‖Dp(p, i)‖ ≤ 12 * inv(i) * B := by
+  have hcent : Dp(p, i) = ∑ r : Fin 4, (p (v(i, r)) - p (v(i, 0))) • Db(i, r) := by
+    simp only [sub_smul, Finset.sum_sub_distrib, ← Finset.smul_sum, sum_bary_derivative M i,
+      smul_zero, sub_zero, stokesTetrahedronP1Derivative]
+  have hB₀ : 0 ≤ B := (abs_nonneg _).trans (hB 0)
+  rw [hcent]
+  calc
+    _ ≤ ∑ r : Fin 4, ‖(p (v(i, r)) - p (v(i, 0))) • Db(i, r)‖ := norm_sum_le _ _
+    _ ≤ ∑ _r : Fin 4, B * (3 * inv(i)) := by
+      apply Finset.sum_le_sum
+      intro r _
+      rw [norm_smul, Real.norm_eq_abs]
+      exact mul_le_mul (hB r) (stokesTetrahedronBarycentricDerivative_norm_le M i r)
+        (norm_nonneg _) hB₀
+    _ = _ := by simp [nsmul_eq_mul]; ring
+
 /-- On a cell with connected free edges the inverse chart norm and the
 free-edge pressure differences bound its physical affine gradient. -/
 theorem stokesTetrahedronP1Derivative_norm_le_chordEnergy (p : V → ℝ) (i : I)
     (hc : (stokesTetrahedronFreeEdgeGraph M i).Preconnected) :
-    ‖Dp(p, i)‖ ≤ 36 * inv(i) * Real.sqrt E(p, i) := by
-  have hcent : Dp(p, i) = ∑ r : Fin 4, (p (v(i, r)) - p (v(i, 0))) • Db(i, r) := by
-    simp only [sub_smul, Finset.sum_sub_distrib, ← Finset.smul_sum, sum_bary_derivative M i,
-      smul_zero, sub_zero, stokesTetrahedronP1Derivative]
-  rw [hcent]
-  calc
-    _ ≤ ∑ r : Fin 4, ‖(p (v(i, r)) - p (v(i, 0))) • Db(i, r)‖ := norm_sum_le _ _
-    _ ≤ ∑ _r : Fin 4, (3 * Real.sqrt E(p, i)) * (3 * inv(i)) := by
-      apply Finset.sum_le_sum
-      intro r _
-      rw [norm_smul, Real.norm_eq_abs]
-      exact mul_le_mul (vertex_difference_le M p i hc 0 r)
-        (stokesTetrahedronBarycentricDerivative_norm_le M i r) (norm_nonneg _) (by positivity)
-    _ = _ := by simp [nsmul_eq_mul]; ring
+    ‖Dp(p, i)‖ ≤ 36 * inv(i) * Real.sqrt E(p, i) :=
+  (stokesTetrahedronP1Derivative_norm_le_vertexDifferences M p i
+    (vertex_difference_le M p i hc 0)).trans_eq (by ring)
 
 /-- The physical chart-weighted cell pressure gradient is bounded by the
 free-edge energy with a constant depending only on shape. -/

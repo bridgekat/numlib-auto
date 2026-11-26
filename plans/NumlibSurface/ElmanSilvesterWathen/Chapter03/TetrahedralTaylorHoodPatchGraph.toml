@@ -1,0 +1,49 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesTetrahedronFacetPatchVertices'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronFacetPatchVertices_mem'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronFacetPatchVertices_card_le'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'StokesTetrahedronFacetPatchVertex'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronFacetPatchVertexOf'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronFacetPatchCenterVertex'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronFacetPatchFreeEdgeGraph'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronFacetPatchLocalGraphHom'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'StokesTetrahedronFacetPatchEdgeConnected'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronFacetPatchEdgeConnected_of_cell'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronFacetPatchEdgeConnected_of_two_facets'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronFacetPatchEdgeConnected_of_interior_vertices'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'

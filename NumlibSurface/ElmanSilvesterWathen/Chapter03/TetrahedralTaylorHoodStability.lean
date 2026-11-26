@@ -174,7 +174,9 @@ private theorem sqrt_energy_le {E D A : ℝ} (hE : 0 ≤ E) (hD : 0 ≤ D) (hA :
     _ ≤ 5 * (D * (A * Real.sqrt E)) := by linarith only [h]
     _ = _ := by ring
 
-private theorem chordEnergy_sqrt_le_dual {α σ : ℝ} (hα : 0 < α) (hσ : 0 < σ)
+/-- The actual no-slip quadratic velocity dual bounds the square root of
+the assembled chord energy using only the chart shape bound and coercivity. -/
+theorem stokesTetrahedronChordEnergy_sqrt_le_dual {α σ : ℝ} (hα : 0 < α) (hσ : 0 < σ)
     (hco : ∀ v ∈ stokesZeroBoundaryVelocity Ω,
       α * ‖v‖ ^ 2 ≤ stokesVelocityForm Ω v v)
     (hshape : ∀ i, h(i) * inv(i) ≤ σ)
@@ -228,7 +230,8 @@ theorem exists_stokesTetrahedronTaylorHood_weightedPressureGradient_le
   have he := Real.sqrt_le_sqrt (weighted_sq_le_chord N p hs hc)
   rw [hρ, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity : 0 ≤ 36 * σ)] at he
   exact he.trans ((mul_le_mul_of_nonneg_left
-    (chordEnergy_sqrt_le_dual N hα hσ hco hs p w hw) (by positivity)).trans_eq (by ring))
+    (stokesTetrahedronChordEnergy_sqrt_le_dual N hα hσ hco hs p w hw)
+    (by positivity)).trans_eq (by ring))
 
 local notation "z(" i ", " k ", " u ")" =>
   SobolevMultiIndex.fnL ℝ (OrthonormalBasis.toBasis (basisFun (Fin 3) ℝ)) 1 2 Kₒ(i) volume

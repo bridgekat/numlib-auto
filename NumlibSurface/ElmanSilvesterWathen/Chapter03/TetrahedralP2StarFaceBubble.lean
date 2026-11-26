@@ -1673,6 +1673,17 @@ theorem stokesTetrahedronBarycentric_pair_integral (i : I) {r s : Fin 4} (hrs : 
   rw [referenceBarycentric_pair_integral hrs]
   ring
 
+/-- Physical facet area equals three times the cell volume times the
+norm of the opposite barycentric derivative. -/
+theorem stokesTetrahedronFaceArea_eq_cellVolume_mul_derivative (i : I) (r : Fin 4) :
+    stokesTetrahedronFaceArea M i r =
+      3 * volume.real (K i) * ‖stokesTetrahedronPhysicalBarycentricDerivative M i r‖ := by
+  rw [cellVolume_real M i, faceArea_eq_gram, faceGram_eq_det_mul_gradient]
+  have he : ‖barycentricGradient M i r‖ = ‖Dλ(i, r)‖ :=
+    (InnerProductSpace.toDual ℝ V).symm.norm_map _
+  rw [he]
+  ring
+
 private theorem one_le_barycentricDerivative_mul_chartNorm (i : I) (r : Fin 4) :
     1 ≤ ‖Dλ(i, r)‖ * ‖(M.linear i).toContinuousLinearMap‖ := by
   have href : ∃ k : Fin 3, |referenceBarycentricDerivative r (single k 1)| = 1 := by

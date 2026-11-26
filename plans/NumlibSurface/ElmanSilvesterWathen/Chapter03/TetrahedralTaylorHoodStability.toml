@@ -19,3 +19,7 @@ source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
 [[node]]
 id = 'stokesTetrahedronP1PressureForm_weighted_le'
 source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronChordEnergy_sqrt_le_dual'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'

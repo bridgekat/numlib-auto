@@ -232,6 +232,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralTaylorHoodPressur
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralTaylorHoodEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralTaylorHoodStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralTaylorHoodInfSup
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralTaylorHoodFacetPatches
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralTaylorHoodPatchGraph
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralTaylorHoodPatchPressureControl
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TetrahedralTaylorHoodFacetPatchInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularJumpStabilization
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularBisectedEdgeFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedMacroelement
@@ -984,6 +988,10 @@ GMRES bound for exact invertible block preconditioning.
 | §3.3.4 | `Chapter03.TetrahedralTaylorHoodEnergy` | Shape-uniform Dirichlet energy of the assembled quadratic test |
 | §3.3.4 | `Chapter03.TetrahedralTaylorHoodStability` | Uniform weighted pressure estimate and physical pressure residual bound |
 | §3.3.4 | `Chapter03.TetrahedralTaylorHoodInfSup` | Uniform inf–sup on the connected-free-edge mesh class |
+| §3.3.4 | `Chapter03.TetrahedralTaylorHoodFacetPatches` | Genuine one-ring patch geometry, size and volume comparison |
+| §3.3.4 | `Chapter03.TetrahedralTaylorHoodPatchGraph` | Free-midpoint connectivity on the physical vertex carrier of a facet patch |
+| §3.3.4 | `Chapter03.TetrahedralTaylorHoodPatchPressureControl` | Volume-weighted pressure gradient bounds with five-fold patch overlap |
+| §3.3.4 | `Chapter03.TetrahedralTaylorHoodFacetPatchInfSup` | Uniform physical Taylor–Hood inf–sup from free edges in facet patches |
 | §3.3 Rectangular assembly | `Chapter03.StokesTensorMappedAssembly` | Exact tensor Gauss assembly of the pressure mass and signed divergence |
 | Theorem 3.11, fitted rectangular outlet | `Chapter03.FittedQ1PZeroOutletStability`, `Chapter03.FittedQ1PZeroOutletRate` | Uniform full-pressure ideal jump stability and the first-order physical error estimate |
 | §1.4.2 and §3.3 | `Chapter03.ParallelogramStokesAssembly` | Conforming mapped pressure mass and signed divergence assembly on parallelograms |
@@ -1327,7 +1335,10 @@ GMRES bound for exact invertible block preconditioning.
   resulting physical enriched pair has a mesh-uniform inf–sup constant.
   The unenriched tetrahedral pair has a uniform inf–sup bound under the shape bound
   and connected free midpoint edges on every cell of a fixed bounded connected
-  Lipschitz domain. The wider mesh classes remain open.
+  Lipschitz domain. The facet-patch theorem also allows the free edges to come from
+  the cell and its whole-interior-facet neighbors. It requires connectivity of
+  the four central vertices within that patch and remains uniform under the same
+  shape bound. Mesh classes beyond the facet-patch condition remain open here.
 * **Chapter 4.** Geometric stability and stabilization constants for further mixed
   families and practical multigrid remain pending.
 * **Chapter 5.** The analytic optimality and trace proofs for the reference examples,
