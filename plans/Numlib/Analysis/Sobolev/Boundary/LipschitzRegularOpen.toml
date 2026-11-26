@@ -1,0 +1,5 @@
+namespace = 'IsLipschitzDomain'
+
+[[node]]
+id = 'interior_closure_eq'
+desc = 'An open Lipschitz graph domain is the interior of its closure.'

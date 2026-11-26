@@ -358,6 +358,7 @@ import Numlib.Analysis.Sobolev.Boundary.SegmentDomainCompactness
 import Numlib.Analysis.Sobolev.Boundary.LipschitzGraphOverlap
 import Numlib.Analysis.Sobolev.Boundary.LipschitzAtlas
 import Numlib.Analysis.Sobolev.Boundary.LipschitzDilation
+import Numlib.Analysis.Sobolev.Boundary.LipschitzRegularOpen
 import Numlib.Analysis.Sobolev.Boundary.LipschitzGraphReflection
 import Numlib.Analysis.Sobolev.Boundary.LipschitzSobolev
 import Numlib.Analysis.Sobolev.Boundary.LipschitzFoldingCharts

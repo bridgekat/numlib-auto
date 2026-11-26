@@ -136,23 +136,27 @@ variable {d : ℕ}
 local notation "V" => EuclideanSpace ℝ (Fin (d + 1))
 local notation "V'" => EuclideanSpace ℝ (Fin d)
 
-/-- A Lipschitz graph chart has an open neighborhood whose intersection
-with the domain is star-shaped with respect to a ball. -/
-theorem exists_starShaped_neighborhood {Ω : Set V} (hΩ : IsOpen Ω) {x : V}
+/-- Every ball of positive radius around a Lipschitz boundary point contains an open neighborhood
+of that point whose intersection with the domain is star-shaped with respect to a ball. -/
+theorem exists_starShaped_neighborhood_subset_ball {Ω : Set V} (hΩ : IsOpen Ω) {x : V}
     (hx : x ∈ frontier Ω) {r : ℝ} (hr : 0 < r)
-    (hgraph : IsBoundaryGraphAt {g : V' → ℝ | ∃ K, LipschitzWith K g} Ω x r) :
-    ∃ U : Set V, IsOpen U ∧ x ∈ U ∧ ∃ c : V, ∃ ρ > 0, Metric.ball c ρ ⊆ Ω ∩ U ∧
-      ∀ y ∈ Metric.ball c ρ, StarConvex ℝ y (Ω ∩ U) := by
+    (hgraph : IsBoundaryGraphAt {g : V' → ℝ | ∃ K, LipschitzWith K g} Ω x r)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ U : Set V, IsOpen U ∧ x ∈ U ∧ U ⊆ Metric.ball x ε ∧
+      ∃ c : V, ∃ ρ > 0, Metric.ball c ρ ⊆ Ω ∩ U ∧
+        ∀ y ∈ Metric.ball c ρ, StarConvex ℝ y (Ω ∩ U) := by
   obtain ⟨T, g, ⟨K, hK⟩, h⟩ := hgraph
   have hcent := last_eq_of_mem_frontier hK.continuous hΩ hx hr h
   obtain ⟨W, hW, hxW, hWr, c, ρ, hρ, hball, hstar⟩ :=
-    EuclideanSpace.exists_graphWindow_starShaped hK (T x) hcent hr
+    EuclideanSpace.exists_graphWindow_starShaped hK (T x) hcent (lt_min hr hε)
   let U := T ⁻¹' W
+  have hUball : U ⊆ Metric.ball x (min r ε) := by
+    intro z hz
+    simpa only [Metric.mem_ball, T.dist_map] using hWr hz
   have heq : Ω ∩ U = T ⁻¹' (W ∩ epigraph g) := by
     ext z
-    have hb (hz : T z ∈ W) : z ∈ Metric.ball x r := by
-      have hz' := hWr hz
-      simpa only [Metric.mem_ball, T.dist_map] using hz'
+    have hb (hz : z ∈ U) : z ∈ Metric.ball x r :=
+      Metric.ball_subset_ball (min_le_left r ε) (hUball hz)
     constructor
     · rintro ⟨hz, hzW⟩
       have hz' : z ∈ Ω ∩ Metric.ball x r := ⟨hz, hb hzW⟩
@@ -165,13 +169,24 @@ theorem exists_starShaped_neighborhood {Ω : Set V} (hΩ : IsOpen Ω) {x : V}
       exact ⟨hz'.1, hzW⟩
   have hTb (z : V) (hz : z ∈ Metric.ball (T.symm c) ρ) : T z ∈ Metric.ball c ρ := by
     simpa only [Metric.mem_ball, ← T.dist_map z (T.symm c), T.apply_symm_apply] using hz
-  refine ⟨U, hW.preimage T.continuous, hxW, T.symm c, ρ, hρ, ?_, ?_⟩
+  have hUε := hUball.trans (Metric.ball_subset_ball (min_le_right r ε))
+  refine ⟨U, hW.preimage T.continuous, hxW, hUε, T.symm c, ρ, hρ, ?_, ?_⟩
   · intro z hz
     rw [heq]
     exact hball (hTb z hz)
   · intro z hz
     rw [heq]
     exact (hstar (T z) (hTb z hz)).affine_preimage T.toAffineEquiv.toAffineMap
+
+/-- A Lipschitz graph chart has an open neighborhood whose intersection with the domain is
+star-shaped with respect to a ball. -/
+theorem exists_starShaped_neighborhood {Ω : Set V} (hΩ : IsOpen Ω) {x : V}
+    (hx : x ∈ frontier Ω) {r : ℝ} (hr : 0 < r)
+    (hgraph : IsBoundaryGraphAt {g : V' → ℝ | ∃ K, LipschitzWith K g} Ω x r) :
+    ∃ U : Set V, IsOpen U ∧ x ∈ U ∧ ∃ c : V, ∃ ρ > 0, Metric.ball c ρ ⊆ Ω ∩ U ∧
+      ∀ y ∈ Metric.ball c ρ, StarConvex ℝ y (Ω ∩ U) := by
+  obtain ⟨U, hU, hxU, _, hstar⟩ := hgraph.exists_starShaped_neighborhood_subset_ball hΩ hx hr hr
+  exact ⟨U, hU, hxU, hstar⟩
 
 end IsBoundaryGraphAt
 

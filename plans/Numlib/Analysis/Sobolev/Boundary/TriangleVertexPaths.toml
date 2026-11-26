@@ -19,4 +19,10 @@ id = 'mem_range_of_mem_vertices_of_mem_closedK'
 id = 'exists_boundaryEdge_at_vertex'
 
 [[node]]
+id = 'connectedVertexStars_of_local_preconnected_subset'
+
+[[node]]
 id = 'connectedVertexStars_of_local_preconnected'
+
+[[node]]
+id = 'connectedVertexStars_of_isLipschitzDomain'

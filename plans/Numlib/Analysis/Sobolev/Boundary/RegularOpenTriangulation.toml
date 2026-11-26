@@ -1,6 +1,9 @@
 namespace = "Triangulation"
 
 [[node]]
+id = "_root_.Metric.isPreconnected_ball_sdiff_countable"
+
+[[node]]
 id = 'interiorEdgesSubset_of_regularOpen'
 source = 'Regular-open triangulation, shared open edges lie inside the domain'
 

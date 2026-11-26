@@ -424,6 +424,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.RectangularNavierStokesResidual
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.NavierStokesRectangularReliability
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.TriangularNavierStokesReliability
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.TriangularReliabilityComposition
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealPressureJump
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealPicardCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StabilizedGalerkinForms
@@ -660,8 +661,10 @@ Spatial dilation and viscous time scaling transport the physical full-Dirichlet
 perturbation equations and the spatial $L^2$ time derivative to (8.26).
 The Galerkin system
 gives Oseen and Newton linearizations and the coefficient Jacobian. The enclosed-flow
-analysis gives the mixed error identity and small-data Galerkin estimates. The physical
-weighted residual bounds cover fitted triangular enclosures with local Clément estimates.
+analysis gives the mixed error identity and small-data Galerkin estimates. On fitted
+triangular meshes of a fixed bounded connected Lipschitz polygon, the strict small-data
+weighted residual bound follows from the minimum angle and the continuous stability
+constants. The local absorption condition controls the nonlinear residual term.
 The physical symmetry-preserving Galerkin branches share a signed-amplitude interval
 and positive viscosity bound, with error controlled by even-state and normalized
 odd-direction approximation under the augmented stability assumptions.

@@ -1,4 +1,7 @@
 [[node]]
+id = "IsBoundaryGraphAt.exists_starShaped_neighborhood_subset_ball"
+
+[[node]]
 id = "IsBoundaryGraphAt.exists_starShaped_neighborhood"
 
 [[node]]

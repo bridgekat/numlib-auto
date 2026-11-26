@@ -2,15 +2,19 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.RegularOpenTriangulation
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import Numlib.Analysis.Sobolev.Boundary.RegularOpenTriangulation
+import Numlib.Analysis.Sobolev.LipschitzStarShapedCover
 
-/-! # Shared-edge paths through a vertex of a planar triangulation
+/-!
+# Shared-edge paths through a vertex of a planar triangulation
 
 Nearby triangles that meet off the vertex intersect on a whole shared edge
-through it. A preconnected punctured neighborhood therefore connects the
-incident triangles. The frontier of a regular-open fitted domain gives a
-boundary edge at each frontier vertex.
+through it. A preconnected subset of a sufficiently small punctured ball
+connects the incident triangles if it contains all domain points in a smaller
+punctured ball. Planar Lipschitz domains admit such subsets at every mesh vertex.
+The frontier of a regular-open fitted domain gives a boundary edge at each
+frontier vertex.
 -/
 
 open EuclideanSpace Metric Set TopologicalSpace
@@ -181,27 +185,29 @@ private theorem exists_openCell_point_near_vertex {x : V} {r : ℝ} (hr : 0 < r)
   obtain ⟨y, hy, hd⟩ := Metric.mem_closure_iff.mp (closure_minimal hsub isClosed_closure hx) r hr
   exact ⟨y, hy.1, mem_ball'.mpr hd, hy.2⟩
 
-/-- A domain that has arbitrarily small preconnected punctured neighborhoods
-at its mesh vertices has connected shared-edge vertex stars. -/
-theorem connectedVertexStars_of_local_preconnected
-    (hconn : ∀ x ∈ M.vertices, ∀ ε > 0, ∃ r, 0 < r ∧ r ≤ ε ∧
-      IsPreconnected (((D : Set V) ∩ ball x r) ∩ {x}ᶜ)) :
+/-- Vertex stars are connected by shared edges if, at each vertex, every punctured ball admits
+a preconnected subset of its intersection with the domain that contains the intersection of the
+domain with a smaller punctured ball. -/
+theorem connectedVertexStars_of_local_preconnected_subset
+    (hconn : ∀ x ∈ M.vertices, ∀ ε > 0, ∃ δ > 0, ∃ T : Set V,
+      IsPreconnected T ∧ ((D : Set V) ∩ ball x δ) \ {x} ⊆ T ∧
+        T ⊆ ((D : Set V) ∩ ball x ε) \ {x}) :
     M.ConnectedVertexStars := by
   intro x K L
   classical
   obtain ⟨i, hi⟩ := K.property
   have hx : x ∈ M.vertices := hi ▸ M.vertex_mem_vertices K.val i
   obtain ⟨ε, hε, hnear⟩ := M.exists_ball_for_vertexStar hx
-  obtain ⟨r, hr, hrε, hpre⟩ := hconn x hx ε hε
+  obtain ⟨δ, hδ, T, hpre, hsmall, hlarge⟩ := hconn x hx ε hε
   by_contra hnL
   let A (J : M.VertexStar x) := (M.vertexStarGraph x).Reachable K J
-  let T := ((D : Set V) ∩ ball x r) ∩ {x}ᶜ
   let U := ⋃ J : {J : M.VertexStar x // A J}, M.closedK J.val.val
   let W := ⋃ J : {J : M.VertexStar x // ¬ A J}, M.closedK J.val.val
   have hcover : T ⊆ U ∪ W := by
     intro y hy
-    obtain ⟨J, hJ⟩ := mem_iUnion.mp (M.subset_iUnion_closedK hy.1.1)
-    let J' : M.VertexStar x := ⟨J, (hnear (ball_subset_ball hrε hy.1.2)).1 J hJ⟩
+    have hy' := hlarge hy
+    obtain ⟨J, hJ⟩ := mem_iUnion.mp (M.subset_iUnion_closedK hy'.1.1)
+    let J' : M.VertexStar x := ⟨J, (hnear hy'.1.2).1 J hJ⟩
     by_cases h : A J'
     · exact Or.inl (mem_iUnion.mpr ⟨⟨J', h⟩, hJ⟩)
     · exact Or.inr (mem_iUnion.mpr ⟨⟨J', h⟩, hJ⟩)
@@ -211,21 +217,65 @@ theorem connectedVertexStars_of_local_preconnected
     obtain ⟨J, hJ⟩ := mem_iUnion.mp hy.2.1
     obtain ⟨Q, hQ⟩ := mem_iUnion.mp hy.2.2
     have hne : J.val ≠ Q.val := fun e => Q.property (e ▸ J.property)
-    have hlocal := hnear (ball_subset_ball hrε hy.1.1.2)
-    have hvertex : y ∉ M.vertices := fun hv => hy.1.2 (hlocal.2.2 hv)
+    have hy' := hlarge hy.1
+    have hlocal := hnear hy'.1.2
+    have hvertex : y ∉ M.vertices := fun hv => hy'.2 (mem_singleton_iff.mpr (hlocal.2.2 hv))
     have he := M.vertexStarGraph_adj_of_near_inter hne hJ hQ hvertex (hlocal.2.1 J.val.val)
     exact Q.property (J.property.trans he.reachable)
   have hU : IsClosed U := isClosed_iUnion_of_finite fun J => M.isClosed_closedK J.val.val
   have hW : IsClosed W := isClosed_iUnion_of_finite fun J => M.isClosed_closedK J.val.val
   rcases isPreconnected_iff_subset_of_disjoint_closed.mp hpre U W hU hW hcover hsep with h | h
-  · obtain ⟨y, hy, hball, hyx⟩ := M.exists_openCell_point_near_vertex hr L
-    have hyT : y ∈ T := ⟨⟨M.K_subset L.val hy, hball⟩, hyx⟩
+  · obtain ⟨y, hy, hball, hyx⟩ := M.exists_openCell_point_near_vertex hδ L
+    have hyT : y ∈ T := hsmall ⟨⟨M.K_subset L.val hy, hball⟩, mem_compl_singleton_iff.mpr hyx⟩
     have hyW : y ∈ W := mem_iUnion.mpr ⟨⟨L, hnL⟩, M.K_subset_closedK L.val hy⟩
     exact (eq_empty_iff_forall_notMem.mp hsep y) ⟨hyT, h hyT, hyW⟩
-  · obtain ⟨y, hy, hball, hyx⟩ := M.exists_openCell_point_near_vertex hr K
-    have hyT : y ∈ T := ⟨⟨M.K_subset K.val hy, hball⟩, hyx⟩
+  · obtain ⟨y, hy, hball, hyx⟩ := M.exists_openCell_point_near_vertex hδ K
+    have hyT : y ∈ T := hsmall ⟨⟨M.K_subset K.val hy, hball⟩, mem_compl_singleton_iff.mpr hyx⟩
     have hyU : y ∈ U :=
       mem_iUnion.mpr ⟨⟨K, SimpleGraph.Reachable.refl K⟩, M.K_subset_closedK K.val hy⟩
     exact (eq_empty_iff_forall_notMem.mp hsep y) ⟨hyT, hyU, h hyT⟩
+
+/-- A domain that has arbitrarily small preconnected punctured ball intersections at its mesh
+vertices has connected shared-edge vertex stars. -/
+theorem connectedVertexStars_of_local_preconnected
+    (hconn : ∀ x ∈ M.vertices, ∀ ε > 0, ∃ r, 0 < r ∧ r ≤ ε ∧
+      IsPreconnected (((D : Set V) ∩ ball x r) ∩ {x}ᶜ)) :
+    M.ConnectedVertexStars := by
+  apply M.connectedVertexStars_of_local_preconnected_subset
+  intro x hx ε hε
+  obtain ⟨r, hr, hrε, hpre⟩ := hconn x hx ε hε
+  exact ⟨r, hr, ((D : Set V) ∩ ball x r) \ {x}, hpre, Subset.rfl,
+    fun _ hy => ⟨⟨hy.1.1, ball_subset_ball hrε hy.1.2⟩, hy.2⟩⟩
+
+/-- Every vertex star of a finite conforming triangulation of a planar Lipschitz domain is
+connected by shared edges through the vertex. -/
+theorem connectedVertexStars_of_isLipschitzDomain
+    (hD : IsLipschitzDomain (d := 1) (D : Set V)) : M.ConnectedVertexStars := by
+  apply M.connectedVertexStars_of_local_preconnected_subset
+  intro x hx ε hε
+  by_cases hxD : x ∈ (D : Set V)
+  · obtain ⟨r, hr, hrD⟩ := Metric.isOpen_iff.mp D.isOpen x hxD
+    let δ := min r ε
+    have hδ := lt_min hr hε
+    have hδD : ball x δ ⊆ (D : Set V) := (ball_subset_ball (min_le_left r ε)).trans hrD
+    have hrank : 1 < Module.rank ℝ V := by
+      rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
+      norm_num
+    refine ⟨δ, hδ, ball x δ \ {x},
+      Metric.isPreconnected_ball_sdiff_countable hrank (countable_singleton x) x hδ, ?_, ?_⟩
+    · exact fun _ hy => ⟨hy.1.2, hy.2⟩
+    · exact fun _ hy => ⟨⟨hδD hy.1, ball_subset_ball (min_le_right r ε) hy.1⟩, hy.2⟩
+  · have hxF : x ∈ frontier (D : Set V) := by
+      rw [D.isOpen.frontier_eq]
+      exact ⟨M.vertices_subset_closure hx, hxD⟩
+    obtain ⟨r, hr, hgraph⟩ := hD.isBoundaryOfClass x hxF
+    obtain ⟨U, hU, hxU, hUε, c, ρ, hρ, hball, hstar⟩ :=
+      hgraph.exists_starShaped_neighborhood_subset_ball D.isOpen hxF hr hε
+    obtain ⟨δ, hδ, hδU⟩ := Metric.isOpen_iff.mp hU x hxU
+    have hc : c ∈ ball c ρ := mem_ball_self hρ
+    have hpre := ((hstar c hc).isPathConnected (hball hc)).isConnected.isPreconnected
+    refine ⟨δ, hδ, (D : Set V) ∩ U, hpre, ?_, ?_⟩
+    · exact fun _ hy => ⟨hy.1.1, hδU hy.1.2⟩
+    · exact fun _ hy => ⟨⟨hy.1, hUε hy.2⟩, fun h => hxD (mem_singleton_iff.mp h ▸ hy.1)⟩
 
 end Triangulation

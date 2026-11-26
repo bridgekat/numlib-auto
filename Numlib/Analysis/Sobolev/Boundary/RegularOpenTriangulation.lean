@@ -8,8 +8,33 @@ import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
 
 /-! # Polygon trace geometry of regular open triangulated domains -/
 
-open EuclideanSpace Function Set TopologicalSpace
+open EuclideanSpace Set TopologicalSpace
 open scoped InnerProductSpace
+
+/-- In a real normed space of dimension greater than one, removing a countable set from an
+open ball of positive radius leaves a preconnected set. -/
+theorem Metric.isPreconnected_ball_sdiff_countable {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (hrank : 1 < Module.rank ℝ E) {s : Set E} (hs : s.Countable)
+    (x : E) {r : ℝ} (hr : 0 < r) :
+    IsPreconnected (Metric.ball x r \ s) := by
+  let f : OpenPartialHomeomorph E E := OpenPartialHomeomorph.univBall x r
+  have hsource : f.source = univ := OpenPartialHomeomorph.univBall_source x r
+  have htarget : f.target = Metric.ball x r := OpenPartialHomeomorph.univBall_target x hr
+  have hmem (y : E) : y ∈ f.source := hsource ▸ mem_univ y
+  have hinj : Function.Injective f := fun a b h => f.injOn (hmem a) (hmem b) h
+  have himage : f '' (f ⁻¹' s)ᶜ = Metric.ball x r \ s := by
+    ext y
+    constructor
+    · rintro ⟨z, hz, rfl⟩
+      exact ⟨htarget ▸ f.map_source (hmem z), hz⟩
+    · rintro ⟨hy, hys⟩
+      have hyt : y ∈ f.target := htarget.symm ▸ hy
+      exact ⟨f.symm y, show f (f.symm y) ∉ s by rwa [f.right_inv hyt], f.right_inv hyt⟩
+  rw [← himage]
+  have hpc : IsPathConnected (f ⁻¹' s)ᶜ :=
+    Set.Countable.isPathConnected_compl_of_one_lt_rank hrank (hs.preimage hinj)
+  exact hpc.isConnected.isPreconnected.image f
+    (OpenPartialHomeomorph.continuous_univBall x r).continuousOn
 
 namespace Triangulation
 
@@ -89,31 +114,6 @@ theorem interiorEdgesSubset_of_regularOpen {D : Opens V} (T : Triangulation D)
   rw [← T.closedK_eq_rot t a, ← hs]
   exact union_subset (T.closedK_subset_closure t) (T.closedK_subset_closure s)
 
-private theorem isPreconnected_ball_sdiff_countable {s : Set V} (hs : s.Countable)
-    (x : V) {r : ℝ} (hr : 0 < r) :
-    IsPreconnected (Metric.ball x r \ s) := by
-  let f := OpenPartialHomeomorph.univBall x r
-  have hsource : f.source = univ := OpenPartialHomeomorph.univBall_source x r
-  have htarget : f.target = Metric.ball x r := OpenPartialHomeomorph.univBall_target x hr
-  have hmem (y : V) : y ∈ f.source := hsource ▸ mem_univ y
-  have hinj : Function.Injective f := fun a b h => f.injOn (hmem a) (hmem b) h
-  have hrank : 1 < Module.rank ℝ V := by
-    rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
-    norm_num
-  have himage : f '' (f ⁻¹' s)ᶜ = Metric.ball x r \ s := by
-    ext y
-    constructor
-    · rintro ⟨z, hz, rfl⟩
-      exact ⟨htarget ▸ f.map_source (hmem z), hz⟩
-    · rintro ⟨hy, hys⟩
-      have hyt : y ∈ f.target := htarget.symm ▸ hy
-      exact ⟨f.symm y, show f (f.symm y) ∉ s by rwa [f.right_inv hyt], f.right_inv hyt⟩
-  rw [← himage]
-  have hpc : IsPathConnected (f ⁻¹' s)ᶜ :=
-    Set.Countable.isPathConnected_compl_of_one_lt_rank hrank (hs.preimage hinj)
-  exact hpc.isConnected.isPreconnected.image f
-    (OpenPartialHomeomorph.continuous_univBall x r).continuousOn
-
 /-- On a regular open domain with a finite conforming triangulation, the
 frontier is the union of the closed exterior triangle edges. -/
 theorem frontier_eq_iUnion_boundaryEdges_of_regularOpen {D : Opens V}
@@ -132,7 +132,10 @@ theorem frontier_eq_iUnion_boundaryEdges_of_regularOpen {D : Opens V}
     obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp (hF.isOpen_compl.mem_nhds hxF)
     let vertices : Set V := T.vertices
     have hv : vertices.Countable := T.vertices.finite_toSet.countable
-    have hp := isPreconnected_ball_sdiff_countable hv x hr
+    have hrank : 1 < Module.rank ℝ V := by
+      rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
+      norm_num
+    have hp := Metric.isPreconnected_ball_sdiff_countable hrank hv x hr
     have ho : IsOpen (closure (D : Set V))ᶜ := isClosed_closure.isOpen_compl
     have hs : Metric.ball x r \ vertices ⊆ (D : Set V) ∪ (closure (D : Set V))ᶜ := by
       intro y hy
