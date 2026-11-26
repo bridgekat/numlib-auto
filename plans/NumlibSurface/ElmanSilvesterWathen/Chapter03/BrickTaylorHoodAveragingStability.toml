@@ -1,0 +1,33 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.averagingCellEnergy_sum_eq'
+source = 'elman2014finite, Lemma 3.8 and (3.126)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.averagingGradient_sq_le'
+source = 'elman2014finite, Lemma 3.8 and (3.126)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.averagingTraceResidual_scaled_sq_le'
+source = 'elman2014finite, Lemma 3.8 and (3.126)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorTiling.averagingNormalResidualL'
+source = 'elman2014finite, Lemma 3.8 and (3.126)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorTiling.averagingNormalResidualL_apply'
+source = 'elman2014finite, Lemma 3.8 and (3.126)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorTiling.averagingNormalResidualL_eq_high'
+source = 'elman2014finite, Lemma 3.8 and (3.126)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorTiling.averagingNormalResidual_sq_sum_le'
+source = 'elman2014finite, Lemma 3.8 and (3.126)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorTiling.averagingNodalTransfer_of_balance'
+source = 'elman2014finite, Lemma 3.8 and (3.126)'

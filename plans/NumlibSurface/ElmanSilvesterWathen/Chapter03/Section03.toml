@@ -218,10 +218,14 @@ cross-tile fine faces, with distinct free nodes and an exact product-of-paths
 tile graph. A common face scale obtained from a shared tangential width
 compares both incident bricks under the earlier plate-width bound.
 A signed, energy-bounded face-residual transfer yields the required coarse
-lift by composition with the continuous divergence inverse. Constructing
-the boundary-preserving interpolant, its physical facet trace balance and
-its weighted residual bound, constructing the physical plate certificates
-from arbitrary tensor grid knots, and Q₂–P_{−1} stability remain open.
+lift by composition with the continuous divergence inverse. The concrete
+homogeneous Q₂ averaging map uses actual incident-cell volume means at free
+nodes and zero boundary coefficients. Integrated trace agreement and exterior
+anchors give uniform nodal discrepancy, gradient and weighted face residual
+bounds on tensor bricks with common comparable widths. Nonempty tensor
+grids obtain these widths from the local brick aspect ratio. The signed
+assembly of the physical fine-cell trace rows into tile moments, physical plate
+certificates directly from tensor knots, and Q₂–P_{−1} stability remain open.
 '''
 source = 'elman2014finite, §3.3.4, (3.100)'
 deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
@@ -278,7 +282,14 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "StokesBrickTaylorHoodTensorTiling.faceGraph_eq_path",
         "StokesBrickTaylorHoodTensorTiling.aspect_of_plateShape",
         "StokesBrickTaylorHoodTensorTiling.faceArea_bounds",
-        "StokesBrickTaylorHoodTensorTiling.correction_grad_sq_le"]
+        "StokesBrickTaylorHoodTensorTiling.correction_grad_sq_le",
+        "stokesBrickQ2VelocityAveragingL",
+        "StokesBrickCartesianCell.integral_divergence_eq_faceTraces",
+        "StokesBrickTaylorHoodTensorGrid.averagingDiscrepancy_sq_le",
+        "StokesBrickTaylorHoodTensorGrid.averagingGradient_sq_le",
+        "StokesBrickTaylorHoodTensorGrid.exists_comparable_widths_of_aspect",
+        "StokesBrickTaylorHoodTensorTiling.averagingNormalResidual_sq_sum_le",
+        "StokesBrickTaylorHoodTensorTiling.averagingNodalTransfer_of_balance"]
 
 [[node]]
 id = 'q1p0MacroelementCellIntegral_eq_cartesian'

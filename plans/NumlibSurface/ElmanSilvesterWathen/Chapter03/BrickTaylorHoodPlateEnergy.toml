@@ -11,3 +11,7 @@ source = 'elman2014finite, §3.3.4 and Lemma 3.7, (3.121)–(3.122)'
 [[node]]
 id = 'stokesBrickScaledQ2Shape_partial_abs_le'
 source = 'elman2014finite, §3.3.4, Lemma 3.8 and (3.123)–(3.129)'
+
+[[node]]
+id = 'stokesUnitBrickQ2Shape_abs_le'
+source = 'elman2014finite, Lemma 3.8 and (3.126)'

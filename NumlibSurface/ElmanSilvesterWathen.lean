@@ -285,6 +285,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileFaceTrans
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorGrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorTileIndex
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorInterfaces
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodIntegratedTrace
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPhysicalTrace
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodNodalAveraging
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAveragingEstimates
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAveragingTensorGeometry
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAveragingDiscrepancy
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAveragingStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodApproximation
@@ -1357,6 +1364,12 @@ GMRES bound for exact invertible block preconditioning.
   A boundary-preserving nodal interpolant with signed face residual balance
   and a uniform weighted residual bound gives the required coarse lift
   by correction and composition with the continuous divergence inverse.
+  The physical homogeneous Q₂ interpolant takes means on selected incident
+  bricks. The integrated physical traces agree on shared faces and control
+  the mean differences. Under common comparable widths, the gradient and
+  weighted face residual bounds are mesh-uniform. The tensor geometry
+  derives common widths from a per-brick aspect ratio bound. The coarse
+  lift requires the signed assembly of the tile trace rows.
 * **Section 4.2** (reading). The enclosed-flow lower bound (4.9) is on the
   mass-orthogonal complement of the hydrostatic pressure line. The ideal
   three-step MINRES bound allows earlier convergence.

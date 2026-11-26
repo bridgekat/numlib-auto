@@ -39,6 +39,12 @@ private theorem unitQ2_derivative_bound (b : Fin 3) {t : ℝ} (ht : t ∈ Icc (0
     derivative_sub, derivative_pow, Polynomial.eval_pow] <;>
     constructor <;> linarith only [h₀, h₁]
 
+/-- The absolute value of a tensor Q₂ shape is at most one on the closed unit brick. -/
+theorem stokesUnitBrickQ2Shape_abs_le (b : Fin 3 → Fin 3) (x : V)
+    (hx : ∀ k, x k ∈ Icc (0 : ℝ) 1) : |stokesUnitBrickQ2Shape b x| ≤ 1 := by
+  rw [stokesUnitBrickQ2Shape, Finset.abs_prod]
+  exact Finset.prod_le_one₀ (fun _ _ => abs_nonneg _) (fun k _ => unitQ2_bound (b k) (hx k))
+
 /-- Uniform absolute derivative bound for a scaled Cartesian Q₂ shape.
 The only geometric scale is a common positive lower bound on the widths. -/
 theorem stokesBrickScaledQ2Shape_partial_abs_le (lo w : Fin 3 → ℝ) {h : ℝ}
