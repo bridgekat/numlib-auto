@@ -39,7 +39,9 @@ local notation "Pair" => StokesDiscretePair Ω
 
 set_option maxHeartbeats 9500000 in
 -- The affine lift and the comparison pressure are placed in the ambient Sobolev pair.
-private theorem existsUnique_rectQ1PZero_lifted_error
+/-- The stable physical Q₁–P₀ solve with an affine velocity lift admits
+the jump-free macroelement pressure comparison. -/
+theorem existsUnique_stokesRectangleQ1PZero_lifted_error
     {I J : Type*} [Fintype I] [Fintype J]
     {M : PoissonRectangleQ1Mesh Ω I} {S : PoissonRectangleSideRefinement M}
     (A : StokesRectangleMacroelementPartition (J := J) M S)
@@ -200,7 +202,7 @@ theorem theorem_3_11_rectangularOutletSubintervalQ1PZero
   have hweak' (z : StokesDiscretePair R.cell X Q) :
       stokesMixedForms R.cell (U₀, p₀) (z.fst, z.snd) = ℓ z.fst :=
     hweak ⟨z.fst, z.fst.property.2⟩ z.snd
-  obtain ⟨y, hy, herr, hu⟩ := existsUnique_rectQ1PZero_lifted_error A hγ
+  obtain ⟨y, hy, herr, hu⟩ := existsUnique_stokesRectangleQ1PZero_lifted_error A hγ
     (hstable A G hc refs hs hfit hm) U₀ lift p₀ ℓ hweak'
   have hcard (j : J) : (stokesRectangleMacroelementCells A j).card ≤ 4 := by
     have h := Fintype.card_congr (refs j).cells

@@ -29,7 +29,8 @@ local notation "T[" R "]" => stokesRectangleEnclosureTraceFamily R
 local notation "μ[" R "]" => volume.restrict (PoissonRectangle.cell R : Set V)
 local notation "H[" k "," R "]" => SobolevEuclidean 2 k 2 (PoissonRectangle.cell R)
 
-private theorem rectangularQ1MixedVelocity_finite {D : Opens V} {I : Type*} [Finite I]
+/-- The physical fitted bilinear test space with homogeneous essential trace is finite. -/
+theorem finiteDimensional_stokesRectangleQ1MixedTestSpace {D : Opens V} {I : Type*} [Finite I]
     (M : PoissonRectangleQ1Mesh D I) {B : BoundaryData D} (T : B.TraceFamily) (Γ : Set V) :
     FiniteDimensional ℝ (stokesRectangleQ1MixedTestSpace M T Γ) := by
   let X := stokesRectangleQ1MixedTestSpace M T Γ
@@ -117,7 +118,7 @@ theorem theorem_3_14_rectangularOutletSubintervalQ1Q1
       ((T[R]).traceL_ae_eq 2 ENNReal.ofNat_ne_top (U₀ a) (f a) (hf a) (hfc a))
   intro I _ _ N S hshape hfit hm X Q lift row
   let hI := N.triangulation.interiorEdgesSubset_of_regularOpen R.regularOpen_cell
-  let : FiniteDimensional ℝ X := rectangularQ1MixedVelocity_finite N T[R] Γ
+  let : FiniteDimensional ℝ X := finiteDimensional_stokesRectangleQ1MixedTestSpace N T[R] Γ
   let : Fintype N.Vertex := N.vertexFintype
   let : FiniteDimensional ℝ N.q1Space := N.q1NodalInterpolation.finiteDimensional
   let : FiniteDimensional ℝ Q := by

@@ -3,3 +3,7 @@ namespace = 'ElmanSilvesterWathen.Chapter03'
 [[node]]
 id = 'theorem_3_14_rectangularOutletSubintervalQ1Q1'
 source = 'elman2014finite, (3.135)–(3.136), first-order fitted full-pressure outlet convergence'
+
+[[node]]
+id = 'finiteDimensional_stokesRectangleQ1MixedTestSpace'
+source = 'elman2014finite, §3.3.2, finite conforming bilinear velocity test space'

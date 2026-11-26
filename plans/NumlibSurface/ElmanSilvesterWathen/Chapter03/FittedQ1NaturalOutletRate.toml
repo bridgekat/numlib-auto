@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'theorem_3_14_rectangularMeshes_openNaturalOutletQ1Q1'
+source = 'elman2014finite, Theorem 3.14, first order with full pressure and mixed trace on fitted planar Lipschitz domains'
+
+[[node]]
+id = 'theorem_3_11_rectangularMeshes_openNaturalOutletQ1PZero'
+source = 'elman2014finite, Theorem 3.11, first order with full pressure and mixed trace on fitted planar Lipschitz domains'

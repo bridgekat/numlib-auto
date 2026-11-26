@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectQ1Q1_uniform_bStable_of_openNaturalOutlet'
+source = 'elman2014finite, Theorem 3.14, full pressure B-stability on fitted exposed natural outlets'
+
+[[node]]
+id = 'stokesRectQ1PZero_uniform_pressureControl_of_openNaturalOutlet'
+source = 'elman2014finite, Lemma 3.12, full pressure control on fitted exposed natural outlets'
+
+[[node]]
+id = 'stokesRectQ1PZero_uniform_bStable_of_openNaturalOutlet'
+source = 'elman2014finite, Theorem 3.11, jump-stabilized full pressure B-stability on fitted exposed natural outlets'

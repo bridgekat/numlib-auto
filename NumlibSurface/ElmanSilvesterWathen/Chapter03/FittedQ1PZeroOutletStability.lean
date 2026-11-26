@@ -199,7 +199,8 @@ theorem exists_stokesRectangleIdeal_fullPressureControl_of_flux
 
 set_option maxHeartbeats 5200000 in
 -- The ideal pressure bilinear map is transported through the mixed Sobolev inclusion.
-private theorem idealMixedForm_eq {I J : Type*} [Fintype I] [Fintype J]
+/-- The ideal jump and the two physical mixed rows give the stabilized operator. -/
+theorem stokesRectangleIdeal_stabilizedMixedForm_eq {I J : Type*} [Fintype I] [Fintype J]
     {M : PoissonRectangleQ1Mesh Ω I} {R : PoissonRectangleSideRefinement M}
     (A : StokesRectangleMacroelementPartition (J := J) M R)
     (X : Submodule ℝ U) (Q : Submodule ℝ P) (z : StokesDiscretePair Ω X Q) :
@@ -333,7 +334,7 @@ theorem stokesRectangleOutletSubintervalQ1PZero_uniform_bStable
   have hp' (p : Q) : β * ‖p‖ ≤ ‖Pform p‖ + Real.sqrt (Jform p p) :=
     hp A G hc refs hshape hfit hm p
   have hz := hstab Vform Pform Jform hV hα' hJ hp' z
-  exact idealMixedForm_eq A X Q z ▸ hz
+  exact stokesRectangleIdeal_stabilizedMixedForm_eq A X Q z ▸ hz
 
 end Rectangle
 end
