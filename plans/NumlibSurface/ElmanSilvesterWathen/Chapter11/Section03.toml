@@ -232,15 +232,17 @@ source = 'elman2014finite, equation (11.30), conditional invertibility of the ga
 id = 'boussinesqCavityPCDLSCConvergence'
 kind = 'theorem'
 source = 'elman2014finite, §11.3, after (11.30)'
-desc = '''The fitted matched-pressure PCD and the diagonal-mass LSC candidate
-(9.45) have full-matrix spectral annuli with exact velocity, heat and buoyancy
-blocks for the specified conservative tangential winds. In the actual nodal
-velocity basis, common mass bounds and a scaled stiffness estimate give
-a uniform LSC annulus on shape-regular quasi-uniform families with steps
-bounded by a common multiple of the squared mesh size and uniformly bounded
-viscosity and winds. Verify the boundary-adjusted factors of (9.47) and
-inexact right-preconditioned GMRES convergence. Figure 11.11 reports
-measurements.'''
+desc = '''For the stated conservative tangential winds the matched-pressure PCD
+and the practical nodal LSC candidate (9.45) have exact-block spectral
+annuli. The nodal LSC result is uniform on shape-regular quasi-uniform
+families with steps bounded by a common multiple of the squared mesh size
+and uniformly bounded viscosity and winds. The physical boundary-adjusted
+candidate (9.47) is invertible under the stated weight-change condition.
+On the two-square cavity its positive common weight cancels and the nodal
+annulus transfers. General estimates for the boundary-adjusted spectrum
+at the small experimental weights and inexact GMRES convergence remain
+open. Figure 11.11 reports measurements.'''
 deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
         'boussinesq_lsc_solve', 'boussinesq_rightPreconditioned', 'fittedCavityPCD_spectrum_annulus',
-        'fittedCavityLSC_finite_spectrum_annulus', 'cavityQ2NodalLSC_spectrum_quadraticStep']
+        'fittedCavityLSC_finite_spectrum_annulus', 'cavityQ2NodalLSC_spectrum_quadraticStep',
+        'cavityQ2BoundaryLSC_isUnit_family', 'cavityTwoSquareBoundaryLSC_spectrum_quadraticStep']

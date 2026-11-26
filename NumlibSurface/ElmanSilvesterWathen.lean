@@ -579,6 +579,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.BoundedWindPCDAnnulus
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.MacroelementLeastSquaresCommutator
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.MacroelementLSCInvertibility
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.LeastSquaresCommutatorSpectrum
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.BoundaryAdjustedLSC
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.MixedPCD
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureGradient
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressurePotential
@@ -630,6 +631,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityPCDSpectrum
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLSCSpectrum
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityNodalVelocity
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityNodalLSC
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityBoundaryLSC
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityExtrapolatedWind
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavitySteadyEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLateralSteady
@@ -921,6 +923,7 @@ GMRES bound for exact invertible block preconditioning.
 | §11.2 Weak and discrete formulations | `Chapter11.Section02` | Physical Green identities and coupled steps |
 | §11.3 Iterative solvers | `Chapter11.Section03`, `Chapter11.CavityDiscreteStability`, `Chapter11.CavityPCDSpectrum`, `Chapter11.CavityLSCSpectrum` | Fitted cavity step and exact-block PCD and LSC spectra |
 | §11.3 Nodal LSC | `Chapter11.CavityNodalVelocity`, `Chapter11.CavityNodalLSC` | Physical mass comparisons and mesh-scaled exact-block spectrum |
+| §§9.2.4 and 11.3 | `Chapter09.BoundaryAdjustedLSC`, `Chapter11.CavityBoundaryLSC` | Physical wall weights, invertible factors and the two-square limit |
 
 ## Conventions
 

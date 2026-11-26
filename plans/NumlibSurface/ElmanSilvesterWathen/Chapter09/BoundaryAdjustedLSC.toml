@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = 'leastSquaresCommutatorBoundaryWeight_eq_diagonal'
+source = 'elman2014finite, (9.46), exact practical diagonal velocity metric'
+
+[[node]]
+id = 'boundaryAdjustedLSC_laplacian_posDef'
+source = 'elman2014finite, (9.47), positive weighted pressure Laplacian'
+
+[[node]]
+id = 'boundaryAdjustedLSC_factors_of_small_weight_change'
+source = 'elman2014finite, (9.47), accretive weighted compression under a quantitative perturbation bound'
+
+[[node]]
+id = 'boundaryAdjustedLSC_inv'
+source = 'elman2014finite, (9.47), ordered pressure solves for the inverse'
+
+[[node]]
+id = 'boundaryAdjustedLSC_eq_unweighted_of_scalar'
+source = 'elman2014finite, (9.45) and (9.47), exact cancellation of a common positive scale'
+
+[[node]]
+id = 'leastSquaresCommutatorBoundaryWeight_diagonal_entries'
+source = 'elman2014finite, (9.46), exact physical diagonal entries of the residual weight'
+
+[[node]]
+id = 'boundaryAdjustedLSC_laplacian_comparison'
+source = 'elman2014finite, (9.47), compression bounds from the actual two-valued diagonal weight'
