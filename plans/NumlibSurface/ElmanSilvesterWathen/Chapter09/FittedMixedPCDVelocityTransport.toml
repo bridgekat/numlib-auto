@@ -11,3 +11,15 @@ source = "elman2014finite, §§8.1 and 9.1, physical trial and test pairing of m
 [[node]]
 id = "fittedMixedPCDVelocityConvection_norm_le"
 source = "elman2014finite, (6.18) and §9.3.4, viscosity-relative momentum transport bound on mixed velocity tests"
+
+[[node]]
+id = "fittedMixedPCDVelocityConvection_energy_bound"
+source = "elman2014finite, (6.18), physical momentum convection continuity in the stiffness energy"
+
+[[node]]
+id = "fittedMixedPCDVelocityConvection_nonneg"
+source = "elman2014finite, (6.14) and (9.63), physical momentum energy on the essential trace kernel"
+
+[[node]]
+id = "fittedMixedPCDVelocityOseen_continuity"
+source = "elman2014finite, §9.3.4 and (9.63), continuity of the physical Oseen momentum matrix"

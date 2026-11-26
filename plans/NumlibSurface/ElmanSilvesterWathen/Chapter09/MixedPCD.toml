@@ -131,12 +131,17 @@ mesh- and viscosity-uniform weighted GMRES estimates for both the outer
 pressure Schur iteration and the full right-preconditioned saddle system.
 The same fitted outlet geometry admits mesh-uniform weighted outer pressure
 and full right saddle GMRES estimates with the physical advective momentum
-operator under an explicit positive wind-to-viscosity threshold. Extend
-the estimates to larger winds and other mixed geometries.
+operator under an explicit positive wind-to-viscosity threshold. The
+completed physical preconditioner has a mesh-uniform spectral modulus
+annulus for bounded conservative winds satisfying the two complementary
+normal signs on the same fitted rectangular outlet. Extend the weighted
+GMRES estimate to larger winds and the geometric results to other mixed
+domains.
 '''
 deps = ['pcdPressureBoundaryConditions', 'pcdMixedOseenMatrix_bilinear',
         'fittedMixedPCDPressureBasis', 'fittedMixedPCDOseen_isUnit',
         'fittedMixedPCDOseen_isUnit_of_solenoidal_complement_inflow',
         'fittedMixedPCDFullPreconditioner_isUnit',
         'fittedMixedPCDRichardsonError_iterate_le',
-        'fittedMixedPCDStokesOuter_gmres', 'fittedMixedPCDOseenOuter_gmres']
+        'fittedMixedPCDStokesOuter_gmres', 'fittedMixedPCDOseenOuter_gmres',
+        'fittedMixedPCD_solenoidal_spectrum_annulus']

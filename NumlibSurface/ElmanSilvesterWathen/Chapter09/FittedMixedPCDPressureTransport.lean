@@ -264,5 +264,176 @@ theorem fittedMixedPCDFullPreconditioner_normalized_inv_sub_one_norm_le {C ν : 
   rw [hcor, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hν.le), div_eq_mul_inv, mul_comm _ ν⁻¹]
   exact mul_le_mul_of_nonneg_left hs (inv_nonneg.mpr hν.le)
 
+private theorem massNorm_add {i : Type*} [Fintype i]
+    {Q : Matrix i i ℝ} (hQ : Q.PosDef) (x y : i → ℝ) :
+    enorm Q (x + y) ≤ enorm Q x + enorm Q y := by
+  classical
+  rw [← pcdOuterSqrt_norm_mulVec hQ (x + y), ← pcdOuterSqrt_norm_mulVec hQ x,
+    ← pcdOuterSqrt_norm_mulVec hQ y, mulVec_add, WithLp.toLp_add]
+  exact norm_add_le _ _
+
+private theorem massNorm_sub {i : Type*} [Fintype i]
+    {Q : Matrix i i ℝ} (hQ : Q.PosDef) (x y : i → ℝ) :
+    enorm Q (x - y) ≤ enorm Q x + enorm Q y := by
+  classical
+  rw [← pcdOuterSqrt_norm_mulVec hQ (x - y), ← pcdOuterSqrt_norm_mulVec hQ x,
+    ← pcdOuterSqrt_norm_mulVec hQ y, mulVec_sub, WithLp.toLp_sub]
+  exact norm_sub_le _ _
+
+private theorem massNorm_smul {i : Type*} [Fintype i] {Q : Matrix i i ℝ}
+    {a : ℝ} (ha : 0 ≤ a) (x : i → ℝ) :
+    enorm Q (a • x) = a * enorm Q x := by
+  rw [mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul,
+    ← mul_assoc, ← pow_two, Real.sqrt_mul (sq_nonneg a), Real.sqrt_sq ha]
+
+set_option maxHeartbeats 2200000 in
+-- The diagonal conservative energy uses the advective form with its test argument first.
+/-- A nonpositive advective self-pairing on the outlet-zero pressure space
+makes the auxiliary Oseen matrix accretive with the full viscous stiffness. -/
+theorem fittedMixedPCDOseen_accretive_of_convection_nonpos (ν : ℝ) (w : W)
+    (hw : ∀ u ∈ pcdPressureTestSpace T[R] Γ, Chapter06.convectionForm R.cell w u u ≤ 0)
+    (p : J → ℝ) :
+    ν * (p ⬝ᵥ (fittedMixedPCDLaplacian hfit *ᵥ p)) ≤
+      p ⬝ᵥ (fittedMixedPCDOseen hfit ν w *ᵥ p) := by
+  let u := (φ).equivFun.symm p
+  rw [auxDiffusionEnergy hfit, fittedMixedPCDOseen_bilinear, pcdPressureConservativeForm_apply,
+    Elliptic.dirichletForm_self_eq_gradNorm_sq]
+  have hn := hw u u.property.2
+  linarith only [hn]
+
+set_option maxHeartbeats 2800000 in
+-- Use the coercive Oseen equation for the correction, with its conservative test derivative.
+/-- The inverse correction from a conservative transport right hand side is
+controlled in the physical free pressure mass by viscosity and the outlet
+Poincaré constant. -/
+private theorem freeCorrection_massBound {C ν : ℝ} (hC₀ : 0 ≤ C) (hν : 0 < ν)
+    (hC : ∀ u ∈ pcdPressureTestSpace T[R] Γ, ‖u‖ ≤ C * gradNorm u)
+    (w : W)
+    (hF : ∀ p : J → ℝ, ν * (p ⬝ᵥ (fittedMixedPCDLaplacian hfit *ᵥ p)) ≤
+      p ⬝ᵥ (fittedMixedPCDOseen hfit ν w *ᵥ p)) (y z : J → ℝ)
+    (hz : fittedMixedPCDOseen hfit ν w *ᵥ z =
+      (fittedMixedPCDOseen hfit ν w - ν • fittedMixedPCDLaplacian hfit) *ᵥ y) :
+    enorm (fittedMixedPCDMass hfit) z ≤
+      (C * ‖w‖ / ν) * enorm (fittedMixedPCDMass hfit) y := by
+  let u : H[R] := (φ).equivFun.symm z
+  let v : H[R] := (φ).equivFun.symm y
+  have hn : ν * gradNorm u ^ 2 ≤ ‖w‖ * gradNorm u * ‖poissonVolumeValue v‖ := by
+    calc
+      _ ≤ z ⬝ᵥ (fittedMixedPCDOseen hfit ν w *ᵥ z) := by
+        rw [← auxDiffusionEnergy hfit z]
+        exact hF z
+      _ = -Chapter06.convectionForm R.cell w u v := by
+        rw [hz]
+        exact conservativeTransport_pairing hfit ν w y z
+      _ ≤ _ := (le_abs_self _).trans (by
+        rw [abs_neg]
+        exact Chapter06.abs_convectionForm_le R.cell w u v)
+  have hgrad : gradNorm u ≤ (‖w‖ * ‖poissonVolumeValue v‖) / ν := by
+    rcases (gradNorm_nonneg u).eq_or_lt with hz | hp
+    · rw [← hz]
+      positivity
+    apply (le_div_iff₀ hν).mpr
+    apply le_of_mul_le_mul_right _ hp
+    calc
+      _ = ν * gradNorm u ^ 2 := by ring
+      _ ≤ ‖w‖ * gradNorm u * ‖poissonVolumeValue v‖ := hn
+      _ = _ := by ring
+  rw [auxMassNorm hfit, auxMassNorm hfit]
+  have hu : u ∈ pcdPressureTestSpace T[R] Γ := ((φ).equivFun.symm z).property.2
+  exact ((norm_fnL_apply_le u).trans (hC u hu)).trans
+    ((mul_le_mul_of_nonneg_left hgrad hC₀).trans_eq (by ring))
+
+set_option maxHeartbeats 7200000 in
+-- Compare both directions in the original pressure mass, including the outlet coordinates.
+/-- The completed pressure transport has two-sided physical mass bounds at
+any bounded wind satisfying the auxiliary convection energy sign. The
+outlet correction vanishes and the full nodal restriction costs at most three. -/
+theorem fittedMixedPCDPressureTransport_boundedWind_massBounds {C ν : ℝ}
+    (hC₀ : 0 ≤ C) (hν : 0 < ν) (hC : ∀ u ∈ pcdPressureTestSpace T[R] Γ, ‖u‖ ≤ C * gradNorm u)
+    (w : W)
+    (hw : ∀ u ∈ pcdPressureTestSpace T[R] Γ, Chapter06.convectionForm R.cell w u u ≤ 0) :
+    let L := fittedMixedPCDComplete M Γ (fittedMixedPCDLaplacian hfit) 1
+    let G := fittedMixedPCDComplete M Γ (fittedMixedPCDOseen hfit ν w) ν
+    let Q := pcdPressureMass R.cell (poissonQ1MassBasis M)
+    IsUnit L ∧ IsUnit G ∧ ∀ x : M.Vertex → ℝ,
+      (ν / (1 + 3 * C * ‖w‖ / ν)) * enorm Q x ≤ enorm Q ((L⁻¹ * G) *ᵥ x) ∧
+      enorm Q ((L⁻¹ * G) *ᵥ x) ≤ (ν + 3 * C * ‖w‖) * enorm Q x := by
+  intro L G Q
+  let A := fittedMixedPCDLaplacian hfit
+  let F := fittedMixedPCDOseen hfit ν w
+  have hA : A.PosDef := fittedMixedPCDLaplacian_posDef hfit
+  have hQ : Q.PosDef := pcdPressureMass_posDef (poissonQ1MassBasis M)
+  have hcoer : ∀ p : J → ℝ, ν * (p ⬝ᵥ (A *ᵥ p)) ≤ p ⬝ᵥ (F *ᵥ p) :=
+    fittedMixedPCDOseen_accretive_of_convection_nonpos hfit ν w hw
+  have hF : IsUnit F := by
+    apply isUnit_of_forall_dotProduct_mulVec_pos
+    intro p hp
+    have hpA : 0 < p ⬝ᵥ (A *ᵥ p) := by simpa only [star_trivial] using hA.dotProduct_mulVec_pos hp
+    exact (mul_pos hν hpA).trans_le (hcoer p)
+  have hL : IsUnit L := fittedMixedPCDComplete_isUnit M Γ A hA.isUnit zero_lt_one
+  have hG : IsUnit G := fittedMixedPCDComplete_isUnit M Γ F hF hν
+  refine ⟨hL, hG, fun x => ?_⟩
+  let y := (L⁻¹ * G) *ᵥ x
+  let z := y - ν • x
+  let xf : J → ℝ := fun i => x i.val
+  let yf : J → ℝ := fun i => y i.val
+  let zf : J → ℝ := fun i => z i.val
+  have hy : L *ᵥ y = G *ᵥ x := by
+    dsimp only [y]
+    rw [← mulVec_mulVec, mulVec_nonsing_inv_mulVec hL]
+  have hrows₁ := fittedMixedPCDComplete_mulVec M Γ A 1 y
+  have hrows₂ := fittedMixedPCDComplete_mulVec M Γ F ν x
+  have hfree : A *ᵥ yf = F *ᵥ xf := by
+    funext i
+    exact (hrows₁.1 i).symm.trans ((congrFun hy i.val).trans (hrows₂.1 i))
+  have hzero : z = fittedMixedPCDZeroExtend M Γ zf := by
+    funext i
+    by_cases hi : i.val ∉ closure Γ
+    · simp only [fittedMixedPCDZeroExtend, dite_eq_left hi, zf]
+    let j : fittedMixedPCDOutletVertex M Γ := ⟨i, hi⟩
+    have hv : y i = ν * x i := by
+      simpa only [one_mul] using
+        (hrows₁.2 j).symm.trans ((congrFun hy i).trans (hrows₂.2 j))
+    rw [show fittedMixedPCDZeroExtend M Γ zf i = 0 from dite_eq_right hi]
+    exact sub_eq_zero.mpr hv
+  have hz : F *ᵥ zf = (F - ν • A) *ᵥ yf := by
+    change F *ᵥ (yf - ν • xf) = _
+    rw [mulVec_sub, mulVec_smul, sub_mulVec, smul_mulVec, hfree]
+  have hzlo : enorm Q z ≤ (3 * C * ‖w‖ / ν) * enorm Q y := by
+    rw [hzero, zeroExtend_mass hfit]
+    calc
+      _ ≤ (C * ‖w‖ / ν) * enorm (fittedMixedPCDMass hfit) yf :=
+        freeCorrection_massBound hfit hC₀ hν hC w hcoer yf zf hz
+      _ ≤ (C * ‖w‖ / ν) * (3 * enorm Q y) :=
+        mul_le_mul_of_nonneg_left (restricted_mass hfit y) (by positivity)
+      _ = _ := by ring
+  constructor
+  · change _ ≤ enorm Q y
+    have hx : ν • x = y - z := by dsimp only [z]; abel
+    have hh : ν * enorm Q x ≤ (1 + 3 * C * ‖w‖ / ν) * enorm Q y := by
+      calc
+        _ = enorm Q (ν • x) := (massNorm_smul hν.le x).symm
+        _ = enorm Q (y - z) := by rw [hx]
+        _ ≤ enorm Q y + enorm Q z := massNorm_sub hQ y z
+        _ ≤ enorm Q y + (3 * C * ‖w‖ / ν) * enorm Q y := add_le_add le_rfl hzlo
+        _ = _ := by ring
+    rw [div_mul_eq_mul_div]
+    exact (div_le_iff₀ (by positivity)).mpr (hh.trans_eq (mul_comm _ _))
+  · change enorm Q y ≤ _
+    have hdiff : (L⁻¹ * (G - ν • L)) *ᵥ x = z := by
+      rw [Matrix.mul_sub, Matrix.mul_smul,
+        nonsing_inv_mul L ((isUnit_iff_isUnit_det _).mp hL), sub_mulVec, smul_mulVec, one_mulVec]
+    have hzhi : enorm Q z ≤ (3 * C * ‖w‖) * enorm Q x := by
+      rw [← hdiff]
+      exact fittedMixedPCDPressureTransport_fullMassBound hfit hC₀ hC ν w x
+    have hy' : y = ν • x + z := by dsimp only [z]; abel
+    calc
+      enorm Q y = enorm Q (ν • x + z) := congrArg (fun v => enorm Q v) hy'
+      _ ≤ enorm Q (ν • x) + enorm Q z := massNorm_add hQ _ _
+      _ ≤ ν * enorm Q x + (3 * C * ‖w‖) * enorm Q x := by
+        rw [massNorm_smul hν.le]
+        exact add_le_add le_rfl hzhi
+      _ = _ := by ring
+
 end
 end ElmanSilvesterWathen.Chapter09

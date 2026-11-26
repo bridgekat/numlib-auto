@@ -125,6 +125,72 @@ private theorem velocityBasisEnergy (x : n → ℝ) :
     _ = _ := by
       simp only [stokesVelocityForm_apply, Elliptic.dirichletForm_self_eq_gradNorm_sq]
 
+set_option maxHeartbeats 1900000 in
+-- The scalar transport estimate is summed over the reconstructed components.
+/-- The physical advective velocity form is bounded in the two viscous
+stiffness energies by the trace Poincaré constant times the wind norm. -/
+theorem fittedMixedPCDVelocityConvection_energy_bound {C : ℝ} (hC₀ : 0 ≤ C)
+    (hC : ∀ u ∈ pcdPressureTestSpace T[R] Γ, ‖u‖ ≤ C * gradNorm u)
+    (w : W) (x y : n → ℝ) :
+    let A := (fittedOutletTaylorHoodMatrices M Γ).velocity
+    |y ⬝ᵥ (fittedMixedPCDVelocityConvection M Γ w *ᵥ x)| ≤
+      C * ‖w‖ * enorm A x * enorm A y := by
+  intro A
+  let c := C * ‖w‖
+  have hv (a : Fin 2) : ‖poissonVolumeValue (U[y] a)‖ ≤ C * gradNorm (U[y] a) :=
+    (norm_fnL_apply_le _).trans (hC _ (velocityComponent_mem M Γ ((φ).equivFun.symm y) a))
+  calc
+    _ = |∑ a, Chapter06.convectionForm R.cell w (U[x] a) (U[y] a)| :=
+      congrArg (fun t : ℝ => |t|) (fittedMixedPCDVelocityConvection_bilinear M Γ w x y)
+    _ ≤ c * √(∑ a, gradNorm (U[x] a) ^ 2) * √(∑ a, gradNorm (U[y] a) ^ 2) :=
+      convectionSum_bound hC₀ w U[x] U[y] hv
+    _ = c * enorm A x * enorm A y := by
+      rw [← velocityBasisEnergy M Γ x, ← velocityBasisEnergy M Γ y]
+
+omit [Fintype I] in
+/-- A nonnegative scalar transport energy on the essential trace kernel
+gives a nonnegative advective energy for the fitted velocity block. -/
+theorem fittedMixedPCDVelocityConvection_nonneg (w : W)
+    (hw : ∀ u ∈ pcdPressureTestSpace T[R] Γ, 0 ≤ Chapter06.convectionForm R.cell w u u)
+    (x : n → ℝ) :
+    0 ≤ x ⬝ᵥ (fittedMixedPCDVelocityConvection M Γ w *ᵥ x) := by
+  rw [fittedMixedPCDVelocityConvection_bilinear M Γ]
+  exact Finset.sum_nonneg fun a _ => hw (U[x] a) (velocityComponent_mem M Γ ((φ).equivFun.symm x) a)
+
+private theorem stiffness_pairing_abs_le {j : Type*} [Fintype j] {A : Matrix j j ℝ}
+    (hA : A.PosDef) (x y : j → ℝ) :
+    |y ⬝ᵥ (A *ᵥ x)| ≤ enorm A x * enorm A y := by
+  have hn (z : j → ℝ) : 0 ≤ z ⬝ᵥ (A *ᵥ z) := by
+    simpa only [star_trivial] using hA.posSemidef.dotProduct_mulVec_nonneg z
+  apply (sq_le_sq₀ (abs_nonneg _) (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))).mp
+  rw [sq_abs, mul_pow, Real.sq_sqrt (hn x), Real.sq_sqrt (hn y), pow_two]
+  simpa only [star_trivial, mul_comm] using hA.star_dotProduct_mulVec_mul_le y x
+
+set_option maxHeartbeats 2100000 in
+-- Add the diffusion contribution and square the physical continuity estimate.
+/-- The actual Oseen momentum block has a common velocity stiffness continuity
+constant at any bounded physical wind. -/
+theorem fittedMixedPCDVelocityOseen_continuity {C ν : ℝ} (hC₀ : 0 ≤ C)
+    (hC : ∀ u ∈ pcdPressureTestSpace T[R] Γ, ‖u‖ ≤ C * gradNorm u)
+    (hν : 0 ≤ ν) (w : W) (hA : (fittedOutletTaylorHoodMatrices M Γ).velocity.PosDef)
+    (x y : n → ℝ) :
+    let A := (fittedOutletTaylorHoodMatrices M Γ).velocity
+    let F := ν • A + fittedMixedPCDVelocityConvection M Γ w
+    (y ⬝ᵥ (F *ᵥ x)) ^ 2 ≤ (ν + C * ‖w‖) ^ 2 * (x ⬝ᵥ (A *ᵥ x)) * (y ⬝ᵥ (A *ᵥ y)) := by
+  intro A F
+  have hn (z : n → ℝ) : 0 ≤ z ⬝ᵥ (A *ᵥ z) := by
+    simpa only [star_trivial] using hA.posSemidef.dotProduct_mulVec_nonneg z
+  have hb : |y ⬝ᵥ (F *ᵥ x)| ≤ (ν + C * ‖w‖) * enorm A x * enorm A y := by
+    dsimp only [F]
+    rw [add_mulVec, smul_mulVec, dotProduct_add, dotProduct_smul, smul_eq_mul]
+    refine (abs_add_le _ _).trans ?_
+    rw [abs_mul, abs_of_nonneg hν]
+    have h := add_le_add (mul_le_mul_of_nonneg_left (stiffness_pairing_abs_le hA x y) hν)
+      (fittedMixedPCDVelocityConvection_energy_bound M Γ hC₀ hC w x y)
+    exact h.trans_eq (by ring)
+  have hs := (sq_le_sq₀ (abs_nonneg _) (by positivity)).mpr hb
+  simpa only [sq_abs, mul_pow, Real.sq_sqrt (hn x), Real.sq_sqrt (hn y)] using hs
+
 set_option maxHeartbeats 3300000 in
 -- Use the trace Poincaré estimate on each component of the physical test.
 /-- In the viscous energy coordinates the assembled momentum convection has
@@ -140,19 +206,13 @@ theorem fittedMixedPCDVelocityConvection_norm_le {C ν : ℝ} (hC₀ : 0 ≤ C)
   let c := C * ‖w‖
   apply pcdOuterNormalizedForm_norm_le (hA.smul hν) _ (by positivity : 0 ≤ c / ν)
   intro x y
-  have hv (a : Fin 2) : ‖poissonVolumeValue (U[y] a)‖ ≤ C * gradNorm (U[y] a) :=
-    (norm_fnL_apply_le _).trans (hC _ (velocityComponent_mem M Γ ((φ).equivFun.symm y) a))
   have hνc (s t : ℝ) : c / ν * (√ν * s) * (√ν * t) = c * s * t := by
     calc
       _ = (c / ν) * (√ν * √ν) * s * t := by ring
       _ = _ := by rw [Real.mul_self_sqrt hν.le, div_mul_cancel₀ _ hν.ne']
   calc
-    _ = |∑ a, Chapter06.convectionForm R.cell w (U[x] a) (U[y] a)| :=
-      congrArg (fun t : ℝ => |t|) (fittedMixedPCDVelocityConvection_bilinear M Γ w x y)
-    _ ≤ c * √(∑ a, gradNorm (U[x] a) ^ 2) * √(∑ a, gradNorm (U[y] a) ^ 2) :=
-      convectionSum_bound hC₀ w U[x] U[y] hv
-    _ = c * enorm A x * enorm A y := by
-      rw [← velocityBasisEnergy M Γ x, ← velocityBasisEnergy M Γ y]
+    _ ≤ c * enorm A x * enorm A y :=
+      fittedMixedPCDVelocityConvection_energy_bound M Γ hC₀ hC w x y
     _ = c / ν * enorm (ν • A) x * enorm (ν • A) y := by
       rw [pcdOuterEnergyNorm_smul A x hν.le, pcdOuterEnergyNorm_smul A y hν.le]
       exact (hνc _ _).symm
