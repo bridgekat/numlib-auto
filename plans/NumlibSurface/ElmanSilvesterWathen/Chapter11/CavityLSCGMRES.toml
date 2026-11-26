@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter11"
+
+[[node]]
+id = 'BoussinesqLSCShearedBounds'
+source = 'elman2014finite, §11.3, physical diagonal-mass LSC right operator in sheared coordinates'
+
+[[node]]
+id = 'boussinesq_lsc_scaledRight_norm'
+source = 'elman2014finite, (11.30), full symmetric-momentum LSC contraction with exact buoyancy'
+
+[[node]]
+id = 'boussinesq_scaledRight_gmres_relaxed'
+source = 'elman2014finite, §11.3, relaxed polynomial bound for the original right GMRES operator'
+
+[[node]]
+id = 'boussinesq_lsc_inexact_scaledRight_norm'
+source = 'elman2014finite, §11.3, fixed linear inexact LSC right application tolerance'
+
+[[node]]
+id = 'boussinesq_lsc_scaledRight_numericalRange'
+source = 'elman2014finite, §11.3, field of values of the unrelaxed scaled LSC operator'
+
+[[node]]
+id = 'cavityQ2Nodal_lsc_zeroWind_of_stiffness_le'
+source = 'elman2014finite, (9.45) and §11.3, assembled wind-free cavity LSC bound'
+
+[[node]]
+id = 'cavityQ2Nodal_lsc_zeroWind_smallStep'
+source = 'elman2014finite, §11.3, positive timestep threshold on any fixed fitted cavity mesh'
+
+[[node]]
+id = 'cavityQ2Nodal_lsc_zeroWind_quadraticStep'
+source = 'elman2014finite, §11.3, common nodal LSC GMRES rate with quadratically scaled timesteps'

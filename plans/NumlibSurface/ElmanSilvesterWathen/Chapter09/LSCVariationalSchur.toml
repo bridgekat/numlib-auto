@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = 'weightedDivergenceLift'
+source = 'elman2014finite, §9.2.3, weighted transpose-divergence lift'
+
+[[node]]
+id = 'weightedDivergenceLift_min_energy'
+source = 'elman2014finite, §9.2.3, variational inverse Schur form'
+
+[[node]]
+id = 'leastSquaresCommutator_inv_compare_schur'
+source = 'elman2014finite, (9.45), inverse LSC Schur comparison for SPD momentum'

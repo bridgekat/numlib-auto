@@ -245,11 +245,15 @@ operator residual tolerances. The ideal exact-Schur reference at zero wind
 has a uniform field of values in sheared inverse-block residual coordinates,
 including the explicit fitted unit-cavity strip family. Fixed linear inexact
 applications meeting the scaled defect bound contract in those coordinates.
-Uniform practical PCD and LSC rates, variable inner solves, and boundary-adjusted
-spectrum at small weights on general meshes remain open.
+For the actual diagonal-mass LSC factor at zero wind, a variational Schur
+comparison gives a common sheared residual GMRES rate at quadratic timesteps
+and a sufficient fixed linear application tolerance. Uniform practical rates
+for PCD, LSC with wind, general boundary weights and Euclidean GMRES remain
+open. Variable inner solves remain separate.
 Figure 11.11 reports measurements.'''
 deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
         'boussinesq_lsc_solve', 'boussinesq_rightPreconditioned', 'fittedCavityPCD_spectrum_annulus',
         'fittedCavityLSC_finite_spectrum_annulus', 'cavityQ2NodalLSC_spectrum_quadraticStep',
         'cavityQ2BoundaryLSC_isUnit_family', 'cavityTwoSquareBoundaryLSC_spectrum_quadraticStep',
-        'cavityQ2NodalLSC_inexactGMRES', 'cavityStrip_ideal_zeroWind_uniform']
+        'cavityQ2NodalLSC_inexactGMRES', 'cavityStrip_ideal_zeroWind_uniform',
+        'cavityQ2Nodal_lsc_zeroWind_quadraticStep']
