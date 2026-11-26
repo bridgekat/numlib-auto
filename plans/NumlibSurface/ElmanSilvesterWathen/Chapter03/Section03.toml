@@ -206,10 +206,12 @@ the constant pressure kernel. A connected physical plate cover gives the
 global kernel and a fixed-mesh mean-zero inf–sup bound. Sliding indices
 verify tensor-slot coverage and overlap from physical local plate data.
 Comparable-width plates have a uniform physical local fluctuation test.
-The global uniform Taylor–Hood bound still needs a disjoint physical plate
-partition or an alternative uniform assembly and an energy-bounded coarse
-divergence lift. Construction directly from arbitrary tensor grid knots and
-the Q₂–P_{−1} stability result remain open.
+On disjoint physical plate tilings the assembled tests control the orthogonal
+global fluctuation and annihilate tile constants. Paired long-axis indices give
+disjoint coverage from the physical incidence data. The mesh-uniform enclosed
+inf–sup bound follows given an energy-bounded conforming lift of the tile
+divergence moments. Constructing this lift, constructing the physical incidences
+from arbitrary tensor grid knots, and Q₂–P_{−1} stability remain open.
 '''
 source = 'elman2014finite, §3.3.4, (3.100)'
 deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
@@ -251,7 +253,9 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "stokesBrickTaylorHoodScaledPlateRows_kernel", "stokesBrickTaylorHoodPlatePatch_row",
         "stokesBrickTaylorHood_finiteMeshInfSup_of_plateCover", "stokesBrickTaylorHoodTensorPlateCover",
         "StokesBrickTaylorHoodPlatePatch.ofNodalIncidences",
-        "stokesBrickTaylorHood_uniformPlateFluctuation"]
+        "stokesBrickTaylorHood_uniformPlateFluctuation",
+        "stokesBrickTaylorHoodPairedTensorTiles", "stokesBrickTaylorHood_uniformTileFluctuation",
+        "stokesBrickTaylorHood_uniformInfSup_of_tileFluxLift"]
 
 [[node]]
 id = 'q1p0MacroelementCellIntegral_eq_cartesian'

@@ -109,6 +109,37 @@ theorem stokesBrickTaylorHoodPlateHat_smul_pressureForm_eq_fluctuation
     P.fluctuation q x * (t • stokesDivergence Ω w) x
   rw [hx, Pi.smul_apply, smul_eq_mul, mul_left_comm]
 
+/-- A scaled physical plate hat has zero total weak divergence over its
+own plate. This follows from the constant row of the exact plate operator. -/
+theorem stokesBrickTaylorHoodPlateHat_integral_divergence_eq_zero (a i j : Fin 3) (t : ℝ) :
+    let w : StokesVelocity Ω := PiLp.single 2 a (stokesBrickTaylorHoodScalarHat M (P.test i j)).val
+    (∫ x in (P.domain : Set V), stokesDivergence Ω (t • w) x) = 0 := by
+  intro w
+  have hrow : stokesPressureForm Ω (stokesBrickTaylorHoodPressure M (fun _ => 1)) w = 0 := by
+    have hr : 216 * stokesPressureForm Ω (stokesBrickTaylorHoodPressure M (fun _ => 1)) w = 0 :=
+      (stokesBrickTaylorHoodPlatePatch_row M P (fun _ => 1) a i j).trans
+        ((stokesBrickTaylorHoodScaledPlateRows_kernel _ _).2 ⟨1, fun _ _ _ => rfl⟩ a i j)
+    exact (mul_eq_zero.mp hr).resolve_left (by norm_num)
+  have he := platePairing_eq_integral P (fun _ => 1) a i j
+  change stokesPressureForm Ω (stokesBrickTaylorHoodPressure M (fun _ => 1)) w = _ at he
+  rw [hrow, P.pressure_const, one_smul] at he
+  have h1 : (stokesConstantPressure P.domain : V → ℝ) =ᵐ[μP] fun _ => 1 :=
+    (memLp_const (1 : ℝ)).coeFn_toLp
+  have hz : (∫ x in (P.domain : Set V), stokesDivergence Ω w x) = 0 := by
+    refine (integral_congr_ae ?_).trans he.symm
+    exact h1.mono fun x hx => by
+      change stokesDivergence Ω w x = stokesConstantPressure P.domain x * stokesDivergence Ω w x
+      rw [hx, one_mul]
+  rw [(stokesDivergence Ω).map_smul]
+  have hm : μP ≤ μΩ := Measure.restrict_mono P.domain_le le_rfl
+  calc
+    _ = ∫ x in (P.domain : Set V), t * stokesDivergence Ω w x := by
+      apply integral_congr_ae
+      filter_upwards [(Lp.coeFn_smul t (stokesDivergence Ω w)).filter_mono (ae_mono hm)]
+        with x hx
+      rw [hx, Pi.smul_apply, smul_eq_mul]
+    _ = 0 := by rw [integral_const_mul, hz, mul_zero]
+
 end LocalPairing
 
 private theorem gradient_smul {Ω : Opens V} (s : ℝ) (v : StokesVelocity Ω) :

@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesBrickPairedCellSlot'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'stokesBrickTaylorHoodPairedTensorTiles'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'

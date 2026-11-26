@@ -1,0 +1,73 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.tile'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.cell_notMem_range_of_ne'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.disjoint'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.elementPartition'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.volume_restrict_eq_sum'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.integral_eq_sum'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.pressureMean'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.coarseHat'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.coarseExpansion'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.coarseSpace'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.coarseSpace_complete'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.coarseExpansion_ae'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.starProjection_eq_coarseExpansion'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.coarseExpansion_norm_sq'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.pressureMean_sum_volume_eq_zero'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.pressureForm_coarseExpansion'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTilePartition.fluctuation_norm_sq'
+source = 'elman2014finite, §3.3.4 and (3.123)–(3.129)'

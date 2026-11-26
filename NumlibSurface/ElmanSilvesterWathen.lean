@@ -270,6 +270,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlateCoeffici
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlateMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlateEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlateFluctuation
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTilePressure
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPairedTiles
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileAssembly
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodApproximation
@@ -1284,8 +1288,11 @@ GMRES bound for exact invertible block preconditioning.
   The tensor indices supply coverage and overlap from the physical plate
   incidences. See `Chapter03.BrickTaylorHoodTensorCover`.
   Comparable-width plates have a uniform physical pressure-fluctuation test.
-  Mesh-wide stability still needs a disjoint macroelement construction and
-  an energy-bounded coarse divergence lift.
+  Disjoint physical plates give the assembled energy and global fluctuation
+  estimate, with an orthogonal coarse pressure projection by tile averages.
+  Paired long-axis slots produce a disjoint tiling from the physical incidences.
+  The uniform inf–sup bound on this class follows from an energy-bounded coarse
+  lift of the prescribed tile divergence moments.
 * **Section 4.2** (reading). The enclosed-flow lower bound (4.9) is on the
   mass-orthogonal complement of the hydrostatic pressure line. The ideal
   three-step MINRES bound allows earlier convergence.
