@@ -15,3 +15,11 @@ source = 'elman2014finite, (1.102), local form of (3.137)'
 [[node]]
 id = 'exists_lemma_3_15_dual_norm_locally_weighted'
 source = 'elman2014finite, local form of (3.137)'
+
+[[node]]
+id = 'stokesRectangleWeightedPressureGradient_le_meshSize_mul'
+source = 'elman2014finite, (3.137), comparison to the maximum-edge pressure defect'
+
+[[node]]
+id = 'exists_lemma_3_15_meanFree_dual_norm_locally_weighted'
+source = 'elman2014finite, (3.137), locally weighted estimate for the pressure quotient'

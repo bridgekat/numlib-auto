@@ -9,6 +9,14 @@ id = 'stokesRectangleQ1VelocityTestSpace_le_mixed'
 source = 'elman2014finite, (3.104), enclosed velocity subspace'
 
 [[node]]
+id = 'stokesPressure_norm_le_meanFree_add_flux'
+source = 'elman2014finite, (3.28) and Lemma 3.15, physical outlet control of the pressure constant'
+
+[[node]]
+id = 'exists_lemma_3_15_mixed_dual_norm_locally_weighted_of_flux'
+source = 'elman2014finite, Lemma 3.15, recover the constant pressure with a physical outlet flux'
+
+[[node]]
 id = 'exists_stokesRectangleQ1Projection_fullPressureControl_of_flux'
 source = 'elman2014finite, (3.135) and (3.139), full pressure with an outlet'
 

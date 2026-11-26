@@ -55,10 +55,115 @@ variable [IsFiniteMeasure (volume.restrict (Ω : Set V))]
 local notation "c" => stokesConstantPressure Ω
 local notation "Q₀" => stokesMeanZeroPressure Ω
 
-private theorem pressure_constant_eq_zero_on_enclosed (v : X₀) :
-    stokesPressureForm Ω c (v : U) = 0 := by
-  exact (mem_stokesMeanZeroPressure_iff_inner Ω _).mp
-    (stokesDivergence_mem_meanZero_of_zeroBoundary v)
+set_option maxHeartbeats 3500000 in
+-- The constant mode is tested by the physical flux of a velocity in the subspace.
+/-- A positive outward flux test controls the full pressure by its
+volume mean-free part and its restricted divergence dual norm. -/
+theorem stokesPressure_norm_le_meanFree_add_flux
+    {B : BoundaryData Ω} (T : B.TraceFamily) {X : Submodule ℝ U}
+    {K δ : ℝ} (hδ : 0 < δ) (w : X)
+    (hwN : ‖w‖ ≤ K) (hwF : δ ≤ stokesBoundaryFlux Ω B T (w : U)) (p : P) :
+    let z := stokesPressureMeanZeroProjection Ω p
+    let G := (stokesPressureForm Ω p).comp X.subtypeL
+    ‖p‖ ≤ ‖z‖ + (‖c‖ * (K / δ)) * (‖G‖ + ‖stokesPressureForm Ω‖ * ‖z‖) := by
+  intro z G
+  let F := stokesPressureForm Ω
+  let t := ⟪c, p⟫_ℝ / ⟪c, c⟫_ℝ
+  have hz : z = p - t • c := rfl
+  have hsplit : t • c = p - z := by rw [hz, sub_sub_cancel]
+  have hw : δ ≤ ‖F c (w : U)‖ := by
+    change δ ≤ ‖stokesPressureForm Ω c (w : U)‖
+    rw [stokesPressureForm_one_eq_boundaryFlux Ω B T c (memLp_const (1 : ℝ)).coeFn_toLp]
+    exact hwF.trans (le_abs_self _)
+  have ht : ‖t‖ ≤ (K / δ) * (‖G‖ + ‖F‖ * ‖z‖) := by
+    have hb : ‖t‖ * δ ≤ (‖G‖ + ‖F‖ * ‖z‖) * K := calc
+      _ ≤ ‖t‖ * ‖F c (w : U)‖ := mul_le_mul_of_nonneg_left hw (norm_nonneg _)
+      _ = ‖F (t • c) (w : U)‖ := by rw [map_smul, smul_apply, smul_eq_mul, norm_mul]
+      _ ≤ ‖G w‖ + ‖F z (w : U)‖ := by
+        rw [hsplit, map_sub, sub_apply]
+        exact norm_sub_le _ _
+      _ ≤ ‖G‖ * ‖w‖ + (‖F‖ * ‖z‖) * ‖w‖ :=
+        add_le_add (G.le_opNorm w) (F.le_opNorm₂ z (w : U))
+      _ = (‖G‖ + ‖F‖ * ‖z‖) * ‖w‖ := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left hwN (by positivity)
+    convert (le_div_iff₀ hδ).mpr hb using 1
+    ring
+  calc
+    _ = ‖z + t • c‖ := congrArg norm (by rw [hsplit, add_sub_cancel])
+    _ ≤ ‖z‖ + ‖t • c‖ := norm_add_le _ _
+    _ ≤ ‖z‖ + ‖c‖ * ((K / δ) * (‖G‖ + ‖F‖ * ‖z‖)) := by
+      rw [norm_smul, mul_comm ‖t‖]
+      exact add_le_add le_rfl (mul_le_mul_of_nonneg_left ht (norm_nonneg _))
+    _ = _ := by ring
+
+set_option maxHeartbeats 5500000 in
+-- The mean-free test is enclosed and the constant test uses the physical mixed trace.
+/-- The mixed weak inf–sup estimate with the locally weighted pressure
+defect. The constant is fixed by the aspect bound and the common norm
+and flux bounds of the mixed tests. Every weak H¹ pressure is allowed. -/
+theorem exists_lemma_3_15_mixed_dual_norm_locally_weighted_of_flux
+    {B : BoundaryData Ω} (T : B.TraceFamily) (Γ : Set V)
+    (hreg : interior (closure (Ω : Set V)) = (Ω : Set V))
+    {ρ L r K δ : ℝ} (hρ : 0 ≤ ρ) (hL : 0 ≤ L) (hr : 0 ≤ r)
+    (hΩ : (Ω : Set V) ⊆ Metric.ball 0 r) (hK : 0 ≤ K) (hδ : 0 < δ)
+    (hdiv : ∀ p : Q₀, ∃ u : X₀, ‖u‖ ≤ L * ‖p‖ ∧
+      ‖p‖ ^ 2 ≤ stokesPressureForm Ω (p : P) u) :
+    ∃ c₁ > 0, ∃ c₂ > 0, ∀ {I : Type*} [Fintype I] (M : PoissonRectangleQ1Mesh Ω I)
+      (_S : PoissonRectangleSideRefinement M), (∀ i, (M.cells i).aspect ≤ ρ) →
+      (∃ w : stokesRectangleQ1MixedTestSpace M T Γ,
+        ‖w‖ ≤ K ∧ δ ≤ stokesBoundaryFlux Ω B T (w : U)) →
+      ∀ p : SobolevEuclidean 2 1 2 Ω,
+        c₁ * ‖weakDeriv p 0‖ - c₂ * stokesRectangleWeightedPressureGradient M p ≤
+          ‖(stokesPressureForm Ω (weakDeriv p 0)).comp
+            (stokesRectangleQ1MixedTestSpace M T Γ).subtypeL‖ := by
+  obtain ⟨a, ha, d, hd, hmean⟩ :=
+    exists_lemma_3_15_meanFree_dual_norm_locally_weighted ρ L r hρ hL hr
+  let A := (1 + d) / a
+  have hA : 0 < A := div_pos (add_pos zero_lt_one hd) ha
+  let J := ‖c‖ * (K / δ)
+  have hJ : 0 ≤ J := mul_nonneg (norm_nonneg _) (div_nonneg hK hδ.le)
+  let F := stokesPressureForm Ω
+  let D := A + J * (1 + ‖F‖ * A)
+  have hD : 0 < D := add_pos_of_pos_of_nonneg hA (mul_nonneg hJ
+    (add_nonneg zero_le_one (mul_nonneg (norm_nonneg _) hA.le)))
+  refine ⟨D⁻¹, inv_pos.mpr hD, 1, zero_lt_one, ?_⟩
+  intro I _ M S hshape hflux p
+  let X := stokesRectangleQ1MixedTestSpace M T Γ
+  let hI := M.triangulation.interiorEdgesSubset_of_regularOpen hreg
+  have hcover : frontier (Ω : Set V) ⊆
+      M.essentialSides (poissonRectangleDirichletSides M S) := by
+    rw [poissonRectangleDirichletSides_essential_eq_triangular,
+      M.triangulation.frontier_eq_iUnion_boundaryEdges_of_regularOpen hreg]
+    rfl
+  have hY : stokesRectangleQ1VelocityTestSpace M S hI ≤ X :=
+    stokesRectangleQ1VelocityTestSpace_le_mixed M S hI hcover T Γ
+  let p₀ := weakDeriv p 0
+  let z := stokesPressureMeanZeroProjection Ω p₀
+  let G := (stokesPressureForm Ω p₀).comp X.subtypeL
+  let W := stokesRectangleWeightedPressureGradient M p
+  let E := ‖G‖ + W
+  have hW : 0 ≤ W := Real.sqrt_nonneg _
+  have hG : ‖G‖ ≤ E := le_add_of_nonneg_right hW
+  have hq := hmean M S hI X hY hcover hshape hΩ hdiv p
+  change a * ‖z‖ - d * W ≤ ‖G‖ at hq
+  have hz : ‖z‖ ≤ A * E := by
+    change ‖z‖ ≤ ((1 + d) / a) * E
+    rw [div_mul_eq_mul_div, le_div_iff₀ ha, mul_comm ‖z‖]
+    dsimp only [E]
+    nlinarith only [hq, hW, mul_nonneg hd.le (norm_nonneg G)]
+  obtain ⟨w, hwN, hwF⟩ := hflux
+  have hb : ‖p₀‖ ≤ ‖z‖ + J * (‖G‖ + ‖F‖ * ‖z‖) :=
+    stokesPressure_norm_le_meanFree_add_flux T hδ w hwN hwF p₀
+  have hp : ‖p₀‖ ≤ D * E := calc
+    _ ≤ A * E + J * (E + ‖F‖ * (A * E)) :=
+      hb.trans (add_le_add hz (mul_le_mul_of_nonneg_left
+        (add_le_add hG (mul_le_mul_of_nonneg_left hz (norm_nonneg F))) hJ))
+    _ = _ := by dsimp only [D]; ring
+  change D⁻¹ * ‖p₀‖ - 1 * W ≤ ‖G‖
+  have hp' : ‖p₀‖ / D ≤ E := (div_le_iff₀ hD).mpr (hp.trans_eq (mul_comm D E))
+  rw [inv_mul_eq_div, one_mul]
+  dsimp only [E] at hp'
+  linarith only [hp']
 
 set_option maxHeartbeats 7500000 in
 -- The enclosed pressure estimate is transferred between two different velocity subtypes.
@@ -82,106 +187,38 @@ theorem exists_stokesRectangleQ1Projection_fullPressureControl_uniform_of_flux
         β * ‖p‖ ≤ ‖(stokesPressureForm Ω (p : P)).comp
           (stokesRectangleQ1MixedTestSpace N T Γ).subtypeL‖ +
             Real.sqrt (stokesRectanglePressureProjectionForm N p p) := by
-  obtain ⟨a, ha₀, d, hd₀, htest⟩ :=
-    exists_lemma_3_15_dual_norm_locally_weighted ρ L r (zero_le_one.trans hρ) hL hr
+  obtain ⟨a, ha, d, hd, hweak⟩ :=
+    exists_lemma_3_15_mixed_dual_norm_locally_weighted_of_flux T Γ hreg
+      (zero_le_one.trans hρ) hL hr hΩ hK hδ hdiv
   obtain ⟨D, hD, hinv⟩ := exists_stokesRectangleQ1Projection_inverse_locally_weighted
-  let qFactor := (1 + d * (D * ρ)) / a
-  have hqFactor : 0 < qFactor := by dsimp [qFactor]; positivity
-  let Bnorm := ‖stokesPressureForm Ω‖
-  let F := qFactor + ‖c‖ * (K / δ) * (1 + Bnorm * qFactor)
-  have hF : 0 < F := by dsimp [F, Bnorm]; positivity
-  refine ⟨F⁻¹, inv_pos.mpr hF, ?_⟩
-  intro I _ N S ha hflux p
+  let A := D * ρ
+  have hA : 0 ≤ A := mul_nonneg hD.le (zero_le_one.trans hρ)
+  let C := 1 + d * A
+  have hC : 0 < C := add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg hd.le hA)
+  refine ⟨a / C, div_pos ha hC, ?_⟩
+  intro I _ N S hshape hflux p
   let X := stokesRectangleQ1MixedTestSpace N T Γ
-  let hI := N.triangulation.interiorEdgesSubset_of_regularOpen hreg
-  let Y := stokesRectangleQ1VelocityTestSpace N S hI
-  have hcover : frontier (Ω : Set V) ⊆
-      N.essentialSides (poissonRectangleDirichletSides N S) := by
-    rw [poissonRectangleDirichletSides_essential_eq_triangular,
-      N.triangulation.frontier_eq_iUnion_boundaryEdges_of_regularOpen hreg]
-    rfl
-  have hY : Y ≤ X := stokesRectangleQ1VelocityTestSpace_le_mixed N S hI hcover T Γ
-  have hy0 : Y ≤ X₀ := stokesRectangleQ1VelocityTestSpace_le_zeroBoundary N S hI hcover
-  let t := ⟪c, (p : P)⟫_ℝ / ⟪c, c⟫_ℝ
-  let z := stokesPressureMeanZeroProjection Ω (p : P)
-  have hz : z = (p : P) - t • c := rfl
-  have hQc : c ∈ stokesRectangleQ1PressureSpace N := stokesConstantPressure_mem_rectangleQ1 N
-  have hQz : z ∈ stokesRectangleQ1PressureSpace N := hz ▸
-    (show (p : P) - t • c ∈ stokesRectangleQ1PressureSpace N from
-      (stokesRectangleQ1PressureSpace N).sub_mem p.property
-        ((stokesRectangleQ1PressureSpace N).smul_mem t hQc))
-  have hz₀ := stokesPressureMeanZeroProjection_mem Ω (p : P)
-  let G := (stokesPressureForm Ω (p : P)).comp X.subtypeL
-  let g := ‖stokesRectanglePressureFluctuation N (p : P)‖
-  let E := ‖G‖ + g
-  have hg : 0 ≤ g := norm_nonneg _
-  have hE : 0 ≤ E := add_nonneg (norm_nonneg _) hg
-  have hfl : stokesRectanglePressureFluctuation N z =
-      stokesRectanglePressureFluctuation N (p : P) := by
-    rw [hz, map_sub, map_smul, stokesRectanglePressureFluctuation_constant, smul_zero, sub_zero]
-  obtain ⟨s, hs, hsZ⟩ := hQz
-  have hsZ' : weakDeriv s 0 = z := hsZ
-  have hinf := htest N S hI Y le_rfl hcover ha hΩ hdiv s (hsZ'.symm ▸ hz₀)
-  have hw := hinv N ⟨s, hs⟩ hρ ha
-  change stokesRectangleWeightedPressureGradient N s ≤ D * ρ *
-    ‖stokesRectanglePressureFluctuation N (weakDeriv s 0)‖ at hw
-  rw [hsZ', hfl] at hw
-  rw [hsZ'] at hinf
-  have hGy : ‖(stokesPressureForm Ω z).comp Y.subtypeL‖ ≤ ‖G‖ := by
-    apply opNorm_le_bound _ (norm_nonneg G)
-    intro v
-    change ‖stokesPressureForm Ω z v‖ ≤ ‖G‖ * ‖v‖
-    have h0 : stokesPressureForm Ω c (v : U) = 0 :=
-      pressure_constant_eq_zero_on_enclosed ⟨(v : U), hy0 v.property⟩
-    rw [hz, map_sub, sub_apply, map_smul, smul_apply, h0, smul_zero, sub_zero]
-    exact G.le_opNorm (Submodule.inclusion hY v)
-  have hzNorm : ‖z‖ ≤ qFactor * E := by
-    have h1 := hinf.trans hGy
-    have h2 := mul_le_mul_of_nonneg_left hw hd₀.le
-    change d * stokesRectangleWeightedPressureGradient N s ≤ d * (D * ρ * g) at h2
-    have h3 := mul_nonneg (mul_nonneg hd₀.le (mul_nonneg hD.le (zero_le_one.trans hρ)))
-      (norm_nonneg G)
-    change ‖z‖ ≤ ((1 + d * (D * ρ)) / a) * E
-    rw [div_mul_eq_mul_div, le_div_iff₀ ha₀]
-    dsimp only [E]
-    nlinarith only [h1, h2, h3, hg]
-  obtain ⟨w, hwN, hwF⟩ := hflux
-  have hwPair : δ ≤ ‖stokesPressureForm Ω c (w : U)‖ := by
-    rw [stokesPressureForm_one_eq_boundaryFlux Ω B T c (memLp_const (1 : ℝ)).coeFn_toLp]
-    exact hwF.trans (le_abs_self _)
-  have htSplit : t • c = (p : P) - z := by rw [hz, sub_sub_cancel]
-  have htNorm : ‖t‖ ≤ (K / δ) * (1 + Bnorm * qFactor) * E := by
-    have hb : ‖t‖ * δ ≤ (‖G‖ + Bnorm * ‖z‖) * K := calc
-      _ ≤ ‖t‖ * ‖stokesPressureForm Ω c (w : U)‖ :=
-        mul_le_mul_of_nonneg_left hwPair (norm_nonneg _)
-      _ = ‖stokesPressureForm Ω (t • c) (w : U)‖ := by
-        rw [map_smul, smul_apply, smul_eq_mul, norm_mul]
-      _ ≤ ‖G w‖ + ‖stokesPressureForm Ω z (w : U)‖ := by
-        rw [htSplit, map_sub, sub_apply]
-        exact norm_sub_le _ _
-      _ ≤ ‖G‖ * ‖w‖ + (Bnorm * ‖z‖) * ‖w‖ :=
-        add_le_add (G.le_opNorm w) ((stokesPressureForm Ω).le_opNorm₂ z (w : U))
-      _ = (‖G‖ + Bnorm * ‖z‖) * ‖w‖ := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left hwN (by dsimp only [Bnorm]; positivity)
-    have hf := hb.trans (mul_le_mul_of_nonneg_right
-      (add_le_add (le_add_of_nonneg_right hg)
-        (mul_le_mul_of_nonneg_left hzNorm (by dsimp only [Bnorm]; positivity))) hK)
-    convert (le_div_iff₀ hδ).mpr hf using 1
-    ring
-  have hpNorm : ‖p‖ ≤ F * E := by
-    change ‖(p : P)‖ ≤ _
-    calc
-      _ = ‖z + t • c‖ := congrArg norm (by rw [htSplit, add_sub_cancel])
-      _ ≤ ‖z‖ + ‖t • c‖ := norm_add_le _ _
-      _ ≤ qFactor * E + ‖c‖ * ((K / δ) * (1 + Bnorm * qFactor) * E) := by
-        rw [norm_smul, mul_comm ‖t‖]
-        exact add_le_add hzNorm (mul_le_mul_of_nonneg_left htNorm (norm_nonneg _))
-      _ = F * E := by dsimp only [F]; ring
-  change F⁻¹ * ‖p‖ ≤ ‖G‖ + Real.sqrt (stokesRectanglePressureProjectionForm N p p)
+  let F := (stokesPressureForm Ω (p : P)).comp X.subtypeL
+  let W := ‖stokesRectanglePressureFluctuation N (p : P)‖
+  obtain ⟨s, hs, hs₀⟩ := p.property
+  have hsval : weakDeriv s 0 = (p : P) := hs₀
+  have hgrad := hinv N ⟨s, hs⟩ hρ hshape
+  change stokesRectangleWeightedPressureGradient N s ≤
+    A * ‖stokesRectanglePressureFluctuation N (weakDeriv s 0)‖ at hgrad
+  rw [hsval] at hgrad
+  have hdual := hweak N S hshape hflux s
+  rw [hsval] at hdual
+  change a * ‖p‖ - d * stokesRectangleWeightedPressureGradient N s ≤ ‖F‖ at hdual
+  have hgrad' : d * stokesRectangleWeightedPressureGradient N s ≤ d * (A * W) :=
+    mul_le_mul_of_nonneg_left hgrad hd.le
+  have hb : a * ‖p‖ ≤ C * (‖F‖ + W) := by
+    dsimp only [C]
+    nlinarith only [hdual, hgrad', mul_nonneg (mul_nonneg hd.le hA) (norm_nonneg F),
+      show 0 ≤ W from norm_nonneg _]
   rw [stokesRectanglePressureProjectionForm_self]
-  change F⁻¹ * ‖p‖ ≤ ‖G‖ + Real.sqrt (g ^ 2)
-  rw [Real.sqrt_sq hg, ← show E = ‖G‖ + g from rfl, inv_mul_eq_div, div_le_iff₀ hF, mul_comm]
-  exact hpNorm
+  change (a / C) * ‖p‖ ≤ ‖F‖ + Real.sqrt (W ^ 2)
+  rw [Real.sqrt_sq (norm_nonneg _), div_mul_eq_mul_div, div_le_iff₀ hC]
+  exact hb.trans_eq (mul_comm _ _)
 
 set_option maxHeartbeats 2400000 in
 -- Specialization elaborates the family of discrete pressure subtypes.

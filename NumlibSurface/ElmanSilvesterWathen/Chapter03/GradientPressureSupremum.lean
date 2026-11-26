@@ -58,7 +58,39 @@ private theorem dualNorm_le_iSup_div_gradient {Y : Type*}
 
 local notation "V" => FlowSpace 2
 
-set_option synthInstance.maxHeartbeats 170000 in
+set_option maxHeartbeats 2800000 in
+-- The gradient norm is compared on the two physical velocity carriers.
+/-- Under velocity coercivity, the supremum with the physical gradient
+denominator bounds the dual norm with the full Sobolev denominator. -/
+theorem dualNorm_le_stokesGradientSupremum
+    {Ω : Opens V} (Xh : Submodule ℝ (StokesVelocity Ω))
+    {α : ℝ} (hα : 0 < α)
+    (hcoer : ∀ v : Xh, α * ‖v‖ ^ 2 ≤ stokesVelocityForm Ω v v)
+    (F : Xh →L[ℝ] ℝ) :
+    ‖F‖ ≤ ⨆ v : Xh, F v /
+      Real.sqrt (stokesVelocityForm Ω (v : StokesVelocity Ω) (v : StokesVelocity Ω)) := by
+  let g (v : Xh) := Real.sqrt (stokesVelocityForm Ω (v : StokesVelocity Ω) (v : StokesVelocity Ω))
+  have hg (v : Xh) : 0 ≤ g v := Real.sqrt_nonneg _
+  refine dualNorm_le_iSup_div_gradient F g hg (D := (Real.sqrt α)⁻¹) ?_ ?_ ?_
+  · intro v
+    change g v ≤ ‖(v : StokesVelocity Ω)‖
+    dsimp only [g]
+    rw [stokesVelocityForm_apply, PiLp.norm_eq_of_L2]
+    apply Real.sqrt_le_sqrt
+    simp only [Elliptic.dirichletForm_self_eq_gradNorm_sq]
+    exact Finset.sum_le_sum fun a _ => (sq_le_sq₀ (gradNorm_nonneg _) (norm_nonneg _)).mpr
+      (gradNorm_le_norm ((v : StokesVelocity Ω) a))
+  · intro v
+    dsimp only [g]
+    simp only [Submodule.coe_neg, map_neg, neg_apply, neg_neg]
+  · intro v
+    have hv := hcoer v
+    have hs := Real.sqrt_le_sqrt hv
+    rw [Real.sqrt_mul hα.le, Real.sqrt_sq (norm_nonneg _)] at hs
+    have ht := (le_div_iff₀' (Real.sqrt_pos.mpr hα)).mpr hs
+    rw [div_eq_inv_mul] at ht
+    exact ht
+
 set_option maxHeartbeats 4500000 in
 -- The trace-preserving interpolation and the gradient quotient use two different norms.
 /-- **Lemma 3.15** for full homogeneous exterior data. The supremum
@@ -84,27 +116,8 @@ theorem lemma_3_15_enclosed
   obtain ⟨c₁, h₁, c₂, h₂, hweak⟩ := exists_lemma_3_15_dual_norm_uniform ρ L hρ hL
   obtain ⟨α, hα, hcoer⟩ := exists_stokesZeroBoundaryVelocity_coercivity hr hΩ
   refine ⟨c₁, h₁, c₂, h₂, fun p hp => (hweak M R Xh hX tr hmem ha hh hdiv p hp).trans ?_⟩
-  let g (v : Xh) := Real.sqrt (stokesVelocityForm Ω (v : StokesVelocity Ω) (v : StokesVelocity Ω))
-  have hg (v : Xh) : 0 ≤ g v := Real.sqrt_nonneg _
-  refine dualNorm_le_iSup_div_gradient _ g hg (D := (Real.sqrt α)⁻¹) ?_ ?_ ?_
-  · intro v
-    change g v ≤ ‖(v : StokesVelocity Ω)‖
-    dsimp only [g]
-    rw [stokesVelocityForm_apply, PiLp.norm_eq_of_L2]
-    apply Real.sqrt_le_sqrt
-    simp only [Elliptic.dirichletForm_self_eq_gradNorm_sq]
-    exact Finset.sum_le_sum fun a _ => (sq_le_sq₀ (gradNorm_nonneg _) (norm_nonneg _)).mpr
-      (gradNorm_le_norm ((v : StokesVelocity Ω) a))
-  · intro v
-    dsimp only [g]
-    simp only [Submodule.coe_neg, map_neg, neg_apply, neg_neg]
-  · intro v
-    have hv := hcoer (v : StokesVelocity Ω) (hX v.property)
-    have hs := Real.sqrt_le_sqrt hv
-    rw [Real.sqrt_mul hα.le, Real.sqrt_sq (norm_nonneg _)] at hs
-    have ht := (le_div_iff₀' (Real.sqrt_pos.mpr hα)).mpr hs
-    rw [div_eq_inv_mul] at ht
-    exact ht
+  exact dualNorm_le_stokesGradientSupremum Xh hα
+    (fun v => hcoer (v : StokesVelocity Ω) (hX v.property)) _
 
 end
 end ElmanSilvesterWathen.Chapter03

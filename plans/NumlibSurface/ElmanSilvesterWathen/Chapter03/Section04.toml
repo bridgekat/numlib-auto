@@ -70,7 +70,7 @@ deps = ["definition_3_5", "lemma_3_12", "stabilizedStokesMixedForm", "piecewiseC
 [[node]]
 id = 'lemma_3_15'
 kind = 'theorem'
-desc = 'On the uniform square grid, with continuous H¹ discrete pressures in the chosen gauge and velocity space admitting the boundary-preserving stable quasi-interpolant with first-order L² approximation used in the proof, sup_{v_h≠0} b(v_h,q_h)/‖∇v_h‖≥c₁‖q_h‖−c₂ h‖∇q_h‖. Require continuous inf-sup and the Q₁ velocity approximation property. The enclosed pressure-gradient supremum is proved by lemma_3_15_enclosed. The locally weighted bound uses the individual cell sizes of fitted rectangular meshes. The mixed-boundary extension requires control of the integration-by-parts boundary term.'
+desc = 'On the uniform square grid, with continuous H¹ discrete pressures in the chosen gauge and velocity space admitting the boundary-preserving stable quasi-interpolant with first-order L² approximation used in the proof, sup_{v_h≠0} b(v_h,q_h)/‖∇v_h‖≥c₁‖q_h‖−c₂ h‖∇q_h‖. Require continuous inf-sup and the Q₁ velocity approximation property. The enclosed pressure-gradient supremum is proved by lemma_3_15_enclosed. The locally weighted bound uses the individual cell sizes of fitted rectangular meshes. For each fixed axis-aligned rectangle with a fixed fitted outlet subinterval, the mixed estimate follows by testing the mean-free pressure with enclosed velocities and the pressure constant with a uniform positive-flux lift. General mixed geometries remain open.'
 source = 'elman2014finite, Lemma 3.15, (3.137)'
 deps = ["continuousStokesInfSup"]
 

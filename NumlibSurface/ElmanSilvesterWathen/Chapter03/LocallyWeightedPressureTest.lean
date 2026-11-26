@@ -37,6 +37,28 @@ physical weak gradient with the longest edge of each cell as its weight. -/
 def stokesRectangleWeightedPressureGradient (p : H[Ω]) : ℝ :=
   Real.sqrt (∑ i, ((M.cells i).size * gradNorm (poissonRectangleRestrictH1 M i p)) ^ 2)
 
+/-- The cellwise pressure-gradient defect is bounded by the longest
+physical edge times the global weak gradient norm. -/
+theorem stokesRectangleWeightedPressureGradient_le_meshSize_mul [Nonempty I] (p : H[Ω]) :
+    stokesRectangleWeightedPressureGradient M p ≤ M.meshSize * gradNorm p := by
+  have hh : 0 ≤ M.meshSize := by
+    obtain ⟨i⟩ := (inferInstance : Nonempty I)
+    exact ((M.cells i).width_pos.le.trans (le_max_left _ _)).trans (M.size_le_meshSize i)
+  unfold stokesRectangleWeightedPressureGradient
+  rw [← Real.sqrt_sq (mul_nonneg hh (gradNorm_nonneg p))]
+  apply Real.sqrt_le_sqrt
+  calc
+    _ ≤ ∑ i, (M.meshSize * gradNorm (poissonRectangleRestrictH1 M i p)) ^ 2 := by
+      refine Finset.sum_le_sum fun i _ => pow_le_pow_left₀ (mul_nonneg
+        (le_trans (M.cells i).width_pos.le (le_max_left _ _)) (gradNorm_nonneg _))
+        (mul_le_mul_of_nonneg_right (M.size_le_meshSize i) (gradNorm_nonneg _)) 2
+    _ = M.meshSize ^ 2 * ∑ i, gradNorm (poissonRectangleRestrictH1 M i p) ^ 2 := by
+      simp_rw [mul_pow, Finset.mul_sum]
+    _ = _ := by
+      rw [mul_pow]
+      congr 1
+      exact poissonRectanglePartition_gradNorm_sq_sum M.toPoissonRectanglePartition p
+
 /-- The divergence pairing for zero-boundary velocity equals minus the sum
 of the cellwise weak pressure gradients paired against velocity values. -/
 theorem stokesPressureForm_eq_neg_sum_rectangle_gradient {B : BoundaryData Ω}
@@ -243,11 +265,11 @@ theorem exists_stokesRectangleWeightedPressureTest (ρ r : ℝ) (hρ : 0 ≤ ρ)
       simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat]
       ring)
 
-set_option maxHeartbeats 4000000 in
--- The pressure lift and the restricted dual functional have different Sobolev carriers.
-/-- The weak inf-sup estimate of Lemma 3.15 with the cellwise weighted
-pressure-gradient defect on shape-regular fitted rectangular meshes. -/
-theorem exists_lemma_3_15_dual_norm_locally_weighted (ρ L r : ℝ)
+set_option maxHeartbeats 4200000 in
+-- The enclosed test annihilates constants in the full weak pressure pairing.
+/-- The locally weighted bound of Lemma 3.15 controls the volume
+mean-free pressure using an enclosed subspace of the velocity tests. -/
+theorem exists_lemma_3_15_meanFree_dual_norm_locally_weighted (ρ L r : ℝ)
     (hρ : 0 ≤ ρ) (hL : 0 ≤ L) (hr : 0 ≤ r) :
     ∃ c₁ > 0, ∃ c₂ > 0, ∀ {Ω : Opens V} [IsFiniteMeasure (volume.restrict (Ω : Set V))]
       {I : Type*} [Fintype I]
@@ -259,9 +281,10 @@ theorem exists_lemma_3_15_dual_norm_locally_weighted (ρ L r : ℝ)
       (∀ i, (M.cells i).aspect ≤ ρ) → (Ω : Set V) ⊆ Metric.ball 0 r →
       (∀ q : stokesMeanZeroPressure Ω, ∃ u : stokesZeroBoundaryVelocity Ω,
         ‖u‖ ≤ L * ‖q‖ ∧ ‖q‖ ^ 2 ≤ stokesPressureForm Ω (q : StokesPressure Ω) u) →
-      ∀ p : H[Ω], weakDeriv p 0 ∈ stokesMeanZeroPressure Ω →
-        c₁ * ‖weakDeriv p 0‖ - c₂ * stokesRectangleWeightedPressureGradient M p ≤
-          ‖(stokesPressureForm Ω (weakDeriv p 0)).comp Xh.subtypeL‖ := by
+      ∀ p : H[Ω],
+        c₁ * ‖stokesPressureMeanZeroProjection Ω (weakDeriv p 0)‖ -
+          c₂ * stokesRectangleWeightedPressureGradient M p ≤
+            ‖(stokesPressureForm Ω (weakDeriv p 0)).comp Xh.subtypeL‖ := by
   obtain ⟨K, hK, C, hC, htest⟩ := exists_stokesRectangleWeightedPressureTest ρ r hρ hr
   let c₁ := (K * (L + 1))⁻¹
   let c₂ := C / K
@@ -269,8 +292,9 @@ theorem exists_lemma_3_15_dual_norm_locally_weighted (ρ L r : ℝ)
   have hc₁ : 0 < c₁ := inv_pos.mpr (mul_pos hK hL₁)
   have hc₂ : 0 < c₂ := div_pos hC hK
   refine ⟨c₁, hc₁, c₂, hc₂, ?_⟩
-  intro Ω _ I _ M R hI Xh hY hcover ha hΩ hdiv p hp
-  let q : stokesMeanZeroPressure Ω := ⟨weakDeriv p 0, hp⟩
+  intro Ω _ I _ M R hI Xh hY hcover ha hΩ hdiv p
+  let q : stokesMeanZeroPressure Ω := ⟨stokesPressureMeanZeroProjection Ω (weakDeriv p 0),
+    stokesPressureMeanZeroProjection_mem Ω _⟩
   let G := (stokesPressureForm Ω (weakDeriv p 0)).comp Xh.subtypeL
   let W := stokesRectangleWeightedPressureGradient M p
   have hW : 0 ≤ W := Real.sqrt_nonneg _
@@ -287,7 +311,16 @@ theorem exists_lemma_3_15_dual_norm_locally_weighted (ρ L r : ℝ)
     _ ≤ ‖G‖ * ‖v‖ := G.le_opNorm _
     _ ≤ ‖G‖ * (K * ‖u‖) := mul_le_mul_of_nonneg_left hw (norm_nonneg _)
     _ = _ := by ring
-  change ‖q‖ ^ 2 ≤ stokesPressureForm Ω (weakDeriv p 0) (u : U[Ω]) at hFu
+  let tr := M.triangulation.traceFamily hI
+  have hu_trace (a : Fin 2) :
+      tr.traceL 2 ENNReal.ofNat_ne_top ((u : U[Ω]) a) = 0 :=
+    tr.traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top (u.property a)
+  have hflux := stokesDivergence_integral_eq_zero_of_fullTrace Ω tr
+    ((stokesFullTrace_eq_zero_iff Ω tr (u : U[Ω])).2 hu_trace)
+  have hpair_eq : stokesPressureForm Ω (q : StokesPressure Ω) (u : U[Ω]) =
+      stokesPressureForm Ω (weakDeriv p 0) (u : U[Ω]) :=
+    stokesPressureForm_meanZeroProjection_eq Ω _ hflux
+  rw [hpair_eq] at hFu
   have hpair := (le_abs_self _).trans herr
   change stokesPressureForm Ω (weakDeriv p 0) (u : U[Ω]) - G v ≤ C * W * ‖u‖ at hpair
   have hcoef : 0 ≤ ‖G‖ * K + C * W := by positivity
@@ -308,6 +341,33 @@ theorem exists_lemma_3_15_dual_norm_locally_weighted (ρ L r : ℝ)
   rw [hfactor]
   linarith only [hb', show (‖G‖ * K + C * W) * (L + 1) =
     ‖G‖ * (K * (L + 1)) + C * W * (L + 1) by ring]
+
+set_option maxHeartbeats 2200000 in
+-- Specialization elaborates the pressure projection and the dependent velocity spaces.
+/-- The enclosed form of Lemma 3.15 with the cellwise pressure-gradient
+defect for pressures already in the volume-mean-zero space. -/
+theorem exists_lemma_3_15_dual_norm_locally_weighted (ρ L r : ℝ)
+    (hρ : 0 ≤ ρ) (hL : 0 ≤ L) (hr : 0 ≤ r) :
+    ∃ c₁ > 0, ∃ c₂ > 0, ∀ {Ω : Opens V} [IsFiniteMeasure (volume.restrict (Ω : Set V))]
+      {I : Type*} [Fintype I]
+      (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M)
+      (hI : M.triangulation.InteriorEdgesSubset)
+      (Xh : Submodule ℝ (StokesVelocity Ω)),
+      stokesRectangleQ1VelocityTestSpace M R hI ≤ Xh →
+      (frontier (Ω : Set V) ⊆ M.essentialSides (poissonRectangleDirichletSides M R)) →
+      (∀ i, (M.cells i).aspect ≤ ρ) → (Ω : Set V) ⊆ Metric.ball 0 r →
+      (∀ q : stokesMeanZeroPressure Ω, ∃ u : stokesZeroBoundaryVelocity Ω,
+        ‖u‖ ≤ L * ‖q‖ ∧ ‖q‖ ^ 2 ≤ stokesPressureForm Ω (q : StokesPressure Ω) u) →
+      ∀ p : H[Ω], weakDeriv p 0 ∈ stokesMeanZeroPressure Ω →
+        c₁ * ‖weakDeriv p 0‖ - c₂ * stokesRectangleWeightedPressureGradient M p ≤
+          ‖(stokesPressureForm Ω (weakDeriv p 0)).comp Xh.subtypeL‖ := by
+  obtain ⟨a, ha, d, hd, h⟩ := exists_lemma_3_15_meanFree_dual_norm_locally_weighted ρ L r hρ hL hr
+  refine ⟨a, ha, d, hd, ?_⟩
+  intro Ω _ I _ M R hI Xh hY hcover hshape hΩ hdiv p hp
+  have hproj : stokesPressureMeanZeroProjection Ω (weakDeriv p 0) = weakDeriv p 0 := by
+    dsimp only [stokesPressureMeanZeroProjection]
+    rw [(mem_stokesMeanZeroPressure_iff_inner Ω _).mp hp, zero_div, zero_smul, sub_zero]
+  simpa only [hproj] using h M R hI Xh hY hcover hshape hΩ hdiv p
 
 end
 end ElmanSilvesterWathen.Chapter03
