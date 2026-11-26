@@ -53,7 +53,10 @@ small open vertex ball with the same nodal incidence is stable. Every
 slope of the constructed trapezoid pair supplies a concrete center.
 For a proper metric fitted family the small closed parameter ball has
 one physical inf–sup constant. The four actual matrix forms are continuous
-on first-countable Hausdorff fitted parameter spaces.
+on first-countable Hausdorff fitted parameter spaces. A single physical test
+constant also works on a full fitted vertex neighborhood of any stable
+enclosed center. Over the entire normalized trapezoid class, both the
+vertex radius and the physical test constant can be chosen uniformly.
 Construct additional four-cell centers and admissible normalized families
 to cover general shape-regular equivalence classes.
 '''
@@ -64,6 +67,7 @@ deps = ["macroelementsAndProjection", "macroelementStability",
         "stokesBilinearMacroelement_uniform_localDivergenceTest",
         "trapezoidPair_concrete_uniform_localDivergenceTest",
         "trapezoidPair_exists_vertexBall_stable",
+        "trapezoidPair_uniform_localDivergenceTest_near_class",
         "stokesBilinearMacroelement_continuous_forms",
         "stokesBilinearMacroelement_uniform_localDivergenceTest_near",
         "stokesQuadrilateralMacroelement_uniform_localDivergenceTest_of_normalizedFamily",
