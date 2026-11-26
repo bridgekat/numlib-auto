@@ -1,0 +1,17 @@
+namespace = 'ElmanSilvesterWathen.Chapter11'
+
+[[node]]
+id = 'cavityLSC_normalized_pressure_perturbation'
+source = 'elman2014finite, Section 11.3, the dimension-independent normalized LSC pressure perturbation'
+
+[[node]]
+id = 'boussinesq_shearedRight_eq_pressureBlocks'
+source = 'elman2014finite, Section 11.3, exact thermal shearing for nonsymmetric momentum and heat'
+
+[[node]]
+id = 'cavityLSC_normalized_factors'
+source = 'elman2014finite, Section 11.3, actual scaled nodal LSC pressure factors'
+
+[[node]]
+id = 'boussinesq_shearedRight_pressureBlocks_sub_norm'
+source = 'elman2014finite, Section 11.3, full residual norm change from pressure perturbations'

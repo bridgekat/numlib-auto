@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter11'
+
+[[node]]
+id = 'boussinesq_nodalLSC_shearedRate_of_relativeMomentum'
+source = 'elman2014finite, Section 11.3, exact-block residual contraction for a small normalized momentum perturbation'
+
+[[node]]
+id = 'boussinesqRelativeMomentum_norm_le'
+source = 'elman2014finite, Section 11.3, reference-energy norm of a bilinear momentum perturbation'

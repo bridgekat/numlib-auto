@@ -256,7 +256,11 @@ two-square cavity. On each fitted one-row unit-cavity strip mesh, tighter
 nodal mass bounds give a weighted exact-block right-GMRES estimate for
 the actual IFISS weight 0.1 at zero wind under a positive mesh-dependent
 timestep threshold. This includes the mixed-tag three-strip mesh.
-Uniform practical rates for PCD, LSC with wind, general boundary weights
+The exact-block nodal LSC contraction also holds for a sufficiently small
+momentum perturbation measured in the inverse energy of the zero-wind reference.
+The physical convection form bounds that perturbation by the timestep, the
+bounded wind norm and the stiffness-to-mass inverse constant. Uniform practical
+rates for PCD, broad classes of nodal and boundary-adjusted LSC with wind,
 and Euclidean GMRES remain open, as do variable inner solves.
 Figure 11.11 reports measurements.'''
 deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
@@ -267,4 +271,6 @@ deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
         'cavityQ2Nodal_lsc_zeroWind_quadraticStep', 'cavityQ2BoundaryLSC_zeroWind_quadraticStep',
         'cavityTwoSquareBoundaryLSC_zeroWind_gmres', 'BoussinesqRightLSCContraction.gmres',
         'BoussinesqBoundaryLSCShearedBounds.gmres_inexact', 'cavityStrip_ifiss_lsc_zeroWind_smallStep',
-        'BoussinesqIFISSLSCPolynomialBound.gmres']
+        'BoussinesqIFISSLSCPolynomialBound.gmres',
+        'boussinesq_nodalLSC_shearedRate_of_relativeMomentum',
+        'boussinesqVelocityMatrix_normalizedWind']
