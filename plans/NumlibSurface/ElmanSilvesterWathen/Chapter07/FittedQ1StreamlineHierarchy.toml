@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "fittedQ1StreamlineWeight"
+source = 'elman2014finite, (6.44) and §7.3.1, centroid wind and streamline length'
+
+[[node]]
+id = "fittedQ1StreamlineMatrix"
+source = 'elman2014finite, (6.71) and §7.3.1, physical streamline rediscretization'
+
+[[node]]
+id = "fittedQ1StreamlineMatrix_assembly"
+source = 'elman2014finite, (6.71), free-nodal assembly from rectangular element matrices'
+
+[[node]]
+id = "fittedQ1StreamlineMatrix_isUnit"
+source = 'elman2014finite, §7.3.1, invertibility of the level matrix'
+
+[[node]]
+id = "fittedQ1StreamlineMatrix_eq_galerkin_of_peclet_le_one"
+source = 'elman2014finite, (6.44), zero weights below the stabilization threshold'
+
+[[node]]
+id = "fittedQ1StreamlineVCycle"
+source = 'elman2014finite, §7.3.1, streamline V-cycle with natural transfer'
+
+[[node]]
+id = "fittedQ1StreamlineVCycle_level_isUnit"
+source = 'elman2014finite, §7.3.1, nonsingularity of the rediscretized levels'
+
+[[node]]
+id = "fittedQ1StreamlineVCycle_base_solves"
+source = 'elman2014finite, §7.3.1, exact solve on the coarsest grid'

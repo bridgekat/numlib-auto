@@ -1,0 +1,41 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "FittedQ1Refines"
+source = 'elman2014finite, §2.5 and §7.3.1, fitted geometric refinement'
+
+[[node]]
+id = "FittedQ1Refines.interpolate_eq"
+source = 'elman2014finite, §2.5, restriction of a physical bilinear interpolant'
+
+[[node]]
+id = "FittedQ1Refines.free_le"
+source = 'elman2014finite, §2.5 and §7.3.1, natural inclusion'
+
+[[node]]
+id = "fittedQ1FreeNode"
+source = 'elman2014finite, §1.3, elimination of prescribed nodal data'
+
+[[node]]
+id = "fittedQ1FreeEmbedding"
+source = 'elman2014finite, §1.3, free nodal block'
+
+[[node]]
+id = "fittedQ1FreeBasis"
+source = 'elman2014finite, §1.3, free Q₁ space'
+
+[[node]]
+id = "fittedQ1FreeBasis_val"
+source = 'elman2014finite, §1.3, global nodal basis'
+
+[[node]]
+id = "fittedQ1Prolongation"
+source = 'elman2014finite, (2.43) and §7.3.1'
+
+[[node]]
+id = "fittedQ1Prolongation_transpose_load"
+source = 'elman2014finite, (2.44) and §7.3.1'
+
+[[node]]
+id = "fittedQ1HomogeneousInterpolation"
+source = 'elman2014finite, (1.76), homogeneous fitted interpolation'

@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "galerkinHessianRegularity_of_skew_convection"
+source = 'elman2014finite, §7.3.4, reduction to Dirichlet Poisson regularity'
+
+[[node]]
+id = "poissonUnitSquare_galerkinHessianRegularity"
+source = 'elman2014finite, §7.3.4, primal and adjoint regularity on the full Dirichlet square'

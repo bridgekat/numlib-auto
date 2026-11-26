@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "GalerkinHessianRegularity"
+source = 'elman2014finite, §7.3.4, continuous regularity and adjoint weak estimate for duality'
+
+[[node]]
+id = "convectionDiffusionGalerkin_volumeError"
+source = 'elman2014finite, §7.3.4, duality refinement of the Galerkin error bound'

@@ -51,9 +51,10 @@ source = 'elman2014finite, §7.3.2, following (7.40)'
 [[node]]
 id = 'convectionDiffusionStreamlineMeshHierarchy'
 kind = 'definition'
-desc = '''Construct nested conforming mesh and natural prolongation families using the stable rediscretized streamline weights on each level. Instantiate the flow-following line smoother or four directional presmoother and reverse postsmoother using the corresponding grid index orderings. Verify the coarsest solve is exact.'''
+desc = '''Supply a concrete fitted refinement hierarchy and its flow-following line smoother, or four-directional presmoother and reverse postsmoother, in the corresponding grid ordering. The physical level assembly, natural transfer, and exact base solve are provided by the fitted hierarchy.'''
 source = 'elman2014finite, §7.3.1'
-deps = ['convectionDiffusionMultigridHierarchy', 'fourDirectionalBlockSweep']
+deps = ['fittedQ1StreamlineVCycle', 'fittedQ1StreamlineVCycle_base_solves',
+  'fourDirectionalBlockSweep']
 
 [[node]]
 id = "convectionDiffusionPerturbation_vCycle_bound"
@@ -74,12 +75,12 @@ For the positive reaction shift δ and 0<γ<1/2 in the one-dimensional operators
 deps = ["semicoarseningConvectionDiffusion_modes", "semicoarseningConvectionDiffusion_transfer_modes"]
 
 [[node]]
-id = "coarseFineInverseDifference_meshInstantiation"
+id = "convectionDiffusionOutflowHessianRegularity"
 kind = "theorem"
-source = 'elman2014finite, §7.3.4, geometric mass and regularity hypotheses'
+source = 'elman2014finite, §7.3.4, continuous regularity and outflow'
 desc = """
-For nested quasi-uniform rectangular meshes the actual free-nodal mass bound, physical volume load, and inverse bound follow from the verified local basis and geometry. Use the common continuous weak problem with the physical transfer and prove its Hessian regularity under the representative outflow conditions. Derive the rate for the physical discretization from its fine and coarse Galerkin error bounds.
+Establish the continuous primal and adjoint Hessian estimates under representative fitted
+outflow conditions, accounting for the adjoint boundary term and the junctions between
+essential and natural sides. Quantify the dependence on diffusivity.
 """
-deps = ["coarseFineInverseDifference_rectangular", "coarseFineInverseDifference_rectangular_volume_load",
-  "coarseFineInverseDifference_gradientRate",
-  "coarseFineInverseDifference_convectionDominated", "_root_.ElmanSilvesterWathen.Chapter06.theorem_6_4_rectangularQ1"]
+deps = ["GalerkinHessianRegularity"]
