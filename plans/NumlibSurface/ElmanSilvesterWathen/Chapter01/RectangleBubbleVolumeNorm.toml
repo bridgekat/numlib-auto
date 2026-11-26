@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = 'poissonRectangleBubble_abs_le_one'
+source = "elman2014finite, §1.5.2, physical rectangular bubble shapes"
+
+[[node]]
+id = 'poissonRectangleBubble_weakDeriv_zero_norm_le'
+source = "elman2014finite, §1.5.2, cell-size bound for the bubble volume norm"
+
+[[node]]
+id = 'poissonRectangleBubbleSpace_weakDeriv_zero_norm_le'
+source = "elman2014finite, §1.5.2, volume norm of the local correction space"

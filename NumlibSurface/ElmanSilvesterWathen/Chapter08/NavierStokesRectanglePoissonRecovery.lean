@@ -60,6 +60,27 @@ private theorem rectangleCenterWeightedMean_mul (T : PoissonRectangle) (r : L²[
   rw [poissonRectangleBubble_center_integral]
   exact (mul_pos (by norm_num) (mul_pos T.width_pos T.height_pos)).ne'
 
+/-- A bound on the actual center-bubble moment controls the full volume
+residual up to its center-moment oscillation. -/
+theorem rectangle_volumeResidual_le_of_centerMoment_bound (T : PoissonRectangle)
+    (r : L²[T.cell]) (c : H[1,T.cell]) {E : ℝ} (hE : 0 ≤ E)
+    (hc : fn c =ᵐ[μ[T.cell]] poissonRectangleBubble T none)
+    (hrow : |∫ x in (T.cell : Set V), r x * poissonRectangleBubble T none x| ≤ E * gradNorm c) :
+    T.size * ‖r‖ ≤ (9 / 4 * Real.sqrt (256 / 45)) * T.aspect * E +
+      T.size * ‖r - rectangleCenterWeightedProjection T r‖ := by
+  let m := rectangleCenterWeightedMean T r
+  let p := rectangleCenterWeightedProjection T r
+  have hs : 0 ≤ T.size := T.width_pos.le.trans (le_max_left _ _)
+  have hbound := poissonRectangle_center_residual_le_of_test_bound T c m E hc (by
+    simpa only [m, rectangleCenterWeightedMean_mul] using hrow) hE
+  have htri : ‖r‖ ≤ ‖p‖ + ‖r - p‖ := by
+    simpa only [add_sub_cancel] using norm_add_le p (r - p)
+  calc
+    _ ≤ T.size * (‖p‖ + ‖r - p‖) := mul_le_mul_of_nonneg_left htri hs
+    _ = T.size * Real.sqrt (T.width * T.height) * |m| + T.size * ‖r - p‖ := by
+      rw [mul_add, rectangleCenterWeightedProjection_norm, mul_assoc]
+    _ ≤ _ := add_le_add hbound le_rfl
+
 /-- The tested local equation bounds the true volume residual with its
 center-moment oscillation. -/
 theorem rectangle_volumeResidual_le_of_center_test (T : PoissonRectangle) (r : L²[T.cell])
@@ -69,21 +90,10 @@ theorem rectangle_volumeResidual_le_of_center_test (T : PoissonRectangle) (r : L
       ∫ x in (T.cell : Set V), r x * poissonRectangleBubble T none x) :
     T.size * ‖r‖ ≤ (9 / 4 * Real.sqrt (256 / 45)) * T.aspect * (ν * gradNorm e) +
       T.size * ‖r - rectangleCenterWeightedProjection T r‖ := by
-  let m := rectangleCenterWeightedMean T r
-  let p := rectangleCenterWeightedProjection T r
-  have hs : 0 ≤ T.size := T.width_pos.le.trans (le_max_left _ _)
-  have hbound := poissonRectangle_center_residual_le_of_test_bound T c m
-    (ν * gradNorm e) hc (by
-      rw [rectangleCenterWeightedMean_mul T r, ← hrow, abs_mul, abs_of_nonneg hν, mul_assoc]
-      exact mul_le_mul_of_nonneg_left (Elliptic.abs_dirichletForm_le T.cell e c) hν)
-    (mul_nonneg hν (gradNorm_nonneg e))
-  have htri : ‖r‖ ≤ ‖p‖ + ‖r - p‖ := by
-    simpa only [add_sub_cancel] using norm_add_le p (r - p)
-  calc
-    _ ≤ T.size * (‖p‖ + ‖r - p‖) := mul_le_mul_of_nonneg_left htri hs
-    _ = T.size * Real.sqrt (T.width * T.height) * |m| + T.size * ‖r - p‖ := by
-      rw [mul_add, rectangleCenterWeightedProjection_norm, mul_assoc]
-    _ ≤ _ := add_le_add hbound le_rfl
+  apply rectangle_volumeResidual_le_of_centerMoment_bound T r c
+    (mul_nonneg hν (gradNorm_nonneg e)) hc
+  rw [← hrow, abs_mul, abs_of_nonneg hν, mul_assoc]
+  exact mul_le_mul_of_nonneg_left (Elliptic.abs_dirichletForm_le T.cell e c) hν
 
 variable {D : Opens V} {I : Type*} (M : PoissonRectangleQ1Mesh D I)
   (R : PoissonRectangleSideRefinement M) (B : Finset (I × Fin 4))

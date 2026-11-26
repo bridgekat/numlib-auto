@@ -19,3 +19,7 @@ source = 'elman2014finite, Eq. (8.65), volume moment'
 [[node]]
 id = "navierStokesRectangle_sideMoment_le_correction"
 source = 'elman2014finite, Eq. (8.65), side moments'
+
+[[node]]
+id = "rectangle_volumeResidual_le_of_centerMoment_bound"
+source = "elman2014finite, (1.109), volume residual recovery from the physical center moment"

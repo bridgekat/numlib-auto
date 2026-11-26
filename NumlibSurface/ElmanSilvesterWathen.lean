@@ -290,6 +290,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorEfficiency
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorPatchEfficiency
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorMixedMoments
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorMixedPatchEfficiency
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorForcedPatchEfficiency
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorResidualDual
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorExplicitReliability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesEstimatorPolynomialMoments
@@ -716,7 +717,8 @@ also hold for a whole-side outlet or a fixed fitted outlet subinterval.
 The pressure-projection stabilized equal-order pair has full-pressure B-stability
 on fitted square outlet grids that resolve the midpoint of the outlet.
 The solved mixed rectangular estimator has unaugmented reliability for zero body force
-and sidewise constant natural traction.
+and sidewise constant natural traction. Whole-side rectangular local efficiency
+allows $L^2$ body force and natural traction with patch volume oscillation.
 The Schur analysis connects the weighted inf–sup and Rayleigh quotients, identifies
 the coupling spectrum with the signed singular values of the whitened divergence,
 and bounds the effective Schur condition number on the positive spectrum.
@@ -1149,7 +1151,7 @@ GMRES bound for exact invertible block preconditioning.
   algebraic coarse-approximation rates remain open.
 * **Chapter 3.** Corner regularity, general triangular and spatial stability,
   geometric rates on broader mixed-boundary domains, and local estimator efficiency
-  beyond the fitted zero-volume-residual cells remain pending.
+  beyond the fitted whole-side rectangular setting remain pending.
   Uniform enriched tetrahedral stability still requires a bounded conforming affine
   quasi-interpolant with local facet residual estimates and a tetrahedral trace
   realization of the signed Gauss–Green rows.

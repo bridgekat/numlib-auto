@@ -91,15 +91,16 @@ body force. The fitted mixed-boundary Q₁–P₀ reliability extension allows
 L² body force and natural traction, with volume and side oscillation,
 actual arclength and control of the physical gradient and pressure
 error. The unaugmented mixed reliability theorem includes zero body
-force and sidewise constant natural traction. The whole-side patch
-efficiency theorem allows arbitrary L² traction and zero cell momentum
-residual. Complete efficiency for nonzero body force and the extension
-to nonrectangular cells.
+force and sidewise constant natural traction. Whole-side patch efficiency
+holds with L² body force and natural traction, with center-moment volume
+oscillation on the patch. For Q₁–P₀ the local momentum residual is the
+restricted body force. Extend the result to nonrectangular cells.
 """
 source = 'elman2014finite, Theorem 3.18, (3.147)–(3.148), (3.150)'
 deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11",
         "theorem_3_18_reliability_mixed_constant_traction_gradient",
-        "theorem_3_18_localEfficiency_mixed_zero_volume"]
+        "theorem_3_18_localEfficiency_mixed_zero_volume",
+        "theorem_3_18_localEfficiency_q1pzero_with_oscillation"]
 
 [[node]]
 id = 'remark_3_20'
