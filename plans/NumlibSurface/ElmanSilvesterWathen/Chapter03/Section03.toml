@@ -146,8 +146,10 @@ meshes for the hybrid pair.
 The unenriched P₂–P₋₁ pair has a nonzero physical pressure annihilator
 on the fitted nonagon. The conforming bubble-enriched P₂*–P₋₁ pair is uniformly stable on fitted
 minimum-angle triangulations using a cellwise-affine fluctuation test
-and coarse divergence transfer. Establish fitted interior-edge jump
-stabilization for P₁–P₀.
+and coarse divergence transfer. Midpoint red-refined P₁–P₀ has physical
+within-patch jump bounds and an exact coarse flux lift. The joint gauged
+pressure kernel is trivial. Prove the shape-uniform Sobolev bound for the
+lift and extend beyond the red-refinement geometry.
 '''
 source = 'elman2014finite, §3.3.3, (3.97)–(3.99)'
 deps = ['macroelementStability', 'finrank_stokesTriangleP2Star',
@@ -157,7 +159,8 @@ deps = ['macroelementStability', 'finrank_stokesTriangleP2Star',
         'stokesNonagon_no_small_macroelementPartition',
         'stokesTriangleP1ScaledDerivativeNorm_le_chain',
         'stokesNonagonP2PMinusOne_no_infSup',
-        'stokesTriangleP2StarPMinusOne_uniformInfSup_lipschitz']
+        'stokesTriangleP2StarPMinusOne_uniformInfSup_lipschitz',
+        'StokesTriangleRedRefinement.pressure_eq_zero_of_pairing_and_jump_zero']
 
 [[node]]
 id = 'spatialStokesPairs'

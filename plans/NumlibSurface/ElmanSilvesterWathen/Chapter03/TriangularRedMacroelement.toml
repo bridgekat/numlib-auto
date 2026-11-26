@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesTriangleRedChildVertices"
+source = "elman2014finite, §3.3.3 and (3.84), red triangle vertices"
+
+[[node]]
+id = "StokesTriangleRedRefinement"
+source = "elman2014finite, §3.3.3 and (3.84), conforming red subdivision"
+
+[[node]]
+id = "StokesTriangleRedRefinement.cellArea_eq_quarter"
+source = "elman2014finite, §3.3.3 and (3.84), red child area"
+
+[[node]]
+id = "StokesTriangleRedRefinement.macroelements"
+source = "elman2014finite, §3.3.3 and (3.84), center–outer macroelements"
+
+[[node]]
+id = "StokesTriangleRedRefinement.bisectedSide"
+source = "elman2014finite, §3.3.3 and (3.84), bisected coarse sides"
+
+[[node]]
+id = "StokesTriangleRedRefinement.restrict_coarse_eq_sum"
+source = "elman2014finite, §3.3.3 and (3.84), physical coarse volume"
+
+[[node]]
+id = "StokesTriangleRedRefinement.macroExpansion_eq_coarse"
+source = "elman2014finite, §3.3.3 and (3.84), physical coarse pressure"

@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "StokesTriangleBisectedSide"
+source = "elman2014finite, §3.3.3 and (3.84), coarse-side geometry"
+
+[[node]]
+id = "StokesTriangleBisectedSide.integral_linear"
+source = "elman2014finite, §3.3.3 and (3.84), fine affine side integral"
+
+[[node]]
+id = "stokesTriangleSide_integral_quadratic"
+source = "elman2014finite, §3.3.3 and (3.84), coarse quadratic side integral"
+
+[[node]]
+id = "StokesTriangleBisectedSide.integral_linear_eq_coarse_quadratic"
+source = "elman2014finite, §3.3.3 and (3.84), midpoint correction"
+
+[[node]]
+id = "stokesTriangleP1Velocity"
+source = "elman2014finite, §3.3.3 and (3.84), enclosed affine velocity"
+
+[[node]]
+id = "exists_stokesTriangleP1Velocity_of_data"
+source = "elman2014finite, §3.3.3 and (3.84), physical homogeneous interpolation"
+
+[[node]]
+id = "StokesTriangleBisectedSide.incidenceFlux_eq"
+source = "elman2014finite, §3.3.3 and (3.84), preservation of physical weak flux"

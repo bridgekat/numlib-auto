@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesTriangleRedVelocityData"
+source = "elman2014finite, §3.3.3 and (3.84), red midpoint correction"
+
+[[node]]
+id = "StokesTriangleRedRefinement.exists_flux_preserving_velocity"
+source = "elman2014finite, §3.3.3 and (3.84), exact coarse divergence preservation"
+
+[[node]]
+id = "stokesTriangleP0MeanZero"
+source = "elman2014finite, §3.3.3 and (3.84), physical pressure gauge"
+
+[[node]]
+id = "StokesTriangleRedRefinement.pressureForm_eq_of_coarseDivergence"
+source = "elman2014finite, §3.3.3 and (3.84), physical coarse pressure pairing"
+
+[[node]]
+id = "StokesTriangleRedRefinement.pressureProjection"
+source = "elman2014finite, §3.3.3 and (3.84), volume coarse projection in the enclosed gauge"
+
+[[node]]
+id = "StokesTriangleRedRefinement.exists_coarsePressure_test_lipschitz"
+source = "elman2014finite, §3.3.3 and (3.84), exact coarse pressure test"
+
+[[node]]
+id = "StokesTriangleRedRefinement.pressure_eq_zero_of_pairing_and_jump_zero"
+source = "elman2014finite, §3.3.3 and (3.84), mean-zero pressure kernel"
+
+[[node]]
+id = "stokesTriangleP1P0_uniformJumpInfSup_of_redLift"
+source = "elman2014finite, §3.3.3 and (3.84), uniform bound conditional on the lift norm"

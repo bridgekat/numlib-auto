@@ -1,0 +1,45 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesTrianglePressureCellMean"
+source = "elman2014finite, §3.3.3 and (3.84), physical means"
+
+[[node]]
+id = "stokesTrianglePressureCellMean_apply"
+source = "elman2014finite, §3.3.3 and (3.84), cell integral"
+
+[[node]]
+id = "StokesTriangleFourCellMacroelementPartition"
+source = "elman2014finite, §3.3.3 and (3.84), four triangle macroelements"
+
+[[node]]
+id = "StokesTriangleFourCellMacroelementPartition.meanArea"
+source = "elman2014finite, §3.3.3 and (3.84), mean triangle area"
+
+[[node]]
+id = "StokesTriangleFourCellMacroelementPartition.jump"
+source = "elman2014finite, §3.3.3 and (3.84), physical edge jump"
+
+[[node]]
+id = "StokesTriangleFourCellMacroelementPartition.jump_expansion"
+source = "elman2014finite, §3.3.3 and (3.84), trianglewise constant jump"
+
+[[node]]
+id = "StokesTriangleFourCellMacroelementPartition.jumpForm"
+source = "elman2014finite, §3.3.3 and (3.84), physical bilinear form"
+
+[[node]]
+id = "StokesTriangleFourCellMacroelementPartition.jumpForm_eq_integrals"
+source = "elman2014finite, §3.3.3 and (3.84), normalized physical edge integrals"
+
+[[node]]
+id = "StokesTriangleFourCellMacroelementPartition.jumpForm_macroExpansion_right"
+source = "elman2014finite, §3.3.3 and (3.84), macroelement mass conservation"
+
+[[node]]
+id = "StokesTriangleFourCellMacroelementPartition.starProjection_expansion"
+source = "elman2014finite, §3.3.3 and (3.84), volume mean projection"
+
+[[node]]
+id = "StokesTriangleFourCellMacroelementPartition.jumpForm_bounds"
+source = "elman2014finite, §3.3.3 and (3.84), physical fluctuation bounds"
