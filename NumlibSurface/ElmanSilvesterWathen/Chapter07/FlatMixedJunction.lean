@@ -12,7 +12,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.RectangularOutflow
 The junction is the midpoint of the bottom side of the physical rectangle
 $(0,2)\times(0,1)$. A localized square-root harmonic mode has zero Dirichlet
 trace to the right of the junction and zero normal derivative to its left.
-The obstruction concerns the mixed geometry in §7.3.4 of [elman2014finite].
+The weak equation holds against all energy tests with homogeneous essential trace.
+The example concerns a boundary-condition transition on a flat side in the mixed
+regularity setting of §7.3.4 of [elman2014finite].
 -/
 
 open Filter InnerProductSpace MeasureTheory Metric Set SobolevMultiIndex TopologicalSpace
@@ -503,25 +505,27 @@ private theorem field_zero_essential {x : V} (hx : x ∈ flatMixedJunctionDirich
     nlinarith [sq_nonneg (x 0 - 1), norm_nonneg (x - c)]
   · rw [flatMixedJunctionField, mode_zero_right hb.1 hx₀, mul_zero]
 
+private theorem junctionEssential_measurable : MeasurableSet flatMixedJunctionDirichlet := by
+  unfold flatMixedJunctionDirichlet
+  exact (((CavityWall.left.measurableSet_face 2 1).union
+    (CavityWall.right.measurableSet_face 2 1)).union
+    (CavityWall.top.measurableSet_face 2 1)).union
+    ((CavityWall.bottom.measurableSet_face 2 1).inter
+      (measurableSet_lt measurable_const
+        (EuclideanSpace.proj (𝕜 := ℝ) 0).continuous.measurable))
+
 /-- The Sobolev trace vanishes on the physical Dirichlet faces. -/
 theorem flatMixedJunctionField_dirichlet_trace (U : SobolevEuclidean 2 1 2 D)
     (hU : fn U =ᵐ[volD] flatMixedJunctionField) :
     poissonBoundaryTrace T flatMixedJunctionDirichlet U = 0 := by
-  have hm : MeasurableSet flatMixedJunctionDirichlet := by
-    unfold flatMixedJunctionDirichlet
-    exact (((CavityWall.left.measurableSet_face 2 1).union
-      (CavityWall.right.measurableSet_face 2 1)).union
-      (CavityWall.top.measurableSet_face 2 1)).union
-      ((CavityWall.bottom.measurableSet_face 2 1).inter
-        (measurableSet_lt measurable_const
-          (EuclideanSpace.proj (𝕜 := ℝ) 0).continuous.measurable))
   apply Lp.eq_zero_iff_ae_eq_zero.2
   refine (poissonBoundaryTrace_ae_eq T _ U).trans ?_
   have ht : ((T).traceL 2 ENNReal.ofNat_ne_top U : V → ℝ)
       =ᵐ[(B).σ.restrict flatMixedJunctionDirichlet] flatMixedJunctionField :=
     ae_mono Measure.restrict_le_self
       ((T).traceL_ae_eq 2 ENNReal.ofNat_ne_top U _ hU field_continuous)
-  exact ht.trans ((ae_restrict_mem hm).mono fun _ hx ↦ field_zero_essential hx)
+  exact ht.trans ((ae_restrict_mem junctionEssential_measurable).mono fun _ hx ↦
+    field_zero_essential hx)
 
 private theorem mode_neumann {x : V} (hy : x 1 = 0) (hx : x 0 < 1) :
     fderiv ℝ flatMixedJunctionMode x (e 1) = 0 := by
@@ -683,6 +687,439 @@ theorem flatMixedJunctionForce_weak_interior (U Vt : SobolevEuclidean 2 1 2 D)
   filter_upwards [ae_restrict_mem (D).isOpen.measurableSet] with x hx
   simp [flatMixedJunctionForce, center_not_mem hx]
 
+private def junctionScale (n : ℕ) : ℝ := (n : ℝ) + 9
+
+private def junctionDilation (n : ℕ) (x : V) : V := junctionScale n • (x - c)
+
+private def junctionRemoval (η : V → ℝ) (n : ℕ) (x : V) : ℝ :=
+  1 - η (junctionDilation n x)
+
+private theorem junctionScale_pos (n : ℕ) : 0 < junctionScale n := by
+  unfold junctionScale
+  positivity
+
+private theorem junctionDilation_norm (n : ℕ) (x : V) :
+    ‖junctionDilation n x‖ = junctionScale n * ‖x - c‖ := by
+  simp [junctionDilation, norm_smul, abs_of_pos (junctionScale_pos n)]
+
+private theorem junctionRemoval_smooth {η : V → ℝ}
+    (hη : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η) (n : ℕ) :
+    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (junctionRemoval η n) := by
+  unfold junctionRemoval junctionDilation
+  fun_prop
+
+private theorem junctionRemoval_at_center {η : V → ℝ}
+    (hη : EqOn η 1 (closedBall 0 1)) (n : ℕ) :
+    junctionRemoval η n =ᶠ[𝓝 c] (fun _ ↦ 0) := by
+  have hc : c ∈ ball c (junctionScale n)⁻¹ := mem_ball_self (inv_pos.mpr (junctionScale_pos n))
+  filter_upwards [isOpen_ball.mem_nhds hc] with x hx
+  have hr : ‖x - c‖ < (junctionScale n)⁻¹ := mem_ball_iff_norm.1 hx
+  have hy : junctionDilation n x ∈ closedBall 0 1 := by
+    rw [mem_closedBall_zero_iff, junctionDilation_norm, mul_comm]
+    rw [← one_div] at hr
+    exact ((lt_div_iff₀ (junctionScale_pos n)).1 hr).le
+  rw [junctionRemoval, hη hy, Pi.one_apply, sub_self]
+
+private theorem junctionRemoval_bound {η : V → ℝ} (hη : ∀ x, η x ∈ Icc 0 1)
+    (n : ℕ) (x : V) : ‖junctionRemoval η n x‖ ≤ 1 := by
+  rw [junctionRemoval, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr (hη _).2)]
+  linarith [(hη (junctionDilation n x)).1]
+
+private theorem junctionDilation_eventually_outside {x : V} (hx : x ≠ c) :
+    ∀ᶠ n : ℕ in atTop, junctionDilation n x ∉ ball 0 2 := by
+  have hr := norm_pos_iff.2 (sub_ne_zero.mpr hx)
+  have ht : Tendsto junctionScale atTop atTop := by
+    unfold junctionScale
+    refine tendsto_atTop.2 fun R ↦ ?_
+    filter_upwards [tendsto_atTop.1 (tendsto_natCast_atTop_atTop (R := ℝ)) R] with k hk
+    linarith
+  have hu := ht.atTop_mul_const hr
+  filter_upwards [tendsto_atTop.1 hu (2 : ℝ)] with n hn
+  rw [mem_ball_zero_iff, not_lt, junctionDilation_norm]
+  exact hn
+
+private theorem junctionRemoval_deriv {η : V → ℝ}
+    (hη : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η) (n : ℕ) (x v : V) :
+    fderiv ℝ (junctionRemoval η n) x v =
+      -(junctionScale n * fderiv ℝ η (junctionDilation n x) v) := by
+  let A : V →L[ℝ] V := junctionScale n • ContinuousLinearMap.id ℝ V
+  have hA : HasFDerivAt (junctionDilation n) A x := by
+    exact ((hasFDerivAt_id x).sub_const c).const_smul (junctionScale n)
+  have h := ((hη.differentiable (by simp) _).hasFDerivAt.comp x hA).const_sub (1 : ℝ)
+  rw [show fderiv ℝ (junctionRemoval η n) x = _ from h.fderiv]
+  simp [A, smul_eq_mul]
+
+private theorem junctionRemoval_eventually_const {η : V → ℝ} (hη : tsupport η ⊆ ball 0 2)
+    {x : V} (hx : x ≠ c) :
+    ∀ᶠ n : ℕ in atTop, junctionRemoval η n x = 1 ∧
+      fderiv ℝ (junctionRemoval η n) x = 0 := by
+  filter_upwards [junctionDilation_eventually_outside hx] with n hn
+  have hzero : η =ᶠ[𝓝 (junctionDilation n x)] 0 :=
+    notMem_tsupport_iff_eventuallyEq.mp (fun h ↦ hn (hη h))
+  have hcont : Continuous (junctionDilation n) := by
+    unfold junctionDilation
+    fun_prop
+  have he : junctionRemoval η n =ᶠ[𝓝 x] (fun _ ↦ 1) := by
+    filter_upwards [hzero.comp_tendsto hcont.continuousAt] with y hy
+    change η (junctionDilation n y) = 0 at hy
+    simp [junctionRemoval, hy]
+  exact ⟨he.eq_of_nhds, he.fderiv_eq.trans (fderiv_const_apply (1 : ℝ))⟩
+
+private def junctionGradient (i : Fin 2) (x : V) : ℝ :=
+  fderiv ℝ flatMixedJunctionField x (e i)
+
+private theorem junctionGradient_smoothAt {x : V} (hx : x ∈ closure (D : Set V))
+    (hc : x ≠ c) (i : Fin 2) : ContDiffAt ℝ 1 (junctionGradient i) x :=
+  ((cutoff_smooth.contDiffAt.mul (mode_harmonicAt (above_of_closure hx) hc).1).fderiv_right
+    (by decide : (1 : WithTop ℕ∞) + 1 ≤ 2)).clm_apply contDiffAt_const
+
+private theorem junctionGradient_removed_smoothAt {η : V → ℝ}
+    (hη : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η) (hη₁ : EqOn η 1 (closedBall 0 1))
+    (n : ℕ) (i : Fin 2) {x : V}
+    (hx : x ∈ closure (D : Set V)) :
+    ContDiffAt ℝ 1 (fun y ↦ junctionRemoval η n y * junctionGradient i y) x := by
+  by_cases hc : x = c
+  · subst x
+    have h0 : ContDiffAt ℝ 1 (fun _ : V ↦ (0 : ℝ)) c := contDiffAt_const
+    refine h0.congr_of_eventuallyEq ?_
+    filter_upwards [junctionRemoval_at_center hη₁ n] with y hy
+    rw [hy, zero_mul]
+  · exact ((junctionRemoval_smooth hη n).contDiffAt.of_le (by simp)).mul
+      (junctionGradient_smoothAt hx hc i)
+
+private theorem junctionGradient_neumann {x : V} (hx : x ∈ flatMixedJunctionNeumann) :
+    junctionGradient 1 x = 0 := by
+  have hn := (flatMixedJunctionField_neumann hx).2
+  change fderiv ℝ flatMixedJunctionField x (rectangularCavityNormal 2 1 x) = 0 at hn
+  rw [rectangularCavityNormal_eq_wall two_pos_real zero_lt_one .bottom hx.1] at hn
+  simpa [junctionGradient, CavityWall.normal, planeVector] using hn
+
+private theorem junctionComm_bound {η : V → ℝ} (hη : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η)
+    (hηs : tsupport η ⊆ ball 0 2) {M : ℝ} (hM : ∀ y, ‖fderiv ℝ η y‖ ≤ M)
+    (hM₀ : 0 ≤ M) (n : ℕ) (i : Fin 2) {x : V} (hx : x ∈ (D : Set V)) :
+    ‖fderiv ℝ (junctionRemoval η n) x (e i) * junctionGradient i x‖ ≤
+      M * ‖x - c‖ ^ (-(3 / 2) : ℝ) := by
+  have hp := junctionScale_pos n
+  have hr := norm_pos_iff.2 (sub_ne_zero.mpr (center_not_mem hx))
+  by_cases hy : junctionDilation n x ∈ ball 0 2
+  · have hscale : junctionScale n ≤ 2 / ‖x - c‖ := by
+      rw [le_div_iff₀ hr, ← junctionDilation_norm]
+      exact (mem_ball_zero_iff.1 hy).le
+    have hinner : x ∈ ball c (1 / 4) := by
+      rw [mem_ball_iff_norm]
+      have hsmall : junctionScale n * ‖x - c‖ < 2 := by
+        simpa only [junctionDilation_norm] using mem_ball_zero_iff.1 hy
+      have hn : (9 : ℝ) ≤ junctionScale n := by simp [junctionScale]
+      nlinarith [mul_le_mul_of_nonneg_right hn hr.le]
+    have hgrad : ‖junctionGradient i x‖ ≤ (1 / 2 : ℝ) * ‖x - c‖ ^ (-(1 / 2) : ℝ) := by
+      rw [junctionGradient, (field_agrees hinner).fderiv_eq]
+      exact norm_first hx i
+    have hder : ‖fderiv ℝ (junctionRemoval η n) x (e i)‖ ≤
+        (2 / ‖x - c‖) * M := by
+      rw [junctionRemoval_deriv hη, norm_neg, norm_mul, Real.norm_of_nonneg hp.le]
+      have hc := (fderiv ℝ η (junctionDilation n x)).le_opNorm (e i)
+      rw [PiLp.norm_single, norm_one, mul_one] at hc
+      exact mul_le_mul hscale (hc.trans (hM _)) (norm_nonneg _) (by positivity)
+    calc
+      _ ≤ ((2 / ‖x - c‖) * M) * ((1 / 2 : ℝ) * ‖x - c‖ ^ (-(1 / 2) : ℝ)) := by
+        rw [norm_mul]
+        exact mul_le_mul hder hgrad (norm_nonneg _) (by positivity)
+      _ = M * ‖x - c‖ ^ (-(3 / 2) : ℝ) := by
+        rw [show (-(3 / 2) : ℝ) = (-(1 / 2) : ℝ) - 1 by ring, Real.rpow_sub hr, Real.rpow_one]
+        ring
+  · have hd : fderiv ℝ η (junctionDilation n x) = 0 := by
+      by_contra he
+      exact hy (hηs (support_fderiv_subset ℝ he))
+    rw [junctionRemoval_deriv hη, hd]
+    simp only [zero_apply, mul_zero, neg_zero, zero_mul, norm_zero]
+    positivity
+
+private theorem junctionWeight_memLp :
+    MemLp (fun x : V ↦ ‖x - c‖ ^ (-(3 / 2) : ℝ)) (ENNReal.ofReal (6 / 5)) volD := by
+  let p : ℝ≥0∞ := ENNReal.ofReal (6 / 5)
+  have hp0 : p ≠ 0 := by simp [p]
+  have hp_top : p ≠ ⊤ := ENNReal.ofReal_ne_top
+  have hpval : p.toReal = 6 / 5 := ENNReal.toReal_ofReal (by norm_num)
+  have he : MemLp (fun x : V ↦ ‖x‖ ^ (-(3 / 2) : ℝ)) p
+      (volume.restrict (ball 0 2)) := by
+    refine (memLp_norm_rpow_iff (measurable_norm.pow_const _).aestronglyMeasurable hp0 hp_top).1 ?_
+    rw [ENNReal.div_self hp0 hp_top, memLp_one_iff_integrable]
+    have hp : IntegrableOn (fun x : V ↦ ‖x‖ ^ (-(9 / 5) : ℝ)) (ball 0 2) :=
+      integrableOn_norm_rpow_ball_zero (μ := volume) (by simp) (by norm_num) 2
+    apply hp.congr_fun _ measurableSet_ball
+    intro x _
+    dsimp only
+    rw [Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _), hpval,
+      ← Real.rpow_mul (norm_nonneg _)]
+    norm_num
+  have ha := memLp_comp_affine (μ := (volume : Measure V))
+    (ContinuousLinearEquiv.refl ℝ V) (-c) isOpen_ball.measurableSet he
+  have hb : (fun x : V ↦ (ContinuousLinearEquiv.refl ℝ V) x + -c) ⁻¹' ball 0 2 =
+      ball c 2 := by
+    ext x
+    simp [mem_ball, dist_eq_norm, sub_eq_add_neg]
+  rw [hb] at ha
+  exact (by simpa only [ContinuousLinearEquiv.refl_apply, sub_eq_add_neg] using ha :
+    MemLp (fun x : V ↦ ‖x - c‖ ^ (-(3 / 2) : ℝ)) p (volume.restrict (ball c 2))).mono_measure
+      (Measure.restrict_mono subset_ball le_rfl)
+
+private theorem junctionTrace_zero_essential (v : SobolevEuclidean 2 1 2 D)
+    (hv : poissonBoundaryTrace T flatMixedJunctionDirichlet v = 0) :
+    ∀ᵐ x ∂(B).σ, x ∈ flatMixedJunctionDirichlet →
+      (T).traceL 2 ENNReal.ofNat_ne_top v x = 0 := by
+  apply (ae_restrict_iff' junctionEssential_measurable).mp
+  exact (poissonBoundaryTrace_ae_eq T _ v).symm.trans (Lp.eq_zero_iff_ae_eq_zero.1 hv)
+
+private theorem junctionRemoved_boundary_sum {η : V → ℝ}
+    (hη : EqOn η 1 (closedBall 0 1)) (n : ℕ) (v : SobolevEuclidean 2 1 2 D)
+    (hv : poissonBoundaryTrace T flatMixedJunctionDirichlet v = 0) :
+    ∀ᵐ x ∂(B).σ, (∑ i : Fin 2, (junctionRemoval η n x * junctionGradient i x)
+      * (T).traceL 2 ENNReal.ofNat_ne_top v x * (B).ν x i) = 0 := by
+  have hf := (rectangularCavitySurface two_pos_real zero_lt_one).ae_openFaces
+  filter_upwards [hf, junctionTrace_zero_essential v hv] with x hx hz
+  by_cases hd : x ∈ flatMixedJunctionDirichlet
+  · simp [hz hd]
+  obtain ⟨wall, hwall⟩ := hx
+  have hb : x ∈ CavityWall.bottom.face 2 1 := by
+    cases wall
+    · exact False.elim (hd (by simp only [flatMixedJunctionDirichlet, mem_union]; tauto))
+    · exact False.elim (hd (by simp only [flatMixedJunctionDirichlet, mem_union]; tauto))
+    · assumption
+    · exact False.elim (hd (by simp only [flatMixedJunctionDirichlet, mem_union]; tauto))
+  have hxle : x 0 ≤ 1 := le_of_not_gt fun h ↦ hd (Or.inr ⟨hb, h⟩)
+  rcases hxle.lt_or_eq with hl | he
+  · have hn := junctionGradient_neumann ⟨hb, hl⟩
+    have hν : (B).ν x = CavityWall.bottom.normal :=
+      rectangularCavityNormal_eq_wall two_pos_real zero_lt_one .bottom hb
+    simp [hν, CavityWall.normal, planeVector, hn, EuclideanSpace.single]
+  · have hc : x = c := by
+      apply PiLp.ext
+      intro i
+      fin_cases i
+      · simpa [EuclideanSpace.single] using he
+      · simpa [EuclideanSpace.single] using hb.1
+    rw [hc, (junctionRemoval_at_center hη n).eq_of_nhds]
+    simp
+
+private theorem junctionRemoved_green {η : V → ℝ} (hη : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η)
+    (hη₁ : EqOn η 1 (closedBall 0 1)) (n : ℕ) (v : SobolevEuclidean 2 1 2 D)
+    (hv : poissonBoundaryTrace T flatMixedJunctionDirichlet v = 0) :
+    (∫ x in (D : Set V), ∑ i : Fin 2,
+      fderiv ℝ (fun y ↦ junctionRemoval η n y * junctionGradient i y) x (e i) * fn v x) +
+    (∫ x in (D : Set V), ∑ i : Fin 2, junctionRemoval η n x * junctionGradient i x *
+      weakDeriv v (MultiIndexLE.single i) x) = 0 := by
+  let g (i : Fin 2) (x : V) := junctionRemoval η n x * junctionGradient i x
+  let dg (i : Fin 2) (x : V) := fderiv ℝ (g i) x (e i)
+  let dv (i : Fin 2) (x : V) := weakDeriv v (MultiIndexLE.single i) x
+  have hC (i : Fin 2) : ContDiffOn ℝ 1 (g i) (closure (D : Set V)) :=
+    fun _ hx ↦ (junctionGradient_removed_smoothAt hη hη₁ n i hx).contDiffWithinAt
+  have hG (i : Fin 2) :=
+    ((hC i).contDiffOnClosure (D).isOpen).memSobolevMultiIndex_of_isBounded D (B).isBounded 2
+  choose G hG using fun i ↦ (hG i).exists_sobolevMultiIndex
+  have hW (i : Fin 2) : (weakDeriv (G i) (MultiIndexLE.single i) : V → ℝ) =ᵐ[volD] dg i :=
+    Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn D
+      ((hC i).mono subset_closure) (hG i) i
+  let L (i : Fin 2) (x : V) := dg i x * fn v x
+  let A (i : Fin 2) (x : V) := g i x * dv i x
+  let F (i : Fin 2) (x : V) := (T).traceL 2 ENNReal.ofNat_ne_top (G i) x *
+    (T).traceL 2 ENNReal.ofNat_ne_top v x * (B).ν x i
+  have hL (i : Fin 2) : Integrable (L i) volD :=
+    ((Lp.memLp (weakDeriv (G i) (MultiIndexLE.single i))).integrable_mul
+      (SobolevMultiIndex.memLp v)).congr (hW i |>.mul (EventuallyEq.rfl))
+  have hA (i : Fin 2) : Integrable (A i) volD :=
+    ((SobolevMultiIndex.memLp (G i)).integrable_mul
+      (Lp.memLp (weakDeriv v (MultiIndexLE.single i)))).congr
+      ((hG i).mul (EventuallyEq.rfl))
+  have hF (i : Fin 2) : Integrable (F i) (B).σ := by
+    have hN := (B).memLp_ν_apply_mul (Lp.memLp ((T).traceL 2 ENNReal.ofNat_ne_top (G i))) i
+    refine (hN.integrable_mul (Lp.memLp ((T).traceL 2 ENNReal.ofNat_ne_top v))).congr ?_
+    exact Eventually.of_forall fun x ↦ by unfold F; dsimp only [Pi.mul_apply]; ring
+  have hg (i : Fin 2) : (∫ x, L i x ∂volD) + (∫ x, A i x ∂volD) =
+      ∫ x, F i x ∂(B).σ := by
+    have hL' : (∫ x, L i x ∂volD) =
+        ∫ x, weakDeriv (G i) (MultiIndexLE.single i) x * fn v x ∂volD :=
+      integral_congr_ae ((hW i).symm.mul EventuallyEq.rfl)
+    have hA' : (∫ x, A i x ∂volD) =
+        ∫ x, fn (G i) x * dv i x ∂volD :=
+      integral_congr_ae ((hG i).symm.mul EventuallyEq.rfl)
+    rw [hL', hA']
+    exact (T).green 2 2 ENNReal.ofNat_ne_top ENNReal.ofNat_ne_top (G i) v i
+  have hsum : ∀ᵐ x ∂(B).σ, (∑ i : Fin 2, F i x) = 0 := by
+    have ht (i : Fin 2) := (T).traceL_ae_eq 2 ENNReal.ofNat_ne_top
+      (G i) (g i) (hG i) (hC i).continuousOn
+    filter_upwards [ae_all_iff.2 ht, junctionRemoved_boundary_sum hη₁ n v hv] with x hx hz
+    simpa only [F, hx] using hz
+  change (∫ x, ∑ i : Fin 2, L i x ∂volD) + (∫ x, ∑ i : Fin 2, A i x ∂volD) = 0
+  rw [integral_finsetSum _ fun i _ ↦ hL i, integral_finsetSum _ fun i _ ↦ hA i,
+    ← Finset.sum_add_distrib]
+  simp_rw [hg]
+  rw [← integral_finsetSum _ fun i _ ↦ hF i]
+  exact (integral_congr_ae hsum).trans (by simp)
+
+private def junctionCommutator (η : V → ℝ) (n : ℕ) (x : V) : ℝ :=
+  ∑ i : Fin 2, fderiv ℝ (junctionRemoval η n) x (e i) * junctionGradient i x
+
+private theorem junctionRemoved_divergence {η : V → ℝ} (hη : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η)
+    (n : ℕ) {x : V} (hx : x ∈ (D : Set V)) :
+    ∑ i : Fin 2, fderiv ℝ (fun y ↦ junctionRemoval η n y * junctionGradient i y) x (e i) =
+      -junctionRemoval η n x * flatMixedJunctionForce x + junctionCommutator η n x := by
+  have h (i : Fin 2) :
+      fderiv ℝ (fun y ↦ junctionRemoval η n y * junctionGradient i y) x (e i) =
+        junctionRemoval η n x * fderiv ℝ (junctionGradient i) x (e i) +
+          fderiv ℝ (junctionRemoval η n) x (e i) * junctionGradient i x := by
+    have hd := (((junctionRemoval_smooth hη n).differentiable (by simp) x).hasFDerivAt.mul
+      ((junctionGradient_smoothAt (subset_closure hx) (center_not_mem hx) i).differentiableAt
+        one_ne_zero).hasFDerivAt).fderiv
+    rw [show fderiv ℝ (fun y ↦ junctionRemoval η n y * junctionGradient i y) x = _ from hd]
+    simp only [add_apply, smul_apply, smul_eq_mul]
+    ring
+  simp only [h, Finset.sum_add_distrib, ← Finset.mul_sum, junctionCommutator]
+  rw [flatMixedJunctionForce, ite_eq_right (center_not_mem hx), neg_mul_neg,
+    Elliptic.laplacian_eq_sum_fderiv_fderiv D field_C2 hx]
+  rfl
+
+private theorem junctionIntegral_tendsto {η : V → ℝ} (hη : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η)
+    (hηs : tsupport η ⊆ ball 0 2) (hη₀ : ∀ x, η x ∈ Icc 0 1) {f : V → ℝ}
+    (hf : Integrable f volD) :
+    Tendsto (fun n ↦ ∫ x, junctionRemoval η n x * f x ∂volD) atTop (𝓝 (∫ x, f x ∂volD)) := by
+  apply tendsto_integral_of_dominated_convergence (fun x ↦ ‖f x‖)
+  · intro n
+    exact ((junctionRemoval_smooth hη n).continuous.aestronglyMeasurable).mul
+      hf.aestronglyMeasurable
+  · exact hf.norm
+  · intro n
+    exact Eventually.of_forall fun x ↦ by
+      rw [norm_mul]
+      exact (mul_le_mul_of_nonneg_right (junctionRemoval_bound hη₀ n x) (norm_nonneg _)).trans_eq
+        (one_mul _)
+  · filter_upwards [ae_restrict_mem (D).isOpen.measurableSet] with x hx
+    obtain ⟨N, hN⟩ := eventually_atTop.1 (junctionRemoval_eventually_const hηs (center_not_mem hx))
+    exact tendsto_atTop_of_eventually_const (i₀ := N) fun n hn ↦ by rw [(hN n hn).1, one_mul]
+
+private theorem junctionCommutator_limit {η : V → ℝ}
+    (hη : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) η) (hηs : tsupport η ⊆ ball 0 2)
+    (v : SobolevEuclidean 2 1 2 D) :
+    (∀ n, Integrable (fun x ↦ junctionCommutator η n x * fn v x) volD) ∧
+    Tendsto (fun n ↦ ∫ x, junctionCommutator η n x * fn v x ∂volD) atTop (𝓝 0) := by
+  have hηc : HasCompactSupport η :=
+    (isCompact_closedBall 0 2).of_isClosed_subset (isClosed_tsupport η)
+      (hηs.trans ball_subset_closedBall)
+  obtain ⟨M, hM⟩ := (hηc.fderiv ℝ).exists_bound_of_continuous (hη.continuous_fderiv (by simp))
+  have hM₀ := (norm_nonneg _).trans (hM 0)
+  let w (x : V) := (2 * M) * ‖x - c‖ ^ (-(3 / 2) : ℝ) * ‖fn v x‖
+  have hw : Integrable w volD := by
+    let : ENNReal.HolderConjugate (ENNReal.ofReal (6 / 5)) 6 := by
+      apply ENNReal.holderConjugate_iff.2
+      have h6 : (6 : ℝ≥0∞) = ENNReal.ofReal 6 := by norm_num
+      rw [h6, ← ENNReal.ofReal_inv_of_pos (by norm_num : (0 : ℝ) < 6 / 5),
+        ← ENNReal.ofReal_inv_of_pos (by norm_num : (0 : ℝ) < 6),
+        ← ENNReal.ofReal_add (by positivity) (by positivity)]
+      norm_num
+    have he := rectangularCavity_isSobolevExtensionDomainAll two_pos_real zero_lt_one
+    let : Fact (1 ≤ ((2 : ℕ) : ℝ≥0∞)) := ⟨by norm_num⟩
+    have hv : MemLp (fn v) 6 volD :=
+      SobolevEuclidean.memLp_fn_of_isSobolevExtensionDomain_of_eq_finrank (q := 6)
+        (he.isSobolevExtensionDomain 2) le_rfl (by norm_num) v
+    exact (junctionWeight_memLp.const_mul (2 * M)).integrable_mul hv.norm
+  have hm (n : ℕ) : AEStronglyMeasurable (fun x ↦ junctionCommutator η n x * fn v x) volD := by
+    have hC : ContinuousOn (junctionCommutator η n) (D : Set V) := by
+      unfold junctionCommutator
+      exact continuousOn_finsetSum _ fun i _ ↦
+        (((junctionRemoval_smooth hη n).continuous_fderiv (by simp)).continuousOn.clm_apply
+          continuousOn_const).mul (fun x hx ↦
+            ((junctionGradient_smoothAt (subset_closure hx) (center_not_mem hx) i).continuousAt)
+              |>.continuousWithinAt)
+    exact (hC.aestronglyMeasurable (D).isOpen.measurableSet).mul
+      (SobolevMultiIndex.memLp v).aestronglyMeasurable
+  have hb (n : ℕ) : ∀ᵐ x ∂volD, ‖junctionCommutator η n x * fn v x‖ ≤ w x := by
+    filter_upwards [ae_restrict_mem (D).isOpen.measurableSet] with x hx
+    rw [norm_mul]
+    apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+    unfold junctionCommutator
+    rw [Fin.sum_univ_two]
+    refine (norm_add_le _ _).trans ?_
+    linarith only [junctionComm_bound hη hηs hM hM₀ n 0 hx,
+      junctionComm_bound hη hηs hM hM₀ n 1 hx]
+  refine ⟨fun n ↦ hw.mono' (hm n) (hb n), ?_⟩
+  rw [show (0 : ℝ) = ∫ _ : V, (0 : ℝ) ∂volD by simp]
+  apply tendsto_integral_of_dominated_convergence w hm hw hb
+  filter_upwards [ae_restrict_mem (D).isOpen.measurableSet] with x hx
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (junctionRemoval_eventually_const hηs (center_not_mem hx))
+  exact tendsto_atTop_of_eventually_const (i₀ := N) fun n hn ↦ by
+    simp [junctionCommutator, (hN n hn).2]
+
+/-- The physical Poisson equation holds for every energy test with zero trace on the
+Dirichlet portion. The commutators from removing the junction are dominated by
+the integrable product of $r^{-3/2}$ in $L^{6/5}$ and the test in $L^6$. -/
+theorem flatMixedJunctionForce_weak_mixed (u v : SobolevEuclidean 2 1 2 D)
+    (hu : fn u =ᵐ[volD] flatMixedJunctionField)
+    (hv : poissonBoundaryTrace T flatMixedJunctionDirichlet v = 0) :
+    Elliptic.dirichletForm D u v = ∫ x in (D : Set V), flatMixedJunctionForce x * fn v x := by
+  obtain ⟨η, hη, hη₁, hηs, hη₀⟩ := exists_contDiff_eqOn_one_closedBall_one V
+  let A (x : V) := ∑ i : Fin 2, junctionGradient i x * weakDeriv v (MultiIndexLE.single i) x
+  let F (x : V) := flatMixedJunctionForce x * fn v x
+  have huD (i : Fin 2) : (weakDeriv u (MultiIndexLE.single i) : V → ℝ) =ᵐ[volD]
+      junctionGradient i := Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn D
+        (field_C2.of_le (by decide)) hu i
+  have hA : Integrable A volD := by
+    apply integrable_finsetSum
+    intro i _
+    exact ((Lp.memLp (weakDeriv u (MultiIndexLE.single i))).integrable_mul
+      (Lp.memLp (weakDeriv v (MultiIndexLE.single i)))).congr ((huD i).mul EventuallyEq.rfl)
+  have hF : Integrable F volD :=
+    flatMixedJunctionForce_memL2.integrable_mul (SobolevMultiIndex.memLp v)
+  have hform : Elliptic.dirichletForm D u v = ∫ x, A x ∂volD := by
+    rw [Elliptic.dirichletForm_apply]
+    apply integral_congr_ae
+    filter_upwards [ae_all_iff.2 huD] with x hx
+    simp only [A, hx]
+  have hcomm := junctionCommutator_limit hη hηs v
+  have hEq (n : ℕ) : (∫ x, junctionRemoval η n x * (A x - F x) ∂volD) +
+      (∫ x, junctionCommutator η n x * fn v x ∂volD) = 0 := by
+    let s := junctionRemoval η n
+    let C (x : V) := junctionCommutator η n x * fn v x
+    have hbnd {f : V → ℝ} (hf : Integrable f volD) : Integrable (fun x ↦ s x * f x) volD := by
+      refine hf.norm.mono' ((junctionRemoval_smooth hη n).continuous.aestronglyMeasurable.mul
+        hf.aestronglyMeasurable) (Eventually.of_forall fun x ↦ ?_)
+      rw [norm_mul]
+      exact (mul_le_mul_of_nonneg_right (junctionRemoval_bound hη₀ n x) (norm_nonneg _)).trans_eq
+        (one_mul _)
+    have hgreen := junctionRemoved_green hη hη₁ n v hv
+    have h₁ : (∫ x, ∑ i : Fin 2,
+        fderiv ℝ (fun y ↦ s y * junctionGradient i y) x (e i) * fn v x ∂volD) =
+        ∫ x, -(s x * F x) + C x ∂volD := by
+      apply integral_congr_ae
+      filter_upwards [ae_restrict_mem (D).isOpen.measurableSet] with x hx
+      rw [← Finset.sum_mul, junctionRemoved_divergence hη n hx]
+      unfold F C s
+      ring
+    have h₂ : (∫ x, ∑ i : Fin 2, s x * junctionGradient i x *
+        weakDeriv v (MultiIndexLE.single i) x ∂volD) = ∫ x, s x * A x ∂volD := by
+      apply integral_congr_ae
+      exact Eventually.of_forall fun x ↦ by simp only [A, Finset.mul_sum, mul_assoc]
+    have hsplit : (∫ x, -(s x * F x) + C x ∂volD) =
+        -(∫ x, s x * F x ∂volD) + ∫ x, C x ∂volD := by
+      calc
+        _ = (∫ x, -(s x * F x) ∂volD) + (∫ x, C x ∂volD) :=
+          integral_add (hbnd hF).neg (hcomm.1 n)
+        _ = _ := by rw [integral_neg]
+    rw [h₁, h₂, hsplit] at hgreen
+    have he : (∫ x, s x * (A x - F x) ∂volD) =
+        (∫ x, s x * A x ∂volD) - ∫ x, s x * F x ∂volD := by
+      simp_rw [mul_sub]
+      exact integral_sub (hbnd hA) (hbnd hF)
+    change (∫ x, s x * (A x - F x) ∂volD) + (∫ x, C x ∂volD) = 0
+    rw [he]
+    linarith only [hgreen]
+  have ht := (junctionIntegral_tendsto hη hηs hη₀ (hA.sub hF)).add hcomm.2
+  have hzero : Tendsto (fun n ↦ (∫ x, junctionRemoval η n x * (A x - F x) ∂volD) +
+      (∫ x, junctionCommutator η n x * fn v x ∂volD)) atTop (𝓝 0) := by
+    simp_rw [hEq]
+    exact tendsto_const_nhds
+  have eq := tendsto_nhds_unique ht hzero
+  simp only [Pi.sub_apply, add_zero, integral_sub hA hF, sub_eq_zero] at eq
+  exact hform.trans eq
+
 /-- A single physical $H^1$ field has homogeneous essential trace, zero
 classical outward derivative on the natural segment, and a physical $L^2$
 Poisson load, but admits no $H^2$ representative. The equation here is tested
@@ -702,6 +1139,21 @@ theorem flatMixedJunctionH2Obstruction :
     fun Vt _ hV ↦ flatMixedJunctionForce_weak_interior U Vt hU hV, ?_⟩
   rintro ⟨W, hW⟩
   exact flatMixedJunctionField_not_memH2 ((memSobolevMultiIndex W).congr_ae (hW.trans hU))
+
+/-- The mixed Poisson problem with an interior boundary-condition transition
+has a physical $L^2$ load and a homogeneous mixed $H^1$ solution, while that
+solution has no $H^2$ representative. -/
+theorem flatMixedJunctionMixedH2Obstruction :
+    ∃ u : SobolevEuclidean 2 1 2 D,
+      fn u =ᵐ[volD] flatMixedJunctionField ∧
+      poissonBoundaryTrace T flatMixedJunctionDirichlet u = 0 ∧
+      MemLp flatMixedJunctionForce 2 volD ∧
+      (∀ v : SobolevEuclidean 2 1 2 D,
+        poissonBoundaryTrace T flatMixedJunctionDirichlet v = 0 →
+        Elliptic.dirichletForm D u v = ∫ x in (D : Set V), flatMixedJunctionForce x * fn v x) ∧
+      ¬ ∃ w : SobolevEuclidean 2 2 2 D, fn w =ᵐ[volD] fn u := by
+  obtain ⟨u, hu, hD, _, hf, _, h₂⟩ := flatMixedJunctionH2Obstruction
+  exact ⟨u, hu, hD, hf, fun v hv ↦ flatMixedJunctionForce_weak_mixed u v hu hv, h₂⟩
 
 end
 

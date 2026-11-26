@@ -1,5 +1,5 @@
-# Physical local obstruction for a flat Dirichlet–Neumann transition.
-# The larger §7.3.4 geometry and the full mixed variational formulation remain open.
+# Physical obstruction for a flat Dirichlet–Neumann transition.
+# The energy equation uses the physical trace on the essential wall pieces.
 
 namespace = "ElmanSilvesterWathen.Chapter07"
 
@@ -52,5 +52,13 @@ id = "flatMixedJunctionForce_weak_interior"
 source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
 
 [[node]]
+id = "flatMixedJunctionForce_weak_mixed"
+source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
+
+[[node]]
 id = "flatMixedJunctionH2Obstruction"
+source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
+
+[[node]]
+id = "flatMixedJunctionMixedH2Obstruction"
 source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
