@@ -59,6 +59,14 @@ private theorem normalizedVelocityInverse {F₀ F : Matrix n n ℝ} (hF₀ : F�
   have hδ₀ : 0 ≤ δ := (norm_nonneg E).trans hE
   nlinarith only [hE, hδ, mul_nonneg hδ₀ (show 0 ≤ 1 - 2 * ‖E‖ by linarith)]
 
+/-- A stiffness-normalized velocity perturbation of size at most one half
+bounds the normalized inverse by two. -/
+theorem pcdOuterNormalizedVelocityInverse_norm_le {F₀ F : Matrix n n ℝ}
+    (hF₀ : F₀.PosDef) {δ : ℝ} (hδ : δ ≤ 1 / 2)
+    (h : ‖(CFC.sqrt F₀)⁻¹ * F * (CFC.sqrt F₀)⁻¹ - 1‖ ≤ δ) :
+    ‖CFC.sqrt F₀ * F⁻¹ * CFC.sqrt F₀‖ ≤ 2 :=
+  (normalizedVelocityInverse hF₀ hδ h).2.1
+
 private theorem pressureBlockDifference (D : Matrix m n ℝ) (G : Matrix n n ℝ)
     (R : Matrix m m ℝ) {δ : ℝ} (hδ : δ ≤ 1 / 2)
     (hD : ‖D‖ ≤ √2) (hG : ‖G - 1‖ ≤ 2 * δ) (hR : ‖R - 1‖ ≤ δ) :

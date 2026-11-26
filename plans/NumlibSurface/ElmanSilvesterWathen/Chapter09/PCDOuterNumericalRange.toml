@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "pcdOuterNumericalRangeScaling"
+source = "elman2014finite, §9.3.4, viscous and mass coordinates with an extra pressure residual weight"
+
+[[node]]
+id = "pcdOuterNumericalRangeScaling_isUnit"
+source = "elman2014finite, §9.3.4, invertibility of the weighted saddle coordinate map"
+
+[[node]]
+id = "pcdOuterOseen_weightedNumericalRange"
+source = "elman2014finite, §9.3.4, a small-wind half-plane for the complex saddle numerical range"
+
+[[node]]
+id = "PCDOseenOuterWeightedBounds"
+source = "elman2014finite, (9.8) and §9.3.4, joint numerical-range and exact residual bounds"
+
+[[node]]
+id = "pcdOseenOuterWeightedBounds_of_rayleigh"
+source = "elman2014finite, §9.3.4, joint certificate from stiffness and mass estimates"

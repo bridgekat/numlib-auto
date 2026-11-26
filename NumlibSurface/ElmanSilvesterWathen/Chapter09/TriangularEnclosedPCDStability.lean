@@ -203,6 +203,30 @@ private theorem triangularPCDTransport_correction [IsFiniteMeasure μ[D]]
       _ ≤ C * (‖W.toLp‖ * massNorm T p / α) := mul_le_mul_of_nonneg_left ha' hC
       _ = _ := by ring
 
+/-- The quotient pressure correction $A_p^{-1}F_p-νI$ is bounded in the
+physical pressure mass norm by the Poincaré number times the wind norm. -/
+theorem triangularPCDTransport_sub_viscosity_massBound [IsFiniteMeasure μ[D]]
+    [Nonempty (TriangleGlobalNode T (conformingTriangleP1 T).node)]
+    (hc : IsPreconnected (D : Set V)) {B : BoundaryData D} (tr : B.TraceFamily)
+    (hd : SobolevEuclidean.HasSmoothDensity 2 2 D) (W : EnclosedPCDWind B)
+    {ν C : ℝ} (hν : 0 < ν) (hC : 0 ≤ C)
+    (hP : ∀ u : H[D], poissonVolumeValue u ∈ stokesMeanZeroPressure D →
+      ‖poissonVolumeValue u‖ ≤ C * gradNorm u) (x : Gauge) :
+    let y := triangularPCDTransportEquiv T hc tr hd W hν x
+    massNorm T (y.val - ν • x.val) ≤ (C * ‖W.toLp‖) * massNorm T x.val := by
+  intro y
+  let A := triangularPCDLaplacian T
+  let F := triangularPCDOseen T ν W
+  let z : Gauge := y - ν • x
+  have h : A *ᵥ y.val = F *ᵥ x.val :=
+    triangularPCDTransportEquiv_apply_eq T hc tr hd W hν x
+  have hz : A *ᵥ z.val = (F - ν • A) *ᵥ x.val := by
+    change A *ᵥ (y.val - ν • x.val) = _
+    rw [mulVec_sub, mulVec_smul, sub_mulVec, smul_mulVec, h]
+  have hcor := triangularPCDTransport_correction T tr hd W hC zero_lt_one hP z x.val
+    ((one_mul _).trans (congrArg (z.val ⬝ᵥ ·) hz))
+  simpa only [z, Submodule.coe_sub, Submodule.coe_smul, div_one] using hcor
+
 set_option maxHeartbeats 2600000 in
 -- The test in both correction equations is the same physical zero-mean pressure.
 /-- **Section 9.2.2** of [elman2014finite]. The actual quotient transport
@@ -227,9 +251,6 @@ theorem triangularPCDTransport_uniform_massBounds [IsFiniteMeasure μ[D]]
   let z : triangularPCDVolumeGauge M := y - ν • x
   have hold : A *ᵥ y.val = F *ᵥ x.val :=
     triangularPCDTransportEquiv_apply_eq M hc.isPreconnected tr hd W hν x
-  have hz : A *ᵥ z.val = (F - ν • A) *ᵥ x.val := by
-    change A *ᵥ (y.val - ν • x.val) = _
-    rw [mulVec_sub, mulVec_smul, sub_mulVec, smul_mulVec, hold]
   have hzi : F *ᵥ z.val = (F - ν • A) *ᵥ y.val := by
     change F *ᵥ (y.val - ν • x.val) = _
     rw [mulVec_sub, mulVec_smul, sub_mulVec, smul_mulVec, hold]
@@ -238,9 +259,8 @@ theorem triangularPCDTransport_uniform_massBounds [IsFiniteMeasure μ[D]]
       (fun i => (globalNodalBasis (conformingTriangleP1 M) i : H[D])) z.val
   have hlo := triangularPCDTransport_correction M tr hd W hC.le hν hP z y.val
     (hen.symm.trans (congrArg (z.val ⬝ᵥ ·) hzi))
-  have hhi := triangularPCDTransport_correction M tr hd W hC.le zero_lt_one hP z x.val
-    ((one_mul _).trans (congrArg (z.val ⬝ᵥ ·) hz))
-  rw [div_one] at hhi
+  have hhi := triangularPCDTransport_sub_viscosity_massBound M hc.isPreconnected tr hd W hν
+    hC.le hP x
   constructor
   · have hx : ν • x.val = y.val + -z.val := by
       change ν • x.val = y.val + -(y.val - ν • x.val)
