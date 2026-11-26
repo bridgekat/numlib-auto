@@ -481,6 +481,15 @@ private theorem laplacian_polar_at {f : V → E} {r : ℝ} (hr : r ≠ 0) (θ : 
     map_zero, add_apply, smul_apply, smul_add, smul_smul, add_zero]
   match_scalars <;> field_simp <;> (try simp only [Real.cos_sq']) <;> ring
 
+/-- The Cartesian Laplacian at a nonzero polar radius, in the fixed corner frame. -/
+theorem stokesCorner_laplacian_polar_at {f : V → ℝ} {r : ℝ} (hr : r ≠ 0) (θ : ℝ)
+    (hf : ContDiffAt ℝ 2 f (point r θ)) :
+    Δ f (point r θ) =
+      deriv (deriv fun s ↦ f (point s θ)) r +
+        r⁻¹ * deriv (fun s ↦ f (point s θ)) r +
+        (r ^ 2)⁻¹ * deriv (deriv fun t ↦ f (point r t)) θ :=
+  laplacian_polar_at hr θ hf
+
 private def separated (q : ℝ) (A : ℝ → E) (x : V) : E :=
   cornerRadius x ^ q • A (cornerAngle x)
 

@@ -75,3 +75,6 @@ id = 'stokesCornerMode_radial_bounds'
 
 [[node]]
 id = 'stokesCornerStream_polar_traces'
+
+[[node]]
+id = 'stokesCorner_laplacian_polar_at'

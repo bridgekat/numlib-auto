@@ -1,0 +1,27 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesStepCornerAnnularPoint'
+
+[[node]]
+id = 'StepCornerGreenRegular'
+
+[[node]]
+id = 'stokesStepCornerAnnularPoint_mem'
+
+[[node]]
+id = 'StepCornerStreamClamped'
+
+[[node]]
+id = 'stokesStepAnnularGreenSource'
+
+[[node]]
+id = 'StepCornerGreenAnnularData'
+
+[[node]]
+id = 'stokesStepStreamGreenFlux_annular_balance'
+source = 'elman2014finite, Remark 3.10 and Example 3.1.2'
+
+[[node]]
+id = 'stokesStepStreamGreenFlux_annular_coefficient_bound'
+source = 'elman2014finite, Remark 3.10 and Example 3.1.2'

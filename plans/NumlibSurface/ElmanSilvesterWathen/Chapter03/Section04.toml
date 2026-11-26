@@ -197,14 +197,17 @@ homogeneous velocity trace and a smooth force supported away from the
 corner has the matching fitted energy lower bound, with this mode as its
 exact leading term. The reciprocal Stokes mode has a strictly negative
 radius-independent Green normalization and gives a bound on the leading
-coefficient in terms of a measured flux and residual. The inlet moment
-is known for the prescribed velocity of Example 3.1.2. Establish the
+coefficient in terms of a measured flux and residual. The physical
+annular balance transfers it between radii with the volume term
+and clamped radial-wall conditions. The inlet moment is known for
+the prescribed velocity of Example 3.1.2. Establish the
 prescribed expansion and verify a nonzero leading coefficient.
 '''
 source = 'elman2014finite, Remark 3.10'
 deps = ["theorem_3_6", "example_3_1_2", "remark_3_10_step_approximation_lower",
         "remark_3_10_stokesCornerMode", "remark_3_10_step_manufactured_corner",
-        "stokesStepStreamGreenFlux_coefficient_bound", "example_3_1_2_inletDualLoad"]
+        "stokesStepStreamGreenFlux_coefficient_bound", "example_3_1_2_inletDualLoad",
+        "stokesStepStreamGreenFlux_annular_coefficient_bound"]
 
 [[node]]
 id = 'StokesElementPartition'
