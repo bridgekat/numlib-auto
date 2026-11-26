@@ -101,6 +101,9 @@ noncomputable instance (D : PoissonP1MeshData Ω) : Fintype D.FreeNode := by
   unfold PoissonP1MeshData.FreeNode
   exact Fintype.ofFinite _
 
+noncomputable instance (D : PoissonP1MeshData Ω) : DecidableEq D.FreeNode :=
+  Classical.decEq _
+
 /-- Nodal values at the free vertices determine a unique homogeneous $P_1$ element. -/
 noncomputable def PoissonP1MeshData.freeNodalCoords (D : PoissonP1MeshData Ω) :
     D.free ≃ₗ[ℝ] D.FreeNode → ℝ := by
@@ -150,6 +153,33 @@ noncomputable def PoissonP1MeshData.freeNodalBasis (D : PoissonP1MeshData Ω) :
     D.freeNodalBasis.repr u i = D.freeRep u i.val.val := by
   change D.freeNodalBasis.equivFun u i = _
   rw [PoissonP1MeshData.freeNodalBasis, Module.Basis.equivFun_ofEquivFun, D.freeNodalCoords_apply]
+
+/-- A free nodal basis function is the corresponding global triangular hat
+as a physical Sobolev element. -/
+theorem PoissonP1MeshData.freeNodalBasis_val (D : PoissonP1MeshData Ω) (i : D.FreeNode) :
+    (D.freeNodalBasis i).val = (globalNodalBasis (conformingTriangleP1 D.mesh) i.val).val := by
+  classical
+  let E := conformingTriangleP1 D.mesh
+  let w := globalNodalBasis E i.val
+  have hw : w ∈ triangleFreeNodalSpace E (poissonP1EssentialEdges D.mesh D.essentialEdges) := by
+    intro j hj
+    have hji : j ≠ i.val := fun h => i.property (h ▸ hj)
+    rw [globalSimplicialNodalSpaces_apply, globalNodalBasis_eval, ite_eq_right hji]
+  let z : D.free := ⟨w.val, Submodule.mem_map.mpr ⟨w, hw, rfl⟩⟩
+  have hp : D.freePoly z = w := Subtype.ext rfl
+  suffices D.freeNodalBasis i = z from congrArg Subtype.val this
+  apply D.freeNodalCoords.injective
+  rw [PoissonP1MeshData.freeNodalBasis, Module.Basis.coe_ofEquivFun,
+    LinearEquiv.apply_symm_apply]
+  funext j
+  rw [D.freeNodalCoords_apply]
+  change (Pi.single i (1 : ℝ) : D.FreeNode → ℝ) j = D.mesh.polySpaceRep 2 (D.freePoly z) j.val.val
+  rw [hp, globalNodalBasis_eval, Pi.single_apply]
+  by_cases h : j = i
+  · subst j
+    simp
+  · have hval : j.val ≠ i.val := fun he => h (Subtype.ext he)
+    simp [h, hval]
 
 /-- The coarse-to-fine matrix in the physical free nodal bases. -/
 noncomputable def poissonP1Prolongation {F C : PoissonP1MeshData Ω} (h : F.Refines C) :

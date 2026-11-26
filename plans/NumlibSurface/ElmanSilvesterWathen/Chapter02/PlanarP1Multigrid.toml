@@ -1,0 +1,41 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = "poissonP1CoarseMatrix_assembly"
+source = "elman2014finite, (2.48), exact coarse stiffness"
+
+[[node]]
+id = "poissonTraceKer_poincare_of_h2Regular"
+source = "elman2014finite, Definition 1.9, homogeneous coercivity"
+
+[[node]]
+id = "poissonP1FreeStiffness_rayleigh"
+source = "elman2014finite, (1.119), physical free nodal stiffness"
+
+[[node]]
+id = "PoissonP1RedHierarchy"
+source = "elman2014finite, §2.5, supplied conforming midpoint meshes"
+
+[[node]]
+id = "PoissonP1RedHierarchy.meshSize_tendsto"
+source = "elman2014finite, §2.5, refinement diameters tend to zero"
+
+[[node]]
+id = "PoissonP1RedHierarchy.approximation"
+source = "elman2014finite, (2.54), physical planar inverse defect"
+
+[[node]]
+id = "poissonScalarRelaxation_spectral_from_rayleigh"
+source = "elman2014finite, Theorem 2.10, scalar smoothing spectral comparison"
+
+[[node]]
+id = "poissonP1RedFamily_scalarRelaxation_spectral"
+source = "elman2014finite, Theorem 2.10, common planar scalar enclosure"
+
+[[node]]
+id = "theorem_2_14_planarP1Red"
+source = "elman2014finite, Theorem 2.14, physical triangular scalar-relaxation W-cycle"
+
+[[node]]
+id = "theorem_2_15_planarP1Red"
+source = "elman2014finite, Theorem 2.15, physical triangular scalar-relaxation V-cycle"

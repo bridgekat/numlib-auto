@@ -67,3 +67,7 @@ source = 'elman2014finite, Definition 1.31, positive triangular mesh size'
 [[node]]
 id = 'poissonRectangleMeshSize_pos'
 source = 'elman2014finite, Definitions 1.18 and 1.31, positive rectangular mesh size'
+
+[[node]]
+id = "poissonTriangleP1_inverse_family"
+source = "elman2014finite, Lemma 1.27, physical planar family inverse bound"

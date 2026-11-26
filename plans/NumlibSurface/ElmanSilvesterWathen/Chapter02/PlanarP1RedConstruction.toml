@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = "PoissonP1MeshData.fullDirichlet"
+source = "elman2014finite, §2.5, fitted homogeneous P₁ data"
+
+[[node]]
+id = "PoissonP1MeshData.fullDirichlet_trace_ker"
+source = "elman2014finite, §2.5, common homogeneous trace on constructed levels"
+
+[[node]]
+id = "PoissonP1RedHierarchy.ofFullDirichlet"
+source = "elman2014finite, §2.5, constructed conforming red hierarchy"

@@ -47,3 +47,7 @@ source = 'elman2014finite, (2.43), fine nodal expansion of each coarse hat'
 [[node]]
 id = 'poissonP1Prolongation_transpose_load'
 source = 'elman2014finite, (2.44), physical load restriction by the transpose'
+
+[[node]]
+id = "PoissonP1MeshData.freeNodalBasis_val"
+source = "elman2014finite, (2.43), free hats are global nodal hats"

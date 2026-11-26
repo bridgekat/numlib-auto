@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = "poissonDampedJacobi_spectral_from_rayleigh"
+source = "elman2014finite, §2.5, damping from Rayleigh and diagonal bounds"
+
+[[node]]
+id = "poissonP1RedFamily_dampedJacobi_spectral"
+source = "elman2014finite, §2.5, common damping for the physical point Jacobi spectrum"

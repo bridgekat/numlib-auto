@@ -242,7 +242,9 @@ private theorem triangle_restrict_polynomial (T : Triangulation D)
   change F (x - e.val 0) j = (F x + -F (e.val 0)) j
   rw [map_sub, sub_eq_add_neg]
 
-private theorem triangle_inverse_family {G : Type*} (T : G → Triangulation D)
+/-- A common angle floor and size comparability give a uniform
+inverse estimate on physical conforming affine triangle spaces. -/
+theorem poissonTriangleP1_inverse_family {G : Type*} (T : G → Triangulation D)
     [∀ g, Nonempty (T g).elems] (hs : definition_1_15 T) (hq : definition_1_31 T) :
     ∃ k : ℝ, ∀ g (u : (T g).polySpace 2 1),
       gradNorm (u : H[D]) ^ 2 ≤ (k / (T g).meshSize) ^ 2 *
@@ -399,7 +401,7 @@ theorem theorem_1_33_triangular {G : Type*} {J : G → Type*}
         (free g))) c C (M g).meshSize := by
   obtain ⟨a, b, ha, hb, hm⟩ := quasiUniformMassBounds M hs hq
   obtain ⟨p, hp, hP⟩ := lemma_1_2 T hΓ hD hcpt
-  obtain ⟨k, hk⟩ := triangle_inverse_family M hs hq
+  obtain ⟨k, hk⟩ := poissonTriangleP1_inverse_family M hs hq
   refine ⟨a / p ^ 2, max (k ^ 2) 1 * b, by positivity, by positivity, fun g => ?_⟩
   obtain ⟨hpos, hquad, hcond⟩ := planarStiffness_of_mass_and_inverse
     (globalNodalBasis (conformingTriangleP1 (M g))) (free g) T hp ha hb
