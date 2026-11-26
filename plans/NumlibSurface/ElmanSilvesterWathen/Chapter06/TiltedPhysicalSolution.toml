@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "example613TotalField_exists_boundedClassical_boundary"
+source = 'elman2014finite, (6.1)–(6.2), Example 6.1.3 and Figure 6.4'
+
+[[node]]
+id = "example613TotalField_exists_localized"
+source = 'elman2014finite, Example 6.1.3 and Figure 6.4'
+
+[[node]]
+id = "characteristicLayer_sqrt_diffusion"
+source = 'elman2014finite, Examples 6.1.2–6.1.3, layer width'

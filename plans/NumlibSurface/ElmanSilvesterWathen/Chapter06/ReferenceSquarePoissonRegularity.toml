@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "squareStokes_poissonH2_of_weak"
+source = 'elman2014finite, reference square in Example 6.1.3'

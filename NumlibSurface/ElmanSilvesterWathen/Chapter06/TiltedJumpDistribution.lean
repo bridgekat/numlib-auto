@@ -100,7 +100,9 @@ private theorem tiltedLift_integration_by_parts (φ : 𝓓(S, ℝ)) :
   rw [Elliptic.laplacian_eq_sum_fderiv_fderiv S example613BoundaryLift_contDiffOn hx,
     Finset.sum_mul]
 
-private theorem test_correction_form (ε : ℝ) (u : H) (φ : 𝓓(S, ℝ))
+/-- The weak equation of the finite-energy correction, tested against a smooth,
+compactly supported function and expressed in physical coordinates. -/
+theorem example613Correction_test_equation (ε : ℝ) (u : H) (φ : 𝓓(S, ℝ))
     (hu : ∀ v : H, poissonBoundaryTrace T univ v = 0 →
       convectionDiffusionForm S ε example613WindLp u v =
         ∫ x, example613LiftCorrectionSource ε x * fn v x ∂μS) :
@@ -167,7 +169,7 @@ theorem example613TotalField_weak_equation (ε : ℝ) (u : H)
       simpa only [IntegrableOn, smul_eq_mul, mul_assoc, mul_comm (φ _)] using heSet
   have hIF := hI example613BoundaryLift dF hF
   have hIu := hI (fn u) du (hasWeakPartial_correction u)
-  have h := test_correction_form ε u φ hu
+  have h := example613Correction_test_equation ε u φ hu
   have hΔ := tiltedLift_integration_by_parts φ
   have hc : (∫ x, (∑ i : Fin 2, tiltedB i * dF i x) * φ x ∂μS) =
       ∫ x, fderiv ℝ example613BoundaryLift x tiltedB * φ x ∂μS :=

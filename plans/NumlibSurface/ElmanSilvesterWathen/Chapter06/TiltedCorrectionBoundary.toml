@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "example613Correction_cutoffH2"
+source = 'elman2014finite, (6.1), Example 6.1.3 and Figure 6.4'
+
+[[node]]
+id = "example613Correction_exists_continuousOn"
+source = 'elman2014finite, Example 6.1.3 and Figure 6.4'
+
+[[node]]
+id = "example613TotalField_exists_classical_boundary"
+source = 'elman2014finite, (6.1)–(6.2), Example 6.1.3 and Figure 6.4'

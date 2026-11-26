@@ -27,3 +27,7 @@ source = 'elman2014finite, Example 6.1.3, smooth solution of the full interior e
 [[node]]
 id = "example613TotalField_exists_boundedClassical"
 source = 'elman2014finite, Example 6.1.3, bounded smooth representative of the physical solution'
+
+[[node]]
+id = "example613Correction_test_equation"
+source = 'elman2014finite, (6.1), Example 6.1.3'

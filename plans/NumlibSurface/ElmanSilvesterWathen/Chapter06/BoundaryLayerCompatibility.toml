@@ -15,29 +15,3 @@ source = 'elman2014finite, Example 6.1.3, layer through the interior'
 [[node]]
 id = "example_6_1_2_characteristic_mismatch"
 source = 'elman2014finite, Example 6.1.2, tangential wall mismatch and homogeneous outflow'
-
-[[node]]
-id = "characteristicLayer_sqrt_diffusion"
-kind = "theorem"
-source = 'elman2014finite, Examples 6.1.2–6.1.3 and Problem 6.2, layer width'
-desc = """
-CharacteristicHeatLayer proves the square-root width in the reduced downstream
-heat model. For Example 6.1.2 the full elliptic equation, IFISS wall and inlet
-data, and homogeneous top Neumann condition give matching square-root widths
-at a fixed interior downstream slice for a classically regular solution.
-The unique physical H¹ solution satisfies both inequalities almost everywhere
-in a downstream band of positive width, using the weak comparison principle
-and the physical normal flux. For Example 6.1.3, the full elliptic barriers
-give an upper square-root strip at fixed defect levels for bounded classical
-solutions away from the outflows. The exact Dirichlet jumps admit a bounded
-lift with a unique homogeneous H¹ correction. The total field satisfies the
-physical distributional equation and has a smooth representative in the
-open square. Outward displacement of the two singular poles, convergence of
-the weak corrections, and the maximum principle bound this representative
-between zero and one. Establish continuity to the prescribed faces away from
-the jumps and a matching lower width for the tilted layer.
-"""
-deps = ["characteristicEllipticLayer_example_6_1_2", "example612_existsUnique_weak_solution",
-        "convectionDiffusion_nonpos_of_weak_subsolution", "example612_weak_characteristicLayer_bounds", "tiltedInteriorLayer_level_strip",
-        "example613_existsUnique_weakCorrection", "example613TotalField_exists_classical",
-        "example613TotalField_exists_boundedClassical"]

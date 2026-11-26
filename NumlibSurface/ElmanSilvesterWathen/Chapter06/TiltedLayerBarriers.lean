@@ -91,6 +91,14 @@ private theorem affineExp_operator (ε a b c : ℝ) (x : V) :
       affineExp a b c x * (a * (-(1 / 2)) + b * (Real.sqrt 3 / 2)) = _
   ring
 
+/-- The full tilted convection–diffusion operator on an exponential with
+a physical affine exponent. -/
+theorem tiltedLayer_affineExp_operator (ε a b c : ℝ) (x : V) :
+    L[ε] (fun y : V => Real.exp (a * y 0 + b * y 1 + c)) x =
+      (-ε * (a ^ 2 + b ^ 2) - a / 2 + (Real.sqrt 3 / 2) * b) *
+        Real.exp (a * x 0 + b * x 1 + c) :=
+  affineExp_operator ε a b c x
+
 private theorem sideBarrier_affine (ε σ : ℝ) :
     tiltedLayerSideBarrier ε σ =
       affineExp (-σ * Real.sqrt 3 / Real.sqrt ε) (16 - σ / Real.sqrt ε)

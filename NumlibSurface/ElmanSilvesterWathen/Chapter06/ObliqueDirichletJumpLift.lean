@@ -478,6 +478,17 @@ private theorem cornerJump_contDiffAt {x : V} (hz : cornerAnglePoint (cplane x) 
   have hh := harmonicAt_plane ha
   exact contDiffAt_const.mul hh.1
 
+/-- The exact lift is twice continuously differentiable in a neighborhood of
+every point of the closed square where the boundary data match. -/
+theorem example613BoundaryLift_contDiffAt {x : V} (hx : x ∈ closure (S : Set V))
+    (hb : x ≠ referenceSquareFacePoint .bottom 0) (hc : x ≠ referenceSquareFacePoint .top 1) :
+    ContDiffAt ℝ 2 example613BoundaryLift x := by
+  have h₁ := inletJump_contDiffAt (square_inletAnglePoint_slit hx hb)
+  have h₂ := cornerJump_contDiffAt (square_cornerAnglePoint_slit hx hc)
+  exact (((inletCutoff_smooth.of_le (by simp)).contDiffAt.mul h₁).add
+    ((cornerCutoff_smooth.of_le (by simp)).contDiffAt.mul h₂)).add
+    (example613SmoothLift_smooth.of_le (by simp)).contDiffAt
+
 private theorem continuousAt_laplacian_plane {f : V → ℝ} {x : V}
     (hf : ContDiffAt ℝ 2 f x) : ContinuousAt (Δ f) x := by
   rw [show Δ f = fun y => ∑ i : Fin 2,

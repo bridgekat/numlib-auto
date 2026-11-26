@@ -500,6 +500,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.ObliqueDirichletJumpLift
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.TiltedJumpWeakCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.ConstantWindInteriorRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.TiltedJumpDistribution
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.ReferenceSquarePoissonRegularity
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.TiltedCorrectionBoundary
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.TiltedLayerLower
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.TiltedPhysicalSolution
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.MixedWeakComparison
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.LipschitzConvectionDiffusion
@@ -1115,7 +1119,7 @@ GMRES bound for exact invertible block preconditioning.
 | §5.3 Preconditioning | `Chapter05.Section03` | Ideal MINRES and matched Schur bounds |
 | §5.3 Shifted multigrid | `Chapter05.ControlMultigrid` | Unit-square geometric V-cycles |
 | §6.1 Reference problems | `Chapter06.Section01` | Nondimensionalization and exact layers |
-| Example 6.1.3 | `Chapter06.TiltedInteriorLayer` | Full elliptic barriers and an explicit upper width for the transported jump away from the outflows |
+| Example 6.1.3 | `Chapter06.TiltedPhysicalSolution` | Bounded physical solution with the prescribed boundary data and two-sided square-root layer width |
 | §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Flux and solvability |
 | §6.3 Streamline diffusion | `Chapter06.Section03` | Residual-free bubble condensation and stabilized stencils |
 | §6.4 Theory of errors | `Chapter06.Section04`, `Chapter06.StreamlineError` | Galerkin and streamline rates, residual bounds |

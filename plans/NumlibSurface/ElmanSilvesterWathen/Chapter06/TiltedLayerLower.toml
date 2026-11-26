@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "tiltedLayerLowerBarrier"
+source = 'elman2014finite, Example 6.1.3, full elliptic interior comparison profile'
+
+[[node]]
+id = "tiltedLayerLowerBarrier_regular"
+source = 'elman2014finite, Example 6.1.3, regularity of the interior comparison profile'
+
+[[node]]
+id = "tiltedInteriorLayer_lower_strip"
+source = 'elman2014finite, Example 6.1.3, lower square-root width of the internal layer'
