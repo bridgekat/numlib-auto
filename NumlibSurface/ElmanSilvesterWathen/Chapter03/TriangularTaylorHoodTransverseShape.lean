@@ -114,7 +114,7 @@ theorem stokesTriangle_size_mul_inverseNorm_le (i : T.elems) (hθ : 0 < θ)
     (hangle : θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex T i)) :
     poissonTriangleSize (poissonTriangleSimplex T i) *
       ‖(T.linearPart i).symm.toContinuousLinearMap‖ ≤ 3 / Real.sin θ :=
-  cellSize_mul_inverseNorm_le i hθ hangle
+  stokesTriangle_size_mul_inverseNorm_le_of_minAngle i hθ hangle
 
 namespace StokesTriangleInteriorEdge
 
