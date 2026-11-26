@@ -252,9 +252,12 @@ boundary-adjusted factor (9.47), a two-lift perturbation gives a common
 sheared residual GMRES rate at zero wind and quadratic timesteps under
 the stated wall-weight margin, with a fixed linear application tolerance.
 Every positive wall weight gives the ordinary nodal LSC rate on the
-two-square cavity. Uniform practical rates for PCD, LSC with wind,
-general boundary weights and Euclidean GMRES remain open, as do variable
-inner solves.
+two-square cavity. On each fitted one-row unit-cavity strip mesh, tighter
+nodal mass bounds give a weighted exact-block right-GMRES estimate for
+the actual IFISS weight 0.1 at zero wind under a positive mesh-dependent
+timestep threshold. This includes the mixed-tag three-strip mesh.
+Uniform practical rates for PCD, LSC with wind, general boundary weights
+and Euclidean GMRES remain open, as do variable inner solves.
 Figure 11.11 reports measurements.'''
 deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
         'boussinesq_lsc_solve', 'boussinesq_rightPreconditioned', 'fittedCavityPCD_spectrum_annulus',
@@ -263,4 +266,5 @@ deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
         'cavityQ2NodalLSC_inexactGMRES', 'cavityStrip_ideal_zeroWind_uniform',
         'cavityQ2Nodal_lsc_zeroWind_quadraticStep', 'cavityQ2BoundaryLSC_zeroWind_quadraticStep',
         'cavityTwoSquareBoundaryLSC_zeroWind_gmres', 'BoussinesqRightLSCContraction.gmres',
-        'BoussinesqBoundaryLSCShearedBounds.gmres_inexact']
+        'BoussinesqBoundaryLSCShearedBounds.gmres_inexact', 'cavityStrip_ifiss_lsc_zeroWind_smallStep',
+        'BoussinesqIFISSLSCPolynomialBound.gmres']

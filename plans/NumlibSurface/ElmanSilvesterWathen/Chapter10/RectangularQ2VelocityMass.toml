@@ -35,3 +35,11 @@ source = 'elman2014finite, Section 10.3, Eq. (10.40), physical mixed velocity ma
 [[node]]
 id = 'poiseuilleQ2VelocityMass_diagonalBounds'
 source = 'elman2014finite, Section 10.3, discussion after Eq. (10.41), mixed velocity comparison'
+
+[[node]]
+id = 'rectangularQ2Node_vertical'
+source = 'elman2014finite, §10.3, vertical coordinate of a scattered tensor node'
+
+[[node]]
+id = 'rectangularQ2VelocityMass_middleRow_diagonalBounds'
+source = 'elman2014finite, §10.3, one-axis mass bounds for middle-row nodes'

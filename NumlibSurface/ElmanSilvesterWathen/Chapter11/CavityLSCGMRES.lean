@@ -401,7 +401,9 @@ omit [Nontrivial I] in
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1200000 in
 -- Assemble the zero-wind momentum form before comparing its quadratic energies.
-private theorem nodal_zeroWind_momentum_energy
+/-- The actual nodal momentum quadratic form is twice the velocity mass
+plus the physical viscous stiffness contribution at zero frozen wind. -/
+theorem cavityQ2Nodal_zeroWind_momentum_energy
     (D : BoussinesqStepData (rectangularCavity L H)) (hw : D.wind = 0) (x : υ → ℝ) :
     energy (boussinesqVelocityMatrix E D Xv φ) x =
       2 * energy (unsteadyVelocityMass G φ) x +
@@ -440,7 +442,7 @@ theorem cavityQ2Nodal_zeroWind_momentum_comparison
   have hform (x : υ → ℝ) : energy F x =
       2 * energy (unsteadyVelocityMass G φ) x +
         (D.viscosity * D.step) * energy (mixedStokesStiffness G φ) x :=
-    nodal_zeroWind_momentum_energy hL hH M R D hw x
+    cavityQ2Nodal_zeroWind_momentum_energy hL hH M R D hw x
   have hmass := cavityQ2NodalVelocityMass_diagonalBounds hL hH M R
   have hcoeff : 0 ≤ D.viscosity * D.step := mul_nonneg hν hk
   have hlo (x : υ → ℝ) : (1 / 2 : ℝ) * energy T x ≤ energy F x := by

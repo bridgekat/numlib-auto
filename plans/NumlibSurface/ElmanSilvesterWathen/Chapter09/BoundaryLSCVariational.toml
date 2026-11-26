@@ -7,3 +7,7 @@ source = 'elman2014finite, (9.47), change in the divergence-constrained velocity
 [[node]]
 id = 'boundaryAdjustedLSC_inv_perturbation'
 source = 'elman2014finite, (9.45)–(9.47), two-lift inverse-pressure comparison'
+
+[[node]]
+id = 'boundaryAdjustedLSC_ifiss_inv_bounds'
+source = 'elman2014finite, (9.47), accretivity and continuity of the IFISS-weight inverse'

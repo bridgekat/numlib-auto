@@ -39,3 +39,7 @@ source = 'elman2014finite, §11.3, general fixed-linear right application compar
 [[node]]
 id = 'cavityQ2Nodal_zeroWind_momentum_comparison'
 source = 'elman2014finite, §11.3, physical zero-wind nodal momentum comparison'
+
+[[node]]
+id = 'cavityQ2Nodal_zeroWind_momentum_energy'
+source = 'elman2014finite, (11.28), nodal zero-wind momentum form'

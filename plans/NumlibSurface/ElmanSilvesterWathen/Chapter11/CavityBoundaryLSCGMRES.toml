@@ -39,3 +39,23 @@ source = 'elman2014finite, §11.3, exact cancellation of any positive two-square
 [[node]]
 id = 'cavityThreeStripBoundaryLSC_has_mixed_tags'
 source = 'elman2014finite, (9.46), physical weight classification on three strips'
+
+[[node]]
+id = 'BoussinesqIFISSLSCPolynomialBound'
+source = 'elman2014finite, §11.3, pressure-row residual polynomial'
+
+[[node]]
+id = 'boussinesq_ifiss_lsc_polynomial_of_pressure'
+source = 'elman2014finite, (9.47) and (11.30), full coupled pressure-row bound'
+
+[[node]]
+id = 'BoussinesqIFISSLSCPolynomialBound.gmres'
+source = 'elman2014finite, §11.3, weighted IFISS right-GMRES residual'
+
+[[node]]
+id = 'cavityStrip_nodalMass_diagonalBounds'
+source = 'elman2014finite, §11.3, physical one-row nodal cavity mass'
+
+[[node]]
+id = 'cavityStrip_ifiss_lsc_zeroWind_smallStep'
+source = 'elman2014finite, §11.3, actual IFISS-factor GMRES certificate on fitted strips'

@@ -31,7 +31,7 @@ namespace ElmanSilvesterWathen.Chapter10
 
 open Approximation Chapter01 Chapter03 Chapter04 Matrix MeasureTheory Set SobolevMultiIndex
   TopologicalSpace
-open scoped ENNReal Matrix
+open scoped ENNReal Matrix Kronecker
 
 noncomputable section
 
@@ -124,6 +124,15 @@ variable {Ω : Opens V} {E : Type*} (M : PoissonRectangleQ1Mesh Ω E)
 /-- The global physical node associated with a cell’s endpoint or midpoint pair. -/
 def rectangularQ2Node (e : E) (j : CellNode) : M.TensorNode G₂ :=
   ⟨(M.cells e).tensorNode G₂ (cellTensorIndex j), ⟨(e, cellTensorIndex j), rfl⟩⟩
+
+/-- The vertical coordinate of a scattered Q₂ node is its affine axis image. -/
+theorem rectangularQ2Node_vertical (e : E) (j : CellNode) :
+    (rectangularQ2Node M e j).val 1 = (M.cells e).height / 2 * q2Axis j.2 +
+      (M.cells e).center 1 := by
+  change ((M.cells e).tensorNode G₂ (cellTensorIndex j)) 1 = _
+  rw [PoissonRectangle.tensorNode, PiLp.add_apply, PoissonRectangle.linearPart_apply,
+    Matrix.cons_val_one, Matrix.cons_val_zero, PoissonRectangleNodalGrid.evenlySpaced_two_axis]
+  rfl
 
 private theorem rectangularQ2Node_injective (e : E) :
     Function.Injective (rectangularQ2Node M e) := by
@@ -298,6 +307,125 @@ theorem rectangularQ2VelocityMass_diagonalBounds [Fintype J] [DecidableEq J] :
   rw [rectangularQ2VelocityMass_eq_blockDiagonal]
   exact massDiagonalBounds_blockDiagonal _ fun _ =>
     (rectangularQ2Mass_diagonalBounds M).submatrix nodes.injective
+
+private theorem axisMass_diagonalBounds :
+    MassDiagonalBounds (1 / 2) (5 / 4) RectangularQ2Pressure.axisMass := by
+  intro x
+  rw [RectangularQ2Pressure.axisMass_eq]
+  simp only [diag_smul, diagonal_smul, smul_mulVec, dotProduct_smul, smul_eq_mul]
+  constructor <;>
+    norm_num [diag, dotProduct, Matrix.mulVec, Fin.sum_univ_three] <;>
+    nlinarith [sq_nonneg (x 0 + x 1 * 4 + x 2), sq_nonneg (x 0 - x 2),
+      sq_nonneg (x 0 - x 1 * 2 + x 2)]
+
+private theorem cellMass_midRow_bounds (B : AffineQ1Box 2) (x : CellNode → ℝ)
+    (hx : ∀ j, j.2 ≠ 1 → x j = 0) :
+    (1 / 2 : ℝ) * (x ⬝ᵥ (diagonal (RectangularQ2Pressure.cellMass B).diag *ᵥ x)) ≤
+      x ⬝ᵥ (RectangularQ2Pressure.cellMass B *ᵥ x) ∧
+    x ⬝ᵥ (RectangularQ2Pressure.cellMass B *ᵥ x) ≤
+      (5 / 4 : ℝ) * (x ⬝ᵥ (diagonal (RectangularQ2Pressure.cellMass B).diag *ᵥ x)) := by
+  let A := RectangularQ2Pressure.axisMass
+  let y : Fin 3 → ℝ := fun i => x (i, 1)
+  let c := B.jacobian * A 1 1
+  have hc : 0 ≤ c := by
+    have ha : 0 ≤ A 1 1 := by norm_num [A, RectangularQ2Pressure.axisMass_eq]
+    exact mul_nonneg B.jacobian_pos.le ha
+  let C := RectangularQ2Pressure.cellMass B
+  have hentry (i j : Fin 3) : C (i, 1) (j, 1) = c * A i j := by
+    rw [show C = B.jacobian • (A ⊗ₖ A) from RectangularQ2Pressure.cellMass_eq B]
+    change B.jacobian * (A i j * A 1 1) = c * A i j
+    dsimp only [c]
+    ring
+  have hsum (f : CellNode → ℝ) :
+      (∑ j, f j * x j) = ∑ i, f (i, 1) * y i := by
+    rw [Fintype.sum_prod_type]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Fin.sum_univ_three, hx (i, 0) (show (0 : Fin 3) ≠ 1 by decide),
+      hx (i, 2) (show (2 : Fin 3) ≠ 1 by decide)]
+    simp [y]
+  have hfull : x ⬝ᵥ (C *ᵥ x) = c * (y ⬝ᵥ (A *ᵥ y)) := by
+    rw [dotProduct]
+    simp_rw [mul_comm (x _) ((C *ᵥ x) _)]
+    rw [hsum]
+    simp_rw [mulVec, dotProduct, hsum, hentry, mul_assoc, ← Finset.mul_sum]
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [mulVec, dotProduct]
+    ring
+  have hdiag : x ⬝ᵥ (diagonal C.diag *ᵥ x) = c * (y ⬝ᵥ (diagonal A.diag *ᵥ y)) := by
+    simp only [dotProduct, mulVec_diagonal, Matrix.diag]
+    simp_rw [← mul_assoc, mul_comm (x _) (C _ _)]
+    rw [hsum, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [hentry]
+    ring
+  change (1 / 2 : ℝ) * (x ⬝ᵥ (diagonal C.diag *ᵥ x)) ≤ x ⬝ᵥ (C *ᵥ x) ∧
+    x ⬝ᵥ (C *ᵥ x) ≤ (5 / 4 : ℝ) * (x ⬝ᵥ (diagonal C.diag *ᵥ x))
+  rw [hfull, hdiag, mul_left_comm (1 / 2 : ℝ), mul_left_comm (5 / 4 : ℝ)]
+  exact ⟨mul_le_mul_of_nonneg_left (axisMass_diagonalBounds y).1 hc,
+    mul_le_mul_of_nonneg_left (axisMass_diagonalBounds y).2 hc⟩
+
+open scoped Classical in
+/-- If the retained physical nodes occur only on the middle row of each
+incident cell, the homogeneous tensor mass inherits the one-axis constants. -/
+theorem rectangularQ2VelocityMass_middleRow_diagonalBounds [Fintype J] [DecidableEq J]
+    (hrow : ∀ e j, rectangularQ2Node M e j ∈ range nodes → j.2 = 1) :
+    MassDiagonalBounds (1 / 2) (5 / 4)
+      (unsteadyVelocityMass Ω
+        (unsteadyComponentVelocityBasis Ω (rectangularQ2FreeScalarBasis M nodes))) := by
+  let := Fintype.ofFinite E
+  rw [rectangularQ2VelocityMass_eq_blockDiagonal]
+  apply massDiagonalBounds_blockDiagonal
+  intro _
+  let A := poissonMassMatrix (M.tensorNodalBasis G₂)
+  let P : Matrix (M.TensorNode G₂) J ℝ := connectivity nodes
+  have hc (Q : Matrix (M.TensorNode G₂) (M.TensorNode G₂) ℝ) :
+      Pᵀ * Q * P = Q.submatrix nodes nodes := by
+    ext i j
+    simp [P, Matrix.mul_apply, Matrix.transpose_apply, mul_ite, ite_mul]
+  have hp (Q : Matrix (M.TensorNode G₂) (M.TensorNode G₂) ℝ) (x : J → ℝ) :
+      x ⬝ᵥ (Q.submatrix nodes nodes *ᵥ x) = (P *ᵥ x) ⬝ᵥ (Q *ᵥ (P *ᵥ x)) := by
+    rw [← hc Q, ← mulVec_mulVec, ← mulVec_mulVec, dotProduct_transpose_mulVec]
+    exact dotProduct_comm _ _
+  intro x
+  let z := P *ᵥ x
+  change (1 / 2 : ℝ) * (x ⬝ᵥ (diagonal (A.submatrix nodes nodes).diag *ᵥ x)) ≤
+    x ⬝ᵥ (A.submatrix nodes nodes *ᵥ x) ∧
+    x ⬝ᵥ (A.submatrix nodes nodes *ᵥ x) ≤
+      (5 / 4 : ℝ) * (x ⬝ᵥ (diagonal (A.submatrix nodes nodes).diag *ᵥ x))
+  rw [diag_submatrix, ← submatrix_diagonal _ nodes nodes.injective, hp, hp]
+  change (1 / 2 : ℝ) * (z ⬝ᵥ (diagonal A.diag *ᵥ z)) ≤ z ⬝ᵥ (A *ᵥ z) ∧
+    z ⬝ᵥ (A *ᵥ z) ≤ (5 / 4 : ℝ) * (z ⬝ᵥ (diagonal A.diag *ᵥ z))
+  let C e := RectangularQ2Pressure.cellMass (rectangularQ2Box (M.cells e))
+  let L (e : E) : Matrix (M.TensorNode G₂) CellNode ℝ := connectivity (rectangularQ2Node M e)
+  let Q e := L e * C e * (L e)ᵀ
+  have hA : A = ∑ e, Q e := rectangularQ2Mass_assembly M
+  have hD : diagonal A.diag = ∑ e, L e * diagonal (C e).diag * (L e)ᵀ := by
+    rw [hA, diag_sum]
+    change (diagonalAddMonoidHom (M.TensorNode G₂) ℝ) (∑ e, (Q e).diag) = _
+    rw [map_sum]
+    apply Finset.sum_congr rfl
+    intro e _
+    exact diagonal_scatter (rectangularQ2Node_injective M e) (C e)
+  have hs (e : E) (D : Matrix CellNode CellNode ℝ) :
+      z ⬝ᵥ ((L e * D * (L e)ᵀ) *ᵥ z) =
+        (z ∘ rectangularQ2Node M e) ⬝ᵥ (D *ᵥ (z ∘ rectangularQ2Node M e)) := by
+    rw [← mulVec_mulVec, ← mulVec_mulVec, ← dotProduct_transpose_mulVec,
+      show (L e)ᵀ *ᵥ z = z ∘ rectangularQ2Node M e from transpose_connectivity_mulVec _ _]
+    exact dotProduct_comm _ _
+  have hsupport (e : E) (j : CellNode) (hj : j.2 ≠ 1) :
+      z (rectangularQ2Node M e j) = 0 := by
+    have hn : ∀ i, rectangularQ2Node M e j ≠ nodes i :=
+      fun i he => hj (hrow e j ⟨i, he.symm⟩)
+    simp [z, P, Matrix.mulVec, dotProduct, hn]
+  rw [hD, hA]
+  dsimp only [Q]
+  simp only [Matrix.sum_mulVec, dotProduct_sum, hs, Finset.mul_sum]
+  exact ⟨Finset.sum_le_sum fun e _ => (cellMass_midRow_bounds _ _ (hsupport e)).1,
+    Finset.sum_le_sum fun e _ => (cellMass_midRow_bounds _ _ (hsupport e)).2⟩
 
 end ComponentMass
 
