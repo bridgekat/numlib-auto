@@ -165,12 +165,14 @@ The second-order upper estimate uses H³ velocity and H² pressure. A nonzero
 homogeneous velocity term of degree 0 < α < 1 forces an energy error at least
 c h^α on the actual fitted corner square for every fixed polynomial degree,
 provided the normalized remainder tends to zero in the reference energy
-seminorm. This excludes O(h) under the expansion hypotheses. For the
-prescribed expansion flow of Example 3.1.2, establish the expansion and show
+seminorm. This excludes O(h) under the expansion hypotheses. The nonzero
+separated no-slip Stokes mode on the physical 3π/2 wedge has exponent
+α in (1/2, 5/9). For the prescribed expansion flow of Example 3.1.2, establish the expansion and show
 that its leading coefficient is nonzero. Failure of H² alone is insufficient.
 '''
 source = 'elman2014finite, Remark 3.10'
-deps = ["theorem_3_6", "example_3_1_2", "remark_3_10_step_approximation_lower"]
+deps = ["theorem_3_6", "example_3_1_2", "remark_3_10_step_approximation_lower",
+        "remark_3_10_stokesCornerMode"]
 
 [[node]]
 id = 'StokesElementPartition'

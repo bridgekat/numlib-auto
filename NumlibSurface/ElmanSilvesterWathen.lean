@@ -185,6 +185,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareP1Multigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareCellAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareCoefficientEstimates
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCornerMode
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleSquareTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.DrivenCavityReflection
@@ -1078,6 +1079,7 @@ GMRES bound for exact invertible block preconditioning.
 | Theorems 2.14–2.15, planar red refinement | `Chapter02.PlanarP1Multigrid`, `Chapter02.PlanarP1Jacobi`, `Chapter02.PlanarP1RedConstruction`, `Chapter02.PlanarP1JacobiCycles` | Physical transfer, approximation, Jacobi spectra, and scalar-relaxation and point-Jacobi W- and V-cycles |
 | §2.5, triangular P₁ | `Chapter02.PlanarP1Multigrid`, `Chapter02.PlanarP1RedConstruction`, `Chapter02.PlanarP1Jacobi` | Planar red-hierarchy approximation, scalar-relaxation cycles, and point-Jacobi spectrum |
 | §3.1 Reference problems | `Chapter03.Section01` | Classical equations, flux, reference flows |
+| Remark 3.10, corner mode | `Chapter03.StokesCornerMode` | Nonzero separated no-slip Stokes mode for the reentrant wedge, with an exact exponent enclosure |
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
 | §3.3 Mixed Galerkin approximation | `Chapter03.Section03`, `Chapter03.RectangularPMinusOneCoordinates`, `Chapter03.SimplexVelocityBubbles` | Saddle matrix, local kernels, cell flux, and simplicial velocity enrichments |
 | §3.3.3 | `Chapter03.TriangularP2StarBubbles` | Cubic bubbles and affine pressure pairing |

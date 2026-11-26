@@ -1,0 +1,68 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesCornerExponent_exists'
+
+[[node]]
+id = 'stokesCornerAngular'
+
+[[node]]
+id = 'stokesCornerAngular_clamped'
+
+[[node]]
+id = 'stokesCornerAngular_zero_pos'
+
+[[node]]
+id = 'stokesCornerPressureAngular'
+
+[[node]]
+id = 'stokesCornerAngular_biharmonic'
+
+[[node]]
+id = 'stokesCornerRadial'
+
+[[node]]
+id = 'stokesCornerVelocityAngular'
+
+[[node]]
+id = 'stokesCornerVelocityAngular_noSlip'
+
+[[node]]
+id = 'stokesCornerWedge'
+
+[[node]]
+id = 'stokesCornerWedge_mem_polar'
+
+[[node]]
+id = 'isOpen_stokesCornerWedge'
+
+[[node]]
+id = 'stokesCornerVelocity'
+
+[[node]]
+id = 'stokesCornerPressure'
+
+[[node]]
+id = 'stokesCornerStream'
+
+[[node]]
+id = 'stokesCornerMode_contDiffOn'
+
+[[node]]
+id = 'stokesCornerVelocity_noSlip'
+
+[[node]]
+id = 'stokesCornerMode_stokesEquations'
+
+[[node]]
+id = 'stokesCornerStream_velocity'
+
+[[node]]
+id = 'stokesCornerMode_homogeneous'
+
+[[node]]
+id = 'stokesCornerVelocity_bisector_nonzero'
+
+[[node]]
+id = 'remark_3_10_stokesCornerMode'
+source = 'elman2014finite, Remark 3.10'
