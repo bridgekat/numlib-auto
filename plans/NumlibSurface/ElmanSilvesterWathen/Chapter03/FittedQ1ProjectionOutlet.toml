@@ -15,3 +15,11 @@ source = 'elman2014finite, (3.135) and (3.139), full pressure with an outlet'
 [[node]]
 id = 'exists_stokesRectangleQ1Projection_mixed_bStable_of_flux'
 source = 'elman2014finite, (3.135) and Theorem 3.14, mixed essential trace'
+
+[[node]]
+id = 'exists_stokesRectangleQ1Projection_fullPressureControl_uniform_of_flux'
+source = 'elman2014finite, (3.135) and (3.139), pressure constant uniform over fitted meshes'
+
+[[node]]
+id = 'exists_stokesRectangleQ1Projection_mixed_bStable_uniform_of_flux'
+source = 'elman2014finite, (3.135) and Theorem 3.14, B-stability uniform over fitted meshes'

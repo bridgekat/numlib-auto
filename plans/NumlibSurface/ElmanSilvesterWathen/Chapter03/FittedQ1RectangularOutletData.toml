@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangle_eqOn_fittedEssential_of_ae_eq'
+source = 'elman2014finite, (3.104), continuous essential data on fitted physical sides'
+
+[[node]]
+id = 'stokesRectangleQ1_nodalTrace_congr_of_ae_eq_of_fitted'
+source = 'elman2014finite, (3.104), uniqueness of the fitted nodal essential trace'

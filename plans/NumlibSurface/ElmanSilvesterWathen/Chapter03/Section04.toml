@@ -77,9 +77,9 @@ deps = ["continuousStokesInfSup"]
 [[node]]
 id = 'theorem_3_14'
 kind = 'theorem'
-desc = 'For H²-regular Stokes and shape-regular rectangular Q₁–Q₁ with c=(p_h−Π₀p_h,q_h−Π₀q_h), obtain ‖∇(u−u_h)‖+‖p−p_h‖≤C₁ h(‖D²u‖+‖∇p‖). The enclosed locally weighted estimate holds on graded aspect-bounded whole-side fitted rectangles with the pressure vertex chains and the stated nodal approximation hypotheses. Graded square outlet meshes resolving the outlet midpoint have full-pressure stabilized B-stability and the first-order velocity and pressure rate under weak H² and H¹ regularity, respectively. The discrete essential velocity trace is the nodal interpolant of the prescribed data and agrees with it for sidewise affine data. Extend the rate to broader admissible mixed-boundary domains.'
+desc = 'For H²-regular Stokes and shape-regular rectangular Q₁–Q₁ with c=(p_h−Π₀p_h,q_h−Π₀q_h), obtain ‖∇(u−u_h)‖+‖p−p_h‖≤C₁ h(‖D²u‖+‖∇p‖). The enclosed locally weighted estimate holds on graded aspect-bounded whole-side fitted rectangles with the pressure vertex chains and the stated nodal approximation hypotheses. Graded aspect-bounded meshes of any fixed axis-aligned rectangle with a fitted fixed outlet subinterval, including a whole open side, have full-pressure stabilized B-stability and the first-order velocity and pressure rate under weak H² and H¹ regularity, respectively, on sufficiently fine meshes. The discrete essential velocity trace is the nodal interpolant of the prescribed data and agrees with it for sidewise affine data. Extend the rate to broader admissible mixed-boundary domains.'
 source = 'elman2014finite, Theorem 3.14, (3.135)–(3.136)'
-deps = ["definition_3_5", "stabilizedStokesMixedForm", "lemma_3_15", "lemma_3_16", "theorem_3_14_enclosed_locally_weighted", "squareQ1Outlet_projection_bStable", "theorem_3_14_squareQ1Outlet"]
+deps = ["definition_3_5", "stabilizedStokesMixedForm", "lemma_3_15", "lemma_3_16", "theorem_3_14_enclosed_locally_weighted", "squareQ1Outlet_projection_bStable", "theorem_3_14_squareQ1Outlet", "theorem_3_14_rectangularOutletSubintervalQ1Q1"]
 
 [[node]]
 id = 'theorem_3_18'

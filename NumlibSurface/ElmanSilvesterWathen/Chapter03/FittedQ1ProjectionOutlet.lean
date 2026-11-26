@@ -64,23 +64,24 @@ set_option maxHeartbeats 7500000 in
 -- The enclosed pressure estimate is transferred between two different velocity subtypes.
 /-- The full conforming pressure is controlled by the restricted divergence
 and the physical projection fluctuation. Each mixed discrete space supplies
-a velocity with bounded Sobolev norm and a common positive outward flux. -/
-theorem exists_stokesRectangleQ1Projection_fullPressureControl_of_flux
-    {ι : ℕ → Type*} [∀ k, Fintype (ι k)]
-    (M : ∀ k, PoissonRectangleQ1Mesh Ω (ι k)) (R : ∀ k, PoissonRectangleSideRefinement (M k))
+a velocity with bounded Sobolev norm and a common positive outward flux.
+The pressure bound is chosen before the mesh. -/
+theorem exists_stokesRectangleQ1Projection_fullPressureControl_uniform_of_flux
     {B : BoundaryData Ω} (T : B.TraceFamily) (Γ : Set V)
     (hreg : interior (closure (Ω : Set V)) = (Ω : Set V))
-    {ρ L r K δ : ℝ} (hρ : 1 ≤ ρ) (ha : ∀ k i, ((M k).cells i).aspect ≤ ρ)
+    {ρ L r K δ : ℝ} (hρ : 1 ≤ ρ)
     (hL : 0 ≤ L) (hr : 0 ≤ r) (hΩ : (Ω : Set V) ⊆ Metric.ball 0 r)
     (hK : 0 ≤ K) (hδ : 0 < δ)
     (hdiv : ∀ p : Q₀, ∃ u : X₀, ‖u‖ ≤ L * ‖p‖ ∧
-      ‖p‖ ^ 2 ≤ stokesPressureForm Ω (p : P) u)
-    (hflux : ∀ k, ∃ w : stokesRectangleQ1MixedTestSpace (M k) T Γ,
-      ‖w‖ ≤ K ∧ δ ≤ stokesBoundaryFlux Ω B T (w : U)) :
-    ∃ β > 0, ∀ k (p : stokesRectangleQ1PressureSpace (M k)),
-      β * ‖p‖ ≤ ‖(stokesPressureForm Ω (p : P)).comp
-        (stokesRectangleQ1MixedTestSpace (M k) T Γ).subtypeL‖ +
-          Real.sqrt (stokesRectanglePressureProjectionForm (M k) p p) := by
+      ‖p‖ ^ 2 ≤ stokesPressureForm Ω (p : P) u) :
+    ∃ β > 0, ∀ {I : Type*} [Fintype I] (N : PoissonRectangleQ1Mesh Ω I)
+      (_S : PoissonRectangleSideRefinement N), (∀ i, (N.cells i).aspect ≤ ρ) →
+      (∃ w : stokesRectangleQ1MixedTestSpace N T Γ,
+        ‖w‖ ≤ K ∧ δ ≤ stokesBoundaryFlux Ω B T (w : U)) →
+      ∀ p : stokesRectangleQ1PressureSpace N,
+        β * ‖p‖ ≤ ‖(stokesPressureForm Ω (p : P)).comp
+          (stokesRectangleQ1MixedTestSpace N T Γ).subtypeL‖ +
+            Real.sqrt (stokesRectanglePressureProjectionForm N p p) := by
   obtain ⟨a, ha₀, d, hd₀, htest⟩ :=
     exists_lemma_3_15_dual_norm_locally_weighted ρ L r (zero_le_one.trans hρ) hL hr
   obtain ⟨D, hD, hinv⟩ := exists_stokesRectangleQ1Projection_inverse_locally_weighted
@@ -89,18 +90,18 @@ theorem exists_stokesRectangleQ1Projection_fullPressureControl_of_flux
   let Bnorm := ‖stokesPressureForm Ω‖
   let F := qFactor + ‖c‖ * (K / δ) * (1 + Bnorm * qFactor)
   have hF : 0 < F := by dsimp [F, Bnorm]; positivity
-  refine ⟨F⁻¹, inv_pos.mpr hF, fun k p => ?_⟩
-  let N := M k
+  refine ⟨F⁻¹, inv_pos.mpr hF, ?_⟩
+  intro I _ N S ha hflux p
   let X := stokesRectangleQ1MixedTestSpace N T Γ
   let hI := N.triangulation.interiorEdgesSubset_of_regularOpen hreg
-  let Y := stokesRectangleQ1VelocityTestSpace N (R k) hI
+  let Y := stokesRectangleQ1VelocityTestSpace N S hI
   have hcover : frontier (Ω : Set V) ⊆
-      N.essentialSides (poissonRectangleDirichletSides N (R k)) := by
+      N.essentialSides (poissonRectangleDirichletSides N S) := by
     rw [poissonRectangleDirichletSides_essential_eq_triangular,
       N.triangulation.frontier_eq_iUnion_boundaryEdges_of_regularOpen hreg]
     rfl
-  have hY : Y ≤ X := stokesRectangleQ1VelocityTestSpace_le_mixed N (R k) hI hcover T Γ
-  have hy0 : Y ≤ X₀ := stokesRectangleQ1VelocityTestSpace_le_zeroBoundary N (R k) hI hcover
+  have hY : Y ≤ X := stokesRectangleQ1VelocityTestSpace_le_mixed N S hI hcover T Γ
+  have hy0 : Y ≤ X₀ := stokesRectangleQ1VelocityTestSpace_le_zeroBoundary N S hI hcover
   let t := ⟪c, (p : P)⟫_ℝ / ⟪c, c⟫_ℝ
   let z := stokesPressureMeanZeroProjection Ω (p : P)
   have hz : z = (p : P) - t • c := rfl
@@ -120,8 +121,8 @@ theorem exists_stokesRectangleQ1Projection_fullPressureControl_of_flux
     rw [hz, map_sub, map_smul, stokesRectanglePressureFluctuation_constant, smul_zero, sub_zero]
   obtain ⟨s, hs, hsZ⟩ := hQz
   have hsZ' : weakDeriv s 0 = z := hsZ
-  have hinf := htest N (R k) hI Y le_rfl hcover (ha k) hΩ hdiv s (hsZ'.symm ▸ hz₀)
-  have hw := hinv N ⟨s, hs⟩ hρ (ha k)
+  have hinf := htest N S hI Y le_rfl hcover ha hΩ hdiv s (hsZ'.symm ▸ hz₀)
+  have hw := hinv N ⟨s, hs⟩ hρ ha
   change stokesRectangleWeightedPressureGradient N s ≤ D * ρ *
     ‖stokesRectanglePressureFluctuation N (weakDeriv s 0)‖ at hw
   rw [hsZ', hfl] at hw
@@ -144,7 +145,7 @@ theorem exists_stokesRectangleQ1Projection_fullPressureControl_of_flux
     rw [div_mul_eq_mul_div, le_div_iff₀ ha₀]
     dsimp only [E]
     nlinarith only [h1, h2, h3, hg]
-  obtain ⟨w, hwN, hwF⟩ := hflux k
+  obtain ⟨w, hwN, hwF⟩ := hflux
   have hwPair : δ ≤ ‖stokesPressureForm Ω c (w : U)‖ := by
     rw [stokesPressureForm_one_eq_boundaryFlux Ω B T c (memLp_const (1 : ℝ)).coeFn_toLp]
     exact hwF.trans (le_abs_self _)
@@ -182,11 +183,97 @@ theorem exists_stokesRectangleQ1Projection_fullPressureControl_of_flux
   rw [Real.sqrt_sq hg, ← show E = ‖G‖ + g from rfl, inv_mul_eq_div, div_le_iff₀ hF, mul_comm]
   exact hpNorm
 
+set_option maxHeartbeats 2400000 in
+-- Specialization elaborates the family of discrete pressure subtypes.
+/-- Full-pressure control on a fitted family with a common physical flux bound. -/
+theorem exists_stokesRectangleQ1Projection_fullPressureControl_of_flux
+    {ι : ℕ → Type*} [∀ k, Fintype (ι k)]
+    (M : ∀ k, PoissonRectangleQ1Mesh Ω (ι k)) (R : ∀ k, PoissonRectangleSideRefinement (M k))
+    {B : BoundaryData Ω} (T : B.TraceFamily) (Γ : Set V)
+    (hreg : interior (closure (Ω : Set V)) = (Ω : Set V))
+    {ρ L r K δ : ℝ} (hρ : 1 ≤ ρ) (ha : ∀ k i, ((M k).cells i).aspect ≤ ρ)
+    (hL : 0 ≤ L) (hr : 0 ≤ r) (hΩ : (Ω : Set V) ⊆ Metric.ball 0 r)
+    (hK : 0 ≤ K) (hδ : 0 < δ)
+    (hdiv : ∀ p : Q₀, ∃ u : X₀, ‖u‖ ≤ L * ‖p‖ ∧
+      ‖p‖ ^ 2 ≤ stokesPressureForm Ω (p : P) u)
+    (hflux : ∀ k, ∃ w : stokesRectangleQ1MixedTestSpace (M k) T Γ,
+      ‖w‖ ≤ K ∧ δ ≤ stokesBoundaryFlux Ω B T (w : U)) :
+    ∃ β > 0, ∀ k (p : stokesRectangleQ1PressureSpace (M k)),
+      β * ‖p‖ ≤ ‖(stokesPressureForm Ω (p : P)).comp
+        (stokesRectangleQ1MixedTestSpace (M k) T Γ).subtypeL‖ +
+          Real.sqrt (stokesRectanglePressureProjectionForm (M k) p p) := by
+  obtain ⟨β, hβ, hp⟩ := exists_stokesRectangleQ1Projection_fullPressureControl_uniform_of_flux
+    T Γ hreg hρ hL hr hΩ hK hδ hdiv
+  exact ⟨β, hβ, fun k => hp (M k) (R k) (ha k) (hflux k)⟩
+
 set_option maxHeartbeats 9000000 in
 -- The physical mixed form is the lifted sum-norm version of the three component forms.
 /-- With coercive viscosity on the homogeneous essential trace space, a
 uniform fitted Q₁ outlet flux test gives mixed B-stability on the full
-pressure space of the projection-stabilized method. -/
+pressure space of the projection-stabilized method. The stability constant
+is uniform over all meshes meeting the same flux and aspect bounds. -/
+theorem exists_stokesRectangleQ1Projection_mixed_bStable_uniform_of_flux
+    {B : BoundaryData Ω} (T : B.TraceFamily) (Γ : Set V)
+    (hreg : interior (closure (Ω : Set V)) = (Ω : Set V))
+    {ρ L r K δ α : ℝ} (hρ : 1 ≤ ρ)
+    (hL : 0 ≤ L) (hr : 0 ≤ r) (hΩ : (Ω : Set V) ⊆ Metric.ball 0 r)
+    (hK : 0 ≤ K) (hδ : 0 < δ) (hα : 0 < α)
+    (hdiv : ∀ p : Q₀, ∃ u : X₀, ‖u‖ ≤ L * ‖p‖ ∧
+      ‖p‖ ^ 2 ≤ stokesPressureForm Ω (p : P) u)
+    (hcoer : ∀ u : (stokesBoundaryTrace Ω T Γ).ker, α * ‖u‖ ^ 2 ≤ stokesVelocityForm Ω u u) :
+    ∃ γ > 0, ∀ {I : Type*} [Fintype I] (M : PoissonRectangleQ1Mesh Ω I)
+      (_R : PoissonRectangleSideRefinement M), (∀ i, (M.cells i).aspect ≤ ρ) →
+      (∃ w : stokesRectangleQ1MixedTestSpace M T Γ,
+        ‖w‖ ≤ K ∧ δ ≤ stokesBoundaryFlux Ω B T (w : U)) →
+      let X := stokesRectangleQ1MixedTestSpace M T Γ
+      let Q := stokesRectangleQ1PressureSpace M
+      ∀ z : StokesDiscretePair Ω X Q,
+        γ * ‖z‖ ≤ ‖(stokesDiscreteMixedForm Ω X Q -
+          stokesRectanglePressureProjectionPenalty M X Q) z‖ := by
+  obtain ⟨β, hβ, hp⟩ := exists_stokesRectangleQ1Projection_fullPressureControl_uniform_of_flux
+    T Γ hreg hρ hL hr hΩ hK hδ hdiv
+  obtain ⟨γ, hγ, hstab⟩ := NonlinearGalerkin.exists_mixed_bStable_of_pressure_control
+    hα hβ (norm_nonneg (stokesVelocityForm Ω))
+  refine ⟨γ, hγ, ?_⟩
+  intro I _ M R ha hflux X Q z
+  let A := (stokesVelocityForm Ω).bilinearComp X.subtypeL X.subtypeL
+  let D := (stokesPressureForm Ω).bilinearComp Q.subtypeL X.subtypeL
+  let C := (stokesRectanglePressureProjectionForm M).bilinearComp
+    Q.subtypeL Q.subtypeL
+  have hA : ‖A‖ ≤ ‖stokesVelocityForm Ω‖ := by
+    apply opNorm_le_bound _ (norm_nonneg _)
+    intro u
+    apply opNorm_le_bound _ (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+    intro v
+    exact (stokesVelocityForm Ω).le_opNorm₂ (u : U) (v : U)
+  have hC (p : Q) : 0 ≤ C p p := by
+    change 0 ≤ stokesRectanglePressureProjectionForm M p p
+    rw [stokesRectanglePressureProjectionForm_self]
+    exact sq_nonneg _
+  have hα' (u : X) : α * ‖u‖ ^ 2 ≤ A u u := by
+    let v : (stokesBoundaryTrace Ω T Γ).ker := ⟨(u : U), u.property.2⟩
+    exact hcoer v
+  have hp' (p : Q) : β * ‖p‖ ≤ ‖D p‖ + Real.sqrt (C p p) := hp M R ha hflux p
+  have hγz := hstab A D C hA hα' hC hp' z
+  let e := (WithLp.prodContinuousLinearEquiv 1 ℝ X Q).toContinuousLinearMap
+  have he : (NonlinearGalerkin.stabilizedMixedForm A D C).bilinearComp e e z =
+      (stokesDiscreteMixedForm Ω X Q -
+        stokesRectanglePressureProjectionPenalty M X Q) z := by
+    apply ContinuousLinearMap.ext
+    intro w
+    change NonlinearGalerkin.stabilizedMixedForm A D C (z.fst, z.snd) (w.fst, w.snd) =
+      stokesDiscreteMixedForm Ω X Q z w -
+        stokesRectanglePressureProjectionPenalty M X Q z w
+    rw [NonlinearGalerkin.stabilizedMixedForm_apply, stokesDiscreteMixedForm_apply,
+      stokesMixedForms_apply]
+    change A z.fst w.fst - D z.snd w.fst - D w.snd z.fst - C z.snd w.snd =
+      A z.fst w.fst - D w.snd z.fst - D z.snd w.fst - C z.snd w.snd
+    ring
+  exact he ▸ hγz
+
+set_option maxHeartbeats 3200000 in
+-- Specialization elaborates both dependent mixed spaces.
+/-- Mixed B-stability on a fitted family with a common physical flux bound. -/
 theorem exists_stokesRectangleQ1Projection_mixed_bStable_of_flux
     {ι : ℕ → Type*} [∀ k, Fintype (ι k)]
     (M : ∀ k, PoissonRectangleQ1Mesh Ω (ι k)) (R : ∀ k, PoissonRectangleSideRefinement (M k))
@@ -205,46 +292,9 @@ theorem exists_stokesRectangleQ1Projection_mixed_bStable_of_flux
     ∃ γ > 0, ∀ k (z : StokesDiscretePair Ω (X k) (Q k)),
       γ * ‖z‖ ≤ ‖(stokesDiscreteMixedForm Ω (X k) (Q k) -
         stokesRectanglePressureProjectionPenalty (M k) (X k) (Q k)) z‖ := by
-  intro X Q
-  obtain ⟨β, hβ, hp⟩ := exists_stokesRectangleQ1Projection_fullPressureControl_of_flux
-    M R T Γ hreg hρ ha hL hr hΩ hK hδ hdiv hflux
-  obtain ⟨γ, hγ, hstab⟩ := NonlinearGalerkin.exists_mixed_bStable_of_pressure_control
-    hα hβ (norm_nonneg (stokesVelocityForm Ω))
-  refine ⟨γ, hγ, fun k z => ?_⟩
-  let A := (stokesVelocityForm Ω).bilinearComp (X k).subtypeL (X k).subtypeL
-  let D := (stokesPressureForm Ω).bilinearComp (Q k).subtypeL (X k).subtypeL
-  let C := (stokesRectanglePressureProjectionForm (M k)).bilinearComp
-    (Q k).subtypeL (Q k).subtypeL
-  have hA : ‖A‖ ≤ ‖stokesVelocityForm Ω‖ := by
-    apply opNorm_le_bound _ (norm_nonneg _)
-    intro u
-    apply opNorm_le_bound _ (mul_nonneg (norm_nonneg _) (norm_nonneg _))
-    intro v
-    exact (stokesVelocityForm Ω).le_opNorm₂ (u : U) (v : U)
-  have hC (p : Q k) : 0 ≤ C p p := by
-    change 0 ≤ stokesRectanglePressureProjectionForm (M k) p p
-    rw [stokesRectanglePressureProjectionForm_self]
-    exact sq_nonneg _
-  have hα' (u : X k) : α * ‖u‖ ^ 2 ≤ A u u := by
-    let v : (stokesBoundaryTrace Ω T Γ).ker := ⟨(u : U), u.property.2⟩
-    exact hcoer v
-  have hp' (p : Q k) : β * ‖p‖ ≤ ‖D p‖ + Real.sqrt (C p p) := hp k p
-  have hγz := hstab A D C hA hα' hC hp' z
-  let e := (WithLp.prodContinuousLinearEquiv 1 ℝ (X k) (Q k)).toContinuousLinearMap
-  have he : (NonlinearGalerkin.stabilizedMixedForm A D C).bilinearComp e e z =
-      (stokesDiscreteMixedForm Ω (X k) (Q k) -
-        stokesRectanglePressureProjectionPenalty (M k) (X k) (Q k)) z := by
-    apply ContinuousLinearMap.ext
-    intro w
-    change NonlinearGalerkin.stabilizedMixedForm A D C (z.fst, z.snd) (w.fst, w.snd) =
-      stokesDiscreteMixedForm Ω (X k) (Q k) z w -
-        stokesRectanglePressureProjectionPenalty (M k) (X k) (Q k) z w
-    rw [NonlinearGalerkin.stabilizedMixedForm_apply, stokesDiscreteMixedForm_apply,
-      stokesMixedForms_apply]
-    change A z.fst w.fst - D z.snd w.fst - D w.snd z.fst - C z.snd w.snd =
-      A z.fst w.fst - D w.snd z.fst - D z.snd w.fst - C z.snd w.snd
-    ring
-  exact he ▸ hγz
+  obtain ⟨γ, hγ, hB⟩ := exists_stokesRectangleQ1Projection_mixed_bStable_uniform_of_flux
+    T Γ hreg hρ hL hr hΩ hK hδ hα hdiv hcoer
+  exact ⟨γ, hγ, fun k => hB (M k) (R k) (ha k) (hflux k)⟩
 
 end
 end ElmanSilvesterWathen.Chapter03

@@ -371,6 +371,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletLift
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletConvergence
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1RectangularOutletTrace
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1RectangularOutletFlux
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1RectangularOutletData
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1RectangularOutletRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PlanarStokesStiffness
@@ -893,6 +897,7 @@ GMRES bound for exact invertible block preconditioning.
 | Lemma 3.7 | `Chapter03.CompactMacroelement`, `Chapter03.RectangularQ2Q1LocalInfSup` | Compact normalized families and quantitative tests on whole-side rectangular pairs |
 | §3.4 Triangular Taylor–Hood approximation | `Chapter03.TriangularTaylorHoodRate` | Second-order enclosed velocity and pressure error for weak Sobolev solutions |
 | Theorem 3.14 | `Chapter03.LocallyWeightedProjectionRate` | Enclosed projection-stabilized error on graded whole-side fitted rectangular meshes |
+| Theorem 3.14 | `Chapter03.FittedQ1RectangularOutletRate` | First-order full-pressure error on a graded rectangle with a fitted outlet |
 | §3.4.1 Discontinuous pressure cell tests | `Chapter03.RectangularDiscontinuousCellRows`, `Chapter03.RectangularDiscontinuousAssembledRows` | Assembled Q₂ weak divergence rows and the centered cell flux test |
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
 | Theorem 3.21 | `Chapter03.PlanarStokesStiffness` | Physical triangular and rectangular nodal stiffness |

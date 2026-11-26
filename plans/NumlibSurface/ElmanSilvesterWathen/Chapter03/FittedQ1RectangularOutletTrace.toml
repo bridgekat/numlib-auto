@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangleQ1_nodalTrace_congr_of_fitted'
+source = 'elman2014finite, (3.104), trace determined by fitted essential data'
+
+[[node]]
+id = 'stokesRectangleQ1_nodalTrace_eq_of_affine_of_fitted'
+source = 'elman2014finite, (3.104), exact trace for edgewise affine data'
+
+[[node]]
+id = 'stokesRectangleQ1VelocityInterpolant_mem_mixed_of_fitted'
+source = 'elman2014finite, Theorem 3.14, conforming fitted Q₁ flux test'

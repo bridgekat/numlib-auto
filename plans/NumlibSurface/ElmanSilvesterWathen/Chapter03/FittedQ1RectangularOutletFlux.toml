@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangleOutletSubinterval_full'
+source = 'elman2014finite, Theorem 3.14, whole-side outlet as the full side interval'
+
+[[node]]
+id = 'stokesRectangleOutletSubintervalQ1_exists_uniform_fluxLift'
+source = 'elman2014finite, (3.135) and Theorem 3.14, physical Q₁ outlet flux'
+
+[[node]]
+id = 'stokesRectangleOutletSubintervalQ1Q1_uniform_bStable'
+source = 'elman2014finite, (3.135) and Theorem 3.14, full-pressure outlet B-stability'

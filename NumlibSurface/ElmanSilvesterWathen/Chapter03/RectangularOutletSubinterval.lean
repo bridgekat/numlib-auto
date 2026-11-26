@@ -270,6 +270,23 @@ private theorem exists_smoothOutletSubinterval_test (R : PoissonRectangle) (k : 
     exact (integral_congr_ae (hderiv.trans (.of_forall
       (intervalOutletProfile_fderiv R k upper hab)))).symm ▸ integral_intervalBump_pos R k ha hab hb
 
+/-- A smooth outlet test of positive physical flux, in the Sobolev spaces
+used by the bilinear nodal velocity interpolation estimate. -/
+theorem exists_stokesRectangleOutletSubinterval_H2_fluxTest (R : PoissonRectangle)
+    (k : Fin 2) (upper : Bool) {a b : ℝ}
+    (ha : R.coordLower (k + 1) ≤ a) (hab : a < b) (hb : b ≤ R.coordUpper (k + 1)) :
+    let Γ := (stokesRectangleOutletSubinterval R k upper a b)ᶜ
+    ∃ (u : Fin 2 → SobolevEuclidean 2 2 2 R.cell) (f : Fin 2 → V → ℝ),
+      (∀ i, fn (u i) =ᵐ[μ[R]] f i) ∧
+      (∀ i, ContinuousOn (f i) (closure (R.cell : Set V))) ∧
+      (∀ i, EqOn (f i) 0 (frontier (R.cell : Set V) ∩ Γ)) ∧
+      0 < stokesBoundaryFlux R.cell B[R] T[R] (stokesVelocityOfH2 R.cell u) := by
+  obtain ⟨u, f, hrep, hcont, hzero, _, hflux⟩ :=
+    exists_smoothOutletSubinterval_test R k upper ha hab hb
+  let u₂ (i : Fin 2) : SobolevEuclidean 2 2 2 R.cell :=
+    toLowerOrder ℝ (basisFun (Fin 2) ℝ).toBasis 2 R.cell volume (by decide : 2 ≤ 3) (u i)
+  exact ⟨u₂, f, hrep, hcont, hzero, hflux⟩
+
 set_option maxHeartbeats 7200000 in
 -- Compare physical fluxes by the continuous pressure row in the full Sobolev norm.
 /-- A prescribed nonempty outlet subinterval gives mesh-uniform full-pressure
