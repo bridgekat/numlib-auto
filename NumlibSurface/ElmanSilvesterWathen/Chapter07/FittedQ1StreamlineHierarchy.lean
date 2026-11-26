@@ -37,7 +37,8 @@ def fittedQ1StreamlineWeight (D : PoissonQ1MeshData Ω E) (ε : ℝ) (W : V → 
   streamlineDiffusionParameter ‖w‖ (rectangleStreamlineLength R.width R.height w) ε
 
 omit [Fintype E] in
-private theorem fittedQ1StreamlineWeight_nonneg (D : PoissonQ1MeshData Ω E)
+/-- The physical clipped streamline weight is nonnegative on every cell. -/
+theorem fittedQ1StreamlineWeight_nonneg (D : PoissonQ1MeshData Ω E)
     (ε : ℝ) (W : V → V) (e : E) : 0 ≤ fittedQ1StreamlineWeight D ε W e := by
   apply streamlineDiffusionParameter_nonneg
   let R := D.mesh.cells e
@@ -89,20 +90,31 @@ private theorem fittedQ1StreamlineMatrix_eq_fittedQ1Matrix (D : PoissonQ1MeshDat
     ContinuousLinearMap.flip_apply, ContinuousLinearMap.comp_apply, innerSL_apply_apply,
     smul_eq_mul, B]
 
+/-- The physical streamline matrix has a strictly positive quadratic form
+under conforming gradient coercivity and nonnegative cell weights. -/
+theorem fittedQ1StreamlineMatrix_dotProduct_pos (D : PoissonQ1MeshData Ω E) {ε L : ℝ} (hε : 0 < ε)
+    (w : Lp V ⊤ (volume.restrict (Ω : Set V))) (δ : E → ℝ) (hδ : ∀ e, 0 ≤ δ e)
+    (hPoincare : ∀ v ∈ D.free, ‖poissonVolumeValue v‖ ≤ L * gradNorm v)
+    (hcoer : ∀ v ∈ D.free, ε * gradNorm v ^ 2 ≤ convectionDiffusionForm Ω ε w v v)
+    (x : fittedQ1FreeNode D → ℝ) (hx : x ≠ 0) :
+    0 < x ⬝ᵥ (fittedQ1StreamlineMatrix D ε w δ *ᵥ x) := by
+  rw [fittedQ1StreamlineMatrix_eq_fittedQ1Matrix]
+  refine fittedQ1Matrix_dotProduct_pos D _ hε (fun v hv => (hcoer v hv).trans ?_) hPoincare x hx
+  change _ ≤ _ + (∑ e, δ e • _ : SesqForm ℝ H₁[Ω]) v v
+  simp only [sum_apply, smul_apply,
+    ContinuousLinearMap.flip_apply, ContinuousLinearMap.comp_apply, innerSL_apply_apply,
+    smul_eq_mul, real_inner_self_eq_norm_sq]
+  exact le_add_of_nonneg_right (Finset.sum_nonneg fun e _ => mul_nonneg (hδ e) (sq_nonneg _))
+
 /-- The physical streamline level matrix is invertible whenever the
 conforming form is gradient-coercive and the cell weights are nonnegative. -/
 theorem fittedQ1StreamlineMatrix_isUnit (D : PoissonQ1MeshData Ω E) {ε L : ℝ} (hε : 0 < ε)
     (w : Lp V ⊤ (volume.restrict (Ω : Set V))) (δ : E → ℝ) (hδ : ∀ e, 0 ≤ δ e)
     (hPoincare : ∀ v ∈ D.free, ‖poissonVolumeValue v‖ ≤ L * gradNorm v)
     (hcoer : ∀ v ∈ D.free, ε * gradNorm v ^ 2 ≤ convectionDiffusionForm Ω ε w v v) :
-    IsUnit (fittedQ1StreamlineMatrix D ε w δ) := by
-  rw [fittedQ1StreamlineMatrix_eq_fittedQ1Matrix]
-  refine fittedQ1Matrix_isUnit D hε (fun v hv => (hcoer v hv).trans ?_) hPoincare
-  change _ ≤ _ + (∑ e, δ e • _ : SesqForm ℝ H₁[Ω]) v v
-  simp only [sum_apply, smul_apply,
-    ContinuousLinearMap.flip_apply, ContinuousLinearMap.comp_apply, innerSL_apply_apply,
-    smul_eq_mul, real_inner_self_eq_norm_sq]
-  exact le_add_of_nonneg_right (Finset.sum_nonneg fun e _ => mul_nonneg (hδ e) (sq_nonneg _))
+    IsUnit (fittedQ1StreamlineMatrix D ε w δ) :=
+  isUnit_of_forall_dotProduct_mulVec_pos
+    (fittedQ1StreamlineMatrix_dotProduct_pos D hε w δ hδ hPoincare hcoer)
 
 /-- Stabilization vanishes, cell by cell, at and below the local Péclet-one
 threshold. The physical matrix is then the conforming Galerkin matrix. -/

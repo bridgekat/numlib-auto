@@ -131,3 +131,7 @@ source = 'elman2014finite, Theorem 6.6, constant wind as a volume representative
 [[node]]
 id = "remark_6_8"
 source = 'elman2014finite, Remark 6.8, explicit mesh Péclet scalings'
+
+[[node]]
+id = "streamlineCellSource_sum_inner"
+source = 'elman2014finite, (6.42), local and global volume pairing'

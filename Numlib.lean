@@ -971,6 +971,7 @@ import Numlib.Stationary.Basic
 import Numlib.Stationary.Block
 import Numlib.Stationary.ConsistentlyOrdered
 import Numlib.Stationary.BlockConsistentlyOrdered
+import Numlib.Stationary.BlockRegularSplitting
 import Numlib.Stationary.DiagDominant
 import Numlib.Stationary.RegularSplitting
 import Numlib.Stationary.Richardson

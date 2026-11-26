@@ -11,6 +11,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.WeakMultiplicationAsymptotic
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineError
 import Numlib.Analysis.Sobolev.Compactness
+import Numlib.Stationary.BlockRegularSplitting
 
 /-! # The physical constant-wind square line pencil -/
 
@@ -183,38 +184,6 @@ theorem squareQ1UnitSquareMatrix_dotProduct_pos {n : ℕ} {h : ℝ} {hh : 0 < h}
   have hp : 0 < c * ‖U x‖ ^ 2 := mul_pos hc (sq_pos_of_pos (norm_pos_iff.mpr hu))
   exact (hp.trans_le (ha (U x))).trans_eq ((squareQ1UnitSquareForm_weakForm M d ε w x x).trans
     (dotProduct_comm _ _))
-
-private theorem blockDiagPart_isUnit_of_positive_quadratic {ι β : Type*}
-    [Fintype ι] [DecidableEq ι] [DecidableEq β] (p : ι → β) (A : Matrix ι ι ℝ)
-    (hA : ∀ v : ι → ℝ, v ≠ 0 → 0 < v ⬝ᵥ (A *ᵥ v)) :
-    IsUnit (blockDiagPart p A) := by
-  rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
-  intro hdet
-  obtain ⟨v, hv, hDv⟩ := Matrix.exists_mulVec_eq_zero_iff.2 hdet
-  obtain ⟨i, hi⟩ : ∃ i, v i ≠ 0 := by
-    by_contra! hn
-    exact hv (funext hn)
-  let w (j : ι) := if p j = p i then v j else 0
-  have hw : w ≠ 0 := by
-    intro h
-    have he := congrFun h i
-    exact hi (by simpa only [w, ite_eq_left rfl, Pi.zero_apply] using he)
-  have hzero : w ⬝ᵥ (A *ᵥ w) = 0 := by
-    unfold dotProduct
-    apply Finset.sum_eq_zero
-    intro j _
-    by_cases hj : p j = p i
-    · have hAv : (A *ᵥ w) j = (blockDiagPart p A *ᵥ v) j := by
-        simp only [Matrix.mulVec, dotProduct]
-        apply Finset.sum_congr rfl
-        intro k _
-        by_cases hk : p k = p i
-        · simp [w, hk, blockDiagPart_apply, hj]
-        · have hki : p i ≠ p k := fun h => hk h.symm
-          simp [w, hk, blockDiagPart_apply, hj, hki]
-      rw [hAv, hDv, Pi.zero_apply, mul_zero]
-    · simp [w, hj]
-  exact (hA w hw).ne' hzero
 
 /-- The square line blocks are invertible at every positive grid spacing
 that realizes the unit square. -/

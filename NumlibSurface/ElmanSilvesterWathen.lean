@@ -496,6 +496,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowMixedPoissonRegularit
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowConvectionRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowAdjointWeight
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowHessianRegularity
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.FlowLineSmoothing
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareStreamlineLevels
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareHorizontalStreamlineHierarchy
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.FittedHorizontalStreamlineHierarchy
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StepOutletPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.BlasiusSlitTrace
@@ -797,6 +801,11 @@ Chapter 7 gives GMRES residual estimates, exact-arithmetic GMRES, BiCG and BiCGS
 recurrences, stationary splittings,
 and multidirectional residual sweeps. The rediscretized V-cycle and two-grid identity
 give a uniform contraction under common smoothing and approximation bounds.
+On constructed dyadic square meshes with constant horizontal wind, physical forward
+line sweeps give two-grid and V-cycle contraction with a level-dependent sweep count
+on sufficiently fine levels. Given conforming fitted outflow refinements, the same
+line relaxation applies and the resolved half-square levels share a physical
+coarse inverse approximation bound.
 Chapter 8 gives the steady Navier–Stokes and Euler models, their scaling, the weak
 convection form, and the boundary flux identity for smooth fields. The weak iteration
 analysis gives the residual and mixed Newton derivative, the Picard–Oseen equivalence,
@@ -929,6 +938,7 @@ GMRES bound for exact invertible block preconditioning.
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | GMRES, BiCG and BiCGSTAB |
 | §7.2 Preconditioning and splittings | `Chapter07.Section02` | Spectra and block sweeps |
 | §7.3 Multigrid | `Chapter07.Section03`, `Chapter07.FittedQ1InverseApproximation`, `Chapter07.FittedQ1StreamlineHierarchy` | Physical streamline V-cycle, two-grid contraction criterion, and fitted rectangular Galerkin inverse approximation under continuous primal and adjoint Hessian regularity |
+| §7.3.1 Horizontal line V-cycles | `Chapter07.SquareHorizontalStreamlineHierarchy`, `Chapter07.FittedHorizontalStreamlineHierarchy` | Constructed square refinements and supplied fitted outflow refinements, physical ordered line solves, exact coarse transfer, and fixed-level contraction |
 | §7.3.4 Galerkin regularity | `Chapter07.GalerkinDirichletRegularity` | Continuous primal and adjoint Hessian bounds for smooth divergence-free wind on the fully Dirichlet unit square |
 | §7.3.4, natural outlet | `Chapter07.OutflowHessianRegularity` | Continuous primal and adjoint Hessian bounds on the half-square with constant horizontal wind, essential inlet and walls, and a natural right outlet |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
@@ -1236,8 +1246,9 @@ GMRES bound for exact invertible block preconditioning.
   bubble profiles.
   Section 6.5 still needs the conforming assembly bridge and general transformed boundary load.
 * **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
-  multidirectional sweep estimates, concrete streamline mesh hierarchies, and geometric
-  two-grid smoothing and approximation bounds are pending.
+  multidirectional sweep estimates, and level-uniform geometric smoothing estimates for
+  streamline V-cycles remain open. The horizontal-wind hierarchy gives exact line solves
+  and contraction in the resolved regime with level-dependent presmoothing.
 * **Chapter 8.** The step outlet trace regularity, one-sided plate traces, the spatial
   quantitative Newton inverse, approximation of general nonsingular branches, geometric rates beyond
   the fitted enclosures, and reliability on general mixed-boundary and nonrectangular meshes

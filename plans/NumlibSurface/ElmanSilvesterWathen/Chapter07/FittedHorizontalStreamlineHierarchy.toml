@@ -1,0 +1,61 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "fittedQ1HorizontalLine"
+source = 'elman2014finite, §7.3.1, physical horizontal streamline heights'
+
+[[node]]
+id = "fittedQ1HorizontalLabel"
+source = 'elman2014finite, §7.3.1, free node line membership'
+
+[[node]]
+id = "rectangularOutflowStreamlineMatrix"
+source = 'elman2014finite, (6.71), physical outflow assembly'
+
+[[node]]
+id = "rectangularOutflowStreamlineMatrix_dotProduct_pos"
+source = 'elman2014finite, (6.42), outflow coercivity'
+
+[[node]]
+id = "rectangularOutflowStreamlineMatrix_isUnit"
+source = 'elman2014finite, (6.42), exact physical level inverse'
+
+[[node]]
+id = "rectangularOutflowStreamlineMatrix_line_isUnit"
+source = 'elman2014finite, §7.3.1, invertibility of line blocks'
+
+[[node]]
+id = "rectangularOutflowStreamline_exact_sweep"
+source = 'elman2014finite, §7.3.1, exact outflow line sweeps'
+
+[[node]]
+id = "rectangularOutflowStreamlineMeshHierarchy"
+source = 'elman2014finite, §7.3.1, fitted horizontal outflow V-cycle'
+
+[[node]]
+id = "rectangularOutflowStreamlineMeshHierarchy_base_solves"
+source = 'elman2014finite, §7.3.1, exact outflow base solve'
+
+[[node]]
+id = "rectangularOutflowStreamline_twoGrid_eventually_contraction"
+source = 'elman2014finite, §7.3.2, fixed-pair contraction under the off-diagonal sign condition'
+
+[[node]]
+id = "rectangularOutflowStreamlineResolved"
+source = 'elman2014finite, (6.44), physical resolution condition'
+
+[[node]]
+id = "rectangularOutflowStreamlineMatrix_eq_galerkin"
+source = 'elman2014finite, (6.44), resolved outflow assembly'
+
+[[node]]
+id = "rectangularOutflowStreamlineMatrix_coarse_galerkin"
+source = 'elman2014finite, Problem 7.8, natural fitted compression'
+
+[[node]]
+id = "rectangularOutflowStreamlineMeshHierarchy_twoGrid_bound"
+source = 'elman2014finite, (7.39)–(7.40), common physical approximation and line smoothing'
+
+[[node]]
+id = "rectangularOutflowStreamline_uniform_inverseApproximation"
+source = 'elman2014finite, §7.3.4, physical half-square inverse difference with a common bound'

@@ -109,3 +109,7 @@ id = "Matrix.IsStieltjes.isSymm"
 
 [[node]]
 id = "Matrix.IsMMatrix.isZMatrix"
+
+[[node]]
+id = "Matrix.isUnit_of_forall_dotProduct_mulVec_pos"
+source = 'nonsingularity from a strictly positive quadratic form'

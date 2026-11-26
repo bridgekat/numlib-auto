@@ -19,3 +19,7 @@ source = 'elman2014finite, Lemma 1.2 and (6.17), continuous boundary hypotheses'
 [[node]]
 id = "coarseFineInverseDifference_meshInstantiation"
 source = 'elman2014finite, §7.3.2 and §7.3.4, fitted Galerkin inverse approximation'
+
+[[node]]
+id = "fittedQ1Matrix_dotProduct_pos"
+source = 'elman2014finite, §6.2, physical coercivity in nodal coordinates'

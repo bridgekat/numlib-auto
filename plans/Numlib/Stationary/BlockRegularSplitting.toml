@@ -1,0 +1,17 @@
+namespace = "Matrix"
+
+[[node]]
+id = "blockDiagPart_isUnit_of_positive_quadratic"
+source = 'invertibility of principal blocks from positivity'
+
+[[node]]
+id = "blockLowerFactor_apply"
+source = 'entries of the forward block Gauss–Seidel factor'
+
+[[node]]
+id = "blockGaussSeidelSplitting_regular_of_isMMatrix"
+source = 'regular block splittings of M-matrices'
+
+[[node]]
+id = "blockGaussSeidelSplitting_complexSpectralRadius_lt_one_of_isMMatrix"
+source = 'convergence of forward block Gauss–Seidel for M-matrices'

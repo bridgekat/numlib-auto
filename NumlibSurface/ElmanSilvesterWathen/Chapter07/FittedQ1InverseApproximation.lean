@@ -2,6 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Numlib.LinearAlgebra.Matrix.MMatrix
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.FittedQ1Transfer
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.GalerkinRectangularInverse
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.GalerkinVolumeApproximation
@@ -91,6 +92,39 @@ private theorem fittedQ1Matrix_mulVec (D : PoissonQ1MeshData Ω E)
     smul_eq_mul]
   exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
 
+/-- A coercive real form assembles to a strictly positive coefficient
+quadratic form on the fitted free nodal basis. -/
+theorem fittedQ1Matrix_dotProduct_pos (D : PoissonQ1MeshData Ω E)
+    (a : H₁[Ω] →ₗ[ℝ] H₁[Ω] →ₗ[ℝ] ℝ) {ε L : ℝ} (hε : 0 < ε)
+    (hcoer : ∀ v ∈ D.free, ε * gradNorm v ^ 2 ≤ a v v)
+    (hPoincare : ∀ v ∈ D.free, ‖V₂ v‖ ≤ L * gradNorm v)
+    (x : fittedQ1FreeNode D → ℝ) (hx : x ≠ 0) :
+    0 < x ⬝ᵥ (fittedQ1Matrix D a *ᵥ x) := by
+  let b := fittedQ1FreeBasis D
+  let u := b.equivFun.symm x
+  have hu : u.val ≠ 0 := by
+    intro hn
+    apply hx (b.equivFun.symm.injective _)
+    rw [map_zero]
+    exact Subtype.ext hn
+  have hg : 0 < gradNorm u.val := by
+    by_contra! hn
+    have hz := le_antisymm hn (gradNorm_nonneg _)
+    have h := hPoincare u.val u.property
+    rw [hz, mul_zero, norm_le_zero_iff] at h
+    exact hu (fnL_injective (h.trans
+      (map_zero (poissonVolumeValue : H₁[Ω] →L[ℝ] poissonL2 Ω)).symm))
+  have hsum : (∑ i, x i • (b i).val) = u.val := by
+    rw [← reconstruct_basis]
+    rfl
+  have hquad : x ⬝ᵥ (fittedQ1Matrix D a *ᵥ x) = a u.val u.val := by
+    simp only [dotProduct, fittedQ1Matrix_mulVec]
+    conv_rhs => arg 2; rw [← hsum]
+    simp only [map_sum, map_smul, smul_eq_mul]
+    rfl
+  rw [hquad]
+  exact (mul_pos hε (sq_pos_of_pos hg)).trans_le (hcoer u.val u.property)
+
 private theorem fittedQ1Matrix_weak (D : PoissonQ1MeshData Ω E)
     {a : H₁[Ω] →ₗ[ℝ] H₁[Ω] →ₗ[ℝ] ℝ} (ℓ : H₁[Ω] →ₗ[ℝ] ℝ)
     {x : fittedQ1FreeNode D → ℝ}
@@ -112,24 +146,8 @@ theorem fittedQ1Matrix_isUnit (D : PoissonQ1MeshData Ω E)
     {a : H₁[Ω] →ₗ[ℝ] H₁[Ω] →ₗ[ℝ] ℝ} {ε L : ℝ} (hε : 0 < ε)
     (hcoer : ∀ v ∈ D.free, ε * gradNorm v ^ 2 ≤ a v v)
     (hPoincare : ∀ v ∈ D.free, ‖V₂ v‖ ≤ L * gradNorm v) :
-    IsUnit (fittedQ1Matrix D a) := by
-  apply mulVec_injective_iff_isUnit.mp
-  apply (LinearMap.ker_eq_bot (f := (fittedQ1Matrix D a).mulVecLin)).1
-  apply LinearMap.ker_eq_bot'.2
-  intro x hx
-  let u := (fittedQ1FreeBasis D).equivFun.symm x
-  have hu₀ : a u.val u.val = 0 := fittedQ1Matrix_weak D 0 hx u
-  have hu : gradNorm u.val = 0 := by
-    have h := hcoer u.val u.property
-    rw [hu₀] at h
-    exact sq_eq_zero_iff.mp (le_antisymm (nonpos_of_mul_nonpos_right h hε) (sq_nonneg _))
-  have hvol := hPoincare u.val u.property
-  rw [hu, mul_zero, norm_le_zero_iff] at hvol
-  have hzero : u.val = 0 :=
-    fnL_injective (hvol.trans (map_zero (poissonVolumeValue : H₁[Ω] →L[ℝ] poissonL2 Ω)).symm)
-  apply (fittedQ1FreeBasis D).equivFun.symm.injective
-  rw [map_zero]
-  exact Subtype.ext hzero
+    IsUnit (fittedQ1Matrix D a) :=
+  isUnit_of_forall_dotProduct_mulVec_pos (fittedQ1Matrix_dotProduct_pos D a hε hcoer hPoincare)
 
 private theorem fittedQ1Matrix_inverse_weak (D : PoissonQ1MeshData Ω E)
     {a : H₁[Ω] →ₗ[ℝ] H₁[Ω] →ₗ[ℝ] ℝ} (hunit : IsUnit (fittedQ1Matrix D a))

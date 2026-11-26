@@ -357,6 +357,12 @@ private theorem sum_cellInner (f g : L²[Ω]) :
       exact (integral_finsetSum_measure fun e _ =>
         hi.mono_measure (Measure.restrict_mono (M.cell_le e) le_rfl)).symm
 
+/-- The sum of the physical cell inner products equals the global
+volume pairing of the common sources. -/
+theorem streamlineCellSource_sum_inner (f g : L²[Ω]) :
+    ∑ e, ⟪streamlineCellSource M f e, streamlineCellSource M g e⟫_ℝ = ⟪f, g⟫_ℝ :=
+  sum_cellInner M f g
+
 omit [Fintype E] in
 /-- The cell streamline derivatives are the restrictions of the global weak derivative. -/
 theorem streamlineCellDerivative_eq_restrict (w : Lp (FlowSpace n) ⊤ μ[Ω])

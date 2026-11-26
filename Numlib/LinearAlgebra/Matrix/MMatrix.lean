@@ -607,6 +607,17 @@ theorem isMMatrix_of_isIrreduciblyDiagDominant {A : Matrix n n ℝ}
     (hoff : A.IsZMatrix) : A.IsMMatrix :=
   isMMatrix_of_isDiagDominant_of_isUnit hA.isDiagDominant hA.isUnit hdiag hoff
 
+/-- A real square matrix with a strictly positive quadratic form on
+nonzero vectors is invertible, with no symmetry assumption. -/
+theorem isUnit_of_forall_dotProduct_mulVec_pos {A : Matrix n n ℝ}
+    (hpd : ∀ x : n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ (A *ᵥ x)) : IsUnit A := by
+  rw [isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
+  intro hdet
+  obtain ⟨v, hv, hAv⟩ := exists_mulVec_eq_zero_iff.2 hdet
+  have hp := hpd v hv
+  rw [hAv, dotProduct_zero] at hp
+  exact (lt_irrefl _) hp
+
 /-- Let $A \in \mathbb{R}^{n \times n}$ be a Z-matrix that is positive definite in the sense of
 [quarteroni2000numerical], Definition 1.22: $x^T A x > 0$ for every $x \neq 0$, with no symmetry
 assumed. Then $A$ is an M-matrix.
@@ -620,13 +631,7 @@ M-criterion concludes. No spectral theory is used. -/
 theorem isMMatrix_of_forall_dotProduct_mulVec_pos {A : Matrix n n ℝ}
     (hpd : ∀ x : n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ (A *ᵥ x)) (hoff : A.IsZMatrix) :
     A.IsMMatrix := by
-  have hu : IsUnit A := by
-    rw [isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
-    intro hdet
-    obtain ⟨v, hv, hAv⟩ := exists_mulVec_eq_zero_iff.2 hdet
-    have := hpd v hv
-    rw [hAv, dotProduct_zero] at this
-    exact lt_irrefl _ this
+  have hu := isUnit_of_forall_dotProduct_mulVec_pos hpd
   have hdet : IsUnit A.det := (isUnit_iff_isUnit_det _).1 hu
   set w : n → ℝ := A⁻¹ *ᵥ 1 with hw
   have hAw : A *ᵥ w = 1 := by rw [hw, mulVec_mulVec, mul_nonsing_inv A hdet, one_mulVec]

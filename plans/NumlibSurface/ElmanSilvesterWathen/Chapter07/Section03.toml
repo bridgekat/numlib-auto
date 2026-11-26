@@ -49,12 +49,12 @@ id = 'twoGrid_uniform_contraction_of_smoothing_approximation'
 source = 'elman2014finite, §7.3.2, following (7.40)'
 
 [[node]]
-id = 'convectionDiffusionStreamlineMeshHierarchy'
+id = 'convectionDiffusionStreamlineMeshHierarchy_variableWind'
 kind = 'definition'
-desc = '''Supply a concrete fitted refinement hierarchy and its flow-following line smoother, or four-directional presmoother and reverse postsmoother, in the corresponding grid ordering. The physical level assembly, natural transfer, and exact base solve are provided by the fitted hierarchy.'''
+desc = """Equip physical fitted levels with directional line sweeps for variable
+wind, including the four-directional presweep and its reverse postsweep."""
 source = 'elman2014finite, §7.3.1'
-deps = ['fittedQ1StreamlineVCycle', 'fittedQ1StreamlineVCycle_base_solves',
-  'fourDirectionalBlockSweep']
+deps = ['rectangularOutflowStreamlineMeshHierarchy', 'fourDirectionalBlockSweep']
 
 [[node]]
 id = "convectionDiffusionPerturbation_vCycle_bound"

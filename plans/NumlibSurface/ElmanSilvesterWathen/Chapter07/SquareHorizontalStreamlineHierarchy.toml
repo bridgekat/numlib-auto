@@ -1,0 +1,45 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "squareHorizontalStreamlineVCycle"
+source = 'elman2014finite, §7.3.1, square horizontal V-cycle'
+
+[[node]]
+id = "convectionDiffusionStreamlineMeshHierarchy"
+source = 'elman2014finite, §7.3.1, actual dyadic square rediscretization'
+
+[[node]]
+id = "convectionDiffusionStreamlineMeshHierarchy_step"
+source = 'elman2014finite, §7.3.1, residual correction and recursion'
+
+[[node]]
+id = "squareStreamlineLevelMatrix_isUnit"
+source = 'elman2014finite, (6.42), physical level invertibility'
+
+[[node]]
+id = "convectionDiffusionStreamlineMeshHierarchy_base_solves"
+source = 'elman2014finite, §7.3.1, exact coarsest solve'
+
+[[node]]
+id = "squareStreamlineLevel_exact_sweep"
+source = 'elman2014finite, §7.3.1, invertible horizontal line solves'
+
+[[node]]
+id = "squareStreamlineLevel_horizontalBlock_isTridiagonal"
+source = 'elman2014finite, Figure 6.16, tridiagonal row blocks'
+
+[[node]]
+id = "squareStreamlineRediscretization_eventually_galerkin"
+source = 'elman2014finite, Problem 7.8, compression after stabilization vanishes'
+
+[[node]]
+id = "squareStreamlineRediscretization_eventually_isMMatrix"
+source = 'elman2014finite, §7.2, M-matrix property on sufficiently fine physical levels'
+
+[[node]]
+id = "squareStreamlineRediscretization_eventually_twoGrid_contraction"
+source = 'elman2014finite, §7.3.2, fixed-level two-grid contraction on the resolved tail'
+
+[[node]]
+id = "squareStreamlineRediscretization_eventually_vCycle_contraction"
+source = 'elman2014finite, §7.3.1, fixed-level V-cycle contraction with sufficient outer presweeps'

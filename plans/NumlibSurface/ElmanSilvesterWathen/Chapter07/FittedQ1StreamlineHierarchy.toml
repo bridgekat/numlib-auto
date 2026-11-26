@@ -31,3 +31,11 @@ source = 'elman2014finite, §7.3.1, nonsingularity of the rediscretized levels'
 [[node]]
 id = "fittedQ1StreamlineVCycle_base_solves"
 source = 'elman2014finite, §7.3.1, exact solve on the coarsest grid'
+
+[[node]]
+id = "fittedQ1StreamlineWeight_nonneg"
+source = 'elman2014finite, (6.44), nonnegative cell stabilization'
+
+[[node]]
+id = "fittedQ1StreamlineMatrix_dotProduct_pos"
+source = 'elman2014finite, (6.42), positivity with cell stabilization'

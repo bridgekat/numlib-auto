@@ -15,3 +15,7 @@ source = 'elman2014finite, Remark 7.9, eventual off-diagonal signs'
 [[node]]
 id = 'squareQ1LineJacobi_regular_of_isMMatrix'
 source = 'elman2014finite, Remark 7.9, regular square line splitting'
+
+[[node]]
+id = "squareStreamlineStencil_zero_of_far"
+source = 'elman2014finite, Figure 6.16, local stencil support'

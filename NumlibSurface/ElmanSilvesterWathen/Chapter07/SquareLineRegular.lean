@@ -29,23 +29,37 @@ private theorem tridiagonal_zero_of_square_offset_far {n : ℕ} {i j : Fin n}
   rw [tridiagonalToeplitz_apply]
   split_ifs <;> first | rfl | omega
 
-/-- The assembled square operator has no entries beyond neighboring grid coordinates. -/
+/-- The physical streamline stencil has no entries beyond neighboring
+grid coordinates, including when the stabilization is active. -/
+theorem squareStreamlineStencil_zero_of_far {n : ℕ} (h ε : ℝ) (w : V) (δ : ℝ)
+    {i j : Fin n × Fin n}
+    (hfar : ¬ (((i.1 : ℕ) ≤ (j.1 : ℕ) + 1 ∧ (j.1 : ℕ) ≤ (i.1 : ℕ) + 1) ∧
+      ((i.2 : ℕ) ≤ (j.2 : ℕ) + 1 ∧ (j.2 : ℕ) ≤ (i.2 : ℕ) + 1))) :
+    (ε • poissonSquareQ1Stencil n + squareQ1TransportStencil n h w δ) i j = 0 := by
+  have hij : i ≠ j := by rintro rfl; exact hfar (by omega)
+  have hstiff : poissonSquareQ1Stencil n i j = 0 := by
+    simp only [poissonSquareQ1Stencil_apply, hij, ite_false, hfar]
+  have htrans : squareQ1TransportStencil n h w δ i j = 0 := by
+    simp only [squareQ1TransportStencil, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul,
+      Matrix.kroneckerMap_apply, Matrix.transpose_apply]
+    rcases not_and_or.mp hfar with hx | hy
+    · have hxr : ¬ ((j.1 : ℕ) ≤ (i.1 : ℕ) + 1 ∧ (i.1 : ℕ) ≤ (j.1 : ℕ) + 1) :=
+        fun h => hx h.symm
+      simp only [tridiagonal_zero_of_square_offset_far hx,
+        tridiagonal_zero_of_square_offset_far hxr, zero_mul, mul_zero, add_zero]
+    · have hyr : ¬ ((j.2 : ℕ) ≤ (i.2 : ℕ) + 1 ∧ (i.2 : ℕ) ≤ (j.2 : ℕ) + 1) :=
+        fun h => hy h.symm
+      simp only [tridiagonal_zero_of_square_offset_far hy,
+        tridiagonal_zero_of_square_offset_far hyr, mul_zero, add_zero]
+  simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, hstiff, htrans, mul_zero, add_zero]
+
+/-- The assembled Galerkin operator has no entries beyond neighboring grid coordinates. -/
 theorem squareQ1LineMatrix_zero_of_far {n : ℕ} (h ε : ℝ) (w : V)
     {i j : Fin n × Fin n}
     (hfar : ¬ (((i.1 : ℕ) ≤ (j.1 : ℕ) + 1 ∧ (j.1 : ℕ) ≤ (i.1 : ℕ) + 1) ∧
       ((i.2 : ℕ) ≤ (j.2 : ℕ) + 1 ∧ (j.2 : ℕ) ≤ (i.2 : ℕ) + 1))) :
-    squareQ1LineMatrix n h ε w i j = 0 := by
-  have hij : i ≠ j := by rintro rfl; exact hfar (by omega)
-  have hstiff : poissonSquareQ1Stencil n i j = 0 := by
-    simp only [poissonSquareQ1Stencil_apply, hij, ite_false, hfar]
-  have htrans : squareQ1TransportStencil n h w 0 i j = 0 := by
-    simp only [squareQ1TransportStencil, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul,
-      Matrix.kroneckerMap_apply, zero_mul, add_zero]
-    rcases not_and_or.mp hfar with hx | hy
-    · simp only [tridiagonal_zero_of_square_offset_far hx, zero_mul, mul_zero, add_zero]
-    · simp only [tridiagonal_zero_of_square_offset_far hy, mul_zero, add_zero]
-  simp only [squareQ1LineMatrix, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, hstiff, htrans,
-    mul_zero, add_zero]
+    squareQ1LineMatrix n h ε w i j = 0 :=
+  squareStreamlineStencil_zero_of_far h ε w 0 hfar
 
 /-- Every noncentral coefficient of the constant-wind (Q_1) stencil is
 negative on sufficiently fine grids with positive diffusivity. -/

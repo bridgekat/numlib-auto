@@ -1,0 +1,37 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "flowLineResponse"
+source = 'elman2014finite, §7.3.1, forward line Gauss–Seidel'
+
+[[node]]
+id = "flowLineResponse_sweep"
+source = 'elman2014finite, §7.3.1, successive exact line solves'
+
+[[node]]
+id = "flowLineResponse_factor"
+source = 'elman2014finite, §7.3.1, block-lower residual equation'
+
+[[node]]
+id = "flowLineResponse_error"
+source = 'elman2014finite, §7.3.2, line-sweep error propagation'
+
+[[node]]
+id = "flowLineTwoGrid_error"
+source = 'elman2014finite, (7.39), exact line two-grid factorization'
+
+[[node]]
+id = "flowLineSmoothing_of_isMMatrix"
+source = 'elman2014finite, (7.40), fixed-level line smoothing for M-matrices'
+
+[[node]]
+id = "flowLineTwoGrid_contraction_of_approximation"
+source = 'elman2014finite, (7.39)–(7.40), product bound'
+
+[[node]]
+id = "flowLineTwoGrid_eventually_contraction_with_coarse_response"
+source = 'elman2014finite, (7.39), fixed-level contraction with a linear coarse response'
+
+[[node]]
+id = "flowLineTwoGrid_eventually_contraction"
+source = 'elman2014finite, §7.3.2, fixed-pair contraction'

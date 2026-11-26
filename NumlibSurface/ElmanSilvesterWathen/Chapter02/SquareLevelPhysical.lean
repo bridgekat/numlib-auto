@@ -29,8 +29,10 @@ theorem poissonSquareLevelWidth_pos (m l : ℕ) : 0 < poissonSquareLevelWidth m 
   unfold poissonSquareLevelWidth
   positivity
 
-private theorem poissonSquareLevel_domain (m l : ℕ) :
-    poissonUniformSquareDomain (poissonSquareLevelSize m l) (poissonSquareLevelWidth m l 1) = G := by
+/-- Each actual uniform square level is transported to the common physical unit square. -/
+theorem poissonSquareLevel_domain (m l : ℕ) :
+    poissonUniformSquareDomain (poissonSquareLevelSize m l) (poissonSquareLevelWidth m l 1) =
+      G := by
   have h : ((poissonSquareLevelSize m l : ℝ) + 1) ≠ 0 := by positivity
   unfold poissonUniformSquareDomain poissonSquareLevelWidth Chapter11.rectangularCavity
   rw [mul_div_cancel₀ _ h]
@@ -40,7 +42,8 @@ private theorem poissonSquareLevel_domain (m l : ℕ) :
     ((0 < x 0 ∧ x 0 < 1) ∧ (0 < x 1 ∧ x 1 < 1))
   tauto
 
-private def squareLevelMesh (m l : ℕ) :
+/-- The actual uniform square mesh at a dyadic hierarchy level. -/
+def squareLevelMesh (m l : ℕ) :
     PoissonUniformSquareMesh (poissonSquareLevelSize m l) (poissonSquareLevelWidth_pos m l) :=
   poissonUniformSquareMesh _ (poissonSquareLevelWidth_pos m l)
 
@@ -69,6 +72,23 @@ def poissonSquareLevelSpace (m l : ℕ) : Submodule ℝ H[G] :=
 def poissonSquareLevelBasis (m l : ℕ) :
     Module.Basis (poissonSquareLevel m l) ℝ (poissonSquareLevelSpace m l) :=
   squareGridTransportedBasis (squareLevelMesh m l) (poissonSquareLevel_domain m l)
+
+/-- The transported basis on the unit square consists of the actual
+free nodal hats in the physical square grid ordering. -/
+theorem poissonSquareLevelBasis_val (m l : ℕ) (i : poissonSquareLevel m l) :
+    let M := squareLevelMesh m l
+    (poissonSquareLevelBasis m l i).val =
+      (poissonSquareLevel_domain m l ▸
+        (poissonQ1MassBasis M.mesh (M.interiorEmbedding i)).val) := by
+  have aux {n : ℕ} {h : ℝ} {hh : 0 < h} (M : PoissonUniformSquareMesh n hh)
+      (X : Opens V) (he : poissonUniformSquareDomain n h = X) (j : Fin n × Fin n) :
+      (squareGridTransportedBasis M he j).val =
+        (he ▸ (poissonQ1MassBasis M.mesh (M.interiorEmbedding j) :
+          H[poissonUniformSquareDomain n h])) := by
+    subst X
+    unfold squareGridTransportedBasis poissonFreeNodalBasis
+    exact Module.Basis.coe_span_apply _ j
+  exact aux (squareLevelMesh m l) G (poissonSquareLevel_domain m l) i
 
 private def squareLevelNodalMap (m l : ℕ) : (poissonSquareLevel m l → ℝ) →ₗ[ℝ] H[G] :=
   poissonSquareLevel_domain m l ▸ squareQ1LineNodalMap (squareLevelMesh m l)
@@ -126,7 +146,8 @@ private theorem squareNodalMap_comp_prolong_aux {n : ℕ} {h h' : ℝ}
   exact hx
 
 private theorem squareLevelNodalMap_prolong (m l : ℕ) (a : poissonSquareLevel m l → ℝ) :
-    squareLevelNodalMap m (l + 1) (poissonSquareLevelProlong m l *ᵥ a) = squareLevelNodalMap m l a :=
+    squareLevelNodalMap m (l + 1) (poissonSquareLevelProlong m l *ᵥ a) =
+      squareLevelNodalMap m l a :=
   squareNodalMap_comp_prolong_aux (poissonSquareLevelSize_meshWidth m l 1)
     (squareLevelMesh m l) (squareLevelMesh m (l + 1))
     (poissonSquareLevel_domain m l) (poissonSquareLevel_domain m (l + 1)) a
@@ -141,13 +162,15 @@ theorem poissonSquareLevelSpace_le_succ (m l : ℕ) :
     change (((poissonSquareLevelBasis m l).equivFun.symm
       ((poissonSquareLevelBasis m l).equivFun v)) : H[G]) = u
     rw [LinearEquiv.symm_apply_apply]
-  rw [← he, squareLevelBasisExpansion_eq, ← squareLevelNodalMap_prolong, ← squareLevelBasisExpansion_eq]
+  rw [← he, squareLevelBasisExpansion_eq, ← squareLevelNodalMap_prolong,
+    ← squareLevelBasisExpansion_eq]
   exact ((poissonSquareLevelBasis m (l + 1)).equivFun.symm _).property
 
 /-- The assembled square prolongation is the matrix of the inclusion of the physical bases. -/
 theorem poissonSquareLevelBasis_prolong (m l : ℕ) :
     poissonBasisProlongation (poissonSquareLevelBasis m l) (poissonSquareLevelBasis m (l + 1))
-      (Submodule.inclusion (poissonSquareLevelSpace_le_succ m l)) = poissonSquareLevelProlong m l := by
+      (Submodule.inclusion (poissonSquareLevelSpace_le_succ m l)) =
+        poissonSquareLevelProlong m l := by
   classical
   have hinj : Function.Injective (poissonBasisExpansion (poissonSquareLevelBasis m (l + 1))) :=
     Subtype.val_injective.comp (poissonSquareLevelBasis m (l + 1)).equivFun.symm.injective
@@ -176,7 +199,8 @@ theorem poissonSquareLevelBasis_stiffness (m l : ℕ) :
 /-- The physical mass of the free bilinear basis is the assembled level mass. -/
 theorem poissonSquareLevelBasis_mass (m l : ℕ) :
     poissonMassMatrix (poissonSquareLevelBasis m l) =
-      poissonSquareQ1AssembledMass (poissonSquareLevelSize m l) (poissonSquareLevelWidth m l 1) := by
+      poissonSquareQ1AssembledMass (poissonSquareLevelSize m l)
+        (poissonSquareLevelWidth m l 1) := by
   have aux {n : ℕ} {h : ℝ} {hh : 0 < h} (M : PoissonUniformSquareMesh n hh)
       (D : Opens V) (he : poissonUniformSquareDomain n h = D) :
       poissonMassMatrix (squareGridTransportedBasis M he) = poissonSquareQ1AssembledMass n h := by

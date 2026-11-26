@@ -43,3 +43,15 @@ source = 'elman2014finite, §2.5.2, homogeneous Dirichlet conformity'
 [[node]]
 id = 'poissonSquareLevelMesh_q1Interp_mem'
 source = 'elman2014finite, Theorems 1.19 and 2.9, admissible homogeneous bilinear interpolation'
+
+[[node]]
+id = "poissonSquareLevel_domain"
+source = 'elman2014finite, §2.5.2, fixed physical unit square'
+
+[[node]]
+id = "squareLevelMesh"
+source = 'elman2014finite, §2.5.2, dyadic uniform square mesh'
+
+[[node]]
+id = "poissonSquareLevelBasis_val"
+source = 'elman2014finite, (2.42), transported physical free basis'
