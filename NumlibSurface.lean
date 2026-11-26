@@ -518,6 +518,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesNodalLift
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.CollidingNodal
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesMappedBases
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.UniformPressureStabilization

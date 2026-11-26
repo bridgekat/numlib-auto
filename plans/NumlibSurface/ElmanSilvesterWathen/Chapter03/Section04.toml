@@ -146,8 +146,14 @@ id = 'stokesTriangleQuadrature'
 source = 'elman2014finite, §1.4.1'
 
 [[node]]
-id = 'stokesMappedBasisDerivatives'
+id = 'stokesTensorMappedBasisAssembly'
 kind = 'theorem'
-desc = 'Construct the physical polynomial representatives from concrete reference pressure and velocity bases, including the inverse-Jacobian coefficient in the physical velocity derivatives. Specialize the general quadrature to the triangular P₂–P₁ pair and tensor-product pairs.'
-source = 'elman2014finite, §1.4.1–§1.4.2 and §3.3, (3.41)–(3.42)'
-deps = ['stokesElementPressureMass_quadrature', 'stokesElementComponentDivergence_quadrature']
+source = 'elman2014finite, §1.4.2, (3.41)–(3.42) and §3.5'
+desc = '''
+The affine quadrilateral formulas give local pressure mass and signed
+divergence quadrature for the reference tensor shapes. Identify these
+physical shapes and their weak derivatives in the restrictions of the
+assembled conforming Q1 pressure and Q2 velocity bases, and assemble the
+entries into the global Stokes matrices.
+'''
+deps = ['stokesAffineQ1PressureMass_quadrature', 'stokesAffineQ2Q1ComponentDivergence_quadrature']
