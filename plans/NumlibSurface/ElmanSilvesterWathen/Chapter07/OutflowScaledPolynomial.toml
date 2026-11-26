@@ -1,0 +1,106 @@
+# Constructed variable-wind benchmark in the natural-outlet setting of §7.3.4.
+# The domains are translations and positive dilations of the reference half-square.
+# The weak equations use physical planar volume and unit-speed outlet arclength.
+# The explicit Hessian bounds retain the reference benchmark's diffusivity dependence.
+
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "scaledOutflowDomain"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "mem_scaledOutflowDomain"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowCell"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowCell_eq"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowWind"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowRobin"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowFace"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "mem_scaledOutflowFace"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowWind_div"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowWind_faces"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowWind_bounds"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowWindLp"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowArclength"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowArclength_face"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowTrace"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowTrace_ae_eq"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowSpace"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowDerivative"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowPrimalBound"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowPrimalBound_eq"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowAdjointBound"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowPolynomial_coercive"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowPolynomial_primal"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowPolynomial_adjoint"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
+
+[[node]]
+id = "scaledOutflowPolynomial_hessian"
+source = "elman2014finite, §7.3.4, translated and scaled polynomial benchmark"
