@@ -239,7 +239,12 @@ tests and one normal face test give precisely the common constant kernel
 on the two incident bricks. The tensor knots give all actual fine-face
 rows, a trivial mean-zero kernel, and fixed-mesh enclosed Q₂–P_{−1}
 inf–sup. The signed fine-face interpolation residual has a uniform
-weighted bound. Mesh-uniform inf–sup for this pair remains open.
+weighted bound.
+All-fine-face correction energy is bounded using the six incident face slots.
+Width-scaled center tests attain and control the physical slope energy.
+The corrected averaging velocity preserves each physical fine-cell
+divergence moment with a mesh-uniform gradient bound.
+Mesh-uniform inf–sup for this pair remains open.
 '''
 source = 'elman2014finite, §3.3.4, (3.100)'
 deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
@@ -322,7 +327,10 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "StokesBrickTaylorHoodTensorGrid.fineFaceNormalResidual_balance",
         "StokesBrickTaylorHoodTensorGrid.fineFaceNormalResidual_sq_sum_le",
         "stokesBrickQ2PMinusOne_tensorMeanZero_kernel",
-        "stokesBrickQ2PMinusOne_finiteTensorInfSup"]
+        "stokesBrickQ2PMinusOne_finiteTensorInfSup",
+        "StokesBrickTaylorHoodTensorGrid.fineFaceCorrectionSum_grad_sq_le",
+        "stokesBrickAffineSlope_test",
+        "StokesBrickTaylorHoodTensorGrid.correctedFineAveraging_grad_le"]
 
 [[node]]
 id = 'q1p0MacroelementCellIntegral_eq_cartesian'

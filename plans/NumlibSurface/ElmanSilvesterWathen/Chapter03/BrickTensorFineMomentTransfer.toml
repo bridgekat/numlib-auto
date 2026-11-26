@@ -1,0 +1,33 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesBrickFineCellMoment'
+source = 'elman2014finite, §3.3.4'
+
+[[node]]
+id = 'stokesBrickFineCellMoment_apply'
+source = 'elman2014finite, §3.3.4'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.correctedFineAveraging'
+source = 'elman2014finite, §3.3.4'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.correctedFineAveraging_cellMoment'
+source = 'elman2014finite, §3.3.4'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.correctedFineAveraging_cellConstants'
+source = 'elman2014finite, §3.3.4'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.fineAveragingGradientFactor'
+source = 'elman2014finite, §3.3.4'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.correctedFineAveraging_grad_le'
+source = 'elman2014finite, §3.3.4'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.exists_fineCellConstantTest'
+source = 'elman2014finite, §3.3.4'

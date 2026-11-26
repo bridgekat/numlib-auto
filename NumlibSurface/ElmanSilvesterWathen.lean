@@ -310,6 +310,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorTileBal
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTensorFineFaceVelocity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTensorFineFaceResidual
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickDiscontinuousAffineTensorKernel
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickQ2LocalizedEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTensorFineFaceCorrection
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickDiscontinuousAffineSlopeEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTensorFineMomentTransfer
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorKnotInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
@@ -1445,7 +1449,12 @@ GMRES bound for exact invertible block preconditioning.
   including those inside plates. The volume-gauged Q₂–P₋₁ kernel vanishes,
   giving a positive inf–sup constant on each fixed fitted tensor grid.
   The averaging residual also has a mesh-uniform weighted estimate across
-  all fine faces. A mesh-uniform inf–sup estimate remains open.
+  all fine faces.
+  The assembled fine-face corrections have a mesh-uniform gradient bound.
+  Width-scaled center tests control the volume-weighted affine slopes.
+  The corrected homogeneous Q₂ averaging map preserves every fine-brick
+  divergence moment with a mesh-uniform gradient bound.
+  A mesh-uniform inf–sup estimate for this pair remains open.
 * **Section 4.2** (reading). The enclosed-flow lower bound (4.9) is on the
   mass-orthogonal complement of the hydrostatic pressure line. The ideal
   three-step MINRES bound allows earlier convergence.
