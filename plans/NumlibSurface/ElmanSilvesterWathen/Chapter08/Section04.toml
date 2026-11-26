@@ -107,24 +107,6 @@ id = "lemma_8_10"
 source = 'elman2014finite, Lemma 8.10 and Eq. (8.68)'
 
 [[node]]
-id = "navierStokes_residual_reliability"
-kind = "theorem"
-source = 'elman2014finite, §8.4.2, display following Eq. (8.67)'
-desc = '''
-The weighted physical residual bounds the summed gradient and pressure error near
-a nonsingular enclosed solution on fitted rectangular meshes. Under strict small
-data and local absorption, the fitted triangular bound holds on bounded connected
-Lipschitz polygons from the minimum angle and fixed-domain stability constants.
-The Lipschitz charts give regular openness and connected vertex stars. The extension
-to nonsingular triangular solutions outside the small-data regime remains open.
-'''
-deps = ["equation_8_63", "lemma_8_10", "navierStokes_rectangular_residual_reliability_of_nonsingular",
-        "proposition_8_9_triangular_weighted_of_strictSmallData",
-        "exists_triangularNavierStokes_residual_reliability_of_minAngle",
-        "ElmanSilvesterWathen.Chapter01.exists_poissonTriangleP1WeightedApproximation_of_minAngle",
-        "Triangulation.connectedVertexStars_of_isLipschitzDomain"]
-
-[[node]]
 id = "enclosedNavierStokes_smallData_unique"
 source = 'elman2014finite, §8.2.1 and §8.4.2, small-data argument'
 

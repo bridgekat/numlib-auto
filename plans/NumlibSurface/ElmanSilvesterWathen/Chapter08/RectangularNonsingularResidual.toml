@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'navierStokes_mixed_rectangular_q1pzero_reliability_of_nonsingular'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.67) and display after (8.67), mixed rectangular extension'
