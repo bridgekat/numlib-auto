@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "pcdOuter_scaledSchur_gmres"
+source = "elman2014finite, §9.3.4, outer Schur GMRES for the normalized mixed Stokes matrix"
+
+[[node]]
+id = "pcdOuter_scaledTriangular_gmres"
+source = "elman2014finite, (9.8) and §9.3.4, full right triangular Krylov residual bound"

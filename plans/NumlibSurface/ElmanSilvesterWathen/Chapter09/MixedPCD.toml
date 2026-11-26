@@ -125,11 +125,15 @@ condition on the complementary sides. The full-coordinate completion
 is invertible under the convection bound and reduces to the scaled
 physical mass action at zero wind. The diffusive Richardson iteration
 for the auxiliary Oseen problem contracts in the pressure-gradient norm.
-Prove an outer Krylov bound for the completed physical Schur
-preconditioner and extend the geometry beyond fitted rectangular outlets.
+In zero wind the completed Schur factor is the scaled physical mass.
+On sufficiently fine fitted meshes, the Taylor–Hood Schur bounds give
+mesh- and viscosity-uniform weighted GMRES estimates for both the outer
+pressure Schur iteration and the full right-preconditioned saddle system.
+Extend the outer estimates to nonzero wind and other mixed geometries.
 '''
 deps = ['pcdPressureBoundaryConditions', 'pcdMixedOseenMatrix_bilinear',
         'fittedMixedPCDPressureBasis', 'fittedMixedPCDOseen_isUnit',
         'fittedMixedPCDOseen_isUnit_of_solenoidal_complement_inflow',
         'fittedMixedPCDFullPreconditioner_isUnit',
-        'fittedMixedPCDRichardsonError_iterate_le']
+        'fittedMixedPCDRichardsonError_iterate_le',
+        'fittedMixedPCDStokesOuter_gmres']

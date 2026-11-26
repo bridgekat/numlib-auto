@@ -651,6 +651,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedMixedPCD
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedMixedPCDCompletion
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedMixedPCDIteration
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedMixedPCDWind
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedOutletTaylorHoodSchur
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.PCDOuterScaling
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.PCDOuterKrylov
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedMixedPCDOuter
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureGradient
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressurePotential
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.StabilizedPCDMotivation
@@ -1028,6 +1032,7 @@ GMRES bound for exact invertible block preconditioning.
 | §9.2 Enclosed PCD | `Chapter09.FittedEnclosedPCDPressure` | Fitted auxiliary pressure matrices, gauge and mass transport bounds |
 | §9.2.2 Pressure gradient | `Chapter09.PressureGradient` | Physical boundary correction |
 | §9.2.2 Fitted mixed PCD | `Chapter09.FittedMixedPCD`, `Chapter09.FittedMixedPCDCompletion`, `Chapter09.FittedMixedPCDIteration`, `Chapter09.FittedMixedPCDWind` | Outlet-zero pressure basis, Robin form, pressure iteration, and full-coordinate completion |
+| §9.3.4 Fitted mixed PCD Krylov convergence | `Chapter09.FittedMixedPCDOuter` | Weighted Schur and saddle GMRES on the physical Taylor–Hood pair at zero wind |
 | §9.2.2 Discontinuous pressure | `Chapter09.RectangularPressureCellFlux`, `Chapter09.RectangularPressureNumericalFlux`, `Chapter09.RectangularPressureBoundaryRows`, `Chapter09.RectangularPressureAuxiliaryMatrix` | Whole-side Robin data, conservative cell pressure jumps, and the diffusion kernel |
 | Remark 9.4 and §9.2.2 Affine pressure | `Chapter09.RectangularPressureBrokenGreen`, `Chapter09.RectangularPressureBrokenFlux` | Physical affine basis tests, conservative face moments, and broken pressure rows |
 | §9.3 Solvers and performance | `Chapter09.Section03` | Pressure gauge, GMRES, and SIMPLE |

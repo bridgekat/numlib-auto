@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "pcdOuterResidualScaling"
+source = "elman2014finite, (9.8), Stokes velocity/pressure energy scaling of the right residual"
+
+[[node]]
+id = "pcdOuterResidualScaling_isUnit"
+source = "elman2014finite, (9.8), invertible residual coordinate change"
+
+[[node]]
+id = "pcdOuter_rightTriangular_scaled"
+source = "elman2014finite, (9.8), normalized exact right triangular matrix"
+
+[[node]]
+id = "pcdOuter_normalizedSchurBounds"
+source = "elman2014finite, (9.8) and Proposition 3.24, normalized pressure Gram bounds"
