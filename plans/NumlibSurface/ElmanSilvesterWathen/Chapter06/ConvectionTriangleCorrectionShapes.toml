@@ -1,0 +1,101 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "convectionTriangleMidpointBubble"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleMidpointBubble_lineMap"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleMidpointBubble_edge_moments"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleMidpointBubble_mem_Icc"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "exists_convectionTriangleCorrectionShape"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleCorrectionEdgeTrace"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleCorrectionEdgeTrace_ae_eq"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleCenterBubble_edge_zero"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleMidpointBubble_other_edge_zero"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleCenteredMidpointBubble"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleCenteredMidpointBubble_integral_zero"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleCenteredMidpointBubble_ae_eq"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleCorrectionShape_gradNorm_le"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "exists_convectionTriangleCorrectionShapes_gradNorm_le"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleCorrectionShape"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleCorrectionBasis"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleCorrectionBasis_fn"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleCorrectionSpace"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "existsUnique_convectionTriangleCorrection"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleCorrection"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleCorrection_spec"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleMidpointBasis_trace_ae_eq"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleMidpointBasis_trace_norm_sq"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleCorrection_center_test"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'
+
+[[node]]
+id = "convectionTriangleCorrection_midpoint_test"
+source = 'elman2014finite, (6.63), (6.64), physical triangular correction'

@@ -95,12 +95,14 @@ physical gradient stability. The streamline defect is bounded through
 the actual cell wind and its specified comparison with the representative
 wind. The estimator weights volume oscillation by h_T/ε and includes
 the arclength residual components unresolved by the midpoint shapes.
-For fitted triangles, supply the stable physical correction tests and
-solved estimator and realize the corresponding uniform bounds.
+For fitted triangles the physical cubic and edge correction solve and
+its cell residual and arclength bounds are proved. Assemble the fitted
+triangular streamline bound using the weighted averaging defects.
 '''
 deps = ["convectionDiffusion_residualIdentity_rectangular", "theorem_6_9_corrected_conditional",
         "convectionCorrectionBubbleSpace", "theorem_6_9_rectangular_galerkin",
-        "theorem_6_9_rectangularQ1"]
+        "theorem_6_9_rectangularQ1",
+        "exists_convectionTriangleCorrection_controls_weightedResidual"]
 
 [[node]]
 id = "triangulationResidualAction_eq_cellPairings"

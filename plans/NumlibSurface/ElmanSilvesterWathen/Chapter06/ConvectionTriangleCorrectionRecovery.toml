@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "convectionTriangleSideProjection"
+source = 'elman2014finite, corrected (6.65), volume and side recovery'
+
+[[node]]
+id = "convectionTriangleSideOscillation"
+source = 'elman2014finite, corrected (6.65), volume and side recovery'
+
+[[node]]
+id = "convectionTriangleSideProjection_weight_eq"
+source = 'elman2014finite, corrected (6.65), volume and side recovery'
+
+[[node]]
+id = "convectionTriangleCorrection_volume_bound"
+source = 'elman2014finite, corrected (6.65), volume and side recovery'
+
+[[node]]
+id = "convectionTriangleCorrection_side_bound"
+source = 'elman2014finite, corrected (6.65), volume and side recovery'
+
+[[node]]
+id = "convectionTriangleCorrectionOscillationSq"
+source = 'elman2014finite, corrected (6.65), volume and side recovery'
+
+[[node]]
+id = "exists_convectionTriangleCorrection_controls_weightedResidual"
+source = 'elman2014finite, corrected (6.65), volume and side recovery'

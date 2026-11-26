@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter01"
+
+[[node]]
+id = "exists_poissonTriangleP1Averaging_weightedDefect_le"
+source = 'elman2014finite, (1.107), (1.108), weighted triangular averaging defect'
