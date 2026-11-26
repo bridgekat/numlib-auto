@@ -1,5 +1,4 @@
 namespace = 'ElmanSilvesterWathen.Chapter03'
-desc = 'Oriented triangle incidences realize the weak normal flux. Interior partner traces cancel, and full homogeneous traces remove the exterior flux.'
 
 [[node]]
 id = 'stokesTriangleIncidenceFlux'

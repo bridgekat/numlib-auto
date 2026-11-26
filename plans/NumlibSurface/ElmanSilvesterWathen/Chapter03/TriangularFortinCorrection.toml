@@ -1,5 +1,4 @@
 namespace = 'ElmanSilvesterWathen.Chapter03'
-desc = 'Each oriented interior incidence contributes half of the edge flux defect through a fitted midpoint test. The affine interpolant and correction preserve cell divergence moments.'
 
 [[node]]
 id = 'stokesTriangleFluxCorrection'
@@ -20,9 +19,7 @@ source = 'elman2014finite, §3.4.1, coarse pressure test in (3.126)'
 [[node]]
 id = 'stokesTriangleFortinTransfer_integrated'
 source = 'elman2014finite, §3.4.1, cell divergence moments'
-deps = ['stokesTriangleFluxCorrection_integrated']
 
 [[node]]
 id = 'stokesTriangleFortinTransfer_macroPressure'
 source = 'elman2014finite, §3.4.1, coarse pressure pairing'
-deps = ['stokesTriangleFortinTransfer_integrated']
