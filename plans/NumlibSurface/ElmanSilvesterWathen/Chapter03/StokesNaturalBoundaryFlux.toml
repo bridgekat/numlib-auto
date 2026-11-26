@@ -5,3 +5,7 @@ namespace = "ElmanSilvesterWathen.Chapter03"
 [[node]]
 id = "exists_stokesMixed_nonzero_flux_of_open"
 source = "elman2014finite, §3.2, natural-boundary case of Eq. (3.27)"
+
+[[node]]
+id = 'exists_smooth_normal_pairing_ne_zero'
+source = 'elman2014finite, §3.4.1, smooth normal pairing on an open outlet'

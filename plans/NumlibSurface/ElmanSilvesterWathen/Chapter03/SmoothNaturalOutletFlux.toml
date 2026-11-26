@@ -11,3 +11,7 @@ source = 'elman2014finite, Theorem 3.6, uniform fitted full-pressure inf–sup f
 [[node]]
 id = 'stokesQ1_exists_uniform_fluxLift_of_naturalOutletPatch'
 source = 'elman2014finite, Theorems 3.11 and 3.14, a uniform bilinear velocity flux lift on fitted meshes'
+
+[[node]]
+id = 'stokesVelocityOfH3_trace_eq_zero_of_eqOn'
+source = 'elman2014finite, Theorem 3.6, homogeneous physical essential trace'

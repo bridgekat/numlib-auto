@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'exists_stokesSmoothNaturalOutletFlux_of_open'
+source = 'elman2014finite, §3.4.1, positive smooth flux on any open outlet region'
+
+[[node]]
+id = 'stokesRectQ2Q1MixedUniformInfSup_of_openNaturalOutlet'
+source = 'elman2014finite, Theorem 3.6, fitted full-pressure stability'
+
+[[node]]
+id = 'stokesQ1_exists_uniform_fluxLift_of_openNaturalOutlet'
+source = 'elman2014finite, Theorems 3.11 and 3.14, fitted uniform Q1 flux'

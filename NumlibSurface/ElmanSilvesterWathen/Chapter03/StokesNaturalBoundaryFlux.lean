@@ -23,7 +23,9 @@ local notation "X" => StokesVelocity Ω
 
 set_option maxHeartbeats 1600000 in
 -- Density on the exposed patch detects a nonzero component of the physical normal.
-private theorem exists_smooth_normal_pairing_ne_zero {O : Set V} (hO : IsOpen O)
+/-- A smooth test supported in an exposed boundary region detects a component
+of the physical outward normal in the surface integral. -/
+theorem exists_smooth_normal_pairing_ne_zero {O : Set V} (hO : IsOpen O)
     (hσ : B.σ O ≠ 0) : ∃ (i : Fin d) (f : V → ℝ), ContDiff ℝ ∞ f ∧
       tsupport f ⊆ O ∧ (∫ x in O, B.ν x i * f x ∂B.σ) ≠ 0 := by
   let τ := B.σ.restrict O

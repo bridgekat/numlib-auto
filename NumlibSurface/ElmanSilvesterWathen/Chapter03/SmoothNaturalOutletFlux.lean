@@ -105,6 +105,33 @@ theorem exists_stokesSmoothNaturalOutletFlux
       simp [f, Pi.single_eq_of_ne hi]
     · simp
 
+set_option maxHeartbeats 2500000 in
+-- Restrict the physical Sobolev trace of each continuous component to the essential part.
+/-- Continuous representatives vanishing on the essential frontier give
+a homogeneous essential trace for the corresponding Sobolev velocity. -/
+theorem stokesVelocityOfH3_trace_eq_zero_of_eqOn
+    {Ω : Opens V} {B : BoundaryData Ω} (T : B.TraceFamily)
+    {Γ : Set V} (hΓ : MeasurableSet Γ)
+    (u : Fin 2 → SobolevEuclidean 2 3 2 Ω) (f : Fin 2 → V → ℝ)
+    (hrep : ∀ i, fn (u i) =ᵐ[volume.restrict (Ω : Set V)] f i)
+    (hfc : ∀ i, ContinuousOn (f i) (closure (Ω : Set V)))
+    (hzero : ∀ i, EqOn (f i) 0 (frontier (Ω : Set V) ∩ Γ)) :
+    H3to1 (WithLp.toLp 2 u) ∈ (stokesBoundaryTrace Ω T Γ).ker := by
+  change stokesBoundaryTrace Ω T Γ (H3to1 (WithLp.toLp 2 u)) = 0
+  apply PiLp.ext
+  intro i
+  rw [stokesBoundaryTrace_apply, PiLp.zero_apply]
+  apply Lp.ext
+  have he := poissonBoundaryTrace_ae_eq T Γ ((H3to1 (WithLp.toLp 2 u)) i)
+  have htr := T.traceL_ae_eq 2 ENNReal.ofNat_ne_top
+    ((H3to1 (WithLp.toLp 2 u)) i) (f i) (hrep i) (hfc i)
+  have htrΓ : (T.traceL 2 ENNReal.ofNat_ne_top ((H3to1 (WithLp.toLp 2 u)) i) : V → ℝ)
+      =ᵐ[B.σ.restrict Γ] f i := ae_restrict_of_ae htr
+  refine he.trans (htrΓ.trans ?_)
+  filter_upwards [ae_restrict_of_ae B.ae_mem_frontier, ae_restrict_mem hΓ,
+    Lp.coeFn_zero ℝ 2 (B.σ.restrict Γ)] with x hx hxΓ hx₀
+  exact (hzero i ⟨hx, hxΓ⟩).trans hx₀.symm
+
 set_option maxHeartbeats 4900000 in
 -- Interpolate the compactly supported physical flux test on the exact fitted sides.
 /-- A positive-measure outward natural patch on a bounded connected
@@ -133,21 +160,7 @@ theorem stokesRectQ2Q1MixedUniformInfSup_of_naturalOutletPatch
     exists_stokesSmoothNaturalOutletFlux T x₀ hr hnatural hmeasure k s hη hnormal
   have hfc (i : Fin 2) : ContinuousOn (f i) (closure (Ω : Set V)) :=
     (hsm i).continuous.continuousOn
-  have htrace : H3to1 (WithLp.toLp 2 u) ∈ (stokesBoundaryTrace Ω T Γ).ker := by
-    change stokesBoundaryTrace Ω T Γ (H3to1 (WithLp.toLp 2 u)) = 0
-    apply PiLp.ext
-    intro i
-    rw [stokesBoundaryTrace_apply, PiLp.zero_apply]
-    apply Lp.ext
-    have he := poissonBoundaryTrace_ae_eq T Γ ((H3to1 (WithLp.toLp 2 u)) i)
-    have htr := T.traceL_ae_eq 2 ENNReal.ofNat_ne_top
-      ((H3to1 (WithLp.toLp 2 u)) i) (f i) (hrep i) (hfc i)
-    have htrΓ : (T.traceL 2 ENNReal.ofNat_ne_top ((H3to1 (WithLp.toLp 2 u)) i) : V → ℝ)
-        =ᵐ[B.σ.restrict Γ] f i := ae_restrict_of_ae htr
-    refine he.trans (htrΓ.trans ?_)
-    filter_upwards [ae_restrict_of_ae B.ae_mem_frontier, ae_restrict_mem hΓ,
-      Lp.coeFn_zero ℝ 2 (B.σ.restrict Γ)] with x hx hxΓ hx₀
-    exact (hzero i ⟨hx, hxΓ⟩).trans hx₀.symm
+  have htrace := stokesVelocityOfH3_trace_eq_zero_of_eqOn T hΓ u f hrep hfc hzero
   exact stokesRectQ2Q1MixedUniformInfSup_of_smoothField T hLipschitz hconn hreg
     hΓ hessential hρ u f hrep hfc hzero htrace hflux
 

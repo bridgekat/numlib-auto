@@ -3,3 +3,7 @@ namespace = 'ElmanSilvesterWathen.Chapter03'
 [[node]]
 id = 'theorem_3_6_rectangularMeshes_naturalOutletPatch'
 source = 'elman2014finite, Theorem 3.6, nonhomogeneous fitted mixed error on a planar Lipschitz domain'
+
+[[node]]
+id = 'theorem_3_6_rectangularMeshes_openNaturalOutlet'
+source = 'elman2014finite, Theorem 3.6, fitted rectangular rate with an exposed natural boundary region'
