@@ -268,15 +268,14 @@ theorem boussinesq_scaledRight_gmres_relaxed (K Y W : Matrix i i ℝ) {ω q : �
 
 set_option maxHeartbeats 900000 in
 -- Preserve the order of the right factor and of the inexact application defect.
-/-- An error of at most `3/(16κ)` in the fixed linear inverse application
-in the same residual coordinates preserves a contraction for the LSC
-residual polynomial, with factor `1 - 3/(8κ)`. -/
-theorem boussinesq_lsc_inexact_scaledRight_norm (K P Y W : Matrix i i ℝ)
-    (hP : IsUnit P) (hW : IsUnit W) {κ : ℝ} (hκ : 1 ≤ κ)
-    (hA : ‖1 - κ⁻¹ • boussinesqScaledRightMatrix K P⁻¹ W‖ ≤ 1 - (3 / 4) * κ⁻¹)
-    (hY : ‖1 - W * (P * Y) * W⁻¹‖ ≤ (3 / 16) * κ⁻¹) :
-    ‖1 - κ⁻¹ • boussinesqScaledRightMatrix K Y W‖ ≤ 1 - (3 / 8) * κ⁻¹ := by
-  let A := κ⁻¹ • boussinesqScaledRightMatrix K P⁻¹ W
+/-- A fixed linear inverse application with scaled defect at most `tol`
+increases the residual polynomial bound by at most `2 * tol`. -/
+theorem boussinesq_scaledRight_inexact_of_defect (K P Y W : Matrix i i ℝ)
+    (hP : IsUnit P) (hW : IsUnit W) {ω q tol : ℝ} (hq : q ≤ 1)
+    (hA : ‖1 - ω • boussinesqScaledRightMatrix K P⁻¹ W‖ ≤ q)
+    (hY : ‖1 - W * (P * Y) * W⁻¹‖ ≤ tol) :
+    ‖1 - ω • boussinesqScaledRightMatrix K Y W‖ ≤ q + 2 * tol := by
+  let A := ω • boussinesqScaledRightMatrix K P⁻¹ W
   let C := W * (P * Y) * W⁻¹
   let e := (similarityAlgEquiv W hW).symm
   have he (L : Matrix i i ℝ) : e L = W * L * W⁻¹ := similarityAlgEquiv_symm_apply W hW L
@@ -290,22 +289,31 @@ theorem boussinesq_lsc_inexact_scaledRight_norm (K P Y W : Matrix i i ℝ)
       _ = e (K * P⁻¹) * e (P * Y) := map_mul e _ _
       _ = _ := congrArg₂ (· * ·) (he (K * P⁻¹)) (he (P * Y))
   have hAn : ‖A‖ ≤ 2 := by
-    have hi : 0 ≤ κ⁻¹ := inv_nonneg.mpr (zero_le_one.trans hκ)
     calc
       ‖A‖ = ‖1 - (1 - A)‖ := by rw [sub_sub_cancel]
       _ ≤ ‖(1 : Matrix i i ℝ)‖ + ‖1 - A‖ := norm_sub_le _ _
-      _ ≤ 1 + (1 - (3 / 4) * κ⁻¹) := add_le_add lsc_norm_one_le hA
-      _ ≤ 2 := by linarith
+      _ ≤ 1 + q := add_le_add lsc_norm_one_le hA
+      _ ≤ 2 := by linarith only [hq]
   rw [hp, ← smul_mul]
   change ‖1 - A * C‖ ≤ _
   rw [show (1 : Matrix i i ℝ) - A * C = (1 - A) + A * (1 - C) by noncomm_ring]
   calc
     _ ≤ ‖1 - A‖ + ‖A * (1 - C)‖ := norm_add_le _ _
     _ ≤ ‖1 - A‖ + ‖A‖ * ‖1 - C‖ := add_le_add le_rfl (l2_opNorm_mul _ _)
-    _ ≤ (1 - (3 / 4) * κ⁻¹) + 2 * ((3 / 16) * κ⁻¹) :=
-      add_le_add hA (mul_le_mul hAn hY (norm_nonneg _) (by norm_num))
-    _ = _ := by ring
+    _ ≤ q + 2 * tol := add_le_add hA (mul_le_mul hAn hY (norm_nonneg _) (by norm_num))
 
+/-- An error of at most `3/(16κ)` in the fixed linear inverse application
+in the same residual coordinates preserves a contraction for the LSC
+residual polynomial, with factor `1 - 3/(8κ)`. -/
+theorem boussinesq_lsc_inexact_scaledRight_norm (K P Y W : Matrix i i ℝ)
+    (hP : IsUnit P) (hW : IsUnit W) {κ : ℝ} (hκ : 1 ≤ κ)
+    (hA : ‖1 - κ⁻¹ • boussinesqScaledRightMatrix K P⁻¹ W‖ ≤ 1 - (3 / 4) * κ⁻¹)
+    (hY : ‖1 - W * (P * Y) * W⁻¹‖ ≤ (3 / 16) * κ⁻¹) :
+    ‖1 - κ⁻¹ • boussinesqScaledRightMatrix K Y W‖ ≤ 1 - (3 / 8) * κ⁻¹ := by
+  have hq : 1 - (3 / 4 : ℝ) * κ⁻¹ ≤ 1 :=
+    sub_le_self _ (mul_nonneg (by norm_num) (inv_nonneg.mpr (zero_le_one.trans hκ)))
+  refine (boussinesq_scaledRight_inexact_of_defect K P Y W hP hW hq hA hY).trans_eq ?_
+  ring
 
 /-- The unrelaxed right operator in the sheared coordinates has its
 complex field of values in the disk centered at `κ` of radius
@@ -412,6 +420,50 @@ private theorem nodal_zeroWind_momentum_energy
   simp only [smul_zero, add_zero, add_mulVec, smul_mulVec, dotProduct_add, dotProduct_smul,
     smul_eq_mul]
 
+omit [Nontrivial I] in
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 1600000 in
+-- Compare the actual mass and stiffness forms in the nodal mass coordinates.
+/-- Energy comparison for the fitted zero-wind momentum block in the
+actual diagonal nodal mass. -/
+theorem cavityQ2Nodal_zeroWind_momentum_comparison
+    (D : BoussinesqStepData (rectangularCavity L H)) (hw : D.wind = 0)
+    (hk : 0 ≤ D.step) (hν : 0 ≤ D.viscosity) {a κ : ℝ}
+    (hstiff : ∀ x, energy (mixedStokesStiffness G φ) x ≤ a * energy T x)
+    (hstep : D.viscosity * D.step * a ≤ κ / 2 - 25 / 8) :
+    let F : Matrix υ υ ℝ := boussinesqVelocityMatrix E D Xv φ
+    (∀ x, (1 / 2 : ℝ) * energy T x ≤ energy F x) ∧
+      (∀ x, energy F x ≤ (κ * (1 / 2)) * energy T x) := by
+  intro F
+  have hT : (T).PosDef := posDef_diagonal_iff.mpr fun i =>
+    (unsteadyVelocityMass_posDef G φ).diag_pos (i := i)
+  have hform (x : υ → ℝ) : energy F x =
+      2 * energy (unsteadyVelocityMass G φ) x +
+        (D.viscosity * D.step) * energy (mixedStokesStiffness G φ) x :=
+    nodal_zeroWind_momentum_energy hL hH M R D hw x
+  have hmass := cavityQ2NodalVelocityMass_diagonalBounds hL hH M R
+  have hcoeff : 0 ≤ D.viscosity * D.step := mul_nonneg hν hk
+  have hlo (x : υ → ℝ) : (1 / 2 : ℝ) * energy T x ≤ energy F x := by
+    have hst : 0 ≤ energy (mixedStokesStiffness G φ) x := by
+      change 0 ≤ x ⬝ᵥ (Matrix.of (fun i j => stokesVelocityForm G (φ j) (φ i)) *ᵥ x)
+      rw [boussinesq_basis_form_pair φ (stokesVelocityForm G) x x]
+      exact stokesVelocityForm_self_nonneg G _
+    have hm : (1 / 4 : ℝ) * energy T x ≤ energy (unsteadyVelocityMass G φ) x := (hmass x).1
+    rw [hform]
+    linarith only [hm, mul_nonneg hcoeff hst]
+  have hhi (x : υ → ℝ) : energy F x ≤ (κ * (1 / 2)) * energy T x := by
+    have ht : 0 ≤ energy T x := by
+      simpa only [star_trivial] using hT.posSemidef.dotProduct_mulVec_nonneg x
+    have hm : energy (unsteadyVelocityMass G φ) x ≤ (25 / 16 : ℝ) * energy T x := (hmass x).2
+    rw [hform]
+    calc
+      _ ≤ 2 * ((25 / 16 : ℝ) * energy T x) + (D.viscosity * D.step) * (a * energy T x) :=
+        add_le_add (mul_le_mul_of_nonneg_left hm (by norm_num))
+          (mul_le_mul_of_nonneg_left (hstiff x) hcoeff)
+      _ = (25 / 8 + D.viscosity * D.step * a) * energy T x := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith only [hstep]) ht
+  exact ⟨hlo, hhi⟩
+
 set_option backward.isDefEq.respectTransparency false in
 set_option synthInstance.maxHeartbeats 450000 in
 -- The momentum, pressure, and heat coefficients have independent finite carriers.
@@ -439,31 +491,8 @@ theorem cavityQ2Nodal_lsc_zeroWind_of_stiffness_le
     (unsteadyVelocityMass_posDef G φ).diag_pos (i := i)
   have hB : Function.Injective (Bᵀ).mulVec :=
     cavityQ2NodalDivergence_transpose_injective hL hH M R anchor hρ hshape
-  have hform (x : υ → ℝ) : energy F x =
-      2 * energy (unsteadyVelocityMass G φ) x +
-        (D.viscosity * D.step) * energy (mixedStokesStiffness G φ) x :=
-    nodal_zeroWind_momentum_energy hL hH M R D hw x
-  have hmass := cavityQ2NodalVelocityMass_diagonalBounds hL hH M R
-  have hcoeff : 0 ≤ D.viscosity * D.step := mul_nonneg hν hk
-  have hlo (x : υ → ℝ) : (1 / 2 : ℝ) * energy T x ≤ energy F x := by
-    have hst : 0 ≤ energy (mixedStokesStiffness G φ) x := by
-      change 0 ≤ x ⬝ᵥ (Matrix.of (fun i j => stokesVelocityForm G (φ j) (φ i)) *ᵥ x)
-      rw [boussinesq_basis_form_pair φ (stokesVelocityForm G) x x]
-      exact stokesVelocityForm_self_nonneg G _
-    have hm : (1 / 4 : ℝ) * energy T x ≤ energy (unsteadyVelocityMass G φ) x := (hmass x).1
-    rw [hform]
-    linarith only [hm, mul_nonneg hcoeff hst]
-  have hhi (x : υ → ℝ) : energy F x ≤ (κ * (1 / 2)) * energy T x := by
-    have ht : 0 ≤ energy T x := by
-      simpa only [star_trivial] using hT.posSemidef.dotProduct_mulVec_nonneg x
-    have hm : energy (unsteadyVelocityMass G φ) x ≤ (25 / 16 : ℝ) * energy T x := (hmass x).2
-    rw [hform]
-    calc
-      _ ≤ 2 * ((25 / 16 : ℝ) * energy T x) + (D.viscosity * D.step) * (a * energy T x) :=
-        add_le_add (mul_le_mul_of_nonneg_left hm (by norm_num))
-          (mul_le_mul_of_nonneg_left (hstiff x) hcoeff)
-      _ = (25 / 8 + D.viscosity * D.step * a) * energy T x := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith only [hstep]) ht
+  obtain ⟨hlo, hhi⟩ :=
+    cavityQ2Nodal_zeroWind_momentum_comparison hL hH M R D hw hk hν hstiff hstep
   have hK : K = boussinesqSystemMatrix F B U Ht :=
     boussinesqBlockMatrix_eq_systemMatrix E D Xv Qp Xt φ ψ χ
   rw [hK]

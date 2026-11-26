@@ -1,0 +1,41 @@
+namespace = "ElmanSilvesterWathen.Chapter11"
+
+[[node]]
+id = 'BoussinesqRightLSCContraction'
+source = 'elman2014finite, §11.3, full right LSC contraction in weighted residual coordinates'
+
+[[node]]
+id = 'BoussinesqBoundaryLSCShearedBounds'
+source = 'elman2014finite, §11.3, wall-adjusted contraction certificate'
+
+[[node]]
+id = 'boussinesq_boundaryLSC_scaledRight_norm'
+source = 'elman2014finite, (9.47) and (11.30), full-system perturbation bound'
+
+[[node]]
+id = 'BoussinesqRightLSCContraction.gmres'
+source = 'elman2014finite, §11.3, weighted physical GMRES residual bound'
+
+[[node]]
+id = 'BoussinesqBoundaryLSCShearedBounds.gmres_inexact'
+source = 'elman2014finite, §11.3, fixed linear inverse application defect'
+
+[[node]]
+id = 'cavityQ2BoundaryLSC_zeroWind_of_stiffness_le'
+source = 'elman2014finite, §11.3, physical assembly and nodal stiffness criterion'
+
+[[node]]
+id = 'cavityQ2BoundaryLSC_zeroWind_smallStep'
+source = 'elman2014finite, §11.3, fixed fitted mesh and positive timestep threshold'
+
+[[node]]
+id = 'cavityQ2BoundaryLSC_zeroWind_quadraticStep'
+source = 'elman2014finite, §11.3, common sheared rate on a fitted family'
+
+[[node]]
+id = 'cavityTwoSquareBoundaryLSC_zeroWind_gmres'
+source = 'elman2014finite, §11.3, exact cancellation of any positive two-square weight'
+
+[[node]]
+id = 'cavityThreeStripBoundaryLSC_has_mixed_tags'
+source = 'elman2014finite, (9.46), physical weight classification on three strips'

@@ -31,3 +31,11 @@ source = 'elman2014finite, §11.3, positive timestep threshold on any fixed fitt
 [[node]]
 id = 'cavityQ2Nodal_lsc_zeroWind_quadraticStep'
 source = 'elman2014finite, §11.3, common nodal LSC GMRES rate with quadratically scaled timesteps'
+
+[[node]]
+id = 'boussinesq_scaledRight_inexact_of_defect'
+source = 'elman2014finite, §11.3, general fixed-linear right application comparison'
+
+[[node]]
+id = 'cavityQ2Nodal_zeroWind_momentum_comparison'
+source = 'elman2014finite, §11.3, physical zero-wind nodal momentum comparison'

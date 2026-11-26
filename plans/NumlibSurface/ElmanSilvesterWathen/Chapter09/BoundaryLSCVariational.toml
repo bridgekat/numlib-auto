@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = 'weightedDivergenceLift_perturbation'
+source = 'elman2014finite, (9.47), change in the divergence-constrained velocity lift'
+
+[[node]]
+id = 'boundaryAdjustedLSC_inv_perturbation'
+source = 'elman2014finite, (9.45)–(9.47), two-lift inverse-pressure comparison'

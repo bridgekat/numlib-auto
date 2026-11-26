@@ -198,6 +198,15 @@ private theorem strip_faceToFace (n : ℕ) : (stripPartition n).FaceToFace := by
 def cavityStripMesh (n : ℕ) : PoissonRectangleQ1Mesh G (Fin (n + 2)) :=
   (stripPartition n).diagonalMesh (strip_faceToFace n)
 
+/-- Coordinates of the physical center and four bounding lines of a strip. -/
+theorem cavityStripMesh_cell_coordinates (n : ℕ) (i : Fin (n + 2)) :
+    let K := (cavityStripMesh n).cells i
+    K.center = planeVector ((i.val + 1 / 2 : ℝ) / ((n + 2 : ℕ) : ℝ)) (1 / 2) ∧
+      K.coordLower 0 = (i.val : ℝ) / ((n + 2 : ℕ) : ℝ) ∧
+      K.coordUpper 0 = ((i.val : ℝ) + 1) / ((n + 2 : ℕ) : ℝ) ∧
+      K.coordLower 1 = 0 ∧ K.coordUpper 1 = 1 :=
+  ⟨rfl, stripLower_zero n i, stripUpper_zero n i, stripLower_one n i, stripUpper_one n i⟩
+
 /-- The conforming diagonal refinement of the strip mesh leaves each strip
 side whole. -/
 def cavityStripRefinement (n : ℕ) : PoissonRectangleSideRefinement (cavityStripMesh n) :=

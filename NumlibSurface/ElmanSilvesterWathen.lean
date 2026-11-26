@@ -644,6 +644,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.MacroelementLSCInvertibility
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.LeastSquaresCommutatorSpectrum
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.LSCVariationalSchur
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.BoundaryAdjustedLSC
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.BoundaryLSCVariational
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.MixedPCD
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedPCDOutletGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.FittedMixedPCDBasis
@@ -716,6 +717,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityInexactGMRES
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityStripMesh
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityIdealGMRES
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLSCGMRES
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityBoundaryLSCGMRES
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityExtrapolatedWind
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavitySteadyEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLateralSteady
@@ -1053,6 +1055,7 @@ GMRES bound for exact invertible block preconditioning.
 | §§9.4 and 11.3 | `Chapter11.CavityInexactGMRES` | Fixed-mesh LSC minimum-residual contraction with inexact linear block solves |
 | §11.3 Ideal right preconditioning | `Chapter11.CavityIdealGMRES` | Uniform field of values in sheared residual coordinates on fitted nodal and strip meshes |
 | §§9.2.3 and 11.3 Nodal LSC | `Chapter09.LSCVariationalSchur`, `Chapter11.CavityLSCGMRES` | Variational pressure comparison and weighted zero-wind GMRES rates |
+| §§9.2.4 and 11.3 Boundary-adjusted LSC | `Chapter09.BoundaryLSCVariational`, `Chapter11.CavityBoundaryLSCGMRES` | Wall-weight perturbation and weighted full-cavity GMRES in a quadratic-step regime |
 
 ## Conventions
 

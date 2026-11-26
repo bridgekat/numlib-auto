@@ -1,0 +1,583 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.BoundaryLSCVariational
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityBoundaryLSC
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLSCGMRES
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityStripMesh
+
+/-!
+# Weighted GMRES with the fitted cavity boundary-adjusted LSC factor
+
+For a coercive symmetric momentum block and a positive heat block, the
+boundary-adjustment error occupies only the pressure diagonal after right
+preconditioning and the residual shear. The inverse-pressure estimate from
+(9.47) thus gives a full thermofluid contraction for the actual adjusted factor.
+
+## Deviations from the source
+
+* **Section 11.3** (reading). The physical bound uses zero frozen wind and
+  weak boundary adjustment, with a mesh-size restriction on the timestep.
+  It concerns minimum residual in the sheared norm, including fixed linear
+  approximate applications with a defect bound. On the all-tagged two-square
+  mesh every positive weight gives the ordinary nodal LSC factor.
+-/
+
+open Matrix
+open scoped Matrix.Norms.L2Operator
+
+namespace ElmanSilvesterWathen.Chapter11
+
+open Chapter09
+
+noncomputable section
+
+local macro "energy" ppSpace A:term:max ppSpace x:term:max : term =>
+  `($x ⬝ᵥ ($A *ᵥ $x))
+
+private theorem boundary_l2Norm_of_pair {i : Type*} [Fintype i] [DecidableEq i]
+    (D : Matrix i i ℝ) {a : ℝ} (ha : 0 ≤ a)
+    (h : ∀ x y, (y ⬝ᵥ (D *ᵥ x)) ^ 2 ≤ a ^ 2 * (y ⬝ᵥ y) * (x ⬝ᵥ x)) :
+    ‖D‖ ≤ a := by
+  refine l2_opNorm_le_of_forall_norm_toEuclideanLin_le D ha fun x => ?_
+  let y := toEuclideanLin D x
+  by_cases hy : ‖y‖ = 0
+  · exact hy ▸ mul_nonneg ha (norm_nonneg x)
+  have hmul : D *ᵥ WithLp.ofLp x = WithLp.ofLp y := rfl
+  have hs := h (WithLp.ofLp x) (WithLp.ofLp y)
+  rw [hmul, dotProduct_self_eq_norm_sq, dotProduct_self_eq_norm_sq] at hs
+  change (‖y‖ ^ 2) ^ 2 ≤ a ^ 2 * ‖y‖ ^ 2 * ‖x‖ ^ 2 at hs
+  have hcancel : ‖y‖ ^ 2 * ‖y‖ ^ 2 ≤ ‖y‖ ^ 2 * ((a * ‖x‖) ^ 2) := by
+    convert hs using 1 <;> ring
+  have hb := le_of_mul_le_mul_left hcancel (sq_pos_of_ne_zero hy)
+  exact (sq_le_sq₀ (norm_nonneg y) (mul_nonneg ha (norm_nonneg x))).mp hb
+
+private theorem boundary_conjugate_pressure {p : Type*} [Fintype p] [DecidableEq p]
+    {S Q : Matrix p p ℝ} (hS : S.PosDef) (hGram : Qᵀ * Q = S⁻¹)
+    (D : Matrix p p ℝ) {a : ℝ} (ha : 0 ≤ a)
+    (h : ∀ x y, (y ⬝ᵥ (D *ᵥ x)) ^ 2 ≤ a ^ 2 * energy S⁻¹ y * energy S⁻¹ x) :
+    let Z := Q⁻¹ᵀ * D * Q⁻¹
+    Z * Q = Q * (S * D) ∧ ‖Z‖ ≤ a := by
+  intro Z
+  have hQ : IsUnit Q :=
+    isUnit_of_mul_isUnit_right (show IsUnit (Qᵀ * Q) from hGram ▸ hS.inv.isUnit)
+  have hQt : IsUnit Qᵀ := by
+    rw [isUnit_iff_isUnit_det, det_transpose]
+    exact (isUnit_iff_isUnit_det _).mp hQ
+  have hQS : Q * S = Q⁻¹ᵀ := by
+    have hl : Qᵀ * (Q * S) = 1 := by
+      rw [← Matrix.mul_assoc, hGram, nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).mp hS.isUnit)]
+    rw [transpose_nonsing_inv, ← mul_one (Qᵀ⁻¹), ← hl,
+      nonsing_inv_mul_cancel_left _ _ ((isUnit_iff_isUnit_det _).mp hQt)]
+  constructor
+  · dsimp only [Z]
+    rw [nonsing_inv_mul_cancel_right _ _ ((isUnit_iff_isUnit_det _).mp hQ),
+      ← hQS, Matrix.mul_assoc]
+  · apply boundary_l2Norm_of_pair Z ha
+    intro x y
+    have he (w : p → ℝ) : energy S⁻¹ (Q⁻¹ *ᵥ w) = w ⬝ᵥ w := by
+      rw [← hGram, ← mulVec_mulVec, dotProduct_transpose_mulVec, mulVec_nonsing_inv_mulVec hQ]
+    have hz : y ⬝ᵥ (Z *ᵥ x) = (Q⁻¹ *ᵥ y) ⬝ᵥ (D *ᵥ (Q⁻¹ *ᵥ x)) := by
+      dsimp only [Z]
+      rw [Matrix.mul_assoc, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, ← mulVec_mulVec]
+    rw [hz]
+    simpa only [he] using h (Q⁻¹ *ᵥ x) (Q⁻¹ *ᵥ y)
+
+private theorem boundary_diag_norm_le {i j : Type*} [Fintype i] [Fintype j]
+    [DecidableEq i] [DecidableEq j] (A : Matrix i i ℝ) (C : Matrix j j ℝ)
+    {q : ℝ} (hA : ‖A‖ ≤ q) (hC : ‖C‖ ≤ q) : ‖fromBlocks A 0 0 C‖ ≤ q := by
+  refine (l2_opNorm_fromBlocks_le (μ := q) (γ := 0) (δ := q)
+    hA (by simp) (by simp) hC).trans_eq ?_
+  simp
+
+section Blocks
+
+variable {v p t : Type*} [Fintype v] [Fintype p] [Fintype t]
+variable [DecidableEq v] [DecidableEq p] [DecidableEq t]
+
+local notation "Idx" => (v ⊕ p) ⊕ t
+
+/-- Contraction certificate for a full right LSC factor with relaxation
+`ω` and rate `q` in sheared inverse-block residual coordinates. -/
+def BoussinesqRightLSCContraction (K P : Matrix Idx Idx ℝ)
+    (F : Matrix v v ℝ) (B : Matrix p v ℝ) (U : Matrix v t ℝ)
+    (H : Matrix t t ℝ) (ω q : ℝ) : Prop :=
+  ∃ V : Matrix v v ℝ, ∃ Q : Matrix p p ℝ, ∃ J : Matrix t t ℝ,
+    Vᵀ * V = F⁻¹ ∧ Qᵀ * Q = (boussinesqSchur F B)⁻¹ ∧ Jᵀ * J = H⁻¹ ∧
+      let W := boussinesqShearedResidualCoordinates V Q J U H
+      IsUnit W ∧ IsUnit P ∧ ‖1 - ω • boussinesqScaledRightMatrix K P⁻¹ W‖ ≤ q
+
+/-- The contraction certificate using the wall perturbation margin. -/
+abbrev BoussinesqBoundaryLSCShearedBounds (K P : Matrix Idx Idx ℝ)
+    (F : Matrix v v ℝ) (B : Matrix p v ℝ) (U : Matrix v t ℝ)
+    (H : Matrix t t ℝ) (κ : ℝ) : Prop :=
+  BoussinesqRightLSCContraction K P F B U H κ⁻¹ (1 - (3 / 8) * κ⁻¹)
+
+private def boundaryPressureEmbed (Z : Matrix p p ℝ) : Matrix Idx Idx ℝ :=
+  fromBlocks (fromBlocks 0 0 0 Z) 0 0 0
+
+private theorem boundaryPressureEmbed_norm (Z : Matrix p p ℝ) :
+    ‖boundaryPressureEmbed (v := v) (t := t) Z‖ ≤ ‖Z‖ := by
+  have hInner : ‖fromBlocks (0 : Matrix v v ℝ) 0 0 Z‖ ≤ ‖Z‖ :=
+    boundary_diag_norm_le _ _ (by simp) le_rfl
+  exact boundary_diag_norm_le _ _ hInner (by simp)
+
+set_option maxHeartbeats 2300000 in
+-- Isolate the pressure diagonal before comparing the two right factors.
+/-- With positive wall weight and the stated margin, the boundary-adjusted LSC
+factor is invertible and gives a contraction for the full right operator. -/
+theorem boussinesq_boundaryLSC_scaledRight_norm (d : v → ℝ) (hd : ∀ i, 0 < d i)
+    (tag : v → Bool) {ε : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1)
+    (F : Matrix v v ℝ) (B : Matrix p v ℝ) (U : Matrix v t ℝ) (H : Matrix t t ℝ)
+    (hF : F.PosDef) (hH : H.PosDef) (hB : Function.Injective Bᵀ.mulVec)
+    {η κ : ℝ} (hη : 0 < η) (hκ : 1 ≤ κ) (hwall : κ * (ε⁻¹ - 1) ≤ 3 / 8)
+    (hlo : ∀ x, η * energy (diagonal d) x ≤ energy F x)
+    (hhi : ∀ x, energy F x ≤ (κ * η) * energy (diagonal d) x) :
+    let L := boundaryAdjustedLeastSquaresCommutator (diagonal d) F
+      (leastSquaresCommutatorBoundaryWeight (diagonal d) tag ε) B
+    let P := boussinesqTriangularApproximation F B U H L
+    BoussinesqBoundaryLSCShearedBounds (boussinesqSystemMatrix F B U H) P F B U H κ := by
+  intro L P
+  let T := diagonal d
+  let K := boussinesqSystemMatrix F B U H
+  let S := boussinesqSchur F B
+  let L₀ := leastSquaresCommutatorPreconditioner T F B
+  let P₀ := boussinesqTriangularApproximation F B U H L₀
+  let D := L⁻¹ - L₀⁻¹
+  let a := κ * (ε⁻¹ - 1)
+  have hκ₀ : 0 < κ := zero_lt_one.trans_le hκ
+  have ha : 0 ≤ a := mul_nonneg hκ₀.le (sub_nonneg.mpr ((one_le_inv₀ hε).mpr hε₁))
+  have hT : T.PosDef := posDef_diagonal_iff.mpr hd
+  have hS : S.PosDef := pressureDivergenceLaplacian_posDef_of_injective hF B hB
+  have hFpos (x : v → ℝ) (hx : x ≠ 0) : 0 < energy F x := by
+    simpa only [star_trivial] using hF.dotProduct_mulVec_pos hx
+  obtain ⟨_, _, hL₀⟩ := leastSquaresCommutator_factors_of_injective hT B hB hFpos
+  obtain ⟨hL, hdiff⟩ := boundaryAdjustedLSC_inv_perturbation d hd tag hε hε₁ F hF B hB
+    hη hκ (hwall.trans_lt (by norm_num)) hlo hhi
+  have hP : IsUnit P :=
+    boussinesqTriangularApproximation_isUnit F B U H L hF.isUnit hL hH.isUnit
+  obtain ⟨V, Q, J, hV, hQ, hJ, hW, _, hbase⟩ :=
+    boussinesq_lsc_scaledRight_norm F T B U H hF hT hH hB hη.le hκ hlo hhi
+  let W := boussinesqShearedResidualCoordinates V Q J U H
+  let Z := Q⁻¹ᵀ * D * Q⁻¹
+  obtain ⟨hZQ, hZ⟩ := boundary_conjugate_pressure hS hQ D ha hdiff
+  change Z * Q = Q * (S * D) at hZQ
+  change ‖Z‖ ≤ a at hZ
+  have hsep : K * P⁻¹ = K * P₀⁻¹ + boundaryPressureEmbed (v := v) (t := t) (S * D) := by
+    dsimp only [K, P, P₀]
+    rw [boussinesq_rightPreconditioned F B U H L hF.isUnit hL hH.isUnit,
+      boussinesq_rightPreconditioned F B U H L₀ hF.isUnit hL₀ hH.isUnit]
+    have hp : S * L₀⁻¹ + S * D = S * L⁻¹ := by dsimp only [D]; rw [mul_sub]; abel
+    simp only [boussinesqRightFactor, boundaryPressureEmbed, fromBlocks_add, add_zero,
+      fromBlocks_inj, and_true, true_and]
+    exact hp.symm
+  have hInter : boundaryPressureEmbed Z * W = W * boundaryPressureEmbed (S * D) := by
+    simp [W, boussinesqShearedResidualCoordinates, boundaryPressureEmbed, fromBlocks_multiply,
+      fromBlocks_mul_fromRows, hZQ]
+  let A := boussinesqScaledRightMatrix K P⁻¹ W
+  let A₀ := boussinesqScaledRightMatrix K P₀⁻¹ W
+  let E : Matrix Idx Idx ℝ := boundaryPressureEmbed Z
+  have hconj : A = A₀ + E := by
+    dsimp only [A, A₀, E, boussinesqScaledRightMatrix]
+    rw [hsep, mul_add, add_mul, ← hInter,
+      mul_nonsing_inv_cancel_right _ _ ((isUnit_iff_isUnit_det _).mp hW)]
+  have hEn : ‖E‖ ≤ a := (boundaryPressureEmbed_norm Z).trans hZ
+  refine ⟨V, Q, J, hV, hQ, hJ, hW, hP, ?_⟩
+  change ‖1 - κ⁻¹ • A‖ ≤ _
+  rw [hconj, smul_add, ← sub_sub]
+  calc
+    _ ≤ ‖1 - κ⁻¹ • A₀‖ + ‖κ⁻¹ • E‖ := norm_sub_le _ _
+    _ ≤ (1 - (3 / 4) * κ⁻¹) + κ⁻¹ * (3 / 8) := by
+      rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hκ₀.le)]
+      exact add_le_add hbase (mul_le_mul_of_nonneg_left (hEn.trans hwall)
+        (inv_nonneg.mpr hκ₀.le))
+    _ = _ := by ring
+
+/-- A minimum-residual iterate for the unrelaxed right operator gives this
+reduction of the physical residual measured in the same sheared coordinates.
+The physical iterate corresponding to `z` is `P⁻¹ W⁻¹ z`. -/
+theorem BoussinesqRightLSCContraction.gmres {K P : Matrix Idx Idx ℝ}
+    {F : Matrix v v ℝ} {B : Matrix p v ℝ} {U : Matrix v t ℝ} {H : Matrix t t ℝ}
+    {ω q : ℝ} (h : BoussinesqRightLSCContraction K P F B U H ω q) :
+    ∃ W : Matrix Idx Idx ℝ, IsUnit W ∧ IsUnit P ∧
+      ∀ (b z₀ z : EuclideanSpace ℝ Idx) (m : ℕ),
+        Krylov.IsMinResidualIterate
+          (toEuclideanLin (boussinesqScaledRightMatrix K P⁻¹ W))
+          (toEuclideanLin W b) z₀ m z →
+        let r (x : EuclideanSpace ℝ Idx) :=
+          b - toEuclideanLin K (toEuclideanLin P⁻¹ (toEuclideanLin W⁻¹ x))
+        ‖toEuclideanLin W (r z)‖ ≤ q ^ m * ‖toEuclideanLin W (r z₀)‖ := by
+  obtain ⟨V, Q, J, _, _, _, hW, hP, hn⟩ := h
+  exact ⟨boussinesqShearedResidualCoordinates V Q J U H, hW, hP,
+    fun b z₀ z m hz => boussinesq_scaledRight_gmres_relaxed K P⁻¹ _ hn b z₀ z m hz⟩
+
+/-- The same wall-adjusted factor gives a weighted right-GMRES
+iteration bound for a fixed linear approximate inverse. The tolerance is
+a scaled operator defect of the full inverse application. -/
+theorem BoussinesqBoundaryLSCShearedBounds.gmres_inexact {K P : Matrix Idx Idx ℝ}
+    {F : Matrix v v ℝ} {B : Matrix p v ℝ} {U : Matrix v t ℝ} {H : Matrix t t ℝ}
+    {κ : ℝ} (hκ : 0 < κ) (h : BoussinesqBoundaryLSCShearedBounds K P F B U H κ) :
+    ∃ W : Matrix Idx Idx ℝ, IsUnit W ∧ IsUnit P ∧
+      ∀ Y : Matrix Idx Idx ℝ, ‖1 - W * (P * Y) * W⁻¹‖ ≤ (3 / 32) * κ⁻¹ →
+      ∀ (b z₀ z : EuclideanSpace ℝ Idx) (m : ℕ),
+        Krylov.IsMinResidualIterate
+          (toEuclideanLin (boussinesqScaledRightMatrix K Y W))
+          (toEuclideanLin W b) z₀ m z →
+        let r (x : EuclideanSpace ℝ Idx) :=
+          b - toEuclideanLin K (toEuclideanLin Y (toEuclideanLin W⁻¹ x))
+        ‖toEuclideanLin W (r z)‖ ≤
+          (1 - (3 / 16) * κ⁻¹) ^ m * ‖toEuclideanLin W (r z₀)‖ := by
+  obtain ⟨V, Q, J, _, _, _, hW, hP, hn⟩ := h
+  let W := boussinesqShearedResidualCoordinates V Q J U H
+  refine ⟨W, hW, hP, fun Y hY b z₀ z m hz => ?_⟩
+  have hq : 1 - (3 / 8 : ℝ) * κ⁻¹ ≤ 1 :=
+    sub_le_self _ (mul_nonneg (by norm_num) (inv_nonneg.mpr hκ.le))
+  have hYn : ‖1 - κ⁻¹ • boussinesqScaledRightMatrix K Y W‖ ≤ 1 - (3 / 16) * κ⁻¹ := by
+    refine (boussinesq_scaledRight_inexact_of_defect K P Y W hP hW hq hn hY).trans_eq ?_
+    ring
+  exact boussinesq_scaledRight_gmres_relaxed K Y W hYn b z₀ z m hz
+
+end Blocks
+
+section FittedCavity
+
+open MeasureTheory Module SobolevMultiIndex TopologicalSpace
+open Chapter01 Chapter03 Chapter04 Chapter08 Chapter10
+
+attribute [local instance] PoissonRectangleQ1Mesh.vertexFintype
+  PoissonRectangleQ1Mesh.tensorNodeFintype
+attribute [local instance] cavityQ2FreeNodeFintype cavityQ2FreeNodeDecidableEq
+
+variable {L H : ℝ} (hL : 0 < L) (hH : 0 < H)
+
+private theorem cavityBoundaryGMRES_bounded (L H : ℝ) :
+    Bornology.IsBounded (rectangularCavity L H : Set (FlowSpace 2)) :=
+  (rectangularCavityBoundaryData
+    (lt_max_of_lt_right zero_lt_one : 0 < max L 1)
+    (lt_max_of_lt_right zero_lt_one : 0 < max H 1)).isBounded.subset
+    (fun _ hx => ⟨⟨hx.1.1, hx.1.2.trans_le (le_max_left _ _)⟩,
+      ⟨hx.2.1, hx.2.2.trans_le (le_max_left _ _)⟩⟩)
+
+local instance cavityBoundaryGMRESMeasureFinite :
+    IsFiniteMeasure (volume.restrict (rectangularCavity L H : Set (FlowSpace 2))) :=
+  isFiniteMeasure_restrict.mpr (cavityBoundaryGMRES_bounded L H).measure_lt_top.ne
+
+local instance cavityBoundaryGMRESVertexDecidableEq {I : Type}
+    (M : PoissonRectangleQ1Mesh (rectangularCavity L H) I) : DecidableEq M.Vertex :=
+  Classical.decEq _
+
+local notation "G" => rectangularCavity L H
+local notation "E" => cavityL4Embedding hL hH
+
+section FixedMesh
+
+variable {I : Type} [Finite I] [Nontrivial I]
+variable (M : PoissonRectangleQ1Mesh (rectangularCavity L H) I)
+  (R : PoissonRectangleSideRefinement M) (heating : CavityHeating) (anchor : M.Vertex)
+
+local notation "Xv" => stokesRectangleQ2VelocitySpace M
+local notation "Qp" => stokesRectangleQ1MeanZero M
+local notation "Xt" => cavityFittedTemperatureSpace M hL hH heating
+local notation "φ" => cavityQ2NodalVelocityBasis hL hH M R
+local notation "ψ" => stokesFittedTaylorHoodPressureBasis M anchor
+local notation "χ" => cavityFittedTemperatureBasis M hL hH heating
+local notation "υ" => CavityQ2FreeNode M × Fin 2
+local notation "πF" => {x : M.Vertex // x ≠ anchor}
+local notation "τF" => Fin (finrank ℝ Xt)
+local notation "B" => mixedStokesDivergence G φ ψ
+local notation "T" => cavityQ2NodalLSCWeight hL hH M R
+
+set_option backward.isDefEq.respectTransparency false in
+set_option synthInstance.maxHeartbeats 450000 in
+-- Assemble the actual velocity, heat, and pressure factors on independent carriers.
+set_option maxHeartbeats 2300000 in
+-- Use the same physical momentum comparison for both mass-based LSC factors.
+/-- **Section 11.3** of [elman2014finite]. The actual (9.47) factor on the
+fitted zero-wind cavity is invertible and gives geometric decay for the
+full right-preconditioned problem in the sheared residual norm. -/
+theorem cavityQ2BoundaryLSC_zeroWind_of_stiffness_le
+    {ρ : ℝ} (hρ : 1 ≤ ρ) (hshape : ∀ i, (M.cells i).aspect ≤ ρ)
+    (D : BoussinesqStepData (rectangularCavity L H)) (hw : D.wind = 0)
+    (hk : 0 ≤ D.step) (hν : 0 ≤ D.viscosity) (hdiff : 0 ≤ D.diffusivity)
+    {a κ : ℝ} (hκ : 1 ≤ κ)
+    (hstiff : ∀ x, energy (mixedStokesStiffness G φ) x ≤ a * energy T x)
+    (hstep : D.viscosity * D.step * a ≤ κ / 2 - 25 / 8)
+    {ε : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1) (hwall : κ * (ε⁻¹ - 1) ≤ 3 / 8) :
+    let F : Matrix υ υ ℝ := boussinesqVelocityMatrix E D Xv φ
+    let Ht : Matrix τF τF ℝ := boussinesqTemperatureMatrix E D Xt χ
+    let U : Matrix υ τF ℝ := (D.step / 2) • equation_11_29 Xv Xt φ χ D
+    let K := cavityQ2NodalBoussinesqMatrix hL hH M R heating anchor D
+    let P := cavityQ2BoundaryLSCPreconditioner hL hH M R heating anchor D ε
+    BoussinesqBoundaryLSCShearedBounds (v := υ) (p := πF) (t := τF) K P F B U Ht κ := by
+  intro F Ht U K P
+  obtain ⟨hF, hHt⟩ := boussinesq_zeroWind_blocks_posDef φ χ E D hw hk hν hdiff
+  have hd (i : υ) : 0 < (unsteadyVelocityMass G φ).diag i :=
+    (unsteadyVelocityMass_posDef G φ).diag_pos (i := i)
+  have hB : Function.Injective (Bᵀ).mulVec :=
+    cavityQ2NodalDivergence_transpose_injective hL hH M R anchor hρ hshape
+  obtain ⟨hlo, hhi⟩ :=
+    cavityQ2Nodal_zeroWind_momentum_comparison hL hH M R D hw hk hν hstiff hstep
+  have hK : K = boussinesqSystemMatrix F B U Ht :=
+    boussinesqBlockMatrix_eq_systemMatrix E D Xv Qp Xt φ ψ χ
+  rw [hK]
+  exact boussinesq_boundaryLSC_scaledRight_norm _ hd (cavityQ2BoundaryTangential M)
+    hε hε₁ F B U Ht hF hHt hB (by norm_num) hκ hwall hlo hhi
+
+set_option backward.isDefEq.respectTransparency false in
+set_option synthInstance.maxHeartbeats 450000 in
+-- The stiffness bound and rank argument depend on the physical fitted mesh.
+set_option maxHeartbeats 2100000 in
+-- Choose a positive timestep threshold independent of the wind-free step data.
+/-- Every finite fitted cavity mesh in this construction admits a positive
+timestep threshold for zero-wind boundary-adjusted LSC. Weights in
+`[22/23, 1]` give a common rate `21/22` in the sheared coordinates.
+The step threshold may depend on the mesh. -/
+theorem cavityQ2BoundaryLSC_zeroWind_smallStep {νmax : ℝ} (hνmax : 0 ≤ νmax) :
+    ∃ k₀ : ℝ, 0 < k₀ ∧ ∀ (D : BoussinesqStepData (rectangularCavity L H)) {ε : ℝ},
+      D.wind = 0 → 0 ≤ D.step → D.step ≤ k₀ →
+      0 ≤ D.viscosity → D.viscosity ≤ νmax → 0 ≤ D.diffusivity →
+      22 / 23 ≤ ε → ε ≤ 1 →
+      let F : Matrix υ υ ℝ := boussinesqVelocityMatrix E D Xv φ
+      let Ht : Matrix τF τF ℝ := boussinesqTemperatureMatrix E D Xt χ
+      let U : Matrix υ τF ℝ := (D.step / 2) • equation_11_29 Xv Xt φ χ D
+      let K := cavityQ2NodalBoussinesqMatrix hL hH M R heating anchor D
+      let P := cavityQ2BoundaryLSCPreconditioner hL hH M R heating anchor D ε
+      BoussinesqBoundaryLSCShearedBounds (v := υ) (p := πF) (t := τF) K P F B U Ht (33 / 4) := by
+  have hT : (T).PosDef := posDef_diagonal_iff.mpr fun i =>
+    (unsteadyVelocityMass_posDef G φ).diag_pos (i := i)
+  obtain ⟨_, _, _, _, a, ha, _, hstiff⟩ := lsc_weight_energy_comparisons hT
+    (unsteadyVelocityMass_posDef G φ) (mixedStokesStiffness G φ)
+  let k₀ := (1 + νmax * a)⁻¹
+  have hka : 0 < 1 + νmax * a := by positivity
+  obtain ⟨ρ, hρ⟩ := (Set.finite_range (fun i => (M.cells i).aspect)).bddAbove
+  refine ⟨k₀, inv_pos.mpr hka, fun D ε hw hk hk₀ hν hνb hdiff hε hε₁ => ?_⟩
+  have hstep : D.viscosity * D.step * a ≤ (33 / 4 : ℝ) / 2 - 25 / 8 := by
+    calc
+      _ ≤ (νmax * k₀) * a :=
+        mul_le_mul_of_nonneg_right (mul_le_mul hνb hk₀ hk hνmax) ha
+      _ = (νmax * a) / (1 + νmax * a) := by dsimp only [k₀]; rw [div_eq_mul_inv]; ring
+      _ ≤ 1 := (div_le_one hka).mpr (le_add_of_nonneg_left zero_le_one)
+      _ = _ := by norm_num
+  have hε₀ : 0 < ε := lt_of_lt_of_le (by norm_num) hε
+  have hiv : ε⁻¹ ≤ 23 / 22 := by
+    have h := (inv_le_inv₀ hε₀ (show (0 : ℝ) < 22 / 23 by norm_num)).mpr hε
+    convert h using 1
+    norm_num
+  have hwall : (33 / 4 : ℝ) * (ε⁻¹ - 1) ≤ 3 / 8 := by linarith
+  exact cavityQ2BoundaryLSC_zeroWind_of_stiffness_le hL hH M R heating anchor
+    (show 1 ≤ max 1 ρ from le_max_left _ _)
+    (fun i => (hρ (Set.mem_range_self i)).trans (le_max_right _ _))
+    D hw hk hν hdiff (by norm_num) hstiff hstep hε₀ hε₁ hwall
+
+end FixedMesh
+
+set_option backward.isDefEq.respectTransparency false in
+set_option synthInstance.maxHeartbeats 450000 in
+-- The fitted coefficient indices depend on the mesh level and heating class.
+set_option maxHeartbeats 3000000 in
+-- Choose the uniform velocity inverse constant before selecting the timestep.
+/-- On a shape-regular quasi-uniform fitted cavity family, with zero frozen
+wind, bounded viscosity and `k ≤ σ h²`, the fitted boundary-adjusted LSC
+right operator has a common sheared residual rate for the given wall margin. -/
+theorem cavityQ2BoundaryLSC_zeroWind_quadraticStep
+    {J : Type} {I : J → Type} [∀ j, Fintype (I j)] [∀ j, Nontrivial (I j)]
+    (N : ∀ j, PoissonRectangleQ1Mesh (rectangularCavity L H) (I j))
+    (R : ∀ j, PoissonRectangleSideRefinement (N j))
+    (hshape : definition_1_18 (fun j => (N j).cells)) {δ : ℝ} (hδ : 0 < δ)
+    (hquasi : ∀ j i, δ * (N j).meshSize ≤ ((N j).cells i).size)
+    {νmax σ : ℝ} (hνmax : 0 ≤ νmax) (hσ : 0 ≤ σ) :
+    ∃ κ : ℝ, 1 ≤ κ ∧ ∀ j (heating : CavityHeating) (anchor : (N j).Vertex)
+      {ε : ℝ}
+      (D : BoussinesqStepData (rectangularCavity L H)),
+      D.wind = 0 → 0 ≤ D.step → D.step ≤ σ * (N j).meshSize ^ 2 →
+      0 ≤ D.viscosity → D.viscosity ≤ νmax → 0 ≤ D.diffusivity →
+      0 < ε → ε ≤ 1 → κ * (ε⁻¹ - 1) ≤ 3 / 8 →
+      let Xv := stokesRectangleQ2VelocitySpace (N j)
+      let Xt := cavityFittedTemperatureSpace (N j) hL hH heating
+      let φ := cavityQ2NodalVelocityBasis hL hH (N j) (R j)
+      let ψ := stokesFittedTaylorHoodPressureBasis (N j) anchor
+      let χ := cavityFittedTemperatureBasis (N j) hL hH heating
+      let F := boussinesqVelocityMatrix E D Xv φ
+      let Ht := boussinesqTemperatureMatrix E D Xt χ
+      let U := (D.step / 2) • equation_11_29 Xv Xt φ χ D
+      let K := cavityQ2NodalBoussinesqMatrix hL hH (N j) (R j) heating anchor D
+      let P := cavityQ2BoundaryLSCPreconditioner hL hH (N j) (R j) heating anchor D ε
+      BoussinesqBoundaryLSCShearedBounds K P F (mixedStokesDivergence G φ ψ) U Ht κ := by
+  obtain ⟨C, hC, hinv⟩ := cavityQ2NodalVelocity_inverse_family hL hH N R hshape hδ hquasi
+  obtain ⟨ρ, hρ⟩ := hshape
+  let κ := 25 / 4 + (25 / 8) * (νmax * σ * C ^ 2)
+  have hκ : 1 ≤ κ := by
+    dsimp only [κ]
+    linarith only [show 0 ≤ (25 / 8 : ℝ) * (νmax * σ * C ^ 2) by positivity]
+  refine ⟨κ, hκ, fun j heating anchor ε D hw hk hkMesh hν hνb hdiff hε hε₁ hwall => ?_⟩
+  let h := (N j).meshSize
+  let a := (25 / 16) * (C / h) ^ 2
+  have hh : 0 < h := poissonRectangleMeshSize_pos (N j)
+  have ha : 0 ≤ a := by dsimp only [a]; positivity
+  have hhSq : h ^ 2 * (C / h) ^ 2 = C ^ 2 := by field_simp
+  have hstep : D.viscosity * D.step * a ≤ κ / 2 - 25 / 8 := by
+    calc
+      _ ≤ (νmax * (σ * h ^ 2)) * a :=
+        mul_le_mul_of_nonneg_right (mul_le_mul hνb hkMesh hk hνmax) ha
+      _ = (25 / 16) * (νmax * σ * (h ^ 2 * (C / h) ^ 2)) := by dsimp only [a]; ring
+      _ = _ := by rw [hhSq]; dsimp only [κ]; ring
+  exact cavityQ2BoundaryLSC_zeroWind_of_stiffness_le hL hH (N j) (R j) heating anchor
+    (show 1 ≤ max 1 ρ from le_max_left _ _)
+    (fun i => (hρ j i).2.trans (le_max_right _ _))
+    D hw hk hν hdiff hκ (fun x => (hinv j x).2) hstep hε hε₁ hwall
+
+end FittedCavity
+
+section TwoSquares
+
+open MeasureTheory Module SobolevMultiIndex
+open Chapter01 Chapter03 Chapter04 Chapter08 Chapter10
+
+local notation "G" => rectangularCavity 2 1
+local notation "M" => cavityTwoSquareMesh
+local notation "R" => cavityTwoSquareRefinement
+local notation "a₀" => cavityTwoSquarePressureAnchor
+
+private theorem boundaryGMRES_twoSquare_width : (0 : ℝ) < 2 := by norm_num
+
+local notation "hL" => boundaryGMRES_twoSquare_width
+local notation "hH" => (zero_lt_one : (0 : ℝ) < 1)
+local notation "BD" => rectangularCavityBoundaryData hL hH
+
+attribute [local instance] PoissonRectangleQ1Mesh.vertexFintype
+  PoissonRectangleQ1Mesh.tensorNodeFintype cavityQ2FreeNodeFintype cavityQ2FreeNodeDecidableEq
+
+local instance boundaryGMRES_twoSquare_vertex : DecidableEq (M).Vertex := Classical.decEq _
+
+local instance boundaryGMRES_twoSquare_finiteMeasure :
+    IsFiniteMeasure (volume.restrict (G : Set (FlowSpace 2))) :=
+  isFiniteMeasure_restrict.mpr (cavityBoundaryGMRES_bounded 2 1).measure_lt_top.ne
+
+private def boundaryGMRES_twoSquare_zeroWind : EnclosedPCDWind BD where
+  field := fun _ => 0
+  continuousOn := continuousOn_const
+  contDiffOnClosure := ContDiffOn.contDiffOnClosure (G).isOpen contDiffOn_const
+  divergence_zero := Filter.Eventually.of_forall fun _ => by simp [EuclideanSpace.div]
+  normal_zero := Filter.Eventually.of_forall fun _ => by simp
+
+set_option backward.isDefEq.respectTransparency false in
+set_option synthInstance.maxHeartbeats 450000 in
+-- Use the same nodal coefficients and mean-zero anchor on the two assembled factors.
+set_option maxHeartbeats 2600000 in
+-- The physical common positive weight cancels even at the IFISS weight.
+/-- At zero wind on the fitted two-square cavity, every positive wall
+weight gives the full right-GMRES rate of the ordinary nodal LSC factor.
+The resulting rate in sheared residual coordinates is `10/11` per step. -/
+theorem cavityTwoSquareBoundaryLSC_zeroWind_gmres (heating : CavityHeating)
+    {νmax : ℝ} (hνmax : 0 ≤ νmax) :
+    ∃ k₀ : ℝ, 0 < k₀ ∧ ∀ (D : BoussinesqStepData G),
+      D.wind = 0 → 0 ≤ D.step → D.step ≤ k₀ →
+      0 ≤ D.viscosity → D.viscosity ≤ νmax → 0 ≤ D.diffusivity →
+      ∀ ε : ℝ, 0 < ε →
+      let Xv := stokesRectangleQ2VelocitySpace M
+      let Xt := cavityFittedTemperatureSpace M hL hH heating
+      let φ := cavityQ2NodalVelocityBasis hL hH M R
+      let ψ := stokesFittedTaylorHoodPressureBasis M a₀
+      let χ := cavityFittedTemperatureBasis M hL hH heating
+      let F := boussinesqVelocityMatrix (cavityL4Embedding hL hH) D Xv φ
+      let Ht := boussinesqTemperatureMatrix (cavityL4Embedding hL hH) D Xt χ
+      let U := (D.step / 2) • equation_11_29 Xv Xt φ χ D
+      let K := cavityQ2NodalBoussinesqMatrix hL hH M R heating a₀ D
+      let P := cavityQ2BoundaryLSCPreconditioner hL hH M R heating a₀ D ε
+      BoussinesqRightLSCContraction K P F (mixedStokesDivergence G φ ψ) U Ht
+        (33 / 4 : ℝ)⁻¹ (10 / 11) := by
+  obtain ⟨k₀, hk₀, hg⟩ :=
+    cavityQ2Nodal_lsc_zeroWind_smallStep hL hH M R heating a₀ hνmax
+  have hshape (i : Bool) : ((M).cells i).aspect ≤ 1 := by
+    change max ((1 : ℝ) / 1) (1 / 1) ≤ 1
+    norm_num
+  refine ⟨k₀, hk₀, fun D hw hk hkStep hν hνb hd ε hε => ?_⟩
+  intro Xv Xt φ ψ χ F Ht U K P
+  obtain ⟨V, Q, J, hV, hQ, hJ, hW, hP, hA⟩ := hg D hw hk hkStep hν hνb hd
+  have hWind (i : Fin 2) :
+      fn (D.wind i) =ᵐ[volume.restrict (G : Set (FlowSpace 2))]
+        fun x => boundaryGMRES_twoSquare_zeroWind.field x i := by
+    rw [hw]
+    exact fn_zero
+  have hEq : P = cavityQ2NodalLSCPreconditioner hL hH M R heating a₀ D :=
+    cavityQ2BoundaryLSCPreconditioner_eq_unweighted_of_all_tagged hL hH M R heating a₀
+      cavityTwoSquareBoundaryLSC_all_tagged le_rfl hshape D boundaryGMRES_twoSquare_zeroWind
+      hWind hk hν hε
+  rw [hEq]
+  refine ⟨V, Q, J, hV, hQ, hJ, hW, hP, ?_⟩
+  have hrate : 1 - (3 / 4 : ℝ) * (33 / 4 : ℝ)⁻¹ = 10 / 11 := by norm_num
+  simpa only [hrate, cavityQ2NodalLSCPreconditioner] using hA
+
+end TwoSquares
+
+section ThreeStrips
+
+open Set SobolevMultiIndex TopologicalSpace
+open Chapter01 Chapter03
+
+local notation "M" => cavityStripMesh 1
+local notation "G₂" => PoissonRectangleNodalGrid.evenlySpaced (k := 2) (by decide)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- At the center of the middle strip, only the horizontal component receives
+the wall weight. Both values of the actual physical tag occur on this mesh. -/
+theorem cavityThreeStripBoundaryLSC_has_mixed_tags :
+    ∃ i : CavityQ2FreeNode M,
+      cavityQ2BoundaryTangential M (i, 0) = true ∧
+        cavityQ2BoundaryTangential M (i, 1) = false := by
+  let j : Fin 2 → Fin 3 := fun _ => 1
+  let x : FlowSpace 2 := planeVector (1 / 2) (1 / 2)
+  have hcenter : ((M).cells 1).tensorNode G₂ j = x := by
+    have hz : poissonReferenceTensorNode (G₂).axis j = 0 := by
+      ext a
+      simp [poissonReferenceTensorNode, PoissonRectangleNodalGrid.evenlySpaced_two_axis, j,
+        Approximation.TensorLagrange.node, q2Axis]
+    rw [PoissonRectangle.tensorNode, hz, map_zero, zero_add]
+    rw [(cavityStripMesh_cell_coordinates 1 1).1]
+    norm_num [x]
+  have hx : x ∈ (rectangularCavity 1 1 : Set (FlowSpace 2)) := by
+    change (0 < x 0 ∧ x 0 < 1) ∧ (0 < x 1 ∧ x 1 < 1)
+    norm_num [x, planeVector_zero_coord, planeVector_one_coord]
+  have hfree : x ∉ frontier (rectangularCavity 1 1 : Set (FlowSpace 2)) :=
+    fun h => Set.disjoint_left.mp (disjoint_frontier_iff_isOpen.mpr
+      (rectangularCavity 1 1).isOpen) h hx
+  let i : CavityQ2FreeNode M := ⟨⟨x, ⟨(1, j), hcenter⟩⟩, hfree⟩
+  have hbot : cavityQ2CellAtWall 1 1 ((M).cells 1) .bottom := by
+    exact (cavityStripMesh_cell_coordinates 1 1).2.2.2.1
+  have hincident (e : Fin 3) (a : Fin 2 → Fin 3)
+      (ha : ((M).cells e).tensorNode G₂ a = x) : e = 1 := by
+    have hxcl : x ∈ closure (((M).cells e).cell : Set (FlowSpace 2)) :=
+      ha ▸ ((M).cells e).tensorNode_mem_closure_cell G₂ a
+    have hxco := (((M).cells e).mem_closure_cell_iff_coords x).mp hxcl 0
+    obtain ⟨_, hlow, hupp, _, _⟩ := cavityStripMesh_cell_coordinates 1 e
+    rw [hlow, hupp] at hxco
+    fin_cases e
+    · have hu := hxco.2
+      norm_num [x, planeVector_zero_coord] at hu
+    · rfl
+    · have hl := hxco.1
+      norm_num [x, planeVector_zero_coord] at hl
+  refine ⟨i, (cavityQ2BoundaryTangential_horizontal_iff M i).mpr
+    (Or.inl ⟨1, j, hcenter, hbot⟩), ?_⟩
+  rw [Bool.eq_false_iff]
+  intro htag
+  rcases (cavityQ2BoundaryTangential_vertical_iff M i).mp htag with
+    (⟨e, a, ha, hw⟩ | ⟨e, a, ha, hw⟩)
+  · have he := hincident e a ha
+    subst e
+    change ((M).cells 1).coordLower 0 = 0 at hw
+    rw [(cavityStripMesh_cell_coordinates 1 1).2.1] at hw
+    norm_num at hw
+  · have he := hincident e a ha
+    subst e
+    change ((M).cells 1).coordUpper 0 = 1 at hw
+    rw [(cavityStripMesh_cell_coordinates 1 1).2.2.1] at hw
+    norm_num at hw
+
+
+end ThreeStrips
+
+end
+
+end ElmanSilvesterWathen.Chapter11

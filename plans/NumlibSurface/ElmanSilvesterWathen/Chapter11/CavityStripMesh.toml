@@ -11,3 +11,7 @@ source = 'elman2014finite, §11.3, whole-side diagonal refinement of each strip'
 [[node]]
 id = 'cavityStripPressureAnchor'
 source = 'elman2014finite, (11.27), bottom-left vertex of the anchored pressure gauge'
+
+[[node]]
+id = 'cavityStripMesh_cell_coordinates'
+source = 'elman2014finite, §11.3, physical strip centers and bounding coordinates'

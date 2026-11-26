@@ -247,13 +247,20 @@ including the explicit fitted unit-cavity strip family. Fixed linear inexact
 applications meeting the scaled defect bound contract in those coordinates.
 For the actual diagonal-mass LSC factor at zero wind, a variational Schur
 comparison gives a common sheared residual GMRES rate at quadratic timesteps
-and a sufficient fixed linear application tolerance. Uniform practical rates
-for PCD, LSC with wind, general boundary weights and Euclidean GMRES remain
-open. Variable inner solves remain separate.
+and a sufficient fixed linear application tolerance. For the actual
+boundary-adjusted factor (9.47), a two-lift perturbation gives a common
+sheared residual GMRES rate at zero wind and quadratic timesteps under
+the stated wall-weight margin, with a fixed linear application tolerance.
+Every positive wall weight gives the ordinary nodal LSC rate on the
+two-square cavity. Uniform practical rates for PCD, LSC with wind,
+general boundary weights and Euclidean GMRES remain open, as do variable
+inner solves.
 Figure 11.11 reports measurements.'''
 deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
         'boussinesq_lsc_solve', 'boussinesq_rightPreconditioned', 'fittedCavityPCD_spectrum_annulus',
         'fittedCavityLSC_finite_spectrum_annulus', 'cavityQ2NodalLSC_spectrum_quadraticStep',
         'cavityQ2BoundaryLSC_isUnit_family', 'cavityTwoSquareBoundaryLSC_spectrum_quadraticStep',
         'cavityQ2NodalLSC_inexactGMRES', 'cavityStrip_ideal_zeroWind_uniform',
-        'cavityQ2Nodal_lsc_zeroWind_quadraticStep']
+        'cavityQ2Nodal_lsc_zeroWind_quadraticStep', 'cavityQ2BoundaryLSC_zeroWind_quadraticStep',
+        'cavityTwoSquareBoundaryLSC_zeroWind_gmres', 'BoussinesqRightLSCContraction.gmres',
+        'BoussinesqBoundaryLSCShearedBounds.gmres_inexact']
