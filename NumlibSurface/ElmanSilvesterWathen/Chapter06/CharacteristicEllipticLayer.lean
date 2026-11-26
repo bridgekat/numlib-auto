@@ -4,7 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.DerivativeTest
-import NumlibSurface.ElmanSilvesterWathen.Chapter06.BoundaryLayerCompatibility
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.CharacteristicWeakSolution
+import NumlibSurface.ElmanSilvesterWathen.Chapter06.MixedWeakComparison
 
 /-! # Classical barriers for the characteristic layers of Example 6.1.2
 
@@ -680,6 +681,523 @@ theorem characteristicEllipticLayer_example_6_1_2 {ε : ℝ}
     have hUpper := hv₁ s hs 1 (by constructor <;> norm_num)
     have hSmall := upper_lt_level hε (show (1 : ℝ) ≤ 2 by norm_num) hFar.1 hFar.2
     exact (not_le_of_gt hSmall) (h.trans hUpper)
+
+section WeakBarriers
+
+open Chapter01 Chapter03 EuclideanSpace MeasureTheory SobolevMultiIndex
+open scoped ContDiff ENNReal InnerProductSpace Laplacian RealInnerProductSpace
+
+local notation "V" => FlowSpace 2
+local notation "S" => squareStokesDomain
+local notation "B" => squareStokesBoundaryData
+local notation "T" => squareStokesTraceFamily
+local notation "H" => SobolevEuclidean 2 1 2 S
+local notation "μ" => volume.restrict (S : Set V)
+local notation "ΓD" => example612Essential
+local notation "ΓN" => frontier (S : Set V) \ example612Essential
+local notation "e₀" => (EuclideanSpace.single (0 : Fin 2) (1 : ℝ))
+local notation "e₁" => (EuclideanSpace.single (1 : Fin 2) (1 : ℝ))
+
+private def fromDistances (F : ℝ → ℝ → ℝ) (x : V) : ℝ := F (x 0 + 1) (x 1 + 1)
+
+private theorem atDistancePoint (x : V) : planeVector (x 0 + 1 - 1) (x 1 + 1 - 1) = x := by
+  ext i
+  fin_cases i <;> simp
+
+private theorem hasDerivAt_distanceAcross (s t : ℝ) :
+    HasDerivAt (fun r => planeVector (r - 1) (t - 1)) e₀ s := by
+  have h := (((hasDerivAt_id s).sub_const (1 : ℝ)).smul_const e₀).add
+    (hasDerivAt_const s ((t - 1) • e₁))
+  change HasDerivAt (fun r => planeVector (r - 1) (t - 1)) (1 • e₀ + 0) s at h
+  simpa only [one_smul, add_zero] using h
+
+private theorem hasDerivAt_distanceDownstream (s t : ℝ) :
+    HasDerivAt (fun r => planeVector (s - 1) (r - 1)) e₁ t := by
+  have h := (hasDerivAt_const t ((s - 1) • e₀)).add
+    (((hasDerivAt_id t).sub_const (1 : ℝ)).smul_const e₁)
+  change HasDerivAt (fun r => planeVector (s - 1) (r - 1)) (0 + 1 • e₁) t at h
+  simpa only [one_smul, zero_add] using h
+
+private theorem fromDistances_dt (F : ℝ → ℝ → ℝ)
+    (h : Differentiable ℝ (fromDistances F)) (x : V) :
+    fderiv ℝ (fromDistances F) x e₁ = deriv (F (x 0 + 1)) (x 1 + 1) := by
+  have hd := HasFDerivAt.comp_hasDerivAt_of_eq (x 1 + 1) (h x).hasFDerivAt
+    (hasDerivAt_distanceDownstream (x 0 + 1) (x 1 + 1)) (atDistancePoint x).symm
+  have he : fromDistances F ∘ (fun r => planeVector (x 0 + 1 - 1) (r - 1)) =
+      F (x 0 + 1) := by
+    funext r
+    simp [fromDistances]
+  exact (he ▸ hd).deriv.symm
+
+private theorem fromDistances_ds (F : ℝ → ℝ → ℝ)
+    (h : Differentiable ℝ (fromDistances F)) (x : V) :
+    fderiv ℝ (fromDistances F) x e₀ = deriv (fun s => F s (x 1 + 1)) (x 0 + 1) := by
+  have hd := HasFDerivAt.comp_hasDerivAt_of_eq (x 0 + 1) (h x).hasFDerivAt
+    (hasDerivAt_distanceAcross (x 0 + 1) (x 1 + 1)) (atDistancePoint x).symm
+  have he : fromDistances F ∘ (fun r => planeVector (r - 1) (x 1 + 1 - 1)) =
+      fun r => F r (x 1 + 1) := by
+    funext r
+    simp [fromDistances]
+  exact (he ▸ hd).deriv.symm
+
+private theorem fromDistances_operator (ε : ℝ) (F : ℝ → ℝ → ℝ)
+    (h : ContDiff ℝ 2 (fromDistances F)) {x : V} (hx : x ∈ (S : Set V)) :
+    -ε * Δ (fromDistances F) x +
+        ⟪example_6_1_2_ifiss.wind x, gradient (fromDistances F) x⟫_ℝ =
+      characteristicEllipticOperator ε example612VerticalSpeed F (x 0 + 1) (x 1 + 1) := by
+  have h₁ := h.differentiable (by decide)
+  have h₂ := (h.fderiv_right (m := 1) (by decide)).differentiable one_ne_zero
+  have ha : (fun y => fderiv ℝ (fromDistances F) y e₀) =
+      fromDistances (fun s t => deriv (fun r => F r t) s) := funext (fromDistances_ds F h₁)
+  have hb : (fun y => fderiv ℝ (fromDistances F) y e₁) =
+      fromDistances (fun s => deriv (F s)) := funext (fromDistances_dt F h₁)
+  have hda : Differentiable ℝ (fromDistances (fun s t => deriv (fun r => F r t) s)) := by
+    rw [← ha]
+    exact h₂.clm_apply (differentiable_const _)
+  have hdb : Differentiable ℝ (fromDistances (fun s => deriv (F s))) := by
+    rw [← hb]
+    exact h₂.clm_apply (differentiable_const _)
+  have hw : example_6_1_2_ifiss.wind x = example612VerticalSpeed (x 0 + 1) • e₁ := by
+    ext i
+    fin_cases i <;>
+      simp [example_6_1_2_ifiss, example_6_1_2, example612VerticalSpeed]
+  rw [Elliptic.laplacian_eq_sum_fderiv_fderiv S h.contDiffOn hx, Fin.sum_univ_two,
+    ha, hb, fromDistances_ds _ hda, fromDistances_dt _ hdb, hw, real_inner_smul_left,
+    inner_gradient_right, conj_trivial, fromDistances_dt _ h₁]
+  rfl
+
+private theorem example612Essential_measurable_for_comparison : MeasurableSet ΓD :=
+  (measurableSet_eq_fun (EuclideanSpace.proj 1).continuous.measurable measurable_const).compl
+
+private theorem normal_on_top {x : V} (hx : x ∈ ΓN) : (B).ν x = e₁ := by
+  have h : x 1 = 1 := not_not.mp hx.2
+  simp [squareStokesBoundaryData, squareStokesNormal, h]
+
+private theorem distance_mem {x : V} (hx : x ∈ (S : Set V)) :
+    x 0 + 1 ∈ Ioo (0 : ℝ) 2 ∧ x 1 + 1 ∈ Ioo (0 : ℝ) 2 := by
+  change x 0 ∈ Ioo (-1 : ℝ) 1 ∧ x 1 ∈ Ioo (-1 : ℝ) 1 at hx
+  exact ⟨⟨by linarith [hx.1.1], by linarith [hx.1.2]⟩,
+    ⟨by linarith [hx.2.1], by linarith [hx.2.2]⟩⟩
+
+private theorem weakSmooth_barrier (ε : ℝ) {f : V → ℝ} (hf : ContDiff ℝ 2 f) :
+    ∃ U : H, fn U =ᵐ[μ] f ∧
+      (T).traceL 2 ENNReal.ofNat_ne_top U =ᵐ[(B).σ] f ∧
+      ∀ v : H, poissonBoundaryTrace T ΓD v = 0 →
+        convectionDiffusionForm S ε example612WindLp U v =
+          (∫ x, (-ε * Δ f x + ⟪example_6_1_2_ifiss.wind x, gradient f x⟫_ℝ) * fn v x ∂μ) +
+            ε * ∫ x in ΓN, fderiv ℝ f x ((B).ν x) * (T).traceL 2 ENNReal.ofNat_ne_top v x
+              ∂(B).σ := by
+  let W := example_6_1_2_ifiss.wind
+  have hw : Continuous W := by
+    change Continuous (fun x : V => (WithLp.toLp 2 ![0, 1 + (x 0 + 1) ^ 2 / 4] : V))
+    fun_prop
+  have hg := continuous_gradient (hf.of_le (by decide : (1 : ℕ∞ω) ≤ 2))
+  have hdiff := hf.fderiv_right (m := 1) (by decide)
+  have hdiff₂ := hdiff.fderiv_right (m := 0) (by decide)
+  have hΔ : Continuous (fun x => Δ f x) := by
+    simp only [EuclideanSpace.laplacian_eq_sum_fderiv_fderiv_single]
+    exact continuous_finsetSum _ fun i _ =>
+      (hdiff₂.continuous.clm_apply continuous_const).clm_apply continuous_const
+  let r (x : V) := -ε * Δ f x + ⟪W x, gradient f x⟫_ℝ
+  let q (x : V) := fderiv ℝ f x ((B).ν x)
+  have hr : Continuous r := (hΔ.const_mul _).add (hw.inner hg)
+  have hrMem : MemLp r 2 μ := hr.memLp_restrict_of_isBounded (B).isBounded 2
+  have hqMem : MemLp q 2 ((B).σ.restrict ΓN) := by
+    let : IsFiniteMeasure (B).σ := (B).isFiniteMeasure
+    have hp : MemLp (fun x => ⟪gradient f x, (B).ν x⟫_ℝ) 2 (B).σ :=
+      MemLp.mono_exponent (memLp_normalWind B hg.continuousOn) le_top
+    exact MemLp.restrict ΓN ((memLp_congr_ae (.of_forall fun _ => inner_gradient_left)).mp hp)
+  have hgMem : MemLp f 2 ((B).σ.restrict ΓD) :=
+    ((B).memLp_of_continuous hf.continuous 2).restrict ΓD
+  have hW₀ : ContinuousOn W (closure (S : Set V)) := hw.continuousOn
+  have hWlp : closureWindLp B hW₀ = example612WindLp := by
+    exact Lp.ext ((coeFn_closureWindLp B hW₀).trans example612WindLp_ae_eq.symm)
+  obtain ⟨U, hU, hweak⟩ := weakConvectionDiffusionOfClassical T
+    example612Essential_measurable_for_comparison ε hW₀ hf.continuous.continuousOn
+    (hf.contDiffOn.contDiffOnClosure (S).isOpen) hdiff.continuous.continuousOn
+    (fun _ _ => rfl) hgMem.coeFn_toLp hqMem.coeFn_toLp hrMem.coeFn_toLp
+  refine ⟨U, hU, (T).traceL_ae_eq 2 ENNReal.ofNat_ne_top U f hU hf.continuous.continuousOn,
+    fun v hv => ?_⟩
+  have he := hweak.2 v hv
+  change convectionDiffusionForm S ε (closureWindLp B hW₀) U v =
+    convectionDiffusionLoad S ε (poissonBoundaryTrace T ΓN)
+      (hrMem.toLp r) (hqMem.toLp q) v at he
+  rw [hWlp, convectionDiffusionLoad_apply, L2.inner_eq_integral_mul, L2.inner_eq_integral_mul] at he
+  rw [he]
+  congr 1
+  · exact integral_congr_ae (hrMem.coeFn_toLp.mul (.of_forall fun _ => rfl))
+  · congr 1
+    exact integral_congr_ae (hqMem.coeFn_toLp.mul (poissonBoundaryTrace_ae_eq T ΓN v))
+
+local notation "a[" ε "]" => convectionDiffusionForm S ε example612WindLp
+
+set_option maxHeartbeats 1600000 in
+-- Positive-part testing localizes the source sign to the set where comparison is needed.
+private theorem weakBarrier_le {ε : ℝ} (hε : 0 < ε)
+    (u : H) (hu : ∀ v : H, poissonBoundaryTrace T ΓD v = 0 → a[ε] u v = 0)
+    (F : ℝ → ℝ → ℝ) (hF : ContDiff ℝ 2 (fromDistances F))
+    (hD : ∀ᵐ x ∂(B).σ.restrict ΓD,
+      fromDistances F x ≤ (T).traceL 2 ENNReal.ofNat_ne_top u x)
+    (hN : ∀ s : ℝ, deriv (F s) 2 ≤ 0)
+    (hV : ∀ᵐ x ∂μ, fn u x < fromDistances F x →
+      characteristicEllipticOperator ε example612VerticalSpeed F (x 0 + 1) (x 1 + 1) ≤ 0) :
+    ∀ᵐ x ∂μ, fromDistances F x ≤ fn u x := by
+  obtain ⟨b, hb, hB, hform⟩ := weakSmooth_barrier ε hF
+  let z := b - u
+  let γ := (T).traceL 2 ENNReal.ofNat_ne_top
+  have hz : (γ z : V → ℝ) =ᵐ[(B).σ] fun x => γ b x - γ u x := by
+    change (γ (b - u) : V → ℝ) =ᵐ[(B).σ] _
+    rw [map_sub]
+    exact Lp.coeFn_sub _ _
+  have hf : fn z =ᵐ[μ] fun x => fromDistances F x - fn u x := by
+    filter_upwards [fn_add b (-u), fn_neg u, hb] with x hac hn hx
+    change fn (b - u) x = _
+    rw [sub_eq_add_neg b u, hac, Pi.add_apply, hn, Pi.neg_apply, hx, sub_eq_add_neg]
+  have hzD : ∀ᵐ x ∂(B).σ.restrict ΓD, γ z x ≤ 0 := by
+    filter_upwards [ae_restrict_of_ae hz, ae_restrict_of_ae hB, hD] with x h1 h2 hx
+    rw [h1, h2]
+    exact sub_nonpos.mpr hx
+  obtain ⟨c, hc, hC⟩ := example612_convectionDiffusion_coercive hε
+  have hS := (squareStokes_isSobolevExtensionDomainAll.isSobolevExtensionDomain 2).hasSmoothDensity
+    ENNReal.ofNat_ne_top
+  have hzP : ∀ᵐ x ∂μ, fn z x ≤ 0 := by
+    apply convectionDiffusion_nonpos_of_weak_subsolution T hS ε example612WindLp hc hC z hzD
+    intro v hv hp
+    change a[ε] (b - u) v ≤ 0
+    rw [map_sub, sub_apply, hu v hv, sub_zero, hform v hv]
+    apply add_nonpos
+    · apply integral_nonpos_of_ae
+      filter_upwards [ae_restrict_mem (S).isOpen.measurableSet, hp, hf, hV] with x hx hpx hfx hVx
+      rw [fromDistances_operator ε F hF hx]
+      rcases lt_or_ge (fn u x) (fromDistances F x) with hlt | hge
+      · exact mul_nonpos_of_nonpos_of_nonneg (hVx hlt) hpx.1
+      · rw [hpx.2 (by rw [hfx]; exact sub_nonpos.mpr hge), mul_zero, Pi.zero_apply]
+    · apply mul_nonpos_of_nonneg_of_nonpos hε.le
+      apply integral_nonpos_of_ae
+      have hM : MeasurableSet ΓN :=
+        isClosed_frontier.measurableSet.diff example612Essential_measurable_for_comparison
+      have hpΓ := convectionDiffusion_trace_nonneg T hS v (hp.mono fun _ hx => hx.1)
+      filter_upwards [ae_restrict_mem hM, ae_restrict_of_ae hpΓ] with x hx hnonneg
+      rw [normal_on_top hx, fromDistances_dt F (hF.differentiable (by decide))]
+      have htop : x 1 = 1 := not_not.mp hx.2
+      rw [htop, show (1 : ℝ) + 1 = 2 by norm_num]
+      exact mul_nonpos_of_nonpos_of_nonneg (hN (x 0 + 1)) hnonneg
+  filter_upwards [hzP, hf] with x hzx hfx
+  exact sub_nonpos.mp (hfx ▸ hzx)
+
+private theorem essential_defect_cases {x : V}
+    (hx : x ∈ frontier (S : Set V)) (hxD : x ∈ ΓD) :
+    let s := x 0 + 1
+    let t := x 1 + 1
+    s ∈ Icc (0 : ℝ) 2 ∧ t ∈ Icc (0 : ℝ) 2 ∧
+      ((s = 0 ∧ 1 - example612Lift x = 1 - (1 - t / 2) ^ 3) ∨
+       (s = 2 ∧ 1 - example612Lift x = 1 - (1 - t / 2) ^ 2) ∨
+       (t = 0 ∧ 1 - example612Lift x = 0)) := by
+  rw [(S).isOpen.frontier_eq] at hx
+  obtain ⟨h₀, h₁⟩ := (mem_closure_squareDomain_iff x).mp hx.1
+  have htop : x 1 ≠ 1 := hxD
+  have he : x 0 = -1 ∨ x 0 = 1 ∨ x 1 = -1 := by
+    by_contra! h
+    exact hx.2 ⟨⟨lt_of_le_of_ne h₀.1 h.1.symm, lt_of_le_of_ne h₀.2 h.2.1⟩,
+      ⟨lt_of_le_of_ne h₁.1 h.2.2.symm, lt_of_le_of_ne h₁.2 htop⟩⟩
+  dsimp
+  refine ⟨⟨by linarith [h₀.1], by linarith [h₀.2]⟩,
+    ⟨by linarith [h₁.1], by linarith [h₁.2]⟩, ?_⟩
+  have hbase : (1 - x 1) / 2 = 1 - (x 1 + 1) / 2 := by ring
+  rcases he with hl | hr | hb
+  · left
+    rw [example612Lift, hbase, hl]
+    norm_num
+  · right
+    left
+    rw [example612Lift, hbase, hr]
+    norm_num
+  · right
+    right
+    simp [example612Lift, hb]
+    ring
+
+private theorem essential_defect_ge (F : ℝ → ℝ → ℝ)
+    (hl : ∀ t ∈ Icc (0 : ℝ) 2, F 0 t ≤ 1 - (1 - t / 2) ^ 3)
+    (hr : ∀ t ∈ Icc (0 : ℝ) 2, F 2 t ≤ 1 - (1 - t / 2) ^ 2)
+    (hb : ∀ s ∈ Icc (0 : ℝ) 2, F s 0 ≤ 0) :
+    ∀ᵐ x ∂(B).σ.restrict ΓD, fromDistances F x ≤ 1 - example612Lift x := by
+  filter_upwards [ae_restrict_of_ae (B).ae_mem_frontier,
+    ae_restrict_mem example612Essential_measurable_for_comparison] with x hx hxD
+  obtain ⟨hs, ht, he⟩ := essential_defect_cases hx hxD
+  change F (x 0 + 1) (x 1 + 1) ≤ 1 - example612Lift x
+  rcases he with ⟨he, hd⟩ | ⟨he, hd⟩ | ⟨he, hd⟩
+  · rw [he, hd]
+    exact hl _ ht
+  · rw [he, hd]
+    exact hr _ ht
+  · rw [he, hd]
+    exact hb _ hs
+
+private theorem weakWallDefect (ε : ℝ) {gD : Lp ℝ 2 ((B).σ.restrict ΓD)}
+    (hgD : (gD : V → ℝ) =ᵐ[(B).σ.restrict ΓD] example612Lift)
+    {u : H} (hu : IsWeakConvectionDiffusionSolution S T ΓD ε example612WindLp gD 0 0 u) :
+    ∃ v : H, (fn v =ᵐ[μ] fun x => 1 - fn u x) ∧
+      ((T).traceL 2 ENNReal.ofNat_ne_top v =ᵐ[(B).σ.restrict ΓD]
+        fun x => 1 - example612Lift x) ∧
+      ∀ w : H, poissonBoundaryTrace T ΓD w = 0 → a[ε] v w = 0 := by
+  obtain ⟨c, hc, hcT, hcA⟩ := weakSmooth_barrier ε
+    (show ContDiff ℝ 2 (fun _ : V => (1 : ℝ)) from contDiff_const)
+  let v := c - u
+  let γ := (T).traceL 2 ENNReal.ofNat_ne_top
+  refine ⟨v, ?_, ?_, ?_⟩
+  · filter_upwards [fn_add c (-u), fn_neg u, hc] with x hac hn hx
+    change fn (c - u) x = _
+    rw [sub_eq_add_neg c u, hac, Pi.add_apply, hn, Pi.neg_apply, hx, sub_eq_add_neg]
+  · change (γ (c - u) : V → ℝ) =ᵐ[(B).σ.restrict ΓD] _
+    rw [map_sub]
+    have htu : (γ u : V → ℝ) =ᵐ[(B).σ.restrict ΓD] example612Lift := by
+      have he : poissonBoundaryTrace T ΓD u = gD := hu.1
+      exact (poissonBoundaryTrace_ae_eq T ΓD u).symm.trans (he ▸ hgD)
+    filter_upwards [ae_restrict_of_ae (Lp.coeFn_sub (γ c) (γ u)),
+      ae_restrict_of_ae hcT, htu] with x hsub hconst hux
+    rw [hsub, Pi.sub_apply, hconst, hux]
+  · intro w hw
+    have h₁ : a[ε] c w = 0 := by simpa [gradient_fun_const] using hcA w hw
+    have h₂ : a[ε] u w = convectionDiffusionLoad S ε (poissonBoundaryTrace T ΓN) 0 0 w :=
+      hu.2 w hw
+    have h₂' : a[ε] u w = 0 := by simpa using h₂
+    change a[ε] (c - u) w = 0
+    rw [map_sub, sub_apply, h₁, h₂', sub_self]
+
+private theorem weakWallDefect_nonneg {ε : ℝ} (hε : 0 < ε) (v : H)
+    (hvD : (T).traceL 2 ENNReal.ofNat_ne_top v =ᵐ[(B).σ.restrict ΓD]
+      fun x => 1 - example612Lift x)
+    (hvA : ∀ w : H, poissonBoundaryTrace T ΓD w = 0 → a[ε] v w = 0) :
+    ∀ᵐ x ∂μ, 0 ≤ fn v x := by
+  have hDir := essential_defect_ge (fun _ _ => 0)
+    (fun _ ht => (wallDefect_bounds 3 _ ht).1)
+    (fun _ ht => (wallDefect_bounds 2 _ ht).1) (fun _ _ => le_rfl)
+  refine weakBarrier_le hε v hvA (fun _ _ => 0) contDiff_const ?_ (by simp) ?_
+  · filter_upwards [hDir, hvD] with x hx he
+    exact hx.trans_eq he.symm
+  · apply Eventually.of_forall
+    intro x _
+    simp [characteristicEllipticOperator, show deriv (fun _ : ℝ => (0 : ℝ)) = fun _ => 0 by
+      funext y
+      simp]
+
+private theorem weakWallDefect_le_upper {ε : ℝ} (hε : 0 < ε) (he : ε ≤ 1 / 8) (v : H)
+    (hvD : (T).traceL 2 ENNReal.ofNat_ne_top v =ᵐ[(B).σ.restrict ΓD]
+      fun x => 1 - example612Lift x)
+    (hvA : ∀ w : H, poissonBoundaryTrace T ΓD w = 0 → a[ε] v w = 0) :
+    ∀ᵐ x ∂μ, fn v x ≤ fromDistances (characteristicEllipticUpper ε) x := by
+  let U := characteristicEllipticUpper ε
+  have hA : ∀ w : H, poissonBoundaryTrace T ΓD w = 0 → a[ε] (-v) w = 0 := by
+    intro w hw
+    rw [map_neg, neg_apply, hvA w hw, neg_zero]
+  have hU (s t : ℝ) : 0 < U s t := add_pos (Real.exp_pos _) (Real.exp_pos _)
+  have hl (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 2) : 1 ≤ U 0 t := by
+    have h := Real.exp_le_exp.mpr (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) ht.1)
+    rw [Real.exp_zero] at h
+    exact (by simpa [upperLeftExp, layerExp] using h :
+      1 ≤ upperLeftExp ε 0 t).trans (le_add_of_nonneg_right (Real.exp_pos _).le)
+  have hr (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 2) : 1 ≤ U 2 t := by
+    have h := Real.exp_le_exp.mpr (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) ht.1)
+    rw [Real.exp_zero] at h
+    have hh : (1 / Real.sqrt ε) * 2 + 2 * t + -2 / Real.sqrt ε = 2 * t := by ring
+    have h' : 1 ≤ upperRightExp ε 2 t := by
+      simp only [upperRightExp, layerExp, hh]
+      exact h
+    exact h'.trans (le_add_of_nonneg_left (Real.exp_pos _).le)
+  have hDir : ∀ᵐ x ∂(B).σ.restrict ΓD, fromDistances (fun s t => -U s t) x ≤
+      (T).traceL 2 ENNReal.ofNat_ne_top (-v) x := by
+    let γ := (T).traceL 2 ENNReal.ofNat_ne_top
+    have hneg : (γ (-v) : V → ℝ) =ᵐ[(B).σ] fun x => -γ v x := by
+      rw [map_neg]
+      exact Lp.coeFn_neg _
+    filter_upwards [ae_restrict_of_ae hneg, hvD, ae_restrict_of_ae (B).ae_mem_frontier,
+      ae_restrict_mem example612Essential_measurable_for_comparison] with x hn htr hx hxD
+    change -U (x 0 + 1) (x 1 + 1) ≤ γ (-v) x
+    rw [hn, htr, neg_le_neg_iff]
+    obtain ⟨_, ht, hedge⟩ := essential_defect_cases hx hxD
+    rcases hedge with ⟨he, hz⟩ | ⟨he, hz⟩ | ⟨he, hz⟩
+    · rw [he, hz]
+      exact (wallDefect_bounds 3 _ ht).2.trans (hl _ ht)
+    · rw [he, hz]
+      exact (wallDefect_bounds 2 _ ht).2.trans (hr _ ht)
+    · rw [he, hz]
+      exact (hU _ _).le
+  have hc : ContDiff ℝ 2 (fromDistances (fun s t => -U s t)) := by
+    unfold U fromDistances characteristicEllipticUpper upperLeftExp upperRightExp layerExp
+    fun_prop
+  have heq := weakBarrier_le hε (-v) hA (fun s t => -U s t) hc hDir
+    (fun s => by
+      change deriv (-characteristicEllipticUpper ε s) 2 ≤ 0
+      rw [deriv.neg, characteristicUpper_dt]
+      exact neg_nonpos.mpr (mul_nonneg (by norm_num) (hU _ _).le)) ?_
+  · filter_upwards [heq, fn_neg v] with x hx hn
+    rw [hn, Pi.neg_apply] at hx
+    exact neg_le_neg_iff.mp hx
+  · filter_upwards [ae_restrict_mem (S).isOpen.measurableSet] with x hx _
+    have hw := (example612VerticalSpeed_bounds (distance_mem hx).1).1
+    have hOp := characteristicUpper_operator_pos hε he hw (x 1 + 1)
+    have hZero : characteristicEllipticOperator ε example612VerticalSpeed
+        (fun _ _ => 0) (x 0 + 1) (x 1 + 1) = 0 := by
+      simp [characteristicEllipticOperator, show deriv (fun _ : ℝ => (0 : ℝ)) = fun _ => 0 by
+        funext y
+        simp]
+    have hSub := ellipticOperator_sub (ε := ε) (w := example612VerticalSpeed)
+      zeroLayer_regular (characteristicUpper_regular ε) (x 0 + 1) (x 1 + 1)
+    rw [hZero] at hSub
+    simp only [zero_sub] at hSub
+    exact hSub.le.trans (neg_nonpos.mpr hOp.le)
+
+private theorem lowerWallBarrier_dt_top_le (p c s : ℝ) :
+    deriv (lowerWallBarrier p c s) 2 ≤ 0 := by
+  have hP : CharacteristicEllipticRegular (lowerProfile p c) := layerExp_regular _ _ _
+  have hS : CharacteristicEllipticRegular lowerStart := layerExp_regular _ _ _
+  have hE : CharacteristicEllipticRegular lowerEnd := layerExp_regular _ _ _
+  change deriv (fun t => lowerProfile p c s t - lowerStart s t - lowerEnd s t) 2 ≤ 0
+  rw [deriv_sub_contDiff_two ((hP.sub hS).downstream s) (hE.downstream s),
+    deriv_sub_contDiff_two (hP.downstream s) (hS.downstream s)]
+  simp only [lowerProfile, lowerStart, lowerEnd, layerExp_downstream, zero_mul, zero_sub]
+  rw [neg_mul, neg_neg]
+  change 4 * lowerStart s 2 - 4 * lowerEnd s 2 ≤ 0
+  rw [lowerStart_eq, lowerEnd_eq]
+  have h : Real.exp (2 - 4 * 2) ≤ Real.exp (4 * 2 - 6) :=
+    Real.exp_le_exp.mpr (by norm_num)
+  rw [show 4 * (Real.exp (2 - 4 * 2) / 4) - 4 * (Real.exp (4 * 2 - 6) / 4) =
+    Real.exp (2 - 4 * 2) - Real.exp (4 * 2 - 6) by ring]
+  exact sub_nonpos.mpr h
+
+private theorem weakLowerWallBarrier {ε p c : ℝ} (hε : 0 < ε) (he : ε ≤ 1 / 8)
+    (hp : ε * p ^ 2 = 36) (hdec : ∀ s ∈ Icc (0 : ℝ) 2, p * s + c ≤ 0) (v : H)
+    (hvD : (T).traceL 2 ENNReal.ofNat_ne_top v =ᵐ[(B).σ.restrict ΓD]
+      fun x => 1 - example612Lift x)
+    (hvA : ∀ w : H, poissonBoundaryTrace T ΓD w = 0 → a[ε] v w = 0)
+    (hv₀ : ∀ᵐ x ∂μ, 0 ≤ fn v x) :
+    ∀ᵐ x ∂μ, fromDistances (lowerWallBarrier p c) x ≤ fn v x := by
+  have hP (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 2) (t : ℝ) : lowerProfile p c s t ≤ 1 / 4 := by
+    rw [lowerProfile_eq]
+    have h := Real.exp_le_exp.mpr (hdec s hs)
+    rw [Real.exp_zero] at h
+    linarith
+  have hsmall (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 2) (t : ℝ) :
+      lowerWallBarrier p c s t ≤ 1 / 4 := by
+    unfold lowerWallBarrier
+    have hS : 0 ≤ lowerStart s t := (Real.exp_pos _).le
+    have hE : 0 ≤ lowerEnd s t := (Real.exp_pos _).le
+    exact (sub_le_self _ hE).trans ((sub_le_self _ hS).trans (hP s hs t))
+  have hoff (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 2) (t : ℝ)
+      (ht : t ≤ 1 / 2 ∨ 3 / 2 ≤ t) : lowerWallBarrier p c s t ≤ 0 := by
+    unfold lowerWallBarrier
+    rcases ht with h | h
+    · have hc : 1 ≤ Real.exp (2 - 4 * t) := by
+        rw [← Real.exp_zero]
+        exact Real.exp_le_exp.mpr (by linarith)
+      have hS : 1 / 4 ≤ lowerStart s t := by rw [lowerStart_eq]; linarith
+      have hE : 0 ≤ lowerEnd s t := (Real.exp_pos _).le
+      exact (sub_le_self _ hE).trans (sub_nonpos.mpr ((hP s hs t).trans hS))
+    · have hc : 1 ≤ Real.exp (4 * t - 6) := by
+        rw [← Real.exp_zero]
+        exact Real.exp_le_exp.mpr (by linarith)
+      have hE : 1 / 4 ≤ lowerEnd s t := by rw [lowerEnd_eq]; linarith
+      have hS : 0 ≤ lowerStart s t := (Real.exp_pos _).le
+      exact sub_nonpos.mpr ((sub_le_self _ hS).trans ((hP s hs t).trans hE))
+  have hwall (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 2) (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 2)
+      (k : ℕ) (hk : ∀ t ∈ Icc (1 / 2 : ℝ) (3 / 2), 1 / 4 ≤ 1 - (1 - t / 2) ^ k) :
+      lowerWallBarrier p c s t ≤ 1 - (1 - t / 2) ^ k := by
+    by_cases h : t ∈ Icc (1 / 2 : ℝ) (3 / 2)
+    · exact (hsmall s hs t).trans (hk t h)
+    · have h' : t ≤ 1 / 2 ∨ 3 / 2 ≤ t := by
+        by_contra! h'
+        exact h ⟨h'.1.le, h'.2.le⟩
+      exact (hoff s hs t h').trans (wallDefect_bounds k t ht).1
+  have hDir := essential_defect_ge (lowerWallBarrier p c)
+    (fun t ht => hwall t ht 0 (by constructor <;> norm_num) 3 wallDefect_cubic_lower)
+    (fun t ht => hwall t ht 2 (by constructor <;> norm_num) 2 wallDefect_quadratic_lower)
+    (fun s hs => hoff s hs 0 (Or.inl (by norm_num)))
+  have hF : ContDiff ℝ 2 (fromDistances (lowerWallBarrier p c)) := by
+    unfold fromDistances lowerWallBarrier lowerProfile lowerStart lowerEnd layerExp
+    fun_prop
+  refine weakBarrier_le hε v hvA (lowerWallBarrier p c) hF ?_ (lowerWallBarrier_dt_top_le p c) ?_
+  · filter_upwards [hDir, hvD] with x hx he
+    exact hx.trans_eq he.symm
+  · filter_upwards [ae_restrict_mem (S).isOpen.measurableSet, hv₀] with x hx hn hp'
+    exact (lowerWallBarrier_operator_neg he hp
+      (example612VerticalSpeed_bounds (distance_mem hx).1) (hn.trans_lt hp')).le
+
+private theorem lowerBarrier_ge_level_in_band {p c s t : ℝ}
+    (ht : t ∈ Icc (15 / 16 : ℝ) (17 / 16)) (hs : -(3 / 16 : ℝ) ≤ p * s + c) :
+    1 / 16 ≤ lowerWallBarrier p c s t := by
+  have hQuarter : Real.exp (-(7 / 4 : ℝ)) ≤ 1 / 4 := by
+    have h := Real.quadratic_le_exp_of_nonneg (show 0 ≤ (7 / 4 : ℝ) by norm_num)
+    have h4 : (4 : ℝ) ≤ Real.exp (7 / 4) := by linarith
+    rw [Real.exp_neg]
+    simpa only [one_div] using inv_anti₀ (by norm_num : (0 : ℝ) < 4) h4
+  have hB := (Real.exp_le_exp.mpr (show 2 - 4 * t ≤ -(7 / 4 : ℝ) by linarith [ht.1])).trans
+    hQuarter
+  have hC := (Real.exp_le_exp.mpr (show 4 * t - 6 ≤ -(7 / 4 : ℝ) by linarith [ht.2])).trans
+    hQuarter
+  have hA := Real.add_one_le_exp (p * s + c)
+  rw [lowerWallBarrier, lowerProfile_eq, lowerStart_eq, lowerEnd_eq]
+  linarith only [hA, hB, hC, hs]
+
+set_option maxHeartbeats 1500000 in
+-- Translate the physical strips to the two exponential decay coordinates.
+/-- **Example 6.1.2** of [elman2014finite]. For the physical weak solution,
+the wall defect at level $1/16$ lies within distance $10\sqrt{\epsilon}$ of
+the walls. Throughout a fixed interior downstream band it includes both
+wall strips of width $\sqrt{\epsilon}/32$, almost everywhere. -/
+theorem example612_weak_characteristicLayer_bounds {ε : ℝ} (hε : 0 < ε) (he : ε ≤ 1 / 8)
+    {gD : Lp ℝ 2 ((B).σ.restrict ΓD)}
+    (hgD : (gD : V → ℝ) =ᵐ[(B).σ.restrict ΓD] example612Lift)
+    {u : H} (hu : IsWeakConvectionDiffusionSolution S T ΓD ε example612WindLp gD 0 0 u) :
+    ∀ᵐ x ∂μ,
+      (x 1 + 1 ∈ Icc (15 / 16 : ℝ) (17 / 16) →
+        (x 0 + 1 ≤ Real.sqrt ε / 32 ∨ 1 - x 0 ≤ Real.sqrt ε / 32) → 1 / 16 ≤ 1 - fn u x) ∧
+      (1 / 16 ≤ 1 - fn u x → x 0 + 1 < 10 * Real.sqrt ε ∨ 1 - x 0 < 10 * Real.sqrt ε) := by
+  obtain ⟨v, hv, hvD, hvA⟩ := weakWallDefect ε hgD hu
+  have hv₀ := weakWallDefect_nonneg hε v hvD hvA
+  have hvU := weakWallDefect_le_upper hε he v hvD hvA
+  let pL := -6 / Real.sqrt ε
+  let pR := 6 / Real.sqrt ε
+  let cR := -12 / Real.sqrt ε
+  have hεL : ε * pL ^ 2 = 36 := by
+    have h := scale_root_sq hε (-6)
+    norm_num at h
+    exact h
+  have hεR : ε * pR ^ 2 = 36 := by
+    have h := scale_root_sq hε 6
+    norm_num at h
+    exact h
+  have hL (s : ℝ) : pL * s + 0 = -6 * (s / Real.sqrt ε) := by dsimp [pL]; ring
+  have hR (s : ℝ) : pR * s + cR = -6 * ((2 - s) / Real.sqrt ε) := by dsimp [pR, cR]; ring
+  have hScale (d : ℝ) (hd : 0 ≤ d) : -6 * (d / Real.sqrt ε) ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg (by norm_num) (div_nonneg hd (Real.sqrt_nonneg _))
+  have hbL := weakLowerWallBarrier hε he hεL
+    (fun s hs => (hL s).trans_le (hScale _ hs.1)) v hvD hvA hv₀
+  have hbR := weakLowerWallBarrier hε he hεR
+    (fun s hs => (hR s).trans_le (hScale _ (sub_nonneg.mpr hs.2))) v hvD hvA hv₀
+  have harg (d : ℝ) (hd : d ≤ Real.sqrt ε / 32) :
+      -(3 / 16 : ℝ) ≤ -6 * (d / Real.sqrt ε) := by
+    have hdiv : d / Real.sqrt ε ≤ 1 / 32 := by
+      apply (div_le_iff₀ (Real.sqrt_pos.mpr hε)).2
+      simpa only [div_eq_mul_inv, mul_comm, one_mul] using hd
+    linarith
+  filter_upwards [hv, hvU, hbL, hbR, ae_restrict_mem (S).isOpen.measurableSet]
+    with x hval hU hBL hBR hx
+  rw [← hval]
+  refine ⟨?_, ?_⟩
+  · intro ht hNear
+    rcases hNear with hl | hr
+    · exact (lowerBarrier_ge_level_in_band ht ((harg _ hl).trans_eq (hL _).symm)).trans hBL
+    · have hdist : 2 - (x 0 + 1) = 1 - x 0 := by ring
+      rw [← hdist] at hr
+      exact (lowerBarrier_ge_level_in_band ht ((harg _ hr).trans_eq (hR _).symm)).trans hBR
+  · intro hl
+    by_contra! hFar
+    have hdist : 2 - (x 0 + 1) = 1 - x 0 := by ring
+    have h := upper_lt_level hε (distance_mem hx).2.2.le hFar.1 (hdist.symm ▸ hFar.2)
+    exact h.not_ge (hl.trans hU)
+
+end WeakBarriers
 
 end
 

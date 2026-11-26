@@ -25,9 +25,9 @@ CharacteristicHeatLayer proves the square-root width in the reduced downstream
 heat model. For Example 6.1.2 the full elliptic equation, IFISS wall and inlet
 data, and homogeneous top Neumann condition give matching square-root widths
 at a fixed interior downstream slice for a classically regular solution.
-The physical mixed problem has a unique H¹ solution, and a positive-part
-comparison theorem is available on its coercive mixed trace kernel. Apply the
-barriers to the weak solution and treat the oblique jump of Example 6.1.3.
+The unique physical H¹ solution satisfies both inequalities almost everywhere
+in a downstream band of positive width, using the weak comparison principle
+and the physical normal flux. Treat the oblique jump of Example 6.1.3.
 """
 deps = ["characteristicEllipticLayer_example_6_1_2", "example612_existsUnique_weak_solution",
-        "convectionDiffusion_nonpos_of_weak_subsolution"]
+        "convectionDiffusion_nonpos_of_weak_subsolution", "example612_weak_characteristicLayer_bounds"]

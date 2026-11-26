@@ -35,3 +35,7 @@ source = 'elman2014finite, Example 6.1.2, translation to wall and inlet distance
 [[node]]
 id = "characteristicEllipticLayer_example_6_1_2"
 source = 'elman2014finite, Example 6.1.2, two-sided square-root width for the full elliptic problem'
+
+[[node]]
+id = "example612_weak_characteristicLayer_bounds"
+source = 'elman2014finite, Example 6.1.2, physical weak square-root layer width in a downstream band'
