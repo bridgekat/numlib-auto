@@ -49,7 +49,8 @@ theorem referenceQ1_contDiff (u : V → ℝ) (n : ℕ) :
   unfold poissonReferenceTensor nodalInterp
   exact ContDiff.sum fun b _ => (referenceTensorShape_contDiff q1Axis b n).smul contDiff_const
 
-private theorem poissonReferenceQ1_eq_quadMap (u : V → ℝ) (x : V) :
+/-- Reference tensor Q₁ is the bilinear map of its four cyclic vertex values. -/
+theorem poissonReferenceQ1_eq_quadMap (u : V → ℝ) (x : V) :
     poissonReferenceTensor q1Axis u x =
       quadrilateralMap (u ∘ quadrilateralReferenceVertex) (fun i => x i) := by
   let e := Equiv.ofBijective quadrilateralVertexIndex (by decide)

@@ -91,16 +91,17 @@ id = "navierStokesCellResiduals_momentum_ae"
 source = "elman2014finite, §8.4.2, Eq. (8.63)"
 
 [[node]]
-id = "navierStokesResidualLocalizationOtherMeshes"
+id = "navierStokesResidualLocalizationFurtherMeshes"
 kind = "theorem"
-source = 'elman2014finite, Eqs. (8.62)–(8.63), remaining geometry and boundary branches'
-desc = """
-Both the enclosed and mixed identities are proved on physical triangulations and on
-fitted rectangular meshes, including split sides and cancellation inside each physical
-rectangle. Extend to other conforming polygonal or three-dimensional geometries with
-the corresponding Sobolev Green and trace identities.
-"""
-deps = ["equation_8_63_mixed", "equation_8_63_rectangular"]
+source = 'elman2014finite, Eqs. (8.62)–(8.63), further geometric extensions'
+desc = '''
+The exact mixed identity covers fitted physical triangles, rectangles, and
+affine parallelograms. The parallelogram side formula uses compatible
+whole-side pairing and physical arclength trace data. Other polygonal
+or three-dimensional geometries require corresponding local Green and
+trace assembly.
+'''
+deps = ["equation_8_63_mixed", "equation_8_63_rectangular", "equation_8_63_parallelogram_sides"]
 
 [[node]]
 id = "lemma_8_10"

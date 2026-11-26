@@ -32,3 +32,6 @@ source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimat
 [[node]]
 id = "PoissonConvexQuadrilateralMesh.q1Interpolate_eqOn_bilinear"
 source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = 'poissonReferenceQ1_eq_quadMap'
