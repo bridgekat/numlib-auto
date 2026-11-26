@@ -42,6 +42,18 @@ private theorem unitQ2_eq_ref (b : Fin 3) (t : ℝ) :
 
 variable {Ω : Opens V} {I : Type*} (M : PoissonBrickMesh Ω I)
 
+/-- The actual centered brick Q₂ basis is the unit-interval product in
+the normalized Cartesian physical coordinates. -/
+theorem stokesBrickQ2Shape_eq_normalized_of_coords (e : I) (b : Fin 3 → Fin 3)
+    (lo h : Fin 3 → ℝ) (x : V)
+    (hc : ∀ k, poissonBrickCoords (M.linear e) (M.origin e) x k =
+      2 * stokesBrickUnitCoordinates lo h x k - 1) :
+    (M.nodalAssembly poissonQ2BrickFamily).shape e b x =
+      stokesUnitBrickQ2Shape b (stokesBrickUnitCoordinates lo h x) := by
+  change TensorLagrange.shape q2Axis b (poissonBrickCoords (M.linear e) (M.origin e) x) = _
+  unfold TensorLagrange.shape stokesUnitBrickQ2Shape
+  exact Finset.prod_congr rfl fun k _ => by rw [hc k, unitQ2_eq_ref]
+
 local notation "E₁" => M.nodalAssembly poissonQ1BrickFamily
 local notation "E₂" => M.nodalAssembly poissonQ2BrickFamily
 local notation "K" i => (M.partition.cell i : Set V)
@@ -109,12 +121,7 @@ def StokesBrickTaylorHoodPlatePatch.ofNodalIncidences
     | none => intro x _; rfl
     | some a =>
       intro x hx
-      change TensorLagrange.shape q2Axis a
-        (poissonBrickCoords (M.linear (cell c)) (M.origin (cell c)) x) =
-        stokesUnitBrickQ2Shape a (stokesBrickUnitCoordinates (lo c)
-          ![w.thin, w.first c.1, w.second c.2] x)
-      unfold TensorLagrange.shape stokesUnitBrickQ2Shape
-      exact Finset.prod_congr rfl fun k _ => by rw [hchart c x hx k, unitQ2_eq_ref]
+      exact stokesBrickQ2Shape_eq_normalized_of_coords M (cell c) a _ _ x (hchart c x hx)
   test_off i j e he :=
     stokesBrickTaylorHoodNodalHat_eqOn_of_incidence M _ _ none fun b =>
       iff_of_false (hoff i j e he b) (fun h => by cases h)

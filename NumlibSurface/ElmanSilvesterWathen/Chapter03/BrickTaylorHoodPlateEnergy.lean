@@ -39,28 +39,30 @@ private theorem unitQ2_derivative_bound (b : Fin 3) {t : ℝ} (ht : t ∈ Icc (0
     derivative_sub, derivative_pow, Polynomial.eval_pow] <;>
     constructor <;> linarith only [h₀, h₁]
 
-variable (P : StokesBrickTaylorHoodPlatePatch M)
-
-private theorem partial_bound {h : ℝ} (hh : 0 < h) (hw : ∀ c k, h ≤ P.cellWidths c k)
-    (c : Fin 2 × Fin 2) (b : Fin 3 → Fin 3) {x : V}
-    (hx : x ∈ (M.partition.cell (P.cell c) : Set V)) (k : Fin 3) :
-    |fderiv ℝ (stokesUnitBrickQ2Shape b ∘ stokesBrickUnitCoordinates
-      (P.lower c) (P.cellWidths c)) x (single k 1)| ≤ 4 / h := by
-  let y := stokesBrickUnitCoordinates (P.lower c) (P.cellWidths c) x
+/-- Uniform absolute derivative bound for a scaled Cartesian Q₂ shape.
+The only geometric scale is a common positive lower bound on the widths. -/
+theorem stokesBrickScaledQ2Shape_partial_abs_le (lo w : Fin 3 → ℝ) {h : ℝ}
+    (hh : 0 < h) (hw : ∀ k, h ≤ w k) (b : Fin 3 → Fin 3) (x : V)
+    (hx : ∀ k, stokesBrickUnitCoordinates lo w x k ∈ Icc (0 : ℝ) 1) (k : Fin 3) :
+    |fderiv ℝ (stokesUnitBrickQ2Shape b ∘ stokesBrickUnitCoordinates lo w) x (single k 1)| ≤
+      4 / h := by
+  let y := stokesBrickUnitCoordinates lo w x
   rw [stokesBrickScaledQ2Shape_partial, abs_mul, abs_div,
-    abs_of_pos (P.cellWidths_pos c k), Finset.abs_prod]
+    abs_of_pos (hh.trans_le (hw k)), Finset.abs_prod]
   have hprod : (∏ j ∈ Finset.univ.erase k, |(stokesUnitP2Polynomial (b j)).eval (y j)|) ≤ 1 := by
     apply Finset.prod_le_one₀
     · exact fun j _ => abs_nonneg _
-    · exact fun j _ => unitQ2_bound (b j) (P.unitCoord_mem c hx j)
+    · exact fun j _ => unitQ2_bound (b j) (hx j)
   have hd := div_le_div₀ (by norm_num : (0 : ℝ) ≤ 4)
-    (unitQ2_derivative_bound (b k) (P.unitCoord_mem c hx k)) hh (hw c k)
-  change |(stokesUnitP2Polynomial (b k)).derivative.eval (y k)| / P.cellWidths c k *
+    (unitQ2_derivative_bound (b k) (hx k)) hh (hw k)
+  change |(stokesUnitP2Polynomial (b k)).derivative.eval (y k)| / w k *
     (∏ j ∈ Finset.univ.erase k, |(stokesUnitP2Polynomial (b j)).eval (y j)|) ≤ _
   calc
     _ ≤ (4 / h) * 1 :=
       mul_le_mul hd hprod (Finset.prod_nonneg fun _ _ => abs_nonneg _) (by positivity)
     _ = _ := mul_one _
+
+variable (P : StokesBrickTaylorHoodPlatePatch M)
 
 variable [Finite I]
 
@@ -124,7 +126,9 @@ private theorem partial_norm_sq_le {h : ℝ} (hh : 0 < h) (hw : ∀ c k, h ≤ P
         | none =>
           change |fderiv ℝ (fun _ : V => (0 : ℝ)) x (single k 1)| ≤ 4 / h
           simpa using (show 0 ≤ 4 / h by positivity)
-        | some b => exact partial_bound P hh hw c b hxc k
+        | some b =>
+          exact stokesBrickScaledQ2Shape_partial_abs_le _ _ hh (hw c) b x
+            (P.unitCoord_mem c hxc) k
       change G x = _ at hx
       change G x ^ 2 ≤ _
       rw [hx, show g x = (4 / h) ^ 2 from indicator_of_mem (P.cell_le_domain c hxc) _,

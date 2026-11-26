@@ -19,7 +19,8 @@ local notation "V" => EuclideanSpace ℝ (Fin 3)
 def stokesBrickUnitCoordinates (lo h : Fin 3 → ℝ) (x : V) : V :=
   WithLp.toLp 2 (fun k => (x k - lo k) / h k)
 
-private theorem interval_scale (f : ℝ → ℝ) (s h : ℝ) (hh : 0 < h) :
+/-- Pull an interval integral back by its actual positive affine width. -/
+theorem stokesBrickScaledInterval_integral (f : ℝ → ℝ) (s h : ℝ) (hh : 0 < h) :
     (∫ t in Ioo s (s + h), f ((t - s) / h)) = h * ∫ t in Ioo (0 : ℝ) 1, f t := by
   have han : (0 : ℝ) ≤ 1 := by norm_num
   rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le (by linarith)]
@@ -93,7 +94,7 @@ theorem stokesBrickScaledCell_pairing (lo h : Fin 3 → ℝ) (hh : ∀ k, 0 < h 
   apply Finset.prod_congr rfl
   intro k _
   change (∫ t in Ioo (lo k) (lo k + h k), g k ((t - lo k) / h k)) = _
-  rw [interval_scale (g k) _ _ (hh k)]
+  rw [stokesBrickScaledInterval_integral (g k) _ _ (hh k)]
   by_cases hk : j = k
   · simp only [hk, ite_mul, ↓reduceIte, stokesBrickScaledAxisMoment, decide_true, g]
     simp_rw [div_eq_mul_inv _ (h k), mul_right_comm _ (h k)⁻¹]

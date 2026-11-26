@@ -210,8 +210,14 @@ On disjoint physical plate tilings the assembled tests control the orthogonal
 global fluctuation and annihilate tile constants. Paired long-axis indices give
 disjoint coverage from the physical incidence data. The mesh-uniform enclosed
 inf–sup bound follows given an energy-bounded conforming lift of the tile
-divergence moments. Constructing this lift, constructing the physical incidences
-from arbitrary tensor grid knots, and Q₂–P_{−1} stability remain open.
+divergence moments. Physical free Q₂ face-center hats have opposite tile
+moments equal in magnitude to four ninths of the face area; normalized
+sums have a weighted gradient bound from six-fold fine-brick overlap.
+A signed, energy-bounded face-residual transfer yields the required coarse
+lift by composition with the continuous divergence inverse. Constructing
+the boundary-preserving interpolant, its physical facet trace balance and
+its weighted residual bound, constructing the physical incidences from
+arbitrary tensor grid knots, and Q₂–P_{−1} stability remain open.
 '''
 source = 'elman2014finite, §3.3.4, (3.100)'
 deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
@@ -255,7 +261,14 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "StokesBrickTaylorHoodPlatePatch.ofNodalIncidences",
         "stokesBrickTaylorHood_uniformPlateFluctuation",
         "stokesBrickTaylorHoodPairedTensorTiles", "stokesBrickTaylorHood_uniformTileFluctuation",
-        "stokesBrickTaylorHood_uniformInfSup_of_tileFluxLift"]
+        "stokesBrickTaylorHood_uniformInfSup_of_tileFluxLift",
+        "StokesBrickTaylorHoodTileInterface.ofCartesianFace",
+        "StokesBrickTaylorHoodTileInterface.sharedFace_eq_inter",
+        "StokesBrickTaylorHoodTileInterface.sharedFace_trace",
+        "StokesBrickTaylorHoodTileInterface.fluxCorrection_tile_flux",
+        "StokesBrickTaylorHoodTileFaceFamily.correction_grad_sq_le_of_shape",
+        "StokesBrickTaylorHoodTileFaceFamily.exists_coarseLift_of_nodalTransfer",
+        "stokesBrickTaylorHood_uniformInfSup_of_tileNodalTransfer"]
 
 [[node]]
 id = 'q1p0MacroelementCellIntegral_eq_cartesian'

@@ -274,6 +274,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTilePressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPairedTiles
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileInfSup
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodFaceMoments
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileFace
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileFaceGeometry
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileFaceEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileFaceAssembly
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileFaceTransfer
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodApproximation
@@ -1306,8 +1312,12 @@ GMRES bound for exact invertible block preconditioning.
   Disjoint physical plates give the assembled energy and global fluctuation
   estimate, with an orthogonal coarse pressure projection by tile averages.
   Paired long-axis slots produce a disjoint tiling from the physical incidences.
-  The uniform inf–sup bound on this class follows from an energy-bounded coarse
-  lift of the prescribed tile divergence moments.
+  Physical free Q₂ face-center hats transfer equal and opposite integrated
+  divergence between adjacent tiles. At most six corrections overlap per
+  fine brick, giving a mesh-uniform weighted gradient estimate.
+  A boundary-preserving nodal interpolant with signed face residual balance
+  and a uniform weighted residual bound gives the required coarse lift
+  by correction and composition with the continuous divergence inverse.
 * **Section 4.2** (reading). The enclosed-flow lower bound (4.9) is on the
   mass-orthogonal complement of the hydrostatic pressure line. The ideal
   three-step MINRES bound allows earlier convergence.
