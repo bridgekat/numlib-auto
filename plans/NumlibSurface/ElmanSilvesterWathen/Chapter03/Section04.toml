@@ -191,12 +191,16 @@ separated no-slip Stokes mode on the physical 3π/2 wedge has exponent
 α in (1/2, 5/9). A manufactured weak solution on the physical step with
 homogeneous velocity trace and a smooth force supported away from the
 corner has the matching fitted energy lower bound, with this mode as its
-exact leading term. For the prescribed expansion flow of Example 3.1.2,
-establish the expansion and show that its leading coefficient is nonzero.
+exact leading term. The reciprocal Stokes mode has a strictly negative
+radius-independent Green normalization and gives a bound on the leading
+coefficient in terms of a measured flux and residual. The inlet moment
+is known for the prescribed velocity of Example 3.1.2. Establish the
+prescribed expansion and verify a nonzero leading coefficient.
 '''
 source = 'elman2014finite, Remark 3.10'
 deps = ["theorem_3_6", "example_3_1_2", "remark_3_10_step_approximation_lower",
-        "remark_3_10_stokesCornerMode", "remark_3_10_step_manufactured_corner"]
+        "remark_3_10_stokesCornerMode", "remark_3_10_step_manufactured_corner",
+        "stokesStepStreamGreenFlux_coefficient_bound", "example_3_1_2_inletDualLoad"]
 
 [[node]]
 id = 'StokesElementPartition'

@@ -1,0 +1,49 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesCornerAngular_negExponent'
+
+[[node]]
+id = 'stokesCornerDual_stokesEquations'
+
+[[node]]
+id = 'stokesCornerAngularLap'
+
+[[node]]
+id = 'stokesCornerCircleStream'
+
+[[node]]
+id = 'stokesCornerCircleLap'
+
+[[node]]
+id = 'stokesCornerCircleGreenPairing'
+
+[[node]]
+id = 'stokesCornerCircleGreenPairing_scale'
+
+[[node]]
+id = 'stokesCornerCircleGreenPairing_normalization'
+
+[[node]]
+id = 'stokesCornerCircleGreenPairing_neg'
+
+[[node]]
+id = 'stokesStepCornerGreenArc_mem'
+
+[[node]]
+id = 'stokesStepStreamGreenFlux'
+
+[[node]]
+id = 'stokesStepStreamGreenFlux_eq_pairing'
+
+[[node]]
+id = 'stokesStepStreamGreenFlux_neg'
+
+[[node]]
+id = 'stokesStepStreamGreenFlux_coefficient_bound'
+
+[[node]]
+id = 'stokesStepInletDualMoment'
+
+[[node]]
+id = 'example_3_1_2_inletDualLoad'

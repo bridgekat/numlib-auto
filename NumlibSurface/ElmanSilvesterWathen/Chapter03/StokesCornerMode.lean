@@ -531,6 +531,22 @@ private theorem laplacian_separated (q : ℝ) {A A' A'' : ℝ → E}
   rw [hrad, hang, show q - 1 - 1 = q - 2 by ring]
   module
 
+/-- The stream and its Cartesian Laplacian on the positive-radius polar arc. -/
+theorem stokesCornerStream_polar_traces (α : ℝ) {r θ : ℝ} (hr : 0 < r)
+    (hθ : θ ∈ Ioo (-Real.pi) Real.pi) :
+    stokesCornerStream α (point r θ) = r ^ (1 + α) * stokesCornerAngular α θ ∧
+      Δ (stokesCornerStream α) (point r θ) = r ^ (1 + α - 2) *
+        (deriv (deriv (stokesCornerAngular α)) θ + (1 + α) ^ 2 * stokesCornerAngular α θ) := by
+  have h₁ : deriv (stokesCornerAngular α) = cornerAngularD α :=
+    funext fun t ↦ (hasDerivAt_cornerAngular α t).deriv
+  have h₂ : deriv (cornerAngularD α) = cornerAngularDD α :=
+    funext fun t ↦ (hasDerivAt_cornerAngularD α t).deriv
+  rw [add_comm 1 α, h₁, h₂]
+  constructor
+  · exact cornerSeparated_polar (α + 1) (stokesCornerAngular α) hr hθ
+  · exact laplacian_separated (α + 1) ((contDiff_cornerAngular α).of_le (by simp))
+      (hasDerivAt_cornerAngular α) (hasDerivAt_cornerAngularD α) hr hθ
+
 private theorem fderiv_separated_radial (q : ℝ) {A : ℝ → E} (hA : ContDiff ℝ 1 A)
     {r θ : ℝ} (hr : 0 < r) (hθ : θ ∈ Ioo (-Real.pi) Real.pi) :
     fderiv ℝ (separated q A) (point r θ) (stokesCornerRadial θ) =

@@ -187,6 +187,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareCoefficientEstimates
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCornerMode
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepCornerMode
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCornerGreenPairing
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleSquareTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.DrivenCavityReflection
@@ -1114,6 +1115,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.1 Reference problems | `Chapter03.Section01` | Classical equations, flux, reference flows |
 | Remark 3.10, corner mode | `Chapter03.StokesCornerMode` | Nonzero separated no-slip Stokes mode for the reentrant wedge, with an exact exponent enclosure |
 | Remark 3.10, fitted corner mode | `Chapter03.StokesStepCornerMode` | Physical rotation, finite corner energy, fitted lower bound, and a manufactured cutoff load |
+| Remark 3.10, dual corner pairing | `Chapter03.StokesCornerGreenPairing` | Nonzero reciprocal Green flux on the physical step arcs |
 | §3.2 Weak formulation | `Chapter03.Section02` | Stokes saddle problem and uniqueness |
 | §3.3 Mixed Galerkin approximation | `Chapter03.Section03`, `Chapter03.RectangularPMinusOneCoordinates`, `Chapter03.SimplexVelocityBubbles` | Saddle matrix, local kernels, cell flux, and simplicial velocity enrichments |
 | §3.3.3 | `Chapter03.TriangularP2StarBubbles` | Cubic bubbles and affine pressure pairing |

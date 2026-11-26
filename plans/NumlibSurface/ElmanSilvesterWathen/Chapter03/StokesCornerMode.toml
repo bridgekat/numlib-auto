@@ -72,3 +72,6 @@ id = 'stokesCornerMode_contDiffAt_of_slit'
 
 [[node]]
 id = 'stokesCornerMode_radial_bounds'
+
+[[node]]
+id = 'stokesCornerStream_polar_traces'
