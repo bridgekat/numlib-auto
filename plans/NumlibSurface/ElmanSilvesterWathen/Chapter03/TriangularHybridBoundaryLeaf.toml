@@ -1,0 +1,49 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "StokesTriangleBoundaryLeaf"
+source = "elman2014finite, §3.3.3, Figure 3.19, boundary triangle obstruction"
+
+[[node]]
+id = "stokesTriangleP2Node_mem_frontier_of_exterior_sides"
+source = "elman2014finite, §3.3.3, Figure 3.19, boundary nodes"
+
+[[node]]
+id = "StokesTriangleBoundaryLeaf.of_exterior_sides"
+source = "elman2014finite, §3.3.3, Figure 3.19, boundary triangle obstruction"
+
+[[node]]
+id = "StokesTriangleBoundaryLeaf.pressure"
+source = "elman2014finite, §3.3.3, Figure 3.19, local hybrid pressure"
+
+[[node]]
+id = "StokesTriangleBoundaryLeaf.pressure_ae"
+source = "elman2014finite, §3.3.3, Figure 3.19, local hybrid pressure"
+
+[[node]]
+id = "StokesTriangleBoundaryLeaf.velocity_ae_midpoint"
+source = "elman2014finite, §3.3.3, Figure 3.19, homogeneous boundary nodes"
+
+[[node]]
+id = "StokesTriangleBoundaryLeaf.pressure_pairing_zero"
+source = "elman2014finite, §3.3.3, Figure 3.19, boundary triangle obstruction"
+
+[[node]]
+id = "StokesTriangleBoundaryLeaf.meanZeroPressure"
+source = "elman2014finite, §3.3.3, Figure 3.19, physical pressure gauge"
+
+[[node]]
+id = "StokesTriangleBoundaryLeaf.meanZeroPressure_ne_zero"
+source = "elman2014finite, §3.3.3, Figure 3.19, nonconstant pressure"
+
+[[node]]
+id = "StokesTriangleBoundaryLeaf.meanZeroPressure_pairing_zero"
+source = "elman2014finite, §3.3.3, Figure 3.19, boundary triangle obstruction"
+
+[[node]]
+id = "StokesTriangleBoundaryLeaf.no_infSup"
+source = "elman2014finite, §3.3.3, Figure 3.19, scope of uniform stability"
+
+[[node]]
+id = "StokesTriangleBoundaryLeaf.no_macroelementCover"
+source = "elman2014finite, §3.3.3, Figure 3.19, scope of macroelement cover"

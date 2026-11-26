@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesNonagonHybridBoundaryLeaf"
+source = "elman2014finite, §3.3.3, Figure 3.19, fitted boundary triangle obstruction"
+
+[[node]]
+id = "stokesNonagonHybridBoundaryLeaf_midpoint_mem"
+source = "elman2014finite, §3.3.3, Figure 3.19, interior midpoint"
+
+[[node]]
+id = "stokesNonagonHybrid_no_infSup"
+source = "elman2014finite, §3.3.3, Figure 3.19, scope of uniform stability"
+
+[[node]]
+id = "stokesNonagon_frontierSubsetEdges"
+source = "elman2014finite, §3.3.3, Figure 3.19, fitted nonagon frontier"
+
+[[node]]
+id = "stokesNonagonHybrid_minAngle_bound"
+source = "elman2014finite, §3.3.3, Figure 3.19, nonagon angle bound"

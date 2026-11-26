@@ -192,6 +192,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularFortinTransfer
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularHybridPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularPatchObstruction
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularPatchRealization
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularHybridBoundaryLeaf
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularHybridNonagon
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.SimplexVelocityBubbles
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularP2StarBubbles
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularP2StarBubbleEnergy
@@ -913,6 +915,12 @@ GMRES bound for exact invertible block preconditioning.
   with seven triangles admits no disjoint partition into whole-edge-connected
   patches of three to five cells. Three overlapping triples cover its cells and
   interior edges. See `Chapter03.TriangularPatchRealization`.
+* **Section 3.3.3, Figure 3.19** (mesh qualification). The hybrid pressure
+  has a nonconstant annihilating mode on a boundary triangle with two
+  exterior edges and a corner belonging only to that triangle. Such a triangle
+  excludes the center-to-vertex interior-edge cover. The fitted nonagon
+  realizes this obstruction despite its positive lower angle bound.
+  See `Chapter03.TriangularHybridNonagon`.
 * **Section 3.3.2, jump stabilization** (reading). The four-cell parameter $1/4$ is
   sharp on the four-cell patch. A two-by-three equal-area patch has a jump mode
   with relative eigenvalue $5/4$ at that parameter.

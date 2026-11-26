@@ -63,3 +63,7 @@ source = "elman2014finite, §§3.3.3, 3.4.1"
 [[node]]
 id = "stokesTriangleMidpoint_integral_fderiv_transverse"
 source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleMidpoint_oppositeQuarter_integral"
+source = "elman2014finite, §3.3.3, Figure 3.19, boundary triangle obstruction"

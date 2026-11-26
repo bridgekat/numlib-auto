@@ -51,3 +51,7 @@ source = "elman2014finite, §§3.3.3, 3.4.1"
 [[node]]
 id = "StokesTriangleInteriorEdge.midpointVelocity_divergence_ae_left"
 source = "elman2014finite, §§3.3.3, 3.4.1"
+
+[[node]]
+id = "stokesTriangleDivergence_ae_on_cell_of_components"
+source = "elman2014finite, §3.3.3, (3.97)–(3.98), physical directional differentiation"

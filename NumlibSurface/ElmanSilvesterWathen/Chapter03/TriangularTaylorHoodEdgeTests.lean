@@ -174,7 +174,8 @@ theorem stokesTriangleP1Pressure_cell (w : T.polySpace 2 1) (i : T.elems) {x : V
   rfl
 
 
-private theorem divergence_ae_on_cell (i : T.elems) (w : StokesVelocity Ω)
+/-- A smooth scalar cell shape multiplied by a fixed vector has directional weak divergence. -/
+theorem stokesTriangleDivergence_ae_on_cell_of_components (i : T.elems) (w : StokesVelocity Ω)
     (f : V → ℝ) (d : V) (hf : ContDiff ℝ 1 f)
     (hw : ∀ a, fn (w a) =ᵐ[volume.restrict (T.K i)] fun x => d a * f x) :
     (stokesDivergence Ω w : V → ℝ) =ᵐ[volume.restrict (T.K i)]
@@ -211,7 +212,7 @@ theorem midpointVelocity_divergence_ae_left (hfront : T.FrontierSubsetEdges) (di
     (stokesDivergence Ω (e.midpointVelocity hfront direction).val : V → ℝ)
       =ᵐ[volume.restrict (T.K e.left)] fun x =>
         fderiv ℝ (stokesTriangleMidpointShape T e.left e.leftStart e.leftEnd) x direction := by
-  apply divergence_ae_on_cell T
+  apply stokesTriangleDivergence_ae_on_cell_of_components T
   · exact (contDiff_const (c := (4 : ℝ))).mul
       ((stokesTriangleLocalBarycentric_contDiff T e.left e.leftStart).mul
         (stokesTriangleLocalBarycentric_contDiff T e.left e.leftEnd))
@@ -234,7 +235,7 @@ theorem midpointVelocity_divergence_ae_zero (hfront : T.FrontierSubsetEdges) (di
       ((e.hat_ae_zero hfront i hi hj).mono fun _ hx => congrArg (direction a * ·) hx)
   change _ =ᵐ[volume.restrict (T.K i)] (fun _ => (0 : ℝ))
   simpa only [fderiv_const_apply, zero_apply] using
-    divergence_ae_on_cell T i (e.midpointVelocity hfront direction).val
+    stokesTriangleDivergence_ae_on_cell_of_components T i (e.midpointVelocity hfront direction).val
       (fun _ => (0 : ℝ)) direction contDiff_const hv
 
 end StokesTriangleInteriorEdge
@@ -275,7 +276,7 @@ theorem StokesTriangleInteriorEdge.test_row {T} (e : StokesTriangleInteriorEdge 
       ((fn_smul (e.tangent j) (e.hat hfront).val).filter_mono
         (ae_mono (Measure.restrict_mono (T.K_subset i) le_rfl))).trans
           (hh.mono fun _ hx => congrArg ((e.tangent j) * ·) hx)
-    have hq := divergence_ae_on_cell T i v _ _ hs hv
+    have hq := stokesTriangleDivergence_ae_on_cell_of_components T i v _ _ hs hv
     rw [ht] at hq
     exact (integral_congr_ae ((hp i).mul hq)).trans
       (stokesTriangleMidpoint_tangential_cell T i hab (c i))

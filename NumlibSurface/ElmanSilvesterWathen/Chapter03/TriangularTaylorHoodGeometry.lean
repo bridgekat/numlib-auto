@@ -233,6 +233,53 @@ private theorem integral_localBarycentric (i : T.elems) (a : Fin 3) :
       simp only [triangleP1Mass_apply, stokesTriangleTwiceArea, Fin.sum_univ_three]
       fin_cases a <;> norm_num <;> ring
 
+/-- Subtracting one quarter from the opposite affine shape makes its physical
+midpoint divergence moment vanish in every direction. -/
+theorem stokesTriangleMidpoint_oppositeQuarter_integral (i : T.elems)
+    {a b c : Fin 3} (hca : c ≠ a) (hcb : c ≠ b) (d : V) :
+    (∫ x in T.K i, (stokesTriangleLocalBarycentric T i c x - 1 / 4) *
+      fderiv ℝ (stokesTriangleMidpointShape T i a b) x d) = 0 := by
+  let L := stokesTriangleLocalBarycentric T i
+  let C (j : Fin 3) := baryDerivative T i j d
+  have hint (j : Fin 3) : IntegrableOn (L j) (T.K i) :=
+    (localBary_continuous T i j).continuousOn
+      |>.integrableOn_compact (T.isBounded_K i).isCompact_closure
+      |>.mono_set subset_closure
+  have hprod (j : Fin 3) :
+      IntegrableOn (fun x => (L c x - 1 / 4) * L j x) (T.K i) :=
+    (((localBary_continuous T i c).sub continuous_const).mul
+      (localBary_continuous T i j)).continuousOn
+      |>.integrableOn_compact (T.isBounded_K i).isCompact_closure
+      |>.mono_set subset_closure
+  have hzero (j : Fin 3) (hcj : c ≠ j) :
+      (∫ x in T.K i, (L c x - 1 / 4) * L j x) = 0 := by
+    have hm : (∫ x in T.K i, L c x * L j x) = stokesTriangleTwiceArea T i / 24 := by
+      rw [show (∫ x in T.K i, L c x * L j x) =
+        triangleP1Mass (i.val 0) (i.val 1) (i.val 2) (T.li i) c j by
+          simp only [L, stokesTriangleLocalBarycentric_eq]
+          rfl, triangleP1Mass_apply]
+      simp [stokesTriangleTwiceArea, hcj]
+    simp_rw [sub_mul]
+    rw [integral_sub, hm, integral_const_mul, integral_localBarycentric T i j]
+    · ring
+    · exact ((localBary_continuous T i c).mul (localBary_continuous T i j)).continuousOn
+        |>.integrableOn_compact (T.isBounded_K i).isCompact_closure
+        |>.mono_set subset_closure
+    · exact (hint j).const_mul _
+  calc
+    _ = ∫ x in T.K i, (4 * C b) * ((L c x - 1 / 4) * L a x) +
+        (4 * C a) * ((L c x - 1 / 4) * L b x) := by
+      congr 1
+      funext x
+      rw [(localMidpoint_hasFDerivAt T i a b x).fderiv]
+      simp only [smul_apply, add_apply, smul_eq_mul]
+      change _ * (4 * (L a x * C b + L b x * C a)) = _
+      ring
+    _ = _ := by
+      rw [integral_add ((hprod a).const_mul _) ((hprod b).const_mul _),
+        integral_const_mul, integral_const_mul, hzero a hca, hzero b hcb]
+      simp
+
 /-- Along the vector from the opposite vertex to the start vertex, the derivative
 of the midpoint shape integrates to two thirds of the physical determinant factor. -/
 theorem stokesTriangleMidpoint_integral_fderiv_transverse (i : T.elems)

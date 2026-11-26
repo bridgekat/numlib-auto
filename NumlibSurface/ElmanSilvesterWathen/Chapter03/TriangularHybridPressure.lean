@@ -133,7 +133,10 @@ set_option maxHeartbeats 3500000 in
 /-- **Section 3.3.3** of [elman2014finite]. The quadratic velocity pair
 with the hybrid affine and cell-constant pressure is uniformly stable on
 angle-regular enclosed meshes with the local tangential macroelement cover.
-Each cell-constant component is tested by the exact physical coarse lift. -/
+Each cell-constant component is tested by the exact physical coarse lift.
+The cover qualifies the stability assertion on printed p. 152. A boundary
+leaf has an additional mode, as witnessed by
+`ElmanSilvesterWathen.Chapter03.stokesNonagonHybrid_no_infSup`. -/
 theorem stokesTriangleP2Hybrid_uniformInfSup_lipschitz
     (hD : IsLipschitzDomain (D : Set V)) (hb : Bornology.IsBounded (D : Set V))
     (hc : IsConnected (D : Set V)) {θ ρ σ : ℝ}
