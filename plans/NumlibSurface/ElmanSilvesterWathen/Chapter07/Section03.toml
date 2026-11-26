@@ -84,8 +84,12 @@ The variable Robin conjugation also yields primal and adjoint Hessian
 bounds for a nonconstant shear wind on each such rectangle and every
 positive diffusivity. The same rectangular result holds for the physical
 smooth solenoidal profile class with nonnegative outlet speed,
-including transverse interior flow. Extend to less regular profiles
-and analyze other corner angles and interior Dirichlet–Neumann junctions.
+including transverse interior flow. A localized half-order harmonic
+mode at a flat-side interior junction is in physical H¹ and has no H²
+representative. It has homogeneous Dirichlet trace, vanishing classical
+normal derivative on the natural segment, and an L² interior Poisson force.
+Extend the weak equation to the mixed test space and analyze additional
+outflow profiles and corner angles.
 """
 deps = ["convectionDiffusionOutflowHessianRegularity",
         "convectionDiffusionOutflowHessianRegularity_tangentVariableWind",
@@ -93,4 +97,4 @@ deps = ["convectionDiffusionOutflowHessianRegularity",
         "convectionDiffusionOutflowHessianRegularity_quantitativeProfile",
         "outflowPolynomialWind_hessian", "scaledOutflowPolynomial_hessian",
         "outflowRectangle_poissonH2", "outflowRectangle_horizontal_convectionH2", "rectangularShear_exists_hessian",
-        "rectangularOutflowProfile_exists_hessian"]
+        "rectangularOutflowProfile_exists_hessian", "flatMixedJunctionH2Obstruction"]

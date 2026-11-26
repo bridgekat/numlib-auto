@@ -1,0 +1,56 @@
+# Physical local obstruction for a flat Dirichlet–Neumann transition.
+# The larger §7.3.4 geometry and the full mixed variational formulation remain open.
+
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "flatMixedJunctionMode"
+source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
+
+[[node]]
+id = "flatMixedJunctionField"
+source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
+
+[[node]]
+id = "flatMixedJunctionField_memH1"
+source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
+
+[[node]]
+id = "flatMixedJunctionField_not_memH2"
+source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
+
+[[node]]
+id = "flatMixedJunctionDirichlet"
+source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
+
+[[node]]
+id = "flatMixedJunctionNeumann"
+source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
+
+[[node]]
+id = "flatMixedJunctionField_dirichlet_trace"
+source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
+
+[[node]]
+id = "flatMixedJunctionField_neumann"
+source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
+
+[[node]]
+id = "flatMixedJunctionField_neumann_trace"
+source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
+
+[[node]]
+id = "flatMixedJunctionForce"
+source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
+
+[[node]]
+id = "flatMixedJunctionForce_memL2"
+source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
+
+[[node]]
+id = "flatMixedJunctionForce_weak_interior"
+source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
+
+[[node]]
+id = "flatMixedJunctionH2Obstruction"
+source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
