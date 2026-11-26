@@ -521,6 +521,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.PerturbationDilation
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.PerturbationConvectionBound
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.TraceAveraging
+import NumlibSurface.ElmanSilvesterWathen.Chapter10.PoiseuilleMixedPCD
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.RectangularTraceValues
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
@@ -700,6 +701,8 @@ theta schemes have local defect bounds for the reduced momentum equation,
 including frozen and extrapolated midpoint winds.
 The fully discrete Oseen step gives the mass and lift contributions, the saddle
 factorization, and small-step Schur limits for exact and modeled pressure blocks.
+For the Poiseuille square, the reduced continuous pressure PCD realization uses
+Robin inflow and essential outflow with the assembled mixed Laplacian.
 Chapter 11 gives the dimensional and scaled Boussinesq equations, rectangular
 cavity data with arclength traces, the vertical conductive profile, classical lateral
 thermal uniqueness, and the obstruction to a motionless laterally heated equilibrium.

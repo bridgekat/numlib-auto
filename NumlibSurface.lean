@@ -728,6 +728,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter10.UnsteadyKineticFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.RampedHeatBoundary
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.UnsteadyPerturbation
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
+import NumlibSurface.ElmanSilvesterWathen.Chapter10.PoiseuilleMixedPCD
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.TraceAveraging
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.RectangularTraceValues
