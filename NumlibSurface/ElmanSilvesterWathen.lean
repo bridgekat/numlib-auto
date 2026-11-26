@@ -537,6 +537,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.RectangularTraceValues
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityQ2Assembly
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityHeatMaximumPrinciple
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityConductiveEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityDiscreteStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityExtrapolatedWind
@@ -784,6 +785,7 @@ GMRES bound for exact invertible block preconditioning.
 | §10.2 Kinetic energy | `Chapter10.UnsteadyEnergy`, `Chapter10.UnsteadyPerturbation` | No-slip convection, energy class, and perturbation decay |
 | §10.3 Iterative solvers | `Chapter10.Section03`, `Chapter10.FittedUnsteadyOseen`, `Chapter10.PoiseuilleFullPCD` | Oseen blocks, fitted mass bounds, and PCD Schur limits |
 | §11.1 Reference problems | `Chapter11.Section01`, `Chapter11.CavityLateralSteady` | Boussinesq scaling, cavity traces and small-Rayleigh steady flow |
+| §11.1 Stationary heat | `Chapter11.CavityHeatMaximumPrinciple` | Weak maximum principle |
 | §11.2 Weak and discrete formulations | `Chapter11.Section02` | Physical Green identities and coupled steps |
 | §11.3 Iterative solvers | `Chapter11.Section03`, `Chapter11.CavityDiscreteStability` | Fitted cavity step, elimination, and block preconditioning |
 

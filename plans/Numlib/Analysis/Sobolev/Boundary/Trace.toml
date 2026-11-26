@@ -59,6 +59,9 @@ id = "BoundaryData.TraceFamily.traceL_eq_of_hasSmoothDensity"
 id = "BoundaryData.traceL_ae_eq_of_continuousOn"
 
 [[node]]
+id = "BoundaryData.TraceFamily.traceL_ae_eq_comp"
+
+[[node]]
 id = "BoundaryData.green_of_mem_smoothRestrictions"
 
 [[node]]

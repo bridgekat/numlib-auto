@@ -172,6 +172,9 @@ id = "SobolevEuclideanZero.posPart_mem"
 source = "Kinderlehrer and Stampacchia, An Introduction to Variational Inequalities and Their Applications, Theorem II.A.1; Brezis, Functional Analysis, Sobolev Spaces and PDE, Chapter 9, Comment 4"
 
 [[node]]
+id = "SobolevMultiIndex.tendsto_contDiff_comp_of_ae_tendsto"
+
+[[node]]
 id = "SobolevMultiIndexZero.contDiff_comp_mem"
 
 [[node]]

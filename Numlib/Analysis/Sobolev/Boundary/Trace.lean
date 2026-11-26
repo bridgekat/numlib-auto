@@ -60,6 +60,8 @@ $W^{1-1/p,p}(\partial\Omega)$, is not treated.
 * `BoundaryData.traceL_ae_eq_of_continuousOn`: the trace of a function continuous up to the boundary
   is its restriction to $\partial\Omega$.
 * `BoundaryData.traceL_unique`: a bounded operator that restricts the smooth representatives is $T$.
+* `BoundaryData.TraceFamily.traceL_ae_eq_comp` commutes the trace with scalar $C^1$ composition
+  of bounded derivative on domains with smooth density.
 * `BoundaryData.green_of_hasSmoothDensity`: Green's formula at finite conjugate exponents.
 * `BoundaryData.green_contDiff_of_hasSmoothDensity`: Green's formula against a compactly supported
   $C^1$ test function, for $1 \le p < \infty$.
@@ -825,6 +827,43 @@ theorem traceL_ae_eq_of_continuousOn (hw : B.HasTransversalField) (hp : p ≠ �
   exact hũ.coeFn_toLp
 
 end TraceL
+
+/-- The Sobolev trace commutes with scalar $C^1$ composition of bounded derivative.
+On a bounded domain with smooth density, smooth approximants converge along a subsequence
+both in $W^{1,p}$ and almost everywhere. Their compositions converge in $W^{1,p}$ by the
+chain rule, so the continuous representative identity also holds for the limiting traces. -/
+theorem TraceFamily.traceL_ae_eq_comp {B : BoundaryData Ω} {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    (T : B.TraceFamily) (hp : p ≠ ⊤) (hd : SobolevEuclidean.HasSmoothDensity N p Ω)
+    {u v : SobolevEuclidean N 1 p Ω} {G : ℝ → ℝ} (hG : ContDiff ℝ 1 G) {M : ℝ}
+    (hM : ∀ t, |deriv G t| ≤ M) (hv : fn v =ᵐ[volume.restrict (Ω : Set 𝔼)]
+      fun x ↦ G (fn u x)) :
+    (T.traceL p hp v : 𝔼 → ℝ) =ᵐ[B.σ] fun x ↦ G (T.traceL p hp u x) := by
+  obtain ⟨f, hf, -, w, hw, hwu⟩ := hd.exists_seq_contDiff_one u
+  obtain ⟨ns, hns, -, -, hae, -⟩ := exists_subseq_tendsto_ae_ae_le_of_tendsto_eLpNorm
+    (fun n ↦ SobolevMultiIndex.memLp (w n)) (SobolevMultiIndex.memLp u)
+    (SobolevMultiIndex.tendsto_eLpNorm_fn_sub hwu)
+  have hcont (n : ℕ) : ContDiff ℝ 1 (G ∘ f n) := hG.comp (hf n)
+  choose V hV using fun n ↦
+    (((hcont n).contDiffOn.contDiffOnClosure Ω.isOpen).memSobolevMultiIndex_of_isBounded Ω
+      B.isBounded p).exists_sobolevMultiIndex
+  have hVu : Tendsto (fun n ↦ V (ns n)) atTop (𝓝 v) :=
+    SobolevMultiIndex.tendsto_contDiff_comp_of_ae_tendsto hp hG hM (hwu.comp hns.tendsto_atTop)
+      hae (fun n ↦ (hV (ns n)).trans ((hw (ns n)).symm.fun_comp G)) hv
+  let γ := T.traceL p hp
+  have htw : Tendsto (fun n ↦ γ (w (ns n))) atTop (𝓝 (γ u)) :=
+    (γ.continuous.tendsto u).comp (hwu.comp hns.tendsto_atTop)
+  have htV : Tendsto (fun n ↦ γ (V (ns n))) atTop (𝓝 (γ v)) :=
+    (γ.continuous.tendsto v).comp hVu
+  obtain ⟨ks, hks, -, hkw, -⟩ := Lp.exists_subseq_tendsto_ae_ae_le_of_tendsto htw
+  obtain ⟨ls, hls, -, hlV, -⟩ := Lp.exists_subseq_tendsto_ae_ae_le_of_tendsto
+    (htV.comp hks.tendsto_atTop)
+  have heq (n : ℕ) : (γ (V n) : 𝔼 → ℝ) =ᵐ[B.σ] fun x ↦ G (γ (w n) x) :=
+    (T.traceL_ae_eq p hp (V n) _ (hV n) (hcont n).continuous.continuousOn).trans
+      ((T.traceL_ae_eq p hp (w n) _ (hw n) (hf n).continuous.continuousOn).symm.fun_comp G)
+  filter_upwards [hkw, hlV, ae_all_iff.mpr heq] with x hx hy hxy
+  refine tendsto_nhds_unique hy
+    (((hG.continuous.tendsto _).comp (hx.comp hls.tendsto_atTop)).congr fun n ↦ ?_)
+  exact (hxy (ns (ks (ls n)))).symm
 
 /-! ### Green's formula by density -/
 

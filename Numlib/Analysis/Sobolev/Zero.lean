@@ -83,6 +83,9 @@ exponent $p^*$ is given by $1/p^* = 1/p - 1/N$.
 * `SobolevEuclideanZero.mem_of_indicator_memSobolev`: on an open set of class $C^1$ and for
   $p < \infty$, a function whose extension by zero lies in $W^{1,p}(\mathbb{R}^N)$ lies in
   $W_0^{1,p}(\Omega)$.
+* `SobolevMultiIndex.tendsto_contDiff_comp_of_ae_tendsto` gives strong $W^{1,p}$ convergence
+  of $C^1$ compositions of bounded derivative along an almost-everywhere convergent sequence
+  with strong $W^{1,p}$ convergence.
 * `SobolevMultiIndexZero.contDiff_comp_mem` and `SobolevEuclideanZero.posPart_mem`:
   $W_0^{1,p}(\Omega)$ is stable under $u \mapsto G \circ u$ for $G \in C^1$ with $G(0) = 0$ and
   bounded $G'$, and under $u \mapsto u^+$.
@@ -1298,6 +1301,83 @@ theorem _root_.SobolevMultiIndex.weakDeriv_single_ae_eq_of_fn_ae_eq_comp
     (multiIndexTuple_single_perm (b : ι → E) i)).contDiff_comp' hG hM
   exact SobolevMultiIndex.weakDeriv_single_ae_eq_of_hasWeakIteratedLineDerivOn hv i h2
 
+open SobolevMultiIndex in
+/-- A real $C^1$ function with bounded derivative preserves strong $W^{1,p}$ convergence
+for finite $p$ along a sequence that also converges almost everywhere. The chain rule splits
+the difference of the gradients into a term controlled by strong convergence and a term
+with a fixed gradient, to which dominated convergence applies. -/
+theorem _root_.SobolevMultiIndex.tendsto_contDiff_comp_of_ae_tendsto (hp' : p ≠ ⊤)
+    {u v : SobolevMultiIndex ℝ b 1 p Ω μ} {w V : ℕ → SobolevMultiIndex ℝ b 1 p Ω μ}
+    {G : ℝ → ℝ} (hG : ContDiff ℝ 1 G) {M : ℝ} (hM : ∀ t, |deriv G t| ≤ M)
+    (hw : Tendsto w atTop (𝓝 u))
+    (hae : ∀ᵐ x ∂μ.restrict (Ω : Set E), Tendsto (fun n ↦ SobolevMultiIndex.fn (w n) x)
+      atTop (𝓝 (SobolevMultiIndex.fn u x)))
+    (hV : ∀ n, SobolevMultiIndex.fn (V n) =ᵐ[μ.restrict (Ω : Set E)]
+      fun x ↦ G (SobolevMultiIndex.fn (w n) x))
+    (hv : SobolevMultiIndex.fn v =ᵐ[μ.restrict (Ω : Set E)] fun x ↦ G (SobolevMultiIndex.fn u x)) :
+    Tendsto V atTop (𝓝 v) := by
+  refine tendsto_of_forall_tendsto_eLpNorm_weakDeriv_sub fun α ↦ ?_
+  rcases MultiIndexLE.eq_zero_or_exists_eq_single α with rfl | ⟨i, rfl⟩
+  · have hbd (n : ℕ) :
+        eLpNorm (fn (V n) - fn v) p (μ.restrict (Ω : Set E)) ≤
+          ENNReal.ofReal M * eLpNorm (fn (w n) - fn u) p (μ.restrict (Ω : Set E)) := by
+      rw [eLpNorm_congr_ae ((hV n).sub hv)]
+      refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul ?_ (Eventually.of_forall fun x ↦ ?_) p
+      · exact (hG.continuous.comp_aestronglyMeasurable (memLp (w n)).aestronglyMeasurable).sub
+          (hG.continuous.comp_aestronglyMeasurable (memLp u).aestronglyMeasurable)
+      · exact abs_sub_le_mul_of_abs_deriv_le hG hM _ _
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun _ ↦ zero_le) hbd
+    simpa using ENNReal.Tendsto.const_mul (SobolevMultiIndex.tendsto_eLpNorm_fn_sub hw)
+      (Or.inr ENNReal.ofReal_ne_top)
+  · let d (s : SobolevMultiIndex ℝ b 1 p Ω μ) : Lp ℝ p (μ.restrict (Ω : Set E)) :=
+      weakDeriv s (MultiIndexLE.single i)
+    let a (s : SobolevMultiIndex ℝ b 1 p Ω μ) : E → ℝ := fun x ↦ deriv G (fn s x)
+    have ha (s : SobolevMultiIndex ℝ b 1 p Ω μ) :
+        AEStronglyMeasurable (a s) (μ.restrict (Ω : Set E)) :=
+      (hG.continuous_deriv le_rfl).comp_aestronglyMeasurable
+        (SobolevMultiIndex.memLp s).aestronglyMeasurable
+    let A (n : ℕ) : E → ℝ := fun x ↦ a (w n) x * (d (w n) x - d u x)
+    let B (s : SobolevMultiIndex ℝ b 1 p Ω μ) : E → ℝ := fun x ↦ a s x * d u x
+    have hsplit (n : ℕ) : (⇑(d (V n)) - ⇑(d v)) =ᵐ[μ.restrict (Ω : Set E)]
+        A n + (B (w n) - B u) := by
+      filter_upwards [SobolevMultiIndex.weakDeriv_single_ae_eq_of_fn_ae_eq_comp hG hM (hV n) i,
+        SobolevMultiIndex.weakDeriv_single_ae_eq_of_fn_ae_eq_comp hG hM hv i] with x h₁ h₂
+      change d (V n) x = a (w n) x * d (w n) x at h₁
+      change d v x = a u x * d u x at h₂
+      simp only [Pi.add_apply, Pi.sub_apply, h₁, h₂, A, B]
+      ring
+    have hAm (n : ℕ) : AEStronglyMeasurable (A n) (μ.restrict (Ω : Set E)) :=
+      (ha (w n)).mul ((Lp.aestronglyMeasurable _).sub (Lp.aestronglyMeasurable _))
+    have hA : Tendsto (fun n ↦ eLpNorm (A n) p (μ.restrict (Ω : Set E))) atTop (𝓝 0) := by
+      have hbd (n : ℕ) : eLpNorm (A n) p (μ.restrict (Ω : Set E)) ≤
+          ENNReal.ofReal M * eLpNorm (⇑(d (w n)) - ⇑(d u)) p (μ.restrict (Ω : Set E)) := by
+        refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul (hAm n) (Eventually.of_forall fun x ↦ ?_) p
+        simp only [A, norm_mul, Real.norm_eq_abs, Pi.sub_apply]
+        exact mul_le_mul_of_nonneg_right (hM _) (abs_nonneg _)
+      refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun _ ↦ zero_le) hbd
+      simpa using ENNReal.Tendsto.const_mul
+        (SobolevMultiIndex.tendsto_eLpNorm_weakDeriv_sub hw (MultiIndexLE.single i))
+        (Or.inr ENNReal.ofReal_ne_top)
+    have hBm (s : SobolevMultiIndex ℝ b 1 p Ω μ) :
+        AEStronglyMeasurable (B s) (μ.restrict (Ω : Set E)) :=
+      (ha s).mul (Lp.aestronglyMeasurable _)
+    have hp : (1 : ℝ≥0∞) ≤ p := Fact.out
+    have hB : Tendsto (fun n ↦ eLpNorm (B (w n) - B u) p (μ.restrict (Ω : Set E))) atTop (𝓝 0) := by
+      refine tendsto_eLpNorm_sub_of_tendsto_ae (zero_lt_one.trans_le hp).ne' hp'
+        (bound := fun x ↦ M * ‖d u x‖) (fun n ↦ hBm (w n)) (hBm u)
+        ((Lp.memLp _).norm.const_mul _) (fun n ↦ Eventually.of_forall fun x ↦ ?_) ?_
+      · simp only [B, norm_mul, Real.norm_eq_abs (a (w n) x)]
+        exact mul_le_mul_of_nonneg_right (hM _) (norm_nonneg _)
+      · filter_upwards [hae] with x hx
+        exact ((hG.continuous_deriv le_rfl).tendsto _ |>.comp hx).mul_const (d u x)
+    have hAB : Tendsto (fun n ↦ eLpNorm (A n) p (μ.restrict (Ω : Set E))
+        + eLpNorm (B (w n) - B u) p (μ.restrict (Ω : Set E))) atTop (𝓝 0) := by
+      simpa using hA.add hB
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hAB (fun _ ↦ zero_le)
+      (fun n ↦ ?_)
+    rw [eLpNorm_congr_ae (hsplit n)]
+    exact eLpNorm_add_le hp
+
 /-- **The chain rule preserves $W_0^{1,p}(\Omega)$.** Let $1 \le p < \infty$, let
 $u \in W_0^{1,p}(\Omega)$ be real-valued, and let $G \in C^1(\mathbb{R})$ with $G(0) = 0$ and
 $|G'| \le M$. Then every $v \in W^{1,p}(\Omega)$ whose function equals $G \circ u$ almost
@@ -1306,31 +1386,22 @@ everywhere on $\Omega$ lies in $W_0^{1,p}(\Omega)$. Such a $v$ exists by Proposi
 of [brezis2011functional]: "if $u \in H^1_0(\Omega)$ the assumption $u \in C(\bar\Omega)$ can be
 removed".
 
-The proof takes test functions $u_n \to u$ in $W^{1,p}(\Omega)$. Each $G \circ u_n$ is $C^1$
-with compact support in $\Omega$, hence lies in $W_0^{1,p}(\Omega)$ by Lemma 9.5. Then
-$G \circ u_n \to G \circ u$ in $L^p(\Omega)$, because $|G(a) - G(b)| \le M |a - b|$. Along a
-subsequence on which $u_n \to u$ almost everywhere, $\nabla (G \circ u_n) = G'(u_n) \nabla u_n
-\to G'(u) \nabla u$ in $L^p(\Omega)$, by the splitting $G'(u_n)(\nabla u_n - \nabla u) +
-(G'(u_n) - G'(u)) \nabla u$: the first term is bounded by $M \|\nabla u_n - \nabla u\|_p$, and
-the second tends to $0$ by dominated convergence. The closed subspace $W_0^{1,p}(\Omega)$
-contains the limit. -/
+The proof takes test functions $u_n \to u$ in $W^{1,p}(\Omega)$ and passes to an
+almost-everywhere convergent subsequence. Its compositions $G \circ u_n$ have compact support
+in $\Omega$ and converge strongly to $G \circ u$ by
+`SobolevMultiIndex.tendsto_contDiff_comp_of_ae_tendsto`. Closedness of $W_0^{1,p}(\Omega)$
+gives the claim. -/
 theorem contDiff_comp_mem (hp' : p ≠ ⊤) {u : SobolevMultiIndex ℝ b 1 p Ω μ}
     (hu : u ∈ SobolevMultiIndexZero ℝ b 1 p Ω μ) {G : ℝ → ℝ} (hG : ContDiff ℝ 1 G)
     (hG0 : G 0 = 0) {M : ℝ} (hM : ∀ t, |deriv G t| ≤ M) {v : SobolevMultiIndex ℝ b 1 p Ω μ}
     (hv : SobolevMultiIndex.fn v =ᵐ[μ.restrict (Ω : Set E)]
       fun x ↦ G (SobolevMultiIndex.fn u x)) :
     v ∈ SobolevMultiIndexZero ℝ b 1 p Ω μ := by
-  have hp : (1 : ℝ≥0∞) ≤ p := Fact.out
-  have hp0 : p ≠ 0 := (zero_lt_one.trans_le hp).ne'
-  have hG' : Continuous (deriv G) := hG.continuous_deriv le_rfl
   obtain ⟨w, φ, hφ, hw⟩ := exists_seq_testFunction_tendsto hu
   -- the test functions converge to `u` in `L^p(Ω)`, and almost everywhere along a subsequence
-  have hφu : Tendsto (fun n ↦ eLpNorm ((φ n : E → ℝ) - SobolevMultiIndex.fn u) p
-      (μ.restrict (Ω : Set E))) atTop (𝓝 0) :=
-    (SobolevMultiIndex.tendsto_eLpNorm_fn_sub hw).congr fun n ↦
-      eLpNorm_congr_ae ((hφ n).sub (Filter.EventuallyEq.refl _ _))
   obtain ⟨ns, hns, -, -, hae, -⟩ := exists_subseq_tendsto_ae_ae_le_of_tendsto_eLpNorm
-    (fun n ↦ ((φ n).memLp p μ).restrict _) (SobolevMultiIndex.memLp u) hφu
+    (fun n ↦ SobolevMultiIndex.memLp (w n)) (SobolevMultiIndex.memLp u)
+    (SobolevMultiIndex.tendsto_eLpNorm_fn_sub hw)
   -- `G ∘ φ n` lies in `W_0^{1,p}(Ω)`
   have hGφ : ∀ n, ContDiff ℝ 1 fun x ↦ G (φ n x) := fun n ↦
     hG.comp ((φ n).contDiff.of_le (by simp))
@@ -1342,106 +1413,11 @@ theorem contDiff_comp_mem (hp' : p ≠ ⊤) {u : SobolevMultiIndex ℝ b 1 p Ω 
     (b := b) (p := p) (Ω := Ω) (μ := μ) (hGφc n)
   have hVmem : ∀ n, V n ∈ SobolevMultiIndexZero ℝ b 1 p Ω μ := fun n ↦
     SobolevMultiIndex.mem_zero_of_fn_ae_eq_of_tsupport_subset hp' (V n) (hGφc n) (hGφΩ n) (hV n)
-  -- `V (ns k) → v` in `W^{1,p}(Ω)`
-  refine isClosed.mem_of_tendsto (f := fun k ↦ V (ns k)) (b := atTop) ?_
-    (Eventually.of_forall fun k ↦ hVmem _)
-  refine SobolevMultiIndex.tendsto_of_forall_tendsto_eLpNorm_weakDeriv_sub fun α ↦ ?_
-  rcases MultiIndexLE.eq_zero_or_exists_eq_single α with rfl | ⟨i, rfl⟩
-  · -- the functions: `|G(φ_n) − G(u)| ≤ M |φ_n − u|`
-    have hbd : ∀ k, eLpNorm ((SobolevMultiIndex.weakDeriv (V (ns k)) 0 : E → ℝ)
-        - (SobolevMultiIndex.weakDeriv v 0 : E → ℝ)) p (μ.restrict (Ω : Set E))
-        ≤ ENNReal.ofReal M * eLpNorm ((φ (ns k) : E → ℝ) - SobolevMultiIndex.fn u) p
-          (μ.restrict (Ω : Set E)) := by
-      intro k
-      have heq : ((SobolevMultiIndex.weakDeriv (V (ns k)) 0 : E → ℝ)
-          - (SobolevMultiIndex.weakDeriv v 0 : E → ℝ)) =ᵐ[μ.restrict (Ω : Set E)]
-          fun x ↦ G (φ (ns k) x) - G (SobolevMultiIndex.fn u x) := (hV (ns k)).sub hv
-      rw [eLpNorm_congr_ae heq]
-      refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul ?_ (Eventually.of_forall fun x ↦ ?_) p
-      · exact (hGφ _).continuous.aestronglyMeasurable.sub
-          (hG.continuous.comp_aestronglyMeasurable (SobolevMultiIndex.memLp u).aestronglyMeasurable)
-      · simp only [Real.norm_eq_abs, Pi.sub_apply]
-        exact abs_sub_le_mul_of_abs_deriv_le hG hM _ _
-    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun _ ↦ zero_le) hbd
-    simpa using ENNReal.Tendsto.const_mul (hφu.comp hns.tendsto_atTop)
-      (Or.inr ENNReal.ofReal_ne_top)
-  · -- the derivatives: `G'(φ_n) ∂_i φ_n → G'(u) ∂_i u`
-    have hdV : ∀ k, (SobolevMultiIndex.weakDeriv (V k) (MultiIndexLE.single i) : E → ℝ)
-        =ᵐ[μ.restrict (Ω : Set E)] fun x ↦ deriv G (φ k x)
-          * SobolevMultiIndex.weakDeriv (w k) (MultiIndexLE.single i) x := fun k ↦ by
-      refine (SobolevMultiIndex.weakDeriv_single_ae_eq_of_fn_ae_eq_comp (u := w k) hG hM
-        ((hV k).trans ((hφ k).mono fun x hx ↦ by dsimp only; rw [hx])) i).trans ?_
-      filter_upwards [hφ k] with x hx
-      rw [hx]
-    have hdv := SobolevMultiIndex.weakDeriv_single_ae_eq_of_fn_ae_eq_comp hG hM hv i
-    have hsplit : ∀ k, ((SobolevMultiIndex.weakDeriv (V (ns k)) (MultiIndexLE.single i) : E → ℝ)
-        - (SobolevMultiIndex.weakDeriv v (MultiIndexLE.single i) : E → ℝ))
-        =ᵐ[μ.restrict (Ω : Set E)]
-          (fun x ↦ deriv G (φ (ns k) x)
-            * (SobolevMultiIndex.weakDeriv (w (ns k)) (MultiIndexLE.single i) x
-              - SobolevMultiIndex.weakDeriv u (MultiIndexLE.single i) x))
-          + fun x ↦ (deriv G (φ (ns k) x) - deriv G (SobolevMultiIndex.fn u x))
-            * SobolevMultiIndex.weakDeriv u (MultiIndexLE.single i) x := by
-      intro k
-      filter_upwards [hdV (ns k), hdv] with x h1 h2
-      simp only [Pi.sub_apply, Pi.add_apply, h1, h2]
-      ring
-    have hA : Tendsto (fun k ↦ eLpNorm (fun x ↦ deriv G (φ (ns k) x)
-        * (SobolevMultiIndex.weakDeriv (w (ns k)) (MultiIndexLE.single i) x
-          - SobolevMultiIndex.weakDeriv u (MultiIndexLE.single i) x)) p
-        (μ.restrict (Ω : Set E))) atTop (𝓝 0) := by
-      have hbd : ∀ k, eLpNorm (fun x ↦ deriv G (φ (ns k) x)
-          * (SobolevMultiIndex.weakDeriv (w (ns k)) (MultiIndexLE.single i) x
-            - SobolevMultiIndex.weakDeriv u (MultiIndexLE.single i) x)) p
-          (μ.restrict (Ω : Set E))
-          ≤ ENNReal.ofReal M * eLpNorm
-            ((SobolevMultiIndex.weakDeriv (w (ns k)) (MultiIndexLE.single i) : E → ℝ)
-              - (SobolevMultiIndex.weakDeriv u (MultiIndexLE.single i) : E → ℝ)) p
-            (μ.restrict (Ω : Set E)) := fun k ↦ by
-        refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul ?_ (Eventually.of_forall fun x ↦ ?_) p
-        · exact (hG'.comp_aestronglyMeasurable (φ _).contDiff.continuous.aestronglyMeasurable).mul
-            ((Lp.aestronglyMeasurable _).sub (Lp.aestronglyMeasurable _))
-        · simp only [norm_mul, Real.norm_eq_abs, Pi.sub_apply]
-          exact mul_le_mul_of_nonneg_right (hM _) (abs_nonneg _)
-      refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun _ ↦ zero_le)
-        hbd
-      simpa using ENNReal.Tendsto.const_mul
-        ((SobolevMultiIndex.tendsto_eLpNorm_weakDeriv_sub hw (MultiIndexLE.single i)).comp
-          hns.tendsto_atTop) (Or.inr ENNReal.ofReal_ne_top)
-    have hB : Tendsto (fun k ↦ eLpNorm ((fun x ↦
-        (deriv G (φ (ns k) x) - deriv G (SobolevMultiIndex.fn u x))
-          * SobolevMultiIndex.weakDeriv u (MultiIndexLE.single i) x) - (0 : E → ℝ)) p
-        (μ.restrict (Ω : Set E))) atTop (𝓝 0) := by
-      refine tendsto_eLpNorm_sub_of_tendsto_ae hp0 hp' (g := 0)
-        (bound := fun x ↦ 2 * M * ‖SobolevMultiIndex.weakDeriv u (MultiIndexLE.single i) x‖)
-        (fun k ↦ ?_) aestronglyMeasurable_zero ((Lp.memLp _).norm.const_mul _)
-        (fun k ↦ Eventually.of_forall fun x ↦ ?_) ?_
-      · exact ((hG'.comp_aestronglyMeasurable (φ _).contDiff.continuous.aestronglyMeasurable).sub
-          (hG'.comp_aestronglyMeasurable (SobolevMultiIndex.memLp u).aestronglyMeasurable)).mul
-          (Lp.aestronglyMeasurable _)
-      · rw [norm_mul]
-        refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
-        rw [Real.norm_eq_abs, two_mul]
-        exact (abs_sub _ _).trans (add_le_add (hM _) (hM _))
-      · filter_upwards [hae] with x hx
-        have := (((hG'.tendsto _).comp hx).sub
-          (tendsto_const_nhds (x := deriv G (SobolevMultiIndex.fn u x)))).mul_const
-          (SobolevMultiIndex.weakDeriv u (MultiIndexLE.single i) x)
-        simpa [Function.comp_def] using this
-    have hbd : ∀ k, eLpNorm ((SobolevMultiIndex.weakDeriv (V (ns k)) (MultiIndexLE.single i) :
-        E → ℝ) - (SobolevMultiIndex.weakDeriv v (MultiIndexLE.single i) : E → ℝ)) p
-        (μ.restrict (Ω : Set E))
-        ≤ eLpNorm (fun x ↦ deriv G (φ (ns k) x)
-            * (SobolevMultiIndex.weakDeriv (w (ns k)) (MultiIndexLE.single i) x
-              - SobolevMultiIndex.weakDeriv u (MultiIndexLE.single i) x)) p
-            (μ.restrict (Ω : Set E))
-          + eLpNorm ((fun x ↦ (deriv G (φ (ns k) x) - deriv G (SobolevMultiIndex.fn u x))
-            * SobolevMultiIndex.weakDeriv u (MultiIndexLE.single i) x) - (0 : E → ℝ)) p
-            (μ.restrict (Ω : Set E)) := fun k ↦ by
-      rw [eLpNorm_congr_ae (hsplit k), sub_zero]
-      exact eLpNorm_add_le hp
-    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun _ ↦ zero_le) hbd
-    simpa using hA.add hB
+  refine isClosed.mem_of_tendsto (f := fun n ↦ V (ns n)) (b := atTop) ?_
+    (Eventually.of_forall fun n ↦ hVmem _)
+  refine SobolevMultiIndex.tendsto_contDiff_comp_of_ae_tendsto hp' hG hM
+    (hw.comp hns.tendsto_atTop) hae (fun n ↦ ?_) hv
+  exact (hV (ns n)).trans ((hφ (ns n)).symm.fun_comp G)
 
 end SobolevMultiIndexZero
 

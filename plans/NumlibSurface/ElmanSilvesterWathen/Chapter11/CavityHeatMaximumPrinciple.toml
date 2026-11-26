@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter11"
+
+[[node]]
+id = "rectangularCavity_temperature_maximumPrinciple"
+source = 'elman2014finite, Eqs. (11.8) and (11.12), and the steady-flow discussion after (11.13)'
+
+[[node]]
+id = "rectangularCavity_lateralTemperature_bounds"
+source = 'elman2014finite, Eqs. (11.8) and (11.12), stationary lateral heating'

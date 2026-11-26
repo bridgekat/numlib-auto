@@ -106,11 +106,12 @@ source = 'elman2014finite, lateral steady-flow discussion following (11.13)'
 desc = '''
 Construct a nonzero physical steady flow in the lateral cavity for every positive
 Rayleigh number at fixed positive Prandtl number. The small-Rayleigh branch and
-nonzero-velocity obstruction are proved. Extend existence using the weak heat
-equation and a global a priori bound.
+nonzero-velocity obstruction are proved. The steady heat maximum principle
+gives the physical temperature bounds for both heating directions. Use these
+bounds to construct a steady weak solution for arbitrary positive Rayleigh number.
 '''
 deps = ['rectangularCavity_lateral_steady_exists_smallRayleigh',
-        'IsWeakLateralCavitySteady.velocity_ne_zero']
+        'IsWeakLateralCavitySteady.velocity_ne_zero', 'rectangularCavity_lateralTemperature_bounds']
 
 [[node]]
 id = 'example_11_1_1'
