@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = 'convectionDiffusionOutflowHessianRegularity_tangentVariableWind'
+source = 'elman2014finite, §7.3.4, physical variable tangent wind'

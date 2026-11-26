@@ -514,6 +514,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowMixedPoissonRegularit
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowConvectionRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowAdjointWeight
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowHessianRegularity
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowCoerciveVolume
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowVariableWind
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.FlowLineSmoothing
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareStreamlineLevels
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareHorizontalStreamlineHierarchy
@@ -974,6 +976,7 @@ GMRES bound for exact invertible block preconditioning.
 | §7.3.4 Grid-aligned semicoarsening | `Chapter07.ReuskenTensorApproximation`, `Chapter07.ReuskenUpwindApproximation` | Uniform Euclidean inverse approximation and two-grid reduction for the physical upwind tensor operator |
 | §7.3.4 Galerkin regularity | `Chapter07.GalerkinDirichletRegularity` | Continuous primal and adjoint Hessian bounds for smooth divergence-free wind on the fully Dirichlet unit square |
 | §7.3.4, natural outlet | `Chapter07.OutflowHessianRegularity` | Continuous primal and adjoint Hessian bounds on the half-square with constant horizontal wind, essential inlet and walls, and a natural right outlet |
+| §7.3.4, tangent variable wind | `Chapter07.OutflowVariableWind` | Half-square primal and adjoint Hessian bounds for arbitrary smooth solenoidal perturbations tangent to the outlet |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
 | §8.2 Weak formulation | `Chapter08.Section02`, `Chapter08.StrongToWeak`, `Chapter08.ContinuousSmallData`, `Chapter08.PerturbationEnergy`, `Chapter08.OptimalConstants`, `Chapter08.StabilityEigenmodes` | Weak equations, optimal constants, and stability |
 | §8.2 Enclosed flow | `Chapter08.EnclosedNavierStokesLipschitz` | Weak existence and uniqueness |

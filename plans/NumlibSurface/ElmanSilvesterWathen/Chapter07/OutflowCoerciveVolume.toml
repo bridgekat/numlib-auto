@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = 'exists_weakRegularity_of_diagonalZeroVolumePerturbation'
+source = 'elman2014finite, §7.3.4, coercive lower-order volume perturbation'

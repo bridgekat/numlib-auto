@@ -70,9 +70,12 @@ id = "convectionDiffusionOutflowHessianRegularity_variableWind"
 kind = "theorem"
 source = 'elman2014finite, §7.3.4, continuous regularity and outflow'
 desc = """
-Extend the half-square constant horizontal-wind result to nonconstant divergence-free winds on
-coordinate rectangles with whole-side Dirichlet inflow and wall conditions. Control the adjoint
-Robin outlet and quantify the dependence on diffusivity. Other corner angles and interior
-Dirichlet–Neumann junctions require their own regularity analysis.
+On the half-square, the primal and adjoint regularity bounds now hold for
+arbitrary smooth solenoidal perturbations tangent to the outlet. The adjoint
+keeps the constant normal Robin coefficient. Allow a variable normal
+component on the outlet, quantify the diffusivity dependence, and extend the
+geometry to other coordinate rectangles with whole-side conditions and to
+domains with other corner angles or interior Dirichlet–Neumann junctions.
 """
-deps = ["convectionDiffusionOutflowHessianRegularity"]
+deps = ["convectionDiffusionOutflowHessianRegularity",
+        "convectionDiffusionOutflowHessianRegularity_tangentVariableWind"]
