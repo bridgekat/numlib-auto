@@ -125,6 +125,9 @@ bottom and vertical sides, the top tangential traction with components
 4x-1 on the left and 4x-3 on the right cancels on the Q₁ trace space.
 Its midpoint moments vanish. Its pairing with the smooth test whose
 first component is y*x*(1-x)*(2x-1) and whose second is zero is 1/240.
+The fitted four-cell counterexample proves cancellation on every Q₁ test,
+zero solved cell indicators, and failure of the bound for any pair
+satisfying the exact weak momentum equation.
 """
 source = 'elman2014finite, Theorem 3.18, (3.147)–(3.148), (3.150)'
 deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11",
@@ -140,7 +143,10 @@ deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11",
         "theorem_3_18_reliability_mixed_parallelogram_q1pzero",
         "theorem_3_18_rectangular_q1pzero",
         "stokesRectangleNaturalTractionOscillationSq_eq_affine",
-        "exists_stokesRectangleAffineTraction_zero_midpointMoment"]
+        "exists_stokesRectangleAffineTraction_zero_midpointMoment",
+        "StokesFourCellTraction.zero_solves_pressure_jump",
+        "StokesFourCellTraction.solvedEstimatorSq_eq_zero",
+        "StokesFourCellTraction.no_unaugmented_reliability"]
 
 [[node]]
 id = 'remark_3_10'
