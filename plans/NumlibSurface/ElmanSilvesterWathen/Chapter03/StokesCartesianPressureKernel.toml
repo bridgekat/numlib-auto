@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'q1p0CartesianPressureTranspose_kernel'
+source = 'elman2014finite, Remark 3.31, exact alternating grid kernel'
+
+[[node]]
+id = 'stokesQ1P0CartesianPressureForm_eq_stencil'
+source = 'elman2014finite, (3.76), (3.81), physical interior vertex rows'
+
+[[node]]
+id = 'stokesQ1P0CartesianPressureKernel'
+source = 'elman2014finite, Remark 3.31, physical constant and checkerboard nullspace'

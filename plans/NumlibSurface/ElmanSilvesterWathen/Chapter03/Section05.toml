@@ -67,9 +67,9 @@ source = 'elman2014finite, §3.5.2, algebraic bounds in (3.190)–(3.191)'
 [[node]]
 id = 'remark_3_31'
 kind = 'theorem'
-desc = 'The physical Cartesian checkerboard annihilates the enclosed Q₁ nodal velocity tests and lies outside the constant-pressure line. This gives a second zero mode of the unstabilized pressure coupling. The reported O(h) behavior of the low positive modes and the outflow runs are numerical observations pending an analytic estimate for the stated families.'
+desc = 'Enclosed fitted Cartesian Q₁–P₀ has exactly the constant and checkerboard pressure kernel. For even square grids, the least positive eigenvalue is at most 3h and the effective condition number at least 1/(32h). Establish corresponding upper bounds on the subsequent low positive modes and on the specified mixed-boundary meshes.'
 source = 'elman2014finite, Remark 3.31'
-deps = ["stokesQ1P0CartesianCheckerboard_pressureForm_eq_zero", "stokesQ1P0CartesianCheckerboard_ne_constant", "stokesWeightedSingularValues"]
+deps = ["stokesQ1P0CartesianPressureKernel", "remark_3_31_square_condition"]
 
 [[node]]
 id = 'hpMixedStokesStability'
