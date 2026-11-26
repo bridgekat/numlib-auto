@@ -91,18 +91,40 @@ private theorem stepInletLiftComponent_eq_boundary (A : ℝ) :
 
 set_option maxHeartbeats 4100000 in
 -- The horizontal component is the given inlet polynomial and the vertical one is zero.
-/-- The prescribed inlet and wall velocity in **Example 3.1.2** is the
-essential trace of a physical Sobolev velocity on the actual step. -/
-theorem exists_stokesStep_inletLift (A : ℝ) :
-    ∃ w : U, ∀ i : Fin 2,
-      ((stokesBoundaryTrace Ω T Γ[A] w) i : V → ℝ) =ᵐ[(B).σ.restrict Γ[A]]
-        fun x => (example_3_1_2 A).wallVelocity x i := by
+/-- The physical inlet lift for **Example 3.1.2** vanishes at and to the
+right of the line $x_0=-3/4$. -/
+theorem exists_stokesStep_localInletLift (A : ℝ) :
+    ∃ w : U,
+      (∀ i : Fin 2, ((stokesBoundaryTrace Ω T Γ[A] w) i : V → ℝ) =ᵐ[(B).σ.restrict Γ[A]]
+        fun x => (example_3_1_2 A).wallVelocity x i) ∧
+      ∀ i : Fin 2, fn (w i) =ᵐ[(volume.restrict (Ω : Set V)).restrict
+        {x : V | -(3 / 4 : ℝ) ≤ x 0}] 0 := by
   obtain ⟨u, hu⟩ : ∃ u : SobolevEuclidean 2 1 2 Ω,
       fn u =ᵐ[volume.restrict (Ω : Set V)] stepInletLiftComponent A :=
     SobolevEuclidean.exists_fn_ae_eq_of_contDiff stokesStepDomain_bounded
       (stepInletLiftComponent_smooth A)
   let w : U := PiLp.single 2 0 u
-  refine ⟨w, ?_⟩
+  refine ⟨w, ?_, ?_⟩
+  swap
+  · let S : Set V := {x : V | -(3 / 4 : ℝ) ≤ x 0}
+    have hS : MeasurableSet S :=
+      (isClosed_le continuous_const (EuclideanSpace.proj (0 : Fin 2)).continuous).measurableSet
+    intro i
+    fin_cases i
+    · change fn (w 0) =ᵐ[(volume.restrict (Ω : Set V)).restrict S] 0
+      rw [show w 0 = u by simp [w]]
+      filter_upwards [ae_restrict_of_ae hu, ae_restrict_mem hS] with x hx hxS
+      have hxnb : x 0 ∉ Metric.ball (-1 : ℝ) inletCutoff.rOut := by
+        intro h
+        change -(3 / 4 : ℝ) ≤ x 0 at hxS
+        change dist (x 0) (-1 : ℝ) < 1 / 4 at h
+        rw [Real.dist_eq, abs_lt] at h
+        linarith only [hxS, h.2]
+      rw [← inletCutoff.support_eq] at hxnb
+      rw [hx, stepInletLiftComponent, Function.notMem_support.mp hxnb, zero_mul, Pi.zero_apply]
+    · change fn (w 1) =ᵐ[(volume.restrict (Ω : Set V)).restrict S] 0
+      rw [show w 1 = 0 by simp [w]]
+      exact ae_restrict_of_ae SobolevMultiIndex.fn_zero
   intro i
   rw [stokesBoundaryTrace_apply]
   fin_cases i
@@ -127,6 +149,15 @@ theorem exists_stokesStep_inletLift (A : ℝ) :
       split
       · exact (planeVector_one_coord _ _).symm
       · rfl
+
+/-- The prescribed inlet and wall velocity in **Example 3.1.2** is the
+essential trace of a physical Sobolev velocity on the actual step. -/
+theorem exists_stokesStep_inletLift (A : ℝ) :
+    ∃ w : U, ∀ i : Fin 2,
+      ((stokesBoundaryTrace Ω T Γ[A] w) i : V → ℝ) =ᵐ[(B).σ.restrict Γ[A]]
+        fun x => (example_3_1_2 A).wallVelocity x i := by
+  obtain ⟨w, hw, _⟩ := exists_stokesStep_localInletLift A
+  exact ⟨w, hw⟩
 
 end
 

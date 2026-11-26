@@ -211,8 +211,11 @@ stream trace residual identifies the coefficient with the fixed-arc
 flux. On smooth clamped arc traces, that stream flux equals the
 physical reciprocal Stokes traction flux. The prescribed inlet data
 of Example 3.1.2 have a unique physical weak Stokes solution with full
-pressure, and their inlet moment is known. Establish the expansion of
-that solution and verify a nonzero leading coefficient.
+pressure. The signed reciprocal cutoff has a unique finite-energy
+mixed correction. A weak conormal observer supported near the inlet
+agrees with the reciprocal cutoff force paired with the prescribed
+primal solution. Establish the exterior arc identity and the prescribed
+expansion, and verify a nonzero leading coefficient.
 '''
 source = 'elman2014finite, Remark 3.10'
 deps = ["theorem_3_6", "example_3_1_2", "remark_3_10_step_approximation_lower",
@@ -221,7 +224,8 @@ deps = ["theorem_3_6", "example_3_1_2", "remark_3_10_step_approximation_lower",
         "stokesStepStreamGreenFlux_annular_coefficient_bound",
         "stokesStepStreamGreenFlux_identifies_coefficient",
         "stokesStepStreamGreenFlux_eq_physicalStokesTraction",
-        "example_3_1_2_existsUnique_weakSolution"]
+        "example_3_1_2_existsUnique_weakSolution",
+        "example_3_1_2_dualWeakInletLoad", "stokesStepDual_exists_localInletObserver"]
 
 [[node]]
 id = 'StokesElementPartition'

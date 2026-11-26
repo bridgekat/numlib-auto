@@ -48,11 +48,11 @@ private theorem step_fullDivergenceLift (A : ℝ) :
 
 set_option maxHeartbeats 7400000 in
 -- Both continuum rows use the same affine velocity lift and full pressure space.
-private theorem step_existsUnique_weakSolution_of_lift (a : ℝ) (w : U) :
+private theorem step_existsUnique_weakSolution_of_lift (a : ℝ) (w : U) (F : U →L[ℝ] ℝ) :
     ∃! s : U × P,
       stokesBoundaryTrace Ω T Γ[a] s.1 = stokesBoundaryTrace Ω T Γ[a] w ∧
       stokesDivergence Ω s.1 = 0 ∧
-      ∀ v : X[a], stokesVelocityForm Ω s.1 v - stokesPressureForm Ω s.2 v = 0 := by
+      ∀ v : X[a], stokesVelocityForm Ω s.1 v - stokesPressureForm Ω s.2 v = F v := by
   let traceD := stokesBoundaryTrace Ω T Γ[a]
   let X := X[a]
   let : CompleteSpace X := traceD.isClosed_ker.completeSpace_coe
@@ -73,7 +73,8 @@ private theorem step_existsUnique_weakSolution_of_lift (a : ℝ) (w : U) :
   obtain ⟨S, hS, _⟩ := ContinuousLinearMap.exists_equiv_of_mixed_kernel_coercive A D R J
     hα (le_refl ‖A‖) (le_refl ‖R‖) (fun v => hcoer v.1) hR h₁ h₂
   let y : (X →L[ℝ] ℝ) × (P →L[ℝ] ℝ) :=
-    (-((stokesVelocityForm Ω w).comp X.subtypeL), -(innerSL ℝ (stokesDivergence Ω w)))
+    (F.comp X.subtypeL - (stokesVelocityForm Ω w).comp X.subtypeL,
+      -(innerSL ℝ (stokesDivergence Ω w)))
   let z := S.symm y
   have hz : J z = y := by
     rw [← hS]
@@ -91,12 +92,12 @@ private theorem step_existsUnique_weakSolution_of_lift (a : ℝ) (w : U) :
     change ⟪stokesDivergence Ω w, q⟫_ℝ + ⟪D z.1, q⟫_ℝ = 0
     linarith only [he]
   have hdiv : stokesDivergence Ω u = 0 := inner_self_eq_zero.mp (hd (stokesDivergence Ω u))
-  have hvel (v : X) : stokesVelocityForm Ω u v - stokesPressureForm Ω z.2 v = 0 := by
+  have hvel (v : X) : stokesVelocityForm Ω u v - stokesPressureForm Ω z.2 v = F v := by
     have he := h₁ z v
     rw [hz] at he
-    change -(stokesVelocityForm Ω w v) =
+    change F v - stokesVelocityForm Ω w v =
       stokesVelocityForm Ω z.1 v - stokesPressureForm Ω z.2 v at he
-    change stokesVelocityForm Ω (w + (z.1 : U)) v - stokesPressureForm Ω z.2 v = 0
+    change stokesVelocityForm Ω (w + (z.1 : U)) v - stokesPressureForm Ω z.2 v = F v
     rw [map_add, add_apply]
     linarith only [he]
   refine ⟨(u, z.2), ⟨htrace, hdiv, hvel⟩, ?_⟩
@@ -109,10 +110,11 @@ private theorem step_existsUnique_weakSolution_of_lift (a : ℝ) (w : U) :
     · apply ContinuousLinearMap.ext
       intro t
       rw [h₁]
-      have ht : stokesVelocityForm Ω (w + (v₀ : U)) t - stokesPressureForm Ω p t = 0 :=
+      have ht : stokesVelocityForm Ω (w + (v₀ : U)) t - stokesPressureForm Ω p t = F t :=
         he.symm ▸ hp t
       rw [map_add, add_apply] at ht
-      change stokesVelocityForm Ω v₀ t - stokesPressureForm Ω p t = -(stokesVelocityForm Ω w t)
+      change stokesVelocityForm Ω v₀ t - stokesPressureForm Ω p t =
+        F t - stokesVelocityForm Ω w t
       linarith only [ht]
     · apply ContinuousLinearMap.ext
       intro q
@@ -132,6 +134,16 @@ private theorem step_existsUnique_weakSolution_of_lift (a : ℝ) (w : U) :
     exact he.symm
   · exact congrArg (fun t : X × P => t.2) hs
 
+/-- The physical step with homogeneous essential velocity data and a zero
+natural traction admits a unique full-pressure weak solution for any
+bounded momentum load. -/
+theorem stokesStep_existsUnique_homogeneousTrace_forcedSolution (a : ℝ) (F : U →L[ℝ] ℝ) :
+    ∃! s : U × P,
+      stokesBoundaryTrace Ω T Γ[a] s.1 = 0 ∧
+      stokesDivergence Ω s.1 = 0 ∧
+      ∀ v : X[a], stokesVelocityForm Ω s.1 v - stokesPressureForm Ω s.2 v = F v := by
+  simpa only [map_zero] using step_existsUnique_weakSolution_of_lift a 0 F
+
 set_option maxHeartbeats 4300000 in
 -- Identify the prescribed boundary velocity in the actual restricted surface measure.
 /-- **Example 3.1.2** of [elman2014finite] has a unique physical weak
@@ -146,14 +158,16 @@ theorem example_3_1_2_existsUnique_weakSolution (a : ℝ) :
       stokesDivergence Ω s.1 = 0 ∧
       ∀ v : X[a], stokesVelocityForm Ω s.1 v - stokesPressureForm Ω s.2 v = 0 := by
   obtain ⟨w, hw⟩ := exists_stokesStep_inletLift a
-  obtain ⟨s, ⟨hs, hd, hm⟩, hu⟩ := step_existsUnique_weakSolution_of_lift a w
-  refine ⟨s, ⟨fun i => hs.symm ▸ hw i, hd, hm⟩, ?_⟩
-  intro t ht
-  apply hu
-  refine ⟨?_, ht.2⟩
-  apply PiLp.ext
-  intro i
-  exact Lp.ext ((ht.1 i).trans (hw i).symm)
+  obtain ⟨s, ⟨hs, hd, hm⟩, hu⟩ := step_existsUnique_weakSolution_of_lift a w 0
+  refine ⟨s, ⟨fun i => hs.symm ▸ hw i, hd, ?_⟩, ?_⟩
+  · simpa only [zero_apply] using hm
+  · intro t ht
+    apply hu
+    refine ⟨?_, ht.2.1, ?_⟩
+    · apply PiLp.ext
+      intro i
+      exact Lp.ext ((ht.1 i).trans (hw i).symm)
+    · simpa only [zero_apply] using ht.2.2
 
 end
 
