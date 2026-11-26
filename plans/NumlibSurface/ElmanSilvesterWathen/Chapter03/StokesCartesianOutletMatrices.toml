@@ -55,3 +55,7 @@ source = 'elman2014finite, Remark 3.31, nonenclosed boundary'
 [[node]]
 id = "remark_3_31_squareOutlet_blockEnvelope_lowEigenvalue"
 source = 'elman2014finite, Remark 3.31, nonenclosed boundary'
+
+[[node]]
+id = 'q1p0SquareOutlet_envelope_minmax'
+source = 'elman2014finite, Remark 3.31, geometric trial spaces for nonenclosed flow'

@@ -649,44 +649,44 @@ theorem stokesQ1P0CartesianOutletEnvelope_schur_le
   simpa only [pow_two, mul_comm (g ⬝ᵥ x) C] using hb
 
 set_option maxHeartbeats 2500000 in
--- Use a geometric trial space in the actual mixed pencil, which has full pressure rank.
-/-- **Remark 3.31** on a mixed square grid with equal-width column blocks.
-On $k+1$ blocks with $m$ columns each, the bottom $k-1$ positive pressure
-Schur eigenvalues are bounded by $6/m$. -/
-theorem remark_3_31_squareOutlet_blockEnvelope_lowEigenvalue
-    {D : Opens V} {n k m : ℕ} (he : Even (n + 1))
-    (hgrid : n + 1 = (k + 1) * m) (hk : 2 ≤ k) (hm : 0 < m)
+-- Map the mean-zero envelope space into the full-rank physical mixed pencil.
+/-- The lowest eigenvalues of the physical whole-right-outlet pressure pencil
+are bounded by the squared jump-to-mass ratio of a trial envelope subspace. -/
+theorem q1p0SquareOutlet_envelope_minmax
+    {D : Opens V} {n : ℕ} (he : Even (n + 1))
     (M : PoissonRectangleQ1Mesh D (OutletCellIndex n)) (R : PoissonRectangleSideRefinement M)
     (P : Fin (n + 2) → Fin (n + 2) → V)
     (hP : Function.Injective (fun z : Fin (n + 2) × Fin (n + 2) => P z.1 z.2))
     (hw : ∀ i, (M.cells i).width = 1 / ((n : ℝ) + 1))
     (hh : ∀ i, (M.cells i).height = 1 / ((n : ℝ) + 1))
     (hcorner : ∀ i j k, (M.cells (i, j)).vertex k =
-      ![P i.castSucc j.castSucc, P i.succ j.castSucc, P i.succ j.succ, P i.castSucc j.succ] k) :
+      ![P i.castSucc j.castSucc, P i.succ j.castSucc, P i.succ j.succ, P i.castSucc j.succ] k)
+    (E : Submodule ℝ (Fin (n + 1) → ℝ)) (hdim₀ : 0 < Module.finrank ℝ E) {J : ℝ}
+    (henv : ∀ f ∈ E, f (Fin.last n) = 0 ∧ (∑ i, f i) = 0 ∧
+      (∑ i : Fin n, (f i.castSucc - f i.succ) ^ 2) ≤ J * ∑ i, (f i) ^ 2) :
     let h : ℝ := 1 / ((n : ℝ) + 1)
     have hs := stokesQ1P0CartesianOutletSchur_posDef
       (by obtain ⟨m, h⟩ := he; omega : n ≠ 0) M R P hP (by positivity : 0 < h) hw hh hcorner
     have hq : (stokesQ1P0SquareMass n h).PosDef := Matrix.PosDef.one.smul (by positivity)
     ∃ i : Fin (Fintype.card (OutletCellIndex n)),
-      i.val + (k - 1) = Fintype.card (OutletCellIndex n) ∧
-      0 < pencilEigenvalues hs.1 hq i ∧ pencilEigenvalues hs.1 hq i ≤ 6 / (m : ℝ) := by
+      i.val + Module.finrank ℝ E = Fintype.card (OutletCellIndex n) ∧
+      0 < pencilEigenvalues hs.1 hq i ∧ pencilEigenvalues hs.1 hq i ≤ (3 / 2 : ℝ) * J := by
   intro h hS hQ
   let A := stokesQ1P0CartesianOutletVelocity M P
   let B := stokesQ1P0CartesianOutletDivergence M P
   let S := stokesPressureSchur A B
   let Q := stokesQ1P0SquareMass n h
   have hpos : 0 < h := by positivity
-  obtain ⟨E, hE, henv⟩ := exists_q1p0SquareOutletEnvelopeSubspace hgrid (by omega : 0 < k) hm
   let L := q1p0SquareEnvelopeLinear n
   let U := E.map L
   let e := Submodule.equivMapOfInjective L (q1p0SquareEnvelopeLinear_injective n) E
-  have hdim : Module.finrank ℝ U = k - 1 := e.finrank_eq.symm.trans hE
-  have hcard : k - 1 ≤ Fintype.card (OutletCellIndex n) := by
+  have hdim : Module.finrank ℝ U = Module.finrank ℝ E := e.finrank_eq.symm
+  have hcard : Module.finrank ℝ E ≤ Fintype.card (OutletCellIndex n) := by
     have hle := Submodule.finrank_le U
     rw [hdim] at hle
     simpa [Module.finrank_pi_fintype] using hle
   let i : Fin (Fintype.card (OutletCellIndex n)) :=
-    ⟨Fintype.card (OutletCellIndex n) - (k - 1), by omega⟩
+    ⟨Fintype.card (OutletCellIndex n) - Module.finrank ℝ E, by omega⟩
   refine ⟨i, by dsimp [i]; omega, ?_, (isLeast_pencilEigenvalues hS.1 hQ i).2 ?_⟩
   · have hs : pencilEigenvalues hS.1 hQ i ∈ pencilSpectrum S Q := by
       rw [pencilSpectrum_eq_range_pencilEigenvalues hS.1 hQ]
@@ -710,14 +710,41 @@ theorem remark_3_31_squareOutlet_blockEnvelope_lowEigenvalue
       change p ≠ 0 at hp₀
       have hQ' : Q.PosDef := hQ
       simpa only [star_trivial] using hQ'.dotProduct_mulVec_pos hp₀
-    change (p ⬝ᵥ (S *ᵥ p)) / (p ⬝ᵥ (Q *ᵥ p)) ≤ 6 / (m : ℝ)
+    change (p ⬝ᵥ (S *ᵥ p)) / (p ⬝ᵥ (Q *ᵥ p)) ≤ (3 / 2 : ℝ) * J
     rw [div_le_iff₀ hpQ, hm']
     calc
       _ ≤ ((3 / 2 : ℝ) * h) * ∑ i : Fin n, (f i.castSucc - f i.succ) ^ 2 :=
         stokesQ1P0CartesianOutletEnvelope_schur_le M R P hP hw hh hcorner f hf₀
-      _ ≤ ((3 / 2 : ℝ) * h) * ((4 / (m : ℝ)) * ∑ i, (f i) ^ 2) :=
+      _ ≤ ((3 / 2 : ℝ) * h) * (J * ∑ i, (f i) ^ 2) :=
         mul_le_mul_of_nonneg_left hjump (by positivity)
       _ = _ := by ring
+
+/-- **Remark 3.31** on a mixed square grid with equal-width column blocks.
+On $k+1$ blocks with $m$ columns each, the bottom $k-1$ positive pressure
+Schur eigenvalues are bounded by $6/m$. -/
+theorem remark_3_31_squareOutlet_blockEnvelope_lowEigenvalue
+    {D : Opens V} {n k m : ℕ} (he : Even (n + 1))
+    (hgrid : n + 1 = (k + 1) * m) (hk : 2 ≤ k) (hm : 0 < m)
+    (M : PoissonRectangleQ1Mesh D (OutletCellIndex n)) (R : PoissonRectangleSideRefinement M)
+    (P : Fin (n + 2) → Fin (n + 2) → V)
+    (hP : Function.Injective (fun z : Fin (n + 2) × Fin (n + 2) => P z.1 z.2))
+    (hw : ∀ i, (M.cells i).width = 1 / ((n : ℝ) + 1))
+    (hh : ∀ i, (M.cells i).height = 1 / ((n : ℝ) + 1))
+    (hcorner : ∀ i j k, (M.cells (i, j)).vertex k =
+      ![P i.castSucc j.castSucc, P i.succ j.castSucc, P i.succ j.succ, P i.castSucc j.succ] k) :
+    let h : ℝ := 1 / ((n : ℝ) + 1)
+    have hs := stokesQ1P0CartesianOutletSchur_posDef
+      (by obtain ⟨m, h⟩ := he; omega : n ≠ 0) M R P hP (by positivity : 0 < h) hw hh hcorner
+    have hq : (stokesQ1P0SquareMass n h).PosDef := Matrix.PosDef.one.smul (by positivity)
+    ∃ i : Fin (Fintype.card (OutletCellIndex n)),
+      i.val + (k - 1) = Fintype.card (OutletCellIndex n) ∧
+      0 < pencilEigenvalues hs.1 hq i ∧ pencilEigenvalues hs.1 hq i ≤ 6 / (m : ℝ) := by
+  obtain ⟨E, hE, henv⟩ := exists_q1p0SquareOutletEnvelopeSubspace hgrid (by omega : 0 < k) hm
+  have hdim : 0 < Module.finrank ℝ E := by omega
+  obtain ⟨i, hi, hp, hbound⟩ :=
+    q1p0SquareOutlet_envelope_minmax he M R P hP hw hh hcorner E hdim henv
+  rw [hE] at hi
+  exact ⟨i, hi, hp, hbound.trans_eq (by ring)⟩
 
 end
 

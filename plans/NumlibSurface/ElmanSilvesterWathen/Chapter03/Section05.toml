@@ -67,12 +67,13 @@ source = 'elman2014finite, §3.5.2, algebraic bounds in (3.190)–(3.191)'
 [[node]]
 id = 'remark_3_31'
 kind = 'theorem'
-desc = 'Enclosed fitted Cartesian Q₁–P₀ has exactly the constant and checkerboard pressure kernel. On even square grids the least positive eigenvalue is at most 9h² and the effective condition number is at least 1/(96h²). For a partition into k equally wide column blocks, the first k−1 positive eigenvalues are at most 3kh. The whole-right-outlet mixed square pencil on grids of four equally wide column blocks has least positive eigenvalue at most 24h. On even mixed square grids with k+1 equally wide blocks of m columns, the whole-right-outlet pressure Schur matrix is positive definite and its first k−1 eigenvalues are at most 6/m. Extend these results to the other mixed-boundary geometries in the cited computational exercise.'
+desc = 'Enclosed fitted Cartesian Q₁–P₀ has exactly the constant and checkerboard pressure kernel. On even square grids the least positive eigenvalue is at most 9h² and the effective condition number is at least 1/(96h²). For a partition into k equally wide column blocks, the first k−1 positive eigenvalues are at most 3kh. The whole-right-outlet mixed square pencil on grids of four equally wide column blocks has least positive eigenvalue at most 24h. On even mixed square grids with k+1 equally wide blocks of m columns, the whole-right-outlet pressure Schur matrix is positive definite and its first k−1 eigenvalues are at most 6/m. Slowly varying envelopes on k blocks of 4r columns sharpen that bound to 3/r² = 48k²h². Extend these results to the other mixed-boundary geometries in the cited computational exercise.'
 source = 'elman2014finite, Remark 3.31'
 deps = ["stokesQ1P0CartesianPressureKernel", "remark_3_31_square_condition",
         "remark_3_31_square_quadratic_condition", "q1p0Square_blockEnvelope_lowEigenvalue",
         "remark_3_31_squareOutlet_smallestPositive",
-        "remark_3_31_squareOutlet_blockEnvelope_lowEigenvalue"]
+        "remark_3_31_squareOutlet_blockEnvelope_lowEigenvalue",
+        "remark_3_31_squareOutlet_tentEnvelope_lowEigenvalue"]
 
 [[node]]
 id = 'hpMixedStokesStability'

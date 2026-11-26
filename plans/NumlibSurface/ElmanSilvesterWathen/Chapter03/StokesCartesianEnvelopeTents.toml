@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'exists_q1p0SquareTentEnvelopeSubspace'
+source = 'elman2014finite, Remark 3.31, slowly varying alternating pressure envelopes'
+
+[[node]]
+id = 'remark_3_31_squareOutlet_tentEnvelope_lowEigenvalue'
+source = 'elman2014finite, Remark 3.31, successive small positive modes at a fitted outlet'
