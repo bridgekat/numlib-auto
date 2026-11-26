@@ -1,0 +1,69 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "triangularPCDGaugeCoordinates"
+source = "elman2014finite, §9.2.2, physical volume-mean pressure quotient and compatible load coordinates"
+
+[[node]]
+id = "triangularPCDGaugeEmbedding"
+source = "elman2014finite, §9.2.2, physical volume-mean pressure quotient and compatible load coordinates"
+
+[[node]]
+id = "triangularPCDGaugeEmbedding_mulVec"
+source = "elman2014finite, §9.2.2, physical volume-mean pressure quotient and compatible load coordinates"
+
+[[node]]
+id = "triangularPCDQuotientMatrix"
+source = "elman2014finite, §9.2.2, physical volume-mean pressure quotient and compatible load coordinates"
+
+[[node]]
+id = "triangularPCDQuotientMatrix_pairing"
+source = "elman2014finite, §9.2.2, physical volume-mean pressure quotient and compatible load coordinates"
+
+[[node]]
+id = "triangularPCDQuotientMass_posDef"
+source = "elman2014finite, §9.2.2, physical volume-mean pressure quotient and compatible load coordinates"
+
+[[node]]
+id = "triangularPCDQuotientLoadCoordinates"
+source = "elman2014finite, §9.2.2, physical volume-mean pressure quotient and compatible load coordinates"
+
+[[node]]
+id = "triangularPCDQuotientLoadCoordinates_apply"
+source = "elman2014finite, §9.2.2, physical volume-mean pressure quotient and compatible load coordinates"
+
+[[node]]
+id = "triangularPCDQuotientDivergence"
+source = "elman2014finite, §3.2 and (9.6), full fitted Taylor–Hood divergence and its physical quotient restriction"
+
+[[node]]
+id = "triangularPCDFullDivergence_mem_load"
+source = "elman2014finite, §3.2 and (9.6), full fitted Taylor–Hood divergence and its physical quotient restriction"
+
+[[node]]
+id = "triangularPCDQuotientDivergence_mulVec"
+source = "elman2014finite, §3.2 and (9.6), full fitted Taylor–Hood divergence and its physical quotient restriction"
+
+[[node]]
+id = "triangularPCDQuotientDivergence_transpose_mulVec"
+source = "elman2014finite, §3.2 and (9.6), full fitted Taylor–Hood divergence and its physical quotient restriction"
+
+[[node]]
+id = "triangularPCDQuotientSchur_eq"
+source = "elman2014finite, §3.2 and (9.6), full fitted Taylor–Hood divergence and its physical quotient restriction"
+
+[[node]]
+id = "triangularPCDQuotientPreconditioner"
+source = "elman2014finite, (9.17)–(9.18), exact quotient pressure factors and their physical actions"
+
+[[node]]
+id = "triangularPCDQuotientFactors_isUnit"
+source = "elman2014finite, (9.17)–(9.18), exact quotient pressure factors and their physical actions"
+
+[[node]]
+id = "triangularPCDQuotientTransport_apply"
+source = "elman2014finite, (9.17)–(9.18), exact quotient pressure factors and their physical actions"
+
+[[node]]
+id = "triangularPCDQuotientPreconditioner_apply"
+source = "elman2014finite, (9.17)–(9.18), exact quotient pressure factors and their physical actions"

@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter09"
+
+[[node]]
+id = "triangularPCDVelocityConvection"
+source = "elman2014finite, (6.14), (6.18) and (9.63), fitted quadratic velocity convection and stiffness estimates"
+
+[[node]]
+id = "triangularPCDVelocityOseen"
+source = "elman2014finite, (6.14), (6.18) and (9.63), fitted quadratic velocity convection and stiffness estimates"
+
+[[node]]
+id = "triangularPCDVelocityConvection_pairing"
+source = "elman2014finite, (6.14), (6.18) and (9.63), fitted quadratic velocity convection and stiffness estimates"
+
+[[node]]
+id = "triangularPCDVelocityOseen_energy"
+source = "elman2014finite, (6.14), (6.18) and (9.63), fitted quadratic velocity convection and stiffness estimates"
+
+[[node]]
+id = "triangularPCDVelocityOseen_continuity"
+source = "elman2014finite, (6.14), (6.18) and (9.63), fitted quadratic velocity convection and stiffness estimates"
