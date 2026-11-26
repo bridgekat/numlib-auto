@@ -300,6 +300,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorTileInd
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorInterfaces
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorKnotNodes
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorKnotPlates
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickKnotCellGeometry
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickKnotMesh
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodIntegratedTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPhysicalTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodNodalAveraging
@@ -1499,7 +1501,9 @@ GMRES bound for exact invertible block preconditioning.
   components gives mesh-uniform enclosed Q₂–P₋₁ inf–sup on fixed
   positive-width Cartesian boxes with fitted tensor grids of arbitrary
   cell counts and bounded per-brick aspect ratio. The even counts used
-  in the Q₂–Q₁ plate construction are particular to that layout.
+  in the Q₂–Q₁ plate construction are particular to that layout. Ordered
+  Cartesian knots construct the physical face-to-face mesh, its fitted
+  charts, and the paired plate layout when the counts permit.
 * **Section 4.2** (reading). The enclosed-flow lower bound (4.9) is on the
   mass-orthogonal complement of the hydrostatic pressure line. The ideal
   three-step MINRES bound allows earlier convergence.

@@ -250,6 +250,9 @@ The fine-cell constant test and the affine bound imply mesh-uniform
 enclosed brick Q₂–P_{−1} inf–sup on fixed Cartesian boxes for fitted
 tensor grids with arbitrary cell counts and a bounded per-brick aspect
 ratio. The paired plate counts are used only by the Q₂–Q₁ plate layout.
+Ordered Cartesian knots construct the actual conforming brick mesh, with
+signed inverse-chart matching on shared closed faces and whole exterior
+facets. The same mesh gives the fitted grid and its paired plate layout.
 '''
 source = 'elman2014finite, §3.3.4, (3.100)'
 deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
@@ -339,7 +342,11 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "stokesBrickCellConstants_project_meanZero",
         "stokesBrickAffinePressure_fluctuation_sq_le",
         "stokesBrickQ2PMinusOne_uniformInfSup_of_rightInverse",
-        "stokesBrickQ2PMinusOne_uniformInfSup_tensorBox"]
+        "stokesBrickQ2PMinusOne_uniformInfSup_tensorBox",
+        "stokesBrickMeshOfKnots",
+        "stokesBrickMeshOfKnots_cell_eq",
+        "stokesBrickTensorGridOfKnots",
+        "stokesBrickPairedTilingOfKnots"]
 
 [[node]]
 id = 'q1p0MacroelementCellIntegral_eq_cartesian'
