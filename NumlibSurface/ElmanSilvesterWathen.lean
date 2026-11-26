@@ -341,6 +341,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesJumpGridKernel
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianCheckerboard
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianPressureKernel
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianPressureDecay
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianOutletPressure
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianOutletEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianOutletEnvelope
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCartesianOutletMatrices
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementInterfaceNodes
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementFluxTransfer
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementCellContainment
@@ -1011,6 +1015,7 @@ GMRES bound for exact invertible block preconditioning.
 | Theorem 3.21 | `Chapter03.PlanarStokesStiffness` | Physical triangular and rectangular nodal stiffness |
 | §3.5 Dirichlet and mixed bounds | `Chapter03.StokesDirichletSchurBounds` | Velocity divergence energy and Schur comparison |
 | Remark 3.31 | `Chapter03.StokesCartesianPressureDecay` | Square-grid zero modes and condition-number growth |
+| Remark 3.31, mixed outlet | `Chapter03.StokesCartesianOutletMatrices` | Physical three-essential-side velocity assembly and the small positive pressure eigenvalue on fitted square grids |
 | Remark 3.30 | `Chapter03.StokesMixedBrickSchur` | Mixed brick upper-bound counterexample |
 | §3.5.1 Pressure-Poisson | `Chapter03.StokesPressurePoisson` | Assembled Laplacian, velocity mass, and the constant kernel |
 | Chapter 3 discussion | `Chapter03.MixedKernelCoercivity`, `Chapter03.StokesConstitutive`, `Chapter03.PipePoiseuille` | Solvability on the divergence kernel, stress and traction, and circular pipe flow |

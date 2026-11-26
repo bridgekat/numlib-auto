@@ -1252,6 +1252,37 @@ theorem q1p0Square_blockEnvelope_lowEigenvalue {n k m : ℕ}
   refine ⟨i, by omega, hbound.trans_eq ?_⟩
   ring
 
+
+/-- Four equal-width column blocks admit a mean-zero envelope supported
+on the first two blocks and with bounded squared jump energy. -/
+theorem exists_q1p0SquareOutletEnvelope {n m : ℕ} (hgrid : n + 1 = 4 * m) (hm : 0 < m) :
+    ∃ f : Fin (n + 1) → ℝ, f (Fin.last n) = 0 ∧ (∑ i, f i) = 0 ∧
+      (∑ i, (f i) ^ 2) = 2 * (m : ℝ) ∧
+      (∑ i : Fin n, (f i.castSucc - f i.succ) ^ 2) ≤ 8 := by
+  let a : Fin 4 → ℝ := ![1, -1, 0, 0]
+  let f := columnBlockMap hgrid a
+  have ha : ∑ j, a j = 0 := by norm_num [a, Fin.sum_univ_four]
+  have ha2 : ∑ j, (a j) ^ 2 = 2 := by norm_num [a, Fin.sum_univ_four]
+  have hindex : (columnBlockIndex hgrid (Fin.last n)) = 3 := by
+    apply Fin.ext
+    change n / m = 3
+    have hupper : n / m < 4 := (Nat.div_lt_iff_lt_mul hm).mpr (by omega)
+    have hlower : 3 ≤ n / m := (Nat.le_div_iff_mul_le hm).mpr (by omega)
+    omega
+  refine ⟨f, ?_, ?_, ?_, ?_⟩
+  · change a (columnBlockIndex hgrid (Fin.last n)) = 0
+    rw [hindex]
+    rfl
+  · change ∑ i, a (columnBlockIndex hgrid i) = 0
+    rw [columnBlock_sum, ha, mul_zero]
+  · change ∑ i, (a (columnBlockIndex hgrid i)) ^ 2 = 2 * (m : ℝ)
+    rw [columnBlock_sum hgrid (fun j => (a j) ^ 2), ha2, mul_comm]
+  · have h := columnBlock_jumpSq_sum_le hgrid a
+    change (∑ i : Fin n, (f i.castSucc - f i.succ) ^ 2) ≤ 4 * ∑ j, (a j) ^ 2 at h
+    rw [ha2] at h
+    norm_num at h
+    exact h
+
 end
 
 end ElmanSilvesterWathen.Chapter03

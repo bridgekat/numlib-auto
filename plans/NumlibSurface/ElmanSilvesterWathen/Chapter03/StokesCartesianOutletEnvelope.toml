@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesQ1P0CartesianOutletEnvelope_work_sq_le"
+source = 'elman2014finite, Remark 3.31, nonenclosed boundary'
+
+[[node]]
+id = "stokesQ1P0CartesianOutlet_smallPressureWork"
+source = 'elman2014finite, Remark 3.31, nonenclosed boundary'

@@ -83,3 +83,7 @@ source = 'elman2014finite, Remark 3.31'
 [[node]]
 id = "q1p0Square_blockEnvelope_lowEigenvalue"
 source = 'elman2014finite, Remark 3.31'
+
+[[node]]
+id = "exists_q1p0SquareOutletEnvelope"
+source = 'elman2014finite, Remark 3.31, nonenclosed boundary'

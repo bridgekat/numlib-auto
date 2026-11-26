@@ -1,0 +1,37 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesQ1CartesianOutletVelocityMap"
+source = 'elman2014finite, Remark 3.31, nonenclosed boundary'
+
+[[node]]
+id = "stokesQ1CartesianOutletVelocityMap_mem_q1TestSpace"
+source = 'elman2014finite, Remark 3.31, nonenclosed boundary'
+
+[[node]]
+id = "stokesQ1P0CartesianOutletVelocity"
+source = 'elman2014finite, Remark 3.31, nonenclosed boundary'
+
+[[node]]
+id = "stokesQ1P0CartesianOutletDivergence"
+source = 'elman2014finite, Remark 3.31, nonenclosed boundary'
+
+[[node]]
+id = "stokesQ1P0CartesianOutletVelocity_quadratic"
+source = 'elman2014finite, Remark 3.31, nonenclosed boundary'
+
+[[node]]
+id = "stokesQ1P0CartesianOutletDivergence_work"
+source = 'elman2014finite, Remark 3.31, nonenclosed boundary'
+
+[[node]]
+id = "stokesQ1P0CartesianOutletVelocity_posDef"
+source = 'elman2014finite, Remark 3.31, nonenclosed boundary'
+
+[[node]]
+id = "stokesQ1P0CartesianOutletDivergence_kernel_subset_enclosed"
+source = 'elman2014finite, Remark 3.31, nonenclosed boundary'
+
+[[node]]
+id = "remark_3_31_squareOutlet_smallestPositive"
+source = 'elman2014finite, Remark 3.31, nonenclosed boundary'
