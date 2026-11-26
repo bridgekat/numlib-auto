@@ -23,3 +23,11 @@ source = "elman2014finite, §2.2.1 and Computational Exercise 2.4"
 [[node]]
 id = "modifiedIC0Factor_breakdown"
 source = "elman2014finite, §2.2.1 and Computational Exercise 2.4"
+
+[[node]]
+id = "modifiedIC0Factor_eq_of_spec"
+source = "elman2014finite, §2.2.1 and Computational Exercise 2.4"
+
+[[node]]
+id = "modifiedIC0Factor_eq_ok_iff"
+source = "elman2014finite, §2.2.1 and Computational Exercise 2.4"

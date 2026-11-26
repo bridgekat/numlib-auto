@@ -72,9 +72,14 @@ source = 'elman2014finite, §2.2.1, row-sum modification'
 id = 'ic0_mic0_poisson_conditionScaling'
 kind = 'theorem'
 desc = '''
-Record the cited O(h⁻²) IC(0) and O(h⁻¹) modified IC condition-number bounds for the model discrete Poisson mesh, ordering and modifications covered by the cited analysis. Pin those hypotheses from Gustafsson [115] before formalizing the asymptotic statements. This is a numerical-analysis backbone gap beyond the existing factor specification.
+For the naturally ordered five-point Dirichlet square, the verified row-sum-preserving
+MIC(0) recurrence has the positive-diagonal factor analyzed in PoissonModifiedIC.
+Its preconditioned spectrum lies in [1,2n] on n by n interior nodes, giving the
+O(h⁻¹) condition-number bound for h=1/(n+1). Verify the separate O(h⁻²) bound
+for the ordinary IC(0) factor on this model grid.
 '''
-deps = ["ic0_preconditioner_properties", "modifiedIncompleteCholesky"]
+deps = ["ic0_preconditioner_properties", "modifiedIncompleteCholesky",
+        "modifiedIC0Factor_square_poisson", "poissonMIC_spectralCondition_le"]
 source = 'elman2014finite, §2.2.1, after Algorithm 2.3 and Computational Exercise 2.4'
 
 [[node]]

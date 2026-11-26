@@ -1,0 +1,57 @@
+namespace = 'ElmanSilvesterWathen.Chapter02'
+
+[[node]]
+id = 'poissonMICPivot'
+source = 'elman2014finite, §2.2.1 and Computational Exercise 2.4, natural-order positive pivot recurrence'
+
+[[node]]
+id = 'poissonMICPivot_grid_lower'
+source = 'elman2014finite, §2.2.1 and Computational Exercise 2.4, mesh-explicit pivot margin'
+
+[[node]]
+id = 'poissonMIC'
+source = 'elman2014finite, §2.2.1 and Computational Exercise 2.4, five-point preconditioner'
+
+[[node]]
+id = 'poissonMICDroppedEnergy'
+source = 'elman2014finite, §2.2.1 and Computational Exercise 2.4, row-sum-preserving dropped-fill energy'
+
+[[node]]
+id = 'poissonMIC_dropped_energy'
+source = 'elman2014finite, §2.2.1 and Computational Exercise 2.4, exact five-point dropped-fill identity'
+
+[[node]]
+id = 'poissonMIC_quadratic_bounds'
+source = 'elman2014finite, §2.2.1 and Computational Exercise 2.4, linear mesh condition bound'
+
+[[node]]
+id = 'poissonMIC_posDef'
+source = 'elman2014finite, §2.2.1 and Computational Exercise 2.4, positive definiteness'
+
+[[node]]
+id = 'poissonMIC_mulVec_one'
+source = 'elman2014finite, §2.2.1 and Computational Exercise 2.4, row-sum preservation'
+
+[[node]]
+id = 'poissonMIC_spectrum_bounds'
+source = 'elman2014finite, §2.2.1 and Computational Exercise 2.4, preconditioned spectral interval'
+
+[[node]]
+id = 'poissonMICLowerFactor'
+source = 'elman2014finite, §2.2.1 and Computational Exercise 2.4, natural-order lower Cholesky factor'
+
+[[node]]
+id = 'poissonMICLowerFactor_gram'
+source = 'elman2014finite, §2.2.1 and Computational Exercise 2.4, natural-order Gram representation'
+
+[[node]]
+id = 'modifiedIC0Factor_square_poisson'
+source = 'elman2014finite, §2.2.1 and Computational Exercise 2.4, identification with the modified IC(0) recurrence'
+
+[[node]]
+id = 'poissonMIC_pencilEigenvalues_interval'
+source = 'elman2014finite, §2.2.1 and Computational Exercise 2.4, real preconditioned eigenvalue interval'
+
+[[node]]
+id = 'poissonMIC_spectralCondition_le'
+source = 'elman2014finite, §2.2.1 and Computational Exercise 2.4, linear grid-size spectral condition bound'

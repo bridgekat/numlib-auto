@@ -344,6 +344,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.KrylovCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.IncompleteCholeskyRounding
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.ModifiedCholesky
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.PoissonModifiedIC
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.PoissonSubdomain
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.StationaryNeumann

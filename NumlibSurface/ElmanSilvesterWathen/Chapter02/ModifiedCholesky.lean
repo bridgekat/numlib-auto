@@ -271,4 +271,140 @@ theorem modifiedIC0Factor_breakdown {A : Mat} {e : IC0Breakdown n ℝ}
       e.radicand = modifiedIC0Radicand A B e.row ∧ e.radicand ≤ 0 :=
   (modifiedIC0FactorPrefix_error n le_rfl h).2
 
+noncomputable section
+
+private def modifiedIC0Truncate (G : Mat) (k : ℕ) : Mat :=
+  Matrix.of fun i j => if j.val < k then G i j else 0
+
+private theorem modifiedIC0Truncate_gram {G : Mat} (hG : G.IsLowerTriangular) (i j : Fin n) :
+    (G * Gᵀ) i j =
+      (modifiedIC0Truncate G j.val * (modifiedIC0Truncate G j.val)ᵀ) i j + G i j * G j j := by
+  classical
+  simp only [Matrix.mul_apply, transpose_apply]
+  rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun k : Fin n => k < j)]
+  have hpre :
+      (∑ k ∈ Finset.univ.filter (fun k : Fin n => k < j), G i k * G j k) =
+        ∑ k, modifiedIC0Truncate G j.val i k * modifiedIC0Truncate G j.val j k := by
+    rw [Finset.sum_filter]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    by_cases hk : k < j
+    · have hv : k.val < j.val := hk
+      simp only [modifiedIC0Truncate, Matrix.of_apply, hk, hv, ite_true]
+    · have hv : ¬k.val < j.val := hk
+      simp only [modifiedIC0Truncate, Matrix.of_apply, hk, hv, ite_false, mul_zero]
+  have htail :
+      (∑ k ∈ Finset.univ.filter (fun k : Fin n => ¬k < j), G i k * G j k) =
+        G i j * G j j := by
+    rw [Finset.sum_eq_single j]
+    · intro k hk hkj
+      have hle : j ≤ k := le_of_not_gt (Finset.mem_filter.mp hk).2
+      have hlt : j < k := lt_of_le_of_ne hle hkj.symm
+      have hz : G j k = 0 := hG hlt
+      rw [hz, mul_zero]
+    · simp
+  rw [hpre, htail]
+
+open Classical in
+private theorem modifiedIC0_signed_balance {A G : Mat} (hG : modifiedIncompleteCholesky A G)
+    (i : Fin n) : (G * Gᵀ) i i + (∑ j : Fin n with (i, j) ∈ A.zeroPattern, (G * Gᵀ) i j) =
+      A i i := by
+  classical
+  have hr := congrFun hG.2.2.2 i
+  change (∑ j, (G * Gᵀ) i j * 1) = ∑ j, A i j * 1 at hr
+  simp only [mul_one] at hr
+  have hd (j : Fin n) : (G * Gᵀ) i j - A i j =
+      (if j = i then (G * Gᵀ) i i - A i i else 0) +
+        (if (i, j) ∈ A.zeroPattern then (G * Gᵀ) i j else 0) := by
+    by_cases hj : j = i
+    · subst j
+      simp
+    · by_cases hz : (i, j) ∈ A.zeroPattern
+      · simp [hj, hz, hz.1]
+      · have he : (G * Gᵀ) i j = A i j := hG.2.2.1 i j (Ne.symm hj) hz
+        simp [hj, hz, he]
+  have he : (∑ j, ((G * Gᵀ) i j - A i j)) = 0 := by
+    rw [Finset.sum_sub_distrib, hr, sub_self]
+  rw [Finset.sum_congr rfl (fun j _ => hd j)] at he
+  rw [Finset.sum_add_distrib, Finset.sum_ite_eq', ← Finset.sum_filter] at he
+  simp only [Finset.mem_univ, ite_true] at he
+  linarith
+
+private theorem modifiedIC0Step_truncate {A G : Mat} (hA : A.IsSymm)
+    (hG : modifiedIncompleteCholesky A G) (hdiag : ∀ i, 0 < G i i) (j : Fin n) :
+    modifiedIC0Step A (modifiedIC0Truncate G j.val) j =
+      .ok (modifiedIC0Truncate G (j.val + 1)) := by
+  classical
+  let B := modifiedIC0Truncate G j.val
+  have hGG : (G * Gᵀ).IsSymm := by rw [Matrix.IsSymm, transpose_mul, transpose_transpose]
+  have hBB : (B * Bᵀ).IsSymm := by rw [Matrix.IsSymm, transpose_mul, transpose_transpose]
+  have hdrop (i : Fin n) (hi : (j, i) ∈ A.zeroPattern) :
+      (G * Gᵀ) j i = (B * Bᵀ) j i := by
+    have hz : G i j = 0 := hG.2.1 i j ⟨(hA.apply j i).trans hi.1, hi.2.symm⟩
+    rw [hGG.apply i j, hBB.apply i j, modifiedIC0Truncate_gram hG.1 i j, hz,
+      zero_mul, add_zero]
+  have hsum : (∑ i : Fin n with (j, i) ∈ A.zeroPattern, (G * Gᵀ) j i) =
+      ∑ i : Fin n with (j, i) ∈ A.zeroPattern, (B * Bᵀ) j i :=
+    Finset.sum_congr rfl fun i hi => hdrop i (Finset.mem_filter.mp hi).2
+  have hd : modifiedIC0Radicand A B j = G j j ^ 2 := by
+    have he := modifiedIC0_signed_balance hG j
+    rw [modifiedIC0Truncate_gram hG.1 j j, hsum] at he
+    unfold modifiedIC0Radicand
+    linarith
+  have hp : 0 < modifiedIC0Radicand A B j := hd.symm ▸ sq_pos_of_pos (hdiag j)
+  have hroot : Real.sqrt (modifiedIC0Radicand A B j) = G j j := by
+    rw [hd, Real.sqrt_sq (hdiag j).le]
+  have hcol : modifiedIC0Column A B j (G j j) = fun i => G i j := by
+    funext i
+    unfold modifiedIC0Column
+    by_cases hij : i = j
+    · simp [hij]
+    · rcases lt_or_gt_of_ne hij with hi | hi
+      · simp [hij, not_lt_of_ge hi.le, hG.1 hi]
+      · by_cases hz : A i j = 0
+        · simp [hij, hi, hz, hG.2.1 i j ⟨hz, hij⟩]
+        · rw [ite_eq_right hij, ite_eq_left ⟨hi, hz⟩]
+          have he : (G * Gᵀ) i j = A i j := hG.2.2.1 i j hij (fun h => hz h.1)
+          rw [modifiedIC0Truncate_gram hG.1 i j] at he
+          apply (div_eq_iff (hdiag j).ne').mpr
+          linarith
+  rw [modifiedIC0Step, ite_eq_left hp, hroot, hcol]
+  congr 1
+  ext i k
+  by_cases hk : k = j
+  · subst k
+    simp [modifiedIC0Truncate, vecMulVec_apply]
+  · have hne : k.val ≠ j.val := fun he => hk (Fin.ext he)
+    have h : k ≤ j ↔ k < j := ⟨fun hle => lt_of_le_of_ne hle hk, LT.lt.le⟩
+    simp [modifiedIC0Truncate, vecMulVec_apply, hk, h]
+
+/-- A positive-diagonal factor satisfying the modified IC(0) equations is exactly the
+output of the column recurrence for a symmetric input. -/
+theorem modifiedIC0Factor_eq_of_spec {A G : Mat} (hA : A.IsSymm)
+    (hG : modifiedIncompleteCholesky A G) (hdiag : ∀ i, 0 < G i i) :
+    modifiedIC0Factor A = .ok G := by
+  have hrun (k : ℕ) (hk : k ≤ n) :
+      modifiedIC0FactorPrefix A k = .ok (modifiedIC0Truncate G k) := by
+    induction k with
+    | zero =>
+      change Except.ok 0 = .ok (modifiedIC0Truncate G 0)
+      rfl
+    | succ k ih =>
+      have hk' : k < n := Nat.lt_of_succ_le hk
+      rw [modifiedIC0FactorPrefix, ih hk'.le]
+      change (if h : k < n then modifiedIC0Step A (modifiedIC0Truncate G k) ⟨k, h⟩
+        else .ok (modifiedIC0Truncate G k)) = _
+      rw [dite_eq_left hk']
+      exact modifiedIC0Step_truncate hA hG hdiag ⟨k, hk'⟩
+  have hfull : modifiedIC0Truncate G n = G := by
+    ext i j
+    simp [modifiedIC0Truncate]
+  rw [modifiedIC0Factor, hrun n le_rfl, hfull]
+
+/-- The modified column recurrence and the positive-diagonal row-sum specification agree. -/
+theorem modifiedIC0Factor_eq_ok_iff {A G : Mat} (hA : A.IsSymm) :
+    modifiedIC0Factor A = .ok G ↔ modifiedIncompleteCholesky A G ∧ ∀ i, 0 < G i i :=
+  ⟨modifiedIncompleteCholesky_recurrence hA, fun h => modifiedIC0Factor_eq_of_spec hA h.1 h.2⟩
+
+end
+
 end ElmanSilvesterWathen.Chapter02
