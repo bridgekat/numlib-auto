@@ -556,6 +556,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowAdjointWeight
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowHessianRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowCoerciveVolume
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowVariableWind
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowVariableRobin
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.FlowLineSmoothing
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareStreamlineLevels
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareHorizontalStreamlineHierarchy
@@ -920,6 +921,10 @@ line sweeps give two-grid and V-cycle contraction with a level-dependent sweep c
 on sufficiently fine levels. Given conforming fitted outflow refinements, the same
 line relaxation applies and the resolved half-square levels share a physical
 coarse inverse approximation bound.
+On the half-square, a smooth outlet-dependent weight converts the adjoint
+Robin flux into the homogeneous Neumann condition of the mixed Poisson
+solve. This gives both Hessian estimates for smooth solenoidal winds
+with nonnegative and possibly variable normal speed on the outlet.
 For grid-aligned semicoarsening the matrix-dependent transfers give a uniform
 normalized inverse defect estimate. Restoring the horizontal stencil scale gives
 the physical upwind bound. The tensor two-grid iteration with half-damped
@@ -1083,6 +1088,7 @@ GMRES bound for exact invertible block preconditioning.
 | §7.3.4 Galerkin regularity | `Chapter07.GalerkinDirichletRegularity` | Continuous primal and adjoint Hessian bounds for smooth divergence-free wind on the fully Dirichlet unit square |
 | §7.3.4, natural outlet | `Chapter07.OutflowHessianRegularity` | Continuous primal and adjoint Hessian bounds on the half-square with constant horizontal wind, essential inlet and walls, and a natural right outlet |
 | §7.3.4, tangent variable wind | `Chapter07.OutflowVariableWind` | Half-square primal and adjoint Hessian bounds for arbitrary smooth solenoidal perturbations tangent to the outlet |
+| §7.3.4, variable Robin outlet | `Chapter07.OutflowVariableRobin` | Exact half-square Sobolev conjugation, physical Robin trace, and primal and adjoint Hessian regularity for a coercive wind with a smooth outlet profile |
 | §7.3.4 Perturbation V-cycle | `Chapter07.SquarePerturbationVCycle`, `Chapter07.SquareSolenoidalVCycle`, `Chapter07.SquareDivergentVCycle` | Fully Dirichlet dyadic square, bounded weak drift, and a coercive depth-uniform gradient-energy rate |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
 | §8.2 Weak formulation | `Chapter08.Section02`, `Chapter08.StrongToWeak`, `Chapter08.ContinuousSmallData`, `Chapter08.PerturbationEnergy`, `Chapter08.OptimalConstants`, `Chapter08.StabilityEigenmodes` | Weak equations, optimal constants, and stability |

@@ -74,6 +74,13 @@ private theorem outflowMultiplier_grad {m : V → ℝ} (hm : IsContDiffConstOffC
   exact (SobolevEuclidean.hasWeakIteratedLineDerivOn_fn_single (mulConstOffCompactL hm u) i).ae_eq
     (h.congr_ae (fn_mulConstOffCompactL hm u).symm (EventuallyEq.rfl))
 
+/-- The first weak derivative of a smooth Sobolev multiplier satisfies the product rule. -/
+theorem outflowMultiplier_weakDeriv {m : V → ℝ} (hm : IsContDiffConstOffCompact 1 m)
+    (u : H₁[Ω]) (i : Fin 2) :
+    (d (mulConstOffCompactL hm u) i : V → ℝ) =ᵐ[μ[Ω]] fun x =>
+      m x * d u i x + fderiv ℝ m x (EuclideanSpace.single i 1) * fn u x :=
+  outflowMultiplier_grad hm u i
+
 /-- Multiplication by the smooth weight commutes with the restricted
 physical trace. This applies in particular to the three essential walls. -/
 theorem outflowMultiplier_trace {B : BoundaryData Ω} (T : B.TraceFamily)

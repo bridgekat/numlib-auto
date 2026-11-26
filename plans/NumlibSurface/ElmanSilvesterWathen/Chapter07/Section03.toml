@@ -73,12 +73,12 @@ id = "convectionDiffusionOutflowHessianRegularity_variableWind"
 kind = "theorem"
 source = 'elman2014finite, §7.3.4, continuous regularity and outflow'
 desc = """
-On the half-square, the primal and adjoint regularity bounds now hold for
-arbitrary smooth solenoidal perturbations tangent to the outlet. The adjoint
-keeps the constant normal Robin coefficient. Allow a variable normal
-component on the outlet, quantify the diffusivity dependence, and extend the
-geometry to other coordinate rectangles with whole-side conditions and to
-domains with other corner angles or interior Dirichlet–Neumann junctions.
+The half-square conjugation treats smooth variable outlet profiles under
+coercivity. Extend the regularity estimates to lower regularity of the
+outlet profile, quantify diffusivity dependence, and extend the geometry
+to other coordinate rectangles with whole-side conditions and to domains
+with other corner angles or interior Dirichlet–Neumann junctions.
 """
 deps = ["convectionDiffusionOutflowHessianRegularity",
-        "convectionDiffusionOutflowHessianRegularity_tangentVariableWind"]
+        "convectionDiffusionOutflowHessianRegularity_tangentVariableWind",
+        "convectionDiffusionOutflowHessianRegularity_nonnegativeOutlet"]

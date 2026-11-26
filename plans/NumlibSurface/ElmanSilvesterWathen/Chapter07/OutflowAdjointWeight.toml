@@ -27,3 +27,7 @@ source = 'elman2014finite, §7.3.4, compatibility of the Sobolev multipliers'
 [[node]]
 id = "rectangularOutflow_weighted_outlet"
 source = 'elman2014finite, §7.3.4, exact exponential transport of the outlet condition'
+
+[[node]]
+id = "outflowMultiplier_weakDeriv"
+source = 'elman2014finite, §7.3.4, coordinate product rule for the physical Sobolev multiplier'
