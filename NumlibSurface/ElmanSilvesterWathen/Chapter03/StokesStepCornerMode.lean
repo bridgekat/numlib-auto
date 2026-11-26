@@ -1211,6 +1211,32 @@ theorem remark_3_10_step_manufactured_corner :
     hf, hdiv, hweak,
     remark_3_10_step_exact_corner_mode_lower hα hα₁ u (ε := 1 / 4) (by norm_num) hlocal⟩
 
+/-- The physical cutoff velocity and pressure equal the original pair locally in the inner patch. -/
+theorem stokesStepCutoff_eq_mode_nhds (α : ℝ) {x : V}
+    (hx : x ∈ stepDomain ∩ Metric.ball (0 : V) (1 / 4)) :
+    stokesStepCutoffVelocity α =ᶠ[𝓝 x] stokesStepCornerVelocity α ∧
+      stokesStepCutoffPressure α =ᶠ[𝓝 x] stokesStepCornerPressure α :=
+  stepCutoff_eq_mode_nhds α hx
+
+/-- Both cutoff fields are smooth up to the closed physical step away from its vertex. -/
+theorem stokesStepCutoff_velocityPressure_contDiffAt {n : ℕ∞} (α : ℝ) {x : V}
+    (hx : x ∈ closure stepDomain) (hx₀ : x ≠ 0) :
+    ContDiffAt ℝ n (stokesStepCutoffVelocity α) x ∧
+      ContDiffAt ℝ n (stokesStepCutoffPressure α) x :=
+  ⟨stepCutoffVelocity_contDiffAt α hx hx₀, stepCutoffPressure_contDiffAt α hx hx₀⟩
+
+/-- The cutoff velocity and pressure vanish locally outside the outer cutoff circle. -/
+theorem stokesStepCutoff_outer_nhds (α : ℝ) {x : V} (hx : 1 / 2 < ‖x‖) :
+    stokesStepCutoffVelocity α =ᶠ[𝓝 x] 0 ∧ stokesStepCutoffPressure α =ᶠ[𝓝 x] 0 :=
+  stepCutoff_outer_nhds α hx
+
+/-- The physical cutoff velocity vanishes on the step boundary away from the vertex. -/
+theorem stokesStepCutoff_noSlip_nonzero {α : ℝ}
+    (ha : Real.sin (2 * (3 * Real.pi / 4) * α) = α) {x : V}
+    (hx : x ∈ frontier stepDomain) (hx₀ : x ≠ 0) :
+    stokesStepCutoffVelocity α x = 0 :=
+  stepCutoff_noSlip_nonzero ha hx hx₀
+
 end
 
 end ElmanSilvesterWathen.Chapter03

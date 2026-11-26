@@ -27,7 +27,10 @@ open scoped ContDiff Interval Laplacian Topology
 
 noncomputable section
 
-private theorem rectangleBalance {a b c d : ℝ} (hab : a < b) (hcd : c < d)
+/-- Integrating the two coordinate derivatives of a planar current over a
+rectangle gives the difference of its radial-side integrals when the other
+two side currents have equal endpoint values. -/
+theorem stepCornerRectangleBalance {a b c d : ℝ} (hab : a < b) (hcd : c < d)
     {J K H L : ℝ → ℝ → ℝ}
     (hJ : ContinuousOn J.uncurry (Icc a b ×ˢ Icc c d))
     (hH : ContinuousOn H.uncurry (Icc a b ×ˢ Icc c d))
@@ -355,7 +358,7 @@ theorem stokesStepStreamGreenFlux_annular_balance {u v f g : V → ℝ} {a b : �
     (radial_hasDerivAt (hdata.regular r (Ioo_subset_Icc_self hr) θ hθ)).differentiableAt.hasDerivAt
   have hT (r : ℝ) (hr : r ∈ Icc a b) (θ : ℝ) (hθ : θ ∈ Ioo (-β) β) :=
     (angular_hasDerivAt (hdata.regular r hr θ (Ioo_subset_Icc_self hθ))).differentiableAt.hasDerivAt
-  have hrect := rectangleBalance hab (by linarith : -β < β)
+  have hrect := stepCornerRectangleBalance hab (by linarith : -β < β)
     (fun z hz ↦ (hcont z hz).1.continuousWithinAt)
     (fun z hz ↦ (hcont z hz).2.1.continuousWithinAt)
     (fun z hz ↦ (hcont z hz).2.2.continuousWithinAt)

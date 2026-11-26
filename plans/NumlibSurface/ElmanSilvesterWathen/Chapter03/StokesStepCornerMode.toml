@@ -83,3 +83,15 @@ id = 'stokesStepCutoff_memH1Zero'
 [[node]]
 id = 'remark_3_10_step_manufactured_corner'
 source = 'elman2014finite, Remark 3.10 and Example 3.1.2'
+
+[[node]]
+id = 'stokesStepCutoff_eq_mode_nhds'
+
+[[node]]
+id = 'stokesStepCutoff_velocityPressure_contDiffAt'
+
+[[node]]
+id = 'stokesStepCutoff_outer_nhds'
+
+[[node]]
+id = 'stokesStepCutoff_noSlip_nonzero'
