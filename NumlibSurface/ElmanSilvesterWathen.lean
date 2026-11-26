@@ -615,6 +615,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityConductiveEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityDiscreteStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityPCDSpectrum
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLSCSpectrum
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityNodalVelocity
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityNodalLSC
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityExtrapolatedWind
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavitySteadyEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLateralSteady
@@ -901,6 +903,7 @@ GMRES bound for exact invertible block preconditioning.
 | §11.1 Stationary heat | `Chapter11.CavityHeatMaximumPrinciple` | Weak maximum principle |
 | §11.2 Weak and discrete formulations | `Chapter11.Section02` | Physical Green identities and coupled steps |
 | §11.3 Iterative solvers | `Chapter11.Section03`, `Chapter11.CavityDiscreteStability`, `Chapter11.CavityPCDSpectrum`, `Chapter11.CavityLSCSpectrum` | Fitted cavity step and exact-block PCD and LSC spectra |
+| §11.3 Nodal LSC | `Chapter11.CavityNodalVelocity`, `Chapter11.CavityNodalLSC` | Physical mass comparisons and mesh-scaled exact-block spectrum |
 
 ## Conventions
 

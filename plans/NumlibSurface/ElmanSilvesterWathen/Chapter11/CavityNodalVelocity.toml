@@ -1,0 +1,53 @@
+namespace = "ElmanSilvesterWathen.Chapter11"
+
+[[node]]
+id = 'cavityQ2_dirichletSides_eq_frontier'
+source = 'elman2014finite, §11.3, physical whole-side cavity boundary'
+
+[[node]]
+id = 'CavityQ2FreeNode'
+source = 'elman2014finite, (11.27), free physical velocity node'
+
+[[node]]
+id = 'cavityQ2FreeNode_mem_cavity'
+source = 'elman2014finite, (11.27), retained nodes lie in the cavity interior'
+
+[[node]]
+id = 'cavityQ2FreeNodeFintype'
+source = 'elman2014finite, (11.27), finite free nodal numbering'
+
+[[node]]
+id = 'cavityQ2FreeNodeDecidableEq'
+source = 'elman2014finite, (11.27), equality in the free nodal numbering'
+
+[[node]]
+id = 'cavityQ2FreeNodes'
+source = 'elman2014finite, (11.27), embedding into global tensor nodes'
+
+[[node]]
+id = 'cavityQ2ComponentSpace_eq_velocity'
+source = 'elman2014finite, (11.27), spanning the full homogeneous velocity space'
+
+[[node]]
+id = 'cavityQ2NodalVelocityBasis'
+source = 'elman2014finite, (11.27), homogeneous conforming Cartesian nodal basis'
+
+[[node]]
+id = 'cavityQ2NodalVelocityBasis_apply'
+source = 'elman2014finite, (11.27), physical scalar shape in its chosen velocity component'
+
+[[node]]
+id = 'cavityQ2NodalVelocityMass_diagonalBounds'
+source = 'elman2014finite, (9.45) and §11.3, uniform actual velocity mass comparison'
+
+[[node]]
+id = 'cavityQ2NodalVelocityMass_eq_blockDiagonal'
+source = 'elman2014finite, (11.27), physical principal scalar masses'
+
+[[node]]
+id = 'cavityQ2_meshSize_le'
+source = 'elman2014finite, §11.3, physical cavity mesh-size ceiling'
+
+[[node]]
+id = 'cavityQ2NodalVelocity_inverse_family'
+source = 'elman2014finite, §11.3, uniform physical Q2 inverse estimate in nodal coefficients'
