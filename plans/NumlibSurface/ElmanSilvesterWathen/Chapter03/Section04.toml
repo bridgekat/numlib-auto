@@ -48,8 +48,14 @@ flat bottom and common roof y = 1 + t x for |t| ≤ 1/2 gives a compact
 normalized class. The positive Jacobian and angle margins hold on the
 closed class. Exact physical center and common-midpoint divergence rows
 prove the constant-pressure kernel at every slope, including the limits.
-Compact stability of general shape-regular equivalence classes with
-freely varying quadrilateral vertices remains open.
+Around a stable enclosed patch, every actual fitted patch in a sufficiently
+small open vertex ball with the same nodal incidence is stable. Every
+slope of the constructed trapezoid pair supplies a concrete center.
+For a proper metric fitted family the small closed parameter ball has
+one physical inf–sup constant. The four actual matrix forms are continuous
+on first-countable Hausdorff fitted parameter spaces.
+Construct additional four-cell centers and admissible normalized families
+to cover general shape-regular equivalence classes.
 '''
 source = 'elman2014finite, Lemma 3.7, (3.121)'
 deps = ["macroelementsAndProjection", "macroelementStability",
@@ -57,6 +63,9 @@ deps = ["macroelementsAndProjection", "macroelementStability",
         "macroelementStability_uniform_localDivergenceTest_of_compact_matrices",
         "stokesBilinearMacroelement_uniform_localDivergenceTest",
         "trapezoidPair_concrete_uniform_localDivergenceTest",
+        "trapezoidPair_exists_vertexBall_stable",
+        "stokesBilinearMacroelement_continuous_forms",
+        "stokesBilinearMacroelement_uniform_localDivergenceTest_near",
         "stokesQuadrilateralMacroelement_uniform_localDivergenceTest_of_normalizedFamily",
         "stokesRectQ2Q1_twoCell_localDivergenceTest"]
 
