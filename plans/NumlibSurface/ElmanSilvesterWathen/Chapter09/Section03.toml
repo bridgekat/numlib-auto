@@ -9,25 +9,6 @@ id = "navierStokesRelativeStopping"
 source = 'elman2014finite, Eq. (9.62) and preceding/following text'
 
 [[node]]
-id = "theorem_9_9"
-kind = "theorem"
-source = 'elman2014finite, Theorem 9.9 and Eq. (9.63)'
-desc = '''
-The fitted rectangular Taylor–Hood case has a mesh-uniform modulus annulus for bounded
-conservative tangential pressure winds at positive viscosity, with common velocity
-accretivity and continuity bounds and matched mean-zero pressure operators.
-On a fixed fitted rectangular outlet the actual completed full-pressure PCD action
-also has a mesh-uniform modulus annulus for bounded solenoidal winds with opposite
-normal signs on the outlet and its complement, using the physical stiffness and mass
-comparisons. The result tracks this mixed-boundary extension of the enclosed theorem.
-For a stable enclosed-flow mixed discretization with C=0, assume uniform vᵀFv≥η vᵀAv for some η>0, F_p and A_p assembled with the same pressure boundary conditions and the PCD choices of §9.2.1. Use the mean-free pressure coordinate space or a consistent quotient, excluding the hydrostatic null mode. For M_S=QF_p⁻¹A_p the pencil (K,[F,Bᵀ;0,−M_S]) has c₁≤|λ|≤c₂ with c₁,c₂>0 depending on η and fixed problem/stability data, uniformly in h. Follow Loghin–Wathen [160], verifying their uniform stability hypotheses; arbitrary matrices satisfying (9.63) with arbitrary F_p,A_p do not suffice. For skew N, Picard permits η=ν. Do not infer a mesh-uniform finite-step residual bound from a modulus annulus alone for nonnormal matrices.
-'''
-deps = ["pressureConvectionDiffusionPreconditioner", "equation_9_8_spectrum",
-        "fittedRectanglePCD_smallWind_spectrum_annulus",
-        "fittedRectanglePCD_boundedWind_spectrum_annulus",
-        "fittedMixedPCD_solenoidal_spectrum_annulus"]
-
-[[node]]
 id = "equation_9_64"
 source = 'elman2014finite, Eqs. (9.64)–(9.65)'
 

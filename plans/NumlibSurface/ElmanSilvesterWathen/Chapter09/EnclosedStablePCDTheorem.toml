@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'enclosedPCDVolumeBasis'
+source = 'elman2014finite, Theorem 9.9, common auxiliary and physical pressure coordinates'
+
+[[node]]
+id = 'enclosedPCDVolumeBasis_mass'
+source = 'elman2014finite, Theorem 9.9, coincidence of the physical and auxiliary pressure masses'
+
+[[node]]
+id = 'theorem_9_9'
+source = 'elman2014finite, Theorem 9.9 and (9.63), complex generalized eigenvalue annulus for stable enclosed PCD'
