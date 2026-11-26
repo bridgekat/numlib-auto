@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesTriangleDualGraph_connected'
+source = 'elman2014finite, §§3.3.3, 3.4.1'
+
+[[node]]
+id = 'stokesTriangleP2P1_uniformInfSup_overlappingTriples'
+source = 'elman2014finite, §§3.3.3, 3.4.1'

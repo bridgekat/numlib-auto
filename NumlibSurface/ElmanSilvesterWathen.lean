@@ -182,6 +182,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodEdgeTest
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodMidpointMoments
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodThreeCell
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodOverlap
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodOverlapStability
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodOverlapGeometry
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodConnected
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodMacroPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodCoarseTransfer
@@ -781,6 +785,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.3 Mixed Galerkin approximation | `Chapter03.Section03`, `Chapter03.RectangularPMinusOneCoordinates`, `Chapter03.SimplexVelocityBubbles` | Saddle matrix, local kernels, cell flux, and simplicial velocity enrichments |
 | §3.3.3 | `Chapter03.TriangularP2StarBubbles` | Cubic bubbles and affine pressure pairing |
 | §3.3.3 | `Chapter03.TriangularP2StarStability` | Uniform enriched triangle inf–sup |
+| §§3.3.3 and 3.4.1 | `Chapter03.TriangularTaylorHoodConnected` | Uniform triangular Taylor–Hood inf–sup from overlapping triples |
 | §3.3.4 | `Chapter03.TetrahedralP2StarInteriorBubble` | Quartic bubble and pressure action |
 | §3.3 Rectangular assembly | `Chapter03.StokesTensorMappedAssembly` | Exact tensor Gauss assembly of the pressure mass and signed divergence |
 | §3.3.3 and (3.84) | `Chapter03.TriangularRedStokesLift` | Physical red-mesh jump bounds and exact affine coarse tests |
@@ -920,10 +925,12 @@ GMRES bound for exact invertible block preconditioning.
   cross in `Chapter03.CartesianPatchObstruction` refute the universal
   disjoint macroelement tiling assertions. The fitted enclosed Taylor–Hood
   bound uses overlapping neighboring cells and bounded aspect ratios.
-* **Sections 3.3.3 and 3.4.1** (reading). The triangular Taylor–Hood stability theorem
-  uses explicit local macroelement cover bounds. On a bounded connected Lipschitz
-  enclosure, the minimum-angle bound supplies the coarse divergence test.
-  See `ElmanSilvesterWathen.Chapter03.stokesTriangleP2P1_uniformInfSup_lipschitz`.
+* **Sections 3.3.3 and 3.4.1** (reading). For a bounded connected Lipschitz
+  enclosure, fitted conforming triangulations with at least three cells and a
+  common positive lower angle bound admit a uniform triangular Taylor–Hood
+  inf–sup constant. Overlapping triples control within-cell pressure fluctuations.
+  The coarse divergence test controls the cell averages.
+  See `Chapter03.TriangularTaylorHoodConnected`.
 * **Section 3.3.3, Figure 3.17** (typo). The pressure kernel in the attachment
   argument satisfies $B^T p=0$. The directed midpoint pressure pairing uses
   positive divergence, so its negative agrees with the source row convention.

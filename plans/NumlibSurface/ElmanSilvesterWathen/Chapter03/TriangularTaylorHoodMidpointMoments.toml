@@ -35,3 +35,7 @@ source = 'elman2014finite, §3.3.3, (3.97)–(3.99) and Figure 3.17'
 [[node]]
 id = 'StokesTriangleInteriorEdge.normalizedMidpointVelocity_row'
 source = 'elman2014finite, §3.3.3, (3.97)–(3.99) and Figure 3.17'
+
+[[node]]
+id = 'stokesTriangleP1Pressure_cell_affine'
+source = 'elman2014finite, §§3.3.3, 3.4.1'

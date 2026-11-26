@@ -11,3 +11,7 @@ source = 'elman2014finite, §3.3.3, Figure 3.17'
 [[node]]
 id = 'stokesTriangleP1ScaledDerivativeNorm_le_chain'
 source = 'elman2014finite, §3.3.3, Figure 3.17'
+
+[[node]]
+id = 'StokesTriangleInteriorEdge.midpointPressureMoment_length_mul_norm_sq'
+source = 'elman2014finite, §§3.3.3, 3.4.1'

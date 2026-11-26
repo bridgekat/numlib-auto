@@ -85,6 +85,15 @@ namespace StokesTriangleInteriorEdge
 
 variable (e : StokesTriangleInteriorEdge T) (w : T.polySpace 2 1)
 
+/-- The squared length-scaled norm of the physical midpoint moment is the
+sum of its squared values on the two length-scaled Cartesian unit directions. -/
+theorem midpointPressureMoment_length_mul_norm_sq :
+    (‖e.tangent‖ * ‖e.midpointPressureMoment w‖) ^ 2 =
+      ∑ a : Fin 2, (e.midpointPressureMoment w (‖e.tangent‖ • EuclideanSpace.single a 1)) ^ 2 := by
+  rw [mul_pow, norm_derivative_eq_sqrt, Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _),
+    Finset.mul_sum]
+  simp only [map_smul, smul_eq_mul, mul_pow]
+
 private theorem sqrtArea_mul_tangent_le :
     Real.sqrt A[e.left] * |D[w, e.left] e.tangent| ≤
       6 * (‖e.tangent‖ * ‖e.midpointPressureMoment w‖) := by

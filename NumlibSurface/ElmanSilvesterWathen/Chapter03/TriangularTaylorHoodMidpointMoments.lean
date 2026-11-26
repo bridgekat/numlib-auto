@@ -42,7 +42,9 @@ def stokesTriangleP1CellDerivative (w : T.polySpace 2 1) (i : T.elems) : V →L[
   (referencePressureDerivative (fun a => T.polySpaceRep 2 w (i.val a))).comp
     (T.linearPart i).symm.toContinuousLinearMap
 
-private theorem pressureCell_affine (w : T.polySpace 2 1) (i : T.elems) {x : V}
+/-- The affine pressure piece is its value at vertex zero plus its
+physical directional derivative applied to the displacement from that vertex. -/
+theorem stokesTriangleP1Pressure_cell_affine (w : T.polySpace 2 1) (i : T.elems) {x : V}
     (hx : x ∈ T.closedK i) :
     T.polySpaceRep 2 w x =
       T.polySpaceRep 2 w (i.val 0) + stokesTriangleP1CellDerivative T w i (x - i.val 0) := by
@@ -56,8 +58,8 @@ the two physical endpoint pressures. -/
 theorem stokesTriangleP1CellDerivative_edge (w : T.polySpace 2 1) (i : T.elems) (a b : Fin 3) :
     stokesTriangleP1CellDerivative T w i (i.val b - i.val a) =
       T.polySpaceRep 2 w (i.val b) - T.polySpaceRep 2 w (i.val a) := by
-  have ha := pressureCell_affine T w i (T.vertex_mem_closedK i a)
-  have hb := pressureCell_affine T w i (T.vertex_mem_closedK i b)
+  have ha := stokesTriangleP1Pressure_cell_affine T w i (T.vertex_mem_closedK i a)
+  have hb := stokesTriangleP1Pressure_cell_affine T w i (T.vertex_mem_closedK i b)
   rw [show i.val b - i.val a = (i.val b - i.val 0) - (i.val a - i.val 0) by abel, map_sub]
   linarith only [ha, hb]
 
@@ -129,7 +131,7 @@ theorem stokesTriangleP1CellDerivative_ae (w : T.polySpace 2 1) (i : T.elems) (a
     refine ((T.fn_ae_eq_polySpaceRep 2 w).filter_mono
       (ae_mono (Measure.restrict_mono (T.K_subset i) le_rfl))).trans ?_
     filter_upwards [ae_restrict_mem (T.isOpen_K i).measurableSet] with x hx
-    exact pressureCell_affine T w i (T.K_subset_closedK i hx)
+    exact stokesTriangleP1Pressure_cell_affine T w i (T.K_subset_closedK i hx)
   refine ((StokesElementPartition.ofTriangulation T).weakDeriv_eq_fderiv
     i (w : H[Ω]) hg.contDiffOn hw a).trans ?_
   filter_upwards with x

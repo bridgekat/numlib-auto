@@ -128,14 +128,13 @@ The midpoint rows (3.97)–(3.99), the adjacent triangle kernel, and both
 three-cell configurations of Figure 3.17 are proved. Physical averaging and
 transverse midpoint flux correction give a uniform coarse divergence test
 for any macroelement partition on angle-regular fitted triangulations of
-bounded connected Lipschitz domains. The conforming P₂–P₁ pair is uniformly
-stable under the quantitative macroelement cover conditions, and P₂–P₀ is
-uniformly stable in the mean-zero gauge. Derive Taylor–Hood stability on
-admissible meshes beyond the cover estimates, including boundary fans.
-A conforming nonagon refutes the disjoint 3–5 cell partition reduction.
-The exact directed midpoint identities control the three physical cell gradients
-from two length-weighted shared-side moments with a shape-uniform constant.
-Quantify the overlap for a cover of the mesh.
+bounded connected Lipschitz domains. The conforming P₂–P₁ pair has a uniform
+inf–sup bound on any such fitted conforming mesh with at least three cells.
+The whole-edge dual graph is connected, and overlapping triples provide a
+uniformly bounded cover. A conforming nonagon refutes the disjoint 3–5 cell
+partition reduction. The directed midpoint identities control the three
+physical cell gradients from two length-weighted shared-side moments with a
+shape-uniform constant. P₂–P₀ is uniformly stable in the mean-zero gauge.
 The hybrid continuous-linear plus cell-constant pressure pair is uniformly
 stable under the same local cover estimates, with the two independent
 constant modes in the separate ungauged pressure fields. A corner hat
@@ -156,6 +155,7 @@ lift and extend beyond the red-refinement geometry.
 source = 'elman2014finite, §3.3.3, (3.97)–(3.99)'
 deps = ['macroelementStability', 'finrank_stokesTriangleP2Star',
         'stokesTriangleP2P1_uniformInfSup_lipschitz', 'stokesTriangleP2P0_uniformInfSup_lipschitz',
+        'stokesTriangleP2P1_uniformInfSup_overlappingTriples',
         'stokesTriangleP2Hybrid_uniformInfSup_lipschitz',
         'stokesNonagonHybrid_no_infSup',
         'stokesNonagon_no_small_macroelementPartition',
