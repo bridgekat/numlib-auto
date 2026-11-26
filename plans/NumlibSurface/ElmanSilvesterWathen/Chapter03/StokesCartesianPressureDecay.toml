@@ -43,3 +43,43 @@ source = 'elman2014finite, (3.155), physical pressure mass energy'
 [[node]]
 id = 'remark_3_31_square_condition'
 source = 'elman2014finite, Remark 3.31, smallest positive mode and condition divergence'
+
+[[node]]
+id = "q1p0SquareEnvelopePressure"
+source = 'elman2014finite, Remark 3.31'
+
+[[node]]
+id = "q1p0SquareEnvelopePressure_work_sq_le"
+source = 'elman2014finite, Remark 3.31'
+
+[[node]]
+id = "q1p0SquareEnvelopePressure_schur_le"
+source = 'elman2014finite, Remark 3.31'
+
+[[node]]
+id = "q1p0SquareEnvelopePressure_gauge"
+source = 'elman2014finite, Remark 3.31'
+
+[[node]]
+id = "q1p0SquareCenteredColumn"
+source = 'elman2014finite, Remark 3.31'
+
+[[node]]
+id = "q1p0SquareLinearEnvelope_rayleigh"
+source = 'elman2014finite, Remark 3.31'
+
+[[node]]
+id = "remark_3_31_square_quadratic_condition"
+source = 'elman2014finite, Remark 3.31'
+
+[[node]]
+id = "stokesQ1P0SquareSchur_kernel_finrank"
+source = 'elman2014finite, Remark 3.31'
+
+[[node]]
+id = "q1p0SquareEnvelopePressure_minmax"
+source = 'elman2014finite, Remark 3.31'
+
+[[node]]
+id = "q1p0Square_blockEnvelope_lowEigenvalue"
+source = 'elman2014finite, Remark 3.31'

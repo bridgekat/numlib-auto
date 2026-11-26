@@ -608,6 +608,650 @@ theorem remark_3_31_square_condition {n m : ℕ} (hn : n + 1 = m + m) :
     _ ≤ (3 / 32 : ℝ) / μ := div_le_div_of_nonneg_left (by norm_num) hμ.1.2 hμup
     _ ≤ _ := div_le_div_of_nonneg_right hΛ hμ.1.2.le
 
+
+/-- A checkerboard modulated by arbitrary column amplitudes. -/
+def q1p0SquareEnvelopePressure {n : ℕ} (f : Fin (n + 1) → ℝ) (i : Cells n) : ℝ :=
+  q1p0CartesianCheckerboard n n i * f i.1
+
+private def envelopeJump {n : ℕ} (f : Fin (n + 1) → ℝ) (i : Fin n) : ℝ :=
+  f i.castSucc - f i.succ
+
+private theorem envelope_stencil {n : ℕ} (h : ℝ) (f : Fin (n + 1) → ℝ)
+    (i j : Fin n) :
+    q1p0CartesianPressureTranspose h h (q1p0SquareEnvelopePressure f) (i, j) 0 = 0 ∧
+      q1p0CartesianPressureTranspose h h (q1p0SquareEnvelopePressure f) (i, j) 1 =
+        h * ((-1 : ℝ) ^ i.val * (-1) ^ j.val) * envelopeJump f i := by
+  constructor
+  · simp only [q1p0CartesianPressureTranspose, q1p0SquareEnvelopePressure,
+      q1p0CartesianCheckerboard, Matrix.cons_val_zero, pow_add, pow_one,
+      Fin.val_castSucc, Fin.val_succ, mul_neg, mul_one]
+    ring
+  · simp only [q1p0CartesianPressureTranspose, q1p0SquareEnvelopePressure, envelopeJump,
+      q1p0CartesianCheckerboard, Matrix.cons_val_one, Matrix.cons_val_zero, pow_add, pow_one,
+      Fin.val_castSucc, Fin.val_succ, mul_neg, mul_one]
+    ring
+
+private theorem square_vertical_sumEnergy_le {n : ℕ} (v : Fin n × Fin n → ℝ) :
+    (∑ i : Fin n, (fun j => v (i, j)) ⬝ᵥ (axisK n *ᵥ fun j => v (i, j))) ≤
+      3 * (v ⬝ᵥ (poissonSquareQ1Stencil n *ᵥ v)) := by
+  have hc := (square_stiffness_vertical_psd n).dotProduct_mulVec_nonneg v
+  simp only [star_trivial, sub_mulVec, dotProduct_sub, smul_mulVec, dotProduct_smul,
+    smul_eq_mul, square_vertical_quadratic] at hc
+  linarith only [hc]
+
+set_option maxHeartbeats 1700000 in
+-- The vertical edge estimate is summed before Cauchy–Schwarz is applied across columns.
+/-- The mixed work of a modulated checkerboard is controlled by the squared
+discrete jumps of its column amplitude. -/
+theorem q1p0SquareEnvelopePressure_work_sq_le {n : ℕ} (f : Fin (n + 1) → ℝ)
+    (u : Fin 2 → Fin n × Fin n → ℝ) :
+    let h : ℝ := 1 / ((n : ℝ) + 1)
+    (∑ i : Fin n, ∑ j : Fin n, ∑ a : Fin 2,
+      q1p0CartesianPressureTranspose h h (q1p0SquareEnvelopePressure f) (i, j) a *
+        u a (i, j)) ^ 2 ≤ ((3 / 4 : ℝ) * h) * (∑ i : Fin n, (f i.castSucc - f i.succ) ^ 2) *
+      (u 1 ⬝ᵥ (poissonSquareQ1Stencil n *ᵥ u 1)) := by
+  let h : ℝ := 1 / ((n : ℝ) + 1)
+  let a (i : Fin n) := envelopeJump f i * (-1 : ℝ) ^ i.val
+  let b (i : Fin n) := ∑ j : Fin n, (-1 : ℝ) ^ j.val * u 1 (i, j)
+  let E (i : Fin n) := (fun j => u 1 (i, j)) ⬝ᵥ (axisK n *ᵥ fun j => u 1 (i, j))
+  let K := u 1 ⬝ᵥ (poissonSquareQ1Stencil n *ᵥ u 1)
+  let Q := ∑ i : Fin n, (envelopeJump f i) ^ 2
+  have hQ : 0 ≤ Q := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have ha (i : Fin n) : (a i) ^ 2 = (envelopeJump f i) ^ 2 := by
+    simp only [a, mul_pow, sign_sq, mul_one]
+  have hrow (i j : Fin n) :
+      (∑ k : Fin 2, q1p0CartesianPressureTranspose h h
+        (q1p0SquareEnvelopePressure f) (i, j) k * u k (i, j)) =
+        h * (a i * ((-1 : ℝ) ^ j.val * u 1 (i, j))) := by
+    rw [Fin.sum_univ_two, (envelope_stencil h f i j).1,
+      (envelope_stencil h f i j).2]
+    unfold a
+    ring
+  have hwork :
+      (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin 2,
+        q1p0CartesianPressureTranspose h h (q1p0SquareEnvelopePressure f) (i, j) k *
+          u k (i, j)) = h * ∑ i, a i * b i := by
+    simp_rw [hrow, ← Finset.mul_sum, b]
+  have hC := Finset.sum_mul_sq_le_sq_mul_sq (s := Finset.univ) a b
+  simp_rw [ha] at hC
+  have hb : (∑ i, (b i) ^ 2) ≤ ((n : ℝ) + 1) / 4 * ∑ i, E i := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun i _ => alternating_axis_pairing_sq_le _
+  have hE : ∑ i, E i ≤ 3 * K := square_vertical_sumEnergy_le (u 1)
+  have hh : h * ((n : ℝ) + 1) = 1 :=
+    div_mul_cancel₀ 1 (by positivity)
+  have hcoeff : h ^ 2 * (((n : ℝ) + 1) / 4 * 3) = (3 / 4 : ℝ) * h := by
+    calc
+      _ = (3 / 4 : ℝ) * h * (h * ((n : ℝ) + 1)) := by ring
+      _ = _ := by rw [hh, mul_one]
+  change (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin 2,
+    q1p0CartesianPressureTranspose h h (q1p0SquareEnvelopePressure f) (i, j) k *
+      u k (i, j)) ^ 2 ≤ ((3 / 4 : ℝ) * h) * Q * K
+  rw [hwork, mul_pow]
+  calc
+    _ ≤ h ^ 2 * (Q * (∑ i, (b i) ^ 2)) := mul_le_mul_of_nonneg_left hC (sq_nonneg _)
+    _ ≤ h ^ 2 * (Q * (((n : ℝ) + 1) / 4 * (3 * K))) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+        (hb.trans (mul_le_mul_of_nonneg_left hE (by positivity))) hQ) (sq_nonneg _)
+    _ = h ^ 2 * (((n : ℝ) + 1) / 4 * 3) * Q * K := by ring
+    _ = _ := by rw [hcoeff]
+
+
+set_option maxHeartbeats 1700000 in
+-- The pressure quotient uses the assembled two-component velocity matrix.
+/-- The envelope energy bounds the exact unstabilized Schur quadratic form. -/
+theorem q1p0SquareEnvelopePressure_schur_le {n : ℕ} (f : Fin (n + 1) → ℝ) :
+    let h : ℝ := 1 / ((n : ℝ) + 1)
+    let p := q1p0SquareEnvelopePressure f
+    let S := stokesPressureSchur (stokesQ1P0SquareVelocity n) (stokesQ1P0SquareDivergence n h)
+    p ⬝ᵥ (S *ᵥ p) ≤ ((3 / 4 : ℝ) * h) * ∑ i : Fin n, (f i.castSucc - f i.succ) ^ 2 := by
+  let h : ℝ := 1 / ((n : ℝ) + 1)
+  let A := stokesQ1P0SquareVelocity n
+  let B := stokesQ1P0SquareDivergence n h
+  let S := stokesPressureSchur A B
+  let p := q1p0SquareEnvelopePressure f
+  let C := ((3 / 4 : ℝ) * h) * ∑ i : Fin n, (envelopeJump f i) ^ 2
+  have hC : 0 ≤ C := by
+    dsimp [C]
+    apply mul_nonneg (by positivity)
+    exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have hA : A.PosDef := squareVelocity_posDef n
+  have hwork (x : Velocities n → ℝ) : (p ⬝ᵥ (B *ᵥ x)) ^ 2 ≤ C * (x ⬝ᵥ (A *ᵥ x)) := by
+    rw [squareDivergence_work, neg_sq]
+    refine (q1p0SquareEnvelopePressure_work_sq_le f (fun a ij => x ⟨a, ij⟩)).trans ?_
+    apply mul_le_mul_of_nonneg_left _ hC
+    rw [squareVelocity_quadratic]
+    apply Finset.single_le_sum
+      (f := fun a : Fin 2 =>
+        (fun i => x ⟨a, i⟩) ⬝ᵥ (poissonSquareQ1Stencil n *ᵥ fun i => x ⟨a, i⟩))
+      _ (Finset.mem_univ (1 : Fin 2))
+    intro a _
+    simpa using (poissonSquareQ1Stencil_posDef n).posSemidef.dotProduct_mulVec_nonneg
+      (fun j => x ⟨a, j⟩)
+  let g := Bᵀ *ᵥ p
+  let x := A⁻¹ *ᵥ g
+  have hx : A *ᵥ x = g := by
+    dsimp [x]
+    rw [mulVec_mulVec, mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp hA.isUnit), one_mulVec]
+  have hS : p ⬝ᵥ (S *ᵥ p) = g ⬝ᵥ x := stokesPressureSchur_quadratic A B p
+  have hb := hwork x
+  change (p ⬝ᵥ (stokesQ1P0SquareDivergence n h *ᵥ x)) ^ 2 ≤ _ at hb
+  rw [squareDivergence_work_transpose, hx, dotProduct_comm x] at hb
+  change (g ⬝ᵥ x) ^ 2 ≤ C * (g ⬝ᵥ x) at hb
+  change p ⬝ᵥ (S *ᵥ p) ≤ C
+  rw [hS]
+  by_cases hzero : g ⬝ᵥ x = 0
+  · exact hzero ▸ hC
+  · have hg : 0 < g ⬝ᵥ x := by
+      apply lt_of_le_of_ne _ (Ne.symm hzero)
+      rw [← hx, dotProduct_comm (A *ᵥ x) x]
+      simpa using hA.posSemidef.dotProduct_mulVec_nonneg x
+    apply (mul_le_mul_iff_right₀ hg).mp
+    simpa only [pow_two, mul_comm (g ⬝ᵥ x) C] using hb
+
+/-- A zero-mean column envelope on an even square grid is orthogonal to
+both physical null pressure modes. The exact mass is the one-dimensional
+amplitude mass times the column count. -/
+theorem q1p0SquareEnvelopePressure_gauge {n : ℕ} (he : Even (n + 1))
+    (f : Fin (n + 1) → ℝ) (hf : ∑ i, f i = 0) :
+    let h : ℝ := 1 / ((n : ℝ) + 1)
+    let p := q1p0SquareEnvelopePressure f
+    let A := stokesQ1P0SquareVelocity n
+    let B := stokesQ1P0SquareDivergence n h
+    let S := stokesPressureSchur A B
+    let Q := stokesQ1P0SquareMass n h
+    p ∈ stokesSchurGauge S Q ∧ p ⬝ᵥ (Q *ᵥ p) = h * ∑ i, (f i) ^ 2 := by
+  let h : ℝ := 1 / ((n : ℝ) + 1)
+  let p := q1p0SquareEnvelopePressure f
+  let A := stokesQ1P0SquareVelocity n
+  let B := stokesQ1P0SquareDivergence n h
+  let S := stokesPressureSchur A B
+  let Q := stokesQ1P0SquareMass n h
+  let c := q1p0CartesianCheckerboard n n
+  have hp : 0 < h := by positivity
+  have hQp : Q *ᵥ p = h ^ 2 • p := by
+    simp only [Q, stokesQ1P0SquareMass, smul_mulVec, one_mulVec]
+  have hprod (i j : Fin (n + 1)) :
+      p (i, j) = ((-1 : ℝ) ^ i.val * f i) * (-1 : ℝ) ^ j.val := by
+    simp only [p, q1p0SquareEnvelopePressure, q1p0CartesianCheckerboard, pow_add]
+    ring
+  have hzero : ∑ i, p i = 0 := by
+    rw [Fintype.sum_prod_type]
+    simp only [hprod, ← Finset.mul_sum, Fin.sum_neg_one_pow ℝ, ite_eq_left he, mul_zero,
+      Finset.sum_const_zero]
+  have hchecker : ∑ i, p i * c i = 0 := by
+    have hc (i j : Fin (n + 1)) : p (i, j) * c (i, j) = f i := by
+      change c (i, j) * f i * c (i, j) = f i
+      calc
+        _ = c (i, j) ^ 2 * f i := by ring
+        _ = _ := by rw [show c (i, j) ^ 2 = 1 from sign_sq _, one_mul]
+    rw [Fintype.sum_prod_type, Finset.sum_comm]
+    simp only [hc, hf, Finset.sum_const_zero]
+  constructor
+  · apply (mem_stokesSchurGauge S Q p).mpr
+    intro k hk
+    have hk' := (stokesPressureSchur_mulVec_eq_zero_iff (squareVelocity_posDef n) B k).mp hk
+    have hkT : q1p0CartesianPressureTranspose h h k = 0 := by
+      funext ij a
+      have ht := congrFun hk' ⟨a, ij⟩
+      change ((stokesQ1P0SquareDivergence n h)ᵀ *ᵥ k) ⟨a, ij⟩ = 0 at ht
+      rwa [squareDivergence_transpose, neg_eq_zero] at ht
+    have hkernel : ∀ i j, k (i, j) =
+        (k (0, 0) + k (1, 0)) / 2 + (k (0, 0) - k (1, 0)) / 2 * c (i, j) := by
+      have hn₀ : n ≠ 0 := by obtain ⟨r, hr⟩ := he; omega
+      obtain ⟨d, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn₀
+      exact (q1p0CartesianPressureTranspose_kernel (nx := d) (ny := d) hp.ne' hp.ne' k).mp hkT
+    let u := (k (0, 0) + k (1, 0)) / 2
+    let v := (k (0, 0) - k (1, 0)) / 2
+    have hz (j : Cells n) : k j * p j = u * p j + v * (p j * c j) := by
+      rw [show k j = u + v * c j from hkernel j.1 j.2]
+      ring
+    rw [hQp, dotProduct_smul, dotProduct]
+    simp only [hz, Finset.sum_add_distrib, ← Finset.mul_sum, hzero, hchecker, mul_zero, add_zero,
+      smul_zero]
+  · change p ⬝ᵥ (Q *ᵥ p) = h * ∑ i, (f i) ^ 2
+    rw [hQp, dotProduct_smul, dotProduct, Fintype.sum_prod_type, Finset.sum_comm]
+    have hsq (i j : Fin (n + 1)) : p (i, j) * p (i, j) = (f i) ^ 2 := by
+      change (c (i, j) * f i) * (c (i, j) * f i) = _
+      rw [← pow_two, mul_pow, show c (i, j) ^ 2 = 1 from sign_sq _, one_mul]
+    simp only [hsq, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+      Nat.cast_add, Nat.cast_one, smul_eq_mul]
+    have hh : h * ((n : ℝ) + 1) = 1 := div_mul_cancel₀ 1 (by positivity)
+    calc
+      _ = h * (h * ((n : ℝ) + 1)) * ∑ i, (f i) ^ 2 := by ring
+      _ = _ := by rw [hh, mul_one]
+
+
+private theorem sum_fin_value_real (n : ℕ) :
+    (∑ i : Fin n, (i.val : ℝ)) = (n : ℝ) * ((n : ℝ) - 1) / 2 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [Fin.sum_univ_castSucc]
+      simp only [Fin.val_castSucc, Fin.val_last, ih, Nat.cast_succ]
+      ring
+
+private theorem sum_fin_valueSq_real (n : ℕ) :
+    (∑ i : Fin n, (i.val : ℝ) ^ 2) =
+      (n : ℝ) * ((n : ℝ) - 1) * (2 * (n : ℝ) - 1) / 6 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [Fin.sum_univ_castSucc]
+      simp only [Fin.val_castSucc, Fin.val_last, ih, Nat.cast_succ]
+      ring
+
+/-- The column coordinate centered at the midpoint of an equally spaced grid. -/
+def q1p0SquareCenteredColumn (n : ℕ) (i : Fin (n + 1)) : ℝ := (i.val : ℝ) - (n : ℝ) / 2
+
+private theorem centeredColumn_sum (n : ℕ) : (∑ i, q1p0SquareCenteredColumn n i) = 0 := by
+  simp only [q1p0SquareCenteredColumn, Finset.sum_sub_distrib, sum_fin_value_real, Finset.sum_const,
+    Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
+  ring
+
+private theorem centeredColumn_sumSq (n : ℕ) :
+    (∑ i, (q1p0SquareCenteredColumn n i) ^ 2) = ((n : ℝ) + 1) * (n : ℝ) * ((n : ℝ) + 2) / 12 := by
+  have hsum (i : Fin (n + 1)) :
+      (q1p0SquareCenteredColumn n i) ^ 2 =
+        (i.val : ℝ) ^ 2 - (n : ℝ) * (i.val : ℝ) + ((n : ℝ) / 2) ^ 2 := by
+    unfold q1p0SquareCenteredColumn
+    ring
+  simp only [hsum, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+    sum_fin_value_real, sum_fin_valueSq_real, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+    nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
+  ring
+
+private theorem centeredColumn_jumpSq_sum (n : ℕ) :
+    (∑ i : Fin n,
+      (q1p0SquareCenteredColumn n i.castSucc - q1p0SquareCenteredColumn n i.succ) ^ 2) = n := by
+  have hf (i : Fin n) :
+      q1p0SquareCenteredColumn n i.castSucc - q1p0SquareCenteredColumn n i.succ = -1 := by
+    simp only [q1p0SquareCenteredColumn, Fin.val_castSucc, Fin.val_succ, Nat.cast_succ]
+    ring
+  simp [hf]
+
+set_option maxHeartbeats 1100000 in
+-- The mass normalization uses the exact second moment of the centered grid coordinates.
+/-- A linearly modulated checkerboard gives a nonzero physical pressure
+with Schur Rayleigh quotient at most $9h^2$ on every even square grid. -/
+theorem q1p0SquareLinearEnvelope_rayleigh {n : ℕ} (he : Even (n + 1)) :
+    let h : ℝ := 1 / ((n : ℝ) + 1)
+    let p := q1p0SquareEnvelopePressure (q1p0SquareCenteredColumn n)
+    let S := stokesPressureSchur (stokesQ1P0SquareVelocity n) (stokesQ1P0SquareDivergence n h)
+    let Q := stokesQ1P0SquareMass n h
+    p ∈ stokesSchurGauge S Q ∧ p ≠ 0 ∧
+      (p ⬝ᵥ (S *ᵥ p)) / (p ⬝ᵥ (Q *ᵥ p)) ≤ 9 * h ^ 2 := by
+  let h : ℝ := 1 / ((n : ℝ) + 1)
+  let p := q1p0SquareEnvelopePressure (q1p0SquareCenteredColumn n)
+  let S := stokesPressureSchur (stokesQ1P0SquareVelocity n) (stokesQ1P0SquareDivergence n h)
+  let Q := stokesQ1P0SquareMass n h
+  have hhpos : 0 < h := by positivity
+  have hn : 0 < n := by obtain ⟨m, hm⟩ := he; omega
+  have hnc : 0 < (n : ℝ) := by exact_mod_cast hn
+  have hh : h * ((n : ℝ) + 1) = 1 := div_mul_cancel₀ 1 (by positivity)
+  obtain ⟨hg, hm⟩ := q1p0SquareEnvelopePressure_gauge he
+    (q1p0SquareCenteredColumn n) (centeredColumn_sum n)
+  change p ⬝ᵥ (Q *ᵥ p) = h * ∑ i, (q1p0SquareCenteredColumn n i) ^ 2 at hm
+  rw [centeredColumn_sumSq] at hm
+  have hm' : p ⬝ᵥ (Q *ᵥ p) = (n : ℝ) * ((n : ℝ) + 2) / 12 := by
+    rw [hm]
+    calc
+      _ = (h * ((n : ℝ) + 1)) * ((n : ℝ) * ((n : ℝ) + 2) / 12) := by ring
+      _ = _ := by rw [hh, one_mul]
+  have hmass : 0 < p ⬝ᵥ (Q *ᵥ p) := by rw [hm']; positivity
+  refine ⟨hg, ?_, ?_⟩
+  · intro hp
+    change p = 0 at hp
+    rw [hp, zero_dotProduct] at hmass
+    exact lt_irrefl _ hmass
+  · change (p ⬝ᵥ (S *ᵥ p)) / (p ⬝ᵥ (Q *ᵥ p)) ≤ 9 * h ^ 2
+    rw [div_le_iff₀ hmass, hm']
+    have hb := q1p0SquareEnvelopePressure_schur_le (q1p0SquareCenteredColumn n)
+    rw [centeredColumn_jumpSq_sum] at hb
+    have hl : 1 ≤ h * ((n : ℝ) + 2) := by linarith only [hh, hhpos]
+    exact hb.trans (calc
+      _ = ((3 / 4 : ℝ) * h * (n : ℝ)) * 1 := by ring
+      _ ≤ ((3 / 4 : ℝ) * h * (n : ℝ)) * (h * ((n : ℝ) + 2)) :=
+        mul_le_mul_of_nonneg_left hl (by positivity)
+      _ = _ := by ring)
+
+set_option maxHeartbeats 850000 in
+-- The physical linear envelope is a positive-gauge test for the lowest pencil eigenvalue.
+/-- **Remark 3.31** has the sharper upper bound $9h^2$ on the least
+positive square-grid Schur eigenvalue and effective condition at least
+$1/(96h^2)$. -/
+theorem remark_3_31_square_quadratic_condition {n m : ℕ} (hn : n + 1 = m + m) :
+    let h : ℝ := 1 / ((n : ℝ) + 1)
+    let S := stokesPressureSchur (stokesQ1P0SquareVelocity n) (stokesQ1P0SquareDivergence n h)
+    let Q := stokesQ1P0SquareMass n h
+    ∃ μ Λ : ℝ,
+      IsLeast {t : ℝ | t ∈ pencilSpectrum S Q ∧ 0 < t} μ ∧
+        Λ ∈ pencilSpectrum S Q ∧ μ ≤ 9 * h ^ 2 ∧ 3 / 32 ≤ Λ ∧
+        1 / (96 * h ^ 2) ≤ Λ / μ := by
+  let h : ℝ := 1 / ((n : ℝ) + 1)
+  let A := stokesQ1P0SquareVelocity n
+  let B := stokesQ1P0SquareDivergence n h
+  let S := stokesPressureSchur A B
+  let Q := stokesQ1P0SquareMass n h
+  have hh : 0 < h := by positivity
+  obtain ⟨_, Λ, _, hΛspec, _, hΛ, _⟩ := remark_3_31_square_condition hn
+  obtain ⟨μ, hμ, hmin⟩ := stokesSchurGauge_leastPositive
+    (stokesPressureSchur_posSemidef (squareVelocity_posDef n) B) (squareMass_posDef n hh)
+    ⟨Λ, hΛspec, (by norm_num : 0 < (3 / 32 : ℝ)).trans_le hΛ⟩
+  obtain ⟨hp, hp₀, hquot⟩ := q1p0SquareLinearEnvelope_rayleigh (n := n) ⟨m, hn⟩
+  have hupper : μ ≤ 9 * h ^ 2 := (hmin.2 ⟨_, hp, hp₀, rfl⟩).trans hquot
+  refine ⟨μ, Λ, hμ, hΛspec, hupper, hΛ, ?_⟩
+  have hμpos : 0 < μ := hμ.1.2
+  calc
+    _ = (3 / 32 : ℝ) / (9 * h ^ 2) := by ring
+    _ ≤ (3 / 32 : ℝ) / μ :=
+      div_le_div_of_nonneg_left (by norm_num) hμpos hupper
+    _ ≤ Λ / μ := div_le_div_of_nonneg_right hΛ hμpos.le
+
+
+private def envelopeLinear (n : ℕ) : (Fin (n + 1) → ℝ) →ₗ[ℝ] Cells n → ℝ where
+  toFun := q1p0SquareEnvelopePressure
+  map_add' u v := by
+    funext i
+    simp [q1p0SquareEnvelopePressure, mul_add]
+  map_smul' t u := by
+    funext i
+    simp [q1p0SquareEnvelopePressure, mul_left_comm]
+
+private theorem envelopeLinear_injective (n : ℕ) : Function.Injective (envelopeLinear n) := by
+  intro u v h
+  funext i
+  have hv := congrFun h (i, 0)
+  change q1p0CartesianCheckerboard n n (i, 0) * u i =
+    q1p0CartesianCheckerboard n n (i, 0) * v i at hv
+  exact (mul_left_cancel₀ (pow_ne_zero _ (by norm_num : (-1 : ℝ) ≠ 0))) hv
+
+/-- The enclosed square-grid Schur kernel has exactly two independent pressure directions. -/
+theorem stokesQ1P0SquareSchur_kernel_finrank {n : ℕ} (hn : n ≠ 0) {h : ℝ} (hh : h ≠ 0) :
+    let S := stokesPressureSchur (stokesQ1P0SquareVelocity n) (stokesQ1P0SquareDivergence n h)
+    Module.finrank ℝ (LinearMap.ker S.mulVecLin) = 2 := by
+  obtain ⟨r, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
+  let n := r + 1
+  let A := stokesQ1P0SquareVelocity n
+  let B := stokesQ1P0SquareDivergence n h
+  let S := stokesPressureSchur A B
+  let c := q1p0CartesianCheckerboard n n
+  let F : (ℝ × ℝ) →ₗ[ℝ] Cells n → ℝ :=
+    { toFun := fun t i => t.1 + t.2 * c i
+      map_add' := fun x y => by
+        funext i
+        change x.1 + y.1 + (x.2 + y.2) * c i = (x.1 + x.2 * c i) + (y.1 + y.2 * c i)
+        ring
+      map_smul' := fun a t => by
+        funext i
+        change a * t.1 + (a * t.2) * c i = a * (t.1 + t.2 * c i)
+        ring }
+  have hc₀ : c (0, 0) = 1 := by norm_num [c, q1p0CartesianCheckerboard]
+  have hc₁ : c (1, 0) = -1 := by norm_num [c, q1p0CartesianCheckerboard, n]
+  have hfinj : Function.Injective F := by
+    intro x y hx
+    have ha := congrFun hx (0, 0)
+    have hb := congrFun hx (1, 0)
+    change x.1 + x.2 * c (0, 0) = y.1 + y.2 * c (0, 0) at ha
+    change x.1 + x.2 * c (1, 0) = y.1 + y.2 * c (1, 0) at hb
+    rw [hc₀] at ha
+    rw [hc₁] at hb
+    exact Prod.ext (by linarith) (by linarith)
+  have hT (q : Cells n → ℝ) :
+      S *ᵥ q = 0 ↔ q1p0CartesianPressureTranspose h h q = 0 := by
+    rw [stokesPressureSchur_mulVec_eq_zero_iff (squareVelocity_posDef n)]
+    constructor
+    · intro hq
+      funext ij a
+      have hz := congrFun hq ⟨a, ij⟩
+      change ((stokesQ1P0SquareDivergence n h)ᵀ *ᵥ q) ⟨a, ij⟩ = 0 at hz
+      rwa [squareDivergence_transpose, neg_eq_zero] at hz
+    · intro hq
+      funext ai
+      change ((stokesQ1P0SquareDivergence n h)ᵀ *ᵥ q) ai = 0
+      rw [squareDivergence_transpose, hq, Pi.zero_apply, Pi.zero_apply, neg_zero]
+  have hker : LinearMap.range F = LinearMap.ker S.mulVecLin := by
+    ext q
+    change (∃ t, F t = q) ↔ S *ᵥ q = 0
+    rw [hT, q1p0CartesianPressureTranspose_kernel (nx := r) (ny := r) hh hh]
+    constructor
+    · rintro ⟨t, rfl⟩ i j
+      change t.1 + t.2 * c (i, j) =
+        ((t.1 + t.2 * c (0, 0)) + (t.1 + t.2 * c (1, 0))) / 2 +
+          ((t.1 + t.2 * c (0, 0)) - (t.1 + t.2 * c (1, 0))) / 2 * c (i, j)
+      rw [hc₀, hc₁]
+      ring
+    · intro hq
+      refine ⟨((q (0, 0) + q (1, 0)) / 2, (q (0, 0) - q (1, 0)) / 2), ?_⟩
+      funext ij
+      exact (hq ij.1 ij.2).symm
+  change Module.finrank ℝ (LinearMap.ker S.mulVecLin) = 2
+  rw [← hker, LinearMap.finrank_range_of_inj hfinj, Module.finrank_prod]
+  simp
+
+set_option maxHeartbeats 2200000 in
+-- The trial subspace includes the two exact pressure kernel directions.
+/-- A low-energy column-amplitude subspace gives a min–max trial
+subspace of the same dimension in the positive pressure gauge. Adding the
+two exact kernel modes bounds the associated full-pencil eigenvalue. -/
+theorem q1p0SquareEnvelopePressure_minmax {n : ℕ} (he : Even (n + 1))
+    (E : Submodule ℝ (Fin (n + 1) → ℝ)) {L : ℝ} (hL : 0 ≤ L)
+    (hmean : ∀ f ∈ E, ∑ i, f i = 0)
+    (hjumps : ∀ f ∈ E, (∑ i : Fin n, (f i.castSucc - f i.succ) ^ 2) ≤
+      L * ∑ i, (f i) ^ 2) :
+    let h : ℝ := 1 / ((n : ℝ) + 1)
+    let B := stokesQ1P0SquareDivergence n h
+    let hs := stokesPressureSchur_posSemidef (squareVelocity_posDef n) B
+    let hq := squareMass_posDef n (by positivity : 0 < h)
+    ∃ i : Fin (Fintype.card (Cells n)),
+      i.val + (Module.finrank ℝ E + 2) = Fintype.card (Cells n) ∧
+        pencilEigenvalues hs.1 hq i ≤ (3 / 4 : ℝ) * L := by
+  let h : ℝ := 1 / ((n : ℝ) + 1)
+  let A := stokesQ1P0SquareVelocity n
+  let B := stokesQ1P0SquareDivergence n h
+  let S := stokesPressureSchur A B
+  let Q := stokesQ1P0SquareMass n h
+  have hpos : 0 < h := by positivity
+  have hn : n ≠ 0 := by obtain ⟨r, hr⟩ := he; omega
+  have hS := stokesPressureSchur_posSemidef (squareVelocity_posDef n) B
+  have hQ : Q.PosDef := squareMass_posDef n hpos
+  let U := E.map (envelopeLinear n)
+  let K := LinearMap.ker S.mulVecLin
+  have hU (p : Cells n → ℝ) (hp : p ∈ U) :
+      p ∈ stokesSchurGauge S Q ∧ p ⬝ᵥ (S *ᵥ p) ≤ (3 / 4 : ℝ) * L * (p ⬝ᵥ (Q *ᵥ p)) := by
+    obtain ⟨f, hf, rfl⟩ : ∃ f ∈ E, envelopeLinear n f = p := hp
+    let p := q1p0SquareEnvelopePressure f
+    obtain ⟨hg, hm⟩ := q1p0SquareEnvelopePressure_gauge he f (hmean f hf)
+    change p ⬝ᵥ (Q *ᵥ p) = h * ∑ i, (f i) ^ 2 at hm
+    refine ⟨hg, ?_⟩
+    change p ⬝ᵥ (S *ᵥ p) ≤ (3 / 4 : ℝ) * L * (p ⬝ᵥ (Q *ᵥ p))
+    rw [hm]
+    calc
+      _ ≤ ((3 / 4 : ℝ) * h) * ∑ i : Fin n, (f i.castSucc - f i.succ) ^ 2 :=
+        q1p0SquareEnvelopePressure_schur_le f
+      _ ≤ ((3 / 4 : ℝ) * h) * (L * ∑ i, (f i) ^ 2) :=
+        mul_le_mul_of_nonneg_left (hjumps f hf) (by positivity)
+      _ = _ := by ring
+  have hdis : Disjoint U K := by
+    apply Submodule.disjoint_def.mpr
+    intro p hpU hpK
+    have hq := (mem_stokesSchurGauge S Q p).mp (hU p hpU).1 p hpK
+    by_contra hp
+    have hq' := hQ.dotProduct_mulVec_pos hp
+    rw [star_trivial, hq] at hq'
+    exact lt_irrefl _ hq'
+  have hdimU : Module.finrank ℝ U = Module.finrank ℝ E := by
+    let e := Submodule.equivMapOfInjective _ (envelopeLinear_injective n) E
+    exact e.finrank_eq.symm
+  have hdimK : Module.finrank ℝ K = 2 :=
+    stokesQ1P0SquareSchur_kernel_finrank hn hpos.ne'
+  have hdim : Module.finrank ℝ (U ⊔ K : Submodule ℝ (Cells n → ℝ)) = Module.finrank ℝ E + 2 := by
+    have hd := Submodule.finrank_sup_add_finrank_inf_eq U K
+    rw [hdis.eq_bot, finrank_bot, add_zero, hdimU, hdimK] at hd
+    exact hd
+  have hcard : Module.finrank ℝ E + 2 ≤ Fintype.card (Cells n) := by
+    have hle := Submodule.finrank_le (U ⊔ K)
+    rw [hdim] at hle
+    simpa [Module.finrank_pi_fintype] using hle
+  let idx : Fin (Fintype.card (Cells n)) :=
+    ⟨Fintype.card (Cells n) - (Module.finrank ℝ E + 2), by omega⟩
+  refine ⟨idx, by dsimp [idx]; omega, (isLeast_pencilEigenvalues hS.1 hQ idx).2 ?_⟩
+  refine ⟨U ⊔ K, by dsimp [idx]; omega, ?_⟩
+  intro p hp hp₀
+  have hpositive : 0 < p ⬝ᵥ (Q *ᵥ p) := by simpa using hQ.dotProduct_mulVec_pos hp₀
+  obtain ⟨u, hu, k, hk, rfl⟩ := Submodule.mem_sup.mp hp
+  have hkS : S *ᵥ k = 0 := hk
+  have hexchange (A : Matrix (Cells n) (Cells n) ℝ) (x y : Cells n → ℝ) :
+      x ⬝ᵥ (A *ᵥ y) = (Aᵀ *ᵥ x) ⬝ᵥ y := by
+    rw [dotProduct_comm _ y]
+    simpa only [transpose_transpose] using dotProduct_transpose_mulVec Aᵀ x y
+  have hSq : (u + k) ⬝ᵥ (S *ᵥ (u + k)) = u ⬝ᵥ (S *ᵥ u) := by
+    rw [mulVec_add, hkS, add_zero, add_dotProduct, hexchange S k u,
+      (isHermitian_iff_isSymm.mp hS.1).eq, hkS, zero_dotProduct, add_zero]
+  have huQ : k ⬝ᵥ (Q *ᵥ u) = 0 := (mem_stokesSchurGauge S Q u).mp (hU u hu).1 k hkS
+  have hkQ : u ⬝ᵥ (Q *ᵥ k) = 0 := by
+    rw [hexchange Q u k, hQ.isSymm.eq, dotProduct_comm, huQ]
+  have hQn : 0 ≤ k ⬝ᵥ (Q *ᵥ k) := by simpa using hQ.posSemidef.dotProduct_mulVec_nonneg k
+  have hQq : u ⬝ᵥ (Q *ᵥ u) ≤ (u + k) ⬝ᵥ (Q *ᵥ (u + k)) := by
+    simp only [mulVec_add, add_dotProduct, dotProduct_add, huQ, hkQ, add_zero, zero_add]
+    linarith
+  simp only [star_trivial, RCLike.re_to_real]
+  rw [div_le_iff₀ hpositive, hSq]
+  exact (hU u hu).2.trans (mul_le_mul_of_nonneg_left hQq (by positivity))
+
+
+private def columnBlockIndex {n k m : ℕ} (h : n + 1 = k * m) (i : Fin (n + 1)) : Fin k :=
+  (finProdFinEquiv.symm (Fin.cast h i)).1
+
+private def columnBlockMap {n k m : ℕ} (h : n + 1 = k * m) :
+    (Fin k → ℝ) →ₗ[ℝ] Fin (n + 1) → ℝ where
+  toFun f i := f (columnBlockIndex h i)
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+private theorem columnBlockMap_injective {n k m : ℕ} (h : n + 1 = k * m) (hm : 0 < m) :
+    Function.Injective (columnBlockMap h) := by
+  intro f g hfg
+  funext j
+  have h := congrFun hfg (Fin.cast h.symm (finProdFinEquiv (j, ⟨0, hm⟩)))
+  change f (finProdFinEquiv.symm (Fin.cast _ (Fin.cast _ (finProdFinEquiv (j, ⟨0, hm⟩))))).1 =
+    g (finProdFinEquiv.symm (Fin.cast _ (Fin.cast _ (finProdFinEquiv (j, ⟨0, hm⟩))))).1 at h
+  simpa using h
+
+private theorem columnBlock_sum {n k m : ℕ} (h : n + 1 = k * m) (g : Fin k → ℝ) :
+    ∑ i : Fin (n + 1), g (columnBlockIndex h i) = (m : ℝ) * ∑ j, g j := by
+  let e : Fin (n + 1) ≃ Fin k × Fin m := (finCongr h).trans finProdFinEquiv.symm
+  change ∑ i : Fin (n + 1), g (e i).1 = _
+  rw [Equiv.sum_comp e (fun j => g j.1), Fintype.sum_prod_type]
+  simp [← Finset.mul_sum, nsmul_eq_mul]
+
+set_option maxHeartbeats 1900000 in
+-- Only the transitions between adjacent equal-width blocks can contribute jumps.
+private theorem columnBlock_jumpSq_sum_le {n k m : ℕ} (h : n + 1 = k * m)
+    (g : Fin k → ℝ) :
+    let f := columnBlockMap h g
+    (∑ i : Fin n, (f i.castSucc - f i.succ) ^ 2) ≤ 4 * ∑ j, (g j) ^ 2 := by
+  classical
+  let J := Finset.univ.filter fun i : Fin n => m ∣ i.val + 1
+  let l (i : Fin n) := columnBlockIndex h i.castSucc
+  let r (i : Fin n) := columnBlockIndex h i.succ
+  have hin (i : Fin n) : i ∈ J ↔ m ∣ i.val + 1 := by simp [J]
+  have hlv (i : Fin n) : (l i).val = i.val / m := rfl
+  have hrv (i : Fin n) : (r i).val = (i.val + 1) / m := rfl
+  have hstep (i : Fin n) (hi : i ∈ J) : (r i).val = (l i).val + 1 := by
+    rw [hlv, hrv, Nat.succ_div_of_dvd ((hin i).mp hi)]
+  have hjr : Set.InjOn r J := by
+    intro i hi j hj hij
+    have hd : (i.val + 1) / m = (j.val + 1) / m := by
+      simpa only [hrv] using congrArg Fin.val hij
+    have hleft := Nat.div_mul_cancel ((hin i).mp hi)
+    have hright := Nat.div_mul_cancel ((hin j).mp hj)
+    rw [hd] at hleft
+    exact Fin.ext (Nat.succ.inj (hleft.symm.trans hright))
+  have hjl : Set.InjOn l J := by
+    intro i hi j hj hij
+    have heb : r i = r j := by
+      apply Fin.ext
+      rw [hstep i hi, hstep j hj, hij]
+    exact hjr hi hj heb
+  have hz (i : Fin n) (hi : ¬ m ∣ i.val + 1) : l i = r i := by
+    apply Fin.ext
+    rw [hrv, hlv, Nat.succ_div_of_not_dvd hi]
+  have hg (b : Fin n → Fin k) (hb : Set.InjOn b J) :
+      (∑ i ∈ J, (g (b i)) ^ 2) ≤ ∑ j, (g j) ^ 2 := by
+    rw [← Finset.sum_image (f := fun j : Fin k => (g j) ^ 2) (fun i hi j hj h => hb hi hj h)]
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun _ _ _ => sq_nonneg _)
+  change (∑ i : Fin n, (g (l i) - g (r i)) ^ 2) ≤ 4 * ∑ j, (g j) ^ 2
+  rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun i : Fin n => m ∣ i.val + 1)]
+  rw [show (∑ i ∈ Finset.univ.filter (fun i : Fin n => ¬ m ∣ i.val + 1),
+      (g (l i) - g (r i)) ^ 2) = 0 by
+    refine Finset.sum_eq_zero fun i hi => ?_
+    rw [hz i (Finset.mem_filter.mp hi).2, sub_self, zero_pow (by decide)]]
+  rw [add_zero]
+  change (∑ i ∈ J, (g (l i) - g (r i)) ^ 2) ≤ _
+  calc
+    _ ≤ ∑ i ∈ J, (2 * (g (l i)) ^ 2 + 2 * (g (r i)) ^ 2) := by
+      refine Finset.sum_le_sum fun i _ => ?_
+      nlinarith only [sq_nonneg (g (l i) + g (r i))]
+    _ ≤ _ := by
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+      linarith only [hg l hjl, hg r hjr]
+
+private def blockSum (k : ℕ) : (Fin k → ℝ) →ₗ[ℝ] ℝ where
+  toFun g := ∑ j, g j
+  map_add' f g := by simp [Finset.sum_add_distrib]
+  map_smul' c g := by simp [Finset.mul_sum]
+
+private theorem blockSum_ker_finrank {k : ℕ} (hk : 0 < k) :
+    Module.finrank ℝ (LinearMap.ker (blockSum k)) = k - 1 := by
+  have hsurj : Function.Surjective (blockSum k) := by
+    intro c
+    refine ⟨fun _ => c / (k : ℝ), ?_⟩
+    have hk₀ : (k : ℝ) ≠ 0 := by positivity
+    simp [blockSum, nsmul_eq_mul, div_eq_mul_inv, hk₀, mul_left_comm]
+  have hd := LinearMap.finrank_range_add_finrank_ker (blockSum k)
+  rw [LinearMap.range_eq_top.mpr hsurj, finrank_top, Module.finrank_self] at hd
+  simp at hd
+  omega
+
+set_option maxHeartbeats 1600000 in
+-- The trial space has one arbitrary amplitude per block and one mean-zero condition.
+/-- On an even square grid of $k$ blocks each having $m$ columns, the
+Schur eigenvalue at the descending index for the bottom $k+1$ eigenvalues
+is at most $3/m$. The bottom two eigenvalues are the exact null modes. -/
+theorem q1p0Square_blockEnvelope_lowEigenvalue {n k m : ℕ}
+    (he : Even (n + 1)) (hgrid : n + 1 = k * m) (hk : 0 < k) (hm : 0 < m) :
+    let h : ℝ := 1 / ((n : ℝ) + 1)
+    let B := stokesQ1P0SquareDivergence n h
+    let hs := stokesPressureSchur_posSemidef (squareVelocity_posDef n) B
+    let hq := squareMass_posDef n (by positivity : 0 < h)
+    ∃ i : Fin (Fintype.card (Cells n)),
+      i.val + (k + 1) = Fintype.card (Cells n) ∧
+        pencilEigenvalues hs.1 hq i ≤ 3 / (m : ℝ) := by
+  let E := (LinearMap.ker (blockSum k)).map (columnBlockMap hgrid)
+  have hdim : Module.finrank ℝ E = k - 1 :=
+    (Submodule.equivMapOfInjective _ (columnBlockMap_injective hgrid hm) _).finrank_eq.symm.trans
+      (blockSum_ker_finrank hk)
+  have hmean (f : Fin (n + 1) → ℝ) (hf : f ∈ E) : ∑ i, f i = 0 := by
+    obtain ⟨g, hg, rfl⟩ : ∃ g ∈ LinearMap.ker (blockSum k), columnBlockMap hgrid g = f := hf
+    change ∑ i, g (columnBlockIndex hgrid i) = 0
+    change ∑ j, g j = 0 at hg
+    rw [columnBlock_sum, hg, mul_zero]
+  have hpos : 0 < (m : ℝ) := by exact_mod_cast hm
+  have hdiff (f : Fin (n + 1) → ℝ) (hf : f ∈ E) :
+      (∑ i : Fin n, (f i.castSucc - f i.succ) ^ 2) ≤
+        (4 / (m : ℝ)) * ∑ i, (f i) ^ 2 := by
+    obtain ⟨g, _, rfl⟩ : ∃ g ∈ LinearMap.ker (blockSum k), columnBlockMap hgrid g = f := hf
+    have hs : (∑ i, ((columnBlockMap hgrid g) i) ^ 2) = (m : ℝ) * ∑ j, (g j) ^ 2 :=
+      columnBlock_sum hgrid (fun j => (g j) ^ 2)
+    rw [hs, ← mul_assoc, div_mul_cancel₀ _ hpos.ne']
+    exact columnBlock_jumpSq_sum_le hgrid g
+  obtain ⟨i, hi, hbound⟩ := q1p0SquareEnvelopePressure_minmax he E
+    (show 0 ≤ (4 / (m : ℝ)) by positivity) hmean hdiff
+  rw [hdim] at hi
+  refine ⟨i, by omega, hbound.trans_eq ?_⟩
+  ring
+
 end
 
 end ElmanSilvesterWathen.Chapter03

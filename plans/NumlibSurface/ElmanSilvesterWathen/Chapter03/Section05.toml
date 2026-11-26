@@ -67,9 +67,10 @@ source = 'elman2014finite, §3.5.2, algebraic bounds in (3.190)–(3.191)'
 [[node]]
 id = 'remark_3_31'
 kind = 'theorem'
-desc = 'Enclosed fitted Cartesian Q₁–P₀ has exactly the constant and checkerboard pressure kernel. For even square grids, the least positive eigenvalue is at most 3h and the effective condition number at least 1/(32h). Establish corresponding upper bounds on the subsequent low positive modes and on the specified mixed-boundary meshes.'
+desc = 'Enclosed fitted Cartesian Q₁–P₀ has exactly the constant and checkerboard pressure kernel. On even square grids the least positive eigenvalue is at most 9h² and the effective condition number is at least 1/(96h²). For a partition into k equally wide column blocks, the first k−1 positive eigenvalues are at most 3kh. Establish further bounds on mixed-boundary meshes.'
 source = 'elman2014finite, Remark 3.31'
-deps = ["stokesQ1P0CartesianPressureKernel", "remark_3_31_square_condition"]
+deps = ["stokesQ1P0CartesianPressureKernel", "remark_3_31_square_condition",
+        "remark_3_31_square_quadratic_condition", "q1p0Square_blockEnvelope_lowEigenvalue"]
 
 [[node]]
 id = 'hpMixedStokesStability'
