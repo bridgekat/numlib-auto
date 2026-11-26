@@ -65,13 +65,6 @@ id = 'stokesStabilized_pencilSpectrum_bounds'
 source = 'elman2014finite, §3.5.2, algebraic bounds in (3.190)–(3.191)'
 
 [[node]]
-id = 'remark_3_30'
-kind = 'theorem'
-desc = 'For 3D shape-regular quasi-uniform tetrahedra or bricks with uniform ideal stabilization, the gauged bound has upper constant 2 for all-Dirichlet. The generic pointwise divergence estimate gives upper constant 4 with natural boundary, so the printed 3 needs an additional bound ‖div v‖²≤2‖∇v‖² or a sharper argument for the stated families.'
-source = 'elman2014finite, Remark 3.30'
-deps = ["theorem_3_29"]
-
-[[node]]
 id = 'remark_3_31'
 kind = 'theorem'
 desc = 'The physical Cartesian checkerboard annihilates the enclosed Q₁ nodal velocity tests and lies outside the constant-pressure line. This gives a second zero mode of the unstabilized pressure coupling. The reported O(h) behavior of the low positive modes and the outflow runs are numerical observations pending an analytic estimate for the stated families.'

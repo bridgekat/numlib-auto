@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stokesMixedBrick'
+source = 'elman2014finite, Remark 3.30, reference brick'
+
+[[node]]
+id = 'stokesMixedBrickVelocity'
+source = 'elman2014finite, Remark 3.30, trilinear test velocity'
+
+[[node]]
+id = 'stokesMixedBrickVelocity_left'
+source = 'elman2014finite, Remark 3.30, homogeneous essential face'
+
+[[node]]
+id = 'stokesMixedBrickMatrices'
+source = 'elman2014finite, Remark 3.30, assembled ideal stabilization'
+
+[[node]]
+id = 'stokesMixedBrickMatrices_ideal'
+source = 'elman2014finite, Remark 3.30, positivity and pressure-mass stabilization'
+
+[[node]]
+id = 'stokesMixedBrickMatrices_schurRatio'
+source = 'elman2014finite, Remark 3.30, exact mixed-boundary quotient'
+
+[[node]]
+id = 'remark_3_30'
+source = 'elman2014finite, Remark 3.30, correction of the mixed three-dimensional upper bound'
