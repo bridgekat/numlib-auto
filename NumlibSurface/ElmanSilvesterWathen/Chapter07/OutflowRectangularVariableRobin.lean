@@ -15,7 +15,7 @@ essential walls and the actual rectangular arclength traces.
 -/
 
 open Filter MeasureTheory Set SobolevMultiIndex TopologicalSpace
-open scoped ENNReal InnerProductSpace Laplacian Topology
+open scoped ENNReal NNReal InnerProductSpace Laplacian Topology
 
 namespace ElmanSilvesterWathen.Chapter07
 
@@ -547,14 +547,14 @@ private theorem robinDiv_bound {W : V → V} {C : ℝ} {x : V} (hb : ‖fderiv �
       exact hb
     _ = _ := by simp [Finset.sum_const, nsmul_eq_mul]
 
-private theorem robinDivFlux_bound {ε : ℝ} (hε : 0 ≤ ε)
+private theorem robinDivFlux_bound_of_div {ε : ℝ} (hε : 0 ≤ ε)
     {m : V → ℝ} (hm : IsContDiffConstOffCompact 2 m) {W : V → V} (hW : ContDiff ℝ 1 W)
     {C₀ C₁ C₂ W₀ W₁ : ℝ} {x : V}
     (hm₀ : ‖m x‖ ≤ C₀) (hm₁ : ∀ i, ‖fderiv ℝ m x (e i)‖ ≤ C₁)
     (hm₂ : ∀ i j, ‖fderiv ℝ (fun y ↦ fderiv ℝ m y (e i)) x (e j)‖ ≤ C₂)
-    (hw₀ : ‖W x‖ ≤ W₀) (hw₁ : ‖fderiv ℝ W x‖ ≤ W₁) :
+    (hw₀ : ‖W x‖ ≤ W₀) (hw₁ : ‖EuclideanSpace.div W x‖ ≤ W₁) :
     ‖EuclideanSpace.div (outflowRobinConjugateFlux ε m W) x‖ ≤
-      2 * ε * C₂ + 2 * C₁ * W₀ + 2 * C₀ * W₁ := by
+      2 * ε * C₂ + 2 * C₁ * W₀ + C₀ * W₁ := by
   have hgrad := (robinGradient_contDiff hm).differentiable one_ne_zero x
   have hmd := hm.contDiff.differentiable (by norm_num) x
   have hWd := hW.differentiable one_ne_zero x
@@ -569,20 +569,60 @@ private theorem robinDivFlux_bound {ε : ℝ} (hε : 0 ≤ ε)
     exact (norm_sum_le _ _).trans ((Finset.sum_le_sum fun i _ ↦ hm₂ i i).trans_eq
       (by simp [Finset.sum_const, nsmul_eq_mul]))
   have hg := robinGrad_bound hm₁
-  have hd := robinDiv_bound hw₁
   have h₁ : ‖ε * Δ m x‖ ≤ ε * (2 * C₂) := by
     rw [norm_mul, Real.norm_eq_abs, abs_of_nonneg hε]
     exact mul_le_mul_of_nonneg_left hlap hε
   have h₂ : ‖⟪gradient m x, W x⟫_ℝ‖ ≤ (2 * C₁) * W₀ :=
     (abs_real_inner_le_norm _ _).trans
       (mul_le_mul hg hw₀ (norm_nonneg _) ((norm_nonneg _).trans hg))
-  have h₃ : ‖m x * EuclideanSpace.div W x‖ ≤ C₀ * (2 * W₁) := by
+  have h₃ : ‖m x * EuclideanSpace.div W x‖ ≤ C₀ * W₁ := by
     rw [norm_mul]
-    exact mul_le_mul hm₀ hd (norm_nonneg _) ((norm_nonneg _).trans hm₀)
+    exact mul_le_mul hm₀ hw₁ (norm_nonneg _) ((norm_nonneg _).trans hm₀)
   calc
     _ ≤ ‖ε * Δ m x‖ + (‖⟪gradient m x, W x⟫_ℝ‖ + ‖m x * EuclideanSpace.div W x‖) :=
       (norm_add_le _ _).trans (add_le_add (le_refl _) (norm_add_le _ _))
     _ ≤ _ := by linarith only [h₁, h₂, h₃]
+
+private theorem robinConjugateLoad_norm_of_div {ε : ℝ} (hε : 0 ≤ ε)
+    {m : V → ℝ} (hm : IsContDiffConstOffCompact 2 m) {W : V → V} (hW : ContDiff ℝ 1 W)
+    {C₀ C₁ C₂ W₀ W₁ : ℝ}
+    (h₀ : 0 ≤ C₀) (h₁ : 0 ≤ C₁) (h₂ : 0 ≤ C₂) (hW₀ : 0 ≤ W₀) (hW₁ : 0 ≤ W₁)
+    (hm₀ : ∀ x ∈ (D : Set V), ‖m x‖ ≤ C₀)
+    (hm₁ : ∀ x ∈ (D : Set V), ∀ i, ‖fderiv ℝ m x (e i)‖ ≤ C₁)
+    (hm₂ : ∀ x ∈ (D : Set V), ∀ i j,
+      ‖fderiv ℝ (fun y ↦ fderiv ℝ m y (e i)) x (e j)‖ ≤ C₂)
+    (hw₀ : ∀ x ∈ (D : Set V), ‖W x‖ ≤ W₀)
+    (hw₁ : ∀ x ∈ (D : Set V), ‖EuclideanSpace.div W x‖ ≤ W₁) :
+    ‖outflowRectangleRobinConjugateLoad hL hH ε hm hW‖ ≤
+      4 * ε * C₁ + C₀ * W₀ + (2 * ε * C₂ + 2 * C₁ * W₀ + C₀ * W₁) := by
+  let J := outflowRobinConjugateFlux ε m W
+  let hJ := robinFlux_contDiff ε hm hW
+  let hX := robinDiffusionFlux_continuous ε hm
+  have hXb (x : V) (hx : x ∈ (D : Set V)) : ‖ε • gradient m x‖ ≤ 2 * ε * C₁ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hε]
+    exact (mul_le_mul_of_nonneg_left (robinGrad_bound (hm₁ x hx)) hε).trans_eq (by ring)
+  have hJb (x : V) (hx : x ∈ (D : Set V)) : ‖J x‖ ≤ 2 * ε * C₁ + C₀ * W₀ := by
+    refine (norm_add_le _ _).trans (add_le_add (hXb x hx) ?_)
+    rw [norm_smul]
+    exact mul_le_mul (hm₀ x hx) (hw₀ x hx) (norm_nonneg _) h₀
+  have hnJ := robinWindDerivative_norm hL hH hJ.continuous.continuousOn (by positivity) hJb
+  have hnX := robinWindDerivative_norm hL hH hX.continuousOn (by positivity) hXb
+  have hnD : ‖robinDivergenceLoad hL hH hJ‖ ≤ 2 * ε * C₂ + 2 * C₁ * W₀ + C₀ * W₁ := by
+    let C := 2 * ε * C₂ + 2 * C₁ * W₀ + C₀ * W₁
+    have hDc : Continuous (EuclideanSpace.div J) := by
+      unfold EuclideanSpace.div
+      exact continuous_finsetSum _ fun i _ ↦ (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.comp
+        ((hJ.continuous_fderiv one_ne_zero).clm_apply continuous_const)
+    apply ContinuousLinearMap.opNorm_le_bound _ (show 0 ≤ C by dsimp only [C]; positivity)
+    intro u
+    change ‖robinProduct hL hH hDc (V₂ u)‖ ≤ C * ‖u‖
+    exact (robinProduct_norm hL hH hDc (by positivity) (fun x hx ↦
+      robinDivFlux_bound_of_div hε hm hW (hm₀ x hx) (hm₁ x hx) (hm₂ x hx) (hw₀ x hx) (hw₁ x hx))
+      (V₂ u)).trans (mul_le_mul_of_nonneg_left (norm_fnL_apply_le _) (by positivity))
+  change ‖windDerivative D (closureWindLp B hJ.continuous.continuousOn) +
+    windDerivative D (closureWindLp B hX.continuousOn) + robinDivergenceLoad hL hH hJ‖ ≤ _
+  refine (norm_add_le _ _).trans (add_le_add ((norm_add_le _ _).trans (add_le_add hnJ hnX)) hnD
+    |>.trans_eq (by ring))
 
 private theorem robinConjugateLoad_norm {ε : ℝ} (hε : 0 ≤ ε)
     {m : V → ℝ} (hm : IsContDiffConstOffCompact 2 m) {W : V → V} (hW : ContDiff ℝ 1 W)
@@ -596,34 +636,10 @@ private theorem robinConjugateLoad_norm {ε : ℝ} (hε : 0 ≤ ε)
     (hw₁ : ∀ x ∈ (D : Set V), ‖fderiv ℝ W x‖ ≤ W₁) :
     ‖outflowRectangleRobinConjugateLoad hL hH ε hm hW‖ ≤
       4 * ε * C₁ + C₀ * W₀ + (2 * ε * C₂ + 2 * C₁ * W₀ + 2 * C₀ * W₁) := by
-  let J := outflowRobinConjugateFlux ε m W
-  let hJ := robinFlux_contDiff ε hm hW
-  let hX := robinDiffusionFlux_continuous ε hm
-  have hXb (x : V) (hx : x ∈ (D : Set V)) : ‖ε • gradient m x‖ ≤ 2 * ε * C₁ := by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hε]
-    exact (mul_le_mul_of_nonneg_left (robinGrad_bound (hm₁ x hx)) hε).trans_eq (by ring)
-  have hJb (x : V) (hx : x ∈ (D : Set V)) : ‖J x‖ ≤ 2 * ε * C₁ + C₀ * W₀ := by
-    refine (norm_add_le _ _).trans (add_le_add (hXb x hx) ?_)
-    rw [norm_smul]
-    exact mul_le_mul (hm₀ x hx) (hw₀ x hx) (norm_nonneg _) h₀
-  have hnJ := robinWindDerivative_norm hL hH hJ.continuous.continuousOn (by positivity) hJb
-  have hnX := robinWindDerivative_norm hL hH hX.continuousOn (by positivity) hXb
-  have hnD : ‖robinDivergenceLoad hL hH hJ‖ ≤ 2 * ε * C₂ + 2 * C₁ * W₀ + 2 * C₀ * W₁ := by
-    let C := 2 * ε * C₂ + 2 * C₁ * W₀ + 2 * C₀ * W₁
-    have hDc : Continuous (EuclideanSpace.div J) := by
-      unfold EuclideanSpace.div
-      exact continuous_finsetSum _ fun i _ ↦ (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.comp
-        ((hJ.continuous_fderiv one_ne_zero).clm_apply continuous_const)
-    apply ContinuousLinearMap.opNorm_le_bound _ (show 0 ≤ C by dsimp only [C]; positivity)
-    intro u
-    change ‖robinProduct hL hH hDc (V₂ u)‖ ≤ C * ‖u‖
-    exact (robinProduct_norm hL hH hDc (by positivity) (fun x hx ↦
-      robinDivFlux_bound hε hm hW (hm₀ x hx) (hm₁ x hx) (hm₂ x hx) (hw₀ x hx) (hw₁ x hx))
-      (V₂ u)).trans (mul_le_mul_of_nonneg_left (norm_fnL_apply_le _) (by positivity))
-  change ‖windDerivative D (closureWindLp B hJ.continuous.continuousOn) +
-    windDerivative D (closureWindLp B hX.continuousOn) + robinDivergenceLoad hL hH hJ‖ ≤ _
-  refine (norm_add_le _ _).trans (add_le_add ((norm_add_le _ _).trans (add_le_add hnJ hnX)) hnD
-    |>.trans_eq (by ring))
+  have hd : ∀ x ∈ (D : Set V), ‖EuclideanSpace.div W x‖ ≤ 2 * W₁ :=
+    fun x hx ↦ robinDiv_bound (hw₁ x hx)
+  exact (robinConjugateLoad_norm_of_div hL hH hε hm hW h₀ h₁ h₂ hW₀
+    (mul_nonneg (by norm_num) hW₁) hm₀ hm₁ hm₂ hw₀ hd).trans_eq (by ring)
 
 /-- The logarithmic Robin phase in physical coordinates. -/
 def rectangularRobinPhase (L ε : ℝ) (b : ℝ → ℝ) (x : V) : ℝ :=
@@ -1247,6 +1263,465 @@ theorem rectangularShear_exists_hessian :
         (rectangularShearPrimalBound L H ε P) (rectangularShearAdjointBound L H ε P) := by
   obtain ⟨P, hP, hp⟩ := rectangularOutflow_poincare hL hH
   exact ⟨P, hP, fun _ hε ↦ rectangularShear_hessian hL hH hε hP hp⟩
+
+/-- A smooth physical wind with a nonnegative profile for its actual right-wall normal
+speed. The divergence condition is imposed in the open rectangle. -/
+structure RectangularOutflowProfile where
+  field : V → V
+  profile : ℝ → ℝ
+  wind_smooth : ContDiff ℝ 1 field
+  profile_smooth : ContDiff ℝ 2 profile
+  div_zero : ∀ x ∈ (D : Set V), EuclideanSpace.div field x = 0
+  normal_eq : ∀ᵐ x ∂((Surf).restrict N), ⟪field x, (B).ν x⟫_ℝ = profile (x 1)
+  profile_nonneg : ∀ y ∈ Icc 0 H, 0 ≤ profile y
+
+/-- Independent physical bounds for the wind speed and the first three orders
+of the outlet profile. -/
+structure RectangularOutflowProfileBounds (p : RectangularOutflowProfile hL hH) where
+  speed : ℝ≥0
+  value : ℝ≥0
+  slope : ℝ≥0
+  curvature : ℝ≥0
+  speed_le : ∀ x ∈ (D : Set V), ‖p.field x‖ ≤ speed
+  value_le : ∀ y ∈ Icc 0 H, ‖p.profile y‖ ≤ value
+  slope_le : ∀ y ∈ Icc 0 H, ‖iteratedDeriv 1 p.profile y‖ ≤ slope
+  curvature_le : ∀ y ∈ Icc 0 H, ‖iteratedDeriv 2 p.profile y‖ ≤ curvature
+
+/-- The essentially bounded volume representative of the physical wind. -/
+def RectangularOutflowProfile.volumeWind (p : RectangularOutflowProfile hL hH) :
+    Lp V ⊤ Vol :=
+  closureWindLp B p.wind_smooth.continuous.continuousOn
+
+local notation "AF[" p "," ε "]" =>
+  convectionDiffusionForm D ε (RectangularOutflowProfile.volumeWind hL hH p)
+
+private theorem outflowProfile_grad_coercive (p : RectangularOutflowProfile hL hH)
+    (ε : ℝ) (u : H₁) (hu : u ∈ K) : ε * gradNorm u ^ 2 ≤ AF[p,ε] u u := by
+  have hn : ∀ᵐ x ∂((Surf).restrict N), 0 ≤ ⟪p.field x, (B).ν x⟫_ℝ := by
+    filter_upwards [p.normal_eq, ae_restrict_mem (CavityWall.right.measurableSet_face L H)]
+      with x he hx
+    rw [he]
+    exact p.profile_nonneg _ (Ioo_subset_Icc_self hx.2)
+  rw [← Measure.restrict_congr_set (rectangularOutflow_natural_ae_eq hL hH)] at hn
+  have hd : EuclideanSpace.div p.field =ᵐ[Vol] 0 := by
+    filter_upwards [ae_restrict_mem (D).isOpen.measurableSet] with x hx
+    exact p.div_zero x hx
+  exact convectionDiffusion_coercive T (rectangularCavity_hasSmoothDensity hL hH)
+    p.wind_smooth.continuous.continuousOn
+    (p.wind_smooth.contDiffOn.contDiffOnClosure (D).isOpen) hd
+    (measurableSet_rectangularOutflowEssential L H) hn ε u hu
+
+private theorem outflowProfile_coercive (p : RectangularOutflowProfile hL hH)
+    {ε P : ℝ} (hε : 0 < ε) (hP : 0 < P)
+    (hp : ∀ v ∈ K, ‖v‖ ≤ P * gradNorm v) (u : H₁) (hu : u ∈ K) :
+    (ε / P ^ 2) * ‖u‖ ^ 2 ≤ AF[p,ε] u u := by
+  have h := pow_le_pow_left₀ (norm_nonneg _) (hp _ hu) 2
+  calc
+    _ ≤ (ε / P ^ 2) * (P * gradNorm u) ^ 2 :=
+      mul_le_mul_of_nonneg_left h (div_nonneg hε.le (sq_nonneg P))
+    _ = ε * gradNorm u ^ 2 := by field_simp
+    _ ≤ _ := outflowProfile_grad_coercive hL hH p ε u hu
+
+/-- A common scale for the first and second spatial derivatives of the Robin phase.
+The three supplied coefficients bound the profile, its slope and its curvature
+in physical vertical coordinates. -/
+def rectangularOutflowPhaseScale (L ε B₀ B₁ B₂ : ℝ) : ℝ :=
+  1 + ε⁻¹ * (B₀ + (L + 2) * B₁ + L * B₂)
+
+private theorem outflow_phase_smooth {b : ℝ → ℝ} (hb : ContDiff ℝ 2 b) (L ε : ℝ) :
+    ContDiff ℝ 2 (rectangularRobinPhase L ε b) :=
+  contDiff_const.mul ((contDiff_const.sub px.contDiff).mul (hb.comp py.contDiff))
+
+private theorem outflow_phase_value (p : RectangularOutflowProfile hL hH)
+    (k : RectangularOutflowProfileBounds hL hH p) {ε : ℝ} (hε : 0 < ε)
+    {x : V} (hx : x ∈ (D : Set V)) :
+    0 ≤ rectangularRobinPhase L ε p.profile x ∧
+      rectangularRobinPhase L ε p.profile x ≤ L * k.value / ε := by
+  have hb := p.profile_nonneg _ (Ioo_subset_Icc_self hx.2)
+  have hq : 0 ≤ L - x 0 := sub_nonneg.mpr hx.1.2.le
+  refine ⟨by unfold rectangularRobinPhase; positivity, ?_⟩
+  have hv := k.value_le _ (Ioo_subset_Icc_self hx.2)
+  rw [Real.norm_of_nonneg hb] at hv
+  unfold rectangularRobinPhase
+  calc
+    _ ≤ ε⁻¹ * (L * k.value) :=
+      mul_le_mul_of_nonneg_left
+        (mul_le_mul (sub_le_self _ hx.1.1.le) hv hb hL.le) (inv_nonneg.mpr hε.le)
+    _ = _ := by rw [div_eq_mul_inv, mul_comm]
+
+private theorem outflow_phase_derivs (p : RectangularOutflowProfile hL hH)
+    (k : RectangularOutflowProfileBounds hL hH p) {ε : ℝ} (hε : 0 < ε)
+    {x : V} (hx : x ∈ (D : Set V)) (n : ℕ) (hn₁ : 1 ≤ n) (hn₂ : n ≤ 2) :
+    ‖iteratedFDeriv ℝ n (rectangularRobinPhase L ε p.profile) x‖ ≤
+      rectangularOutflowPhaseScale L ε k.value k.slope k.curvature ^ n := by
+  let f (y : V) := L - px y
+  let g : V → ℝ := p.profile ∘ py
+  have hf : ContDiff ℝ 2 f := contDiff_const.sub px.contDiff
+  have hg : ContDiff ℝ 2 g := p.profile_smooth.comp py.contDiff
+  have hfn : fderiv ℝ f = fun _ ↦ -px := by
+    funext y
+    exact ((px.hasFDerivAt (x := y)).const_sub L).fderiv
+  have hf₀ : ‖iteratedFDeriv ℝ 0 f x‖ ≤ L := by
+    rw [norm_iteratedFDeriv_zero]
+    change ‖L - x 0‖ ≤ _
+    rw [Real.norm_of_nonneg (sub_nonneg.mpr hx.1.2.le)]
+    exact sub_le_self _ hx.1.1.le
+  have norm_proj (i : Fin 2) : ‖(EuclideanSpace.proj (𝕜 := ℝ) i : V →L[ℝ] ℝ)‖ ≤ 1 :=
+    ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun y ↦ by
+      rw [one_mul]
+      exact PiLp.norm_apply_le y i
+  have hf₁ : ‖iteratedFDeriv ℝ 1 f x‖ ≤ 1 := by
+    rw [norm_iteratedFDeriv_one, hfn, norm_neg]
+    exact norm_proj 0
+  have hf₂ : ‖iteratedFDeriv ℝ 2 f x‖ = 0 := by
+    have hz : iteratedFDeriv ℝ 2 f x = 0 := by
+      ext v
+      rw [iteratedFDeriv_two_apply, hfn]
+      simp
+    rw [hz, norm_zero]
+  have hgD (j : ℕ) (hj : j ≤ 2) :
+      ‖iteratedFDeriv ℝ j g x‖ ≤ ‖iteratedDeriv j p.profile (x 1)‖ := by
+    unfold g
+    rw [py.iteratedFDeriv_comp_right p.profile_smooth x (by exact_mod_cast hj),
+      ← norm_iteratedFDeriv_eq_norm_iteratedDeriv]
+    refine (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _).trans ?_
+    rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+    exact mul_le_of_le_one_right (norm_nonneg _)
+      (pow_le_one₀ (norm_nonneg _) (norm_proj 1))
+  have hy := Ioo_subset_Icc_self hx.2
+  have hg₀ := (hgD 0 (by decide)).trans (by simpa using k.value_le _ hy)
+  have hg₁ := (hgD 1 (by decide)).trans (k.slope_le _ hy)
+  have hg₂ := (hgD 2 (by decide)).trans (k.curvature_le _ hy)
+  let C : ℝ := k.value + (L + 2) * k.slope + L * k.curvature
+  have hfg (j : ℕ) (hj : j = 1 ∨ j = 2) :
+      ‖iteratedFDeriv ℝ j (fun y ↦ f y * g y) x‖ ≤ C := by
+    rcases hj with rfl | rfl
+    · have h := norm_iteratedFDeriv_mul_le hf hg x (n := 1) (by norm_num)
+      norm_num [Finset.sum_range_succ] at h
+      have h₀ := mul_le_mul hf₀ hg₁ (norm_nonneg _) hL.le
+      have h₁ := mul_le_mul hf₁ hg₀ (norm_nonneg _) zero_le_one
+      dsimp only [C]
+      simp only [Nat.sub_zero, norm_iteratedFDeriv_one] at h
+      change ‖fderiv ℝ (fun y ↦ f y * g y) x‖ ≤ |f x| * ‖fderiv ℝ g x‖ +
+        ‖fderiv ℝ f x‖ * ‖iteratedFDeriv ℝ 0 g x‖ at h
+      simp only [norm_iteratedFDeriv_zero, Real.norm_eq_abs] at h
+      simp only [norm_iteratedFDeriv_zero, norm_iteratedFDeriv_one, Real.norm_eq_abs] at h₀ h₁ ⊢
+      nlinarith only [h, h₀, h₁, k.slope.coe_nonneg,
+        mul_nonneg hL.le k.curvature.coe_nonneg]
+    · have h := norm_iteratedFDeriv_mul_le hf hg x (n := 2) (by norm_num)
+      norm_num [Finset.sum_range_succ, hf₂] at h
+      have h₀ := mul_le_mul hf₀ hg₂ (norm_nonneg _) hL.le
+      have h₁ := mul_le_mul hf₁ hg₁ (norm_nonneg _) zero_le_one
+      dsimp only [C]
+      change ‖iteratedFDeriv ℝ 2 (fun y ↦ f y * g y) x‖ ≤
+        |f x| * ‖iteratedFDeriv ℝ 2 g x‖ +
+          2 * ‖fderiv ℝ f x‖ * ‖iteratedFDeriv ℝ 1 g x‖ at h
+      simp only [norm_iteratedFDeriv_one] at h
+      simp only [norm_iteratedFDeriv_zero, norm_iteratedFDeriv_one, Real.norm_eq_abs] at h₀ h₁
+      nlinarith only [h, h₀, h₁, k.value.coe_nonneg, mul_nonneg hL.le k.slope.coe_nonneg]
+  have hs : iteratedFDeriv ℝ n (rectangularRobinPhase L ε p.profile) x =
+      ε⁻¹ • iteratedFDeriv ℝ n (fun y ↦ f y * g y) x := by
+    change iteratedFDeriv ℝ n (fun y ↦ ε⁻¹ • (f y * g y)) x = _
+    exact iteratedFDeriv_const_smul_apply' ((hf.mul hg).of_le (by exact_mod_cast hn₂)).contDiffAt
+  rw [hs, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hε.le)]
+  let Q := rectangularOutflowPhaseScale L ε k.value k.slope k.curvature
+  have hQ : 1 ≤ Q := by
+    change 1 ≤ 1 + ε⁻¹ * C
+    exact le_add_of_nonneg_right (by dsimp [C]; positivity)
+  change _ ≤ Q ^ n
+  refine (mul_le_mul_of_nonneg_left (hfg n (by omega)) (inv_nonneg.mpr hε.le)).trans ?_
+  have hCQ : ε⁻¹ * C ≤ Q := by change ε⁻¹ * C ≤ 1 + ε⁻¹ * C; linarith
+  refine hCQ.trans ?_
+  have hn : n = 1 ∨ n = 2 := by omega
+  rcases hn with rfl | rfl
+  · rw [pow_one]
+  · nlinarith [mul_nonneg (sub_nonneg.mpr hQ) (zero_le_one.trans hQ)]
+
+private abbrev profileExp (p : RectangularOutflowProfile hL hH)
+    (k : RectangularOutflowProfileBounds hL hH p) (ε : ℝ) :=
+  Real.exp (L * k.value / ε)
+
+private abbrev profileQ (p : RectangularOutflowProfile hL hH)
+    (k : RectangularOutflowProfileBounds hL hH p) (ε : ℝ) :=
+  rectangularOutflowPhaseScale L ε k.value k.slope k.curvature
+
+private abbrev profileInverseH1 (p : RectangularOutflowProfile hL hH)
+    (k : RectangularOutflowProfileBounds hL hH p) (ε : ℝ) :=
+  count[1] * (1 + profileQ hL hH p k ε)
+
+private abbrev profileWeightH2 (p : RectangularOutflowProfile hL hH)
+    (k : RectangularOutflowProfileBounds hL hH p) (ε : ℝ) :=
+  let E := profileExp hL hH p k ε
+  let Q := profileQ hL hH p k ε
+  count[2] * (count[1] * (E + 2 * (E * Q) + 2 * E * Q ^ 2))
+
+private abbrev profileLoadBound (p : RectangularOutflowProfile hL hH)
+    (k : RectangularOutflowProfileBounds hL hH p) (ε : ℝ) :=
+  let E := profileExp hL hH p k ε
+  let Q := profileQ hL hH p k ε
+  4 * ε * (E * Q) + E * k.speed + (2 * ε * (2 * E * Q ^ 2) + 2 * (E * Q) * k.speed)
+
+/-- The primal Hessian constant for a physical wind with nonnegative outlet speed. -/
+def RectangularOutflowProfileBounds.primal (p : RectangularOutflowProfile hL hH)
+    (k : RectangularOutflowProfileBounds hL hH p) (ε P : ℝ) :=
+  outflowRectanglePoissonHessianBound L H / ε * (1 + k.speed * (ε / P ^ 2)⁻¹)
+
+/-- The adjoint Hessian constant uses the phase height $L B_0/\epsilon$, the
+unit reciprocal-weight bound, and the actual rectangular mixed inverse. -/
+def RectangularOutflowProfileBounds.adjoint (p : RectangularOutflowProfile hL hH)
+    (k : RectangularOutflowProfileBounds hL hH p) (ε P : ℝ) :=
+  let c := ε / P ^ 2
+  let I := profileInverseH1 hL hH p k ε
+  let R := profileLoadBound hL hH p k ε
+  profileWeightH2 hL hH p k ε * (I * c⁻¹ +
+    outflowRectanglePoissonHessianBound L H * (ε⁻¹ * (1 + R * (I * c⁻¹))))
+
+private theorem outflow_profile_flux (p : RectangularOutflowProfile hL hH)
+    {ε : ℝ} {m : V → ℝ}
+    (h : ∀ᵐ x ∂((Surf).restrict N), m x = 1 ∧
+      ε * ⟪gradient m x, (B).ν x⟫_ℝ + p.profile (x 1) = 0) :
+    ∀ᵐ x ∂((Surf).restrict N), ⟪outflowRobinConjugateFlux ε m p.field x, (B).ν x⟫_ℝ = 0 := by
+  filter_upwards [h, p.normal_eq] with x hx hf
+  rw [outflowRobinConjugateFlux, inner_add_left, real_inner_smul_left, real_inner_smul_left,
+    hx.1, one_mul, hf]
+  exact hx.2
+
+/-- For all physical $L^2$ volume loads, the primal solution has a zero Neumann trace
+on the right side and obeys the quantitative Hessian estimate. -/
+theorem rectangularOutflowProfile_primal (p : RectangularOutflowProfile hL hH)
+    (k : RectangularOutflowProfileBounds hL hH p) {ε P : ℝ} (hε : 0 < ε) (hP : 0 < P)
+    (hp : ∀ v ∈ K, ‖v‖ ≤ P * gradNorm v) (f : F) :
+    ∃ z : H₂, poissonH2ToH1 z ∈ K ∧ rectangularOutletDerivative hL hH z = 0 ∧
+      (∀ v ∈ K, AF[p,ε] (poissonH2ToH1 z) v = ⟪f, V₂ v⟫_ℝ) ∧
+      Real.sqrt (poissonHessianSq z) ≤
+        RectangularOutflowProfileBounds.primal hL hH p k ε P * ‖f‖ := by
+  let c := ε / P ^ 2
+  have hc : 0 < c := by dsimp [c]; positivity
+  obtain ⟨u, hu, hw, hnorm⟩ :=
+    robinCoerciveWeakSolution hL hH AF[p,ε] hc (outflowProfile_coercive hL hH p hε hP hp) f
+  let w := RectangularOutflowProfile.volumeWind hL hH p
+  obtain ⟨z, hz, hn, hb⟩ := outflowRectangle_convectionH2_upgrade hL hH hε w f u hu hw
+  have hD : ‖windDerivative D w‖ ≤ k.speed :=
+    robinWindDerivative_norm hL hH p.wind_smooth.continuous.continuousOn k.speed.coe_nonneg
+      k.speed_le
+  have huD : ‖windDerivative D w u‖ ≤ k.speed * (c⁻¹ * ‖f‖) :=
+    ((windDerivative D w).le_opNorm u).trans (by gcongr)
+  have hC : 0 ≤ outflowRectanglePoissonHessianBound L H / ε := by
+    unfold outflowRectanglePoissonHessianBound
+    positivity
+  refine ⟨z, hz.symm ▸ hu, hn, hz.symm ▸ hw, hb.trans ?_⟩
+  calc
+    _ ≤ (outflowRectanglePoissonHessianBound L H / ε) * (‖f‖ + k.speed * (c⁻¹ * ‖f‖)) :=
+      mul_le_mul_of_nonneg_left ((norm_sub_le _ _).trans (add_le_add le_rfl huD)) hC
+    _ = _ := by unfold RectangularOutflowProfileBounds.primal; dsimp [c]; ring
+
+set_option maxHeartbeats 1600000 in
+-- Take advantage of the sign of the phase before bounding the physical adjoint solve.
+/-- The transposed physical equation has the actual variable Robin trace, with an
+explicit Hessian bound independent of derivatives of the divergence-free wind. -/
+theorem rectangularOutflowProfile_adjoint (p : RectangularOutflowProfile hL hH)
+    (k : RectangularOutflowProfileBounds hL hH p) {ε P : ℝ} (hε : 0 < ε) (hP : 0 < P)
+    (hp : ∀ v ∈ K, ‖v‖ ≤ P * gradNorm v) (f : F) :
+    ∃ z : H₂, poissonH2ToH1 z ∈ K ∧
+      (∀ v ∈ K, AF[p,ε] v (poissonH2ToH1 z) = ⟪f, V₂ v⟫_ℝ) ∧
+      (∀ᵐ x ∂((Surf).restrict N), ε * rectangularOutletDerivative hL hH z x +
+        p.profile (x 1) * rectangularOutletTrace hL hH (poissonH2ToH1 z) x = 0) ∧
+      Real.sqrt (poissonHessianSq z) ≤
+        RectangularOutflowProfileBounds.adjoint hL hH p k ε P * ‖f‖ := by
+  let c := ε / P ^ 2
+  have hc : 0 < c := by dsimp [c]; positivity
+  obtain ⟨u, hu, hw, hnorm⟩ :=
+    robinCoerciveWeakSolution hL hH AF[p,ε].flip hc
+      (outflowProfile_coercive hL hH p hε hP hp) f
+  obtain ⟨m, a, hm, ha, hpos, hnear, hn⟩ :=
+    exists_rectangularRobinProfileWeight hL hH hε p.profile p.profile_smooth
+  have hflux := outflow_profile_flux hL hH p hn
+  let hi := (hm.inv ha hpos).of_le firstOrder
+  let I : H₁ →L[ℝ] H₁ := mulConstOffCompactL hi
+  let J := outflowL2Multiplier Vol hi
+  let M : H₂ →L[ℝ] H₂ := mulConstOffCompactL hm
+  let W := p.wind_smooth
+  let R := outflowRectangleRobinConjugateLoad hL hH ε hm W
+  let E := profileExp hL hH p k ε
+  let Q := profileQ hL hH p k ε
+  have hE : 0 ≤ E := Real.exp_nonneg _
+  have hQ : 0 ≤ Q := by unfold Q profileQ rectangularOutflowPhaseScale; positivity
+  have hq := outflow_phase_smooth p.profile_smooth L ε
+  have hmb (x : V) (hx : x ∈ (D : Set V)) :
+      ‖m x‖ ≤ E ∧ (∀ i, ‖fderiv ℝ m x (e i)‖ ≤ E * Q) ∧
+        ∀ i j, ‖fderiv ℝ (fun y ↦ fderiv ℝ m y (e i)) x (e j)‖ ≤ 2 * E * Q ^ 2 := by
+    apply weight_bounds_of_phase hq (s := 1) (by norm_num)
+    · simpa only [one_mul] using (outflow_phase_value hL hH p k hε hx).2
+    · exact outflow_phase_derivs hL hH p k hε hx
+    · simpa only [one_mul] using hnear x (subset_closure hx)
+  have hib (x : V) (hx : x ∈ (D : Set V)) :
+      ‖(m x)⁻¹‖ ≤ 1 ∧
+        ∀ i, ‖fderiv ℝ (fun y ↦ (m y)⁻¹) x (e i)‖ ≤ Q := by
+    have he : (fun y ↦ (m y)⁻¹) =ᶠ[𝓝 x] (fun y ↦ Real.exp ((-1 : ℝ) *
+        rectangularRobinPhase L ε p.profile y)) := by
+      filter_upwards [hnear x (subset_closure hx)] with y hy
+      rw [hy, ← Real.exp_neg, neg_one_mul]
+    have hs : (-1 : ℝ) * rectangularRobinPhase L ε p.profile x ≤ 0 := by
+      rw [neg_one_mul]
+      exact neg_nonpos.mpr (outflow_phase_value hL hH p k hε hx).1
+    have hw := weight_bounds_of_phase hq (by norm_num : |(-1 : ℝ)| = 1) hs
+      (outflow_phase_derivs hL hH p k hε hx) he
+    simpa only [Real.exp_zero, one_mul] using (show _ ∧ _ from ⟨hw.1, hw.2.1⟩)
+  have hI : ‖I‖ ≤ profileInverseH1 hL hH p k ε :=
+    robinH1Multiplier_norm hL hH hi zero_le_one hQ (fun x hx ↦ (hib x hx).1)
+      (fun x hx ↦ (hib x hx).2)
+  have hJ : ‖J‖ ≤ 1 := robinL2Multiplier_norm hL hH hi zero_le_one (fun x hx ↦ (hib x hx).1)
+  have hM : ‖M‖ ≤ profileWeightH2 hL hH p k ε :=
+    robinH2Multiplier_norm hL hH hm hE (mul_nonneg hE hQ) (by positivity)
+      (fun x hx ↦ (hmb x hx).1) (fun x hx ↦ (hmb x hx).2.1) (fun x hx ↦ (hmb x hx).2.2)
+  have hR : ‖R‖ ≤ profileLoadBound hL hH p k ε := by
+    have hd : ∀ x ∈ (D : Set V), ‖EuclideanSpace.div p.field x‖ ≤ 0 := by
+      intro x hx
+      rw [p.div_zero x hx, norm_zero]
+    simpa only [mul_zero, add_zero] using
+      robinConjugateLoad_norm_of_div hL hH hε.le hm W hE (mul_nonneg hE hQ) (by positivity)
+        k.speed.coe_nonneg le_rfl
+        (fun x hx ↦ (hmb x hx).1) (fun x hx ↦ (hmb x hx).2.1) (fun x hx ↦ (hmb x hx).2.2)
+        k.speed_le hd
+  obtain ⟨v, _, hN, he, hbound⟩ :=
+    outflowRectangle_variableRobin_H2_transfer hL hH hε ha hm hpos W hflux f u hu hw
+  refine ⟨M v, he.symm ▸ hu, he.symm ▸ hw, ?_, ?_⟩
+  · have ht := outflowRectangle_variableRobin_trace hL hH ε hm p.field hflux v hN
+    dsimp only at ht
+    filter_upwards [ht, p.normal_eq] with x hx hf
+    simpa only [hf] using hx
+  · have htop : Real.sqrt (poissonHessianSq (M v)) ≤ ‖M v‖ := by
+      rw [hessian_eq_top]
+      exact topSeminorm_le_norm _
+    refine htop.trans (hbound.trans ?_)
+    calc
+      _ ≤ profileWeightH2 hL hH p k ε *
+          (profileInverseH1 hL hH p k ε * (c⁻¹ * ‖f‖) +
+            outflowRectanglePoissonHessianBound L H *
+              (ε⁻¹ * (1 * (‖f‖ + profileLoadBound hL hH p k ε *
+                (profileInverseH1 hL hH p k ε * (c⁻¹ * ‖f‖)))))) := by
+        have hC : 0 ≤ outflowRectanglePoissonHessianBound L H := by
+          unfold outflowRectanglePoissonHessianBound
+          positivity
+        have hMp := (norm_nonneg M).trans hM
+        have hRp := (norm_nonneg R).trans hR
+        gcongr
+      _ = _ := by unfold RectangularOutflowProfileBounds.adjoint; dsimp [c]; ring
+
+/-- Both physical Hessian estimates are in the format used by the fitted inverse proof. -/
+theorem rectangularOutflowProfile_hessian (p : RectangularOutflowProfile hL hH)
+    (k : RectangularOutflowProfileBounds hL hH p) {ε P : ℝ} (hε : 0 < ε) (hP : 0 < P)
+    (hp : ∀ v ∈ K, ‖v‖ ≤ P * gradNorm v) :
+    GalerkinHessianRegularity (ContinuousLinearMap.toLinearMap₁₂ (AF[p,ε])) K
+      (RectangularOutflowProfileBounds.primal hL hH p k ε P)
+      (RectangularOutflowProfileBounds.adjoint hL hH p k ε P) where
+  primal f := by
+    obtain ⟨u, hu, _, hw, hb⟩ := rectangularOutflowProfile_primal hL hH p k hε hP hp f
+    exact ⟨u, hu, hw, hb⟩
+  adjoint f := by
+    obtain ⟨u, hu, hw, _, hb⟩ := rectangularOutflowProfile_adjoint hL hH p k hε hP hp f
+    exact ⟨u, hu, hw, hb⟩
+
+/-- A transverse flow `ψ` can be added while keeping the prescribed physical
+outlet speed `b`. The horizontal correction is the product of the distance
+to the outlet and the vertical derivative of `ψ`. -/
+def RectangularOutflowProfile.ofCrossflow (b ψ : ℝ → ℝ)
+    (hb : ContDiff ℝ 2 b) (hψ : ContDiff ℝ 2 ψ)
+    (hpos : ∀ y ∈ Icc 0 H, 0 ≤ b y) : RectangularOutflowProfile hL hH where
+  field x := (b (x 1) + (L - x 0) * deriv ψ (x 1)) • e 0 + ψ (x 1) • e 1
+  profile := b
+  wind_smooth := by
+    have hψ' : ContDiff ℝ 1 (deriv ψ) := hψ.deriv'
+    have hx : ContDiff ℝ 1 (fun x : V ↦ L - x 0) := contDiff_const.sub px.contDiff
+    have hy := hψ'.comp py.contDiff
+    have hb₁ : ContDiff ℝ 1 b := hb.of_le (by norm_num)
+    have hψ₁ : ContDiff ℝ 1 ψ := hψ.of_le (by norm_num)
+    exact (((hb₁.comp py.contDiff).add (hx.mul hy)).smul contDiff_const).add
+      ((hψ₁.comp py.contDiff).smul contDiff_const)
+  profile_smooth := hb
+  profile_nonneg := hpos
+  div_zero := by
+    intro x _
+    have hψ' : ContDiff ℝ 1 (deriv ψ) := hψ.deriv'
+    have hd₀ := (hb.differentiable (by norm_num) (x 1)).hasFDerivAt.comp x
+      (py.hasFDerivAt (x := x))
+    have hd₁ := (hψ'.differentiable one_ne_zero (x 1)).hasFDerivAt.comp x
+      (py.hasFDerivAt (x := x))
+    have hdψ := (hψ.differentiable (by norm_num) (x 1)).hasDerivAt.hasFDerivAt.comp x
+      (py.hasFDerivAt (x := x))
+    have h := ((hd₀.add (((px.hasFDerivAt (x := x)).const_sub L).mul hd₁)).smul_const
+      (e 0)).add (hdψ.smul_const (e 1))
+    change HasFDerivAt (fun y : V ↦
+      (b (y 1) + (L - y 0) * deriv ψ (y 1)) • e 0 + ψ (y 1) • e 1) _ x at h
+    rw [EuclideanSpace.div, h.fderiv, Fin.sum_univ_two]
+    simp [px, py, EuclideanSpace.single, ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.smulRight_apply, smul_eq_mul]
+  normal_eq := by
+    filter_upwards [ae_restrict_mem (CavityWall.right.measurableSet_face L H)] with x hx
+    have hx₀ : x 0 = L := hx.1
+    change ⟪(b (x 1) + (L - x 0) * deriv ψ (x 1)) • e 0 + ψ (x 1) • e 1,
+      rectangularCavityNormal L H x⟫_ℝ = b (x 1)
+    rw [rectangularCavityNormal_eq_wall hL hH .right hx]
+    simp [hx₀, CavityWall.normal, planeVector, EuclideanSpace.inner_single_right]
+
+/-- With zero transverse endpoint data the crossflow is tangent to both
+horizontal walls, using the actual physical outward normals. -/
+theorem RectangularOutflowProfile.crossflow_wall_flux (b ψ : ℝ → ℝ)
+    (hb : ContDiff ℝ 2 b) (hψ : ContDiff ℝ 2 ψ)
+    (hpos : ∀ y ∈ Icc 0 H, 0 ≤ b y) (h0 : ψ 0 = 0) (h1 : ψ H = 0) :
+    let p := RectangularOutflowProfile.ofCrossflow hL hH b ψ hb hψ hpos
+    (∀ x ∈ CavityWall.bottom.face L H, ⟪p.field x, (B).ν x⟫_ℝ = 0) ∧
+      ∀ x ∈ CavityWall.top.face L H, ⟪p.field x, (B).ν x⟫_ℝ = 0 := by
+  intro p
+  constructor
+  · intro x hx
+    have hy : x 1 = 0 := hx.1
+    change ⟪p.field x, rectangularCavityNormal L H x⟫_ℝ = 0
+    rw [rectangularCavityNormal_eq_wall hL hH .bottom hx]
+    simp [p, RectangularOutflowProfile.ofCrossflow, CavityWall.normal, planeVector, hy, h0,
+      EuclideanSpace.inner_single_right]
+  · intro x hx
+    have hy : x 1 = H := hx.1
+    change ⟪p.field x, rectangularCavityNormal L H x⟫_ℝ = 0
+    rw [rectangularCavityNormal_eq_wall hL hH .top hx]
+    simp [p, RectangularOutflowProfile.ofCrossflow, CavityWall.normal, planeVector, hy, h1,
+      EuclideanSpace.inner_single_right]
+
+/-- Every nonnegative smooth vertical profile is realized by the physical horizontal
+field $b(y)e_x$. It has the requested normal component on the actual right wall. -/
+def RectangularOutflowProfile.ofHorizontalProfile (b : ℝ → ℝ)
+    (hb : ContDiff ℝ 2 b) (hpos : ∀ y ∈ Icc 0 H, 0 ≤ b y) :
+    RectangularOutflowProfile hL hH :=
+  RectangularOutflowProfile.ofCrossflow hL hH b 0 hb contDiff_const hpos
+
+/-- Compactness of the closed rectangle and outlet interval supplies finite
+physical coefficient bounds for every admitted wind and profile. -/
+theorem RectangularOutflowProfile.exists_bounds (p : RectangularOutflowProfile hL hH) :
+    Nonempty (RectangularOutflowProfileBounds hL hH p) := by
+  obtain ⟨a, ha⟩ := (B).isBounded.isCompact_closure.exists_bound_of_continuousOn
+    p.wind_smooth.continuous.continuousOn
+  have hC : IsCompact (Icc (0 : ℝ) H) := isCompact_Icc
+  obtain ⟨c, hc⟩ := hC.exists_bound_of_continuousOn p.profile_smooth.continuous.continuousOn
+  obtain ⟨d, hd⟩ := hC.exists_bound_of_continuousOn
+    (p.profile_smooth.continuous_iteratedDeriv 1 (by norm_num)).continuousOn
+  obtain ⟨q, hq⟩ := hC.exists_bound_of_continuousOn
+    (p.profile_smooth.continuous_iteratedDeriv 2 (by norm_num)).continuousOn
+  refine ⟨⟨a.toNNReal, c.toNNReal, d.toNNReal, q.toNNReal, ?_, ?_, ?_, ?_⟩⟩
+  · exact fun x hx ↦ (ha x (subset_closure hx)).trans (Real.le_coe_toNNReal _)
+  · exact fun y hy ↦ (hc y hy).trans (Real.le_coe_toNNReal _)
+  · exact fun y hy ↦ (hd y hy).trans (Real.le_coe_toNNReal _)
+  · exact fun y hy ↦ (hq y hy).trans (Real.le_coe_toNNReal _)
+
+/-- Every smooth divergence-free physical profile has one set of coefficient and
+Poincaré bounds which gives both Hessian estimates for all positive diffusivities. -/
+theorem rectangularOutflowProfile_exists_hessian (p : RectangularOutflowProfile hL hH) :
+    ∃ (k : RectangularOutflowProfileBounds hL hH p) (P : ℝ), 0 < P ∧ ∀ ε > 0,
+      GalerkinHessianRegularity (ContinuousLinearMap.toLinearMap₁₂ (AF[p,ε])) K
+        (RectangularOutflowProfileBounds.primal hL hH p k ε P)
+        (RectangularOutflowProfileBounds.adjoint hL hH p k ε P) := by
+  obtain ⟨k⟩ := p.exists_bounds hL hH
+  obtain ⟨P, hP, hp⟩ := rectangularOutflow_poincare hL hH
+  exact ⟨k, P, hP, fun _ hε ↦ rectangularOutflowProfile_hessian hL hH p k hε hP hp⟩
 
 end
 

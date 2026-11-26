@@ -82,13 +82,15 @@ give a physical mixed Poisson H² inverse and constant horizontal-wind
 primal and adjoint bounds for independent rectangular side lengths.
 The variable Robin conjugation also yields primal and adjoint Hessian
 bounds for a nonconstant shear wind on each such rectangle and every
-positive diffusivity. Extend to larger wind families and less regular
-profiles. Analyze other corner angles and interior
-Dirichlet–Neumann junctions.
+positive diffusivity. The same rectangular result holds for the physical
+smooth solenoidal profile class with nonnegative outlet speed,
+including transverse interior flow. Extend to less regular profiles
+and analyze other corner angles and interior Dirichlet–Neumann junctions.
 """
 deps = ["convectionDiffusionOutflowHessianRegularity",
         "convectionDiffusionOutflowHessianRegularity_tangentVariableWind",
         "convectionDiffusionOutflowHessianRegularity_nonnegativeOutlet",
         "convectionDiffusionOutflowHessianRegularity_quantitativeProfile",
         "outflowPolynomialWind_hessian", "scaledOutflowPolynomial_hessian",
-        "outflowRectangle_poissonH2", "outflowRectangle_horizontal_convectionH2", "rectangularShear_exists_hessian"]
+        "outflowRectangle_poissonH2", "outflowRectangle_horizontal_convectionH2", "rectangularShear_exists_hessian",
+        "rectangularOutflowProfile_exists_hessian"]
