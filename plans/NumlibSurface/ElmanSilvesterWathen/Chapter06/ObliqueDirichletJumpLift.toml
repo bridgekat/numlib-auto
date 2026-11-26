@@ -1,0 +1,61 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "example613InletJumpLift"
+source = 'elman2014finite, Example 6.1.3, bounded inlet angle lift'
+
+[[node]]
+id = "example613CornerJumpLift"
+source = 'elman2014finite, Example 6.1.3, bounded corner angle lift'
+
+[[node]]
+id = "example613_jumpLifts_harmonic"
+source = 'elman2014finite, Example 6.1.3, harmonicity of the angle lifts'
+
+[[node]]
+id = "example613_jumpLifts_continuousAt"
+source = 'elman2014finite, Example 6.1.3, continuity away from the respective jump'
+
+[[node]]
+id = "example613_inletJumpLift_bottom"
+source = 'elman2014finite, Example 6.1.3, bottom inlet values'
+
+[[node]]
+id = "example613_cornerJumpLift_faces"
+source = 'elman2014finite, Example 6.1.3, top and right corner values'
+
+[[node]]
+id = "example613_jumpLifts_mem_Icc"
+source = 'elman2014finite, Example 6.1.3, bounded angle profiles'
+
+[[node]]
+id = "example613BoundaryLift"
+source = 'elman2014finite, Example 6.1.3, localized exact Dirichlet lift'
+
+[[node]]
+id = "example613BoundaryLift_face_values"
+source = 'elman2014finite, Example 6.1.3, all four prescribed face values'
+
+[[node]]
+id = "example613BoundaryLift_contDiffOn"
+source = 'elman2014finite, Example 6.1.3, interior differentiability of the lift'
+
+[[node]]
+id = "example613BoundaryLift_continuousAt"
+source = 'elman2014finite, Example 6.1.3, boundary continuity outside the jumps'
+
+[[node]]
+id = "example613BoundaryLift_bounded"
+source = 'elman2014finite, Example 6.1.3, bounded physical lift'
+
+[[node]]
+id = "example613_jumpLifts_norm_fderiv"
+source = 'elman2014finite, Example 6.1.3, inverse-distance gradient estimates'
+
+[[node]]
+id = "example613BoundaryLift_laplacian_bounded"
+source = 'elman2014finite, Example 6.1.3, bounded full diffusion of the localized lift'
+
+[[node]]
+id = "example613BoundaryLift_fderiv_memLp"
+source = 'elman2014finite, Example 6.1.3, integrability of the singular gradient'

@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter06"
+
+[[node]]
+id = "example613WindLp"
+source = 'elman2014finite, Example 6.1.3, bounded actual tilted wind'
+
+[[node]]
+id = "example613LiftCorrectionSource"
+source = 'elman2014finite, Example 6.1.3, physical equation for the correction'
+
+[[node]]
+id = "example613LiftCorrectionSource_eq_neg_operator"
+source = 'elman2014finite, Example 6.1.3, exact strong operator of the lift'
+
+[[node]]
+id = "example613LiftCorrectionSource_memLp"
+source = 'elman2014finite, Example 6.1.3, dual integrability of the correction source'
+
+[[node]]
+id = "example613LiftCorrectionLoad"
+source = 'elman2014finite, Example 6.1.3, bounded correction load'
+
+[[node]]
+id = "example613LiftCorrectionLoad_apply"
+source = 'elman2014finite, Example 6.1.3, physical volume formula for the load'
+
+[[node]]
+id = "example613_existsUnique_weakCorrection"
+source = 'elman2014finite, Example 6.1.3, unique homogeneous-trace energy correction'
