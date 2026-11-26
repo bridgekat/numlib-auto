@@ -39,33 +39,32 @@ local notation "Pair" => StokesDiscretePair Ω
 
 set_option maxHeartbeats 9500000 in
 -- The affine lift and the comparison pressure are placed in the ambient Sobolev pair.
-/-- The stable physical Q₁–P₀ solve with an affine velocity lift admits
-the jump-free macroelement pressure comparison. -/
-theorem existsUnique_stokesRectangleQ1PZero_lifted_error
+/-- The jump-stabilized affine comparison applies to any fine pressure
+space containing the macroelement projection of the exact pressure. -/
+theorem existsUnique_stokesRectangleQ1PZero_lifted_error_of_projection_mem
     {I J : Type*} [Fintype I] [Fintype J]
     {M : PoissonRectangleQ1Mesh Ω I} {S : PoissonRectangleSideRefinement M}
     (A : StokesRectangleMacroelementPartition (J := J) M S)
-    {X : Submodule ℝ U} [FiniteDimensional ℝ X]
+    {X : Submodule ℝ U} {Q : Submodule ℝ P} [FiniteDimensional ℝ X] [FiniteDimensional ℝ Q]
     {γ : ℝ} (hγ : 0 < γ)
-    (hB : ∀ y : Pair X Q[M], γ * ‖y‖ ≤ ‖(stokesDiscreteMixedForm Ω X Q[M] -
-      scaledIdealNavierStokesPressurePenalty Ω X Q[M] A) y‖)
+    (hB : ∀ y : Pair X Q, γ * ‖y‖ ≤ ‖(stokesDiscreteMixedForm Ω X Q -
+      scaledIdealNavierStokesPressurePenalty Ω X Q A) y‖)
     (u lift : U) (p : P) (ℓ : U →L[ℝ] ℝ)
-    (hweak : ∀ z : Pair X Q[M], stokesMixedForms Ω (u, p) (z.fst, z.snd) = ℓ z.fst) :
+    (hproject : stokesRectangleMacroelementProjection A p ∈ Q)
+    (hweak : ∀ z : Pair X Q, stokesMixedForms Ω (u, p) (z.fst, z.snd) = ℓ z.fst) :
     let Vform := stokesDiscreteMixedForm Ω ⊤ ⊤
-    let row := fun (y z : Pair X Q[M]) =>
+    let row := fun (y z : Pair X Q) =>
       stokesMixedForms Ω (lift + y.fst, y.snd) (z.fst, z.snd) -
         stokesRectangleMacroelementPressureForm A (1 / 4) y.snd z.snd = ℓ z.fst
-    ∃ y : Pair X Q[M], (∀ z, row y z) ∧
+    ∃ y : Pair X Q, (∀ z, row y z) ∧
       ‖u - (lift + y.fst)‖ + ‖p - (y.snd : P)‖ ≤ (1 + ‖Vform‖ / γ) *
         (‖u - lift‖ + ‖p - stokesRectangleMacroelementProjection A p‖) ∧
-      ∀ w : Pair X Q[M], (∀ z, row w z) → w = y := by
+      ∀ w : Pair X Q, (∀ z, row w z) → w = y := by
   intro Vform row
-  let Q := Q[M]
   let i := stokesConformingPair Ω (show X ≤ ⊤ from le_top) (show Q ≤ ⊤ from le_top)
   let C := scaledIdealNavierStokesPressurePenalty Ω ⊤ ⊤ A
   let x : Pair ⊤ ⊤ := WithLp.toLp 1 (⟨u, trivial⟩, ⟨p, trivial⟩)
   let ℓ₀ : Pair ⊤ ⊤ := WithLp.toLp 1 (⟨lift, trivial⟩, 0)
-  let : FiniteDimensional ℝ Q := inferInstance
   let : FiniteDimensional ℝ (Pair X Q) :=
     (WithLp.linearEquiv 1 ℝ (X × Q)).symm.finiteDimensional
   have hB' (y : Pair X Q) : γ * ‖y‖ ≤
@@ -95,7 +94,7 @@ theorem existsUnique_stokesRectangleQ1PZero_lifted_error
   let q₀ := stokesRectangleMacroelementProjection A p
   have hq₀ : q₀ ∈ stokesRectangleMacroelementPressureSpace A :=
     (stokesRectangleMacroelementPressureSpace A).starProjection_apply_mem p
-  let q : Q := ⟨q₀, stokesRectangleMacroelementPressureSpace_le A hq₀⟩
+  let q : Q := ⟨q₀, hproject⟩
   let w : Pair X Q := WithLp.toLp 1 (0, q)
   have hCw : C (i w) = 0 := by
     apply ContinuousLinearMap.ext
@@ -110,6 +109,32 @@ theorem existsUnique_stokesRectangleQ1PZero_lifted_error
   have h := herr w
   rw [hdist y, hw, hCw, norm_zero, zero_div, add_zero] at h
   exact h
+
+set_option maxHeartbeats 9500000 in
+-- The affine lift and the comparison pressure are placed in the ambient Sobolev pair.
+/-- The stable physical Q₁–P₀ solve with an affine velocity lift admits
+the jump-free macroelement pressure comparison. -/
+theorem existsUnique_stokesRectangleQ1PZero_lifted_error
+    {I J : Type*} [Fintype I] [Fintype J]
+    {M : PoissonRectangleQ1Mesh Ω I} {S : PoissonRectangleSideRefinement M}
+    (A : StokesRectangleMacroelementPartition (J := J) M S)
+    {X : Submodule ℝ U} [FiniteDimensional ℝ X]
+    {γ : ℝ} (hγ : 0 < γ)
+    (hB : ∀ y : Pair X Q[M], γ * ‖y‖ ≤ ‖(stokesDiscreteMixedForm Ω X Q[M] -
+      scaledIdealNavierStokesPressurePenalty Ω X Q[M] A) y‖)
+    (u lift : U) (p : P) (ℓ : U →L[ℝ] ℝ)
+    (hweak : ∀ z : Pair X Q[M], stokesMixedForms Ω (u, p) (z.fst, z.snd) = ℓ z.fst) :
+    let Vform := stokesDiscreteMixedForm Ω ⊤ ⊤
+    let row := fun (y z : Pair X Q[M]) =>
+      stokesMixedForms Ω (lift + y.fst, y.snd) (z.fst, z.snd) -
+        stokesRectangleMacroelementPressureForm A (1 / 4) y.snd z.snd = ℓ z.fst
+    ∃ y : Pair X Q[M], (∀ z, row y z) ∧
+      ‖u - (lift + y.fst)‖ + ‖p - (y.snd : P)‖ ≤ (1 + ‖Vform‖ / γ) *
+        (‖u - lift‖ + ‖p - stokesRectangleMacroelementProjection A p‖) ∧
+      ∀ w : Pair X Q[M], (∀ z, row w z) → w = y :=
+  existsUnique_stokesRectangleQ1PZero_lifted_error_of_projection_mem A hγ hB u lift p ℓ
+    (stokesRectangleMacroelementPressureSpace_le A
+      ((stokesRectangleMacroelementPressureSpace A).starProjection_apply_mem p)) hweak
 
 end AffineComparison
 

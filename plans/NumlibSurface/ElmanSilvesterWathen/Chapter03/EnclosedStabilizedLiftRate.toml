@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'theorem_3_11_enclosed_nonhomogeneous_lipschitz'
+source = 'elman2014finite, Theorem 3.11, physical enclosed ideal-jump estimate with prescribed velocity'
+
+[[node]]
+id = 'theorem_3_14_enclosed_nonhomogeneous_lipschitz'
+source = 'elman2014finite, Theorem 3.14, physical enclosed pressure-projection estimate with prescribed velocity'

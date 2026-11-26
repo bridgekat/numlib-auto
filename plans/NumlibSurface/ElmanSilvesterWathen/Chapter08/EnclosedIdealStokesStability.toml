@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'stokesRectangleQ1PZero_enclosed_uniform_bStable'
+source = 'elman2014finite, Theorem 3.11 and Eq. (8.57), physically fitted uniform enclosed ideal stability'
