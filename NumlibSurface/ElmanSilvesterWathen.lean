@@ -334,6 +334,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletTest
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletSubinterval
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.NaturalOutletTaylorHoodRate
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedTaylorHoodTheorem
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.CompactMacroelement
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementCoarseDivergence
@@ -1193,7 +1194,7 @@ GMRES bound for exact invertible block preconditioning.
 | §1.4.2 and §3.3 | `Chapter03.BilinearStokesAssembly` | Exact conforming pressure mass and divergence assembly on strictly convex quadrilaterals |
 | §3.3.3 and (3.84) | `Chapter03.TriangularRedLiftEnergy` | Uniform inf–sup bound with physical triangular pressure jumps |
 | Definitions 1.15 and 1.31, §3.3.3 | `Chapter03.TriangularRedConstruction` | Conforming midpoint refinement and explicit pressure obstructions as the mesh size tends to zero |
-| §3.4 Mixed approximation error | `Chapter03.Section04`, `Chapter03.EnclosedTaylorHoodRate` | Mixed forms, quasi-optimality and the enclosed rectangular Taylor–Hood rate |
+| §3.4 Mixed approximation error | `Chapter03.Section04`, `Chapter03.FittedTaylorHoodTheorem` | Mixed quasi-optimality and Theorem 3.6 with the matching physical pressure gauges |
 | Example 3.1.2 | `Chapter03.StokesStepWeakSolution` | Unique physical weak Stokes velocity and full pressure for the prescribed inlet, stationary walls, and zero outlet traction |
 | Remark 3.10, weak dual correction | `Chapter03.StokesStepDualCorrection` | Finite-energy mixed correction and annular volume observation of the prescribed weak solution |
 | Remark 3.10 | `Chapter03.StokesCornerApproximationLower` | Conditional velocity energy lower bound from a nonzero homogeneous mode on the fitted step corner cell |

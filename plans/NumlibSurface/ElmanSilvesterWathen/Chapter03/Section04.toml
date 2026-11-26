@@ -93,19 +93,6 @@ deps = ["lemma_3_7", "lemma_3_8_fitted_rectangles", "poiseuilleOutletQ2Q1_unifor
         "stokesTriangleP2P1Mixed_uniformInfSup_of_openNaturalOutlet"]
 
 [[node]]
-id = 'theorem_3_6'
-kind = 'theorem'
-desc = 'The homogeneous enclosed physical second-order rate and mesh-uniform pressure inf-sup are proved for connected regular-open fitted rectangular domains with at least two cells, including bounded planar Lipschitz enclosures. Prescribed nonhomogeneous velocity on a bounded connected planar Lipschitz enclosure gives the same physical rectangular rate with the nodal lift and mean-zero pressure. The triangular analogue gives a second-order H¹ velocity and L² pressure rate on fitted angle-regular triangulations with at least three cells. Fitted rectangular whole-side outlets and fixed fitted subinterval outlets have the second-order rate in the full pressure norm for matching nonhomogeneous essential velocity data. On planar Lipschitz domains with whole-side fitted rectangular meshes and an exposed open natural region, the full-pressure rate uses continuous physical nodal representatives from the no-pinched-vertex property. The same physical rate holds for fitted mixed triangular P₂–P₁ meshes with a common minimum angle and an exposed open natural region.'
-source = 'elman2014finite, Theorem 3.6, (3.118)–(3.120)'
-deps = ["theorem_3_1", "macroelementGlobalInfSup", "theorem_3_6_poiseuilleOutlet",
-        "theorem_3_6_enclosed_nonhomogeneous_lipschitz",
-        "theorem_3_6_enclosed_triangular_lipschitz", "theorem_3_6_rectangularOutlet",
-        "theorem_3_6_rectangularOutletSubinterval",
-        "theorem_3_6_rectangularMeshes_naturalOutletPatch",
-        "theorem_3_6_rectangularMeshes_openNaturalOutlet",
-        "theorem_3_6_triangularMeshes_openNaturalOutlet"]
-
-[[node]]
 id = 'theorem_3_11'
 kind = 'theorem'
 desc = 'For H²-regular Stokes with shape-regular rectangular Q₁–P₀ and the connected macroelement partition with an interior velocity node on every shared macroedge, use the jump form with β=1/4. In the matched pressure gauge obtain ‖∇(u−u_h)‖+‖p−p_h‖≤C₁ h(‖D²u‖+‖∇p‖). Use macroelement connectivity plus Lemma 3.12 for B_h stability. The bounded enclosed case with homogeneous trace is proved by Chapter08.theorem_3_11_enclosed. On sufficiently fine shape-regular fitted meshes of a fixed axis-aligned rectangle with a fixed outlet subinterval, the full-pressure rate holds under the physical macroedge-node condition. The nonhomogeneous essential data are imposed by the nodal lift, exactly for sidewise affine data. The same full-pressure rate holds on bounded connected planar Lipschitz domains with an exposed open natural region and whole-side fitted essential trace. Establish the nonhomogeneous fully enclosed counterpart on the same physical meshes.'
