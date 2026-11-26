@@ -1,0 +1,117 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'StokesStepCell'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, active Cartesian cells of Example 3.1.2'
+
+[[node]]
+id = 'StokesStepFreeNode'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, essential node removal with the full natural outlet'
+
+[[node]]
+id = 'StokesStepVelocityIndex'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, two components at each free vertex'
+
+[[node]]
+id = 'stokesStepWidth'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, physical width of fitted square cells'
+
+[[node]]
+id = 'stokesStepVertex'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, physical coordinates of Cartesian vertices'
+
+[[node]]
+id = 'stokesStepDivergence'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, cellwise bilinear divergence scatter'
+
+[[node]]
+id = 'stokesStepPressureAt'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, cell pressure incidence convention'
+
+[[node]]
+id = 'stokesStepDivergence_transpose_row'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, assembled signed Cartesian vertex rows'
+
+[[node]]
+id = 'stokesStepDivergence_outlet_rows'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, one-sided normal and tangential flux rows'
+
+[[node]]
+id = 'stokesStepDivergence_transpose_injective'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, parity propagation and full pressure rank'
+
+[[node]]
+id = 'stokesStepDivergence_rank'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, rank equals active pressure dimension'
+
+[[node]]
+id = 'stokesStepDomain_eq_rectangles'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, exact open backward-facing step domain'
+
+[[node]]
+id = 'stokesStepFreeNode_iff'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, physical characterization of the free nodal mask'
+
+[[node]]
+id = 'stokesStepRectangle'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, physical squares on the step'
+
+[[node]]
+id = 'stokesStepPartition'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, disjoint cell coverage up to mesh interfaces'
+
+[[node]]
+id = 'stokesStepRectangle_vertex'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, exact physical corner labels'
+
+[[node]]
+id = 'stokesStepLocalHat'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, physical cell-local bilinear hat'
+
+[[node]]
+id = 'stokesStepDivergence_eq_integral'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, physical signed cell flux identity'
+
+[[node]]
+id = 'stokesStepPartition_faceToFace'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, conforming closed square geometry'
+
+[[node]]
+id = 'stokesStepQ1Mesh'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, actual conforming fitted Q1 mesh'
+
+[[node]]
+id = 'stokesStepVelocityHat'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, physical free vector nodal hat'
+
+[[node]]
+id = 'stokesStepDivergence_eq_pressureForm'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, identification with the weak finite element divergence'
+
+[[node]]
+id = 'stokesStepPressureMass'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, physical area-based pressure mass'
+
+[[node]]
+id = 'stokesStepPressureMass_physical'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, physical pressure L2 identity'
+
+[[node]]
+id = 'stokesStepVelocityHat_zero_essential'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, continuous zero trace on the essential step boundary'
+
+[[node]]
+id = 'stokesStepVelocityStiffness'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, physical velocity gradient Gram matrix'
+
+[[node]]
+id = 'stokesStepVelocityStiffness_posDef'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, positive essential velocity stiffness'
+
+[[node]]
+id = 'stokesStepSchur_posDef'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, full ungauged physical pressure Schur positivity'
+
+[[node]]
+id = 'stokesStepDivergence_not_injective_one'
+source = 'elman2014finite, Example 3.1.2 and Remark 3.31, exact unresolved upstream cell on the coarsest grid'
