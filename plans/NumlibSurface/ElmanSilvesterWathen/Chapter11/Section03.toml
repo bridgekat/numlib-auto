@@ -241,11 +241,15 @@ candidate (9.47) is invertible under the stated weight-change condition.
 On the two-square cavity its positive common weight cancels and the nodal
 annulus transfers. Fixed linear approximate nodal LSC block solves have
 a full-system residual contraction on each fitted mesh with explicit
-operator residual tolerances. Uniform rates, variable inner solves, and
-boundary-adjusted spectrum at small weights on general meshes remain open.
+operator residual tolerances. The ideal exact-Schur reference at zero wind
+has a uniform field of values in sheared inverse-block residual coordinates,
+including the explicit fitted unit-cavity strip family. Fixed linear inexact
+applications meeting the scaled defect bound contract in those coordinates.
+Uniform practical PCD and LSC rates, variable inner solves, and boundary-adjusted
+spectrum at small weights on general meshes remain open.
 Figure 11.11 reports measurements.'''
 deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
         'boussinesq_lsc_solve', 'boussinesq_rightPreconditioned', 'fittedCavityPCD_spectrum_annulus',
         'fittedCavityLSC_finite_spectrum_annulus', 'cavityQ2NodalLSC_spectrum_quadraticStep',
         'cavityQ2BoundaryLSC_isUnit_family', 'cavityTwoSquareBoundaryLSC_spectrum_quadraticStep',
-        'cavityQ2NodalLSC_inexactGMRES']
+        'cavityQ2NodalLSC_inexactGMRES', 'cavityStrip_ideal_zeroWind_uniform']

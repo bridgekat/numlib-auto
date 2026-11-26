@@ -1,0 +1,53 @@
+namespace = "ElmanSilvesterWathen.Chapter11"
+
+[[node]]
+id = 'boussinesqShearedResidualCoordinates'
+source = 'elman2014finite, (11.30), inverse-block energy coordinates with buoyancy shear'
+
+[[node]]
+id = 'boussinesqShearedResidualCoordinates_mulVec'
+source = 'elman2014finite, (11.30), coordinate action on the three residual blocks'
+
+[[node]]
+id = 'boussinesqScaledRightMatrix'
+source = 'elman2014finite, §11.3, similarity of the right-preconditioned matrix'
+
+[[node]]
+id = 'boussinesq_ideal_scaledRight_norm'
+source = 'elman2014finite, (11.30), quarter-radius operator norm bound in scaled coordinates'
+
+[[node]]
+id = 'boussinesq_scaledRight_numericalRange'
+source = 'elman2014finite, §11.3, complex numerical range from the operator norm bound'
+
+[[node]]
+id = 'boussinesq_scaledRight_inexact_norm'
+source = 'elman2014finite, §11.3, sufficient tolerance for fixed linear approximate inverse applications'
+
+[[node]]
+id = 'boussinesq_scaledRight_gmres'
+source = 'elman2014finite, §11.3, weighted physical residual bound'
+
+[[node]]
+id = 'boussinesq_euclideanRight_gmres'
+source = 'elman2014finite, §11.3, Euclidean residual bound with a similarity condition factor'
+
+[[node]]
+id = 'BoussinesqIdealShearedBounds'
+source = 'elman2014finite, §11.3, inverse-energy coordinates and ideal and inexact bounds'
+
+[[node]]
+id = 'boussinesq_scaledRight_staged_defect'
+source = 'elman2014finite, (11.30), propagation of the three signed solve defects'
+
+[[node]]
+id = 'boussinesq_zeroWind_blocks_posDef'
+source = 'elman2014finite, (11.27) and (11.28), assembled positive velocity and heat blocks at zero wind'
+
+[[node]]
+id = 'cavityQ2Nodal_ideal_zeroWind_FoV'
+source = 'elman2014finite, §11.3, field of values on the physical fitted nodal spaces'
+
+[[node]]
+id = 'cavityStrip_ideal_zeroWind_uniform'
+source = 'elman2014finite, §11.3, ideal field of values and inexact contraction on actual strip meshes'
