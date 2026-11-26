@@ -1,0 +1,7 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "StokesTriangleInteriorEdge.transverseTest_energy_le_of_minAngle"
+
+[[node]]
+id = "StokesTriangleInteriorEdge.transverseFlux_ge_of_minAngle"
