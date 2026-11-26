@@ -143,8 +143,9 @@ annihilator in the mean-zero gauge. The fitted nonagon has this obstruction
 and a positive minimum-angle bound. Characterize additional admissible
 meshes for the hybrid pair.
 The unenriched P₂–P₋₁ pair has a nonzero physical pressure annihilator
-on the fitted nonagon. Both obstructions persist through conforming red
-refinements, with a fixed lower angle bound and vanishing diameters.
+on the fitted nonagon. Both obstructions persist on the explicit conforming
+red refinements of that nonagon. The sequence is shape regular and quasi-uniform
+with mesh sizes tending to zero.
 The conforming bubble-enriched P₂*–P₋₁ pair is uniformly stable on fitted
 minimum-angle triangulations using a cellwise-affine fluctuation test
 and coarse divergence transfer. Midpoint red-refined P₁–P₀ has physical
@@ -163,6 +164,8 @@ deps = ['macroelementStability', 'finrank_stokesTriangleP2Star',
         'stokesTriangleP1ScaledDerivativeNorm_le_chain',
         'stokesNonagonP2PMinusOne_no_infSup',
         'stokesTriangleRedFamily_no_infSup',
+        'stokesNonagonRedSequence_shapeRegular_and_tendsto',
+        'stokesNonagonRedSequence_no_infSup',
         'stokesTriangleP2StarPMinusOne_uniformInfSup_lipschitz',
         'StokesTriangleRedRefinement.pressure_eq_zero_of_pairing_and_jump_zero',
         'stokesTriangleP1P0_uniformJumpInfSup_of_redRefinement']

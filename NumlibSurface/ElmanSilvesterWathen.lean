@@ -211,6 +211,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularBisectedEdgeFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedMacroelement
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedStokesLift
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedBoundaryLeaf
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedConstruction
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedReferenceEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedLiftEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementRows
@@ -799,7 +800,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.3.4 | `Chapter03.TetrahedralP2StarFaceBubble` | Cubic face gluing, oriented flux, and cellwise constant pressure coupling |
 | §3.3 Rectangular assembly | `Chapter03.StokesTensorMappedAssembly` | Exact tensor Gauss assembly of the pressure mass and signed divergence |
 | §3.3.3 and (3.84) | `Chapter03.TriangularRedLiftEnergy` | Uniform inf–sup bound with physical triangular pressure jumps |
-| §3.3.3, Figures 3.18–3.19 | `Chapter03.TriangularRedBoundaryLeaf` | Persistent pressure obstructions under conforming midpoint refinement |
+| Definitions 1.15 and 1.31, §3.3.3 | `Chapter03.TriangularRedConstruction` | Conforming midpoint refinement and explicit pressure obstructions as the mesh size tends to zero |
 | §3.4 Mixed approximation error | `Chapter03.Section04`, `Chapter03.EnclosedTaylorHoodRate` | Mixed forms, quasi-optimality and the enclosed rectangular Taylor–Hood rate |
 | §3.4.1 Discontinuous pressure cell tests | `Chapter03.RectangularDiscontinuousCellRows`, `Chapter03.RectangularDiscontinuousAssembledRows` | Assembled Q₂ weak divergence rows and the centered cell flux test |
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
@@ -958,10 +959,10 @@ GMRES bound for exact invertible block preconditioning.
   See `Chapter03.TriangularHybridNonagon`.
 * **Section 3.3.3, Figure 3.18**. The same physical nonagon shows that the
   unenriched $P_2$–$P_{-1}$ pair admits no positive inf–sup constant.
-  Both pressure obstructions survive every level of a conforming red
-  refinement sequence starting from a fitted boundary leaf. The sequence
-  retains the initial angle bound and its mesh sizes tend to zero.
-  See `Chapter03.TriangularRedBoundaryLeaf`.
+  The conforming midpoint subdivisions of this fixed nonagon are
+  shape regular and quasi-uniform. Both pressure obstructions survive
+  at every level as the mesh sizes tend to zero.
+  See `Chapter03.TriangularRedConstruction`.
 * **Section 3.3.3 and Equation (3.84)** (reading). On a conforming midpoint
   red refinement the physical triangular jump controls the volume fluctuation
   from the coarse constants. Corrected midpoint values preserve coarse divergence

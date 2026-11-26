@@ -1,0 +1,29 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesTriangleRedMesh"
+source = "elman2014finite, §3.3.3, physical conforming midpoint subdivision"
+
+[[node]]
+id = "stokesTriangleMidpointRedRefinement"
+source = "elman2014finite, §3.3.3, physical midpoint child correspondence"
+
+[[node]]
+id = "stokesTriangleRedSequence"
+source = "elman2014finite, Definition 1.15 and §3.3.3, iterated midpoint subdivision"
+
+[[node]]
+id = "stokesTriangleRedSequence_step"
+source = "elman2014finite, §3.3.3, successive midpoint meshes"
+
+[[node]]
+id = "stokesNonagonRedSequence_shapeRegular_and_tendsto"
+source = "elman2014finite, Definition 1.15 and §3.3.3, shape-regular family on a fixed polygon"
+
+[[node]]
+id = "stokesNonagonRedSequence_no_infSup"
+source = "elman2014finite, §3.3.3, Figures 3.18–3.19, physical instability as the mesh size tends to zero"
+
+[[node]]
+id = "stokesTriangleRedSequence_regular"
+source = "elman2014finite, Definitions 1.15 and 1.31, shape regularity and quasi-uniformity"
