@@ -80,8 +80,10 @@ the primal and adjoint bounds, including translations and positive
 dilations with explicit dependence on the physical length. Tensor modes
 give a physical mixed Poisson H² inverse and constant horizontal-wind
 primal and adjoint bounds for independent rectangular side lengths.
-Extend variable outlet estimates to this rectangular class and to less
-regular profiles. Analyze other corner angles and interior
+The variable Robin conjugation also yields primal and adjoint Hessian
+bounds for a nonconstant shear wind on each such rectangle and every
+positive diffusivity. Extend to larger wind families and less regular
+profiles. Analyze other corner angles and interior
 Dirichlet–Neumann junctions.
 """
 deps = ["convectionDiffusionOutflowHessianRegularity",
@@ -89,4 +91,4 @@ deps = ["convectionDiffusionOutflowHessianRegularity",
         "convectionDiffusionOutflowHessianRegularity_nonnegativeOutlet",
         "convectionDiffusionOutflowHessianRegularity_quantitativeProfile",
         "outflowPolynomialWind_hessian", "scaledOutflowPolynomial_hessian",
-        "outflowRectangle_poissonH2", "outflowRectangle_horizontal_convectionH2"]
+        "outflowRectangle_poissonH2", "outflowRectangle_horizontal_convectionH2", "rectangularShear_exists_hessian"]

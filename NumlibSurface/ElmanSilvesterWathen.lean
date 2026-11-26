@@ -632,6 +632,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowVariableRobin
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowPolynomialWind
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowScaledPolynomial
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowRectangularModes
+import NumlibSurface.ElmanSilvesterWathen.Chapter07.OutflowRectangularVariableRobin
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.FlowLineSmoothing
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareStreamlineLevels
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareHorizontalStreamlineHierarchy
@@ -1204,6 +1205,7 @@ GMRES bound for exact invertible block preconditioning.
 | §7.3.4, variable Robin outlet | `Chapter07.OutflowVariableRobin` | Exact half-square Sobolev conjugation, physical Robin trace, and primal and adjoint Hessian regularity for a coercive wind with a smooth outlet profile |
 | §7.3.4 Translated and scaled outlet | `Chapter07.OutflowScaledPolynomial` | Dimensionful primal and adjoint Hessian bounds with the physical polynomial wind and outlet measure |
 | §7.3.4 Rectangular outlet modes | `Chapter07.OutflowRectangularModes` | Physical primal and adjoint H² bounds for horizontal convection with independent rectangular side lengths |
+| §7.3.4 Rectangular variable Robin outlet | `Chapter07.OutflowRectangularVariableRobin` | Physical shear-wind primal and adjoint H² bounds on independent positive side lengths |
 | §7.3.4 Perturbation V-cycle | `Chapter07.SquarePerturbationVCycle`, `Chapter07.SquareSolenoidalVCycle`, `Chapter07.SquareDivergentVCycle` | Fully Dirichlet dyadic square, bounded weak drift, and a coercive depth-uniform gradient-energy rate |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations, scaling, exact flows |
 | §8.2 Weak formulation | `Chapter08.Section02`, `Chapter08.StrongToWeak`, `Chapter08.ContinuousSmallData`, `Chapter08.PerturbationEnergy`, `Chapter08.OptimalConstants`, `Chapter08.StabilityEigenmodes` | Weak equations, optimal constants, and stability |

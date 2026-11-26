@@ -1,0 +1,93 @@
+# A physical variable-coefficient Robin outlet on independently sized rectangles.
+# Conjugate the adjoint to the mixed Poisson inverse and retain the physical trace.
+# Use the nonnegative logarithmic phase for the unit reciprocal-weight bound.
+
+namespace = "ElmanSilvesterWathen.Chapter07"
+
+[[node]]
+id = "outflowRectangleRobinConjugateLoad"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "outflowRectangle_variableRobin_weak_conjugation"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "outflowRectangle_variableRobin_trace"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "outflowRectangle_variableRobin_H2_transfer"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularShearProfile"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularShearWind"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularShearWind_div"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularShearWind_normal_right"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularShearProfile_strictMono"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularShearWindLp"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularShearPhaseScale"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularShearCoercivity"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularShearPrimalBound"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularShearAdjointBound"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularShear_primal"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularShear_adjoint"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularRobinPhase"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "exists_rectangularRobinProfileWeight"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularShearProfile_smooth"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularShearProfile_deriv"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularShear_hessian"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
+
+[[node]]
+id = "rectangularShear_exists_hessian"
+source = "elman2014finite, §7.3.4, rectangular variable-outlet benchmark"
