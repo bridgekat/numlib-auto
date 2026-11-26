@@ -43,14 +43,20 @@ obtained by translating and positively rescaling members of the compact
 normalized family. The pressure integral and mass scale by area, the
 signed divergence pairing scales by length, and the velocity gradient
 energy is unchanged. The physical scales may tend to zero.
-Derive compact nondegenerate stable normalized families from broader
-shape-regular equivalence classes.
+The fitted pair with unit horizontal widths, a common unit vertical side,
+flat bottom and common roof y = 1 + t x for |t| ≤ 1/2 gives a compact
+normalized class. The positive Jacobian and angle margins hold on the
+closed class. Exact physical center and common-midpoint divergence rows
+prove the constant-pressure kernel at every slope, including the limits.
+Compact stability of general shape-regular equivalence classes with
+freely varying quadrilateral vertices remains open.
 '''
 source = 'elman2014finite, Lemma 3.7, (3.121)'
 deps = ["macroelementsAndProjection", "macroelementStability",
         "macroelementStability_uniform_localDivergenceTest_of_compact",
         "macroelementStability_uniform_localDivergenceTest_of_compact_matrices",
         "stokesBilinearMacroelement_uniform_localDivergenceTest",
+        "trapezoidPair_concrete_uniform_localDivergenceTest",
         "stokesQuadrilateralMacroelement_uniform_localDivergenceTest_of_normalizedFamily",
         "stokesRectQ2Q1_twoCell_localDivergenceTest"]
 

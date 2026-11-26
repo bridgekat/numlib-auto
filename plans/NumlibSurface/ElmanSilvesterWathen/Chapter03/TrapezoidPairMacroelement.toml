@@ -1,0 +1,85 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'trapezoidPairVertex'
+source = 'elman2014finite, Lemma 3.7, normalized two-element geometry'
+
+[[node]]
+id = 'trapezoidPair_not_parallelogram'
+source = 'elman2014finite, Lemma 3.7, nonaffine cell geometry'
+
+[[node]]
+id = 'trapezoidPair_elementMap'
+source = 'elman2014finite, (1.27), normalized trapezoid chart'
+
+[[node]]
+id = 'trapezoidPair_jacobian'
+source = 'elman2014finite, (1.48), normalized trapezoid Jacobian'
+
+[[node]]
+id = 'trapezoidPair_jacobian_margin'
+source = 'elman2014finite, Lemma 3.7, uniform determinant margin'
+
+[[node]]
+id = 'trapezoidPair_strictConvex'
+source = 'elman2014finite, Lemma 3.7, strictly convex retained cells'
+
+[[node]]
+id = 'trapezoidPair_angle_margin'
+source = 'elman2014finite, Lemma 3.7, physical enclosed angles'
+
+[[node]]
+id = 'trapezoidPair_localRows'
+source = 'elman2014finite, (3.41)–(3.42), signed physical divergence rows'
+
+[[node]]
+id = 'trapezoidPairPressureLabel'
+source = 'elman2014finite, Lemma 3.7, pressure incidence'
+
+[[node]]
+id = 'trapezoidPairVelocityIncidence'
+source = 'elman2014finite, Lemma 3.7, free velocity incidence'
+
+[[node]]
+id = 'trapezoidPair_macroelementStability'
+source = 'elman2014finite, (3.116), physical constant-pressure kernel'
+
+[[node]]
+id = 'trapezoidPairVertex_continuous'
+source = 'elman2014finite, Lemma 3.7, continuous normalized vertex data'
+
+[[node]]
+id = 'trapezoidPairVertex_isCompact'
+source = 'elman2014finite, Lemma 3.7, compact retained vertex class'
+
+[[node]]
+id = 'trapezoidPair_uniform_localDivergenceTest'
+source = 'elman2014finite, (3.121)–(3.122), uniform physical test'
+
+[[node]]
+id = 'trapezoidPairDomain'
+source = 'elman2014finite, Lemma 3.7, physical open domain'
+
+[[node]]
+id = 'trapezoidPairMesh'
+source = 'elman2014finite, Lemma 3.7, fitted whole-side mesh'
+
+[[node]]
+id = 'trapezoidPairFreeNodes'
+source = 'elman2014finite, Lemma 3.7, enclosed physical velocity nodes'
+
+[[node]]
+id = 'trapezoidPairBasis'
+source = 'elman2014finite, Lemma 3.7, the enclosed physical nodal spaces'
+
+[[node]]
+id = 'trapezoidPair_velocityBasis_eq_freeBasis'
+source = 'elman2014finite, Lemma 3.7, homogeneous velocity basis'
+
+[[node]]
+id = 'trapezoidPair_finiteMeasure'
+source = 'elman2014finite, Lemma 3.7, finite physical area'
+
+[[node]]
+id = 'trapezoidPair_concrete_uniform_localDivergenceTest'
+source = 'elman2014finite, (3.121)–(3.122), compact concrete family'
