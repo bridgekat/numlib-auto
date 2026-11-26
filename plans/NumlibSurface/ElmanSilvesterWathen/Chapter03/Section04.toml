@@ -155,14 +155,3 @@ source = 'elman2014finite, §1.4.1 and §3.3, (3.41)–(3.42)'
 [[node]]
 id = 'stokesTriangleQuadrature'
 source = 'elman2014finite, §1.4.1'
-
-[[node]]
-id = 'stokesAffineQuadrilateralMappedBasisAssembly'
-kind = 'theorem'
-source = 'elman2014finite, §1.4.2, (3.41)–(3.42) and §3.5'
-desc = '''
-Extend the conforming Q₂–Q₁ basis restrictions and the assembled exact affine tensor
-quadrature formulas from axis-aligned rectangles to fitted nonrectangular parallelogram meshes.
-'''
-deps = ['stokesTensorMappedBasisAssembly', 'stokesAffineQ1PressureMass_quadrature',
-        'stokesAffineQ2Q1ComponentDivergence_quadrature']

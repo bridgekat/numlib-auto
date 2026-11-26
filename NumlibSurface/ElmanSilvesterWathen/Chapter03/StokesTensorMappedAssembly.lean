@@ -16,10 +16,7 @@ The signed component blocks in (3.41)–(3.42) of [elman2014finite] and the pres
 mass in (3.155) are obtained by scattering these local matrices. Prescribed
 velocity nodes can be eliminated by taking the corresponding column submatrix.
 
-## Not formalized
-
-Fitted nonrectangular parallelogram assembly needs a global conforming basis with
-physical affine cell restrictions.
+The fitted parallelogram assembly is developed in `Chapter03.ParallelogramStokesAssembly`.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

@@ -35,3 +35,7 @@ source = 'elman2014finite, §1.3.2, global conforming Q₁ and Q₂ spaces'
 [[node]]
 id = 'PoissonConvexQuadrilateralMesh.referenceInterpolate_on_cell'
 source = 'elman2014finite, (1.27), physical and reference interpolants agree under the chart'
+
+[[node]]
+id = "PoissonConvexQuadrilateralMesh.shape_apply_of_mem_cell"
+source = "elman2014finite, §1.3.2 and §1.4.2, physical restriction of mapped tensor nodal shapes"

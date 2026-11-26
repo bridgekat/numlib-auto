@@ -55,6 +55,16 @@ private theorem node_mem (i : I) (a : Fin 2 → Fin (k + 1)) :
 def shape (i : I) (a : Fin 2 → Fin (k + 1)) (x : V) : ℝ :=
   TensorLagrange.shape G.axis a (fun j => M.smoothCoords i x j)
 
+/-- On the closed physical cell the assembled nodal shape is the reference
+tensor shape in the geometric inverse coordinates. -/
+theorem shape_apply_of_mem_cell (i : I) (a : Fin 2 → Fin (k + 1)) {x : V}
+    (hx : x ∈ quadrilateralCell (M.vertex i)) :
+    M.shape G i a x =
+      TensorLagrange.shape G.axis a
+        (fun j => quadrilateralReferenceCoords (M.strictConvex i) x j) := by
+  unfold shape
+  rw [M.smoothCoords_eqOn i hx]
+
 private theorem shape_pullback (i : I) (a : Fin 2 → Fin (k + 1)) {x : V}
     (hx : x ∈ quadrilateralReferenceCell) :
     M.shape G i a (quadrilateralElementMap (M.vertex i) x) =
