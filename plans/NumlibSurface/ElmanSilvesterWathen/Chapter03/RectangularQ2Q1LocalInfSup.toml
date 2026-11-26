@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "stokesRectQ2Q1_localDivergenceTest_of_commonVertex"
+source = "elman2014finite, Lemma 3.7, physical rectangular patches with a common vertex"
+
+[[node]]
+id = "stokesRectQ2Q1_twoCell_localDivergenceTest"
+source = "elman2014finite, Lemma 3.7 and Figure 3.7, physical two-rectangle patch"

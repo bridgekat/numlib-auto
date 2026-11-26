@@ -239,6 +239,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleOutletSchur
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedTaylorHoodLiftEstimate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleOutletTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementStability
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.CompactMacroelement
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementCoarseDivergence
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementPressureSplit
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleTaylorHood
@@ -321,6 +322,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousGene
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1LocalControl
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1AssembledTests
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1UniformInfSup
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1LocalInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1Connected
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementNodeGeometry
@@ -806,6 +808,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.3.3 and (3.84) | `Chapter03.TriangularRedLiftEnergy` | Uniform inf–sup bound with physical triangular pressure jumps |
 | Definitions 1.15 and 1.31, §3.3.3 | `Chapter03.TriangularRedConstruction` | Conforming midpoint refinement and explicit pressure obstructions as the mesh size tends to zero |
 | §3.4 Mixed approximation error | `Chapter03.Section04`, `Chapter03.EnclosedTaylorHoodRate` | Mixed forms, quasi-optimality and the enclosed rectangular Taylor–Hood rate |
+| Lemma 3.7 | `Chapter03.CompactMacroelement`, `Chapter03.RectangularQ2Q1LocalInfSup` | Compact normalized families and quantitative tests on whole-side rectangular pairs |
 | §3.4 Triangular Taylor–Hood approximation | `Chapter03.TriangularTaylorHoodRate` | Second-order enclosed velocity and pressure error for weak Sobolev solutions |
 | §3.4.1 Discontinuous pressure cell tests | `Chapter03.RectangularDiscontinuousCellRows`, `Chapter03.RectangularDiscontinuousAssembledRows` | Assembled Q₂ weak divergence rows and the centered cell flux test |
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |

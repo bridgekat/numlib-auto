@@ -33,26 +33,16 @@ local notation "E" => StokesRectangleInteriorSide M R
 local notation "opp" => stokesRectangleInteriorSidePartner (M := M) (R := R)
 
 set_option maxHeartbeats 3000000 in
--- Identify the restricted L² classes in the orthogonal-projection estimate.
-private theorem pressureProjection_sq_le (u : V → ℝ) (c W : I → ℝ)
+-- Identify the L² restrictions of the physical pressure difference.
+/-- Nodal bounds on each rectangle control the physical volume norm of the
+bilinear pressure minus a cellwise constant approximation. -/
+theorem stokesRectQ1Pressure_sub_cellConstant_sq_le (u : V → ℝ) (c W : I → ℝ)
     (hW : ∀ i, 0 ≤ W i)
     (h : ∀ i k, ((M.cells i).width * (M.cells i).height) *
       (u ((M.cells i).vertex k) - c i) ^ 2 ≤ W i) :
-    ‖stokesRectQ1PressureOfData M u - stokesRectanglePZeroProjection M
-      (stokesRectQ1PressureOfData M u)‖ ^ 2 ≤ ∑ i, W i := by
+    ‖stokesRectQ1PressureOfData M u - stokesRectanglePZeroExpansion M c‖ ^ 2 ≤ ∑ i, W i := by
   let p : StokesPressure Ω := stokesRectQ1PressureOfData M u
   let g : StokesPressure Ω := stokesRectanglePZeroExpansion M c
-  let U := LinearMap.range (stokesRectanglePZeroExpansion M)
-  have hmin : ‖p - stokesRectanglePZeroProjection M p‖ ≤ ‖p - g‖ := by
-    have hg : g ∈ U := ⟨c, rfl⟩
-    calc
-      _ = Metric.infDist p (U : Set (StokesPressure Ω)) := by
-        change ‖p - U.starProjection p‖ = _
-        rw [← dist_eq_norm, Submodule.dist_starProjection_eq_infDist]
-      _ ≤ ‖p - g‖ := by
-        rw [← dist_eq_norm]
-        exact Metric.infDist_le_dist_of_mem hg
-  refine (pow_le_pow_left₀ (norm_nonneg _) hmin 2).trans ?_
   rw [poissonRectanglePartition_LpTwo_sq_sum M.toPoissonRectanglePartition (p - g)]
   refine Finset.sum_le_sum fun i _ => ?_
   let T := M.cells i
@@ -87,6 +77,29 @@ private theorem pressureProjection_sq_le (u : V → ℝ) (c W : I → ℝ)
       rw [integral_const, smul_eq_mul, poissonRectangle_measureReal_cell T]
       change A * (W i / A) = W i
       field_simp
+
+set_option maxHeartbeats 3000000 in
+-- Identify the restricted L² classes in the orthogonal-projection estimate.
+private theorem pressureProjection_sq_le (u : V → ℝ) (c W : I → ℝ)
+    (hW : ∀ i, 0 ≤ W i)
+    (h : ∀ i k, ((M.cells i).width * (M.cells i).height) *
+      (u ((M.cells i).vertex k) - c i) ^ 2 ≤ W i) :
+    ‖stokesRectQ1PressureOfData M u - stokesRectanglePZeroProjection M
+      (stokesRectQ1PressureOfData M u)‖ ^ 2 ≤ ∑ i, W i := by
+  let p : StokesPressure Ω := stokesRectQ1PressureOfData M u
+  let g : StokesPressure Ω := stokesRectanglePZeroExpansion M c
+  let U := LinearMap.range (stokesRectanglePZeroExpansion M)
+  have hmin : ‖p - stokesRectanglePZeroProjection M p‖ ≤ ‖p - g‖ := by
+    have hg : g ∈ U := ⟨c, rfl⟩
+    calc
+      _ = Metric.infDist p (U : Set (StokesPressure Ω)) := by
+        change ‖p - U.starProjection p‖ = _
+        rw [← dist_eq_norm, Submodule.dist_starProjection_eq_infDist]
+      _ ≤ ‖p - g‖ := by
+        rw [← dist_eq_norm]
+        exact Metric.infDist_le_dist_of_mem hg
+  exact (pow_le_pow_left₀ (norm_nonneg _) hmin 2).trans
+    (stokesRectQ1Pressure_sub_cellConstant_sq_le u c W hW h)
 
 set_option maxHeartbeats 5000000 in
 -- Both moment families are restricted to their supports when applying the energy bound.
