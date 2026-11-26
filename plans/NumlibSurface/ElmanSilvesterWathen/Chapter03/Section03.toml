@@ -143,7 +143,8 @@ supported on a triangle with two exterior sides yields a nonzero hybrid
 annihilator in the mean-zero gauge. The fitted nonagon has this obstruction
 and a positive minimum-angle bound. Characterize additional admissible
 meshes for the hybrid pair.
-The conforming bubble-enriched P₂*–P₋₁ pair is uniformly stable on fitted
+The unenriched P₂–P₋₁ pair has a nonzero physical pressure annihilator
+on the fitted nonagon. The conforming bubble-enriched P₂*–P₋₁ pair is uniformly stable on fitted
 minimum-angle triangulations using a cellwise-affine fluctuation test
 and coarse divergence transfer. Establish fitted interior-edge jump
 stabilization for P₁–P₀.
@@ -155,6 +156,7 @@ deps = ['macroelementStability', 'finrank_stokesTriangleP2Star',
         'stokesNonagonHybrid_no_infSup',
         'stokesNonagon_no_small_macroelementPartition',
         'stokesTriangleP1ScaledDerivativeNorm_le_chain',
+        'stokesNonagonP2PMinusOne_no_infSup',
         'stokesTriangleP2StarPMinusOne_uniformInfSup_lipschitz']
 
 [[node]]

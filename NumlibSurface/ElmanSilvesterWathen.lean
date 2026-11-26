@@ -198,6 +198,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.SimplexVelocityBubbles
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularP2StarBubbles
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularP2StarBubbleEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularPMinusOnePressure
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularPMinusOneInstability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularP2StarStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementPressure
@@ -921,6 +922,9 @@ GMRES bound for exact invertible block preconditioning.
   excludes the center-to-vertex interior-edge cover. The fitted nonagon
   realizes this obstruction despite its positive lower angle bound.
   See `Chapter03.TriangularHybridNonagon`.
+* **Section 3.3.3, Figure 3.18**. The same physical nonagon shows that the
+  unenriched $P_2$–$P_{-1}$ pair admits no positive inf–sup constant.
+  See `ElmanSilvesterWathen.Chapter03.stokesNonagonP2PMinusOne_no_infSup`.
 * **Section 3.3.2, jump stabilization** (reading). The four-cell parameter $1/4$ is
   sharp on the four-cell patch. A two-by-three equal-area patch has a jump mode
   with relative eigenvalue $5/4$ at that parameter.
