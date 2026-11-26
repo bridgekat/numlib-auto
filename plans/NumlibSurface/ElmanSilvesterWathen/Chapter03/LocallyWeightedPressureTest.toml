@@ -1,0 +1,17 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectangleWeightedPressureGradient'
+source = 'elman2014finite, Lemma 3.15, local form of (3.137)'
+
+[[node]]
+id = 'stokesPressureForm_eq_neg_sum_rectangle_gradient'
+source = 'elman2014finite, Lemma 3.15, zero-boundary pressure pairing'
+
+[[node]]
+id = 'exists_stokesRectangleWeightedPressureTest'
+source = 'elman2014finite, (1.102), local form of (3.137)'
+
+[[node]]
+id = 'exists_lemma_3_15_dual_norm_locally_weighted'
+source = 'elman2014finite, local form of (3.137)'

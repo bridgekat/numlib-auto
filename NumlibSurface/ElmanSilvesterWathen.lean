@@ -263,11 +263,15 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.CenteredPressureInverse
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ContinuousPressureTest
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PressureProjectionForm
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionStokesStability
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.LocallyWeightedPressureTest
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.LocallyWeightedProjectionStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionLinearRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.GradientPressureSupremum
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.WrongNormInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionPressureApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionStokesRate
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.WeakFittedPressureApproximation
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.LocallyWeightedProjectionRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.CoarsePressureFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesResidualOrthogonality
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesRectangleStressResidual
@@ -823,6 +827,7 @@ GMRES bound for exact invertible block preconditioning.
 | §3.4 Mixed approximation error | `Chapter03.Section04`, `Chapter03.EnclosedTaylorHoodRate` | Mixed forms, quasi-optimality and the enclosed rectangular Taylor–Hood rate |
 | Lemma 3.7 | `Chapter03.CompactMacroelement`, `Chapter03.RectangularQ2Q1LocalInfSup` | Compact normalized families and quantitative tests on whole-side rectangular pairs |
 | §3.4 Triangular Taylor–Hood approximation | `Chapter03.TriangularTaylorHoodRate` | Second-order enclosed velocity and pressure error for weak Sobolev solutions |
+| Theorem 3.14 | `Chapter03.LocallyWeightedProjectionRate` | Enclosed projection-stabilized error on graded whole-side fitted rectangular meshes |
 | §3.4.1 Discontinuous pressure cell tests | `Chapter03.RectangularDiscontinuousCellRows`, `Chapter03.RectangularDiscontinuousAssembledRows` | Assembled Q₂ weak divergence rows and the centered cell flux test |
 | §3.5 Matrix properties | `Chapter03.Section05` | Weighted Schur forms and inf–sup |
 | §4.1 Preconditioned MINRES | `Chapter04.Section01` | Weighted residuals and Uzawa |

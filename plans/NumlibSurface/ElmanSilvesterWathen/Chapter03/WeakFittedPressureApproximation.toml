@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'exists_stokesRectangleQ1MeanZero_error_le_of_sideChains'
+source = 'elman2014finite, Lemma 1.26 and Theorem 3.14, all-free weak pressure approximation'

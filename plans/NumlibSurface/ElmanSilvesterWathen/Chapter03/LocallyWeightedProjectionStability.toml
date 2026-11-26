@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'exists_stokesRectangleQ1Projection_inverse_locally_weighted'
+source = 'elman2014finite, local form of Lemma 3.16'
+
+[[node]]
+id = 'exists_stokesRectangleQ1Projection_bStable_locally_weighted'
+source = 'elman2014finite, Theorem 3.14, (3.139)'
+
+[[node]]
+id = 'exists_stokesRectangleQ1Projection_bStable_of_regularOpen'
+source = 'elman2014finite, Theorem 3.14, physical enclosed velocity space'

@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesRectanglePressureVertexConnectivity_of_noPinchedVertices'
+source = 'elman2014finite, Lemma 1.26, all-free pressure vertex patch'
+
+[[node]]
+id = 'exists_stokesRectangleQ1VelocityInterpolant_error_le_of_zeroTrace'
+source = 'elman2014finite, Theorem 3.14, full velocity error from homogeneous Poincare'
+
+[[node]]
+id = 'theorem_3_14_enclosed_locally_weighted'
+source = 'elman2014finite, Theorem 3.14 and (3.136), whole-side matched graded rectangles'
