@@ -1,0 +1,23 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesQuadrilateralQ1NodalPressure_sum'
+
+[[node]]
+id = 'stokesQuadrilateralQ1NodalPressure_mean_eq_mass_row'
+
+[[node]]
+id = 'stokesBilinearMacroelement_continuousOn_pressureMass'
+
+[[node]]
+id = 'stokesBilinearMacroelement_continuousOn_pressureMean'
+
+[[node]]
+id = 'stokesBilinearMacroelement_continuousOn_pressureDivergence'
+
+[[node]]
+id = 'stokesBilinearMacroelement_continuousOn_velocityEnergy'
+
+[[node]]
+id = 'stokesBilinearMacroelement_uniform_localDivergenceTest'
+source = 'elman2014finite, Lemma 3.7, (3.121)–(3.122), normalized fitted bilinear quadrilateral patches'

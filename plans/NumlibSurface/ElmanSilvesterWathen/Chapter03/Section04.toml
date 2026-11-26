@@ -30,16 +30,22 @@ source = 'elman2014finite, §3.4.1, (3.119)–(3.125)'
 id = 'lemma_3_7'
 kind = 'theorem'
 desc = '''
-A compact normalized family with continuous pressure mean and divergence rows,
-stable limits and uniformly bounded coefficient-to-physical norms has a common
-physical local test. The fitted two-rectangle Taylor–Hood patch and bounded-size
-fitted patches with a common vertex have quantitative local estimates from their
-physical center and tangential midpoint tests. Verify geometric compactness and
-the coefficient conditions for broader reference-patch equivalence classes.
+The uniform local pressure test holds on a compact family of normalized
+fitted strictly convex quadrilateral patches with fixed labeled incidence,
+pointwise macroelement stability, continuous vertex coordinates, and
+conforming Q₂ velocity and Q₁ pressure nodal bases. The actual mean row is
+the pressure mass applied to the constant nodal vector. Exact assembled
+divergence, mass, and energy entries supply the continuous matrix data
+and the coefficient bounds. Whole-side rectangular pairs and bounded-size
+fitted patches with a common vertex have quantitative physical tests.
+Derive compact nondegenerate stable normalized families from broader
+shape-regular equivalence classes, including the required scale transport.
 '''
 source = 'elman2014finite, Lemma 3.7, (3.121)'
 deps = ["macroelementsAndProjection", "macroelementStability",
         "macroelementStability_uniform_localDivergenceTest_of_compact",
+        "macroelementStability_uniform_localDivergenceTest_of_compact_matrices",
+        "stokesBilinearMacroelement_uniform_localDivergenceTest",
         "stokesRectQ2Q1_twoCell_localDivergenceTest"]
 
 [[node]]
