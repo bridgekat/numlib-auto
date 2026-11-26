@@ -1,0 +1,41 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'fittedPCD_pressure_basis_volume'
+source = 'elman2014finite, (9.14)–(9.18), common conforming pressure basis'
+
+[[node]]
+id = 'fittedPCD_pressure_partitionOfUnity'
+source = 'elman2014finite, §9.2.2, conforming pressure constant mode'
+
+[[node]]
+id = 'fittedPCD_pressure_mass_eq_stokes'
+source = 'elman2014finite, (3.155), (9.14)–(9.18), common mass'
+
+[[node]]
+id = 'fittedPCD_pressure_mass_laplacian_assembly'
+source = 'elman2014finite, (9.17)–(9.18), nodal mass and Neumann stiffness assembly'
+
+[[node]]
+id = 'fittedPCD_pressure_laplacian_kernel'
+source = 'elman2014finite, (9.17), (9.34), fitted all-Neumann kernel'
+
+[[node]]
+id = 'fittedPCD_pressure_gauged_isomorphisms'
+source = 'elman2014finite, (9.18), (9.36)–(9.37), gauged pressure inverses'
+
+[[node]]
+id = 'fittedPCDMeanZeroSobolevPressure'
+source = 'elman2014finite, §9.2.2, physical pressure gauge'
+
+[[node]]
+id = 'fittedPCDMeanZeroPressureVolumeEquiv'
+source = 'elman2014finite, §9.2.2, common Galerkin and auxiliary pressure gauges'
+
+[[node]]
+id = 'fittedPCDMeanZeroPressureVolumeEquiv_apply'
+source = 'elman2014finite, §9.2.2, conforming pressure identification'
+
+[[node]]
+id = 'fittedPCD_rectangle_pressure_poincare'
+source = 'elman2014finite, §9.2.2, physical mean-zero norm on the rectangle'

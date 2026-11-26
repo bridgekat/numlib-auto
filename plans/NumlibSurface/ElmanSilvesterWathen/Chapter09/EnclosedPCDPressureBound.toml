@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'pcdPressureMass_eq_poissonMassMatrix'
+source = 'elman2014finite, (9.14)–(9.18) and §1.6, actual pressure mass'
+
+[[node]]
+id = 'enclosedPCD_pressure_advection_massBound'
+source = 'elman2014finite, (9.18) and §9.2.2, enclosed pressure transport bound'
+
+[[node]]
+id = 'enclosedPCD_pressure_transport_massBounds'
+source = 'elman2014finite, (9.18) and §9.2.2, ordered pressure inverse transport'

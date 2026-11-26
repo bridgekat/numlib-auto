@@ -289,6 +289,14 @@ id = 'enclosedPCD_geometric_mesh_realization'
 kind = 'theorem'
 source = 'elman2014finite, §§9.2.1–9.2.2, Remark 9.6'
 desc = '''
-Realize the conforming pressure basis and its partition of unity from a particular cavity mesh. Identify the physical mass with nodal scatter assembly and verify any wind regularity, tangency, and solenoidality from the chosen iterate. Identify the shared pressure node index with the conforming basis and apply the operators to the physical velocity, divergence and stabilization blocks.
+The fitted rectangular auxiliary pressure hats are the physical conforming
+Q1 Stokes pressure hats. Their partition of unity, exact mass and Neumann
+stiffness assembly, and gauged pressure inverses are proved for conservative
+tangential wind. The mean-zero rectangle supplies the pressure Poincaré
+constant for mass bounds on the ordered pressure transport factor.
+Verify wind regularity, tangency and conservative transport from the chosen
+discrete iterate, and couple the pressure model to the full velocity and
+divergence blocks for the spectral estimate.
 '''
-deps = ['pcdPressureMass', 'enclosedPCD_neumann_oseen']
+deps = ['pcdPressureMass', 'enclosedPCD_neumann_oseen', 'fittedPCD_pressure_gauged_isomorphisms',
+        'enclosedPCD_pressure_transport_massBounds']
