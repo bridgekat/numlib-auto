@@ -210,6 +210,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularBisectedEdgeFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedMacroelement
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedStokesLift
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedBoundaryLeaf
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedReferenceEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedLiftEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickMacroelementJump
@@ -794,7 +796,7 @@ GMRES bound for exact invertible block preconditioning.
 | §§3.3.3 and 3.4.1 | `Chapter03.TriangularTaylorHoodConnected` | Uniform triangular Taylor–Hood inf–sup from overlapping triples |
 | §3.3.4 | `Chapter03.TetrahedralP2StarInteriorBubble` | Quartic bubble and pressure action |
 | §3.3 Rectangular assembly | `Chapter03.StokesTensorMappedAssembly` | Exact tensor Gauss assembly of the pressure mass and signed divergence |
-| §3.3.3 and (3.84) | `Chapter03.TriangularRedStokesLift` | Physical red-mesh jump bounds and exact affine coarse tests |
+| §3.3.3 and (3.84) | `Chapter03.TriangularRedLiftEnergy` | Uniform inf–sup bound with physical triangular pressure jumps |
 | §3.3.3, Figures 3.18–3.19 | `Chapter03.TriangularRedBoundaryLeaf` | Persistent pressure obstructions under conforming midpoint refinement |
 | §3.4 Mixed approximation error | `Chapter03.Section04`, `Chapter03.EnclosedTaylorHoodRate` | Mixed forms, quasi-optimality and the enclosed rectangular Taylor–Hood rate |
 | §3.4.1 Discontinuous pressure cell tests | `Chapter03.RectangularDiscontinuousCellRows`, `Chapter03.RectangularDiscontinuousAssembledRows` | Assembled Q₂ weak divergence rows and the centered cell flux test |
@@ -961,8 +963,9 @@ GMRES bound for exact invertible block preconditioning.
 * **Section 3.3.3 and Equation (3.84)** (reading). On a conforming midpoint
   red refinement the physical triangular jump controls the volume fluctuation
   from the coarse constants. Corrected midpoint values preserve coarse divergence
-  in the fine affine velocity space. The family inf–sup result assumes a uniform
-  Sobolev bound for that lift. See `Chapter03.TriangularRedStokesLift`.
+  in the fine affine velocity space. On a family with a common coarse minimum
+  angle, affine scaling gives the uniform velocity norm bound and hence the
+  generalized inf–sup estimate. See `Chapter03.TriangularRedLiftEnergy`.
 * **Section 3.3.2, jump stabilization** (reading). The four-cell parameter $1/4$ is
   sharp on the four-cell patch. A two-by-three equal-area patch has a jump mode
   with relative eigenvalue $5/4$ at that parameter.

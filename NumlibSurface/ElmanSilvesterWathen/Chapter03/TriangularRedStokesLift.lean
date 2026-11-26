@@ -132,7 +132,8 @@ theorem stokesTriangleRedVelocityData_boundary (hI : C.InteriorEdgesSubset)
   · rw [stokesTriangleRedVelocityData, dite_eq_right hm]
     exact hg hx
 
-private theorem exists_quadratic_rep (hfront : C.FrontierSubsetEdges)
+/-- An enclosed quadratic velocity has a nodal representative with zero exterior data. -/
+theorem exists_stokesTriangleP2Velocity_rep (hfront : C.FrontierSubsetEdges)
     (u : stokesTriangleP2Velocity C hfront) :
     ∃ g : Fin 2 → V → ℝ, (∀ i, EqOn (g i) 0 (frontier (D : Set V))) ∧
       ∀ i, fn (u.val i) =ᵐ[volume.restrict (D : Set V)]
@@ -153,6 +154,25 @@ private theorem exists_quadratic_rep (hfront : C.FrontierSubsetEdges)
 
 variable {C F : Triangulation D}
 
+/-- The physical divergence integrals agree on every coarse cell for a
+quadratic velocity and its corrected red affine interpolant. -/
+theorem StokesTriangleRedRefinement.coarseDivergence_eq_of_redData
+    (R : StokesTriangleRedRefinement C F) (u w : StokesVelocity D)
+    (g : Fin 2 → V → ℝ)
+    (hu : ∀ i, fn (u i) =ᵐ[volume.restrict (D : Set V)]
+      C.globalInterp (conformingTriangleP2 C).node (conformingTriangleP2 C).shape (g i))
+    (hw : ∀ i, fn (w i) =ᵐ[volume.restrict (D : Set V)]
+      F.globalInterp referenceTriangleVertex baryCoord (stokesTriangleRedVelocityData C (g i)))
+    (K : C.elems) :
+    (∫ x in C.K K, stokesDivergence D w x) = ∫ x in C.K K, stokesDivergence D u x := by
+  rw [stokesTriangle_integral_divergence_eq_incidenceFlux,
+    stokesTriangle_integral_divergence_eq_incidenceFlux]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  exact (R.bisectedSide K a).incidenceFlux_eq K a u w _ g hu hw
+    (fun i => stokesTriangleRedVelocityData_vertex C (g i) K a)
+    (fun i => stokesTriangleRedVelocityData_vertex C (g i) K (a + 1))
+    (fun i => stokesTriangleRedVelocityData_midpoint C (g i) K a)
+
 /-- For every enclosed coarse quadratic velocity there is a genuine fine
 affine velocity preserving each coarse triangle's physical divergence mean. -/
 theorem StokesTriangleRedRefinement.exists_flux_preserving_velocity
@@ -162,18 +182,11 @@ theorem StokesTriangleRedRefinement.exists_flux_preserving_velocity
     ∃ w : stokesTriangleP1Velocity F, ∀ K : C.elems,
       (∫ x in C.K K, stokesDivergence D w.val x) =
         ∫ x in C.K K, stokesDivergence D u.val x := by
-  obtain ⟨g, hg, hu⟩ := exists_quadratic_rep C hfrontC u
+  obtain ⟨g, hg, hu⟩ := exists_stokesTriangleP2Velocity_rep C hfrontC u
   let d := fun i => stokesTriangleRedVelocityData C (g i)
   obtain ⟨w, hw⟩ := exists_stokesTriangleP1Velocity_of_data F hfrontF d
     (fun i => stokesTriangleRedVelocityData_boundary C hI (hg i))
-  refine ⟨w, fun K => ?_⟩
-  rw [stokesTriangle_integral_divergence_eq_incidenceFlux,
-    stokesTriangle_integral_divergence_eq_incidenceFlux]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  exact (R.bisectedSide K a).incidenceFlux_eq K a u.val w.val d g hu hw
-    (fun i => stokesTriangleRedVelocityData_vertex C (g i) K a)
-    (fun i => stokesTriangleRedVelocityData_vertex C (g i) K (a + 1))
-    (fun i => stokesTriangleRedVelocityData_midpoint C (g i) K a)
+  exact ⟨w, R.coarseDivergence_eq_of_redData u.val w.val g hu hw⟩
 
 variable [IsFiniteMeasure (volume.restrict (D : Set V))]
 

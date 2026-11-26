@@ -149,8 +149,9 @@ The conforming bubble-enriched P₂*–P₋₁ pair is uniformly stable on fitte
 minimum-angle triangulations using a cellwise-affine fluctuation test
 and coarse divergence transfer. Midpoint red-refined P₁–P₀ has physical
 within-patch jump bounds and an exact coarse flux lift. The joint gauged
-pressure kernel is trivial. Prove the shape-uniform Sobolev bound for the
-lift and extend beyond the red-refinement geometry.
+pressure kernel is trivial. A common coarse minimum angle gives a uniform
+Sobolev bound for the lift and a generalized inf–sup estimate. Extend
+the mesh class beyond the red-refinement geometry.
 '''
 source = 'elman2014finite, §3.3.3, (3.97)–(3.99)'
 deps = ['macroelementStability', 'finrank_stokesTriangleP2Star',
@@ -163,7 +164,8 @@ deps = ['macroelementStability', 'finrank_stokesTriangleP2Star',
         'stokesNonagonP2PMinusOne_no_infSup',
         'stokesTriangleRedFamily_no_infSup',
         'stokesTriangleP2StarPMinusOne_uniformInfSup_lipschitz',
-        'StokesTriangleRedRefinement.pressure_eq_zero_of_pairing_and_jump_zero']
+        'StokesTriangleRedRefinement.pressure_eq_zero_of_pairing_and_jump_zero',
+        'stokesTriangleP1P0_uniformJumpInfSup_of_redRefinement']
 
 [[node]]
 id = 'spatialStokesPairs'

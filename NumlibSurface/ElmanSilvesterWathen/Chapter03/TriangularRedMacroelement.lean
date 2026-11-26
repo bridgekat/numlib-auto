@@ -25,10 +25,12 @@ local notation "V" => FlowSpace 2
 
 variable {D : Opens V}
 
-private def redNode (A B C : V) : Fin 6 → V :=
+/-- The vertices and edge midpoints of a red-refined coarse triangle. -/
+def redNode (A B C : V) : Fin 6 → V :=
   ![A, B, C, midpoint ℝ A B, midpoint ℝ B C, midpoint ℝ C A]
 
-private def redChildNode : Fin 4 → Fin 3 → Fin 6 :=
+/-- The ordered nodes of each of the four red children. -/
+def redChildNode : Fin 4 → Fin 3 → Fin 6 :=
   ![![5, 3, 4], ![0, 3, 5], ![1, 4, 3], ![2, 5, 4]]
 
 /-- The ordered midpoint children of a coarse triangle. The center has index

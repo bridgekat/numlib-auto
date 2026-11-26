@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "exists_stokesTriangleRedLift_norm_le"
+source = "elman2014finite, §3.3.3 and (3.84), physical red lift norm and flux"
+
+[[node]]
+id = "stokesTriangleP1P0_uniformJumpInfSup_of_redRefinement"
+source = "elman2014finite, §3.3.3 and (3.84), uniform physical stabilized bound"
