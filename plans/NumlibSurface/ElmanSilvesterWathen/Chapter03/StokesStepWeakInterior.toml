@@ -1,0 +1,44 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = 'stepInteriorPartial'
+
+[[node]]
+id = 'stepInteriorLaplacian'
+
+[[node]]
+id = 'stepInteriorL2Distribution'
+
+[[node]]
+id = 'stepInteriorVelocityDistribution'
+
+[[node]]
+id = 'stokesStep_distributional_momentum'
+
+[[node]]
+id = 'stokesStep_distributional_incompressibility'
+
+[[node]]
+id = 'stepInteriorLaplacianL2_apply'
+
+[[node]]
+id = 'stepInteriorPartial_comm'
+
+[[node]]
+id = 'stepInteriorVorticityDistribution'
+
+[[node]]
+id = 'stepInteriorVorticityDistribution_eq_l2'
+
+[[node]]
+id = 'stokesStep_distributionalPressure_harmonic'
+
+[[node]]
+id = 'stokesStep_distributionalVorticity_harmonic'
+
+[[node]]
+id = 'stokesStep_distributionalVelocity_biharmonic'
+
+[[node]]
+id = 'example_3_1_2_exists_weakSolution_with_interiorEquations'
+source = 'elman2014finite, Remark 3.10 and Example 3.1.2'

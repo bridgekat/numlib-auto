@@ -193,8 +193,10 @@ mixed correction. A weak conormal observer supported near the inlet
 agrees with the reciprocal cutoff force paired with the prescribed
 primal solution. Under the stated classical closed-sector regularity and
 no-slip wall hypotheses, the physical arc traction flux equals the weak
-inlet conormal. Establish that regularity and the prescribed expansion
-for the weak solution, and verify a nonzero leading coefficient.
+inlet conormal. For the prescribed weak solution the interior equations
+give distributionally harmonic pressure and vorticity and biharmonic
+velocity. Establish the regularity up to the radial walls and the
+prescribed expansion, and verify a nonzero leading coefficient.
 '''
 source = 'elman2014finite, Remark 3.10'
 deps = ["theorem_3_6", "example_3_1_2", "remark_3_10_step_approximation_lower",
@@ -205,7 +207,8 @@ deps = ["theorem_3_6", "example_3_1_2", "remark_3_10_step_approximation_lower",
         "stokesStepStreamGreenFlux_eq_physicalStokesTraction",
         "example_3_1_2_existsUnique_weakSolution",
         "example_3_1_2_dualWeakInletLoad", "stokesStepDual_exists_localInletObserver",
-        "stokesStepReciprocalTractionFlux_eq_weakInletConormal"]
+        "stokesStepReciprocalTractionFlux_eq_weakInletConormal",
+        "example_3_1_2_exists_weakSolution_with_interiorEquations"]
 
 [[node]]
 id = 'StokesElementPartition'
