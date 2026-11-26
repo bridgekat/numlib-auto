@@ -213,11 +213,15 @@ inf–sup bound follows given an energy-bounded conforming lift of the tile
 divergence moments. Physical free Q₂ face-center hats have opposite tile
 moments equal in magnitude to four ninths of the face area; normalized
 sums have a weighted gradient bound from six-fold fine-brick overlap.
+Fitted Cartesian tensor knots and the physical plate certificates give all
+cross-tile fine faces, with distinct free nodes and an exact product-of-paths
+tile graph. A common face scale obtained from a shared tangential width
+compares both incident bricks under the earlier plate-width bound.
 A signed, energy-bounded face-residual transfer yields the required coarse
 lift by composition with the continuous divergence inverse. Constructing
 the boundary-preserving interpolant, its physical facet trace balance and
-its weighted residual bound, constructing the physical incidences from
-arbitrary tensor grid knots, and Q₂–P_{−1} stability remain open.
+its weighted residual bound, constructing the physical plate certificates
+from arbitrary tensor grid knots, and Q₂–P_{−1} stability remain open.
 '''
 source = 'elman2014finite, §3.3.4, (3.100)'
 deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
@@ -268,7 +272,13 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "StokesBrickTaylorHoodTileInterface.fluxCorrection_tile_flux",
         "StokesBrickTaylorHoodTileFaceFamily.correction_grad_sq_le_of_shape",
         "StokesBrickTaylorHoodTileFaceFamily.exists_coarseLift_of_nodalTransfer",
-        "stokesBrickTaylorHood_uniformInfSup_of_tileNodalTransfer"]
+        "stokesBrickTaylorHood_uniformInfSup_of_tileNodalTransfer",
+        "StokesBrickTaylorHoodTensorTiling.exists_face_of_crossTile",
+        "StokesBrickTaylorHoodTensorTiling.faceFamily",
+        "StokesBrickTaylorHoodTensorTiling.faceGraph_eq_path",
+        "StokesBrickTaylorHoodTensorTiling.aspect_of_plateShape",
+        "StokesBrickTaylorHoodTensorTiling.faceArea_bounds",
+        "StokesBrickTaylorHoodTensorTiling.correction_grad_sq_le"]
 
 [[node]]
 id = 'q1p0MacroelementCellIntegral_eq_cartesian'

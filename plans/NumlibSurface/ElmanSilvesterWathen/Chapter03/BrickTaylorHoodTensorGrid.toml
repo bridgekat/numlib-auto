@@ -1,0 +1,57 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'StokesBrickFineTensorIndex'
+source = 'elman2014finite, §3.3.4 and Lemma 3.8'
+
+[[node]]
+id = 'stokesBrickFineTensorCount'
+source = 'elman2014finite, §3.3.4 and Lemma 3.8'
+
+[[node]]
+id = 'stokesBrickFineTensorCoord'
+source = 'elman2014finite, §3.3.4 and Lemma 3.8'
+
+[[node]]
+id = 'stokesBrickFineTensorCoord_lt'
+source = 'elman2014finite, §3.3.4 and Lemma 3.8'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid'
+source = 'elman2014finite, §3.3.4 and Lemma 3.8'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.lower'
+source = 'elman2014finite, §3.3.4 and Lemma 3.8'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.width'
+source = 'elman2014finite, §3.3.4 and Lemma 3.8'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.knot_le'
+source = 'elman2014finite, §3.3.4 and Lemma 3.8'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.width_pos'
+source = 'elman2014finite, §3.3.4 and Lemma 3.8'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.cell_eq'
+source = 'elman2014finite, §3.3.4 and Lemma 3.8'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.cartesianCell'
+source = 'elman2014finite, §3.3.4 and Lemma 3.8'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.normal_eq'
+source = 'elman2014finite, §3.3.4 and Lemma 3.8'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.tangent_eq'
+source = 'elman2014finite, §3.3.4 and Lemma 3.8'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.faceCenter_mem'
+source = 'elman2014finite, §3.3.4 and Lemma 3.8'

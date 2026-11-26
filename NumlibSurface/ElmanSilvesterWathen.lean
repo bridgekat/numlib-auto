@@ -280,6 +280,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileFaceGeome
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileFaceEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileFaceAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileFaceTransfer
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorGrid
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorTileIndex
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorInterfaces
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodApproximation
@@ -1326,6 +1329,10 @@ GMRES bound for exact invertible block preconditioning.
   Physical free Q₂ face-center hats transfer equal and opposite integrated
   divergence between adjacent tiles. At most six corrections overlap per
   fine brick, giving a mesh-uniform weighted gradient estimate.
+  Ordered physical tensor knots determine all fine faces between paired tiles.
+  Their tile graph is the product of the coordinate paths. Shared tangential
+  widths give comparable scales for the two incident bricks under the
+  same plate-width hypothesis used for the fluctuation bound.
   A boundary-preserving nodal interpolant with signed face residual balance
   and a uniform weighted residual bound gives the required coarse lift
   by correction and composition with the continuous divergence inverse.
