@@ -180,8 +180,11 @@ its exact pressure pairing detects affine slopes. The physical cubic glues acros
 interior face and gives the oriented weak flux and exact jump action on cellwise constants.
 The connected whole-facet graph gives the exact pressure kernel, a positive fixed-mesh
 gauged inf–sup constant and an exact finite-mesh coarse lift. An inverse chart shape
-bound yields uniform control of the affine fluctuation. Establish a uniform coarse
-lift energy bound for the enriched pair and full tetrahedral P₂–P₁ stability.
+bound yields uniform control of the affine fluctuation. Four-facet overlap gives
+a shape-uniform energy bound for the physical face correction. Complete uniform
+stability by supplying the boundary-preserving affine quasi-interpolant, the local
+facet residual estimates, and the tetrahedral trace and Gauss–Green data. The
+tetrahedral P₂–P₁ stability theorem also remains open.
 The normalized internal-face jump penalty on eight congruent bricks vanishes exactly on constants.
 The unstabilized cubical Q₁–P₀ interior-node transpose has pressure nullity 3k−1 for k≥2 cells per
 direction. A one-by-two-by-two unit-brick Taylor–Hood plate has only the constant pressure mode.
@@ -196,6 +199,7 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "stokesTetrahedronP2Star_finiteMeshCoarseLift",
         "exists_stokesTetrahedronBubbleFluctuationTest",
         "stokesTetrahedronP2StarPMinusOne_uniformInfSup_of_coarseLift",
+        "stokesTetrahedronP2StarPMinusOne_uniformInfSup_of_affineFacetTransfer",
         "stokesBrickMacroelementJump_self_eq_zero_iff", "stokesCubicalPressureOperator_finrank_ker",
         "stokesBrickTaylorHoodPlateAssembled_kernel", "problem_3_9_single_face_append_counterexample"]
 

@@ -41,6 +41,9 @@ outward flux of the weak divergence.
 * `ElmanSilvesterWathen.Chapter03.StokesTetrahedronInteriorFace.pressureForm_outwardNormal`
   gives the corresponding pressure jump action in the positive divergence convention.
 
+* The classical scalar Gauss–Green formula holds on each affine
+  tetrahedron with the four physical facet measures and outward normals.
+
 ## Not formalized
 
 * §3.3.4. A mesh-wide coarse pressure lift with a family-uniform energy bound
@@ -285,6 +288,64 @@ private theorem localFaceBubble_fderiv_apply (i : I) (r : Fin 4) (x a : V) :
     h.congr_of_eventuallyEq (Eventually.of_forall (stokesTetrahedronLocalFaceBubble_apply M i r))
   rw [hh.fderiv]
   simp only [smul_apply, sum_apply, smul_eq_mul, mul_comm]
+
+
+private theorem referenceBarycentricDerivative_norm_le (r : Fin 4) :
+    ‖referenceBarycentricDerivative r‖ ≤ 3 := by
+  let p (k : Fin 3) : V →L[ℝ] ℝ := EuclideanSpace.proj k
+  have hp (k : Fin 3) : ‖p k‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro x
+    simpa [p] using (PiLp.norm_apply_le x k)
+  refine Fin.cases ?_ (fun k => ?_) r
+  · change ‖-(p 0 + p 1 + p 2)‖ ≤ 3
+    rw [norm_neg]
+    calc
+      _ ≤ ‖p 0 + p 1‖ + ‖p 2‖ := norm_add_le _ _
+      _ ≤ (‖p 0‖ + ‖p 1‖) + ‖p 2‖ := add_le_add (norm_add_le _ _) le_rfl
+      _ ≤ 3 := by linarith [hp 0, hp 1, hp 2]
+  · change ‖p k‖ ≤ 3
+    exact (hp k).trans (by norm_num)
+
+/-- The physical cubic gradient on a cell is bounded by a fixed constant
+times the inverse affine chart norm. -/
+theorem stokesTetrahedronLocalFaceBubble_fderiv_norm_le (i : I) (r : Fin 4) {x : V}
+    (hx : x ∈ closure (K i)) :
+    ‖fderiv ℝ (β(i, r)) x‖ ≤ 243 * ‖(M.linear i).symm.toContinuousLinearMap‖ := by
+  let N := ‖(M.linear i).symm.toContinuousLinearMap‖
+  have hbary_nonneg (k : Fin 4) : 0 ≤ λₚ(i, k) x := barycentric_nonneg M i hx k
+  have hbary_le_one (k : Fin 4) : λₚ(i, k) x ≤ 1 := by
+    have hs : (∑ j : Fin 4, λₚ(i, j) x) = 1 := sum_bary _
+    rw [← hs]
+    exact Finset.single_le_sum (fun j _ => hbary_nonneg j) (Finset.mem_univ k)
+  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+  intro a
+  rw [localFaceBubble_fderiv_apply, Real.norm_eq_abs, abs_mul,
+    abs_of_pos (by norm_num : (0 : ℝ) < 27)]
+  have hprod (j : Fin 4) :
+      |∏ k ∈ (facet r).erase j, λₚ(i, k) x| ≤ 1 := by
+    rw [abs_of_nonneg (Finset.prod_nonneg fun k _ => hbary_nonneg k)]
+    exact Finset.prod_le_one₀ (fun k _ => hbary_nonneg k) (fun k _ => hbary_le_one k)
+  have hD (j : Fin 4) : ‖Dλ(i, j)‖ ≤ 3 * N :=
+    ((referenceBarycentricDerivative j).opNorm_comp_le _).trans
+      (mul_le_mul_of_nonneg_right (referenceBarycentricDerivative_norm_le j) (norm_nonneg _))
+  calc
+    _ ≤ 27 * ∑ j ∈ facet r, |Dλ(i, j) a * ∏ k ∈ (facet r).erase j, λₚ(i, k) x| :=
+      mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs _ _) (by norm_num)
+    _ ≤ 27 * ∑ _j ∈ facet r, (3 * N) * ‖a‖ := by
+      refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun j _ => ?_) (by norm_num)
+      rw [abs_mul]
+      have hj : |Dλ(i, j) a| ≤ (3 * N) * ‖a‖ := by
+        rw [← Real.norm_eq_abs]
+        exact ((Dλ(i, j)).le_opNorm a).trans
+          (mul_le_mul_of_nonneg_right (hD j) (norm_nonneg _))
+      simpa only [mul_one] using
+        mul_le_mul hj (hprod j) (abs_nonneg _) (by dsimp only [N]; positivity)
+    _ = _ := by
+      simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_erase_of_mem (Finset.mem_univ r),
+        Finset.card_univ, Fintype.card_fin]
+      norm_num
+      ring
 
 private theorem referenceTetrahedron_ae_eq_closure :
     (Kref : Set V) =ᵐ[volume] closure (Kref : Set V) := by
@@ -798,6 +859,444 @@ private theorem faceGram_eq_det_mul_gradient (i : I) (r : Fin 4) :
   rw [faceGram_eq_cross_norm, faceCross_eq_gradient, norm_smul, Real.norm_eq_abs, abs_mul, abs_pow]
   simp
 
+
+private def insertCoordinate (k : Fin 3) (y : W) (t : ℝ) : V :=
+  WithLp.toLp 2 (k.insertNth t y.ofLp)
+
+private def sliceCoordinates (k : Fin 3) : V ≃ᵐ ℝ × W :=
+  (MeasurableEquiv.toLp 2 (Fin 3 → ℝ)).symm.trans
+    ((MeasurableEquiv.piFinSuccAbove (fun _ : Fin 3 => ℝ) k).trans
+      ((MeasurableEquiv.refl ℝ).prodCongr (MeasurableEquiv.toLp 2 (Fin 2 → ℝ))))
+
+private theorem sliceCoordinates_symm_apply (k : Fin 3) (z : ℝ × W) :
+    (sliceCoordinates k).symm z = insertCoordinate k z.2 z.1 := rfl
+
+private theorem sliceCoordinates_measurePreserving (k : Fin 3) :
+    MeasurePreserving (sliceCoordinates k) := by
+  let e₀ := (MeasurableEquiv.toLp 2 (Fin 3 → ℝ)).symm
+  let e₁ := MeasurableEquiv.piFinSuccAbove (fun _ : Fin 3 => ℝ) k
+  let e₂ := (MeasurableEquiv.refl ℝ).prodCongr (MeasurableEquiv.toLp 2 (Fin 2 → ℝ))
+  have h₀ : MeasurePreserving e₀ := PiLp.volume_preserving_ofLp (Fin 3)
+  have h₁ : MeasurePreserving e₁ := volume_preserving_piFinSuccAbove (fun _ : Fin 3 => ℝ) k
+  have h₂ : MeasurePreserving e₂ := by
+    simp only [Measure.volume_eq_prod]
+    change MeasurePreserving (Prod.map id (WithLp.toLp 2 : (Fin 2 → ℝ) → W))
+      ((volume : Measure ℝ).prod (volume : Measure (Fin 2 → ℝ)))
+      ((volume : Measure ℝ).prod (volume : Measure W))
+    exact (MeasurePreserving.id (volume : Measure ℝ)).prod
+      ((PiLp.volume_preserving_ofLp (Fin 2)).symm (MeasurableEquiv.toLp 2 (Fin 2 → ℝ)).symm)
+  change MeasurePreserving (e₀.trans (e₁.trans e₂))
+  exact h₀.trans (h₁.trans h₂)
+
+private theorem mem_referenceTetrahedron_insertCoordinate (k : Fin 3) (y : W) (t : ℝ) :
+    insertCoordinate k y t ∈ (referenceTetrahedron : Set V) ↔
+      y ∈ (referenceTriangle : Set W) ∧ t ∈ Ioo 0 (1 - y 0 - y 1) := by
+  have he : (∑ i : Fin 3, insertCoordinate k y t i) = t + y 0 + y 1 := by
+    rw [Fin.sum_univ_succAbove _ k, Fin.sum_univ_two]
+    simp only [insertCoordinate, WithLp.ofLp_toLp, Fin.insertNth_apply_same,
+      Fin.insertNth_apply_succAbove]
+    ring
+  have hp : (∀ i : Fin 3, 0 < insertCoordinate k y t i) ↔ 0 < t ∧ ∀ i, 0 < y i := by
+    rw [k.forall_iff_succAbove]
+    simp only [insertCoordinate, WithLp.ofLp_toLp, Fin.insertNth_apply_same,
+      Fin.insertNth_apply_succAbove]
+  change ((∀ i : Fin 3, 0 < insertCoordinate k y t i) ∧
+    insertCoordinate k y t 0 + insertCoordinate k y t 1 + insertCoordinate k y t 2 < 1) ↔
+    (0 < y 0 ∧ 0 < y 1 ∧ y 0 + y 1 < 1) ∧ 0 < t ∧ t < 1 - y 0 - y 1
+  rw [← Fin.sum_univ_three, he, hp]
+  constructor
+  · rintro ⟨⟨ht, hy⟩, hs⟩
+    exact ⟨⟨hy 0, hy 1, by linarith⟩, ht, by linarith⟩
+  · rintro ⟨⟨h₀, h₁, _⟩, ht₀, ht₁⟩
+    refine ⟨⟨ht₀, fun i => ?_⟩, by linarith⟩
+    fin_cases i
+    · exact h₀
+    · exact h₁
+
+private theorem integral_referenceTetrahedron_eq_slice (k : Fin 3) {f : V → ℝ}
+    (hf : IntegrableOn f (referenceTetrahedron : Set V)) :
+    (∫ x in (referenceTetrahedron : Set V), f x) =
+      ∫ y in (referenceTriangle : Set W), ∫ t in Ioo 0 (1 - y 0 - y 1),
+        f (insertCoordinate k y t) := by
+  classical
+  let e := (sliceCoordinates k).symm
+  let A := e ⁻¹' (referenceTetrahedron : Set V)
+  let g : ℝ × W → ℝ := f ∘ e
+  have he := (sliceCoordinates_measurePreserving k).symm (sliceCoordinates k)
+  have hA : MeasurableSet A := e.measurable referenceTetrahedron.isOpen.measurableSet
+  have hg : IntegrableOn g A :=
+    (he.integrableOn_comp_preimage e.measurableEmbedding).2 hf
+  have hi : Integrable (A.indicator g) volume := (integrable_indicator_iff hA).2 hg
+  have h := he.setIntegral_preimage_emb e.measurableEmbedding f (referenceTetrahedron : Set V)
+  rw [← h]
+  change (∫ z in A, g z) = _
+  rw [← integral_indicator hA, Measure.volume_eq_prod,
+    integral_prod_symm _ (by rwa [← Measure.volume_eq_prod])]
+  have hslice (y : W) : (∫ t : ℝ, A.indicator g (t, y)) =
+      (referenceTriangle : Set W).indicator
+        (fun y => ∫ t in Ioo 0 (1 - y 0 - y 1), f (insertCoordinate k y t)) y := by
+    have heq : (fun t : ℝ => A.indicator g (t, y)) =
+        if y ∈ (referenceTriangle : Set W) then
+          (Ioo 0 (1 - y 0 - y 1)).indicator (fun t => f (insertCoordinate k y t)) else 0 := by
+      funext t
+      have hmem : (t, y) ∈ A ↔ y ∈ (referenceTriangle : Set W) ∧ t ∈ Ioo 0 (1 - y 0 - y 1) :=
+        by simpa only [A, mem_preimage, e, sliceCoordinates_symm_apply] using
+          mem_referenceTetrahedron_insertCoordinate k y t
+      by_cases hy : y ∈ (referenceTriangle : Set W) <;> by_cases ht : t ∈ Ioo 0 (1 - y 0 - y 1) <;>
+        simp [indicator, hmem, hy, ht, g, e, sliceCoordinates_symm_apply]
+    rw [heq]
+    by_cases hy : y ∈ (referenceTriangle : Set W)
+    · rw [ite_eq_left hy, integral_indicator measurableSet_Ioo, indicator_of_mem hy]
+    · simp [hy, indicator_of_notMem]
+  simp_rw [hslice]
+  rw [integral_indicator referenceTriangle.isOpen.measurableSet]
+
+private theorem hasDerivAt_insertCoordinate (k : Fin 3) (y : W) (t : ℝ) :
+    HasDerivAt (insertCoordinate k y) (single k 1) t := by
+  have he : insertCoordinate k y = fun s : ℝ => s • (single k 1 : V) + insertCoordinate k y 0 := by
+    funext s
+    ext i
+    refine k.succAboveCases ?_ (fun j => ?_) i
+    · simp [insertCoordinate]
+    · have h := Fin.succAbove_ne k j
+      simp [insertCoordinate, h]
+  rw [he]
+  simpa only [one_smul, id_eq] using
+    ((hasDerivAt_id t).smul_const (single k 1 : V)).add_const (insertCoordinate k y 0)
+
+/-- Directly integrating a coordinate derivative on the reference tetrahedron
+gives the difference of its two endpoint restrictions on the reference triangle. -/
+private theorem stokesReferenceTetrahedron_integral_fderiv_eq_slices (k : Fin 3)
+    {f : V → ℝ} (hf : ContDiff ℝ 1 f) :
+    (∫ x in (referenceTetrahedron : Set V), fderiv ℝ f x (single k 1)) =
+      ∫ y in (referenceTriangle : Set W),
+        f (insertCoordinate k y (1 - y 0 - y 1)) - f (insertCoordinate k y 0) := by
+  have hd : Continuous (fun x => fderiv ℝ f x (single k 1)) :=
+    (hf.continuous_fderiv one_ne_zero).clm_apply continuous_const
+  have hi : IntegrableOn (fun x => fderiv ℝ f x (single k 1))
+      (referenceTetrahedron : Set V) := (hd.continuousOn.integrableOn_compact
+    isBounded_referenceTetrahedron.isCompact_closure).mono_set subset_closure
+  rw [integral_referenceTetrahedron_eq_slice k hi]
+  apply setIntegral_congr_fun referenceTriangle.isOpen.measurableSet
+  intro y hy
+  have hp : 0 < 1 - y 0 - y 1 := by linarith [(mem_referenceTriangle.1 hy).2.2]
+  change (∫ t : ℝ in Ioo 0 (1 - y 0 - y 1), fderiv ℝ f (insertCoordinate k y t) (single k 1)) =
+    f (insertCoordinate k y (1 - y 0 - y 1)) - f (insertCoordinate k y 0)
+  rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hp.le]
+  apply intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun t => f (insertCoordinate k y t))
+    (f' := fun t => fderiv ℝ f (insertCoordinate k y t) (single k 1))
+  · intro t _
+    exact ((hf.differentiable one_ne_zero _).hasFDerivAt.comp_hasDerivAt t
+      (hasDerivAt_insertCoordinate k y t))
+  · exact (hd.comp (continuous_iff_continuousAt.2 fun t =>
+      (hasDerivAt_insertCoordinate k y t).continuousAt)).intervalIntegrable _ _
+
+
+private def refFacetChart (r : Fin 4) (y : W) : V :=
+  referenceVertex (r.succAbove 0) +
+    y 0 • referenceFaceEdge r 0 + y 1 • referenceFaceEdge r 1
+
+private theorem faceChart_eq_affine_refFacetChart (i : I) (r : Fin 4) (y : W) :
+    faceChart M i r y = M.linear i (refFacetChart r y) + M.origin i := by
+  have he : faceLinear M i r y = y 0 • faceEdge M i r 0 + y 1 • faceEdge M i r 1 := rfl
+  rw [faceChart, he, faceEdge_eq_map, faceEdge_eq_map, refFacetChart,
+    poissonTetrahedronVertex]
+  simp only [referenceVertex, map_add, map_smul]
+  abel
+
+private theorem rv0 : referenceVertex (0 : Fin 4) = !₂[0, 0, 0] := by
+  ext k
+  fin_cases k <;> rfl
+
+private theorem rv1 : referenceVertex (1 : Fin 4) = !₂[1, 0, 0] := by
+  ext k
+  fin_cases k <;> rfl
+
+private theorem rv2 : referenceVertex (2 : Fin 4) = !₂[0, 1, 0] := by
+  ext k
+  fin_cases k <;> rfl
+
+private theorem rv3 : referenceVertex (3 : Fin 4) = !₂[0, 0, 1] := by
+  ext k
+  fin_cases k <;> rfl
+
+private theorem refFacetChart_zero (y : W) : refFacetChart 0 y = !₂[1 - y 0 - y 1, y 0, y 1] := by
+  change referenceVertex 1 + y 0 • (referenceVertex 2 - referenceVertex 1) +
+    y 1 • (referenceVertex 3 - referenceVertex 1) = _
+  rw [rv1, rv2, rv3]
+  ext k
+  fin_cases k <;> norm_num [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply]
+  ring
+
+private theorem insertCoordinate_zero (y : W) (t : ℝ) :
+    insertCoordinate 0 y t = !₂[t, y 0, y 1] := by
+  ext k
+  fin_cases k <;> rfl
+
+private theorem insertCoordinate_one (y : W) (t : ℝ) :
+    insertCoordinate 1 y t = !₂[y 0, t, y 1] := by
+  ext k
+  fin_cases k <;> rfl
+
+private theorem insertCoordinate_two (y : W) (t : ℝ) :
+    insertCoordinate 2 y t = !₂[y 0, y 1, t] := by
+  ext k
+  fin_cases k <;> rfl
+
+private theorem refFacetChart_succ (k : Fin 3) (y : W) :
+    refFacetChart k.succ y = insertCoordinate k y 0 := by
+  fin_cases k
+  · change referenceVertex 0 + y 0 • (referenceVertex 2 - referenceVertex 0) +
+      y 1 • (referenceVertex 3 - referenceVertex 0) = insertCoordinate 0 y 0
+    rw [rv0, rv2, rv3, insertCoordinate_zero]
+    ext j
+    fin_cases j <;> norm_num [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply]
+  · change referenceVertex 0 + y 0 • (referenceVertex 1 - referenceVertex 0) +
+      y 1 • (referenceVertex 3 - referenceVertex 0) = insertCoordinate 1 y 0
+    rw [rv0, rv1, rv3, insertCoordinate_one]
+    ext j
+    fin_cases j <;> norm_num [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply]
+  · change referenceVertex 0 + y 0 • (referenceVertex 1 - referenceVertex 0) +
+      y 1 • (referenceVertex 2 - referenceVertex 0) = insertCoordinate 2 y 0
+    rw [rv0, rv1, rv2, insertCoordinate_two]
+    ext j
+    fin_cases j <;> norm_num [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply]
+
+private theorem triangle_integrable_of_continuous {g : W → ℝ} (hg : Continuous g) :
+    IntegrableOn g (Tref : Set W) :=
+  (hg.continuousOn.integrableOn_compact isBounded_referenceTriangle.isCompact_closure)
+    |>.mono_set subset_closure
+
+private theorem integral_triangle_reflect {g : W → ℝ} (hg : Continuous g) :
+    (∫ y in (Tref : Set W), g !₂[1 - y 0 - y 1, y 1]) = ∫ y in (Tref : Set W), g y := by
+  let g' : W → ℝ := fun y => g !₂[1 - y 0 - y 1, y 1]
+  have hg' : Continuous g' := by
+    unfold g'
+    fun_prop
+  change (∫ y in (Tref : Set W), g' y) = _
+  rw [integral_referenceTriangle_eq' (triangle_integrable_of_continuous hg'),
+    integral_referenceTriangle_eq' (triangle_integrable_of_continuous hg)]
+  apply intervalIntegral.integral_congr
+  intro y _
+  change (∫ x in (0 : ℝ)..1 - y, g !₂[1 - x - y, y]) = _
+  simp_rw [show ∀ x : ℝ, 1 - x - y = (1 - y) - x by intro x; ring]
+  rw [intervalIntegral.integral_comp_sub_left (fun x : ℝ => g !₂[x, y]), sub_self, sub_zero]
+
+private theorem integral_triangle_swap {g : W → ℝ} (hg : Continuous g) :
+    (∫ y in (Tref : Set W), g !₂[y 1, y 0]) = ∫ y in (Tref : Set W), g y := by
+  let g' : W → ℝ := fun y => g !₂[y 1, y 0]
+  have hg' : Continuous g' := by
+    unfold g'
+    fun_prop
+  change (∫ y in (Tref : Set W), g' y) = _
+  rw [integral_referenceTriangle_eq (triangle_integrable_of_continuous hg'),
+    integral_referenceTriangle_eq' (triangle_integrable_of_continuous hg)]
+  rfl
+
+private theorem refFacetChart_zero_integral (k : Fin 3) {f : V → ℝ} (hf : Continuous f) :
+    (∫ y in (Tref : Set W), f (insertCoordinate k y (1 - y 0 - y 1))) =
+      ∫ y in (Tref : Set W), f (refFacetChart 0 y) := by
+  let g : W → ℝ := fun y => f !₂[1 - y 0 - y 1, y 0, y 1]
+  have hg : Continuous g := by
+    unfold g
+    fun_prop
+  simp_rw [refFacetChart_zero]
+  change (∫ y in (Tref : Set W), f (insertCoordinate k y (1 - y 0 - y 1))) =
+    ∫ y in (Tref : Set W), g y
+  fin_cases k
+  · exact integral_congr_ae (Eventually.of_forall fun y =>
+      congrArg f (insertCoordinate_zero y (1 - y 0 - y 1)))
+  · change (∫ y in (Tref : Set W), f (insertCoordinate 1 y (1 - y 0 - y 1))) =
+      ∫ y in (Tref : Set W), g y
+    simp_rw [show ∀ y : W, insertCoordinate (1 : Fin 3) y (1 - y 0 - y 1) =
+      !₂[y 0, 1 - y 0 - y 1, y 1] from fun y => insertCoordinate_one y _]
+    rw [← integral_triangle_reflect hg]
+    apply integral_congr_ae
+    filter_upwards with y
+    apply congrArg f
+    ext j
+    fin_cases j <;> simp
+    ring
+  · change (∫ y in (Tref : Set W), f (insertCoordinate 2 y (1 - y 0 - y 1))) =
+      ∫ y in (Tref : Set W), g y
+    simp_rw [show ∀ y : W, insertCoordinate (2 : Fin 3) y (1 - y 0 - y 1) =
+      !₂[y 0, y 1, 1 - y 0 - y 1] from fun y => insertCoordinate_two y _]
+    let g' : W → ℝ := fun y => g !₂[y 1, y 0]
+    have hg' : Continuous g' := by unfold g'; fun_prop
+    rw [← integral_triangle_swap hg, ← integral_triangle_reflect (g := g') hg']
+    apply integral_congr_ae
+    filter_upwards with y
+    change f _ = f _
+    apply congrArg f
+    ext j
+    fin_cases j <;> simp
+
+private theorem referenceTetrahedron_integral_fderiv_eq_facets {f : V → ℝ}
+    (hf : ContDiff ℝ 1 f) (v : V) :
+    (∫ x in (Kref : Set V), fderiv ℝ f x v) =
+      ∑ r : Fin 4, -referenceBarycentricDerivative r v *
+        (∫ y in (Tref : Set W), f (refFacetChart r y)) := by
+  let S (r : Fin 4) := ∫ y in (Tref : Set W), f (refFacetChart r y)
+  have hcoord (k : Fin 3) :
+      (∫ x in (Kref : Set V), fderiv ℝ f x (single k 1)) =
+        ∑ r : Fin 4, -referenceBarycentricDerivative r (single k 1) * S r := by
+    rw [stokesReferenceTetrahedron_integral_fderiv_eq_slices k hf]
+    have hc (r : Fin 4) : Continuous (fun y => f (refFacetChart r y)) := by
+      unfold refFacetChart
+      fun_prop
+    rw [integral_sub]
+    · rw [refFacetChart_zero_integral k hf.continuous]
+      simp_rw [← refFacetChart_succ k]
+      change S 0 - S k.succ = _
+      rw [Fin.sum_univ_succ]
+      have hz : referenceBarycentricDerivative 0 (single k (1 : ℝ)) = -1 := by
+        fin_cases k <;> norm_num [referenceBarycentricDerivative]
+      have hh (j : Fin 3) : referenceBarycentricDerivative j.succ
+          (single k (1 : ℝ)) = if j = k then 1 else 0 := by
+        simp [referenceBarycentricDerivative, PiLp.single_apply, eq_comm]
+      simp only [hz, neg_neg, one_mul, hh, neg_ite, neg_one_mul, neg_zero, ite_mul, zero_mul,
+        Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+      ring
+    · apply triangle_integrable_of_continuous
+      apply hf.continuous.comp
+      fin_cases k
+      · change Continuous (fun y : W => insertCoordinate 0 y (1 - y 0 - y 1))
+        simp only [insertCoordinate_zero]
+        fun_prop
+      · change Continuous (fun y : W => insertCoordinate 1 y (1 - y 0 - y 1))
+        simp only [insertCoordinate_one]
+        fun_prop
+      · change Continuous (fun y : W => insertCoordinate 2 y (1 - y 0 - y 1))
+        simp only [insertCoordinate_two]
+        fun_prop
+    · simp_rw [← refFacetChart_succ k]
+      exact triangle_integrable_of_continuous (hc _)
+  have hv : (∑ k : Fin 3, v k • single k (1 : ℝ)) = v := by
+    simpa only [basisFun_repr, basisFun_apply] using (basisFun (Fin 3) ℝ).sum_repr v
+  have hD (x : V) : fderiv ℝ f x v = ∑ k : Fin 3, v k * fderiv ℝ f x (single k 1) := by
+    conv_lhs => rw [← hv]
+    simp only [map_sum, map_smul, smul_eq_mul]
+  simp_rw [hD]
+  rw [integral_finsetSum]
+  · simp_rw [integral_const_mul, hcoord, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro r _
+    simp_rw [← mul_assoc]
+    rw [← Finset.sum_mul]
+    congr 1
+    conv_rhs => rw [← hv]
+    simp only [map_sum, map_smul, smul_eq_mul, ← Finset.sum_neg_distrib, mul_neg]
+  · intro k _
+    have hD := (hf.continuous_fderiv one_ne_zero).clm_apply
+      (continuous_const (y := (single k (1 : ℝ) : V)))
+    exact (((continuous_const.mul hD).continuousOn.integrableOn_compact
+      isBounded_referenceTetrahedron.isCompact_closure).mono_set subset_closure)
+
+
+/-- The classical scalar Gauss–Green formula on a physical tetrahedron,
+with the outward component of any constant direction on each actual facet. -/
+theorem stokesTetrahedron_integral_fderiv_eq_facetFlux (i : I)
+    {f : V → ℝ} (hf : ContDiff ℝ 1 f) (a : V) :
+    (∫ x in K i, fderiv ℝ f x a) =
+      ∑ r : Fin 4, ∫ x, f x * ⟪normal(i, r), a⟫_ℝ ∂stokesTetrahedronFaceMeasure M i r := by
+  let A := M.linear i
+  let c := M.origin i
+  let g := fun y : V => f (A y + c)
+  have hg : ContDiff ℝ 1 g := hf.comp (A.contDiff.add contDiff_const)
+  have hD (y : V) : fderiv ℝ f (A y + c) a = fderiv ℝ g y (A.symm a) := by
+    have he : HasFDerivAt g ((fderiv ℝ f (A y + c)).comp A.toContinuousLinearMap) y :=
+      ((hf.differentiable one_ne_zero _).hasFDerivAt.comp y
+        (A.toContinuousLinearMap.hasFDerivAt.add_const c))
+    rw [he.fderiv, ContinuousLinearMap.comp_apply]
+    change _ = fderiv ℝ f (A y + c) (A (A.symm a))
+    rw [ContinuousLinearEquiv.apply_symm_apply]
+  rw [integral_cell_pullback M i]
+  change |LinearMap.det (A : V →ₗ[ℝ] V)| *
+    (∫ y in (Kref : Set V), fderiv ℝ f (A y + c) a) = _
+  simp_rw [hD]
+  rw [referenceTetrahedron_integral_fderiv_eq_facets hg, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun r _ => ?_
+  have he (y : W) : g (refFacetChart r y) = f (faceChart M i r y) :=
+    congrArg f (faceChart_eq_affine_refFacetChart M i r y).symm
+  simp_rw [he]
+  have hnorm : ‖barycentricGradient M i r‖ ≠ 0 :=
+    norm_ne_zero_iff.2 (barycentricGradient_ne_zero M i r)
+  rw [integral_mul_const, stokesTetrahedronFaceMeasure, integral_smul_measure, smul_eq_mul,
+    ENNReal.toReal_ofReal (gram_nonneg _),
+    integral_map (faceChart_continuous M i r).aemeasurable hf.continuous.aestronglyMeasurable,
+    faceGram_eq_det_mul_gradient, outwardNormal_inner]
+  change |LinearMap.det (A : V →ₗ[ℝ] V)| *
+      (-referenceBarycentricDerivative r (A.symm a) * _) =
+    |LinearMap.det (A : V →ₗ[ℝ] V)| * ‖barycentricGradient M i r‖ * _ *
+      -(‖barycentricGradient M i r‖⁻¹ * referenceBarycentricDerivative r (A.symm a))
+  field_simp [hnorm]
+
+
+/-- Continuous scalar functions are integrable on the bounded physical facet
+with its affine-chart surface measure. -/
+theorem stokesTetrahedronFaceMeasure_integrable_of_continuous (i : I) (r : Fin 4)
+    {f : V → ℝ} (hf : Continuous f) : Integrable f (stokesTetrahedronFaceMeasure M i r) := by
+  rw [stokesTetrahedronFaceMeasure]
+  apply Integrable.smul_measure _ ENNReal.ofReal_ne_top
+  apply (integrable_map_measure hf.aestronglyMeasurable
+    (faceChart_continuous M i r).aemeasurable).2
+  exact (hf.comp (faceChart_continuous M i r)).continuousOn.integrableOn_compact
+    isBounded_referenceTriangle.isCompact_closure |>.mono_set subset_closure
+
+private theorem cellVolume_real (i : I) :
+    volume.real (K i) = |LinearMap.det (M.linear i : V →ₗ[ℝ] V)| / 6 := by
+  have hvol : (∫ _ : V in (Kref : Set V), (1 : ℝ)) = 1 / 6 := by
+    rw [setIntegral_congr_set referenceTetrahedron_ae_eq_closure]
+    simpa [Nat.factorial] using Quadrature.integral_closedReferenceTetrahedron_barycentric 0 0 0 0
+  have he := integral_cell_pullback M i (fun _ => 1)
+  rw [hvol, setIntegral_const, smul_eq_mul, mul_one] at he
+  exact he.trans (by ring)
+
+private theorem one_le_barycentricDerivative_mul_chartNorm (i : I) (r : Fin 4) :
+    1 ≤ ‖Dλ(i, r)‖ * ‖(M.linear i).toContinuousLinearMap‖ := by
+  have href : ∃ k : Fin 3, |referenceBarycentricDerivative r (single k 1)| = 1 := by
+    refine Fin.cases ?_ (fun k => ?_) r
+    · refine ⟨0, ?_⟩
+      simp [referenceBarycentricDerivative]
+    · refine ⟨k, ?_⟩
+      simp [referenceBarycentricDerivative]
+  obtain ⟨k, hk⟩ := href
+  let e : V := single k 1
+  have he : ‖e‖ = 1 := by simp [e]
+  have ha : ‖M.linear i e‖ ≤ ‖(M.linear i).toContinuousLinearMap‖ := by
+    have h := (M.linear i).toContinuousLinearMap.le_opNorm e
+    rw [he, mul_one] at h
+    exact h
+  have hd : |Dλ(i, r) (M.linear i e)| = 1 := by
+    simpa only [stokesTetrahedronPhysicalBarycentricDerivative, ContinuousLinearMap.comp_apply,
+      ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.symm_apply_apply] using hk
+  rw [← hd, ← Real.norm_eq_abs]
+  exact ((Dλ(i, r)).le_opNorm _).trans (mul_le_mul_of_nonneg_left ha (norm_nonneg _))
+
+/-- Physical cell volume is bounded by one third of facet area times the
+forward affine chart norm. -/
+theorem stokesTetrahedronCell_volume_le_faceArea_mul_chartNorm (i : I) (r : Fin 4) :
+    volume.real (K i) ≤
+      stokesTetrahedronFaceArea M i r * ‖(M.linear i).toContinuousLinearMap‖ / 3 := by
+  rw [cellVolume_real M i, faceArea_eq_gram, faceGram_eq_det_mul_gradient]
+  have he : ‖barycentricGradient M i r‖ = ‖Dλ(i, r)‖ :=
+    (InnerProductSpace.toDual ℝ V).symm.norm_map _
+  rw [he]
+  have hh := mul_le_mul_of_nonneg_left (one_le_barycentricDerivative_mul_chartNorm M i r)
+    (abs_nonneg (LinearMap.det (M.linear i : V →ₗ[ℝ] V)))
+  linarith only [hh]
+
+/-- The physical affine-chart facet measure has finite total mass. -/
+theorem stokesTetrahedronFaceMeasure_isFinite (i : I) (r : Fin 4) :
+    IsFiniteMeasure (stokesTetrahedronFaceMeasure M i r) := by
+  constructor
+  rw [stokesTetrahedronFaceMeasure, Measure.smul_apply, smul_eq_mul,
+    Measure.map_apply (faceChart_continuous M i r).measurable MeasurableSet.univ,
+    preimage_univ, Measure.restrict_apply_univ]
+  exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+    (isBounded_referenceTriangle.measure_lt_top (μ := volume))
+
 /-- The physical divergence integral of the cell polynomial equals the outward
 surface flux of the actual cubic trace. -/
 theorem stokesTetrahedronLocalFaceBubble_integral_fderiv_eq_flux (i : I) (r : Fin 4) (a : V) :
@@ -1097,6 +1596,46 @@ private theorem velocity_weakDeriv_on_piece (a : V) (i : I) (k l : Fin 3) :
   rw [hx]
   exact congrArg (fun D : V →L[ℝ] ℝ => D (single l 1))
     (((F.piece_contDiff i).differentiable one_ne_zero x).hasFDerivAt.const_mul (a k)).fderiv
+
+
+/-- Each weak gradient component of the two-cell velocity is bounded on any
+cell by the corresponding inverse chart norm times its amplitude norm. -/
+theorem velocity_weakDeriv_abs_le (a : V) (i : I) (k l : Fin 3) :
+    ∀ᵐ x ∂volume.restrict (K i),
+      |weakDeriv ((F.velocity a).val k) (MultiIndexLE.single l) x| ≤
+        243 * ‖(M.linear i).symm.toContinuousLinearMap‖ * ‖a‖ := by
+  have h (r : Fin 4) (x : V) (hx : x ∈ K i) :
+      |a k * fderiv ℝ (β(i, r)) x (single l 1)| ≤
+        243 * ‖(M.linear i).symm.toContinuousLinearMap‖ * ‖a‖ := by
+    have he : ‖(single l (1 : ℝ) : V)‖ = 1 := by simp
+    have hd := (fderiv ℝ (β(i, r)) x).le_opNorm (single l 1)
+    rw [he, mul_one] at hd
+    rw [abs_mul, ← Real.norm_eq_abs, ← Real.norm_eq_abs, mul_comm]
+    exact mul_le_mul (hd.trans (stokesTetrahedronLocalFaceBubble_fderiv_norm_le M i r
+      (subset_closure hx))) (PiLp.norm_apply_le a k) (norm_nonneg _) (by positivity)
+  filter_upwards [F.velocity_weakDeriv_on_piece a i k l,
+    ae_restrict_mem (M.partition.cell i).isOpen.measurableSet] with x hx hi
+  rw [hx]
+  by_cases hl : i = L
+  · subst i
+    rw [F.piece_left]
+    exact h rL x hi
+  by_cases hr : i = R
+  · subst i
+    rw [F.piece_right]
+    exact h rR x hi
+  simp only [F.piece_other hl hr, Pi.zero_def, fderiv_const_apply, zero_apply, mul_zero,
+    abs_zero]
+  positivity
+
+/-- All weak gradient components vanish off the two incident cells. -/
+theorem velocity_weakDeriv_ae_zero (a : V) {i : I} (hl : i ≠ L) (hr : i ≠ R)
+    (k l : Fin 3) :
+    (weakDeriv ((F.velocity a).val k) (MultiIndexLE.single l) : V → ℝ)
+      =ᵐ[volume.restrict (K i)] 0 := by
+  simpa only [F.piece_other hl hr, Pi.zero_def, fderiv_const_apply, zero_apply, mul_zero] using
+    F.velocity_weakDeriv_on_piece a i k l
+
 
 private theorem sum_direction (D : V →L[ℝ] ℝ) (a : V) :
     (∑ k : Fin 3, a k * D (single k 1)) = D a := by

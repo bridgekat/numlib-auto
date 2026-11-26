@@ -175,3 +175,31 @@ source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
 [[node]]
 id = 'StokesTetrahedronInteriorFace.pressureForm_outwardNormal'
 source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronLocalFaceBubble_fderiv_norm_le'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedron_integral_fderiv_eq_facetFlux'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronFaceMeasure_integrable_of_continuous'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronCell_volume_le_faceArea_mul_chartNorm'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronFaceMeasure_isFinite'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'StokesTetrahedronInteriorFace.velocity_weakDeriv_abs_le'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'StokesTetrahedronInteriorFace.velocity_weakDeriv_ae_zero'
+source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
