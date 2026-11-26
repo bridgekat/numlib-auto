@@ -19,3 +19,7 @@ source = 'elman2014finite, (8.41), (8.46), and (8.50), physical wind bounds'
 [[node]]
 id = 'stabilizedLinearization_bounds_of_stokesBounds'
 source = 'elman2014finite, (8.50) and Proposition 8.1, pressure mass comparison under small winds'
+
+[[node]]
+id = 'stabilizedLinearization_bounds_of_velocityBounds'
+source = 'elman2014finite, (8.50) and Proposition 8.1, separate velocity coercivity and continuity'

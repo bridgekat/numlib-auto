@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'navierStokesNormalWindTrace'
+source = 'elman2014finite, (8.15), componentwise normal velocity trace'
+
+[[node]]
+id = 'navierStokesConvection_self_nonneg_of_outflow'
+source = 'elman2014finite, (8.15), solenoidal Sobolev wind with nonnegative natural normal trace'

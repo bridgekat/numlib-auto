@@ -655,7 +655,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedStabilizedLinearizatio
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedQ1ProjectionLinearization
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedQ1ProjectionSchur
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedRectangularOutletProjectionLinearization
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedRectangularOutletProjectionOutflow
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedRectangularOutletJumpLinearization
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.FittedRectangularOutletJumpOutflow
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinForms
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinBranch
@@ -706,6 +708,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedRectangularQ1P0MeshR
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevConvectionGreen
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevTripleProduct
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevConvectionFlux
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevOutflowConvection
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevOutflowLinearization
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevConvectionSmallData
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.NavierStokesCompactNonlinearity
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.LipschitzCompactVelocityEmbedding
@@ -1201,6 +1205,7 @@ GMRES bound for exact invertible block preconditioning.
 | §8.2 Enclosed flow | `Chapter08.EnclosedNavierStokesLipschitz` | Weak existence and uniqueness |
 | §8.3 Galerkin approximation | `Chapter08.Section03` | Oseen and Newton assembly |
 | §8.3 Jump stabilization | `Chapter08.FittedStabilizedLinearization` | Fitted $Q_1$–$P_0$ Oseen and Newton Schur bounds |
+| §§8.2–8.3 Outward Oseen wind | `Chapter08.SobolevOutflowLinearization`, `Chapter08.FittedRectangularOutletProjectionOutflow`, `Chapter08.FittedRectangularOutletJumpOutflow` | Physical solenoidal outflow trace, separate frozen-wind continuity and Newton coercivity, and full-pressure Schur bounds |
 | §§4.2 and 8.3 | `Chapter04.FittedRectangularOutletJumpSchur`, `Chapter08.FittedRectangularOutletJumpLinearization` | Full-pressure Schur bounds for the fitted four-cell jump method with a fixed outlet subinterval |
 | §§3.3.2 and 8.3 | `Chapter04.FittedQ1ProjectionAssembly`, `Chapter08.FittedQ1ProjectionSchur`, `Chapter08.FittedRectangularOutletProjectionLinearization` | Fitted $Q_1$–$Q_1$ projection, enclosed pressure kernel and linearized Schur bounds with a fitted mixed outlet |
 | §8.4 Error analysis | `Chapter08.Section04`, `Chapter08.GalerkinSimpleFold`, `Chapter08.GalerkinSymmetryPhysicalRows`, `Chapter08.EnclosedSmallDataEstimatorRate` | Mixed error identity, simple folds, symmetry breaking, and corrected small-data reliability |
