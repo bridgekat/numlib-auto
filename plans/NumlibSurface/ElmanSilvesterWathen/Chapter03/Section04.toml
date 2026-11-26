@@ -108,6 +108,10 @@ in the stated pressure gauge. The explicit affine indicator is bounded
 by the solved local correction energies and the center- and
 midpoint-moment oscillations. Inactive midpoint tests correspond to
 zero essential-side residuals under the stated fit hypothesis.
+The physical mixed affine solved estimator, with these oscillations,
+bounds the gradient and pressure errors by C/γΩ. The whole-side
+condition supplies essential midpoint uniqueness and follows from
+regular openness of the domain.
 """
 source = 'elman2014finite, Theorem 3.18, (3.147)–(3.148), (3.150)'
 deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11",
@@ -119,7 +123,8 @@ deps = ["stokesLocalEstimator", "proposition_3_19", "theorem_3_11",
         "theorem_3_18_localEfficiency_assembled_parallelogram",
         "exists_stokesParallelogramQ1PZeroCellData",
         "theorem_3_18_explicitReliability_mixed_parallelogram_q1pzero",
-        "theorem_3_18_parallelogram_explicit_le_solved_oscillation"]
+        "theorem_3_18_parallelogram_explicit_le_solved_oscillation",
+        "theorem_3_18_reliability_mixed_parallelogram_q1pzero"]
 
 [[node]]
 id = 'remark_3_10'

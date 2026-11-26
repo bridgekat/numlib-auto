@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'theorem_3_18_reliability_mixed_parallelogram_q1pzero'
+source = 'elman2014finite, Theorem 3.18, (3.147), affine analogue with oscillation'
