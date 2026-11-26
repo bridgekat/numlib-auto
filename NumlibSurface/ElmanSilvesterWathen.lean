@@ -267,6 +267,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAppend
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodAttachmentPairings
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodScaledPlate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodScaledCell
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickDiscontinuousAffineMoments
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlateCover
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodPlateIncidence
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTensorCover
@@ -280,6 +281,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodFaceMoments
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileFace
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickDiscontinuousAffineCenter
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileFaceGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileFaceEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickTaylorHoodTileFaceAssembly
@@ -1410,6 +1412,10 @@ GMRES bound for exact invertible block preconditioning.
   Ordered knots and the fitted Cartesian charts construct the paired plates
   with exact pressure-vertex and free velocity-node incidences. A per-brick
   aspect bound suffices for uniform enclosed Q₂–Q₁ stability on these grids.
+  For brick Q₂–P₋₁ the assembled homogeneous Q₂ cell-center tests
+  isolate the three slopes of each physical discontinuous affine pressure.
+  A shared normal face test couples the two constants, giving the exact
+  two-brick pressure kernel on a certified whole face.
 * **Section 4.2** (reading). The enclosed-flow lower bound (4.9) is on the
   mass-orthogonal complement of the hydrostatic pressure line. The ideal
   three-step MINRES bound allows earlier convergence.
