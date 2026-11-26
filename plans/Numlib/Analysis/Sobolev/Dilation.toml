@@ -1,0 +1,31 @@
+# Euclidean coordinates and first-order Sobolev dilation
+
+[[node]]
+id = "EuclideanSpace.dilationEquiv"
+
+[[node]]
+id = "EuclideanSpace.dilationEquiv_apply"
+
+[[node]]
+id = "EuclideanSpace.det_dilationEquiv"
+
+[[node]]
+id = "EuclideanSpace.setIntegral_comp_dilation"
+
+[[node]]
+id = "SobolevEuclidean.dilationL"
+
+[[node]]
+id = "SobolevEuclidean.fn_dilationL"
+
+[[node]]
+id = "SobolevEuclidean.weakDeriv_dilationL"
+
+[[node]]
+id = "SobolevEuclidean.dilationL_surjective"
+
+[[node]]
+id = "SobolevEuclidean.dilationL_mem_zero"
+
+[[node]]
+id = "SobolevEuclidean.exists_zero_mem_dilationL_eq"

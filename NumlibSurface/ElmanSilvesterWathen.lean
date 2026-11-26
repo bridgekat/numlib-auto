@@ -511,6 +511,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter10.UnsteadyKineticFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.RampedHeatBoundary
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.UnsteadyPerturbation
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.PerturbationEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.FlowDilation
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.PerturbationDilation
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.PerturbationConvectionBound
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.TraceAveraging
@@ -649,6 +651,8 @@ On bounded connected Lipschitz enclosures in dimensions two and three, every
 continuous momentum load has a weak solution with zero boundary velocity and mean-zero
 pressure at each positive viscosity. The physical $H^1$ inclusion into $L^4$ supplies
 compactness. The normalized pair is unique under the non-strict small-data bound (8.17).
+Spatial dilation and viscous time scaling transport the physical full-Dirichlet
+perturbation equations and the spatial $L^2$ time derivative to (8.26).
 The Galerkin system
 gives Oseen and Newton linearizations and the coefficient Jacobian. The enclosed-flow
 analysis gives the mixed error identity and small-data Galerkin estimates. The physical

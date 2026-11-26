@@ -1,0 +1,7 @@
+# Positive dilation of Lipschitz charts
+
+[[node]]
+id = "IsLipschitzDomain.preimage_pos_dilation"
+
+[[node]]
+id = "EuclideanSpace.isBounded_affinePreimage_dilation"

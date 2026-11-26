@@ -111,15 +111,3 @@ source = 'elman2014finite, Eqs. (8.19), (3.28), pressure gauge'
 [[node]]
 id = 'perturbationEnergy_reynolds_rate_pos'
 source = 'elman2014finite, Eq. (8.28), strict Reynolds threshold'
-
-[[node]]
-id = 'weakNavierStokes_perturbation_rescale'
-kind = 'theorem'
-source = 'elman2014finite, text preceding (8.26)'
-desc = '''
-Transfer the Sobolev perturbation, its trace, the L² time derivative and all weak
-integrals under x = L ξ, t = L² t*/ν, u = U u*, and p = ν U p*/L. The dimensional
-and normalized energy estimates are verified separately. The physical rescaling
-of weak spaces and traces remains open.
-'''
-deps = ['equation_8_25', 'equation_8_26', 'reynoldsNumber']

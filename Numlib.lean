@@ -336,6 +336,8 @@ import Numlib.Analysis.PDE.Heat.SineSeries
 import Numlib.Analysis.PDE.Transport
 import Numlib.Analysis.PDE.Wave
 import Numlib.Analysis.Sobolev.Affine
+import Numlib.Analysis.Sobolev.Dilation
+import Numlib.Analysis.Sobolev.DilationL2
 import Numlib.Analysis.Sobolev.AxisBoxExtension
 import Numlib.Analysis.Sobolev.AffineCellPartition
 import Numlib.Analysis.Sobolev.TetrahedronExtension
@@ -355,6 +357,7 @@ import Numlib.Analysis.Sobolev.Boundary.ContDiffLipschitz
 import Numlib.Analysis.Sobolev.Boundary.SegmentDomainCompactness
 import Numlib.Analysis.Sobolev.Boundary.LipschitzGraphOverlap
 import Numlib.Analysis.Sobolev.Boundary.LipschitzAtlas
+import Numlib.Analysis.Sobolev.Boundary.LipschitzDilation
 import Numlib.Analysis.Sobolev.Boundary.LipschitzGraphReflection
 import Numlib.Analysis.Sobolev.Boundary.LipschitzSobolev
 import Numlib.Analysis.Sobolev.Boundary.LipschitzFoldingCharts

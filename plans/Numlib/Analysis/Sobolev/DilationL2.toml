@@ -1,0 +1,9 @@
+# Bounded physical L² pullback under dilation
+
+namespace = "MeasureTheory.Lp"
+
+[[node]]
+id = "dilationL2"
+
+[[node]]
+id = "coeFn_dilationL2"
