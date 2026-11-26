@@ -1,0 +1,77 @@
+namespace = "ElmanSilvesterWathen.Chapter10"
+
+[[node]]
+id = 'poiseuillePCDOutletVertex'
+source = 'elman2014finite, §10.3, complementary coordinates of the strong outlet'
+
+[[node]]
+id = 'poiseuilleStrongOutletPressureIndex'
+source = 'elman2014finite, §10.3, full free and outlet trace index'
+
+[[node]]
+id = 'poiseuilleStrongOutletPressureCoordinates'
+source = 'elman2014finite, §10.3, mass-orthogonal completion of the outlet trace'
+
+[[node]]
+id = 'poiseuilleStrongOutletLiftMass'
+source = 'elman2014finite, §10.3, physical volume metric of the outlet lifts'
+
+[[node]]
+id = 'poiseuilleStrongOutletPressureCoordinates_outlet'
+source = 'elman2014finite, §10.3, preservation of the constrained nodal values'
+
+[[node]]
+id = 'poiseuilleStrongOutletPressureCoordinates_mass'
+source = 'elman2014finite, §10.3, free and outlet volume mass decomposition'
+
+[[node]]
+id = 'poiseuilleStrongOutletLiftMass_posDef'
+source = 'elman2014finite, §10.3, strictly positive volume metric for the outlet reaction'
+
+[[node]]
+id = 'poiseuilleStrongOutletPCDSpatial'
+source = 'elman2014finite, (9.37) and §10.3, completed conservative auxiliary spatial factor'
+
+[[node]]
+id = 'poiseuilleStrongOutletPCDReaction'
+source = 'elman2014finite, (10.40) and §10.3, full pressure reaction with the strong outlet solve'
+
+[[node]]
+id = 'poiseuilleStrongOutletPCDReaction_stepScaling'
+source = 'elman2014finite, (10.40) and §10.3, pressure reaction in the two velocity scalings'
+
+[[node]]
+id = 'poiseuilleStrongOutletPCDReaction_blocks'
+source = 'elman2014finite, §10.3, exact free pressure reaction and outlet reaction'
+
+[[node]]
+id = 'poiseuilleStrongOutletPCDReaction_submatrix'
+source = 'elman2014finite, §10.3, exact principal auxiliary pressure solve'
+
+[[node]]
+id = 'poiseuilleStrongOutletPCDReaction_isUnit'
+source = 'elman2014finite, §10.3, invertibility of the completed pressure factor'
+
+[[node]]
+id = 'poiseuilleStrongOutletPCDReaction_tendsto'
+source = 'elman2014finite, §10.3, full mass limit of the completed reaction factor'
+
+[[node]]
+id = 'poiseuillePCDReactionMatrix_isUnit_of_boundedWind'
+source = 'elman2014finite, (9.37) and (10.40), bounded-wind sufficient step condition'
+
+[[node]]
+id = 'poiseuilleStrongOutletPCD'
+source = 'elman2014finite, (9.18) and §10.3, completed full PCD pressure action'
+
+[[node]]
+id = 'poiseuilleStrongOutletPCD_stepScaling'
+source = 'elman2014finite, (10.39)–(10.41), full pressure action in the two time scalings'
+
+[[node]]
+id = 'unsteadyOseenPreconditionerGeometry'
+source = 'elman2014finite, §10.3, both PCD bullets after (10.41), fitted Poiseuille model'
+
+[[node]]
+id = 'poiseuilleStrongOutletPCD_isUnit_of_boundedWind'
+source = 'elman2014finite, §10.3, full pressure action under the viscosity-relative step bound'

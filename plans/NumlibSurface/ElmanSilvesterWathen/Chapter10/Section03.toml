@@ -109,29 +109,17 @@ id = 'unsteadyOseenComponentBlocks'
 source = 'elman2014finite, (10.40)'
 
 [[node]]
-id = 'unsteadyOseenPreconditionerGeometry'
+id = 'unsteadyOseenPreconditionerOtherGeometry'
 kind = 'theorem'
-source = 'elman2014finite, §10.3, after (10.41) and Figure 10.11'
+source = 'elman2014finite, §10.3, Example 10.1.3 and Figure 10.11'
 desc = '''
-The fitted rectangular Q2–Q1 Poiseuille spaces give the full divergence rank,
-shape-independent velocity mass bounds, and the small-step exact Schur limit
-for any fixed wind. The full pressure PCD factor uses the diagonal velocity
-mass divergence Laplacian, and its pressure reaction principal submatrix
-recovers the reduced essential outlet realization in the absence of the
-added stabilization. The book's strong outlet constraint for the pressure
-Oseen block is covered on the reduced pressure space. A full action that
-factors only through the free pressure space is singular. Specify a
-complementary outlet action for the strong enforcement variant. The fitted
-velocity system is invertible for nonnegative steps k with kM² < 8ν when
-the essential wind speed is bounded by M. Address other element and
-boundary geometries.
-Figure 10.11 and the IFISS iteration counts are numerical results.
+Extend the strong-outlet full pressure completion and comparison to the
+backward-facing step and other element or boundary geometries using the
+appropriate stability and auxiliary boundary assumptions. The fitted
+Poiseuille square is treated by unsteadyOseenPreconditionerGeometry.
+The iteration histories in Figure 10.11 are numerical results.
 '''
-deps = ["unsteady_oseen_nonsingular", "unsteadyOseenPressurePreconditioner",
-        "unsteady_ap_posDef", "unsteadyPressureGram_massComparison", "small_step_lsc_schur",
-        "poiseuillePCD_small_step", "poiseuilleOutlet_unsteadyOseen_smallStep_schur", "poiseuilleFullPCD_smallStep_schur", "poiseuillePCD_factor_through_free_not_isUnit",
-        "poiseuilleOutlet_unsteadyOseen_injective_of_boundedWind"]
-
+deps = ["unsteadyOseenPreconditionerGeometry"]
 
 [[node]]
 id = 'boundaryRamp_midpoint_strict'
