@@ -33,3 +33,6 @@ id = "stokesStepCornerRay_noSlip_of_contDiffAt"
 
 [[node]]
 id = "stokesStepReciprocalTractionFlux_eq_weakInletConormal_of_radialTrace"
+
+[[node]]
+id = "stokesStep_exists_H1Zero_eq_on_compact"

@@ -213,9 +213,11 @@ equals the weak inlet conormal. For the prescribed weak solution the interior eq
 give distributionally harmonic pressure and vorticity and biharmonic
 velocity. The prescribed weak pair has smooth representatives on the
 open fluid satisfying the classical Stokes equations there, including a
-smooth stream function on the simply connected fluid domain. Establish
-the regularity up to the radial walls and the
-prescribed expansion, and verify a nonzero leading coefficient.
+smooth stream function on the simply connected fluid domain. On every
+compact radial subinterval of the stationary walls the squared velocity
+mass in the adjacent physical strip is o(t²) as its thickness t tends to
+zero. Establish closed-sector regularity and the prescribed expansion,
+and verify a nonzero leading coefficient.
 '''
 source = 'elman2014finite, Remark 3.10'
 deps = ["theorem_3_6", "example_3_1_2", "remark_3_10_step_approximation_lower",
@@ -231,7 +233,8 @@ deps = ["theorem_3_6", "example_3_1_2", "remark_3_10_step_approximation_lower",
         "example_3_1_2_exists_weakSolution_with_classicalInterior",
         "example_3_1_2_exists_weakSolution_with_smoothStream",
         "example_3_1_2_existsUnique_weakSolution_with_radialTrace",
-        "stokesStepReciprocalTractionFlux_eq_weakInletConormal_of_radialTrace"]
+        "stokesStepReciprocalTractionFlux_eq_weakInletConormal_of_radialTrace",
+        "example_3_1_2_exists_weakSolution_with_closedRayStripDecay"]
 
 [[node]]
 id = 'StokesElementPartition'

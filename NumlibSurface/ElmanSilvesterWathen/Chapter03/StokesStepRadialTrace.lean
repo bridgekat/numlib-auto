@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Sobolev.Boundary.LipschitzExtension
+import Numlib.Analysis.Sobolev.Boundary.LipschitzKernel
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepExteriorReciprocity
 
 /-!
@@ -399,6 +400,44 @@ theorem stokesStepReciprocalTractionFlux_eq_weakInletConormal_of_radialTrace
   have hrI : r ∈ J := ⟨ha.trans_le hr.1, hr.2.trans_lt (by norm_num)⟩
   exact stokesStepCornerRay_noSlip_of_contDiffAt ht hrI hθ
     ((hreg r hr θ hθI).1.of_le (by decide)) hw
+
+/-- Localize a prescribed step velocity to a compact part of a stationary
+wall neighborhood. The localized scalar belongs to physical $H^1_0$ and
+agrees with the original scalar in the indicated compact set. -/
+theorem stokesStep_exists_H1Zero_eq_on_compact {a : ℝ} {u : U}
+    (hu : ∀ i : Fin 2, ((stokesBoundaryTrace Ω T Γ[a] u) i : V → ℝ) =ᵐ[(B).σ.restrict Γ[a]]
+      fun x ↦ (example_3_1_2 a).wallVelocity x i)
+    {O K : Set V} (hO : IsOpen O) (hK : IsCompact K) (hKO : K ⊆ O)
+    (hwall : ∀ x ∈ frontier stepDomain ∩ O,
+      x ∈ Γ[a] ∧ (example_3_1_2 a).wallVelocity x = 0) (i : Fin 2) :
+    ∃ w : H, w ∈ SobolevEuclideanZero 2 1 2 Ω ∧
+      fn w =ᵐ[volume.restrict (stepDomain ∩ K)] fn (u i) := by
+  obtain ⟨χ, hχ, hOne, hχc, hχO⟩ := hK.exists_contDiff_eqOn_one_hasCompactSupport hO hKO
+  obtain ⟨M, hM⟩ := stepVolume_exists_mulL hχ hχc
+  let w := M (u i)
+  have htrace := hu i
+  rw [stokesBoundaryTrace_apply] at htrace
+  have hfull := (poissonBoundaryTrace_ae_eq T Γ[a] (u i)).symm.trans htrace
+  have hfull' := (ae_restrict_iff' (measurableSet_stokesStepEssential a)).1 hfull
+  have hz : (T).traceL 2 ENNReal.ofNat_ne_top w = 0 := by
+    apply Lp.ext
+    filter_upwards [stepTrace_mul_eq hχ hχc hM (u i), hfull', (B).ae_mem_frontier,
+      Lp.coeFn_zero ℝ 2 (B).σ] with x hx htr hxF hxz
+    change (0 : Lp ℝ 2 (B).σ) x = 0 at hxz
+    rw [hx, hxz]
+    by_cases hxO : x ∈ O
+    · obtain ⟨hxΓ, hval⟩ := hwall x ⟨hxF, hxO⟩
+      rw [htr hxΓ, hval, PiLp.zero_apply, mul_zero]
+    · have hzero : χ x = 0 := image_eq_zero_of_notMem_tsupport fun hxS ↦ hxO (hχO hxS)
+      rw [hzero, zero_mul]
+  refine ⟨w, stokesStepDomain_isLipschitzDomain.mem_zero_of_traceL_eq_zero
+    stokesStepDomain_bounded 2 ENNReal.ofNat_ne_top hz, ?_⟩
+  filter_upwards [ae_mono (Measure.restrict_mono inter_subset_left le_rfl) (hM (u i)),
+    ae_restrict_mem (isOpen_stepDomain.measurableSet.inter hK.isClosed.measurableSet)]
+    with x hx hxK
+  have hχx : χ x = 1 := hOne hxK.2
+  change fn w x = fn (u i) x
+  rw [hx, hχx, one_mul]
 
 end
 
