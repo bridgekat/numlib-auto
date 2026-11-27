@@ -137,8 +137,11 @@ uses supplied cell trace families. Actual weak edge traces agree on
 shared sides and give exact two-incidence half-jump pairings. The
 single-cell physical BoundaryData and TraceFamily identify the weak
 first-order and Laplacian Green identities with the four actual side
-traces. The global exterior geometry and full mixed boundary residual
-on general bilinear meshes remain open, as do further polygonal classes.
+traces. The finite regular-open bilinear mesh pairs every interior side
+and its exterior arclength equals Hausdorff measure on the frontier.
+For Lipschitz domains the global Sobolev trace agrees with the incident
+exterior side trace. The full mixed boundary residual on bilinear meshes
+and further polygonal classes remain open.
 '''
 deps = ["equation_8_63_mixed", "equation_8_63_rectangular", "equation_8_63_parallelogram_sides",
         "navierStokes_mixed_parallelogram_q1pzero_weighted_of_nonsingular",
@@ -148,7 +151,9 @@ deps = ["equation_8_63_mixed", "equation_8_63_rectangular", "equation_8_63_paral
         "equation_8_63_affine_brick_facets", "equation_8_63_affine_brick_jumps",
         "equation_8_63_affine_brick_mixed_boundary", "equation_8_63_bilinear_quadrilateral_cells",
         "navierStokesBilinearSharedSideHalfJump_pairing",
-        "ElmanSilvesterWathen.Chapter03.BilinearQuadrilateral.green_laplacian_eq_sum_sideTraces"]
+        "ElmanSilvesterWathen.Chapter03.BilinearQuadrilateral.green_laplacian_eq_sum_sideTraces",
+        "ElmanSilvesterWathen.Chapter03.BilinearQuadrilateralMesh.exteriorMeasure_eq_frontier",
+        "ElmanSilvesterWathen.Chapter03.BilinearQuadrilateralMesh.traceL_ae_eq_exteriorSide"]
 
 [[node]]
 id = "lemma_8_10"

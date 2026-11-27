@@ -87,3 +87,7 @@ source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical biline
 [[node]]
 id = 'BilinearQuadrilateral.green_laplacian_eq_sum_sideTraces'
 source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.openSegment_disjoint_otherSegment'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'

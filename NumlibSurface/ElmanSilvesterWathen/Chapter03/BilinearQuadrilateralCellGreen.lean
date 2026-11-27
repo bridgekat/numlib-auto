@@ -379,11 +379,11 @@ private theorem endpoint_not_on_other_side (a b : Fin 4) (h : a ≠ b) :
   decide
 
 include hv in
-private theorem openSide_disjoint : Pairwise (fun a b : Fin 4 =>
-    Disjoint (openSide v a) (openSide v b)) := by
+/-- An open side of a strictly convex cell misses every other closed side. -/
+theorem openSegment_disjoint_otherSegment {a b : Fin 4} (hab : b ≠ a) :
+    Disjoint (openSegment ℝ (v b) (v (b + 1))) (segment ℝ (v a) (v (a + 1))) := by
   obtain ⟨s, _, hp⟩ := exists_positive_orientation hv
-  intro a b hab
-  refine Set.disjoint_left.2 fun x hx hy => ?_
+  refine Set.disjoint_left.2 fun x hy hx => ?_
   have hn (c : Fin 4) : 0 ≤ orientedDet s (v a) (v (a + 1)) (v c) := by
     by_cases hc : c = a
     · rw [hc, orientedDet_left]
@@ -391,19 +391,25 @@ private theorem openSide_disjoint : Pairwise (fun a b : Fin 4 =>
     · rw [hc', orientedDet_right]
     exact (hp a c hc hc').le
   have hz : orientedDet s (v a) (v (a + 1)) x = 0 := by
-    change x ∈ openSegment ℝ (v a) (v (a + 1)) at hx
-    rw [openSegment_eq_image_lineMap] at hx
+    change x ∈ segment ℝ (v a) (v (a + 1)) at hx
+    rw [segment_eq_image_lineMap] at hx
     obtain ⟨t, _, rfl⟩ := hx
     rw [orientedDet_lineMap, orientedDet_left, orientedDet_right, mul_zero, mul_zero, add_zero]
   change x ∈ openSegment ℝ (v b) (v (b + 1)) at hy
   rw [openSegment_eq_image_lineMap] at hy
   obtain ⟨t, ht, rfl⟩ := hy
   rw [orientedDet_lineMap] at hz
-  rcases endpoint_not_on_other_side a b hab with h | h
+  rcases endpoint_not_on_other_side a b hab.symm with h | h
   · exact (add_pos_of_pos_of_nonneg (mul_pos (sub_pos.2 ht.2) (hp a b h.1 h.2))
       (mul_nonneg ht.1.le (hn (b + 1)))).ne' hz
   · exact (add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.2 ht.2.le) (hn b))
       (mul_pos ht.1 (hp a (b + 1) h.1 h.2))).ne' hz
+
+include hv in
+private theorem openSide_disjoint : Pairwise (fun a b : Fin 4 =>
+    Disjoint (openSide v a) (openSide v b)) :=
+  fun a b hab => (openSegment_disjoint_otherSegment hv (a := b) (b := a) hab).mono_right
+    (openSegment_subset_segment ℝ (v b) (v (b + 1)))
 
 include hv in
 private theorem ae_mem_openSide (a : Fin 4) :

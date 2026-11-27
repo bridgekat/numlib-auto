@@ -1,0 +1,65 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'BilinearQuadrilateralMesh.ExteriorIncidence'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'
+
+[[node]]
+id = 'BilinearQuadrilateralMesh.ae_mem_openSide'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'
+
+[[node]]
+id = 'BilinearQuadrilateralMesh.sideMeasure_eq_hausdorff'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'
+
+[[node]]
+id = 'BilinearQuadrilateralMesh.exteriorOpenSide_disjoint'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'
+
+[[node]]
+id = 'BilinearQuadrilateralMesh.exteriorNormal'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'
+
+[[node]]
+id = 'BilinearQuadrilateralMesh.exteriorNormal_eq'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'
+
+[[node]]
+id = 'BilinearQuadrilateralMesh.exteriorNormal_ae_eq'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'
+
+[[node]]
+id = 'BilinearQuadrilateralMesh.frontier_eq_iUnion_exteriorClosedSides'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'
+
+[[node]]
+id = 'BilinearQuadrilateralMesh.exteriorMeasure'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'
+
+[[node]]
+id = 'BilinearQuadrilateralMesh.sideMeasure_le_exteriorMeasure'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'
+
+[[node]]
+id = 'BilinearQuadrilateralMesh.exteriorMeasure_eq_frontier'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'
+
+[[node]]
+id = 'BilinearQuadrilateralMesh.incidenceFlux'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'
+
+[[node]]
+id = 'BilinearQuadrilateralMesh.integral_div_eq_exterior'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'
+
+[[node]]
+id = 'BilinearQuadrilateralMesh.boundaryData'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'
+
+[[node]]
+id = 'BilinearQuadrilateralMesh.boundaryData_measure'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'
+
+[[node]]
+id = 'BilinearQuadrilateralMesh.boundaryData_normal_ae_eq_cell'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical fitted bilinear mesh side and exterior geometry'
