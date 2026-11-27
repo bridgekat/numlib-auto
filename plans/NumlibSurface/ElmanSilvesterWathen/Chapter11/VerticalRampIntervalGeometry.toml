@@ -1,7 +1,4 @@
 namespace = 'ElmanSilvesterWathen.Chapter11'
-desc = """
-Identify the interval with a smooth one-dimensional ball and transport its volume L² space to the real height coordinate. Verify the frequency bound at small positive Rayleigh number.
-"""
 
 [[node]]
 id = 'verticalCavityRampInterval_eq_ball'

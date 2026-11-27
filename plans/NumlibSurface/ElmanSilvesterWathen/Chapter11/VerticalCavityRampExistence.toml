@@ -1,7 +1,4 @@
 namespace = 'ElmanSilvesterWathen.Chapter11'
-desc = """
-Extrude the exact scalar evolution through the rectangle. Supply full volume L² time derivatives, the two ramped wall traces, and the hydrostatic pressure field in the motionless weak equations.
-"""
 
 [[node]]
 id = 'IsVerticalCavityRampEvolution'

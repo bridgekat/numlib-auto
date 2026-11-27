@@ -7,13 +7,6 @@ source = 'elman2014finite, Theorem 3.11, physical ideal jump trial spaces in the
 [[node]]
 id = 'theorem_3_11'
 source = 'elman2014finite, Theorem 3.11, (3.130)–(3.132), first-order fitted ideal jump estimate'
-deps = ["definition_3_5",
-        "lemma_3_12",
-        "stabilizedStokesMixedForm",
-        "piecewiseConstantPressureApproximation",
-        "theorem_3_11_rectangularOutletSubintervalQ1PZero",
-        "theorem_3_11_rectangularMeshes_openNaturalOutletQ1PZero",
-        "theorem_3_11_enclosed_nonhomogeneous_lipschitz"]
 
 [[node]]
 id = 'stokesRectangularProjectionStokesSpaces'
@@ -22,13 +15,3 @@ source = 'elman2014finite, Theorem 3.14, projected-pressure trial spaces in the 
 [[node]]
 id = 'theorem_3_14'
 source = 'elman2014finite, Theorem 3.14, (3.135)–(3.136), first-order fitted projection estimate'
-deps = ["definition_3_5",
-        "stabilizedStokesMixedForm",
-        "lemma_3_15",
-        "lemma_3_16",
-        "theorem_3_14_enclosed_locally_weighted",
-        "squareQ1Outlet_projection_bStable",
-        "theorem_3_14_squareQ1Outlet",
-        "theorem_3_14_rectangularOutletSubintervalQ1Q1",
-        "theorem_3_14_rectangularMeshes_openNaturalOutletQ1Q1",
-        "theorem_3_14_enclosed_nonhomogeneous_lipschitz"]

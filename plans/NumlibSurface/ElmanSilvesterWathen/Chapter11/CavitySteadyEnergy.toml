@@ -31,7 +31,6 @@ source = 'elman2014finite, discussion after (11.13) and §11.1.2, small-Rayleigh
 [[node]]
 id = 'cavitySteadyProduction_le'
 source = 'elman2014finite, stability discussion after (11.13)'
-desc = 'The physical production and diffusion terms leave a definite dissipation fraction under the same strict steady energy margin.'
 
 [[node]]
 id = 'cavityPerturbationEnergy_derivative_of_forcedEquations'

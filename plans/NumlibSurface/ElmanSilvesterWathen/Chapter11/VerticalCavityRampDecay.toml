@@ -1,7 +1,4 @@
 namespace = 'ElmanSilvesterWathen.Chapter11'
-desc = """
-Apply the physical ramp stability estimate to the constructed trajectory. Its corrected initial error vanishes and its squared temperature error decays exponentially.
-"""
 
 [[node]]
 id = 'rectangularCavity_vertical_ramped_exists_exponentialDecay'

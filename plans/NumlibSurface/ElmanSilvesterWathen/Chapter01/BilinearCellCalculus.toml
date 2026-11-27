@@ -1,5 +1,4 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
-desc = "Identify the assembled Q₁ interpolant with physical bilinear cell interpolation."
 
 [[node]]
 id = "quadrilateralElementMap_contDiff_order"

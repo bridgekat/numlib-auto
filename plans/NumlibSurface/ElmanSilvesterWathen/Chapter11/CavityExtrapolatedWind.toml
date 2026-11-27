@@ -11,9 +11,7 @@ source = 'elman2014finite, equations (11.15), (11.27)–(11.29)'
 [[node]]
 id = 'cavityFittedBoussinesqExtrapolatedMatrix_smallStep_isUnit'
 source = 'elman2014finite, equations (11.15) and (11.27)'
-desc = 'For a fixed fitted rectangular Q2–Q1–Q2 mesh and fixed past velocities, the actual extrapolated-wind coefficient matrix is invertible for all sufficiently small positive steps.'
 
 [[node]]
 id = 'cavityFittedBoussinesqExtrapolatedStep_existsUnique'
 source = 'elman2014finite, (11.15)–(11.22) and (11.27)'
-desc = 'The sufficiently small extrapolated-wind step gives the unique weak fitted endpoint with the physical ramp trace and the normalized pressure.'

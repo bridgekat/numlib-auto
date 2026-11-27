@@ -7,9 +7,7 @@ source = 'elman2014finite, §10.3, (10.39)–(10.40)'
 [[node]]
 id = 'poiseuilleOutlet_unsteadyOseen_geometry'
 source = 'elman2014finite, §10.3, following (10.39) and (10.41)'
-desc = 'On the fitted square Poiseuille outlet, the signed divergence has full pressure rank, the diagonal-mass pressure Laplacian is positive definite, and the linearized TR matrix is invertible for sufficiently small steps with fixed assembled convection.'
 
 [[node]]
 id = 'poiseuilleOutlet_unsteadyOseen_smallStep_schur'
 source = 'elman2014finite, §10.3, Schur approximation discussion after (10.41)'
-desc = 'In the actual free velocity and full pressure nodal bases, the pressure Gram is nonsingular and the exact small-step Schur limit is uniformly comparable to the diagonal-mass pressure model.'

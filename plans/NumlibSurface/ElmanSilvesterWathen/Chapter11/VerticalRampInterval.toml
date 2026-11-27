@@ -1,7 +1,4 @@
 namespace = 'ElmanSilvesterWathen.Chapter11'
-desc = """
-Construct the real interval through its Euclidean coordinate. The affine lift and the trigonometric shifted lift have the same endpoints. Apply the exponential Dirichlet ramp theorem with the physical diffusivity.
-"""
 
 [[node]]
 id = 'verticalCavityRampInterval'

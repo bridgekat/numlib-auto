@@ -1,7 +1,4 @@
 namespace = 'ElmanSilvesterWathen.Chapter11'
-desc = """
-Use positive-time heat smoothing, extension, and the one-dimensional Sobolev embedding to obtain C² slices. Identify the actual scalar L² heat derivative and thermal endpoints.
-"""
 
 [[node]]
 id = 'verticalCavityRampInterval_classicalSlices'

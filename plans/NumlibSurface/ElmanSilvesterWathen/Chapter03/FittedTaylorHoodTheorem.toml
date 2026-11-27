@@ -11,6 +11,3 @@ source = 'elman2014finite, Theorem 3.6, physical fitted Taylor–Hood pair in th
 [[node]]
 id = 'theorem_3_6'
 source = 'elman2014finite, Theorem 3.6, (3.118)–(3.120), rectangular Taylor–Hood gradient and pressure estimate'
-deps = ["stokesTaylorHoodContinuousSpaces", "stokesTaylorHoodRectangularSpaces",
-        "theorem_3_6_enclosed_nonhomogeneous_lipschitz",
-        "theorem_3_6_rectangularMeshes_openNaturalOutlet"]
