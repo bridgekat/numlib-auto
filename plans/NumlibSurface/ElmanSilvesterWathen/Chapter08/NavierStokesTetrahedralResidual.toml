@@ -1,0 +1,25 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'navierStokesTetrahedronPartition'
+source = 'elman2014finite, equation (8.63), physical tetrahedral residual'
+
+[[node]]
+id = 'navierStokesTetrahedronCellEmbedding'
+source = 'elman2014finite, equation (8.63), physical tetrahedral residual'
+
+[[node]]
+id = 'exists_navierStokesTetrahedronP2P1CellData'
+source = 'elman2014finite, equation (8.63), physical tetrahedral residual'
+
+[[node]]
+id = 'navierStokesTetrahedronFacetResidual'
+source = 'elman2014finite, equation (8.63), physical tetrahedral residual'
+
+[[node]]
+id = 'navierStokesTetrahedronFacetResidual_eq'
+source = 'elman2014finite, equation (8.63), physical tetrahedral residual'
+
+[[node]]
+id = 'equation_8_63_tetrahedral_p2p1'
+source = 'elman2014finite, equation (8.63), physical tetrahedral residual'
