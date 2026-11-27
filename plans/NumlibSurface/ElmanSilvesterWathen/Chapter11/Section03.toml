@@ -259,8 +259,11 @@ timestep threshold. This includes the mixed-tag three-strip mesh.
 The exact-block nodal LSC contraction also holds for a sufficiently small
 momentum perturbation measured in the inverse energy of the zero-wind reference.
 The physical convection form bounds that perturbation by the timestep, the
-bounded wind norm and the stiffness-to-mass inverse constant. Uniform practical
-rates for PCD, broad classes of nodal and boundary-adjusted LSC with wind,
+bounded wind norm and the stiffness-to-mass inverse constant. At quadratic
+timesteps on sufficiently fine shape-regular quasi-uniform fitted cavity meshes,
+the exact-block nodal factor gives a common weighted right-GMRES rate with
+arbitrary bounded matched conservative tangential winds. Uniform practical
+rates for PCD, boundary-adjusted LSC with wind, broader timestep regimes,
 and Euclidean GMRES remain open, as do variable inner solves.
 Figure 11.11 reports measurements.'''
 deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
@@ -273,4 +276,6 @@ deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
         'BoussinesqBoundaryLSCShearedBounds.gmres_inexact', 'cavityStrip_ifiss_lsc_zeroWind_smallStep',
         'BoussinesqIFISSLSCPolynomialBound.gmres',
         'boussinesq_nodalLSC_shearedRate_of_relativeMomentum',
-        'boussinesqVelocityMatrix_normalizedWind']
+        'boussinesqVelocityMatrix_normalizedWind',
+        'cavityQ2Nodal_lsc_boundedWind_quadraticStep',
+        'BoussinesqRelaxedRightContraction.gmres']
