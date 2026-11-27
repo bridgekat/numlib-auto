@@ -1,0 +1,29 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'fractionalStepPressureGradient'
+source = 'elman2014finite, discussion after equation (9.81), physical pressure projection'
+
+[[node]]
+id = 'fractionalStepPressureGradient_divergence'
+source = 'elman2014finite, discussion after equation (9.81), physical pressure projection'
+
+[[node]]
+id = 'fractionalStepPressureGradient_form'
+source = 'elman2014finite, discussion after equation (9.81), physical pressure projection'
+
+[[node]]
+id = 'fractionalStepPressureGradient_normalTrace'
+source = 'elman2014finite, discussion after equation (9.81), physical pressure projection'
+
+[[node]]
+id = 'fractionalStepPressure_poisson_and_normal'
+source = 'elman2014finite, discussion after equation (9.81), physical pressure projection'
+
+[[node]]
+id = 'fractionalStepPressure_homogeneousNeumann'
+source = 'elman2014finite, discussion after equation (9.81), physical pressure projection'
+
+[[node]]
+id = 'fractionalStepPressure_weakNeumann'
+source = 'elman2014finite, discussion after equation (9.81), physical pressure projection'

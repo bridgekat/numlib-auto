@@ -40,8 +40,14 @@ steps have a global first-order velocity estimate under compatible fixed
 divergence, bounded coefficient loads, a Lipschitz convection comparison
 and the stated small step condition. A semidiscrete reference with a
 Lipschitz time derivative and convection load supplies the first-order
-momentum defect for this estimate. The physical pressure boundary
-condition and mesh-uniform time estimates remain open.
+momentum defect for this estimate. For an H² continuum correction,
+weak divergence and the physical normal trace determine the pressure
+Poisson equation and its Neumann datum. Equal intermediate and final
+normal velocities give homogeneous Neumann data, and impermeability of
+the final velocity gives the weak Dirichlet-form equation. The boundary
+interpretation of the finite-element mass correction and mesh-uniform
+time estimates remain open.
 '''
 deps = ['navierStokesFractionalStep_fixedGrid_globalTimeError',
-        'navierStokesFractionalStep_comparisonDefect_of_semidiscrete']
+        'navierStokesFractionalStep_comparisonDefect_of_semidiscrete',
+        'fractionalStepPressure_poisson_and_normal', 'fractionalStepPressure_weakNeumann']
