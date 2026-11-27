@@ -54,12 +54,20 @@ only on viscosity, the time horizon and the dual-stiffness bounds for the
 convection comparison and the shifted consistency defect. The actual
 lagged convection has the required dual bound for essentially bounded
 old wind and divergence and bounded comparison velocity gradient on
-homogeneous test spaces with Poincaré. Spatially uniform control of the
-shifted pressure defect for the general finite-element families remains open.
+homogeneous test spaces with Poincaré. The assembled convection matrix
+satisfies the same bound. A bound on the stiffness seminorm of the
+mass-inverse comparison pressure correction and the dual-stiffness
+consistency bound control the shifted defect. A uniform physical L²
+pressure-gradient bound gives a global half-order mass-norm estimate
+for impermeable test spaces with a conforming comparison pressure.
+Uniform stiffness control of the pressure correction for general
+finite-element families remains open for the first-order estimate.
 '''
 deps = ['navierStokesFractionalStep_fixedGrid_globalTimeError',
         'navierStokesFractionalStep_comparisonDefect_of_semidiscrete',
         'fractionalStepPressure_poisson_and_normal', 'fractionalStepPressure_weakNeumann',
         'fractionalStepMassCorrection_pairing', 'fractionalStepMassCorrection_projectedGradient',
         'fractionalStepEnergy_physical_firstOrder',
-        'ElmanSilvesterWathen.Chapter08.navierStokesLaggedConvectionDifference_le']
+        'ElmanSilvesterWathen.Chapter08.navierStokesLaggedConvectionDifference_le',
+        'fractionalStepVectorConvection_difference_le', 'fractionalStepShiftedDefect_le',
+        'fractionalStepEnergy_global_of_massDualPressure', 'fractionalStepMassDualPressure_le']
