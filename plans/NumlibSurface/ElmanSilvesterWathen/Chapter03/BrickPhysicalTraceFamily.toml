@@ -1,0 +1,33 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'StokesBrickCartesianCell.ae_outwardNormal_eq'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical Cartesian cell boundary data'
+
+[[node]]
+id = 'StokesBrickCartesianCell.boundaryData'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical Cartesian cell boundary data'
+
+[[node]]
+id = 'StokesBrickCartesianCell.boundaryData_measure'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical Cartesian cell boundary data'
+
+[[node]]
+id = 'StokesBrickCartesianCell.boundaryData_normal_ae_eq'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical Cartesian cell boundary data'
+
+[[node]]
+id = 'StokesBrickCartesianCell.traceFamily'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical Cartesian cell boundary data'
+
+[[node]]
+id = 'StokesBrickCartesianCell.faceTraceL'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical Cartesian cell boundary data'
+
+[[node]]
+id = 'StokesBrickCartesianCell.faceTraceL_ae_eq_of_continuousOn'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical Cartesian cell boundary data'
+
+[[node]]
+id = 'StokesBrickCartesianCell.integral_faceTraceL_eq_integratedTraceL'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical Cartesian cell boundary data'
