@@ -1,0 +1,16 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+desc = """
+Use the stiffness-normalized divergence maximum on the patch. Zero extension bounds the local pivot by the full pressure Schur diagonal, and a velocity coordinate gives an explicit lower bound.
+"""
+
+[[node]]
+id = 'stokesVankaRowSchur'
+source = 'elman2014finite, §9.4, discussion following (9.79)'
+
+[[node]]
+id = 'stokesVankaRowSchur_le'
+source = 'elman2014finite, §9.4, discussion following (9.79)'
+
+[[node]]
+id = 'stokesVankaRowSchur_ge_entry'
+source = 'elman2014finite, §9.4, discussion following (9.79)'

@@ -25,7 +25,8 @@ local instance poissonSquareAuxPressureVolumeFinite :
     IsFiniteMeasure (volume.restrict (G : Set V)) :=
   isFiniteMeasure_restrict.mpr (rectangularCavityBoundaryData h h).isBounded.measure_lt_top.ne
 
-private theorem unitSquareGeometry :
+/-- The physical unit square is a connected, regular open Lipschitz domain. -/
+theorem poissonSquareQ2Velocity_domainGeometry :
     IsLipschitzDomain (G : Set V) ∧ interior (closure (G : Set V)) = (G : Set V) ∧
       IsConnected (G : Set V) := by
   let R : PoissonRectangle := ⟨planeVector (1 / 2) (1 / 2), 1, 1, h, h⟩
@@ -69,7 +70,7 @@ theorem poissonSquareQ2AugmentedOseen_auxiliaryPressure_pcg :
       energyNorm S.toEuclideanLin (q - s.x) ≤
         2 * ((√κ - 1) / (√κ + 1)) ^ j * energyNorm S.toEuclideanLin (q - q₀) := by
   classical
-  obtain ⟨hL, hReg, hConn⟩ := unitSquareGeometry
+  obtain ⟨hL, hReg, hConn⟩ := poissonSquareQ2Velocity_domainGeometry
   obtain ⟨β, hβ, hstable⟩ := stokesFittedTaylorHoodSchur G hL
     (rectangularCavityBoundaryData h h).isBounded hReg hConn (ρ := 1) le_rfl
   obtain ⟨C, hC, hcycle⟩ := poissonSquareQ2VelocityVCycle_bounds

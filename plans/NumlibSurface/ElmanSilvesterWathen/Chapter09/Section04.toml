@@ -64,9 +64,19 @@ source = 'elman2014finite, Chapter 9, discussion following (9.79), Stokes case'
 id = 'stokesVankaMultigrid_meshUniformContraction'
 kind = 'theorem'
 desc = '''
-For a specified stable Stokes discretization and gauge, define the mesh hierarchy, velocity and pressure prolongation, coarse solve, patch family, and damping. Prove the smoothing and coarse approximation estimates needed for mesh-uniform contraction. The local residual and sweep error identities do not imply contraction on their own. The empirical comparisons in the Chapter 9 discussion and Chapter 4 computational exercises are outside the algebraic formalization.
+On the physical dyadic square, choose one mean-zero Q₁ pressure vertex
+coordinate and the free Q₂ velocity coordinates coupled to its divergence row.
+Each selected velocity node shares a physical cell with that pressure vertex.
+On the stable Taylor–Hood levels every patch is invertible, and unit damping
+clears its local residual. The local pressure Schur pivot is bounded above by
+the full Schur diagonal and below by the squared coupling divided by the
+viscous diagonal of any selected velocity coordinate. Physical mixed
+prolongations, the coarse solve, and mesh-uniform smoothing and coarse
+approximation estimates remain open.
 '''
-deps = ["stokesVankaSweep_error"]
+deps = ["stokesVankaSweep_error", "stokesVankaRowPatch_residual_zero",
+        "poissonSquareVankaStokesPatch_isUnit", "poissonSquareVankaStokesPatch_incidentCell",
+        "stokesVankaRowSchur_le", "stokesVankaRowSchur_ge_entry"]
 source = 'elman2014finite, Chapter 9, discussion following (9.79)'
 
 [[node]]

@@ -1,0 +1,24 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+desc = """
+Choose one pressure coordinate and all nonzero velocity columns of its divergence row. Use positive definiteness of the principal viscous block and the nonzero local constraint to solve the patch. Unit damping clears the restricted residual.
+"""
+
+[[node]]
+id = 'stokesVankaRowVelocity'
+source = 'elman2014finite, §9.4, discussion following (9.79)'
+
+[[node]]
+id = 'stokesVankaRowPatch'
+source = 'elman2014finite, §9.4, discussion following (9.79)'
+
+[[node]]
+id = 'stokesVankaRowPatch_isUnit'
+source = 'elman2014finite, §9.4, discussion following (9.79)'
+
+[[node]]
+id = 'stokesVankaRowPatch_isUnit_of_injective'
+source = 'elman2014finite, §9.4, discussion following (9.79)'
+
+[[node]]
+id = 'stokesVankaRowPatch_residual_zero'
+source = 'elman2014finite, §9.4, discussion following (9.79)'

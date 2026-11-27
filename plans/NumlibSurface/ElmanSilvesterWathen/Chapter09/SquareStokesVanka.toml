@@ -1,0 +1,20 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+desc = """
+Use the physical homogeneous Q₂ nodal velocity basis and gauged Q₁ vertex pressure basis. The square Taylor–Hood Schur bound gives local invertibility. Tensor assembly and zero velocity flux establish the corresponding cell incidence.
+"""
+
+[[node]]
+id = 'poissonSquareVankaStokesForms'
+source = 'elman2014finite, §9.4, discussion following (9.79)'
+
+[[node]]
+id = 'poissonSquareVankaStokesForms_posDef_injective'
+source = 'elman2014finite, §9.4, discussion following (9.79)'
+
+[[node]]
+id = 'poissonSquareVankaStokesPatch_incidentCell'
+source = 'elman2014finite, §9.4, discussion following (9.79)'
+
+[[node]]
+id = 'poissonSquareVankaStokesPatch_isUnit'
+source = 'elman2014finite, §9.4, discussion following (9.79)'
