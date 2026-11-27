@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.WeakCompactness
-import NumlibSurface.ElmanSilvesterWathen.Chapter09.FractionalStepDiscreteProjection
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.FractionalStepWeakMassProjection
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.FractionalStepProjectionBoundary
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.PerturbationEnergy
 
@@ -46,20 +46,23 @@ local notation "U" => StokesVelocity Ω
 local notation "𝔟" => OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin d) ℝ)
 local notation "lower" => toLowerOrderL ℝ 𝔟 2 Ω volume (by decide : 1 ≤ 2)
 
-set_option maxHeartbeats 1300000 in
--- Each mass component is the first weak derivative of the pressure.
+private theorem fractionalStepWeakGradient_eq_pressureGradient
+    (p : SobolevEuclidean d 2 2 Ω) :
+    fractionalStepWeakGradient Ω (lower p) =
+      velocityToL2 Ω (fractionalStepPressureGradient Ω p) := by
+  apply PiLp.ext
+  intro i
+  change weakDeriv (lower p) (MultiIndexLE.single i) =
+    fnL ℝ 𝔟 1 2 Ω volume (partialDerivL ℝ 𝔟 2 Ω volume i p)
+  rw [fnL_partialDerivL, weakDeriv_toLowerOrderL_single]
+
 /-- The physical pressure gradient pairing is the velocity mass pairing
 with the Sobolev gradient when the pressure has two weak derivatives. -/
 theorem fractionalStepPressureGradient_massPairing
     (p : SobolevEuclidean d 2 2 Ω) (w : U) :
     pressureGradientForm Ω (lower p) w =
       ⟪velocityToL2 Ω (fractionalStepPressureGradient Ω p), velocityToL2 Ω w⟫_ℝ := by
-  rw [pressureGradientForm_apply, PiLp.inner_apply]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  change ⟪weakDeriv (lower p) (MultiIndexLE.single i), fnL ℝ 𝔟 1 2 Ω volume (w i)⟫_ℝ =
-    ⟪fnL ℝ 𝔟 1 2 Ω volume (partialDerivL ℝ 𝔟 2 Ω volume i p),
-      fnL ℝ 𝔟 1 2 Ω volume (w i)⟫_ℝ
-  rw [fnL_partialDerivL, weakDeriv_toLowerOrderL_single]
+  rw [fractionalStepWeakGradient_massPairing, fractionalStepWeakGradient_eq_pressureGradient]
 
 /-- A strong spatial mass limit of uniformly energy-bounded homogeneous
 velocity approximations has homogeneous physical trace. A pressure gradient
@@ -94,22 +97,11 @@ theorem fractionalStepMassCorrection_bestApprox
     let g := velocityToL2 Ω (fractionalStepPressureGradient Ω q)
     ∀ w : X, ‖g - velocityToL2 Ω z‖ ≤ ‖g - velocityToL2 Ω w‖ := by
   intro Q B z g w
-  let I := velocityToL2 Ω
-  have ho (r : X) : ⟪g - I z, I r⟫_ℝ = 0 := by
-    have h := fractionalStepMassCorrection_projectedGradient T φ ψ p (lower q) hp hN r
-    change unsteadyVelocityMassForm Ω z r = pressureGradientForm Ω (lower q) r at h
-    rw [unsteadyVelocityMassForm_eq_pairing, velocityMassPairing,
-      fractionalStepPressureGradient_massPairing] at h
-    change ⟪I z, I r⟫_ℝ = ⟪g, I r⟫_ℝ at h
-    rw [inner_sub_left, h, sub_self]
-  have hz : I (↑(w - z) : U) = I w - I z := (I).map_sub _ _
-  have hortho := ho (w - z)
-  rw [hz] at hortho
-  have hw : g - I w = (g - I z) - (I w - I z) := by abel
-  apply (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
-  change ‖g - I z‖ ^ 2 ≤ ‖g - I w‖ ^ 2
-  conv_rhs => rw [hw, norm_sub_sq_real, hortho, mul_zero, sub_zero]
-  exact le_add_of_nonneg_right (sq_nonneg _)
+  change ‖velocityToL2 Ω (fractionalStepPressureGradient Ω q) -
+      velocityToL2 Ω (fractionalStepMassCorrection φ ψ p)‖ ≤
+    ‖velocityToL2 Ω (fractionalStepPressureGradient Ω q) - velocityToL2 Ω w‖
+  rw [← fractionalStepWeakGradient_eq_pressureGradient]
+  exact fractionalStepMassCorrection_bestApproxWeak T φ ψ p (lower q) hp hN w
 
 set_option maxHeartbeats 3300000 in
 -- Reconstruct the mass correction on each grid and use the physical trace in the weak limit.

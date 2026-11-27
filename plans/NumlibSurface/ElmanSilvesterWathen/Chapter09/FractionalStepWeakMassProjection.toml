@@ -1,0 +1,17 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'fractionalStepWeakGradient_massPairing'
+source = 'elman2014finite, discussion after equation (9.81), compatible pressure mass corrections'
+
+[[node]]
+id = 'fractionalStepMassCorrection'
+source = 'elman2014finite, discussion after equation (9.81), compatible pressure mass corrections'
+
+[[node]]
+id = 'fractionalStepMassCorrection_bestApproxWeak'
+source = 'elman2014finite, discussion after equation (9.81), compatible pressure mass corrections'
+
+[[node]]
+id = 'fractionalStepMassCorrection_sobolev_le_of_approximant'
+source = 'elman2014finite, discussion after equation (9.81), compatible pressure mass corrections'

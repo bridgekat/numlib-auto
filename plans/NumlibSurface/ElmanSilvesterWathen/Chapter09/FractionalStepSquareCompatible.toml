@@ -1,0 +1,17 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'fractionalStepSquareQ2_inverse'
+source = 'elman2014finite, discussion after equation (9.81), compatible pressure mass corrections'
+
+[[node]]
+id = 'fractionalStepSquareQ2_h2_massApprox'
+source = 'elman2014finite, discussion after equation (9.81), compatible pressure mass corrections'
+
+[[node]]
+id = 'fractionalStepSquareQ1_h2_gradientApprox'
+source = 'elman2014finite, discussion after equation (9.81), compatible pressure mass corrections'
+
+[[node]]
+id = 'fractionalStepSquare_compatiblePressure_massCorrection'
+source = 'elman2014finite, discussion after equation (9.81), compatible pressure mass corrections'

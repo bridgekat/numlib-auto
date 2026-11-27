@@ -70,8 +70,11 @@ the actual mass correction. Affine pressures can have this nonzero
 trace for any constant gauge shift. The affine pressure x₀−1 is
 represented exactly by the physical Q₂–Q₁ Taylor–Hood pair on every
 dyadic square grid. Its mass corrections have unbounded stiffness
-energy along every such refinement hierarchy. The mesh-uniform
-first-order time error under compatible physical hypotheses remains open.
+energy along every such refinement hierarchy. For a pressure whose
+weak gradient has a no-slip H² realization, the physical square Q₁
+interpolant has first-order gradient accuracy and the actual mass
+correction is uniformly bounded in H¹. The mesh-uniform first-order
+time estimate for general compatible comparison trajectories remains open.
 '''
 deps = ['navierStokesFractionalStep_fixedGrid_globalTimeError',
         'navierStokesFractionalStep_comparisonDefect_of_semidiscrete',
@@ -84,4 +87,5 @@ deps = ['navierStokesFractionalStep_fixedGrid_globalTimeError',
         'fractionalStepEnergy_global_of_massDualPressure', 'fractionalStepMassDualPressure_le',
         'fractionalStepMassCorrection_no_uniformBound',
         'fractionalStepAffinePressure_gradient_trace_ne_zero',
-        'fractionalStepSquare_affinePressure_no_uniformStiffness']
+        'fractionalStepSquare_affinePressure_no_uniformStiffness',
+        'fractionalStepSquare_compatiblePressure_massCorrection']
