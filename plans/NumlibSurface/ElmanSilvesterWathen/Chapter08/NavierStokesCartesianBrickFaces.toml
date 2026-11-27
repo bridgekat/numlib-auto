@@ -1,0 +1,29 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'NavierStokesCartesianBrickFacePairing'
+source = 'elman2014finite, §8.4.2, brick face incidence pairing'
+
+[[node]]
+id = 'navierStokesCartesianBrick_faceTrace_partner'
+source = 'elman2014finite, §8.4.2, matching brick face trace'
+
+[[node]]
+id = 'navierStokesCartesianBrickFaceHalfJump'
+source = 'elman2014finite, equation (8.62), physical brick half-jump'
+
+[[node]]
+id = 'navierStokesCartesianBrick_facePairing_eq'
+source = 'elman2014finite, equations (8.62)–(8.63), paired brick traction sum'
+
+[[node]]
+id = 'navierStokesCartesianBrickFaceResidual'
+source = 'elman2014finite, equation (8.63), mixed physical brick residual'
+
+[[node]]
+id = 'navierStokesCartesianBrickFaceResidual_eq'
+source = 'elman2014finite, equation (8.63), exact brick face assembly'
+
+[[node]]
+id = 'equation_8_63_cartesian_brick_faces'
+source = 'elman2014finite, equation (8.63), Cartesian brick Q₂–P₋₁ error'

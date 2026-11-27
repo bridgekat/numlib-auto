@@ -388,6 +388,7 @@ import Numlib.Analysis.Sobolev.Boundary.RegularOpenTriangulation
 import Numlib.Analysis.Sobolev.Boundary.TriangleVertexPaths
 import Numlib.Analysis.Sobolev.Boundary.SharedTriangleTrace
 import Numlib.Analysis.Sobolev.Boundary.Trace
+import Numlib.Analysis.Sobolev.Boundary.TraceComparison
 import Numlib.Analysis.Sobolev.Calculus
 import Numlib.Analysis.Sobolev.Chart
 import Numlib.Analysis.Sobolev.Compactness

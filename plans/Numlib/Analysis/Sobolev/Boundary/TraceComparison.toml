@@ -1,0 +1,5 @@
+namespace = 'BoundaryData.TraceFamily'
+
+[[node]]
+id = 'traces_match_of_smoothDensity'
+source = 'elman2014finite, §8.4.2, agreement of physical cell traces'

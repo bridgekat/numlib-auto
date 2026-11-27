@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Sobolev.Boundary.Density
+import Numlib.Analysis.Sobolev.Boundary.TraceComparison
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.NavierStokesParallelogramResidual
 
 /-! # Physical traction jumps on fitted parallelogram side incidences -/
@@ -144,48 +145,14 @@ theorem navierStokesParallelogramSideResidual_memLp
     funext x
     exact div_eq_inv_mul _ _
 
-set_option maxHeartbeats 2800000 in
--- The two trace maps are compared in a common arclength L² space.
-private theorem traces_match_of_smoothDensity
-    (hd : SobolevEuclidean.HasSmoothDensity 2 2 Ω)
-    {G₀ G₁ : Opens V} (h₀ : G₀ ≤ Ω) (h₁ : G₁ ≤ Ω)
-    {B₀ : BoundaryData G₀} {B₁ : BoundaryData G₁}
-    (T₀ : B₀.TraceFamily) (T₁ : B₁.TraceFamily)
-    {σ : Measure V} (hσ₀ : σ ≤ B₀.σ) (hσ₁ : σ ≤ B₁.σ) (v : H[1,Ω]) :
-    let b := (basisFun (Fin 2) ℝ).toBasis
-    (T₀.traceL 2 p₂ (restrictL ℝ b 1 2 volume h₀ v) : V → ℝ) =ᵐ[σ]
-      T₁.traceL 2 p₂ (restrictL ℝ b 1 2 volume h₁ v) := by
-  let b := (basisFun (Fin 2) ℝ).toBasis
-  let F₀ : H[1,Ω] →L[ℝ] Lp ℝ 2 σ :=
-    (Lp.monoMeasureL hσ₀).comp ((T₀.traceL 2 p₂).comp (restrictL ℝ b 1 2 volume h₀))
-  let F₁ : H[1,Ω] →L[ℝ] Lp ℝ 2 σ :=
-    (Lp.monoMeasureL hσ₁).comp ((T₁.traceL 2 p₂).comp (restrictL ℝ b 1 2 volume h₁))
-  obtain ⟨f, hf, _, z, hz, hlim⟩ := hd.exists_seq_contDiff_one v
-  have he (j : ℕ) : F₀ (z j) = F₁ (z j) := by
-    have ht {G : Opens V} (hG : G ≤ Ω) {C : BoundaryData G} (T : C.TraceFamily)
-        (hσ : σ ≤ C.σ) :
-        ((Lp.monoMeasureL hσ) (T.traceL 2 p₂ (restrictL ℝ b 1 2 volume hG (z j))) : V → ℝ)
-          =ᵐ[σ] f j := by
-      have hr := (fn_restrictL hG (z j)).trans
-        ((hz j).filter_mono (ae_mono (Measure.restrict_mono hG le_rfl)))
-      exact (Lp.coeFn_monoMeasureL hσ _).trans ((T.traceL_ae_eq 2 p₂ _ _
-        hr (hf j).continuous.continuousOn).filter_mono (ae_mono hσ))
-    exact Lp.ext ((ht h₀ T₀ hσ₀).trans (ht h₁ T₁ hσ₁).symm)
-  have h : F₀ v = F₁ v := tendsto_nhds_unique_of_eventuallyEq
-    (F₀.continuous.continuousAt.tendsto.comp hlim)
-    (F₁.continuous.continuousAt.tendsto.comp hlim) (Eventually.of_forall he)
-  refine (Lp.coeFn_monoMeasureL hσ₀ _).symm.trans ?_
-  change (F₀ v : V → ℝ) =ᵐ[σ] _
-  rw [h]
-  exact Lp.coeFn_monoMeasureL hσ₁ _
-
 private theorem sideTrace_global (hd : SobolevEuclidean.HasSmoothDensity 2 2 Ω)
     (hσ : B.σ = ∑ e ∈ F.exterior, λ[e])
     (hσT : ∀ i, (BT i).σ = ∑ a : Fin 4, λ[(i, a)])
     (e : S) (he : e ∈ F.exterior) (v : H[1,Ω]) :
     navierStokesParallelogramSideTrace M t e v =ᵐ[λ[e]] tg.traceL 2 p₂ v := by
-  have h := traces_match_of_smoothDensity hd (M.cell_le e.1) (le_refl Ω) (t e.1) tg
-    (side_le_cell M hσT e) (side_le_global M F hσ e he) v
+  have h := BoundaryData.TraceFamily.traces_match_of_smoothDensity hd
+    (M.cell_le e.1) (le_refl Ω) (t e.1) tg (side_le_cell M hσT e)
+    (side_le_global M F hσ e he) v
   have hr : restrictL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 volume (le_refl Ω) v = v :=
     ext_of_fn_ae_eq (fn_restrictL (le_refl Ω) v)
   dsimp only at h
@@ -199,8 +166,9 @@ theorem navierStokesParallelogramSideTrace_partner (hd : SobolevEuclidean.HasSmo
     navierStokesParallelogramSideTrace M t (F.partner e) v =ᵐ[λ[e]]
       navierStokesParallelogramSideTrace M t e v := by
   have h := poissonParallelogramSideMeasure_eq_of_midpoint_eq M hpar _ _ (F.same_midpoint e)
-  exact traces_match_of_smoothDensity hd (M.cell_le (F.partner e).1) (M.cell_le e.1)
-    (t (F.partner e).1) (t e.1) (h ▸ side_le_cell M hσT (F.partner e)) (side_le_cell M hσT e) v
+  exact BoundaryData.TraceFamily.traces_match_of_smoothDensity hd
+    (M.cell_le (F.partner e).1) (M.cell_le e.1) (t (F.partner e).1) (t e.1)
+    (h ▸ side_le_cell M hσT (F.partner e)) (side_le_cell M hσT e) v
 
 /-- A homogeneous essential trace vanishes on each selected whole side. -/
 theorem navierStokesParallelogramSideTrace_essential (hd : SobolevEuclidean.HasSmoothDensity 2 2 Ω)
