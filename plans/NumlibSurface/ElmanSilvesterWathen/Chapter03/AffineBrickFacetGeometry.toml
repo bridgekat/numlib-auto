@@ -1,0 +1,81 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'StokesAffineBrick.faceParameterBox'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.referenceFacePoint'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.facePoint'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.continuous_facePoint'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.faceTangent'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.relativeOpenFace'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.mem_cell_iff_coordinates'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.relativeOpenFace_subset_frontier'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.relativeOpenFace_disjoint'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.faceMeasure'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.faceMeasure_eq_hausdorff'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.faceGradient'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.inner_faceGradient'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.norm_faceGradient_pos'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.faceNormal'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.norm_faceNormal'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.inner_faceNormal'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.inner_faceNormal_sub_eq_zero'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.inner_faceNormal_sub_lt_zero'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.gram_faceTangent'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'

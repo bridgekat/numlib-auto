@@ -1,0 +1,33 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'StokesAffineBrick.surfaceMeasure'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.outwardNormal'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.outwardNormal_eq'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.boundaryData'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.boundaryData_measure'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.boundaryData_normal_ae_eq'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.integral_div_eq_sum_facets'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
+
+[[node]]
+id = 'StokesAffineBrick.traceFamily'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical oblique affine brick facet area and trace'
