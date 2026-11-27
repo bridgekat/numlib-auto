@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'augmentedVelocity_gradDiv_bound'
+source = 'elman2014finite, Remark 2.17 and §9.4, augmented velocity'
+
+[[node]]
+id = 'augmentedVelocity_gmres_of_spectralEquivalence'
+source = 'elman2014finite, Remark 2.17 and §9.4, augmented velocity'

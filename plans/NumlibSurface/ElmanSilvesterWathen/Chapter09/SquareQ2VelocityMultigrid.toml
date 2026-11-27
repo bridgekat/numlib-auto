@@ -1,0 +1,50 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'poissonSquareQ2VelocityMesh'
+
+[[node]]
+id = 'poissonSquareQ2VelocitySideRefinement'
+
+[[node]]
+id = 'poissonSquareQ2VelocityMesh_cells'
+
+[[node]]
+id = 'poissonSquareQ2FreePoint'
+
+[[node]]
+id = 'poissonSquareQ2FreeNodeEquiv'
+
+[[node]]
+id = 'poissonSquareQ2FreeNodeEquiv_apply_val'
+
+[[node]]
+id = 'poissonSquareQ2FreePoint_eq_refinedVertex'
+
+[[node]]
+id = 'poissonSquareQ2FreeNodeEmbedding'
+
+[[node]]
+id = 'poissonSquareQ2NodalScalarBasis'
+
+[[node]]
+id = 'poissonSquareQ2NodalScalarStiffness'
+
+[[node]]
+id = 'poissonSquareQ2NodalVelocityBasis'
+
+[[node]]
+id = 'poissonSquareQ2NodalVelocityBasis_apply'
+
+[[node]]
+id = 'poissonSquareQ2NodalVelocityBasis_eq_single_scalar'
+
+[[node]]
+id = 'poissonSquareQ2NodalVelocityStiffness'
+
+[[node]]
+id = 'poissonSquareQ2NodalVelocityStiffness_posDef'
+
+[[node]]
+id = 'poissonSquareQ2VelocityVCycle_bounds'
+source = 'elman2014finite, Section 9.4, discussion of (9.80)'

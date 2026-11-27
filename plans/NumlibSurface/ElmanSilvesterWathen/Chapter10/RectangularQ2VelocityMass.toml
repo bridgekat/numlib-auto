@@ -5,6 +5,9 @@ id = 'rectangularQ2Mass_assembly'
 source = 'elman2014finite, Section 10.3, Eq. (10.40), physical scalar assembly'
 
 [[node]]
+id = 'rectangularQ2Stiffness_assembly'
+
+[[node]]
 id = 'rectangularQ2Mass_diagonalBounds'
 source = 'elman2014finite, Section 10.3, discussion after Eq. (10.41), scalar comparison'
 

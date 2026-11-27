@@ -891,6 +891,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.EnclosedPCDPressureBound
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.DiscreteWindKernel
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.SquareDiscreteWindKernel
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.SquareQ2VelocityMultigrid
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.AugmentedVelocityGMRES
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.AugmentedVelocityRobustGMRES
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.PhysicalAugmentedVelocityGMRES
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.SquareAugmentedOseenVelocityMG
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.SobolevPressureTransport
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.SobolevPCDPressureBound
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.RectangularDiscreteWindBounds
@@ -1408,6 +1413,8 @@ GMRES bound for exact invertible block preconditioning.
 | §9.2.3 | `Chapter09.LeastSquaresCommutatorSpectrum` | Mass-based LSC positivity and spectrum |
 | §9.3.4 | `Chapter09.BoundedWindPCDAnnulus` | Enclosed PCD annulus for bounded pressure wind |
 | §9.4 Nonlinear iteration | `Chapter09.Section04`, `Chapter09.AugmentedGradDiv` | Inexact Newton, relaxation, and grad–div augmentation |
+| §9.4, discussion of (9.80) | `Chapter09.SquareQ2VelocityMultigrid` | Physical nodal velocity stiffness and its refined bilinear V-cycle comparison |
+| §9.4, discussion of (9.80) | `Chapter09.SquareAugmentedOseenVelocityMG` | Weighted GMRES for the augmented velocity block and a pressure-corrected V-cycle response |
 | §10.1 Reference problems | `Chapter10.Section01` | Unsteady models, ramps, circulation, and weak transfer |
 | §10.2 Temporal discretization | `Chapter10.Section02`, `Chapter10.TimeAccuracy`, `Chapter10.ThetaAccuracy` | Split stages, energy, and temporal accuracy |
 | §10.2 Kinetic energy | `Chapter10.UnsteadyEnergy`, `Chapter10.UnsteadyPerturbation` | No-slip convection, energy class, and perturbation decay |

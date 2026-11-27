@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularTensorAssembly
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.RectangularQ2Stiffness
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularMixedTaylorHood
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleSquareTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.RectangularQ2PressureMass
@@ -16,7 +17,8 @@ is used in the small-time-step pressure preconditioner. For fitted rectangular b
 the consistent scalar mass is the scatter sum of the exact physical cell masses. The
 comparison with its diagonal has constants $1/4$ and $25/16$ independent of the mesh.
 These constants also hold for the component velocity basis on selected physical nodes
-and for the actual mixed Poiseuille test basis.
+and for the actual mixed Poiseuille test basis. The same nodal restriction and
+scatter also identify the physical gradient Gram matrix.
 
 ## Main results
 
@@ -151,7 +153,7 @@ private theorem tensorGlued_eq_sum (a : M.TensorNode G₂ → ℝ) (e : E) :
   exact Finset.sum_congr rfl fun j _ =>
     congrArg (_ * ·) (M.tensorNodalData_apply G₂ a (rectangularQ2Node M e j))
 
-private def rectangleMassPartition [Fintype E] : PoissonElementPartition Ω 0 E where
+private def rectangleNodalPartition [Fintype E] : PoissonElementPartition Ω 0 E where
   cell e := (M.cells e).cell
   cell_le := M.cell_le
   volume_cover := M.ae_union
@@ -211,7 +213,7 @@ theorem rectangularQ2Mass_assembly [Fintype E] :
       ∑ e, connectivity (rectangularQ2Node M e) *
         RectangularQ2Pressure.cellMass (rectangularQ2Box (M.cells e)) *
         (connectivity (rectangularQ2Node M e))ᵀ := by
-  rw [assemblePoissonMassMatrix (rectangleMassPartition M) _ (rectangularQ2Node M)
+  rw [assemblePoissonMassMatrix (rectangleNodalPartition M) _ (rectangularQ2Node M)
     (rectangularQ2Node_injective M) (tensorNodalBasis_absent M)]
   refine Finset.sum_congr rfl fun e _ => ?_
   congr 1
@@ -221,6 +223,77 @@ theorem rectangularQ2Mass_assembly [Fintype E] :
   refine (integral_congr_ae ((tensorNodalBasis_incident M e i).mul
     (tensorNodalBasis_incident M e j))).trans ?_
   exact setIntegral_congr_set (rectangle_ae_eq_box (M.cells e))
+
+private theorem rectangularQ2PhysicalShape_eq (R : PoissonRectangle) (j : CellNode) :
+    RectangularQ2Pressure.shape (rectangularQ2Box R) j = Chapter02.rectangleQ2Shape R j := by
+  funext x
+  let y := R.linearPart.symm (x - R.center)
+  have hy := R.linearPart.apply_symm_apply (x - R.center)
+  have hx0 : y 0 = (x 0 - R.center 0) / (R.width / 2) := by
+    have he := congrArg (fun v : V => v 0) hy
+    rw [PoissonRectangle.linearPart_apply, Matrix.cons_val_zero, PiLp.sub_apply] at he
+    exact (eq_div_iff (half_pos R.width_pos).ne').2 (by linarith only [he])
+  have hx1 : y 1 = (x 1 - R.center 1) / (R.height / 2) := by
+    have he := congrArg (fun v : V => v 1) hy
+    rw [PoissonRectangle.linearPart_apply, Matrix.cons_val_one, Matrix.cons_val_zero,
+      PiLp.sub_apply] at he
+    exact (eq_div_iff (half_pos R.height_pos).ne').2 (by linarith only [he])
+  unfold RectangularQ2Pressure.shape Chapter02.rectangleQ2Shape Approximation.TensorLagrange.shape
+  rw [Fin.prod_univ_two]
+  change RectangularQ2Pressure.axisShape j.1 (y 0) *
+    RectangularQ2Pressure.axisShape j.2 (y 1) = _
+  rw [hx0, hx1]
+
+private theorem rectangleQ2Shape_contDiff (R : PoissonRectangle) (i : CellNode) :
+    ContDiff ℝ 1 (Chapter02.rectangleQ2Shape R i) := by
+  unfold Chapter02.rectangleQ2Shape
+  simp only [RectangularQ2Pressure.axisShape_polynomial]
+  have hx (k : Fin 2) : ContDiff ℝ 1 (fun x : V => x k) :=
+    (EuclideanSpace.proj k : V →L[ℝ] ℝ).contDiff
+  fun_prop
+
+open scoped Classical in
+/-- The physical gradient Gram matrix of the full conforming rectangular
+biquadratic nodal basis is assembled from the integrated cell stiffnesses. -/
+theorem rectangularQ2Stiffness_assembly [Fintype E] :
+    poissonStiffness (M.tensorNodalBasis G₂) =
+      ∑ e, connectivity (rectangularQ2Node M e) *
+        Chapter02.rectangleQ2Stiffness (M.cells e) *
+        (connectivity (rectangularQ2Node M e))ᵀ := by
+  let P := rectangleNodalPartition M
+  let φ (i : M.TensorNode G₂) : SobolevEuclidean 2 1 2 Ω := M.tensorNodalBasis G₂ i
+  have hAsm := (assemblePoissonGalerkin P φ (rectangularQ2Node M)
+    (rectangularQ2Node_injective M) 0 0 0 (tensorNodalBasis_absent M)
+    (by simp [P, rectangleNodalPartition, Filter.EventuallyEq])).1
+  change (Elliptic.dirichletForm Ω).gramMatrix φ = _
+  rw [hAsm]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  have hD (i : CellNode) (a : Fin 2) :
+      (weakDeriv (φ (rectangularQ2Node M e i)) (MultiIndexLE.single a) : V → ℝ) =ᵐ[
+          volume.restrict ((M.cells e).cell : Set V)]
+        fun x => fderiv ℝ (Chapter02.rectangleQ2Shape (M.cells e) i) x
+          (EuclideanSpace.single a 1) := by
+    let hsub := M.cell_le e
+    let u := φ (rectangularQ2Node M e i)
+    let w : SobolevEuclidean 2 1 2 (M.cells e).cell :=
+      restrictL ℝ (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis 1 2 volume hsub u
+    have hrep : fn w =ᵐ[volume.restrict ((M.cells e).cell : Set V)]
+        Chapter02.rectangleQ2Shape (M.cells e) i :=
+      (fn_restrictL hsub u).trans ((tensorNodalBasis_incident M e i).trans
+        (Filter.EventuallyEq.of_eq (rectangularQ2PhysicalShape_eq (M.cells e) i)))
+    exact (weakDeriv_restrictL hsub u (MultiIndexLE.single a)).symm.trans
+      (Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn (M.cells e).cell
+        (rectangleQ2Shape_contDiff (M.cells e) i).contDiffOn hrep a)
+  congr 1
+  congr 1
+  ext i j
+  change (∫ x in ((M.cells e).cell : Set V), ∑ a : Fin 2,
+    weakDeriv (φ (rectangularQ2Node M e j)) (MultiIndexLE.single a) x *
+    weakDeriv (φ (rectangularQ2Node M e i)) (MultiIndexLE.single a) x) =
+    Chapter02.rectangleQ2Stiffness (M.cells e) i j
+  apply integral_congr_ae
+  filter_upwards [ae_all_iff.2 (hD i), ae_all_iff.2 (hD j)] with x hi hj
+  exact Finset.sum_congr rfl fun a _ => (congrArg₂ (· * ·) (hj a) (hi a)).trans (mul_comm _ _)
 
 open scoped Classical in
 /-- **Section 10.3** of [elman2014finite], discussion after (10.41).

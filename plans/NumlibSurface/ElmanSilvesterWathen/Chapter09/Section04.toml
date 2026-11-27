@@ -113,11 +113,21 @@ source = 'elman2014finite, projection discussion following (9.81)'
 id = 'augmentedNavierStokes_augmentedVelocity_meshUniform'
 kind = 'theorem'
 desc = '''
-Specify the augmented velocity multigrid hierarchy, transfer operators, and smoothers
-for enclosed Oseen flow. Prove a mesh-uniform estimate for the augmented velocity solve.
+On the physical dyadic unit square, exact nodal identification compares the
+homogeneous Q₂ velocity stiffness to two scalar Q₁ V-cycles on the refined
+grid. This gives a mesh-uniform weighted GMRES rate for the augmented Oseen
+velocity block with exact pressure mass, fixed viscosity and augmentation,
+and bounded solenoidal Sobolev winds. Retaining the same grad–div term in
+the auxiliary metric gives a rate independent of the augmentation parameter.
+The corrected inverse applies the refined V-cycle and one SPD auxiliary
+pressure solve. Its velocity rate depends on the relative wind bound.
+The Schöberl transfer and smoother analysis and broader physical mesh
+families remain open.
 '''
 source = 'elman2014finite, discussion of Benzi–Olshanskii after (9.80)'
-deps = ['fittedTaylorHoodOseenVelocity']
+deps = ['fittedTaylorHoodOseenVelocity', 'poissonSquareQ2NodalVelocityStiffness',
+        'poissonSquareQ2VelocityVCycle_bounds', 'poissonSquareQ2AugmentedOseenVelocity_gmres',
+        'augmentedVelocity_metricInverse']
 
 # The aligned-grid periodic estimate is in PeriodicDistributiveRelaxation.toml.
 # The homogeneous-trace interval obstruction is in DirichletDistributiveRelaxation.toml.
