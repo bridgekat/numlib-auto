@@ -1,0 +1,89 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'BilinearQuadrilateral.closedCell_eq_diagonalTriangles'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.diagonalTriangles_disjoint'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.cell_ae_eq_diagonalTriangles'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.sideFlux'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.integral_div_eq_sum_sideFlux'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.segment_subset_cellFrontier'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.cellFrontier_eq_union_sides'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.surfaceMeasure'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.outwardNormal'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.boundaryData'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.sideMeasure_le_boundaryData'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.boundaryData_normal_ae_eq'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.boundaryData_measure'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.integral_boundary_eq_sum_sides'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.traceFamily'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.traceL_ae_eq_sideTraceL'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.integral_traceL_mul_traceL_normal_eq_sum_sideTraces'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.green_eq_sum_sideTraces'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.sideNormalTrace'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.normalTrace_ae_eq_sideNormalTrace'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.integral_normalTrace_mul_traceL_eq_sum_sideTraces'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
+
+[[node]]
+id = 'BilinearQuadrilateral.green_laplacian_eq_sum_sideTraces'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical bilinear quadrilateral cell Green identities'
