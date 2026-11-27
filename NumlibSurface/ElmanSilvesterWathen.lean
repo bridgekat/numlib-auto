@@ -159,6 +159,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.PlanarP1JacobiCycles
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.PlanarP1NestedCycles
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareP1NestedCycles
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.RectangularGeometricApproximation
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.RectangularQ1Refinement
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.RectangularQ1NestedCycles
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.RectangularTensorMultigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.RectangularTensorCycles
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.AlgebraicMultigrid
@@ -1242,6 +1244,7 @@ GMRES bound for exact invertible block preconditioning.
 | §2.5 Multigrid | `Chapter02.Section05`, `Chapter02.PlanarP1Refinement`, `Chapter02.RectangularGeometricApproximation` | Galerkin correction, physical prolongation, rectangular two-grid approximation, cycles, and smoothing |
 | §2.5, higher-dimensional tensor boxes | `Chapter02.HyperrectangleTensorMultigrid`, `Chapter02.HyperrectangleCoarseApproximation`, `Chapter02.HyperrectangleCycles` | Physical Q₁ assembly, scaled Galerkin approximation, and mesh-uniform point-Jacobi W- and V-cycles on Cartesian boxes |
 | Theorems 2.14–2.15, planar red refinement | `Chapter02.PlanarP1Multigrid`, `Chapter02.PlanarP1Jacobi`, `Chapter02.PlanarP1RedConstruction`, `Chapter02.PlanarP1JacobiCycles` | Physical transfer, approximation, Jacobi spectra, and scalar-relaxation and point-Jacobi W- and V-cycles |
+| Theorems 2.14–2.15, nested fitted rectangular Q₁ | `Chapter02.RectangularQ1Refinement`, `Chapter02.RectangularQ1NestedCycles` | Physical nodal transfer, weak Galerkin approximation, and point-Jacobi cycles |
 | Theorems 2.14–2.15, nested triangular P₁ | `Chapter02.PlanarP1NestedCycles`, `Chapter02.SquareP1NestedCycles` | Physical Galerkin cycles with bounded adjacent mesh-size ratios, including full-Dirichlet square hierarchies from an arbitrary seed |
 | §2.5, triangular P₁ | `Chapter02.PlanarP1Multigrid`, `Chapter02.PlanarP1RedConstruction`, `Chapter02.PlanarP1Jacobi` | Planar red-hierarchy approximation, scalar-relaxation cycles, and point-Jacobi spectrum |
 | §3.1 Reference problems | `Chapter03.Section01` | Classical equations, flux, reference flows |

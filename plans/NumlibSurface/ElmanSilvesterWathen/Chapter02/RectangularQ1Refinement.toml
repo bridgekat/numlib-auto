@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = "PoissonQ1MeshData.Refines"
+source = "elman2014finite, §2.5.2, nested fitted rectangular cells"
+
+[[node]]
+id = "poissonQ1_refinement_inclusion"
+source = "elman2014finite, (2.42), geometric inclusion with a common trace"
+
+[[node]]
+id = "PoissonQ1MeshData.freeNodalBasis"
+source = "elman2014finite, §1.3.2, the complete homogeneous nodal basis"
+
+[[node]]
+id = "poissonQ1Prolongation_apply"
+source = "elman2014finite, (2.43), physical nodal prolongation"
+
+[[node]]
+id = "poissonQ1CoarseMatrix_assembly"
+source = "elman2014finite, §2.5.2, exact Galerkin product"

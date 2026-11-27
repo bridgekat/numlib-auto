@@ -321,7 +321,8 @@ theorem poissonRectangleMeshSize_pos {E : Type*} [Fintype E] [Nonempty E]
   let e : E := Classical.choice inferInstance
   exact (M.cells e).width_pos.trans_le ((le_max_left _ _).trans (M.size_le_meshSize e))
 
-private theorem rectangle_inverse_family {G : Type*} {E : G → Type*}
+/-- Quasi-uniform aspect-bounded rectangular Q₁ families have a common inverse estimate. -/
+theorem poissonRectangleQ1_inverse_family {G : Type*} {E : G → Type*}
     [∀ g, Fintype (E g)] [∀ g, Nonempty (E g)] (M : ∀ g, PoissonRectangleQ1Mesh D (E g))
     (hs : definition_1_18 (fun g => (M g).cells)) {ρ : ℝ} (hρ : 0 < ρ)
     (hq : ∀ g e, ρ * (M g).meshSize ≤ ((M g).cells e).size) :
@@ -431,7 +432,7 @@ theorem theorem_1_33_rectangular {G : Type*} {E J : G → Type*}
       (M g).meshSize := by
   obtain ⟨a, b, ha, hb, hm⟩ := quasiUniformMassBounds_rectangular M hs hρ hq
   obtain ⟨p, hp, hP⟩ := lemma_1_2 T hΓ hD hcpt
-  obtain ⟨k, hk⟩ := rectangle_inverse_family M hs hρ hq
+  obtain ⟨k, hk⟩ := poissonRectangleQ1_inverse_family M hs hρ hq
   refine ⟨a / p ^ 2, max (k ^ 2) 1 * b, by positivity, by positivity, fun g => ?_⟩
   obtain ⟨hpos, hquad, hcond⟩ := planarStiffness_of_mass_and_inverse
     (poissonQ1MassBasis (M g)) (free g) T hp ha hb (poissonRectangleMeshSize_pos (M g)) hP
