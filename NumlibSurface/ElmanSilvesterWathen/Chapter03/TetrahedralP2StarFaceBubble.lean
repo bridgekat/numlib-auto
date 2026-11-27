@@ -1750,6 +1750,51 @@ theorem stokesTetrahedronFaceArea_pos (i : I) (r : Fin 4) :
     (mul_pos (abs_pos.2 (M.linear i).toLinearEquiv.isUnit_det'.ne_zero)
       (norm_pos_iff.2 (barycentricGradient_ne_zero M i r))) (by norm_num)
 
+private theorem normal_eq_neg_of_shared_facet {i j : I} {r s : Fin 4} (hij : i ≠ j)
+    (he : face(i, r) = face(j, s)) {x : V} (hi : x ∈ openFace(i, r))
+    (hj : x ∈ openFace(j, s)) : normal(j, s) = -normal(i, r) := by
+  obtain ⟨c, hc, hder⟩ := derivative_opposes_of_shared_facet M hij he hi hj
+  have hg : barycentricGradient M j s = c • barycentricGradient M i r := by
+    apply ext_inner_right ℝ
+    intro a
+    rw [barycentricGradient_inner, real_inner_smul_left, barycentricGradient_inner, hder]
+    rfl
+  have hn : ‖barycentricGradient M i r‖ ≠ 0 := norm_ne_zero_iff.2
+    (barycentricGradient_ne_zero M i r)
+  have hneg : ((-c) * ‖barycentricGradient M i r‖)⁻¹ * c =
+      -‖barycentricGradient M i r‖⁻¹ := by
+    field_simp [hc.ne, hn]
+  simp only [stokesTetrahedronFaceOutwardNormal, hg, norm_smul, Real.norm_eq_abs,
+    abs_of_neg hc, smul_smul, hneg, neg_smul, neg_neg]
+
+/-- Relative-open facets of distinct cells that have a point in common are
+the same whole physical facet. Their area measures agree and their outward
+normals are opposite. -/
+theorem stokesTetrahedronFacets_match_of_intersects {i j : I} {r s : Fin 4}
+    (hij : i ≠ j) {x : V} (hx : x ∈ openFace(i, r)) (hy : x ∈ openFace(j, s)) :
+    closure (K i) ∩ closure (K j) = face(i, r) ∧
+      closure (K i) ∩ closure (K j) = face(j, s) ∧
+      openFace(i, r) = openFace(j, s) ∧
+      stokesTetrahedronFaceMeasure M j s = stokesTetrahedronFaceMeasure M i r ∧
+      normal(j, s) = -normal(i, r) := by
+  obtain ⟨t, hi, hj, hv⟩ := shared_face_is_facet M i j r hij hx
+    (stokesTetrahedronOpenFace_subset_closure M j s hy)
+  have ht : t = s := by
+    by_contra hn
+    exact Set.disjoint_left.1 (stokesTetrahedronOpenFace_disjoint M j hn)
+      (mem_openFace_of_shared M hi hj hv hx) hy
+  subst t
+  have hopen : openFace(i, r) = openFace(j, s) := by
+    apply Set.Subset.antisymm
+    · intro y hy'
+      exact mem_openFace_of_shared M hi hj hv hy'
+    · intro y hy'
+      exact mem_openFace_of_shared M ((inter_comm _ _).trans hj)
+        ((inter_comm _ _).trans hi) hv.symm hy'
+  refine ⟨hi, hj, hopen, ?_, normal_eq_neg_of_shared_facet M hij (hi.symm.trans hj) hx hy⟩
+  rw [stokesTetrahedronFaceMeasure_eq_hausdorff, stokesTetrahedronFaceMeasure_eq_hausdorff,
+    hopen]
+
 namespace StokesTetrahedronInteriorFace
 
 /-- Construct the two-cell incidence data from equality of the physical vertex
@@ -1858,20 +1903,8 @@ theorem outwardNormal_eq_neg :
     have ht : t ∈ Tref := mem_referenceTriangle.2 (by norm_num [t])
     exact ⟨_, mem_image_of_mem _ ht⟩
   obtain ⟨x, hx⟩ := hnonempty
-  obtain ⟨c, hc, hder⟩ := derivative_opposes_of_shared_facet M F.distinct
+  exact normal_eq_neg_of_shared_facet M F.distinct
     (F.left_face.symm.trans F.right_face) hx (F.openFace_eq ▸ hx)
-  have hg : barycentricGradient M R rR = c • barycentricGradient M L rL := by
-    apply ext_inner_right ℝ
-    intro a
-    rw [barycentricGradient_inner, real_inner_smul_left, barycentricGradient_inner, hder]
-    rfl
-  have hn : ‖barycentricGradient M L rL‖ ≠ 0 :=
-    norm_ne_zero_iff.2 (barycentricGradient_ne_zero M L rL)
-  have hneg : ((-c) * ‖barycentricGradient M L rL‖)⁻¹ * c =
-      -‖barycentricGradient M L rL‖⁻¹ := by
-    field_simp [hc.ne, hn]
-  simp only [stokesTetrahedronFaceOutwardNormal, hg, norm_smul, Real.norm_eq_abs,
-    abs_of_neg hc, smul_smul, hneg, neg_smul, neg_neg]
 
 /-- A whole shared facet has the same physical area in either cell ordering, and
 opposite outward unit normals. -/

@@ -271,3 +271,7 @@ source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
 [[node]]
 id = 'stokesTetrahedronFaceArea_eq_cellVolume_mul_derivative'
 source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
+
+[[node]]
+id = 'stokesTetrahedronFacets_match_of_intersects'
+source = 'elman2014finite, §3.3.4 after (3.100), physical affine facet geometry'
