@@ -320,6 +320,10 @@ conservative wind. The Sobolev skew pressure form decouples constants
 under pressure-tested incompressibility and has two-sided physical mass
 bounds on the pressure gauge at positive viscosity when the velocity and
 its weak divergence are essentially bounded.
+In the full fitted pressure basis, pressure-tested incompressibility gives
+compatible loads and an invertible skew pressure response on the coefficient
+gauge. Constants and zero velocity give exactly the kernel of the full
+right-preconditioned saddle operator.
 Matched skew momentum and pressure give a positive modulus annulus for
 the actual right-preconditioned rectangular Taylor–Hood saddle system.
 Every wind in a finite fitted Q2 velocity space has the required essential
@@ -344,4 +348,5 @@ deps = ['pcdPressureMass', 'enclosedPCD_neumann_oseen', 'fittedPCD_pressure_gaug
         'squareTaylorHood_exists_pressureTested_not_exactDivergence',
         'sobolevPressureSkewTransport_constant_of_pressureTest', 'sobolevPCD_pressure_transport_massBounds',
         'stokesRectangleQ2Velocity_essentialWindBounds', 'fittedRectanglePCD_skew_spectrum_annulus',
-        'fittedRectanglePCD_skew_smallWind_outerGMRES', 'fittedRectanglePCD_skew_inexact_outerGMRES']
+        'fittedRectanglePCD_skew_smallWind_outerGMRES', 'fittedRectanglePCD_skew_inexact_outerGMRES',
+        'fittedRectanglePCD_skew_fullResponse_gauge', 'fittedRectanglePCD_skew_ungauged_kernel']
