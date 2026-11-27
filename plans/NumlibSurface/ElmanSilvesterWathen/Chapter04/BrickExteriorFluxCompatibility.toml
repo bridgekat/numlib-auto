@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter04'
+
+[[node]]
+id = 'stokesBrickExteriorFlux'
+source = 'elman2014finite, §3.3 and Remark 4.13, physical brick exterior flux'
+
+[[node]]
+id = 'stokesBrickExteriorFlux_eq_boundaryFlux'
+source = 'elman2014finite, §3.3 and Remark 4.13, physical brick exterior flux'
+
+[[node]]
+id = 'stokesBrickQ2PMinusOne_load_iff_zeroExteriorFlux'
+source = 'elman2014finite, §3.3 and Remark 4.13, physical brick exterior flux'
