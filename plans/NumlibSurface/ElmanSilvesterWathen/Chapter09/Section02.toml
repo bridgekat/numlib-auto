@@ -316,11 +316,18 @@ tolerances and an outer GMRES rate for the original saddle residual.
 The fitted four-by-four square has a no-slip Q2 velocity with zero weak
 divergence pairing against every conforming Q1 pressure and nonzero exact
 weak divergence. This velocity rules out identification with an enclosed
-conservative wind. Verify conservative transport and wind regularity from
-an additional reconstruction of the chosen iterate.
+conservative wind. The Sobolev skew pressure form decouples constants
+under pressure-tested incompressibility and has two-sided physical mass
+bounds on the pressure gauge at positive viscosity when the velocity and
+its weak divergence are essentially bounded.
+For the original advective formulation, verify conservative transport and
+wind regularity from an additional reconstruction of the chosen iterate.
+For the skew formulation, establish mesh-uniform wind control along the
+chosen nonlinear iteration and an outer convergence theorem.
 '''
 deps = ['pcdPressureMass', 'enclosedPCD_neumann_oseen', 'fittedPCD_pressure_gauged_isomorphisms',
         'enclosedPCD_pressure_transport_massBounds', 'triangularPCDPreconditionerEquiv_apply_eq',
         'triangularPCDTransport_uniform_massBounds', 'triangularPCDVolumeGauge_stokesSchur_uniform',
         'triangularPCD_boundedWind_spectrum_annulus', 'triangularPCD_smallWind_outerGMRES', 'triangularPCD_inexact_outerGMRES',
-        'squareTaylorHood_exists_pressureTested_not_exactDivergence']
+        'squareTaylorHood_exists_pressureTested_not_exactDivergence',
+        'sobolevPressureSkewTransport_constant_of_pressureTest', 'sobolevPCD_pressure_transport_massBounds']

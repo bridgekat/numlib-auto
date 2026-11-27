@@ -23,3 +23,7 @@ source = 'elman2014finite, (9.18) and §9.3.4, inverse pressure transport in the
 [[node]]
 id = 'enclosedPCD_pressure_transport_boundedWind_massBounds'
 source = 'elman2014finite, (9.18) and §9.3.4, forward and inverse pressure transport bounds'
+
+[[node]]
+id = 'pcdPressure_transport_massBounds_of_mixed_bound'
+source = 'elman2014finite, §9.2.2, weak skew pressure transport'
