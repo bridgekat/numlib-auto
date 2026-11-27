@@ -1222,5 +1222,117 @@ theorem trapezoidPair_concrete_uniform_localDivergenceTest :
     (fun t => trapezoidPairBasis t.property) (fun _ => rfl)
   exact ⟨β, hβ, fun t ht => h ⟨t, ht⟩⟩
 
+
+/-- Coordinate description of the actual closed cells in the fitted
+trapezoid pair. -/
+theorem trapezoidPair_closedCell_iff {t : ℝ} (ht : t ∈ Icc (-(1 / 2) : ℝ) (1 / 2))
+    (e : Fin 2) (x : V) :
+    x ∈ quadrilateralCell (trapezoidPairVertex t e) ↔
+      x 0 ∈ Icc (if e = 0 then -1 else 0) (if e = 0 then 0 else 1) ∧
+      x 1 ∈ Icc 0 (1 + t * x 0) := by
+  rw [trapezoidPair_cell_eq ht, mem_closedRegion]
+  fin_cases e <;> norm_num [leftX]
+
+/-- Coordinate description of the physical open trapezoid cells. -/
+theorem trapezoidPair_openCell_iff {t : ℝ} (ht : t ∈ Icc (-(1 / 2) : ℝ) (1 / 2))
+    (e : Fin 2) (x : V) :
+    x ∈ (quadrilateralOpenCell (trapezoidPairVertex t e) : Set V) ↔
+      x 0 ∈ Ioo (if e = 0 then -1 else 0) (if e = 0 then 0 else 1) ∧
+      x 1 ∈ Ioo 0 (1 + t * x 0) := by
+  rw [trapezoidPair_openCell_eq ht, mem_openRegion]
+  fin_cases e <;> norm_num [leftX]
+
+
+/-- The flat side and sloping side of a physical cell are parametrized by
+the full closed horizontal interval of that cell. -/
+theorem trapezoidPair_horizontalSide_iff (t : ℝ) (e : Fin 2) (roof : Bool) (x : V) :
+    let a : Fin 4 := if roof then 2 else 0
+    x ∈ segment ℝ (trapezoidPairVertex t e a) (trapezoidPairVertex t e (a + 1)) ↔
+      x 0 ∈ Icc (if e = 0 then -1 else 0) (if e = 0 then 0 else 1) ∧
+      x 1 = if roof then 1 + t * x 0 else 0 := by
+  let a : Fin 4 := if roof then 2 else 0
+  have hr : leftX e + 1 = if e = 0 then 0 else 1 := by fin_cases e <;> norm_num [leftX]
+  change _ ↔ x 0 ∈ Icc (leftX e) _ ∧ _
+  rw [← hr, segment_eq_image_lineMap]
+  simp only [mem_image, ← edgePoint_eq_lineMap]
+  cases roof
+  · constructor
+    · rintro ⟨s, hs, rfl⟩
+      change leftX e + s ∈ Icc (leftX e) (leftX e + 1) ∧ (0 : ℝ) = 0
+      exact ⟨⟨by linarith [hs.1], by linarith [hs.2]⟩, rfl⟩
+    · rintro ⟨hx, hy⟩
+      refine ⟨x 0 - leftX e, ⟨by linarith [hx.1], by linarith [hx.2]⟩, ?_⟩
+      ext j
+      fin_cases j
+      · change leftX e + (x 0 - leftX e) = x 0
+        ring
+      · exact hy.symm
+  · constructor
+    · rintro ⟨s, hs, rfl⟩
+      change leftX e + 1 - s ∈ Icc (leftX e) (leftX e + 1) ∧
+        1 + t * (leftX e + 1 - s) = 1 + t * (leftX e + 1 - s)
+      exact ⟨⟨by linarith [hs.2], by linarith [hs.1]⟩, rfl⟩
+    · rintro ⟨hx, hy⟩
+      refine ⟨leftX e + 1 - x 0, ⟨by linarith [hx.2], by linarith [hx.1]⟩, ?_⟩
+      ext j
+      fin_cases j
+      · change leftX e + 1 - (leftX e + 1 - x 0) = x 0
+        ring
+      · change 1 + t * (leftX e + 1 - (leftX e + 1 - x 0)) = x 1
+        simp only [hy, ite_true]
+        ring
+
+/-- The outer vertical side of either cell spans its full physical height. -/
+theorem trapezoidPair_outerVerticalSide_iff {t : ℝ}
+    (ht : t ∈ Icc (-(1 / 2) : ℝ) (1 / 2)) (e : Fin 2) (x : V) :
+    let a : Fin 4 := if e = 0 then 3 else 1
+    let z : ℝ := if e = 0 then -1 else 1
+    x ∈ segment ℝ (trapezoidPairVertex t e a) (trapezoidPairVertex t e (a + 1)) ↔
+      x 0 = z ∧ x 1 ∈ Icc 0 (1 + t * z) := by
+  have hL : 0 < 1 - t := by linarith [ht.2]
+  have hR : 0 < 1 + t := by linarith [ht.1]
+  simp only [segment_eq_image_lineMap, mem_image, ← edgePoint_eq_lineMap]
+  fin_cases e
+  · change (∃ s ∈ Icc (0 : ℝ) 1, edgePoint t 0 3 s = x) ↔
+      x 0 = -1 ∧ x 1 ∈ Icc 0 (1 + t * (-1))
+    rw [show 1 + t * (-1) = 1 - t by ring]
+    constructor
+    · rintro ⟨s, hs, rfl⟩
+      refine ⟨rfl, ?_⟩
+      change (1 - s) * (1 + t * (-1)) ∈ Icc 0 (1 - t)
+      rw [show 1 + t * (-1) = 1 - t by ring]
+      exact ⟨mul_nonneg (by linarith [hs.2]) hL.le,
+        mul_le_of_le_one_left hL.le (by linarith [hs.1])⟩
+    · rintro ⟨hx, hy⟩
+      have h : x 1 / (1 - t) ∈ Icc (0 : ℝ) 1 :=
+        ⟨div_nonneg hy.1 hL.le, (div_le_one hL).mpr hy.2⟩
+      refine ⟨1 - x 1 / (1 - t), ⟨by linarith [h.2], by linarith [h.1]⟩, ?_⟩
+      ext j
+      fin_cases j
+      · exact hx.symm
+      · change (1 - (1 - x 1 / (1 - t))) * (1 + t * (-1)) = x 1
+        rw [show 1 + t * (-1) = 1 - t by ring,
+          show 1 - (1 - x 1 / (1 - t)) = x 1 / (1 - t) by ring]
+        exact div_mul_cancel₀ _ hL.ne'
+  · change (∃ s ∈ Icc (0 : ℝ) 1, edgePoint t 1 1 s = x) ↔
+      x 0 = 1 ∧ x 1 ∈ Icc 0 (1 + t * 1)
+    simp only [mul_one]
+    constructor
+    · rintro ⟨s, hs, rfl⟩
+      refine ⟨by norm_num [edgePoint, leftX, point_fst], ?_⟩
+      change s * (1 + t * (leftX 1 + 1)) ∈ Icc 0 (1 + t)
+      norm_num [leftX]
+      exact ⟨mul_nonneg hs.1 hR.le, mul_le_of_le_one_left hR.le hs.2⟩
+    · rintro ⟨hx, hy⟩
+      refine ⟨x 1 / (1 + t), ⟨div_nonneg hy.1 hR.le, (div_le_one hR).mpr hy.2⟩, ?_⟩
+      ext j
+      fin_cases j
+      · have hcoord : (edgePoint t 1 1 (x 1 / (1 + t))) 0 = 1 := by
+          norm_num [edgePoint, leftX, point_fst]
+        exact hcoord.trans hx.symm
+      · change (x 1 / (1 + t)) * (1 + t * (leftX 1 + 1)) = x 1
+        norm_num [leftX]
+        exact div_mul_cancel₀ _ hR.ne'
+
 end
 end ElmanSilvesterWathen.Chapter03

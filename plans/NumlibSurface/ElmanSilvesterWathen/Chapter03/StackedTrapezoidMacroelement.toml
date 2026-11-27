@@ -1,0 +1,25 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesStackedTrapezoidDomain'
+source = 'elman2014finite, (3.126), physical stacked trapezoid transfer'
+
+[[node]]
+id = 'stokesStackedTrapezoidMesh'
+source = 'elman2014finite, (3.126), physical stacked trapezoid transfer'
+
+[[node]]
+id = 'stokesStackedTrapezoidTopEmbedding'
+source = 'elman2014finite, (3.126), physical stacked trapezoid transfer'
+
+[[node]]
+id = 'stokesStackedTrapezoid_nonParallelogram'
+source = 'elman2014finite, (3.126), physical stacked trapezoid transfer'
+
+[[node]]
+id = 'stokesStackedTrapezoidPartition'
+source = 'elman2014finite, (3.126), physical stacked trapezoid transfer'
+
+[[node]]
+id = 'stokesStackedTrapezoid_uniform_conservativeTransfer'
+source = 'elman2014finite, (3.126), physical stacked trapezoid transfer'
