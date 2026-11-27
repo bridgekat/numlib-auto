@@ -445,6 +445,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepInletLift
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepWeakSolution
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepDualCorrection
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepExteriorReciprocity
+import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepRadialTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepWeakInterior
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepWeakRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepStream
@@ -1261,6 +1262,7 @@ GMRES bound for exact invertible block preconditioning.
 | Example 3.1.2 | `Chapter03.StokesStepWeakSolution` | Unique physical weak Stokes velocity and full pressure for the prescribed inlet, stationary walls, and zero outlet traction |
 | Remark 3.10, weak dual correction | `Chapter03.StokesStepDualCorrection` | Finite-energy mixed correction and annular volume observation of the prescribed weak solution |
 | Remark 3.10, exterior reciprocal work | `Chapter03.StokesStepExteriorReciprocity` | Physical annular traction balance and its match to the weak inlet load |
+| Remark 3.10, radial no-slip trace | `Chapter03.StokesStepRadialTrace` | Exact wall arclength and the prescribed Sobolev trace |
 | Example 3.1.2, interior distributions | `Chapter03.StokesStepWeakInterior` | Distributional Stokes equations with harmonic pressure and vorticity |
 | Example 3.1.2, interior regularity | `Chapter03.StokesStepWeakRegularity` | Smooth representatives and pointwise Stokes equations in the open fluid |
 | Example 3.1.2, interior stream function | `Chapter03.StokesStepStream` | Smooth stream function and harmonic vorticity |

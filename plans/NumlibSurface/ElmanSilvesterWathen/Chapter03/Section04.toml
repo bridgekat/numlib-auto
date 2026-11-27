@@ -201,9 +201,12 @@ of Example 3.1.2 have a unique physical weak Stokes solution with full
 pressure. The signed reciprocal cutoff has a unique finite-energy
 mixed correction. A weak conormal observer supported near the inlet
 agrees with the reciprocal cutoff force paired with the prescribed
-primal solution. Under the stated classical closed-sector regularity and
-no-slip wall hypotheses, the physical arc traction flux equals the weak
-inlet conormal. For the prescribed weak solution the interior equations
+primal solution. The actual weak velocity trace is zero on both
+radial walls with respect to physical arclength. The result gives
+pointwise no-slip for continuous local representatives and removes
+the separate no-slip hypothesis from the reciprocal traction identity.
+Under classical closed-sector regularity the physical arc traction flux
+equals the weak inlet conormal. For the prescribed weak solution the interior equations
 give distributionally harmonic pressure and vorticity and biharmonic
 velocity. The prescribed weak pair has smooth representatives on the
 open fluid satisfying the classical Stokes equations there, including a
@@ -223,7 +226,9 @@ deps = ["theorem_3_6", "example_3_1_2", "remark_3_10_step_approximation_lower",
         "stokesStepReciprocalTractionFlux_eq_weakInletConormal",
         "example_3_1_2_exists_weakSolution_with_interiorEquations",
         "example_3_1_2_exists_weakSolution_with_classicalInterior",
-        "example_3_1_2_exists_weakSolution_with_smoothStream"]
+        "example_3_1_2_exists_weakSolution_with_smoothStream",
+        "example_3_1_2_existsUnique_weakSolution_with_radialTrace",
+        "stokesStepReciprocalTractionFlux_eq_weakInletConormal_of_radialTrace"]
 
 [[node]]
 id = 'StokesElementPartition'
