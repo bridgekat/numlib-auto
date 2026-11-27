@@ -148,6 +148,16 @@ private theorem midpoint_energy_uniform :
   refine ⟨max K 1, lt_of_lt_of_le zero_lt_one (le_max_right _ _), fun t ht => ?_⟩
   exact (hK ⟨⟨t, ht⟩, rfl⟩).trans (le_max_left _ _)
 
+private def fittedScaledSeam {U : Opens V} {I : Type*} [Finite I]
+    {M : PoissonConvexQuadrilateralMesh U I}
+    (F : StokesQuadrilateralPatchEmbedding M Mesh[ht,hs,c]) :
+    StokesFittedQuadrilateralSeam M := by
+  let Basis := scaledBasis ht hs c
+  let u := Basis.velocityBasis (0, 2)
+  let v : stokesQuadrilateralQ2VelocitySpace Mesh[ht,hs,c] :=
+    ⟨u, stokesQuadrilateralVelocityBasis_le_Q2 Basis (scaledBasis_inside ht hs c) u.property⟩
+  exact ⟨_, Mesh[ht,hs,c], F, v, s * (2 / 3), by positivity, scaledBasis_flux ht hs c⟩
+
 set_option maxHeartbeats 1200000 in
 -- Instantiate the mapped midpoint on each independent physical seam.
 /-- Every positive homothetic trapezoid pair with matching ambient charts
@@ -156,20 +166,61 @@ scale and one energy cap independent of the scale and slope. -/
 theorem stokesTrapezoidPair_uniform_homothetic_seam :
     ∃ B > 0, ∀ (t : ℝ) (ht : t ∈ Slope) (s : ℝ) (hs : 0 < s) (c : V)
       {U : Opens V} {I : Type*} [Finite I] {M : PoissonConvexQuadrilateralMesh U I}
-      (F : StokesQuadrilateralPatchEmbedding M Mesh[ht, hs, c]),
+      (F : StokesQuadrilateralPatchEmbedding M Mesh[ht,hs,c]),
       ∃ seam : StokesFittedQuadrilateralSeam M,
         seam.embedding.fine = F.fine ∧ seam.flux = s * (2 / 3 : ℝ) ∧
           stokesVelocityForm seam.domain seam.test seam.test ≤ B := by
   obtain ⟨B, hB, hb⟩ := midpoint_energy_uniform
   refine ⟨B, hB, fun t ht s hs c U I _ M F => ?_⟩
-  let Basis := scaledBasis ht hs c
-  let u := Basis.velocityBasis (0, 2)
-  let v : stokesQuadrilateralQ2VelocitySpace Mesh[ht, hs, c] :=
-    ⟨u, stokesQuadrilateralVelocityBasis_le_Q2 Basis (scaledBasis_inside ht hs c) u.property⟩
-  let seam : StokesFittedQuadrilateralSeam M :=
-    ⟨_, Mesh[ht, hs, c], F, v, s * (2 / 3), by positivity, scaledBasis_flux ht hs c⟩
-  refine ⟨seam, rfl, rfl, ?_⟩
+  refine ⟨fittedScaledSeam ht hs c F, rfl, rfl, ?_⟩
   exact (scaledBasis_energy ht hs c).trans_le (hb t ht)
+
+local notation "Image[" t "," hs "," c "]" =>
+  stokesQuadrilateralHomotheticDomain (trapezoidPairDomain t) hs c
+
+private theorem homotheticFiniteVolume {t : ℝ} (ht : t ∈ Slope) {s : ℝ} (hs : 0 < s)
+    (c : V) : IsFiniteMeasure m[Image[t,hs,c]] :=
+  isFiniteMeasure_restrict.mpr ((Mesh[ht,hs,c]).partition.bounded.measure_lt_top
+    (μ := volume)).ne
+
+set_option maxHeartbeats 1650000 in
+-- Match the actual pressure and velocity spaces with the transported bases.
+/-- Every scaled two-cell fitted trapezoid patch has the same uniform
+enclosed mean-zero pressure test constant. The very same physical patch
+supplies a seam with length-proportional flux and a uniform energy cap
+when its two ordered charts match an ambient fitted mesh. -/
+theorem stokesTrapezoidPair_uniform_homothetic_pressureAndSeam :
+    ∃ β > 0, ∃ B > 0,
+      ∀ (t : ℝ) (ht : t ∈ Slope) (s : ℝ) (hs : 0 < s) (c : V),
+        (let _ : IsFiniteMeasure m[Image[t,hs,c]] := homotheticFiniteVolume ht hs c
+         ∀ p : ↥(stokesQuadrilateralQ1PressureSpace Mesh[ht,hs,c] ⊓
+            stokesMeanZeroPressure Image[t,hs,c]),
+          ∃ v : stokesQuadrilateralQ2VelocitySpace Mesh[ht,hs,c],
+            stokesVelocityGradientNorm (v : StokesVelocity Image[t,hs,c]) ≤ ‖p‖ ∧
+            β * ‖p‖ ^ 2 ≤ stokesPressureForm Image[t,hs,c]
+              (p : StokesPressure Image[t,hs,c]) v) ∧
+        ∀ {Ω : Opens V} {I : Type*} [Finite I] {M : PoissonConvexQuadrilateralMesh Ω I}
+          (F : StokesQuadrilateralPatchEmbedding M Mesh[ht,hs,c]),
+          ∃ seam : StokesFittedQuadrilateralSeam M,
+            seam.domain = Image[t,hs,c] ∧ seam.embedding.fine = F.fine ∧
+              seam.flux = s * (2 / 3 : ℝ) ∧
+              stokesVelocityForm seam.domain seam.test seam.test ≤ B := by
+  obtain ⟨β, hβ, htest⟩ := trapezoidPair_concrete_uniform_localDivergenceTest
+  obtain ⟨B, hB, henergy⟩ := midpoint_energy_uniform
+  refine ⟨β, hβ, B, hB, fun t ht s hs c => ⟨?_, ?_⟩⟩
+  · intro hfinite p
+    let _ : IsFiniteMeasure m[Image[t,hs,c]] := hfinite
+    let _ : IsFiniteMeasure m[trapezoidPairDomain t] := trapezoidPair_finiteMeasure ht
+    let basis := scaledBasis ht hs c
+    let q : ↥(basis.pressureSpace ⊓ stokesMeanZeroPressure Image[t,hs,c]) :=
+      ⟨p, stokesQuadrilateralQ1PressureSpace_le_basis basis p.property.1, p.property.2⟩
+    obtain ⟨v, hv, hp⟩ := stokesQuadrilateralMacroelement_localDivergenceTest_of_similarity
+      (trapezoidPairBasis ht) basis hs c (fun _ _ => rfl) (htest t ht) q
+    exact ⟨⟨v, stokesQuadrilateralVelocityBasis_le_Q2 basis (scaledBasis_inside ht hs c)
+      v.property⟩, hv, hp⟩
+  · intro Ω I hI M F
+    refine ⟨fittedScaledSeam ht hs c F, rfl, rfl, rfl, ?_⟩
+    exact (scaledBasis_energy ht hs c).trans_le (henergy t ht)
 
 end ScaledTrapezoids
 
