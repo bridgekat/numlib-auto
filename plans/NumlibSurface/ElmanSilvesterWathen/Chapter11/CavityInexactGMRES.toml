@@ -59,3 +59,7 @@ source = 'elman2014finite, §11.3, inexact diagonal-mass LSC contraction'
 [[node]]
 id = 'cavityQ2NodalLSC_inexactGMRES'
 source = 'elman2014finite, §§9.4 and 11.3, fixed-mesh approximate nodal LSC GMRES'
+
+[[node]]
+id = 'boussinesqGMRES_of_polynomial_bound'
+source = 'elman2014finite, §§9.4 and 11.3, fixed-mesh IFISS LSC with wind'

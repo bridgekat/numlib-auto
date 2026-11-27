@@ -270,10 +270,13 @@ symmetric reference Schur metric and retains the exact advective momentum
 and heat blocks. When the residual minimization restarts after one
 direction, inverse applications may vary at each step. A common scaled
 defect bound 1/(16κ) gives physical weighted residual rate 1−1/(8κ).
-The one-direction minimizers exist from any initial iterate. Uniform
-practical PCD rates, stronger wall adjustments with nonzero wind, broader
-timestep regimes, Euclidean GMRES, and unrestarted flexible Krylov
-analysis remain open.
+The one-direction minimizers exist from any initial iterate. On each fixed
+fitted one-row unit-cavity strip there is a positive step threshold for any
+frozen Sobolev wind at wall weight 0.1. One weighted residual norm and one
+positive iteration count give a halving estimate throughout that step
+interval. Uniform practical PCD rates, mesh-uniform rates at the stronger
+wall weight with nonzero wind, broader timestep regimes, Euclidean GMRES,
+and unrestarted flexible Krylov analysis remain open.
 Figure 11.11 reports measurements.'''
 deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
         'boussinesq_lsc_solve', 'boussinesq_rightPreconditioned', 'fittedCavityPCD_spectrum_annulus',
@@ -289,4 +292,5 @@ deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
         'cavityQ2Nodal_lsc_boundedWind_quadraticStep',
         'BoussinesqRelaxedRightContraction.gmres',
         'cavityQ2BoundaryLSC_boundedWind_quadraticStep',
-        'cavityQ2BoundaryLSC_boundedWind_variableRightGMRES']
+        'cavityQ2BoundaryLSC_boundedWind_variableRightGMRES',
+        'cavityStrip_ifiss_lsc_sobolevWind_smallStep']

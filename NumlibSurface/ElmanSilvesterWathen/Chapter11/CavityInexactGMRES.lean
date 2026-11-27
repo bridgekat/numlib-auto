@@ -112,29 +112,38 @@ private theorem norm_aeval_matrix_le_half (A A' : Matrix ι ι ℝ) (p : ℝ[X])
 
 set_option maxHeartbeats 650000 in
 -- Relate evaluation in the matrix and Euclidean operator algebras.
+/-- A normalized residual polynomial with bounded operator norm can be
+repeated to bound the minimum residual at multiples of its degree. -/
+theorem boussinesqGMRES_of_polynomial_bound (A : Matrix ι ι ℝ) (p : ℝ[X])
+    (hp₀ : p.eval 0 = 1) {q : ℝ} (hpA : ‖aeval A p‖ ≤ q)
+    (b y₀ y : EuclideanSpace ℝ ι) {j m : ℕ} (hm : p.natDegree * j ≤ m)
+    (hy : Krylov.IsMinResidualIterate (toEuclideanLin A) b y₀ m y) :
+    ‖b - toEuclideanLin A y‖ ≤ q ^ j * ‖b - toEuclideanLin A y₀‖ := by
+  have hdeg : (p ^ j).degree ≤ m :=
+    natDegree_le_iff_degree_le.mp (by
+      rw [natDegree_pow]
+      simpa only [Nat.mul_comm] using hm)
+  have hnorm : ‖aeval A (p ^ j)‖ ≤ q ^ j := by
+    rw [map_pow]
+    cases j with
+    | zero => simpa only [pow_zero] using (matrix_norm_one_le (ι := ι))
+    | succ j =>
+      exact (norm_pow_le' _ (Nat.succ_pos _)).trans (pow_le_pow_left₀ (norm_nonneg _) hpA _)
+  let r := b - toEuclideanLin A y₀
+  have hmv : ‖toEuclideanLin (aeval A (p ^ j)) r‖ ≤ q ^ j * ‖r‖ :=
+    (l2_opNorm_mulVec (aeval A (p ^ j)) r).trans
+      (mul_le_mul_of_nonneg_right hnorm (norm_nonneg _))
+  rw [toEuclideanLin_aeval] at hmv
+  exact (hy.norm_residual_le_norm_aeval (p ^ j) hdeg (by rw [eval_pow, hp₀, one_pow])).trans hmv
+
 private theorem cavityGMRES_of_nearbyMatrix (A A' : Matrix ι ι ℝ) (p : ℝ[X])
     (hp₀ : p.eval 0 = 1) (hpA : aeval A p = 0)
     (hclose : ‖A' - A‖ ≤ (2 * cavityGMRESPolynomialScale A p)⁻¹)
     (b y₀ y : EuclideanSpace ℝ ι) {j m : ℕ} (hm : p.natDegree * j ≤ m)
     (hy : Krylov.IsMinResidualIterate (toEuclideanLin A') b y₀ m y) :
     ‖b - toEuclideanLin A' y‖ ≤ (1 / 2 : ℝ) ^ j * ‖b - toEuclideanLin A' y₀‖ := by
-  have hpA' := norm_aeval_matrix_le_half A A' p hpA hclose
-  have hdeg : (p ^ j).degree ≤ m :=
-    natDegree_le_iff_degree_le.mp (by
-      rw [natDegree_pow]
-      simpa only [Nat.mul_comm] using hm)
-  have hnorm : ‖aeval A' (p ^ j)‖ ≤ (1 / 2 : ℝ) ^ j := by
-    rw [map_pow]
-    cases j with
-    | zero => simpa only [pow_zero] using (matrix_norm_one_le (ι := ι))
-    | succ j =>
-      exact (norm_pow_le' _ (Nat.succ_pos _)).trans (pow_le_pow_left₀ (norm_nonneg _) hpA' _)
-  let r := b - toEuclideanLin A' y₀
-  have hmv : ‖toEuclideanLin (aeval A' (p ^ j)) r‖ ≤ (1 / 2 : ℝ) ^ j * ‖r‖ :=
-    (l2_opNorm_mulVec (aeval A' (p ^ j)) r).trans
-      (mul_le_mul_of_nonneg_right hnorm (norm_nonneg _))
-  rw [toEuclideanLin_aeval] at hmv
-  exact (hy.norm_residual_le_norm_aeval (p ^ j) hdeg (by rw [eval_pow, hp₀, one_pow])).trans hmv
+  exact boussinesqGMRES_of_polynomial_bound A' p hp₀
+    (norm_aeval_matrix_le_half A A' p hpA hclose) b y₀ y hm hy
 
 end PolynomialContraction
 
