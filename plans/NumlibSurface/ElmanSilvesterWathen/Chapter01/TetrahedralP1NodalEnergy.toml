@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter01.PoissonTetrahedralMesh"
+
+[[node]]
+id = "p1Stiffness_diagonal_lower"
+source = "elman2014finite, §2.5.3, physical tetrahedral nodal stiffness lower bound"

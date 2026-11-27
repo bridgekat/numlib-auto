@@ -8,9 +8,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
 /-!
 # Recursive Galerkin cycles with symmetric residual smoothing
 
-For the unit-scale approximation estimate (2.54), symmetric responses
-with uniform residual comparison give the two-grid contraction and
-coarse-complement loss needed in Theorems 2.14 and 2.15.
+For (2.54) and (2.58), the symmetric residual comparison carries the
+square of the approximation scale. This cancels the reciprocal squared
+scale in the coarse-complement loss.
 -/
 
 namespace ElmanSilvesterWathen.Chapter02
@@ -30,12 +30,13 @@ variable (A : ∀ l, Matrix (Grid l) (Grid l) ℝ) (P : ∀ l, Matrix (Grid (l +
 
 private theorem coarse_error_energy_le (i : ℕ) (hA : (A (i + 1)).PosDef)
     (hgal : A i = poissonCoarseMatrix (A (i + 1)) (P i)) {C : ℝ}
-    (ha : poissonApproximationProperty (fun l => A (l + 1)) P (fun _ => 1) C)
+    (scale : ℕ → ℝ)
+    (ha : poissonApproximationProperty (fun l => A (l + 1)) P (fun l => scale (l + 1)) C)
     (z : EuclideanSpace ℝ (Grid (i + 1))) :
     energyNorm (L (A (i + 1)))
       (residualError (L (A (i + 1)))
         ((poissonEuclideanTransfer (P i)).coarseResponse (L (A i)⁻¹) 1) z) ≤
-      C * ‖L (A (i + 1)) z‖ := by
+      (C / scale (i + 1)) * ‖L (A (i + 1)) z‖ := by
   let Af := A (i + 1)
   let Q := poissonCoarseResponse Af (P i)
   have hQ : (poissonEuclideanTransfer (P i)).coarseResponse (L (A i)⁻¹) 1 = L Q := by
@@ -48,20 +49,21 @@ private theorem coarse_error_energy_le (i : ℕ) (hA : (A (i + 1)).PosDef)
       residualError_apply]
   change energyNorm (L Af) (residualError (L Af) _ z) ≤ _
   rw [hQ, ← he]
-  simpa only [div_one] using ha i (L Af z)
+  exact ha i (L Af z)
 
 end Operators
 
-set_option maxHeartbeats 750000 in
+set_option maxHeartbeats 1500000 in
 -- Instantiate the cycle on the family of level-dependent coefficient spaces.
-/-- Theorem 2.14 for the unit-scale Galerkin approximation property and
-uniform symmetric smoothing bounds. The response may vary with the level. -/
-theorem theorem_2_14_symmetricSmoothing
+/-- Theorem 2.14 for a scaled Galerkin approximation property. The
+residual comparison on level $l$ is $D$ times its squared scale. -/
+theorem theorem_2_14_symmetricSmoothing_scaled
     (A B : ∀ l, Matrix (Grid l) (Grid l) ℝ) (P : ∀ l, Matrix (Grid (l + 1)) (Grid l) ℝ)
     (hA : ∀ l, (A l).PosDef)
     (hgal : ∀ l, A l = poissonCoarseMatrix (A (l + 1)) (P l)) {D C : ℝ} (hC : 0 ≤ C)
-    (hs : ∀ l, SymmetricSmoother (L (A l)) (L (B l)) D)
-    (ha : poissonApproximationProperty (fun l => A (l + 1)) P (fun _ => 1) C) :
+    (scale : ℕ → ℝ) (hscale : ∀ l, 0 < scale l)
+    (hs : ∀ l, SymmetricSmoother (L (A l)) (L (B l)) (D * scale l ^ 2))
+    (ha : poissonApproximationProperty (fun l => A (l + 1)) P (fun l => scale (l + 1)) C) :
     ∃ k₀ : ℕ, ∀ k ≥ k₀, ∀ s l : ℕ, ∀ x u b : EuclideanSpace ℝ (Grid l),
       L (A l) u = b →
         let q := 5 / 3 * (C * Real.sqrt (D / ((k : ℝ) + 1)))
@@ -89,11 +91,19 @@ theorem theorem_2_14_symmetricSmoothing
           ((residualError (T (i + 1)) (S (i + 1)) ^ k) y)) ≤
           (C * η k) * energyNorm (T (i + 1)) y := by
     let z := (residualError (T (i + 1)) (S (i + 1)) ^ k) y
+    let a := scale (i + 1)
+    have ha₀ : 0 < a := hscale _
+    have hsqrt : Real.sqrt (D * a ^ 2 / ((k : ℝ) + 1)) = a * η k := by
+      rw [mul_comm D, mul_div_assoc, Real.sqrt_mul (sq_nonneg a), Real.sqrt_sq ha₀.le]
+    have hb := (hs (i + 1)).smoothing k y
+    change ‖T (i + 1) z‖ ≤ Real.sqrt (D * a ^ 2 / ((k : ℝ) + 1)) *
+      energyNorm (T (i + 1)) y at hb
+    rw [hsqrt] at hb
     calc
-      _ ≤ C * ‖T (i + 1) z‖ := coarse_error_energy_le A P i (hA _) (hgal i) ha z
-      _ ≤ C * (η k * energyNorm (T (i + 1)) y) :=
-        mul_le_mul_of_nonneg_left ((hs (i + 1)).smoothing k y) hC
-      _ = _ := (mul_assoc _ _ _).symm
+      _ ≤ (C / a) * ‖T (i + 1) z‖ := coarse_error_energy_le A P i (hA _) (hgal i) scale ha z
+      _ ≤ (C / a) * ((a * η k) * energyNorm (T (i + 1)) y) :=
+        mul_le_mul_of_nonneg_left hb (div_nonneg hC ha₀.le)
+      _ = _ := by field_simp
   have hnonneg : 0 ≤ C * η k := mul_nonneg hC (Real.sqrt_nonneg _)
   obtain ⟨hw, hW, hthird⟩ := theorem_2_14 T S S I tr k s
     (fun i => (hs i).stiffness) (fun i => toEuclideanLin_mul_nonsing_inv_apply (hA i).isUnit)
@@ -101,17 +111,17 @@ theorem theorem_2_14_symmetricSmoothing
     hnonneg (hk₀ k hk).le hTG l hu x
   exact ⟨hw.trans (mul_le_mul_of_nonneg_right hW (energyNorm_nonneg _ _)), hthird⟩
 
-set_option maxHeartbeats 750000 in
+set_option maxHeartbeats 1500000 in
 -- The Galerkin and smoothing identities live on the level-dependent spaces.
-/-- Theorem 2.15 for the unit-scale Galerkin approximation property and
-uniform symmetric smoothing bounds. Equal sweeps give the contraction
-$K/(K+k)$ with $K=D C^2$. -/
-theorem theorem_2_15_symmetricSmoothing
+/-- Theorem 2.15 for a scaled Galerkin approximation property.
+Equal sweeps give the contraction $K/(K+k)$ with $K=D C^2$. -/
+theorem theorem_2_15_symmetricSmoothing_scaled
     (A B : ∀ l, Matrix (Grid l) (Grid l) ℝ) (P : ∀ l, Matrix (Grid (l + 1)) (Grid l) ℝ)
     (hA : ∀ l, (A l).PosDef)
     (hgal : ∀ l, A l = poissonCoarseMatrix (A (l + 1)) (P l)) {D C : ℝ}
-    (hs : ∀ l, SymmetricSmoother (L (A l)) (L (B l)) D)
-    (ha : poissonApproximationProperty (fun l => A (l + 1)) P (fun _ => 1) C)
+    (scale : ℕ → ℝ) (hscale : ∀ l, 0 < scale l)
+    (hs : ∀ l, SymmetricSmoother (L (A l)) (L (B l)) (D * scale l ^ 2))
+    (ha : poissonApproximationProperty (fun l => A (l + 1)) P (fun l => scale (l + 1)) C)
     (k : ℕ) (hk : 0 < k) (l : ℕ) (x : EuclideanSpace ℝ (Grid l)) :
     let K := D * C ^ 2
     energyNorm (L (A l))
@@ -131,27 +141,70 @@ theorem theorem_2_15_symmetricSmoothing
     change L (P i)ᵀ (L (A (i + 1)) (L (P i) v)) = L (A i) v
     rw [← toEuclideanLin_mul_apply, ← toEuclideanLin_mul_apply, ← poissonCoarseMatrix, ← hgal i]
   have hk' : 0 < (k : ℝ) := by exact_mod_cast hk
+  have hD : 0 ≤ D := nonneg_of_mul_nonneg_left (hs 0).constant_nonneg
+    (sq_pos_of_pos (hscale 0))
   refine poissonVCycle_energy_le_of_smoothingLoss T S S I tr k hk
     (fun i => (hs i).stiffness) hR hG (fun i => toEuclideanLin_mul_nonsing_inv_apply (hA i).isUnit)
-    (fun i => (hs i).symmetric) (mul_nonneg (hs 0).constant_nonneg (sq_nonneg C)) ?_ l x
+    (fun i => (hs i).symmetric) (mul_nonneg hD (sq_nonneg C)) ?_ l x
   intro i y
+  let a := scale (i + 1)
+  have ha₀ : 0 < a := hscale _
   let z := (residualError (T (i + 1)) (S (i + 1)) ^ k) y
   let e := z - (tr i).prolong (I i ((tr i).restrict (T (i + 1) z)))
   let loss := energyNorm (T (i + 1)) y ^ 2 - energyNorm (T (i + 1)) z ^ 2
   have he : residualError (T (i + 1)) ((tr i).coarseResponse (I i) 1) z = e := by
     rw [residualError_apply, TransferPair.coarseResponse_apply, one_smul]
-  have hc : energyNorm (T (i + 1)) e ≤ C * ‖T (i + 1) z‖ := by
+  have hc : energyNorm (T (i + 1)) e ≤ (C / a) * ‖T (i + 1) z‖ := by
     rw [← he]
-    exact coarse_error_energy_le A P i (hA _) (hgal i) ha z
-  have hr : ‖T (i + 1) z‖ ^ 2 ≤ D * loss / (k : ℝ) :=
+    exact coarse_error_energy_le A P i (hA _) (hgal i) scale ha z
+  have hr : ‖T (i + 1) z‖ ^ 2 ≤ D * a ^ 2 * loss / (k : ℝ) :=
     (le_div_iff₀ hk').2 (by rw [mul_comm]; exact (hs (i + 1)).energy_loss k y)
   change energyNorm (T (i + 1)) e ^ 2 ≤ (D * C ^ 2 / (k : ℝ)) * loss
   calc
-    _ ≤ C ^ 2 * ‖T (i + 1) z‖ ^ 2 := by
+    _ ≤ (C / a) ^ 2 * ‖T (i + 1) z‖ ^ 2 := by
       rw [← mul_pow]
       exact pow_le_pow_left₀ (energyNorm_nonneg _ _) hc 2
-    _ ≤ C ^ 2 * (D * loss / (k : ℝ)) := mul_le_mul_of_nonneg_left hr (sq_nonneg _)
-    _ = _ := by ring
+    _ ≤ (C / a) ^ 2 * (D * a ^ 2 * loss / (k : ℝ)) :=
+      mul_le_mul_of_nonneg_left hr (sq_nonneg _)
+    _ = _ := by field_simp [ha₀.ne', hk'.ne']
+
+/-- Theorem 2.14 for the unit-scale Galerkin approximation property and
+uniform symmetric smoothing bounds. The response may vary with the level. -/
+theorem theorem_2_14_symmetricSmoothing
+    (A B : ∀ l, Matrix (Grid l) (Grid l) ℝ) (P : ∀ l, Matrix (Grid (l + 1)) (Grid l) ℝ)
+    (hA : ∀ l, (A l).PosDef)
+    (hgal : ∀ l, A l = poissonCoarseMatrix (A (l + 1)) (P l)) {D C : ℝ} (hC : 0 ≤ C)
+    (hs : ∀ l, SymmetricSmoother (L (A l)) (L (B l)) D)
+    (ha : poissonApproximationProperty (fun l => A (l + 1)) P (fun _ => 1) C) :
+    ∃ k₀ : ℕ, ∀ k ≥ k₀, ∀ s l : ℕ, ∀ x u b : EuclideanSpace ℝ (Grid l),
+      L (A l) u = b →
+        let q := 5 / 3 * (C * Real.sqrt (D / ((k : ℝ) + 1)))
+        energyNorm (L (A l))
+          (u - residualCorrection (L (A l))
+            (poissonWCycle (fun i => L (A i)) (fun i => L (B i)) (fun i => L (B i))
+              (fun i => poissonEuclideanTransfer (P i)) k s (L (A 0)⁻¹) l) b x) ≤
+          q * energyNorm (L (A l)) (u - x) ∧ q ≤ 1 / 3 := by
+  exact theorem_2_14_symmetricSmoothing_scaled A B P hA hgal hC (fun _ => 1)
+    (fun _ => zero_lt_one) (by simpa only [one_pow, mul_one] using hs) ha
+
+/-- Theorem 2.15 for the unit-scale Galerkin approximation property and
+uniform symmetric smoothing bounds. Equal sweeps give the contraction
+$K/(K+k)$ with $K=D C^2$. -/
+theorem theorem_2_15_symmetricSmoothing
+    (A B : ∀ l, Matrix (Grid l) (Grid l) ℝ) (P : ∀ l, Matrix (Grid (l + 1)) (Grid l) ℝ)
+    (hA : ∀ l, (A l).PosDef)
+    (hgal : ∀ l, A l = poissonCoarseMatrix (A (l + 1)) (P l)) {D C : ℝ}
+    (hs : ∀ l, SymmetricSmoother (L (A l)) (L (B l)) D)
+    (ha : poissonApproximationProperty (fun l => A (l + 1)) P (fun _ => 1) C)
+    (k : ℕ) (hk : 0 < k) (l : ℕ) (x : EuclideanSpace ℝ (Grid l)) :
+    let K := D * C ^ 2
+    energyNorm (L (A l))
+      (residualError (L (A l))
+        (algorithm_2_7 (fun i => L (A i)) (fun i => L (B i)) (fun i => L (B i))
+          (fun i => poissonEuclideanTransfer (P i)) k k (L (A 0)⁻¹) l) x) ≤
+      K / (K + (k : ℝ)) * energyNorm (L (A l)) x := by
+  exact theorem_2_15_symmetricSmoothing_scaled A B P hA hgal (fun _ => 1)
+    (fun _ => zero_lt_one) (by simpa only [one_pow, mul_one] using hs) ha k hk l x
 
 end
 end ElmanSilvesterWathen.Chapter02

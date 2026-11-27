@@ -285,8 +285,8 @@ contraction on general nested fitted edge-to-edge rectangular meshes with
 uniform aspect, quasi-uniformity and adjacent mesh-size ratio bounds.
 TetrahedralP1Multigrid verifies physical nodal transfer and (2.58) for nested
 fitted tetrahedra on a fixed full Dirichlet domain with weak H² regularity.
-TetrahedralP1Cycles proves the physical scalar Jacobi cycle contractivity
-at the three-dimensional mesh scale.
+TetrahedralP1Cycles and TetrahedralP1PointJacobi prove physical cycle
+contractivity with scalar Jacobi and the actual damped Jacobi diagonal.
 BoxTensorMultigrid verifies physical assembly, Galerkin transfer and
 point-Jacobi smoothing for fixed boxes with independent side lengths.
 BoxTensorCycles transfers (2.58) from the cube and proves the physical
@@ -302,7 +302,7 @@ Establish the other physical quasi-uniform low-order Poisson hierarchy
 instances in two and three dimensions, including their transfer, scaled
 approximation and Jacobi spectral bounds.
 '''
-deps = ["theorem_2_15_physicalSquareQ1", "poissonApproximationProperty_threeDimensional", "PoissonP1RedHierarchy.approximation", "poissonP1RedFamily_dampedJacobi_spectral", "theorem_2_15_planarP1Red", "theorem_2_15_planarP1Red_pointJacobi", "theorem_2_15_physicalRectangleQ1", "theorem_2_15_physicalBoxQ1", "theorem_2_15_planarP1Nested_pointJacobi", "theorem_2_15_unitSquareP1Nested_pointJacobi", "poissonHyperrectangleQ1VCycle_contracts", "theorem_2_15_rectangularQ1Nested_pointJacobi", "TetrahedralP1Hierarchy.approximation", "TetrahedralP1Hierarchy.scalarVCycle_contracts"]
+deps = ["theorem_2_15_physicalSquareQ1", "poissonApproximationProperty_threeDimensional", "PoissonP1RedHierarchy.approximation", "poissonP1RedFamily_dampedJacobi_spectral", "theorem_2_15_planarP1Red", "theorem_2_15_planarP1Red_pointJacobi", "theorem_2_15_physicalRectangleQ1", "theorem_2_15_physicalBoxQ1", "theorem_2_15_planarP1Nested_pointJacobi", "theorem_2_15_unitSquareP1Nested_pointJacobi", "poissonHyperrectangleQ1VCycle_contracts", "theorem_2_15_rectangularQ1Nested_pointJacobi", "TetrahedralP1Hierarchy.approximation", "TetrahedralP1Hierarchy.scalarVCycle_contracts", "TetrahedralP1Hierarchy.pointJacobiVCycle_contracts"]
 source = 'elman2014finite, Theorem 2.15, geometric hypotheses'
 
 [[node]]
@@ -509,8 +509,8 @@ contraction on general nested fitted edge-to-edge rectangular meshes with
 uniform aspect, quasi-uniformity and adjacent mesh-size ratio bounds.
 TetrahedralP1Multigrid verifies physical nodal transfer and (2.58) for nested
 fitted tetrahedra on a fixed full Dirichlet domain with weak H² regularity.
-TetrahedralP1Cycles proves the physical scalar Jacobi cycle contractivity
-at the three-dimensional mesh scale.
+TetrahedralP1Cycles and TetrahedralP1PointJacobi prove physical cycle
+contractivity with scalar Jacobi and the actual damped Jacobi diagonal.
 BoxTensorMultigrid verifies physical assembly, Galerkin transfer and
 point-Jacobi smoothing for fixed boxes with independent side lengths.
 BoxTensorCycles transfers (2.58) from the cube and proves the physical
@@ -526,7 +526,7 @@ Extend the result to the other nested low-order conforming Poisson meshes of
 the book, with shape regularity, quasi-uniformity, and homogeneous H² regularity.
 Verify the common approximation constant, the concrete Galerkin prolongations,
 and the common Jacobi spectral enclosure at the correct dimensional scale.'''
-deps = ['theorem_2_14_physicalSquareQ1', 'theorem_2_14_jacobi', 'theorem_2_9', 'poissonApproximationProperty_threeDimensional', 'poissonCoarseMatrix_assembly', "PoissonP1RedHierarchy.approximation", "poissonP1RedFamily_dampedJacobi_spectral", "theorem_2_14_planarP1Red", "theorem_2_14_planarP1Red_pointJacobi", "theorem_2_14_physicalRectangleQ1", "theorem_2_14_physicalBoxQ1", "theorem_2_14_planarP1Nested_pointJacobi", "theorem_2_14_unitSquareP1Nested_pointJacobi", "poissonHyperrectangleQ1WCycle_contracts", "theorem_2_14_rectangularQ1Nested_pointJacobi", "TetrahedralP1Hierarchy.approximation", "TetrahedralP1Hierarchy.scalarWCycle_contracts"]
+deps = ['theorem_2_14_physicalSquareQ1', 'theorem_2_14_jacobi', 'theorem_2_9', 'poissonApproximationProperty_threeDimensional', 'poissonCoarseMatrix_assembly', "PoissonP1RedHierarchy.approximation", "poissonP1RedFamily_dampedJacobi_spectral", "theorem_2_14_planarP1Red", "theorem_2_14_planarP1Red_pointJacobi", "theorem_2_14_physicalRectangleQ1", "theorem_2_14_physicalBoxQ1", "theorem_2_14_planarP1Nested_pointJacobi", "theorem_2_14_unitSquareP1Nested_pointJacobi", "poissonHyperrectangleQ1WCycle_contracts", "theorem_2_14_rectangularQ1Nested_pointJacobi", "TetrahedralP1Hierarchy.approximation", "TetrahedralP1Hierarchy.scalarWCycle_contracts", "TetrahedralP1Hierarchy.pointJacobiWCycle_contracts"]
 
 [[node]]
 id = 'poissonAxisScatter_toeplitz'

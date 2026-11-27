@@ -7,3 +7,11 @@ source = "elman2014finite, Theorem 2.14, from symmetric residual bounds at unit 
 [[node]]
 id = "theorem_2_15_symmetricSmoothing"
 source = "elman2014finite, Theorem 2.15, from symmetric energy loss at unit scale"
+
+[[node]]
+id = "theorem_2_14_symmetricSmoothing_scaled"
+source = "elman2014finite, Theorem 2.14 and (2.58), W-cycle with a matched residual smoothing scale"
+
+[[node]]
+id = "theorem_2_15_symmetricSmoothing_scaled"
+source = "elman2014finite, Theorem 2.15 and (2.58), V-cycle with a matched energy-loss scale"
