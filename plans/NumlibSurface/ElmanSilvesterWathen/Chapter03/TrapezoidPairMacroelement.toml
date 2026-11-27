@@ -99,3 +99,31 @@ source = 'elman2014finite, §3.4.1, fitted trapezoid geometry'
 [[node]]
 id = 'trapezoidPair_outerVerticalSide_iff'
 source = 'elman2014finite, §3.4.1, fitted trapezoid geometry'
+
+[[node]]
+id = 'trapezoidPair_verticalSide_iff'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
+
+[[node]]
+id = 'trapezoidPair_elementMap_coords'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
+
+[[node]]
+id = 'trapezoidPair_simpson_exact'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
+
+[[node]]
+id = 'trapezoidPair_simpson_nodes'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
+
+[[node]]
+id = 'trapezoidPair_centerRows'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
+
+[[node]]
+id = 'trapezoidPair_flatMidpointHorizontalRow'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
+
+[[node]]
+id = 'StokesQuadrilateralMacroelementBasis.ofNodes'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'

@@ -697,5 +697,174 @@ theorem stokesStackedTrapezoid_uniform_conservativeTransfer :
       norm_num
       linarith
 
+
+private theorem column_closed_cover {t : ℝ} (ht : t ∈ Slope) (e : Fin 2) :
+    (⋃ b : Bool, quadrilateralCell (vertices t (e, b))) = region t (lo e) (hi e) := by
+  ext x
+  rw [mem_iUnion, mem_region]
+  constructor
+  · rintro ⟨b, hx⟩
+    obtain ⟨h₀, h₁⟩ := (closed_cell ht e b x).mp hx
+    have hh := roof_pos ht (horizontal_le h₀)
+    refine ⟨h₀, ?_⟩
+    cases b
+    · exact ⟨by linarith [h₁.1], h₁.2⟩
+    · exact ⟨h₁.1, by linarith [h₁.2]⟩
+  · rintro ⟨hx, hy⟩
+    by_cases hn : 0 ≤ x 1
+    · exact ⟨false, (closed_cell ht e false x).mpr ⟨hx, hn, hy.2⟩⟩
+    · exact ⟨true, (closed_cell ht e true x).mpr ⟨hx, hy.1, (lt_of_not_ge hn).le⟩⟩
+
+private theorem column_closure {t : ℝ} (ht : t ∈ Slope) (e : Fin 2) :
+    closure (macrotile t e : Set V) = region t (lo e) (hi e) := by
+  rw [← column_closed_cover ht e]
+  apply Subset.antisymm
+  · exact closure_minimal (by rw [column_closed_cover ht e]; exact interior_subset)
+      (isClosed_iUnion_of_finite fun b => (compact_quadrilateralCell (vertices t (e, b))).isClosed)
+  · refine iUnion_subset fun b => ?_
+    rw [← closure_quadrilateralOpenCell (strictConvex ht (e, b))]
+    exact closure_mono (fine_le_macrotile ht e b)
+
+private def columnUpperExterior (t : ℝ) (e : Fin 2) (x : V) : Prop :=
+  x 0 = lo e ∨ x 0 = hi e ∨ x 1 = 1 + t * x 0
+
+private theorem column_frontier_iff {t : ℝ} (ht : t ∈ Slope) (e : Fin 2) {x : V} :
+    x ∈ frontier (macrotile t e : Set V) ↔
+      x ∈ region t (lo e) (hi e) ∧ (columnUpperExterior t e x ∨ x 1 = -(1 + t * x 0)) := by
+  rw [frontier, (macrotile t e).isOpen.interior_eq, column_closure ht e]
+  change (_ ∧ x ∉ (strip t (lo e) (hi e) : Set V)) ↔ _
+  rw [mem_strip, mem_region]
+  unfold columnUpperExterior
+  constructor
+  · rintro ⟨⟨hx, hy⟩, h⟩
+    refine ⟨⟨hx, hy⟩, ?_⟩
+    by_contra hn
+    push Not at hn
+    exact h ⟨⟨lt_of_le_of_ne hx.1 hn.1.1.symm, lt_of_le_of_ne hx.2 hn.1.2.1⟩,
+      lt_of_le_of_ne hy.1 hn.2.symm, lt_of_le_of_ne hy.2 hn.1.2.2⟩
+  · rintro ⟨h, he⟩
+    refine ⟨h, fun hi => ?_⟩
+    rcases he with (he | he | he) | he
+    · exact hi.1.1.ne he.symm
+    · exact hi.1.2.ne he
+    · exact hi.2.2.ne he
+    · exact hi.2.1.ne he.symm
+
+private theorem column_top_segment {t : ℝ} (ht : t ∈ Slope) (e : Fin 2) (x : V)
+    (hx : x 0 ∈ Icc (lo e) (hi e)) (hy : x 1 ∈ Icc 0 (1 + t * x 0))
+    (he : columnUpperExterior t e x) :
+    ∃ a, x ∈ segment ℝ (trapezoidPairVertex t e a) (trapezoidPairVertex t e (a + 1)) ∧
+      ∀ y ∈ segment ℝ (trapezoidPairVertex t e a) (trapezoidPairVertex t e (a + 1)),
+        columnUpperExterior t e y := by
+  have hL (y : V) :
+      y ∈ segment ℝ (trapezoidPairVertex t e 3) (trapezoidPairVertex t e 0) ↔
+        y 0 = lo e ∧ y 1 ∈ Icc 0 (1 + t * lo e) := by
+    simpa only [Bool.false_eq_true, ite_false, add_zero, lo, show (3 + 1 : Fin 4) = 0 by decide]
+      using (trapezoidPair_verticalSide_iff ht e false y)
+  have hR (y : V) :
+      y ∈ segment ℝ (trapezoidPairVertex t e 1) (trapezoidPairVertex t e 2) ↔
+        y 0 = hi e ∧ y 1 ∈ Icc 0 (1 + t * hi e) := by
+    fin_cases e
+    · simpa [hi] using (trapezoidPair_verticalSide_iff ht 0 true y)
+    · simpa [hi] using (trapezoidPair_verticalSide_iff ht 1 true y)
+  rcases he with he | he | he
+  · refine ⟨3, (hL x).mpr ⟨he, ?_⟩, fun y hy => Or.inl ((hL y).mp hy).1⟩
+    simpa only [he] using hy
+  · refine ⟨1, (hR x).mpr ⟨he, ?_⟩, fun y hy => Or.inr (Or.inl ((hR y).mp hy).1)⟩
+    simpa only [he] using hy
+  · refine ⟨2, (trapezoidPair_horizontalSide_iff t e true x).mpr ⟨hx, he⟩, ?_⟩
+    exact fun y hy => Or.inr (Or.inr ((trapezoidPair_horizontalSide_iff t e true y).mp hy).2)
+
+private theorem lo_rev (e : Fin 2) : lo e.rev = -hi e := by
+  fin_cases e <;> norm_num [lo, hi, Fin.rev]
+
+private theorem hi_rev (e : Fin 2) : hi e.rev = -lo e := by
+  fin_cases e <;> norm_num [lo, hi, Fin.rev]
+
+private theorem column_edge_mem {t : ℝ} (ht : t ∈ Slope) (e : Fin 2) (b : Bool)
+    (a : Fin 4) {y : V}
+    (hy : y ∈ segment ℝ (vertices t (e, b) a) (vertices t (e, b) (a + 1))) :
+    y ∈ region t (lo e) (hi e) := by
+  rw [← column_closed_cover ht e]
+  exact mem_iUnion.mpr ⟨b, quadrilateralEdge_subset_cell _ a hy⟩
+
+private theorem column_boundary {t : ℝ} (ht : t ∈ Slope) (e : Fin 2) (x : V)
+    (hx : x ∈ frontier (macrotile t e : Set V)) :
+    ∃ b a, x ∈ segment ℝ (vertices t (e, b) a) (vertices t (e, b) (a + 1)) ∧
+      segment ℝ (vertices t (e, b) a) (vertices t (e, b) (a + 1)) ⊆
+        frontier (macrotile t e : Set V) := by
+  obtain ⟨hx, he⟩ := (column_frontier_iff ht e).mp hx
+  obtain ⟨hx, hy⟩ := mem_region.mp hx
+  have hroof := roof_pos ht (horizontal_le hx)
+  by_cases hs : 0 ≤ x 1
+  · have h : columnUpperExterior t e x := he.resolve_right (by linarith)
+    obtain ⟨a, hmem, hf⟩ := column_top_segment ht e x hx ⟨hs, hy.2⟩ h
+    refine ⟨false, a, hmem, fun y hy => (column_frontier_iff ht e).mpr ?_⟩
+    exact ⟨column_edge_mem ht e false a hy, Or.inl (hf y hy)⟩
+  · have hnegX : (-x) 0 ∈ Icc (lo e.rev) (hi e.rev) := by
+      rw [PiLp.neg_apply, lo_rev, hi_rev]
+      exact ⟨by linarith [hx.2], by linarith [hx.1]⟩
+    have hnegY : (-x) 1 ∈ Icc 0 (1 + (-t) * (-x) 0) := by
+      simp only [PiLp.neg_apply, neg_mul_neg]
+      exact ⟨by linarith, by linarith [hy.1]⟩
+    have h : columnUpperExterior (-t) e.rev (-x) := by
+      unfold columnUpperExterior at he ⊢
+      simp only [PiLp.neg_apply, neg_mul_neg, lo_rev, hi_rev]
+      rcases he with (h | h | h) | h
+      · exact Or.inr (Or.inl (by linarith))
+      · exact Or.inl (by linarith)
+      · linarith
+      · exact Or.inr (Or.inr (by linarith))
+    obtain ⟨a, hmem, hf⟩ := column_top_segment (negSlope ht) e.rev (-x) hnegX hnegY h
+    have htrans : segment ℝ (vertices t (e, true) a) (vertices t (e, true) (a + 1)) =
+        (fun y : V => -y) '' segment ℝ (trapezoidPairVertex (-t) e.rev a)
+          (trapezoidPairVertex (-t) e.rev (a + 1)) := (neg_segment _ _).symm
+    refine ⟨true, a, htrans.symm ▸ (mem_neg_image _ _).mpr hmem, ?_⟩
+    intro y hy
+    refine (column_frontier_iff ht e).mpr ⟨column_edge_mem ht e true a hy, ?_⟩
+    rw [htrans, mem_neg_image] at hy
+    have hy := hf (-y) hy
+    unfold columnUpperExterior at hy ⊢
+    simp only [PiLp.neg_apply, neg_mul_neg, lo_rev, hi_rev] at hy
+    rcases hy with h | h | h
+    · exact Or.inl (Or.inr (Or.inl (by linarith)))
+    · exact Or.inl (Or.inl (by linarith))
+    · exact Or.inr (by linarith)
+
+/-- Each physical column has its own two-cell fitted mesh with the exact
+ordered charts inherited from the ambient stacked mesh. -/
+def stokesStackedTrapezoidColumnMesh {t : ℝ} (ht : t ∈ Slope) (e : Fin 2) :
+    PoissonConvexQuadrilateralMesh ((stokesStackedTrapezoidPartition ht).cell e) Bool where
+  vertex b := vertices t (e, b)
+  strictConvex b := strictConvex ht (e, b)
+  cell_le := fine_le_macrotile ht e
+  closure_eq := (column_closure ht e).trans (column_closed_cover ht e).symm
+  cell_disjoint := fun _ _ h => disjoint_cells ht (fun he => h (congrArg Prod.snd he))
+  shared_faces := by
+    intro b c h x hx
+    exact shared_faces ht (fun he => h (congrArg Prod.snd he)) x hx
+  boundary_faces := column_boundary ht e
+
+/-- The column meshes embed into the actual ambient mesh with matching charts. -/
+def stokesStackedTrapezoidColumnEmbedding {t : ℝ} (ht : t ∈ Slope) (e : Fin 2) :
+    StokesQuadrilateralPatchEmbedding (stokesStackedTrapezoidMesh ht)
+      (stokesStackedTrapezoidColumnMesh ht e) where
+  domain_le := macrotile_le t e
+  fine := ⟨(e, ·), fun _ _ h => congrArg Prod.snd h⟩
+  vertex_eq _ := rfl
+
+/-- The upper cell uses the original trapezoid chart and the lower cell
+uses the half-turned chart of the opposite slope. -/
+theorem stokesStackedTrapezoidColumn_vertices {t : ℝ} (ht : t ∈ Slope) (e : Fin 2) (b : Bool) :
+    (stokesStackedTrapezoidColumnMesh ht e).vertex b =
+      if b then (fun a => -trapezoidPairVertex (-t) e.rev a) else trapezoidPairVertex t e := rfl
+
+/-- The column domain has the exact open lateral interval and both
+affine sloping bounds. -/
+theorem stokesStackedTrapezoidColumn_mem {t : ℝ} (ht : t ∈ Slope) (e : Fin 2) (x : V) :
+    x ∈ ((stokesStackedTrapezoidPartition ht).cell e : Set V) ↔
+      x 0 ∈ Ioo (if e = 0 then -1 else 0) (if e = 0 then 0 else 1) ∧
+        x 1 ∈ Ioo (-(1 + t * x 0)) (1 + t * x 0) := mem_strip
+
 end
 end ElmanSilvesterWathen.Chapter03

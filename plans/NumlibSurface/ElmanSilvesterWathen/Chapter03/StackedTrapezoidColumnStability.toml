@@ -1,0 +1,33 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesStackedColumnPressureLabel'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
+
+[[node]]
+id = 'stokesStackedColumnVelocityIncidence'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
+
+[[node]]
+id = 'stokesStackedColumnBasis'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
+
+[[node]]
+id = 'stokesStackedColumn_finiteMeasure'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
+
+[[node]]
+id = 'stokesStackedColumn_macroelementStability'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
+
+[[node]]
+id = 'stokesStackedColumn_pressureSpace_eq'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
+
+[[node]]
+id = 'stokesStackedColumn_selectedVelocity_le'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
+
+[[node]]
+id = 'stokesStackedColumn_uniform_localDivergenceTest'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'

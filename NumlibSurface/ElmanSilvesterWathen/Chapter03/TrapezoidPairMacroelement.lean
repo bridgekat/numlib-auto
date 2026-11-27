@@ -1334,5 +1334,157 @@ theorem trapezoidPair_outerVerticalSide_iff {t : ℝ}
         norm_num [leftX]
         exact div_mul_cancel₀ _ hR.ne'
 
+
+/-- Both vertical sides of a fitted trapezoid are its full height at the
+corresponding horizontal endpoint, including the internal side of the pair. -/
+theorem trapezoidPair_verticalSide_iff {t : ℝ}
+    (ht : t ∈ Icc (-(1 / 2) : ℝ) (1 / 2)) (e : Fin 2) (right : Bool) (x : V) :
+    let a : Fin 4 := if right then 1 else 3
+    let z : ℝ := (if e = 0 then -1 else 0) + if right then 1 else 0
+    x ∈ segment ℝ (trapezoidPairVertex t e a) (trapezoidPairVertex t e (a + 1)) ↔
+      x 0 = z ∧ x 1 ∈ Icc 0 (1 + t * z) := by
+  let z : ℝ := leftX e + if right then 1 else 0
+  have hz : z ∈ Icc (-1 : ℝ) 1 := by
+    cases right <;> fin_cases e <;> norm_num [z, leftX]
+  have htz : |t * z| ≤ (1 / 2 : ℝ) := by
+    rw [abs_mul]
+    simpa using mul_le_mul (abs_le.mpr ht) (abs_le.mpr hz) (abs_nonneg _) (by norm_num)
+  have hH : 0 < 1 + t * z := by linarith [(abs_le.mp htz).1]
+  change _ ↔ x 0 = z ∧ x 1 ∈ Icc 0 (1 + t * z)
+  simp only [segment_eq_image_lineMap, mem_image, ← edgePoint_eq_lineMap]
+  cases right
+  · have hz0 : z = leftX e := by simp [z]
+    rw [hz0] at hH ⊢
+    constructor
+    · rintro ⟨s, hs, rfl⟩
+      refine ⟨rfl, ?_⟩
+      change (1 - s) * (1 + t * leftX e) ∈ Icc 0 (1 + t * leftX e)
+      exact ⟨mul_nonneg (by linarith [hs.2]) hH.le,
+        mul_le_of_le_one_left hH.le (by linarith [hs.1])⟩
+    · rintro ⟨hx, hy⟩
+      have h : x 1 / (1 + t * leftX e) ∈ Icc (0 : ℝ) 1 :=
+        ⟨div_nonneg hy.1 hH.le, (div_le_one hH).mpr hy.2⟩
+      refine ⟨1 - x 1 / (1 + t * leftX e), ⟨by linarith [h.2], by linarith [h.1]⟩, ?_⟩
+      ext j
+      fin_cases j
+      · exact hx.symm
+      · change (1 - (1 - x 1 / (1 + t * leftX e))) * (1 + t * leftX e) = x 1
+        rw [show 1 - (1 - x 1 / (1 + t * leftX e)) = x 1 / (1 + t * leftX e) by ring]
+        exact div_mul_cancel₀ _ hH.ne'
+  · have hz1 : z = leftX e + 1 := by simp [z]
+    rw [hz1] at hH ⊢
+    constructor
+    · rintro ⟨s, hs, rfl⟩
+      refine ⟨rfl, ?_⟩
+      change s * (1 + t * (leftX e + 1)) ∈ Icc 0 (1 + t * (leftX e + 1))
+      exact ⟨mul_nonneg hs.1 hH.le, mul_le_of_le_one_left hH.le hs.2⟩
+    · rintro ⟨hx, hy⟩
+      refine ⟨x 1 / (1 + t * (leftX e + 1)),
+        ⟨div_nonneg hy.1 hH.le, (div_le_one hH).mpr hy.2⟩, ?_⟩
+      ext j
+      fin_cases j
+      · exact hx.symm
+      · exact div_mul_cancel₀ _ hH.ne'
+
+/-- The physical coordinates of an arbitrary point on a trapezoid chart. -/
+theorem trapezoidPair_elementMap_coords (t : ℝ) (e : Fin 2) (x : V) :
+    let s := (if e = 0 then -1 else 0) + (1 + x 0) / 2
+    quadrilateralElementMap (trapezoidPairVertex t e) x 0 = s ∧
+      quadrilateralElementMap (trapezoidPairVertex t e) x 1 = (1 + x 1) * (1 + t * s) / 2 := by
+  rw [trapezoidPair_elementMap]
+  exact ⟨rfl, rfl⟩
+
+/-- The signed Simpson rule used for physical trapezoid velocity rows. -/
+theorem trapezoidPair_simpson_exact :
+    Quadrature.IsExactOnMeasure L (fun i => rectangleSimpsonWeight i / 3) rectangleSimpsonNode 3 :=
+  simpson_exact
+
+/-- The quadrature nodes used for the exact physical trapezoid rows lie in
+the closed reference interval. -/
+theorem trapezoidPair_simpson_nodes :
+    ∀ i : Fin 3, rectangleSimpsonNode i ∈ Icc (-1 : ℝ) 1 := simpson_nodes
+
+/-- Explicit center rows written in terms of the heights at the two
+vertical sides of a cell. -/
+theorem trapezoidPair_centerRows {t : ℝ} (ht : t ∈ Icc (-(1 / 2) : ℝ) (1 / 2))
+    (e : Fin 2) (a : Fin 2) (i : Fin 4) :
+    let h₀ := 1 + t * (if e = 0 then -1 else 0)
+    let h₁ := 1 + t * (if e = 0 then 0 else 1)
+    stokesBilinearQ2Q1DivergenceGauss (trapezoidPairVertex t e) a
+      (fun j => rectangleSimpsonWeight j / 3) rectangleSimpsonNode
+      (quadrilateralVertexIndex i) ![1, 1] =
+      -(if a = 0 then ![2 * h₀ / 9, -2 * h₁ / 9, -2 * h₀ / 9, 2 * h₁ / 9]
+        else ![2 / 9, 2 / 9, -2 / 9, -2 / 9]) i := by
+  have h : stokesBilinearQ2Q1DivergenceGauss (trapezoidPairVertex t e) a
+      simpsonWeight rectangleSimpsonNode (quadrilateralVertexIndex i) ![1, 1] =
+        -localRow t e false a i := trapezoidPair_localRows ht e a false i
+  change stokesBilinearQ2Q1DivergenceGauss _ _ simpsonWeight _ _ _ = _
+  rw [h]
+  fin_cases e <;> fin_cases a <;> fin_cases i <;> norm_num [localRow] <;> ring
+
+set_option maxHeartbeats 6000000 in
+-- The flat midpoint uses the exact nine-point physical tensor rule.
+/-- The horizontal weak divergence row of the flat-side midpoint test
+depends only on the two nodal pressures on that side. -/
+theorem trapezoidPair_flatMidpointHorizontalRow {t : ℝ}
+    (ht : t ∈ Icc (-(1 / 2) : ℝ) (1 / 2)) (e : Fin 2) (i : Fin 4) :
+    let h₀ := 1 + t * (if e = 0 then -1 else 0)
+    let h₁ := 1 + t * (if e = 0 then 0 else 1)
+    stokesBilinearQ2Q1DivergenceGauss (trapezoidPairVertex t e) 0
+      (fun j => rectangleSimpsonWeight j / 3) rectangleSimpsonNode
+      (quadrilateralVertexIndex i) ![1, 0] =
+      -(![(h₀ + h₁) / 18, -(h₀ + h₁) / 18, 0, 0] : Fin 4 → ℝ) i := by
+  change stokesBilinearQ2Q1DivergenceGauss _ _ simpsonWeight _ _ _ = _
+  rw [divergenceGauss_eq_simpson ht]
+  fin_cases e <;> fin_cases i <;>
+    norm_num [Fin.sum_univ_succ, simpsonWeight, rectangleSimpsonWeight, rectangleSimpsonNode,
+      equation_1_26, chartWork, refX, leftX, q2Grad, q2Factor, q2FactorDiff,
+      point_fst, point_snd] <;> ring
+
+
+open SobolevMultiIndex
+
+set_option maxHeartbeats 1200000 in
+-- Build both actual nodal spans with their dependent Sobolev carriers.
+/-- Labeled physical nodes of a fitted patch produce the corresponding
+pressure span and vector velocity span with their actual nodal bases. -/
+def StokesQuadrilateralMacroelementBasis.ofNodes {Ω : Opens V} {I ι κ : Type*}
+    [Finite I] (M : PoissonConvexQuadrilateralMesh Ω I)
+    {π : I → LP → ι} {adjacent : I → κ → LV → Prop}
+    (p : ι ≃ M.q1Assembly.nodes) (v : κ ↪ M.q2Assembly.nodes)
+    (hp : ∀ e i, M.q1Assembly.nodeIndex e i = p (π e i))
+    (hv : ∀ e k r, v k = M.q2Assembly.nodeIndex e r ↔ adjacent e k r) :
+    StokesQuadrilateralMacroelementBasis π adjacent M := by
+  let S := SobolevEuclidean 2 1 2 Ω
+  let f : S →ₗ[ℝ] StokesPressure Ω :=
+    (fnL ℝ (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis 1 2 Ω volume).toLinearMap
+  have hf : Function.Injective f := by
+    intro a b hab
+    apply ext_of_fn_ae_eq
+    exact Filter.EventuallyEq.of_eq (congrArg (fun z : StokesPressure Ω => (z : V → ℝ)) hab)
+  have hP : LinearIndependent ℝ (fun i => stokesQuadrilateralQ1NodalPressure M (p i)) := by
+    exact ((nodalSobolev_independent M.q1Assembly).map' f (LinearMap.ker_eq_bot.mpr hf)).comp
+      _ p.injective
+  have hV : LinearIndependent ℝ (fun k => stokesQuadrilateralQ2NodalVelocity M (v k)) :=
+    (nodalSobolev_independent M.q2Assembly).comp _ v.injective
+  let w (ak : Fin 2 × κ) : StokesVelocity Ω :=
+    PiLp.single 2 ak.1 (stokesQuadrilateralQ2NodalVelocity M (v ak.2))
+  have hw : LinearIndependent ℝ w := by
+    exact (PiLp.linearIndependent_single 2 ℝ (fun (_ : Fin 2) k =>
+      stokesQuadrilateralQ2NodalVelocity M (v k)) (fun _ => hV)).comp
+        (fun ak : Fin 2 × κ => Sigma.mk ak.1 ak.2) (fun x y h =>
+          Prod.ext (congrArg Sigma.fst h) (congrArg (fun z : Σ _ : Fin 2, κ => z.2) h))
+  exact
+    { pressureNode := p
+      velocityNode := v
+      pressureSpace := Submodule.span ℝ (range fun i => stokesQuadrilateralQ1NodalPressure M (p i))
+      velocitySpace := Submodule.span ℝ (range w)
+      pressureBasis := Module.Basis.span hP
+      velocityBasis := Module.Basis.span hw
+      pressureIncidence := hp
+      velocityIncidence := hv
+      pressureBasis_eq := fun _ => Module.Basis.coe_span_apply _ _
+      velocityBasis_eq := fun _ _ => Module.Basis.coe_span_apply _ _ }
+
 end
 end ElmanSilvesterWathen.Chapter03

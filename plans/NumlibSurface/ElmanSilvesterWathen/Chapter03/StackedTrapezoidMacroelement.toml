@@ -23,3 +23,19 @@ source = 'elman2014finite, (3.126), physical stacked trapezoid transfer'
 [[node]]
 id = 'stokesStackedTrapezoid_uniform_conservativeTransfer'
 source = 'elman2014finite, (3.126), physical stacked trapezoid transfer'
+
+[[node]]
+id = 'stokesStackedTrapezoidColumnMesh'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
+
+[[node]]
+id = 'stokesStackedTrapezoidColumnEmbedding'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
+
+[[node]]
+id = 'stokesStackedTrapezoidColumn_vertices'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
+
+[[node]]
+id = 'stokesStackedTrapezoidColumn_mem'
+source = 'elman2014finite, Lemma 3.7 and §3.4.1'
