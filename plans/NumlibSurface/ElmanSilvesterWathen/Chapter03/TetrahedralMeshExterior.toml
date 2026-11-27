@@ -1,0 +1,33 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'stokesTetrahedronMatchedFacet_mem_interior_closure'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical exterior measure and boundary data of a tetrahedral mesh'
+
+[[node]]
+id = 'StokesTetrahedronExteriorIncidence'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical exterior measure and boundary data of a tetrahedral mesh'
+
+[[node]]
+id = 'stokesTetrahedronExteriorOpenFace_disjoint'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical exterior measure and boundary data of a tetrahedral mesh'
+
+[[node]]
+id = 'stokesTetrahedronMeshExteriorMeasure'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical exterior measure and boundary data of a tetrahedral mesh'
+
+[[node]]
+id = 'stokesTetrahedronMeshExteriorMeasure_eq_hausdorff'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical exterior measure and boundary data of a tetrahedral mesh'
+
+[[node]]
+id = 'stokesTetrahedronMeshExteriorNormal'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical exterior measure and boundary data of a tetrahedral mesh'
+
+[[node]]
+id = 'stokesTetrahedronMeshExteriorNormal_eq'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical exterior measure and boundary data of a tetrahedral mesh'
+
+[[node]]
+id = 'stokesTetrahedronMeshExteriorNormal_ae_eq'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical exterior measure and boundary data of a tetrahedral mesh'
