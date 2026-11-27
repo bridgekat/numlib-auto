@@ -537,7 +537,7 @@ private theorem wallLaplacian_congr_nhds {f g : V → ℝ} {x : V}
 
 /-- The harmonic vorticity gives the classical biharmonic equation at each
 physical interior point. -/
-theorem stokesStep_stream_biharmonic {ψ ζ : V → ℝ}
+theorem stokesStep_stream_biharmonic_of_vorticity {ψ ζ : V → ℝ}
     (h : ∀ x ∈ stepDomain, Δ ζ x = 0 ∧ Δ ψ x + ζ x = 0) :
     ∀ x ∈ stepDomain, Δ (Δ ψ) x = 0 := by
   intro x hx
@@ -812,7 +812,7 @@ theorem stokesStepCornerRay_reflectedStream_offWall {r θ R : ℝ}
   have hxΩ : S x ∈ stepDomain :=
     (show S x ∈ stepDomain ∩ Metric.ball (X r θ) R from hepi ▸ ⟨hsball, hside⟩).1
   exact clampedBiharmonicReflectedStream_offWall i isOpen_stepDomain hψ
-    (stokesStep_stream_biharmonic h) hxΩ
+    (stokesStep_stream_biharmonic_of_vorticity h) hxΩ
 
 
 end

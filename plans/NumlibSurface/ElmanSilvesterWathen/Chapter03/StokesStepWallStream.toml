@@ -17,7 +17,7 @@ id = "clampedBiharmonicReflectionTest"
 id = "clampedBiharmonicReflectionTest_biharmonic"
 
 [[node]]
-id = "stokesStep_stream_biharmonic"
+id = "stokesStep_stream_biharmonic_of_vorticity"
 
 [[node]]
 id = "clampedBiharmonicReflectedStream"
