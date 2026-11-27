@@ -1,0 +1,49 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'navierStokesBilinearCellTractionPairing_eq_sides'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical fitted bilinear quadrilateral mixed residual'
+
+[[node]]
+id = 'navierStokesBilinearSideHalfJump'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical fitted bilinear quadrilateral mixed residual'
+
+[[node]]
+id = 'navierStokesBilinearSidePairing_eq'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical fitted bilinear quadrilateral mixed residual'
+
+[[node]]
+id = 'navierStokesBilinearMeshJumpResidual'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical fitted bilinear quadrilateral mixed residual'
+
+[[node]]
+id = 'navierStokesBilinearMeshJumpResidual_eq'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical fitted bilinear quadrilateral mixed residual'
+
+[[node]]
+id = 'navierStokesBilinearExteriorCellTrace'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical fitted bilinear quadrilateral mixed residual'
+
+[[node]]
+id = 'navierStokesBilinearNaturalSideLoad'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical fitted bilinear quadrilateral mixed residual'
+
+[[node]]
+id = 'navierStokesBilinearNaturalSideLoad_eq'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical fitted bilinear quadrilateral mixed residual'
+
+[[node]]
+id = 'navierStokesBilinearExteriorTrace_zero_on_essential'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical fitted bilinear quadrilateral mixed residual'
+
+[[node]]
+id = 'navierStokesBilinearMeshMixedResidual'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical fitted bilinear quadrilateral mixed residual'
+
+[[node]]
+id = 'navierStokesBilinearMeshMixedResidual_eq'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical fitted bilinear quadrilateral mixed residual'
+
+[[node]]
+id = 'equation_8_63_bilinear_quadrilateral_mixed_boundary'
+source = 'elman2014finite, §8.4.2, (8.62)–(8.63), physical fitted bilinear quadrilateral mixed residual'

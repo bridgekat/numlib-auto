@@ -140,8 +140,12 @@ first-order and Laplacian Green identities with the four actual side
 traces. The finite regular-open bilinear mesh pairs every interior side
 and its exterior arclength equals Hausdorff measure on the frontier.
 For Lipschitz domains the global Sobolev trace agrees with the incident
-exterior side trace. The full mixed boundary residual on bilinear meshes
-and further polygonal classes remain open.
+exterior side trace. Equation (8.63) then holds for the physical Q₂–Q₁
+pair with mixed boundary data. Each interior incidence uses its
+physical traction half-jump. The essential exterior part contributes
+zero, and the natural part uses outward numerical minus prescribed
+traction in the same restricted arclength. Further polygonal classes
+remain open.
 '''
 deps = ["equation_8_63_mixed", "equation_8_63_rectangular", "equation_8_63_parallelogram_sides",
         "navierStokes_mixed_parallelogram_q1pzero_weighted_of_nonsingular",
@@ -153,7 +157,8 @@ deps = ["equation_8_63_mixed", "equation_8_63_rectangular", "equation_8_63_paral
         "navierStokesBilinearSharedSideHalfJump_pairing",
         "ElmanSilvesterWathen.Chapter03.BilinearQuadrilateral.green_laplacian_eq_sum_sideTraces",
         "ElmanSilvesterWathen.Chapter03.BilinearQuadrilateralMesh.exteriorMeasure_eq_frontier",
-        "ElmanSilvesterWathen.Chapter03.BilinearQuadrilateralMesh.traceL_ae_eq_exteriorSide"]
+        "ElmanSilvesterWathen.Chapter03.BilinearQuadrilateralMesh.traceL_ae_eq_exteriorSide",
+        "equation_8_63_bilinear_quadrilateral_mixed_boundary"]
 
 [[node]]
 id = "lemma_8_10"
