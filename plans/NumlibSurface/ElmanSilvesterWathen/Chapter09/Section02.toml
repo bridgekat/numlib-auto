@@ -313,10 +313,14 @@ residual weight places the full complex numerical range in a positive
 half-plane. In these weights, fixed linear inexact velocity, quotient
 diffusion and mass inverse applications have certified mesh-uniform
 tolerances and an outer GMRES rate for the original saddle residual.
-Verify wind regularity, tangency and conservative transport from the chosen
-discrete iterate.
+The fitted four-by-four square has a no-slip Q2 velocity with zero weak
+divergence pairing against every conforming Q1 pressure and nonzero exact
+weak divergence. This velocity rules out identification with an enclosed
+conservative wind. Verify conservative transport and wind regularity from
+an additional reconstruction of the chosen iterate.
 '''
 deps = ['pcdPressureMass', 'enclosedPCD_neumann_oseen', 'fittedPCD_pressure_gauged_isomorphisms',
         'enclosedPCD_pressure_transport_massBounds', 'triangularPCDPreconditionerEquiv_apply_eq',
         'triangularPCDTransport_uniform_massBounds', 'triangularPCDVolumeGauge_stokesSchur_uniform',
-        'triangularPCD_boundedWind_spectrum_annulus', 'triangularPCD_smallWind_outerGMRES', 'triangularPCD_inexact_outerGMRES']
+        'triangularPCD_boundedWind_spectrum_annulus', 'triangularPCD_smallWind_outerGMRES', 'triangularPCD_inexact_outerGMRES',
+        'squareTaylorHood_exists_pressureTested_not_exactDivergence']
