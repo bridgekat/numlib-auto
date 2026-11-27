@@ -1,0 +1,81 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'StokesRootedPatchTree'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'StokesRootedPatchTree.step'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'StokesRootedPatchTree.twoLevel'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'StokesRootedPatchTree.twoLevel_depth_le'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'StokesRootedPatchTree.subtree'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'StokesRootedPatchTree.mem_subtree'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'StokesRootedPatchTree.mem_twoLevel_subtree'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'StokesRootedPatchTree.sum_pairing_eq_subtree'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'StokesRootedPatchTree.subtreeFlow_incidence'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'StokesRootedPatchTree.card_ancestors_le'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesMacroelement_treeSubtreeArea'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesMacroelement_treeSubtreeArea_eq_sum'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesMacroelement_treeSubtreeArea_le_of_packing'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesMacroelement_treeSubtreeFlow'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesMacroelement_treeSubtreeFlow_bound'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesMacroelement_treeGraph_defect'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesMacroelement_treeAncestorLoad_le_of_subtreeArea'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesMacroelement_treeGraph_defect_of_subtreeArea'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesQuadrilateral_conservativeTransfer_of_treeLoad'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesQuadrilateral_conservativeTransfer_of_treeGeometry'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
