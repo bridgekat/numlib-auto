@@ -1,0 +1,21 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'StokesAffineBrickMesh.boundaryData_of_isLipschitzDomain'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), global physical affine brick exterior geometry and Sobolev trace'
+
+[[node]]
+id = 'StokesAffineBrickMesh.boundaryData_agrees_lipschitz'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), global physical affine brick exterior geometry and Sobolev trace'
+
+[[node]]
+id = 'StokesAffineBrickMesh.boundaryData_hasTransversalField'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), global physical affine brick exterior geometry and Sobolev trace'
+
+[[node]]
+id = 'StokesAffineBrickMesh.traceFamily'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), global physical affine brick exterior geometry and Sobolev trace'
+
+[[node]]
+id = 'StokesAffineBrickMesh.traceL_ae_eq_cell'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), global physical affine brick exterior geometry and Sobolev trace'
