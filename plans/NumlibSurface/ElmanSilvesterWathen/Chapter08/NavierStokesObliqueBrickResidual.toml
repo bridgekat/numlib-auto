@@ -1,0 +1,21 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'navierStokesAffineBrickBoundaryData'
+source = 'elman2014finite, equation (8.63), physical affine brick facet residual'
+
+[[node]]
+id = 'navierStokesAffineBrickTraceFamily'
+source = 'elman2014finite, equation (8.63), physical affine brick facet residual'
+
+[[node]]
+id = 'navierStokesAffineBrickFacetResidual'
+source = 'elman2014finite, equation (8.63), physical affine brick facet residual'
+
+[[node]]
+id = 'navierStokesAffineBrickFacetResidual_eq'
+source = 'elman2014finite, equation (8.63), physical affine brick facet residual'
+
+[[node]]
+id = 'equation_8_63_affine_brick_facets'
+source = 'elman2014finite, equation (8.63), physical affine brick facet residual'

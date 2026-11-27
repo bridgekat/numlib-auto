@@ -108,8 +108,11 @@ whole-side pairing and physical arclength trace data. Bounded vertex paths
 and overlap give a shape-uniform physical Q₁ approximation and weighted
 Q₁–P₀ reliability within the nonsingular mixed-solution neighborhood. The
 finite-partition identity also applies to the physical affine brick Q₂–P₋₁
-pair with supplied cell trace families. Its broken H² velocity and H¹
-pressure representatives come from the actual nodal and affine spaces.
+pair. Its broken H² velocity and H¹ pressure representatives come from
+the actual nodal and affine spaces. The oblique brick cell construction
+supplies physical Gram facet areas, outward normals and Sobolev traces.
+Its incidence involution and area-matched test traces give the interior
+half-jumps and exterior tractions on Sobolev extension domains.
 On physical Cartesian grids constructed from arbitrary ordered knots,
 the compatible physical area traces, interior traction half-jumps and full
 exterior tractions assemble the exact mixed error identity. The ambient
@@ -123,14 +126,15 @@ matching test traces, interior half-jumps, and full exterior tractions.
 The jump form holds on Sobolev extension domains. For fitted Lipschitz
 tetrahedral domains the actual global trace gives the essential test
 space and decomposes the natural load over restricted exterior facets.
-The oblique brick trace and jump constructions and further polygonal
-classes remain open.
+The global boundary trace for oblique brick meshes and further
+polygonal classes remain open.
 '''
 deps = ["equation_8_63_mixed", "equation_8_63_rectangular", "equation_8_63_parallelogram_sides",
         "navierStokes_mixed_parallelogram_q1pzero_weighted_of_nonsingular",
         "navierStokesPartitionResidual_eq_weak", "equation_8_63_affine_bricks", "equation_8_63_cartesian_knots",
         "equation_8_63_cartesian_knots_mixed_boundary", "equation_8_63_tetrahedral_p2p1",
-        "equation_8_63_tetrahedral_jumps", "equation_8_63_tetrahedral_mixed_boundary"]
+        "equation_8_63_tetrahedral_jumps", "equation_8_63_tetrahedral_mixed_boundary",
+        "equation_8_63_affine_brick_facets", "equation_8_63_affine_brick_jumps"]
 
 [[node]]
 id = "lemma_8_10"
