@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter03.FiveTetrahedralCube.CentroidSplit"
+
+[[node]]
+id = "childLinear"
+source = "elman2014finite, §1.3.3, physical affine charts of the four centroid children"
+
+[[node]]
+id = "child_vertex"
+source = "elman2014finite, §1.3.3, actual original vertices and physical centroid"
+
+[[node]]
+id = "child_weight"
+source = "elman2014finite, §1.3.3, exact barycentric weights of the physical centroid children"

@@ -200,8 +200,14 @@ without the facet-patch condition can fail even at fixed mesh size. On a
 Lipschitz mesh with three boundary faces meeting at one tetrahedral
 corner, connected vertex stars isolate that corner. The corresponding
 nodal pressure hat minus its physical mean is a nonzero annihilator for
-every homogeneous quadratic velocity. Further stable mesh classes remain
-open.
+every homogeneous quadratic velocity. FiveTetrahedralCubeCorner constructs the
+physical five-cell unit cube example and verifies the isolated origin and
+the nonzero pressure annihilator. In this coarse cube all quadratic nodes
+are on the boundary, so the homogeneous unenriched velocity space is zero.
+Splitting the central cell at the cube center gives a conforming eight-cell
+mesh with a nonzero homogeneous quadratic velocity space and the same
+corner pressure annihilator. Its corner is isolated in the physical
+one-ring free-midpoint graph. Further stable mesh classes remain open.
 The normalized internal-face jump penalty on eight congruent bricks vanishes exactly on constants.
 The unstabilized cubical Q₁–P₀ interior-node transpose has pressure nullity 3k−1 for k≥2 cells per
 direction. A one-by-two-by-two unit-brick Taylor–Hood plate has only the constant pressure mode.
@@ -295,6 +301,11 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "stokesTetrahedronWeightedPressureGradientSq_le_facetPatch",
         "stokesTetrahedronTaylorHood_uniformInfSup_of_facetPatch",
         "stokesTetrahedronTaylorHood_cornerPressureAnnihilator_of_isLipschitzDomain",
+        "FiveTetrahedralCube.corner_pressure_annihilator",
+        "FiveTetrahedralCube.velocity_eq_bot",
+        "FiveTetrahedralCube.CentroidSplit.corner_pressure_annihilator",
+        "FiveTetrahedralCube.CentroidSplit.velocity_ne_bot",
+        "FiveTetrahedralCube.CentroidSplit.not_facetPatchEdgeConnected",
         "stokesBrickMacroelementJump_self_eq_zero_iff", "stokesCubicalPressureOperator_finrank_ker",
         "stokesBrickTaylorHoodPlateAssembled_kernel", "problem_3_9_single_face_append_counterexample",
         "stokesBrickTaylorHoodScaledPlateRows_kernel", "stokesBrickTaylorHoodPlatePatch_row",

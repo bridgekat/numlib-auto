@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter03.FiveTetrahedralCube.CentroidSplit"
+
+[[node]]
+id = "mesh"
+source = "elman2014finite, §3.3.4, conforming unit cube with four corner cells and four centroid children"
+
+[[node]]
+id = "shared_faces"
+source = "elman2014finite, §1.3.3 and §3.3.4, physical face separation and exact matching vertices"
+
+[[node]]
+id = "corner_vertex_incidence"
+source = "elman2014finite, §3.3.4, the isolated physical origin survives central subdivision"
+
+[[node]]
+id = "corner_pressure_annihilator"
+source = "elman2014finite, §3.3.4, nonzero physical mean-zero pressure annihilator on the refined cube"
+
+[[node]]
+id = "center_freeNode"
+source = "elman2014finite, §3.3.4, the inserted interior vertex is a free physical quadratic node"
+
+[[node]]
+id = "velocity_ne_bot"
+source = "elman2014finite, §3.3.4, nonzero physical no-slip quadratic velocity on the same mesh"
+
+[[node]]
+id = "corner_patchNeighborSet_eq_empty"
+source = "elman2014finite, §3.3.4, the origin has no physical free-midpoint neighbor in its facet patch"
+
+[[node]]
+id = "not_facetPatchEdgeConnected"
+source = "elman2014finite, §3.3.4, failure of the sufficient physical patch criterion on the eight-cell mesh"

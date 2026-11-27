@@ -1,0 +1,9 @@
+namespace = "ElmanSilvesterWathen.Chapter03"
+
+[[node]]
+id = "tetrahedralAffine_shared_faces_of_vertex_certificate"
+source = "elman2014finite, §1.3.3 and §3.3.4, physical conforming tetrahedral faces"
+
+[[node]]
+id = "tetrahedralAffine_supporting_face"
+source = "elman2014finite, §1.3.3 and §3.3.4, physical tetrahedral boundary faces"

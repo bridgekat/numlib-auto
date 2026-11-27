@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter03.FiveTetrahedralCube"
+
+[[node]]
+id = "cell"
+source = "elman2014finite, §3.3.4, affine five-tetrahedron cube example"
+
+[[node]]
+id = "closure_cube_eq"
+source = "elman2014finite, §3.3.4, closed cover of the physical cube"
+
+[[node]]
+id = "pairwise_disjoint_cell"
+source = "elman2014finite, §3.3.4, disjoint open tetrahedral cells"

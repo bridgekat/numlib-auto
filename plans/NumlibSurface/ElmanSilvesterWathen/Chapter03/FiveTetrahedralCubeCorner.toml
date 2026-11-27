@@ -1,0 +1,33 @@
+namespace = "ElmanSilvesterWathen.Chapter03.FiveTetrahedralCube"
+
+[[node]]
+id = "mesh"
+source = "elman2014finite, §3.3.4, actual conforming five-tetrahedron cube"
+
+[[node]]
+id = "corner_vertex_incidence"
+source = "elman2014finite, §3.3.4, the origin is incident to exactly one tetrahedron"
+
+[[node]]
+id = "corner_pressure_annihilator"
+source = "elman2014finite, §3.3.4, concrete physical mean-zero unenriched Taylor–Hood pressure null mode"
+
+[[node]]
+id = "shared_faces"
+source = "elman2014finite, §1.3.3 and §3.3.4, matching faces on the physical cube"
+
+[[node]]
+id = "corner_boundary_faces"
+source = "elman2014finite, §3.3.4, three physical exterior faces meeting at the isolated origin"
+
+[[node]]
+id = "quadratic_nodes_boundary"
+source = "elman2014finite, §3.3.4, all physical local P₂ nodes of the five-tetra subdivision"
+
+[[node]]
+id = "velocity_eq_bot"
+source = "elman2014finite, §3.3.4, zero unenriched no-slip velocity space on the coarse example"
+
+[[node]]
+id = "cube_boundary_faces_of_closed_cover"
+source = "elman2014finite, §1.3.3, physical cell-face cover of the exterior of a fitted cube"
