@@ -196,7 +196,12 @@ fixed bounded connected Lipschitz domain when the local free midpoint edges
 connect all four vertices of every cell and the shape bound holds. The free-midpoint condition can be imposed on each cell and its whole-interior-facet
 neighbors. The same inf–sup conclusion holds when these patch edges connect all four
 vertices of the central cell. The per-cell theorem remains available. Mesh classes
-without the facet-patch condition remain open here.
+without the facet-patch condition can fail even at fixed mesh size. On a
+Lipschitz mesh with three boundary faces meeting at one tetrahedral
+corner, connected vertex stars isolate that corner. The corresponding
+nodal pressure hat minus its physical mean is a nonzero annihilator for
+every homogeneous quadratic velocity. Further stable mesh classes remain
+open.
 The normalized internal-face jump penalty on eight congruent bricks vanishes exactly on constants.
 The unstabilized cubical Q₁–P₀ interior-node transpose has pressure nullity 3k−1 for k≥2 cells per
 direction. A one-by-two-by-two unit-brick Taylor–Hood plate has only the constant pressure mode.
@@ -289,6 +294,7 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "stokesTetrahedronFacetPatchEdgeConnected_of_interior_vertices",
         "stokesTetrahedronWeightedPressureGradientSq_le_facetPatch",
         "stokesTetrahedronTaylorHood_uniformInfSup_of_facetPatch",
+        "stokesTetrahedronTaylorHood_cornerPressureAnnihilator_of_isLipschitzDomain",
         "stokesBrickMacroelementJump_self_eq_zero_iff", "stokesCubicalPressureOperator_finrank_ker",
         "stokesBrickTaylorHoodPlateAssembled_kernel", "problem_3_9_single_face_append_counterexample",
         "stokesBrickTaylorHoodScaledPlateRows_kernel", "stokesBrickTaylorHoodPlatePatch_row",
