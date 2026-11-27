@@ -85,7 +85,12 @@ The variable Robin conjugation also yields primal and adjoint Hessian
 bounds for a nonconstant shear wind on each such rectangle and every
 positive diffusivity. The same rectangular result holds for the physical
 smooth solenoidal profile class with nonnegative outlet speed,
-including transverse interior flow. A localized half-order harmonic
+including transverse interior flow. A bounded interior perturbation with
+bounded weak divergence and zero weak normal trace preserves the primal
+and adjoint H² estimates under the stated coercivity margin. The perturbed
+adjoint retains the reference Robin trace and includes the weak-divergence
+load. A strip with a tangential jump realizes a genuinely discontinuous
+total wind and admits an explicit margin. A localized half-order harmonic
 mode at a flat-side interior junction is in physical H¹ and has no H²
 representative. Its physical Poisson load is in L², and its weak equation
 holds for every energy test with zero essential trace. Its normal trace
@@ -102,5 +107,7 @@ deps = ["convectionDiffusionOutflowHessianRegularity",
         "convectionDiffusionOutflowHessianRegularity_quantitativeProfile",
         "outflowPolynomialWind_hessian", "scaledOutflowPolynomial_hessian",
         "outflowRectangle_poissonH2", "outflowRectangle_horizontal_convectionH2", "rectangularShear_exists_hessian",
-        "rectangularOutflowProfile_exists_hessian", "flatMixedJunctionMixedH2Obstruction",
+        "rectangularOutflowProfile_exists_hessian", "rectangularInteriorWind_exists_hessian",
+        "rectangularInteriorWind_strip_total_no_continuous", "rectangularInteriorWind_strip_margin",
+        "flatMixedJunctionMixedH2Obstruction",
         "flatMixedJunctionAdvectiveH2Obstruction", "flatMixedJunctionAdvective_uniqueness"]
