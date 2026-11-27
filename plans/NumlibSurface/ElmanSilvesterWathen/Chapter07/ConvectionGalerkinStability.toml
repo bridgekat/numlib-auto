@@ -1,0 +1,25 @@
+namespace = 'ElmanSilvesterWathen.Chapter07'
+
+[[node]]
+id = 'convectionDiffusionReferenceForm'
+source = 'elman2014finite, §7.3.4, reaction–diffusion reference form'
+
+[[node]]
+id = 'convectionDiffusionLowerOrderForm'
+source = 'elman2014finite, §7.3.4, lower-order perturbation'
+
+[[node]]
+id = 'convectionDiffusionReferenceForm_add_lowerOrder'
+source = 'elman2014finite, §7.3.4, exact weak splitting'
+
+[[node]]
+id = 'convectionDiffusionReferenceForm_coercive'
+source = 'elman2014finite, §7.3.4, reference energy coercivity'
+
+[[node]]
+id = 'convectionDiffusionLowerOrderForm_isCompactOperator'
+source = 'elman2014finite, §7.3.4, compact weak perturbation'
+
+[[node]]
+id = 'convectionDiffusion_galerkin_infSup_of_compactEmbedding'
+source = 'elman2014finite, §7.3.4, discrete coarse-grid stability in the energy space'

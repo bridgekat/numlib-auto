@@ -1,0 +1,9 @@
+namespace = 'SesqForm'
+
+[[node]]
+id = 'exists_eventually_galerkin_infSup_of_isCompactOperator'
+source = 'elman2014finite, §7.3.4, uniform discrete inf-sup stability for compact perturbations'
+
+[[node]]
+id = 'exists_eventually_galerkin_solve_of_isCompactOperator'
+source = 'elman2014finite, §7.3.4, eventual unique Galerkin solve with uniform load bound'

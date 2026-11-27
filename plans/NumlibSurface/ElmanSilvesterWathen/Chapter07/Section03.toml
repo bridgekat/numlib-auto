@@ -53,12 +53,16 @@ id = "convectionDiffusionPerturbation_vCycle_bound_general"
 kind = "theorem"
 source = 'elman2014finite, §7.3.4, Wang [269], DOI 10.1137/0730013'
 desc = """
-Establish Wang's nonsymmetric variational estimate beyond the coercive square case.
+Compact physical embedding into L² makes the bounded-wind lower-order form
+compact. A trivial continuous kernel and conforming density give eventual
+uniform discrete inf-sup stability and unique finite Galerkin solves.
+Establish Wang's V-cycle estimate beyond the coercive square case.
 Derive the discrete approximation and smoothing-loss bounds or the corresponding
 nonsymmetric replacements under his minimal regularity assumptions. Prove the
 1−1/(CJ) factor and relate C and J to the book's diffusivity and mesh-width bound.
 """
-deps = ["convectionDiffusionPerturbation_weak", "convectionDiffusionDivergent_vCycle_bound"]
+deps = ["convectionDiffusionPerturbation_weak", "convectionDiffusionDivergent_vCycle_bound",
+        "convectionDiffusion_galerkin_infSup_of_compactEmbedding"]
 
 [[node]]
 id = "convectionDiffusionOutflowHessianRegularity_variableWind"
