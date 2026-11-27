@@ -106,12 +106,16 @@ The exact mixed identity covers fitted physical triangles, rectangles, and
 affine parallelograms. The parallelogram side formula uses compatible
 whole-side pairing and physical arclength trace data. Bounded vertex paths
 and overlap give a shape-uniform physical Q₁ approximation and weighted
-Q₁–P₀ reliability within the nonsingular mixed-solution neighborhood. Other polygonal
-or three-dimensional geometries require corresponding local Green and
-trace assembly.
+Q₁–P₀ reliability within the nonsingular mixed-solution neighborhood. The
+finite-partition identity also applies to the physical affine brick Q₂–P₋₁
+pair with supplied cell trace families. Its broken H² velocity and H¹
+pressure representatives come from the actual nodal and affine spaces.
+The construction of compatible three-dimensional face traces, explicit
+traction jumps across shared faces, and further polygonal classes remain.
 '''
 deps = ["equation_8_63_mixed", "equation_8_63_rectangular", "equation_8_63_parallelogram_sides",
-        "navierStokes_mixed_parallelogram_q1pzero_weighted_of_nonsingular"]
+        "navierStokes_mixed_parallelogram_q1pzero_weighted_of_nonsingular",
+        "navierStokesPartitionResidual_eq_weak", "equation_8_63_affine_bricks"]
 
 [[node]]
 id = "lemma_8_10"
@@ -136,3 +140,19 @@ source = 'elman2014finite, Eqs. (8.53)–(8.54)'
 [[node]]
 id = "enclosedNavierStokes_conforming_iff"
 source = 'elman2014finite, Eqs. (8.53)–(8.54)'
+
+[[node]]
+id = 'navierStokesPartitionCellTest'
+source = 'elman2014finite, §8.4.2, physical Sobolev restriction to an open cell'
+
+[[node]]
+id = 'navierStokesPartitionCellL2'
+source = 'elman2014finite, §8.4.2, physical volume restriction to an open cell'
+
+[[node]]
+id = 'navierStokesPartitionResidual'
+source = 'elman2014finite, equations (8.62)–(8.63), finite cell residual and outward traction pairing'
+
+[[node]]
+id = 'navierStokesPartitionResidual_eq_weak'
+source = 'elman2014finite, equations (8.62)–(8.63), exact mixed physical cell assembly'
