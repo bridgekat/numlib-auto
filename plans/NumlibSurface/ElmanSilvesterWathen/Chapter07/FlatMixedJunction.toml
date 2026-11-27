@@ -62,3 +62,25 @@ source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
 [[node]]
 id = "flatMixedJunctionMixedH2Obstruction"
 source = "elman2014finite, §7.3.4, physical flat mixed-boundary junction"
+
+# Persistence of the mixed junction singularity under bounded physical advection.
+
+[[node]]
+id = "flatMixedJunctionAdvectiveForce"
+source = "elman2014finite, §7.3.4, bounded advection at a flat mixed junction"
+
+[[node]]
+id = "flatMixedJunctionAdvectiveForce_memL2"
+source = "elman2014finite, §7.3.4, bounded advection at a flat mixed junction"
+
+[[node]]
+id = "flatMixedJunctionAdvectiveForce_weak_mixed"
+source = "elman2014finite, §7.3.4, bounded advection at a flat mixed junction"
+
+[[node]]
+id = "flatMixedJunctionAdvectiveH2Obstruction"
+source = "elman2014finite, §7.3.4, bounded advection at a flat mixed junction"
+
+[[node]]
+id = "flatMixedJunctionAdvective_uniqueness"
+source = "elman2014finite, §7.3.4, bounded advection at a flat mixed junction"

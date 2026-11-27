@@ -90,6 +90,10 @@ mode at a flat-side interior junction is in physical H¹ and has no H²
 representative. Its physical Poisson load is in L², and its weak equation
 holds for every energy test with zero essential trace. Its normal trace
 vanishes locally along the open natural segment.
+The same singular field solves the physical convection–diffusion weak
+equation with an L² load for every essentially bounded advective wind.
+It is the unique mixed weak solution for its load when the wind norm is
+small relative to the diffusivity and the mixed Poincaré constant.
 Additional outflow profiles and corner angles remain open.
 """
 deps = ["convectionDiffusionOutflowHessianRegularity",
@@ -98,4 +102,5 @@ deps = ["convectionDiffusionOutflowHessianRegularity",
         "convectionDiffusionOutflowHessianRegularity_quantitativeProfile",
         "outflowPolynomialWind_hessian", "scaledOutflowPolynomial_hessian",
         "outflowRectangle_poissonH2", "outflowRectangle_horizontal_convectionH2", "rectangularShear_exists_hessian",
-        "rectangularOutflowProfile_exists_hessian", "flatMixedJunctionMixedH2Obstruction"]
+        "rectangularOutflowProfile_exists_hessian", "flatMixedJunctionMixedH2Obstruction",
+        "flatMixedJunctionAdvectiveH2Obstruction", "flatMixedJunctionAdvective_uniqueness"]

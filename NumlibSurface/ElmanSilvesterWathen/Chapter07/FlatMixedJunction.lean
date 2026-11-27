@@ -13,6 +13,7 @@ The junction is the midpoint of the bottom side of the physical rectangle
 $(0,2)\times(0,1)$. A localized square-root harmonic mode has zero Dirichlet
 trace to the right of the junction and zero normal derivative to its left.
 The weak equation holds against all energy tests with homogeneous essential trace.
+Adding any bounded advective wind changes the volume load by an $L^2$ term.
 The example concerns a boundary-condition transition on a flat side in the mixed
 regularity setting of §7.3.4 of [elman2014finite].
 -/
@@ -1154,6 +1155,152 @@ theorem flatMixedJunctionMixedH2Obstruction :
       ¬ ∃ w : SobolevEuclidean 2 2 2 D, fn w =ᵐ[volD] fn u := by
   obtain ⟨u, hu, hD, _, hf, _, h₂⟩ := flatMixedJunctionH2Obstruction
   exact ⟨u, hu, hD, hf, fun v hv ↦ flatMixedJunctionForce_weak_mixed u v hu hv, h₂⟩
+
+section Advection
+
+open Chapter06
+open scoped InnerProductSpace
+
+local notation "H₁" => SobolevEuclidean 2 1 2 D
+
+/-- The physical scaled Poisson load plus the bounded wind applied to the
+classical gradient in the open rectangle. -/
+def flatMixedJunctionAdvectiveForce (ε : ℝ) (wind : V → V) (x : V) : ℝ :=
+  ε * flatMixedJunctionForce x + ⟪wind x, gradient flatMixedJunctionField x⟫_ℝ
+
+private theorem junctionWeakGradient_eq (u : H₁)
+    (hu : fn u =ᵐ[volD] flatMixedJunctionField) :
+    gradFn u =ᵐ[volD] gradient flatMixedJunctionField := by
+  have hd (i : Fin 2) := Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn D
+    (field_C2.of_le (by decide)) hu i
+  filter_upwards [ae_all_iff.2 hd] with x hx
+  ext i
+  rw [gradFn_apply, hx i, ← inner_gradient_left, EuclideanSpace.inner_single_right,
+    conj_trivial, one_mul]
+
+private def junctionAdvectionLoad (ε : ℝ) {wind : V → V} (hw : MemLp wind ⊤ volD)
+    (u : H₁) : poissonL2 D :=
+  ε • flatMixedJunctionForce_memL2.toLp flatMixedJunctionForce +
+    windDerivative D (hw.toLp wind) u
+
+private theorem junctionAdvectionLoad_ae (ε : ℝ) {wind : V → V} (hw : MemLp wind ⊤ volD)
+    (u : H₁) (hu : fn u =ᵐ[volD] flatMixedJunctionField) :
+    (junctionAdvectionLoad ε hw u : V → ℝ) =ᵐ[volD] flatMixedJunctionAdvectiveForce ε wind := by
+  let f₀ := flatMixedJunctionForce_memL2.toLp flatMixedJunctionForce
+  let d := windDerivative D (hw.toLp wind) u
+  change ((ε • f₀ + d : poissonL2 D) : V → ℝ) =ᵐ[volD] _
+  filter_upwards [Lp.coeFn_add (ε • f₀) d, Lp.coeFn_smul ε f₀,
+    flatMixedJunctionForce_memL2.coeFn_toLp, coeFn_windDerivative D (hw.toLp wind) u,
+    hw.coeFn_toLp, junctionWeakGradient_eq u hu] with x h₁ h₂ h₀ hd hw' hg
+  rw [flatMixedJunctionAdvectiveForce, h₁, Pi.add_apply, h₂, Pi.smul_apply, smul_eq_mul,
+    h₀, hd, hw', hg]
+
+/-- A bounded physical wind contributes only an $L^2$ volume load. -/
+theorem flatMixedJunctionAdvectiveForce_memL2 (ε : ℝ) {wind : V → V}
+    (hw : MemLp wind ⊤ volD) : MemLp (flatMixedJunctionAdvectiveForce ε wind) 2 volD := by
+  obtain ⟨u, hu⟩ := flatMixedJunctionField_memH1.exists_sobolevMultiIndex
+  exact (Lp.memLp (junctionAdvectionLoad ε hw u)).ae_eq (junctionAdvectionLoad_ae ε hw u hu)
+
+/-- The physical weak equation holds for all mixed energy tests. The natural
+condition is homogeneous diffusion flux, as in the primal convection–diffusion form. -/
+theorem flatMixedJunctionAdvectiveForce_weak_mixed (ε : ℝ) {wind : V → V}
+    (hw : MemLp wind ⊤ volD) (u v : H₁) (hu : fn u =ᵐ[volD] flatMixedJunctionField)
+    (hv : poissonBoundaryTrace T flatMixedJunctionDirichlet v = 0) :
+    convectionDiffusionForm D ε (hw.toLp wind) u v =
+      ∫ x in (D : Set V), flatMixedJunctionAdvectiveForce ε wind x * fn v x := by
+  let f₀ := flatMixedJunctionForce_memL2.toLp flatMixedJunctionForce
+  have hf : (∫ x in (D : Set V), flatMixedJunctionForce x * fn v x) =
+      ⟪f₀, poissonVolumeValue v⟫_ℝ := by
+    rw [poissonL2_inner]
+    exact integral_congr_ae (flatMixedJunctionForce_memL2.coeFn_toLp.symm.mul EventuallyEq.rfl)
+  rw [convectionDiffusionForm_apply, flatMixedJunctionForce_weak_mixed u v hu hv, hf,
+    convectionForm_apply_inner, ← real_inner_smul_left, ← inner_add_left]
+  change ⟪junctionAdvectionLoad ε hw u, poissonVolumeValue v⟫_ℝ = _
+  rw [poissonL2_inner]
+  exact integral_congr_ae ((junctionAdvectionLoad_ae ε hw u hu).mul EventuallyEq.rfl)
+
+/-- The same singular energy field has an $L^2$ convection–diffusion load for
+every bounded physical wind. Its normal derivative has zero Sobolev trace on
+shorter rectangles exhausting the natural segment. -/
+theorem flatMixedJunctionAdvectiveH2Obstruction (ε : ℝ) {wind : V → V}
+    (hw : MemLp wind ⊤ volD) :
+    ∃ u : H₁,
+      fn u =ᵐ[volD] flatMixedJunctionField ∧
+      poissonBoundaryTrace T flatMixedJunctionDirichlet u = 0 ∧
+      MemLp (flatMixedJunctionAdvectiveForce ε wind) 2 volD ∧
+      (∀ v : H₁, poissonBoundaryTrace T flatMixedJunctionDirichlet v = 0 →
+        convectionDiffusionForm D ε (hw.toLp wind) u v =
+          ∫ x in (D : Set V), flatMixedJunctionAdvectiveForce ε wind x * fn v x) ∧
+      (∀ (a : ℝ) (ha : 0 < a), a < 1 →
+        ∃ U : SobolevEuclidean 2 2 2 (rectangularCavity a 1),
+          fn U =ᵐ[volume.restrict (rectangularCavity a 1 : Set V)] fn u ∧
+          poissonBoundaryTrace (rectangularCavity_traceFamily ha zero_lt_one)
+            (CavityWall.bottom.face a 1)
+            (-(partialDeriv ℝ b 2 (rectangularCavity a 1) volume 1 U)) = 0) ∧
+      ¬ ∃ U : SobolevEuclidean 2 2 2 D, fn U =ᵐ[volD] fn u := by
+  obtain ⟨u, hu, hD, _, _, h₂⟩ := flatMixedJunctionMixedH2Obstruction
+  refine ⟨u, hu, hD, flatMixedJunctionAdvectiveForce_memL2 ε hw,
+    fun v hv ↦ flatMixedJunctionAdvectiveForce_weak_mixed ε hw u v hu hv, ?_, h₂⟩
+  intro a ha ha'
+  obtain ⟨U, hU, hN⟩ := flatMixedJunctionField_neumann_trace ha ha'
+  have hsub : (rectangularCavity a 1 : Set V) ⊆ (D : Set V) := fun _ hx ↦
+    ⟨⟨hx.1.1, hx.1.2.trans (ha'.trans (by norm_num))⟩, hx.2⟩
+  exact ⟨U, hU.trans (ae_mono (Measure.restrict_mono hsub le_rfl) hu.symm), hN⟩
+
+private theorem flatMixedJunction_poincare :
+    ∃ P > (0 : ℝ), ∀ v : H₁, poissonBoundaryTrace T flatMixedJunctionDirichlet v = 0 →
+      ‖v‖ ≤ P * gradNorm v := by
+  obtain ⟨P, hP, _, hp⟩ := rectangularCavity_H1Poincare two_pos_real zero_lt_one .lateral
+  refine ⟨P, hP, fun v hv ↦ ?_⟩
+  have hs : cavityThermalDirichlet 2 1 .lateral ⊆ flatMixedJunctionDirichlet := by
+    intro x hx
+    exact Or.inl (Or.inl hx)
+  have ht : poissonBoundaryTrace T (cavityThermalDirichlet 2 1 .lateral) v = 0 := by
+    apply Lp.eq_zero_iff_ae_eq_zero.2
+    apply (poissonBoundaryTrace_ae_eq T _ v).trans
+    apply ae_mono (Measure.restrict_mono hs le_rfl)
+    exact (poissonBoundaryTrace_ae_eq T _ v).symm.trans (Lp.eq_zero_iff_ae_eq_zero.1 hv)
+  have h := hp v ht
+  rwa [Elliptic.dirichletForm_self_eq_gradNorm_sq, Real.sqrt_sq (gradNorm_nonneg _)] at h
+
+/-- A physical Poincaré constant gives uniqueness of the mixed weak solution
+when the wind norm is small relative to the diffusivity. This applies to the
+singular solution above with its actual $L^2$ load. -/
+theorem flatMixedJunctionAdvective_uniqueness :
+    ∃ P > (0 : ℝ), ∀ (ε : ℝ) (w : Lp V ⊤ volD), P * ‖w‖ < ε →
+      ∀ u v : H₁, poissonBoundaryTrace T flatMixedJunctionDirichlet u = 0 →
+        poissonBoundaryTrace T flatMixedJunctionDirichlet v = 0 →
+        (∀ z : H₁, poissonBoundaryTrace T flatMixedJunctionDirichlet z = 0 →
+          convectionDiffusionForm D ε w u z = convectionDiffusionForm D ε w v z) →
+        u = v := by
+  obtain ⟨P, hP, hp⟩ := flatMixedJunction_poincare
+  refine ⟨P, hP, fun ε w hε u v hu hv he ↦ ?_⟩
+  let err := u - v
+  have ht : poissonBoundaryTrace T flatMixedJunctionDirichlet err = 0 := by
+    change poissonBoundaryTrace T flatMixedJunctionDirichlet (u - v) = 0
+    rw [map_sub, hu, hv, sub_zero]
+  have h : convectionDiffusionForm D ε w err err = 0 := by
+    change convectionDiffusionForm D ε w (u - v) err = 0
+    rw [map_sub (convectionDiffusionForm D ε w), sub_apply, he err ht, sub_self]
+  rw [convectionDiffusionForm_apply, Elliptic.dirichletForm_self_eq_gradNorm_sq] at h
+  have hf : ε * gradNorm err ^ 2 ≤ (P * ‖w‖) * gradNorm err ^ 2 := by
+    calc
+      _ = -convectionForm D w err err := by linarith only [h]
+      _ ≤ |convectionForm D w err err| := neg_le_abs _
+      _ ≤ ‖w‖ * gradNorm err * ‖poissonVolumeValue err‖ := abs_convectionForm_le D w err err
+      _ ≤ ‖w‖ * gradNorm err * (P * gradNorm err) :=
+        mul_le_mul_of_nonneg_left ((norm_fnL_apply_le err).trans (hp err ht))
+          (mul_nonneg (norm_nonneg w) (gradNorm_nonneg err))
+      _ = _ := by ring
+  have hg : gradNorm err = 0 := by
+    by_contra hne
+    exact (not_lt_of_ge hf) (mul_lt_mul_of_pos_right hε (sq_pos_of_ne_zero hne))
+  have hzero := hp err ht
+  rw [hg, mul_zero, norm_le_zero_iff] at hzero
+  exact sub_eq_zero.1 hzero
+
+end Advection
+
 
 end
 
