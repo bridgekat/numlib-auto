@@ -118,13 +118,17 @@ exactly into restricted exterior-face loads, including boundary portions
 that meet part of a face. On physical tetrahedra the quadratic nodal
 velocity and affine nodal pressure have the required broken Sobolev
 representatives. The cell traction is the sum over the four physical
-facet integrals. The mesh-wide tetrahedral jump form, oblique brick
-trace and jump constructions, and further polygonal classes remain open.
+facet integrals. The physical tetrahedral incidence involution yields
+matching test traces, interior half-jumps, and full exterior tractions.
+The jump form holds on Sobolev extension domains. A global tetrahedral
+boundary trace, oblique brick trace and jump constructions, and further
+polygonal classes remain open.
 '''
 deps = ["equation_8_63_mixed", "equation_8_63_rectangular", "equation_8_63_parallelogram_sides",
         "navierStokes_mixed_parallelogram_q1pzero_weighted_of_nonsingular",
         "navierStokesPartitionResidual_eq_weak", "equation_8_63_affine_bricks", "equation_8_63_cartesian_knots",
-        "equation_8_63_cartesian_knots_mixed_boundary", "equation_8_63_tetrahedral_p2p1"]
+        "equation_8_63_cartesian_knots_mixed_boundary", "equation_8_63_tetrahedral_p2p1",
+        "equation_8_63_tetrahedral_jumps"]
 
 [[node]]
 id = "lemma_8_10"

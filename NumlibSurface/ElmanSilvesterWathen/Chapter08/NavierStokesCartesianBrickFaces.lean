@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Sobolev.Boundary.TraceComparison
+import Numlib.MeasureTheory.Integral.Bochner.Involution
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.BrickPhysicalTraceFamily
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.NavierStokesBrickResidual
 
@@ -92,25 +93,9 @@ theorem navierStokesCartesianBrick_facePairing_eq
   have hs (e : E) : MemLp (s e) 2 λ[e] :=
     (Lp.memLp (cellTrace C e v)).mono_measure ((C e.1).faceMeasure_le_surfaceMeasure e.2)
   calc
-    _ = ∑ e : E, (a e + a (F.partner e)) / 2 := by
-      refine Finset.sum_congr rfl fun e _ => ?_
-      have h := navierStokesCartesianBrick_faceTrace_partner C F hd e v
-      have hm : MemLp (τ (F.partner e)) 2 λ[e] := (F.measure_eq e).symm ▸ hτ (F.partner e)
-      have hc : (∫ x, τ (F.partner e) x * s e x ∂λ[e]) = a (F.partner e) := by
-        unfold a
-        rw [← F.measure_eq e]
-        exact integral_congr_ae (EventuallyEq.rfl.mul h.symm)
-      change (∫ x, ((τ e x + τ (F.partner e) x) / 2) * s e x ∂λ[e]) = _
-      simp_rw [div_mul_eq_mul_div, add_mul]
-      rw [integral_div]
-      congr 1
-      calc
-        _ = a e + ∫ x, τ (F.partner e) x * s e x ∂λ[e] :=
-          integral_add ((hτ e).integrable_mul (hs e)) (hm.integrable_mul (hs e))
-        _ = _ := by rw [hc]
-    _ = ∑ e : E, a e := by
-      rw [← Finset.sum_div, Finset.sum_add_distrib, Equiv.sum_comp F.partner a]
-      ring
+    _ = ∑ e : E, a e :=
+      sum_integral_average_mul_eq F.partner (fun e : E => λ[e]) τ s (fun e => (F.measure_eq e).symm)
+        (fun e => navierStokesCartesianBrick_faceTrace_partner C F hd e v) hτ hs
     _ = _ := by
       rw [Fintype.sum_prod_type a]
       exact Finset.sum_congr rfl fun i _ =>

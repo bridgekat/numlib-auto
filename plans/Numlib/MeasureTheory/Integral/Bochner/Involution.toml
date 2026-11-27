@@ -1,0 +1,5 @@
+namespace = 'MeasureTheory'
+
+[[node]]
+id = 'sum_integral_average_mul_eq'
+source = 'elman2014finite, equations (8.62)–(8.63), paired physical facet traces'

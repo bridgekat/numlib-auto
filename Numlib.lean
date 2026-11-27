@@ -789,6 +789,7 @@ import Numlib.MeasureTheory.Function.LpSpace.KolmogorovRiesz
 import Numlib.MeasureTheory.Function.LpSpace.Order
 import Numlib.MeasureTheory.Integral.AxisBox
 import Numlib.MeasureTheory.Integral.Bochner.Basic
+import Numlib.MeasureTheory.Integral.Bochner.Involution
 import Numlib.MeasureTheory.Integral.Bochner.Set
 import Numlib.MeasureTheory.Integral.IntegrableOn
 import Numlib.MeasureTheory.Integral.IntervalIntegral
