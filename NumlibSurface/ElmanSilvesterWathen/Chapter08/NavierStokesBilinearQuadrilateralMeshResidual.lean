@@ -315,7 +315,7 @@ variable [Fintype I]
 private abbrev InteriorIncidence := {a : Slot // IsInterior M a}
 local notation "J" => InteriorIncidence M
 
-local instance : Fintype J := Fintype.ofFinite _
+local instance bilinearQuadrilateralInteriorIncidenceFintype : Fintype J := Fintype.ofFinite _
 
 private theorem sum_incidence (F : Slot → ℝ) :
     (∑ a : Slot, F a) = (∑ a : J, F a.val) + ∑ e : E, F e.val := by
