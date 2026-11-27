@@ -15,3 +15,7 @@ source = 'elman2014finite, Theorem 9.9, fitted Sobolev skew PCD spectrum'
 [[node]]
 id = 'fittedRectanglePCD_skew_smallWind_outerGMRES'
 source = 'elman2014finite, §§9.2 and 9.4, weighted outer skew PCD GMRES'
+
+[[node]]
+id = 'fittedRectanglePCD_skew_smallWind_outerInputs'
+source = 'elman2014finite, §§9.2 and 9.4, fixed inexact skew PCD solves'

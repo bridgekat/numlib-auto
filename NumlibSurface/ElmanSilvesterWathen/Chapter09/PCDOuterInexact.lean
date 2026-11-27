@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Matrix.MMatrix
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PCDOuterInexactApply
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 
 /-!
 # Certified outer GMRES under fixed inexact triangular PCD application
@@ -289,6 +290,42 @@ theorem pcdOuterInexactGMRES_of_factors {F₀ F : Matrix n n ℝ} {B : Matrix m 
     (pcdOuterNumericalRangeScaling_isUnit h.viscous_posDef h.mass_posDef ha) ha ha₁ hnorm
     (pcdOuterOseen_weightedQuadratic h.viscous_posDef h.mass_posDef B ha ha₁ h.wind_small
       h.schur_rayleigh h.momentum_defect hGM) hdef
+
+
+set_option maxHeartbeats 3200000 in
+-- Use the same actual pressure factors in the outer tolerance and in the inverse action.
+/-- A fixed approximate application of the diffusion and mass solves can
+be used in the outer PCD iteration with separate factor norm tolerances. -/
+theorem PCDOseenOuterInputs.inexactPressureFactors
+    {F₀ F : Matrix n n ℝ} {B : Matrix m n ℝ}
+    {P₀ Q Ap Fp : Matrix m m ℝ} {a δ : ℝ}
+    (h : PCDOseenOuterInputs F₀ F B P₀ (pressureConvectionDiffusionPreconditioner Q Fp Ap) a δ)
+    (X : Matrix n n ℝ) (Ahat Qhat : Matrix m m ℝ) {ev ea em : ℝ}
+    (hv : ‖CFC.sqrt F₀ * (X - F⁻¹) * CFC.sqrt F₀‖ ≤ ev)
+    (ha : ‖CFC.sqrt P₀ * Ahat * Ap * (CFC.sqrt P₀)⁻¹ - 1‖ ≤ ea)
+    (hm : ‖(CFC.sqrt P₀)⁻¹ * Q * Qhat * CFC.sqrt P₀ - 1‖ ≤ em)
+    (htol : (16 + 192 / a) * ev + 16 * (ea + em + ea * em) ≤ a / 8) :
+    PCDInexactOuterGMRESBound (navierStokesSystemMatrix F B 0)
+      (pcdOuterNumericalRangeScaling F₀ P₀ a)
+      (pcdInexactTriangularApply B X (Ahat * Fp * Qhat))
+      (√(1 - a ^ 2 / 4096)) := by
+  let S := CFC.sqrt P₀
+  let P := pressureConvectionDiffusionPreconditioner Q Fp Ap
+  have hprod : IsUnit (Q * Fp⁻¹ * Ap) := h.pressure_isUnit
+  have hleft : IsUnit (Q * Fp⁻¹) := isUnit_of_mul_isUnit_left hprod
+  have hAp : IsUnit Ap := isUnit_of_mul_isUnit_right hprod
+  have hFp : IsUnit Fp := isUnit_nonsing_inv_iff.mp (isUnit_of_mul_isUnit_right hleft)
+  have hQ : IsUnit Q := isUnit_of_mul_isUnit_left hleft
+  have hS : IsUnit S := (pcdOuterSqrt_spec h.mass_posDef).1
+  have hInv : P⁻¹ = Ap⁻¹ * Fp * Q⁻¹ :=
+    pressureConvectionDiffusionPreconditioner_inv Q Fp Ap hQ hFp hAp
+  have hnorm : ‖S * (Ap⁻¹ * Fp * Q⁻¹) * S‖ ≤ 2 := by
+    rw [← hInv]
+    exact h.pressure_inv_norm_le
+  have hP : ‖S * (Ahat * Fp * Qhat - P⁻¹) * S‖ ≤ 2 * (ea + em + ea * em) := by
+    rw [hInv]
+    exact pcdInexactPressureApply_normalized_bound Ap Fp Q Ahat Qhat S hAp hQ hS ha hm hnorm
+  exact pcdOuterInexactGMRES_of_factors h X _ hv hP (by linarith only [htol])
 
 end
 end ElmanSilvesterWathen.Chapter09

@@ -23,3 +23,7 @@ source = "elman2014finite, §9.3.4, individual tolerances sufficient for the joi
 [[node]]
 id = "pcdOuterInexactGMRES_of_factors"
 source = "elman2014finite, (9.8) and §9.3.4, physical residual rate under normalized solve errors"
+
+[[node]]
+id = 'PCDOseenOuterInputs.inexactPressureFactors'
+source = 'elman2014finite, §§9.2 and 9.4, fixed inexact skew PCD solves'

@@ -95,21 +95,7 @@ theorem triangularPCD_inexact_outerGMRES_pressureFactors
       (pcdOuterNumericalRangeScaling F₀ P₀ a)
       (pcdInexactTriangularApply Bq X (Ahat * Fp * Qhat))
       (√(1 - a ^ 2 / 4096)) := by
-  have hprod : IsUnit (Q[T] * (Fp)⁻¹ * Ap) := h.pressure_isUnit
-  have hAp : IsUnit Ap := isUnit_of_mul_isUnit_right hprod
-  have hFp : IsUnit Fp := isUnit_nonsing_inv_iff.mp
-    (isUnit_of_mul_isUnit_right (isUnit_of_mul_isUnit_left hprod))
-  have hQ : IsUnit Q[T] := (triangularPCDQuotientMass_posDef T).isUnit
-  have hS : IsUnit S := (pcdOuterSqrt_spec h.mass_posDef).1
-  have hInv : (P)⁻¹ = (Ap)⁻¹ * Fp * (Q[T])⁻¹ :=
-    pressureConvectionDiffusionPreconditioner_inv Q[T] Fp Ap hQ hFp hAp
-  have hnorm : ‖S * ((Ap)⁻¹ * Fp * (Q[T])⁻¹) * S‖ ≤ 2 := by
-    rw [← hInv]
-    exact h.pressure_inv_norm_le
-  have hP : ‖S * (Ahat * Fp * Qhat - (P)⁻¹) * S‖ ≤ 2 * (ea + em + ea * em) := by
-    rw [hInv]
-    exact pcdInexactPressureApply_normalized_bound Ap Fp Q[T] Ahat Qhat S hAp hQ hS ha hm hnorm
-  exact pcdOuterInexactGMRES_of_factors h X _ hv hP (by linarith only [htol])
+  exact h.inexactPressureFactors X Ahat Qhat hv ha hm htol
 
 end PressureFactors
 

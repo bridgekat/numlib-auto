@@ -1,0 +1,5 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'fittedRectanglePCD_skew_inexact_outerGMRES'
+source = 'elman2014finite, §§9.2 and 9.4, fixed inexact skew PCD solves'
