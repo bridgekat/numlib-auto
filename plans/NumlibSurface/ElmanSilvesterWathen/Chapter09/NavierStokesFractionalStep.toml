@@ -44,8 +44,12 @@ momentum defect for this estimate. For an H² continuum correction,
 weak divergence and the physical normal trace determine the pressure
 Poisson equation and its Neumann datum. Equal intermediate and final
 normal velocities give homogeneous Neumann data, and impermeability of
-the final velocity gives the weak Dirichlet-form equation. For conforming
-pressure, the discrete mass correction gives the weak gradient pairing
+the final velocity gives the weak Dirichlet-form equation. On connected
+bounded Sobolev extension domains the weak Neumann solve has a unique
+mean-zero pressure for any L² intermediate velocity and nonzero step.
+The kinetic energy is the sum of the squared norms of the corrected
+velocity and its gradient correction. For conforming pressure, the
+discrete mass correction gives the weak gradient pairing
 minus the physical natural-boundary pressure flux. On impermeable
 velocity spaces it is the L² projection of the weak pressure gradient.
 The shifted intermediate equation and the exact mass correction give
@@ -66,6 +70,7 @@ finite-element families remains open for the first-order estimate.
 deps = ['navierStokesFractionalStep_fixedGrid_globalTimeError',
         'navierStokesFractionalStep_comparisonDefect_of_semidiscrete',
         'fractionalStepPressure_poisson_and_normal', 'fractionalStepPressure_weakNeumann',
+        'fractionalStepWeakNeumann_pressure',
         'fractionalStepMassCorrection_pairing', 'fractionalStepMassCorrection_projectedGradient',
         'fractionalStepEnergy_physical_firstOrder',
         'ElmanSilvesterWathen.Chapter08.navierStokesLaggedConvectionDifference_le',

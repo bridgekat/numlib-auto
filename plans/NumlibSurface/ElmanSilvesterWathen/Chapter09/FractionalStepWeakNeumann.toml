@@ -1,0 +1,37 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'fractionalStepWeakGradient'
+source = 'elman2014finite, discussion after equation (9.81), weak Neumann projection'
+
+[[node]]
+id = 'fractionalStepWeakGradient_inner'
+source = 'elman2014finite, discussion after equation (9.81), weak Neumann projection'
+
+[[node]]
+id = 'fractionalStepPressureMean'
+source = 'elman2014finite, discussion after equation (9.81), weak Neumann projection'
+
+[[node]]
+id = 'fractionalStepPressureMean_apply'
+source = 'elman2014finite, discussion after equation (9.81), weak Neumann projection'
+
+[[node]]
+id = 'fractionalStepMeanZeroPressure'
+source = 'elman2014finite, discussion after equation (9.81), weak Neumann projection'
+
+[[node]]
+id = 'fractionalStepWeakNeumann_existsUnique'
+source = 'elman2014finite, discussion after equation (9.81), weak Neumann projection'
+
+[[node]]
+id = 'fractionalStepMeanZeroPressure_poincare'
+source = 'elman2014finite, discussion after equation (9.81), weak Neumann projection'
+
+[[node]]
+id = 'fractionalStepWeakNeumann_existsUnique_ofExtension'
+source = 'elman2014finite, discussion after equation (9.81), weak Neumann projection'
+
+[[node]]
+id = 'fractionalStepWeakNeumann_pressure'
+source = 'elman2014finite, discussion after equation (9.81), weak Neumann projection'
