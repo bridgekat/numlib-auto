@@ -1020,6 +1020,7 @@ import Numlib.Variational.PLaplacianEnergy
 import Numlib.Variational.ProjectionMethod
 import Numlib.Variational.CompactGalerkinConsistency
 import Numlib.Variational.CompactGalerkinStability
+import Numlib.Variational.CompactGalerkinProjection
 import Numlib.Variational.NonlinearGalerkin
 import Numlib.Variational.QuadraticSymmetryBreaking
 import Numlib.Variational.QuadraticSymmetryBranches

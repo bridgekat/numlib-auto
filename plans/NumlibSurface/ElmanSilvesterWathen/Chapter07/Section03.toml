@@ -56,13 +56,18 @@ desc = """
 Compact physical embedding into L² makes the bounded-wind lower-order form
 compact. A trivial continuous kernel and conforming density give eventual
 uniform discrete inf-sup stability and unique finite Galerkin solves.
+With a symmetric reference form, the lower-order operator tends to zero
+in norm on the complementary Galerkin projection. The actual exact
+convection–diffusion coarse correction approaches the symmetric reference
+correction in physical H¹ operator norm on a dense conforming hierarchy.
 Establish Wang's V-cycle estimate beyond the coercive square case.
 Derive the discrete approximation and smoothing-loss bounds or the corresponding
 nonsymmetric replacements under his minimal regularity assumptions. Prove the
 1−1/(CJ) factor and relate C and J to the book's diffusivity and mesh-width bound.
 """
 deps = ["convectionDiffusionPerturbation_weak", "convectionDiffusionDivergent_vCycle_bound",
-        "convectionDiffusion_galerkin_infSup_of_compactEmbedding"]
+        "convectionDiffusion_galerkin_infSup_of_compactEmbedding",
+        "convectionDiffusion_galerkinProjection_close"]
 
 [[node]]
 id = "convectionDiffusionOutflowHessianRegularity_variableWind"

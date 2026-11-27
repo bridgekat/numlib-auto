@@ -1,0 +1,13 @@
+namespace = 'SesqForm'
+
+[[node]]
+id = 'norm_galerkinProjection_sub_le'
+source = 'elman2014finite, §7.3.4, exact coarse Galerkin correction'
+
+[[node]]
+id = 'tendsto_galerkinProjection_defect_of_isCompactOperator'
+source = 'elman2014finite, §7.3.4, exact coarse Galerkin correction'
+
+[[node]]
+id = 'exists_eventually_galerkinProjection_close_of_isCompactOperator'
+source = 'elman2014finite, §7.3.4, exact coarse Galerkin correction'

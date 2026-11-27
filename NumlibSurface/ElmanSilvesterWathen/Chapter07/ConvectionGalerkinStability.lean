@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Variational.CompactGalerkinStability
+import Numlib.Variational.CompactGalerkinProjection
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.ConvectionMultigridGeometry
 
 /-! # Coarse Galerkin solvability for the convection–diffusion splitting -/
@@ -133,6 +133,56 @@ theorem convectionDiffusion_galerkin_infSup_of_compactEmbedding
     a b (lt_min hε zero_lt_one) ha hb hk K hK
   refine ⟨β, hβ, ?_⟩
   simpa only [hsum] using hβJ
+
+/-- The physical reaction–diffusion reference form is symmetric. -/
+theorem convectionDiffusionReferenceForm_symmetric (ε : ℝ) (u v : H) :
+    convectionDiffusionReferenceForm Ω ε u v = convectionDiffusionReferenceForm Ω ε v u := by
+  simp only [convectionDiffusionReferenceForm, add_apply, smul_apply, smul_eq_mul,
+    volumeMassForm_apply]
+  have h : Elliptic.dirichletForm Ω u v = Elliptic.dirichletForm Ω v u := by
+    simpa using Elliptic.dirichletForm_isHermitian Ω u v
+  rw [h, real_inner_comm (I₂ u) (I₂ v)]
+
+set_option maxHeartbeats 2700000 in
+-- Apply the norm comparison on the actual closed Sobolev test space.
+/-- The exact convection–diffusion Galerkin correction approaches the
+symmetric reaction–diffusion correction in $H^1$ operator norm for
+conforming finite-dimensional spaces that approximate every energy
+vector. The domain needs only the extension property and finite measure. -/
+theorem convectionDiffusion_galerkinProjection_close
+    (hExt : IsSobolevExtensionDomain d 2 Ω) (hμ : volume (Ω : Set V) ≠ ⊤)
+    {ε : ℝ} (hε : 0 < ε) (w : W)
+    (X : Submodule ℝ H) [CompleteSpace X]
+    (hker : ∀ u : X, (∀ v : X, convectionDiffusionForm Ω ε w u v = 0) → u = 0)
+    (K : ℕ → Submodule ℝ X) [∀ j, FiniteDimensional ℝ (K j)]
+    (hK : ∀ (u : X) (δ : ℝ), 0 < δ → ∀ᶠ j in atTop, ∃ v ∈ K j, ‖u - v‖ < δ) :
+    let a : SesqForm ℝ X := (convectionDiffusionReferenceForm Ω ε).restrict X
+    let l : SesqForm ℝ X := (convectionDiffusionForm Ω ε w).restrict X
+    ∃ R : ℕ → X →L[ℝ] X, (∀ j x, R j x ∈ K j) ∧
+      (∀ (j : ℕ) (x : X) (v : K j), a (R j x) v = a x v) ∧
+      ∀ δ > 0, ∀ᶠ j in atTop, ∃ P : X →L[ℝ] X,
+        (∀ x, P x ∈ K j) ∧ (∀ (x : X) (v : K j), l (P x) v = l x v) ∧ ‖P - R j‖ < δ := by
+  intro a l
+  let b : SesqForm ℝ X := (convectionDiffusionLowerOrderForm Ω w).restrict X
+  have hsum : a + b = l := by
+    ext u v
+    change (convectionDiffusionReferenceForm Ω ε + convectionDiffusionLowerOrderForm Ω w)
+      (u : H) (v : H) = convectionDiffusionForm Ω ε w (u : H) (v : H)
+    rw [convectionDiffusionReferenceForm_add_lowerOrder Ω ε w]
+  have hI : IsCompactOperator I₂ := by
+    let : Fact (1 ≤ ((2 : NNReal) : ℝ≥0∞)) := ⟨by norm_num⟩
+    have h := (SobolevEuclidean.isCompactEmbedding_toLp_self_of_isSobolevExtensionDomain
+      (p := 2) hExt hμ).isCompactOperator
+    rwa [toLpₗ_self] at h
+  have ha : a.IsCoerciveWith (min ε 1) :=
+    (convectionDiffusionReferenceForm_coercive Ω ε).restrict X
+  have hsym (u v : X) : a u v = a v u :=
+    convectionDiffusionReferenceForm_symmetric Ω ε u v
+  have hk : ∀ u : X, (∀ v : X, (a + b) u v = 0) → u = 0 := by
+    simpa only [hsum, l, SesqForm.restrict_apply] using hker
+  have h := SesqForm.exists_eventually_galerkinProjection_close_of_isCompactOperator
+    a b (lt_min hε zero_lt_one) ha hsym (lowerOrderForm_restrict_isCompact Ω hI w X) hk K hK
+  simpa only [hsum] using h
 
 end
 
