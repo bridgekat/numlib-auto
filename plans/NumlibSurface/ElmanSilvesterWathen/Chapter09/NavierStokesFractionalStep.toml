@@ -64,8 +64,11 @@ mass-inverse comparison pressure correction and the dual-stiffness
 consistency bound control the shifted defect. A uniform physical L²
 pressure-gradient bound gives a global half-order mass-norm estimate
 for impermeable test spaces with a conforming comparison pressure.
-Uniform stiffness control of the pressure correction for general
-finite-element families remains open for the first-order estimate.
+On no-slip spaces approximating a conforming pressure gradient in
+mass, a nonzero gradient trace rules out uniform Sobolev bounds for
+the actual mass correction. Affine pressures can have this nonzero
+trace for any constant gauge shift. The mesh-uniform first-order
+time error under compatible physical hypotheses remains open.
 '''
 deps = ['navierStokesFractionalStep_fixedGrid_globalTimeError',
         'navierStokesFractionalStep_comparisonDefect_of_semidiscrete',
@@ -75,4 +78,6 @@ deps = ['navierStokesFractionalStep_fixedGrid_globalTimeError',
         'fractionalStepEnergy_physical_firstOrder',
         'ElmanSilvesterWathen.Chapter08.navierStokesLaggedConvectionDifference_le',
         'fractionalStepVectorConvection_difference_le', 'fractionalStepShiftedDefect_le',
-        'fractionalStepEnergy_global_of_massDualPressure', 'fractionalStepMassDualPressure_le']
+        'fractionalStepEnergy_global_of_massDualPressure', 'fractionalStepMassDualPressure_le',
+        'fractionalStepMassCorrection_no_uniformBound',
+        'fractionalStepAffinePressure_gradient_trace_ne_zero']

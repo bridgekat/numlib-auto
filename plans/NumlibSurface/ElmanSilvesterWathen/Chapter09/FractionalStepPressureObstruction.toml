@@ -1,0 +1,21 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'fractionalStepPressureGradient_massPairing'
+source = 'elman2014finite, discussion after equation (9.81), no-slip pressure correction'
+
+[[node]]
+id = 'fractionalStepPressureGradient_no_uniformBound'
+source = 'elman2014finite, discussion after equation (9.81), no-slip pressure correction'
+
+[[node]]
+id = 'fractionalStepMassCorrection_bestApprox'
+source = 'elman2014finite, discussion after equation (9.81), no-slip pressure correction'
+
+[[node]]
+id = 'fractionalStepMassCorrection_no_uniformBound'
+source = 'elman2014finite, discussion after equation (9.81), no-slip pressure correction'
+
+[[node]]
+id = 'fractionalStepAffinePressure_gradient_trace_ne_zero'
+source = 'elman2014finite, discussion after equation (9.81), no-slip pressure correction'
