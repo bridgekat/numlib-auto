@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter02.KuhnTetrahedra"
+
+[[node]]
+id = "mem_cell"
+source = "elman2014finite, §2.5.2, ordered physical tetrahedra in a uniform box"
+
+[[node]]
+id = "mem_closure_cell"
+source = "elman2014finite, §2.5.2, closed ordered tetrahedra"
+
+[[node]]
+id = "closure_unitCube_eq"
+source = "elman2014finite, §2.5.2, closed partition of the unit cube"
+
+[[node]]
+id = "pairwise_disjoint_cell"
+source = "elman2014finite, §2.5.2, tetrahedral interiors are disjoint"
+
+[[node]]
+id = "cell_uniform_scale"
+source = "elman2014finite, §2.5.1, physical uniform tetrahedral diameter and inball"

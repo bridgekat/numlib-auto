@@ -1,0 +1,5 @@
+namespace = "ElmanSilvesterWathen.Chapter02.KuhnTetrahedra"
+
+[[node]]
+id = "exists_coarse_cell_containing"
+source = "elman2014finite, (2.42), actual tetrahedral containment under uniform integral stride"

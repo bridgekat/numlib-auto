@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter02.KuhnTetrahedra"
+
+[[node]]
+id = "hierarchy"
+source = "elman2014finite, §2.5.2, concrete fitted tetrahedral hierarchy with fixed refinement stride"
+
+[[node]]
+id = "hierarchy_size_eq_mul"
+source = "elman2014finite, §2.5.2, exact adjacent-size relation for the fitted hierarchy"
+
+[[node]]
+id = "unitCube_regularOpen"
+source = "elman2014finite, §2.5.1, fixed open domain for the weak approximation estimate"
+
+[[node]]
+id = "unitCube_extension"
+source = "elman2014finite, §2.5.1, cube Sobolev extension for the physical weak approximation"
