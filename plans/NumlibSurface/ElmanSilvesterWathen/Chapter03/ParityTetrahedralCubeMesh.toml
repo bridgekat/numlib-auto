@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter03.ParityTetrahedralCube"
+
+[[node]]
+id = "shared_faces"
+source = "elman2014finite, §1.3.3, exact matching physical simplicial faces"
+
+[[node]]
+id = "mesh"
+source = "elman2014finite, §3.3.4, conforming cube tetrahedra on uniform parity grids"
+
+[[node]]
+id = "exists_coarse_cell_containing"
+source = "elman2014finite, §1.3.3, physical closed-cell inclusion under odd integer refinement"

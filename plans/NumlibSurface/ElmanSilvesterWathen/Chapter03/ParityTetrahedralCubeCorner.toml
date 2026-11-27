@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter03.ParityTetrahedralCube"
+
+[[node]]
+id = "corner_vertex_incidence"
+source = "elman2014finite, §3.3.4, only the one corner tetrahedron uses the origin at every grid size"
+
+[[node]]
+id = "corner_boundary_faces"
+source = "elman2014finite, §3.3.4, the three faces through the isolated origin lie on the fixed cube boundary"
+
+[[node]]
+id = "corner_pressure_annihilator"
+source = "elman2014finite, §3.3.4, persistent physical mean-zero P₁ pressure annihilator"
+
+[[node]]
+id = "not_positive_infsup"
+source = "elman2014finite, §3.3.4, failure of positive fixed-mesh Taylor–Hood pressure inf–sup"
+
+[[node]]
+id = "velocity_ne_bot"
+source = "elman2014finite, §3.3.4, nonzero actual homogeneous P₂ velocities on the parity grids"

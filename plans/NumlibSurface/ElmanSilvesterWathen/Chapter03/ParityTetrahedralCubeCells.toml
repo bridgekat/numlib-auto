@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter03.ParityTetrahedralCube"
+
+[[node]]
+id = "linear"
+source = "elman2014finite, §1.3.3 and §3.3.4, affine parity subdivision of each Cartesian box"
+
+[[node]]
+id = "closure_cube_eq"
+source = "elman2014finite, §1.3.3, physical closed cube coverage for every uniform side count"
+
+[[node]]
+id = "pairwise_disjoint_cell"
+source = "elman2014finite, §1.3.3, disjoint physical tetrahedron interiors"

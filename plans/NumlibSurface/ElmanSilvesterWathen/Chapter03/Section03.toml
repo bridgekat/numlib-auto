@@ -207,7 +207,13 @@ are on the boundary, so the homogeneous unenriched velocity space is zero.
 Splitting the central cell at the cube center gives a conforming eight-cell
 mesh with a nonzero homogeneous quadratic velocity space and the same
 corner pressure annihilator. Its corner is isolated in the physical
-one-ring free-midpoint graph. Further stable mesh classes remain open.
+one-ring free-midpoint graph. On the Cartesian parity subdivision, a
+reflection of every odd box makes the physical diagonals compatible.
+Odd refinement strides preserve closed-cell inclusion. Ternary grids give
+a nested shape-regular family with maximum diameter tending to zero.
+Every level has nonzero homogeneous velocity and the isolated-origin
+mean-zero pressure annihilator, so the physical inf–sup constant vanishes
+even at fixed level. Further stable mesh classes remain open.
 The normalized internal-face jump penalty on eight congruent bricks vanishes exactly on constants.
 The unstabilized cubical Q₁–P₀ interior-node transpose has pressure nullity 3k−1 for k≥2 cells per
 direction. A one-by-two-by-two unit-brick Taylor–Hood plate has only the constant pressure mode.
@@ -306,6 +312,12 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "FiveTetrahedralCube.CentroidSplit.corner_pressure_annihilator",
         "FiveTetrahedralCube.CentroidSplit.velocity_ne_bot",
         "FiveTetrahedralCube.CentroidSplit.not_facetPatchEdgeConnected",
+        "ParityTetrahedralCube.level_refines",
+        "ParityTetrahedralCube.shape_regular",
+        "ParityTetrahedralCube.cell_contains_scaled_ball",
+        "ParityTetrahedralCube.level_meshDiameter_tendsto",
+        "ParityTetrahedralCube.level_pressure_annihilator",
+        "ParityTetrahedralCube.not_positive_infsup",
         "stokesBrickMacroelementJump_self_eq_zero_iff", "stokesCubicalPressureOperator_finrank_ker",
         "stokesBrickTaylorHoodPlateAssembled_kernel", "problem_3_9_single_face_append_counterexample",
         "stokesBrickTaylorHoodScaledPlateRows_kernel", "stokesBrickTaylorHoodPlatePatch_row",
