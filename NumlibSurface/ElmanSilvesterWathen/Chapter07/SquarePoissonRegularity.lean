@@ -46,7 +46,8 @@ def poissonSquareFrequency (k : ℕ) : ℝ := ((k : ℝ) + 1) * Real.pi
 def poissonSquareAxisMode (cosine : Bool) (k : ℕ) (x : ℝ) : ℝ :=
   if cosine then Real.sqrt 2 * Real.cos (poissonSquareFrequency k * x) else sinUnitFun k x
 
-private theorem poissonSquareAxisMode_mul_integral (cosine : Bool) (j k : ℕ) :
+/-- Interval sine modes and positive-frequency cosine modes are orthonormal. -/
+theorem poissonSquareAxisMode_mul_integral (cosine : Bool) (j k : ℕ) :
     (∫ t, poissonSquareAxisMode cosine j t * poissonSquareAxisMode cosine k t ∂μI) =
       if j = k then 1 else 0 := by
   cases cosine
@@ -89,7 +90,8 @@ private theorem poissonSquareMode_eq_two_sine (j : ℕ × ℕ) (x : V) :
   linear_combination (Real.sin (((j.1 : ℝ) + 1) * Real.pi * x 0) *
     Real.sin (((j.2 : ℝ) + 1) * Real.pi * x 1)) * ht
 
-private theorem poissonSquareAxisMode_bound (a : Bool) (j : ℕ) (t : ℝ) :
+/-- Uniform pointwise amplitude of a normalized axis mode. -/
+theorem poissonSquareAxisMode_bound (a : Bool) (j : ℕ) (t : ℝ) :
     ‖poissonSquareAxisMode a j t‖ ≤ Real.sqrt 2 := by
   cases a <;> simp only [poissonSquareAxisMode, Bool.false_eq_true, ite_false, ite_true,
     sinUnitFun, norm_mul, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
@@ -157,7 +159,8 @@ local notation "B" => OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin 2) 
 def poissonSquareModeEigenvalue (j : ℕ × ℕ) : ℝ :=
   poissonSquareFrequency j.1 ^ 2 + poissonSquareFrequency j.2 ^ 2
 
-private theorem poissonSquareFrequency_one_le (j : ℕ) : 1 ≤ poissonSquareFrequency j := by
+/-- Each positive sine frequency is at least one. -/
+theorem poissonSquareFrequency_one_le (j : ℕ) : 1 ≤ poissonSquareFrequency j := by
   have hj : (1 : ℝ) ≤ (j : ℝ) + 1 := by linarith [Nat.cast_nonneg (α := ℝ) j]
   have hπ : (1 : ℝ) ≤ Real.pi := by linarith [Real.pi_gt_three]
   simpa only [poissonSquareFrequency, one_mul] using
@@ -169,10 +172,12 @@ private theorem poissonSquareModeEigenvalue_one_le (j : ℕ × ℕ) :
   simp only [one_pow] at h
   exact h.trans (le_add_of_nonneg_right (sq_nonneg _))
 
-private def axisModeDerivativeCoefficient (a : Bool) (j : ℕ) : ℝ :=
+/-- Coefficient of the opposite trigonometric mode after one derivative. -/
+def axisModeDerivativeCoefficient (a : Bool) (j : ℕ) : ℝ :=
   if a then -poissonSquareFrequency j else poissonSquareFrequency j
 
-private theorem poissonSquareAxisMode_hasDerivAt (a : Bool) (j : ℕ) (x : ℝ) :
+/-- Differentiation flips sine and cosine and multiplies by the signed frequency. -/
+theorem poissonSquareAxisMode_hasDerivAt (a : Bool) (j : ℕ) (x : ℝ) :
     HasDerivAt (poissonSquareAxisMode a j)
       (axisModeDerivativeCoefficient a j * poissonSquareAxisMode (!a) j x) x := by
   let freq := poissonSquareFrequency j
