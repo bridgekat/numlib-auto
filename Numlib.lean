@@ -646,6 +646,7 @@ import Numlib.Krylov.Decomposition
 import Numlib.Krylov.FullGrade
 import Numlib.Krylov.Hessenberg
 import Numlib.Krylov.Iterate
+import Numlib.Krylov.FlexibleGCR
 import Numlib.Krylov.JacobiMatrix
 import Numlib.Krylov.JacobiReconstruction
 import Numlib.Krylov.Lanczos

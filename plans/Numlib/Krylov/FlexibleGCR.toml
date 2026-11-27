@@ -1,0 +1,21 @@
+namespace = 'Krylov'
+
+[[node]]
+id = 'IsFlexibleGCR'
+source = 'elman2014finite, §§9.4 and 11.3, full-memory flexible GCR'
+
+[[node]]
+id = 'exists_isFlexibleGCR'
+source = 'elman2014finite, §§9.4 and 11.3, full-memory flexible GCR'
+
+[[node]]
+id = 'IsFlexibleGCR.initial_eq'
+source = 'elman2014finite, §§9.4 and 11.3, full-memory flexible GCR'
+
+[[node]]
+id = 'IsFlexibleGCR.residual_succ_le'
+source = 'elman2014finite, §§9.4 and 11.3, full-memory flexible GCR'
+
+[[node]]
+id = 'IsFlexibleGCR.apply_eq_at_finrank'
+source = 'elman2014finite, §§9.4 and 11.3, full-memory flexible GCR'
