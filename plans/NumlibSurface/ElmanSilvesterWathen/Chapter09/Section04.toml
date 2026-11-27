@@ -120,14 +120,17 @@ velocity block with exact pressure mass, fixed viscosity and augmentation,
 and bounded solenoidal Sobolev winds. Retaining the same grad–div term in
 the auxiliary metric gives a rate independent of the augmentation parameter.
 The corrected inverse applies the refined V-cycle and one SPD auxiliary
-pressure solve. Its velocity rate depends on the relative wind bound.
+pressure solve. On the same physical square hierarchy the shifted pressure
+matrix has a common mass-preconditioned CG rate independent of the shift
+γ/ν, the initial grid count and the refinement level. The corrected
+velocity rate depends on the relative wind bound.
 The Schöberl transfer and smoother analysis and broader physical mesh
 families remain open.
 '''
 source = 'elman2014finite, discussion of Benzi–Olshanskii after (9.80)'
 deps = ['fittedTaylorHoodOseenVelocity', 'poissonSquareQ2NodalVelocityStiffness',
         'poissonSquareQ2VelocityVCycle_bounds', 'poissonSquareQ2AugmentedOseenVelocity_gmres',
-        'augmentedVelocity_metricInverse']
+        'augmentedVelocity_metricInverse', 'poissonSquareQ2AugmentedOseen_auxiliaryPressure_pcg']
 
 # The aligned-grid periodic estimate is in PeriodicDistributiveRelaxation.toml.
 # The homogeneous-trace interval obstruction is in DirichletDistributiveRelaxation.toml.
