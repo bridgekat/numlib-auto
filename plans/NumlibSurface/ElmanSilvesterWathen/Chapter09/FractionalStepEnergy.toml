@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'fractionalStepEnergy_intermediate'
+source = 'elman2014finite, discussion after equation (9.81), physical mass-energy time error'
+
+[[node]]
+id = 'fractionalStepEnergy_step'
+source = 'elman2014finite, discussion after equation (9.81), physical mass-energy time error'
+
+[[node]]
+id = 'fractionalStepEnergy_global'
+source = 'elman2014finite, discussion after equation (9.81), physical mass-energy time error'

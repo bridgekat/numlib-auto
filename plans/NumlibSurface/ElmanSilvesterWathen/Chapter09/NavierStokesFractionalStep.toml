@@ -48,9 +48,18 @@ the final velocity gives the weak Dirichlet-form equation. For conforming
 pressure, the discrete mass correction gives the weak gradient pairing
 minus the physical natural-boundary pressure flux. On impermeable
 velocity spaces it is the L² projection of the weak pressure gradient.
-A time error estimate uniform in the spatial mesh remains open.
+The shifted intermediate equation and the exact mass correction give
+a physical global first-order L² velocity estimate with constants depending
+only on viscosity, the time horizon and the dual-stiffness bounds for the
+convection comparison and the shifted consistency defect. The actual
+lagged convection has the required dual bound for essentially bounded
+old wind and divergence and bounded comparison velocity gradient on
+homogeneous test spaces with Poincaré. Spatially uniform control of the
+shifted pressure defect for the general finite-element families remains open.
 '''
 deps = ['navierStokesFractionalStep_fixedGrid_globalTimeError',
         'navierStokesFractionalStep_comparisonDefect_of_semidiscrete',
         'fractionalStepPressure_poisson_and_normal', 'fractionalStepPressure_weakNeumann',
-        'fractionalStepMassCorrection_pairing', 'fractionalStepMassCorrection_projectedGradient']
+        'fractionalStepMassCorrection_pairing', 'fractionalStepMassCorrection_projectedGradient',
+        'fractionalStepEnergy_physical_firstOrder',
+        'ElmanSilvesterWathen.Chapter08.navierStokesLaggedConvectionDifference_le']

@@ -19,3 +19,23 @@ source = 'elman2014finite, text preceding (8.27)'
 [[node]]
 id = 'navierStokesConvection_self_le_of_ae_wind_bound'
 source = 'elman2014finite, spatial convection estimate underlying (10.40)'
+
+[[node]]
+id = 'navierStokesVelocityGradientMagnitude'
+source = 'elman2014finite, §8.2 and after equation (9.81), dual stiffness convection bound'
+
+[[node]]
+id = 'navierStokesConvection_le_of_ae_wind_bound'
+source = 'elman2014finite, §8.2 and after equation (9.81), dual stiffness convection bound'
+
+[[node]]
+id = 'navierStokesConvection_le_of_ae_gradient_bound'
+source = 'elman2014finite, §8.2 and after equation (9.81), dual stiffness convection bound'
+
+[[node]]
+id = 'navierStokesDivergencePairing_le_of_ae_bound'
+source = 'elman2014finite, §8.2 and after equation (9.81), dual stiffness convection bound'
+
+[[node]]
+id = 'navierStokesLaggedConvectionDifference_le'
+source = 'elman2014finite, §8.2 and after equation (9.81), dual stiffness convection bound'

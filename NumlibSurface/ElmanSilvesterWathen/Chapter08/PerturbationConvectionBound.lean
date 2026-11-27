@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.PerturbationEnergy
+import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevConvectionGreen
 import Numlib.MeasureTheory.Integral.IntervalIntegral
 
 /-! # The spatial convection estimate for Navier–Stokes perturbations -/
@@ -160,31 +161,157 @@ theorem navierStokesConvection_perturbation_le_of_ae_bound (E : NavierStokesL4Em
   rwa [magnitude_integral_sq, gradient_magnitude_integral_sq,
     Real.sqrt_sq (norm_nonneg _), ← mul_assoc] at h
 
+/-- The pointwise Frobenius magnitude of the weak spatial velocity gradient. -/
+def navierStokesVelocityGradientMagnitude (u : U) (x : V) : ℝ :=
+  finiteL2Magnitude (perturbationGradient Ω u) x
+
 set_option maxHeartbeats 1400000 in
--- The pointwise convection contraction uses the speed in the wind slot.
+-- Bound the wind slot in the pointwise matrix contraction.
+/-- An essentially bounded wind pairs an advected gradient and an $L^2$ test. -/
+theorem navierStokesConvection_le_of_ae_wind_bound (E : NavierStokesL4Embedding Ω)
+    (w u v : U) {M : ℝ} (hM : 0 ≤ M)
+    (hw : ∀ᵐ x ∂μ, navierStokesVelocityMagnitude Ω w x ≤ M) :
+    |navierStokesConvection Ω E w u v| ≤ M * ‖velocityToL2 Ω v‖ *
+      √(stokesVelocityForm Ω u u) := by
+  have h := convection_le_of_pointwise Ω E w u v hM (navierStokesVelocityMagnitude Ω v)
+    (navierStokesVelocityGradientMagnitude Ω u) (finiteL2Magnitude_memLp _)
+    (finiteL2Magnitude_memLp _) (by
+      filter_upwards [hw] with x hx
+      have h := abs_contraction_le (WithLp.toLp 2 (fun i => fn (v i) x))
+        (WithLp.toLp 2 (fun j => fn (w j) x))
+        (WithLp.toLp 2 (fun ij => perturbationGradient Ω u ij x))
+      refine h.trans ?_
+      let f := navierStokesVelocityMagnitude Ω v x
+      let g := navierStokesVelocityGradientMagnitude Ω u x
+      change f * navierStokesVelocityMagnitude Ω w x * g ≤ M * (f * g)
+      rw [mul_comm f, mul_assoc]
+      exact mul_le_mul_of_nonneg_right hx (mul_nonneg
+        (show 0 ≤ f from norm_nonneg _) (show 0 ≤ g from norm_nonneg _)))
+  rwa [magnitude_integral_sq, show navierStokesVelocityGradientMagnitude Ω u =
+      finiteL2Magnitude (perturbationGradient Ω u) from rfl,
+    gradient_magnitude_integral_sq, Real.sqrt_sq (norm_nonneg _), ← mul_assoc] at h
+
 /-- With an essentially bounded wind, the weak convection quadratic is
 bounded by the product of the physical $L^2$ and gradient norms. -/
 theorem navierStokesConvection_self_le_of_ae_wind_bound (E : NavierStokesL4Embedding Ω)
     (w u : U) {M : ℝ} (hM : 0 ≤ M)
     (hw : ∀ᵐ x ∂μ, navierStokesVelocityMagnitude Ω w x ≤ M) :
     |navierStokesConvection Ω E w u u| ≤ M * ‖velocityToL2 Ω u‖ *
-      √(stokesVelocityForm Ω u u) := by
-  have h := convection_le_of_pointwise Ω E w u u hM (navierStokesVelocityMagnitude Ω u)
-    (finiteL2Magnitude (perturbationGradient Ω u)) (finiteL2Magnitude_memLp _)
+      √(stokesVelocityForm Ω u u) :=
+  navierStokesConvection_le_of_ae_wind_bound Ω E w u u hM hw
+
+set_option maxHeartbeats 1400000 in
+-- Bound the advected derivative in the same pointwise contraction.
+/-- An essentially bounded advected gradient pairs a wind and a test using
+only their physical $L^2$ norms. -/
+theorem navierStokesConvection_le_of_ae_gradient_bound (E : NavierStokesL4Embedding Ω)
+    (w u v : U) {M : ℝ} (hM : 0 ≤ M)
+    (hu : ∀ᵐ x ∂μ, navierStokesVelocityGradientMagnitude Ω u x ≤ M) :
+    |navierStokesConvection Ω E w u v| ≤ M * ‖velocityToL2 Ω w‖ * ‖velocityToL2 Ω v‖ := by
+  have h := convection_le_of_pointwise Ω E w u v hM (navierStokesVelocityMagnitude Ω w)
+    (navierStokesVelocityMagnitude Ω v) (finiteL2Magnitude_memLp _)
     (finiteL2Magnitude_memLp _) (by
-      filter_upwards [hw] with x hx
-      have h := abs_contraction_le (WithLp.toLp 2 (fun i => fn (u i) x))
+      filter_upwards [hu] with x hx
+      have h := abs_contraction_le (WithLp.toLp 2 (fun i => fn (v i) x))
         (WithLp.toLp 2 (fun j => fn (w j) x))
         (WithLp.toLp 2 (fun ij => perturbationGradient Ω u ij x))
       refine h.trans ?_
-      let g := finiteL2Magnitude (perturbationGradient Ω u) x
-      let f := navierStokesVelocityMagnitude Ω u x
-      change f * navierStokesVelocityMagnitude Ω w x * g ≤ M * (f * g)
-      rw [mul_comm f, mul_assoc]
-      exact mul_le_mul_of_nonneg_right hx (mul_nonneg
+      let f := navierStokesVelocityMagnitude Ω w x
+      let g := navierStokesVelocityMagnitude Ω v x
+      change (g * f) * navierStokesVelocityGradientMagnitude Ω u x ≤ M * (f * g)
+      rw [mul_comm g f, mul_comm M]
+      exact mul_le_mul_of_nonneg_left hx (mul_nonneg
         (show 0 ≤ f from norm_nonneg _) (show 0 ≤ g from norm_nonneg _)))
-  rwa [magnitude_integral_sq, gradient_magnitude_integral_sq,
+  rwa [magnitude_integral_sq, magnitude_integral_sq, Real.sqrt_sq (norm_nonneg _),
     Real.sqrt_sq (norm_nonneg _), ← mul_assoc] at h
+
+set_option maxHeartbeats 1900000 in
+-- Assemble the pointwise Euclidean velocity product inside the integral.
+/-- An essentially bounded weak divergence controls the divergence correction
+using the two physical velocity $L^2$ norms. -/
+theorem navierStokesDivergencePairing_le_of_ae_bound (E : NavierStokesL4Embedding Ω)
+    (z u v : U) {M : ℝ} (hM : 0 ≤ M)
+    (hz : ∀ᵐ x ∂μ, |stokesDivergence Ω z x| ≤ M) :
+    |navierStokesDivergencePairing E z u v| ≤ M * ‖velocityToL2 Ω u‖ * ‖velocityToL2 Ω v‖ := by
+  let a (i : Fin n) (x : V) := fn (u i) x * fn (v i) x * stokesDivergence Ω z x
+  let f := navierStokesVelocityMagnitude Ω u
+  let g := navierStokesVelocityMagnitude Ω v
+  have hf : MemLp f 2 μ := finiteL2Magnitude_memLp _
+  have hg : MemLp g 2 μ := finiteL2Magnitude_memLp _
+  have ha (i : Fin n) : Integrable (a i) μ := by
+    have hu : MemLp (fn (u i)) 4 μ := (Lp.memLp (E.toL4 (u i))).ae_eq (E.ae_eq (u i))
+    have hv : MemLp (fn (v i)) 4 μ := (Lp.memLp (E.toL4 (v i))).ae_eq (E.ae_eq (v i))
+    have hp : MemLp (fun x => fn (u i) x * fn (v i) x) 2 μ := hu.fun_mul hv
+    exact hp.integrable_mul (Lp.memLp (stokesDivergence Ω z))
+  rw [navierStokesDivergencePairing_apply]
+  change |∑ i, ∫ x, a i x ∂μ| ≤ _
+  rw [← integral_finsetSum Finset.univ (fun i _ => ha i)]
+  refine abs_integral_le_integral_abs.trans ?_
+  have hb : ∀ᵐ x ∂μ, |∑ i, a i x| ≤ M * (f x * g x) := by
+    filter_upwards [hz] with x hx
+    let w : V := WithLp.toLp 2 fun i => fn (u i) x
+    let y : V := WithLp.toLp 2 fun i => fn (v i) x
+    have h : |∑ i, fn (u i) x * fn (v i) x| ≤ f x * g x := by
+      have hinner : ⟪w, y⟫_ℝ = ∑ i, fn (u i) x * fn (v i) x := by
+        rw [EuclideanSpace.real_inner_eq_sum]
+      rw [← hinner]
+      exact abs_real_inner_le_norm _ _
+    change |∑ i, fn (u i) x * fn (v i) x * stokesDivergence Ω z x| ≤ _
+    rw [← Finset.sum_mul, abs_mul, mul_comm M]
+    exact mul_le_mul h hx (abs_nonneg _) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+  have hi := (integrable_finsetSum Finset.univ (fun i _ => ha i)).abs
+  calc
+    _ ≤ ∫ x, M * (f x * g x) ∂μ :=
+      integral_mono_ae hi ((hf.integrable_mul hg).const_mul M) hb
+    _ = M * ∫ x, f x * g x ∂μ := integral_const_mul _ _
+    _ ≤ M * |∫ x, f x * g x ∂μ| := mul_le_mul_of_nonneg_left (le_abs_self _) hM
+    _ ≤ M * (√(∫ x, f x ^ 2 ∂μ) * √(∫ x, g x ^ 2 ∂μ)) :=
+      mul_le_mul_of_nonneg_left (abs_integral_mul_le_sqrt_mul_sqrt hf hg) hM
+    _ = _ := by
+      dsimp only [f, g]
+      rw [magnitude_integral_sq, magnitude_integral_sq, Real.sqrt_sq (norm_nonneg _),
+        Real.sqrt_sq (norm_nonneg _), mul_assoc]
+
+set_option maxHeartbeats 1900000 in
+-- Integrate the old-wind derivative against the homogeneous test.
+/-- The physical explicit convection discrepancy is Lipschitz from the
+velocity $L^2$ norm to the dual stiffness seminorm. The constant uses bounds
+on the old wind, its weak divergence and the comparison velocity gradient. -/
+theorem navierStokesLaggedConvectionDifference_le (E : NavierStokesL4Embedding Ω)
+    (w s : U) (v : stokesZeroBoundaryVelocity Ω) {M J G C : ℝ}
+    (hM : 0 ≤ M) (hJ : 0 ≤ J) (hG : 0 ≤ G)
+    (hw : ∀ᵐ x ∂μ, navierStokesVelocityMagnitude Ω w x ≤ M)
+    (hdiv : ∀ᵐ x ∂μ, |stokesDivergence Ω w x| ≤ J)
+    (hs : ∀ᵐ x ∂μ, navierStokesVelocityGradientMagnitude Ω s x ≤ G)
+    (hP : ‖velocityToL2 Ω v‖ ≤ C * √(stokesVelocityForm Ω v v)) :
+    |navierStokesConvection Ω E w w v - navierStokesConvection Ω E s s v| ≤
+      (M + C * (J + G)) * ‖velocityToL2 Ω (w - s)‖ * √(stokesVelocityForm Ω v v) := by
+  let e := w - s
+  let c := navierStokesConvection Ω E
+  let a := ‖velocityToL2 Ω e‖
+  let b := √(stokesVelocityForm Ω v v)
+  have he : c w w v - c s s v = c w e v + c e s v := by
+    simp only [c, e, map_sub, sub_apply]
+    ring
+  have hgreen := navierStokesConvection_green_of_zeroTraceTest E w e v
+  have h : c w e v = -c w v e - navierStokesDivergencePairing E w e v := by
+    change c w e v + c w v e = _ at hgreen
+    linarith only [hgreen]
+  have h₁ := navierStokesConvection_le_of_ae_wind_bound Ω E w v e hM hw
+  have h₂ := navierStokesDivergencePairing_le_of_ae_bound Ω E w e v hJ hdiv
+  have h₃ := navierStokesConvection_le_of_ae_gradient_bound Ω E e s v hG hs
+  change |c w v e| ≤ M * a * b at h₁
+  change |navierStokesDivergencePairing E w e v| ≤ J * a * ‖velocityToL2 Ω v‖ at h₂
+  change |c e s v| ≤ G * a * ‖velocityToL2 Ω v‖ at h₃
+  have h₂' := h₂.trans (mul_le_mul_of_nonneg_left hP (mul_nonneg hJ (norm_nonneg _)))
+  have h₃' := h₃.trans (mul_le_mul_of_nonneg_left hP (mul_nonneg hG (norm_nonneg _)))
+  change |c w w v - c s s v| ≤ (M + C * (J + G)) * a * b
+  rw [he, h, sub_eq_add_neg]
+  apply (abs_add_le _ _).trans
+  have habs := add_le_add (abs_add_le (-c w v e)
+    (-navierStokesDivergencePairing E w e v)) (le_refl |c e s v|)
+  simp only [abs_neg] at habs
+  exact habs.trans ((add_le_add (add_le_add h₁ h₂') h₃').trans_eq (by dsimp only [b]; ring))
 
 /-- The estimate in (8.27) with the spatial $L^\infty$ norm of the
 Euclidean velocity, whenever the essential supremum is finite. -/
