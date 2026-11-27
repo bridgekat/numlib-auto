@@ -1,0 +1,149 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.openFace'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.closedFace'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.areaMeasure'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.normal'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.IsInterior'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.Matches'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.matches_symm'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.openFace_nonempty'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.openFace_subset_closedFace'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.exists_facet_of_mem_closure'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.matches_faces'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.areaMeasure_eq_of_matches'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.norm_normal'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.eventually_mem_halfspaces'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.normal_eq_neg_of_matches'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.openFace_subset_interior_closure_of_matches'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.existsUnique_match'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.openFace_subset_domain_of_matches'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.isInterior_iff_exists_match'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.not_isInterior_iff_subset_frontier'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.closedFace_subset_frontier_of_mem'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.openFace_subset_domain'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.partner'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.partner_of_not_isInterior'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.partner_matches'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.eq_partner_of_matches'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.openFace_partner'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.partner_isInterior'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.partner_involutive'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.partner_eq_self_iff_subset_frontier'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.partner_eq_self_iff_closedFace_subset_frontier'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.closedFace_eq_inter_partner'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.closedFace_partner'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.areaMeasure_partner'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.normal_partner'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
+
+[[node]]
+id = 'StokesAffineBrickFacetIncidence.ae_cellBoundaryNormal_partner'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick facet incidence geometry'
