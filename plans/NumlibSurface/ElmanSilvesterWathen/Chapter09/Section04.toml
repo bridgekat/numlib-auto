@@ -70,13 +70,16 @@ Each selected velocity node shares a physical cell with that pressure vertex.
 On the stable Taylor–Hood levels every patch is invertible, and unit damping
 clears its local residual. The local pressure Schur pivot is bounded above by
 the full Schur diagonal and below by the squared coupling divided by the
-viscous diagonal of any selected velocity coordinate. Physical mixed
+viscous diagonal of any selected velocity coordinate. On the square hierarchy
+the exact cell-center test bounds the pivot below by five times the squared
+cell width divided by 576 for every pressure vertex. Physical mixed
 prolongations, the coarse solve, and mesh-uniform smoothing and coarse
 approximation estimates remain open.
 '''
 deps = ["stokesVankaSweep_error", "stokesVankaRowPatch_residual_zero",
         "poissonSquareVankaStokesPatch_isUnit", "poissonSquareVankaStokesPatch_incidentCell",
-        "stokesVankaRowSchur_le", "stokesVankaRowSchur_ge_entry"]
+        "stokesVankaRowSchur_le", "stokesVankaRowSchur_ge_entry",
+        "poissonSquareVankaStokesPatch_pivot_lower"]
 source = 'elman2014finite, Chapter 9, discussion following (9.79)'
 
 [[node]]
