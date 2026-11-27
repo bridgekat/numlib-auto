@@ -34,7 +34,8 @@ private theorem endpoints_lt (a : Fin 3) : knot a 0 < knot a (nc a) :=
   h a (Set.mem_Iic.2 (Nat.zero_le _)) (Set.mem_Iic.2 le_rfl) (hn a)
 
 include h hn in
-private theorem knotBox_hasSmoothDensity : SobolevEuclidean.HasSmoothDensity 3 2 Ω := by
+/-- Smooth restrictions are dense in the physical knot box's Sobolev space. -/
+theorem navierStokesKnotBrick_hasSmoothDensity : SobolevEuclidean.HasSmoothDensity 3 2 Ω := by
   let lo (a : Fin 3) := knot a 0
   let hi (a : Fin 3) := knot a (nc a)
   have hne : (axisBox lo hi : Set V).Nonempty := by
@@ -92,7 +93,7 @@ theorem equation_8_63_cartesian_knots
           navierStokesCartesianBrickFaceResidual (navierStokesKnotBrickCell knot h hn)
             (navierStokesKnotBrickFacePairing knot h hn) ν f wT pT v q + ℓN v :=
   equation_8_63_cartesian_brick_faces (navierStokesKnotBrickCell knot h hn)
-    (navierStokesKnotBrickFacePairing knot h hn) (knotBox_hasSmoothDensity knot h hn)
+    (navierStokesKnotBrickFacePairing knot h hn) (navierStokesKnotBrick_hasSmoothDensity knot h hn)
     (navierStokesKnotBrickEmbedding knot h hn) f D ℓN hu uh ph hw hp
 
 end

@@ -15,3 +15,7 @@ source = 'elman2014finite, equation (8.62), actual knot incidence pairing'
 [[node]]
 id = 'equation_8_63_cartesian_knots'
 source = 'elman2014finite, equation (8.63), physical knot grid error identity'
+
+[[node]]
+id = 'navierStokesKnotBrick_hasSmoothDensity'
+source = 'elman2014finite, equations (8.62)–(8.63), physical boundary traces and exterior load'

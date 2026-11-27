@@ -112,13 +112,16 @@ pair with supplied cell trace families. Its broken H² velocity and H¹
 pressure representatives come from the actual nodal and affine spaces.
 On physical Cartesian grids constructed from arbitrary ordered knots,
 the compatible physical area traces, interior traction half-jumps and full
-exterior tractions assemble the exact mixed error identity. The global
-natural load acts through the ambient weak equation. Oblique brick trace
-and jump constructions and further polygonal classes remain open.
+exterior tractions assemble the exact mixed error identity. The ambient
+essential trace fixes the test space, and the natural traction splits
+exactly into restricted exterior-face loads, including boundary portions
+that meet part of a face. Oblique brick trace and jump constructions and
+further polygonal classes remain open.
 '''
 deps = ["equation_8_63_mixed", "equation_8_63_rectangular", "equation_8_63_parallelogram_sides",
         "navierStokes_mixed_parallelogram_q1pzero_weighted_of_nonsingular",
-        "navierStokesPartitionResidual_eq_weak", "equation_8_63_affine_bricks", "equation_8_63_cartesian_knots"]
+        "navierStokesPartitionResidual_eq_weak", "equation_8_63_affine_bricks", "equation_8_63_cartesian_knots",
+        "equation_8_63_cartesian_knots_mixed_boundary"]
 
 [[node]]
 id = "lemma_8_10"
