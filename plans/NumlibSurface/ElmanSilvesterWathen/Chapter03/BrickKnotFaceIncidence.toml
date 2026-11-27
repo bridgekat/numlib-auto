@@ -1,0 +1,105 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'StokesBrickFaceIncidence'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickFaceIncidence.IsExterior'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickFaceIncidence.partner'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickFaceIncidence.partner_eq_self_iff'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickFaceIncidence.partner_axis'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickFaceIncidence.partner_side'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickFaceIncidence.partner_coord'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickFaceIncidence.partner_coord_upper'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickFaceIncidence.partner_coord_lower'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickFaceIncidence.partner_cell_ne'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickFaceIncidence.partner_not_isExterior'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickFaceIncidence.partner_involutive'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickFaceIncidence.exists_upper_lower_pair'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.incidenceFace'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.incidenceFaceMeasure'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.faceEndpoint_eq_knot'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.mem_incidenceFace_iff'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.relativeOpenFace_subset_domain'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.isExterior_iff_incidenceFace_subset_frontier'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.partner_eq_self_iff_incidenceFace_subset_frontier'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.incidenceFaceMeasure_partner'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.incidenceFace_eq_closed_inter_partner'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.incidenceFace_partner'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.ae_incidenceFaceMeasure_mem_domain'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.ae_incidenceFaceMeasure_mem_frontier'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
+
+[[node]]
+id = 'StokesBrickTaylorHoodTensorGrid.ae_outwardNormal_partner'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical Cartesian face incidences'
