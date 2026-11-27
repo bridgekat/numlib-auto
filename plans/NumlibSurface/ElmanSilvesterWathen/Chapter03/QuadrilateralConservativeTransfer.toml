@@ -1,0 +1,25 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'finiteDimensional_stokesQuadrilateralQ2VelocitySpace'
+source = 'elman2014finite, §3.4.1, finite mapped velocity space'
+
+[[node]]
+id = 'stokesIntegratedDivergenceL'
+source = 'elman2014finite, (3.126), bounded integrated weak divergence'
+
+[[node]]
+id = 'stokesIntegratedDivergenceL_apply'
+source = 'elman2014finite, (3.126), actual subdomain volume pairing'
+
+[[node]]
+id = 'stokesQuadrilateral_conservativeTransfer_of_smooth'
+source = 'elman2014finite, (3.126), Sobolev extension of bounded conservative tests'
+
+[[node]]
+id = 'stokesFittedQuadrilateral_conservativeTransfer'
+source = 'elman2014finite, (3.126), homogeneous Sobolev transfer on fitted rectangular charts'
+
+[[node]]
+id = 'stokesQuadrilateralSquareTiling_conservativeTransfer'
+source = 'elman2014finite, (3.126), macrotile conservation on the fitted Cartesian square'
