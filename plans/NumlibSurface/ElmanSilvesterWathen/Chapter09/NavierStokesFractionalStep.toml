@@ -44,10 +44,13 @@ momentum defect for this estimate. For an H² continuum correction,
 weak divergence and the physical normal trace determine the pressure
 Poisson equation and its Neumann datum. Equal intermediate and final
 normal velocities give homogeneous Neumann data, and impermeability of
-the final velocity gives the weak Dirichlet-form equation. The boundary
-interpretation of the finite-element mass correction and mesh-uniform
-time estimates remain open.
+the final velocity gives the weak Dirichlet-form equation. For conforming
+pressure, the discrete mass correction gives the weak gradient pairing
+minus the physical natural-boundary pressure flux. On impermeable
+velocity spaces it is the L² projection of the weak pressure gradient.
+A time error estimate uniform in the spatial mesh remains open.
 '''
 deps = ['navierStokesFractionalStep_fixedGrid_globalTimeError',
         'navierStokesFractionalStep_comparisonDefect_of_semidiscrete',
-        'fractionalStepPressure_poisson_and_normal', 'fractionalStepPressure_weakNeumann']
+        'fractionalStepPressure_poisson_and_normal', 'fractionalStepPressure_weakNeumann',
+        'fractionalStepMassCorrection_pairing', 'fractionalStepMassCorrection_projectedGradient']

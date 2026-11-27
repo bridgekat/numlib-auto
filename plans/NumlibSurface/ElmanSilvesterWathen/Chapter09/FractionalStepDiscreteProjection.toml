@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'fractionalStepMassCorrection_pairing'
+source = 'elman2014finite, discussion after equation (9.81), physical mass correction'
+
+[[node]]
+id = 'fractionalStepMassCorrection_projectedGradient'
+source = 'elman2014finite, discussion after equation (9.81), physical mass correction'
