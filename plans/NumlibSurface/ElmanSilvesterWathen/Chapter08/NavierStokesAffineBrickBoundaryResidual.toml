@@ -1,0 +1,29 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'navierStokesAffineBrickExteriorCellTrace'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick mixed-boundary residual'
+
+[[node]]
+id = 'navierStokesAffineBrickNaturalFaceLoad'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick mixed-boundary residual'
+
+[[node]]
+id = 'navierStokesAffineBrickNaturalFaceLoad_eq'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick mixed-boundary residual'
+
+[[node]]
+id = 'navierStokesAffineBrickExteriorTrace_zero_on_essential'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick mixed-boundary residual'
+
+[[node]]
+id = 'navierStokesAffineBrickMixedResidual'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick mixed-boundary residual'
+
+[[node]]
+id = 'navierStokesAffineBrickMixedResidual_eq'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick mixed-boundary residual'
+
+[[node]]
+id = 'equation_8_63_affine_brick_mixed_boundary'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), physical affine brick mixed-boundary residual'
