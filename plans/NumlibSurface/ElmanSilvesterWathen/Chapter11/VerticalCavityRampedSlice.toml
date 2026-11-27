@@ -1,0 +1,116 @@
+namespace = 'ElmanSilvesterWathen.Chapter11'
+desc = '''
+Extrude the scalar profile across the width of the physical rectangle.
+Use the actual mixed traces, the scalar second derivative and hydrostatic
+primitive to obtain a motionless weak slice with the ramped wall data.
+Extend a closed-interval C² profile from its derivative data, and lift
+a supplied height L² time derivative by continuous linear extrusion.
+'''
+
+[[node]]
+id = 'cavityVerticalExtension'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityHydrostaticPrimitive'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityHydrostaticPrimitive_zero'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'hasDerivAt_cavityHydrostaticPrimitive'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalSliceH2'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalSliceH2_ae_eq'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalTemperature'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalTemperature_ae_eq'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalSlice_laplacian_ae_eq'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalSliceRate'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalSliceRate_ae_eq'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalSlice_normalTrace_zero'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalSlice_mem_trial'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalHydrostaticH1'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalHydrostatic_ae_eq'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalHydrostatic_weakDeriv'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalSlice_weakHeat'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalSlice_isWeakCavityRamped'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalSlice_isWeak_of_scalarHeat'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalExtrusionL2'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalExtrusionL2_ae_eq'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'norm_cavityVerticalExtrusionL2'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalExtension_ae_eq'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalExtrusionL2_eq_temperature'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalTemperature_hasDerivAt'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalSlice_isWeak_of_L2HeatRate'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'
+
+[[node]]
+id = 'cavityVerticalSlice_exists_isWeak_of_interval'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'

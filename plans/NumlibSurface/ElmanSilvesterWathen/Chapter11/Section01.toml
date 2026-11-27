@@ -92,13 +92,16 @@ desc = '''
 The vertical conductive and lateral steady branches have exponential decay for regular
 homogeneous perturbations at sufficiently small Rayleigh number. The physical wall ramp
 has an exponential velocity and temperature error bound for regular weak solutions in
-either heating orientation. Construct time-dependent weak solutions with the specified
-ramped initial and wall data.
+either heating orientation. A smooth one-dimensional vertical heat slice and its
+scalar rate give the exact motionless weak fields and the hydrostatic pressure.
+Construction of time-dependent weak solutions with the specified ramped initial
+and wall data remains open here.
 '''
 deps = ["cavity_conductive_state_on_surface", "rectangularCavity_steadyDecay",
         "rectangularCavity_lateral_steady_exists_exponentialDecay", "cavityRampTemperatureDefect_loads",
         "rectangularCavity_lateral_ramped_stability",
-        "rectangularCavity_vertical_ramped_stability"]
+        "rectangularCavity_vertical_ramped_stability", "cavityVerticalSlice_exists_isWeak_of_interval",
+        "cavityVerticalTemperature_hasDerivAt"]
 
 [[node]]
 id = 'example_11_1_1'

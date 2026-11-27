@@ -40,6 +40,26 @@ private theorem verticalProfile_fderiv (x : V) :
   change HasFDerivAt (conductiveTemperature 1 H) _ x at h
   simpa [y, neg_smul] using h.fderiv
 
+/-- A differential parallel to the vertical coordinate gives zero Sobolev
+normal trace on the two insulated side walls. -/
+theorem verticalCavity_normalTrace_zero_of_vertical_fderiv
+    (U : SobolevEuclidean 2 2 2 G) {g : V → ℝ}
+    (hN : (T).normalTrace U =ᵐ[(B).σ] fun x =>
+      (g x • (EuclideanSpace.proj 1 : V →L[ℝ] ℝ)) ((B).ν x)) :
+    (T).normalTrace U =ᵐ[(B).σ.restrict (CavityHeating.vertical.insulatedFaces L H)] 0 := by
+  have hfaces : MeasurableSet (CavityHeating.vertical.insulatedFaces L H) :=
+    (CavityWall.left.measurableSet_face L H).union (CavityWall.right.measurableSet_face L H)
+  filter_upwards [ae_mono Measure.restrict_le_self hN, ae_restrict_mem hfaces] with x hnx hx
+  change (T).normalTrace U x = 0
+  rw [hnx]
+  change (g x • (EuclideanSpace.proj 1 : V →L[ℝ] ℝ))
+    (rectangularCavityNormal L H x) = 0
+  rcases hx with hx | hx
+  · rw [rectangularCavityNormal_eq_wall hL hH CavityWall.left hx]
+    simp [CavityWall.normal]
+  · rw [rectangularCavityNormal_eq_wall hL hH CavityWall.right hx]
+    simp [CavityWall.normal]
+
 set_option maxHeartbeats 1800000 in
 -- Relate the affine volume derivative and physical normal trace to the same Sobolev lift.
 /-- The limiting vertical thermal lift solves the weak insulated-wall heat
@@ -58,22 +78,10 @@ theorem verticalCavity_conductive_weakHeat
     have hd : Δ (conductiveTemperature 1 H) x = 0 := by
       simpa [transportDeriv] using he
     exact hx.trans (hd.trans hz.symm)
-  let D : V →L[ℝ] ℝ := (-H⁻¹) • EuclideanSpace.proj 1
-  have hN := poissonNormalTrace_ae_eq T (hs.contDiffOn.of_le (by norm_num))
-    hU (D := fun _ => D) continuousOn_const (fun x _ => (verticalProfile_fderiv x).symm)
-  have hfaces : MeasurableSet (CavityHeating.vertical.insulatedFaces L H) :=
-    (CavityWall.left.measurableSet_face L H).union (CavityWall.right.measurableSet_face L H)
-  have hzero : (T).normalTrace U =ᵐ[(B).σ.restrict
-      (CavityHeating.vertical.insulatedFaces L H)] 0 := by
-    filter_upwards [ae_mono Measure.restrict_le_self hN, ae_restrict_mem hfaces] with x hnx hx
-    change (T).normalTrace U x = 0
-    rw [hnx]
-    change D (rectangularCavityNormal L H x) = 0
-    rcases hx with hx | hx
-    · rw [rectangularCavityNormal_eq_wall hL hH CavityWall.left hx]
-      simp [D, CavityWall.normal]
-    · rw [rectangularCavityNormal_eq_wall hL hH CavityWall.right hx]
-      simp [D, CavityWall.normal]
+  have hN := poissonNormalTrace_ae_eq T (hs.contDiffOn.of_le (by norm_num)) hU
+    (D := fun _ => (-H⁻¹) • EuclideanSpace.proj 1) continuousOn_const
+    (fun x _ => (verticalProfile_fderiv x).symm)
+  have hzero := verticalCavity_normalTrace_zero_of_vertical_fderiv hL hH U hN
   have h := cavityBoussinesqMixedGreenIdentity hL hH .vertical U hzero s
   rw [hΔ, neg_zero, Elliptic.load_apply_inner, inner_zero_left] at h
   exact h
@@ -87,6 +95,25 @@ private theorem conductivePressure_partial (i : Fin 2) (x : V) :
   change HasFDerivAt (conductivePressure H) _ x at h
   rw [h.fderiv]
   fin_cases i <;> simp [y, conductiveTemperature, div_eq_mul_inv]; ring
+
+/-- The weak hydrostatic pressure derivative cancels vertical buoyancy on
+every physical no-slip momentum test. -/
+theorem verticalCavity_weakMomentum_of_pressureDeriv
+    (θ : Y) (p : Y)
+    (hderiv : ∀ i : Fin 2, weakDeriv p (MultiIndexLE.single i) =
+      if i = 1 then temperatureToL2 G θ else 0)
+    (v : cavityVelocityTests hL hH) :
+    -stokesPressureForm G (temperatureToL2 G p) v.val = cavityVerticalBuoyancy θ v.val := by
+  have h := cavityBoussinesqMomentumGreen hL hH 0 (fun _ => 0) p v
+  simp only [zero_mul, zero_sub, zero_smul, zero_add, hderiv, Fin.sum_univ_two] at h
+  have hm : cavityVerticalBuoyancy θ v.val = Elliptic.load G (temperatureToL2 G θ) (v.val 1) := by
+    rw [cavityVerticalBuoyancy, boussinesqBuoyancy_apply, Elliptic.load_apply]
+    simp [Fin.sum_univ_two, planeVector_zero_coord, planeVector_one_coord]
+    rfl
+  rw [hm]
+  simp only [show (0 : Fin 2) ≠ 1 by decide, ite_false, ite_true] at h
+  rw [Elliptic.load_apply_inner, inner_zero_left, zero_add] at h
+  exact h
 
 set_option maxHeartbeats 2400000 in
 -- Identify the two weak pressure derivatives by their smooth hydrostatic representative.
@@ -111,16 +138,7 @@ theorem verticalCavity_conductive_weakMomentum :
     · filter_upwards [hp', Lp.coeFn_zero ℝ 2 μ] with x hx hz
       rw [hx, conductivePressure_partial, ite_eq_right hi, hz]
       rfl
-  have h := cavityBoussinesqMomentumGreen hL hH 0 (fun _ => 0) p v
-  simp only [zero_mul, zero_sub, zero_smul, zero_add, hderiv, Fin.sum_univ_two] at h
-  have hm : cavityVerticalBuoyancy φ v.val = Elliptic.load G (temperatureToL2 G φ) (v.val 1) := by
-    rw [cavityVerticalBuoyancy, boussinesqBuoyancy_apply, Elliptic.load_apply]
-    simp [Fin.sum_univ_two, planeVector_zero_coord, planeVector_one_coord]
-    rfl
-  rw [hm]
-  simp only [show (0 : Fin 2) ≠ 1 by decide, ite_false, ite_true] at h
-  rw [Elliptic.load_apply_inner, inner_zero_left, zero_add] at h
-  exact h
+  exact verticalCavity_weakMomentum_of_pressureDeriv hL hH φ p hderiv v
 
 end
 end ElmanSilvesterWathen.Chapter11
