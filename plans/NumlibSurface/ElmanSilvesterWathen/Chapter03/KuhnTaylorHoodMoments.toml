@@ -1,0 +1,17 @@
+namespace = "ElmanSilvesterWathen.Chapter03.KuhnTaylorHood"
+
+[[node]]
+id = "bodyVelocity"
+source = "elman2014finite, §3.3.4, actual no-slip quadratic midpoint basis in a prescribed direction"
+
+[[node]]
+id = "bodyVelocity_pressureForm"
+source = "elman2014finite, §3.3.4, exact signed box pressure derivative moment of the body midpoint"
+
+[[node]]
+id = "bodyVelocity_ae"
+source = "elman2014finite, §3.3.4, actual cell support and quadratic polynomial of the midpoint test"
+
+[[node]]
+id = "abs_bodyMoment_le"
+source = "elman2014finite, §3.3.4, bound by the physical pressure dual norm and assembled test norm"

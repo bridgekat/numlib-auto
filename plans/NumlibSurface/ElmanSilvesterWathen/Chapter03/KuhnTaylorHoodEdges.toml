@@ -1,0 +1,25 @@
+namespace = "ElmanSilvesterWathen.Chapter03.KuhnTaylorHood"
+
+[[node]]
+id = "bodyNode_free"
+source = "elman2014finite, §3.3.4, body diagonal midpoint belongs to the actual free quadratic nodes"
+
+[[node]]
+id = "not_facetPatchEdgeConnected"
+source = "elman2014finite, §3.3.4, mixed lower/upper corners have no free chord on the Kuhn cube"
+
+[[node]]
+id = "freeEdgeGraph_preconnected_of_one_sided_box"
+source = "elman2014finite, §3.3.4, free chords connect the vertices when the Cartesian box avoids one wall polarity"
+
+[[node]]
+id = "bodyNode_eq_iff"
+source = "elman2014finite, §3.3.4, exactly the six body slots represent the same physical midpoint"
+
+[[node]]
+id = "vertex_eq_mixedPoint_iff"
+source = "elman2014finite, §3.3.4, actual cell incidence of the mixed upper/lower cube corner"
+
+[[node]]
+id = "mixedHat_derivative"
+source = "elman2014finite, §3.3.4, physical first-coordinate derivative of the shifted corner hat"

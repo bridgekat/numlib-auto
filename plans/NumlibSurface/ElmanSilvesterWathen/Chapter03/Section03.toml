@@ -213,7 +213,17 @@ Odd refinement strides preserve closed-cell inclusion. Ternary grids give
 a nested shape-regular family with maximum diameter tending to zero.
 Every level has nonzero homogeneous velocity and the isolated-origin
 mean-zero pressure annihilator, so the physical inf–sup constant vanishes
-even at fixed level. Further stable mesh classes remain open.
+even at fixed level. On the distinct Kuhn hierarchy the free chords
+connect all vertices of each tetrahedron in a Cartesian box that
+avoids one wall polarity. There the squared width times the squared
+physical pressure gradient is bounded by 27 times the free-edge chord
+energy. A vertex on both a lower and an upper wall
+has no free chord, and the existing whole-facet patch criterion fails
+at the physical mixed corner. The transverse quadratic body-midpoint
+test has an exact box pressure derivative moment and pairs with the
+mean-zero mixed-corner pressure hat by minus one fifteenth of the
+squared level width. Uniform pressure control on this
+hierarchy and additional stable mesh classes remain open.
 The normalized internal-face jump penalty on eight congruent bricks vanishes exactly on constants.
 The unstabilized cubical Q₁–P₀ interior-node transpose has pressure nullity 3k−1 for k≥2 cells per
 direction. A one-by-two-by-two unit-brick Taylor–Hood plate has only the constant pressure mode.
@@ -318,6 +328,12 @@ deps = ["macroelementStability", "finrank_stokesTetrahedronP2Star",
         "ParityTetrahedralCube.level_meshDiameter_tendsto",
         "ParityTetrahedralCube.level_pressure_annihilator",
         "ParityTetrahedralCube.not_positive_infsup",
+        "KuhnTaylorHood.freeEdgeGraph_preconnected_of_one_sided_box",
+        "KuhnTaylorHood.one_sided_box_weighted_gradient_le",
+        "KuhnTaylorHood.not_facetPatchEdgeConnected",
+        "KuhnTaylorHood.bodyVelocity_pressureForm",
+        "KuhnTaylorHood.abs_bodyMoment_le",
+        "KuhnTaylorHood.hierarchy_mixedCorner_pressure_test",
         "stokesBrickMacroelementJump_self_eq_zero_iff", "stokesCubicalPressureOperator_finrank_ker",
         "stokesBrickTaylorHoodPlateAssembled_kernel", "problem_3_9_single_face_append_counterexample",
         "stokesBrickTaylorHoodScaledPlateRows_kernel", "stokesBrickTaylorHoodPlatePatch_row",

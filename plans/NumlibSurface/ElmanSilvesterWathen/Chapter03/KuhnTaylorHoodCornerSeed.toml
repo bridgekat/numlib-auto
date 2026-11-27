@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter03.KuhnTaylorHood"
+
+[[node]]
+id = "cell_volume"
+source = "elman2014finite, §1.3.3 and §3.3.4, exact physical volume of each Kuhn tetrahedron"
+
+[[node]]
+id = "mixedHat_bodyVelocity_pressureForm"
+source = "elman2014finite, §3.3.4, exact nonzero transverse row for the mean-shifted mixed-corner hat"
+
+[[node]]
+id = "hierarchy_mixedCorner_pressure_test"
+source = "elman2014finite, §3.3.4, nonzero physical mean-zero boundary pressure test on every Kuhn level"
+
+[[node]]
+id = "mixedCorner_pressure_test"
+source = "elman2014finite, §3.3.4, physical volume-mean subtraction and the corner test on every Kuhn grid"
+
+[[node]]
+id = "one_sided_box_weighted_gradient_le"
+source = "elman2014finite, §3.3.4, width-weighted physical P₁ gradients on the one-sided Kuhn boxes"
