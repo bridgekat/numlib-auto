@@ -1,11 +1,4 @@
 namespace = 'ElmanSilvesterWathen.Chapter11'
-desc = '''
-Extrude the scalar profile across the width of the physical rectangle.
-Use the actual mixed traces, the scalar second derivative and hydrostatic
-primitive to obtain a motionless weak slice with the ramped wall data.
-Extend a closed-interval C² profile from its derivative data, and lift
-a supplied height L² time derivative by continuous linear extrusion.
-'''
 
 [[node]]
 id = 'cavityVerticalExtension'

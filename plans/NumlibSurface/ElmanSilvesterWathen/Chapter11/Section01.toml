@@ -101,7 +101,7 @@ deps = ["cavity_conductive_state_on_surface", "rectangularCavity_steadyDecay",
         "rectangularCavity_lateral_steady_exists_exponentialDecay", "cavityRampTemperatureDefect_loads",
         "rectangularCavity_lateral_ramped_stability",
         "rectangularCavity_vertical_ramped_stability", "cavityVerticalSlice_exists_isWeak_of_interval",
-        "cavityVerticalTemperature_hasDerivAt"]
+        "cavityVerticalTemperature_hasDerivAt", "cavityVerticalSlice_exists_isWeak_of_contDiffOnClosure"]
 
 [[node]]
 id = 'example_11_1_1'

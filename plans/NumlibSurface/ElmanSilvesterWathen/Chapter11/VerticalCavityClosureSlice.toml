@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter11'
+
+[[node]]
+id = 'exists_global_c2_eqOn_Ioo_of_contDiffOnClosure'
+source = 'Closed-interval scalar regularity for the physical vertical cavity, elman2014finite §11.1'
+
+[[node]]
+id = 'cavityVerticalSlice_exists_isWeak_of_contDiffOnClosure'
+source = 'elman2014finite, (11.8), (11.10)–(11.12), and §11.2 weak spatial forms'

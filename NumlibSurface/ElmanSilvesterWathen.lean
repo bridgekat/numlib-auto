@@ -1051,6 +1051,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityWeakEquilibrium
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityRampedSlice
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityClosureSlice
 
 /-!
 # Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers*

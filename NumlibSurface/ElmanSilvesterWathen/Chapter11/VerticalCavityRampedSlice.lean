@@ -55,6 +55,7 @@ private theorem laplacian_cavityVerticalExtension {f : ℝ → ℝ}
 /-- Hydrostatic primitive with its additive constant fixed at height zero. -/
 def cavityHydrostaticPrimitive (f : ℝ → ℝ) (y : ℝ) : ℝ := ∫ s in (0 : ℝ)..y, f s
 
+/-- The hydrostatic primitive uses zero pressure at height zero. -/
 @[simp]
 theorem cavityHydrostaticPrimitive_zero (f : ℝ → ℝ) : cavityHydrostaticPrimitive f 0 = 0 := by
   simp [cavityHydrostaticPrimitive]
