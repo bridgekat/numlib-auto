@@ -187,3 +187,11 @@ source = 'elman2014finite, §1.3.3, physical evaluation of the linear reconstruc
 [[node]]
 id = 'PoissonTetrahedralMesh.p2FreeExpansion_injective'
 source = 'elman2014finite, §1.3.3, physical uniqueness of free quadratic nodal coordinates'
+
+[[node]]
+id = "poissonTetrahedronP1Interpolate_interpolate"
+source = "elman2014finite, §1.3, reproduction in nested tetrahedral P₁ charts"
+
+[[node]]
+id = "PoissonTetrahedralMesh.p1NodalHat_continuousOn"
+source = "elman2014finite, §1.4.4, continuity of the physical tetrahedral P₁ hat"

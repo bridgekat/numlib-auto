@@ -7,3 +7,7 @@ source = 'elman2014finite, (1.80) and (2.58), global first-order gradient approx
 [[node]]
 id = 'p2Interpolate_gradient_bound'
 source = 'elman2014finite, Theorem 1.21 and §1.4.4, global second-order gradient approximation on affine tetrahedral P₂ meshes'
+
+[[node]]
+id = 'p1Interpolate_gradient_bound_uniform'
+source = 'elman2014finite, (1.80) and (2.58), first-order gradient constant independent of the tetrahedral cell index'

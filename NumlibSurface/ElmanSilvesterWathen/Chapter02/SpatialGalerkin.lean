@@ -58,6 +58,36 @@ theorem poissonBrickTensorGalerkin_gradient_bound {k : ℕ} (hk : 1 ≤ k)
 
 
 /-- The conforming tetrahedral $P_1$ Galerkin estimate in the physical gradient norm. -/
+theorem poissonTetrahedralP1Galerkin_gradient_bound_uniform :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Opens V} {I : Type u}
+      (M : PoissonTetrahedralMesh Ω I) [Fintype I]
+      (h β : ℝ), 0 ≤ h → 0 ≤ β → ∀ (s : I → V) (ρ : I → ℝ),
+      (∀ i, 0 < ρ i) →
+      (∀ i, Metric.closedBall (s i) (ρ i / 2) ⊆ M.partition.cell i) →
+      (∀ i, Metric.diam (M.partition.cell i : Set V) ≤ h) →
+      (∀ i, Metric.diam (M.partition.cell i : Set V) ≤ β * ρ i) →
+      ∀ v : V → ℝ, MemSobolev v 2 2 Ω volume → ContinuousOn v (closure (Ω : Set V)) →
+        EqOn v 0 (frontier (Ω : Set V)) →
+        ∀ u : SobolevEuclidean 3 1 2 Ω,
+          fn u =ᵐ[volume.restrict (Ω : Set V)] v →
+          ∀ uh : M.p1NodalSpace,
+            (∀ z : M.p1NodalSpace,
+              Elliptic.dirichletForm Ω (u - uh.val.val) z.val.val = 0) →
+            gradNorm (u - uh.val.val) ≤ C * β * h ^ 1 *
+              (sobolevSeminorm v 2 2 Ω volume).toReal := by
+  obtain ⟨C, hC, hI⟩ := PoissonTetrahedralMesh.p1Interpolate_gradient_bound_uniform.{u}
+  refine ⟨C, hC, ?_⟩
+  intro Ω I M _ h β hh hβ s ρ hρ hb hd hs v hv hcont hz u hu uh horth
+  obtain ⟨w, hw⟩ := M.p1Interpolate_exists_mem_space v hz
+  have hbest := Elliptic.gradNorm_error_le_of_orthogonal (u := u) (v := uh.val.val)
+    (w := w.val.val) (horth (uh - w))
+  have hrep : fn (u - w.val.val) =ᵐ[volume.restrict (Ω : Set V)] v - M.p1Interpolate v :=
+    (fn_sub _ _).trans (hu.sub hw)
+  apply hbest.trans
+  rw [← SobolevEuclidean.sobolevSeminorm_fn_one_toReal_eq_gradNorm, sobolevSeminorm_congr_ae hrep]
+  simpa only [pow_one] using hI M h β hh hβ s ρ hρ hb hd hs v hv hcont
+
+/-- The conforming tetrahedral P₁ gradient estimate for one fixed mesh index type. -/
 theorem poissonTetrahedralP1Galerkin_gradient_bound {Ω : Opens V} {I : Type u} :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (M : PoissonTetrahedralMesh Ω I) [Fintype I]
       (h β : ℝ), 0 ≤ h → 0 ≤ β → ∀ (s : I → V) (ρ : I → ℝ),
@@ -74,17 +104,8 @@ theorem poissonTetrahedralP1Galerkin_gradient_bound {Ω : Opens V} {I : Type u} 
               Elliptic.dirichletForm Ω (u - uh.val.val) z.val.val = 0) →
             gradNorm (u - uh.val.val) ≤ C * β * h ^ 1 *
               (sobolevSeminorm v 2 2 Ω volume).toReal := by
-  obtain ⟨C, hC, hI⟩ := PoissonTetrahedralMesh.p1Interpolate_gradient_bound (Ω := Ω) (I := I)
-  refine ⟨C, hC, ?_⟩
-  intro M _ h β hh hβ s ρ hρ hb hd hs v hv hcont hz u hu uh horth
-  obtain ⟨w, hw⟩ := M.p1Interpolate_exists_mem_space v hz
-  have hbest := Elliptic.gradNorm_error_le_of_orthogonal (u := u) (v := uh.val.val)
-    (w := w.val.val) (horth (uh - w))
-  have hrep : fn (u - w.val.val) =ᵐ[volume.restrict (Ω : Set V)] v - M.p1Interpolate v :=
-    (fn_sub _ _).trans (hu.sub hw)
-  apply hbest.trans
-  rw [← SobolevEuclidean.sobolevSeminorm_fn_one_toReal_eq_gradNorm, sobolevSeminorm_congr_ae hrep]
-  simpa only [pow_one] using hI M h β hh hβ s ρ hρ hb hd hs v hv hcont
+  obtain ⟨C, hC, h⟩ := poissonTetrahedralP1Galerkin_gradient_bound_uniform.{u}
+  exact ⟨C, hC, fun M _ => h M⟩
 
 /-- The conforming tetrahedral $P_2$ Galerkin estimate in the physical gradient norm. -/
 theorem poissonTetrahedralP2Galerkin_gradient_bound {Ω : Opens V} {I : Type u} :
@@ -162,17 +183,17 @@ private theorem spatialH2_gradient_bound_of_rep {Ω : Opens V}
 
 /-- The homogeneous Poisson Galerkin gradient error is uniformly first order
 on the conforming tetrahedral $P_1$ and brick $Q_1$ families. -/
-theorem poissonGalerkinGradientEstimate_threeDimensional {Ω : Opens V}
+theorem poissonGalerkinGradientEstimate_threeDimensional_uniform {Ω : Opens V}
     (hΩ : interior (closure (Ω : Set V)) = Ω) (hExt : IsSobolevExtensionDomainAll 3 Ω)
-    {θ : ℝ} (hθ : 0 < θ) {I : Type u} :
+    {θ : ℝ} (hθ : 0 < θ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      (∀ (M : PoissonTetrahedralMesh Ω I) [Fintype I] {h : ℝ},
+      (∀ {I : Type u} (M : PoissonTetrahedralMesh Ω I) [Fintype I] {h : ℝ},
         SpatialMeshScale M.partition θ h → PoissonH2GradientBound M.p1NodalSpace (C * h)) ∧
-      (∀ (M : PoissonBrickMesh Ω I) [Finite I] {h : ℝ},
+      (∀ {I : Type u} (M : PoissonBrickMesh Ω I) [Finite I] {h : ℝ},
         SpatialMeshScale M.partition θ h →
           PoissonH2GradientBound ((M.nodalAssembly poissonQ1BrickFamily).space (by decide))
             (C * h)) := by
-  obtain ⟨CT, hCT, hT⟩ := poissonTetrahedralP1Galerkin_gradient_bound (Ω := Ω) (I := I)
+  obtain ⟨CT, hCT, hT⟩ := poissonTetrahedralP1Galerkin_gradient_bound_uniform.{u}
   obtain ⟨CB, hCB, hB⟩ := poissonBrickTensorGalerkin_gradient_bound.{u}
     (by decide) poissonQ1BrickFamily
   let A := max CT CB
@@ -183,7 +204,7 @@ theorem poissonGalerkinGradientEstimate_threeDimensional {Ω : Opens V}
     dsimp [C, K]
     exact mul_nonneg (mul_nonneg hA (inv_nonneg.mpr hθ.le)) spatialH2SeminormFactor_nonneg
   refine ⟨C, hC, ?_, ?_⟩
-  · intro M _ h hs
+  · intro I M _ h hs
     have hAh : 0 ≤ A * θ⁻¹ * h := mul_nonneg (mul_nonneg hA (inv_nonneg.mpr hθ.le)) hs.positive.le
     have heq : C * h = A * θ⁻¹ * h * K := by dsimp [C]; ring
     rw [heq]
@@ -199,7 +220,7 @@ theorem poissonGalerkinGradientEstimate_threeDimensional {Ω : Opens V}
     exact ht.trans (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left CT CB)
         (inv_nonneg.mpr hθ.le)) hs.positive.le) ENNReal.toReal_nonneg)
-  · intro M _ h hs
+  · intro I M _ h hs
     have hAh : 0 ≤ A * θ⁻¹ * h := mul_nonneg (mul_nonneg hA (inv_nonneg.mpr hθ.le)) hs.positive.le
     have heq : C * h = A * θ⁻¹ * h * K := by dsimp [C]; ring
     rw [heq]
@@ -215,6 +236,20 @@ theorem poissonGalerkinGradientEstimate_threeDimensional {Ω : Opens V}
     exact hq.trans (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_right CT CB)
         (inv_nonneg.mpr hθ.le)) hs.positive.le) ENNReal.toReal_nonneg)
+
+/-- The spatial weak Galerkin gradient estimates for one fixed mesh index type. -/
+theorem poissonGalerkinGradientEstimate_threeDimensional {Ω : Opens V}
+    (hΩ : interior (closure (Ω : Set V)) = Ω) (hExt : IsSobolevExtensionDomainAll 3 Ω)
+    {θ : ℝ} (hθ : 0 < θ) {I : Type u} :
+    ∃ C : ℝ, 0 ≤ C ∧
+      (∀ (M : PoissonTetrahedralMesh Ω I) [Fintype I] {h : ℝ},
+        SpatialMeshScale M.partition θ h → PoissonH2GradientBound M.p1NodalSpace (C * h)) ∧
+      (∀ (M : PoissonBrickMesh Ω I) [Finite I] {h : ℝ},
+        SpatialMeshScale M.partition θ h →
+          PoissonH2GradientBound ((M.nodalAssembly poissonQ1BrickFamily).space (by decide))
+            (C * h)) := by
+  obtain ⟨C, hC, hT, hB⟩ := poissonGalerkinGradientEstimate_threeDimensional_uniform.{u} hΩ hExt hθ
+  exact ⟨C, hC, fun M _ => hT M, fun M _ => hB M⟩
 
 end
 end ElmanSilvesterWathen.Chapter02

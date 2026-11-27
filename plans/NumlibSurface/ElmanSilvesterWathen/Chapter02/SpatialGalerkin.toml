@@ -19,3 +19,11 @@ source = 'elman2014finite, §2.5.1, the spatial weak Poisson gradient estimate'
 [[node]]
 id = 'poissonGalerkinGradientEstimate_threeDimensional'
 source = 'elman2014finite, §2.5.1, geometric prerequisites of (2.58)'
+
+[[node]]
+id = 'poissonTetrahedralP1Galerkin_gradient_bound_uniform'
+source = 'elman2014finite, §2.5.1, uniform homogeneous linear tetrahedral gradient estimate'
+
+[[node]]
+id = 'poissonGalerkinGradientEstimate_threeDimensional_uniform'
+source = 'elman2014finite, §2.5.1, two spatial Galerkin estimates with mesh-independent constants'

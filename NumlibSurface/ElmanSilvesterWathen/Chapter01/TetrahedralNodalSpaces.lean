@@ -190,6 +190,39 @@ private theorem tetraP1_eval_poly (T : V ≃L[ℝ] V) (c : V) (u : V → ℝ) (x
   rw [SimplexLagrange.p1_eval_eq_nodalInterp]
   simp only [nodalInterp_apply, he]
 
+/-- Every physical affine tetrahedral interpolant is reproduced by the
+vertex interpolant in any other affine tetrahedral chart. -/
+theorem poissonTetrahedronP1Interpolate_interpolate (T S : V ≃L[ℝ] V) (c d : V)
+    (u : V → ℝ) :
+    poissonTetrahedronP1Interpolate T c (poissonTetrahedronP1Interpolate S d u) =
+      poissonTetrahedronP1Interpolate S d u := by
+  let data (i : Fin 4) := u (poissonTetrahedronVertex S d i)
+  let p := (SimplexLagrange.p1Evaluation 3).symm data
+  let v (i : Fin 4) (a : Fin 3) :=
+    poissonTetrahedronVertex (T.trans S.symm) (S.symm (c - d)) i a
+  let q := SimplexLagrange.pullback v p
+  have htransport (y : Fin 3 → ℝ) :
+      eval y q.val = poissonTetrahedronP1Interpolate S d u (T (WithLp.toLp 2 y) + c) := by
+    rw [tetraP1_eval_poly, SimplexLagrange.eval_pullback]
+    rw [show v = (fun i a => poissonTetrahedronVertex (T.trans S.symm) (S.symm (c - d)) i a)
+        from rfl, tetraMapVertices_eq]
+    have hm : (T.trans S.symm) (WithLp.toLp 2 y) + S.symm (c - d) =
+        S.symm (T (WithLp.toLp 2 y) + c - d) := by
+      rw [ContinuousLinearEquiv.trans_apply, ← map_add, add_sub_assoc]
+    rw [hm]
+  funext x
+  let y : Fin 3 → ℝ := fun a => T.symm (x - c) a
+  have hx : T (WithLp.toLp 2 y) + c = x := by
+    change T (T.symm (x - c)) + c = x
+    simp
+  rw [← hx, ← htransport y]
+  conv_lhs => rw [show T (WithLp.toLp 2 y) + c = x from hx]
+  rw [SimplexLagrange.p1_eval_eq_nodalInterp]
+  unfold poissonTetrahedronP1Interpolate poissonTetrahedronNodalInterpolate
+  simp only [nodalInterp_apply]
+  exact Finset.sum_congr rfl fun i _ =>
+    congrArg (_ • ·) (htransport (SimplexLagrange.p1Node i)).symm
+
 private theorem tetraP2_eval_poly (T : V ≃L[ℝ] V) (c : V) (u : V → ℝ) (x : V) :
     poissonTetrahedronP2Interpolate T c u x =
       eval (fun j => T.symm (x - c) j)
@@ -661,6 +694,12 @@ private theorem tetraNodalDataL_single_zero {S : Set V} (z : S)
 def p1NodalHat (a : N₁) : V → ℝ := by
   classical
   exact M.p1FreeFunctionL (Pi.single a 1)
+
+/-- The physical linear hat is continuous on the closed domain. -/
+theorem p1NodalHat_continuousOn [Finite I] (a : N₁) :
+    ContinuousOn (M.p1NodalHat a) (closure (Ω : Set V)) := by
+  unfold p1NodalHat
+  exact M.p1Interpolate_continuousOn _
 
 /-- The physical quadratic hat at a free vertex or edge midpoint. -/
 def p2NodalHat (a : N₂) : V → ℝ := by

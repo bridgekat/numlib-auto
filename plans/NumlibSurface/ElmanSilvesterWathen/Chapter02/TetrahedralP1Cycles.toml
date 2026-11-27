@@ -1,0 +1,13 @@
+namespace = "ElmanSilvesterWathen.Chapter02.TetrahedralP1Hierarchy"
+
+[[node]]
+id = "scalarJacobi_spectral"
+source = "elman2014finite, Theorem 2.10, scalar Jacobi for physical tetrahedral stiffness"
+
+[[node]]
+id = "scalarWCycle_contracts"
+source = "elman2014finite, Theorem 2.14, fitted tetrahedral P₁ scalar Jacobi W-cycle"
+
+[[node]]
+id = "scalarVCycle_contracts"
+source = "elman2014finite, Theorem 2.15, fitted tetrahedral P₁ scalar Jacobi V-cycle"

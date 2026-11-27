@@ -20,12 +20,15 @@ local notation "V" => EuclideanSpace ℝ (Fin 3)
 
 namespace PoissonTetrahedralMesh
 
+universe u
+
 variable {Ω : Opens V} {I : Type*}
 
 /-- The global affine tetrahedral $P_1$ interpolant has first-order
 gradient accuracy under a common diameter bound and shape-ratio bound. -/
-theorem p1Interpolate_gradient_bound :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (M : PoissonTetrahedralMesh Ω I) [Fintype I]
+theorem p1Interpolate_gradient_bound_uniform :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Opens V} {I : Type u}
+      (M : PoissonTetrahedralMesh Ω I) [Fintype I]
       (h β : ℝ), 0 ≤ h → 0 ≤ β → ∀ (c : I → V) (ρ : I → ℝ),
       (∀ i, 0 < ρ i) →
       (∀ i, Metric.closedBall (c i) (ρ i / 2) ⊆ M.partition.cell i) →
@@ -36,7 +39,7 @@ theorem p1Interpolate_gradient_bound :
           C * β * h * (sobolevSeminorm u 2 2 Ω volume).toReal := by
   obtain ⟨C, hC, h₁⟩ := poissonTetrahedronP1Interpolate_affine_bound (m := 1) (by decide)
   refine ⟨C, hC, ?_⟩
-  intro M _ h β hh hβ c ρ hρ hb hd hs u hu hcont
+  intro Ω I M _ h β hh hβ c ρ hρ hb hd hs u hu hcont
   let g (i : I) := poissonTetrahedronP1Interpolate (M.linear i) (M.origin i) u
   refine M.partition.gradient_error_le_of_cell (by decide) hu (M.p1Interpolate_memSobolev u 2) g
     (fun i => (M.p1Interpolate_eqOn u i).mono subset_closure) (by positivity) fun i => ?_
@@ -49,6 +52,20 @@ theorem p1Interpolate_gradient_bound :
     (ρ i) hC Metric.diam_nonneg (hρ i) (hd i) (hs i)
   exact hloc.trans (mul_le_mul'
     (ENNReal.ofReal_le_ofReal (by simpa only [pow_one] using hcoef)) le_rfl)
+
+/-- The first-order tetrahedral interpolation estimate for one fixed mesh index type. -/
+theorem p1Interpolate_gradient_bound :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (M : PoissonTetrahedralMesh Ω I) [Fintype I]
+      (h β : ℝ), 0 ≤ h → 0 ≤ β → ∀ (c : I → V) (ρ : I → ℝ),
+      (∀ i, 0 < ρ i) →
+      (∀ i, Metric.closedBall (c i) (ρ i / 2) ⊆ M.partition.cell i) →
+      (∀ i, Metric.diam (M.partition.cell i : Set V) ≤ h) →
+      (∀ i, Metric.diam (M.partition.cell i : Set V) ≤ β * ρ i) →
+      ∀ u : V → ℝ, MemSobolev u 2 2 Ω volume → ContinuousOn u (closure (Ω : Set V)) →
+        (sobolevSeminorm (u - M.p1Interpolate u) 1 2 Ω volume).toReal ≤
+          C * β * h * (sobolevSeminorm u 2 2 Ω volume).toReal := by
+  obtain ⟨C, hC, h⟩ := p1Interpolate_gradient_bound_uniform
+  exact ⟨C, hC, fun M _ => h M⟩
 
 /-- The global affine tetrahedral $P_2$ interpolant has second-order
 gradient accuracy under a common diameter bound and shape-ratio bound. -/

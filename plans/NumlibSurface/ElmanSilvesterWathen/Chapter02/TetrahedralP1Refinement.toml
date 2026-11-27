@@ -1,0 +1,21 @@
+namespace = "ElmanSilvesterWathen.Chapter02"
+
+[[node]]
+id = "TetrahedralP1Refines"
+source = "elman2014finite, §2.5.2, nested fitted tetrahedral cells"
+
+[[node]]
+id = "tetrahedralP1FreeExpansion_refine"
+source = "elman2014finite, (2.42), inclusion through sampling the physical coarse function"
+
+[[node]]
+id = "tetrahedralP1Prolongation_apply"
+source = "elman2014finite, (2.43), exact physical tetrahedral nodal transfer"
+
+[[node]]
+id = "tetrahedralP1Stiffness_galerkin"
+source = "elman2014finite, §2.5.2, exact Galerkin stiffness for the physical mesh pair"
+
+[[node]]
+id = "tetrahedralP1Mass_galerkin"
+source = "elman2014finite, §2.5.2, consistent mass on the same physical inclusion"
