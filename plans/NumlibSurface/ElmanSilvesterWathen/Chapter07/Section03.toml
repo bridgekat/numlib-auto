@@ -60,6 +60,12 @@ With a symmetric reference form, the lower-order operator tends to zero
 in norm on the complementary Galerkin projection. The actual exact
 convection–diffusion coarse correction approaches the symmetric reference
 correction in physical H¹ operator norm on a dense conforming hierarchy.
+On fitted outflow rectangles the diffusion projection has a mesh-scaled volume
+defect and a square-root mesh-width outlet trace bound. For a solenoidal wind
+with zero weak normal trace the advective projection difference is bounded
+by a constant times the coarse mesh Péclet number. For a smooth nonnegative
+outlet profile the complementary convection form has separate volume and
+outlet defects of order h and √h.
 Establish Wang's V-cycle estimate beyond the coercive square case.
 Derive the discrete approximation and smoothing-loss bounds or the corresponding
 nonsymmetric replacements under his minimal regularity assumptions. Prove the
@@ -67,7 +73,9 @@ nonsymmetric replacements under his minimal regularity assumptions. Prove the
 """
 deps = ["convectionDiffusionPerturbation_weak", "convectionDiffusionDivergent_vCycle_bound",
         "convectionDiffusion_galerkin_infSup_of_compactEmbedding",
-        "convectionDiffusion_galerkinProjection_close"]
+        "convectionDiffusion_galerkinProjection_close",
+        "rectangularOutflow_Q1_diffusionResidual", "rectangularOutflow_Q1_pecletProjection",
+        "rectangularOutflow_Q1_profileDefect"]
 
 [[node]]
 id = "convectionDiffusionOutflowHessianRegularity_variableWind"
