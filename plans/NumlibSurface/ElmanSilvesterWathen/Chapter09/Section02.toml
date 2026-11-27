@@ -320,6 +320,11 @@ conservative wind. The Sobolev skew pressure form decouples constants
 under pressure-tested incompressibility and has two-sided physical mass
 bounds on the pressure gauge at positive viscosity when the velocity and
 its weak divergence are essentially bounded.
+Matched skew momentum and pressure give a positive modulus annulus for
+the actual right-preconditioned rectangular Taylor–Hood saddle system.
+Every wind in a finite fitted Q2 velocity space has the required essential
+bounds. The annulus is uniform across aspect-regular meshes whenever the
+wind and its weak divergence have common bounds.
 For the original advective formulation, verify conservative transport and
 wind regularity from an additional reconstruction of the chosen iterate.
 For the skew formulation, establish mesh-uniform wind control along the
@@ -330,4 +335,5 @@ deps = ['pcdPressureMass', 'enclosedPCD_neumann_oseen', 'fittedPCD_pressure_gaug
         'triangularPCDTransport_uniform_massBounds', 'triangularPCDVolumeGauge_stokesSchur_uniform',
         'triangularPCD_boundedWind_spectrum_annulus', 'triangularPCD_smallWind_outerGMRES', 'triangularPCD_inexact_outerGMRES',
         'squareTaylorHood_exists_pressureTested_not_exactDivergence',
-        'sobolevPressureSkewTransport_constant_of_pressureTest', 'sobolevPCD_pressure_transport_massBounds']
+        'sobolevPressureSkewTransport_constant_of_pressureTest', 'sobolevPCD_pressure_transport_massBounds',
+        'stokesRectangleQ2Velocity_essentialWindBounds', 'fittedRectanglePCD_skew_spectrum_annulus']

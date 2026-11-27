@@ -1,0 +1,17 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'sobolevPCDSkewMomentum'
+source = 'elman2014finite, Theorem 9.9, fitted Sobolev skew PCD spectrum'
+
+[[node]]
+id = 'sobolevPCDSkewMomentum_energy'
+source = 'elman2014finite, Theorem 9.9, fitted Sobolev skew PCD spectrum'
+
+[[node]]
+id = 'sobolevPCDSkewMomentum_continuity'
+source = 'elman2014finite, Theorem 9.9, fitted Sobolev skew PCD spectrum'
+
+[[node]]
+id = 'sobolevPCD_skew_spectrum_annulus'
+source = 'elman2014finite, Theorem 9.9, fitted Sobolev skew PCD spectrum'

@@ -1,0 +1,13 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'fittedRectanglePCDSkewOperator'
+source = 'elman2014finite, Theorem 9.9, fitted Sobolev skew PCD spectrum'
+
+[[node]]
+id = 'fittedRectanglePCD_skew_spectrum_annulus'
+source = 'elman2014finite, Theorem 9.9, fitted Sobolev skew PCD spectrum'
+
+[[node]]
+id = 'fittedRectanglePCD_skew_spectrum_bounded'
+source = 'elman2014finite, Theorem 9.9, fitted Sobolev skew PCD spectrum'
