@@ -55,3 +55,7 @@ source = 'elman2014finite, §2.5.2, dyadic uniform square mesh'
 [[node]]
 id = "poissonSquareLevelBasis_val"
 source = 'elman2014finite, (2.42), transported physical free basis'
+
+[[node]]
+id = 'poissonSquareLevelSpace_le_q1Space'
+source = 'elman2014finite, discussion after equation (9.81), square no-slip pressure correction'

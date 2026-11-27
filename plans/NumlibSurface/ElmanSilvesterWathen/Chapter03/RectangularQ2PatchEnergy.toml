@@ -11,3 +11,7 @@ id = 'stokesRectangle_patchEnergy_sum_le'
 
 [[node]]
 id = 'stokesRectangle_pressureMoments_sq_le'
+
+[[node]]
+id = 'stokesRectangleQ1Space_le_q2TensorSpace'
+source = 'elman2014finite, discussion after equation (9.81), square no-slip pressure correction'

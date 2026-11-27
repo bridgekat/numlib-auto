@@ -67,8 +67,11 @@ for impermeable test spaces with a conforming comparison pressure.
 On no-slip spaces approximating a conforming pressure gradient in
 mass, a nonzero gradient trace rules out uniform Sobolev bounds for
 the actual mass correction. Affine pressures can have this nonzero
-trace for any constant gauge shift. The mesh-uniform first-order
-time error under compatible physical hypotheses remains open.
+trace for any constant gauge shift. The affine pressure x₀−1 is
+represented exactly by the physical Q₂–Q₁ Taylor–Hood pair on every
+dyadic square grid. Its mass corrections have unbounded stiffness
+energy along every such refinement hierarchy. The mesh-uniform
+first-order time error under compatible physical hypotheses remains open.
 '''
 deps = ['navierStokesFractionalStep_fixedGrid_globalTimeError',
         'navierStokesFractionalStep_comparisonDefect_of_semidiscrete',
@@ -80,4 +83,5 @@ deps = ['navierStokesFractionalStep_fixedGrid_globalTimeError',
         'fractionalStepVectorConvection_difference_le', 'fractionalStepShiftedDefect_le',
         'fractionalStepEnergy_global_of_massDualPressure', 'fractionalStepMassDualPressure_le',
         'fractionalStepMassCorrection_no_uniformBound',
-        'fractionalStepAffinePressure_gradient_trace_ne_zero']
+        'fractionalStepAffinePressure_gradient_trace_ne_zero',
+        'fractionalStepSquare_affinePressure_no_uniformStiffness']

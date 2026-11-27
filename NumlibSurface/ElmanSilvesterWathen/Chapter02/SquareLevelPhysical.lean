@@ -225,6 +225,18 @@ theorem poissonSquareLevelMesh_cells (m l : ℕ) (i : Fin (poissonSquareLevelSiz
     exact M.cells_eq i
   exact aux (squareLevelMesh m l) G (poissonSquareLevel_domain m l) i
 
+/-- The physical free-node space is contained in the full bilinear space on the same grid. -/
+theorem poissonSquareLevelSpace_le_q1Space (m l : ℕ) :
+    poissonSquareLevelSpace m l ≤ (poissonSquareLevelMesh m l).q1Space := by
+  have aux {n : ℕ} {h : ℝ} {hh : 0 < h} (M : PoissonUniformSquareMesh n hh)
+      (D : Opens V) (he : poissonUniformSquareDomain n h = D) :
+      squareGridTransportedSpace M he ≤
+        (he ▸ M.mesh : PoissonRectangleQ1Mesh D (Fin (n + 1) × Fin (n + 1))).q1Space := by
+    subst D
+    exact Submodule.span_le.2 fun _ ⟨i, hi⟩ => hi ▸
+      (poissonQ1MassBasis M.mesh (M.interiorEmbedding i)).property
+  exact aux (squareLevelMesh m l) G (poissonSquareLevel_domain m l)
+
 /-- Every function in the free-node space has homogeneous Dirichlet boundary data. -/
 theorem poissonSquareLevelSpace_le_zero (m l : ℕ) :
     poissonSquareLevelSpace m l ≤ SobolevEuclideanZero 2 1 2 G := by

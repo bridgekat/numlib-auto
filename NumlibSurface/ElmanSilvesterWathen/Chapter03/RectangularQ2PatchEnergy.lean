@@ -57,7 +57,8 @@ private theorem q2_reproduces_cellQ1 (T : PoissonRectangle) (f : V → ℝ) :
   rw [T.pullback_tensorInterpolate, q2_reproduces_refQ1]
   rfl
 
-private theorem q1Space_le_tensorSpace (M : PoissonRectangleQ1Mesh Ω I) :
+/-- The assembled bilinear space is contained in the assembled biquadratic space. -/
+theorem stokesRectangleQ1Space_le_q2TensorSpace (M : PoissonRectangleQ1Mesh Ω I) :
     M.q1Space ≤ M.tensorSpace G₂ := by
   rintro w ⟨f, rfl⟩
   have heq : M.tensorInterp G₂ (M.glued f) = M.q1Interp f := by
@@ -87,7 +88,7 @@ theorem stokesRectangleQ1VelocityTestSpace_le_q2 [Fintype I]
     (hcover : frontier (Ω : Set V) ⊆ M.essentialSides (poissonRectangleDirichletSides M R)) :
     stokesRectangleQ1VelocityTestSpace M R hI ≤ stokesRectangleQ2VelocitySpace M := by
   intro v hv a
-  exact ⟨q1Space_le_tensorSpace M (hv a).1,
+  exact ⟨stokesRectangleQ1Space_le_q2TensorSpace M (hv a).1,
     stokesRectangleQ1VelocityTestSpace_le_zeroBoundary M R hI hcover hv a⟩
 
 private theorem gradNorm_sum_le {D : Opens V} {E : Type*} (s : Finset E) (v : E → H[D]) :
