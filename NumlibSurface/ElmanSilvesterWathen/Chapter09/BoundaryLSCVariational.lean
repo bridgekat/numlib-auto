@@ -141,26 +141,29 @@ private theorem boundaryLift_matrix_pair (J₀ J₁ : Matrix v p ℝ) (F : Matri
   rw [Matrix.mul_assoc, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose,
     ← mulVec_mulVec]
 
-set_option maxHeartbeats 2300000 in
+set_option maxHeartbeats 3500000 in
 -- The two pressure inverse actions use different lifts on the same gauge.
-/-- In the exact inverse Schur metric the boundary-adjusted inverse in
-(9.47) differs from (9.45) by at most `κ (ε⁻¹-1)`. The squared bilinear
-bound records the two pressure inputs and does not assume symmetry of
-the boundary-adjusted operator. -/
-theorem boundaryAdjustedLSC_inv_perturbation (t : v → ℝ) (ht : ∀ i, 0 < t i) (tag : v → Bool)
-    {ε : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1) (F : Matrix v v ℝ) (hF : F.PosDef)
+/-- A coercive momentum block can use the inverse Schur metric of a
+positive-definite reference block. Relative continuity in the reference
+energy controls the sensitivity to changing only the right divergence lift. -/
+theorem boundaryAdjustedLSC_inv_perturbation_of_reference
+    (t : v → ℝ) (ht : ∀ i, 0 < t i) (tag : v → Bool)
+    {ε : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1) (F₀ F : Matrix v v ℝ) (hF₀ : F₀.PosDef)
     (B : Matrix p v ℝ) (hB : Function.Injective Bᵀ.mulVec)
-    {η κ : ℝ} (hη : 0 < η) (hκ : 1 ≤ κ) (hsmall : κ * (ε⁻¹ - 1) < 1)
-    (hlo : ∀ x, η * energy (diagonal t) x ≤ energy F x)
-    (hhi : ∀ x, energy F x ≤ (κ * η) * energy (diagonal t) x) :
+    {η κ C : ℝ} (hη : 0 < η) (hκ : 1 ≤ κ) (hC : 0 ≤ C)
+    (hsmall : C * κ * (ε⁻¹ - 1) < 1)
+    (hlo : ∀ x, η * energy (diagonal t) x ≤ energy F₀ x)
+    (hhi : ∀ x, energy F₀ x ≤ (κ * η) * energy (diagonal t) x)
+    (hFlo : ∀ x, η * energy (diagonal t) x ≤ energy F x)
+    (hFcont : ∀ x y, (y ⬝ᵥ (F *ᵥ x)) ^ 2 ≤ C ^ 2 * energy F₀ y * energy F₀ x) :
     let T := diagonal t
     let W := leastSquaresCommutatorBoundaryWeight T tag ε
     let Pₑ := boundaryAdjustedLeastSquaresCommutator T F W B
     let P₀ := leastSquaresCommutatorPreconditioner T F B
-    let S := pressureDivergenceLaplacian F B
+    let S := pressureDivergenceLaplacian F₀ B
     IsUnit Pₑ ∧ ∀ x y : p → ℝ,
       (y ⬝ᵥ ((Pₑ⁻¹ - P₀⁻¹) *ᵥ x)) ^ 2 ≤
-        (κ * (ε⁻¹ - 1)) ^ 2 * energy S⁻¹ y * energy S⁻¹ x := by
+        (C * κ * (ε⁻¹ - 1)) ^ 2 * energy S⁻¹ y * energy S⁻¹ x := by
   intro T W Pₑ P₀ S
   let δ := ε⁻¹ - 1
   let M : Matrix v v ℝ := diagonal (fun i => t i / (if tag i then ε else 1))
@@ -168,35 +171,36 @@ theorem boundaryAdjustedLSC_inv_perturbation (t : v → ℝ) (ht : ∀ i, 0 < t 
   have hT : T.PosDef := posDef_diagonal_iff.mpr ht
   have hκ₀ : 0 ≤ κ := zero_le_one.trans hκ
   have hΛ : 0 ≤ κ * η := mul_nonneg hκ₀ hη.le
+  have hL : 0 ≤ C * (κ * η) := mul_nonneg hC hΛ
   have hδeq : ε * δ = 1 - ε := by dsimp only [δ]; rw [mul_sub, mul_inv_cancel₀ hε.ne', mul_one]
   have hdif : 1 - ε ≤ δ := hδeq ▸ (mul_le_of_le_one_left hδ hε₁)
-  have hmargin : (1 - ε) * (κ * η) < η := by
+  have hmargin : (1 - ε) * (C * (κ * η)) < η := by
     calc
-      _ ≤ δ * (κ * η) := mul_le_mul_of_nonneg_right hdif hΛ
-      _ = (κ * δ) * η := by ring
+      _ ≤ δ * (C * (κ * η)) := mul_le_mul_of_nonneg_right hdif hL
+      _ = (C * κ * δ) * η := by ring
       _ < 1 * η := mul_lt_mul_of_pos_right hsmall hη
       _ = _ := one_mul _
   have hnt (x : v → ℝ) : 0 ≤ energy T x := by
     simpa only [star_trivial] using hT.posSemidef.dotProduct_mulVec_nonneg x
-  have hnf (x : v → ℝ) : 0 ≤ energy F x := by
-    simpa only [star_trivial] using hF.posSemidef.dotProduct_mulVec_nonneg x
+  have hnf (x : v → ℝ) : 0 ≤ energy F₀ x := by
+    simpa only [star_trivial] using hF₀.posSemidef.dotProduct_mulVec_nonneg x
   have hcont (x y : v → ℝ) : (y ⬝ᵥ (F *ᵥ x)) ^ 2 ≤
-      (κ * η) ^ 2 * energy T x * energy T y := by
-    calc
-      _ ≤ energy F y * energy F x := hF.posSemidef.sq_dotProduct_mulVec_le y x
-      _ ≤ ((κ * η) * energy T y) * ((κ * η) * energy T x) :=
-        mul_le_mul (hhi y) (hhi x) (hnf x) (mul_nonneg hΛ (hnt y))
-      _ = _ := by ring
+      (C * (κ * η)) ^ 2 * energy T x * energy T y := by
+    refine (hFcont x y).trans ?_
+    rw [mul_assoc (C ^ 2)]
+    refine (mul_le_mul_of_nonneg_left
+      (mul_le_mul (hhi y) (hhi x) (hnf x) (mul_nonneg hΛ (hnt y))) (sq_nonneg C)).trans_eq ?_
+    ring
   obtain ⟨hGe, hCe, hPe⟩ :=
     boundaryAdjustedLSC_factors_of_small_weight_change t ht tag hε hε₁ F B hB
-      hΛ hmargin hlo hcont
-  have hpos (x : v → ℝ) (hx : x ≠ 0) : 0 < energy F x := by
-    simpa only [star_trivial] using hF.dotProduct_mulVec_pos hx
+      hL hmargin hFlo hcont
+  have hpos (x : v → ℝ) (hx : x ≠ 0) : 0 < energy F x :=
+    (mul_pos hη (by simpa only [star_trivial] using hT.dotProduct_mulVec_pos hx)).trans_le (hFlo x)
   obtain ⟨hG₀, hC₀, _⟩ := leastSquaresCommutator_factors_of_injective hT B hB hpos
   let G₀ := pressureDivergenceLaplacian T B
   let Ge := pressureDivergenceLaplacian M B
   have hGeq : Ge = B * W * Bᵀ := by rw [show Ge = B * M⁻¹ * Bᵀ from rfl, hMW]
-  have hS : S.PosDef := pressureDivergenceLaplacian_posDef_of_injective hF B hB
+  have hS : S.PosDef := pressureDivergenceLaplacian_posDef_of_injective hF₀ B hB
   let J₀ := T⁻¹ * Bᵀ * G₀⁻¹
   let Je := M⁻¹ * Bᵀ * Ge⁻¹
   change M⁻¹ = W at hMW
@@ -220,21 +224,21 @@ theorem boundaryAdjustedLSC_inv_perturbation (t : v → ℝ) (ht : ∀ i, 0 < t 
     simp only [Je, weightedDivergenceLift, ← mulVec_mulVec]
     rfl
   have hlift (q : p → ℝ) : η * energy T (J₀ *ᵥ q) ≤ energy S⁻¹ q := by
-    let x := weightedDivergenceLift F B q
-    have hx : B *ᵥ x = q := boundaryLift_constraint F B hS.isUnit q
+    let x := weightedDivergenceLift F₀ B q
+    have hx : B *ᵥ x = q := boundaryLift_constraint F₀ B hS.isUnit q
     have hmin := (weightedDivergenceLift_min_energy hT B hB q).2 x hx
-    rw [h0, ← (weightedDivergenceLift_min_energy hF B hB q).1]
+    rw [h0, ← (weightedDivergenceLift_min_energy hF₀ B hB q).1]
     exact (mul_le_mul_of_nonneg_left hmin hη.le).trans (hlo x)
   refine ⟨hPe, fun x y => ?_⟩
   let d := Je *ᵥ x - J₀ *ᵥ x
   have hd : energy T d ≤ δ ^ 2 * energy T (J₀ *ᵥ x) := by
     simpa only [d, he, h0] using weightedDivergenceLift_perturbation hT hM B hB hδ hE hEu x
-  have hFy : energy F (J₀ *ᵥ y) ≤ κ * energy S⁻¹ y := by
+  have hFy : energy F₀ (J₀ *ᵥ y) ≤ κ * energy S⁻¹ y := by
     calc
       _ ≤ (κ * η) * energy T (J₀ *ᵥ y) := hhi _
       _ = κ * (η * energy T (J₀ *ᵥ y)) := mul_assoc _ _ _
       _ ≤ _ := mul_le_mul_of_nonneg_left (hlift y) hκ₀
-  have hFd : energy F d ≤ (κ * δ ^ 2) * energy S⁻¹ x := by
+  have hFd : energy F₀ d ≤ (κ * δ ^ 2) * energy S⁻¹ x := by
     calc
       _ ≤ (κ * η) * energy T d := hhi _
       _ ≤ (κ * η) * (δ ^ 2 * energy T (J₀ *ᵥ x)) := mul_le_mul_of_nonneg_left hd hΛ
@@ -244,11 +248,40 @@ theorem boundaryAdjustedLSC_inv_perturbation (t : v → ℝ) (ht : ∀ i, 0 < t 
   rw [← dotProduct_sub, ← mulVec_sub]
   change ((J₀ *ᵥ y) ⬝ᵥ (F *ᵥ d)) ^ 2 ≤ _
   calc
-    _ ≤ energy F (J₀ *ᵥ y) * energy F d := hF.posSemidef.sq_dotProduct_mulVec_le _ _
-    _ ≤ (κ * energy S⁻¹ y) * ((κ * δ ^ 2) * energy S⁻¹ x) :=
-      mul_le_mul hFy hFd (hnf _) (mul_nonneg hκ₀ (by
-        simpa only [star_trivial] using hS.inv.posSemidef.dotProduct_mulVec_nonneg y))
+    _ ≤ C ^ 2 * energy F₀ (J₀ *ᵥ y) * energy F₀ d := hFcont d (J₀ *ᵥ y)
+    _ ≤ C ^ 2 * ((κ * energy S⁻¹ y) * ((κ * δ ^ 2) * energy S⁻¹ x)) := by
+      rw [mul_assoc (C ^ 2)]
+      exact mul_le_mul_of_nonneg_left
+        (mul_le_mul hFy hFd (hnf _) (mul_nonneg hκ₀ (by
+          simpa only [star_trivial] using hS.inv.posSemidef.dotProduct_mulVec_nonneg y)))
+        (sq_nonneg C)
     _ = _ := by dsimp only [δ]; ring
+
+set_option maxHeartbeats 2300000 in
+-- The two pressure inverse actions use different lifts on the same gauge.
+/-- In the exact inverse Schur metric the boundary-adjusted inverse in
+(9.47) differs from (9.45) by at most `κ (ε⁻¹-1)`. The squared bilinear
+bound records the two pressure inputs and does not assume symmetry of
+the boundary-adjusted operator. -/
+theorem boundaryAdjustedLSC_inv_perturbation (t : v → ℝ) (ht : ∀ i, 0 < t i) (tag : v → Bool)
+    {ε : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1) (F : Matrix v v ℝ) (hF : F.PosDef)
+    (B : Matrix p v ℝ) (hB : Function.Injective Bᵀ.mulVec)
+    {η κ : ℝ} (hη : 0 < η) (hκ : 1 ≤ κ) (hsmall : κ * (ε⁻¹ - 1) < 1)
+    (hlo : ∀ x, η * energy (diagonal t) x ≤ energy F x)
+    (hhi : ∀ x, energy F x ≤ (κ * η) * energy (diagonal t) x) :
+    let T := diagonal t
+    let W := leastSquaresCommutatorBoundaryWeight T tag ε
+    let Pₑ := boundaryAdjustedLeastSquaresCommutator T F W B
+    let P₀ := leastSquaresCommutatorPreconditioner T F B
+    let S := pressureDivergenceLaplacian F B
+    IsUnit Pₑ ∧ ∀ x y : p → ℝ,
+      (y ⬝ᵥ ((Pₑ⁻¹ - P₀⁻¹) *ᵥ x)) ^ 2 ≤
+        (κ * (ε⁻¹ - 1)) ^ 2 * energy S⁻¹ y * energy S⁻¹ x := by
+  simpa only [one_mul, one_pow] using
+    boundaryAdjustedLSC_inv_perturbation_of_reference t ht tag hε hε₁ F F hF B hB
+      hη hκ zero_le_one (by simpa only [one_mul] using hsmall) hlo hhi hlo
+      (fun x y => by
+        simpa only [one_pow, one_mul] using hF.posSemidef.sq_dotProduct_mulVec_le y x)
 
 private theorem boundaryLift_ifiss_energy (t : v → ℝ) (ht : ∀ i, 0 < t i) (tag : v → Bool)
     (B : Matrix p v ℝ) (hB : Function.Injective Bᵀ.mulVec) (q : p → ℝ) :

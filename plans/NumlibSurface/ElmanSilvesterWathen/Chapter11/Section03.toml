@@ -262,9 +262,14 @@ The physical convection form bounds that perturbation by the timestep, the
 bounded wind norm and the stiffness-to-mass inverse constant. At quadratic
 timesteps on sufficiently fine shape-regular quasi-uniform fitted cavity meshes,
 the exact-block nodal factor gives a common weighted right-GMRES rate with
-arbitrary bounded matched conservative tangential winds. Uniform practical
-rates for PCD, boundary-adjusted LSC with wind, broader timestep regimes,
-and Euclidean GMRES remain open, as do variable inner solves.
+arbitrary bounded matched conservative tangential winds. The actual
+boundary-adjusted factor (9.47) has a common sheared right-GMRES rate under
+the same wind and timestep conditions and the wall-weight margin
+κ(ε⁻¹−1) ≤ 1/16. Its inverse pressure perturbation is measured in the
+symmetric reference Schur metric and retains the exact advective momentum
+and heat blocks. Uniform practical PCD rates, stronger wall adjustments
+with nonzero wind, broader timestep regimes, Euclidean GMRES, and variable
+inner solves remain open.
 Figure 11.11 reports measurements.'''
 deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
         'boussinesq_lsc_solve', 'boussinesq_rightPreconditioned', 'fittedCavityPCD_spectrum_annulus',
@@ -278,4 +283,5 @@ deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
         'boussinesq_nodalLSC_shearedRate_of_relativeMomentum',
         'boussinesqVelocityMatrix_normalizedWind',
         'cavityQ2Nodal_lsc_boundedWind_quadraticStep',
-        'BoussinesqRelaxedRightContraction.gmres']
+        'BoussinesqRelaxedRightContraction.gmres',
+        'cavityQ2BoundaryLSC_boundedWind_quadraticStep']

@@ -59,3 +59,15 @@ source = 'elman2014finite, §11.3, physical one-row nodal cavity mass'
 [[node]]
 id = 'cavityStrip_ifiss_lsc_zeroWind_smallStep'
 source = 'elman2014finite, §11.3, actual IFISS-factor GMRES certificate on fitted strips'
+
+[[node]]
+id = 'boussinesq_boundaryLSC_shearedRate_of_relativeMomentum'
+source = 'elman2014finite, (9.47) and §11.3, boundary-adjusted LSC with wind'
+
+[[node]]
+id = 'cavityQ2BoundaryLSC_boundedWind_of_stiffness_le'
+source = 'elman2014finite, (9.47) and §11.3, boundary-adjusted LSC with wind'
+
+[[node]]
+id = 'cavityQ2BoundaryLSC_boundedWind_quadraticStep'
+source = 'elman2014finite, (9.47) and §11.3, boundary-adjusted LSC with wind'

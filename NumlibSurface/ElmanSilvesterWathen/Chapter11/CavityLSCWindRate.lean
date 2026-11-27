@@ -9,7 +9,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLSCWindPerturbation
 namespace ElmanSilvesterWathen.Chapter11
 
 open Chapter09 EuclideanSpace Matrix
-open scoped Matrix.Norms.L2Operator
+open scoped InnerProductSpace Matrix.Norms.L2Operator
 
 noncomputable section
 
@@ -19,7 +19,8 @@ variable {v p t : Type*} [Fintype v] [Fintype p] [Fintype t]
 local macro "energy" ppSpace A:term:max ppSpace x:term:max : term =>
   `($x ⬝ᵥ ($A *ᵥ $x))
 
-private theorem inverseGram_normalize {i : Type*} [Fintype i] [DecidableEq i]
+/-- An inverse Gram factor normalizes its invertible reference matrix to the identity. -/
+theorem boussinesq_inverseGram_normalize {i : Type*} [Fintype i] [DecidableEq i]
     {A V : Matrix i i ℝ} (hA : IsUnit A) (hVG : Vᵀ * V = A⁻¹) :
     IsUnit V ∧ V * A * Vᵀ = 1 := by
   have hV : IsUnit V := isUnit_of_mul_isUnit_right
@@ -109,8 +110,8 @@ theorem boussinesq_nodalLSC_shearedRate_of_relativeMomentum
   obtain ⟨V, Q, Jt, hVG, hQG, hJG, hW₀, _, hbase⟩ :=
     boussinesq_lsc_scaledRight_norm F₀ T B U (1 : Matrix t t ℝ) hF₀ hT PosDef.one
       hB hη hκ hlo hhi
-  obtain ⟨hV, hV₀⟩ := inverseGram_normalize hF₀.isUnit hVG
-  obtain ⟨hQ, hQ₀⟩ := inverseGram_normalize hS₀.isUnit hQG
+  obtain ⟨hV, hV₀⟩ := boussinesq_inverseGram_normalize hF₀.isUnit hVG
+  obtain ⟨hQ, hQ₀⟩ := boussinesq_inverseGram_normalize hS₀.isUnit hQG
   have hJt : IsUnit Jt := isUnit_of_mul_isUnit_right
     (show IsUnit (Jtᵀ * Jt) by rw [hJG, inv_one]; exact isUnit_one)
   let W := boussinesqShearedResidualCoordinates V Q Jt U H
@@ -197,7 +198,7 @@ theorem boussinesqRelativeMomentum_norm_le
     (hD : ∀ x y, |y ⬝ᵥ (D *ᵥ x)| ≤ ε * √(energy F₀ x) * √(energy F₀ y)) :
     ‖V * D * Vᵀ‖ ≤ ε := by
   let E := V * D * Vᵀ
-  have hFG := (inverseGram_normalize hF₀.isUnit hV).2
+  have hFG := (boussinesq_inverseGram_normalize hF₀.isUnit hV).2
   have htranspose (x y : v → ℝ) : (Vᵀ *ᵥ x) ⬝ᵥ y = x ⬝ᵥ (V *ᵥ y) := by
     rw [dotProduct_comm, ← dotProduct_transpose_mulVec, transpose_transpose]
   have hn (x : EuclideanSpace ℝ v) : √(energy F₀ (Vᵀ *ᵥ x.ofLp)) = ‖x‖ := by
@@ -219,6 +220,47 @@ theorem boussinesqRelativeMomentum_norm_le
   · exact le_of_mul_le_mul_right
       (show ‖y‖ * ‖y‖ ≤ (ε * ‖x‖) * ‖y‖ from by simpa only [pow_two] using hb)
       (lt_of_le_of_ne (norm_nonneg _) (Ne.symm hy))
+
+set_option maxHeartbeats 2300000 in
+-- The inverse Gram gives an isometry from Euclidean variables to reference energy.
+/-- A normalized momentum norm bounds the squared bilinear form in the
+physical reference energy. -/
+theorem boussinesqMomentum_pairing_sq_le_of_normalized
+    (F₀ F V : Matrix v v ℝ) (hF₀ : F₀.PosDef) (hV : Vᵀ * V = F₀⁻¹)
+    {C : ℝ} (hC : 0 ≤ C) (hR : ‖V * F * Vᵀ‖ ≤ C)
+    (x y : v → ℝ) : (y ⬝ᵥ (F *ᵥ x)) ^ 2 ≤ C ^ 2 * energy F₀ y * energy F₀ x := by
+  obtain ⟨hVunit, hnormalize⟩ := boussinesq_inverseGram_normalize hF₀.isUnit hV
+  have ht : IsUnit Vᵀ := by
+    rw [isUnit_iff_isUnit_det, det_transpose]
+    exact (isUnit_iff_isUnit_det _).mp hVunit
+  let a : EuclideanSpace ℝ v := WithLp.toLp 2 (Vᵀ⁻¹ *ᵥ x)
+  let b : EuclideanSpace ℝ v := WithLp.toLp 2 (Vᵀ⁻¹ *ᵥ y)
+  have ha : Vᵀ *ᵥ a.ofLp = x := mulVec_nonsing_inv_mulVec ht x
+  have hb : Vᵀ *ᵥ b.ofLp = y := mulVec_nonsing_inv_mulVec ht y
+  have htranspose (u z : v → ℝ) : (Vᵀ *ᵥ u) ⬝ᵥ z = u ⬝ᵥ (V *ᵥ z) := by
+    rw [dotProduct_comm, ← dotProduct_transpose_mulVec, transpose_transpose]
+  have hn (u : EuclideanSpace ℝ v) : energy F₀ (Vᵀ *ᵥ u.ofLp) = ‖u‖ ^ 2 := by
+    rw [htranspose, mulVec_mulVec, mulVec_mulVec, hnormalize, one_mulVec,
+      dotProduct_self_eq_norm_sq]
+  let R := V * F * Vᵀ
+  have hpair : y ⬝ᵥ (F *ᵥ x) = ⟪R.toEuclideanLin a, b⟫_ℝ := by
+    rw [← ha, ← hb, htranspose, mulVec_mulVec, mulVec_mulVec,
+      EuclideanSpace.inner_eq_star_dotProduct, star_trivial]
+    rfl
+  have han : ‖R.toEuclideanLin a‖ ≤ C * ‖a‖ :=
+    (norm_toEuclideanLin_apply_le R a).trans
+      (mul_le_mul_of_nonneg_right hR (norm_nonneg _))
+  have hpairBound : |y ⬝ᵥ (F *ᵥ x)| ≤ C * ‖a‖ * ‖b‖ := by
+    rw [hpair]
+    exact (abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_right han (norm_nonneg _))
+  have hsq := (sq_le_sq₀ (abs_nonneg _) (by positivity)).mpr hpairBound
+  rw [sq_abs, mul_pow, mul_pow] at hsq
+  have hnx : energy F₀ x = ‖a‖ ^ 2 := ha ▸ hn a
+  have hny : energy F₀ y = ‖b‖ ^ 2 := hb ▸ hn b
+  rw [hnx, hny]
+  calc
+    _ ≤ C ^ 2 * ‖a‖ ^ 2 * ‖b‖ ^ 2 := hsq
+    _ = _ := by ring
 
 
 end
