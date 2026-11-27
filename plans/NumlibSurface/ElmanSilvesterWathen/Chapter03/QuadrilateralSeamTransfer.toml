@@ -1,0 +1,29 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'StokesFittedQuadrilateralSeam'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'StokesFittedQuadrilateralSeam.ambientTest'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesQuadrilateral_weightedSeamEnergy'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesQuadrilateral_seamCorrection'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesQuadrilateral_conservativeTransfer_of_seamFlows'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesSeamGraph_exists_bounded_flow'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesQuadrilateral_conservativeTransfer_of_graphEstimate'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
