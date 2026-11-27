@@ -1055,6 +1055,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavitySteadyEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLateralSteady
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampStability
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLateralHeatSemigroup
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityLateralRampHeatForcing
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityWeakEquilibrium
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityRampedSlice
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityClosureSlice
@@ -1438,6 +1440,7 @@ GMRES bound for exact invertible block preconditioning.
 | §10.3 Iterative solvers | `Chapter10.Section03`, `Chapter10.FittedUnsteadyOseen`, `Chapter10.PoiseuilleFullPCD` | Oseen blocks, fitted mass bounds, and PCD Schur limits |
 | §11.1 Reference problems | `Chapter11.Section01`, `Chapter11.CavityLateralSteady` | Boussinesq scaling, cavity traces and nonzero steady flow |
 | §11.1 Ramped heating | `Chapter11.CavityRampStability`, `Chapter11.VerticalCavityRampDecay` | Physical ramp stability and a decaying vertically heated trajectory |
+| §11.1 Lateral thermal ramp | `Chapter11.CavityLateralHeatSemigroup`, `Chapter11.CavityLateralRampHeatForcing` | Physical mixed heat semigroup, Duhamel H¹ bound and volume lift forcing |
 | §11.1 Stationary heat | `Chapter11.CavityHeatMaximumPrinciple` | Weak maximum principle |
 | §11.2 Weak and discrete formulations | `Chapter11.Section02` | Physical Green identities and coupled steps |
 | §11.3 Iterative solvers | `Chapter11.Section03`, `Chapter11.CavityDiscreteStability`, `Chapter11.CavityPCDSpectrum`, `Chapter11.CavityLSCSpectrum` | Fitted cavity step and exact-block PCD and LSC spectra |

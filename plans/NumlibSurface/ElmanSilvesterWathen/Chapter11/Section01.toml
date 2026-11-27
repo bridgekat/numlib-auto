@@ -96,8 +96,11 @@ either heating orientation. The one-dimensional heat evolution with the exact
 vertical ramp gives a physical motionless weak trajectory from zero temperature.
 The trajectory has a strong volume L² time derivative at positive times,
 hydrostatic pressure, and exponential convergence to the conductive equilibrium
-at sufficiently small positive Rayleigh number. The coupled lateral ramped
-trajectory from the specified initial and wall data remains open.
+at sufficiently small positive Rayleigh number. The lateral thermal trace space
+has a physical mixed heat semigroup with L²-to-H¹ smoothing. Continuous volume
+forcing has a bounded H¹ Duhamel integral, and the terms from the affine wall lift
+give an explicit volume force for a prescribed velocity. The coupled lateral
+ramped trajectory remains open.
 '''
 deps = ["cavity_conductive_state_on_surface", "rectangularCavity_steadyDecay",
         "rectangularCavity_lateral_steady_exists_exponentialDecay", "cavityRampTemperatureDefect_loads",
@@ -105,7 +108,9 @@ deps = ["cavity_conductive_state_on_surface", "rectangularCavity_steadyDecay",
         "rectangularCavity_vertical_ramped_stability", "cavityVerticalSlice_exists_isWeak_of_interval",
         "cavityVerticalTemperature_hasDerivAt",
         "cavityVerticalSlice_exists_isWeak_of_contDiffOnClosure",
-        "rectangularCavity_vertical_ramped_exists_exponentialDecay"]
+        "rectangularCavity_vertical_ramped_exists_exponentialDecay",
+        "lateralHeatSemigroup_weakHeat", "lateralHeatDuhamel_spec",
+        "lateralRampHeat_split_iff", "lateralRampHeatDuhamel_norm_le"]
 
 [[node]]
 id = 'example_11_1_1'

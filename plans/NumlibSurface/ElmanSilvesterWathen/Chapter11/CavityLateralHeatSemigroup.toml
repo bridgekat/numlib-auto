@@ -1,0 +1,73 @@
+namespace = 'ElmanSilvesterWathen.Chapter11'
+
+[[node]]
+id = 'lateralThermalToL2'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatOperator'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatOperator_mem_graph_iff'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatOperator_mem_graph_of_h2'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatOperator_isFormalAdjoint'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatOperator_isMaximalMonotone'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatSemigroup'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatSemigroup_norm_le'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatSemigroup_exists_h1'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatOperator_isSelfAdjoint'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatSobolevSemigroup'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatSobolevSemigroup_toL2'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatSobolevSemigroup_continuousOn'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatSobolevSemigroup_norm_le'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatSemigroup_weakHeat'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatSobolevSemigroupL'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatDuhamel'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralHeatDuhamel_spec'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'

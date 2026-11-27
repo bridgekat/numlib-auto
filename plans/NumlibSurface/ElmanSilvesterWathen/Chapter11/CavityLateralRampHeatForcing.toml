@@ -1,0 +1,37 @@
+namespace = 'ElmanSilvesterWathen.Chapter11'
+
+[[node]]
+id = 'lateralLimitTemperature_transport'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralRampLiftRate'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralRampLift_hasDerivAt'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralRampHeatForcing'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralRampHeatForcing_pairing'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralRampHeat_split_iff'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralRampHeatForcing_continuousOn'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralRampHeatForcing_norm_le'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
+
+[[node]]
+id = 'lateralRampHeatDuhamel_norm_le'
+source = 'elman2014finite, (11.8), (11.12), (11.18), and Example 11.1.2'
