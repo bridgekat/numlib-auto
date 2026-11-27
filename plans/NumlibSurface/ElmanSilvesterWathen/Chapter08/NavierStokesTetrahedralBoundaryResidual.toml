@@ -1,0 +1,21 @@
+namespace = 'ElmanSilvesterWathen.Chapter08'
+
+[[node]]
+id = 'navierStokesTetrahedronExteriorCellTrace'
+source = 'elman2014finite, equation (8.63), physical tetrahedral mixed-boundary load'
+
+[[node]]
+id = 'navierStokesTetrahedronNaturalFaceLoad'
+source = 'elman2014finite, equation (8.63), physical tetrahedral mixed-boundary load'
+
+[[node]]
+id = 'navierStokesTetrahedronNaturalFaceLoad_eq'
+source = 'elman2014finite, equation (8.63), physical tetrahedral mixed-boundary load'
+
+[[node]]
+id = 'navierStokesTetrahedronExteriorTrace_zero_of_essential'
+source = 'elman2014finite, equation (8.63), physical tetrahedral mixed-boundary load'
+
+[[node]]
+id = 'equation_8_63_tetrahedral_mixed_boundary'
+source = 'elman2014finite, equation (8.63), physical tetrahedral mixed-boundary load'
