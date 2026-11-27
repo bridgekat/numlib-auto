@@ -21,10 +21,12 @@ set_option maxHeartbeats 3200000 in
 pressure split turns a fluctuation test and an exact coarse pressure
 test into a uniform pressure inf–sup lower bound. The projection acts
 in the ambient volume pressure space, which also contains the coarse
-piecewise constants. The velocity witnesses here use the full Sobolev norm. -/
-theorem macroelementInfSup_of_pressureSplit
-    {γ C₀ C₁ : ℝ} (hγ : 0 < γ) (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁) :
-    ∃ β > 0, ∀ (X : Submodule ℝ (StokesVelocity Ω)) (Q A : Submodule ℝ (StokesPressure Ω))
+piecewise constants. A prescribed upper bound on the pressure-form norm
+gives a constant shared by all such domains. -/
+theorem macroelementInfSup_uniform_of_pressureSplit
+    (d : ℕ) {γ C₀ C₁ B : ℝ} (hγ : 0 < γ) (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁) :
+    ∃ β > 0, ∀ (Ω : Opens (FlowSpace d)), ‖stokesPressureForm Ω‖ ≤ B →
+      ∀ (X : Submodule ℝ (StokesVelocity Ω)) (Q A : Submodule ℝ (StokesPressure Ω))
       [CompleteSpace A],
       (∀ p : Q, ∃ v : X,
         let r := (p : StokesPressure Ω) - A.starProjection p
@@ -34,14 +36,14 @@ theorem macroelementInfSup_of_pressureSplit
         let q := A.starProjection (p : StokesPressure Ω)
         ‖w‖ ≤ C₁ * ‖q‖ ∧ stokesPressureForm Ω q w = ‖q‖ ^ 2) →
       ∀ p : Q, β * ‖p‖ ≤ ‖(stokesPressureForm Ω (p : StokesPressure Ω)).comp X.subtypeL‖ := by
-  let B := ‖stokesPressureForm Ω‖
   let D := B * C₁
   let δ := 2 * γ / (1 + D ^ 2)
   have hδ : 0 < δ := (div_pos (by positivity) (by positivity))
   let K := C₀ + δ * C₁ + 1
   have hK : 0 < K := by dsimp only [K]; positivity
   refine ⟨δ / (2 * K), div_pos hδ (by positivity), ?_⟩
-  intro X Q A _ hlocal hcoarse p
+  intro Ω hB X Q A _ hlocal hcoarse p
+  have hB₀ : 0 ≤ B := (norm_nonneg (stokesPressureForm Ω)).trans hB
   let F := (stokesPressureForm Ω (p : StokesPressure Ω)).comp X.subtypeL
   by_cases hp : p = 0
   · simp only [hp, norm_zero, mul_zero]
@@ -82,8 +84,10 @@ theorem macroelementInfSup_of_pressureSplit
         nlinarith only [norm_nonneg p])
   have hrw : -(D * ‖q‖ * ‖r‖) ≤ stokesPressureForm Ω r w := by
     have hb : -stokesPressureForm Ω r w ≤ B * ‖r‖ * ‖w‖ :=
-      (neg_le_abs _).trans ((stokesPressureForm Ω).le_opNorm₂ r w)
-    have hb' := (hb.trans (mul_le_mul_of_nonneg_left hw (by dsimp only [B]; positivity)))
+      (neg_le_abs _).trans (((stokesPressureForm Ω).le_opNorm₂ r w).trans
+        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hB (norm_nonneg _))
+          (norm_nonneg _)))
+    have hb' := hb.trans (mul_le_mul_of_nonneg_left hw (mul_nonneg hB₀ (norm_nonneg _)))
     dsimp only [D]
     nlinarith only [hb']
   have hrow : F z = F v + δ * (‖q‖ ^ 2 + stokesPressureForm Ω r w) := by
@@ -115,6 +119,24 @@ theorem macroelementInfSup_of_pressureSplit
     rw [mul_assoc, ← pow_two, mul_assoc (‖F‖)]
     exact htotal
   nlinarith only [le_of_mul_le_mul_right hmul hpPos]
+
+/-- The orthogonal coarse/fluctuation pressure split on a single fixed
+domain uses the operator norm of its physical pressure form. -/
+theorem macroelementInfSup_of_pressureSplit
+    {γ C₀ C₁ : ℝ} (hγ : 0 < γ) (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁) :
+    ∃ β > 0, ∀ (X : Submodule ℝ (StokesVelocity Ω)) (Q A : Submodule ℝ (StokesPressure Ω))
+      [CompleteSpace A],
+      (∀ p : Q, ∃ v : X,
+        let r := (p : StokesPressure Ω) - A.starProjection p
+        ‖v‖ ≤ C₀ * ‖r‖ ∧
+          γ * ‖r‖ ^ 2 ≤ stokesPressureForm Ω (p : StokesPressure Ω) v) →
+      (∀ p : Q, ∃ w : X,
+        let q := A.starProjection (p : StokesPressure Ω)
+        ‖w‖ ≤ C₁ * ‖q‖ ∧ stokesPressureForm Ω q w = ‖q‖ ^ 2) →
+      ∀ p : Q, β * ‖p‖ ≤ ‖(stokesPressureForm Ω (p : StokesPressure Ω)).comp X.subtypeL‖ := by
+  obtain ⟨β, hβ, h⟩ := macroelementInfSup_uniform_of_pressureSplit d
+    (B := ‖stokesPressureForm Ω‖) hγ hC₀ hC₁
+  exact ⟨β, hβ, h Ω le_rfl⟩
 
 end
 end ElmanSilvesterWathen.Chapter03

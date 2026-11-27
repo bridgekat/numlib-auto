@@ -278,6 +278,39 @@ theorem stokesMacroelement_coarse_pairing_eq_of_integratedDivergence
     rw [he, he, hm a, sub_self]
   exact sub_eq_zero.mp (hl hq)
 
+
+/-- The ambient coarse projection restricts to a physical constant on
+each disjoint macroelement and leaves a mean-zero local fluctuation. -/
+theorem stokesMacroelement_projected_restriction
+    [CompleteSpace coarse]
+    (hD : Pairwise fun a b => Disjoint (D[a] : Set V) (D[b] : Set V))
+    (p : StokesPressure Ω) (a : A) :
+    (∃ c : ℝ, stokesMacroelementRestrictPressure M a ((coarse).starProjection p) =
+        c • stokesConstantPressure (D[a])) ∧
+      stokesMacroelementRestrictPressure M a (p - (coarse).starProjection p) ∈
+        stokesMeanZeroPressure (D[a]) :=
+  ⟨restrict_coarse M hD _ ((coarse).starProjection_apply_mem p) a,
+    restrict_fluctuation_meanZero M p a⟩
+
+/-- Matching a pressure's integral on each macroelement gives the
+corresponding coarse physical pressure pairing. -/
+theorem stokesMacroelement_coarse_pairing_eq_inner_of_moments
+    (q : StokesPressure Ω) (hq : q ∈ coarse) (r : StokesPressure Ω)
+    (v : StokesVelocity Ω)
+    (h : ∀ a, (∫ x in (D[a] : Set V), stokesDivergence Ω v x) =
+      ∫ x in (D[a] : Set V), r x) :
+    stokesPressureForm Ω q v = ⟪r, q⟫_ℝ := by
+  let F := ((stokesPressureForm Ω).flip v - innerSL ℝ r).toLinearMap
+  have hF : coarse ≤ F.ker := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨a, rfl⟩
+    change stokesPressureForm Ω (hat[a]) v - ⟪r, hat[a]⟫_ℝ = 0
+    rw [inner_hat M, ← h a]
+    unfold stokesCellConstantPressure
+    rw [stokesPressureForm_cellExtension]
+    simp only [one_mul, sub_self]
+  exact sub_eq_zero.mp (hF hq)
+
 end Projection
 
 
@@ -460,6 +493,55 @@ theorem stokesMacroelement_uniform_infSup_of_conservativeTransfer
       change ⟪p₀, stokesDivergence Ω u⟫_ℝ = _
       rw [hdu]
       exact real_inner_self_eq_norm_sq _
+
+
+set_option maxHeartbeats 1500000 in
+-- The ceiling on the pressure-form norm is chosen before the physical domain.
+/-- Conservative transfer only needs a bounded continuous lift of the
+coarse moments. Together with the local fluctuation estimate this yields
+one physical inf–sup constant for every domain with the same bounds. -/
+theorem stokesMacroelement_uniform_infSup_of_conservativeMoments
+    {γ C L K B : ℝ} (hγ : 0 < γ) (hC : 0 ≤ C) (hL : 0 ≤ L) (hK : 0 ≤ K) :
+    ∃ β > 0, ∀ (Ω : Opens V) [IsFiniteMeasure (volume.restrict (Ω : Set V))],
+      ‖stokesPressureForm Ω‖ ≤ B →
+      ∀ {A : Type*} [Finite A] (M : StokesElementPartition Ω A)
+      [∀ a, IsFiniteMeasure (volume.restrict (M.cell a : Set V))]
+      (X : Submodule ℝ (StokesVelocity Ω)) (Q : Submodule ℝ (StokesPressure Ω))
+      (_hQ : Q ≤ stokesMeanZeroPressure Ω)
+      (_hnorm : ∀ v : X, ‖v‖ ≤ C * stokesVelocityGradientNorm (v : StokesVelocity Ω))
+      (T : stokesZeroBoundaryVelocity Ω → X) (_hT : ∀ u, ‖T u‖ ≤ K * ‖u‖)
+      (_hpres : ∀ u a, (∫ x in (M.cell a : Set V), stokesDivergence Ω (T u) x) =
+        ∫ x in (M.cell a : Set V), stokesDivergence Ω u x),
+      let S := stokesCellwisePZero M
+        (fun _ => inferInstance : ∀ a, IsFiniteMeasure (volume.restrict (M.cell a : Set V)))
+      let _ : CompleteSpace S := stokesMacroelement_coarse_complete M
+      (∀ q : S, (q : StokesPressure Ω) ∈ stokesMeanZeroPressure Ω →
+        ∃ w : stokesZeroBoundaryVelocity Ω, ‖w‖ ≤ L * ‖q‖ ∧
+          ∀ a, (∫ x in (M.cell a : Set V), stokesDivergence Ω w x) =
+            ∫ x in (M.cell a : Set V), (q : StokesPressure Ω) x) →
+      (∀ p : Q, ∃ v : X,
+        let r := (p : StokesPressure Ω) - S.starProjection p
+        stokesVelocityGradientNorm (v : StokesVelocity Ω) ≤ ‖r‖ ∧
+          γ * ‖r‖ ^ 2 ≤ stokesPressureForm Ω (p : StokesPressure Ω) v) →
+      ∀ p : Q, β * ‖p‖ ≤ ‖(stokesPressureForm Ω (p : StokesPressure Ω)).comp X.subtypeL‖ := by
+  obtain ⟨β, hβ, hsplit⟩ := macroelementInfSup_uniform_of_pressureSplit 2
+    (B := B) hγ hC (mul_nonneg hK hL)
+  refine ⟨β, hβ, ?_⟩
+  intro Ω _ hB A _ M _ X Q hQ hnorm T hT hpres S hS hlift hlocal
+  refine hsplit Ω hB X Q S ?_ ?_
+  · intro p
+    obtain ⟨v, hv, hp⟩ := hlocal p
+    exact ⟨v, (hnorm v).trans (mul_le_mul_of_nonneg_left hv hC), hp⟩
+  · intro p
+    let q := S.starProjection (p : StokesPressure Ω)
+    let q' : S := ⟨q, S.starProjection_apply_mem p⟩
+    have hq := coarseProjection_meanZero M ⟨p, hQ p.property⟩
+    obtain ⟨u, hu, hm⟩ := hlift q' hq
+    refine ⟨T u, ?_, ?_⟩
+    · exact ((hT u).trans (mul_le_mul_of_nonneg_left hu hK)).trans_eq (mul_assoc _ _ _).symm
+    · change stokesPressureForm Ω q (T u) = ‖q‖ ^ 2
+      rw [stokesMacroelement_coarse_pairing_eq_inner_of_moments M q q'.property q (T u)
+        (fun a => (hpres u a).trans (hm a)), real_inner_self_eq_norm_sq]
 
 end
 end ElmanSilvesterWathen.Chapter03

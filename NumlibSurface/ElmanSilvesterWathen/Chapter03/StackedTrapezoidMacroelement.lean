@@ -866,5 +866,42 @@ theorem stokesStackedTrapezoidColumn_mem {t : ℝ} (ht : t ∈ Slope) (e : Fin 2
       x 0 ∈ Ioo (if e = 0 then -1 else 0) (if e = 0 then 0 else 1) ∧
         x 1 ∈ Ioo (-(1 + t * x 0)) (1 + t * x 0) := mem_strip
 
+
+/-- The same physical ball contains the whole compact stacked family. -/
+theorem stokesStackedTrapezoid_subset_ball {t : ℝ} (ht : t ∈ Slope) :
+    (stokesStackedTrapezoidDomain t : Set V) ⊆ Metric.ball 0 3 := domain_subset_ball ht
+
+/-- The two physical column macroelements have disjoint open interiors. -/
+theorem stokesStackedTrapezoid_disjoint_columns {t : ℝ} (ht : t ∈ Slope) :
+    Pairwise fun e f : Fin 2 => Disjoint
+      ((stokesStackedTrapezoidPartition ht).cell e : Set V)
+      ((stokesStackedTrapezoidPartition ht).cell f : Set V) :=
+  macrotile_disjoint t
+
+
+/-- The zero-extended midpoint test has the same signed moments on the
+two columns, with a norm bound independent of the slope. -/
+theorem stokesStackedTrapezoid_uniform_columnSeamLift :
+    ∃ C > 0, ∀ (t : ℝ) (ht : t ∈ Slope),
+      ∃ w : stokesQuadrilateralQ2VelocitySpace (stokesStackedTrapezoidMesh ht),
+        ‖w‖ ≤ C ∧ ∀ e : Fin 2,
+          (∫ x in ((stokesStackedTrapezoidPartition ht).cell e : Set V),
+            stokesDivergence (stokesStackedTrapezoidDomain t) w x) =
+            if e = 0 then (2 / 3 : ℝ) else -(2 / 3) := by
+  obtain ⟨C, hC, hseam⟩ := trapezoidPair_uniform_embedded_seamLift
+  refine ⟨C, hC, fun t ht => ?_⟩
+  let _ := finiteVolume ht
+  let E := stokesStackedTrapezoidTopEmbedding ht
+  obtain ⟨w, hw, htop, hrest⟩ := hseam t ht E
+  have hbot (e : Fin 2) : (e, true) ∉ range E.fine := by
+    rintro ⟨j, hj⟩
+    have h : false = true := congrArg Prod.snd hj
+    contradiction
+  have hm := embedded_seam_moments ht (w : StokesVelocity (stokesStackedTrapezoidDomain t))
+    htop (fun e => hrest (e, true) (hbot e))
+  refine ⟨w, hw, fun e => ?_⟩
+  exact (stokesIntegratedDivergenceL_apply (macrotile_le t e)
+    (w : StokesVelocity (stokesStackedTrapezoidDomain t))).symm.trans (hm e)
+
 end
 end ElmanSilvesterWathen.Chapter03

@@ -21,6 +21,14 @@ id = 'stokesMacroelement_coarse_pairing_eq_of_integratedDivergence'
 source = 'elman2014finite, (3.126), preservation of actual coarse pressure pairings'
 
 [[node]]
+id = 'stokesMacroelement_projected_restriction'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
+id = 'stokesMacroelement_coarse_pairing_eq_inner_of_moments'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
+
+[[node]]
 id = 'stokesMacroelement_coarse_complete'
 source = 'elman2014finite, §3.4.1, orthogonal projection onto the coarse constants'
 
@@ -31,3 +39,7 @@ source = 'elman2014finite, (3.121)–(3.125), physical assembly of the four-cell
 [[node]]
 id = 'stokesMacroelement_uniform_infSup_of_conservativeTransfer'
 source = 'elman2014finite, (3.127)–(3.129), global physical pressure stability under conservative transfer'
+
+[[node]]
+id = 'stokesMacroelement_uniform_infSup_of_conservativeMoments'
+source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
