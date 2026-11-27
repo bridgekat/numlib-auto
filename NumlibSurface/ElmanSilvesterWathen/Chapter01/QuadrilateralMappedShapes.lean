@@ -28,16 +28,16 @@ noncomputable section
 
 local notation "V" => FlowSpace 2
 
-private theorem quadrilateralElementMap_contDiff (v : Fin 4 → V) :
-    ContDiff ℝ 1 (quadrilateralElementMap v) := by
+private theorem quadrilateralElementMap_contDiff (v : Fin 4 → V) (n : ℕ∞ω) :
+    ContDiff ℝ n (quadrilateralElementMap v) := by
   unfold quadrilateralElementMap quadrilateralMap
   apply ContDiff.sum
   intro i _
-  have hφ : ContDiff ℝ 1 (fun x : V => quadrilateralShape i x.ofLp) := by
+  have hφ : ContDiff ℝ n (fun x : V => quadrilateralShape i x.ofLp) := by
     simp only [quadrilateralShape, TensorLagrange.shape, Fin.prod_univ_two]
     exact ((Polynomial.contDiff_eval _ _).comp (EuclideanSpace.proj 0 : V →L[ℝ] ℝ).contDiff).mul
       ((Polynomial.contDiff_eval _ _).comp (EuclideanSpace.proj 1 : V →L[ℝ] ℝ).contDiff)
-  exact hφ.smul (contDiff_const : ContDiff ℝ 1 (fun _ : V => v i))
+  exact hφ.smul (contDiff_const : ContDiff ℝ n (fun _ : V => v i))
 
 /-- The determinant of the bilinear reference Jacobian is continuous. -/
 theorem continuous_quadrilateralJacobian_det (v : Fin 4 → V) :
@@ -46,9 +46,9 @@ theorem continuous_quadrilateralJacobian_det (v : Fin 4 → V) :
   fun_prop
 
 private theorem quadrilateralElementMap_localInverse (v : Fin 4 → V) (x : V)
-    (hdet : (quadrilateralJacobian v x).det ≠ 0) :
+    {n : ℕ∞ω} (hn : n ≠ 0) (hdet : (quadrilateralJacobian v x).det ≠ 0) :
     ∃ e : OpenPartialHomeomorph V V, (e : V → V) = quadrilateralElementMap v ∧
-      x ∈ e.source ∧ ContDiffAt ℝ 1 e.symm (quadrilateralElementMap v x) := by
+      x ∈ e.source ∧ ContDiffAt ℝ n e.symm (quadrilateralElementMap v x) := by
   let M := (quadrilateralJacobian v x)ᵀ
   have hunit : IsUnit M := by
     apply (Matrix.isUnit_iff_isUnit_det _).2
@@ -60,18 +60,19 @@ private theorem quadrilateralElementMap_localInverse (v : Fin 4 → V) (x : V)
     simp [L, Matrix.toEuclideanLin_apply]
   have hd : HasFDerivAt (quadrilateralElementMap v) L.toContinuousLinearMap x :=
     hL.symm ▸ quadrilateralElementJacobian v x
-  let hcd := (quadrilateralElementMap_contDiff v).contDiffAt (x := x)
-  let e := hcd.toOpenPartialHomeomorph (quadrilateralElementMap v) hd (one_ne_zero)
+  let hcd := (quadrilateralElementMap_contDiff v n).contDiffAt (x := x)
+  let e := hcd.toOpenPartialHomeomorph (quadrilateralElementMap v) hd (hn)
   have he : (e : V → V) = quadrilateralElementMap v :=
-    ContDiffAt.toOpenPartialHomeomorph_coe hcd hd one_ne_zero
-  have heSource : x ∈ e.source := ContDiffAt.mem_toOpenPartialHomeomorph_source hcd hd one_ne_zero
-  exact ⟨e, he, heSource, hcd.to_localInverse hd one_ne_zero⟩
+    ContDiffAt.toOpenPartialHomeomorph_coe hcd hd hn
+  have heSource : x ∈ e.source := ContDiffAt.mem_toOpenPartialHomeomorph_source hcd hd hn
+  exact ⟨e, he, heSource, hcd.to_localInverse hd hn⟩
 
 /-- The inverse coordinate map of a strictly convex bilinear quadrilateral
-agrees on the closed physical cell with a globally C¹ function. -/
-theorem exists_contDiff_quadrilateralReferenceCoords {v : Fin 4 → V}
-    (hv : IsCyclicStrictConvexQuadrilateral v) :
-    ∃ g : V → V, ContDiff ℝ 1 g ∧
+agrees on the closed physical cell with a globally smooth extension of
+any positive finite order. -/
+theorem exists_contDiff_quadrilateralReferenceCoords_order {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) (n : ℕ) (hn : n ≠ 0) :
+    ∃ g : V → V, ContDiff ℝ n g ∧
       EqOn g (quadrilateralReferenceCoords hv) (quadrilateralCell v) := by
   let F := quadrilateralElementMap v
   let O := {x : V | (quadrilateralJacobian v x).det ≠ 0}
@@ -85,15 +86,15 @@ theorem exists_contDiff_quadrilateralReferenceCoords {v : Fin 4 → V}
   have hU : IsOpen U := isOpen_thickening
   have hCU : quadrilateralReferenceCell ⊆ U := self_subset_thickening hδ _
   have hJU (x : V) (hx : x ∈ U) : (quadrilateralJacobian v x).det ≠ 0 := hthick hx
-  have hF := quadrilateralElementMap_contDiff v
+  have hF := quadrilateralElementMap_contDiff v n
   have hInj : InjOn F U := quadrilateralElementMap_injOn_convex v
     (convex_quadrilateralReferenceCell.thickening δ) hJU
   let g := Function.invFunOn F U
   have hleft : LeftInvOn g F U := hInj.leftInvOn_invFunOn
   have hloc (x : V) (hx : x ∈ U) :
-      ∃ W : Set V, IsOpen W ∧ F x ∈ W ∧ W ⊆ F '' U ∧ ContDiffAt ℝ 1 g (F x) := by
+      ∃ W : Set V, IsOpen W ∧ F x ∈ W ∧ W ⊆ F '' U ∧ ContDiffAt ℝ n g (F x) := by
     obtain ⟨e, he, heSource, hginv⟩ :=
-      quadrilateralElementMap_localInverse v x (hJU x hx)
+      quadrilateralElementMap_localInverse v x (by exact_mod_cast hn : (n : ℕ∞ω) ≠ 0) (hJU x hx)
     let W : Set V := e '' (e.source ∩ U)
     have hW : IsOpen W := e.isOpen_image_source_inter hU
     have hWx : F x ∈ W := ⟨x, ⟨heSource, hx⟩, congrFun he x⟩
@@ -136,6 +137,13 @@ theorem exists_contDiff_quadrilateralReferenceCoords {v : Fin 4 → V}
     rw [hχx, one_smul, hleft (hCU hx)]
     exact (quadrilateralReferenceCoords_leftInvOn hv hx).symm
 
+/-- The inverse coordinates have an ambient C¹ representative on the closed cell. -/
+theorem exists_contDiff_quadrilateralReferenceCoords {v : Fin 4 → V}
+    (hv : IsCyclicStrictConvexQuadrilateral v) :
+    ∃ g : V → V, ContDiff ℝ 1 g ∧
+      EqOn g (quadrilateralReferenceCoords hv) (quadrilateralCell v) :=
+  exists_contDiff_quadrilateralReferenceCoords_order hv 1 Nat.one_ne_zero
+
 /-- The reference cell has nonempty interior. -/
 theorem nonempty_interior_quadrilateralReferenceCell :
     (interior (quadrilateralReferenceCell : Set V)).Nonempty := by
@@ -153,7 +161,7 @@ theorem quadrilateralElementMap_mem_interior {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) {x : V}
     (hx : x ∈ interior quadrilateralReferenceCell) :
     quadrilateralElementMap v x ∈ interior (quadrilateralCell v) := by
-  obtain ⟨e, he, hes, _⟩ := quadrilateralElementMap_localInverse v x
+  obtain ⟨e, he, hes, _⟩ := quadrilateralElementMap_localInverse v x (n := 1) one_ne_zero
     (quadrilateralJacobian_det_ne_zero_of_convex_vertices hv x (interior_subset hx))
   let U := e '' (e.source ∩ interior quadrilateralReferenceCell)
   have ho : IsOpen U := e.isOpen_image_source_inter isOpen_interior
@@ -177,7 +185,7 @@ def quadrilateralOpenCell (v : Fin 4 → V) : Opens V :=
 
 /-- The closed physical cell is compact. -/
 theorem compact_quadrilateralCell (v : Fin 4 → V) : IsCompact (quadrilateralCell v) :=
-  isCompact_quadrilateralReferenceCell.image (quadrilateralElementMap_contDiff v).continuous
+  isCompact_quadrilateralReferenceCell.image (quadrilateralElementMap_contDiff v 1).continuous
 
 /-- The closure of the weak cell is the closed bilinear image. -/
 theorem closure_quadrilateralOpenCell {v : Fin 4 → V} (hv : IsCyclicStrictConvexQuadrilateral v) :
@@ -250,7 +258,7 @@ theorem quadrilateralMappedPolynomial_exists_contDiff {v : Fin 4 → V}
     change φ (G (F x)) = φ x
     rw [he ⟨x, hx, rfl⟩, quadrilateralReferenceCoords_leftInvOn hv hx]
   have hg := gradient_congr_quadrilateralReferenceCell
-    ((hU.differentiable one_ne_zero).comp ((quadrilateralElementMap_contDiff v).differentiable
+    ((hU.differentiable one_ne_zero).comp ((quadrilateralElementMap_contDiff v 1).differentiable
       one_ne_zero)) (hφ.differentiable one_ne_zero) hpull
   refine ⟨φ ∘ G, hU, hrep, fun x hx => ?_⟩
   rw [quadrilateralElement_gradient_inverse v x
@@ -322,7 +330,7 @@ theorem quadrilateralMappedShape_localStiffness {v : Fin 4 → V}
     intro x hx
     change ψ (G (F x)) = ψ x
     rw [he ⟨x, hx, rfl⟩, quadrilateralReferenceCoords_leftInvOn hv hx]
-  have hf := (quadrilateralElementMap_contDiff v).differentiable one_ne_zero
+  have hf := (quadrilateralElementMap_contDiff v 1).differentiable one_ne_zero
   have hφgrad := gradient_congr_quadrilateralReferenceCell ((hU.differentiable one_ne_zero).comp hf)
     (hφ.differentiable one_ne_zero) hφeq
   have hψgrad := gradient_congr_quadrilateralReferenceCell ((hW.differentiable one_ne_zero).comp hf)

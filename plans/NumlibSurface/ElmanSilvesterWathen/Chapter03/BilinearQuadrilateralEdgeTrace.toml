@@ -1,0 +1,41 @@
+namespace = 'ElmanSilvesterWathen.Chapter03'
+
+[[node]]
+id = 'BilinearQuadrilateral.sideMeasure'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), fitted bilinear quadrilateral cells'
+
+[[node]]
+id = 'BilinearQuadrilateral.sideTraceL'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), fitted bilinear quadrilateral cells'
+
+[[node]]
+id = 'BilinearQuadrilateral.sideTraceL_ae_eq_of_continuousOn'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), fitted bilinear quadrilateral cells'
+
+[[node]]
+id = 'BilinearQuadrilateral.sideTraceL_partialDeriv_ae_eq'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), fitted bilinear quadrilateral cells'
+
+[[node]]
+id = 'BilinearQuadrilateral.sideMeasure_eq_of_shared'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), fitted bilinear quadrilateral cells'
+
+[[node]]
+id = 'BilinearQuadrilateral.sideTraceL_ae_eq_of_shared'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), fitted bilinear quadrilateral cells'
+
+[[node]]
+id = 'BilinearQuadrilateral.sideNormal'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), fitted bilinear quadrilateral cells'
+
+[[node]]
+id = 'BilinearQuadrilateral.norm_sideNormal'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), fitted bilinear quadrilateral cells'
+
+[[node]]
+id = 'BilinearQuadrilateral.inner_sideNormal_sub_nonpos'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), fitted bilinear quadrilateral cells'
+
+[[node]]
+id = 'BilinearQuadrilateral.sideNormal_eq_neg_of_shared'
+source = 'elman2014finite, §3.4.2 and §8.4.2, (8.62)–(8.63), fitted bilinear quadrilateral cells'

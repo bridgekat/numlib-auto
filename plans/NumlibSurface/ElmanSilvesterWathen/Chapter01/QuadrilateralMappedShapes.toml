@@ -1,6 +1,10 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
 
 [[node]]
+id = 'exists_contDiff_quadrilateralReferenceCoords_order'
+source = 'elman2014finite, §1.3.2, inverse bilinear chart regularity'
+
+[[node]]
 id = 'exists_contDiff_quadrilateralReferenceCoords'
 source = 'elman2014finite, (1.47)–(1.50), smooth extension of the inverse chart'
 

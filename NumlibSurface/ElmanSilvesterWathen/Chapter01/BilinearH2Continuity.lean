@@ -28,7 +28,8 @@ local notation "K[" v "]" => quadrilateralOpenCell v
 local notation "μ[" D "]" => volume.restrict (D : Set V)
 local notation "Basis2" => OrthonormalBasis.toBasis (basisFun (Fin 2) ℝ)
 
-private theorem linearIndependent_sideTriangle {v : Fin 4 → V}
+/-- Three consecutive vertices give a nondegenerate triangle along an actual quadrilateral side. -/
+theorem quadrilateralSideTriangle_linearIndependent {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) (a : Fin 4) :
     LinearIndependent ℝ ![v (a + 1) - v a, v (a + 2) - v a] := by
   have hne : a + 2 ≠ a ∧ a + 2 ≠ a + 1 := by fin_cases a <;> decide
@@ -79,7 +80,8 @@ private theorem closedTriangle_subset_convex {P Q R : V} {s : Set V}
   rw [show P + a • (Q - P) + b • (R - P) = (1 - a - b) • P + a • Q + b • R by module]
   exact hmem
 
-private theorem closedTriangle_subset_cell {v : Fin 4 → V}
+/-- A triangle with vertices of the physical quadrilateral lies in its closed cell. -/
+theorem closedTriangle_subset_quadrilateralCell {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) (a b c : Fin 4) :
     closedTriangle (v a) (v b) (v c) ⊆ quadrilateralCell v := by
   rw [quadrilateralCell_eq_convexHull hv]
@@ -88,12 +90,13 @@ private theorem closedTriangle_subset_cell {v : Fin 4 → V}
   · exact subset_convexHull ℝ _ (mem_range_self b)
   · exact subset_convexHull ℝ _ (mem_range_self c)
 
-private theorem openTriangle_subset_openCell {v : Fin 4 → V}
+/-- The nondegenerate triangle interior lies in the physical open quadrilateral. -/
+theorem openTriangle_subset_quadrilateralOpenCell {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) {a b c : Fin 4}
     (hl : LinearIndependent ℝ ![v b - v a, v c - v a]) :
     openTriangle (v a) (v b) (v c) ⊆ K[v] :=
   interior_maximal ((openTriangle_subset_closedTriangle _ _ _).trans
-    (closedTriangle_subset_cell hv a b c)) (isOpen_openTriangle _ _ _ hl)
+    (closedTriangle_subset_quadrilateralCell hv a b c)) (isOpen_openTriangle _ _ _ hl)
 
 namespace PoissonConvexQuadrilateralMesh
 
@@ -141,11 +144,12 @@ private theorem sharedSide_neighborTriangle {i j : I} {a b : Fin 4}
       closedTriangle (M.vertex i a) (M.vertex i (a + 1)) (M.vertex j (b + 2)) ⊆ _
   rcases he.2 with ⟨h₀, h₁⟩ | ⟨h₀, h₁⟩
   · rw [h₀, h₁]
-    exact ⟨linearIndependent_sideTriangle (M.strictConvex j) b,
-      closedTriangle_subset_cell (M.strictConvex j) b (b + 1) (b + 2)⟩
+    exact ⟨quadrilateralSideTriangle_linearIndependent (M.strictConvex j) b,
+      closedTriangle_subset_quadrilateralCell (M.strictConvex j) b (b + 1) (b + 2)⟩
   · rw [h₀, h₁]
-    exact ⟨linearIndependent_swap_base (linearIndependent_sideTriangle (M.strictConvex j) b),
-      closedTriangle_subset_cell (M.strictConvex j) (b + 1) b (b + 2)⟩
+    exact ⟨linearIndependent_swap_base
+      (quadrilateralSideTriangle_linearIndependent (M.strictConvex j) b),
+      closedTriangle_subset_quadrilateralCell (M.strictConvex j) (b + 1) b (b + 2)⟩
 
 /-- If the domain equals the interior of its closure, the open part of each
 shared whole side lies in the domain. -/
@@ -158,11 +162,11 @@ theorem sharedOpenSidesInDomain_of_interior_closure
   let R := M.vertex i (a + 2)
   let S := M.vertex j (b + 2)
   have hR : LinearIndependent ℝ ![Q - P, R - P] :=
-    linearIndependent_sideTriangle (M.strictConvex i) a
+    quadrilateralSideTriangle_linearIndependent (M.strictConvex i) a
   obtain ⟨hS, hcl₂⟩ := M.sharedSide_neighborTriangle he
-  have hcl₁ := closedTriangle_subset_cell (M.strictConvex i) a (a + 1) (a + 2)
+  have hcl₁ := closedTriangle_subset_quadrilateralCell (M.strictConvex i) a (a + 1) (a + 2)
   have hK₁ : openTriangle P Q R ⊆ K[M.vertex i] :=
-    openTriangle_subset_openCell (M.strictConvex i) hR
+    openTriangle_subset_quadrilateralOpenCell (M.strictConvex i) hR
   have hK₂ : openTriangle P Q S ⊆ K[M.vertex j] :=
     interior_maximal ((openTriangle_subset_closedTriangle _ _ _).trans hcl₂)
       (isOpen_openTriangle _ _ _ hS)
@@ -188,14 +192,14 @@ theorem eqOn_sharedSide_of_cellRepresentatives
   let R := M.vertex i (a + 2)
   let S := M.vertex j (b + 2)
   have hR : LinearIndependent ℝ ![Q - P, R - P] :=
-    linearIndependent_sideTriangle (M.strictConvex i) a
+    quadrilateralSideTriangle_linearIndependent (M.strictConvex i) a
   obtain ⟨hS, hcl₂⟩ := M.sharedSide_neighborTriangle he
   have hK₁ : openTriangle P Q R ⊆ K[M.vertex i] :=
-    openTriangle_subset_openCell (M.strictConvex i) hR
+    openTriangle_subset_quadrilateralOpenCell (M.strictConvex i) hR
   have hK₂ : openTriangle P Q S ⊆ K[M.vertex j] :=
     interior_maximal ((openTriangle_subset_closedTriangle _ _ _).trans hcl₂)
       (isOpen_openTriangle _ _ _ hS)
-  have hcl₁ := closedTriangle_subset_cell (M.strictConvex i) a (a + 1) (a + 2)
+  have hcl₁ := closedTriangle_subset_quadrilateralCell (M.strictConvex i) a (a + 1) (a + 2)
   exact eqOn_segment_of_memSobolev_of_two_triangles hR hS
     (hK₁.trans (M.cell_le i)) (hK₂.trans (M.cell_le j))
     ((M.cell_disjoint he.1).mono hK₁ hK₂) (hinside he) u

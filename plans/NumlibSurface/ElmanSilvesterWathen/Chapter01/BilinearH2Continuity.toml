@@ -1,6 +1,18 @@
 namespace = 'ElmanSilvesterWathen.Chapter01'
 
 [[node]]
+id = 'quadrilateralSideTriangle_linearIndependent'
+source = 'elman2014finite, §1.3.2, fitted side triangles'
+
+[[node]]
+id = 'closedTriangle_subset_quadrilateralCell'
+source = 'elman2014finite, §1.3.2, fitted side triangles'
+
+[[node]]
+id = 'openTriangle_subset_quadrilateralOpenCell'
+source = 'elman2014finite, §1.3.2, fitted side triangles'
+
+[[node]]
 id = 'PoissonConvexQuadrilateralMesh.IsSharedSide'
 
 [[node]]
