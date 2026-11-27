@@ -267,9 +267,13 @@ boundary-adjusted factor (9.47) has a common sheared right-GMRES rate under
 the same wind and timestep conditions and the wall-weight margin
 κ(ε⁻¹−1) ≤ 1/16. Its inverse pressure perturbation is measured in the
 symmetric reference Schur metric and retains the exact advective momentum
-and heat blocks. Uniform practical PCD rates, stronger wall adjustments
-with nonzero wind, broader timestep regimes, Euclidean GMRES, and variable
-inner solves remain open.
+and heat blocks. When the residual minimization restarts after one
+direction, inverse applications may vary at each step. A common scaled
+defect bound 1/(16κ) gives physical weighted residual rate 1−1/(8κ).
+The one-direction minimizers exist from any initial iterate. Uniform
+practical PCD rates, stronger wall adjustments with nonzero wind, broader
+timestep regimes, Euclidean GMRES, and unrestarted flexible Krylov
+analysis remain open.
 Figure 11.11 reports measurements.'''
 deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
         'boussinesq_lsc_solve', 'boussinesq_rightPreconditioned', 'fittedCavityPCD_spectrum_annulus',
@@ -284,4 +288,5 @@ deps = ['boussinesqCavityDiscreteStability', 'boussinesq_pcd_solve',
         'boussinesqVelocityMatrix_normalizedWind',
         'cavityQ2Nodal_lsc_boundedWind_quadraticStep',
         'BoussinesqRelaxedRightContraction.gmres',
-        'cavityQ2BoundaryLSC_boundedWind_quadraticStep']
+        'cavityQ2BoundaryLSC_boundedWind_quadraticStep',
+        'cavityQ2BoundaryLSC_boundedWind_variableRightGMRES']

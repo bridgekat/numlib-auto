@@ -1,0 +1,17 @@
+namespace = 'ElmanSilvesterWathen.Chapter11'
+
+[[node]]
+id = 'BoussinesqVariableRightGMRESBound'
+source = 'elman2014finite, §§9.4 and 11.3, variable restarted cavity LSC'
+
+[[node]]
+id = 'BoussinesqRelaxedRightContraction.variableRightGMRES'
+source = 'elman2014finite, §§9.4 and 11.3, variable restarted cavity LSC'
+
+[[node]]
+id = 'BoussinesqVariableRightGMRESBound.exists_iterates'
+source = 'elman2014finite, §§9.4 and 11.3, variable restarted cavity LSC'
+
+[[node]]
+id = 'cavityQ2BoundaryLSC_boundedWind_variableRightGMRES'
+source = 'elman2014finite, §§9.4 and 11.3, variable restarted cavity LSC'
