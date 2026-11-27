@@ -174,6 +174,9 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.BrickJacobi
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.BrickPhysicalStiffness
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.BoxTensorMultigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.BoxTensorCycles
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.HyperrectangleTensorMultigrid
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.HyperrectangleCoarseApproximation
+import NumlibSurface.ElmanSilvesterWathen.Chapter02.HyperrectangleCycles
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.BrickConformingSpace
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.CubicInterpolation
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.CubicGalerkinApproximation
@@ -1235,6 +1238,7 @@ GMRES bound for exact invertible block preconditioning.
 | §2.3 Singular systems | `Chapter02.Section03`, `Chapter02.StationaryNeumann` | Compatible range solve, CG, and PCG |
 | §2.4 Lanczos and MINRES | `Chapter02.Section04`, `Chapter02.MinresLocal` | Short recurrence and spectral bounds |
 | §2.5 Multigrid | `Chapter02.Section05`, `Chapter02.PlanarP1Refinement`, `Chapter02.RectangularGeometricApproximation` | Galerkin correction, physical prolongation, rectangular two-grid approximation, cycles, and smoothing |
+| §2.5, higher-dimensional tensor boxes | `Chapter02.HyperrectangleTensorMultigrid`, `Chapter02.HyperrectangleCoarseApproximation`, `Chapter02.HyperrectangleCycles` | Physical Q₁ assembly, scaled Galerkin approximation, and mesh-uniform point-Jacobi W- and V-cycles on Cartesian boxes |
 | Theorems 2.14–2.15, planar red refinement | `Chapter02.PlanarP1Multigrid`, `Chapter02.PlanarP1Jacobi`, `Chapter02.PlanarP1RedConstruction`, `Chapter02.PlanarP1JacobiCycles` | Physical transfer, approximation, Jacobi spectra, and scalar-relaxation and point-Jacobi W- and V-cycles |
 | Theorems 2.14–2.15, nested triangular P₁ | `Chapter02.PlanarP1NestedCycles`, `Chapter02.SquareP1NestedCycles` | Physical Galerkin cycles with bounded adjacent mesh-size ratios, including full-Dirichlet square hierarchies from an arbitrary seed |
 | §2.5, triangular P₁ | `Chapter02.PlanarP1Multigrid`, `Chapter02.PlanarP1RedConstruction`, `Chapter02.PlanarP1Jacobi` | Planar red-hierarchy approximation, scalar-relaxation cycles, and point-Jacobi spectrum |
