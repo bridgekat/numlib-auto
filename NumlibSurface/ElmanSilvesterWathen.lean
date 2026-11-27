@@ -1585,9 +1585,12 @@ GMRES bound for exact invertible block preconditioning.
 * **Equations (3.142)–(3.146)** (correction). The natural residual is the computed
   outward traction minus the prescribed traction, so its subtraction supplies the weak
   boundary load. The discrete divergence of a rectangular $Q_1$ velocity can be affine.
-* **Equation (3.147)** (correction). The reliability factor is $C/\gamma_\Omega$ for
-  the lower B-stability bound. For zero body force and sidewise constant natural traction,
-  the physical divergence controls the remaining stress oscillation.
+* **Theorem 3.18 and equation (3.147)** (correction). A four-cell example with
+  affine natural traction has zero local indicators and a nonzero physical error.
+  The corrected reliability estimate includes the unresolved traction component
+  and uses the factor $C/\gamma_\Omega$ for the lower B-stability bound.
+  With zero body force and sidewise constant natural traction, the physical
+  divergence controls the remaining stress oscillation.
 * **Equation (3.187)** (correction). A sum-of-roots lower bound with constant
   $\delta$ gives a squared Schur lower bound with constant $\delta^2/2$.
 * **Problem 3.9** (correction). The one-by-two-by-two unit-brick plate has only
@@ -1755,72 +1758,61 @@ GMRES bound for exact invertible block preconditioning.
   The general three-dimensional mixed-boundary upper bound is four.
   The upper constant two for enclosed velocity remains valid.
 
-## Not formalized
+## Remaining planned obligations
 
-* **Chapter 1.** The regularity of the corner profile is pending. Global tetrahedral and tensor-product spaces, concrete essential
-  trace assembly for cut edges, stiffness pullback for the resulting mapped shapes,
-  construction of the canonical uniform square grid and other rectangular refinement
-  certificates, higher-order conformity, and higher-order
-  or spatial mass and stiffness scaling remain open.
-* **Chapter 2.** Incomplete Cholesky condition-number scaling, sparse complexity,
-  broader geometric multigrid approximation and convergence, and concrete
-  algebraic coarse-approximation rates remain open.
-* **Chapter 3.** Corner regularity, general triangular and spatial stability,
-  geometric rates on broader mixed-boundary domains, and local estimator efficiency
-  on general bilinear quadrilateral meshes remain pending. On fitted affine
-  parallelograms the assembled center and midpoint tests give local efficiency
-  with center-moment volume oscillation.
-  The physical tetrahedral facet traces give the signed weak Gauss–Green rows.
-  The incident-cell averaging map takes values in the homogeneous conforming affine
-  space, and shape regularity bounds the vertex-star overlap.
-  Finite conforming meshes of a Lipschitz domain have connected whole-facet vertex
-  stars and the exterior-facet anchors at essential vertices. Shape-regular chart
-  bounds give uniform volume, gradient and facet residual estimates for the actual
-  homogeneous averaging map. On a fixed bounded connected Lipschitz domain the
-  resulting physical enriched pair has a mesh-uniform inf–sup constant.
-  The unenriched tetrahedral pair has a uniform inf–sup bound under the shape bound
-  and connected free midpoint edges on every cell of a fixed bounded connected
-  Lipschitz domain. The facet-patch theorem also allows the free edges to come from
-  the cell and its whole-interior-facet neighbors. It requires connectivity of
-  the four central vertices within that patch and remains uniform under the same
-  shape bound. Mesh classes beyond the facet-patch condition remain open here.
-* **Chapter 4.** The enclosed tetrahedral Taylor–Hood pair has a uniform
-  pressure-mass Schur bound on the shape-regular facet-patch mesh class.
-  Geometric stability and stabilization constants for further mixed families
-  and practical multigrid remain pending.
-* **Chapter 5.** The analytic optimality and trace proofs for the reference examples,
-  the concrete planar nodal Rayleigh estimate and quantitative
-  bounds for a concrete inexact multigrid realization of the preconditioners are pending.
-* **Chapter 6.** General characteristic layer widths, sharp interior-layer profiles,
-  and stream-function existence and level parametrization are pending.
-  The convection boundary identity for winds of lower regularity and the domain results for
-  general bounded Lipschitz domains are pending. The fitted rectangular rate is proved in `Chapter06.StreamlineError`. For the error estimators, rectangular
-  residual localization, mesh-uniform stability of the coarse and correction-space tests,
-  the streamline diffusion coarse-test bound, and patch efficiency are pending.
-  Section 6.3 still needs higher-order mesh-uniform inverse constants, condensation with
-  variable cell residuals, strict pointwise positivity, and explicit two-dimensional
-  bubble profiles.
-  Section 6.5 still needs the conforming assembly bridge and general transformed boundary load.
-* **Chapter 7.** The line-splitting stencil estimates, continuum spectral limits,
-  multidirectional sweep estimates, and level-uniform geometric smoothing estimates for
-  streamline V-cycles remain open. The horizontal-wind hierarchy gives exact line solves
-  and contraction in the resolved regime with level-dependent presmoothing.
-* **Chapter 8.** The step outlet trace regularity, one-sided plate traces, the spatial
-  quantitative Newton inverse, approximation of general nonsingular branches, geometric rates beyond
-  the fitted enclosures, and reliability on general mixed-boundary and nonrectangular meshes
-  remain pending.
-* **Chapter 9.** Mesh boundary conditions for the pressure models, the remaining pressure stabilizers,
-  the remaining assembled gauge hypotheses, PCD spectral bounds beyond the matched
-  enclosed case, augmented velocity multigrid estimates, and iterative experiments are pending.
-* **Chapter 10.** Obstacle-domain traces and Sobolev regularity for the reference domains,
-  existence, open-boundary Sobolev kinetic fluxes, and global temporal and spatial
-  approximation analysis remain pending.
-* **Chapter 11.** The fitted conforming cavity step has a gauged pressure and
-  a unique solution under the stated discretization and step conditions. Practical
-  pressure preconditioner bounds and periodic branches remain open. At fixed positive Prandtl number the laterally heated
-  cavity has a nonzero steady flow for every positive Rayleigh number. For small Rayleigh
-  numbers the steady branch has exponential decay of regular homogeneous perturbations.
-  Regular weak solutions obey exponential velocity and temperature error bounds under
-  the physical wall ramp for either heating orientation. Construction of the ramped
-  time-dependent solutions remains open.
+The chapter plans record the proved specializations and the hypotheses of each
+open obligation. The remaining cases require the following geometric or analytic
+results in addition to the arguments given in the text.
+
+* **Chapter 2.** `theorem_2_14_geometric` and `theorem_2_15_geometric` require physical
+  transfers, approximation estimates and Jacobi enclosures for the remaining
+  quasi-uniform Poisson hierarchies in two and three dimensions.
+* **Chapter 3.** `triangularStokesPairs` requires coarse flux transfer and pressure
+  control beyond the midpoint red-refinement family. `spatialStokesPairs` requires
+  uniform pressure tests on further tetrahedral mesh classes, including control of
+  the mixed-boundary pressures on the Kuhn cube. The known corner obstructions
+  constrain the choice of mesh class.
+* **Chapter 3.** `macroelementsAndProjection`, `lemma_3_7`, and
+  `macroelementGlobalInfSup` require uniformly stable local patches and a bounded
+  conservative flux transfer on general fitted bilinear quadrilateral partitions.
+  `hpMixedStokesStability` requires divergence lift bounds uniform in polynomial
+  degree for the cited high-order pairs.
+* **Chapter 3.** `remark_3_10` requires matching the biharmonic stream across the
+  stationary walls, establishing the corner expansion of the prescribed step
+  solution, and showing its leading singular coefficient is nonzero.
+* **Chapter 4.** `stokesSchur_finiteElementUniformBounds` and
+  `enclosedStokesGeometricSchurAndLoad` require discrete inf–sup constants, exact
+  pressure kernels, and physical boundary flux assembly for further mixed pairs.
+* **Chapter 7.** `convectionDiffusionPerturbation_vCycle_bound_general` requires
+  nonsymmetric smoothing and approximation estimates under the cited Wang
+  hypotheses. `convectionDiffusionOutflowHessianRegularity_variableWind` requires
+  mixed-boundary regularity for additional wind profiles and corner angles.
+* **Chapter 8.** `navierStokes_picard_initialOseen_arbitraryWind` requires resolving
+  the solenoidal Oseen kernel for unrestricted homogeneous initial winds.
+  `navierStokesPressureStabilizationGeometry` requires stability or a physical
+  obstruction without the established velocity accretivity hypotheses.
+* **Chapter 8.** `remark_8_3` requires a concrete symmetric branch with verified
+  transversality and uniform augmented stability. `remark_8_7` requires a physical
+  finite-channel Blasius limit and a singular expansion for the Navier–Stokes step.
+  `navierStokesResidualLocalizationFurtherMeshes` requires physical facet traces
+  and lifts on additional fitted polygonal mesh classes.
+* **Chapter 9.** `pcdMixedMeshOperatorAndConvergence` and
+  `enclosedPCD_geometric_mesh_realization` require stronger numerical-range or
+  residual estimates for larger winds, reconstruction along nonlinear iterates,
+  and physical boundary conditions on further domains.
+* **Chapter 9.** `navierStokesFractionalStep_continuumBoundaryAndGlobalTimeError`
+  requires a mesh-uniform first-order velocity estimate with general compatible
+  comparison data. `stokesVankaMultigrid_meshUniformContraction` requires physical
+  mixed transfers, coarse solves, and uniform smoothing and approximation.
+  `augmentedNavierStokes_augmentedVelocity_meshUniform` requires the Schöberl
+  transfer and smoother analysis and extension to broader mesh families.
+* **Chapter 10.** `classicalUnsteady_sobolevRegularity` requires regularity of
+  solutions for the actual reference domains and data, including reentrant
+  corners. `small_reynolds_ramped_flow` requires existence and long-time control
+  with the inhomogeneous ramp, weak outlet flux and pressure realization.
+* **Chapter 11.** `cavity_small_buoyancy_energy` requires the coupled lateral
+  ramped trajectory and its pressure. The physical vertical trajectory and
+  exponential decay at small positive Rayleigh number are proved.
+  `boussinesqCavityPCDLSCConvergence` requires practical uniform bounds for
+  further winds, wall weights and step regimes, and Arnoldi flexible GMRES.
 -/
