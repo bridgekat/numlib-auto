@@ -103,7 +103,9 @@ set_option maxSynthPendingDepth 6 in
 set_option maxRecDepth 800 in
 set_option maxHeartbeats 1500000 in
 -- Duality with the pressure Poisson solve transfers the mixed estimate to the mass norm.
-private theorem pressure_advection_massBound_of_mixed [DecidableEq m]
+/-- The inverse pressure stiffness transfers a mixed stiffness–mass
+transport estimate to a bound in the physical pressure mass norm. -/
+theorem pcdPressure_advection_massBound_of_mixed_bound [DecidableEq m]
     {d : ℕ} (Ω : Opens (FlowSpace d)) {P : Submodule ℝ (SobolevEuclidean d 1 2 Ω)}
     (φ : Module.Basis m ℝ P) {C M : ℝ} (hC : 0 ≤ C) (hM : 0 ≤ M)
     (hP : ∀ p : P, ‖poissonVolumeValue (p : SobolevEuclidean d 1 2 Ω)‖ ≤
@@ -171,7 +173,7 @@ theorem enclosedPCD_pressure_advection_massBound [DecidableEq m]
     let F := pressureConvectionDiffusionMatrix Ω ν W.toLp ψ
     enorm Q (A⁻¹ *ᵥ ((F - ν • A) *ᵥ x)) ≤ (C * ‖W.toLp‖) * enorm Q x := by
   intro ψ Q A F
-  exact pressure_advection_massBound_of_mixed Ω φ hC (norm_nonneg _) hP (F - ν • A)
+  exact pcdPressure_advection_massBound_of_mixed_bound Ω φ hC (norm_nonneg _) hP (F - ν • A)
     (enclosedPCD_pressure_convection_mixedBound Ω T hd W φ ν) x
 
 set_option maxSynthPendingDepth 6 in
@@ -377,7 +379,7 @@ theorem pcdPressure_transport_massBounds_of_mixed_bound [DecidableEq m]
     have hy : y = ν • x - (-r) := by rw [hr]; abel
     have hneg : enorm Q (-r) = enorm Q r := by
       rw [mulVec_neg, neg_dotProduct, dotProduct_neg, neg_neg]
-    have hb := pressure_advection_massBound_of_mixed Ω φ hC hM hP (F - ν • A) hmix x
+    have hb := pcdPressure_advection_massBound_of_mixed_bound Ω φ hC hM hP (F - ν • A) hmix x
     change enorm Q r ≤ _ at hb
     change enorm Q y ≤ _
     calc

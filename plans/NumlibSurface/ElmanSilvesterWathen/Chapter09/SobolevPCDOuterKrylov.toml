@@ -1,0 +1,9 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'sobolevPCDSkewMomentum_normalized_sub_one_norm_le'
+source = 'elman2014finite, §§9.2 and 9.4, weighted outer skew PCD GMRES'
+
+[[node]]
+id = 'sobolevPCD_smallWind_outerInputs'
+source = 'elman2014finite, §§9.2 and 9.4, weighted outer skew PCD GMRES'

@@ -325,10 +325,14 @@ the actual right-preconditioned rectangular Taylor–Hood saddle system.
 Every wind in a finite fitted Q2 velocity space has the required essential
 bounds. The annulus is uniform across aspect-regular meshes whenever the
 wind and its weak divergence have common bounds.
+The small relative wind regime has a mesh-uniform weighted outer GMRES
+and positive numerical-range bound in the actual viscous stiffness and
+pressure mass residual coordinates.
 For the original advective formulation, verify conservative transport and
 wind regularity from an additional reconstruction of the chosen iterate.
 For the skew formulation, establish mesh-uniform wind control along the
-chosen nonlinear iteration and an outer convergence theorem.
+chosen nonlinear iteration and outer convergence beyond the small-wind
+regime.
 '''
 deps = ['pcdPressureMass', 'enclosedPCD_neumann_oseen', 'fittedPCD_pressure_gauged_isomorphisms',
         'enclosedPCD_pressure_transport_massBounds', 'triangularPCDPreconditionerEquiv_apply_eq',
@@ -336,4 +340,5 @@ deps = ['pcdPressureMass', 'enclosedPCD_neumann_oseen', 'fittedPCD_pressure_gaug
         'triangularPCD_boundedWind_spectrum_annulus', 'triangularPCD_smallWind_outerGMRES', 'triangularPCD_inexact_outerGMRES',
         'squareTaylorHood_exists_pressureTested_not_exactDivergence',
         'sobolevPressureSkewTransport_constant_of_pressureTest', 'sobolevPCD_pressure_transport_massBounds',
-        'stokesRectangleQ2Velocity_essentialWindBounds', 'fittedRectanglePCD_skew_spectrum_annulus']
+        'stokesRectangleQ2Velocity_essentialWindBounds', 'fittedRectanglePCD_skew_spectrum_annulus',
+        'fittedRectanglePCD_skew_smallWind_outerGMRES']

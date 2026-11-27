@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.RectangularDiscreteWindBounds
-import NumlibSurface.ElmanSilvesterWathen.Chapter09.SobolevPCDSkewSpectrum
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.SobolevPCDOuterKrylov
 
 /-! # Physical enclosed rectangular Taylor–Hood PCD with skew Sobolev transport -/
 
@@ -42,33 +42,32 @@ def fittedRectanglePCDSkewOperator (R : PoissonRectangle) [IsFiniteMeasure μ[R.
     (navierStokesBlockTriangular F K.divergence
       (pressureConvectionDiffusionPreconditioner K.pressureMass Fp Ap))⁻¹
 
+
 set_option maxSynthPendingDepth 7 in
 set_option maxRecDepth 900 in
 set_option maxHeartbeats 5300000 in
--- The pressure gauge, the mass matrix and the divergence all use the same physical coordinates.
-/-- On a rectangular enclosure, the matched skew PCD spectrum has a
-mesh-uniform annulus for fitted Taylor–Hood meshes with bounded aspect
-ratio and common bounds on the discrete wind and its weak divergence. -/
-theorem fittedRectanglePCD_skew_spectrum_annulus (R : PoissonRectangle)
-    [IsFiniteMeasure μ[R.cell]] (E : NavierStokesL4Embedding R.cell) {ρ : ℝ} (hρ : 1 ≤ ρ) :
+-- Reuse the enclosure estimates in the spectral and outer residual results.
+private theorem fittedRectanglePCDSkew_geometry (R : PoissonRectangle)
+    [IsFiniteMeasure μ[R.cell]] {ρ : ℝ} (hρ : 1 ≤ ρ) :
     ∃ γ > 0, ∃ Cₚ > 0, ∃ Cᵥ > 0,
       ∀ {I : Type*} [Fintype I] [Nontrivial I] (mesh : PoissonRectangleQ1Mesh R.cell I)
         (_refinement : PoissonRectangleSideRefinement mesh)
         (_hshape : ∀ i, (mesh.cells i).aspect ≤ ρ)
         {v p : Type*} [Fintype v] [Fintype p] [DecidableEq v] [DecidableEq p]
         (φ : Module.Basis v ℝ (stokesRectangleQ2VelocitySpace mesh))
-        (ψ : Module.Basis p ℝ (fittedPCDMeanZeroSobolevPressure mesh))
-        (z : stokesRectangleQ2VelocitySpace mesh) {ν M D : ℝ}
-        (_hν : 0 < ν) (_hM : 0 ≤ M) (_hD : 0 ≤ D)
-        (_hW : ∀ᵐ x ∂μ[R.cell], navierStokesVelocityMagnitude R.cell z x ≤ M)
-        (_hv : ∀ᵐ x ∂μ[R.cell], |stokesDivergence R.cell z x| ≤ D),
-        let W := M + Cₚ * D / 2
-        let L := ν + Cᵥ * M
-        let lower := min 1 ((ν / (1 + Cₚ * W / ν)) * (ν * γ ^ 2 / L ^ 2))
-        let upper := max 1 ((ν + Cₚ * W) * (1 / ν))
-        0 < lower ∧ ∀ ζ ∈ spectrum ℂ (complexify
-          (fittedRectanglePCDSkewOperator R mesh E φ ψ z ν)),
-          lower ≤ ‖ζ‖ ∧ ‖ζ‖ ≤ upper := by
+        (ψ : Module.Basis p ℝ (fittedPCDMeanZeroSobolevPressure mesh)),
+        let ψv := ψ.map (fittedPCDMeanZeroPressureVolumeEquiv mesh)
+        let K := stokesMatrixForms R.cell φ ψv 0
+        pcdPressureMass R.cell ψ = K.pressureMass ∧ K.velocity.PosDef ∧
+          (∀ u : stokesRectangleQ2VelocitySpace mesh,
+            ‖velocityToL2 R.cell u‖ ≤ Cᵥ * √(stokesVelocityForm R.cell u u)) ∧
+          (∀ q : fittedPCDMeanZeroSobolevPressure mesh,
+            ‖poissonVolumeValue (q : H[R.cell])‖ ≤ Cₚ * gradNorm q.val) ∧
+          ∀ x : p → ℝ,
+            γ ^ 2 * energy (pcdPressureMass R.cell ψ) x ≤
+              energy (Chapter03.stokesPressureSchur K.velocity K.divergence) x ∧
+                energy (Chapter03.stokesPressureSchur K.velocity K.divergence) x ≤
+                  (1 : ℝ) ^ 2 * energy (pcdPressureMass R.cell ψ) x := by
   have hcenter : R.center ∈ (R.cell : Set V) := by
     rw [R.mem_cell_iff_coords]
     intro i
@@ -78,9 +77,6 @@ theorem fittedRectanglePCD_skew_spectrum_annulus (R : PoissonRectangle)
   have hbounded : Bornology.IsBounded (R.cell : Set V) :=
     Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)
   have hconnected := R.convex_cell.isConnected ⟨R.center, hcenter⟩
-  let T := R.isLipschitzDomain_cell.traceFamily hbounded
-  have hd := R.isLipschitzDomain_cell.hasSmoothDensity hbounded
-    (p := 2) ENNReal.ofNat_ne_top
   obtain ⟨γ, hγ, hSchur⟩ := stokesFittedTaylorHoodSchur R.cell
     R.isLipschitzDomain_cell hbounded R.regularOpen_cell hconnected hρ
   obtain ⟨C, hC, hP⟩ := poissonRectangle_poincare_mean_zero
@@ -93,10 +89,7 @@ theorem fittedRectanglePCD_skew_spectrum_annulus (R : PoissonRectangle)
   have hroot : 0 < √α := Real.sqrt_pos.2 hα
   have hCᵥ : 0 < Cᵥ := div_pos hN hroot
   refine ⟨γ, hγ, C * R.size, mul_pos hC hsize, Cᵥ, hCᵥ, ?_⟩
-  intro I _ _ mesh ref hshape v p _ _ _ _ φ ψ z ν M D hν hM hD hW hv
-    W L lower upper
-  let ψv := ψ.map (fittedPCDMeanZeroPressureVolumeEquiv mesh)
-  let K := stokesMatrixForms R.cell φ ψv 0
+  intro I _ _ mesh ref hshape v p _ _ _ _ φ ψ ψv K
   have hMass : pcdPressureMass R.cell ψ = K.pressureMass := by
     rw [pcdPressureMass_eq_poissonMassMatrix]
     ext i j
@@ -133,13 +126,58 @@ theorem fittedRectanglePCD_skew_spectrum_annulus (R : PoissonRectangle)
         calc
           _ = N * (√α * ‖u.val‖) := by ring
           _ ≤ _ := mul_le_mul_of_nonneg_left hgrad hN.le
-  have hz : stokesBoundaryTrace R.cell T univ z = 0 := by
-    apply (stokesFullTrace_eq_zero_iff R.cell T z).2
-    intro a
-    exact T.traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top (z.property a).2
-  have h := sobolevPCD_skew_spectrum_annulus T E hd z hz 0 hν
-    (mul_nonneg hC.le hsize.le) hCᵥ.le hM hD hγ zero_le_one hW hv φ hV' hA ψ hP'
-    K.divergence hS
+  exact ⟨hMass, hA, hV', hP', hS⟩
+
+private theorem fittedRectanglePCDSkew_zeroTrace (R : PoissonRectangle)
+    (hb : Bornology.IsBounded (R.cell : Set V))
+    {I : Type*} {mesh : PoissonRectangleQ1Mesh R.cell I}
+    (z : stokesRectangleQ2VelocitySpace mesh) :
+    stokesBoundaryTrace R.cell (R.isLipschitzDomain_cell.traceFamily hb) univ z = 0 := by
+  let T := R.isLipschitzDomain_cell.traceFamily hb
+  apply (stokesFullTrace_eq_zero_iff R.cell T z).2
+  intro a
+  exact T.traceL_eq_zero_of_mem_zero ENNReal.ofNat_ne_top (z.property a).2
+
+set_option maxSynthPendingDepth 7 in
+set_option maxRecDepth 900 in
+set_option maxHeartbeats 5300000 in
+-- The pressure gauge, the mass matrix and the divergence all use the same physical coordinates.
+/-- On a rectangular enclosure, the matched skew PCD spectrum has a
+mesh-uniform annulus for fitted Taylor–Hood meshes with bounded aspect
+ratio and common bounds on the discrete wind and its weak divergence. -/
+theorem fittedRectanglePCD_skew_spectrum_annulus (R : PoissonRectangle)
+    [IsFiniteMeasure μ[R.cell]] (E : NavierStokesL4Embedding R.cell) {ρ : ℝ} (hρ : 1 ≤ ρ) :
+    ∃ γ > 0, ∃ Cₚ > 0, ∃ Cᵥ > 0,
+      ∀ {I : Type*} [Fintype I] [Nontrivial I] (mesh : PoissonRectangleQ1Mesh R.cell I)
+        (_refinement : PoissonRectangleSideRefinement mesh)
+        (_hshape : ∀ i, (mesh.cells i).aspect ≤ ρ)
+        {v p : Type*} [Fintype v] [Fintype p] [DecidableEq v] [DecidableEq p]
+        (φ : Module.Basis v ℝ (stokesRectangleQ2VelocitySpace mesh))
+        (ψ : Module.Basis p ℝ (fittedPCDMeanZeroSobolevPressure mesh))
+        (z : stokesRectangleQ2VelocitySpace mesh) {ν M D : ℝ}
+        (_hν : 0 < ν) (_hM : 0 ≤ M) (_hD : 0 ≤ D)
+        (_hW : ∀ᵐ x ∂μ[R.cell], navierStokesVelocityMagnitude R.cell z x ≤ M)
+        (_hv : ∀ᵐ x ∂μ[R.cell], |stokesDivergence R.cell z x| ≤ D),
+        let W := M + Cₚ * D / 2
+        let L := ν + Cᵥ * M
+        let lower := min 1 ((ν / (1 + Cₚ * W / ν)) * (ν * γ ^ 2 / L ^ 2))
+        let upper := max 1 ((ν + Cₚ * W) * (1 / ν))
+        0 < lower ∧ ∀ ζ ∈ spectrum ℂ (complexify
+          (fittedRectanglePCDSkewOperator R mesh E φ ψ z ν)),
+          lower ≤ ‖ζ‖ ∧ ‖ζ‖ ≤ upper := by
+  obtain ⟨γ, hγ, Cₚ, hCₚ, Cᵥ, hCᵥ, hgeom⟩ := fittedRectanglePCDSkew_geometry R hρ
+  refine ⟨γ, hγ, Cₚ, hCₚ, Cᵥ, hCᵥ, ?_⟩
+  intro I _ _ mesh ref hshape v p _ _ _ _ φ ψ z ν M D hν hM hD hW hv W L lower upper
+  have hb : Bornology.IsBounded (R.cell : Set V) :=
+    Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)
+  let T := R.isLipschitzDomain_cell.traceFamily hb
+  have hd := R.isLipschitzDomain_cell.hasSmoothDensity hb (p := 2) ENNReal.ofNat_ne_top
+  obtain ⟨hMass, hA, hV, hP, hS⟩ := hgeom mesh ref hshape φ ψ
+  let ψv := ψ.map (fittedPCDMeanZeroPressureVolumeEquiv mesh)
+  let K := stokesMatrixForms R.cell φ ψv 0
+  have h := sobolevPCD_skew_spectrum_annulus T E hd z
+    (fittedRectanglePCDSkew_zeroTrace R hb z) 0 hν hCₚ.le hCᵥ.le hM hD hγ zero_le_one
+    hW hv φ hV hA ψ hP K.divergence hS
   simpa only [fittedRectanglePCDSkewOperator, hMass, one_pow] using h
 
 set_option maxSynthPendingDepth 7 in
@@ -162,6 +200,64 @@ theorem fittedRectanglePCD_skew_spectrum_bounded (R : PoissonRectangle)
   obtain ⟨_, _, hM, hD, hW, hv⟩ := stokesRectangleQ2Velocity_essentialWindBounds mesh z
   obtain ⟨hlower, hbound⟩ := hAnnulus mesh ref hshape φ ψ z hν hM hD hW hv
   exact ⟨_, hlower, _, hbound⟩
+
+set_option maxSynthPendingDepth 7 in
+set_option maxRecDepth 900 in
+set_option maxHeartbeats 5100000 in
+-- The actual saddle residual uses the same physical velocity and pressure coordinates.
+/-- Matched Sobolev skew transport gives weighted outer GMRES and a positive
+real-part numerical-range bound on fitted rectangular Taylor–Hood meshes
+under a common small wind and weak divergence criterion. -/
+theorem fittedRectanglePCD_skew_smallWind_outerGMRES (R : PoissonRectangle)
+    [IsFiniteMeasure μ[R.cell]] (E : NavierStokesL4Embedding R.cell) {ρ : ℝ} (hρ : 1 ≤ ρ) :
+    ∃ a ∈ Ioc (0 : ℝ) 1, ∃ Cₚ > 0, ∃ Cᵥ > 0,
+      ∀ {I : Type*} [Fintype I] [Nontrivial I] (mesh : PoissonRectangleQ1Mesh R.cell I)
+        (_refinement : PoissonRectangleSideRefinement mesh)
+        (_hshape : ∀ i, (mesh.cells i).aspect ≤ ρ)
+        {v p : Type*} [Fintype v] [Fintype p] [DecidableEq v] [DecidableEq p]
+        (φ : Module.Basis v ℝ (stokesRectangleQ2VelocitySpace mesh))
+        (ψ : Module.Basis p ℝ (fittedPCDMeanZeroSobolevPressure mesh))
+        (z : stokesRectangleQ2VelocitySpace mesh) {ν M D : ℝ}
+        (_hν : 0 < ν) (_hM : 0 ≤ M) (_hD : 0 ≤ D)
+        (_hW : ∀ᵐ x ∂μ[R.cell], navierStokesVelocityMagnitude R.cell z x ≤ M)
+        (_hv : ∀ᵐ x ∂μ[R.cell], |stokesDivergence R.cell z x| ≤ D),
+        let δ := (Cᵥ * M + Cₚ * (M + Cₚ * D / 2)) / ν
+        δ ≤ (1 - √(1 - a / 2)) / 8 →
+          let ψv := ψ.map (fittedPCDMeanZeroPressureVolumeEquiv mesh)
+          let K := stokesMatrixForms R.cell φ ψv 0
+          let F := sobolevPCDSkewMomentum E z ν φ
+          let ψ₀ := fun i => (ψ i : H[R.cell])
+          let Ap := pressureLaplacianMatrix R.cell ψ₀
+          let Fp := (sobolevPressureSkewDiffusion E z 0 ν).gramMatrix ψ₀
+          let P := pressureConvectionDiffusionPreconditioner K.pressureMass Fp Ap
+          PCDOseenOuterWeightedBounds (ν • K.velocity) F K.divergence
+            (ν⁻¹ • K.pressureMass) P a δ := by
+  obtain ⟨γ, hγ, Cₚ, hCₚ, Cᵥ, hCᵥ, hgeom⟩ := fittedRectanglePCDSkew_geometry R hρ
+  let a := min 1 (γ ^ 2)
+  have ha : 0 < a := lt_min zero_lt_one (sq_pos_of_pos hγ)
+  have ha₁ : a ≤ 1 := min_le_left _ _
+  refine ⟨a, ⟨ha, ha₁⟩, Cₚ, hCₚ, Cᵥ, hCᵥ, ?_⟩
+  intro I _ _ mesh ref hshape v p _ _ _ _ φ ψ z ν M D hν hM hD hW hv δ hδ ψv K F ψ₀ Ap Fp P
+  have hb : Bornology.IsBounded (R.cell : Set V) :=
+    Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)
+  let T := R.isLipschitzDomain_cell.traceFamily hb
+  have hd := R.isLipschitzDomain_cell.hasSmoothDensity hb (p := 2) ENNReal.ofNat_ne_top
+  obtain ⟨hMass, hA, hV, hP, hS⟩ := hgeom mesh ref hshape φ ψ
+  let Q := pcdPressureMass R.cell ψ
+  have hQ : Q.PosDef := pcdPressureMass_posDef ψ
+  have hSchur (x : p → ℝ) :
+      a * energy Q x ≤ energy (Chapter03.stokesPressureSchur K.velocity K.divergence) x ∧
+        energy (Chapter03.stokesPressureSchur K.velocity K.divergence) x ≤ 2 * energy Q x := by
+    have hn : 0 ≤ energy Q x := by
+      simpa only [star_trivial] using hQ.posSemidef.dotProduct_mulVec_nonneg x
+    exact ⟨(mul_le_mul_of_nonneg_right (min_le_right _ _) hn).trans (hS x).1,
+      (hS x).2.trans (by linarith)⟩
+  have h := sobolevPCD_smallWind_outerInputs T E hd z (fittedRectanglePCDSkew_zeroTrace R hb z)
+    0 hν hCₚ.le hCᵥ.le hM hD ha ha₁ hW hv φ hV hA ψ hP K.divergence hSchur hδ
+  change PCDOseenOuterWeightedBounds (ν • K.velocity) F K.divergence
+    (ν⁻¹ • K.pressureMass) (pressureConvectionDiffusionPreconditioner K.pressureMass Fp Ap) a δ
+  rw [show K.pressureMass = Q from hMass.symm]
+  exact h.weightedBounds
 
 end
 

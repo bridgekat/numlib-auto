@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PCDOuterEnergyNorms
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PCDOuterNumericalRange
+import NumlibSurface.ElmanSilvesterWathen.Chapter09.PCDOuterPressureNormalization
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.TriangularEnclosedPCDAnnulus
 
 /-!
@@ -79,45 +80,10 @@ theorem triangularPCDQuotientPreconditioner_normalized_inv_sub_one_norm_le
     let P := triangularPCDQuotientPreconditioner T ν W
     ‖CFC.sqrt P₀ * P⁻¹ * CFC.sqrt P₀ - 1‖ ≤ C * ‖W.toLp‖ / ν := by
   intro P₀ P
-  let R := CFC.sqrt P₀
-  let N := Ap⁻¹ * Fp - ν • 1
   have hQ := triangularPCDQuotientMass_posDef T
-  have hP₀ := hQ.smul (inv_pos.mpr hν)
   obtain ⟨hA, hF⟩ := triangularPCDQuotientFactors_isUnit T hc tr hd W hν
-  have hR : IsUnit R := (pcdOuterSqrt_spec hP₀).1
-  have hRd := (isUnit_iff_isUnit_det _).mp hR
-  have hscalar : Q[T] = ν • P₀ := by
-    change Q[T] = ν • (ν⁻¹ • Q[T])
-    rw [smul_smul, mul_inv_cancel₀ hν.ne', one_smul]
-  have hi : (ν • P₀)⁻¹ = ν⁻¹ • P₀⁻¹ :=
-    Matrix.inv_smul' P₀ (Units.mk0 ν hν.ne') ((isUnit_iff_isUnit_det _).mp hP₀.isUnit)
-  have hR₂ : R⁻¹ * R⁻¹ = P₀⁻¹ := (pcdOuterInverseSqrt_spec hP₀).2.2.2
-  have hQR : (Q[T])⁻¹ * R = ν⁻¹ • R⁻¹ := by
-    rw [hscalar, hi, Matrix.smul_mul, ← hR₂, Matrix.mul_assoc,
-      nonsing_inv_mul R hRd, Matrix.mul_one]
-  have hp : P⁻¹ = Ap⁻¹ * Fp * (Q[T])⁻¹ :=
-    pressureConvectionDiffusionPreconditioner_inv Q[T] Fp Ap hQ.isUnit hF hA
-  have hsplit : Ap⁻¹ * Fp = ν • 1 + N := by
-    dsimp only [N]
-    abel
-  have ht : R * ((Ap⁻¹ * Fp) * R⁻¹) = ν • 1 + R * N * R⁻¹ := by
-    rw [← Matrix.mul_assoc, hsplit, Matrix.mul_add, Matrix.add_mul,
-      Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, mul_nonsing_inv R hRd]
-  have hcor : R * P⁻¹ * R - 1 = ν⁻¹ • (R * N * R⁻¹) := by
-    rw [hp, Matrix.mul_assoc, Matrix.mul_assoc (Ap⁻¹ * Fp), hQR, Matrix.mul_smul,
-      Matrix.mul_smul, ht, smul_add, smul_smul,
-      inv_mul_cancel₀ hν.ne', one_smul, add_sub_cancel_left]
-  have hs : ‖R * N * R⁻¹‖ ≤ C * ‖W.toLp‖ := by
-    apply pcdOuterNormalizedTransport_norm_le hP₀ N (by positivity)
-    intro x
-    rw [pcdOuterEnergyNorm_smul Q[T] _ (inv_nonneg.mpr hν.le),
-      pcdOuterEnergyNorm_smul Q[T] x (inv_nonneg.mpr hν.le), mul_left_comm (C * ‖W.toLp‖)]
-    exact mul_le_mul_of_nonneg_left
-      (triangularPCDQuotientTransport_sub_viscosity_massBound T W hc tr hd hν hC hP x)
-      (Real.sqrt_nonneg _)
-  change ‖R * P⁻¹ * R - 1‖ ≤ _
-  rw [hcor, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hν.le), div_eq_mul_inv, mul_comm _ ν⁻¹]
-  exact mul_le_mul_of_nonneg_left hs (inv_nonneg.mpr hν.le)
+  exact pcdOuterNormalizedPressure_inv_sub_one_norm_le hQ hA hF hν (by positivity)
+    (triangularPCDQuotientTransport_sub_viscosity_massBound T W hc tr hd hν hC hP)
 
 end Pressure
 

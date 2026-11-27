@@ -27,3 +27,7 @@ source = 'elman2014finite, (9.18) and §9.3.4, forward and inverse pressure tran
 [[node]]
 id = 'pcdPressure_transport_massBounds_of_mixed_bound'
 source = 'elman2014finite, §9.2.2, weak skew pressure transport'
+
+[[node]]
+id = 'pcdPressure_advection_massBound_of_mixed_bound'
+source = 'elman2014finite, §§9.2 and 9.4, weighted outer skew PCD GMRES'
