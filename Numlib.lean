@@ -330,6 +330,7 @@ import Numlib.Analysis.PDE.Elliptic.Obstacle
 import Numlib.Analysis.PDE.Elliptic.Regularity
 import Numlib.Analysis.PDE.Elliptic.Spectral
 import Numlib.Analysis.PDE.Heat
+import Numlib.Analysis.PDE.Heat.BoundaryRamp
 import Numlib.Analysis.PDE.Heat.Classical
 import Numlib.Analysis.PDE.Heat.Energy
 import Numlib.Analysis.PDE.Heat.MaximumPrinciple

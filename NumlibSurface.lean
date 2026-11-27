@@ -1234,6 +1234,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityWeakEquilibrium
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityRampedSlice
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityClosureSlice
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityRampDecay
 import NumlibSurface.FongSaunders
 import NumlibSurface.FongSaunders.Section01
 import NumlibSurface.FongSaunders.Section02

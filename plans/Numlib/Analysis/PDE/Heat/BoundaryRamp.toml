@@ -1,0 +1,8 @@
+namespace = 'Heat'
+desc = """
+Use a stationary harmonic lift and a shifted lift with matching Dirichlet data. The homogeneous heat evolution of their difference gives the ramped solution from zero initial data.
+"""
+
+[[node]]
+id = 'exists_exponentialDirichletRamp'
+source = 'elman2014finite, (11.8), (11.10)–(11.13) and §11.1 stability'

@@ -1,0 +1,28 @@
+namespace = 'ElmanSilvesterWathen.Chapter11'
+desc = """
+Construct the real interval through its Euclidean coordinate. The affine lift and the trigonometric shifted lift have the same endpoints. Apply the exponential Dirichlet ramp theorem with the physical diffusivity.
+"""
+
+[[node]]
+id = 'verticalCavityRampInterval'
+source = 'elman2014finite, (11.8), (11.10)–(11.13) and §11.1 stability'
+
+[[node]]
+id = 'verticalCavityRampInterval_frontier'
+source = 'elman2014finite, (11.8), (11.10)–(11.13) and §11.1 stability'
+
+[[node]]
+id = 'verticalRampAffine'
+source = 'elman2014finite, (11.8), (11.10)–(11.13) and §11.1 stability'
+
+[[node]]
+id = 'verticalRampShifted'
+source = 'elman2014finite, (11.8), (11.10)–(11.13) and §11.1 stability'
+
+[[node]]
+id = 'verticalRampInterval_laplacian'
+source = 'elman2014finite, (11.8), (11.10)–(11.13) and §11.1 stability'
+
+[[node]]
+id = 'verticalCavityRampInterval_heat'
+source = 'elman2014finite, (11.8), (11.10)–(11.13) and §11.1 stability'

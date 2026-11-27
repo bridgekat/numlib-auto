@@ -1,0 +1,16 @@
+namespace = 'ElmanSilvesterWathen.Chapter11'
+desc = """
+Extrude the exact scalar evolution through the rectangle. Supply full volume L² time derivatives, the two ramped wall traces, and the hydrostatic pressure field in the motionless weak equations.
+"""
+
+[[node]]
+id = 'IsVerticalCavityRampEvolution'
+source = 'elman2014finite, (11.8), (11.10)–(11.13) and §11.1 stability'
+
+[[node]]
+id = 'rectangularCavity_vertical_ramped_exists'
+source = 'elman2014finite, (11.8), (11.10)–(11.13) and §11.1 stability'
+
+[[node]]
+id = 'rectangularCavity_vertical_ramped_exists_smallRayleigh'
+source = 'elman2014finite, (11.8), (11.10)–(11.13) and §11.1 stability'

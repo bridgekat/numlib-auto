@@ -1052,6 +1052,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityRampStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityWeakEquilibrium
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityRampedSlice
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityClosureSlice
+import NumlibSurface.ElmanSilvesterWathen.Chapter11.VerticalCavityRampDecay
 
 /-!
 # Elman, Silvester and Wathen, *Finite Elements and Fast Iterative Solvers*
@@ -1430,7 +1431,7 @@ GMRES bound for exact invertible block preconditioning.
 | §10.2 Kinetic energy | `Chapter10.UnsteadyEnergy`, `Chapter10.UnsteadyPerturbation` | No-slip convection, energy class, and perturbation decay |
 | §10.3 Iterative solvers | `Chapter10.Section03`, `Chapter10.FittedUnsteadyOseen`, `Chapter10.PoiseuilleFullPCD` | Oseen blocks, fitted mass bounds, and PCD Schur limits |
 | §11.1 Reference problems | `Chapter11.Section01`, `Chapter11.CavityLateralSteady` | Boussinesq scaling, cavity traces and nonzero steady flow |
-| §11.1 Ramped heating | `Chapter11.CavityRampStability`, `Chapter11.VerticalCavityRampedSlice` | Ramp stability and exact physical extrusion of stratified heat slices |
+| §11.1 Ramped heating | `Chapter11.CavityRampStability`, `Chapter11.VerticalCavityRampDecay` | Physical ramp stability and a decaying vertically heated trajectory |
 | §11.1 Stationary heat | `Chapter11.CavityHeatMaximumPrinciple` | Weak maximum principle |
 | §11.2 Weak and discrete formulations | `Chapter11.Section02` | Physical Green identities and coupled steps |
 | §11.3 Iterative solvers | `Chapter11.Section03`, `Chapter11.CavityDiscreteStability`, `Chapter11.CavityPCDSpectrum`, `Chapter11.CavityLSCSpectrum` | Fitted cavity step and exact-block PCD and LSC spectra |
