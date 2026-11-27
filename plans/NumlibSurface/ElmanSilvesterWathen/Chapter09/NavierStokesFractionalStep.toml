@@ -35,7 +35,13 @@ source = 'elman2014finite, after (9.81), pressure boundary conditions and time a
 desc = '''
 The pressure gauge, exact split momentum defect, and fixed-grid
 quadratic one-step velocity discrepancy are proved for compatible
-discrete divergence data. Connect the algebraic correction to the
-physical pressure boundary condition and extend the error estimate
-over a time interval with uniform stability and regularity hypotheses.
+discrete divergence data. At a fixed spatial discretization the true split
+steps have a global first-order velocity estimate under compatible fixed
+divergence, bounded coefficient loads, a Lipschitz convection comparison
+and the stated small step condition. A semidiscrete reference with a
+Lipschitz time derivative and convection load supplies the first-order
+momentum defect for this estimate. The physical pressure boundary
+condition and mesh-uniform time estimates remain open.
 '''
+deps = ['navierStokesFractionalStep_fixedGrid_globalTimeError',
+        'navierStokesFractionalStep_comparisonDefect_of_semidiscrete']

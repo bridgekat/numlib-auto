@@ -1,0 +1,29 @@
+namespace = 'ElmanSilvesterWathen.Chapter09'
+
+[[node]]
+id = 'navierStokesFractionalStepProjection'
+source = 'elman2014finite, after (9.81), discrete mass projection'
+
+[[node]]
+id = 'navierStokesFractionalStepProjection_mulVec_of_divergence_zero'
+source = 'elman2014finite, after (9.81), projection fixes zero discrete divergence'
+
+[[node]]
+id = 'navierStokesFractionalStepProjection_mul_massInverse_transpose'
+source = 'elman2014finite, after (9.81), cancellation of the pressure correction'
+
+[[node]]
+id = 'navierStokesFractionalStep_projected_error_difference'
+source = 'elman2014finite, after (9.81), exact projected velocity error equation'
+
+[[node]]
+id = 'navierStokesFractionalStep_projected_error_bound'
+source = 'elman2014finite, after (9.81), projected one-step velocity estimate'
+
+[[node]]
+id = 'navierStokesFractionalStep_fixedGrid_globalTimeError'
+source = 'elman2014finite, after (9.81), global first-order velocity bound on a fixed spatial grid'
+
+[[node]]
+id = 'navierStokesFractionalStep_comparisonDefect_of_semidiscrete'
+source = 'elman2014finite, after (9.81), semidiscrete trajectory supplies the consistency defect'
