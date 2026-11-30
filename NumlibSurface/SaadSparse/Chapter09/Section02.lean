@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.CR
-import Numlib.Krylov.Preconditioned
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CR
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
 import NumlibSurface.SaadSparse.Chapter04.Section01
 import NumlibSurface.SaadSparse.Chapter06.Common
 import NumlibSurface.SaadSparse.Chapter07.Section01
@@ -30,8 +30,9 @@ is also Algorithm 9.1, after the change of variables $x = M^{-1} u$. Section 9.2
 implementation: for $A = D_0 - E - E^T$ and the preconditioner $M = (D - E) D^{-1} (D - E^T)$, the
 split-preconditioned matrix can be applied with two triangular solves and one product with the
 diagonal $D_0 - 2D$. The proofs specialize the backbone recurrences `Krylov.PCG.iterate`,
-`CG.iterate` and `CR.iterate` of `Numlib.Krylov.Preconditioned`, `Numlib.Krylov.CG` and
-`Numlib.Krylov.CR`.
+`CG.iterate` and `CR.iterate` of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CR`.
 
 ## Main definitions
 

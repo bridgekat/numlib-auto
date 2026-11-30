@@ -4,7 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 
-/-! # Inf–sup assembly from local and coarse pressure tests -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Inf–sup assembly from local and coarse pressure tests
+
+This module accompanies Chapter 3 of [elman2014finite]. The orthogonal pressure split turns a
+fluctuation test and an exact coarse pressure test into a uniform pressure inf–sup lower bound. The
+projection acts in the ambient volume pressure space, which also contains the coarse piecewise
+constants. A prescribed upper bound on the pressure-form norm gives a constant shared by all such
+domains.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

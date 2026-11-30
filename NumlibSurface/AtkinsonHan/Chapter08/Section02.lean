@@ -5,8 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.Analysis.Normed.Operator.Unbounded.ClosedRange
 import Numlib.Analysis.PDE.DirichletLaplacian
 import Numlib.Analysis.PDE.Elliptic.Spectral
-import Numlib.Variational.Forms
-import Numlib.Variational.LaxMilgram
+import Numlib.Analysis.Variational.Forms.Basic
+import Numlib.Analysis.Variational.Forms.LaxMilgram
 
 /-!
 # Atkinson and Han, Section 8.2: Existence and uniqueness for operator equations
@@ -24,8 +24,8 @@ $\Omega \subseteq \mathbb{R}^{d+1}$: the Laplacian $-\Delta$ on $L^2(\Omega)$ as
 that is not continuous (Example 8.2.3), and the unique weak solution of the Dirichlet problem
 $-\Delta u = f$ in $\Omega$, $u = 0$ on $\partial\Omega$ (Example 8.2.6).
 
-The closed range of $L$ comes from `Numlib.Variational.LaxMilgram`, the closed range theorem from
-`Numlib.Analysis.Normed.Operator.Unbounded.ClosedRange` with the Banach adjoint of
+The closed range of $L$ comes from `Numlib.Analysis.Variational.Forms.LaxMilgram`, the closed range
+theorem from `Numlib.Analysis.Normed.Operator.Unbounded.ClosedRange` with the Banach adjoint of
 `Numlib.Analysis.Normed.Operator.Unbounded.Adjoint`, and the examples from the Dirichlet Laplacian
 of `Numlib.Analysis.PDE.DirichletLaplacian` and the Dirichlet eigenfunctions of
 `Numlib.Analysis.PDE.Elliptic.Spectral`.
@@ -79,18 +79,18 @@ of `Numlib.Analysis.PDE.DirichletLaplacian` and the Dirichlet eigenfunctions of
   of the backbone are stated there.
 * The seminorm $|v|_{H^1(\Omega)} = \|\nabla v\|_{L^2(\Omega)}$ is `SobolevMultiIndex.gradNorm`. On
   $H_0^1(\Omega)$ it is a norm equivalent to the norm of $H^1(\Omega)$, by Poincaré's inequality
-  (`Numlib.Analysis.Sobolev.Poincare`).
+  (`Numlib.Analysis.Sobolev.Inequality.Poincare`).
 
 ## Deviations from the source
 
 * **Definition 8.2.2 and Theorem 8.2.8** (scope). The closed-graph criterion and the nonlinear
-  uniqueness tests use normed spaces. The source assumes Banach spaces. In the second
-  uniqueness test the difference $T-I$ is taken for a self-map.
+  uniqueness tests use normed spaces. The source assumes Banach spaces. In the second uniqueness
+  test the difference $T-I$ is taken for a self-map.
 * **Example 8.2.3** (scope). The text treats the distributional Laplacian without a boundary
-  condition in its closedness argument. The formal example uses the closed Dirichlet
-  realization on a nonempty bounded open set.
-* **Example 8.2.6** (generalization). The statement allows any bounded open set. The
-  source assumes a Lipschitz boundary.
+  condition in its closedness argument. The formal example uses the closed Dirichlet realization on
+  a nonempty bounded open set.
+* **Example 8.2.6** (generalization). The statement allows any bounded open set. The source assumes
+  a Lipschitz boundary.
 * **Example 8.2.6** (reading). The source takes the seminorm $|v|_{H^1}$ as the norm of
   $V = H_0^1(\Omega)$ and states $\|L\| = 1$ and $\langle Lv, v \rangle = \|v\|_V^2$. The type of
   $V$ carries the norm of $H^1(\Omega)$, so these facts are stated through the seminorm, and the

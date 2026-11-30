@@ -9,8 +9,8 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Function.L2Space
-import Numlib.Analysis.Fourier.CosineBasis
-import Numlib.Analysis.Fourier.TrigonometricBasis
+import Numlib.Analysis.Fourier.Series.CosineBasis
+import Numlib.Analysis.Fourier.Series.TrigonometricBasis
 import Numlib.Analysis.Sobolev.Interval
 import Numlib.Approximation.OrthogonalPolynomial
 import NumlibSurface.AtkinsonHan.Chapter01.Section01
@@ -31,7 +31,7 @@ Definitions 1.3.1, 1.3.5, 1.3.8, 1.3.9 and 1.3.10 are Mathlib's `InnerProductSpa
 `CompleteSpace`, the condition `inner 𝕜 v u = 0`, `Submodule.orthogonal` and `Orthonormal`, and each
 is restated here under the number of the book. The trigonometric and cosine bases, the Sobolev space
 $H^m(a, b)$ and the Legendre polynomials come from the backbone modules
-`Numlib.Analysis.Fourier.TrigonometricBasis`, `Numlib.Analysis.Fourier.CosineBasis`,
+`Numlib.Analysis.Fourier.Series.TrigonometricBasis`, `Numlib.Analysis.Fourier.Series.CosineBasis`,
 `Numlib.Analysis.Sobolev.Interval` and `Numlib.Approximation.OrthogonalPolynomial`.
 
 ## Main definitions
@@ -511,7 +511,7 @@ orthonormal basis of $L^2(0, \pi)$: it is orthonormal, and its span is dense.
 
 The space $L^2(0, \pi)$ is `Lp ℝ 2 halfRangeMeasure`, where `halfRangeMeasure` is Lebesgue
 measure on $[0, \pi]$, read on the subtype. The member $e_k$ is `cosLp k`, the class of the
-continuous function `cosFun k`. The proof in `Numlib.Analysis.Fourier.CosineBasis` uses the
+continuous function `cosFun k`. The proof in `Numlib.Analysis.Fourier.Series.CosineBasis` uses the
 Stone–Weierstrass theorem rather than the even extension that the book suggests: the span of the
 functions $\cos(kx)$ is a subalgebra of $C[0, \pi]$ by the product-to-sum formula, and it
 separates points because $\cos$ is injective on $[0, \pi]$. -/

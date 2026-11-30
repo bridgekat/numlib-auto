@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleSquareTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.BoundaryLayerCompatibility
 
-/-! # The physical weak solution of the characteristic boundary layer example -/
+/-!
+# Elman, Silvester and Wathen, Chapter 6: The physical weak solution of the characteristic boundary layer example
+
+This module accompanies Chapter 6 of [elman2014finite]. The top is natural. The essential part
+carries the inflow and both side profiles.
+-/
 
 namespace ElmanSilvesterWathen.Chapter06
 

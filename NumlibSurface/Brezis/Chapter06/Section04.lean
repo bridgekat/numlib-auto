@@ -6,7 +6,7 @@ import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Numlib.Analysis.InnerProductSpace.Ascent
-import Numlib.Analysis.InnerProductSpace.CompactSpectral.Basis
+import Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral.Basis
 import NumlibSurface.Brezis.Chapter06.Section03
 
 /-!
@@ -25,7 +25,7 @@ basis of eigenvectors (Theorem 6.11), and the finite truncations of its eigenvec
 converge to $T$ in norm (Remark 8).
 
 Proposition 6.9 specializes the Rayleigh-quotient results of the backbone module
-`Numlib.Analysis.InnerProductSpace.CompactSpectral.Basis`. Theorem 6.11 is the backbone's
+`Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral.Basis`. Theorem 6.11 is the backbone's
 `ContinuousLinearMap.IsSymmetric.exists_type_hilbertBasis_eigenvectors`, and the steps of its proof
 are Mathlib's `LinearMap.IsSymmetric.orthogonalFamily_eigenspaces` and
 `ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot`. The last result specializes

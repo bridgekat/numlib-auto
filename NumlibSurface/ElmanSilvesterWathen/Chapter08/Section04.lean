@@ -5,40 +5,40 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCellResiduals
-import Numlib.Analysis.Sobolev.Boundary.PolygonFluxResidual
+import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonFluxResidual
 import Mathlib.Topology.MetricSpace.Contracting
 
 /-!
 # Elman, Silvester and Wathen, Section 8.4: Error analysis for enclosed flow
 
-The pressure space is a chosen subspace of $L^2$ representing the pressure gauge.
-For enclosed flow the continuous velocity space is the kernel of the full essential
-trace, and the conforming discrete velocity space lies in this kernel.
+The pressure space is a chosen subspace of $L^2$ representing the pressure gauge. For enclosed flow
+the continuous velocity space is the kernel of the full essential trace, and the conforming discrete
+velocity space lies in this kernel. This material accompanies Chapter 8 of [elman2014finite].
 
 ## Deviations from the source
 
 * The body-force functional in (8.52) is a volume integral, as in (8.10).
-* The small-data uniqueness argument uses a strict margin, a load bound on the
-  specified continuity kernel, and convection cancellation there.
+* The small-data uniqueness argument uses a strict margin, a load bound on the specified continuity
+  kernel, and convection cancellation there.
 * The small-data estimates are at a fixed viscosity.
-* The localized residual uses half the sum of the two outward tractions on each
-  interior edge incidence. The printed natural-boundary sign in (8.62) would
-  need reversing to use the subtraction convention of (8.63) with zero datum.
-  The enclosed case has only essential exterior edges.
+* The localized residual uses half the sum of the two outward tractions on each interior edge
+  incidence. The printed natural-boundary sign in (8.62) would need reversing to use the subtraction
+  convention of (8.63) with zero datum. The enclosed case has only essential exterior edges.
 
 ## Not formalized
 
-* Continuous existence in the full homogeneous trace kernel and realization of
-  the convection bounds, cancellation, and Stokes stability on concrete domains.
-* Transfer of the fixed-viscosity estimate to the unscaled gradient and pressure
-  quotient norms.
-* Approximation and differentiability of a general nonsingular branch, stabilized
-  mesh rates, and estimator reliability. The low-order cell reductions are in
-  `Chapter08.LowOrderResidual`.
-* Localization is proved for enclosed and mixed problems on physical planar
-  triangulations with no slit edges, broken $H^2$ velocity and broken $H^1$
-  pressure. Fitted rectangular cells are handled in
-  `Chapter08.RectangularNavierStokesResidual`.
+* Continuous existence in the full homogeneous trace kernel and realization of the convection
+  bounds, cancellation, and Stokes stability on concrete domains.
+* Transfer of the fixed-viscosity estimate to the unscaled gradient and pressure quotient norms.
+* **Section 8.4.1, general stabilized rates and estimator reliability.** These estimates require
+  mesh-uniform stability of the linearized branch and residual liftings at cell interfaces.
+
+* **Remark 8.3, physical symmetry-breaking branches.** These require a symmetric branch with
+  verified transversality and mesh-uniform augmented stability.
+* **Remark 8.7, layer and corner rates for the step flow.** These require a physical finite-channel
+  Blasius limit and a singular expansion for the Navier–Stokes solution.
+* **Equations (8.62)–(8.63), residual localization on additional meshes.** The facet estimates need
+  physical trace and lifting bounds for fitted polyhedral partitions.
 -/
 
 namespace ElmanSilvesterWathen.Chapter08
@@ -119,6 +119,8 @@ def navierStokesStokesForm (ν : ℝ) (u : U) (p : P) (v : U) (q : P) : ℝ :=
   (navierStokesEnergyForms Ω ν).1 u v +
     (navierStokesEnergyForms Ω ν).2 q u + (navierStokesEnergyForms Ω ν).2 p v
 
+/-- The Stokes part of the Navier–Stokes form evaluates as the stated viscous and pressure pairings.
+-/
 @[simp] theorem navierStokesStokesForm_apply (ν : ℝ) (u : U) (p : P) (v : U) (q : P) :
     navierStokesStokesForm Ω ν u p v q = ν * a u v - b q u - b p v := by
   simp only [navierStokesStokesForm, navierStokesEnergyForms, smul_apply,
@@ -654,6 +656,7 @@ noncomputable def navierStokesOutwardTraction {B : BoundaryData D} (T : B.TraceF
     (ν : ℝ) (w : Fin d → H₂[D]) (p : H₁[D]) (i : Fin d) : Lp ℝ 2 B.σ :=
   stokesOutwardTraction T ν w p i
 
+/-- The outward traction agrees almost everywhere with the specified boundary traction. -/
 theorem navierStokesOutwardTraction_ae_eq {B : BoundaryData D} (T : B.TraceFamily)
     (ν : ℝ) (w : Fin d → H₂[D]) (p : H₁[D]) (i : Fin d) :
     (navierStokesOutwardTraction T ν w p i : Vᵈ → ℝ) =ᵐ[B.σ]

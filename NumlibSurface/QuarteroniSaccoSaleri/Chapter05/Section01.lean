@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.Perturbation
-import Numlib.LinearAlgebra.Matrix.DiagDominant
+import Numlib.Analysis.Normed.Operator.Spectrum.Perturbation
+import Numlib.LinearAlgebra.Matrix.Special.DiagDominant
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter01.Section11
 
 /-!
@@ -21,11 +21,12 @@ of $m$ row circles that is disjoint from the other row circles contains exactly 
 (Property 5.2). For an irreducible matrix (Definition 5.1, Property 5.3), an eigenvalue on the
 boundary of the union of the row circles lies on the boundary of every row circle (Property 5.4).
 
-The proofs specialize the backbone modules `Numlib.Eigen.Perturbation` (Hirsch's bounds, the
-Gershgorin circles and the counting theorem), `Numlib.LinearAlgebra.Matrix.HermitianPart` (the
-Hermitian and skew-Hermitian parts), `Numlib.LinearAlgebra.Sparse.Pattern` (irreducibility as strong
-connectivity of the adjacency quiver) and `Numlib.LinearAlgebra.Matrix.DiagDominant` (the third
-Gershgorin theorem), and Theorem 1.4 of Chapter 1 for (5.1).
+The proofs specialize the backbone modules `Numlib.Analysis.Normed.Operator.Spectrum.Perturbation`
+(Hirsch's bounds, the Gershgorin circles and the counting theorem),
+`Numlib.LinearAlgebra.Matrix.HermitianPart` (the Hermitian and skew-Hermitian parts),
+`Numlib.LinearAlgebra.Sparse.Pattern` (irreducibility as strong connectivity of the adjacency
+quiver) and `Numlib.LinearAlgebra.Matrix.Special.DiagDominant` (the third Gershgorin theorem), and
+Theorem 1.4 of Chapter 1 for (5.1).
 
 ## Main definitions
 

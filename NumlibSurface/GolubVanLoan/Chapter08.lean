@@ -18,11 +18,16 @@ problem: the perturbation theory of symmetric matrices (§8.1), the power, inver
 and orthogonal iterations (§8.2), the symmetric QR algorithm (§8.3), bisection, Sturm sequences and
 divide and conquer for tridiagonal matrices (§8.4), Jacobi methods (§8.5), the computation of the
 SVD (§8.6), and symmetric-definite pencils, the generalized SVD and the quadratic eigenvalue problem
-(§8.7). The matrices are real, except in §8.7.9. The proofs use `Numlib.Eigen.MinMax`,
-`Numlib.Eigen.Perturbation`, `Numlib.Eigen.RayleighRitz`, `Numlib.Eigen.Sturm`,
-`Numlib.Eigen.DivideConquer`, `Numlib.Eigen.Jacobi`, `Numlib.Eigen.SymmetricPencil` and
-`Numlib.Analysis.InnerProductSpace.SingularValues`, among others. The module imports the section
-modules and declares nothing.
+(§8.7). The matrices are real, except in §8.7.9. The proofs use
+`Numlib.Analysis.Normed.Operator.Spectrum.MinMax`,
+`Numlib.Analysis.Normed.Operator.Spectrum.Perturbation`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Sturm`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.DivideConquer`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Jacobi`,
+`Numlib.LinearAlgebra.Eigenspace.SymmetricPencil` and
+`Numlib.Analysis.InnerProductSpace.Spectrum.SingularValues`, among others. The module imports the
+section modules and declares nothing.
 
 ## Contents
 

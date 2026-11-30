@@ -2,10 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Poincare
+import Numlib.Analysis.Sobolev.Inequality.Poincare
 import Numlib.Analysis.Sobolev.Zero
 import Numlib.MeasureTheory.Function.LpSpace.Duality
-import Numlib.Variational.PLaplacianEnergy
+import Numlib.Analysis.PDE.Elliptic.PLaplacianEnergy
 import NumlibSurface.AtkinsonHan.Chapter03.Section03
 import NumlibSurface.AtkinsonHan.Chapter05.Section03
 
@@ -23,10 +23,10 @@ on $V = W^{1,p}_0(\Omega)$. Lemmas 8.8.1–8.8.4 show that $E$ is coercive, cont
 convex and Gâteaux differentiable, and Theorem 8.8.5 concludes that the two problems are equivalent
 and have exactly one solution.
 
-The proofs use the backbone module `Numlib.Variational.PLaplacianEnergy`, which studies the integral
-$\int (1 + |G|^2)^{p/2}$ of an abstract vector field $G$, the Poincaré inequality of
-`Numlib.Analysis.Sobolev.Poincare`, Theorem 3.3.12 on the minimizers of a functional on a reflexive
-space, and Theorem 5.3.19 on the derivative at a minimizer.
+The proofs use the backbone module `Numlib.Analysis.PDE.Elliptic.PLaplacianEnergy`, which studies
+the integral $\int (1 + |G|^2)^{p/2}$ of an abstract vector field $G$, the Poincaré inequality of
+`Numlib.Analysis.Sobolev.Inequality.Poincare`, Theorem 3.3.12 on the minimizers of a functional on a
+reflexive space, and Theorem 5.3.19 on the derivative at a minimizer.
 
 ## Main definitions
 
@@ -72,10 +72,10 @@ space, and Theorem 5.3.19 on the derivative at a minimizer.
   equivalence is `AtkinsonHan.Chapter08.normV_le` and `AtkinsonHan.Chapter08.norm_le_normV`, from
   the Poincaré inequality `SobolevEuclideanZero.norm_le_gradNorm` and the comparison of the
   Euclidean norm of $\nabla v$ with the $\ell^p$ norm of its components in
-  `Numlib.Analysis.Sobolev.Cutoff`. So every topological statement (coercivity, continuity,
-  reflexivity) is the same for either norm. A second norm structure on a copy of the type would need
-  the completeness and the reflexivity of $V$ to be proved again. The constants are explicit but not
-  sharp.
+  `Numlib.Analysis.Sobolev.WeakDeriv.Cutoff`. So every topological statement (coercivity,
+  continuity, reflexivity) is the same for either norm. A second norm structure on a copy of the
+  type would need the completeness and the reflexivity of $V$ to be proved again. The constants are
+  explicit but not sharp.
 * Several general facts are stated on an abstract space, so that their application to $V$ is one
   step: `AtkinsonHan.Chapter08.convexOn_const_mul_sub_of_forall`,
   `AtkinsonHan.Chapter08.strictConvexOn_const_mul_sub_of_forall`,
@@ -85,9 +85,8 @@ space, and Theorem 5.3.19 on the derivative at a minimizer.
 
 ## Deviations from the source
 
-* **Lemma 8.8.1** (reading). The lower bound uses a constant that includes the
-  equivalence between the gradient norm and the ambient Sobolev norm. Coercivity is
-  stated in the ambient norm.
+* **Lemma 8.8.1** (reading). The lower bound uses a constant that includes the equivalence between
+  the gradient norm and the ambient Sobolev norm. Coercivity is stated in the ambient norm.
 * **Lemma 8.8.2** (generalization). The section assumes $1 < p < \infty$. The continuity of $E$
   holds here for $1 \le p < \infty$. See `AtkinsonHan.Chapter08.lemma_8_8_2`.
 -/

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.SchurComplement
+import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
@@ -16,7 +16,7 @@ $D \in \mathbb{R}^{m \times m}$. The system $(H + A^T D A) x = b$ has the Sherma
 solution (4.1.2), and it is equivalent to an augmented system with the matrix $K$, with $D^{-1}$ in
 place of $D$, and the auxiliary variable $y = DAx$ (4.1.3).
 
-The proofs use the backbone modules `Numlib.LinearAlgebra.Matrix.SchurComplement` and
+The proofs use the backbone modules `Numlib.LinearAlgebra.Matrix.Block.SchurComplement` and
 `Numlib.LinearAlgebra.Matrix.NonsingularInverse`.
 
 ## Main definitions

@@ -67,38 +67,3 @@ source = 'elman2014finite, Algorithm 4.1 and Remark 4.13'
 [[node]]
 id = 'remark_4_13'
 source = 'elman2014finite, Algorithm 4.1 and Remark 4.13'
-
-[[node]]
-id = 'enclosedStokesGeometricSchurAndLoad'
-kind = 'theorem'
-source = 'elman2014finite, §3.3, (3.43)–(3.50), and Remark 4.13'
-desc = '''
-The fitted enclosed rectangular and triangular Taylor–Hood pairs, tetrahedral
-Taylor–Hood on the facet-patch mesh class, triangular P₂–P₀, rectangular
-Q₂–P₋₁, and rectangular projection-stabilized Q₁–Q₁ have the constant
-pressure coefficient line as their full Schur kernel.
-For Q₂–P₋₁ that line is one on the cell constant slots and zero on both
-slope slots. The physical load criterion applies in arbitrary pressure
-coordinates that represent the hydrostatic constant. The assembled lifted load is consistent
-exactly at zero total outward flux, and there is one hydrostatic zero mode.
-The same kernel, lift criterion, and inertia hold for the fitted four-cell
-jump-stabilized rectangular Q₁–P₀ method under its macroedge-node condition.
-The enclosed fitted brick Q₂–P₋₁ pair has the same properties on a
-fixed box with arbitrary Cartesian cell counts. The compatibility test
-sums the actual exterior-facet fluxes of the prescribed lift, using the
-incident Sobolev traces and physical outward normals. The arbitrary
-pressure basis represents the hydrostatic mode by the coefficients of the
-physical constant. Identify the corresponding results for other stable
-and stabilized pairs.
-'''
-deps = ['stokesMatrix_consistent_enclosed_iff', 'stokesMatrix_inertia_enclosed',
-        'stokesFittedTaylorHoodFullSchur_kernel', 'stokesFittedTaylorHoodFull_load_iff_zeroFlux',
-        'stokesTriangleTaylorHoodFullSchur_kernel', 'stokesTriangleTaylorHoodFull_load_iff_zeroFlux',
-        'stokesFittedQ1Q1FullSchur_kernel', 'stokesFittedQ1Q1Full_load_iff_zeroFlux',
-        'stokesTriangleP2P0FullSchur_kernel', 'stokesTriangleP2P0Full_load_iff_zeroFlux',
-        'stokesRectAffineFullSchur_uniform', 'stokesRectAffineFull_inertia',
-        'stokesMatrixForms_enclosed_load_iff_flux', 'stokesBrickQ2PMinusOne_load_iff_zeroExteriorFlux',
-        'TetrahedralTaylorHood.schur_kernel',
-        'TetrahedralTaylorHood.load_iff_zeroFlux', 'TetrahedralTaylorHood.inertia',
-        'stokesFittedQ1P0Full_enclosed_kernel_load_inertia',
-        'stokesBrickQ2PMinusOne_schur_load_inertia']

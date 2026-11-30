@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter09"
-
-[[node]]
-id = "pcdOuterOseen_right_scaled"
-source = "elman2014finite, (9.8), exact normalization of the right Oseen saddle matrix"

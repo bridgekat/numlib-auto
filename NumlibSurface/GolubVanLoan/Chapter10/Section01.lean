@@ -2,11 +2,11 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.KrylovEigen
-import Numlib.Eigen.Perturbation
-import Numlib.Eigen.QRAlgorithm
-import Numlib.Eigen.Sturm
-import Numlib.Krylov.Decomposition
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.KrylovEigen
+import Numlib.Analysis.Normed.Operator.Spectrum.Perturbation
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Sturm
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Decomposition
 import NumlibSurface.GolubVanLoan.Chapter01.Section01
 import NumlibSurface.GolubVanLoan.Chapter01.Section02
 import NumlibSurface.GolubVanLoan.Chapter08.Section04
@@ -26,12 +26,14 @@ of $T_k$: the residual bound (10.1.8), Golub's rank-one modification with its br
 the Kaniel–Paige–Saad bounds (Theorem 10.1.2, Corollary 10.1.3 and Theorem 10.1.4) in terms of
 Chebyshev polynomials, and the comparison (10.1.11) with the power method.
 
-The proofs specialize the backbone modules `Numlib.Krylov.Lanczos` and `Numlib.Krylov.Decomposition`
-(the Lanczos process as Gram–Schmidt orthogonalization of the Krylov sequence, and the matrix form
-of the Lanczos relation), `Numlib.Eigen.RayleighRitz` and `Numlib.Eigen.KrylovEigen` (Ritz pairs and
-the Kaniel–Paige–Saad bound), `Numlib.Eigen.Perturbation` (the residual bound) and
-`Numlib.Eigen.Sturm` (unreduced tridiagonal matrices), together with Theorem 8.1.8 and (8.4.2) of
-Chapter 8.
+The proofs specialize the backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`
+and `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Decomposition` (the Lanczos process as
+Gram–Schmidt orthogonalization of the Krylov sequence, and the matrix form of the Lanczos relation),
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.KrylovEigen` (Ritz pairs and the Kaniel–Paige–Saad
+bound), `Numlib.Analysis.Normed.Operator.Spectrum.Perturbation` (the residual bound) and
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Sturm` (unreduced tridiagonal matrices), together with
+Theorem 8.1.8 and (8.4.2) of Chapter 8.
 
 ## Main definitions
 
@@ -106,7 +108,8 @@ Chapter 8.
   and $\beta_k = \|r_k\|_2$ is `GolubVanLoan.Chapter10.vecNorm`, the rounded square root of a
   rounded dot product.
 * The exact semantics `GolubVanLoan.Chapter10.algorithm_10_1_1_spec` identifies every computed
-  quantity with the Gram–Schmidt definition of the Lanczos process in `Numlib.Krylov.Lanczos`.
+  quantity with the Gram–Schmidt definition of the Lanczos process in
+  `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`.
 * The monotonicity $M_1 \le M_2 \le \cdots$ of §10.1.1, which says that the largest Ritz value
   increases with $k$, is the backbone's `LinearMap.IsSymmetric.eigenvalues_compression_mono`.
 * A quotient with a zero denominator, such as $\rho_1$ in Theorem 10.1.2 when
@@ -114,12 +117,12 @@ Chapter 8.
 
 ## Deviations from the source
 
-* **Algorithm 10.1.1 and Theorem 10.1.1** (reading). A fuel-limited prefix can retain the
-  residual term. The stopped exact theorem assumes enough fuel and uses the last coordinate
-  vector of $\mathbb R^k$ in (10.1.4). See `GolubVanLoan.Chapter10.algorithm_10_1_1_spec`,
+* **Algorithm 10.1.1 and Theorem 10.1.1** (reading). A fuel-limited prefix can retain the residual
+  term. The stopped exact theorem assumes enough fuel and uses the last coordinate vector of
+  $\mathbb R^k$ in (10.1.4). See `GolubVanLoan.Chapter10.algorithm_10_1_1_spec`,
   `GolubVanLoan.Chapter10.theorem_10_1_1`, and `GolubVanLoan.Chapter10.equation_10_1_4`.
-* **Theorem 10.1.4** (reading). The bound explicitly requires the interior index, strict
-  spectral gaps, separation from earlier Ritz values, and nonzero starting overlap. See
+* **Theorem 10.1.4** (reading). The bound explicitly requires the interior index, strict spectral
+  gaps, separation from earlier Ritz values, and nonzero starting overlap. See
   `GolubVanLoan.Chapter10.theorem_10_1_4`.
 * **Theorem 10.1.2** (reading). The hypothesis $q_1^T z_1 \neq 0$, implicit in the source, is
   explicit. The source's $\rho_1$ is undefined when $\lambda_2 = \lambda_n$; the statement takes

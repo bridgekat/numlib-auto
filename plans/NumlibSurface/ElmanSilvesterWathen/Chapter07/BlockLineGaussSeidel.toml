@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter07"
-
-[[node]]
-id = "blockGaussSeidel_spectralRadius_eq_sq"
-source = "elman2014finite, (7.19)"

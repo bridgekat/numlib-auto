@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.FiniteDifference.Hyperbolic
+import Numlib.NumericalAnalysis.FiniteDifference.Hyperbolic
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 13.7: The finite difference method for hyperbolic equations
@@ -19,8 +19,9 @@ scheme (13.43) is solved on $\ell^2(\mathbb{Z})$ by the inverse of $I + \frac{\l
 which exists because the centred difference $D_0$ is skew-adjoint. The leap-frog scheme (13.44) and
 the Newmark scheme (13.45) discretize the wave equation.
 
-The schemes are defined in the backbone module `Numlib.FiniteDifference.Hyperbolic`, over the
-stencils of `Numlib.FiniteDifference.Stencil`.
+The schemes are defined in the backbone module
+`Numlib.NumericalAnalysis.FiniteDifference.Hyperbolic`, over the stencils of
+`Numlib.NumericalAnalysis.FiniteDifference.Stencil`.
 
 ## Main definitions
 
@@ -77,10 +78,10 @@ stencils of `Numlib.FiniteDifference.Stencil`.
   definition. The exercise gives the viscosity identities, and the three numerical-flux theorems
   encode the flux terms in Table 13.1. See `QuarteroniSaccoSaleri.Chapter13.exercise_13_5`.
 * **Equation (13.43)** (specialization). The implicit update is constructed on square-summable
-  sequences. Its pointwise equation and the skew-adjoint identity used for the energy estimate
-  are separate conclusions. See `QuarteroniSaccoSaleri.Chapter13.equation_13_43_spec`.
-* **Equation (13.45)** (generalization). The update accepts arbitrary real $\beta,\theta,\Delta
-  t$ and uses total division. See `QuarteroniSaccoSaleri.Chapter13.equation_13_45`.
+  sequences. Its pointwise equation and the skew-adjoint identity used for the energy estimate are
+  separate conclusions. See `QuarteroniSaccoSaleri.Chapter13.equation_13_43_spec`.
+* **Equation (13.45)** (generalization). The update accepts arbitrary real $\beta,\theta,\Delta t$
+  and uses total division. See `QuarteroniSaccoSaleri.Chapter13.equation_13_45`.
 -/
 
 open FiniteDifference FiniteDifference.Hyperbolic

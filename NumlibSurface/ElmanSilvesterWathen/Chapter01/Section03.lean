@@ -5,55 +5,58 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
-import Numlib.Analysis.Sobolev.DenyLions
-import Numlib.Analysis.Sobolev.Triangulation
-import Numlib.FiniteElement.SimplexLagrange
-import Numlib.FiniteElement.TensorLagrange
-import Numlib.Variational.Galerkin
+import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
+import Numlib.Analysis.Sobolev.Inequality.DenyLions
+import Numlib.Analysis.Sobolev.Domain.Triangulation
+import Numlib.NumericalAnalysis.FiniteElement.Lagrange.SimplexLagrange
+import Numlib.NumericalAnalysis.FiniteElement.Lagrange.TensorLagrange
+import Numlib.Analysis.Variational.Galerkin.Basic
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 
 /-!
 # Elman, Silvester and Wathen, Section 1.3: The Galerkin finite element method
 
-For the Poisson Galerkin method the trial space is a translate of the test space by the
-discrete essential lift. Testing in a basis gives the stiffness matrix and the load
-corrected by that lift. On a connected domain, a partition of unity identifies the pure
-Neumann stiffness kernel with the constant coefficient vectors. Testing against the
-constant function gives the compatibility condition on the source and boundary flux.
+For the Poisson Galerkin method the trial space is a translate of the test space by the discrete
+essential lift. Testing in a basis gives the stiffness matrix and the load corrected by that lift.
+On a connected domain, a partition of unity identifies the pure Neumann stiffness kernel with the
+constant coefficient vectors. Testing against the constant function gives the compatibility
+condition on the source and boundary flux.
 
-Sections 1.3.1 and 1.3.3 of [elman2014finite] use linear and quadratic Lagrange elements
-on triangles and tetrahedra. Barycentric coordinates give the linear vertex shapes and the
-quadratic vertex and edge shapes. The degrees of freedom on any reference face determine
-the entire polynomial restriction to it. The affine-face theorems of
-`Numlib.FiniteElement.SimplexLagrange` compare traces represented in distinct element charts.
+Sections 1.3.1 and 1.3.3 of [elman2014finite] use linear and quadratic Lagrange elements on
+triangles and tetrahedra. Barycentric coordinates give the linear vertex shapes and the quadratic
+vertex and edge shapes. The degrees of freedom on any reference face determine the entire polynomial
+restriction to it. The affine-face theorems of
+`Numlib.NumericalAnalysis.FiniteElement.Lagrange.SimplexLagrange` compare traces represented in
+distinct
+element charts.
 
-Sections 1.3.2 and 1.3.4 of [elman2014finite] construct quadrilateral and brick elements
-from products of univariate Lagrange polynomials. The bilinear quadrilateral map
-interpolates the four physical vertices. Its restrictions to the edges are the affine
-segments between the corresponding endpoints. Nodal data on a common reference face
-determine the entire polynomial trace there.
+Sections 1.3.2 and 1.3.4 of [elman2014finite] construct quadrilateral and brick elements from
+products of univariate Lagrange polynomials. The bilinear quadrilateral map interpolates the four
+physical vertices. Its restrictions to the edges are the affine segments between the corresponding
+endpoints. Nodal data on a common reference face determine the entire polynomial trace there.
 
-On a conforming triangular mesh, the full continuous piecewise polynomial subspace of
-$H^1$ is linearly equivalent to values at the distinct physical nodes. Linear and
-quadratic triangles satisfy the conformity requirement. Each global basis function
-restricts to the appropriate local shape on incident triangles and vanishes on the
-others. Essential nodal constraints give the affine space in (1.18), with an
-interpolated trace on a Dirichlet part covered by mesh edges under edge unisolvence.
+On a conforming triangular mesh, the full continuous piecewise polynomial subspace of $H^1$ is
+linearly equivalent to values at the distinct physical nodes. Linear and quadratic triangles satisfy
+the conformity requirement. Each global basis function restricts to the appropriate local shape on
+incident triangles and vanishes on the others. Essential nodal constraints give the affine space in
+(1.18), with an interpolated trace on a Dirichlet part covered by mesh edges under edge unisolvence.
 
 ## Deviations from the source
 
-* **Equation (1.28)** (reading). The delta conditions are established on a single
-  reference tetrahedron. Global node identification belongs to the mesh construction.
-* The separate-degree spaces are spans of products of univariate polynomials. A general
-  element is a sum of such products, as described by the monomial lists in the source.
+* **Equation (1.28)** (reading). The delta conditions are established on a single reference
+  tetrahedron. Global node identification belongs to the mesh construction.
+* The separate-degree spaces are spans of products of univariate polynomials. A general element is a
+  sum of such products, as described by the monomial lists in the source.
 
 ## Not formalized
 
-* Global assembly on tetrahedral, quadrilateral and brick meshes is pending, as is
-  invertibility of the bilinear map for admissible quadrilaterals.
-* The essential trace comparison assumes that the prescribed boundary part is measurable
-  and covered by whole mesh edges.
+* Global assembly on tetrahedral, quadrilateral and brick meshes is pending, as is invertibility of
+  the bilinear map for admissible quadrilaterals.
+* The essential trace comparison assumes that the prescribed boundary part is measurable and covered
+  by whole mesh edges.
+
+* **Section 1.3, spatial mesh realizations.** General fitted brick and tetrahedral trace and
+  assembly results require a theory of three-dimensional mesh interfaces.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01
@@ -628,6 +631,8 @@ noncomputable def triangleNodalData (a : TriangleGlobalNode 𝒯 E.node → ℝ)
   exact fun x => if hx : x ∈ Set.range (fun q : 𝒯.elems × Fin I =>
     trianglePhysicalNode 𝒯 E.node q.1 q.2) then a ⟨x, hx⟩ else 0
 
+/-- The global triangular nodal extension takes the prescribed coefficient at each physical
+cell node. -/
 @[simp] theorem triangleNodalData_apply_node (a : TriangleGlobalNode 𝒯 E.node → ℝ)
     (T : 𝒯.elems) (j : Fin I) :
     triangleNodalData E a (trianglePhysicalNode 𝒯 E.node T j) =
@@ -681,6 +686,8 @@ noncomputable def globalSimplicialNodalSpaces :
       𝒯.localInterp_apply_node E.node E.shape E.nodal T g j]
     exact triangleNodalData_apply_node E a T j
 
+/-- Evaluation of a global simplicial nodal space element at a node is its polynomial
+coefficient there. -/
 @[simp] theorem globalSimplicialNodalSpaces_apply (w : 𝒯.polySpace 2 k)
     (i : TriangleGlobalNode 𝒯 E.node) :
     globalSimplicialNodalSpaces E w i = 𝒯.polySpaceRep 2 w i.val := rfl

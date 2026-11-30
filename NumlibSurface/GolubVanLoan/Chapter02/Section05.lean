@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.Analysis.InnerProductSpace.Projection.Gap
 import Numlib.Analysis.Matrix.OperatorNorm
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.LinearAlgebra.Matrix.CSDecomposition
+import Numlib.LinearAlgebra.Matrix.Decomposition.CSDecomposition
 import NumlibSurface.GolubVanLoan.Chapter02.Section04
 
 /-!
@@ -26,7 +26,7 @@ in its thin form (Theorem 2.5.2) and its full form (Theorem 2.5.3).
 The proofs specialize the backbone module `Numlib.Analysis.InnerProductSpace.Projection.Gap`, the
 orthogonal projections of Mathlib (`Submodule.starProjection`, `LinearMap.IsSymmetricProjection`),
 the matrix form `Matrix.gap_range_eq_l2_opNorm_conjTranspose_mul` of Theorem 2.5.1, and the backbone
-module `Numlib.LinearAlgebra.Matrix.CSDecomposition` (`Matrix.exists_isThinCSD`,
+module `Numlib.LinearAlgebra.Matrix.Decomposition.CSDecomposition` (`Matrix.exists_isThinCSD`,
 `Matrix.exists_isCSD`).
 
 ## Main definitions

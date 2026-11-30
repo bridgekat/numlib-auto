@@ -1,6 +1,6 @@
 import Numlib.LinearAlgebra.Matrix.Block
-import Numlib.LinearAlgebra.Matrix.Cholesky
-import Numlib.LinearAlgebra.Matrix.SchurComplement
+import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
+import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 
 /-!
 # Benzi, Golub and Liesen, Section 10.4: Approximate and incomplete factorization methods

@@ -1,8 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter08'
-
-[[node]]
-id = 'navierStokesMappedBilinear_laplacian'
-
-[[node]]
-id = 'navierStokesParallelogramQ1PZero_momentum_ae'
-source = 'elman2014finite, §8.4.2, affine-mapped Q₁–P₀ momentum residual'

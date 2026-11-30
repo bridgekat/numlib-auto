@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Numlib.Analysis.Calculus.Gradient
-import Numlib.Analysis.Calculus.MeanValue
-import Numlib.Approximation.HermiteSpline
+import Numlib.Analysis.Calculus.VectorField.Gradient
+import Numlib.Analysis.Calculus.Deriv.MeanValue
+import Numlib.Approximation.Spline.HermiteSpline
 import Numlib.Optimization.LineSearch.Backtracking
 
 /-!

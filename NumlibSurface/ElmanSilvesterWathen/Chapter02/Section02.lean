@@ -3,39 +3,38 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
-import Numlib.Krylov.Preconditioned
-import Numlib.Eigen.Pencil
-import Numlib.LinearAlgebra.Matrix.Cholesky
-import Numlib.Stationary.SPD
-import Numlib.Preconditioner.ILU
-import Numlib.Direct.Substitution
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
+import Numlib.LinearAlgebra.Eigenspace.Pencil
+import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD
+import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ILU
+import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Substitution
 
 /-!
-# Preconditioning for discrete Poisson problems
+# Elman, Silvester and Wathen, Section 2.2: Preconditioning
 
 Section 2.2 of [elman2014finite], including the left and symmetric preconditioned systems,
 Algorithms 2.2–2.3, and stationary iteration.
 
 For stationary splittings with complex spectrum, the general convergence condition is
-$|1-\lambda|<1$. The interval in the text applies to real spectrum. Algorithm 2.2 extends
-exact termination to a fixed number of steps, with a zero search direction at termination.
-The preserved energies compare norm to norm. The stationary spectral criterion is stated
-for positive dimension, and its convergence characterization also covers dimension zero.
+$|1-\lambda|<1$. The interval in the text applies to real spectrum. Algorithm 2.2 extends exact
+termination to a fixed number of steps, with a zero search direction at termination. The preserved
+energies compare norm to norm. The stationary spectral criterion is stated for positive dimension,
+and its convergence characterization also covers dimension zero.
 
-## Incomplete factorization
+## Implementation notes
 
-Algorithm 2.3 divides the full off-diagonal numerator by the previous diagonal
-pivot, as required by agreement of $LL^T$ with the input on the retained
-positions. Starting the row sum at zero is equivalent to starting at the first
-retained position. The exact-real and executable Float versions use the same
-loops. A failed diagonal test reports the row and radicand.
+Algorithm 2.3 divides the full off-diagonal numerator by the previous diagonal pivot, as required by
+agreement of $LL^T$ with the input on the retained positions. Starting the row sum at zero is
+equivalent to starting at the first retained position. The exact-real and executable Float versions
+use the same loops. A failed diagonal test reports the row and radicand.
 
 ## Not formalized
 
-* Poisson condition-number scaling and floating-point error bounds.
-  The row-sum-preserving recurrence is in `Chapter02.ModifiedCholesky`.
-* Mesh-independent bounds for practical multigrid cycles. The subdomain
-  solves are in `Chapter02.PoissonSubdomain`.
+* Poisson condition-number scaling and floating-point error bounds. The row-sum-preserving
+  recurrence is in `Chapter02.ModifiedCholesky`.
+* **Section 2.2.2, practical multigrid cycles.** Mesh-independent estimates require
+  compatible coarse spaces and smoothing bounds.
 -/
 
 open Matrix Polynomial
@@ -56,9 +55,13 @@ noncomputable def preconditionedPoissonSystems (A M H : Mat) (f : Vec) :
     (Mat × Vec) × (Mat × Vec) :=
   ((M⁻¹ * A, L M⁻¹ f), (H⁻¹ * A * (Hᵀ)⁻¹, L H⁻¹ f))
 
+/-- The first component of `preconditionedPoissonSystems` is the left-preconditioned
+equation, with coefficient matrix $M^{-1}A$ and right-hand side $M^{-1}f$. -/
 @[simp] theorem preconditionedPoissonSystems_left (A M H : Mat) (f : Vec) :
     (preconditionedPoissonSystems A M H f).1 = (M⁻¹ * A, L M⁻¹ f) := rfl
 
+/-- The second component is the symmetrically preconditioned equation, with coefficient
+matrix $H^{-1}A(H^T)^{-1}$ and right-hand side $H^{-1}f$. -/
 @[simp] theorem preconditionedPoissonSystems_symmetric (A M H : Mat) (f : Vec) :
     (preconditionedPoissonSystems A M H f).2 = (H⁻¹ * A * (Hᵀ)⁻¹, L H⁻¹ f) := rfl
 
@@ -247,6 +250,8 @@ solves, and the step rules use total scalar division after exact convergence. -/
 noncomputable abbrev algorithm_2_2 (A M : Mat) (f u₀ : Vec) (k : ℕ) : Krylov.PCG.State Vec :=
   Krylov.PCG.iterate (L A) (L M⁻¹) f u₀ k
 
+/-- At iteration count zero, Algorithm 2.2 returns the initial iterate, its residual, and
+the preconditioned residual. -/
 @[simp] theorem algorithm_2_2_zero (A M : Mat) (f u₀ : Vec) :
     algorithm_2_2 A M f u₀ 0 = ⟨u₀, f - L A u₀, L M⁻¹ (f - L A u₀)⟩ := rfl
 
@@ -339,6 +344,7 @@ noncomputable def poissonStationaryIteration {A : Mat} (s : Stationary.Splitting
     (f u₀ : Fin n → ℝ) (k : ℕ) : Fin n → ℝ :=
   (fun x => s.iterationOperator *ᵥ x + s.m⁻¹ *ᵥ f)^[k] u₀
 
+/-- The stationary iteration at count zero equals its initial vector $u_0$. -/
 @[simp] theorem poissonStationaryIteration_zero {A : Mat} (s : Stationary.Splitting A)
     (f u₀ : Fin n → ℝ) : poissonStationaryIteration s f u₀ 0 = u₀ := rfl
 

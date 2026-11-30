@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Lagrange
-import Numlib.Analysis.Calculus.ContDiffMapIcc
+import Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc
 import Numlib.Approximation.Quadrature
 
 /-!
@@ -25,7 +25,8 @@ rule with weights `w` and nodes `x` is the functional `Quadrature.functional w x
 $\mathbb{P}_d$ for a target functional `L` is `Quadrature.IsExactOn L w x d`, and "interpolatory" is
 `Quadrature.IsInterpolatory L w x`. The two facts above are the two directions of
 `Quadrature.isInterpolatory_iff_isExactOn`. The target functional here is the integral over
-$[a, b]$, `ContinuousMap.integralIccCLM hab b` of `Numlib.Analysis.Calculus.ContDiffMapIcc`.
+$[a, b]$, `ContinuousMap.integralIccCLM hab b` of
+`Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc`.
 
 ## Main definitions
 
@@ -73,12 +74,11 @@ $[a, b]$, `ContinuousMap.integralIccCLM hab b` of `Numlib.Analysis.Calculus.Cont
 
 * **§9.1, quadrature error** (hypotheses).
   `QuarteroniSaccoSaleri.Chapter09.quadratureError_le_integral_abs` and
-  `QuarteroniSaccoSaleri.Chapter09.quadratureError_le` assume continuity of the approximant as
-  well as the target function. The latter uses a pointwise bound in place of the displayed sup
-  norm.
+  `QuarteroniSaccoSaleri.Chapter09.quadratureError_le` assume continuity of the approximant as well
+  as the target function. The latter uses a pointwise bound in place of the displayed sup norm.
 * **(9.1)–(9.3)** (generalization). `QuarteroniSaccoSaleri.Chapter09.lagrangeQuadrature` and its
-  integral identity use the total algebraic Lagrange formula, which is defined for coincident
-  nodes. The polynomial exactness and converse retain distinct nodes.
+  integral identity use the total algebraic Lagrange formula, which is defined for coincident nodes.
+  The polynomial exactness and converse retain distinct nodes.
 -/
 
 open Set intervalIntegral

@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleInterfaceHat
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleNodalEnergy
 
-/-! # Energy of rectangular interface corrections -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Energy of rectangular interface corrections
+
+This module accompanies Chapter 1 of [elman2014finite]. A side at the selected node contributes at
+least half its length to the integral of the interface hat.
+-/
 
 open MeasureTheory Set SobolevMultiIndex TopologicalSpace
 

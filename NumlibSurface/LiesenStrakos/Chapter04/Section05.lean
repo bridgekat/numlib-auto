@@ -2,9 +2,9 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 import Numlib.Algebra.Polynomial.Commute
-import Numlib.Eigen.Normal
-import Numlib.Krylov.Coprime
-import Numlib.Krylov.ShortRecurrence
+import Numlib.Analysis.Normed.Operator.Spectrum.Normal
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Coprime
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.ShortRecurrence
 import Numlib.LinearAlgebra.MinpolyOn
 import NumlibSurface.LiesenStrakos.Chapter04.Section04
 
@@ -13,7 +13,7 @@ import NumlibSurface.LiesenStrakos.Chapter04.Section04
 
 Section 4.5 of [liesen2013krylov] uses continuity of an Arnoldi vector under variation of the
 start when the corresponding iteration is before breakdown. The continuity of the unnormalized
-Arnoldi vectors is established in `Numlib.Krylov.ShortRecurrence`.
+Arnoldi vectors is established in `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.ShortRecurrence`.
 
 ## Main results
 

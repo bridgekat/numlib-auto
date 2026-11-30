@@ -5,16 +5,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 
 /-!
-# Conforming higher-order elements on rectangular Poisson meshes
+# Elman, Silvester and Wathen, Chapter 1: Conforming higher-order elements on rectangular Poisson meshes
 
-The restriction of a Cartesian tensor interpolant to a physical rectangle side is
-its one-dimensional nodal interpolant. On a fitted edge-to-edge rectangular mesh,
-this gives matching traces, a conforming Sobolev interpolant, and a nodal basis
-indexed by the distinct physical grid nodes. The Galerkin error estimate of
-Theorem 1.21 then applies with the interpolated lift on selected Dirichlet sides.
+The restriction of a Cartesian tensor interpolant to a physical rectangle side is its
+one-dimensional nodal interpolant. On a fitted edge-to-edge rectangular mesh, this gives matching
+traces, a conforming Sobolev interpolant, and a nodal basis indexed by the distinct physical grid
+nodes. The Galerkin error estimate of Theorem 1.21 then applies with the interpolated lift on
+selected Dirichlet sides.
 
-The construction uses the certified triangular refinement of the rectangular mesh
-for Sobolev gluing and for the polygonal boundary trace.
+The construction uses the certified triangular refinement of the rectangular mesh for Sobolev gluing
+and for the polygonal boundary trace. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01
@@ -367,6 +367,7 @@ noncomputable def tensorInterpLinear : (Plane → ℝ) →ₗ[ℝ] SobolevEuclid
 noncomputable def tensorSpace : Submodule ℝ (SobolevEuclidean 2 1 2 D) :=
   (M.tensorInterpLinear G).range
 
+/-- The conforming tensor interpolant belongs to the assembled tensor finite element space. -/
 theorem tensorInterp_mem (u : Plane → ℝ) : M.tensorInterp G u ∈ M.tensorSpace G := ⟨u, rfl⟩
 
 
@@ -374,8 +375,10 @@ theorem tensorInterp_mem (u : Plane → ℝ) : M.tensorInterp G u ∈ M.tensorSp
 def tensorNodeSet : Set Plane :=
   range (fun p : I × (Fin 2 → Fin (k + 1)) => (M.cells p.1).tensorNode G p.2)
 
+/-- The subtype of physical points that occur as tensor nodes of the mesh. -/
 abbrev TensorNode := {x : Plane // x ∈ M.tensorNodeSet G}
 
+/-- The physical tensor node subtype is finite whenever the cell index type is finite. -/
 @[instance_reducible] noncomputable def tensorNodeFintype [Finite I] : Fintype (M.TensorNode G) :=
   (finite_range (fun p : I × (Fin 2 → Fin (k + 1)) => (M.cells p.1).tensorNode G p.2)).fintype
 

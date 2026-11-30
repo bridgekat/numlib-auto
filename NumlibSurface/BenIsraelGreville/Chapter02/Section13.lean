@@ -5,12 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Data.Nat.Choose.Sum
-import Numlib.LinearAlgebra.Matrix.BottDuffin
-import Numlib.LinearAlgebra.Matrix.SVD
+import Numlib.LinearAlgebra.Matrix.GeneralizedInverse.BottDuffin
+import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Numlib.LinearAlgebra.Matrix.CauchyBinet
+import Numlib.LinearAlgebra.Matrix.Determinant.CauchyBinet
 import Numlib.LinearAlgebra.Matrix.LeastSquares
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 

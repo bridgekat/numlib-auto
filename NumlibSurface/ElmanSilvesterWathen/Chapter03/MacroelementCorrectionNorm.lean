@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementFluxOverlap
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleHatH1
 
-/-! # Full Sobolev norm of the interface corrections -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Full Sobolev norm of the interface corrections
+
+This module accompanies Chapter 3 of [elman2014finite]. The correction in a fixed coordinate is
+either its signed, normalized vertex hat or zero, according to the physical normal component.
+-/
 
 open MeasureTheory SobolevMultiIndex TopologicalSpace
 

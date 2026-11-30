@@ -1,9 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter04"
-
-[[node]]
-id = 'stokesRectangularOutletSubintervalQ1Q1_uniform_schur'
-source = 'elman2014finite, (4.9)–(4.11), fitted rectangular outlet projection stabilization'
-
-[[node]]
-id = 'stokesRectangularOutletSubintervalQ1Q1_uniform_schurForm'
-source = 'elman2014finite, (4.9)–(4.11), full fitted outlet pressure mass comparison'

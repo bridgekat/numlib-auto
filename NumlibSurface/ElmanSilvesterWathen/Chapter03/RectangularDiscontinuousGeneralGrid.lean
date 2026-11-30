@@ -5,7 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2PZeroTransfer
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousMeshStability
 
-/-! # Uniform Q₂–P₋₁ stability on fitted rectangular grids -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Uniform Q₂–P₋₁ stability on fitted rectangular grids
+
+This module accompanies Chapter 3 of [elman2014finite]. A continuous divergence bound gives a
+uniformly bounded homogeneous Q₂ velocity test for every gauged cellwise constant pressure on the
+fitted mesh.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

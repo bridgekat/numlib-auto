@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Direct.ConditionEstimation
-import Numlib.Direct.Refinement
+import Numlib.NumericalAnalysis.LinearAlgebra.Direct.ConditionEstimation
+import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Refinement
 import NumlibSurface.GolubVanLoan.Chapter02.Section06
 import NumlibSurface.GolubVanLoan.Chapter03.Section04
 
@@ -23,7 +23,8 @@ For condition estimation, the module proves the implication $Ay = d \Rightarrow 
 substitution with a right-hand side chosen during the solve (3.5.6), the condition estimator
 Algorithm 3.5.1 for an upper triangular $T$, and the estimate of $\kappa_\infty(A)$ from $PA = LU$
 of §3.5.4. In exact arithmetic each estimate is a lower bound for the condition number. The proofs
-use `Numlib.Direct.Refinement` and `Numlib.Direct.ConditionEstimation`.
+use `Numlib.NumericalAnalysis.LinearAlgebra.Direct.Refinement` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Direct.ConditionEstimation`.
 
 ## Main definitions
 
@@ -99,30 +100,28 @@ use `Numlib.Direct.Refinement` and `Numlib.Direct.ConditionEstimation`.
   `GolubVanLoan.Chapter03.equation_3_5_2`.
 * **(3.5.3)** (generalization). The source takes $D_1$ and $D_2$ diagonal. The theorem holds for any
   nonsingular $D_1$, $D_2$. See `GolubVanLoan.Chapter03.equation_3_5_3`.
-* **(3.5.3)** (reading). The exact scaled error identity uses totalized division.
-  See `GolubVanLoan.Chapter03.equation_3_5_3`.
-* **§3.5.2, equilibration** (reading). The interval test takes a real parameter in place
-  of the machine radix. See `GolubVanLoan.Chapter03.IsEquilibrated`.
-* **(3.5.4)–(3.5.5)** (reading). The residual is computed by rounded row dot products.
-  The mixed-precision loop takes two rounding operations and a pass count. Its
-  correctness statement treats the case where both operations are exact.
-  See `GolubVanLoan.Chapter03.iterativeImprovementStep`,
-  `GolubVanLoan.Chapter03.mixedPrecisionImprovement` and
-  `GolubVanLoan.Chapter03.equation_3_5_5`.
-* **§3.5.4, inverse-norm estimate** (generalization). The norm and condition bounds
-  allow $d=0$ by using the product form and totalized division.
-  See `GolubVanLoan.Chapter03.condEstimate_lowerBound`.
-* **(3.5.6) and §3.5.4, norm computation** (reading). The right-hand-side choice is a
-  function of the step and running vector. The rounded matrix norm uses a fixed
-  summation order. See `GolubVanLoan.Chapter03.backSubstChosenRHS` and
-  `GolubVanLoan.Chapter03.linftyNormRounded`.
-* **Algorithm 3.5.1, rounding** (reading). Look-ahead scores accumulate from the
-  absolute candidate solution entry. The program accepts an explicit rounding operation.
-  See `GolubVanLoan.Chapter03.algorithm_3_5_1`.
-* **§3.5.4, LU condition estimation** (reading). The lower triangular estimator is
-  invoked on reversed indices and passes its normalized vector to the next solve.
-  The common scale cancels in the exact norm ratio.
-  See `GolubVanLoan.Chapter03.luCondEstimate` and `GolubVanLoan.Chapter03.luCondEstimate_le`.
+* **(3.5.3)** (reading). The exact scaled error identity uses totalized division. See
+  `GolubVanLoan.Chapter03.equation_3_5_3`.
+* **§3.5.2, equilibration** (reading). The interval test takes a real parameter in place of the
+  machine radix. See `GolubVanLoan.Chapter03.IsEquilibrated`.
+* **(3.5.4)–(3.5.5)** (reading). The residual is computed by rounded row dot products. The
+  mixed-precision loop takes two rounding operations and a pass count. Its correctness statement
+  treats the case where both operations are exact. See
+  `GolubVanLoan.Chapter03.iterativeImprovementStep`,
+  `GolubVanLoan.Chapter03.mixedPrecisionImprovement` and `GolubVanLoan.Chapter03.equation_3_5_5`.
+* **§3.5.4, inverse-norm estimate** (generalization). The norm and condition bounds allow $d=0$ by
+  using the product form and totalized division. See
+  `GolubVanLoan.Chapter03.condEstimate_lowerBound`.
+* **(3.5.6) and §3.5.4, norm computation** (reading). The right-hand-side choice is a function of
+  the step and running vector. The rounded matrix norm uses a fixed summation order. See
+  `GolubVanLoan.Chapter03.backSubstChosenRHS` and `GolubVanLoan.Chapter03.linftyNormRounded`.
+* **Algorithm 3.5.1, rounding** (reading). Look-ahead scores accumulate from the absolute candidate
+  solution entry. The program accepts an explicit rounding operation. See
+  `GolubVanLoan.Chapter03.algorithm_3_5_1`.
+* **§3.5.4, LU condition estimation** (reading). The lower triangular estimator is invoked on
+  reversed indices and passes its normalized vector to the next solve. The common scale cancels in
+  the exact norm ratio. See `GolubVanLoan.Chapter03.luCondEstimate` and
+  `GolubVanLoan.Chapter03.luCondEstimate_le`.
 * **Algorithm 3.5.1** (reading). The source says $\|Ty\|_\infty \approx 1/\|T^{-1}\|_\infty$ and
   $\kappa \approx \kappa_\infty(T)$. The theorem states the inequalities that hold in exact
   arithmetic. See `GolubVanLoan.Chapter03.algorithm_3_5_1_spec`.

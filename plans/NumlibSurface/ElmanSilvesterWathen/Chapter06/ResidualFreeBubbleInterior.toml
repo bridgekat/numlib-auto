@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter06"
-
-[[node]]
-id = "residualFreeUnitBubble_strictInterior"
-source = "elman2014finite, sentence following (6.30), strict interior positivity of a continuous weak representative"

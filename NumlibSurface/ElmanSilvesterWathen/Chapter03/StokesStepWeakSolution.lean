@@ -2,12 +2,18 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Variational.MixedKernelCoercivity
+import Numlib.Analysis.Variational.Galerkin.Mixed.MixedKernelCoercivity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.OpenNaturalOutletFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesMixedLipschitzDivergence
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepInletLift
 
-/-! # Weak Stokes solution for the physical backward-facing step -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Weak Stokes solution for the physical backward-facing step
+
+This module accompanies Chapter 3 of [elman2014finite]. The physical step with homogeneous essential
+velocity data and a zero natural traction admits a unique full-pressure weak solution for any
+bounded momentum load.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

@@ -2,10 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.SmoothSeminorm
+import Numlib.Analysis.Sobolev.Inequality.SmoothSeminorm
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.MappedQuadrilateralStiffness
 
-/-! # Weak seminorms and change of variables on a bilinear cell -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Weak seminorms and change of variables on a bilinear cell
+
+This module accompanies Chapter 1 of [elman2014finite]. The open square used for the reference
+Sobolev estimates is the interior of the closed quadrilateral reference cell.
+-/
 
 namespace ElmanSilvesterWathen.Chapter01
 

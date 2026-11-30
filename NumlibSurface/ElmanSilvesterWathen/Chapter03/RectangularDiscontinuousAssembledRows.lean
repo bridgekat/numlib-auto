@@ -6,12 +6,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularTensorAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousCellRows
 
 /-!
-# Assembled rectangular center-node divergence rows
+# Elman, Silvester and Wathen, Chapter 3: Assembled rectangular center-node divergence rows
 
-The physical center test on a fitted rectangle is the conforming tensor
-interpolant of unit data at its center. Its representative vanishes on all
-cell edges, and its weak class gives the homogeneous assembled velocity
-tests in equations (3.61)–(3.63) of [elman2014finite].
+The physical center test on a fitted rectangle is the conforming tensor interpolant of unit data at
+its center. Its representative vanishes on all cell edges, and its weak class gives the homogeneous
+assembled velocity tests in equations (3.61)–(3.63) of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

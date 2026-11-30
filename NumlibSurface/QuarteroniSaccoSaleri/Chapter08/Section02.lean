@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Approximation.NewtonForm
+import Numlib.Approximation.Interpolation.NewtonForm
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter08.Section01
 
 /-!
@@ -21,9 +21,9 @@ writes the interpolation error as $\omega_{n+1}(x) f[x_0, \ldots, x_n, x]$ (8.20
 value form $f[x_0, \ldots, x_n, x] = f^{(n+1)}(\xi)/(n+1)!$ (8.21).
 
 The divided difference $f[x_0, \ldots, x_n]$ is `DividedDifference.newton f x` of
-`Numlib.Approximation.DividedDifference`, defined by the explicit formula (8.18). The book defines
-it by (8.14), so `QuarteroniSaccoSaleri.Chapter08.equation_8_14` is the equivalence of the two
-definitions. The other proofs specialize `Numlib.Approximation.NewtonForm`.
+`Numlib.Approximation.Interpolation.DividedDifference`, defined by the explicit formula (8.18). The
+book defines it by (8.14), so `QuarteroniSaccoSaleri.Chapter08.equation_8_14` is the equivalence of
+the two definitions. The other proofs specialize `Numlib.Approximation.Interpolation.NewtonForm`.
 
 ## Main results
 

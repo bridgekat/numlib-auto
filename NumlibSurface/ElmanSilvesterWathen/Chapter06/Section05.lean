@@ -4,44 +4,41 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section04
-import Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz
-import Numlib.Variational.AdvectionDiffusion
+import Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz
+import Numlib.Analysis.PDE.Transport.AdvectionDiffusion
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-!
-# Matrices and oscillations for convection–diffusion
+# Elman, Silvester and Wathen, Section 6.5: Matrix properties
 
-Section 6.5 of [elman2014finite]. Offsets in a molecule increase in each
-coordinate. The north row therefore has second offset index 2.
+Section 6.5 of [elman2014finite]. Offsets in a molecule increase in each coordinate. The north row
+therefore has second offset index 2.
 
 ## Deviations from the source
 
-* The load in (6.67) carries the factor $\epsilon$ on the Neumann term,
-  as in (6.15). The stabilized load also includes the cell source term from (6.41).
+* The load in (6.67) carries the factor $\epsilon$ on the Neumann term, as in (6.15). The stabilized
+  load also includes the cell source term from (6.41).
 * In the quotient after (6.70) the flux contribution carries the factor $1/2$.
-* In (6.73)–(6.75) the lower block has eigenvalues $\theta_i$ and the upper
-  block has eigenvalues $\sigma_i$.
-* In Lemma 6.15 a high mode at small Péclet number can have two negative
-  roots. The larger root can be negative. The alternating component is
-  governed by the dominant negative root. Theorem 6.16 uses top data in the
-  first sine mode to give the existence assertion.
-* The endpoint limits after (6.87) are for $\delta_i^c/h$ as $k$ grows at
-  fixed $P_h$. The stated high-Péclet limit of $1/2$ also uses this
-  normalization. On the unit square $h=1/k$, with $\epsilon=h/(2P_h)$
-  along a refinement sequence at fixed $P_h$.
+* In (6.73)–(6.75) the lower block has eigenvalues $\theta_i$ and the upper block has eigenvalues
+  $\sigma_i$.
+* In Lemma 6.15 a high mode at small Péclet number can have two negative roots. The larger root can
+  be negative. The alternating component is governed by the dominant negative root. Theorem 6.16
+  uses top data in the first sine mode to give the existence assertion.
+* The endpoint limits after (6.87) are for $\delta_i^c/h$ as $k$ grows at fixed $P_h$. The stated
+  high-Péclet limit of $1/2$ also uses this normalization. On the unit square $h=1/k$, with
+  $\epsilon=h/(2P_h)$ along a refinement sequence at fixed $P_h$.
 
 ## Not formalized
 
-* The passage from a conforming global nodal Sobolev basis to the local patch
-  matrices remains open. The square interval moments, separated product
-  integrals and common-cell sums, and the affine triangle source moments are
-  proved here.
-* The boundary flux formula behind (6.70) and the scaled operator norm
-  conclusion of Problem 6.11 remain open.
-* The all-grid constant-top superposition in the proof of Theorem 6.16 remains
-  open. The $3\times3$ example proves a strict subcritical sign alternation for
-  those data. Theorem 6.18 concerns negative characteristic roots.
+* The passage from a conforming global nodal Sobolev basis to the local patch matrices remains open.
+  The square interval moments, separated product integrals and common-cell sums, and the affine
+  triangle source moments are proved here.
+* The boundary flux formula behind (6.70) and the scaled operator norm conclusion of Problem 6.11
+  remain open.
+* The all-grid constant-top superposition in the proof of Theorem 6.16 remains open. The $3\times3$
+  example proves a strict subcritical sign alternation for those data. Theorem 6.18 concerns
+  negative characteristic roots.
 -/
 
 open Matrix MeasureTheory
@@ -57,6 +54,7 @@ def q1ReferenceHat (a : Fin 2) (t : ℝ) : ℝ := if a = 0 then 1 - t else t
 /-- Reference derivatives of the affine nodal functions. -/
 def q1ReferenceSlope (a : Fin 2) : ℝ := if a = 0 then -1 else 1
 
+/-- The reference Q1 hat function has the stated piecewise derivative. -/
 theorem q1ReferenceHat_hasDerivAt (a : Fin 2) (t : ℝ) :
     HasDerivAt (q1ReferenceHat a) (q1ReferenceSlope a) t := by
   fin_cases a
@@ -114,20 +112,25 @@ acts on the trial column. -/
 noncomputable def q1IntervalMass (h : ℝ) (i j : Fin 2) : ℝ :=
   h * ∫ t in (0 : ℝ)..1, q1ReferenceHat i t * q1ReferenceHat j t
 
+/-- The interval Q1 stiffness matrix is the matrix with the specified local entries. -/
 noncomputable def q1IntervalStiffness (h : ℝ) (i j : Fin 2) : ℝ :=
   (∫ _ in (0 : ℝ)..1, q1ReferenceSlope i * q1ReferenceSlope j) / h
 
+/-- The interval Q1 convection matrix is the matrix with the specified local entries. -/
 noncomputable def q1IntervalConvection (i j : Fin 2) : ℝ :=
   ∫ t in (0 : ℝ)..1, q1ReferenceHat i t * q1ReferenceSlope j
 
+/-- The interval Q1 mass matrix acts on a vector by the stated two component formulas. -/
 theorem q1IntervalMass_apply (h : ℝ) (i j : Fin 2) :
     q1IntervalMass h i j = h * (if i = j then 1 / 3 else 1 / 6) := by
   rw [q1IntervalMass, q1Reference_mass]
 
+/-- The interval Q1 stiffness matrix acts on a vector by the stated two component formulas. -/
 theorem q1IntervalStiffness_apply (h : ℝ) (i j : Fin 2) :
     q1IntervalStiffness h i j = q1ReferenceSlope i * q1ReferenceSlope j / h := by
   simp [q1IntervalStiffness]
 
+/-- The interval Q1 convection matrix acts on a vector by the stated two component formulas. -/
 theorem q1IntervalConvection_apply (i j : Fin 2) :
     q1IntervalConvection i j = q1ReferenceSlope j / 2 := by
   simp only [q1IntervalConvection, intervalIntegral.integral_mul_const,
@@ -139,17 +142,21 @@ central node. At offset zero both cell diagonal contributions are included. -/
 def intervalInteriorRow (B : Fin 2 → Fin 2 → ℝ) : Fin 3 → ℝ :=
   ![B 1 0, B 0 0 + B 1 1, B 0 1]
 
+/-- The interior row of the interval Q1 mass matrix has the stated neighboring coefficients. -/
 theorem intervalInteriorRow_mass (h : ℝ) :
     intervalInteriorRow (q1IntervalMass h) = ![h / 6, 2 * h / 3, h / 6] := by
   funext j
   fin_cases j <;> norm_num [intervalInteriorRow, q1IntervalMass_apply] <;> ring
 
+/-- The interior row of the interval Q1 stiffness matrix has the stated neighboring coefficients. -/
 theorem intervalInteriorRow_stiffness (h : ℝ) :
     intervalInteriorRow (q1IntervalStiffness h) = ![-1 / h, 2 / h, -1 / h] := by
   funext j
   fin_cases j <;> norm_num [intervalInteriorRow, q1IntervalStiffness_apply, q1ReferenceSlope]
   ring
 
+/-- The interior row of the interval Q1 convection matrix has the stated neighboring coefficients.
+-/
 theorem intervalInteriorRow_convection :
     intervalInteriorRow q1IntervalConvection = ![-1 / 2, 0, 1 / 2] := by
   funext j
@@ -196,6 +203,7 @@ structure VerticalMode where
 def VerticalMode.characteristic (a : VerticalMode) (r : ℝ) : ℝ :=
   a.upper * r^2 + a.diagonal * r + a.lower
 
+/-- The vertical mode discriminant is the quadratic discriminant associated with its recurrence. -/
 def VerticalMode.discriminant (a : VerticalMode) : ℝ :=
   a.diagonal^2 - 4 * a.upper * a.lower
 
@@ -205,6 +213,7 @@ noncomputable def verticalModeRoots (a : VerticalMode) : ℝ × ℝ :=
   ((-a.diagonal + Real.sqrt a.discriminant) / (2 * a.upper),
     (-a.diagonal - Real.sqrt a.discriminant) / (2 * a.upper))
 
+/-- The two vertical mode roots satisfy the defining quadratic equation and root relations. -/
 theorem verticalModeRoots_spec (a : VerticalMode) (ha : a.upper ≠ 0)
     (hd : 0 ≤ a.discriminant) :
     a.characteristic (verticalModeRoots a).1 = 0 ∧
@@ -229,6 +238,7 @@ noncomputable def q1VerticalMode (h ε δ c : ℝ) : VerticalMode where
   diagonal := ε * (8 - 2*c) / 3 + δ * (4+2*c) / 3
   upper := -ε * (1 + 2*c) / 3 + (h / 2 - δ) * (2+c) / 3
 
+/-- The Q1 vertical mode satisfies the recurrence induced by the interior matrix molecule. -/
 theorem q1VerticalMode_of_molecule {h : ℝ} (hh : h ≠ 0) (ε δ c : ℝ) :
     q1VerticalMode h ε δ c = ⟨
       convectionDiffusionMolecule h ε 0 1 δ 1 0 + 2 * c * convectionDiffusionMolecule h ε 0 1 δ 0 0,
@@ -247,6 +257,8 @@ theorem q1VerticalMode_rowSum (h ε δ c : ℝ) :
   dsimp
   ring
 
+/-- The Q1 vertical mode discriminant equals the explicit expression in mesh and convection
+parameters. -/
 theorem q1VerticalMode_discriminant (h ε δ c : ℝ) :
     (q1VerticalMode h ε δ c).discriminant =
       h^2 * (2+c)^2 / 9 + 4 * ε^2 * (1-c) * (5+c) / 3 +
@@ -254,6 +266,7 @@ theorem q1VerticalMode_discriminant (h ε δ c : ℝ) :
   simp only [VerticalMode.discriminant, q1VerticalMode]
   ring
 
+/-- Under the stated parameter hypotheses, the Q1 vertical mode discriminant is positive. -/
 theorem q1VerticalMode_discriminant_pos {h ε δ c : ℝ} (hh : 0 < h)
     (hε : 0 < ε) (hδ : 0 ≤ δ) (hc₁ : -1 < c) (hc₂ : c < 1) :
     0 < (q1VerticalMode h ε δ c).discriminant := by
@@ -263,6 +276,7 @@ theorem q1VerticalMode_discriminant_pos {h ε δ c : ℝ} (hh : 0 < h)
   have hc' : 0 < 1-c := by linarith
   positivity
 
+/-- The diagonal coefficient in the Q1 vertical mode recurrence is positive. -/
 theorem q1VerticalMode_diagonal_pos {h ε δ c : ℝ} (hε : 0 < ε)
     (hδ : 0 ≤ δ) (hc₁ : -1 < c) (hc₂ : c < 1) :
     0 < (q1VerticalMode h ε δ c).diagonal := by
@@ -295,6 +309,7 @@ theorem q1CriticalStreamlineWeight_div_mesh {h ε : ℝ} (hh : 0 < h) (hε : 0 <
   rw [hscale]
   field_simp [hh.ne', hP.ne']
 
+/-- The upper Q1 vertical mode root has the stated closed form. -/
 theorem q1VerticalMode_upper_eq (h ε δ c : ℝ) (hc : c ≠ -2) :
     (q1VerticalMode h ε δ c).upper = (2+c)/3 * (q1CriticalStreamlineWeight h ε c - δ) := by
   simp only [q1VerticalMode, q1CriticalStreamlineWeight, q1ModeFactor]
@@ -302,6 +317,7 @@ theorem q1VerticalMode_upper_eq (h ε δ c : ℝ) (hc : c ≠ -2) :
   field_simp
   ring
 
+/-- The lower coefficient of the Q1 vertical mode equals its upper coefficient minus $h(2+c)/3$. -/
 theorem q1VerticalMode_lower_sub_upper (h ε δ c : ℝ) :
     (q1VerticalMode h ε δ c).lower = (q1VerticalMode h ε δ c).upper - h*(2+c)/3 := by
   simp only [q1VerticalMode]
@@ -340,6 +356,7 @@ theorem lemma_6_17 {h ε δ c : ℝ} (hh : 0 < h) (hε : 0 < ε) (hδ : 0 ≤ δ
     have hs := Real.sqrt_nonneg (q1VerticalMode h ε δ c).discriminant
     exact div_neg_of_neg_of_pos (by linarith) (by positivity)
 
+/-- At the critical parameter, the Q1 vertical mode has the stated limiting value. -/
 theorem q1VerticalMode_at_critical {h ε c : ℝ} (hh : 0 < h) (hε : 0 < ε)
     (hc₁ : -1 < c) (hc₂ : c < 1) (hδ : 0 ≤ q1CriticalStreamlineWeight h ε c) :
     let a := q1VerticalMode h ε (q1CriticalStreamlineWeight h ε c) c
@@ -528,6 +545,8 @@ noncomputable def convectionMatrix (w : Wind) (φ : ι → H) : Matrix ι ι ℝ
   (convectionForm Ω w).gramMatrix φ
 
 omit [Fintype ι] in
+/-- The assembled convection diffusion matrix equals the stated combination of mass, stiffness, and
+convection matrices. -/
 theorem convectionDiffusionMatrix_eq (ε : ℝ) (w : Wind) (φ : ι → H) :
     convectionDiffusionMatrix ε w φ =
       ε • (Elliptic.dirichletForm Ω).gramMatrix φ + convectionMatrix w φ := by
@@ -542,6 +561,7 @@ def convectionDiffusionReducedLoad {V : Type*} [NormedAddCommGroup V]
     (φ : ι → V) (lift : V) : ι → ℝ :=
   fun i => ℓ (φ i) - a lift (φ i)
 
+/-- The reduced load condition is equivalent to the stated full system load condition. -/
 theorem convectionDiffusionReducedLoad_iff {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] (a : SesqForm ℝ V) (ℓ : V →L[ℝ] ℝ)
     (φ : ι → V) (lift : V) (x : ι → ℝ) :
@@ -797,6 +817,7 @@ theorem proposition_6_12 (n : ℕ) (a b : ℝ) (i : Fin n) :
   rw [mulVec_smul, Matrix.symmTridiagonalToeplitz_mulVec_sineVec, smul_comm]
   rfl
 
+/-- Distinct horizontal sine modes are orthogonal for the specified matrix pairing. -/
 theorem horizontalSineMatrix_orthogonal (n : ℕ) :
     (horizontalSineMatrix n)ᵀ * horizontalSineMatrix n = 1 := by
   ext i j
@@ -878,6 +899,8 @@ $m,m+1,m+2$. -/
 def VerticalMode.applyRecurrence (a : VerticalMode) (u : ℕ → ℝ) (m : ℕ) : ℝ :=
   a.lower * u m + a.diagonal * u (m+1) + a.upper * u (m+2)
 
+/-- Powers of a vertical mode root satisfy the recurrence induced by its characteristic polynomial.
+-/
 theorem VerticalMode.power_recurrence (a : VerticalMode) {r : ℝ}
     (hr : a.characteristic r = 0) (m : ℕ) :
     a.applyRecurrence (fun j => r^j) m = 0 := by
@@ -1000,6 +1023,7 @@ at zero. Translation gives the same cell moments on any interval. -/
 noncomputable def q1PhysicalHat (h : ℝ) (i : Fin 2) (x : ℝ) : ℝ :=
   q1ReferenceHat i (x/h)
 
+/-- The physical Q1 hat function has the stated derivative on each side of its node. -/
 theorem q1PhysicalHat_hasDerivAt (h : ℝ) (i : Fin 2) (x : ℝ) :
     HasDerivAt (q1PhysicalHat h i) (q1ReferenceSlope i / h) x := by
   have hx : HasDerivAt (fun t : ℝ => t/h) (1/h) x := (hasDerivAt_id x).div_const h
@@ -1008,12 +1032,15 @@ theorem q1PhysicalHat_hasDerivAt (h : ℝ) (i : Fin 2) (x : ℝ) :
   rw [he] at ht
   exact ht
 
+/-- The interval Q1 mass matrix entries equal the integrals of products of reference hat functions.
+-/
 theorem q1IntervalMass_eq_integral {h : ℝ} (hh : h ≠ 0) (i j : Fin 2) :
     q1IntervalMass h i j = ∫ x in (0 : ℝ)..h, q1PhysicalHat h i x * q1PhysicalHat h j x := by
   simpa [q1IntervalMass, q1PhysicalHat, hh] using
     (intervalIntegral.integral_comp_div (a := (0 : ℝ)) (b := h)
       (f := fun t => q1ReferenceHat i t * q1ReferenceHat j t) hh).symm
 
+/-- The interval Q1 stiffness matrix entries equal the integrals of products of hat derivatives. -/
 theorem q1IntervalStiffness_eq_integral {h : ℝ} (hh : h ≠ 0) (i j : Fin 2) :
     q1IntervalStiffness h i j =
       ∫ x in (0 : ℝ)..h, deriv (q1PhysicalHat h i) x * deriv (q1PhysicalHat h j) x := by
@@ -1021,6 +1048,8 @@ theorem q1IntervalStiffness_eq_integral {h : ℝ} (hh : h ≠ 0) (i j : Fin 2) :
     intervalIntegral.integral_const, sub_zero, smul_eq_mul, q1IntervalStiffness_apply]
   field_simp
 
+/-- The interval Q1 convection matrix entries equal the integrals of a hat function times a hat
+derivative. -/
 theorem q1IntervalConvection_eq_integral {h : ℝ} (hh : h ≠ 0) (i j : Fin 2) :
     q1IntervalConvection i j = ∫ x in (0 : ℝ)..h,
       q1PhysicalHat h i x * deriv (q1PhysicalHat h j) x := by
@@ -1043,6 +1072,7 @@ theorem squareIntegral_separated {h : ℝ} (hh : 0 ≤ h) (p q : ℝ → ℝ) :
 def intervalCommonCellPairs (d : Fin 3) : Finset (Fin 2 × Fin 2) :=
   ![{(1,0)}, {(0,0), (1,1)}, {(0,1)}] d
 
+/-- The entries in the interior row of the interval Q1 matrix sum to the stated value. -/
 theorem intervalInteriorRow_sum (B : Fin 2 → Fin 2 → ℝ) (d : Fin 3) :
     (∑ p ∈ intervalCommonCellPairs d, B p.1 p.2) = intervalInteriorRow B d := by
   fin_cases d <;> simp [intervalCommonCellPairs, intervalInteriorRow]

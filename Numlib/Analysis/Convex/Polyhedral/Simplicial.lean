@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Polyhedral.Ops
-import Numlib.Analysis.Convex.Simplicial
-import Numlib.Analysis.Convex.Caratheodory
+import Numlib.Analysis.Convex.Set.Simplicial
+import Numlib.Analysis.Convex.Set.Caratheodory
 
 /-!
 # Polytopes, triangulation, and local simpliciality
@@ -13,7 +13,7 @@ Let $E$ be a finite-dimensional real normed space. A set $S \subseteq E$ is **lo
 if near each of its points it agrees with a finite union of simplices contained in $S$. This module
 proves that every polyhedral convex set is locally simplicial, which is Theorem 20.5 of
 [rockafellar1970convex]. This result supplies the instances of `ConvexAnalysis.LocallySimplicial`,
-and with them the continuity theorems of `Numlib.Analysis.Convex.Simplicial`. The presentation
+and with them the continuity theorems of `Numlib.Analysis.Convex.Set.Simplicial`. The presentation
 follows [rockafellar1970convex], §20.
 
 Around a point $x$ of a polyhedral set $C$, choose a bounded polyhedral neighbourhood $V$. Then
@@ -245,7 +245,7 @@ particular every polytope is locally simplicial. This is Theorem 20.5 of
 [rockafellar1970convex].
 
 This result supplies locally simplicial sets other than simplices for the continuity results of
-`Numlib.Analysis.Convex.Simplicial`. The simplices are the convex hulls of the affinely
+`Numlib.Analysis.Convex.Set.Simplicial`. The simplices are the convex hulls of the affinely
 independent subsets of a finite generating set of $V \cap C$, for a bounded polyhedral
 neighbourhood $V$ of $x$. -/
 theorem Polyhedral.locallySimplicial {C : Set E} (hC : Polyhedral C) : LocallySimplicial C := by

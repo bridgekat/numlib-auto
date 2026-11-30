@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter03'
-
-[[node]]
-id = 'stokesBrickUnitAffineMode'
-source = 'elman2014finite, §3.3.4'
-
-[[node]]
-id = 'stokesBrickCenterAffineMode_pairing'
-source = 'elman2014finite, §3.3.4'

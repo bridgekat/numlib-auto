@@ -5,12 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ParallelogramError
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralEssentialBoundary
 
-/-! # Mixed Poisson boundary data on parallelogram meshes
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Mixed Poisson boundary data on parallelogram meshes
 
-The exact weak solution has its prescribed essential trace. The discrete solution
-and the interpolant of the exact solution share the essential nodal lift, so their
-difference lies in the discrete test space. The continuous and discrete equations
-use the same natural load.
+The exact weak solution has its prescribed essential trace. The discrete solution and the
+interpolant of the exact solution share the essential nodal lift, so their difference lies in the
+discrete test space. The continuous and discrete equations use the same natural load. This material
+accompanies Chapter 1 of [elman2014finite].
 -/
 
 open MeasureTheory Set SobolevMultiIndex TopologicalSpace

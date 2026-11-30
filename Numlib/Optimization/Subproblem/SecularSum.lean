@@ -8,7 +8,7 @@ import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Numlib.Analysis.Calculus.Taylor
+import Numlib.Analysis.Calculus.Deriv.Taylor
 
 /-!
 # The spectral form of a secular function

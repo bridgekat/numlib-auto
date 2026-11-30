@@ -5,16 +5,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.ContinuousSmallData
 
 /-!
-# The optimal energy bounds for steady enclosed Navier–Stokes flow
+# Elman, Silvester and Wathen, Chapter 8: The optimal energy bounds for steady enclosed Navier–Stokes flow
 
-The force norm from (8.17) tests only solenoidal velocities. The convection
-constant from (8.16) controls all homogeneous velocity triples. Its restriction
-to solenoidal triples gives a potentially smaller uniqueness threshold constant.
-These are least bounds in the gradient norm, with finiteness supplied by Dirichlet Poincaré and
-the continuity of the underlying forms. At the threshold in (8.17), saturation
-of the energy estimate determines the velocity from the Riesz vector of the
-load. Existence at equality and the physical cancellation and inf–sup proofs
-remain open.
+The force norm from (8.17) tests only solenoidal velocities. The convection constant from (8.16)
+controls all homogeneous velocity triples. Its restriction to solenoidal triples gives a potentially
+smaller uniqueness threshold constant. These are least bounds in the gradient norm, with finiteness
+supplied by Dirichlet Poincaré and the continuity of the underlying forms. At the threshold in
+(8.17), saturation of the energy estimate determines the velocity from the Riesz vector of the load.
+Existence at equality and the physical cancellation and inf–sup proofs remain open. This material
+accompanies Chapter 8 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter08

@@ -2,10 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.QRAlgorithm
-import Numlib.Eigen.RayleighQuotientIteration
-import Numlib.LinearAlgebra.Matrix.QR
-import Numlib.LinearAlgebra.Matrix.UnreducedHessenberg
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighQuotientIteration
+import Numlib.LinearAlgebra.Matrix.Decomposition.QR
+import Numlib.LinearAlgebra.Matrix.Special.UnreducedHessenberg
 import NumlibSurface.GolubVanLoan.Chapter05.Section01
 import NumlibSurface.GolubVanLoan.Chapter07.Section04
 import NumlibSurface.GolubVanLoan.Chapter07.Section05
@@ -29,9 +29,11 @@ and orthogonal iteration with Ritz acceleration ((8.3.6), §8.3.7).
 Algorithm 8.3.1 has a rounding bridge into the backbone relation
 `FloatingPoint.RoundsTridiagonalizePert` and the backward error bound
 $\hat T = \tilde Q^T (A + E) \tilde Q$ with an explicit constant. The other results specialize the
-backbone modules `Numlib.Eigen.QRAlgorithm`, `Numlib.Eigen.RayleighQuotientIteration`,
-`Numlib.LinearAlgebra.Matrix.QR` and `Numlib.LinearAlgebra.Matrix.UnreducedHessenberg`, and the
-programs call the Householder and Givens programs of §5.1.
+backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighQuotientIteration`,
+`Numlib.LinearAlgebra.Matrix.Decomposition.QR` and
+`Numlib.LinearAlgebra.Matrix.Special.UnreducedHessenberg`, and the programs call the Householder and
+Givens programs of §5.1.
 
 ## Main definitions
 
@@ -120,29 +122,29 @@ programs call the Householder and Givens programs of §5.1.
   `GolubVanLoan.Chapter08.householder_conj_eq_sub_rankTwo` proves the algebraic formula before
   requiring a Householder coefficient.
 * **Algorithm 8.3.2, implicit versus explicit step** (reading).
-  `GolubVanLoan.Chapter08.algorithm_8_3_2_spec` proves the explicit-step comparison up to
-  diagonal signs under shifted nonsingularity.
+  `GolubVanLoan.Chapter08.algorithm_8_3_2_spec` proves the explicit-step comparison up to diagonal
+  signs under shifted nonsingularity.
 * **Equation (8.3.6)** (generalization). `GolubVanLoan.Chapter08.IsRitzAcceleration` accepts any
   real $A$ for which the iterate data include an orthogonal diagonalization of each projected
   matrix.
 * **Equation (8.3.1) and Algorithm 8.3.1** (reading). The tridiagonal reduction fixes the first
-  coordinate vector. `GolubVanLoan.Chapter08.algorithm_8_3_1` keeps the reflectors separately
-  and mirrors the lower-triangular trailing update. Its rounding theorem gives a dimension-
-  dependent explicit coefficient under stated rounding-model hypotheses.
-* **Theorem 8.3.1 and the spectral split** (generalization).
-  `GolubVanLoan.Chapter08.theorem_8_3_1` uses a tridiagonal reduction without requiring
-  symmetry. `GolubVanLoan.Chapter08.tridiagonal_spectrum_split` uses vanishing couplings on both
-  sides and retains multiplicities.
-* **Equation (8.3.2)** (reading). `GolubVanLoan.Chapter08.explicitShiftedQR` uses the canonical
-  QR decomposition, a rule depending on the current iterate, and a supplied initial matrix. The
+  coordinate vector. `GolubVanLoan.Chapter08.algorithm_8_3_1` keeps the reflectors separately and
+  mirrors the lower-triangular trailing update. Its rounding theorem gives a dimension- dependent
+  explicit coefficient under stated rounding-model hypotheses.
+* **Theorem 8.3.1 and the spectral split** (generalization). `GolubVanLoan.Chapter08.theorem_8_3_1`
+  uses a tridiagonal reduction without requiring symmetry.
+  `GolubVanLoan.Chapter08.tridiagonal_spectrum_split` uses vanishing couplings on both sides and
+  retains multiplicities.
+* **Equation (8.3.2)** (reading). `GolubVanLoan.Chapter08.explicitShiftedQR` uses the canonical QR
+  decomposition, a rule depending on the current iterate, and a supplied initial matrix. The
   associated theorem states orthogonal similarity and symmetry for any symmetric start.
-* **Algorithms 8.3.2–8.3.3** (reading). The implicit step accepts a working window and
-  accumulates rotations. The outer algorithm uses a finite pass budget and always accumulates
-  the orthogonal factor. Its error and eigenvalue results are exact-arithmetic estimates for
-  threshold deflations, conditional on the stop flag where diagonalization is needed.
+* **Algorithms 8.3.2–8.3.3** (reading). The implicit step accepts a working window and accumulates
+  rotations. The outer algorithm uses a finite pass budget and always accumulates the orthogonal
+  factor. Its error and eigenvalue results are exact-arithmetic estimates for threshold deflations,
+  conditional on the stop flag where diagonalization is needed.
 * **§8.3.6, the Rayleigh quotient connection** (reading).
-  `GolubVanLoan.Chapter08.rayleigh_qr_connection` makes the shifted solve’s nonsingularity
-  explicit and gives the next iterate up to the sign of $r_{nn}$.
+  `GolubVanLoan.Chapter08.rayleigh_qr_connection` makes the shifted solve’s nonsingularity explicit
+  and gives the next iterate up to the sign of $r_{nn}$.
 * **§8.3.7, Ritz acceleration** (reading). `GolubVanLoan.Chapter08.ritzAcceleration_residual`
   formalizes the residual minimum over coefficient matrices in the selected subspace, with
   invariance under its Ritz rotation.
@@ -153,10 +155,10 @@ programs call the Householder and Givens programs of §5.1.
   `GolubVanLoan.Chapter08.qr_tridiagonal_preservation` and
   `GolubVanLoan.Chapter08.shifted_qr_tridiagonal`.
 * **Equation (8.3.3)** (reading). The source does not fix $\operatorname{sign}(0)$. Lean uses
-  $\operatorname{sign}(0) = 1$ to select one of the two equally close eigenvalues when $d=0$.
-  See `GolubVanLoan.Chapter08.wilkinsonShift`.
-* **Theorem 8.3.2** (generalization). The source assumes that $A$ is symmetric and that $T$ and
-  $S$ are tridiagonal. The Lean theorem only needs the latter assumption. See
+  $\operatorname{sign}(0) = 1$ to select one of the two equally close eigenvalues when $d=0$. See
+  `GolubVanLoan.Chapter08.wilkinsonShift`.
+* **Theorem 8.3.2** (generalization). The source assumes that $A$ is symmetric and that $T$ and $S$
+  are tridiagonal. The Lean theorem only needs the latter assumption. See
   `GolubVanLoan.Chapter08.theorem_8_3_2`.
 
 ## Not formalized

@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.InnerProductSpace.Dual
-import Numlib.Analysis.Convex.Gateaux
+import Numlib.Analysis.Convex.Function.Gateaux
 import Numlib.Analysis.InnerProductSpace.Coercive
 
 /-!
@@ -55,7 +55,7 @@ point is critical. The first-order necessary condition is Mathlib's
 ## Implementation notes
 
 * Derivatives are data, `f' : E → E →L[ℝ] ℝ`, with hypotheses `HasFDerivAt f (f' x) x` where they
-  are needed, as in `Numlib.Analysis.Convex.Gateaux`.
+  are needed, as in `Numlib.Analysis.Convex.Function.Gateaux`.
 * A gradient enters only through the Riesz map, as the hypothesis `f' x = innerSL ℝ (g x)`, that is,
   $f'(x)\,v = \langle g(x), v\rangle$. Unlike Mathlib's `HasGradientAt`, this needs no completeness
   of $E$.

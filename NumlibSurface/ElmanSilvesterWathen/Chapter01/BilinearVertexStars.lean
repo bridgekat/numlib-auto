@@ -5,13 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearH2Continuity
 
 /-!
-# A local criterion for connected bilinear vertex stars
+# Elman, Silvester and Wathen, Chapter 1: A local criterion for connected bilinear vertex stars
 
-Near a mesh vertex, only its incident cells can occur. Away from the vertex
-itself, an intersection between two such cells in a sufficiently small
-neighborhood is on a shared side with that vertex as an endpoint.
-Preconnectedness of a punctured neighborhood then connects the incident cells
-by shared sides.
+Near a mesh vertex, only its incident cells can occur. Away from the vertex itself, an intersection
+between two such cells in a sufficiently small neighborhood is on a shared side with that vertex as
+an endpoint. Preconnectedness of a punctured neighborhood then connects the incident cells by shared
+sides. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01.PoissonConvexQuadrilateralMesh

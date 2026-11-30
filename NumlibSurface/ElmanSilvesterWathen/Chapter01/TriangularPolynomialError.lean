@@ -5,14 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 
 /-!
-# Higher-order triangular Poisson approximation
+# Elman, Silvester and Wathen, Chapter 1: Higher-order triangular Poisson approximation
 
-The positive-degree principal lattice gives conforming triangular Lagrange
-interpolation. The minimum angle supplies a ball of controlled size inside
-each triangle, allowing the reference Bramble–Hilbert estimate to pass to
-the mesh. The boundary trace fixes the essential nodal values on selected
-exterior edges, so Galerkin best approximation yields the gradient estimate
-of Theorem 1.21.
+The positive-degree principal lattice gives conforming triangular Lagrange interpolation. The
+minimum angle supplies a ball of controlled size inside each triangle, allowing the reference
+Bramble–Hilbert estimate to pass to the mesh. The boundary trace fixes the essential nodal values on
+selected exterior edges, so Galerkin best approximation yields the gradient estimate of Theorem
+1.21. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

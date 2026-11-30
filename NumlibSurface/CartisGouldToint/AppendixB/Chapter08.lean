@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Nonlinear.MonotoneNewton
+import Numlib.NumericalAnalysis.Nonlinear.MonotoneNewton
 import NumlibSurface.CartisGouldToint.Chapter08.Section02
 
 /-!
@@ -16,7 +16,8 @@ the factor $\gamma^N = 1 - \theta'(\lambda^*)/\theta'(\lambda_0)$, and Q-superli
 shows that the Newton step for the transformed secular equation
 $\pi(\lambda)^\beta = \Delta^{2\beta}$ decreases monotonically in $\beta$. The proofs of Lemma 8.2.1
 and Theorems 8.2.2–8.2.6 that the book gives in this appendix are the proofs of those results in
-Chapter 8. The proofs specialize the backbone module `Numlib.Nonlinear.MonotoneNewton`.
+Chapter 8. The proofs specialize the backbone module
+`Numlib.NumericalAnalysis.Nonlinear.MonotoneNewton`.
 
 ## Main results
 

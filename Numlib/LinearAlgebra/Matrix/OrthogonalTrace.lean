@@ -12,7 +12,7 @@ import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Numlib.LinearAlgebra.Matrix.QR
+import Numlib.LinearAlgebra.Matrix.Decomposition.QR
 
 /-!
 # Trace inequalities for unitary and orthogonal matrices
@@ -23,8 +23,8 @@ $\operatorname{Re} \operatorname{tr}(WP) \le \operatorname{Re} \operatorname{tr}
 orthogonal matrix $O \in O(n)$, $(\det O)^2 = 1$, and an improper orthogonal matrix ($\det O = -1$)
 has $\operatorname{tr} O \le n - 2$. These facts combine into a pairing inequality for a rotation
 $W \in SO(n)$. They are the trace estimates behind the orthogonal Procrustes problem
-(`Numlib.LinearAlgebra.Matrix.Procrustes`) and the real Li–Sun perturbation bound for the orthogonal
-polar factor (`Numlib.Analysis.Matrix.Function.Polar`).
+(`Numlib.LinearAlgebra.Matrix.LeastSquares.Procrustes`) and the real Li–Sun perturbation bound for
+the orthogonal polar factor (`Numlib.Analysis.Matrix.Function.Polar`).
 
 ## Main results
 

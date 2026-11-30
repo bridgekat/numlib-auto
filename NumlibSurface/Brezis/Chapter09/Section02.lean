@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.ChartGraph
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.ChartGraph
 import Numlib.Analysis.Sobolev.Extension
 import NumlibSurface.Brezis.Chapter09.Section01
 
@@ -19,9 +19,9 @@ a function on $Q_+$ to $Q$ by reflection (Lemma 9.2) and glues the local extensi
 of unity (Lemma 9.3). As a consequence, the restrictions to $\Omega$ of the functions of
 $C_c^\infty(\mathbb{R}^N)$ are dense in $W^{1,p}(\Omega)$ for $1 \le p < \infty$ (Corollary 9.8).
 
-The proofs specialize the backbone modules `Numlib.Analysis.Sobolev.Chart`,
-`Numlib.Analysis.Sobolev.Reflection`, `Numlib.Analysis.Sobolev.Extension` and
-`Numlib.Analysis.Sobolev.Boundary.ChartGraph`.
+The proofs specialize the backbone modules `Numlib.Analysis.Sobolev.Domain.Chart`,
+`Numlib.Analysis.Sobolev.Extension.Reflection`, `Numlib.Analysis.Sobolev.Extension` and
+`Numlib.Analysis.Sobolev.Boundary.Lipschitz.ChartGraph`.
 
 ## Main definitions
 

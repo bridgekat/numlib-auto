@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Approximation.GaussLobatto
-import Numlib.Krylov.Quadrature
+import Numlib.Approximation.Quadrature.GaussLobatto
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Quadrature
 import NumlibSurface.GolubVanLoan.Chapter10.Section01
 
 /-!
@@ -24,10 +24,11 @@ identity that motivates the section: the squared error of an approximate solutio
 such a quadratic form.
 
 The proofs specialize the backbone modules `Numlib.Approximation.Quadrature`,
-`Numlib.Approximation.GaussLobatto` and `Numlib.Approximation.OrthogonalPolynomial` (quadrature
-rules of a measure, their remainders, and orthogonal polynomials), and
-`Numlib.Krylov.OrthogonalPolynomials` and `Numlib.Krylov.Quadrature` (the spectral measure, the
-Lanczos polynomials, and the quadrature rules that the Lanczos process computes).
+`Numlib.Approximation.Quadrature.GaussLobatto` and `Numlib.Approximation.OrthogonalPolynomial`
+(quadrature rules of a measure, their remainders, and orthogonal polynomials), and
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.OrthogonalPolynomials` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Quadrature` (the spectral measure, the Lanczos
+polynomials, and the quadrature rules that the Lanczos process computes).
 
 ## Main definitions
 
@@ -96,21 +97,19 @@ Lanczos polynomials, and the quadrature rules that the Lanczos process computes)
 
 ## Deviations from the source
 
-* **Equations (10.2.7)–(10.2.10), quadrature existence** (reading). The weight hypothesis
-  requires finite moments of every order and infinite support. The Gauss existence theorem gives
-  distinct real nodes but does not state their location in a prescribed interval. See
+* **Equations (10.2.7)–(10.2.10), quadrature existence** (reading). The weight hypothesis requires
+  finite moments of every order and infinite support. The Gauss existence theorem gives distinct
+  real nodes but does not state their location in a prescribed interval. See
   `GolubVanLoan.Chapter10.equation_10_2_7`.
-* **Gauss–Radau and Gauss–Lobatto remainders, §10.2.2** (specialization). The mean-value point
-  is asserted in $[a,b]$. The printed statement places it in $(a,b)$. See
-  `GolubVanLoan.Chapter10.gaussRadau_remainder` and
-  `GolubVanLoan.Chapter10.gaussLobatto_remainder`.
-* **Fact 1, §10.2.3** (correction). The constant polynomial is normalized by the reciprocal
-  square root of the total mass. The printed $p_0=1$ requires a unit-mass weight. See
+* **Gauss–Radau and Gauss–Lobatto remainders, §10.2.2** (specialization). The mean-value point is
+  asserted in $[a,b]$. The printed statement places it in $(a,b)$. See
+  `GolubVanLoan.Chapter10.gaussRadau_remainder` and `GolubVanLoan.Chapter10.gaussLobatto_remainder`.
+* **Fact 1, §10.2.3** (correction). The constant polynomial is normalized by the reciprocal square
+  root of the total mass. The printed $p_0=1$ requires a unit-mass weight. See
   `GolubVanLoan.Chapter10.orthonormalPolynomials_threeTerm`.
 * **§10.2.5, Radau exactness by Lanczos** (generalization). The special node for polynomial
-  exactness need not be a spectral endpoint. The shifted tridiagonal matrix must be invertible
-  and the Krylov prefix must have full dimension. See
-  `GolubVanLoan.Chapter10.gaussRadau_via_lanczos`.
+  exactness need not be a spectral endpoint. The shifted tridiagonal matrix must be invertible and
+  the Krylov prefix must have full dimension. See `GolubVanLoan.Chapter10.gaussRadau_via_lanczos`.
 * **Remainder of the Gauss rule, §10.2.2** (typo). The source prints $(2n)!$; the rule has $k$ nodes
   and the factor is $(2k)!$. See `GolubVanLoan.Chapter10.gauss_remainder`.
 * **Remainder of the Gauss–Lobatto rule, §10.2.2** (typo). The source's list prints this remainder

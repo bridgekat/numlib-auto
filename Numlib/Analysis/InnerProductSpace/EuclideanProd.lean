@@ -26,7 +26,7 @@ with a scalar factor at each end is assembled from it.
 
 Nothing here is about convexity. The facts that a convexity statement needs in addition, namely that
 the concatenation is an adjoint pair for the two pairings and the transport of conjugate functions,
-subdifferentials and relative interiors along it, are in `Numlib.Analysis.Convex.EuclideanProd`.
+subdifferentials and relative interiors along it, are in `Numlib.Analysis.Convex.Set.EuclideanProd`.
 
 ## Main definitions
 

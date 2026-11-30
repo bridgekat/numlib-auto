@@ -3,13 +3,13 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
-import Numlib.Variational.MixedStability
+import Numlib.Analysis.Variational.Galerkin.Mixed.MixedStability
 
 /-!
-# Continuous Stokes stability
+# Elman, Silvester and Wathen, Chapter 3: Continuous Stokes stability
 
-B-stability gives invertibility on a closed mixed velocity–pressure
-space with the sum norm used in the finite element error bounds.
+B-stability gives invertibility on a closed mixed velocity–pressure space with the sum norm used in
+the finite element error bounds. This material accompanies Chapter 3 of [elman2014finite].
 -/
 
 open TopologicalSpace

@@ -6,19 +6,18 @@ import Numlib.Analysis.PDE.Elliptic.HarmonicDistribution
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepWeakInterior
 
 /-!
-# Classical interior representatives for the prescribed weak step flow
+# Elman, Silvester and Wathen, Chapter 3: Classical interior representatives for the prescribed weak step flow
 
-The harmonic distribution equations of Example 3.1.2 give local first-order
-Sobolev regularity and smooth representatives for the full pressure and the
-curl of the actual weak velocity. Interior Poisson regularity gives smooth
-velocity components, and the representatives satisfy the classical Stokes
-equations throughout the open fluid.
+The harmonic distribution equations of Example 3.1.2 give local first-order Sobolev regularity and
+smooth representatives for the full pressure and the curl of the actual weak velocity. Interior
+Poisson regularity gives smooth velocity components, and the representatives satisfy the classical
+Stokes equations throughout the open fluid. This material accompanies Chapter 3 of
+[elman2014finite].
 
 ## Deviations from the source
 
-* **Remark 3.10** of [elman2014finite]. These results concern open subdomains
-  compactly contained in the fluid interior. Corner expansion and nonvanishing
-  of its leading coefficient are separate.
+* **Remark 3.10** of [elman2014finite]. These results concern open subdomains compactly contained in
+  the fluid interior. Corner expansion and nonvanishing of its leading coefficient are separate.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

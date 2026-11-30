@@ -7,9 +7,9 @@ import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Matrix.Echelon.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Numlib.LinearAlgebra.Matrix.Rank
-import Numlib.LinearAlgebra.Matrix.ReducedRowEchelon
+import Numlib.LinearAlgebra.Matrix.Rank.ReducedRowEchelon
 import Numlib.LinearAlgebra.Matrix.SaddlePoint
-import Numlib.LinearAlgebra.Matrix.UnitaryEquiv
+import Numlib.LinearAlgebra.Matrix.Spectrum.UnitaryEquiv
 import NumlibSurface.BenIsraelGreville.Chapter00.Section03
 
 /-!

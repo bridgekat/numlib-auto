@@ -3,11 +3,11 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.OperatorNorm
-import Numlib.LinearAlgebra.Matrix.Cholesky
+import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
 import Numlib.LinearAlgebra.Matrix.Kronecker
 import Numlib.LinearAlgebra.Matrix.LU
-import Numlib.LinearAlgebra.Matrix.SVD
-import Numlib.LinearAlgebra.Matrix.Schur
+import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
+import Numlib.LinearAlgebra.Matrix.Decomposition.Schur
 import Numlib.Topology.Algebra.Polynomial
 
 /-!

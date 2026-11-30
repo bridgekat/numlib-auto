@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter02.KuhnTetrahedra"
-
-[[node]]
-id = "cube_dirichletH2"
-source = "elman2014finite, Definition 1.9, physical Dirichlet Poisson regularity on the unit cube"

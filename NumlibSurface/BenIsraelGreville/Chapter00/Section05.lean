@@ -5,10 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.BenIsraelGreville.Chapter00.Section02
 import NumlibSurface.BenIsraelGreville.Chapter00.Section03
 import NumlibSurface.BenIsraelGreville.Chapter00.Section04
-import Numlib.LinearAlgebra.Matrix.CauchyBinet
+import Numlib.LinearAlgebra.Matrix.Determinant.CauchyBinet
 import Numlib.LinearAlgebra.Matrix.PosDef
-import Numlib.LinearAlgebra.Matrix.QR
-import Numlib.LinearAlgebra.Matrix.SchurComplement
+import Numlib.LinearAlgebra.Matrix.Decomposition.QR
+import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Data.Matrix.ColumnRowPartitioned

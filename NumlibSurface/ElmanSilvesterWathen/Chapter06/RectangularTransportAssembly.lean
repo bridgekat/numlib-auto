@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section05
 
-/-! # Physical rectangular convection and streamline diffusion assembly -/
+/-!
+# Elman, Silvester and Wathen, Chapter 6: Physical rectangular convection and streamline diffusion assembly
+
+This module accompanies Chapter 6 of [elman2014finite]. The classical directional derivative of a
+rectangular shape function, evaluated with the physical wind in the two Cartesian directions.
+-/
 
 open Filter Matrix MeasureTheory Set SobolevMultiIndex TopologicalSpace
 open scoped ENNReal InnerProductSpace RealInnerProductSpace

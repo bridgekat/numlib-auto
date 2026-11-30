@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Direct.Levinson
-import Numlib.Eigen.DivideConquer
-import Numlib.FloatingPoint.Program
+import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Levinson
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.DivideConquer
+import Numlib.NumericalAnalysis.FloatingPoint.Program
 
 /-!
 # Golub and Van Loan, Section 4.7: Classical methods for Toeplitz systems
@@ -24,8 +24,9 @@ The module also formalizes Cybenko's bounds on $\|T_n^{-1}\|_1$ and $\|y\|_1$ in
 reflection coefficients ((4.7.6)–(4.7.7)), the method of Cybenko and Van Loan for the smallest
 eigenvalue of $T_n$ (§4.7.7: the secular function, Newton's method on it, and the bisection (4.7.11)
 for a starting value), and the bordering for unsymmetric Toeplitz systems ((4.7.12)–(4.7.13)). The
-proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Toeplitz`,
-`Numlib.Direct.Levinson` and `Numlib.Eigen.DivideConquer`.
+proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Special.Toeplitz`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Direct.Levinson` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.DivideConquer`.
 
 ## Main definitions
 
@@ -122,11 +123,11 @@ proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Toeplitz`,
 * Every scalar update of the form "$c \pm$ inner product" is read literally: in Durbin's and
   Levinson's $\alpha$, Levinson's $\mu$ and Trench's $\gamma$, the inner product is accumulated from
   $0$ by `FloatingPoint.dotAccum` and then combined with $c$ by one rounded $\pm$.
-* The bisection (4.7.11) is the program `GolubVanLoan.Chapter04.durbinBisection`. Its `while`
-  loop has a bound `fuel` on the number of passes and a flag `done`.
-* The program `GolubVanLoan.Chapter04.durbinIndex` computes the index $m(\mu)$ of (4.7.11). It
-  runs the passes of Algorithm 4.7.1 (`GolubVanLoan.Chapter04.durbinStep`) on the rounded entries
-  of $T_\mu = (T - \mu I)/(1 - \mu)$ and stops at the first nonpositive $\beta$.
+* The bisection (4.7.11) is the program `GolubVanLoan.Chapter04.durbinBisection`. Its `while` loop
+  has a bound `fuel` on the number of passes and a flag `done`.
+* The program `GolubVanLoan.Chapter04.durbinIndex` computes the index $m(\mu)$ of (4.7.11). It runs
+  the passes of Algorithm 4.7.1 (`GolubVanLoan.Chapter04.durbinStep`) on the rounded entries of
+  $T_\mu = (T - \mu I)/(1 - \mu)$ and stops at the first nonpositive $\beta$.
 
 ## Deviations from the source
 

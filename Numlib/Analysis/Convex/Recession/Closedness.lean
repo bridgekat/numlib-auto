@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.Analysis.Convex.Operations.Basic
 import Numlib.Analysis.Convex.Operations.Image
 import Numlib.Analysis.Convex.Operations.InfConv
-import Numlib.Analysis.Convex.RelativeInterior
+import Numlib.Analysis.Convex.Set.RelativeInterior
 import Numlib.Analysis.Convex.Recession.Function
 
 /-!

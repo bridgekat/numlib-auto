@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Fourier.Dirichlet
-import Numlib.Analysis.Fourier.TrigonometricBasis
+import Numlib.Analysis.Fourier.Series.Dirichlet
+import Numlib.Analysis.Fourier.Series.TrigonometricBasis
 import NumlibSurface.AtkinsonHan.Chapter01.Section02
 import NumlibSurface.AtkinsonHan.Chapter02.Section04
 
@@ -23,8 +23,8 @@ convergence by uniform boundedness (Theorem 4.1.2), Parseval's equality (4.1.13)
 uniform truncation errors (4.1.14)–(4.1.15). Examples 4.1.3–4.1.5 compute three Fourier series in
 closed form.
 
-The proofs specialize the Dirichlet kernel theory of `Numlib.Analysis.Fourier.Dirichlet` and the
-real trigonometric system of `Numlib.Analysis.Fourier.TrigonometricBasis`.
+The proofs specialize the Dirichlet kernel theory of `Numlib.Analysis.Fourier.Series.Dirichlet` and
+the real trigonometric system of `Numlib.Analysis.Fourier.Series.TrigonometricBasis`.
 
 ## Main results
 
@@ -87,13 +87,13 @@ real trigonometric system of `Numlib.Analysis.Fourier.TrigonometricBasis`.
 
 ## Deviations from the source
 
-* **Equations (4.1.2)–(4.1.6)** (reading and correction). The separate normalized-basis
-  formulas use the probability measure on the circle. The complex coefficient integral
-  is stated for real-valued input, and recovering sine and cosine coefficients by real
-  and imaginary parts requires this real-valuedness.
-* **Examples 4.1.4–4.1.5** (reading). These statements give the pointwise convergence.
-  The general Parseval formula gives the $L^2$ result mentioned in Example 4.1.4.
-  Example 4.1.5 states endpoint matching instead of packaging global $C^2$ regularity.
+* **Equations (4.1.2)–(4.1.6)** (reading and correction). The separate normalized-basis formulas use
+  the probability measure on the circle. The complex coefficient integral is stated for real-valued
+  input, and recovering sine and cosine coefficients by real and imaginary parts requires this
+  real-valuedness.
+* **Examples 4.1.4–4.1.5** (reading). These statements give the pointwise convergence. The general
+  Parseval formula gives the $L^2$ result mentioned in Example 4.1.4. Example 4.1.5 states endpoint
+  matching instead of packaging global $C^2$ regularity.
 * **Theorem 4.1.1** (generalization). The book assumes $f$ piecewise continuous. The library assumes
   only that $f$ is integrable over one period, which is all the proof uses. See
   `AtkinsonHan.Chapter04.theorem_4_1_1`.
@@ -109,8 +109,7 @@ real trigonometric system of `Numlib.Analysis.Fourier.TrigonometricBasis`.
 ## Not formalized
 
 * **The Gibbs phenomenon beside Example 4.1.3.** The book gives the span from undershoot to
-  overshoot
-  $(2/\pi) \operatorname{Si}(\pi) |f(x+) - f(x-)|$, with
+  overshoot $(2/\pi) \operatorname{Si}(\pi) |f(x+) - f(x-)|$, with
   $(2/\pi) \operatorname{Si}(\pi) \approx 1.17898$, without proof and refers the reader elsewhere.
 * **The $L^p$ boundedness (4.1.12) of the partial sum operators for $1 < p < \infty$.** It is the M.
   Riesz theorem, which is not in Mathlib. For this reason Theorem 4.1.2 takes the operators as data.

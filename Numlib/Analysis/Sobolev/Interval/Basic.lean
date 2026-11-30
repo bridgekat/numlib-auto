@@ -17,7 +17,7 @@ import Mathlib.MeasureTheory.Function.LpOrder
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.Topology.TietzeExtension
 import Numlib.Analysis.Convolution.Lp
-import Numlib.Analysis.Sobolev.MultiIndex
+import Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex
 import Numlib.MeasureTheory.Function.LpSpace.Convergence
 import Numlib.MeasureTheory.Integral.IntervalIntegral
 

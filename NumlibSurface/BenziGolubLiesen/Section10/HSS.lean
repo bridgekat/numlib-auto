@@ -1,47 +1,46 @@
-import Numlib.Preconditioner.HermitianSkewSplitting
-import Numlib.LinearAlgebra.Matrix.SchurComplement
+import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.HermitianSkewSplitting
+import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 import Mathlib.Algebra.Order.Star.Real
 
 /-!
 # Benzi, Golub and Liesen, Section 10.3: Hermitian/skew-Hermitian preconditioning
 
-The sign-flipped saddle-point matrix splits into its symmetric and skew-symmetric parts.
-This module formalizes the HSS splitting and the Schur reduction in [benzi2005numerical].
-The correction formula specializes `Numlib.Preconditioner.HermitianSkewSplitting`.
+The sign-flipped saddle-point matrix splits into its symmetric and skew-symmetric parts. This module
+formalizes the HSS splitting and the Schur reduction in [benzi2005numerical]. The correction formula
+specializes `Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.HermitianSkewSplitting`.
 
 ## Main definitions
 
-* Equation (10.23), `BenziGolubLiesen.hssSymmetricBlock` and
-  `BenziGolubLiesen.hssSkewBlock`: the two parts of the sign-flipped matrix.
+* Equation (10.23), `BenziGolubLiesen.hssSymmetricBlock` and `BenziGolubLiesen.hssSkewBlock`: the
+  two parts of the sign-flipped matrix.
 
 ## Main results
 
 * Equation (10.23), `BenziGolubLiesen.hss_saddle_split`: split the saddle-point matrix.
-* Equations (10.24)–(10.26), `BenziGolubLiesen.hss_saddle_step`: the two half-steps
-  produce one HSS residual correction.
+* Equations (10.24)–(10.26), `BenziGolubLiesen.hss_saddle_step`: the two half-steps produce one HSS
+  residual correction.
 * `BenziGolubLiesen.hss_saddle_spectrum_disk`: strict spectral inclusion in $|z-1|<1$.
 * Equations (10.27)–(10.28), `BenziGolubLiesen.hss_saddle_apply`: apply the unnormalized
   preconditioner by two successive solves.
-* Equations (10.29)–(10.30), `BenziGolubLiesen.hss_skew_schur`: eliminate the primal block
-  of the shifted skew-symmetric system.
+* Equations (10.29)–(10.30), `BenziGolubLiesen.hss_skew_schur`: eliminate the primal block of the
+  shifted skew-symmetric system.
 * Equation (10.31), `BenziGolubLiesen.hss_skew_schur_zero`: the pressure equation when $K=0$.
 
 ## Deviations from the source
 
-* **Equations (10.23), (10.27)–(10.31)** (generalization). The formulas take arbitrary
-  stabilization in the diagonal block, total inverses in the factored response, and nonzero
-  real shifts in the Schur elimination.
-* **Section 10.3, HSS spectral disk** (correction). A trivial common kernel with $B$
-  does not suffice for the strict disk when $H$ is singular. The theorem requires
-  $H$ positive definite and also applies over $\mathbb C$. See
-  `BenziGolubLiesen.hss_saddle_spectrum_disk`.
+* **Equations (10.23), (10.27)–(10.31)** (generalization). The formulas take arbitrary stabilization
+  in the diagonal block, total inverses in the factored response, and nonzero real shifts in the
+  Schur elimination.
+* **Section 10.3, HSS spectral disk** (correction). A trivial common kernel with $B$ does not
+  suffice for the strict disk when $H$ is singular. The theorem requires $H$ positive definite and
+  also applies over $\mathbb C$. See `BenziGolubLiesen.hss_saddle_spectrum_disk`.
 
 ## Not formalized
 
-* The optimal shift bound, small-shift spectral clustering, shifted condition-number estimate,
-  and the rotation-form sparsity and inverse formulas following (10.32).
-* The singular primal Hermitian part. A common-kernel condition alone does not ensure the
-  strict disk for these HSS steps; the disk theorem uses positive definiteness of that part.
+* The optimal shift bound, small-shift spectral clustering, shifted condition-number estimate, and
+  the rotation-form sparsity and inverse formulas following (10.32).
+* The singular primal Hermitian part. A common-kernel condition alone does not ensure the strict
+  disk for these HSS steps; the disk theorem uses positive definiteness of that part.
 * Inexact solves and empirical convergence behavior, which depend on the inner solver or
   discretization.
 -/

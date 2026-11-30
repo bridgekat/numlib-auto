@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.HamiltonianSchur
-import Numlib.Eigen.PeriodicSchur
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.HamiltonianSchur
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PeriodicSchur
 import NumlibSurface.GolubVanLoan.Chapter07.Section04
 
 /-!
@@ -25,8 +25,10 @@ forming the product. Orthogonal $U_1, U_2, U_3$ reduce the three factors to
 Hessenberg–triangular–triangular form (7.8.5) and to the periodic real Schur form (7.8.6). The same
 reduction is a reduction of the block-cyclic matrix $\begin{bmatrix} 0 & 0 & A_3 \\ A_1 & 0 & 0 \\ 0
 & A_2 & 0 \end{bmatrix}$, which becomes upper Hessenberg after a perfect shuffle of its rows and
-columns. The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Hamiltonian`,
-`Numlib.Eigen.HamiltonianSchur` and `Numlib.Eigen.PeriodicSchur`.
+columns. The proofs specialize the backbone modules
+`Numlib.LinearAlgebra.Matrix.Spectrum.Hamiltonian`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.HamiltonianSchur` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PeriodicSchur`.
 
 ## Main results
 
@@ -89,15 +91,15 @@ columns. The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix
   `GolubVanLoan.Chapter07.figure_7_8_1_orthogonalSymplectic` takes orthogonality explicitly when
   characterizing symplecticity by $JQ=QJ$.
 * **§7.8.1, structured vector reduction** (generalization).
-  `GolubVanLoan.Chapter07.symplectic_householder_givens` allows any repeated orthogonal block
-  and any target coordinate in the first block.
+  `GolubVanLoan.Chapter07.symplectic_householder_givens` allows any repeated orthogonal block and
+  any target coordinate in the first block.
 * **Equations (7.8.1)–(7.8.2)** (reading). `GolubVanLoan.Chapter07.equation_7_8_1` includes the
   stable ordering of $T$ specified in the Riccati discussion.
-  `GolubVanLoan.Chapter07.equation_7_8_2` derives symmetry from the cross Gram identity and uses
-  the block transformation without assuming symmetry of $F$ and $G$.
-* **§7.8.2, perfect shuffle display** (typo). The source repeats the same permutation matrix on
-  both sides. `GolubVanLoan.Chapter07.blockCyclic_shuffle_isUpperHessenberg` uses simultaneous
-  row and column reindexing, equivalent to a permutation similarity.
+  `GolubVanLoan.Chapter07.equation_7_8_2` derives symmetry from the cross Gram identity and uses the
+  block transformation without assuming symmetry of $F$ and $G$.
+* **§7.8.2, perfect shuffle display** (typo). The source repeats the same permutation matrix on both
+  sides. `GolubVanLoan.Chapter07.blockCyclic_shuffle_isUpperHessenberg` uses simultaneous row and
+  column reindexing, equivalent to a permutation similarity.
 
 ## Not formalized
 

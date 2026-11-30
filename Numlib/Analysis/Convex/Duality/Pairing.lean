@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.LocallyConvex.Polar
-import Numlib.Analysis.Convex.Closure
+import Numlib.Analysis.Convex.Set.Closure
 
 /-!
 # Dual pairs

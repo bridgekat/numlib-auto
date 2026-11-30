@@ -37,8 +37,10 @@ constraints in Chapter 12, barrier, penalty and SQP methods in Chapters 13–15,
 and fitting in Chapter 16, and the practical choices of Chapter 17. Many printed statements are
 corrected, usually together with an explicit counterexample to the printed statement. The proofs use
 the backbone areas `Numlib.Optimization` (trust-region subproblems, model-based methods, optimality
-conditions, barriers and penalties), `Numlib.Krylov` (conjugate gradients and the Lanczos method),
-`Numlib.LinearAlgebra.Matrix`, `Numlib.Eigen`, `Numlib.Analysis` and `Numlib.Nonlinear`.
+conditions, barriers and penalties), `Numlib.NumericalAnalysis.LinearAlgebra.Krylov` (conjugate
+gradients and the Lanczos method), `Numlib.LinearAlgebra.Matrix`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen`, `Numlib.Analysis` and
+`Numlib.NumericalAnalysis.Nonlinear`.
 
 ## Coverage
 
@@ -218,16 +220,16 @@ source has more units than the library has modules: Chapter 1 and Sections 2.1, 
 * **Theorems 3.2.5–3.2.6** (generalization). Second-order smoothness is local to the candidate
   minimizer. See `ConnGouldToint.Chapter03.theorem_3_2_5_of_constraint_qualifications`,
   `ConnGouldToint.Chapter03.theorem_3_2_5` and `ConnGouldToint.Chapter03.theorem_3_2_6`.
-* **Theorem 3.2.7** (generalization). The inequality constraints can depend on the parameter,
-  and the minimizer is unique among all local minimizers in a neighbourhood. See
+* **Theorem 3.2.7** (generalization). The inequality constraints can depend on the parameter, and
+  the minimizer is unique among all local minimizers in a neighbourhood. See
   `ConnGouldToint.Chapter03.theorem_3_2_7`.
 * **Theorem 3.2.8** (correction). The statement assumes nonempty compact feasible sets and gives
   continuity of the minimum value and upper hemicontinuity of the minimizers. The minimizers need
   not be lower hemicontinuous, and without compactness the value need not be continuous. See
   `ConnGouldToint.Chapter03.theorem_3_2_8`, `ConnGouldToint.Chapter03.theorem_3_2_8_counterexample`
   and `ConnGouldToint.Chapter03.theorem_3_2_8_noncompact_value_counterexample`.
-* **Theorem 3.2.8** (generalization). The feasible sets and objective may be nonconvex, and
-  the variables and parameters may lie in arbitrary topological spaces. See
+* **Theorem 3.2.8** (generalization). The feasible sets and objective may be nonconvex, and the
+  variables and parameters may lie in arbitrary topological spaces. See
   `ConnGouldToint.Chapter03.theorem_3_2_8`.
 * **Theorem 3.2.9** (generalization). The tangent-cone inequality gives normal-cone membership
   without a constraint qualification or continuous differentiability on the feasible set. See
@@ -248,9 +250,9 @@ source has more units than the library has modules: Chapter 1 and Sections 2.1, 
   $f'(x) d + h^\circ(c(x); c'(x) d)$. It is not equal to the Clarke derivative of the composite in
   general. See `ConnGouldToint.Chapter03.corollary_3_2_13` and
   `ConnGouldToint.Chapter03.clarke_composite_equality_counterexample`.
-* **Theorem 3.2.14** (correction). The result gives strict local optimality on the domain.
-  Isolation among local minimizers can fail on a domain with isolated points accumulating
-  at the minimizer. See `ConnGouldToint.Chapter03.theorem_3_2_14`.
+* **Theorem 3.2.14** (correction). The result gives strict local optimality on the domain. Isolation
+  among local minimizers can fail on a domain with isolated points accumulating at the minimizer.
+  See `ConnGouldToint.Chapter03.theorem_3_2_14`.
 * **Theorem 3.2.14** (generalization). Affine minorants touching at $c(x)$ suffice for the
   second-order argument, so $h$ can be arbitrary. See `ConnGouldToint.Chapter03.theorem_3_2_14`.
 * **Theorem 3.2.15** (correction). The outer functions are locally Lipschitz, and an active
@@ -348,10 +350,10 @@ source has more units than the library has modules: Chapter 1 and Sections 2.1, 
   reduced curvature. See `ConnGouldToint.Chapter04.quadratic_minimum_4_4_14` and
   `ConnGouldToint.Chapter04.semidefinite_reduced_quadratic_not_unique`.
 
-* **Generalization.** The block elimination identities allow arbitrary square diagonal
-  blocks. The perturbation estimates use bounded operators on a real Banach space.
-* **Generalization.** The range-space elimination for (4.4.8)–(4.4.9) only needs
-  invertibility of the Hessian block, while the weighted projection uses positive definiteness.
+* **Generalization.** The block elimination identities allow arbitrary square diagonal blocks. The
+  perturbation estimates use bounded operators on a real Banach space.
+* **Generalization.** The range-space elimination for (4.4.8)–(4.4.9) only needs invertibility of
+  the Hessian block, while the weighted projection uses positive definiteness.
 
 **Chapter 5. Krylov Subspace Methods**
 
@@ -364,13 +366,12 @@ source has more units than the library has modules: Chapter 1 and Sections 2.1, 
 * **Lemma 5.2.1** (generalization). The nested span identities suffice for the conclusion in any
   real vector space. See `ConnGouldToint.Chapter05.lemma_5_2_1`.
 
-* **Reading.** The conjugate gradient and Lanczos iterations use totalized scalar
-  division. The defined-step and active-vector hypotheses recover the usual
-  pre-breakdown interpretation.
-* **Generalization.** The transformed and projected CG, least-squares CG, and
-  Lanczos recurrences use Hilbert-space maps and adjoints in place of matrices.
-* **Generalization.** Lemma 5.1.2 permits semidefinite curvature on the enlarged
-  span, with nonzero curvature in the new search direction.
+* **Reading.** The conjugate gradient and Lanczos iterations use totalized scalar division. The
+  defined-step and active-vector hypotheses recover the usual pre-breakdown interpretation.
+* **Generalization.** The transformed and projected CG, least-squares CG, and Lanczos recurrences
+  use Hilbert-space maps and adjoints in place of matrices.
+* **Generalization.** Lemma 5.1.2 permits semidefinite curvature on the enlarged span, with nonzero
+  curvature in the new search direction.
 
 **Chapter 6. Global Convergence of the Basic Algorithm**
 
@@ -388,22 +389,20 @@ source has more units than the library has modules: Chapter 1 and Sections 2.1, 
   follows from uniform variation of the objective and model Hessians on small trial segments. See
   `ConnGouldToint.Chapter06.theorem_6_6_4`.
 
-* **Generalization.** The trust-region, Cauchy, eigenstep, and scaling formulas
-  use real normed or inner product spaces and explicitly supplied derivatives,
-  seminorms, and operator bounds. Scalar ratios use totalized division, with
-  strictly positive predicted decrease required for a basic trust-region run.
-* **Correction.** Theorem 6.4.3 includes the initial radius in the minimum that
-  bounds all radii from below.
-* **Correction.** Lemmas 6.5.3–6.5.4 and Theorem 6.5.5 use uniform control
-  of Hessian variation along the trial segments where needed.
-* **Correction.** Theorem 6.6.3 uses nonzero model gradient or negative model
-  curvature at the current iterate. Asymptotic agreement of the Hessians in
-  AM.5 does not imply negative model curvature at a single iterate with
-  negative objective curvature.
-* **Generalization.** The second-order convergence results use explicit
-  small-radius model-error conditions and abstract curvature measures. The
-  Hessian specialization uses the infimum of the Hessian quadratic form over
-  the unit sphere.
+* **Generalization.** The trust-region, Cauchy, eigenstep, and scaling formulas use real normed or
+  inner product spaces and explicitly supplied derivatives, seminorms, and operator bounds. Scalar
+  ratios use totalized division, with strictly positive predicted decrease required for a basic
+  trust-region run.
+* **Correction.** Theorem 6.4.3 includes the initial radius in the minimum that bounds all radii
+  from below.
+* **Correction.** Lemmas 6.5.3–6.5.4 and Theorem 6.5.5 use uniform control of Hessian variation
+  along the trial segments where needed.
+* **Correction.** Theorem 6.6.3 uses nonzero model gradient or negative model curvature at the
+  current iterate. Asymptotic agreement of the Hessians in AM.5 does not imply negative model
+  curvature at a single iterate with negative objective curvature.
+* **Generalization.** The second-order convergence results use explicit small-radius model-error
+  conditions and abstract curvature measures. The Hessian specialization uses the infimum of the
+  Hessian quadratic form over the unit sphere.
 
 **Chapter 7. The Trust-Region Subproblem**
 
@@ -457,29 +456,28 @@ source has more units than the library has modules: Chapter 1 and Sections 2.1, 
   text suggests when the PCG curvature vanishes. The physical residual is checked before stopping.
   See `ConnGouldToint.Chapter07.algorithm_7_5_2`.
 
-* **Equation (7.2.1), Theorem 7.2.1 and Corollary 7.2.2** (generalization). The model and
-  multiplier conditions apply to a bounded symmetric operator on a real inner-product space. The
-  uniqueness clause uses coercivity, which agrees with positive definiteness in finite
-  dimensions. See `ConnGouldToint.Chapter07.theorem_7_2_1` and
-  `ConnGouldToint.Chapter07.corollary_7_2_2`.
+* **Equation (7.2.1), Theorem 7.2.1 and Corollary 7.2.2** (generalization). The model and multiplier
+  conditions apply to a bounded symmetric operator on a real inner-product space. The uniqueness
+  clause uses coercivity, which agrees with positive definiteness in finite dimensions. See
+  `ConnGouldToint.Chapter07.theorem_7_2_1` and `ConnGouldToint.Chapter07.corollary_7_2_2`.
 * **Theorem 7.2.1** (reading). The radius is assumed positive. See
   `ConnGouldToint.Chapter07.theorem_7_2_1`.
 * **Corollary 7.2.2** (reading). The radius is assumed positive. See
   `ConnGouldToint.Chapter07.corollary_7_2_2`.
 
-* **Shifted step, secular function and Algorithm 7.3.1** (reading). The inverse step in the
-  display after (7.3.1) uses total inversion. The secular residual and Newton map use total
-  division, and the factorization update accepts an injective operator factor and its adjoint.
-  The convergence statements impose the relevant nondegeneracy separately. See
+* **Shifted step, secular function and Algorithm 7.3.1** (reading). The inverse step in the display
+  after (7.3.1) uses total inversion. The secular residual and Newton map use total division, and
+  the factorization update accepts an injective operator factor and its adjoint. The convergence
+  statements impose the relevant nondegeneracy separately. See
   `ConnGouldToint.Chapter07.shiftedStep` and `ConnGouldToint.Chapter07.algorithm_7_3_1_step`.
 * **Algorithm 7.3.4 and Theorem 7.3.4** (reading). The safeguarded recurrence is open and takes
   explicit initial bracket and lower-bound estimates, with a separate zero-gradient branch. The
-  interior minimizer test also covers a compatible feasible solve with a semidefinite Hessian.
-  See `ConnGouldToint.Chapter07.moreSorensenSafeguardedIterates` and
+  interior minimizer test also covers a compatible feasible solve with a semidefinite Hessian. See
+  `ConnGouldToint.Chapter07.moreSorensenSafeguardedIterates` and
   `ConnGouldToint.Chapter07.moreSorensen_interior_solution_of_unshifted_solve`.
 * **Lemmas 7.3.5 and 7.3.6** (generalization). The model-value estimates compare against any
-  feasible step and require a nonnegative multiplier. The stopping-test declarations combine
-  those estimates with radius factors. See `ConnGouldToint.Chapter07.lemma_7_3_5` and
+  feasible step and require a nonnegative multiplier. The stopping-test declarations combine those
+  estimates with radius factors. See `ConnGouldToint.Chapter07.lemma_7_3_5` and
   `ConnGouldToint.Chapter07.lemma_7_3_6`.
 * **Lemma 7.3.2** (correction). The secular values of the Newton iterates are nonpositive, not
   negative, because Newton's method can reach the root exactly. See
@@ -495,10 +493,10 @@ source has more units than the library has modules: Chapter 1 and Sections 2.1, 
   same model value, so the rule needs a tie convention. See
   `ConnGouldToint.Chapter07.moreSorensen_boundary_correction_tie`.
 
-* **Algorithms 7.3.3 and 7.3.6** (reading). The bracket lemmas state the exact branch
-  inequalities needed to preserve a multiplier. The algorithm with a known leftmost eigenvalue
-  is a classical first-stop function, with an explicit perturbation-gap hypothesis for the
-  Newton branch and deterministic correction when the exact threshold is feasible. See
+* **Algorithms 7.3.3 and 7.3.6** (reading). The bracket lemmas state the exact branch inequalities
+  needed to preserve a multiplier. The algorithm with a known leftmost eigenvalue is a classical
+  first-stop function, with an explicit perturbation-gap hypothesis for the Newton branch and
+  deterministic correction when the exact threshold is feasible. See
   `ConnGouldToint.Chapter07.algorithm_7_3_3_preserves_multiplier` and
   `ConnGouldToint.Chapter07.algorithm_7_3_6_returns_easy`.
 * **Algorithm 7.3.2** (reading). The bracket choices that the source leaves open are midpoints. See
@@ -532,43 +530,43 @@ source has more units than the library has modules: Chapter 1 and Sections 2.1, 
   on the full matrix. See
   `ConnGouldToint.Chapter07.failedCholeskyPivot_full_residual_counterexample`.
 
-* **Theorem 7.3.4 and Algorithm 7.3.4, Step 3b(iii)** (reading). The computed hard-case vector
-  limit uses deterministic magnitude-based LINPACK signs and a fixed rule selecting the
-  positive-square-root boundary root on a tie. The step converges along above-pole trials, and
-  the intermediate sign vector stabilizes for shifts approaching the pole from the right. See
+* **Theorem 7.3.4 and Algorithm 7.3.4, Step 3b(iii)** (reading). The computed hard-case vector limit
+  uses deterministic magnitude-based LINPACK signs and a fixed rule selecting the
+  positive-square-root boundary root on a tie. The step converges along above-pole trials, and the
+  intermediate sign vector stabilizes for shifts approaching the pole from the right. See
   `ConnGouldToint.Chapter07.linpackShiftedSigns_eventually_constant` and
   `ConnGouldToint.Chapter07.moreSorensen_computed_hard_matrix_run_vector_limit`.
 
 * **Equation (7.3.16) and Theorem 7.3.4** (reading). The Euclidean curvature convergence uses
-  explicit eventual Cholesky and greedy sign certificates. The abstract hard-case matrix run
-  gives model-value convergence and optimality of limit points. See
+  explicit eventual Cholesky and greedy sign certificates. The abstract hard-case matrix run gives
+  model-value convergence and optimality of limit points. See
   `ConnGouldToint.Chapter07.linpackEuclideanCurvature_tendsto` and
   `ConnGouldToint.Chapter07.moreSorensen_hard_matrix_run`.
 * **Section 7.3.7, LINPACK sign rule** (correction). The certificates use the rule $\sigma$, which
   compares the magnitudes $|1 - b|$ and $|-1 - b|$. The printed comparison of the signed candidates
   always selects $v_i = 1$. See `ConnGouldToint.Chapter07.linpackSign`.
 
-* **Equations (7.4.1)–(7.4.4)** (reading). The norm and feasible set use the total real square
-  root, while their minimizer equivalences impose the positive-definite metric or invertible
-  congruence. The intrinsic equivalent problem chooses the positive square root for the
-  coordinate change. See `ConnGouldToint.Chapter07.isMinOn_weightedTrustRegion_iff_scaled` and
+* **Equations (7.4.1)–(7.4.4)** (reading). The norm and feasible set use the total real square root,
+  while their minimizer equivalences impose the positive-definite metric or invertible congruence.
+  The intrinsic equivalent problem chooses the positive square root for the coordinate change. See
+  `ConnGouldToint.Chapter07.isMinOn_weightedTrustRegion_iff_scaled` and
   `ConnGouldToint.Chapter07.isMinOn_weightedTrustRegion_iff_congruence`.
-* **Theorem 7.4.1** (generalization). The multiplier statement also gives uniqueness under
-  positive definiteness of the shifted Hessian. See `ConnGouldToint.Chapter07.theorem_7_4_1`.
+* **Theorem 7.4.1** (generalization). The multiplier statement also gives uniqueness under positive
+  definiteness of the shifted Hessian. See `ConnGouldToint.Chapter07.theorem_7_4_1`.
 * **Theorem 7.4.1** (correction). The statement requires $\Delta > 0$, as in Section 7.2. At
   $\Delta = 0$ the only feasible point is $0$, and the shifted system has no solution when
   $g \neq 0$. See `ConnGouldToint.Chapter07.theorem_7_4_1`.
 
 * **Equation (7.7.12)** (generalization). The matrix product is defined for arbitrary factors.
-  Positive definiteness uses invertible outer factors and a positive-definite middle factor,
-  without the permutation, triangular or block restrictions. See
+  Positive definiteness uses invertible outer factors and a positive-definite middle factor, without
+  the permutation, triangular or block restrictions. See
   `ConnGouldToint.Chapter07.modifiedAbsoluteValuePreconditioner_posDef`.
 * **Algorithm 7.7.1** (reading). A classical first-stop function describes the Newton loop. It
-  starts from zero for a positive-definite model whose unshifted step lies outside the region,
-  and it selects a coordinate eigenvector and one root in the compatible singular branch. The
-  return theorem uses positive tolerances, gives an exact minimizer or a radius-tolerance step,
-  and treats minimum-index selection separately. See `ConnGouldToint.Chapter07.algorithm_7_7_1`
-  and `ConnGouldToint.Chapter07.algorithm_7_7_1_returns`.
+  starts from zero for a positive-definite model whose unshifted step lies outside the region, and
+  it selects a coordinate eigenvector and one root in the compatible singular branch. The return
+  theorem uses positive tolerances, gives an exact minimizer or a radius-tolerance step, and treats
+  minimum-index selection separately. See `ConnGouldToint.Chapter07.algorithm_7_7_1` and
+  `ConnGouldToint.Chapter07.algorithm_7_7_1_returns`.
 
 * **Explicit nondegeneracy.** Lemma 7.5.3 makes the nondegenerate gradient and leading block
   assumptions explicit and includes the initial iteration. See
@@ -659,20 +657,19 @@ source has more units than the library has modules: Chapter 1 and Sections 2.1, 
 * **Equations (8.1.11)–(8.1.18)** (generalization). The dual and bidual formulas use real inner-
   product spaces and bounded operators. The definitions admit arbitrary real-valued denominator
   functions and include the zero direction through total division; the comparison theorems state
-  their denominator bounds separately. The dual and bidual comparison does not require symmetry
-  of the operator. See `ConnGouldToint.Chapter08.dualNorm` and
+  their denominator bounds separately. The dual and bidual comparison does not require symmetry of
+  the operator. See `ConnGouldToint.Chapter08.dualNorm` and
   `ConnGouldToint.Chapter08.theorem_8_1_7`.
-* **Lemma 8.1.1 and Theorems 8.1.2–8.1.5** (reading). The directional statements use explicit
-  norm comparison, curvature-error, decrease and filter-bound hypotheses. The separate reduced-
-  matrix statements transfer directional conclusions through a linear map whose normalized
-  nonzero images lie in the direction set. See
-  `ConnGouldToint.Chapter08.lemma_8_1_1_on_curvatureDirections` and
+* **Lemma 8.1.1 and Theorems 8.1.2–8.1.5** (reading). The directional statements use explicit norm
+  comparison, curvature-error, decrease and filter-bound hypotheses. The separate reduced- matrix
+  statements transfer directional conclusions through a linear map whose normalized nonzero images
+  lie in the direction set. See `ConnGouldToint.Chapter08.lemma_8_1_1_on_curvatureDirections` and
   `ConnGouldToint.Chapter08.theorem_8_1_3_matrix`.
-* **Equations (8.1.36)–(8.1.50) and Theorems 8.1.10–8.1.12** (reading). The modified Cauchy
-  results take directional derivative and curvature bounds as premises. The first accepted step
-  is characterized using failure of the acceptance test at earlier steps. The scaled Cauchy
-  result assumes a direction attaining the dual slope, and the parameter corollary gives an
-  explicit constant. See `ConnGouldToint.Chapter08.theorem_8_1_10` and
+* **Equations (8.1.36)–(8.1.50) and Theorems 8.1.10–8.1.12** (reading). The modified Cauchy results
+  take directional derivative and curvature bounds as premises. The first accepted step is
+  characterized using failure of the acceptance test at earlier steps. The scaled Cauchy result
+  assumes a direction attaining the dual slope, and the parameter corollary gives an explicit
+  constant. See `ConnGouldToint.Chapter08.theorem_8_1_10` and
   `ConnGouldToint.Chapter08.corollary_8_1_11`.
 * **Theorem 8.1.4** (reading). First-order convergence of the criticality measure is taken as an
   input, as supplied by Section 8.1.2. See `ConnGouldToint.Chapter08.theorem_8_1_4`.
@@ -693,28 +690,27 @@ source has more units than the library has modules: Chapter 1 and Sections 2.1, 
   strict upper threshold on the infimum. See `ConnGouldToint.Chapter08.hilbertRayleighFloor` and
   `ConnGouldToint.Chapter08.exists_unit_direction_below_of_hilbertRayleighFloor_lt`.
 
-* **Equation (8.4.9) and Lemma 8.4.1** (generalization). The curvature envelope uses a supremum
-  over general model regions, with boundedness and nonemptiness explicit in its specification.
-  The gradient equivalence uses the abstract relative error bound with constant less than one.
-  See `ConnGouldToint.Chapter08.runningModelCurvature_spec` and
-  `ConnGouldToint.Chapter08.lemma_8_4_1`.
-* **Theorems 8.4.2–8.4.5** (reading). The results use explicit single-iteration error and
-  decrease bounds as algorithm inputs. The run theorems take a positive monotone envelope, a
-  positive success margin, and the radius-update bound as needed. See
-  `ConnGouldToint.Chapter08.theorem_8_4_2` and `ConnGouldToint.Chapter08.theorem_8_4_5`.
-* **Theorems 8.4.6–8.4.8** (reading). The first-order results take frequent small model
-  gradients as an input and use a representative of the objective gradient. The strong first-
-  order convergence result uses AM.4f and does not require infinitely many successful steps. The
-  local convergence theorem uses whole-run criticality, a lower bound on the Hessian at the
-  limit, and directional model curvature near the limit. See
-  `ConnGouldToint.Chapter08.theorem_8_4_7` and `ConnGouldToint.Chapter08.theorem_8_4_8`.
+* **Equation (8.4.9) and Lemma 8.4.1** (generalization). The curvature envelope uses a supremum over
+  general model regions, with boundedness and nonemptiness explicit in its specification. The
+  gradient equivalence uses the abstract relative error bound with constant less than one. See
+  `ConnGouldToint.Chapter08.runningModelCurvature_spec` and `ConnGouldToint.Chapter08.lemma_8_4_1`.
+* **Theorems 8.4.2–8.4.5** (reading). The results use explicit single-iteration error and decrease
+  bounds as algorithm inputs. The run theorems take a positive monotone envelope, a positive success
+  margin, and the radius-update bound as needed. See `ConnGouldToint.Chapter08.theorem_8_4_2` and
+  `ConnGouldToint.Chapter08.theorem_8_4_5`.
+* **Theorems 8.4.6–8.4.8** (reading). The first-order results take frequent small model gradients as
+  an input and use a representative of the objective gradient. The strong first- order convergence
+  result uses AM.4f and does not require infinitely many successful steps. The local convergence
+  theorem uses whole-run criticality, a lower bound on the Hessian at the limit, and directional
+  model curvature near the limit. See `ConnGouldToint.Chapter08.theorem_8_4_7` and
+  `ConnGouldToint.Chapter08.theorem_8_4_8`.
 * **Theorem 8.4.8** (correction). Eventual model convexity is required on every trial segment from
   iterates in a neighborhood of the limit point, not only along the convergent subsequence. See
   `ConnGouldToint.Chapter08.theorem_8_4_8`.
 
-* **Equations (8.5.1)–(8.5.5) and Theorem 8.5.1** (generalization). The composition and chain
-  rules use Fréchet derivatives on real normed spaces. The pointwise Hessian estimate uses
-  separate bounds for the constituent derivatives and the product maximum norm. See
+* **Equations (8.5.1)–(8.5.5) and Theorem 8.5.1** (generalization). The composition and chain rules
+  use Fréchet derivatives on real normed spaces. The pointwise Hessian estimate uses separate bounds
+  for the constituent derivatives and the product maximum norm. See
   `ConnGouldToint.Chapter08.second_fderiv_compositeObjective` and
   `ConnGouldToint.Chapter08.theorem_8_5_1_hessian`.
 * **Theorems 8.5.1 and 8.5.2(i)** (reading). The agreement of the inner model with $u$ in value and
@@ -781,14 +777,14 @@ source has more units than the library has modules: Chapter 1 and Sections 2.1, 
   block of rejected iterations. See `ConnGouldToint.Chapter09.theorem_9_5_2`.
 
 * **Generalization.** The conditional-model validity and slope/Hessian bounds use Fréchet
-  derivatives on real normed spaces. The Hessian estimate also has a centered difference
-  variant with the Hessian difference bounded relative to the model center.
+  derivatives on real normed spaces. The Hessian estimate also has a centered difference variant
+  with the Hessian difference bounded relative to the model center.
 * **Reading.** Equations (9.1.5) and (9.4.4) use a totalized ratio and abstract nodal families,
   respectively. The infinite first-order refinement trace requires positive model slopes.
-* **Reading.** Theorem 9.4.3 uses a simplex of lattice points and explicit bounds for
-  products of one-dimensional Lagrange factors. The book maximizes successive pivots.
-* **Correction.** The weight on all prior models is the product of the recent memory weights.
-  The geometric-series expression in (9.5.8) is an upper bound. See
+* **Reading.** Theorem 9.4.3 uses a simplex of lattice points and explicit bounds for products of
+  one-dimensional Lagrange factors. The book maximizes successive pivots.
+* **Correction.** The weight on all prior models is the product of the recent memory weights. The
+  geometric-series expression in (9.5.8) is an upper bound. See
   `ConnGouldToint.Chapter09.theorem_9_5_1`.
 
 **Chapter 10. Algorithmic Extensions**
@@ -835,16 +831,16 @@ source has more units than the library has modules: Chapter 1 and Sections 2.1, 
   `ConnGouldToint.Chapter10.internalDoubling_unbounded_inner_counterexample` and
   `ConnGouldToint.Chapter10.exists_cappedInternalDoublingTrace`.
 
-* **Reading.** The nonmonotone ratio is totalized at zero denominators. The decrease proof
-  assumes positive predicted decrease at the trial and allows the historical sum to vanish.
-* **Generalization.** The structured trust-region definitions allow arbitrary element
-  domains for the separable sum and seminorms on inner-product spaces for projected regions.
-* **Partial translation.** Theorem 10.3.1 proves convergence from an abstract decrease
-  trace and compact containment. The local declaration proves convergence itself.
-* **Generalization.** Theorems 10.4.2 and 10.4.3 use explicit agreement, decrease, and
-  trial-error bounds on a normed-space trace.
-* **Reading.** Lemma 10.6.1 takes vanishing tolerances and the eventual negative model
-  curvature margin as explicit premises. The geometric schedule supplies vanishing tolerances.
+* **Reading.** The nonmonotone ratio is totalized at zero denominators. The decrease proof assumes
+  positive predicted decrease at the trial and allows the historical sum to vanish.
+* **Generalization.** The structured trust-region definitions allow arbitrary element domains for
+  the separable sum and seminorms on inner-product spaces for projected regions.
+* **Partial translation.** Theorem 10.3.1 proves convergence from an abstract decrease trace and
+  compact containment. The local declaration proves convergence itself.
+* **Generalization.** Theorems 10.4.2 and 10.4.3 use explicit agreement, decrease, and trial-error
+  bounds on a normed-space trace.
+* **Reading.** Lemma 10.6.1 takes vanishing tolerances and the eventual negative model curvature
+  margin as explicit premises. The geometric schedule supplies vanishing tolerances.
 
 **Chapter 11. Nonsmooth Problems**
 
@@ -875,16 +871,16 @@ source has more units than the library has modules: Chapter 1 and Sections 2.1, 
   $c(x) + c'(x) s + r(x, i, s)$ lies in the domain where $h$ is Lipschitz. See
   `ConnGouldToint.Chapter11.compositeTaylorModel_domain_counterexample`.
 
-* **Generalization.** The steepest Clarke direction, least slope, and minimum-norm
-  subgradient estimates work in a real Hilbert space.
-* **Correction.** Algorithm 11.3.1 also uses the capped expansion bound from (11.1.16).
-  The optional correction abstracts Algorithms 15.3.1 and 16.2.1 over the two models.
-* **Generalization.** Theorem 11.4.1 and Corollary 11.4.2 use the dual condition for
-  monotone seminorms. The active affine-gradient hull formula in Theorem 11.4.3 works
-  in a real Hilbert space.
-* **Partial translation.** Theorem 11.5.1 gives normalized error and agreement estimates.
-  Regularity for the directional statement is an explicit premise. The book also asserts
-  continuity of the model family and compactness of the parameter set.
+* **Generalization.** The steepest Clarke direction, least slope, and minimum-norm subgradient
+  estimates work in a real Hilbert space.
+* **Correction.** Algorithm 11.3.1 also uses the capped expansion bound from (11.1.16). The optional
+  correction abstracts Algorithms 15.3.1 and 16.2.1 over the two models.
+* **Generalization.** Theorem 11.4.1 and Corollary 11.4.2 use the dual condition for monotone
+  seminorms. The active affine-gradient hull formula in Theorem 11.4.3 works in a real Hilbert
+  space.
+* **Partial translation.** Theorem 11.5.1 gives normalized error and agreement estimates. Regularity
+  for the directional statement is an explicit premise. The book also asserts continuity of the
+  model family and compactness of the parameter set.
 
 **Chapter 12. Projection Methods for Convex Constraints**
 

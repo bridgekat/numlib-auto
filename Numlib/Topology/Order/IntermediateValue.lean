@@ -22,9 +22,10 @@ $$\sum_j \delta_j \, u(x_j) = u(\eta) \sum_j \delta_j.$$
 This is the *discrete mean value theorem*, Theorem 9.1 of [quarteroni2000numerical]. It turns a
 quadrature error written as a sum of panel errors $\sum_j c \, f^{(k)}(\xi_j)$ into a single value
 $m \, c \, f^{(k)}(\xi)$, which is a step of every composite error formula
-(`Numlib.Approximation.NewtonCotes` and `Numlib.Analysis.SpecialFunctions.EulerMaclaurin`). The file
-also gives the intermediate value theorem in the form used to locate roots: a continuous real
-function that changes sign between $u < v$ has a root in $(u, v)$.
+(`Numlib.Approximation.Quadrature.NewtonCotes` and
+`Numlib.Analysis.SpecialFunctions.EulerMaclaurin`). The file also gives the intermediate value
+theorem in the form used to locate roots: a continuous real function that changes sign between
+$u < v$ has a root in $(u, v)$.
 
 ## Main results
 

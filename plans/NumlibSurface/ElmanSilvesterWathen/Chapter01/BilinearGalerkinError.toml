@@ -1,5 +1,4 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
-desc = "Sum the physical local estimates, extend the bounds to weak H², and apply Galerkin best approximation."
 
 [[node]]
 id = "PoissonConvexQuadrilateralMesh.BilinearBounds"

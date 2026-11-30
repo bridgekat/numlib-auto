@@ -6,7 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangleCellDivergence
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleVertexPaths
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleEdgeResidual
 
-/-! # Physical macroelement interface fluxes -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Physical macroelement interface fluxes
+
+This module accompanies Chapter 3 of [elman2014finite]. The oriented flux of smooth component
+functions on a rectangular incidence.
+-/
 
 open EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace
 

@@ -17,8 +17,8 @@ import Numlib.Analysis.Sobolev.WeakDeriv
 Let $\Omega$ be an open set in a real normed space $E$ with a measure $\mu$, let
 $k \in \mathbb{N} \cup \{\infty\}$ and $p \in [0, \infty]$; most results assume $p \ge 1$. A
 function $f : E \to F$ belongs to the **Sobolev space** $W^{k,p}(\Omega)$ if $f \in L^p(\Omega)$
-and, for every order $n \le k$, $f$ has a weak derivative $D^n f$ of order $n$ on $\Omega$ that
-lies in $L^p(\Omega)$. This is Definition 7.2.2 of [han2009theoretical]. The file defines this
+and, for every order $n \le k$, $f$ has a weak derivative $D^n f$ of order $n$ on $\Omega$ that lies
+in $L^p(\Omega)$. This is Definition 7.2.2 of [han2009theoretical]. The file defines this
 membership, the norm
 $$\|f\|_{k,p,\Omega} = \Bigl(\sum_{n=0}^{k} \|D^n f\|_{L^p(\Omega)}^p\Bigr)^{1/p}$$
 and the seminorm $|f|_{k,p,\Omega} = \|D^k f\|_{L^p(\Omega)}$, and it proves that $W^{k,p}(\Omega)$
@@ -77,10 +77,10 @@ and $C^n$ domains are the two named cases.
 * As a consequence, for $k \ge 2$ and $\dim E \ge 2$ the norm `sobolevNorm f k 2 Ω μ` is not an
   inner-product norm, because the operator norm on $n$-linear maps with $n \ge 2$ on a space of
   dimension at least $2$ is not one. For $k \le 1$ or $\dim E \le 1$ it is an inner-product norm.
-* The module `Numlib.Analysis.Sobolev.MultiIndex` indexes the derivatives by multi-indices, and so
-  has the book's own norm and, at $p = 2$, its inner product. The comparison is
-  `MemSobolev.memSobolevMultiIndex`. The space, the norm and the completeness do not need it; it is
-  needed for $H^k(\Omega)$ to be a Hilbert space, Corollary 7.2.4 of [han2009theoretical].
+* The module `Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex` indexes the derivatives by
+  multi-indices, and so has the book's own norm and, at $p = 2$, its inner product. The comparison
+  is `MemSobolev.memSobolevMultiIndex`. The space, the norm and the completeness do not need it; it
+  is needed for $H^k(\Omega)$ to be a Hilbert space, Corollary 7.2.4 of [han2009theoretical].
 -/
 
 open Filter MeasureTheory Set TopologicalSpace

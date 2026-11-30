@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.SmoothNaturalOutletFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesNaturalBoundaryFlux
 
-/-! # Fitted outlet lifts on an exposed natural boundary region -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Fitted outlet lifts on an exposed natural boundary region
+
+This module accompanies Chapter 3 of [elman2014finite]. A positive-measure open region meeting only
+the natural boundary supplies a smooth ambient velocity with strictly positive total flux.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

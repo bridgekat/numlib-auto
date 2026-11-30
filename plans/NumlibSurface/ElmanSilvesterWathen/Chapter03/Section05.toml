@@ -65,13 +65,6 @@ id = 'stokesStabilized_pencilSpectrum_bounds'
 source = 'elman2014finite, §3.5.2, algebraic bounds in (3.190)–(3.191)'
 
 [[node]]
-id = 'hpMixedStokesStability'
-kind = 'theorem'
-desc = 'Define hp-uniform stability as a positive discrete velocity–pressure inf-sup bound independent of both cell size and polynomial degree. Plan the cited Q_k–P_{−(k−1)} result for k≥2 on the mesh classes for which the cited supporting result holds, using discontinuous total-degree pressure and a fixed pressure gauge.'
-source = 'elman2014finite, Chapter 3 discussion following §3.5'
-deps = ["continuousStokesInfSup"]
-
-[[node]]
 id = 'stokesComponentStiffness_scaling'
 source = 'elman2014finite, Theorem 3.21, (3.157), scalar-to-vector transfer'
 

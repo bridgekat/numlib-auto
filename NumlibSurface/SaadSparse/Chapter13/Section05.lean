@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Multigrid.TwoGrid
+import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.TwoGrid
 import NumlibSurface.SaadSparse.Chapter13.Section04
 
 /-!
@@ -18,11 +18,12 @@ $\mathcal{T}_h = \operatorname{Ran}(T_h^H)$ is its $A_h$-orthogonal complement, 
 is their direct sum. Theorem 13.3 says that one coarse-grid correction followed by one smoothing
 step contracts the $A_h$-norm of the error by the factor $\sqrt{1 - \alpha/\beta}$.
 
-The proofs specialize `Numlib.Multigrid.TwoGrid`, whose hypotheses `Multigrid.IsSmootherWith` and
-`Multigrid.IsApproximationWith` are (13.62) and (13.63) for an abstract dual pair of seminorms. This
-module adds the concrete pair of the book, $\|x\|_D = (Dx, x)^{1/2}$ and
-$\|y\|_{D^{-1}} = (D^{-1}y, y)^{1/2}$ with $D = \operatorname{diag}(A)$, and proves that it is a
-dual pair, by the Cauchy–Schwarz inequality in the $D$-inner product.
+The proofs specialize `Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.TwoGrid`, whose hypotheses
+`Multigrid.IsSmootherWith` and `Multigrid.IsApproximationWith` are (13.62) and (13.63) for an
+abstract dual pair of seminorms. This module adds the concrete pair of the book,
+$\|x\|_D = (Dx, x)^{1/2}$ and $\|y\|_{D^{-1}} = (D^{-1}y, y)^{1/2}$ with
+$D = \operatorname{diag}(A)$, and proves that it is a dual pair, by the Cauchy–Schwarz inequality in
+the $D$-inner product.
 
 ## Main definitions
 
@@ -94,22 +95,21 @@ dual pair, by the Cauchy–Schwarz inequality in the $D$-inner product.
 
 ## Deviations from the source
 
-* **Example 13.7** (scope). `SaadSparse.Chapter13.example_13_7` proves the exact pointwise
-  formula for every fine mode. `SaadSparse.Chapter13.example_13_7_smul` identifies the same-
-  index coarse mode only within the coarse index range.
-  `SaadSparse.Chapter13.example_13_7_le_half` gives a uniform bound over the oscillatory half.
+* **Example 13.7** (scope). `SaadSparse.Chapter13.example_13_7` proves the exact pointwise formula
+  for every fine mode. `SaadSparse.Chapter13.example_13_7_smul` identifies the same- index coarse
+  mode only within the coarse index range. `SaadSparse.Chapter13.example_13_7_le_half` gives a
+  uniform bound over the oscillatory half.
 * **(13.62) and (13.63)** (reading). The predicates express one level at a time, so level-
-  independent constants are supplied by their applications.
-  `SaadSparse.Chapter13.equation_13_63` uses a coarse witness for the minimum bound and uses the
-  same variable under the prolongation.
-* **Theorem 13.3** (hypotheses and generalization). `SaadSparse.Chapter13.theorem_13_3_le`
-  requires strictly fewer coarse unknowns to ensure a nonzero oscillatory subspace. The norm
-  bound is stated pointwise with $\alpha\ge0$. `SaadSparse.Chapter13.theorem_13_3_cycle` extends
-  the bound to arbitrary pre-smoothing and at least one post-smoothing step.
+  independent constants are supplied by their applications. `SaadSparse.Chapter13.equation_13_63`
+  uses a coarse witness for the minimum bound and uses the same variable under the prolongation.
+* **Theorem 13.3** (hypotheses and generalization). `SaadSparse.Chapter13.theorem_13_3_le` requires
+  strictly fewer coarse unknowns to ensure a nonzero oscillatory subspace. The norm bound is stated
+  pointwise with $\alpha\ge0$. `SaadSparse.Chapter13.theorem_13_3_cycle` extends the bound to
+  arbitrary pre-smoothing and at least one post-smoothing step.
 * **Example 13.8** (generalization). `SaadSparse.Chapter13.example_13_8_of_le` uses any relative
-  quadratic-form upper bound. `SaadSparse.Chapter13.example_13_8` gives the inequality for all
-  real $\omega$, with `SaadSparse.Chapter13.example_13_8_pos` separately establishing $\alpha>0$
-  in the source's range.
+  quadratic-form upper bound. `SaadSparse.Chapter13.example_13_8` gives the inequality for all real
+  $\omega$, with `SaadSparse.Chapter13.example_13_8_pos` separately establishing $\alpha>0$ in the
+  source's range.
 * **Equation (13.61)** (correction). The book's last equality reads
   $\mathcal{T}_h = \operatorname{Null}(I_h^H)$, without the factor $A_h$; this is false, and
   $\mathcal{T}_h = \operatorname{Null}(I_h^H A_h)$. See `SaadSparse.Chapter13.equation_13_61` and

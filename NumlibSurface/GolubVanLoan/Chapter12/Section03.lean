@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Matrix.Order
 import Numlib.Analysis.Matrix.SingularValues
-import Numlib.LinearAlgebra.Matrix.Cholesky
+import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
 import Numlib.LinearAlgebra.Matrix.Kronecker.Spectral
 import Numlib.LinearAlgebra.Matrix.KroneckerApprox
-import Numlib.LinearAlgebra.Matrix.QR
+import Numlib.LinearAlgebra.Matrix.Decomposition.QR
 import NumlibSurface.GolubVanLoan.Chapter01.Section03
 
 /-!

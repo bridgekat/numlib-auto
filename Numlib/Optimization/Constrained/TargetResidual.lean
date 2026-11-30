@@ -6,7 +6,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Numlib.Analysis.Calculus.MultivariateTaylor.Remainder
-import Numlib.Analysis.InnerProductSpace.HalfNormSqDeriv
+import Numlib.Analysis.InnerProductSpace.Calculus.HalfNormSqDeriv
 import Numlib.Optimization.Constrained
 import Numlib.Optimization.Optimality.ConstrainedMeasure
 

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Introduction
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.MeanValue
-import Numlib.Analysis.Calculus.ClosedOneForm
+import Numlib.Analysis.Calculus.VectorField.ClosedOneForm
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!

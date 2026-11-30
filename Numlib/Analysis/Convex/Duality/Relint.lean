@@ -6,7 +6,7 @@ import Numlib.Analysis.Convex.Duality.Exact
 import Numlib.Analysis.Convex.Duality.Ops
 import Numlib.Analysis.Convex.Recession.Closedness
 import Numlib.Analysis.Convex.Recession.Conjugate
-import Numlib.Analysis.Convex.RelativeInterior
+import Numlib.Analysis.Convex.Set.RelativeInterior
 
 /-!
 # The relative-interior constraint qualification

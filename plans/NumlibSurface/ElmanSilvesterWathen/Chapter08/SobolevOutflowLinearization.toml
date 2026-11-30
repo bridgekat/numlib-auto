@@ -1,5 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter08'
-
-[[node]]
-id = 'stabilizedLinearization_bounds_of_outflow'
-source = 'elman2014finite, (8.50) and Proposition 8.1, positive physical outward transport'

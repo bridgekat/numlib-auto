@@ -2,10 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.InverseEigenvalue
-import Numlib.Eigen.Perturbation
-import Numlib.Eigen.QRAlgorithm
-import Numlib.Eigen.RayleighQuotientIteration
+import Numlib.LinearAlgebra.Eigenspace.InverseEigenvalue
+import Numlib.Analysis.Normed.Operator.Spectrum.Perturbation
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighQuotientIteration
 import NumlibSurface.GolubVanLoan.Chapter02.Section05
 import NumlibSurface.GolubVanLoan.Chapter07.Section03
 import NumlibSurface.GolubVanLoan.Chapter08.Section01
@@ -25,9 +25,12 @@ iteration (8.2.6) with its cubic convergence for $n = 2$ ((8.2.7)), the converge
 iteration to a dominant invariant subspace (Theorem 8.2.2), and the convergence of the QR iteration
 to diagonal form (§8.2.5).
 
-The proofs specialize the backbone modules `Numlib.Eigen.PowerMethod`,
-`Numlib.Eigen.InvariantSubspace`, `Numlib.Eigen.QRAlgorithm` and
-`Numlib.Eigen.RayleighQuotientIteration`, and use the power method and orthogonal iteration of §7.3.
+The proofs specialize the backbone modules
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod`,
+`Numlib.LinearAlgebra.Eigenspace.InvariantSubspace`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighQuotientIteration`, and use the power method
+and orthogonal iteration of §7.3.
 
 ## Main definitions
 
@@ -83,24 +86,22 @@ The proofs specialize the backbone modules `Numlib.Eigen.PowerMethod`,
 
 ## Deviations from the source
 
-* **§8.2.1, residual error estimate** (reading).
-  `GolubVanLoan.Chapter08.powerMethod_residual_bound` proves the factor-one estimate as well as
-  the printed $\sqrt2$ estimate.
-* **§8.2.2–§8.2.3** (reading). `GolubVanLoan.Chapter08.inverseIteration_expansion` requires a
-  shift outside the spectrum. `GolubVanLoan.Chapter08.rayleighQuotientIteration` is total at a
-  singular shifted solve. The residual minimizer theorem applies to nonsymmetric real $A$ as
-  well.
+* **§8.2.1, residual error estimate** (reading). `GolubVanLoan.Chapter08.powerMethod_residual_bound`
+  proves the factor-one estimate as well as the printed $\sqrt2$ estimate.
+* **§8.2.2–§8.2.3** (reading). `GolubVanLoan.Chapter08.inverseIteration_expansion` requires a shift
+  outside the spectrum. `GolubVanLoan.Chapter08.rayleighQuotientIteration` is total at a singular
+  shifted solve. The residual minimizer theorem applies to nonsymmetric real $A$ as well.
 * **Theorem 8.2.2, final line of the proof** (typo). The theorem's bound and Lean both contain
   $1/\sqrt{1-d_0^2}$. The source proof's final line omits the square root.
 * **§8.2.5, subspace and diagonal convergence** (reading).
-  `GolubVanLoan.Chapter08.orthogonalIteration_gap_le_of_forall` gives the explicit finite-step
-  gap estimate. `GolubVanLoan.Chapter08.qrIterate_tendsto_diagonal` uses canonical QR from the
-  identity basis, assumes nonzero eigenvalues, and specifies each diagonal limit.
+  `GolubVanLoan.Chapter08.orthogonalIteration_gap_le_of_forall` gives the explicit finite-step gap
+  estimate. `GolubVanLoan.Chapter08.qrIterate_tendsto_diagonal` uses canonical QR from the identity
+  basis, assumes nonzero eigenvalues, and specifies each diagonal limit.
 * **Equations (8.2.1)–(8.2.2)** (generalization). The source takes $U_0$ orthogonal. The similarity
   $T_k = (U_0 \cdots U_k)^T A (U_0 \cdots U_k)$ and the symmetry of $T_k$ hold for every $U_0$, and
   the $R_k$ need not be upper triangular. See `GolubVanLoan.Chapter08.equation_8_2_2`.
-* **Proof of Theorem 8.2.1** (typo). The final bound uses the maximum of $|\lambda_1-\lambda_i|$,
-  as in (8.2.5). The proof prints $\lambda_n$ inside that maximum. See
+* **Proof of Theorem 8.2.1** (typo). The final bound uses the maximum of $|\lambda_1-\lambda_i|$, as
+  in (8.2.5). The proof prints $\lambda_n$ inside that maximum. See
   `GolubVanLoan.Chapter08.theorem_8_2_1_b`.
 * **Equation (8.2.7)** (correction). The source omits the hypothesis $c_k s_k \neq 0$; without it
   $\mu_k$ is an eigenvalue and the step is not defined. See `GolubVanLoan.Chapter08.equation_8_2_7`.

@@ -617,10 +617,13 @@ noncomputable def palindromicProjectorProduct :
   | [] => 1
   | L :: Ls => orthogonalProjector L * palindromicProjectorProduct Ls * orthogonalProjector L
 
+/-- The empty palindromic product of orthogonal projectors is the identity matrix. -/
 @[simp]
 theorem palindromicProjectorProduct_nil :
     palindromicProjectorProduct ([] : List (Submodule ℂ (EuclideanSpace ℂ n))) = 1 := rfl
 
+/-- Adding a subspace to the list places its orthogonal projector on both sides of the palindromic
+product for the remaining list. -/
 @[simp]
 theorem palindromicProjectorProduct_cons
     (L : Submodule ℂ (EuclideanSpace ℂ n))

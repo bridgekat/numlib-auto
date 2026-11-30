@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.RayleighQuotientIteration
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighQuotientIteration
 import NumlibSurface.GolubVanLoan.Chapter05.Section01
 import NumlibSurface.GolubVanLoan.Chapter07.Section04
 
@@ -27,9 +27,10 @@ double-shift step up to a $\pm 1$ diagonal similarity. The QR algorithm (Algorit
 reduces $A$ to Hessenberg form, then repeats deflation and Francis steps on the unreduced diagonal
 block, and at the end triangularizes the $2 \times 2$ diagonal blocks with real eigenvalues. In
 exact arithmetic its output is the real Schur form of a perturbation $A + E$, where $E$ comes from
-the deflations. The proofs specialize `Numlib.Eigen.QRAlgorithm`,
-`Numlib.Eigen.RayleighQuotientIteration` and `Numlib.LinearAlgebra.Matrix.UnreducedHessenberg`, and
-the programs use the Householder and Givens helpers of §5.1.
+the deflations. The proofs specialize `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighQuotientIteration` and
+`Numlib.LinearAlgebra.Matrix.Special.UnreducedHessenberg`, and the programs use the Householder and
+Givens helpers of §5.1.
 
 ## Main definitions
 
@@ -87,8 +88,8 @@ the programs use the Householder and Givens helpers of §5.1.
   triangular $R$ with $H - \mu I = UR$. So the statements hold for every QR factorization, as in the
   source. The predicate `Matrix.IsShiftedQrStep μ H H'` says that $H'$ is one shifted QR step of $H$
   for some QR factorization. The canonical steps `Matrix.shiftedQrStep` and
-  `Matrix.doubleShiftQrStep` of `Numlib.Eigen.QRAlgorithm` use the QR factorization by Gram–Schmidt,
-  and `Matrix.IsFrancisStep s t H H'` specifies a Francis step.
+  `Matrix.doubleShiftQrStep` of `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm` use the
+  QR factorization by Gram–Schmidt, and `Matrix.IsFrancisStep s t H H'` specifies a Francis step.
 * Indices are 0-based. The source's $h_{11}$ is `H 0 0`, and its $h_{n,n-1}$ is
   `H (Fin.last _) (Fin.castSucc (Fin.last _))`.
 * The window $[p, m)$ is the list of the indices $i$ with $p \le i < m$,
@@ -147,8 +148,8 @@ the programs use the Householder and Givens helpers of §5.1.
   `GolubVanLoan.Chapter07.algorithm_7_5_1`.
 * **§7.5.5, essential uniqueness** (reading). The comparison with the explicit step assumes a
   nonsingular shift polynomial and takes its canonical QR factors. The source assumes that both
-  output Hessenberg matrices are unreduced and that the orthogonal factors share their first
-  column. See `GolubVanLoan.Chapter07.algorithm_7_5_1_essential`.
+  output Hessenberg matrices are unreduced and that the orthogonal factors share their first column.
+  See `GolubVanLoan.Chapter07.algorithm_7_5_1_essential`.
 * **Algorithm 7.5.2** (reading). The program always returns $Q$ and exposes a pass budget and
   completion flag. The source also describes an eigenvalues-only mode that skips transformations
   outside the active diagonal block. See `GolubVanLoan.Chapter07.algorithm_7_5_2`.

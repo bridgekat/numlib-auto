@@ -5,12 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleLift
 
 /-!
-# Conforming affine side-bubble lifts
+# Elman, Silvester and Wathen, Chapter 1: Conforming affine side-bubble lifts
 
-Two incidences share an ordered physical side exactly through the
-whole-side refinement. Multiplying its midpoint polynomial by an affine
-residual produces the same trace on both cells and zero on every other
-side. The one-axis norms give the factors in the elementwise lift bounds.
+Two incidences share an ordered physical side exactly through the whole-side refinement. Multiplying
+its midpoint polynomial by an affine residual produces the same trace on both cells and zero on
+every other side. The one-axis norms give the factors in the elementwise lift bounds. This material
+accompanies Chapter 1 of [elman2014finite].
 -/
 
 open Approximation EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace

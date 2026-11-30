@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.NumberTheory.Harmonic.Bounds
-import Numlib.Analysis.Fourier.Dirichlet
-import Numlib.Analysis.Fourier.TrigonometricBasis
+import Numlib.Analysis.Fourier.Series.Dirichlet
+import Numlib.Analysis.Fourier.Series.TrigonometricBasis
 import Numlib.Analysis.Normed.Module.BestApprox
-import Numlib.IntegralEquations.Basic
+import Numlib.Analysis.IntegralEquations.Basic
 
 /-!
 # Trigonometric approximation of continuous periodic functions
@@ -69,9 +69,9 @@ $|D_n(t)| \le \pi / (2t)$ by Jordan's inequality.
 * The space $C_p(2\pi)$ is `C(AddCircle (2 * π), ℝ)` with the supremum norm, and integrals over the
   circle are for its Haar measure `volume`, of total mass $2\pi$.
 * The Dirichlet kernel `dirichletKernel` and the partial sums `fourierPartialSum` come from
-  `Numlib.Analysis.Fourier.Dirichlet`. This file adds that the partial sum of a continuous periodic
-  function is continuous, that the partial-sum map is bounded, and that it is the projection onto
-  `trigPolyLE (2 * π) n` of `Numlib.Analysis.Fourier.TrigonometricBasis`.
+  `Numlib.Analysis.Fourier.Series.Dirichlet`. This file adds that the partial sum of a continuous
+  periodic function is continuous, that the partial-sum map is bounded, and that it is the
+  projection onto `trigPolyLE (2 * π) n` of `Numlib.Analysis.Fourier.Series.TrigonometricBasis`.
 * The norm identity specializes `IntegralOperator.norm_kernelCLM`, which holds for a kernel operator
   on any compact space, so that it covers the circle as well as an interval.
 * The orthonormality of the real trigonometric system is `realFourierCoeff_trigFun`.
@@ -84,8 +84,8 @@ $|D_n(t)| \le \pi / (2t)$ by Jordan's inequality.
   that the projection gives. The rate then follows from Jackson's theorem.
 * Jackson's theorem (Theorem 3.7.1 of [han2009theoretical]) bounds the best uniform trigonometric
   approximation of a Hölder continuous function by $M_k / n^{k + \alpha}$. It is in
-  `Numlib.Approximation.Jackson`, because it does not use the Fourier projection, only the subspace
-  $\mathcal{T}_n$.
+  `Numlib.Approximation.Polynomial.Jackson`, because it does not use the Fourier projection, only
+  the subspace $\mathcal{T}_n$.
 -/
 
 open MeasureTheory Metric Set
@@ -125,7 +125,7 @@ noncomputable def dirichletCM (n : ℕ) : C(AddCircle (2 * π), ℝ) :=
     + ∑ j ∈ Finset.Icc 1 n, ((√2)⁻¹ : ℝ) • trigFun (2 * π) (j : ℤ)
 
 /-- For every real $t$, the function `PeriodicCont.dirichletCM n` at the point $t$ of the circle is
-the Dirichlet kernel $D_n(t)$ of `Numlib.Analysis.Fourier.Dirichlet`. -/
+the Dirichlet kernel $D_n(t)$ of `Numlib.Analysis.Fourier.Series.Dirichlet`. -/
 @[simp]
 theorem dirichletCM_coe (n : ℕ) (t : ℝ) : dirichletCM n ↑t = dirichletKernel n t := by
   have h2 : (√2 : ℝ) ≠ 0 := by positivity
@@ -192,7 +192,7 @@ where $a_j$ and $b_j$ are the Fourier coefficients of $f$ regarded as a periodic
 $\mathbb{R}$.
 
 This is (3.7.6) of [han2009theoretical]. The right side is `fourierPartialSum` of
-`Numlib.Analysis.Fourier.Dirichlet`. -/
+`Numlib.Analysis.Fourier.Series.Dirichlet`. -/
 theorem fourierProj_coe (n : ℕ) (f : C(AddCircle (2 * π), ℝ)) (s : ℝ) :
     fourierProj n f ↑s = fourierPartialSum (fun t : ℝ => f ↑t) n s := by
   have hcont : Continuous fun t : ℝ => f ↑t :=
@@ -301,8 +301,8 @@ theorem fourierProj_trigFun {n : ℕ} {m : ℤ} (hm : m.natAbs ≤ n) :
 /-- **The Fourier projection fixes the trigonometric polynomials of degree at most $n$.** If
 $f \in \mathcal{T}_n$, then $\mathcal{F}_n f = f$.
 
-The partial sums `fourierPartialSum` of `Numlib.Analysis.Fourier.Dirichlet` do not record this
-fact. It is the step that the idempotency needs. -/
+The partial sums `fourierPartialSum` of `Numlib.Analysis.Fourier.Series.Dirichlet` do not record
+this fact. It is the step that the idempotency needs. -/
 theorem fourierProj_eq_self {n : ℕ} {f : C(AddCircle (2 * π), ℝ)}
     (hf : f ∈ trigPolyLE (2 * π) n) : fourierProj n f = f := by
   obtain ⟨c, rfl⟩ := mem_trigPolyLE_iff.1 hf
@@ -370,8 +370,9 @@ $$\|f - \mathcal{F}_n f\|_\infty \le (1 + L_n) \operatorname{dist}(f, \mathcal{T
 
 This is the estimate of (3.7.11) of [han2009theoretical] that the projection gives. With a bound
 on the best approximation $\operatorname{dist}(f, \mathcal{T}_n)$, such as Jackson's theorem in
-`Numlib.Approximation.Jackson`, and with the growth of $L_n$, it gives the uniform convergence
-rate (3.7.12). The distance is `Metric.infDist` to the subspace `trigPolyLE (2 * π) n`. -/
+`Numlib.Approximation.Polynomial.Jackson`, and with the growth of $L_n$, it gives the uniform
+convergence rate (3.7.12). The distance is `Metric.infDist` to the subspace
+`trigPolyLE (2 * π) n`. -/
 theorem norm_sub_fourierProj_le (n : ℕ) (f : C(AddCircle (2 * π), ℝ)) :
     ‖f - fourierProj n f‖
       ≤ (1 + lebesgueConstant n) * infDist f (trigPolyLE (2 * π) n : Set _) := by

@@ -2,17 +2,17 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.FiniteElement.NodalMass
-import Numlib.FiniteElement.SpatialNodalMass
+import Numlib.NumericalAnalysis.FiniteElement.Assembly.NodalMass
+import Numlib.NumericalAnalysis.FiniteElement.Assembly.SpatialNodalMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ConformingNodalMassMatrix
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TetrahedralNodalSpaces
 
 /-!
-# Mass matrices for conforming tetrahedral elements
+# Elman, Silvester and Wathen, Chapter 1: Mass matrices for conforming tetrahedral elements
 
-The local affine mass estimates assemble into the cubic coefficient bounds
-of (1.117) on quasi-uniform tetrahedral families. The matrices are the
-volume Gram matrices of the homogeneous conforming nodal bases.
+The local affine mass estimates assemble into the cubic coefficient bounds of (1.117) on
+quasi-uniform tetrahedral families. The matrices are the volume Gram matrices of the homogeneous
+conforming nodal bases. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01.PoissonTetrahedralMesh

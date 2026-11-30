@@ -6,13 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
 import Mathlib.Analysis.Calculus.Taylor
 
 /-!
-# The condition number of the square Poisson stencil
+# Elman, Silvester and Wathen, Chapter 2: The condition number of the square Poisson stencil
 
-The finite-grid extrema of the square Dirichlet $Q_1$ stencil give the exact
-Euclidean condition number. Expanding their ratio with a bounded cosine Taylor
-remainder gives (1.125) of [elman2014finite], including the constant term $-1/6$.
-The identification with the Gram matrix of a physical conforming Sobolev
-nodal basis remains open.
+The finite-grid extrema of the square Dirichlet $Q_1$ stencil give the exact Euclidean condition
+number. Expanding their ratio with a bounded cosine Taylor remainder gives (1.125) of
+[elman2014finite], including the constant term $-1/6$. The identification with the Gram matrix of a
+physical conforming Sobolev nodal basis remains open.
 -/
 
 namespace ElmanSilvesterWathen.Chapter02

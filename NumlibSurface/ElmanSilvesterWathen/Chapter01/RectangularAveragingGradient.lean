@@ -9,7 +9,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleVertexPatch
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularVertexAverages
 
 /-!
-# Gradient stability of rectangular averaging interpolation
+# Elman, Silvester and Wathen, Chapter 1: Gradient stability of rectangular averaging interpolation
+
+This module accompanies Chapter 1 of [elman2014finite]. A chain of at most three whole sides from a
+cell at a vertex to the averaging cell at a free vertex, or to a cell with a selected side at an
+essential vertex. Every cell of the chain contains the vertex.
 -/
 
 open EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace

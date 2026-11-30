@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleCoordinates
 
-/-! # Physical rectangle geometry and essential nodes -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Physical rectangle geometry and essential nodes
+
+This module accompanies Chapter 1 of [elman2014finite]. The open rectangle is convex as an
+intersection of coordinate strips.
+-/
 
 namespace ElmanSilvesterWathen.Chapter01
 

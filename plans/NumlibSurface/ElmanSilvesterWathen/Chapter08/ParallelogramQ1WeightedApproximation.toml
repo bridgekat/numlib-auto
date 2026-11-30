@@ -1,8 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter08'
-
-[[node]]
-id = 'ParallelogramQ1AveragingPaths'
-
-[[node]]
-id = 'exists_poissonParallelogramQ1WeightedApproximation'
-source = 'elman2014finite, Lemma 1.26, fitted affine parallelograms'

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Numlib.Analysis.Calculus.AnchoredLipschitzDerivs
+import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitzDerivs
 
 /-!
 # Cartis, Gould and Toint, Section 2.1: A requirement
@@ -15,7 +15,7 @@ says that $f$ is bounded below by a constant $f_{\mathrm{low}}$, f.C1 says that 
 differentiable, and f.gL says that moreover the gradient of $f$ is Lipschitz continuous with a
 constant $L_{f,1} \ge 1$ (2.1.5). Under f.gL the second derivative is bounded by $L_{f,1}$ wherever
 it exists. The assumptions are stated with the backbone module
-`Numlib.Analysis.Calculus.AnchoredLipschitzDerivs`.
+`Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitzDerivs`.
 
 ## Main definitions
 

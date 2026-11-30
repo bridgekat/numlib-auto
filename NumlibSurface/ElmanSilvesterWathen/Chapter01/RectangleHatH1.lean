@@ -7,7 +7,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleLocalQ1Bounds
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleEfficiency
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleVertexPaths
 
-/-! # Full Sobolev energy of fitted vertex hats -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Full Sobolev energy of fitted vertex hats
+
+This module accompanies Chapter 1 of [elman2014finite]. The cells on a fitted rectangle partition
+decompose the full squared (H^1) norm, including the volume and derivative terms.
+-/
 
 open EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace
 open scoped InnerProductSpace RealInnerProductSpace

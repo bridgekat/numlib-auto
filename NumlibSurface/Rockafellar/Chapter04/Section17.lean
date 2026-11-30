@@ -15,8 +15,8 @@ of sets and of functions, the closedness of $\operatorname{conv} S$ for bounded 
 description of the half-spaces that contain the solution set of a compact system of linear
 inequalities. All ten numbered results are formalized: Theorems 17.1–17.3 and Corollaries
 17.1.1–17.1.6 and 17.2.1. Corollaries 17.1.4 and 17.1.6 are false as printed; they are stated as
-propositions and refuted. The proofs specialize `Numlib.Analysis.Convex.HullDirections`,
-`Numlib.Analysis.Convex.Caratheodory` and `Numlib.Analysis.Convex.Recession.ConeHull`.
+propositions and refuted. The proofs specialize `Numlib.Analysis.Convex.Set.HullDirections`,
+`Numlib.Analysis.Convex.Set.Caratheodory` and `Numlib.Analysis.Convex.Recession.ConeHull`.
 
 A mixed set $S = S_0 \cup S_1$ has a set $S_0$ of points and a set $S_1$ of directions. Its convex
 hull is $\operatorname{conv} S = \operatorname{conv} S_0 + \operatorname{cone} S_1$: the smallest

@@ -1,9 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter03"
-
-[[node]]
-id = 'stokesBilinearQ1PressureMass_quadrature'
-source = 'elman2014finite, §1.4.2 and (3.155), quadrature of the bilinearly mapped pressure mass'
-
-[[node]]
-id = 'stokesBilinearQ2Q1ComponentDivergence_quadrature'
-source = 'elman2014finite, §1.4.2 and (3.41)–(3.42), exact quadrature of bilinearly mapped weak divergence'

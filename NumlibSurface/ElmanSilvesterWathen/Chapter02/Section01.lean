@@ -2,47 +2,49 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.CG
-import Numlib.Krylov.Convergence.CG
-import Numlib.Krylov.Convergence.CGSpectrum
-import Numlib.Krylov.Singular
-import Numlib.Stationary.SPD
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CGSpectrum
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD
 
 /-!
 # Elman, Silvester and Wathen, Section 2.1: The conjugate gradient method
 
 For a symmetric positive-definite matrix $A$, conjugate gradients finds the unique best
-approximation to the solution in the energy norm over each translated Krylov space. The
-recurrences and Galerkin optimality specialize the corresponding results in `Numlib.Krylov.CG`
-and `Numlib.Projection.Optimality`. The Chebyshev analysis uses `Numlib.Krylov.Convergence.CG`.
-This section follows [elman2014finite].
+approximation to the solution in the energy norm over each translated Krylov space. The recurrences
+and Galerkin optimality specialize the corresponding results in
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Projection.Optimality`. The Chebyshev analysis uses
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG`. This section follows
+[elman2014finite].
 
 ## Main definitions
 
-* Algorithm 2.1, `ElmanSilvesterWathen.Chapter02.algorithm_2_1`: the CG iterate, residual and
-  search direction after a prescribed number of steps.
+* Algorithm 2.1, `ElmanSilvesterWathen.Chapter02.algorithm_2_1`: the CG iterate, residual and search
+  direction after a prescribed number of steps.
 
 ## Main results
 
-* Lemma 2.1, `ElmanSilvesterWathen.Chapter02.lemma_2_1`: orthogonality and the finite spans of
-  the CG residuals and directions.
+* Lemma 2.1, `ElmanSilvesterWathen.Chapter02.lemma_2_1`: orthogonality and the finite spans of the
+  CG residuals and directions.
 * Theorem 2.2, `ElmanSilvesterWathen.Chapter02.theorem_2_2`: the CG iterate is both the unique
   energy minimizer and the unique Galerkin iterate in its affine Krylov space.
-* Theorem 2.4, `ElmanSilvesterWathen.Chapter02.theorem_2_4`: the geometric Chebyshev bound
-  with the spectral condition number.
+* Theorem 2.4, `ElmanSilvesterWathen.Chapter02.theorem_2_4`: the geometric Chebyshev bound with the
+  spectral condition number.
 
 ## Deviations from the source
 
 * **Algorithm 2.1** (reading). Exact termination extends the sequence by the terminal state.
 * **Equation (2.11)** (reading). A zero initial error gives a relative error of zero by total
   division, and the spectral bound is stated as an infimum.
-* **Equations (2.20)–(2.21)** (generalization). A spectral upper bound suffices for the
-  relative residual estimate and the mesh-dependent stopping criterion.
+* **Equations (2.20)–(2.21)** (generalization). A spectral upper bound suffices for the relative
+  residual estimate and the mesh-dependent stopping criterion.
 
-The Cayley–Hamilton correction is in `ElmanSilvesterWathen.Chapter02.KrylovCorrection`.
-The attained spectral bound and its interval version are in
-`ElmanSilvesterWathen.Chapter02.ConjugateGradientMinimax`.
-The mesh-dependent iteration bounds are in `ElmanSilvesterWathen.Chapter02.CGIterationBudget`.
+The Cayley–Hamilton correction is in `ElmanSilvesterWathen.Chapter02.KrylovCorrection`. The attained
+spectral bound and its interval version are in
+`ElmanSilvesterWathen.Chapter02.ConjugateGradientMinimax`. The mesh-dependent iteration bounds are
+in `ElmanSilvesterWathen.Chapter02.CGIterationBudget`.
 
 Equation (2.7) and Remark 2.3 are in `ElmanSilvesterWathen.Chapter02.PoissonTotalError`.
 -/

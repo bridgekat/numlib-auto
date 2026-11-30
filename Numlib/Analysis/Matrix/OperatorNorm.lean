@@ -11,7 +11,7 @@ import Numlib.Analysis.Normed.Ring.CondNumber
 import Numlib.LinearAlgebra.Matrix.Complexify
 import Numlib.LinearAlgebra.Matrix.EpsilonNorm
 import Numlib.LinearAlgebra.Matrix.Order
-import Numlib.LinearAlgebra.Matrix.SVD
+import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
 
 /-!
 # Matrix norms induced by vector norms

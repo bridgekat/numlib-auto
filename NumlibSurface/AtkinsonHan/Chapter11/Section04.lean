@@ -3,12 +3,12 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Normed.Module.HahnBanach
-import Numlib.Analysis.Convex.Continuity
-import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
-import Numlib.FiniteElement.BoundaryInterpolation
+import Numlib.Analysis.Convex.Function.Continuity
+import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
+import Numlib.NumericalAnalysis.FiniteElement.Interpolation.BoundaryInterpolation
 import Numlib.MeasureTheory.Function.LpSpace.Duality
-import Numlib.Variational.Inequality.Approximation
-import Numlib.Variational.Inequality.Multiplier
+import Numlib.Analysis.Variational.Inequality.Approximation
+import Numlib.Analysis.Variational.Inequality.Multiplier
 import NumlibSurface.AtkinsonHan.Chapter10.Section04
 import NumlibSurface.AtkinsonHan.Chapter11.Section03
 
@@ -30,9 +30,10 @@ Examples 11.4.3 and 11.4.4 apply Falk's lemma to the obstacle problem and to the
 problem, discretized with linear elements on a polygon, and give the estimate
 $\|u - u_h\|_{H^1(\Omega)} \le c h$. Theorem 11.4.5 characterizes the solution of the friction
 problem by a Lagrange multiplier $\lambda \in L^\infty(\Gamma)$ with $|\lambda| \le 1$. The abstract
-results specialize `Numlib.Variational.Inequality.Approximation`, the multiplier specializes
-`Numlib.Variational.Inequality.Multiplier`, and the examples use the linear element of
-`Numlib.Geometry.Triangulation` and Theorem 10.3.9 (`AtkinsonHan.Chapter10.theorem_10_3_9_linear`).
+results specialize `Numlib.Analysis.Variational.Inequality.Approximation`, the multiplier
+specializes `Numlib.Analysis.Variational.Inequality.Multiplier`, and the examples use the linear
+element of `Numlib.Geometry.Triangulation` and Theorem 10.3.9
+(`AtkinsonHan.Chapter10.theorem_10_3_9_linear`).
 
 ## Main definitions
 
@@ -88,14 +89,14 @@ results specialize `Numlib.Variational.Inequality.Approximation`, the multiplier
 ## Deviations from the source
 
 * **Theorems 11.4.2 and 11.4.7** (reading). The square-root bounds give the explicit constant
-  $c = \max\{M/c_0, \sqrt{2/c_0}\}$. Theorem 11.4.7 allows any discrete admissible set;
-  the book uses a subspace. The squared estimate (11.4.7) retains the printed form.
+  $c = \max\{M/c_0, \sqrt{2/c_0}\}$. Theorem 11.4.7 allows any discrete admissible set; the book
+  uses a subspace. The squared estimate (11.4.7) retains the printed form.
 * **Exercise 11.4.3** (generalization). The regularization estimate uses a strongly monotone
   operator in place of the elliptic bilinear form and assumes the uniform functional error bound.
-* **Theorems 11.4.1 and 11.4.6** (restriction). The weak-limit hypotheses are required along
-  every reindexing, including constant ones. The proofs need subsequences tending to infinity.
-  Constant reindexing forces $K_n \subseteq K$ in Theorem 11.4.1 and $j \le j_n$ on $V_n$ in
-  Theorem 11.4.6 for every $n$. See `AtkinsonHan.Chapter11.theorem_11_4_1`.
+* **Theorems 11.4.1 and 11.4.6** (restriction). The weak-limit hypotheses are required along every
+  reindexing, including constant ones. The proofs need subsequences tending to infinity. Constant
+  reindexing forces $K_n \subseteq K$ in Theorem 11.4.1 and $j \le j_n$ on $V_n$ in Theorem 11.4.6
+  for every $n$. See `AtkinsonHan.Chapter11.theorem_11_4_1`.
 * **Theorem 11.4.6** (reading). The condition $\liminf_h j_h(v_h) \ge j(v)$ is stated as: for every
   $\alpha < j(v)$, eventually $j_h(v_h) > \alpha$. See `AtkinsonHan.Chapter11.theorem_11_4_6`.
 * **Theorem 11.4.6** (generalization). The finite dimension of the spaces $V_h$ and the convexity

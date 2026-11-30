@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
 
-/-! # Physical traces on the Poiseuille square -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Physical traces on the Poiseuille square
+
+This module accompanies Chapter 3 of [elman2014finite]. The Poiseuille square has physical
+arclength, outward unit normals, and the Gauss–Green formula of the translated rectangle.
+-/
 
 open MeasureTheory Set TopologicalSpace
 open scoped ENNReal InnerProductSpace Topology

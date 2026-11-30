@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.Hessenberg
+import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
 import Numlib.LinearAlgebra.Matrix.Permutation
 import NumlibSurface.GolubVanLoan.Chapter01.Section01
 
@@ -19,9 +19,10 @@ permutation matrices $I_n(v,:)$, and those of §1.2.11 about the exchange permut
 $\mathcal{E}_n$, the downshift permutation $\mathcal{D}_n$ and the perfect shuffle
 $\mathcal{P}_{p,r}$, with (1.2.4).
 
-Bandwidth comes from `Numlib.LinearAlgebra.Matrix.Band`, and the exchange, downshift and perfect
-shuffle come from `Numlib.LinearAlgebra.Matrix.Permutation`. The programs follow the conventions of
-`GolubVanLoan.Chapter01.algorithm_1_1_1` and `Numlib.FloatingPoint.Program`.
+Bandwidth comes from `Numlib.LinearAlgebra.Matrix.Special.Band`, and the exchange, downshift and
+perfect shuffle come from `Numlib.LinearAlgebra.Matrix.Permutation`. The programs follow the
+conventions of `GolubVanLoan.Chapter01.algorithm_1_1_1` and
+`Numlib.NumericalAnalysis.FloatingPoint.Program`.
 
 ## Main definitions
 
@@ -100,8 +101,8 @@ shuffle come from `Numlib.LinearAlgebra.Matrix.Permutation`. The programs follow
   matrices. See `GolubVanLoan.Chapter01.table_1_2_1`.
 * **Algorithm 1.2.1** (generalization). The source takes $C$ upper triangular; the specification
   holds for every $C$. See `GolubVanLoan.Chapter01.algorithm_1_2_1_spec`.
-* **Equations (1.2.1) and (1.2.2)** (reading). The Lean accessors are total. The algorithms only
-  use entries within the printed domains. See `GolubVanLoan.Chapter01.bandEntry` and
+* **Equations (1.2.1) and (1.2.2)** (reading). The Lean accessors are total. The algorithms only use
+  entries within the printed domains. See `GolubVanLoan.Chapter01.bandEntry` and
   `GolubVanLoan.Chapter01.packedIndex`.
 * **§1.2.11, the downshift** (typo). The source's formula $\mathcal{D}_n = I_n(v,:)$ with
   $v = [(2{:}n)\ 1]$ gives the upshift $\mathcal{D}_n^T$; the definition follows the displayed

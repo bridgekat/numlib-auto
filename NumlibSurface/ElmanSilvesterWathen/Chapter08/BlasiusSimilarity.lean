@@ -9,11 +9,12 @@ import Mathlib.Analysis.Polynomial.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
-/-! # Derivative scaling in the Blasius similarity model
+/-!
+# Elman, Silvester and Wathen, Chapter 8: Derivative scaling in the Blasius similarity model
 
-The transverse coordinate at distance $x$ from the leading edge is
-$y/\sqrt{\nu x}$. The scale appears in each transverse derivative and also
-in the arclength element when integrating over a scaled interval.
+The transverse coordinate at distance $x$ from the leading edge is $y/\sqrt{\nu x}$. The scale
+appears in each transverse derivative and also in the arclength element when integrating over a
+scaled interval. This material accompanies Chapter 8 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter08

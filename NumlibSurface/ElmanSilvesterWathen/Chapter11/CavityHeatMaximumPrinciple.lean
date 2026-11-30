@@ -6,13 +6,13 @@ import Numlib.Analysis.PDE.Elliptic.MaximumPrinciple
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavitySteadyEnergy
 
 /-!
-# Weak maximum principle for stationary cavity heat transport
+# Elman, Silvester and Wathen, Chapter 11: Weak maximum principle for stationary cavity heat transport
 
-The stationary heat equation (11.12) of [elman2014finite] preserves constant bounds on the
-hot and cold wall traces. The thermal test space imposes insulation on the complementary
-walls as a natural boundary condition. A bounded Stampacchia truncation gives an admissible
-test whose transport term is the integral of the wind against the gradient of a primitive.
-The no-slip trace and weak incompressibility cancel this integral by Green's identity.
+The stationary heat equation (11.12) of [elman2014finite] preserves constant bounds on the hot and
+cold wall traces. The thermal test space imposes insulation on the complementary walls as a natural
+boundary condition. A bounded Stampacchia truncation gives an admissible test whose transport term
+is the integral of the wind against the gradient of a primitive. The no-slip trace and weak
+incompressibility cancel this integral by Green's identity.
 
 ## Main results
 

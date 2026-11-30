@@ -8,7 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Numlib.Analysis.ODE.SturmComparison
-import Numlib.Approximation.MarkovInequality
+import Numlib.Approximation.Polynomial.MarkovInequality
 import Numlib.Approximation.OrthogonalPolynomial
 
 /-!
@@ -22,8 +22,8 @@ $$u'' + \Bigl(\bigl(N + \tfrac12\bigr)^2 + \frac{1}{4\sin^2\theta}\Bigr) u = 0 \
 This module derives the equation and uses Sturm's comparison theorem to show that, in the variable
 $\theta$, the zeros of $L_N$ are at most $\pi/(N + \frac12)$ apart, and the zeros of $L_N'$ are at
 most $2\pi/(N + \frac12)$ apart. The zeros of $L_N'$ are the interior Gauss–Lobatto nodes
-(`Quadrature.derivative_legendre_eq_family` in `Numlib.Approximation.GaussLobatto`). For $N \ge 2$
-the node nearest to $1$ lies in $(1 - 81\pi^2/(32N^2), 1)$, and by the symmetry
+(`Quadrature.derivative_legendre_eq_family` in `Numlib.Approximation.Quadrature.GaussLobatto`). For
+$N \ge 2$ the node nearest to $1$ lies in $(1 - 81\pi^2/(32N^2), 1)$, and by the symmetry
 $L_N(-x) = (-1)^N L_N(x)$ the same holds at $-1$. The presentation follows Szegő, *Orthogonal
 Polynomials*, §4.7 and §6.3, and [quarteroni2000numerical], §10.4 and §13.3.1.
 

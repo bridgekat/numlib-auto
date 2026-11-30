@@ -10,7 +10,7 @@ Natural home: `Mathlib.Analysis.Distribution.Sobolev`, beside the material of
 Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
 -/
 import Mathlib.Analysis.Normed.Lp.SmoothApprox
-import Numlib.Analysis.Calculus.ContDiffMapIcc
+import Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc
 import Numlib.Analysis.Sobolev.Interval.Basic
 import Numlib.Analysis.Sobolev.Interval.Higher
 import Numlib.Analysis.Sobolev.Interval.Zero
@@ -963,7 +963,7 @@ $$\|u\|_{H^1} \le \sqrt{1 + (b - a)^2/2}\; |u|_{H^1}.$$
 
 Together with $|u|_{H^1} \le \|u\|_{H^1}$, this makes the seminorm $|\cdot|_{H^1}$ a norm on
 $H^1_0(a, b)$ equivalent to $\|\cdot\|_{H^1}$. It is what makes the Dirichlet form of
-`Numlib.Variational.EllipticInterval` coercive for the norm of $H^1$. -/
+`Numlib.Analysis.PDE.Elliptic.EllipticInterval` coercive for the norm of $H^1$. -/
 theorem norm_le_seminorm (hab : a < b) {u : SobolevInterval 1 a b}
     (hu : u ∈ SobolevIntervalZero a b) :
     ‖u‖ ≤ Real.sqrt (1 + (b - a) ^ 2 / 2) * seminorm 1 a b u := by

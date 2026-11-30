@@ -5,7 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 
 /-!
-# Norms on fitted rectangular partitions
+# Elman, Silvester and Wathen, Chapter 1: Norms on fitted rectangular partitions
+
+This module accompanies Chapter 1 of [elman2014finite]. On a fitted rectangular partition the
+squared gradient norms of the cell restrictions sum to the global squared gradient norm.
 -/
 
 open EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace

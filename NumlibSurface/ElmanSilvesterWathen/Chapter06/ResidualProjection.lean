@@ -5,10 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
 
 /-!
-# Volume residual projection onto constants
+# Elman, Silvester and Wathen, Chapter 6: Volume residual projection onto constants
 
-The cell mean and the centered remainder give an orthogonal decomposition
-of the square-integrable residual. Both projections are contractions.
+The cell mean and the centered remainder give an orthogonal decomposition of the square-integrable
+residual. Both projections are contractions. This material accompanies Chapter 6 of
+[elman2014finite].
 -/
 
 open MeasureTheory Set SobolevMultiIndex TopologicalSpace

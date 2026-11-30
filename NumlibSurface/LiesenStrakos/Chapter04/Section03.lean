@@ -1,36 +1,35 @@
-import Numlib.Krylov.ShortRecurrence
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.ShortRecurrence
 import NumlibSurface.LiesenStrakos.Chapter04.Section02
 
 /-!
 # Liesen and Strakoš, Section 4.3: Optimal short recurrences
 
-Section 4.3 of [liesen2013krylov] characterizes the length of an Arnoldi recurrence
-by the bandwidth of its rectangular unreduced Hessenberg matrix. The orthonormal
-Arnoldi basis from `Numlib.Krylov.Arnoldi` has the same zero pattern in its coefficient
+Section 4.3 of [liesen2013krylov] characterizes the length of an Arnoldi recurrence by the bandwidth
+of its rectangular unreduced Hessenberg matrix. The orthonormal Arnoldi basis from
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi` has the same zero pattern in its coefficient
 matrix as the orthogonal basis.
 
 ## Main definitions
 
-* Definition 4.3.1, `LiesenStrakos.IsBandHessenberg`: unreduced Hessenberg with exact
-  upper bandwidth $s$.
-* Definition 4.3.3 (1), `LiesenStrakos.AdmitsOptimalRecurrenceFor`: an optimal $(s+2)$-term
-  Arnoldi recurrence for one starting vector.
-* Definition 4.3.3 (2), `LiesenStrakos.AdmitsOptimalRecurrence`: optimal recurrence length
-  at most $s+2$ for all starts and exactly $s+2$ for some start.
+* Definition 4.3.1, `LiesenStrakos.IsBandHessenberg`: unreduced Hessenberg with exact upper
+  bandwidth $s$.
+* Definition 4.3.3 (1), `LiesenStrakos.AdmitsOptimalRecurrenceFor`: an optimal $(s+2)$-term Arnoldi
+  recurrence for one starting vector.
+* Definition 4.3.3 (2), `LiesenStrakos.AdmitsOptimalRecurrence`: optimal recurrence length at most
+  $s+2$ for all starts and exactly $s+2$ for some start.
 
 ## Main results
 
-* Remark 4.3.2, `LiesenStrakos.remark_4_3_2`: the rectangular isometry transports a companion
-  matrix and its down-shift recurrence.
+* Remark 4.3.2, `LiesenStrakos.remark_4_3_2`: the rectangular isometry transports a companion matrix
+  and its down-shift recurrence.
 
 ## Deviations from the source
 
-* **Definitions 4.3.1 and 4.3.3** (generalization). The Hessenberg predicate is scalar
-  generic, and the recurrence predicates also apply over the reals. See
-  `LiesenStrakos.IsBandHessenberg`, `LiesenStrakos.AdmitsOptimalRecurrenceFor` and
-  `LiesenStrakos.AdmitsOptimalRecurrence`.
-* **Remark 4.3.2** (correction). The rank of the constructed matrix is full on the column space
-  only when the companion matrix is invertible.
+* **Definitions 4.3.1 and 4.3.3** (generalization). The Hessenberg predicate is scalar generic, and
+  the recurrence predicates also apply over the reals. See `LiesenStrakos.IsBandHessenberg`,
+  `LiesenStrakos.AdmitsOptimalRecurrenceFor` and `LiesenStrakos.AdmitsOptimalRecurrence`.
+* **Remark 4.3.2** (correction). The rank of the constructed matrix is full on the column space only
+  when the companion matrix is invertible.
 -/
 
 namespace LiesenStrakos

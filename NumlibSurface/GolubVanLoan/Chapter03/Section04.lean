@@ -27,7 +27,7 @@ reveals the rank: after $r = \operatorname{rank} A$ steps the trailing block van
 rook scan terminates and computes $PAQ = LU$. The module also treats underdetermined systems
 (3.4.11) and the solves with several right-hand sides (3.4.12) and with a power of $A$ (3.4.13). The
 exact statements specialize `Numlib.LinearAlgebra.Matrix.LU.Pivoting`, and the rounding statements
-specialize `Numlib.FloatingPoint.LU`.
+specialize `Numlib.NumericalAnalysis.FloatingPoint.LU`.
 
 ## Main definitions
 

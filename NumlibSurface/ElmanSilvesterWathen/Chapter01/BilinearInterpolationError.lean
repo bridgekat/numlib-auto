@@ -2,15 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.SecondOrderChainRule
+import Numlib.Analysis.Calculus.FDeriv.SecondOrderChainRule
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearCellCalculus
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearCentering
 
-/-! # Smooth local Q₁ approximation on bilinear quadrilaterals
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Smooth local Q₁ approximation on bilinear quadrilaterals
 
-After subtracting an exactly reproduced affine function, the map-Hessian term
-in the second-order chain rule is bounded by the physical Hessian through
-reference-square Poincaré. The physical estimate is first order in cell size.
+After subtracting an exactly reproduced affine function, the map-Hessian term in the second-order
+chain rule is bounded by the physical Hessian through reference-square Poincaré. The physical
+estimate is first order in cell size. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

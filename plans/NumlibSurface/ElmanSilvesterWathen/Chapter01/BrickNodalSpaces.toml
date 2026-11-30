@@ -2,7 +2,6 @@ namespace = 'ElmanSilvesterWathen.Chapter01'
 
 [[node]]
 id = 'globalBrickNodalSpaces'
-kind = 'definition'
 source = 'elman2014finite, §1.3.4, conforming physical trilinear and triquadratic spaces'
 
 [[node]]

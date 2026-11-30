@@ -3,11 +3,11 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Matrix.PosDef
-import Numlib.Eigen.InverseEigenvalue
+import Numlib.LinearAlgebra.Eigenspace.InverseEigenvalue
 import Mathlib.Algebra.Order.Star.Real
 import Numlib.Analysis.InnerProductSpace.Energy
-import Numlib.Eigen.Sturm
-import Numlib.Krylov.Preconditioned
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Sturm
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
 import Numlib.Optimization.Subproblem.Krylov
 import Mathlib.LinearAlgebra.Matrix.PosDef
 
@@ -29,9 +29,11 @@ The second part concerns the Lanczos method. With a Lanczos basis $Q$ and the tr
 $T$, the subproblem reduces to a problem in the coefficients. Theorem 7.5.10 gives the residual of a
 solution of the reduced shifted system, Lemma 7.5.11 to Theorem 7.5.15 give properties of
 irreducible tridiagonal matrices, and Theorems 7.5.16 and 7.5.17 show when the reduced solution
-solves the full subproblem. The proofs use the CG and PCG iterations of `Numlib.Krylov.CG` and
-`Numlib.Krylov.Preconditioned`, the Arnoldi basis of `Numlib.Krylov.Arnoldi`, and the subproblem
-theory of `Numlib.Optimization.Subproblem.Krylov`.
+solves the full subproblem. The proofs use the CG and PCG iterations of
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned`, the Arnoldi basis of
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi`, and the subproblem theory of
+`Numlib.Optimization.Subproblem.Krylov`.
 
 ## Main definitions
 

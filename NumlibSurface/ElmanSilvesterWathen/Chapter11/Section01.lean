@@ -4,31 +4,32 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import Numlib.Analysis.Sobolev.Boundary.Polygon
-import Numlib.Analysis.Sobolev.Boundary.Trace
-import Numlib.Analysis.Sobolev.Friedrichs
+import Numlib.Analysis.Sobolev.Boundary.Trace.Basic
+import Numlib.Analysis.Sobolev.Inequality.Friedrichs
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 
 /-!
 # Elman, Silvester and Wathen, Chapter 11 opening and §11.1
 
-The Boussinesq model couples incompressible momentum to an advected and diffused
-temperature. Gravity points downward in the dimensional model. Absorbing its
-temperature-independent part into pressure leaves positive buoyancy in the
-upward direction for positive dimensionless temperature.
+The Boussinesq model couples incompressible momentum to an advected and diffused temperature.
+Gravity points downward in the dimensional model. Absorbing its temperature-independent part into
+pressure leaves positive buoyancy in the upward direction for positive dimensionless temperature.
 
-The reference problems use no-slip walls and ramped relative temperatures on
-opposite faces. The laterally heated examples use the left wall as the hot wall.
-The physical initial temperature is the reference temperature. The motionless
-conductive solution uses the limiting vertical wall values.
+The reference problems use no-slip walls and ramped relative temperatures on opposite faces. The
+laterally heated examples use the left wall as the hot wall. The physical initial temperature is the
+reference temperature. The motionless conductive solution uses the limiting vertical wall values.
 
-The rectangular boundary carries physical arclength on each open wall.
-The Sobolev trace family uses that measure and the outward normals.
-The lateral harmonic heat problem has a unique affine temperature in the weak
-Sobolev formulation and in the classical problem on the closed cavity.
+The rectangular boundary carries physical arclength on each open wall. The Sobolev trace family uses
+that measure and the outward normals. The lateral harmonic heat problem has a unique affine
+temperature in the weak Sobolev formulation and in the classical problem on the closed cavity. This
+material accompanies Chapter 11 of [elman2014finite].
 
 ## Not formalized
 
 * Stability, critical Rayleigh numbers, and the observed steady and periodic branches.
+
+* **Example 11.1, coupled ramped trajectories.** Constructing the physical transient solution and
+  its pressure requires mixed heat evolution and nonlinear stability estimates.
 -/
 
 noncomputable section
@@ -75,6 +76,8 @@ def equation_11_5 (Ω : Set (FlowSpace n)) (T₀ : ℝ)
 prescribed hot and cold temperatures, using the full temperature difference. -/
 def equation_11_6 (hot cold T : ℝ) : ℝ := (T - (hot + cold) / 2) / (hot - cold)
 
+/-- When the hot temperature exceeds the cold temperature, the normalization in `equation_11_6` maps
+the hot and cold wall values to $1/2$ and $-1/2$. -/
 theorem equation_11_6_wall_values {hot cold : ℝ} (h : cold < hot) :
     equation_11_6 hot cold hot = 1 / 2 ∧ equation_11_6 hot cold cold = -(1 / 2) := by
   unfold equation_11_6
@@ -90,6 +93,7 @@ def equation_11_9 (g β ΔT d ν ε : ℝ) : ℝ := g * β * ΔT * d ^ 3 / (ν *
 /-- The Grashof number is the ratio of Rayleigh to Prandtl numbers. -/
 def grashofNumber (Ra Pr : ℝ) : ℝ := Ra / Pr
 
+/-- When $ν$ and $ε$ are nonzero, the ratio of Rayleigh to Prandtl numbers is $g β ΔT d^3 / ν^2$. -/
 theorem grashofNumber_eq (g β ΔT d : ℝ) {ν ε : ℝ} (hν : ν ≠ 0) (hε : ε ≠ 0) :
     grashofNumber (equation_11_9 g β ΔT d ν ε) (prandtlNumber ν ε) =
       g * β * ΔT * d ^ 3 / ν ^ 2 := by
@@ -355,6 +359,7 @@ def temperatureBoundary {Ω : Opens (FlowSpace n)} (S : StokesSurface Ω)
 /-- The absolute relative temperature setpoint for the heated and cooled walls. -/
 def temperatureWallAmplitude (t : ℝ) : ℝ := boundaryRamp 10 t / 2
 
+/-- The prescribed temperature wall amplitude is zero at time zero. -/
 @[simp] theorem temperatureWallAmplitude_zero : temperatureWallAmplitude 0 = 0 := by
   simp [temperatureWallAmplitude]
 
@@ -431,10 +436,12 @@ inductive CavityHeating
   | vertical
   | lateral
 
+/-- For vertical heating the bottom is hot; for lateral heating the left wall is hot. -/
 def CavityHeating.hotWall : CavityHeating → CavityWall
   | .vertical => .bottom
   | .lateral => .left
 
+/-- For vertical heating the top is cold; for lateral heating the right wall is cold. -/
 def CavityHeating.coldWall : CavityHeating → CavityWall
   | .vertical => .top
   | .lateral => .right
@@ -460,6 +467,8 @@ structure CavityReferenceData where
   rayleigh_pos : 0 < rayleigh
   prandtl_pos : 0 < prandtl
 
+/-- The fluid domain of the cavity reference data is the rectangle with its specified width and
+height. -/
 def CavityReferenceData.domain (D : CavityReferenceData) := rectangularCavity D.width D.height
 
 /-- The trace geometry for a rectangular cavity. Each face carries positive measure,
@@ -476,6 +485,7 @@ structure CavitySurface (L H : ℝ) where
   ae_wall_normal (wall : CavityWall) :
     ∀ᵐ x ∂surface.σ.restrict (wall.face L H), surface.ν x = wall.normal
 
+/-- Every wall face of a rectangular cavity is measurable. -/
 theorem CavityWall.measurableSet_face (L H : ℝ) (wall : CavityWall) :
     MeasurableSet (wall.face L H) := by
   have m (i : Fin 2) : Measurable (EuclideanSpace.proj i : FlowSpace 2 → ℝ) :=
@@ -842,6 +852,8 @@ def rectangularCavityArclength (L H : ℝ) : Measure (FlowSpace 2) :=
   CavityWall.left.arclength L H + CavityWall.right.arclength L H +
     CavityWall.bottom.arclength L H + CavityWall.top.arclength L H
 
+/-- The arclength measure of a wall assigns the full wall length to the whole boundary parameter
+set. -/
 theorem CavityWall.arclength_univ (L H : ℝ) (w : CavityWall) :
     w.arclength L H univ = ENNReal.ofReal (w.length L H) := by
   rw [CavityWall.arclength, Measure.map_apply (w.continuous_param L H).measurable

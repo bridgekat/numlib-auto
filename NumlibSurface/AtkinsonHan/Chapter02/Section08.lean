@@ -5,11 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Numlib.Analysis.InnerProductSpace.Ascent
-import Numlib.Analysis.InnerProductSpace.CompactSpectral
+import Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral
 import Numlib.Analysis.Normed.Operator.Compact
 import Numlib.Analysis.Normed.Operator.Riesz
-import Numlib.IntegralEquations.Basic
-import Numlib.IntegralEquations.WeaklySingular
+import Numlib.Analysis.IntegralEquations.Basic
+import Numlib.Analysis.IntegralEquations.WeaklySingular
 import NumlibSurface.AtkinsonHan.Chapter01.Section01
 import NumlibSurface.AtkinsonHan.Chapter02.Section04
 
@@ -33,9 +33,9 @@ Mathlib supplies `IsCompactOperator`, the Fredholm alternative
 Schauder's theorem, the discreteness of the spectrum, the closed range and the Riesz index come from
 the backbone modules `Numlib.Analysis.Normed.Operator.Compact` and
 `Numlib.Analysis.Normed.Operator.Riesz`, the enumeration of the eigenvalues from
-`Numlib.Analysis.InnerProductSpace.CompactSpectral` and `Numlib.Analysis.InnerProductSpace.Ascent`,
-and the integral operators from `Numlib.IntegralEquations.Basic` and
-`Numlib.IntegralEquations.WeaklySingular`.
+`Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral` and
+`Numlib.Analysis.InnerProductSpace.Ascent`, and the integral operators from
+`Numlib.Analysis.IntegralEquations.Basic` and `Numlib.Analysis.IntegralEquations.WeaklySingular`.
 
 ## Main definitions
 
@@ -141,23 +141,23 @@ and the integral operators from `Numlib.IntegralEquations.Basic` and
 
 ## Deviations from the source
 
-* **Equations (2.8.5) and (2.8.6)** (reading). The modulus estimate uses continuous inputs.
-  The norm formula uses a supremum and covers empty $D$. For nonempty compact $D$, (A₁) makes
-  the row integral continuous, so the supremum agrees with the source's maximum.
-* **Example 2.8.5** (reading). The kernel results use continuous factors on a compact measure
-  space. The book allows integrable second factors on a closed interval. See
+* **Equations (2.8.5) and (2.8.6)** (reading). The modulus estimate uses continuous inputs. The norm
+  formula uses a supremum and covers empty $D$. For nonempty compact $D$, (A₁) makes the row
+  integral continuous, so the supremum agrees with the source's maximum.
+* **Example 2.8.5** (reading). The kernel results use continuous factors on a compact measure space.
+  The book allows integrable second factors on a closed interval. See
   `AtkinsonHan.Chapter02.example_2_8_5`.
 * **Examples 2.8.2, 2.8.8, and 2.8.9** (reading). The singular kernels take value zero on the
-  diagonal. The continuous-kernel result uses restricted ambient Lebesgue measure, including
-  for lower-dimensional sets. The source also discusses surface and curve domains.
+  diagonal. The continuous-kernel result uses restricted ambient Lebesgue measure, including for
+  lower-dimensional sets. The source also discusses surface and curve domains.
 * **Definitions 2.8.3 and 2.8.11** (generalization). Finite rank is available over any division
   ring, and the eigenvalue and eigenvector predicates over any field.
 * **Theorems 2.8.12–2.8.14** (generalization and reading). Some compact-operator results allow
-  incomplete spaces or scalars that are not eigenvalues. The adjoint results cover both real
-  and complex scalars. The case of a compact power gives the Fredholm alternative.
-* **Theorem 2.8.15, the basis** (correction). The nonzero eigenspaces span densely in the closure
-  of the range of $K$. The source prints the range of $\lambda I-K$. In finite dimension with
-  $K=I$, the printed range for $\lambda=1$ is zero, although the nonzero eigenvectors span $V$.
+  incomplete spaces or scalars that are not eigenvalues. The adjoint results cover both real and
+  complex scalars. The case of a compact power gives the Fredholm alternative.
+* **Theorem 2.8.15, the basis** (correction). The nonzero eigenspaces span densely in the closure of
+  the range of $K$. The source prints the range of $\lambda I-K$. In finite dimension with $K=I$,
+  the printed range for $\lambda=1$ is zero, although the nonzero eigenvectors span $V$.
 * **Theorem 2.8.15, the reality of the eigenvalues, the index one and the closure of the range**
   (generalization). These three clauses are stated for every bounded self-adjoint operator, without
   compactness. See `AtkinsonHan.Chapter02.theorem_2_8_15_index`.
@@ -170,9 +170,9 @@ and the integral operators from `Numlib.IntegralEquations.Basic` and
   $\gamma_i$.
 * **The general enumeration in Theorem 2.8.15.** Lean states the case of an injective $K$ on an
   infinite-dimensional space. A general list of nonzero eigenvalues can be finite or infinite.
-* **Example 2.8.9, the truncation formula.** The printed rate is an upper bound in general.
-  For $b-a<2/n$, no integration row contains the full interval of distances $1/n$ on both
-  sides of the singularity. Lean states the compactness result.
+* **Example 2.8.9, the truncation formula.** The printed rate is an upper bound in general. For
+  $b-a<2/n$, no integration row contains the full interval of distances $1/n$ on both sides of the
+  singularity. Lean states the compactness result.
 * **Theorem 2.8.12(6), extension of (1)–(5) to compact powers.** The corresponding surface
   declaration states the Fredholm alternative for compact powers.
 * **Example 2.8.16.** On the unit sphere $D$ of $\mathbb{R}^3$ and $V = L^2(D)$, the single-layer
@@ -184,8 +184,8 @@ and the integral operators from `Numlib.IntegralEquations.Basic` and
   things are missing from Mathlib: an integration theory for the surface measure of the sphere, and
   with it $L^2(D)$; the spherical harmonics as a Hilbert basis of $L^2(D)$ with $2k + 1$ elements of
   each degree; and the Funk–Hecke computation of the eigenvalues $4\pi/(2k + 1)$. The compactness
-  alone would follow from the (A₁)–(A₂) theory of `Numlib.IntegralEquations.WeaklySingular` once the
-  surface measure is available.
+  alone would follow from the (A₁)–(A₂) theory of `Numlib.Analysis.IntegralEquations.WeaklySingular`
+  once the surface measure is available.
 -/
 
 open Filter Topology Metric Module.End

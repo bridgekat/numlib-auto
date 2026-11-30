@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.Pencil
-import Numlib.LinearAlgebra.Matrix.GeneralizedSchur
+import Numlib.LinearAlgebra.Eigenspace.Pencil
+import Numlib.LinearAlgebra.Matrix.Decomposition.GeneralizedSchur
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter03.Section04
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter05.Section05
 
@@ -17,8 +17,9 @@ identically zero; then $\sigma(A, B)$ is the set of roots of the characteristic 
 $p(z) = \det(A - zB)$, and the eigenvalue $\infty$ has multiplicity $n - \deg p$. The module proves
 the reduction to a standard eigenvalue problem when $B$ is nonsingular, the generalized Schur
 decomposition (Property 5.10) and its real form, and the simultaneous diagonalization of a
-symmetric-definite pencil (Theorem 5.7). The proofs specialize `Numlib.Eigen.Pencil` and
-`Numlib.LinearAlgebra.Matrix.GeneralizedSchur`.
+symmetric-definite pencil (Theorem 5.7). The proofs specialize
+`Numlib.LinearAlgebra.Eigenspace.Pencil` and
+`Numlib.LinearAlgebra.Matrix.Decomposition.GeneralizedSchur`.
 
 ## Main definitions
 

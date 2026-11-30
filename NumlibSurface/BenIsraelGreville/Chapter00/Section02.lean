@@ -3,16 +3,16 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.SingularValues
-import Numlib.Eigen.Normal
-import Numlib.LinearAlgebra.Matrix.Charpoly
+import Numlib.Analysis.Normed.Operator.Spectrum.Normal
+import Numlib.LinearAlgebra.Matrix.Spectrum.Charpoly
 import Numlib.LinearAlgebra.Matrix.Complexify
-import Numlib.LinearAlgebra.Matrix.Jordan
-import Numlib.LinearAlgebra.Matrix.Triangular
+import Numlib.LinearAlgebra.Matrix.Spectrum.Jordan
+import Numlib.LinearAlgebra.Matrix.Special.Triangular
 import Numlib.LinearAlgebra.Matrix.LeastSquares
-import Numlib.LinearAlgebra.Matrix.QR
+import Numlib.LinearAlgebra.Matrix.Decomposition.QR
 import Numlib.Analysis.Normed.Algebra.SpectralRadius
-import Numlib.LinearAlgebra.Matrix.Schur
-import Numlib.LinearAlgebra.Matrix.Similar
+import Numlib.LinearAlgebra.Matrix.Decomposition.Schur
+import Numlib.LinearAlgebra.Matrix.Spectrum.Similar
 import NumlibSurface.BenIsraelGreville.Chapter00.Section01
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Analysis.Matrix.Order

@@ -6,7 +6,7 @@ import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Tactic.Positivity.Finset
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 import Numlib.Analysis.Normed.Ring.Inverse
-import Numlib.IntegralEquations.Basic
+import Numlib.Analysis.IntegralEquations.Basic
 
 /-!
 # Atkinson and Han, Section 2.3: The geometric series theorem and its variants
@@ -24,7 +24,7 @@ kernel $\sin(xy)$.
 
 The proofs specialize the results on inverses in a normed ring of
 `Numlib.Analysis.Normed.Ring.Inverse`, the Neumann series of Mathlib, and the integral operators of
-`Numlib.IntegralEquations.Basic`.
+`Numlib.Analysis.IntegralEquations.Basic`.
 
 ## Main results
 

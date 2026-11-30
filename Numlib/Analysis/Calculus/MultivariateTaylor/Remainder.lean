@@ -8,7 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.RingTheory.Polynomial.Pochhammer
 import Mathlib.Topology.MetricSpace.Holder
 import Numlib.Analysis.Calculus.MultivariateTaylor.Basic
-import Numlib.Analysis.Calculus.TaylorSegment
+import Numlib.Analysis.Calculus.Deriv.TaylorSegment
 
 /-!
 # Taylor's theorem with Hölder or Lipschitz continuous top derivative

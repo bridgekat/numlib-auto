@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Convex.Indicator
+import Numlib.Analysis.Convex.Function.Indicator
 
 /-!
 # Convexity of suprema, sums, compositions and restrictions
@@ -34,7 +34,7 @@ modules. The presentation follows [rockafellar1970convex], §5.
   indicator function.
 
 Multiplication by a nonnegative real number is `ConvexAnalysis.convexFn_coe_mul`, in
-`Numlib.Analysis.Convex.Epigraph`.
+`Numlib.Analysis.Convex.Function.Epigraph`.
 
 ## Implementation notes
 

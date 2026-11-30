@@ -1,5 +1,5 @@
 import Numlib.LinearAlgebra.Matrix.SaddlePoint
-import Numlib.LinearAlgebra.Matrix.SchurComplement
+import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 import Numlib.Analysis.Matrix.ToEuclideanLin
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 

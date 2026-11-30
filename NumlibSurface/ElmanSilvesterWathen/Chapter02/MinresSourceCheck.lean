@@ -4,7 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section04
 
-/-! # The spectral interval estimate for the MINRES driver -/
+/-!
+# Elman, Silvester and Wathen, Chapter 2: The spectral interval estimate for the MINRES driver
+
+This module accompanies Chapter 2 of [elman2014finite]. The actual driver satisfies the minimax
+interval bound in the undivided form, with the absolute value of its residual parameter equal to the
+true residual norm.
+-/
 
 namespace ElmanSilvesterWathen.Chapter02
 

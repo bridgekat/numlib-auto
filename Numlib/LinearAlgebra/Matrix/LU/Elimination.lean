@@ -23,7 +23,7 @@ $M' = M - NM = (I - N) M$. Since $N^2 = 0$, the matrix $G = I + N$ is unipotent 
 $I - N$, and $M = G M'$. The matrix $I - N$ is the Gaussian transformation matrix $M_p$ of
 [quarteroni2000numerical], §3.3.1. This step is the elementary operation from which the LU
 factorization of `Numlib.LinearAlgebra.Matrix.LU` and the incomplete factorizations of
-`Numlib.Preconditioner.ILU` are built ([saad2003iterative], §10.3).
+`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ILU` are built ([saad2003iterative], §10.3).
 
 On $A \in K^{N \times N}$, the stages of the Gaussian elimination method are $A^{(0)} = A$ and
 $A^{(k+1)} = M_k A^{(k)}$, the elimination of $A^{(k)}$ at the pivot $(k, k)$, for $k < N$. With
@@ -84,8 +84,8 @@ factors, and derives the Crout factorization from it ([quarteroni2000numerical],
   $n$, not a Schur complement on the smaller index type `{i // i ≠ p}`. Then the accumulated lower
   factor of a factorization is a product of the matrices `Matrix.elimMul`, and no statement needs a
   reindexing. The same step on the smaller index type is `Matrix.schurComplementSingle` of
-  `Numlib.LinearAlgebra.Matrix.SchurComplement`. Only the strict order $p < i$ of the index type is
-  used, to say which rows lie below the pivot.
+  `Numlib.LinearAlgebra.Matrix.Block.SchurComplement`. Only the strict order $p < i$ of the index
+  type is used, to say which rows lie below the pivot.
 * Division by zero is $0$ in Lean. At a zero pivot the multipliers are $0$, and the step leaves the
   matrix unchanged.
 * The last pivot $a^{(N-1)}_{N-1,N-1}$ is never used as a divisor. So the factorization theorems

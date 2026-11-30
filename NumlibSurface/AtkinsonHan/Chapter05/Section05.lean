@@ -3,22 +3,17 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.InnerProductSpace.l2Space
-import Numlib.Nonlinear.CompletelyContinuous
+import Numlib.Analysis.Convex.FixedPoint.Schauder
 
 /-!
 # Atkinson and Han, Section 5.5: Completely Continuous Vector Fields
 
 This module formalizes part of Section 5.5 of [han2009theoretical]. An operator $T$ is completely
 continuous on a set $K$ if it is continuous on $K$ and maps every bounded subset of $K$ to a
-relatively compact set. The section is a summary: it quotes Brouwer's fixed-point theorem (Theorem
-5.5.1), Schauder's fixed-point theorem (Theorem 5.5.4), Proposition 5.5.5 and the properties P1–P5
-of the rotation of a completely continuous vector field without proof, from Krasnosel'skii,
-*Topological Methods in the Theory of Nonlinear Integral Equations*, Krasnosel'skii and Zabreyko,
-*Geometric Methods of Nonlinear Analysis*, Berger, *Nonlinearity and Functional Analysis*, and
-Kantorovich and Akilov, *Functional Analysis in Normed Spaces*. This module states Definition 5.5.3
-and Proposition 5.5.5, which later chapters use, and the counterexample of Example 5.5.2: a
-Lipschitz map of the closed unit ball of a Hilbert space into itself that has no fixed point. The
-proofs specialize the backbone module `Numlib.Nonlinear.CompletelyContinuous`.
+relatively compact set. Brouwer's theorem gives a fixed point for continuous self-maps of nonempty
+closed bounded convex sets in finite dimension. Schauder's theorem gives a fixed point on such a set
+in a Banach space when the map is completely continuous. The proofs specialize
+`Numlib.Analysis.Convex.FixedPoint.Schauder` and `Numlib.Analysis.Convex.FixedPoint.Brouwer`.
 
 ## Main definitions
 
@@ -30,9 +25,13 @@ proofs specialize the backbone module `Numlib.Nonlinear.CompletelyContinuous`.
 
 ## Main results
 
+* Theorem 5.5.1, `AtkinsonHan.Chapter05.theorem_5_5_1`: a continuous self-map of a nonempty closed
+  bounded convex subset of $\mathbb R^d$ has a fixed point.
 * Example 5.5.2, `AtkinsonHan.Chapter05.example_5_5_2`: for $k > 1$ and
   $0 < t \le \min(1, \sqrt{k^2 - 1})$, the map $T$ sends the closed unit ball into itself, is
   Lipschitz with the constant $k$, and has no fixed point.
+* Theorem 5.5.4, `AtkinsonHan.Chapter05.theorem_5_5_4`: a completely continuous self-map of a
+  nonempty closed bounded convex subset of a real Banach space has a fixed point.
 * Proposition 5.5.5, `AtkinsonHan.Chapter05.proposition_5_5_5`: the Fréchet derivative of a
   completely continuous operator at an interior point is a compact linear operator.
 
@@ -44,35 +43,36 @@ proofs specialize the backbone module `Numlib.Nonlinear.CompletelyContinuous`.
   compactness half is the backbone's `IsCompactMap`.
 * Proposition 5.5.5 lets Section 12.7 linearize a nonlinear fixed-point problem into a linear
   equation of the second kind, to which the Fredholm alternative applies.
-* Half of the standard proof of Schauder's theorem exists in the backbone:
-  `Continuous.exists_finset_mem_convexHull_norm_sub_lt` approximates a continuous map with totally
-  bounded range, to within any $\varepsilon$, by a continuous map with values in the convex hull of
-  a finite $\varepsilon$-net of its range (the Schauder projection). Schauder's theorem would follow
-  from Brouwer's theorem on that finite-dimensional convex set by the usual limit argument.
-
 ## Deviations from the source
 
-* **Example 5.5.2** (scope). The source requires $t < 1$ as well as
+* **Theorems 5.5.1 and 5.5.4** (correction). The domain is nonempty. See
+  `AtkinsonHan.Chapter05.theorem_5_5_1` and `AtkinsonHan.Chapter05.theorem_5_5_4`.
+* **Example 5.5.2** (generalization). The source requires $t < 1$ as well as
   $0 < t \le \sqrt{k^2 - 1}$. Lean includes the endpoint $t = 1$, and its Lipschitz
   estimate holds on the whole space. See `AtkinsonHan.Chapter05.example_5_5_2`.
-* **Definition 5.5.3 and Proposition 5.5.5** (scope). The definition uses a seminormed
+* **Definition 5.5.3 and Proposition 5.5.5** (generalization). The definition uses a seminormed
   domain and topological codomain. The derivative is compact for distinct domain and
   codomain spaces, with completeness required of the codomain.
 
 ## Not formalized
 
-* **Theorem 5.5.1** (Brouwer's fixed-point theorem: a continuous map of a bounded, closed and convex
-  set $K \subseteq \mathbb{R}^d$ into itself has a fixed point). Mathlib has neither Brouwer's
-  theorem nor the means to prove it: simplicial approximation, Sperner's lemma, topological degree
-  or the no-retraction theorem.
-* **Theorem 5.5.4** (Schauder's fixed-point theorem: a completely continuous map of a bounded,
-  closed and convex subset $K$ of a Banach space into itself has a fixed point). Its only missing
-  input is Theorem 5.5.1.
 * **Section 5.5.1**, the rotation of a completely continuous vector field and its properties P1–P5.
-  This is degree theory, which Mathlib does not have.
+  The definition and invariance properties require a theory of topological degree.
 -/
 
 namespace AtkinsonHan.Chapter05
+
+/-- **Theorem 5.5.1** of [han2009theoretical] (Brouwer's fixed-point theorem). Let $K$ be a
+nonempty bounded closed convex subset of $\mathbb R^d$. Every continuous self-map $T$ of $K$ has a
+point $x \in K$ with $T(x)=x$.
+
+**Correction.** The source omits nonemptiness. The empty set is closed, bounded and convex,
+and its unique self-map has no fixed point. -/
+theorem theorem_5_5_1 {d : ℕ} {K : Set (EuclideanSpace ℝ (Fin d))}
+    (hne : K.Nonempty) (hbounded : Bornology.IsBounded K) (hclosed : IsClosed K)
+    (hconvex : Convex ℝ K) (T : C(K, K)) : ∃ x, Function.IsFixedPt T x :=
+  Numlib.FixedPoint.brouwer_fixed_point_isFixedPt K hconvex
+    (Metric.isCompact_of_isClosed_isBounded hclosed hbounded) hne T
 
 /-- **Definition 5.5.3** of [han2009theoretical]. Let $V$ be a normed space, $W$ a topological
 space, $T : V \to W$ and $K \subseteq V$. Then $T$ is **completely continuous** on $K$ if $T$ is
@@ -87,6 +87,19 @@ spaces.
 def IsCompletelyContinuousOn {V W : Type*} [SeminormedAddCommGroup V] [TopologicalSpace W]
     (T : V → W) (K : Set V) : Prop :=
   IsCompactMap T K ∧ ContinuousOn T K
+
+/-- **Theorem 5.5.4** of [han2009theoretical] (Schauder's fixed-point theorem). Let $K$ be a
+nonempty bounded closed convex subset of a real Banach space $V$. If $T$ is completely continuous
+on $K$ and $T(K) \subseteq K$, then some $x \in K$ satisfies $T(x)=x$.
+
+**Correction.** The source omits nonemptiness. The empty set satisfies the stated set conditions,
+and complete continuity on it is vacuous. -/
+theorem theorem_5_5_4 {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+    {K : Set V} (hne : K.Nonempty) (hbounded : Bornology.IsBounded K) (hclosed : IsClosed K)
+    (hconvex : Convex ℝ K) {T : V → V} (hT : IsCompletelyContinuousOn T K)
+    (hself : Set.MapsTo T K K) : ∃ x ∈ K, Function.IsFixedPt T x :=
+  exists_fixedPoint_of_isCompact_closure_image hconvex hclosed hne hT.2 hself
+    (hT.1 K Set.Subset.rfl hbounded)
 
 /-- **Proposition 5.5.5** of [han2009theoretical]. Let $V$ and $W$ be real normed spaces with $W$
 complete, let $K \subseteq V$ be open, and let $T : V \to W$ be completely continuous on $K$. If

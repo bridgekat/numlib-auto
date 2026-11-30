@@ -2,11 +2,17 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.LipschitzRegularOpen
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.RegularOpen
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedTaylorHoodLiftRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.NaturalOutletTaylorHoodRate
 
-/-! # The rectangular Taylor–Hood estimate in the physical pressure gauge -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: The rectangular Taylor–Hood estimate in the physical pressure gauge
+
+This module accompanies Chapter 3 of [elman2014finite]. The physical homogeneous test spaces for
+Stokes flow with prescribed velocity on the essential frontier. The enclosed pressure has mean zero.
+When there is a natural outlet, the pressure uses the full volume space.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

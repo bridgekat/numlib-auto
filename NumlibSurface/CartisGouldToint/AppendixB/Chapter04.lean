@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Numlib.Analysis.InnerProductSpace.NormPowIteratedFDeriv
+import Numlib.Analysis.InnerProductSpace.Calculus.NormPowIteratedFDeriv
 
 /-!
 # Cartis, Gould and Toint, Appendix B: Appendix to Chapter 4
@@ -15,8 +15,8 @@ $\frac{(p+\beta)!}{(p-j+\beta)!} \|s\|^{p-j+\beta}$, where
 $(k + \beta)! = \prod_{\ell=1}^k (\ell + \beta)$. The $(p+1)$-st derivative has the norm $(p+1)!$
 for $\beta = 1$; for $\beta < 1$ the book's formula for it gives only its value in the radial
 direction. The content is in the backbone module
-`Numlib.Analysis.InnerProductSpace.NormPowIteratedFDeriv`, which works on any real inner product
-space.
+`Numlib.Analysis.InnerProductSpace.Calculus.NormPowIteratedFDeriv`, which works on any real inner
+product space.
 
 ## Main results
 

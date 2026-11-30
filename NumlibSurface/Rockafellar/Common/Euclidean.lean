@@ -2,18 +2,18 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Convex.Continuity
-import Numlib.Analysis.Convex.Convergence
+import Numlib.Analysis.Convex.Function.Continuity
+import Numlib.Analysis.Convex.Function.Convergence
 import Numlib.Analysis.Convex.Duality.Conjugate
 import Numlib.Analysis.Convex.Duality.InnerPairing
 import Numlib.Analysis.Convex.Duality.GaugeLike
 import Numlib.Analysis.Convex.Duality.Level
 import Numlib.Analysis.Convex.Duality.Relint
-import Numlib.Analysis.Convex.EuclideanProd
-import Numlib.Analysis.Convex.HullDirections
+import Numlib.Analysis.Convex.Set.EuclideanProd
+import Numlib.Analysis.Convex.Set.HullDirections
 import Numlib.Analysis.Convex.Operations.Basic
 import Numlib.Analysis.Convex.Recession.Cone
-import Numlib.Analysis.Convex.Simplicial
+import Numlib.Analysis.Convex.Set.Simplicial
 import Numlib.Analysis.Convex.Subdifferential.Defs
 import Numlib.LinearAlgebra.Subspace
 import Mathlib.Analysis.Convex.Join

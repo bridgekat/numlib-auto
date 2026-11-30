@@ -21,8 +21,11 @@ and the normwise relative backward errors decrease. Section 3 applies these resu
 rule (3.4), which is based on the normwise relative backward error. The library formalizes the
 theorems of Sections 2 and 3, the exact relations behind the experiments of Section 4, and the
 summary Table 5.1. The proofs specialize the Krylov subspace theory of the backbone, in particular
-`Numlib.Krylov.CG`, `Numlib.Krylov.CR`, `Numlib.Krylov.Lanczos` and `Numlib.Krylov.Monotonicity`,
-together with the projection results of `Numlib.Projection.Optimality`. The module
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CR`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Monotonicity`, together with the projection results
+of `Numlib.NumericalAnalysis.LinearAlgebra.Projection.Optimality`. The module
 `NumlibSurface.FongSaunders.Section01` fixes the vocabulary that the other modules use and proves
 the lemmas that connect it to the backbone; each later module imports the one before it.
 
@@ -82,50 +85,49 @@ results of other papers.
 
 **Section 1**
 
-* **Section 1, Lanczos relations** (generalization). The matrix relations require symmetry
-  in place of positive definiteness. The rectangular relation uses zero columns after
-  termination and is stated for every $k$. See `FongSaunders.lanczos_relation` and
+* **Section 1, Lanczos relations** (generalization). The matrix relations require symmetry in place
+  of positive definiteness. The rectangular relation uses zero columns after termination and is
+  stated for every $k$. See `FongSaunders.lanczos_relation` and
   `FongSaunders.lanczos_relation_term`.
-* **Section 1, Lanczos basis and termination** (generalization). The Arnoldi basis,
-  coordinate descriptions and grade bound also apply to nonsymmetric matrices. The
-  spanning and coordinate results extend past termination by padding with zero vectors.
-  See `FongSaunders.lanczosVec_orthonormal`, `FongSaunders.span_lanczosVec`,
+* **Section 1, Lanczos basis and termination** (generalization). The Arnoldi basis, coordinate
+  descriptions and grade bound also apply to nonsymmetric matrices. The spanning and coordinate
+  results extend past termination by padding with zero vectors. See
+  `FongSaunders.lanczosVec_orthonormal`, `FongSaunders.span_lanczosVec`,
   `FongSaunders.mem_krylov_iff_exists_lanczos` and `FongSaunders.lanczosTerm_le`.
-* **Section 1.1, exact solution** (reading). The inverse formula gives $x^*=0$ for a
-  singular matrix by the total inverse convention. See `FongSaunders.xstar`.
-* **Section 1, Lanczos data** (generalization). The basis vectors are defined by Arnoldi
-  for general $A$ and extended by zeros after the grade. The rectangular and square
-  tridiagonal arrays are defined at every index, including the terminal index. See
-  `FongSaunders.lanczosVec`, `FongSaunders.lanczosT` and `FongSaunders.lanczosTsq`.
+* **Section 1.1, exact solution** (reading). The inverse formula gives $x^*=0$ for a singular matrix
+  by the total inverse convention. See `FongSaunders.xstar`.
+* **Section 1, Lanczos data** (generalization). The basis vectors are defined by Arnoldi for general
+  $A$ and extended by zeros after the grade. The rectangular and square tridiagonal arrays are
+  defined at every index, including the terminal index. See `FongSaunders.lanczosVec`,
+  `FongSaunders.lanczosT` and `FongSaunders.lanczosTsq`.
 
 **Section 2**
 
 * **Energy norm** (reading). Section 2.1 writes $\|v\|_A$ for $v^T A v$; the library defines
   $\|v\|_A = (v^T A v)^{1/2}$, and every statement about it is unchanged by squaring. See
   `FongSaunders.energyNorm`.
-* **Table 2.1** (generalization). The stopped algorithms are extended by a constant state
-  after termination, with $\alpha_0=\beta_0=0$. See `FongSaunders.cg` and `FongSaunders.cr`.
-* **Theorem 2.3** (generalization). The source proves nondecrease. The strict form proves
-  a strict increase at every CR step with nonzero current residual. See
-  `FongSaunders.theorem_2_3_strict`.
-* **Equation (2.1)** (generalization). Residual minimization is defined even for a singular
-  or nonsymmetric matrix. The paper applies it to nonsingular symmetric systems. See
+* **Table 2.1** (generalization). The stopped algorithms are extended by a constant state after
+  termination, with $\alpha_0=\beta_0=0$. See `FongSaunders.cg` and `FongSaunders.cr`.
+* **Theorem 2.3** (generalization). The source proves nondecrease. The strict form proves a strict
+  increase at every CR step with nonzero current residual. See `FongSaunders.theorem_2_3_strict`.
+* **Equation (2.1)** (generalization). Residual minimization is defined even for a singular or
+  nonsymmetric matrix. The paper applies it to nonsingular symmetric systems. See
   `FongSaunders.IsMINRESIterate`.
-* **Section 2.2, MINRES uniqueness** (reading). The declaration establishes uniqueness
-  for positive definite matrices, as needed to identify CR with MINRES. See
+* **Section 2.2, MINRES uniqueness** (reading). The declaration establishes uniqueness for positive
+  definite matrices, as needed to identify CR with MINRES. See
   `FongSaunders.isMINRESIterate_unique`.
-* **Section 2.3, termination indices** (reading). The first zero residual defines the
-  termination index. The formal definition returns $0$ if there is no such residual.
-  See `FongSaunders.cgTerm` and `FongSaunders.crTerm`.
-* **Theorem 2.5** (reading). The strict decrease applies up to the first zero residual.
-  The extended sequence has zero error thereafter. See `FongSaunders.theorem_2_5_cr` and
+* **Section 2.3, termination indices** (reading). The first zero residual defines the termination
+  index. The formal definition returns $0$ if there is no such residual. See `FongSaunders.cgTerm`
+  and `FongSaunders.crTerm`.
+* **Theorem 2.5** (reading). The strict decrease applies up to the first zero residual. The extended
+  sequence has zero error thereafter. See `FongSaunders.theorem_2_5_cr` and
   `FongSaunders.theorem_2_5_minres`.
 
 **Section 3**
 
-* **Introduction, stopping before CG** (correction). The comparison proved here assumes
-  $\alpha=0$ in (3.4) and gives that MINRES stops no later than CG. For a positive matrix
-  tolerance, CG can satisfy (3.4) first. See `FongSaunders.minres_stops_first`.
+* **Introduction, stopping before CG** (correction). The comparison proved here assumes $\alpha=0$
+  in (3.4) and gives that MINRES stops no later than CG. For a positive matrix tolerance, CG can
+  satisfy (3.4) first. See `FongSaunders.minres_stops_first`.
 * **Nonzero data in the backward-error results** (reading). The ratios $\|E\| / \|A\|$ and
   $\|f\| / \|b\|$ presuppose $A \neq 0$ and $b \neq 0$, which the paper leaves implicit. With Lean's
   convention $t / 0 = 0$, every perturbation of a zero matrix would be feasible at every tolerance,
@@ -140,31 +142,31 @@ results of other papers.
   `FongSaunders.nrbe_minres_antitone` states the decrease for all $k$. See
   `FongSaunders.theorem_3_1_minres`, `FongSaunders.theorem_3_1_cr` and
   `FongSaunders.nrbe_minres_antitoneOn`.
-* **Equations (3.1)–(3.4), undefined ratios** (reading). The definitions use Lean's
-  zero-denominator convention, while the stopping-rule equivalence requires a positive
-  denominator. See `FongSaunders.IsAcceptable`, `FongSaunders.nrbe`,
-  `FongSaunders.nrbePhi`, `FongSaunders.nrbePertA` and `FongSaunders.nrbe_le_one_iff`.
-* **Theorem 3.1, CG clause** (reading). The theorem declarations formalize the
-  monotonicity claims for CR and MINRES. The source also states failure of the general
-  monotonicity claim for CG with $\alpha,\beta>0$. See `FongSaunders.theorem_3_1_minres`.
+* **Equations (3.1)–(3.4), undefined ratios** (reading). The definitions use Lean's zero-denominator
+  convention, while the stopping-rule equivalence requires a positive denominator. See
+  `FongSaunders.IsAcceptable`, `FongSaunders.nrbe`, `FongSaunders.nrbePhi`, `FongSaunders.nrbePertA`
+  and `FongSaunders.nrbe_le_one_iff`.
+* **Theorem 3.1, CG clause** (reading). The theorem declarations formalize the monotonicity claims
+  for CR and MINRES. The source also states failure of the general monotonicity claim for CG with
+  $\alpha,\beta>0$. See `FongSaunders.theorem_3_1_minres`.
 
 **Section 4**
 
-* **Section 4.1.1, product of residual ratios** (generalization). The exact identity
-  holds for arbitrary sequences with nonzero denominators. The approximation by the
-  stopping tolerance is outside the identity. See `FongSaunders.prod_ratio_residual`.
-* **Example (4.2)** (reading). The statements express failure of monotonicity by existence,
-  with the printed matrix and right-hand side as witnesses. See
+* **Section 4.1.1, product of residual ratios** (generalization). The exact identity holds for
+  arbitrary sequences with nonzero denominators. The approximation by the stopping tolerance is
+  outside the identity. See `FongSaunders.prod_ratio_residual`.
+* **Example (4.2)** (reading). The statements express failure of monotonicity by existence, with the
+  printed matrix and right-hand side as witnesses. See
   `FongSaunders.minres_norm_iterate_not_monotone` and
   `FongSaunders.minres_backwardError_not_antitoneOn`.
-* **Equation (4.1)** (reading). The result assumes $r_k^M \neq 0$, excluding the step
-  that first reaches the exact solution. See `FongSaunders.equation_4_1` and
+* **Equation (4.1)** (reading). The result assumes $r_k^M \neq 0$, excluding the step that first
+  reaches the exact solution. See `FongSaunders.equation_4_1` and
   `FongSaunders.equation_4_1_minres`.
-* **Section 4.2, MINRES coordinates** (reading). The source considers symmetric systems that
-  are nonsingular or consistent. The coordinate results here require positive definiteness.
-  See `FongSaunders.minres_subproblem` and `FongSaunders.minres_coeff_unique`.
-* **Steihaug's theorem for CG** (reading). The curvature test uses the direction
-  $p_{j-1}$ entering iteration $j$, as in Table 2.1. See `FongSaunders.steihaug_cg`.
+* **Section 4.2, MINRES coordinates** (reading). The source considers symmetric systems that are
+  nonsingular or consistent. The coordinate results here require positive definiteness. See
+  `FongSaunders.minres_subproblem` and `FongSaunders.minres_coeff_unique`.
+* **Steihaug's theorem for CG** (reading). The curvature test uses the direction $p_{j-1}$ entering
+  iteration $j$, as in Table 2.1. See `FongSaunders.steihaug_cg`.
 * **Steihaug's theorem for CR and MINRES** (reading). The paper assumes $p_j^T A p_j > 0$ and
   $r_j^T A r_j > 0$ for $1 \le j \le k$, a local hypothesis that its proof through Theorem 2.2(d)
   does not support. The library gives a sufficient condition using $r_j^T A r_j > 0$ at every
@@ -189,7 +191,8 @@ results of other papers.
 * **The "cumulative minimum" heuristic of Section 4.1.1.** It is empirical.
 * **The relation to MINRES-QLP in Section 4.2.** It rests on the work of Choi, Paige and Saunders,
   the paper draws no theorem from it, and its missing ingredient, the QLP factorization
-  $R_k P_k = L_k$, belongs in the backbone module `Numlib.Krylov.Singular`.
+  $R_k P_k = L_k$, belongs in the backbone module
+  `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular`.
 
 **Section 5**
 

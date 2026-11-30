@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.NumberTheory.ZetaValues
-import Numlib.Approximation.NewtonCotes
+import Numlib.Approximation.Quadrature.NewtonCotes
 
 /-!
 # The Euler–Maclaurin formula
@@ -55,8 +55,8 @@ collects the $m$ remainders.
 * The one-panel statements take the integrand as a chain of derivatives `F 0, F 1, …` on $[0, 1]$,
   as `Quadrature.error_eq_integral_peanoKernel` does. The composite theorem then instantiates them
   with $F_r(s) = h^r f^{(r)}(x_j + sh)$, without a transfer of smoothness.
-* `Quadrature.abs_sub_trapezoidSum_add_le` in `Numlib.Approximation.CompositeQuadrature` is the case
-  $k = 1$ as a bound. Richardson extrapolation and Romberg's method in
+* `Quadrature.abs_sub_trapezoidSum_add_le` in `Numlib.Approximation.Quadrature.CompositeQuadrature`
+  is the case $k = 1$ as a bound. Richardson extrapolation and Romberg's method in
   `Numlib.Approximation.Extrapolation` use the expansion here.
 * Mathlib has the Bernoulli polynomials and their Fourier expansion, but no Euler–Maclaurin formula.
 -/

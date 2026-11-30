@@ -5,12 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
 
 /-!
-# Homogeneous Dirichlet energy class and convection cancellation
+# Elman, Silvester and Wathen, Chapter 10: Homogeneous Dirichlet energy class and convection cancellation
 
-The weak divergence identity tests an $L^2$ velocity against compactly
-supported gradients. Compactly supported smooth approximation of the advected
-velocity gives energy cancellation for an $H^1$ wind with zero weak divergence.
-The ordinary Sobolev convection pairing is used throughout.
+The weak divergence identity tests an $L^2$ velocity against compactly supported gradients.
+Compactly supported smooth approximation of the advected velocity gives energy cancellation for an
+$H^1$ wind with zero weak divergence. The ordinary Sobolev convection pairing is used throughout.
+This material accompanies Chapter 10 of [elman2014finite].
 -/
 
 noncomputable section

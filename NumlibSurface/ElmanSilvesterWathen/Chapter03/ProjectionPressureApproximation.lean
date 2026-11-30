@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PressureVertexPatch
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionStokesStability
 
-/-! # Approximation by the gauged conforming pressure space -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Approximation by the gauged conforming pressure space
+
+This module accompanies Chapter 3 of [elman2014finite]. The constant-one pressure is in the physical
+bilinear volume-value space before the mean-zero gauge is imposed.
+-/
 
 open EuclideanSpace Filter MeasureTheory SobolevMultiIndex TopologicalSpace
 open scoped ENNReal InnerProductSpace RealInnerProductSpace Topology

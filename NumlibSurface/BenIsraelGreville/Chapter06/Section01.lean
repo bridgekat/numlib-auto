@@ -3,12 +3,12 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.SingularValues
-import Numlib.Eigen.Normal
+import Numlib.Analysis.Normed.Operator.Spectrum.Normal
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.LinearAlgebra.Matrix.Permutation
 import NumlibSurface.BenIsraelGreville.Chapter00.Section02
-import Numlib.LinearAlgebra.Matrix.Procrustes
-import Numlib.Eigen.MinMax
+import Numlib.LinearAlgebra.Matrix.LeastSquares.Procrustes
+import Numlib.Analysis.Normed.Operator.Spectrum.MinMax
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!

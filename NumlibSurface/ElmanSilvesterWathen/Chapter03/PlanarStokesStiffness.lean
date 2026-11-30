@@ -5,11 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PlanarPolynomialStiffness
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 
-/-! # Physical planar Stokes velocity stiffness bounds
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Physical planar Stokes velocity stiffness bounds
 
-Theorem 3.21 of [elman2014finite] transfers the scalar stiffness estimates to
-the two components of the actual homogeneous nodal velocity basis. The same
-argument applies to each fixed positive polynomial degree.
+Theorem 3.21 of [elman2014finite] transfers the scalar stiffness estimates to the two components of
+the actual homogeneous nodal velocity basis. The same argument applies to each fixed positive
+polynomial degree.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.BenIsraelGreville.Chapter04.Section02
 import NumlibSurface.BenIsraelGreville.Chapter01.Section03
-import Numlib.LinearAlgebra.Matrix.Jordan
+import Numlib.LinearAlgebra.Matrix.Spectrum.Jordan
 import NumlibSurface.BenIsraelGreville.Chapter01.Section06
 import Mathlib.Topology.Instances.Matrix
 

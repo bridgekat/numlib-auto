@@ -4,9 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section05
 import Mathlib.Analysis.Matrix.Order
-import Numlib.LinearAlgebra.Matrix.SVD
+import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
 
-/-! # Spectral bounds for stiffness-scaled convection -/
+/-!
+# Elman, Silvester and Wathen, Chapter 6: Spectral bounds for stiffness-scaled convection
+
+This module accompanies Chapter 6 of [elman2014finite]. Problem 6.11. The Euclidean operator norm of
+the stiffness-scaled convection matrix is bounded by the product of the wind norm and the Poincaré
+constant. The inverse half-power is the inverse of the positive square root.
+-/
 
 open Matrix MeasureTheory SobolevMultiIndex TopologicalSpace WithLp
 open scoped InnerProductSpace Matrix.Norms.L2Operator MatrixOrder ENNReal

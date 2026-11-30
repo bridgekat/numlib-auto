@@ -6,7 +6,12 @@ import Numlib.Analysis.PDE.Elliptic.MaximumPrinciple
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.ConstantWindInteriorRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.TiltedJumpWeakCorrection
 
-/-! # The distributional equation of the tilted problem with exact Dirichlet jumps -/
+/-!
+# Elman, Silvester and Wathen, Chapter 6: The distributional equation of the tilted problem with exact Dirichlet jumps
+
+This module accompanies Chapter 6 of [elman2014finite]. The physical candidate is the sum of the
+exact jump lift and its homogeneous-trace finite-energy correction.
+-/
 
 namespace ElmanSilvesterWathen.Chapter06
 

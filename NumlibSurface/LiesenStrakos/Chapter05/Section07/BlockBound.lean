@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.Convergence.GMRES.BlockBound
-import Numlib.LinearAlgebra.Matrix.Jordan
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.GMRES.BlockBound
+import Numlib.LinearAlgebra.Matrix.Spectrum.Jordan
 
 /-!
 # Liesen and Strakoš, §5.7.2: The Jordan-block GMRES bound

@@ -6,12 +6,11 @@ import Numlib.LinearAlgebra.Matrix.KroneckerSum
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.BoxTensorMultigrid
 
 /-!
-# Uniform approximation and cycles on fixed box grids
+# Elman, Silvester and Wathen, Chapter 2: Uniform approximation and cycles on fixed box grids
 
-The cube and the rectangular box have the same three tensor sine
-factors. The directional weights compare the load and energy norms,
-and Galerkin best approximation transfers the cubic scaled inverse
-defect to the physical box.
+The cube and the rectangular box have the same three tensor sine factors. The directional weights
+compare the load and energy norms, and Galerkin best approximation transfers the cubic scaled
+inverse defect to the physical box. This material accompanies Chapter 2 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter02

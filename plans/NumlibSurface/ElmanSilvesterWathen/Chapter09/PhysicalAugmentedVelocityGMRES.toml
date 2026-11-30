@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter09'
-
-[[node]]
-id = 'augmentedOseenVelocityMatrix'
-source = 'elman2014finite, Remark 2.17 and §9.4, augmented velocity'
-
-[[node]]
-id = 'physicalAugmentedOseenVelocity_gmres'
-source = 'elman2014finite, Remark 2.17 and §9.4, augmented velocity'

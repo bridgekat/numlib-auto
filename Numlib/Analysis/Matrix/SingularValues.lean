@@ -6,8 +6,8 @@ import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
-import Numlib.Analysis.InnerProductSpace.PrincipalAngles
-import Numlib.Eigen.InvariantSubspace
+import Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles
+import Numlib.LinearAlgebra.Eigenspace.InvariantSubspace
 import Numlib.LinearAlgebra.Matrix.LeastSquares
 
 /-!
@@ -25,11 +25,12 @@ the perturbation of the pseudoinverse, and the perturbation theorem for a pair o
 subspaces.
 
 The results are matrix forms of the singular-value theory of operators in
-`Numlib.Analysis.InnerProductSpace.SingularValues` and of the eigenvalue inequalities in
-`Numlib.Eigen.MinMax`. They use the singular values and singular value decompositions of
-`Numlib.LinearAlgebra.Matrix.SVD` and the matrix norms of `Numlib.Analysis.Matrix.OperatorNorm`. The
-main tool is the Hermitian dilation $\mathcal{H}(A) = \begin{bmatrix} 0 & A^H \\ A & 0
-\end{bmatrix}$, whose eigenvalues are the singular values of $A$, their negatives and zeros.
+`Numlib.Analysis.InnerProductSpace.Spectrum.SingularValues` and of the eigenvalue inequalities in
+`Numlib.Analysis.Normed.Operator.Spectrum.MinMax`. They use the singular values and singular value
+decompositions of `Numlib.LinearAlgebra.Matrix.Decomposition.SVD` and the matrix norms of
+`Numlib.Analysis.Matrix.OperatorNorm`. The main tool is the Hermitian dilation $\mathcal{H}(A) =
+\begin{bmatrix} 0 & A^H \\ A & 0 \end{bmatrix}$, whose eigenvalues are the singular values of $A$,
+their negatives and zeros.
 
 ## Main definitions
 

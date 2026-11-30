@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Normed.Ring.Units
-import Numlib.Krylov.OrthogonalPolynomials
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.OrthogonalPolynomials
 
 /-!
 # Model reduction of large-scale dynamical systems

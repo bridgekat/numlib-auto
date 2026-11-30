@@ -3,11 +3,11 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Numlib.Analysis.Calculus.Gradient
+import Numlib.Analysis.Calculus.VectorField.Gradient
 import Numlib.Optimization.ConjugateGradient
 import Numlib.Optimization.LineSearch
 import Numlib.Optimization.QuasiNewton
-import Numlib.Projection.ConjugateDirection
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.ConjugateDirection
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter07.Section01
 
 /-!
@@ -29,9 +29,10 @@ minimization (7.40)–(7.41), the global convergence results (Properties 7.7 and
 updates (7.42)–(7.46) of Section 7.2.7 with the least-change property and the bounded deterioration
 of the symmetric Powell–Broyden update. The proofs specialize `Numlib.Optimization.Descent`,
 `Numlib.Optimization.LineSearch`, `Numlib.Optimization.ConjugateGradient`,
-`Numlib.Optimization.QuasiNewton`, `Numlib.Projection.OneDimensional`,
-`Numlib.Projection.ConjugateDirection`, `Numlib.Krylov.CG` and
-`Numlib.Analysis.InnerProductSpace.Energy`.
+`Numlib.Optimization.QuasiNewton`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Projection.OneDimensional`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Projection.ConjugateDirection`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG` and `Numlib.Analysis.InnerProductSpace.Energy`.
 
 ## Main definitions
 

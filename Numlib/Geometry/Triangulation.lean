@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Convex.Measure
-import Numlib.Analysis.Sobolev.Simplex
-import Numlib.Approximation.NodalInterpolation
+import Numlib.Analysis.Sobolev.Domain.Simplex
+import Numlib.Approximation.Interpolation.NodalInterpolation
 
 /-!
 # Triangulations of a plane domain
@@ -90,14 +90,14 @@ $\partial\Omega$.
   triangles this is the trichotomy of the source. It is stated pointwise because that is the form in
   which it is used: the continuity across an edge of a piecewise polynomial whose pieces agree at
   the nodes of that edge.
-* The open element is `EuclideanSpace.openTriangle` of `Numlib.Analysis.Sobolev.Simplex`. Every
-  element is therefore a Sobolev extension domain, and the affine map $F_K$ is
+* The open element is `EuclideanSpace.openTriangle` of `Numlib.Analysis.Sobolev.Domain.Simplex`.
+  Every element is therefore a Sobolev extension domain, and the affine map $F_K$ is
   `EuclideanSpace.triangleEquiv` followed by a translation.
 * The boundedness of $\Omega$ is not assumed. It follows from the existence of a triangulation
   (`Triangulation.isBounded`).
-* The sums over the elements in `Numlib.Analysis.Sobolev.Triangulation` (the additivity of the
-  Sobolev norm) rest on `Triangulation.ae_eq_iUnion_K` and `Triangulation.pairwise_disjoint_K`. The
-  weak derivative of a piecewise $C^1$ function rests on
+* The sums over the elements in `Numlib.Analysis.Sobolev.Domain.Triangulation` (the additivity of
+  the Sobolev norm) rest on `Triangulation.ae_eq_iUnion_K` and `Triangulation.pairwise_disjoint_K`.
+  The weak derivative of a piecewise $C^1$ function rests on
   `Triangulation.skeleton_subset_iUnion_segment`.
 * `Triangulation.FrontierSubsetEdges` does not follow from the four conditions; its doc comment
   gives a counterexample. It is an extra hypothesis of `Triangulation.globalInterp_eqOn_frontier`.

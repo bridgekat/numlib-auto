@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.DirectFactorization
-import Numlib.LinearAlgebra.Matrix.SchurComplement
+import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
@@ -106,16 +106,19 @@ theorem adjoint_zero_trace (p : ι → ℝ) :
   Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (D.stateBasis_zero i)
 
 omit [Fintype ι] [Fintype κ] in
+/-- The Galerkin state mass matrix is symmetric. -/
 theorem stateMass_transpose : D.stateMassᵀ = D.stateMass := by
   ext i j
   exact real_inner_comm (stateL2 Ω (D.stateBasis j)) (stateL2 Ω (D.stateBasis i))
 
 omit [Fintype ι] [Fintype κ] in
+/-- The Galerkin control mass matrix is symmetric. -/
 theorem controlMass_transpose : D.controlMassᵀ = D.controlMass := by
   ext i j
   exact real_inner_comm (D.controlBasis j) (D.controlBasis i)
 
 omit [Fintype ι] [Fintype κ] in
+/-- The Galerkin stiffness matrix is symmetric. -/
 theorem stiffness_transpose : D.stiffnessᵀ = D.stiffness := by
   ext i j
   exact Elliptic.dirichletForm_isHermitian Ω (D.stateBasis i) (D.stateBasis j)
@@ -1327,6 +1330,8 @@ def IsState (y : ι → ℝ) (c : κ → ℝ) : Prop :=
   Chapter01.isPoissonGalerkinSolution V 0 (D.load c) (D.state y)
 
 omit [Fintype ι] in
+/-- The fixed and controlled load functional on a basis vector is the corresponding assembled load
+entry. -/
 theorem load_apply_basis (c : κ → ℝ) (i : ι) :
     D.load c (D.basis i : H) = (D.coupling *ᵥ c) i + D.stateLoad i := by
   rw [load, add_apply, ContinuousLinearMap.comp_apply, innerSL_apply_apply,
@@ -1346,6 +1351,8 @@ theorem isState_iff (y : ι → ℝ) (c : κ → ℝ) :
 def objective (β : ℝ) (y : ι → ℝ) (c : κ → ℝ) : ℝ :=
   ‖stateL2 Ω (D.state y) - D.target‖ ^ 2 / 2 + (β / 2) * ‖D.control c‖ ^ 2
 
+/-- The continuous tracking objective equals its assembled quadratic expression in the coefficient
+vectors. -/
 theorem objective_eq (β : ℝ) (y : ι → ℝ) (c : κ → ℝ) :
     D.objective β y c =
       poissonControlObjective D.stateMass D.controlMass D.trackingLoad β y c +

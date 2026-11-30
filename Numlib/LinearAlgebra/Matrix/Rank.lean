@@ -14,7 +14,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Numlib.Data.Matrix.Mul
 import Numlib.Data.Subtype
-import Numlib.LinearAlgebra.Matrix.BlockDiagonal
+import Numlib.LinearAlgebra.Matrix.Block.BlockDiagonal
 
 /-!
 # Rank and nullity of a matrix

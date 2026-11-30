@@ -22,9 +22,9 @@ reduction (§4.5), Vandermonde systems (§4.6), Toeplitz systems and the Durbin,
 algorithms (§4.7), and circulant and discrete Poisson systems (§4.8). The systems are real, except
 that the discrete Fourier transform and circulant matrices of §4.8 are complex. Where the source
 analyses rounding errors, a bridge states that every run satisfies a relational predicate of the
-backbone. The proofs use `Numlib.LinearAlgebra.Matrix.Cholesky`, `Numlib.LinearAlgebra.Matrix.Band`
-and `Numlib.LinearAlgebra.Matrix.Toeplitz`, among others. The module imports the section modules and
-declares nothing.
+backbone. The proofs use `Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky`,
+`Numlib.LinearAlgebra.Matrix.Special.Band` and `Numlib.LinearAlgebra.Matrix.Special.Toeplitz`, among
+others. The module imports the section modules and declares nothing.
 
 ## Contents
 

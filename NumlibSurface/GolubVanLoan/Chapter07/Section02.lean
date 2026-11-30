@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Matrix.Order
-import Numlib.Eigen.InvariantSubspace
-import Numlib.Eigen.Perturbation
+import Numlib.LinearAlgebra.Eigenspace.InvariantSubspace
+import Numlib.Analysis.Normed.Operator.Spectrum.Perturbation
 import NumlibSurface.GolubVanLoan.Chapter07.Section01
 
 /-!
@@ -21,11 +21,12 @@ of (7.2.5), Stewart's theorem on the perturbation of an invariant subspace (Theo
 (7.2.6) and Corollary 7.2.5, and the sensitivity of an eigenvector (Corollary 7.2.6), where
 $\operatorname{sep}(\lambda, T_{22}) = \sigma_{\min}(T_{22} - \lambda I)$.
 
-The proofs specialize the backbone: `Numlib.Eigen.Perturbation` supplies the Gershgorin and
-Bauer–Fike theorems, the resolvent step, Theorem 7.2.3, the eigenvalue condition number and the
-differentiable eigenvalue branch; `Numlib.LinearAlgebra.Matrix.Sylvester` supplies the separation
-`Matrix.sep`; and `Numlib.Eigen.InvariantSubspace` supplies Stewart's invariant graph
-`Matrix.exists_invariant_graph_of_sep` and the gap bound `Matrix.gap_range_fromRows_le`.
+The proofs specialize the backbone: `Numlib.Analysis.Normed.Operator.Spectrum.Perturbation` supplies
+the Gershgorin and Bauer–Fike theorems, the resolvent step, Theorem 7.2.3, the eigenvalue condition
+number and the differentiable eigenvalue branch; `Numlib.LinearAlgebra.Matrix.Spectrum.Sylvester`
+supplies the separation `Matrix.sep`; and `Numlib.LinearAlgebra.Eigenspace.InvariantSubspace`
+supplies Stewart's invariant graph `Matrix.exists_invariant_graph_of_sep` and the gap bound
+`Matrix.gap_range_fromRows_le`.
 
 ## Main definitions
 
@@ -92,11 +93,11 @@ differentiable eigenvalue branch; `Numlib.LinearAlgebra.Matrix.Sylvester` suppli
 
 ## Deviations from the source
 
-* **§7.2.2** (typo). The source interchanges $x$ and $y$ when assigning them to columns of the
-  right and left Jordan bases. See `GolubVanLoan.Chapter07.inner_ne_zero_of_simple`.
-* **Equation (7.2.2), derivative argument** (reading). The assertion states differentiability at
-  the origin and bounds the derivative for an arbitrary perturbation direction, scaled by its
-  norm. See `GolubVanLoan.Chapter07.equation_7_2_2`.
+* **§7.2.2** (typo). The source interchanges $x$ and $y$ when assigning them to columns of the right
+  and left Jordan bases. See `GolubVanLoan.Chapter07.inner_ne_zero_of_simple`.
+* **Equation (7.2.2), derivative argument** (reading). The assertion states differentiability at the
+  origin and bounds the derivative for an arbitrary perturbation direction, scaled by its norm. See
+  `GolubVanLoan.Chapter07.equation_7_2_2`.
 * **Theorem 7.2.4 and Corollary 7.2.5** (generalization). The separation and invariant-subspace
   bounds apply to upper block triangular matrices with arbitrary diagonal blocks. See
   `GolubVanLoan.Chapter07.theorem_7_2_4` and `GolubVanLoan.Chapter07.corollary_7_2_5`.

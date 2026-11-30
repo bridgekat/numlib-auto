@@ -2,29 +2,28 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.Singular
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
 
 /-!
-# Stokes inertia and MINRES on a consistent system
+# Elman, Silvester and Wathen, Chapter 4: Stokes inertia and MINRES on a consistent system
 
-The congruence (4.2) gives the exact inertia in terms of the pressure Schur
-rank and nullity. For a consistent right-hand side, (4.7) can omit zero from
-the spectrum used in its polynomial bound. The MINRES correction lies in
-the range of the self-adjoint preconditioned operator in energy coordinates.
+The congruence (4.2) gives the exact inertia in terms of the pressure Schur rank and nullity. For a
+consistent right-hand side, (4.7) can omit zero from the spectrum used in its polynomial bound. The
+MINRES correction lies in the range of the self-adjoint preconditioned operator in energy
+coordinates. This material accompanies Chapter 4 of [elman2014finite].
 
 ## Deviations from the source
 
-Both signs occur in the Stokes spectrum precisely when the velocity space
-has positive dimension and the pressure Schur operator has positive rank.
-The enclosed count requires the hydrostatic line to be the full Schur kernel.
+Both signs occur in the Stokes spectrum precisely when the velocity space has positive dimension and
+the pressure Schur operator has positive rank. The enclosed count requires the hydrostatic line to
+be the full Schur kernel.
 
 ## Not formalized
 
-The matrix arguments do not establish the physical mesh hypotheses for
-the Schur kernel or mesh-independent eigenvalue intervals. The equal-length
-two-interval upper bound is Theorem 4.14. The minimax optimality of the
-specific two-interval polynomial is a separate open claim.
+The matrix arguments do not establish the physical mesh hypotheses for the Schur kernel or
+mesh-independent eigenvalue intervals. The equal-length two-interval upper bound is Theorem 4.14.
+The minimax optimality of the specific two-interval polynomial is a separate open claim.
 -/
 
 namespace ElmanSilvesterWathen.Chapter04

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Approximation.TetrahedronQuadrature
+import Numlib.Approximation.Quadrature.TetrahedronQuadrature
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TetrahedralMeshGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.SimplexVelocityBubbles

@@ -2,15 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.Preconditioned
-import Numlib.LinearAlgebra.Matrix.BlockTridiagonal
-import Numlib.LinearAlgebra.Matrix.MMatrix
-import Numlib.Preconditioner.ApproximateInverse
-import Numlib.Preconditioner.ILU
-import Numlib.Preconditioner.Polynomial
-import Numlib.Projection.Additive
-import Numlib.Stationary.SPD
-import Numlib.Stationary.Sweep
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
+import Numlib.LinearAlgebra.Matrix.Block.BlockTridiagonal
+import Numlib.LinearAlgebra.Matrix.Special.MMatrix
+import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ApproximateInverse
+import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ILU
+import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Polynomial
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Additive
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Sweep
 import NumlibSurface.GolubVanLoan.Chapter01.Section01
 import NumlibSurface.GolubVanLoan.Chapter01.Section04
 import NumlibSurface.GolubVanLoan.Chapter11.Section01
@@ -33,14 +33,17 @@ PCG as an accelerated splitting ((11.5.4)–(11.5.5), §11.5.7), incomplete Chol
 preconditioners ((11.5.10), §11.5.9), factorizations and splittings of saddle-point matrices
 (§11.5.10), and domain decomposition and Schwarz preconditioners ((11.5.11), §11.5.11).
 
-The proofs specialize the backbone. `Numlib.Krylov.Preconditioned` gives PCG as CG for $M^{-1}A$ in
-the $M$-inner product (`Krylov.PCG.iterate`). `Numlib.Preconditioner.ILU` gives incomplete Cholesky
-factorizations (`Matrix.IsIC`), `Numlib.LinearAlgebra.Matrix.MMatrix` gives Stieltjes matrices
-(`Matrix.IsStieltjes`), and `Numlib.Preconditioner.ApproximateInverse` and
-`Numlib.Preconditioner.Polynomial` give sparse approximate inverses and Neumann polynomials.
-`Numlib.LinearAlgebra.Matrix.BlockTridiagonal` gives the block Cholesky factorization, and
-`Numlib.Projection.Additive` gives the additive and multiplicative Schwarz steps. The source
-analyses no rounding error in this section, so only exact specifications are stated.
+The proofs specialize the backbone. `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned`
+gives PCG as CG for $M^{-1}A$ in the $M$-inner product (`Krylov.PCG.iterate`).
+`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ILU` gives incomplete Cholesky factorizations
+(`Matrix.IsIC`), `Numlib.LinearAlgebra.Matrix.Special.MMatrix` gives Stieltjes matrices
+(`Matrix.IsStieltjes`), and
+`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ApproximateInverse` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Polynomial` give sparse approximate inverses
+and Neumann polynomials. `Numlib.LinearAlgebra.Matrix.Block.BlockTridiagonal` gives the block
+Cholesky factorization, and `Numlib.NumericalAnalysis.LinearAlgebra.Projection.Additive` gives the
+additive and multiplicative Schwarz steps. The source analyses no rounding error in this section, so
+only exact specifications are stated.
 
 ## Main definitions
 
@@ -145,23 +148,22 @@ analyses no rounding error in this section, so only exact specifications are sta
 
 ## Deviations from the source
 
-* **§11.5.1, transformed system** (generalization). Only the left factor must be nonsingular for
-  the stated equivalence, which uses the total inverse of the right factor. See
+* **§11.5.1, transformed system** (generalization). Only the left factor must be nonsingular for the
+  stated equivalence, which uses the total inverse of the right factor. See
   `GolubVanLoan.Chapter11.preconditioned_system_iff`.
-* **§11.5.3, SSOR** (generalization). The unscaled SSOR product is positive definite for
-  symmetric $A$ with positive diagonal and any real $\omega$. See
+* **§11.5.3, SSOR** (generalization). The unscaled SSOR product is positive definite for symmetric
+  $A$ with positive diagonal and any real $\omega$. See
   `GolubVanLoan.Chapter11.ssorPreconditioner_posDef`.
-* **§11.5.8, incomplete Cholesky** (reading). `GolubVanLoan.Chapter11.incChol` uses the real-
-  valued mask as a keep-or-drop test. `GolubVanLoan.Chapter11.incChol_isIncompleteCholesky`
-  requires dropped input positions to be zero for the agreement asserted in (11.5.7).
+* **§11.5.8, incomplete Cholesky** (reading). `GolubVanLoan.Chapter11.incChol` uses the real- valued
+  mask as a keep-or-drop test. `GolubVanLoan.Chapter11.incChol_isIncompleteCholesky` requires
+  dropped input positions to be zero for the agreement asserted in (11.5.7).
 * **§11.5.9, block Cholesky recurrence** (generalization). The block product uses invertible
   diagonal factors satisfying the Schur update and does not require them to be triangular. In
   (11.5.10), the bandwidth of a Cholesky factor is conditional on its existence. See
-  `GolubVanLoan.Chapter11.blockTridiagonal_cholesky` and
-  `GolubVanLoan.Chapter11.equation_11_5_10`.
-* **§11.5.11, Schwarz update** (generalization). The affine update allows arbitrary
-  nondegenerate trial and test spaces and additive weights. The residual multiplier is not
-  asserted to be invertible. See `GolubVanLoan.Chapter11.schwarz_update_affine`.
+  `GolubVanLoan.Chapter11.blockTridiagonal_cholesky` and `GolubVanLoan.Chapter11.equation_11_5_10`.
+* **§11.5.11, Schwarz update** (generalization). The affine update allows arbitrary nondegenerate
+  trial and test spaces and additive weights. The residual multiplier is not asserted to be
+  invertible. See `GolubVanLoan.Chapter11.schwarz_update_affine`.
 * **Equation (11.5.1)** (typo). The printed recurrence mixes the gradient and residual sign
   conventions and writes $\tilde p_+ = \tilde r_c + \tau \tilde p_c$ for
   $\tilde r_+ + \tau \tilde p_c$; the consistent recurrence is stated. See

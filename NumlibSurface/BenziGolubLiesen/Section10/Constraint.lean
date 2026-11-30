@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Preconditioner.Constraint
+import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Constraint
 
 /-!
 # Benzi, Golub and Liesen, Section 10.2: Constraint and indefinite preconditioning
@@ -18,7 +18,7 @@ The characteristic polynomial of $\mathcal{P}^{-1}\mathcal{A}$ is $(\lambda - 1)
 characteristic polynomial of the reduced matrix $(Z^TGZ)^{-1}Z^TAZ$, and the eigenvectors of
 $\mathcal{P}^{-1}\mathcal{A}$ come from the kernel of $A - G$, the multiplier coordinates, and the
 eigenvectors of the reduced pencil $(Z^TAZ, Z^TGZ)$. The proofs specialize results in
-`Numlib.Preconditioner.Constraint`.
+`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Constraint`.
 
 ## Main results
 

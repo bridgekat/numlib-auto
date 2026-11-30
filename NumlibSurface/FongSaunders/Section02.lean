@@ -3,13 +3,13 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Energy
-import Numlib.Krylov.CG
-import Numlib.Krylov.CR
-import Numlib.Krylov.Iterate
-import Numlib.Krylov.Monotonicity
-import Numlib.Krylov.Subspace
-import Numlib.Projection.Basic
-import Numlib.Projection.Optimality
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CR
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Monotonicity
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Optimality
 import NumlibSurface.FongSaunders.Section01
 
 /-!
@@ -18,10 +18,13 @@ import NumlibSurface.FongSaunders.Section01
 This module formalizes Section 2 of [fong2012cg]. For a symmetric positive definite system $Ax = b$,
 started from $x_0 = 0$, it transcribes Algorithm CG and Algorithm CR of Table 2.1 as state
 recurrences and identifies them with the backbone recurrences `CG.iterate` and `CR.iterate`. Every
-other result of the section is then a specialization of the backbone modules `Numlib.Krylov.CG`,
-`Numlib.Krylov.CR`, `Numlib.Krylov.Iterate` and `Numlib.Krylov.Monotonicity`. The CG quantities
-carry the superscript $C$, as in $x_k^C$ and $r_k^C$; the CR quantities are $x_k$, $r_k$,
-$s_k = A r_k$, $\rho_k = r_k^T A r_k$, $p_k$ and $q_k = A p_k$.
+other result of the section is then a specialization of the backbone modules
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CR`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Monotonicity`. The CG quantities carry the
+superscript $C$, as in $x_k^C$ and $r_k^C$; the CR quantities are $x_k$, $r_k$, $s_k = A r_k$,
+$\rho_k = r_k^T A r_k$, $p_k$ and $q_k = A p_k$.
 
 The section covers the quadratic $\phi(x) = \frac12 x^T A x - b^T x$ and the energy norm
 $\|v\|_A = (v^T A v)^{1/2}$ (Section 2.1); CG as the minimizer of $\phi$, equivalently of
@@ -94,22 +97,21 @@ Theorem 2.2; and the monotonicity Theorems 2.3, 2.4 and 2.5.
 * **Energy norm** (reading). Section 2.1 writes $\|v\|_A$ for $v^T A v$; here
   $\|v\|_A = (v^T A v)^{1/2}$, and every statement about it is unchanged by squaring. See
   `FongSaunders.energyNorm`.
-* **Table 2.1** (generalization). The stopped algorithms are extended by a constant state
-  after termination, with $\alpha_0=\beta_0=0$. See `FongSaunders.cg` and `FongSaunders.cr`.
-* **Theorem 2.3** (generalization). The source proves nondecrease. The strict form proves
-  a strict increase at every CR step with nonzero current residual. See
-  `FongSaunders.theorem_2_3_strict`.
-* **Equation (2.1)** (generalization). Residual minimization is defined even for a singular
-  or nonsymmetric matrix. The paper applies it to nonsingular symmetric systems. See
+* **Table 2.1** (generalization). The stopped algorithms are extended by a constant state after
+  termination, with $\alpha_0=\beta_0=0$. See `FongSaunders.cg` and `FongSaunders.cr`.
+* **Theorem 2.3** (generalization). The source proves nondecrease. The strict form proves a strict
+  increase at every CR step with nonzero current residual. See `FongSaunders.theorem_2_3_strict`.
+* **Equation (2.1)** (generalization). Residual minimization is defined even for a singular or
+  nonsymmetric matrix. The paper applies it to nonsingular symmetric systems. See
   `FongSaunders.IsMINRESIterate`.
-* **Section 2.2, MINRES uniqueness** (reading). The declaration establishes uniqueness
-  for positive definite matrices, as needed to identify CR with MINRES. See
+* **Section 2.2, MINRES uniqueness** (reading). The declaration establishes uniqueness for positive
+  definite matrices, as needed to identify CR with MINRES. See
   `FongSaunders.isMINRESIterate_unique`.
-* **Section 2.3, termination indices** (reading). The first zero residual defines the
-  termination index. The formal definition returns $0$ if there is no such residual.
-  See `FongSaunders.cgTerm` and `FongSaunders.crTerm`.
-* **Theorem 2.5** (reading). The strict decrease applies up to the first zero residual.
-  The extended sequence has zero error thereafter. See `FongSaunders.theorem_2_5_cr` and
+* **Section 2.3, termination indices** (reading). The first zero residual defines the termination
+  index. The formal definition returns $0$ if there is no such residual. See `FongSaunders.cgTerm`
+  and `FongSaunders.crTerm`.
+* **Theorem 2.5** (reading). The strict decrease applies up to the first zero residual. The extended
+  sequence has zero error thereafter. See `FongSaunders.theorem_2_5_cr` and
   `FongSaunders.theorem_2_5_minres`.
 -/
 

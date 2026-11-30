@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Convex.Join
-import Numlib.Analysis.Convex.Caratheodory
+import Numlib.Analysis.Convex.Set.Caratheodory
 import Numlib.Analysis.Convex.Duality.Gauge
 import Numlib.Analysis.Convex.Recession.Closedness
 import Numlib.Analysis.Convex.Recession.ConeHull

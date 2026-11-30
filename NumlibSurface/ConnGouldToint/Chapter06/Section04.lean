@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Order.MonotoneConvergence
-import Numlib.Analysis.Calculus.Taylor
+import Numlib.Analysis.Calculus.Deriv.Taylor
 import NumlibSurface.ConnGouldToint.Chapter06.Section03
 
 /-!

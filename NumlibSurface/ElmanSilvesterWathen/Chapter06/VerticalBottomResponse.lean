@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section05
 
-/-! # The alternating high-mode bottom response -/
+/-!
+# Elman, Silvester and Wathen, Chapter 6: The alternating high-mode bottom response
+
+This module accompanies Chapter 6 of [elman2014finite]. For a positive upper coefficient of the Q1
+Galerkin mode, the smaller-modulus characteristic root lies strictly between −1 and 1.
+-/
 
 open Matrix
 

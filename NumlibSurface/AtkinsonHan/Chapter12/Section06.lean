@@ -21,9 +21,9 @@ the iteration converges. Example 12.6.2 is a test equation with the kernel $k_\g
 whose eigenvalues and eigenfunctions (12.6.44) are known in closed form.
 
 The two-grid iteration and its error operator are the backbone definitions in
-`Numlib.IntegralEquations.SecondKind`. The convergence proof uses the collectively compact framework
-of Section 12.4 (`NumlibSurface.AtkinsonHan.Chapter12.Section04`). The spectrum of $k_\gamma$
-follows from the Poisson integral formula of Mathlib.
+`Numlib.Analysis.IntegralEquations.SecondKind`. The convergence proof uses the collectively compact
+framework of Section 12.4 (`NumlibSurface.AtkinsonHan.Chapter12.Section04`). The spectrum of
+$k_\gamma$ follows from the Poisson integral formula of Mathlib.
 
 ## Main definitions
 
@@ -58,13 +58,13 @@ follows from the Poisson integral formula of Mathlib.
 ## Deviations from the source
 
 * **Equations (12.6.20)–(12.6.22) and (12.6.27)** (generalization). The formulas use bounded
-  operators and a chosen coarse inverse. The step definition uses the scalar inverse totalized
-  at zero, and the error identity assumes $\lambda \ne 0$ and identifies the coarse inverse.
+  operators and a chosen coarse inverse. The step definition uses the scalar inverse totalized at
+  zero, and the error identity assumes $\lambda \ne 0$ and identifies the coarse inverse.
 * **Theorem 12.6.1** (generalization). The book states the theorem for the Nyström operators of
   Section 12.4 on $C(D)$. It is stated for every collectively compact family that converges
   pointwise. See `AtkinsonHan.Chapter12.theorem_12_6_1`.
-* **Example 12.6.2** (reading). The eigenfunction statements are evaluations of the integrals
-  at each $x$. The sine identity also includes the zero function at frequency $j=0$.
+* **Example 12.6.2** (reading). The eigenfunction statements are evaluations of the integrals at
+  each $x$. The sine identity also includes the zero function at frequency $j=0$.
 
 ## Not formalized
 

@@ -1,5 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter04'
-
-[[node]]
-id = 'stokesRectangularOutletSubintervalQ1P0_uniform_schurForm'
-source = 'elman2014finite, (4.9)–(4.11) and (4.28), full-pressure four-cell jump pencil'

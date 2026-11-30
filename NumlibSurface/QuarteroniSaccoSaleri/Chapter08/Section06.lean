@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Approximation.BSpline
+import Numlib.Approximation.Spline.BSpline
 import Numlib.Approximation.Spline
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter08.Section03
 
@@ -27,8 +27,8 @@ the normalized B-spline $B_{i,k+1}$ as a scaled divided difference of a truncate
 The proofs specialize the backbone modules `Numlib.Approximation.Spline` (the spline space
 `Spline.splineSpace`, the interpolatory cubic splines `Spline.IsCubicInterp`, the moment system
 `Spline.momentMatrix`, the cardinal basis `Spline.cardinalBasis` and the lemmas of Holladay) and
-`Numlib.Approximation.BSpline` (the B-spline `BSpline.bspline` of the Cox–de Boor recursion, the
-divided-difference form `BSpline.nform` and the B-spline basis).
+`Numlib.Approximation.Spline.BSpline` (the B-spline `BSpline.bspline` of the Cox–de Boor recursion,
+the divided-difference form `BSpline.nform` and the B-spline basis).
 
 ## Main definitions
 

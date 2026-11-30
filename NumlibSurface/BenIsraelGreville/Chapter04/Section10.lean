@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.BenIsraelGreville.Chapter04.Section09
-import Numlib.LinearAlgebra.Matrix.Jordan
+import Numlib.LinearAlgebra.Matrix.Spectrum.Jordan
 import Mathlib.LinearAlgebra.Matrix.Permutation
 
 /-!

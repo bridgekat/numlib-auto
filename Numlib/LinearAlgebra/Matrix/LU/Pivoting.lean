@@ -12,7 +12,7 @@ import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Analysis.RCLike.Basic
 import Mathlib.LinearAlgebra.Matrix.Permutation
 import Numlib.LinearAlgebra.Matrix.LU.Elimination
-import Numlib.LinearAlgebra.Matrix.QR
+import Numlib.LinearAlgebra.Matrix.Decomposition.QR
 import Numlib.LinearAlgebra.Matrix.Rank
 
 /-!

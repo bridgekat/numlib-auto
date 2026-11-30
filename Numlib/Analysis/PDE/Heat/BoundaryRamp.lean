@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.PDE.Heat
 
-/-! # An exponential Dirichlet ramp from stationary and shifted lifts -/
+/-!
+# An exponential Dirichlet ramp from stationary and shifted lifts
+-/
 
 open Elliptic Filter MeasureTheory Set SobolevMultiIndex TopologicalSpace
 open scoped InnerProductSpace Topology

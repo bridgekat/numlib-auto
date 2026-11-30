@@ -16,7 +16,7 @@ remark after it states the convergence $E_{n,m}(f) \to 0$ as $m \to \infty$. Pro
 convergence for a merely continuous integrand when the weights are nonnegative, with the bound
 $2(b - a)\,\Omega(f; H)$ in terms of the modulus of continuity.
 
-The backbone is `Numlib.Approximation.NewtonCotes`. It supplies the composite rule
+The backbone is `Numlib.Approximation.Quadrature.NewtonCotes`. It supplies the composite rule
 `Quadrature.compositeNewtonCotes`, Theorem 9.3 with the corrected constant
 (`Quadrature.exists_sub_compositeNewtonCotes_eq_of_even`), Property 9.1
 (`Quadrature.tendsto_compositeNewtonCotes` and `Quadrature.abs_sub_compositeNewtonCotes_le`), and

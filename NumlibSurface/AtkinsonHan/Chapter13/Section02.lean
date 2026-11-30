@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import Numlib.Analysis.Fourier.LogSingleLayer
-import Numlib.Approximation.CompositeQuadrature
+import Numlib.Analysis.PDE.Elliptic.LogSingleLayer
+import Numlib.Approximation.Quadrature.CompositeQuadrature
 import Mathlib.Topology.Instances.AddCircle.Real
 import NumlibSurface.AtkinsonHan.Chapter12.Section04
 import NumlibSurface.AtkinsonHan.Chapter13.Section01
@@ -26,11 +26,11 @@ this from the literature without proof, and the invertibility is a hypothesis he
 
 The error analysis of the Nyström method is Theorem 12.4.4 at $\lambda = -\pi$ on $C_p(L)$
 (`AtkinsonHan.Chapter12.theorem_12_4_4`), and the concrete scheme uses the periodic trapezoidal rule
-of `Numlib.Approximation.CompositeQuadrature`. The module also states the kernel identity and the
-peaking factor of Example 13.2.1, the properties of the test solution of Example 13.2.3, and the
-Fourier diagonalization (13.2.32) of the logarithmic single layer operator of Section 13.2.3, from
-`Numlib.Analysis.Fourier.LogSingleLayer`. No Sobolev space occurs; Sobolev spaces are needed only
-for Section 13.2.2, the exterior Neumann problem, and for Section 13.3.
+of `Numlib.Approximation.Quadrature.CompositeQuadrature`. The module also states the kernel identity
+and the peaking factor of Example 13.2.1, the properties of the test solution of Example 13.2.3, and
+the Fourier diagonalization (13.2.32) of the logarithmic single layer operator of Section 13.2.3,
+from `Numlib.Analysis.PDE.Elliptic.LogSingleLayer`. No Sobolev space occurs; Sobolev spaces are
+needed only for Section 13.2.2, the exterior Neumann problem, and for Section 13.3.
 
 ## Main definitions
 
@@ -415,8 +415,8 @@ $m \in \mathbb{Z}$ and every real $t$, the Fourier mode $\psi_m(s) = e^{i m s}$ 
 This is (13.2.37), and read on the Fourier expansion of $\varphi$ it is (13.2.32). It is the
 reason why $A$ is a bijection of $H^0(2\pi)$ onto $H^1(2\pi)$, and it makes the operator algebra
 of Section 13.3 elementary. The book quotes it from Yan and Sloan. The proof is in
-`Numlib.Analysis.Fourier.LogSingleLayer`, where the eigenvalue is the $m$-th Fourier coefficient
-of $u \mapsto \log |2 e^{-1/2} \sin(u/2)|$. The bound (13.2.33),
+`Numlib.Analysis.PDE.Elliptic.LogSingleLayer`, where the eigenvalue is the $m$-th Fourier
+coefficient of $u \mapsto \log |2 e^{-1/2} \sin(u/2)|$. The bound (13.2.33),
 $\|A\|_{C_p \to C_p} \le \sqrt{1 + \pi^2/3}$, which the book quotes from Atkinson, is not
 formalized. -/
 theorem equation_13_2_32 (m : ℤ) (t : ℝ) :

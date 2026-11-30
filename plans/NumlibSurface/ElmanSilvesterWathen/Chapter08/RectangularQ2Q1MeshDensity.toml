@@ -1,7 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter08'
-
-[[node]]
-id = 'tendsto_stokesRectangleQ2ZeroBoundary_infDist'
-
-[[node]]
-id = 'tendsto_stokesRectangleQ1MeanZero_infDist'

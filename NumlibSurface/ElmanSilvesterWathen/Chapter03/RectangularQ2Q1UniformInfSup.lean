@@ -7,12 +7,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1AssembledTest
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousGeneralGrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionStokesStability
 
-/-! # Uniform Taylor–Hood stability on fitted rectangular grids
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Uniform Taylor–Hood stability on fitted rectangular grids
 
-Center and tangential midpoint tests bound the fluctuations from cell constants.
-The bounded-overlap family of interior incidences can cover every cell even
-on meshes which do not admit a disjoint partition into stable patches. The
-fitted rectangular Q₂ transfer tests the remaining cellwise constants.
+Center and tangential midpoint tests bound the fluctuations from cell constants. The bounded-overlap
+family of interior incidences can cover every cell even on meshes which do not admit a disjoint
+partition into stable patches. The fitted rectangular Q₂ transfer tests the remaining cellwise
+constants. This material accompanies Chapter 3 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

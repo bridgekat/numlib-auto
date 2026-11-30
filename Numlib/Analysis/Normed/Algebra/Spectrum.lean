@@ -17,7 +17,7 @@ import Mathlib.Analysis.Normed.Algebra.Spectrum
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
-import Numlib.Eigen.NumericalRange
+import Numlib.Analysis.Normed.Operator.Spectrum.NumericalRange
 
 /-!
 # Spectra of bounded operators: polynomials, the numerical range and isometries
@@ -60,8 +60,9 @@ closed unit disc as its spectrum.
 
 * Mathlib's inner product is conjugate-linear in the first argument, so the expression $(Tu, u)$ of
   the source is `⟪u, T u⟫` here.
-* The numerical range is `LinearMap.numericalRange` of `Numlib.Eigen.NumericalRange`, and it is
-  convex by `LinearMap.convex_numericalRange`.
+* The numerical range is `LinearMap.numericalRange` of
+  `Numlib.Analysis.Normed.Operator.Spectrum.NumericalRange`, and it is convex by
+  `LinearMap.convex_numericalRange`.
 * Mathlib has the inclusion $p(\mathrm{EV}(f)) \subseteq \mathrm{EV}(p(f))$
   (`Module.End.aeval_apply_of_hasEigenvector`) and the spectral mapping theorem for the spectrum
   (`spectrum.map_polynomial_aeval`), but not the equality for eigenvalues.
@@ -69,8 +70,8 @@ closed unit disc as its spectrum.
   `ContinuousLinearMap.isUnit_of_forall_le_norm_inner_map`. Proposition 11.31 is in
   `Numlib.Analysis.Normed.Algebra.SpectralRadius` and Mathlib. Proposition 11.36, the spectral
   theorem for compact normal operators, is in
-  `Numlib.Analysis.InnerProductSpace.CompactSpectral.Normal`, which uses the assembly lemma of
-  `Numlib.Analysis.InnerProductSpace.CompactSpectral.Basis`.
+  `Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral.Normal`, which uses the assembly lemma
+  of `Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral.Basis`.
 -/
 
 open scoped InnerProductSpace

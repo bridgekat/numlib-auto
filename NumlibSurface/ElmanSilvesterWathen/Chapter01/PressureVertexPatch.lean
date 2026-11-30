@@ -4,7 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingL2
 
-/-! # Side-connected vertex patches for pressure interpolation -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Side-connected vertex patches for pressure interpolation
+
+This module accompanies Chapter 1 of [elman2014finite]. All cells needed for an incident-cell nodal
+average can be joined along at most three fitted sides through the vertex patch. This is the side
+connectivity needed when pressure has no essential boundary.
+-/
 
 open EuclideanSpace MeasureTheory SobolevMultiIndex TopologicalSpace
 open scoped ENNReal

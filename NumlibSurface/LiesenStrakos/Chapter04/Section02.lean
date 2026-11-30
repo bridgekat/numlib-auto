@@ -5,59 +5,59 @@ import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Tactic.LinearCombination
 import Numlib.LinearAlgebra.CyclicDecomposition.InvariantFactors
-import Numlib.LinearAlgebra.Matrix.Jordan
-import Numlib.LinearAlgebra.Matrix.UnreducedHessenberg
+import Numlib.LinearAlgebra.Matrix.Spectrum.Jordan
+import Numlib.LinearAlgebra.Matrix.Special.UnreducedHessenberg
 import Numlib.LinearAlgebra.MinpolyOn
 
 /-!
 # Liesen and Strakoš, Section 4.2: Cyclic subspaces and the Jordan canonical form
 
 Section 4.2 of [liesen2013krylov] introduces minimal polynomials of vectors and invariant subspaces.
-Cyclic subspaces and grades come from `Numlib.Krylov.Subspace`, and the existence of a Jordan
-basis comes from `Numlib.LinearAlgebra.Matrix.Jordan`.
+Cyclic subspaces and grades come from `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace`, and
+the existence of a Jordan basis comes from `Numlib.LinearAlgebra.Matrix.Spectrum.Jordan`.
 
 ## Main definitions
 
-* Definition 4.2.1, `LiesenStrakos.vectorMinimalPolynomial`: the monic annihilator of one vector
-  of least degree.
+* Definition 4.2.1, `LiesenStrakos.vectorMinimalPolynomial`: the monic annihilator of one vector of
+  least degree.
 * Definition 4.2.1, `LiesenStrakos.vectorGrade`: the degree of that polynomial.
-* Definition 4.2.5, `LiesenStrakos.subspaceMinimalPolynomial`: the monic annihilator of an
-  invariant subspace of least degree.
-* Definition 4.2.5, `LiesenStrakos.operatorMinimalPolynomial`: the monic annihilator of the
-  entire space of least degree.
-* Definition 4.2.5, `LiesenStrakos.operatorMinimalDegree`: the degree of the operator's
-  minimal polynomial.
+* Definition 4.2.5, `LiesenStrakos.subspaceMinimalPolynomial`: the monic annihilator of an invariant
+  subspace of least degree.
+* Definition 4.2.5, `LiesenStrakos.operatorMinimalPolynomial`: the monic annihilator of the entire
+  space of least degree.
+* Definition 4.2.5, `LiesenStrakos.operatorMinimalDegree`: the degree of the operator's minimal
+  polynomial.
 
 ## Main results
 
 * Theorem 4.2.2, `LiesenStrakos.theorem_4_2_2`: existence and uniqueness in polynomial division.
 * Lemma 4.2.3, `LiesenStrakos.lemma_4_2_3`: the minimal polynomial of a vector divides any
   polynomial that annihilates it.
-* Lemma 4.2.4, `LiesenStrakos.lemma_4_2_4`: the minimal polynomial of an invariant subspace
-  is monic and divides every annihilator of that subspace.
+* Lemma 4.2.4, `LiesenStrakos.lemma_4_2_4`: the minimal polynomial of an invariant subspace is monic
+  and divides every annihilator of that subspace.
 * Lemma 4.2.6, `LiesenStrakos.lemma_4_2_6`: vector grades and the operator minimal degree are
   invariant under shifts of the operator by a scalar.
-* Lemma 4.2.7, `LiesenStrakos.lemma_4_2_7`: the generator and its cyclic subspace have
-  the same minimal polynomial.
-* Theorem 4.2.8, `LiesenStrakos.theorem_4_2_8`: the space decomposes into cyclic subspaces
-  with primary minimal polynomials.
-* Lemma 4.2.9, `LiesenStrakos.lemma_4_2_9`: adding generators with coprime minimal polynomials
-  adds grades, multiplies the minimal polynomials, and gives the direct sum of the cyclic spaces.
+* Lemma 4.2.7, `LiesenStrakos.lemma_4_2_7`: the generator and its cyclic subspace have the same
+  minimal polynomial.
+* Theorem 4.2.8, `LiesenStrakos.theorem_4_2_8`: the space decomposes into cyclic subspaces with
+  primary minimal polynomials.
+* Lemma 4.2.9, `LiesenStrakos.lemma_4_2_9`: adding generators with coprime minimal polynomials adds
+  grades, multiplies the minimal polynomials, and gives the direct sum of the cyclic spaces.
 * Corollary 4.2.10, `LiesenStrakos.corollary_4_2_10`: the cyclic generators can be ordered by
   reverse divisibility of their minimal polynomials.
 * Lemma 4.2.11, `LiesenStrakos.lemma_4_2_11`: a basis can be chosen entirely from full-grade
   vectors.
 * Remark 4.2.12, `LiesenStrakos.remark_4_2_12`: the determinant formula for a full-grade vector.
-* Theorem 4.2.13, `LiesenStrakos.theorem_4_2_13`: the Jordan blocks can be ordered by
-  decreasing size.
+* Theorem 4.2.13, `LiesenStrakos.theorem_4_2_13`: the Jordan blocks can be ordered by decreasing
+  size.
 
 ## Deviations from the source
 
 * **Definitions 4.2.1 and 4.2.5** (generalization). Grade and operator minimal-polynomial
-  definitions allow arbitrary dimensions and fields. The invariant-subspace definition also
-  includes the zero subspace.
-* **Lemma 4.2.9** (generalization). Either summand may be zero because its vector minimal
-  polynomial is $1$ and its cyclic space is zero.
+  definitions allow arbitrary dimensions and fields. The invariant-subspace definition also includes
+  the zero subspace.
+* **Lemma 4.2.9** (generalization). Either summand may be zero because its vector minimal polynomial
+  is $1$ and its cyclic space is zero.
 * **Corollary 4.2.10** (generalization). The zero space admits the empty cyclic decomposition. See
   `LiesenStrakos.corollary_4_2_10`.
 -/

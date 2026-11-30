@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.AnchoredLipschitzDerivs
+import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitzDerivs
 import Numlib.Optimization.ModelBased.HighOrder.ARqp
 import Numlib.Optimization.ModelBased.HighOrder.Orders
 import Numlib.Optimization.ModelBased.HighOrderModel

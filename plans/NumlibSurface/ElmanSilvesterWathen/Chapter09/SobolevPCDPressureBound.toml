@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter09'
-
-[[node]]
-id = 'sobolevPCD_pressure_transport_massBounds'
-source = 'elman2014finite, §9.2.2, weak skew pressure transport'
-
-[[node]]
-id = 'sobolevPCD_pressure_transport_sub_viscosity_massBound'
-source = 'elman2014finite, §§9.2 and 9.4, weighted outer skew PCD GMRES'

@@ -1,9 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter08"
-
-[[node]]
-id = "navierStokesSolenoidalNonlinearity"
-source = 'elman2014finite, (8.13), solenoidal nonlinear load'
-
-[[node]]
-id = "navierStokesSolenoidalNonlinearity_continuous_compact"
-source = 'elman2014finite, §8.2, compact quadratic term'

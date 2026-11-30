@@ -1,5 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter04.TetrahedralTaylorHood'
-
-[[node]]
-id = 'inertia'
-source = 'elman2014finite, Eq. (4.2) and Remark 4.13, fitted tetrahedral Taylor–Hood'

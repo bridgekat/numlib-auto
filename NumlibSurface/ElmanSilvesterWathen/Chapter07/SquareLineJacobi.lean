@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.SquareTransportStencil
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
 
-/-! # Horizontal line Jacobi on the uniform square grid -/
+/-!
+# Elman, Silvester and Wathen, Chapter 7: Horizontal line Jacobi on the uniform square grid
+
+This module accompanies Chapter 7 of [elman2014finite]. Split the square-grid operator into
+horizontal line blocks and the negative of the couplings between different lines.
+-/
 
 open Matrix
 open scoped ENNReal Matrix Kronecker

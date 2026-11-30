@@ -6,12 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularBubbleEstimator
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
-# Rectangular bubble estimates for the Poisson residual
+# Elman, Silvester and Wathen, Chapter 1: Rectangular bubble estimates for the Poisson residual
 
-Affine integration gives the exact mass and gradient energy of the
-center bubble. Testing the cell error equation with the bubble bounds
-the projected constant residual. On a reference side the midpoint
-weight controls the full norm of an affine edge residual.
+Affine integration gives the exact mass and gradient energy of the center bubble. Testing the cell
+error equation with the bubble bounds the projected constant residual. On a reference side the
+midpoint weight controls the full norm of an affine edge residual. This material accompanies Chapter
+1 of [elman2014finite].
 -/
 
 open Approximation EuclideanSpace MeasureTheory Set SobolevMultiIndex

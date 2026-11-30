@@ -19,7 +19,8 @@ $m^{(k)} = 1 / (1 - \lambda^{(k)})$ (6.40), and uses this estimate in the adapti
 
 Exercise 6.5 (Steffensen's method) is in this module, because it is the concrete instance of
 Property 6.7 for $p = 1$, and because the correct reading of the last clause of Property 6.7
-concerns it. The proofs specialize `Numlib.Nonlinear.Order` and `Numlib.Nonlinear.ScalarNewton`.
+concerns it. The proofs specialize `Numlib.NumericalAnalysis.Nonlinear.Order` and
+`Numlib.NumericalAnalysis.Nonlinear.ScalarNewton`.
 
 ## Main definitions
 

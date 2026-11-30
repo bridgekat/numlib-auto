@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.Box
 import Numlib.Optimization.ModelBased.HighOrder.ARqpCCall
 import Numlib.Optimization.Optimality.CurveConditions
-import Numlib.Analysis.InnerProductSpace.NormPowIteratedFDeriv
+import Numlib.Analysis.InnerProductSpace.Calculus.NormPowIteratedFDeriv
 
 /-!
 # A Phase-2 run with ARqp inner calls on the square

@@ -2,22 +2,22 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.LipschitzStarShapedCover
+import Numlib.Analysis.Sobolev.Extension.LipschitzStarShapedCover
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleCoordinates
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleEdgeResidual
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingGradient
 
 /-!
-# Vertex side chains for mixed Dirichlet averaging
+# Elman, Silvester and Wathen, Chapter 1: Vertex side chains for mixed Dirichlet averaging
 
-The only disconnected nonempty occupancy of the four cyclic corner slots consists of
-two opposite slots. Excluding it gives a short whole-side chain to any chosen incident
-cell, including the owner of a selected Dirichlet side or the free averaging cell.
+The only disconnected nonempty occupancy of the four cyclic corner slots consists of two opposite
+slots. Excluding it gives a short whole-side chain to any chosen incident cell, including the owner
+of a selected Dirichlet side or the free averaging cell.
 
-At a boundary vertex, local preconnectedness of the domain excludes occupancy by
-exactly two opposite quadrants. A sufficiently small neighborhood meets only incident
-closed cells, and a diagonal through the vertex separates the opposite quadrants in
-the open domain.
+At a boundary vertex, local preconnectedness of the domain excludes occupancy by exactly two
+opposite quadrants. A sufficiently small neighborhood meets only incident closed cells, and a
+diagonal through the vertex separates the opposite quadrants in the open domain. This material
+accompanies Chapter 1 of [elman2014finite].
 -/
 
 open EuclideanSpace Set TopologicalSpace

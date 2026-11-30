@@ -11,7 +11,7 @@ Keep it free of dependencies on the rest of `Numlib` other than other upstreamin
 -/
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Numlib.Analysis.Sobolev.Domain
-import Numlib.Analysis.Sobolev.Mollification
+import Numlib.Analysis.Sobolev.Density.Mollification
 
 /-!
 # Density of smooth functions in Sobolev spaces

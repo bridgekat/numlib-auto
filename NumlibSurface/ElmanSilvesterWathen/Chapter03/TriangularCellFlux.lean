@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangleClementVertex
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodEdgeTests
 
-/-! # Physical triangular divergence and incidence flux -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Physical triangular divergence and incidence flux
+
+This module accompanies Chapter 3 of [elman2014finite]. The outward physical normal flux through an
+oriented triangle incidence, using the scalar weak trace of each velocity component.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

@@ -3,9 +3,14 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.TiltedInteriorLayer
-import Numlib.Analysis.Calculus.DerivativeTest.Laplacian
+import Numlib.Analysis.Calculus.Deriv.DerivativeTest.Laplacian
 
-/-! # Lower width of the physical internal layer in Example 6.1.3 -/
+/-!
+# Elman, Silvester and Wathen, Chapter 6: Lower width of the physical internal layer in Example 6.1.3
+
+This module accompanies Chapter 6 of [elman2014finite]. A subsolution on each side of the
+across-layer comparison. Its two longitudinal corrections make it nonpositive on the strip ends.
+-/
 
 open Filter InnerProductSpace Set TopologicalSpace
 open scoped ContDiff InnerProductSpace Laplacian RealInnerProductSpace Topology

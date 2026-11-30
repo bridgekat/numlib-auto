@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Data.List.OfFn
 import Numlib.Data.Matrix.Mul
-import Numlib.LinearAlgebra.Matrix.Cholesky
+import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
 import NumlibSurface.ConnGouldToint.Chapter07.Section03Matrix
 
 /-!

@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Coercive
-import Numlib.Nonlinear.FixedPoint
+import Numlib.NumericalAnalysis.Nonlinear.FixedPoint
 
 /-!
 # Atkinson and Han, Section 5.1: The Banach fixed-point theorem
@@ -17,8 +17,9 @@ error bounds (5.1.4)–(5.1.6). The module also proves the variant in which only
 contractive (Exercise 5.1.2), and Theorem 5.1.4: a strongly monotone Lipschitz operator on a real
 Hilbert space is a bijection with a Lipschitz inverse.
 
-The proofs specialize `Numlib.Nonlinear.FixedPoint` and Mathlib. The module translates between the
-book's normed form of contractivity and Mathlib's `LipschitzOnWith` and `ContractingWith`.
+The proofs specialize `Numlib.NumericalAnalysis.Nonlinear.FixedPoint` and Mathlib. The module
+translates between the book's normed form of contractivity and Mathlib's `LipschitzOnWith` and
+`ContractingWith`.
 
 ## Main definitions
 
@@ -62,12 +63,12 @@ book's normed form of contractivity and Mathlib's `LipschitzOnWith` and `Contrac
 
 ## Deviations from the source
 
-* **Equations (5.1.5)–(5.1.6)** (scope). The separate estimates assume a fixed point in
-  $K$ and use the self-map and contraction properties. Closedness is used in Theorem 5.1.3
-  to obtain the fixed point.
-* **Proof of Theorem 5.1.4** (typo). The contraction estimate after (5.1.11) interchanges
-  the monotonicity and Lipschitz constants. The coefficient is
-  $1 - 2c_1\theta + c_2^2\theta^2$ with the conventions in (5.1.8)–(5.1.9).
+* **Equations (5.1.5)–(5.1.6)** (scope). The separate estimates assume a fixed point in $K$ and use
+  the self-map and contraction properties. Closedness is used in Theorem 5.1.3 to obtain the fixed
+  point.
+* **Proof of Theorem 5.1.4** (typo). The contraction estimate after (5.1.11) interchanges the
+  monotonicity and Lipschitz constants. The coefficient is $1 - 2c_1\theta + c_2^2\theta^2$ with the
+  conventions in (5.1.8)–(5.1.9).
 -/
 
 open Filter Metric Set Topology
@@ -124,7 +125,7 @@ theorem norm_sub_le (h : ContractiveOn T K α) {u v : V} (hu : u ∈ K) (hv : v 
 
 /-- If $T$ is contractive on $K$ with constant $\alpha$, then $d(Tu, Tv) \le \alpha \, d(u, v)$ for
 all $u, v \in K$, with the distance $d$ of the norm. This is the metric form of the hypothesis
-in `Numlib.Nonlinear.FixedPoint`. -/
+in `Numlib.NumericalAnalysis.Nonlinear.FixedPoint`. -/
 theorem dist_le (h : ContractiveOn T K α) :
     ∀ u ∈ K, ∀ v ∈ K, dist (T u) (T v) ≤ α * dist u v := fun _ hu _ hv => by
   simpa only [dist_eq_norm] using h.norm_sub_le hu hv

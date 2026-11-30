@@ -7,7 +7,7 @@ import Numlib.Analysis.Matrix.SpectralNorm
 import Numlib.LinearAlgebra.Matrix.Complexify
 import Numlib.LinearAlgebra.Matrix.HermitianPart
 import Numlib.LinearAlgebra.Matrix.PosDef
-import Numlib.LinearAlgebra.Matrix.SchurComplement
+import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 
 /-!
 # Spectral bounds for saddle-point matrices

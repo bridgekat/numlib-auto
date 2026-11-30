@@ -1,5 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter01'
-
-[[node]]
-id = 'exists_poissonTriangleP1Averaging_gradNorm_le_of_minAngle'
-source = 'elman2014finite, §1.5 averaging estimates and §3.4 coarse divergence transfer'

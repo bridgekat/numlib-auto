@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.Convex.Extrema
 import Mathlib.Analysis.Convex.Strong
 import Numlib.Optimization.Constrained
-import Numlib.Variational.Minimization
+import Numlib.Analysis.Variational.Forms.Minimization
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter07.Section02
 
 /-!
@@ -25,8 +25,8 @@ and the Kuhn–Tucker conditions of Properties 7.13–7.15. The module ends with
 
 The proofs specialize the backbone modules `Numlib.Optimization.Constrained` (Lagrange multipliers,
 the Karush–Kuhn–Tucker theorem, the penalty and augmented Lagrangian methods),
-`Numlib.Optimization.Descent`, `Numlib.Analysis.Convex.Gateaux` and
-`Numlib.Variational.Minimization`, together with Mathlib's
+`Numlib.Optimization.Descent`, `Numlib.Analysis.Convex.Function.Gateaux` and
+`Numlib.Analysis.Variational.Forms.Minimization`, together with Mathlib's
 `IsLocalExtrOn.exists_multipliers_of_hasStrictFDerivAt` and `StrongConvexOn`.
 
 ## Main definitions
@@ -249,7 +249,7 @@ point of $\Omega$. If $x^* \in \Omega$ satisfies (7.48), $\nabla f(x^*)^T (x - x
 all $x \in \Omega$, then $x^*$ is a global minimizer of $f$ on $\Omega$.
 
 The proof is the sufficiency half of `isMinOn_iff_forall_lineDeriv_nonneg` in
-`Numlib.Analysis.Convex.Gateaux`.
+`Numlib.Analysis.Convex.Function.Gateaux`.
 
 **Generalization.** The necessary condition needs differentiability only at the minimizer. The
 sufficient condition uses differentiability at points of the feasible set and the

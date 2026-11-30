@@ -7,7 +7,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1Connected
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedContinuousStokes
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionPressureApproximation
 
-/-! # Assembled mixed-boundary Taylor–Hood spaces -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Assembled mixed-boundary Taylor–Hood spaces
+
+This module accompanies Chapter 3 of [elman2014finite]. The full physical continuous bilinear
+pressure space, including the constant mode.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

@@ -2,16 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Variational.LinearPenaltyConsistency
+import Numlib.Analysis.Variational.Galerkin.LinearPenaltyConsistency
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PressureApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionStokesStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinForms
 
 /-!
-# First-order pressure-projected Q₁–Q₁ on graded square outlet meshes
+# Elman, Silvester and Wathen, Chapter 3: First-order pressure-projected Q₁–Q₁ on graded square outlet meshes
 
-The comparison is between physical Sobolev fields. The pressure is ungauged,
-and the physical volume projection supplies the consistency term.
+The comparison is between physical Sobolev fields. The pressure is ungauged, and the physical volume
+projection supplies the consistency term. This material accompanies Chapter 3 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

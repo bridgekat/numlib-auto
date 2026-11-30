@@ -26,7 +26,7 @@ the bound on the model gradient at $s_k$ in terms of the condition number $\kapp
 $T_k + \lambda_k I_k$ (Theorem 10.2.2), and a bound on the number of Lanczos iterations before the
 stopping rule (9.3.14b) holds (Corollary 10.2.3). The proofs use the backbone modules
 `Numlib.Optimization.Subproblem.Krylov`, `Numlib.Optimization.Subproblem.KrylovConvergence` and
-`Numlib.LinearAlgebra.Matrix.TridiagonalLDL`.
+`Numlib.LinearAlgebra.Matrix.Decomposition.TridiagonalLDL`.
 
 ## Main definitions
 

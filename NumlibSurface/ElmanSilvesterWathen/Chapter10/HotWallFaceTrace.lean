@@ -3,11 +3,17 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.Deriv.Inv
-import Numlib.Analysis.Sobolev.EmbeddingDomain
+import Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleSquareTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 
-/-! # Ramped hot-wall data on the open square faces -/
+/-!
+# Elman, Silvester and Wathen, Chapter 10: Ramped hot-wall data on the open square faces
+
+This module accompanies Chapter 10 of [elman2014finite]. A bounded lift of the open-face data with
+separate limits along the two faces at each hot corner. Its denominator is positive in the open
+square.
+-/
 
 open Filter MeasureTheory Set TopologicalSpace
 open scoped ENNReal

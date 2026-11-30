@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter04'
-
-[[node]]
-id = 'stokesRectangularNaturalOutletQ1P0_uniform_schur'
-source = 'elman2014finite, §4.2, fitted four-cell jump-stabilized full-pressure Schur spectrum'
-
-[[node]]
-id = 'stokesRectangularNaturalOutletQ1Q1_uniform_schur'
-source = 'elman2014finite, §4.2, fitted cell-projection stabilized full-pressure Schur spectrum'

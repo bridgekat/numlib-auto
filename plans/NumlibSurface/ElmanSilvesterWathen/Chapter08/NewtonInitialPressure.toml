@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter08"
-
-[[node]]
-id = "navierStokes_newton_arbitraryInitialPressure"
-source = "elman2014finite, §8.2.2, Newton convergence after (8.32)"

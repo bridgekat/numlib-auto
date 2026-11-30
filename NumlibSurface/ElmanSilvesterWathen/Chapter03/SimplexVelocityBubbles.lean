@@ -3,9 +3,14 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
-import Numlib.FiniteElement.SimplexLagrange
+import Numlib.NumericalAnalysis.FiniteElement.Lagrange.SimplexLagrange
 
-/-! # Polynomial face and interior bubbles for simplicial Stokes velocity spaces -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Polynomial face and interior bubbles for simplicial Stokes velocity spaces
+
+This module accompanies Chapter 3 of [elman2014finite]. The centroid of a reference face, with equal
+barycentric weights on its vertices and zero weights on the other vertices.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

@@ -6,13 +6,12 @@ import Mathlib.Algebra.Order.Chebyshev
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.BrickJacobi
 
 /-!
-# Cubic multigrid approximation and contraction
+# Elman, Silvester and Wathen, Chapter 2: Cubic multigrid approximation and contraction
 
-Trilinear prolongation groups fine sine modes into families of at most
-eight. For a vector orthogonal to the coarse space in the stiffness inner
-product, each low-frequency coefficient is controlled by its high-frequency
-partners. This proves the algebraic approximation property (2.58) and
-the cubic cases of Theorems 2.14 and 2.15 in [elman2014finite].
+Trilinear prolongation groups fine sine modes into families of at most eight. For a vector
+orthogonal to the coarse space in the stiffness inner product, each low-frequency coefficient is
+controlled by its high-frequency partners. This proves the algebraic approximation property (2.58)
+and the cubic cases of Theorems 2.14 and 2.15 in [elman2014finite].
 -/
 
 open Matrix Set

@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter07"
-
-[[node]]
-id = "verticalQ1Jacobi_spectralRadius_le_first"
-source = "elman2014finite, (7.22), bound by the first sine mode in both directions"

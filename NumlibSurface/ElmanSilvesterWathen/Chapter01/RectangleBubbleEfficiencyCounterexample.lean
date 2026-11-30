@@ -9,15 +9,14 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleVertexPaths
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBoundaryBasics
 
 /-!
-# Failure of oscillation-free efficiency for arbitrary volume data
+# Elman, Silvester and Wathen, Chapter 1: Failure of oscillation-free efficiency for arbitrary volume data
 
-On a single square with homogeneous Dirichlet data the conforming bilinear
-solution is zero. On the reference square $(-1,1)^2$, the source
-$f_n(x,y)=(n+1)((x+1)/2)^n$ has mean one. Its primitive in the first
-coordinate is $2((x+1)/2)^{n+1}$ and has squared $L^2$ norm $16/(2n+3)$.
-Green's formula on the full Dirichlet trace kernel bounds the load by the
-norm of this primitive times the test gradient norm. The solved local
-estimator continues to detect the fixed volume mean.
+On a single square with homogeneous Dirichlet data the conforming bilinear solution is zero. On the
+reference square $(-1,1)^2$, the source $f_n(x,y)=(n+1)((x+1)/2)^n$ has mean one. Its primitive in
+the first coordinate is $2((x+1)/2)^{n+1}$ and has squared $L^2$ norm $16/(2n+3)$. Green's formula
+on the full Dirichlet trace kernel bounds the load by the norm of this primitive times the test
+gradient norm. The solved local estimator continues to detect the fixed volume mean. This material
+accompanies Chapter 1 of [elman2014finite].
 -/
 
 open Approximation EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace

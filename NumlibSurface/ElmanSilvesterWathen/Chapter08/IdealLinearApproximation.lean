@@ -3,9 +3,14 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealStokesStability
-import Numlib.Variational.StabilizedGalerkin
+import Numlib.Analysis.Variational.Galerkin.Stabilized.StabilizedGalerkin
 
-/-! # Quasi-optimal approximation for the ideally stabilized Stokes pair -/
+/-!
+# Elman, Silvester and Wathen, Chapter 8: Quasi-optimal approximation for the ideally stabilized Stokes pair
+
+This module accompanies Chapter 8 of [elman2014finite]. The coarse constants with the same global
+pressure gauge as the fine space.
+-/
 
 open MeasureTheory Module TopologicalSpace
 

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.Taylor
+import Numlib.Analysis.Calculus.Deriv.Taylor
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 import Mathlib.Analysis.InnerProductSpace.PiL2

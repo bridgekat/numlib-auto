@@ -6,10 +6,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleQ1VertexHat
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquarePhysicalStencil
 
 /-!
-# Energy of rectangular nodal hats
+# Elman, Silvester and Wathen, Chapter 1: Energy of rectangular nodal hats
 
-The local tensor stiffness diagonal gives the exact gradient energy
-of each corner shape. The assembled hat meets at most four cells.
+The local tensor stiffness diagonal gives the exact gradient energy of each corner shape. The
+assembled hat meets at most four cells. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 open Matrix

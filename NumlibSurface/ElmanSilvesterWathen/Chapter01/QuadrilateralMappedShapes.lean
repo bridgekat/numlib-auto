@@ -4,17 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section04
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Numlib.Analysis.Sobolev.Mollification
+import Numlib.Analysis.Sobolev.Density.Mollification
 import Numlib.Analysis.Matrix.OperatorNorm
 import Mathlib.Analysis.Normed.Module.Convex
 import Numlib.Analysis.PDE.Elliptic.Dirichlet
 
-/-! # Weak mapped shapes on bilinear quadrilaterals
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Weak mapped shapes on bilinear quadrilaterals
 
-For strictly convex cyclic vertices, the inverse coordinates on the closed
-physical cell admit a smooth neighborhood extension. The mapped reference
-shapes then realize weak first derivatives on the cell interior and satisfy
-the stiffness transformation in (1.50) of [elman2014finite].
+For strictly convex cyclic vertices, the inverse coordinates on the closed physical cell admit a
+smooth neighborhood extension. The mapped reference shapes then realize weak first derivatives on
+the cell interior and satisfy the stiffness transformation in (1.50) of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

@@ -1,5 +1,4 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
-desc = "Reference Poincaré estimates for the pulled-back first derivative."
 
 [[node]]
 id = "referenceSquare_eLpNorm_sub_const_le"

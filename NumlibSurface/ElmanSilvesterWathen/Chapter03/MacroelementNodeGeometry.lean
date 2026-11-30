@@ -6,7 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleContactPoint
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementCellContainment
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementFluxOverlap
 
-/-! # Physical interior interface nodes for conservative transfer -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Physical interior interface nodes for conservative transfer
+
+This module accompanies Chapter 3 of [elman2014finite]. The fine incidences across the same
+rectangular macroelement interface have a common normal and orientation.
+-/
 
 open EuclideanSpace Set TopologicalSpace
 

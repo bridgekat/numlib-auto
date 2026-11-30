@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleCoordinates
 
-/-! # Orientation of sides between disjoint containing rectangles -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Orientation of sides between disjoint containing rectangles
+
+This module accompanies Chapter 1 of [elman2014finite]. The tangential intervals of two containing
+rectangles overlap whenever both endpoints of one fine side lie in both closures.
+-/
 
 open EuclideanSpace Set TopologicalSpace
 

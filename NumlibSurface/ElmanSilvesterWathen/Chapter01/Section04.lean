@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import Numlib.LinearAlgebra.Matrix.Assembly
 import Numlib.Geometry.Triangulation
-import Numlib.Approximation.TriangleQuadrature
+import Numlib.Approximation.Quadrature.TriangleQuadrature
 import Numlib.Approximation.Quadrature
-import Numlib.FiniteElement.LagrangeElement
+import Numlib.NumericalAnalysis.FiniteElement.Lagrange.LagrangeElement
 import Numlib.Analysis.Sobolev.Boundary.Polygon
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
@@ -1019,6 +1019,7 @@ noncomputable def quadrilateralTensorPolynomial {k : ℕ} (axis : Fin (k + 1) �
     (a : Fin 2 → Fin (k + 1)) : P :=
   ∏ i, quadrilateralAxisPolynomial i (Lagrange.basis Finset.univ axis (a i))
 
+/-- At a tensor grid node, the tensor polynomial equals its coefficient at that node. -/
 @[simp]
 theorem eval_quadrilateralTensorPolynomial {k : ℕ} (axis : Fin (k + 1) → ℝ)
     (a : Fin 2 → Fin (k + 1)) (x : Fin 2 → ℝ) :
@@ -1547,6 +1548,8 @@ noncomputable def quadrilateralElementHomeomorph {v : Fin 4 → V}
     exact ⟨⟨x, hx⟩, Subtype.ext he⟩
   exact (Equiv.ofBijective f ⟨hinj, hsurj⟩).toHomeomorphOfContinuousClosed hcont hcont.isClosedMap
 
+/-- The quadrilateral element homeomorphism maps reference coordinates to the physical
+quadrilateral point. -/
 @[simp]
 theorem quadrilateralElementHomeomorph_apply {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) (x : quadrilateralReferenceCell) :
@@ -1560,11 +1563,14 @@ noncomputable def quadrilateralReferenceCoords {v : Fin 4 → V}
   exact if hy : y ∈ quadrilateralCell v then (quadrilateralElementHomeomorph hv).symm ⟨y, hy⟩
     else 0
 
+/-- The reference coordinates of a point in the quadrilateral cell map back to that point. -/
 theorem quadrilateralReferenceCoords_apply {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) {y : V} (hy : y ∈ quadrilateralCell v) :
     quadrilateralReferenceCoords hv y = (quadrilateralElementHomeomorph hv).symm ⟨y, hy⟩ := by
   rw [quadrilateralReferenceCoords, dite_eq_left hy]
 
+/-- Reference coordinates are a left inverse of the quadrilateral element map on the
+reference cell. -/
 theorem quadrilateralReferenceCoords_leftInvOn {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) :
     LeftInvOn (quadrilateralReferenceCoords hv) (quadrilateralElementMap v) quadrilateralReferenceCell := by
@@ -1575,6 +1581,8 @@ theorem quadrilateralReferenceCoords_leftInvOn {v : Fin 4 → V}
       quadrilateralElementHomeomorph hv ⟨x, hx⟩ := Subtype.ext (by simp)
   rw [he, Homeomorph.symm_apply_apply]
 
+/-- Reference coordinates are a right inverse of the quadrilateral element map on the
+quadrilateral cell. -/
 theorem quadrilateralReferenceCoords_rightInvOn {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) :
     RightInvOn (quadrilateralReferenceCoords hv) (quadrilateralElementMap v) (quadrilateralCell v) := by
@@ -1582,6 +1590,7 @@ theorem quadrilateralReferenceCoords_rightInvOn {v : Fin 4 → V}
   rw [quadrilateralReferenceCoords_apply hv hy, ← quadrilateralElementHomeomorph_apply hv,
     Homeomorph.apply_symm_apply]
 
+/-- The reference-coordinate map is continuous on the quadrilateral cell. -/
 theorem continuousOn_quadrilateralReferenceCoords {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) :
     ContinuousOn (quadrilateralReferenceCoords hv) (quadrilateralCell v) := by
@@ -1642,6 +1651,8 @@ reference coordinate. -/
 noncomputable def affineEdgePolynomial (A B : V) (p : P) : Polynomial ℝ :=
   LagrangeElement.lineRestrict p (fun i => (A i + B i) / 2) (fun i => (B i - A i) / 2)
 
+/-- Evaluating the affine edge polynomial at $t$ equals evaluating the original polynomial
+at the corresponding point on the edge. -/
 theorem affineEdgePolynomial_eval (A B : V) (p : P) (t : ℝ) :
     (affineEdgePolynomial A B p).eval t = eval (WithLp.ofLp (affineEdgePoint A B t)) p := by
   rw [affineEdgePolynomial, LagrangeElement.eval_lineRestrict]
@@ -1651,6 +1662,7 @@ theorem affineEdgePolynomial_eval (A B : V) (p : P) (t : ℝ) :
     PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]
   ring
 
+/-- Restricting a polynomial to an affine edge does not increase its total degree. -/
 theorem affineEdgePolynomial_natDegree_le (A B : V) (p : P) :
     (affineEdgePolynomial A B p).natDegree ≤ p.totalDegree :=
   LagrangeElement.natDegree_lineRestrict_le p _ _
@@ -1810,12 +1822,15 @@ noncomputable def quadrilateralMappedPolynomial {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) (p : P) : V → ℝ :=
   evalBasis (basisFun (Fin 2) ℝ).toBasis p ∘ quadrilateralReferenceCoords hv
 
+/-- Pulling a mapped quadrilateral polynomial back to reference coordinates recovers the
+defining polynomial. -/
 theorem quadrilateralMappedPolynomial_pullback {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) (p : P) {x : V} (hx : x ∈ quadrilateralReferenceCell) :
     quadrilateralMappedPolynomial hv p (quadrilateralElementMap v x) = eval (WithLp.ofLp x) p := by
   rw [quadrilateralMappedPolynomial, Function.comp_apply,
     quadrilateralReferenceCoords_leftInvOn hv hx, evalBasis_basisFun]
 
+/-- A polynomial mapped to a convex quadrilateral is continuous on the quadrilateral cell. -/
 theorem continuousOn_quadrilateralMappedPolynomial {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) (p : P) :
     ContinuousOn (quadrilateralMappedPolynomial hv p) (quadrilateralCell v) :=

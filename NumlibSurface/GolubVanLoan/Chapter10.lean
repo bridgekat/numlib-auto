@@ -17,10 +17,15 @@ problems: the symmetric Lanczos process and the convergence of its Ritz values (
 Gauss quadrature for $u^T f(A) u$ (§10.2), practical Lanczos procedures with reorthogonalization and
 block Lanczos (§10.3), Golub–Kahan bidiagonalization and a CUR sketch (§10.4), the Arnoldi process,
 implicit and Krylov–Schur restarting and unsymmetric Lanczos (§10.5), and the Davidson and
-Jacobi–Davidson methods (§10.6). The matrices are real. The proofs use `Numlib.Krylov.Lanczos`,
-`Numlib.Krylov.Arnoldi`, `Numlib.Krylov.Bidiagonalization`, `Numlib.Krylov.Quadrature`,
-`Numlib.Eigen.RayleighRitz`, `Numlib.Eigen.ImplicitRestart` and `Numlib.Eigen.JacobiDavidson`, among
-others. The module imports the section modules and declares nothing.
+Jacobi–Davidson methods (§10.6). The matrices are real. The proofs use
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Bidiagonalization`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Quadrature`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.ImplicitRestart` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.JacobiDavidson`, among others. The module imports the
+section modules and declares nothing.
 
 ## Contents
 

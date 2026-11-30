@@ -66,8 +66,8 @@ integrals, and the integrand is integrable on $A \times G$ because it is integra
 
 * With this sign convention, $\tau_y$ is the translation of harmonic analysis, so that $(f \star
   g)(x) = \int f(y) (\tau_y g)(x) \, d\mu(y)$. In contrast, `MeasureTheory.Lp.translate` in
-  `Numlib.Analysis.Sobolev.Translate` is $u \mapsto u(\cdot + h)$ on an invariant open subset.
-  `MeasureTheory.Lp.translateₗᵢ` is `MeasureTheory.Lp.compMeasurePreservingₗᵢ` along
+  `Numlib.Analysis.Sobolev.Density.Translate` is $u \mapsto u(\cdot + h)$ on an invariant open
+  subset. `MeasureTheory.Lp.translateₗᵢ` is `MeasureTheory.Lp.compMeasurePreservingₗᵢ` along
   $x \mapsto x - y$.
 * The set integral as a functional on $L^1$ is `MeasureTheory.L1.setIntegralCLM`, from
   `Numlib.MeasureTheory.Integral.SetIntegralCLM`. The almost-everywhere equality uses

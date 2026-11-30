@@ -93,7 +93,7 @@ $\mathbb{R}$ is the same map. This definition gives that map the linear type, so
 calculus lemmas stated for `≃ₗᵢ[𝕜]`, such as `LinearIsometryEquiv.comp_fderiv` and the lemmas on
 smoothness and differentiability, apply. Its inverse is `(InnerProductSpace.toDual ℝ E).symm`,
 so `gradient f x = (InnerProductSpace.toDualReal E).symm (fderiv ℝ f x)` holds by definition
-(`gradient_eq_toDualReal_symm` of `Numlib.Analysis.Calculus.Gradient`). -/
+(`gradient_eq_toDualReal_symm` of `Numlib.Analysis.Calculus.VectorField.Gradient`). -/
 noncomputable def InnerProductSpace.toDualReal : E ≃ₗᵢ[ℝ] StrongDual ℝ E where
   toFun := InnerProductSpace.toDual ℝ E
   invFun := (InnerProductSpace.toDual ℝ E).symm

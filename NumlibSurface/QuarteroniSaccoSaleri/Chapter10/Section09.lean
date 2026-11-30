@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Fourier.Aliasing
-import Numlib.Analysis.Fourier.DFT
+import Numlib.Analysis.Fourier.Finite.Aliasing
+import Numlib.Analysis.Fourier.Finite.DFT
 import Numlib.Analysis.Normed.Module.BestApprox
 import Numlib.Analysis.Sobolev.Periodic.Smooth
 
@@ -24,8 +24,8 @@ The module states the discrete orthogonality of Lemma 10.1, the interpolation pr
 matrices $T$ and $C = T^{-1}$ of the discrete Fourier transform (DFT) and its inverse (IDFT)
 (10.55), the discrete least-squares property of $\Pi^F_N f$, four error estimates for $C^s$ periodic
 functions, the Lanczos smoothing factors (10.56), and the radix-2 step of the fast Fourier transform
-(Section 10.9.2). The proofs specialize `Numlib.Analysis.Fourier.DFT`,
-`Numlib.Analysis.Fourier.Aliasing`, `Numlib.Analysis.Sobolev.Periodic.Smooth` and
+(Section 10.9.2). The proofs specialize `Numlib.Analysis.Fourier.Finite.DFT`,
+`Numlib.Analysis.Fourier.Finite.Aliasing`, `Numlib.Analysis.Sobolev.Periodic.Smooth` and
 `Numlib.Analysis.Normed.Module.BestApprox`.
 
 ## Main definitions

@@ -6,9 +6,9 @@ import NumlibSurface.BenIsraelGreville.Chapter06.Section02
 import NumlibSurface.BenIsraelGreville.Chapter02.Section07
 import NumlibSurface.BenIsraelGreville.Chapter01.Section06
 import Numlib.LinearAlgebra.Matrix.OrthogonalTrace
-import Numlib.LinearAlgebra.Matrix.Polar
-import Numlib.LinearAlgebra.Matrix.Schur
-import Numlib.LinearAlgebra.Matrix.RankStabilization
+import Numlib.LinearAlgebra.Matrix.Decomposition.Polar
+import Numlib.LinearAlgebra.Matrix.Decomposition.Schur
+import Numlib.LinearAlgebra.Matrix.GeneralizedInverse.RankStabilization
 import Mathlib.Analysis.Normed.Affine.MazurUlam
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Analysis.Normed.Module.Seminorm.Basic

@@ -12,9 +12,9 @@ import Numlib.Analysis.Convex.StrictConvexSpace
 import Numlib.Analysis.Normed.Module.Reflexive
 import Numlib.Analysis.Normed.Module.WeakDual
 import Numlib.Analysis.Normed.Module.BestApprox
-import Numlib.Approximation.Chebyshev
-import Numlib.Variational.Minimization
-import Numlib.Variational.WeakMinimization
+import Numlib.Approximation.Polynomial.Chebyshev
+import Numlib.Analysis.Variational.Forms.Minimization
+import Numlib.Analysis.Variational.Forms.WeakMinimization
 import NumlibSurface.AtkinsonHan.Chapter01.Section02
 import NumlibSurface.AtkinsonHan.Chapter02.Section07
 
@@ -36,9 +36,9 @@ alternation of the error at $n + 2$ points (Chebyshev), and the same existence a
 for trigonometric polynomials in $C_p(2\pi)$.
 
 Best approximation is the backbone's `IsBestApprox` of `Numlib.Analysis.Normed.Module.BestApprox`.
-The existence theorems specialize `Numlib.Variational.Minimization` and
-`Numlib.Variational.WeakMinimization`, Theorems 3.3.19 and 3.3.20 come from
-`Numlib.Approximation.Chebyshev`, and strict normedness from
+The existence theorems specialize `Numlib.Analysis.Variational.Forms.Minimization` and
+`Numlib.Analysis.Variational.Forms.WeakMinimization`, Theorems 3.3.19 and 3.3.20 come from
+`Numlib.Approximation.Polynomial.Chebyshev`, and strict normedness from
 `Numlib.Analysis.Convex.StrictConvexSpace`.
 
 ## Main definitions
@@ -141,11 +141,11 @@ The existence theorems specialize `Numlib.Variational.Minimization` and
   proofs uses completeness.
 * The proofs use reflexivity only through Theorem 2.7.5: every bounded sequence has a weakly
   convergent subsequence. This property is the class `WeaklySeqCompactSpace` of
-  `Numlib.Variational.WeakMinimization`, in which the backbone states the existence theorems, and
-  instance search derives it from reflexivity by `WeaklySeqCompactSpace.of_isReflexive`. The source
-  says the same before its Theorem 3.3.13: "the reflexivity of $V$ is used only to extract a weakly
-  convergent subsequence from a bounded sequence in $K$". Every Hilbert space is reflexive, by
-  `NormedSpace.instIsReflexiveOfInnerProductSpace`.
+  `Numlib.Analysis.Variational.Forms.WeakMinimization`, in which the backbone states the existence
+  theorems, and instance search derives it from reflexivity by
+  `WeaklySeqCompactSpace.of_isReflexive`. The source says the same before its Theorem 3.3.13: "the
+  reflexivity of $V$ is used only to extract a weakly convergent subsequence from a bounded sequence
+  in $K$". Every Hilbert space is reflexive, by `NormedSpace.instIsReflexiveOfInnerProductSpace`.
 * The predicates `LowerSemicontinuousOn` and `WeakSeqLowerSemicontinuousOn` are phrased as "for
   every $y < f(u)$, eventually $y < f(v_n)$" instead of $f(u) \le \liminf_n f(v_n)$. The two agree
   when $(f(v_n))$ is bounded below. The private lemma `le_liminf_ereal_iff` converts between the two
@@ -159,18 +159,18 @@ The existence theorems specialize `Numlib.Variational.Minimization` and
 
 ## Deviations from the source
 
-* **Section 3.3** (reading). The book permits real and complex spaces unless it specifies a
-  field. Several formal statements use the underlying real normed-space structure, including
-  the convexity definitions and the statements on weak convergence and strict convexity.
+* **Section 3.3** (reading). The book permits real and complex spaces unless it specifies a field.
+  Several formal statements use the underlying real normed-space structure, including the convexity
+  definitions and the statements on weak convergence and strict convexity.
 * **Definition 3.3.4** (reading). The limit inferior $\liminf_n f(v_n)$ is taken in the extended
   reals `EReal`. Lean's real `liminf` is $0$ for a sequence that is not bounded below, and with it
   Theorem 3.3.8 would be false. See `AtkinsonHan.Chapter03.definition_3_3_4`.
-* **Theorems 3.3.8, 3.3.10 and 3.3.12–3.3.15** (correction). Minimization and best
-  approximation require a nonempty feasible set. The strict-convexity uniqueness clause
-  common to Theorems 3.3.12 and 3.3.13 is stated in `theorem_3_3_13_unique`.
-* **Definition 3.3.6 and Equation (3.3.3)** (generalization). The separation predicates
-  also apply to empty sets, and the equivalence for a best approximation uses only a
-  seminormed additive commutative group.
+* **Theorems 3.3.8, 3.3.10 and 3.3.12–3.3.15** (correction). Minimization and best approximation
+  require a nonempty feasible set. The strict-convexity uniqueness clause common to Theorems 3.3.12
+  and 3.3.13 is stated in `theorem_3_3_13_unique`.
+* **Definition 3.3.6 and Equation (3.3.3)** (generalization). The separation predicates also apply
+  to empty sets, and the equivalence for a best approximation uses only a seminormed additive
+  commutative group.
 * **Theorems 3.3.18 and 3.3.19** (reading). The uniqueness conclusion of Theorem 3.3.18 is
   conditional on existence. The alternation theorem uses an explicitly nondegenerate interval.
 
@@ -847,7 +847,7 @@ uniqueness. Let $a < b$, $n \ge 0$ and $f \in C[a, b]$. Then $f$ has exactly one
 approximation $\hat p_n$ from $\mathcal{P}_n$:
 $$\|f - \hat p_n\|_\infty = \min_{p \in \mathcal{P}_n} \|f - p\|_\infty = \rho_n(f).$$
 
-The proof is in the backbone module `Numlib.Approximation.Chebyshev`.
+The proof is in the backbone module `Numlib.Approximation.Polynomial.Chebyshev`.
 
 **Reading.** The interval is explicitly required to be nondegenerate, as needed for the
 alternation statement with $n+2$ distinct points. -/

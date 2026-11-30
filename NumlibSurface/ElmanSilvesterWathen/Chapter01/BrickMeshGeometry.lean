@@ -2,11 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.AffineCellPartition
-import Numlib.FiniteElement.TensorSignedFaces
+import Numlib.Analysis.Sobolev.Domain.AffineCellPartition
+import Numlib.NumericalAnalysis.FiniteElement.Lagrange.TensorSignedFaces
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickInterpolation
 
-/-! # Face-to-face affine brick mesh geometry -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Face-to-face affine brick mesh geometry
+
+This module accompanies Chapter 1 of [elman2014finite]. The open affine image of the reference
+brick.
+-/
 
 namespace ElmanSilvesterWathen.Chapter01
 
@@ -29,6 +34,8 @@ theorem poissonAffineBrick_image (T : V ≃L[ℝ] V) (c : V) :
 def poissonBrickCoords (T : V ≃L[ℝ] V) (c x : V) : Fin 3 → ℝ :=
   fun i => T.symm (x - c) i
 
+/-- The affine reference coordinates of the image point $T(x)+c$ are the original
+coordinates $x$. -/
 @[simp]
 theorem poissonBrickCoords_apply_map (T : V ≃L[ℝ] V) (c : V) (x : V) :
     poissonBrickCoords T c (T x + c) = WithLp.ofLp x := by

@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Approximation.MvLagrange
-import Numlib.FiniteDifference.Gradient
-import Numlib.FiniteDifference.MixedPartial
+import Numlib.Approximation.Interpolation.MvLagrange
+import Numlib.NumericalAnalysis.FiniteDifference.Gradient
+import Numlib.NumericalAnalysis.FiniteDifference.MixedPartial
 import NumlibSurface.CartisGouldToint.Chapter13.Section01
 
 /-!
@@ -25,8 +25,9 @@ derivative tensor from values of $\nabla^o f$ at points $x + h z_k$ with integer
 error $O(h^{p-i+1})$. Interpolation (13.2.2)–(13.2.4) estimates the derivatives of $f$ by those of
 the polynomial of degree at most $p$ that interpolates $f$ at poised points near $x$. Both estimates
 satisfy (13.1.2) when the step or the radius is the power $h_i^{1/(p-i+1)}$ of the requested
-accuracy. The proofs use `Numlib.FiniteDifference.Gradient`, `Numlib.FiniteDifference.MixedPartial`
-and `Numlib.Approximation.MvLagrange`.
+accuracy. The proofs use `Numlib.NumericalAnalysis.FiniteDifference.Gradient`,
+`Numlib.NumericalAnalysis.FiniteDifference.MixedPartial` and
+`Numlib.Approximation.Interpolation.MvLagrange`.
 
 ## Main definitions
 
@@ -63,10 +64,10 @@ and `Numlib.Approximation.MvLagrange`.
 
 ## Implementation notes
 
-* A scheme is exact in degrees $\le o$ and declares its oracle budget in the field `cost`.
-  The complexity statements use this budget to weight derivative estimates.
+* A scheme is exact in degrees $\le o$ and declares its oracle budget in the field `cost`. The
+  complexity statements use this budget to weight derivative estimates.
 * The forward-difference gradient ($o = 0$, $r = 1$, $n$ function values) and Hessian ($o = 1$,
-  $r = 2$, $n$ gradients) are those of `Numlib.FiniteDifference.Gradient`.
+  $r = 2$, $n$ gradients) are those of `Numlib.NumericalAnalysis.FiniteDifference.Gradient`.
 * The stencil of (13.2.1) is a tensor product of one-dimensional derivative weights
   (`FiniteDifference.isMixedStencil_tensor`), and the error bound is Taylor's theorem for
   $\nabla^o f$ (`FiniteDifference.abs_sum_iteratedFDeriv_sub_le`). The scheme
@@ -92,17 +93,16 @@ and `Numlib.Approximation.MvLagrange`.
   $\|\nabla^i \hat\ell_j(0)\| \le \Lambda_i$ at the centre is used, where the source takes
   $\Lambda_i$ as a maximum over the unit ball, and the points need only lie in the closed unit ball.
   See `CartisGouldToint.Chapter13.eq_13_2_4_scaled`.
-* **Finite derivative-approximation scheme** (abstraction). The source describes a finite
-  process that uses only oracles of degree $\le o$. The structure axiomatizes the error and
-  exactness of the output and takes the cost as a supplied number. It has no oracle trace or
-  proof of the cost. In particular, the Hessian estimate's declared cost counts the shifted
-  gradients and assumes the base gradient is available. See
-  `CartisGouldToint.Chapter13.FiniteDerivativeApproxScheme` and
+* **Finite derivative-approximation scheme** (abstraction). The source describes a finite process
+  that uses only oracles of degree $\le o$. The structure axiomatizes the error and exactness of the
+  output and takes the cost as a supplied number. It has no oracle trace or proof of the cost. In
+  particular, the Hessian estimate's declared cost counts the shifted gradients and assumes the base
+  gradient is available. See `CartisGouldToint.Chapter13.FiniteDerivativeApproxScheme` and
   `CartisGouldToint.Chapter13.fdHessianScheme`.
 * **Theorem 13.2.1, (13.2.5)–(13.2.7)** (typo and refinement). The source prints
-  $O(\min_j \epsilon_j^{-\dots})$. The bounds take the maximum, with the order-dependent
-  exponents of Theorem 13.1.19 for ARqpIDA. See
-  `CartisGouldToint.Chapter13.theorem_13_2_1_i`, `CartisGouldToint.Chapter13.theorem_13_2_1_ii`.
+  $O(\min_j \epsilon_j^{-\dots})$. The bounds take the maximum, with the order-dependent exponents
+  of Theorem 13.1.19 for ARqpIDA. See `CartisGouldToint.Chapter13.theorem_13_2_1_i`,
+  `CartisGouldToint.Chapter13.theorem_13_2_1_ii`.
 
 ## Not formalized
 

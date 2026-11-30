@@ -2,16 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.Preconditioned
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
 import Mathlib.Analysis.Matrix.Order
 
 /-!
-# Stationary preconditioning for Stokes
+# Elman, Silvester and Wathen, Chapter 4: Stationary preconditioning for Stokes
 
-Lemma 4.2 of [elman2014finite] links the energy contraction of a velocity
-solve to spectral equivalence. The contraction is uniform in the initial
-error. In residual coordinates the energy metric is the inverse of the
-velocity stiffness matrix. The Rayleigh quotient uses nonzero vectors.
+Lemma 4.2 of [elman2014finite] links the energy contraction of a velocity solve to spectral
+equivalence. The contraction is uniform in the initial error. In residual coordinates the energy
+metric is the inverse of the velocity stiffness matrix. The Rayleigh quotient uses nonzero vectors.
 -/
 
 open Matrix Polynomial

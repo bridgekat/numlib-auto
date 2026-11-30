@@ -1,5 +1,4 @@
 namespace = "ElmanSilvesterWathen.Chapter01.PoissonConvexQuadrilateralMesh"
-desc = "Define essential sides, nodal lifts and the trace-compatible spaces for mapped Q₁."
 
 [[node]]
 id = "EssentialBoundarySides"

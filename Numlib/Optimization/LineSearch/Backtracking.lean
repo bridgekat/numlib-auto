@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Numlib.Analysis.Calculus.MeanValue
+import Numlib.Analysis.Calculus.Deriv.MeanValue
 import Numlib.Optimization.LineSearch
 
 /-!

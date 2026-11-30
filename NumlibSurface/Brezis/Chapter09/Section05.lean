@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.PDE.Elliptic.MaximumPrinciple
-import Numlib.Analysis.Sobolev.Boundary.ContDiffDomain
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain
 import Numlib.MeasureTheory.Function.ContinuousOnClosure
 import NumlibSurface.Brezis.Chapter09.Section04
 
@@ -27,10 +27,10 @@ The proofs specialize the backbone module `Numlib.Analysis.PDE.Elliptic.Dirichle
 the bilinear forms `Elliptic.laplaceForm` and `Elliptic.generalForm` and the load functional
 `Elliptic.load`. The second clause of Remark 23 uses the maximum principle of
 `Numlib.Analysis.PDE.Elliptic.MaximumPrinciple`. Steps A and D of Example 4 use the boundary theory
-of `Numlib.Analysis.Sobolev.Boundary.ContDiffDomain` on a bounded $C^1$ domain: the surface measure
-`IsContDiffDomain.boundaryMeasure`, the outward normal `IsContDiffDomain.outwardNormal`, Green's
-formula `BoundaryData.integral_laplacian_mul_add_eq` and the density theorem
-`IsContDiffDomain.hasSmoothDensity`.
+of `Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain` on a bounded $C^1$ domain: the
+surface measure `IsContDiffDomain.boundaryMeasure`, the outward normal
+`IsContDiffDomain.outwardNormal`, Green's formula `BoundaryData.integral_laplacian_mul_add_eq` and
+the density theorem `IsContDiffDomain.hasSmoothDensity`.
 
 ## Main definitions
 
@@ -156,10 +156,10 @@ formula `BoundaryData.integral_laplacian_mul_add_eq` and the density theorem
 
 ## Deviations from the source
 
-* **Examples 1–2, solution predicates** (generalization). The predicates are available for
-  arbitrary open sets. The separate versions using Mathlib's closure regularity make a
-  stronger assumption on the classical solution. See `Brezis.Chapter09.IsClassicalSolutionDirichlet`
-  and `Brezis.Chapter09.isClassicalSolutionDirichlet_of_contDiffOn`.
+* **Examples 1–2, solution predicates** (generalization). The predicates are available for arbitrary
+  open sets. The separate versions using Mathlib's closure regularity make a stronger assumption on
+  the classical solution. See `Brezis.Chapter09.IsClassicalSolutionDirichlet` and
+  `Brezis.Chapter09.isClassicalSolutionDirichlet_of_contDiffOn`.
 * **Theorem 9.21** (generalization). The source assumes that $\Omega$ is bounded. The existence,
   uniqueness and Dirichlet's principle hold for every open set. See `Brezis.Chapter09.theorem_9_21`
   and `Brezis.Chapter09.theorem_9_21_isMinOn`.
@@ -168,30 +168,28 @@ formula `BoundaryData.integral_laplacian_mul_add_eq` and the density theorem
   hypothesis. See `Brezis.Chapter09.example_9_1_stepD_of_continuous`.
 * **Example 2, the set $K$** (generalization). The source takes $\tilde g \in H^1(\Omega) \cap
   C(\overline\Omega)$ with $\tilde g = g$ on $\Gamma$. The definition takes any
-  $\tilde g \in H^1(\Omega)$. Existence and minimization also hold for any lift on arbitrary
-  open sets. See `Brezis.Chapter09.admissibleSetInhomogeneous` and
-  `Brezis.Chapter09.proposition_9_22`.
+  $\tilde g \in H^1(\Omega)$. Existence and minimization also hold for any lift on arbitrary open
+  sets. See `Brezis.Chapter09.admissibleSetInhomogeneous` and `Brezis.Chapter09.proposition_9_22`.
 * **Example 3, the classical solution predicate** (reading). The coefficient regularity is an
   external hypothesis, and the predicate uses Mathlib's total Fréchet derivative. See
   `Brezis.Chapter09.IsClassicalSolutionElliptic`.
 * **Example 3, existence and the symmetric case** (generalization). The source assumes
   $a_{ij} \in C^1(\overline\Omega)$. The statements assume only $a_{ij} \in C(\overline\Omega)$. See
   `Brezis.Chapter09.example_9_3` and `Brezis.Chapter09.example_9_3_isMinOn`.
-* **Example 3, Step A and symmetry** (generalization and reading). Step A can omit the
-  ellipticity assumption. Symmetry in the minimization statement is equality of the global
-  coefficient functions. See `Brezis.Chapter09.example_9_3_stepA` and
-  `Brezis.Chapter09.example_9_3_isMinOn`.
+* **Example 3, Step A and symmetry** (generalization and reading). Step A can omit the ellipticity
+  assumption. Symmetry in the minimization statement is equality of the global coefficient
+  functions. See `Brezis.Chapter09.example_9_3_stepA` and `Brezis.Chapter09.example_9_3_isMinOn`.
 * **Remark 23, second clause** (reading). The source leaves the hypothesis $N \ge 1$ implicit. See
   `Brezis.Chapter09.remark_9_23_zero_drift`.
 * **Proposition 9.24** (generalization). The source assumes that $\Omega$ is bounded and of class
   $C^1$. The statement holds for every open set. See `Brezis.Chapter09.proposition_9_24` and
   `Brezis.Chapter09.proposition_9_24_isMinOn`.
 * **Example 4, classical predicate and Step D** (reading and correction). The normal field is a
-  parameter in the predicate. The library recovers the interior equation almost everywhere,
-  then pointwise for a continuous representative of the datum. The boundary result uses
-  regularity up to the boundary, while Step D starts with $u \in C^2(\Omega)$ in the source. See
-  `Brezis.Chapter09.IsClassicalSolutionNeumann`, `Brezis.Chapter09.example_9_4_stepD_interior`
-  and `Brezis.Chapter09.example_9_4_stepD`.
+  parameter in the predicate. The library recovers the interior equation almost everywhere, then
+  pointwise for a continuous representative of the datum. The boundary result uses regularity up to
+  the boundary, while Step D starts with $u \in C^2(\Omega)$ in the source. See
+  `Brezis.Chapter09.IsClassicalSolutionNeumann`, `Brezis.Chapter09.example_9_4_stepD_interior` and
+  `Brezis.Chapter09.example_9_4_stepD`.
 
 ## Not formalized
 

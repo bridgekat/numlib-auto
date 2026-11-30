@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.InnerProductSpace.CompactSpectral.Basis
-import Numlib.Krylov.CG
+import Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral.Basis
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG
 import Numlib.Optimization.Subproblem.TrustRegion
 import NumlibSurface.ConnGouldToint.Chapter06.Section06
 
@@ -23,7 +23,8 @@ Euclidean ball (Theorem 10.3.4).
 The proof of Theorem 10.3.1 represents the line-search iterates as a run of the basic trust-region
 algorithm of Chapter 6 (`ConnGouldToint.Chapter06.BTRRun`) whose model is the objective itself, and
 applies the convergence results of `NumlibSurface.ConnGouldToint.Chapter06.Section06`. Theorem
-10.3.3 uses the conjugate-gradient method `CG.iterate` of `Numlib.Krylov.CG`.
+10.3.3 uses the conjugate-gradient method `CG.iterate` of
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG`.
 
 ## Main definitions
 
@@ -79,12 +80,12 @@ applies the convergence results of `NumlibSurface.ConnGouldToint.Chapter06.Secti
 ## Deviations from the source
 
 * **Theorem 10.3.1** (partial translation). The convergence statements take an iterate trace
-  satisfying quantitative decrease bounds. They use compact containment of the initial level
-  set. The local result gives convergence under coercive segment curvature and a nonsingular
-  limit Hessian. The theorem in the book also refers to the local rate conclusions of Chapter 6.
-* **Theorem 10.3.2** (reading). The two-sided norm comparison and the Cauchy length lower
-  bound enter explicitly. The correction $w$ satisfies the nonascending sign condition
-  (10.3.7), which the text calls ascent.
+  satisfying quantitative decrease bounds. They use compact containment of the initial level set.
+  The local result gives convergence under coercive segment curvature and a nonsingular limit
+  Hessian. The theorem in the book also refers to the local rate conclusions of Chapter 6.
+* **Theorem 10.3.2** (reading). The two-sided norm comparison and the Cauchy length lower bound
+  enter explicitly. The correction $w$ satisfies the nonascending sign condition (10.3.7), which the
+  text calls ascent.
 * **Theorem 10.3.4** (correction). The source states the angle bound for a trust region in a norm
   that is uniformly equivalent to the Euclidean norm. The bound fails for the $\ell_1$ ball, and the
   formal statement uses a Euclidean ball. See

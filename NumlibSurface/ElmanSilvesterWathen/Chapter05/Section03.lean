@@ -3,10 +3,10 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.OperatorNorm
-import Numlib.Eigen.Normal
-import Numlib.Eigen.SymmetricPencil
+import Numlib.Analysis.Normed.Operator.Spectrum.Normal
+import Numlib.LinearAlgebra.Eigenspace.SymmetricPencil
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.BlockSolve
-import Numlib.Stationary.Richardson
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Richardson
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.ChebyshevPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
@@ -14,24 +14,27 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
 /-!
 # Elman, Silvester and Wathen, Section 5.3: Preconditioning Poisson control
 
-The zero-stabilization saddle matrix admits exact block diagonal preconditioning.
-For equal state and control mass matrices, the two Schur approximations separate the
-large-regularization model from the matched stiffness-plus-mass model.
+The zero-stabilization saddle matrix admits exact block diagonal preconditioning. For equal state
+and control mass matrices, the two Schur approximations separate the large-regularization model from
+the matched stiffness-plus-mass model. This material accompanies Chapter 5 of [elman2014finite].
 
 ## Deviations from the source
 
 * In Theorem 5.1 the Euclidean contraction holds for every initial error.
-* A one-step Chebyshev mass solve multiplies the inverse diagonal by the
-  reciprocal interval midpoint. Both blocks recover the inverse diagonal
-  exactly when both midpoints are normalized to one.
-* Three ideal MINRES steps are an upper bound. The eigenvalue factors with exponent
-  zero disappear in the corresponding degenerate dimensions.
+* A one-step Chebyshev mass solve multiplies the inverse diagonal by the reciprocal interval
+  midpoint. Both blocks recover the inverse diagonal exactly when both midpoints are normalized to
+  one.
+* Three ideal MINRES steps are an upper bound. The eigenvalue factors with exponent zero disappear
+  in the corresponding degenerate dimensions.
 
 ## Not formalized
 
-* The practical matched Schur bounds assume mass scaling and a uniform Euclidean
-  contraction for the shifted solve. Verifying these hypotheses for a concrete AMG
-  realization remains open. Tables 5.1–5.2 record numerical measurements.
+* The practical matched Schur bounds assume mass scaling and a uniform Euclidean contraction for the
+  shifted solve. Verifying these hypotheses for a concrete AMG realization remains open. Tables
+  5.1–5.2 record numerical measurements.
+
+* **Section 5.3, geometric multigrid for the shifted blocks.** Uniform convergence on physical
+  hierarchies requires compatible transfers and smoothing estimates.
 -/
 
 namespace ElmanSilvesterWathen.Chapter05

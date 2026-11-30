@@ -2,11 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.ComplexTridiagonalToeplitz
+import Numlib.LinearAlgebra.Matrix.Special.ComplexTridiagonalToeplitz
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section05
 
-/-! # The vertical Galerkin line-Jacobi spectrum -/
+/-!
+# Elman, Silvester and Wathen, Chapter 7: The vertical Galerkin line-Jacobi spectrum
+
+This module accompanies Chapter 7 of [elman2014finite]. The positive real root on the nonnegative
+real axis, and the positive imaginary root on the negative real axis.
+-/
 
 open Matrix
 open scoped Matrix Real Kronecker
@@ -24,6 +29,7 @@ positive imaginary root on the negative real axis. -/
 def realComplexSquareRoot (x : ℝ) : ℂ :=
   if 0 ≤ x then (Real.sqrt x : ℂ) else Complex.I * (Real.sqrt (-x) : ℂ)
 
+/-- The complex square root of a nonnegative real number squares to that real number. -/
 theorem realComplexSquareRoot_sq (x : ℝ) : realComplexSquareRoot x ^ 2 = (x : ℂ) := by
   unfold realComplexSquareRoot
   split_ifs with h

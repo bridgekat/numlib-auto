@@ -2,12 +2,18 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.RegularOpenTriangulation
+import Numlib.Analysis.Sobolev.Boundary.Polygon.RegularOpenTriangulation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedQ1Velocity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesLipschitzDivergence
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealStokesStabilityOfNodes
 
-/-! # Physical enclosed stability of the ideal four-cell pressure jump -/
+/-!
+# Elman, Silvester and Wathen, Chapter 8: Physical enclosed stability of the ideal four-cell pressure jump
+
+This module accompanies Chapter 8 of [elman2014finite]. The ideally stabilized fitted four-cell pair
+is uniformly stable on an enclosure. The homogeneous trace and the coarse divergence tests are those
+of the physical bilinear velocity space.
+-/
 
 namespace ElmanSilvesterWathen.Chapter08
 

@@ -6,11 +6,11 @@ import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Analysis.PSeries
 import Numlib.Analysis.InnerProductSpace.Coercive
 import Numlib.Analysis.InnerProductSpace.Energy
-import Numlib.Krylov.CG
-import Numlib.Krylov.Convergence.CG
-import Numlib.Krylov.Convergence.Superlinear
-import Numlib.Krylov.Subspace
-import Numlib.Projection.Optimality
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.Superlinear
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Optimality
 
 /-!
 # Atkinson and Han, Section 5.6: Conjugate Gradient Method for Operator Equations
@@ -22,7 +22,9 @@ due to [winther1980some]. Throughout, $A \in \mathcal{L}(V)$ is self-adjoint and
 in the sense of (5.6.3):
 $$\sqrt{m}\, \|v\| \le \|v\|_A \le \sqrt{M}\, \|v\| \quad \text{for all } v \in V, \qquad m > 0,$$
 where $(v, u)_A = (Av, u)$ and $\|v\|_A = \sqrt{(v, v)_A}$. The proofs specialize the backbone
-modules `Numlib.Krylov.CG`, `Numlib.Krylov.Convergence.CG`, `Numlib.Krylov.Convergence.Superlinear`,
+modules `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.Superlinear`,
 `Numlib.Analysis.InnerProductSpace.Energy` and `Numlib.Analysis.InnerProductSpace.Coercive`.
 
 ## Main definitions
@@ -89,22 +91,22 @@ modules `Numlib.Krylov.CG`, `Numlib.Krylov.Convergence.CG`, `Numlib.Krylov.Conve
 
 ## Deviations from the source
 
-* **Solvability of (5.6.1)** (scope). The theorem uses a uniform positive lower bound for
-  the energy norm and gives a corresponding inverse norm bound. Pointwise positive
-  definiteness alone does not imply bounded invertibility in infinite dimensions.
-* **Equation (5.6.2)** (scope). The quotients are totalized with zero inverses, so after
-  an exact zero residual the iterate stays fixed. The basic convergence results use
-  arbitrary real Hilbert spaces, without the source's standing separability assumption.
-* **Equations (5.6.8)–(5.6.10)** (scope). An explicit eigenbasis and bounds or defining
-  inequalities for the spectral endpoints replace the derivation from compactness.
-  The lower endpoint test uses uniform coercivity. The norm identity takes a supplied
-  inverse, and the one-step estimate uses any valid positive lower and upper bounds.
+* **Solvability of (5.6.1)** (scope). The theorem uses a uniform positive lower bound for the energy
+  norm and gives a corresponding inverse norm bound. Pointwise positive definiteness alone does not
+  imply bounded invertibility in infinite dimensions.
+* **Equation (5.6.2)** (scope). The quotients are totalized with zero inverses, so after an exact
+  zero residual the iterate stays fixed. The basic convergence results use arbitrary real Hilbert
+  spaces, without the source's standing separability assumption.
+* **Equations (5.6.8)–(5.6.10)** (scope). An explicit eigenbasis and bounds or defining inequalities
+  for the spectral endpoints replace the derivation from compactness. The lower endpoint test uses
+  uniform coercivity. The norm identity takes a supplied inverse, and the one-step estimate uses any
+  valid positive lower and upper bounds.
 * **Theorem 5.6.2** (generalization). The book's rate has the factor $(\Delta/\delta)^{3/(2k)}$; the
   statement proves the rate with the smaller factor $(\Delta/\delta)^{1/(2k)}$, which has the same
   limit $0$. See `AtkinsonHan.Chapter05.theorem_5_6_2`.
-* **Theorem 5.6.3** (scope). The integral kernel assumptions are represented by a sum of
-  squared eigenvalues in part (a) and an explicit eigenvalue decay bound in part (b).
-  Part (b) allows real $p \ge 1$.
+* **Theorem 5.6.3** (scope). The integral kernel assumptions are represented by a sum of squared
+  eigenvalues in part (a) and an explicit eigenvalue decay bound in part (b). Part (b) allows real
+  $p \ge 1$.
 
 ## Not formalized
 

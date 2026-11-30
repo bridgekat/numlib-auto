@@ -5,7 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealStokesStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularCoarsePressureStability
 
-/-! # Mixed stability from physical interface velocity nodes -/
+/-!
+# Elman, Silvester and Wathen, Chapter 8: Mixed stability from physical interface velocity nodes
+
+This module accompanies Chapter 8 of [elman2014finite]. The physical conservative transfer and jump
+coercivity yield uniform mixed stability for the ideally stabilized fitted (Q_1)–(P_0) method with
+four-cell macroelements and homogeneous exterior trace.
+-/
 
 open MeasureTheory Module Set SobolevMultiIndex TopologicalSpace
 

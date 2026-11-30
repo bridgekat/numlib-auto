@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Data.Matrix.ColumnRowPartitioned
-import Numlib.LinearAlgebra.Matrix.Bidiagonal
-import Numlib.LinearAlgebra.Matrix.SVD
-import Numlib.LinearAlgebra.Matrix.Schur
+import Numlib.LinearAlgebra.Matrix.Special.Bidiagonal
+import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
+import Numlib.LinearAlgebra.Matrix.Decomposition.Schur
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter05.Section07
 
 /-!
@@ -19,10 +19,11 @@ $T$, a triangular solve (5.56) gives an eigenvector $y$ of $T$, and $x = Qy$ is 
 $A$ (Section 5.8.2). The Golub–Kahan–Reinsch algorithm of Section 5.8.3 first reduces
 $A \in \mathbb{R}^{m \times n}$, $m \ge n$, to the form $\mathcal{U}^T A \mathcal{V} =
 \begin{bmatrix} B \\ 0 \end{bmatrix}$ with $B$ upper bidiagonal (5.57), and then computes the SVD of
-$B$. The proofs specialize `Numlib.Eigen.PowerMethod` (inverse iteration commutes with a unitary
-change of coordinates), `Numlib.LinearAlgebra.Matrix.Schur` (the eigenvector of a simple eigenvalue
-of a triangular matrix), `Numlib.LinearAlgebra.Matrix.Bidiagonal` and
-`Numlib.LinearAlgebra.Matrix.SVD`, and use the inverse iteration
+$B$. The proofs specialize `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod` (inverse
+iteration commutes with a unitary change of coordinates),
+`Numlib.LinearAlgebra.Matrix.Decomposition.Schur` (the eigenvector of a simple eigenvalue of a
+triangular matrix), `Numlib.LinearAlgebra.Matrix.Special.Bidiagonal` and
+`Numlib.LinearAlgebra.Matrix.Decomposition.SVD`, and use the inverse iteration
 `QuarteroniSaccoSaleri.Chapter05.inverseIterate` of Section 5.3.
 
 ## Main definitions
@@ -79,10 +80,10 @@ of a triangular matrix), `Numlib.LinearAlgebra.Matrix.Bidiagonal` and
   satisfies it for a large enough $C_{mn}(u)$. A correct statement needs an explicit constant that
   does not depend on $u$. Since the number of sweeps of the iterative phase is unbounded, it must
   also fix a number $s$ of sweeps and read $\|\delta A\| \le (c_1 + c_2 s) u \|A\|$, or else be
-  about the exact limit. The module `Numlib.FloatingPoint.Householder` gives the rounding model of
-  Householder transformations and their accumulation ([higham2002accuracy], Lemmas 19.1–19.3), but a
-  rounding model of the computed bidiagonalization, of the computed implicit-shift QR step on a
-  bidiagonal matrix, and of the deflation criterion are not available.
+  about the exact limit. The module `Numlib.NumericalAnalysis.FloatingPoint.Householder` gives the
+  rounding model of Householder transformations and their accumulation ([higham2002accuracy], Lemmas
+  19.1–19.3), but a rounding model of the computed bidiagonalization, of the computed implicit-shift
+  QR step on a bidiagonal matrix, and of the deflation criterion are not available.
 -/
 
 open Matrix

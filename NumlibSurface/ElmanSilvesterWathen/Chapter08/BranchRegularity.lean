@@ -5,12 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 
 /-!
-# Higher-order regularity of a steady solution branch
+# Elman, Silvester and Wathen, Chapter 8: Higher-order regularity of a steady solution branch
 
-Definition 8.4 of [elman2014finite] uses continuous velocity and pressure
-representatives in the higher-order Sobolev spaces on the parameter set.
-The lower-order inclusions preserve the original weak fields and pressure
-normalization.
+Definition 8.4 of [elman2014finite] uses continuous velocity and pressure representatives in the
+higher-order Sobolev spaces on the parameter set. The lower-order inclusions preserve the original
+weak fields and pressure normalization.
 -/
 
 open MeasureTheory TopologicalSpace SobolevMultiIndex

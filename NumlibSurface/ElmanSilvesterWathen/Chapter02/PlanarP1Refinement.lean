@@ -2,16 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.FiniteElement.TriangleRefinement
+import Numlib.NumericalAnalysis.FiniteElement.Triangular.TriangleRefinement
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
 
 /-!
-# Physical prolongation on nested planar P₁ meshes
+# Elman, Silvester and Wathen, Chapter 2: Physical prolongation on nested planar P₁ meshes
 
-A closed-cell refinement preserves the coarse affine pieces. With a common
-homogeneous trace, the coarse Sobolev space embeds in the fine space. The
-matrix of that inclusion evaluates the coarse nodal functions at the fine
-free nodes, and its transpose restricts the load.
+A closed-cell refinement preserves the coarse affine pieces. With a common homogeneous trace, the
+coarse Sobolev space embeds in the fine space. The matrix of that inclusion evaluates the coarse
+nodal functions at the fine free nodes, and its transpose restricts the load. This material
+accompanies Chapter 2 of [elman2014finite].
 -/
 
 open MeasureTheory MvPolynomial Set SobolevMultiIndex TopologicalSpace
@@ -137,6 +137,8 @@ noncomputable def PoissonP1MeshData.freeNodalCoords (D : PoissonP1MeshData Ω) :
     rw [coord.apply_symm_apply]
     exact dite_eq_left i.property
 
+/-- The free nodal coordinate of a function is its representative polynomial value at the
+corresponding free node. -/
 @[simp] theorem PoissonP1MeshData.freeNodalCoords_apply (D : PoissonP1MeshData Ω)
     (u : D.free) (i : D.FreeNode) :
     D.freeNodalCoords u i = D.freeRep u i.val.val := by

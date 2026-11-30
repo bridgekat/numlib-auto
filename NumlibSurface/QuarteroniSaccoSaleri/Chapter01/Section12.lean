@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Matrix.Order
 import Numlib.Analysis.InnerProductSpace.Energy
-import Numlib.LinearAlgebra.Matrix.Cholesky
+import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
 import Numlib.LinearAlgebra.Matrix.Complexify
-import Numlib.LinearAlgebra.Matrix.DiagDominant
-import Numlib.LinearAlgebra.Matrix.MMatrix
+import Numlib.LinearAlgebra.Matrix.Special.DiagDominant
+import Numlib.LinearAlgebra.Matrix.Special.MMatrix
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter01.Section10
 
 /-!
@@ -25,10 +25,10 @@ the energy norm (1.28), diagonal dominance (Definition 1.24), and M-matrices wit
 maximum principle (Definition 1.25, Properties 1.19 and 1.20).
 
 The proofs specialize Mathlib's `Matrix.PosDef` API and the backbone modules
-`Numlib.LinearAlgebra.Matrix.Cholesky` (Sylvester's criterion, the factorization $A = H^T H$, the
-bounds on the entries), `Numlib.Analysis.InnerProductSpace.Energy` (the energy norm),
-`Numlib.LinearAlgebra.Matrix.DiagDominant` (diagonal dominance) and
-`Numlib.LinearAlgebra.Matrix.MMatrix` (M-matrices).
+`Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky` (Sylvester's criterion, the factorization
+$A = H^T H$, the bounds on the entries), `Numlib.Analysis.InnerProductSpace.Energy` (the energy
+norm), `Numlib.LinearAlgebra.Matrix.Special.DiagDominant` (diagonal dominance) and
+`Numlib.LinearAlgebra.Matrix.Special.MMatrix` (M-matrices).
 
 ## Main definitions
 
@@ -102,14 +102,14 @@ bounds on the entries), `Numlib.Analysis.InnerProductSpace.Energy` (the energy n
 ## Deviations from the source
 
 * **Definition 1.22 and Example 1.8** (reading). The definitions of positivity use the book's
-  quadratic forms. The companion theorem adds equivalent and related formulations. The real
-  positive definiteness in Example 1.8 is proved for all parameters, including $\alpha = -1$.
+  quadratic forms. The companion theorem adds equivalent and related formulations. The real positive
+  definiteness in Example 1.8 is proved for all parameters, including $\alpha = -1$.
 * **Property 1.16** (generalization). The complex characterization adds the converse.
 * **Property 1.18(4)** (generalization). The source assumes $A$ symmetric. The equivalence holds
   without this hypothesis. See `QuarteroniSaccoSaleri.Chapter01.property_1_18_factor`.
 * **After Property 1.18 and Equation (1.28)** (reading). The combined entrywise result assumes
-  symmetric positive definiteness, although positivity on the diagonal holds without symmetry.
-  The uniqueness clause for the square root quantifies over symmetric positive definite roots.
+  symmetric positive definiteness, although positivity on the diagonal holds without symmetry. The
+  uniqueness clause for the square root quantifies over symmetric positive definite roots.
 -/
 
 open Finset Matrix
@@ -478,7 +478,7 @@ is **strictly diagonally dominant** by rows or by columns if the inequalities ar
 
 The theorem states that the backbone's `Matrix.IsDiagDominant`, `Matrix.IsColDiagDominant`,
 `Matrix.IsStrictDiagDominant` and `Matrix.IsStrictColDiagDominant` of
-`Numlib.LinearAlgebra.Matrix.DiagDominant` are these four conditions. -/
+`Numlib.LinearAlgebra.Matrix.Special.DiagDominant` are these four conditions. -/
 theorem definition_1_24 (A : Matrix (Fin n) (Fin n) ℝ) :
     (A.IsDiagDominant ↔ ∀ i, ∑ j ∈ univ.erase i, |A i j| ≤ |A i i|) ∧
       (A.IsColDiagDominant ↔ ∀ i, ∑ j ∈ univ.erase i, |A j i| ≤ |A i i|) ∧

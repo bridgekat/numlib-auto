@@ -25,9 +25,9 @@ The remainder terms of (10.41) and (10.42) have the mean value forms
 $\frac{(n!)^2}{(2n)!} \varphi^{(2n)}(\xi)$ and $\frac{n! \sqrt{\pi}}{2^n (2n)!}
 \varphi^{(2n)}(\xi)$. The book quotes them from Davis and Rabinowitz (1975). The proofs specialize
 `Numlib.Approximation.OrthogonalPolynomial.Classical` for the polynomials and their weights, the
-closed forms of the weights in `Numlib.Approximation.GaussLobatto`, the Gauss rule (10.16) of
-Section 10.2, and the Gauss remainder `Quadrature.exists_gauss_error_eq_of_convex` for a weight
-carried by a convex set.
+closed forms of the weights in `Numlib.Approximation.Quadrature.GaussLobatto`, the Gauss rule
+(10.16) of Section 10.2, and the Gauss remainder `Quadrature.exists_gauss_error_eq_of_convex` for a
+weight carried by a convex set.
 
 ## Main results
 
@@ -71,9 +71,9 @@ carried by a convex set.
 
 ## Deviations from the source
 
-* **Equations (10.41) and (10.42), optimal degree** (partial). `equation_10_41` and
-  `equation_10_42` give the nodes and weights and exactness through $2n-1$. The book also
-  asserts that this degree is optimal.
+* **Equations (10.41) and (10.42), optimal degree** (partial). `equation_10_41` and `equation_10_42`
+  give the nodes and weights and exactness through $2n-1$. The book also asserts that this degree is
+  optimal.
 * **Equation (10.41), the remainder** (reading). The book assumes
   $\varphi \in C^{2n}([0, +\infty))$. The library assumes that $\varphi$ is $C^{2n}$ on all of
   $\mathbb{R}$, the form in which the backbone states the Hermite interpolation error. See

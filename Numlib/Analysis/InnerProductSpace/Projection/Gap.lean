@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Projection.Angle
-import Numlib.Analysis.InnerProductSpace.SingularValues
+import Numlib.Analysis.InnerProductSpace.Spectrum.SingularValues
 
 /-!
 # The gap between two subspaces
@@ -70,11 +70,11 @@ is $\|X\| / \sqrt{1 + \|X\|^2}$.
 * The theory for equal dimensions uses no coordinates, no orthonormal bases and no CS decomposition.
   Its main tool is the restricted projection $P_L|_K$, whose least singular value measures how far
   $K$ is from $L$, together with the identity for stacked isometries of
-  `Numlib.Analysis.InnerProductSpace.SingularValues`.
+  `Numlib.Analysis.InnerProductSpace.Spectrum.SingularValues`.
 * The matrix forms, Theorem 2.5.1 and (7.3.19) of [golub2013matrix], are corollaries in
   `Numlib.Analysis.Matrix.SingularValues`. The principal angles of
-  `Numlib.Analysis.InnerProductSpace.PrincipalAngles` are the singular values of the same restricted
-  projection.
+  `Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles` are the singular values of the same
+  restricted projection.
 * Mathlib has no notion of a gap between subspaces. Mathlib's `LinearMap.graph` is a subspace of a
   product $E \times F$ and differs from `Submodule.graph`.
 -/

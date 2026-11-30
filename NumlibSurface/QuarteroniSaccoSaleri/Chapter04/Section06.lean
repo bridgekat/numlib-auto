@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Conditioning.LinearSystem
+import Numlib.NumericalAnalysis.Conditioning.LinearSystem
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter04.Section01
 
@@ -19,10 +19,10 @@ $x^{(k+1)} - x^{(k)}$ when $\|B\| < 1$ (4.71)–(4.72). Section 4.6.2 bounds the
 $b - A x^{(k)}$, in absolute terms through $\|A^{-1}\|$ and in relative terms through the condition
 number $K(A)$.
 
-The proofs specialize the backbone modules `Numlib.Stationary.Basic` (the error and increment
-recursions of the affine iteration, and the a priori and a posteriori bounds of the contraction
-case) and `Numlib.Conditioning.LinearSystem` (the relation between residual and error through the
-condition number).
+The proofs specialize the backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Basic`
+(the error and increment recursions of the affine iteration, and the a priori and a posteriori
+bounds of the contraction case) and `Numlib.NumericalAnalysis.Conditioning.LinearSystem` (the
+relation between residual and error through the condition number).
 
 ## Main results
 

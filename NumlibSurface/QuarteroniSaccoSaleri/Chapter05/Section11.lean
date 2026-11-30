@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.KrylovEigen
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.KrylovEigen
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter05.Section10
 
 /-!
@@ -17,8 +17,10 @@ matrices $H_m = V_m^T A V_m$, where the columns of $V_m$ are an orthonormal basi
 subspace $\mathcal{K}_m(A, q^{(1)})$. The eigenvalues $\eta_1 \ge \dots \ge \eta_m$ of $H_m$ satisfy
 $\lambda_n \le \eta_m$ and $\eta_1 \le \lambda_1$ (5.67), and the Kaniel–Paige bound (Property 5.12)
 shows that $\eta_1$ approaches $\lambda_1$ at a rate given by a Chebyshev polynomial. The proofs
-specialize `Numlib.Eigen.MinMax`, `Numlib.Krylov.Lanczos`, `Numlib.Eigen.RayleighRitz` and
-`Numlib.Eigen.KrylovEigen`.
+specialize `Numlib.Analysis.Normed.Operator.Spectrum.MinMax`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.KrylovEigen`.
 
 ## Main definitions
 

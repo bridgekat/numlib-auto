@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.PDE.Elliptic.Obstacle
-import Numlib.Variational.Inequality.Basic
+import Numlib.Analysis.Variational.Inequality.Basic
 import NumlibSurface.AtkinsonHan.Chapter05.Section01
 import NumlibSurface.AtkinsonHan.Chapter08.Section03
 import NumlibSurface.AtkinsonHan.Chapter11.Section01
@@ -28,8 +28,8 @@ Examples 11.3.10 and 11.3.11 apply Theorem 11.3.9 to the obstacle problem on $H^
 the simplified friction problem on $H^1(\Omega)$ of Section 11.1. Theorem 11.3.12, the regularity of
 the solution of the obstacle problem, is proved for $p = 2$ and the Laplacian on a $C^2$ domain. The
 abstract results specialize `existsUnique_isVariationalInequalitySolution_on` and
-`IsVariationalInequalitySolution.norm_sub_le` of `Numlib.Variational.Inequality.Basic`, and the
-regularity result specializes `Elliptic.regularity_obstacle_sobolev_two` of
+`IsVariationalInequalitySolution.norm_sub_le` of `Numlib.Analysis.Variational.Inequality.Basic`, and
+the regularity result specializes `Elliptic.regularity_obstacle_sobolev_two` of
 `Numlib.Analysis.PDE.Elliptic.Obstacle`.
 
 ## Main definitions
@@ -109,8 +109,8 @@ regularity result specializes `Elliptic.regularity_obstacle_sobolev_two` of
 
 * **Lemma 11.3.5** (restriction). The statement uses a real-valued function on a nonempty closed
   convex set. The book allows a proper extended-real convex function on the whole space.
-* **Theorem 11.3.7** (restriction). The statement uses an everywhere finite convex functional.
-  The source allows a proper extended-real functional with a smaller effective domain.
+* **Theorem 11.3.7** (restriction). The statement uses an everywhere finite convex functional. The
+  source allows a proper extended-real functional with a smaller effective domain.
 * **Lemma 11.3.8** (generalization). The source assumes that $A$ is continuous on the
   finite-dimensional subspaces of $V$. The library assumes only that $A$ is right-continuous along
   the segments of $K$ that start at $u$, which the continuity of the source implies. See
@@ -122,8 +122,8 @@ regularity result specializes `Elliptic.regularity_obstacle_sobolev_two` of
   trace in the sense of `BoundaryData.TraceFamily`, for example a bounded $C^1$ domain or a polygon
   without slits. See `AtkinsonHan.Chapter11.example_11_3_11`.
 * **The projection argument after Example 11.3.11** (correction). The test vector $v$ in
-  $a(w-u,v-u) \le 0$ ranges over $K$, as in the preceding line of the proof. The printed
-  display quantifies over $V$.
+  $a(w-u,v-u) \le 0$ ranges over $K$, as in the preceding line of the proof. The printed display
+  quantifies over $V$.
 
 ## Not formalized
 

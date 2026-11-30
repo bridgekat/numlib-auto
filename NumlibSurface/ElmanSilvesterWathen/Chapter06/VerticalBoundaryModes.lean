@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section05
 
-/-! # The physical sine transform of vertical grid data -/
+/-!
+# Elman, Silvester and Wathen, Chapter 6: The physical sine transform of vertical grid data
+
+This module accompanies Chapter 6 of [elman2014finite]. The horizontal angle of an interior sine
+mode.
+-/
 
 open Matrix
 

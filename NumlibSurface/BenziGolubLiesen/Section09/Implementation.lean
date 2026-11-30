@@ -1,4 +1,4 @@
-import Numlib.LinearAlgebra.Matrix.Cholesky
+import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
 
 /-!
 # Benzi, Golub and Liesen, Section 9: Symmetric preconditioning

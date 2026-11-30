@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.BenIsraelGreville.Chapter07.Section01
-import Numlib.LinearAlgebra.Matrix.Aeval
+import Numlib.LinearAlgebra.Matrix.Spectrum.Aeval
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.LinearAlgebra.Vandermonde
 

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Optimization.Optimality.Clarke
 import Numlib.Optimization.ModelBased.ProjectedPath
-import Numlib.Analysis.Calculus.Taylor
+import Numlib.Analysis.Calculus.Deriv.Taylor
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
@@ -21,7 +21,7 @@ of Theorems 3.1.4 and 3.1.5, where $m^Q$ is the second-order Taylor model. The m
 the support identity (3.1.4) for the Clarke directional derivative and Moreau's decomposition
 (3.1.7) of a vector into its tangent and normal components.
 
-The proofs use the backbone modules `Numlib.Analysis.Calculus.Taylor`,
+The proofs use the backbone modules `Numlib.Analysis.Calculus.Deriv.Taylor`,
 `Numlib.Optimization.Optimality.Clarke` and `Numlib.Optimization.ModelBased.ProjectedPath`.
 
 ## Main results

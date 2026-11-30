@@ -1,5 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter11'
-
-[[node]]
-id = 'verticalCavityRampInterval_classicalSlices'
-source = 'elman2014finite, (11.8), (11.10)–(11.13) and §11.1 stability'

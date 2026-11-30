@@ -674,7 +674,6 @@ id = "intervalVectorSobolevBoundaryCLM"
 
 [[node]]
 id = "intervalVectorSobolevBoundaryCLM_apply"
-desc = "The continuous endpoint trace evaluates to the two endpoint values of the vector Sobolev representative."
 
 [[node]]
 id = "intervalVectorSobolevBoundary_surjective"
@@ -684,14 +683,12 @@ id = "intervalVectorSobolevBoundarySubmodule"
 
 [[node]]
 id = "mem_intervalVectorSobolevBoundarySubmodule_iff"
-desc = "A vector Sobolev function satisfies the homogeneous boundary condition exactly when its endpoint trace lies in the prescribed submodule."
 
 [[node]]
 id = "intervalVectorFirstOrderValue"
 
 [[node]]
 id = "intervalVectorFirstOrderValue_apply"
-desc = "The first-order expression adds the leading coefficient applied to the weak derivative and the zeroth-order coefficient applied to the function."
 
 [[node]]
 id = "intervalVectorFirstOrder"

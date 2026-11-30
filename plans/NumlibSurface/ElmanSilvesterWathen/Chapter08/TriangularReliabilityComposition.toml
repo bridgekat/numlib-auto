@@ -1,7 +1,0 @@
-# Geometric constants for the physical triangular Navier–Stokes residual
-
-namespace = "ElmanSilvesterWathen.Chapter08"
-
-[[node]]
-id = "exists_triangularNavierStokes_residual_reliability_of_minAngle"
-source = "elman2014finite, §8.4.2 and weighted residual display following (8.67)"

@@ -9,8 +9,8 @@ Natural home: `Mathlib.Analysis.Calculus.FDeriv.Partial` (the partial operators 
 `Mathlib.Analysis.Calculus.Deriv.Comp` (a bounded linear map commutes with `d/dt`).
 Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
 -/
-import Numlib.Analysis.Calculus.DerivativeTest.Laplacian
-import Numlib.Analysis.Calculus.IteratedFDeriv
+import Numlib.Analysis.Calculus.Deriv.DerivativeTest.Laplacian
+import Numlib.Analysis.Calculus.FDeriv.IteratedFDeriv
 
 /-!
 # Calculus on a space-time product: the time derivative and the spatial Laplacian
@@ -22,8 +22,8 @@ spatial Laplacian $\Delta_x w$ (`Heat.spaceLaplacian`), which is the Laplacian o
 $y \mapsto w(y, t)$. It proves their smoothness, their locality on open sets, the commutation
 $\partial_t \Delta_x w = \Delta_x \partial_t w$ for smooth $w$, and the same facts for their
 iterates. The commutation follows from the symmetry of the iterated derivative
-(`Numlib.Analysis.Calculus.IteratedFDeriv`). The module supports [brezis2011functional], chapter 10,
-Remark 4 and Remark 10.
+(`Numlib.Analysis.Calculus.FDeriv.IteratedFDeriv`). The module supports [brezis2011functional],
+chapter 10, Remark 4 and Remark 10.
 
 The last sections contain three elementary facts. First, a bounded linear map commutes with the
 derivative of a curve. It is stated for an additive, homogeneous map with a norm bound, which is the

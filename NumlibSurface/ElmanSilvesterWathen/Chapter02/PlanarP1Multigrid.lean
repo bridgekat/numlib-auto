@@ -7,12 +7,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.PlanarP1Refinement
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularRedMacroelement
 
 /-!
-# Geometric multigrid on conforming red-refined P₁ meshes
+# Elman, Silvester and Wathen, Chapter 2: Geometric multigrid on conforming red-refined P₁ meshes
 
-The hierarchy supplies physical midpoint subdivisions and a common
-homogeneous trace space. Initial shape regularity and size comparability
-persist on all levels. Nodal mass and gradient stiffness bounds verify
-the approximation and scalar Jacobi hypotheses of §2.5.
+The hierarchy supplies physical midpoint subdivisions and a common homogeneous trace space. Initial
+shape regularity and size comparability persist on all levels. Nodal mass and gradient stiffness
+bounds verify the approximation and scalar Jacobi hypotheses of §2.5. This material accompanies
+Chapter 2 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter02

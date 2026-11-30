@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementInterfaceNodes
 
-/-! # Conservative macroelement velocity transfer -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Conservative macroelement velocity transfer
+
+This module accompanies Chapter 3 of [elman2014finite]. List each adjoining pair of distinct
+macroelements in one orientation.
+-/
 
 open MeasureTheory TopologicalSpace Set
 

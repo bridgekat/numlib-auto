@@ -4,7 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1RectangularOutletFlux
 
-/-! # A smooth fixed flux lift on a local natural boundary patch -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: A smooth fixed flux lift on a local natural boundary patch
+
+This module accompanies Chapter 3 of [elman2014finite]. A natural boundary ball with a uniformly
+outward coordinate and a positive-measure inner ball supplies a smooth flux lift. The assumptions
+are local to the outlet, so the surrounding domain can have other boundary components and corners.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

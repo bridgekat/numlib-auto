@@ -2,11 +2,11 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.Arnoldi
-import Numlib.Krylov.Lanczos
-import Numlib.Krylov.OrthogonalPolynomials
-import Numlib.Krylov.Subspace
-import Numlib.LinearAlgebra.Matrix.Hessenberg
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.OrthogonalPolynomials
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
 import NumlibSurface.SaadSparse.Chapter06.Section03
 
 /-!
@@ -30,8 +30,10 @@ $q \mapsto q(A) v_1$ is an isomorphism from $\mathbb{P}_{m-1}$ onto $\mathcal{K}
 $v_{i+1} = q_i(A) v_1$ for polynomials $q_i$ of degree $i$ that are orthogonal for (6.85). The
 characteristic polynomial $p_{T_m}$ of $T_m$ minimizes $\|p(A) v_1\|_2$ among the monic polynomials
 $p$ of degree $m$, and $p_{T_m}(A) v_1 = \beta_2 \beta_3 \cdots \beta_{m+1} v_{m+1}$. The proofs
-specialize the backbone modules `Numlib.Krylov.Arnoldi`, `Numlib.Krylov.Lanczos`,
-`Numlib.Krylov.OrthogonalPolynomials` and `Numlib.Eigen.RayleighRitz`, and the Arnoldi theory of
+specialize the backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.OrthogonalPolynomials` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz`, and the Arnoldi theory of
 `NumlibSurface.SaadSparse.Chapter06.Section03`.
 
 ## Main definitions
@@ -89,8 +91,8 @@ specialize the backbone modules `Numlib.Krylov.Arnoldi`, `Numlib.Krylov.Lanczos`
   (`RCLike 𝕜`). The general lemmas assume that the operator of $A$ is symmetric, that is, $A$ is
   Hermitian, and that $\|v_1\| = 1$. The numbered results are stated over $\mathbb{R}$ with $A$
   symmetric (`Matrix.IsSymm`), the generality of the source.
-* The recurrence uses totalized division. After a breakdown all further vectors are $0$.
-  The breakdown happens exactly at the grade of $v_1$
+* The recurrence uses totalized division. After a breakdown all further vectors are $0$. The
+  breakdown happens exactly at the grade of $v_1$
   (`SaadSparse.Chapter06.lanczosBeta_succ_eq_zero_iff`).
 * `SaadSparse.Chapter06.lanczosAlpha` is the real part of the computed coefficient. For a Hermitian
   $A$ the coefficient is real (`SaadSparse.Chapter06.lanczosAlpha_eq_inner`).

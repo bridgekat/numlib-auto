@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Projection.ObliqueProjection
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.Projection.Basic
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic
 import NumlibSurface.SaadSparse.Common
 
 /-!
@@ -23,7 +23,8 @@ orthogonal to $L$ (Lemma 1.36). For bases $V$ of $M$ and $W$ of $L$, the project
 $P = V(W^H V)^{-1} W^H$, and $P = V W^H$ when $W^H V = I$. A projector is orthogonal exactly when it
 is Hermitian (Proposition 1.37), and the orthogonal projector onto $M$ gives the best approximation
 of $x$ from $M$ (Theorem 1.38 and Corollary 1.39). The proofs specialize the backbone modules
-`Numlib.Analysis.InnerProductSpace.Projection.ObliqueProjection` and `Numlib.Projection.Basic`.
+`Numlib.Analysis.InnerProductSpace.Projection.ObliqueProjection` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic`.
 
 ## Main definitions
 
@@ -78,8 +79,8 @@ of $x$ from $M$ (Theorem 1.38 and Corollary 1.39). The proofs specialize the bac
   because the zero matrix is the orthogonal projector onto $\{0\}$. The module states the bound
   $\|Px\|_2 \le \|x\|_2$, which holds for every orthogonal projector. See
   `SaadSparse.Chapter01.norm_apply_le`.
-* **§1.12.4, projector eigenvalues and fixed vectors** (generalization). Idempotence suffices
-  for both properties. See `SaadSparse.Chapter01.spectrum_subset_pair` and
+* **§1.12.4, projector eigenvalues and fixed vectors** (generalization). Idempotence suffices for
+  both properties. See `SaadSparse.Chapter01.spectrum_subset_pair` and
   `SaadSparse.Chapter01.mem_range_iff_eigen_one`.
 * **Corollary 1.39** (reading). The book's "$\min_{y \in M}$" is read with $y$ ranging over $M$, so
   $y \in M$ is a hypothesis and the statement is about the least element of the set of distances.

@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Projection.ObliqueProjection
-import Numlib.Krylov.BiLanczos
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos
 import NumlibSurface.SaadSparse.Chapter06.Common
 import NumlibSurface.SaadSparse.Chapter06.Section03
 
@@ -25,9 +25,9 @@ both vectors nonzero, and describes the process by polynomials $p_j$ that are fo
 for the indefinite form (7.7).
 
 The algorithm computes the backbone two-sided Lanczos process `BiLanczos.vec` and
-`BiLanczos.dualVec` of `Numlib.Krylov.BiLanczos` (`SaadSparse.Chapter07.bilanczosV_eq`,
-`SaadSparse.Chapter07.bilanczosW_eq`), and Proposition 7.1 and the results after it are read off
-from there.
+`BiLanczos.dualVec` of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos`
+(`SaadSparse.Chapter07.bilanczosV_eq`, `SaadSparse.Chapter07.bilanczosW_eq`), and Proposition 7.1
+and the results after it are read off from there.
 
 ## Main definitions
 
@@ -114,8 +114,8 @@ from there.
 
 ## Implementation notes
 
-* At a breakdown the normalization uses totalized division, so the new vectors and every later
-  pair are $0$.
+* At a breakdown the normalization uses totalized division, so the new vectors and every later pair
+  are $0$.
 * `SaadSparse.Chapter07.NoSeriousBreakdown` is the weaker global hypothesis that the Hessenberg
   relation needs: a vanishing $(\hat v_{j+1}, \hat w_{j+1})$ must come with $\hat v_{j+1} = 0$. It
   does not follow from `SaadSparse.Chapter07.NoBreakdown A v₁ w₁ m` for any $m$, because in finite
@@ -427,7 +427,7 @@ vector `BiLanczos.vec (SaadSparse.Chapter06.op A) (SaadSparse.Chapter06.op Aᴴ)
 and its adjoint $A^H$.
 
 This identification is how the results of this module are read off from
-`Numlib.Krylov.BiLanczos`. -/
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos`. -/
 theorem bilanczosV_eq (j : ℕ) :
     bilanczosV A v₁ w₁ j = BiLanczos.vec (op A) (op Aᴴ) v₁ w₁ j := by
   rw [bilanczosV, bilanczos_eq]; rfl
@@ -1050,14 +1050,13 @@ $$Av_j = \sum_{i \le j+1} t_{ij} v_i,$$
 where $t_{ij}$ are the tridiagonal coefficients of (7.2), which vanish for $i > j + 1$.
 
 This is the backbone `Krylov.HessenbergRelation`. So the residual formula of
-`Numlib.Krylov.Hessenberg`, and the quasi-minimal-residual results built on it, apply to the
-two-sided Lanczos basis, which is biorthogonal rather than orthonormal. This is the basis of
-Sections 7.2 and 7.3.
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg`, and the quasi-minimal-residual
+results built on it, apply to the two-sided Lanczos basis, which is biorthogonal rather than
+orthonormal. This is the basis of Sections 7.2 and 7.3.
 
-**Reading.** The global relation quantifies over every step and assumes that a failed inner-product
-test always has zero primal unnormalized vector. The source derives the relation for the generated
-finite basis.
--/
+**Reading.** The global relation quantifies over every step and assumes that a failed
+inner-product test always has zero primal unnormalized vector. The source derives the relation
+for the generated finite basis. -/
 theorem bilanczos_hessenbergRelation (h : NoSeriousBreakdown A v₁ w₁) :
     Krylov.HessenbergRelation (op A) (bilanczosV A v₁ w₁) (bilanczosCoeff A v₁ w₁) := by
   have hv : bilanczosV A v₁ w₁ = BiLanczos.vec (op A) (op Aᴴ) v₁ w₁ :=

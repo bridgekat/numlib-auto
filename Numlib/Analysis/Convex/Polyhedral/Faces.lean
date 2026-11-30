@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Polyhedral.Ops
-import Numlib.Analysis.Convex.Representation
+import Numlib.Analysis.Convex.Function.Representation
 
 /-!
 # Finite generation and a finite set of faces

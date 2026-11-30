@@ -2,10 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.ContDiffConstOffCompact
+import Numlib.Analysis.Calculus.ContDiff.ContDiffConstOffCompact
 import Numlib.Analysis.Distributions.TestFunctionOps
 import Numlib.Analysis.PDE.Elliptic.Dirichlet
-import Numlib.Analysis.Sobolev.Translate
+import Numlib.Analysis.Sobolev.Density.Translate
 
 /-!
 # Regularity of weak solutions of elliptic equations
@@ -21,9 +21,9 @@ $\|u\|_{H^{m+2}} \le C \|f\|_{H^m}$; for $m > N/2$ the solution lies in $C^2(\ov
 and on a $C^\infty$ domain it lies in $C^\infty(\overline{\Omega})$ when $f \in H^m(\Omega)$ for
 every $m$. The file also proves interior regularity on an arbitrary open set (Remark 25), Lemmas
 9.6, 9.7 and 9.8, and Theorem 9.26 (the Neumann problem) on the half space. The proofs use the
-translations of `Numlib.Analysis.Sobolev.Translate`, the forms of
+translations of `Numlib.Analysis.Sobolev.Density.Translate`, the forms of
 `Numlib.Analysis.PDE.Elliptic.Dirichlet` and the multipliers of
-`Numlib.Analysis.Calculus.ContDiffConstOffCompact`.
+`Numlib.Analysis.Calculus.ContDiff.ContDiffConstOffCompact`.
 
 The **difference quotient** is $D_h u(x) = (u(x + h) - u(x)) / \|h\|$, and $\tau_h u = u(\cdot + h)$
 is the translation. The half space is $\mathbb{R}^N_+ = \{x : x_N > 0\}$, a direction $e_j$ with
@@ -181,7 +181,7 @@ $C^\infty(\overline{\Omega})$ clauses follow from Corollary 9.15.
   `Elliptic.regularity_neumann_upperHalfSpace_higher_mem` are proved. The boundary condition
   $\partial u / \partial n = 0$ of an $H^2$ Neumann solution on a bounded $C^1$ domain is
   `BoundaryData.TraceFamily.normalTrace_eq_zero_of_forall_laplaceForm_eq` in
-  `Numlib.Analysis.Sobolev.Boundary.Data`.
+  `Numlib.Analysis.Sobolev.Boundary.Trace.Data`.
 * A route to the Dirichlet half of Remark 24 exists: case $C_2$ of Theorem 9.25 is already the
   variable-coefficient estimate (`Elliptic.exists_sobolevEuclidean_two_of_tangential`,
   `Elliptic.memSobolevMultiIndex_two_of_tangential_of_compact`), so one moves the lower-order terms

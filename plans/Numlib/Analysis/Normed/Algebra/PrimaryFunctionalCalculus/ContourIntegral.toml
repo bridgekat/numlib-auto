@@ -1,0 +1,8 @@
+[[node]]
+id = "complexLineIntegral_resolvent"
+
+[[node]]
+id = "complexLineIntegral_smul_resolvent_scalar_expansion"
+
+[[node]]
+id = "pfc_eq_sum_complexLineIntegral_homological"

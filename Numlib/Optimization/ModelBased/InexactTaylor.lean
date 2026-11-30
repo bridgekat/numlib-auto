@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Optimization.Optimality.Approximate
-import Numlib.Analysis.Calculus.Gradient
-import Numlib.Analysis.Calculus.LipschitzIteratedFDeriv
+import Numlib.Analysis.Calculus.VectorField.Gradient
+import Numlib.Analysis.Calculus.FDeriv.LipschitzIteratedFDeriv
 import Numlib.Analysis.SpecialFunctions.FactorialSum
 
 /-!

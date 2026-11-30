@@ -4,9 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionStokesStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StokesHomogeneousFirstOrder
-import Numlib.Variational.LinearPenaltyConsistency
+import Numlib.Analysis.Variational.Galerkin.LinearPenaltyConsistency
 
-/-! # Consistency of the enclosed pressure-projected Stokes method -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Consistency of the enclosed pressure-projected Stokes method
+
+This module accompanies Chapter 3 of [elman2014finite]. On a stable pressure-projected bilinear pair
+the error is controlled by any conforming mixed comparison field and the consistency error of the
+exact pressure projection.
+-/
 
 open ContinuousLinearMap EuclideanSpace MeasureTheory Module SobolevMultiIndex TopologicalSpace
 

@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Polyhedral.Ops
-import Numlib.Analysis.Convex.Closure
-import Numlib.Analysis.Convex.Indicator
+import Numlib.Analysis.Convex.Set.Closure
+import Numlib.Analysis.Convex.Function.Indicator
 import Numlib.Analysis.Convex.Operations.Image
 import Numlib.Analysis.Convex.Operations.InfConv
 

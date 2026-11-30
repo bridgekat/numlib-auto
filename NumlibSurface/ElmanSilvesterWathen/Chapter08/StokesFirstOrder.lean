@@ -5,7 +5,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealStokesStabilityOfNodes
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealLinearRate
 
-/-! # First-order convergence for homogeneous rectangular Stokes flow -/
+/-!
+# Elman, Silvester and Wathen, Chapter 8: First-order convergence for homogeneous rectangular Stokes flow
+
+This module accompanies Chapter 8 of [elman2014finite]. The ideally stabilized Stokes approximation
+on a fitted rectangular family with homogeneous exterior trace. The exact and discrete mixed fields
+use the same pressure gauge. The error is first order in the longest fine edge for regular velocity
+and pressure data.
+-/
 
 open MeasureTheory Module Set SobolevMultiIndex TopologicalSpace
 

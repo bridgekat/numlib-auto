@@ -4,11 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.MeasureTheory.Function.Holder
 import Numlib.Analysis.Normed.Operator.Compact
-import Numlib.Variational.CompactGalerkinConsistency
+import Numlib.Analysis.Variational.Galerkin.Compact.CompactGalerkinConsistency
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.WeakMultiplicationProduct
 
-/-! # Physical weak multiplication forms and discrete solution operators -/
+/-!
+# Elman, Silvester and Wathen, Chapter 7: Physical weak multiplication forms and discrete solution operators
+
+This module accompanies Chapter 7 of [elman2014finite]. The bounded weighted volume form from
+(7.27)–(7.28), constructed through bounded multiplication on physical (L^2).
+-/
 
 open MeasureTheory Set TopologicalSpace
 open scoped ENNReal InnerProductSpace

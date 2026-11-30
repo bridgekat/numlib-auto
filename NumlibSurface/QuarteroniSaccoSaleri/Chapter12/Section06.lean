@@ -3,11 +3,11 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
-import Numlib.Analysis.Sobolev.Boundary.ContDiffDomain
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain
 import Numlib.Analysis.Sobolev.Boundary.Polygon
 import Numlib.LinearAlgebra.Matrix.KroneckerSum
-import Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz
-import Numlib.FiniteElement.Triangle
+import Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz
+import Numlib.NumericalAnalysis.FiniteElement.Triangular.Triangle
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 12.6: A quick glance at the two-dimensional case
@@ -26,9 +26,9 @@ The module also proves Green's formula (12.95) of Exercise 12.15 on a rectangle,
 domain and on a triangulated polygon. The finite element method of the section uses the space $V_h$
 of (12.94) of continuous piecewise polynomials on a triangulation, and Property 12.2 gives its error
 estimate (12.96) in $H^1$. The proofs specialize `Numlib.LinearAlgebra.Matrix.KroneckerSum`, the
-boundary theory of `Numlib.Analysis.Sobolev.Boundary.ContDiffDomain` and
+boundary theory of `Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain` and
 `Numlib.Analysis.Sobolev.Boundary.Polygon`, and the finite element estimates of
-`Numlib.FiniteElement.Triangle`.
+`Numlib.NumericalAnalysis.FiniteElement.Triangular.Triangle`.
 
 ## Main definitions
 

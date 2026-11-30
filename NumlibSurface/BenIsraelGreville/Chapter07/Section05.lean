@@ -8,7 +8,7 @@ import NumlibSurface.BenIsraelGreville.Chapter05.Section02
 import NumlibSurface.BenIsraelGreville.Chapter07.Section04
 import Numlib.Data.Fin.Sum
 import Numlib.LinearAlgebra.Matrix.LeastSquares
-import Numlib.LinearAlgebra.Matrix.QR
+import Numlib.LinearAlgebra.Matrix.Decomposition.QR
 
 /-!
 # Greville's pseudoinverse update

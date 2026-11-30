@@ -5,7 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 
-/-! # Bounded linear lifts from a Hilbert space -/
+/-!
+# Bounded linear lifts from a Hilbert space
+-/
 
 open scoped InnerProductSpace
 

@@ -1,9 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter06"
-
-[[node]]
-id = "convection_oddFace_pairings"
-source = 'elman2014finite, (6.64)–(6.65), two reference-edge moments'
-
-[[node]]
-id = "convection_oddFace_pairs_zero_with_bubbles"
-source = 'elman2014finite, (6.64)–(6.65), unresolved odd face component'

@@ -1,7 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter08"
-
-[[node]]
-id = "exists_linearIndependent_solenoidalVelocity"
-
-[[node]]
-id = "exists_small_solenoidalVelocity_mem_ker"

@@ -1,0 +1,5 @@
+namespace = 'Quadrature'
+
+[[node]]
+id = 'integral_closedReferenceTetrahedron_barycentric'
+source = 'Dirichlet integral for the barycentric coordinates on a tetrahedron'

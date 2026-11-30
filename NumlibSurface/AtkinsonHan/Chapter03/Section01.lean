@@ -6,8 +6,8 @@ import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Topology.ContinuousMap.Polynomial
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import Mathlib.Topology.ContinuousMap.Weierstrass
-import Numlib.Analysis.Fourier.TrigonometricBasis
-import Numlib.Approximation.Muntz
+import Numlib.Analysis.Fourier.Series.TrigonometricBasis
+import Numlib.Approximation.Polynomial.Muntz
 
 /-!
 # Atkinson and Han, Section 3.1: The Weierstrass approximation theorems
@@ -24,8 +24,8 @@ $L^2(0, 1)$ if and only if $\sum_j 1/\lambda_j = \infty$ (Müntz).
 The first two theorems are in Mathlib. Corollary 3.1.3 is Theorem 3.1.2 applied to the image of
 `MvPolynomial (Fin d) ℝ` in $C(D)$, which contains the constants and separates points because the
 coordinate functions do. Corollary 3.1.4 is the backbone's `exists_mem_span_trigFun_norm_sub_lt` of
-`Numlib.Analysis.Fourier.TrigonometricBasis`, and Theorem 3.1.5 is the backbone's
-`Muntz.dense_span_powerL2_iff` of `Numlib.Approximation.Muntz`.
+`Numlib.Analysis.Fourier.Series.TrigonometricBasis`, and Theorem 3.1.5 is the backbone's
+`Muntz.dense_span_powerL2_iff` of `Numlib.Approximation.Polynomial.Muntz`.
 
 ## Main results
 

@@ -6,10 +6,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinForms
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealPressureJump
 
 /-!
-# Stabilized Navier–Stokes equations in normalized variables
+# Elman, Silvester and Wathen, Chapter 8: Stabilized Navier–Stokes equations in normalized variables
 
-Dividing the momentum equation by viscosity and scaling the pressure
-identifies the stabilized mixed residual with the physical weak rows.
+Dividing the momentum equation by viscosity and scaling the pressure identifies the stabilized mixed
+residual with the physical weak rows. This material accompanies Chapter 8 of [elman2014finite].
 -/
 
 open TopologicalSpace MeasureTheory

@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.OperatorNorm
-import Numlib.Eigen.Jacobi
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Jacobi
 import NumlibSurface.GolubVanLoan.Chapter05.Section01
 
 /-!
@@ -20,8 +20,8 @@ the classical and the cyclic-by-row Jacobi algorithms (Algorithms 8.5.2 and 8.5.
 semantics, the linear convergence of the classical algorithm, the decrease of $\operatorname{off}$
 in block Jacobi (§8.5.6), and the parallel ordering of §8.5.7.
 
-The proofs specialize the backbone modules `Numlib.Eigen.Jacobi` and
-`Numlib.LinearAlgebra.Matrix.PlaneRotation`.
+The proofs specialize the backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Jacobi` and
+`Numlib.LinearAlgebra.Matrix.OrthogonalTransform.PlaneRotation`.
 
 ## Main definitions
 

@@ -6,11 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedContinuousStokes
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesDirichletSchurBounds
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesMinresInertia
 
-/-! # Ungauged matrices for enclosed Stokes discretizations
+/-!
+# Elman, Silvester and Wathen, Chapter 4: Ungauged matrices for enclosed Stokes discretizations
 
-The mean-zero inf–sup bound and homogeneous velocity trace identify the
-ungauged pressure kernel. The coefficient vector representing the constant
-pressure determines the compatibility of the lifted load.
+The mean-zero inf–sup bound and homogeneous velocity trace identify the ungauged pressure kernel.
+The coefficient vector representing the constant pressure determines the compatibility of the lifted
+load. This material accompanies Chapter 4 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter04

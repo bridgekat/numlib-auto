@@ -26,7 +26,7 @@ The proofs specialize the backbone module `Numlib.Analysis.PDE.Elliptic.Regulari
 the proof of the source case by case with the method of translations: case A,
 $\Omega = \mathbb{R}^N$; case B, $\Omega = \mathbb{R}^N_+$; case C₁, the interior estimates; case
 C₂, the estimates near the boundary through the charts. The boundary condition of Theorem 9.26 uses
-the traces on a bounded $C^1$ domain of `Numlib.Analysis.Sobolev.Boundary.ContDiffDomain`.
+the traces on a bounded $C^1$ domain of `Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain`.
 
 ## Main results
 

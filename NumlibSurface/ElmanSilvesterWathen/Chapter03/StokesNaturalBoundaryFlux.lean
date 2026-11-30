@@ -3,10 +3,15 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Normed.Lp.SmoothApprox
-import Numlib.Analysis.Sobolev.Triangulation
+import Numlib.Analysis.Sobolev.Domain.Triangulation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 
-/-! # A physical flux test on an exposed natural boundary region -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: A physical flux test on an exposed natural boundary region
+
+This module accompanies Chapter 3 of [elman2014finite]. A smooth test supported in an exposed
+boundary region detects a component of the physical outward normal in the surface integral.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

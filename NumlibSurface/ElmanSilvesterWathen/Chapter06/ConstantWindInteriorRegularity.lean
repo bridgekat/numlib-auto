@@ -7,11 +7,11 @@ import Numlib.Analysis.Sobolev.Embedding
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 
 /-!
-# Interior regularity for constant-wind convection–diffusion
+# Elman, Silvester and Wathen, Chapter 6: Interior regularity for constant-wind convection–diffusion
 
-A local $H^1$ weak solution of the homogeneous equation (6.1) with constant wind has
-a smooth representative that satisfies the physical differential equation in the interior.
-The result applies on the open square of Example 6.1.3.
+A local $H^1$ weak solution of the homogeneous equation (6.1) with constant wind has a smooth
+representative that satisfies the physical differential equation in the interior. The result applies
+on the open square of Example 6.1.3. This material accompanies Chapter 6 of [elman2014finite].
 -/
 
 open Filter MeasureTheory Set TopologicalSpace

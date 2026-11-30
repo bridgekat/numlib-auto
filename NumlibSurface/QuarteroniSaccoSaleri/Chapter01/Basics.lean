@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.LinearAlgebra.Matrix.Swap
-import Numlib.LinearAlgebra.Matrix.BlockDiagonal
-import Numlib.LinearAlgebra.Matrix.Hessenberg
+import Numlib.LinearAlgebra.Matrix.Block.BlockDiagonal
+import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
 import Numlib.LinearAlgebra.Matrix.Rank
-import Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz
+import Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz
 
 /-!
 # Quarteroni, Sacco and Saleri, Sections 1.1–1.6: Vector spaces and matrices
@@ -21,9 +21,10 @@ numbered item of these sections is a structure of Mathlib, and the declarations 
 book's items in the book's notation.
 
 The proofs use Mathlib and the backbone modules `Numlib.LinearAlgebra.Matrix.Rank` (the rank as the
-maximal order of a nonvanishing minor), `Numlib.LinearAlgebra.Matrix.BlockDiagonal`,
-`Numlib.LinearAlgebra.Matrix.Band` and `Numlib.LinearAlgebra.Matrix.Hessenberg` (banded, tridiagonal
-and Hessenberg shapes), and `Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz`.
+maximal order of a nonvanishing minor), `Numlib.LinearAlgebra.Matrix.Block.BlockDiagonal`,
+`Numlib.LinearAlgebra.Matrix.Special.Band` and `Numlib.LinearAlgebra.Matrix.Special.Hessenberg`
+(banded, tridiagonal and Hessenberg shapes), and
+`Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz`.
 
 ## Main definitions
 
@@ -113,9 +114,9 @@ and Hessenberg shapes), and `Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz`.
   and the kernel of §1.5 are `LinearMap.range` and `LinearMap.ker` of `Matrix.mulVecLin`. These
   items have no declaration here.
 * The bandwidth predicates of the backbone, `Matrix.HasLowerBandwidth` and
-  `Matrix.HasUpperBandwidth` in `Numlib.LinearAlgebra.Matrix.Band`, are defined for square matrices
-  over a linearly ordered index type. This is where the book uses them. The rectangular trapezoidal
-  shapes of §1.6.2 are stated directly by the vanishing of entries.
+  `Matrix.HasUpperBandwidth` in `Numlib.LinearAlgebra.Matrix.Special.Band`, are defined for square
+  matrices over a linearly ordered index type. This is where the book uses them. The rectangular
+  trapezoidal shapes of §1.6.2 are stated directly by the vanishing of entries.
 
 ## Deviations from the source
 
@@ -127,20 +128,20 @@ and Hessenberg shapes), and `Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz`.
 * **Example 1.4** (correction). The book calls $G(\theta)$ the counterclockwise rotation by
   $\theta$; as printed, $G(\theta)$ is the rotation by $-\theta$. See
   `QuarteroniSaccoSaleri.Chapter01.example_1_4`.
-* **Property 1.4** (reading and correction). Lean gives the two-by-two block case. For the
-  product only the inner block sizes have to match, and the block columns come from the right
-  factor. See `QuarteroniSaccoSaleri.Chapter01.property_1_4`.
+* **Property 1.4** (reading and correction). Lean gives the two-by-two block case. For the product
+  only the inner block sizes have to match, and the block columns come from the right factor. See
+  `QuarteroniSaccoSaleri.Chapter01.property_1_4`.
 * **The inverse formula after (1.4)** (generalization). The formula also holds at a singular matrix
   with Mathlib's total inverse. See `QuarteroniSaccoSaleri.Chapter01.equation_1_4`.
-* **Definition 1.12** (reading). The order-zero minor gives rank zero when all positive-order
-  minors vanish. See `QuarteroniSaccoSaleri.Chapter01.definition_1_12`.
+* **Definition 1.12** (reading). The order-zero minor gives rank zero when all positive-order minors
+  vanish. See `QuarteroniSaccoSaleri.Chapter01.definition_1_12`.
 * **Section 1.6.2, triangular inverses and products** (reading). The inverse clauses assume
   invertibility explicitly. See `QuarteroniSaccoSaleri.Chapter01.isTriangular_inv_mul`.
 * **Section 1.6.2, trapezoidal products** (generalization). The product property also holds for
   lower trapezoidal factors. See `QuarteroniSaccoSaleri.Chapter01.isUpperTrapezoidal_mul`.
 * **Section 1.6.3, banded matrices** (reading). The bandwidth predicates and shape equivalences are
-  stated for square matrices. The text interchanges the upper and lower trapezoidal labels in
-  its band discussion. Lean uses the entrywise definitions from §1.6.2. See
+  stated for square matrices. The text interchanges the upper and lower trapezoidal labels in its
+  band discussion. Lean uses the entrywise definitions from §1.6.2. See
   `QuarteroniSaccoSaleri.Chapter01.hasBandwidth_iff_shape`.
 
 ## Not formalized
@@ -631,7 +632,7 @@ The book reverses the trapezoidal labels in §1.6.3. The upper shape has lower b
 the lower shape has upper band zero, by the entrywise definitions in §1.6.2.
 
 The bands are the backbone predicates `Matrix.HasLowerBandwidth` and `Matrix.HasUpperBandwidth`
-of `Numlib.LinearAlgebra.Matrix.Band`, read on `Fin n` through
+of `Numlib.LinearAlgebra.Matrix.Special.Band`, read on `Fin n` through
 `Matrix.hasLowerBandwidth_iff_fin`. The shapes are `Matrix.IsDiag`, `Matrix.IsLowerTriangular`,
 `Matrix.IsUpperTriangular`, and the backbone predicates `Matrix.IsTridiagonal`,
 `Matrix.IsUpperBidiagonal`, `Matrix.IsLowerBidiagonal` and `Matrix.IsUpperHessenberg`. The last
@@ -679,7 +680,7 @@ $d = (\delta, \dots, \delta)$ and $c = (\gamma, \dots, \gamma)$, and it is tridi
 
 The first matrix is the backbone's `Matrix.tridiagonalOf b d c`, and the second is the
 backbone's `Matrix.tridiagonalToeplitz (N + 1) β δ γ` of
-`Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz`. -/
+`Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz`. -/
 theorem isTridiagonal_tridiag {N : ℕ} (b : Fin N → ℝ) (d : Fin (N + 1) → ℝ) (c : Fin N → ℝ)
     (β δ γ : ℝ) :
     (∀ i, tridiagonalOf b d c i i = d i) ∧

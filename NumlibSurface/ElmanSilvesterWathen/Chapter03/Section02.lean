@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Order.SaddlePoint
 import Numlib.Analysis.PDE.Elliptic.Spectral
-import Numlib.Analysis.Sobolev.Boundary.Kernel
-import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
+import Numlib.Analysis.Sobolev.Boundary.Trace.Kernel
+import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
 import Numlib.Optimization.AffineQuadraticKKT
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01
@@ -150,16 +150,19 @@ noncomputable def stokesVelocityForm :
     (PiLp.proj 2 (fun _ : Fin n => SobolevEuclidean n 1 2 Ω) i)
     (PiLp.proj 2 (fun _ : Fin n => SobolevEuclidean n 1 2 Ω) i)
 
+/-- The velocity energy is the sum of the componentwise Dirichlet pairings. -/
 theorem stokesVelocityForm_apply (u v : StokesVelocity Ω) :
     stokesVelocityForm Ω u v = ∑ i : Fin n, Elliptic.dirichletForm Ω (u i) (v i) := by
   simp [stokesVelocityForm]
 
+/-- The Stokes velocity energy form is symmetric in its two velocity arguments. -/
 theorem stokesVelocityForm_symmetric (u v : StokesVelocity Ω) :
     stokesVelocityForm Ω u v = stokesVelocityForm Ω v u := by
   simp only [stokesVelocityForm_apply]
   refine Finset.sum_congr rfl fun i _ => ?_
   simpa using Elliptic.dirichletForm_isHermitian Ω (u i) (v i)
 
+/-- The Stokes velocity energy is nonnegative on every velocity. -/
 theorem stokesVelocityForm_self_nonneg (u : StokesVelocity Ω) : 0 ≤ stokesVelocityForm Ω u u := by
   rw [stokesVelocityForm_apply]
   exact Finset.sum_nonneg fun i _ => Elliptic.dirichletForm_self_nonneg Ω (u i)
@@ -195,6 +198,7 @@ noncomputable def stokesWeakLoad {σN : Measure (EuclideanSpace ℝ (Fin n))}
     StokesVelocity Ω →L[ℝ] ℝ :=
   (innerSL ℝ s).comp traceN
 
+/-- Zero boundary data induce the zero weak traction load. -/
 @[simp] theorem stokesWeakLoad_zero {σN : Measure (EuclideanSpace ℝ (Fin n))}
     (traceN : StokesVelocity Ω →L[ℝ] StokesBoundaryValues σN) :
     stokesWeakLoad Ω traceN 0 = 0 := by

@@ -6,12 +6,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleMixedVertexPaths
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleSideTraceBounds
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleSideContact
 
-/-! # Continuous H² representatives on fitted rectangular meshes
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Continuous H² representatives on fitted rectangular meshes
 
-Physical Sobolev traces identify the continuous cell representatives
-along each shared side. Whole-side chains also identify their values at
-a vertex. The glued representative supplies the nodal data for the
-physical estimate of Theorem 1.19.
+Physical Sobolev traces identify the continuous cell representatives along each shared side.
+Whole-side chains also identify their values at a vertex. The glued representative supplies the
+nodal data for the physical estimate of Theorem 1.19. This material accompanies Chapter 1 of
+[elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

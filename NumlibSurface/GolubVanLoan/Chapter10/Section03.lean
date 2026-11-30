@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.BlockTridiagonal
+import Numlib.LinearAlgebra.Matrix.Block.BlockTridiagonal
 import NumlibSurface.GolubVanLoan.Chapter05.Section02
 import NumlibSurface.GolubVanLoan.Chapter10.Section01
 
@@ -20,10 +20,11 @@ a block $X_1 \in \mathbb{R}^{n \times p}$ with orthonormal columns. It proves th
 relation (10.3.9), the orthonormality of the blocks when no residual block is rank deficient, and
 Underwood's Theorem 10.3.2, the block form of the Kaniel–Paige–Saad bound.
 
-The proofs specialize the backbone modules `Numlib.Krylov.Lanczos` (the Lanczos process),
-`Numlib.Krylov.Block` (block Krylov subspaces), `Numlib.Eigen.KrylovEigen` (the block
-Kaniel–Paige–Saad bound) and `Numlib.LinearAlgebra.Matrix.BlockTridiagonal`, together with the
-Householder and QR programs of Chapter 5.
+The proofs specialize the backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`
+(the Lanczos process), `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Block` (block Krylov
+subspaces), `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.KrylovEigen` (the block Kaniel–Paige–Saad
+bound) and `Numlib.LinearAlgebra.Matrix.Block.BlockTridiagonal`, together with the Householder and
+QR programs of Chapter 5.
 
 ## Main definitions
 
@@ -78,19 +79,17 @@ Householder and QR programs of Chapter 5.
 
 ## Deviations from the source
 
-* **Equation (10.3.4)** (reading). The reflector program gives an exact orthogonal completion,
-  and the comparison with Lanczos vectors is restricted to indices below the grade. See
+* **Equation (10.3.4)** (reading). The reflector program gives an exact orthogonal completion, and
+  the comparison with Lanczos vectors is restricted to indices below the grade. See
   `GolubVanLoan.Chapter10.equation_10_3_4`.
 * **§10.3.4, good Ritz pairs** (reading). The predicate expresses the residual test alone. The
   source applies the test to already computed Ritz pairs. See
   `GolubVanLoan.Chapter10.IsGoodRitzPair`.
-* **Equations (10.3.7)–(10.3.9)** (generalization). The prefix identities do not need $n=rp$.
-  Global orthogonality and compression of a prefix use the full-rank residual condition in the
-  text. See `GolubVanLoan.Chapter10.equation_10_3_8` and
-  `GolubVanLoan.Chapter10.equation_10_3_9`.
+* **Equations (10.3.7)–(10.3.9)** (generalization). The prefix identities do not need $n=rp$. Global
+  orthogonality and compression of a prefix use the full-rank residual condition in the text. See
+  `GolubVanLoan.Chapter10.equation_10_3_8` and `GolubVanLoan.Chapter10.equation_10_3_9`.
 * **Theorem 10.3.2** (typo). The bound uses $\tan(\phi_p)$ for the angle defined by the smallest
-  singular value. The source prints $\tan(\theta_p)$. See
-  `GolubVanLoan.Chapter10.theorem_10_3_2`.
+  singular value. The source prints $\tan(\theta_p)$. See `GolubVanLoan.Chapter10.theorem_10_3_2`.
 * **Theorem 10.3.2** (reading). The source's $\rho_i$ is undefined when $\lambda_{p+1} = \lambda_n$;
   the statement takes $\rho_i = 0$ and needs no gap hypothesis. See
   `GolubVanLoan.Chapter10.theorem_10_3_2`.

@@ -7,10 +7,10 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Positivity.Finset
 import Mathlib.Topology.ContinuousMap.Weierstrass
 import Mathlib.Topology.TietzeExtension
-import Numlib.Analysis.Calculus.ContDiffMapIcc
+import Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc
 import Numlib.Analysis.Normed.Operator.BanachSteinhaus
 import Numlib.MeasureTheory.Integral.MeanValue
-import Numlib.Approximation.Hermite
+import Numlib.Approximation.Interpolation.Hermite
 import Numlib.Approximation.Interpolation
 import Numlib.Approximation.OrthogonalPolynomial
 import Numlib.Topology.TietzeExtension

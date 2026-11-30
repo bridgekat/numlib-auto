@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Numlib.Analysis.Calculus.Taylor
-import Numlib.Analysis.Fourier.OddExtension
+import Numlib.Analysis.Calculus.Deriv.Taylor
+import Numlib.Analysis.Fourier.Series.OddExtension
 import Numlib.Analysis.PDE.Heat.Classical
 
 /-!
@@ -53,13 +53,13 @@ $\mathbb{R} \times [0, \infty)$ by an explicit constant.
 * A point of the strip is a pair $p = (x, t) \in \mathbb{R} \times \mathbb{R}$, and the coefficients
   are a sequence $b : \mathbb{N} \to \mathbb{R}$ of which only $b_0, \dots, b_{n-1}$ enter.
 * The two families of derivatives are the input that the Taylor bounds of
-  `Numlib.Analysis.Calculus.Taylor` require.
+  `Numlib.Analysis.Calculus.Deriv.Taylor` require.
 * The value of $u$ at $t = 0$ is the sine polynomial `sinePolynomial` of
-  `Numlib.Analysis.Fourier.SineBasis`, a continuous function on $[0, \pi]$
+  `Numlib.Analysis.Fourier.Series.SineBasis`, a continuous function on $[0, \pi]$
   (`Heat.sineSeries_zero_right_eq`).
 * The odd $2\pi$-periodic extension of a function on $[0, \pi]$, and the uniform density of the sine
   polynomials in $C_0[0, \pi]$ (Exercise 6.2.1 of [han2009theoretical]), are in
-  `Numlib.Analysis.Fourier.OddExtension`.
+  `Numlib.Analysis.Fourier.Series.OddExtension`.
 -/
 
 open Filter Set Topology Finset InnerProductSpace Laplacian

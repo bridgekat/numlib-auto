@@ -1,9 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter02.KuhnTetrahedra"
-
-[[node]]
-id = "pointJacobiWCycle_contracts"
-source = "elman2014finite, Theorem 2.14, actual unit cube Kuhn tetrahedral W-cycle"
-
-[[node]]
-id = "pointJacobiVCycle_contracts"
-source = "elman2014finite, Theorem 2.15, actual unit cube Kuhn tetrahedral V-cycle"

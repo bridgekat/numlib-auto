@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.PDE.Transport
-import Numlib.Variational.EllipticInterval
-import Numlib.Variational.Evolution
-import Numlib.Variational.SpaceTimeGalerkin
+import Numlib.Analysis.PDE.Elliptic.EllipticInterval
+import Numlib.Analysis.PDE.Evolution.Evolution
+import Numlib.Analysis.Variational.Galerkin.Evolution.SpaceTimeGalerkin
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 13.10: Finite elements for hyperbolic equations
@@ -32,7 +32,8 @@ stability of (13.70) when $\mu_0 \ge 0$. With a bound $\mu^*(t)$ on $|a_0 - a'/2
 (13.67), with no sign condition. The source quotes the convergence rates $O(h^r)$ for continuous and
 $O(h^{r+1/2})$ for discontinuous elements from [quarteroni1994numerical] without proof; here they
 are proved with explicit constants. The proofs specialize `Numlib.Analysis.PDE.Transport`,
-`Numlib.Variational.Evolution` and `Numlib.Variational.SpaceTimeGalerkin`.
+`Numlib.Analysis.PDE.Evolution.Evolution` and
+`Numlib.Analysis.Variational.Galerkin.Evolution.SpaceTimeGalerkin`.
 
 ## Main definitions
 
@@ -116,17 +117,17 @@ are proved with explicit constants. The proofs specialize `Numlib.Analysis.PDE.T
 
 ## Deviations from the source
 
-* **Equations (13.64)–(13.65)** (reading). The classical problem uses the closed rectangle,
-  requires corner compatibility, and permits any advection coefficient. The continuous Galerkin
-  problem covers homogeneous inflow with a piecewise polynomial representative of the load. See
+* **Equations (13.64)–(13.65)** (reading). The classical problem uses the closed rectangle, requires
+  corner compatibility, and permits any advection coefficient. The continuous Galerkin problem
+  covers homogeneous inflow with a piecewise polynomial representative of the load. See
   `QuarteroniSaccoSaleri.Chapter13.equation_13_64` and
   `QuarteroniSaccoSaleri.Chapter13.equation_13_65`.
 * **Equation (13.68)** (reading). The discontinuous problem retains the time dependence of the
-  reaction coefficient and writes the inflow term on the load side. It uses a piecewise
-  polynomial volume-load representative. See `QuarteroniSaccoSaleri.Chapter13.equation_13_68`.
+  reaction coefficient and writes the inflow term on the load side. It uses a piecewise polynomial
+  volume-load representative. See `QuarteroniSaccoSaleri.Chapter13.equation_13_68`.
 * **Equation (13.70)** (specialization). The one-step equation covers homogeneous inflow with
-  initial data passed separately. The norm estimate assumes explicit nonnegative bulk and
-  outflow dissipation. See `QuarteroniSaccoSaleri.Chapter13.equation_13_70_norm_le`.
+  initial data passed separately. The norm estimate assumes explicit nonnegative bulk and outflow
+  dissipation. See `QuarteroniSaccoSaleri.Chapter13.equation_13_70_norm_le`.
 * **(13.66) and (13.67)** (reading). The source prints the boundary term as
   $a(\beta) \int_0^t u_h^2(\tau) \, d\tau$; it is read as
   $a(\beta) \int_0^t u_h(\beta, \tau)^2 \, d\tau$. See
@@ -143,8 +144,8 @@ are proved with explicit constants. The proofs specialize `Numlib.Analysis.PDE.T
   term at the inflow end $\alpha$, where it vanishes; the statement has it at the outflow end
   $\beta$. See `QuarteroniSaccoSaleri.Chapter13.cG_convergence`.
 * **Convergence estimate for discontinuous elements in §13.10.1** (reading). The source uses the
-  maximum in time and integrals up to $T$. The statement bounds the error at each $t \le T$ and
-  its accumulated terms up to $t$, with explicit dependence on the mesh ratio. See
+  maximum in time and integrals up to $T$. The statement bounds the error at each $t \le T$ and its
+  accumulated terms up to $t$, with explicit dependence on the mesh ratio. See
   `QuarteroniSaccoSaleri.Chapter13.dG_convergence`.
 * **Display after (13.70)** (correction). The source prints the term $a(\beta)(u_h^{n+1}(\beta))^2$;
   the derivation gives $\frac12 a(\beta)(u_h^{n+1}(\beta))^2$, and the printed inequality does not

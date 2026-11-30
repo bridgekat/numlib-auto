@@ -2,15 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.SymmetricPencil
+import Numlib.LinearAlgebra.Eigenspace.SymmetricPencil
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.ModifiedCholesky
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareP1Transport
 
-/-! # Row-sum-preserving IC(0) for the five-point Dirichlet square
+/-!
+# Elman, Silvester and Wathen, Chapter 2: Row-sum-preserving IC(0) for the five-point Dirichlet square
 
-The ordering is ascending in each grid coordinate. Each pivot has at most two
-successors, and the only dropped fill edge joins them. In the modified
-factorization its weight is carried to the diagonals of the successors.
+The ordering is ascending in each grid coordinate. Each pivot has at most two successors, and the
+only dropped fill edge joins them. In the modified factorization its weight is carried to the
+diagonals of the successors. This material accompanies Chapter 2 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter02

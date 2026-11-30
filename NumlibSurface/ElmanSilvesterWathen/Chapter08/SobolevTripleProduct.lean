@@ -2,11 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Triangulation
+import Numlib.Analysis.Sobolev.Domain.Triangulation
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevConvectionGreen
 
-/-! # Sobolev triple products and traces in the convection identity -/
+/-!
+# Elman, Silvester and Wathen, Chapter 8: Sobolev triple products and traces in the convection identity
+
+This module accompanies Chapter 8 of [elman2014finite]. The volume product of two H¹ values and a
+square-integrable factor.
+-/
 
 open EuclideanSpace Filter MeasureTheory SobolevMultiIndex TopologicalSpace
 open scoped ENNReal NNReal Topology

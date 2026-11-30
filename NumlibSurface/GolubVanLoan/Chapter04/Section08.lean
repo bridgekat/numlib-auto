@@ -2,10 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Fourier.Circulant
-import Numlib.Analysis.Fourier.SineCosineTransform
-import Numlib.Direct.FastPoisson
-import Numlib.FloatingPoint.Program
+import Numlib.Analysis.Fourier.Finite.Circulant
+import Numlib.Analysis.Fourier.Transform.SineCosineTransform
+import Numlib.NumericalAnalysis.LinearAlgebra.Direct.FastPoisson
+import Numlib.NumericalAnalysis.FloatingPoint.Program
 import NumlibSurface.GolubVanLoan.Chapter01.Section04
 
 /-!
@@ -27,11 +27,14 @@ The module also proves the inverses of the DST and DCT matrices (§4.8.5), the a
 second-difference matrices on the sine and cosine vectors (Lemma 4.8.3), the four fast eigenvalue
 decompositions of §4.8.6 by $\mathrm{DST}(n)$, $\mathrm{DST2}(n)$, $\mathrm{DCT}(n)$ and $F_n$
 ((4.8.22)–(4.8.25)), and the symmetrization of $\mathcal{T}^{(DN)}_n$ (§4.8.7). The proofs
-specialize the backbone modules `Numlib.Analysis.Fourier.DFT`, `Numlib.Analysis.Fourier.Circulant`
-and `Numlib.Analysis.Fourier.SineCosineTransform` (the DFT, circulant, DST and DCT facts and the
-four eigensystems), `Numlib.LinearAlgebra.Matrix.Permutation`,
-`Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz`, `Numlib.LinearAlgebra.Matrix.KroneckerSum`, and
-`Numlib.Direct.FastPoisson` (the solution formula of the fast Poisson framework).
+specialize the backbone modules `Numlib.Analysis.Fourier.Finite.DFT`,
+`Numlib.Analysis.Fourier.Finite.Circulant` and
+`Numlib.Analysis.Fourier.Transform.SineCosineTransform` (the DFT, circulant, DST and DCT facts and
+the four eigensystems), `Numlib.LinearAlgebra.Matrix.Permutation`,
+`Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz`,
+`Numlib.LinearAlgebra.Matrix.KroneckerSum`, and
+`Numlib.NumericalAnalysis.LinearAlgebra.Direct.FastPoisson` (the solution formula of the fast
+Poisson framework).
 
 ## Main definitions
 
@@ -125,8 +128,8 @@ four eigensystems), `Numlib.LinearAlgebra.Matrix.Permutation`,
 * The vectors $s(\theta)$ and $c(\theta)$ of (4.8.15) are `Matrix.sinAngleVec n θ` and
   `Matrix.cosAngleVec n θ`. The unit vectors $e_1$ and $e_n$ are `Pi.single ⟨0, _⟩ 1` and
   `Pi.single ⟨n - 1, _⟩ 1`.
-* The source's transforms $\mathrm{DST}(n)$, $\mathrm{DST2}(n)$ and $\mathrm{DCT}(m+1)$ are, in
-  this order, `Matrix.dst1 n`, `Matrix.dst2 n` and `Matrix.dct1 m`.
+* The source's transforms $\mathrm{DST}(n)$, $\mathrm{DST2}(n)$ and $\mathrm{DCT}(m+1)$ are, in this
+  order, `Matrix.dst1 n`, `Matrix.dst2 n` and `Matrix.dct1 m`.
 * The source's eigenvalue letter $\lambda$ is a Lean keyword, so diagonals are named `ν`, `μ` and
   `Λ`.
 * Indices are 0-based: the source's $\lambda_{j+1}$ is entry `j`.

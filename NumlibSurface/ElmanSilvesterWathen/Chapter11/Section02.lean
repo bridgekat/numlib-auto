@@ -1,4 +1,4 @@
-import Numlib.Analysis.Sobolev.Simplex
+import Numlib.Analysis.Sobolev.Domain.Simplex
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
@@ -6,27 +6,29 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
 /-!
 # Elman, Silvester and Wathen §11.2: implicit Boussinesq time stepping
 
-The same extrapolated wind appears in both endpoint equations. The temperature step
-is independent of the new velocity, and its increment has twice the velocity scaling.
-The Galerkin equations give the three block rows of (11.27), including the thermal lift
-and the pressure-row residual for an old velocity that has discrete divergence.
-The no-slip and mixed thermal trace spaces use physical rectangular arclength.
-Green's identities convert the spatial $L^2$ endpoint equations into the weak step,
-and the ramped affine temperature profile supplies its essential lift.
-Closure-regular pointwise frozen equations give the spatial $L^2$ balances
-and the physical weak step.
+The same extrapolated wind appears in both endpoint equations. The temperature step is independent
+of the new velocity, and its increment has twice the velocity scaling. The Galerkin equations give
+the three block rows of (11.27), including the thermal lift and the pressure-row residual for an old
+velocity that has discrete divergence. The no-slip and mixed thermal trace spaces use physical
+rectangular arclength. Green's identities convert the spatial $L^2$ endpoint equations into the weak
+step, and the ramped affine temperature profile supplies its essential lift. Closure-regular
+pointwise frozen equations give the spatial $L^2$ balances and the physical weak step. This material
+accompanies Chapter 11 of [elman2014finite].
 
 ## Deviations from the source
 
 * (11.17) uses all $L^2$ pressures at continuum level, as specified in the text.
-* In (11.27), the temperature coordinate is the increment of (11.19). The zero
-  continuity load holds for an old discretely solenoidal velocity and zero velocity lift.
+* In (11.27), the temperature coordinate is the increment of (11.19). The zero continuity load holds
+  for an old discretely solenoidal velocity and zero velocity lift.
 
 ## Not formalized
 
-The concrete conforming finite element families and their stability remain open.
-The weighted perturbation energy estimate assumes the two production bounds and
-a positive dissipation margin. Deriving them from the cavity evolution is separate.
+The concrete conforming finite element families and their stability remain open. The weighted
+perturbation energy estimate assumes the two production bounds and a positive dissipation margin.
+Deriving them from the cavity evolution is separate.
+
+* **Section 11.2, physical cavity time stepping.** Uniform stability requires estimates for the
+  coupled temperature and velocity lifts and their boundary traces.
 -/
 
 noncomputable section
@@ -443,6 +445,8 @@ def cavityTemperatureTrial {heating : CavityHeating}
     Set (BoussinesqTemperature G) :=
   {θ | cavityTemperatureTrace hL hH heating θ = g}
 
+/-- A temperature field belongs to the trial space exactly when its trace on the heated and cooled
+walls equals the prescribed boundary data. -/
 @[simp] theorem mem_cavityTemperatureTrial {heating : CavityHeating}
     {g : Lp ℝ 2 ((B).σ.restrict (cavityThermalDirichlet L H heating))}
     {θ : BoussinesqTemperature G} :

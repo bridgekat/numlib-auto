@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.Cholesky
+import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
 import Numlib.LinearAlgebra.Matrix.LeastSquares
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter03.Section03
 
@@ -20,11 +20,12 @@ the reduced factorization $A = \tilde Q \tilde R$ of Property 3.3, which the Gra
 (3.49) and its modified form compute.
 
 The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.LU` (the specification
-`Matrix.IsLDM`), `Numlib.LinearAlgebra.Matrix.Cholesky` (the specification `Matrix.IsCholesky`, its
-uniqueness and the recurrence `Matrix.cholesky`), `Numlib.FloatingPoint.LU` (the backward error of
-the Cholesky recurrence), `Numlib.LinearAlgebra.Matrix.QR` and
-`Numlib.LinearAlgebra.Matrix.LeastSquares` (the full and the reduced QR factorizations), and
-Mathlib's Gram–Schmidt process with `Numlib.Analysis.InnerProductSpace.GramSchmidt`.
+`Matrix.IsLDM`), `Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky` (the specification
+`Matrix.IsCholesky`, its uniqueness and the recurrence `Matrix.cholesky`),
+`Numlib.NumericalAnalysis.FloatingPoint.LU` (the backward error of the Cholesky recurrence),
+`Numlib.LinearAlgebra.Matrix.Decomposition.QR` and `Numlib.LinearAlgebra.Matrix.LeastSquares` (the
+full and the reduced QR factorizations), and Mathlib's Gram–Schmidt process with
+`Numlib.Analysis.InnerProductSpace.Orthogonality.GramSchmidt`.
 
 ## Main definitions
 
@@ -99,10 +100,10 @@ Mathlib's Gram–Schmidt process with `Numlib.Analysis.InnerProductSpace.GramSch
 
 ## Deviations from the source
 
-* **Equation (3.45) and Definition 3.1** (reading). The Cholesky recurrence is total and
-  produces the factor under positive definiteness. The QR predicate also admits wide matrices.
-* **Cholesky rounding error** (reading). The componentwise theorem uses a relational
-  rounding model. The book quotes a normwise estimate.
+* **Equation (3.45) and Definition 3.1** (reading). The Cholesky recurrence is total and produces
+  the factor under positive definiteness. The QR predicate also admits wide matrices.
+* **Cholesky rounding error** (reading). The componentwise theorem uses a relational rounding model.
+  The book quotes a normwise estimate.
 * **Theorem 3.5** (reading). The source asks that "all the principal minors" of $A$ are nonzero. Its
   proof uses the leading principal minors of orders $1, \ldots, n$, and this is the hypothesis
   stated. See `QuarteroniSaccoSaleri.Chapter03.theorem_3_5`.
@@ -112,9 +113,8 @@ Mathlib's Gram–Schmidt process with `Numlib.Analysis.InnerProductSpace.GramSch
   unique only up to a diagonal matrix of signs; the statement normalizes the diagonal of $\tilde R$
   to be positive, as the last clause of the property presupposes. See
   `QuarteroniSaccoSaleri.Chapter03.property_3_3_unique`.
-* **Remark after (3.49)** (generalization). Full column rank is equivalent to every diagonal
-  entry of $\tilde R$ being nonzero. See
-  `QuarteroniSaccoSaleri.Chapter03.property_3_3_diag_ne_zero_iff`.
+* **Remark after (3.49)** (generalization). Full column rank is equivalent to every diagonal entry
+  of $\tilde R$ being nonzero. See `QuarteroniSaccoSaleri.Chapter03.property_3_3_diag_ne_zero_iff`.
 
 ## Not formalized
 

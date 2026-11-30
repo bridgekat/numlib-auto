@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Conditioning.LinearSystem.Componentwise
-import Numlib.FloatingPoint.Stationary
+import Numlib.NumericalAnalysis.Conditioning.LinearSystem.Componentwise
+import Numlib.NumericalAnalysis.FloatingPoint.Stationary
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter01.Section11
 
 /-!
@@ -23,9 +23,10 @@ an approximate inverse $C$ through the residual $R = AC - I$ (Property 3.1 and (
 The proofs specialize the backbone modules `Numlib.Analysis.Normed.Ring.CondNumber` (the condition
 number $\|a\| \|a^{-1}\|$ in a normed ring), `Numlib.Analysis.Matrix.OperatorNorm` (the induced
 $p$-norms and the spectral condition number of orthogonal and positive definite matrices),
-`Numlib.LinearAlgebra.Matrix.SVD` (the singular values), `Numlib.Conditioning.LinearSystem` (the
-normwise perturbation theory) and `Numlib.Conditioning.LinearSystem.Componentwise` (the
-componentwise theory, the Skeel condition number and the bound with a computed residual).
+`Numlib.LinearAlgebra.Matrix.Decomposition.SVD` (the singular values),
+`Numlib.NumericalAnalysis.Conditioning.LinearSystem` (the normwise perturbation theory) and
+`Numlib.NumericalAnalysis.Conditioning.LinearSystem.Componentwise` (the componentwise theory, the
+Skeel condition number and the bound with a computed residual).
 
 ## Main definitions
 
@@ -105,11 +106,11 @@ componentwise theory, the Skeel condition number and the bound with a computed r
 
 ## Deviations from the source
 
-* **Equation (3.4)** (reading). The declaration uses the induced $p$-norm on real matrices and
-  gives $0$ at a singular matrix, where the source assigns $+\infty$. See
+* **Equation (3.4)** (reading). The declaration uses the induced $p$-norm on real matrices and gives
+  $0$ at a singular matrix, where the source assigns $+\infty$. See
   `QuarteroniSaccoSaleri.Chapter03.condNumber`.
-* **Remark 3.1** (reading). The distance-to-singularity result is stated for nonsingular
-  real matrices, while the text considers complex matrices.
+* **Remark 3.1** (reading). The distance-to-singularity result is stated for nonsingular real
+  matrices, while the text considers complex matrices.
 * **Equation (3.7)** (correction). The book prints $\|\delta A\|_p \|A\|_p < 1$ and says that it
   follows from the nonsingularity of $A + \delta A$. The statement is:
   $\|\delta A\|_p \|A^{-1}\|_p < 1$ implies that $A + \delta A$ is nonsingular. See
@@ -120,12 +121,12 @@ componentwise theory, the Skeel condition number and the bound with a computed r
   $\| |A^{-1}| |A| \|_\infty$. See `QuarteroniSaccoSaleri.Chapter03.equation_3_15`.
 * **Example 3.1** (generalization). The book takes $0 < \alpha < 1$. The identities hold for every
   $\alpha > 0$. See `QuarteroniSaccoSaleri.Chapter03.example_3_1`.
-* **Equation (3.19)** (reading). The declaration uses the residual $CA-I$ after swapping
-  the roles in Property 3.1. The same bound also holds with $AC-I$. See
+* **Equation (3.19)** (reading). The declaration uses the residual $CA-I$ after swapping the roles
+  in Property 3.1. The same bound also holds with $AC-I$. See
   `QuarteroniSaccoSaleri.Chapter03.equation_3_19`.
-* **Equations (3.15)–(3.16) and the computed residual bound** (reading). The first
-  estimate assumes a positive denominator. The componentwise ratio uses total division.
-  The computed residual hypotheses are expressed through rounded arithmetic.
+* **Equations (3.15)–(3.16) and the computed residual bound** (reading). The first estimate assumes
+  a positive denominator. The componentwise ratio uses total division. The computed residual
+  hypotheses are expressed through rounded arithmetic.
 -/
 
 open Finset Matrix WithLp

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Numlib.Analysis.InnerProductSpace.Basic
-import Numlib.LinearAlgebra.Matrix.GSVD
+import Numlib.LinearAlgebra.Matrix.Decomposition.GSVD
 import Numlib.LinearAlgebra.Matrix.LeastSquares.Weighted
 
 /-!
@@ -80,17 +80,18 @@ and in no particular order, and $u_i$, $v_i$ are the columns of $U$ and $V$.
 ## Implementation notes
 
 * The facts that hold for every index type are proved in the right singular basis
-  `Matrix.rightSingularBasis` of `Numlib.LinearAlgebra.Matrix.SVD`, in which the resolvent
-  $(\alpha I + A^H A)^{-1}$ is diagonal. The statements that name singular vectors $u_i$, $v_i$ take
-  a factorization `Matrix.IsSVD A U σ V` on `Fin` indices, not a fixed SVD, because the SVD is not
-  unique.
+  `Matrix.rightSingularBasis` of `Numlib.LinearAlgebra.Matrix.Decomposition.SVD`, in which the
+  resolvent $(\alpha I + A^H A)^{-1}$ is diagonal. The statements that name singular vectors $u_i$,
+  $v_i$ take a factorization `Matrix.IsSVD A U σ V` on `Fin` indices, not a fixed SVD, because the
+  SVD is not unique.
 * The cross-validation formulas are stated over $\mathbb{R}$, because they are statistical and use
   $a_k^T x$ without conjugation. Deleting a row is the weight update
   `Matrix.conjTranspose_mul_diagonal_update_mul` of
   `Numlib.LinearAlgebra.Matrix.LeastSquares.Weighted` at weight $0$.
 * The GSVD facts that this module and `Numlib.LinearAlgebra.Matrix.LeastSquares.Constrained` use are
-  in `Numlib.LinearAlgebra.Matrix.GSVD`: `Matrix.IsGSVD.conjTranspose_mul_conjTranspose_left`,
-  `Matrix.IsGSVD.sq_add_smul_sq_ne_zero` and `Matrix.IsGSVD.rank_eq_and_ne_zero`.
+  in `Numlib.LinearAlgebra.Matrix.Decomposition.GSVD`:
+  `Matrix.IsGSVD.conjTranspose_mul_conjTranspose_left`, `Matrix.IsGSVD.sq_add_smul_sq_ne_zero` and
+  `Matrix.IsGSVD.rank_eq_and_ne_zero`.
 * The Lean inverse of a singular matrix is $0$. Hence `Matrix.tikhonov A α` and
   `Matrix.generalFormTikhonov A B α` are $0$ when the matrix to be inverted is singular.
 -/

@@ -1,9 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter07"
-
-[[node]]
-id = "outflowHalfSquare_convectionH2_adjoint"
-source = 'elman2014finite, §7.3.4, adjoint H² regularity with homogeneous physical Robin outlet'
-
-[[node]]
-id = "convectionDiffusionOutflowHessianRegularity"
-source = 'elman2014finite, §7.3.4, both continuous Hessian bounds for the half-square problem'

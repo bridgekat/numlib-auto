@@ -3,11 +3,16 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Numlib.FiniteElement.AffineNodalAssembly
+import Numlib.NumericalAnalysis.FiniteElement.Assembly.AffineNodalAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesZeroBoundaryVelocity
 
-/-! # Assembled triangular Taylor–Hood spaces -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Assembled triangular Taylor–Hood spaces
+
+This module accompanies Chapter 3 of [elman2014finite]. The open triangles as an affine partition
+with the physical side lines.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

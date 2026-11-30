@@ -23,7 +23,7 @@ Chebyshev discrete transform: the interpolant at the Gauss–Lobatto nodes is
 $\sum_{k \le n} \tilde f_k T_k$ (10.29), with coefficients $\tilde f_k$ given by (10.31) and the
 inverse transform (10.30). The proofs specialize Mathlib's Chebyshev–Gauss rule
 `Polynomial.Chebyshev.integral_eq_sumZeroes`, the Chebyshev–Gauss–Lobatto results of
-`Numlib.Approximation.GaussLobatto`, the Lebesgue constant bound of
+`Numlib.Approximation.Quadrature.GaussLobatto`, the Lebesgue constant bound of
 `Numlib.Approximation.Interpolation`, and the convergence criterion of
 `Numlib.Approximation.Quadrature`.
 

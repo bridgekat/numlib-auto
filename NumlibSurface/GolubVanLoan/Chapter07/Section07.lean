@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.Pencil
-import Numlib.LinearAlgebra.Matrix.GeneralizedSchur
+import Numlib.LinearAlgebra.Eigenspace.Pencil
+import Numlib.LinearAlgebra.Matrix.Decomposition.GeneralizedSchur
 import Mathlib.Data.Matrix.Composition
 import NumlibSurface.GolubVanLoan.Chapter05.Section02
 import NumlibSurface.GolubVanLoan.Chapter07.Section04
@@ -28,8 +28,8 @@ $B$ can be chased down to deflate it. The QZ step (Algorithm 7.7.2) is a Francis
 on $AB^{-1}$ that never forms $AB^{-1}$, and the QZ algorithm (Algorithm 7.7.3) repeats deflation,
 zero chasing and QZ steps. The module also treats generalized inverse iteration and deflating
 subspaces (§7.7.8), and the linearization of a polynomial eigenvalue problem ((7.7.3)–(7.7.6)). The
-proofs specialize the backbone modules `Numlib.Eigen.Pencil` and
-`Numlib.LinearAlgebra.Matrix.GeneralizedSchur`, and the QR algorithm of §7.5.
+proofs specialize the backbone modules `Numlib.LinearAlgebra.Eigenspace.Pencil` and
+`Numlib.LinearAlgebra.Matrix.Decomposition.GeneralizedSchur`, and the QR algorithm of §7.5.
 
 ## Main definitions
 
@@ -265,7 +265,7 @@ $Q^H B Z = S$ are upper triangular.
 
 The decomposition exists for every pair, whether the pencil is regular or not. The proof applies
 the backbone's generalized Schur decomposition of
-`Numlib.LinearAlgebra.Matrix.GeneralizedSchur`. -/
+`Numlib.LinearAlgebra.Matrix.Decomposition.GeneralizedSchur`. -/
 theorem theorem_7_7_1 (A B : Matrix (Fin n) (Fin n) ℂ) :
     ∃ Q ∈ unitaryGroup (Fin n) ℂ, ∃ Z ∈ unitaryGroup (Fin n) ℂ,
       (star Q * A * Z).IsUpperTriangular ∧ (star Q * B * Z).IsUpperTriangular :=

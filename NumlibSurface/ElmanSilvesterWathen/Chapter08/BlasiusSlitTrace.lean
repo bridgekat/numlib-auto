@@ -2,12 +2,17 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Affine
-import Numlib.Analysis.Sobolev.Reflection
+import Numlib.Analysis.Sobolev.Domain.Affine
+import Numlib.Analysis.Sobolev.Extension.Reflection
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
 
-/-! # One-sided Sobolev traces in the Blasius slit channel -/
+/-!
+# Elman, Silvester and Wathen, Chapter 8: One-sided Sobolev traces in the Blasius slit channel
+
+This module accompanies Chapter 8 of [elman2014finite]. The physical open channel after the plate
+has been removed.
+-/
 
 open Filter MeasureTheory Set SobolevMultiIndex TopologicalSpace
 open scoped ENNReal

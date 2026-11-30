@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 
-/-! # The explicit sine-target Poisson control solution -/
+/-!
+# Elman, Silvester and Wathen, Chapter 5: The explicit sine-target Poisson control solution
+
+This module accompanies Chapter 5 of [elman2014finite]. The sine product is an exact eigenmode of
+the negative Laplacian.
+-/
 
 open EuclideanSpace MeasureTheory SobolevMultiIndex TopologicalSpace
 open ContinuousLinearMap

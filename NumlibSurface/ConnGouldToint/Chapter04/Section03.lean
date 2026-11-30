@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.Cholesky
-import Numlib.LinearAlgebra.Matrix.SymmetricIndefinite
+import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
+import Numlib.LinearAlgebra.Matrix.Decomposition.SymmetricIndefinite
 import Numlib.Analysis.Normed.Ring.Inverse
 import Numlib.Analysis.Normed.Ring.CondNumber
 
@@ -19,9 +19,9 @@ signs of the columns of $L$, and computed column by column (4.3.6)–(4.3.7) or 
 symmetric indefinite matrix has, after a symmetric permutation, a factorization $LBL^T$ with $L$
 unit lower triangular and $B$ block diagonal with blocks of order one and two (4.3.9).
 
-The proofs use the backbone modules `Numlib.LinearAlgebra.Matrix.Cholesky`,
-`Numlib.LinearAlgebra.Matrix.SymmetricIndefinite`, `Numlib.Analysis.Normed.Ring.Inverse` and
-`Numlib.Analysis.Normed.Ring.CondNumber`.
+The proofs use the backbone modules `Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky`,
+`Numlib.LinearAlgebra.Matrix.Decomposition.SymmetricIndefinite`,
+`Numlib.Analysis.Normed.Ring.Inverse` and `Numlib.Analysis.Normed.Ring.CondNumber`.
 
 ## Main results
 
@@ -51,8 +51,8 @@ The proofs use the backbone modules `Numlib.LinearAlgebra.Matrix.Cholesky`,
 
 ## Deviations from the source
 
-* **Equations (4.3.1)–(4.3.4)** (generalization). The perturbation estimates use continuous
-  linear maps on a real Banach space, with the inverses and nonzero right-hand side explicit.
+* **Equations (4.3.1)–(4.3.4)** (generalization). The perturbation estimates use continuous linear
+  maps on a real Banach space, with the inverses and nonzero right-hand side explicit.
 * **Conversion after (4.3.5)** (correction). The diagonal square root multiplies the unit lower
   triangular factor on the right, $L_C = L_L D^{1/2}$, not on the left as printed. See
   `ConnGouldToint.Chapter04.cholesky_of_ldl`.

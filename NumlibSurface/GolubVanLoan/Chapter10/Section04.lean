@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.SingularValues
-import Numlib.Krylov.Bidiagonalization
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Bidiagonalization
 import NumlibSurface.GolubVanLoan.Chapter10.Section01
 
 /-!
@@ -25,8 +25,8 @@ The module also formalizes the Ritz approximations (10.4.13)–(10.4.15), the tr
 connection of §10.4.3, the Paige–Saunders lower bidiagonalization (10.4.18)–(10.4.19) with Algorithm
 10.4.2, the truncated SVD as a best approximation of rank $k$ (10.4.20), and the identities
 (10.4.22)–(10.4.24) behind the CUR approximation of §10.4.5. The proofs specialize the Golub–Kahan
-process of `Numlib.Krylov.Bidiagonalization` and the SVD results of
-`Numlib.LinearAlgebra.Matrix.SVD` and `Numlib.Analysis.Matrix.SingularValues`.
+process of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Bidiagonalization` and the SVD results of
+`Numlib.LinearAlgebra.Matrix.Decomposition.SVD` and `Numlib.Analysis.Matrix.SingularValues`.
 
 ## Main definitions
 

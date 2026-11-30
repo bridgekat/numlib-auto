@@ -4,116 +4,115 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Exp
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
-import Numlib.Multigrid.ModelProblem
-import Numlib.Multigrid.ResidualCycle
-import Numlib.Multigrid.TwoGrid
-import Numlib.Multigrid.FullMultigrid
-import Numlib.Krylov.Convergence.Polynomial
+import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ModelProblem
+import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ResidualCycle
+import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.TwoGrid
+import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.FullMultigrid
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.Polynomial
 import Numlib.LinearAlgebra.Matrix.KroneckerSum
-import Numlib.LinearAlgebra.Matrix.MMatrix
+import Numlib.LinearAlgebra.Matrix.Special.MMatrix
 
 /-!
 # Elman, Silvester and Wathen, Section 2.5: Multigrid
 
-For a discrete Poisson system, interpolation and its transpose give the two grid
-transfers. An exact Galerkin coarse solve removes the energy-orthogonal coarse
-component. Stationary sweeps before and after this solve give the two-grid error
-and inverse-defect formulas [elman2014finite].
+For a discrete Poisson system, interpolation and its transpose give the two grid transfers. An exact
+Galerkin coarse solve removes the energy-orthogonal coarse component. Stationary sweeps before and
+after this solve give the two-grid error and inverse-defect formulas [elman2014finite].
 
 ## Main definitions
 
-* Equations (2.42)–(2.44), `ElmanSilvesterWathen.Chapter02.poissonGridTransfer`: prolongation
-  by a coefficient matrix and restriction by its transpose.
-* Equation (2.48), `ElmanSilvesterWathen.Chapter02.poissonCoarseCorrection`: the
-  error operator of an exact coarse solve.
+* Equations (2.42)–(2.44), `ElmanSilvesterWathen.Chapter02.poissonGridTransfer`: prolongation by a
+  coefficient matrix and restriction by its transpose.
+* Equation (2.48), `ElmanSilvesterWathen.Chapter02.poissonCoarseCorrection`: the error operator of
+  an exact coarse solve.
 * Algorithms 2.5–2.6, `ElmanSilvesterWathen.Chapter02.algorithm_2_5` and
   `ElmanSilvesterWathen.Chapter02.algorithm_2_6`: two-grid iteration with stationary smoothing.
 * Algorithm 2.7, `ElmanSilvesterWathen.Chapter02.algorithm_2_7`: the response of a V-cycle.
-* Figure 2.6, `ElmanSilvesterWathen.Chapter02.poissonFullMultigrid`: nested iteration on a hierarchy.
+* Figure 2.6, `ElmanSilvesterWathen.Chapter02.poissonFullMultigrid`: nested iteration on a
+  hierarchy.
 * Section 2.5.3, `ElmanSilvesterWathen.Chapter02.amgCoarsening` and
-  `ElmanSilvesterWathen.Chapter02.amgFirstLevelOperators`: classical coarsening and checked
-  direct interpolation, producing one Galerkin coarse level.
+  `ElmanSilvesterWathen.Chapter02.amgFirstLevelOperators`: classical coarsening and checked direct
+  interpolation, producing one Galerkin coarse level.
 
 ## Main results
 
-* Equation (2.49), `ElmanSilvesterWathen.Chapter02.algorithm_2_5_error`: the basic
-  error operator factors into the presmoother and the coarse correction.
+* Equation (2.49), `ElmanSilvesterWathen.Chapter02.algorithm_2_5_error`: the basic error operator
+  factors into the presmoother and the coarse correction.
 * Equations (2.51)–(2.52), `ElmanSilvesterWathen.Chapter02.algorithm_2_6_error` and
-  `ElmanSilvesterWathen.Chapter02.algorithm_2_6_inverse_defect`: the post-smoother
-  and the residual-coordinate inverse defect.
-* Theorem 2.9, `ElmanSilvesterWathen.Chapter02.theorem_2_9_p1`: nested conforming
-  $P_1$ approximations with common homogeneous trace data, a uniform angle bound,
-  stiffness coercivity and the fine mass bound satisfy (2.54). Equation (2.58)
-  follows from the analogous three-dimensional gradient and mass estimates.
+  `ElmanSilvesterWathen.Chapter02.algorithm_2_6_inverse_defect`: the post-smoother and the
+  residual-coordinate inverse defect.
+* Theorem 2.9, `ElmanSilvesterWathen.Chapter02.theorem_2_9_p1`: nested conforming $P_1$
+  approximations with common homogeneous trace data, a uniform angle bound, stiffness coercivity and
+  the fine mass bound satisfy (2.54). Equation (2.58) follows from the analogous three-dimensional
+  gradient and mass estimates.
 * Theorem 2.7, `ElmanSilvesterWathen.Chapter02.theorem_2_7`: uniform smoothing and approximation
   imply a mesh-independent basic two-grid contraction.
-* Remark 2.6, `ElmanSilvesterWathen.Chapter02.remark_2_6`: an equal-sweep
-  energy-contractive two-grid cycle gives an SPD response after any positive number of cycles.
-* Problem 2.14, `ElmanSilvesterWathen.Chapter02.poissonMultigridRepeatedResponse_posDef`:
-  the Galerkin V- and W-cycle errors with paired sweeps are positive semidefinite and
-  self-adjoint in energy. Strict energy contraction gives an SPD response after any
-  positive fixed number of cycles.
-* Theorem 2.14, `ElmanSilvesterWathen.Chapter02.theorem_2_14`: two recursive W-cycle
-  corrections square the coarse-level error factor. A two-grid factor $a ≤ 1/5$ gives
-  the bound $5a/3 ≤ 1/3$ at every level. The Jacobi specialization assumes Galerkin
-  stiffness, the approximation property, and a common smoothing scale.
-* Theorem 2.15, `ElmanSilvesterWathen.Chapter02.theorem_2_15`: paired damped Jacobi
-  sweeps give the level-independent factor $K/(K+k)$ under uniform spectral,
-  parameter, and approximation bounds.
-* The square-grid specialization
-  `ElmanSilvesterWathen.Chapter02.theorem_2_15_uniformSquareQ1` uses the actual
-  dyadic bilinear transfer, scalar damping denominator $3$, and level-independent
-  spectral enclosure. It assumes the approximation property (2.54).
-  The square mass lower bound and the conforming-basis bridge reduce that
-  property to the uniform gradient estimate and continuous $H^2$ regularity.
+* Remark 2.6, `ElmanSilvesterWathen.Chapter02.remark_2_6`: an equal-sweep energy-contractive
+  two-grid cycle gives an SPD response after any positive number of cycles.
+* Problem 2.14, `ElmanSilvesterWathen.Chapter02.poissonMultigridRepeatedResponse_posDef`: the
+  Galerkin V- and W-cycle errors with paired sweeps are positive semidefinite and self-adjoint in
+  energy. Strict energy contraction gives an SPD response after any positive fixed number of cycles.
+* Theorem 2.14, `ElmanSilvesterWathen.Chapter02.theorem_2_14`: two recursive W-cycle corrections
+  square the coarse-level error factor. A two-grid factor $a ≤ 1/5$ gives the bound $5a/3 ≤ 1/3$ at
+  every level. The Jacobi specialization assumes Galerkin stiffness, the approximation property, and
+  a common smoothing scale.
+* Theorem 2.15, `ElmanSilvesterWathen.Chapter02.theorem_2_15`: paired damped Jacobi sweeps give the
+  level-independent factor $K/(K+k)$ under uniform spectral, parameter, and approximation bounds.
+* The square-grid specialization `ElmanSilvesterWathen.Chapter02.theorem_2_15_uniformSquareQ1` uses
+  the actual dyadic bilinear transfer, scalar damping denominator $3$, and level-independent
+  spectral enclosure. It assumes the approximation property (2.54). The square mass lower bound and
+  the conforming-basis bridge reduce that property to the uniform gradient estimate and continuous
+  $H^2$ regularity.
 * Lemmas 2.8 and 2.13, `ElmanSilvesterWathen.Chapter02.lemma_2_8` and
-  `ElmanSilvesterWathen.Chapter02.lemma_2_13`: the lower mass bound controls the volume
-  norm of a finite element source through its load vector.
-* Theorem 2.10, `ElmanSilvesterWathen.Chapter02.theorem_2_10`: a common spectral
-  enclosure and scaled Jacobi parameter bound give mesh-uniform smoothing.
-* Proposition 2.12, `ElmanSilvesterWathen.Chapter02.proposition_2_12`: the least uniform
-  bound over high-frequency square-stencil modes is $1/3$, at damping denominator $3$.
-* Equation (2.55), `ElmanSilvesterWathen.Chapter02.q1_squareJacobi_spectrum`: scalar Jacobi
-  on the square $Q_1$ tensor stencil acts on each sine mode by the stated cosine factor.
+  `ElmanSilvesterWathen.Chapter02.lemma_2_13`: the lower mass bound controls the volume norm of a
+  finite element source through its load vector.
+* Theorem 2.10, `ElmanSilvesterWathen.Chapter02.theorem_2_10`: a common spectral enclosure and
+  scaled Jacobi parameter bound give mesh-uniform smoothing.
+* Proposition 2.12, `ElmanSilvesterWathen.Chapter02.proposition_2_12`: the least uniform bound over
+  high-frequency square-stencil modes is $1/3$, at damping denominator $3$.
+* Equation (2.55), `ElmanSilvesterWathen.Chapter02.q1_squareJacobi_spectrum`: scalar Jacobi on the
+  square $Q_1$ tensor stencil acts on each sine mode by the stated cosine factor.
 * Equations (1.123)–(1.124) and Problem 1.37,
-  `ElmanSilvesterWathen.Chapter02.uniformSquareQ1Spectrum`: the assembled interior
-  stiffness and the Jacobi smoother have complete orthogonal tensor sine bases.
-  The stiffness extrema are attained at the frequencies stated in §1.6.
-* Section 2.5.3, `ElmanSilvesterWathen.Chapter02.amgCoarsening_partition`: the first pass
-  terminates with a disjoint coarse/fine partition.
+  `ElmanSilvesterWathen.Chapter02.uniformSquareQ1Spectrum`: the assembled interior stiffness and the
+  Jacobi smoother have complete orthogonal tensor sine bases. The stiffness extrema are attained at
+  the frequencies stated in §1.6.
+* Section 2.5.3, `ElmanSilvesterWathen.Chapter02.amgCoarsening_partition`: the first pass terminates
+  with a disjoint coarse/fine partition.
 
 ## Deviations from the source
 
-* **Paragraph after (2.49)** (correction). With a positive-definite fine operator
-  and an exact Galerkin solve, the kernel of the coarse correction is the range of
-  prolongation, as stated in `ElmanSilvesterWathen.Chapter02.poissonCoarseCorrection_ker`.
-* **Remark 2.6** (reading). A statement of positive definiteness needs a contraction
-  or a suitable smoothing hypothesis in addition to equal sweep counts.
-* **Theorem 2.10** (implicit hypothesis). Uniformity uses a common upper bound on
-  the Jacobi denominator in two dimensions, and an upper bound proportional to $h$
-  for the scaling in (2.57).
-* **Theorem 2.15** (scope). The estimate assumes an explicit common spectral
-  enclosure and denominator scaling, and the scaled Galerkin approximation bound.
-* **Proposition 2.12** (reading). The optimum is for a common bound across the square
-  grid family, as in Problem 2.16 and the footnote to the proposition.
-* **Section 2.5.3** (reading). Strength excludes self edges and absent entries.
-  The zero-importance branch empties the undecided class after assigning it to the fine
-  class. Direct interpolation retains the full row sum printed in the source, including
-  the diagonal. Its existence requires fine-row coverage for M-matrices.
+* **Paragraph after (2.49)** (correction). With a positive-definite fine operator and an exact
+  Galerkin solve, the kernel of the coarse correction is the range of prolongation, as stated in
+  `ElmanSilvesterWathen.Chapter02.poissonCoarseCorrection_ker`.
+* **Remark 2.6** (reading). A statement of positive definiteness needs a contraction or a suitable
+  smoothing hypothesis in addition to equal sweep counts.
+* **Theorem 2.10** (implicit hypothesis). Uniformity uses a common upper bound on the Jacobi
+  denominator in two dimensions, and an upper bound proportional to $h$ for the scaling in (2.57).
+* **Theorem 2.15** (scope). The estimate assumes an explicit common spectral enclosure and
+  denominator scaling, and the scaled Galerkin approximation bound.
+* **Proposition 2.12** (reading). The optimum is for a common bound across the square grid family,
+  as in Problem 2.16 and the footnote to the proposition.
+* **Section 2.5.3** (reading). Strength excludes self edges and absent entries. The zero-importance
+  branch empties the undecided class after assigning it to the fine class. Direct interpolation
+  retains the full row sum printed in the source, including the diagonal. Its existence requires
+  fine-row coverage for M-matrices.
 
 ## Not formalized
 
-* For the physical square hierarchy, construct the conforming nodal bases,
-  identify the stiffness, mass and inclusion with their explicit matrices, and
-  supply the homogeneous interpolant and continuous $H^2$ regularity. Other
-  physical W- and V-cycle instances, the concrete P₁ refinement theorem,
-  the mesh estimates for (2.58), and the full multigrid work and accuracy
-  estimates remain open.
-* The geometric realization of the uniform square nodal basis and the
-  Neumann transfer kernel in (2.50) remain open, along with the three-dimensional
-  stencil.
-* AMG coverage repair, automatic multilevel construction with a stopping policy, and
-  convergence estimates for algebraically smooth error are pending.
+* For the physical square hierarchy, construct the conforming nodal bases, identify the stiffness,
+  mass and inclusion with their explicit matrices, and supply the homogeneous interpolant and
+  continuous $H^2$ regularity. Other physical W- and V-cycle instances, the concrete P₁ refinement
+  theorem, the mesh estimates for (2.58), and the full multigrid work and accuracy estimates remain
+  open.
+* The geometric realization of the uniform square nodal basis and the Neumann transfer kernel in
+  (2.50) remain open, along with the three-dimensional stencil.
+* AMG coverage repair, automatic multilevel construction with a stopping policy, and convergence
+  estimates for algebraically smooth error are pending.
+
+* **Theorems 2.14–2.15, general geometric multigrid.** The mesh-independent rates on general
+  quasi-uniform hierarchies require physical transfer bounds and approximation estimates.
+* **Remark 2.17, higher-order geometric multigrid.** The comparison with low-order cycles requires
+  stable transfers between polynomial degrees.
 -/
 
 namespace ElmanSilvesterWathen.Chapter02
@@ -640,6 +639,7 @@ noncomputable def poissonSineBasis (n : ℕ) : Module.Basis (Fin n) ℝ (Fin n �
       exact (ne_of_lt (by positivity)) h) (fun i j hij => by simp [dotProduct_sineVec, hij]))
     (Module.finrank_fintype_fun_eq_card ℝ).symm
 
+/-- The $i$th vector of `poissonSineBasis` is the sine vector indexed by $i$. -/
 @[simp]
 theorem poissonSineBasis_apply (n : ℕ) (i : Fin n) : poissonSineBasis n i = sineVec n i :=
   congrFun (coe_basisOfLinearIndependentOfCardEqFinrank' _ _ _) i
@@ -667,6 +667,7 @@ noncomputable def poissonSquareSineBasis (n : ℕ) :
       exact (ne_of_lt (by positivity)) h) (fun i j hij => by simp [poissonSquareSineMode_dot, hij]))
     (Module.finrank_fintype_fun_eq_card ℝ).symm
 
+/-- The square sine basis at $(i,j)$ is the tensor product sine mode indexed by $(i,j)$. -/
 @[simp]
 theorem poissonSquareSineBasis_apply (n : ℕ) (i : Fin n × Fin n) :
     poissonSquareSineBasis n i = poissonSquareSineMode n i :=
@@ -719,9 +720,10 @@ theorem poissonSquareQ1_hasEigenvalue_iff (n : ℕ) (μ : ℝ) :
     poissonSquareQ1Eigenvalue] using
     poissonSquareQ1Stencil_sine n i.1 i.2
 
-/-- **Equation (2.55)** of [elman2014finite]. The tensor sine basis exhausts the
-eigenvalues of scalar Jacobi smoothing on the square Dirichlet stencil. -/
--- The numerical Jacobi weight has θ ≠ 0. At θ = 0 this shift is the identity.
+/-- **Equation (2.55)** of [elman2014finite]. A real scalar $\mu$ is an eigenvalue of the square
+Dirichlet Jacobi error operator exactly when $\mu=1-\theta^{-1}\lambda_{ij}$ for some stiffness
+eigenvalue $\lambda_{ij}$ indexed by the tensor sine basis. At $\theta=0$ the error operator is
+the identity under Lean's convention for inversion. -/
 theorem poissonSquareJacobi_hasEigenvalue_iff (n : ℕ) (θ μ : ℝ) :
     Module.End.HasEigenvalue (1 - θ⁻¹ • poissonSquareQ1Stencil n : Matrix _ _ ℝ).mulVecLin μ ↔
       ∃ i : Fin n × Fin n, 1 - θ⁻¹ * poissonSquareQ1Eigenvalue n i = μ := by
@@ -1344,6 +1346,8 @@ def poissonWCycleBound (a : ℝ) : ℕ → ℝ
   | 0 => 0
   | l + 1 => a + (poissonWCycleBound a l) ^ 2 * (1 + a)
 
+/-- The recursively defined W-cycle bound is nonnegative whenever its parameter is
+nonnegative. -/
 theorem poissonWCycleBound_nonneg {a : ℝ} (ha : 0 ≤ a) (l : ℕ) :
     0 ≤ poissonWCycleBound a l := by
   cases l with
@@ -1448,6 +1452,8 @@ private theorem poissonAdjointEnergy_pow (A K L : Module.End ℝ E)
   | succ j ih =>
     rw [pow_succ' K, pow_succ L, Module.End.mul_apply, Module.End.mul_apply, h, ih]
 
+/-- Every natural power of an energy-positive-semidefinite operator remains
+energy-positive-semidefinite. -/
 theorem PoissonEnergyPosSemidefinite.pow {A K : Module.End ℝ E}
     (hA : A.IsSymmetricCoercive) (h : PoissonEnergyPosSemidefinite A K) (j : ℕ) :
     PoissonEnergyPosSemidefinite A (K ^ j) := by
@@ -2738,6 +2744,8 @@ noncomputable def poissonJacobiScalarBound (σ : ℝ) (k : ℕ) : ℝ :=
   if k = 0 then 1 + σ
   else max (1 / (2 * (k : ℝ) * Real.exp 1)) (σ ^ (2 * k) * (1 + σ))
 
+/-- The scalar Jacobi convergence bound is nonnegative for every nonnegative spectral
+parameter. -/
 theorem poissonJacobiScalarBound_nonneg {σ : ℝ} (hσ : 0 ≤ σ) (k : ℕ) :
     0 ≤ poissonJacobiScalarBound σ k := by
   unfold poissonJacobiScalarBound
@@ -2786,6 +2794,8 @@ theorem poissonJacobiScalarBound_spec {σ t : ℝ}
     exact mul_le_mul hh hp (by rw [Nat.mul_comm 2 k, pow_mul]; positivity) (by linarith)
 
 
+/-- For $0\leq\sigma<1$, the scalar Jacobi bound tends to zero as the iteration count tends
+to infinity. -/
 theorem poissonJacobiScalarBound_tendsto {σ : ℝ} (hσ : 0 ≤ σ) (hσ' : σ < 1) :
     Tendsto (poissonJacobiScalarBound σ) atTop (𝓝 0) := by
   have hnat : Tendsto (fun k : ℕ => (k : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
@@ -3638,10 +3648,12 @@ row has no off-diagonal entries. -/
 noncomputable def amgOffDiagonalMax (A : Matrix ι ι ℝ) (i : ι) : ℝ :=
   (insert 0 ((Finset.univ.erase i).image fun k => |A i k|)).max' (Finset.insert_nonempty _ _)
 
+/-- The maximum absolute off-diagonal entry in a row is nonnegative. -/
 theorem amgOffDiagonalMax_nonneg (A : Matrix ι ι ℝ) (i : ι) :
     0 ≤ amgOffDiagonalMax A i :=
   Finset.le_max' _ _ (Finset.mem_insert_self _ _)
 
+/-- Every off-diagonal entry magnitude in row $i$ is bounded by the row maximum. -/
 theorem amgOffDiagonalMax_ge (A : Matrix ι ι ℝ) {i k : ι} (hki : k ≠ i) :
     |A i k| ≤ amgOffDiagonalMax A i := by
   unfold amgOffDiagonalMax
@@ -3668,6 +3680,8 @@ noncomputable def amgStrongConnections (A : Matrix ι ι ℝ) (θ : ℝ) (i : ι
   exact Finset.univ.filter fun j =>
     j ≠ i ∧ A i j < 0 ∧ θ * amgOffDiagonalMax A i ≤ -A i j
 
+/-- A column index belongs to the strong-connection set exactly when it is a distinct index
+with a negative entry satisfying the threshold test. -/
 @[simp]
 theorem amgStrongConnections_mem (A : Matrix ι ι ℝ) (θ : ℝ) (i j : ι) :
     j ∈ amgStrongConnections A θ i ↔
@@ -3693,6 +3707,8 @@ variable {ι : Type*} [DecidableEq ι]
 def amgInfluence [Fintype ι] (strong : ι → Finset ι) (i : ι) : Finset ι :=
   Finset.univ.filter fun j => i ∈ strong j
 
+/-- An index $j$ belongs to the influence set of $i$ exactly when $i$ is in the
+strong-connection set of row $j$. -/
 @[simp]
 theorem amgInfluence_mem [Fintype ι] (strong : ι → Finset ι) (i j : ι) :
     j ∈ amgInfluence strong i ↔ i ∈ strong j := by

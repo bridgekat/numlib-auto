@@ -5,10 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TensorPressureMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 
-/-! # Mixed-boundary Schur upper bound on a brick
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Mixed-boundary Schur upper bound on a brick
 
-A trilinear velocity vanishing on one face of a cube gives a counterexample
-to carrying over the planar mixed-boundary constant of Remark 3.30.
+A trilinear velocity vanishing on one face of a cube gives a counterexample to carrying over the
+planar mixed-boundary constant of Remark 3.30. This material accompanies Chapter 3 of
+[elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

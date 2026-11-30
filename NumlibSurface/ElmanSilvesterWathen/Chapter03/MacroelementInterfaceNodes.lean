@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementBoundaryFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleInterfaceCorrection
 
-/-! # Nodal corrections on physical macroelement interfaces -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Nodal corrections on physical macroelement interfaces
+
+This module accompanies Chapter 3 of [elman2014finite]. The two endpoints give a linear outward flux
+of a fitted nodal velocity.
+-/
 
 open EuclideanSpace MeasureTheory TopologicalSpace
 

@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter03'
-
-[[node]]
-id = 'stokesBrickAffineSlopeEnergy'
-source = 'elman2014finite, §3.3.4'
-
-[[node]]
-id = 'stokesBrickAffineSlope_test'
-source = 'elman2014finite, §3.3.4'

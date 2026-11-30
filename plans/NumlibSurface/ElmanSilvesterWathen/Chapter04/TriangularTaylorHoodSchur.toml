@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter04"
-
-[[node]]
-id = 'stokesTriangleTaylorHoodFullSchur_uniform'
-source = 'elman2014finite, (4.9)–(4.11), fitted enclosed triangular Taylor–Hood'

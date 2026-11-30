@@ -7,7 +7,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedQ1Velocity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesResidualVolumes
 import Mathlib.Algebra.Order.Chebyshev
 
-/-! # Energy of sums of local tests on fitted rectangles -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Energy of sums of local tests on fitted rectangles
+
+This module accompanies Chapter 3 of [elman2014finite]. The homogeneous velocity carrier of the
+fitted tensor-product Q₂ method.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

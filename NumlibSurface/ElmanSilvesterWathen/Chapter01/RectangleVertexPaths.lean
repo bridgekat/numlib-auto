@@ -5,12 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleEdgeBubbleBounds
 
 /-!
-# Side chains at fitted rectangle vertices
+# Elman, Silvester and Wathen, Chapter 1: Side chains at fitted rectangle vertices
 
-The four physical corner slots describe the cells incident to a vertex.
-Consecutive occupied slots share a whole side. At a free vertex there
-is a short chain between any two incident cells. At a vertex on the
-exterior boundary, every incident cell has a short chain to an exterior side.
+The four physical corner slots describe the cells incident to a vertex. Consecutive occupied slots
+share a whole side. At a free vertex there is a short chain between any two incident cells. At a
+vertex on the exterior boundary, every incident cell has a short chain to an exterior side. This
+material accompanies Chapter 1 of [elman2014finite].
 -/
 
 open EuclideanSpace Set TopologicalSpace
@@ -25,6 +25,7 @@ local notation "V" => FlowSpace 2
 def poissonRectangleSideLength (T : PoissonRectangle) (e : Fin 4) : ℝ :=
   ![T.width, T.height] (poissonRectangleSideTangent e)
 
+/-- Every side of a nondegenerate Poisson rectangle has positive length. -/
 theorem poissonRectangleSideLength_pos (T : PoissonRectangle) (e : Fin 4) :
     0 < poissonRectangleSideLength T e := by
   fin_cases e <;> first | exact T.width_pos | exact T.height_pos

@@ -4,15 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.AffineSpace.Basis
-import Numlib.Analysis.Sobolev.Affine
-import Numlib.Analysis.Sobolev.SeminormCompare
-import Numlib.Analysis.Sobolev.Simplex
-import Numlib.Analysis.Sobolev.Triangulation
-import Numlib.Approximation.NodalInterpolation
+import Numlib.Analysis.Sobolev.Domain.Affine
+import Numlib.Analysis.Sobolev.Inequality.SeminormCompare
+import Numlib.Analysis.Sobolev.Domain.Simplex
+import Numlib.Analysis.Sobolev.Domain.Triangulation
+import Numlib.Approximation.Interpolation.NodalInterpolation
 import Numlib.Geometry.Euclidean.TriangleShape
 import NumlibSurface.AtkinsonHan.Chapter07.Section03
 import NumlibSurface.AtkinsonHan.Chapter10.Section02
-import Numlib.FiniteElement.Interpolation
+import Numlib.NumericalAnalysis.FiniteElement.Interpolation
 
 /-!
 # Atkinson and Han, Section 10.3: Interpolation error estimates
@@ -29,10 +29,11 @@ $K$ and $\rho_K$ the diameter of a ball inscribed in $K$. On a regular family of
 v\|_{m,K} \le c h_K^{k+1-m} |v|_{k+1,K}$ (Corollary 10.3.7). Example 10.3.8 applies this to the
 linear element on triangles, and Theorem 10.3.9 sums the local estimates over a triangulation.
 
-The general theory is in `Numlib.FiniteElement.Interpolation`, and the results here specialize it.
-The Sobolev spaces come from `Numlib.Analysis.Sobolev`, the nodal interpolation operator from
-`Numlib.Approximation.NodalInterpolation`, the triangulations from `Numlib.Geometry.Triangulation`,
-and the geometry of a triangle from `Numlib.Geometry.Euclidean.TriangleShape`.
+The general theory is in `Numlib.NumericalAnalysis.FiniteElement.Interpolation`, and the results
+here specialize it. The Sobolev spaces come from `Numlib.Analysis.Sobolev`, the nodal interpolation
+operator from `Numlib.Approximation.Interpolation.NodalInterpolation`, the triangulations from
+`Numlib.Geometry.Triangulation`, and the geometry of a triangle from
+`Numlib.Geometry.Euclidean.TriangleShape`.
 
 ## Main definitions
 
@@ -78,7 +79,7 @@ and the geometry of a triangle from `Numlib.Geometry.Euclidean.TriangleShape`.
   operator norm of the tensor of weak derivatives of order $m$, and the norm $\|\cdot\|_{m,K}$ is
   `sobolevNorm`. Both take values in $[0, \infty]$. They are equivalent to the multi-index seminorm
   and norm of the source, with constants that depend on $d$ and $m$ only
-  (`Numlib.Analysis.Sobolev.SeminormCompare`).
+  (`Numlib.Analysis.Sobolev.Inequality.SeminormCompare`).
 * An element is an open set (`TopologicalSpace.Opens`), and the closed element of the source is its
   closure. An element $K = F_K(\hat K)$ is given by $T_K$ as a continuous linear equivalence and
   $b_K$ as a vector, with the hypothesis that the image of $\hat K$ under
@@ -110,8 +111,8 @@ and the geometry of a triangle from `Numlib.Geometry.Euclidean.TriangleShape`.
   extension domain for every exponent, with $k + 1 > d/2$. The reference triangle and the unit
   square satisfy this hypothesis. See `AtkinsonHan.Chapter10.theorem_10_3_3`.
 * **Theorem 10.3.4** (reading). The bounds (10.3.5) and (10.3.6) use the Sobolev seminorm formed
-  with the tensor operator norm. This gives constant $1$ in place of the unspecified constant
-  for the book's multi-index seminorm.
+  with the tensor operator norm. This gives constant $1$ in place of the unspecified constant for
+  the book's multi-index seminorm.
 * **Theorems 10.3.3, 10.3.5 and 10.3.9, Corollary 10.3.7, Example 10.3.8** (reading). A function of
   $H^{k+1}$ is taken on its representative that is continuous up to the boundary, so that its values
   at the nodes are defined. See `AtkinsonHan.Chapter10.theorem_10_3_3`.
@@ -126,12 +127,12 @@ and the geometry of a triangle from `Numlib.Geometry.Euclidean.TriangleShape`.
 * **Corollary 10.3.7, Example 10.3.8, Theorem 10.3.9** (reading). The source leaves implicit a bound
   $h_K \le H$ on the diameters of the elements, on which its constant depends. The library makes it
   a hypothesis. See `AtkinsonHan.Chapter10.corollary_10_3_7`.
-* **Example 10.3.8** (generalization). The estimate (10.3.11) is also proved for $m = 2$ and for
-  the bilinear element on affine images of the reference square. See
+* **Example 10.3.8** (generalization). The estimate (10.3.11) is also proved for $m = 2$ and for the
+  bilinear element on affine images of the reference square. See
   `AtkinsonHan.Chapter10.example_10_3_8` and `AtkinsonHan.Chapter10.example_10_3_8_square`.
 * **Theorem 10.3.9** (restriction). The statement uses plane triangulations and $C^1$ shape
-  functions on the reference triangle. The source takes the reference element of Corollary
-  10.3.7. Conformity on each triangulation supplies the source's standing continuity assumption
+  functions on the reference triangle. The source takes the reference element of Corollary 10.3.7.
+  Conformity on each triangulation supplies the source's standing continuity assumption
   $X_h \subseteq C(\overline\Omega)$. See `AtkinsonHan.Chapter10.theorem_10_3_9`.
 
 ## Not formalized

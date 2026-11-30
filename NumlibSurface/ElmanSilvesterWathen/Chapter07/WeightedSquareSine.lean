@@ -3,19 +3,20 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Numlib.Analysis.Fourier.SineBasis
-import Numlib.Analysis.Sobolev.Poincare
-import Numlib.IntegralEquations.L2KernelBasis
+import Numlib.Analysis.Fourier.Series.SineBasis
+import Numlib.Analysis.Sobolev.Inequality.Poincare
+import Numlib.Analysis.IntegralEquations.L2KernelBasis
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
 
-/-! # Constant-wind Dirichlet spectrum on the square
+/-!
+# Elman, Silvester and Wathen, Chapter 7: Constant-wind Dirichlet spectrum on the square
 
-The weighted sine products give the modes in Lemma 7.6. The adjoint weak
-form has opposite wind, so completeness of its modes excludes all other
-real eigenvalues in the physical Sobolev problem.
+The weighted sine products give the modes in Lemma 7.6. The adjoint weak form has opposite wind, so
+completeness of its modes excludes all other real eigenvalues in the physical Sobolev problem. This
+material accompanies Chapter 7 of [elman2014finite].
 -/
 
 open Filter MeasureTheory Set SobolevMultiIndex TopologicalSpace

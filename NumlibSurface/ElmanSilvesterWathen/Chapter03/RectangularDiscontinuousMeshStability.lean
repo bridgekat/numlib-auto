@@ -6,7 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularCoarsePressureSta
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousCenterMoments
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousEdgeMoments
 
-/-! # Uniform inf–sup stability of rectangular Q₂–P₋₁ on four-cell macroelements -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Uniform inf–sup stability of rectangular Q₂–P₋₁ on four-cell macroelements
+
+This module accompanies Chapter 3 of [elman2014finite]. The homogeneous rectangular discontinuous
+affine pressure space with its single physical mean-zero gauge.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

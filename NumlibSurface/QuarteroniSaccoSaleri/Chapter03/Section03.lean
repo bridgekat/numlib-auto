@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.FloatingPoint.LU
-import Numlib.LinearAlgebra.Matrix.Cauchy
+import Numlib.NumericalAnalysis.FloatingPoint.LU
+import Numlib.LinearAlgebra.Matrix.Special.Cauchy
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter03.Section02
 
 /-!
@@ -22,8 +22,8 @@ the rounding-error bounds (3.40)–(3.41), and the compact Doolittle and Crout f
 The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.LU.Elimination` (the
 elimination stages, the Gaussian transformations, the multiplier matrix, the Doolittle and Crout
 recurrences), `Numlib.LinearAlgebra.Matrix.LU` (the specification `Matrix.IsLU`, the leading
-principal minors, Theorem 3.4, Property 3.2), `Numlib.LinearAlgebra.Matrix.Cauchy` (the Hilbert
-matrix) and `Numlib.FloatingPoint.LU` (the bounds (3.40)–(3.41)).
+principal minors, Theorem 3.4, Property 3.2), `Numlib.LinearAlgebra.Matrix.Special.Cauchy` (the
+Hilbert matrix) and `Numlib.NumericalAnalysis.FloatingPoint.LU` (the bounds (3.40)–(3.41)).
 
 ## Main definitions
 
@@ -108,12 +108,12 @@ matrix) and `Numlib.FloatingPoint.LU` (the bounds (3.40)–(3.41)).
   $i \neq j$. For distinct indices, only $i < j$ guarantees a zero product. See
   `QuarteroniSaccoSaleri.Chapter03.equation_3_36`.
 * **Property 3.2** (correction and reading). The row-dominance theorem adds the necessary
-  nonsingularity hypothesis. The column-dominance theorem uses the same sufficient hypothesis
-  for elimination with nonzero pivots. See `QuarteroniSaccoSaleri.Chapter03.property_3_2_row`
-  and `QuarteroniSaccoSaleri.Chapter03.property_3_2_col`.
-* **Elimination, rounding and compact recurrences** (reading). The algebraic recurrences
-  are total even at zero pivots. The factorization and rounding theorems specify their
-  nonzero-pivot and roundoff assumptions separately.
+  nonsingularity hypothesis. The column-dominance theorem uses the same sufficient hypothesis for
+  elimination with nonzero pivots. See `QuarteroniSaccoSaleri.Chapter03.property_3_2_row` and
+  `QuarteroniSaccoSaleri.Chapter03.property_3_2_col`.
+* **Elimination, rounding and compact recurrences** (reading). The algebraic recurrences are total
+  even at zero pivots. The factorization and rounding theorems specify their nonzero-pivot and
+  roundoff assumptions separately.
 
 ## Not formalized
 

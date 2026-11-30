@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Normed.Operator.Compact.Banach
-import Numlib.Nonlinear.CompletelyContinuous
+import Numlib.Analysis.Normed.Operator.CompactMap
 import NumlibSurface.Brezis.Chapter03.Section05
 
 /-!
@@ -22,7 +22,7 @@ ones (Remark 2).
 Theorem 6.1 and Proposition 6.3 are Mathlib's results on `IsCompactOperator`. Corollary 6.2, Remark
 1 and Theorem 6.4 specialize the backbone modules `Numlib.Analysis.Normed.Operator.Compact` and
 `Numlib.Analysis.Normed.Operator.Compact.Banach`; the nonlinear part of Remark 1 specializes
-`Numlib.Nonlinear.CompletelyContinuous`.
+`Numlib.Analysis.Normed.Operator.CompactMap`.
 
 ## Main definitions
 

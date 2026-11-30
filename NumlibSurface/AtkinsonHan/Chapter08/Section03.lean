@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Coercive
 import Numlib.Analysis.InnerProductSpace.Energy
-import Numlib.Nonlinear.FixedPoint
-import Numlib.Variational.Forms
-import Numlib.Variational.LaxMilgram
+import Numlib.NumericalAnalysis.Nonlinear.FixedPoint
+import Numlib.Analysis.Variational.Forms.Basic
+import Numlib.Analysis.Variational.Forms.LaxMilgram
 import NumlibSurface.AtkinsonHan.Chapter08.Section02
 
 /-!
@@ -28,8 +28,9 @@ the Dirichlet problem for $-\Delta u = f$.
 Chapter 9 and Section 8.7 use the same vocabulary, so this module also contains the facts that the
 source records only later as (9.1.3), (9.1.7) and (9.4.2)–(9.4.7). The second proof of Theorem 8.3.4
 in the source already uses the operator $A : V \to V$ of (9.4.5). The proofs specialize the backbone
-modules `Numlib.Variational.Forms` and `Numlib.Variational.LaxMilgram`, and Exercise 8.3.1 uses the
-strongly monotone operators of `Numlib.Nonlinear.FixedPoint`.
+modules `Numlib.Analysis.Variational.Forms.Basic` and
+`Numlib.Analysis.Variational.Forms.LaxMilgram`, and Exercise 8.3.1 uses the strongly monotone
+operators of `Numlib.NumericalAnalysis.Nonlinear.FixedPoint`.
 
 ## Main definitions
 
@@ -88,8 +89,8 @@ theorem itself specializes `SesqForm.laxMilgram`.
   properties of §8.3 are unbundled predicates on it. Symmetry is Mathlib's
   `LinearMap.BilinForm.IsSymm`.
 * `AtkinsonHan.BilinForm.toCLM` bundles a bounded form as `V →L[ℝ] V →L[ℝ] ℝ`. This type is the
-  backbone's `SesqForm ℝ V`, so the API of `Numlib.Variational` applies with no conversion. The
-  lemmas under "Bridges to the backbone predicates" erase the `RCLike.re` and `starRingEnd`
+  backbone's `SesqForm ℝ V`, so the API of `Numlib.Analysis.Variational` applies with no conversion.
+  The lemmas under "Bridges to the backbone predicates" erase the `RCLike.re` and `starRingEnd`
   decorations of the general theory over $\mathbb{R}$.
 * On a Hilbert space, `AtkinsonHan.BilinForm.toOperator` is the Riesz representation of the operator
   of Theorem 8.3.1. The Riesz representative $f$ of $\ell$ in (9.4.6) is `SesqForm.rieszRep ℓ`.
@@ -98,10 +99,10 @@ theorem itself specializes `SesqForm.laxMilgram`.
 
 ## Deviations from the source
 
-* **Theorem 8.3.1** (scope). The bounded-form correspondence needs a normed space
-  in place of the Banach space in the source.
-* **Theorems 8.3.2–8.3.3** (scope). The pointwise minimizer characterizations use
-  convexity and membership. Closedness is used for existence in the main statements.
+* **Theorem 8.3.1** (scope). The bounded-form correspondence needs a normed space in place of the
+  Banach space in the source.
+* **Theorems 8.3.2–8.3.3** (scope). The pointwise minimizer characterizations use convexity and
+  membership. Closedness is used for existence in the main statements.
 * **Example 8.3.5** (generalization). The source assumes a Lipschitz boundary. The example here
   holds on every bounded open set. See `AtkinsonHan.Chapter08.example_8_3_5`.
 -/

@@ -3,16 +3,16 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
-import Numlib.Analysis.Fourier.SineCosineTransform
+import Numlib.Analysis.Fourier.Transform.SineCosineTransform
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.Eigen.InvariantSubspace
-import Numlib.Krylov.Convergence.Polynomial
+import Numlib.LinearAlgebra.Eigenspace.InvariantSubspace
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.Polynomial
 import Numlib.LinearAlgebra.Matrix.KroneckerSum
 import Numlib.RingTheory.Polynomial.ChebyshevMinimax
-import Numlib.Stationary.Block
-import Numlib.Stationary.DiagDominant
-import Numlib.Stationary.SPD
-import Numlib.Stationary.Sweep
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Block
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.DiagDominant
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Sweep
 import NumlibSurface.GolubVanLoan.Chapter01.Section01
 import NumlibSurface.GolubVanLoan.Chapter01.Section04
 import NumlibSurface.GolubVanLoan.Chapter04.Section08
@@ -34,11 +34,15 @@ It also treats the block versions of Jacobi and Gauss–Seidel, the model proble
 with its array form and its alternating-direction iteration, and the Chebyshev semi-iterative method
 (11.2.28)–(11.2.30).
 
-The proofs specialize the backbone modules `Numlib.Stationary.Splitting`, `Numlib.Stationary.Sweep`,
-`Numlib.Stationary.Block`, `Numlib.Stationary.DiagDominant` and `Numlib.Stationary.SPD`. The model
-problem uses the Kronecker sum of `Numlib.LinearAlgebra.Matrix.KroneckerSum`, the tridiagonal
-Toeplitz matrices of `Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz` and the sine transform of
-`Numlib.Analysis.Fourier.SineCosineTransform`. The Chebyshev method uses
+The proofs specialize the backbone modules
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Sweep`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Block`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.DiagDominant` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD`. The model problem uses the Kronecker sum of
+`Numlib.LinearAlgebra.Matrix.KroneckerSum`, the tridiagonal Toeplitz matrices of
+`Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz` and the sine transform of
+`Numlib.Analysis.Fourier.Transform.SineCosineTransform`. The Chebyshev method uses
 `Numlib.RingTheory.Polynomial.ChebyshevMinimax`.
 
 ## Main definitions
@@ -189,15 +193,15 @@ Toeplitz matrices of `Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz` and the s
 
 ## Deviations from the source
 
-* **§11.2.2, block Jacobi and Gauss–Seidel** (generalization). Ordered block labels permit
-  arbitrary numbers and sizes of blocks and noncontiguous original indices. See
+* **§11.2.2, block Jacobi and Gauss–Seidel** (generalization). Ordered block labels permit arbitrary
+  numbers and sizes of blocks and noncontiguous original indices. See
   `GolubVanLoan.Chapter11.blockJacobi_eq` and `GolubVanLoan.Chapter11.blockGaussSeidel_eq`.
-* **Equation (11.2.27)** (generalization). The normalized SSOR product and eigenvalue quotient
-  hold for symmetric matrices with positive diagonals and any nonzero weight. See
+* **Equation (11.2.27)** (generalization). The normalized SSOR product and eigenvalue quotient hold
+  for symmetric matrices with positive diagonals and any nonzero weight. See
   `GolubVanLoan.Chapter11.equation_11_2_27`.
-* **§11.2.8, Chebyshev interval** (reading). The bound requires $\alpha<\beta$ because the
-  rescaling divides by $\beta-\alpha$. The program uses finite fuel and the bound is at its
-  attained iterate. See `GolubVanLoan.Chapter11.chebyshevSemiIterative_norm_le` and
+* **§11.2.8, Chebyshev interval** (reading). The bound requires $\alpha<\beta$ because the rescaling
+  divides by $\beta-\alpha$. The program uses finite fuel and the bound is at its attained iterate.
+  See `GolubVanLoan.Chapter11.chebyshevSemiIterative_norm_le` and
   `GolubVanLoan.Chapter11.chebyshevSemiIterative_norm_le'`.
 * **Equation (11.2.8)** (correction). The source prints the corner entry of the $k$-th power as
   $\alpha \lambda^{k-1}$, which is false for $k \ge 2$. The corner entry is

@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Duality.Polar
-import Numlib.Analysis.Convex.Homogenize
+import Numlib.Analysis.Convex.Set.Homogenize
 import Numlib.Analysis.Convex.Recession.Cone
 import Numlib.LinearAlgebra.Subspace
 import Mathlib.Analysis.Convex.EGauge

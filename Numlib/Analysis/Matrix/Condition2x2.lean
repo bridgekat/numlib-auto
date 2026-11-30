@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.OperatorNorm
 
-/-! # Condition numbers of two-dimensional matrices -/
+/-!
+# Condition numbers of two-dimensional matrices
+-/
 
 open scoped Matrix.Norms.Frobenius
 

@@ -3,84 +3,85 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Numlib.Preconditioner.BlockSaddle
-import Numlib.DomainDecomposition.Schur
-import Numlib.Eigen.Pencil
+import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.BlockSaddle
+import Numlib.NumericalAnalysis.PDE.DomainDecomposition.Schur
+import Numlib.LinearAlgebra.Eigenspace.Pencil
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.ScalarDiagonal
 
 /-!
 # Elman, Silvester and Wathen, Section 9.1: General strategies for preconditioning
 
-Section 9.1 of [elman2014finite] studies block preconditioners for the linear systems obtained
-from steady Navier–Stokes discretizations. The velocity block $F$ may be nonsymmetric.
-The pressure Schur operator is $BF^{-1}B^T+C$. The block identities specialize results from
-`Numlib.Preconditioner.BlockSaddle` and `Numlib.LinearAlgebra.Matrix.SchurComplement`.
+Section 9.1 of [elman2014finite] studies block preconditioners for the linear systems obtained from
+steady Navier–Stokes discretizations. The velocity block $F$ may be nonsymmetric. The pressure Schur
+operator is $BF^{-1}B^T+C$. The block identities specialize results from
+`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.BlockSaddle` and
+`Numlib.LinearAlgebra.Matrix.Block.SchurComplement`.
 
 ## Main definitions
 
-* Equations (9.1), (9.2) and (9.10), `ElmanSilvesterWathen.Chapter09.navierStokesSystemMatrix`
-  is the stabilized saddle matrix.
-* Equation (9.3), `ElmanSilvesterWathen.Chapter09.navierStokesBlockDiagonal` is the block
-  diagonal preconditioner.
-* Equations (9.6) and (9.11), `ElmanSilvesterWathen.Chapter09.navierStokesSchurComplement`
-  is the positive-sign pressure Schur operator.
-* Equation (9.7), `ElmanSilvesterWathen.Chapter09.navierStokesBlockTriangular` is the upper
-  block triangular preconditioner.
+* Equations (9.1), (9.2) and (9.10), `ElmanSilvesterWathen.Chapter09.navierStokesSystemMatrix` is
+  the stabilized saddle matrix.
+* Equation (9.3), `ElmanSilvesterWathen.Chapter09.navierStokesBlockDiagonal` is the block diagonal
+  preconditioner.
+* Equations (9.6) and (9.11), `ElmanSilvesterWathen.Chapter09.navierStokesSchurComplement` is the
+  positive-sign pressure Schur operator.
+* Equation (9.7), `ElmanSilvesterWathen.Chapter09.navierStokesBlockTriangular` is the upper block
+  triangular preconditioner.
 
 ## Main results
 
-* Equations (9.4)–(9.5), `ElmanSilvesterWathen.Chapter09.equation_9_5` relates the
-  diagonal pencil to the pressure pencil by $z \mapsto z(z-1)$, away from $1$.
-* Problem 9.1, `ElmanSilvesterWathen.Chapter09.equation_9_5_one_multiplicities`
-  gives the geometric and algebraic multiplicities at $1$.
-* Problem 9.1, `ElmanSilvesterWathen.Chapter09.equation_9_5_diagonalizable`
-  constructs the full eigenbasis from the pressure eigenbasis and velocity kernel.
+* Equations (9.4)–(9.5), `ElmanSilvesterWathen.Chapter09.equation_9_5` relates the diagonal pencil
+  to the pressure pencil by $z \mapsto z(z-1)$, away from $1$.
+* Problem 9.1, `ElmanSilvesterWathen.Chapter09.equation_9_5_one_multiplicities` gives the geometric
+  and algebraic multiplicities at $1$.
+* Problem 9.1, `ElmanSilvesterWathen.Chapter09.equation_9_5_diagonalizable` constructs the full
+  eigenbasis from the pressure eigenbasis and velocity kernel.
 * Section 9.1 after (9.6), `ElmanSilvesterWathen.Chapter09.navierStokes_ideal_blockDiagonal_gmres`
   gives the three-step bound for exact diagonal right preconditioning.
-* Theorem 9.1, `ElmanSilvesterWathen.Chapter09.theorem_9_1` encloses the diagonal pencil
-  eigenvalues other than $1$ in two rectangles.
-* Equation (9.8), `ElmanSilvesterWathen.Chapter09.equation_9_8_eigenvector_velocity`
-  gives the velocity component of a triangular pencil eigenvector away from $1$.
-* Equation (9.8) and Problem 9.3, `ElmanSilvesterWathen.Chapter09.equation_9_8_spectrum`
-  gives the characteristic polynomial of the right-preconditioned matrix.
-* Theorem 9.2, `ElmanSilvesterWathen.Chapter09.theorem_9_2` identifies the physical
-  iterates of exact diagonal and triangular right-preconditioned GMRES.
-* Equation (9.9), `ElmanSilvesterWathen.Chapter09.equation_9_9` characterizes the
-  two solves for the triangular preconditioner.
-* Section 9.1 after (9.10), `ElmanSilvesterWathen.Chapter09.navierStokes_blockLU` gives the
-  exact block factorization.
-* Problem 9.2, `ElmanSilvesterWathen.Chapter09.navierStokes_ideal_blockTriangular_gmres`
-  gives the two-step bound, and
-  `ElmanSilvesterWathen.Chapter09.navierStokes_ideal_blockTriangular_gmres_one_iff`
-  characterizes when a single step suffices.
+* Theorem 9.1, `ElmanSilvesterWathen.Chapter09.theorem_9_1` encloses the diagonal pencil eigenvalues
+  other than $1$ in two rectangles.
+* Equation (9.8), `ElmanSilvesterWathen.Chapter09.equation_9_8_eigenvector_velocity` gives the
+  velocity component of a triangular pencil eigenvector away from $1$.
+* Equation (9.8) and Problem 9.3, `ElmanSilvesterWathen.Chapter09.equation_9_8_spectrum` gives the
+  characteristic polynomial of the right-preconditioned matrix.
+* Theorem 9.2, `ElmanSilvesterWathen.Chapter09.theorem_9_2` identifies the physical iterates of
+  exact diagonal and triangular right-preconditioned GMRES.
+* Equation (9.9), `ElmanSilvesterWathen.Chapter09.equation_9_9` characterizes the two solves for the
+  triangular preconditioner.
+* Section 9.1 after (9.10), `ElmanSilvesterWathen.Chapter09.navierStokes_blockLU` gives the exact
+  block factorization.
+* Problem 9.2, `ElmanSilvesterWathen.Chapter09.navierStokes_ideal_blockTriangular_gmres` gives the
+  two-step bound, and
+  `ElmanSilvesterWathen.Chapter09.navierStokes_ideal_blockTriangular_gmres_one_iff` characterizes
+  when a single step suffices.
 
 ## Proof outline
 
 For Theorem 9.2, the initial residual is supported on the pressure coordinates. The triangular
 method reduces to a pressure Krylov iteration. For the diagonal method, the even and odd Krylov
-spaces split into a pressure subspace and its image in the velocity coordinates. The two
-consecutive spaces give the same optimal pressure residual and admit a zero velocity residual.
+spaces split into a pressure subspace and its image in the velocity coordinates. The two consecutive
+spaces give the same optimal pressure residual and admit a zero velocity residual.
 
 ## Conventions
 
-* GMRES acts on Euclidean coordinates in exact arithmetic without restarts. A physical iterate
-  $x$ corresponds to the preconditioned variable $Mx$.
+* GMRES acts on Euclidean coordinates in exact arithmetic without restarts. A physical iterate $x$
+  corresponds to the preconditioned variable $Mx$.
 
-The comparison of GMRES iterates uses a nonsingular physical coefficient matrix.
-For enclosed flow the constant-pressure mode needs to be removed before using this result.
+The comparison of GMRES iterates uses a nonsingular physical coefficient matrix. For enclosed flow
+the constant-pressure mode needs to be removed before using this result.
 
 ## Deviations from the source
 
-* **Section 9.1 after (9.6)** (correction). The three listed eigenvalues are possible
-  values and three steps is an upper bound for exact diagonal GMRES.
-* **Theorem 9.1** (generalization). The enclosing pressure rectangle can have zero
-  imaginary half-width.
+* **Section 9.1 after (9.6)** (correction). The three listed eigenvalues are possible values and
+  three steps is an upper bound for exact diagonal GMRES.
+* **Theorem 9.1** (generalization). The enclosing pressure rectangle can have zero imaginary
+  half-width.
 * **Equation (9.8)** (generalization). The velocity identity also holds with stabilization.
-* **Problem 9.2** (correction). The exact triangular GMRES step count depends on the
-  initial residual.
+* **Problem 9.2** (correction). The exact triangular GMRES step count depends on the initial
+  residual.
 
-* **Problem 9.1** (reading). The root pair for each pressure mode is distinct. Different
-  pressure modes may share eigenvalues.
+* **Problem 9.1** (reading). The root pair for each pressure mode is distinct. Different pressure
+  modes may share eigenvalues.
 -/
 
 open Matrix

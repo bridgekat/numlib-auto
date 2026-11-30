@@ -5,12 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PressureApproximation
 
 /-!
-# Divergence preservation for coarse pressure tests
+# Elman, Silvester and Wathen, Chapter 3: Divergence preservation for coarse pressure tests
 
-Testing with macroelement-constant pressures depends only on the
-integrated weak divergence on each macroelement. A stable velocity
-transfer preserving these integrals supplies the required coarse-pressure
-divergence tests.
+Testing with macroelement-constant pressures depends only on the integrated weak divergence on each
+macroelement. A stable velocity transfer preserving these integrals supplies the required
+coarse-pressure divergence tests. This material accompanies Chapter 3 of [elman2014finite].
 -/
 
 open MeasureTheory Set TopologicalSpace

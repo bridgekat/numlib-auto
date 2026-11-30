@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Numlib.Analysis.Normed.Algebra.PrimaryFunctionalCalculus.Basic
-import Numlib.LinearAlgebra.Matrix.Aeval
+import Numlib.LinearAlgebra.Matrix.Spectrum.Aeval
 import Numlib.LinearAlgebra.Matrix.Complexify
-import Numlib.LinearAlgebra.Matrix.Jordan
+import Numlib.LinearAlgebra.Matrix.Spectrum.Jordan
 
 /-!
 # Functions of matrices: the matrix forms of the primary functional calculus

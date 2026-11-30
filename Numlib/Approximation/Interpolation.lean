@@ -11,10 +11,10 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
 import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.Topology.TietzeExtension
-import Numlib.Analysis.Calculus.RootMultiplicity
+import Numlib.Analysis.Calculus.Deriv.RootMultiplicity
 import Numlib.Analysis.SpecialFunctions.SineSum
 import Numlib.Approximation.Partition
-import Numlib.Approximation.Unisolvent
+import Numlib.Approximation.Interpolation.Unisolvent
 
 /-!
 # Interpolation on continuous function spaces
@@ -101,11 +101,11 @@ its error for $f \in C^2$ is at most $h^2 \|f''\|/8$.
   function $\mathbb{R} \to \mathbb{R}$ that agrees with $f$ on $[a, b]$.
 * Trigonometric interpolation has no formula for its cardinal basis here. The operator is built from
   unisolvence, which follows from the Haar condition `card_le_two_mul_of_forall_trigFun_eq_zero` of
-  `Numlib.Approximation.Chebyshev` (the substitution $z = e^{2\pi i x/T}$ turns a trigonometric
-  polynomial into an algebraic one) and the dimension count `finrank_trigPolyLE`.
+  `Numlib.Approximation.Polynomial.Chebyshev` (the substitution $z = e^{2\pi i x/T}$ turns a
+  trigonometric polynomial into an algebraic one) and the dimension count `finrank_trigPolyLE`.
 * Lagrange interpolation is also an instance of the abstract interpolation problem of
-  `Numlib.Approximation.Unisolvent`: `Lagrange.interpCLM_isUnisolvent_polyLE` identifies
-  `Lagrange.interpolateCLM` with the interpolation projection of that problem.
+  `Numlib.Approximation.Interpolation.Unisolvent`: `Lagrange.interpCLM_isUnisolvent_polyLE`
+  identifies `Lagrange.interpolateCLM` with the interpolation projection of that problem.
 * Rivlin's sharp bound $\|\Pi_n\| \le (2/\pi) \log(n + 1) + 1$ for the Chebyshev nodes is not
   proved. The bound that is proved has the same factor $2/\pi$ and a larger additive constant; see
   `Lagrange.norm_interpolateCLM_chebyshev_le`.
@@ -705,8 +705,8 @@ theorem sum_smul_basisCM_mem_polyLE {x : Fin (n + 1) → X} (hx : Function.Injec
 $x_0, \dots, x_n \in X$ be distinct. Then for all values $b_0, \dots, b_n \in \mathbb{R}$ there
 is exactly one polynomial $p$ of degree at most $n$ on $X$ with $p(x_i) = b_i$ for all $i$.
 
-This is `Approximation.IsUnisolvent` of `Numlib.Approximation.Unisolvent` for the space
-`polyLE X n` and the point evaluations at the nodes. -/
+This is `Approximation.IsUnisolvent` of `Numlib.Approximation.Interpolation.Unisolvent` for the
+space `polyLE X n` and the point evaluations at the nodes. -/
 theorem isUnisolvent_polyLE {x : Fin (n + 1) → X} (hx : Function.Injective x) :
     Approximation.IsUnisolvent (polyLE X n) fun i => ContinuousMap.evalCLM ℝ (x i) := by
   classical
@@ -1921,7 +1921,7 @@ Then for all values $b_0, \dots, b_{2n} \in \mathbb{R}$ there is exactly one tri
 polynomial $q$ of degree at most $n$ with $q(x_i) = b_i$ for all $i$.
 
 The proof uses the Haar condition `haarCondition_trigPolyLE` of
-`Numlib.Approximation.Chebyshev`. -/
+`Numlib.Approximation.Polynomial.Chebyshev`. -/
 theorem isUnisolvent_trigPolyLE (T : ℝ) [hT : Fact (0 < T)] {n : ℕ}
     {x : Fin (2 * n + 1) → AddCircle T} (hx : Function.Injective x) :
     Approximation.IsUnisolvent (trigPolyLE T n) fun i => ContinuousMap.evalCLM ℝ (x i) :=

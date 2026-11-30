@@ -5,8 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Numlib.Analysis.Matrix.SpectralNorm
 import Numlib.Analysis.Normed.Ring.CondNumber
-import Numlib.Approximation.Hermite
-import Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz
+import Numlib.Approximation.Interpolation.Hermite
+import Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz
 
 /-!
 # Atkinson and Han, Section 10.1: One-dimensional finite element examples
@@ -25,7 +25,7 @@ polynomials $\mathbb{P}_3$ dual to the values and the slopes at the two ends. A 
 for the beam problem needs this degree, because a $C^1$ piecewise quadratic function cannot be
 supported on two neighbouring elements (Exercise 10.1.3). The condition number uses
 `Matrix.symmTridiagonalToeplitz_hasEigenvalue_iff` and `Matrix.IsHermitian.l2_opNorm_eq`, and the
-Hermite element uses `Numlib.Approximation.Hermite`.
+Hermite element uses `Numlib.Approximation.Interpolation.Hermite`.
 
 ## Main definitions
 

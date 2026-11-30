@@ -12,27 +12,25 @@ import Numlib.Analysis.Matrix.OperatorNorm
 /-!
 # Elman, Silvester and Wathen, Section 1.6: Matrix properties
 
-The mass and stiffness matrices represent the volume inner product and the Dirichlet
-energy in the free basis. The mass matrix is positive definite, and stiffness is positive
-definite under the homogeneous essential coercivity condition. The concrete triangle
-and parallelogram mass blocks are bounded above and below by multiples of their
-diagonals, and the same bounds pass through assembly.
+The mass and stiffness matrices represent the volume inner product and the Dirichlet energy in the
+free basis. The mass matrix is positive definite, and stiffness is positive definite under the
+homogeneous essential coercivity condition. The concrete triangle and parallelogram mass blocks are
+bounded above and below by multiples of their diagonals, and the same bounds pass through assembly.
 
-For conforming P₁ triangles and axis-aligned Q₁ rectangles, the actual
-assembled mass is equivalent to the scaled coefficient norm under uniform
-shape bounds. The vertex cap is derived from the angle floor on triangles
-and the four local corners on rectangles. The same inequalities apply to
-the principal block on the free nodes.
+For conforming P₁ triangles and axis-aligned Q₁ rectangles, the actual assembled mass is equivalent
+to the scaled coefficient norm under uniform shape bounds. The vertex cap is derived from the angle
+floor on triangles and the four local corners on rectangles. The same inequalities apply to the
+principal block on the free nodes. This material accompanies Chapter 1 of [elman2014finite].
 
 ## Not formalized
 
-* Higher-order and three-dimensional mass bounds and the corresponding
-  stiffness estimates remain open.
-* The explicit uniform square-grid assembly, complete sine spectrum and exact
-  extrema appear in `ElmanSilvesterWathen.Chapter02.uniformSquareQ1Spectrum` and
-  its companion results. The stencil condition-number expansion (1.125) is
-  proved in `ElmanSilvesterWathen.Chapter02.uniformSquareQ1_conditionNumber_asymptotic`.
-  The geometric identification with a conforming Sobolev nodal basis remains open.
+* Higher-order and three-dimensional mass bounds and the corresponding stiffness estimates remain
+  open.
+* The explicit uniform square-grid assembly, complete sine spectrum and exact extrema appear in
+  `ElmanSilvesterWathen.Chapter02.uniformSquareQ1Spectrum` and its companion results. The stencil
+  condition-number expansion (1.125) is proved in
+  `ElmanSilvesterWathen.Chapter02.uniformSquareQ1_conditionNumber_asymptotic`. The geometric
+  identification with a conforming Sobolev nodal basis remains open.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01
@@ -385,8 +383,8 @@ theorem quadrilateralQ1Mass_apply (v : Fin 4 → V)
         (quadrilateralTensorPolynomial q1Axis (quadrilateralVertexIndex k))) (WithLp.toLp 2 x)
   exact Filter.Eventually.of_forall fun x => congrArg₂ (· * ·) (hp i x) (hp j x)
 
-/-- The explicit $Q_1$ parallelogram block in cyclic vertex order. Its entries are
-the area divided by thirty-six times $4$ on the diagonal, $2$ across edges and $1$ across diagonals. -/
+/-- The explicit $Q_1$ parallelogram block in cyclic vertex order. Its entries are the area divided
+by thirty-six times $4$ on the diagonal, $2$ across edges and $1$ across diagonals. -/
 theorem quadrilateralQ1Mass_eq (v : Fin 4 → V)
     (hv : v 0 + v 2 = v 1 + v 3) (hJ : (quadrilateralJacobian v 0).det ≠ 0) :
     quadrilateralQ1Mass v = (|(quadrilateralJacobian v 0).det| / 9) •

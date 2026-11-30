@@ -8,13 +8,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleMixedVertexPaths
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBoundaryWedges
 
 /-!
-# Lipschitz boundary geometry of fitted rectangular meshes
+# Elman, Silvester and Wathen, Chapter 1: Lipschitz boundary geometry of fitted rectangular meshes
 
-Near a point of a finite mesh, only the incident closed cells remain.
-Each incident cell is locally given by its active coordinate inequalities.
-At a nonvertex boundary point only one cell can be incident.
-At a vertex the occupied corner slots determine a quadrant, a half-plane,
-or the union of three quadrants when the mesh has no pinch.
+Near a point of a finite mesh, only the incident closed cells remain. Each incident cell is locally
+given by its active coordinate inequalities. At a nonvertex boundary point only one cell can be
+incident. At a vertex the occupied corner slots determine a quadrant, a half-plane, or the union of
+three quadrants when the mesh has no pinch. This material accompanies Chapter 1 of
+[elman2014finite].
 -/
 
 open EuclideanSpace Set TopologicalSpace

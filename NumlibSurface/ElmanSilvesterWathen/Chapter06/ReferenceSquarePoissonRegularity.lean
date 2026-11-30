@@ -2,14 +2,20 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.SegmentDomainKernel
-import Numlib.Analysis.Sobolev.Boundary.TraceZeroExtension
-import Numlib.Analysis.Sobolev.Dilation
+import Numlib.Analysis.Sobolev.Boundary.Polygon.SegmentDomainKernel
+import Numlib.Analysis.Sobolev.Boundary.Trace.TraceZeroExtension
+import Numlib.Analysis.Sobolev.Density.Dilation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleSquareTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquarePoissonRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.RectangularTraceValues
 
-/-! # Dirichlet Poisson regularity on the physical reference square -/
+/-!
+# Elman, Silvester and Wathen, Chapter 6: Dirichlet Poisson regularity on the physical reference square
+
+This module accompanies Chapter 6 of [elman2014finite]. The homogeneous Dirichlet Poisson solution
+on the physical square $(-1,1)^2$ with an $L^2$ load belongs to $H^2$. It has a continuous
+representative that vanishes pointwise on the boundary.
+-/
 
 namespace ElmanSilvesterWathen.Chapter06
 

@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.QRAlgorithm
-import Numlib.LinearAlgebra.Matrix.QR
-import Numlib.LinearAlgebra.Matrix.RealSchur
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm
+import Numlib.LinearAlgebra.Matrix.Decomposition.QR
+import Numlib.LinearAlgebra.Matrix.Decomposition.RealSchur
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter05.Section03
 
 /-!
@@ -21,9 +21,10 @@ complex conjugate eigenvalues. Its further claim (5.35), that $Q$ is the limit o
 factors $Q^{(0)} Q^{(1)} \cdots Q^{(k)}$, is false as printed, and
 `QuarteroniSaccoSaleri.Chapter05.qrAccum_not_tendsto` gives a counterexample.
 
-The proofs specialize the backbone modules `Numlib.Eigen.QRAlgorithm` (the QR iteration, its
-accumulated orthogonal factor and the similarity of the iterates) and
-`Numlib.LinearAlgebra.Matrix.RealSchur` (the real Schur form).
+The proofs specialize the backbone modules
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm` (the QR iteration, its accumulated
+orthogonal factor and the similarity of the iterates) and
+`Numlib.LinearAlgebra.Matrix.Decomposition.RealSchur` (the real Schur form).
 
 ## Main definitions
 

@@ -1,0 +1,25 @@
+namespace = "AffineNodalAssembly"
+
+[[node]]
+id = "sobolevInterpolate"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "fn_sobolevInterpolate"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "sobolevInterpolate_eq_of_node_eq"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "sobolevInterpolate_eq_iff_eqOn_nodes"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "sobolevInterpolate_freeData"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"
+
+[[node]]
+id = "finiteDimensional_range_sobolevInterpolate"
+source = "elman2014finite, Remark 1.20 and Theorem 1.19"

@@ -5,17 +5,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.Analysis.Matrix.SingularValues
 import Numlib.Analysis.Matrix.SpectralNorm
 import Mathlib.Algebra.Order.Star.Real
-import Numlib.Eigen.DivideConquer
-import Numlib.Eigen.Inertia
-import Numlib.Eigen.InvariantSubspace
-import Numlib.Eigen.MinMax
-import Numlib.Eigen.Perturbation
-import Numlib.Eigen.RayleighRitz
-import Numlib.LinearAlgebra.Matrix.SVD
-import Numlib.LinearAlgebra.Matrix.Polar
-import Numlib.LinearAlgebra.Matrix.Schur
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.DivideConquer
+import Numlib.LinearAlgebra.Eigenspace.Inertia
+import Numlib.LinearAlgebra.Eigenspace.InvariantSubspace
+import Numlib.Analysis.Normed.Operator.Spectrum.MinMax
+import Numlib.Analysis.Normed.Operator.Spectrum.Perturbation
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz
+import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
+import Numlib.LinearAlgebra.Matrix.Decomposition.Polar
+import Numlib.LinearAlgebra.Matrix.Decomposition.Schur
 import Numlib.LinearAlgebra.Matrix.Symmetric
-import Numlib.LinearAlgebra.Matrix.Sylvester
+import Numlib.LinearAlgebra.Matrix.Spectrum.Sylvester
 import NumlibSurface.GolubVanLoan.Chapter02.Section05
 import NumlibSurface.GolubVanLoan.Chapter07.Section02
 
@@ -33,10 +33,12 @@ submatrices and for rank-one updates. It then treats invariant subspaces and the
 through the separation $\operatorname{sep}(D_1, D_2)$ of (8.1.2), approximate invariant subspaces
 and Ritz pairs (§8.1.4), and Sylvester's law of inertia (§8.1.5).
 
-The proofs specialize the backbone modules `Numlib.Eigen.MinMax`, `Numlib.Eigen.Perturbation`,
-`Numlib.Eigen.RayleighRitz`, `Numlib.Eigen.InvariantSubspace`, `Numlib.Eigen.Inertia`,
-`Numlib.LinearAlgebra.Matrix.Schur`, `Numlib.LinearAlgebra.Matrix.Sylvester`,
-`Numlib.LinearAlgebra.Matrix.Polar`, `Numlib.LinearAlgebra.Matrix.SVD`,
+The proofs specialize the backbone modules `Numlib.Analysis.Normed.Operator.Spectrum.MinMax`,
+`Numlib.Analysis.Normed.Operator.Spectrum.Perturbation`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz`,
+`Numlib.LinearAlgebra.Eigenspace.InvariantSubspace`, `Numlib.LinearAlgebra.Eigenspace.Inertia`,
+`Numlib.LinearAlgebra.Matrix.Decomposition.Schur`, `Numlib.LinearAlgebra.Matrix.Spectrum.Sylvester`,
+`Numlib.LinearAlgebra.Matrix.Decomposition.Polar`, `Numlib.LinearAlgebra.Matrix.Decomposition.SVD`,
 `Numlib.Analysis.Matrix.SingularValues` and `Numlib.Analysis.Matrix.SpectralNorm`. Theorem 8.1.3
 uses Theorem 7.2.1 (`GolubVanLoan.Chapter07.theorem_7_2_1`), and Corollary 8.1.11 and Theorem 8.1.12
 use the distance between subspaces `GolubVanLoan.Chapter02.subspaceDist` of §2.5.
@@ -130,17 +132,16 @@ true and is proved through the polar factor of $X_1$. The proofs do not use Prob
 
 * **§8.1.1, the Rayleigh quotient and Theorem 8.1.2** (reading).
   `GolubVanLoan.Chapter08.rayleighQuotient` has a total value at the zero vector, and
-  `GolubVanLoan.Chapter08.theorem_8_1_2_minmax` gives the dual of the source’s max–min
-  statement.
+  `GolubVanLoan.Chapter08.theorem_8_1_2_minmax` gives the dual of the source’s max–min statement.
 * **Equation (8.1.2) and Problem P8.1.9** (correction). `GolubVanLoan.Chapter08.sepSymm_eq_sep`
-  compares spectral separation to the Sylvester-operator minimum on the Frobenius unit sphere.
-  The printed unconstrained minimum includes $X=0$.
+  compares spectral separation to the Sylvester-operator minimum on the Frobenius unit sphere. The
+  printed unconstrained minimum includes $X=0$.
 * **Theorems 8.1.13–8.1.14** (reading). `GolubVanLoan.Chapter08.theorem_8_1_13_weak` bounds one
-  projected eigenvalue with factor one. `GolubVanLoan.Chapter08.theorem_8_1_14` gives the
-  Frobenius residual minimum for arbitrary real $A$.
-* **Equations (8.1.5)–(8.1.7)** (correction). The intermediate norms use $Q-X_1$ and
-  $X_1^TX_1-I_r$. `GolubVanLoan.Chapter08.equation_8_1_7` uses the full singular-value deviation
-  from one, correcting the printed equality with the smallest singular value alone.
+  projected eigenvalue with factor one. `GolubVanLoan.Chapter08.theorem_8_1_14` gives the Frobenius
+  residual minimum for arbitrary real $A$.
+* **Equations (8.1.5)–(8.1.7)** (correction). The intermediate norms use $Q-X_1$ and $X_1^TX_1-I_r$.
+  `GolubVanLoan.Chapter08.equation_8_1_7` uses the full singular-value deviation from one,
+  correcting the printed equality with the smallest singular value alone.
 * **Theorem 8.1.3** (generalization). The source assumes that $A$ is symmetric. The inclusion holds
   for the real eigenvalues of every real $A$. See `GolubVanLoan.Chapter08.theorem_8_1_3`.
 * **Theorem 8.1.7** (generalization). The source assumes that $A$ is symmetric. Only the leading

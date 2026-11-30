@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.NormalEquations
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.NormalEquations
 import NumlibSurface.SaadSparse.Chapter06.Section02
 import NumlibSurface.SaadSparse.Chapter07.Section01
 import NumlibSurface.SaadSparse.Chapter08.Section01
@@ -15,7 +15,8 @@ conjugate gradient method applied to a system of normal equations, rearranged so
 with $A$ and $A^H$ occur and neither $A^H A$ nor $A A^H$ is formed. Algorithm 8.4 (CGNR) computes
 the conjugate gradient iterates of $A^H A x = A^H b$. Algorithm 8.5 (CGNE, Craig's method) computes
 the conjugate gradient iterates of $A A^H u = b$, read through $x = A^H u$. The identification with
-the conjugate gradient method specializes `Numlib.Krylov.NormalEquations`.
+the conjugate gradient method specializes
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.NormalEquations`.
 
 Both methods take their iterates from the same affine subspace
 $x_0 + \mathcal{K}_m(A^H A, A^H r_0)$, because $A^H \mathcal{K}_m(A A^H, r_0) = \mathcal{K}_m(A^H A,
@@ -285,12 +286,12 @@ $A^H A x = A^H b$ from $x_0$.
 So CGNR computes the conjugate gradient iterates of the normal equations without forming
 $A^H A$. Everything the backbone proves of `CG.iterate`, such as the orthogonality relations,
 finite termination and the Chebyshev bounds, therefore holds for CGNR. The proof goes through
-`SaadSparse.Chapter08.cgnr_eq_iterate` and the backbone module `Numlib.Krylov.NormalEquations`.
+`SaadSparse.Chapter08.cgnr_eq_iterate` and the backbone module
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.NormalEquations`.
 
 **Generalization.** The correspondence with CG is stated at every index for the totalized
 recurrences, without a nonsingularity requirement. CGNE uses the explicit compatible start
-$x_0=A^Hu_0$.
--/
+$x_0=A^Hu_0$. -/
 theorem cgnr_eq (i : ℕ) :
     (cgnr A b x₀ i).x = (CG.iterate (op Aᴴ ∘ₗ op A) (op Aᴴ b) x₀ i).x := by
   rw [cgnr_eq_iterate]

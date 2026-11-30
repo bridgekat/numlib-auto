@@ -33,6 +33,8 @@ ambient Euclidean coordinates. -/
 def generalizedIdentityMatrix (M : Submodule ℂ (EuclideanSpace ℂ n)) : Matrix n n ℂ :=
   (toEuclideanLin : Matrix n n ℂ ≃ₗ[ℂ] _).symm M.starProjection.toLinearMap
 
+/-- The generalized identity matrix acts as the orthogonal projection onto its subspace when
+represented as a linear map on the ambient Euclidean space. -/
 @[simp]
 theorem generalizedIdentityMatrix_toEuclideanLin (M : Submodule ℂ (EuclideanSpace ℂ n)) :
     toEuclideanLin (generalizedIdentityMatrix M) = M.starProjection.toLinearMap :=
@@ -249,6 +251,7 @@ def rowSelectionMatrix (I : k → m) : Matrix k m ℂ :=
   (1 : Matrix m m ℂ).submatrix I id
 
 omit [Fintype n] [Fintype k] [DecidableEq n] [DecidableEq k] in
+/-- Multiplying by the row-selection matrix on the left selects the rows indexed by $I$. -/
 @[simp]
 theorem rowSelectionMatrix_mul (I : k → m) (A : Matrix m n ℂ) :
     rowSelectionMatrix I * A = A.submatrix I id := by
@@ -256,6 +259,8 @@ theorem rowSelectionMatrix_mul (I : k → m) (A : Matrix m n ℂ) :
     Matrix.one_submatrix_mul I (Equiv.refl m) A
 
 omit [Fintype m] [Fintype k] [DecidableEq m] [DecidableEq k] in
+/-- Multiplication by the conjugate transpose of the row-selection matrix on the right selects the
+columns indexed by $J$. -/
 @[simp]
 theorem mul_rowSelectionMatrix_conjTranspose (A : Matrix m n ℂ) (J : k → n) :
     A * (rowSelectionMatrix J)ᴴ = A.submatrix id J := by

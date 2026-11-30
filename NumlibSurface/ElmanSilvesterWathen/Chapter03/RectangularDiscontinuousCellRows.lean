@@ -9,13 +9,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesZeroBoundaryVelocity
 
 /-!
-# Physical center-node divergence rows for discontinuous pressure
+# Elman, Silvester and Wathen, Chapter 3: Physical center-node divergence rows for discontinuous pressure
 
-The scalar center lift gives two homogeneous conforming velocities on each
-rectangle. The derivative in their signed pressure pairing can be moved
-onto the physical affine pressure using a cell trace family. This realizes
-the Cartesian rows on the fitted mesh. The mean-zero pressure gauge also
-permits testing with a cell indicator after subtracting a global constant.
+The scalar center lift gives two homogeneous conforming velocities on each rectangle. The derivative
+in their signed pressure pairing can be moved onto the physical affine pressure using a cell trace
+family. This realizes the Cartesian rows on the fitted mesh. The mean-zero pressure gauge also
+permits testing with a cell indicator after subtracting a global constant. This material accompanies
+Chapter 3 of [elman2014finite].
 -/
 
 open Approximation EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace

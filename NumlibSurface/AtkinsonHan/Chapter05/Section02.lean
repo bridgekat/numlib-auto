@@ -3,12 +3,12 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.ODE.PicardLindelof
-import Numlib.IntegralEquations.Basic
+import Numlib.Analysis.IntegralEquations.Basic
 import Numlib.LinearAlgebra.Matrix.Complexify
 import Numlib.LinearAlgebra.Matrix.EpsilonNorm
-import Numlib.LinearAlgebra.Matrix.Hessenberg
-import Numlib.Stationary.Basic
-import Numlib.Stationary.Splitting
+import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Basic
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting
 import NumlibSurface.AtkinsonHan.Chapter05.Section01
 
 /-!
@@ -26,9 +26,11 @@ linear Fredholm equation, the nonlinear Urysohn equation (Theorem 5.2.2) and the
 (Theorem 5.2.3). The fourth is the Picard iteration for the initial value problem $u' = f(t, u)$,
 $u(t_0) = z$ (Theorem 5.2.4).
 
-The proofs specialize the backbone modules `Numlib.Stationary.Basic`, `Numlib.Stationary.Splitting`,
-`Numlib.LinearAlgebra.Matrix.Complexify`, `Numlib.LinearAlgebra.Matrix.Hessenberg`,
-`Numlib.Nonlinear.FixedPoint`, `Numlib.IntegralEquations.Basic` and
+The proofs specialize the backbone modules
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Basic`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting`,
+`Numlib.LinearAlgebra.Matrix.Complexify`, `Numlib.LinearAlgebra.Matrix.Special.Hessenberg`,
+`Numlib.NumericalAnalysis.Nonlinear.FixedPoint`, `Numlib.Analysis.IntegralEquations.Basic` and
 `Numlib.Analysis.ODE.PicardLindelof`.
 
 ## Main definitions
@@ -103,22 +105,22 @@ The proofs specialize the backbone modules `Numlib.Stationary.Basic`, `Numlib.St
 
 ## Deviations from the source
 
-* **Theorem 5.2.1** (scope). The closed interval may be a singleton. The derivative criterion
-  uses derivatives within the interval and a supplied bound.
-* **Section 5.2.2, matrix norms** (scope). The sufficient norm criterion, spectral radius bound
-  and Gelfand limit are stated for the operator norm of the vector maximum norm. The source
-  uses arbitrary induced norms for the first two and arbitrary matrix norms for the limit.
-* **Equations (5.2.7)–(5.2.8)** (scope). The formal hypothesis uses the reciprocal of
-  $|\lambda|$. At $\lambda = 0$ it holds in Lean and the associated fixed-point map is zero.
-  Equivalence to the displayed integral equation requires $\lambda \ne 0$.
-* **Theorem 5.2.3** (scope). Lean takes the continuous kernel and its Lipschitz bound on the
-  full square in $(t,s)$. The source needs them only on $s \le t$. A triangle kernel extends
-  to the square by evaluating it at $(t,\min(s,t))$.
-* **Theorem 5.2.4** (scope). The existence and uniqueness statement takes a positive bound
-  $M$ for the norm of $f$. The source writes a maximum, which need not be attained on a
-  Banach-space ball. The separate Picard convergence theorem treats a scalar equation on an
-  interval to the right of $t_0$ and uses the Bielecki constant $L/\beta$. The source gives
-  convergence for the two-sided Banach-space problem with $1 - e^{-La_0}$.
+* **Theorem 5.2.1** (scope). The closed interval may be a singleton. The derivative criterion uses
+  derivatives within the interval and a supplied bound.
+* **Section 5.2.2, matrix norms** (scope). The sufficient norm criterion, spectral radius bound and
+  Gelfand limit are stated for the operator norm of the vector maximum norm. The source uses
+  arbitrary induced norms for the first two and arbitrary matrix norms for the limit.
+* **Equations (5.2.7)–(5.2.8)** (scope). The formal hypothesis uses the reciprocal of $|\lambda|$.
+  At $\lambda = 0$ it holds in Lean and the associated fixed-point map is zero. Equivalence to the
+  displayed integral equation requires $\lambda \ne 0$.
+* **Theorem 5.2.3** (scope). Lean takes the continuous kernel and its Lipschitz bound on the full
+  square in $(t,s)$. The source needs them only on $s \le t$. A triangle kernel extends to the
+  square by evaluating it at $(t,\min(s,t))$.
+* **Theorem 5.2.4** (scope). The existence and uniqueness statement takes a positive bound $M$ for
+  the norm of $f$. The source writes a maximum, which need not be attained on a Banach-space ball.
+  The separate Picard convergence theorem treats a scalar equation on an interval to the right of
+  $t_0$ and uses the Bielecki constant $L/\beta$. The source gives convergence for the two-sided
+  Banach-space problem with $1 - e^{-La_0}$.
 
 ## Not formalized
 

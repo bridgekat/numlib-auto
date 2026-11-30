@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementFluxTransfer
 
-/-! # Overlap of physical interface corrections -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Overlap of physical interface corrections
+
+This module accompanies Chapter 3 of [elman2014finite]. An interface incidence identifies the owners
+of its two fine cells.
+-/
 
 open MeasureTheory TopologicalSpace
 

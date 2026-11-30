@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Direct.Vandermonde
+import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Vandermonde
 import NumlibSurface.GolubVanLoan.Chapter01.Section04
 
 /-!
@@ -18,8 +18,9 @@ differences by a product $U^T$ of elementary matrices and then the monomial coef
 product $L^T$, so that $V^{-T} = L^T U^T$ (§4.6.2). Algorithm 4.6.1 solves $V^T a = f$ and Algorithm
 4.6.2 solves $Vz = b$ in this way.
 
-The proofs specialize the backbone modules `Numlib.Direct.Vandermonde` and
-`Numlib.Approximation.NewtonForm`, and Mathlib's `Matrix.vandermonde`,
+The proofs specialize the backbone modules
+`Numlib.NumericalAnalysis.LinearAlgebra.Direct.Vandermonde` and
+`Numlib.Approximation.Interpolation.NewtonForm`, and Mathlib's `Matrix.vandermonde`,
 `Matrix.det_vandermonde_ne_zero_iff` and `Lagrange.interpolate`. The remark that the discrete
 Fourier transform matrix is a Vandermonde matrix uses `GolubVanLoan.Chapter01.fourierMatrix` of
 §1.4.
@@ -69,11 +70,10 @@ Fourier transform matrix is a Vandermonde matrix uses `GolubVanLoan.Chapter01.fo
 
 * The algorithms follow the algorithm conventions of the library index: every difference, product
   and quotient passes through the rounding hook `rnd`, the differences of nodes included.
-* The inner loops run over the index lists of the source. The loop $i = n{:}{-1}{:}k{+}1$ runs
-  over the indices $i \ge k$ in `Fin n` in decreasing order and acts on the entry `i.succ`, so
-  that the source's $i - 1$ is `i.castSucc`. The loop $i = k{:}n{-}1$ runs over the same indices
-  in increasing order and acts on the entry `i.castSucc`, so that the source's $i + 1$ is
-  `i.succ`.
+* The inner loops run over the index lists of the source. The loop $i = n{:}{-1}{:}k{+}1$ runs over
+  the indices $i \ge k$ in `Fin n` in decreasing order and acts on the entry `i.succ`, so that the
+  source's $i - 1$ is `i.castSucc`. The loop $i = k{:}n{-}1$ runs over the same indices in
+  increasing order and acts on the entry `i.castSucc`, so that the source's $i + 1$ is `i.succ`.
 * These loop orders make every step read only values that the same pass has not yet overwritten. The
   exact runs are therefore the products of the factors of §4.6.2.
 

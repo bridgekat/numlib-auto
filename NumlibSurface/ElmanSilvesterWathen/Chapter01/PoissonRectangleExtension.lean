@@ -3,9 +3,14 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
-import Numlib.Analysis.Sobolev.AxisBoxExtension
+import Numlib.Analysis.Sobolev.Extension.AxisBoxExtension
 
-/-! # Sobolev extension on physical rectangles -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Sobolev extension on physical rectangles
+
+This module accompanies Chapter 1 of [elman2014finite]. A physical rectangle has Sobolev extension
+for all orders and exponents.
+-/
 
 open EuclideanSpace Set TopologicalSpace
 namespace ElmanSilvesterWathen.Chapter01

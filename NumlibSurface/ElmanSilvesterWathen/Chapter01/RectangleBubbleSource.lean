@@ -6,11 +6,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleEfficiency
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.ResidualProjection
 
 /-!
-# Dependence of the local correction on the volume source
+# Elman, Silvester and Wathen, Chapter 1: Dependence of the local correction on the volume source
 
-The side terms cancel when the source changes at a fixed trial function.
-The mean projection and the physical coefficient bounds control the
-remaining volume contribution to the difference of corrections.
+The side terms cancel when the source changes at a fixed trial function. The mean projection and the
+physical coefficient bounds control the remaining volume contribution to the difference of
+corrections. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 open MeasureTheory Set SobolevMultiIndex TopologicalSpace

@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter03.ParityTetrahedralCube"
-
-[[node]]
-id = "weight_vertex_sign_of_odd_stride"
-source = "elman2014finite, §1.3.3, each coarse barycentric weight has one sign on every fine cell"

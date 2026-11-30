@@ -73,9 +73,9 @@ inequality. A closed subspace of the complete $\ell^p$ product of $L^p(\Omega)$ 
   completeness would all have to be built by hand. A structure that bundles a function with its weak
   derivatives is the same work again over a new type. Carrying the derivatives as data, in a
   `PiLp p` of `Lp` spaces, gets three of the four from Mathlib. The product norm of `PiLp` is
-  exactly the $\ell^p$ sum over the orders $n \le k$ of the $L^p(\Omega)$ norms, which is the
-  norm of Definition 7.2.2 in this indexing, and a closed subspace of a complete space is complete.
-  What remains is that the weak derivative relation is closed. This is the mathematical content of
+  exactly the $\ell^p$ sum over the orders $n \le k$ of the $L^p(\Omega)$ norms, which is the norm
+  of Definition 7.2.2 in this indexing, and a closed subspace of a complete space is complete. What
+  remains is that the weak derivative relation is closed. This is the mathematical content of
   Theorem 7.2.3 and is `Sobolev.isClosed`, whose analytic ingredient is
   `MeasureTheory.MemLp.integralSmulCLM`.
 * The price is that an element is a tuple and not a function. `Sobolev.fn` reads the function off
@@ -95,8 +95,8 @@ inequality. A closed subspace of the complete $\ell^p$ product of $L^p(\Omega)$ 
   $\dim E \ge 2$ no inner product on $W^{k,2}(\Omega)$ induces its norm here. For $k \le 1$, or for
   $\dim E \le 1$, there is one, because every tensor that occurs is then a vector or a linear
   functional, whose operator norm is Euclidean.
-* `Numlib.Analysis.Sobolev.MultiIndex` is the formulation that does carry Corollary 7.2.4. It
-  indexes the derivatives by the multi-indices of a basis, with one $L^p(\Omega)$ function
+* `Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex` is the formulation that does carry Corollary 7.2.4.
+  It indexes the derivatives by the multi-indices of a basis, with one $L^p(\Omega)$ function
   $\partial^\alpha v$ for each $\alpha$ with $|\alpha| \le k$. So that space is exactly an $\ell^p$
   product of $L^p(\Omega)$ spaces and, at $p = 2$, an inner product space with the inner product of
   the source. It repeats the argument of `Sobolev.isClosed` rather than building on it, because the

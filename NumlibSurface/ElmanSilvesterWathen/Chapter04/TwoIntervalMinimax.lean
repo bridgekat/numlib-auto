@@ -6,17 +6,16 @@ import Numlib.RingTheory.Polynomial.ChebyshevMinimax
 import Numlib.Topology.Order.IntermediateValue
 
 /-!
-# The even-degree MINRES minimax polynomial on two intervals
+# Elman, Silvester and Wathen, Chapter 4: The even-degree MINRES minimax polynomial on two intervals
 
-For equal-length intervals $[-a,-b]$ and $[c,d]$ separated by zero,
-(4.52)–(4.53) of [elman2014finite] give a normalized Chebyshev polynomial.
-The quadratic maps each interval onto $[-1,1]$. Alternation on the two
-intervals and normalization at zero give the optimal uniform bound.
+For equal-length intervals $[-a,-b]$ and $[c,d]$ separated by zero, (4.52)–(4.53) of
+[elman2014finite] give a normalized Chebyshev polynomial. The quadratic maps each interval onto
+$[-1,1]$. Alternation on the two intervals and normalization at zero give the optimal uniform bound.
 
 ## Deviations from the source
 
-* **Equation (4.53)** (correction). The reflection center of the quadratic
-  and the composed polynomial is $(c-b)/2$.
+* **Equation (4.53)** (correction). The reflection center of the quadratic and the composed
+  polynomial is $(c-b)/2$.
 -/
 
 open Polynomial Polynomial.Chebyshev Set

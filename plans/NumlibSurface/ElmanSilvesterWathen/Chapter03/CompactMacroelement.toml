@@ -1,9 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter03"
-
-[[node]]
-id = "compactPressureGauge_uniform_dualNorm"
-source = "elman2014finite, Lemma 3.7, compactness of the normalized gauged coefficient sphere"
-
-[[node]]
-id = "macroelementStability_uniform_localDivergenceTest_of_compact"
-source = "elman2014finite, Lemma 3.7 and (3.121), uniform physical local test for a compact family"

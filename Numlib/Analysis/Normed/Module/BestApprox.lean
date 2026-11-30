@@ -69,7 +69,8 @@ the abstract form of the quasi-optimality estimates of projection methods.
   the unique best approximation whenever a best approximation exists (`IsBestApprox.bestApprox_eq`,
   `bestApprox_eq_self_of_mem`). It is the projection $P_K$ of [brezis2011functional], §5.1, and of
   [han2009theoretical], §3.4. Its theory in Hilbert spaces (existence, the variational
-  characterization, nonexpansiveness) is in `Numlib.Analysis.InnerProductSpace.ConvexProjection`.
+  characterization, nonexpansiveness) is in
+  `Numlib.Analysis.InnerProductSpace.Projection.ConvexProjection`.
 * The characterizations in inner product spaces connect `IsBestApprox` with Mathlib's orthogonal
   projection `Submodule.starProjection` and with `norm_eq_iInf_iff_real_inner_le_zero`.
 * The results are general facts about normed and inner product spaces, without approximation theory

@@ -3,14 +3,14 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinForms
-import Numlib.Variational.QuadraticBranch
+import Numlib.Analysis.Variational.Nonlinear.Quadratic.QuadraticBranch
 
 /-!
-# Local discrete Navier–Stokes branches in Reynolds number
+# Elman, Silvester and Wathen, Chapter 8: Local discrete Navier–Stokes branches in Reynolds number
 
-The viscosity-normalized residual is polynomial in the Reynolds number
-and the discrete mixed state. An invertible mixed Newton derivative gives
-a locally unique continuously differentiable solution branch.
+The viscosity-normalized residual is polynomial in the Reynolds number and the discrete mixed state.
+An invertible mixed Newton derivative gives a locally unique continuously differentiable solution
+branch. This material accompanies Chapter 8 of [elman2014finite].
 -/
 
 open Filter TopologicalSpace MeasureTheory Module

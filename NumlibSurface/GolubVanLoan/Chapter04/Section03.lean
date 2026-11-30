@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Direct.Substitution
-import Numlib.LinearAlgebra.Matrix.Band
-import Numlib.LinearAlgebra.Matrix.Cholesky
+import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Substitution
+import Numlib.LinearAlgebra.Matrix.Special.Band
+import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
 import Numlib.LinearAlgebra.Matrix.LU.Pivoting
 import Numlib.LinearAlgebra.Matrix.Rank
 import NumlibSurface.GolubVanLoan.Chapter04.Section02
@@ -23,9 +23,9 @@ The module defines band Gaussian elimination, band forward substitution and band
 (Algorithms 4.3.1–4.3.3), Hessenberg LU with partial pivoting (Algorithm 4.3.4), band Cholesky
 (Algorithm 4.3.5) and the solver for symmetric positive definite tridiagonal systems (Algorithm
 4.3.6) as programs, and proves their exact correctness. The proofs specialize
-`Numlib.LinearAlgebra.Matrix.Band`, `Numlib.LinearAlgebra.Matrix.LU`,
-`Numlib.LinearAlgebra.Matrix.LU.Pivoting`, `Numlib.LinearAlgebra.Matrix.Cholesky`,
-`Numlib.LinearAlgebra.Matrix.Rank` and `Numlib.Direct.Substitution`.
+`Numlib.LinearAlgebra.Matrix.Special.Band`, `Numlib.LinearAlgebra.Matrix.LU`,
+`Numlib.LinearAlgebra.Matrix.LU.Pivoting`, `Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky`,
+`Numlib.LinearAlgebra.Matrix.Rank` and `Numlib.NumericalAnalysis.LinearAlgebra.Direct.Substitution`.
 
 ## Main definitions
 

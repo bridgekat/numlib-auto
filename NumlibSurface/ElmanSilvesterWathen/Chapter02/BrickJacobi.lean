@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
 
-/-! # Cubic trilinear-element matrices and the sharp Jacobi smoothing factor -/
+/-!
+# Elman, Silvester and Wathen, Chapter 2: Cubic trilinear-element matrices and the sharp Jacobi smoothing factor
+
+This module accompanies Chapter 2 of [elman2014finite]. The Fourier symbol of the free-node cubic
+$Q_1$ stiffness, divided by the cell width.
+-/
 
 open Filter Matrix Set
 open scoped Kronecker Matrix Topology

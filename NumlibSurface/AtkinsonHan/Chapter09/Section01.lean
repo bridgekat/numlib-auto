@@ -3,15 +3,15 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.NumberTheory.ZetaValues
-import Numlib.Analysis.Fourier.CosineBasis
+import Numlib.Analysis.Fourier.Series.CosineBasis
 import Numlib.Analysis.InnerProductSpace.Coercive
 import Numlib.Analysis.InnerProductSpace.Energy
 import Numlib.Analysis.InnerProductSpace.WeakCompactness
-import Numlib.Projection.Basic
-import Numlib.Projection.Optimality
-import Numlib.Variational.Forms
-import Numlib.Variational.EllipticInterval
-import Numlib.Variational.Galerkin
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Optimality
+import Numlib.Analysis.Variational.Forms.Basic
+import Numlib.Analysis.PDE.Elliptic.EllipticInterval
+import Numlib.Analysis.Variational.Galerkin.Basic
 import NumlibSurface.AtkinsonHan.Chapter08.Section03
 
 /-!
@@ -28,7 +28,7 @@ form it is equivalent to the minimization of the energy $E(v) = \frac12 a(v, v) 
 $V_N$ (the Ritz formulation (9.1.6)–(9.1.8)). Céa's inequality (Proposition 9.1.3) bounds the error
 by $\|u - u_N\| \le (M / c_0) \inf_{v \in V_N} \|u - v\|$, and Corollary 9.1.4 gives convergence for
 an increasing sequence of trial spaces with dense union. The abstract results specialize
-`IsGalerkinSolution` of `Numlib.Variational.Galerkin`.
+`IsGalerkinSolution` of `Numlib.Analysis.Variational.Galerkin.Basic`.
 
 Examples 9.1.1 and 9.1.2 apply the method to $-u'' = f$ on $(0, 1)$ with $u(0) = u(1) = 0$, posed
 weakly on $H_0^1(0, 1)$ with $a(u, v) = \int_0^1 u' v' \, dx$ and $\ell(v) = \int_0^1 f v \, dx$.
@@ -36,9 +36,9 @@ Example 9.1.1 uses the trial space $V_N = \operatorname{span}\{x^i (1 - x) : 1 \
 Example 9.1.2 uses $V_N = \operatorname{span}\{\sin(i \pi x) : 1 \le i \le N\}$, whose basis is
 orthogonal for $a$, so that the Galerkin solution is the kernel approximation (9.1.10). The examples
 use `SobolevIntervalZero` of `Numlib.Analysis.Sobolev.Interval` and `EllipticInterval.form` of
-`Numlib.Variational.EllipticInterval`. The exercises give the stiffness matrix properties (Exercise
-9.1.2), the sine expansion of the Green kernel (Exercise 9.1.3), and a second existence proof for
-(9.1.1) through the Galerkin method (Exercise 9.1.4).
+`Numlib.Analysis.PDE.Elliptic.EllipticInterval`. The exercises give the stiffness matrix properties
+(Exercise 9.1.2), the sine expansion of the Green kernel (Exercise 9.1.3), and a second existence
+proof for (9.1.1) through the Galerkin method (Exercise 9.1.4).
 
 ## Main definitions
 
@@ -106,10 +106,10 @@ use `SobolevIntervalZero` of `Numlib.Analysis.Sobolev.Interval` and `EllipticInt
 
 ## Deviations from the source
 
-* **Equations (9.1.4) and (9.1.8), Proposition 9.1.3 and Corollary 9.1.4** (scope).
-  The Galerkin predicate and pointwise error estimates allow a subspace of any dimension.
-  The convergence corollary takes the sequence of Galerkin solutions as given and needs
-  nestedness and density. Finite dimensionality is used separately to obtain those solutions.
+* **Equations (9.1.4) and (9.1.8), Proposition 9.1.3 and Corollary 9.1.4** (scope). The Galerkin
+  predicate and pointwise error estimates allow a subspace of any dimension. The convergence
+  corollary takes the sequence of Galerkin solutions as given and needs nestedness and density.
+  Finite dimensionality is used separately to obtain those solutions.
 * **Example 9.1.1** (correction). With the indexing of the source, the displayed formula for the
   stiffness matrix entries is off by one; it holds for the basis indexed from $0$. See
   `AtkinsonHan.Chapter09.example_9_1_1`.

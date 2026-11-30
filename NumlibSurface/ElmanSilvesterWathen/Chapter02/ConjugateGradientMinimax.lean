@@ -3,14 +3,14 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
-import Numlib.Approximation.FiniteMinimaxPolynomial
+import Numlib.Approximation.Polynomial.FiniteMinimaxPolynomial
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 
 /-!
-# The conjugate gradient spectral minimax bound
+# Elman, Silvester and Wathen, Chapter 2: The conjugate gradient spectral minimax bound
 
-Equations (2.11)–(2.12) of [elman2014finite] bound the error by a normalized
-polynomial minimax value on the spectrum, or on a real interval containing it.
+Equations (2.11)–(2.12) of [elman2014finite] bound the error by a normalized polynomial minimax
+value on the spectrum, or on a real interval containing it.
 -/
 
 namespace ElmanSilvesterWathen.Chapter02

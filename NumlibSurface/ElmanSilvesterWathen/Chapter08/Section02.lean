@@ -5,36 +5,41 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import Mathlib.MeasureTheory.Function.Holder
-import Numlib.Analysis.Sobolev.EmbeddingDomain
+import Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain
 import Numlib.Analysis.Sobolev.Compactness
 import Numlib.Analysis.Normed.Operator.Compact.Banach
-import Numlib.Nonlinear.Newton
+import Numlib.NumericalAnalysis.Nonlinear.Newton
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
 /-!
-# Weak steady Navier–Stokes equations
+# Elman, Silvester and Wathen, Section 8.2: Weak formulation and linearization
 
-The scalar Sobolev embedding supplies the two (L^4) factors of the convection
-form, leaving the differentiated factor in (L^2). The boundary flux identity
-is established for (C^1) fields using the surface measure and normal in
-`BoundaryData`.
+The scalar Sobolev embedding supplies the two (L^4) factors of the convection form, leaving the
+differentiated factor in (L^2). The boundary flux identity is established for (C^1) fields using the
+surface measure and normal in `BoundaryData`. This material accompanies Chapter 8 of
+[elman2014finite].
 
-## Scope
+## Implementation notes
 
-* The mixed weak equations use essential velocity traces and zero prescribed natural
-  traction. The divergence equation tests the entire scalar (L^2) space.
-* The classical flux identity uses full-boundary surface measure. The extension to
-  general Sobolev traces and the resulting full Dirichlet frozen coercivity are pending.
-* The residual and correction equations use the same affine essential traces as
-  the weak problem. Picard's correction is equivalent to a weak Oseen solve.
-* Rellich compactness of the scalar embedding gives compactness of the physical
-  convection derivative, with the test slot handled by the Banach adjoint.
-* The mixed Newton chart identifies the Fréchet derivative on a chosen pressure
-  gauge. Local convergence uses a bounded derivative inverse. Strict smallness
-  gives a Picard velocity estimate for a supplied solution and Oseen trajectory.
-* `Chapter08.StrongToWeak` gives the classical-to-weak implication with the
-  viscosity-scaled traction. The companion modules give strict small-data existence
-  and uniqueness through the non-strict threshold. Pressure convergence for Picard remains open.
+* The mixed weak equations use essential velocity traces and zero prescribed natural traction. The
+  divergence equation tests the entire scalar (L^2) space.
+* The classical flux identity uses full-boundary surface measure. The extension to general Sobolev
+  traces and the resulting full Dirichlet frozen coercivity are pending.
+* The residual and correction equations use the same affine essential traces as the weak problem.
+  Picard's correction is equivalent to a weak Oseen solve.
+* Rellich compactness of the scalar embedding gives compactness of the physical convection
+  derivative, with the test slot handled by the Banach adjoint.
+* The mixed Newton chart identifies the Fréchet derivative on a chosen pressure gauge. Local
+  convergence uses a bounded derivative inverse. Strict smallness gives a Picard velocity estimate
+  for a supplied solution and Oseen trajectory.
+* `Chapter08.StrongToWeak` gives the classical-to-weak implication with the viscosity-scaled
+  traction. The companion modules give strict small-data existence and uniqueness through the
+  non-strict threshold. Pressure convergence for Picard remains open.
+
+## Not formalized
+
+* **Section 8.2, arbitrary-wind Oseen initialization and additional step-flow results.** These
+  require control of the solenoidal Oseen kernel and regularity at reentrant corners.
 -/
 
 noncomputable section

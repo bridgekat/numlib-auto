@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.CG
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG
 
 /-!
 # Nonlinear conjugate gradient methods
@@ -19,10 +19,11 @@ $\|g_{k+1}\|^2 / \|g_k\|^2$ or the Polak–Ribière coefficient $\langle g_{k+1}
 
 The main result is that on the quadratic $f(x) = \frac12 \langle Ax, x \rangle - \langle b, x
 \rangle$ with $A$ symmetric and coercive, with exact line searches, both choices of $\beta$ give
-exactly the iterates of the linear conjugate gradient method of `Numlib.Krylov.CG`. The points
-agree, the gradients are the negated residuals, and the search directions agree. Therefore all
-results proved for linear conjugate gradients (finite termination, the expanding subspace property,
-the rate in $\sqrt{\kappa}$) apply to these methods on a quadratic.
+exactly the iterates of the linear conjugate gradient method of
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG`. The points agree, the gradients are the negated
+residuals, and the search directions agree. Therefore all results proved for linear conjugate
+gradients (finite termination, the expanding subspace property, the rate in $\sqrt{\kappa}$) apply
+to these methods on a quadratic.
 
 ## Main definitions
 
@@ -55,10 +56,11 @@ consecutive residuals are orthogonal. No invariant of linear conjugate gradients
 ## Implementation notes
 
 * The linear theory is not repeated here. Exact steps along a direction, steepest descent and the
-  Kantorovich inequality are in `Numlib.Projection.OneDimensional`, and conjugate directions are in
-  `Numlib.Projection.ConjugateDirection`.
+  Kantorovich inequality are in `Numlib.NumericalAnalysis.LinearAlgebra.Projection.OneDimensional`,
+  and conjugate directions are in
+  `Numlib.NumericalAnalysis.LinearAlgebra.Projection.ConjugateDirection`.
 * The method is stated on a real inner product space, with the gradient given as data $g : E \to E$,
-  as in `Numlib.Analysis.Convex.Gateaux`. The gradient of the quadratic is $Ax - b$ by
+  as in `Numlib.Analysis.Convex.Function.Gateaux`. The gradient of the quadratic is $Ax - b$ by
   `hasGradientAt_energyFunctional`.
 * The step length is a rule `α : NonlinearCG.State E → ℝ`, so that exact line searches, Armijo–Wolfe
   searches and the quadratic case are all instances.

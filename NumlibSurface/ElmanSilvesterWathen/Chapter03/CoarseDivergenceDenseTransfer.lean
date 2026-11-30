@@ -4,7 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.CoarsePressureFlux
 
-/-! # Coarse divergence tests from a dense velocity class -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Coarse divergence tests from a dense velocity class
+
+This module accompanies Chapter 3 of [elman2014finite]. It suffices to construct the
+divergence-preserving velocity transfer on a dense test class. Approximating the continuous witness
+and scaling by two still gives a uniform coarse-pressure divergence test.
+-/
 
 open MeasureTheory TopologicalSpace Set
 open ContinuousLinearMap

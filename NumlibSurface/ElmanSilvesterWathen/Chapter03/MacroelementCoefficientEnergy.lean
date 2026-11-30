@@ -5,7 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementAveragingFluxBound
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementFluxOverlap
 
-/-! # Total energy of the flux correction coefficients -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Total energy of the flux correction coefficients
+
+This module accompanies Chapter 3 of [elman2014finite]. The squared normal correction coefficients
+are bounded by the total squared fine-cell derivative bounds with a constant depending only on the
+aspect cap.
+-/
 
 open EuclideanSpace MeasureTheory TopologicalSpace
 

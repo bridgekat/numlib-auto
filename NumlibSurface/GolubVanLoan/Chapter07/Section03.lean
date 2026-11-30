@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.SingularValues
-import Numlib.Eigen.InvariantSubspace
-import Numlib.Eigen.PowerMethod
-import Numlib.Eigen.QRAlgorithm
+import Numlib.LinearAlgebra.Eigenspace.InvariantSubspace
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm
 import Numlib.LinearAlgebra.Matrix.LU
 import NumlibSurface.GolubVanLoan.Chapter07.Section02
 
@@ -23,10 +23,11 @@ proves Lemma 7.3.2 and Theorem 7.3.1 with the displays (7.3.18)–(7.3.26).
 Theorem 7.3.1, the convergence bound of orthogonal iteration, is false as printed.
 `GolubVanLoan.Chapter07.theorem_7_3_1_counterexample` gives a counterexample, and
 `GolubVanLoan.Chapter07.theorem_7_3_1` states a corrected version. The proofs specialize the
-backbone modules `Numlib.Eigen.PowerMethod` (the iterates `Krylov.powerIterate` and their rates),
-`Numlib.Eigen.QRAlgorithm` (the predicates `Matrix.IsShiftedQrStep` and
-`Matrix.IsOrthogonalIterationStep`), `Numlib.Eigen.InvariantSubspace` (Lemma 7.3.2 and the dominant
-invariant subspace) and `Numlib.LinearAlgebra.Matrix.Sylvester` (the separation `Matrix.sep`).
+backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod` (the iterates
+`Krylov.powerIterate` and their rates), `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm`
+(the predicates `Matrix.IsShiftedQrStep` and `Matrix.IsOrthogonalIterationStep`),
+`Numlib.LinearAlgebra.Eigenspace.InvariantSubspace` (Lemma 7.3.2 and the dominant invariant
+subspace) and `Numlib.LinearAlgebra.Matrix.Spectrum.Sylvester` (the separation `Matrix.sep`).
 
 ## Main definitions
 
@@ -101,30 +102,28 @@ invariant subspace) and `Numlib.LinearAlgebra.Matrix.Sylvester` (the separation 
 ## Deviations from the source
 
 * **§7.3.2, dominant invariant subspace** (generalization). The diagonal blocks may be arbitrary
-  matrices with strictly separated spectral moduli. Disjoint spectra alone suffice to identify
-  the leading span with a sum of generalized eigenspaces. See
+  matrices with strictly separated spectral moduli. Disjoint spectra alone suffice to identify the
+  leading span with a sum of generalized eigenspaces. See
   `GolubVanLoan.Chapter07.dominantInvariantSubspace_unique` and
   `GolubVanLoan.Chapter07.span_leading_schurVectors_eq`.
-* **Equations (7.3.1)–(7.3.2)** (generalization). The similarity identity allows arbitrary
-  second factors $R_k$. See `GolubVanLoan.Chapter07.equation_7_3_2`.
+* **Equations (7.3.1)–(7.3.2)** (generalization). The similarity identity allows arbitrary second
+  factors $R_k$. See `GolubVanLoan.Chapter07.equation_7_3_2`.
 * **Equations (7.3.3), (7.3.5) and §7.3.1** (generalization). The power method also accepts real
   matrices and defines a zero iterate when normalization encounters zero. The rate assumes an
-  eigenvector expansion of the initial vector and allows any bound on the nondominant moduli.
-  The backward error gives a minimum over perturbations. See
-  `GolubVanLoan.Chapter07.powerMethod`, `GolubVanLoan.Chapter07.equation_7_3_5`,
-  `GolubVanLoan.Chapter07.powerMethod_dist` and
+  eigenvector expansion of the initial vector and allows any bound on the nondominant moduli. The
+  backward error gives a minimum over perturbations. See `GolubVanLoan.Chapter07.powerMethod`,
+  `GolubVanLoan.Chapter07.equation_7_3_5`, `GolubVanLoan.Chapter07.powerMethod_dist` and
   `GolubVanLoan.Chapter07.powerMethod_backwardError`.
 * **Equation (7.3.6) and §7.3.2** (reading). The iterate predicate records the QR sequence,
-  including the empty-width case. The range theorem assumes full column rank of $A^kQ_0$ and
-  gives first-column agreement with power iteration up to a unit-modulus phase. See
+  including the empty-width case. The range theorem assumes full column rank of $A^kQ_0$ and gives
+  first-column agreement with power iteration up to a unit-modulus phase. See
   `GolubVanLoan.Chapter07.orthogonalIteration` and
   `GolubVanLoan.Chapter07.orthogonalIteration_range`.
-* **Equations (7.3.23)–(7.3.25)** (generalization). The factor bound accepts any square factor
-  with $GG^H=I+XX^H$. The invariant-subspace theorem also gives the complementary right
-  identity. See `GolubVanLoan.Chapter07.equation_7_3_24` and
-  `GolubVanLoan.Chapter07.equation_7_3_25`.
-* **Equation (7.3.26)** (typo). The displayed definition of $Z$ has $r$ columns. The source
-  labels it as $n$ by $n-r$. See `GolubVanLoan.Chapter07.equation_7_3_26`.
+* **Equations (7.3.23)–(7.3.25)** (generalization). The factor bound accepts any square factor with
+  $GG^H=I+XX^H$. The invariant-subspace theorem also gives the complementary right identity. See
+  `GolubVanLoan.Chapter07.equation_7_3_24` and `GolubVanLoan.Chapter07.equation_7_3_25`.
+* **Equation (7.3.26)** (typo). The displayed definition of $Z$ has $r$ columns. The source labels
+  it as $n$ by $n-r$. See `GolubVanLoan.Chapter07.equation_7_3_26`.
 * **Theorem 7.3.1** (correction). The printed bound is false. The theorem assumes
   $\operatorname{dist}(D_r(A^H), \operatorname{ran}(Q_0)) < 1$ in place of (7.3.9) and has this
   distance in the denominator. See `GolubVanLoan.Chapter07.theorem_7_3_1` and

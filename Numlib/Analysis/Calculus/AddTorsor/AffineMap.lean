@@ -22,7 +22,7 @@ point with derivative $\vec T$. Moreover, the linear part of $T^{-1}$ is $\vec T
 
 Mathlib has `ContinuousAffineMap.contDiff`, but no statement of the derivative of an affine map.
 These three facts are what a change of variables along a rigid motion of $\mathbb{R}^N$ needs, as in
-the boundary charts of `Numlib.Analysis.Sobolev.Boundary.GraphMeasure`.
+the boundary charts of `Numlib.Analysis.Sobolev.Boundary.Lipschitz.GraphMeasure`.
 
 ## Main results
 

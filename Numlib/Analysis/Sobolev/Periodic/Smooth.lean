@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.Periodic
-import Numlib.Analysis.Fourier.TrigonometricBasis
+import Numlib.Analysis.Calculus.Deriv.Periodic
+import Numlib.Analysis.Fourier.Series.TrigonometricBasis
 import Numlib.Analysis.Sobolev.Periodic
 
 /-!
@@ -23,9 +23,9 @@ $(2\pi)^{-1/2} \|f\|_s$ for the classical norm $\|f\|_s^2 = \sum_{k \le s} \|f^{
 
 With `PeriodicSobolev.norm_intervalIntegral_sub_trapezoidSum_le`, this gives the spectral accuracy
 of the trapezoidal rule for smooth periodic functions. With the aliasing bounds of
-`Numlib.Analysis.Fourier.Aliasing`, it gives the error estimates for trigonometric interpolation in
-the classical norm of [quarteroni2000numerical], §10.9. The expression of the classical norm through
-the Fourier coefficients is Theorem 7.5.2 of [han2009theoretical].
+`Numlib.Analysis.Fourier.Finite.Aliasing`, it gives the error estimates for trigonometric
+interpolation in the classical norm of [quarteroni2000numerical], §10.9. The expression of the
+classical norm through the Fourier coefficients is Theorem 7.5.2 of [han2009theoretical].
 
 ## Main definitions
 

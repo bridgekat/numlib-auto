@@ -10,10 +10,10 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.LinearAlgebra.Matrix.ToLin
-import Numlib.Analysis.Calculus.Taylor
+import Numlib.Analysis.Calculus.Deriv.Taylor
 import Numlib.Analysis.Convex.Extremum.Lagrangian
 import Numlib.Analysis.Convex.Function
-import Numlib.Analysis.Convex.Gateaux
+import Numlib.Analysis.Convex.Function.Gateaux
 import Numlib.Analysis.Convex.LinearInequalities
 import Numlib.Analysis.Convex.Extremum.Program
 
@@ -25,7 +25,7 @@ finitely many equality constraints $h_i(x) = 0$, $i \in \iota$, and inequality c
 $g_j(x) \le 0$, $j \in \kappa$. It follows §7.3 of [quarteroni2000numerical], Chapter 12 of
 [nocedal2006numerical], and Chapters 1, 2 and 4 of Bertsekas, *Constrained Optimization and Lagrange
 Multiplier Methods*. The derivatives are given as data $f' : E \to (E \to_L \mathbb{R})$ and
-$h_i', g_j' : E \to (E \to_L \mathbb{R})$, as in `Numlib.Analysis.Convex.Gateaux`.
+$h_i', g_j' : E \to (E \to_L \mathbb{R})$, as in `Numlib.Analysis.Convex.Function.Gateaux`.
 
 The main results are the existence and uniqueness of Lagrange multipliers at a regular local
 minimizer, the second-order sufficient condition, the Karush–Kuhn–Tucker necessary conditions under
@@ -95,7 +95,7 @@ condition holds on the tangent cone (`IsLocalMinOn.hasFDerivWithinAt_nonneg`), a
 
 * The smooth theory of this file and the convex theory of `Numlib.Analysis.Convex.Extremum.Program`
   meet in two places. The sufficiency theorem `Constrained.isMinOn_of_lagrangian_convexOn` is the
-  tangent inequality of `Numlib.Analysis.Convex.Gateaux`, and the Slater theorem
+  tangent inequality of `Numlib.Analysis.Convex.Function.Gateaux`, and the Slater theorem
   `Constrained.exists_kkt_of_convexOn_of_slater` is restated from
   `ConvexAnalysis.exists_multipliers_of_slater_eq`.
 * Property 7.16 of [quarteroni2000numerical] states that the sequence of penalty minimizers

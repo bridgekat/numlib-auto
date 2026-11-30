@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Variational.EllipticInterval.MaximumPrinciple
+import Numlib.Analysis.PDE.Elliptic.EllipticInterval.MaximumPrinciple
 import NumlibSurface.Brezis.Chapter08.Section04
 
 /-!
@@ -21,7 +21,8 @@ $\|u\|_{L^\infty(I)} \le \|u\|_{L^\infty(\partial I)}$ when $f = 0$. Proposition
 bounds (35), $\inf_I f \le u \le \sup_I f$, for the Neumann problem, with the classical proof in
 Remark 27. Remark 28 gives the same bounds for the problem on $\mathbb{R}$ of Example 8.
 
-The proofs specialize the backbone module `Numlib.Variational.EllipticInterval.MaximumPrinciple`.
+The proofs specialize the backbone module
+`Numlib.Analysis.PDE.Elliptic.EllipticInterval.MaximumPrinciple`.
 
 ## Main results
 
@@ -66,13 +67,13 @@ The proofs specialize the backbone module `Numlib.Variational.EllipticInterval.M
   `Brezis.Chapter08.theorem_8_19`, `Brezis.Chapter08.proposition_8_21` and
   `Brezis.Chapter08.remark_8_28`.
 * **Theorem 8.19 and Corollary 8.20** (reading). The estimates apply to the continuous
-  representative on the closed interval, and the norm estimates are stated pointwise.
-  The alternative to (ii) uses any essential bound of $|f|$. See
-  `Brezis.Chapter08.theorem_8_19` and `Brezis.Chapter08.corollary_8_20_ii'`.
-* **Remarks 26 and 27** (reading and typo). The classical statements give the upper-bound
-  argument for a $C^2$ solution satisfying the closed-interval equation. In Remark 26 the identity
-  at a maximum follows from (32), cited in the source as (33). See
-  `Brezis.Chapter08.remark_8_26` and `Brezis.Chapter08.remark_8_27`.
+  representative on the closed interval, and the norm estimates are stated pointwise. The
+  alternative to (ii) uses any essential bound of $|f|$. See `Brezis.Chapter08.theorem_8_19` and
+  `Brezis.Chapter08.corollary_8_20_ii'`.
+* **Remarks 26 and 27** (reading and typo). The classical statements give the upper-bound argument
+  for a $C^2$ solution satisfying the closed-interval equation. In Remark 26 the identity at a
+  maximum follows from (32), cited in the source as (33). See `Brezis.Chapter08.remark_8_26` and
+  `Brezis.Chapter08.remark_8_27`.
 -/
 
 open Filter MeasureTheory Set TopologicalSpace EllipticInterval

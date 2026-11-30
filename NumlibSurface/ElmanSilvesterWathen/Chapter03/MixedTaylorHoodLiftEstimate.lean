@@ -5,7 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 
-/-! # Gradient error comparison with a discrete Stokes lift -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Gradient error comparison with a discrete Stokes lift
+
+This module accompanies Chapter 3 of [elman2014finite]. The Stokes Galerkin error is bounded in the
+velocity gradient and pressure norms by the error of its discrete lift and any discrete pressure
+approximant. The exact boundary trace can differ from its nodal interpolant.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

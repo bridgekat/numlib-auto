@@ -100,6 +100,7 @@ def basicSolution (A : Matrix m n 𝕜) (I : k → m) (J : k → n) (b : m → �
   basicInverse A I J *ᵥ b
 
 omit [Fintype n] [Fintype k] [DecidableEq n] [DecidableEq k] in
+/-- Multiplying a matrix on the left by the selector for rows $I$ selects those rows. -/
 @[simp]
 theorem minorRowSelector_mul (A : Matrix m n 𝕜) (I : k → m) :
     minorRowSelector I * A = A.submatrix I id := by
@@ -107,6 +108,7 @@ theorem minorRowSelector_mul (A : Matrix m n 𝕜) (I : k → m) :
     Matrix.one_submatrix_mul I (Equiv.refl m) A
 
 omit [Fintype m] [Fintype k] [DecidableEq m] [DecidableEq k] in
+/-- Multiplying a matrix on the right by the selector for columns $J$ selects those columns. -/
 @[simp]
 theorem mul_minorColumnSelector (A : Matrix m n 𝕜) (J : k → n) :
     A * minorColumnSelector J = A.submatrix id J := by

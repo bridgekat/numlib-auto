@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Numlib.LinearAlgebra.Matrix.QR
+import Numlib.LinearAlgebra.Matrix.Decomposition.QR
 
 /-!
 # Saad, Section 1.7: Orthogonal vectors and subspaces
@@ -21,7 +21,8 @@ The module proves that Algorithm 1.1 completes exactly when the $x_j$ are linear
 Algorithm 1.2 (modified Gram–Schmidt) computes the same $Q$ and $R$ as Algorithm 1.1 in exact
 arithmetic, the existence and uniqueness of the QR factorization, the properties of the Householder
 reflector, and that the Householder factorization agrees with the Gram–Schmidt factorization up to a
-unitary diagonal factor. The proofs specialize the backbone module `Numlib.LinearAlgebra.Matrix.QR`.
+unitary diagonal factor. The proofs specialize the backbone module
+`Numlib.LinearAlgebra.Matrix.Decomposition.QR`.
 
 ## Main definitions
 
@@ -72,27 +73,26 @@ unitary diagonal factor. The proofs specialize the backbone module `Numlib.Linea
 * Algorithm 1.2 is written out as the recursion `SaadSparse.Chapter01.modifiedGramSchmidt`, with the
   running vector `SaadSparse.Chapter01.mgsRun` and the coefficients
   `SaadSparse.Chapter01.modifiedGramSchmidtCoeff`.
-* Division by a vanishing norm gives zero at that step. The Lean recurrences are defined at
-  later steps as well, and the identities of the module apply to those values.
+* Division by a vanishing norm gives zero at that step. The Lean recurrences are defined at later
+  steps as well, and the identities of the module apply to those values.
 
 ## Deviations from the source
 
-* **Algorithms 1.1 and 1.2** (reading). The book stops at the first zero pivot. The recurrences
-  put a zero vector at that index and continue. See `SaadSparse.Chapter01.gramSchmidt_expansion`,
+* **Algorithms 1.1 and 1.2** (reading). The book stops at the first zero pivot. The recurrences put
+  a zero vector at that index and continue. See `SaadSparse.Chapter01.gramSchmidt_expansion`,
   `SaadSparse.Chapter01.modifiedGramSchmidt` and `SaadSparse.Chapter01.algorithm_1_2_eq`.
-* **Equation (1.19)** (generalization). The statement adds uniqueness with a positive real
-  diagonal in $R$. See `SaadSparse.Chapter01.equation_1_19`.
+* **Equation (1.19)** (generalization). The statement adds uniqueness with a positive real diagonal
+  in $R$. See `SaadSparse.Chapter01.equation_1_19`.
 * **Derivation of (1.22)** (typo). The book prints $\|x\|_1^2$ where $\|x\|_2^2$ is meant. See
   `SaadSparse.Chapter01.equation_1_22`.
-* **Equation (1.22)** (generalization and reading). The reflector uses a conjugate transpose and
-  can target any coordinate. The phase of a zero pivot is $1$. See
-  `SaadSparse.Chapter01.equation_1_22`.
+* **Equation (1.22)** (generalization and reading). The reflector uses a conjugate transpose and can
+  target any coordinate. The phase of a zero pivot is $1$. See `SaadSparse.Chapter01.equation_1_22`.
 * **Equation (1.25)** (typo). The book prints the axis entry $z_i = \beta + x_{ii}$, where
   $\beta + x_{kk}$, the pivot of step $k$, is meant. See
   `SaadSparse.Chapter01.householder_mulVec_apply_of_eq_zero`.
-* **Equations (1.27)–(1.28) and Algorithm 1.3** (reading). The surface gives the factorization
-  with a unitary factor. The individual reflectors and intermediate states are absent from its
-  statement. See `SaadSparse.Chapter01.equation_1_28`.
+* **Equations (1.27)–(1.28) and Algorithm 1.3** (reading). The surface gives the factorization with
+  a unitary factor. The individual reflectors and intermediate states are absent from its statement.
+  See `SaadSparse.Chapter01.equation_1_28`.
 * **§1.7, the leading identity columns** (generalization). A request for more than $n$ columns
   appends zero columns. See `SaadSparse.Chapter01.stdCols`.
 
@@ -100,8 +100,8 @@ unitary diagonal factor. The proofs specialize the backbone module `Numlib.Linea
 
 * **The difference between Algorithms 1.1 and 1.2 in floating-point arithmetic.** It belongs to a
   floating-point layer.
-* **Algorithm 1.3, the step-by-step program.** The declaration states the factorization that
-  results from the reduction.
+* **Algorithm 1.3, the step-by-step program.** The declaration states the factorization that results
+  from the reduction.
 -/
 
 open InnerProductSpace Matrix
@@ -120,7 +120,8 @@ local notation "𝔼" => EuclideanSpace 𝕜 (Fin n)
 ### Gram–Schmidt for an arbitrary index type
 
 Facts about `InnerProductSpace.gramSchmidt` that the section uses and that neither Mathlib nor the
-backbone module `Numlib.Analysis.InnerProductSpace.GramSchmidt` states. They hold for any
+backbone module `Numlib.Analysis.InnerProductSpace.Orthogonality.GramSchmidt` states. They hold for
+any
 well-ordered index type; the statements of the book below are their instances at `Fin r` and at `ℕ`.
 -/
 

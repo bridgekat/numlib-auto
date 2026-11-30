@@ -4,12 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Numlib.Analysis.Calculus.CurvilinearLaplacian
-import Numlib.Analysis.Sobolev.RemovableSingularity
+import Numlib.Analysis.Calculus.VectorField.CurvilinearLaplacian
+import Numlib.Analysis.Sobolev.WeakDeriv.RemovableSingularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleSquareTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.BoundaryLayerCompatibility
 
-/-! # Harmonic lifts of the two Dirichlet jumps in the tilted square problem -/
+/-!
+# Elman, Silvester and Wathen, Chapter 6: Harmonic lifts of the two Dirichlet jumps in the tilted square problem
+
+This module accompanies Chapter 6 of [elman2014finite]. The inlet jump has a bounded harmonic angle
+lift in the upper half-plane above the bottom edge, centered at the inflow jump $(0,-1)$.
+-/
 
 namespace ElmanSilvesterWathen.Chapter06
 

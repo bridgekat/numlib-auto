@@ -2,10 +2,17 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.LipschitzRegularOpen
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.RegularOpen
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletTaylorHoodRate
 
-/-! # Nonhomogeneous essential data in the enclosed Taylor–Hood estimate -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Nonhomogeneous essential data in the enclosed Taylor–Hood estimate
+
+This module accompanies Chapter 3 of [elman2014finite]. with prescribed velocity on the entire
+boundary of a bounded connected planar Lipschitz domain. The physical fitted rectangular Galerkin
+velocity uses the nodal lift of the specified trace, and the pressure uses the mean-zero gauge. The
+gradient and pressure errors are of order two under the aspect bound.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

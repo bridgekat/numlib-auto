@@ -21,8 +21,8 @@ the corrections at the interior nodes cancel, only the end correction
 $\frac{H^2}{12} (f'(a) - f'(b))$ remains, and the error has order $4$ in $H$, as Example 9.5
 observes. Exercise 9.9, cited there, compares (9.31) with the Simpson error (9.16).
 
-The backbone is the Hermite part of `Numlib.Approximation.NewtonCotes`: `Quadrature.hermiteBasisL`,
-`Quadrature.hermiteBasisM`, `Quadrature.hermiteQuadrature`,
+The backbone is the Hermite part of `Numlib.Approximation.Quadrature.NewtonCotes`:
+`Quadrature.hermiteBasisL`, `Quadrature.hermiteBasisM`, `Quadrature.hermiteQuadrature`,
 `Quadrature.integral_eq_hermiteQuadrature_of_degree_le`, `Quadrature.correctedTrapezoid`,
 `Quadrature.correctedTrapezoidSum` and their error theorems. The Hermite interpolant is
 `Hermite.interpolate x (fun _ => 1) f` of Chapter 8, and (9.28) is Example 8.6 read with the
@@ -68,10 +68,10 @@ normalization of the cardinal polynomials of the book.
   degree $2n+1$ without a sharpness statement.
 * **(9.31) and the composite error** (reading and extension). Smoothness is expressed on an open
   neighbourhood and the witness lies in the closed interval.
-  `QuarteroniSaccoSaleri.Chapter09.compositeCorrectedTrapezoidalError` gives an exact error
-  formula where the source discusses the fourth-order rate.
-* **Exercise 9.9** (scope). `QuarteroniSaccoSaleri.Chapter09.exercise_9_9` gives the signed
-  error ratio on polynomials of degree at most four, where the fourth derivative is constant.
+  `QuarteroniSaccoSaleri.Chapter09.compositeCorrectedTrapezoidalError` gives an exact error formula
+  where the source discusses the fourth-order rate.
+* **Exercise 9.9** (scope). `QuarteroniSaccoSaleri.Chapter09.exercise_9_9` gives the signed error
+  ratio on polynomials of degree at most four, where the fourth derivative is constant.
 * **Equation (9.32)** (correction). The source prints the end correction
   $\frac{(b - a)^2}{12} [f'(a) - f'(b)]$. On $m$ panels it is $\frac{H^2}{12} [f'(a) - f'(b)]$ with
   $H = (b - a)/m$. See `QuarteroniSaccoSaleri.Chapter09.equation_9_32`.

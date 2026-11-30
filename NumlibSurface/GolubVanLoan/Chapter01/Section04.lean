@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Fourier.SineCosineTransform
+import Numlib.Analysis.Fourier.Transform.SineCosineTransform
 import NumlibSurface.GolubVanLoan.Chapter01.Section03
 
 /-!
@@ -18,9 +18,10 @@ transforms through the FFT (Algorithms 1.4.2–1.4.3) compute them. Last, it def
 transform matrix $W_n$ of §1.4.3, proves its block factorization (1.4.13), and proves that the fast
 Haar transform (Algorithm 1.4.4) computes $y = W_n x$.
 
-The proofs specialize the backbone modules `Numlib.Analysis.Fourier.DFT` (the DFT matrix and its
-radix-2 splitting) and `Numlib.Analysis.Fourier.SineCosineTransform` (the sine and cosine transform
-matrices). This module also defines the rounded entrywise vector operations that later chapters use.
+The proofs specialize the backbone modules `Numlib.Analysis.Fourier.Finite.DFT` (the DFT matrix and
+its radix-2 splitting) and `Numlib.Analysis.Fourier.Transform.SineCosineTransform` (the sine and
+cosine transform matrices). This module also defines the rounded entrywise vector operations that
+later chapters use.
 
 ## Main definitions
 
@@ -87,10 +88,10 @@ matrices). This module also defines the rounded entrywise vector operations that
 
 ## Deviations from the source
 
-* **Equations (1.4.3), (1.4.4), and (1.4.8)** (reading). The transform definitions extend to
-  $m=0$. The sine transform and its matrix product are empty, and the cosine transform is the
-  identity on one entry. See `GolubVanLoan.Chapter01.dstTransform`,
-  `GolubVanLoan.Chapter01.dctTransform` and `GolubVanLoan.Chapter01.equation_1_4_8`.
+* **Equations (1.4.3), (1.4.4), and (1.4.8)** (reading). The transform definitions extend to $m=0$.
+  The sine transform and its matrix product are empty, and the cosine transform is the identity on
+  one entry. See `GolubVanLoan.Chapter01.dstTransform`, `GolubVanLoan.Chapter01.dctTransform` and
+  `GolubVanLoan.Chapter01.equation_1_4_8`.
 * **Algorithm 1.4.1, twiddle factors** (reading). The program forms powers by successive rounded
   products. See `GolubVanLoan.Chapter01.fftTwiddles`.
 * **Algorithms 1.4.2 and 1.4.3** (reading). The programs choose the radix-2 FFT, so $m$ is a power

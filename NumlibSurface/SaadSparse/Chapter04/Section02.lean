@@ -5,16 +5,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.LinearAlgebra.Matrix.IsDiag
-import Numlib.Eigen.Perturbation
+import Numlib.Analysis.Normed.Operator.Spectrum.Perturbation
 import Numlib.LinearAlgebra.Matrix.Complexify
-import Numlib.LinearAlgebra.Matrix.Hessenberg
-import Numlib.LinearAlgebra.Matrix.MMatrix
+import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
+import Numlib.LinearAlgebra.Matrix.Special.MMatrix
 import Numlib.LinearAlgebra.Sparse.Pattern
-import Numlib.Stationary.ConsistentlyOrdered
-import Numlib.Stationary.DiagDominant
-import Numlib.Stationary.RegularSplitting
-import Numlib.Stationary.SPD
-import Numlib.Stationary.Splitting
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.ConsistentlyOrdered
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.DiagDominant
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.RegularSplitting
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting
 import NumlibSurface.SaadSparse.Chapter01.Section08
 import NumlibSurface.SaadSparse.Chapter01.Section13
 import NumlibSurface.SaadSparse.Chapter04.Section01
@@ -38,9 +38,11 @@ theory (§4.2.4–4.2.5), it proves that SOR with $0 < \omega < 2$ converges exa
 definite $A$ (Theorem 4.10), treats Property A, consistent orderings and T-matrices (Definitions
 4.11 and 4.13, Propositions 4.12, 4.14 and 4.15), the relation between the eigenvalues of the SOR
 and Jacobi iteration matrices (Theorem 4.16), and the optimal relaxation parameter (4.47). The
-proofs specialize `Numlib.LinearAlgebra.Matrix.Complexify`, `Numlib.Stationary.DiagDominant`,
-`Numlib.Stationary.RegularSplitting`, `Numlib.Stationary.SPD` and
-`Numlib.Stationary.ConsistentlyOrdered`.
+proofs specialize `Numlib.LinearAlgebra.Matrix.Complexify`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.DiagDominant`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.RegularSplitting`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.ConsistentlyOrdered`.
 
 ## Main definitions
 
@@ -56,8 +58,8 @@ proofs specialize `Numlib.LinearAlgebra.Matrix.Complexify`, `Numlib.Stationary.D
   parts `SaadSparse.Chapter04.antiDiagL` and `SaadSparse.Chapter04.antiDiagU`.
 * Definition 4.13, `SaadSparse.Chapter04.IsConsistentlyOrdered`: a consistent ordering, as a
   labelling of the indices.
-* Example 4.2, `SaadSparse.Chapter04.IsTMatrix`: block tridiagonal matrices with diagonal
-  matrices as diagonal blocks.
+* Example 4.2, `SaadSparse.Chapter04.IsTMatrix`: block tridiagonal matrices with diagonal matrices
+  as diagonal blocks.
 
 ## Main results
 
@@ -175,14 +177,14 @@ proofs specialize `Numlib.LinearAlgebra.Matrix.Complexify`, `Numlib.Stationary.D
 * **Reading.** The optimal SOR parameter makes the real Jacobi spectrum, radius bound and nonempty
   size explicit. See `SaadSparse.Chapter04.equation_4_47`.
 
-* **Corollary 4.2** (generalization). The norm can be any submultiplicative norm on the real
-  matrix space, including norms outside the induced class of §1.5. See
+* **Corollary 4.2** (generalization). The norm can be any submultiplicative norm on the real matrix
+  space, including norms outside the induced class of §1.5. See
   `SaadSparse.Chapter04.corollary_4_2`.
 * **Definition 4.5** (reading). The book prints all three conditions with column sums, while the
   proofs of Theorems 4.6 and 4.9 use row sums. Both forms are stated. See
   `SaadSparse.Chapter04.definition_4_5_iff`.
-* **Theorem 4.10** (reading). The convergence criterion quantifies over the right-hand side as
-  well as the starting vector. See `SaadSparse.Chapter04.theorem_4_10_tendsto`.
+* **Theorem 4.10** (reading). The convergence criterion quantifies over the right-hand side as well
+  as the starting vector. See `SaadSparse.Chapter04.theorem_4_10_tendsto`.
 * **Theorem 4.16** (reading). The book uses the name $M_{SOR}$ for the SOR iteration matrix, while
   (4.26) uses it for the preconditioner. The two are named apart. See
   `SaadSparse.Chapter04.theorem_4_16_mp`.
@@ -191,8 +193,8 @@ proofs specialize `Numlib.LinearAlgebra.Matrix.Complexify`, `Numlib.Stationary.D
 
 * **The specific convergence factor of §4.2.1 for a general $d_0$.** The book derives it
   heuristically from the Jordan form.
-* **Theorem 4.9 for irreducible column diagonal dominance.** The irreducible case is stated with
-  the row sums used in the proof of the book.
+* **Theorem 4.9 for irreducible column diagonal dominance.** The irreducible case is stated with the
+  row sums used in the proof of the book.
 -/
 
 open Matrix

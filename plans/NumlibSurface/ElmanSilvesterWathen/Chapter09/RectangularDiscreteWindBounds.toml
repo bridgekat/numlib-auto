@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter09'
-
-[[node]]
-id = 'rectangularTensorSpace_essentialBounds'
-source = 'elman2014finite, Theorem 9.9, fitted Sobolev skew PCD spectrum'
-
-[[node]]
-id = 'stokesRectangleQ2Velocity_essentialWindBounds'
-source = 'elman2014finite, Theorem 9.9, fitted Sobolev skew PCD spectrum'

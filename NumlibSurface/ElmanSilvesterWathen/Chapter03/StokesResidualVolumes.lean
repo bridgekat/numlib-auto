@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ResidualLocalization
 
-/-! # Volume restriction for the Stokes variational forms -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Volume restriction for the Stokes variational forms
+
+This module accompanies Chapter 3 of [elman2014finite]. The velocity restriction from the fitted
+conforming space to a cell.
+-/
 
 open MeasureTheory SobolevMultiIndex TopologicalSpace
 open scoped ENNReal InnerProductSpace RealInnerProductSpace

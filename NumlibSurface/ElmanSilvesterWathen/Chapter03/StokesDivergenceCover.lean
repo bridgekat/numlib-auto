@@ -7,7 +7,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesBogovskiiRightInverse
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesPressureOverlap
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesZeroExtension
 
-/-! # Gluing physical divergence lifts across open overlaps -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Gluing physical divergence lifts across open overlaps
+
+This module accompanies Chapter 3 of [elman2014finite]. A finite-volume domain carries a bounded
+linear right inverse of weak divergence from mean-zero pressures to homogeneous velocities.
+-/
 
 open MeasureTheory Set TopologicalSpace
 open scoped ENNReal

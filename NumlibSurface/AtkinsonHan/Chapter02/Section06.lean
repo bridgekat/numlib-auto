@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.Normed.Module.RCLike.Basic
-import Numlib.IntegralEquations.L2Kernel
+import Numlib.Analysis.IntegralEquations.L2Kernel
 
 /-!
 # Atkinson and Han, Section 2.6: Adjoint operators
@@ -21,7 +21,7 @@ The example of the section is the integral operator of a square-integrable kerne
 whose adjoint is the integral operator of the transposed kernel.
 
 The adjoint is Mathlib's `ContinuousLinearMap.adjoint`. The integral operator is the backbone's
-`IntegralOperator.l2KernelCLM` of `Numlib.IntegralEquations.L2Kernel`.
+`IntegralOperator.l2KernelCLM` of `Numlib.Analysis.IntegralEquations.L2Kernel`.
 
 ## Main results
 

@@ -20,7 +20,7 @@ minimal norm is $A^T (A A^T)^{-1} b$, and it can be computed from a QR factoriza
 
 The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.LeastSquares` (least-squares
 solutions, the normal equations, the QR method and the solution of least norm) and
-`Numlib.LinearAlgebra.Matrix.SVD` (the pseudoinverse `Matrix.pinv`).
+`Numlib.LinearAlgebra.Matrix.Decomposition.SVD` (the pseudoinverse `Matrix.pinv`).
 
 ## Main definitions
 

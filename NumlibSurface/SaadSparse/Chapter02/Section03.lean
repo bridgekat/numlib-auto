@@ -7,7 +7,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Numlib.LinearAlgebra.Matrix.Assembly
-import Numlib.Variational.Galerkin
+import Numlib.Analysis.Variational.Galerkin.Basic
 
 /-!
 # Saad, Section 2.3: The finite element method
@@ -19,9 +19,10 @@ is the linear system $A\xi = b$ of (2.44), with the stiffness matrix
 $\alpha_{ij} = a(\phi_j, \phi_i)$ and the load vector $\beta_i = (f, \phi_i)$. The module proves
 this, the symmetry and the positive definiteness of the stiffness matrix, the singularity of the
 pure Neumann system, the assembly $A = \sum_e P_e A_{K_e} P_e^T$ of (2.45), the unassembled
-matrix–vector product (2.46), and Example 2.1. The proofs specialize `Numlib.Variational.Galerkin`
-and `Numlib.LinearAlgebra.Matrix.Assembly`. It also defines the energy form $a(u, v) = \int_\Omega
-\nabla u \cdot \nabla v \, dx$ and proves that it is bilinear and symmetric.
+matrix–vector product (2.46), and Example 2.1. The proofs specialize
+`Numlib.Analysis.Variational.Galerkin.Basic` and `Numlib.LinearAlgebra.Matrix.Assembly`. It also
+defines the energy form $a(u, v) = \int_\Omega \nabla u \cdot \nabla v \, dx$ and proves that it is
+bilinear and symmetric.
 
 The analytic and geometric half of the section is not formalized, because Mathlib lacks the boundary
 theory that it needs. Every statement below takes as a hypothesis what the missing geometry would
@@ -79,28 +80,25 @@ state (2.41) and to build $V_h$, not to run an argument.
 * **§2.3, energy form, symmetry and bilinearity** (generalization and reading). The integral is over
   a measured real Hilbert space. The linearity theorem uses classical gradients and assumes
   differentiability and integrability explicitly. See `SaadSparse.Chapter02.energyForm`,
-  `SaadSparse.Chapter02.energyForm_symm` and
-  `SaadSparse.Chapter02.energyForm_bilinear`.
-* **Equation (2.44) and the element stiffness matrix** (generalization). The trial function
-  enters the first slot of a possibly nonsymmetric form. The load can be any bounded linear
-  functional. See `SaadSparse.Chapter02.stiffnessMatrix`,
-  `SaadSparse.Chapter02.stiffnessMatrix_apply`, `SaadSparse.Chapter02.loadVector`,
-  `SaadSparse.Chapter02.equation_2_44`,
-  `SaadSparse.Chapter02.stiffnessMatrix_mulVec_apply` and
-  `SaadSparse.Chapter02.elementMatrix`.
-* **§2.3, stiffness matrix identities** (generalization). The symmetry claim allows any
-  symmetric form and any family. The quadratic-form identity extends to two coefficient
-  vectors. See `SaadSparse.Chapter02.stiffness_isSymm` and
+  `SaadSparse.Chapter02.energyForm_symm` and `SaadSparse.Chapter02.energyForm_bilinear`.
+* **Equation (2.44) and the element stiffness matrix** (generalization). The trial function enters
+  the first slot of a possibly nonsymmetric form. The load can be any bounded linear functional. See
+  `SaadSparse.Chapter02.stiffnessMatrix`, `SaadSparse.Chapter02.stiffnessMatrix_apply`,
+  `SaadSparse.Chapter02.loadVector`, `SaadSparse.Chapter02.equation_2_44`,
+  `SaadSparse.Chapter02.stiffnessMatrix_mulVec_apply` and `SaadSparse.Chapter02.elementMatrix`.
+* **§2.3, stiffness matrix identities** (generalization). The symmetry claim allows any symmetric
+  form and any family. The quadratic-form identity extends to two coefficient vectors. See
+  `SaadSparse.Chapter02.stiffness_isSymm` and
   `SaadSparse.Chapter02.dotProduct_stiffnessMatrix_mulVec`.
-* **§2.3, positive definiteness and Neumann singularity** (reading). The algebraic results
-  take coercivity and annihilation of the basis sum, respectively, as hypotheses.
-  See `SaadSparse.Chapter02.stiffness_posDef` and `SaadSparse.Chapter02.neumann_not_isUnit`.
-* **Equations (2.45)–(2.46)** (generalization). Arbitrary element forms satisfy the assembly
-  and product formulas under the source's splitting and support properties.
-  See `SaadSparse.Chapter02.gramMatrix_eq_sum`, `SaadSparse.Chapter02.equation_2_45` and
+* **§2.3, positive definiteness and Neumann singularity** (reading). The algebraic results take
+  coercivity and annihilation of the basis sum, respectively, as hypotheses. See
+  `SaadSparse.Chapter02.stiffness_posDef` and `SaadSparse.Chapter02.neumann_not_isUnit`.
+* **Equations (2.45)–(2.46)** (generalization). Arbitrary element forms satisfy the assembly and
+  product formulas under the source's splitting and support properties. See
+  `SaadSparse.Chapter02.gramMatrix_eq_sum`, `SaadSparse.Chapter02.equation_2_45` and
   `SaadSparse.Chapter02.equation_2_46`.
-* **Example 2.1** (reading). The filled positions in Figure 2.8 indicate where entries can
-  be nonzero. See `SaadSparse.Chapter02.example_2_1`.
+* **Example 2.1** (reading). The filled positions in Figure 2.8 indicate where entries can be
+  nonzero. See `SaadSparse.Chapter02.example_2_1`.
 
 ## Not formalized
 

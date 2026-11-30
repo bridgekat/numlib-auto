@@ -5,17 +5,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ResidualLocalization
 
 /-!
-# Rectangular Poisson bubble correction
+# Elman, Silvester and Wathen, Chapter 1: Rectangular Poisson bubble correction
 
-Equations (1.94)–(1.97) in §1.5.2 of [elman2014finite] use the center and
-selected edge-midpoint shapes of the physical tensor-product $Q_2$ element.
-The volume datum is the mean of the $Q_1$ cell residual. The edge datum
-uses the corrected natural sign of the physical residual identity.
+Equations (1.94)–(1.97) in §1.5.2 of [elman2014finite] use the center and selected edge-midpoint
+shapes of the physical tensor-product $Q_2$ element. The volume datum is the mean of the $Q_1$ cell
+residual. The edge datum uses the corrected natural sign of the physical residual identity.
 
 ## Not formalized
 
-The mesh-uniform reliability and local efficiency estimates require
-separate quasi-interpolation and patch bounds.
+The mesh-uniform reliability and local efficiency estimates require separate quasi-interpolation and
+patch bounds.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

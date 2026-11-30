@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Data.Rat.Floor
-import Numlib.FloatingPoint.InnerProduct
-import Numlib.FloatingPoint.System
+import Numlib.NumericalAnalysis.FloatingPoint.InnerProduct
+import Numlib.NumericalAnalysis.FloatingPoint.System
 import NumlibSurface.GolubVanLoan.Chapter01.Section02
 import NumlibSurface.GolubVanLoan.Chapter02.Section06
 
@@ -26,9 +26,10 @@ the saxpy and the outer product update (2.7.17)–(2.7.18), and of matrix multip
 (2.7.19)–(2.7.20), proves the backward error form of the $2 \times 2$ triangular product of §2.7.9,
 and analyses the ideal equation solver (2.7.21)–(2.7.22).
 
-The proofs specialize the backbone modules `Numlib.FloatingPoint.Model`,
-`Numlib.FloatingPoint.System` and `Numlib.FloatingPoint.InnerProduct`, and
-`Numlib.Analysis.Matrix.OperatorNorm` for the bounds in norms.
+The proofs specialize the backbone modules `Numlib.NumericalAnalysis.FloatingPoint.Model`,
+`Numlib.NumericalAnalysis.FloatingPoint.System` and
+`Numlib.NumericalAnalysis.FloatingPoint.InnerProduct`, and `Numlib.Analysis.Matrix.OperatorNorm` for
+the bounds in norms.
 
 ## Main definitions
 
@@ -115,35 +116,35 @@ The proofs specialize the backbone modules `Numlib.FloatingPoint.Model`,
 
 ## Deviations from the source
 
-* **Section 2.7.2, rounding to nearest** (generalization). The error bound includes both tie
-  choices and every real value at least as close as any normalized double.
-  See `GolubVanLoan.Chapter02.ieeeDouble_round_nearest`.
-* **Equations (2.7.4) and (2.7.6)** (reading). The concrete rounding and arithmetic use
-  unbounded exponents. Equation (2.7.6) takes its operands from the normalized set with zero.
-  See `GolubVanLoan.Chapter02.equation_2_7_4_system` and `GolubVanLoan.Chapter02.equation_2_7_6`.
-* **Equation (2.7.5)** (reading). The gap above $1$ requires an exponent range containing the
-  binade of $1$ and at least two digits. See `GolubVanLoan.Chapter02.equation_2_7_5`.
+* **Section 2.7.2, rounding to nearest** (generalization). The error bound includes both tie choices
+  and every real value at least as close as any normalized double. See
+  `GolubVanLoan.Chapter02.ieeeDouble_round_nearest`.
+* **Equations (2.7.4) and (2.7.6)** (reading). The concrete rounding and arithmetic use unbounded
+  exponents. Equation (2.7.6) takes its operands from the normalized set with zero. See
+  `GolubVanLoan.Chapter02.equation_2_7_4_system` and `GolubVanLoan.Chapter02.equation_2_7_6`.
+* **Equation (2.7.5)** (reading). The gap above $1$ requires an exponent range containing the binade
+  of $1$ and at least two digits. See `GolubVanLoan.Chapter02.equation_2_7_5`.
 * **Equation (2.7.6)** (generalization). The arithmetic bound applies to every real binary
   operation. See `GolubVanLoan.Chapter02.equation_2_7_6`.
-* **Equation (2.7.12)** (reading and generalization). The dot product bound has explicit
-  coefficient $\gamma_n$ when $nu<1$. A second bound allows inexact addition of the first
-  product to zero and uses $\gamma_{n+1}$. See `GolubVanLoan.Chapter02.equation_2_7_12`.
-* **Equations (2.7.17) and (2.7.18)** (reading). The remainder is an explicit quadratic term
-  in the unit roundoff. See `GolubVanLoan.Chapter02.equation_2_7_17` and
+* **Equation (2.7.12)** (reading and generalization). The dot product bound has explicit coefficient
+  $\gamma_n$ when $nu<1$. A second bound allows inexact addition of the first product to zero and
+  uses $\gamma_{n+1}$. See `GolubVanLoan.Chapter02.equation_2_7_12`.
+* **Equations (2.7.17) and (2.7.18)** (reading). The remainder is an explicit quadratic term in the
+  unit roundoff. See `GolubVanLoan.Chapter02.equation_2_7_17` and
   `GolubVanLoan.Chapter02.equation_2_7_18`.
-* **Equations (2.7.19) and (2.7.20), and the nonnegative product bound in §2.7.10** (reading).
-  The coefficient is $\gamma_r$ when $ru<1$, where $r$ is the inner dimension. The norm and
-  nonnegative product bounds use dot product multiplication.
-  See `GolubVanLoan.Chapter02.equation_2_7_19`, `GolubVanLoan.Chapter02.equation_2_7_19_saxpy`,
-  `GolubVanLoan.Chapter02.equation_2_7_19_outer`, `GolubVanLoan.Chapter02.equation_2_7_20` and
+* **Equations (2.7.19) and (2.7.20), and the nonnegative product bound in §2.7.10** (reading). The
+  coefficient is $\gamma_r$ when $ru<1$, where $r$ is the inner dimension. The norm and nonnegative
+  product bounds use dot product multiplication. See `GolubVanLoan.Chapter02.equation_2_7_19`,
+  `GolubVanLoan.Chapter02.equation_2_7_19_saxpy`, `GolubVanLoan.Chapter02.equation_2_7_19_outer`,
+  `GolubVanLoan.Chapter02.equation_2_7_20` and
   `GolubVanLoan.Chapter02.abs_sub_le_gamma_mul_abs_of_nonneg`.
-* **Section 2.7.9, triangular product** (reading). The backward error bounds use $\gamma_2$
-  when $2u<1$. See `GolubVanLoan.Chapter02.triangular_mul_two_backward`.
-* **Equation (2.7.21)** (reading). The result states the storage bounds. The perturbed
-  solution equation appears as a hypothesis in the next theorem.
-  See `GolubVanLoan.Chapter02.equation_2_7_21` and `GolubVanLoan.Chapter02.equation_2_7_22`.
-* **Equation (2.7.22)** (generalization). The estimate holds for all perturbations satisfying
-  the norm bounds. See `GolubVanLoan.Chapter02.equation_2_7_22`.
+* **Section 2.7.9, triangular product** (reading). The backward error bounds use $\gamma_2$ when
+  $2u<1$. See `GolubVanLoan.Chapter02.triangular_mul_two_backward`.
+* **Equation (2.7.21)** (reading). The result states the storage bounds. The perturbed solution
+  equation appears as a hypothesis in the next theorem. See `GolubVanLoan.Chapter02.equation_2_7_21`
+  and `GolubVanLoan.Chapter02.equation_2_7_22`.
+* **Equation (2.7.22)** (generalization). The estimate holds for all perturbations satisfying the
+  norm bounds. See `GolubVanLoan.Chapter02.equation_2_7_22`.
 
 ## Not formalized
 

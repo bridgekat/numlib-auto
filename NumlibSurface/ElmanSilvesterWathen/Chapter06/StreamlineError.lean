@@ -5,25 +5,22 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section03
 
 /-!
-# A priori streamline diffusion error
+# Elman, Silvester and Wathen, Chapter 6: A priori streamline diffusion error
 
-Section 6.4.1 of [elman2014finite] analyzes the streamline diffusion error for
-constant unit wind with full Dirichlet data. Near the Péclet threshold the
-viscous part of the energy supplies the directional control. At $h\ge4\epsilon$
-the streamline weight alone is also comparable to $h$. The Hessian factor
-is the seminorm of the particular exact solution. The fitted triangular $P_1$
-and axis-aligned rectangular $Q_1$ branches share the same comparison argument.
-Each uses an exact discrete Dirichlet lift and a single weight over its
-physical cells. The rectangular mesh uses a conforming triangular refinement
-for the traces.
+Section 6.4.1 of [elman2014finite] analyzes the streamline diffusion error for constant unit wind
+with full Dirichlet data. Near the Péclet threshold the viscous part of the energy supplies the
+directional control. At $h\ge4\epsilon$ the streamline weight alone is also comparable to $h$. The
+Hessian factor is the seminorm of the particular exact solution. The fitted triangular $P_1$ and
+axis-aligned rectangular $Q_1$ branches share the same comparison argument. Each uses an exact
+discrete Dirichlet lift and a single weight over its physical cells. The rectangular mesh uses a
+conforming triangular refinement for the traces.
 
 ## Deviations from the source
 
-* **Equation (6.58)** (correction). The planar Laplacian has an $L^2$ bound
-  by twice the weak Hessian seminorm. The unit constant fails for $u=x^2+y^2$.
-* **Remark 6.8** (reading). In the convention $P_h=h/(2\epsilon)$, the
-  crosswind scaling from the energy estimate is $\sqrt{2P_h}h$ times
-  the Hessian factor and the energy constant.
+* **Equation (6.58)** (correction). The planar Laplacian has an $L^2$ bound by twice the weak
+  Hessian seminorm. The unit constant fails for $u=x^2+y^2$.
+* **Remark 6.8** (reading). In the convention $P_h=h/(2\epsilon)$, the crosswind scaling from the
+  energy estimate is $\sqrt{2P_h}h$ times the Hessian factor and the energy constant.
 -/
 
 open MeasureTheory Set SobolevMultiIndex TopologicalSpace

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Convex.Indicator
+import Numlib.Analysis.Convex.Function.Indicator
 import Numlib.Analysis.Convex.Extremum.Minimum
 import Numlib.Analysis.Convex.Extremum.Prox
 import Numlib.Analysis.Convex.Subdifferential.Defs

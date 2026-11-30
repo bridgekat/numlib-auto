@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.LinearAlgebra.Matrix.Transvection
-import Numlib.FloatingPoint.InnerProduct
-import Numlib.FloatingPoint.LU
-import Numlib.FloatingPoint.Substitution
-import Numlib.FloatingPoint.System
+import Numlib.NumericalAnalysis.FloatingPoint.InnerProduct
+import Numlib.NumericalAnalysis.FloatingPoint.LU
+import Numlib.NumericalAnalysis.FloatingPoint.Substitution
+import Numlib.NumericalAnalysis.FloatingPoint.System
 import Numlib.LinearAlgebra.Matrix.LeastSquares
 import NumlibSurface.BenIsraelGreville.Chapter02.Section02
 import NumlibSurface.BenIsraelGreville.Chapter02.Section07

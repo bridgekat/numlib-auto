@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
 
-/-! # Multigrid reduction for the consistent Neumann problem -/
+/-!
+# Elman, Silvester and Wathen, Chapter 2: Multigrid reduction for the consistent Neumann problem
+
+This module accompanies Chapter 2 of [elman2014finite]. Transpose restriction preserves
+compatibility exactly when prolongation sends the coarse constant to the span of the fine constant.
+-/
 
 open Matrix Submodule
 open scoped InnerProductSpace

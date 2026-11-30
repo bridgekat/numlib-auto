@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.Analysis.InnerProductSpace.Coercive
 import Numlib.Analysis.InnerProductSpace.Energy
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.Eigen.Perturbation
+import Numlib.Analysis.Normed.Operator.Spectrum.Perturbation
 import Numlib.LinearAlgebra.Matrix.HermitianPart
 import NumlibSurface.SaadSparse.Common
 
@@ -26,7 +26,7 @@ $\lambda_{\min}(H) \le \operatorname{Re} \mu \le \lambda_{\max}(H)$ and $\lambda
 $(x, y)_B = (Bx, y)$ (1.57) and self-adjointness with respect to it, with the examples of Problem
 P-1.18. The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.HermitianPart`,
 `Numlib.Analysis.InnerProductSpace.Coercive`, `Numlib.Analysis.InnerProductSpace.Energy` and
-`Numlib.Eigen.Perturbation`.
+`Numlib.Analysis.Normed.Operator.Spectrum.Perturbation`.
 
 ## Main definitions
 

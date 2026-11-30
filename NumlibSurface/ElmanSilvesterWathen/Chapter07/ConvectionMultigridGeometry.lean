@@ -7,7 +7,12 @@ import Numlib.Approximation.Partition
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section03
 
-/-! # Perturbation and sweep geometry for convection–diffusion multigrid -/
+/-!
+# Elman, Silvester and Wathen, Chapter 7: Perturbation and sweep geometry for convection–diffusion multigrid
+
+This module accompanies Chapter 7 of [elman2014finite]. The classical symmetric reference operator
+and its lower-order perturbation in §7.3.4 of [elman2014finite].
+-/
 
 open MeasureTheory Set SobolevMultiIndex TopologicalSpace
 open scoped ENNReal InnerProductSpace Laplacian Prod.Lex

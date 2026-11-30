@@ -6,12 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleSource
 
 /-!
-# Local efficiency for rectangular convection–diffusion
+# Elman, Silvester and Wathen, Chapter 6: Local efficiency for rectangular convection–diffusion
 
-The physical correction is the rectangular Poisson correction with the
-trial wind derivative absorbed into the volume residual. Comparing it
-with the corresponding correction for the exact solution gives the
-patch estimate, including the wind derivative and oscillation terms.
+The physical correction is the rectangular Poisson correction with the trial wind derivative
+absorbed into the volume residual. Comparing it with the corresponding correction for the exact
+solution gives the patch estimate, including the wind derivative and oscillation terms. This
+material accompanies Chapter 6 of [elman2014finite].
 -/
 
 open MeasureTheory Set SobolevMultiIndex TopologicalSpace

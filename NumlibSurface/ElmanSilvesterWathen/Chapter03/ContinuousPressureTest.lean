@@ -5,7 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingH1
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesZeroBoundaryVelocity
 
-/-! # The enclosed weak discrete pressure test -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: The enclosed weak discrete pressure test
+
+This module accompanies Chapter 3 of [elman2014finite]. When the velocity components have zero
+boundary trace, the pressure coupling can be estimated with the volume values of the velocity and
+the gradient of the pressure.
+-/
 
 open ContinuousLinearMap EuclideanSpace MeasureTheory SobolevMultiIndex TopologicalSpace
 open scoped ENNReal InnerProductSpace RealInnerProductSpace

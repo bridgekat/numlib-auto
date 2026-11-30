@@ -6,11 +6,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StabilizedGalerkinForms
 
 /-!
-# Uniform stability of the ideally stabilized Stokes forms
+# Elman, Silvester and Wathen, Chapter 8: Uniform stability of the ideally stabilized Stokes forms
 
-On the gauged fine pressure space the physical jump penalty controls the
-orthogonal fluctuation from the coarse constants. A coarse-pressure
-divergence test then gives a uniform lower bound in the mixed norm.
+On the gauged fine pressure space the physical jump penalty controls the orthogonal fluctuation from
+the coarse constants. A coarse-pressure divergence test then gives a uniform lower bound in the
+mixed norm. This material accompanies Chapter 8 of [elman2014finite].
 -/
 
 open MeasureTheory TopologicalSpace

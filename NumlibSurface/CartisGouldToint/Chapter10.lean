@@ -15,8 +15,9 @@ their computation by the preconditioned Lanczos method, and the convergence of t
 solutions. The conventions are those of Chapter 8, and $\|M^{-1}H\|$ is the operator norm induced by
 $\|\cdot\|_M$. Krylov subspaces are the backbone `Krylov.subspace`, and the proofs are in the
 backbone modules `Numlib.Optimization.Subproblem.Krylov`,
-`Numlib.Optimization.Subproblem.KrylovConvergence`, `Numlib.LinearAlgebra.Matrix.TridiagonalLDL` and
-`Numlib.LinearAlgebra.Matrix.InverseDecay`. Lemma B.10.1 of Appendix B is in
+`Numlib.Optimization.Subproblem.KrylovConvergence`,
+`Numlib.LinearAlgebra.Matrix.Decomposition.TridiagonalLDL` and
+`Numlib.LinearAlgebra.Matrix.Special.InverseDecay`. Lemma B.10.1 of Appendix B is in
 `NumlibSurface.CartisGouldToint.AppendixB.Chapter10`. The module imports the section modules and
 adds nothing of its own.
 

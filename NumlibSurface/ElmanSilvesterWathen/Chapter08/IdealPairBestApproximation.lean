@@ -6,7 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealLinearApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularVelocityApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PressureApproximation
 
-/-! # Best approximation bounds for the gauged mixed pair -/
+/-!
+# Elman, Silvester and Wathen, Chapter 8: Best approximation bounds for the gauged mixed pair
+
+This module accompanies Chapter 8 of [elman2014finite]. The relative best pressure error in the
+mean-zero gauge is bounded by the best (L^2) approximation error given by the coarse projection.
+-/
 
 open MeasureTheory SobolevMultiIndex TopologicalSpace
 

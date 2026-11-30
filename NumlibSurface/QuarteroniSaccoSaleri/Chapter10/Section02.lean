@@ -22,7 +22,7 @@ The Gauss–Lobatto rule (10.17)–(10.18) includes the endpoints and has degree
 the extremal points of the Jacobi polynomial of degree $n$. Gaussian and Gauss–Lobatto integration
 converge for every continuous integrand, and Remark 10.3 maps a rule from $[-1, 1]$ to $[a, b]$. The
 proofs specialize the exactness theory of `Numlib.Approximation.Quadrature` and the Gauss–Lobatto
-construction of `Numlib.Approximation.GaussLobatto`.
+construction of `Numlib.Approximation.Quadrature.GaussLobatto`.
 
 ## Main results
 

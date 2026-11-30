@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 
-/-! # Mass lumping on a physical linear triangle -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Mass lumping on a physical linear triangle
+
+This module accompanies Chapter 1 of [elman2014finite]. Lump the physical linear-element mass by
+summing its rows.
+-/
 
 open Matrix
 open scoped Matrix RealInnerProductSpace

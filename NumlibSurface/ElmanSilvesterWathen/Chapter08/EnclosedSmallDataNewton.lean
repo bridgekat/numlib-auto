@@ -2,17 +2,17 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Variational.MixedKernelCoercivity
+import Numlib.Analysis.Variational.Galerkin.Mixed.MixedKernelCoercivity
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.OptimalConstants
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevConvectionGreen
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedContinuousStokes
 
 /-!
-# Quantitative nonsingularity of enclosed small-data flow
+# Elman, Silvester and Wathen, Chapter 8: Quantitative nonsingularity of enclosed small-data flow
 
-The strict version of (8.17) controls the Newton velocity form on solenoidal
-corrections. Continuous divergence stability bounds the lift of an arbitrary
-continuity right-hand side and gives an inverse on the mean-zero pressure gauge.
+The strict version of (8.17) controls the Newton velocity form on solenoidal corrections. Continuous
+divergence stability bounds the lift of an arbitrary continuity right-hand side and gives an inverse
+on the mean-zero pressure gauge. This material accompanies Chapter 8 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter08

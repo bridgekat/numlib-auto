@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Approximation.Hermite
+import Numlib.Approximation.Interpolation.Hermite
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter08.Section01
 
 /-!
@@ -18,9 +18,10 @@ $$f(x) - H_{N-1}(x) = \frac{f^{(N)}(\xi)}{N!} \, \Omega_N(x), \qquad \Omega_N(x)
   (x - x_i)^{m_i + 1}. \tag{8.33}$$
 Example 8.6 treats the osculatory case $m_i = 1$, with the explicit basis $A_i$, $B_i$.
 
-The proofs specialize the backbone module `Numlib.Approximation.Hermite`: the interpolant
-`Hermite.interpolate x m f` of degree less than $N$, the unisolvence `Hermite.isUnisolvent`, the
-nodal polynomial `Hermite.nodal` and the error formula `Hermite.exists_sub_interpolate_eq`.
+The proofs specialize the backbone module `Numlib.Approximation.Interpolation.Hermite`: the
+interpolant `Hermite.interpolate x m f` of degree less than $N$, the unisolvence
+`Hermite.isUnisolvent`, the nodal polynomial `Hermite.nodal` and the error formula
+`Hermite.exists_sub_interpolate_eq`.
 
 ## Main definitions
 

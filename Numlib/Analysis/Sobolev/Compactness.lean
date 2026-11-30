@@ -9,7 +9,7 @@ Natural home: `Mathlib.Analysis.FunctionalSpaces.SobolevInequality`, beside the 
 `Numlib/Analysis/Sobolev/EmbeddingDomain.lean`.
 Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
 -/
-import Numlib.Analysis.Sobolev.EmbeddingDomain
+import Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain
 import Numlib.Analysis.Sobolev.Extension
 import Numlib.MeasureTheory.Function.LpSpace.KolmogorovRiesz
 import Numlib.Topology.ContinuousMap.ArzelaAscoli
@@ -111,8 +111,8 @@ theorem for the Lipschitz representatives.
   injections into $L^q(\Omega)$ are `SobolevMultiIndex.toLpₗ` for the whole space and
   `SobolevMultiIndex.toLpₗOn` for a subspace, and `SobolevMultiIndex.fnL` at $q = p$. The injections
   into $C(K)$ are `HasSobolevExtensionOn.toContinuousMapOnL` and `SobolevEuclidean.toContinuousMapL`
-  of `Numlib.Analysis.Sobolev.EmbeddingDomain`, which take the continuous representative. The
-  injection $W^{k,p}(\Omega) \to W^{l,p}(\Omega)$ is `SobolevMultiIndex.toLowerOrderL`.
+  of `Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain`, which take the continuous representative.
+  The injection $W^{k,p}(\Omega) \to W^{l,p}(\Omega)$ is `SobolevMultiIndex.toLowerOrderL`.
 * Where the membership of $u$ in $L^q(\Omega)$ is not automatic, a statement takes it as a
   hypothesis or asserts that it holds, because the maps into $L^q(\Omega)$ need it as an argument.
 * The exponents $p$ and $q$ are finite (`ℝ≥0`) with $1 \le p$, except in the statements for

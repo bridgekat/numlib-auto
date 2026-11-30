@@ -64,9 +64,9 @@ The proofs use Mathlib and the backbone module `Numlib.Analysis.Matrix.OperatorN
   declaration is the statement: the definitions of §1.1 and §1.3 (`Matrix.transpose`,
   `Matrix.conjTranspose`, `Matrix.IsSymm`, `Matrix.IsHermitian`, `IsStarNormal`, `Matrix.IsDiag`,
   `Matrix.BlockTriangular`, `Matrix.unitaryGroup`, and `Matrix.IsTridiagonal` and
-  `Matrix.IsUpperHessenberg` of `Numlib.LinearAlgebra.Matrix.Hessenberg`); the properties of the
-  determinant in §1.2; the axioms of inner products and norms in §1.4 (`InnerProductSpace`, `Norm`);
-  the $p$-norms (1.6) (`PiLp`); and all of §1.6 (`Submodule.span`, `LinearMap.range`,
+  `Matrix.IsUpperHessenberg` of `Numlib.LinearAlgebra.Matrix.Special.Hessenberg`); the properties of
+  the determinant in §1.2; the axioms of inner products and norms in §1.4 (`InnerProductSpace`,
+  `Norm`); the $p$-norms (1.6) (`PiLp`); and all of §1.6 (`Submodule.span`, `LinearMap.range`,
   `LinearMap.ker`, `IsCompl` and `Module.End.eigenspace`; an eigenspace is invariant by
   `Module.End.mem_eigenspace_iff`).
 * The matrix norms of §1.5 are Mathlib's scoped instances, one for each norm, opened for each

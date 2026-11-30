@@ -26,6 +26,10 @@ connectivity.
 
 * Mesh-wide macroelement stability, extensions to general patch classes, and
   a mesh-uniform inf–sup estimate for the projected equal-order method remain pending.
+
+* **Sections 3.3.3–3.3.4, uniform stability for the remaining mixed pairs.** This requires
+  shape-uniform divergence liftings and pressure-kernel control on general triangular,
+  tetrahedral and brick meshes.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03
@@ -224,6 +228,8 @@ noncomputable def discretePressureKernel (X : Submodule ℝ (StokesVelocity Ω))
     (Q : Submodule ℝ (StokesPressure Ω)) : Submodule ℝ Q :=
   ((stokesPressureForm Ω).bilinearComp Q.subtypeL X.subtypeL).ker
 
+/-- A discrete pressure lies in the kernel exactly when its divergence pairing vanishes against
+every discrete velocity. -/
 theorem mem_discretePressureKernel_iff (p : Q) :
     p ∈ discretePressureKernel Ω X Q ↔ ∀ v : X, stokesPressureForm Ω p v = 0 := by
   change ((stokesPressureForm Ω).bilinearComp Q.subtypeL X.subtypeL) p = 0 ↔ _
@@ -1133,6 +1139,8 @@ def q1p0SixCellJumpStabilization (a : ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
 def q1p0SixCellJumpMode : Fin 6 → ℝ :=
   ![1, -2, 1, -1, 2, -1]
 
+/-- The six-cell jump stabilization acts on the specified pressure mode by the stated scalar
+multiplier. -/
 theorem q1p0SixCellJumpStabilization_mulVec_mode (a : ℝ) :
     q1p0SixCellJumpStabilization a *ᵥ q1p0SixCellJumpMode = (5 * a) • q1p0SixCellJumpMode := by
   funext i

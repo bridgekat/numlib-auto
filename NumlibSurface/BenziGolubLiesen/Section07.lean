@@ -1,7 +1,7 @@
 import Numlib.LinearAlgebra.Matrix.SaddlePoint
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.DirectFactorization
-import Numlib.LinearAlgebra.Matrix.Cholesky
-import Numlib.LinearAlgebra.Matrix.SymmetricIndefinite
+import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
+import Numlib.LinearAlgebra.Matrix.Decomposition.SymmetricIndefinite
 import NumlibSurface.BenziGolubLiesen.Section05
 
 /-!
@@ -12,7 +12,7 @@ $\mathcal A=\begin{bmatrix}A&B^T\\B&-C\end{bmatrix}$. The general $LDL^T$ factor
 symmetric permutations and pivot blocks of order one or two. Positive definiteness of $A$
 and of the negative Schur complement gives a factorization with scalar pivots in the original
 block ordering. If both $A$ and $C$ are positive definite, scalar pivots work in every ordering.
-The proofs use `Numlib.LinearAlgebra.Matrix.SymmetricIndefinite` and
+The proofs use `Numlib.LinearAlgebra.Matrix.Decomposition.SymmetricIndefinite` and
 `Numlib.LinearAlgebra.Matrix.SaddlePoint.DirectFactorization`.
 
 ## Main definitions

@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Calculus.MultivariateTaylor.Coord
-import Numlib.Analysis.InnerProductSpace.HalfNormSqDeriv
+import Numlib.Analysis.InnerProductSpace.Calculus.HalfNormSqDeriv
 import Numlib.Optimization.Complexity.SlowExample.TRq
 import Numlib.Optimization.Complexity.SlowExample.TRqSaddle
 import Numlib.Optimization.Constrained.TargetMeritTaylor

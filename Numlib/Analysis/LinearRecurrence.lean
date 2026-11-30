@@ -84,8 +84,9 @@ with $|r| > 1$, or $n r^n$ for a multiple root with $|r| = 1$, is an unbounded s
 ## Implementation notes
 
 * The root conditions are defined for a polynomial over any normed field. For a real polynomial the
-  condition of interest is that of its image in $\mathbb{C}[X]$. This is how `Numlib.ODE.Multistep`
-  reads the first characteristic polynomial $\rho$ of a real multistep method.
+  condition of interest is that of its image in $\mathbb{C}[X]$. This is how
+  `Numlib.NumericalAnalysis.ODE.Multistep` reads the first characteristic polynomial $\rho$ of a
+  real multistep method.
 * The results on bounded and decaying solutions are stated over $\mathbb{K} = \mathbb{R}$ or
   $\mathbb{C}$ (`RCLike`), because the necessity directions use $|n| = n$ in $\mathbb{K}$ to see
   that $n r^n$ is unbounded. Where the fundamental system is used, the splitting of $\Pi$ is an
@@ -94,8 +95,8 @@ with $|r| > 1$, or $n r^n$ for a multiple root with $|r| = 1$, is an unbounded s
 * The term $\max_{j<k} |u_j|$ is the supremum `⨆ j : Fin E.order, ‖u j‖`.
 * The quantitative necessity results are needed by a convergence proof that scales the unbounded
   solution by a step size $h \approx T/n$; unboundedness alone is not sufficient there.
-* `Numlib.ODE.Multistep` uses these results for the zero-stability, the convergence and the absolute
-  stability of linear multistep methods.
+* `Numlib.NumericalAnalysis.ODE.Multistep` uses these results for the zero-stability, the
+  convergence and the absolute stability of linear multistep methods.
 -/
 
 open Filter Finset Polynomial Topology

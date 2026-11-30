@@ -5,10 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousSideRows
 
 /-!
-# Pressure kernel on two rectangles with a whole shared side
+# Elman, Silvester and Wathen, Chapter 3: Pressure kernel on two rectangles with a whole shared side
 
-The center tests remove both reference-coordinate slopes in each cell.
-The normal midpoint test then identifies the two constant coefficients.
+The center tests remove both reference-coordinate slopes in each cell. The normal midpoint test then
+identifies the two constant coefficients. This material accompanies Chapter 3 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

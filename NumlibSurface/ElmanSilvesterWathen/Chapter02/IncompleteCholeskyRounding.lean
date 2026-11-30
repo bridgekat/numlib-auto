@@ -2,15 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.FloatingPoint.Program
+import Numlib.NumericalAnalysis.FloatingPoint.Program
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 
-/-! # Rounded arithmetic for the retained IC(0) entries
+/-!
+# Elman, Silvester and Wathen, Chapter 2: Rounded arithmetic for the retained IC(0) entries
 
-A successful row trace records each rounded prefix dot product and
-subtraction. Retained off-diagonals then use a rounded division, and a
-successful diagonal uses a rounded square root of a positive pivot.
-The lower-triangular pattern is the one used by Algorithm 2.3.
+A successful row trace records each rounded prefix dot product and subtraction. Retained
+off-diagonals then use a rounded division, and a successful diagonal uses a rounded square root of a
+positive pivot. The lower-triangular pattern is the one used by Algorithm 2.3. This material
+accompanies Chapter 2 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter02

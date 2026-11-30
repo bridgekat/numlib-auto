@@ -1,9 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter06"
-
-[[node]]
-id = "convectionTriangleDirichletPartition"
-source = 'elman2014finite, Theorem 6.9, fitted triangular extension of corrected (6.65)'
-
-[[node]]
-id = "theorem_6_9_triangularP1_streamline"
-source = 'elman2014finite, Theorem 6.9, fitted triangular extension of corrected (6.65)'

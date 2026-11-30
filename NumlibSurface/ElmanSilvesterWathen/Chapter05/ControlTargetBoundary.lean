@@ -5,10 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 
 /-!
-# Boundary values of the indicator control target
+# Elman, Silvester and Wathen, Chapter 5: Boundary values of the indicator control target
 
-The target in Example 5.1.2 tends to one along the interior approach to
-the lower-left outer sides, where the prescribed state value is zero.
+The target in Example 5.1.2 tends to one along the interior approach to the lower-left outer sides,
+where the prescribed state value is zero. This material accompanies Chapter 5 of [elman2014finite].
 -/
 
 open Filter Set TopologicalSpace

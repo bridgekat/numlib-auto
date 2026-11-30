@@ -5,12 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleBounds
 
 /-!
-# Conforming rectangular center bubble lifts
+# Elman, Silvester and Wathen, Chapter 1: Conforming rectangular center bubble lifts
 
-The triangular refinement glues compatible smooth rectangle pieces into
-a Sobolev function. A single center bubble has zero boundary trace and
-zero restrictions on the other cells. Using it in the local error
-identity yields the projected volume-residual bound with oscillation.
+The triangular refinement glues compatible smooth rectangle pieces into a Sobolev function. A single
+center bubble has zero boundary trace and zero restrictions on the other cells. Using it in the
+local error identity yields the projected volume-residual bound with oscillation. This material
+accompanies Chapter 1 of [elman2014finite].
 -/
 
 open Approximation EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace

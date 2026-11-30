@@ -2,19 +2,18 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.AxisBoxExtension
-import Numlib.Analysis.Sobolev.ConvexDensity
+import Numlib.Analysis.Sobolev.Extension.AxisBoxExtension
+import Numlib.Analysis.Sobolev.Density.ConvexDensity
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearCellCalculus
 
 /-!
-# Local smooth Sobolev approximation on bilinear quadrilaterals
+# Elman, Silvester and Wathen, Chapter 1: Local smooth Sobolev approximation on bilinear quadrilaterals
 
-The bilinear chart identifies the reference and physical cell interiors.
-Its bounded second-order Sobolev pullback gives a continuous representative up
-to the physical boundary. Convex-domain density gives ambient smooth functions
-converging in the physical $H^2$ norm and uniformly on the closed cell. This
-is the local approximation step for the isoparametric case of Remark 1.20
-of [elman2014finite].
+The bilinear chart identifies the reference and physical cell interiors. Its bounded second-order
+Sobolev pullback gives a continuous representative up to the physical boundary. Convex-domain
+density gives ambient smooth functions converging in the physical $H^2$ norm and uniformly on the
+closed cell. This is the local approximation step for the isoparametric case of Remark 1.20 of
+[elman2014finite].
 -/
 
 open Approximation EuclideanSpace Filter MeasureTheory Metric Set SobolevMultiIndex TopologicalSpace

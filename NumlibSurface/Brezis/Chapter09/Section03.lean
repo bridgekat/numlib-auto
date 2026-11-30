@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.ContDiffOnClosure
+import Numlib.Analysis.Calculus.ContDiff.ContDiffOnClosure
 import Numlib.Analysis.Sobolev.Compactness
 import NumlibSurface.Brezis.Chapter09.Section02
 
@@ -21,7 +21,7 @@ the extension operator of Section 9.2 (Corollaries 9.14 and 9.15), the Rellich�
 for bounded $\Omega$ (Theorem 9.16), and Remarks 14–16.
 
 The proofs specialize the backbone modules `Numlib.Analysis.Sobolev.Embedding` (the whole space),
-`Numlib.Analysis.Sobolev.EmbeddingDomain` (the domain, through the extension operator) and
+`Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain` (the domain, through the extension operator) and
 `Numlib.Analysis.Sobolev.Compactness` (Theorem 9.16). Below, $\|u\|$ is the norm of the Lean type of
 $W^{1,p}(\Omega)$, $\|u\|_{W^{1,p}} = \|u\|_p + \sum_i \|\partial u / \partial x_i\|_p$ is the norm
 of the source (`Brezis.Chapter09.bookNorm`), and $\|\nabla u\|_p$ is the $L^p$ norm of the Euclidean
@@ -1460,7 +1460,7 @@ $D^\alpha u$ has a continuous extension to $\bar\Omega$ for every $|\alpha| \le 
 `Brezis.Chapter09.corollary_9_13_lt`.
 
 The space $C^k(\bar\Omega)$ is `ContDiffOnClosure ℝ k · Ω` of the module
-`Numlib.Analysis.Calculus.ContDiffOnClosure`, and the derivative of order $j$ is
+`Numlib.Analysis.Calculus.ContDiff.ContDiffOnClosure`, and the derivative of order $j$ is
 `iteratedFDeriv ℝ j ũ`. The proof specializes
 `SobolevEuclidean.exists_contDiffOn_closure_ae_eq_of_order`.
 

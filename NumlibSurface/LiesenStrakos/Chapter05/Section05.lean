@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.Convergence.CG
-import Numlib.Preconditioner.Chebyshev
-import Numlib.Stationary.Richardson
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG
+import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Chebyshev
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Richardson
 
 /-!
 # Liesen and Strakoš, §5.5: Convergence of stationary and semi-iterative methods

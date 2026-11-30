@@ -8,11 +8,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleQ1SideTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleEdgeBubbleBounds
 
 /-!
-# Cell fluxes of fitted Stokes velocities
+# Elman, Silvester and Wathen, Chapter 3: Cell fluxes of fitted Stokes velocities
 
-A smooth representative on one cell identifies the integrated weak
-divergence with its signed outward flux. For a fitted rectangular
-$Q_1$ velocity, the side fluxes use the physical endpoint values.
+A smooth representative on one cell identifies the integrated weak divergence with its signed
+outward flux. For a fitted rectangular $Q_1$ velocity, the side fluxes use the physical endpoint
+values. This material accompanies Chapter 3 of [elman2014finite].
 -/
 
 open EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace

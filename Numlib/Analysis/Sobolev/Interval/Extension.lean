@@ -10,7 +10,7 @@ Natural home: `Mathlib.Analysis.Distribution.Sobolev`, beside the material of
 Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
 -/
 import Numlib.Analysis.Sobolev.Interval.Basic
-import Numlib.Analysis.Sobolev.Operators
+import Numlib.Analysis.Sobolev.WeakDeriv.Operators
 
 /-!
 # The extension operator for Sobolev spaces on an interval

@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Normed.Lp.ProdLp
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Numlib.Approximation.CompositeQuadrature
-import Numlib.Conditioning.Method
-import Numlib.FiniteDifference.LaxEquivalence
+import Numlib.Approximation.Quadrature.CompositeQuadrature
+import Numlib.NumericalAnalysis.Conditioning.Method
+import Numlib.NumericalAnalysis.FiniteDifference.LaxEquivalence
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter02.Section01
 
 /-!
@@ -24,10 +24,11 @@ stability is equivalent to convergence. The examples are Newton's method and the
 rule (Example 2.5), the sum of two numbers (Example 2.6), and Newton's method for
 $x^2 - 2px + 1 = 0$ (Example 2.7).
 
-The definitions are those of the backbone modules `Numlib.Conditioning.Method` and
-`Numlib.Conditioning.Problem`, here over $\mathbb{R}$. The theorem of Lax and Richtmyer for initial
-value problems comes from `Numlib.FiniteDifference.LaxEquivalence`, and the midpoint rule uses
-`Numlib.Approximation.CompositeQuadrature`.
+The definitions are those of the backbone modules `Numlib.NumericalAnalysis.Conditioning.Method` and
+`Numlib.NumericalAnalysis.Conditioning.Problem`, here over $\mathbb{R}$. The theorem of Lax and
+Richtmyer for initial value problems comes from
+`Numlib.NumericalAnalysis.FiniteDifference.LaxEquivalence`, and the midpoint rule uses
+`Numlib.Approximation.Quadrature.CompositeQuadrature`.
 
 ## Main definitions
 
@@ -93,10 +94,10 @@ value problems comes from `Numlib.FiniteDifference.LaxEquivalence`, and the midp
 * **Example 2.5, strong consistency of the midpoint rule** (correction). The book assumes $f$
   piecewise linear, which is not sufficient. The statement assumes $f$ affine. See
   `QuarteroniSaccoSaleri.Chapter02.example_2_5_midpoint_stronglyConsistent`.
-* **Example 2.5, Newton's method** (reading). The residual is total, so it vanishes at
-  multiple roots as well as the simple roots considered in the book.
-* **Definition 2.2** (reading). The admissible set is an explicit parameter. The predicate
-  restricts perturbed data to that set and can be evaluated at any baseline datum.
+* **Example 2.5, Newton's method** (reading). The residual is total, so it vanishes at multiple
+  roots as well as the simple roots considered in the book.
+* **Definition 2.2** (reading). The admissible set is an explicit parameter. The predicate restricts
+  perturbed data to that set and can be evaluated at any baseline datum.
 * **Example 2.7** (reading). The asymptotic condition number $K^{num}(p)$ is computed with the
   previous iterate fixed at a root. See `QuarteroniSaccoSaleri.Chapter02.example_2_7`.
 * **Equation (2.24)** (correction). The book concludes a Lipschitz bound of the order of

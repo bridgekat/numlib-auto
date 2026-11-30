@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Duality.Gauge
 import Numlib.Analysis.Convex.Duality.Level
-import Numlib.Analysis.Convex.Homogenize
-import Numlib.Analysis.Convex.Lattice
+import Numlib.Analysis.Convex.Set.Homogenize
+import Numlib.Analysis.Convex.Function.Lattice
 import Numlib.Analysis.Convex.Operations.Image
 import Numlib.Analysis.Convex.Operations.InfConv
 import NumlibSurface.Rockafellar.Common.Euclidean
@@ -23,7 +23,7 @@ left and right scalar multiplication, the positively homogeneous convex function
 function, pointwise suprema, the convex hull of a function and of a collection of functions, and the
 image $Ah$ and the inverse image $gA$ under a linear map $A$. The proofs specialize the backbone
 modules `Numlib.Analysis.Convex.Operations.InfConv`, `Numlib.Analysis.Convex.Operations.Image`,
-`Numlib.Analysis.Convex.Homogenize` and `Numlib.Analysis.Convex.Lattice`.
+`Numlib.Analysis.Convex.Set.Homogenize` and `Numlib.Analysis.Convex.Function.Lattice`.
 
 All 8 numbered results of Section 5 are formalized.
 

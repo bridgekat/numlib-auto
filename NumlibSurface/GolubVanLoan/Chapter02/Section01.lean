@@ -6,11 +6,11 @@ import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Numlib.Eigen.MinMax
+import Numlib.Analysis.Normed.Operator.Spectrum.MinMax
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
 import Numlib.LinearAlgebra.Matrix.Rank
-import Numlib.LinearAlgebra.Matrix.SVD
-import Numlib.LinearAlgebra.Matrix.Similar
+import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
+import Numlib.LinearAlgebra.Matrix.Spectrum.Similar
 
 /-!
 # Golub and Van Loan, Section 2.1: Basic ideas from linear algebra
@@ -25,8 +25,8 @@ quotient $x^T A x / x^T x$.
 
 The proofs use Mathlib (rank–nullity, `Matrix.mul_inv_rev`, the determinant, the characteristic
 polynomial and the spectral theorem) and the backbone modules `Numlib.LinearAlgebra.Matrix.Rank`,
-`Numlib.LinearAlgebra.Matrix.NonsingularInverse`, `Numlib.LinearAlgebra.Matrix.Similar` and
-`Numlib.Eigen.MinMax`.
+`Numlib.LinearAlgebra.Matrix.NonsingularInverse`, `Numlib.LinearAlgebra.Matrix.Spectrum.Similar` and
+`Numlib.Analysis.Normed.Operator.Spectrum.MinMax`.
 
 ## Main definitions
 

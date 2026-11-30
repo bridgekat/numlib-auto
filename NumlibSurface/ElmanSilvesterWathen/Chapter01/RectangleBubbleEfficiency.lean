@@ -5,12 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleEdgeResidual
 
 /-!
-# Local efficiency of the rectangular Poisson correction
+# Elman, Silvester and Wathen, Chapter 1: Local efficiency of the rectangular Poisson correction
 
-The local load is bounded by a constant volume residual and the
-active midpoint edge moments. The conforming tests control these
-terms on the cell and its whole-side neighbors. This gives the
-efficiency estimate with volume oscillation and its resolved-data case.
+The local load is bounded by a constant volume residual and the active midpoint edge moments. The
+conforming tests control these terms on the cell and its whole-side neighbors. This gives the
+efficiency estimate with volume oscillation and its resolved-data case. This material accompanies
+Chapter 1 of [elman2014finite].
 -/
 
 open Approximation EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace

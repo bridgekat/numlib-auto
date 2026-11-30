@@ -5,13 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureGradient
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 
-/-! # The pressure-gradient inf–sup quotient
+/-!
+# Elman, Silvester and Wathen, Chapter 3: The pressure-gradient inf–sup quotient
 
-Sections 3.5.1 and 3.5.2 of [elman2014finite] compare the consistent pressure
-Poisson matrix with the conforming pressure stiffness. Velocity mass takes
-the place of velocity stiffness in the weighted divergence quotient.
-The upper bound follows from Green's formula and the $L^2$ Cauchy–Schwarz
-inequality for the gradient pairing.
+Sections 3.5.1 and 3.5.2 of [elman2014finite] compare the consistent pressure Poisson matrix with
+the conforming pressure stiffness. Velocity mass takes the place of velocity stiffness in the
+weighted divergence quotient. The upper bound follows from Green's formula and the $L^2$
+Cauchy–Schwarz inequality for the gradient pairing.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

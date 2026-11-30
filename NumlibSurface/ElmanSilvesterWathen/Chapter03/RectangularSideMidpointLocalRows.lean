@@ -8,11 +8,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleVertexPaths
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousPressure
 
 /-!
-# Physical normal row of a rectangular midpoint bubble
+# Elman, Silvester and Wathen, Chapter 3: Physical normal row of a rectangular midpoint bubble
 
-The normal derivative of the midpoint shape has a constant-pressure moment
-of two thirds of the signed side length. Its scaled normal slope moment is
-four ninths of that length, and its tangential slope moment vanishes.
+The normal derivative of the midpoint shape has a constant-pressure moment of two thirds of the
+signed side length. Its scaled normal slope moment is four ninths of that length, and its tangential
+slope moment vanishes. This material accompanies Chapter 3 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

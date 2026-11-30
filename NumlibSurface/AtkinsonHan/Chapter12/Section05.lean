@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.SpecialFunctions.Integrals.LogTrigonometric
 import Numlib.Approximation.GradedMesh
-import Numlib.IntegralEquations.ProductIntegration
+import Numlib.Analysis.IntegralEquations.ProductIntegration
 import NumlibSurface.AtkinsonHan.Chapter12.Section01
 import NumlibSurface.AtkinsonHan.Chapter12.Section04
 
@@ -23,10 +23,10 @@ for a smooth solution (Example 12.5.2), and interpolation on a graded mesh resto
 $O(n^{-(m+1)})$ for a solution with endpoint singularities (Lemma 12.5.5 and Theorem 12.5.6).
 
 The operator $K_n$, for an arbitrary bounded operator in place of the interpolation, is
-`IntegralOperator.productCLM` of `Numlib.IntegralEquations.ProductIntegration`. The conditions on
-$g$ are `IntegralOperator.IsAdmissibleKernel` of `Numlib.IntegralEquations.WeaklySingular`, and the
-graded meshes of §12.5.3 and §12.5.4 are in `Numlib.Approximation.GradedMesh`. Each result of this
-module specializes one of these.
+`IntegralOperator.productCLM` of `Numlib.Analysis.IntegralEquations.ProductIntegration`. The
+conditions on $g$ are `IntegralOperator.IsAdmissibleKernel` of
+`Numlib.Analysis.IntegralEquations.WeaklySingular`, and the graded meshes of §12.5.3 and §12.5.4 are
+in `Numlib.Approximation.GradedMesh`. Each result of this module specializes one of these.
 
 ## Main results
 
@@ -82,8 +82,8 @@ module specializes one of these.
   Borel sets. See `AtkinsonHan.Chapter12.theorem_12_5_1`.
 * **Example 12.5.2** (generalization). The product trapezoidal estimate uses any sequence of
   partitions whose mesh size tends to zero, including the source's equally spaced meshes.
-* **Lemma 12.5.5 and Theorem 12.5.6** (restriction). The interpolation nodes include both ends
-  of each panel, so the interpolant is continuous. Lemma 12.5.5 gives the uniform error estimate
+* **Lemma 12.5.5 and Theorem 12.5.6** (restriction). The interpolation nodes include both ends of
+  each panel, so the interpolant is continuous. Lemma 12.5.5 gives the uniform error estimate
   (12.5.35). The book also allows interior-only nodes and gives the $L^p$ estimate (12.5.37).
 * **Theorem 12.5.6** (reading). The source applies Theorem 12.5.4 to obtain the regularity of the
   solution. The statement assumes the regularity that the proof uses: each function

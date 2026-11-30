@@ -22,9 +22,9 @@ from the Schur form (§7.6.4); and the number of Jordan blocks of each size from
 the null spaces of the powers of $N = C - \lambda I$ (§7.6.5).
 
 The proofs specialize the backbone: inverse iteration is the power method `Krylov.inverseIterate` of
-`Numlib.Eigen.PowerMethod`, the separation is `Matrix.sep` of
-`Numlib.LinearAlgebra.Matrix.Sylvester`, and the Jordan form is `Matrix.jordanForm` of
-`Numlib.LinearAlgebra.Matrix.Jordan`. The invariant subspace result is
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod`, the separation is `Matrix.sep` of
+`Numlib.LinearAlgebra.Matrix.Spectrum.Sylvester`, and the Jordan form is `Matrix.jordanForm` of
+`Numlib.LinearAlgebra.Matrix.Spectrum.Jordan`. The invariant subspace result is
 `GolubVanLoan.Chapter07.span_leading_schurVectors_eq` of §7.3. The algorithms call Algorithm 3.1.2
 (back substitution) and the Givens rotations of §5.1.
 

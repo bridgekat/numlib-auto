@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.PDE.Elliptic.Dirichlet
 
-/-! # Best approximation in the Dirichlet gradient seminorm -/
+/-!
+# Best approximation in the Dirichlet gradient seminorm
+-/
 
 open TopologicalSpace SobolevMultiIndex
 

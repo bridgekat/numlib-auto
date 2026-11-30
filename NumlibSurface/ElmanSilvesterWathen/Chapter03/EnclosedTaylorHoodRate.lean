@@ -6,7 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1Connected
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesLipschitzDivergence
 
-/-! # The enclosed rectangular Taylor–Hood a priori estimate -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: The enclosed rectangular Taylor–Hood a priori estimate
+
+This module accompanies Chapter 3 of [elman2014finite]. The mesh-uniform second-order error property
+of the physical enclosed Taylor–Hood pair, with velocity and pressure in their matching weak spaces.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

@@ -12,7 +12,7 @@ import Mathlib.Algebra.Group.Pi.Units
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.PosDef
-import Numlib.LinearAlgebra.Matrix.Charpoly
+import Numlib.LinearAlgebra.Matrix.Spectrum.Charpoly
 
 /-!
 # Symmetry, congruence and spectrum of positive definite matrices

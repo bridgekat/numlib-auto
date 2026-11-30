@@ -11,9 +11,9 @@ import Mathlib.Analysis.Calculus.FDeriv.Partial
 import Mathlib.Analysis.Calculus.FDeriv.Pi
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLin
-import Numlib.Analysis.Calculus.MeanValue
-import Numlib.Analysis.Convex.Gateaux
-import Numlib.IntegralEquations.Basic
+import Numlib.Analysis.Calculus.Deriv.MeanValue
+import Numlib.Analysis.Convex.Function.Gateaux
+import Numlib.Analysis.IntegralEquations.Basic
 
 /-!
 # Atkinson and Han, Section 5.3: Differential Calculus for Nonlinear Operators
@@ -24,8 +24,8 @@ inequality, the second-order Taylor remainder, partial derivatives, and, in Sect
 functionals. An operator $f$ has the **Fréchet derivative** $A \in \mathcal{L}(V, W)$ at $u_0$ if
 $f(u_0 + h) = f(u_0) + Ah + o(\|h\|)$, and the **Gâteaux derivative** $A$ at $u_0$ if
 $\lim_{t \to 0} (f(u_0 + th) - f(u_0))/t = Ah$ for every direction $h$. The results on convex
-functionals specialize the backbone module `Numlib.Analysis.Convex.Gateaux`, and the Taylor estimate
-specializes `Numlib.Analysis.Calculus.MeanValue`.
+functionals specialize the backbone module `Numlib.Analysis.Convex.Function.Gateaux`, and the Taylor
+estimate specializes `Numlib.Analysis.Calculus.Deriv.MeanValue`.
 
 ## Main definitions
 
@@ -95,23 +95,21 @@ specializes `Numlib.Analysis.Calculus.MeanValue`.
 
 ## Deviations from the source
 
-* **Proposition 5.3.5** (scope). The Fréchet sum theorem normalizes the first coefficient to
-  one. The Gâteaux sum and scalar rules are stated separately.
-* **Example 5.3.10** (scope). The source assumes continuity of the partial derivative
-  along the graph of one $u_0$. The formal statement assumes that the partial derivative
-  exists and is jointly continuous on the full product, providing uniform control of the
-  remainder near each graph. It states the derivative for the integral term, which is also
-  the derivative after adding the source's fixed inhomogeneity.
+* **Proposition 5.3.5** (scope). The Fréchet sum theorem normalizes the first coefficient to one.
+  The Gâteaux sum and scalar rules are stated separately.
+* **Example 5.3.10** (scope). The source assumes continuity of the partial derivative along the
+  graph of one $u_0$. The formal statement assumes that the partial derivative exists and is jointly
+  continuous on the full product, providing uniform control of the remainder near each graph. It
+  states the derivative for the integral term, which is also the derivative after adding the
+  source's fixed inhomogeneity.
 * **Propositions 5.3.11 and 5.3.13** (scope). The bounds hold in normed spaces and require
-  differentiability only along the segment. Most versions use a supplied derivative bound
-  in place of a supremum. The supremum version of (5.3.7) assumes global continuity of
-  the supplied derivative.
-* **Proposition 5.3.15 and Corollary 5.3.16** (scope). The partial-derivative statements use
-  normed spaces and ambient maps. The source frames them for Banach spaces and maps on
-  a domain.
-* **Theorems 5.3.17–5.3.19** (scope). The ambient Gâteaux derivative is used at all points
-  of the constraint set, including its boundary. The convexity equivalences also apply
-  to the empty set.
+  differentiability only along the segment. Most versions use a supplied derivative bound in place
+  of a supremum. The supremum version of (5.3.7) assumes global continuity of the supplied
+  derivative.
+* **Proposition 5.3.15 and Corollary 5.3.16** (scope). The partial-derivative statements use normed
+  spaces and ambient maps. The source frames them for Banach spaces and maps on a domain.
+* **Theorems 5.3.17–5.3.19** (scope). The ambient Gâteaux derivative is used at all points of the
+  constraint set, including its boundary. The convexity equivalences also apply to the empty set.
 * **Theorem 5.3.19** (generalization). The book states that the minimization problem and the
   variational inequality (5.3.10) are equivalent as problems; here they are equivalent at each point
   $u \in K$. See `AtkinsonHan.Chapter05.theorem_5_3_19`.

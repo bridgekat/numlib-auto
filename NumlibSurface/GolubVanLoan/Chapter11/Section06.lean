@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Coercive
-import Numlib.Multigrid.Basic
-import Numlib.Multigrid.ModelProblem
+import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.Basic
+import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ModelProblem
 import NumlibSurface.GolubVanLoan.Chapter11.Section02
 
 /-!
@@ -21,11 +21,13 @@ $E^h = I - P^h_{2h} (A^{2h})^{-1} R^{2h}_h A^h$ ((11.6.16)–(11.6.19)), Lemma 1
 11.6.2, and the damping of the error mode by mode ((11.6.20)–(11.6.22), §11.6.3).
 
 The analysis of the source is an exact computation in the sine eigenbasis, and so is this module. It
-uses the discrete sine vectors `Matrix.sineVec` of `Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz`
-and the mode identities of `Numlib.Multigrid.ModelProblem`, which describe how linear interpolation,
-full weighting and the exact coarse-grid correction act on a fine mode $j$, its alias $n - j + 1$
-and the middle mode $m + 1$. The bridge `GolubVanLoan.Chapter11.twoGridError_eq_coarseCorrection`
-connects the section to the abstract two-grid theory of `Numlib.Multigrid.Basic`: $E^h$ is the
+uses the discrete sine vectors `Matrix.sineVec` of
+`Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz` and the mode identities of
+`Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ModelProblem`, which describe how linear
+interpolation, full weighting and the exact coarse-grid correction act on a fine mode $j$, its alias
+$n - j + 1$ and the middle mode $m + 1$. The bridge
+`GolubVanLoan.Chapter11.twoGridError_eq_coarseCorrection` connects the section to the abstract
+two-grid theory of `Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.Basic`: $E^h$ is the
 $A^h$-orthogonal coarse-grid correction `Multigrid.coarseCorrection` of the prolongation.
 
 ## Main definitions
@@ -124,8 +126,8 @@ $A^h$-orthogonal coarse-grid correction `Multigrid.coarseCorrection` of the prol
 * **Equations (11.6.11)–(11.6.12)** (generalization). The two algebraic identities hold for all
   nonzero $\omega$. The restriction $0 < \omega \leq 1$ is used for the contraction bound. See
   `GolubVanLoan.Chapter11.equation_11_6_11` and `GolubVanLoan.Chapter11.equation_11_6_12`.
-* **Theorem 11.6.2, proof** (typo). The coarse diagonal eigenvalue matrix is $(4/h^2) S^h C^h$.
-  The printed value $(1/(2h^2))(I_m - \sqrt{C^h})$ does not equal it. See
+* **Theorem 11.6.2, proof** (typo). The coarse diagonal eigenvalue matrix is $(4/h^2) S^h C^h$. The
+  printed value $(1/(2h^2))(I_m - \sqrt{C^h})$ does not equal it. See
   `GolubVanLoan.Chapter11.theorem_11_6_2`.
 * **Grid sizes** (generalization). The source takes $n = 2^k - 1$. Everything it proves uses only
   $n = 2m + 1$, and the results hold for every $m$. See `GolubVanLoan.Chapter11.modelA`.
@@ -1382,10 +1384,10 @@ the range of $P^h_{2h}$. The error operator $(G^h)^{p_2} E^h (G^h)^{p_1}$ of (11
 `Multigrid.twoGridOperator` with the weighted Jacobi smoother $G^h = G^{h,2/3}$ and $p_1$
 pre-smoothing and $p_2$ post-smoothing steps.
 
-Hence the results of `Numlib.Multigrid.Basic` apply to $E^h$; for example, $E^h$ is idempotent
-and self-adjoint in the $A^h$-inner product. The operators are compared as linear maps of
-Euclidean space, through `Matrix.toEuclideanLin`, and $A^h$ is coercive because it is positive
-definite. -/
+Hence the results of `Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.Basic` apply to $E^h$;
+for example, $E^h$ is idempotent and self-adjoint in the $A^h$-inner product. The operators are
+compared as linear maps of Euclidean space, through `Matrix.toEuclideanLin`, and $A^h$ is
+coercive because it is positive definite. -/
 theorem twoGridError_eq_coarseCorrection (m : ℕ) (p₁ p₂ : ℕ) :
     let hA : (toEuclideanLin (modelA (2 * m + 1))).IsSymmetricCoercive :=
       ((posDef_symmTridiagonalToeplitz_neg_one_two (2 * m + 1)).smul (by positivity :

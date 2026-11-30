@@ -1,0 +1,5 @@
+namespace = "Numlib.FixedPoint"
+
+[[node]]
+id = "brouwer_fixed_point"
+source = 'Brouwer fixed-point theorem, prerequisite for elman2014finite §8.2'

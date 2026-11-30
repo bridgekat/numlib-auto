@@ -1384,7 +1384,8 @@ private theorem causalLaplaceGerm_differentialApply (A : Fin (q + 1) → Matrix 
     refine Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun j _ => ?_
     ring
 
-/-- The matrix differential operator on rational causal signals with the prescribed left initial jet. -/
+/-- The matrix differential operator on rational causal signals with the prescribed left initial
+jet. -/
 noncomputable def rationalCausalDifferentialApply (A : Fin (q + 1) → Matrix m n ℝ)
     (initial : ℕ → n → ℝ) (x : n → RationalCausalSignal) (i : m) : RationalCausalSignal :=
   ⟨causalDifferentialApply A initial x i, _, causalLaplaceGerm_differentialApply A initial x i⟩
@@ -1400,8 +1401,8 @@ theorem rationalLaplaceRepresentation_differentialApply (A : Fin (q + 1) → Mat
   rw [← causalLaplaceGerm_eq_rationalLaplaceRepresentation]
   exact causalLaplaceGerm_differentialApply A initial x i
 
-/-- Theorem 6 of [benIsrael2003generalized], Chapter 8, on concrete rational causal signals.
-The rational consistency test and inverse-transform solution include impulses and their derivatives. -/
+/-- Theorem 6 of [benIsrael2003generalized], Chapter 8, on concrete rational causal signals. The
+rational consistency test and inverse-transform solution include impulses and their derivatives. -/
 theorem theorem_6_rationalCausal [Fintype m] [DecidableEq n] (A : Fin (q + 1) → Matrix m n ℝ)
     (initial : ℕ → n → ℝ) :
     let M := differentialMatrixPolynomial A

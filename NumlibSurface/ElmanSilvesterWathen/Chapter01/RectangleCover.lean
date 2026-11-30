@@ -5,11 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 
 /-!
-# Rectangular covers
+# Elman, Silvester and Wathen, Chapter 1: Rectangular covers
 
-An almost-everywhere cover by fine rectangles bounds the side lengths of
-the coarse rectangle. The proof projects the finite closed cover onto
-each physical axis and bounds the length of the projected union.
+An almost-everywhere cover by fine rectangles bounds the side lengths of the coarse rectangle. The
+proof projects the finite closed cover onto each physical axis and bounds the length of the
+projected union. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 open EuclideanSpace MeasureTheory Set TopologicalSpace

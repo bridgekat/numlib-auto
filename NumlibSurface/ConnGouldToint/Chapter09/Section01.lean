@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.Taylor
+import Numlib.Analysis.Calculus.Deriv.Taylor
 import Mathlib.Tactic.Ring
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Order.Filter.Extr
@@ -17,7 +17,7 @@ $z \in B(x, \delta)$ (equations (9.1.1)–(9.1.2)). This module formalizes the v
 gradient error bound of Theorem 9.1.1 for a valid model, the acceptance ratio (9.1.5) of Algorithm
 9.1.1 at a selected trial point, the successful iterations and the reference-radius resets (9.1.7),
 and parts (i) and (iii) of Lemma 9.1.2. The proofs use the second-order Taylor estimate of
-`Numlib.Analysis.Calculus.Taylor`.
+`Numlib.Analysis.Calculus.Deriv.Taylor`.
 
 ## Main definitions
 

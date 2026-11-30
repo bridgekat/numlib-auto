@@ -6,7 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementFluxOverlap
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementSideComparison
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingGradient
 
-/-! # Normalized averaging flux defects -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Normalized averaging flux defects
+
+This module accompanies Chapter 3 of [elman2014finite]. The normal flux defect on a physical fine
+side is bounded by its length and the derivatives on the incident cell's vertex patch.
+-/
 
 open EuclideanSpace MeasureTheory TopologicalSpace
 

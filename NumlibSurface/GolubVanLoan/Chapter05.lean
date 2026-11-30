@@ -21,12 +21,16 @@ rotations and QR factorization of §5.1.13 and §5.2.10. The chapter defines the
 Givens programs that all later chapters call. The rounding claims of the source for Householder and
 Givens transformations, and its rounding claims for runs of the algorithms of §5.3–5.4, are
 formalized with the constants of the relational rounding model in place of $O(u)$. The proofs use
-`Numlib.LinearAlgebra.Matrix.QR`, `Numlib.LinearAlgebra.Matrix.PlaneRotation`,
-`Numlib.LinearAlgebra.Matrix.LeastSquares`, `Numlib.LinearAlgebra.Matrix.SVD`,
-`Numlib.LinearAlgebra.Matrix.WY`, `Numlib.LinearAlgebra.Matrix.Bidiagonal`,
-`Numlib.LinearAlgebra.Matrix.RankRevealing`, `Numlib.LinearAlgebra.Matrix.CompleteOrthogonal`,
-`Numlib.Conditioning.LeastSquares`, `Numlib.FloatingPoint.Householder` and
-`Numlib.FloatingPoint.Givens`. The module imports the section modules and declares nothing.
+`Numlib.LinearAlgebra.Matrix.Decomposition.QR`,
+`Numlib.LinearAlgebra.Matrix.OrthogonalTransform.PlaneRotation`,
+`Numlib.LinearAlgebra.Matrix.LeastSquares`, `Numlib.LinearAlgebra.Matrix.Decomposition.SVD`,
+`Numlib.LinearAlgebra.Matrix.OrthogonalTransform.WY`,
+`Numlib.LinearAlgebra.Matrix.Special.Bidiagonal`, `Numlib.LinearAlgebra.Matrix.Rank.RankRevealing`,
+`Numlib.LinearAlgebra.Matrix.Decomposition.CompleteOrthogonal`,
+`Numlib.NumericalAnalysis.Conditioning.LeastSquares`,
+`Numlib.NumericalAnalysis.FloatingPoint.Householder` and
+`Numlib.NumericalAnalysis.FloatingPoint.Givens`. The module imports the section modules and declares
+nothing.
 
 ## Contents
 

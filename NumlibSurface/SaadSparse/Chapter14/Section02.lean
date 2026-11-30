@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
-import Numlib.LinearAlgebra.Matrix.SchurComplement
+import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 import NumlibSurface.SaadSparse.Common
 
 /-!
@@ -20,7 +20,7 @@ Elimination of $x$ gives the reduced system $Sy = g'$ with the Schur complement 
 elimination (Algorithm 14.1) and proves that it solves the system, the block $LU$ factorization
 (14.6), the block inverse (14.7), Proposition 14.1, and the additivity $S = \sum_i S_i$ of the Schur
 complement over subdomains (14.16). The proofs specialize
-`Numlib.LinearAlgebra.Matrix.SchurComplement`.
+`Numlib.LinearAlgebra.Matrix.Block.SchurComplement`.
 
 Section 14.2.5 computes the local Schur complement of the five-point Laplacean on a rectangle that
 is split by a vertical line. It is the only place in the book where a Schur complement is found in
@@ -82,17 +82,17 @@ supplies.
 ## Deviations from the source
 
 * **(14.4), (14.5) and Algorithm 14.1** (representation and totalization).
-  `SaadSparse.Chapter14.blockGaussianElimination` expresses the source's block solves through
-  exact inverse actions. The definitions use total inverses, and the correctness theorem
-  requires nonsingular $A$ and $B$.
+  `SaadSparse.Chapter14.blockGaussianElimination` expresses the source's block solves through exact
+  inverse actions. The definitions use total inverses, and the correctness theorem requires
+  nonsingular $A$ and $B$.
 * **(14.16)** (generalization). `SaadSparse.Chapter14.equation_14_16` needs a block diagonal
-  interior and a common interface index set on which the local $C_i$ sum. It does not require
-  the blocks to arise from finite-element assembly.
+  interior and a common interface index set on which the local $C_i$ sum. It does not require the
+  blocks to arise from finite-element assembly.
 * **(14.20) and §14.2.5** (scope and normalization). `SaadSparse.Chapter14.modelSchurEigen`
   represents the scalar recurrence at an eigenvalue of $B$, starting at source index $1$.
-  `SaadSparse.Chapter14.modelSeq` omits the common factor $1/\sqrt{\mu^2-4}$, which cancels in
-  the ratio. The matrix recurrence and identification of its final term with the Schur
-  complement remain outside the statement.
+  `SaadSparse.Chapter14.modelSeq` omits the common factor $1/\sqrt{\mu^2-4}$, which cancels in the
+  ratio. The matrix recurrence and identification of its final term with the Schur complement remain
+  outside the statement.
 
 ## Not formalized
 
@@ -100,7 +100,8 @@ supplies.
   basis to $T_k = f_k(B)$ needs the inverse of $T_k$ read on eigenvectors. To identify $T_n$ with
   the Schur complement needs the block $LU$ factorization of a block tridiagonal matrix, which the
   library does not have. The limit $S_1 \to \hat{S} = (B + \sqrt{B^2 - 4I})/2$ needs a matrix square
-  root in addition. `Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz` supplies the eigenpairs.
+  root in addition. `Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz` supplies the
+  eigenpairs.
 -/
 
 open Matrix

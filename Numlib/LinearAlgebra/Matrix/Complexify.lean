@@ -22,7 +22,7 @@ import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Topology.Instances.Matrix
 import Numlib.Analysis.Normed.Algebra.SpectralRadius
 import Numlib.Analysis.SpecialFunctions.Log
-import Numlib.LinearAlgebra.Matrix.Hessenberg
+import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
 
 /-!
 # Complexification of real matrices
@@ -98,8 +98,8 @@ a linear stationary iteration.
   operation by operation (`Matrix.complexify_add`, `Matrix.complexify_mul`, `Matrix.complexify_inv`,
   and others). Complexification also commutes with the exponential (`Matrix.complexify_exp`), and
   with the diagonal, strictly lower and strictly upper parts of
-  `Numlib.LinearAlgebra.Matrix.Triangular` (`Matrix.complexify_diagPart` and the related lemmas). So
-  the classical splittings of a real matrix can be formed before or after the passage to
+  `Numlib.LinearAlgebra.Matrix.Special.Triangular` (`Matrix.complexify_diagPart` and the related
+  lemmas). So the classical splittings of a real matrix can be formed before or after the passage to
   $\mathbb{C}$.
 * The spectral radius $\rho(A)$ is an extended nonnegative real number (`ENNReal`). For an empty
   index type, the spectrum is empty and $\rho(A) = 0$.
@@ -300,7 +300,8 @@ square matrices $M$ and $A$,
 $$(I - M^{-1} A)_{\mathbb{C}} = I - M_{\mathbb{C}}^{-1} A_{\mathbb{C}}.$$
 
 The inverse is `Ring.inverse`, which is $0$ at a singular matrix, as in
-`Stationary.Splitting.iterationOperator` of `Numlib.Stationary.Splitting`. -/
+`Stationary.Splitting.iterationOperator` of
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting`. -/
 theorem complexify_one_sub_inverse_mul (m A : Matrix n n ℝ) :
     complexify (1 - Ring.inverse m * A) = 1 - Ring.inverse (complexify m) * complexify A := by
   rw [complexify_sub, complexify_one, complexify_mul, ← nonsing_inv_eq_ringInverse,

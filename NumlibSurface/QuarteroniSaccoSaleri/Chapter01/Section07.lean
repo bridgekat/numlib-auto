@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import Numlib.Analysis.Normed.Algebra.SpectralRadius
-import Numlib.Eigen.Pencil
+import Numlib.LinearAlgebra.Eigenspace.Pencil
 import Numlib.LinearAlgebra.Matrix.Complexify
-import Numlib.LinearAlgebra.Matrix.Jordan
+import Numlib.LinearAlgebra.Matrix.Spectrum.Jordan
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter01.Basics
 
 /-!
@@ -27,7 +27,7 @@ invariant subspaces (Definition 1.13).
 
 The proofs use Mathlib's spectrum and characteristic polynomial, and the backbone modules
 `Numlib.LinearAlgebra.Matrix.Complexify` (the spectrum of a real matrix),
-`Numlib.Analysis.Normed.Algebra.SpectralRadius` and `Numlib.LinearAlgebra.Matrix.Jordan`
+`Numlib.Analysis.Normed.Algebra.SpectralRadius` and `Numlib.LinearAlgebra.Matrix.Spectrum.Jordan`
 (eigenspaces and multiplicities).
 
 ## Main definitions

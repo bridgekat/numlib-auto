@@ -6,7 +6,7 @@ import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Numlib.Analysis.ODE.HarmonicOscillator
 import Numlib.Analysis.PDE.Heat
 import Numlib.Analysis.PDE.Heat.Classical
-import Numlib.Analysis.Sobolev.TranslationCurve
+import Numlib.Analysis.Sobolev.Compactness.TranslationCurve
 
 /-!
 # The wave equation
@@ -22,10 +22,10 @@ $$\langle (u_1, v_1), (u_2, v_2) \rangle
   = \int_\Omega \nabla u_1 \cdot \nabla u_2 + \int_\Omega u_1 u_2 + \int_\Omega v_1 v_2,$$
 and the operator (35) $A(u, v) = (-v, -\Delta u)$ with domain
 $D(A) = D(-\Delta) \times H^1_0(\Omega)$. Here $-\Delta$ is the Dirichlet Laplacian of
-`Numlib.Analysis.PDE.DirichletLaplacian`. Its domain $D(-\Delta)$ is $H^2(\Omega) \cap
-H^1_0(\Omega)$ on a $C^2$ domain with bounded boundary, and the weak domain in general. The operator
-$A + I$ is maximal monotone. The operator $A$ itself is not monotone for this inner product, and it
-is not symmetric.
+`Numlib.Analysis.PDE.DirichletLaplacian`. Its domain $D(-\Delta)$ is
+$H^2(\Omega) \cap H^1_0(\Omega)$ on a $C^2$ domain with bounded boundary, and the weak domain in
+general. The operator $A + I$ is maximal monotone. The operator $A$ itself is not monotone for this
+inner product, and it is not symmetric.
 
 A solution is a curve $u : \mathbb{R} \to L^2(\Omega)$ in the class (31) of Theorem 10.7. For
 $u_0 \in D(-\Delta)$ and $v_0 \in H^1_0(\Omega)$ there is exactly one solution on $[0, \infty)$, and
@@ -97,13 +97,14 @@ $u \in C^{k-j}([0, \infty); H^{j+1}(\Omega))$. The space–time bridge of
 
 For Remark 8, the calculus of the translation group $t \mapsto \tau_t f = f(\cdot + t)$ in
 $L^2(\mathbb{R})$ and $H^1(\mathbb{R})$ and of the primitive curve
-$t \mapsto \int_{-t}^{t} \tau_s v_0 \, ds$ is in `Numlib.Analysis.Sobolev.TranslationCurve`. The
-membership $u(t) \in D(-\Delta)$ is read through the $H^1$ element `Wave.dAlembertH1Space` that
-carries $\partial_x u(t)$ (`Wave.mem_dirichletLaplacianDomain_of_forall_ae_eq`), and
-$-\Delta u(t) = -\partial_{tt} u(t)$ holds because both sides equal $-\frac12 (\tau_t u_0'' +
-\tau_{-t} u_0'') - \frac12 (\tau_t v_0' - \tau_{-t} v_0')$. Remark 9 reduces to the harmonic
-oscillator on $[0, \infty)$ (`eq_cos_add_sin_of_hasDerivWithinAt_oscillator` of
-`Numlib.Analysis.ODE.HarmonicOscillator`). Remark 10 follows Remark 4 for the heat equation
+$t \mapsto \int_{-t}^{t} \tau_s v_0 \, ds$ is in
+`Numlib.Analysis.Sobolev.Compactness.TranslationCurve`. The membership $u(t) \in D(-\Delta)$ is read
+through the $H^1$ element `Wave.dAlembertH1Space` that carries $\partial_x u(t)$
+(`Wave.mem_dirichletLaplacianDomain_of_forall_ae_eq`), and $-\Delta u(t) = -\partial_{tt} u(t)$
+holds because both sides equal $-\frac12 (\tau_t u_0'' + \tau_{-t} u_0'') - \frac12 (\tau_t v_0' -
+\tau_{-t} v_0')$. Remark 9 reduces to the harmonic oscillator on $[0, \infty)$
+(`eq_cos_add_sin_of_hasDerivWithinAt_oscillator` of `Numlib.Analysis.ODE.HarmonicOscillator`).
+Remark 10 follows Remark 4 for the heat equation
 (`Heat.IsClassicalSolution.iteratedLaplacian_eq_zero_frontier`).
 
 ## Implementation notes
@@ -3054,9 +3055,10 @@ The datum $u_0$ is read in $H^1_0(\mathbb{R}) = H^1(\mathbb{R})$ through `Wave.t
 $v_0$ in $L^2(\mathbb{R})$. The curve is the $L^2$ class of $x \mapsto \frac12 (u_0(x + t) +
 u_0(x - t)) + \frac12 \int_{x - t}^{x + t} v_0(s) \, ds$ (`Wave.coeFn_dAlembertL2`). It is $C^2$
 into $L^2(\mathbb{R})$ and $C^1$ into $H^1_0(\mathbb{R}) = H^1(\mathbb{R})$ by the translation
-calculus of `Numlib.Analysis.Sobolev.TranslationCurve`, and $u(t) \in D(-\Delta)$ with $-\Delta
-u(t) = -u''(t) = -\frac12 (\tau_t u_0'' + \tau_{-t} u_0'') - \frac12 (\tau_t v_0' - \tau_{-t}
-v_0')$. By uniqueness it is the solution of Theorem 10.7 (`Wave.IsSolution.eqOn_dAlembertL2`). -/
+calculus of `Numlib.Analysis.Sobolev.Compactness.TranslationCurve`, and $u(t) \in D(-\Delta)$
+with $-\Delta u(t) = -u''(t) = -\frac12 (\tau_t u_0'' + \tau_{-t} u_0'') - \frac12 (\tau_t
+v_0' - \tau_{-t} v_0')$. By uniqueness it is the solution of Theorem 10.7
+(`Wave.IsSolution.eqOn_dAlembertL2`). -/
 theorem isSolution_dAlembert :
     IsSolution ⊤ (toZeroTopL (by simp) (dAlembertU₀ u₀)) (fnL ℝ 𝔟₁ 1 2 ⊤ volume v₀)
       (dAlembertL2 u₀ v₀) where

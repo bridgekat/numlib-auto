@@ -1,9 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter03"
-
-[[node]]
-id = "stokesRedReferenceChildData"
-source = "elman2014finite, §3.3.3 and (3.84), reference nodal resampling"
-
-[[node]]
-id = "exists_stokesRedReference_gradNorm_bound"
-source = "elman2014finite, §3.3.3 and (3.84), reference gradient bound"

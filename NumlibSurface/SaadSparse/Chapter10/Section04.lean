@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Preconditioner.ILU
+import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ILU
 
 /-!
 # Saad, Section 10.4: Threshold strategies and ILUT
@@ -16,7 +16,7 @@ diagonally dominant $\hat{M}$ matrix, then the rows produced by the elimination 
 the sign pattern of an $\hat{M}$ matrix, have nondecreasing nonnegative row sums and positive
 pivots, provided that the entry of largest modulus to the right of the diagonal is never dropped. So
 ILUT, with this modification of the drop strategy, never meets a zero pivot. The proofs specialize
-`Numlib.Preconditioner.ILU`.
+`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ILU`.
 
 ## Main definitions
 

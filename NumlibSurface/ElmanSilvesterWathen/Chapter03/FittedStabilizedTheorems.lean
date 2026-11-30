@@ -2,12 +2,18 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.LipschitzRegularOpen
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.RegularOpen
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedStabilizedLiftRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1NaturalOutletRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedTaylorHoodTheorem
 
-/-! # Physical first-order estimates for the stabilized rectangular Stokes pairs -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Physical first-order estimates for the stabilized rectangular Stokes pairs
+
+This module accompanies Chapter 3 of [elman2014finite]. The fitted $Q_1$–$P_0$ test spaces use the
+homogeneous essential velocity trace and the physical cell-constant pressure, with its mean-zero
+gauge on an enclosure.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

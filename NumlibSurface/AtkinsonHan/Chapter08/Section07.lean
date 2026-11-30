@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Normed.Operator.Scaling
-import Numlib.Variational.Forms
-import Numlib.Variational.LaxMilgram
+import Numlib.Analysis.Variational.Forms.Basic
+import Numlib.Analysis.Variational.Forms.LaxMilgram
 import NumlibSurface.AtkinsonHan.Chapter08.Section03
 
 /-!
@@ -22,8 +22,8 @@ $\|u\|_U \le \|\ell\|_{V'}/\alpha$. Exercise 8.7.1 shows that the theorem contai
 lemma, Theorem 8.3.4.
 
 The proofs specialize `SesqForm₂.babuska_necas` and `SesqForm₂.norm_le_of_infSupWith` of
-`Numlib.Variational.LaxMilgram`. The two-space bilinear forms defined here are also the data of
-Section 9.2.
+`Numlib.Analysis.Variational.Forms.LaxMilgram`. The two-space bilinear forms defined here are also
+the data of Section 9.2.
 
 ## Main definitions
 

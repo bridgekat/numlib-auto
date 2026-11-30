@@ -5,7 +5,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.PoiseuilleReproduction
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.RectangularQ2Q1Approximation
 
-/-! # Exact Taylor–Hood reproduction of square Poiseuille flow -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Exact Taylor–Hood reproduction of square Poiseuille flow
+
+This module accompanies Chapter 3 of [elman2014finite]. On the square with the Poiseuille inlet and
+wall data and zero outlet traction, exact tensor interpolation gives the physical velocity lift. The
+continuous bilinear pressure takes the outlet-determined constant, and the mixed Galerkin velocity
+correction is zero. Every discrete solve with positive B-stability gives this pair.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

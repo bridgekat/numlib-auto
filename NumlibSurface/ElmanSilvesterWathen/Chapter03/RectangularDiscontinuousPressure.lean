@@ -7,18 +7,17 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 
 /-!
-# Rectangular discontinuous pressure in Sections 3.3.1 and 3.4.1
+# Elman, Silvester and Wathen, Chapter 3: Rectangular discontinuous pressure in Sections 3.3.1 and 3.4.1
 
-The one-cell $Q_2$–$P_{-1}$ divergence test uses the two components of
-the interior node shape. The $P_0$ restriction keeps only the constant
-pressure test, which measures the element's outward flux.
+The one-cell $Q_2$–$P_{-1}$ divergence test uses the two components of the interior node shape. The
+$P_0$ restriction keeps only the constant pressure test, which measures the element's outward flux.
+This material accompanies Chapter 3 of [elman2014finite].
 
 ## Not formalized
 
-The local rows use Cartesian representatives of the center shape. The
-construction of conforming zero-extended velocity bases on a full mesh, the
-mesh-uniform tests for the cellwise pressure means, and the global inf–sup
-and approximation estimates remain open. The flux theorem takes a separate
+The local rows use Cartesian representatives of the center shape. The construction of conforming
+zero-extended velocity bases on a full mesh, the mesh-uniform tests for the cellwise pressure means,
+and the global inf–sup and approximation estimates remain open. The flux theorem takes a separate
 cell trace family and uses the full discontinuous pressure test space.
 -/
 

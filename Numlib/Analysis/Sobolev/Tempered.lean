@@ -13,7 +13,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Distribution.Sobolev
-import Numlib.Analysis.Sobolev.MultiIndex
+import Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex
 
 /-!
 # Weak derivatives and tempered distributions on the whole space
@@ -58,9 +58,9 @@ integrable Fourier transform.
 * `TemperedDistribution.memSobolev_iff_memSobolevMultiIndex`, with its two halves
   `TemperedDistribution.MemSobolev.memSobolevMultiIndex` and
   `TemperedDistribution.MemSobolev.of_memSobolevMultiIndex`: an $L^2$ function lies in the Sobolev
-  space $W^{k,2}(\mathbb{R}^d)$ of `Numlib.Analysis.Sobolev.MultiIndex`, defined by the weak
-  derivatives $\partial^\alpha$ with $|\alpha| \le k$, if and only if it lies in Mathlib's Bessel
-  potential space $H^k(\mathbb{R}^d)$.
+  space $W^{k,2}(\mathbb{R}^d)$ of `Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex`, defined by the
+  weak derivatives $\partial^\alpha$ with $|\alpha| \le k$, if and only if it lies in Mathlib's
+  Bessel potential space $H^k(\mathbb{R}^d)$.
 * `memSobolevMultiIndex_ofReal_iff`: a real function lies in $W^{k,p}(\Omega)$ if and only if its
   complexification does.
 * `fourier_weakDeriv_aeEq`: the Fourier transform of a weak derivative $\partial^m v$ of an $L^2$

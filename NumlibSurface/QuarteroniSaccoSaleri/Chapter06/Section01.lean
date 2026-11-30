@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.ContDiff.Polynomial
 import Mathlib.Analysis.Complex.Norm
-import Numlib.Analysis.Calculus.RootMultiplicity
+import Numlib.Analysis.Calculus.Deriv.RootMultiplicity
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter02.Section01
 
 /-!
@@ -22,7 +22,7 @@ perturbation of its coefficients; Example 6.1 shows that this bound is sharp. Th
 (6.4) restate `QuarteroniSaccoSaleri.Chapter02.example_2_4`,
 `QuarteroniSaccoSaleri.Chapter02.example_2_4_rel` and
 `QuarteroniSaccoSaleri.Chapter02.example_2_4_multiple_root`; the multiple-root estimates specialize
-`Numlib.Analysis.Calculus.RootMultiplicity`.
+`Numlib.Analysis.Calculus.Deriv.RootMultiplicity`.
 
 ## Main results
 

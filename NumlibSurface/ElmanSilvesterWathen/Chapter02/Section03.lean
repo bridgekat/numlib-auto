@@ -4,21 +4,20 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
-import Numlib.Krylov.Singular
-import Numlib.Krylov.Convergence.CG
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG
 
 /-!
-# Iterative solution of singular systems
+# Elman, Silvester and Wathen, Section 2.3: Singular systems are not a problem
 
-Section 2.3 of [elman2014finite]. We treat symmetric real systems and the pure Neumann
-case with the constant vector as the sole null mode. CG on a compatible semidefinite
-system acts on the range, where the operator is positive definite. Orthogonal projection
-of an incompatible load removes the component that every residual must retain.
+Section 2.3 of [elman2014finite]. We treat symmetric real systems and the pure Neumann case with the
+constant vector as the sole null mode. CG on a compatible semidefinite system acts on the range,
+where the operator is positive definite. Orthogonal projection of an incompatible load removes the
+component that every residual must retain.
 
-The PCG argument uses a positive definite preconditioner. The stationary argument uses
-a stable invariant complement, which excludes a Jordan chain at the eigenvalue one.
-The physical mean uses the finite-element mass pairing with the constant function.
-The companion `Chapter02.StationaryNeumann` constructs this complement from the quotient spectrum.
+The PCG argument uses a positive definite preconditioner. The stationary argument uses a stable
+invariant complement, which excludes a Jordan chain at the eigenvalue one. The physical
+mean uses the finite-element mass pairing with the constant function.
 -/
 
 open Krylov
@@ -122,6 +121,7 @@ def singularRangeOperator (A : Module.End ℝ E) : Module.End ℝ (LinearMap.ran
   (A.comp (LinearMap.range A).subtype).codRestrict (LinearMap.range A) fun x => ⟨x, rfl⟩
 
 omit [FiniteDimensional ℝ E] in
+/-- On an element of the range of $A$, the singular-range operator agrees with $A$. -/
 @[simp]
 theorem coe_singularRangeOperator (A : Module.End ℝ E) (x : LinearMap.range A) :
     (singularRangeOperator A x : E) = A x := rfl

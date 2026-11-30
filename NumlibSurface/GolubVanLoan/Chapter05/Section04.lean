@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.Bidiagonal
-import Numlib.LinearAlgebra.Matrix.CompleteOrthogonal
-import Numlib.LinearAlgebra.Matrix.RankRevealing
+import Numlib.LinearAlgebra.Matrix.Special.Bidiagonal
+import Numlib.LinearAlgebra.Matrix.Decomposition.CompleteOrthogonal
+import Numlib.LinearAlgebra.Matrix.Rank.RankRevealing
 import NumlibSurface.GolubVanLoan.Chapter02.Section05
 import NumlibSurface.GolubVanLoan.Chapter05.Section03
 
@@ -22,9 +22,10 @@ the bounds (5.4.10)–(5.4.11) of the UTV framework (§5.4.6), the complete orth
 (§5.4.9). For Algorithm 5.4.1 it also gives the backward error of its runs in floating point and the
 termination criterion for these runs.
 
-The proofs specialize `Numlib.LinearAlgebra.Matrix.RankRevealing`,
-`Numlib.LinearAlgebra.Matrix.CompleteOrthogonal` and `Numlib.LinearAlgebra.Matrix.Bidiagonal`, and
-they use the Householder and Givens programs of §5.1–5.2.
+The proofs specialize `Numlib.LinearAlgebra.Matrix.Rank.RankRevealing`,
+`Numlib.LinearAlgebra.Matrix.Decomposition.CompleteOrthogonal` and
+`Numlib.LinearAlgebra.Matrix.Special.Bidiagonal`, and they use the Householder and Givens programs
+of §5.1–5.2.
 
 ## Main definitions
 
@@ -103,19 +104,19 @@ they use the Householder and Givens programs of §5.1–5.2.
 
 ## Deviations from the source
 
-* **§5.4.3, pivoted QR roundoff and stopping criterion** (reading). The theorem gives an
-  explicit columnwise backward error under idempotent rounding. The singular-value bound is
-  conditional on the trailing-block test. See `GolubVanLoan.Chapter05.algorithm_5_4_1_rounding`
-  and `GolubVanLoan.Chapter05.algorithm_5_4_1_sigma_succ_le`.
+* **§5.4.3, pivoted QR roundoff and stopping criterion** (reading). The theorem gives an explicit
+  columnwise backward error under idempotent rounding. The singular-value bound is conditional on
+  the trailing-block test. See `GolubVanLoan.Chapter05.algorithm_5_4_1_rounding` and
+  `GolubVanLoan.Chapter05.algorithm_5_4_1_sigma_succ_le`.
 * **Theorem 5.4.1** (reading). The statement requires $m\ge n$ explicitly, as needed by the last
   diagonal entry. The chosen permutation works for any QR factorization. See
   `GolubVanLoan.Chapter05.theorem_5_4_1`.
-* **§5.4.5, zero-chasing update** (reading). The implementation allows either sign of the last
-  unit vector, which preserves the last-column norm identity. See
+* **§5.4.5, zero-chasing update** (reading). The implementation allows either sign of the last unit
+  vector, which preserves the last-column norm identity. See
   `GolubVanLoan.Chapter05.givensRevealUpdate_spec`.
-* **Equation (5.4.13) and Algorithm 5.4.2** (reading). Existence also covers wide matrices. The
-  tall Householder program returns both arrays of reflector coefficients with the packed matrix.
-  See `GolubVanLoan.Chapter05.equation_5_4_13` and `GolubVanLoan.Chapter05.algorithm_5_4_2`.
+* **Equation (5.4.13) and Algorithm 5.4.2** (reading). Existence also covers wide matrices. The tall
+  Householder program returns both arrays of reflector coefficients with the packed matrix. See
+  `GolubVanLoan.Chapter05.equation_5_4_13` and `GolubVanLoan.Chapter05.algorithm_5_4_2`.
 * **Algorithm 5.4.1** (typo). The source prints $A(:r{:}m, r{:}n)$; it is $A(r{:}m, r{:}n)$. See
   `GolubVanLoan.Chapter05.algorithm_5_4_1`.
 * **The Kahan matrix, §5.4.3** (generalization). The source takes $c > 0$; the result needs only

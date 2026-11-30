@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section05
 
-/-! # Physical triangular convection and streamline diffusion assembly -/
+/-!
+# Elman, Silvester and Wathen, Chapter 6: Physical triangular convection and streamline diffusion assembly
+
+This module accompanies Chapter 6 of [elman2014finite]. The cell streamline derivative is the
+restriction of the physical weak directional derivative to the measure of the cell.
+-/
 
 open Filter Matrix MeasureTheory Set SobolevMultiIndex TopologicalSpace
 open scoped ENNReal InnerProductSpace RealInnerProductSpace

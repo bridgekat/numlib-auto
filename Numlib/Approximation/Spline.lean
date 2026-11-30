@@ -3,11 +3,11 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.Taylor
-import Numlib.Analysis.Calculus.Taylor
+import Numlib.Analysis.Calculus.Deriv.Taylor
 import Numlib.Approximation.Interpolation
 import Numlib.Approximation.Quadrature
-import Numlib.LinearAlgebra.Matrix.DiagDominant
-import Numlib.LinearAlgebra.Matrix.Hessenberg
+import Numlib.LinearAlgebra.Matrix.Special.DiagDominant
+import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
 import Numlib.MeasureTheory.Integral.IntervalIntegral
 
 /-!

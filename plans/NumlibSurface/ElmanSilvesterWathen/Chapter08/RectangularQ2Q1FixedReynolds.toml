@@ -1,8 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter08'
-
-[[node]]
-id = 'theorem_8_5_fixed_reynolds_rectangular_q2q1_of_density'
-
-[[node]]
-id = 'theorem_8_5_fixed_reynolds_rectangular_q2q1'
-source = 'elman2014finite, Theorem 8.5 and Eq. (8.56), fixed-Reynolds enclosed Q₂–Q₁ branch'

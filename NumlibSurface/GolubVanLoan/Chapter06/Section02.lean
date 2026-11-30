@@ -22,8 +22,9 @@ $B^T$ (the derivation of Algorithm 6.2.2), through the augmented system (6.2.10)
 ((6.2.11)–(6.2.12)), and as the limit of weighted problems ((6.2.13)–(6.2.14)).
 
 The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.LeastSquares.Constrained`,
-`Numlib.LinearAlgebra.Matrix.LeastSquares.Regularized` and `Numlib.LinearAlgebra.Matrix.GSVD`, and
-they use Algorithms 1.1.2–1.1.3 of Chapter 1 and the results of §6.1.
+`Numlib.LinearAlgebra.Matrix.LeastSquares.Regularized` and
+`Numlib.LinearAlgebra.Matrix.Decomposition.GSVD`, and they use Algorithms 1.1.2–1.1.3 of Chapter 1
+and the results of §6.1.
 
 ## Main definitions
 
@@ -101,23 +102,21 @@ they use Algorithms 1.1.2–1.1.3 of Chapter 1 and the results of §6.1.
 
 ## Deviations from the source
 
-* **§6.2.3, QR derivation** (generalization). Full row rank of $B$ suffices for the QR
-  construction given a reduced least-squares solution. Full column rank of $A$ suffices for
-  uniqueness. See `GolubVanLoan.Chapter06.isLSESolution_qr`.
+* **§6.2.3, QR derivation** (generalization). Full row rank of $B$ suffices for the QR construction
+  given a reduced least-squares solution. Full column rank of $A$ suffices for uniqueness. See
+  `GolubVanLoan.Chapter06.isLSESolution_qr`.
 * **Equation (6.2.13)** (generalization). The stacked objective identity includes zero penalty
   weight. For positive weight, the theorem also gives positive definiteness under the trivial
   common-kernel condition. See `GolubVanLoan.Chapter06.equation_6_2_13`.
-* **Equation (6.2.1), solution predicate** (generalization). The closed-ball problem includes
-  radius zero. The source starts with a positive radius. See
-  `GolubVanLoan.Chapter06.IsSphereLSQISolution`.
+* **Equation (6.2.1), solution predicate** (generalization). The closed-ball problem includes radius
+  zero. The source starts with a positive radius. See `GolubVanLoan.Chapter06.IsSphereLSQISolution`.
 * **Algorithm 6.2.1** (reading). The program delegates the SVD and root steps. The supplied root
   routine receives the exact secular function. See `GolubVanLoan.Chapter06.algorithm_6_2_1`.
 * **Equation (6.2.12)** (reading). The formula requires full row rank of $B$ to ensure nonzero
   constraint denominators. See `GolubVanLoan.Chapter06.equation_6_2_12`.
-* **Equation (6.2.14) and penalty convergence** (generalization). Full row rank of $B$ and a
-  trivial common kernel suffice in place of full rank of both matrices. See
-  `GolubVanLoan.Chapter06.equation_6_2_14` and
-  `GolubVanLoan.Chapter06.tendsto_penaltyLSE_solution`.
+* **Equation (6.2.14) and penalty convergence** (generalization). Full row rank of $B$ and a trivial
+  common kernel suffice in place of full rank of both matrices. See
+  `GolubVanLoan.Chapter06.equation_6_2_14` and `GolubVanLoan.Chapter06.tendsto_penaltyLSE_solution`.
 * **§6.2.1, the secular equation** (reading). The source's $f(0) > 0$ is read as
   $f(0^+) = \|x_{LS}\|_2^2 - \alpha^2 > 0$, because $x(\lambda)$ is $x_{LS}$ only in the limit. See
   `GolubVanLoan.Chapter06.secular_existsUnique`.

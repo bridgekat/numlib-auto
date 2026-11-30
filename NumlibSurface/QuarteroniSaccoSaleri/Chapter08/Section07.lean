@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Approximation.BSpline
-import Numlib.Approximation.Bezier
+import Numlib.Approximation.Spline.BSpline
+import Numlib.Approximation.Spline.Bezier
 import Numlib.Approximation.Spline
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter08.Section06
 
@@ -23,9 +23,9 @@ acts locally, and the curve lies in the convex hull of the control polygon.
 
 The proofs specialize the backbone modules `Numlib.Approximation.Spline` (the interpolatory cubic
 spline `Spline.cubicInterpVec` of vector-valued data and its affine equivariance
-`Spline.cubicInterpVec_affine`), `Numlib.Approximation.Bezier` (the Bézier curve `Bezier.curve`, the
-construction `Bezier.casteljau` and the lemmas on Bernstein polynomials) and
-`Numlib.Approximation.BSpline` (the parametric B-spline `BSpline.curve`).
+`Spline.cubicInterpVec_affine`), `Numlib.Approximation.Spline.Bezier` (the Bézier curve
+`Bezier.curve`, the construction `Bezier.casteljau` and the lemmas on Bernstein polynomials) and
+`Numlib.Approximation.Spline.BSpline` (the parametric B-spline `BSpline.curve`).
 
 ## Main definitions
 

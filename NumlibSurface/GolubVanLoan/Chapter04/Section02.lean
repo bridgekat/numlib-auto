@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.OperatorNorm
-import Numlib.LinearAlgebra.Matrix.Cholesky
+import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
 import Numlib.LinearAlgebra.Matrix.HermitianPart
 import Numlib.LinearAlgebra.Matrix.Kronecker
 import NumlibSurface.GolubVanLoan.Chapter03.Section04
@@ -27,8 +27,8 @@ diagonal pivoting (Algorithm 4.2.2), and recursive and nonrecursive block Choles
 and 4.2.4) as programs. It proves a rounding bridge and Wilkinson's backward error bound for
 Algorithm 4.2.1, and the exact correctness of all four algorithms, with the invariant (4.2.16) of
 Algorithm 4.2.2 and the block equations (4.2.18) and (4.2.19). The proofs specialize
-`Numlib.LinearAlgebra.Matrix.HermitianPart`, `Numlib.LinearAlgebra.Matrix.Cholesky`,
-`Numlib.Analysis.Matrix.OperatorNorm` and `Numlib.FloatingPoint.LU`.
+`Numlib.LinearAlgebra.Matrix.HermitianPart`, `Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky`,
+`Numlib.Analysis.Matrix.OperatorNorm` and `Numlib.NumericalAnalysis.FloatingPoint.LU`.
 
 ## Main definitions
 

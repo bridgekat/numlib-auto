@@ -3,11 +3,16 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.WeightedSquareSine
-import Numlib.Analysis.Fourier.CosineBasis
+import Numlib.Analysis.Fourier.Series.CosineBasis
 import Numlib.Analysis.PDE.Elliptic.Regularity
 import Mathlib.Analysis.Real.Pi.Bounds
 
-/-! # Square Dirichlet regularity for Poisson and its nonnegative shifts -/
+/-!
+# Elman, Silvester and Wathen, Chapter 7: Square Dirichlet regularity for Poisson and its nonnegative shifts
+
+This module accompanies Chapter 7 of [elman2014finite]. Products of the two coordinate functions
+integrate as interval products on the unit square.
+-/
 
 open Filter MeasureTheory Set TopologicalSpace
 open scoped ENNReal InnerProductSpace Topology

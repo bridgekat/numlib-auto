@@ -6,12 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleQ1VertexHat
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleSideMeans
 
 /-!
-# Normalized rectangular interface tests
+# Elman, Silvester and Wathen, Chapter 1: Normalized rectangular interface tests
 
-The physical interface hat has positive integrated trace when at least
-one side meets its vertex. Normalize the trace to unit total integral.
-The flux defect of a nodal interpolant is controlled by the side mean
-and the discrepancy of its endpoint data from the cell mean.
+The physical interface hat has positive integrated trace when at least one side meets its vertex.
+Normalize the trace to unit total integral. The flux defect of a nodal interpolant is controlled by
+the side mean and the discrepancy of its endpoint data from the cell mean. This material accompanies
+Chapter 1 of [elman2014finite].
 -/
 
 open EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace

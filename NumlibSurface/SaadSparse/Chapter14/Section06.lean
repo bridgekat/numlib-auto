@@ -4,16 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Matrix.Hermitian
 import Mathlib.Combinatorics.SimpleGraph.LapMatrix
-import Numlib.Eigen.MinMax
+import Numlib.Analysis.Normed.Operator.Spectrum.MinMax
 import NumlibSurface.SaadSparse.Chapter14.Section03
 
 /-!
 # Saad, Section 14.6: Graph partitioning
 
-This module formalizes the partition and overlap definitions and the spectral analysis of
-Section 14.6 of [saad2003iterative]. It uses Mathlib's graph Laplacian $L$. For a partition vector
-$p$ with entries $\pm 1$, the quadratic form $p^T L p$ counts the edges that the partition cuts: it
-is $4 n_c$, where $n_c$ is the number of cut edges. So bisection of a graph is the minimization of a
+This module formalizes the partition and overlap definitions and the spectral analysis of Section
+14.6 of [saad2003iterative]. It uses Mathlib's graph Laplacian $L$. For a partition vector $p$ with
+entries $\pm 1$, the quadratic form $p^T L p$ counts the edges that the partition cuts: it is
+$4 n_c$, where $n_c$ is the number of cut edges. So bisection of a graph is the minimization of a
 quadratic form over the vectors $p \in \{\pm 1\}^n$ with $(p, e) = 0$, where $e$ is the constant
 vector. The continuous relaxation of this problem is a symmetric eigenvalue problem: the minimum of
 the Rayleigh quotient of $L$ over the nonzero vectors orthogonal to $e$ is the second smallest
@@ -54,8 +54,8 @@ geometric separator theorem.
 
 * The graph Laplacian is Mathlib's `SimpleGraph.lapMatrix`. As an operator on `EuclideanSpace ℝ V`
   it is `SaadSparse.Chapter14.lapOperator`.
-* The eigenvalues of `Numlib.Eigen.MinMax` are indexed in decreasing order. So the second smallest
-  of $m + 2$ eigenvalues has the index $m$.
+* The eigenvalues of `Numlib.Analysis.Normed.Operator.Spectrum.MinMax` are indexed in decreasing
+  order. So the second smallest of $m + 2$ eigenvalues has the index $m$.
 * The vertex set of Definition 14.13 is the index set of the unknowns, so a map is a condition on
   the family $S$ of subsets of Section 14.3.1.
 
@@ -63,19 +63,18 @@ geometric separator theorem.
 
 * **§14.6.3, Laplacian sign** (correction). `SaadSparse.Chapter14.inner_lapOperator_self_nonneg`
   proves positive semidefiniteness for the displayed sign convention. The source says negative
-  semidefinite, although its smallest-eigenvalue statement and Exercise 14.11 use the positive
-  sign.
-* **§14.6.3, Fiedler vector** (scope). `SaadSparse.Chapter14.fiedlerVector` characterizes the
-  second smallest eigenvalue as the least Rayleigh quotient orthogonal to constants for a
-  connected graph on at least two vertices. The statement makes no claim about the balance or
-  output of the sign partition.
+  semidefinite, although its smallest-eigenvalue statement and Exercise 14.11 use the positive sign.
+* **§14.6.3, Fiedler vector** (scope). `SaadSparse.Chapter14.fiedlerVector` characterizes the second
+  smallest eigenvalue as the least Rayleigh quotient orthogonal to constants for a connected graph
+  on at least two vertices. The statement makes no claim about the balance or output of the sign
+  partition.
 * **Definitions 14.13–14.15** (domain). `SaadSparse.Chapter14.IsMap` and
-  `SaadSparse.Chapter14.IsProperMap` permit arbitrary families of subsets of a finite vertex
-  set. `SaadSparse.Chapter14.definition_14_14` uses open balls for strict interior, and the
-  equivalence with topological interiors of closed balls is stated for nonzero radii.
+  `SaadSparse.Chapter14.IsProperMap` permit arbitrary families of subsets of a finite vertex set.
+  `SaadSparse.Chapter14.definition_14_14` uses open balls for strict interior, and the equivalence
+  with topological interiors of closed balls is stated for nonzero radii.
   `SaadSparse.Chapter14.definition_14_15` constructs a loopless graph for all $\alpha$ and ball
-  families. The source assumes $\alpha\ge1$ and $k$-ply data and leaves distinctness implicit in
-  the edge display.
+  families. The source assumes $\alpha\ge1$ and $k$-ply data and leaves distinctness implicit in the
+  edge display.
 
 ## Not formalized
 

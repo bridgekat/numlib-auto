@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.VerticalQ1Jacobi
 
-/-! # The streamline-diffusion line-Jacobi radius -/
+/-!
+# Elman, Silvester and Wathen, Chapter 7: The streamline-diffusion line-Jacobi radius
+
+This module accompanies Chapter 7 of [elman2014finite]. The vertical streamline-diffusion stencil
+scaled by $3/ε$. The parameters are $p=h/(2ε)$ and $d=δ/ε$.
+-/
 
 open Matrix
 open scoped ENNReal Matrix

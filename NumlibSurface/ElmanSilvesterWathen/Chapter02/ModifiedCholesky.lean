@@ -5,12 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 
 /-!
-# Row-sum-preserving incomplete Cholesky
+# Elman, Silvester and Wathen, Chapter 2: Row-sum-preserving incomplete Cholesky
 
-Section 2.2.1 and Computational Exercise 2.4 of [elman2014finite] preserve
-the row sums of the input stiffness matrix. The modified pivot compensates
-for Gram entries at dropped positions. This realization processes columns,
-keeps the original off-diagonal pattern, and reports the first failed
+Section 2.2.1 and Computational Exercise 2.4 of [elman2014finite] preserve the row sums of the input
+stiffness matrix. The modified pivot compensates for Gram entries at dropped positions. This
+realization processes columns, keeps the original off-diagonal pattern, and reports the first failed
 positive-pivot test.
 -/
 

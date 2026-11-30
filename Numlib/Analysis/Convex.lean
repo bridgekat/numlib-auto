@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Bifunction.Algebra
 import Numlib.Analysis.Convex.Bifunction.Cofinite
-import Numlib.Analysis.Convex.Caratheodory
-import Numlib.Analysis.Convex.Closure
-import Numlib.Analysis.Convex.Continuity
-import Numlib.Analysis.Convex.Convergence
+import Numlib.Analysis.Convex.Set.Caratheodory
+import Numlib.Analysis.Convex.Set.Closure
+import Numlib.Analysis.Convex.Function.Continuity
+import Numlib.Analysis.Convex.Function.Convergence
 import Numlib.Analysis.Convex.Duality.Barrier
 import Numlib.Analysis.Convex.Duality.Conjugate
 import Numlib.Analysis.Convex.Duality.Continuity
@@ -26,10 +26,10 @@ import Numlib.Analysis.Convex.Duality.Relint
 import Numlib.Analysis.Convex.Duality.RelintSeparation
 import Numlib.Analysis.Convex.Duality.Support
 import Numlib.Analysis.Convex.Duality.SupportRelint
-import Numlib.Analysis.Convex.Epigraph
+import Numlib.Analysis.Convex.Function.Epigraph
 import Numlib.Analysis.Convex.Eponyms
-import Numlib.Analysis.Convex.EuclideanProd
-import Numlib.Analysis.Convex.Exposed
+import Numlib.Analysis.Convex.Set.EuclideanProd
+import Numlib.Analysis.Convex.Set.Exposed
 import Numlib.Analysis.Convex.Extremum.Adjoint
 import Numlib.Analysis.Convex.Extremum.ConeDuality
 import Numlib.Analysis.Convex.Extremum.Fenchel
@@ -43,16 +43,16 @@ import Numlib.Analysis.Convex.Extremum.Perturbation
 import Numlib.Analysis.Convex.Extremum.Program
 import Numlib.Analysis.Convex.Extremum.Projection
 import Numlib.Analysis.Convex.Extremum.Prox
-import Numlib.Analysis.Convex.Face
-import Numlib.Analysis.Convex.Gateaux
-import Numlib.Analysis.Convex.Helly
-import Numlib.Analysis.Convex.HellyRefined
-import Numlib.Analysis.Convex.Homogeneous
-import Numlib.Analysis.Convex.Homogenize
-import Numlib.Analysis.Convex.HullDirections
-import Numlib.Analysis.Convex.Indicator
-import Numlib.Analysis.Convex.Lattice
-import Numlib.Analysis.Convex.Line
+import Numlib.Analysis.Convex.Set.Face
+import Numlib.Analysis.Convex.Function.Gateaux
+import Numlib.Analysis.Convex.Set.Helly
+import Numlib.Analysis.Convex.Set.HellyRefined
+import Numlib.Analysis.Convex.Function.Homogeneous
+import Numlib.Analysis.Convex.Set.Homogenize
+import Numlib.Analysis.Convex.Set.HullDirections
+import Numlib.Analysis.Convex.Function.Indicator
+import Numlib.Analysis.Convex.Function.Lattice
+import Numlib.Analysis.Convex.Set.Line
 import Numlib.Analysis.Convex.LinearInequalities
 import Numlib.Analysis.Convex.Operations.Basic
 import Numlib.Analysis.Convex.Operations.Closed
@@ -82,8 +82,8 @@ import Numlib.Analysis.Convex.Recession.ConeHull
 import Numlib.Analysis.Convex.Recession.Conjugate
 import Numlib.Analysis.Convex.Recession.Function
 import Numlib.Analysis.Convex.Recession.PiSum
-import Numlib.Analysis.Convex.RelativeInterior
-import Numlib.Analysis.Convex.Representation
+import Numlib.Analysis.Convex.Set.RelativeInterior
+import Numlib.Analysis.Convex.Function.Representation
 import Numlib.Analysis.Convex.Saddle.Closure
 import Numlib.Analysis.Convex.Saddle.Conjugate
 import Numlib.Analysis.Convex.Saddle.Continuity
@@ -98,8 +98,8 @@ import Numlib.Analysis.Convex.Saddle.Monotone
 import Numlib.Analysis.Convex.Saddle.Rademacher
 import Numlib.Analysis.Convex.Saddle.Real
 import Numlib.Analysis.Convex.Saddle.Subdifferential
-import Numlib.Analysis.Convex.Separation
-import Numlib.Analysis.Convex.Simplicial
+import Numlib.Analysis.Convex.Set.Separation
+import Numlib.Analysis.Convex.Set.Simplicial
 import Numlib.Analysis.Convex.StrictConvexSpace
 import Numlib.Analysis.Convex.Subdifferential.Approx
 import Numlib.Analysis.Convex.Subdifferential.BoundaryDirDeriv
@@ -124,7 +124,7 @@ import Numlib.Analysis.Convex.Subdifferential.Rademacher
 import Numlib.Analysis.Convex.Subdifferential.Reconstruction
 import Numlib.Analysis.Convex.Subdifferential.StrictlyConvex
 import Numlib.Analysis.Convex.Subdifferential.Uniqueness
-import Numlib.Analysis.Convex.Tangent
+import Numlib.Analysis.Convex.Set.Tangent
 import Numlib.Analysis.Convex.Uniform
 
 /-!
@@ -330,22 +330,22 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
   assumed only where a result needs them.
 * Three modules work with Mathlib's real-valued `ConvexOn` on a normed space instead of
   extended-real-valued functions, and they are the entry points from the numerical modules of the
-  backbone. `Numlib.Analysis.Convex.Gateaux` characterizes convexity on a convex set by directional
-  derivatives: the tangent functional is a global minorant if and only if the gradient is monotone
-  if and only if $f$ is convex, and a constrained minimum is then a variational inequality.
-  `Numlib.Analysis.Convex.StrictConvexSpace` derives `StrictConvexSpace ℝ V` from the strict
-  convexity of a power of the norm, the form in which a uniqueness theorem for best approximation
-  uses it. `Numlib.Analysis.Convex.Uniform` proves the Radon–Riesz property (weak convergence
-  together with convergence of the norms gives norm convergence) for uniformly convex spaces, and as
-  an equivalence for inner product spaces.
+  backbone. `Numlib.Analysis.Convex.Function.Gateaux` characterizes convexity on a convex set by
+  directional derivatives: the tangent functional is a global minorant if and only if the gradient
+  is monotone if and only if $f$ is convex, and a constrained minimum is then a variational
+  inequality. `Numlib.Analysis.Convex.StrictConvexSpace` derives `StrictConvexSpace ℝ V` from the
+  strict convexity of a power of the norm, the form in which a uniqueness theorem for best
+  approximation uses it. `Numlib.Analysis.Convex.Uniform` proves the Radon–Riesz property (weak
+  convergence together with convergence of the norms gives norm convergence) for uniformly convex
+  spaces, and as an equivalence for inner product spaces.
 * Four modules connect the convex library with the rest of the backbone.
   `Numlib.Analysis.Convex.Extremum.Projection` reads the metric projection of
   `Numlib.Analysis.Normed.Module.BestApprox` as a proximal mapping, and
   `Numlib.Analysis.Convex.Saddle.Real` reads the real-valued saddle-point theory of
   [han2009theoretical] through `ConvexAnalysis.IsSaddlePointOn`. Outside this directory,
-  `Numlib.Variational.Inequality.NormalCone` reads an elliptic variational inequality as a
-  normal-cone and subgradient condition, and `Numlib.Variational.EnergyPairing` reads the energy
-  inner product of a symmetric coercive operator as a `ConvexAnalysis.IsInnerPairing`.
+  `Numlib.Analysis.Variational.Inequality.NormalCone` reads an elliptic variational inequality as a
+  normal-cone and subgradient condition, and `Numlib.Analysis.Variational.Forms.EnergyPairing` reads
+  the energy inner product of a symmetric coercive operator as a `ConvexAnalysis.IsInnerPairing`.
 * The modules under `Numlib.Analysis.Convex.Extremum` contain the theory of an extremum problem: the
   minimum and the maximum of a convex function, ordinary and generalized convex programs, Lagrange
   multipliers, dual programs, normality and duality gaps, Fenchel duality, and the Moreau envelope.
@@ -365,6 +365,6 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 * `Numlib.Analysis.Convex.Eponyms` gives the named theorems their names as aliases of descriptive
   primary names.
 * The modules `Numlib.Analysis.Convex.Function` (finite sums of functions convex in the sense of
-  `ConvexOn`) and `Numlib.Analysis.Convex.Segment` (segments of the plane) are in the same directory
-  but are not part of this library, and this module does not import them.
+  `ConvexOn`) and `Numlib.Analysis.Convex.Set.Segment` (segments of the plane) are in the same
+  directory but are not part of this library, and this module does not import them.
 -/

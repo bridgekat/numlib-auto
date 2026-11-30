@@ -69,7 +69,7 @@ degree $|s|$.
 * The jets and divided differences of functions in `Numlib.Analysis.Calculus.HermiteInterpolation`
   (`Hermite.taylorJet`, `Hermite.divDiff`), the primary functional calculus in
   `Numlib.Analysis.Normed.Algebra.PrimaryFunctionalCalculus.Basic`, and the real Hermite
-  interpolation in `Numlib.Approximation.Hermite` use this module.
+  interpolation in `Numlib.Approximation.Interpolation.Hermite` use this module.
 -/
 
 open Polynomial

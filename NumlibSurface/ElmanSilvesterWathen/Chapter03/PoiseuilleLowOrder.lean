@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleEfficiency
 
-/-! # Non-reproduction of Poiseuille flow by Q1–P0 -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Non-reproduction of Poiseuille flow by Q1–P0
+
+This module accompanies Chapter 3 of [elman2014finite]. The horizontal Poiseuille velocity is
+genuinely quadratic in the transverse coordinate on every nondegenerate rectangular cell.
+-/
 
 open EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace
 

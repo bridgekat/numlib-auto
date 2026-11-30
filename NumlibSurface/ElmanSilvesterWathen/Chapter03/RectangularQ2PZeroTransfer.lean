@@ -7,7 +7,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementAveragingFluxBou
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.CoarsePressureFlux
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingGradient
 
-/-! # Cellwise conservative transfer to the fitted homogeneous Q₂ space -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Cellwise conservative transfer to the fitted homogeneous Q₂ space
+
+This module accompanies Chapter 3 of [elman2014finite]. For a smooth zero-boundary representative,
+the conforming averaging velocity plus normal Q₂ midpoint corrections preserves every cellwise
+constant pressure moment. Its full Sobolev norm is uniform in the mesh.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

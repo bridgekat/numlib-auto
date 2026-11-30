@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareCoefficientEstimates
 
-/-! # Assembly of square cells by relative corner displacement -/
+/-!
+# Elman, Silvester and Wathen, Chapter 2: Assembly of square cells by relative corner displacement
+
+This module accompanies Chapter 2 of [elman2014finite]. The exact action of assembling a cell block
+on the square lattice depends only on the two relative vertex displacements.
+-/
 
 open Matrix
 open scoped Matrix Kronecker

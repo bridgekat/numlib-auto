@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Topology.MetricSpace.Thickening
 import Numlib.Analysis.Calculus.HermiteInterpolation
-import Numlib.Analysis.Calculus.SegmentAverage
+import Numlib.Analysis.Calculus.Integral.SegmentAverage
 
 /-!
 # The Hermite–Genocchi bound for divided differences
@@ -35,8 +35,8 @@ This is the Hermite–Genocchi formula, unrolled one simplex coordinate at a tim
 
 ## Implementation notes
 
-* The segment average is taken from `Numlib.Analysis.Calculus.SegmentAverage`, and the node removal
-  from `Numlib.Analysis.Calculus.HermiteInterpolation`.
+* The segment average is taken from `Numlib.Analysis.Calculus.Integral.SegmentAverage`, and the node
+  removal from `Numlib.Analysis.Calculus.HermiteInterpolation`.
 * The segment average needs $U$ convex. An analytic $f$ is smooth on an open convex neighbourhood of
   the compact convex hull of the nodes, namely a thickening of that hull.
 -/

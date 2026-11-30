@@ -1,5 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter10'
-
-[[node]]
-id = 'fittedNaturalOutlet_unsteadyOseen_smallStep_schur'
-source = 'elman2014finite, Section 10.3, physical natural outlet Oseen Schur comparison'

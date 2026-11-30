@@ -23,9 +23,9 @@ For the second case, it proves a decay criterion for integrability on $[a, \inft
 of variables $x = 1/t$.
 
 Nothing here is a quadrature rule. These are the identities and regularity facts that let the
-composite Newton–Cotes error formulae of `Numlib.Approximation.NewtonCotes` be applied to a
-regularized integrand. The operator theory of product integration for weakly singular kernels is in
-`Numlib.IntegralEquations.ProductIntegration` and is not repeated here.
+composite Newton–Cotes error formulae of `Numlib.Approximation.Quadrature.NewtonCotes` be applied to
+a regularized integrand. The operator theory of product integration for weakly singular kernels is
+in `Numlib.Analysis.IntegralEquations.ProductIntegration` and is not repeated here.
 
 ## Main results
 
@@ -76,8 +76,8 @@ vanish there.
 ## Implementation notes
 
 * Smoothness of $\varphi$ is `ContDiffOn ℝ (p + 1) φ U` on an open set $U$ that contains the closed
-  interval, as in the quadrature error formulae of `Numlib.Approximation.NewtonCotes`. Then the
-  derivatives $\varphi^{(k)}$ = `iteratedDeriv k φ` are the two-sided ones.
+  interval, as in the quadrature error formulae of `Numlib.Approximation.Quadrature.NewtonCotes`.
+  Then the derivatives $\varphi^{(k)}$ = `iteratedDeriv k φ` are the two-sided ones.
 * The source assumes $0 \le \mu$ for the regularity of the subtracted integrand. The proof needs
   only $\mu < 1$.
 * Mathlib supplies the power integrals (`integral_rpow`, `intervalIntegrable_rpow'`,
@@ -622,7 +622,8 @@ is of class $C^p$ on $[a, b]$. This is the claim after (9.52) in §9.8.2 of
 
 Here $\Phi_p$ is `taylorWithinEval φ p Set.univ a`. The source also assumes $0 \le \mu$; the
 proof does not need it. This is the hypothesis under which the composite Newton–Cotes error
-formulae of `Numlib.Approximation.NewtonCotes` apply to the regularized integrand of Method 2. -/
+formulae of `Numlib.Approximation.Quadrature.NewtonCotes` apply to the regularized integrand of
+Method 2. -/
 theorem contDiffOn_taylorRemainder_div_rpow (hab : a < b) (hμ1 : μ < 1) {p : ℕ}
     {U : Set ℝ} (hU : IsOpen U) (hsub : Icc a b ⊆ U) (hφ : ContDiffOn ℝ (p + 1 : ℕ) φ U) :
     ContDiffOn ℝ p

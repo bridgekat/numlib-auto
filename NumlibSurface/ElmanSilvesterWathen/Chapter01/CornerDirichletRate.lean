@@ -6,11 +6,12 @@ import Numlib.Analysis.PDE.Elliptic.DirichletRitz
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.CornerGalerkinRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangularPolynomialError
 
-/-! # The full Dirichlet energy rate for the harmonic corner
+/-!
+# Elman, Silvester and Wathen, Chapter 1: The full Dirichlet energy rate for the harmonic corner
 
-Compactly supported tests give the weak equation directly for the corner profile.
-The continuous discrete test functions on fitted triangular and rectangular meshes
-have zero boundary values and belong to the zero-boundary Sobolev space.
+Compactly supported tests give the weak equation directly for the corner profile. The continuous
+discrete test functions on fitted triangular and rectangular meshes have zero boundary values and
+belong to the zero-boundary Sobolev space. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

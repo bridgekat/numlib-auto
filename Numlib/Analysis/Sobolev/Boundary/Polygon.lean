@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Convex.Segment
-import Numlib.Analysis.Sobolev.Boundary.Data
+import Numlib.Analysis.Convex.Set.Segment
+import Numlib.Analysis.Sobolev.Boundary.Trace.Data
 import Numlib.Geometry.Triangulation
 import Numlib.MeasureTheory.Function.LpSeminorm.Basic
 import Numlib.MeasureTheory.Integral.IntervalIntegral
@@ -12,7 +12,7 @@ import Numlib.MeasureTheory.Integral.IntervalIntegral
 # The divergence theorem on a triangulated plane domain
 
 This module gives every triangulated plane domain $\Omega \subseteq \mathbb{R}^2$ the structure
-`BoundaryData` of `Numlib.Analysis.Sobolev.Boundary.Data`: a surface measure $\sigma$ on
+`BoundaryData` of `Numlib.Analysis.Sobolev.Boundary.Trace.Data`: a surface measure $\sigma$ on
 $\partial\Omega$, an outward unit normal $\nu$, and the divergence theorem $$\int_\Omega
 \operatorname{div} F \, dx = \int_{\partial\Omega} F \cdot \nu \, d\sigma$$ for every vector field
 $F \in C^1(\bar\Omega)$. The surface measure is the sum of the arclength measures of the boundary
@@ -26,11 +26,11 @@ The divergence theorem is proved in three steps. On the reference triangle
 $\hat T = \{(x, y) : x > 0, y > 0, x + y < 1\}$, it follows from Fubini's theorem and the
 fundamental theorem of calculus in each coordinate. On a nondegenerate triangle, it follows by an
 affine change of variables from the reference triangle, with the affine maps of
-`Numlib.Analysis.Sobolev.Simplex`. On a triangulated domain, it is the sum of the theorems for the
-elements: the terms of an interior edge cancel, because the two elements that share the edge give it
-the same arclength measure and opposite normals. No hypothesis on $\Omega$ beyond the axioms of a
-triangulation is needed. In particular, a slit along an interior edge does not change the integrals
-of a field that is continuous across it.
+`Numlib.Analysis.Sobolev.Domain.Simplex`. On a triangulated domain, it is the sum of the theorems
+for the elements: the terms of an interior edge cancel, because the two elements that share the edge
+give it the same arclength measure and opposite normals. No hypothesis on $\Omega$ beyond the axioms
+of a triangulation is needed. In particular, a slit along an interior edge does not change the
+integrals of a field that is continuous across it.
 
 ## Main definitions
 
@@ -2220,7 +2220,7 @@ variable (𝒯)
 
 This is the boundary data that the polygonal domains of [han2009theoretical] §11.4 and §13.1 and
 of equation (12.95) of [quarteroni2000numerical] use. Its trace family is
-`Triangulation.traceFamily` of `Numlib.Analysis.Sobolev.Boundary.PolygonTrace`. -/
+`Triangulation.traceFamily` of `Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace`. -/
 def boundaryData : BoundaryData Ω where
   σ := 𝒯.boundaryMeasure
   ν := 𝒯.outwardNormal

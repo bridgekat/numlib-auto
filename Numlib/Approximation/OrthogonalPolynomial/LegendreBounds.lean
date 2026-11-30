@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Approximation.GaussLobatto
+import Numlib.Approximation.Quadrature.GaussLobatto
 import Numlib.Approximation.OrthogonalPolynomial
 
 /-!
@@ -54,7 +54,7 @@ which gives $4m L_{2m}(0)^2 \ge 1$ by induction.
 * `Polynomial.legendre` is defined in `Numlib.Approximation.OrthogonalPolynomial`. Mathlib has
   neither of the two bounds.
 * The results on the discrete norm belong with the Gauss–Lobatto rule of
-  `Numlib.Approximation.GaussLobatto`, which this module imports.
+  `Numlib.Approximation.Quadrature.GaussLobatto`, which this module imports.
 -/
 
 open MeasureTheory Polynomial Set

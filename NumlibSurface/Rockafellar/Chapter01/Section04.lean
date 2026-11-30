@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Convex.Deriv
-import Numlib.Analysis.Convex.Gateaux
-import Numlib.Analysis.Convex.Homogeneous
-import Numlib.Analysis.Convex.Line
+import Numlib.Analysis.Convex.Function.Gateaux
+import Numlib.Analysis.Convex.Function.Homogeneous
+import Numlib.Analysis.Convex.Set.Line
 import Numlib.Analysis.Convex.Saddle.Differential
 import Numlib.Analysis.Convex.Subdifferential.Gradient
 import NumlibSurface.Rockafellar.Common.Euclidean
@@ -237,8 +237,10 @@ theorem theorem_4_4 {α β : ℝ} {f : ℝ → ℝ} (hf : ContDiffOn ℝ 2 f (Se
 ### Theorem 4.5
 
 The reduction to lines uses the backbone results `ConvexAnalysis.convexOn_iff_lines` and
-`ConvexAnalysis.isOpen_line_steps` in `Numlib.Analysis.Convex.Line`. The derivative of a restriction
-to a line is `HasLineDerivAt.hasDerivAt_line` in `Numlib.Analysis.Convex.Gateaux`. The lemmas below
+`ConvexAnalysis.isOpen_line_steps` in `Numlib.Analysis.Convex.Set.Line`. The derivative of a
+restriction
+to a line is `HasLineDerivAt.hasDerivAt_line` in `Numlib.Analysis.Convex.Function.Gateaux`. The
+lemmas below
 compute the second derivative of $t \mapsto f(y + tz)$, which the book calls a straightforward
 calculation.
 -/

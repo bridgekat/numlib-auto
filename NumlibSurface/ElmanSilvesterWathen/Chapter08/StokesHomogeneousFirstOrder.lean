@@ -7,7 +7,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementNodeGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesZeroBoundaryVelocity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularVelocityApproximation
 
-/-! # The physical enclosed Stokes convergence theorem -/
+/-!
+# Elman, Silvester and Wathen, Chapter 8: The physical enclosed Stokes convergence theorem
+
+This module accompanies Chapter 8 of [elman2014finite]. The component gradient seminorm used in the
+Stokes energy estimate.
+-/
 
 open EuclideanSpace MeasureTheory Module Set SobolevMultiIndex TopologicalSpace
 

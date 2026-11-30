@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section03
 
-/-! # Interval residual-free bubbles in either wind direction -/
+/-!
+# Elman, Silvester and Wathen, Chapter 6: Interval residual-free bubbles in either wind direction
+
+This module accompanies Chapter 6 of [elman2014finite]. The interval unit-load bubble for either
+wind direction, with its quadratic diffusion profile at zero wind.
+-/
 
 namespace ElmanSilvesterWathen.Chapter06
 

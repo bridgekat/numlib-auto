@@ -3,36 +3,37 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
-import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
+import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
 
 /-!
 # Elman, Silvester and Wathen, Chapter 10 opening and §10.1
 
-The unsteady momentum equation reuses the steady spatial operators with the
-time derivative moved into the load. Classical solutions have continuous
-spatial traces and a time derivative within the integration interval.
-The weak formulation here uses an $L^2$ time derivative and tests in the
+The unsteady momentum equation reuses the steady spatial operators with the time derivative moved
+into the load. Classical solutions have continuous spatial traces and a time derivative within the
+integration interval. The weak formulation here uses an $L^2$ time derivative and tests in the
 spatial Sobolev spaces.
 
-The reference problems prescribe time ramps and geometric face data. In the
-hot-wall problem the two Dirichlet jumps occur at the corners. The obstacle
-channel is open and has an interior hole given by the closed obstacle.
+The reference problems prescribe time ramps and geometric face data. In the hot-wall problem the two
+Dirichlet jumps occur at the corners. The obstacle channel is open and has an interior hole given by
+the closed obstacle.
 
-The step domain has a conforming auxiliary polygon triangulation and an
-associated Sobolev trace family. The inlet and outlet use vertical arclength
-and oppositely directed horizontal normals. `ObstacleChannelSurface` gives
-the physical boundary geometry and Sobolev trace family for the obstacle
-channel.
+The step domain has a conforming auxiliary polygon triangulation and an associated Sobolev trace
+family. The inlet and outlet use vertical arclength and oppositely directed horizontal normals.
+`ObstacleChannelSurface` gives the physical boundary geometry and Sobolev trace family for the
+obstacle channel. This material accompanies Chapter 10 of [elman2014finite].
 
 ## Not formalized
 
 * Existence in the energy solution class and the steady and periodic benchmark limits.
 * A solution class for the discontinuous hot-wall data, and regularity at reentrant corners.
-* The classical-to-weak implication uses compatible $H^2$ velocity and $H^1$
-  pressure representatives and actual componentwise $L^2$ time regularity.
-  Sup-norm regularity gives a sufficient time condition. Spatial Sobolev
-  regularity at corners remains a separate geometric problem.
+* The classical-to-weak implication uses compatible $H^2$ velocity and $H^1$ pressure
+  representatives and actual componentwise $L^2$ time regularity. Sup-norm regularity gives a
+  sufficient time condition. Spatial Sobolev regularity at corners remains a separate geometric
+  problem.
+
+* **Section 10.1, Sobolev regularity of the unsteady reference problems.** The prescribed problems
+  require boundary regularity at reentrant corners and the obstacle surface.
 -/
 
 noncomputable section
@@ -724,6 +725,7 @@ end UnsteadyStrongToWeak
 /-- The nonimpulsive ramp used for the scalar and vector boundary data. -/
 def boundaryRamp (β t : ℝ) : ℝ := 1 - Real.exp (-β * t)
 
+/-- At time zero, the boundary ramp has value zero for every rate $β$. -/
 @[simp] theorem boundaryRamp_zero (β : ℝ) : boundaryRamp β 0 = 0 := by
   simp [boundaryRamp]
 
@@ -756,6 +758,7 @@ velocity by the ramp of rate five. The natural traction in (10.4) stays zero. -/
 def equation_10_7 (w : FlowSpace n → FlowSpace n) (t : ℝ) : FlowSpace n → FlowSpace n :=
   boundaryRamp 5 t • w
 
+/-- At time zero, the ramped boundary lifting vanishes for every spatial field $w$. -/
 @[simp] theorem equation_10_7_zero (w : FlowSpace n → FlowSpace n) :
     equation_10_7 w 0 = 0 := by simp [equation_10_7]
 
@@ -816,6 +819,7 @@ structure ScalarTransientReferenceData where
 def ScalarTransientReferenceData.boundary (D : ScalarTransientReferenceData) (t : ℝ)
     (x : FlowSpace 2) : ℝ := boundaryRamp 5 t * D.steadyBoundary x
 
+/-- The scalar transient reference boundary data vanish at time zero. -/
 @[simp] theorem ScalarTransientReferenceData.boundary_zero (D : ScalarTransientReferenceData) :
     D.boundary 0 = 0 := by ext x; simp [ScalarTransientReferenceData.boundary]
 
@@ -895,6 +899,7 @@ def TransientFlowReferenceData.boundary (D : TransientFlowReferenceData)
     (t : ℝ) : FlowSpace 2 → FlowSpace 2 :=
   equation_10_7 D.spatial.wallVelocity t
 
+/-- The transient flow reference boundary data vanish at time zero. -/
 @[simp] theorem TransientFlowReferenceData.boundary_zero (D : TransientFlowReferenceData) :
     D.boundary 0 = 0 := equation_10_7_zero _
 
@@ -908,6 +913,7 @@ def obstacleChannelDomain : Set (FlowSpace 2) :=
   {x | x 0 ∈ Ioo (0 : ℝ) 8 ∧ x 1 ∈ Ioo (-1 : ℝ) 1} \
     {x | x 0 ∈ Icc (7 / 4 : ℝ) (9 / 4) ∧ x 1 ∈ Icc (-1 / 4 : ℝ) (1 / 4)}
 
+/-- The open rectangular channel with its closed square obstacle removed is an open set. -/
 theorem isOpen_obstacleChannelDomain : IsOpen obstacleChannelDomain :=
   ((isOpen_Ioo.preimage (EuclideanSpace.proj 0).continuous).inter
     (isOpen_Ioo.preimage (EuclideanSpace.proj 1).continuous)).sdiff

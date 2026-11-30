@@ -9,7 +9,7 @@ Natural home: `Mathlib.Analysis.Distribution.Sobolev`, beside the material of
 `Numlib/Analysis/Sobolev/MultiIndex.lean`.
 Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
 -/
-import Numlib.Analysis.Sobolev.MultiIndex
+import Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex
 
 /-!
 # The Sobolev–Slobodeckij spaces of fractional order
@@ -29,10 +29,10 @@ Lean type is the displayed norm. Below, $Q_{\sigma,p} w$ is the difference quoti
 through the $L^p(\Omega \times \Omega)$ norm of $Q_{\sigma,p} \partial^\alpha v$.
 
 The integer-order space with the norm $\|v\|_{k,p,\Omega}$ is `SobolevMultiIndex` of
-`Numlib.Analysis.Sobolev.MultiIndex`, whose derivatives are indexed by multi-indices. This module is
-its extension to fractional order: the norm above adjoins the seminorm to that norm in the $\ell^p$
-combination. Nothing here reduces to the integer-order space at $\sigma = 0$, because the seminorm
-diverges there. The integer-order space is a separate object, as it is in the source.
+`Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex`, whose derivatives are indexed by multi-indices. This
+module is its extension to fractional order: the norm above adjoins the seminorm to that norm in the
+$\ell^p$ combination. Nothing here reduces to the integer-order space at $\sigma = 0$, because the
+seminorm diverges there. The integer-order space is a separate object, as it is in the source.
 
 ## Main definitions
 
@@ -42,9 +42,9 @@ diverges there. The integer-order space is a separate object, as it is in the so
   $L^p(\Omega \times \Omega)$ is the condition that the space imposes on $w = \partial^\alpha v$.
 * `SobolevSlobodeckijTuple`: the ambient space, pairs of a family of $L^p(\Omega)$ functions and a
   family of $L^p(\Omega \times \Omega)$ functions in the $\ell^p$ norm.
-* `SobolevSlobodeckij`, with `SobolevSlobodeckij.fn`, `SobolevSlobodeckij.toSobolevMultiIndex`
-  and `SobolevSlobodeckij.testFunctions`: the space $W^{s,p}(\Omega)$, the function of an element,
-  its integer-order part, and the image of the test functions.
+* `SobolevSlobodeckij`, with `SobolevSlobodeckij.fn`, `SobolevSlobodeckij.toSobolevMultiIndex` and
+  `SobolevSlobodeckij.testFunctions`: the space $W^{s,p}(\Omega)$, the function of an element, its
+  integer-order part, and the image of the test functions.
 * `SobolevSlobodeckijZero`: the space $W_0^{s,p}(\Omega)$, the closure of the test functions in
   $W^{s,p}(\Omega)$.
 
@@ -68,12 +68,12 @@ diverges there. The integer-order space is a separate object, as it is in the so
   norm without any rewriting, which is the reason for this shape; `SobolevSlobodeckij.norm_eq_add`
   together with `SobolevSlobodeckij.norm_snd_rpow` is the proof. The same device makes
   `SobolevMultiIndex` a submodule of a `PiLp p` of $L^p(\Omega)$ spaces.
-* Like `Numlib.Analysis.Sobolev.MultiIndex`, this module does not follow the API of Mathlib PR 32305
-  and its continuation `grunweg/SobolevSlobodeckij` (Michael Rothgang, Filippo Nuccio and Floris van
-  Doorn). There the weak derivative is tensor-valued and uses no basis, whereas the seminorm here is
-  a sum over the multi-indices of top order, which is the form that the source displays. Despite its
-  name, that development contains the integer-order space. If it gets a fractional-order space, that
-  space should be compared with this module.
+* Like `Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex`, this module does not follow the API of
+  Mathlib PR 32305 and its continuation `grunweg/SobolevSlobodeckij` (Michael Rothgang, Filippo
+  Nuccio and Floris van Doorn). There the weak derivative is tensor-valued and uses no basis,
+  whereas the seminorm here is a sum over the multi-indices of top order, which is the form that the
+  source displays. Despite its name, that development contains the integer-order space. If it gets a
+  fractional-order space, that space should be compared with this module.
 * The module does not prove that $W^{s,p}(\Omega)$ is a Banach space (and reflexive exactly for
   $1 < p < \infty$, and a Hilbert space for $p = 2$), which the source states without proof.
   Completeness would need the submodule to be closed in the ambient pair space, which is a further

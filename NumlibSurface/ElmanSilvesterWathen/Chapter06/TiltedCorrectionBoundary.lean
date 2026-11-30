@@ -7,11 +7,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.ReferenceSquarePoissonRegula
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.TiltedInteriorLayer
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.TiltedJumpDistribution
 
-/-! # Boundary continuity of the finite-energy correction in Example 6.1.3
+/-!
+# Elman, Silvester and Wathen, Chapter 6: Boundary continuity of the finite-energy correction in Example 6.1.3
 
-Each smooth cutoff supported away from the two jumps gives a homogeneous Poisson
-problem on the physical square with an $L^2$ datum. The continuous representatives
-of these cutoffs agree with the interior correction wherever the cutoff is one.
+Each smooth cutoff supported away from the two jumps gives a homogeneous Poisson problem on the
+physical square with an $L^2$ datum. The continuous representatives of these cutoffs agree with the
+interior correction wherever the cutoff is one. This material accompanies Chapter 6 of
+[elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter06

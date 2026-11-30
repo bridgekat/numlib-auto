@@ -3,13 +3,14 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralMappedShapes
-import Numlib.Analysis.Sobolev.AffineCellPartition
+import Numlib.Analysis.Sobolev.Domain.AffineCellPartition
 
-/-! # Fitted bilinear quadrilateral mesh geometry
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Fitted bilinear quadrilateral mesh geometry
 
-Each cell is the interior of a strictly convex bilinear square image. Its
-frontier consists of straight physical sides, which supply the affine faces
-needed for first-order Sobolev gluing.
+Each cell is the interior of a strictly convex bilinear square image. Its frontier consists of
+straight physical sides, which supply the affine faces needed for first-order Sobolev gluing. This
+material accompanies Chapter 1 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

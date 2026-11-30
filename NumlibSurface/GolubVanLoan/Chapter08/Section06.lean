@@ -2,13 +2,13 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.InnerProductSpace.SingularValues
+import Numlib.Analysis.InnerProductSpace.Spectrum.SingularValues
 import Numlib.Analysis.Matrix.SingularValues
-import Numlib.Eigen.Jacobi
-import Numlib.LinearAlgebra.Matrix.Bidiagonal
-import Numlib.LinearAlgebra.Matrix.Hessenberg
-import Numlib.LinearAlgebra.Matrix.PlaneRotation
-import Numlib.LinearAlgebra.Matrix.SVD
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Jacobi
+import Numlib.LinearAlgebra.Matrix.Special.Bidiagonal
+import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
+import Numlib.LinearAlgebra.Matrix.OrthogonalTransform.PlaneRotation
+import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
 import NumlibSurface.GolubVanLoan.Chapter05.Section04
 import NumlibSurface.GolubVanLoan.Chapter07.Section07
 import NumlibSurface.GolubVanLoan.Chapter08.Section03
@@ -31,8 +31,9 @@ bidiagonal $B$, the rules by which a bidiagonal problem decouples, the Golub–K
 (Algorithm 8.6.1) and the SVD algorithm (Algorithm 8.6.2), with their exact semantics. For the
 Jacobi SVD procedures of §8.6.4 it states the $2 \times 2$ SVD by two rotations and the
 orthogonality condition of one-sided Jacobi. The proofs use the backbone modules
-`Numlib.Analysis.Matrix.SingularValues`, `Numlib.LinearAlgebra.Matrix.SVD`,
-`Numlib.LinearAlgebra.Matrix.Bidiagonal` and `Numlib.Eigen.Jacobi`.
+`Numlib.Analysis.Matrix.SingularValues`, `Numlib.LinearAlgebra.Matrix.Decomposition.SVD`,
+`Numlib.LinearAlgebra.Matrix.Special.Bidiagonal` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Jacobi`.
 
 ## Main definitions
 
@@ -110,20 +111,19 @@ orthogonality condition of one-sided Jacobi. The proofs use the backbone modules
 
 * **§8.6.4, one-sided Jacobi cross-reference** (typo). The printed P8.6.8 is P8.6.6. See
   `GolubVanLoan.Chapter08.oneSidedJacobi_orthogonal`.
-* **Theorem 8.6.1 and Corollaries 8.6.2–8.6.3** (reading).
-  `GolubVanLoan.Chapter08.theorem_8_6_1` expresses the extremal quotients through homogeneous
-  bounds. The corollaries use zero padding to cover arbitrary indices and rectangular
-  dimensions.
-* **Algorithm 8.6.1** (reading). `GolubVanLoan.Chapter08.algorithm_8_6_1_spec` states agreement
-  with the exact shifted QR step up to diagonal signs for the full window when the shifted Gram
-  matrix is invertible.
+* **Theorem 8.6.1 and Corollaries 8.6.2–8.6.3** (reading). `GolubVanLoan.Chapter08.theorem_8_6_1`
+  expresses the extremal quotients through homogeneous bounds. The corollaries use zero padding to
+  cover arbitrary indices and rectangular dimensions.
+* **Algorithm 8.6.1** (reading). `GolubVanLoan.Chapter08.algorithm_8_6_1_spec` states agreement with
+  the exact shifted QR step up to diagonal signs for the full window when the shifted Gram matrix is
+  invertible.
 * **Algorithm 8.6.2** (reading). `GolubVanLoan.Chapter08.algorithm_8_6_2` bounds the number of
-  passes and returns a stop flag. The final zero diagonal of a window uses the column chase from
-  the preceding discussion. `GolubVanLoan.Chapter08.algorithm_8_6_2_spec` and
-  `GolubVanLoan.Chapter08.algorithm_8_6_2_forward` bound exact-arithmetic threshold deflations
-  in Frobenius norm, with diagonal output conditional on stopping.
-* **§8.6.4, one-sided Jacobi** (reading). `GolubVanLoan.Chapter08.oneSidedJacobi_orthogonal`
-  scales nonzero columns to unit norm and leaves zero columns without an orthonormal completion.
+  passes and returns a stop flag. The final zero diagonal of a window uses the column chase from the
+  preceding discussion. `GolubVanLoan.Chapter08.algorithm_8_6_2_spec` and
+  `GolubVanLoan.Chapter08.algorithm_8_6_2_forward` bound exact-arithmetic threshold deflations in
+  Frobenius norm, with diagonal output conditional on stopping.
+* **§8.6.4, one-sided Jacobi** (reading). `GolubVanLoan.Chapter08.oneSidedJacobi_orthogonal` scales
+  nonzero columns to unit norm and leaves zero columns without an orthonormal completion.
 * **Theorem 8.6.5** (typo). The source swaps $P$ and $Q$: its $Q$ is $(n - r) \times r$. See
   `GolubVanLoan.Chapter08.theorem_8_6_5`.
 * **Theorem 8.6.5** (correction). As printed, the theorem is false for $m > n$. For $m > n$ the

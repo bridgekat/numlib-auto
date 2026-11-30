@@ -2,15 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.Data
+import Numlib.Analysis.Sobolev.Boundary.Trace.Data
 
 /-!
-# Lipschitz graphs for planar rectangular wedges
+# Elman, Silvester and Wathen, Chapter 1: Lipschitz graphs for planar rectangular wedges
 
-The interior of a closed coordinate half-plane has a flat boundary graph.
-A closed quadrant or the union of the three complementary closed quadrants
-has a graph of absolute value or negative absolute value in diagonal coordinates.
-The same charts describe interiors of sets that agree with these models on a ball.
+The interior of a closed coordinate half-plane has a flat boundary graph. A closed quadrant or the
+union of the three complementary closed quadrants has a graph of absolute value or negative absolute
+value in diagonal coordinates. The same charts describe interiors of sets that agree with these
+models on a ball. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 open EuclideanSpace Set TopologicalSpace

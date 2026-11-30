@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Matrix.KroneckerSum
-import Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz
+import Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz
 import NumlibSurface.SaadSparse.Chapter04.Section02
 
 /-!
@@ -16,7 +16,7 @@ Gauss–Seidel (Section 13.2.3) on them. The one-dimensional matrix is $A = \ope
 2, -1) \in \mathbb{R}^{n \times n}$, with the eigenvalues $\lambda_k = 4 \sin^2(\theta_k/2)$,
 $\theta_k = k\pi/(n+1)$, and the discrete sine vectors as eigenvectors. The two-dimensional
 five-point matrix is a tensor sum of two such matrices. The sine eigenbasis comes from
-`Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz`, the tensor eigenbasis from
+`Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz`, the tensor eigenbasis from
 `Numlib.LinearAlgebra.Matrix.KroneckerSum`, and the Gauss–Seidel spectrum from Young's theorem,
 Theorem 4.16 (`SaadSparse.Chapter04.theorem_4_16_mpr`), since a tridiagonal matrix is consistently
 ordered.

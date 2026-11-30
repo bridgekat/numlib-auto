@@ -4,12 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 
-/-! # Dirichlet Stokes divergence and Schur bounds in any dimension
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Dirichlet Stokes divergence and Schur bounds in any dimension
 
-The weak integration-by-parts identity allowing the gradient to control
-divergence with constant one does not depend on the dimension. This gives
-the same upper Schur constant in the planar and spatial estimates of
-Theorem 3.22 and Remark 3.23 of [elman2014finite].
+The weak integration-by-parts identity allowing the gradient to control divergence with constant one
+does not depend on the dimension. This gives the same upper Schur constant in the planar and spatial
+estimates of Theorem 3.22 and Remark 3.23 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

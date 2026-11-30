@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickMeshGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 
-/-! # Physical tensor interpolation on matched brick faces -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Physical tensor interpolation on matched brick faces
+
+This module accompanies Chapter 1 of [elman2014finite]. The univariate grid data shared by all
+tensor elements of a brick mesh.
+-/
 
 namespace ElmanSilvesterWathen.Chapter01
 

@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Normed.Ring.CondNumber
-import Numlib.Conditioning.LinearSystem
+import Numlib.NumericalAnalysis.Conditioning.LinearSystem
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
 import NumlibSurface.SaadSparse.Chapter01.Basics
 
@@ -22,7 +22,8 @@ has the condition number $(1 + |\alpha|)^2$, which is arbitrarily large.
 
 The $p$-norm $\|A\|_p$ of (1.7) and the condition number $\kappa_p(A)$ are the backbone's
 `Matrix.lpOpNorm` and `Matrix.condNumberLp` of `Numlib.Analysis.Matrix.OperatorNorm`. The
-perturbation bounds specialize the backbone module `Numlib.Conditioning.LinearSystem`.
+perturbation bounds specialize the backbone module
+`Numlib.NumericalAnalysis.Conditioning.LinearSystem`.
 
 ## Main results
 
@@ -50,7 +51,7 @@ perturbation bounds specialize the backbone module `Numlib.Conditioning.LinearSy
 * The condition number is the backbone's `NormedRing.condNumber` of the operator $x \mapsto Ax$ on
   `PiLp p (fun _ : Fin n => 𝕜)` (`Matrix.condNumberLp_eq_condNumber`). The perturbation bounds are
   `relative_error_le_condNumber`, `relative_error_le_condNumber_mul_relative_residual` and
-  `hasDerivAt_perturbed_solution` of `Numlib.Conditioning.LinearSystem`.
+  `hasDerivAt_perturbed_solution` of `Numlib.NumericalAnalysis.Conditioning.LinearSystem`.
 * The bridge that carries `hasDerivAt_perturbed_solution` to matrices is `Matrix.ringInverse_lpCLM`:
   the matrix inverse and the ring inverse of the induced operator agree, also at singular matrices,
   where both are $0$, because `Matrix.lpCLM` reflects invertibility (`Matrix.isUnit_lpCLM_iff`).
@@ -61,8 +62,8 @@ perturbation bounds specialize the backbone module `Numlib.Conditioning.LinearSy
 
 ## Deviations from the source
 
-* **§1.13.1, Case 2** (generalization). The affine description of the solution set also holds
-  for nonsingular matrices. See `Matrix.setOf_mulVec_eq`.
+* **§1.13.1, Case 2** (generalization). The affine description of the solution set also holds for
+  nonsingular matrices. See `Matrix.setOf_mulVec_eq`.
 * **Equations (1.74)–(1.75)** (generalization). The direction parameter may be complex and the
   differentiable map is the totalized inverse formula. See `Matrix.equation_1_75`.
 * **Equation (1.76)** (reading). The declaration gives a finite perturbation estimate with an
@@ -188,18 +189,18 @@ of the perturbed system is differentiable in $\varepsilon \in \mathbb{K}$ at $\v
 with derivative
 $$x'(0) = A^{-1} (e - E x), \qquad x = A^{-1} b.$$
 
-**Generalization.** The book discusses a small real perturbation parameter. The derivative
-also exists for complex perturbation parameters when the matrix entries are complex. The
-function is defined by the totalized inverse and agrees with the solution near zero.
+**Generalization.** The book discusses a small real perturbation parameter. The derivative also
+exists for complex perturbation parameters when the matrix entries are complex. The function is
+defined by the totalized inverse and agrees with the solution near zero.
 
-The proof is `hasDerivAt_perturbed_solution` of `Numlib.Conditioning.LinearSystem`, transported
-to matrices by `Matrix.ringInverse_lpCLM`: the matrix inverse of $A + \varepsilon E$ is the ring
-inverse of the induced operator, also where it is singular. Since $A$ is nonsingular,
-$A + \varepsilon E$ is nonsingular for all small $\varepsilon$, so near $0$ the function is the
-solution of the perturbed system. Together with the norm bound
-`Matrix.relative_error_le_of_perturbed`, this gives the first-order form (1.76) of the book,
-$\|x(\varepsilon) - x\|/\|x\| \le \varepsilon \kappa(A) (\|E\|/\|A\| + \|e\|/\|b\|) +
-o(\varepsilon)$ as $\varepsilon \to 0^+$ for $b \neq 0$. -/
+The proof is `hasDerivAt_perturbed_solution` of
+`Numlib.NumericalAnalysis.Conditioning.LinearSystem`, transported to matrices by
+`Matrix.ringInverse_lpCLM`: the matrix inverse of $A + \varepsilon E$ is the ring inverse of the
+induced operator, also where it is singular. Since $A$ is nonsingular, $A + \varepsilon E$ is
+nonsingular for all small $\varepsilon$, so near $0$ the function is the solution of the
+perturbed system. Together with the norm bound `Matrix.relative_error_le_of_perturbed`, this
+gives the first-order form (1.76) of the book, $\|x(\varepsilon) - x\|/\|x\| \le \varepsilon
+\kappa(A) (\|E\|/\|A\| + \|e\|/\|b\|) + o(\varepsilon)$ as $\varepsilon \to 0^+$ for $b \neq 0$. -/
 theorem equation_1_75 (hA : IsUnit A) (E : Matrix (Fin n) (Fin n) 𝕜)
     (b e : PiLp p (fun _ : Fin n => 𝕜)) :
     HasDerivAt (fun ε : 𝕜 => lpCLM p ((A + ε • E)⁻¹) (b + ε • e))

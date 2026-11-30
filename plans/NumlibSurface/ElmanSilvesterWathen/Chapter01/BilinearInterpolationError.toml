@@ -1,5 +1,4 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
-desc = "Control the smooth local error by the physical Hessian and scaled chart data."
 
 [[node]]
 id = "bilinearCell_centered_hessian_le"

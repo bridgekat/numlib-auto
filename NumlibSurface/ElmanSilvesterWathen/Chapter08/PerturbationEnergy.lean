@@ -5,12 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
 
 /-!
-# Navier–Stokes perturbation energy in §8.2.1
+# Elman, Silvester and Wathen, Chapter 8: Navier–Stokes perturbation energy in §8.2.1
 
-The weak energy identity uses the Chapter 10 temporal $L^2$ derivative
-and the Chapter 8 trilinear form. Solenoidal cancellation, the convection
-estimate in spatial norms, and Poincaré's inequality are supplied explicitly.
-The nondimensional equations are expressed on the normalized domain.
+The weak energy identity uses the Chapter 10 temporal $L^2$ derivative and the Chapter 8 trilinear
+form. Solenoidal cancellation, the convection estimate in spatial norms, and Poincaré's inequality
+are supplied explicitly. The nondimensional equations are expressed on the normalized domain. This
+material accompanies Chapter 8 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter08

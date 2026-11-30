@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Numlib.Analysis.Matrix.SingularValues
-import Numlib.LinearAlgebra.Matrix.Cholesky
+import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
 import Numlib.LinearAlgebra.Matrix.LeastSquares
 import NumlibSurface.GolubVanLoan.Chapter02.Section06
 import NumlibSurface.GolubVanLoan.Chapter05.Section01
@@ -29,9 +29,10 @@ they compute a QR factorization: Householder QR (Algorithm 5.2.1), block Househo
 reorderings, Hessenberg QR (Algorithm 5.2.5), classical Gram–Schmidt and modified Gram–Schmidt
 (Algorithm 5.2.6). For Householder QR, Givens QR and Hessenberg QR it also proves backward error
 bounds $Z \hat R = A + E$ with $Z$ orthogonal and a columnwise bound on $E$. The exact statements
-specialize `Numlib.LinearAlgebra.Matrix.QR`, `Numlib.LinearAlgebra.Matrix.Cholesky` and
-`Numlib.Analysis.Matrix.SingularValues`. The rounding statements build on the Householder and Givens
-programs of §5.1 and on `Numlib.FloatingPoint.Householder`.
+specialize `Numlib.LinearAlgebra.Matrix.Decomposition.QR`,
+`Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky` and `Numlib.Analysis.Matrix.SingularValues`.
+The rounding statements build on the Householder and Givens programs of §5.1 and on
+`Numlib.NumericalAnalysis.FloatingPoint.Householder`.
 
 ## Main definitions
 
@@ -119,8 +120,9 @@ programs of §5.1 and on `Numlib.FloatingPoint.Householder`.
 ## Implementation notes
 
 * Each algorithm is one program, generic in a monad and a rounding hook
-  (`Numlib.FloatingPoint.Program`). The exact specification `_spec` uses the monad `Id` and the hook
-  `pure`; the rounding theorem `_rounding` is about every run in the relational rounding model `fp`.
+  (`Numlib.NumericalAnalysis.FloatingPoint.Program`). The exact specification `_spec` uses the monad
+  `Id` and the hook `pure`; the rounding theorem `_rounding` is about every run in the relational
+  rounding model `fp`.
 * A Householder step on $A(j{:}m, j{:}n)$ is `GolubVanLoan.Chapter05.houseOn` followed by
   `GolubVanLoan.Chapter05.householderApplyLeft` on the full array, and a Givens step is
   `GolubVanLoan.Chapter05.givensApplyLeft` on its list of columns.
@@ -142,44 +144,42 @@ programs of §5.1 and on `Numlib.FloatingPoint.Householder`.
 
 ## Deviations from the source
 
-* **(5.2.3) and (5.2.4)** (generalizations). `GolubVanLoan.Chapter05.equation_5_2_3` needs no
-  rank hypothesis. `GolubVanLoan.Chapter05.kappa2` uses the pseudoinverse for every matrix, and
+* **(5.2.3) and (5.2.4)** (generalizations). `GolubVanLoan.Chapter05.equation_5_2_3` needs no rank
+  hypothesis. `GolubVanLoan.Chapter05.kappa2` uses the pseudoinverse for every matrix, and
   `GolubVanLoan.Chapter05.kappa2_eq_div_of_rows` gives the full-row-rank counterpart of (5.2.4).
 * **Algorithm 5.2.1** (representation). `GolubVanLoan.Chapter05.algorithm_5_2_1` retains the
   coefficients returned by `house` along with the packed array. Its exact correctness theorem
   assumes $m \ge n$.
-* **§5.2.2, backward error** (precision). `GolubVanLoan.Chapter05.algorithm_5_2_1_rounding`
-  and `GolubVanLoan.Chapter05.algorithm_5_2_1_rounding_data` replace the approximate spectral
-  norm bound by explicit columnwise bounds, with idempotence and smallness assumptions in the
-  rounding model.
-* **§5.2.3 and Algorithm 5.2.2** (corrections). The preceding trailing-block example omits the
-  outer transpose, and the algorithm's block identity omits the transpose of $Y_k$.
+* **§5.2.2, backward error** (precision). `GolubVanLoan.Chapter05.algorithm_5_2_1_rounding` and
+  `GolubVanLoan.Chapter05.algorithm_5_2_1_rounding_data` replace the approximate spectral norm bound
+  by explicit columnwise bounds, with idempotence and smallness assumptions in the rounding model.
+* **§5.2.3 and Algorithm 5.2.2** (corrections). The preceding trailing-block example omits the outer
+  transpose, and the algorithm's block identity omits the transpose of $Y_k$.
   `GolubVanLoan.Chapter05.wyApplyLeft` applies $(I-W_k Y_k^T)^T$, and
   `GolubVanLoan.Chapter05.blockQRPanel` multiplies $Q$ on the right by $I-W_k Y_k^T$.
-  `GolubVanLoan.Chapter05.algorithm_5_2_2` returns a packed array, and its exact specification
-  uses its upper part.
-* **§5.2.5, row-ordered Givens QR** (correction). The printed inner loop runs to $i-1$, which
-  can exceed the number of columns. `GolubVanLoan.Chapter05.givensQRByRow` restricts the upper
-  endpoint to $\min(i-1,n)$.
-* **Algorithm 5.2.5** (reading). `GolubVanLoan.Chapter05.algorithm_5_2_5` represents positive
-  orders as $k+1$ and returns the rotation parameters. Its specification also proves the
-  Hessenberg structure of $Q$ described in §7.4.2.
-* **Algorithms 5.2.4 and 5.2.5** (extensions).
-  `GolubVanLoan.Chapter05.algorithm_5_2_4_rounding` and
+  `GolubVanLoan.Chapter05.algorithm_5_2_2` returns a packed array, and its exact specification uses
+  its upper part.
+* **§5.2.5, row-ordered Givens QR** (correction). The printed inner loop runs to $i-1$, which can
+  exceed the number of columns. `GolubVanLoan.Chapter05.givensQRByRow` restricts the upper endpoint
+  to $\min(i-1,n)$.
+* **Algorithm 5.2.5** (reading). `GolubVanLoan.Chapter05.algorithm_5_2_5` represents positive orders
+  as $k+1$ and returns the rotation parameters. Its specification also proves the Hessenberg
+  structure of $Q$ described in §7.4.2.
+* **Algorithms 5.2.4 and 5.2.5** (extensions). `GolubVanLoan.Chapter05.algorithm_5_2_4_rounding` and
   `GolubVanLoan.Chapter05.algorithm_5_2_5_rounding` give explicit columnwise bounds for the
   completed Givens reductions.
 * **§5.2.7 and Algorithm 5.2.6** (totalization). The Gram–Schmidt programs and their exact
   equalities to the backbone factors extend to all matrices using total division. The thin QR
   specifications retain full column rank. Modified Gram–Schmidt writes $Q$ to a separate array.
-  `GolubVanLoan.Chapter05.mgs_remainder_eq` applies to any thin QR and assumes a positive pivot
-  only for the normalization and coefficient identities.
-* **§5.2.10** (scope). `GolubVanLoan.Chapter05.complexHouseholderQR` proves existence of a
-  complex QR factorization. The statement omits the complex Householder pseudocode and the
-  sequence of reflectors.
-* **§6.5.1, Givens sweeps** (generalization). `GolubVanLoan.Chapter05.givensHessenbergSweep`
-  and `GolubVanLoan.Chapter05.givensVectorSweep` take explicit interval limits and rectangular
-  arrays, applying each rotation to the whole array. Their specifications state the active
-  interval and the shape or support hypotheses used in the updating algorithms.
+  `GolubVanLoan.Chapter05.mgs_remainder_eq` applies to any thin QR and assumes a positive pivot only
+  for the normalization and coefficient identities.
+* **§5.2.10** (scope). `GolubVanLoan.Chapter05.complexHouseholderQR` proves existence of a complex
+  QR factorization. The statement omits the complex Householder pseudocode and the sequence of
+  reflectors.
+* **§6.5.1, Givens sweeps** (generalization). `GolubVanLoan.Chapter05.givensHessenbergSweep` and
+  `GolubVanLoan.Chapter05.givensVectorSweep` take explicit interval limits and rectangular arrays,
+  applying each rotation to the whole array. Their specifications state the active interval and the
+  shape or support hypotheses used in the updating algorithms.
 * **§5.2.2, the formula $\beta_j = 2/(1 + \|A(j{+}1{:}m, j)\|_2^2)$** (correction). The formula
   gives $2$ where `house` returned $\beta_j = 0$; it is stated only for the nonzero $\beta_j$. See
   `GolubVanLoan.Chapter05.equation_5_1_4_beta`.

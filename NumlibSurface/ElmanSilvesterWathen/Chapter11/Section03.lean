@@ -1,7 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Numlib.Variational.Galerkin
+import Numlib.Analysis.Variational.Galerkin.Basic
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
@@ -10,25 +10,25 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 /-!
 # Elman, Silvester and Wathen §11.3: solvers for the linearized Boussinesq step
 
-The incremental Galerkin system solves for temperature before velocity and pressure.
-On a pressure space with a nonsingular Schur block, right triangular preconditioning
-uses independent heat and pressure solves followed by a velocity solve.
+The incremental Galerkin system solves for temperature before velocity and pressure. On a pressure
+space with a nonsingular Schur block, right triangular preconditioning uses independent heat and
+pressure solves followed by a velocity solve. This material accompanies Chapter 11 of
+[elman2014finite].
 
 ## Deviations from the source
 
-* The scalar coefficients in (11.27) represent the scaled temperature increment
-  of (11.19). The known affine temperature lift contributes to both loads.
-* The zero continuity load in (11.27) uses a discretely divergence-free old
-  velocity and zero velocity lift. The general continuity load is retained.
+* The scalar coefficients in (11.27) represent the scaled temperature increment of (11.19). The
+  known affine temperature lift contributes to both loads.
+* The zero continuity load in (11.27) uses a discretely divergence-free old velocity and zero
+  velocity lift. The general continuity load is retained.
 * Quadratic positivity of the Oseen blocks does not require symmetry.
-* The no-slip trace puts the constant pressure in the kernel. The claim that
-  this is the entire kernel also uses discrete inf–sup on the mean-zero space.
+* The no-slip trace puts the constant pressure in the kernel. The claim that this is the entire
+  kernel also uses discrete inf–sup on the mean-zero space.
 
 ## Not formalized
 
-The fitted rectangular Taylor–Hood case with the physical thermal trace is
-treated in `Chapter11.CavityDiscreteStability`. Practical PCD and LSC convergence
-for the cavity remains open.
+* **Section 11.3, geometry-dependent PCD and LSC convergence.** Uniform rates for the physical
+  cavity require auxiliary wall-weight, transport, and inexact block-solve estimates.
 -/
 
 noncomputable section

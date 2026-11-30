@@ -20,7 +20,7 @@ solution is smooth for $t > 0$, and $|du/dt(t)| \le |u_0|/t$.
 
 Proposition 7.6 and Remark 8 specialize the backbone module
 `Numlib.Analysis.InnerProductSpace.MaximalMonotone`, and Theorem 7.7 specializes
-`Numlib.Analysis.ODE.HilleYosida`.
+`Numlib.Analysis.Normed.Operator.Unbounded.HilleYosida`.
 
 ## Main definitions
 

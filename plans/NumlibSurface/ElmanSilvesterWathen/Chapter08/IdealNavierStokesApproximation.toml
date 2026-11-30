@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter08"
-
-[[node]]
-id = "navierStokesIdealGalerkin_fixedReynolds"
-source = "elman2014finite, Proposition 8.8, physical stabilized weak equations and best approximation"

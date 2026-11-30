@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Nonlinear.Newton
+import Numlib.NumericalAnalysis.Nonlinear.Newton
 import Mathlib.Topology.ClusterPt
 import Mathlib.Analysis.Asymptotics.Defs
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -19,7 +19,7 @@ nonlinear system $f(x) = 0$ (Algorithm 3.3.1) converges Q-quadratically near a r
 3.3.1), and the Newton–Kantorovich theorem gives R-quadratic convergence from a starting point with
 a small first Newton correction (Theorem 3.3.2).
 
-The proofs specialize the backbone module `Numlib.Nonlinear.Newton`.
+The proofs specialize the backbone module `Numlib.NumericalAnalysis.Nonlinear.Newton`.
 
 ## Main definitions
 

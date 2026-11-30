@@ -90,13 +90,13 @@ systems `scalingSystem` and `waveletSystem`, the wavelet `mraWavelet` and the Ha
   that characterizes orthonormal integer translates, and
   $\hat\phi(\xi) = m_0(\xi/2) \hat\phi(\xi/2)$. The library has the periodization identity $\int_0^T
   \sum_k g(x + kT) \, dx = \int_{\mathbb{R}} g$ with its corollary on Fourier coefficients
-  (`Numlib.Analysis.Fourier.Periodisation`), and the transform rules that it needs
-  (`Numlib.Analysis.Fourier.FourierIntegral`). It does not have $L^1$ uniqueness on the circle (an
-  integrable function whose Fourier coefficients are those of $1$ is $1$ almost everywhere). Mathlib
-  has the $L^2$ form of this uniqueness through `fourierBasis`; the usual proof of the $L^1$ form
-  uses the Fejér kernel, or a density argument against continuous functions on the circle with
-  `span_fourier_closure_eq_top`. The library also does not have Cohen's condition with the infinite
-  product and its $L^2$ convergence.
+  (`Numlib.Analysis.Fourier.Series.Periodisation`), and the transform rules that it needs
+  (`Numlib.Analysis.Fourier.Transform.FourierIntegral`). It does not have $L^1$ uniqueness on the
+  circle (an integrable function whose Fourier coefficients are those of $1$ is $1$ almost
+  everywhere). Mathlib has the $L^2$ form of this uniqueness through `fourierBasis`; the usual proof
+  of the $L^1$ form uses the Fejér kernel, or a density argument against continuous functions on the
+  circle with `span_fourier_closure_eq_top`. The library also does not have Cohen's condition with
+  the infinite product and its $L^2$ convergence.
 * The existence of the $D_4$ function, `AtkinsonHan.Chapter04.equation_4_5_6`, needs none of this
   theory: for this one mask the cascade iteration converges by an elementary matrix estimate.
   Mallat's theorem does not need it either; the backbone proves it from the algebra of quadrature
@@ -104,14 +104,14 @@ systems `scalingSystem` and `waveletSystem`, the wavelet `mraWavelet` and the Ha
 
 ## Deviations from the source
 
-* **Definition 4.5.1 and Equation (4.5.3)** (reading). The equivalent scale-invariance axiom
-  uses unitary dilation. The dilated expansion writes the shifted coefficients as inner products.
-* **The fourth property of the wavelet spaces** (correction). The closed span of the $W_j$
-  is all of $L^2(\mathbb R)$. The set-theoretic union of the mutually orthogonal spaces
-  is not dense. See `AtkinsonHan.Chapter04.theorem_wavelet_spaces`.
-* **Exercises 4.5.5–4.5.6** (reading). The point values need only vanishing outside the
-  support interval together with the equation and normalization. The wavelet support is
-  proved to be contained in $[-1,2]$.
+* **Definition 4.5.1 and Equation (4.5.3)** (reading). The equivalent scale-invariance axiom uses
+  unitary dilation. The dilated expansion writes the shifted coefficients as inner products.
+* **The fourth property of the wavelet spaces** (correction). The closed span of the $W_j$ is all of
+  $L^2(\mathbb R)$. The set-theoretic union of the mutually orthogonal spaces is not dense. See
+  `AtkinsonHan.Chapter04.theorem_wavelet_spaces`.
+* **Exercises 4.5.5–4.5.6** (reading). The point values need only vanishing outside the support
+  interval together with the equation and normalization. The wavelet support is proved to be
+  contained in $[-1,2]$.
 
 ## Not formalized
 

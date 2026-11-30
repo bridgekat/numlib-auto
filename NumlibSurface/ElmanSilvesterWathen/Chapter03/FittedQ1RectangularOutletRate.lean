@@ -10,11 +10,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.LocallyWeightedProjectionRat
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.WeakFittedPressureApproximation
 
 /-!
-# First-order pressure-projected Q₁–Q₁ on fitted rectangular outlets
+# Elman, Silvester and Wathen, Chapter 3: First-order pressure-projected Q₁–Q₁ on fitted rectangular outlets
 
-The fixed outlet selects the full pressure space. The weak load includes
-the physical traction, and essential data are imposed through the nodal
-velocity lift.
+The fixed outlet selects the full pressure space. The weak load includes the physical traction, and
+essential data are imposed through the nodal velocity lift. This material accompanies Chapter 3 of
+[elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

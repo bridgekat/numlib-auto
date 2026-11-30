@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Korn
+import Numlib.Analysis.Sobolev.Inequality.Korn
 import NumlibSurface.AtkinsonHan.Chapter08.Section03
 
 /-!
@@ -22,9 +22,9 @@ Here the theorem is formalized in the pure displacement case $\Gamma_D = \Gamma$
 on a bounded open set $\Omega \subseteq B(0, R) \subseteq \mathbb{R}^{d+1}$. Then
 $V = [H^1_0(\Omega)]^{d+1}$, and the inequality needed is Korn's first inequality $\int_\Omega
 |\nabla v|^2 \le 2 \int_\Omega |\varepsilon(v)|^2$, which needs no regularity of $\Omega$. Korn's
-first inequality and the strain come from the backbone module `Numlib.Analysis.Sobolev.Korn`, and
-the proof of the theorem is the Lax–Milgram lemma of Section 8.3 with the energy characterization of
-Theorem 8.3.3.
+first inequality and the strain come from the backbone module
+`Numlib.Analysis.Sobolev.Inequality.Korn`, and the proof of the theorem is the Lax–Milgram lemma of
+Section 8.3 with the energy characterization of Theorem 8.3.3.
 
 ## Main definitions
 
@@ -63,23 +63,23 @@ Theorem 8.3.3.
   space, `AtkinsonHan.Chapter08.existsUnique_and_isMinOn_iff`, so that Theorem 8.5.1 is one
   application of it.
 * The mixed case of Theorem 8.5.1 needs only one more fact. The surface measure, the outward normal
-  and the trace on a $C^1$ domain exist in `Numlib.Analysis.Sobolev.Boundary.ContDiffDomain`, so $V$
-  is a closed subspace of $[H^1(\Omega)]^{d+1}$, the form is the elasticity form restricted to $V$,
-  and the load is $\ell$ plus the traction functional $v \mapsto \int_{\Gamma_N} g \cdot \gamma v \,
-  d\sigma$, bounded by $\|g\|_{L^2(\sigma)} \|\gamma\| \|v\|$. The missing fact is the
-  $V$-ellipticity of the form on $V$, that is the inequality
-  $\|v\|_{H^1}^2 \le c \|\varepsilon(v)\|_{L^2}^2$ on $V$. It rests on Korn's second inequality
-  $\|v\|_{H^1}^2 \le c (\|v\|_{L^2}^2 + \|\varepsilon(v)\|_{L^2}^2)$ on $[H^1(\Omega)]^{d+1}$,
-  followed by a compactness argument (Rellich's theorem, then the kernel of $\varepsilon$ on a
-  connected domain). In that argument, a nonzero infinitesimal rigid motion $a + Wx$ with $W$ skew
-  cannot vanish on a part of the boundary of positive surface measure: its zero set is an affine
-  subspace of even codimension at least $2$, so it is a null set on a $C^1$ hypersurface, even one
-  with a flat face.
+  and the trace on a $C^1$ domain exist in
+  `Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain`, so $V$ is a closed subspace of
+  $[H^1(\Omega)]^{d+1}$, the form is the elasticity form restricted to $V$, and the load is $\ell$
+  plus the traction functional $v \mapsto \int_{\Gamma_N} g \cdot \gamma v \, d\sigma$, bounded by
+  $\|g\|_{L^2(\sigma)} \|\gamma\| \|v\|$. The missing fact is the $V$-ellipticity of the form on
+  $V$, that is the inequality $\|v\|_{H^1}^2 \le c \|\varepsilon(v)\|_{L^2}^2$ on $V$. It rests on
+  Korn's second inequality $\|v\|_{H^1}^2 \le c (\|v\|_{L^2}^2 + \|\varepsilon(v)\|_{L^2}^2)$ on
+  $[H^1(\Omega)]^{d+1}$, followed by a compactness argument (Rellich's theorem, then the kernel of
+  $\varepsilon$ on a connected domain). In that argument, a nonzero infinitesimal rigid motion
+  $a + Wx$ with $W$ skew cannot vanish on a part of the boundary of positive surface measure: its
+  zero set is an affine subspace of even codimension at least $2$, so it is a null set on a $C^1$
+  hypersurface, even one with a flat face.
 
 ## Deviations from the source
 
-* **Equations (8.5.6)–(8.5.8)** (reading). The coefficient fields are $L^\infty$
-  classes. Their symmetries and uniform positivity are read almost everywhere.
+* **Equations (8.5.6)–(8.5.8)** (reading). The coefficient fields are $L^\infty$ classes. Their
+  symmetries and uniform positivity are read almost everywhere.
 * **Theorem 8.5.1** (generalization). The source assumes a Lipschitz domain. In the pure
   displacement case the theorem here holds on every bounded open set. See
   `AtkinsonHan.Chapter08.theorem_8_5_1_dirichlet`.

@@ -8,11 +8,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.PolynomialInverse
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineError
 
 /-!
-# Planar Galerkin stiffness estimates
+# Elman, Silvester and Wathen, Chapter 1: Planar Galerkin stiffness estimates
 
-Theorem 1.33 of [elman2014finite] combines the fixed-domain mixed Poincaré
-inequality, the local polynomial inverse estimate and the assembled nodal
-mass bounds. The matrix is the principal block on homogeneous free nodes.
+Theorem 1.33 of [elman2014finite] combines the fixed-domain mixed Poincaré inequality, the local
+polynomial inverse estimate and the assembled nodal mass bounds. The matrix is the principal block
+on homogeneous free nodes.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

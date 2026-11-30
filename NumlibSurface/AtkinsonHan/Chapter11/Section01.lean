@@ -6,10 +6,10 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Numlib.Analysis.Distributions.TestFunctionOps
 import Numlib.Analysis.PDE.Elliptic.Dirichlet
-import Numlib.Analysis.Sobolev.Boundary.ContDiffDomain
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain
 import Numlib.MeasureTheory.Function.ContinuousOnClosure
 import Numlib.MeasureTheory.Function.LpSpace.Order
-import Numlib.Variational.Inequality.Basic
+import Numlib.Analysis.Variational.Inequality.Basic
 import NumlibSurface.AtkinsonHan.Chapter08.Section02
 import NumlibSurface.AtkinsonHan.Chapter08.Section03
 
@@ -31,8 +31,8 @@ value problem (11.1.14)–(11.1.15).
 
 The obstacle problem uses the Dirichlet form and Poincaré's inequality of
 `Numlib.Analysis.PDE.Elliptic.Dirichlet`. The friction problem uses the surface measure, the outward
-normal and the trace of `Numlib.Analysis.Sobolev.Boundary.Data`, and Theorem 11.2.1 in the form
-`isMinOn_energy_add_iff` of `Numlib.Variational.Inequality.Basic`.
+normal and the trace of `Numlib.Analysis.Sobolev.Boundary.Trace.Data`, and Theorem 11.2.1 in the
+form `isMinOn_energy_add_iff` of `Numlib.Analysis.Variational.Inequality.Basic`.
 
 ## Main definitions
 
@@ -106,13 +106,13 @@ the boundary (`BoundaryData.exists_bump_lt_integral_mul`).
 * **Example 11.1.2** (reading). The Lipschitz boundary of the source is replaced by boundary data
   with a trace, which exist for a bounded $C^1$ domain and for a polygon without slits. See
   `AtkinsonHan.Chapter11.example_11_1_2`.
-* **(11.1.13)** (correction). The load $\int_\Omega f(v-u)$ uses volume measure. The printed
-  formula labels this integral over $\Omega$ with $ds$, the boundary measure.
+* **(11.1.13)** (correction). The load $\int_\Omega f(v-u)$ uses volume measure. The printed formula
+  labels this integral over $\Omega$ with $ds$, the boundary measure.
 * **(11.1.14)–(11.1.15)** (reading). The domain is a bounded $C^1$ domain, and a smooth solution is
   one with a representative in $C^2(\overline\Omega)$ whose gradient extends continuously to
-  $\overline\Omega$. The interior identity holds almost everywhere for the $L^2$ load.
-  The boundary conditions hold at every point of $\Gamma$, where the source has
-  the points at which the normal is defined. See `AtkinsonHan.Chapter11.example_11_1_2_pointwise`.
+  $\overline\Omega$. The interior identity holds almost everywhere for the $L^2$ load. The boundary
+  conditions hold at every point of $\Gamma$, where the source has the points at which the normal is
+  defined. See `AtkinsonHan.Chapter11.example_11_1_2_pointwise`.
 -/
 
 open Filter MeasureTheory Metric Set TopologicalSpace Topology

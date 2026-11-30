@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureGradient
 
-/-! # The physical pressure Poisson equation in a fractional step -/
+/-!
+# Elman, Silvester and Wathen, Chapter 9: The physical pressure Poisson equation in a fractional step
+
+This module accompanies Chapter 9 of [elman2014finite]. The pressure correction gradient has Sobolev
+velocity components when the correction potential has two square-integrable weak derivatives.
+-/
 
 namespace ElmanSilvesterWathen.Chapter09
 

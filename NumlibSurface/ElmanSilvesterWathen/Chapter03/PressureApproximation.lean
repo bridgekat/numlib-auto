@@ -6,11 +6,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleCover
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementApproximation
 
 /-!
-# First-order rectangular pressure approximation
+# Elman, Silvester and Wathen, Chapter 3: First-order rectangular pressure approximation
 
-Fine cells give the physical piecewise constant pressure projection.
-On rectangular macroelements containing at most four fine cells,
-the coarse pressure approximation uses the same fine mesh scale.
+Fine cells give the physical piecewise constant pressure projection. On rectangular macroelements
+containing at most four fine cells, the coarse pressure approximation uses the same fine mesh scale.
+This material accompanies Chapter 3 of [elman2014finite].
 -/
 
 open MeasureTheory Set TopologicalSpace

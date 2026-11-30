@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Recession.ConeHull
 import Numlib.Analysis.Convex.Recession.Function
-import Numlib.Analysis.Convex.RelativeInterior
+import Numlib.Analysis.Convex.Set.RelativeInterior
 import NumlibSurface.Rockafellar.Chapter01.Section02
 
 /-!

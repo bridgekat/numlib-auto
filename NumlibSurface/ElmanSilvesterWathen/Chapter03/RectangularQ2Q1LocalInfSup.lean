@@ -6,12 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1UniformInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementStability
 
 /-!
-# Local Taylor–Hood tests on rectangular patches with a shared vertex
+# Elman, Silvester and Wathen, Chapter 3: Local Taylor–Hood tests on rectangular patches with a shared vertex
 
-The center and tangential midpoint rows control the pressure differences
-from the shared vertex in every cell. The mean-zero gauge gives the
-pressure norm bound. A weighted sum of the same homogeneous velocity tests
-then proves the local gradient-norm inf–sup estimate.
+The center and tangential midpoint rows control the pressure differences from the shared vertex in
+every cell. The mean-zero gauge gives the pressure norm bound. A weighted sum of the same
+homogeneous velocity tests then proves the local gradient-norm inf–sup estimate. This material
+accompanies Chapter 3 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

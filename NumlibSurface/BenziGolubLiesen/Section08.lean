@@ -1,26 +1,27 @@
-import Numlib.Stationary.SaddleUzawa
-import Numlib.Stationary.SPD
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SaddleUzawa
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD
 import Numlib.Analysis.Matrix.SpectralNorm
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.Penalty
 
 /-!
 # Benzi, Golub and Liesen, Section 8: Stationary iterations
 
-Section 8 of [benzi2005numerical] studies stationary methods for $Ax+B^Ty=f$, $Bx=g$.
-Exact Uzawa uses an exact primal solve; Arrow–Hurwicz replaces it by one Richardson step.
-The penalty method approximates the saddle system by a regularized system, while the method
-of multipliers applies Uzawa to an equivalent augmented system. The algebraic proofs use
-`Numlib.Stationary.SaddleUzawa` and `Numlib.LinearAlgebra.Matrix.SaddlePoint.Penalty`.
+Section 8 of [benzi2005numerical] studies stationary methods for $Ax+B^Ty=f$, $Bx=g$. Exact Uzawa
+uses an exact primal solve; Arrow–Hurwicz replaces it by one Richardson step. The penalty method
+approximates the saddle system by a regularized system, while the method of multipliers applies
+Uzawa to an equivalent augmented system. The algebraic proofs use
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SaddleUzawa` and
+`Numlib.LinearAlgebra.Matrix.SaddlePoint.Penalty`.
 
 ## Main definitions
 
-* Equations (8.1), (8.2), `BenziGolubLiesen.uzawaStep` and `BenziGolubLiesen.uzawaSplitting`:
-  the exact primal solve and multiplier update, and their lower triangular splitting.
+* Equations (8.1), (8.2), `BenziGolubLiesen.uzawaStep` and `BenziGolubLiesen.uzawaSplitting`: the
+  exact primal solve and multiplier update, and their lower triangular splitting.
 * Equations (8.5)–(8.7), `BenziGolubLiesen.arrowHurwiczStep`,
   `BenziGolubLiesen.arrowHurwiczSplitting` and `BenziGolubLiesen.preconditionedArrowHurwiczStep`:
   the two residual corrections and their preconditioned version.
-* Equations (8.8)–(8.10), `BenziGolubLiesen.saddleObjective`, `BenziGolubLiesen.IsFeasible`
-  and `BenziGolubLiesen.penaltyStep`: the constrained quadratic and its penalty approximation.
+* Equations (8.8)–(8.10), `BenziGolubLiesen.saddleObjective`, `BenziGolubLiesen.IsFeasible` and
+  `BenziGolubLiesen.penaltyStep`: the constrained quadratic and its penalty approximation.
 * Equations (8.12)–(8.14), `BenziGolubLiesen.augmentedLagrangian` and
   `BenziGolubLiesen.multiplierStep`: augmentation of the quadratic and iteration.
 
@@ -31,36 +32,36 @@ of multipliers applies Uzawa to an equivalent augmented system. The algebraic pr
 * Equation (8.11), `BenziGolubLiesen.penaltyStep_regularized`: the penalty pair solves the
   regularized saddle equations, and `BenziGolubLiesen.penalty_error` bounds the two errors.
 * Equations (8.13), (8.14), `BenziGolubLiesen.augmentedLagrangian_minimizer` and
-  `BenziGolubLiesen.multiplier_system_iff`: the augmented solve minimizes the augmented
-  Lagrangian at fixed multiplier, and the augmented saddle system preserves the solution.
+  `BenziGolubLiesen.multiplier_system_iff`: the augmented solve minimizes the augmented Lagrangian
+  at fixed multiplier, and the augmented saddle system preserves the solution.
 * `BenziGolubLiesen.multiplier_tendsto`: every positive parameter gives convergence.
 * `BenziGolubLiesen.multiplier_spectralRadius_tendsto_zero`: the reduced factor tends to zero.
 
 ## Deviations from the source
 
-* **Equations (8.1)–(8.2)** (generalization). The update allows any real relaxation
-  parameter, and the splitting permits any nonzero one. The update uses the total inverse.
-  See `BenziGolubLiesen.uzawaStep` and `BenziGolubLiesen.uzawaSplitting`.
-* **Section 8.1, primal minimization** (correction). Invertibility of $A$ alone gives
-  a stationary point. The strict minimum result requires positive definiteness. See
+* **Equations (8.1)–(8.2)** (generalization). The update allows any real relaxation parameter, and
+  the splitting permits any nonzero one. The update uses the total inverse. See
+  `BenziGolubLiesen.uzawaStep` and `BenziGolubLiesen.uzawaSplitting`.
+* **Section 8.1, primal minimization** (correction). Invertibility of $A$ alone gives a stationary
+  point. The strict minimum result requires positive definiteness. See
   `BenziGolubLiesen.uzawa_primal_lt`.
-* **Equation (8.11)** (generalization). The equivalence with the two penalty equations
-  holds for any nonzero $\gamma$. See `BenziGolubLiesen.penalty_regularized_iff`.
+* **Equation (8.11)** (generalization). The equivalence with the two penalty equations holds for any
+  nonzero $\gamma$. See `BenziGolubLiesen.penalty_regularized_iff`.
 * **Before (8.3)** (correction). Reality of the Uzawa spectrum requires a symmetry hypothesis;
   invertibility of $A$ alone is not enough.
 * **After (8.4)** (correction). Positive definiteness of $BA^{-1}B^T$ requires full row rank of $B$.
 
 ## Not formalized
 
-* **Section 8.1, Stokes applications.** The mesh-independent Schur bounds for particular
-  Stokes discretizations require discrete operator and inf-sup hypotheses.
+* **Section 8.1, Stokes applications.** The mesh-independent Schur bounds for particular Stokes
+  discretizations require discrete operator and inf-sup hypotheses.
 * **Section 8.1, convergence of variants.** The text cites inexact, preconditioned and variable
   relaxation methods and Arrow–Hurwicz parameter estimates without giving their bounds.
-* **Section 8.2, conditioning of the augmented primal block.** Linear growth of the condition
-  number is not unconditional: with square $A=B=I$, the augmented block is $(1+gamma)I$,
-  whose condition number is one. The growth estimate for $0<\operatorname{rank}B<n$ is not proved.
-* **Section 8.3.** This section names SOR, block SOR, and alternating-direction methods but
-  states no updates or bounds for specific saddle-point variants.
+* **Section 8.2, conditioning of the augmented primal block.** Linear growth of the condition number
+  is not unconditional: with square $A=B=I$, the augmented block is $(1+gamma)I$, whose condition
+  number is one. The growth estimate for $0<\operatorname{rank}B<n$ is not proved.
+* **Section 8.3.** This section names SOR, block SOR, and alternating-direction methods but states
+  no updates or bounds for specific saddle-point variants.
 -/
 
 set_option autoImplicit false

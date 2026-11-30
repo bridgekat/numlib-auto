@@ -8,12 +8,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousAsse
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
 
 /-!
-# Assembled shared-side tests for discontinuous rectangular pressure
+# Elman, Silvester and Wathen, Chapter 3: Assembled shared-side tests for discontinuous rectangular pressure
 
-A shared side supplies one conforming midpoint node. The normal velocity
-at that node detects the jump of the two pressure means and has explicitly
-scaled moments against the two normal slopes. The center velocities control
-those slopes independently.
+A shared side supplies one conforming midpoint node. The normal velocity at that node detects the
+jump of the two pressure means and has explicitly scaled moments against the two normal slopes. The
+center velocities control those slopes independently. This material accompanies Chapter 3 of
+[elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

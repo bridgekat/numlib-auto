@@ -2,15 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.DerivativeTest.Laplacian
+import Numlib.Analysis.Calculus.Deriv.DerivativeTest.Laplacian
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 
-/-! # Physical elliptic barriers for the tilted jump
+/-!
+# Elman, Silvester and Wathen, Chapter 6: Physical elliptic barriers for the tilted jump
 
-The two exponential barriers use the exact streamline coordinate of
-Example 6.1.3. The horizontal and vertical outflow barriers solve the full
-elliptic equation. Comparison on an open subset uses compact positive
-superlevels and permits isolated discontinuities of boundary values.
+The two exponential barriers use the exact streamline coordinate of Example 6.1.3. The horizontal
+and vertical outflow barriers solve the full elliptic equation. Comparison on an open subset uses
+compact positive superlevels and permits isolated discontinuities of boundary values. This material
+accompanies Chapter 6 of [elman2014finite].
 -/
 
 open Filter Set TopologicalSpace

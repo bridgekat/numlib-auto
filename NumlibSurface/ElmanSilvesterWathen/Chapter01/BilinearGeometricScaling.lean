@@ -3,14 +3,15 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.Condition2x2
-import Numlib.LinearAlgebra.Matrix.QR
+import Numlib.LinearAlgebra.Matrix.Decomposition.QR
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearGalerkinError
 
-/-! # Geometric scaling of bilinear quadrilateral charts
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Geometric scaling of bilinear quadrilateral charts
 
-The longest physical side controls the chart derivatives and the upper determinant
-bound. A lower bound on the four corner determinants propagates to the closed
-reference square and controls the inverse Jacobian.
+The longest physical side controls the chart derivatives and the upper determinant bound. A lower
+bound on the four corner determinants propagates to the closed reference square and controls the
+inverse Jacobian. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 open scoped Matrix.Norms.Frobenius InnerProductSpace

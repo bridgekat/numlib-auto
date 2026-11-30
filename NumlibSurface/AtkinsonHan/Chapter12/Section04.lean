@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Numlib.Approximation.CompositeQuadrature
-import Numlib.IntegralEquations.Nystrom
-import Numlib.IntegralEquations.SecondKind
+import Numlib.Approximation.Quadrature.CompositeQuadrature
+import Numlib.Analysis.IntegralEquations.Nystrom
+import Numlib.Analysis.IntegralEquations.SecondKind
 import NumlibSurface.AtkinsonHan.Chapter02.Section03
 import NumlibSurface.AtkinsonHan.Chapter12.Section03
 
@@ -28,8 +28,8 @@ operators (a collectively compact family that converges pointwise), the conseque
 integration. The concrete part treats the equation (12.4.7) of Example 12.4.1, the composite
 trapezoidal rule and its asymptotic error (Example 12.4.5 and (12.4.39)), and the asymptotic error
 expansion of the Nyström solution (Example 12.4.6). The proofs specialize
-`Numlib.IntegralEquations.Nystrom`, `Numlib.IntegralEquations.SecondKind` and
-`Numlib.Approximation.CompositeQuadrature`.
+`Numlib.Analysis.IntegralEquations.Nystrom`, `Numlib.Analysis.IntegralEquations.SecondKind` and
+`Numlib.Approximation.Quadrature.CompositeQuadrature`.
 
 ## Main definitions
 

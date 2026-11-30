@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.Analysis.Calculus.MultivariateTaylor.Coord
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodAssembly
 
-/-! # Physical tangential midpoint rows on individual triangles -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Physical tangential midpoint rows on individual triangles
+
+This module accompanies Chapter 3 of [elman2014finite]. The physical linear barycentric shape on a
+cell.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

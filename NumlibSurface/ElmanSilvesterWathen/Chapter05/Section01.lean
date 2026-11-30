@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.PDE.Elliptic.Spectral
-import Numlib.Analysis.Sobolev.Cutoff
+import Numlib.Analysis.Sobolev.WeakDeriv.Cutoff
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section01
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 

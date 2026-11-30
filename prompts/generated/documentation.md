@@ -9,7 +9,7 @@ Doc comments are published on the [documentation website](https://bridgekat.gith
 - **State the mathematics.** A doc comment gives definitions and statements in mathematical prose. A label alone ("Equation (10.21) of the survey", "Helper for `foo`", "Identification with Mathlib") is not a doc comment, because the reader learns nothing from it.
 - **Describe the Lean code as it is.** The prose is a translation of the formal statement. Where the formal statement differs from the source, the prose follows the formal statement and records the difference as a deviation (see below).
 - **Write mathematics in LaTeX and Lean in backticks.** Use `$…$` inline and `$$…$$` for a displayed formula. Use backticks only for Lean names and Lean expressions. Do not put mathematical notation in backticks. The reader can then tell the mathematical statement from its Lean encoding.
-- **Write Lean names fully qualified** (`Matrix.HasPencilEigenvector`, `BenziGolubLiesen.theorem_3_1`), so that the website turns them into links. Refer to a module by its module name (`Numlib.Eigen.Pencil`), not by a file path.
+- **Write Lean names fully qualified** (`Matrix.HasPencilEigenvector`, `BenziGolubLiesen.theorem_3_1`), so that the website turns them into links. Refer to a module by its module name (`Numlib.LinearAlgebra.Eigenspace.Pencil`), not by a file path.
 - **Cite at the point of use.** Write `[key]` or `[text][key]` with a key from [`references.bib`](../../references/references.bib). Do not write a `## References` section: the citation is the link.
 - **Make the first paragraph stand alone.** The tracker and the search results show the first paragraph without the rest.
 - **Use the fixed headings in the fixed order.** Each template below lists them. Omit a section that has no content, unless the template marks it as required. Do not invent other second-level headings.
@@ -92,7 +92,7 @@ with $A \in \mathbb{R}^{n \times n}$, $B_1, B_2 \in \mathbb{R}^{m \times n}$ and
 $C \in \mathbb{R}^{m \times m}$. The formalized results give conditions for $\mathcal{A}$ to be
 nonsingular, bounds on its spectrum, optimality properties of Krylov subspace methods, and the
 spectrum of $\mathcal{A}$ after constraint preconditioning. The proofs specialize backbone results
-in `Numlib.LinearAlgebra.Matrix.SaddlePoint`, `Numlib.Krylov` and `Numlib.Preconditioner`.
+in `Numlib.LinearAlgebra.Matrix.SaddlePoint`, `Numlib.NumericalAnalysis.LinearAlgebra.Krylov` and `Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner`.
 
 ## Coverage
 

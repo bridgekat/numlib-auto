@@ -1,8 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter03'
-
-[[node]]
-id = 'stokesRectangleExplicitSq_le_enclosedEstimator_sq'
-
-[[node]]
-id = 'theorem_3_18_reliability_enclosed'
-source = 'elman2014finite, Theorem 3.18, (3.147)'

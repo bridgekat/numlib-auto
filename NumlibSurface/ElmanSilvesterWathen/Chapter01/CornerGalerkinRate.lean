@@ -2,18 +2,19 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.AnchoredLipschitz
-import Numlib.Analysis.Sobolev.PunctureBumpSecondDerivative
-import Numlib.Analysis.Sobolev.RadialTail
+import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitz
+import Numlib.Analysis.Sobolev.WeakDeriv.PunctureBumpSecondDerivative
+import Numlib.Analysis.Sobolev.Compactness.RadialTail
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.CornerProfile
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularTensorAssembly
 
-/-! # Galerkin energy rate for the L-shaped corner profile
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Galerkin energy rate for the L-shaped corner profile
 
-The truncated profile keeps the boundary values of Example 1.1.4.
-The radial bounds on its Hessian and on the discarded gradient give the
-energy bound of order $h^{2/3}$ for rectangular tensor elements of any fixed
-positive degree, strengthening the corresponding case of (1.86).
+The truncated profile keeps the boundary values of Example 1.1.4. The radial bounds on its Hessian
+and on the discarded gradient give the energy bound of order $h^{2/3}$ for rectangular tensor
+elements of any fixed positive degree, strengthening the corresponding case of (1.86). This material
+accompanies Chapter 1 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

@@ -7,12 +7,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.CubicMultigrid
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquarePhysicalStencil
 
 /-!
-# Physical cubic $Q_1$ stiffness, mass and prolongation
+# Elman, Silvester and Wathen, Chapter 2: Physical cubic $Q_1$ stiffness, mass and prolongation
 
-The local physical gradients are products of interval hats and slopes.
-Integration and free-vertex assembly give the cubic stencil in Problems
-1.38 and 1.39 of [elman2014finite], the consistent mass, and the exact
-physical sampling rule for trilinear prolongation.
+The local physical gradients are products of interval hats and slopes. Integration and free-vertex
+assembly give the cubic stencil in Problems 1.38 and 1.39 of [elman2014finite], the consistent mass,
+and the exact physical sampling rule for trilinear prolongation.
 -/
 
 namespace ElmanSilvesterWathen.Chapter02

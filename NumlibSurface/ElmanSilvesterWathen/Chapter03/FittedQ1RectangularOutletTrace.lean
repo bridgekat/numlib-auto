@@ -6,7 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1ProjectionOutlet
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletSubinterval
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularVelocityApproximation
 
-/-! # Essential traces of fitted rectangular Q₁ velocities -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Essential traces of fitted rectangular Q₁ velocities
+
+This module accompanies Chapter 3 of [elman2014finite]. The nodal essential trace depends on the
+values prescribed on the fitted essential frontier.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

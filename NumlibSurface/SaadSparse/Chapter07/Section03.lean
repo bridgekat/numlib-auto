@@ -17,7 +17,7 @@ residuals are biorthogonal and its directions are $A$-biconjugate (Proposition 7
 the Petrov–Galerkin approximation onto $\mathcal{K}_m(A, r_0)$ orthogonally to
 $\mathcal{K}_m(A^H, r^*_0)$, and it computes the iterate $x_m = x_0 + V_m T_m^{-1}(\beta e_1)$ of
 Algorithm 7.2, equations (7.10)–(7.12). The proofs specialize the backbone BCG of
-`Numlib.Krylov.BiLanczos`.
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos`.
 
 The quasi-minimal residual method (QMR, Algorithm 7.4) chooses $x^Q_m = x_0 + V_m y$ so that $y$
 minimizes the quasi-residual norm $\|\beta e_1 - \bar T_m y\|_2$ of (7.17). Its quasi-residual norm
@@ -27,7 +27,7 @@ Algorithm 7.2 iterate $x_m$, the module proves $\rho^Q_m = |c_m| \rho_m$, the bo
 7.3, the comparison with GMRES of Theorem 7.4, the harmonic relations (7.23)–(7.24), Proposition
 7.5, and the smoothing relations (7.26)–(7.30). The last of these says that QMR is the quasi-minimal
 residual smoothing (Algorithm 7.5) of the Algorithm 7.2 iterates. These proofs specialize
-`Numlib.Krylov.QuasiMinRes`.
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.QuasiMinRes`.
 
 ## Main definitions
 
@@ -89,7 +89,7 @@ iterate are Petrov–Galerkin approximations onto $\mathcal{K}_m(A, r_0)$ orthog
 $\mathcal{K}_m(A^H, r^*_0)$, and a nonsingular $T_m$ makes such an approximation unique. For QMR,
 `SaadSparse.Chapter07.qmr_isQuasiMinResidualIterate` identifies the iterate with the backbone
 quasi-minimal residual specification, and the results from (7.16) on are theorems of
-`Numlib.Krylov.QuasiMinRes` read through it. Proposition 7.3 is
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.QuasiMinRes` read through it. Proposition 7.3 is
 `Krylov.IsQuasiMinResidualIterate.norm_residual_le`, Theorem 7.4 is
 `Krylov.IsQuasiMinResidualIterate.norm_residual_le_mul`, and (7.23), (7.24) and Proposition 7.5 are
 `Krylov.inv_sq_norm_gamma`, `Krylov.inv_sq_norm_gamma_eq_sum` and
@@ -676,7 +676,7 @@ private theorem gamma_eq_zero_of_le (h : ℕ → ℕ → 𝕜) (β : 𝕜) {k m 
     rw [← Nat.add_assoc, Krylov.gamma_succ, ih (Nat.le_add_right k d), mul_zero]
 
 /-- The Galerkin residual norms in the form that the harmonic identities of
-`Numlib.Krylov.QuasiMinRes` use: $\rho^F_0 = |\beta|$ and
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.QuasiMinRes` use: $\rho^F_0 = |\beta|$ and
 $\rho^F_{k+1} = |\gamma_{k+2}|/|c_{k+1}|$ in the book's indices. -/
 private noncomputable def rhoF (h : ℕ → ℕ → 𝕜) (β : 𝕜) : ℕ → ℝ
   | 0 => ‖β‖
@@ -702,11 +702,11 @@ quasi-residual norm $\|\beta e_1 - \bar T_m y\|_2$ over all of $\mathbb{K}^m$.
 
 The conclusion is the backbone specification `Krylov.IsQuasiMinResidualIterate` for the basis
 `SaadSparse.Chapter07.qmrV` and the coefficients `SaadSparse.Chapter07.qmrCoeff`. The results
-from (7.16) on follow from this identification and theorems of `Numlib.Krylov.QuasiMinRes`.
+from (7.16) on follow from this identification and theorems of
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.QuasiMinRes`.
 
-**Reading.** The property is proved for the exact triangular-solve iterate with invertible projected
-factor. The source defines the approximation directly by the least-squares problem.
--/
+**Reading.** The property is proved for the exact triangular-solve iterate with invertible
+projected factor. The source defines the approximation directly by the least-squares problem. -/
 theorem qmr_isQuasiMinResidualIterate {m : ℕ} (hR : IsUnit (Chapter06.R (qmrCoeff A b x₀ w₁) m)) :
     Krylov.IsQuasiMinResidualIterate (qmrV A b x₀ w₁) (qmrCoeff A b x₀ w₁) (Chapter06.β A b x₀ : 𝕜)
       x₀ m (qmr A b x₀ w₁ m) :=

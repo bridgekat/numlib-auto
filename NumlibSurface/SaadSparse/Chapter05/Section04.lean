@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
-import Numlib.Projection.Additive
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Additive
 import NumlibSurface.SaadSparse.Chapter05.Section01
 
 /-!
@@ -20,10 +20,11 @@ orthogonal projection step (5.7) over $K_1, \dots, K_p$ one after the other.
 
 If every $V_i^T A V_i$ is nonsingular, then each pair $(K_i, K_i)$ is nondegenerate, and the two
 algorithms are the additive and multiplicative processes of the backbone module
-`Numlib.Projection.Additive`, which supplies their residual identities. The module also proves that
-$P_i$ is the projector onto $A K_i$ orthogonally to $K_i$, treats the least-squares option
-$L_i = A K_i$ with its exactness criterion, and proves the remark that each inner step of the block
-relaxations of Section 4.1.1, formula (4.17), is the projection step (5.7) with $W = V = V_i$.
+`Numlib.NumericalAnalysis.LinearAlgebra.Projection.Additive`, which supplies their residual
+identities. The module also proves that $P_i$ is the projector onto $A K_i$ orthogonally to $K_i$,
+treats the least-squares option $L_i = A K_i$ with its exactness criterion, and proves the remark
+that each inner step of the block relaxations of Section 4.1.1, formula (4.17), is the projection
+step (5.7) with $W = V = V_i$.
 
 ## Main definitions
 

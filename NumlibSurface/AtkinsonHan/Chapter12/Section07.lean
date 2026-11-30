@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.MeanValue
+import Numlib.Analysis.Calculus.Deriv.MeanValue
 import NumlibSurface.AtkinsonHan.Chapter05.Section01
 import NumlibSurface.AtkinsonHan.Chapter05.Section05
 import NumlibSurface.AtkinsonHan.Chapter12.Section01
@@ -23,7 +23,7 @@ asymptotically $\|(I - T'(u^*))^{-1}\|$ (12.7.13).
 The proofs use the linear projection theory of Section 12.1
 (`NumlibSurface.AtkinsonHan.Chapter12.Section01`), Proposition 5.5.5 on the compactness of the
 derivative of a completely continuous operator, the Banach fixed-point theorem of Section 5.1, and
-the second-order mean value inequality of `Numlib.Analysis.Calculus.MeanValue`.
+the second-order mean value inequality of `Numlib.Analysis.Calculus.Deriv.MeanValue`.
 
 ## Main definitions
 

@@ -8,14 +8,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureGradient
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 
 /-!
-# Discrete divergence, Riesz gradient, and grad–div augmentation
+# Elman, Silvester and Wathen, Chapter 9: Discrete divergence, Riesz gradient, and grad–div augmentation
 
-Problem 9.4 of [elman2014finite] gives the pressure and velocity Riesz systems.
-The exact pressure mass yields the weak grad–div form on the projected
-divergences. An arbitrary positive pressure weighting gives a positive
-weighted form. For resolved divergence and homogeneous velocity tests,
-the strong form of the exact mass augmentation uses the negative gradient
-of divergence.
+Problem 9.4 of [elman2014finite] gives the pressure and velocity Riesz systems. The exact pressure
+mass yields the weak grad–div form on the projected divergences. An arbitrary positive pressure
+weighting gives a positive weighted form. For resolved divergence and homogeneous velocity tests,
+the strong form of the exact mass augmentation uses the negative gradient of divergence.
 -/
 
 open Matrix Module TopologicalSpace MeasureTheory SobolevMultiIndex

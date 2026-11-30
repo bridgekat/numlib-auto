@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.InnerProductSpace.PrincipalAngles
-import Numlib.LinearAlgebra.Matrix.Polar
-import Numlib.LinearAlgebra.Matrix.Procrustes
+import Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles
+import Numlib.LinearAlgebra.Matrix.Decomposition.Polar
+import Numlib.LinearAlgebra.Matrix.LeastSquares.Procrustes
 import NumlibSurface.GolubVanLoan.Chapter01.Section01
 import NumlibSurface.GolubVanLoan.Chapter02.Section05
 import NumlibSurface.GolubVanLoan.Chapter05.Section02
@@ -26,8 +26,9 @@ cosines $\cos\theta_i$ are the singular values of $Q_A^T Q_B$ for orthonormal ba
 and computes them by Algorithm 6.4.3. §6.4.4 shows that the principal vectors with
 $\cos\theta_i = 1$ span $\operatorname{ran}(A) \cap \operatorname{ran}(B)$ (Theorem 6.4.2).
 
-The proofs specialize `Numlib.LinearAlgebra.Matrix.Procrustes`, `Numlib.LinearAlgebra.Matrix.Polar`
-and `Numlib.Analysis.InnerProductSpace.PrincipalAngles`, together with Mathlib's
+The proofs specialize `Numlib.LinearAlgebra.Matrix.LeastSquares.Procrustes`,
+`Numlib.LinearAlgebra.Matrix.Decomposition.Polar` and
+`Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles`, together with Mathlib's
 `Submodule.map_comap_eq` and the subspace distance `GolubVanLoan.Chapter02.subspaceDist` of §2.5.
 
 ## Main definitions
@@ -106,18 +107,17 @@ and `Numlib.Analysis.InnerProductSpace.PrincipalAngles`, together with Mathlib's
 
 ## Deviations from the source
 
-* **§6.4.1, polar factor** (generalization). The orthogonal polar factor of $B^T A$ is a
-  Procrustes minimizer for arbitrary $A$ and $B$. The source discusses the special case $B=I$.
-  See `GolubVanLoan.Chapter06.procrustes_solution_of_isPolarDecomposition`.
-* **Algorithm 6.4.2** (reading). Exact comparisons of computed singular values give the rank.
-  The trivial intersection returns a zero-column matrix. See
-  `GolubVanLoan.Chapter06.algorithm_6_4_2`.
+* **§6.4.1, polar factor** (generalization). The orthogonal polar factor of $B^T A$ is a Procrustes
+  minimizer for arbitrary $A$ and $B$. The source discusses the special case $B=I$. See
+  `GolubVanLoan.Chapter06.procrustes_solution_of_isPolarDecomposition`.
+* **Algorithm 6.4.2** (reading). Exact comparisons of computed singular values give the rank. The
+  trivial intersection returns a zero-column matrix. See `GolubVanLoan.Chapter06.algorithm_6_4_2`.
 * **Equation (6.4.3) and §6.4.3** (generalization). The recursive characterization includes the
-  empty family. The cosine and singular-value equality is zero-extended beyond the available
-  pairs and permits either dimension order. See `GolubVanLoan.Chapter06.equation_6_4_3` and
+  empty family. The cosine and singular-value equality is zero-extended beyond the available pairs
+  and permits either dimension order. See `GolubVanLoan.Chapter06.equation_6_4_3` and
   `GolubVanLoan.Chapter06.singularValues_transpose_mul_eq_cosPrincipalAngle`.
-* **Theorem 6.4.2** (reading). The initial run of unit cosines can be empty or include all
-  indices. See `GolubVanLoan.Chapter06.theorem_6_4_2`.
+* **Theorem 6.4.2** (reading). The initial run of unit cosines can be empty or include all indices.
+  See `GolubVanLoan.Chapter06.theorem_6_4_2`.
 * **Algorithm 6.4.3** (typo). The heading says that the algorithm computes the cosines of the
   principal angles $\theta_1 \ge \dots \ge \theta_q$. The order is reversed: the cosines decrease
   and the angles increase. See `GolubVanLoan.Chapter06.algorithm_6_4_3`.

@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter08"
-
-[[node]]
-id = "navierStokesContinuation"
-source = "elman2014finite, §8.5, pp. 356–357, Reynolds-number continuation"

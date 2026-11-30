@@ -84,9 +84,13 @@ preconditioning techniques, multigrid and domain decomposition. The library has 
 section of the book that it covers, and it reaches every chapter that states a numbered result. Each
 module states the results of the book in the terms of the book: the positive definiteness of a
 matrix that need not be symmetric, the splitting $A = D - E - F$, and the algorithms written out as
-Lean functions. The proofs specialize the backbone, mainly `Numlib.LinearAlgebra`, `Numlib.Eigen`,
-`Numlib.Stationary`, `Numlib.Projection`, `Numlib.Krylov`, `Numlib.Preconditioner`,
-`Numlib.Multigrid` and `Numlib.DomainDecomposition`; almost nothing is proved in the library that is
+Lean functions. The proofs specialize the backbone, mainly `Numlib.LinearAlgebra`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen`, `Numlib.NumericalAnalysis.LinearAlgebra.Stationary`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Projection`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Multigrid` and
+`Numlib.NumericalAnalysis.PDE.DomainDecomposition`; almost nothing is proved in the library that is
 not proved in the backbone.
 
 ## Coverage
@@ -266,30 +270,30 @@ item.
   `SaadSparse.Chapter01.equation_1_18`.
 * **Equation (1.18)** (reading). The book uses rectangular matrices. The declaration uses square
   matrices. See `SaadSparse.Chapter01.equation_1_18`.
-* **Algorithms 1.1 and 1.2** (reading). The recurrences continue through zero pivots, putting a
-  zero vector at each zero pivot. See `SaadSparse.Chapter01.gramSchmidt_expansion`,
+* **Algorithms 1.1 and 1.2** (reading). The recurrences continue through zero pivots, putting a zero
+  vector at each zero pivot. See `SaadSparse.Chapter01.gramSchmidt_expansion`,
   `SaadSparse.Chapter01.modifiedGramSchmidt` and `SaadSparse.Chapter01.algorithm_1_2_eq`.
-* **Equation (1.19)** (generalization). The statement adds uniqueness with a positive real
-  diagonal in $R$. See `SaadSparse.Chapter01.equation_1_19`.
+* **Equation (1.19)** (generalization). The statement adds uniqueness with a positive real diagonal
+  in $R$. See `SaadSparse.Chapter01.equation_1_19`.
 * **Derivation of (1.22)** (typo). The book prints $\|x\|_1^2$ where $\|x\|_2^2$ is meant. See
   `SaadSparse.Chapter01.equation_1_22`.
-* **Equation (1.22)** (generalization and reading). The complex reflector can target any
-  coordinate, with phase $1$ at a zero pivot. See `SaadSparse.Chapter01.equation_1_22`.
+* **Equation (1.22)** (generalization and reading). The complex reflector can target any coordinate,
+  with phase $1$ at a zero pivot. See `SaadSparse.Chapter01.equation_1_22`.
 * **Equation (1.25)** (typo). The book prints the entry $\beta + x_{ii}$ of the Householder
   direction, where $\beta + x_{kk}$, the pivot of step $k$, is meant. See
   `SaadSparse.Chapter01.householder_mulVec_apply_of_eq_zero`, and
   `SaadSparse.Chapter06.householderDir` for the Householder Arnoldi process of §6.3.
-* **Equations (1.27)–(1.28) and Algorithm 1.3** (reading). The declaration states the final
-  unitary factorization. See `SaadSparse.Chapter01.equation_1_28`.
+* **Equations (1.27)–(1.28) and Algorithm 1.3** (reading). The declaration states the final unitary
+  factorization. See `SaadSparse.Chapter01.equation_1_28`.
 * **§1.7, the leading identity columns** (generalization). A request for more than $n$ columns
   appends zero columns. See `SaadSparse.Chapter01.stdCols`.
 * **Theorem 1.6 and the corollary to Proposition 1.7** (generalization). Both results also cover
   real scalars. See `SaadSparse.Chapter01.theorem_1_6` and
   `SaadSparse.Chapter01.diagonalizable_of_injective_eigenvalues`.
-* **Theorem 1.8, the sentence after the block display** (correction). The index bounds the sizes
-  of individual Jordan blocks. See `SaadSparse.Chapter01.theorem_1_8_index`.
-* **§1.8.3, partial Schur decomposition** (reading). The declaration states invariance of the
-  column span, selecting all columns if $k>n$. See `SaadSparse.Chapter01.theorem_1_9_partial`.
+* **Theorem 1.8, the sentence after the block display** (correction). The index bounds the sizes of
+  individual Jordan blocks. See `SaadSparse.Chapter01.theorem_1_8_index`.
+* **§1.8.3, partial Schur decomposition** (reading). The declaration states invariance of the column
+  span, selecting all columns if $k>n$. See `SaadSparse.Chapter01.theorem_1_9_partial`.
 * **§1.8.3, real Schur form** (reading). The declaration asserts the block shape only. See
   `SaadSparse.Chapter01.realSchur`.
 * **Theorem 1.10** (reading). The declaration treats real matrices using their complex spectral
@@ -306,12 +310,12 @@ item.
   `SaadSparse.Chapter01.rayleigh`.
 * **§1.9.1, the numerical radius** (correction). The disk in the geometric description must be
   centered at zero. See `SaadSparse.Chapter01.numericalRadius`.
-* **Equation (1.36)** (reading). The declaration takes the exponent to be a positive integer.
-  See `SaadSparse.Chapter01.equation_1_36`.
-* **Equations (1.37) and (1.39)** (reading). The variational identities use infima and suprema.
-  See `SaadSparse.Chapter01.theorem_1_21`.
-* **Theorems 1.19–1.22 and Equations (1.38) and (1.40)** (generalization). The Hermitian
-  statements also cover real symmetric matrices. See `SaadSparse.Chapter01.theorem_1_19`,
+* **Equation (1.36)** (reading). The declaration takes the exponent to be a positive integer. See
+  `SaadSparse.Chapter01.equation_1_36`.
+* **Equations (1.37) and (1.39)** (reading). The variational identities use infima and suprema. See
+  `SaadSparse.Chapter01.theorem_1_21`.
+* **Theorems 1.19–1.22 and Equations (1.38) and (1.40)** (generalization). The Hermitian statements
+  also cover real symmetric matrices. See `SaadSparse.Chapter01.theorem_1_19`,
   `SaadSparse.Chapter01.theorem_1_20`, `SaadSparse.Chapter01.theorem_1_21`,
   `SaadSparse.Chapter01.theorem_1_22`, `SaadSparse.Chapter01.equation_1_38`, and
   `SaadSparse.Chapter01.equation_1_40`.
@@ -325,16 +329,16 @@ item.
 * **Theorem 1.34, the bound from its proof** (generalization). The lower bound by
   $\lambda_{\min}((A+A^T)/2)$ holds for every real square matrix of positive order. See
   `SaadSparse.Chapter01.theorem_1_34'` and `SaadSparse.Chapter01.isCoerciveWith_lambdaMin`.
-* **Equation (1.57)** (generalization). The formula defines a sesquilinear form for every $B$.
-  See `Matrix.energyInner` and `Matrix.IsSelfAdjointWrt`.
-* **Equation (1.57), inner-product properties** (reading). The individual properties are stated
-  for real matrices. See `Matrix.energyInner_comm`, `Matrix.energyInner_add_left`,
+* **Equation (1.57)** (generalization). The formula defines a sesquilinear form for every $B$. See
+  `Matrix.energyInner` and `Matrix.IsSelfAdjointWrt`.
+* **Equation (1.57), inner-product properties** (reading). The individual properties are stated for
+  real matrices. See `Matrix.energyInner_comm`, `Matrix.energyInner_add_left`,
   `Matrix.energyInner_smul_left`, and `Matrix.energyInner_self_pos`.
-* **Problem P-1.18** (reading and generalization). The self-adjointness results use real
-  matrices. For $CB$, symmetry of $B$ suffices. See `Matrix.isSelfAdjointWrt_inv_mul` and
+* **Problem P-1.18** (reading and generalization). The self-adjointness results use real matrices.
+  For $CB$, symmetry of $B$ suffices. See `Matrix.isSelfAdjointWrt_inv_mul` and
   `Matrix.isSelfAdjointWrt_mul`.
-* **Equation (1.66)** (reading). The matrix formula returns zero for a singular cross-Gram
-  matrix. See `Matrix.obliqueProj`.
+* **Equation (1.66)** (reading). The matrix formula returns zero for a singular cross-Gram matrix.
+  See `Matrix.obliqueProj`.
 * **§1.12.2, nonsingularity of the cross-Gram matrix** (generalization). The criterion is an
   equivalence. See `SaadSparse.Chapter01.isUnit_conjTranspose_mul_iff`.
 * **Equations (1.69)–(1.70)** (generalization). The identities apply to arbitrary square matrices.
@@ -343,14 +347,14 @@ item.
 * **§1.12.4, $\|P\|_2 = 1$ for an orthogonal projector** (reading). The claim needs $P \neq 0$,
   because the zero matrix is the orthogonal projector onto $\{0\}$. The library states
   $\|Px\|_2 \le \|x\|_2$ for every orthogonal projector. See `SaadSparse.Chapter01.norm_apply_le`.
-* **§1.12.4, projector eigenvalues and fixed vectors** (generalization). Idempotence suffices
-  for both properties. See `SaadSparse.Chapter01.spectrum_subset_pair` and
+* **§1.12.4, projector eigenvalues and fixed vectors** (generalization). Idempotence suffices for
+  both properties. See `SaadSparse.Chapter01.spectrum_subset_pair` and
   `SaadSparse.Chapter01.mem_range_iff_eigen_one`.
 * **Corollary 1.39** (reading). The book's $\min_{y \in M}$ is read with $y$ ranging over $M$, so
   $y \in M$ is a hypothesis and the statement is about the least element of the set of distances.
   See `SaadSparse.Chapter01.corollary_1_39`.
-* **§1.13.1, Case 2** (generalization). The affine description of the solution set also holds
-  for nonsingular matrices. See `Matrix.setOf_mulVec_eq`.
+* **§1.13.1, Case 2** (generalization). The affine description of the solution set also holds for
+  nonsingular matrices. See `Matrix.setOf_mulVec_eq`.
 * **Equations (1.74)–(1.75)** (generalization). The direction parameter may be complex. See
   `Matrix.equation_1_75`.
 * **Equation (1.76)** (reading). The declaration gives a finite perturbation estimate with an
@@ -363,145 +367,137 @@ item.
 
 **Chapter 2.**
 
-* **Equations (2.9)–(2.13)** (reading). The difference estimates use global regularity.
-  The first derivative formulas give exact Lagrange remainders. See
-  `SaadSparse.Chapter02.equation_2_10`, `SaadSparse.Chapter02.equation_2_12` and
-  `SaadSparse.Chapter02.equation_2_13`.
+* **Equations (2.9)–(2.13)** (reading). The difference estimates use global regularity. The first
+  derivative formulas give exact Lagrange remainders. See `SaadSparse.Chapter02.equation_2_10`,
+  `SaadSparse.Chapter02.equation_2_12` and `SaadSparse.Chapter02.equation_2_13`.
 * **Equation (2.16) and Problems P-2.6–P-2.7** (reading). The staggered difference identity is
-  unscaled, and the accuracy result gives an exact remainder for globally $C^4$ functions.
-  See `SaadSparse.Chapter02.equation_2_16_symm` and `SaadSparse.Chapter02.equation_2_16`.
-* **Equation (2.17), Figure 2.4 and Problem P-2.4** (reading). The error formulas evaluate
-  the relevant derivatives at intermediate points, under separate regularity hypotheses.
-  See `SaadSparse.Chapter02.equation_2_17`, `SaadSparse.Chapter02.ninePointC_error` and
+  unscaled, and the accuracy result gives an exact remainder for globally $C^4$ functions. See
+  `SaadSparse.Chapter02.equation_2_16_symm` and `SaadSparse.Chapter02.equation_2_16`.
+* **Equation (2.17), Figure 2.4 and Problem P-2.4** (reading). The error formulas evaluate the
+  relevant derivatives at intermediate points, under separate regularity hypotheses. See
+  `SaadSparse.Chapter02.equation_2_17`, `SaadSparse.Chapter02.ninePointC_error` and
   `SaadSparse.Chapter02.ninePointD_error`.
-* **§2.2.2, stencil definitions** (reading). The uniform-grid quotients extend to all real
-  step sizes and have value $0$ at step size zero. See `SaadSparse.Chapter02.diffX`,
+* **§2.2.2, stencil definitions** (reading). The uniform-grid quotients extend to all real step
+  sizes and have value $0$ at step size zero. See `SaadSparse.Chapter02.diffX`,
   `SaadSparse.Chapter02.diffY`, `SaadSparse.Chapter02.diagonalStencil`,
   `SaadSparse.Chapter02.ninePointC` and `SaadSparse.Chapter02.ninePointD`.
-* **§2.2.3, grid and stencil** (reading and generalization). The scalar equation has $h^2 f_i$
-  on the right, and the matrix display carries $1/h^2$. The surface matrix uses the latter
-  convention for any size and step, with zero padding outside the interior.
-  See `SaadSparse.Chapter02.dirichletExt`, `SaadSparse.Chapter02.dirichletExt_of_gt`,
+* **§2.2.3, grid and stencil** (reading and generalization). The scalar equation has $h^2 f_i$ on
+  the right, and the matrix display carries $1/h^2$. The surface matrix uses the latter convention
+  for any size and step, with zero padding outside the interior. See
+  `SaadSparse.Chapter02.dirichletExt`, `SaadSparse.Chapter02.dirichletExt_of_gt`,
   `SaadSparse.Chapter02.laplacian1D`, `SaadSparse.Chapter02.laplacian1D_apply` and
   `SaadSparse.Chapter02.laplacian1D_mulVec_apply`.
-* **Equations (13.7)–(13.8), eigenpairs of the 1-D model matrix** (reading). The eigenvalues
-  here carry the $1/h^2$ scaling of §2.2.3.
-  See `SaadSparse.Chapter02.laplacian1D_mulVec_sineVec`.
-* **Equation (2.20)** (reading). The exponential formula is totalized at $R=0$. The
-  uniqueness theorem uses nonzero denominators and derivative hypotheses on $[0,1]$.
-  See `SaadSparse.Chapter02.convDiffExact` and `SaadSparse.Chapter02.equation_2_20`.
-* **Equation (2.21)** (reading). The closed forms are totalized at zero denominators.
-  The uniqueness statement on the grid excludes the degenerate roots at $c=0,1$.
-  See `SaadSparse.Chapter02.convDiffRatio`, `SaadSparse.Chapter02.convDiffDiscrete` and
+* **Equations (13.7)–(13.8), eigenpairs of the 1-D model matrix** (reading). The eigenvalues here
+  carry the $1/h^2$ scaling of §2.2.3. See `SaadSparse.Chapter02.laplacian1D_mulVec_sineVec`.
+* **Equation (2.20)** (reading). The exponential formula is totalized at $R=0$. The uniqueness
+  theorem uses nonzero denominators and derivative hypotheses on $[0,1]$. See
+  `SaadSparse.Chapter02.convDiffExact` and `SaadSparse.Chapter02.equation_2_20`.
+* **Equation (2.21)** (reading). The closed forms are totalized at zero denominators. The uniqueness
+  statement on the grid excludes the degenerate roots at $c=0,1$. See
+  `SaadSparse.Chapter02.convDiffRatio`, `SaadSparse.Chapter02.convDiffDiscrete` and
   `SaadSparse.Chapter02.equation_2_21`.
-* **§2.2.4, positivity, monotonicity and oscillation** (generalization). The continuous and
-  discrete formulas have these properties beyond the source's grid interval under the stated
-  parameter conditions. See `SaadSparse.Chapter02.convDiffExact_pos`,
+* **§2.2.4, positivity, monotonicity and oscillation** (generalization). The continuous and discrete
+  formulas have these properties beyond the source's grid interval under the stated parameter
+  conditions. See `SaadSparse.Chapter02.convDiffExact_pos`,
   `SaadSparse.Chapter02.convDiffExact_strictMono`, `SaadSparse.Chapter02.equation_2_21_oscillates`
   and `SaadSparse.Chapter02.equation_2_21_strictMono`.
-* **§2.2.4, centered and backward upwind matrices** (generalization). The six-point
-  displays extend to arbitrary matrix sizes and independent parameters. The sign and
-  dominance results use explicit size and parameter ranges.
-  See `SaadSparse.Chapter02.convDiffCentered`, `SaadSparse.Chapter02.convDiffCentered_apply`,
-  `SaadSparse.Chapter02.convDiffUpwind`, `SaadSparse.Chapter02.convDiffUpwind_apply`,
+* **§2.2.4, centered and backward upwind matrices** (generalization). The six-point displays extend
+  to arbitrary matrix sizes and independent parameters. The sign and dominance results use explicit
+  size and parameter ranges. See `SaadSparse.Chapter02.convDiffCentered`,
+  `SaadSparse.Chapter02.convDiffCentered_apply`, `SaadSparse.Chapter02.convDiffUpwind`,
+  `SaadSparse.Chapter02.convDiffUpwind_apply`,
   `SaadSparse.Chapter02.convDiffCentered_not_isMMatrix`,
   `SaadSparse.Chapter02.convDiffCentered_not_diagDominant` and
   `SaadSparse.Chapter02.convDiffUpwind_diagDominant`.
-* **Equation (2.23)** (reading). The two upwind expressions are equal for all steps,
-  including zero by totalized division. See `SaadSparse.Chapter02.equation_2_23`.
-* **§2.2.5, the interior index ranges** (typo). The source omits the last interior index in
-  each direction. The formal grid has $n_1$ by $n_2$ interior points.
-  See `SaadSparse.Chapter02.laplacian2D` and `SaadSparse.Chapter02.laplacian2D_apply`.
-* **§2.2.5 and Equations (2.26), (13.12), (13.14)** (reading and generalization). The
-  scaled matrix formulas use independent step sizes for the two grid directions.
-  The block form fixes the first coordinate, giving vertical blocks.
-  See `SaadSparse.Chapter02.laplacian2D`, `SaadSparse.Chapter02.laplacian2D_apply`,
-  `SaadSparse.Chapter02.laplacian2D_eq_kroneckerSum`, `SaadSparse.Chapter02.laplacian2D_smul`,
-  `SaadSparse.Chapter02.laplacian2D_block_apply` and
+* **Equation (2.23)** (reading). The two upwind expressions are equal for all steps, including zero
+  by totalized division. See `SaadSparse.Chapter02.equation_2_23`.
+* **§2.2.5, the interior index ranges** (typo). The source omits the last interior index in each
+  direction. The formal grid has $n_1$ by $n_2$ interior points. See
+  `SaadSparse.Chapter02.laplacian2D` and `SaadSparse.Chapter02.laplacian2D_apply`.
+* **§2.2.5 and Equations (2.26), (13.12), (13.14)** (reading and generalization). The scaled matrix
+  formulas use independent step sizes for the two grid directions. The block form fixes the first
+  coordinate, giving vertical blocks. See `SaadSparse.Chapter02.laplacian2D`,
+  `SaadSparse.Chapter02.laplacian2D_apply`, `SaadSparse.Chapter02.laplacian2D_eq_kroneckerSum`,
+  `SaadSparse.Chapter02.laplacian2D_smul`, `SaadSparse.Chapter02.laplacian2D_block_apply` and
   `SaadSparse.Chapter02.laplacian2D_mulVec_kroneckerVec`.
 * **Equation (2.29)** (typo). The book prints the two indices transposed, which gives systems of the
   wrong size. The library states $p$ systems of size $m$, as line 2 of Algorithm 2.1 says. See
   `SaadSparse.Chapter02.equation_2_29`.
-* **Equations (2.33) and (2.36)** (generalization). The cyclic reduction recurrence,
-  its polynomial form, and the factorization apply to arbitrary square real matrices.
-  See `SaadSparse.Chapter02.cyclicReduction`, `SaadSparse.Chapter02.equation_2_33` and
+* **Equations (2.33) and (2.36)** (generalization). The cyclic reduction recurrence, its polynomial
+  form, and the factorization apply to arbitrary square real matrices. See
+  `SaadSparse.Chapter02.cyclicReduction`, `SaadSparse.Chapter02.equation_2_33` and
   `SaadSparse.Chapter02.equation_2_36`.
-* **Equation (2.36)** (typo). The product for the block solve uses $B$ in place of the
-  printed $A$. See `SaadSparse.Chapter02.equation_2_36`.
+* **Equation (2.36)** (typo). The product for the block solve uses $B$ in place of the printed $A$.
+  See `SaadSparse.Chapter02.equation_2_36`.
 * **§2.3, energy form, symmetry and bilinearity** (generalization and reading). The integral is over
   a measured real Hilbert space. The linearity theorem uses classical gradients and assumes
   differentiability and integrability explicitly. See `SaadSparse.Chapter02.energyForm`,
-  `SaadSparse.Chapter02.energyForm_symm` and
-  `SaadSparse.Chapter02.energyForm_bilinear`.
-* **Equation (2.44) and the element stiffness matrix** (generalization). The trial function
-  enters the first slot of a possibly nonsymmetric form. The load can be any bounded linear
-  functional. See `SaadSparse.Chapter02.stiffnessMatrix`,
-  `SaadSparse.Chapter02.stiffnessMatrix_apply`, `SaadSparse.Chapter02.loadVector`,
-  `SaadSparse.Chapter02.equation_2_44`,
-  `SaadSparse.Chapter02.stiffnessMatrix_mulVec_apply` and
-  `SaadSparse.Chapter02.elementMatrix`.
-* **§2.3, stiffness matrix identities** (generalization). The symmetry claim allows any
-  symmetric form and any family. The quadratic-form identity extends to two coefficient
-  vectors. See `SaadSparse.Chapter02.stiffness_isSymm` and
+  `SaadSparse.Chapter02.energyForm_symm` and `SaadSparse.Chapter02.energyForm_bilinear`.
+* **Equation (2.44) and the element stiffness matrix** (generalization). The trial function enters
+  the first slot of a possibly nonsymmetric form. The load can be any bounded linear functional. See
+  `SaadSparse.Chapter02.stiffnessMatrix`, `SaadSparse.Chapter02.stiffnessMatrix_apply`,
+  `SaadSparse.Chapter02.loadVector`, `SaadSparse.Chapter02.equation_2_44`,
+  `SaadSparse.Chapter02.stiffnessMatrix_mulVec_apply` and `SaadSparse.Chapter02.elementMatrix`.
+* **§2.3, stiffness matrix identities** (generalization). The symmetry claim allows any symmetric
+  form and any family. The quadratic-form identity extends to two coefficient vectors. See
+  `SaadSparse.Chapter02.stiffness_isSymm` and
   `SaadSparse.Chapter02.dotProduct_stiffnessMatrix_mulVec`.
-* **§2.3, positive definiteness and Neumann singularity** (reading). The algebraic results
-  take coercivity and annihilation of the basis sum, respectively, as hypotheses.
-  See `SaadSparse.Chapter02.stiffness_posDef` and `SaadSparse.Chapter02.neumann_not_isUnit`.
-* **Equations (2.45)–(2.46)** (generalization). Arbitrary element forms satisfy the assembly
-  and product formulas under the source's splitting and support properties.
-  See `SaadSparse.Chapter02.gramMatrix_eq_sum`, `SaadSparse.Chapter02.equation_2_45` and
+* **§2.3, positive definiteness and Neumann singularity** (reading). The algebraic results take
+  coercivity and annihilation of the basis sum, respectively, as hypotheses. See
+  `SaadSparse.Chapter02.stiffness_posDef` and `SaadSparse.Chapter02.neumann_not_isUnit`.
+* **Equations (2.45)–(2.46)** (generalization). Arbitrary element forms satisfy the assembly and
+  product formulas under the source's splitting and support properties. See
+  `SaadSparse.Chapter02.gramMatrix_eq_sum`, `SaadSparse.Chapter02.equation_2_45` and
   `SaadSparse.Chapter02.equation_2_46`.
-* **Example 2.1** (reading). The filled positions in Figure 2.8 indicate where entries can
-  be nonzero. See `SaadSparse.Chapter02.example_2_1`.
-* **§2.4, preservation of angles** (generalization). The angle identities include degenerate
-  vertex triples. See `SaadSparse.Chapter02.medialTriangle_angle_eq` and
+* **Example 2.1** (reading). The filled positions in Figure 2.8 indicate where entries can be
+  nonzero. See `SaadSparse.Chapter02.example_2_1`.
+* **§2.4, preservation of angles** (generalization). The angle identities include degenerate vertex
+  triples. See `SaadSparse.Chapter02.medialTriangle_angle_eq` and
   `SaadSparse.Chapter02.cornerTriangle_angle_eq`.
-* **Equation (2.53)** (reading). The declaration gives the flux obtained by multiplying the
-  edge state by its normal flux coefficient. See `SaadSparse.Chapter02.equation_2_53`.
-* **Problem P-2.12** (generalization). The edge-vector sum vanishes for any finite cyclic list
-  of vertices. See `SaadSparse.Chapter02.sum_edgeVec_eq_zero`.
+* **Equation (2.53)** (reading). The declaration gives the flux obtained by multiplying the edge
+  state by its normal flux coefficient. See `SaadSparse.Chapter02.equation_2_53`.
+* **Problem P-2.12** (generalization). The edge-vector sum vanishes for any finite cyclic list of
+  vertices. See `SaadSparse.Chapter02.sum_edgeVec_eq_zero`.
 * **Equations (2.54)–(2.55)** (generalization). The operator adds the contributions of all edges
   with the same neighbour. See `SaadSparse.Chapter02.equation_2_55_apply_ne`.
-* **§2.5, weak diagonal dominance** (generalization). The theorem uses abstract edge vectors
-  summing to zero and a neighbour map with no self-neighbours. See
+* **§2.5, weak diagonal dominance** (generalization). The theorem uses abstract edge vectors summing
+  to zero and a neighbour map with no self-neighbours. See
   `SaadSparse.Chapter02.equation_2_55_isDiagDominant`.
 
 **Chapter 3.**
 
-* **§3.2.1, the adjacency graph** (reading). The directed relation includes loops, and the
-  simple graph used for symmetry records off-diagonal edges.
-  See `SaadSparse.Chapter03.adjDigraph_eq`.
-* **§3.2.1 and Problem P-3.4, powers** (correction). A nonzero entry gives a path of the
-  prescribed length. Cancellation can make the reverse implication false.
-  See `SaadSparse.Chapter03.pattern_pow`.
-* **Problem P-3.2, sums** (reading). Pattern containment always holds, and the equality is
-  stated for entrywise nonnegative matrices. See `SaadSparse.Chapter03.pattern_add` and
+* **§3.2.1, the adjacency graph** (reading). The directed relation includes loops, and the simple
+  graph used for symmetry records off-diagonal edges. See `SaadSparse.Chapter03.adjDigraph_eq`.
+* **§3.2.1 and Problem P-3.4, powers** (correction). A nonzero entry gives a path of the prescribed
+  length. Cancellation can make the reverse implication false. See
+  `SaadSparse.Chapter03.pattern_pow`.
+* **Problem P-3.2, sums** (reading). Pattern containment always holds, and the equality is stated
+  for entrywise nonnegative matrices. See `SaadSparse.Chapter03.pattern_add` and
   `SaadSparse.Chapter03.pattern_add_of_nonneg`.
-* **Problem P-3.5, products** (correction). The diagonal hypothesis alone permits cancellation.
-  The theorem imposes nonnegative entries and positive diagonals.
-  See `SaadSparse.Chapter03.problem_3_5`.
-* **Proposition 3.2** (reading). The permutation identities use an arbitrary permutation
-  matrix directly. The ordered products of interchange matrices are factored out.
-  See `SaadSparse.Chapter03.proposition_3_2`.
-* **§3.3.2, graph relabelling** (generalization). The graph isomorphism is also stated
-  for the loopless symmetrized graph, with invariance of colourability and connectivity.
-  See `SaadSparse.Chapter03.adjGraph_submatrix`.
+* **Problem P-3.5, products** (correction). The diagonal hypothesis alone permits cancellation. The
+  theorem imposes nonnegative entries and positive diagonals. See
+  `SaadSparse.Chapter03.problem_3_5`.
+* **Proposition 3.2** (reading). The permutation identities use an arbitrary permutation matrix
+  directly. The ordered products of interchange matrices are factored out. See
+  `SaadSparse.Chapter03.proposition_3_2`.
+* **§3.3.2, graph relabelling** (generalization). The graph isomorphism is also stated for the
+  loopless symmetrized graph, with invariance of colourability and connectivity. See
+  `SaadSparse.Chapter03.adjGraph_submatrix`.
 * **Example 3.3, the arrow matrix** (reading). Figure 3.4 prints a pattern and no values, so the
   pattern is the hypothesis and every clause holds for every matrix with it. The fill claims are
-  stated for one elimination step and for an exhibited $LU$ factorization with support
-  containment, allowing cancellation in an originally nonzero position. See
-  `SaadSparse.Chapter03.example_3_3`.
+  stated for one elimination step and for an exhibited $LU$ factorization with support containment,
+  allowing cancellation in an originally nonzero position. See `SaadSparse.Chapter03.example_3_3`.
 * **§3.3.3, level-set orderings** (generalization). The source leaves the connectedness of the graph
   implicit. The statements hold without it. See `SaadSparse.Chapter03.levelSet_blockTridiagonal`.
 * **§3.3.3, the size of an independent set** (generalization). The source states the bound for the
   set that Algorithm 3.4 produces. It holds for every maximal independent set. See
   `SaadSparse.Chapter03.indepSet_card_ge`.
-* **Equation (3.3)** (generalization). The block zero entries follow from any independent
-  set and any reindexing of it. See `SaadSparse.Chapter03.equation_3_3`.
-* **§3.3.3, colour classes and degree bound** (reading). The blocks use the symmetrized
-  graph. The colour bound uses off-diagonal row counts under a symmetric pattern.
-  See `SaadSparse.Chapter03.multicoloring_blocks`,
-  `SaadSparse.Chapter03.exists_multicoloring` and `SaadSparse.Chapter03.greedy_coloring_bounds`.
+* **Equation (3.3)** (generalization). The block zero entries follow from any independent set and
+  any reindexing of it. See `SaadSparse.Chapter03.equation_3_3`.
+* **§3.3.3, colour classes and degree bound** (reading). The blocks use the symmetrized graph. The
+  colour bound uses off-diagonal row counts under a symmetric pattern. See
+  `SaadSparse.Chapter03.multicoloring_blocks`, `SaadSparse.Chapter03.exists_multicoloring` and
+  `SaadSparse.Chapter03.greedy_coloring_bounds`.
 * **Algorithm 3.6 and Problem P-3.11** (reading). The traversal of the greedy colouring is the order
   of the index set, so it is the identity ordering of a matrix that is already reordered. See
   `SaadSparse.Chapter03.greedy_coloring_bounds`.
@@ -511,34 +507,34 @@ item.
 * **§3.3.4, the Frobenius normal form** (reading). The source says that each block "corresponds to a
   connected component". The blocks are the strongly connected components, listed in an order in
   which every arrow points forward. See `SaadSparse.Chapter03.frobenius_normal_form`.
-* **§3.4, compressed sparse rows** (typo). Row pointers replace the coordinate row-index
-  array $\mathrm{JR}$. The prose prints $\mathrm{JC}$ for that array.
-  See `SaadSparse.Chapter03.csrIA` and `SaadSparse.Chapter03.example_3_7_csr`.
-* **Example 3.8** (reading). The diagonal layout assigns a common value to all three
-  unused positions, and the decoder ignores them. See `SaadSparse.Chapter03.diag_3_8`
-  and `SaadSparse.Chapter03.example_3_8`.
+* **§3.4, compressed sparse rows** (typo). Row pointers replace the coordinate row-index array
+  $\mathrm{JR}$. The prose prints $\mathrm{JC}$ for that array. See `SaadSparse.Chapter03.csrIA` and
+  `SaadSparse.Chapter03.example_3_7_csr`.
+* **Example 3.8** (reading). The diagonal layout assigns a common value to all three unused
+  positions, and the decoder ignores them. See `SaadSparse.Chapter03.diag_3_8` and
+  `SaadSparse.Chapter03.example_3_8`.
 
 **Chapter 4.**
 
 * **Correction.** Equation (4.3) prints the residual of the completed iterate. The coordinate
-  equation of `SaadSparse.Chapter04.jacobiStep_spec` uses the new value in coordinate $i$ and
-  the old values elsewhere, as in (4.4).
+  equation of `SaadSparse.Chapter04.jacobiStep_spec` uses the new value in coordinate $i$ and the
+  old values elsewhere, as in (4.4).
 * **Reading.** The source assumes nonzero diagonal entries. Scalar division totalizes
   `SaadSparse.Chapter04.jacobiStep` at zeros. Matrix inversion totalizes
   `SaadSparse.Chapter04.gsStep`, `SaadSparse.Chapter04.backwardGsStep`,
   `SaadSparse.Chapter04.symmetricGsStep`, `SaadSparse.Chapter04.sorStep`,
   `SaadSparse.Chapter04.backwardSORStep`, `SaadSparse.Chapter04.ssorStep`,
-  `SaadSparse.Chapter04.sorStep_one`, `SaadSparse.Chapter04.G_ssor`,
-  `SaadSparse.Chapter04.f_ssor` and `SaadSparse.Chapter04.ssorStep_eq_affine`.
+  `SaadSparse.Chapter04.sorStep_one`, `SaadSparse.Chapter04.G_ssor`, `SaadSparse.Chapter04.f_ssor`
+  and `SaadSparse.Chapter04.ssorStep_eq_affine`.
 * **Reading.** The forward and backward SOR equation specifications
-  `SaadSparse.Chapter04.sorStep_spec` and `SaadSparse.Chapter04.backwardSORStep_spec`
-  exclude $\omega=0$ even though (4.12) and its backward analogue give the identity sweep there.
-  The preconditioners `SaadSparse.Chapter04.M_sor` and `SaadSparse.Chapter04.M_ssor` totalize
+  `SaadSparse.Chapter04.sorStep_spec` and `SaadSparse.Chapter04.backwardSORStep_spec` exclude
+  $\omega=0$ even though (4.12) and its backward analogue give the identity sweep there. The
+  preconditioners `SaadSparse.Chapter04.M_sor` and `SaadSparse.Chapter04.M_ssor` totalize
   reciprocals at the undefined parameters in (4.26)–(4.27), and SSOR totalizes the inverse of $D$.
 * **Reading.** The block sweeps `SaadSparse.Chapter04.blockJacobiStep` and
-  `SaadSparse.Chapter04.blockGaussSeidelStep` use disjoint blocks and totalized inverses.
-  Jacobi assembles corrections from every block as in (4.17). Line 4 of Algorithm 4.1 literally
-  assigns the full iterate anew at each block. The restricted block scope also applies to
+  `SaadSparse.Chapter04.blockGaussSeidelStep` use disjoint blocks and totalized inverses. Jacobi
+  assembles corrections from every block as in (4.17). Line 4 of Algorithm 4.1 literally assigns the
+  full iterate anew at each block. The restricted block scope also applies to
   `SaadSparse.Chapter04.equation_4_17`, `SaadSparse.Chapter04.blockJacobiStep_eq`,
   `SaadSparse.Chapter04.blockGaussSeidelStep_eq`,
   `SaadSparse.Chapter04.blockJacobiStep_eq_additiveStep` and
@@ -580,36 +576,34 @@ item.
   `SaadSparse.Chapter04.theorem_4_16_mpr`.
 * **Reading.** The optimal SOR parameter makes the real Jacobi spectrum, radius bound and nonempty
   size explicit. See `SaadSparse.Chapter04.equation_4_47`.
-* **Corollary 4.2** (generalization). The norm can be any submultiplicative norm on the real
-  matrix space, including norms outside the induced class of §1.5. See
+* **Corollary 4.2** (generalization). The norm can be any submultiplicative norm on the real matrix
+  space, including norms outside the induced class of §1.5. See
   `SaadSparse.Chapter04.corollary_4_2`.
 * **Definition 4.5** (reading). The book prints all three conditions with column sums, while the
   proofs of Theorems 4.6 and 4.9 use row sums. Both forms are stated, following the backbone's
   `Matrix.IsStrictDiagDominant` (rows) and `Matrix.IsStrictColDiagDominant` (columns). See
   `SaadSparse.Chapter04.definition_4_5_iff`.
-* **Theorem 4.10** (reading). The convergence criterion quantifies over the right-hand side as
-  well as the starting vector. See `SaadSparse.Chapter04.theorem_4_10_tendsto`.
+* **Theorem 4.10** (reading). The convergence criterion quantifies over the right-hand side as well
+  as the starting vector. See `SaadSparse.Chapter04.theorem_4_10_tendsto`.
 * **Theorem 4.16** (reading). The book uses the name $M_{SOR}$ for the SOR iteration matrix, while
   (4.26) uses it for the preconditioner. The library gives the two different names. See
   `SaadSparse.Chapter04.theorem_4_16_mp`.
-* **Algorithm 4.3 and Equations (4.50)–(4.51)** (reading). The sweep takes the current
-  parameter as input, and its inverse formulas are totalized at singular shifts.
-  The solve identities require the corresponding shift to be nonsingular.
-  See `SaadSparse.Chapter04.adiHalfStep`, `SaadSparse.Chapter04.adiStep`,
-  `SaadSparse.Chapter04.adiHalfStep_spec`, `SaadSparse.Chapter04.adiStep_spec`,
-  `SaadSparse.Chapter04.G_adi`, `SaadSparse.Chapter04.f_adi` and
-  `SaadSparse.Chapter04.equation_4_50`.
-* **Equation (4.52) and Problem P-4.5** (generalization). For the splitting, nonzero
-  parameters of either sign are allowed when both shifts are nonsingular. The simplification
-  of the affine term uses only the horizontal shift's nonsingularity.
-  See `SaadSparse.Chapter04.adiSplitting`, `SaadSparse.Chapter04.adiSplitting_m`,
-  `SaadSparse.Chapter04.equation_4_52`, `SaadSparse.Chapter04.adiSplitting_iterationOperator`,
-  `SaadSparse.Chapter04.f_adi_eq` and `SaadSparse.Chapter04.f_adi_eq_m_inv_mulVec`.
-* **Equation (4.49), model split and convergence** (reading). The concrete split uses
-  the constant-coefficient negative Laplacean of §2.2.5. The abstract ADI convergence
-  theorem applies to any two symmetric positive definite matrices.
-  See `SaadSparse.Chapter04.modelH`, `SaadSparse.Chapter04.modelV`,
-  `SaadSparse.Chapter04.laplacian2D_eq_modelH_add_modelV` and
+* **Algorithm 4.3 and Equations (4.50)–(4.51)** (reading). The sweep takes the current parameter as
+  input, and its inverse formulas are totalized at singular shifts. The solve identities require the
+  corresponding shift to be nonsingular. See `SaadSparse.Chapter04.adiHalfStep`,
+  `SaadSparse.Chapter04.adiStep`, `SaadSparse.Chapter04.adiHalfStep_spec`,
+  `SaadSparse.Chapter04.adiStep_spec`, `SaadSparse.Chapter04.G_adi`, `SaadSparse.Chapter04.f_adi`
+  and `SaadSparse.Chapter04.equation_4_50`.
+* **Equation (4.52) and Problem P-4.5** (generalization). For the splitting, nonzero parameters of
+  either sign are allowed when both shifts are nonsingular. The simplification of the affine term
+  uses only the horizontal shift's nonsingularity. See `SaadSparse.Chapter04.adiSplitting`,
+  `SaadSparse.Chapter04.adiSplitting_m`, `SaadSparse.Chapter04.equation_4_52`,
+  `SaadSparse.Chapter04.adiSplitting_iterationOperator`, `SaadSparse.Chapter04.f_adi_eq` and
+  `SaadSparse.Chapter04.f_adi_eq_m_inv_mulVec`.
+* **Equation (4.49), model split and convergence** (reading). The concrete split uses the
+  constant-coefficient negative Laplacean of §2.2.5. The abstract ADI convergence theorem applies to
+  any two symmetric positive definite matrices. See `SaadSparse.Chapter04.modelH`,
+  `SaadSparse.Chapter04.modelV`, `SaadSparse.Chapter04.laplacian2D_eq_modelH_add_modelV` and
   `SaadSparse.Chapter04.adi_model_problem`.
 
 **Chapter 5.**
@@ -1232,19 +1226,19 @@ item.
 * **Proposition 6.8** (reading). The library adds two hypotheses that the book leaves implicit:
   $\|v_{m+1}\| = 1$, and $v_1, \dots, v_m$ span $\mathcal{K}_m$. See
   `SaadSparse.Chapter06.proposition_6_8`.
-* **Proposition 6.9** (reading). The statement assumes a nonsingular $A$ and replaces the
-  printed $m \le n$ with $m \le \operatorname{grade}(v_1)$. It proves the nonsingularity
-  consequence of part (1). See `SaadSparse.Chapter06.proposition_6_9`.
+* **Proposition 6.9** (reading). The statement assumes a nonsingular $A$ and replaces the printed
+  $m \le n$ with $m \le \operatorname{grade}(v_1)$. It proves the nonsingularity consequence of part
+  (1). See `SaadSparse.Chapter06.proposition_6_9`.
 * **Proposition 6.10** (reading). The implicit hypothesis that the first $j$ steps are taken is
   explicit: $r_0 \neq 0$ and no breakdown before step $j$. See
   `SaadSparse.Chapter06.proposition_6_10_book`.
-* **Proposition 6.17** (reading). The stagnation equivalence assumes a reached prefix, a
-  nonzero GMRES residual and nonsingularity of $A$ for both directions. See
+* **Proposition 6.17** (reading). The stagnation equivalence assumes a reached prefix, a nonzero
+  GMRES residual and nonsingularity of $A$ for both directions. See
   `SaadSparse.Chapter06.proposition_6_17`.
 * **Proposition 6.15** (correction). The book prints the upper bound $\sqrt{m}\,\rho^G_m$ in (6.68).
-  The bound is $\sqrt{m+1}\,\rho^G_m$ because the minimum includes the initial residual.
-  Lean assumes every FOM reduced system is nonsingular, while the source permits skipping
-  undefined iterates. See `SaadSparse.Chapter06.proposition_6_15`.
+  The bound is $\sqrt{m+1}\,\rho^G_m$ because the minimum includes the initial residual. Lean
+  assumes every FOM reduced system is nonsingular, while the source permits skipping undefined
+  iterates. See `SaadSparse.Chapter06.proposition_6_15`.
 * **Equation (6.79)** (correction). The book prints both sums from $j = 1$. They run from $j = 0$.
   See `SaadSparse.Chapter06.equation_6_79`.
 * **Lemma 6.21** (reading). The book asks that $\{p_0, \dots, p_{j-1}\}$ be a basis of
@@ -1768,56 +1762,52 @@ item.
   $L A L^T$, and the positivity is proved for every nonsingular $L$. See
   `SaadSparse.Chapter10.lemma_10_15`.
 
-
 **Chapter 12.**
 
-* **§12.2, overlapping blocks** (generalization). The coordinate sets are arbitrary finite
-  subsets. The source constructs overlapping intervals. `SaadSparse.Chapter12.blockJacobiStep`
-  uses scalar weights over the real or complex field. Its Galerkin and residual theorems take
-  $A$ positive definite to ensure well-posed local solves.
-* **(12.1)** (source location). `SaadSparse.Chapter12.equation_12_1` states the unnumbered
-  weighted residual identity at the end of §12.2. The printed number labels the local unweighted
-  correction, whose zero-extended version is `SaadSparse.Chapter12.pairStep_eq`.
+* **§12.2, overlapping blocks** (generalization). The coordinate sets are arbitrary finite subsets.
+  The source constructs overlapping intervals. `SaadSparse.Chapter12.blockJacobiStep` uses scalar
+  weights over the real or complex field. Its Galerkin and residual theorems take $A$ positive
+  definite to ensure well-posed local solves.
+* **(12.1)** (source location). `SaadSparse.Chapter12.equation_12_1` states the unnumbered weighted
+  residual identity at the end of §12.2. The printed number labels the local unweighted correction,
+  whose zero-extended version is `SaadSparse.Chapter12.pairStep_eq`.
 
-* **(12.3)** (scope). `SaadSparse.Chapter12.equation_12_3` states the finite geometric
-  identity in the display after the approximate-inverse formula. It requires $\omega\ne0$ and
-  uses the total inverse of $D$. `SaadSparse.Chapter12.neumann_isSymmetric_withEnergy` uses any
-  real polynomial and any positive definite $D$.
-* **(12.4) and (12.5)** (scope). `SaadSparse.Chapter12.equation_12_4` gives a lower bound for
-  the interval objective of (12.5) on a positive nondegenerate interval. Printed (12.4) uses the
-  discrete spectrum. `SaadSparse.Chapter12.equation_12_5` bounds the operator error by the
-  interval objective.
+* **(12.3)** (scope). `SaadSparse.Chapter12.equation_12_3` states the finite geometric identity in
+  the display after the approximate-inverse formula. It requires $\omega\ne0$ and uses the total
+  inverse of $D$. `SaadSparse.Chapter12.neumann_isSymmetric_withEnergy` uses any real polynomial and
+  any positive definite $D$.
+* **(12.4) and (12.5)** (scope). `SaadSparse.Chapter12.equation_12_4` gives a lower bound for the
+  interval objective of (12.5) on a positive nondegenerate interval. Printed (12.4) uses the
+  discrete spectrum. `SaadSparse.Chapter12.equation_12_5` bounds the operator error by the interval
+  objective.
 * **(12.6), (12.7), (12.9) and Algorithm 12.1** (source location and reading).
   `SaadSparse.Chapter12.equation_12_6` gives the recurrence printed as (12.7), and
   `SaadSparse.Chapter12.equation_12_7` gives the unnumbered $\sigma_k$ recurrence.
-  `SaadSparse.Chapter12.equation_12_9` gives the direction recurrence in Algorithm 12.1. The
-  printed (12.9) is the preceding scalar difference quotient.
-  `SaadSparse.Chapter12.chebyshevIterate` takes a fixed step count and starts with the
-  algorithm's $\rho_0=1/\sigma_1$.
-* **§12.3.2** (extensions). `SaadSparse.Chapter12.norm_chebyshev_residual_le` makes the
-  residual rate explicit using the Chebyshev interval bound, and
-  `SaadSparse.Chapter12.norm_residual_minRes_le_chebyshev` compares it to Krylov minimal
-  residuals.
-* **(12.10)–(12.14)** (generalizations). `SaadSparse.Chapter12.bilinFormOfWeight` admits
-  arbitrary integrable weights. The kernel optimality and orthogonality theorems use an abstract
-  bilinear form with explicit hypotheses. `SaadSparse.Chapter12.equation_12_13` gives the
-  polynomial identity $R_k=1-Xs_{k-1}$ and implements the quotient with `Polynomial.divX`, so
-  evaluation at zero is defined.
-* **(12.16)** (scope). `SaadSparse.Chapter12.equation_12_16` is the finite coefficient formula
-  for all real parameters. The assertion that it minimizes the weighted norm for the Jacobi
-  weight remains outside the statement.
+  `SaadSparse.Chapter12.equation_12_9` gives the direction recurrence in Algorithm 12.1. The printed
+  (12.9) is the preceding scalar difference quotient. `SaadSparse.Chapter12.chebyshevIterate` takes
+  a fixed step count and starts with the algorithm's $\rho_0=1/\sigma_1$.
+* **§12.3.2** (extensions). `SaadSparse.Chapter12.norm_chebyshev_residual_le` makes the residual
+  rate explicit using the Chebyshev interval bound, and
+  `SaadSparse.Chapter12.norm_residual_minRes_le_chebyshev` compares it to Krylov minimal residuals.
+* **(12.10)–(12.14)** (generalizations). `SaadSparse.Chapter12.bilinFormOfWeight` admits arbitrary
+  integrable weights. The kernel optimality and orthogonality theorems use an abstract bilinear form
+  with explicit hypotheses. `SaadSparse.Chapter12.equation_12_13` gives the polynomial identity
+  $R_k=1-Xs_{k-1}$ and implements the quotient with `Polynomial.divX`, so evaluation at zero is
+  defined.
+* **(12.16)** (scope). `SaadSparse.Chapter12.equation_12_16` is the finite coefficient formula for
+  all real parameters. The assertion that it minimizes the weighted norm for the Jacobi weight
+  remains outside the statement.
 
-* **§12.4.1 and (12.18)** (generalization).
-  `SaadSparse.Chapter12.isDiag_submatrix_of_coloring` proves the diagonal property over any
-  entry type with zero. `SaadSparse.Chapter12.equation_12_18` allows any commutative ring and
-  invertible $D_1$, removes the diagonal block hypotheses, and gives an equivalence with the
-  reduced and back-substitution equations.
+* **§12.4.1 and (12.18)** (generalization). `SaadSparse.Chapter12.isDiag_submatrix_of_coloring`
+  proves the diagonal property over any entry type with zero. `SaadSparse.Chapter12.equation_12_18`
+  allows any commutative ring and invertible $D_1$, removes the diagonal block hypotheses, and gives
+  an equivalence with the reduced and back-substitution equations.
 
-* **(12.24) and (12.25)** (scope and generalization).
-  `SaadSparse.Chapter12.diag_diagonalScaled` uses the positive diagonal of $A$ and proves unit
-  diagonal for that choice of $D$. `SaadSparse.Chapter12.equation_12_25` takes already scaled
-  positive semidefinite summands and a positive definite unit-diagonal sum, which gives the
-  Winget conclusion without finite-element connectivity data.
+* **(12.24) and (12.25)** (scope and generalization). `SaadSparse.Chapter12.diag_diagonalScaled`
+  uses the positive diagonal of $A$ and proves unit diagonal for that choice of $D$.
+  `SaadSparse.Chapter12.equation_12_25` takes already scaled positive semidefinite summands and a
+  positive definite unit-diagonal sum, which gives the Winget conclusion without finite-element
+  connectivity data.
 
 **Chapter 13.**
 
@@ -1825,28 +1815,26 @@ item.
   `SaadSparse.Chapter13.kroneckerVec_sineVec_eq_sin_grid` uses normalized coordinates. On the
   earlier rectangle with side lengths $l_1,l_2$, the physical coordinates must be divided by the
   respective side lengths.
-* **(13.15)–(13.16)** (convention and generalization).
-  `SaadSparse.Chapter13.richardson_reduction` uses the iterate minus the solution and allows any
-  $\gamma$, with total division. The source uses the solution minus the iterate and chooses a
-  positive spectral upper bound.
-* **(13.19)–(13.22)** (scope). The weighted Jacobi eigenpair statements use a splitting with
-  nonzero weight. `SaadSparse.Chapter13.equation_13_22` gives an absolute-value bound for
-  $0<\omega\le1$ where the printed display states signed endpoint bounds.
+* **(13.15)–(13.16)** (convention and generalization). `SaadSparse.Chapter13.richardson_reduction`
+  uses the iterate minus the solution and allows any $\gamma$, with total division. The source uses
+  the solution minus the iterate and chooses a positive spectral upper bound.
+* **(13.19)–(13.22)** (scope). The weighted Jacobi eigenpair statements use a splitting with nonzero
+  weight. `SaadSparse.Chapter13.equation_13_22` gives an absolute-value bound for $0<\omega\le1$
+  where the printed display states signed endpoint bounds.
 * **Text before (13.23)** (correction). The sine-square estimate uses $\theta_k/2$, as in
-  `SaadSparse.Chapter13.sin_sq_theta_div_two_ge_half` and the factor in (13.21). The printed
-  prose omits the half angle.
+  `SaadSparse.Chapter13.sin_sq_theta_div_two_ge_half` and the factor in (13.21). The printed prose
+  omits the half angle.
 * **Smoothing factors in §13.2.2** (scope). The theorem at weight $2/3$ in one dimension and the
-  theorem at weight $4/5$ in two dimensions give the stated bounds at those weights. The
-  optimality comparisons across weights are omitted.
+  theorem at weight $4/5$ in two dimensions give the stated bounds at those weights. The optimality
+  comparisons across weights are omitted.
 * **(13.25)** (scope). `SaadSparse.Chapter13.weightedJacobi2D_eigenvalue_mem_Ioc` assumes an
-  oscillatory mode in at least one coordinate and proves the simple interval bounds. The source
-  also gives a sharper finite-grid lower bound.
+  oscillatory mode in at least one coordinate and proves the simple interval bounds. The source also
+  gives a sharper finite-grid lower bound.
 * **§13.2.3, Gauss–Seidel spectrum** (correction and scope).
-  `SaadSparse.Chapter13.gaussSeidel_eigenvalues` asserts membership of the cosine-square values.
-  The list misses zero for even positive $n$, which
-  `SaadSparse.Chapter13.gaussSeidel1D_mulVec_single` supplies. In the corrected eigenvector
-  formula the vectors from paired modes $k$ and $n+1-k$ differ only by a sign, so the family
-  cannot furnish the basis suggested by the text.
+  `SaadSparse.Chapter13.gaussSeidel_eigenvalues` asserts membership of the cosine-square values. The
+  list misses zero for even positive $n$, which `SaadSparse.Chapter13.gaussSeidel1D_mulVec_single`
+  supplies. In the corrected eigenvector formula the vectors from paired modes $k$ and $n+1-k$
+  differ only by a sign, so the family cannot furnish the basis suggested by the text.
 * **Equation (13.23)** (generalization). The book prints the upper bound $1 - \omega/2$ for the
   oscillatory weighted Jacobi eigenvalues in one dimension; the sharp bound $1 - \omega$ is proved.
   See `SaadSparse.Chapter13.weightedJacobi_eigenvalue_mem_Ioc`.
@@ -1859,35 +1847,34 @@ item.
 * **Equation (13.29)** (correction). The book prints $|\cos\theta_k|^j$; the eigenvector has the
   signed power $(\cos\theta_k)^j$. See `SaadSparse.Chapter13.gaussSeidelVec`.
 
-* **(13.30) and (13.32)** (domain). The operators act on interior grid values, with zero
-  boundary values for interpolation. The preceding nodal description also includes boundary
-  values. The original matrix in (13.30) ends in a row with coefficient $1/2$, matching
+* **(13.30) and (13.32)** (domain). The operators act on interior grid values, with zero boundary
+  values for interpolation. The preceding nodal description also includes boundary values. The
+  original matrix in (13.30) ends in a row with coefficient $1/2$, matching
   `SaadSparse.Chapter13.prolongation1D`.
-* **Example 13.1** (generalization). `SaadSparse.Chapter13.equation_13_31` acts on tensor
-  products of arbitrary coordinate vectors. The example uses basis-vector pairs.
+* **Example 13.1** (generalization). `SaadSparse.Chapter13.equation_13_31` acts on tensor products
+  of arbitrary coordinate vectors. The example uses basis-vector pairs.
 * **(13.35)–(13.37)** (generalization). `SaadSparse.Chapter13.coarseProjection_eq_of_scaled` and
-  `SaadSparse.Chapter13.coarseProjection_apply_eq_of_smul` use any nonzero scalar over the real
-  or complex field. The source's weights are positive real scalars.
+  `SaadSparse.Chapter13.coarseProjection_apply_eq_of_smul` use any nonzero scalar over the real or
+  complex field. The source's weights are positive real scalars.
 
-* **§13.4.1, after (13.42)** (convention). `SaadSparse.Chapter13.smootherStep_iterate_sub`
-  defines the error using the iterate minus the exact solution, reversing the sign convention in
-  (13.16). The residual convention is unchanged.
-* **(13.43) and Lemma 13.1** (scope and hypotheses). `SaadSparse.Chapter13.equation_13_43`
-  defines the full error composition in the preceding display. Printed (13.43) defines the
-  coarse correction alone. The inverse in the definitions is total. The projector and
-  orthogonality statements assume positive definiteness, injective prolongation and positive-
-  scaled transpose restriction.
-* **Algorithms 13.3–13.5** (representation). `SaadSparse.Chapter13.Hierarchy` uses natural-
-  number levels with an exact inverse-based solve at level zero on the nonsingular domain. The
-  $\gamma$-cycle repeats its coarse solver uniformly, which has the same effect as a single
-  direct solve at the bottom for $\gamma\ge1$. It also admits $\gamma=0$, when the coarse solver
-  is skipped.
-* **Theorem 13.2** (reading). `SaadSparse.Chapter13.theorem_13_2` uses Euclidean norms, assumes
-  a bound on actual cycle error in place of the linear operator norm, and states the solved
+* **§13.4.1, after (13.42)** (convention). `SaadSparse.Chapter13.smootherStep_iterate_sub` defines
+  the error using the iterate minus the exact solution, reversing the sign convention in (13.16).
+  The residual convention is unchanged.
+* **(13.43) and Lemma 13.1** (scope and hypotheses). `SaadSparse.Chapter13.equation_13_43` defines
+  the full error composition in the preceding display. Printed (13.43) defines the coarse correction
+  alone. The inverse in the definitions is total. The projector and orthogonality statements assume
+  positive definiteness, injective prolongation and positive- scaled transpose restriction.
+* **Algorithms 13.3–13.5** (representation). `SaadSparse.Chapter13.Hierarchy` uses natural- number
+  levels with an exact inverse-based solve at level zero on the nonsingular domain. The
+  $\gamma$-cycle repeats its coarse solver uniformly, which has the same effect as a single direct
+  solve at the bottom for $\gamma\ge1$. It also admits $\gamma=0$, when the coarse solver is
+  skipped.
+* **Theorem 13.2** (reading). `SaadSparse.Chapter13.theorem_13_2` uses Euclidean norms, assumes a
+  bound on actual cycle error in place of the linear operator norm, and states the solved
   nonsingular base level explicitly. The argument needs $\xi\ge0$ and $c_2\xi^\mu<1$.
-* **Example 13.6, truncation error** (scope). `SaadSparse.Chapter13.example_13_6_truncation`
-  proves the componentwise inequality with $K$ bounding the absolute value of the fourth
-  derivative. The source gives a Taylor identity with a point between neighboring grid nodes.
+* **Example 13.6, truncation error** (scope). `SaadSparse.Chapter13.example_13_6_truncation` proves
+  the componentwise inequality with $K$ bounding the absolute value of the fourth derivative. The
+  source gives a Taylor identity with a point between neighboring grid nodes.
 * **Example 13.2** (correction). The book's computation ends at
   $A_H e_j^H = -e_{j-1}^H + 2e_j^H - e_{j+1}^H$, which drops a factor $\frac14$; the Galerkin coarse
   matrix is $\frac14 \operatorname{tridiag}(-1, 2, -1)$. See `SaadSparse.Chapter13.example_13_2`.
@@ -1903,80 +1890,77 @@ item.
 * **Example 13.6** (correction). The closing display has $1 - (\pi h/2)^2/6$ in the denominator
   where the derivation gives its square. See `SaadSparse.Chapter13.example_13_6_le`.
 
-* **Example 13.7** (scope). `SaadSparse.Chapter13.example_13_7` proves the exact pointwise
-  formula for every fine mode. `SaadSparse.Chapter13.example_13_7_smul` identifies the same-
-  index coarse mode only within the coarse index range.
-  `SaadSparse.Chapter13.example_13_7_le_half` gives a uniform bound over the oscillatory half.
+* **Example 13.7** (scope). `SaadSparse.Chapter13.example_13_7` proves the exact pointwise formula
+  for every fine mode. `SaadSparse.Chapter13.example_13_7_smul` identifies the same- index coarse
+  mode only within the coarse index range. `SaadSparse.Chapter13.example_13_7_le_half` gives a
+  uniform bound over the oscillatory half.
 * **(13.62) and (13.63)** (reading). The predicates express one level at a time, so level-
-  independent constants are supplied by their applications.
-  `SaadSparse.Chapter13.equation_13_63` uses a coarse witness for the minimum bound and uses the
-  same variable under the prolongation.
-* **Theorem 13.3** (hypotheses and generalization). `SaadSparse.Chapter13.theorem_13_3_le`
-  requires strictly fewer coarse unknowns to ensure a nonzero oscillatory subspace. The norm
-  bound is stated pointwise with $\alpha\ge0$. `SaadSparse.Chapter13.theorem_13_3_cycle` extends
-  the bound to arbitrary pre-smoothing and at least one post-smoothing step.
+  independent constants are supplied by their applications. `SaadSparse.Chapter13.equation_13_63`
+  uses a coarse witness for the minimum bound and uses the same variable under the prolongation.
+* **Theorem 13.3** (hypotheses and generalization). `SaadSparse.Chapter13.theorem_13_3_le` requires
+  strictly fewer coarse unknowns to ensure a nonzero oscillatory subspace. The norm bound is stated
+  pointwise with $\alpha\ge0$. `SaadSparse.Chapter13.theorem_13_3_cycle` extends the bound to
+  arbitrary pre-smoothing and at least one post-smoothing step.
 * **Example 13.8** (generalization). `SaadSparse.Chapter13.example_13_8_of_le` uses any relative
-  quadratic-form upper bound. `SaadSparse.Chapter13.example_13_8` gives the inequality for all
-  real $\omega$, with `SaadSparse.Chapter13.example_13_8_pos` separately establishing $\alpha>0$
-  in the source's range.
+  quadratic-form upper bound. `SaadSparse.Chapter13.example_13_8` gives the inequality for all real
+  $\omega$, with `SaadSparse.Chapter13.example_13_8_pos` separately establishing $\alpha>0$ in the
+  source's range.
 * **Equation (13.61)** (correction). The book's last equality reads
   $\mathcal{T}_h = \operatorname{Null}(I_h^H)$, without the factor $A_h$; this is false, and
   $\mathcal{T}_h = \operatorname{Null}(I_h^H A_h)$. See `SaadSparse.Chapter13.equation_13_61` and
   `SaadSparse.Chapter13.oscillatorySubspace_ne_ker_of_restriction`.
 
 * **(13.68)** (source location). `SaadSparse.Chapter13.equation_13_68` and
-  `SaadSparse.Chapter13.equation_13_68_of_rowSum_zero` state the exact expansions in the
-  unnumbered displays after (13.69). Printed (13.68) is the heuristic that the $A$ quadratic
-  form is much smaller than the $D$ quadratic form on smooth errors.
+  `SaadSparse.Chapter13.equation_13_68_of_rowSum_zero` state the exact expansions in the unnumbered
+  displays after (13.69). Printed (13.68) is the heuristic that the $A$ quadratic form is much
+  smaller than the $D$ quadratic form on smooth errors.
 * **(13.69)** (reading). `SaadSparse.Chapter13.equation_13_69` gives the exact row identity
-  equivalent to zero residual in that row. The source presents an approximate relation for
-  smooth errors.
+  equivalent to zero residual in that row. The source presents an approximate relation for smooth
+  errors.
 
 **Chapter 14.**
 
 * **(14.4), (14.5) and Algorithm 14.1** (representation and totalization).
-  `SaadSparse.Chapter14.blockGaussianElimination` expresses the source's block solves through
-  exact inverse actions. The definitions use total inverses, and the correctness theorem
-  requires nonsingular $A$ and $B$.
+  `SaadSparse.Chapter14.blockGaussianElimination` expresses the source's block solves through exact
+  inverse actions. The definitions use total inverses, and the correctness theorem requires
+  nonsingular $A$ and $B$.
 * **(14.16)** (generalization). `SaadSparse.Chapter14.equation_14_16` needs a block diagonal
-  interior and a common interface index set on which the local $C_i$ sum. It does not require
-  the blocks to arise from finite-element assembly.
+  interior and a common interface index set on which the local $C_i$ sum. It does not require the
+  blocks to arise from finite-element assembly.
 * **(14.20) and §14.2.5** (scope and normalization). `SaadSparse.Chapter14.modelSchurEigen`
   represents the scalar recurrence at an eigenvalue of $B$, starting at source index $1$.
-  `SaadSparse.Chapter14.modelSeq` omits the common factor $1/\sqrt{\mu^2-4}$, which cancels in
-  the ratio. The matrix recurrence and identification of its final term with the Schur
-  complement remain outside the statement.
+  `SaadSparse.Chapter14.modelSeq` omits the common factor $1/\sqrt{\mu^2-4}$, which cancels in the
+  ratio. The matrix recurrence and identification of its final term with the Schur complement remain
+  outside the statement.
 
 * **(14.8)–(14.14)** (representation). `SaadSparse.Chapter14.VertexPartitioning` groups all
   interiors before interfaces and uses a label to recover each subdomain's blocks. Sums over
-  off-diagonal subdomains include zero couplings in place of the source's explicit neighbor
-  sets. Local Schur formulas use total inverses.
+  off-diagonal subdomains include zero couplings in place of the source's explicit neighbor sets.
+  Local Schur formulas use total inverses.
 * **Algorithm 14.3 and Theorem 14.2** (representation and hypotheses).
   `SaadSparse.Chapter14.VertexPartitioning.schwarzSweep` is an exact global block-lower inverse
-  update. `SaadSparse.Chapter14.theorem_14_2` makes the local inverses of $B_i$ and $S_i$ well
-  posed explicitly and allows real or complex matrices with arbitrary coupling patterns of the
-  given block shape.
-* **Proposition 14.3 and Lemma 14.4** (scope). `SaadSparse.Chapter14.proposition_14_3` states
-  the fixed-point update under positive definiteness and includes the additive identities from
-  §14.3.3. `SaadSparse.Chapter14.lemma_14_4` writes the recurrences from prefix $0$ and includes
-  the sum from (14.35).
-* **Theorems 14.5 and 14.7** (generalization). The eigenvalue bounds are stated for every
-  eigenvalue through its real part over the real or complex field, with companion inequalities
-  for the energy quadratic form. The orthogonal projector theory uses the Hermitian energy inner
-  product.
+  update. `SaadSparse.Chapter14.theorem_14_2` makes the local inverses of $B_i$ and $S_i$ well posed
+  explicitly and allows real or complex matrices with arbitrary coupling patterns of the given block
+  shape.
+* **Proposition 14.3 and Lemma 14.4** (scope). `SaadSparse.Chapter14.proposition_14_3` states the
+  fixed-point update under positive definiteness and includes the additive identities from §14.3.3.
+  `SaadSparse.Chapter14.lemma_14_4` writes the recurrences from prefix $0$ and includes the sum from
+  (14.35).
+* **Theorems 14.5 and 14.7** (generalization). The eigenvalue bounds are stated for every eigenvalue
+  through its real part over the real or complex field, with companion inequalities for the energy
+  quadratic form. The orthogonal projector theory uses the Hermitian energy inner product.
 * **Assumption 2 and Lemma 14.8** (generalization).
-  `SaadSparse.Chapter14.IsStrengthenedCauchySchwarz` takes vectors already in each projector's
-  range and uses the real parts of their Hermitian inner products.
-  `SaadSparse.Chapter14.lemma_14_8` requires Assumption 2 alone.
-* **Theorem 14.9** (reading). `SaadSparse.Chapter14.theorem_14_9` gives the operator bound
-  pointwise in the energy norm over the real or complex field, with $K_0>0$ and $K_1\ge0$
-  explicit.
+  `SaadSparse.Chapter14.IsStrengthenedCauchySchwarz` takes vectors already in each projector's range
+  and uses the real parts of their Hermitian inner products. `SaadSparse.Chapter14.lemma_14_8`
+  requires Assumption 2 alone.
+* **Theorem 14.9** (reading). `SaadSparse.Chapter14.theorem_14_9` gives the operator bound pointwise
+  in the energy norm over the real or complex field, with $K_0>0$ and $K_1\ge0$ explicit.
 * **Theorem 14.6** (correction). The book asks only that subdomains of the same colour have no
   common nodes. This is not enough; the theorem assumes that subdomains of the same colour have no
   coupling in $A$. See `SaadSparse.Chapter14.theorem_14_6`.
 
-* **(14.46)** (totalization). `SaadSparse.Chapter14.inducedPreconditioner` uses total inverses
-  for the full preconditioner and the inverse principal block. Proposition 14.10 makes the
+* **(14.46)** (totalization). `SaadSparse.Chapter14.inducedPreconditioner` uses total inverses for
+  the full preconditioner and the inverse principal block. Proposition 14.10 makes the
   diagonal-block invertibility conditions explicit.
 * **§14.4.2, probing** (scope). `SaadSparse.Chapter14.probeVec` defines the three residue-class
   probes with 0-based indexing and returns zero for other residue numbers.
@@ -1985,14 +1969,13 @@ item.
   `SaadSparse.Chapter14.proposition_14_10` assumes only block triangular factors. See
   `SaadSparse.Chapter14.proposition_14_10_of_isILU` for the form of the book.
 
-* **(14.55) and Proposition 14.12** (domain). `SaadSparse.Chapter14.blockPreconditioner` defines
-  the product using the total inverse of $B$. The correspondence theorems assume invertible
-  $B,L_S,U_S$. They need no separate approximate factorization remainder because $L_SU_S-S$ is
-  determined by those factors.
-* **Propositions 14.11 and 14.12** (generalization). `SaadSparse.Chapter14.proposition_14_11`
-  and `SaadSparse.Chapter14.proposition_14_12` also give the converse for a candidate in the
-  consistent form. The source states the direction from full-system iterates to reduced-system
-  iterates.
+* **(14.55) and Proposition 14.12** (domain). `SaadSparse.Chapter14.blockPreconditioner` defines the
+  product using the total inverse of $B$. The correspondence theorems assume invertible $B,L_S,U_S$.
+  They need no separate approximate factorization remainder because $L_SU_S-S$ is determined by
+  those factors.
+* **Propositions 14.11 and 14.12** (generalization). `SaadSparse.Chapter14.proposition_14_11` and
+  `SaadSparse.Chapter14.proposition_14_12` also give the converse for a candidate in the consistent
+  form. The source states the direction from full-system iterates to reduced-system iterates.
 * **Propositions 14.11 and 14.12** (reading). The book speaks of "the same Krylov subspace method",
   which is not a formal object. The propositions are stated for the minimal-residual and the
   Galerkin specifications, in the variables $u = U_A x$ and $w = U_S y$. See
@@ -2000,19 +1983,18 @@ item.
 
 * **§14.6.3, Laplacian sign** (correction). `SaadSparse.Chapter14.inner_lapOperator_self_nonneg`
   proves positive semidefiniteness for the displayed sign convention. The source says negative
-  semidefinite, although its smallest-eigenvalue statement and Exercise 14.11 use the positive
-  sign.
-* **§14.6.3, Fiedler vector** (scope). `SaadSparse.Chapter14.fiedlerVector` characterizes the
-  second smallest eigenvalue as the least Rayleigh quotient orthogonal to constants for a
-  connected graph on at least two vertices. The statement makes no claim about the balance or
-  output of the sign partition.
+  semidefinite, although its smallest-eigenvalue statement and Exercise 14.11 use the positive sign.
+* **§14.6.3, Fiedler vector** (scope). `SaadSparse.Chapter14.fiedlerVector` characterizes the second
+  smallest eigenvalue as the least Rayleigh quotient orthogonal to constants for a connected graph
+  on at least two vertices. The statement makes no claim about the balance or output of the sign
+  partition.
 * **Definitions 14.13–14.15** (domain). `SaadSparse.Chapter14.IsMap` and
-  `SaadSparse.Chapter14.IsProperMap` permit arbitrary families of subsets of a finite vertex
-  set. `SaadSparse.Chapter14.definition_14_14` uses open balls for strict interior, and the
-  equivalence with topological interiors of closed balls is stated for nonzero radii.
+  `SaadSparse.Chapter14.IsProperMap` permit arbitrary families of subsets of a finite vertex set.
+  `SaadSparse.Chapter14.definition_14_14` uses open balls for strict interior, and the equivalence
+  with topological interiors of closed balls is stated for nonzero radii.
   `SaadSparse.Chapter14.definition_14_15` constructs a loopless graph for all $\alpha$ and ball
-  families. The source assumes $\alpha\ge1$ and $k$-ply data and leaves distinctness implicit in
-  the edge display.
+  families. The source assumes $\alpha\ge1$ and $k$-ply data and leaves distinctness implicit in the
+  edge display.
 
 ## Not formalized
 
@@ -2021,21 +2003,21 @@ item.
 * **The difference between Algorithms 1.1 and 1.2 in floating-point arithmetic.** It belongs to a
   floating-point layer.
 * **Algorithm 1.3, the step-by-step program.** The declaration states the final factorization.
-* **§1.8.3, the spectra of the $2 \times 2$ real Schur blocks.** The theorem records only the
-  block sizes and the vanishing entries below the blocks.
+* **§1.8.3, the spectra of the $2 \times 2$ real Schur blocks.** The theorem records only the block
+  sizes and the vanishing entries below the blocks.
 * **Theorem 1.11, the value of the sum.** The surface states summability and nonsingularity
   separately. The real-matrix identity is available as
   `Matrix.hasSum_pow_inv_one_sub_of_complexSpectralRadius_lt_one`.
 * **Equation (1.35), the lower bound.** The surface proves the upper bound in
   `SaadSparse.Chapter01.numericalRadius_le_l2_opNorm`.
-* **Definition 1.23, strict positivity and negativity.** The declaration gives the weak order
-  and the corresponding weak sign conditions.
-* **Problem P-1.28, the entrywise comparison of the Gram matrices.** The surface states the
-  norm comparison.
+* **Definition 1.23, strict positivity and negativity.** The declaration gives the weak order and
+  the corresponding weak sign conditions.
+* **Problem P-1.28, the entrywise comparison of the Gram matrices.** The surface states the norm
+  comparison.
 * **Equation (1.47).** The Neumann series identity is available as
   `Matrix.hasSum_pow_inv_one_sub_of_complexSpectralRadius_lt_one`.
-* **Problem P-1.18, ordinary Hermitian symmetry.** The declarations give the conclusions for
-  the $B$-form only.
+* **Problem P-1.18, ordinary Hermitian symmetry.** The declarations give the conclusions for the
+  $B$-form only.
 * **Problem P-1.33.** The answer is a counterexample, not a theorem:
   $\begin{bmatrix} 1 & -2 \\ -2 & 1 \end{bmatrix}$ satisfies the clauses (1)–(3) of Definition 1.30,
   and its inverse is entrywise negative.
@@ -2080,8 +2062,8 @@ item.
 **Chapter 4.**
 
 * **Algorithm 4.1 with overlapping blocks.** The book proves no theorem about the overlapping case.
-* **Theorem 4.9 for irreducible column diagonal dominance.** The irreducible case is stated with
-  the row sums used in the proof of the book.
+* **Theorem 4.9 for irreducible column diagonal dominance.** The irreducible case is stated with the
+  row sums used in the proof of the book.
 * **The convergence factor of §4.2.1 for a general $d_0$.** The book derives it heuristically from
   the Jordan form.
 * **§4.3, the optimal parameter $r$, the cyclic parameter sequences, and the comparison of ADI with

@@ -42,7 +42,8 @@ spaces use. Theorem 2.19 also appears as Theorem 8.2.7 of [han2009theoretical].
   $R(A)$ is closed.
 * `LinearPMap.IsClosed.range_eq_top_iff_exists_norm_le_norm_strongDualAdjoint`: $A$ is onto if and
   only if $\|v\| \le C \|A^* v\|$ on $D(A^*)$.
-* `LinearPMap.IsClosed.range_eq_top_iff_ker_strongDualAdjoint_eq_bot_and_isClosed_range_strongDualAdjoint`:
+*
+  `LinearPMap.IsClosed.range_eq_top_iff_ker_strongDualAdjoint_eq_bot_and_isClosed_range_strongDualAdjoint`:
   $A$ is onto if and only if $A^*$ is injective with closed range.
 * `LinearPMap.IsClosed.range_strongDualAdjoint_eq_top_iff_exists_norm_le_norm`: $A^*$ is onto if and
   only if $\|u\| \le C \|Au\|$ on $D(A)$.

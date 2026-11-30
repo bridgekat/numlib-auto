@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Numlib.Analysis.PDE.Heat.SineSeries
-import Numlib.FiniteDifference.LaxEquivalence
+import Numlib.NumericalAnalysis.FiniteDifference.LaxEquivalence
 
 /-!
 # Atkinson and Han, Section 6.2: The Lax equivalence theorem
@@ -24,9 +24,9 @@ finite sine polynomials (6.2.5) and $L = \nu \, \partial^2 / \partial x^2$ on $V
 well posed with $c_0 = 1$ (Example 6.2.4). The forward scheme is consistent and is stable if and
 only if the mesh ratio $r = \nu \Delta t / \Delta x^2$ satisfies $r \le 1/2$, and the backward
 scheme is consistent and stable for every $r$ (Examples 6.2.8 and 6.2.13, Exercise 6.2.3). The
-abstract results specialize `Numlib.FiniteDifference.LaxEquivalence`, and the example uses
-`Numlib.Analysis.PDE.Heat.SineSeries`, `Numlib.Analysis.Fourier.SineBasis` and
-`Numlib.Analysis.Fourier.OddExtension`.
+abstract results specialize `Numlib.NumericalAnalysis.FiniteDifference.LaxEquivalence`, and the
+example uses `Numlib.Analysis.PDE.Heat.SineSeries`, `Numlib.Analysis.Fourier.Series.SineBasis` and
+`Numlib.Analysis.Fourier.Series.OddExtension`.
 
 ## Main definitions
 
@@ -97,7 +97,8 @@ abstract results specialize `Numlib.FiniteDifference.LaxEquivalence`, and the ex
 ## Implementation notes
 
 * The source allows real or complex scalars. This module takes $V$ over $\mathbb{R}$; the backbone
-  `Numlib.FiniteDifference.LaxEquivalence` has the same results over any `RCLike` field.
+  `Numlib.NumericalAnalysis.FiniteDifference.LaxEquivalence` has the same results over any `RCLike`
+  field.
 * The operator $L : V_0 \subseteq V \to V$ is a `LinearPMap`, `L : V →ₗ.[ℝ] V`, with
   `Dense (L.domain : Set V)`, as for the closed operators of Section 8.2.
 * Definition 6.2.1 is a limit of the difference quotient $(u(s) - u(t))/(s - t)$ as $s \to t$ within
@@ -122,25 +123,23 @@ abstract results specialize `Numlib.FiniteDifference.LaxEquivalence`, and the ex
 ## Deviations from the source
 
 * **Definition 6.2.7** (reading). The truncation error is tested only at the $t \in [0, T]$ with
-  $t + \Delta t \le T$, where the solution operators are determined. Any dense set of
-  initial values suffices in place of a dense linear subspace. See
-  `AtkinsonHan.Chapter06.IsConsistent`.
+  $t + \Delta t \le T$, where the solution operators are determined. Any dense set of initial values
+  suffices in place of a dense linear subspace. See `AtkinsonHan.Chapter06.IsConsistent`.
 * **Definition 6.2.9** (reading). The limit is taken along every pair of sequences
   $(\Delta t_i, m_i)$ with $\Delta t_i \to 0$ and $m_i \Delta t_i \to t$, restricted to
   $m_i \Delta t_i \le T$. See `AtkinsonHan.Chapter06.IsConvergent`.
 * **Proposition 6.2.6** (reading). The statement assumes well-posedness on every horizon $T' \le T$,
   not only on $T$. See `AtkinsonHan.Chapter06.proposition_6_2_6`.
-* **Theorem 6.2.11** (reading). The statement takes the uniform bound
-  $\|C(\Delta t)\| \le c_1$ as an argument. The source explicitly assumes this bound
-  when introducing the family, before stating the theorem. See
-  `AtkinsonHan.Chapter06.theorem_6_2_11`.
-* **Corollary 6.2.12** (correction and scope). The source prints the same constant $c$
-  for the local and global bounds. The estimate takes a bound $M_0$ on the powers as
-  a hypothesis and has the factor $M_0 t c$ in the global error. It applies at one
-  fixed step size to any initial value satisfying the local bound.
-* **Example 6.2.8** (scope). The stencil definitions extend to arbitrary real parameters
-  using totalized division, square root and, for the backward scheme, inversion. The
-  local error estimates replace Taylor remainder notation with explicit sine-series bounds.
+* **Theorem 6.2.11** (reading). The statement takes the uniform bound $\|C(\Delta t)\| \le c_1$ as
+  an argument. The source explicitly assumes this bound when introducing the family, before stating
+  the theorem. See `AtkinsonHan.Chapter06.theorem_6_2_11`.
+* **Corollary 6.2.12** (correction and scope). The source prints the same constant $c$ for the local
+  and global bounds. The estimate takes a bound $M_0$ on the powers as a hypothesis and has the
+  factor $M_0 t c$ in the global error. It applies at one fixed step size to any initial value
+  satisfying the local bound.
+* **Example 6.2.8** (scope). The stencil definitions extend to arbitrary real parameters using
+  totalized division, square root and, for the backward scheme, inversion. The local error estimates
+  replace Taylor remainder notation with explicit sine-series bounds.
 * **Exercise 6.2.3** (correction). The equality $\|C(\Delta t)\| = |1 - 2r| + 2r$ needs a small
   space step; the library assumes $\Delta x < \pi/2$. See
   `AtkinsonHan.Chapter06.norm_forwardScheme_eq`.

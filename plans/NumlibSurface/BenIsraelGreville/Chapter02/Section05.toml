@@ -101,10 +101,6 @@ id = 'theorem_11_path'
 source = 'Ben-Israel and Greville, Ch. 2, Theorem 11, equation (53), one loop'
 
 [[node]]
-id = "theorem_11_rectifiable"
-source = "Ben-Israel and Greville, Chapter 2, Theorem 11, equation (53), customarily oriented rectifiable Jordan boundaries"
-
-[[node]]
 id = "theorem_11_homological"
 source = "Ben-Israel and Greville, Chapter 2, Theorem 11, equation (53), arbitrary open domains and total winding"
 

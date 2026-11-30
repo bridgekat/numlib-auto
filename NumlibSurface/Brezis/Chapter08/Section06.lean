@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Variational.EllipticInterval.SturmLiouville
+import Numlib.Analysis.PDE.Elliptic.EllipticInterval.SturmLiouville
 import NumlibSurface.Brezis.Chapter08.Section05
 
 /-!
@@ -21,8 +21,9 @@ are $e_n(x) = \sqrt2 \sin(n\pi x)$ with $\lambda_n = n^2\pi^2$, $n \ge 1$. Remar
 solution operator of the problem on $\mathbb{R}$ of Example 8 is bounded and self-adjoint but not
 compact.
 
-The proofs specialize the backbone module `Numlib.Variational.EllipticInterval.SturmLiouville` and
-the spectral theorem `ContinuousLinearMap.IsSymmetric.eigenvectorHilbertBasis` of chapter 6.
+The proofs specialize the backbone module
+`Numlib.Analysis.PDE.Elliptic.EllipticInterval.SturmLiouville` and the spectral theorem
+`ContinuousLinearMap.IsSymmetric.eigenvectorHilbertBasis` of chapter 6.
 
 ## Main results
 
@@ -65,7 +66,7 @@ the spectral theorem `ContinuousLinearMap.IsSymmetric.eigenvectorHilbertBasis` o
   $v'$ to $\mathbb{R}$ (`v.shift.extend`), as in Section 8.4.
 * The sines of the Example are indexed from $0$: $\sqrt2 \sin(n\pi x)$ for $n \ge 1$ is
   `sinUnitFun (n - 1)`, and the Hilbert basis is `sinBasisUnit`, of the module
-  `Numlib.Analysis.Fourier.SineBasis`.
+  `Numlib.Analysis.Fourier.Series.SineBasis`.
 
 ## Implementation notes
 
@@ -77,11 +78,10 @@ the spectral theorem `ContinuousLinearMap.IsSymmetric.eigenvectorHilbertBasis` o
 
 ## Deviations from the source
 
-* **Sine example** (generalization and reading). The differential equation for the sine
-  extensions holds on the line. The library identifies the range and injectivity of the
-  abstract eigenvalue enumeration, and gives a converse for nonzero classical eigenfunctions.
-  See `Brezis.Chapter08.sineEigenfunctions` and
-  `Brezis.Chapter08.sineEigenfunctions_classical`.
+* **Sine example** (generalization and reading). The differential equation for the sine extensions
+  holds on the line. The library identifies the range and injectivity of the abstract eigenvalue
+  enumeration, and gives a converse for nonzero classical eigenfunctions. See
+  `Brezis.Chapter08.sineEigenfunctions` and `Brezis.Chapter08.sineEigenfunctions_classical`.
 
 ## Not formalized
 
@@ -234,7 +234,7 @@ are eigenvectors of the solution operator $T$ of $-u''$ with Dirichlet condition
 $$Ts_n = \frac{1}{(n + 1)^2\pi^2} s_n.$$
 
 The Hilbert basis is `sinBasisUnit`. It is obtained from the cosine basis of
-`Numlib.Analysis.Fourier.CosineBasis` by multiplication with a sine, not from the abstract
+`Numlib.Analysis.Fourier.Series.CosineBasis` by multiplication with a sine, not from the abstract
 spectral theorem. The operator $T$ is `EllipticInterval.SturmLiouville.solutionOperator` for
 `EllipticInterval.SturmLiouville.hypotheses_one_zero`. -/
 theorem sineEigenfunctions_hilbertBasis :

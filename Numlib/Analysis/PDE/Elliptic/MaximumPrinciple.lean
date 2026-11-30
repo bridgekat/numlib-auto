@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Matrix.Order
-import Numlib.Analysis.Calculus.DerivativeTest.Laplacian
+import Numlib.Analysis.Calculus.Deriv.DerivativeTest.Laplacian
 import Numlib.Analysis.PDE.Elliptic.Dirichlet
 
 /-!
@@ -1086,7 +1086,8 @@ end General
 The proof of Theorem 8.1 of Gilbarg and Trudinger tests the equation with $v = (u - l)^+$ for a
 constant $l \ge 0$. This is a Lipschitz function of $u$, but not a $C^1$ function, so the chain rule
 of Proposition 9.5 of [brezis2011functional] does not apply to it directly. The positive part of
-`Numlib.Analysis.Sobolev.Calculus` (`HasWeakIteratedLineDerivOn.posPart`, through the $C^1$
+`Numlib.Analysis.Sobolev.WeakDeriv.Calculus` (`HasWeakIteratedLineDerivOn.posPart`, through the
+$C^1$
 approximations $G_\varepsilon(s) = \sqrt{(\max\{s, 0\})^2 + \varepsilon^2} - \varepsilon$) applies
 after the affine shift $t \mapsto t - l$, which the chain rule covers. The same two shifts show that
 the weak gradient vanishes on a level set (Lemma 7.7 of Gilbarg and Trudinger). Because of this, the

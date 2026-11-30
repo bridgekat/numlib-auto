@@ -1,7 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter03'
-
-[[node]]
-id = 'stokesCellMomentum_eq_zero_of_q1_pzero'
-
-[[node]]
-id = 'exists_stokesRectangleQ1PZeroCellData'

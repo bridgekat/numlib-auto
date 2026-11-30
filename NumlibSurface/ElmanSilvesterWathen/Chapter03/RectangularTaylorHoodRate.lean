@@ -2,11 +2,17 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Variational.StabilizedGalerkin
+import Numlib.Analysis.Variational.Galerkin.Stabilized.StabilizedGalerkin
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinForms
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.RectangularQ2Q1Approximation
 
-/-! # The enclosed rectangular Taylor–Hood a priori estimate -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: The enclosed rectangular Taylor–Hood a priori estimate
+
+This module accompanies Chapter 3 of [elman2014finite]. for homogeneous enclosed flow, given a
+positive uniform pressure inf–sup constant. The conforming physical Taylor–Hood solution exists
+uniquely, and its error is second order in the velocity gradient and the mean-zero pressure.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

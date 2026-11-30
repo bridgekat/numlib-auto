@@ -1,4 +1,4 @@
-import Numlib.Eigen.Normal
+import Numlib.Analysis.Normed.Operator.Spectrum.Normal
 import Numlib.LinearAlgebra.Matrix.PosDef
 
 /-!

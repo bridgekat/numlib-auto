@@ -3,10 +3,15 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Numlib.Analysis.Sobolev.EmbeddingDomain
+import Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 
-/-! # Failure of a uniform mixed Poincaré constant on the smooth unit disk -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Failure of a uniform mixed Poincaré constant on the smooth unit disk
+
+This module accompanies Chapter 1 of [elman2014finite]. The smooth unit disk used to test the
+mixed-boundary constant.
+-/
 
 open Filter MeasureTheory Metric Set SobolevMultiIndex TopologicalSpace
 open scoped ContDiff ENNReal InnerProductSpace RealInnerProductSpace

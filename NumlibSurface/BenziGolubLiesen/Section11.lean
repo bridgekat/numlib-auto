@@ -2,18 +2,19 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.Tactic.NoncommRing
-import Numlib.DomainDecomposition.LocalResidual
+import Numlib.NumericalAnalysis.PDE.DomainDecomposition.LocalResidual
 import NumlibSurface.BenziGolubLiesen.Section01
 
 /-!
 # Benzi, Golub and Liesen, Section 11: Multilevel methods
 
-Section 11 of [benzi2005numerical] applies multilevel methods to coupled saddle-point systems.
-With restriction $R$, prolongation $P$ and coarse solver $D$, the coarse correction adds
-$\alpha PDR(b-Ax)$ to the iterate between two smoothing sweeps. The coarse operator can come
-from rediscretization or be constructed as $RAP$. Local patch solves give additive and
-multiplicative Vanka smoothing and two-level Schwarz corrections. The proofs use
-`Numlib.Multigrid.ResidualCycle` and `Numlib.DomainDecomposition.LocalResidual`.
+Section 11 of [benzi2005numerical] applies multilevel methods to coupled saddle-point systems. With
+restriction $R$, prolongation $P$ and coarse solver $D$, the coarse correction adds
+$\alpha PDR(b-Ax)$ to the iterate between two smoothing sweeps. The coarse operator can come from
+rediscretization or be constructed as $RAP$. Local patch solves give additive and multiplicative
+Vanka smoothing and two-level Schwarz corrections. The proofs use
+`Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ResidualCycle` and
+`Numlib.NumericalAnalysis.PDE.DomainDecomposition.LocalResidual`.
 
 ## Main definitions
 
@@ -35,39 +36,39 @@ multiplicative Vanka smoothing and two-level Schwarz corrections. The proofs use
 * Section 11.1, `BenziGolubLiesen.galerkinCoarseMatrix_isSymm`: $RAR^T$ preserves symmetry.
 * Section 11.1, `BenziGolubLiesen.galerkinCoarseMatrix_saddlePoint`: block-diagonal transfers
   preserve the unstabilized saddle block form.
-* Section 11.1, `BenziGolubLiesen.twoGridCycle_error`: the error operator is the product of
-  the post-smoothing, coarse-correction and pre-smoothing error maps.
-* Section 11.1, `BenziGolubLiesen.pairedSmootherCycleMatrix_isSymm`: paired transpose
-  smoothing responses and a symmetric coarse response preserve symmetry of the cycle response.
-* Section 11.1, `BenziGolubLiesen.twoGridCycle_eq_vCycle`: using one recursive cycle as the
-  coarse solver yields a V-cycle.
-* Section 11.1, `BenziGolubLiesen.distributiveRelaxation_limit_solves`: a convergent
-  distributive iteration with invertible distribution and splitting matrices has a solution limit.
+* Section 11.1, `BenziGolubLiesen.twoGridCycle_error`: the error operator is the product of the
+  post-smoothing, coarse-correction and pre-smoothing error maps.
+* Section 11.1, `BenziGolubLiesen.pairedSmootherCycleMatrix_isSymm`: paired transpose smoothing
+  responses and a symmetric coarse response preserve symmetry of the cycle response.
+* Section 11.1, `BenziGolubLiesen.twoGridCycle_eq_vCycle`: using one recursive cycle as the coarse
+  solver yields a V-cycle.
+* Section 11.1, `BenziGolubLiesen.distributiveRelaxation_limit_solves`: a convergent distributive
+  iteration with invertible distribution and splitting matrices has a solution limit.
 * Section 11.1, `BenziGolubLiesen.distributiveTransform_mul`: a block triangular distribution
   transforms the lower-right block to the Schur complement times the pressure scaling.
-* Equation (10.18), `BenziGolubLiesen.braessSarazinStep_eq_eq10_18`: the constraint-type
-  correction solves the block splitting equation.
+* Equation (10.18), `BenziGolubLiesen.braessSarazinStep_eq_eq10_18`: the constraint-type correction
+  solves the block splitting equation.
 
 ## Implementation notes
 
 * The vectors are real-valued functions on finite index types in the matrix formulas. The linear
   two-level algebra works with independent restriction and prolongation and does not require
   coercivity. Rediscretization corresponds to choosing a coarse operator independently of $RAP$.
-* The matrix inverse is Mathlib's nonsingular inverse, equal to zero on singular square matrices.
-  A claim about an exact solve assumes nonsingularity of the corresponding matrix.
+* The matrix inverse is Mathlib's nonsingular inverse, equal to zero on singular square matrices. A
+  claim about an exact solve assumes nonsingularity of the corresponding matrix.
 
 ## Deviations from the source
 
 * **Two-grid procedure** (reading). The six listed steps are a linear residual-correction scheme,
   called FAS in the survey; the formal cycle takes fixed damping and linear responses.
-* **Limit of (11.1)** (reading). The limit solves the system; a formula using
-  $\mathcal{A}^{-1}$ additionally requires that $\mathcal{A}$ is nonsingular.
-* **Pressure-scaled distribution** (reading). The printed $M=-BA^{-1}B^TQ$ is for $C=0$;
-  retaining $C$ gives $M=(-BA^{-1}B^T-C)Q$.
-* **Smoothers and patch corrections** (reading). Matrix formulas use total inverses.
-  Vanka uses exact principal-patch responses when the patch matrices are invertible, with
-  fixed weights and a supplied sweep order. The two-level additive formula accepts arbitrary
-  linear local and coarse responses.
+* **Limit of (11.1)** (reading). The limit solves the system; a formula using $\mathcal{A}^{-1}$
+  additionally requires that $\mathcal{A}$ is nonsingular.
+* **Pressure-scaled distribution** (reading). The printed $M=-BA^{-1}B^TQ$ is for $C=0$; retaining
+  $C$ gives $M=(-BA^{-1}B^T-C)Q$.
+* **Smoothers and patch corrections** (reading). Matrix formulas use total inverses. Vanka uses
+  exact principal-patch responses when the patch matrices are invertible, with fixed weights and a
+  supplied sweep order. The two-level additive formula accepts arbitrary linear local and coarse
+  responses.
 * **Hybrid additive-local/coarse correction** (reading). The coarse update in this realization is
   applied after, and to the residual left by, the additive local update.
 

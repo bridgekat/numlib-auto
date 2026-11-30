@@ -3,22 +3,22 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
-import Numlib.Eigen.Inertia
-import Numlib.Krylov.Convergence.GMRES.BlockBound
-import Numlib.Krylov.Convergence.Polynomial
-import Numlib.Krylov.Lanczos
-import Numlib.Krylov.Preconditioned
+import Numlib.LinearAlgebra.Eigenspace.Inertia
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.GMRES.BlockBound
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.Polynomial
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
 import Numlib.LinearAlgebra.Matrix.LeastSquares
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.DirectFactorization
-import Numlib.Stationary.SaddleUzawa
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SaddleUzawa
 
 /-!
 # Elman, Silvester and Wathen, Section 4.1: The preconditioned MINRES method
 
-The Stokes saddle matrix has a symmetric block factorization. MINRES for this system
-minimizes the Euclidean residual norm or, with positive-definite preconditioning, the
-inverse-preconditioner residual norm [elman2014finite]. Exact Uzawa iteration can be
-expressed as a Richardson step on the pressure Schur complement.
+The Stokes saddle matrix has a symmetric block factorization. MINRES for this system minimizes the
+Euclidean residual norm or, with positive-definite preconditioning, the inverse-preconditioner
+residual norm [elman2014finite]. Exact Uzawa iteration can be expressed as a Richardson step on the
+pressure Schur complement.
 
 ## Main definitions
 
@@ -36,15 +36,15 @@ expressed as a Richardson step on the pressure Schur complement.
   residual minimization in the physical coordinates.
 * `ElmanSilvesterWathen.Chapter04.algorithm_4_1_factored`: the split-coordinate recurrence.
 * `ElmanSilvesterWathen.Chapter04.algorithm_4_1_left`: the left-preconditioned recurrence.
-* `ElmanSilvesterWathen.Chapter04.preconditionedStokesMinRes_correct`: weighted minimization
-  and the recurrence residual norm, including terminal QR breakdown.
-* `ElmanSilvesterWathen.Chapter04.stokesUzawaStep_snd`: the pressure step is Richardson iteration
-  on the pressure Schur complement.
+* `ElmanSilvesterWathen.Chapter04.preconditionedStokesMinRes_correct`: weighted minimization and the
+  recurrence residual norm, including terminal QR breakdown.
+* `ElmanSilvesterWathen.Chapter04.stokesUzawaStep_snd`: the pressure step is Richardson iteration on
+  the pressure Schur complement.
 
-## Further results
+## Implementation notes
 
-* `Chapter04.StokesMinresInertia` gives the exact block sign counts and the
-  nonzero-spectrum MINRES bound for consistent systems.
+* `Chapter04.StokesMinresInertia` gives the exact block sign counts and the nonzero-spectrum MINRES
+  bound for consistent systems.
 
 ## Not formalized
 
@@ -272,6 +272,7 @@ application. The expression is a norm when the inverse is positive definite. -/
 noncomputable def inverseNorm (P : E →ₗ[ℝ] E) (v : E) : ℝ :=
   Real.sqrt (inner ℝ v (P v))
 
+/-- The inverse norm of the identity operator is one. -/
 theorem inverseNorm_id (v : E) : inverseNorm LinearMap.id v = ‖v‖ := by
   rw [inverseNorm, LinearMap.id_apply, real_inner_self_eq_norm_sq, Real.sqrt_sq (norm_nonneg _)]
 
@@ -345,12 +346,15 @@ noncomputable def run (K P : E →ₗ[ℝ] E) (b x₀ : E) : ℕ → State E
   | 0 => init K P b x₀
   | k + 1 => step K P (run K P b x₀ k)
 
+/-- The algorithm run at the next index is obtained by applying one step to the current run. -/
 theorem run_succ (K P : E →ₗ[ℝ] E) (b x₀ : E) (k : ℕ) :
     run K P b x₀ (k + 1) = step K P (run K P b x₀ k) := rfl
 
+/-- Once the iteration is stopped, its next step leaves the state unchanged. -/
 theorem step_of_stopped (K P : E →ₗ[ℝ] E) (st : State E) (h : st.stop ≠ none) :
     step K P st = st := by simp [step, h]
 
+/-- For a live iteration state, one algorithm step follows the specified update rule. -/
 theorem step_of_live (K P : E →ₗ[ℝ] E) (st : State E)
     (hs : st.stop = none) (hγ : st.gamma ≠ 0)
     (hρ : (nextColumn K P st).qr.diagonal ≠ 0) :
@@ -413,6 +417,7 @@ theorem step_map (st : State E) :
   simp only [hs, hγ, hρ]
   split_ifs <;> first | rfl | exact finish_map f g st _
 
+/-- Mapping an algorithm state commutes with running the iteration. -/
 theorem run_map (b x₀ : E) (k : ℕ) :
     (run K P b x₀ k).map f g = run K' P' (f b) (g x₀) k := by
   induction k with

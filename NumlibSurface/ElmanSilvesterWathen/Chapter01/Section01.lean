@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.CurvilinearLaplacian
-import Numlib.Analysis.Fourier.QuadraticSineSeries
+import Numlib.Analysis.Calculus.VectorField.CurvilinearLaplacian
+import Numlib.Analysis.Fourier.Series.QuadraticSineSeries
 import NumlibSurface.ElmanSilvesterWathen.Introduction
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
@@ -12,18 +12,18 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
-# Poisson reference problems
+# Elman, Silvester and Wathen, Section 1.1: Reference problems
 
-Chapter 1 of [elman2014finite] uses a square and a nonconvex L-shaped domain for its
-Dirichlet reference problems. A general Poisson boundary condition combines the function
-value and the outward normal derivative. The test problems in this section include a
-sine series for the unit source on the square, a rational harmonic function on the square,
-and a fractional-power corner profile on the L-shaped domain.
+Chapter 1 of [elman2014finite] uses a square and a nonconvex L-shaped domain for its Dirichlet
+reference problems. A general Poisson boundary condition combines the function value and the outward
+normal derivative. The test problems in this section include a sine series for the unit source on
+the square, a rational harmonic function on the square, and a fractional-power corner profile on the
+L-shaped domain.
 
 ## Deviations from the source
 
-* **Example 1.1.3** (reading). The continuous Dirichlet condition uses the analytic trace.
-  The source uses its interpolant for the discrete problem. See
+* **Example 1.1.3** (reading). The continuous Dirichlet condition uses the analytic trace. The
+  source uses its interpolant for the discrete problem. See
   `ElmanSilvesterWathen.Chapter01.example_1_1_3`.
 
 ## Not formalized

@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Duality.Relint
-import Numlib.Analysis.Convex.Helly
+import Numlib.Analysis.Convex.Set.Helly
 import Numlib.Analysis.Convex.Extremum.Minimum
 
 /-!
@@ -228,7 +228,7 @@ $$f_i(x) < 0 \text{ for all } i \quad \text{and} \quad b_j(x) \le 0 \text{ for a
 Then there is a Kuhn–Tucker vector $(\lambda, \mu)$.
 
 This is Theorem 28.2 of [rockafellar1970convex]. The proof applies the theorem of the
-alternative of `Numlib.Analysis.Convex.Helly` to the system $f_0(x) - \alpha < 0$, $f_i(x) < 0$,
+alternative of `Numlib.Analysis.Convex.Set.Helly` to the system $f_0(x) - \alpha < 0$, $f_i(x) < 0$,
 $b_j(x) \le 0$, where $\alpha$ is the optimal value. -/
 theorem exists_isKuhnTuckerVector_of_slater (hf₀ : ConvexFn f₀) (hp₀ : ProperConvex f₀)
     (hf : ∀ i, ConvexFn (f i)) (hp : ∀ i, ProperConvex (f i))

@@ -3,16 +3,16 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinForms
-import Numlib.Variational.MixedGalerkin
+import Numlib.Analysis.Variational.Galerkin.Mixed.MixedGalerkin
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedStability
 
 /-!
-# Navier–Stokes Galerkin approximation at fixed viscosity
+# Elman, Silvester and Wathen, Chapter 8: Navier–Stokes Galerkin approximation at fixed viscosity
 
-Discrete pressure inf–sup and conforming density give a bounded
-continuous Stokes inverse and stable discrete Stokes restrictions.
-The compact convective derivative then gives local uniqueness, eventual
-discrete nonsingularity, and quasi-optimal approximation.
+Discrete pressure inf–sup and conforming density give a bounded continuous Stokes inverse and stable
+discrete Stokes restrictions. The compact convective derivative then gives local uniqueness,
+eventual discrete nonsingularity, and quasi-optimal approximation. This material accompanies Chapter
+8 of [elman2014finite].
 -/
 
 open Filter TopologicalSpace MeasureTheory Module

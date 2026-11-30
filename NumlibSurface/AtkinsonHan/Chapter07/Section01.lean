@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.Deriv.Abs
-import Numlib.Analysis.Sobolev.Mollification
-import Numlib.Analysis.Sobolev.MultiIndex
-import Numlib.Analysis.Sobolev.Triangulation
+import Numlib.Analysis.Sobolev.Density.Mollification
+import Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex
+import Numlib.Analysis.Sobolev.Domain.Triangulation
 
 /-!
 # Atkinson and Han, Section 7.1: Weak derivatives
@@ -24,8 +24,8 @@ a jump has no weak derivative (Example 7.1.7), and a continuous piecewise $C^1$ 
 piecewise derivative as weak derivative (Example 7.1.8). Example 7.1.9 treats piecewise smooth
 functions on a triangulated plane domain.
 
-The proofs specialize `Numlib.Analysis.Sobolev.MultiIndex`, `Numlib.Analysis.Sobolev.Mollification`
-and `Numlib.Analysis.Sobolev.Triangulation`.
+The proofs specialize `Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex`,
+`Numlib.Analysis.Sobolev.Density.Mollification` and `Numlib.Analysis.Sobolev.Domain.Triangulation`.
 
 ## Main definitions
 
@@ -98,14 +98,13 @@ formula.
 
 ## Deviations from the source
 
-* **Definition 7.1.1** (scope). The locally integrable predicate allows all extended
-  nonnegative exponents. The source specifies $1 \le p < \infty$.
-* **Definition 7.1.3, Lemmas 7.1.4–7.1.5 and Proposition 7.1.10** (scope). The first
-  formulation uses a multilinear weak derivative of a given order. The multi-index
-  predicate gives the scalar derivative in the source. The predicates allow an empty
-  open set.
-* **Proposition 7.1.11** (scope). There is a separate multiplication rule for a smooth
-  factor, stated without the conjugate-exponent hypotheses.
+* **Definition 7.1.1** (scope). The locally integrable predicate allows all extended nonnegative
+  exponents. The source specifies $1 \le p < \infty$.
+* **Definition 7.1.3, Lemmas 7.1.4–7.1.5 and Proposition 7.1.10** (scope). The first formulation
+  uses a multilinear weak derivative of a given order. The multi-index predicate gives the scalar
+  derivative in the source. The predicates allow an empty open set.
+* **Proposition 7.1.11** (scope). There is a separate multiplication rule for a smooth factor,
+  stated without the conjugate-exponent hypotheses.
 * **Proposition 7.1.12** (generalization). The source assumes $v \in W^{1,p}(\Omega)$ and concludes
   for every first-order derivative. The library assumes $v, \partial^\alpha v \in L^p(\Omega)$ for
   one $\alpha$ with $|\alpha| = 1$ and concludes for that $\alpha$. See

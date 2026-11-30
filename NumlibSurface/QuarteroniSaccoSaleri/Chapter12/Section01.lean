@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Numlib.Analysis.Calculus.ContDiffOnIcc
+import Numlib.Analysis.Calculus.ContDiff.ContDiffOnIcc
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 12.1: A Model Problem
@@ -65,7 +65,8 @@ proof here goes the other way. It differentiates $v(x) = \int_0^1 G(x, s) f(s)\,
 splitting the integral at the kink $s = x$ of $G$: $v(x) = (1 - x) \int_0^x s f(s)\, ds + x \int_x^1
 (1 - s) f(s)\, ds$. Two $C^2$ solutions agree, because their difference has zero second derivative
 and vanishes at both ends. Formula (12.3) combines the two facts. The general calculus lemmas that
-the argument needs and Mathlib does not state are in `Numlib.Analysis.Calculus.ContDiffOnIcc`.
+the argument needs and Mathlib does not state are in
+`Numlib.Analysis.Calculus.ContDiff.ContDiffOnIcc`.
 
 ## Conventions
 
@@ -77,12 +78,12 @@ the argument needs and Mathlib does not state are in `Numlib.Analysis.Calculus.C
 
 ## Deviations from the source
 
-* **Equation (12.4) and the Green's function properties** (generalization). The piecewise
-  formula extends to all real arguments, with the same two branches. The symmetry and continuity
+* **Equation (12.4) and the Green's function properties** (generalization). The piecewise formula
+  extends to all real arguments, with the same two branches. The symmetry and continuity
   declarations apply on the whole plane, and the endpoint values are stated on the corresponding
   half-lines.
-* **Equation (12.5)** (generalization). `equation_12_5_of_forall_le` replaces the maximum of
-  $|f|$ with any uniform bound $M$ on $[0,1]$ and gives the pointwise estimate $|u(x)|\leq M/8$.
+* **Equation (12.5)** (generalization). `equation_12_5_of_forall_le` replaces the maximum of $|f|$
+  with any uniform bound $M$ on $[0,1]$ and gives the pointwise estimate $|u(x)|\leq M/8$.
 * **Equation (12.5)** (reading). The source writes $f \in C^0(0, 1)$; continuity on the closed
   interval $[0, 1]$ is assumed throughout. See `QuarteroniSaccoSaleri.Chapter12.equation_12_5`.
 -/

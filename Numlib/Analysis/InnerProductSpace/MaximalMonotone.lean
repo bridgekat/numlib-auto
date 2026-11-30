@@ -90,7 +90,8 @@ structure to the other.
   $\operatorname{Re} \langle A v, v \rangle \ge 0$. The proofs are those of the real case, Mathlib's
   adjoint and self-adjointness are over `RCLike`, and the skew-adjoint case
   $\operatorname{Re} \langle A v, v \rangle = 0$ is included. The evolution equation $u' + A u = 0$,
-  which differentiates in time, is in `Numlib.Analysis.ODE.HilleYosida`, over $\mathbb{R}$.
+  which differentiates in time, is in `Numlib.Analysis.Normed.Operator.Unbounded.HilleYosida`, over
+  $\mathbb{R}$.
 * The operator $I + \lambda A$ of the source is `LinearMap.id +ᵥ ((λ : 𝕜) • A)`, whose domain is
   `A.domain` by definition. `LinearPMap.IsMaximalMonotone.range_id_vadd_eq_top` states the range
   condition in this form.

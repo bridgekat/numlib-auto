@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Data.List.MinMax
-import Numlib.LinearAlgebra.Matrix.SchurComplement
+import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 import Numlib.LinearAlgebra.Sparse.Fill
 import Numlib.LinearAlgebra.Sparse.Reordering
 import NumlibSurface.GolubVanLoan.Chapter04.Section02
@@ -26,8 +26,8 @@ contains the seminormal equations of §11.1.8, the row-by-row Givens QR factoriz
 the structural-symmetry remark of §11.1.9 in its symbolic reading, with a counterexample to the
 literal one.
 
-The proofs use the Schur complement of `Numlib.LinearAlgebra.Matrix.SchurComplement`, the sparsity
-patterns and the symbolic fill of `Numlib.LinearAlgebra.Sparse.Fill` and
+The proofs use the Schur complement of `Numlib.LinearAlgebra.Matrix.Block.SchurComplement`, the
+sparsity patterns and the symbolic fill of `Numlib.LinearAlgebra.Sparse.Fill` and
 `Numlib.LinearAlgebra.Sparse.Reordering`, the Cholesky results of §4.2 and the Givens QR
 factorization of §5.2.
 
@@ -90,8 +90,8 @@ factorization of §5.2.
 
 * Matrices are real, `Matrix (Fin n) (Fin n) ℝ`, with 0-based indices: the source's $a_{ij}$,
   $i, j = 1{:}n$, is `A (i - 1) (j - 1)`.
-* The row permutation $P = I_n(p, :)$ acts as `A.submatrix p p`, which is $PAP^T$, and $Pv$ for
-  a vector $v$ is `v ∘ p`.
+* The row permutation $P = I_n(p, :)$ acts as `A.submatrix p p`, which is $PAP^T$, and $Pv$ for a
+  vector $v$ is `v ∘ p`.
 * The lower Cholesky factor $G$ of the source, with $A = GG^T$, is $H^T$ for the backbone's
   `Matrix.IsCholesky A H`, where $H$ is upper triangular with positive diagonal and $H^H H = A$.
 
@@ -113,15 +113,14 @@ factorization of §5.2.
   inside each column must increase strictly. See `GolubVanLoan.Chapter11.CompressedColumn`.
 * **Equation (11.1.6)** (reading). When the minimum's set is empty, the index is the diagonal
   position and $i-f_i(A)=0$. See `GolubVanLoan.Chapter11.profileIndex`.
-* **§11.1.8, Sparse QR Challenge** (typo). For $A(:,p)=AP^T$, use $P=I_n(p,:)$, the transpose of
-  the printed $I_n(:,p)$. See `GolubVanLoan.Chapter11.seminormal_cholesky` and
+* **§11.1.8, Sparse QR Challenge** (typo). For $A(:,p)=AP^T$, use $P=I_n(p,:)$, the transpose of the
+  printed $I_n(:,p)$. See `GolubVanLoan.Chapter11.seminormal_cholesky` and
   `GolubVanLoan.Chapter11.seminormal_normalEquations`.
 * **Equation (11.1.8)** (correction). The source runs the loop for $k = 1{:}n-2$, which leaves the
   last two columns unfactored; the program runs it for $k = 1{:}n$. See
   `GolubVanLoan.Chapter11.choleskyWithPivoting`.
-* **Formula after Fact 2, §11.1.6** (generalization). The source discusses lower-triangular
-  entries. The formula holds for every pair of indices. See
-  `GolubVanLoan.Chapter11.cholesky_apply_eq`.
+* **Formula after Fact 2, §11.1.6** (generalization). The source discusses lower-triangular entries.
+  The formula holds for every pair of indices. See `GolubVanLoan.Chapter11.cholesky_apply_eq`.
 * **Facts 1–2, §11.1.6** (reading). The source says that $g_{ij}$ is nonzero at the predicted
   positions "assuming no numerical cancellation", which has no exact reading; the theorem states the
   exact converse, that $g_{ij}$ vanishes off the symbolic fill. See

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Tactic.TFAE
 import Numlib.Analysis.Convex.Operations.Basic
-import Numlib.Analysis.Convex.RelativeInterior
+import Numlib.Analysis.Convex.Set.RelativeInterior
 import NumlibSurface.Rockafellar.Common.Euclidean
 import NumlibSurface.Rockafellar.Chapter01.Section01
 
@@ -20,7 +20,8 @@ with $f$ except perhaps on the relative boundary of $\operatorname{dom} f$, that
 $(\operatorname{cl} f)(y)$ is the limit of $f$ along a line segment from a point of
 $\operatorname{ri}(\operatorname{dom} f)$ to $y$, and that above $\inf f$ the level sets
 $\{f \le \alpha\}$ and $\{f < \alpha\}$ have the same closure, relative interior and dimension. The
-proofs specialize `Numlib.Analysis.Convex.Closure` and `Numlib.Analysis.Convex.RelativeInterior`.
+proofs specialize `Numlib.Analysis.Convex.Set.Closure` and
+`Numlib.Analysis.Convex.Set.RelativeInterior`.
 
 All 17 numbered results of §7 are formalized. Three unnumbered claims of the text are also stated:
 the lower semicontinuous hull is the greatest lower semicontinuous minorant
@@ -95,18 +96,18 @@ convex functions are the constants $+\infty$ and $-\infty$ (`Rockafellar.closed_
 ## Deviations from the source
 
 * **Definition of $\operatorname{cl} f$** (generalization). The book defines closure for convex
-  functions and gives the epigraph-closure identity for proper convex functions. The Lean
-  closure extends to arbitrary functions by testing whether the lower semicontinuous hull takes
-  the value $-\infty$. See `ConvexAnalysis.convexCl`.
+  functions and gives the epigraph-closure identity for proper convex functions. The Lean closure
+  extends to arbitrary functions by testing whether the lower semicontinuous hull takes the value
+  $-\infty$. See `ConvexAnalysis.convexCl`.
 * **Closedness of a proper convex function** (generalization). The book states that closedness is
   lower semicontinuity for a proper convex function; convexity is not needed. See
   `Rockafellar.closedConvex_iff_lowerSemicontinuous_of_properConvex`.
 * **Closed improper convex functions** (generalization). The book states that the only closed
   improper convex functions are the constants $+\infty$ and $-\infty$; convexity is not needed. See
   `Rockafellar.closed_improper_eq_const`.
-* **Theorem 7.6, dimension argument** (generalization). The strict sublevel set restricted to
-  the relative interior of the effective domain has the same affine hull as that domain
-  without properness. See `Rockafellar.affineSpan_relint_convexDom_lt`.
+* **Theorem 7.6, dimension argument** (generalization). The strict sublevel set restricted to the
+  relative interior of the effective domain has the same affine hull as that domain without
+  properness. See `Rockafellar.affineSpan_relint_convexDom_lt`.
 -/
 
 open Set Filter Topology

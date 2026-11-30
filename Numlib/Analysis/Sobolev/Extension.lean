@@ -9,7 +9,7 @@ Natural home: `Mathlib.Analysis.Distribution.Sobolev`, beside the material of
 `Numlib/Analysis/Sobolev/Reflection.lean` and `Numlib/Analysis/Sobolev/Chart.lean`.
 Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
 -/
-import Numlib.Analysis.Sobolev.Reflection
+import Numlib.Analysis.Sobolev.Extension.Reflection
 
 /-!
 # The extension operator for an open set of class $C^1$ with bounded boundary
@@ -31,9 +31,10 @@ $Q = \{x : |x'| < 1, |x_N| < 1\}$ onto an open set $U$, and the upper half cylin
 $Q_+ = Q \cap \{x_N > 0\}$ onto $U \cap \Omega$. The cylinder of radius $r$ is
 $Q_r = \{x : |x'| < r, |x_N| < r\}$, and $\sigma$ is the reflection $(x', x_N) \mapsto (x', -x_N)$
 across the hyperplane $x_N = 0$. The proofs use the reflection lemma of
-`Numlib.Analysis.Sobolev.Reflection`, the charts of `Numlib.Analysis.Sobolev.Chart`, the transport
-along diffeomorphisms of `Numlib.Analysis.Sobolev.Calculus`, and the cut-offs and zero extensions of
-`Numlib.Analysis.Sobolev.Cutoff` and `Numlib.Analysis.Sobolev.Operators`.
+`Numlib.Analysis.Sobolev.Extension.Reflection`, the charts of
+`Numlib.Analysis.Sobolev.Domain.Chart`, the transport along diffeomorphisms of
+`Numlib.Analysis.Sobolev.WeakDeriv.Calculus`, and the cut-offs and zero extensions of
+`Numlib.Analysis.Sobolev.WeakDeriv.Cutoff` and `Numlib.Analysis.Sobolev.WeakDeriv.Operators`.
 
 ## Main definitions
 
@@ -1182,7 +1183,7 @@ whose boundary is bounded. Then $\Omega$ is a $W^{1,p}$-extension domain
 (`IsSobolevExtensionDomain`) for every $1 \le p \le \infty$.
 
 This is Theorem 9.7 of [brezis2011functional] in the form of the abstract hypothesis of
-`Numlib.Analysis.Sobolev.Cutoff`. -/
+`Numlib.Analysis.Sobolev.WeakDeriv.Cutoff`. -/
 theorem IsSobolevExtensionDomain.of_isContDiffChartDomain
     (hΩ : IsContDiffChartDomain 1 (Ω : Set (EuclideanSpace ℝ (Fin (d + 1)))))
     (hΓ : Bornology.IsBounded (frontier (Ω : Set (EuclideanSpace ℝ (Fin (d + 1)))))) :

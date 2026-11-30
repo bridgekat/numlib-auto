@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Approximation.Chebyshev
+import Numlib.Approximation.Polynomial.Chebyshev
 import Numlib.Approximation.Interpolation
 
 /-!
@@ -20,8 +20,8 @@ bounds $E_n^*(f)$ from below. Finally, the interpolation error is compared with 
 approximation error through the Lebesgue constant: $\|f - \Pi_n f\|_\infty \le (1 + \Lambda_n)
 E_n^*(f)$.
 
-The proofs specialize `Numlib.Approximation.Chebyshev` on $X = [a, b]$, and the Lebesgue lemma
-`norm_sub_apply_le_of_isIdempotentElem` of `Numlib.Analysis.Normed.Module.BestApprox` for the
+The proofs specialize `Numlib.Approximation.Polynomial.Chebyshev` on $X = [a, b]$, and the Lebesgue
+lemma `norm_sub_apply_le_of_isIdempotentElem` of `Numlib.Analysis.Normed.Module.BestApprox` for the
 interpolation projection `Lagrange.interpolateCLM`.
 
 ## Main definitions
@@ -73,11 +73,11 @@ interpolation projection `Lagrange.interpolateCLM`.
 
 ## Deviations from the source
 
-* **Property 10.1 and its interpolation consequence** (reading). `property_10_1_existsUnique`
-  and `property_10_1_equioscillates` assume $a<b$ and represent polynomials by their
-  restrictions. `property_10_1_interpolates` gives a node in each gap, at which the approximant
-  and $f$ agree. A polynomial of best approximation may have degree strictly below $n$, despite
-  the text's description of the resulting interpolant as degree $n$.
+* **Property 10.1 and its interpolation consequence** (reading). `property_10_1_existsUnique` and
+  `property_10_1_equioscillates` assume $a<b$ and represent polynomials by their restrictions.
+  `property_10_1_interpolates` gives a node in each gap, at which the approximant and $f$ agree. A
+  polynomial of best approximation may have degree strictly below $n$, despite the text's
+  description of the resulting interpolant as degree $n$.
 -/
 
 open Set

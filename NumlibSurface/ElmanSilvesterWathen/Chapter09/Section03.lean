@@ -2,19 +2,24 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.Singular
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 
 /-!
-# Elman, Silvester and Wathen, Section 9.3: Solvers for the discrete equations
+# Elman, Silvester and Wathen, Section 9.3: Performance and analysis
 
-The coefficient map applies the Picard matrix frozen at the current velocity
-to that same iterate. The pressure stabilization is independent of the wind.
-The enclosed-flow algebra uses the Euclidean constant-mode gauge. The projected
-PCD response is defined with an invertible gauge Laplacian, and the transport
-factor is checked under a positive quadratic form on the gauge. The kernel
-condition in (9.68) is membership in the constant-pressure line.
+The coefficient map applies the Picard matrix frozen at the current velocity to that same iterate.
+The pressure stabilization is independent of the wind. The enclosed-flow algebra uses the Euclidean
+constant-mode gauge. The projected PCD response is defined with an invertible gauge Laplacian, and
+the transport factor is checked under a positive quadratic form on the gauge. The kernel condition
+in (9.68) is membership in the constant-pressure line. This material accompanies Chapter 9 of
+[elman2014finite].
+
+## Not formalized
+
+* **Theorem 9.9, physical mesh-uniform PCD estimates.** The spectral annulus requires
+  uniform transport estimates for the auxiliary pressure operators on the chosen meshes.
 -/
 
 namespace ElmanSilvesterWathen.Chapter09
@@ -177,6 +182,8 @@ coefficient vector of the constant pressure mode. -/
 def enclosedPressureGauge (c : m → ℝ) : Submodule ℝ (m → ℝ) :=
   LinearMap.ker (dotProductBilin ℝ ℝ c)
 
+/-- A pressure belongs to the enclosed-domain gauge exactly when its mean over the domain is zero.
+-/
 @[simp] theorem mem_enclosedPressureGauge (c p : m → ℝ) :
     p ∈ enclosedPressureGauge c ↔ c ⬝ᵥ p = 0 := Iff.rfl
 

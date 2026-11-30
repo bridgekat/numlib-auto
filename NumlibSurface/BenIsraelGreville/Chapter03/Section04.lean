@@ -6,7 +6,7 @@ import NumlibSurface.BenIsraelGreville.Chapter03.Section02
 import NumlibSurface.BenIsraelGreville.Chapter01.Section05
 import NumlibSurface.BenIsraelGreville.Chapter02.Section06
 import NumlibSurface.BenIsraelGreville.Chapter02.Section07
-import Numlib.LinearAlgebra.Matrix.Cholesky
+import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
 import Numlib.LinearAlgebra.Matrix.SaddlePoint
 import Mathlib.Analysis.Matrix.Order
 

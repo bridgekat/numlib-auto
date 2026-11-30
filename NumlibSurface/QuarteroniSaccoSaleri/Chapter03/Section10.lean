@@ -17,8 +17,8 @@ of (3.66), which gives Wilkinson's bound $\|\delta A\|_\infty \lesssim n^3 u \rh
 special classes of matrices and for complete pivoting, and the examples that show the role of the
 condition number: a small residual need not mean a small error.
 
-The proofs specialize the backbone modules `Numlib.FloatingPoint.LU` (the backward error of the LU
-solve, `FloatingPoint.exists_roundsLU_solve_eq`, and Wilkinson's normwise bound
+The proofs specialize the backbone modules `Numlib.NumericalAnalysis.FloatingPoint.LU` (the backward
+error of the LU solve, `FloatingPoint.exists_roundsLU_solve_eq`, and Wilkinson's normwise bound
 `FloatingPoint.linfty_opNorm_le_of_roundsLU_solve`) and `Numlib.LinearAlgebra.Matrix.LU.Pivoting`
 (the growth factor `Matrix.growthFactor` and its bounds).
 
@@ -73,10 +73,9 @@ solve, `FloatingPoint.exists_roundsLU_solve_eq`, and Wilkinson's normwise bound
   is `growthFactor (P A)` with $P$ the permutation matrix of Section 3.5, because the pivoted stages
   are the plain stages of $PA$ up to the order of the rows.
 * The number $\max_{i,j} |a_{ij}|$ is `Matrix.supAbs A`.
-* Norms are the $\infty$-norms of Section 3.1. The matrix norm $\|A\|_\infty$ is the scoped
-  Mathlib norm `Matrix.Norms.Operator`. The sup norm of `Fin n → ℝ` is the vector norm
-  $\|x\|_\infty$. The condition number $K_\infty(A)$ is
-  `QuarteroniSaccoSaleri.Chapter03.condNumber ⊤ A`.
+* Norms are the $\infty$-norms of Section 3.1. The matrix norm $\|A\|_\infty$ is the scoped Mathlib
+  norm `Matrix.Norms.Operator`. The sup norm of `Fin n → ℝ` is the vector norm $\|x\|_\infty$. The
+  condition number $K_\infty(A)$ is `QuarteroniSaccoSaleri.Chapter03.condNumber ⊤ A`.
 
 ## Deviations from the source
 

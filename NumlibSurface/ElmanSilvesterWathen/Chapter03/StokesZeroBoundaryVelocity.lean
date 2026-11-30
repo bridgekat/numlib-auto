@@ -3,9 +3,14 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
-import Numlib.Analysis.Sobolev.Poincare
+import Numlib.Analysis.Sobolev.Inequality.Poincare
 
-/-! # The homogeneous Sobolev velocity space -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: The homogeneous Sobolev velocity space
+
+This module accompanies Chapter 3 of [elman2014finite]. The enclosed velocity space has all
+components in (H^1_0).
+-/
 
 open EuclideanSpace Filter MeasureTheory Set SobolevMultiIndex TopologicalSpace
 open scoped Distributions ENNReal Topology

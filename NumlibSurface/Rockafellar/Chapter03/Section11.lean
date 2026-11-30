@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Numlib.Analysis.Convex.Recession.Closedness
-import Numlib.Analysis.Convex.Separation
+import Numlib.Analysis.Convex.Set.Separation
 import NumlibSurface.Rockafellar.Chapter02.Section06
 
 /-!
@@ -21,7 +21,7 @@ ball. The main theorems say that two nonempty convex sets can be separated prope
 their relative interiors are disjoint, and strongly if and only if
 $0 \notin \operatorname{cl}(C_1 - C_2)$; that a closed convex set is the intersection of the closed
 half-spaces that contain it; and that a closed convex cone is the intersection of the homogeneous
-closed half-spaces that contain it. The proofs specialize `Numlib.Analysis.Convex.Separation`.
+closed half-spaces that contain it. The proofs specialize `Numlib.Analysis.Convex.Set.Separation`.
 
 All 16 numbered results of §11 are formalized, in the vocabulary of the book.
 

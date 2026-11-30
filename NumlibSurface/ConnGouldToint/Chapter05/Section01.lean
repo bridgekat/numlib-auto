@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.Preconditioned
-import Numlib.Krylov.Singular
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular
 import Numlib.Optimization.Subproblem.TrustRegion
 
 /-!
@@ -24,8 +24,10 @@ with $\kappa = \lambda_{\max} / \lambda_{\min}$ (Theorem 5.1.7). Preconditioning
 variables (Algorithm 5.1.3) or by an inverse preconditioner (Algorithm 5.1.4), gives the same
 results with the eigenvalues of the pair $(H, M)$ (Corollaries 5.1.8 and 5.1.9).
 
-The proofs specialize the CG and PCG methods of the backbone modules `Numlib.Krylov.CG`,
-`Numlib.Krylov.Preconditioned` and `Numlib.Krylov.Singular`.
+The proofs specialize the CG and PCG methods of the backbone modules
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular`.
 
 ## Main definitions
 
@@ -97,13 +99,13 @@ The proofs specialize the CG and PCG methods of the backbone modules `Numlib.Kry
 
 ## Deviations from the source
 
-* **Algorithms 5.1.1–5.1.4** (reading). The recurrences are indexed by every natural number,
-  with scalar division totalized at zero. The defined-step predicate identifies the two
-  nonzero denominators of Algorithm 5.1.1. The transformed and preconditioned forms use
-  Hilbert-space operators in place of matrices.
-* **Lemmas 5.1.1 and 5.1.2** (generalization). Subspace minimization uses linear maps and
-  adjoints. The line update assumes a previous minimizer, nonnegative curvature on the
-  enlarged span and nonzero curvature in the added direction.
+* **Algorithms 5.1.1–5.1.4** (reading). The recurrences are indexed by every natural number, with
+  scalar division totalized at zero. The defined-step predicate identifies the two nonzero
+  denominators of Algorithm 5.1.1. The transformed and preconditioned forms use Hilbert-space
+  operators in place of matrices.
+* **Lemmas 5.1.1 and 5.1.2** (generalization). Subspace minimization uses linear maps and adjoints.
+  The line update assumes a previous minimizer, nonnegative curvature on the enlarged span and
+  nonzero curvature in the added direction.
 * **Lemma 5.1.5** (correction). The gradient pairings $\langle p_j, r_j \rangle$ must be nonzero at
   all earlier directions, not only at the last. See `ConnGouldToint.Chapter05.lemma_5_1_5` and
   `ConnGouldToint.Chapter05.counterexample_5_1_5`.

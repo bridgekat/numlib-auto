@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementBoundaryFlux
 
-/-! # Macroelement mass conservation for jump-stabilized rectangular Stokes flow -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Macroelement mass conservation for jump-stabilized rectangular Stokes flow
+
+This module accompanies Chapter 3 of [elman2014finite]. The pressure basis of a physical rectangle
+tests the integrated divergence on that cell.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

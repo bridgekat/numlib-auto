@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Projection.Compression
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.Krylov.Subspace
-import Numlib.Krylov.ToEuclideanLin
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.ToEuclideanLin
 
 /-!
 # Saad, Sections 6.1–6.2: Krylov subspaces and the grade of a vector
@@ -21,7 +21,7 @@ $\dim \mathcal{K}_m = \min\{m, \mu\}$ (Proposition 6.2 and (6.4)), and that poly
 of its section $A_m = Q_m A|_{\mathcal{K}_m}$ agree on $v$ (Proposition 6.3).
 
 The Krylov subspace and the grade are identified with the backbone objects `Krylov.subspace` and
-`Krylov.grade` of `Numlib.Krylov.Subspace`, which supply the proofs.
+`Krylov.grade` of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace`, which supply the proofs.
 
 ## Main definitions
 

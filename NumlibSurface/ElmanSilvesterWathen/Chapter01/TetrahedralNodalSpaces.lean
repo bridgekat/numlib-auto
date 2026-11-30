@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TetrahedralMeshGeometry
 
-/-! # Conforming linear and quadratic nodal spaces on tetrahedral meshes -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Conforming linear and quadratic nodal spaces on tetrahedral meshes
+
+This module accompanies Chapter 1 of [elman2014finite]. Every physical affine tetrahedral
+interpolant is reproduced by the vertex interpolant in any other affine tetrahedral chart.
+-/
 
 open MeasureTheory Set TopologicalSpace
 open scoped ContDiff ENNReal

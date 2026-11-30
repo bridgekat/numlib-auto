@@ -1,9 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter02.KuhnTetrahedra"
-
-[[node]]
-id = "cubeTraceD"
-source = "elman2014finite, Definition 1.9, full physical cube trace"
-
-[[node]]
-id = "cubeTraceD_ker"
-source = "elman2014finite, (1.29), physical trace kernel on the full Dirichlet cube"

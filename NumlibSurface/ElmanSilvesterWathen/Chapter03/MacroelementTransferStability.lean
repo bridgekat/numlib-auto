@@ -6,7 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementCorrectionNorm
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementCoefficientEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingH1
 
-/-! # Norm stability of the conservative velocity transfer -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Norm stability of the conservative velocity transfer
+
+This module accompanies Chapter 3 of [elman2014finite]. The conservative rectangular interpolant
+uses the vertex averages followed by the normal corrections on macroelement interfaces.
+-/
 
 open EuclideanSpace MeasureTheory SobolevMultiIndex TopologicalSpace
 

@@ -23,10 +23,10 @@ $2 + \frac{2}{\pi} \log M$ for $M \ge 3$, uniformly in $\delta$ and in the first
 
 This is the one estimate behind the Lebesgue constants of interpolation at equally spaced angles.
 The bound `norm_trigInterpCLM_le` for trigonometric interpolation in
-`Numlib.Approximation.TrigonometricInterpolation` is the odd case $M = 2n + 1$. The logarithmic
-growth of the Lebesgue constant of the Chebyshev nodes, `Lagrange.norm_interpolateCLM_chebyshev_le`
-in `Numlib.Approximation.Interpolation`, is the even case $M = 2n + 2$ after the substitution
-$t = \cos \theta$.
+`Numlib.Approximation.Trigonometric.TrigonometricInterpolation` is the odd case $M = 2n + 1$. The
+logarithmic growth of the Lebesgue constant of the Chebyshev nodes,
+`Lagrange.norm_interpolateCLM_chebyshev_le` in `Numlib.Approximation.Interpolation`, is the even
+case $M = 2n + 2$ after the substitution $t = \cos \theta$.
 
 ## Main definitions
 

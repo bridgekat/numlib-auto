@@ -20,8 +20,9 @@ comparison (5.5.5) of $x_B$ and $x_{LS}$, and SVD-based subset selection (Theore
 Algorithm 5.5.1).
 
 The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.LeastSquares`,
-`Numlib.LinearAlgebra.Matrix.SVD`, `Numlib.LinearAlgebra.Matrix.CompleteOrthogonal` and
-`Numlib.LinearAlgebra.Matrix.RankRevealing`.
+`Numlib.LinearAlgebra.Matrix.Decomposition.SVD`,
+`Numlib.LinearAlgebra.Matrix.Decomposition.CompleteOrthogonal` and
+`Numlib.LinearAlgebra.Matrix.Rank.RankRevealing`.
 
 ## Main definitions
 
@@ -89,23 +90,23 @@ The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.LeastSqu
 * A QR factorization with column pivoting $A\Pi = QR$ with $R = [R_{11}\ R_{12}; 0\ 0]$ and
   $R_{11} \in \mathbb{R}^{r \times r}$ nonsingular is
   `Matrix.IsPivotedQR.IsRankRevealing A Q R π r`, with the product by $\Pi$ written as
-  `A.submatrix id π`. A complete orthogonal decomposition is `Matrix.IsCompleteOrthogonal`, and
-  the basic solution $x_B$ is `Matrix.pivotedBasicSolution`.
+  `A.submatrix id π`. A complete orthogonal decomposition is `Matrix.IsCompleteOrthogonal`, and the
+  basic solution $x_B$ is `Matrix.pivotedBasicSolution`.
 * From §5.5.3 on, the matrix norm $\|\cdot\|_2$ is the spectral norm.
 
 ## Deviations from the source
 
-* **§5.5.2, Moore–Penrose projections** (reading). The declaration states the projection onto
-  the range of $A$. The source also identifies the projection onto the range of $A^T$. See
+* **§5.5.2, Moore–Penrose projections** (reading). The declaration states the projection onto the
+  range of $A$. The source also identifies the projection onto the range of $A^T$. See
   `GolubVanLoan.Chapter05.moorePenrose`.
-* **§5.5.4, truncation bound** (generalization). Only the retained terms require positive
-  singular values. Zero singular values in the omitted tail contribute zero through the
-  pseudoinverse convention. See `GolubVanLoan.Chapter05.norm_truncatedSVDSolution_sub_le`.
-* **§5.5.5, basic solution** (correction). A zero $R_{12}$ is sufficient for the basic solution
-  to have minimum norm. The source phrases this as necessary, although equality can also occur
-  for nonzero $R_{12}$. See `GolubVanLoan.Chapter05.basicSolution_eq_pinv_of_eq_zero`.
-* **Algorithm 5.5.1** (reading). The program receives $V$ and the rank estimate from the caller,
-  and uses a padded pivoted QR. See `GolubVanLoan.Chapter05.algorithm_5_5_1`.
+* **§5.5.4, truncation bound** (generalization). Only the retained terms require positive singular
+  values. Zero singular values in the omitted tail contribute zero through the pseudoinverse
+  convention. See `GolubVanLoan.Chapter05.norm_truncatedSVDSolution_sub_le`.
+* **§5.5.5, basic solution** (correction). A zero $R_{12}$ is sufficient for the basic solution to
+  have minimum norm. The source phrases this as necessary, although equality can also occur for
+  nonzero $R_{12}$. See `GolubVanLoan.Chapter05.basicSolution_eq_pinv_of_eq_zero`.
+* **Algorithm 5.5.1** (reading). The program receives $V$ and the rank estimate from the caller, and
+  uses a padded pivoted QR. See `GolubVanLoan.Chapter05.algorithm_5_5_1`.
 * **Equation (5.5.3)** (typo). The source prints $X \in \mathbb{R}^{m \times n}$; the unknown is
   $X \in \mathbb{R}^{n \times m}$. See `GolubVanLoan.Chapter05.equation_5_5_3`.
 * **Example of §5.5.3** (typo). The source prints $(A + \delta A)^+$ with a spurious entry $1$ in

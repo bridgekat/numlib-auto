@@ -2,10 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.FiniteElement.NodalInverse
+import Numlib.NumericalAnalysis.FiniteElement.Interpolation.NodalInverse
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.SpatialMassBounds
 
-/-! # Uniform inverse estimates for the physical spatial nodal expansions -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Uniform inverse estimates for the physical spatial nodal expansions
+
+This module accompanies Chapter 1 of [elman2014finite]. The inverse estimate for a conforming affine
+brick expansion.
+-/
 
 namespace ElmanSilvesterWathen.Chapter01
 

@@ -2,13 +2,13 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.RegularOpenTriangulation
-import Numlib.Eigen.Pencil
+import Numlib.Analysis.Sobolev.Boundary.Polygon.RegularOpenTriangulation
+import Numlib.LinearAlgebra.Eigenspace.Pencil
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.DirectFactorization
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.ScalarDiagonal
-import Numlib.Preconditioner.BlockSaddle
-import Numlib.Krylov.Preconditioned
-import Numlib.Krylov.Convergence.MinRes
+import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.BlockSaddle
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.MinRes
 import Numlib.LinearAlgebra.Matrix.WeightedAdjoint
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedQ1Velocity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementSideComparison
@@ -27,10 +27,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.StokesHomogeneousFirstOrder
 /-!
 # Elman, Silvester and Wathen, Section 4.2: Preconditioning
 
-For the discrete Stokes matrix $K=[A,B^T;B,-C]$, the pressure Schur operator is
-$S=BA^{-1}B^T+C$. The natural error metric is $E=\operatorname{diag}(A,Q)$.
-The exact error preconditioner is $KE^{-1}K$, while practical preconditioners use
-separate velocity and pressure solves.
+For the discrete Stokes matrix $K=[A,B^T;B,-C]$, the pressure Schur operator is $S=BA^{-1}B^T+C$.
+The natural error metric is $E=\operatorname{diag}(A,Q)$. The exact error preconditioner is
+$KE^{-1}K$, while practical preconditioners use separate velocity and pressure solves. This material
+accompanies Chapter 4 of [elman2014finite].
 
 ## Main definitions
 
@@ -38,52 +38,54 @@ separate velocity and pressure solves.
   `ElmanSilvesterWathen.Chapter04.stokesVelocitySchur` are the two Schur forms.
 * Equation (4.14), `ElmanSilvesterWathen.Chapter04.stokesErrorNormMatrix` is the natural
   velocity-stiffness and pressure-mass metric.
-* Equation (4.16), `ElmanSilvesterWathen.Chapter04.stokesExactErrorPreconditioner` gives
-  the preconditioner whose inverse measures the natural error through the residual.
-* Equations (4.18)–(4.19), `ElmanSilvesterWathen.Chapter04.stokesBlockDiagonalPreconditioner`
-  uses separate velocity and pressure solves.
+* Equation (4.16), `ElmanSilvesterWathen.Chapter04.stokesExactErrorPreconditioner` gives the
+  preconditioner whose inverse measures the natural error through the residual.
+* Equations (4.18)–(4.19), `ElmanSilvesterWathen.Chapter04.stokesBlockDiagonalPreconditioner` uses
+  separate velocity and pressure solves.
 
 ## Main results
 
-* Remark 4.1, `ElmanSilvesterWathen.Chapter04.remark_4_1` gives the sign-flipped system and
-  its positive semidefinite symmetric part.
-* Equation (4.15), `ElmanSilvesterWathen.Chapter04.stokesExactErrorPreconditioner_energy`
-  identifies the inverse-preconditioner residual norm with the natural error norm.
+* Remark 4.1, `ElmanSilvesterWathen.Chapter04.remark_4_1` gives the sign-flipped system and its
+  positive semidefinite symmetric part.
+* Equation (4.15), `ElmanSilvesterWathen.Chapter04.stokesExactErrorPreconditioner_energy` identifies
+  the inverse-preconditioner residual norm with the natural error norm.
 * Equations (4.16)–(4.17), `ElmanSilvesterWathen.Chapter04.stokesExactErrorPreconditioner_blocks`
   gives the stabilized block formula and its unstabilized specialization.
-* Section 4.2.1, `ElmanSilvesterWathen.Chapter04.stokesIdealSchurPreconditioner_spectrum`
-  gives the full ideal characteristic polynomial, and
+* Section 4.2.1, `ElmanSilvesterWathen.Chapter04.stokesIdealSchurPreconditioner_spectrum` gives the
+  full ideal characteristic polynomial, and
   `ElmanSilvesterWathen.Chapter04.stokesIdealSchurPreconditioner_minres` gives the three-step bound.
-* Section 4.2.1, `ElmanSilvesterWathen.Chapter04.stokesPressureMassPreconditioner_spectrum`
-  gives the lifted mass-preconditioned spectrum with multiplicity, and
-  `ElmanSilvesterWathen.Chapter04.stokesPressureMassPreconditioner_intervals`
-  gives the spectral intervals.
-* Equations (4.9)–(4.12), `stokesSchur_velocityPressure_equivalence` transfers the lower
-  comparison between the kernel complements and the upper comparison between both full spaces.
-* Lemma 4.2, `ElmanSilvesterWathen.Chapter04.lemma_4_2`, gives the two-sided form
-  bounds equivalent to one-step stationary energy contraction.
-* Remark 4.5 gives the fixed-step Chebyshev pressure inverse and both Chebyshev
-  and diagonally preconditioned CG pressure error bounds.
+* Section 4.2.1, `ElmanSilvesterWathen.Chapter04.stokesPressureMassPreconditioner_spectrum` gives
+  the lifted mass-preconditioned spectrum with multiplicity, and
+  `ElmanSilvesterWathen.Chapter04.stokesPressureMassPreconditioner_intervals` gives the spectral
+  intervals.
+* Equations (4.9)–(4.12), `stokesSchur_velocityPressure_equivalence` transfers the lower comparison
+  between the kernel complements and the upper comparison between both full spaces.
+* Lemma 4.2, `ElmanSilvesterWathen.Chapter04.lemma_4_2`, gives the two-sided form bounds equivalent
+  to one-step stationary energy contraction.
+* Remark 4.5 gives the fixed-step Chebyshev pressure inverse and both Chebyshev and diagonally
+  preconditioned CG pressure error bounds.
 * Theorem 4.7 and Corollary 4.8 give the general block-preconditioned spectral intervals.
   `stokesPressureMassPreconditioner_gaugedIntervals` gives the sharper exact-block intervals.
-* Theorem 4.14 gives the two-interval MINRES bound, including consistent singular systems.
-  The exact polynomial factor and its iteration budgets are developed here and in
+* Theorem 4.14 gives the two-interval MINRES bound, including consistent singular systems. The exact
+  polynomial factor and its iteration budgets are developed here and in
   `ElmanSilvesterWathen.Chapter04.MinresIterationScaling`.
 
 ## Deviations from the source
 
 * Equation (4.9) (correction). The lower bound is on a pressure gauge in enclosed flow.
-* Equation (4.28) uses the physical cell-area weights on fitted Q₁–P₀ grids.
-  The unit stabilization bound follows for equal areas within each four-cell patch.
+* Equation (4.28) uses the physical cell-area weights on fitted Q₁–P₀ grids. The unit stabilization
+  bound follows for equal areas within each four-cell patch.
 * Equation (4.17) (reading). The displayed condition $C=0$ specifies unstabilized approximation.
 * Section 4.2.1, ideal Schur preconditioning (reading). Three iterations are an upper bound.
 
 ## Not formalized
 
 * Mesh-uniform comparisons for other finite element pairs and boundary conditions.
-* Multigrid and element mass comparisons, the residual/error norm equivalence,
-  and the extension of the matrix bound to a singleton spectral interval.
+* Multigrid and element mass comparisons, the residual/error norm equivalence, and the extension of
+  the matrix bound to a singleton spectral interval.
 
+* **Section 4.2, general physical Schur bounds.** Uniform condition estimates and exact pressure
+  gauges for further mixed pairs require discrete inf–sup bounds and flux assembly.
 -/
 
 open Matrix Polynomial

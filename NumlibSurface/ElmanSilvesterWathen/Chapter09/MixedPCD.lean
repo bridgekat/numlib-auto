@@ -5,29 +5,27 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section02
 
 /-!
-# Mixed boundary conditions for the conforming PCD operators
+# Elman, Silvester and Wathen, Chapter 9: Mixed boundary conditions for the conforming PCD operators
 
-The velocity natural boundary is the pressure essential boundary for the
-auxiliary pressure Laplacian and Oseen operators. On the complementary
-velocity essential boundary the pressure Laplacian has zero normal derivative
-and the pressure Oseen operator has zero conservative normal flux. This is
-the outflow Dirichlet choice for both operators discussed at the end of §9.2.2.
+The velocity natural boundary is the pressure essential boundary for the auxiliary pressure
+Laplacian and Oseen operators. On the complementary velocity essential boundary the pressure
+Laplacian has zero normal derivative and the pressure Oseen operator has zero conservative normal
+flux. This is the outflow Dirichlet choice for both operators discussed at the end of §9.2.2. This
+material accompanies Chapter 9 of [elman2014finite].
 
 ## Deviations from the source
 
-* In (9.34) the normal is outward, so the surface pairing in the stiffness
-  Green identity has a plus sign.
-* For a wind with nonzero divergence, the conservative operator in (9.36)
-  includes $(\nabla\cdot w)p$. In the advective weak representation of the
-  Robin operator this volume term is retained and the normal-wind pairing
-  is subtracted.
+* In (9.34) the normal is outward, so the surface pairing in the stiffness Green identity has a plus
+  sign.
+* For a wind with nonzero divergence, the conservative operator in (9.36) includes
+  $(\nabla\cdot w)p$. In the advective weak representation of the Robin operator this volume term is
+  retained and the normal-wind pairing is subtracted.
 
 ## Not formalized
 
-The original saddle-point pressure retains its own weak formulation and
-boundary convention. Discontinuous cell stencils, piecewise-smooth wind
-traces, identification of the auxiliary pressure basis with a chosen mesh,
-invertibility of the mixed Oseen block, and preconditioned convergence
+The original saddle-point pressure retains its own weak formulation and boundary convention.
+Discontinuous cell stencils, piecewise-smooth wind traces, identification of the auxiliary pressure
+basis with a chosen mesh, invertibility of the mixed Oseen block, and preconditioned convergence
 remain open.
 -/
 

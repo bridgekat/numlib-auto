@@ -6,9 +6,9 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Data.Fin.VecNotation
-import Numlib.Analysis.Sobolev.Triangulation
-import Numlib.Approximation.NodalInterpolation
-import Numlib.FiniteElement.Interpolation
+import Numlib.Analysis.Sobolev.Domain.Triangulation
+import Numlib.Approximation.Interpolation.NodalInterpolation
+import Numlib.NumericalAnalysis.FiniteElement.Interpolation
 
 /-!
 # Atkinson and Han, Section 10.2: Affine-equivalent finite elements
@@ -27,9 +27,10 @@ a_{ij}) \, \hat\lambda_i \hat\lambda_j.$$ Exercises 10.2.1 and 10.2.3 give the s
 representation for cubic functions on the principal lattice $\hat N_3$ and for bilinear functions on
 the reference square. Proposition 10.2.1 says that $\mathbb{P}_k$ is unisolvent on the principal
 lattice $\hat N_k$, and Example 10.2.3 builds the continuous piecewise linear element space on a
-triangulation. The results specialize `Numlib.FiniteElement.Interpolation`,
-`Numlib.FiniteElement.LagrangeElement`, `Numlib.Approximation.NodalInterpolation` and
-`Numlib.Analysis.Sobolev.Triangulation`.
+triangulation. The results specialize `Numlib.NumericalAnalysis.FiniteElement.Interpolation`,
+`Numlib.NumericalAnalysis.FiniteElement.Lagrange.LagrangeElement`,
+`Numlib.Approximation.Interpolation.NodalInterpolation` and
+`Numlib.Analysis.Sobolev.Domain.Triangulation`.
 
 ## Main definitions
 
@@ -100,8 +101,8 @@ triangulation. The results specialize `Numlib.FiniteElement.Interpolation`,
 
 ## Deviations from the source
 
-* **Lemma 10.2.2** (generalization). The bounds use the diameters of any inscribed closed balls
-  in the two bounded sets. The book uses the largest inscribed balls.
+* **Lemma 10.2.2** (generalization). The bounds use the diameters of any inscribed closed balls in
+  the two bounded sets. The book uses the largest inscribed balls.
 * **Equation (10.2.23), Exercises 10.2.1 and 10.2.3** (reading). The source quantifies over the
   functions of the local space that are "determined by" their values at the nodes. The statements
   quantify over the coefficients of a general polynomial of the space. See

@@ -4,26 +4,25 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralNodalAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ConformingNodalMassMatrix
-import Numlib.FiniteElement.NodalInverse
-import Numlib.FiniteElement.NodalMass
-import Numlib.FiniteElement.NodalMassAssembly
-import Numlib.Analysis.Calculus.Gradient
+import Numlib.NumericalAnalysis.FiniteElement.Interpolation.NodalInverse
+import Numlib.NumericalAnalysis.FiniteElement.Assembly.NodalMass
+import Numlib.NumericalAnalysis.FiniteElement.Assembly.NodalMassAssembly
+import Numlib.Analysis.Calculus.VectorField.Gradient
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PlanarStiffness
 
-/-! # Uniform matrix bounds for mapped quadrilateral elements
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Uniform matrix bounds for mapped quadrilateral elements
 
-Uniform bounds on the scaled Jacobian determinant and inverse give
-the reference-mass comparison and the inverse estimate in the weak
-Dirichlet form. Together with homogeneous Poincaré coercivity, these
-imply the Rayleigh and condition-number bounds of Theorem 1.33 of
-[elman2014finite] for mapped Q₁ meshes and of Remark 1.34 for higher
-fixed tensor orders with symmetric nodes.
+Uniform bounds on the scaled Jacobian determinant and inverse give the reference-mass comparison and
+the inverse estimate in the weak Dirichlet form. Together with homogeneous Poincaré coercivity,
+these imply the Rayleigh and condition-number bounds of Theorem 1.33 of [elman2014finite] for mapped
+Q₁ meshes and of Remark 1.34 for higher fixed tensor orders with symmetric nodes.
 
 ## Deviations from the source
 
-* The mapped shape regularity and quasi-uniformity hypotheses are
-  expressed by explicit scaled Jacobian bounds throughout each cell.
-  The free space imposes homogeneous conditions on the entire boundary.
+* The mapped shape regularity and quasi-uniformity hypotheses are expressed by explicit scaled
+  Jacobian bounds throughout each cell. The free space imposes homogeneous conditions on the entire
+  boundary.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

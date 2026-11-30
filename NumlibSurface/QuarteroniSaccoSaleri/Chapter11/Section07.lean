@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Nonlinear.FixedPoint
+import Numlib.NumericalAnalysis.Nonlinear.FixedPoint
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter11.Section06
 
 /-!
@@ -20,8 +20,9 @@ order $\tilde q$ and the corrector order $q$, the scheme $P(EC)^mE$ has order
 $\min(q, \tilde q + m)$ (Property 11.3). Example 11.10 gives the characteristic polynomials of the
 Adams–Bashforth–Moulton pairs.
 
-The proofs specialize the backbone module `Numlib.ODE.Multistep` at $E = \mathbb{R}$, through
-`ODE.PredictorCorrector`, with Mathlib's contraction mapping theorem for (11.68).
+The proofs specialize the backbone module `Numlib.NumericalAnalysis.ODE.Multistep` at
+$E = \mathbb{R}$, through `ODE.PredictorCorrector`, with Mathlib's contraction mapping theorem for
+(11.68).
 
 ## Main definitions
 
@@ -62,13 +63,13 @@ The proofs specialize the backbone module `Numlib.ODE.Multistep` at $E = \mathbb
 ## Deviations from the source
 
 * **Equations (11.67)–(11.69) and Example 11.8** (reading). `equation_11_68` uses the product
-  condition $h|b_{-1}|L<1$, so zero Lipschitz constant or zero step is allowed. The orbit
-  relations pad both histories to a common length and also accept $m=0$. Initial field
-  evaluations for the PEC orbit, including the ABM example, are left to the caller.
-* **Property 11.3 and Example 11.10** (partial). `property_11_3` gives the guaranteed order of
-  the PECE variant along the exact curve. It does not specify a principal error term or show
-  equality with the PEC variant. `example_11_10` gives the characteristic polynomials for $p\geq
-  2$ and leaves the numerical stability region comparison out.
+  condition $h|b_{-1}|L<1$, so zero Lipschitz constant or zero step is allowed. The orbit relations
+  pad both histories to a common length and also accept $m=0$. Initial field evaluations for the PEC
+  orbit, including the ABM example, are left to the caller.
+* **Property 11.3 and Example 11.10** (partial). `property_11_3` gives the guaranteed order of the
+  PECE variant along the exact curve. It does not specify a principal error term or show equality
+  with the PEC variant. `example_11_10` gives the characteristic polynomials for $p\geq 2$ and
+  leaves the numerical stability region comparison out.
 
 ## Not formalized
 

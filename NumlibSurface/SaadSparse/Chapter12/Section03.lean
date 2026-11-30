@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Numlib.Preconditioner.Chebyshev
-import Numlib.Preconditioner.Polynomial
+import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Chebyshev
+import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Polynomial
 import Numlib.RingTheory.Polynomial.KernelPolynomial
 import NumlibSurface.SaadSparse.Common
 
@@ -27,7 +27,8 @@ $1 - \lambda s(\lambda)$ instead, and the kernel polynomial (12.12) of an orthon
 minimizer.
 
 The section has no numbered result, so the declarations are named for the displayed equations. The
-proofs specialize `Numlib.Preconditioner.Polynomial`, `Numlib.Preconditioner.Chebyshev` and
+proofs specialize `Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Polynomial`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Chebyshev` and
 `Numlib.RingTheory.Polynomial.KernelPolynomial`. The surface adds the real-matrix reading and the
 identification of the residual polynomial $T_k$ with `Polynomial.Chebyshev.shifted k α β 0`
 (`SaadSparse.Chapter12.T_k_eq_shifted`), where this chapter meets the Chebyshev min–max theorem of
@@ -107,33 +108,31 @@ Section 6.11.
 
 ## Deviations from the source
 
-* **(12.3)** (scope). `SaadSparse.Chapter12.equation_12_3` states the finite geometric
-  identity in the display after the approximate-inverse formula. It requires $\omega\ne0$ and
-  uses the total inverse of $D$. `SaadSparse.Chapter12.neumann_isSymmetric_withEnergy` uses any
-  real polynomial and any positive definite $D$.
-* **(12.4) and (12.5)** (scope). `SaadSparse.Chapter12.equation_12_4` gives a lower bound for
-  the interval objective of (12.5) on a positive nondegenerate interval. Printed (12.4) uses the
-  discrete spectrum. `SaadSparse.Chapter12.equation_12_5` bounds the operator error by the
-  interval objective.
+* **(12.3)** (scope). `SaadSparse.Chapter12.equation_12_3` states the finite geometric identity in
+  the display after the approximate-inverse formula. It requires $\omega\ne0$ and uses the total
+  inverse of $D$. `SaadSparse.Chapter12.neumann_isSymmetric_withEnergy` uses any real polynomial and
+  any positive definite $D$.
+* **(12.4) and (12.5)** (scope). `SaadSparse.Chapter12.equation_12_4` gives a lower bound for the
+  interval objective of (12.5) on a positive nondegenerate interval. Printed (12.4) uses the
+  discrete spectrum. `SaadSparse.Chapter12.equation_12_5` bounds the operator error by the interval
+  objective.
 * **(12.6), (12.7), (12.9) and Algorithm 12.1** (source location and reading).
   `SaadSparse.Chapter12.equation_12_6` gives the recurrence printed as (12.7), and
   `SaadSparse.Chapter12.equation_12_7` gives the unnumbered $\sigma_k$ recurrence.
-  `SaadSparse.Chapter12.equation_12_9` gives the direction recurrence in Algorithm 12.1. The
-  printed (12.9) is the preceding scalar difference quotient.
-  `SaadSparse.Chapter12.chebyshevIterate` takes a fixed step count and starts with the
-  algorithm's $\rho_0=1/\sigma_1$.
-* **§12.3.2** (extensions). `SaadSparse.Chapter12.norm_chebyshev_residual_le` makes the
-  residual rate explicit using the Chebyshev interval bound, and
-  `SaadSparse.Chapter12.norm_residual_minRes_le_chebyshev` compares it to Krylov minimal
-  residuals.
-* **(12.10)–(12.14)** (generalizations). `SaadSparse.Chapter12.bilinFormOfWeight` admits
-  arbitrary integrable weights. The kernel optimality and orthogonality theorems use an abstract
-  bilinear form with explicit hypotheses. `SaadSparse.Chapter12.equation_12_13` gives the
-  polynomial identity $R_k=1-Xs_{k-1}$ and implements the quotient with `Polynomial.divX`, so
-  evaluation at zero is defined.
-* **(12.16)** (scope). `SaadSparse.Chapter12.equation_12_16` is the finite coefficient formula
-  for all real parameters. The assertion that it minimizes the weighted norm for the Jacobi
-  weight remains outside the statement.
+  `SaadSparse.Chapter12.equation_12_9` gives the direction recurrence in Algorithm 12.1. The printed
+  (12.9) is the preceding scalar difference quotient. `SaadSparse.Chapter12.chebyshevIterate` takes
+  a fixed step count and starts with the algorithm's $\rho_0=1/\sigma_1$.
+* **§12.3.2** (extensions). `SaadSparse.Chapter12.norm_chebyshev_residual_le` makes the residual
+  rate explicit using the Chebyshev interval bound, and
+  `SaadSparse.Chapter12.norm_residual_minRes_le_chebyshev` compares it to Krylov minimal residuals.
+* **(12.10)–(12.14)** (generalizations). `SaadSparse.Chapter12.bilinFormOfWeight` admits arbitrary
+  integrable weights. The kernel optimality and orthogonality theorems use an abstract bilinear form
+  with explicit hypotheses. `SaadSparse.Chapter12.equation_12_13` gives the polynomial identity
+  $R_k=1-Xs_{k-1}$ and implements the quotient with `Polynomial.divX`, so evaluation at zero is
+  defined.
+* **(12.16)** (scope). `SaadSparse.Chapter12.equation_12_16` is the finite coefficient formula for
+  all real parameters. The assertion that it minimizes the weighted norm for the Jacobi weight
+  remains outside the statement.
 
 ## Not formalized
 

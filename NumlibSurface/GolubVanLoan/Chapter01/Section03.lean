@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.LinearAlgebra.SymplecticGroup
 import Mathlib.Tactic.NoncommRing
 import Numlib.LinearAlgebra.Matrix.Block
-import Numlib.LinearAlgebra.Matrix.Hamiltonian
+import Numlib.LinearAlgebra.Matrix.Spectrum.Hamiltonian
 import Numlib.LinearAlgebra.Matrix.Kronecker
 import NumlibSurface.GolubVanLoan.Chapter01.Section02
 
@@ -20,8 +20,8 @@ with its proof of correctness in exact arithmetic.
 
 The proofs specialize `Numlib.LinearAlgebra.Matrix.Block` for block multiplication,
 `Numlib.LinearAlgebra.Matrix.Kronecker` and `Numlib.LinearAlgebra.Matrix.Permutation` for the
-Kronecker product and the perfect shuffle, and `Numlib.LinearAlgebra.Matrix.Hamiltonian` and
-Mathlib's symplectic group for §1.3.10.
+Kronecker product and the perfect shuffle, and `Numlib.LinearAlgebra.Matrix.Spectrum.Hamiltonian`
+and Mathlib's symplectic group for §1.3.10.
 
 ## Main definitions
 

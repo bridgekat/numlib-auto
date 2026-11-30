@@ -5,31 +5,33 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
-import Numlib.Variational.AdvectionDiffusion
+import Numlib.Analysis.PDE.Transport.AdvectionDiffusion
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
-# Convection–diffusion reference problems
+# Elman, Silvester and Wathen, Section 6.1: Reference problems
 
-Section 6.1 of [elman2014finite] gives the scalar convection–diffusion equation,
-its reduced equation and nondimensionalization, and reference problems on the square.
+Section 6.1 of [elman2014finite] gives the scalar convection–diffusion equation, its reduced
+equation and nondimensionalization, and reference problems on the square.
 
 ## Deviations from the source
 
-* **Example 6.1.1** (typo). The exponent in (6.7) is $(y-1)/\epsilon$.
-  It is negative inside the square, as required for decay away from the top.
-* **Examples 6.1.3 and 6.1.4** (reading). Discontinuous boundary values are
-  specified on the open faces as pointwise benchmark data.
+* **Example 6.1.1** (typo). The exponent in (6.7) is $(y-1)/\epsilon$. It is negative inside the
+  square, as required for decay away from the top.
+* **Examples 6.1.3 and 6.1.4** (reading). Discontinuous boundary values are specified on the open
+  faces as pointwise benchmark data.
 
 ## Not formalized
 
-* The side-wall polynomial coefficients of Example 6.1.2 are unspecified in the text
-  and figure. Characteristic and interior layer asymptotics require separate estimates.
-* General existence of a stream function and local parametrization of regular level curves
-  remain open. The wall jumps are pointwise data. Sobolev trace admissibility requires a
-  separate analysis.
-* The outflow derivative limit of Problem 6.1 is pending. Its outflow point is the
-  physical endpoint $L$, which is $1$ in normalized coordinates.
+* The side-wall polynomial coefficients of Example 6.1.2 are unspecified in the text and figure.
+  Characteristic and interior layer asymptotics require separate estimates.
+* General existence of a stream function and local parametrization of regular level curves remain
+  open. The wall jumps are pointwise data. Sobolev trace admissibility requires a separate analysis.
+* The outflow derivative limit of Problem 6.1 is pending. Its outflow point is the physical endpoint
+  $L$, which is $1$ in normalized coordinates.
+
+* **Example 6.1, additional boundary-layer estimates.** Uniform estimates at the inflow corners
+  require trace liftings and regularity for discontinuous or mixed boundary data.
 -/
 
 open Filter Set TopologicalSpace

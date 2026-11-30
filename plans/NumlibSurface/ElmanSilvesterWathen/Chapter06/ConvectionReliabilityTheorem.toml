@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter06"
-
-[[node]]
-id = "theorem_6_9_corrected"
-source = 'elman2014finite, Theorem 6.9, corrected (6.65) for both rectangular methods'

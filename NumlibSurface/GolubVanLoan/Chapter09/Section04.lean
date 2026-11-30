@@ -29,7 +29,7 @@ scaling and squaring.
 
 The proofs specialize the backbone modules `Numlib.Analysis.Matrix.Function.Sign`,
 `Numlib.Analysis.Matrix.Function.Sqrt`, `Numlib.Analysis.Matrix.Function.Log`,
-`Numlib.Analysis.Matrix.Function.Polar` and `Numlib.LinearAlgebra.Matrix.Polar`.
+`Numlib.Analysis.Matrix.Function.Polar` and `Numlib.LinearAlgebra.Matrix.Decomposition.Polar`.
 
 ## Main definitions
 

@@ -1,9 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter08"
-
-[[node]]
-id = "symmetryBreakingState_error_le"
-source = "Physical norm error of signed-amplitude reconstruction"
-
-[[node]]
-id = "symmetryBreakingState_reynolds_error_le"
-source = "Gradient, pressure quotient and Reynolds error"

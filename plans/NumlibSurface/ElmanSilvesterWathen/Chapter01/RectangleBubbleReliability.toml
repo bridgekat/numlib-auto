@@ -1,5 +1,4 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
-desc = "Global reliability of the solved rectangular midpoint corrections with volume and side oscillation."
 
 [[node]]
 id = 'poissonRectangleBubbleEstimator_controls_volume_with_oscillation'

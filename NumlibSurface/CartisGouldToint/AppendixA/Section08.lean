@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Numlib.Analysis.Calculus.LipschitzIteratedFDeriv
-import Numlib.Analysis.Calculus.Taylor
+import Numlib.Analysis.Calculus.FDeriv.LipschitzIteratedFDeriv
+import Numlib.Analysis.Calculus.Deriv.Taylor
 
 /-!
 # Cartis, Gould and Toint, Section A.8: Taylor's theorem
@@ -17,7 +17,8 @@ $\tau_k(t, h) = \psi(t) + \sum_{i=1}^k \psi^{(i)}(t) h^i / i!$. For
 $f : \mathbb{R}^n \to \mathbb{R}$ the Taylor polynomial (A.10) is $T_{f,p}(x, s) = \sum_{i=0}^p
 \nabla^i f(x)[s]^i / i!$, and the generalized factorial is
 $(k + \beta)! = \prod_{\ell=1}^k (\ell + \beta)$. The proofs specialize the backbone modules
-`Numlib.Analysis.Calculus.Taylor` and `Numlib.Analysis.Calculus.LipschitzIteratedFDeriv`.
+`Numlib.Analysis.Calculus.Deriv.Taylor` and
+`Numlib.Analysis.Calculus.FDeriv.LipschitzIteratedFDeriv`.
 
 ## Main definitions
 

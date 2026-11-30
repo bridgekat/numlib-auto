@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.VerticalBoundaryModes
 
-/-! # The supercritical constant-top Galerkin solution -/
+/-!
+# Elman, Silvester and Wathen, Chapter 6: The supercritical constant-top Galerkin solution
+
+This module accompanies Chapter 6 of [elman2014finite]. The coefficient of constant top data is zero
+for even textbook indices and positive for odd indices.
+-/
 
 open Matrix
 

@@ -9,9 +9,9 @@ Natural home: `Mathlib.Analysis.Distribution.Sobolev`, beside the material of
 `Numlib/Analysis/Sobolev/Interval/Basic.lean`.
 Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
 -/
-import Numlib.Analysis.Calculus.ContDiffMapIcc
+import Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc
 import Numlib.Analysis.Normed.Lp.SmoothApprox
-import Numlib.Analysis.Sobolev.Operators
+import Numlib.Analysis.Sobolev.WeakDeriv.Operators
 import Numlib.Analysis.Sobolev.Interval.Embedding
 
 /-!
@@ -29,7 +29,7 @@ and the Leibniz formula for the product with a smooth function.
 
 The space $W^{m,p}(I)$, its inductive description (`memSobolevIntervalLp_succ_iff`), its norm and
 the inner product of $H^m(I)$ are in `Numlib.Analysis.Sobolev.Interval.Basic`. The space $C^m[a, b]$
-is `ContDiffMapIcc` of `Numlib.Analysis.Calculus.ContDiffMapIcc`, with the norm
+is `ContDiffMapIcc` of `Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc`, with the norm
 $\sum_{j \le m} \|u^{(j)}\|_\infty$.
 
 ## Main definitions

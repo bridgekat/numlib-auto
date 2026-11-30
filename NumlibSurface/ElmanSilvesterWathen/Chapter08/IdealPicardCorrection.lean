@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealPressureJump
 
-/-! # Additive Picard corrections with the physical macroelement pressure jump -/
+/-!
+# Elman, Silvester and Wathen, Chapter 8: Additive Picard corrections with the physical macroelement pressure jump
+
+This module accompanies Chapter 8 of [elman2014finite]. The unscaled coefficient matrix for the
+ideal macroelement jump.
+-/
 
 open TopologicalSpace Matrix Module
 open scoped Matrix

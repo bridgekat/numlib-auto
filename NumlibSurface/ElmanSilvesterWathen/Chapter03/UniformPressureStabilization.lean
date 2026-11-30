@@ -5,11 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 
 /-!
-# Uniform pressure stabilization
+# Elman, Silvester and Wathen, Chapter 3: Uniform pressure stabilization
 
-The generalized inf-sup constant is the best lower bound of the
-velocity-test supremum plus the square root of the pressure penalty.
-Projection tests and fluctuation bounds supply such a constant.
+The generalized inf-sup constant is the best lower bound of the velocity-test supremum plus the
+square root of the pressure penalty. Projection tests and fluctuation bounds supply such a constant.
+This material accompanies Chapter 3 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

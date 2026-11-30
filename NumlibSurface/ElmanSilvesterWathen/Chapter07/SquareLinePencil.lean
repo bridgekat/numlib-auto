@@ -11,9 +11,14 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.WeakMultiplicationAsymptotic
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineError
 import Numlib.Analysis.Sobolev.Compactness
-import Numlib.Stationary.BlockRegularSplitting
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.BlockRegularSplitting
 
-/-! # The physical constant-wind square line pencil -/
+/-!
+# Elman, Silvester and Wathen, Chapter 7: The physical constant-wind square line pencil
+
+This module accompanies Chapter 7 of [elman2014finite]. The physical weak form paired with two nodal
+vectors is the assembled constant-wind matrix pairing when no streamline stabilization is used.
+-/
 
 open Filter Matrix MeasureTheory Set SobolevMultiIndex TopologicalSpace
 open scoped ENNReal Matrix Topology

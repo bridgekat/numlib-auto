@@ -4,7 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
 
-/-! # Full-pressure stability with an outlet flux test -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Full-pressure stability with an outlet flux test
+
+This module accompanies Chapter 3 of [elman2014finite]. For mixed essential and natural data the
+constant-pressure coefficient is controlled by one bounded velocity test with nonzero net flux. A
+mean-zero bound on a zero-flux subspace then gives a full-pressure bound. The resulting constant is
+uniform over the spaces and over the outlet test.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

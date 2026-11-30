@@ -2,10 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.DivideConquer
-import Numlib.Eigen.InverseEigenvalue
-import Numlib.Eigen.Sturm
-import Numlib.Nonlinear.Bisection
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.DivideConquer
+import Numlib.LinearAlgebra.Eigenspace.InverseEigenvalue
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Sturm
+import Numlib.NumericalAnalysis.Nonlinear.Bisection
 import NumlibSurface.GolubVanLoan.Chapter08.Section01
 
 /-!
@@ -26,8 +26,10 @@ For divide and conquer (§8.4.4) the module states the tearing (8.4.5)–(8.4.6)
 tridiagonal halves and a rank-one term, and the merge of the Schur decompositions of the halves. For
 the inverse eigenvalue problem of §8.4.6 it states the formulas (8.4.10)–(8.4.12) and the existence
 of a symmetric tridiagonal $T$ with prescribed eigenvalues of $T$ and of $T(2{:}n, 2{:}n)$. The
-proofs use the backbone modules `Numlib.Eigen.Sturm`, `Numlib.Eigen.DivideConquer`,
-`Numlib.Eigen.InverseEigenvalue` and `Numlib.Nonlinear.Bisection`.
+proofs use the backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Sturm`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.DivideConquer`,
+`Numlib.LinearAlgebra.Eigenspace.InverseEigenvalue` and
+`Numlib.NumericalAnalysis.Nonlinear.Bisection`.
 
 ## Main definitions
 
@@ -81,8 +83,8 @@ proofs use the backbone modules `Numlib.Eigen.Sturm`, `Numlib.Eigen.DivideConque
 ## Conventions
 
 * The tridiagonal matrix (8.4.1) is `Matrix.symmTridiagonalOf α β n`, with data `α β : ℕ → ℝ`
-  indexed from $0$: the book's $\alpha_r$ and $\beta_r$ are `α (r - 1)` and `β (r - 1)`. Its
-  leading principal submatrix $T_r$ is `Matrix.symmTridiagonalOf α β r`.
+  indexed from $0$: the book's $\alpha_r$ and $\beta_r$ are `α (r - 1)` and `β (r - 1)`. Its leading
+  principal submatrix $T_r$ is `Matrix.symmTridiagonalOf α β r`.
 * "$T$ is unreduced", that is, $\beta_1, \dots, \beta_{n-1}$ are nonzero, is the hypothesis
   `∀ j, j + 1 < n → β j ≠ 0`.
 * The Sturm sequence $p_0, \dots, p_n$ is `Sturm.seq`. The sign convention at a zero (a vanishing
@@ -93,19 +95,17 @@ proofs use the backbone modules `Numlib.Eigen.Sturm`, `Numlib.Eigen.DivideConque
 
 ## Deviations from the source
 
-* **Lemma 8.4.2 and Theorem 8.4.3(a), (c)** (generalization).
-  `GolubVanLoan.Chapter08.lemma_8_4_2` and `GolubVanLoan.Chapter08.theorem_8_4_3` need distinct
-  diagonal entries, without sorting them. The secular roots are taken away from the poles of the
-  source formula.
+* **Lemma 8.4.2 and Theorem 8.4.3(a), (c)** (generalization). `GolubVanLoan.Chapter08.lemma_8_4_2`
+  and `GolubVanLoan.Chapter08.theorem_8_4_3` need distinct diagonal entries, without sorting them.
+  The secular roots are taken away from the poles of the source formula.
 * **§8.4.3, final line of Theorem 8.4.3's proof** (typo). The rank-one update is $D+\rho zz^T$,
   where the source writes $D+\rho vv^T$.
 * **Equations (8.4.10)–(8.4.11)** (reading). `GolubVanLoan.Chapter08.equation_8_4_10` states the
-  general resolvent and determinant identities for points outside the spectrum of $T$. The
-  source uses the special case where the trailing principal block has the point as an
-  eigenvalue.
+  general resolvent and determinant identities for points outside the spectrum of $T$. The source
+  uses the special case where the trailing principal block has the point as an eigenvalue.
 * **§8.4.6, inverse eigenvalue construction** (reading).
-  `GolubVanLoan.Chapter08.inverseTridiagonal_exists` states existence with the two
-  characteristic polynomials and their multiplicities. The source gives construction steps.
+  `GolubVanLoan.Chapter08.inverseTridiagonal_exists` states existence with the two characteristic
+  polynomials and their multiplicities. The source gives construction steps.
 * **§8.4.1, bisection loop** (reading). In exact arithmetic the first bisection loop need not
   terminate when the bracketed zero is $0$. The declaration states one step of the loop. See
   `GolubVanLoan.Chapter08.bisection_bracket`.

@@ -2,10 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.FiniteElement.AffinePartitionInterpolation
+import Numlib.NumericalAnalysis.FiniteElement.Interpolation.AffinePartitionInterpolation
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TetrahedralNodalSpaces
 
-/-! # Global gradient approximation on affine tetrahedral meshes -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Global gradient approximation on affine tetrahedral meshes
+
+This module accompanies Chapter 1 of [elman2014finite]. The global affine tetrahedral $P_1$
+interpolant has first-order gradient accuracy under a common diameter bound and shape-ratio bound.
+-/
 
 open MeasureTheory Set TopologicalSpace
 open scoped ENNReal

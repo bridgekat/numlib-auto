@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter09'
-
-[[node]]
-id = 'enclosedScalar_eq_zero_of_partial_eq_zero'
-source = 'elman2014finite, §9.2.2, exact divergence of enclosed winds'
-
-[[node]]
-id = 'discreteWind_exactDivergence_zero_of_enclosedPCD'
-source = 'elman2014finite, §9.2.2, exact divergence of enclosed winds'

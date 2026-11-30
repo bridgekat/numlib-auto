@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Matrix.Complexify
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
-import Numlib.Stationary.ADI
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.ADI
 import NumlibSurface.SaadSparse.Chapter02.Section02
 
 /-!
@@ -17,14 +17,14 @@ Algorithm 4.3 with parameter $r$ solves the two half-steps
 $$(H + rI) u_{k+1/2} = (rI - V) u_k + b, \qquad (V + rI) u_{k+1} = (rI - H) u_{k+1/2} + b.$$
 The sweep is the affine map $u \mapsto G_r u + f_r$ of (4.50)–(4.51), and it is the stationary
 iteration of the splitting $A = M - N$ with $M = (H + rI)(V + rI)/(2r)$ of (4.52); Problem P-4.5
-gives the closed form $f_r = 2r(V + rI)^{-1}(H + rI)^{-1}b$. The affine identity is total.
-The splitting and the two linear solve identities use the corresponding nonsingularity conditions.
+gives the closed form $f_r = 2r(V + rI)^{-1}(H + rI)^{-1}b$. The affine identity is total. The
+splitting and the two linear solve identities use the corresponding nonsingularity conditions.
 
 The section states no numbered result. It claims in prose that the sweep converges when $H$ and $V$
 are symmetric positive definite and $r > 0$ is a constant. The module proves this claim, from every
 starting vector and for every right-hand side, without any assumption that $H$ and $V$ commute, and
-applies it to the five-point matrix of §2.2.5. The proofs specialize `Numlib.Stationary.ADI` through
-`Matrix.toEuclideanCLM`.
+applies it to the five-point matrix of §2.2.5. The proofs specialize
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.ADI` through `Matrix.toEuclideanCLM`.
 
 ## Main definitions
 
@@ -67,24 +67,22 @@ applies it to the five-point matrix of §2.2.5. The proofs specialize `Numlib.St
 
 ## Deviations from the source
 
-* **Algorithm 4.3 and Equations (4.50)–(4.51)** (reading). The sweep takes the current
-  parameter as input, and its inverse formulas are totalized at singular shifts.
-  The solve identities require the corresponding shift to be nonsingular.
-  See `SaadSparse.Chapter04.adiHalfStep`, `SaadSparse.Chapter04.adiStep`,
-  `SaadSparse.Chapter04.adiHalfStep_spec`, `SaadSparse.Chapter04.adiStep_spec`,
-  `SaadSparse.Chapter04.G_adi`, `SaadSparse.Chapter04.f_adi` and
-  `SaadSparse.Chapter04.equation_4_50`.
-* **Equation (4.52) and Problem P-4.5** (generalization). For the splitting, nonzero
-  parameters of either sign are allowed when both shifts are nonsingular. The simplification
-  of the affine term uses only the horizontal shift's nonsingularity.
-  See `SaadSparse.Chapter04.adiSplitting`, `SaadSparse.Chapter04.adiSplitting_m`,
-  `SaadSparse.Chapter04.equation_4_52`, `SaadSparse.Chapter04.adiSplitting_iterationOperator`,
-  `SaadSparse.Chapter04.f_adi_eq` and `SaadSparse.Chapter04.f_adi_eq_m_inv_mulVec`.
-* **Equation (4.49), model split and convergence** (reading). The concrete split uses
-  the constant-coefficient negative Laplacean of §2.2.5. The abstract ADI convergence
-  theorem applies to any two symmetric positive definite matrices.
-  See `SaadSparse.Chapter04.modelH`, `SaadSparse.Chapter04.modelV`,
-  `SaadSparse.Chapter04.laplacian2D_eq_modelH_add_modelV` and
+* **Algorithm 4.3 and Equations (4.50)–(4.51)** (reading). The sweep takes the current parameter as
+  input, and its inverse formulas are totalized at singular shifts. The solve identities require the
+  corresponding shift to be nonsingular. See `SaadSparse.Chapter04.adiHalfStep`,
+  `SaadSparse.Chapter04.adiStep`, `SaadSparse.Chapter04.adiHalfStep_spec`,
+  `SaadSparse.Chapter04.adiStep_spec`, `SaadSparse.Chapter04.G_adi`, `SaadSparse.Chapter04.f_adi`
+  and `SaadSparse.Chapter04.equation_4_50`.
+* **Equation (4.52) and Problem P-4.5** (generalization). For the splitting, nonzero parameters of
+  either sign are allowed when both shifts are nonsingular. The simplification of the affine term
+  uses only the horizontal shift's nonsingularity. See `SaadSparse.Chapter04.adiSplitting`,
+  `SaadSparse.Chapter04.adiSplitting_m`, `SaadSparse.Chapter04.equation_4_52`,
+  `SaadSparse.Chapter04.adiSplitting_iterationOperator`, `SaadSparse.Chapter04.f_adi_eq` and
+  `SaadSparse.Chapter04.f_adi_eq_m_inv_mulVec`.
+* **Equation (4.49), model split and convergence** (reading). The concrete split uses the
+  constant-coefficient negative Laplacean of §2.2.5. The abstract ADI convergence theorem applies to
+  any two symmetric positive definite matrices. See `SaadSparse.Chapter04.modelH`,
+  `SaadSparse.Chapter04.modelV`, `SaadSparse.Chapter04.laplacian2D_eq_modelH_add_modelV` and
   `SaadSparse.Chapter04.adi_model_problem`.
 
 ## Not formalized

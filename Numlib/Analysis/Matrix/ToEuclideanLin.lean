@@ -15,7 +15,7 @@ import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Eigenspace.Zero
 import Numlib.Analysis.InnerProductSpace.Coercive
 import Numlib.LinearAlgebra.Matrix.Complexify
-import Numlib.LinearAlgebra.Matrix.UnitaryEquiv
+import Numlib.LinearAlgebra.Matrix.Spectrum.UnitaryEquiv
 
 /-!
 # Matrices as operators on Euclidean space
@@ -97,8 +97,9 @@ $\mathbb{C}^n$.
   `Matrix.IsSymm.isSymmetric_toEuclideanLin`. The equivalence of positive definite matrices and
   symmetric coercive operators is `Matrix.posDef_iff_isSymmetricCoercive`. The reading of a Krylov
   subspace of `Matrix.toEuclideanLin A` as a span of columns is
-  `Matrix.krylov_subspace_toEuclideanLin` in `Numlib.Krylov.ToEuclideanLin`, because this module
-  cannot depend on the Krylov theory.
+  `Matrix.krylov_subspace_toEuclideanLin` in
+  `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.ToEuclideanLin`, because this module cannot depend
+  on the Krylov theory.
 * Mathlib's matrix inverse $A^{-1}$ is $0$ for a singular $A$, and the operator algebra has the
   inverse `Ring.inverse`, which is also $0$ at a non-invertible element. The two agree under
   `Matrix.toEuclideanCLM` for an invertible $A$, and the results on inverses assume that $A$ is

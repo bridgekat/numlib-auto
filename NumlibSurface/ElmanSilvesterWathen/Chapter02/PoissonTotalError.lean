@@ -6,12 +6,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 
 /-!
-# Conforming Poisson finite element error and CG
+# Elman, Silvester and Wathen, Chapter 2: Conforming Poisson finite element error and CG
 
-Equation (2.7) of [elman2014finite] splits the squared total gradient error
-into the squared Galerkin discretization error and the coefficient energy error.
-Remark 2.3 follows by applying CG energy optimality to the stiffness system with
-the prescribed discrete lift.
+Equation (2.7) of [elman2014finite] splits the squared total gradient error into the squared
+Galerkin discretization error and the coefficient energy error. Remark 2.3 follows by applying CG
+energy optimality to the stiffness system with the prescribed discrete lift.
 -/
 
 open MeasureTheory TopologicalSpace SobolevMultiIndex Matrix

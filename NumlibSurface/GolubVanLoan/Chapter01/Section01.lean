@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Matrix.RowCol
-import Numlib.FloatingPoint.Program
+import Numlib.NumericalAnalysis.FloatingPoint.Program
 
 /-!
 # Golub and Van Loan, Section 1.1: Basic algorithms and notation
@@ -19,10 +19,11 @@ accumulation of the rounded products onto the initial entry, in whatever loop or
 uses. This is the precise content of the remark in §2.7 of the source, at (2.7.19), that the same
 error result applies if a gaxpy or outer product based procedure is used.
 
-The programs and their run sets use `Numlib.FloatingPoint.Program`. The rounding bridges connect the
-dot product and the matrix products to the relational inner product `FloatingPoint.RoundsDot` and
-matrix product `FloatingPoint.RoundsMul` of `Numlib.FloatingPoint.InnerProduct`, from which Chapter
-2 reads the bounds $|\mathrm{fl}(x^T y) - x^T y| \le \gamma_n |x|^T |y|$ and
+The programs and their run sets use `Numlib.NumericalAnalysis.FloatingPoint.Program`. The rounding
+bridges connect the dot product and the matrix products to the relational inner product
+`FloatingPoint.RoundsDot` and matrix product `FloatingPoint.RoundsMul` of
+`Numlib.NumericalAnalysis.FloatingPoint.InnerProduct`, from which Chapter 2 reads the bounds
+$|\mathrm{fl}(x^T y) - x^T y| \le \gamma_n |x|^T |y|$ and
 $|\mathrm{fl}(AB) - AB| \le \gamma_r |A| |B|$.
 
 ## Main definitions
@@ -73,9 +74,9 @@ $|\mathrm{fl}(AB) - AB| \le \gamma_r |A| |B|$.
 * Every algorithm is written once, as a monadic program in the loop order of the source. It is
   generic in a monad `M` and a rounding hook `rnd : ℝ → M ℝ`, and every product and every sum passes
   through `rnd`, as in the algorithm conventions of `NumlibSurface.GolubVanLoan` and
-  `Numlib.FloatingPoint.Program`. With `M := Id` and `rnd := pure` the program computes in exact
-  arithmetic. With `M := SetM` and `rnd := fp.round` its run set contains every result that
-  floating-point evaluation in the rounding model `fp` can produce.
+  `Numlib.NumericalAnalysis.FloatingPoint.Program`. With `M := Id` and `rnd := pure` the program
+  computes in exact arithmetic. With `M := SetM` and `rnd := fp.round` its run set contains every
+  result that floating-point evaluation in the rounding model `fp` can produce.
 * The state is overwritten as the source overwrites it: vectors by `Function.update`, and matrices
   by `Matrix.updateRow C i (Function.update (C i) j c)` or `Matrix.updateCol`. The colon-notation
   algorithms call the scalar ones. The update $C(i,j) + A(i,:) \cdot B(:,j)$ of Algorithm 1.1.6 is

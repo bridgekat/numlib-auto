@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2PatchEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousSideRows
 
-/-! # Normal midpoint corrections on a fitted rectangular grid -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Normal midpoint corrections on a fitted rectangular grid
+
+This module accompanies Chapter 3 of [elman2014finite]. The interior incidences of the fitted whole
+sides, with both orientations.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

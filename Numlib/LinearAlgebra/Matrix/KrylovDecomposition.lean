@@ -12,7 +12,7 @@ import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.CStarAlgebra.Basic
 import Numlib.Data.Fin.Sum
 import Numlib.Data.Matrix.Mul
-import Numlib.LinearAlgebra.Matrix.UnreducedHessenberg
+import Numlib.LinearAlgebra.Matrix.Special.UnreducedHessenberg
 
 /-!
 # Krylov and Arnoldi decompositions, and the implicit Q theorem
@@ -27,7 +27,7 @@ upper Hessenberg and $b = e_k$ is the last unit vector, as in the definition aft
 §10.5.1 of [golub2013matrix]. A unitary reduction $Q^H A Q = H$ to Hessenberg form is an Arnoldi
 decomposition with zero residual. Its leading $j + 1$ columns form an Arnoldi decomposition with the
 residual $h_{j+1,j} q_{j+1}$. The Arnoldi process produces an Arnoldi decomposition at every step
-(`Numlib.Krylov.Decomposition`).
+(`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Decomposition`).
 
 The main result is the **implicit Q theorem**: two Arnoldi decompositions of $A$ with the same first
 column, the first with unreduced $H$, agree up to a diagonal matrix $D$ with unimodular entries.
@@ -76,8 +76,8 @@ leading columns of the two unitary reductions.
 
 * The predicates are matrix statements over `[RCLike 𝕜]`. The predicates for an orthonormal family
   in an inner product space are `Krylov.IsKrylovDecomposition` and `Krylov.IsArnoldiDecomposition`
-  of `Numlib.Krylov.Decomposition`. That module proves that the predicates here are their instances
-  for `Matrix.toEuclideanLin`.
+  of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Decomposition`. That module proves that the
+  predicates here are their instances for `Matrix.toEuclideanLin`.
 * An Arnoldi decomposition has $k + 1$ columns, indexed by `Fin (k + 1)`, so that the last unit
   vector `Pi.single (Fin.last k) 1` and the first column `Q *ᵥ Pi.single 0 1` are well typed.
 * The implicit Q theorem needs neither a square $Q$ nor a unitary $V^H Q$. The orthonormal columns

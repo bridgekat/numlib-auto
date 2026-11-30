@@ -11,7 +11,7 @@ Keep it free of dependencies on the rest of `Numlib` other than other upstreamin
 -/
 import Mathlib.Analysis.FunctionalSpaces.SobolevInequality
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Numlib.Analysis.Sobolev.Friedrichs
+import Numlib.Analysis.Sobolev.Inequality.Friedrichs
 import Numlib.MeasureTheory.Constructions.Pi
 import Numlib.MeasureTheory.Function.LpInterpolation
 
@@ -37,9 +37,10 @@ Repeated application of these first-order results gives Corollary 9.13: $W^{m,p}
 $W^{m,p}(\mathbb{R}^N) \subset C^k(\mathbb{R}^N)$ for $k + N/p < m$, with the derivatives of order
 $k$ Hölder continuous. The local form gives a $C^k$ representative on $\Omega$ for every function of
 $W^{m,p}_{\mathrm{loc}}(\Omega)$. Remark 13 gives $W^{N,1}(\mathbb{R}^N) \subset
-L^\infty(\mathbb{R}^N)$. The versions on domains are in `Numlib.Analysis.Sobolev.EmbeddingDomain`,
-the compact embeddings (Theorem 9.16) are in `Numlib.Analysis.Sobolev.Compactness`, and the
-one-dimensional theory is in `Numlib.Analysis.Sobolev.Interval.Embedding`.
+L^\infty(\mathbb{R}^N)$. The versions on domains are in
+`Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain`, the compact embeddings (Theorem 9.16) are in
+`Numlib.Analysis.Sobolev.Compactness`, and the one-dimensional theory is in
+`Numlib.Analysis.Sobolev.Interval.Embedding`.
 
 ## Main definitions
 

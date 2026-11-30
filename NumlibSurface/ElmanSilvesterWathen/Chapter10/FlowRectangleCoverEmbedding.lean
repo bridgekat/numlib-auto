@@ -2,12 +2,17 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.CoverCompactness
+import Numlib.Analysis.Sobolev.Compactness.CoverCompactness
 import Numlib.MeasureTheory.Function.LpSeminorm.Basic
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.ObstacleChannelSurface
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
 
-/-! # Physical Sobolev embeddings on the step and obstacle channels -/
+/-!
+# Elman, Silvester and Wathen, Chapter 10: Physical Sobolev embeddings on the step and obstacle channels
+
+This module accompanies Chapter 10 of [elman2014finite]. Physical $H^1$ embeds continuously in $L^4$
+on a finite-volume planar domain covered by finitely many open subsets with physical embeddings.
+-/
 
 open Filter MeasureTheory Set SobolevMultiIndex TopologicalSpace
 open scoped ENNReal

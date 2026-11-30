@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.BenIsraelGreville.Chapter06.Section02
 import Numlib.LinearAlgebra.Matrix.LeastSquares.Total
-import Numlib.LinearAlgebra.Matrix.Procrustes
+import Numlib.LinearAlgebra.Matrix.LeastSquares.Procrustes
 
 /-!
 # Low-rank approximation and total least squares

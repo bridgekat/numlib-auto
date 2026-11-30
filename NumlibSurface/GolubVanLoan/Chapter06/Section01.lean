@@ -22,7 +22,8 @@ proves its normal equations, its SVD form (6.1.14), its limit as $\lambda \to 0$
 the Tikhonov problem (6.1.26).
 
 The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.LeastSquares.Weighted`,
-`Numlib.LinearAlgebra.Matrix.LeastSquares.Regularized` and `Numlib.LinearAlgebra.Matrix.GSVD`.
+`Numlib.LinearAlgebra.Matrix.LeastSquares.Regularized` and
+`Numlib.LinearAlgebra.Matrix.Decomposition.GSVD`.
 
 ## Main definitions
 
@@ -115,19 +116,18 @@ The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.LeastSqu
   weights. See `GolubVanLoan.Chapter06.IsWeightedLeastSquaresSolution` and
   `GolubVanLoan.Chapter06.equation_6_1_1`.
 * **After (6.1.4)** (typo). The positive definite weighted Gram matrix uses the squared weight
-  matrix $D(\delta)^2$, as in the derivative formula. See
-  `GolubVanLoan.Chapter06.equation_6_1_4`.
+  matrix $D(\delta)^2$, as in the derivative formula. See `GolubVanLoan.Chapter06.equation_6_1_4`.
 * **§6.1.4, ridge limits and monotonicity** (reading). The positive-parameter limit selects the
-  minimum-norm solution. The norm is nonincreasing, with strict decrease when $A^Tb$ is nonzero.
-  See `GolubVanLoan.Chapter06.tendsto_ridge_leastSquares` and
+  minimum-norm solution. The norm is nonincreasing, with strict decrease when $A^Tb$ is nonzero. See
+  `GolubVanLoan.Chapter06.tendsto_ridge_leastSquares` and
   `GolubVanLoan.Chapter06.norm_ridge_antitoneOn`.
-* **§6.1.4, cross-validation** (reading). The sum accepts signed weights. Equation (6.1.18) uses
-  the full ridge residual for both the numerator and derivative, with (6.1.17) giving the
-  quotient as the leave-one-out residual. See `GolubVanLoan.Chapter06.crossValidationError` and
+* **§6.1.4, cross-validation** (reading). The sum accepts signed weights. Equation (6.1.18) uses the
+  full ridge residual for both the numerator and derivative, with (6.1.17) giving the quotient as
+  the leave-one-out residual. See `GolubVanLoan.Chapter06.crossValidationError` and
   `GolubVanLoan.Chapter06.equation_6_1_18`.
-* **Theorem 6.1.1 and §6.1.6** (reading). The full GSVD theorem includes the normalization from
-  the CS construction. The generalized eigenvalue relation is homogeneous, with a finite ratio
-  when $\beta_i$ is nonzero. See `GolubVanLoan.Chapter06.theorem_6_1_1_b` and
+* **Theorem 6.1.1 and §6.1.6** (reading). The full GSVD theorem includes the normalization from the
+  CS construction. The generalized eigenvalue relation is homogeneous, with a finite ratio when
+  $\beta_i$ is nonzero. See `GolubVanLoan.Chapter06.theorem_6_1_1_b` and
   `GolubVanLoan.Chapter06.gsvd_generalizedEigen`.
 * **Remark after (6.1.4)** (correction). The source derives the monotonicity of $|r_k(\delta)|$ from
   $\frac{d}{d\delta} [r_k(\delta)^2] < 0$, which fails when $a_k = 0$ or $r_k(\delta) = 0$. The

@@ -2,10 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.ZeroExtensionWithin
+import Numlib.Analysis.Sobolev.Zero.ZeroExtensionWithin
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesZeroBoundaryVelocity
 
-/-! # Extension of the physical homogeneous Stokes velocity and divergence -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Extension of the physical homogeneous Stokes velocity and divergence
+
+This module accompanies Chapter 3 of [elman2014finite]. Extend a homogeneous Stokes velocity by zero
+into a containing open set.
+-/
 
 open MeasureTheory Set TopologicalSpace SobolevMultiIndex
 open scoped ENNReal

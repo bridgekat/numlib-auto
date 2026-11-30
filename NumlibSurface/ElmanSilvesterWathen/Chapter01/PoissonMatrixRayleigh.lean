@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 
-/-! # Rayleigh bounds for the Poisson spectral condition number -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Rayleigh bounds for the Poisson spectral condition number
+
+This module accompanies Chapter 1 of [elman2014finite]. Positive definite Rayleigh bounds control
+the spectral condition number.
+-/
 
 namespace ElmanSilvesterWathen.Chapter01
 

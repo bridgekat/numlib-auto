@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter06"
-
-[[node]]
-id = "streamlineDiffusionNorm_norm_laws"
-source = "elman2014finite, §6.3, Eq. (6.42)"

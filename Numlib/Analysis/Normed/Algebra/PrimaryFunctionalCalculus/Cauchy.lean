@@ -33,9 +33,8 @@ not be the centre. This scalar formula comes from the Taylor expansion with anal
 
 ## Implementation notes
 
-* The contours are circles because circles are the only contours over which Mathlib integrates
-  (`circleIntegral`). A general closed contour around the spectrum is not treated, because it needs
-  winding numbers.
+* This module uses Mathlib's `circleIntegral`. For Lipschitz contours with specified winding
+  numbers, see `Numlib.Analysis.Normed.Algebra.PrimaryFunctionalCalculus.ContourIntegral`.
 * Mathlib has Cauchy's formula for derivatives at the centre of the disc only.
 -/
 

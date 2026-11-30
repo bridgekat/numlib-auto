@@ -1,5 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter03'
-
-[[node]]
-id = 'theorem_3_18_q1pzero_with_oscillation'
-source = 'elman2014finite, Theorem 3.18, (3.131), (3.147), with L² data oscillation'

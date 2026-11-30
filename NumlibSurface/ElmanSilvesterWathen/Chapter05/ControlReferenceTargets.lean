@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineError
 
-/-! # Boundary data and polynomial approximation of the control targets -/
+/-!
+# Elman, Silvester and Wathen, Chapter 5: Boundary data and polynomial approximation of the control targets
+
+This module accompanies Chapter 5 of [elman2014finite]. The biquadratic reference target is
+continuous across both coordinate axes.
+-/
 
 open EuclideanSpace MeasureTheory Set TopologicalSpace
 open scoped ENNReal

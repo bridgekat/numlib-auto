@@ -6,11 +6,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearGalerkinError
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearLocalDensity
 
 /-!
-# Physical weak $H^2$ interpolation on bilinear quadrilaterals
+# Elman, Silvester and Wathen, Chapter 1: Physical weak $H^2$ interpolation on bilinear quadrilaterals
 
-The local nodal interpolant depends continuously on its four vertex values.
-Cellwise smooth approximation passes the physical gradient estimate to weak
-$H^2$ data.
+The local nodal interpolant depends continuously on its four vertex values. Cellwise smooth
+approximation passes the physical gradient estimate to weak $H^2$ data. This material accompanies
+Chapter 1 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

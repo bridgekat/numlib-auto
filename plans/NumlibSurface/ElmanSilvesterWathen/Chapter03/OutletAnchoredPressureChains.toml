@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter03"
-
-[[node]]
-id = "outletAnchoredPressureGrid_sq_le"
-source = 'elman2014finite, Remark 3.31, outlet-anchored diagonal chains'

@@ -11,22 +11,24 @@ import Numlib.LinearAlgebra.Matrix.SaddlePoint
 import Mathlib.Topology.Instances.Matrix
 
 /-!
-# Fast iterative solvers for the linearized unsteady systems
+# Elman, Silvester and Wathen, Section 10.3: Fast iterative solvers for the linearized systems
 
-The trapezoidal step solves for the velocity increment divided by the step
-size, with a known essential lift and the new pressure. The velocity block
-contains twice the velocity mass and one step-scaled convection–diffusion
-block. The three constituent matrices are block diagonal in a component basis.
-The divergence block uses the negative-divergence convention of
-Chapter 3. Consequently the displayed load in (10.41) changes sign in the
-symmetric off-diagonal assembly (10.39), and the lift contributes to both
-loads.
+The trapezoidal step solves for the velocity increment divided by the step size, with a known
+essential lift and the new pressure. The velocity block contains twice the velocity mass and one
+step-scaled convection–diffusion block. The three constituent matrices are block diagonal in a
+component basis. The divergence block uses the negative-divergence convention of Chapter 3.
+Consequently the displayed load in (10.41) changes sign in the symmetric off-diagonal assembly
+(10.39), and the lift contributes to both loads.
 
-The pressure Schur operator and right preconditioners use Chapter 9's signs
-and block factors. Inflow/outflow geometry, mesh-uniform stability and
-iteration histories require additional results. In particular the PCD
-pressure operator is supplied as data, with its Robin and outflow boundary
-conditions to be justified separately.
+The pressure Schur operator and right preconditioners use Chapter 9's signs and block factors.
+Inflow/outflow geometry, mesh-uniform stability and iteration histories require additional results.
+In particular the PCD pressure operator is supplied as data, with its Robin and outflow boundary
+conditions to be justified separately. This material accompanies Chapter 10 of [elman2014finite].
+
+## Not formalized
+
+* **Section 10.3, mesh-uniform unsteady preconditioners.** The comparison on fitted outlet domains
+  requires pressure transport and mixed regularity estimates uniform in the time step.
 -/
 
 noncomputable section
@@ -542,6 +544,8 @@ abbrev unsteadyOseenSchur (M A N : Matrix v v ℝ) (B : Matrix p v ℝ) (ν k : 
   navierStokesSchurComplement (equation_10_40 M A N ν k) B 0
 
 omit [Fintype p] [DecidableEq p] in
+/-- The unsteady Oseen Schur complement is $B(M + νA + kN)^{-1}Bᵀ$, with the operator matrix
+identified by `equation_10_40`. -/
 theorem unsteadyOseenSchur_eq (M A N : Matrix v v ℝ) (B : Matrix p v ℝ) (ν k : ℝ) :
     unsteadyOseenSchur M A N B ν k = B * (equation_10_40 M A N ν k)⁻¹ * Bᵀ := by
   simp [navierStokesSchurComplement]

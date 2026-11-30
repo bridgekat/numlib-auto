@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Numlib.Analysis.Calculus.ContDiffOnIcc
-import Numlib.ODE.RungeKutta
+import Numlib.Analysis.Calculus.ContDiff.ContDiffOnIcc
+import Numlib.NumericalAnalysis.ODE.RungeKutta
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter11.Section01
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter11.Section02
 
@@ -30,9 +30,9 @@ test problem tends to $0$ (Definition 11.6), and the region of absolute stabilit
 $\mathcal{A}$ of the values $z = h\lambda$ for which this holds (11.26). The module computes
 $\mathcal{A}$ for forward Euler (11.27), backward Euler, Crank–Nicolson and Heun's method, proves
 Examples 11.1 and 11.2, decides which of these methods are A-stable, and proves Remark 11.2 for the
-explicit Runge–Kutta methods. The proofs specialize the backbone modules `Numlib.ODE.OneStep` (at
-$E = \mathbb{R}$, and at $E = \mathbb{C}$ for the test problem),
-`Numlib.Analysis.ODE.DiscreteGronwall` and `Numlib.ODE.RungeKutta`.
+explicit Runge–Kutta methods. The proofs specialize the backbone modules
+`Numlib.NumericalAnalysis.ODE.OneStep` (at $E = \mathbb{R}$, and at $E = \mathbb{C}$ for the test
+problem), `Numlib.Analysis.ODE.DiscreteGronwall` and `Numlib.NumericalAnalysis.ODE.RungeKutta`.
 
 ## Main definitions
 
@@ -125,25 +125,24 @@ $E = \mathbb{R}$, and at $E = \mathbb{C}$ for the test problem),
 ## Deviations from the source
 
 * **Equations (11.11)–(11.14)** (generalization). The recurrences and truncation errors admit
-  implicit increments and arbitrary functions in place of the exact solution. The global error
-  uses a finite supremum, including the empty grid. Consistency and order use the limit as $h$
-  decreases to zero through positive steps.
+  implicit increments and arbitrary functions in place of the exact solution. The global error uses
+  a finite supremum, including the empty grid. Consistency and order use the limit as $h$ decreases
+  to zero through positive steps.
 * **Definition 11.4, equation (11.18), and Theorem 11.1** (reading). Zero-stability concerns all
-  existing orbits, including implicit ones, on the finite grid prefix. The Lipschitz hypothesis
-  is uniform in all times of the interval and all old-state values. In its general form it also
-  quantifies independently over both new-state values, which forces independence of the new
-  state.
-* **Definition 11.5 and Theorem 11.2** (reading). The convergence statements concern all
-  existing orbits with fixed exact initial data, a special case of the printed hypothesis that
-  the initial discrepancy tends to zero or is $O(h^p)$. The algebraic error bound itself allows
-  an arbitrary initial discrepancy.
+  existing orbits, including implicit ones, on the finite grid prefix. The Lipschitz hypothesis is
+  uniform in all times of the interval and all old-state values. In its general form it also
+  quantifies independently over both new-state values, which forces independence of the new state.
+* **Definition 11.5 and Theorem 11.2** (reading). The convergence statements concern all existing
+  orbits with fixed exact initial data, a special case of the printed hypothesis that the initial
+  discrepancy tends to zero or is $O(h^p)$. The algebraic error bound itself allows an arbitrary
+  initial discrepancy.
 * **Equation (11.22)** (reading). The Euler estimate assumes a uniform bound $M$ on the second
   derivative of the exact solution, and its conclusions concern admissible grid points.
-* **Section 11.3.3, implicit method regions and Heun** (reading). The backward Euler region is
-  the strict exterior of the unit disk, as shown in Figure 11.3. The two implicit solution
-  formulas require their denominators to be nonzero. The Crank–Nicolson and Heun results give
-  exact complex regions. The Heun theorem gives equality of the real-axis restrictions with
-  forward Euler without comparing the two complex regions.
+* **Section 11.3.3, implicit method regions and Heun** (reading). The backward Euler region is the
+  strict exterior of the unit disk, as shown in Figure 11.3. The two implicit solution formulas
+  require their denominators to be nonzero. The Crank–Nicolson and Heun results give exact complex
+  regions. The Heun theorem gives equality of the real-axis restrictions with forward Euler without
+  comparing the two complex regions.
 * **Equation (11.13)** (reading). The condition "for all $t_n$" is read uniformly in
   $t \in [t_0, t_0 + T]$. See `QuarteroniSaccoSaleri.Chapter11.equation_11_13`.
 * **Definition 11.6** (reading). An absolutely stable method must also compute a sequence from every

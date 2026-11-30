@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleVertexPaths
 
-/-! # Side length ratios on four-cell macroelements -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Side length ratios on four-cell macroelements
+
+This module accompanies Chapter 3 of [elman2014finite]. The side length equals the Euclidean
+distance of its physical endpoints.
+-/
 
 open EuclideanSpace TopologicalSpace
 

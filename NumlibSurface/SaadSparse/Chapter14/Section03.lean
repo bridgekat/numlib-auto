@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.SchurComplement
-import Numlib.DomainDecomposition.Schwarz
-import Numlib.Stationary.Block
+import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
+import Numlib.NumericalAnalysis.PDE.DomainDecomposition.Schwarz
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Block
 import NumlibSurface.SaadSparse.Chapter12.Section02
 
 /-!
@@ -22,8 +22,8 @@ Schwarz procedure (14.25) with its error operator $Q_s$ (14.26), the additive pr
 14.6 on the largest eigenvalue of the additive Schwarz operator $A_J = \sum_i P_i$ (14.37),
 Assumptions 1 and 2, the lower bound $\lambda_{\min}(A_J) \ge 1/K_0$ of Theorem 14.7, and the
 contraction rate of a multiplicative sweep in Lemma 14.8 and Theorem 14.9. The convergence theory
-specializes `Numlib.DomainDecomposition.Schwarz`, whose statements are about orthogonal projectors
-in an inner product space, in the energy inner product of $A$.
+specializes `Numlib.NumericalAnalysis.PDE.DomainDecomposition.Schwarz`, whose statements are about
+orthogonal projectors in an inner product space, in the energy inner product of $A$.
 
 Theorem 14.2 concerns the other partitioning of the chapter, the vertex-based one of Section 14.2.3.
 There each of $s$ subdomains owns interior nodes and interface nodes, the local matrices are $A_i =
@@ -119,28 +119,26 @@ the elimination of the interior variables commutes with taking the block-lower t
 
 * **(14.8)–(14.14)** (representation). `SaadSparse.Chapter14.VertexPartitioning` groups all
   interiors before interfaces and uses a label to recover each subdomain's blocks. Sums over
-  off-diagonal subdomains include zero couplings in place of the source's explicit neighbor
-  sets. Local Schur formulas use total inverses.
+  off-diagonal subdomains include zero couplings in place of the source's explicit neighbor sets.
+  Local Schur formulas use total inverses.
 * **Algorithm 14.3 and Theorem 14.2** (representation and hypotheses).
   `SaadSparse.Chapter14.VertexPartitioning.schwarzSweep` is an exact global block-lower inverse
-  update. `SaadSparse.Chapter14.theorem_14_2` makes the local inverses of $B_i$ and $S_i$ well
-  posed explicitly and allows real or complex matrices with arbitrary coupling patterns of the
-  given block shape.
-* **Proposition 14.3 and Lemma 14.4** (scope). `SaadSparse.Chapter14.proposition_14_3` states
-  the fixed-point update under positive definiteness and includes the additive identities from
-  §14.3.3. `SaadSparse.Chapter14.lemma_14_4` writes the recurrences from prefix $0$ and includes
-  the sum from (14.35).
-* **Theorems 14.5 and 14.7** (generalization). The eigenvalue bounds are stated for every
-  eigenvalue through its real part over the real or complex field, with companion inequalities
-  for the energy quadratic form. The orthogonal projector theory uses the Hermitian energy inner
-  product.
+  update. `SaadSparse.Chapter14.theorem_14_2` makes the local inverses of $B_i$ and $S_i$ well posed
+  explicitly and allows real or complex matrices with arbitrary coupling patterns of the given block
+  shape.
+* **Proposition 14.3 and Lemma 14.4** (scope). `SaadSparse.Chapter14.proposition_14_3` states the
+  fixed-point update under positive definiteness and includes the additive identities from §14.3.3.
+  `SaadSparse.Chapter14.lemma_14_4` writes the recurrences from prefix $0$ and includes the sum from
+  (14.35).
+* **Theorems 14.5 and 14.7** (generalization). The eigenvalue bounds are stated for every eigenvalue
+  through its real part over the real or complex field, with companion inequalities for the energy
+  quadratic form. The orthogonal projector theory uses the Hermitian energy inner product.
 * **Assumption 2 and Lemma 14.8** (generalization).
-  `SaadSparse.Chapter14.IsStrengthenedCauchySchwarz` takes vectors already in each projector's
-  range and uses the real parts of their Hermitian inner products.
-  `SaadSparse.Chapter14.lemma_14_8` requires Assumption 2 alone.
-* **Theorem 14.9** (reading). `SaadSparse.Chapter14.theorem_14_9` gives the operator bound
-  pointwise in the energy norm over the real or complex field, with $K_0>0$ and $K_1\ge0$
-  explicit.
+  `SaadSparse.Chapter14.IsStrengthenedCauchySchwarz` takes vectors already in each projector's range
+  and uses the real parts of their Hermitian inner products. `SaadSparse.Chapter14.lemma_14_8`
+  requires Assumption 2 alone.
+* **Theorem 14.9** (reading). `SaadSparse.Chapter14.theorem_14_9` gives the operator bound pointwise
+  in the energy norm over the real or complex field, with $K_0>0$ and $K_1\ge0$ explicit.
 * **Theorem 14.6** (correction). The book asks only that subdomains of the same colour have no
   common nodes. This is not enough; the theorem assumes that subdomains of the same colour have no
   coupling in $A$. See `SaadSparse.Chapter14.theorem_14_6`.

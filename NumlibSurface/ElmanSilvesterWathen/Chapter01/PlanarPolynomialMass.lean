@@ -2,19 +2,19 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.FiniteElement.NodalMass
-import Numlib.FiniteElement.NodalMassAssembly
+import Numlib.NumericalAnalysis.FiniteElement.Assembly.NodalMass
+import Numlib.NumericalAnalysis.FiniteElement.Assembly.NodalMassAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularTensorAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangularPolynomialError
 
 /-!
-# Higher-order mass bounds on planar Poisson meshes
+# Elman, Silvester and Wathen, Chapter 1: Higher-order mass bounds on planar Poisson meshes
 
-Affine transport of the fixed reference nodal basis supplies a mass bound
-on each cell. The sum uses the volumes of the patches of physical nodes,
-including edge and interior nodes. Shape regularity and quasi-uniformity
-then yield the two-sided quadratic-form bounds of Remark 1.32.
+Affine transport of the fixed reference nodal basis supplies a mass bound on each cell. The sum uses
+the volumes of the patches of physical nodes, including edge and interior nodes. Shape regularity
+and quasi-uniformity then yield the two-sided quadratic-form bounds of Remark 1.32. This material
+accompanies Chapter 1 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

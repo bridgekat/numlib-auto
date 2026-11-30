@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.LanczosTridiag
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.LanczosTridiag
 import Numlib.Optimization.Subproblem.KrylovConvergence
 import NumlibSurface.CartisGouldToint.Chapter08.Section02
 
@@ -23,7 +23,9 @@ subproblems become the subproblems for $(\gamma_1 e_1, T_k)$ in the Euclidean no
 (10.1.5)–(10.1.6). Section 10.1.2 shows that in the hard case the Krylov subspaces never meet the
 leftmost eigenvectors. The Lanczos quantities are defined through the Lanczos process of the scaled
 operator $M^{-1} H$ on the $M$-inner product space `Subproblem.ScaledSpace`, with the backbone
-modules `Numlib.Krylov.Subspace`, `Numlib.Krylov.Arnoldi` and `Numlib.Krylov.Lanczos`.
+modules `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`.
 
 ## Main definitions
 
@@ -60,8 +62,8 @@ modules `Numlib.Krylov.Subspace`, `Numlib.Krylov.Arnoldi` and `Numlib.Krylov.Lan
 
 * Lanczos indices are $0$-based in the definitions: `CartisGouldToint.Chapter10.lanczosVec hM H g j`
   is $q_{j+1}$.
-* Runs of Algorithm 10.1.1 are indexed as in the source, from $k = 1$. Division by zero gives
-  a zero coefficient, and the recurrence has zero state from the iteration after breakdown.
+* Runs of Algorithm 10.1.1 are indexed as in the source, from $k = 1$. Division by zero gives a zero
+  coefficient, and the recurrence has zero state from the iteration after breakdown.
 
 ## Deviations from the source
 
@@ -70,20 +72,20 @@ modules `Numlib.Krylov.Subspace`, `Numlib.Krylov.Arnoldi` and `Numlib.Krylov.Lan
 * **Section 10.1.1, nesting of the Krylov subspaces** (typo). $\mathcal{K}(A, b, k + 1)$ is the span
   of $\mathcal{K}(A, b, k) \cup \{A^k b\}$, not the union. See
   `CartisGouldToint.Chapter10.krylovSpace_succ`.
-* **Equation (10.1.2), reduced subproblems** (generalization). The columns may be dependent.
-  See `CartisGouldToint.Chapter10.subspaceSolution_iff_reduced`.
-* **Algorithm 10.1.1, preconditioning** (typo). Computing $M^{-1}t_k$ solves $M y_k=t_k$.
-  See `CartisGouldToint.Chapter10.algorithm_10_1_1.t_eq`.
+* **Equation (10.1.2), reduced subproblems** (generalization). The columns may be dependent. See
+  `CartisGouldToint.Chapter10.subspaceSolution_iff_reduced`.
+* **Algorithm 10.1.1, preconditioning** (typo). Computing $M^{-1}t_k$ solves $M y_k=t_k$. See
+  `CartisGouldToint.Chapter10.algorithm_10_1_1.t_eq`.
 * **Algorithm 10.1.1, breakdown and grade** (correction). The grade counts the nonzero Lanczos
-  vectors. For grade $d<n$, breakdown is detected at $k=d+1$ by $\gamma_{d+1}=0$.
-  The formal recurrence also defines coefficients beyond the printed stopping index.
-  See `CartisGouldToint.Chapter10.algorithm_10_1_1_spec`.
-* **Equation (10.1.4), zero starting vector** (generalization). The reduced-gradient
-  identity includes $g=0$, when $\gamma_1=0$ and the process has grade zero.
-  See `CartisGouldToint.Chapter10.lanczosGrad_eq`.
+  vectors. For grade $d<n$, breakdown is detected at $k=d+1$ by $\gamma_{d+1}=0$. The formal
+  recurrence also defines coefficients beyond the printed stopping index. See
+  `CartisGouldToint.Chapter10.algorithm_10_1_1_spec`.
+* **Equation (10.1.4), zero starting vector** (generalization). The reduced-gradient identity
+  includes $g=0$, when $\gamma_1=0$ and the process has grade zero. See
+  `CartisGouldToint.Chapter10.lanczosGrad_eq`.
 * **Section 10.1.2, hard-case Krylov space** (correction). Its elements lie in the span of the
-  remaining generalized eigenvectors. The result uses the orthogonality condition at any
-  leftmost eigenvalue. See `CartisGouldToint.Chapter10.krylov_hardCase_10_1_2`.
+  remaining generalized eigenvectors. The result uses the orthogonality condition at any leftmost
+  eigenvalue. See `CartisGouldToint.Chapter10.krylov_hardCase_10_1_2`.
 -/
 
 open Matrix Set

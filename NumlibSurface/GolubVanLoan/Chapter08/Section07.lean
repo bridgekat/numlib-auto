@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import Numlib.Eigen.Pencil
-import Numlib.Eigen.SymmetricPencil
-import Numlib.LinearAlgebra.Matrix.SVD
+import Numlib.LinearAlgebra.Eigenspace.Pencil
+import Numlib.LinearAlgebra.Eigenspace.SymmetricPencil
+import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
 import NumlibSurface.GolubVanLoan.Chapter03.Section01
 import NumlibSurface.GolubVanLoan.Chapter04.Section02
 import NumlibSurface.GolubVanLoan.Chapter05.Section02
@@ -31,10 +31,11 @@ eigenvalue problem $(\lambda^2 M + \lambda C + K) x = 0$ of (8.7.12): the scalar
 (8.7.13)–(8.7.14), the linearizations (8.7.15)–(8.7.16), the real parts of the eigenvalues in the
 damped and the gyroscopic cases, and palindromic problems (8.7.17)–(8.7.18).
 
-The proofs specialize the backbone modules `Numlib.Eigen.Pencil` (the eigenvalues of a pencil),
-`Numlib.Eigen.SymmetricPencil` (the sorted eigenvalues of a symmetric-definite pencil and the
-Crawford number) and `Numlib.LinearAlgebra.Matrix.SVD`. The algorithms call the programs of Chapters
-3–5 of the library.
+The proofs specialize the backbone modules `Numlib.LinearAlgebra.Eigenspace.Pencil` (the eigenvalues
+of a pencil), `Numlib.LinearAlgebra.Eigenspace.SymmetricPencil` (the sorted eigenvalues of a
+symmetric-definite pencil and the Crawford number) and
+`Numlib.LinearAlgebra.Matrix.Decomposition.SVD`. The algorithms call the programs of Chapters 3–5 of
+the library.
 
 ## Main definitions
 
@@ -128,17 +129,15 @@ Crawford number) and `Numlib.LinearAlgebra.Matrix.SVD`. The algorithms call the 
 * **§8.7.2, Cholesky spectrum** (reading). `GolubVanLoan.Chapter08.pencil_eq_cholesky_spectrum`
   combines the source’s Cholesky spectral identity with identification of the output of an exact
   Schur routine.
-* **Equation (8.7.5)** (reading). `GolubVanLoan.Chapter08.generalizedRayleighQuotientIteration`
-  uses totalized inversion and returns zero at a singular shifted solve or zero normalization
-  direction.
-* **§8.7.4, GSVD pencil consequences** (reading).
-  `GolubVanLoan.Chapter08.gsvd_columns_and_pencil` assumes the corresponding $\beta_k\neq 0$ for
-  each finite generalized eigenvalue and assumes all denominators are nonzero to identify the
-  full finite spectrum.
+* **Equation (8.7.5)** (reading). `GolubVanLoan.Chapter08.generalizedRayleighQuotientIteration` uses
+  totalized inversion and returns zero at a singular shifted solve or zero normalization direction.
+* **§8.7.4, GSVD pencil consequences** (reading). `GolubVanLoan.Chapter08.gsvd_columns_and_pencil`
+  assumes the corresponding $\beta_k\neq 0$ for each finite generalized eigenvalue and assumes all
+  denominators are nonzero to identify the full finite spectrum.
 * **Algorithm 8.7.2 and the following RQ discussion** (typo).
-  `GolubVanLoan.Chapter08.algorithm_8_7_2_spec` uses $D_B\in\mathbb{R}^{m_2\times n}$,
-  correcting the printed $m_1$. `GolubVanLoan.Chapter08.gsvd_subspace_via_rq` uses $X=R^{-1}V$,
-  as follows from $RX=V$.
+  `GolubVanLoan.Chapter08.algorithm_8_7_2_spec` uses $D_B\in\mathbb{R}^{m_2\times n}$, correcting
+  the printed $m_1$. `GolubVanLoan.Chapter08.gsvd_subspace_via_rq` uses $X=R^{-1}V$, as follows from
+  $RX=V$.
 * **§8.7.9, quadratic eigenvalue problems** (generalization).
   `GolubVanLoan.Chapter08.equation_8_7_13`, `GolubVanLoan.Chapter08.equation_8_7_15`, and
   `GolubVanLoan.Chapter08.qep_re_nonpos` allow complex coefficient matrices. The discriminant

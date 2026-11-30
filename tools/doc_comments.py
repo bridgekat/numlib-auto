@@ -150,6 +150,7 @@ class Source:
         co = "".join(pieces).split("\n")
         for k in range(1, n + 1):
             self.codeonly[k] = co[k - 1]
+        self.docs_ending_at = {c[2]: c for c in self.comment_at.values() if c[0] == "doc"}
 
     def is_code_line(self, k):
         return 1 <= k <= len(self.lines) and not self.inside[k] and self.codeonly[k].strip() != ""
@@ -499,6 +500,46 @@ def parse_docfile(text):
     return [(k, n, "\n".join(body).strip("\n")) for k, n, body in entries]
 
 
+def declaration_prefix_start(src, line):
+    """Find the start of the attribute blocks immediately before a declaration."""
+    while line > 1:
+        end = line - 1
+        while end > 0 and not src.codeonly[end].strip() and end not in src.docs_ending_at:
+            end -= 1
+        if end == 0 or not src.codeonly[end].rstrip().endswith("]"):
+            break
+        depth = 0
+        for previous in range(end, 0, -1):
+            code = re.sub(r'"(?:\\.|[^"\\])*"', '""', src.codeonly[previous]).strip()
+            depth += code.count("]") - code.count("[")
+            if depth <= 0:
+                break
+        if depth != 0 or not code.startswith("@["):
+            break
+        attributes = " ".join(
+            re.sub(r'"(?:\\.|[^"\\])*"', '""', src.codeonly[k]).strip()
+            for k in range(previous, end + 1)
+        )
+        for offset, char in enumerate(attributes[1:], 1):
+            depth += (char == "[") - (char == "]")
+            if depth == 0:
+                break
+        if attributes[offset + 1:].strip():
+            break
+        line = previous
+    return line
+
+
+def preceding_doc(src, line):
+    """Find an attached doc comment across intervening whitespace and ordinary comments."""
+    for previous in range(line - 1, 0, -1):
+        if previous in src.docs_ending_at:
+            return src.docs_ending_at[previous]
+        if src.codeonly[previous].strip():
+            break
+    return None
+
+
 def apply_entries(text, entries):
     src = Source(text)
     lines = src.lines
@@ -536,13 +577,11 @@ def apply_entries(text, entries):
                                       "field or a constructor; this line is not one (for 'omit ... in' or "
                                       "'include ... in', use the line of the declaration after it)")
                         continue
-                    k = N
-                    while k > 1 and src.is_code_line(k - 1) and re.match(r"^\s*@\[[^\]]*\]\s*$", src.codeonly[k - 1]):
-                        k -= 1
-                    prev = [c for c in src.comment_at.values() if c[2] == k - 1 and c[0] == "doc"]
+                    k = declaration_prefix_start(src, N)
+                    prev = preceding_doc(src, k)
                     indent = re.match(r"\s*", lines[k - 1]).group(0)
                     if prev:
-                        edits.append((prev[0][1], prev[0][2] + 1, render_doc(body, indent)))
+                        edits.append((prev[1], prev[2] + 1, render_doc(body, indent)))
                     else:
                         edits.append((k, k, render_doc(body, indent)))
                 else:
@@ -557,12 +596,10 @@ def apply_entries(text, entries):
                     # insert a new block; never between a doc comment and its declaration
                     k = N
                     if not com:
-                        while k > 1 and src.is_code_line(k - 1) and \
-                                re.match(r"^\s*@\[[^\]]*\]\s*$", src.codeonly[k - 1]):
-                            k -= 1
-                        prev = [c for c in src.comment_at.values() if c[2] == k - 1 and c[0] == "doc"]
+                        k = declaration_prefix_start(src, N)
+                        prev = preceding_doc(src, k)
                         if prev:
-                            k = prev[0][1]
+                            k = prev[1]
                     new = render_mod(body, "")
                     if k > 1 and lines[k - 2].strip() != "":
                         new = [""] + new
@@ -661,7 +698,10 @@ def style_problems(path, text):
             continue
         body = "\n".join(lines[a - 1:b])
         for off, l in enumerate(lines[a - 1:b]):
-            if len(l) > WIDTH:
+            unbreakable = l.lstrip().startswith(("|", "# ")) or re.fullmatch(
+                r"\s*(?:\* )?`[^ `]+`[.:]?\s*", l
+            )
+            if len(l) > WIDTH and not unbreakable:
                 probs.append((a + off, f"line longer than {WIDTH} characters"))
         if len(re.findall(r"(?<!\\)\$", body)) % 2:
             probs.append((a, "odd number of '$' in this comment"))
@@ -673,15 +713,19 @@ def style_problems(path, text):
         if m:
             probs.append((a, f"mathematical notation in backticks; use LaTeX: {m.group(0)[:60]}"))
     decls = scan_decls(src)
-    doc_ends = {c[2] for c in src.comment_at.values() if c[0] == "doc"}
     for d in decls:
         if d["private"] or d["kind"] in ("instance", "example", "alias"):
             continue
-        k = d["line"]
-        while k > 1 and src.is_code_line(k - 1) and re.match(r"^\s*@\[[^\]]*\]\s*$", src.codeonly[k - 1]):
-            k -= 1
-        if (k - 1) not in doc_ends:
+        k = declaration_prefix_start(src, d["line"])
+        doc = preceding_doc(src, k)
+        if doc is None:
             probs.append((d["line"], f"public {d['kind']} '{d['name']}' has no doc comment"))
+        else:
+            start = declaration_prefix_start(src, doc[1])
+            if start != doc[1]:
+                probs.append((doc[1], "a declaration doc comment must precede its attributes"))
+            if preceding_doc(src, start):
+                probs.append((doc[1], "duplicate declaration doc comments"))
     return probs
 
 

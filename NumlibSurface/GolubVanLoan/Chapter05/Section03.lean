@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.CrossProduct
-import Numlib.Conditioning.LeastSquares
-import Numlib.LinearAlgebra.Matrix.RankRevealing
+import Numlib.NumericalAnalysis.Conditioning.LeastSquares
+import Numlib.LinearAlgebra.Matrix.Rank.RankRevealing
 import Numlib.LinearAlgebra.Matrix.LeastSquares.Regularized
 import Numlib.LinearAlgebra.Matrix.LeastSquares.Weighted
 import NumlibSurface.GolubVanLoan.Chapter03.Section01
@@ -26,8 +26,9 @@ error (5.3.6)–(5.3.8), least squares by modified Gram–Schmidt (§5.3.5), the
 problem (Theorem 5.3.1 with (5.3.9), (5.3.10), (5.3.15) and (5.3.16)), the augmented system (5.3.20)
 with its QR solution and iterative improvement (§5.3.8), and the nearness problems for points, lines
 and planes in $\mathbb{R}^3$ of §5.3.9, (5.3.21)–(5.3.29). The proofs use the least-squares theory
-of `Numlib.LinearAlgebra.Matrix.LeastSquares` and `Numlib.Conditioning.LeastSquares`, and the
-programs and rounding results of §3.1, §4.2, §5.1 and §5.2.
+of `Numlib.LinearAlgebra.Matrix.LeastSquares` and
+`Numlib.NumericalAnalysis.Conditioning.LeastSquares`, and the programs and rounding results of §3.1,
+§4.2, §5.1 and §5.2.
 
 ## Main definitions
 
@@ -137,17 +138,16 @@ programs and rounding results of §3.1, §4.2, §5.1 and §5.2.
 
 ## Deviations from the source
 
-* **Equation (5.3.5)** (generalization). The QR residual split is independent of rank. The
-  inverse formula for the minimizer uses full column rank. See
-  `GolubVanLoan.Chapter05.equation_5_3_5`.
+* **Equation (5.3.5)** (generalization). The QR residual split is independent of rank. The inverse
+  formula for the minimizer uses full column rank. See `GolubVanLoan.Chapter05.equation_5_3_5`.
 * **§5.3.5, augmented modified Gram–Schmidt** (reading). The exact theorem requires independent
   columns of $[A\mid b]$ to justify the final normalization. See
   `GolubVanLoan.Chapter05.mgs_augmented`.
-* **Equation (5.3.9)** (reading). The projector norm identities assume $0<n<m$. A full-rank
-  square matrix has zero residual projector. See `GolubVanLoan.Chapter05.equation_5_3_9`.
-* **§5.3.8, iterative improvement** (reading). The program takes an iteration count and two
-  rounding functions. The exact theorem gives a solution after any positive number of
-  iterations. See `GolubVanLoan.Chapter05.lsIterativeImprovement` and
+* **Equation (5.3.9)** (reading). The projector norm identities assume $0<n<m$. A full-rank square
+  matrix has zero residual projector. See `GolubVanLoan.Chapter05.equation_5_3_9`.
+* **§5.3.8, iterative improvement** (reading). The program takes an iteration count and two rounding
+  functions. The exact theorem gives a solution after any positive number of iterations. See
+  `GolubVanLoan.Chapter05.lsIterativeImprovement` and
   `GolubVanLoan.Chapter05.lsIterativeImprovement_spec`.
 * **Equation (5.3.25)** (reading). The normalized inner product requires nonzero vectors. See
   `GolubVanLoan.Chapter05.equation_5_3_25`.

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.ODE.OneStep
+import Numlib.NumericalAnalysis.ODE.OneStep
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 11.2: One-step numerical methods
@@ -14,11 +14,12 @@ four elementary one-step methods are forward Euler (11.7), backward Euler (11.8)
 (11.9) and Heun (11.10), written as the book writes them. Definition 11.3 separates explicit methods
 from implicit methods, and the module proves the book's classification of the four methods.
 
-All statements are the scalar case $E = \mathbb{R}$ of `Numlib.ODE.OneStep`. The grid is `ODE.node`
-and `ODE.gridCount`. A one-step method is a step relation `ODE.OneStep.StepRel ℝ`; for the methods
-of this chapter it is the relation `ODE.OneStep.ofIncrement Φ` of an increment function
-`Φ : ODE.OneStep.Increment ℝ`. The four methods are `ODE.OneStep.forwardEuler`,
-`ODE.OneStep.backwardEuler`, `ODE.OneStep.crankNicolson` and `ODE.OneStep.heun`.
+All statements are the scalar case $E = \mathbb{R}$ of `Numlib.NumericalAnalysis.ODE.OneStep`. The
+grid is `ODE.node` and `ODE.gridCount`. A one-step method is a step relation
+`ODE.OneStep.StepRel ℝ`; for the methods of this chapter it is the relation
+`ODE.OneStep.ofIncrement Φ` of an increment function `Φ : ODE.OneStep.Increment ℝ`. The four methods
+are `ODE.OneStep.forwardEuler`, `ODE.OneStep.backwardEuler`, `ODE.OneStep.crankNicolson` and
+`ODE.OneStep.heun`.
 
 ## Main definitions
 
@@ -62,12 +63,12 @@ of this chapter it is the relation `ODE.OneStep.ofIncrement Φ` of an increment 
 
 * **Section 11.2, grid and equations (11.7)–(11.10)** (generalization). The grid expression and
   recurrence identities extend to all natural indices and real steps. The positive-step grid
-  maximality claims also hold for $T=0$. The orbit predicate gives the recursion without fixing
-  the starting value, while `iterate` starts from $y_0$.
-* **Definitions 11.2 and 11.3** (reading). `definition_11_2` constructs a one-step relation from
-  a supplied increment. `definition_11_3` tests whether this increment depends on the new state.
-  The backward Euler and Crank–Nicolson results exhibit $f(t,y)=y$ as a dependence witness.
-  Particular fields independent of $y$ can give explicit increments.
+  maximality claims also hold for $T=0$. The orbit predicate gives the recursion without fixing the
+  starting value, while `iterate` starts from $y_0$.
+* **Definitions 11.2 and 11.3** (reading). `definition_11_2` constructs a one-step relation from a
+  supplied increment. `definition_11_3` tests whether this increment depends on the new state. The
+  backward Euler and Crank–Nicolson results exhibit $f(t,y)=y$ as a dependence witness. Particular
+  fields independent of $y$ can give explicit increments.
 -/
 
 open Set ODE ODE.OneStep

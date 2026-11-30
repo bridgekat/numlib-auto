@@ -2,12 +2,12 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.Companion
+import Numlib.LinearAlgebra.Matrix.Spectrum.Companion
 import Numlib.LinearAlgebra.Matrix.Complexify
 import Numlib.LinearAlgebra.Matrix.KrylovDecomposition
-import Numlib.LinearAlgebra.Matrix.QR
-import Numlib.LinearAlgebra.Matrix.RealSchur
-import Numlib.LinearAlgebra.Matrix.UnreducedHessenberg
+import Numlib.LinearAlgebra.Matrix.Decomposition.QR
+import Numlib.LinearAlgebra.Matrix.Decomposition.RealSchur
+import Numlib.LinearAlgebra.Matrix.Special.UnreducedHessenberg
 import NumlibSurface.GolubVanLoan.Chapter05.Section02
 import NumlibSurface.GolubVanLoan.Chapter07.Section03
 
@@ -22,11 +22,12 @@ implicit Q theorem (Theorem 7.4.2), Krylov matrices and unreduced Hessenberg mat
 7.4.3), the geometric multiplicity of the eigenvalues of an unreduced Hessenberg matrix (Theorem
 7.4.4), and the companion matrix decomposition (7.4.4) with nonderogatory matrices (§7.4.6).
 
-The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.RealSchur` (quasi-triangular
-matrices), `Numlib.LinearAlgebra.Matrix.UnreducedHessenberg` (unreduced Hessenberg and Krylov
-matrices), `Numlib.LinearAlgebra.Matrix.Companion` (companion matrices) and
-`Numlib.FloatingPoint.Householder` (the rounding analysis of the Householder reduction). The
-algorithms reuse the Householder and Givens programs of §5.1 and Algorithm 5.2.5.
+The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Decomposition.RealSchur`
+(quasi-triangular matrices), `Numlib.LinearAlgebra.Matrix.Special.UnreducedHessenberg` (unreduced
+Hessenberg and Krylov matrices), `Numlib.LinearAlgebra.Matrix.Spectrum.Companion` (companion
+matrices) and `Numlib.NumericalAnalysis.FloatingPoint.Householder` (the rounding analysis of the
+Householder reduction). The algorithms reuse the Householder and Givens programs of §5.1 and
+Algorithm 5.2.5.
 
 ## Main definitions
 
@@ -102,20 +103,19 @@ algorithms reuse the Householder and Givens programs of §5.1 and Algorithm 5.2.
 
 ## Deviations from the source
 
-* **Algorithm 7.4.2** (reading). The program returns the compact storage array and a separate
-  list of reflector vectors and coefficients. The upper Hessenberg part of the array is $H$. See
+* **Algorithm 7.4.2** (reading). The program returns the compact storage array and a separate list
+  of reflector vectors and coefficients. The upper Hessenberg part of the array is $H$. See
   `GolubVanLoan.Chapter07.algorithm_7_4_2`.
-* **§7.4.3, rounding analysis** (reading). The source states a bound with an unspecified
-  constant times $n^2u$. The theorem gives an explicit nested $\gamma$ bound with idempotent
-  rounding and quantitative smallness assumptions. See
-  `GolubVanLoan.Chapter07.algorithm_7_4_2_rounding`.
+* **§7.4.3, rounding analysis** (reading). The source states a bound with an unspecified constant
+  times $n^2u$. The theorem gives an explicit nested $\gamma$ bound with idempotent rounding and
+  quantitative smallness assumptions. See `GolubVanLoan.Chapter07.algorithm_7_4_2_rounding`.
 * **Theorem 7.4.2** (generalization). The first part allows any prefix with nonzero subdiagonal
   entries. The essential-uniqueness statement requires only one unreduced output. See
   `GolubVanLoan.Chapter07.theorem_7_4_2` and `GolubVanLoan.Chapter07.theorem_7_4_2_essential`.
 * **Theorem 7.4.4** (typo). The proof's rank calculation concerns $H - \lambda I$, printed as $A
   - \lambda I$. See `GolubVanLoan.Chapter07.theorem_7_4_4`.
-* **Equation (7.4.4)** (generalization). The identity $AK=KC$ needs only a solution of $Kc=-A^n
-  x$. Nonsingularity is required for the similarity conclusion. See
+* **Equation (7.4.4)** (generalization). The identity $AK=KC$ needs only a solution of $Kc=-A^n x$.
+  Nonsingularity is required for the similarity conclusion. See
   `GolubVanLoan.Chapter07.equation_7_4_4`.
 
 ## Not formalized

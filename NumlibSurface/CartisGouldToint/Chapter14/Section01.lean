@@ -12,7 +12,7 @@ import Numlib.Optimization.Complexity.SlowExample.ARp
 import Numlib.Optimization.Optimality.CurveConditions
 import NumlibSurface.CartisGouldToint.Chapter03.Section02
 import NumlibSurface.CartisGouldToint.Chapter12.Section02
-import Numlib.Analysis.Calculus.AnchoredLipschitz
+import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitz
 
 /-!
 # Cartis, Gould and Toint, Section 14.1: Composite optimization problems

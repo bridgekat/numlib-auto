@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.WeakMultiplicationSpectral
 
-/-! # Stationary convergence from the physical weak multiplication limit -/
+/-!
+# Elman, Silvester and Wathen, Chapter 7: Stationary convergence from the physical weak multiplication limit
+
+This module accompanies Chapter 7 of [elman2014finite]. A real mesh-scaled pencil equation is
+equivalent to all its nodal test pairings.
+-/
 
 open Asymptotics Filter Matrix TopologicalSpace
 open scoped Matrix Topology

@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter03"
-
-[[node]]
-id = "stokesLocalizedResidualIdentity"
-source = "elman2014finite, §3.4.2, (3.143) with the natural residual sign consistent with (3.141)"

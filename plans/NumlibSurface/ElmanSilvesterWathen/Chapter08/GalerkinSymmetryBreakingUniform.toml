@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter08"
-
-[[node]]
-id = "remark_8_3_enclosed_symmetry_breaking_uniform"
-source = "elman2014finite, Remark 8.3 and Eq. (8.55), conditional physical symmetry-breaking approximation"

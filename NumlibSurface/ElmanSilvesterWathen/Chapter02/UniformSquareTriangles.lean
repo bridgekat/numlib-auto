@@ -6,7 +6,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.UniformSquarePartition
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Pi.Bounds
 
-/-! # The conforming triangular refinement of the uniform square grid -/
+/-!
+# Elman, Silvester and Wathen, Chapter 2: The conforming triangular refinement of the uniform square grid
+
+This module accompanies Chapter 2 of [elman2014finite]. The physical uniform square grid
+triangulated by the same diagonal in each cell. The two triangles have disjoint interiors and are
+conforming across all cell edges, including at boundary vertices.
+-/
 
 open EuclideanSpace MeasureTheory Set TopologicalSpace
 

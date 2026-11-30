@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter04'
-
-[[node]]
-id = 'stokesConstantPressure_mem_rectanglePZero'
-source = 'elman2014finite, §4.2 and Remark 4.13, hydrostatic mode in the fitted cell-constant space'
-
-[[node]]
-id = 'stokesFittedQ1P0FullSchur_kernel_of_gaugedStability'
-source = 'elman2014finite, §4.2, kernel of the physical full Schur with ideal jump stabilization'

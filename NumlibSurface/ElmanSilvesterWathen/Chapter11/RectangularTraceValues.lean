@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section01
 
-/-! # Pointwise values from the physical rectangular trace -/
+/-!
+# Elman, Silvester and Wathen, Chapter 11: Pointwise values from the physical rectangular trace
+
+This module accompanies Chapter 11 of [elman2014finite]. A continuous function which vanishes
+arclength-almost everywhere on a physical rectangle vanishes on its entire boundary.
+-/
 
 open Filter MeasureTheory Set TopologicalSpace
 open scoped ENNReal Topology

@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Convex.Strong
-import Numlib.Variational.Inequality.Basic
-import Numlib.Variational.Minimization
+import Numlib.Analysis.Variational.Inequality.Basic
+import Numlib.Analysis.Variational.Forms.Minimization
 import NumlibSurface.AtkinsonHan.Chapter05.Section03
 import NumlibSurface.AtkinsonHan.Chapter08.Section03
 import NumlibSurface.AtkinsonHan.Chapter11.Section01
@@ -25,8 +25,8 @@ variational inequality $a(u, v - u) + j(v) - j(u) \ge \ell(v - u)$ for all $v \i
 
 Examples 11.2.3 and 11.2.4 apply Theorem 11.2.2 to the obstacle problem and to the simplified
 friction problem of Section 11.1. The abstract results specialize `isMinOn_add_iff_forall_le` of
-`Numlib.Analysis.Convex.Gateaux` and `existsUnique_isMinOn_energy_add` of
-`Numlib.Variational.Inequality.Basic`.
+`Numlib.Analysis.Convex.Function.Gateaux` and `existsUnique_isMinOn_energy_add` of
+`Numlib.Analysis.Variational.Inequality.Basic`.
 
 ## Main results
 

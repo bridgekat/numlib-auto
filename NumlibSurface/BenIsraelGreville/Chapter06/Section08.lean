@@ -2,10 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.GSVD
+import Numlib.LinearAlgebra.Matrix.Decomposition.GSVD
 import Numlib.LinearAlgebra.Matrix.LeastSquares
 import Numlib.LinearAlgebra.Matrix.PosDef
-import Numlib.LinearAlgebra.Matrix.UnitaryEquiv
+import Numlib.LinearAlgebra.Matrix.Spectrum.UnitaryEquiv
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Data.Fin.Tuple.Sort

@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.BenIsraelGreville.Chapter09.Section03
-import Numlib.IntegralEquations.L2Kernel
+import Numlib.Analysis.IntegralEquations.L2Kernel
 import Numlib.Analysis.Normed.Operator.Compact
 import Numlib.Analysis.Normed.Operator.Compact.Banach
 import Mathlib.Analysis.InnerProductSpace.TensorProduct

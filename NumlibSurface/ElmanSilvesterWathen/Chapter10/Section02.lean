@@ -13,14 +13,18 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 /-!
 # Elman, Silvester and Wathen, Section 10.2: Temporal discretization
 
-The split stages are relations between strong velocity and pressure fields,
-with the specified essential data at each stage. The midpoint and endpoint
-formulations below use the same convention for the pressure gradient and wind.
-The scalar heat calculation includes the temporal derivative of the boundary
-lift in the source and uses that corrected source in the energy estimates.
-The scalar diffusion test checks the amplification and large-step limits of
-the split stages. The endpoint time-grid and rate identities give the exact
-variable-step AB2 integral and the trapezoidal averaging formulas.
+The split stages are relations between strong velocity and pressure fields, with the specified
+essential data at each stage. The midpoint and endpoint formulations below use the same convention
+for the pressure gradient and wind. The scalar heat calculation includes the temporal derivative of
+the boundary lift in the source and uses that corrected source in the energy estimates. The scalar
+diffusion test checks the amplification and large-step limits of the split stages. The endpoint
+time-grid and rate identities give the exact variable-step AB2 integral and the trapezoidal
+averaging formulas. This material accompanies Chapter 10 of [elman2014finite].
+
+## Not formalized
+
+* **Section 10.2.1, long-time behavior with the inflow ramp.** This needs an existence theory with
+  inhomogeneous data, weak outlet flux and pressure reconstruction.
 -/
 
 namespace ElmanSilvesterWathen.Chapter10
@@ -409,9 +413,11 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 def thetaInterpolant (θ : ℝ) (old next : V) : V :=
   (1 - θ) • old + θ • next
 
+/-- At interpolation parameter $θ = 0$, the interpolant equals the old value. -/
 @[simp] theorem thetaInterpolant_zero (old next : V) :
     thetaInterpolant 0 old next = old := by simp [thetaInterpolant]
 
+/-- At interpolation parameter $θ = 1$, the interpolant equals the next value. -/
 @[simp] theorem thetaInterpolant_one (old next : V) :
     thetaInterpolant 1 old next = next := by simp [thetaInterpolant]
 

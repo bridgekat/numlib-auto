@@ -5,11 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.Normed.Module.DoubleDual
 import Numlib.Analysis.Convex.Uniform
-import Numlib.Analysis.Fourier.TrigonometricBasis
+import Numlib.Analysis.Fourier.Series.TrigonometricBasis
 import Numlib.Analysis.Normed.Module.Reflexive
 import Numlib.Analysis.Normed.Module.Reflexive.EberleinSmulian
 import Numlib.Analysis.Normed.Module.WeakDual
-import Numlib.Variational.WeakMinimization
+import Numlib.Analysis.Variational.Forms.WeakMinimization
 
 /-!
 # Atkinson and Han, Section 2.7: Weak convergence
@@ -29,7 +29,7 @@ convergence and weak convergence agree.
 The proofs specialize the backbone modules `Numlib.Analysis.Normed.Module.WeakDual`,
 `Numlib.Analysis.Convex.Uniform`, `Numlib.Analysis.Normed.Module.Reflexive` and
 `Numlib.Analysis.Normed.Module.Reflexive.EberleinSmulian`, and the trigonometric system of
-`Numlib.Analysis.Fourier.TrigonometricBasis`.
+`Numlib.Analysis.Fourier.Series.TrigonometricBasis`.
 
 ## Main definitions
 
@@ -46,7 +46,7 @@ The proofs specialize the backbone modules `Numlib.Analysis.Normed.Module.WeakDu
 * Definition 2.7.1, `AtkinsonHan.Chapter02.tendsto_toWeakSpace_iff_weakSeqTendsto` and
   `AtkinsonHan.Chapter02.weakSeqTendsto_iff_root`: weak convergence is convergence in Mathlib's
   `WeakSpace` topology, and over the reals it is the backbone's `WeakSeqTendsto` of
-  `Numlib.Variational.WeakMinimization`.
+  `Numlib.Analysis.Variational.Forms.WeakMinimization`.
 * Proposition 2.7.2, `AtkinsonHan.Chapter02.proposition_2_7_2`: a weakly convergent sequence is
   bounded.
 * Example 2.7.3, `AtkinsonHan.Chapter02.example_2_7_3`: $\sin(nx) \rightharpoonup 0$ in
@@ -88,9 +88,9 @@ hypothesis into that compactness.
 
 * Only the sequential notion of weak convergence is defined, over any
   $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$. Section 3.3 uses this relation throughout, and
-  Definition 3.3.3 is stated with it. The direct method of `Numlib.Variational.WeakMinimization` is
-  stated with the backbone's real `WeakSeqTendsto`, and
-  `AtkinsonHan.Chapter02.weakSeqTendsto_iff_root` connects the two.
+  Definition 3.3.3 is stated with it. The direct method of
+  `Numlib.Analysis.Variational.Forms.WeakMinimization` is stated with the backbone's real
+  `WeakSeqTendsto`, and `AtkinsonHan.Chapter02.weakSeqTendsto_iff_root` connects the two.
 * Proposition 2.7.2 and Exercise 2.7.2 are the backbone's `exists_norm_le_of_tendsto_toWeakSpace`
   and `norm_le_liminf_norm_of_weak_tendsto`, stated for Mathlib's `WeakSpace` topology and
   transferred by `tendsto_toWeakSpace_iff`. Exercises 2.7.3 and 2.7.4 are the backbone's
@@ -105,21 +105,22 @@ hypothesis into that compactness.
   `AtkinsonHan.Chapter02.definition_2_7_4_iff_isReflexive`. Where the book applies Theorem 2.7.5
   (Theorems 3.3.8, 3.3.10, 3.3.12 and 3.3.14), the surface assumes `NormedSpace.IsReflexive ℝ V`.
   Those proofs use the backbone class `WeaklySeqCompactSpace` of
-  `Numlib.Variational.WeakMinimization`, and instance search supplies it through the instance
-  `WeaklySeqCompactSpace.of_isReflexive`, which is again the forward half of Theorem 2.7.5. What the
-  book leaves unproved beyond this is recorded in `Numlib.Variational.Minimization`.
+  `Numlib.Analysis.Variational.Forms.WeakMinimization`, and instance search supplies it through the
+  instance `WeaklySeqCompactSpace.of_isReflexive`, which is again the forward half of Theorem 2.7.5.
+  What the book leaves unproved beyond this is recorded in
+  `Numlib.Analysis.Variational.Forms.Minimization`.
 
 ## Deviations from the source
 
-* **Example 2.7.3** (reading and generalization). Lean uses normalized Haar measure and scaled
-  sine vectors of norm one. A separate theorem shows weak convergence to zero for sequences of
-  distinct vectors from any orthonormal family in a real Hilbert space.
+* **Example 2.7.3** (reading and generalization). Lean uses normalized Haar measure and scaled sine
+  vectors of norm one. A separate theorem shows weak convergence to zero for sequences of distinct
+  vectors from any orthonormal family in a real Hilbert space.
 * **Theorem 2.7.5** (generalization). The book assumes that $V$ is a Banach space. The statement
   holds for every normed space, because a reflexive normed space is complete. See
   `AtkinsonHan.Chapter02.theorem_2_7_5`.
-* **Exercises 2.7.3 and 2.7.4(c)** (reading and generalization). Lean states the Hilbert result
-  over the reals and with completeness. For uniformly convex real spaces it states the implication
-  from weak convergence and convergence of norms, allowing incomplete spaces.
+* **Exercises 2.7.3 and 2.7.4(c)** (reading and generalization). Lean states the Hilbert result over
+  the reals and with completeness. For uniformly convex real spaces it states the implication from
+  weak convergence and convergence of norms, allowing incomplete spaces.
 
 ## Not formalized
 
@@ -160,7 +161,7 @@ theorem tendsto_toWeakSpace_iff_weakSeqTendsto {v : ℕ → V} {u : V} :
 /-- **Definition 2.7.1** of [han2009theoretical], over the reals. Let $V$ be a real normed space.
 Then $v_n \rightharpoonup u$ in the sense of Definition 2.7.1 if and only if
 $v_n \rightharpoonup u$ in the sense of the backbone's `WeakSeqTendsto`, in which
-`Numlib.Variational.WeakMinimization` states the direct method. -/
+`Numlib.Analysis.Variational.Forms.WeakMinimization` states the direct method. -/
 theorem weakSeqTendsto_iff_root {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {v : ℕ → V}
     {u : V} : WeakSeqTendsto ℝ v u ↔ _root_.WeakSeqTendsto v u :=
   Iff.rfl

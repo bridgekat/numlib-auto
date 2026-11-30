@@ -6,11 +6,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevConvectionFlux
 
 /-!
-# Energy stability of the vertical conductive state
+# Elman, Silvester and Wathen, Chapter 11: Energy stability of the vertical conductive state
 
-The no-slip wind cancels the thermal convection diagonal on the mixed
-temperature trace space. The conductive slope fixes the coupling weight,
-and a strict Rayleigh bound controls the weighted energy.
+The no-slip wind cancels the thermal convection diagonal on the mixed temperature trace space. The
+conductive slope fixes the coupling weight, and a strict Rayleigh bound controls the weighted
+energy. This material accompanies Chapter 11 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter11

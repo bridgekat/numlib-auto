@@ -5,11 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleRecovery
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleResidualReliability
 
-/-! # Oscillation of the physical rectangular side residual
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Oscillation of the physical rectangular side residual
 
-The midpoint bubble determines a weighted constant on each side. The
-local correction controls this constant, while the remaining arclength
-residual enters the estimate through its $L^2$ norm.
+The midpoint bubble determines a weighted constant on each side. The local correction controls this
+constant, while the remaining arclength residual enters the estimate through its $L^2$ norm. This
+material accompanies Chapter 1 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

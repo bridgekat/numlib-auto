@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.FiniteDifference.Derivative
+import Numlib.NumericalAnalysis.FiniteDifference.Derivative
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter10.Section03
 
 /-!
@@ -21,12 +21,12 @@ the unique scheme (10.69) of order six. Section 10.10.3 treats the pseudo-spectr
 $\mathcal{D}_n f = (\Pi^{GL}_{n,w} f)'$ at the Chebyshev–Gauss–Lobatto nodes of (10.21), with the
 differentiation matrix (10.72)–(10.73).
 
-The proofs specialize `Numlib.FiniteDifference.Derivative`: the difference quotients
-`FiniteDifference.forwardDiff`, `FiniteDifference.backwardDiff`, `FiniteDifference.centredDiff` and
-`FiniteDifference.secondCentredDiff` with their mean-value errors, the consistency error
-`FiniteDifference.compactError` with `FiniteDifference.compactError_expansion`, and the
-differentiation matrix `Lagrange.derivMatrix` with `Lagrange.eval_derivative_interpolate_node` and
-`Lagrange.chebyshevLobattoDerivMatrix_apply`.
+The proofs specialize `Numlib.NumericalAnalysis.FiniteDifference.Derivative`: the difference
+quotients `FiniteDifference.forwardDiff`, `FiniteDifference.backwardDiff`,
+`FiniteDifference.centredDiff` and `FiniteDifference.secondCentredDiff` with their mean-value
+errors, the consistency error `FiniteDifference.compactError` with
+`FiniteDifference.compactError_expansion`, and the differentiation matrix `Lagrange.derivMatrix`
+with `Lagrange.eval_derivative_interpolate_node` and `Lagrange.chebyshevLobattoDerivMatrix_apply`.
 
 ## Main definitions
 
@@ -81,15 +81,15 @@ differentiation matrix `Lagrange.derivMatrix` with `Lagrange.eval_derivative_int
 
 ## Deviations from the source
 
-* **Equations (10.57), (10.59)–(10.64)** (generalization). The stencil can be placed at any
-  integer index on an infinite grid. The Taylor remainder results assume positive spacing and
-  explicit smoothness on the stencil. The one-sided formulas also assume differentiability at
-  the endpoint where Lean uses the unrestricted derivative.
-* **Equations (10.68)–(10.69)** (reading). `equation_10_68` and `equation_10_69` use $C^7$ near
-  the expansion point for their sixth-order remainder statements. The printed Taylor argument
-  starts with $C^5([a,b])$.
-* **Section 10.10.3 and equation (10.72)** (generalization). The pseudo-spectral derivative and
-  its matrix formula allow arbitrary nodal data and $n=0$. The degree bound for positive $n$ is
+* **Equations (10.57), (10.59)–(10.64)** (generalization). The stencil can be placed at any integer
+  index on an infinite grid. The Taylor remainder results assume positive spacing and explicit
+  smoothness on the stencil. The one-sided formulas also assume differentiability at the endpoint
+  where Lean uses the unrestricted derivative.
+* **Equations (10.68)–(10.69)** (reading). `equation_10_68` and `equation_10_69` use $C^7$ near the
+  expansion point for their sixth-order remainder statements. The printed Taylor argument starts
+  with $C^5([a,b])$.
+* **Section 10.10.3 and equation (10.72)** (generalization). The pseudo-spectral derivative and its
+  matrix formula allow arbitrary nodal data and $n=0$. The degree bound for positive $n$ is
   $\leq n-1$. The last clause of `equation_10_72` states matrix associativity for $D^2v=D(Dv)$,
   without identifying either side with direct evaluation of the second derivative of the
   interpolation polynomial.

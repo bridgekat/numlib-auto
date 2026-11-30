@@ -5,10 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementPressure
 
 /-!
-# Ideal Navier–Stokes pressure stabilization
+# Elman, Silvester and Wathen, Chapter 8: Ideal Navier–Stokes pressure stabilization
 
-The ideal macroelement pressure jump has the viscosity scaling in
-Equation (8.57). Its coefficient and physical $L^2$ forms agree.
+The ideal macroelement pressure jump has the viscosity scaling in Equation (8.57). Its coefficient
+and physical $L^2$ forms agree. This material accompanies Chapter 8 of [elman2014finite].
 -/
 
 open TopologicalSpace

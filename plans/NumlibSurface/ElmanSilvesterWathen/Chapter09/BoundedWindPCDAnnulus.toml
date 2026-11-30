@@ -1,9 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter09"
-
-[[node]]
-id = "enclosedPCD_boundedWind_spectrum_annulus"
-source = "elman2014finite, Theorem 9.9, enclosed matched-pressure spectral annulus"
-
-[[node]]
-id = "fittedRectanglePCD_boundedWind_spectrum_annulus"
-source = "elman2014finite, Theorem 9.9, fitted enclosed Taylor–Hood spectral annulus"

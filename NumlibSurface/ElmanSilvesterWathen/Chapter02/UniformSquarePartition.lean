@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquarePhysicalStencil
 
-/-! # The volume partition of a uniform square grid -/
+/-!
+# Elman, Silvester and Wathen, Chapter 2: The volume partition of a uniform square grid
+
+This module accompanies Chapter 2 of [elman2014finite]. The physical open square cell has the two
+consecutive grid intervals as its Cartesian coordinate ranges.
+-/
 
 open Filter Function MeasureTheory Set TopologicalSpace
 

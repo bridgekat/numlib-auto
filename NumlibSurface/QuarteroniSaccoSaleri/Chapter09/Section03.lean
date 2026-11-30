@@ -21,7 +21,7 @@ exactness $n + 1$, and the degree of exactness $n$ for odd $n$. Its proof uses t
 divided-difference form (9.21) of the error and the derivative identity (9.22) of Exercise 9.4.
 Table 9.6 shows a negative weight of the closed formula with nine nodes.
 
-The backbone is `Numlib.Approximation.NewtonCotes`. It supplies the weights
+The backbone is `Numlib.Approximation.Quadrature.NewtonCotes`. It supplies the weights
 `Quadrature.newtonCotesWeight` and `Quadrature.openNewtonCotesWeight`, the rules
 `Quadrature.closedNewtonCotes` and `Quadrature.openNewtonCotes`, the constants
 `Quadrature.newtonCotesM`, `Quadrature.newtonCotesK` and their open versions, and the error theorems
@@ -74,13 +74,11 @@ is `DividedDifference.newton f (Fin.snoc x t)` of Chapter 8, and (9.21) is the i
   neighbourhood of $[a,b]$. `QuarteroniSaccoSaleri.Chapter09.theorem_9_2_order_even` and
   `QuarteroniSaccoSaleri.Chapter09.theorem_9_2_order_odd` give explicit upper bounds for closed
   rules. The whole signed remainder formula for odd $n$ is outside these statements.
-* **(9.21) and (9.22)** (reading). `QuarteroniSaccoSaleri.Chapter09.equation_9_21` uses
-  arbitrary distinct nodes, and `QuarteroniSaccoSaleri.Chapter09.exercise_9_4` takes the
-  derivative away from the fixed nodes. Its repeated-node value is a coefficient of the Hermite
-  interpolant.
-* **Tables 9.2 and 9.6** (scope). `QuarteroniSaccoSaleri.Chapter09.table_9_2` checks five
-  selected columns. `QuarteroniSaccoSaleri.Chapter09.table_9_6` checks the sign of the single
-  weight $w_2$.
+* **(9.21) and (9.22)** (reading). `QuarteroniSaccoSaleri.Chapter09.equation_9_21` uses arbitrary
+  distinct nodes, and `QuarteroniSaccoSaleri.Chapter09.exercise_9_4` takes the derivative away from
+  the fixed nodes. Its repeated-node value is a coefficient of the Hermite interpolant.
+* **Tables 9.2 and 9.6** (scope). `QuarteroniSaccoSaleri.Chapter09.table_9_2` checks five selected
+  columns. `QuarteroniSaccoSaleri.Chapter09.table_9_6` checks the sign of the single weight $w_2$.
 
 ## Not formalized
 
@@ -88,8 +86,9 @@ is `DividedDifference.newton f (Fin.snoc x t)` of Chapter 8, and (9.21) is the i
   proof. It needs the constant sign of the Peano kernel of order $n$ of a rule with an odd number of
   panels. This reduces to an inequality on the partial sums of the Newton–Cotes weights, which exact
   rational arithmetic confirms for every odd $n \le 31$ but which has no formal proof. The module
-  doc comment of `Numlib.Approximation.NewtonCotes` gives the reduction. The two consequences of
-  (9.20), the degree of exactness and the order of infinitesimal, are formalized without it.
+  doc comment of `Numlib.Approximation.Quadrature.NewtonCotes` gives the reduction. The two
+  consequences of (9.20), the degree of exactness and the order of infinitesimal, are formalized
+  without it.
 * **Table 9.2, the remaining columns.** The OCR transcription damages several fractions. They are
   legible in the original PDF.
 * **Examples 9.2 and 9.3, Tables 9.3–9.5.** They are numerical.

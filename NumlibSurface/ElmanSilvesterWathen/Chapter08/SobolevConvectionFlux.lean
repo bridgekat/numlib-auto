@@ -2,10 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.WeakTraceGaussGreen
+import Numlib.Analysis.Sobolev.Boundary.GaussGreen.WeakTraceGaussGreen
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevTripleProduct
 
-/-! # Navier–Stokes convection with a general Sobolev boundary trace -/
+/-!
+# Elman, Silvester and Wathen, Chapter 8: Navier–Stokes convection with a general Sobolev boundary trace
+
+This module accompanies Chapter 8 of [elman2014finite]. The physical boundary flux of the
+transported velocity pairing. The normal component and dot product are expanded componentwise.
+-/
 
 open EuclideanSpace Filter MeasureTheory SobolevMultiIndex TopologicalSpace
 open scoped ENNReal

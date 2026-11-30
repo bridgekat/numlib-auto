@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.LiesenStrakos.Chapter02.Section01
-import Numlib.Krylov.Subspace
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
 
 /-!
 # §2.2. Krylov subspaces and the grade

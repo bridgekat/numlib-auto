@@ -1,5 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter08'
-
-[[node]]
-id = 'stokesRectangularOutletSubintervalQ1Q1_linearization_of_outflow'
-source = 'elman2014finite, (8.50) and Proposition 8.1, fitted projection stabilization and outward wind'

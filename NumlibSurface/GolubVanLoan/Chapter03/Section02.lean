@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Data.Fin.Sum
-import Numlib.FloatingPoint.LU
+import Numlib.NumericalAnalysis.FloatingPoint.LU
 import NumlibSurface.GolubVanLoan.Chapter03.Section01
 
 /-!
@@ -20,10 +20,10 @@ $k = 1, \dots, n-1$, that it is then unique, and that $\det A = u_{11} \cdots u_
 
 The module defines the outer product LU (Algorithm 3.2.1) and the gaxpy LU (Algorithm 3.2.2) as
 programs, with rounding bridges into the relation `FloatingPoint.RoundsLU` of
-`Numlib.FloatingPoint.LU` and exact specifications. It also treats the rounding of one Gauss
-transformation (§3.2.3), the rectangular LU factorization and its outer product algorithm (§3.2.10,
-(3.2.8)), the block factorization through the Schur complement (3.2.9), and the recursive and
-nonrecursive block LU Algorithms 3.2.3 and 3.2.4. The exact statements specialize the backbone
+`Numlib.NumericalAnalysis.FloatingPoint.LU` and exact specifications. It also treats the rounding of
+one Gauss transformation (§3.2.3), the rectangular LU factorization and its outer product algorithm
+(§3.2.10, (3.2.8)), the block factorization through the Schur complement (3.2.9), and the recursive
+and nonrecursive block LU Algorithms 3.2.3 and 3.2.4. The exact statements specialize the backbone
 modules `Numlib.LinearAlgebra.Matrix.LU` and `Numlib.LinearAlgebra.Matrix.LU.Elimination`.
 
 ## Main definitions
@@ -134,55 +134,53 @@ modules `Numlib.LinearAlgebra.Matrix.LU` and `Numlib.LinearAlgebra.Matrix.LU.Eli
 
 ## Deviations from the source
 
-* **Equation (3.2.1)** (generalization). The two solve equations imply $Ax=b$ for
-  any factors with $A=LU$. See `GolubVanLoan.Chapter03.equation_3_2_1`.
-* **§3.2.1 and (3.2.2)** (reading). The Gauss vector is zero at a zero pivot by totalized
-  division. The rank-one matrix formula accepts any $\tau$, with the structured case
-  specified by a separate predicate. See `GolubVanLoan.Chapter03.gaussVector` and
+* **Equation (3.2.1)** (generalization). The two solve equations imply $Ax=b$ for any factors with
+  $A=LU$. See `GolubVanLoan.Chapter03.equation_3_2_1`.
+* **§3.2.1 and (3.2.2)** (reading). The Gauss vector is zero at a zero pivot by totalized division.
+  The rank-one matrix formula accepts any $\tau$, with the structured case specified by a separate
+  predicate. See `GolubVanLoan.Chapter03.gaussVector` and
   `GolubVanLoan.Chapter03.gaussTransformation`.
-* **§3.2.2, outer product update** (generalization). The multiplication identity holds
-  for arbitrary $\tau$. The rounded program specifies the order of operations.
-  See `GolubVanLoan.Chapter03.gaussTransformation_mul` and
-  `GolubVanLoan.Chapter03.gaussUpdate`.
-* **§3.2.3, roundoff** (reading). The Gauss vector and update use totalized quotients.
-  The update bound uses an explicit $\gamma_3$ coefficient when $3u<1$.
-  See `GolubVanLoan.Chapter03.gaussVector_rounding` and
-  `GolubVanLoan.Chapter03.gaussUpdate_rounding`.
-* **Equations (3.2.3), (3.2.5) and (3.2.7)** (reading). A zero pivot leaves the stage
-  unchanged and contributes zero multipliers. The additional terminal step has no
-  update. See `GolubVanLoan.Chapter03.gaussStage`, `GolubVanLoan.Chapter03.equation_3_2_3`,
+* **§3.2.2, outer product update** (generalization). The multiplication identity holds for arbitrary
+  $\tau$. The rounded program specifies the order of operations. See
+  `GolubVanLoan.Chapter03.gaussTransformation_mul` and `GolubVanLoan.Chapter03.gaussUpdate`.
+* **§3.2.3, roundoff** (reading). The Gauss vector and update use totalized quotients. The update
+  bound uses an explicit $\gamma_3$ coefficient when $3u<1$. See
+  `GolubVanLoan.Chapter03.gaussVector_rounding` and `GolubVanLoan.Chapter03.gaussUpdate_rounding`.
+* **Equations (3.2.3), (3.2.5) and (3.2.7)** (reading). A zero pivot leaves the stage unchanged and
+  contributes zero multipliers. The additional terminal step has no update. See
+  `GolubVanLoan.Chapter03.gaussStage`, `GolubVanLoan.Chapter03.equation_3_2_3`,
   `GolubVanLoan.Chapter03.pivot`, `GolubVanLoan.Chapter03.equation_3_2_5` and
   `GolubVanLoan.Chapter03.equation_3_2_7`.
-* **Theorem 3.2.1, determinant** (generalization). The product of diagonal entries
-  gives the determinant for any LU factorization, including singular matrices.
-  See `GolubVanLoan.Chapter03.theorem_3_2_1_det`.
+* **Theorem 3.2.1, determinant** (generalization). The product of diagonal entries gives the
+  determinant for any LU factorization, including singular matrices. See
+  `GolubVanLoan.Chapter03.theorem_3_2_1_det`.
 * **§3.2.5, the inverse of a Gauss transformation** (generalization). The source states
   $M_k^{-1} = I_n + \tau e_k^T$ for a Gauss transformation. The theorem needs only $\tau_k = 0$. See
   `GolubVanLoan.Chapter03.gaussTransformation_inv`.
-* **Algorithms 3.2.1 and 3.2.2** (reading). The rounded programs give explicit scalar
-  evaluation orders and totalized quotients. The gaxpy specification identifies the
-  exact output with the totalized Doolittle formulas before assuming nonzero pivots.
-  See `GolubVanLoan.Chapter03.outerProductStep`, `GolubVanLoan.Chapter03.algorithm_3_2_1`,
+* **Algorithms 3.2.1 and 3.2.2** (reading). The rounded programs give explicit scalar evaluation
+  orders and totalized quotients. The gaxpy specification identifies the exact output with the
+  totalized Doolittle formulas before assuming nonzero pivots. See
+  `GolubVanLoan.Chapter03.outerProductStep`, `GolubVanLoan.Chapter03.algorithm_3_2_1`,
   `GolubVanLoan.Chapter03.gaxpyColumn`, `GolubVanLoan.Chapter03.algorithm_3_2_2` and
   `GolubVanLoan.Chapter03.algorithm_3_2_2_spec`.
-* **Equation (3.2.8)** (reading). The rectangular program specifies scalar rounding
-  and includes square matrices. The exact specification requires nonsingular
-  leading blocks through the column count. See `GolubVanLoan.Chapter03.tallOuterProductLU`
-  and `GolubVanLoan.Chapter03.equation_3_2_8`.
-* **Equation (3.2.9) and the assembled block LU** (generalization). The product
-  identities use only the indicated block factors and solves. Nonsingularity is
-  used for the inverse form of the Schur complement. See
-  `GolubVanLoan.Chapter03.equation_3_2_9` and `GolubVanLoan.Chapter03.blockLU_of_schur`.
+* **Equation (3.2.8)** (reading). The rectangular program specifies scalar rounding and includes
+  square matrices. The exact specification requires nonsingular leading blocks through the column
+  count. See `GolubVanLoan.Chapter03.tallOuterProductLU` and
+  `GolubVanLoan.Chapter03.equation_3_2_8`.
+* **Equation (3.2.9) and the assembled block LU** (generalization). The product identities use only
+  the indicated block factors and solves. Nonsingularity is used for the inverse form of the Schur
+  complement. See `GolubVanLoan.Chapter03.equation_3_2_9` and
+  `GolubVanLoan.Chapter03.blockLU_of_schur`.
 * **Algorithm 3.2.3** (correction). The source assumes that $A$ has an LU factorization. This does
   not exclude a zero pivot, for example $A = \begin{bmatrix} 0 & 1 \\ 0 & 1 \end{bmatrix}$, and the
   algorithm then fails. The specification assumes that $A(1{:}k, 1{:}k)$ is nonsingular for
   $k = 1, \dots, n-1$. See `GolubVanLoan.Chapter03.algorithm_3_2_3_spec`.
 * **Algorithm 3.2.4** (correction). The same hypothesis replaces "$A$ has an LU factorization". See
   `GolubVanLoan.Chapter03.algorithm_3_2_4_spec`.
-* **Algorithms 3.2.3 and 3.2.4, evaluation order** (reading). Both programs
-  use unit triangular solves without diagonal divisions, and rounded running differences
-  for the block products. The nonrecursive program uses equal block sizes.
-  See `GolubVanLoan.Chapter03.algorithm_3_2_3` and `GolubVanLoan.Chapter03.algorithm_3_2_4`.
+* **Algorithms 3.2.3 and 3.2.4, evaluation order** (reading). Both programs use unit triangular
+  solves without diagonal divisions, and rounded running differences for the block products. The
+  nonrecursive program uses equal block sizes. See `GolubVanLoan.Chapter03.algorithm_3_2_3` and
+  `GolubVanLoan.Chapter03.algorithm_3_2_4`.
 
 ## Not formalized
 

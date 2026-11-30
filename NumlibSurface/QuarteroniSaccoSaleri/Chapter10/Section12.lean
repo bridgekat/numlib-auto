@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Numlib.Analysis.Fourier.Uncertainty
+import Numlib.Analysis.Fourier.Transform.Uncertainty
 import Numlib.Analysis.Wavelet.ContinuousTransform
 
 /-!
@@ -21,7 +21,7 @@ reconstruction formula.
 The continuous side comes from `Numlib.Analysis.Wavelet.ContinuousTransform`. The discrete side at
 the dyadic parameters $s_0 = 2$, $\tau_0 = 1$ comes from `Numlib.Analysis.Wavelet.Multiresolution`
 and `Numlib.Analysis.Wavelet.Haar`. The Heisenberg inequality comes from
-`Numlib.Analysis.Fourier.Uncertainty`.
+`Numlib.Analysis.Fourier.Transform.Uncertainty`.
 
 ## Main definitions
 

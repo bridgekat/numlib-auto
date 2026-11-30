@@ -5,8 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.Distribution.TemperedDistribution
 import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
 import Numlib.Analysis.Convolution.Bochner
-import Numlib.Analysis.Fourier.FourierIntegral
-import Numlib.Analysis.Fourier.Periodisation
+import Numlib.Analysis.Fourier.Transform.FourierIntegral
+import Numlib.Analysis.Fourier.Series.Periodisation
 import Numlib.Analysis.SpecialFunctions.LaplaceTransform
 
 /-!
@@ -26,8 +26,8 @@ The Fourier transform of the book is Mathlib's `Real.fourierIntegral`, written `
 of normalization. The Laplace transform and the Z-transform come from
 `Numlib.Analysis.SpecialFunctions.LaplaceTransform`, where the Laplace transform is the limit of the
 truncated integrals, as in Definition 10.2. The facts about the Fourier transform that Mathlib does
-not state come from `Numlib.Analysis.Fourier.FourierIntegral`,
-`Numlib.Analysis.Fourier.Periodisation` and `Numlib.Analysis.Convolution.Bochner`.
+not state come from `Numlib.Analysis.Fourier.Transform.FourierIntegral`,
+`Numlib.Analysis.Fourier.Series.Periodisation` and `Numlib.Analysis.Convolution.Bochner`.
 
 ## Main definitions
 

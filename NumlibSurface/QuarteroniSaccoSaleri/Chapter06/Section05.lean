@@ -19,8 +19,9 @@ the factor $1 / (1 - \varphi'(\alpha))$.
 
 The factor $1 / |f'(\alpha)|$ gives the qualitative conclusions of the source for
 $|f'(\alpha)| \simeq 1$, $|f'(\alpha)| \ll 1$ and $|f'(\alpha)| \gg 1$. The proofs specialize
-`IsRootOfMultiplicity.tendsto_abs_sub_div_abs_rpow` in `Numlib.Analysis.Calculus.RootMultiplicity`
-and `tendsto_sub_div_sub_succ_of_hasDerivAt` in `Numlib.Nonlinear.Order`.
+`IsRootOfMultiplicity.tendsto_abs_sub_div_abs_rpow` in
+`Numlib.Analysis.Calculus.Deriv.RootMultiplicity` and `tendsto_sub_div_sub_succ_of_hasDerivAt` in
+`Numlib.NumericalAnalysis.Nonlinear.Order`.
 
 ## Main results
 

@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.HausdorffBoundaryMeasure
-import Numlib.Analysis.Sobolev.Boundary.LipschitzBoundarySupport
-import Numlib.Analysis.Sobolev.DenyLions
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.HausdorffBoundaryMeasure
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.BoundarySupport
+import Numlib.Analysis.Sobolev.Inequality.DenyLions
 import Numlib.LinearAlgebra.Matrix.SaddlePoint
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PoissonRectangleRefinement
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleLipschitzGeometry
@@ -13,21 +13,19 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletSubinterval
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 
 /-!
-# Fitted $Q_1$–$P_0$ pressure rows on the backward-facing step
+# Elman, Silvester and Wathen, Chapter 3: Fitted $Q_1$–$P_0$ pressure rows on the backward-facing step
 
-The mesh uses the square cells of width $1/m$ on the actual L-shaped domain
-of Example 3.1.2. Both velocity components are free on the relative interior
-of the right outlet. The essential trace is homogeneous for the velocity test
-functions, including at the inlet.
+The mesh uses the square cells of width $1/m$ on the actual L-shaped domain of Example 3.1.2. Both
+velocity components are free on the relative interior of the right outlet. The essential trace is
+homogeneous for the velocity test functions, including at the inlet. This material accompanies
+Chapter 3 of [elman2014finite].
 
 ## Deviations from the source
 
-* **Remark 3.31** of [elman2014finite]. The assembled divergence transpose
-  on the step is injective for at least two cells across the inlet.
-  Neighboring interior rows transfer both local parity classes to the
-  free outlet. The pressure Schur complement is positive definite at
-  each such resolution. The downstream tent estimate is in
-  `Chapter03.StokesStepTentSpectrum`.
+* **Remark 3.31** of [elman2014finite]. The assembled divergence transpose on the step is injective
+  for at least two cells across the inlet. Neighboring interior rows transfer both local parity
+  classes to the free outlet. The pressure Schur complement is positive definite at each such
+  resolution.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

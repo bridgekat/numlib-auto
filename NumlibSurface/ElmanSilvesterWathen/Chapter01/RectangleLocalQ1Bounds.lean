@@ -5,10 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleNodalEnergy
 
 /-!
-# Cell estimates for rectangular nodal interpolation
+# Elman, Silvester and Wathen, Chapter 1: Cell estimates for rectangular nodal interpolation
 
-Nonnegative weights sum to one. The maximum nodal discrepancy from a
-constant controls the pointwise value and the local gradient norm.
+Nonnegative weights sum to one. The maximum nodal discrepancy from a constant controls the pointwise
+value and the local gradient norm. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 open Approximation EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace

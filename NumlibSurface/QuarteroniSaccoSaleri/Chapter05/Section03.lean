@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.Similar
+import Numlib.LinearAlgebra.Matrix.Spectrum.Similar
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter05.Section02
 
 /-!
@@ -21,9 +21,11 @@ $A + \varepsilon E^{(k)}$ with $\varepsilon = \|r^{(k)}\|_2$ (5.24). Inverse ite
 power method for $(A - \mu I)^{-1}$, and it converges to the eigenvalue closest to $\mu$. Section
 5.3.3 treats two coincident dominant eigenvalues.
 
-The proofs specialize the backbone modules `Numlib.Eigen.PowerMethod` (the power iteration in closed
-form, its convergence and rate, the Rayleigh quotients, the symmetric rate, and inverse iteration)
-and `Numlib.Eigen.Perturbation` (the backward error of an approximate eigenpair).
+The proofs specialize the backbone modules
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod` (the power iteration in closed form, its
+convergence and rate, the Rayleigh quotients, the symmetric rate, and inverse iteration) and
+`Numlib.Analysis.Normed.Operator.Spectrum.Perturbation` (the backward error of an approximate
+eigenpair).
 
 ## Main definitions
 
@@ -98,8 +100,8 @@ and `Numlib.Eigen.Perturbation` (the backward error of an approximate eigenpair)
   component. See `QuarteroniSaccoSaleri.Chapter05.inverseIterate_tendsto`.
 * **Reading.** The repeated dominant eigenvalue case identifies the normalized dominant component up
   to phase. See `QuarteroniSaccoSaleri.Chapter05.powerIterate_of_eq`.
-* **Equations (5.17) and (5.28)** (reading). The recursions accept arbitrary starting vectors
-  and have specified values when normalization or inversion is singular. See
+* **Equations (5.17) and (5.28)** (reading). The recursions accept arbitrary starting vectors and
+  have specified values when normalization or inversion is singular. See
   `QuarteroniSaccoSaleri.Chapter05.powerIterate` and
   `QuarteroniSaccoSaleri.Chapter05.inverseIterate`.
 * **Theorem 5.6** (correction). The book's constant $C = (\sum_{i \ge 2} (\alpha_i /

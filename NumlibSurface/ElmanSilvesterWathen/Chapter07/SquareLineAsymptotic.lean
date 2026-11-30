@@ -2,10 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.PerronNonnegative
+import Numlib.LinearAlgebra.Matrix.Spectrum.PerronNonnegative
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareLinePencil
 
-/-! # The horizontal line-splitting asymptotics on the square -/
+/-!
+# Elman, Silvester and Wathen, Chapter 7: The horizontal line-splitting asymptotics on the square
+
+This module accompanies Chapter 7 of [elman2014finite]. The horizontal block Gauss--Seidel spectral
+radius is the square of the block Jacobi radius for any square-grid operator supported on adjacent
+lines.
+-/
 
 open Asymptotics Filter Matrix Set
 open scoped ENNReal Kronecker Topology

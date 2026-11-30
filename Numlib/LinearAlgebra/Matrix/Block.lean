@@ -18,8 +18,8 @@ import Mathlib.LinearAlgebra.UnitaryGroup
 
 This module collects facts about how products of matrices see a partition of their indices into
 blocks. They are the general rules behind the triangular, banded and trapezoidal shapes of
-`Numlib.LinearAlgebra.Matrix.Triangular` and `Numlib.LinearAlgebra.Matrix.Band`. The first is
-**block multiplication** with blocks of arbitrary sizes: the $(a, b)$ block of $AB$ is
+`Numlib.LinearAlgebra.Matrix.Special.Triangular` and `Numlib.LinearAlgebra.Matrix.Special.Band`. The
+first is **block multiplication** with blocks of arbitrary sizes: the $(a, b)$ block of $AB$ is
 $\sum_c A_{ac} B_{cb}$ ([golub2013matrix], Theorem 1.3.1). The second says that the diagonal of a
 product of two block triangular matrices with singleton blocks is the product of the diagonals. The
 third is the rectangular product rule: if $A_{ik} = 0$ whenever $c(k) < b(i)$ and $B_{kj} = 0$

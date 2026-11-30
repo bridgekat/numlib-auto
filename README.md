@@ -8,6 +8,8 @@ An LLM-generated numerical analysis library, with two layers: a general **backbo
 
 [View the dependency graph here.](https://bridgekat.github.io/numlib-auto/)
 
+[Browse the Lean module tree and file summaries.](MODULES.md)
+
 ## The backbone
 
 The backbone aims to be a foundational library similar to Mathlib, despite being LLM-generated: we seek generality of theorem statements, modularity of the structure, and completeness of API coverage.

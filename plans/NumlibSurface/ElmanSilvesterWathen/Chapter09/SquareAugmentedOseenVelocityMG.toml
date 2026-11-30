@@ -1,5 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter09'
-
-[[node]]
-id = 'poissonSquareQ2AugmentedOseenVelocity_gmres'
-source = 'elman2014finite, Remark 2.17 and §9.4, augmented velocity'

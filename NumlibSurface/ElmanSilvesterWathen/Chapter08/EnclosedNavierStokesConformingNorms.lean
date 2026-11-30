@@ -8,7 +8,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedContinuousStokes
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedQ1Velocity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementApproximation
 
-/-! # Conforming spaces and physical norms for enclosed Navier–Stokes -/
+/-!
+# Elman, Silvester and Wathen, Chapter 8: Conforming spaces and physical norms for enclosed Navier–Stokes
+
+This module accompanies Chapter 8 of [elman2014finite]. The physical enclosed rectangular
+$Q_1$–$P_0$ pair is conforming in the full homogeneous velocity space and the mean-zero pressure
+gauge. The velocity inclusion holds for every physical trace family on the enclosure.
+-/
 
 open MeasureTheory Set TopologicalSpace
 open scoped ENNReal

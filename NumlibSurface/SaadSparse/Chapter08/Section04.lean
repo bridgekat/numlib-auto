@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Matrix.PosDef
-import Numlib.Krylov.Subspace
-import Numlib.Projection.OneDimensional
-import Numlib.Projection.Optimality
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.OneDimensional
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Optimality
 import NumlibSurface.SaadSparse.Chapter04.Section02
 import NumlibSurface.SaadSparse.Chapter08.Section01
 
@@ -20,8 +20,8 @@ $$\begin{bmatrix} A & B \\ B^H & 0 \end{bmatrix} \begin{bmatrix} x \\ y \end{bma
   \begin{bmatrix} b \\ c \end{bmatrix}$$
 that characterizes its solution, with the Lagrange multiplier $y$. The solution is the saddle point
 of the Lagrangian $L(x, y) = f(x) + (y, B^H x - c)$. The proofs specialize the Galerkin
-characterization of a minimizer in `Numlib.Projection.Optimality` and the saddle-point matrices of
-`Numlib.LinearAlgebra.Matrix.SchurComplement`.
+characterization of a minimizer in `Numlib.NumericalAnalysis.LinearAlgebra.Projection.Optimality`
+and the saddle-point matrices of `Numlib.LinearAlgebra.Matrix.Block.SchurComplement`.
 
 Eliminating $x = A^{-1}(b - By)$ leaves the reduced system $Sy = g$ with the Schur complement
 $S = B^H A^{-1} B$ and $g = B^H A^{-1} b - c$. The matrix $S$ is symmetric positive definite when
@@ -183,9 +183,9 @@ P-8.12, on which steepest descent and the minimal residual iteration stall.
 
 * **Problem P-8.6(c)**, the convergence of the conjugate gradient method applied to $PAPx = Pb$. It
   needs a theorem on the conjugate gradient method for a consistent symmetric positive semidefinite
-  system, which the backbone does not have; `Numlib.Krylov.Singular` treats only minimal residual
-  methods. The question of the subspace in which the iterates lie is answered by
-  `SaadSparse.Chapter08.problem_8_6_cg_subspace`.
+  system, which the backbone does not have; `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular`
+  treats only minimal residual methods. The question of the subspace in which the iterates lie is
+  answered by `SaadSparse.Chapter08.problem_8_6_cg_subspace`.
 * **Problem P-8.6(d)**. It needs a QR factorization of a rectangular $B$.
 * **Problem P-8.9** (inexact Uzawa). It needs a theorem on perturbed fixed-point iterations.
 -/

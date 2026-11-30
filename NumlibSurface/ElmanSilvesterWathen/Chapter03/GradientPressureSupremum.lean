@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ContinuousPressureTest
 
-/-! # The physical gradient quotient in Lemma 3.15 -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: The physical gradient quotient in Lemma 3.15
+
+This module accompanies Chapter 3 of [elman2014finite]. Under velocity coercivity, the supremum with
+the physical gradient denominator bounds the dual norm with the full Sobolev denominator.
+-/
 
 open ContinuousLinearMap MeasureTheory SobolevMultiIndex TopologicalSpace
 

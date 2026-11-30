@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Numlib.Multigrid.FullMultigrid
+import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.FullMultigrid
 import NumlibSurface.SaadSparse.Chapter02.Section02
 import NumlibSurface.SaadSparse.Chapter13.Section02
 import NumlibSurface.SaadSparse.Chapter13.Section03
@@ -21,13 +21,14 @@ symmetric positive definite, that $I_H^h$ is injective, and that $I_h^H$ is a po
 $(I_H^h)^T$, as in (13.37). Under them the coarse-grid projector $Q_h = I_H^h A_H^{-1} I_h^H A_h$ is
 the $A_h$-orthogonal projector onto the range of $I_H^h$, and Lemma 13.1 follows from this.
 
-The proofs specialize `Numlib.Multigrid.Basic` and `Numlib.Multigrid.FullMultigrid`. The cycles of
-Algorithms 13.3–13.5 are definitions only, as in the book: the book proves nothing about them
-directly, since the error operator of a cycle is a perturbation of the two-grid operator, whose
-analysis is Section 13.5. The theorems about the cycles are the cost bound (13.44) and the full
-multigrid error bound, Theorem 13.2. Example 13.6 makes the discretization-error assumption of
-Theorem 13.2 concrete for the one-dimensional model problem, with the truncation error (2.12) of
-Section 2.2 and the spectrum of the model matrix from Section 13.2.
+The proofs specialize `Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.Basic` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.FullMultigrid`. The cycles of Algorithms 13.3–13.5
+are definitions only, as in the book: the book proves nothing about them directly, since the error
+operator of a cycle is a perturbation of the two-grid operator, whose analysis is Section 13.5. The
+theorems about the cycles are the cost bound (13.44) and the full multigrid error bound, Theorem
+13.2. Example 13.6 makes the discretization-error assumption of Theorem 13.2 concrete for the
+one-dimensional model problem, with the truncation error (2.12) of Section 2.2 and the spectrum of
+the model matrix from Section 13.2.
 
 ## Main definitions
 
@@ -119,25 +120,24 @@ Section 2.2 and the spectrum of the model matrix from Section 13.2.
 
 ## Deviations from the source
 
-* **§13.4.1, after (13.42)** (convention). `SaadSparse.Chapter13.smootherStep_iterate_sub`
-  defines the error using the iterate minus the exact solution, reversing the sign convention in
-  (13.16). The residual convention is unchanged.
-* **(13.43) and Lemma 13.1** (scope and hypotheses). `SaadSparse.Chapter13.equation_13_43`
-  defines the full error composition in the preceding display. Printed (13.43) defines the
-  coarse correction alone. The inverse in the definitions is total. The projector and
-  orthogonality statements assume positive definiteness, injective prolongation and positive-
-  scaled transpose restriction.
-* **Algorithms 13.3–13.5** (representation). `SaadSparse.Chapter13.Hierarchy` uses natural-
-  number levels with an exact inverse-based solve at level zero on the nonsingular domain. The
-  $\gamma$-cycle repeats its coarse solver uniformly, which has the same effect as a single
-  direct solve at the bottom for $\gamma\ge1$. It also admits $\gamma=0$, when the coarse solver
-  is skipped.
-* **Theorem 13.2** (reading). `SaadSparse.Chapter13.theorem_13_2` uses Euclidean norms, assumes
-  a bound on actual cycle error in place of the linear operator norm, and states the solved
+* **§13.4.1, after (13.42)** (convention). `SaadSparse.Chapter13.smootherStep_iterate_sub` defines
+  the error using the iterate minus the exact solution, reversing the sign convention in (13.16).
+  The residual convention is unchanged.
+* **(13.43) and Lemma 13.1** (scope and hypotheses). `SaadSparse.Chapter13.equation_13_43` defines
+  the full error composition in the preceding display. Printed (13.43) defines the coarse correction
+  alone. The inverse in the definitions is total. The projector and orthogonality statements assume
+  positive definiteness, injective prolongation and positive- scaled transpose restriction.
+* **Algorithms 13.3–13.5** (representation). `SaadSparse.Chapter13.Hierarchy` uses natural- number
+  levels with an exact inverse-based solve at level zero on the nonsingular domain. The
+  $\gamma$-cycle repeats its coarse solver uniformly, which has the same effect as a single direct
+  solve at the bottom for $\gamma\ge1$. It also admits $\gamma=0$, when the coarse solver is
+  skipped.
+* **Theorem 13.2** (reading). `SaadSparse.Chapter13.theorem_13_2` uses Euclidean norms, assumes a
+  bound on actual cycle error in place of the linear operator norm, and states the solved
   nonsingular base level explicitly. The argument needs $\xi\ge0$ and $c_2\xi^\mu<1$.
-* **Example 13.6, truncation error** (scope). `SaadSparse.Chapter13.example_13_6_truncation`
-  proves the componentwise inequality with $K$ bounding the absolute value of the fourth
-  derivative. The source gives a Taylor identity with a point between neighboring grid nodes.
+* **Example 13.6, truncation error** (scope). `SaadSparse.Chapter13.example_13_6_truncation` proves
+  the componentwise inequality with $K$ bounding the absolute value of the fourth derivative. The
+  source gives a Taylor identity with a point between neighboring grid nodes.
 * **Example 13.2** (correction). The book's computation ends at
   $A_H e_j^H = -e_{j-1}^H + 2e_j^H - e_{j+1}^H$, which drops a factor $\frac14$; the Galerkin coarse
   matrix is $\frac14 \operatorname{tridiag}(-1, 2, -1)$. See `SaadSparse.Chapter13.example_13_2`.

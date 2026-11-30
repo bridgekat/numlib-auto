@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Matrix.IsDiag
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
-import Numlib.LinearAlgebra.Matrix.SchurComplement
+import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 
 /-!
 # Saad, Section 12.4: Multicolouring and the red–black reduced system
@@ -18,7 +18,7 @@ $$\begin{bmatrix} D_1 & F \\ E & D_2 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \e
   \begin{bmatrix} b_1 \\ b_2 \end{bmatrix},$$
 with $D_1$ and $D_2$ diagonal. In Section 12.4.2, eliminating the red unknowns leaves the reduced
 system $(D_2 - E D_1^{-1} F) x_2 = b_2 - E D_1^{-1} b_1$ on the black unknowns alone. Its matrix is
-the Schur complement of `Numlib.LinearAlgebra.Matrix.SchurComplement`.
+the Schur complement of `Numlib.LinearAlgebra.Matrix.Block.SchurComplement`.
 
 The elimination does not use that $D_1$ is diagonal. As the book says, it "is more often employed
 when $D_1$ is not diagonal, such as in domain decomposition methods", where it is

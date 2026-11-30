@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ResidualLocalization
 
-/-! # Weighted physical residual duality on conforming triangles -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Weighted physical residual duality on conforming triangles
+
+This module accompanies Chapter 1 of [elman2014finite]. Arclength on the edge of a physical triangle
+at a given incidence.
+-/
 
 namespace ElmanSilvesterWathen.Chapter01
 
@@ -30,6 +35,7 @@ abbrev poissonTriangleIncidenceMeasure (K : M.elems) (a : Fin 3) : Measure V :=
 def poissonTriangleIncidenceLength (K : M.elems) (a : Fin 3) : ℝ :=
   dist (K.1 a) (K.1 (a + 1))
 
+/-- Every edge of a nondegenerate triangular cell has positive length. -/
 theorem poissonTriangleIncidenceLength_pos (K : M.elems) (a : Fin 3) :
     0 < poissonTriangleIncidenceLength M K a := by
   apply dist_pos.mpr
@@ -37,6 +43,7 @@ theorem poissonTriangleIncidenceLength_pos (K : M.elems) (a : Fin 3) :
   have he := (M.li_rot K a).ne_zero (0 : Fin 2)
   exact he (show K.1 (a + 1) - K.1 a = 0 from sub_eq_zero.mpr h.symm)
 
+/-- Every triangular cell has positive diameter. -/
 theorem poissonTriangleCellSize_pos (K : M.elems) :
     0 < poissonTriangleSize (poissonTriangleSimplex M K) := by
   refine (poissonTriangleIncidenceLength_pos M K 0).trans_le ?_
@@ -47,6 +54,8 @@ def poissonTriangleIncidenceTraceL (K : M.elems) (a : Fin 3) :
     H[D] →L[ℝ] Lp ℝ 2 (poissonTriangleIncidenceMeasure M K a) :=
   (Lp.monoMeasureL (edgeMeasure_le_triangleBoundaryMeasure K.1 a)).comp (M.elemTraceL 2 p₂ K)
 
+/-- The incidence-edge trace and the cell-boundary trace agree almost everywhere on the
+edge. -/
 theorem poissonTriangleIncidenceTraceL_ae_eq (K : M.elems) (a : Fin 3) (v : H[D]) :
     (poissonTriangleIncidenceTraceL M K a v : V → ℝ) =ᵐ[poissonTriangleIncidenceMeasure M K a]
       (M.elemTraceL 2 p₂ K v : V → ℝ) :=
@@ -66,6 +75,8 @@ def poissonTriangleVolumeEdgeDual (r : ∀ K, L²[K°[K]])
       (restrictL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 volume (M.Kopens_le K))) -
     ∑ a, (innerSL ℝ (s K a)).comp (poissonTriangleIncidenceTraceL M K a))
 
+/-- The volume-edge dual functional is the sum of cell residual pairings and edge trace
+pairings. -/
 theorem poissonTriangleVolumeEdgeDual_apply (r : ∀ K, L²[K°[K]])
     (s : ∀ (K : M.elems) (a : Fin 3), L²∂[K,a]) (v : H[D]) :
     poissonTriangleVolumeEdgeDual M r s v =
@@ -80,6 +91,7 @@ def poissonTriangleVolumeEdgeWeightedSq (r : ∀ K, L²[K°[K]])
   ∑ K, (poissonTriangleSize (poissonTriangleSimplex M K) ^ 2 * ‖r K‖ ^ 2 +
     ∑ a, poissonTriangleIncidenceLength M K a * ‖s K a‖ ^ 2)
 
+/-- The weighted sum of squared cell residual and edge trace norms is nonnegative. -/
 theorem poissonTriangleVolumeEdgeWeightedSq_nonneg (r : ∀ K, L²[K°[K]])
     (s : ∀ (K : M.elems) (a : Fin 3), L²∂[K,a]) :
     0 ≤ poissonTriangleVolumeEdgeWeightedSq M r s :=
@@ -103,6 +115,8 @@ def PoissonTriangleP1WeightedApproximation (C : ℝ) : Prop :=
 
 set_option maxHeartbeats 1900000 in
 -- Cauchy–Schwarz uses a dependent cell type and the physical edge trace restrictions.
+/-- The absolute volume-edge dual functional is bounded by the energy norm times the square
+root of the weighted residual sum. -/
 theorem poissonTriangleVolumeEdgeDual_abs_le (r : ∀ K, L²[K°[K]])
     (s : ∀ (K : M.elems) (a : Fin 3), L²∂[K,a]) (v : H[D]) :
     |poissonTriangleVolumeEdgeDual M r s v| ≤

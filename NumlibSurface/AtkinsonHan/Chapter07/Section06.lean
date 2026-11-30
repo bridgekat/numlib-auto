@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.ContDiffDomain
-import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain
+import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
 import NumlibSurface.AtkinsonHan.Chapter07.Section03
 
 /-!
@@ -22,11 +22,12 @@ $u$ and $v$ are defined only almost everywhere in $\Omega$.
 
 The source states the section for a Lipschitz domain. The formalization has two readings of it: a
 bounded $C^1$ domain $\Omega \subseteq \mathbb{R}^{d+1}$, and a plane domain triangulated without
-slits. On a $C^1$ domain, `Numlib.Analysis.Sobolev.Boundary.ContDiffDomain` provides the surface
-measure, the outward normal, the divergence theorem and the trace, and the Sobolev formula is proved
-in `Numlib.Analysis.Sobolev.Boundary.Trace`. On a triangulated polygon,
-`Numlib.Analysis.Sobolev.Boundary.Polygon` and `Numlib.Analysis.Sobolev.Boundary.PolygonTrace`
-provide the arclength measure, the outward normal and the trace.
+slits. On a $C^1$ domain, `Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain` provides the
+surface measure, the outward normal, the divergence theorem and the trace, and the Sobolev formula
+is proved in `Numlib.Analysis.Sobolev.Boundary.Trace.Basic`. On a triangulated polygon,
+`Numlib.Analysis.Sobolev.Boundary.Polygon` and
+`Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace` provide the arclength measure, the outward
+normal and the trace.
 
 ## Main results
 

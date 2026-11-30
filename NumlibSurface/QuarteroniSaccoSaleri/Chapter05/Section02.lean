@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Eigenspace.Zero
-import Numlib.Eigen.ReducedResolvent
+import Numlib.Analysis.Normed.Operator.Spectrum.ReducedResolvent
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter05.Section01
 
 /-!
@@ -22,10 +22,11 @@ posteriori estimates of Section 5.2.2 bound the error of an approximate eigenpai
 $(\hat\lambda, \hat x)$ by its residual $\hat r = A \hat x - \hat\lambda \hat x$ (Theorem 5.5 and
 Properties 5.6 and 5.7).
 
-The proofs specialize the backbone modules `Numlib.Eigen.Perturbation` (the Bauer–Fike theorem, the
-condition number of a simple eigenvalue, the derivative of an eigenvalue along a branch, and the
-residual bounds for Hermitian matrices) and `Numlib.Eigen.ReducedResolvent` (the derivative of an
-eigenvector along a branch and the condition number of an eigenvector).
+The proofs specialize the backbone modules `Numlib.Analysis.Normed.Operator.Spectrum.Perturbation`
+(the Bauer–Fike theorem, the condition number of a simple eigenvalue, the derivative of an
+eigenvalue along a branch, and the residual bounds for Hermitian matrices) and
+`Numlib.Analysis.Normed.Operator.Spectrum.ReducedResolvent` (the derivative of an eigenvector along
+a branch and the condition number of an eigenvector).
 
 ## Main definitions
 

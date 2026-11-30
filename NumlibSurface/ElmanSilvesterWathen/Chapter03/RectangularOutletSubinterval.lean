@@ -7,13 +7,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletTest
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.RectangularQ2Q1Approximation
 
 /-!
-# Full-pressure stability on a fitted outlet subinterval
+# Elman, Silvester and Wathen, Chapter 3: Full-pressure stability on a fitted outlet subinterval
 
-A smooth tangential cutoff and an affine normal ramp give a fixed
-velocity with positive flux through a prescribed open subinterval.
-The mixed quadratic interpolant has homogeneous essential trace when
-the essential frontier is a union of full mesh sides. Its gradient
-error preserves a fixed positive flux on sufficiently fine meshes.
+A smooth tangential cutoff and an affine normal ramp give a fixed velocity with positive flux
+through a prescribed open subinterval. The mixed quadratic interpolant has homogeneous essential
+trace when the essential frontier is a union of full mesh sides. Its gradient error preserves a
+fixed positive flux on sufficiently fine meshes. This material accompanies Chapter 3 of
+[elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

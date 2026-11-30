@@ -6,17 +6,17 @@ import Mathlib.Analysis.Distribution.Distribution
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepWeakSolution
 
 /-!
-# Interior distributional equations for the prescribed weak step flow
+# Elman, Silvester and Wathen, Chapter 3: Interior distributional equations for the prescribed weak step flow
 
-Compact tests in the physical step give the distributional momentum and
-incompressibility equations of the prescribed mixed weak solution.
+Compact tests in the physical step give the distributional momentum and incompressibility equations
+of the prescribed mixed weak solution. This material accompanies Chapter 3 of [elman2014finite].
 
 ## Deviations from the source
 
-* **Remark 3.10** of [elman2014finite]. The full pressure and the scalar curl
-  are harmonic distributions, and both velocity components are biharmonic
-  distributions in the actual step interior. The passage to classical
-  representatives and the corner expansion are separate regularity questions.
+* **Remark 3.10** of [elman2014finite]. The full pressure and the scalar curl are harmonic
+  distributions, and both velocity components are biharmonic distributions in the actual step
+  interior. The passage to classical representatives and the corner expansion are separate
+  regularity questions.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

@@ -8,8 +8,8 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import Numlib.Analysis.Matrix.Function.Basic
 import Numlib.Analysis.Matrix.Function.Triangular
 import Numlib.Analysis.Normed.Algebra.PrimaryFunctionalCalculus.Analytic
-import Numlib.Conditioning.Problem
-import Numlib.LinearAlgebra.Matrix.Sylvester
+import Numlib.NumericalAnalysis.Conditioning.Problem
+import Numlib.LinearAlgebra.Matrix.Spectrum.Sylvester
 
 /-!
 # Golub and Van Loan, Section 9.1: Eigenvalue methods
@@ -32,8 +32,9 @@ The proofs specialize the backbone modules
 power series, products, inverses and commutation), `Numlib.Analysis.Matrix.Function.Basic` and
 `Numlib.Analysis.Matrix.Function.Triangular` (`pfc` of a similarity, of a Jordan block and of a
 triangular matrix, and the Sylvester equations of a block triangular matrix),
-`Numlib.LinearAlgebra.Matrix.Sylvester` (the injectivity half of Lemma 7.1.5 for any finite index
-types) and `Numlib.Conditioning.Problem` (the scaled relative condition number).
+`Numlib.LinearAlgebra.Matrix.Spectrum.Sylvester` (the injectivity half of Lemma 7.1.5 for any finite
+index types) and `Numlib.NumericalAnalysis.Conditioning.Problem` (the scaled relative condition
+number).
 
 ## Main definitions
 
@@ -105,23 +106,23 @@ types) and `Numlib.Conditioning.Problem` (the scaled relative condition number).
 
 ## Deviations from the source
 
-* **Equations (9.1.3), (9.1.4), and (9.1.6)** (reading).
-  `GolubVanLoan.Chapter09.equation_9_1_3`, `GolubVanLoan.Chapter09.equation_9_1_4`, and
-  `GolubVanLoan.Chapter09.equation_9_1_6` apply to total primary functional calculus and total
-  iterated derivatives. The source assumes the required derivative evaluations exist.
+* **Equations (9.1.3), (9.1.4), and (9.1.6)** (reading). `GolubVanLoan.Chapter09.equation_9_1_3`,
+  `GolubVanLoan.Chapter09.equation_9_1_4`, and `GolubVanLoan.Chapter09.equation_9_1_6` apply to
+  total primary functional calculus and total iterated derivatives. The source assumes the required
+  derivative evaluations exist.
 * **Equation (9.1.8)** (generalization). Along with correcting the similarity orientation,
   `GolubVanLoan.Chapter09.equation_9_1_8` drops the Taylor-series restriction of the surrounding
   text.
-* **Theorem 9.1.4** (reading). `GolubVanLoan.Chapter09.theorem_9_1_4` uses total primary
-  functional calculus and confluent divided differences, so it has no separate hypothesis that
-  $f(T)$ is defined.
-* **§9.1.5 and Equation (9.1.12)** (generalization). `GolubVanLoan.Chapter09.blockParlett_diag`
-  and `GolubVanLoan.Chapter09.equation_9_1_12` use an arbitrary block-upper-triangular matrix.
+* **Theorem 9.1.4** (reading). `GolubVanLoan.Chapter09.theorem_9_1_4` uses total primary functional
+  calculus and confluent divided differences, so it has no separate hypothesis that $f(T)$ is
+  defined.
+* **§9.1.5 and Equation (9.1.12)** (generalization). `GolubVanLoan.Chapter09.blockParlett_diag` and
+  `GolubVanLoan.Chapter09.equation_9_1_12` use an arbitrary block-upper-triangular matrix.
   `GolubVanLoan.Chapter09.equation_9_1_12_unique` needs separation only for the particular two
   diagonal blocks.
-* **§9.1.6** (reading). `GolubVanLoan.Chapter09.condRel` uses an extended nonnegative right
-  limsup on normed additive groups. `GolubVanLoan.Chapter09.condRel_eq_of_hasFDerivAt` states
-  the normalized derivative formula under explicit differentiability and nonzero conditions.
+* **§9.1.6** (reading). `GolubVanLoan.Chapter09.condRel` uses an extended nonnegative right limsup
+  on normed additive groups. `GolubVanLoan.Chapter09.condRel_eq_of_hasFDerivAt` states the
+  normalized derivative formula under explicit differentiability and nonzero conditions.
 * **§9.1.2, the logarithm series** (typo). The source prints $\log(I - A) = \sum_{k \ge 1} A^k / k$,
   which is the series of $-\log(I - A)$. See `GolubVanLoan.Chapter09.taylor_log_one_sub`.
 * **Equation (9.1.7)** (generalization). The source restricts the identity to functions given by a

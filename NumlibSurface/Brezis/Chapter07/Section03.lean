@@ -17,7 +17,7 @@ $u_0 \in D(A^k)$, then the solution $u$ of problem (6) of Section 7.2 satisfies
 $u \in C^{k-j}([0, +\infty); D(A^j))$ for every $j = 0, 1, \dots, k$.
 
 The results specialize the backbone modules `Numlib.Analysis.InnerProductSpace.MaximalMonotone` and
-`Numlib.Analysis.ODE.HilleYosida`.
+`Numlib.Analysis.Normed.Operator.Unbounded.HilleYosida`.
 
 ## Main definitions
 

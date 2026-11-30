@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleVertexPaths
 
-/-! # Coordinate geometry of rectangular cells -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Coordinate geometry of rectangular cells
+
+This module accompanies Chapter 1 of [elman2014finite]. The lower coordinate of an axis-aligned
+rectangle.
+-/
 
 open EuclideanSpace Set TopologicalSpace
 

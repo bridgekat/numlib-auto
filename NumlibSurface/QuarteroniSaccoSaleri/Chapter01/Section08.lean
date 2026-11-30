@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.Normal
-import Numlib.LinearAlgebra.Matrix.Schur
-import Numlib.LinearAlgebra.Matrix.Similar
+import Numlib.Analysis.Normed.Operator.Spectrum.Normal
+import Numlib.LinearAlgebra.Matrix.Decomposition.Schur
+import Numlib.LinearAlgebra.Matrix.Spectrum.Similar
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter01.Section07
 
 /-!
@@ -23,11 +23,12 @@ matrix of Jordan blocks; a matrix is diagonalizable if and only if it is not def
 columns of the transforming matrix satisfy the recursion (1.8) of the principal vectors. Example 1.6
 computes the Jordan form of one $6 \times 6$ matrix.
 
-The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Similar` (similarity),
-`Numlib.LinearAlgebra.Matrix.Schur` (the Schur decomposition,
-`Matrix.exists_unitary_conj_upperTriangular`), `Numlib.Eigen.Normal` (the spectral theorem for
-normal matrices, `Matrix.IsStarNormal.spectral_theorem`) and `Numlib.LinearAlgebra.Matrix.Jordan`
-(the Jordan form), together with Mathlib's spectral theorem `Matrix.IsHermitian.spectral_theorem`.
+The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Spectrum.Similar`
+(similarity), `Numlib.LinearAlgebra.Matrix.Decomposition.Schur` (the Schur decomposition,
+`Matrix.exists_unitary_conj_upperTriangular`), `Numlib.Analysis.Normed.Operator.Spectrum.Normal`
+(the spectral theorem for normal matrices, `Matrix.IsStarNormal.spectral_theorem`) and
+`Numlib.LinearAlgebra.Matrix.Spectrum.Jordan` (the Jordan form), together with Mathlib's spectral
+theorem `Matrix.IsHermitian.spectral_theorem`.
 
 ## Main definitions
 
@@ -75,10 +76,9 @@ normal matrices, `Matrix.IsStarNormal.spectral_theorem`) and `Numlib.LinearAlgeb
 
 ## Deviations from the source
 
-* **Products $AB$ and $BA$** (reading). The book describes the two products as nonsimilar.
-  They have different orders if $m\ne n$. They can be similar when $m=n$, for example when $A$
-  is invertible. Lean states the shared nonzero spectrum and spectral radius without a
-  nonsimilarity claim.
+* **Products $AB$ and $BA$** (reading). The book describes the two products as nonsimilar. They have
+  different orders if $m\ne n$. They can be similar when $m=n$, for example when $A$ is invertible.
+  Lean states the shared nonzero spectrum and spectral radius without a nonsimilarity claim.
 -/
 
 open Finset Matrix Polynomial

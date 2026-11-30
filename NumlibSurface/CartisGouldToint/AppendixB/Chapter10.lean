@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.InverseDecay
+import Numlib.LinearAlgebra.Matrix.Special.InverseDecay
 
 /-!
 # Cartis, Gould and Toint, Appendix B: Appendix to Chapter 10

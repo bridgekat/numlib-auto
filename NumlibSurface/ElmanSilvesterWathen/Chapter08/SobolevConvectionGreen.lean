@@ -4,9 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesZeroBoundaryVelocity
-import Numlib.Analysis.Sobolev.Mollification
+import Numlib.Analysis.Sobolev.Density.Mollification
 
-/-! # The Sobolev convection Green identity for homogeneous tests -/
+/-!
+# Elman, Silvester and Wathen, Chapter 8: The Sobolev convection Green identity for homogeneous tests
+
+This module accompanies Chapter 8 of [elman2014finite]. The divergence correction pairs the weak
+divergence with the pointwise velocity dot product in (8.15).
+-/
 
 open ContinuousLinearMap EuclideanSpace MeasureTheory SobolevMultiIndex TopologicalSpace
 open scoped Distributions ENNReal InnerProductSpace NNReal RealInnerProductSpace

@@ -1,8 +1,16 @@
 namespace = "AtkinsonHan.Chapter05"
 
 [[node]]
+id = "theorem_5_5_1"
+source = "Atkinson–Han, Theoretical Numerical Analysis, Theorem 5.5.1"
+
+[[node]]
 id = "IsCompletelyContinuousOn"
 source = "Atkinson–Han, Theoretical Numerical Analysis, Definition 5.5.3"
+
+[[node]]
+id = "theorem_5_5_4"
+source = "Atkinson–Han, Theoretical Numerical Analysis, Theorem 5.5.4"
 
 [[node]]
 id = "proposition_5_5_5"

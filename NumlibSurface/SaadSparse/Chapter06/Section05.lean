@@ -3,13 +3,13 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.Krylov.Arnoldi
-import Numlib.Krylov.Hessenberg
-import Numlib.Krylov.Iterate
-import Numlib.Krylov.QuasiMinRes
-import Numlib.Krylov.Relations
-import Numlib.Krylov.Subspace
-import Numlib.Projection.Basic
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.QuasiMinRes
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Relations
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic
 import NumlibSurface.SaadSparse.Chapter06.Common
 import NumlibSurface.SaadSparse.Chapter06.Section03
 import NumlibSurface.SaadSparse.Chapter06.Section04
@@ -34,9 +34,11 @@ The module also covers Householder GMRES (Algorithm 6.10), restarted GMRES (Algo
 quasi-minimal-residual methods QGMRES and DQGMRES on a non-orthogonal basis with the bound of Freund
 and Nachtigal (Theorem 6.11), the relations between the residual norms of FOM and GMRES
 (Propositions 6.12–6.17), residual smoothing (Algorithm 6.14 and Lemma 6.18), and complex GMRES
-(Section 6.5.9). The proofs specialize the Givens rotations of `Numlib.Krylov.Hessenberg`, the
-minimal-residual and Galerkin specifications of `Numlib.Krylov.Iterate`, the relations of
-`Numlib.Krylov.Relations` and the quasi-minimal-residual theory of `Numlib.Krylov.QuasiMinRes`.
+(Section 6.5.9). The proofs specialize the Givens rotations of
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg`, the minimal-residual and Galerkin
+specifications of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate`, the relations of
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Relations` and the quasi-minimal-residual theory of
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.QuasiMinRes`.
 
 ## Main definitions
 
@@ -189,11 +191,11 @@ approximation, defined by the least-squares problem in Hessenberg coordinates, i
 minimal-residual iterate `Krylov.IsMinResidualIterate` of the backbone. Proposition 6.9(2), (6.41),
 (6.42), Proposition 6.10 and the bound of $n$ steps follow from backbone theorems through this
 equivalence and the relation between the Givens data here and `Krylov.rotated`. Most results of
-Section 6.5.7 specialize the relations of `Numlib.Krylov.Relations`. Lemma 6.16 is about
-coordinates, not approximations, and is proved by the computation (6.72)–(6.73) of the book:
-$\tilde R_m$ and $R_m$ differ in the single entry $(m, m)$. For QMRS applied to IOM, the scale
-factor $\tau_m$ is the quasi-residual norm $|\gamma_{m+1}|$ by (6.57) and (6.47), the coefficient of
-step $m+1$ is $c_{m+1}^2$, and (6.58) is then the QMRS residual recurrence.
+Section 6.5.7 specialize the relations of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Relations`.
+Lemma 6.16 is about coordinates, not approximations, and is proved by the computation (6.72)–(6.73)
+of the book: $\tilde R_m$ and $R_m$ differ in the single entry $(m, m)$. For QMRS applied to IOM,
+the scale factor $\tau_m$ is the quasi-residual norm $|\gamma_{m+1}|$ by (6.57) and (6.47), the
+coefficient of step $m+1$ is $c_{m+1}^2$, and (6.58) is then the QMRS residual recurrence.
 
 ## Conventions
 
@@ -380,19 +382,19 @@ step $m+1$ is $c_{m+1}^2$, and (6.58) is then the QMRS residual recurrence.
 * **Reading.** The Householder GMRES correctness results require the extended basis to fit and the
   reduced factor to be nonsingular. See `SaadSparse.Chapter06.gmresHH_isMinResidualIterate`,
   `SaadSparse.Chapter06.gmresHH_eq`, `SaadSparse.Chapter06.algorithm_6_10`.
-* **Proposition 6.9** (reading). The statement assumes a nonsingular $A$ and replaces the
-  printed $m \le n$ with $m \le \operatorname{grade}(v_1)$. It proves the nonsingularity
-  consequence of part (1). See `SaadSparse.Chapter06.proposition_6_9`.
+* **Proposition 6.9** (reading). The statement assumes a nonsingular $A$ and replaces the printed
+  $m \le n$ with $m \le \operatorname{grade}(v_1)$. It proves the nonsingularity consequence of part
+  (1). See `SaadSparse.Chapter06.proposition_6_9`.
 * **Proposition 6.10** (reading). The implicit hypothesis that the first $j$ steps were taken is
   explicit: $r_0 \neq 0$ and no breakdown before step $j$. See
   `SaadSparse.Chapter06.proposition_6_10_book`.
-* **Proposition 6.17** (reading). The stagnation equivalence assumes a reached prefix, a
-  nonzero GMRES residual and nonsingularity of $A$ for both directions. See
+* **Proposition 6.17** (reading). The stagnation equivalence assumes a reached prefix, a nonzero
+  GMRES residual and nonsingularity of $A$ for both directions. See
   `SaadSparse.Chapter06.proposition_6_17`.
 * **Proposition 6.15** (correction). The book prints the upper bound $\sqrt{m}\,\rho^G_m$ in (6.68).
-  The bound is $\sqrt{m+1}\,\rho^G_m$ because the minimum includes the initial residual.
-  Lean assumes every FOM reduced system is nonsingular, while the source permits skipping
-  undefined iterates. See `SaadSparse.Chapter06.proposition_6_15`.
+  The bound is $\sqrt{m+1}\,\rho^G_m$ because the minimum includes the initial residual. Lean
+  assumes every FOM reduced system is nonsingular, while the source permits skipping undefined
+  iterates. See `SaadSparse.Chapter06.proposition_6_15`.
 * **Equation (6.79)** (correction). The book prints both sums from $j = 1$. They run from $j = 0$.
   See `SaadSparse.Chapter06.equation_6_79`.
 -/
@@ -2543,14 +2545,14 @@ quasi-minimal-residual iterate (`Krylov.IsQuasiMinResidualIterate`):
 $x_m = x_0 + \sum_{j=1}^m (y_m)_j v_j$, where $y_m$ minimizes the quasi-residual
 $\|\beta e_1 - \bar H_m y\|_2$.
 
-This brings the quasi-minimal-residual theory of `Numlib.Krylov.QuasiMinRes`, which QMR, TFQMR
-and FGMRES also use, to Algorithms 6.12 and 6.13.
+This brings the quasi-minimal-residual theory of
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.QuasiMinRes`, which QMR, TFQMR and FGMRES also
+use, to Algorithms 6.12 and 6.13.
 
 **Reading.** The definitions allow an arbitrary Hessenberg relation and real or complex
 coefficients, and evaluate a fixed prefix. The source uses incomplete orthogonalization and a
 least-squares minimizer. The Lean inverse is zero at singular R; the minimizer specifications
-require nonsingular R.
--/
+require nonsingular R. -/
 theorem qgmres_isQuasiMinResidualIterate (x₀ : 𝔼) (u : ℕ → 𝔼) (h : ℕ → ℕ → 𝕜) (β : 𝕜)
     (hh : ∀ i j : ℕ, j + 1 < i → h i j = 0) {m : ℕ} (hR : IsUnit (R h m)) :
     Krylov.IsQuasiMinResidualIterate u h β x₀ m (qgmres x₀ u h β m) :=

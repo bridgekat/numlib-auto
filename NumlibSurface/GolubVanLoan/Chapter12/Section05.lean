@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.MinMax
+import Numlib.Analysis.Normed.Operator.Spectrum.MinMax
 import Numlib.LinearAlgebra.Matrix.LeastSquares
-import Numlib.LinearAlgebra.Matrix.SVD
+import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
 import Numlib.LinearAlgebra.Tensor.CP
 import Numlib.LinearAlgebra.Tensor.HOSVD
 import Numlib.LinearAlgebra.Tensor.SingularValue
@@ -26,11 +26,12 @@ its alternating update; the CP problem and the normal equations of its alternati
 update (12.5.14)–(12.5.21); singular values and eigenvalues as stationary values of Rayleigh
 quotients, for matrices and for tensors (12.5.22)–(12.5.24); and tensor trains (12.5.25)–(12.5.29).
 
-The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.SVD`, `Numlib.Eigen.MinMax`,
-`Numlib.LinearAlgebra.Matrix.LeastSquares`, `Numlib.LinearAlgebra.Tensor.HOSVD`,
-`Numlib.LinearAlgebra.Tensor.Tucker`, `Numlib.LinearAlgebra.Tensor.CP`,
-`Numlib.LinearAlgebra.Tensor.SingularValue` and `Numlib.LinearAlgebra.Tensor.Train`, and use the
-unfoldings and products of `NumlibSurface.GolubVanLoan.Chapter12.Section04`.
+The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Decomposition.SVD`,
+`Numlib.Analysis.Normed.Operator.Spectrum.MinMax`, `Numlib.LinearAlgebra.Matrix.LeastSquares`,
+`Numlib.LinearAlgebra.Tensor.HOSVD`, `Numlib.LinearAlgebra.Tensor.Tucker`,
+`Numlib.LinearAlgebra.Tensor.CP`, `Numlib.LinearAlgebra.Tensor.SingularValue` and
+`Numlib.LinearAlgebra.Tensor.Train`, and use the unfoldings and products of
+`NumlibSurface.GolubVanLoan.Chapter12.Section04`.
 
 ## Main definitions
 
@@ -85,8 +86,7 @@ unfoldings and products of `NumlibSurface.GolubVanLoan.Chapter12.Section04`.
 * An SVD $U^T A V = \Sigma$ is the backbone's `Matrix.IsSVD A U σ V`: $U$ and $V$ are orthogonal,
   $\Sigma = \operatorname{diag}(\sigma)$ is `Matrix.rectDiagonal σ`, and $\sigma$ is nonincreasing
   and nonnegative. The source's $\sigma_i$ is `σ (i - 1)`, since the sequence `σ : ℕ → ℝ` is
-  0-based.
-  The statements take any SVDs of the unfoldings, as the source does.
+  0-based. The statements take any SVDs of the unfoldings, as the source does.
 * Over $\mathbb{R}$ the conjugate transposes of the backbone are transposes
   (`Matrix.conjTranspose_eq_transpose_of_trivial`).
 
@@ -104,17 +104,17 @@ unfoldings and products of `NumlibSurface.GolubVanLoan.Chapter12.Section04`.
 
 ## Deviations from the source
 
-* **Equation (12.5.4)** (typo). The third row-inner-product line is missing its equality sign.
-  The full Gram identity states the inner products in all modes of tensors of arbitrary positive
-  order. See `GolubVanLoan.Chapter12.gram_modeUnfold_of_isSVD`.
+* **Equation (12.5.4)** (typo). The third row-inner-product line is missing its equality sign. The
+  full Gram identity states the inner products in all modes of tensors of arbitrary positive order.
+  See `GolubVanLoan.Chapter12.gram_modeUnfold_of_isSVD`.
 * **Equations (12.5.16)–(12.5.20)** (generalization). The CP unfolding identity uses arbitrary
   order, and the row normal equations are combined into a matrix equivalence. See
   `GolubVanLoan.Chapter12.equation_12_5_16` and `GolubVanLoan.Chapter12.equation_12_5_20`.
 * **Equation (12.5.22)** (correction). The absolute value of a stationary quotient is a singular
   value. A sign change in one vector changes the quotient sign. See
   `GolubVanLoan.Chapter12.equation_12_5_22`.
-* **Equations (12.5.25)–(12.5.29)** (reading). The contraction extends to arbitrary boundary
-  ranks. The TT-SVD result gives existence with the sequential unfolding ranks. See
+* **Equations (12.5.25)–(12.5.29)** (reading). The contraction extends to arbitrary boundary ranks.
+  The TT-SVD result gives existence with the sequential unfolding ranks. See
   `GolubVanLoan.Chapter12.equation_12_5_25` and `GolubVanLoan.Chapter12.equation_12_5_29`.
 * **Equation (12.5.1)** (typo). The source writes $v_i T$ for $v_i^T$. See
   `GolubVanLoan.Chapter12.equation_12_5_1`.

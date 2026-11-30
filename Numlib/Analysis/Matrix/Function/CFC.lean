@@ -8,7 +8,7 @@ import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 import Numlib.Analysis.Matrix.Function.Basic
-import Numlib.Eigen.Normal
+import Numlib.Analysis.Normed.Operator.Spectrum.Normal
 
 /-!
 # The primary and the continuous functional calculus of a matrix agree

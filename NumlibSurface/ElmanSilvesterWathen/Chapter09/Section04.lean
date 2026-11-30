@@ -4,34 +4,38 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Matrix.Assembly
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.BlockSolve
-import Numlib.Multigrid.ResidualCycle
-import Numlib.Nonlinear.Newton
+import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ResidualCycle
+import Numlib.NumericalAnalysis.Nonlinear.Newton
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 
 /-!
 # Elman, Silvester and Wathen, Section 9.4: Inexact iterations and relaxation
 
-A Vanka patch groups velocity and pressure degrees of freedom in the original
-saddle system. A multiplicative sweep applies each local correction to the
-iterate produced by the preceding patch. For nonlinear iterations, the linear
-solve can use a tolerance proportional to the current nonlinear residual.
+A Vanka patch groups velocity and pressure degrees of freedom in the original saddle system. A
+multiplicative sweep applies each local correction to the iterate produced by the preceding patch.
+For nonlinear iterations, the linear solve can use a tolerance proportional to the current nonlinear
+residual. This material accompanies Chapter 9 of [elman2014finite].
 
 ## Deviations from the source
 
-* **Equation (9.73)** (reading). The guaranteed local order under residual-power
-  forcing is the minimum of two and one plus the forcing exponent.
-* **Equation (9.75)** (correction). Evaluating the nonlinear residual uses the
-  Picard block at the current velocity. The additional Newton block would
-  subtract the derivative of the wind applied to that velocity.
+* **Equation (9.73)** (reading). The guaranteed local order under residual-power forcing is the
+  minimum of two and one plus the forcing exponent.
+* **Equation (9.75)** (correction). Evaluating the nonlinear residual uses the Picard block at the
+  current velocity. The additional Newton block would subtract the derivative of the wind applied to
+  that velocity.
 
 ## Not formalized
 
-* The common-grid periodic estimate is in `Chapter09.PeriodicDistributiveRelaxation`.
-  The homogeneous interval trace example in `Chapter09.DirichletDistributiveRelaxation`
-  gives an explicit boundary obstruction to the full norm estimate.
-* Further boundary closures, weak grad–div identification, mesh-uniform augmented
-  preconditioning, and mesh-uniform Vanka smoothing remain pending.
+* **Section 9.4, distributive relaxation with boundaries.** A contraction theorem requires
+  compatible velocity and pressure boundary operators.
+* Further boundary closures, weak grad–div identification, mesh-uniform augmented preconditioning,
+  and mesh-uniform Vanka smoothing remain pending.
+
+* **Section 9.4, Vanka and augmented-Lagrangian multigrid.** The mesh-uniform rates require mixed
+  transfers, stable coarse solves and uniform smoothing.
+* **Equations (9.81)–(9.83), full fractional-step error.** A first-order time error for physical
+  data needs pressure boundary compatibility and mesh-uniform projection estimates.
 -/
 
 namespace ElmanSilvesterWathen.Chapter09

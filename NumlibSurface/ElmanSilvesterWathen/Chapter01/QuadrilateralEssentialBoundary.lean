@@ -4,13 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.MeasureTheory.Measure.Support
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralNodalAssembly
-import Numlib.FiniteElement.AffineNodalSobolev
+import Numlib.NumericalAnalysis.FiniteElement.Conforming.AffineNodalSobolev
 
-/-! # Essential nodal values for mapped Q₁ elements
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Essential nodal values for mapped Q₁ elements
 
-The restriction of a mapped Q₁ interpolant to each physical side is the affine
-interpolation of the two endpoint values. This describes the homogeneous test
-space and the affine trial space for any selected collection of boundary sides.
+The restriction of a mapped Q₁ interpolant to each physical side is the affine interpolation of the
+two endpoint values. This describes the homogeneous test space and the affine trial space for any
+selected collection of boundary sides. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 open Approximation MeasureTheory Set SobolevMultiIndex TopologicalSpace
@@ -72,20 +73,25 @@ def carrier : Set V :=
 def vertices : Set V :=
   ⋃ e ∈ D.sides, {M.vertex e.1 e.2, M.vertex e.1 (e.2 + 1)}
 
+/-- The union of the selected quadrilateral sides is measurable. -/
 theorem measurableSet_carrier : MeasurableSet D.carrier :=
   MeasurableSet.biUnion D.sides.countable_toSet fun _ _ => EuclideanSpace.measurableSet_segment _ _
 
+/-- Every selected boundary side lies on the frontier of the domain. -/
 theorem carrier_subset_frontier : D.carrier ⊆ frontier (Ω : Set V) :=
   iUnion₂_subset D.subset_frontier
 
+/-- The initial endpoint of each selected side belongs to the selected vertex set. -/
 theorem left_mem_vertices {e : I × Fin 4} (he : e ∈ D.sides) :
     M.vertex e.1 e.2 ∈ D.vertices :=
   mem_iUnion₂.mpr ⟨e, he, by simp⟩
 
+/-- The terminal endpoint of each selected side belongs to the selected vertex set. -/
 theorem right_mem_vertices {e : I × Fin 4} (he : e ∈ D.sides) :
     M.vertex e.1 (e.2 + 1) ∈ D.vertices :=
   mem_iUnion₂.mpr ⟨e, he, by simp⟩
 
+/-- Every selected vertex lies on one of the selected sides. -/
 theorem vertices_subset_carrier : D.vertices ⊆ D.carrier := by
   intro x hx
   obtain ⟨e, he, h⟩ := mem_iUnion₂.mp hx
@@ -193,6 +199,8 @@ def q1EssentialTestSpace (D : M.EssentialBoundarySides) :
     Submodule ℝ (SobolevEuclidean 2 1 2 Ω) :=
   (LinearMap.funLeft ℝ ℝ ((↑) : D.vertices → V)).ker.map M.q1SobolevInterpolate
 
+/-- A Sobolev function lies in the essential Q1 test space exactly when it is the
+interpolant of a function vanishing at every selected vertex. -/
 theorem mem_q1EssentialTestSpace_iff (D : M.EssentialBoundarySides)
     (w : SobolevEuclidean 2 1 2 Ω) :
     w ∈ M.q1EssentialTestSpace D ↔
@@ -202,6 +210,8 @@ theorem mem_q1EssentialTestSpace_iff (D : M.EssentialBoundarySides)
   rw [LinearMap.mem_ker]
   exact ⟨fun h _ hx => congrFun h ⟨_, hx⟩, fun h => funext fun x => h x.property⟩
 
+/-- The essential Q1 test space is contained in the range of the Q1 Sobolev interpolation
+map. -/
 theorem q1EssentialTestSpace_le_range (D : M.EssentialBoundarySides) :
     M.q1EssentialTestSpace D ≤ LinearMap.range M.q1SobolevInterpolate := by
   intro w hw

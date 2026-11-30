@@ -7,8 +7,8 @@ import Mathlib.Analysis.InnerProductSpace.Convex
 import Mathlib.Analysis.InnerProductSpace.OfNorm
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.MeasureTheory.Function.L2Space
-import Numlib.Analysis.InnerProductSpace.ConvexProjection
-import Numlib.Variational.WeakMinimization
+import Numlib.Analysis.InnerProductSpace.Projection.ConvexProjection
+import Numlib.Analysis.Variational.Forms.WeakMinimization
 import NumlibSurface.Brezis.Chapter03.Section07
 
 /-!
@@ -30,9 +30,10 @@ law.
 
 The projection theorem is Mathlib's, written with the backbone's `IsBestApprox` from
 `Numlib.Analysis.Normed.Module.BestApprox`, and $P_K$ is the backbone's `bestApprox K` from
-`Numlib.Analysis.InnerProductSpace.ConvexProjection`. Uniform convexity and reflexivity are the
-definitions of Chapter 3, `Brezis.Chapter03.IsUniformlyConvex` and `Brezis.Chapter03.IsReflexive`,
-so that Proposition 5.1 and Remark 2 use Theorem 3.31 (Milman–Pettis), as the source does.
+`Numlib.Analysis.InnerProductSpace.Projection.ConvexProjection`. Uniform convexity and reflexivity
+are the definitions of Chapter 3, `Brezis.Chapter03.IsUniformlyConvex` and
+`Brezis.Chapter03.IsReflexive`, so that Proposition 5.1 and Remark 2 use Theorem 3.31
+(Milman–Pettis), as the source does.
 
 ## Main definitions
 
@@ -90,16 +91,16 @@ so that Proposition 5.1 and Remark 2 use Theorem 3.31 (Milman–Pettis), as the 
 
 ## Deviations from the source
 
-* **Proposition 5.1, uniform convexity** (generalization). The conclusion applies to incomplete
-  real inner product spaces. See `Brezis.Chapter05.proposition_5_1`.
-* **Theorem 5.2, equations (2) and (3)** (generalization). The distance formula applies to
-  arbitrary subsets of normed spaces, and the inner-product criterion applies to convex subsets
-  of possibly incomplete inner product spaces. Both assume the candidate lies in the set. See
+* **Proposition 5.1, uniform convexity** (generalization). The conclusion applies to incomplete real
+  inner product spaces. See `Brezis.Chapter05.proposition_5_1`.
+* **Theorem 5.2, equations (2) and (3)** (generalization). The distance formula applies to arbitrary
+  subsets of normed spaces, and the inner-product criterion applies to convex subsets of possibly
+  incomplete inner product spaces. Both assume the candidate lies in the set. See
   `Brezis.Chapter05.theorem_5_2_infDist` and `Brezis.Chapter05.theorem_5_2_iff`.
-* **Remark 1** (typos). For a minimum, the left endpoint has $F'(0) \ge 0$, the right endpoint
-  has $F'(1) \le 0$, and $F'(u)(v-u) \ge 0$. See `Brezis.Chapter05.remark_5_1`.
-* **Remark 2** (typo). The unique minimizer belongs to $K$. The source only requires $u\in E$
-  as printed. See `Brezis.Chapter05.remark_5_2`.
+* **Remark 1** (typos). For a minimum, the left endpoint has $F'(0) \ge 0$, the right endpoint has
+  $F'(1) \le 0$, and $F'(u)(v-u) \ge 0$. See `Brezis.Chapter05.remark_5_1`.
+* **Remark 2** (typo). The unique minimizer belongs to $K$. The source only requires $u\in E$ as
+  printed. See `Brezis.Chapter05.remark_5_2`.
 * **Corollary 5.4, linearity** (generalization). The orthogonal projection includes its operator
   norm bound, which follows from Proposition 5.3. See `Brezis.Chapter05.corollary_5_4_linear`.
 -/

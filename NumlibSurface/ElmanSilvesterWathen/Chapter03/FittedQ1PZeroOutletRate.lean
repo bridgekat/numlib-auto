@@ -2,17 +2,17 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Variational.LinearPenaltyConsistency
+import Numlib.Analysis.Variational.Galerkin.LinearPenaltyConsistency
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1PZeroOutletStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1RectangularOutletData
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PressureApproximation
 
 /-!
-# First-order physical Q₁–P₀ on a fitted rectangular outlet
+# Elman, Silvester and Wathen, Chapter 3: First-order physical Q₁–P₀ on a fitted rectangular outlet
 
-The exact nodal velocity lift determines the discrete essential data.
-The comparison pressure is the physical macroelement average and hence
-lies in the kernel of the ideal jump.
+The exact nodal velocity lift determines the discrete essential data. The comparison pressure is the
+physical macroelement average and hence lies in the kernel of the ideal jump. This material
+accompanies Chapter 3 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

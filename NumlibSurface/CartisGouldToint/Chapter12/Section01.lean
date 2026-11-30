@@ -5,8 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Numlib.Analysis.SpecialFunctions.FlatFunctions
-import Numlib.Analysis.Calculus.Gradient
-import Numlib.Analysis.InnerProductSpace.NormPow
+import Numlib.Analysis.Calculus.VectorField.Gradient
+import Numlib.Analysis.InnerProductSpace.Calculus.NormPow
 import Numlib.Optimization.Complexity.SlowExample.HighOrder
 import Numlib.Optimization.Optimality.CurveConditions
 import Numlib.Optimization.Optimality.HighOrder

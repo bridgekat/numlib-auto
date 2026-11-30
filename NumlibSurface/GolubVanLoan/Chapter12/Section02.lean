@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.Semiseparable
-import Numlib.LinearAlgebra.Matrix.RealSchur
+import Numlib.LinearAlgebra.Matrix.Special.Semiseparable
+import Numlib.LinearAlgebra.Matrix.Decomposition.RealSchur
 import NumlibSurface.GolubVanLoan.Chapter05.Section01
 import NumlibSurface.GolubVanLoan.Chapter12.Section01
 
@@ -23,9 +23,9 @@ product and solve (12.2.9), the LU factorization Algorithm 12.2.1, the Givens-ve
 of §12.2.8, and the orthogonal Hessenberg eigenproblem (12.2.18)–(12.2.19) with the facts of
 §12.2.10.
 
-The proofs specialize `Numlib.LinearAlgebra.Matrix.Semiseparable`, which rests on the nullity
-theorem, and `Numlib.LinearAlgebra.Matrix.RealSchur`. The Givens pairs of Algorithm 12.2.2 come from
-Algorithm 5.1.3, `GolubVanLoan.Chapter05.algorithm_5_1_3`.
+The proofs specialize `Numlib.LinearAlgebra.Matrix.Special.Semiseparable`, which rests on the
+nullity theorem, and `Numlib.LinearAlgebra.Matrix.Decomposition.RealSchur`. The Givens pairs of
+Algorithm 12.2.2 come from Algorithm 5.1.3, `GolubVanLoan.Chapter05.algorithm_5_1_3`.
 
 ## Main definitions
 
@@ -125,14 +125,14 @@ Algorithm 5.1.3, `GolubVanLoan.Chapter05.algorithm_5_1_3`.
 
 ## Deviations from the source
 
-* **Equation (12.2.3)** (correction). The inverse blocks have rank at most one, allowing
-  vanishing blocks. See `GolubVanLoan.Chapter12.equation_12_2_3`.
-* **Equations (12.2.15)–(12.2.16)** (correction). The second term in (12.2.15) uses the strict
-  upper triangle, as in Algorithm 12.2.2, so the diagonal is included only once. See
+* **Equation (12.2.3)** (correction). The inverse blocks have rank at most one, allowing vanishing
+  blocks. See `GolubVanLoan.Chapter12.equation_12_2_3`.
+* **Equations (12.2.15)–(12.2.16)** (correction). The second term in (12.2.15) uses the strict upper
+  triangle, as in Algorithm 12.2.2, so the diagonal is included only once. See
   `GolubVanLoan.Chapter12.equation_12_2_16`.
 * **§12.2.10, quasiseparability and Facts 1–2** (generalization). The rank bound holds for all
-  orthogonal upper Hessenberg matrices. The reflector product similarity and the even-order
-  spectral relation allow arbitrary angles. See
+  orthogonal upper Hessenberg matrices. The reflector product similarity and the even-order spectral
+  relation allow arbitrary angles. See
   `GolubVanLoan.Chapter12.orthogonalHessenberg_isQuasiseparable`,
   `GolubVanLoan.Chapter12.orthogonalHessenberg_fact_1`, and
   `GolubVanLoan.Chapter12.orthogonalHessenberg_fact_2`.

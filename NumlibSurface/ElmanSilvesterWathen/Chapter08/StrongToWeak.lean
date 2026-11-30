@@ -5,12 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 
 /-!
-# Classical-to-weak steady Navier–Stokes
+# Elman, Silvester and Wathen, Chapter 8: Classical-to-weak steady Navier–Stokes
 
-The viscosity-scaled traction and the weak divergence identity give
-(8.10)–(8.11) of [elman2014finite] on the compatible spatial Sobolev
-representatives. The existing time-slice Green identity applies with
-zero acceleration.
+The viscosity-scaled traction and the weak divergence identity give (8.10)–(8.11) of
+[elman2014finite] on the compatible spatial Sobolev representatives. The existing time-slice Green
+identity applies with zero acceleration.
 -/
 
 open MeasureTheory TopologicalSpace SobolevMultiIndex

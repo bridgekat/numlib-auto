@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Example612Coefficients
 
-/-! # Reduced transport compatibility and layer locations -/
+/-!
+# Elman, Silvester and Wathen, Chapter 6: Reduced transport compatibility and layer locations
+
+This module accompanies Chapter 6 of [elman2014finite]. Reduced transport data that can generate
+outflow, characteristic, and interior layers in the convection-dominated model.
+-/
 
 open EuclideanSpace Set
 open scoped InnerProductSpace

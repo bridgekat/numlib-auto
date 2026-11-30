@@ -8,20 +8,25 @@ import Numlib.LinearAlgebra.Matrix.SaddlePoint.BlockSolve
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 
 /-!
-# Mixed finite element approximation of Navier–Stokes
+# Elman, Silvester and Wathen, Section 8.3: Mixed finite element approximation
 
-The velocity iterate is a fixed lift plus a free Galerkin velocity. Pressure and
-velocity corrections use the given discrete subspaces. In the coefficient
-equations the divergence block represents negative divergence, so the pressure
-entry of the correction residual has positive divergence.
+The velocity iterate is a fixed lift plus a free Galerkin velocity. Pressure and velocity
+corrections use the given discrete subspaces. In the coefficient equations the divergence block
+represents negative divergence, so the pressure entry of the correction residual has positive
+divergence.
 
-The derivative block $W$ of (8.43) is generally nonsymmetric, although each
-scalar block in (8.49) is symmetric in its two basis indices. The stiffness in
-the component splitting retains the viscosity factor from (8.41).
+The derivative block $W$ of (8.43) is generally nonsymmetric, although each scalar block in (8.49)
+is symmetric in its two basis indices. The stiffness in the component splitting retains the
+viscosity factor from (8.41).
 
-Stabilization uses a supplied pressure matrix with the sign and viscosity
-scaling of (8.50). Mesh-specific construction, stability estimates and pressure
-kernel identification require separate hypotheses.
+Stabilization uses a supplied pressure matrix with the sign and viscosity scaling of (8.50).
+Mesh-specific construction, stability estimates and pressure kernel identification require separate
+hypotheses. This material accompanies Chapter 8 of [elman2014finite].
+
+## Not formalized
+
+* **Proposition 8.1, general physical stabilization.** Mesh-uniform pressure control with general
+  wind and outlet data needs additional inf–sup and velocity stability estimates.
 -/
 
 noncomputable section
@@ -111,6 +116,8 @@ def navierStokesLinearizedVelocityForm (ν : ℝ) (z w : StokesVelocity Ω) :
   ν • stokesVelocityForm Ω + navierStokesConvection Ω E z +
     (navierStokesConvection Ω E).flip w
 
+/-- The linearized velocity form evaluates as the sum of the viscous and convection contributions.
+-/
 theorem navierStokesLinearizedVelocityForm_apply (ν : ℝ) (z w δ v : StokesVelocity Ω) :
     navierStokesLinearizedVelocityForm Ω E ν z w δ v =
       ν * stokesVelocityForm Ω δ v + navierStokesConvection Ω E z δ v +

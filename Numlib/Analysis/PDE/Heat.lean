@@ -74,9 +74,9 @@ and `Numlib.Analysis.PDE.Heat.Classical`.
 Existence, uniqueness and the estimate $\|u'(t)\| \le \|u_0\|/t$ are Theorem 7.7 of
 [brezis2011functional] for $A$. The derivatives are $u^{(j)}(t) = (-A)^j u(t)$, and they are proved
 for the semigroup of any self-adjoint maximal monotone operator in
-`Numlib.Analysis.ODE.HilleYosida`. There, `LinearPMap.semigroupLift A u₀ ℓ t` is the element of
-$D(A^\ell)$ over $S_A(t) u_0$ for $t > 0$. Its coordinates $A^j S_A(t) u_0$ have the derivatives
-$-A^{j+1} S_A(t) u_0$ (`LinearPMap.hasDerivAt_applyL_semigroupLift`), and
+`Numlib.Analysis.Normed.Operator.Unbounded.HilleYosida`. There, `LinearPMap.semigroupLift A u₀ ℓ t`
+is the element of $D(A^\ell)$ over $S_A(t) u_0$ for $t > 0$. Its coordinates $A^j S_A(t) u_0$ have
+the derivatives $-A^{j+1} S_A(t) u_0$ (`LinearPMap.hasDerivAt_applyL_semigroupLift`), and
 $\|A^j S_A(t) u_0\| \le (j/t)^j \|u_0\|$ (`LinearPMap.norm_applyL_semigroupLift_le`). The energy
 identity (6) holds for any monotone operator (`LinearPMap.IsSolutionOn.energy_Ioi`), with $\langle
 Au, u \rangle = \int_\Omega |\nabla u|^2$. For $u_0 \in H^1_0(\Omega)$ the same theory applies to

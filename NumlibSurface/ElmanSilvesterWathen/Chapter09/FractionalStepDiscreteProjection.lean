@@ -5,7 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.AugmentedGradDiv
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureGradient
 
-/-! # Physical gradient and boundary pairing of the fractional-step mass correction -/
+/-!
+# Elman, Silvester and Wathen, Chapter 9: Physical gradient and boundary pairing of the fractional-step mass correction
+
+This module accompanies Chapter 9 of [elman2014finite]. For a conforming pressure representative,
+the fractional-step mass correction pairs with each discrete velocity test as the weak pressure
+gradient minus the pressure and normal-velocity pairing on the natural boundary.
+-/
 
 namespace ElmanSilvesterWathen.Chapter09
 

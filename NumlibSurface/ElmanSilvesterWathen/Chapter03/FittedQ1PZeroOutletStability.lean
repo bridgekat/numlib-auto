@@ -8,11 +8,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularCoarsePressureSta
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StabilizedGalerkinForms
 
 /-!
-# Full-pressure stability of mixed rectangular Q₁–P₀
+# Elman, Silvester and Wathen, Chapter 3: Full-pressure stability of mixed rectangular Q₁–P₀
 
-The enclosed conservative transfer tests the mean-free macroelement
-constants. A Q₁ outlet velocity supplies the missing global flux. The
-physical jump controls the fine pressure fluctuation.
+The enclosed conservative transfer tests the mean-free macroelement constants. A Q₁ outlet velocity
+supplies the missing global flux. The physical jump controls the fine pressure fluctuation. This
+material accompanies Chapter 3 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

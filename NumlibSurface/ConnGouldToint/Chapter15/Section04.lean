@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.Taylor
+import Numlib.Analysis.Calculus.Deriv.Taylor
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.SpecificLimits.Basic
 import NumlibSurface.ConnGouldToint.Chapter06.Section03
@@ -24,7 +24,7 @@ This module formalizes the models and their decrease identities, the penalty upd
 15.4.10–15.4.12, 15.4.16 and 15.4.19, and Corollary 15.4.20, together with the radius and decrease
 constants of their proofs. The Cauchy points and the quadratic model come from
 `NumlibSurface.ConnGouldToint.Chapter06.Section03`, the Taylor estimates from
-`Numlib.Analysis.Calculus.Taylor`, and the reduction ratio from
+`Numlib.Analysis.Calculus.Deriv.Taylor`, and the reduction ratio from
 `Numlib.Optimization.ModelBased.RatioTest`.
 
 ## Main definitions

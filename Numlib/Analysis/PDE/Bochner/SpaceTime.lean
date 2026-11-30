@@ -2,12 +2,12 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.ContDiffOnClosure
-import Numlib.Analysis.Calculus.ProdContDiff
+import Numlib.Analysis.Calculus.ContDiff.ContDiffOnClosure
+import Numlib.Analysis.Calculus.ContDiff.ProdContDiff
 import Numlib.Analysis.Calculus.SpaceTime
 import Numlib.Analysis.PDE.Bochner
 import Numlib.MeasureTheory.Function.ContinuousOnClosure
-import Numlib.Analysis.Sobolev.EmbeddingDomain
+import Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain
 
 /-!
 # The space–time reading of a curve of Sobolev functions
@@ -17,10 +17,10 @@ $L^2(\Omega)$ that is, on a set of times $s$, of class $C^k(s; H^m(\Omega))$ in 
 `Bochner.ContDiffOnThrough`: it factors through the inclusion $H^m(\Omega) \to L^2(\Omega)$ by a
 $C^k$ curve in $H^m(\Omega)$. This file reads such a curve as a function $U(x, t)$ of space and
 time, through the continuous representatives that the Sobolev embedding theorems on a domain give
-(Corollaries 9.14–9.15 of [brezis2011functional], in `Numlib.Analysis.Sobolev.EmbeddingDomain`).
-This is the sense in which Theorem 10.1 (5), Theorem 10.2 (c), Corollary 10.5 and Theorem 10.8 of
-[brezis2011functional] state the regularity of the solutions of the heat and wave equations in space
-and time.
+(Corollaries 9.14–9.15 of [brezis2011functional], in
+`Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain`). This is the sense in which Theorem 10.1 (5),
+Theorem 10.2 (c), Corollary 10.5 and Theorem 10.8 of [brezis2011functional] state the regularity of
+the solutions of the heat and wave equations in space and time.
 
 Let $\Omega$ be an extension domain for every exponent, for example an open set of class $C^1$ with
 bounded boundary, or the half space. If $m > N/2$ and $u \in C(s; H^m(\Omega))$, there is a
@@ -69,8 +69,8 @@ derivatives.
   $H^m(\Omega)$ is the Sobolev space `SobolevMultiIndex` for the standard basis of $\mathbb{R}^N$,
   with $p = 2$, and the inclusion $H^m(\Omega) \to L^2(\Omega)$ is `SobolevMultiIndex.fnL`.
 * The class $C^k$ with derivatives extending to a larger set is `ContDiffOnExtendsTo` of
-  `Numlib.Analysis.Calculus.ProdContDiff`. The class $C^\infty(\bar\Omega \times \bar s')$ is
-  `ContDiffOnClosure` on $\Omega \times s'$, which is the class of Chapter 9, footnote 16 of
+  `Numlib.Analysis.Calculus.ContDiff.ProdContDiff`. The class $C^\infty(\bar\Omega \times \bar s')$
+  is `ContDiffOnClosure` on $\Omega \times s'$, which is the class of Chapter 9, footnote 16 of
   [brezis2011functional].
 * The extension stops at $\bar s' \subseteq s$, because the curve need not be continuous into
   $H^m(\Omega)$ at the boundary of $s$.

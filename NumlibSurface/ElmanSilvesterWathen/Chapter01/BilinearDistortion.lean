@@ -4,12 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearGeometricScaling
 
-/-! # Small bilinear distortion of quadrilateral elements
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Small bilinear distortion of quadrilateral elements
 
-The displacement of the opposite vertex from the parallelogram with the same
-two base edges controls the change in the four corner determinants. Comparing
-this displacement and the base oriented area at the longest-side scale gives
-a sufficient condition for the isoparametric estimate in Remark 1.20.
+The displacement of the opposite vertex from the parallelogram with the same two base edges controls
+the change in the four corner determinants. Comparing this displacement and the base oriented area
+at the longest-side scale gives a sufficient condition for the isoparametric estimate in Remark
+1.20. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

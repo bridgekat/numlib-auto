@@ -5,11 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleSideTraceBounds
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingL2
 
-/-! # Local volume and side errors of rectangular averaging interpolation
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Local volume and side errors of rectangular averaging interpolation
 
-A patch bound on the nodal discrepancies from the cell mean yields a
-first-order volume estimate and the square-root side scaling in Lemma 1.26
-of [elman2014finite]. Both bounds use the same conforming interpolant.
+A patch bound on the nodal discrepancies from the cell mean yields a first-order volume estimate and
+the square-root side scaling in Lemma 1.26 of [elman2014finite]. Both bounds use the same conforming
+interpolant.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

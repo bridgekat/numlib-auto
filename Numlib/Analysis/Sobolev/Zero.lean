@@ -11,11 +11,11 @@ Keep it free of dependencies on the rest of `Numlib` other than other upstreamin
 -/
 import Numlib.Analysis.Normed.Lp.PiLpDual
 import Numlib.Analysis.Normed.Lp.SmoothApprox
-import Numlib.Analysis.Sobolev.Calculus
+import Numlib.Analysis.Sobolev.WeakDeriv.Calculus
 import Numlib.Analysis.Sobolev.Embedding
 import Numlib.Analysis.Sobolev.Extension
-import Numlib.Analysis.Sobolev.Poincare
-import Numlib.Analysis.Sobolev.RemovableSingularity
+import Numlib.Analysis.Sobolev.Inequality.Poincare
+import Numlib.Analysis.Sobolev.WeakDeriv.RemovableSingularity
 import Numlib.MeasureTheory.Function.LpSpace.Convergence
 
 /-!
@@ -83,9 +83,9 @@ exponent $p^*$ is given by $1/p^* = 1/p - 1/N$.
 * `SobolevEuclideanZero.mem_of_indicator_memSobolev`: on an open set of class $C^1$ and for
   $p < \infty$, a function whose extension by zero lies in $W^{1,p}(\mathbb{R}^N)$ lies in
   $W_0^{1,p}(\Omega)$.
-* `SobolevMultiIndex.tendsto_contDiff_comp_of_ae_tendsto` gives strong $W^{1,p}$ convergence
-  of $C^1$ compositions of bounded derivative along an almost-everywhere convergent sequence
-  with strong $W^{1,p}$ convergence.
+* `SobolevMultiIndex.tendsto_contDiff_comp_of_ae_tendsto` gives strong $W^{1,p}$ convergence of
+  $C^1$ compositions of bounded derivative along an almost-everywhere convergent sequence with
+  strong $W^{1,p}$ convergence.
 * `SobolevMultiIndexZero.contDiff_comp_mem` and `SobolevEuclideanZero.posPart_mem`:
   $W_0^{1,p}(\Omega)$ is stable under $u \mapsto G \circ u$ for $G \in C^1$ with $G(0) = 0$ and
   bounded $G'$, and under $u \mapsto u^+$.
@@ -135,13 +135,13 @@ gradients of the averaged cut-offs tend to $0$ in $L^p$.
   additive Haar measure and an arbitrary basis $b$. Statements on $\mathbb{R}^N$ use
   `SobolevEuclideanZero N 1 p Ω`, which is `SobolevMultiIndexZero` for the standard basis and
   Lebesgue measure.
-* The extension by zero follows the pattern of `Numlib.Analysis.Sobolev.Cutoff`: membership and the
-  identities are proved for functions, and the element of the space is then obtained from
-  `MemSobolevMultiIndex.exists_sobolevMultiIndex` and identified by
+* The extension by zero follows the pattern of `Numlib.Analysis.Sobolev.WeakDeriv.Cutoff`:
+  membership and the identities are proved for functions, and the element of the space is then
+  obtained from `MemSobolevMultiIndex.exists_sobolevMultiIndex` and identified by
   `SobolevMultiIndex.ext_of_fn_ae_eq`.
 * The bounded inclusion $W_0^{1,p}(\Omega) \to L^2(\Omega)$ of Remark 20 is in
-  `Numlib.Analysis.Sobolev.EmbeddingDomain`, which imports this module. The Gelfand triple for
-  general $p$ therefore takes the inclusion as a parameter, with the hypothesis
+  `Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain`, which imports this module. The Gelfand triple
+  for general $p$ therefore takes the inclusion as a parameter, with the hypothesis
   `SobolevEuclideanZero.IsFnInclusion`.
 * Poincaré's inequality on a set of finite measure is stated for $N \ge 2$. For $N = 1$ it is false
   on unbounded open sets of finite measure.
@@ -797,7 +797,7 @@ $u \in W_0^{1,p}(\Omega)$ lies in $L^{p^*}(\Omega)$. This is part of Remark 20 i
 
 The exponent $p^*$ is `p'`. The memberships in the other spaces $L^q(\Omega)$ are
 `SobolevEuclideanZero.memLp_fn_of_le`, `SobolevEuclideanZero.memLp_fn_of_lt` and
-`SobolevEuclideanZero.memLp_fn_of_eq` in `Numlib.Analysis.Sobolev.EmbeddingDomain`. -/
+`SobolevEuclideanZero.memLp_fn_of_eq` in `Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain`. -/
 theorem memLp_fn_sobolevConj (hpN : p < N) (hp' : (p' : ℝ)⁻¹ = p⁻¹ - (N : ℝ)⁻¹)
     (u : SobolevEuclideanZero N 1 p Ω) :
     MemLp (fn (u : SobolevEuclidean N 1 p Ω)) (p' : ℝ≥0∞)
@@ -1015,7 +1015,7 @@ statement is false on unbounded open sets of finite measure.
 The constant $C$ is in `ℝ≥0∞`, and the gradient norm is `SobolevMultiIndex.gradNorm`. The sum
 form is `SobolevEuclideanZero.exists_eLpNorm_fn_le_sum_of_measure_ne_top`. The clause of Remark
 21 for an open set of bounded projection is `SobolevEuclideanZero.eLpNorm_fn_le_of_subset_slab`
-in `Numlib.Analysis.Sobolev.Poincare`. -/
+in `Numlib.Analysis.Sobolev.Inequality.Poincare`. -/
 theorem eLpNorm_fn_le_gradNorm_of_measure_ne_top (hp' : p ≠ ⊤) (hN : 2 ≤ N)
     (hΩ : volume (Ω : Set (EuclideanSpace ℝ (Fin N))) ≠ ⊤) :
     ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ u : SobolevEuclideanZero N 1 p Ω,
@@ -3801,7 +3801,7 @@ $L^2(\Omega)$.
 The map $\iota$ is a parameter. At $p = 2$ it is `SobolevMultiIndexZero.fnL`
 (`SobolevEuclideanZero.toDualL2_eq_toDualOfL2`). For $2N/(N+2) \le p$ it is the bounded
 inclusion of Remark 20, `SobolevEuclideanZero.isContinuousEmbedding_toLp` in
-`Numlib.Analysis.Sobolev.EmbeddingDomain`, which this module does not import. -/
+`Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain`, which this module does not import. -/
 def toDualOfL2 (ι : SobolevEuclideanZero N 1 p Ω →L[ℝ]
       Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N))))) :
     Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))) →L[ℝ]

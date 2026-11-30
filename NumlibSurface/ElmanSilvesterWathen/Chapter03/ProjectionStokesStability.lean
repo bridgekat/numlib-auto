@@ -6,9 +6,14 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.CenteredPressureInverse
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.UniformPressureStabilization
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ContinuousPressureTest
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PressureProjectionForm
-import Numlib.Variational.StabilizedPressureControl
+import Numlib.Analysis.Variational.Galerkin.Stabilized.StabilizedPressureControl
 
-/-! # Uniform stability of the enclosed pressure-projected method -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Uniform stability of the enclosed pressure-projected method
+
+This module accompanies Chapter 3 of [elman2014finite]. The physical bilinear pressure space in the
+enclosed mean-zero gauge.
+-/
 
 open ContinuousLinearMap EuclideanSpace MeasureTheory SobolevMultiIndex TopologicalSpace
 

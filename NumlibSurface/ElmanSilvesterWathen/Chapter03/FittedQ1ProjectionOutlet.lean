@@ -6,12 +6,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1ProjectionPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.LocallyWeightedProjectionStability
 
 /-!
-# Full-pressure projection stability for fitted rectangular outlet spaces
+# Elman, Silvester and Wathen, Chapter 3: Full-pressure projection stability for fitted rectangular outlet spaces
 
-The enclosed Q₁ test space controls the mean-free part of the pressure.
-A uniformly bounded conforming Q₁ velocity with positive outward flux
-controls the constant. The cell-average projection acts on the full
-pressure space of (3.135) of [elman2014finite].
+The enclosed Q₁ test space controls the mean-free part of the pressure. A uniformly bounded
+conforming Q₁ velocity with positive outward flux controls the constant. The cell-average projection
+acts on the full pressure space of (3.135) of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

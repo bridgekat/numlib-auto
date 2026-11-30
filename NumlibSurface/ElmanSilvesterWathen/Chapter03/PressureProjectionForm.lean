@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PressureApproximation
 
-/-! # Physical pressure fluctuation and projection stabilization -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Physical pressure fluctuation and projection stabilization
+
+This module accompanies Chapter 3 of [elman2014finite]. The mean-free pressure projector associated
+with the fitted fine cells.
+-/
 
 open ContinuousLinearMap MeasureTheory TopologicalSpace
 open scoped InnerProductSpace RealInnerProductSpace
@@ -41,6 +46,7 @@ def stokesRectanglePressureProjectionForm : P →L[ℝ] P →L[ℝ] ℝ :=
   (innerSL ℝ).bilinearComp (stokesRectanglePressureFluctuation M)
     (stokesRectanglePressureFluctuation M)
 
+/-- The pressure projection form pairs the mean-zero fluctuations of $p$ and $q$ in $L^2$. -/
 theorem stokesRectanglePressureProjectionForm_apply (p q : P) :
     stokesRectanglePressureProjectionForm M p q =
       ⟪stokesRectanglePressureFluctuation M p, stokesRectanglePressureFluctuation M q⟫_ℝ := rfl

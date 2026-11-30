@@ -6,9 +6,9 @@ import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.LinearAlgebra.Matrix.Block
 import Numlib.Analysis.Matrix.Frobenius
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.Direct.Substitution
-import Numlib.LinearAlgebra.Matrix.QR
-import Numlib.LinearAlgebra.Matrix.SVD
+import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Substitution
+import Numlib.LinearAlgebra.Matrix.Decomposition.QR
+import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
 
 /-!
 # Least-squares solutions of linear systems
@@ -86,14 +86,15 @@ problem after [golub2013matrix], §6.1–6.3.
 * Vectors are elements of `EuclideanSpace 𝕜 m`, not functions `m → 𝕜`, because the statements are
   about the Euclidean norm. A matrix acts on them through `Matrix.toEuclideanLin`. The lemmas of
   `Numlib.Analysis.Matrix.ToEuclideanLin` move between the two forms.
-* The pseudoinverse $A^+$ is `Matrix.pinv` of `Numlib.LinearAlgebra.Matrix.SVD`, so the results on
-  it there apply directly.
+* The pseudoinverse $A^+$ is `Matrix.pinv` of `Numlib.LinearAlgebra.Matrix.Decomposition.SVD`, so
+  the results on it there apply directly.
 * "Full column rank" is `LinearIndependent 𝕜 Aᵀ` (the columns of $A$ are linearly independent), and
   "full row rank" is `LinearIndependent 𝕜 A`.
 * The index types are arbitrary finite types wherever the statement makes sense. The types `Fin M`
   and `Fin N` appear only with the full QR factorization `Matrix.IsQR` of
-  `Numlib.LinearAlgebra.Matrix.QR`. Its reduced factors $\tilde Q$ and $\tilde R$ are the first $N$
-  columns of $Q$ (`Matrix.firstColumns`) and the first $N$ rows of $R$ (`Matrix.firstRows`).
+  `Numlib.LinearAlgebra.Matrix.Decomposition.QR`. Its reduced factors $\tilde Q$ and $\tilde R$ are
+  the first $N$ columns of $Q$ (`Matrix.firstColumns`) and the first $N$ rows of $R$
+  (`Matrix.firstRows`).
 -/
 
 open Finset

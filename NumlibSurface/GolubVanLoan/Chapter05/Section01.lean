@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Basic.Real.Sign
-import Numlib.FloatingPoint.Givens
-import Numlib.FloatingPoint.Program
-import Numlib.LinearAlgebra.Matrix.WY
+import Numlib.NumericalAnalysis.FloatingPoint.Givens
+import Numlib.NumericalAnalysis.FloatingPoint.Program
+import Numlib.LinearAlgebra.Matrix.OrthogonalTransform.WY
 import NumlibSurface.GolubVanLoan.Chapter01.Section01
 
 /-!
@@ -29,9 +29,11 @@ $\hat y = y(1 + \theta)$ with $|\theta| \le \gamma_K$. For a list $o$ of indices
 restriction of $x$ to the listed indices. Computed data $(\hat v, \hat \beta)$ are reflector data of
 order $K$ for $x$, with pivot $p$ and target $c$, if they are relative perturbations of order $K$ of
 exact $(v, \beta)$ such that $I - \beta v v^T$ is orthogonal, $(I - \beta v v^T) x = c\, e_p$ and
-$|\beta| v^T v \le 2$. The proofs specialize the backbone modules `Numlib.FloatingPoint.Householder`
-and `Numlib.FloatingPoint.Givens`, which define the rounding relations of the Householder and Givens
-computations and bound their errors, and `Numlib.LinearAlgebra.Matrix.WY`.
+$|\beta| v^T v \le 2$. The proofs specialize the backbone modules
+`Numlib.NumericalAnalysis.FloatingPoint.Householder` and
+`Numlib.NumericalAnalysis.FloatingPoint.Givens`, which define the rounding relations of the
+Householder and Givens computations and bound their errors, and
+`Numlib.LinearAlgebra.Matrix.OrthogonalTransform.WY`.
 
 ## Main definitions
 
@@ -160,7 +162,7 @@ computations and bound their errors, and `Numlib.LinearAlgebra.Matrix.WY`.
 * The Givens rotation $G(i, k, \theta)$ of (5.1.7) is
   `GolubVanLoan.Chapter05.givensRotation i k c s`, which is `Matrix.planeRotation i k c (-s)`. The
   backbone's plane rotation has the sign convention of the Jacobi method; the rounding relations of
-  `Numlib.FloatingPoint.Givens` are stated in the convention of the source.
+  `Numlib.NumericalAnalysis.FloatingPoint.Givens` are stated in the convention of the source.
 * A block $A(j{:}m, k{:}n)$ is the full matrix together with the lists of its row and column
   indices, such as `GolubVanLoan.Chapter05.indexFrom m j`. A subvector is the full vector together
   with its list of active indices.
@@ -169,12 +171,12 @@ computations and bound their errors, and `Numlib.LinearAlgebra.Matrix.WY`.
 ## Implementation notes
 
 * Every program is written once, generic in a monad `M` and a rounding hook `rnd : ℝ → M ℝ`, as in
-  the algorithm conventions of `NumlibSurface.GolubVanLoan` and `Numlib.FloatingPoint.Program`. A
-  theorem `…_rounds` says that every run in the rounding model (`M := SetM`, `rnd := fp.round`)
-  satisfies a rounding relation of the backbone. A theorem `…_spec` gives the exact semantics
-  (`M := Id`, `rnd := pure`), read off the bridge at the exact model
-  `FloatingPoint.RoundingModel.exact`. A theorem `…_rounding` gives the error bound of the source,
-  where the source analyses the program.
+  the algorithm conventions of `NumlibSurface.GolubVanLoan` and
+  `Numlib.NumericalAnalysis.FloatingPoint.Program`. A theorem `…_rounds` says that every run in the
+  rounding model (`M := SetM`, `rnd := fp.round`) satisfies a rounding relation of the backbone. A
+  theorem `…_spec` gives the exact semantics (`M := Id`, `rnd := pure`), read off the bridge at the
+  exact model `FloatingPoint.RoundingModel.exact`. A theorem `…_rounding` gives the error bound of
+  the source, where the source analyses the program.
 * The Householder and Givens programs of this module are the shared helpers of the library, and
   later chapters call them instead of defining variants: `GolubVanLoan.Chapter05.houseOn`,
   `GolubVanLoan.Chapter05.householderApplyLeft`, `GolubVanLoan.Chapter05.householderApplyRight`,
@@ -203,37 +205,35 @@ computations and bound their errors, and `Numlib.LinearAlgebra.Matrix.WY`.
 
 ## Deviations from the source
 
-* **(5.1.1), (5.1.2) and §5.1.13** (domain). `GolubVanLoan.Chapter05.householderMatrix`
-  assigns the identity to the zero vector, extending the source's nonzero domain.
-  `GolubVanLoan.Chapter05.equation_5_1_2` and `GolubVanLoan.Chapter05.complexHouseholder` impose
-  the nonzero normal explicitly for the selected sign. The complex theorem fixes the phase at
-  $1$ when the first component is zero.
-* **(5.1.8)** (reading). `GolubVanLoan.Chapter05.equation_5_1_8` requires a nonzero input pair
-  to ensure a nonzero denominator and gives the first component as well as the zero second
-  component.
-* **§5.1.4, §5.1.9 and §6.5.4** (generalization).
-  `GolubVanLoan.Chapter05.householderApplyLeft`, `GolubVanLoan.Chapter05.householderApplyRight`,
-  `GolubVanLoan.Chapter05.givensApplyLeft`, `GolubVanLoan.Chapter05.givensApplyRight` and
-  `GolubVanLoan.Chapter05.hyperbolicApplyLeft` work on selected index lists, including
-  noncontiguous ones. The exact specifications use duplicate-free lists.
-* **§5.1.5 and §5.1.10** (precision). The rounding theorems state explicit constants in the
-  relative rounding model. The update bounds use row or column norms and the Frobenius norm of
-  the selected block where the source gives a spectral-norm backward error.
+* **(5.1.1), (5.1.2) and §5.1.13** (domain). `GolubVanLoan.Chapter05.householderMatrix` assigns the
+  identity to the zero vector, extending the source's nonzero domain.
+  `GolubVanLoan.Chapter05.equation_5_1_2` and `GolubVanLoan.Chapter05.complexHouseholder` impose the
+  nonzero normal explicitly for the selected sign. The complex theorem fixes the phase at $1$ when
+  the first component is zero.
+* **(5.1.8)** (reading). `GolubVanLoan.Chapter05.equation_5_1_8` requires a nonzero input pair to
+  ensure a nonzero denominator and gives the first component as well as the zero second component.
+* **§5.1.4, §5.1.9 and §6.5.4** (generalization). `GolubVanLoan.Chapter05.householderApplyLeft`,
+  `GolubVanLoan.Chapter05.householderApplyRight`, `GolubVanLoan.Chapter05.givensApplyLeft`,
+  `GolubVanLoan.Chapter05.givensApplyRight` and `GolubVanLoan.Chapter05.hyperbolicApplyLeft` work on
+  selected index lists, including noncontiguous ones. The exact specifications use duplicate-free
+  lists.
+* **§5.1.5 and §5.1.10** (precision). The rounding theorems state explicit constants in the relative
+  rounding model. The update bounds use row or column norms and the Frobenius norm of the selected
+  block where the source gives a spectral-norm backward error.
   `GolubVanLoan.Chapter05.one_sub_smul_vecMulVec_computed_sub_le` also analyzes the applied
   reflector with the actual computed coefficient, including an identity step.
 * **(5.1.3), (5.1.6) and Algorithm 5.1.2** (generalizations).
-  `GolubVanLoan.Chapter05.householderProduct` and the accumulation programs accept arbitrary
-  lists of rank-one update data. `GolubVanLoan.Chapter05.equation_5_1_6` and
+  `GolubVanLoan.Chapter05.householderProduct` and the accumulation programs accept arbitrary lists
+  of rank-one update data. `GolubVanLoan.Chapter05.equation_5_1_6` and
   `GolubVanLoan.Chapter05.algorithm_5_1_2_spec` establish WY even for nonorthogonal factors and
   empty data.
-* **§5.1.12** (precision). `GolubVanLoan.Chapter05.orthogonalToWorkingPrecision` takes an
-  explicit tolerance in the spectral norm. The corollary bounds the orthogonality defect by
+* **§5.1.12** (precision). `GolubVanLoan.Chapter05.orthogonalToWorkingPrecision` takes an explicit
+  tolerance in the spectral norm. The corollary bounds the orthogonality defect by
   $2\varepsilon+\varepsilon^2$. Equation (5.1.11) assumes a local Frobenius error bound at the
   computed iterates and gives explicit global Frobenius and spectral bounds.
-* **(5.1.12)** (scope). `GolubVanLoan.Chapter05.equation_5_1_12` proves that the second
-  component is zero using the three real rotations.
-  `GolubVanLoan.Chapter05.complexGivens_mem_unitaryGroup` gives the separate unitary-matrix
-  result.
+* **(5.1.12)** (scope). `GolubVanLoan.Chapter05.equation_5_1_12` proves that the second component is
+  zero using the three real rotations. `GolubVanLoan.Chapter05.complexGivens_mem_unitaryGroup` gives
+  the separate unitary-matrix result.
 * **Algorithm 5.1.1** (correction). The source sets $\beta = -2$ in the branch $\sigma = 0$,
   $x(1) < 0$, which makes $P$ not orthogonal. The program sets $\beta = 2$. See
   `GolubVanLoan.Chapter05.algorithm_5_1_1`.
@@ -245,9 +245,9 @@ computations and bound their errors, and `Numlib.LinearAlgebra.Matrix.WY`.
   `GolubVanLoan.Chapter05.storedQFirstColumns`.
 * **Lemma 5.1.1** (generalization). The source assumes that $Q$ is orthogonal. The identity holds
   without this assumption. See `GolubVanLoan.Chapter05.lemma_5_1_1`.
-* **Equation (5.1.11)** (reading). The source refers to the rotations or reflections that would
-  be produced without roundoff. The theorem uses the exact transformations determined by the
-  computed data at each step and assumes a local error bound for them. See
+* **Equation (5.1.11)** (reading). The source refers to the rotations or reflections that would be
+  produced without roundoff. The theorem uses the exact transformations determined by the computed
+  data at each step and assumes a local error bound for them. See
   `GolubVanLoan.Chapter05.equation_5_1_11`.
 
 ## Not formalized

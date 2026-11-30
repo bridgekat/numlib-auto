@@ -5,7 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PlanarStiffness
 
-/-! # Geometric inverse estimate for the broken Laplacian -/
+/-!
+# Elman, Silvester and Wathen, Chapter 6: Geometric inverse estimate for the broken Laplacian
+
+This module accompanies Chapter 6 of [elman2014finite]. Problem 6.5. The physical broken Laplacian
+has an inverse bound with a degree-dependent constant on triangles and axis-aligned rectangles. The
+geometric factors are the reciprocal of the minimum-angle sine and the aspect ratio, respectively.
+-/
 
 open EuclideanSpace MeasureTheory SobolevMultiIndex TopologicalSpace
 open scoped ENNReal

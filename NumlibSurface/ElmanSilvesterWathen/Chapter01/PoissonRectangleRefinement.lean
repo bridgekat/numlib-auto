@@ -2,11 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.RegularOpenTriangulation
+import Numlib.Analysis.Sobolev.Boundary.Polygon.RegularOpenTriangulation
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleCoordinates
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ResidualLocalization
 
-/-! # Whole-side triangular refinement of physical rectangular meshes -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Whole-side triangular refinement of physical rectangular meshes
+
+This module accompanies Chapter 1 of [elman2014finite]. The two physical vertex triples obtained by
+cutting a rectangle from its southeast corner to its northwest corner.
+-/
 
 open EuclideanSpace Function MeasureTheory Set TopologicalSpace
 

@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter03"
-
-[[node]]
-id = "stokesQ1P0CartesianOutletPressureForm_eq_stencil"
-source = 'elman2014finite, Remark 3.31, nonenclosed boundary'

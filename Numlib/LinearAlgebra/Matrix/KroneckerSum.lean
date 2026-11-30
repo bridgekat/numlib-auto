@@ -9,7 +9,7 @@ Natural home: `Mathlib.LinearAlgebra.Matrix.Kronecker`.
 Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
 -/
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.LinearAlgebra.Matrix.Hessenberg
+import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
 import Numlib.LinearAlgebra.Matrix.Kronecker
 
 /-!
@@ -33,8 +33,8 @@ matrices is the set of the sums $\sigma_k + \mu_l$, and a repeated sum still cor
 independent eigenvectors. The spectral consequence is also stated without eigenvalues: bounds on the
 quadratic forms and coercivity constants add under a Kronecker sum. This is how a two-dimensional
 model problem enters a convergence estimate. The five-point Laplacian is the Kronecker sum of two
-copies of the tridiagonal Toeplitz matrix of `Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz`, and
-the bounds of that module add.
+copies of the tridiagonal Toeplitz matrix of
+`Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz`, and the bounds of that module add.
 
 ## Main definitions
 

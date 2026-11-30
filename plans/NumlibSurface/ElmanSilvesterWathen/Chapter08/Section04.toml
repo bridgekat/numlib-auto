@@ -9,47 +9,6 @@ id = "IsEnclosedNavierStokesSolution"
 source = 'elman2014finite, Eqs. (8.53)–(8.54)'
 
 [[node]]
-id = "remark_8_3"
-kind = "theorem"
-source = 'elman2014finite, Remark 8.3'
-desc = '''
-The enclosed simple fold and continuous symmetry-breaking branches are proved
-under their respective augmented stability and transversality hypotheses.
-The physical symmetry-preserving Galerkin estimate is proved on a common
-signed-amplitude interval with a common positive viscosity bound, under
-equivariance and uniform augmented stability. Verify the physical reflection,
-invariant trial spaces and augmented stability for a concrete domain and mesh family.
-'''
-deps = [
-  "remark_8_3_enclosed_quadratic_fold",
-  "enclosedNavierStokes_symmetryBreaking_branches",
-  "NonlinearGalerkin.SymmetryQuadraticData.exists_uniform_galerkinAmplitudeBranch",
-  "enclosedNavierStokes_of_involutionRows_with_error",
-  "remark_8_3_enclosed_symmetry_breaking_uniform",
-]
-
-[[node]]
-id = "remark_8_7"
-kind = "theorem"
-source = 'elman2014finite, Remark 8.7'
-desc = '''
-The Blasius similarity model of Example 8.1.4 has squared transverse third-derivative
-energy proportional to ν⁻⁵ᐟ² on a strip scaled by √ν. Its streamwise derivatives are
-viscosity-independent at corresponding scaled heights. The transverse squared gradient
-error of any fixed-degree polynomial on an element spanning a fixed similarity band
-diverges as viscosity decreases. The no-slip value and the free-stream limit
-supply a wall-adjacent similarity band with that obstruction for every fixed degree.
-The same squared-error lower bound transfers to physical velocity gradients
-converging in L² after similarity rescaling. Prove this limiting behavior for
-the physical finite-channel Navier–Stokes solution. For Example 8.1.2 establish the corner obstruction to H² and the resulting
-loss of the uniform-grid energy convergence rate.
-'''
-deps = ["theorem_8_5_fixed_reynolds_rectangular_q2q1", "theorem_8_5_fixed_reynolds_rectangular_q2_pminusone",
-        "blasiusSimilarity_transverse_polynomial_error_tendsto_atTop",
-        "exists_blasiusSimilarity_polynomialError_tendsto_atTop",
-        "blasius_transverse_error_tendsto_atTop_of_rescaledL2"]
-
-[[node]]
 id = "navierStokesStokesForm"
 source = 'elman2014finite, Eq. (8.59)'
 
@@ -96,69 +55,6 @@ source = 'elman2014finite, Eq. (8.63), mixed physical planar triangulations'
 [[node]]
 id = "navierStokesCellResiduals_momentum_ae"
 source = "elman2014finite, §8.4.2, Eq. (8.63)"
-
-[[node]]
-id = "navierStokesResidualLocalizationFurtherMeshes"
-kind = "theorem"
-source = 'elman2014finite, Eqs. (8.62)–(8.63), further geometric extensions'
-desc = '''
-The exact mixed identity covers fitted physical triangles, rectangles, and
-affine parallelograms. The parallelogram side formula uses compatible
-whole-side pairing and physical arclength trace data. Bounded vertex paths
-and overlap give a shape-uniform physical Q₁ approximation and weighted
-Q₁–P₀ reliability within the nonsingular mixed-solution neighborhood. The
-finite-partition identity also applies to the physical affine brick Q₂–P₋₁
-pair. Its broken H² velocity and H¹ pressure representatives come from
-the actual nodal and affine spaces. The oblique brick cell construction
-supplies physical Gram facet areas, outward normals and Sobolev traces.
-Its incidence involution and area-matched test traces give the interior
-half-jumps and exterior tractions on Sobolev extension domains.
-On physical Cartesian grids constructed from arbitrary ordered knots,
-the compatible physical area traces, interior traction half-jumps and full
-exterior tractions assemble the exact mixed error identity. The ambient
-essential trace fixes the test space, and the natural traction splits
-exactly into restricted exterior-face loads, including boundary portions
-that meet part of a face. On physical tetrahedra the quadratic nodal
-velocity and affine nodal pressure have the required broken Sobolev
-representatives. The cell traction is the sum over the four physical
-facet integrals. The physical tetrahedral incidence involution yields
-matching test traces, interior half-jumps, and full exterior tractions.
-The jump form holds on Sobolev extension domains. For fitted Lipschitz
-tetrahedral domains the actual global trace gives the essential test
-space and decomposes the natural load over restricted exterior facets.
-On fitted Lipschitz affine brick meshes the actual global trace defines
-the essential test space. Interior incidences carry the physical
-half-jumps. Each exterior natural portion carries outward numerical
-traction minus the prescribed traction in its restricted physical area
-measure. The essential portion contributes zero. Strictly convex fitted
-bilinear quadrilaterals have physical broken H² velocity and H¹ pressure
-representatives for the mapped Q₂–Q₁ pair. Their cell residual identity
-uses supplied cell trace families. Actual weak edge traces agree on
-shared sides and give exact two-incidence half-jump pairings. The
-single-cell physical BoundaryData and TraceFamily identify the weak
-first-order and Laplacian Green identities with the four actual side
-traces. The finite regular-open bilinear mesh pairs every interior side
-and its exterior arclength equals Hausdorff measure on the frontier.
-For Lipschitz domains the global Sobolev trace agrees with the incident
-exterior side trace. Equation (8.63) then holds for the physical Q₂–Q₁
-pair with mixed boundary data. Each interior incidence uses its
-physical traction half-jump. The essential exterior part contributes
-zero, and the natural part uses outward numerical minus prescribed
-traction in the same restricted arclength. Further polygonal classes
-remain open.
-'''
-deps = ["equation_8_63_mixed", "equation_8_63_rectangular", "equation_8_63_parallelogram_sides",
-        "navierStokes_mixed_parallelogram_q1pzero_weighted_of_nonsingular",
-        "navierStokesPartitionResidual_eq_weak", "equation_8_63_affine_bricks", "equation_8_63_cartesian_knots",
-        "equation_8_63_cartesian_knots_mixed_boundary", "equation_8_63_tetrahedral_p2p1",
-        "equation_8_63_tetrahedral_jumps", "equation_8_63_tetrahedral_mixed_boundary",
-        "equation_8_63_affine_brick_facets", "equation_8_63_affine_brick_jumps",
-        "equation_8_63_affine_brick_mixed_boundary", "equation_8_63_bilinear_quadrilateral_cells",
-        "navierStokesBilinearSharedSideHalfJump_pairing",
-        "ElmanSilvesterWathen.Chapter03.BilinearQuadrilateral.green_laplacian_eq_sum_sideTraces",
-        "ElmanSilvesterWathen.Chapter03.BilinearQuadrilateralMesh.exteriorMeasure_eq_frontier",
-        "ElmanSilvesterWathen.Chapter03.BilinearQuadrilateralMesh.traceL_ae_eq_exteriorSide",
-        "equation_8_63_bilinear_quadrilateral_mixed_boundary"]
 
 [[node]]
 id = "lemma_8_10"

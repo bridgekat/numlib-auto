@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Data.Matrix.ColumnRowPartitioned
-import Numlib.FloatingPoint.Program
-import Numlib.FloatingPoint.Substitution
+import Numlib.NumericalAnalysis.FloatingPoint.Program
+import Numlib.NumericalAnalysis.FloatingPoint.Substitution
 
 /-!
 # Golub and Van Loan, Section 3.1: Triangular systems
@@ -20,10 +20,11 @@ $\gamma_n = nu/(1 - nu)$. It also treats the block forward elimination (3.1.4) f
 several right-hand sides, nonsquare triangular systems (§3.1.6), and products and inverses of
 triangular matrices (§3.1.7).
 
-The proofs specialize the backbone modules `Numlib.Direct.Substitution`, which defines the exact
-substitutions `Matrix.forwardSubst` and `Matrix.backSubst`, and `Numlib.FloatingPoint.Substitution`,
-which defines the rounding relations of the substitutions and proves their backward error bounds
-(Theorem 8.5 of [higham2002accuracy]).
+The proofs specialize the backbone modules
+`Numlib.NumericalAnalysis.LinearAlgebra.Direct.Substitution`, which defines the exact substitutions
+`Matrix.forwardSubst` and `Matrix.backSubst`, and
+`Numlib.NumericalAnalysis.FloatingPoint.Substitution`, which defines the rounding relations of the
+substitutions and proves their backward error bounds (Theorem 8.5 of [higham2002accuracy]).
 
 ## Main definitions
 
@@ -74,17 +75,18 @@ which defines the rounding relations of the substitutions and proves their backw
 ## Implementation notes
 
 * Every algorithm is a program generic in a monad `M` and a rounding hook `rnd : ℝ → M ℝ`, as in the
-  algorithm conventions of `NumlibSurface.GolubVanLoan` and `Numlib.FloatingPoint.Program`. It
-  overwrites `b : Fin n → ℝ` by `Function.update`. With `M := Id` and `rnd := pure` it computes in
-  exact arithmetic. With `M := SetM` and `rnd := fp.round` its run set contains every result that
-  floating-point evaluation in the rounding model `fp` can produce.
+  algorithm conventions of `NumlibSurface.GolubVanLoan` and
+  `Numlib.NumericalAnalysis.FloatingPoint.Program`. It overwrites `b : Fin n → ℝ` by
+  `Function.update`. With `M := Id` and `rnd := pure` it computes in exact arithmetic. With
+  `M := SetM` and `rnd := fp.round` its run set contains every result that floating-point evaluation
+  in the rounding model `fp` can produce.
 * Each algorithm has a rounding bridge `…_rounds`, which says that every run satisfies a relation of
-  `Numlib.FloatingPoint.Substitution`, with no hypothesis on the matrix. The row-oriented versions
-  satisfy the inner-product relations `FloatingPoint.RoundsForwardSubstDot` and
-  `FloatingPoint.RoundsBackSubstDot`; the column-oriented versions satisfy the running-difference
-  relations `FloatingPoint.RoundsForwardSubst` and `FloatingPoint.RoundsBackSubst`. The exact
-  specification `…_spec` is read off the bridge at the exact model
-  `FloatingPoint.RoundingModel.exact`, where the relation determines the output as
+  `Numlib.NumericalAnalysis.FloatingPoint.Substitution`, with no hypothesis on the matrix. The
+  row-oriented versions satisfy the inner-product relations `FloatingPoint.RoundsForwardSubstDot`
+  and `FloatingPoint.RoundsBackSubstDot`; the column-oriented versions satisfy the
+  running-difference relations `FloatingPoint.RoundsForwardSubst` and
+  `FloatingPoint.RoundsBackSubst`. The exact specification `…_spec` is read off the bridge at the
+  exact model `FloatingPoint.RoundingModel.exact`, where the relation determines the output as
   `Matrix.forwardSubst` or `Matrix.backSubst`.
 * Two loop lemmas carry the bridges. A loop that writes entry $i$ at step $i$, and reads only the
   entries written before and its own initial value, satisfies every row property that is stable
@@ -98,28 +100,26 @@ which defines the rounding relations of the substitutions and proves their backw
 
 ## Deviations from the source
 
-* **Algorithms 3.1.1–3.1.4** (reading). The programs specify the rounding order and
-  use totalized division on arbitrary inputs. The exact solve specifications require
-  nonsingular triangular input. See `GolubVanLoan.Chapter03.algorithm_3_1_1`,
-  `GolubVanLoan.Chapter03.algorithm_3_1_2`, `GolubVanLoan.Chapter03.algorithm_3_1_3` and
-  `GolubVanLoan.Chapter03.algorithm_3_1_4`.
-* **Equations (3.1.1)–(3.1.2) and §3.1.3** (reading). The explicit coefficient
-  $\gamma_n$ is used under $u<1$ and $nu<1$. See `GolubVanLoan.Chapter03.equation_3_1_1`,
+* **Algorithms 3.1.1–3.1.4** (reading). The programs specify the rounding order and use totalized
+  division on arbitrary inputs. The exact solve specifications require nonsingular triangular input.
+  See `GolubVanLoan.Chapter03.algorithm_3_1_1`, `GolubVanLoan.Chapter03.algorithm_3_1_2`,
+  `GolubVanLoan.Chapter03.algorithm_3_1_3` and `GolubVanLoan.Chapter03.algorithm_3_1_4`.
+* **Equations (3.1.1)–(3.1.2) and §3.1.3** (reading). The explicit coefficient $\gamma_n$ is used
+  under $u<1$ and $nu<1$. See `GolubVanLoan.Chapter03.equation_3_1_1`,
   `GolubVanLoan.Chapter03.equation_3_1_2`, `GolubVanLoan.Chapter03.algorithm_3_1_3_rounding` and
   `GolubVanLoan.Chapter03.algorithm_3_1_4_rounding`.
-* **Equation (3.1.4) and Problem P3.1.3** (reading). The block program uses labelled rows,
-  a column-oriented solve on each block and rounded running differences for the block
-  update. Its specification uses contiguous blocks and nonzero diagonal entries.
-  See `GolubVanLoan.Chapter03.forwardSubstColOn`, `GolubVanLoan.Chapter03.blockForwardElim`
-  and `GolubVanLoan.Chapter03.equation_3_1_4`.
-* **§3.1.6, wide lower triangular systems** (typo and reading). The leading part of
-  the solution is the vector slice $x(1{:}m)$. The solve assumes a nonzero diagonal
-  in the leading block and includes the square case.
-  See `GolubVanLoan.Chapter03.nonsquareLower_wide`.
-* **§3.1.7, unit triangular solve** (reading). The column program omits division by
-  the unit diagonal. See `GolubVanLoan.Chapter03.unitForwardSubstColOn`.
-* **§3.1.7, inverse triangularity** (reading). The statement uses the totalized inverse
-  and includes singular matrices. See `GolubVanLoan.Chapter03.triangular_inv`.
+* **Equation (3.1.4) and Problem P3.1.3** (reading). The block program uses labelled rows, a
+  column-oriented solve on each block and rounded running differences for the block update. Its
+  specification uses contiguous blocks and nonzero diagonal entries. See
+  `GolubVanLoan.Chapter03.forwardSubstColOn`, `GolubVanLoan.Chapter03.blockForwardElim` and
+  `GolubVanLoan.Chapter03.equation_3_1_4`.
+* **§3.1.6, wide lower triangular systems** (typo and reading). The leading part of the solution is
+  the vector slice $x(1{:}m)$. The solve assumes a nonzero diagonal in the leading block and
+  includes the square case. See `GolubVanLoan.Chapter03.nonsquareLower_wide`.
+* **§3.1.7, unit triangular solve** (reading). The column program omits division by the unit
+  diagonal. See `GolubVanLoan.Chapter03.unitForwardSubstColOn`.
+* **§3.1.7, inverse triangularity** (reading). The statement uses the totalized inverse and includes
+  singular matrices. See `GolubVanLoan.Chapter03.triangular_inv`.
 
 ## Not formalized
 

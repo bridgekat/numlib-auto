@@ -5,11 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingWeakMeans
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularPatchError
 
-/-! # Weak Clément patch estimates for fitted rectangles
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Weak Clément patch estimates for fitted rectangles
 
-One incident-cell averaging operator gives both the local volume and
-arclength error bounds. The constants may depend on the aspect cap of
-the vertex patch at each cell.
+One incident-cell averaging operator gives both the local volume and arclength error bounds. The
+constants may depend on the aspect cap of the vertex patch at each cell. This material accompanies
+Chapter 1 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

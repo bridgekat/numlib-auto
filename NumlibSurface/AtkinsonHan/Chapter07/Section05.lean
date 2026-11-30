@@ -3,10 +3,10 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Numlib.Analysis.Fourier.Aliasing
+import Numlib.Analysis.Fourier.Finite.Aliasing
 import Numlib.Analysis.Sobolev.Periodic
 import Numlib.Analysis.Sobolev.Periodic.Smooth
-import Numlib.Approximation.MvPolynomial
+import Numlib.Approximation.Polynomial.MvPolynomial
 
 /-!
 # Atkinson and Han, Section 7.5: Periodic Sobolev spaces
@@ -26,8 +26,8 @@ $H^{-t}(2\pi)$ with $H^t(2\pi)$, and the convergence of the best approximation b
 polynomials on the unit sphere of $\mathbb{R}^3$.
 
 The space $H^s(2\pi)$ is `PeriodicSobolev s` of `Numlib.Analysis.Sobolev.Periodic`. The
-interpolation bound uses the aliasing argument of `Numlib.Analysis.Fourier.Aliasing`, and the
-spherical polynomials use `Numlib.Approximation.MvPolynomial`.
+interpolation bound uses the aliasing argument of `Numlib.Analysis.Fourier.Finite.Aliasing`, and the
+spherical polynomials use `Numlib.Approximation.Polynomial.MvPolynomial`.
 
 ## Main definitions
 
@@ -535,7 +535,7 @@ constant $\sqrt{1 + 2\zeta(2s)}$ works uniformly over $0 \le r \le s$.
 The interpolant $\mathcal{I}_n \varphi$ is `PeriodicSobolev.trigInterp r n φ`, an element of
 $H^r(2\pi)$, and $\varphi$ is read in $H^r(2\pi)$ through `PeriodicSobolev.incl`. The source
 refers to Kress for the proof. The proof here is the aliasing argument of
-`Numlib.Analysis.Fourier.Aliasing`: the coefficients of $\mathcal{I}_n \varphi$ on the window
+`Numlib.Analysis.Fourier.Finite.Aliasing`: the coefficients of $\mathcal{I}_n \varphi$ on the window
 $-n, \dots, n$ are $a_m + \sum_{j \neq 0} a_{m + j(2n+1)}$, they vanish outside it, and the
 Cauchy–Schwarz inequality against $\sum_{j \neq 0} |m + j(2n+1)|^{-2s}$ bounds the tails. -/
 theorem theorem_7_5_7 (hs : 1 / 2 < s) {r : ℝ} (hr : 0 ≤ r) (hrs : r ≤ s) {n : ℕ} (hn : 1 ≤ n)

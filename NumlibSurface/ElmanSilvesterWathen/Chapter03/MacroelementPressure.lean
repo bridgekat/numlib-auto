@@ -6,12 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleEfficiency
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousPressure
 
 /-!
-# Rectangular macroelement pressure stabilization
+# Elman, Silvester and Wathen, Chapter 3: Rectangular macroelement pressure stabilization
 
-Fine-cell mean pressures give the coefficients of the physical $P_0$
-space. The pressure jump form uses the normalized arclength integrals
-on the internal whole sides. On each connected reference macroelement,
-it controls the fluctuation about the area-weighted mean.
+Fine-cell mean pressures give the coefficients of the physical $P_0$ space. The pressure jump form
+uses the normalized arclength integrals on the internal whole sides. On each connected reference
+macroelement, it controls the fluctuation about the area-weighted mean. This material accompanies
+Chapter 3 of [elman2014finite].
 -/
 
 open EuclideanSpace MeasureTheory Set TopologicalSpace

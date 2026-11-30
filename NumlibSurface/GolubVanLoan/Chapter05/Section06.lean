@@ -18,8 +18,8 @@ The module also proves the perturbation bound for the minimum-norm solution (The
 derivative (5.6.2) of that solution along a perturbation of the data.
 
 The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.LeastSquares`,
-`Numlib.LinearAlgebra.Matrix.SVD` and `Numlib.LinearAlgebra.Matrix.RankRevealing`, and the
-algorithms of §5.2 and §5.4.
+`Numlib.LinearAlgebra.Matrix.Decomposition.SVD` and
+`Numlib.LinearAlgebra.Matrix.Rank.RankRevealing`, and the algorithms of §5.2 and §5.4.
 
 ## Main definitions
 
@@ -67,12 +67,12 @@ algorithms of §5.2 and §5.4.
 
 * **§5.6.2, SVD minimum-norm solution** (generalization). The expansion applies to consistent
   systems of any shape. See `GolubVanLoan.Chapter05.minNorm_svd_underdetermined`.
-* **Algorithm 5.6.1** (reading). Zero padding lets the program reuse square pivoted QR. The
-  source factors the input directly. See `GolubVanLoan.Chapter05.algorithm_5_6_1`.
-* **Theorem 5.6.1, rank preservation** (reading). The exact bound requires $\|\delta
-  A\|_2<\sigma_m(A)$. The first-order theorem chooses a sufficient relative-error threshold for
-  $A$. The printed comparison of dimensionless $\epsilon$ with $\sigma_m(A)$ does not by itself
-  imply this rank-preservation condition. See `GolubVanLoan.Chapter05.theorem_5_6_1` and
+* **Algorithm 5.6.1** (reading). Zero padding lets the program reuse square pivoted QR. The source
+  factors the input directly. See `GolubVanLoan.Chapter05.algorithm_5_6_1`.
+* **Theorem 5.6.1, rank preservation** (reading). The exact bound requires
+  $\|\delta A\|_2<\sigma_m(A)$. The first-order theorem chooses a sufficient relative-error
+  threshold for $A$. The printed comparison of dimensionless $\epsilon$ with $\sigma_m(A)$ does not
+  by itself imply this rank-preservation condition. See `GolubVanLoan.Chapter05.theorem_5_6_1` and
   `GolubVanLoan.Chapter05.theorem_5_6_1_firstOrder`.
 * **Theorem 5.6.1** (reading). The source states a first-order bound with an implicit
   $O(\epsilon^2)$ term. The library reads the remainder as $K \epsilon^2$ for all perturbations with

@@ -2,11 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.TetrahedronExtension
-import Numlib.FiniteElement.Interpolation
-import Numlib.FiniteElement.SimplexLagrange
+import Numlib.Analysis.Sobolev.Extension.TetrahedronExtension
+import Numlib.NumericalAnalysis.FiniteElement.Interpolation
+import Numlib.NumericalAnalysis.FiniteElement.Lagrange.SimplexLagrange
 
-/-! # Linear and quadratic interpolation on affine tetrahedra -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Linear and quadratic interpolation on affine tetrahedra
+
+This module accompanies Chapter 1 of [elman2014finite]. Cartesian points with nonnegative
+barycentric coordinates lie in the closure of the open reference tetrahedron.
+-/
 
 open MeasureTheory Set TopologicalSpace
 open scoped ContDiff ENNReal

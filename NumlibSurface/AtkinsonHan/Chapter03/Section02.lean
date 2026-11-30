@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Vandermonde
-import Numlib.Approximation.DividedDifference
-import Numlib.Approximation.Hermite
+import Numlib.Approximation.Interpolation.DividedDifference
+import Numlib.Approximation.Interpolation.Hermite
 
 /-!
 # Atkinson and Han, Section 3.2: Interpolation theory
@@ -20,10 +20,10 @@ f^{(n+1)}(\xi_x)/(n + 1)!$; Hermite interpolation; piecewise linear interpolatio
 bounds $\omega(f, h)$ and $h^2 \|f''\|_\infty / 8$; and trigonometric interpolation at $2n + 1$
 nodes of a period.
 
-The abstract problem is the backbone module `Numlib.Approximation.Unisolvent`. Lagrange
-interpolation and piecewise linear interpolation are `Numlib.Approximation.Interpolation`, Hermite
-interpolation is `Numlib.Approximation.Hermite`, and the divided differences are
-`Numlib.Approximation.DividedDifference`.
+The abstract problem is the backbone module `Numlib.Approximation.Interpolation.Unisolvent`.
+Lagrange interpolation and piecewise linear interpolation are `Numlib.Approximation.Interpolation`,
+Hermite interpolation is `Numlib.Approximation.Interpolation.Hermite`, and the divided differences
+are `Numlib.Approximation.Interpolation.DividedDifference`.
 
 ## Main definitions
 
@@ -94,22 +94,22 @@ interpolation is `Numlib.Approximation.Hermite`, and the divided differences are
   and `Approximation.isUnisolvent_tfae`.
 * Trigonometric interpolation at the evenly spaced nodes is `trigInterpCLM`. Its unique solvability
   comes from the Haar condition for `trigPolyLE`, which the backbone proves once in
-  `Numlib.Approximation.Chebyshev` by the substitution $z = e^{ix}$ of (3.2.15).
+  `Numlib.Approximation.Polynomial.Chebyshev` by the substitution $z = e^{ix}$ of (3.2.15).
 
 ## Deviations from the source
 
-* **Definition 3.2.1, Lemma 3.2.2 and Theorem 3.2.3** (generalization). The abstract
-  interpolation statements work over any nontrivially normed field. The definition theorem
-  identifies independence with unique solvability.
+* **Definition 3.2.1, Lemma 3.2.2 and Theorem 3.2.3** (generalization). The abstract interpolation
+  statements work over any nontrivially normed field. The definition theorem identifies independence
+  with unique solvability.
 * **Lagrange interpolation** (reading). Equation (3.2.1) uses real data. The formulas
-  (3.2.2)–(3.2.3) also make sense on repeated node tuples, and (3.2.5) specifies distinctness
-  of the additional evaluation point. Proposition 3.2.4 uses global smoothness.
+  (3.2.2)–(3.2.3) also make sense on repeated node tuples, and (3.2.5) specifies distinctness of the
+  additional evaluation point. Proposition 3.2.4 uses global smoothness.
 * **Hermite interpolation** (reading). Existence and uniqueness use total derivatives with no
-  regularity assumption. The remainder formulas assume global smoothness, and the remainder
-  in Exercise 3.2.6 allows an endpoint as the intermediate point.
-* **Piecewise linear interpolation** (reading). The error estimates (3.2.8)–(3.2.9) are
-  pointwise and allow arbitrary bounds on the step sizes. For (3.2.9) they use a globally
-  smooth extension and an upper bound for its second derivative on the interval.
+  regularity assumption. The remainder formulas assume global smoothness, and the remainder in
+  Exercise 3.2.6 allows an endpoint as the intermediate point.
+* **Piecewise linear interpolation** (reading). The error estimates (3.2.8)–(3.2.9) are pointwise
+  and allow arbitrary bounds on the step sizes. For (3.2.9) they use a globally smooth extension and
+  an upper bound for its second derivative on the interval.
 
 ## Not formalized
 

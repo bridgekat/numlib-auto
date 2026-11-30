@@ -9,7 +9,7 @@ Natural home: `Mathlib.Analysis.Distribution.Sobolev`, beside the material of
 `Numlib/Analysis/Sobolev/Interval/Basic.lean`.
 Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
 -/
-import Numlib.Analysis.Sobolev.Friedrichs
+import Numlib.Analysis.Sobolev.Inequality.Friedrichs
 import Numlib.Analysis.Sobolev.Interval.Extension
 
 /-!

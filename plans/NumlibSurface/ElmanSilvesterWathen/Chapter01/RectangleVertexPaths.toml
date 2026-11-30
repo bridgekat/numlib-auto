@@ -6,7 +6,6 @@ source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
 
 [[node]]
 id = "poissonRectangleSideLength_pos"
-desc = "The physical length of each side of an open rectangle is positive."
 source = "elman2014finite, Theorem 3.11, rectangular vertex patches"
 
 [[node]]

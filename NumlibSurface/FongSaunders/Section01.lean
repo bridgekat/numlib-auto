@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Coercive
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.Krylov.Arnoldi
-import Numlib.Krylov.Lanczos
-import Numlib.Krylov.Subspace
-import Numlib.Krylov.ToEuclideanLin
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.ToEuclideanLin
 import Numlib.LinearAlgebra.Matrix.PosDef
 
 /-!
@@ -24,8 +24,10 @@ It proves the unnumbered facts of Section 1 and Section 1.1: the Lanczos relatio
 $A V_k = V_{k+1} \underline{T}_k$, where $V_k = [v_1, \dots, v_k]$; the termination of the Lanczos
 process at a step $\ell \le n$, where $A V_\ell = V_\ell T_\ell$; the description $x = V_k y$ of the
 elements of $\mathcal{K}_k(A, b)$; and the existence and uniqueness of $x^*$. It also proves the
-lemmas that connect this vocabulary to the backbone. The proofs specialize `Numlib.Krylov.Subspace`,
-`Numlib.Krylov.Arnoldi` and `Numlib.Krylov.Lanczos`.
+lemmas that connect this vocabulary to the backbone. The proofs specialize
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`.
 
 ## Main definitions
 
@@ -76,21 +78,21 @@ Both notations are scoped to the namespace `FongSaunders`, and Sections 2–5 us
 
 ## Deviations from the source
 
-* **Section 1, Lanczos relations** (generalization). The matrix relations require symmetry
-  in place of positive definiteness. The rectangular relation uses zero columns after
-  termination and is stated for every $k$. See `FongSaunders.lanczos_relation` and
+* **Section 1, Lanczos relations** (generalization). The matrix relations require symmetry in place
+  of positive definiteness. The rectangular relation uses zero columns after termination and is
+  stated for every $k$. See `FongSaunders.lanczos_relation` and
   `FongSaunders.lanczos_relation_term`.
-* **Section 1, Lanczos basis and termination** (generalization). The Arnoldi basis,
-  coordinate descriptions and grade bound also apply to nonsymmetric matrices. The
-  spanning and coordinate results extend past termination by padding with zero vectors.
-  See `FongSaunders.lanczosVec_orthonormal`, `FongSaunders.span_lanczosVec`,
+* **Section 1, Lanczos basis and termination** (generalization). The Arnoldi basis, coordinate
+  descriptions and grade bound also apply to nonsymmetric matrices. The spanning and coordinate
+  results extend past termination by padding with zero vectors. See
+  `FongSaunders.lanczosVec_orthonormal`, `FongSaunders.span_lanczosVec`,
   `FongSaunders.mem_krylov_iff_exists_lanczos` and `FongSaunders.lanczosTerm_le`.
-* **Section 1.1, exact solution** (reading). The inverse formula gives $x^*=0$ for a
-  singular matrix by the total inverse convention. See `FongSaunders.xstar`.
-* **Section 1, Lanczos data** (generalization). The basis vectors are defined by Arnoldi
-  for general $A$ and extended by zeros after the grade. The rectangular and square
-  tridiagonal arrays are defined at every index, including the terminal index. See
-  `FongSaunders.lanczosVec`, `FongSaunders.lanczosT` and `FongSaunders.lanczosTsq`.
+* **Section 1.1, exact solution** (reading). The inverse formula gives $x^*=0$ for a singular matrix
+  by the total inverse convention. See `FongSaunders.xstar`.
+* **Section 1, Lanczos data** (generalization). The basis vectors are defined by Arnoldi for general
+  $A$ and extended by zeros after the grade. The rectangular and square tridiagonal arrays are
+  defined at every index, including the terminal index. See `FongSaunders.lanczosVec`,
+  `FongSaunders.lanczosT` and `FongSaunders.lanczosTsq`.
 -/
 
 namespace FongSaunders

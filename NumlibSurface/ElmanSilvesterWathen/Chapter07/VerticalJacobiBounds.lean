@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.VerticalQ1Jacobi
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.VerticalJacobiAlgebra
 
-/-! # Spectral bounds for the vertical line-Jacobi method -/
+/-!
+# Elman, Silvester and Wathen, Chapter 7: Spectral bounds for the vertical line-Jacobi method
+
+This module accompanies Chapter 7 of [elman2014finite]. The squared modulus of an exact line Jacobi
+eigenvalue.
+-/
 
 open Matrix
 open scoped Matrix ENNReal

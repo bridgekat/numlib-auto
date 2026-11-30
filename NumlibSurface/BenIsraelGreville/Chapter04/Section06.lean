@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.Drazin
+import Numlib.LinearAlgebra.Matrix.GeneralizedInverse.Drazin
 import NumlibSurface.BenIsraelGreville.Chapter02.Section05
 import NumlibSurface.BenIsraelGreville.Chapter04.Section04
 import Mathlib.Algebra.Ring.GeomSum

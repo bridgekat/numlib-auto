@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Distribution.Distribution
 import Numlib.Analysis.PDE.DirichletLaplacian
-import Numlib.Analysis.Sobolev.ExtensionHigher
+import Numlib.Analysis.Sobolev.Extension.ExtensionHigher
 
 /-!
 # Local Sobolev regularity of harmonic distributions

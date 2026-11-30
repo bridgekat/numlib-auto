@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.SingularValues
-import Numlib.LinearAlgebra.Matrix.Polar
+import Numlib.LinearAlgebra.Matrix.Decomposition.Polar
 import NumlibSurface.GolubVanLoan.Chapter02.Section01
 import NumlibSurface.GolubVanLoan.Chapter02.Section03
 
@@ -23,11 +23,12 @@ and the expansion $A = \sum_{i=1}^r \sigma_i u_i v_i^T$. It then proves the Ecka
 closest matrix of rank $k$ to $A$ in the 2-norm, at distance $\sigma_{k+1}$. The two remarks after
 it, the thin SVD of §2.4.3 and the complex SVD of §2.4.4 complete the module.
 
-The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.SVD` (existence,
-`Matrix.IsSVD`, the null space and the range, `Matrix.svdTruncation`, the least singular value as
-the least stretch), `Numlib.Analysis.Matrix.SingularValues` (Weyl's inequality, column deletion, and
-Eckart–Young in the 2-norm and the Frobenius norm) and `Numlib.LinearAlgebra.Matrix.Polar` (the
-first columns of a unitary matrix, for the thin SVD).
+The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Decomposition.SVD`
+(existence, `Matrix.IsSVD`, the null space and the range, `Matrix.svdTruncation`, the least singular
+value as the least stretch), `Numlib.Analysis.Matrix.SingularValues` (Weyl's inequality, column
+deletion, and Eckart–Young in the 2-norm and the Frobenius norm) and
+`Numlib.LinearAlgebra.Matrix.Decomposition.Polar` (the first columns of a unitary matrix, for the
+thin SVD).
 
 ## Main definitions
 
@@ -91,20 +92,20 @@ argument of the source.
 
 ## Deviations from the source
 
-* **§2.4.1 and Corollaries 2.4.3–2.4.4** (reading). The extremal singular values are zero
-  when the singular-value list is empty. See `GolubVanLoan.Chapter02.sigmaMax`,
+* **§2.4.1 and Corollaries 2.4.3–2.4.4** (reading). The extremal singular values are zero when the
+  singular-value list is empty. See `GolubVanLoan.Chapter02.sigmaMax`,
   `GolubVanLoan.Chapter02.sigmaMin`, `GolubVanLoan.Chapter02.corollary_2_4_3`, and
   `GolubVanLoan.Chapter02.corollary_2_4_4`.
-* **Proof of Corollary 2.4.4** (correction). Its lower bound on $\|Ax\|_2$ need not hold
-  for wide matrices. Singular-value perturbation gives the stated inequalities in every shape.
-  See `GolubVanLoan.Chapter02.corollary_2_4_4`.
+* **Proof of Corollary 2.4.4** (correction). Its lower bound on $\|Ax\|_2$ need not hold for wide
+  matrices. Singular-value perturbation gives the stated inequalities in every shape. See
+  `GolubVanLoan.Chapter02.corollary_2_4_4`.
 * **Corollary 2.4.5** (reading). The source does not define $\sigma_{\min}$ of an $m \times 0$
   matrix; the corollary assumes $n \ge 1$. See `GolubVanLoan.Chapter02.corollary_2_4_5`.
 * **Remark after Theorem 2.4.8** (reading). The statement that $\sigma_{\min}(A)$ is the distance to
   the rank-deficient matrices assumes $m, n \ge 1$. See
   `GolubVanLoan.Chapter02.sigmaMin_eq_dist_rankDeficient`.
-* **Frobenius-norm remark after Theorem 2.4.8** (generalization). The theorem also gives the
-  exact error of the truncation. See `GolubVanLoan.Chapter02.svdTruncation_isLeast_frobenius`.
+* **Frobenius-norm remark after Theorem 2.4.8** (generalization). The theorem also gives the exact
+  error of the truncation. See `GolubVanLoan.Chapter02.svdTruncation_isLeast_frobenius`.
 
 ## Not formalized
 

@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.BenIsraelGreville.Chapter02.Section04
-import Numlib.Eigen.Normal
+import Numlib.Analysis.Normed.Operator.Spectrum.Normal
 import Numlib.LinearAlgebra.Matrix.LeastSquares
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 

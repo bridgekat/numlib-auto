@@ -1,0 +1,7 @@
+[[node]]
+id = "ContDiff.sobolevSeminorm_eq_eLpNorm_iteratedFDeriv"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "ContDiff.sobolevSeminorm_one_eq_eLpNorm_fderiv"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"

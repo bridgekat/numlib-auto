@@ -1,9 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter09"
-
-[[node]]
-id = "triangularPCD_inexact_outerGMRES"
-source = "elman2014finite, (9.8) and §9.3.4, fixed inexact velocity and pressure applications on fitted triangles"
-
-[[node]]
-id = "triangularPCD_inexact_outerGMRES_pressureFactors"
-source = "elman2014finite, (9.18) and §9.3.4, fitted triangular diffusion and mass factor tolerances"

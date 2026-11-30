@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Direct.Refinement
+import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Refinement
 import Numlib.LinearAlgebra.Matrix.Complexify
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter03.Section11
 
@@ -24,8 +24,9 @@ converges for every right-hand side if and only if $\rho(I - CA) < 1$. In floati
 the two convergence statements of the book, for fixed-precision and for mixed-precision refinement,
 are stated in the rigorous form of Theorems 12.2 and 12.1 of [higham2002accuracy]: the relative
 error contracts by an explicit factor $\rho < 1$ at each step, up to an explicit floor. The proofs
-specialize the backbone modules `Numlib.Direct.Refinement`,
-`Numlib.Conditioning.LinearSystem.Componentwise` and `Numlib.LinearAlgebra.Matrix.Complexify`.
+specialize the backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Direct.Refinement`,
+`Numlib.NumericalAnalysis.Conditioning.LinearSystem.Componentwise` and
+`Numlib.LinearAlgebra.Matrix.Complexify`.
 
 ## Main definitions
 

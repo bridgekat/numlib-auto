@@ -4,15 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PlanarStiffness
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PlanarPolynomialMass
-import Numlib.FiniteElement.NodalInverse
+import Numlib.NumericalAnalysis.FiniteElement.Interpolation.NodalInverse
 
 /-!
-# Higher-order stiffness bounds on planar Poisson meshes
+# Elman, Silvester and Wathen, Chapter 1: Higher-order stiffness bounds on planar Poisson meshes
 
-A fixed reference nodal span has a uniform inverse estimate. The minimum
-angle and aspect conditions supply the inscribed diameter needed to map it
-to mesh cells. Together with the planar mass estimate and homogeneous trace
-coercivity, this gives the stiffness and condition-number bounds of Remark 1.34.
+A fixed reference nodal span has a uniform inverse estimate. The minimum angle and aspect conditions
+supply the inscribed diameter needed to map it to mesh cells. Together with the planar mass estimate
+and homogeneous trace coercivity, this gives the stiffness and condition-number bounds of Remark
+1.34. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 open Approximation EuclideanSpace Elliptic Matrix MeasureTheory Metric MvPolynomial Set

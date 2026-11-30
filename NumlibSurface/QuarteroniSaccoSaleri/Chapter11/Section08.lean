@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.ODE.RungeKutta
+import Numlib.NumericalAnalysis.ODE.RungeKutta
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter11.Section03
 
 /-!
@@ -22,8 +22,8 @@ Section 11.8.3, and the stability function $R(z) = 1 + z b^T (I - zA)^{-1} \math
 regions of absolute stability of Section 11.8.4. Of Property 11.4 only the first clause is proved:
 an explicit $s$-stage method has order at most $s$.
 
-The proofs specialize `Numlib.ODE.RungeKutta` at the state space $\mathbb{R}$, and at $\mathbb{C}$
-for the test problem $y' = \lambda y$. The one-step theory of Section 11.3, in
+The proofs specialize `Numlib.NumericalAnalysis.ODE.RungeKutta` at the state space $\mathbb{R}$, and
+at $\mathbb{C}$ for the test problem $y' = \lambda y$. The one-step theory of Section 11.3, in
 `NumlibSurface.QuarteroniSaccoSaleri.Chapter11.Section03`, supplies the notions of truncation error,
 order, zero-stability, convergence and absolute stability.
 
@@ -89,27 +89,27 @@ order, zero-stability, convergence and absolute stability.
 
 ## Deviations from the source
 
-* **Equations (11.70)–(11.72), truncation error, and convergence** (reading). The orbit uses
-  stage witnesses and does not require the row-sum condition. The explicit recursion ignores
-  entries on or above the diagonal, including on tableaux outside its intended scope, and agrees
-  with the orbit relation for explicit tableaux. The truncation formula uses any curve. The
-  consistency and convergence theorems give explicit hypotheses on stage times, field regularity
-  and the exact startup.
-* **Section 11.8.1 and equation (11.73)** (reading). The two-stage necessity test uses the
-  constant and linear time fields. The sufficiency and RK4 order theorems use an exact curve
-  with the stated differentiability and global bounds on field derivatives.
+* **Equations (11.70)–(11.72), truncation error, and convergence** (reading). The orbit uses stage
+  witnesses and does not require the row-sum condition. The explicit recursion ignores entries on or
+  above the diagonal, including on tableaux outside its intended scope, and agrees with the orbit
+  relation for explicit tableaux. The truncation formula uses any curve. The consistency and
+  convergence theorems give explicit hypotheses on stage times, field regularity and the exact
+  startup.
+* **Section 11.8.1 and equation (11.73)** (reading). The two-stage necessity test uses the constant
+  and linear time fields. The sufficiency and RK4 order theorems use an exact curve with the stated
+  differentiability and global bounds on field derivatives.
 * **Equation (11.76)** (reading). The embedded pair records common stage data and two weight
   vectors, without order assumptions. The error indicator gives their exact one-step difference,
   without a bound on how closely that difference estimates the lower method's local error.
-* **Section 11.8.3, implicit tableaux** (partial). The Gauss–Legendre theorem gives the two
-  printed methods and their displayed collocation conditions. The Radau result treats the second
-  and third arrays, and the Lobatto result treats the first array. The DIRK identity permits all
-  real $\mu$ and does not enforce $3\mu^3-3\mu-1=0$. These declarations give coefficient and
-  step identities without the printed general order claims.
+* **Section 11.8.3, implicit tableaux** (partial). The Gauss–Legendre theorem gives the two printed
+  methods and their displayed collocation conditions. The Radau result treats the second and third
+  arrays, and the Lobatto result treats the first array. The DIRK identity permits all real $\mu$
+  and does not enforce $3\mu^3-3\mu-1=0$. These declarations give coefficient and step identities
+  without the printed general order claims.
 * **Equation (11.77) and Section 11.8.4** (reading). Lean's stages $K_i$ are slopes, equal to
-  $\lambda$ times the stage values in (11.77). The update equivalence assumes that $I-h\lambda
-  A$ is invertible, while `stabilityFunction` uses a total inverse. Boundedness for the explicit
-  stability region is stated under $\sum_i b_i=1$.
+  $\lambda$ times the stage values in (11.77). The update equivalence assumes that $I-h\lambda A$ is
+  invertible, while `stabilityFunction` uses a total inverse. Boundedness for the explicit stability
+  region is stated under $\sum_i b_i=1$.
 * **Section 11.8.2, the Fehlberg error coefficients** (reading). The printed tableau's last row
   equals $\hat b-b$, as stated by `QuarteroniSaccoSaleri.Chapter11.rkf45_spec`. The preceding text
   defines $E=b-\hat b$, the sign used by

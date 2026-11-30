@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Convex.RelativeInterior
+import Numlib.Analysis.Convex.Set.RelativeInterior
 import NumlibSurface.Rockafellar.Chapter01.Section02
 
 /-!
@@ -16,7 +16,7 @@ $\operatorname{cl} C$ and $\operatorname{ri} C$ are convex with the same affine 
 a non-empty convex set has a non-empty relative interior, gives the prolongation criterion for
 $\operatorname{ri} C$, and computes $\operatorname{ri}$ and $\operatorname{cl}$ of intersections,
 linear images and inverse images, products, the cone over a convex set, and convex hulls of unions.
-The proofs specialize the backbone module `Numlib.Analysis.Convex.RelativeInterior`.
+The proofs specialize the backbone module `Numlib.Analysis.Convex.Set.RelativeInterior`.
 
 All 18 numbered results of Section 6 are formalized; Theorem 6.9 only in the case of two sets.
 

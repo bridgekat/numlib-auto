@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectanglePartitionNorm
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleQ1VertexHat
 
-/-! # Gradient energy of sums of local corrections -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Gradient energy of sums of local corrections
+
+This module accompanies Chapter 1 of [elman2014finite]. Cell restriction of a nodal hat is zero in
+the Sobolev space if the cell has no corner at the hat's vertex.
+-/
 
 open EuclideanSpace MeasureTheory SobolevMultiIndex TopologicalSpace
 

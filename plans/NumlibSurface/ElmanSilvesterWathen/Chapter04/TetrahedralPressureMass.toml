@@ -1,5 +1,4 @@
 namespace = 'ElmanSilvesterWathen.Chapter04'
-desc = 'Exact physical pressure mass and diagonal bounds on face-to-face tetrahedral meshes.'
 
 [[node]]
 id = 'poissonTetrahedronP1PressureShape'

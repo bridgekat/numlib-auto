@@ -6,12 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 
 /-!
-# Mixed Galerkin forms for steady Navier–Stokes
+# Elman, Silvester and Wathen, Chapter 8: Mixed Galerkin forms for steady Navier–Stokes
 
-Conforming velocity and pressure inclusions preserve the mixed sum norm
-and separate the two approximation distances. Dividing the momentum
-equation and pressure by the fixed viscosity leaves the Stokes form and
-gives a linear and a quadratic convective term about the velocity lift.
+Conforming velocity and pressure inclusions preserve the mixed sum norm and separate the two
+approximation distances. Dividing the momentum equation and pressure by the fixed viscosity leaves
+the Stokes form and gives a linear and a quadratic convective term about the velocity lift. This
+material accompanies Chapter 8 of [elman2014finite].
 -/
 
 open TopologicalSpace MeasureTheory Module
@@ -150,7 +150,8 @@ def scaledNavierStokesMixedJacobian (ν : ℝ) (u : U) :
     Pair X Q →L[ℝ] Dual[Pair X Q] :=
   stokesDiscreteMixedForm Ω X Q + scaledMixedLiftForm Ω E X Q ν u
 
-/-- The normalized load after the Stokes and constant convective lift terms are moved to the right. -/
+/-- The normalized load after the Stokes and constant convective lift terms are moved to the right.
+-/
 def scaledMixedLoad (ν : ℝ) (lift : U) (ℓ : U →L[ℝ] ℝ) : Dual[Pair X Q] :=
   ν⁻¹ • (ℓ - navierStokesConvection Ω E lift lift).comp (stokesMixedPairVelocity Ω X Q) -
     (stokesMixedForms Ω (lift, 0)).comp (stokesMixedPairInclusion Ω X Q)

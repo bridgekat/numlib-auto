@@ -3,10 +3,10 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Numlib.Approximation.CompositeQuadrature
+import Numlib.Approximation.Quadrature.CompositeQuadrature
 import Numlib.Approximation.Interpolation
-import Numlib.Approximation.PiecewiseLinearL2
-import Numlib.IntegralEquations.Basic
+import Numlib.Approximation.Interpolation.PiecewiseLinearL2
+import Numlib.Analysis.IntegralEquations.Basic
 import NumlibSurface.AtkinsonHan.Chapter12.Section01
 
 /-!
@@ -25,9 +25,9 @@ on a uniform mesh of width $h$ (§12.3.2), $\|u - u_n\|_\infty = O(h^3)$ but
 $\|u - \hat u_n\|_\infty = O(h^4)$, and $u_n$ is also $O(h^4)$ accurate at the mesh points (Theorem
 12.3.3). For the Galerkin method with discontinuous piecewise linear functions applied to
 $50 u - K u = f$ with the kernel $e^{xy}$ (Example 12.3.2), $\|u - u_n\| = O(h^2)$ and
-$\|u - \hat u_n\| = O(h^4)$. The proofs specialize `Numlib.IntegralEquations.SecondKind`,
-`Numlib.Approximation.Interpolation`, `Numlib.Approximation.CompositeQuadrature` and
-`Numlib.Approximation.PiecewiseLinearL2`.
+$\|u - \hat u_n\| = O(h^4)$. The proofs specialize `Numlib.Analysis.IntegralEquations.SecondKind`,
+`Numlib.Approximation.Interpolation`, `Numlib.Approximation.Quadrature.CompositeQuadrature` and
+`Numlib.Approximation.Interpolation.PiecewiseLinearL2`.
 
 ## Main definitions
 
@@ -73,9 +73,9 @@ $\|u - \hat u_n\| = O(h^4)$. The proofs specialize `Numlib.IntegralEquations.Sec
 ## Implementation notes
 
 * The route to (12.3.31) differs from the proof in the source, which differentiates a Newton divided
-  difference in $y$; `Numlib.Approximation.DividedDifference` has no derivative rule. Instead the
-  kernel is split on each panel, and the main term is the error of Simpson's rule on the panel. This
-  route needs only a Lipschitz condition on the kernel in $y$.
+  difference in $y$; `Numlib.Approximation.Interpolation.DividedDifference` has no derivative rule.
+  Instead the kernel is split on each panel, and the main term is the error of Simpson's rule on the
+  panel. This route needs only a Lipschitz condition on the kernel in $y$.
 * In Example 12.3.2 the hypothesis $\|K - P_n K\| \to 0$ of Theorem 12.1.2 is the explicit bound
   $\|K - P_n K\| \le e h^2/8$, in place of the compactness argument (12.3.15) of the source. The
   source states the estimate $\|(I - P_n) K^*\| = O(h^2)$ without proof. The operator $50 - K$ is
@@ -85,8 +85,8 @@ $\|u - \hat u_n\| = O(h^4)$. The proofs specialize `Numlib.IntegralEquations.Sec
 
 ## Deviations from the source
 
-* **Equations (12.3.2) and (12.3.3)** (generalization). The iterated projection identities hold
-  for any bounded idempotent projection, including those with infinite-dimensional range.
+* **Equations (12.3.2) and (12.3.3)** (generalization). The iterated projection identities hold for
+  any bounded idempotent projection, including those with infinite-dimensional range.
 * **Lemma 12.3.1** (generalization). The source states the lemma on a Banach space. Completeness is
   not used, and the statement holds on every normed space. See `AtkinsonHan.Chapter12.lemma_12_3_1`.
 * **Equation (12.3.11)** (generalization). The source derives the bound for an orthogonal projection

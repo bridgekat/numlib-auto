@@ -8,10 +8,11 @@ import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 
 /-!
-# Planar stream functions and regular level curves
+# Elman, Silvester and Wathen, Chapter 6: Planar stream functions and regular level curves
 
-The convection chapter uses the negative of the Stokes stream function. A
-local inverse-function chart and the integral curve give the nearby level set.
+The convection chapter uses the negative of the Stokes stream function. A local inverse-function
+chart and the integral curve give the nearby level set. This material accompanies Chapter 6 of
+[elman2014finite].
 -/
 
 open EuclideanSpace Filter Set TopologicalSpace

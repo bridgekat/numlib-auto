@@ -8,8 +8,8 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.RingTheory.Polynomial.Chebyshev
 import Numlib.Analysis.SpecialFunctions.Chebyshev
 import Numlib.LinearAlgebra.Matrix.KroneckerSum
-import Numlib.LinearAlgebra.Matrix.MMatrix
-import Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz
+import Numlib.LinearAlgebra.Matrix.Special.MMatrix
+import Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz
 import NumlibSurface.SaadSparse.Common
 
 /-!
@@ -27,11 +27,11 @@ reduction of §2.2.7.
 The section states no numbered result, so the definitions matter most:
 `SaadSparse.Chapter02.laplacian1D`, `SaadSparse.Chapter02.laplacian2D` and the block
 `SaadSparse.Chapter02.blockB` of (2.27) are used in Chapters 4, 6, 10, 12 and 13. The spectral
-results specialize `Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz`, which gives the eigenpairs of
-$\operatorname{tridiag}(a, b, a)$ and the orthogonality of the discrete sine basis, and
-`Numlib.LinearAlgebra.Matrix.KroneckerSum`, which gives the eigenvalues of a Kronecker sum. The
-source gives the eigenvalues of $B = \operatorname{tridiag}(-1, 4, -1)$ of (2.27) here and
-treats the spectra of the model matrices in §13.2 with unscaled matrices.
+results specialize `Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz`, which gives the
+eigenpairs of $\operatorname{tridiag}(a, b, a)$ and the orthogonality of the discrete sine basis,
+and `Numlib.LinearAlgebra.Matrix.KroneckerSum`, which gives the eigenvalues of a Kronecker sum. The
+source gives the eigenvalues of $B = \operatorname{tridiag}(-1, 4, -1)$ of (2.27) here and treats
+the spectra of the model matrices in §13.2 with unscaled matrices.
 
 ## Main definitions
 
@@ -139,10 +139,10 @@ treats the spectra of the model matrices in §13.2 with unscaled matrices.
 
 ## Implementation notes
 
-* The two-dimensional grid is indexed by `Fin n₁ × Fin n₂` for the two coordinate directions.
-  The first coordinate is the $x_1$ direction with mesh size $h_1$. The source orders horizontal
-  lines by $x_2$. The block formula here fixes $x_1$ and uses vertical lines, which amounts to
-  swapping the two coordinates before applying the source's block convention.
+* The two-dimensional grid is indexed by `Fin n₁ × Fin n₂` for the two coordinate directions. The
+  first coordinate is the $x_1$ direction with mesh size $h_1$. The source orders horizontal lines
+  by $x_2$. The block formula here fixes $x_1$ and uses vertical lines, which amounts to swapping
+  the two coordinates before applying the source's block convention.
 * Each truncation error statement names the intermediate point at which the Lagrange remainder is
   evaluated, as the displays of the source do.
 * Every difference quotient and every model matrix is defined for all step sizes $h$. At $h = 0$ it
@@ -150,71 +150,68 @@ treats the spectra of the model matrices in §13.2 with unscaled matrices.
 
 ## Deviations from the source
 
-* **Equations (2.9)–(2.13)** (reading). The difference estimates use global regularity.
-  The first derivative formulas give exact Lagrange remainders. See
-  `SaadSparse.Chapter02.equation_2_10`, `SaadSparse.Chapter02.equation_2_12` and
-  `SaadSparse.Chapter02.equation_2_13`.
+* **Equations (2.9)–(2.13)** (reading). The difference estimates use global regularity. The first
+  derivative formulas give exact Lagrange remainders. See `SaadSparse.Chapter02.equation_2_10`,
+  `SaadSparse.Chapter02.equation_2_12` and `SaadSparse.Chapter02.equation_2_13`.
 * **Equation (2.16) and Problems P-2.6–P-2.7** (reading). The staggered difference identity is
-  unscaled, and the accuracy result gives an exact remainder for globally $C^4$ functions.
-  See `SaadSparse.Chapter02.equation_2_16_symm` and `SaadSparse.Chapter02.equation_2_16`.
-* **Equation (2.17), Figure 2.4 and Problem P-2.4** (reading). The error formulas evaluate
-  the relevant derivatives at intermediate points, under separate regularity hypotheses.
-  See `SaadSparse.Chapter02.equation_2_17`, `SaadSparse.Chapter02.ninePointC_error` and
+  unscaled, and the accuracy result gives an exact remainder for globally $C^4$ functions. See
+  `SaadSparse.Chapter02.equation_2_16_symm` and `SaadSparse.Chapter02.equation_2_16`.
+* **Equation (2.17), Figure 2.4 and Problem P-2.4** (reading). The error formulas evaluate the
+  relevant derivatives at intermediate points, under separate regularity hypotheses. See
+  `SaadSparse.Chapter02.equation_2_17`, `SaadSparse.Chapter02.ninePointC_error` and
   `SaadSparse.Chapter02.ninePointD_error`.
-* **§2.2.2, stencil definitions** (reading). The uniform-grid quotients extend to all real
-  step sizes and have value $0$ at step size zero. See `SaadSparse.Chapter02.diffX`,
+* **§2.2.2, stencil definitions** (reading). The uniform-grid quotients extend to all real step
+  sizes and have value $0$ at step size zero. See `SaadSparse.Chapter02.diffX`,
   `SaadSparse.Chapter02.diffY`, `SaadSparse.Chapter02.diagonalStencil`,
   `SaadSparse.Chapter02.ninePointC` and `SaadSparse.Chapter02.ninePointD`.
-* **§2.2.3, grid and stencil** (reading and generalization). The scalar equation has $h^2 f_i$
-  on the right, and the matrix display carries $1/h^2$. The surface matrix uses the latter
-  convention for any size and step, with zero padding outside the interior.
-  See `SaadSparse.Chapter02.dirichletExt`, `SaadSparse.Chapter02.dirichletExt_of_gt`,
+* **§2.2.3, grid and stencil** (reading and generalization). The scalar equation has $h^2 f_i$ on
+  the right, and the matrix display carries $1/h^2$. The surface matrix uses the latter convention
+  for any size and step, with zero padding outside the interior. See
+  `SaadSparse.Chapter02.dirichletExt`, `SaadSparse.Chapter02.dirichletExt_of_gt`,
   `SaadSparse.Chapter02.laplacian1D`, `SaadSparse.Chapter02.laplacian1D_apply` and
   `SaadSparse.Chapter02.laplacian1D_mulVec_apply`.
-* **Equations (13.7)–(13.8), eigenpairs of the 1-D model matrix** (reading). The eigenvalues
-  here carry the $1/h^2$ scaling of §2.2.3.
-  See `SaadSparse.Chapter02.laplacian1D_mulVec_sineVec`.
-* **Equation (2.20)** (reading). The exponential formula is totalized at $R=0$. The
-  uniqueness theorem uses nonzero denominators and derivative hypotheses on $[0,1]$.
-  See `SaadSparse.Chapter02.convDiffExact` and `SaadSparse.Chapter02.equation_2_20`.
-* **Equation (2.21)** (reading). The closed forms are totalized at zero denominators.
-  The uniqueness statement on the grid excludes the degenerate roots at $c=0,1$.
-  See `SaadSparse.Chapter02.convDiffRatio`, `SaadSparse.Chapter02.convDiffDiscrete` and
+* **Equations (13.7)–(13.8), eigenpairs of the 1-D model matrix** (reading). The eigenvalues here
+  carry the $1/h^2$ scaling of §2.2.3. See `SaadSparse.Chapter02.laplacian1D_mulVec_sineVec`.
+* **Equation (2.20)** (reading). The exponential formula is totalized at $R=0$. The uniqueness
+  theorem uses nonzero denominators and derivative hypotheses on $[0,1]$. See
+  `SaadSparse.Chapter02.convDiffExact` and `SaadSparse.Chapter02.equation_2_20`.
+* **Equation (2.21)** (reading). The closed forms are totalized at zero denominators. The uniqueness
+  statement on the grid excludes the degenerate roots at $c=0,1$. See
+  `SaadSparse.Chapter02.convDiffRatio`, `SaadSparse.Chapter02.convDiffDiscrete` and
   `SaadSparse.Chapter02.equation_2_21`.
-* **§2.2.4, positivity, monotonicity and oscillation** (generalization). The continuous and
-  discrete formulas have these properties beyond the source's grid interval under the stated
-  parameter conditions. See `SaadSparse.Chapter02.convDiffExact_pos`,
+* **§2.2.4, positivity, monotonicity and oscillation** (generalization). The continuous and discrete
+  formulas have these properties beyond the source's grid interval under the stated parameter
+  conditions. See `SaadSparse.Chapter02.convDiffExact_pos`,
   `SaadSparse.Chapter02.convDiffExact_strictMono`, `SaadSparse.Chapter02.equation_2_21_oscillates`
   and `SaadSparse.Chapter02.equation_2_21_strictMono`.
-* **§2.2.4, centered and backward upwind matrices** (generalization). The six-point
-  displays extend to arbitrary matrix sizes and independent parameters. The sign and
-  dominance results use explicit size and parameter ranges.
-  See `SaadSparse.Chapter02.convDiffCentered`, `SaadSparse.Chapter02.convDiffCentered_apply`,
-  `SaadSparse.Chapter02.convDiffUpwind`, `SaadSparse.Chapter02.convDiffUpwind_apply`,
+* **§2.2.4, centered and backward upwind matrices** (generalization). The six-point displays extend
+  to arbitrary matrix sizes and independent parameters. The sign and dominance results use explicit
+  size and parameter ranges. See `SaadSparse.Chapter02.convDiffCentered`,
+  `SaadSparse.Chapter02.convDiffCentered_apply`, `SaadSparse.Chapter02.convDiffUpwind`,
+  `SaadSparse.Chapter02.convDiffUpwind_apply`,
   `SaadSparse.Chapter02.convDiffCentered_not_isMMatrix`,
   `SaadSparse.Chapter02.convDiffCentered_not_diagDominant` and
   `SaadSparse.Chapter02.convDiffUpwind_diagDominant`.
-* **Equation (2.23)** (reading). The two upwind expressions are equal for all steps,
-  including zero by totalized division. See `SaadSparse.Chapter02.equation_2_23`.
-* **§2.2.5, the interior index ranges** (typo). The source omits the last interior index in
-  each direction. The formal grid has $n_1$ by $n_2$ interior points.
-  See `SaadSparse.Chapter02.laplacian2D` and `SaadSparse.Chapter02.laplacian2D_apply`.
-* **§2.2.5 and Equations (2.26), (13.12), (13.14)** (reading and generalization). The
-  scaled matrix formulas use independent step sizes for the two grid directions.
-  The block form fixes the first coordinate, giving vertical blocks.
-  See `SaadSparse.Chapter02.laplacian2D`, `SaadSparse.Chapter02.laplacian2D_apply`,
-  `SaadSparse.Chapter02.laplacian2D_eq_kroneckerSum`, `SaadSparse.Chapter02.laplacian2D_smul`,
-  `SaadSparse.Chapter02.laplacian2D_block_apply` and
+* **Equation (2.23)** (reading). The two upwind expressions are equal for all steps, including zero
+  by totalized division. See `SaadSparse.Chapter02.equation_2_23`.
+* **§2.2.5, the interior index ranges** (typo). The source omits the last interior index in each
+  direction. The formal grid has $n_1$ by $n_2$ interior points. See
+  `SaadSparse.Chapter02.laplacian2D` and `SaadSparse.Chapter02.laplacian2D_apply`.
+* **§2.2.5 and Equations (2.26), (13.12), (13.14)** (reading and generalization). The scaled matrix
+  formulas use independent step sizes for the two grid directions. The block form fixes the first
+  coordinate, giving vertical blocks. See `SaadSparse.Chapter02.laplacian2D`,
+  `SaadSparse.Chapter02.laplacian2D_apply`, `SaadSparse.Chapter02.laplacian2D_eq_kroneckerSum`,
+  `SaadSparse.Chapter02.laplacian2D_smul`, `SaadSparse.Chapter02.laplacian2D_block_apply` and
   `SaadSparse.Chapter02.laplacian2D_mulVec_kroneckerVec`.
 * **Equation (2.29)** (typo). The source prints the two indices transposed, which gives systems of
   the wrong size. The library states $p$ systems of size $m$, as line 2 of Algorithm 2.1 says. See
   `SaadSparse.Chapter02.equation_2_29`.
-* **Equations (2.33) and (2.36)** (generalization). The cyclic reduction recurrence,
-  its polynomial form, and the factorization apply to arbitrary square real matrices.
-  See `SaadSparse.Chapter02.cyclicReduction`, `SaadSparse.Chapter02.equation_2_33` and
+* **Equations (2.33) and (2.36)** (generalization). The cyclic reduction recurrence, its polynomial
+  form, and the factorization apply to arbitrary square real matrices. See
+  `SaadSparse.Chapter02.cyclicReduction`, `SaadSparse.Chapter02.equation_2_33` and
   `SaadSparse.Chapter02.equation_2_36`.
-* **Equation (2.36)** (typo). The product for the block solve uses $B$ in place of the
-  printed $A$. See `SaadSparse.Chapter02.equation_2_36`.
+* **Equation (2.36)** (typo). The product for the block solve uses $B$ in place of the printed $A$.
+  See `SaadSparse.Chapter02.equation_2_36`.
 
 ## Not formalized
 

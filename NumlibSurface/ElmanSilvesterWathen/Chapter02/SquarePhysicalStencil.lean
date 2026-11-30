@@ -6,11 +6,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareConditionAsymptotics
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PlanarStiffness
 
 /-!
-# Physical square-grid stiffness and the tensor stencil
+# Elman, Silvester and Wathen, Chapter 2: Physical square-grid stiffness and the tensor stencil
 
-The physical cell energy is transferred to the unit-interval mass and
-stiffness factors in Problem 1.37 of [elman2014finite]. Opposite scale factors
-cancel on a square.
+The physical cell energy is transferred to the unit-interval mass and stiffness factors in Problem
+1.37 of [elman2014finite]. Opposite scale factors cancel on a square.
 -/
 
 namespace ElmanSilvesterWathen.Chapter02

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Polyhedral.Defs
 import Numlib.Analysis.Convex.Recession.Cone
-import Numlib.Analysis.Convex.Separation
+import Numlib.Analysis.Convex.Set.Separation
 
 /-!
 # The polyhedral calculus

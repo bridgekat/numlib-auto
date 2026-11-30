@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
-import Numlib.Analysis.Calculus.ClosedOneForm
+import Numlib.Analysis.Calculus.VectorField.ClosedOneForm
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Numlib.Approximation.NodalInterpolation
-import Numlib.Analysis.Calculus.EuclideanVectorField
+import Numlib.Approximation.Interpolation.NodalInterpolation
+import Numlib.Analysis.Calculus.VectorField.EuclideanVectorField
 
 /-!
 # Elman, Silvester and Wathen, Chapter 3 opening and Section 3.1: Stokes reference problems
@@ -53,12 +53,14 @@ The analytic reference flows are polynomial fields on the plane.
 
 ## Not formalized
 
-* Stream-function existence beyond convex domains is pending.
 * The corner singularities in the step and cavity and the cavity's pressure
   reflection symmetry are pending.
 * For colliding flow, the continuous problem uses the analytic velocity trace and stream
   function. Nodal interpolation is verified at supplied nodes. The concrete grid
   interpolants for velocity and stream function, and their discrete boundary lifts, are pending.
+
+* **Examples 3.1.2–3.1.4, corner and discrete refinements.** Corner expansions and
+  symmetry on physical meshes require compatible traces and elliptic corner regularity.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

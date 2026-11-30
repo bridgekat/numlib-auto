@@ -28,7 +28,7 @@ continuous $f$ integrable, Method 2 is the substitution $x = 1/t$ (9.55), and Me
 Gauss–Laguerre and Gauss–Hermite quadrature.
 
 The backbone is `Numlib.Approximation.SingularIntegral` for Sections 9.8.2–9.8.3, in the namespace
-`Quadrature`; `Numlib.Approximation.NewtonCotes` through
+`Quadrature`; `Numlib.Approximation.Quadrature.NewtonCotes` through
 `QuarteroniSaccoSaleri.Chapter09.theorem_9_3_even` of Section 9.4; and the Laguerre and Hermite
 weights of `Numlib.Approximation.OrthogonalPolynomial.Classical` together with
 `Quadrature.exists_gauss`.

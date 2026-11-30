@@ -217,20 +217,5 @@ id = 'velocityL2Component_hasDerivAt_of_uniformRepresentative'
 source = 'elman2014finite, Eqs. (10.1), (10.9), acceleration identification'
 
 [[node]]
-id = 'classicalUnsteady_sobolevRegularity'
-kind = 'theorem'
-source = 'elman2014finite, Eqs. (10.1), (10.4) and §10.1'
-desc = '''
-Prove the spatial regularity of solutions for the concrete reference domains
-and boundary data, including the behavior at reentrant corners. The transfer
-from closure-regular spatial slices and square-integrable pointwise velocity
-and acceleration envelopes now constructs the H² velocity and H¹ pressure
-representatives and derives the physical L² time differentiability. Both
-reference channels have the physical H¹-to-L⁴ embedding for the weak equations.
-'''
-deps = ['classicalUnsteady_implies_weak_of_closureRegularity',
-        'stepL4Embedding', 'obstacleChannelL4Embedding']
-
-[[node]]
 id = 'stepOutlet_verticalVelocity_endpoints'
 source = 'elman2014finite, Examples 3.1.2 and 8.1.2, wall traces at the outlet endpoints'

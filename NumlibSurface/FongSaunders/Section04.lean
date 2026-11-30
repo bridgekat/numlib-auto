@@ -2,13 +2,13 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.Arnoldi
-import Numlib.Krylov.Hessenberg
-import Numlib.Krylov.Iterate
-import Numlib.Krylov.Lanczos
-import Numlib.Krylov.Relations
-import Numlib.Krylov.Subspace
-import Numlib.Projection.Basic
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Relations
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic
 import NumlibSurface.FongSaunders.Section03
 
 /-!
@@ -24,10 +24,11 @@ indefinite system, it also proves the theorem of [steihaug1983conjugate] that Se
 the CG solution norms increase strictly as long as $p_j^T A p_j > 0$. It proves the analogue for CR,
 whose iterates are then the MINRES iterates.
 
-The proofs specialize `Numlib.Krylov.Relations`, `Numlib.Krylov.Hessenberg` and the strict
-monotonicity theorems `CG.norm_iterate_lt_of_re_inner_apply_direction_pos` and
-`CR.norm_iterate_lt_of_pos` of the backbone. The indefinite example (4.2) of Section 4.2 is
-formalized in `NumlibSurface.FongSaunders.Section05`, together with Table 5.1.
+The proofs specialize `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Relations`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg` and the strict monotonicity theorems
+`CG.norm_iterate_lt_of_re_inner_apply_direction_pos` and `CR.norm_iterate_lt_of_pos` of the
+backbone. The indefinite example (4.2) of Section 4.2 is formalized in
+`NumlibSurface.FongSaunders.Section05`, together with Table 5.1.
 
 ## Main results
 
@@ -51,20 +52,20 @@ formalized in `NumlibSurface.FongSaunders.Section05`, together with Table 5.1.
 
 ## Deviations from the source
 
-* **Section 4.1.1, product of residual ratios** (generalization). The exact identity
-  holds for arbitrary sequences with nonzero denominators. The approximation by the
-  stopping tolerance is outside the identity. See `FongSaunders.prod_ratio_residual`.
-* **Equation (4.1)** (reading). The result assumes $r_k^M \neq 0$, excluding the step
-  that first reaches the exact solution. See `FongSaunders.equation_4_1` and
+* **Section 4.1.1, product of residual ratios** (generalization). The exact identity holds for
+  arbitrary sequences with nonzero denominators. The approximation by the stopping tolerance is
+  outside the identity. See `FongSaunders.prod_ratio_residual`.
+* **Equation (4.1)** (reading). The result assumes $r_k^M \neq 0$, excluding the step that first
+  reaches the exact solution. See `FongSaunders.equation_4_1` and
   `FongSaunders.equation_4_1_minres`.
-* **Section 4.2, MINRES coordinates** (reading). The source considers symmetric systems that
-  are nonsingular or consistent. The coordinate results here require positive definiteness.
-  See `FongSaunders.minres_subproblem` and `FongSaunders.minres_coeff_unique`.
-* **Steihaug's theorem for CG** (reading). The curvature test uses the direction
-  $p_{j-1}$ entering iteration $j$, as in Table 2.1. See `FongSaunders.steihaug_cg`.
+* **Section 4.2, MINRES coordinates** (reading). The source considers symmetric systems that are
+  nonsingular or consistent. The coordinate results here require positive definiteness. See
+  `FongSaunders.minres_subproblem` and `FongSaunders.minres_coeff_unique`.
+* **Steihaug's theorem for CG** (reading). The curvature test uses the direction $p_{j-1}$ entering
+  iteration $j$, as in Table 2.1. See `FongSaunders.steihaug_cg`.
 * **Steihaug's theorem for CR and MINRES** (reading). The paper assumes $p_j^T A p_j > 0$ and
-  $r_j^T A r_j > 0$ for $1 \le j \le k$. Here the sufficient condition uses
-  $r_j^T A r_j > 0$ at every iteration before termination. See `FongSaunders.steihaug_cr`.
+  $r_j^T A r_j > 0$ for $1 \le j \le k$. Here the sufficient condition uses $r_j^T A r_j > 0$ at
+  every iteration before termination. See `FongSaunders.steihaug_cr`.
 
 ## Not formalized
 
@@ -73,7 +74,8 @@ formalized in `NumlibSurface.FongSaunders.Section05`, together with Table 5.1.
 * **The "cumulative minimum" heuristic of Section 4.1.1.** It is empirical.
 * **The relation to MINRES-QLP in Section 4.2.** It rests on the work of Choi, Paige and Saunders,
   the paper draws no theorem from it, and its missing ingredient, the QLP factorization
-  $R_k P_k = L_k$, belongs in the backbone module `Numlib.Krylov.Singular`.
+  $R_k P_k = L_k$, belongs in the backbone module
+  `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular`.
 -/
 
 namespace FongSaunders

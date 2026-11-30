@@ -5,15 +5,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TriangularPressureMass
 
 /-!
-# Tensor pressure mass and its diagonal
+# Elman, Silvester and Wathen, Chapter 4: Tensor pressure mass and its diagonal
 
-Remark 4.4 of [elman2014finite] compares the consistent and diagonal pressure masses.
-For affine tensor $Q_1$ elements the comparison follows from the one-dimensional
-Lagrange mass integrals and a tensor diagonalization. The constants are independent
-of each cell's affine Jacobian.
+Remark 4.4 of [elman2014finite] compares the consistent and diagonal pressure masses. For affine
+tensor $Q_1$ elements the comparison follows from the one-dimensional Lagrange mass integrals and a
+tensor diagonalization. The constants are independent of each cell's affine Jacobian.
 
-The rectangular $Q_2$ comparison is in `Chapter04.RectangularQ2PressureMass`.
-The tetrahedral $P_1$ comparison is in `Chapter04.TetrahedralPressureMass`.
+The rectangular $Q_2$ comparison is in `Chapter04.RectangularQ2PressureMass`. The tetrahedral $P_1$
+comparison is in `Chapter04.TetrahedralPressureMass`.
 -/
 
 namespace ElmanSilvesterWathen.Chapter04

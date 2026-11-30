@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.Cholesky
+import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
 import Numlib.LinearAlgebra.Matrix.LeastSquares
 import NumlibSurface.ElmanSilvesterWathen.Introduction
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
@@ -12,41 +12,43 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.Section01
 /-!
 # Elman, Silvester and Wathen, Section 9.2: Pressure Schur approximations
 
-The pressure convection–diffusion preconditioner is motivated by the commutator
-of divergence with convection–diffusion. The classical interior defect
-consists of first derivatives of the wind and velocity. An exact matrix identity relates its
-commutator defect to the Schur approximation before replacing the pressure
-Laplacian factor. Weighted normal equations lead to the least-squares
-commutator preconditioner, with boundary-weighted and stabilized variants.
+The pressure convection–diffusion preconditioner is motivated by the commutator of divergence with
+convection–diffusion. The classical interior defect consists of first derivatives of the wind and
+velocity. An exact matrix identity relates its commutator defect to the Schur approximation before
+replacing the pressure Laplacian factor. Weighted normal equations lead to the least-squares
+commutator preconditioner, with boundary-weighted and stabilized variants. This material accompanies
+Chapter 9 of [elman2014finite].
+
+## Implementation notes
+
+* The enclosed conforming pressure forms use homogeneous Neumann conditions for solenoidal tangent
+  wind. The companion `Chapter09.MixedPCD` treats the conforming pressure Dirichlet condition on the
+  velocity natural boundary and pressure Robin condition on the velocity essential boundary.
 
 ## Deviations from the source
 
-* **Equation (9.13)** (reading). Both terms use divergence, so the
-  commutator maps velocity fields to scalar pressure fields.
-* **Equations (9.16) and (9.19)** (reading). The exact identity with vanishing
-  discrete commutator applies to the unstabilized Schur block. The preconditioner
-  for stabilized systems is defined by the same pressure model.
+* **Equation (9.13)** (reading). Both terms use divergence, so the commutator maps velocity fields
+  to scalar pressure fields.
+* **Equations (9.16) and (9.19)** (reading). The exact identity with vanishing discrete commutator
+  applies to the unstabilized Schur block. The preconditioner for stabilized systems is defined by
+  the same pressure model.
 
-The four-cell pressure-potential matrices in (9.52)–(9.53) share the
-Chapter 3 modes. Their gauged generalized eigenvalues are the three
-nonconstant ratios in Table 9.1, and both operators are invertible on
-mean-zero pressures.
+The four-cell pressure-potential matrices in (9.52)–(9.53) share the Chapter 3 modes. Their gauged
+generalized eigenvalues are the three nonconstant ratios in Table 9.1, and both operators are
+invertible on mean-zero pressures.
 
-For the equal-order rectangular method the first and second projection
-stabilizers use the cell weights $|T|^{-1}$ and $\nu |T|^{-2}$,
-respectively, in their assembled bilinear forms.
-
-## Pressure boundary conditions
-
-* The enclosed conforming pressure forms use homogeneous Neumann conditions
-  for solenoidal tangent wind. The companion `Chapter09.MixedPCD` treats the
-  conforming pressure Dirichlet condition on the velocity natural boundary and
-  pressure Robin condition on the velocity essential boundary.
+For the equal-order rectangular method the first and second projection stabilizers use the cell
+weights $|T|^{-1}$ and $\nu |T|^{-2}$, respectively, in their assembled bilinear forms.
 
 ## Not formalized
 
-* Discontinuous pressure flux assembly and general mesh assembly of the
-  stabilizers in §§9.2.2–9.2.5 remain pending.
+* Discontinuous pressure flux assembly and general mesh assembly of the stabilizers in §§9.2.2–9.2.5
+  remain pending.
+
+* **Remark 9.6, physical PCD auxiliary operators.** Identifying the auxiliary operators
+  requires boundary regularity and discrete inf–sup estimates for the chosen pressure gauges.
+* **Sections 9.2.2–9.2.4, physical PCD and LSC convergence.** Uniform estimates for general outflow,
+  winds and wall weights require discrete pressure transport and flux control.
 -/
 
 namespace ElmanSilvesterWathen.Chapter09

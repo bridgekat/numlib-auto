@@ -6,11 +6,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesMinresInertia
 
 /-!
-# Equal-width MINRES spectral enclosures
+# Elman, Silvester and Wathen, Chapter 4: Equal-width MINRES spectral enclosures
 
-Theorem 4.14 also applies to unequally wide spectral intervals after the
-least equal-width enlargement with the same inner endpoints. Two singleton
-intervals give exact convergence in at most two steps on compatible data.
+Theorem 4.14 also applies to unequally wide spectral intervals after the least equal-width
+enlargement with the same inner endpoints. Two singleton intervals give exact convergence in at most
+two steps on compatible data. This material accompanies Chapter 4 of [elman2014finite].
 -/
 
 open Matrix Set

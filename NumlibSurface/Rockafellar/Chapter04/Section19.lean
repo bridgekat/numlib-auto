@@ -3,14 +3,14 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Extremum.Perturbation
-import Numlib.Analysis.Convex.HellyRefined
+import Numlib.Analysis.Convex.Set.HellyRefined
 import Numlib.Analysis.Convex.Polyhedral.Closedness
 import Numlib.Analysis.Convex.Polyhedral.Conjugate
 import Numlib.Analysis.Convex.Polyhedral.Faces
 import Numlib.Analysis.Convex.Polyhedral.NormalForm
 import Numlib.Analysis.Convex.Polyhedral.Recession
 import Numlib.Analysis.Convex.Polyhedral.Simplicial
-import Numlib.Analysis.Convex.Representation
+import Numlib.Analysis.Convex.Function.Representation
 import NumlibSurface.Rockafellar.Chapter02.Section09
 
 /-!

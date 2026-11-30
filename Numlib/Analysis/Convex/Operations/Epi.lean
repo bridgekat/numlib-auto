@@ -6,7 +6,7 @@ import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Order.DenselyOrdered
 import Mathlib.Order.Closure
 import Mathlib.Order.GaloisConnection.Basic
-import Numlib.Analysis.Convex.Epigraph
+import Numlib.Analysis.Convex.Function.Epigraph
 
 /-!
 # The function determined by a set in $E \times \mathbb{R}$

@@ -1693,6 +1693,7 @@ section WeightedIntegral
 open Filter MeasureTheory Set
 open scoped Topology InnerProductSpace
 
+/-- The measure on the nonnegative half-line is Lebesgue measure restricted to $[0,\infty)$. -/
 noncomputable abbrev halfLineMeasure : Measure ℝ := volume.restrict (Ici 0)
 
 private def correctionSupport (N : ℕ) : Set ℝ := Icc 1 ((N : ℝ) + 1)

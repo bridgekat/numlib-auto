@@ -16,7 +16,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.RingTheory.RootsOfUnity.Complex
-import Numlib.Analysis.Fourier.TrigonometricBasis
+import Numlib.Analysis.Fourier.Series.TrigonometricBasis
 import Numlib.Analysis.Normed.Operator.Compact
 
 /-!

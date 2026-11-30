@@ -2,14 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.LipschitzStarShapedCover
-import Numlib.Analysis.Sobolev.Boundary.LipschitzAtlas
+import Numlib.Analysis.Sobolev.Extension.LipschitzStarShapedCover
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.Atlas
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesDivergenceCover
 
-/-! # The enclosed Stokes inf–sup condition on bounded Lipschitz domains
+/-!
+# Elman, Silvester and Wathen, Chapter 3: The enclosed Stokes inf–sup condition on bounded Lipschitz domains
 
-The same physical divergence lift gives equation (3.28) in dimension two,
-dimension three, and every higher finite Euclidean dimension.
+The same physical divergence lift gives equation (3.28) in dimension two, dimension three, and every
+higher finite Euclidean dimension. This material accompanies Chapter 3 of [elman2014finite].
 -/
 
 open MeasureTheory Set TopologicalSpace

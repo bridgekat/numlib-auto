@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section01
 import Numlib.Analysis.PDE.DirichletLaplacian
-import Numlib.Analysis.Sobolev.Boundary.Data
-import Numlib.Analysis.Sobolev.Boundary.Trace
+import Numlib.Analysis.Sobolev.Boundary.Trace.Data
+import Numlib.Analysis.Sobolev.Boundary.Trace.Basic
 
 /-!
 # Elman, Silvester and Wathen, Section 1.2: Weak formulation

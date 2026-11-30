@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Polyhedral.Conjugate
 import Numlib.Analysis.Convex.Duality.Relint
-import Numlib.Analysis.Convex.Indicator
+import Numlib.Analysis.Convex.Function.Indicator
 
 /-!
 # Polyhedral constraint qualifications

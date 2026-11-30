@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Approximation.NewtonCotes
+import Numlib.Approximation.Quadrature.NewtonCotes
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 9.2: Interpolatory quadratures
@@ -16,8 +16,9 @@ formula, (9.6), (9.12) and (9.16), the degree of exactness, and the error of the
 on $m$ panels of width $H = (b - a)/m$, (9.8), (9.14) and (9.17). The discrete mean value theorem
 (Theorem 9.1) collects the panel errors of a composite formula into one value of the derivative.
 
-The rules are the backbone rules of `Numlib.Approximation.NewtonCotes` (`Quadrature.midpointRule`,
-`Quadrature.midpointSum`) and `Numlib.Approximation.CompositeQuadrature` (`Quadrature.trapezoidSum`,
+The rules are the backbone rules of `Numlib.Approximation.Quadrature.NewtonCotes`
+(`Quadrature.midpointRule`, `Quadrature.midpointSum`) and
+`Numlib.Approximation.Quadrature.CompositeQuadrature` (`Quadrature.trapezoidSum`,
 `Quadrature.simpsonSum`). The single-panel formulae (9.11) and (9.15) are the composite sums with
 one panel. The error formulae come from the Peano-kernel mean value theorems of those modules, and
 the discrete mean value theorem is `ContinuousOn.exists_sum_mul_eq_mul_sum` of
@@ -67,23 +68,20 @@ the discrete mean value theorem is `ContinuousOn.exists_sum_mul_eq_mul_sum` of
 
 ## Deviations from the source
 
-* **Theorem 9.1** (reading). `QuarteroniSaccoSaleri.Chapter09.theorem_9_1` reads common sign as
-  all nonnegative or all nonpositive, allowing zero weights.
-* **(9.6), (9.8), (9.12) and the composite errors** (reading). Smoothness is expressed on an
-  open neighbourhood of the integration interval.
-  `QuarteroniSaccoSaleri.Chapter09.equation_9_8`,
+* **Theorem 9.1** (reading). `QuarteroniSaccoSaleri.Chapter09.theorem_9_1` reads common sign as all
+  nonnegative or all nonpositive, allowing zero weights.
+* **(9.6), (9.8), (9.12) and the composite errors** (reading). Smoothness is expressed on an open
+  neighbourhood of the integration interval. `QuarteroniSaccoSaleri.Chapter09.equation_9_8`,
   `QuarteroniSaccoSaleri.Chapter09.compositeTrapezoidalError` and
-  `QuarteroniSaccoSaleri.Chapter09.compositeSimpsonError` give witnesses in the closed interval.
-  The source gives interior witnesses.
+  `QuarteroniSaccoSaleri.Chapter09.compositeSimpsonError` give witnesses in the closed interval. The
+  source gives interior witnesses.
 * **(9.7), (9.13)–(9.14) and (9.17)** (generalization). The algebraic quadrature sums accept
-  arbitrary real panel widths. The midpoint identity also allows no panels and gives an empty
-  sum.
+  arbitrary real panel widths. The midpoint identity also allows no panels and gives an empty sum.
 * **Exercise 9.1** (scope). `QuarteroniSaccoSaleri.Chapter09.exercise_9_1` proves the two kernel
-  constants and the exact signed error ratio on polynomials of degree at most two. The source
-  asks for an approximate ratio on general inputs.
-* **Equation (9.16)** (reading). Smoothness is expressed on an open neighbourhood of $[a,b]$,
-  and the error formula supplies $\xi \in [a,b]$. See
-  `QuarteroniSaccoSaleri.Chapter09.equation_9_16`.
+  constants and the exact signed error ratio on polynomials of degree at most two. The source asks
+  for an approximate ratio on general inputs.
+* **Equation (9.16)** (reading). Smoothness is expressed on an open neighbourhood of $[a,b]$, and
+  the error formula supplies $\xi \in [a,b]$. See `QuarteroniSaccoSaleri.Chapter09.equation_9_16`.
 
 ## Not formalized
 

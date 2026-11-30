@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.RingTheory.Polynomial.Tower
-import Numlib.LinearAlgebra.Matrix.Companion
+import Numlib.LinearAlgebra.Matrix.Spectrum.Companion
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter05.Section08
 
 /-!
@@ -15,8 +15,9 @@ companion matrix (5.72); Section 5.4 cites it for the impossibility of a direct 
 eigenvalues. Exercise 9 shows that a unitary similarity moves eigenvectors, which justifies Sections
 5.8.1–5.8.2. Exercise 10 is the power method with $\alpha_1 = 0$, cited in Section 5.3.3. Exercise
 14 gives a matrix that the QR iteration leaves fixed; Section 5.7.2 cites it, and it is the
-counterexample to (5.35). The proofs specialize `Numlib.LinearAlgebra.Matrix.Companion`,
-`Numlib.LinearAlgebra.Matrix.Schur` and `Numlib.Eigen.PowerMethod`, and use the power method
+counterexample to (5.35). The proofs specialize `Numlib.LinearAlgebra.Matrix.Spectrum.Companion`,
+`Numlib.LinearAlgebra.Matrix.Decomposition.Schur` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod`, and use the power method
 `QuarteroniSaccoSaleri.Chapter05.powerIterate` of Section 5.3, the QR iteration
 `QuarteroniSaccoSaleri.Chapter05.qrIterate` of Section 5.4 and the Rayleigh-shift iteration
 `QuarteroniSaccoSaleri.Chapter05.equation_5_53` of Section 5.7.

@@ -2,10 +2,17 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.CompactEigenvalueBranch
+import Numlib.Analysis.Normed.Operator.Spectrum.CompactEigenvalueBranch
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.WeakMultiplicationForms
 
-/-! # Convergence of the least positive real weak multiplication eigenvalue -/
+/-!
+# Elman, Silvester and Wathen, Chapter 7: Convergence of the least positive real weak multiplication eigenvalue
+
+This module accompanies Chapter 7 of [elman2014finite]. , with the inequality in (7.34) and a simple
+positive principal eigenvalue with a left eigenfunction pairing nontrivially with the right one.
+Under coercivity, compact volume embedding, and conforming approximation, the least positive real
+discrete pencil eigenvalues exist eventually and converge to the continuous one.
+-/
 
 open Filter Matrix MeasureTheory Module.End Set TopologicalSpace
 open scoped Matrix Topology

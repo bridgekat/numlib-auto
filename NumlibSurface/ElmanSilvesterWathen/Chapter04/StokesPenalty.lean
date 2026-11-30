@@ -5,12 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.Section02
 
 /-!
-# Mass penalties in the discrete Stokes problem
+# Elman, Silvester and Wathen, Chapter 4: Mass penalties in the discrete Stokes problem
 
-Remark 4.9 of [elman2014finite] identifies the sharp lower Schur factor for
-a penalty proportional to the pressure mass. The same perturbation gives
-an exact pressure-only mode and a discrete constraint defect. The negative
-spectral bound has an explicit first-order limit as the penalty decreases.
+Remark 4.9 of [elman2014finite] identifies the sharp lower Schur factor for a penalty proportional
+to the pressure mass. The same perturbation gives an exact pressure-only mode and a discrete
+constraint defect. The negative spectral bound has an explicit first-order limit as the penalty
+decreases.
 -/
 
 open Filter Matrix

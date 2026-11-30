@@ -2,17 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Approximation.TetrahedronQuadrature
+import Numlib.Approximation.Quadrature.TetrahedronQuadrature
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TetrahedralNodalSpaces
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TensorPressureMass
 
 /-!
-# Tetrahedral pressure mass and its diagonal
+# Elman, Silvester and Wathen, Chapter 4: Tetrahedral pressure mass and its diagonal
 
-The affine barycentric basis gives the local Gram matrix
-$|K|(I+\mathbf{1}\mathbf{1}^T)/20$. The physical pressure hats on the full
-vertex set yield the global matrix by scatter assembly. The diagonal
-comparison gives the tetrahedral constants of Remark 4.4 of [elman2014finite].
+The affine barycentric basis gives the local Gram matrix $|K|(I+\mathbf{1}\mathbf{1}^T)/20$. The
+physical pressure hats on the full vertex set yield the global matrix by scatter assembly. The
+diagonal comparison gives the tetrahedral constants of Remark 4.4 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter04

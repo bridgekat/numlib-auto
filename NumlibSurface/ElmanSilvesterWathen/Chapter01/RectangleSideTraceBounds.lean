@@ -6,12 +6,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleSideMeans
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ResidualLocalization
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PoissonRectangleExtension
 
-/-! # Scaled side trace estimates for fitted rectangles
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Scaled side trace estimates for fitted rectangles
 
-The physical arclength norm is controlled by the volume norm and the
-normal derivative, with reciprocal and direct factors of the normal
-width. Local smooth density transfers the bound to the Sobolev side
-traces used in residual localization.
+The physical arclength norm is controlled by the volume norm and the normal derivative, with
+reciprocal and direct factors of the normal width. Local smooth density transfers the bound to the
+Sobolev side traces used in residual localization. This material accompanies Chapter 1 of
+[elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

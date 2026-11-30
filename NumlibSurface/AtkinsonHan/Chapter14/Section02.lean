@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Numlib.Analysis.Normed.Module.BestApprox
-import Numlib.Approximation.RidgePolynomial
+import Numlib.Approximation.Polynomial.RidgePolynomial
 import NumlibSurface.AtkinsonHan.Chapter14.Section01
 
 /-!
@@ -23,9 +23,10 @@ $P_n$ onto $\Pi_n^d$ is the sum of the projections onto the components (14.2.12)
 projection of $C(\mathbb{B}_d)$ onto $\Pi_n^d$ satisfies the Lebesgue bound (14.2.13). Example
 14.2.2 gives the Logan–Shepp ridge polynomials as an orthonormal basis of $\mathcal{V}_n^2$.
 
-The orthogonal decomposition is the backbone `Numlib.Approximation.OrthogonalDecomposition` applied
-to the chain $\Pi_0^d \subseteq \Pi_1^d \subseteq \cdots$ inside $L^2(\mu)$, and the integrals of
-the ridge polynomials come from `Numlib.Approximation.RidgePolynomial`.
+The orthogonal decomposition is the backbone
+`Numlib.Approximation.Polynomial.OrthogonalDecomposition` applied to the chain
+$\Pi_0^d \subseteq \Pi_1^d \subseteq \cdots$ inside $L^2(\mu)$, and the integrals of the ridge
+polynomials come from `Numlib.Approximation.Polynomial.RidgePolynomial`.
 
 ## Main definitions
 
@@ -67,12 +68,12 @@ the ridge polynomials come from `Numlib.Approximation.RidgePolynomial`.
 The book gives no proof of Example 14.2.2 and cites Logan and Shepp. Polar coordinates do not prove
 it: $U_n(r \cos \beta)$ has no closed form for $r < 1$, so the angular integral does not separate.
 The proof here uses the chord (Radon) decomposition of the integral over the disk, from the backbone
-`Numlib.Approximation.RidgePolynomial`. It gives $$\int_{\mathbb{B}_2} U_n(x \cdot u_\theta) \,
-U_m(x \cdot u_\psi) \, dx = \delta_{nm} \frac{\pi \, U_n(\cos(\theta - \psi))}{n + 1},$$ hence
-$\varphi_{n,j} \perp \varphi_{m,k}$ for $n \neq m$, and also within a degree at the equispaced
-directions $k \pi / (n + 1)$. The family of degree $n$ is orthonormal. It lies in $\mathcal{V}_n^2$
-because it is orthogonal to the ridge polynomials of every lower degree, which span $\Pi_{n-1}^2$ by
-induction. It spans $\mathcal{V}_n^2$ because $\dim \mathcal{V}_n^2 = n + 1$.
+`Numlib.Approximation.Polynomial.RidgePolynomial`. It gives $$\int_{\mathbb{B}_2} U_n(x \cdot
+u_\theta) \, U_m(x \cdot u_\psi) \, dx = \delta_{nm} \frac{\pi \, U_n(\cos(\theta - \psi))}{n +
+1},$$ hence $\varphi_{n,j} \perp \varphi_{m,k}$ for $n \neq m$, and also within a degree at the
+equispaced directions $k \pi / (n + 1)$. The family of degree $n$ is orthonormal. It lies in
+$\mathcal{V}_n^2$ because it is orthogonal to the ridge polynomials of every lower degree, which
+span $\Pi_{n-1}^2$ by induction. It spans $\mathcal{V}_n^2$ because $\dim \mathcal{V}_n^2 = n + 1$.
 
 ## Implementation notes
 
@@ -96,9 +97,9 @@ induction. It spans $\mathcal{V}_n^2$ because $\dim \mathcal{V}_n^2 = n + 1$.
   $B_{n,j}$, $C_{n,j}$ in the recursion. The theorem states the membership of $x_j \varphi$ in
   $\mathcal{V}_{n-1}^d + \mathcal{V}_n^d + \mathcal{V}_{n+1}^d$ and the uniqueness of the three
   components. See `AtkinsonHan.Chapter14.theorem_14_2_3`.
-* **Exercise 14.2.1** (partial translation). The formalized identity moves coordinate
-  multiplication between the two arguments of the inner product. The exercise asks for the
-  resulting matrix formulas (14.2.8)–(14.2.10).
+* **Exercise 14.2.1** (partial translation). The formalized identity moves coordinate multiplication
+  between the two arguments of the inner product. The exercise asks for the resulting matrix
+  formulas (14.2.8)–(14.2.10).
 * **(14.2.13)** (generalization). The book states the bound on $C(\mathbb{B}_d)$. It holds on $C(D)$
   for every compact $D \subseteq \mathbb{R}^d$. See `AtkinsonHan.Chapter14.equation_14_2_13`.
 
@@ -441,8 +442,8 @@ section Ridge
 open scoped Real
 
 /-- The closed unit ball $\mathbb{B}_2$ of the plane is the closed unit disk `Quadrature.unitDisk`
-of `Numlib.Approximation.DiskQuadrature`, on which the chord decomposition of the integral is
-proved. -/
+of `Numlib.Approximation.Quadrature.DiskQuadrature`, on which the chord decomposition of the
+integral is proved. -/
 theorem unitBall_two_eq_unitDisk : unitBall 2 = Quadrature.unitDisk := by
   ext x
   simp [unitBall, Quadrature.unitDisk, Fin.sum_univ_two]

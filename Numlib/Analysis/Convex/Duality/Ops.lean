@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Duality.Conjugate
 import Numlib.Analysis.Convex.Duality.Support
-import Numlib.Analysis.Convex.Homogenize
+import Numlib.Analysis.Convex.Set.Homogenize
 import Numlib.Analysis.Convex.Operations.Hull
 import Numlib.Analysis.Convex.Operations.Image
 import Numlib.Analysis.Convex.Operations.InfConv

@@ -15,8 +15,8 @@ This module collects the formalization of Chapter 12 of [golub2013matrix]: linea
 displacement structure (§12.1), semiseparable and quasiseparable matrices (§12.2), Kronecker product
 computations and the nearest Kronecker product (§12.3), tensor unfoldings and contractions (§12.4),
 and tensor decompositions such as the higher-order SVD, the Tucker and CP decompositions and tensor
-trains (§12.5). The proofs use `Numlib.LinearAlgebra.Matrix.Displacement`,
-`Numlib.LinearAlgebra.Matrix.Semiseparable`, `Numlib.LinearAlgebra.Matrix.KroneckerApprox`,
+trains (§12.5). The proofs use `Numlib.LinearAlgebra.Matrix.Special.Displacement`,
+`Numlib.LinearAlgebra.Matrix.Special.Semiseparable`, `Numlib.LinearAlgebra.Matrix.KroneckerApprox`,
 `Numlib.LinearAlgebra.Matrix.Kronecker` and the modules under `Numlib.LinearAlgebra.Tensor`. The
 module imports the section modules and declares nothing.
 

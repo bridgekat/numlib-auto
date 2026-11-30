@@ -2,11 +2,11 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.Hessenberg
+import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
-import Numlib.Stationary.Block
-import Numlib.Stationary.Splitting
-import Numlib.Stationary.Sweep
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Block
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Sweep
 import NumlibSurface.SaadSparse.Common
 
 /-!
@@ -25,7 +25,9 @@ non-overlapping blocks. The blocks are the fibres of a labelling
 $\pi : \{1, \dots, n\} \to \{1, \dots, p\}$, and $D$, $E$, $F$ have block analogues. One block
 Jacobi sweep is one step of the additive projection process over the blocks, and one block
 Gauss–Seidel sweep is one sweep of the multiplicative projection process, as in §5.4. The proofs
-specialize `Numlib.Stationary.Splitting`, `Numlib.Stationary.Sweep` and `Numlib.Stationary.Block`.
+specialize `Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Sweep` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Block`.
 
 ## Main definitions
 
@@ -95,24 +97,24 @@ specialize `Numlib.Stationary.Splitting`, `Numlib.Stationary.Sweep` and `Numlib.
 ## Deviations from the source
 
 * **Correction.** Equation (4.3) prints the residual of the completed iterate. The coordinate
-  equation of `SaadSparse.Chapter04.jacobiStep_spec` uses the new value in coordinate $i$ and
-  the old values elsewhere, as in (4.4).
+  equation of `SaadSparse.Chapter04.jacobiStep_spec` uses the new value in coordinate $i$ and the
+  old values elsewhere, as in (4.4).
 * **Reading.** The source assumes nonzero diagonal entries. Scalar division totalizes
   `SaadSparse.Chapter04.jacobiStep` at zeros. Matrix inversion totalizes
   `SaadSparse.Chapter04.gsStep`, `SaadSparse.Chapter04.backwardGsStep`,
   `SaadSparse.Chapter04.symmetricGsStep`, `SaadSparse.Chapter04.sorStep`,
   `SaadSparse.Chapter04.backwardSORStep`, `SaadSparse.Chapter04.ssorStep`,
-  `SaadSparse.Chapter04.sorStep_one`, `SaadSparse.Chapter04.G_ssor`,
-  `SaadSparse.Chapter04.f_ssor` and `SaadSparse.Chapter04.ssorStep_eq_affine`.
+  `SaadSparse.Chapter04.sorStep_one`, `SaadSparse.Chapter04.G_ssor`, `SaadSparse.Chapter04.f_ssor`
+  and `SaadSparse.Chapter04.ssorStep_eq_affine`.
 * **Reading.** The forward and backward SOR equation specifications
-  `SaadSparse.Chapter04.sorStep_spec` and `SaadSparse.Chapter04.backwardSORStep_spec`
-  exclude $\omega=0$ even though (4.12) and its backward analogue give the identity sweep there.
-  The preconditioners `SaadSparse.Chapter04.M_sor` and `SaadSparse.Chapter04.M_ssor` totalize
+  `SaadSparse.Chapter04.sorStep_spec` and `SaadSparse.Chapter04.backwardSORStep_spec` exclude
+  $\omega=0$ even though (4.12) and its backward analogue give the identity sweep there. The
+  preconditioners `SaadSparse.Chapter04.M_sor` and `SaadSparse.Chapter04.M_ssor` totalize
   reciprocals at the undefined parameters in (4.26)–(4.27), and SSOR totalizes the inverse of $D$.
 * **Reading.** The block sweeps `SaadSparse.Chapter04.blockJacobiStep` and
-  `SaadSparse.Chapter04.blockGaussSeidelStep` use disjoint blocks and totalized inverses.
-  Jacobi assembles corrections from every block as in (4.17). Line 4 of Algorithm 4.1 literally
-  assigns the full iterate anew at each block. The restricted block scope also applies to
+  `SaadSparse.Chapter04.blockGaussSeidelStep` use disjoint blocks and totalized inverses. Jacobi
+  assembles corrections from every block as in (4.17). Line 4 of Algorithm 4.1 literally assigns the
+  full iterate anew at each block. The restricted block scope also applies to
   `SaadSparse.Chapter04.equation_4_17`, `SaadSparse.Chapter04.blockJacobiStep_eq`,
   `SaadSparse.Chapter04.blockGaussSeidelStep_eq`,
   `SaadSparse.Chapter04.blockJacobiStep_eq_additiveStep` and

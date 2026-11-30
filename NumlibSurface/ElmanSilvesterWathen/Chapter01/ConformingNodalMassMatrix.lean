@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 
-/-! # Mass matrices on homogeneous conforming nodal spaces -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Mass matrices on homogeneous conforming nodal spaces
+
+This module accompanies Chapter 1 of [elman2014finite]. View a homogeneous finite element basis as a
+basis of its image in $H^1$.
+-/
 
 namespace ElmanSilvesterWathen.Chapter01
 

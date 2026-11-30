@@ -9,7 +9,7 @@ Natural home: `Mathlib.Analysis.InnerProductSpace` beside the least-squares mate
 -/
 import Mathlib.Analysis.Convex.Extrema
 import Numlib.LinearAlgebra.Matrix.LeastSquares.Regularized
-import Numlib.LinearAlgebra.Matrix.QR
+import Numlib.LinearAlgebra.Matrix.Decomposition.QR
 
 /-!
 # Constrained least squares

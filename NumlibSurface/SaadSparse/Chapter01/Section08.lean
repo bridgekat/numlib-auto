@@ -10,10 +10,10 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Numlib.Analysis.Normed.Module.NormEquivalence
 import Numlib.LinearAlgebra.Eigenspace.Spectral
 import Numlib.LinearAlgebra.Matrix.Complexify
-import Numlib.LinearAlgebra.Matrix.Jordan
-import Numlib.LinearAlgebra.Matrix.RealSchur
-import Numlib.LinearAlgebra.Matrix.Schur
-import Numlib.LinearAlgebra.Matrix.Similar
+import Numlib.LinearAlgebra.Matrix.Spectrum.Jordan
+import Numlib.LinearAlgebra.Matrix.Decomposition.RealSchur
+import Numlib.LinearAlgebra.Matrix.Decomposition.Schur
+import Numlib.LinearAlgebra.Matrix.Spectrum.Similar
 
 /-!
 # Saad, Section 1.8: Canonical forms of matrices
@@ -28,9 +28,9 @@ complex Schur form, the real (quasi-Schur) form, and the three results on powers
 only if $\rho(A) < 1$, the Neumann series $\sum_k A^k$ converges if and only if $\rho(A) < 1$, and
 Gelfand's formula $\|A^k\|^{1/k} \to \rho(A)$.
 
-The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Similar`,
-`Numlib.LinearAlgebra.Matrix.Jordan`, `Numlib.LinearAlgebra.Matrix.Schur`,
-`Numlib.LinearAlgebra.Matrix.RealSchur`, `Numlib.LinearAlgebra.Matrix.Complexify` and
+The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Spectrum.Similar`,
+`Numlib.LinearAlgebra.Matrix.Spectrum.Jordan`, `Numlib.LinearAlgebra.Matrix.Decomposition.Schur`,
+`Numlib.LinearAlgebra.Matrix.Decomposition.RealSchur`, `Numlib.LinearAlgebra.Matrix.Complexify` and
 `Numlib.Analysis.Normed.Module.NormEquivalence`.
 
 ## Main results
@@ -69,16 +69,16 @@ The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Similar`
 
 * Similarity is `Matrix.IsSimilar A B`, which means $B = C^{-1} A C$ for a nonsingular $C$; this is
   the book's $A = X B X^{-1}$ (Definition 1.5) with $X = C$. The backbone module
-  `Numlib.LinearAlgebra.Matrix.Similar` proves that similarity is an equivalence relation, that it
-  transports eigenvectors and preserves the characteristic polynomial (Problem P-1.9), and the
-  criterion for diagonalizability behind Theorem 1.6.
+  `Numlib.LinearAlgebra.Matrix.Spectrum.Similar` proves that similarity is an equivalence relation,
+  that it transports eigenvectors and preserves the characteristic polynomial (Problem P-1.9), and
+  the criterion for diagonalizability behind Theorem 1.6.
 * The vocabulary of multiplicities in the section (algebraic and geometric multiplicity, simple,
   semisimple, defective and derogatory eigenvalues) is Mathlib's `Module.End.eigenspace`,
   `Module.End.maxGenEigenspace` and `Polynomial.rootMultiplicity` of the characteristic polynomial,
   and has no definition here. The index of an eigenvalue $\lambda$ is written out where it is used,
   as the least $k$ at which $\operatorname{Null}((A - \lambda I)^k)$ stops growing.
-* Mathlib has no Jordan form; the backbone module `Numlib.LinearAlgebra.Matrix.Jordan` constructs
-  it. Theorem 1.8 states a block structure and then identifies three numbers in it.
+* Mathlib has no Jordan form; the backbone module `Numlib.LinearAlgebra.Matrix.Spectrum.Jordan`
+  constructs it. Theorem 1.8 states a block structure and then identifies three numbers in it.
   `SaadSparse.Chapter01.theorem_1_8` is the block structure. The identifications are three separate
   statements about a decomposition of that shape, so that a user can use the structure without the
   arithmetic, and the arithmetic without unpacking the structure.
@@ -94,14 +94,14 @@ The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Similar`
 
 ## Deviations from the source
 
-* **Theorem 1.6 and the corollary to Proposition 1.7** (generalization). Both statements also
-  cover real eigenvalues and vectors over the real field. See `SaadSparse.Chapter01.theorem_1_6`
-  and `SaadSparse.Chapter01.diagonalizable_of_injective_eigenvalues`.
-* **Theorem 1.8, the sentence after the block display** (correction). Individual Jordan blocks
-  can have different sizes. The index bounds every block size. See
+* **Theorem 1.6 and the corollary to Proposition 1.7** (generalization). Both statements also cover
+  real eigenvalues and vectors over the real field. See `SaadSparse.Chapter01.theorem_1_6` and
+  `SaadSparse.Chapter01.diagonalizable_of_injective_eigenvalues`.
+* **Theorem 1.8, the sentence after the block display** (correction). Individual Jordan blocks can
+  have different sizes. The index bounds every block size. See
   `SaadSparse.Chapter01.theorem_1_8_index`.
-* **§1.8.3, partial Schur decomposition** (reading). The declaration states invariance of the
-  column span. If $k>n$, the index condition selects all columns. See
+* **§1.8.3, partial Schur decomposition** (reading). The declaration states invariance of the column
+  span. If $k>n$, the index condition selects all columns. See
   `SaadSparse.Chapter01.theorem_1_9_partial`.
 * **§1.8.3, real Schur form** (reading). The declaration asserts the block shape only. See
   `SaadSparse.Chapter01.realSchur`.
@@ -116,8 +116,8 @@ The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Similar`
 
 ## Not formalized
 
-* **§1.8.3, the spectra of the $2 \times 2$ real Schur blocks.** The theorem records only the
-  block sizes and the vanishing entries below the blocks.
+* **§1.8.3, the spectra of the $2 \times 2$ real Schur blocks.** The theorem records only the block
+  sizes and the vanishing entries below the blocks.
 * **Theorem 1.11, the value of the sum.** The surface states summability and nonsingularity
   separately. The real-matrix identity is available as
   `Matrix.hasSum_pow_inv_one_sub_of_complexSpectralRadius_lt_one`.

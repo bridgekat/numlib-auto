@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter03"
-
-[[node]]
-id = "stokesQ1P0CartesianOutletDivergence_transpose_sq_lower"
-source = 'elman2014finite, Remark 3.31, physical outlet divergence'

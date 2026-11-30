@@ -20,8 +20,9 @@ $v_n \in \mathbb{P}_n^0$ (12.38). Since the quadrature is exact on $\mathbb{P}_{
 $(L_n v_n, v_n)_n$ equals $\|v_n'\|_{L^2(-1, 1)}^2$, and this gives the stability estimate after
 (12.38) and the uniqueness of the collocation solution.
 
-The proofs specialize the Gauss–Lobatto quadrature of `Numlib.Approximation.GaussLobatto` and the
-closed-form Gauss–Lobatto weights of `Numlib.Approximation.OrthogonalPolynomial.LegendreBounds`.
+The proofs specialize the Gauss–Lobatto quadrature of `Numlib.Approximation.Quadrature.GaussLobatto`
+and the closed-form Gauss–Lobatto weights of
+`Numlib.Approximation.OrthogonalPolynomial.LegendreBounds`.
 
 ## Main definitions
 
@@ -64,9 +65,9 @@ closed-form Gauss–Lobatto weights of `Numlib.Approximation.OrthogonalPolynomia
 * **Equations (12.36)–(12.38)** (reading). `IsLegendreLobatto` describes the Lobatto rule by
   positivity, endpoints and exactness. `equation_12_37` is a total finite sum for arbitrary real
   data. The weak form and collocation statement use the corrected endpoints $\pm1$.
-* **Section 12.3, stability and uniqueness** (reading). `poincare_poly` specializes (12.16) with
-  an explicit constant and needs only the left endpoint condition. `equation_12_36_unique`
-  proves equality of any two solutions. The source also asserts existence.
+* **Section 12.3, stability and uniqueness** (reading). `poincare_poly` specializes (12.16) with an
+  explicit constant and needs only the left endpoint condition. `equation_12_36_unique` proves
+  equality of any two solutions. The source also asserts existence.
 * **Equation (12.36)** (typo). The source writes the conditions of $\mathbb{P}_n^0$ as
   $p(0) = p(1) = 0$, although the problem is posed on $(-1, 1)$; the conditions are $p(\pm 1) = 0$.
   See `QuarteroniSaccoSaleri.Chapter12.equation_12_36`.

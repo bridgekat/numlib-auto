@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.TaylorSegment
-import Numlib.Approximation.TriangleQuadrature
+import Numlib.Analysis.Calculus.Deriv.TaylorSegment
+import Numlib.Approximation.Quadrature.TriangleQuadrature
 import Numlib.Probability.MonteCarlo
 
 /-!
@@ -22,12 +22,12 @@ The *Monte Carlo method* (Section 9.9.3) writes the integral as $|\Omega|$ times
 approximates it by the sample mean (9.60), and rests on the strong law of large numbers and the
 variance identity (9.61).
 
-The backbone is `Numlib.Approximation.TriangleQuadrature` (the reference triangle
+The backbone is `Numlib.Approximation.Quadrature.TriangleQuadrature` (the reference triangle
 `Quadrature.refTriangle`, the Dirichlet integrals, the rules as `Approximation.IsExactOn
 (volume.restrict refTriangle)`, which is Definition 9.1, and the affine transport
-`Quadrature.isExactOn_affineImage`), `Numlib.Analysis.Calculus.TaylorSegment` (Taylor's theorem
-along a segment, for Property 9.4) and `Numlib.Probability.MonteCarlo`. The reduction formula is
-Fubini's theorem (`MeasureTheory.integral_prod`).
+`Quadrature.isExactOn_affineImage`), `Numlib.Analysis.Calculus.Deriv.TaylorSegment` (Taylor's
+theorem along a segment, for Property 9.4) and `Numlib.Probability.MonteCarlo`. The reduction
+formula is Fubini's theorem (`MeasureTheory.integral_prod`).
 
 ## Main definitions
 
@@ -97,12 +97,12 @@ Fubini's theorem (`MeasureTheory.integral_prod`).
 * **(9.56)** (reading). `QuarteroniSaccoSaleri.Chapter09.equation_9_56` assumes a Lebesgue-
   integrable integrand and allows coincident upper and lower boundary values. The source takes
   strict separation for simplicity.
-* **(9.57)–(9.59)** (generalization). The formulae are weighted sums over arbitrary finite
-  triangle families. Affine maps and area are defined even for degenerate triangles. The change
-  of variables and error statements require nondegeneracy.
+* **(9.57)–(9.59)** (generalization). The formulae are weighted sums over arbitrary finite triangle
+  families. Affine maps and area are defined even for degenerate triangles. The change of variables
+  and error statements require nondegeneracy.
 * **Property 9.4** (precision). `QuarteroniSaccoSaleri.Chapter09.property_9_4_triangle` and
-  `QuarteroniSaccoSaleri.Chapter09.property_9_4` make the constant $2/(n+1)!$ explicit. They use
-  two anchored edge bounds for $h$ and an operator-norm bound on the Fréchet derivative.
+  `QuarteroniSaccoSaleri.Chapter09.property_9_4` make the constant $2/(n+1)!$ explicit. They use two
+  anchored edge bounds for $h$ and an operator-norm bound on the Fréchet derivative.
 * **(9.61)** (generalization). `QuarteroniSaccoSaleri.Chapter09.equation_9_61` allows any common
   sample distribution with the stated second moment and adds a Chebyshev probability estimate.
 * **Property 9.4** (generalization). The statement holds for any finite family of nondegenerate

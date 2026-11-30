@@ -1,5 +1,4 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
-desc = "Basic physical rectangle and nodal trace facts used by the estimator counterexamples."
 
 [[node]]
 id = 'PoissonRectangle.convex_cell'

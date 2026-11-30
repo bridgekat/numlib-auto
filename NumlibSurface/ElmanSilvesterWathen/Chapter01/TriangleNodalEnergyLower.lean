@@ -5,10 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 
 /-!
-# Triangular P1 nodal stiffness bounds
+# Elman, Silvester and Wathen, Chapter 1: Triangular P1 nodal stiffness bounds
 
-The variation of an affine hat across an incident triangle gives a uniform
-positive stiffness diagonal under the minimum-angle condition.
+The variation of an affine hat across an incident triangle gives a uniform positive stiffness
+diagonal under the minimum-angle condition. This material accompanies Chapter 1 of
+[elman2014finite].
 -/
 
 open EuclideanSpace Matrix MeasureTheory Metric SobolevMultiIndex TopologicalSpace

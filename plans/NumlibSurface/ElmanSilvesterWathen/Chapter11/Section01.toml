@@ -85,34 +85,6 @@ id = 'cavity_conductive_state'
 source = 'elman2014finite, Chapter 11 opening, after (11.13)'
 
 [[node]]
-id = 'cavity_small_buoyancy_energy'
-kind = 'theorem'
-source = 'elman2014finite, stability discussion after (11.13)'
-desc = '''
-The vertical conductive and lateral steady branches have exponential decay for regular
-homogeneous perturbations at sufficiently small Rayleigh number. The physical wall ramp
-has an exponential velocity and temperature error bound for regular weak solutions in
-either heating orientation. The one-dimensional heat evolution with the exact
-vertical ramp gives a physical motionless weak trajectory from zero temperature.
-The trajectory has a strong volume L² time derivative at positive times,
-hydrostatic pressure, and exponential convergence to the conductive equilibrium
-at sufficiently small positive Rayleigh number. The lateral thermal trace space
-has a physical mixed heat semigroup with L²-to-H¹ smoothing. Continuous volume
-forcing has a bounded H¹ Duhamel integral, and the terms from the affine wall lift
-give an explicit volume force for a prescribed velocity. The coupled lateral
-ramped trajectory remains open.
-'''
-deps = ["cavity_conductive_state_on_surface", "rectangularCavity_steadyDecay",
-        "rectangularCavity_lateral_steady_exists_exponentialDecay", "cavityRampTemperatureDefect_loads",
-        "rectangularCavity_lateral_ramped_stability",
-        "rectangularCavity_vertical_ramped_stability", "cavityVerticalSlice_exists_isWeak_of_interval",
-        "cavityVerticalTemperature_hasDerivAt",
-        "cavityVerticalSlice_exists_isWeak_of_contDiffOnClosure",
-        "rectangularCavity_vertical_ramped_exists_exponentialDecay",
-        "lateralHeatSemigroup_weakHeat", "lateralHeatDuhamel_spec",
-        "lateralRampHeat_split_iff", "lateralRampHeatDuhamel_norm_le"]
-
-[[node]]
 id = 'example_11_1_1'
 source = 'elman2014finite, Example 11.1.1'
 

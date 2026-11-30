@@ -2,17 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.RegularOpenTriangulation
+import Numlib.Analysis.Sobolev.Boundary.Polygon.RegularOpenTriangulation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.LocallyWeightedPressureTest
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionStokesStability
 
 /-!
-# Enclosed fitted projection stability with variable cell sizes
+# Elman, Silvester and Wathen, Chapter 3: Enclosed fitted projection stability with variable cell sizes
 
-The continuous pressure test and the centered polynomial inverse estimate
-use the same locally weighted gradient. Their combination gives the
-generalized inf-sup bound for (3.135) of [elman2014finite] on fitted
-shape-regular meshes with arbitrary cell sizes.
+The continuous pressure test and the centered polynomial inverse estimate use the same locally
+weighted gradient. Their combination gives the generalized inf-sup bound for (3.135) of
+[elman2014finite] on fitted shape-regular meshes with arbitrary cell sizes.
 -/
 
 open ContinuousLinearMap EuclideanSpace MeasureTheory SobolevMultiIndex TopologicalSpace

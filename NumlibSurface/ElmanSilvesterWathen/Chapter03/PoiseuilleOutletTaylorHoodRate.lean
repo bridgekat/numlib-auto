@@ -8,11 +8,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedTaylorHoodLiftEstimate
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.RectangularQ2Q1Approximation
 
 /-!
-# Mixed Taylor–Hood approximation on fitted rectangular meshes
+# Elman, Silvester and Wathen, Chapter 3: Mixed Taylor–Hood approximation on fitted rectangular meshes
 
-Coercivity and the full-pressure inf–sup bound give the second-order
-gradient and pressure estimate for the mixed problem. The square
-Poiseuille outlet supplies these stability bounds on its fitted meshes.
+Coercivity and the full-pressure inf–sup bound give the second-order gradient and pressure estimate
+for the mixed problem. The square Poiseuille outlet supplies these stability bounds on its fitted
+meshes. This material accompanies Chapter 3 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

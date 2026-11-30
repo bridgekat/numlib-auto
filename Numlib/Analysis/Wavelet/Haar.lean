@@ -8,7 +8,7 @@ import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Numlib.Analysis.InnerProductSpace.OrthonormalSeries
+import Numlib.Analysis.InnerProductSpace.Orthogonality.OrthonormalSeries
 
 /-!
 # The Haar system on $L^2(\mathbb{R})$

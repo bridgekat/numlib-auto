@@ -6,7 +6,7 @@ import Numlib.Analysis.Convex.Duality.Polar
 import Numlib.Analysis.Convex.Duality.SupportRelint
 import Numlib.Analysis.Convex.Polyhedral.Conjugate
 import Numlib.Analysis.Convex.Recession.ConeHull
-import Numlib.Analysis.Convex.RelativeInterior
+import Numlib.Analysis.Convex.Set.RelativeInterior
 import Numlib.Analysis.Convex.Subdifferential.Defs
 
 /-!

@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Variational.Inequality.Basic
-import Numlib.Variational.LaxMilgram
+import Numlib.Analysis.Variational.Inequality.Basic
+import Numlib.Analysis.Variational.Forms.LaxMilgram
 
 /-!
 # Brezis, Section 5.3: The theorems of Stampacchia and Lax–Milgram
@@ -20,8 +20,9 @@ Lax–Milgram theorem: there is a unique $u \in H$ with $a(u, v) = \langle \varp
 $v \in H$ (Corollary 5.8).
 
 Each theorem bundles the continuous form as the backbone's `SesqForm ℝ H` from
-`Numlib.Variational.Forms`, by `Brezis.Chapter05.BilinForm.toSesqForm`, and applies the backbone.
-Stampacchia's theorem uses `existsUnique_isVariationalInequalitySolution_of_isCoercive` and
+`Numlib.Analysis.Variational.Forms.Basic`, by `Brezis.Chapter05.BilinForm.toSesqForm`, and applies
+the backbone. Stampacchia's theorem uses
+`existsUnique_isVariationalInequalitySolution_of_isCoercive` and
 `SesqForm.isMinOn_energy_iff_forall_le`, the Lax–Milgram theorem uses `SesqForm.laxMilgram` and
 `SesqForm.isMinOn_energy_iff`, and the Banach fixed-point theorem is Mathlib's `ContractingWith`.
 
@@ -72,8 +73,8 @@ Stampacchia's theorem uses `existsUnique_isVariationalInequalitySolution_of_isCo
 ## Deviations from the source
 
 * **Bilinear form, continuity and coercivity** (generalization). The definitions allow incomplete
-  inner product spaces. The coercivity bound accepts any real $\alpha$, and the variational
-  theorems require $\alpha>0$. See `Brezis.Chapter05.BilinForm`,
+  inner product spaces. The coercivity bound accepts any real $\alpha$, and the variational theorems
+  require $\alpha>0$. See `Brezis.Chapter05.BilinForm`,
   `Brezis.Chapter05.BilinForm.IsContinuousWith` and `Brezis.Chapter05.BilinForm.IsCoerciveWith`.
 * **Corollary 5.8, symmetric characterization, and Remarks 6–7** (generalization). These results
   apply in incomplete spaces. The derivative formula in Remark 7 also drops coercivity. See

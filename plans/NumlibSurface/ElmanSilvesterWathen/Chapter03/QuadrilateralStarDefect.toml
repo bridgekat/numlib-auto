@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter03'
-
-[[node]]
-id = 'stokesMacroelement_starGraph_defect'
-source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'
-
-[[node]]
-id = 'stokesQuadrilateral_conservativeTransfer_of_starGeometry'
-source = 'elman2014finite, §3.4.1, (3.126)–(3.129)'

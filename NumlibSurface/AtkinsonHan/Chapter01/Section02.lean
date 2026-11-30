@@ -13,8 +13,8 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.Instances.AddCircle.Real
-import Numlib.Analysis.Calculus.ContDiffMapIcc
-import Numlib.Analysis.Fourier.TrigonometricBasis
+import Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc
+import Numlib.Analysis.Fourier.Series.TrigonometricBasis
 import Numlib.Analysis.Sobolev.Interval.Higher
 
 /-!
@@ -35,7 +35,7 @@ The definitions of the section are Mathlib's `Norm`, `Seminorm`, `Metric.ball`, 
 `IsClosed`, `Filter.Tendsto`, `SeqContinuous`, `Dense`, `TopologicalSpace.SeparableSpace`,
 `SchauderBasis`, `CauchySeq` and `CompleteSpace`, and each is restated here under the number of the
 book. The spaces $C^m[a, b]$ and $W^{m,p}(a, b)$ come from the backbone modules
-`Numlib.Analysis.Calculus.ContDiffMapIcc` and `Numlib.Analysis.Sobolev.Interval.Basic`.
+`Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc` and `Numlib.Analysis.Sobolev.Interval.Basic`.
 
 ## Main definitions
 

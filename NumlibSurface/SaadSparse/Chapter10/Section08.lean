@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Numlib.Preconditioner.ILU
+import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ILU
 import NumlibSurface.SaadSparse.Common
 
 /-!
@@ -23,7 +23,7 @@ row of $L$ are pairwise orthogonal. Then the cross terms of $(a_i, a_j)$ vanish,
 with $B = A A^T$ off $P_L$: $L$ is an incomplete Cholesky factor of $B$ for $P_L$. The book states
 the theorem without proof and cites the literature; the proof here is an induction over the rows
 (`SaadSparse.Chapter10.IsICPattern.inner_imgsQ_eq_zero`). Incomplete Cholesky factorizations are
-`Matrix.IsIC` of `Numlib.Preconditioner.ILU`.
+`Matrix.IsIC` of `Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ILU`.
 
 ## Main definitions
 
@@ -59,9 +59,9 @@ the theorem without proof and cites the literature; the proof here is an inducti
   $P_Q = \emptyset$ of Proposition 10.17.
 * The book's "if $l_{ii} = 0$ then Stop" is Lean's $x / 0 = 0$: at a breakdown $q_i = 0$.
 * Section 10.8.1 (CGNE and CGNR with SSOR) constructs no new object: it is the normal equations of
-  `Numlib.Krylov.NormalEquations` with the SSOR splitting of $A A^T$ or $A^T A$. Its only claim,
-  that the methods do not break down because $A^T A$ and $A A^T$ are positive definite for a
-  nonsingular $A$, is `Krylov.adjoint_comp_isSymmetricCoercive`.
+  `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.NormalEquations` with the SSOR splitting of $A A^T$
+  or $A^T A$. Its only claim, that the methods do not break down because $A^T A$ and $A A^T$ are
+  positive definite for a nonsingular $A$, is `Krylov.adjoint_comp_isSymmetricCoercive`.
 
 ## Deviations from the source
 

@@ -6,7 +6,9 @@ import Mathlib.Analysis.InnerProductSpace.NormDet
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.Analysis.Calculus.Rademacher
 
-/-! # The area formula for injective Lipschitz parametrizations -/
+/-!
+# The area formula for injective Lipschitz parametrizations
+-/
 
 open Filter Function Metric Module Set
 open scoped ENNReal Function NNReal Pointwise Topology

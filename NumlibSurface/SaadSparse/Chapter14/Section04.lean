@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Order.Sum.Order
-import Numlib.DomainDecomposition.Schur
-import Numlib.Preconditioner.ILU
+import Numlib.NumericalAnalysis.PDE.DomainDecomposition.Schur
+import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ILU
 import NumlibSurface.SaadSparse.Chapter14.Section02
 
 /-!
@@ -18,7 +18,7 @@ restricts a vector to its interface block. The matrix $A$ itself, used as a prec
 induces the Schur complement $S$. Proposition 14.10 states that if $M_A = L_A U_A$ is factored with
 block triangular factors, as an ILU factorization is in the ordering that lists the interface
 variables last, then $M_S = L_S U_S$ with $L_S = R_y L_A R_y^T$ and $U_S = R_y U_A R_y^T$. The
-proofs specialize `Numlib.DomainDecomposition.Schur`.
+proofs specialize `Numlib.NumericalAnalysis.PDE.DomainDecomposition.Schur`.
 
 Section 14.4.2 describes probing. The matrix $S$ is dense, but its entries decay away from the
 diagonal, so it is replaced by a tridiagonal matrix $T$ that is recovered from three matrix–vector

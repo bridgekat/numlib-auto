@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.LinearAlgebra.Matrix.IsDiag
-import Numlib.Eigen.MinMax
-import Numlib.Eigen.Normal
-import Numlib.Eigen.NumericalRange
+import Numlib.Analysis.Normed.Operator.Spectrum.MinMax
+import Numlib.Analysis.Normed.Operator.Spectrum.Normal
+import Numlib.Analysis.Normed.Operator.Spectrum.NumericalRange
 import NumlibSurface.SaadSparse.Common
 
 /-!
@@ -26,8 +26,10 @@ for a normal matrix, the chain $\rho(A) \le \nu(A) \le \|A\|_2$, and the power i
 $\nu(A^k) \le \nu(A)^k$. For a Hermitian matrix it proves that the eigenvalues are real, the
 spectral theorem, and the min–max characterizations of the eigenvalues
 $\lambda_1 \ge \dots \ge \lambda_n$ by Rayleigh quotients. The proofs specialize the backbone
-modules `Numlib.Eigen.Normal`, `Numlib.Eigen.NumericalRange` and `Numlib.Eigen.MinMax`, and
-Mathlib's `Matrix.IsHermitian.spectral_theorem`.
+modules `Numlib.Analysis.Normed.Operator.Spectrum.Normal`,
+`Numlib.Analysis.Normed.Operator.Spectrum.NumericalRange` and
+`Numlib.Analysis.Normed.Operator.Spectrum.MinMax`, and Mathlib's
+`Matrix.IsHermitian.spectral_theorem`.
 
 ## Main definitions
 
@@ -110,18 +112,18 @@ Mathlib's `Matrix.IsHermitian.spectral_theorem`.
 
 ## Deviations from the source
 
-* **Lemma 1.13** (reading). The declaration gives the upper triangular case used in the proof.
-  See `SaadSparse.Chapter01.lemma_1_13`.
-* **Equation (1.33)** (reading). The book defines the Rayleigh quotient at nonzero vectors. The
-  Lean function extends it by zero at the zero vector. See `SaadSparse.Chapter01.rayleigh`.
+* **Lemma 1.13** (reading). The declaration gives the upper triangular case used in the proof. See
+  `SaadSparse.Chapter01.lemma_1_13`.
+* **Equation (1.33)** (reading). The book defines the Rayleigh quotient at nonzero vectors. The Lean
+  function extends it by zero at the zero vector. See `SaadSparse.Chapter01.rayleigh`.
 * **§1.9.1, the numerical radius** (correction). The disk in the geometric description must be
   centered at zero, as required by the printed formula. See `SaadSparse.Chapter01.numericalRadius`.
-* **Equation (1.36)** (reading). The declaration takes the exponent to be a positive integer.
-  See `SaadSparse.Chapter01.equation_1_36`.
-* **Equations (1.37) and (1.39)** (reading). The variational identities use infima and suprema.
-  See `SaadSparse.Chapter01.theorem_1_21`.
-* **Theorems 1.19–1.22 and Equations (1.38) and (1.40)** (generalization). The Hermitian
-  statements also cover real symmetric matrices. See `SaadSparse.Chapter01.theorem_1_19`,
+* **Equation (1.36)** (reading). The declaration takes the exponent to be a positive integer. See
+  `SaadSparse.Chapter01.equation_1_36`.
+* **Equations (1.37) and (1.39)** (reading). The variational identities use infima and suprema. See
+  `SaadSparse.Chapter01.theorem_1_21`.
+* **Theorems 1.19–1.22 and Equations (1.38) and (1.40)** (generalization). The Hermitian statements
+  also cover real symmetric matrices. See `SaadSparse.Chapter01.theorem_1_19`,
   `SaadSparse.Chapter01.theorem_1_20`, `SaadSparse.Chapter01.theorem_1_21`,
   `SaadSparse.Chapter01.theorem_1_22`, `SaadSparse.Chapter01.equation_1_38`, and
   `SaadSparse.Chapter01.equation_1_40`.

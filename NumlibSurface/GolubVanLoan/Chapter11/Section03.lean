@@ -4,14 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.OperatorNorm
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.Eigen.Sturm
-import Numlib.Krylov.CG
-import Numlib.Krylov.Convergence.CG
-import Numlib.Krylov.Hessenberg
-import Numlib.Krylov.NormalEquations
-import Numlib.Krylov.Singular
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Sturm
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.NormalEquations
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular
 import Numlib.LinearAlgebra.Matrix.LU
-import Numlib.Projection.OneDimensional
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.OneDimensional
 import NumlibSurface.GolubVanLoan.Chapter01.Section01
 import NumlibSurface.GolubVanLoan.Chapter01.Section02
 import NumlibSurface.GolubVanLoan.Chapter04.Section03
@@ -35,9 +35,13 @@ on the normal equations (CGNR and CGNE, Figure 11.3.1). The grade $k_*$ of $r_0 
 dimension of $\operatorname{span}\{A^ir_0 : i \ge 0\}$, the smallest $A$-invariant subspace that
 contains $r_0$; exact CG reaches $x_*$ after $k_*$ steps.
 
-The proofs specialize the backbone modules `Numlib.Krylov.CG`, `Numlib.Krylov.Lanczos`,
-`Numlib.Krylov.Arnoldi`, `Numlib.Krylov.Hessenberg`, `Numlib.Krylov.NormalEquations`,
-`Numlib.Krylov.Convergence.CG`, `Numlib.Projection.OneDimensional` and
+The proofs specialize the backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.NormalEquations`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Projection.OneDimensional` and
 `Numlib.Analysis.InnerProductSpace.Energy`, and the programs reuse Algorithms 1.1.1–1.1.3, Algorithm
 4.3.6 and Algorithm 10.1.1.
 
@@ -194,22 +198,21 @@ The proofs specialize the backbone modules `Numlib.Krylov.CG`, `Numlib.Krylov.La
 
 ## Deviations from the source
 
-* **Equation (11.3.24)** (typo). The numerator is $p_{k-1}^TAg_{k-1}$, with a transpose missing
-  in print. See `GolubVanLoan.Chapter11.equation_11_3_24`.
-* **Algorithms 11.3.2–11.3.3 and (11.3.26)** (reading). The programs have bounded fuel. The
-  returned iterate may already solve the system before a subsequent pass records the failed loop
-  test. See `GolubVanLoan.Chapter11.algorithm_11_3_2_spec`,
-  `GolubVanLoan.Chapter11.algorithm_11_3_3_spec`, and `GolubVanLoan.Chapter11.equation_11_3_26`.
+* **Equation (11.3.24)** (typo). The numerator is $p_{k-1}^TAg_{k-1}$, with a transpose missing in
+  print. See `GolubVanLoan.Chapter11.equation_11_3_24`.
+* **Algorithms 11.3.2–11.3.3 and (11.3.26)** (reading). The programs have bounded fuel. The returned
+  iterate may already solve the system before a subsequent pass records the failed loop test. See
+  `GolubVanLoan.Chapter11.algorithm_11_3_2_spec`, `GolubVanLoan.Chapter11.algorithm_11_3_3_spec`,
+  and `GolubVanLoan.Chapter11.equation_11_3_26`.
 * **Equation (11.3.28), CGNR and CGNE** (generalization). The rectangular CGNR criterion assumes
   full column rank. The rectangular CGNE criterion assumes full row rank and a consistent right-
   hand side, with $x_0=A^Ty_0$. See `GolubVanLoan.Chapter11.cgnr_isMinResidual_of_injective` and
   `GolubVanLoan.Chapter11.cgne_isMinError_of_injective_transpose`.
 * **Algorithm 11.3.1** (reading). Exact termination at a sufficient finite fuel budget requires
   positive tolerance. See `GolubVanLoan.Chapter11.algorithm_11_3_1_spec`.
-* **Equations (11.3.10)–(11.3.11) and the Krylov argument** (correction). The subspace contains
-  the affine displacement $x_k-x_0$ and the gradient $g_k=g_0+A(x_k-x_0)$. Nested spaces may
-  repeat. See `GolubVanLoan.Chapter11.equation_11_3_11` and
-  `GolubVanLoan.Chapter11.gradient_mem_krylov`.
+* **Equations (11.3.10)–(11.3.11) and the Krylov argument** (correction). The subspace contains the
+  affine displacement $x_k-x_0$ and the gradient $g_k=g_0+A(x_k-x_0)$. Nested spaces may repeat. See
+  `GolubVanLoan.Chapter11.equation_11_3_11` and `GolubVanLoan.Chapter11.gradient_mem_krylov`.
 * **Corollary 11.3.2** (generalization). The source assumes that $D$ is symmetric and that $r < n$;
   neither is needed. See `GolubVanLoan.Chapter11.corollary_11_3_2`.
 * **Equation (11.3.14)** (correction). The source prints $x_k = Q_ky_k$, which holds only for

@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Fourier.SineCosineTransform
-import Numlib.FloatingPoint.Program
-import Numlib.LinearAlgebra.Matrix.Displacement
+import Numlib.Analysis.Fourier.Transform.SineCosineTransform
+import Numlib.NumericalAnalysis.FloatingPoint.Program
+import Numlib.LinearAlgebra.Matrix.Special.Displacement
 import NumlibSurface.GolubVanLoan.Chapter01.Section02
 import NumlibSurface.GolubVanLoan.Chapter03.Section02
 import NumlibSurface.GolubVanLoan.Chapter07.Section01
@@ -26,11 +26,11 @@ their conversion to Cauchy-like form by diagonalization of $F$ and $G$ (§12.1.8
 eigensystems (12.1.12)–(12.1.13) of the corner matrices $Y_{0,0}$ and $Y_{1,1}$, which the sine and
 cosine transforms give.
 
-The proofs specialize `Numlib.LinearAlgebra.Matrix.Displacement`, which is built on the Sylvester
-operator `Matrix.sylvesterMap` of `Numlib.LinearAlgebra.Matrix.Sylvester`, and
-`Numlib.Analysis.Fourier.SineCosineTransform`. The existence of the LU factorization comes from
-Theorem 3.2.1 (`GolubVanLoan.Chapter03.theorem_3_2_1`), and the spectra of Sylvester operators from
-Lemma 7.1.5 (`GolubVanLoan.Chapter07.lemma_7_1_5`).
+The proofs specialize `Numlib.LinearAlgebra.Matrix.Special.Displacement`, which is built on the
+Sylvester operator `Matrix.sylvesterMap` of `Numlib.LinearAlgebra.Matrix.Spectrum.Sylvester`, and
+`Numlib.Analysis.Fourier.Transform.SineCosineTransform`. The existence of the LU factorization comes
+from Theorem 3.2.1 (`GolubVanLoan.Chapter03.theorem_3_2_1`), and the spectra of Sylvester operators
+from Lemma 7.1.5 (`GolubVanLoan.Chapter07.lemma_7_1_5`).
 
 ## Main definitions
 
@@ -124,8 +124,8 @@ Lemma 7.1.5 (`GolubVanLoan.Chapter07.lemma_7_1_5`).
 
 * **Theorem 12.1.1, rank bound** (generalization). The rank inequality holds without spectral
   separation. See `GolubVanLoan.Chapter12.theorem_12_1_1_b`.
-* **Algorithm 12.1.2** (correction). Pivoting selects a first-column entry of maximal modulus.
-  The signed maximum printed in the source can be zero for nonsingular $A$. See
+* **Algorithm 12.1.2** (correction). Pivoting selects a first-column entry of maximal modulus. The
+  signed maximum printed in the source can be zero for nonsingular $A$. See
   `GolubVanLoan.Chapter12.algorithm_12_1_2`.
 * **Equation (12.1.3)** (generalization). The source defines the displacement rank only for a
   nonsingular Sylvester operator. The generators exist without this assumption. See

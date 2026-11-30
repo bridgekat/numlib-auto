@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Sobolev.Interval
-import Numlib.FiniteDifference.BoundaryValue
+import Numlib.NumericalAnalysis.FiniteDifference.BoundaryValue
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter12.Section01
 
 /-!
@@ -25,8 +25,8 @@ the nodal error with order $h^2$. Section 12.2.3 treats the problem $-(\alpha u'
 with variable coefficients, and the discretization of a Neumann or Robin condition by mirror
 imaging.
 
-The proofs specialize `Numlib.FiniteDifference.BoundaryValue`, and the Poincaré inequality (12.16)
-specializes `Numlib.Analysis.Sobolev.Interval`.
+The proofs specialize `Numlib.NumericalAnalysis.FiniteDifference.BoundaryValue`, and the Poincaré
+inequality (12.16) specializes `Numlib.Analysis.Sobolev.Interval`.
 
 ## Main definitions
 
@@ -96,10 +96,11 @@ specializes `Numlib.Analysis.Sobolev.Interval`.
 ## Conventions
 
 * The source counts $n$ subintervals, so there are $n - 1$ interior nodes. The backbone
-  `Numlib.FiniteDifference.BoundaryValue` counts the interior nodes. The Lean statements therefore
-  use $N = n - 1$ interior nodes, the grid `FiniteDifference.uniformGrid 0 1 N : Fin (N + 2) → ℝ`
-  with the nodes $x_0, \dots, x_n$, and the mesh size `QuarteroniSaccoSaleri.Chapter12.meshSize N`
-  $= 1/(N + 1)$. The prose uses $n$, as the source does.
+  `Numlib.NumericalAnalysis.FiniteDifference.BoundaryValue` counts the interior nodes. The Lean
+  statements therefore use $N = n - 1$ interior nodes, the grid `FiniteDifference.uniformGrid 0 1 N
+  : Fin (N + 2) → ℝ` with the nodes $x_0, \dots, x_n$, and the mesh size
+  `QuarteroniSaccoSaleri.Chapter12.meshSize N` $= 1/(N + 1)$. The prose uses $n$, as the source
+  does.
 * A grid function is `Fin (N + 2) → ℝ`, its values $v_0, \dots, v_n$ at all nodes. A function on the
   interior nodes is `Fin N → ℝ`, where the index `j` stands for the node $x_{j+1}$.
 * The space $V_h^0$ of grid functions with $v_0 = v_n = 0$ is `FiniteDifference.gridZero N`. The
@@ -117,27 +118,27 @@ specializes `Numlib.Analysis.Sobolev.Interval`.
 ## Implementation notes
 
 * The name of `FiniteDifference.discreteL2Norm` avoids `FiniteDifference.discreteNorm`, which is the
-  $\ell^p$ mesh norm of `Numlib.FiniteDifference.Stencil`.
+  $\ell^p$ mesh norm of `Numlib.NumericalAnalysis.FiniteDifference.Stencil`.
 
 ## Deviations from the source
 
 * **Section 12.2, grid and discrete scheme** (generalization). The grid size is indexed by the
   number of interior nodes, with $N=0$ allowed. The matrix statements and estimates also cover a
-  grid with only the endpoints. Interior vectors are extended by zero when they enter the
-  discrete scalar product.
-* **Remarks 12.1–12.3 and Exercise 12.5** (reading). The Poincaré inequalities use
-  $(b-a)/\sqrt{2}$ and include an $L^2$ primitive based at the left endpoint. `remark_12_2`
-  assumes $C^3$ on the closed interval with a Lipschitz third derivative on its interior. The
-  remainder sum in (12.21) would carry a minus sign with the stencil of (12.18). The proof of
-  Exercise 12.5 uses two linear kernels consistent with the centered second difference, in place
-  of the printed difference of squared kernels.
+  grid with only the endpoints. Interior vectors are extended by zero when they enter the discrete
+  scalar product.
+* **Remarks 12.1–12.3 and Exercise 12.5** (reading). The Poincaré inequalities use $(b-a)/\sqrt{2}$
+  and include an $L^2$ primitive based at the left endpoint. `remark_12_2` assumes $C^3$ on the
+  closed interval with a Lipschitz third derivative on its interior. The remainder sum in (12.21)
+  would carry a minus sign with the stencil of (12.18). The proof of Exercise 12.5 uses two linear
+  kernels consistent with the centered second difference, in place of the printed difference of
+  squared kernels.
 * **Equations (12.25)–(12.28)** (reading). The inverse acts on interior data. `equation_12_28`
-  bounds any homogeneous-boundary grid function by the maximum norm of its interior discrete
-  image. The error estimates also accept explicit derivative bounds.
+  bounds any homogeneous-boundary grid function by the maximum norm of its interior discrete image.
+  The error estimates also accept explicit derivative bounds.
 * **Equations (12.31)–(12.35)** (reading). The scheme and matrix properties depend on sampled
-  coefficient values. `equation_12_34` uses the $n-2$ internal faces in its off-diagonal, while
-  the printed vector $\mathbf a$ lists both boundary faces too. `equation_12_35` encodes the
-  boundary row after eliminating the ghost flux.
+  coefficient values. `equation_12_34` uses the $n-2$ internal faces in its off-diagonal, while the
+  printed vector $\mathbf a$ lists both boundary faces too. `equation_12_35` encodes the boundary
+  row after eliminating the ghost flux.
 * **Exercise 12.11** (reading). `exercise_12_11` and `exercise_12_11_apply` follow the displayed
   solution $L_h\circ L_h$, which approximates $+u$. The exercise names $-u$.
 * **Remark 12.1, equation (12.16)** (generalization). The source states the Poincaré inequality for
@@ -153,8 +154,8 @@ specializes `Numlib.Analysis.Sobolev.Interval`.
   lack a minus sign. See `QuarteroniSaccoSaleri.Chapter12.equation_12_34`.
 * **Exercise 12.10** (reading). The two printed conditions lack primes on the terms with $\mu_j$.
   The Lean predicate encodes the two displayed solution rows. The left row's signs correspond to
-  using the outward derivative $-u'(0)$ there. The formulas involve division by $\mu_0$ and
-  $\mu_1$ and are totalized in Lean. See `QuarteroniSaccoSaleri.Chapter12.exercise_12_10`.
+  using the outward derivative $-u'(0)$ there. The formulas involve division by $\mu_0$ and $\mu_1$
+  and are totalized in Lean. See `QuarteroniSaccoSaleri.Chapter12.exercise_12_10`.
 
 ## Not formalized
 

@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.l2Space
-import Numlib.Analysis.Fourier.TrigonometricBasis
-import Numlib.Analysis.InnerProductSpace.ConvexProjection
+import Numlib.Analysis.Fourier.Series.TrigonometricBasis
+import Numlib.Analysis.InnerProductSpace.Projection.ConvexProjection
 import Numlib.Analysis.Normed.Module.BestApprox
 import Numlib.Approximation.OrthogonalPolynomial
 import NumlibSurface.AtkinsonHan.Chapter03.Section03
@@ -26,9 +26,9 @@ The two examples of the section are least squares approximation by Legendre poly
 $L^2(-1, 1)$ and by trigonometric polynomials in $L^2(0, 2\pi)$. In both cases the orthonormal
 family is complete, so the truncated expansion converges to $u$. The proofs specialize the metric
 projection of `Numlib.Analysis.Normed.Module.BestApprox`, its Hilbert space theory in
-`Numlib.Analysis.InnerProductSpace.ConvexProjection`, the Hilbert basis of orthogonal polynomials in
-`Numlib.Approximation.OrthogonalPolynomial` and the real trigonometric system of
-`Numlib.Analysis.Fourier.TrigonometricBasis`.
+`Numlib.Analysis.InnerProductSpace.Projection.ConvexProjection`, the Hilbert basis of orthogonal
+polynomials in `Numlib.Approximation.OrthogonalPolynomial` and the real trigonometric system of
+`Numlib.Analysis.Fourier.Series.TrigonometricBasis`.
 
 ## Main definitions
 
@@ -98,12 +98,12 @@ projection of `Numlib.Analysis.Normed.Module.BestApprox`, its Hilbert space theo
   inequalities for any two best approximations from a convex set, with no completeness of the space.
 * **Corollary 3.4.2 and Theorem 3.4.5** (reading and correction). Uniqueness is conditional on
   existence. The finite-dimensional existence theorem explicitly requires a nonempty set.
-* **Projection after Theorem 3.4.3** (reading). The map also works with arbitrary sets, by
-  choosing a minimizer when one exists and defaulting to its input otherwise.
-* **Expansion after (3.4.6)** (generalization). The unordered expansion allows arbitrary
-  index types and complex spaces.
-* **Example 3.4.9** (reading). Probability Haar measure changes the $L^2$ normalization and
-  the orthonormal coefficients, while the partial sums describe the same approximant.
+* **Projection after Theorem 3.4.3** (reading). The map also works with arbitrary sets, by choosing
+  a minimizer when one exists and defaulting to its input otherwise.
+* **Expansion after (3.4.6)** (generalization). The unordered expansion allows arbitrary index types
+  and complex spaces.
+* **Example 3.4.9** (reading). Probability Haar measure changes the $L^2$ normalization and the
+  orthonormal coefficients, while the partial sums describe the same approximant.
 -/
 
 open Filter Topology

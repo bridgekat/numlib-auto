@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1PressureRows
 
-/-! # Pressure-divergence rows of the triangular Taylor–Hood edge test -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Pressure-divergence rows of the triangular Taylor–Hood edge test
+
+This module accompanies Chapter 3 of [elman2014finite]. The physical barycentric function of a
+vertex on the affine triangle.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

@@ -5,10 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleSideMeans
 
 /-!
-# Nodal averaging on fitted rectangles
+# Elman, Silvester and Wathen, Chapter 1: Nodal averaging on fitted rectangles
 
-Choose one incident cell for each free vertex and use its volume mean.
-Zero nodal data on the essential sides give the homogeneous trace.
+Choose one incident cell for each free vertex and use its volume mean. Zero nodal data on the
+essential sides give the homogeneous trace. This material accompanies Chapter 1 of
+[elman2014finite].
 -/
 
 open EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace

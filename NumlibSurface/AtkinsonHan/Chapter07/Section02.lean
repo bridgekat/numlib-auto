@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Numlib.Analysis.InnerProductSpace.NormPow
-import Numlib.Analysis.Sobolev.Boundary.GraphMeasure
-import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
-import Numlib.Analysis.Sobolev.EmbeddingDomain
-import Numlib.Analysis.Sobolev.RemovableSingularity
+import Numlib.Analysis.InnerProductSpace.Calculus.NormPow
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.GraphMeasure
+import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
+import Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain
+import Numlib.Analysis.Sobolev.WeakDeriv.RemovableSingularity
 import Numlib.Analysis.Sobolev.Slobodeckij
 import NumlibSurface.AtkinsonHan.Chapter07.Section01
 
@@ -31,10 +31,11 @@ Definition 7.2.1, at the start of the section, is the regularity of the boundary
 a domain $\Omega \subseteq \mathbb{R}^{d+1}$.
 
 The proofs specialize the backbone modules `Numlib.Analysis.Sobolev.Domain`,
-`Numlib.Analysis.Sobolev.MultiIndex`, `Numlib.Analysis.Sobolev.Space`,
-`Numlib.Analysis.Sobolev.Slobodeckij`, `Numlib.Analysis.Sobolev.RemovableSingularity`,
-`Numlib.Analysis.InnerProductSpace.NormPow`, `Numlib.Analysis.Sobolev.Boundary.PolygonTrace` and
-`Numlib.Analysis.Sobolev.Boundary.GraphMeasure`.
+`Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex`, `Numlib.Analysis.Sobolev.Space`,
+`Numlib.Analysis.Sobolev.Slobodeckij`, `Numlib.Analysis.Sobolev.WeakDeriv.RemovableSingularity`,
+`Numlib.Analysis.InnerProductSpace.Calculus.NormPow`,
+`Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace` and
+`Numlib.Analysis.Sobolev.Boundary.Lipschitz.GraphMeasure`.
 
 ## Main definitions
 
@@ -162,19 +163,18 @@ extends continuously by $0$.
 * Examples 7.2.7 and 7.2.8 are stated on a plane domain $\Omega$ with a triangulation
   `𝒯 : Triangulation Ω`. The sub-domains are the open triangles `Triangulation.Kopens`, and the
   interfaces are the edges. The integration by parts on each sub-domain is Green's formula on a
-  triangle from `Numlib.Analysis.Sobolev.Boundary.PolygonTrace`.
+  triangle from `Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace`.
 * In Definition 7.2.13 the patch system is a graph atlas `GraphAtlas`, and the surface measure is
   `IsContDiffDomain.boundaryMeasure`, which does not depend on the atlas (`GraphAtlas.measure_eq`).
   The patches are $C^1$.
 
 ## Deviations from the source
 
-* **Definition 7.2.1** (generalization). The boundary class predicate allows unbounded open
-  sets. See `AtkinsonHan.Chapter07.definition_7_2_1`.
-* **Definition 7.2.2** (scope). The main membership predicate bundles multilinear derivatives,
-  while the equivalent multi-index version gives the source's scalar derivatives. The
-  unbundled predicates allow exponents below one. The explicit norm formula here is for
-  finite $p$.
+* **Definition 7.2.1** (generalization). The boundary class predicate allows unbounded open sets.
+  See `AtkinsonHan.Chapter07.definition_7_2_1`.
+* **Definition 7.2.2** (scope). The main membership predicate bundles multilinear derivatives, while
+  the equivalent multi-index version gives the source's scalar derivatives. The unbundled predicates
+  allow exponents below one. The explicit norm formula here is for finite $p$.
 * **Example 7.2.5, the $L^p$ part** (generalization). The book takes $1 \le p < \infty$. The
   statement holds for every $0 < p < \infty$. See `AtkinsonHan.Chapter07.example_7_2_5_memLp`.
 * **Example 7.2.5, the equivalence for $W^{1,p}$** (correction). The book states $|x|^\lambda \in
@@ -187,15 +187,15 @@ extends continuously by $0$.
   `AtkinsonHan.Chapter07.example_7_2_5` and `AtkinsonHan.Chapter07.example_7_2_5_const`.
 * **Example 7.2.7** (reading). The class $C^k(\bar\Omega)$ is read as the functions that are $C^k$
   on an open set that contains $\bar\Omega$. See `AtkinsonHan.Chapter07.example_7_2_7`.
-* **Example 7.2.8** (scope). The formal result assumes finite $p$ and proves agreement of
-  continuous representatives along shared edges in the first-order case.
-* **Definitions 7.2.10–7.2.12** (scope). Fractional-order definitions take arbitrary real
-  $\sigma$ in place of $0 < \sigma < 1$. The bundled definitions also allow $p = \infty$.
-  The duals are indexed by the exponent of the primal space.
+* **Example 7.2.8** (scope). The formal result assumes finite $p$ and proves agreement of continuous
+  representatives along shared edges in the first-order case.
+* **Definitions 7.2.10–7.2.12** (scope). Fractional-order definitions take arbitrary real $\sigma$
+  in place of $0 < \sigma < 1$. The bundled definitions also allow $p = \infty$. The duals are
+  indexed by the exponent of the primal space.
 * **Definition 7.2.13** (reading). The book asks $v \in L^2(\partial\Omega)$ for every $p$. The
-  definition asks $v \in L^p(\partial\Omega)$. It uses $C^1$ graph charts and a supplied
-  or chosen atlas. The source uses $C^{k,\alpha}$ charts with an upper bound on $s$.
-  See `AtkinsonHan.Chapter07.definition_7_2_13_atlas`.
+  definition asks $v \in L^p(\partial\Omega)$. It uses $C^1$ graph charts and a supplied or chosen
+  atlas. The source uses $C^{k,\alpha}$ charts with an upper bound on $s$. See
+  `AtkinsonHan.Chapter07.definition_7_2_13_atlas`.
 
 ## Not formalized
 
@@ -327,12 +327,12 @@ norm and seminorm of this reading are `sobolevNorm v k p Ω volume` and
 multi-indices, so they are equivalent to, but not equal to, the norm and seminorm of the book.
 The book's norm is `AtkinsonHan.Chapter07.definition_7_2_2_multiIndex_norm`. The book's seminorm
 $|v|_{k,p,\Omega} = [\sum_{|\alpha| = k} \|\partial^\alpha v\|_{L^p(\Omega)}^p]^{1/p}$ is
-`SobolevMultiIndex.topSeminorm`, and `Numlib.Analysis.Sobolev.SeminormCompare` compares it with
-`sobolevSeminorm` in both directions, with constants that depend only on $k$ and $d$.
+`SobolevMultiIndex.topSeminorm`, and `Numlib.Analysis.Sobolev.Inequality.SeminormCompare`
+compares it with `sobolevSeminorm` in both directions, with constants that depend only on $k$
+and $d$.
 
 **Generalization.** Uses bundled multilinear derivatives and allows all extended nonnegative
-exponents.
--/
+exponents. -/
 def definition_7_2_2 (k : ℕ) (p : ℝ≥0∞) (Ω : Opens (EuclideanSpace ℝ (Fin d)))
     (v : EuclideanSpace ℝ (Fin d) → ℝ) : Prop :=
   MemSobolev v k p Ω volume
@@ -1725,7 +1725,8 @@ sub-domains. Here they are stated on a plane domain $\Omega$ with a triangulatio
 `𝒯 : Triangulation Ω` from `Numlib.Geometry.Triangulation`. The sub-domains are the open triangles
 `Triangulation.Kopens`, and the interfaces are the edges. The integration by parts on each
 sub-domain, which the book defers to Section 7.4, is Green's formula on a triangle from
-`Numlib.Analysis.Sobolev.Boundary.PolygonTrace`. Lipschitz domains in general are out of scope.
+`Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace`. Lipschitz domains in general are out of
+scope.
 -/
 
 section Piecewise
@@ -2102,7 +2103,8 @@ noncomputable abbrev definition_7_2_12_hMinusOne (Ω : Opens (EuclideanSpace ℝ
 
 This part formalizes Section 7.2.3 of the book, Definition 7.2.13, on a bounded $C^1$ domain
 $\Omega \subseteq \mathbb{R}^{d+1}$. The patch system is a graph atlas `a : GraphAtlas Ω` from
-`Numlib.Analysis.Sobolev.Boundary.GraphMeasure`: finitely many balls $B(x_i, r_i)$ that cover
+`Numlib.Analysis.Sobolev.Boundary.Lipschitz.GraphMeasure`: finitely many balls $B(x_i, r_i)$ that
+cover
 $\partial\Omega$, each with a rigid motion $T_i$ and a $C^1$ function $g_i$ such that
 $\Omega \cap B(x_i, r_i)$ is the region above the graph of $g_i$ in the coordinates $T_i$. This is
 the finite cover of `AtkinsonHan.Chapter07.definition_7_2_1_finite_cover`. The parameter domains are

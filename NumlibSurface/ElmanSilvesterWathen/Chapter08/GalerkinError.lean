@@ -8,13 +8,12 @@ import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.Algebra.Module.Submodule.Pointwise
 
 /-!
-# Fixed-parameter Navier–Stokes error in physical pressure
+# Elman, Silvester and Wathen, Chapter 8: Fixed-parameter Navier–Stokes error in physical pressure
 
-At positive viscosity the normalized pressure and the physical pressure
-differ by a fixed positive scalar. The separate velocity and pressure
-distances therefore give (8.55) in the physical norms. Each sufficiently
-fine solution at the selected parameter belongs to a locally unique
-differentiable discrete branch.
+At positive viscosity the normalized pressure and the physical pressure differ by a fixed positive
+scalar. The separate velocity and pressure distances therefore give (8.55) in the physical norms.
+Each sufficiently fine solution at the selected parameter belongs to a locally unique differentiable
+discrete branch. This material accompanies Chapter 8 of [elman2014finite].
 -/
 
 open scoped Pointwise

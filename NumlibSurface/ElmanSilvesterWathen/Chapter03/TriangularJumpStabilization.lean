@@ -6,12 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodMacroPre
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularCellFlux
 
 /-!
-# Physical jump stabilization on four-cell triangular macroelements
+# Elman, Silvester and Wathen, Chapter 3: Physical jump stabilization on four-cell triangular macroelements
 
-The internal-edge term of (3.84) acts on physical trianglewise constants.
-For a partition with four equal-area cells and the center–outer adjacency
-of a red subdivision, its quadratic form is bounded above and below by
-the squared fluctuation from the volume orthogonal macroelement projection.
+The internal-edge term of (3.84) acts on physical trianglewise constants. For a partition with four
+equal-area cells and the center–outer adjacency of a red subdivision, its quadratic form is bounded
+above and below by the squared fluctuation from the volume orthogonal macroelement projection. This
+material accompanies Chapter 3 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03
@@ -80,6 +80,7 @@ variable {T} {M : Type*} (G : StokesTriangleFourCellMacroelementPartition T M)
 /-- The macroelement which owns a given fine triangle. -/
 def owner (i : T.elems) : M := (G.cells.symm i).1
 
+/-- Each of the four cells in a macroelement is assigned to that macroelement as its owner. -/
 @[simp]
 theorem owner_cell (m : M) (i : Fin 4) : G.owner (G.cells (m, i)) = m := by
   simp [owner]

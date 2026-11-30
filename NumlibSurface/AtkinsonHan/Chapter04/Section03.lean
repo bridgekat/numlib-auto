@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Fourier.DFT
+import Numlib.Analysis.Fourier.Finite.DFT
 
 /-!
 # Atkinson and Han, Section 4.3: The discrete Fourier transform
@@ -16,8 +16,8 @@ The module proves the inversion formula $y_j = n^{-1} \sum_k \omega_n^{jk} \hat 
 formula (4.3.5), the radix-2 splitting on which the fast Fourier transform is built, the discrete
 Parseval equality, and the inversion of the two-dimensional transform.
 
-The matrix $F_n$ is the backbone matrix `Matrix.dft` of `Numlib.Analysis.Fourier.DFT`, which is
-Mathlib's `ZMod.dft` in matrix form. All results of the section specialize that module.
+The matrix $F_n$ is the backbone matrix `Matrix.dft` of `Numlib.Analysis.Fourier.Finite.DFT`, which
+is Mathlib's `ZMod.dft` in matrix form. All results of the section specialize that module.
 
 ## Main definitions
 
@@ -46,8 +46,8 @@ Mathlib's `ZMod.dft` in matrix form. All results of the section specialize that 
 
 ## Deviations from the source
 
-* **Definition 4.3.1 and Exercise 4.3.2** (generalization). Lean also allows order zero in
-  these formulas, with vacuous entrywise assertions and empty sums.
+* **Definition 4.3.1 and Exercise 4.3.2** (generalization). Lean also allows order zero in these
+  formulas, with vacuous entrywise assertions and empty sums.
 
 ## Not formalized
 

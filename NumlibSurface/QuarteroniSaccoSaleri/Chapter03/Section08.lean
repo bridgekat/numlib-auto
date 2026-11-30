@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.BlockTridiagonal
+import Numlib.LinearAlgebra.Matrix.Block.BlockTridiagonal
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
-import Numlib.LinearAlgebra.Matrix.SchurComplement
+import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter03.Section07
 
 /-!
@@ -19,8 +19,8 @@ and is unique if and only if the leading block submatrices are nonsingular (Theo
 also states the Sherman–Morrison–Woodbury formula (3.57) for the inverse of $C + UBV$, and the block
 Thomas recurrences for a block tridiagonal matrix (Section 3.8.3).
 
-The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.SchurComplement` (the Schur
-complement `Matrix.schurComplement` and the block $LDU$ factorization
+The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Block.SchurComplement` (the
+Schur complement `Matrix.schurComplement` and the block $LDU$ factorization
 `Matrix.fromBlocks_eq_mul_fromBlocks_of_mul_eq`), `Numlib.LinearAlgebra.Matrix.LU` (the block LU
 specification `Matrix.IsBlockLU` along a labelling and its existence and uniqueness theorem
 `Matrix.existsUnique_isBlockLU_iff`) and `Numlib.LinearAlgebra.Matrix.NonsingularInverse` (the
@@ -57,8 +57,8 @@ Sherman–Morrison–Woodbury formula).
 * **Theorem 3.7** (reading). The labelling can omit indices for empty blocks. The leading
   submatrices are tested only at attained labels.
 * **Section 3.8.3, the block Thomas factorization** (generalization). The source assumes the shape
-  of the factors and reads off the recurrence by equating blocks. The recurrences follow
-  from block LU and the leading-minor assumptions, using a proof that derives the shape. See
+  of the factors and reads off the recurrence by equating blocks. The recurrences follow from block
+  LU and the leading-minor assumptions, using a proof that derives the shape. See
   `QuarteroniSaccoSaleri.Chapter03.blockTridiagonal_lu`.
 
 ## Not formalized

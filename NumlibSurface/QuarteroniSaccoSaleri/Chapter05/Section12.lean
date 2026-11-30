@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz
+import Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 5.12: Applications
@@ -12,9 +12,9 @@ eigenvalue problems. The buckling of a beam (Section 5.12.1) reduces, after a ce
 difference discretization, to the smallest eigenvalue of the symmetric positive definite tridiagonal
 matrix $A = \operatorname{tridiag}_n(-1, 2, -1)$. Its eigenvalues (5.69) are
 $\lambda_j = 2(1 - \cos(j\theta))$ with $\theta = \pi/(n + 1)$, the discrete sine spectrum of
-`Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz`; this is the one numbered result of the section.
-The free vibration of a bridge (Section 5.12.2) is a generalized eigenvalue problem (5.70) with a
-diagonal positive mass matrix $M$, which the change of variable $z = M^{1/2} x$ reduces to a
+`Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz`; this is the one numbered result of the
+section. The free vibration of a bridge (Section 5.12.2) is a generalized eigenvalue problem (5.70)
+with a diagonal positive mass matrix $M$, which the change of variable $z = M^{1/2} x$ reduces to a
 standard one.
 
 ## Main results

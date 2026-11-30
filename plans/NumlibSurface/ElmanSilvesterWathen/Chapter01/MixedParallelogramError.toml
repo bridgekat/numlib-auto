@@ -1,5 +1,4 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
-desc = "Physical mixed-boundary Galerkin convergence with interpolated essential data."
 
 [[node]]
 id = "remark_1_20_parallelogram_mixed_of_representative"

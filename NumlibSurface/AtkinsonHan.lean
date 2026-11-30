@@ -90,7 +90,7 @@ equations of the second kind, boundary integral equations and multivariable poly
 approximation. The library has 74 modules, one for each section of Chapters 1–14 that it covers, and
 each module states the results of its section in the terms of the book. The proofs specialize the
 backbone, mainly the modules under `Numlib.Analysis.Sobolev`, `Numlib.Analysis.Normed`,
-`Numlib.Analysis.Fourier`, `Numlib.Variational`, `Numlib.IntegralEquations` and
+`Numlib.Analysis.Fourier`, `Numlib.Analysis.Variational`, `Numlib.Analysis.IntegralEquations` and
 `Numlib.Approximation`. A reader of the book finds here a Lean name for every formalized result.
 
 ## Coverage
@@ -229,7 +229,7 @@ why.
   `V →ₗ[ℝ] V →ₗ[ℝ] ℝ`, with the predicates `AtkinsonHan.BilinForm.IsBoundedWith`,
   `AtkinsonHan.BilinForm.IsEllipticWith` and `LinearMap.BilinForm.IsSymm`. Bundled by
   `AtkinsonHan.BilinForm.toCLM`, such a form is the backbone's `SesqForm ℝ V`, so the results of
-  `Numlib.Variational` apply to it with no conversion. A form on two spaces is
+  `Numlib.Analysis.Variational` apply to it with no conversion. A form on two spaces is
   `AtkinsonHan.BilinForm₂`.
 * The inf–sup conditions (8.7.2) and (9.2.6) are stated as the book prints them, with the supremum
   of $a(u, v)/\|v\|$ without absolute values. `AtkinsonHan.BilinForm₂.iSup_div_eq_norm_apply` and
@@ -496,7 +496,9 @@ why.
 * **Equations (5.4.8), (5.4.10) and (5.4.12)** (correction). The derivative of the residual
   subtracts the integral operator derivative. The Newton correction equations use the
   negative residual, which removes the extra factor $u_n(s)$ from both printed integrals.
-* **Example 5.5.2** (scope). The source requires $t < 1$ alongside the Lipschitz bound.
+* **Theorems 5.5.1 and 5.5.4** (correction). The domain is nonempty. See
+  `AtkinsonHan.Chapter05.theorem_5_5_1` and `AtkinsonHan.Chapter05.theorem_5_5_4`.
+* **Example 5.5.2** (generalization). The source requires $t < 1$ alongside the Lipschitz bound.
   Lean includes $t = 1$. See `AtkinsonHan.Chapter05.example_5_5_2`.
 * **Theorem 5.6.2** (generalization). The rate of the book has the factor
   $(\Delta/\delta)^{3/(2k)}$. The statement proves the rate with the smaller factor
@@ -955,9 +957,8 @@ why.
 * **The remark after Theorem 5.2.3** on the Volterra equation on $[a, \infty)$. The backbone
   Volterra operator is defined only on a compact interval.
 * **The exercises of §5.3.**
-* **Theorems 5.5.1 and 5.5.4**, the fixed-point theorems of Brouwer and Schauder, and **§5.5.1**,
-  the rotation of a completely continuous vector field with its properties P1–P5. Mathlib has
-  neither Brouwer's theorem nor degree theory.
+* **Section 5.5.1**, the rotation of a completely continuous vector field and its properties P1–P5.
+  The definition and invariance properties require a theory of topological degree.
 * **(5.6.7)–(5.6.9) and Theorem 5.6.3(a) and (b).** The eigen-decomposition of $K$, the identity
   $\sum_j \lambda_j^2 = \|K\|_{HS}^2$ and the eigenvalue decay for a smooth kernel are hypotheses,
   because Mathlib has no decreasing enumeration of the eigenvalues of a compact self-adjoint

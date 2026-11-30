@@ -1,9 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter02"
-
-[[node]]
-id = "poissonHyperrectangleQ1WCycle_contracts"
-source = "elman2014finite, Theorem 2.14, physical point-Jacobi box extension beyond dimension three"
-
-[[node]]
-id = "poissonHyperrectangleQ1VCycle_contracts"
-source = "elman2014finite, Theorem 2.15, physical point-Jacobi box extension beyond dimension three"

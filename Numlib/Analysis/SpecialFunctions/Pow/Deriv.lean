@@ -21,9 +21,9 @@ The function $\varphi_\varepsilon$ is smooth and vanishes at the origin. For $p 
 $0 \le \varphi_\varepsilon(t) \le (|t| + \varepsilon)^p$, and for $p \ge 1$ it satisfies
 $|\varphi_\varepsilon'(t)| \le p\,(|t| + \varepsilon)^{p-1}$. For $p > 0$,
 $\varphi_\varepsilon(t) \to |t|^p$ as $\varepsilon \to 0^+$. This regularization makes Nečas's proof
-of the trace inequality work at $p = 1$ (`Numlib.Analysis.Sobolev.Boundary.Trace`): the divergence
-theorem is applied to $\varphi_\varepsilon(u)\, w$, and the bounds above survive the passage to the
-limit.
+of the trace inequality work at $p = 1$ (`Numlib.Analysis.Sobolev.Boundary.Trace.Basic`): the
+divergence theorem is applied to $\varphi_\varepsilon(u)\, w$, and the bounds above survive the
+passage to the limit.
 
 The file also proves the mean value bound $A^q - B^q \le q A^{q-1} (A - B)$ for $q \ge 1$ and
 $0 < B < A$, which sizes the panels of a graded mesh.

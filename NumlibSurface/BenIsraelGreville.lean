@@ -216,7 +216,8 @@ results in Numlib and Mathlib.
 * **Chapter 1, Corollary 2** (typo). The kernel of $AA^H$ equals the kernel of $A^H$.
 * **Chapter 2, Lemma 1(b)** (reading). The spectrum is contained in $\{0,1\}$.
 * **Chapter 2, Theorem 11** (reading). Rectifiable line integrals use increasing Lipschitz
-  parametrizations. The customary orientation assigns negative winding to hole contours.
+  parametrizations, and enclosure is expressed by the total winding number. See
+  `BenIsraelGreville.Chapter02.theorem_11_rectifiable_of_index_enclosure`.
 * **Chapter 2, Exercise 105** (correction). The integral interval constraint is $a\le Ax\le b$.
 * **Chapter 4, Lemma 1(d)** (reading). The earlier exponents in the comparison are positive.
 * **Chapter 4, Theorem 8** (generalization). The block formula applies to any nonsingular
@@ -241,4 +242,25 @@ results in Numlib and Mathlib.
   uses the boundary correction for endpoint order $(a,b)$.
 * **Chapter 9, Exercise 36, Equations (68)–(69)** (correction). The adjoint null-space
   projector uses the inverse integrated Gram matrix. The positive Green kernel acts for $t<s$.
+
+## Not formalized
+
+**Chapter 2**
+
+* **Chapter 2, Theorem 11, geometrically specified rectifiable Jordan boundaries.** Deriving
+  the winding hypotheses from boundary geometry requires the Jordan curve and
+  orientation theorems; the formula is formalized with winding-number hypotheses.
+
+**Chapter 3**
+
+* **Chapter 3, Exercise 81, general lower bound in Equation (153).** The bound for arbitrary
+  essentially strictly convex norms requires the Borsuk–Ulam theorem; the upper bound
+  and the equality in the full-row-rank and projective-norm cases are formalized.
+
+**Chapter 6**
+
+* **Chapter 6, Lemma 5, Corollary 4, Lemma 7, Equation (161), and Theorem 20, geometric Jordan
+  boundary formulations.** Deriving the contour indices from the Jordan interiors and
+  orientations requires the Jordan curve and orientation theorems; the formulas are
+  formalized with winding-number hypotheses.
 -/

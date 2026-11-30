@@ -5,14 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.StokesMinresInertia
 
 /-!
-# The Stokes error norm and the weighted residual
+# Elman, Silvester and Wathen, Chapter 4: The Stokes error norm and the weighted residual
 
-Theorem 4.10 of [elman2014finite] compares the weighted residual with the
-natural velocity-pressure error norm on an inf–sup stable coefficient space.
-The proof uses Corollary 4.8 and gives constants uniform in the matrix dimensions
-and entries when the spectral equivalence bounds are uniform. The physical
-finite element reconstruction and quasi-optimality give Corollary 4.11 and
-Remark 4.12.
+Theorem 4.10 of [elman2014finite] compares the weighted residual with the natural velocity-pressure
+error norm on an inf–sup stable coefficient space. The proof uses Corollary 4.8 and gives constants
+uniform in the matrix dimensions and entries when the spectral equivalence bounds are uniform. The
+physical finite element reconstruction and quasi-optimality give Corollary 4.11 and Remark 4.12.
 -/
 
 open InnerProductSpace

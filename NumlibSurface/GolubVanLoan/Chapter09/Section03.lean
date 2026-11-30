@@ -8,8 +8,8 @@ import Mathlib.Data.Int.Log
 import Numlib.Analysis.Matrix.Function.Exp
 import Numlib.Analysis.Matrix.Function.Pade
 import Numlib.Analysis.Matrix.Function.Sign
-import Numlib.Eigen.Normal
-import Numlib.LinearAlgebra.Matrix.Schur
+import Numlib.Analysis.Normed.Operator.Spectrum.Normal
+import Numlib.LinearAlgebra.Matrix.Decomposition.Schur
 import NumlibSurface.GolubVanLoan.Chapter01.Section02
 import NumlibSurface.GolubVanLoan.Chapter03.Section04
 import NumlibSurface.GolubVanLoan.Chapter07.Section09
@@ -36,9 +36,9 @@ The proofs specialize the backbone modules `Numlib.Analysis.Matrix.Function.Pade
 `Numlib.Analysis.Normed.Algebra.Exponential` (the perturbation identity, uniqueness for the
 differential equation, the condition number and the Laplace-transform bound on the resolvent),
 `Numlib.Analysis.Normed.Algebra.SpectralRadius` (the spectral abscissa) and
-`Numlib.LinearAlgebra.Matrix.Schur` (normal matrices have a diagonal Schur form). Algorithm 9.3.1
-calls Algorithm 1.1.5 of Chapter 1 and the solve after Gaussian elimination with partial pivoting of
-Chapter 3, and (9.3.6) uses the pseudospectra of Chapter 7.
+`Numlib.LinearAlgebra.Matrix.Decomposition.Schur` (normal matrices have a diagonal Schur form).
+Algorithm 9.3.1 calls Algorithm 1.1.5 of Chapter 1 and the solve after Gaussian elimination with
+partial pivoting of Chapter 3, and (9.3.6) uses the pseudospectra of Chapter 7.
 
 ## Main definitions
 
@@ -107,8 +107,8 @@ Chapter 3, and (9.3.6) uses the pseudospectra of Chapter 7.
   `Matrix.Norms.L2Operator`. Integrals of matrix-valued functions are taken in whichever of these
   norms is open; all norms give the same integral.
 * The Padé polynomials $N_{pq}$ and $D_{pq}$ and the approximant $R_{pq}(A)$ are
-  `Pade.expNum ℝ p q`, `Pade.expDen ℝ p q` and `Pade.expApprox ℝ p q A`. The Moler–Van Loan
-  constant `Pade.errorBound p q` is $\epsilon(p, q)$.
+  `Pade.expNum ℝ p q`, `Pade.expDen ℝ p q` and `Pade.expApprox ℝ p q A`. The Moler–Van Loan constant
+  `Pade.errorBound p q` is $\epsilon(p, q)$.
 * The spectral abscissa $\alpha(A)$ is `spectralAbscissa A`.
 * Van Loan's condition number $\nu(A, t)$ is `NormedSpace.expCondNumber A t`: the operator norm of
   the Fréchet derivative $E \mapsto \int_0^t e^{A(t-s)} E e^{As} \, ds$, times
@@ -130,16 +130,15 @@ Chapter 3, and (9.3.6) uses the pseudospectra of Chapter 7.
 
 * **§9.3.1, even and odd evaluation** (generalization). `GolubVanLoan.Chapter09.pade_even_odd`
   proves the split for every diagonal Padé order. The source gives the example $q=8$.
-* **§9.3.1, the Padé fraction and Equation (9.3.1)** (reading).
-  `GolubVanLoan.Chapter09.pade_def` uses a total inverse when the denominator is singular, and
-  `GolubVanLoan.Chapter09.equation_9_3_1` makes the invertibility needed for the remainder
-  formula explicit.
+* **§9.3.1, the Padé fraction and Equation (9.3.1)** (reading). `GolubVanLoan.Chapter09.pade_def`
+  uses a total inverse when the denominator is singular, and `GolubVanLoan.Chapter09.equation_9_3_1`
+  makes the invertibility needed for the remainder formula explicit.
 * **§9.3.2–§9.3.3, time domain** (reading). `GolubVanLoan.Chapter09.exp_perturbation_integral`,
-  `GolubVanLoan.Chapter09.exp_perturbation_schur`, and `GolubVanLoan.Chapter09.equation_9_3_4`
-  make the nonnegative time restriction on the norm results explicit.
+  `GolubVanLoan.Chapter09.exp_perturbation_schur`, and `GolubVanLoan.Chapter09.equation_9_3_4` make
+  the nonnegative time restriction on the norm results explicit.
 * **Equation (9.3.6)** (reading). `GolubVanLoan.Chapter09.equation_9_3_6` gives a lower bound on
-  every real uniform upper bound, expressing the source’s supremum bound without requiring a
-  finite supremum.
+  every real uniform upper bound, expressing the source’s supremum bound without requiring a finite
+  supremum.
 * **§9.3.4, normal squaring** (reading). `GolubVanLoan.Chapter09.normal_squaring` includes the
   zeroth power and uses totalized Padé evaluation.
 * **Algorithm 9.3.1** (correction). The printed exponent $j = \max\{0, 1 + \lfloor \log_2

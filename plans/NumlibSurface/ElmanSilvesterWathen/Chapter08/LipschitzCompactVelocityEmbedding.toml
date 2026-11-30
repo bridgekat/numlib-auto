@@ -1,9 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter08"
-
-[[node]]
-id = "NavierStokesL4Embedding.exists_compact_ofLipschitzDomain"
-source = "elman2014finite, Section 8.2"
-
-[[node]]
-id = 'NavierStokesL4Embedding.exists_compact_ofLipschitzDomain_three'
-source = 'elman2014finite, §8.2, compact physical spatial convection embedding'

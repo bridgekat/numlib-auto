@@ -5,48 +5,49 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import Numlib.Analysis.PDE.Elliptic.Spectral
-import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
+import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
 import Mathlib.MeasureTheory.Integral.Average
 
 /-!
-# Convection–diffusion error estimates and residuals
+# Elman, Silvester and Wathen, Section 6.4: Theory of errors
 
-Section 6.4.1 of [elman2014finite] gives the Galerkin gradient best-approximation
-bound and the mesh Péclet estimate for conforming triangular $P_1$ and fitted
-rectangular $Q_1$ discretizations. The comparison energy retains the natural
-outflow convection flux. The gradient bound uses the minimum angle of the triangles
-or the maximum aspect ratio of the rectangles. Both estimates use an exact discrete
-essential lift and closure-continuous nodal interpolation.
-The triangular and fitted rectangular streamline diffusion rates are proved in
+Section 6.4.1 of [elman2014finite] gives the Galerkin gradient best-approximation bound and the mesh
+Péclet estimate for conforming triangular $P_1$ and fitted rectangular $Q_1$ discretizations. The
+comparison energy retains the natural outflow convection flux. The gradient bound uses the minimum
+angle of the triangles or the maximum aspect ratio of the rectangles. Both estimates use an exact
+discrete essential lift and closure-continuous nodal interpolation. The triangular and fitted
+rectangular streamline diffusion rates are proved in
 `ElmanSilvesterWathen.Chapter06.StreamlineError`.
 
-The volume residual, outward diffusive flux residuals, and local correction problem of
-§6.4.2 of [elman2014finite] give a gradient estimator and a cell oscillation term.
-On conforming triangulations without slit edges, element Green identities and
-the agreement of Sobolev test traces assemble the global error equation. The
-corrections use these same residuals. Stable tests and reproduction of the mean
-and edge loads give conditional reliability with an explicit coarse-test defect.
+The volume residual, outward diffusive flux residuals, and local correction problem of §6.4.2 of
+[elman2014finite] give a gradient estimator and a cell oscillation term. On conforming
+triangulations without slit edges, element Green identities and the agreement of Sobolev test traces
+assemble the global error equation. The corrections use these same residuals. Stable tests and
+reproduction of the mean and edge loads give conditional reliability with an explicit coarse-test
+defect.
 
 ## Deviations from the source
 
-* **Equations (6.22)–(6.23)** (correction). In the mixed problem the length in
-  the continuity constant is the actual Poincaré–Friedrichs constant for the
-  chosen essential boundary, as in the correction to Lemma 1.2.
-* **Equation (6.48)** (reading). The proof uses $h\|w\|_\infty/\epsilon$,
-  twice the mesh Péclet convention of (6.24).
-* **Equations (6.61)–(6.62)** (correction). With the exterior normal and the minus sign
-  in (6.62), the Neumann residual is the computed normal derivative minus the datum.
+* **Equations (6.22)–(6.23)** (correction). In the mixed problem the length in the continuity
+  constant is the actual Poincaré–Friedrichs constant for the chosen essential boundary, as in the
+  correction to Lemma 1.2.
+* **Equation (6.48)** (reading). The proof uses $h\|w\|_\infty/\epsilon$, twice the mesh Péclet
+  convention of (6.24).
+* **Equations (6.61)–(6.62)** (correction). With the exterior normal and the minus sign in (6.62),
+  the Neumann residual is the computed normal derivative minus the datum.
 * **Remark 6.10** (correction). Constant source and wind can give a nonconstant residual on
   rectangular $Q_1$ cells.
-* **Theorem 6.9** (correction). Zero wind suppresses the printed oscillation term even for a
-  nonzero exact error with zero local estimators. The corrected weight is
-  $h_T/\epsilon$ under the stated residual test stability bounds.
+* **Theorem 6.9** (correction). Zero wind suppresses the printed oscillation term even for a nonzero
+  exact error with zero local estimators. The corrected weight is $h_T/\epsilon$ under the stated
+  residual test stability bounds.
 
 ## Not formalized
 
-* Rectangular-mesh residual localization, mesh-uniform coarse and correction-space
-  stability, the streamline diffusion bound for the coarse-test defect, and
-  patch efficiency remain open.
+* Rectangular-mesh residual localization, mesh-uniform coarse and correction-space stability, the
+  streamline diffusion bound for the coarse-test defect, and patch efficiency remain open.
+
+* **Section 6.4, estimator efficiency on further fitted meshes.** The local bounds require trace
+  liftings and patch interpolation estimates uniform in mesh shape.
 -/
 
 open MeasureTheory Set TopologicalSpace SobolevMultiIndex

@@ -5,10 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleQ1SideTrace
 
 /-!
-# Support and side integrals of rectangular nodal hats
+# Elman, Silvester and Wathen, Chapter 1: Support and side integrals of rectangular nodal hats
 
-A fitted nodal hat is zero on a cell that misses its vertex.
-The arclength integral on a side is determined by its endpoint values.
+A fitted nodal hat is zero on a cell that misses its vertex. The arclength integral on a side is
+determined by its endpoint values. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 open EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace

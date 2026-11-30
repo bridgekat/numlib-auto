@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 import Numlib.Analysis.Matrix.SingularValues
-import Numlib.Eigen.Pseudospectrum
+import Numlib.Analysis.Normed.Operator.Spectrum.Pseudospectrum
 import NumlibSurface.GolubVanLoan.Chapter07.Section03
 
 /-!
@@ -27,7 +27,7 @@ $\Lambda_\varepsilon(A)$. The module also states the reduction of $\sigma_{\min}
 form (§7.9.5), the pseudospectral abscissa and radius ((7.9.8), (7.9.9)), the matrix (7.9.10) whose
 imaginary eigenvalues locate the crossings of a ray with the boundary of $\Lambda_\varepsilon(A)$,
 and the lower bound (7.9.11) on transient growth. The proofs specialize the backbone module
-`Numlib.Eigen.Pseudospectrum`.
+`Numlib.Analysis.Normed.Operator.Spectrum.Pseudospectrum`.
 
 ## Main definitions
 

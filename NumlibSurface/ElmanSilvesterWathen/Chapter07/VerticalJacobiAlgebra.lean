@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.VerticalQ1Jacobi
 
-/-! # The vertical line-Jacobi radicand bounds -/
+/-!
+# Elman, Silvester and Wathen, Chapter 7: The vertical line-Jacobi radicand bounds
+
+This module accompanies Chapter 7 of [elman2014finite]. A bound for the absolute normalized radicand
+in the vertical Q1 Jacobi spectrum. The change of variable is regular on the entire cosine interval.
+-/
 
 namespace ElmanSilvesterWathen.Chapter07
 
@@ -42,6 +47,7 @@ theorem verticalQ1JacobiRadicand_bound {p c : ℝ} (hp : 0 ≤ p) (hp₁ : p ≤
       rw [abs_div, abs_of_pos (sq_pos_of_pos hd)], hEq]
   exact abs_le.mpr ⟨(neg_le_neg (le_max_right _ _)).trans hlow, hhigh.trans (le_max_left _ _)⟩
 
+/-- The vertical Q1 Jacobi radicand is bounded below by the stated quantity. -/
 theorem verticalQ1JacobiRadicand_bound_low {p : ℝ} (hp : 0 ≤ p) (h : p ≤ Real.sqrt (78 / 101)) :
     max (1 - p ^ 2) (1 / 5) ≤ 1 - p ^ 2 := by
   have hs : p ^ 2 ≤ 78 / 101 := by
@@ -49,6 +55,7 @@ theorem verticalQ1JacobiRadicand_bound_low {p : ℝ} (hp : 0 ≤ p) (h : p ≤ R
     rwa [Real.sq_sqrt (by norm_num)] at hp'
   exact max_le le_rfl (by linarith only [hs])
 
+/-- The vertical Q1 Jacobi radicand is bounded above by the stated quantity. -/
 theorem verticalQ1JacobiRadicand_bound_high {p : ℝ} (hp : 0 ≤ p) (hp₁ : p ≤ 1)
     (h : Real.sqrt (78 / 101) ≤ p) :
     max (1 - p ^ 2) (1 / 5) ≤ 23 * (3 - p ^ 2) / 225 := by

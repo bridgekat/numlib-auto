@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Arsinh
 import Numlib.Analysis.Matrix.OperatorNorm
-import Numlib.Direct.Updating
+import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Updating
 import NumlibSurface.GolubVanLoan.Chapter05.Section02
 
 /-!
@@ -22,12 +22,13 @@ matrices for $S = \operatorname{diag}(I_n, -1)$ and hyperbolic rotations ((6.5.8
 (6.5.16) and its approximate null space (§6.5.5).
 
 The section has no numbered algorithm. Its procedures are programs named by their content, each with
-a theorem on its exact-arithmetic correctness. The proofs specialize `Numlib.Direct.Updating` (the
-structure of the sweeps, the existence of the updated factorizations, the Gram identities of the
-stacked matrices, and Theorem 6.5.1 as `Matrix.hyperbolicDowndate_step`),
-`Numlib.LinearAlgebra.Matrix.PlaneRotation` (hyperbolic rotations, `Matrix.hyperbolicPair` and
-`Matrix.IsJOrthogonal`) and `Numlib.Analysis.Matrix.OperatorNorm`, together with the programs of
-Chapter 5 and Algorithms 1.1.2–1.1.3 of Chapter 1.
+a theorem on its exact-arithmetic correctness. The proofs specialize
+`Numlib.NumericalAnalysis.LinearAlgebra.Direct.Updating` (the structure of the sweeps, the existence
+of the updated factorizations, the Gram identities of the stacked matrices, and Theorem 6.5.1 as
+`Matrix.hyperbolicDowndate_step`), `Numlib.LinearAlgebra.Matrix.OrthogonalTransform.PlaneRotation`
+(hyperbolic rotations, `Matrix.hyperbolicPair` and `Matrix.IsJOrthogonal`) and
+`Numlib.Analysis.Matrix.OperatorNorm`, together with the programs of Chapter 5 and Algorithms
+1.1.2–1.1.3 of Chapter 1.
 
 ## Main definitions
 
@@ -139,23 +140,22 @@ Chapter 5 and Algorithms 1.1.2–1.1.3 of Chapter 1.
 
 ## Deviations from the source
 
-* **Equations (6.5.6) and (6.5.10)** (generalization). The two Gram identities hold for any
-  square $G$ with $GG^T=A$, without the source's positive-definite Cholesky setting. See
+* **Equations (6.5.6) and (6.5.10)** (generalization). The two Gram identities hold for any square
+  $G$ with $GG^T=A$, without the source's positive-definite Cholesky setting. See
   `GolubVanLoan.Chapter06.equation_6_5_6` and `GolubVanLoan.Chapter06.equation_6_5_10`.
-* **Equations (6.5.2)–(6.5.3)** (generalization). Arbitrary embedded adjacent blocks preserve
-  the Hessenberg structure. The rank-one update identity assumes only that the sweep maps $w$ to
+* **Equations (6.5.2)–(6.5.3)** (generalization). Arbitrary embedded adjacent blocks preserve the
+  Hessenberg structure. The rank-one update identity assumes only that the sweep maps $w$ to
   $\rho e_1$. See `GolubVanLoan.Chapter06.equation_6_5_2` and
   `GolubVanLoan.Chapter06.equation_6_5_3`.
-* **§6.5.2** (generalization). The column updates accept wide upper trapezoidal factors.
-  Insertion can occur at the first column. See `GolubVanLoan.Chapter06.qrDeleteColumn` and
+* **§6.5.2** (generalization). The column updates accept wide upper trapezoidal factors. Insertion
+  can occur at the first column. See `GolubVanLoan.Chapter06.qrDeleteColumn` and
   `GolubVanLoan.Chapter06.qrInsertColumn`.
 * **§6.5.3, row deletion** (reading). The arbitrary-row result gives existence of a QR
   factorization. The implemented update treats the source's detailed first-row procedure. See
   `GolubVanLoan.Chapter06.qrDeleteRow_exists` and `GolubVanLoan.Chapter06.qrDeleteFirstRow`.
-* **§6.5.4, downdate sweep** (typo). The matrix whose bottom row is zeroed is the stack
-  $[G^T;z^T]$. The prose immediately before Theorem 6.5.1 transposes the concatenation
-  $[G^T\mid z]$, which gives $[G;z^T]$. See
-  `GolubVanLoan.Chapter06.choleskyDowndate`.
+* **§6.5.4, downdate sweep** (typo). The matrix whose bottom row is zeroed is the stack $[G^T;z^T]$.
+  The prose immediately before Theorem 6.5.1 transposes the concatenation $[G^T\mid z]$, which gives
+  $[G;z^T]$. See `GolubVanLoan.Chapter06.choleskyDowndate`.
 * **§6.5.1** (typo). "Following Algorithm 5.2.4" means Algorithm 5.2.5, the QR factorization of an
   upper Hessenberg matrix. See `GolubVanLoan.Chapter06.qrUpdateRankOne`.
 * **Equation (6.5.7)** (typo). The source prints $\tilde A = RR^T$. The correct identity is

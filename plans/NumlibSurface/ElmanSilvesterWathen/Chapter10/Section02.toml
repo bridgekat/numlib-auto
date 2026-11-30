@@ -181,14 +181,6 @@ id = 'tr_averaging_kills_alternating_mode'
 source = 'elman2014finite, §10.2.3, after (10.38)'
 
 [[node]]
-id = 'small_reynolds_ramped_flow'
-kind = 'theorem'
-source = 'elman2014finite, §10.2.1, paragraph after (10.18)'
-desc = '''
-For compatible inhomogeneous ramped boundary data, construct a weak solution at small Reynolds number and prove convergence to the steady flow. Control the decaying lift residual and justify the open-boundary energy flux and pressure realization. The homogeneous no-slip comparison and velocity uniqueness in the time-differentiable class are proved in UnsteadyPerturbation.
-'''
-
-[[node]]
 id = 'peaceman_rachford_diffusion_test_factor'
 source = 'elman2014finite, §10.2.2, discussion after Algorithm 10.1'
 

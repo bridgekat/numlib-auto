@@ -2,10 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.AffineCellPartition
+import Numlib.Analysis.Sobolev.Domain.AffineCellPartition
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TetrahedronInterpolation
 
-/-! # Physical geometry of face-to-face affine tetrahedral meshes -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Physical geometry of face-to-face affine tetrahedral meshes
+
+This module accompanies Chapter 1 of [elman2014finite]. The open physical tetrahedron of an
+invertible affine chart.
+-/
 
 open Set TopologicalSpace
 

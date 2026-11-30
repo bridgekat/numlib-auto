@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.QR
+import Numlib.LinearAlgebra.Matrix.Decomposition.QR
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter05.Section04
 
 /-!
@@ -18,7 +18,8 @@ to an upper triangular matrix with $\lambda_1, \dots, \lambda_n$ on the diagonal
 symmetric $A$ the limit is $\operatorname{diag}(\lambda_1, \dots, \lambda_n)$. The LR iteration of
 Remark 5.2 replaces the orthogonal similarity by a similarity with a unit lower triangular matrix.
 
-The proofs specialize the backbone module `Numlib.Eigen.QRAlgorithm`: the convergence theorem
+The proofs specialize the backbone module
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm`: the convergence theorem
 `Matrix.tendsto_qrIterate`, its rate `Matrix.exists_abs_qrIterate_apply_le`, the translation
 `Matrix.forall_isLowerSet_disjoint_iff_isUnit_leadingPrincipal` of its hypothesis of general
 position into leading principal minors, and the symmetry of the iterates

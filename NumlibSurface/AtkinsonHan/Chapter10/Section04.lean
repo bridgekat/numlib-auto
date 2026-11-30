@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.CurvilinearLaplacian
-import Numlib.Variational.Galerkin
-import Numlib.FiniteElement.Triangle
+import Numlib.Analysis.Calculus.VectorField.CurvilinearLaplacian
+import Numlib.Analysis.Variational.Galerkin.Basic
+import Numlib.NumericalAnalysis.FiniteElement.Triangular.Triangle
 import NumlibSurface.AtkinsonHan.Chapter09.Section01
 import NumlibSurface.AtkinsonHan.Chapter10.Section03
 
@@ -23,11 +23,12 @@ $$\|u - u_h\|_H \le M \|u - u_h\|_V \sup_{g \ne 0} \frac{1}{\|g\|_H} \inf_{v_h \
   \|\varphi_g - v_h\|_V.$$
 Exercise 10.4.5 writes the Laplacian in polar and in spherical coordinates.
 
-The finite element results specialize `Numlib.FiniteElement.Triangle`, on the triangulations of
-`Numlib.Geometry.Triangulation` and the finite element spaces of
-`Numlib.Analysis.Sobolev.Triangulation`. The Aubin–Nitsche lemma specializes the duality estimates
-of `Numlib.Variational.Galerkin`, and Exercise 10.4.5 specializes
-`Numlib.Analysis.Calculus.CurvilinearLaplacian`.
+The finite element results specialize `Numlib.NumericalAnalysis.FiniteElement.Triangular.Triangle`,
+on the
+triangulations of `Numlib.Geometry.Triangulation` and the finite element spaces of
+`Numlib.Analysis.Sobolev.Domain.Triangulation`. The Aubin–Nitsche lemma specializes the duality
+estimates of `Numlib.Analysis.Variational.Galerkin.Basic`, and Exercise 10.4.5 specializes
+`Numlib.Analysis.Calculus.VectorField.CurvilinearLaplacian`.
 
 ## Main definitions
 

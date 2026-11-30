@@ -6,7 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1LocalControl
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousCenterMoments
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2SideCorrection
 
-/-! # Assembled center and tangential midpoint pressure tests -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Assembled center and tangential midpoint pressure tests
+
+This module accompanies Chapter 3 of [elman2014finite]. The physical pressure class obtained from
+common Q₁ nodal data.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

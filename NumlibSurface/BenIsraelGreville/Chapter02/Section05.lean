@@ -9,22 +9,32 @@ import Mathlib.Analysis.Analytic.Basic
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Numlib.Analysis.Complex.ContourIntegral
-import Numlib.Analysis.Complex.JordanContours
+import Numlib.Analysis.Complex.ContourIntegral.Winding
+import Numlib.Analysis.Normed.Algebra.PrimaryFunctionalCalculus.ContourIntegral
 import Numlib.LinearAlgebra.Eigenspace.Spectral
-import Numlib.LinearAlgebra.Matrix.Drazin
+import Numlib.LinearAlgebra.Matrix.GeneralizedInverse.Drazin
 import Numlib.LinearAlgebra.Matrix.GeneralizedInverse
 
 /-!
-# Matrix functions and primary decomposition
+# Ben-Israel and Greville, Section 2.5: Primary decomposition and matrix functions
 
-Section 2.5 of [benIsrael2003generalized] constructs matrix functions using the
-projections onto the generalized eigenspaces.
+Section 2.5 of [benIsrael2003generalized] constructs matrix functions using the projections onto the
+generalized eigenspaces.
 
-Theorem 11 integrates around a finite rectifiable Jordan boundary in an
-arbitrary open domain of holomorphy. The outer contours have positive
-orientation and the hole contours have negative orientation. Continuous
-rectifiable paths admit the Lipschitz parametrizations used for the line
-integral by `Path.exists_lipschitz_reparametrization`.
+For Theorem 11, a finite cycle of Lipschitz paths has total winding one at each eigenvalue and zero
+outside the domain of holomorphy. For rectifiable paths the integral is taken using increasing
+Lipschitz reparametrizations.
+
+## Deviations from the source
+
+* **Theorem 11** (reading). The analytic enclosure is expressed by total winding. See
+  `BenIsraelGreville.Chapter02.theorem_11_rectifiable_of_index_enclosure`.
+
+## Not formalized
+
+* **Chapter 2, Theorem 11, geometrically specified rectifiable Jordan boundaries.** Deriving the
+  winding hypotheses from boundary geometry requires the Jordan curve and orientation theorems; the
+  formula is formalized with winding-number hypotheses.
 -/
 
 namespace BenIsraelGreville.Chapter02
@@ -605,9 +615,16 @@ theorem theorem_11_homological (A : Matrix n n ℂ) (f : analyticFunctions A) {�
       (fun i w hw => hAvoid i w (hRoots w hw)) hf (fun w hw => hIndex w (hRoots w hw))
 
 open scoped Matrix.Norms.L2Operator Real in
-/-- Equation (53) for rectifiable paths and increasing Lipschitz representatives.
-The spectral points lie in the winding-one region, and the function is holomorphic
-on a neighborhood of that region and the original traces. -/
+/-- **Theorem 11** of [benIsrael2003generalized], Chapter 2, Equation (53). Let $A$ be a
+square complex matrix and let $\gamma_i$ be a finite family of closed contours with increasing
+Lipschitz representatives $\eta_i$. Off their traces, suppose the total winding takes values
+in $\{0,1\}$ and equals one at every spectral value of $A$. If $f$ is holomorphic on an open set
+containing the traces and the winding-one region, then
+$$f(A)=\frac{1}{2\pi i}\sum_i\int_{\eta_i} f(z)(zI-A)^{-1}\,dz.$$
+
+**Reading.** The source prescribes oriented boundary curves. The Lean statement specifies
+the enclosure and its orientation by total winding and uses the increasing Lipschitz
+representatives to define the integrals. -/
 theorem theorem_11_rectifiable_of_index_enclosure (A : Matrix n n ℂ) (f : analyticFunctions A)
     {ι : Type*} [Fintype ι] {p : ι → ℂ} (γ : (i : ι) → Path (p i) (p i))
     (η : ∀ i, (γ i).LipschitzReparametrization)
@@ -622,26 +639,5 @@ theorem theorem_11_rectifiable_of_index_enclosure (A : Matrix n n ℂ) (f : anal
   exact theorem_11_homological A f (fun i => (η i).path) (fun i => (η i).isLipschitz) hOpen hr
     (fun _ hw => hPositive.vanishes_outside hr hEnclose hw) hf
     (fun i w hw => (hSpectrum hw).1 i) (fun _ hw => (hSpectrum hw).2)
-
-open scoped Matrix.Norms.L2Operator Real in
-/-- **Theorem 11** of [benIsrael2003generalized], Chapter 2, Equation (53).
-The geometric enclosure is assembled from the counterclockwise outer
-boundaries and the clockwise boundaries of the holes. The winding
-hypotheses follow from customary orientation and rectifiability. -/
-theorem theorem_11_rectifiable (A : Matrix n n ℂ) (f : analyticFunctions A)
-    {outer hole : Type*} [Fintype outer] [Fintype hole] {p : outer ⊕ hole → ℂ}
-    (γ : (i : outer ⊕ hole) → Path (p i) (p i)) {owner : hole → outer}
-    (hΓ : IsCustomaryJordanBoundary γ owner) (η : ∀ i, (γ i).LipschitzReparametrization)
-    {S : Set ℂ} (hOpen : IsOpen S) (hTraces : ∀ i, Set.range (γ i) ⊆ S)
-    (hEnclose : jordanBoundaryEnclosure γ owner ⊆ S)
-    (hSpectrum : (↑(spectralValues A) : Set ℂ) ⊆ jordanBoundaryEnclosure γ owner)
-    (hf : DifferentiableOn ℂ (f : ℂ → ℂ) S) :
-    matrixFunction A f = ∑ i, (2 * π * Complex.I)⁻¹ •
-      complexLineIntegral ((η i).path) (fun z => (f : ℂ → ℂ) z • (z • 1 - A)⁻¹) := by
-  apply theorem_11_rectifiable_of_index_enclosure A f γ η hOpen hTraces
-  · simpa only [hΓ.indexEnclosure_eq η] using hEnclose
-  · exact hΓ.hasPositiveCycleIndex η
-  · simpa only [hΓ.indexEnclosure_eq η] using hSpectrum
-  · exact hf
 
 end BenIsraelGreville.Chapter02

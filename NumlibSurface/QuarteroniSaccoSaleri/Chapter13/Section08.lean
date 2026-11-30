@@ -31,8 +31,10 @@ $\|\cdot\|_{\Delta,2}$. The amplification factors of the four explicit schemes a
 scheme give the conditions $\lambda |a| \le 1$ for upwind (Exercise 6), $|\lambda a| \le 1$ for
 Lax–Friedrichs and Lax–Wendroff, and no condition for backward Euler/centred (Exercise 7). Remark
 13.4 on the stability of the leap-frog and Newmark schemes holds in the energy variables of the wave
-equation. The proofs specialize the backbone modules `Numlib.FiniteDifference.Stencil`,
-`Numlib.FiniteDifference.VonNeumann` and `Numlib.FiniteDifference.Hyperbolic`.
+equation. The proofs specialize the backbone modules
+`Numlib.NumericalAnalysis.FiniteDifference.Stencil`,
+`Numlib.NumericalAnalysis.FiniteDifference.VonNeumann` and
+`Numlib.NumericalAnalysis.FiniteDifference.Hyperbolic`.
 
 ## Main definitions
 
@@ -130,23 +132,23 @@ equation. The proofs specialize the backbone modules `Numlib.FiniteDifference.St
 ## Deviations from the source
 
 * **Residual and consistency in §13.8.1** (correction). The first displayed residual for forward
-  Euler/centered subtracts the spatial advection difference. Applying (13.37) gives a plus sign.
-  The definitions use the characteristic foot on the whole real line, and the real supremum in
-  the consistency predicate defaults to zero for unbounded error. The order estimates state
-  global derivative hypotheses and explicit constants. See
+  Euler/centered subtracts the spatial advection difference. Applying (13.37) gives a plus sign. The
+  definitions use the characteristic foot on the whole real line, and the real supremum in the
+  consistency predicate defaults to zero for unbounded error. The order estimates state global
+  derivative hypotheses and explicit constants. See
   `QuarteroniSaccoSaleri.Chapter13.truncationError_eq` and
   `QuarteroniSaccoSaleri.Chapter13.isConsistent`.
-* **Equations (13.46)–(13.49)** (reading). Convergence is uniform over a specified finite
-  horizon, and stability uses bounded linear operators on a mesh family. The discrete norm also
-  permits general $p$. The domain-of-dependence result gives the stencil cone bound; the cone
-  can contain nodes on which a particular stencil does not depend. See
+* **Equations (13.46)–(13.49)** (reading). Convergence is uniform over a specified finite horizon,
+  and stability uses bounded linear operators on a mesh family. The discrete norm also permits
+  general $p$. The domain-of-dependence result gives the stencil cone bound; the cone can contain
+  nodes on which a particular stencil does not depend. See
   `QuarteroniSaccoSaleri.Chapter13.equation_13_46` and
   `QuarteroniSaccoSaleri.Chapter13.numericalDomainOfDependence`.
-* **Equation (13.52) and Theorem 13.1** (specialization). Fourier evolution and the
-  contractivity estimates use a finite periodic grid and an arbitrary complex convolution; the
-  single-mode formula does not assert convergence of an infinite Fourier series. The forward
-  Euler instability theorem exhibits a refining periodic family, and the explicit CFL necessity
-  proof concerns convergence. See `QuarteroniSaccoSaleri.Chapter13.theorem_13_1` and
+* **Equation (13.52) and Theorem 13.1** (specialization). Fourier evolution and the contractivity
+  estimates use a finite periodic grid and an arbitrary complex convolution; the single-mode formula
+  does not assert convergence of an infinite Fourier series. The forward Euler instability theorem
+  exhibits a refining periodic family, and the explicit CFL necessity proof concerns convergence.
+  See `QuarteroniSaccoSaleri.Chapter13.theorem_13_1` and
   `QuarteroniSaccoSaleri.Chapter13.cfl_necessary`.
 * **Equation (13.53)** (reading). The maximum principle states upper and lower bounds on bounded
   grid data for both upwind directions. At positive speed the two convex-combination weights are

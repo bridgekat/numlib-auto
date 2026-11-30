@@ -9,13 +9,13 @@ import Mathlib.Topology.Instances.AddCircle.Defs
 import Mathlib.Topology.MetricSpace.Holder
 import Numlib.Analysis.Normed.Operator.BanachSteinhaus
 import Numlib.Analysis.Normed.Module.BestApprox
-import Numlib.Approximation.Chebyshev
-import Numlib.Approximation.Jackson
-import Numlib.Approximation.LeastSquares
+import Numlib.Approximation.Polynomial.Chebyshev
+import Numlib.Approximation.Polynomial.Jackson
+import Numlib.Approximation.Polynomial.LeastSquares
 import Numlib.Approximation.OrthogonalPolynomial
 import Numlib.Approximation.Trigonometric
-import Numlib.Approximation.TrigonometricInterpolation
-import Numlib.Krylov.OrthogonalPolynomials
+import Numlib.Approximation.Trigonometric.TrigonometricInterpolation
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.OrthogonalPolynomials
 import NumlibSurface.AtkinsonHan.Chapter03.Section06
 
 /-!
@@ -36,9 +36,10 @@ periodic function does not converge uniformly. Jackson's theorems bound the best
 of a function with a Hölder continuous $k$-th derivative by $c^{k+1} M_k / n^{k + \alpha}$, and with
 the Lebesgue lemma they give the rate $c_k \log n / n^{k+\alpha}$ for $\mathcal{F}_n$ and
 $\mathcal{I}_n$. For the Chebyshev weight, $\|P_N\|$ is exactly $L_N$. The proofs specialize the
-backbone modules `Numlib.Approximation.Jackson`, `Numlib.Approximation.Trigonometric`,
-`Numlib.Approximation.TrigonometricInterpolation`, `Numlib.Approximation.LeastSquares`,
-`Numlib.Approximation.OrthogonalPolynomial` and `Numlib.Analysis.Normed.Operator.BanachSteinhaus`.
+backbone modules `Numlib.Approximation.Polynomial.Jackson`, `Numlib.Approximation.Trigonometric`,
+`Numlib.Approximation.Trigonometric.TrigonometricInterpolation`,
+`Numlib.Approximation.Polynomial.LeastSquares`, `Numlib.Approximation.OrthogonalPolynomial` and
+`Numlib.Analysis.Normed.Operator.BanachSteinhaus`.
 
 ## Main definitions
 
@@ -111,17 +112,16 @@ backbone modules `Numlib.Approximation.Jackson`, `Numlib.Approximation.Trigonome
 
 ## Deviations from the source
 
-* **Jackson's theorems and the Fourier comparison** (reading). The estimates use infimum
-  distances and allow a zero Hölder constant. Equation (3.7.5) uses periodic data on the
-  circle with the unnormalized measure. Equation (3.7.9) uses the equality in the following
-  sentence of the book.
-* **Equations (3.7.13)–(3.7.18)** (generalization and correction). The expansion and row
-  norm formulas allow a finite measure and continuous families. The printed integrals in
-  (3.7.15) and (3.7.17) omit the weight needed by the weighted expansion. The
-  Christoffel–Darboux identity allows finite-moment measures beyond weight densities.
-* **Example 3.7.4** (correction). The final integral for the operator norm requires the
-  absolute value of the Dirichlet kernel. The orthonormal Chebyshev family determines the
-  kernel. See `AtkinsonHan.Chapter03.example_3_7_4`.
+* **Jackson's theorems and the Fourier comparison** (reading). The estimates use infimum distances
+  and allow a zero Hölder constant. Equation (3.7.5) uses periodic data on the circle with the
+  unnormalized measure. Equation (3.7.9) uses the equality in the following sentence of the book.
+* **Equations (3.7.13)–(3.7.18)** (generalization and correction). The expansion and row norm
+  formulas allow a finite measure and continuous families. The printed integrals in (3.7.15) and
+  (3.7.17) omit the weight needed by the weighted expansion. The Christoffel–Darboux identity allows
+  finite-moment measures beyond weight densities.
+* **Example 3.7.4** (correction). The final integral for the operator norm requires the absolute
+  value of the Dirichlet kernel. The orthonormal Chebyshev family determines the kernel. See
+  `AtkinsonHan.Chapter03.example_3_7_4`.
 * **(3.7.20)** (correction). The book quotes the bound $\|\mathcal{I}_n\| \le 1 + (2/\pi) \log n$
   for $n \ge 1$. It is false at $n = 1$, where $\|\mathcal{I}_1\| \ge 5/3$. The library proves its
   negation and the bound $\|\mathcal{I}_n\| \le 2 + (2/\pi) \log(2n + 1)$. See

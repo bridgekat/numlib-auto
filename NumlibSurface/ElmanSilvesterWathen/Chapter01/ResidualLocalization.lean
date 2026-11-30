@@ -7,23 +7,21 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineError
 
 /-!
-# Poisson residuals on conforming triangular and rectangular meshes
+# Elman, Silvester and Wathen, Chapter 1: Poisson residuals on conforming triangular and rectangular meshes
 
-The residual localization of [elman2014finite], §1.5.2, uses the volume residual
-$f+\Delta u_h$, its cell average, and the two outward half jumps on an interior edge.
-The cell Laplacian vanishes for the conforming triangular $P_1$ and fitted
-axis-aligned rectangular $Q_1$ spaces. The rectangular identity uses arclength
-and matching test traces on the physical sides or their refinement subedges.
+The residual localization of [elman2014finite], §1.5.2, uses the volume residual $f+\Delta u_h$, its
+cell average, and the two outward half jumps on an interior edge. The cell Laplacian vanishes for
+the conforming triangular $P_1$ and fitted axis-aligned rectangular $Q_1$ spaces. The rectangular
+identity uses arclength and matching test traces on the physical sides or their refinement subedges.
 
 ## Deviations from the source
 
-On the Neumann part, the flux subtracted from the volume residual is the outward
-numerical flux minus the prescribed datum. This gives the sign of the natural
-load in the weak equation. The formula includes the homogeneous case of the text.
+On the Neumann part, the flux subtracted from the volume residual is the outward numerical flux
+minus the prescribed datum. This gives the sign of the natural load in the weak equation. The
+formula includes the homogeneous case of the text.
 
-The identity on subdivided sides sums exactly the physical subedge pairings.
-The two incidences of a shared subedge contribute equal half jumps, and
-refinement edges within one rectangle cancel.
+The identity on subdivided sides sums exactly the physical subedge pairings. The two incidences of a
+shared subedge contribute equal half jumps, and refinement edges within one rectangle cancel.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01
@@ -188,11 +186,15 @@ function. -/
 def poissonP1CellH2 (uh : mesh.polySpace 2 1) (T : mesh.elems) : H₂[K°[T]] :=
   (poissonP1_brokenH2_exists mesh).choose T uh
 
+/-- The lower-order part of the cellwise $H^2$ representative is the restriction of the
+finite element function. -/
 theorem poissonP1CellH2_lower (uh : mesh.polySpace 2 1) (T : mesh.elems) :
     transportLowerOrder (poissonP1CellH2 mesh uh T) =
       triangulationRestrictH1 mesh T (uh : H₁[Ω]) :=
   (poissonP1_brokenH2_exists mesh).choose_spec.1 T uh
 
+/-- The cellwise $H^2$ representative of a piecewise linear finite element function is
+harmonic in the cell. -/
 theorem poissonP1CellH2_laplacian (uh : mesh.polySpace 2 1) (T : mesh.elems) :
     sobolevLaplacianL K°[T] (poissonP1CellH2 mesh uh T) = 0 :=
   (poissonP1_brokenH2_exists mesh).choose_spec.2 T uh

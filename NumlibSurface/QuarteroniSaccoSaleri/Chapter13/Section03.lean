@@ -3,12 +3,12 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Sobolev.Interval
-import Numlib.Approximation.CompositeQuadrature
-import Numlib.Approximation.MarkovInequality
+import Numlib.Approximation.Quadrature.CompositeQuadrature
+import Numlib.Approximation.Polynomial.MarkovInequality
 import Numlib.Approximation.OrthogonalPolynomial.LegendreNodes
-import Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz
-import Numlib.FiniteDifference.Parabolic
-import Numlib.FiniteElement.Interval
+import Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz
+import Numlib.NumericalAnalysis.FiniteDifference.Parabolic
+import Numlib.NumericalAnalysis.FiniteElement.Interval
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter12.Section03
 
 /-!
@@ -26,8 +26,8 @@ $\theta$-recursion in the eigenbasis, and the result that the $\theta$-method is
 stable for $\theta \ge 1/2$ and stable for $\theta < 1/2$ if and only if
 $\Delta t \le 2/((1 - 2\theta) \lambda_{\max})$. This analysis uses only the inner product of $V_h$
 and the form, as Remark 13.1 and Exercise 4 say, so it is stated for an arbitrary real inner product
-space $V$ with a bilinear form $a$. The proofs specialize `Numlib.Variational.Evolution`, and the
-matrix form specializes `Numlib.FiniteDifference.Parabolic`.
+space $V$ with a bilinear form $a$. The proofs specialize `Numlib.Analysis.PDE.Evolution.Evolution`,
+and the matrix form specializes `Numlib.NumericalAnalysis.FiniteDifference.Parabolic`.
 
 For piecewise linear elements on the uniform mesh with $h = 1/n$, the mass matrix is
 $M = (h/6) \operatorname{tridiag}(1, 4, 1)$, its lumped form is $hI$ (Exercise 2), and the stiffness
@@ -125,7 +125,8 @@ $\lambda_{\max} \ge c \nu N^4$ makes a condition of this form necessary.
   inner product of the source, and `a : SesqForm ℝ V` is the bilinear form restricted to it.
 * A form $a$ is positive if $a(v, v) \ge 0$ for all $v$, which is `a.IsCoerciveWith 0`, and coercive
   in the $L^2$ norm with constant $\alpha$ if $a(v, v) \ge \alpha \|v\|^2$ for all $v$, which is
-  `a.IsCoerciveWith α`. The predicate is `SesqForm.IsCoerciveWith` of `Numlib.Variational.Forms`.
+  `a.IsCoerciveWith α`. The predicate is `SesqForm.IsCoerciveWith` of
+  `Numlib.Analysis.Variational.Forms.Basic`.
 * The space $H^1(0, 1)$ is `SobolevInterval 1 0 1`, and its $j$-th weak derivative in $L^2(0, 1)$ is
   `SobolevInterval.deriv u j`. So `‖SobolevInterval.deriv u 0‖` is $\|u\|_{L^2(0,1)}$ and
   `‖SobolevInterval.deriv u 1‖` is $\|\partial_x u\|_{L^2(0,1)}$. The space $H^1_0(0, 1)$ is
@@ -144,37 +145,36 @@ $\lambda_{\max} \ge c \nu N^4$ makes a condition of this form necessary.
   $1 - x_j \le 81\pi^2/(32 N^2)$ and $w_j \le 2048/N^2$.
 * For the convergence estimates after (13.24), the library has the stability half, (13.21) and the
   $\theta$-step (13.17), and the approximation pieces: the $L^2$ projection error for $r = 1$
-  (`Numlib.Approximation.PiecewiseLinearL2`), the interpolation estimate of degree $r$ in broken
-  form (`Numlib.Approximation.SobolevInterpolation`), and, for $f = 0$, the semigroup smoothing
-  $\|A S(t) u_0\| \le \|u_0\|/t$ of Theorem 7.7 of [brezis2011functional] for the Dirichlet
-  Laplacian (`Numlib.Analysis.PDE.Heat`).
+  (`Numlib.Approximation.Interpolation.PiecewiseLinearL2`), the interpolation estimate of degree $r$
+  in broken form (`Numlib.Approximation.Interpolation.SobolevInterpolation`), and, for $f = 0$, the
+  semigroup smoothing $\|A S(t) u_0\| \le \|u_0\|/t$ of Theorem 7.7 of [brezis2011functional] for
+  the Dirichlet Laplacian (`Numlib.Analysis.PDE.Heat`).
 
 ## Deviations from the source
 
-* **Equations (13.12)–(13.17)** (reading). The weak solution has a strong $L^2$ within
-  derivative on a closed finite interval, including time zero. The discrete problems use
-  abstract real inner-product spaces, continuous forms, and bounded loads. The matrix statements
-  use Gram matrices and the one-step predicates use total scalar division. See
+* **Equations (13.12)–(13.17)** (reading). The weak solution has a strong $L^2$ within derivative on
+  a closed finite interval, including time zero. The discrete problems use abstract real
+  inner-product spaces, continuous forms, and bounded loads. The matrix statements use Gram matrices
+  and the one-step predicates use total scalar division. See
   `QuarteroniSaccoSaleri.Chapter13.equation_13_12` and
   `QuarteroniSaccoSaleri.Chapter13.equation_13_17`.
-* **Equations (13.18)–(13.21) and Exercises 13.3–13.4** (generalization). The energy identities
-  use an abstract form and dual load norm. The forced estimate gives explicit constants and one
-  dissipation term where the source uses twice that term and an unspecified $C(n)$. The unforced
-  and forced versions of Exercise 13.4 are stated separately. See
+* **Equations (13.18)–(13.21) and Exercises 13.3–13.4** (generalization). The energy identities use
+  an abstract form and dual load norm. The forced estimate gives explicit constants and one
+  dissipation term where the source uses twice that term and an unspecified $C(n)$. The unforced and
+  forced versions of Exercise 13.4 are stated separately. See
   `QuarteroniSaccoSaleri.Chapter13.equation_13_21` and
   `QuarteroniSaccoSaleri.Chapter13.exercise_13_4`.
 * **Definition 13.1 and the modal analysis after (13.22)** (reading). An eigenvector must be
   nonzero. The source drops the Kronecker delta in the last intermediate equality
-  $\lambda_h^j\delta_{ij}=\lambda_h^i$; testing a single mode gives the printed scalar
-  recursion. The conditional criterion uses nonexpansivity and includes the equality case. See
+  $\lambda_h^j\delta_{ij}=\lambda_h^i$; testing a single mode gives the printed scalar recursion.
+  The conditional criterion uses nonexpansivity and includes the equality case. See
   `QuarteroniSaccoSaleri.Chapter13.definition_13_1` and
   `QuarteroniSaccoSaleri.Chapter13.thetaMethod_eigen_recursion`.
-* **Equations (13.23)–(13.24)** (reading). The displayed time-step theorems give sufficient
-  bounds with explicit constants. The lower eigenvalue bounds that establish the necessary order
-  are separate. The spectral estimate uses the Lobatto method on the reference interval
-  $[-1,1]$. See `QuarteroniSaccoSaleri.Chapter13.equation_13_23`,
-  `QuarteroniSaccoSaleri.Chapter13.equation_13_24` and
-  `QuarteroniSaccoSaleri.Chapter13.equation_13_24_lower`.
+* **Equations (13.23)–(13.24)** (reading). The displayed time-step theorems give sufficient bounds
+  with explicit constants. The lower eigenvalue bounds that establish the necessary order are
+  separate. The spectral estimate uses the Lobatto method on the reference interval $[-1,1]$. See
+  `QuarteroniSaccoSaleri.Chapter13.equation_13_23`, `QuarteroniSaccoSaleri.Chapter13.equation_13_24`
+  and `QuarteroniSaccoSaleri.Chapter13.equation_13_24_lower`.
 * **Exercise 2, the hint** (typo). The hint prints $m_{ij} = (h/6) \cdot \{1/2 \ (i \neq j), 1 \
   (i = j)\}$. The exact integrals are $\int \varphi_i^2 = 2h/3$ and
   $\int \varphi_i \varphi_{i \pm 1} = h/6$, so $M = (h/6) \operatorname{tridiag}(1, 4, 1)$, which is

@@ -49,12 +49,13 @@ field-level theory of jet interpolation is in `Numlib.RingTheory.Polynomial.Herm
   `iteratedDeriv` enters. Each result that uses a jet has the smoothness that it needs as a
   hypothesis.
 * The module is in `Numlib.Analysis.Calculus` and not beside the numerical Hermite interpolation of
-  `Numlib.Approximation.Hermite`. The reason is that `Hermite.taylorJet` needs `iteratedDeriv`, and
-  the primary functional calculus, which uses it, must not import the numerical
+  `Numlib.Approximation.Interpolation.Hermite`. The reason is that `Hermite.taylorJet` needs
+  `iteratedDeriv`, and the primary functional calculus, which uses it, must not import the numerical
   `Numlib.Approximation` layer.
-* The real, `Fin`-indexed Hermite interpolation of `Numlib.Approximation.Hermite` is a special case
-  of `Hermite.interpolateJet`, by `Hermite.interpolate_eq_interpolateJet`. Its classical divided
-  difference is a special case of `Hermite.divDiff`, by `DividedDifference.newtonOn_eq_divDiff`.
+* The real, `Fin`-indexed Hermite interpolation of `Numlib.Approximation.Interpolation.Hermite` is a
+  special case of `Hermite.interpolateJet`, by `Hermite.interpolate_eq_interpolateJet`. Its
+  classical divided difference is a special case of `Hermite.divDiff`, by
+  `DividedDifference.newtonOn_eq_divDiff`.
 -/
 
 open Polynomial

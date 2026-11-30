@@ -1,5 +1,4 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
-desc = "Boundary-preserving weak averaging and explicit residual reliability on regular fitted rectangular meshes."
 
 [[node]]
 id = "lemma_1_26"

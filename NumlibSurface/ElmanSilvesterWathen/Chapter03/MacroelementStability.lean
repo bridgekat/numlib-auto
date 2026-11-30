@@ -4,7 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StokesHomogeneousFirstOrder
 
-/-! # Local enclosed Stokes macroelement stability -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Local enclosed Stokes macroelement stability
+
+This module accompanies Chapter 3 of [elman2014finite]. The local enclosed Stokes macroelement is
+stable when the transpose pressure kernel consists exactly of the physical constant pressures. The
+velocity and pressure subspaces are those of the local enclosed problem.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

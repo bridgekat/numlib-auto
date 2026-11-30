@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Direct.ConditionEstimation
+import Numlib.NumericalAnalysis.LinearAlgebra.Direct.ConditionEstimation
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter03.Section10
 
 /-!
@@ -17,7 +17,8 @@ exceeds $K(A)$. The module also states that $K_2(A) = K_2(R)$ for a QR factoriza
 Exercise 15, which the text cites, is formalized in
 `NumlibSurface.QuarteroniSaccoSaleri.Chapter03.Section15`.
 
-The proofs specialize the backbone modules `Numlib.Direct.ConditionEstimation` (the basic inequality
+The proofs specialize the backbone modules
+`Numlib.NumericalAnalysis.LinearAlgebra.Direct.ConditionEstimation` (the basic inequality
 $\|A^{-1}d\|/\|d\| \le \|A^{-1}\|$ and the condition estimate `condEstimate` on a Hilbert space) and
 `Numlib.Analysis.Matrix.OperatorNorm` (the identity $K_2(QR) = K_2(R)$).
 
@@ -53,9 +54,9 @@ $\|A^{-1}d\|/\|d\| \le \|A^{-1}\|$ and the condition estimate `condEstimate` on 
 
 ## Deviations from the source
 
-* **Equation (3.70) and the condition estimate** (scope). The source uses the $1$-norm and
-  $2$-norm with a triangular factor or an LU solve. The statements allow any induced $p$-norm
-  and use inverses of the input matrix directly. A zero probe gives a zero ratio.
+* **Equation (3.70) and the condition estimate** (scope). The source uses the $1$-norm and $2$-norm
+  with a triangular factor or an LU solve. The statements allow any induced $p$-norm and use
+  inverses of the input matrix directly. A zero probe gives a zero ratio.
 
 ## Not formalized
 

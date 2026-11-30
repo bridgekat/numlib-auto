@@ -7,7 +7,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularBubbleEstimator
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectanglePartitionNorm
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PressureApproximation
 
-/-! # Inverse estimates for cell-centered pressure -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Inverse estimates for cell-centered pressure
+
+This module accompanies Chapter 3 of [elman2014finite]. The local inverse estimate bounds the
+size-weighted gradient by the physical fluctuation from cell averages. The polynomial degree and
+shape bound are uniform over the family.
+-/
 
 open EuclideanSpace MeasureTheory MvPolynomial Set SobolevMultiIndex TopologicalSpace
 open scoped ENNReal

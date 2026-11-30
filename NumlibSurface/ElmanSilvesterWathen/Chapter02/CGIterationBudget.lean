@@ -4,20 +4,20 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareConditionAsymptotics
-import Numlib.Krylov.Convergence.CGIterationLimit
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CGIterationLimit
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
-# Conjugate-gradient iteration budgets for Poisson problems
+# Elman, Silvester and Wathen, Chapter 2: Conjugate-gradient iteration budgets for Poisson problems
 
-Section 2.1.2 of [elman2014finite] relates a logarithmic Chebyshev threshold
-to energy accuracy and to a computable residual test. The normalized threshold
-has an explicit limit. A mesh-dependent budget certifies both tolerances under
-the spectral condition estimate, and has order $O(h^{-1}|\log h|)$.
+Section 2.1.2 of [elman2014finite] relates a logarithmic Chebyshev threshold to energy accuracy and
+to a computable residual test. The normalized threshold has an explicit limit. A mesh-dependent
+budget certifies both tolerances under the spectral condition estimate, and has order
+$O(h^{-1}|\log h|)$.
 
-For the side-two square stencil, the condition-number expansion gives a valid
-spectral constant of one once there are at least nine cells along each side.
+For the side-two square stencil, the condition-number expansion gives a valid spectral constant of
+one once there are at least nine cells along each side.
 -/
 
 open Filter

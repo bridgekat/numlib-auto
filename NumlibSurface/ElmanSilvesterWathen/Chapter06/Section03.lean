@@ -5,56 +5,49 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
-import Numlib.Variational.AdvectionDiffusion
+import Numlib.Analysis.PDE.Transport.AdvectionDiffusion
 
 /-!
-# The streamline diffusion discretization
+# Elman, Silvester and Wathen, Section 6.3: Approximation by finite elements
 
-Section 6.3 of [elman2014finite] adds an elementwise strong residual pairing to the
-conforming Galerkin equations. The cellwise Laplacians come from compatible $H^2$
-restrictions. The low-order stability result and the higher-order absorption estimate
-apply to the affine discrete problem on its homogeneous test space. The compatible
-cell lifts are constructed on conforming triangular $P_1$ and on finite-dimensional
-conforming spaces with physical rectangular $Q_1$ representatives. Their cell
-Laplacians vanish. On bounded cells with the stated trace, density and wind
-regularity, the homogeneous unit bubble exists uniquely, is nonnegative almost
-everywhere, and has positive mean when the cell is nonempty. Zero extension
-assembles the homogeneous cell spaces into the global bubble space. Testing
-with an extended bubble gives the exact cell residual equation. The two Green
-identities give the local Schur term. On harmonic discrete carriers with
-cellwise constant directional derivatives, wind, and source, the global
-enriched and streamline equations are equivalent. The weights are the
-exact cell unit-bubble means. Conforming triangular $P_1$ spaces with the
-stated element data meet those hypotheses.
-On an interval the unit-load bubble solves the zero-trace weak problem, and eliminating the local
-correction produces the exact coth weight. The uniform piecewise affine stencil
-has the centered recurrence at the effective viscosity.
+Section 6.3 of [elman2014finite] adds an elementwise strong residual pairing to the conforming
+Galerkin equations. The cellwise Laplacians come from compatible $H^2$ restrictions. The low-order
+stability result and the higher-order absorption estimate apply to the affine discrete problem on
+its homogeneous test space. The compatible cell lifts are constructed on conforming triangular $P_1$
+and on finite-dimensional conforming spaces with physical rectangular $Q_1$ representatives. Their
+cell Laplacians vanish. On bounded cells with the stated trace, density and wind regularity, the
+homogeneous unit bubble exists uniquely, is nonnegative almost everywhere, and has positive mean
+when the cell is nonempty. Zero extension assembles the homogeneous cell spaces into the global
+bubble space. Testing with an extended bubble gives the exact cell residual equation. The two Green
+identities give the local Schur term. On harmonic discrete carriers with cellwise constant
+directional derivatives, wind, and source, the global enriched and streamline equations are
+equivalent. The weights are the exact cell unit-bubble means. Conforming triangular $P_1$ spaces
+with the stated element data meet those hypotheses. On an interval the unit-load bubble solves the
+zero-trace weak problem, and eliminating the local correction produces the exact coth weight. The
+uniform piecewise affine stencil has the centered recurrence at the effective viscosity.
 
 ## Deviations from the source
 
-* **Equations (6.38)–(6.41)** (reading). The Neumann data are kept in the Galerkin load
-  with the factor $\epsilon$ from (6.11). Only the extra streamline test is broken.
-* **Equations (6.29)–(6.35)** (reading). The scalar weight derivation uses
-  both cellwise constant source and wind for affine shapes. A rectangular
-  $Q_1$ directional derivative can vary even with constant wind, as shown
-  by the counterexample to Remark 6.10.
-* **Equation (6.44)** (reading). For a nonzero frozen wind on an axis-aligned
-  rectangle, the streamline length in the footnote is the longest parallel chord.
-  The smart parameter has the additional cap $h^2/(16\epsilon)$ and is strictly
-  below the exact interval bubble weight for positive wind and viscosity.
-* **Problem 6.1** (correction). The derivative diverges at the outflow $x=L$.
-  The printed point $x=1$ is the outflow only on the unit interval. When $L>1$
-  the derivative there converges to $1/w$.
+* **Equations (6.38)–(6.41)** (reading). The Neumann data are kept in the Galerkin load with the
+  factor $\epsilon$ from (6.11). Only the extra streamline test is broken.
+* **Equations (6.29)–(6.35)** (reading). The scalar weight derivation uses both cellwise constant
+  source and wind for affine shapes. A rectangular $Q_1$ directional derivative can vary even with
+  constant wind, as shown by the counterexample to Remark 6.10.
+* **Equation (6.44)** (reading). For a nonzero frozen wind on an axis-aligned rectangle, the
+  streamline length in the footnote is the longest parallel chord. The smart parameter has the
+  additional cap $h^2/(16\epsilon)$ and is strictly below the exact interval bubble weight for
+  positive wind and viscosity.
+* **Problem 6.1** (correction). The derivative diverges at the outflow $x=L$. The printed point
+  $x=1$ is the outflow only on the unit interval. When $L>1$ the derivative there converges to
+  $1/w$.
 
 ## Not formalized
 
-* Higher-order mesh-uniform inverse constants and geometric estimator constants
-  require separate estimates. The higher-order stability theorem takes a local
-  inverse bound as input.
-* Condensation for variable cell residuals or directional derivatives needs
-  the full local residual solve in place of the scalar weight calculation.
-  Strict interior pointwise positivity and explicit two-dimensional profiles
-  remain open.
+* Higher-order mesh-uniform inverse constants and geometric estimator constants require separate
+  estimates. The higher-order stability theorem takes a local inverse bound as input.
+* Condensation for variable cell residuals or directional derivatives needs the full local residual
+  solve in place of the scalar weight calculation. Strict interior pointwise positivity and explicit
+  two-dimensional profiles remain open.
 -/
 
 open MeasureTheory Set TopologicalSpace SobolevMultiIndex
@@ -270,11 +263,13 @@ noncomputable def streamlineDiffusionNorm (M : Mesh) (ε : ℝ)
     (w : Lp (FlowSpace n) ⊤ μ[Ω]) (δ : E → ℝ) (v : H[Ω]) : ℝ :=
   Real.sqrt (streamlineDiffusionEnergy M ε w δ v)
 
+/-- The streamline diffusion energy controls the squared gradient seminorm. -/
 theorem streamlineDiffusionEnergy_ge_grad (M : Mesh) (ε : ℝ)
     (w : Lp (FlowSpace n) ⊤ μ[Ω]) (δ : E → ℝ) (hδ : ∀ e, 0 ≤ δ e) (v : H[Ω]) :
     ε * gradNorm v ^ 2 ≤ streamlineDiffusionEnergy M ε w δ v :=
   le_add_of_nonneg_right (Finset.sum_nonneg fun e _ => mul_nonneg (hδ e) (sq_nonneg _))
 
+/-- The square of the streamline diffusion norm is its defining energy expression. -/
 theorem streamlineDiffusionNorm_sq (M : Mesh) (ε : ℝ)
     (w : Lp (FlowSpace n) ⊤ μ[Ω]) (δ : E → ℝ) (hε : 0 ≤ ε) (hδ : ∀ e, 0 ≤ δ e)
     (v : H[Ω]) :
@@ -660,6 +655,9 @@ end PlanarLowOrderCells
 /-- The mesh Péclet number (6.24) includes the factor of two in the denominator. -/
 noncomputable def meshPecletNumber (W h ε : ℝ) : ℝ := AdvectionDiffusion.localPeclet W h ε
 
+/-- The mesh Péclet number equals the global Péclet number times $h/L$, with the factor $1/2$
+included.
+-/
 theorem meshPecletNumber_eq_global (W h L ε : ℝ) (hL : L ≠ 0) :
     meshPecletNumber W h ε = (|W| * L / ε) / 2 * (h / L) := by
   unfold meshPecletNumber AdvectionDiffusion.localPeclet
@@ -751,10 +749,12 @@ noncomputable def streamlineDiffusionParameter (s h ε : ℝ) : ℝ :=
     (h / (2 * |s|)) * (1 - 1 / meshPecletNumber s h ε)
   else 0
 
+/-- With zero wind, the streamline diffusion parameter vanishes. -/
 theorem streamlineDiffusionParameter_zero_wind (h ε : ℝ) :
     streamlineDiffusionParameter 0 h ε = 0 := by
   simp [streamlineDiffusionParameter, meshPecletNumber, AdvectionDiffusion.localPeclet]
 
+/-- The streamline diffusion parameter is nonnegative under the stated assumptions. -/
 theorem streamlineDiffusionParameter_nonneg (s h ε : ℝ) (hh : 0 ≤ h) :
     0 ≤ streamlineDiffusionParameter s h ε := by
   unfold streamlineDiffusionParameter
@@ -2161,6 +2161,7 @@ noncomputable def triangleStreamlinePolynomial (M : Matrix (Fin 2) (Fin 2) ℝ)
     (w : FlowSpace 2) (p : P) : P :=
   ∑ i, C (w i) * Chapter01.triangleGradientPolynomial M p i
 
+/-- Evaluation of the triangle streamline polynomial is given by its explicit polynomial formula. -/
 theorem eval_triangleStreamlinePolynomial (M : Matrix (Fin 2) (Fin 2) ℝ)
     (w : FlowSpace 2) (p : P) (x : FlowSpace 2) :
     eval (WithLp.ofLp x) (triangleStreamlinePolynomial M w p) =
@@ -2168,6 +2169,7 @@ theorem eval_triangleStreamlinePolynomial (M : Matrix (Fin 2) (Fin 2) ℝ)
   rw [EuclideanSpace.real_inner_eq_sum, triangleStreamlinePolynomial, map_sum]
   simp only [map_mul, eval_C, Chapter01.eval_triangleGradientPolynomial, mul_comm]
 
+/-- The triangle streamline polynomial has total degree at most the asserted bound. -/
 theorem totalDegree_triangleStreamlinePolynomial_le (M : Matrix (Fin 2) (Fin 2) ℝ)
     (w : FlowSpace 2) {p : P} {k : ℕ} (hp : p.totalDegree ≤ k) :
     (triangleStreamlinePolynomial M w p).totalDegree ≤ k - 1 := by
@@ -2220,6 +2222,7 @@ private theorem intervalBubble_hasDerivAt_exp (ε w x : ℝ) :
     simpa using ((hasDerivAt_id x).const_mul w).div_const ε
   simpa [Function.comp_def, mul_comm] using (Real.hasDerivAt_exp (w * x / ε)).comp x hx
 
+/-- The interval bubble has the stated derivative at every real point. -/
 theorem intervalBubble_hasDerivAt (h ε w x : ℝ) :
     HasDerivAt (intervalBubble h ε w)
       (1 / w - (h / w) * (w / ε) * Real.exp (w * x / ε) /
@@ -2229,11 +2232,13 @@ theorem intervalBubble_hasDerivAt (h ε w x : ℝ) :
     (Real.exp (w * h / ε) - 1)).const_mul (h / w))
   exact (hx.sub hg).congr_deriv (by ring)
 
+/-- The derivative of the interval bubble is the displayed polynomial. -/
 theorem intervalBubble_deriv (h ε w x : ℝ) :
     deriv (intervalBubble h ε w) x = 1 / w -
       (h / w) * (w / ε) * Real.exp (w * x / ε) / (Real.exp (w * h / ε) - 1) :=
   (intervalBubble_hasDerivAt h ε w x).deriv
 
+/-- The second derivative of the interval bubble is the displayed polynomial. -/
 theorem intervalBubble_deriv2 (h ε w x : ℝ) :
     deriv (deriv (intervalBubble h ε w)) x =
       -(h / w) * (w / ε)^2 * Real.exp (w * x / ε) / (Real.exp (w * h / ε) - 1) := by
@@ -2242,6 +2247,7 @@ theorem intervalBubble_deriv2 (h ε w x : ℝ) :
   exact ((hasDerivAt_const x (1 / w)).sub
     (hz.div_const (Real.exp (w * h / ε) - 1))).deriv.trans (by ring)
 
+/-- The interval bubble is twice continuously differentiable. -/
 theorem intervalBubble_contDiff (h ε w : ℝ) (m : ℕ∞) :
     ContDiff ℝ m (intervalBubble h ε w) := by
   unfold intervalBubble
@@ -2487,11 +2493,13 @@ private theorem intervalSmooth_deriv_eqOn {h : ℝ} (hh : 0 < h) {u : ℝ → �
 noncomputable def intervalSobolevBubble (h ε w : ℝ) (hh : 0 < h) : H h :=
   intervalSmoothLift hh (intervalBubble_contDiff h ε w 2)
 
+/-- The interval Sobolev bubble is represented by the corresponding polynomial function. -/
 theorem intervalSobolevBubble_rep {h ε w : ℝ} (hh : 0 < h) :
     EqOn (SobolevInterval.rep (intervalSobolevBubble h ε w hh)) (intervalBubble h ε w)
       (Icc 0 h) :=
   intervalSmoothLift_rep hh (intervalBubble_contDiff h ε w 2)
 
+/-- The interval Sobolev bubble has zero boundary trace. -/
 theorem intervalSobolevBubble_mem_zero {h ε w : ℝ} (hh : 0 < h)
     (hε : 0 < ε) (hw : 0 < w) :
     intervalSobolevBubble h ε w hh ∈ SobolevIntervalZero 0 h := by
@@ -2551,6 +2559,7 @@ private theorem intervalAffine_contDiff (l slope : ℝ) :
 noncomputable def intervalAffine (h l s : ℝ) (hh : 0 < h) : H h :=
   intervalSmoothLift hh (intervalAffine_contDiff l s)
 
+/-- The interval affine Sobolev function is represented by its affine representative. -/
 theorem intervalAffine_rep {h l s : ℝ} (hh : 0 < h) :
     EqOn (SobolevInterval.rep (intervalAffine h l s hh)) (fun t => l + s*t) (Icc 0 h) :=
   intervalSmoothLift_rep hh (intervalAffine_contDiff l s)
@@ -2731,6 +2740,7 @@ noncomputable def intervalStreamlineDiffusionForm (h ε w δ : ℝ) :
     SesqForm ℝ (SobolevInterval 1 0 h) :=
   intervalConvectionDiffusionForm h (ε + δ*w^2) w
 
+/-- Subtracting the streamline diffusion forms gives the stated bilinear form difference. -/
 theorem intervalStreamlineDiffusionForm_sub (h ε w δ : ℝ)
     (u v : SobolevInterval 1 0 h) :
     intervalStreamlineDiffusionForm h ε w δ u v -

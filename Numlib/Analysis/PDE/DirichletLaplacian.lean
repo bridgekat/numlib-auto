@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Distributions.TestFunctionOps
-import Numlib.Analysis.ODE.HilleYosida
+import Numlib.Analysis.Normed.Operator.Unbounded.HilleYosida
 import Numlib.Analysis.PDE.Bochner
 import Numlib.Analysis.PDE.Elliptic.Regularity
 

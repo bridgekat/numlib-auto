@@ -17,11 +17,14 @@ least squares and the generalized SVD (§6.1), least squares with quadratic and 
 Procrustes problem and principal angles (§6.4), and the updating of QR and Cholesky factorizations
 (§6.5). The chapter is real. Its algorithms are exact programs; the chapter has no rounding-error
 analysis. The proofs use `Numlib.LinearAlgebra.Matrix.LeastSquares.Weighted`,
-`Numlib.LinearAlgebra.Matrix.LeastSquares.Regularized`, `Numlib.LinearAlgebra.Matrix.GSVD`,
+`Numlib.LinearAlgebra.Matrix.LeastSquares.Regularized`,
+`Numlib.LinearAlgebra.Matrix.Decomposition.GSVD`,
 `Numlib.LinearAlgebra.Matrix.LeastSquares.Constrained`,
-`Numlib.LinearAlgebra.Matrix.LeastSquares.Total`, `Numlib.LinearAlgebra.Matrix.Procrustes`,
-`Numlib.Analysis.InnerProductSpace.PrincipalAngles` and `Numlib.Direct.Updating`. The module imports
-the section modules and declares nothing.
+`Numlib.LinearAlgebra.Matrix.LeastSquares.Total`,
+`Numlib.LinearAlgebra.Matrix.LeastSquares.Procrustes`,
+`Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Direct.Updating`. The module imports the section modules and
+declares nothing.
 
 ## Contents
 

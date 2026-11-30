@@ -5,7 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 
-/-! # Stokes cell volume and traction residuals -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Stokes cell volume and traction residuals
+
+This module accompanies Chapter 3 of [elman2014finite]. The volume residuals in (3.141)–(3.143) of
+[elman2014finite]. The momentum residual is the weak cell Laplacian minus the pressure gradient and
+the continuity residual is the weak cell divergence.
+-/
 
 open MeasureTheory SobolevMultiIndex TopologicalSpace
 open scoped ENNReal InnerProductSpace RealInnerProductSpace

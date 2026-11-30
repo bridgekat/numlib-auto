@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.AnchoredLipschitz
+import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitz
 import Numlib.Analysis.InnerProductSpace.EuclideanProd
 import Numlib.Optimization.Complexity.ScaledRestart
 import Numlib.Optimization.Constrained.TwoPhase

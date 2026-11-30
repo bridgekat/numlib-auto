@@ -1,9 +1,9 @@
 import Mathlib.Analysis.Subadditive
 import Mathlib.Basic.Real.Pointwise
-import Numlib.Krylov.Convergence.CG
-import Numlib.Krylov.Convergence.GMRES.BlockBound
-import Numlib.Krylov.Convergence.GMRESCurve
-import Numlib.Krylov.Convergence.MinRes
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.GMRES.BlockBound
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.GMRESCurve
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.MinRes
 import Numlib.LinearAlgebra.Matrix.WeightedAdjoint
 import NumlibSurface.BenziGolubLiesen.Section09
 

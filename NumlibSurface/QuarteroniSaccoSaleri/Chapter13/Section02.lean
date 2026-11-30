@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.FiniteDifference.Hyperbolic
-import Numlib.FiniteDifference.Parabolic
+import Numlib.NumericalAnalysis.FiniteDifference.Hyperbolic
+import Numlib.NumericalAnalysis.FiniteDifference.Parabolic
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 13.2: Finite differences for the heat equation
@@ -23,9 +23,10 @@ $\Delta t \nu \mu_{\max} < 2$. The condition $\Delta t \le h^2/(2\nu)$ is suffic
 is not necessary. Backward Euler is unconditionally asymptotically stable. Exercise 1 of Chapter 13
 gives the accuracy: the local truncation error of the $\theta$-method is $O(\Delta t + h^2)$ in
 general and $O(\Delta t^2 + h^2)$ for $\theta = 1/2$. The proofs specialize the backbone modules
-`Numlib.FiniteDifference.Parabolic` and `Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz` to the
-mass matrix $I$ and the stiffness matrix $\nu A_{fd}$, and use the Taylor bounds of
-`Numlib.FiniteDifference.Hyperbolic`.
+`Numlib.NumericalAnalysis.FiniteDifference.Parabolic` and
+`Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz` to the mass matrix $I$ and the stiffness
+matrix $\nu A_{fd}$, and use the Taylor bounds of
+`Numlib.NumericalAnalysis.FiniteDifference.Hyperbolic`.
 
 ## Main definitions
 
@@ -77,14 +78,14 @@ mass matrix $I$ and the stiffness matrix $\nu A_{fd}$, and use the Taylor bounds
 ## Deviations from the source
 
 * **Equations (13.8)–(13.11)** (reading). The semidiscrete equation uses within derivatives on a
-  closed finite time interval. The $\theta$-step is a total one-step map using matrix inverse,
-  and equivalence with the difference equation is proved for $\theta\ge0$, positive diffusion,
-  and positive time step. The homogeneous spectral-radius criterion explicitly quantifies over
-  all initial vectors. See `QuarteroniSaccoSaleri.Chapter13.equation_13_8_iff` and
+  closed finite time interval. The $\theta$-step is a total one-step map using matrix inverse, and
+  equivalence with the difference equation is proved for $\theta\ge0$, positive diffusion, and
+  positive time step. The homogeneous spectral-radius criterion explicitly quantifies over all
+  initial vectors. See `QuarteroniSaccoSaleri.Chapter13.equation_13_8_iff` and
   `QuarteroniSaccoSaleri.Chapter13.equation_13_11`.
-* **Exercise 13.1** (reading). The residual is that of the space-time heat scheme, as indicated
-  by the $h^2$ term in the exercise. The bound supplies explicit constants under global fourth-
-  order derivative bounds. See `QuarteroniSaccoSaleri.Chapter13.exercise_13_1`.
+* **Exercise 13.1** (reading). The residual is that of the space-time heat scheme, as indicated by
+  the $h^2$ term in the exercise. The bound supplies explicit constants under global fourth- order
+  derivative bounds. See `QuarteroniSaccoSaleri.Chapter13.exercise_13_1`.
 * **Stability condition after (13.11)** (correction). The source states that forward Euler is
   asymptotically stable if and only if $\Delta t < h^2/(2\nu)$. This condition is sufficient but not
   necessary; the exact condition is $\Delta t \nu \mu_{\max} < 2$ with $\mu_{\max} < 4/h^2$. See

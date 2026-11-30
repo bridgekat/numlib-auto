@@ -6,7 +6,13 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealPairBestApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularVelocityApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PressureApproximation
 
-/-! # First-order error of the stable rectangular Stokes discretization -/
+/-!
+# Elman, Silvester and Wathen, Chapter 8: First-order error of the stable rectangular Stokes discretization
+
+This module accompanies Chapter 8 of [elman2014finite]. With a discrete stability lower bound, the
+physical ideally stabilized Stokes projection has a first-order velocity and pressure error on
+fitted rectangular four-cell macroelements.
+-/
 
 open MeasureTheory Module SobolevMultiIndex TopologicalSpace
 

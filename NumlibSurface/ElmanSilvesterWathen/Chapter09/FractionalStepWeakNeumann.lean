@@ -2,12 +2,17 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Friedrichs
-import Numlib.Variational.CompactGalerkinStability
+import Numlib.Analysis.Sobolev.Inequality.Friedrichs
+import Numlib.Analysis.Variational.Galerkin.Compact.CompactGalerkinStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.FractionalStepProjectionBoundary
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
 
-/-! # The mean-zero weak Neumann projection of a physical velocity -/
+/-!
+# Elman, Silvester and Wathen, Chapter 9: The mean-zero weak Neumann projection of a physical velocity
+
+This module accompanies Chapter 9 of [elman2014finite]. The physical weak gradient sends a scalar
+Sobolev function to its vector of spatial $L^2$ weak derivatives.
+-/
 
 namespace ElmanSilvesterWathen.Chapter09
 

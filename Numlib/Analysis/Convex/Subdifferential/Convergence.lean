@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Convex.Exposed
-import Numlib.Analysis.Convex.Convergence
+import Numlib.Analysis.Convex.Function.Convergence
 import Numlib.Analysis.Convex.Subdifferential.Bounded
 
 /-!
@@ -46,9 +46,9 @@ direction $y$. The presentation follows [rockafellar1970convex], §24.
 
 * The upper limit is stated without values at infinity: every real $\mu$ above $g'(x; y)$ is
   eventually an upper bound of $f_i'(x_i; y_i)$.
-* The convergence theory of `Numlib.Analysis.Convex.Convergence` is for real-valued functions that
-  are convex on $U$ (`ConvexOn ℝ U`), while subgradients are for functions with values in
-  $[-\infty, +\infty]$. The link is `ConvexAnalysis.ConvexFn.convexOn_toReal_convexDom`.
+* The convergence theory of `Numlib.Analysis.Convex.Function.Convergence` is for real-valued
+  functions that are convex on $U$ (`ConvexOn ℝ U`), while subgradients are for functions with
+  values in $[-\infty, +\infty]$. The link is `ConvexAnalysis.ConvexFn.convexOn_toReal_convexDom`.
 * The ball $\varepsilon B$ needs a norm on the dual space, so the statements about subgradients are
   for a real inner product space paired with itself by `innerₗ E`.
 * Two classical hypotheses are not needed. The sequence $(x_i)$ need not lie in $U$; it only has to

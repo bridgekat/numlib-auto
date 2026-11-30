@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Matrix.PosDef
-import Numlib.Analysis.Calculus.MeanValue
+import Numlib.Analysis.Calculus.Deriv.MeanValue
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
-import Numlib.Nonlinear.QuasiNewton
+import Numlib.NumericalAnalysis.Nonlinear.QuasiNewton
 
 /-!
 # Secant updates of a Hessian approximation
@@ -62,9 +62,10 @@ definiteness under the curvature condition $y^T s > 0$.
 * The updates are stated for matrices `Matrix n n ℝ`, not for operators, because every statement is
   about symmetry and the Frobenius norm. The rank-one secant update (7.42) of
   [quarteroni2000numerical] with an arbitrary scaling vector $c$, `Matrix.rankOneSecantUpdate`, and
-  Broyden's update `Matrix.broydenUpdate` (the case $c = s$), are in `Numlib.Nonlinear.QuasiNewton`,
-  so that the nonsymmetric updates for systems and the symmetric updates for minimization share one
-  definition. The operator form of the nonsymmetric update is `Broyden.update`.
+  Broyden's update `Matrix.broydenUpdate` (the case $c = s$), are in
+  `Numlib.NumericalAnalysis.Nonlinear.QuasiNewton`, so that the nonsymmetric updates for systems and
+  the symmetric updates for minimization share one definition. The operator form of the nonsymmetric
+  update is `Broyden.update`.
 * The Frobenius norm is the scoped instance `Matrix.Norms.Frobenius`, opened in the sections that
   use it. The convergence of the symmetrization iteration is stated in the product topology of
   `Matrix n n ℝ`, which every matrix norm induces.

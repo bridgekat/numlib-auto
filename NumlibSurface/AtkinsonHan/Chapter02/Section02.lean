@@ -7,7 +7,7 @@ import Mathlib.Analysis.CStarAlgebra.Spectrum
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Normed.Operator.NNNorm
 import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Numlib.IntegralEquations.Basic
+import Numlib.Analysis.IntegralEquations.Basic
 import NumlibSurface.AtkinsonHan.Chapter01.Section01
 import NumlibSurface.AtkinsonHan.Chapter02.Section01
 
@@ -26,7 +26,7 @@ and $\|\cdot\|_2$, and the norm of an integral operator with continuous kernel o
 
 The book's $\mathcal{L}(V, W)$ is Mathlib's `V →L[𝕜] W`, so Theorems 2.2.5 and 2.2.10 restate facts
 that Mathlib already has. The norm of an integral operator is the backbone result
-`IntegralOperator.norm_fredholm` of `Numlib.IntegralEquations.Basic`.
+`IntegralOperator.norm_fredholm` of `Numlib.Analysis.IntegralEquations.Basic`.
 
 ## Main definitions
 
@@ -469,16 +469,17 @@ end MatrixL2
 
 section IntegralOperator
 
-/-- **Example 2.2.9** of [han2009theoretical], formula (2.2.8). Let $a \le b$ and let $k$ be a
-real continuous function on $[a, b] \times [a, b]$. The integral operator
+/-- **Example 2.2.9** of [han2009theoretical], formula (2.2.8). Let $a \le b$ and let $k$ be a real
+continuous function on $[a, b] \times [a, b]$. The integral operator
 $$Kv(x) = \int_a^b k(x, y) v(y) \, dy$$
 on $C[a, b]$ is bounded, and
 $$\|K\| = \max_{a \le x \le b} \int_a^b |k(x, y)| \, dy.$$
 
 The same formula is (3.7.9) and (3.7.17) in Chapter 3. The operator is
 `IntegralOperator.fredholm`, and the formula is the backbone theorem
-`IntegralOperator.norm_fredholm` of `Numlib.IntegralEquations.Basic`. In Lean the maximum is a
-supremum over $x$, and the kernel is extended to $y \in \mathbb{R}$ by `Set.projIcc`. -/
+`IntegralOperator.norm_fredholm` of `Numlib.Analysis.IntegralEquations.Basic`. In Lean the
+maximum is a supremum over $x$, and the kernel is extended to $y \in \mathbb{R}$ by
+`Set.projIcc`. -/
 theorem equation_2_2_8 {a b : ℝ} (hab : a ≤ b) (k : C(Set.Icc a b × Set.Icc a b, ℝ)) :
     ‖IntegralOperator.fredholm hab k‖ = ⨆ x, ∫ y in a..b, |k (x, Set.projIcc a b hab y)| :=
   IntegralOperator.norm_fredholm hab k

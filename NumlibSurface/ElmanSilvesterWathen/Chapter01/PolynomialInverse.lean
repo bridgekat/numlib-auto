@@ -2,16 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.PolynomialInverse
+import Numlib.NumericalAnalysis.FiniteElement.Interpolation.PolynomialInverse
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 
 /-!
-# Local polynomial inverse estimates for Poisson elements
+# Elman, Silvester and Wathen, Chapter 1: Local polynomial inverse estimates for Poisson elements
 
-Lemma 1.27 of [elman2014finite] bounds the element gradient of a rectilinear
-polynomial of fixed degree by its element volume norm times the inverse
-longest edge length. The constants retain the triangle angle or rectangle
-aspect ratio.
+Lemma 1.27 of [elman2014finite] bounds the element gradient of a rectilinear polynomial of fixed
+degree by its element volume norm times the inverse longest edge length. The constants retain the
+triangle angle or rectangle aspect ratio.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

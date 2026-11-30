@@ -2,16 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Triangulation
+import Numlib.Analysis.Sobolev.Domain.Triangulation
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TensorPressureMass
 
 /-!
-# Rectangular biquadratic pressure mass
+# Elman, Silvester and Wathen, Chapter 4: Rectangular biquadratic pressure mass
 
-Remark 4.4 of [elman2014finite] gives the mass-to-diagonal constants for
-rectangular $Q_2$ pressure approximation. The actual endpoint and midpoint
-Lagrange products give three one-axis eigenvalues. Their two-axis products
-give the sharp cell constants $1/4$ and $25/16$ in (4.24).
+Remark 4.4 of [elman2014finite] gives the mass-to-diagonal constants for rectangular $Q_2$ pressure
+approximation. The actual endpoint and midpoint Lagrange products give three one-axis eigenvalues.
+Their two-axis products give the sharp cell constants $1/4$ and $25/16$ in (4.24).
 -/
 
 namespace ElmanSilvesterWathen.Chapter04

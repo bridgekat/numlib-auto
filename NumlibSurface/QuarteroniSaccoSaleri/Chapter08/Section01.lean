@@ -3,10 +3,10 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Vandermonde
-import Numlib.Approximation.Chebyshev
+import Numlib.Approximation.Polynomial.Chebyshev
 import Numlib.Approximation.Interpolation
-import Numlib.Approximation.NewtonForm
-import Numlib.Approximation.RungePhenomenon
+import Numlib.Approximation.Interpolation.NewtonForm
+import Numlib.Approximation.Interpolation.RungePhenomenon
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 8.1: Polynomial interpolation
@@ -29,8 +29,8 @@ backbone modules `Numlib.Approximation.Interpolation` (the error formula
 `Lagrange.exists_sub_interpolate_eq_of_contDiffOn`, the interpolation operator
 `Lagrange.interpolateCLM` and its norm `Lagrange.norm_interpolateCLM`),
 `Numlib.Analysis.Normed.Module.BestApprox` (the Lebesgue lemma
-`norm_sub_apply_le_of_isIdempotentElem`) and `Numlib.Approximation.RungePhenomenon` (Runge's
-counterexample).
+`norm_sub_apply_le_of_isIdempotentElem`) and `Numlib.Approximation.Interpolation.RungePhenomenon`
+(Runge's counterexample).
 
 ## Main definitions
 
@@ -180,8 +180,8 @@ points of $[a, b]$. Then the point evaluations $f \mapsto f(x_i)$ on $C([a, b])$
 over $\mathbb{P}_n$: for all values $y_0, \ldots, y_n$ there is exactly one $p \in \mathbb{P}_n$
 with $p(x_i) = y_i$ for all $i$.
 
-Unisolvence is `Approximation.IsUnisolvent` of `Numlib.Approximation.Unisolvent`, and the proof
-specializes `Lagrange.isUnisolvent_polyLE`. -/
+Unisolvence is `Approximation.IsUnisolvent` of `Numlib.Approximation.Interpolation.Unisolvent`,
+and the proof specializes `Lagrange.isUnisolvent_polyLE`. -/
 theorem theorem_8_1_isUnisolvent {a b : ℝ} {x : Fin (n + 1) → Icc a b}
     (hx : Function.Injective x) :
     Approximation.IsUnisolvent (polyLE (Icc a b) n) fun i => ContinuousMap.evalCLM ℝ (x i) :=

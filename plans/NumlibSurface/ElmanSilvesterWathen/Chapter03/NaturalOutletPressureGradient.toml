@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter03'
-
-[[node]]
-id = 'lemma_3_15_rectangularMeshes_naturalOutletPatch_locally_weighted'
-source = 'elman2014finite, Lemma 3.15, local natural outlet with fixed outward sign'
-
-[[node]]
-id = 'lemma_3_15'
-source = 'elman2014finite, Lemma 3.15 and (3.137), fitted mixed full-pressure bound on an exposed open outlet'

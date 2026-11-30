@@ -5,11 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleLift
 
 /-!
-# Side integrals of conforming rectangular functions
+# Elman, Silvester and Wathen, Chapter 1: Side integrals of conforming rectangular functions
 
-The trace of a fitted nodal function on each side is the affine
-interpolant of the two endpoint values. Its integral is their mean
-times the physical side length.
+The trace of a fitted nodal function on each side is the affine interpolant of the two endpoint
+values. Its integral is their mean times the physical side length. This material accompanies Chapter
+1 of [elman2014finite].
 -/
 
 open EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace

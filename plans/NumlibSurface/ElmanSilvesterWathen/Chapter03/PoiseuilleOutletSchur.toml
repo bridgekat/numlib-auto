@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter03'
-
-[[node]]
-id = 'stokesMatrixForms_schur_bounds_of_dual_infSup'
-source = 'elman2014finite, §3.5, (3.161)–(3.168)'
-
-[[node]]
-id = 'poiseuilleOutletQ2Q1_uniform_schur'
-source = 'elman2014finite, Proposition 3.24, (3.169) and §4.2, pressure Schur complement'

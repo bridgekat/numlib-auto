@@ -5,11 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 
 /-!
-# Overlap of rectangular vertex patches
+# Elman, Silvester and Wathen, Chapter 1: Overlap of rectangular vertex patches
 
-Each rectangle belongs to at most sixteen patches obtained by collecting
-the cells sharing a vertex. This gives the corresponding bound for
-sums of nonnegative local energies.
+Each rectangle belongs to at most sixteen patches obtained by collecting the cells sharing a vertex.
+This gives the corresponding bound for sums of nonnegative local energies. This material accompanies
+Chapter 1 of [elman2014finite].
 -/
 
 open MeasureTheory Set TopologicalSpace

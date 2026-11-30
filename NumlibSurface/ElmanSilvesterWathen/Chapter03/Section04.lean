@@ -5,25 +5,38 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
 import Numlib.LinearAlgebra.Matrix.Assembly
 import Numlib.Geometry.Triangulation
-import Numlib.Approximation.TriangleQuadrature
+import Numlib.Approximation.Quadrature.TriangleQuadrature
 import Numlib.Analysis.HarmonicPolynomial
-import Numlib.Analysis.Sobolev.DenyLions
-import Numlib.Variational.Galerkin
+import Numlib.Analysis.Sobolev.Inequality.DenyLions
+import Numlib.Analysis.Variational.Galerkin.Basic
 
 /-!
-# Stokes mixed forms and element assembly
+# Elman, Silvester and Wathen, Section 3.4: Theory of errors
 
-The component blocks in (3.41)–(3.42) and the pressure Gram matrix in (3.155) are
-assembled from the integrals on each cell. Pressure shapes are in $L^2$ and may be
-discontinuous across interfaces. Polynomial representatives give exact local quadrature rules
-through an affine change of variables.
+The component blocks in (3.41)–(3.42) and the pressure Gram matrix in (3.155) are assembled from the
+integrals on each cell. Pressure shapes are in $L^2$ and may be discontinuous across interfaces.
+Polynomial representatives give exact local quadrature rules through an affine change of variables.
 
-The mixed form in (3.106) is a continuous bilinear map. Discrete velocity coercivity
-and pressure inf–sup give B-stability, finite-dimensional solvability and the
-best-approximation bound (3.105), with conforming tests and a lift carrying the
-essential trace. The estimate uses the full velocity Sobolev norm and the pressure
-norm on the chosen pressure space. The macroelement local-to-global argument, geometric
-interpolation rates, stabilized consistency estimates and coupled residual bounds remain open.
+The mixed form in (3.106) is a continuous bilinear map. Discrete velocity coercivity and pressure
+inf–sup give B-stability, finite-dimensional solvability and the best-approximation bound (3.105),
+with conforming tests and a lift carrying the essential trace. The estimate uses the full velocity
+Sobolev norm and the pressure norm on the chosen pressure space. This section follows
+the mixed error analysis in [elman2014finite].
+
+## Not formalized
+
+* **Lemma 3.7 and Equations (3.119)–(3.129), general fitted macroelements.** Extending the
+  rectangular local tests to general fitted bilinear meshes requires uniform pressure tests and
+  conservative transfers between patches.
+* **Remark 3.10, the step singularity.** The claimed rate needs a corner expansion for the
+  prescribed Stokes solution and a nonzero leading singular coefficient.
+* **Lemma 3.15, general mixed outlets.** The corresponding full-pressure estimate requires a uniform
+  discrete flux lifting on the natural boundary.
+* **Theorem 3.18, Equation (3.147) with general natural traction.** Midpoint testing can miss
+  an odd affine traction component, so the estimate requires an oscillation term or a
+  restriction on the traction.
+* **Remark 3.20, an equilibrated upper bound.** A guaranteed bound needs compatible stresses and
+  traction equilibrations on the mesh.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03
@@ -159,6 +172,8 @@ applying the velocity load to the first component. -/
 noncomputable def stokesMixedLoad (ℓ : StokesVelocity Ω →L[ℝ] ℝ) : W →L[ℝ] ℝ :=
   ℓ.comp (ContinuousLinearMap.fst ℝ _ _)
 
+/-- The mixed Stokes load applied to a pair is the velocity load applied to its velocity component.
+-/
 @[simp]
 theorem stokesMixedLoad_apply (ℓ : StokesVelocity Ω →L[ℝ] ℝ) (z : W) :
     stokesMixedLoad Ω ℓ z = ℓ z.1 := rfl

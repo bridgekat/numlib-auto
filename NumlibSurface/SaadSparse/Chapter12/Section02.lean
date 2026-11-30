@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.DomainDecomposition.Schwarz
-import Numlib.Multigrid.Basic
-import Numlib.Projection.Additive
+import Numlib.NumericalAnalysis.PDE.DomainDecomposition.Schwarz
+import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.Basic
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Additive
 import NumlibSurface.SaadSparse.Common
 
 /-!
@@ -21,10 +21,11 @@ The matrix $V_i A_i^{-1} V_i^T$ is the subdomain solve $T_i$ of (14.31), and $V_
 is the $A$-orthogonal projector onto $K_i = \operatorname{span}\{e_j : j \in S_i\}$: Section 12.2
 and Section 14.3.3 describe the same operator, as the book says in Section 14.3.3. So the step is
 the additive projection process of Section 5.4 on the coordinate subspaces $K_i$, and the residual
-identity specializes `Projection.residual_additiveStep` of `Numlib.Projection.Additive`. The
-projector is identified with `Schwarz.energyProjection` of `Numlib.DomainDecomposition.Schwarz`.
-This module names the shared vocabulary, and the modules of Section 14.3 use it; the weights
-$\omega_i$ are what Section 12.2 adds to Section 14.3.3.
+identity specializes `Projection.residual_additiveStep` of
+`Numlib.NumericalAnalysis.LinearAlgebra.Projection.Additive`. The projector is identified with
+`Schwarz.energyProjection` of `Numlib.NumericalAnalysis.PDE.DomainDecomposition.Schwarz`. This
+module names the shared vocabulary, and the modules of Section 14.3 use it; the weights $\omega_i$
+are what Section 12.2 adds to Section 14.3.3.
 
 ## Main definitions
 
@@ -67,13 +68,13 @@ $\omega_i$ are what Section 12.2 adds to Section 14.3.3.
 
 ## Deviations from the source
 
-* **§12.2, overlapping blocks** (generalization). The coordinate sets are arbitrary finite
-  subsets. The source constructs overlapping intervals. `SaadSparse.Chapter12.blockJacobiStep`
-  uses scalar weights over the real or complex field. Its Galerkin and residual theorems take
-  $A$ positive definite to ensure well-posed local solves.
-* **(12.1)** (source location). `SaadSparse.Chapter12.equation_12_1` states the unnumbered
-  weighted residual identity at the end of §12.2. The printed number labels the local unweighted
-  correction, whose zero-extended version is `SaadSparse.Chapter12.pairStep_eq`.
+* **§12.2, overlapping blocks** (generalization). The coordinate sets are arbitrary finite subsets.
+  The source constructs overlapping intervals. `SaadSparse.Chapter12.blockJacobiStep` uses scalar
+  weights over the real or complex field. Its Galerkin and residual theorems take $A$ positive
+  definite to ensure well-posed local solves.
+* **(12.1)** (source location). `SaadSparse.Chapter12.equation_12_1` states the unnumbered weighted
+  residual identity at the end of §12.2. The printed number labels the local unweighted correction,
+  whose zero-extended version is `SaadSparse.Chapter12.pairStep_eq`.
 
 ## Not formalized
 

@@ -23,7 +23,7 @@ $y_0, \dots, y_{k+1}$, the coefficient vectors $c$ with $\sum_j c_j (X - y_j)^k 
 dimension at most one: two such vectors, the second nonzero, are proportional.
 
 This is the algebraic fact behind Schoenberg's characterization of the B-spline as the piecewise
-polynomial of minimal support, in `Numlib.Approximation.BSpline`.
+polynomial of minimal support, in `Numlib.Approximation.Spline.BSpline`.
 
 ## Main results
 

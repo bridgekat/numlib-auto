@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.InnerProductSpace.PrincipalAngles
-import Numlib.LinearAlgebra.Matrix.QR
+import Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles
+import Numlib.LinearAlgebra.Matrix.Decomposition.QR
 import NumlibSurface.BenIsraelGreville.Chapter00.Section06
 import NumlibSurface.BenIsraelGreville.Chapter03.Section06
 

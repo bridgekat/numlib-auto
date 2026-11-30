@@ -20,8 +20,8 @@ than the original system (Remark 3.6).
 
 The proofs specialize the backbone modules `Numlib.LinearAlgebra.Sparse.Pattern` (the adjacency
 digraph `Matrix.adjDigraph`), `Numlib.LinearAlgebra.Matrix.LU` (the envelope `Matrix.envelope` and
-its preservation `Matrix.IsLU.envelope_eq`), `Numlib.LinearAlgebra.Matrix.Cholesky` and
-`Numlib.LinearAlgebra.Matrix.SchurComplement` (the block factorization
+its preservation `Matrix.IsLU.envelope_eq`), `Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky`
+and `Numlib.LinearAlgebra.Matrix.Block.SchurComplement` (the block factorization
 `Matrix.fromBlocks_eq_mul_schurComplement` behind substructuring).
 
 ## Main definitions
@@ -64,8 +64,8 @@ its preservation `Matrix.IsLU.envelope_eq`), `Numlib.LinearAlgebra.Matrix.Choles
 
 * **Adjacency graph** (scope). The source allows rectangular matrices. The graph and its edge
   characterization here use square matrices.
-* **Remark 3.6** (scope). The condition-number comparison allows a general positive definite
-  matrix with the stated partition.
+* **Remark 3.6** (scope). The condition-number comparison allows a general positive definite matrix
+  with the stated partition.
 
 ## Not formalized
 

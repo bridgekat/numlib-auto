@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.JacobiDavidson
-import Numlib.Eigen.SymmetricPencil
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.JacobiDavidson
+import Numlib.LinearAlgebra.Eigenspace.SymmetricPencil
 import NumlibSurface.GolubVanLoan.Chapter01.Section04
 import NumlibSurface.GolubVanLoan.Chapter10.Section01
 
@@ -23,8 +23,9 @@ take a Ritz pair of $V_k^T A V_k$. Jacobi–Davidson takes the correction from t
 module ends with the trace-min principle of §10.6.5.
 
 The Newton systems are proved from the eigenpair residuals and their derivatives in
-`Numlib.Eigen.JacobiDavidson`, the Ritz pairs come from `Numlib.Eigen.RayleighRitz`, and the
-trace-min principle specializes `Numlib.Eigen.SymmetricPencil`.
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.JacobiDavidson`, the Ritz pairs come from
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz`, and the trace-min principle specializes
+`Numlib.LinearAlgebra.Eigenspace.SymmetricPencil`.
 
 ## Main definitions
 
@@ -96,15 +97,14 @@ trace-min principle specializes `Numlib.Eigen.SymmetricPencil`.
 
 ## Deviations from the source
 
-* **Equations (10.6.4)–(10.6.5)** (correction). The linear constraint fixes $w^Tx=1$. Taking
-  $w=x_c$ does not force the next vector to have unit norm. See
-  `GolubVanLoan.Chapter10.equation_10_6_4`.
+* **Equations (10.6.4)–(10.6.5)** (correction). The linear constraint fixes $w^Tx=1$. Taking $w=x_c$
+  does not force the next vector to have unit norm. See `GolubVanLoan.Chapter10.equation_10_6_4`.
 * **Equations (10.6.6)–(10.6.10)** (reading). The formulas assume the shifted matrix and scalar
   denominator used in them are invertible. See `GolubVanLoan.Chapter10.equation_10_6_7` and
   `GolubVanLoan.Chapter10.equation_10_6_10`.
-* **Davidson and Jacobi–Davidson correctness** (limitation). Five specifications ask for unit
-  Ritz vectors in every projected dimension, including dimension zero, where none exist. The
-  iteration requests Ritz pairs only in positive dimension. See
+* **Davidson and Jacobi–Davidson correctness** (limitation). Five specifications ask for unit Ritz
+  vectors in every projected dimension, including dimension zero, where none exist. The iteration
+  requests Ritz pairs only in positive dimension. See
   `GolubVanLoan.Chapter10.subspaceExpansion_spec`, `GolubVanLoan.Chapter10.equation_10_6_16`,
   `GolubVanLoan.Chapter10.subspaceExpansion_ritzValue_mono`,
   `GolubVanLoan.Chapter10.davidson_ritzValue_mono`, and

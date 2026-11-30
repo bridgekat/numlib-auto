@@ -1,5 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter03'
-
-[[node]]
-id = 'stokesBrickQ2PMinusOne_uniformInfSup_tensorBox'
-source = 'elman2014finite, §3.3.4'

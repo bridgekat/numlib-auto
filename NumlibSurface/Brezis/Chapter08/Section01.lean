@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Variational.EllipticInterval.BoundaryConditions
+import Numlib.Analysis.PDE.Elliptic.EllipticInterval.BoundaryConditions
 
 /-!
 # Brezis, Section 8.1: Motivation
@@ -23,7 +23,7 @@ section carries out Step D and leaves the other steps to Sections 8.2–8.4. It 
 result.
 
 Step D specializes `EllipticInterval.isClassicalSolution_of_forall_testFunction` of the backbone
-module `Numlib.Variational.EllipticInterval.BoundaryConditions`.
+module `Numlib.Analysis.PDE.Elliptic.EllipticInterval.BoundaryConditions`.
 
 ## Main definitions
 
@@ -48,8 +48,9 @@ identity extends to the endpoints by continuity (`eqOn_Icc_of_ae_eq`).
 ## Conventions
 
 * The space $C^k([a, b])$ is `ContDiffMapIcc hab.le k` of the module
-  `Numlib.Analysis.Calculus.ContDiffMapIcc`. An element is the tuple $(u, u', \dots, u^{(k)})$ of
-  continuous functions on $[a, b]$, and `ContDiffMapIcc.deriv u j` is $u^{(j)}$.
+  `Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc`. An element is the tuple
+  $(u, u', \dots, u^{(k)})$ of continuous functions on $[a, b]$, and `ContDiffMapIcc.deriv u j` is
+  $u^{(j)}$.
 * Integrals over $[a, b]$ are interval integrals of `ContDiffMapIcc.extend`, the extension of a
   function on $[a, b]$ to `ℝ` that is constant outside $[a, b]$.
 
@@ -83,7 +84,8 @@ variable {a b : ℝ}
 /-!
 ### The inclusion $C^l([a, b]) \to C^k([a, b])$
 
-The module `Numlib.Analysis.Calculus.ContDiffMapIcc` has the differentiation map $C^{k+1} \to C^k$
+The module `Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc` has the differentiation map
+$C^{k+1} \to C^k$
 (`ContDiffMapIcc.shift`) but not the inclusion. A $C^2$ function is read as a $C^1$ function through
 `ContDiffMapIcc.castLE`, which keeps the first $k$ derivatives of the tuple.
 -/

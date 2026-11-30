@@ -69,41 +69,6 @@ id = "stabilizedNewtonMatrix"
 source = 'elman2014finite, text preceding Eq. (8.50)'
 
 [[node]]
-id = "navierStokesPressureStabilizationGeometry"
-kind = "theorem"
-source = 'elman2014finite, §8.3, Eq. (8.50) and Proposition 8.1'
-desc = '''
-The enclosed fitted rectangular Q1–P0 pair uses the physical four-cell
-jump and the volume mean-zero pressure gauge. The small H¹ wind condition
-gives a nonsingular Oseen or Newton matrix with uniform Schur mass bounds.
-The fitted Q1–Q1 pair has a physical cell-average projection stabilizer.
-For strictly accretive velocity and positive viscosity the ungauged kernel
-consists of zero velocity and constant pressure, and every load has a unique
-solution in the mean-zero coordinates. On graded whole-side matched,
-aspect-bounded fitted rectangles, the small-wind Schur bounds are
-mesh-uniform. For a fixed outlet subinterval the full Q1 pressure has the
-same type of uniform estimates on sufficiently fine fitted meshes. The
-physical four-cell jump also yields full-pressure bounds on this outlet
-class under the macroelement connectivity condition. On the same fitted
-outlets the weakly solenoidal frozen wind may have arbitrary size when
-its normal velocity trace is nonnegative. The Newton derivative is
-controlled separately in the stiffness metric. Both results hold on
-bounded connected planar Lipschitz domains with whole-side fitted essential
-trace and an exposed open natural region. The Lipschitz Sobolev embedding
-and smooth density are realized by the physical domain. Characterize
-cases without a velocity accretivity bound.
-'''
-deps = ["stabilizedOseenMatrix", "stabilizedNewtonMatrix", "proposition_8_1",
-        "stokesFittedQ1P0_linearization_schurBounds", "stokesFittedQ1Q1Linearization_kernel",
-        "stokesFittedQ1Q1_linearization_schurBounds",
-        "stokesRectangularOutletSubintervalQ1Q1_linearization_schurBounds",
-        "stokesRectangularOutletSubintervalQ1P0_linearization_schurBounds",
-        "stokesRectangularOutletSubintervalQ1Q1_linearization_of_outflow",
-        "stokesRectangularOutletSubintervalQ1P0_linearization_of_outflow",
-        "stokesRectangularOutletNaturalQ1Q1_linearization_of_outflow",
-        "stokesRectangularOutletNaturalQ1P0_linearization_of_outflow"]
-
-[[node]]
 id = 'stabilizedOseen_continuityResidual'
 source = 'elman2014finite, Eq. (8.50)'
 

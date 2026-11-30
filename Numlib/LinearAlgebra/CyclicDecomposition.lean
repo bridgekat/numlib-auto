@@ -2,8 +2,8 @@ import Mathlib.Algebra.Module.PID
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.RCLike.Basic
 import Mathlib.LinearAlgebra.AnnihilatingPolynomial
-import Numlib.Krylov.Subspace
-import Numlib.LinearAlgebra.Matrix.Jordan
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.LinearAlgebra.Matrix.Spectrum.Jordan
 
 /-!
 # Cyclic decompositions and full Krylov grade

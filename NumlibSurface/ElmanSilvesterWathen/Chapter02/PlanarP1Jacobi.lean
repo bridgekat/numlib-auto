@@ -2,16 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Multigrid.SymmetricSmoothing
+import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.SymmetricSmoothing
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangleNodalEnergyLower
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.PlanarP1Multigrid
 
 /-!
-# Point-Jacobi spectrum on red-refined planar P₁ meshes
+# Elman, Silvester and Wathen, Chapter 2: Point-Jacobi spectrum on red-refined planar P₁ meshes
 
-The physical nodal diagonals have uniform positive lower and upper bounds.
-One damping factor for their inverses places the real Jacobi eigenvalues
-in a common nonnegative interval, with a level-dependent gap below one.
+The physical nodal diagonals have uniform positive lower and upper bounds. One damping factor for
+their inverses places the real Jacobi eigenvalues in a common nonnegative interval, with a
+level-dependent gap below one. This material accompanies Chapter 2 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter02

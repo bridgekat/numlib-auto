@@ -7,13 +7,12 @@ import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 /-!
-# Physical pressure gauges for nonsingular steady branches
+# Elman, Silvester and Wathen, Chapter 8: Physical pressure gauges for nonsingular steady branches
 
-For enclosed flow the (L^2) quotient by constants is isometric to
-the mean-zero pressure space. The physical divergence theorem makes
-the mean-zero tests sufficient for the continuity equation in (8.29)
-of [elman2014finite]. The full-pressure realization gives the same
-linearized equations on mixed essential and natural boundary parts.
+For enclosed flow the (L^2) quotient by constants is isometric to the mean-zero pressure space. The
+physical divergence theorem makes the mean-zero tests sufficient for the continuity equation in
+(8.29) of [elman2014finite]. The full-pressure realization gives the same linearized equations on
+mixed essential and natural boundary parts.
 -/
 
 open MeasureTheory TopologicalSpace

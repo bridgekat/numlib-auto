@@ -7,16 +7,14 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareP1Transport
 
 /-!
-# Incomplete Cholesky for the five-point Dirichlet square
+# Elman, Silvester and Wathen, Chapter 2: Incomplete Cholesky for the five-point Dirichlet square
 
-This file treats standard IC(0) for the naturally ordered model in §2.2.1
-of [elman2014finite]. The five-point stencil is the existing tensor sum,
-and the factor is the successful output of exact Algorithm 2.3. The estimates
-provide the standard IC(0) side of the comparison in Computational Exercise 2.4.
-The triangle-free graph and the two-neighbour counts give a uniform Gram
-comparison. The tensor sine modes give the mesh dependence.
-The reference cited in the text is I. Gustafsson, BIT 18 (1978), 142–156,
-DOI 10.1007/BF01931691.
+This file treats standard IC(0) for the naturally ordered model in §2.2.1 of [elman2014finite]. The
+five-point stencil is the existing tensor sum, and the factor is the successful output of exact
+Algorithm 2.3. The estimates provide the standard IC(0) side of the comparison in Computational
+Exercise 2.4. The triangle-free graph and the two-neighbour counts give a uniform Gram comparison.
+The tensor sine modes give the mesh dependence. The reference cited in the text is I. Gustafsson,
+BIT 18 (1978), 142–156, DOI 10.1007/BF01931691.
 -/
 
 open Matrix

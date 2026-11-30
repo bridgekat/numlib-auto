@@ -4,7 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
 
-/-! # A product bound for the weak multiplication defect -/
+/-!
+# Elman, Silvester and Wathen, Chapter 7: A product bound for the weak multiplication defect
+
+This module accompanies Chapter 7 of [elman2014finite]. The consistency defect in the corrected Eq.
+(7.34) is bounded in the product of the physical Sobolev norms, including for reconstructions with a
+kernel. The new bound still tends to zero along the mesh family.
+-/
 
 open Filter Matrix MeasureTheory Set TopologicalSpace
 open scoped Matrix Topology

@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Numlib.Analysis.PDE.Heat.SineSeries
-import Numlib.FiniteDifference.Derivative
-import Numlib.FiniteDifference.TwoLevel
-import Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz
+import Numlib.NumericalAnalysis.FiniteDifference.Derivative
+import Numlib.NumericalAnalysis.FiniteDifference.TwoLevel
+import Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz
 import NumlibSurface.AtkinsonHan.Chapter06.Section02
 
 /-!
@@ -20,7 +20,7 @@ $h_t \tau^m$ (6.3.6). Definition 6.3.1 defines consistency, order, stability and
 family of such schemes as the mesh parameters $h_x$ and $h_t$ tend to $0$. Theorem 6.3.2 says that a
 consistent and stable family converges, and that a stable family of order $(p_1, p_2)$ has error
 $O(h_x^{p_1} + h_t^{p_2})$. The general results specialize `FiniteDifference.norm_sub_le_of_stable`
-of `Numlib.FiniteDifference.TwoLevel`.
+of `Numlib.NumericalAnalysis.FiniteDifference.TwoLevel`.
 
 Examples 6.3.3 and 6.3.4 apply the theorem to the forward and the backward scheme for the heat
 equation $u_t = \nu u_{xx} + f$ on $(0, \pi) \times (0, T)$ with homogeneous Dirichlet boundary
@@ -28,8 +28,8 @@ values. For an exact solution with $u_{tt}$ and $u_{xxxx}$ continuous on $[0, \p
 both schemes have error at most $c (h_x^2 + h_t)$ in the maximum norm and in the weighted discrete
 norm $\|v\|_{2, h_x} = \sqrt{h_x} \|v\|_2$: the forward scheme for $r = \nu h_t / h_x^2 \le 1/2$,
 the backward scheme for every $r$. The stability bounds use the eigenvalues of tridiagonal Toeplitz
-matrices (Exercise 6.3.1) from `Numlib.LinearAlgebra.Matrix.TridiagonalToeplitz`, and the truncation
-errors use Taylor bounds.
+matrices (Exercise 6.3.1) from `Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz`, and the
+truncation errors use Taylor bounds.
 
 ## Main definitions
 
@@ -95,21 +95,21 @@ errors use Taylor bounds.
 ## Deviations from the source
 
 * **Definition 6.3.1 and Theorem 6.3.2** (generalization). The source works in
-  $\mathbb{R}^{N_x - 1}$ with a norm chosen per example. The abstract family has a single
-  real normed space for all mesh indices. Its recursions are supplied for all natural time
-  levels. See `AtkinsonHan.Chapter06.theorem_6_3_2`.
+  $\mathbb{R}^{N_x - 1}$ with a norm chosen per example. The abstract family has a single real
+  normed space for all mesh indices. Its recursions are supplied for all natural time levels. See
+  `AtkinsonHan.Chapter06.theorem_6_3_2`.
 * **Definition 6.3.1** (reading). The limit "as $h_x, h_t \to 0$" is a limit along a filter on the
   index set of the family. See `AtkinsonHan.Chapter06.IsConsistentScheme`.
-* **Theorem 6.3.2, error estimate** (reading). The conclusion uses the explicit global
-  factor $M_0 T c$ when $c$ is the local error constant.
-* **Examples 6.3.3 and 6.3.4** (scope). Bounds on the displayed derivatives replace their
-  continuity in the error hypotheses. The derivative data and the heat equation are supplied
-  on the closed rectangle, with one-sided derivatives at its edges. The error constants
-  are explicit. The backward forcing term is evaluated at the new time level, as in (6.1.15).
-* **Exercise 6.3.1, hint** (correction). The printed similarity formula uses a positive
-  coefficient in front of a tridiagonal matrix with positive off-diagonal entries.
-  If both off-diagonal entries of $Q$ are negative, the similarity has a negative coefficient.
-  The eigenvalue set stays the same because the listed cosine factors occur in opposite pairs.
+* **Theorem 6.3.2, error estimate** (reading). The conclusion uses the explicit global factor
+  $M_0 T c$ when $c$ is the local error constant.
+* **Examples 6.3.3 and 6.3.4** (scope). Bounds on the displayed derivatives replace their continuity
+  in the error hypotheses. The derivative data and the heat equation are supplied on the closed
+  rectangle, with one-sided derivatives at its edges. The error constants are explicit. The backward
+  forcing term is evaluated at the new time level, as in (6.1.15).
+* **Exercise 6.3.1, hint** (correction). The printed similarity formula uses a positive coefficient
+  in front of a tridiagonal matrix with positive off-diagonal entries. If both off-diagonal entries
+  of $Q$ are negative, the similarity has a negative coefficient. The eigenvalue set stays the same
+  because the listed cosine factors occur in opposite pairs.
 
 ## Not formalized
 

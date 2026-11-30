@@ -5,13 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularPatchError
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularBubbleEstimator
 
-/-! # Reliability for the explicit rectangular residual estimator
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Reliability for the explicit rectangular residual estimator
 
-The cell indicator weights the volume residual by the squared maximum
-side length and the arclength residuals by their side lengths. Galerkin
-orthogonality permits one conforming interpolant of the error to be
-subtracted from the test. Its local volume and side bounds then give
-(1.108) of [elman2014finite], using the bounded overlap of vertex patches.
+The cell indicator weights the volume residual by the squared maximum side length and the arclength
+residuals by their side lengths. Galerkin orthogonality permits one conforming interpolant of the
+error to be subtracted from the test. Its local volume and side bounds then give (1.108) of
+[elman2014finite], using the bounded overlap of vertex patches.
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

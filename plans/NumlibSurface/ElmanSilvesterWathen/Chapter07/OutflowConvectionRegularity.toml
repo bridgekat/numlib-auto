@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter07"
-
-[[node]]
-id = "outflowHalfSquare_convectionH2_primal"
-source = 'elman2014finite, §7.3.4, primal mixed convection–diffusion regularity with physical outflow'

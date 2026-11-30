@@ -3,42 +3,47 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
-import Numlib.Eigen.SymmetricPencil
+import Numlib.LinearAlgebra.Eigenspace.SymmetricPencil
 import Numlib.Analysis.Matrix.SingularValues
-import Numlib.LinearAlgebra.Matrix.SchurComplement
+import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 import Numlib.Analysis.InnerProductSpace.Coercive
-import Numlib.Analysis.Sobolev.Korn
+import Numlib.Analysis.Sobolev.Inequality.Korn
 
 /-!
 # Elman, Silvester and Wathen, Section 3.5: Matrix properties
 
-The discrete velocity stiffness and pressure mass define the two weights in the
-Stokes singular-value and inf–sup calculations. This section derives the Schur
-Rayleigh identities and gives the stabilization bounds on a specified pressure
-test space.
+The discrete velocity stiffness and pressure mass define the two weights in the Stokes
+singular-value and inf–sup calculations. This section derives the Schur Rayleigh identities and
+gives the stabilization bounds on a specified pressure test space.
 
-The inverse-square-root whitening of (3.158) identifies the entire pencil
-root multiset with that of an ordinary Hermitian dilation. The full pressure
-gauge gives the attained positive Rayleigh minimum and the optimal inf–sup
-constant. Planar Sobolev divergence bounds give the assembled Schur upper
-bounds, and pressure mass estimates imply the effective condition-number bound.
+The inverse-square-root whitening of (3.158) identifies the entire pencil root multiset with that of
+an ordinary Hermitian dilation. The full pressure gauge gives the attained positive Rayleigh minimum
+and the optimal inf–sup constant. Planar Sobolev divergence bounds give the assembled Schur upper
+bounds, and pressure mass estimates imply the effective condition-number bound. This material
+accompanies Chapter 3 of [elman2014finite].
 
 ## Deviations from the source
 
-* Equations (3.162) and (3.164) use a specified pressure subspace. Enclosed flow
-  requires a pressure gauge that removes the hydrostatic line. Orthogonality to the full
-  algebraic Schur kernel controls the nonzero spectrum. Stability for the physical gauge
-  also requires identification of that kernel with the hydrostatic line.
-* The sum-of-roots constant in (3.185) gives a squared Schur lower bound with
-  factor one half. The converse uses the square root of the Schur lower bound,
-  so the two optimal constants satisfy inequalities.
+* Equations (3.162) and (3.164) use a specified pressure subspace. Enclosed flow requires a pressure
+  gauge that removes the hydrostatic line. Orthogonality to the full algebraic Schur kernel controls
+  the nonzero spectrum. Stability for the physical gauge also requires identification of that kernel
+  with the hydrostatic line.
+* The sum-of-roots constant in (3.185) gives a squared Schur lower bound with factor one half. The
+  converse uses the square root of the Schur lower bound, so the two optimal constants satisfy
+  inequalities.
 
 The physical nodal stiffness bounds are in `Chapter03.PlanarStokesStiffness`.
-`Chapter03.StokesDirichletSchurBounds` proves the assembled Dirichlet bounds
-in arbitrary dimension and the mixed-boundary bounds from discrete stability.
-`Chapter03.StokesPressurePoisson` identifies the velocity mass and conforming
-pressure Laplacian, relates them to the consistent pressure-Poisson operator,
-and proves the upper bound using the vanishing normal velocity trace.
+`Chapter03.StokesDirichletSchurBounds` proves the assembled Dirichlet bounds in arbitrary dimension
+and the mixed-boundary bounds from discrete stability. `Chapter03.StokesPressurePoisson` identifies
+the velocity mass and conforming pressure Laplacian, relates them to the consistent pressure-Poisson
+operator, and proves the upper bound using the vanishing normal velocity trace.
+
+## Not formalized
+
+* **Remark 3.31, spectral rates for fitted outlets.** The mesh-dependent pressure eigenvalue
+  estimates require physical divergence-kernel and pressure-chain bounds.
+* **Section 3.5, polynomial-degree-uniform stability.** The high-order mixed pairs require
+  divergence lifts with bounds independent of degree.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03
@@ -440,6 +445,8 @@ def stokesSchurGauge (S Q : Matrix p p ℝ) : Submodule ℝ (p → ℝ) :=
     LinearMap.ker ((dotProductBilin ℝ ℝ (k : p → ℝ)).comp Q.mulVecLin)
 
 omit [DecidableEq p] in
+/-- A vector belongs to the Schur gauge exactly when it is $Q$-orthogonal to every vector in the
+kernel of $S$. -/
 theorem mem_stokesSchurGauge (S Q : Matrix p p ℝ) (q : p → ℝ) :
     q ∈ stokesSchurGauge S Q ↔
       ∀ k : p → ℝ, S *ᵥ k = 0 → k ⬝ᵥ (Q *ᵥ q) = 0 := by

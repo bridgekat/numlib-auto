@@ -12,8 +12,8 @@ import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.Analysis.Distribution.TestFunction
-import Numlib.Analysis.Calculus.ContDiffConstOffCompact
-import Numlib.Analysis.Calculus.IteratedFDeriv
+import Numlib.Analysis.Calculus.ContDiff.ContDiffConstOffCompact
+import Numlib.Analysis.Calculus.FDeriv.IteratedFDeriv
 
 /-!
 # Weak derivatives on an open set
@@ -87,20 +87,20 @@ function (`TestFunction.mulContDiff`), so the identity is a direct integration b
   the derivative has values in `ContinuousMultilinearMap`, so that one object describes all
   derivatives of order $n$ without an iteration of the construction.
 * `HasWeakIteratedLineDerivOn` returns to the classical indexing by multi-indices: it fixes the
-  tuple of directions and so has values in $F$. `Numlib.Analysis.Sobolev.MultiIndex` needs it,
-  because the norm of Definition 7.2.2 of [han2009theoretical] sums over the multi-indices $\alpha$
-  separately and not over the orders $|\alpha|$, and that norm is the one that an inner product
-  induces when $p = 2$. The tuple-by-tuple form is one component of the tensor form, by
+  tuple of directions and so has values in $F$. `Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex` needs
+  it, because the norm of Definition 7.2.2 of [han2009theoretical] sums over the multi-indices
+  $\alpha$ separately and not over the orders $|\alpha|$, and that norm is the one that an inner
+  product induces when $p = 2$. The tuple-by-tuple form is one component of the tensor form, by
   `HasWeakIteratedFDerivOn.lineDeriv`.
 * The definition differentiates the test function $n$ times. The lemma
-  `ContDiff.fderiv_iteratedFDeriv_apply` of `Numlib.Analysis.Calculus.IteratedFDeriv` states that,
-  for a smooth function, an extra directional derivative can be taken either inside or outside the
-  $n$ iterated ones. This lemma makes the two sides of the integration by parts formula carry the
-  same tuple $y$. Without it the formula would relate $D^n \varphi(y)$ to
+  `ContDiff.fderiv_iteratedFDeriv_apply` of `Numlib.Analysis.Calculus.FDeriv.IteratedFDeriv` states
+  that, for a smooth function, an extra directional derivative can be taken either inside or outside
+  the $n$ iterated ones. This lemma makes the two sides of the integration by parts formula carry
+  the same tuple $y$. Without it the formula would relate $D^n \varphi(y)$ to
   $D^n f(y \circ \mathrm{rev})$, because $n$ integrations by parts move the derivatives onto $f$ in
   the opposite order. The same module proves the symmetry `ContDiff.iteratedFDeriv_congr_perm` of
   the iterated derivative of a $C^\infty$ function, on which the multi-index reading of
-  `Numlib.Analysis.Sobolev.MultiIndex` rests.
+  `Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex` rests.
 -/
 
 open Filter MeasureTheory Set TopologicalSpace

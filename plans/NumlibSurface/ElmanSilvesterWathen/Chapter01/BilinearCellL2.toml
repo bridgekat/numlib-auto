@@ -1,5 +1,4 @@
 namespace = "ElmanSilvesterWathen.Chapter01"
-desc = "Physical and reference L² estimates under bilinear change of variables."
 
 [[node]]
 id = "poissonReferenceSquare_eq_quadInterior"

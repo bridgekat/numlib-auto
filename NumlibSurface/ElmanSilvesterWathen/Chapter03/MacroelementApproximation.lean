@@ -3,17 +3,16 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementPressure
-import Numlib.Variational.StabilizedMixed
+import Numlib.Analysis.Variational.Galerkin.Stabilized.StabilizedMixed
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectanglePartitionNorm
 
 /-!
-# Coarse pressure projection and approximation
+# Elman, Silvester and Wathen, Chapter 3: Coarse pressure projection and approximation
 
-The orthogonal projection onto macroelement constants preserves the
-mean-zero gauge. The pressure remainder has zero weighted mean on
-each macroelement, so reference-graph coercivity assembles globally.
-On a rectangular coarse partition, cell Poincaré estimates give
-first-order approximation to regular pressures.
+The orthogonal projection onto macroelement constants preserves the mean-zero gauge. The pressure
+remainder has zero weighted mean on each macroelement, so reference-graph coercivity assembles
+globally. On a rectangular coarse partition, cell Poincaré estimates give first-order approximation
+to regular pressures. This material accompanies Chapter 3 of [elman2014finite].
 -/
 
 open MeasureTheory Set TopologicalSpace

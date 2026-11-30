@@ -2,10 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.BogovskiiBoundedSmooth
+import Numlib.Analysis.Sobolev.Divergence.Bogovskii.BoundedSmooth
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesZeroBoundaryVelocity
 
-/-! # A uniform physical Sobolev bound for compactly supported Stokes lifts -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: A uniform physical Sobolev bound for compactly supported Stokes lifts
+
+This module accompanies Chapter 3 of [elman2014finite]. A compactly supported C¹ field gives a
+homogeneous velocity whose weak coordinate derivatives agree with those of the field.
+-/
 
 open MeasureTheory Set TopologicalSpace SobolevMultiIndex
 open scoped ContDiff ENNReal

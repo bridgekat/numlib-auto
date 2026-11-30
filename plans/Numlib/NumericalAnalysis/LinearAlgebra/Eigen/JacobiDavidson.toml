@@ -1,0 +1,27 @@
+# The module doc of `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.JacobiDavidson` is the group description (eigenpair residual maps
+# and their derivatives, the closed-form bordered Newton correction, the Jacobi–Davidson projected
+# correction equation in both directions).
+
+[[node]]
+id = "ContinuousLinearMap.eigenpairResidual"
+
+[[node]]
+id = "ContinuousLinearMap.eigenpairResidual_eq_zero_iff"
+
+[[node]]
+id = "ContinuousLinearMap.hasFDerivAt_eigenpairResidual"
+
+[[node]]
+id = "JacobiDavidson.newtonCorrection_eq"
+
+[[node]]
+id = "ContinuousLinearMap.eigenpairResidualSphere"
+
+[[node]]
+id = "ContinuousLinearMap.eigenpairResidualSphere_eq_zero_iff"
+
+[[node]]
+id = "ContinuousLinearMap.hasFDerivAt_eigenpairResidualSphere"
+
+[[node]]
+id = "JacobiDavidson.newtonStep_iff_projected"

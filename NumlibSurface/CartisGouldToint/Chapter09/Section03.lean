@@ -21,8 +21,8 @@ them on the secular function (Theorem 9.3.2), which for $r = 3$ is the two-sided
 $\|s(\lambda)\|_M$.
 
 The proofs are in the backbone modules `Numlib.Optimization.Subproblem.InverseIteration`,
-`Numlib.Optimization.Subproblem.Stopping` and `Numlib.Eigen.SymmetricPencil`, reached through the
-$M$-inner product space `Subproblem.ScaledSpace`.
+`Numlib.Optimization.Subproblem.Stopping` and `Numlib.LinearAlgebra.Eigenspace.SymmetricPencil`,
+reached through the $M$-inner product space `Subproblem.ScaledSpace`.
 
 ## Main definitions
 
@@ -83,26 +83,23 @@ $M$-inner product space `Subproblem.ScaledSpace`.
   product, $\langle z, M v \rangle \neq 0$ for a generalized eigenvector $v$ for $\lambda_1$. See
   `CartisGouldToint.Chapter09.theorem_9_3_1`.
 * **Theorem 9.3.1, quantifiers and order** (reading). The parameter sequences are fixed before the
-  radius $\varepsilon$. The normalized error quotient satisfies two-sided bounds and can
-  oscillate for varying $\omega_k$. See
-  `CartisGouldToint.Chapter09.theorem_9_3_1`.
-* **Algorithm 9.3.1, initial data** (generalization). The run assumes a positive definite
-  initial shift and a normalized vector. The source requires $\lambda^G_0\in\mathcal{G}$
-  and $z_0\in\mathcal{Z}_1$. See
-  `CartisGouldToint.Chapter09.algorithm_9_3_1`.
-* **Section 9.3.5, reusing a multiplier** (correction). Inclusion of the previous starting
-  point in $\mathcal{L}_+$ requires $\lambda>\lambda_s$.
-  See `CartisGouldToint.Chapter09.setL_reg_mono`.
+  radius $\varepsilon$. The normalized error quotient satisfies two-sided bounds and can oscillate
+  for varying $\omega_k$. See `CartisGouldToint.Chapter09.theorem_9_3_1`.
+* **Algorithm 9.3.1, initial data** (generalization). The run assumes a positive definite initial
+  shift and a normalized vector. The source requires $\lambda^G_0\in\mathcal{G}$ and
+  $z_0\in\mathcal{Z}_1$. See `CartisGouldToint.Chapter09.algorithm_9_3_1`.
+* **Section 9.3.5, reusing a multiplier** (correction). Inclusion of the previous starting point in
+  $\mathcal{L}_+$ requires $\lambda>\lambda_s$. See `CartisGouldToint.Chapter09.setL_reg_mono`.
 * **Theorem 9.3.2** (correction). With the Euclidean $\lambda_{\min}$ in (9.3.14c) the theorem is
   false for $M \neq I$; (9.3.14) is stated with the $M$-scalings. See
   `CartisGouldToint.Chapter09.theorem_9_3_2`.
-* **Section 9.3.6, neighborhood of a minimizer** (correction). The stopping inequalities
-  can fail arbitrarily close to a minimizer when its model value is $0$.
-  See `CartisGouldToint.Chapter09.stoppingRules_9_3_14`.
+* **Section 9.3.6, neighborhood of a minimizer** (correction). The stopping inequalities can fail
+  arbitrarily close to a minimizer when its model value is $0$. See
+  `CartisGouldToint.Chapter09.stoppingRules_9_3_14`.
 * **Equation (9.3.6), middle term** (correction). The middle term is not a valid bound as printed;
   only the outer inequality is stated. See `CartisGouldToint.Chapter09.exists_abs_sub_le_of_eigen`.
-* **Equation (9.3.16), upper factor** (reading). The reciprocal term is omitted when its
-  denominator is zero as well as when it is negative. See `CartisGouldToint.Chapter09.etaU`.
+* **Equation (9.3.16), upper factor** (reading). The reciprocal term is omitted when its denominator
+  is zero as well as when it is negative. See `CartisGouldToint.Chapter09.etaU`.
 
 ## Not formalized
 

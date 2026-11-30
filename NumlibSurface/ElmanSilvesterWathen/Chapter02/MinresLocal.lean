@@ -5,11 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section04
 
 /-!
-# The local MINRES recurrence
+# Elman, Silvester and Wathen, Chapter 2: The local MINRES recurrence
 
-Algorithm 2.4 advances with the current and previous Lanczos vectors, the
-two previous search directions and Givens rotations, and one matrix-vector
-product per active column.
+Algorithm 2.4 advances with the current and previous Lanczos vectors, the two previous search
+directions and Givens rotations, and one matrix-vector product per active column. This material
+accompanies Chapter 2 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter02

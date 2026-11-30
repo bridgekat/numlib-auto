@@ -13,14 +13,14 @@ import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 import Mathlib.Analysis.Normed.Module.RCLike.Extend
 import Mathlib.MeasureTheory.Function.L2Space
 import Numlib.Analysis.Convex.Duality.Conjugate
-import Numlib.Analysis.Convex.Indicator
-import Numlib.Analysis.InnerProductSpace.CompactSpectral.Normal
+import Numlib.Analysis.Convex.Function.Indicator
+import Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral.Normal
 import Numlib.Analysis.Normed.Algebra.SpectralRadius
 import Numlib.Analysis.Normed.Algebra.Spectrum
 import Numlib.Analysis.Normed.Lp.Sequence
 import Numlib.Analysis.Normed.Module.Annihilator
 import Numlib.Analysis.Normed.Operator.Unbounded.Adjoint
-import Numlib.Variational.Forms
+import Numlib.Analysis.Variational.Forms.Basic
 import NumlibSurface.Brezis.Chapter01.Section03
 import NumlibSurface.Brezis.Chapter01.Section04
 import NumlibSurface.Brezis.Chapter05.Section01
@@ -51,8 +51,8 @@ The real structures are Mathlib's instances `NormedSpace.complexToReal` and
 `real_inner_eq_re_inner`. The spectral theory is Mathlib's theory of complex Banach algebras and
 C⋆-algebras for `E →L[ℂ] E` and `H →L[ℂ] H`, together with the backbone modules
 `Numlib.Analysis.Normed.Algebra.Spectrum` (numerical range, isometries, the spectral mapping theorem
-for eigenvalues) and `Numlib.Analysis.InnerProductSpace.CompactSpectral.Normal` (compact normal
-operators).
+for eigenvalues) and `Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral.Normal` (compact
+normal operators).
 
 ## Main definitions
 
@@ -178,19 +178,18 @@ operators).
 
 ## Deviations from the source
 
-* **Conjugate and biconjugate** (generalization). The definitions and their evaluation formulas
-  also accept functions taking $-\infty$. Proposition 11.25 retains the source's properness
-  hypothesis.
+* **Conjugate and biconjugate** (generalization). The definitions and their evaluation formulas also
+  accept functions taking $-\infty$. Proposition 11.25 retains the source's properness hypothesis.
 * **The identities for a complex scalar product** (typo). The displayed expansion of $|u + v|^2$ has
   $|v|^2$ in place of $|u|^2$. See `Brezis.Chapter11.inner_identities`.
 * **Inner-product identities** (generalization). The scalar-product identities, the rotation in
   Remark 1, the numerical range formula, and the isometry eigenvalue bound apply in incomplete
   inner-product spaces as well.
-* **Right shift** (choice of model). Lean uses square-summable sequences and gives the shift and
-  its coordinate formulas over both real and complex scalars. The example proving absence of
-  eigenvalues is complex.
-* **Propositions 11.30–11.32 and 11.35** (restriction). The spectrum nonemptiness, attained
-  maximum, and polynomial spectrum statements explicitly require a nonzero ambient space.
+* **Right shift** (choice of model). Lean uses square-summable sequences and gives the shift and its
+  coordinate formulas over both real and complex scalars. The example proving absence of eigenvalues
+  is complex.
+* **Propositions 11.30–11.32 and 11.35** (restriction). The spectrum nonemptiness, attained maximum,
+  and polynomial spectrum statements explicitly require a nonzero ambient space.
 * **Proposition 11.32, display (21)** (correction). The identity $Q(EV(T)) = EV(Q(T))$ fails for a
   constant polynomial. Lean assumes $\deg Q > 0$ and proves the eigenvalue identity in incomplete
   normed spaces as well. See `Brezis.Chapter11.proposition_11_32_eigenvalue`.
@@ -201,9 +200,9 @@ operators).
   `Brezis.Chapter11.proposition_11_34`.
 * **Proposition 11.36** (generalization). The source assumes $H$ separable. The library states the
   result without separability. See `Brezis.Chapter11.proposition_11_36`.
-* **Derivative of the norm squared** (pointwise form). Lean gives the identity at a single point
-  of differentiability on a real-parameter curve in a complex inner-product space. The source
-  states the identity and continuous differentiability of the squared norm for a $C^1$ curve on
+* **Derivative of the norm squared** (pointwise form). Lean gives the identity at a single point of
+  differentiability on a real-parameter curve in a complex inner-product space. The source states
+  the identity and continuous differentiability of the squared norm for a $C^1$ curve on
   $[0,\infty)$ in a Hilbert space.
 
 ## Not formalized

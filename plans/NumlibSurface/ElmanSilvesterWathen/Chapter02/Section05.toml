@@ -266,51 +266,6 @@ id = 'poissonSquareQ1Approximation_of_physicalBases'
 source = 'elman2014finite, Theorem 2.9, (2.54), physical-basis bridge'
 
 [[node]]
-id = 'theorem_2_15_geometric'
-kind = 'theorem'
-desc = '''
-The physical square Q₁ V-cycle is proved in SquareGeometricApproximation.
-On planar conforming red hierarchies, PlanarP1Multigrid proves (2.54) with the
-physical nodal transfer. PlanarP1Jacobi proves the common real point-Jacobi enclosure.
-The scalar-relaxation V-cycle estimate is proved in PlanarP1Multigrid.
-PlanarP1JacobiCycles proves the physical V-cycle bound with damped point Jacobi.
-CubicMultigrid proves the V-cycle using (2.58) on the uniform cubes whose
-physical stiffness matrices and trilinear transfer are verified in BrickPhysicalStiffness.
-RectangularTensorMultigrid supplies the physical assembly, Galerkin transfer,
-point-Jacobi enclosure and scaled mass bound for fixed rectangular dyadic grids.
-RectangularTensorCycles proves (2.54) by comparison in the common tensor sine
-basis and the corresponding uniform cycle contraction on those grids.
-RectangularQ1NestedCycles verifies the weak approximation and point-Jacobi
-contraction on general nested fitted edge-to-edge rectangular meshes with
-uniform aspect, quasi-uniformity and adjacent mesh-size ratio bounds.
-TetrahedralP1Multigrid verifies physical nodal transfer and (2.58) for nested
-fitted tetrahedra on a fixed full Dirichlet domain with weak H² regularity.
-TetrahedralP1Cycles and TetrahedralP1PointJacobi prove physical cycle
-contractivity with scalar Jacobi and the actual damped Jacobi diagonal.
-KuhnTetrahedralHierarchy builds the nested fitted unit cube meshes for any
-fixed integral stride. KuhnTetrahedralPoisson supplies the full physical
-Dirichlet trace and its homogeneous kernel. CubePoissonH2 proves the weak
-all-source regularity bound on the cube, and KuhnTetrahedralCycles applies
-both physical damped point-Jacobi estimates without further assumptions.
-BoxTensorMultigrid verifies physical assembly, Galerkin transfer and
-point-Jacobi smoothing for fixed boxes with independent side lengths.
-BoxTensorCycles transfers (2.58) from the cube and proves the physical
-W- and V-cycle estimates for simultaneous dyadic refinement of the axes.
-HyperrectangleCycles establishes the physical coarse approximation and
-W- and V-cycle contractions on fixed positive-side boxes in any positive
-dimension, including independent initial counts on each axis.
-PlanarP1NestedCycles proves the physical P₁ results under a uniform adjacent
-mesh-diameter ratio bound, with a bounded-gap red construction from one seed.
-SquareP1NestedCycles discharges the domain assumptions for full Dirichlet data
-on the unit square with an arbitrary initial triangulation and fixed stride.
-Establish the other physical quasi-uniform low-order Poisson hierarchy
-instances in two and three dimensions, including their transfer, scaled
-approximation and Jacobi spectral bounds.
-'''
-deps = ["theorem_2_15_physicalSquareQ1", "poissonApproximationProperty_threeDimensional", "PoissonP1RedHierarchy.approximation", "poissonP1RedFamily_dampedJacobi_spectral", "theorem_2_15_planarP1Red", "theorem_2_15_planarP1Red_pointJacobi", "theorem_2_15_physicalRectangleQ1", "theorem_2_15_physicalBoxQ1", "theorem_2_15_planarP1Nested_pointJacobi", "theorem_2_15_unitSquareP1Nested_pointJacobi", "poissonHyperrectangleQ1VCycle_contracts", "theorem_2_15_rectangularQ1Nested_pointJacobi", "TetrahedralP1Hierarchy.approximation", "TetrahedralP1Hierarchy.scalarVCycle_contracts", "TetrahedralP1Hierarchy.pointJacobiVCycle_contracts", "KuhnTetrahedra.hierarchy", "KuhnTetrahedra.cubeTraceD_ker", "KuhnTetrahedra.pointJacobiVCycle_contracts"]
-source = 'elman2014finite, Theorem 2.15, geometric hypotheses'
-
-[[node]]
 id = 'poissonFullMultigrid'
 source = 'elman2014finite, §2.5.2, Figure 2.6 and its preceding paragraph'
 
@@ -493,50 +448,6 @@ source = 'elman2014finite, Algorithm 2.6, coarse solve'
 [[node]]
 id = 'algorithm_2_7_base'
 source = 'elman2014finite, Algorithm 2.7, coarsest solve'
-
-[[node]]
-id = 'theorem_2_14_geometric'
-kind = 'theorem'
-source = 'elman2014finite, Theorem 2.14 and Eqs. (2.59)–(2.67)'
-desc = '''The physical square Q₁ W-cycle is proved in SquareGeometricApproximation.
-On planar conforming red hierarchies, PlanarP1Multigrid proves (2.54) with the
-physical nodal transfer. PlanarP1Jacobi proves the common real point-Jacobi enclosure.
-The scalar-relaxation W-cycle estimate is proved in PlanarP1Multigrid.
-PlanarP1JacobiCycles proves the physical W-cycle bound with damped point Jacobi.
-CubicMultigrid proves the W-cycle using (2.58) on the uniform cubes whose
-physical stiffness matrices and trilinear transfer are verified in BrickPhysicalStiffness.
-RectangularTensorMultigrid supplies the physical assembly, Galerkin transfer,
-point-Jacobi enclosure and scaled mass bound for fixed rectangular dyadic grids.
-RectangularTensorCycles proves (2.54) by comparison in the common tensor sine
-basis and the corresponding uniform cycle contraction on those grids.
-RectangularQ1NestedCycles verifies the weak approximation and point-Jacobi
-contraction on general nested fitted edge-to-edge rectangular meshes with
-uniform aspect, quasi-uniformity and adjacent mesh-size ratio bounds.
-TetrahedralP1Multigrid verifies physical nodal transfer and (2.58) for nested
-fitted tetrahedra on a fixed full Dirichlet domain with weak H² regularity.
-TetrahedralP1Cycles and TetrahedralP1PointJacobi prove physical cycle
-contractivity with scalar Jacobi and the actual damped Jacobi diagonal.
-KuhnTetrahedralHierarchy builds the nested fitted unit cube meshes for any
-fixed integral stride. KuhnTetrahedralPoisson supplies the full physical
-Dirichlet trace and its homogeneous kernel. CubePoissonH2 proves the weak
-all-source regularity bound on the cube, and KuhnTetrahedralCycles applies
-both physical damped point-Jacobi estimates without further assumptions.
-BoxTensorMultigrid verifies physical assembly, Galerkin transfer and
-point-Jacobi smoothing for fixed boxes with independent side lengths.
-BoxTensorCycles transfers (2.58) from the cube and proves the physical
-W- and V-cycle estimates for simultaneous dyadic refinement of the axes.
-HyperrectangleCycles establishes the physical coarse approximation and
-W- and V-cycle contractions on fixed positive-side boxes in any positive
-dimension, including independent initial counts on each axis.
-PlanarP1NestedCycles proves the physical P₁ results under a uniform adjacent
-mesh-diameter ratio bound, with a bounded-gap red construction from one seed.
-SquareP1NestedCycles discharges the domain assumptions for full Dirichlet data
-on the unit square with an arbitrary initial triangulation and fixed stride.
-Extend the result to the other nested low-order conforming Poisson meshes of
-the book, with shape regularity, quasi-uniformity, and homogeneous H² regularity.
-Verify the common approximation constant, the concrete Galerkin prolongations,
-and the common Jacobi spectral enclosure at the correct dimensional scale.'''
-deps = ['theorem_2_14_physicalSquareQ1', 'theorem_2_14_jacobi', 'theorem_2_9', 'poissonApproximationProperty_threeDimensional', 'poissonCoarseMatrix_assembly', "PoissonP1RedHierarchy.approximation", "poissonP1RedFamily_dampedJacobi_spectral", "theorem_2_14_planarP1Red", "theorem_2_14_planarP1Red_pointJacobi", "theorem_2_14_physicalRectangleQ1", "theorem_2_14_physicalBoxQ1", "theorem_2_14_planarP1Nested_pointJacobi", "theorem_2_14_unitSquareP1Nested_pointJacobi", "poissonHyperrectangleQ1WCycle_contracts", "theorem_2_14_rectangularQ1Nested_pointJacobi", "TetrahedralP1Hierarchy.approximation", "TetrahedralP1Hierarchy.scalarWCycle_contracts", "TetrahedralP1Hierarchy.pointJacobiWCycle_contracts", "KuhnTetrahedra.hierarchy", "KuhnTetrahedra.cubeTraceD_ker", "KuhnTetrahedra.pointJacobiWCycle_contracts"]
 
 [[node]]
 id = 'poissonAxisScatter_toeplitz'

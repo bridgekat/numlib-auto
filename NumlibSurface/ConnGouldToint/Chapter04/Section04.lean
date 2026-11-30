@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Matrix.LeastSquares
-import Numlib.LinearAlgebra.Matrix.CompleteOrthogonal
+import Numlib.LinearAlgebra.Matrix.Decomposition.CompleteOrthogonal
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
-import Numlib.LinearAlgebra.Matrix.SchurComplement
+import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 import Numlib.Analysis.InnerProductSpace.Energy
 
 /-!
@@ -23,8 +23,8 @@ the $H$-norm. Both lead to the augmented system $\begin{bmatrix} H & A^T \\ A & 
 range-space method (4.4.9) and the null-space method (4.4.10)–(4.4.13) reduce to smaller systems.
 
 The proofs use the backbone modules `Numlib.LinearAlgebra.Matrix.LeastSquares`,
-`Numlib.LinearAlgebra.Matrix.CompleteOrthogonal`, `Numlib.LinearAlgebra.Matrix.SchurComplement` and
-`Numlib.Analysis.InnerProductSpace.Energy`.
+`Numlib.LinearAlgebra.Matrix.Decomposition.CompleteOrthogonal`,
+`Numlib.LinearAlgebra.Matrix.Block.SchurComplement` and `Numlib.Analysis.InnerProductSpace.Energy`.
 
 ## Main definitions
 
@@ -90,8 +90,8 @@ The proofs use the backbone modules `Numlib.LinearAlgebra.Matrix.LeastSquares`,
 ## Deviations from the source
 
 * **Equations (4.4.8)–(4.4.9)** (generalization). The block and eliminated linear systems are
-  equivalent for every invertible $H$. Positive definiteness is needed for the weighted
-  projection interpretation in (4.4.7).
+  equivalent for every invertible $H$. Positive definiteness is needed for the weighted projection
+  interpretation in (4.4.7).
 * **Equation (4.4.10)** (reading). The range-space component of the decomposition lies in the range
   of $A^T$, which is the orthogonal complement of the null space of $A$. See
   `ConnGouldToint.Chapter04.range_null_decomposition_4_4_10`.

@@ -5,7 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementVelocityTransfer
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.CoarseDivergenceDenseTransfer
 
-/-! # Physical tests for macroelement-constant pressures -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Physical tests for macroelement-constant pressures
+
+This module accompanies Chapter 3 of [elman2014finite]. The physical macroelement node corrections
+supply a uniform coarse pressure test whenever the continuous problem has a divergence bound and the
+smooth zero-trace velocity class is dense.
+-/
 
 open MeasureTheory Set SobolevMultiIndex TopologicalSpace
 

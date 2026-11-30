@@ -217,10 +217,6 @@ id = "exercise_80"
 source = "Ben-Israel and Greville, Ch. 3, §7, Exercise 80, Equation (152) under projectivity"
 
 [[node]]
-id = "exercise_81"
-source = "Ben-Israel and Greville, Ch. 3, §7, Exercise 81, Equations (153)–(154), rank-loss distance bounds and exact full-row-rank and projective cases"
-
-[[node]]
 id = "norm_inv_smul_mem_unitSphere"
 source = "Ben-Israel and Greville, Ch. 3, §7, Exercise 59, unit normalization"
 
@@ -637,17 +633,5 @@ id = "exercise_69_complex_ellipsoidal"
 source = "Ben-Israel and Greville, Ch. 3, §7, Exercise 69, complex projective norm classification"
 
 [[node]]
-id = "exists_rankLoss_zeroFiber_of_odd_dimension_theorem"
-source = "Ben-Israel and Greville, Ch. 3, §7, Exercise 81, kernel intersection under odd-map dimension theorem"
-
-[[node]]
-id = "exercise_81_lower_of_odd_dimension_theorem"
-source = "Ben-Israel and Greville, Ch. 3, §7, Exercise 81, general lower estimate reduced to odd-map dimension theorem"
-
-[[node]]
 id = "exercise_81_upper_projectiveBound"
 source = "Ben-Israel and Greville, Ch. 3, §7, Exercise 81, Equation (153), upper bound with the exact full-row-rank and proper-range projective constants"
-
-[[node]]
-id = "odd_complex_submodule_zero"
-source = "Ben-Israel and Greville, Ch. 3, §7, Exercise 81, Borsuk–Ulam for the real coordinates of finite-dimensional complex subspaces"

@@ -61,6 +61,8 @@ private theorem integerMatrixCast_injective :
   exact Int.cast_injective he
 
 omit [Fintype m] [Fintype p] in
+/-- Casting an integer matrix product entrywise to $mathbb Q$ agrees with multiplying the entrywise
+casts. -/
 @[simp] theorem integerMatrixCast_mul (A : Matrix m n ℤ) (B : Matrix n p ℤ) :
     integerMatrixCast (A * B) = integerMatrixCast A * integerMatrixCast B :=
   Matrix.map_mul
@@ -283,6 +285,8 @@ private theorem integerVectorCast_injective :
   exact Int.cast_injective (congrFun h i)
 
 omit [Fintype m] in
+/-- Casting an integer matrix-vector product entrywise to $mathbb Q$ agrees with multiplying the
+cast matrix by the cast vector. -/
 theorem integerVectorCast_mulVec (A : Matrix m n ℤ) (x : n → ℤ) :
     integerVectorCast (A *ᵥ x) = integerMatrixCast A *ᵥ integerVectorCast x :=
   funext fun i => RingHom.map_mulVec (Int.castRingHom ℚ) A x i

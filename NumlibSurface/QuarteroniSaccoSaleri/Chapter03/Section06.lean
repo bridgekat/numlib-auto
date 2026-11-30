@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.FaddeevLeVerrier
+import Numlib.LinearAlgebra.Matrix.Spectrum.FaddeevLeVerrier
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter03.Section05
 
 /-!
@@ -15,11 +15,12 @@ $Ly_i = Pe_i$ and $Ux_i = y_i$, $i = 1, \ldots, n$. The module also states the F
 formula, which computes $A^{-1}$ from the recurrence $B_k = -AB_{k-1} + \alpha_k I$,
 $\alpha_k = \operatorname{tr}(AB_{k-1})/k$.
 
-The proofs specialize the backbone modules `Numlib.Direct.Substitution` (forward and backward
-substitution `Matrix.forwardSubst` and `Matrix.backSubst`, the solve `Matrix.luSolve` and its
-correctness with a row permutation) and `Numlib.LinearAlgebra.Matrix.FaddeevLeVerrier` (the
-recurrence `Matrix.faddeevB`, `Matrix.faddeevAlpha` and the formula `Matrix.faddeevLeverrier_inv`
-for the inverse).
+The proofs specialize the backbone modules
+`Numlib.NumericalAnalysis.LinearAlgebra.Direct.Substitution` (forward and backward substitution
+`Matrix.forwardSubst` and `Matrix.backSubst`, the solve `Matrix.luSolve` and its correctness with a
+row permutation) and `Numlib.LinearAlgebra.Matrix.Spectrum.FaddeevLeVerrier` (the recurrence
+`Matrix.faddeevB`, `Matrix.faddeevAlpha` and the formula `Matrix.faddeevLeverrier_inv` for the
+inverse).
 
 ## Main results
 

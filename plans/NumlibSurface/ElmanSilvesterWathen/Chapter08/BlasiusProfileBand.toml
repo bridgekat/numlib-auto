@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter08'
-
-[[node]]
-id = 'exists_blasiusSimilarity_polynomialObstruction_band'
-source = 'elman2014finite, Remark 8.7, wall-adjacent obstruction band from the normalized profile boundary values'
-
-[[node]]
-id = 'exists_blasiusSimilarity_polynomialError_tendsto_atTop'
-source = 'elman2014finite, Remark 8.7, fixed-degree error divergence on a band from the no-slip and free-stream values'

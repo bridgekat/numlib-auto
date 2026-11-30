@@ -6,7 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousPair
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PressureApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectanglePartitionNorm
 
-/-! # Physical coefficient expansion and slope norm for discontinuous affine pressure -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Physical coefficient expansion and slope norm for discontinuous affine pressure
+
+This module accompanies Chapter 3 of [elman2014finite]. The volume pressure assembled from the
+coefficients of the three zero-extended affine shapes of every rectangle.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

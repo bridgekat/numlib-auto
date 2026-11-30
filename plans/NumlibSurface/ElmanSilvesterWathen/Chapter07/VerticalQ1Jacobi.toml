@@ -6,7 +6,6 @@ source = "elman2014finite, (7.21), square root of the real radicand in the compl
 
 [[node]]
 id = "realComplexSquareRoot_sq"
-desc = "Squaring the real or imaginary root recovers the real radicand."
 source = "elman2014finite, (7.21), square of the chosen real or imaginary root"
 
 [[node]]

@@ -7,12 +7,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedQ1Velocity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 
 /-!
-# The locally weighted pressure test for fitted rectangles
+# Elman, Silvester and Wathen, Chapter 3: The locally weighted pressure test for fitted rectangles
 
-For the homogeneous enclosed space, the Clément estimate (1.102) of
-[elman2014finite] gives a weak pressure test with the gradient defect
-weighted by the longest edge of each cell. The fitted mesh and its whole-side
-triangular refinement supply the short vertex chains and bounded overlap.
+For the homogeneous enclosed space, the Clément estimate (1.102) of [elman2014finite] gives a weak
+pressure test with the gradient defect weighted by the longest edge of each cell. The fitted mesh
+and its whole-side triangular refinement supply the short vertex chains and bounded overlap.
 -/
 
 open ContinuousLinearMap EuclideanSpace MeasureTheory SobolevMultiIndex TopologicalSpace

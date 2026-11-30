@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.LipschitzRegularOpen
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.RegularOpen
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1PZeroOutletRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleMixedVertexPaths
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1OutletRate
@@ -11,7 +11,14 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.WeakFittedPressureApproximat
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedIdealStokesStability
 
-/-! # Fitted first-order stabilized Stokes rates with prescribed enclosing velocity -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Fitted first-order stabilized Stokes rates with prescribed enclosing velocity
+
+This module accompanies Chapter 3 of [elman2014finite]. The enclosed case of **Theorem 3.11** of
+[elman2014finite] with prescribed nonhomogeneous velocity. On aspect-bounded whole-side fitted
+rectangular meshes with the stated four-cell macroelement condition, the physical affine Galerkin
+velocity and gauged pressure have first-order error.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

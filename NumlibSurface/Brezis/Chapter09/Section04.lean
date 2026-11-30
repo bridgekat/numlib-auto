@@ -25,10 +25,10 @@ H^{-1}(\Omega)$, and the representation of the elements of $W^{-1,p'}(\Omega)$ (
 
 The proofs specialize the backbone modules `Numlib.Analysis.Sobolev.Zero` (the extension by zero,
 Theorem 9.17, Proposition 9.18, Remarks 17, 18, 20 and 21, Proposition 9.20 and the inclusions of
-the dual space), `Numlib.Analysis.Sobolev.Operators` (Lemma 9.5), `Numlib.Analysis.Sobolev.Poincare`
-(Corollary 9.19 and Remark 21), `Numlib.Analysis.Sobolev.EmbeddingDomain` and
-`Numlib.Analysis.Sobolev.Compactness` (Remark 20), and `Numlib.Analysis.PDE.Elliptic.Dirichlet` (the
-scalar product of $H_0^1(\Omega)$).
+the dual space), `Numlib.Analysis.Sobolev.WeakDeriv.Operators` (Lemma 9.5),
+`Numlib.Analysis.Sobolev.Inequality.Poincare` (Corollary 9.19 and Remark 21),
+`Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain` and `Numlib.Analysis.Sobolev.Compactness`
+(Remark 20), and `Numlib.Analysis.PDE.Elliptic.Dirichlet` (the scalar product of $H_0^1(\Omega)$).
 
 ## Main definitions
 
@@ -138,17 +138,16 @@ scalar product of $H_0^1(\Omega)$).
 * **Proposition 9.18** (generalization). The implications (i) $\Rightarrow$ (ii) and (i)
   $\Rightarrow$ (iii) are proved for $1 \le p \le \infty$, and (ii) $\Rightarrow$ (iii) for
   $1 < p \le \infty$, all on an arbitrary open set. See `Brezis.Chapter09.proposition_9_18_i_ii`,
-  `Brezis.Chapter09.proposition_9_18_ii_iii` and `Brezis.Chapter09.proposition_9_18_i_iii`.
-  The reverse implication from (iii) includes $p=1$, and the zero-extension derivative identity
-  is stated separately from the equivalence. See `Brezis.Chapter09.proposition_9_18_iii_i`.
+  `Brezis.Chapter09.proposition_9_18_ii_iii` and `Brezis.Chapter09.proposition_9_18_i_iii`. The
+  reverse implication from (iii) includes $p=1$, and the zero-extension derivative identity is
+  stated separately from the equivalence. See `Brezis.Chapter09.proposition_9_18_iii_i`.
 * **Remark 20** (reading). The clauses for $p = N$ assume $N \ge 2$, as Corollary 9.14. The
   constants of the Hölder estimate and of the Sobolev inequality are stated for each fixed $\Omega$;
   the independence of $\Omega$ that the source states is not recorded. See
   `Brezis.Chapter09.remark_9_20`.
-* **Corollary 9.19** (reading and generalization). The coordinate gradient-norm estimate is
-  stated separately. The gradient form's formula, symmetry and diagonal square-root identity
-  hold on all of $H^1$. See `Brezis.Chapter09.corollary_9_19_gradNorm` and
-  `Brezis.Chapter09.corollary_9_19_inner`.
+* **Corollary 9.19** (reading and generalization). The coordinate gradient-norm estimate is stated
+  separately. The gradient form's formula, symmetry and diagonal square-root identity hold on all of
+  $H^1$. See `Brezis.Chapter09.corollary_9_19_gradNorm` and `Brezis.Chapter09.corollary_9_19_inner`.
 * **Remark 21** (reading). The finite-measure clause is stated for $N \ge 2$, and the
   bounded-projection clause for the last coordinate axis. See `Brezis.Chapter09.remark_9_21`.
 * **Proposition 9.20** (reading). The source states $\|F\| = \max_i \|f_i\|_{p'}$, which refers to

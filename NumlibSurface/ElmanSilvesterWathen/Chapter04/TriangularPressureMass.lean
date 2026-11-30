@@ -2,30 +2,28 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.Pencil
+import Numlib.LinearAlgebra.Eigenspace.Pencil
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 
 /-!
-# Triangular pressure mass and its diagonal
+# Elman, Silvester and Wathen, Chapter 4: Triangular pressure mass and its diagonal
 
-The conforming planar $P_1$ pressure mass in Lemma 4.3 uses the physical
-barycentric shapes. The element matrices and their diagonals scatter to the
-assembled mass and its diagonal. The resulting form constants are $1/2$
-and $2$, independent of the geometry and sizes of the nondegenerate triangles.
+The conforming planar $P_1$ pressure mass in Lemma 4.3 uses the physical barycentric shapes. The
+element matrices and their diagonals scatter to the assembled mass and its diagonal. The resulting
+form constants are $1/2$ and $2$, independent of the geometry and sizes of the nondegenerate
+triangles. This material accompanies Chapter 4 of [elman2014finite].
 
 ## Deviations from the source
 
-* In (4.25), the common factor is area divided by twelve. The corresponding
-  off-diagonal barycentric integral is area divided by twelve and the
-  diagonal one is area divided by six.
-* The assembled comparison uses local quadratic forms, including zero
-  local coefficient vectors. The Rayleigh quotient in (4.24) is for
-  nonzero global coefficient vectors.
+* In (4.25), the common factor is area divided by twelve. The corresponding off-diagonal barycentric
+  integral is area divided by twelve and the diagonal one is area divided by six.
+* The assembled comparison uses local quadratic forms, including zero local coefficient vectors. The
+  Rayleigh quotient in (4.24) is for nonzero global coefficient vectors.
 
 ## Not formalized
 
-The other element families compared in Remark 4.4 and the iterative
-pressure mass solves in Remark 4.5 remain open.
+The other element families compared in Remark 4.4 and the iterative pressure mass solves in Remark
+4.5 remain open.
 -/
 
 namespace ElmanSilvesterWathen.Chapter04

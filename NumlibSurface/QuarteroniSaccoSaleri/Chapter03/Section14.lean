@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Combinatorics.SimpleGraph.Finite
-import Numlib.LinearAlgebra.Matrix.MMatrix
+import Numlib.LinearAlgebra.Matrix.Special.MMatrix
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter03.Section13
 
 /-!
@@ -21,10 +21,10 @@ proves the result that the section states: the matrix of (3.78) is symmetric pos
 an M-matrix. The M-matrix property gives the discrete maximum principle
 $Az \ge 0 \Rightarrow z \ge 0$.
 
-The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.MMatrix` (M-matrices
+The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Special.MMatrix` (M-matrices
 `Matrix.IsMMatrix`, the criterion `Matrix.isMMatrix_of_isIrreduciblyDiagDominant` and the discrete
 maximum principle `Matrix.IsMMatrix.nonneg_of_mulVec_nonneg`) and
-`Numlib.LinearAlgebra.Matrix.DiagDominant` (irreducible diagonal dominance
+`Numlib.LinearAlgebra.Matrix.Special.DiagDominant` (irreducible diagonal dominance
 `Matrix.IsIrreduciblyDiagDominant`).
 
 ## Main definitions

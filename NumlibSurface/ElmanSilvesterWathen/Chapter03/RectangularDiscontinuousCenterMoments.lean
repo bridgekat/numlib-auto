@@ -6,7 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2PatchEnergy
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousPressureExpansion
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleBounds
 
-/-! # Quantitative center tests for discontinuous affine pressures -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Quantitative center tests for discontinuous affine pressures
+
+This module accompanies Chapter 3 of [elman2014finite]. The assembled center shape restricts to its
+cell bubble or to zero.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

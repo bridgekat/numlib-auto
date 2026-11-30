@@ -10,7 +10,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Numlib.Algebra.Polynomial.Roots
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.Conditioning.Problem
+import Numlib.NumericalAnalysis.Conditioning.Problem
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 2.1: Well-posedness and Condition Number of a Problem
@@ -27,8 +27,8 @@ these numbers for the number of real roots of a polynomial, the roots of $x^2 - 
 system perturbed in its right-hand side, and a root of a nonlinear equation. The example that closes
 the section shows that the first-order formula can underestimate the condition number.
 
-The definitions are those of the backbone module `Numlib.Conditioning.Problem`, here over
-$\mathbb{R}$ and on the concrete data of the book.
+The definitions are those of the backbone module `Numlib.NumericalAnalysis.Conditioning.Problem`,
+here over $\mathbb{R}$ and on the concrete data of the book.
 
 ## Main definitions
 
@@ -98,17 +98,17 @@ $\mathbb{R}$ and on the concrete data of the book.
 
 ## Deviations from the source
 
-* **Example 2.1 and Definition 2.1** (reading). Roots are counted with multiplicity.
-  The condition-number definitions allow arbitrary perturbation sets and use extended
-  nonnegative values, with exceptional quotients totalized and zero perturbations excluded.
-* **Equation (2.3)** (correction). This bound characterizes a finite pointwise Lipschitz
-  constant. Ordinary continuity alone does not give the bound.
+* **Example 2.1 and Definition 2.1** (reading). Roots are counted with multiplicity. The
+  condition-number definitions allow arbitrary perturbation sets and use extended nonnegative
+  values, with exceptional quotients totalized and zero perturbations excluded.
+* **Equation (2.3)** (correction). This bound characterizes a finite pointwise Lipschitz constant.
+  Ordinary continuity alone does not give the bound.
 * **Equations (2.7)–(2.11)** (reading). The book writes $\simeq$. The statements are equalities for
   the first-order condition numbers. See `QuarteroniSaccoSaleri.Chapter02.equation_2_7_abs`.
-* **Example 2.2, the resolvent** (reading). The real root formulas are extended to a total map
-  using the total real square root. See `QuarteroniSaccoSaleri.Chapter02.example_2_2_resolvent`.
-* **Example 2.2, the reparametrized problem** (reading). The first-order condition number equals
-  $1$ for $t \ne 0$. See `QuarteroniSaccoSaleri.Chapter02.example_2_2_reparam`.
+* **Example 2.2, the resolvent** (reading). The real root formulas are extended to a total map using
+  the total real square root. See `QuarteroniSaccoSaleri.Chapter02.example_2_2_resolvent`.
+* **Example 2.2, the reparametrized problem** (reading). The first-order condition number equals $1$
+  for $t \ne 0$. See `QuarteroniSaccoSaleri.Chapter02.example_2_2_reparam`.
 * **Example 2.2, the reparametrized root labels** (typo). The source swaps the labels of $t$ and
   $1/t$. See `QuarteroniSaccoSaleri.Chapter02.example_2_2_reparam`.
 * **Example 2.4, multiple root** (reading). The book says that the problem is ill posed if $x$ is a

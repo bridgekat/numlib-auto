@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.SVD
+import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter01.Basics
 
 /-!
@@ -18,7 +18,7 @@ spanned by columns of $V$ and of $U$. The Moore–Penrose pseudo-inverse is
 $A^\dagger = V \Sigma^\dagger U^H$ (Definition 1.15), and it equals $(A^H A)^{-1} A^H$ when $A$ has
 full column rank.
 
-The proofs specialize the backbone module `Numlib.LinearAlgebra.Matrix.SVD`.
+The proofs specialize the backbone module `Numlib.LinearAlgebra.Matrix.Decomposition.SVD`.
 
 ## Main definitions
 

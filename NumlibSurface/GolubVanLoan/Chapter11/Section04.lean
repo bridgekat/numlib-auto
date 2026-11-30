@@ -2,11 +2,11 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.Bidiagonalization
-import Numlib.Krylov.Lanczos
-import Numlib.Krylov.Monotonicity
-import Numlib.Krylov.QuasiMinRes
-import Numlib.Krylov.TransposeFree
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Bidiagonalization
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Monotonicity
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.QuasiMinRes
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.TransposeFree
 import NumlibSurface.GolubVanLoan.Chapter01.Section04
 import NumlibSurface.GolubVanLoan.Chapter03.Section01
 import NumlibSurface.GolubVanLoan.Chapter05.Section01
@@ -31,11 +31,15 @@ Figure 11.4.1) and QMR. The source has no Algorithm 11.4.1: §11.4.1 describes M
 prose, and the first numbered algorithm of the section is Algorithm 11.4.2.
 
 The proofs specialize the backbone. The minimal-residual iterate `Krylov.IsMinResidualIterate` of
-`Numlib.Krylov.Iterate` specifies MINRES, GMRES and LSMR. The Arnoldi and Lanczos relations and the
-Givens rotations of the Hessenberg matrix come from `Numlib.Krylov.Arnoldi`, `Numlib.Krylov.Lanczos`
-and `Numlib.Krylov.Hessenberg`, and the bidiagonalization from `Numlib.Krylov.Bidiagonalization`.
-The two-sided Lanczos process, BiCG and QMR come from `Numlib.Krylov.BiLanczos`, and CGS and
-BiCGstab from `Numlib.Krylov.TransposeFree`, whose recurrences are those of Figure 11.4.1.
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate` specifies MINRES, GMRES and LSMR. The
+Arnoldi and Lanczos relations and the Givens rotations of the Hessenberg matrix come from
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg`, and the bidiagonalization from
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Bidiagonalization`. The two-sided Lanczos process,
+BiCG and QMR come from `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos`, and CGS and
+BiCGstab from `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.TransposeFree`, whose recurrences are
+those of Figure 11.4.1.
 
 ## Main definitions
 
@@ -153,14 +157,14 @@ BiCGstab from `Numlib.Krylov.TransposeFree`, whose recurrences are those of Figu
 ## Deviations from the source
 
 * **§11.4.1, MINRES initialization and Givens update** (correction). The initial scale uses
-  $\|r_0\|_2$. The final rotation is determined from the new column after its earlier rotations
-  and the new subdiagonal entry. See `GolubVanLoan.Chapter11.minres_reduction` and
+  $\|r_0\|_2$. The final rotation is determined from the new column after its earlier rotations and
+  the new subdiagonal entry. See `GolubVanLoan.Chapter11.minres_reduction` and
   `GolubVanLoan.Chapter11.minres_givens_update`.
-* **§11.4.2, LSMR monotonicity** (specialization). The formal ordinary residual norm bound
-  requires full column rank. The normal residual norm bound has no rank assumption. See
+* **§11.4.2, LSMR monotonicity** (specialization). The formal ordinary residual norm bound requires
+  full column rank. The normal residual norm bound has no rank assumption. See
   `GolubVanLoan.Chapter11.lsmr_norm_residual_antitone`.
-* **§11.4.5, BiCG LU expression** (typo). The final LU expression restores the base iterate
-  $x_0$. See `GolubVanLoan.Chapter11.bicg_residual_orthogonal`.
+* **§11.4.5, BiCG LU expression** (typo). The final LU expression restores the base iterate $x_0$.
+  See `GolubVanLoan.Chapter11.bicg_residual_orthogonal`.
 * **Display for $\phi(\alpha x)$ in §11.4.1** (typo). The source prints $\phi(\alpha x) =
   \alpha^2\lambda_{\min} - \alpha x^Tb$; the value is $\frac12\alpha^2\lambda_{\min}\|x\|_2^2 -
   \alpha x^Tb$. See `GolubVanLoan.Chapter11.energyFunctional_unbounded_of_indefinite`.
@@ -670,13 +674,12 @@ starting vector, so the statement needs no hypothesis on $u_1$. The source's con
 $p_k \neq 0$ is the second grade condition.
 
 The process is the Golub–Kahan process of the pair $(A^T, A)$ of
-`Numlib.Krylov.Bidiagonalization`. The vectors $v_{j+1}$ and $u_{j+1}$ and the matrix $\tilde B_k$
-are, with `T = Matrix.toEuclideanLin A` and `Tt = Matrix.toEuclideanLin Aᵀ`, the vectors
-`GolubKahan.leftVec Tt T u₁ j` and `GolubKahan.rightVec Tt T u₁ j` and the matrix
-`GolubKahan.bidiagLower Tt T u₁ k`.
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Bidiagonalization`. The vectors $v_{j+1}$ and
+$u_{j+1}$ and the matrix $\tilde B_k$ are, with `T = Matrix.toEuclideanLin A` and
+`Tt = Matrix.toEuclideanLin Aᵀ`, the vectors `GolubKahan.leftVec Tt T u₁ j` and
+`GolubKahan.rightVec Tt T u₁ j` and the matrix `GolubKahan.bidiagLower Tt T u₁ k`.
 
-**Reading.** Zero-padded factor identity for all k; orthonormal clauses with respective grades.
--/
+**Reading.** Zero-padded factor identity for all k; orthonormal clauses with respective grades. -/
 theorem equation_11_4_6 (A : Matrix (Fin m) (Fin n) ℝ) (u₁ : EuclideanSpace ℝ (Fin m)) (k : ℕ) :
     (∀ y : Fin k → ℝ, toEuclideanLin A
         (∑ j, y j • GolubKahan.leftVec (toEuclideanLin Aᵀ) (toEuclideanLin A) u₁ j) =

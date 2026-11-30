@@ -2,10 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Poincare
+import Numlib.Analysis.Sobolev.Inequality.Poincare
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareWeakMultiplication
 
-/-! # Homogeneous square nodal reconstruction and density -/
+/-!
+# Elman, Silvester and Wathen, Chapter 7: Homogeneous square nodal reconstruction and density
+
+This module accompanies Chapter 7 of [elman2014finite]. Reconstruction sums the physical hats at the
+free vertices.
+-/
 
 open Filter MeasureTheory Set SobolevMultiIndex TopologicalSpace
 open scoped ENNReal Topology

@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter01.PoissonTetrahedralMesh'
-
-[[node]]
-id = 'p1Interpolate_exists_mem_space'
-source = 'elman2014finite, §1.3.3, homogeneous linear interpolant in the free space'
-
-[[node]]
-id = 'p2Interpolate_exists_mem_space'
-source = 'elman2014finite, §1.3.3, homogeneous quadratic interpolant in the free space'

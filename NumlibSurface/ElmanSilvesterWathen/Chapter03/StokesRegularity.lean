@@ -5,10 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 
 /-!
-# Stokes regularity for volume forces
+# Elman, Silvester and Wathen, Chapter 3: Stokes regularity for volume forces
 
-The solution is measured in the velocity $H^2$ norm and pressure
-$H^1$ norm. The pressure is in the gauge of the weak problem.
+The solution is measured in the velocity $H^2$ norm and pressure $H^1$ norm. The pressure is in the
+gauge of the weak problem. This material accompanies Chapter 3 of [elman2014finite].
 -/
 
 open MeasureTheory SobolevMultiIndex TopologicalSpace

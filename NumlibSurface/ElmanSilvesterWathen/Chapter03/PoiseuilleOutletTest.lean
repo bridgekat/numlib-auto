@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularMixedTaylorHood
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleSquareTrace
 
-/-! # A uniformly bounded nodal test for the square Poiseuille outlet -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: A uniformly bounded nodal test for the square Poiseuille outlet
+
+This module accompanies Chapter 3 of [elman2014finite]. A biquadratic velocity component that is
+zero on the inlet and walls and has strictly positive outward trace on the open right edge.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

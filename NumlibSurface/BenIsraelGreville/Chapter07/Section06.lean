@@ -5,17 +5,19 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.LinearAlgebra.Matrix.LeastSquares.Reduced
 
 /-!
-# Computation of least-squares solutions
+# Ben-Israel and Greville, Section 7.6: Computation of least-squares solutions
 
-Section 7.6 of [benIsrael2003generalized] reduces the normal equations using a factorization
-with a full-row-rank right factor. With orthonormal columns in the left factor, the reduced
-system is the thin QR system.
+Section 7.6 of [benIsrael2003generalized] reduces the normal equations using a factorization with a
+full-row-rank right factor. With orthonormal columns in the left factor, the reduced system is the
+thin QR system.
 
-## Main declarations
+## Main definitions
 
 * `BenIsraelGreville.Chapter07.leastSquaresResidual` is the residual $b-Ax$.
-* `BenIsraelGreville.Chapter07.isLeastSquaresSolution_iff_factor_normalEquations` gives the
-  normal equations after canceling the adjoint of the full-row-rank factor.
+## Main results
+
+* `BenIsraelGreville.Chapter07.isLeastSquaresSolution_iff_factor_normalEquations` gives the normal
+  equations after canceling the adjoint of the full-row-rank factor.
 * `BenIsraelGreville.Chapter07.isLeastSquaresSolution_iff_thinQR` gives the thin QR system.
 
 ## Deviations from the source

@@ -10,5 +10,4 @@ source = 'elman2014finite, (8.46), (8.50), and (8.57), the weak additive Picard 
 
 [[node]]
 id = 'stabilizedOseenResidual_equivalence'
-kind = 'theorem'
 source = 'elman2014finite, (8.50) and Problem 8.5, block correction and physical weak residual equivalence'

@@ -2,12 +2,17 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.RootMultiplicity
-import Numlib.Analysis.Sobolev.AxisBoxExtension
-import Numlib.FiniteElement.Interpolation
-import Numlib.FiniteElement.TensorLagrange
+import Numlib.Analysis.Calculus.Deriv.RootMultiplicity
+import Numlib.Analysis.Sobolev.Extension.AxisBoxExtension
+import Numlib.NumericalAnalysis.FiniteElement.Interpolation
+import Numlib.NumericalAnalysis.FiniteElement.Lagrange.TensorLagrange
 
-/-! # Affine brick interpolation estimates for tensor finite elements -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Affine brick interpolation estimates for tensor finite elements
+
+This module accompanies Chapter 1 of [elman2014finite]. The open reference brick with corners in
+${-1,1}^3$.
+-/
 
 open MeasureTheory Set TopologicalSpace
 open scoped ContDiff ENNReal

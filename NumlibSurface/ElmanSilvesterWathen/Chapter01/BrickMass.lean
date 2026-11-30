@@ -2,12 +2,17 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.FiniteElement.AffineNodalMassAssembly
-import Numlib.FiniteElement.NodalMass
+import Numlib.NumericalAnalysis.FiniteElement.Assembly.AffineNodalMassAssembly
+import Numlib.NumericalAnalysis.FiniteElement.Assembly.NodalMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickNodalSpaces
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ConformingNodalMassMatrix
 
-/-! # Physical mass matrices on conforming brick meshes -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Physical mass matrices on conforming brick meshes
+
+This module accompanies Chapter 1 of [elman2014finite]. Each reference tensor basis function is
+continuously differentiable.
+-/
 
 namespace ElmanSilvesterWathen.Chapter01
 

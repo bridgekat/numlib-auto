@@ -63,7 +63,7 @@ the Kolmogorov–M. Riesz–Fréchet theorem.
 
 Propositions 8.3 and 8.5 are the one-dimensional cases of Proposition 9.3 of [brezis2011functional],
 which is proved on any open subset of a finite-dimensional space in
-`Numlib.Analysis.Sobolev.Friedrichs` (`HasWeakFDerivOn.abs_integral_smul_fderiv_le`,
+`Numlib.Analysis.Sobolev.Inequality.Friedrichs` (`HasWeakFDerivOn.abs_integral_smul_fderiv_le`,
 `HasWeakFDerivOn.of_forall_abs_integral_smul_fderiv_le`,
 `abs_integral_smul_fderiv_le_of_eLpNorm_sub_translate_le`). These results are read on $\mathbb{R}$
 through the comparison of the two formulations in `Numlib.Analysis.Sobolev.Interval.Density`. The

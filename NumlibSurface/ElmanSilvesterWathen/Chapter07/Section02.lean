@@ -2,13 +2,13 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.Pencil
-import Numlib.Multigrid.ResidualCycle
-import Numlib.Krylov.Subspace
-import Numlib.Stationary.Block
+import Numlib.LinearAlgebra.Eigenspace.Pencil
+import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ResidualCycle
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Block
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
 import Mathlib.Analysis.Asymptotics.Lemmas
-import Numlib.Analysis.Sobolev.MultiIndex
+import Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex
 
 /-!
 # Elman, Silvester and Wathen, Section 7.2: Preconditioning and splittings

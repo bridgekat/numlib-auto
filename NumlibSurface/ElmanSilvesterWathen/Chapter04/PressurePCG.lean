@@ -2,16 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.Preconditioned
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.ChebyshevPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter04.TriangularPressureMass
 
 /-!
-# Diagonally preconditioned CG for the pressure mass
+# Elman, Silvester and Wathen, Chapter 4: Diagonally preconditioned CG for the pressure mass
 
-Remark 4.5 of [elman2014finite] applies the CG convergence bound to the
-diagonally preconditioned pressure mass solve. The condition number is
-that of the symmetric scaled pressure mass matrix.
+Remark 4.5 of [elman2014finite] applies the CG convergence bound to the diagonally preconditioned
+pressure mass solve. The condition number is that of the symmetric scaled pressure mass matrix.
 -/
 
 open Matrix TopologicalSpace

@@ -4,7 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingL2
 
-/-! # Sobolev stability of rectangular averaging -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Sobolev stability of rectangular averaging
+
+This module accompanies Chapter 1 of [elman2014finite]. The averaging interpolant for zero exterior
+trace has a uniform full (H^1) bound over all fitted meshes with given aspect cap and bounded
+largest side.
+-/
 
 open MeasureTheory SobolevMultiIndex TopologicalSpace
 open scoped ENNReal

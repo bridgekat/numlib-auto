@@ -4,9 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.OpenNaturalOutletFlux
-import Numlib.Analysis.Sobolev.Boundary.LipschitzBoundarySupport
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.BoundarySupport
 
-/-! # Fitted Taylor–Hood convergence with a local natural outlet patch -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Fitted Taylor–Hood convergence with a local natural outlet patch
+
+This module accompanies Chapter 3 of [elman2014finite]. on a bounded connected planar Lipschitz
+domain with a fixed natural outlet patch of positive outward flux. The fitted Taylor–Hood solution
+uses the nodal essential trace and includes the physical natural traction load. The pressure
+estimate holds in the full volume norm.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

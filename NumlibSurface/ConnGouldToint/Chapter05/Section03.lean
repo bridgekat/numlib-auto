@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Numlib.Krylov.NormalEquations
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.NormalEquations
 
 /-!
 # Conn, Gould and Toint, Section 5.3: Linear least-squares problems
@@ -14,7 +14,8 @@ $\min_y \|A^* y - g\|$ has the normal equations $AA^* y = Ag$. Algorithm 5.3.1 a
 gradient method to these equations without forming $AA^*$, and Theorem 5.3.1 shows that the iterates
 stay in the range of $A$ when the starting point does.
 
-The proofs specialize the CGNR method of the backbone module `Numlib.Krylov.NormalEquations`.
+The proofs specialize the CGNR method of the backbone module
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.NormalEquations`.
 
 ## Main results
 
@@ -30,9 +31,9 @@ The proofs specialize the CGNR method of the backbone module `Numlib.Krylov.Norm
 
 ## Deviations from the source
 
-* **Theorem 5.3.1 and Algorithm 5.3.1** (generalization). The matrix and its transpose are
-  replaced by a bounded map between real Hilbert spaces and its adjoint. The iterates use
-  totalized division, so the recurrence identities include zero denominators.
+* **Theorem 5.3.1 and Algorithm 5.3.1** (generalization). The matrix and its transpose are replaced
+  by a bounded map between real Hilbert spaces and its adjoint. The iterates use totalized division,
+  so the recurrence identities include zero denominators.
 -/
 
 namespace ConnGouldToint.Chapter05

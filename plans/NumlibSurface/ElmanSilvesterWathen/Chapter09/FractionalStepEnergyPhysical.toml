@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter09'
-
-[[node]]
-id = 'fractionalStepVelocityMass_eq'
-source = 'elman2014finite, discussion after equation (9.81), physical mass-energy time error'
-
-[[node]]
-id = 'fractionalStepEnergy_physical_firstOrder'
-source = 'elman2014finite, discussion after equation (9.81), physical mass-energy time error'

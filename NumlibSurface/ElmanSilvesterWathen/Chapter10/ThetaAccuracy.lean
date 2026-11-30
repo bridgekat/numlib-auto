@@ -5,13 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.TimeAccuracy
 
 /-!
-# Local consistency of the implicit theta schemes
+# Elman, Silvester and Wathen, Chapter 10: Local consistency of the implicit theta schemes
 
-On a fixed solenoidal spatial semidiscretization, the mass-inverted viscous
-operator is linear and the convection operator is bilinear. The local
-momentum defects use the endpoint velocity for backward Euler and the
-endpoint average for the midpoint methods. The bounds apply to insertion of
-an exact trajectory, with the source evaluated at the corresponding time.
+On a fixed solenoidal spatial semidiscretization, the mass-inverted viscous operator is linear and
+the convection operator is bilinear. The local momentum defects use the endpoint velocity for
+backward Euler and the endpoint average for the midpoint methods. The bounds apply to insertion of
+an exact trajectory, with the source evaluated at the corresponding time. This material accompanies
+Chapter 10 of [elman2014finite].
 -/
 
 noncomputable section

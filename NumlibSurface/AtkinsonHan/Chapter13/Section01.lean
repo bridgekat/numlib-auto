@@ -5,11 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.Topology.Instances.AddCircle.Real
 import Numlib.Analysis.Complex.Harmonic
-import Numlib.Analysis.Sobolev.Boundary.ContDiffDomain
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain
 import Numlib.Analysis.Sobolev.Boundary.Polygon
-import Numlib.Analysis.Sobolev.DenyLions
-import Numlib.Approximation.DividedDifference
-import Numlib.IntegralEquations.Basic
+import Numlib.Analysis.Sobolev.Inequality.DenyLions
+import Numlib.Approximation.Interpolation.DividedDifference
+import Numlib.Analysis.IntegralEquations.Basic
 
 /-!
 # Atkinson and Han, Section 13.1: Green's theorem, the Kelvin transform and the double layer kernel
@@ -21,9 +21,9 @@ jump relations of the layer potentials. The module proves the divergence theorem
 a bounded $C^1$ plane domain and on a triangulated polygon, the Neumann clause of Theorem 13.1.1 in
 weak form, and the fact that the Kelvin transform preserves harmonicity (13.1.13). These results use
 the surface measure, the normal, the divergence theorem and the trace of
-`Numlib.Analysis.Sobolev.Boundary.ContDiffDomain` and `Numlib.Analysis.Sobolev.Boundary.Polygon`,
-the Deny–Lions theory of `Numlib.Analysis.Sobolev.DenyLions`, and
-`Numlib.Analysis.Complex.Harmonic`.
+`Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain` and
+`Numlib.Analysis.Sobolev.Boundary.Polygon`, the Deny–Lions theory of
+`Numlib.Analysis.Sobolev.Inequality.DenyLions`, and `Numlib.Analysis.Complex.Harmonic`.
 
 The main object of the module is the one that Section 13.2 computes with. After a regular $C^2$
 parametrization $r(t) = (\xi(t), \eta(t))$ of the boundary, the double layer operator is an ordinary
@@ -34,7 +34,7 @@ and $k(t, t)$ is minus half the signed curvature times the parametrization speed
 continuity, the double layer operator is compact, both on a parameter interval and on the space
 $C_p(L)$ of continuous $L$-periodic functions that Section 13.2 uses. The compactness is
 `IntegralOperator.isCompactOperator_fredholm` and `IntegralOperator.isCompactOperator_kernelCLM` of
-`Numlib.IntegralEquations.Basic`.
+`Numlib.Analysis.IntegralEquations.Basic`.
 
 ## Main definitions
 
@@ -83,17 +83,17 @@ $C_p(L)$ of continuous $L$-periodic functions that Section 13.2 uses. The compac
 ## Implementation notes
 
 * The kernel is defined by the quotient of divided differences $(\eta'(s) \xi[s, s, t] - \xi'(s)
-  \eta[s, s, t]) / (\xi[s, t]^2 + \eta[s, t]^2)$ of `Numlib.Approximation.DividedDifference`, which
-  is already continuous, and not by the displayed formula with a case distinction at $s = t$.
-  `AtkinsonHan.Chapter13.equation_13_1_33` recovers the formula of the book off the diagonal, and
-  `AtkinsonHan.Chapter13.equation_13_1_34` gives the diagonal value. Only the derivatives
-  $\xi', \eta', \xi'', \eta''$ enter the definition.
+  \eta[s, s, t]) / (\xi[s, t]^2 + \eta[s, t]^2)$ of
+  `Numlib.Approximation.Interpolation.DividedDifference`, which is already continuous, and not by
+  the displayed formula with a case distinction at $s = t$. `AtkinsonHan.Chapter13.equation_13_1_33`
+  recovers the formula of the book off the diagonal, and `AtkinsonHan.Chapter13.equation_13_1_34`
+  gives the diagonal value. Only the derivatives $\xi', \eta', \xi'', \eta''$ enter the definition.
 * The kernel on the torus is not the descent of a biperiodic function. The kernel on the line is not
-  separately $L$-periodic in general, because $k(t + L, t) = 0$ by (13.1.33), while $k(t, t)$ can
-  be nonzero. The kernel is invariant under the diagonal translation
-  $(t, s) \mapsto (t + L, s + L)$ (`AtkinsonHan.Chapter13.doubleLayerKernel_add_period`). So the
-  kernel on the torus takes the representative of the difference $s - t$ in $[-L/2, L/2)$. Its
-  continuity rests on the seam identity $k(t, t - L/2) = k(t, t + L/2)$
+  separately $L$-periodic in general, because $k(t + L, t) = 0$ by (13.1.33), while $k(t, t)$ can be
+  nonzero. The kernel is invariant under the diagonal translation $(t, s) \mapsto (t + L, s + L)$
+  (`AtkinsonHan.Chapter13.doubleLayerKernel_add_period`). So the kernel on the torus takes the
+  representative of the difference $s - t$ in $[-L/2, L/2)$. Its continuity rests on the seam
+  identity $k(t, t - L/2) = k(t, t + L/2)$
   (`AtkinsonHan.Chapter13.doubleLayerKernel_sub_half_period`) and on the fact that the compact
   rectangle $[0, L] \times [-L/2, L/2]$ maps onto the torus by a quotient map.
 * In terms of $z \in \mathbb{C}$, the inversion in the unit circle is $T z = \overline{z^{-1}}$, so
@@ -103,23 +103,23 @@ $C_p(L)$ of continuous $L$-periodic functions that Section 13.2 uses. The compac
 
 ## Deviations from the source
 
-* **Remark after (13.1.34)** (correction). The module follows the display, whose diagonal value
-  is minus one-half the signed curvature times the speed $\|r'(t)\|$ of a regular parametrization.
-  The prose calls it one-half the curvature. See `AtkinsonHan.Chapter13.equation_13_1_34`.
+* **Remark after (13.1.34)** (correction). The module follows the display, whose diagonal value is
+  minus one-half the signed curvature times the speed $\|r'(t)\|$ of a regular parametrization. The
+  prose calls it one-half the curvature. See `AtkinsonHan.Chapter13.equation_13_1_34`.
 * **(13.1.33)–(13.1.37)** (reading). The real-parameter kernel totalizes division at vanishing
-  chords or tangents. Continuity is proved where the divided-difference denominator is nonzero.
-  The periodic kernel uses the representative of the parameter difference in $[-L/2,L/2)$,
-  giving continuity on the torus for a regular simple closed curve. The book also states higher
-  kernel differentiability under higher regularity of the curve.
+  chords or tangents. Continuity is proved where the divided-difference denominator is nonzero. The
+  periodic kernel uses the representative of the parameter difference in $[-L/2,L/2)$, giving
+  continuity on the torus for a regular simple closed curve. The book also states higher kernel
+  differentiability under higher regularity of the curve.
 * **Theorem 13.1.1, Neumann clause** (reading). The book states the classical Neumann problem for
   continuous data on a $C^2$ boundary curve. The module states the weak Neumann problem with data in
   $L^2(\sigma)$ on a bounded connected $C^1$ domain of $\mathbb{R}^{d+1}$. Its load is the outward
   normal datum, which corresponds to the negative of the book's inward normal datum. See
   `AtkinsonHan.Chapter13.theorem_13_1_1_neumann_weak`.
-* **Theorem 13.1.2** (restriction). The divergence identity is stated on bounded $C^1$ domains
-  and on triangulated polygons. The book includes general piecewise smooth noncuspidal curves.
-* **(13.1.13)** (partial translation). The Kelvin theorem states preservation of harmonicity.
-  The book also computes the precise factor multiplying the Laplacian.
+* **Theorem 13.1.2** (restriction). The divergence identity is stated on bounded $C^1$ domains and
+  on triangulated polygons. The book includes general piecewise smooth noncuspidal curves.
+* **(13.1.13)** (partial translation). The Kelvin theorem states preservation of harmonicity. The
+  book also computes the precise factor multiplying the Laplacian.
 
 ## Not formalized
 

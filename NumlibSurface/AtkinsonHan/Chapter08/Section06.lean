@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Saddle.Real
-import Numlib.Variational.Minimax
+import Numlib.Analysis.Variational.Forms.Minimax
 import NumlibSurface.AtkinsonHan.Chapter03.Section03
 
 /-!
@@ -22,8 +22,8 @@ to be unique.
 Most of Section 8.6 is a derivation for the Dirichlet problem for the Poisson equation, which needs
 $H^1_0(\Omega)$, $L^2(\Omega)^d$ and $H(\operatorname{div}; \Omega)$. The three abstract items need
 no function space: $A$ and $B$ are sets and $L$ is any real function, until Theorem 8.6.3. The
-existence part of Theorem 8.6.3 specializes `Numlib.Variational.Minimax`, and the saddle points of
-the backbone are those of `Numlib.Analysis.Convex.Saddle.Real`.
+existence part of Theorem 8.6.3 specializes `Numlib.Analysis.Variational.Forms.Minimax`, and the
+saddle points of the backbone are those of `Numlib.Analysis.Convex.Saddle.Real`.
 
 ## Main definitions
 
@@ -79,9 +79,9 @@ the original problem.
 
 ## Deviations from the source
 
-* **Theorem 8.6.3** (scope). The alternative coercivity conditions use extended-real
-  suprema and infima. The separate uniqueness statements concern pairs of existing
-  saddle points and need only the corresponding strict convexity or concavity.
+* **Theorem 8.6.3** (scope). The alternative coercivity conditions use extended-real suprema and
+  infima. The separate uniqueness statements concern pairs of existing saddle points and need only
+  the corresponding strict convexity or concavity.
 * **Proposition 8.6.2** (reading). The source does not say whether the suprema and infima are
   finite. The proposition here assumes that $L(v, \cdot)$ is bounded above on $B$ for each $v \in A$
   and that $L(\cdot, q)$ is bounded below on $A$ for each $q \in B$. See

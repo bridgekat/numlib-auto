@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.Analysis.Matrix.OperatorNorm
 import Numlib.Analysis.Matrix.SpectralNorm
 import Numlib.LinearAlgebra.Matrix.Complexify
-import Numlib.Stationary.Basic
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Basic
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 4.1: On the convergence of iterative methods
@@ -22,11 +22,11 @@ Definition 4.2 introduces the convergence factor $\|B^m\|$, the average converge
 $\|B^m\|^{1/m}$ and the average convergence rate $R_m(B) = -\frac{1}{m} \log \|B^m\|$, and (4.5)
 identifies the asymptotic convergence rate $R(B) = \lim_{k \to \infty} R_k(B) = -\log \rho(B)$.
 
-The proofs specialize the backbone modules `Numlib.Stationary.Basic` (the affine iteration
-$x \mapsto Gx + f$ on a normed space, its error propagation, and the convergence factors and rates),
-`Numlib.LinearAlgebra.Matrix.Complexify` (the spectral radius `Matrix.complexSpectralRadius` of a
-real matrix and the equivalence $B^k \to 0 \iff \rho(B) < 1$) and
-`Numlib.Analysis.Matrix.SpectralNorm` (the spectral norm of a symmetric matrix).
+The proofs specialize the backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Basic`
+(the affine iteration $x \mapsto Gx + f$ on a normed space, its error propagation, and the
+convergence factors and rates), `Numlib.LinearAlgebra.Matrix.Complexify` (the spectral radius
+`Matrix.complexSpectralRadius` of a real matrix and the equivalence $B^k \to 0 \iff \rho(B) < 1$)
+and `Numlib.Analysis.Matrix.SpectralNorm` (the spectral norm of a symmetric matrix).
 
 ## Main definitions
 
@@ -162,8 +162,8 @@ def affineStep (B : Matrix (Fin n) (Fin n) ℝ) (f x : Fin n → ℝ) : Fin n �
 /-- **Equation (4.2)** of [quarteroni2000numerical], the backbone form. Let
 $B \in \mathbb{R}^{n \times n}$ and $f, x \in \mathbb{R}^n$. Under `WithLp.toLp 2`, the step
 $Bx + f$ is the backbone step `Stationary.step` of the operator `Matrix.toEuclideanCLM B` on
-`EuclideanSpace ℝ (Fin n)`. Through this identity the theory of `Numlib.Stationary.Basic`
-applies to the method of the book. -/
+`EuclideanSpace ℝ (Fin n)`. Through this identity the theory of
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Basic` applies to the method of the book. -/
 theorem toLp_affineStep (B : Matrix (Fin n) (Fin n) ℝ) (f x : Fin n → ℝ) :
     (toLp 2 (affineStep B f x) : EuclideanSpace ℝ (Fin n)) =
       Stationary.step (toEuclideanCLM (n := Fin n) (𝕜 := ℝ) B) (toLp 2 f) (toLp 2 x) := rfl
@@ -216,7 +216,7 @@ theorem definition_4_1_iff (A : Matrix (Fin n) (Fin n) ℝ) (b : Fin n → ℝ)
 /-- If the method (4.2) is consistent with $Ax = b$, then under `WithLp.toLp 2` the solution
 $A^{-1} b$ is a fixed point of the backbone step: $B A^{-1} b + f = A^{-1} b$ in
 `EuclideanSpace ℝ (Fin n)`. This is the form of the fixed-point hypothesis that the theorems of
-`Numlib.Stationary.Basic` take. -/
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Basic` take. -/
 theorem toLp_fixed_of_consistent {A B : Matrix (Fin n) (Fin n) ℝ} {b f : Fin n → ℝ}
     (hc : definition_4_1 A b B f) :
     toEuclideanCLM (n := Fin n) (𝕜 := ℝ) B (toLp 2 (A⁻¹ *ᵥ b)) + toLp 2 f =

@@ -5,13 +5,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularBubbleEstimator
 
 /-!
-# Reduced biquartic correction for Q2 Poisson approximation
+# Elman, Silvester and Wathen, Chapter 1: Reduced biquartic correction for Q2 Poisson approximation
 
 The level-c node set follows Q. Liao, §2.3.3, Figure 2.8 and IFISS 3.6
-`diffusion/diffpost_q2_with_q4.m`. Its physical polynomial traces define the
-cell and arclength residual moments.
+`diffusion/diffpost_q2_with_q4.m`. Its physical polynomial traces define the cell and arclength
+residual moments.
 
 [Source for the node reduction](https://eprints.maths.manchester.ac.uk/1571/1/QifengLiaoThesis.pdf)
+This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 open Approximation EuclideanSpace Filter MeasureTheory Set SobolevMultiIndex TopologicalSpace

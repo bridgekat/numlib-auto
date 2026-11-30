@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Approximation.Hermite
+import Numlib.Approximation.Interpolation.Hermite
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter08.Section04
 
 /-!
@@ -14,7 +14,7 @@ elements (Section 8.8.1) and to tomographic reconstruction by parametric splines
 Its numbered result is (8.64): the cubic Hermite basis $\hat\varphi_0^{(0)}, \hat\varphi_0^{(1)},
 \hat\varphi_1^{(0)}, \hat\varphi_1^{(1)}$ of the reference interval $[0, 1]$, which is dual to the
 values and the derivatives at the endpoints as (8.62) prescribes. The proofs use the Hermite
-interpolant `Hermite.interpolate` of `Numlib.Approximation.Hermite`.
+interpolant `Hermite.interpolate` of `Numlib.Approximation.Interpolation.Hermite`.
 
 ## Main definitions
 

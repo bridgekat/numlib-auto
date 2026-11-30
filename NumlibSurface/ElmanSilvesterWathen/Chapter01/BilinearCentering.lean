@@ -3,10 +3,16 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearCellL2
-import Numlib.Analysis.Sobolev.FirstOrderSeminorm
+import Numlib.Analysis.Sobolev.Inequality.FirstOrderSeminorm
 import Mathlib.MeasureTheory.Integral.Average
 
-/-! # Mean-zero derivative fields on the reference square -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Mean-zero derivative fields on the reference square
+
+This module accompanies Chapter 1 of [elman2014finite]. Subtracting a constant linear functional
+from a smooth field of linear functionals bounds its reference L² norm by the L² norm of its spatial
+derivative.
+-/
 
 namespace ElmanSilvesterWathen.Chapter01
 

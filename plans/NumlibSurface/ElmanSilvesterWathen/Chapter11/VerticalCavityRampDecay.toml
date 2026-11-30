@@ -1,5 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter11'
-
-[[node]]
-id = 'rectangularCavity_vertical_ramped_exists_exponentialDecay'
-source = 'elman2014finite, (11.8), (11.10)–(11.13) and §11.1 stability'

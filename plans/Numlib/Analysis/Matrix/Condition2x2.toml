@@ -1,5 +1,4 @@
 namespace = "Matrix"
-desc = "Spectral condition-number bounds from Frobenius norms and determinants for two-dimensional real matrices."
 
 [[node]]
 id = 'condNumberLp_two_le_frobenius_sq_div_abs_det'

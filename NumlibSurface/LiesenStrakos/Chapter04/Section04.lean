@@ -4,30 +4,28 @@ import NumlibSurface.LiesenStrakos.Chapter04.Section03
 /-!
 # Liesen and Strakoš, Section 4.4: Sufficient conditions
 
-Section 4.4 of [liesen2013krylov] proves that a degree-$s$ polynomial adjoint yields
-Arnoldi recurrences of length at most $s+2$. For starts of grade at least $s+2$, this
-upper bound is sharp. The bandwidth arguments are in `Numlib.Krylov.ShortRecurrence`.
+Section 4.4 of [liesen2013krylov] proves that a degree-$s$ polynomial adjoint yields Arnoldi
+recurrences of length at most $s+2$. For starts of grade at least $s+2$, this upper bound is sharp.
+The bandwidth arguments are in `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.ShortRecurrence`.
 
 ## Main definitions
 
-* Definition 4.4.1, `LiesenStrakos.IsNormalOfDegree`: the adjoint is a polynomial
-  in the operator of minimum degree $s$.
+* Definition 4.4.1, `LiesenStrakos.IsNormalOfDegree`: the adjoint is a polynomial in the operator of
+  minimum degree $s$.
 
 ## Main results
 
-* Lemma 4.4.2, `LiesenStrakos.lemma_4_4_2`: exact bandwidth for starts of sufficiently high
-  grade.
+* Lemma 4.4.2, `LiesenStrakos.lemma_4_4_2`: exact bandwidth for starts of sufficiently high grade.
 * Theorem 4.4.3, `LiesenStrakos.theorem_4_4_3`: the bandwidth bound for all starts and exact
   recurrence length for starts of sufficiently high grade.
-* Theorem 4.4.3, `LiesenStrakos.theorem_4_4_3_admits`: a normal operator of the given degree
-  admits the corresponding optimal recurrence.
+* Theorem 4.4.3, `LiesenStrakos.theorem_4_4_3_admits`: a normal operator of the given degree admits
+  the corresponding optimal recurrence.
 
 ## Deviations from the source
 
-* **Definition 4.4.1, Lemma 4.4.2 and Theorem 4.4.3** (generalization). The degree
-  of normality and its sufficient conditions for the recurrence also apply over the reals.
-  See `LiesenStrakos.IsNormalOfDegree`, `LiesenStrakos.lemma_4_4_2` and
-  `LiesenStrakos.theorem_4_4_3`.
+* **Definition 4.4.1, Lemma 4.4.2 and Theorem 4.4.3** (generalization). The degree of normality and
+  its sufficient conditions for the recurrence also apply over the reals. See
+  `LiesenStrakos.IsNormalOfDegree`, `LiesenStrakos.lemma_4_4_2` and `LiesenStrakos.theorem_4_4_3`.
 -/
 
 namespace LiesenStrakos

@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter03"
-
-[[node]]
-id = "stokesPressureSchur_ge_transpose_of_velocityUpper"
-source = 'elman2014finite, §3.5 and Remark 3.31, Schur coefficient lower bound'

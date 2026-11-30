@@ -6,15 +6,14 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleEdgeBubbleLift
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 
 /-!
-# Side means on Cartesian rectangles
+# Elman, Silvester and Wathen, Chapter 1: Side means on Cartesian rectangles
 
-Integration by parts compares the cell mean with the mean on either
-normal endpoint. Fubini and the quadratic integral bound give the
-aspect-dependent factor for the side-to-volume difference.
-Arclength and the shared-side geometry transfer the estimates to
-fitted physical cells and their neighbors. Cell means telescope along
-a chain of adjacent cells. Integrating a coordinate derivative gives
-the two corresponding physical side fluxes.
+Integration by parts compares the cell mean with the mean on either normal endpoint. Fubini and the
+quadratic integral bound give the aspect-dependent factor for the side-to-volume difference.
+Arclength and the shared-side geometry transfer the estimates to fitted physical cells and their
+neighbors. Cell means telescope along a chain of adjacent cells. Integrating a coordinate derivative
+gives the two corresponding physical side fluxes. This material accompanies Chapter 1 of
+[elman2014finite].
 -/
 
 open MeasureTheory Set TopologicalSpace

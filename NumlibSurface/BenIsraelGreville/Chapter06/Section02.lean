@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.BenIsraelGreville.Chapter06.Section01
 import NumlibSurface.BenIsraelGreville.Chapter00.Section06
 import Numlib.LinearAlgebra.Matrix.LeastSquares.Regularized
-import Numlib.Eigen.Normal
+import Numlib.Analysis.Normed.Operator.Spectrum.Normal
 import Numlib.LinearAlgebra.Matrix.GeneralizedInverse
-import Numlib.LinearAlgebra.Matrix.Aeval
+import Numlib.LinearAlgebra.Matrix.Spectrum.Aeval
 
 /-!
 # The singular value decomposition

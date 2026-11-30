@@ -1,5 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter11'
-
-[[node]]
-id = 'boussinesqVelocityMatrix_normalizedWind'
-source = 'elman2014finite, Section 11.3, physical fitted momentum wind in the zero-wind inverse-energy norm'

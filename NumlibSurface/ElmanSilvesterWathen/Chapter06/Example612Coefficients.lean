@@ -5,11 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 
 /-!
-# The CD2 benchmark in Example 6.1.2
+# Elman, Silvester and Wathen, Chapter 6: The CD2 benchmark in Example 6.1.2
 
 The cubic and quadratic wall data come from the IFISS 3.6 source archive.
 
-[IFISS 3.6 source distribution](https://www.cs.umd.edu/~elman/ifiss3.6/download.html)
+[IFISS 3.6 source distribution](https://www.cs.umd.edu/~elman/ifiss3.6/download.html) This material
+accompanies Chapter 6 of [elman2014finite].
 -/
 
 open Polynomial Set

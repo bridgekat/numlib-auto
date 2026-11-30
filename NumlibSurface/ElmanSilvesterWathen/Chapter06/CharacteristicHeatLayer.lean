@@ -6,7 +6,12 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.BoundaryLayerCompatibility
 
-/-! # Gaussian heat model for characteristic convection layers -/
+/-!
+# Elman, Silvester and Wathen, Chapter 6: Gaussian heat model for characteristic convection layers
+
+This module accompanies Chapter 6 of [elman2014finite]. The integrated Gaussian profile for a
+characteristic heat layer.
+-/
 
 open MeasureTheory Set
 open scoped Interval

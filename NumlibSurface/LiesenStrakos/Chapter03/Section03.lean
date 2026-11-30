@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Numlib.Eigen.Sturm
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Sturm
 import Numlib.RingTheory.Polynomial.Horner
 import NumlibSurface.LiesenStrakos.Chapter03.Section02
 import NumlibSurface.LiesenStrakos.Chapter03.Section03.SignChanges

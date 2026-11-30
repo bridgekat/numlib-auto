@@ -5,10 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleEdgeBubbleBounds
 
 /-!
-# Physical rectangular edge residual moments
+# Elman, Silvester and Wathen, Chapter 1: Physical rectangular edge residual moments
 
-The midpoint residual moment is the same from the two incidences of an
-interior side. The whole-side refinement supplies their partner relation.
+The midpoint residual moment is the same from the two incidences of an interior side. The whole-side
+refinement supplies their partner relation. This material accompanies Chapter 1 of
+[elman2014finite].
 -/
 
 open Approximation EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace

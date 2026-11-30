@@ -4,12 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import Numlib.Analysis.Normed.Algebra.SpectralRadius
-import Numlib.Eigen.Normal
-import Numlib.Eigen.NumericalRange
-import Numlib.LinearAlgebra.Matrix.Jordan
-import Numlib.LinearAlgebra.Matrix.SVD
-import Numlib.LinearAlgebra.Matrix.Schur
-import Numlib.LinearAlgebra.Matrix.Sylvester
+import Numlib.Analysis.Normed.Operator.Spectrum.Normal
+import Numlib.Analysis.Normed.Operator.Spectrum.NumericalRange
+import Numlib.LinearAlgebra.Matrix.Spectrum.Jordan
+import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
+import Numlib.LinearAlgebra.Matrix.Decomposition.Schur
+import Numlib.LinearAlgebra.Matrix.Spectrum.Sylvester
 
 /-!
 # Golub and Van Loan, Section 7.1: Properties and decompositions
@@ -26,11 +26,13 @@ Corollaries 7.1.7 and 7.1.8, and the Jordan decomposition (Theorem 7.1.9) with i
 module also proves that the diagonalizable matrices are dense (§7.1.5) and compares singular values
 with eigenvalues (§7.1.6).
 
-The decompositions specialize `Numlib.LinearAlgebra.Matrix.Schur`,
-`Numlib.LinearAlgebra.Matrix.Jordan`, `Numlib.LinearAlgebra.Matrix.Similar`,
-`Numlib.LinearAlgebra.Matrix.Sylvester` and `Numlib.Eigen.Normal`. The numerical range is
-`Numlib.Eigen.NumericalRange`, which proves the Toeplitz–Hausdorff theorem, and the facts about
-singular values come from `Numlib.LinearAlgebra.Matrix.SVD`.
+The decompositions specialize `Numlib.LinearAlgebra.Matrix.Decomposition.Schur`,
+`Numlib.LinearAlgebra.Matrix.Spectrum.Jordan`, `Numlib.LinearAlgebra.Matrix.Spectrum.Similar`,
+`Numlib.LinearAlgebra.Matrix.Spectrum.Sylvester` and
+`Numlib.Analysis.Normed.Operator.Spectrum.Normal`. The numerical range is
+`Numlib.Analysis.Normed.Operator.Spectrum.NumericalRange`, which proves the Toeplitz–Hausdorff
+theorem, and the facts about singular values come from
+`Numlib.LinearAlgebra.Matrix.Decomposition.SVD`.
 
 ## Main definitions
 
@@ -109,23 +111,23 @@ singular values come from `Numlib.LinearAlgebra.Matrix.SVD`.
 
 ## Deviations from the source
 
-* **Equations (7.1.1)–(7.1.3)** (reading). The radius and abscissa use suprema and take value
-  zero in dimension zero, where the maxima in the source are undefined. See
+* **Equations (7.1.1)–(7.1.3)** (reading). The radius and abscissa use suprema and take value zero
+  in dimension zero, where the maxima in the source are undefined. See
   `GolubVanLoan.Chapter07.spectralRadius`, `GolubVanLoan.Chapter07.spectralAbscissa` and
   `GolubVanLoan.Chapter07.numericalRadius`.
 * **Lemma 7.1.1** (reading). The characteristic polynomial identity gives multiplicities and
   establishes spectral equality without the source's counting argument for sets. See
   `GolubVanLoan.Chapter07.lemma_7_1_1`.
-* **Corollary 7.1.7** (reading). The block-size data permit empty blocks. Removing these gives
-  the decomposition into eigenvalue blocks. See `GolubVanLoan.Chapter07.corollary_7_1_7`.
+* **Corollary 7.1.7** (reading). The block-size data permit empty blocks. Removing these gives the
+  decomposition into eigenvalue blocks. See `GolubVanLoan.Chapter07.corollary_7_1_7`.
 * **Equation (7.1.3)** (typo). The source prints the maximum as $\max_{\lambda \in \lambda(A)}$. The
   maximum is over the unit vectors $x$. See `GolubVanLoan.Chapter07.numericalRadius`.
 * **Lemma 7.1.5, block diagonalization** (generalization). The source assumes that $\phi$ is
   nonsingular. The statement needs only a solution $Z$ of $\phi(Z) = -T_{12}$. See
   `GolubVanLoan.Chapter07.lemma_7_1_5_blockDiagonal`.
-* **Theorem 7.1.6** (generalization). The theorem uses a block upper triangular form whose
-  diagonal blocks can be arbitrary square matrices. The source assumes a Schur decomposition.
-  See `GolubVanLoan.Chapter07.theorem_7_1_6`.
+* **Theorem 7.1.6** (generalization). The theorem uses a block upper triangular form whose diagonal
+  blocks can be arbitrary square matrices. The source assumes a Schur decomposition. See
+  `GolubVanLoan.Chapter07.theorem_7_1_6`.
 * **Equation (7.1.13)** (reading). The source says that the diagonalizing matrix has "a 2-norm
   condition of order $1/\varepsilon$". The statement gives the lower bound $1/(2\varepsilon)$ for
   every diagonalizing matrix and the upper bound $1/\varepsilon + 2\varepsilon$ for one of them. See

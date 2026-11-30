@@ -3,32 +3,29 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
-import Numlib.Krylov.Convergence.MinRes
-import Numlib.Krylov.Relations
-import Numlib.Krylov.Singular
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.MinRes
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Relations
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular
 import Numlib.LinearAlgebra.Matrix.LU
 
 /-!
 # Elman, Silvester and Wathen, Section 2.4: The Lanczos and minimum residual methods
 
-For a real symmetric operator the Lanczos process compresses the operator to a
-symmetric tridiagonal matrix on the Krylov basis. CG is recovered from the square
-compression, whereas MINRES solves the least-squares problem with the extra
-Lanczos row. The residual is bounded by normalized polynomials on the spectrum,
-including when the enclosing interval contains zero.
+For a real symmetric operator the Lanczos process compresses the operator to a symmetric tridiagonal
+matrix on the Krylov basis. CG is recovered from the square compression, whereas MINRES solves the
+least-squares problem with the extra Lanczos row. The residual is bounded by normalized polynomials
+on the spectrum, including when the enclosing interval contains zero. This material accompanies
+Chapter 2 of [elman2014finite].
 
 ## Deviations from the source
 
-* Algorithm 2.4 uses the equivalent banded Givens factor of the extended
-  Lanczos matrix. The two previous directions determine the next update.
-  These definitions read entries from the backbone rotations globally.
-  The companion `Chapter02.MinresLocal` gives the state-cached recurrence.
-  At a zero QR pivot the algorithm preserves the achieved residual and
-  reports breakdown. A zero Lanczos remainder is processed as the last
-  column, including the case of exact convergence.
-* The two-interval Chebyshev estimate is an extension of (2.41). The even
-  and odd bounds have exponents $j$ at steps $2j$ and $2j+1$.
-
+* Algorithm 2.4 uses the equivalent banded Givens factor of the extended Lanczos matrix. The two
+  previous directions determine the next update. These definitions read entries from the backbone
+  rotations globally. The companion `Chapter02.MinresLocal` gives the state-cached recurrence. At a
+  zero QR pivot the algorithm preserves the achieved residual and reports breakdown. A zero Lanczos
+  remainder is processed as the last column, including the case of exact convergence.
+* The two-interval Chebyshev estimate is an extension of (2.41). The even and odd bounds have
+  exponents $j$ at steps $2j$ and $2j+1$.
 -/
 
 open Krylov Matrix Polynomial

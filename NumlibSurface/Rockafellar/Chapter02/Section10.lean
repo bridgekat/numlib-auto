@@ -2,10 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Convex.Continuity
-import Numlib.Analysis.Convex.Convergence
+import Numlib.Analysis.Convex.Function.Continuity
+import Numlib.Analysis.Convex.Function.Convergence
 import Numlib.Analysis.Convex.Operations.Basic
-import Numlib.Analysis.Convex.Simplicial
+import Numlib.Analysis.Convex.Set.Simplicial
 import NumlibSurface.Rockafellar.Common.Euclidean
 
 /-!
@@ -21,8 +21,8 @@ convex function on $\mathbb{R}^n$ is uniformly continuous exactly when its reces
 finite. A pointwise bounded family of finite convex functions on a relatively open convex set is
 uniformly bounded and equi-Lipschitzian on closed bounded subsets, so that pointwise convergence on
 a dense subset is uniform convergence on closed bounded subsets. The proofs specialize
-`Numlib.Analysis.Convex.Continuity`, `Numlib.Analysis.Convex.Convergence` and
-`Numlib.Analysis.Convex.Simplicial`.
+`Numlib.Analysis.Convex.Function.Continuity`, `Numlib.Analysis.Convex.Function.Convergence` and
+`Numlib.Analysis.Convex.Set.Simplicial`.
 
 All 13 numbered results of §10 are formalized. The section is entirely finite-dimensional: every
 result rests somewhere on Theorem 6.2, that a nonempty convex set has a nonempty relative interior.

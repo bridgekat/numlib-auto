@@ -4,9 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangleResidualDual
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
-import Numlib.Analysis.Sobolev.Boundary.RegularOpenTriangulation
+import Numlib.Analysis.Sobolev.Boundary.Polygon.RegularOpenTriangulation
 
-/-! # Assembled triangular averaging interpolation and vertex overlap -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Assembled triangular averaging interpolation and vertex overlap
+
+This module accompanies Chapter 1 of [elman2014finite]. The physical mean of a Sobolev function on
+an open triangle.
+-/
 
 namespace ElmanSilvesterWathen.Chapter01
 
@@ -78,6 +83,7 @@ def poissonTriangleVertexPatchEnergy (v : H[D]) (K : M.elems) : ℝ :=
         triangleGlobalNode M (conformingTriangleP1 M).node L b then
       gradNorm (triangulationRestrictH1 M L v) ^ 2 else 0
 
+/-- The energy of the vertex-patch restriction is nonnegative. -/
 theorem poissonTriangleVertexPatchEnergy_nonneg (v : H[D]) (K : M.elems) :
     0 ≤ poissonTriangleVertexPatchEnergy M v K := by
   unfold poissonTriangleVertexPatchEnergy

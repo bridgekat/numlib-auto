@@ -155,7 +155,7 @@ end InnerInstances
 
 For finite-dimensional $E$, the relative interior of a product of convex sets is the product of the
 relative interiors. This result is `Convex.relint_univ_pi` in
-`Numlib.Analysis.Convex.RelativeInterior`.
+`Numlib.Analysis.Convex.Set.RelativeInterior`.
 -/
 
 section Relint

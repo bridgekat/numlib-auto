@@ -80,14 +80,15 @@ section in the terms of the book and proves them from Mathlib and the backbone: 
 metrizability, reflexivity, the Milman–Pettis theorem), `Numlib.Analysis.Normed.Operator.Unbounded`
 and `Numlib.Analysis.Convex.Duality`; Chapter 4 from `Numlib.MeasureTheory.Function.LpSpace`,
 `Numlib.MeasureTheory.Function.EssSupport` and `Numlib.MeasureTheory.Function.LpInterpolation`;
-Chapter 5 from `Numlib.Analysis.InnerProductSpace.ConvexProjection`,
-`Numlib.Analysis.InnerProductSpace.HilbertSum` and `Numlib.Variational`; Chapter 6 from
+Chapter 5 from `Numlib.Analysis.InnerProductSpace.Projection.ConvexProjection`,
+`Numlib.Analysis.InnerProductSpace.HilbertSum` and `Numlib.Analysis.Variational`; Chapter 6 from
 `Numlib.Analysis.Normed.Operator.Compact`, `Numlib.Analysis.Normed.Operator.Riesz` and
-`Numlib.Analysis.InnerProductSpace.CompactSpectral`; Chapter 7 from
-`Numlib.Analysis.InnerProductSpace.MaximalMonotone` and `Numlib.Analysis.ODE.HilleYosida`; Chapter 8
-from `Numlib.Analysis.Sobolev.Interval` and `Numlib.Variational.EllipticInterval`; Chapter 9 from
-`Numlib.Analysis.Sobolev` and `Numlib.Analysis.PDE.Elliptic`; Chapter 10 from `Numlib.Analysis.PDE`;
-and Chapter 11 from `Numlib.Analysis.Normed.Module.FiniteCodim`,
+`Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral`; Chapter 7 from
+`Numlib.Analysis.InnerProductSpace.MaximalMonotone` and
+`Numlib.Analysis.Normed.Operator.Unbounded.HilleYosida`; Chapter 8 from
+`Numlib.Analysis.Sobolev.Interval` and `Numlib.Analysis.PDE.Elliptic.EllipticInterval`; Chapter 9
+from `Numlib.Analysis.Sobolev` and `Numlib.Analysis.PDE.Elliptic`; Chapter 10 from
+`Numlib.Analysis.PDE`; and Chapter 11 from `Numlib.Analysis.Normed.Module.FiniteCodim`,
 `Numlib.Analysis.Normed.Module.Quotient`, `Numlib.Analysis.Normed.Lp.Sequence` and
 `Numlib.Analysis.Normed.Algebra.Spectrum`.
 
@@ -213,8 +214,8 @@ The doc comment of each module lists the numbered items of its section.
   `Brezis.Chapter01.StrictlySeparates`.
 * **Lemma 1.3, order of the sets** (reading). For the specified functional $f$, the directed
   separation predicate places $C$ first. See `Brezis.Chapter01.lemma_1_3`.
-* **Remark 5** (generalization). The sufficient condition for density is stated as a criterion
-  in both directions. See `Brezis.Chapter01.remark_1_5`.
+* **Remark 5** (generalization). The sufficient condition for density is stated as a criterion in
+  both directions. See `Brezis.Chapter01.remark_1_5`.
 * **Domain, epigraph and lower semicontinuity** (generalization). The formulas also permit function
   values of $-\infty$. See `Brezis.Chapter01.mem_domain_iff`, `Brezis.Chapter01.mem_epigraph_iff`
   and `Brezis.Chapter01.lowerSemicontinuous_iff`.
@@ -230,22 +231,20 @@ The doc comment of each module lists the numbered items of its section.
 
 * **Remark 6** (reading). The closed-graph property for continuous maps is stated for linear
   operators between normed spaces. See `Brezis.Chapter02.remark_2_6`.
-* **Definition of a topological complement** (generalization). The predicate applies in any
-  real normed space and to any subspace $G$, as does the unique-decomposition result. See
+* **Definition of a topological complement** (generalization). The predicate applies in any real
+  normed space and to any subspace $G$, as does the unique-decomposition result. See
   `Brezis.Chapter02.IsComplement` and `Brezis.Chapter02.IsComplement.existsUnique_add`.
-* **Standing setting of Section 2.6** (generalization). The definitions and adjoint results
-  apply to normed spaces. The source starts with Banach spaces. See
-  `Brezis.Chapter02.IsBoundedOperator`, `Brezis.Chapter02.proposition_2_17` and
-  `Brezis.Chapter02.corollary_2_18`.
-* **Remark 11, sequential closedness** (generalization). The sufficient condition is stated
-  as an equivalence. See `Brezis.Chapter02.remark_2_11`.
-* **Domain of the adjoint** (generalization). The boundedness test applies to operators
-  with nondense domain. See `Brezis.Chapter02.adjoint_domain_iff`.
-* **Theorem 2.21, domain of $A$** (typo). The source places $D(A)$ in $F$. It is a subspace of
-  $E$, consistent with the preceding definition of $A^\star$. See `Brezis.Chapter02.theorem_2_21`.
-* **Remark 20, general implications** (generalization). The surjectivity-to-injectivity
-  implications also hold for incomplete normed spaces. See
-  `Brezis.Chapter02.remark_2_20_implications`.
+* **Standing setting of Section 2.6** (generalization). The definitions and adjoint results apply to
+  normed spaces. The source starts with Banach spaces. See `Brezis.Chapter02.IsBoundedOperator`,
+  `Brezis.Chapter02.proposition_2_17` and `Brezis.Chapter02.corollary_2_18`.
+* **Remark 11, sequential closedness** (generalization). The sufficient condition is stated as an
+  equivalence. See `Brezis.Chapter02.remark_2_11`.
+* **Domain of the adjoint** (generalization). The boundedness test applies to operators with
+  nondense domain. See `Brezis.Chapter02.adjoint_domain_iff`.
+* **Theorem 2.21, domain of $A$** (typo). The source places $D(A)$ in $F$. It is a subspace of $E$,
+  consistent with the preceding definition of $A^\star$. See `Brezis.Chapter02.theorem_2_21`.
+* **Remark 20, general implications** (generalization). The surjectivity-to-injectivity implications
+  also hold for incomplete normed spaces. See `Brezis.Chapter02.remark_2_20_implications`.
 
 **Chapter 3.**
 
@@ -256,12 +255,12 @@ The doc comment of each module lists the numbered items of its section.
   `Brezis.Chapter03.weakTopology_le` and `Brezis.Chapter03.WeakTendsto`.
 * **Corollary 3.8** (generalization). Each convex combination can use only terms in the
   corresponding tail. See `Brezis.Chapter03.corollary_3_8`.
-* **Corollary 3.9** (generalization). The weak lower semicontinuity result also permits
-  function values of $-\infty$. See `Brezis.Chapter03.corollary_3_9`.
+* **Corollary 3.9** (generalization). The weak lower semicontinuity result also permits function
+  values of $-\infty$. See `Brezis.Chapter03.corollary_3_9`.
 * **Remark 6** (reading). The continuous convex function is taken to be real-valued. See
   `Brezis.Chapter03.remark_3_6`.
-* **Weak-$\star$ topology and convergence** (generalization). The definitions and comparison
-  of topologies apply in incomplete normed spaces. See `Brezis.Chapter03.weakStarTopology`,
+* **Weak-$\star$ topology and convergence** (generalization). The definitions and comparison of
+  topologies apply in incomplete normed spaces. See `Brezis.Chapter03.weakStarTopology`,
   `Brezis.Chapter03.weakStarTopology_eq` and `Brezis.Chapter03.WeakStarTendsto`.
 * **Definition of reflexivity** (generalization). The predicate applies to real normed spaces.
   Reflexivity then implies completeness. See `Brezis.Chapter03.IsReflexive`.
@@ -275,22 +274,22 @@ The doc comment of each module lists the numbered items of its section.
 
 **Chapter 4.**
 
-* **Sections 4.1 and 4.2** (generalization). The convergence results in Theorems 4.1 and 4.2
-  and Lemma 4.1, and the $L^p$ results in Section 4.2, allow arbitrary measures.
-* **Theorem 4.4** (generalization). The product-space function can be merely a.e. measurable.
-  See `Brezis.Chapter04.theorem_4_4`.
+* **Sections 4.1 and 4.2** (generalization). The convergence results in Theorems 4.1 and 4.2 and
+  Lemma 4.1, and the $L^p$ results in Section 4.2, allow arbitrary measures.
+* **Theorem 4.4** (generalization). The product-space function can be merely a.e. measurable. See
+  `Brezis.Chapter04.theorem_4_4`.
 * **Theorem 4.29** (reading). The library assumes a measurable real-valued limit and allows
   $\varepsilon = +\infty$. See `Brezis.Chapter04.theorem_4_29`.
 * **Definitions of the $L^p$ norms** (reading). The formulas allow a.e. measurable representatives.
   The finite-exponent formula includes $p=1$, and the $L^\infty$ formula uses the real `sInf`
   convention for the zero measure. See `Brezis.Chapter04.lpNorm_eq_integral_rpow` and
   `Brezis.Chapter04.lInftyNorm_eq_sInf`.
-* **Theorem 4.10, Steps 1–3, and Remarks 3 and 4** (generalization). The Clarkson inequalities
-  and uniform convexity apply to arbitrary measures. The dual isometry in Step 3 includes
-  $p=1,\infty$, and the identification in Remark 4 includes $p=1$. See Section 4.3.
-* **Separable measure space example** (reading). Euclidean space uses the Borel σ-algebra.
-  The example for separable metric spaces extends to second countable spaces with their Borel
-  σ-algebra. See `Brezis.Chapter04.separableMeasureSpace_of_secondCountable`.
+* **Theorem 4.10, Steps 1–3, and Remarks 3 and 4** (generalization). The Clarkson inequalities and
+  uniform convexity apply to arbitrary measures. The dual isometry in Step 3 includes $p=1,\infty$,
+  and the identification in Remark 4 includes $p=1$. See Section 4.3.
+* **Separable measure space example** (reading). Euclidean space uses the Borel σ-algebra. The
+  example for separable metric spaces extends to second countable spaces with their Borel σ-algebra.
+  See `Brezis.Chapter04.separableMeasureSpace_of_secondCountable`.
 * **Lemma 4.2** (generalization). The source states the lemma for a Banach space. The library states
   it for every topological space. See `Brezis.Chapter04.lemma_4_2`.
 * **Theorem 4.11** (generalization). The source states the theorem for $1 < p < \infty$. The library
@@ -304,19 +303,19 @@ The doc comment of each module lists the numbered items of its section.
   `Brezis.Chapter04.lInfty_exists_subseq_weakStar_tendsto`.
 * **Remarks 6 and 8 and nonreflexivity of $L^\infty$** (reading). The formal conclusions are
   restricted to nonempty open subsets of positive-dimensional Euclidean space. See Section 4.3.
-* **Point evaluation in the dual of $L^\infty$** (reading). The example assumes $N\ge 1$.
-  See `Brezis.Chapter04.exists_strongDual_lInfty_not_integral`.
+* **Point evaluation in the dual of $L^\infty$** (reading). The example assumes $N\ge 1$. See
+  `Brezis.Chapter04.exists_strongDual_lInfty_not_integral`.
 * **Proposition 4.18 and Remark 10** (generalization). The source assumes $f \in L^1$ and
   $g \in L^p$. The library assumes no integrability. See `Brezis.Chapter04.proposition_4_18` and
   `Brezis.Chapter04.remark_4_10`.
 * **Definition of $L^p_{\mathrm{loc}}(\Omega)$** (generalization). The predicate allows any set
-  $\Omega$ and any exponent in $[0, +\infty]$. The inclusion into $L^1_{\mathrm{loc}}(\Omega)$
-  also applies to any subset for $p\ge 1$. See `Brezis.Chapter04.MemLpLoc` and
+  $\Omega$ and any exponent in $[0, +\infty]$. The inclusion into $L^1_{\mathrm{loc}}(\Omega)$ also
+  applies to any subset for $p\ge 1$. See `Brezis.Chapter04.MemLpLoc` and
   `Brezis.Chapter04.MemLpLoc.memLpLoc_one`.
 * **Proposition 4.20** (reading). The higher-derivative convolution identities assume smoothness.
   See `Brezis.Chapter04.proposition_4_20`.
-* **Mollifier construction** (reading). The library normalizes a sequence of Mathlib bump
-  functions. The source rescales one nonnegative smooth function of compact support. See
+* **Mollifier construction** (reading). The library normalizes a sequence of Mathlib bump functions.
+  The source rescales one nonnegative smooth function of compact support. See
   `Brezis.Chapter04.isMollifierSeq_contDiffBump`.
 * **Theorem 4.26 and Corollary 4.28** (generalization). Restriction may be to any set of finite
   outer measure. See `Brezis.Chapter04.theorem_4_26` and `Brezis.Chapter04.corollary_4_28`.
@@ -332,50 +331,50 @@ The doc comment of each module lists the numbered items of its section.
 
 **Chapter 5.**
 
-* **Proposition 5.1, uniform convexity** (generalization). The conclusion applies to incomplete
-  real inner product spaces. See `Brezis.Chapter05.proposition_5_1`.
-* **Theorem 5.2, equations (2) and (3)** (generalization). The distance formula applies to
-  arbitrary subsets of normed spaces, and the inner-product criterion applies to convex subsets
-  of possibly incomplete inner product spaces. Both assume the candidate lies in the set. See
+* **Proposition 5.1, uniform convexity** (generalization). The conclusion applies to incomplete real
+  inner product spaces. See `Brezis.Chapter05.proposition_5_1`.
+* **Theorem 5.2, equations (2) and (3)** (generalization). The distance formula applies to arbitrary
+  subsets of normed spaces, and the inner-product criterion applies to convex subsets of possibly
+  incomplete inner product spaces. Both assume the candidate lies in the set. See
   `Brezis.Chapter05.theorem_5_2_infDist` and `Brezis.Chapter05.theorem_5_2_iff`.
-* **Remarks 1 and 2** (typos). For the minimum on $[0,1]$, the library uses the correct
-  one-sided derivative conditions. For the closest-point problem, the candidate belongs to the
-  constraint set. See `Brezis.Chapter05.remark_5_1` and `Brezis.Chapter05.remark_5_2`.
+* **Remarks 1 and 2** (typos). For the minimum on $[0,1]$, the library uses the correct one-sided
+  derivative conditions. For the closest-point problem, the candidate belongs to the constraint set.
+  See `Brezis.Chapter05.remark_5_1` and `Brezis.Chapter05.remark_5_2`.
 * **Corollary 5.4, linearity** (generalization). The orthogonal projection includes its operator
   norm bound, which follows from Proposition 5.3. See `Brezis.Chapter05.corollary_5_4_linear`.
-* **Remark 3** (generalization). The dual restriction result drops completeness. The pairing
-  formula holds for arbitrary continuous linear maps from normed spaces into $H$. See
+* **Remark 3** (generalization). The dual restriction result drops completeness. The pairing formula
+  holds for arbitrary continuous linear maps from normed spaces into $H$. See
   `Brezis.Chapter05.remark_5_3` and `Brezis.Chapter05.remark_5_3_pairing`.
 * **Remark 5** (reading). The intersection identity is grouped with the conclusions for closed
   subspaces and shares their closedness hypothesis. See `Brezis.Chapter05.remark_5_5`.
 * **Bilinear form, continuity and coercivity** (generalization). The definitions allow incomplete
-  inner product spaces. The coercivity bound accepts any real $\alpha$, and the variational
-  theorems require $\alpha>0$. See Section 5.3.
+  inner product spaces. The coercivity bound accepts any real $\alpha$, and the variational theorems
+  require $\alpha>0$. See Section 5.3.
 * **Corollary 5.8, symmetric characterization, and Remarks 6–7** (generalization). These results
   apply in incomplete spaces. The derivative formula in Remark 7 also drops coercivity. See
   `Brezis.Chapter05.corollary_5_8_symm`, `Brezis.Chapter05.remark_5_6` and
   `Brezis.Chapter05.remark_5_7`.
-* **Definition of a Hilbert sum** (generalization). The predicate applies to arbitrary subspaces
-  of an inner product space. See `Brezis.Chapter05.IsHilbertSumOf`.
-* **Definition of an orthonormal basis** (generalization). The predicate applies to incomplete
-  inner product spaces. See `Brezis.Chapter05.IsOrthonormalBasis`.
-* **Remark 9** (generalization). Every sequence forming an orthonormal basis admits a vector
-  whose expansion fails absolute convergence. See `Brezis.Chapter05.remark_5_9`.
+* **Definition of a Hilbert sum** (generalization). The predicate applies to arbitrary subspaces of
+  an inner product space. See `Brezis.Chapter05.IsHilbertSumOf`.
+* **Definition of an orthonormal basis** (generalization). The predicate applies to incomplete inner
+  product spaces. See `Brezis.Chapter05.IsOrthonormalBasis`.
+* **Remark 9** (generalization). Every sequence forming an orthonormal basis admits a vector whose
+  expansion fails absolute convergence. See `Brezis.Chapter05.remark_5_9`.
 * **Theorem 5.11** (reading). The source asserts an orthonormal basis $(e_n)_{n \ge 1}$, which
   cannot exist in finite dimension. The library states a countable Hilbert basis in every dimension,
   and the sequence form for an infinite-dimensional $H$. See `Brezis.Chapter05.theorem_5_11` and
   `Brezis.Chapter05.theorem_5_11_nat`.
 * **Remark 10** (correction). The isometric isomorphism with $\ell^2$ requires infinite dimension.
   See `Brezis.Chapter05.remark_5_10`.
-* **Remark 11** (reading). The library gives indexed basis existence in any Hilbert space.
-  The source singles out nonseparable spaces and states uncountability of the basis explicitly.
-  See `Brezis.Chapter05.remark_5_11`.
+* **Remark 11** (reading). The library gives indexed basis existence in any Hilbert space. The
+  source singles out nonseparable spaces and states uncountability of the basis explicitly. See
+  `Brezis.Chapter05.remark_5_11`.
 
 **Chapter 6.**
 
 * **Compactness, finite rank, Theorem 6.1, Corollary 6.2, Remark 1 and Proposition 6.3**
-  (generalization). Their linear operator statements drop some standing completeness hypotheses.
-  See Section 6.1.
+  (generalization). Their linear operator statements drop some standing completeness hypotheses. See
+  Section 6.1.
 * **Theorem 6.6(a) and (b)** (generalization). The source assumes that $E$ is a Banach space. The
   library proves parts (a) and (b) for every normed space. See `Brezis.Chapter06.theorem_6_6_a`,
   `Brezis.Chapter06.theorem_6_6_b_isClosed` and `Brezis.Chapter06.theorem_6_6_b`.
@@ -386,29 +385,28 @@ The doc comment of each module lists the numbered items of its section.
 * **Theorem 6.8(b) and (c)** (generalization). The source assumes $\dim E = \infty$ for all of
   Theorem 6.8. The library states parts (b) and (c) without this hypothesis. See
   `Brezis.Chapter06.theorem_6_8_b` and `Brezis.Chapter06.theorem_6_8_c`.
-* **Remark 7** (generalization). The spectrum calculation includes the eigenvalue of each
-  coordinate and an exact criterion for when $0$ is an eigenvalue. See
-  `Brezis.Chapter06.remark_6_7_spectrum`.
+* **Remark 7** (generalization). The spectrum calculation includes the eigenvalue of each coordinate
+  and an exact criterion for when $0$ is an eigenvalue. See `Brezis.Chapter06.remark_6_7_spectrum`.
 * **Proposition 6.9** (reading). The statements $m, M \in \sigma(T)$ and $\|T\| = \max\{|m|, |M|\}$
   need $H \neq \{0\}$, which the source leaves implicit. The library assumes it. See
   `Brezis.Chapter06.proposition_6_9_inf_mem`.
 * **Theorem 6.11** (reading). The source indexes the Hilbert basis by $n$, as a sequence $(e_n)$.
   The library indexes it by an arbitrary type, which also covers finite dimension. See
   `Brezis.Chapter06.theorem_6_11`.
-* **Proof of Theorem 6.11** (generalization). Orthogonality and density of the eigenspaces
-  apply without separability. Orthogonality also holds without compactness. See
+* **Proof of Theorem 6.11** (generalization). Orthogonality and density of the eigenspaces apply
+  without separability. Orthogonality also holds without compactness. See
   `Brezis.Chapter06.theorem_6_11_orthogonal` and `Brezis.Chapter06.theorem_6_11_dense`.
 * **Remark 8** (reading). The source truncates the expansion after the first $k$ eigenvalues. The
   library has no order on the index set, and keeps a finite set of indices that contains every $i$
   with $|\mu_i| > \varepsilon$. See `Brezis.Chapter06.remark_6_8`.
-* **Multiplicity of eigenvalues** (generalization). The kernel stabilization identity holds
-  for any real shift of a bounded self-adjoint operator. See
+* **Multiplicity of eigenvalues** (generalization). The kernel stabilization identity holds for any
+  real shift of a bounded self-adjoint operator. See
   `Brezis.Chapter06.multiplicity_eq_of_isSelfAdjoint`.
 
 **Chapter 7.**
 
-* **Definitions of monotonicity and maximal monotonicity** (generalization). The predicates and
-  the range characterization apply to incomplete inner product spaces. See Section 7.1.
+* **Definitions of monotonicity and maximal monotonicity** (generalization). The predicates and the
+  range characterization apply to incomplete inner product spaces. See Section 7.1.
 * **Solution of problem (6)** (generalization). The solution predicate also applies to incomplete
   inner product spaces and to partially defined linear operators without monotonicity. See
   `Brezis.Chapter07.IsSolution`.
@@ -424,12 +422,12 @@ The doc comment of each module lists the numbered items of its section.
 * **Definition of the domains of powers** (generalization). The recursion applies to arbitrary
   partially defined linear operators on real inner product spaces, and the graph-norm formulas
   include $k=0,1$. See Section 7.3.
-* **Symmetry and self-adjointness definitions** (reading). Symmetry applies to any domain in
-  a real inner product space. Self-adjointness uses Mathlib's total adjoint, and equality with
-  the adjoint forces the domain to be dense. See Section 7.4.
-* **Remark 8** (reading). The equivalence with maximal monotonicity of $A^\star$ assumes $A$
-  closed. Density of $D(A^\star)$ then follows from Theorem 3.24 and appears as an explicit
-  premise. See `Brezis.Chapter07.remark_7_8_adjoint`.
+* **Symmetry and self-adjointness definitions** (reading). Symmetry applies to any domain in a real
+  inner product space. Self-adjointness uses Mathlib's total adjoint, and equality with the adjoint
+  forces the domain to be dense. See Section 7.4.
+* **Remark 8** (reading). The equivalence with maximal monotonicity of $A^\star$ assumes $A$ closed.
+  Density of $D(A^\star)$ then follows from Theorem 3.24 and appears as an explicit premise. See
+  `Brezis.Chapter07.remark_7_8_adjoint`.
 * **Theorem 7.7** (generalization). The library proves uniqueness among all solutions on
   $(0, +\infty)$ that are continuous on $[0, +\infty)$, a larger class than the class of the source.
   See `Brezis.Chapter07.theorem_7_7`.
@@ -442,28 +440,28 @@ The doc comment of each module lists the numbered items of its section.
 * **Sobolev definitions, norms, Proposition 8.1 and Remarks 2 and 4** (generalization). Several
   results apply to any open subset of the line. The space and membership definitions accept
   exponents below one, and the backbone uses the maximum norm at $p=\infty$. See Section 8.2.
-* **Piecewise $C^1$ example** (reading). The claim applies on any bounded interval. The
-  derivatives on the pieces need a uniform bound and may lack endpoint extensions. See
+* **Piecewise $C^1$ example** (reading). The claim applies on any bounded interval. The derivatives
+  on the pieces need a uniform bound and may lack endpoint extensions. See
   `Brezis.Chapter08.example_piecewise_contDiff`.
 * **Remarks 5, 6 and 8 and Propositions 8.3 and 8.5** (generalization). Some Sobolev conclusions
   allow arbitrary open sets or additional exponents. See Section 8.2.
-* **Lemma 8.3** (reading). The cutoff is smooth and may take values outside $[0,1]$ or differ
-  from $1$ near the left endpoint. See `Brezis.Chapter08.lemma_8_3`.
-* **Remark 10(a) and (b)** (reading). Noncompactness is given on $(0,1)$, and pointwise
-  subsequence convergence is given on bounded intervals including their endpoints. See
+* **Lemma 8.3** (reading). The cutoff is smooth and may take values outside $[0,1]$ or differ from
+  $1$ near the left endpoint. See `Brezis.Chapter08.lemma_8_3`.
+* **Remark 10(a) and (b)** (reading). Noncompactness is given on $(0,1)$, and pointwise subsequence
+  convergence is given on bounded intervals including their endpoints. See
   `Brezis.Chapter08.remark_8_10_a` and `Brezis.Chapter08.remark_8_10_b`.
-* **Remark 10(d)** (generalization). Local uniform convergence is stated on the closure of
-  bounded or unbounded intervals. See `Brezis.Chapter08.remark_8_10_d`.
-* **Higher-order Sobolev spaces** (reading). The recursive definitions include orders zero and
-  one and allow arbitrary open sets. The test characterization explicitly requires the
-  function to lie in $L^p$, and the embedding statements include order one. See Section 8.2.
-* **Higher-order interpolation** (reading). The estimate quantifies the constant after fixing
-  the interval, exponent and orders. See `Brezis.Chapter08.interpolationInequality`.
+* **Remark 10(d)** (generalization). Local uniform convergence is stated on the closure of bounded
+  or unbounded intervals. See `Brezis.Chapter08.remark_8_10_d`.
+* **Higher-order Sobolev spaces** (reading). The recursive definitions include orders zero and one
+  and allow arbitrary open sets. The test characterization explicitly requires the function to lie
+  in $L^p$, and the embedding statements include order one. See Section 8.2.
+* **Higher-order interpolation** (reading). The estimate quantifies the constant after fixing the
+  interval, exponent and orders. See `Brezis.Chapter08.interpolationInequality`.
 * **Definitions of $W_0^{1,p}(I)$ and its dual** (generalization). The definitions include
   $p = \infty$. See `Brezis.Chapter08.sobolevSpaceZero` and `Brezis.Chapter08.sobolevSpaceDual`.
 * **Zero-trace spaces on the line** (generalization). The definitions, basic Banach and Hilbert
-  properties, and smooth density apply to all open sets. Completeness and smooth density
-  include $p=\infty$. See Section 8.3.
+  properties, and smooth density apply to all open sets. Completeness and smooth density include
+  $p=\infty$. See Section 8.3.
 * **Proposition 8.13 and Remark 17** (generalization). Poincaré's inequality includes $p=\infty$,
   and the estimates give explicit constants. See Section 8.3.
 * **Remark 10(c)** (generalization). The source states the claim for $1 < p \le \infty$. The library
@@ -475,20 +473,20 @@ The doc comment of each module lists the numbered items of its section.
   \|f_1\|_{L^{p'}})$ for the norm $\|u\|_{L^p} + \|u'\|_{L^p}$ on $W^{1,p}$. The library uses the
   norm of the Lean type, whose dual norm is the $\ell^{p'}$ norm of the pair $(f_0, f_1)$. See
   `Brezis.Chapter08.proposition_8_14`.
-* **Proposition 8.14, bounded interval** (reading). The source's proof switches to the
-  equivalent derivative norm. The library states existence of the one-term representation.
-  See `Brezis.Chapter08.proposition_8_14_bounded`.
+* **Proposition 8.14, bounded interval** (reading). The source's proof switches to the equivalent
+  derivative norm. The library states existence of the one-term representation. See
+  `Brezis.Chapter08.proposition_8_14_bounded`.
 * **Remark 18** (generalization). The source states the characterization of $W_0^{m,p}(I)$ for
   $m \ge 2$. The library states it for every $m \ge 1$, and the case $m = 1$ is Theorem 8.12. See
   `Brezis.Chapter08.remark_8_18` and `Brezis.Chapter08.remark_8_18_of_bounded`.
 * **Classical solution of (14)** (reading). The library requires the equation on the closed
   interval, including endpoints. See `Brezis.Chapter08.IsClassicalSolutionDirichlet`.
-* **Proposition 8.15, energy** (generalization). The energy identity applies in the ambient
-  space $H^1$, including functions with nonzero trace. See `Brezis.Chapter08.energy_dirichlet_eq`.
+* **Proposition 8.15, energy** (generalization). The energy identity applies in the ambient space
+  $H^1$, including functions with nonzero trace. See `Brezis.Chapter08.energy_dirichlet_eq`.
 * **Proposition 8.16, Method 1** (reading). The library takes the affine lift suggested in
   footnote 12. See `Brezis.Chapter08.proposition_8_16_method1`.
-* **Propositions 8.16–8.18 and Examples 5–7, classical regularity** (generalization). The
-  statements apply without prescribed traces. See `Brezis.Chapter08.proposition_8_16_C2`,
+* **Propositions 8.16–8.18 and Examples 5–7, classical regularity** (generalization). The statements
+  apply without prescribed traces. See `Brezis.Chapter08.proposition_8_16_C2`,
   `Brezis.Chapter08.proposition_8_17_C2` and `Brezis.Chapter08.example_8_5_6_7_C2`.
 * **Example 2, existence, uniqueness and minimization** (generalization). The source assumes
   $p \in C^1(\bar I)$ and $q \in C(\bar I)$. The library assumes only $p, q \in L^\infty(I)$ with
@@ -503,8 +501,8 @@ The doc comment of each module lists the numbered items of its section.
   differential equations. See `Brezis.Chapter08.example_8_2_H2` and
   `Brezis.Chapter08.example_8_2_symmetrization`.
 * **Examples 5–7 and Remark 25** (generalization and reading). The library gives existence and
-  uniqueness for the mixed, nonnegative Robin and periodic problems. Robin coercivity holds on
-  all of $H^1$, and the half-line boundary and decay apply to all of $H_0^1$. See
+  uniqueness for the mixed, nonnegative Robin and periodic problems. Robin coercivity holds on all
+  of $H^1$, and the half-line boundary and decay apply to all of $H_0^1$. See
   `Brezis.Chapter08.example_8_5`, `Brezis.Chapter08.example_8_6`,
   `Brezis.Chapter08.example_8_6_coercive`, `Brezis.Chapter08.example_8_7` and
   `Brezis.Chapter08.remark_8_25_boundary`.
@@ -513,74 +511,70 @@ The doc comment of each module lists the numbered items of its section.
   and (35) for every essential bound of $f$: "$f \le K$ a.e." gives
   $u \le \max\{\alpha, \beta, K\}$. See `Brezis.Chapter08.theorem_8_19`,
   `Brezis.Chapter08.proposition_8_21` and `Brezis.Chapter08.remark_8_28`.
-* **Corollary 8.20 and Remarks 26–27** (reading and typo). The corollary states pointwise
-  bounds up to the endpoints. The classical statements give the upper-bound argument.
-  The source cites (33) where Remark 26 uses the differential equation (32). See
-  `Brezis.Chapter08.corollary_8_20`, `Brezis.Chapter08.remark_8_26` and
-  `Brezis.Chapter08.remark_8_27`.
-* **Section 8.6, sine example** (generalization and reading). The sine equations hold on the
-  line. The library identifies the range and injectivity of the abstract eigenvalue enumeration
-  and gives a converse classification for classical eigenfunctions. See
-  `Brezis.Chapter08.sineEigenfunctions` and `Brezis.Chapter08.sineEigenfunctions_classical`.
+* **Corollary 8.20 and Remarks 26–27** (reading and typo). The corollary states pointwise bounds up
+  to the endpoints. The classical statements give the upper-bound argument. The source cites (33)
+  where Remark 26 uses the differential equation (32). See `Brezis.Chapter08.corollary_8_20`,
+  `Brezis.Chapter08.remark_8_26` and `Brezis.Chapter08.remark_8_27`.
+* **Section 8.6, sine example** (generalization and reading). The sine equations hold on the line.
+  The library identifies the range and injectivity of the abstract eigenvalue enumeration and gives
+  a converse classification for classical eigenfunctions. See `Brezis.Chapter08.sineEigenfunctions`
+  and `Brezis.Chapter08.sineEigenfunctions_classical`.
 
 **Chapter 9.**
 
 * **Remark 2, "in particular"** (reading). The library reads $C^1(\bar\Omega)$ as the functions of
   class $C^1$ on $\bar\Omega$ in the sense of `ContDiffOn`. See
   `Brezis.Chapter09.remark_9_2_closure`.
-* **Sobolev space definitions and norms** (reading and generalization). The type uses the
-  equivalent product norm and is available for all exponents. The higher-order family includes
-  orders zero and one. See `Brezis.Chapter09.sobolevSpace`, `Brezis.Chapter09.bookNorm_equiv` and
+* **Sobolev space definitions and norms** (reading and generalization). The type uses the equivalent
+  product norm and is available for all exponents. The higher-order family includes orders zero and
+  one. See `Brezis.Chapter09.sobolevSpace`, `Brezis.Chapter09.bookNorm_equiv` and
   `Brezis.Chapter09.sobolevSpaceHigher`.
 * **Weak derivative identities** (generalization). The integration tests extend from coordinate
   directions to arbitrary tuples of directions. See
   `Brezis.Chapter09.integral_mul_iteratedFDeriv_eq_of_hasWeakIteratedLineDerivOn` and
   `Brezis.Chapter09.hasWeakIteratedLineDerivOn_of_forall`.
-* **Remark 1** (typo). The definition uses smooth test functions. The remark exchanges the
-  original and alternative test classes in its prose. See `Brezis.Chapter09.remark_9_1_iff`.
-* **Remark 4(ii)** (reading). Both versions require smooth cutoffs, while the source uses
-  $C^1$ cutoffs. See `Brezis.Chapter09.remark_9_4_ii` and
-  `Brezis.Chapter09.remark_9_4_ii_cutoff`.
+* **Remark 1** (typo). The definition uses smooth test functions. The remark exchanges the original
+  and alternative test classes in its prose. See `Brezis.Chapter09.remark_9_1_iff`.
+* **Remark 4(ii)** (reading). Both versions require smooth cutoffs, while the source uses $C^1$
+  cutoffs. See `Brezis.Chapter09.remark_9_4_ii` and `Brezis.Chapter09.remark_9_4_ii_cutoff`.
 * **Proposition 9.3** (reading and generalization). The distance is extended-valued, and the
-  translation bound on the whole space includes $p=1$. See `Brezis.Chapter09.edistFrontier`
-  and `Brezis.Chapter09.proposition_9_3_univ`.
+  translation bound on the whole space includes $p=1$. See `Brezis.Chapter09.edistFrontier` and
+  `Brezis.Chapter09.proposition_9_3_univ`.
 * **Remarks 5–7** (reading). The library gives the smooth density assertion, the endpoint
   implications apart from (ii) ⇒ (iii), and the geodesic estimate for convex sets. See
   `Brezis.Chapter09.remark_9_5`, `Brezis.Chapter09.remark_9_6` and
   `Brezis.Chapter09.remark_9_7_convex`.
 * **Local chart definition** (typo and generalization). The Section 9.2 definition prints
-  $H(Q_+) = U \cap Q$. The library uses $H(Q_+) = U \cap \Omega$ as in the proof of Theorem 9.7
-  and the definition in Section 9.6. The library includes order zero, and the comparison with
-  Atkinson–Han's graph condition allows unbounded open sets. See
-  `Brezis.Chapter09.IsOfClassC` and `Brezis.Chapter09.isClassC1_iff_isContDiffDomain`.
+  $H(Q_+) = U \cap Q$. The library uses $H(Q_+) = U \cap \Omega$ as in the proof of Theorem 9.7 and
+  the definition in Section 9.6. The library includes order zero, and the comparison with
+  Atkinson–Han's graph condition allows unbounded open sets. See `Brezis.Chapter09.IsOfClassC` and
+  `Brezis.Chapter09.isClassC1_iff_isContDiffDomain`.
 * **Lemma 9.2** (generalization). The extension by reflection applies on any open set invariant
   under the reflection. See `Brezis.Chapter09.lemma_9_2_of_symm`.
 * **Definition of an open set of class $C^\infty$** (reading). The source defines "of class
   $C^\infty$" as "of class $C^m$ for every $m$". The library reads it as one chart of class
   $C^\infty$ at each boundary point, which is a priori stronger. See `Brezis.Chapter09.IsOfClassC`.
-* **Theorem 9.7** (reading). The extension bound is stated for each $p$, with no uniformity
-  across $p$. See `Brezis.Chapter09.theorem_9_7` and `Brezis.Chapter09.theorem_9_7_halfSpace`.
-* **Theorems 9.9 and 9.12, Remark 10, and Corollaries 9.13–9.15** (reading). The statements use
-  an existential embedding constant, a finite Sobolev exponent for the scaling result, and
-  pointwise Hölder bounds for continuous representatives. The higher-order estimates use
-  the iterated Fréchet derivative norm. See `Brezis.Chapter09.theorem_9_9`,
-  `Brezis.Chapter09.remark_9_10`, `Brezis.Chapter09.theorem_9_12_holder` and
-  `Brezis.Chapter09.corollary_9_13_holder`.
-* **Corollary 9.14, Theorem 9.16 and Remark 15** (reading and generalization). The domain
-  statements use finite Sobolev exponents, and the subcritical embedding of Corollary 9.14
-  includes every exponent from $p$ to $p^*$. See `Brezis.Chapter09.corollary_9_14`,
-  `Brezis.Chapter09.theorem_9_16` and `Brezis.Chapter09.remark_9_15`.
-* **Remarks 13–14** (reading). The library gives the positive $W^{N,1}$ embedding with a
-  continuous representative and proves noncompactness on the whole space. See
-  `Brezis.Chapter09.remark_9_13` and `Brezis.Chapter09.remark_9_14_i`.
+* **Theorem 9.7** (reading). The extension bound is stated for each $p$, with no uniformity across
+  $p$. See `Brezis.Chapter09.theorem_9_7` and `Brezis.Chapter09.theorem_9_7_halfSpace`.
+* **Theorems 9.9 and 9.12, Remark 10, and Corollaries 9.13–9.15** (reading). The statements use an
+  existential embedding constant, a finite Sobolev exponent for the scaling result, and pointwise
+  Hölder bounds for continuous representatives. The higher-order estimates use the iterated Fréchet
+  derivative norm. See `Brezis.Chapter09.theorem_9_9`, `Brezis.Chapter09.remark_9_10`,
+  `Brezis.Chapter09.theorem_9_12_holder` and `Brezis.Chapter09.corollary_9_13_holder`.
+* **Corollary 9.14, Theorem 9.16 and Remark 15** (reading and generalization). The domain statements
+  use finite Sobolev exponents, and the subcritical embedding of Corollary 9.14 includes every
+  exponent from $p$ to $p^*$. See `Brezis.Chapter09.corollary_9_14`, `Brezis.Chapter09.theorem_9_16`
+  and `Brezis.Chapter09.remark_9_15`.
+* **Remarks 13–14** (reading). The library gives the positive $W^{N,1}$ embedding with a continuous
+  representative and proves noncompactness on the whole space. See `Brezis.Chapter09.remark_9_13`
+  and `Brezis.Chapter09.remark_9_14_i`.
 * **Corollary 9.11** (reading). The library states the corollary for $N \ge 2$, which the proof of
   the source uses. The case $N = 1$ is a case of Theorem 8.8. See `Brezis.Chapter09.corollary_9_11`.
 * **Corollary 9.13** (reading). The library states the corollary under $N \ge 2$ or $p > 1$, which
   the proof by Theorem 9.9, Corollary 9.11 and Theorem 9.12 needs. See
   `Brezis.Chapter09.corollary_9_13`.
-* **Corollary 9.13, Sobolev order** (generalization). The statement includes order $m = 0$,
-  for which the subcritical embedding is the identity on $L^p$. See
-  `Brezis.Chapter09.corollary_9_13`.
+* **Corollary 9.13, Sobolev order** (generalization). The statement includes order $m = 0$, for
+  which the subcritical embedding is the identity on $L^p$. See `Brezis.Chapter09.corollary_9_13`.
 * **Corollary 9.14, case $p = N$** (reading). The library states the case for $N \ge 2$, as
   Corollary 9.11. See `Brezis.Chapter09.corollary_9_14_eq`.
 * **Corollary 9.15** (reading). The library states the corollary under $N \ge 2$ or $p > 1$, as
@@ -636,18 +630,17 @@ The doc comment of each module lists the numbered items of its section.
 * **Example 3, existence and the symmetric case** (generalization). The source assumes
   $a_{ij} \in C^1(\overline\Omega)$. The library assumes only $a_{ij} \in C(\overline\Omega)$. See
   `Brezis.Chapter09.example_9_3` and `Brezis.Chapter09.example_9_3_isMinOn`.
-* **Example 3, Step A and symmetry** (generalization and reading). Step A can omit the
-  ellipticity assumption. Symmetry in the minimization statement is equality of the global
-  coefficient functions. See `Brezis.Chapter09.example_9_3_stepA` and
-  `Brezis.Chapter09.example_9_3_isMinOn`.
+* **Example 3, Step A and symmetry** (generalization and reading). Step A can omit the ellipticity
+  assumption. Symmetry in the minimization statement is equality of the global coefficient
+  functions. See `Brezis.Chapter09.example_9_3_stepA` and `Brezis.Chapter09.example_9_3_isMinOn`.
 * **Remark 23, second clause** (reading). The source leaves the hypothesis $N \ge 1$ implicit. The
   library assumes it. See `Brezis.Chapter09.remark_9_23_zero_drift`.
 * **Proposition 9.24** (generalization). The source assumes that $\Omega$ is bounded and of class
   $C^1$. The library states the result for every open set. See `Brezis.Chapter09.proposition_9_24`
   and `Brezis.Chapter09.proposition_9_24_isMinOn`.
-* **Example 4, classical predicate and Step D** (reading and correction). The normal is a
-  parameter. The library uses regularity up to the boundary to recover the normal condition and
-  a continuous representative of the datum for the pointwise interior equation. See
+* **Example 4, classical predicate and Step D** (reading and correction). The normal is a parameter.
+  The library uses regularity up to the boundary to recover the normal condition and a continuous
+  representative of the datum for the pointwise interior equation. See
   `Brezis.Chapter09.IsClassicalSolutionNeumann` and `Brezis.Chapter09.example_9_4_stepD`.
 * **Theorem 9.25, the $C^\infty(\overline\Omega)$ clause with $\Gamma$ bounded** (reading). On an
   unbounded $\Omega$, $f \in C^\infty(\overline\Omega)$ does not give $f \in H^m(\Omega)$, which the
@@ -657,19 +650,19 @@ The doc comment of each module lists the numbered items of its section.
   The library states the result for every open $\omega \subseteq \Omega$. See
   `Brezis.Chapter09.remark_9_25_local`.
 * **Lemmas 9.6–9.8 and Theorem 9.26** (reading, generalization and typo). The difference quotient
-  includes zero displacement, the differentiated equation assumes $f \in H^1$, and the
-  transformed coefficients are $C^1$ on $Q$. The source omits a minus sign in Lemma 9.7's proof.
-  The higher-order Neumann half-space statement gives Sobolev membership. See
+  includes zero displacement, the differentiated equation assumes $f \in H^1$, and the transformed
+  coefficients are $C^1$ on $Q$. The source omits a minus sign in Lemma 9.7's proof. The
+  higher-order Neumann half-space statement gives Sobolev membership. See
   `Brezis.Chapter09.lemma_9_7` and `Brezis.Chapter09.theorem_9_26_upperHalfSpace_higher`.
-* **Theorem 9.27 and Corollary 9.28** (reading). The boundary inequalities are pointwise, and
-  the forcing bounds are finite essential bounds. See `Brezis.Chapter09.theorem_9_27` and
+* **Theorem 9.27 and Corollary 9.28** (reading). The boundary inequalities are pointwise, and the
+  forcing bounds are finite essential bounds. See `Brezis.Chapter09.theorem_9_27` and
   `Brezis.Chapter09.corollary_9_28_bound`.
 * **Proposition 9.29 without first-order term** (reading). The source leaves the hypothesis
   $N \ge 1$ implicit, and the constancy argument of footnote 39 needs it. The library assumes it.
   See `Brezis.Chapter09.proposition_9_29_zero_drift` and the three variants that follow it.
-* **Propositions 9.29–9.30** (reading and typo). The first-order term is treated for $N \ge 3$.
-  The source omits $u$ between the boundary bounds in (81). The Neumann bound requires two
-  finite essential bounds. See `Brezis.Chapter09.proposition_9_29_sup_inf` and
+* **Propositions 9.29–9.30** (reading and typo). The first-order term is treated for $N \ge 3$. The
+  source omits $u$ between the boundary bounds in (81). The Neumann bound requires two finite
+  essential bounds. See `Brezis.Chapter09.proposition_9_29_sup_inf` and
   `Brezis.Chapter09.proposition_9_30`.
 * **Standing assumption of Section 9.8** (reading). The source leaves $\Omega \neq \emptyset$ and
   $N \ge 1$ implicit. The library assumes them, because otherwise $L^2(\Omega)$ is
@@ -685,10 +678,10 @@ The doc comment of each module lists the numbered items of its section.
 
 * **Standing hypothesis of Chapter 10, Section 10.1** (generalization). The source assumes that
   $\Omega$ is of class $C^\infty$ with $\Gamma$ bounded. The library assumes regularity only where a
-  proof uses it: the monotonicity and symmetry of $A$ and the energy identities (6) and (7) hold
-  on every open set. The Fourier representation assumes a bounded nonempty open set. Several
-  results assume only class $C^2$ or $C^3$.
-  See `Brezis.Chapter10.theorem_10_1_energy` and `Brezis.Chapter10.theorem_10_2_b`.
+  proof uses it: the monotonicity and symmetry of $A$ and the energy identities (6) and (7) hold on
+  every open set. The Fourier representation assumes a bounded nonempty open set. Several results
+  assume only class $C^2$ or $C^3$. See `Brezis.Chapter10.theorem_10_1_energy` and
+  `Brezis.Chapter10.theorem_10_2_b`.
 * **Theorem 10.1, $u \in L^2(0, \infty; H^1_0(\Omega))$** (correction). The clause is false on an
   unbounded $\Omega$ ($\Omega = \mathbb{R}$ with a Gaussian datum). The library proves
   $\int_0^\infty |\nabla u(t)|^2 \, dt \le \frac12 |u_0|^2$ on every open set and the membership for
@@ -697,17 +690,17 @@ The doc comment of each module lists the numbered items of its section.
 * **Theorem 10.2(a), $u \in L^2(0, \infty; H^2(\Omega))$** (correction). The clause is false on an
   unbounded $\Omega$. The library proves it for a bounded $\Omega$. See
   `Brezis.Chapter10.theorem_10_2_a_memLp`.
-* **Theorem 10.2(b)** (correction and reading). The $L^2(0,\infty;H^3)$ membership can fail on
-  an unbounded $\Omega$. The time-derivative membership follows by combining (7) with the
-  gradient energy identity for $\partial_t u$. The library states both under boundedness. See
+* **Theorem 10.2(b)** (correction and reading). The $L^2(0,\infty;H^3)$ membership can fail on an
+  unbounded $\Omega$. The time-derivative membership follows by combining (7) with the gradient
+  energy identity for $\partial_t u$. The library states both under boundedness. See
   `Brezis.Chapter10.theorem_10_2_b_memLp`.
 * **Theorem 10.1, operator powers** (reading). The unnumbered identity in the proof is
-  `Brezis.Chapter10.equation_10_7`. The library interprets the boundary equalities as
-  membership in $H_0^1$ for the successive weak Laplacians.
-* **Remark 1** (generalization and reading). The reversed-sign evolution is solved on
-  $(-\infty,T]$. The necessary compatibility result for the forward-sign equation assumes an
-  existing global solution with the terminal datum at $T>0$. See
-  `Brezis.Chapter10.remark_10_1` and `Brezis.Chapter10.remark_10_1_necessary`.
+  `Brezis.Chapter10.equation_10_7`. The library interprets the boundary equalities as membership in
+  $H_0^1$ for the successive weak Laplacians.
+* **Remark 1** (generalization and reading). The reversed-sign evolution is solved on $(-\infty,T]$.
+  The necessary compatibility result for the forward-sign equation assumes an existing global
+  solution with the terminal datum at $T>0$. See `Brezis.Chapter10.remark_10_1` and
+  `Brezis.Chapter10.remark_10_1_necessary`.
 * **Remark 4** (reading). The boundary values of $\Delta^j u(\cdot, 0)$ must have a meaning. The
   library states the remark for $u$ of class $C^\infty$ on $\mathbb{R}^N \times \mathbb{R}$. See
   `Brezis.Chapter10.remark_10_4`.
@@ -740,9 +733,9 @@ The doc comment of each module lists the numbered items of its section.
 
 **Chapter 11.**
 
-* **Finite codimension and quotient norms** (generalization). The definition of finite
-  codimension and its characterizations, the quotient-norm formula, and Proposition 11.9 hold
-  for incomplete normed spaces as well. See `Brezis.Chapter11.IsFiniteCodim`,
+* **Finite codimension and quotient norms** (generalization). The definition of finite codimension
+  and its characterizations, the quotient-norm formula, and Proposition 11.9 hold for incomplete
+  normed spaces as well. See `Brezis.Chapter11.IsFiniteCodim`,
   `Brezis.Chapter11.quotientNorm_eq_iInf`, and `Brezis.Chapter11.proposition_11_9`.
 * **Codimension and Proposition 11.14** (convention and restriction). Lean's natural-valued
   codimension is zero for infinite-dimensional quotients. The codimension inequality is therefore
@@ -751,16 +744,15 @@ The doc comment of each module lists the numbered items of its section.
 * **The identities for a complex scalar product** (typo). The displayed expansion of $|u + v|^2$ has
   $|v|^2$ in place of $|u|^2$. See `Brezis.Chapter11.inner_identities`.
 * **Complex convex conjugates** (generalization). The definitions and evaluation formulas allow
-  functions taking $-\infty$. See `Brezis.Chapter11.conjugateC` and
-  `Brezis.Chapter11.biconjugateC`.
+  functions taking $-\infty$. See `Brezis.Chapter11.conjugateC` and `Brezis.Chapter11.biconjugateC`.
 * **Complex inner products and the right shift** (scope). Several scalar-product and operator
-  identities extend to incomplete spaces, the square-summable shift is defined over real and
-  complex scalars, and the derivative of the squared norm is given in pointwise form. See
+  identities extend to incomplete spaces, the square-summable shift is defined over real and complex
+  scalars, and the derivative of the squared norm is given in pointwise form. See
   `Brezis.Chapter11.inner_identities`, `Brezis.Chapter11.rightShift`, and
   `Brezis.Chapter11.hasDerivAt_norm_sq`.
-* **Propositions 11.30–11.33 and 11.35** (scope and convention). The spectral nonemptiness,
-  maximum, and polynomial spectrum results explicitly require a nonzero space. Proposition 11.33
-  uses Lean's distance and reciprocal conventions when the numerical range is empty.
+* **Propositions 11.30–11.33 and 11.35** (scope and convention). The spectral nonemptiness, maximum,
+  and polynomial spectrum results explicitly require a nonzero space. Proposition 11.33 uses Lean's
+  distance and reciprocal conventions when the numerical range is empty.
 * **Proposition 11.32, display (21)** (correction). The identity $Q(EV(T)) = EV(Q(T))$ fails for a
   constant polynomial $Q$. Lean assumes $\deg Q > 0$ and proves the eigenvalue identity without
   completeness. See `Brezis.Chapter11.proposition_11_32_eigenvalue`.
@@ -914,8 +906,8 @@ The doc comment of each module lists the numbered items of its section.
 
 **Chapter 10.**
 
-* **Remark 1, nonexistence with smooth compatible final data.** The source gives a
-  counterexample claim for the backward problem (9), (10), (11).
+* **Remark 1, nonexistence with smooth compatible final data.** The source gives a counterexample
+  claim for the backward problem (9), (10), (11).
 * **Remark 7(ii), $A^* = -A$.** The backbone does not formalize the adjoint for the Dirichlet scalar
   product.
 

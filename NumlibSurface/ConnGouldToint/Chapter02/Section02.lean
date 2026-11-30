@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Matrix.Gershgorin
-import Numlib.Eigen.MinMax
-import Numlib.LinearAlgebra.Matrix.SVD
+import Numlib.Analysis.Normed.Operator.Spectrum.MinMax
+import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
 
 /-!
 # Conn, Gould and Toint, Section 2.2: Eigenvalues and eigenvectors
@@ -18,8 +18,9 @@ a pencil, and shows that $x = V \Sigma^+ U^T b$ is the minimum-norm least-square
 $Ax = b$.
 
 The proofs specialize Mathlib's spectral theorem `Matrix.IsHermitian.spectral_theorem` and
-Gershgorin theorem `eigenvalue_mem_ball`, and the backbone modules `Numlib.Eigen.MinMax` and
-`Numlib.LinearAlgebra.Matrix.SVD`.
+Gershgorin theorem `eigenvalue_mem_ball`, and the backbone modules
+`Numlib.Analysis.Normed.Operator.Spectrum.MinMax` and
+`Numlib.LinearAlgebra.Matrix.Decomposition.SVD`.
 
 ## Main definitions
 

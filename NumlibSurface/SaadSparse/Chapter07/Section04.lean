@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.TransposeFree
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.TransposeFree
 import NumlibSurface.SaadSparse.Chapter07.Section03
 
 /-!
@@ -23,8 +23,10 @@ TFQMR runs on the CGS vectors with doubled indices (equations (7.56)–(7.65)). 
 $Au_j = (w_j - w_{j+1})/\alpha_j$, a Hessenberg relation with two families of vectors and a
 bidiagonal coefficient matrix $\bar H_m$ (equations (7.68)–(7.73)). The module shows that Algorithm
 7.8 computes the quasi-minimal residual iterate of this relation, and it proves the bound (7.83),
-$\|b - Ax_m\|_2 \le \sqrt{m+1} \, \tau_m$. The proofs specialize `Numlib.Krylov.TransposeFree`,
-`Numlib.Krylov.BiLanczos` and `Numlib.Krylov.QuasiMinRes`.
+$\|b - Ax_m\|_2 \le \sqrt{m+1} \, \tau_m$. The proofs specialize
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.TransposeFree`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.QuasiMinRes`.
 
 ## Main definitions
 

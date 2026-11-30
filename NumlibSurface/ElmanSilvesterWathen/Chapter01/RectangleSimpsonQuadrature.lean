@@ -2,10 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Approximation.CompositeQuadrature
+import Numlib.Approximation.Quadrature.CompositeQuadrature
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleEdgeBubbleBounds
 
-/-! # Exact tensor Simpson quadrature on a physical rectangle -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Exact tensor Simpson quadrature on a physical rectangle
+
+This module accompanies Chapter 1 of [elman2014finite]. The Simpson nodes in one reference
+coordinate of the rectangle.
+-/
 
 namespace ElmanSilvesterWathen.Chapter01
 

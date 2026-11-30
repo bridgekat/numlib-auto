@@ -2,20 +2,20 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.LipschitzBoundarySupport
-import Numlib.Analysis.Sobolev.Boundary.LipschitzExtension
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.BoundarySupport
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.Extension
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleLipschitzGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleOutletTest
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesLipschitzDivergence
 
 /-!
-# A fixed outward flux test on a rectangular enclosure
+# Elman, Silvester and Wathen, Chapter 3: A fixed outward flux test on a rectangular enclosure
 
-For any of the four sides of a fixed Cartesian rectangle, a signed normal
-ramp times a tangential quadratic bubble gives a velocity with positive
-outward flux. The test vanishes on the other sides and at the outlet
-endpoints. Every conforming Cartesian $Q_2$ space reproduces it exactly.
-The enclosed pressure bound and this flux control the full pressure norm.
+For any of the four sides of a fixed Cartesian rectangle, a signed normal ramp times a tangential
+quadratic bubble gives a velocity with positive outward flux. The test vanishes on the other sides
+and at the outlet endpoints. Every conforming Cartesian $Q_2$ space reproduces it exactly. The
+enclosed pressure bound and this flux control the full pressure norm. This material accompanies
+Chapter 3 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

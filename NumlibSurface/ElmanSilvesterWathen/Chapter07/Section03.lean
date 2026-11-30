@@ -2,15 +2,20 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Multigrid.ResidualCycle
+import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ResidualCycle
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
 
 /-!
 # Elman, Silvester and Wathen, Section 7.3: Multigrid
 
-The rediscretized convection–diffusion operator can change with the mesh and
-with the streamline weights. The residual cycle and convergence estimate use
-whatever coarse operator the discretization supplies.
+The rediscretized convection–diffusion operator can change with the mesh and with the streamline
+weights. The residual cycle and convergence estimate use whatever coarse operator the discretization
+supplies. This material accompanies Chapter 7 of [elman2014finite].
+
+## Not formalized
+
+* **Sections 7.3.1–7.3.4, physical mesh-uniform cycles.** The general convergence claims require
+  nonsymmetric smoothing and approximation estimates and mixed-outflow regularity.
 -/
 
 namespace ElmanSilvesterWathen.Chapter07

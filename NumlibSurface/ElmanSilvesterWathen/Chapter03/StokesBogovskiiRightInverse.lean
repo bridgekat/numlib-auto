@@ -9,13 +9,14 @@ import Numlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedContinuousStokes
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesBogovskiiBoundedSmooth
 
-/-! # Physical divergence lifts on domains star-shaped with respect to a ball
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Physical divergence lifts on domains star-shaped with respect to a ball
 
-A normalized bump gives a continuous correction from the dense compactly
-supported smooth pressures to the mean-zero pressure space. The compactly
-supported Bogovskiĭ lift is uniformly bounded on this dense class.
-Successive lifts of approximated residuals converge in the closed
-homogeneous velocity space, giving an exact lift for arbitrary L² data.
+A normalized bump gives a continuous correction from the dense compactly supported smooth pressures
+to the mean-zero pressure space. The compactly supported Bogovskiĭ lift is uniformly bounded on this
+dense class. Successive lifts of approximated residuals converge in the closed homogeneous velocity
+space, giving an exact lift for arbitrary L² data. This material accompanies Chapter 3 of
+[elman2014finite].
 -/
 
 open MeasureTheory Set TopologicalSpace SobolevMultiIndex

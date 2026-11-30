@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesZeroBoundaryVelocity
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleVertexPaths
 
-/-! # The physical enclosed rectangular velocity space -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: The physical enclosed rectangular velocity space
+
+This module accompanies Chapter 3 of [elman2014finite]. The physical exterior sides are precisely
+the exterior edges in the whole-side refinement, with either choice of orientation.
+-/
 
 open EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace
 open scoped ENNReal

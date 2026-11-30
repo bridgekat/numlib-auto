@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Convex.HellyRefined
+import Numlib.Analysis.Convex.Set.HellyRefined
 import NumlibSurface.Rockafellar.Common.Euclidean
 
 /-!
@@ -22,8 +22,8 @@ hypothesis when finitely many constraints are affine or polyhedral.
 Helly's theorem appears in two forms. For an arbitrary collection of nonempty closed convex sets
 with no common direction of recession, if every $n + 1$ or fewer of the sets meet, then all of them
 meet (Corollary 21.3.2). For a finite collection of convex sets, neither closedness nor a recession
-hypothesis is needed (Theorem 21.6). The proofs specialize `Numlib.Analysis.Convex.HellyRefined` and
-the separation and recession theory of `Numlib.Analysis.Convex`.
+hypothesis is needed (Theorem 21.6). The proofs specialize `Numlib.Analysis.Convex.Set.HellyRefined`
+and the separation and recession theory of `Numlib.Analysis.Convex`.
 
 ## Main definitions
 
@@ -87,12 +87,12 @@ the separation and recession theory of `Numlib.Analysis.Convex`.
 ## Deviations from the source
 
 * **Section 21, systems of inequalities** (generalization). The system, its solution set,
-  consistency, intersection formula and right-hand-side normalization admit arbitrary
-  functions. Convexity is an explicit hypothesis for convexity of the solution set, and
-  closedness alone suffices for a weak system to have a closed solution set.
-* **Theorems 21.1–21.3**, exclusivity (generalization). The weighted-sum contradictions
-  need no convexity or domain qualifications. Theorem 21.3 also needs no closedness,
-  recession condition or cardinality bound for exclusivity.
+  consistency, intersection formula and right-hand-side normalization admit arbitrary functions.
+  Convexity is an explicit hypothesis for convexity of the solution set, and closedness alone
+  suffices for a weak system to have a closed solution set.
+* **Theorems 21.1–21.3**, exclusivity (generalization). The weighted-sum contradictions need no
+  convexity or domain qualifications. Theorem 21.3 also needs no closedness, recession condition or
+  cardinality bound for exclusivity.
 * **Comments and References for Part IV** (typo). The source cites a "Corollary 21.3.3", which does
   not exist; the intended reference is Corollary 21.3.2, Helly's theorem.
 -/

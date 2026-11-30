@@ -1,0 +1,7 @@
+[[node]]
+id = "iteratedFDeriv_two_comp_apply"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"
+
+[[node]]
+id = "norm_iteratedFDeriv_two_comp_le"
+source = "elman2014finite, Remark 1.20, mapped quadrilateral Q₁ energy estimate"

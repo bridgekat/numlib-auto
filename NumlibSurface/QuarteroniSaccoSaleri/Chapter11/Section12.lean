@@ -16,8 +16,8 @@ the form (11.32) of the solutions of a difference equation with simple roots, an
 the matrix $R$ of (11.37) is then nonsingular. Exercise 12 writes Heun's method and the modified
 Euler method (11.91) as two-stage Runge–Kutta methods.
 
-The results restate `Numlib.ODE.OneStep`, `Numlib.Algebra.LinearRecurrence` and
-`Numlib.ODE.RungeKutta`. The closed form of Exercise 3 is verified in this module.
+The results restate `Numlib.NumericalAnalysis.ODE.OneStep`, `Numlib.Algebra.LinearRecurrence` and
+`Numlib.NumericalAnalysis.ODE.RungeKutta`. The closed form of Exercise 3 is verified in this module.
 
 ## Main definitions
 

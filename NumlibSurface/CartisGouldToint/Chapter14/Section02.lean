@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Optimization.ModelBased.HighOrder.TRqCall
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Numlib.Analysis.Calculus.AnchoredLipschitz
+import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitz
 import Numlib.Optimization.Optimality.TaylorStability
 import Numlib.Optimization.Subproblem.SparseLinear
 import Numlib.Optimization.Complexity.SlowExample.ARqpDARun

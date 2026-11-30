@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Duality.Gauge
 import Numlib.Analysis.Convex.Duality.Polar
-import Numlib.Analysis.Convex.Helly
+import Numlib.Analysis.Convex.Set.Helly
 import Numlib.Analysis.Convex.Polyhedral.Cone
 
 /-!

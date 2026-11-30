@@ -4,7 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementApproximation
 
-/-! # Geometric containment of the fine rectangles -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Geometric containment of the fine rectangles
+
+This module accompanies Chapter 3 of [elman2014finite]. The physical fine cell lies in its assigned
+coarse rectangle. An almost-everywhere partition is sufficient since rectangles are regular open.
+-/
 
 open EuclideanSpace MeasureTheory Set TopologicalSpace
 

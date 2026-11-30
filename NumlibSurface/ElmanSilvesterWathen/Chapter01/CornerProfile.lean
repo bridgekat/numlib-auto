@@ -9,11 +9,17 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Numlib.Analysis.Calculus.MultivariateTaylor.Coord
-import Numlib.Analysis.Sobolev.EmbeddingDomain
-import Numlib.Analysis.Sobolev.RemovableSingularity
+import Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain
+import Numlib.Analysis.Sobolev.WeakDeriv.RemovableSingularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section01
 
-/-! # Sobolev regularity of the L-shaped corner profile -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Sobolev regularity of the L-shaped corner profile
+
+This module accompanies Chapter 1 of [elman2014finite]. The corner datum evaluated at physical
+points in the L-shaped domain. The complex argument converts the usual counterclockwise polar angle
+to the book's clockwise angle measured from the top ray.
+-/
 
 open Filter InnerProductSpace MeasureTheory Metric Set TopologicalSpace
 open scoped Laplacian Topology

@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Conditioning.LinearSystem
-import Numlib.Conditioning.LinearSystem.Componentwise
+import Numlib.NumericalAnalysis.Conditioning.LinearSystem
+import Numlib.NumericalAnalysis.Conditioning.LinearSystem.Componentwise
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
 import NumlibSurface.GolubVanLoan.Chapter02.Section03
 import NumlibSurface.GolubVanLoan.Chapter02.Section04
@@ -24,10 +24,10 @@ measure conditioning. The rigorous normwise bounds are Lemma 2.6.1 and Theorem 2
 The componentwise bound is Theorem 2.6.3, with the Skeel condition number
 $\| |A^{-1}| |A| \|_\infty$, and the module ends with the Oettli–Prager theorem (2.6.13).
 
-The proofs specialize the backbone modules `Numlib.Conditioning.LinearSystem` and
-`Numlib.Conditioning.LinearSystem.Componentwise` (the Skeel condition number and the Oettli–Prager
-theorem), `Numlib.Analysis.Matrix.OperatorNorm` (`Matrix.condNumberLp`, `Matrix.lpEquiv`) and
-`Numlib.LinearAlgebra.Matrix.SVD`.
+The proofs specialize the backbone modules `Numlib.NumericalAnalysis.Conditioning.LinearSystem` and
+`Numlib.NumericalAnalysis.Conditioning.LinearSystem.Componentwise` (the Skeel condition number and
+the Oettli–Prager theorem), `Numlib.Analysis.Matrix.OperatorNorm` (`Matrix.condNumberLp`,
+`Matrix.lpEquiv`) and `Numlib.LinearAlgebra.Matrix.Decomposition.SVD`.
 
 ## Main definitions
 
@@ -77,8 +77,9 @@ theorem), `Numlib.Analysis.Matrix.OperatorNorm` (`Matrix.condNumberLp`, `Matrix.
 
 * Norms are the $p$-norms for `p : ℝ≥0∞` with `[Fact (1 ≤ p)]`: $\|x\|_p$ is `‖WithLp.toLp p x‖` and
   $\|A\|_p$ is `Matrix.lpOpNorm p A`. The phrase "any vector norm and consistent matrix norm" of the
-  source is the operator statement of the backbone module `Numlib.Conditioning.LinearSystem` on any
-  normed space, which this module applies to `PiLp p` through `Matrix.lpCLM` and `Matrix.lpEquiv`.
+  source is the operator statement of the backbone module
+  `Numlib.NumericalAnalysis.Conditioning.LinearSystem` on any normed space, which this module
+  applies to `PiLp p` through `Matrix.lpCLM` and `Matrix.lpEquiv`.
 * The condition number $\kappa_p(A) = \|A\|_p \|A^{-1}\|_p$ is the real number
   `Matrix.condNumberLp p A`, used under an explicit hypothesis `IsUnit A`; it is $0$ for singular
   $A$. The convention $\kappa(A) = \infty$ of the source for singular $A$ is the definition
@@ -98,32 +99,31 @@ theorem), `Numlib.Analysis.Matrix.OperatorNorm` (`Matrix.condNumberLp`, `Matrix.
   smallness condition, nonzero denominators and a finite factor in place of the asymptotic
   remainder. See `GolubVanLoan.Chapter02.equation_2_6_2` and
   `GolubVanLoan.Chapter02.equation_2_6_4`.
-* **Equations (2.6.3) and (2.6.7), Lemma 2.6.1 and Theorem 2.6.2** (reading). The surface
-  statements specialize the norm to an induced $p$-norm. See `GolubVanLoan.Chapter02.kappa`,
+* **Equations (2.6.3) and (2.6.7), Lemma 2.6.1 and Theorem 2.6.2** (reading). The surface statements
+  specialize the norm to an induced $p$-norm. See `GolubVanLoan.Chapter02.kappa`,
   `GolubVanLoan.Chapter02.equation_2_6_7`, `GolubVanLoan.Chapter02.lemma_2_6_1` and
   `GolubVanLoan.Chapter02.theorem_2_6_2`.
-* **Equations (2.6.5)–(2.6.7)** (reading). The ratio and inverse characterizations are stated
-  for nonsingular $A$. The minimum and normalized limit also require $n > 0$, and the limit is
-  from positive radii. See `GolubVanLoan.Chapter02.equation_2_6_5`,
+* **Equations (2.6.5)–(2.6.7)** (reading). The ratio and inverse characterizations are stated for
+  nonsingular $A$. The minimum and normalized limit also require $n > 0$, and the limit is from
+  positive radii. See `GolubVanLoan.Chapter02.equation_2_6_5`,
   `GolubVanLoan.Chapter02.equation_2_6_6` and `GolubVanLoan.Chapter02.equation_2_6_7`.
-* **Equation (2.6.8) and the Skeel condition number in §2.6.5** (reading). The real-valued
-  condition numbers use the totalized matrix inverse, giving $0$ for singular matrices.
-  Equation (2.6.8) also includes $n=0$ with $1/0=0$.
-  See `GolubVanLoan.Chapter02.equation_2_6_8` and
+* **Equation (2.6.8) and the Skeel condition number in §2.6.5** (reading). The real-valued condition
+  numbers use the totalized matrix inverse, giving $0$ for singular matrices. Equation (2.6.8) also
+  includes $n=0$ with $1/0=0$. See `GolubVanLoan.Chapter02.equation_2_6_8` and
   `GolubVanLoan.Chapter02.skeelCond_eq_and_le_condNumberLp`.
 * **Lemma 2.6.1** (reading). The source carries the nonsingularity of $A$ through the convention
   $\kappa(A) = \infty$. The lemma has the explicit hypothesis that $A$ is nonsingular. See
   `GolubVanLoan.Chapter02.lemma_2_6_1`.
-* **Equation (2.6.11)** (generalization). The identity requires only the two system equations
-  and nonsingularity of $A$. See `GolubVanLoan.Chapter02.equation_2_6_11`.
+* **Equation (2.6.11)** (generalization). The identity requires only the two system equations and
+  nonsingularity of $A$. See `GolubVanLoan.Chapter02.equation_2_6_11`.
 * **Theorem 2.6.3** (typo). The source prints the hypothesis as $\delta \kappa_\infty(A) = r < 1$,
   with $\delta$ for $\epsilon$. See `GolubVanLoan.Chapter02.theorem_2_6_3`.
-* **Equation (2.6.13)** (reading). A zero denominator contributes $0$ when the row residual is
-  zero and precludes every finite feasible perturbation size otherwise.
-  See `GolubVanLoan.Chapter02.equation_2_6_13`.
+* **Equation (2.6.13)** (reading). A zero denominator contributes $0$ when the row residual is zero
+  and precludes every finite feasible perturbation size otherwise. See
+  `GolubVanLoan.Chapter02.equation_2_6_13`.
 * **Equation (2.6.13)** (generalization). The theorem characterizes feasibility for every
-  perturbation size $\omega \ge 0$, in addition to identifying the minimum.
-  See `GolubVanLoan.Chapter02.equation_2_6_13`.
+  perturbation size $\omega \ge 0$, in addition to identifying the minimum. See
+  `GolubVanLoan.Chapter02.equation_2_6_13`.
 
 ## Not formalized
 

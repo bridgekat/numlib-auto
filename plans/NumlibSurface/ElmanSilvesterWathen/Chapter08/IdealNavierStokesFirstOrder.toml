@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter08"
-
-[[node]]
-id = "navierStokesIdealGalerkin_firstOrder"
-source = "elman2014finite, Proposition 8.8, first-order estimate with physical viscosity scaling"

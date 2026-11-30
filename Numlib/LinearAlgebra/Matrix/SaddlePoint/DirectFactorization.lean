@@ -1,4 +1,4 @@
-import Numlib.LinearAlgebra.Matrix.SchurComplement
+import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.Spectrum
 import Numlib.LinearAlgebra.Matrix.LU
 

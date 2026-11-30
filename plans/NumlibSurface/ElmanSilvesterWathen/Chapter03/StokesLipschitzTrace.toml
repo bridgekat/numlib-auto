@@ -1,8 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter03"
-
-[[node]]
-id = "stokesLipschitzFullTrace_ker_eq_zeroBoundary"
-source = "elman2014finite, Eq. (3.21), full Dirichlet"
-
-[[node]]
-id = "stokesLipschitzFullTrace_coercive"

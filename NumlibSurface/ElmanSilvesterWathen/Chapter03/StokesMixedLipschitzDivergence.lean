@@ -2,11 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.LipschitzBoundarySupport
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.BoundarySupport
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesLipschitzDivergence
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesNaturalBoundaryFlux
 
-/-! # Physical divergence on bounded Lipschitz domains with a natural boundary -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Physical divergence on bounded Lipschitz domains with a natural boundary
+
+This module accompanies Chapter 3 of [elman2014finite]. A single homogeneous test with nonzero flux
+extends the enclosed divergence lift to all physical $L^2$ pressures.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

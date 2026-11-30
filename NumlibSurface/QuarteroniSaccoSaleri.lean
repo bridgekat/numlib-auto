@@ -126,10 +126,12 @@ problems; the library has modules for all thirteen chapters. Each module states 
 section in the book's own terms (real matrices, vectors of $\mathbb{R}^n$, functions on an interval
 $[a, b]$, every method written as the book writes it) and gives a reader of the book a Lean name for
 each result. The proofs specialize the backbone, mainly `Numlib.LinearAlgebra`, `Numlib.Analysis`,
-`Numlib.Approximation`, `Numlib.Eigen`, `Numlib.Nonlinear`, `Numlib.Stationary`, `Numlib.Krylov`,
-`Numlib.FiniteDifference`, `Numlib.FloatingPoint`, `Numlib.ODE` and `Numlib.Variational`, and almost
-nothing is proved in the library that the backbone does not prove. This module imports all modules
-of the library and adds no declaration.
+`Numlib.Approximation`, `Numlib.NumericalAnalysis.LinearAlgebra.Eigen`,
+`Numlib.NumericalAnalysis.Nonlinear`, `Numlib.NumericalAnalysis.LinearAlgebra.Stationary`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov`, `Numlib.NumericalAnalysis.FiniteDifference`,
+`Numlib.NumericalAnalysis.FloatingPoint`, `Numlib.NumericalAnalysis.ODE` and
+`Numlib.Analysis.Variational`, and almost nothing is proved in the library that the backbone does
+not prove. This module imports all modules of the library and adds no declaration.
 
 ## Coverage
 
@@ -305,23 +307,22 @@ chapter.
 
 * **Example 1.3** (generalization). The dimension and coordinate basis statements hold over any
   field. See `QuarteroniSaccoSaleri.Chapter01.example_1_3`.
-* **Property 1.4** (reading and correction). Lean uses two-by-two block partitions and the
-  product only requires matching inner blocks. See `QuarteroniSaccoSaleri.Chapter01.property_1_4`.
+* **Property 1.4** (reading and correction). Lean uses two-by-two block partitions and the product
+  only requires matching inner blocks. See `QuarteroniSaccoSaleri.Chapter01.property_1_4`.
 * **Section 1.7 and Exercise 8** (reading and generalization). Lean uses the monic characteristic
-  polynomial, complexifies real matrices for their full spectrum, and gives spectral mapping
-  for polynomials of any degree. See `QuarteroniSaccoSaleri.Chapter01.exercise_1_8`.
+  polynomial, complexifies real matrices for their full spectrum, and gives spectral mapping for
+  polynomials of any degree. See `QuarteroniSaccoSaleri.Chapter01.exercise_1_8`.
 * **Section 1.8, products $AB$ and $BA$** (reading). The products can be similar if their orders
   agree. Lean states the shared nonzero spectrum and spectral radius. See
   `QuarteroniSaccoSaleri.Chapter01.spectrum_mul_comm`.
-* **Equation (1.10) and Definition 1.15** (correction and reading). The SVD formulas pad the
-  column singular values and use adjoint products of rectangular diagonals. The full-column-rank
+* **Equation (1.10) and Definition 1.15** (correction and reading). The SVD formulas pad the column
+  singular values and use adjoint products of rectangular diagonals. The full-column-rank
   pseudoinverse uses the conjugate transpose over $\mathbb C$. See
   `QuarteroniSaccoSaleri.Chapter01.equation_1_10` and
   `QuarteroniSaccoSaleri.Chapter01.definition_1_15_fullRank`.
 * **Section 1.10, scalar fields** (reading and generalization). The inner-product adjoint and
-  preservation formulas cover real scalars as well. The norm equivalence and convergence
-  statements use real finite-dimensional spaces.
-  See `QuarteroniSaccoSaleri.Chapter01.property_1_12`.
+  preservation formulas cover real scalars as well. The norm equivalence and convergence statements
+  use real finite-dimensional spaces. See `QuarteroniSaccoSaleri.Chapter01.property_1_12`.
 * **Definition 1.4** (typo). The book calls the selected rows and columns of a submatrix
   "contiguous"; only increasing indices are meant. Mathlib's `Matrix.submatrix` along strictly
   monotone maps is used.
@@ -330,8 +331,8 @@ chapter.
   `QuarteroniSaccoSaleri.Chapter01.example_1_4`.
 * **The inverse formula after (1.4)** (generalization). The formula also holds at a singular matrix
   with Mathlib's total inverse. See `QuarteroniSaccoSaleri.Chapter01.equation_1_4`.
-* **Definition 1.12** (reading). The order-zero minor gives rank zero when all positive-order
-  minors vanish. See `QuarteroniSaccoSaleri.Chapter01.definition_1_12`.
+* **Definition 1.12** (reading). The order-zero minor gives rank zero when all positive-order minors
+  vanish. See `QuarteroniSaccoSaleri.Chapter01.definition_1_12`.
 * **Section 1.6.2, triangular inverses and products** (reading). The inverse clauses assume
   invertibility explicitly. See `QuarteroniSaccoSaleri.Chapter01.isTriangular_inv_mul`.
 * **Section 1.6.2, trapezoidal products** (generalization). The product property also holds for
@@ -353,8 +354,8 @@ chapter.
 * **Example 1.7** (typo). Equation (1.18) prints $\|A\|_F = \operatorname{tr}(A A^H)$ for
   $\sqrt{\operatorname{tr}(A A^H)}$. See `QuarteroniSaccoSaleri.Chapter01.example_1_7`.
 * **Section 1.11** (reading). The matrix-norm and spectral-radius statements make the field,
-  dimension and norm hypotheses explicit. They specialize Definition 1.21 to $r$-norms and
-  include both real and complex variants of the power and series criteria. See
+  dimension and norm hypotheses explicit. They specialize Definition 1.21 to $r$-norms and include
+  both real and complex variants of the power and series criteria. See
   `NumlibSurface.QuarteroniSaccoSaleri.Chapter01.Section11`.
 * **After Theorem 1.2** (generalization). The book states $\|A\|_2 \le \|A\|_p$ for a normal $A$ and
   $p \ge 2$; it holds for every $p \ge 1$. See
@@ -369,24 +370,24 @@ chapter.
   for every matrix norm. See `QuarteroniSaccoSaleri.Chapter01.property_1_14`.
 * **Property 1.18(4)** (generalization). The source assumes $A$ symmetric. The equivalence holds
   without this hypothesis. See `QuarteroniSaccoSaleri.Chapter01.property_1_18_factor`.
-* **Section 1.12** (reading). The statements add reformulations of positivity and the converse
-  in the complex part of Property 1.16. Example 1.8 includes $\alpha=-1$ for real positivity.
-  The combined entrywise theorem and uniqueness of the positive square root use symmetric
-  positivity. See `NumlibSurface.QuarteroniSaccoSaleri.Chapter01.Section12`.
+* **Section 1.12** (reading). The statements add reformulations of positivity and the converse in
+  the complex part of Property 1.16. Example 1.8 includes $\alpha=-1$ for real positivity. The
+  combined entrywise theorem and uniqueness of the positive square root use symmetric positivity.
+  See `NumlibSurface.QuarteroniSaccoSaleri.Chapter01.Section12`.
 
 **Chapter 2. Principles of Numerical Mathematics**
 
-* **Example 2.1 and Definition 2.1** (reading). Roots are counted with multiplicity, and
-  the condition-number formulas use extended nonnegative quotients over admissible
-  nonzero perturbations.
+* **Example 2.1 and Definition 2.1** (reading). Roots are counted with multiplicity, and the
+  condition-number formulas use extended nonnegative quotients over admissible nonzero
+  perturbations.
 * **Equation (2.3)** (correction). Its pointwise Lipschitz bound is stronger than ordinary
   continuity. See `QuarteroniSaccoSaleri.Chapter02.equation_2_3_iff`.
 * **Equations (2.7)–(2.11)** (reading). The book writes $\simeq$. The statements are equalities for
   the first-order condition numbers. See `QuarteroniSaccoSaleri.Chapter02.equation_2_7_abs`.
-* **Example 2.2, the resolvent** (reading). The real root formulas are extended to a total map
-  using the total real square root. See `QuarteroniSaccoSaleri.Chapter02.example_2_2_resolvent`.
-* **Example 2.2, the reparametrized problem** (reading). The first-order condition number equals
-  $1$ for $t \ne 0$. See `QuarteroniSaccoSaleri.Chapter02.example_2_2_reparam`.
+* **Example 2.2, the resolvent** (reading). The real root formulas are extended to a total map using
+  the total real square root. See `QuarteroniSaccoSaleri.Chapter02.example_2_2_resolvent`.
+* **Example 2.2, the reparametrized problem** (reading). The first-order condition number equals $1$
+  for $t \ne 0$. See `QuarteroniSaccoSaleri.Chapter02.example_2_2_reparam`.
 * **Example 2.2, the reparametrized root labels** (typo). The source swaps the labels of $t$ and
   $1/t$. See `QuarteroniSaccoSaleri.Chapter02.example_2_2_reparam`.
 * **Example 2.4, multiple root** (reading). The book says that the problem is ill posed if $x$ is a
@@ -408,8 +409,8 @@ chapter.
   $F_n$. See `QuarteroniSaccoSaleri.Chapter02.equation_2_25`.
 * **Section 2.5.2, the smallest de-normalized number** (reading). The statement assumes $t \ge 2$,
   which the book leaves implicit. See `QuarteroniSaccoSaleri.Chapter02.denormalizedMin`.
-* **Section 2.5.3, the spacing** (correction). Under the mantissa convention (2.29), the
-  interval $[\beta^e,\beta^{e+1})$ has spacing $\beta^{e+1-t}$. See
+* **Section 2.5.3, the spacing** (correction). Under the mantissa convention (2.29), the interval
+  $[\beta^e,\beta^{e+1})$ has spacing $\beta^{e+1-t}$. See
   `QuarteroniSaccoSaleri.Chapter02.spacing`.
 * **Section 2.5.3, the machine epsilon** (reading). "The smallest number of $\mathbb{F}$ such that
   $1 + \varepsilon_M > 1$" is read as the least $\delta > 0$ with $1 + \delta \in \mathbb{F}$, and
@@ -432,8 +433,8 @@ chapter.
 
 **Chapter 3. Direct Methods for the Solution of Linear Systems**
 
-* **Equation (3.4)** (reading). The declaration uses the induced $p$-norm on real matrices and
-  gives $0$ at a singular matrix, where the source assigns $+\infty$. See
+* **Equation (3.4)** (reading). The declaration uses the induced $p$-norm on real matrices and gives
+  $0$ at a singular matrix, where the source assigns $+\infty$. See
   `QuarteroniSaccoSaleri.Chapter03.condNumber`.
 * **Equation (3.7)** (correction). The book prints $\|\delta A\|_p \|A\|_p < 1$ and says that it
   follows from the nonsingularity of $A + \delta A$. The statement is:
@@ -445,8 +446,8 @@ chapter.
   $\| |A^{-1}| |A| \|_\infty$. See `QuarteroniSaccoSaleri.Chapter03.equation_3_15`.
 * **Example 3.1** (generalization). The book takes $0 < \alpha < 1$. The identities hold for every
   $\alpha > 0$. See `QuarteroniSaccoSaleri.Chapter03.example_3_1`.
-* **Equation (3.19)** (reading). The declaration uses $R = CA-I$ by swapping the roles in
-  Property 3.1. The same estimate also holds with $R = AC-I$. See
+* **Equation (3.19)** (reading). The declaration uses $R = CA-I$ by swapping the roles in Property
+  3.1. The same estimate also holds with $R = AC-I$. See
   `QuarteroniSaccoSaleri.Chapter03.equation_3_19`.
 * **Equation (3.25)** (correction). The book prints $nu$ where the constant that (3.24) and Theorem
   3.1 give is $\gamma_n = nu / (1 - nu) = nu + O(u^2)$. The statement uses $\gamma_n$. See
@@ -462,8 +463,8 @@ chapter.
   $i \neq j$. The product is zero for $i < j$ only. See
   `QuarteroniSaccoSaleri.Chapter03.equation_3_36`.
 * **Property 3.2** (correction and reading). Weak row diagonal dominance requires an extra
-  nonsingularity hypothesis for the existence claim. The column case also assumes nonsingularity
-  to use nonzero pivots. See `QuarteroniSaccoSaleri.Chapter03.property_3_2_row` and
+  nonsingularity hypothesis for the existence claim. The column case also assumes nonsingularity to
+  use nonzero pivots. See `QuarteroniSaccoSaleri.Chapter03.property_3_2_row` and
   `QuarteroniSaccoSaleri.Chapter03.property_3_2_col`.
 * **Theorem 3.5** (reading). The source asks that "all the principal minors" of $A$ are nonzero. Its
   proof uses the leading principal minors of orders $1, \ldots, n$, and this is the hypothesis
@@ -474,9 +475,8 @@ chapter.
   unique only up to a diagonal matrix of signs; the statement normalizes the diagonal of $\tilde R$
   to be positive, as the last clause of the property presupposes. See
   `QuarteroniSaccoSaleri.Chapter03.property_3_3_unique`.
-* **Remark after (3.49)** (generalization). Full column rank is equivalent to every diagonal
-  entry of $\tilde R$ being nonzero. See
-  `QuarteroniSaccoSaleri.Chapter03.property_3_3_diag_ne_zero_iff`.
+* **Remark after (3.49)** (generalization). Full column rank is equivalent to every diagonal entry
+  of $\tilde R$ being nonzero. See `QuarteroniSaccoSaleri.Chapter03.property_3_3_diag_ne_zero_iff`.
 * **(3.52)** (generalization). The source proves the factorization for nonsingular $A$. The
   existence of $PA = LU$ with $|l_{ij}| \le 1$ is also stated for every square matrix. See
   `QuarteroniSaccoSaleri.Chapter03.equation_3_52`.
@@ -493,9 +493,9 @@ chapter.
   of the factors and reads off the recurrence by equating blocks. The shape is proved here, and the
   recurrences are stated for any block LU factorization of a block tridiagonal matrix. See
   `QuarteroniSaccoSaleri.Chapter03.blockTridiagonal_lu`.
-* **Section 3.9, adjacency graph and Remark 3.6** (scope). The graph treats square matrices.
-  The Schur complement condition-number comparison allows any positive definite matrix with
-  the indicated partition.
+* **Section 3.9, adjacency graph and Remark 3.6** (scope). The graph treats square matrices. The
+  Schur complement condition-number comparison allows any positive definite matrix with the
+  indicated partition.
 * **(3.64)–(3.65)** (reading). The source prints bounds of first order in $u$, such as $|\delta A|
   \le nu(3|A| + 5|\hat L||\hat U|) + O(u^2)$. The library states the rigorous forms of Theorem 9.4
   of [higham2002accuracy] with $\gamma_{3n} = 3nu + O(u^2)$, which imply the printed ones to first
@@ -508,8 +508,8 @@ chapter.
   O(u^2)$. The library states the conditional form of Theorem 9.5 of [higham2002accuracy], $\|\delta
   A\|_\infty \le n^2\gamma_{3n}\rho\|A\|_\infty$ under bounds on the computed factors. See
   `QuarteroniSaccoSaleri.Chapter03.equation_3_67`.
-* **Section 3.11, condition estimate** (scope). The formulas allow any induced $p$-norm and
-  use the inverse of a nonsingular matrix directly. The zero probe gives value zero.
+* **Section 3.11, condition estimate** (scope). The formulas allow any induced $p$-norm and use the
+  inverse of a nonsingular matrix directly. The zero probe gives value zero.
 * **Remark 3.7** (typo). The book prints $\operatorname{cond}(A, x) = \| |A^{-1}|\,A\,|x|\,x
   \|_\infty / \|x\|_\infty$. The library uses $\| |A^{-1}|\,|A|\,|x| \|_\infty / \|x\|_\infty$, the
   definition of Skeel and of [higham2002accuracy], §7.2. See
@@ -525,11 +525,11 @@ chapter.
   proposition as printed. It is read as Theorem 12.1 of [higham2002accuracy], with explicit
   constants. See `QuarteroniSaccoSaleri.Chapter03.iterativeRefinement_mixedPrecision`.
 * **Equations (3.73)–(3.74)** (reading). The least-squares inequality and the normal equations
-  characterize the same minimizers for all matrix shapes. The source states (3.73) for
-  $m \ge n$ and derives the normal equations as a necessary condition.
-* **Theorems 3.8–3.9** (scope). The residual decomposition and minimum objective value hold
-  without full column rank. The minimum-norm solution is expressed through the pseudoinverse
-  without supplied singular factors.
+  characterize the same minimizers for all matrix shapes. The source states (3.73) for $m \ge n$ and
+  derives the normal equations as a necessary condition.
+* **Theorems 3.8–3.9** (scope). The residual decomposition and minimum objective value hold without
+  full column rank. The minimum-norm solution is expressed through the pseudoinverse without
+  supplied singular factors.
 * **Example 3.11** (reading). The book says that $\operatorname{rank}(A) = 1$ and that the perturbed
   matrix has full rank $2$. The statements give the rank together with the dependence or the
   independence of the columns. See `QuarteroniSaccoSaleri.Chapter03.example_3_11` and
@@ -1328,9 +1328,8 @@ chapter.
 
 **Chapter 9. Numerical Integration**
 
-* **Equation (9.16)** (reading). Smoothness is expressed on an open neighbourhood of $[a,b]$,
-  and the error formula supplies $\xi \in [a,b]$. See
-  `QuarteroniSaccoSaleri.Chapter09.equation_9_16`.
+* **Equation (9.16)** (reading). Smoothness is expressed on an open neighbourhood of $[a,b]$, and
+  the error formula supplies $\xi \in [a,b]$. See `QuarteroniSaccoSaleri.Chapter09.equation_9_16`.
 * **Theorem 9.3, equation (9.26)** (correction). The source prints the constant $M_n/(n + 2)^{n+3}$.
   The correct constant is $M_n/n^{n+3}$. See `QuarteroniSaccoSaleri.Chapter09.theorem_9_3_even`.
 * **Equation (9.32)** (correction). The source prints the end correction
@@ -1360,48 +1359,42 @@ chapter.
 
 * **§9.1, quadrature error** (hypotheses).
   `QuarteroniSaccoSaleri.Chapter09.quadratureError_le_integral_abs` and
-  `QuarteroniSaccoSaleri.Chapter09.quadratureError_le` assume continuity of the approximant as
-  well as the target function. The latter uses a pointwise bound in place of the displayed sup
-  norm.
+  `QuarteroniSaccoSaleri.Chapter09.quadratureError_le` assume continuity of the approximant as well
+  as the target function. The latter uses a pointwise bound in place of the displayed sup norm.
 * **(9.1)–(9.3)** (generalization). `QuarteroniSaccoSaleri.Chapter09.lagrangeQuadrature` and its
-  integral identity use the total algebraic Lagrange formula, which is defined for coincident
-  nodes. The polynomial exactness and converse retain distinct nodes.
+  integral identity use the total algebraic Lagrange formula, which is defined for coincident nodes.
+  The polynomial exactness and converse retain distinct nodes.
 
-* **Theorem 9.1** (reading). `QuarteroniSaccoSaleri.Chapter09.theorem_9_1` reads common sign as
-  all nonnegative or all nonpositive, allowing zero weights.
-* **(9.6), (9.8), (9.12) and the composite errors** (reading). Smoothness is expressed on an
-  open neighbourhood of the integration interval.
-  `QuarteroniSaccoSaleri.Chapter09.equation_9_8`,
+* **Theorem 9.1** (reading). `QuarteroniSaccoSaleri.Chapter09.theorem_9_1` reads common sign as all
+  nonnegative or all nonpositive, allowing zero weights.
+* **(9.6), (9.8), (9.12) and the composite errors** (reading). Smoothness is expressed on an open
+  neighbourhood of the integration interval. `QuarteroniSaccoSaleri.Chapter09.equation_9_8`,
   `QuarteroniSaccoSaleri.Chapter09.compositeTrapezoidalError` and
-  `QuarteroniSaccoSaleri.Chapter09.compositeSimpsonError` give witnesses in the closed interval.
-  The source gives interior witnesses.
+  `QuarteroniSaccoSaleri.Chapter09.compositeSimpsonError` give witnesses in the closed interval. The
+  source gives interior witnesses.
 * **(9.7), (9.13)–(9.14) and (9.17)** (generalization). The algebraic quadrature sums accept
-  arbitrary real panel widths. The midpoint identity also allows no panels and gives an empty
-  sum.
+  arbitrary real panel widths. The midpoint identity also allows no panels and gives an empty sum.
 * **Exercise 9.1** (scope). `QuarteroniSaccoSaleri.Chapter09.exercise_9_1` proves the two kernel
-  constants and the exact signed error ratio on polynomials of degree at most two. The source
-  asks for an approximate ratio on general inputs.
+  constants and the exact signed error ratio on polynomials of degree at most two. The source asks
+  for an approximate ratio on general inputs.
 
 * **Theorem 9.2** (scope and regularity). The even error formulas use smoothness on an open
   neighbourhood of $[a,b]$. `QuarteroniSaccoSaleri.Chapter09.theorem_9_2_order_even` and
   `QuarteroniSaccoSaleri.Chapter09.theorem_9_2_order_odd` give explicit upper bounds for closed
   rules. The whole signed remainder formula for odd $n$ is outside these statements.
-* **(9.21) and (9.22)** (reading). `QuarteroniSaccoSaleri.Chapter09.equation_9_21` uses
-  arbitrary distinct nodes, and `QuarteroniSaccoSaleri.Chapter09.exercise_9_4` takes the
-  derivative away from the fixed nodes. Its repeated-node value is a coefficient of the Hermite
-  interpolant.
-* **Tables 9.2 and 9.6** (scope). `QuarteroniSaccoSaleri.Chapter09.table_9_2` checks five
-  selected columns. `QuarteroniSaccoSaleri.Chapter09.table_9_6` checks the sign of the single
-  weight $w_2$.
+* **(9.21) and (9.22)** (reading). `QuarteroniSaccoSaleri.Chapter09.equation_9_21` uses arbitrary
+  distinct nodes, and `QuarteroniSaccoSaleri.Chapter09.exercise_9_4` takes the derivative away from
+  the fixed nodes. Its repeated-node value is a coefficient of the Hermite interpolant.
+* **Tables 9.2 and 9.6** (scope). `QuarteroniSaccoSaleri.Chapter09.table_9_2` checks five selected
+  columns. `QuarteroniSaccoSaleri.Chapter09.table_9_6` checks the sign of the single weight $w_2$.
 
-* **(9.25) and Theorem 9.3** (reading). `QuarteroniSaccoSaleri.Chapter09.equation_9_25` uses
-  uniform panels with closed nodes. The even error theorem uses smoothness on an open
-  neighbourhood and a witness in the closed interval. The source places its witness in the
-  interior.
+* **(9.25) and Theorem 9.3** (reading). `QuarteroniSaccoSaleri.Chapter09.equation_9_25` uses uniform
+  panels with closed nodes. The even error theorem uses smoothness on an open neighbourhood and a
+  witness in the closed interval. The source places its witness in the interior.
 * **Property 9.1** (scope). `QuarteroniSaccoSaleri.Chapter09.property_9_1` and
-  `QuarteroniSaccoSaleri.Chapter09.property_9_1_midpoint` give convergence for $n\ge1$ and
-  $n=0$. `QuarteroniSaccoSaleri.Chapter09.property_9_1_bound` states the quantitative modulus
-  estimate for $n\ge1$.
+  `QuarteroniSaccoSaleri.Chapter09.property_9_1_midpoint` give convergence for $n\ge1$ and $n=0$.
+  `QuarteroniSaccoSaleri.Chapter09.property_9_1_bound` states the quantitative modulus estimate for
+  $n\ge1$.
 
 * **(9.28)–(9.30)** (reading). `QuarteroniSaccoSaleri.Chapter09.equation_9_28` uses the total
   derivative, and the quadrature sums can also take independent derivative data.
@@ -1409,52 +1402,51 @@ chapter.
   degree $2n+1$ without a sharpness statement.
 * **(9.31) and the composite error** (reading and extension). Smoothness is expressed on an open
   neighbourhood and the witness lies in the closed interval.
-  `QuarteroniSaccoSaleri.Chapter09.compositeCorrectedTrapezoidalError` gives an exact error
-  formula where the source discusses the fourth-order rate.
-* **Exercise 9.9** (scope). `QuarteroniSaccoSaleri.Chapter09.exercise_9_9` gives the signed
-  error ratio on polynomials of degree at most four, where the fourth derivative is constant.
+  `QuarteroniSaccoSaleri.Chapter09.compositeCorrectedTrapezoidalError` gives an exact error formula
+  where the source discusses the fourth-order rate.
+* **Exercise 9.9** (scope). `QuarteroniSaccoSaleri.Chapter09.exercise_9_9` gives the signed error
+  ratio on polynomials of degree at most four, where the fourth derivative is constant.
 
-* **(9.33), (9.34) and (9.37)** (representation).
-  `QuarteroniSaccoSaleri.Chapter09.equation_9_33` describes samples at $\delta^m h$. The table
-  recurrences are total in their indices, while the source computes only the triangular part.
-  `QuarteroniSaccoSaleri.Chapter09.equation_9_37` specializes $\delta=1/2$.
+* **(9.33), (9.34) and (9.37)** (representation). `QuarteroniSaccoSaleri.Chapter09.equation_9_33`
+  describes samples at $\delta^m h$. The table recurrences are total in their indices, while the
+  source computes only the triangular part. `QuarteroniSaccoSaleri.Chapter09.equation_9_37`
+  specializes $\delta=1/2$.
 * **Property 9.3 and Romberg convergence** (reading). Smoothness is expressed on an open
   neighbourhood. `QuarteroniSaccoSaleri.Chapter09.rombergConvergence` gives an explicit uniform
   error bound in the valid part of the table.
 
-* **(9.42)** (reading). `QuarteroniSaccoSaleri.Chapter09.equation_9_42` uses smoothness on an
-  open neighbourhood and a witness in the closed interval. The source gives an interior witness.
+* **(9.42)** (reading). `QuarteroniSaccoSaleri.Chapter09.equation_9_42` uses smoothness on an open
+  neighbourhood and a witness in the closed interval. The source gives an interior witness.
 * **(9.45)** (source location). `QuarteroniSaccoSaleri.Chapter09.equation_9_45` proves a global
   bound from allocated bounds on the true local errors. Printed (9.45) uses a computed estimator
   divided by ten as an acceptance test.
 
-* **(9.46)–(9.48)** (reading). `QuarteroniSaccoSaleri.Chapter09.equation_9_46` uses boundedness
-  and continuity on the two half-open intervals without assuming one-sided limits. The singular
-  endpoint estimates require the integrability or regularity hypotheses stated by each theorem.
-* **(9.51) and (9.52)** (generalization). `QuarteroniSaccoSaleri.Chapter09.equation_9_51`
-  integrates the finite Taylor sum for all $\mu<1$.
-  `QuarteroniSaccoSaleri.Chapter09.equation_9_52` uses a pointwise witness and gives the
-  integral identity for every real $\mu$. The regularity theorem imposes $\mu<1$.
-* **(9.53)–(9.54)** (scope). The theorems use Lebesgue integrability and therefore cover
-  absolute convergence. The printed definitions also allow conditionally convergent improper
-  integrals.
+* **(9.46)–(9.48)** (reading). `QuarteroniSaccoSaleri.Chapter09.equation_9_46` uses boundedness and
+  continuity on the two half-open intervals without assuming one-sided limits. The singular endpoint
+  estimates require the integrability or regularity hypotheses stated by each theorem.
+* **(9.51) and (9.52)** (generalization). `QuarteroniSaccoSaleri.Chapter09.equation_9_51` integrates
+  the finite Taylor sum for all $\mu<1$. `QuarteroniSaccoSaleri.Chapter09.equation_9_52` uses a
+  pointwise witness and gives the integral identity for every real $\mu$. The regularity theorem
+  imposes $\mu<1$.
+* **(9.53)–(9.54)** (scope). The theorems use Lebesgue integrability and therefore cover absolute
+  convergence. The printed definitions also allow conditionally convergent improper integrals.
 * **§9.8.3, Gaussian rules** (scope). `QuarteroniSaccoSaleri.Chapter09.gaussLaguerre` and
-  `QuarteroniSaccoSaleri.Chapter09.gaussHermite` give existence of positive weights with
-  polynomial exactness. Their statements omit the identification of the nodes as roots of the
-  specified orthogonal polynomials.
-* **Equation (9.49)** (scope). The bound uses the constant $|M_n|/n^{n+3}$ printed in (9.49),
-  which agrees with the correction to (9.26) in Section 9.4. The choice of $m$ that sets the bound
-  to $\delta/2$ remains outside `QuarteroniSaccoSaleri.Chapter09.equation_9_49`.
+  `QuarteroniSaccoSaleri.Chapter09.gaussHermite` give existence of positive weights with polynomial
+  exactness. Their statements omit the identification of the nodes as roots of the specified
+  orthogonal polynomials.
+* **Equation (9.49)** (scope). The bound uses the constant $|M_n|/n^{n+3}$ printed in (9.49), which
+  agrees with the correction to (9.26) in Section 9.4. The choice of $m$ that sets the bound to
+  $\delta/2$ remains outside `QuarteroniSaccoSaleri.Chapter09.equation_9_49`.
 
 * **(9.56)** (reading). `QuarteroniSaccoSaleri.Chapter09.equation_9_56` assumes a Lebesgue-
   integrable integrand and allows coincident upper and lower boundary values. The source takes
   strict separation for simplicity.
-* **(9.57)–(9.59)** (generalization). The formulae are weighted sums over arbitrary finite
-  triangle families. Affine maps and area are defined even for degenerate triangles. The change
-  of variables and error statements require nondegeneracy.
+* **(9.57)–(9.59)** (generalization). The formulae are weighted sums over arbitrary finite triangle
+  families. Affine maps and area are defined even for degenerate triangles. The change of variables
+  and error statements require nondegeneracy.
 * **Property 9.4** (precision). `QuarteroniSaccoSaleri.Chapter09.property_9_4_triangle` and
-  `QuarteroniSaccoSaleri.Chapter09.property_9_4` make the constant $2/(n+1)!$ explicit. They use
-  two anchored edge bounds for $h$ and an operator-norm bound on the Fréchet derivative.
+  `QuarteroniSaccoSaleri.Chapter09.property_9_4` make the constant $2/(n+1)!$ explicit. They use two
+  anchored edge bounds for $h$ and an operator-norm bound on the Fréchet derivative.
 * **(9.61)** (generalization). `QuarteroniSaccoSaleri.Chapter09.equation_9_61` allows any common
   sample distribution with the stated second moment and adds a Chebyshev probability estimate.
 
@@ -1525,8 +1517,8 @@ chapter.
   `QuarteroniSaccoSaleri.Chapter10.equation_10_80`.
 * **Equation (10.82)** (reading). The book derives the formula through a distributional sampled
   signal, for an input that may jump at the ends of its support. The theorem assumes a continuous
-  compactly supported input and summability of the pointwise alias sum. The samples range over
-  all integers. See `QuarteroniSaccoSaleri.Chapter10.equation_10_82`.
+  compactly supported input and summability of the pointwise alias sum. The samples range over all
+  integers. See `QuarteroniSaccoSaleri.Chapter10.equation_10_82`.
 * **The Laplace transform as a Fourier transform (Section 10.11.3)** (reading). The book writes
   $L(s) = \mathcal{F}(e^{-\sigma t} \tilde f)$ without an argument. The argument is $\omega/2\pi$.
   See `QuarteroniSaccoSaleri.Chapter10.definition_10_2_fourier`.
@@ -1555,145 +1547,141 @@ chapter.
 * **The reconstruction formula of Section 10.12.2** (reading). The constant $A$ is $1$ for an
   orthonormal basis. See `QuarteroniSaccoSaleri.Chapter10.orthonormalWavelet_reconstruction`.
 
-* **Equations (10.1)–(10.3), (10.7)–(10.8), and the generalized Fourier series**
-  (generalization). `weightMeasure` extends the density by taking its positive part. The
-  weighted space uses almost-everywhere equivalence classes. The Fourier and recurrence
-  declarations use the monic orthogonal family of any measure with finite moments and positive
-  mass outside each finite set. `truncation_tendsto` assumes compact interval support, proves
-  convergence and Parseval's equality, and omits the separate identity for the squared tail.
+* **Equations (10.1)–(10.3), (10.7)–(10.8), and the generalized Fourier series** (generalization).
+  `weightMeasure` extends the density by taking its positive part. The weighted space uses
+  almost-everywhere equivalence classes. The Fourier and recurrence declarations use the monic
+  orthogonal family of any measure with finite moments and positive mass outside each finite set.
+  `truncation_tendsto` assumes compact interval support, proves convergence and Parseval's equality,
+  and omits the separate identity for the squared tail.
 * **Equations (10.4)–(10.6)** (reading). `discreteCoeff`, `discreteTruncation`,
   `degree_discreteTruncation_le`, and `discreteNorm` admit arbitrary real quadrature data.
-  `equation_10_6` states the minimization for $n \geq 1$, distinct nodes and positive weights,
-  with exactness through $2n-1$ to ensure discrete orthogonality of the polynomials of distinct
-  degrees through $n$. The text leaves the quadrature conditions for this minimization implicit.
-  Lean permits arbitrary $f$.
-* **Section 10.1.1, the minimax property** (reading). `chebyshev_minimax` restricts $2^{1-n}T_n$
-  to $n\geq 1$. At $n=0$ the monic optimizer is $T_0=1$ and the displayed scaling gives $2$.
+  `equation_10_6` states the minimization for $n \geq 1$, distinct nodes and positive weights, with
+  exactness through $2n-1$ to ensure discrete orthogonality of the polynomials of distinct degrees
+  through $n$. The text leaves the quadrature conditions for this minimization implicit. Lean
+  permits arbitrary $f$.
+* **Section 10.1.1, the minimax property** (reading). `chebyshev_minimax` restricts $2^{1-n}T_n$ to
+  $n\geq 1$. At $n=0$ the monic optimizer is $T_0=1$ and the displayed scaling gives $2$.
 * **Remark 10.1** (reading). `remark_10_1` compares the monic Jacobi family with the classical
   Legendre and Chebyshev polynomials after dividing by their leading coefficients.
 
-* **Equations (10.13)–(10.16), Theorem 10.1, and Corollary 10.1** (generalization). The
-  exactness definition, interpolation criterion, Jacobi criterion, sharp bound, and Gauss node
-  characterization use measure weights in place of the density on $(-1,1)$. These statements
-  permit real nodes outside the interval. `gauss_weights_pos_nodes_mem_Ioo` recovers interiority
-  and positivity for measure weights supported on $[-1,1]$.
+* **Equations (10.13)–(10.16), Theorem 10.1, and Corollary 10.1** (generalization). The exactness
+  definition, interpolation criterion, Jacobi criterion, sharp bound, and Gauss node
+  characterization use measure weights in place of the density on $(-1,1)$. These statements permit
+  real nodes outside the interval. `gauss_weights_pos_nodes_mem_Ioo` recovers interiority and
+  positivity for measure weights supported on $[-1,1]$.
 * **Equations (10.17)–(10.19)** (reading). `equation_10_18` makes $n\geq 1$ explicit and states
-  exactness through $2n-1$ for its Lobatto rule. The printed discussion also claims maximality
-  among rules containing both endpoints. `equation_10_19` extends the identity to any rule whose
+  exactness through $2n-1$ for its Lobatto rule. The printed discussion also claims maximality among
+  rules containing both endpoints. `equation_10_19` extends the identity to any rule whose
   coefficients are integrals of the Lagrange basis polynomials.
-* **Section 10.2, convergence of Gaussian integration** (generalization). `gauss_tendsto`
-  permits a general measure weight on $[-1,1]$. `gaussLobatto_tendsto` states the result for
-  positive rules with interval nodes and the Lobatto exactness bound, without requiring that the
-  nodes include the endpoints.
+* **Section 10.2, convergence of Gaussian integration** (generalization). `gauss_tendsto` permits a
+  general measure weight on $[-1,1]$. `gaussLobatto_tendsto` states the result for positive rules
+  with interval nodes and the Lobatto exactness bound, without requiring that the nodes include the
+  endpoints.
 
-* **Equations (10.20), (10.21), (10.28), and (10.31)** (generalization). The node functions
-  accept arbitrary natural indices, including $n=0$ for Lobatto nodes. The finite scalar product
-  and coefficient functions also accept $n=0$. The theorems about Lobatto quadrature and
-  inversion use $n\geq 1$.
+* **Equations (10.20), (10.21), (10.28), and (10.31)** (generalization). The node functions accept
+  arbitrary natural indices, including $n=0$ for Lobatto nodes. The finite scalar product and
+  coefficient functions also accept $n=0$. The theorems about Lobatto quadrature and inversion use
+  $n\geq 1$.
 * **Equations (10.23) and (10.35)** (generalization). `equation_10_23` extends the derivative
   formula to an arbitrary measure, $s\geq 0$, and any real function by using total iterated
   derivatives and integrals. The source uses those formulas on the functions whose required
   derivatives belong to the stated weighted or unweighted $L^2$ space.
 * **Equation (10.25)** (weaker bound). `equation_10_25_interpolation_error` retains the estimate
-  with the actual Lebesgue constant. `equation_10_25` uses the upper bound $2+(2/\pi)\log(2n+2)$
-  in place of the printed $1+(2/\pi)\log(n+1)$.
+  with the actual Lebesgue constant. `equation_10_25` uses the upper bound $2+(2/\pi)\log(2n+2)$ in
+  place of the printed $1+(2/\pi)\log(n+1)$.
 * **Section 10.3, convergence of the Lobatto formula** (reading). `lobatto_tendsto` requires
-  continuity on $[-1,1]$. A finite weighted integral alone does not control the nodal values on
-  the countable union of the quadrature grids.
+  continuity on $[-1,1]$. A finite weighted integral alone does not control the nodal values on the
+  countable union of the quadrature grids.
 
-* **Equation (10.34)** (reading). `equation_10_34` evaluates $L_n$ in the weight denominator at
-  the Lobatto nodes $\bar x_j$. The printed denominator uses $x_j$, which labels the Gauss nodes
-  in (10.32). `legendreLobattoWeight_bounds` also applies to repeated choices from the Lobatto
-  nodes.
-* **Equation (10.40)** (generalization). `legendreDiscreteCoeff` is a total expression on
-  arbitrary nodes, including $n=0$ and $k>n$. The transform theorem uses the distinct Lobatto
-  nodes and the stated coefficient range.
+* **Equation (10.34)** (reading). `equation_10_34` evaluates $L_n$ in the weight denominator at the
+  Lobatto nodes $\bar x_j$. The printed denominator uses $x_j$, which labels the Gauss nodes in
+  (10.32). `legendreLobattoWeight_bounds` also applies to repeated choices from the Lobatto nodes.
+* **Equation (10.40)** (generalization). `legendreDiscreteCoeff` is a total expression on arbitrary
+  nodes, including $n=0$ and $k>n$. The transform theorem uses the distinct Lobatto nodes and the
+  stated coefficient range.
 
-* **Equations (10.41) and (10.42), optimal degree** (partial). `equation_10_41` and
-  `equation_10_42` give the nodes and weights and exactness through $2n-1$. The book also
-  asserts that this degree is optimal.
+* **Equations (10.41) and (10.42), optimal degree** (partial). `equation_10_41` and `equation_10_42`
+  give the nodes and weights and exactness through $2n-1$. The book also asserts that this degree is
+  optimal.
 
 * **Section 10.7, continuous approximation and discrete truncation** (generalization).
-  `leastSquaresPolynomial_isBestApprox` uses any measure weight in place of a density on
-  $(a,b)$. `discreteTruncation_eq_interpolate` uses distinct nodes, positive weights and
-  exactness through $2n-1$. The discrete interpolation identity in the source is presented for
-  Chebyshev and Legendre Lobatto rules.
-* **Equations (10.43)–(10.45)** (reading). `IsDiscreteLeastSquares` gives a minimization
-  predicate for arbitrary real node data and weights. The Euclidean objective identities also
-  allow zero weights. The uniqueness and definiteness conclusions in `equation_10_44` and
-  `exercise_10_7` use positive weights, distinct nodes, and $n\leq m$. If $n>m$, a nonzero
-  polynomial of degree $n$ or less can vanish at all the nodes.
+  `leastSquaresPolynomial_isBestApprox` uses any measure weight in place of a density on $(a,b)$.
+  `discreteTruncation_eq_interpolate` uses distinct nodes, positive weights and exactness through
+  $2n-1$. The discrete interpolation identity in the source is presented for Chebyshev and Legendre
+  Lobatto rules.
+* **Equations (10.43)–(10.45)** (reading). `IsDiscreteLeastSquares` gives a minimization predicate
+  for arbitrary real node data and weights. The Euclidean objective identities also allow zero
+  weights. The uniqueness and definiteness conclusions in `equation_10_44` and `exercise_10_7` use
+  positive weights, distinct nodes, and $n\leq m$. If $n>m$, a nonzero polynomial of degree $n$ or
+  less can vanish at all the nodes.
 * **Section 10.7.1, normal equations and linear regression** (reading). The normal-equations
   equivalence applies to a polynomial basis even for repeated nodes and $n>m$.
-  `linearRegression_coeff` uses the basis $1,x$ and proves its weighted Gram determinant
-  positive.
+  `linearRegression_coeff` uses the basis $1,x$ and proves its weighted Gram determinant positive.
 
-* **Property 10.1 and its interpolation consequence** (reading). `property_10_1_existsUnique`
-  and `property_10_1_equioscillates` assume $a<b$ and represent polynomials by their
-  restrictions. `property_10_1_interpolates` gives a node in each gap, at which the approximant
-  and $f$ agree. A polynomial of best approximation may have degree strictly below $n$, despite
-  the text's description of the resulting interpolant as degree $n$.
+* **Property 10.1 and its interpolation consequence** (reading). `property_10_1_existsUnique` and
+  `property_10_1_equioscillates` assume $a<b$ and represent polynomials by their restrictions.
+  `property_10_1_interpolates` gives a node in each gap, at which the approximant and $f$ agree. A
+  polynomial of best approximation may have degree strictly below $n$, despite the text's
+  description of the resulting interpolant as degree $n$.
 
-* **Equations (10.48)–(10.50)** (generalization). The coefficient formula uses the total
-  integral on circle functions and the decomposition (10.49) already holds for integrable
-  functions. The continuous truncation and projection use complex functions and permit odd or
-  zero $N$. The positive-exponent modes agree with the synthesis and coefficient integrals in
-  (10.50).
-* **Equations (10.51)–(10.55) and the matrices $T$ and $C$** (generalization). The discrete
-  formulas admit complex inputs, and use a consecutive $N$-mode window starting at $-\lfloor
-  N/2\rfloor$ for odd as well as even $N$. The total definitions also admit $N=0$. Inversion and
-  interpolation assume $N>0$. `equation_10_55_inv` gives $CT=I$ and `trigDiscreteNorm` defines
-  the seminorm on all functions.
+* **Equations (10.48)–(10.50)** (generalization). The coefficient formula uses the total integral on
+  circle functions and the decomposition (10.49) already holds for integrable functions. The
+  continuous truncation and projection use complex functions and permit odd or zero $N$. The
+  positive-exponent modes agree with the synthesis and coefficient integrals in (10.50).
+* **Equations (10.51)–(10.55) and the matrices $T$ and $C$** (generalization). The discrete formulas
+  admit complex inputs, and use a consecutive $N$-mode window starting at $-\lfloor N/2\rfloor$ for
+  odd as well as even $N$. The total definitions also admit $N=0$. Inversion and interpolation
+  assume $N>0$. `equation_10_55_inv` gives $CT=I$ and `trigDiscreteNorm` defines the seminorm on all
+  functions.
 * **Section 10.9, Fourier error estimates** (generalization). The smooth interpolation and
-  quadrature estimates specify constants and allow $2\pi$-periodic complex $C^s$ functions with
-  any positive $N$. `fourier_trapezoid_error_sobolev` also gives the quadrature bound for $H^s$
+  quadrature estimates specify constants and allow $2\pi$-periodic complex $C^s$ functions with any
+  positive $N$. `fourier_trapezoid_error_sobolev` also gives the quadrature bound for $H^s$
   coefficient sequences of real exponent $s>1/2$.
-* **Equation (10.56) and Section 10.9.2** (reading). `equation_10_56` fills in the removable
-  central Lanczos factor with $1$. `fft_radix_two` proves one split for any even transform
-  length. Its unnormalized, unshifted Fourier matrix is related to the printed transform by
-  scaling and modulation of the samples.
+* **Equation (10.56) and Section 10.9.2** (reading). `equation_10_56` fills in the removable central
+  Lanczos factor with $1$. `fft_radix_two` proves one split for any even transform length. Its
+  unnormalized, unshifted Fourier matrix is related to the printed transform by scaling and
+  modulation of the samples.
 
-* **Equations (10.57), (10.59)–(10.64)** (generalization). The stencil can be placed at any
-  integer index on an infinite grid. The Taylor remainder results assume positive spacing and
-  explicit smoothness on the stencil. The one-sided formulas also assume differentiability at
-  the endpoint where Lean uses the unrestricted derivative.
-* **Equations (10.68)–(10.69)** (reading). `equation_10_68` and `equation_10_69` use $C^7$ near
-  the expansion point for their sixth-order remainder statements. The printed Taylor argument
-  starts with $C^5([a,b])$.
-* **Section 10.10.3 and equation (10.72)** (generalization). The pseudo-spectral derivative and
-  its matrix formula allow arbitrary nodal data and $n=0$. The degree bound for positive $n$ is
+* **Equations (10.57), (10.59)–(10.64)** (generalization). The stencil can be placed at any integer
+  index on an infinite grid. The Taylor remainder results assume positive spacing and explicit
+  smoothness on the stencil. The one-sided formulas also assume differentiability at the endpoint
+  where Lean uses the unrestricted derivative.
+* **Equations (10.68)–(10.69)** (reading). `equation_10_68` and `equation_10_69` use $C^7$ near the
+  expansion point for their sixth-order remainder statements. The printed Taylor argument starts
+  with $C^5([a,b])$.
+* **Section 10.10.3 and equation (10.72)** (generalization). The pseudo-spectral derivative and its
+  matrix formula allow arbitrary nodal data and $n=0$. The degree bound for positive $n$ is
   $\leq n-1$. The last clause of `equation_10_72` states matrix associativity for $D^2v=D(Dv)$,
   without identifying either side with direct evaluation of the second derivative of the
   interpolation polynomial.
 
 * **Definition 10.1, equation (10.74), and properties 2 and 5** (generalization). The Fourier,
-  inverse Fourier, and convolution formulas use total Bochner integrals. The inverse formula
-  agrees with the symmetric principal-value limit for the integrable transforms used in Property
-  10.3. Scaling holds for all functions under this integral convention.
-* **Examples 10.5–10.7 and equation (10.81)** (reading). The rectangle and sawtooth allow any
-  real amplitude. The rectangle and ideal filter give the removable value at zero, while the
-  sawtooth theorem treats nonzero frequencies. Example 10.6 states the constant and cosine
-  identities as tempered distributions. `equation_10_81` assumes an integrable input and impulse
-  response and takes the output to be their convolution.
+  inverse Fourier, and convolution formulas use total Bochner integrals. The inverse formula agrees
+  with the symmetric principal-value limit for the integrable transforms used in Property 10.3.
+  Scaling holds for all functions under this integral convention.
+* **Examples 10.5–10.7 and equation (10.81)** (reading). The rectangle and sawtooth allow any real
+  amplitude. The rectangle and ideal filter give the removable value at zero, while the sawtooth
+  theorem treats nonzero frequencies. Example 10.6 states the constant and cosine identities as
+  tempered distributions. `equation_10_81` assumes an integrable input and impulse response and
+  takes the output to be their convolution.
 * **Definitions 10.2 and 10.3** (generalization). The Laplace predicate uses total truncated
   integrals without assuming local integrability and the transform is assigned zero outside
   convergence. The Fourier relation assumes absolute integrability. The Z-transform definition
   accepts any real sample step, with a total infinite sum. The discrete Laplace identity assumes
   $\operatorname{Re}s>0$ and absolute summability.
-* **Example 10.9** (reading). `example_10_9` uses the factor $e^{-st}$ in the Laplace
-  integration, with sufficient integrability and decay for integration by parts. The printed
-  prose says $e^{st}$. `example_10_9_solution` establishes the ODE and initial value for $a\neq
-  0$ by differentiating the formula.
+* **Example 10.9** (reading). `example_10_9` uses the factor $e^{-st}$ in the Laplace integration,
+  with sufficient integrability and decay for integration by parts. The printed prose says $e^{st}$.
+  `example_10_9_solution` establishes the ODE and initial value for $a\neq 0$ by differentiating the
+  formula.
 
-* **Equations (10.85)–(10.87)** (generalization). The dilation and continuous transform
-  definitions use arbitrary real scales and arbitrary functions. `equation_10_86` uses positive
-  scale and the total Fourier integral. `continuousTransform_eq_integral_fourier` assumes
-  $h,f\in L^1\cap L^2$ to state the bank-of-filters integral in ordinary frequency.
+* **Equations (10.85)–(10.87)** (generalization). The dilation and continuous transform definitions
+  use arbitrary real scales and arbitrary functions. `equation_10_86` uses positive scale and the
+  total Fourier integral. `continuousTransform_eq_integral_fourier` assumes $h,f\in L^1\cap L^2$ to
+  state the bank-of-filters integral in ordinary frequency.
 * **Section 10.12.2, dyadic wavelets and reconstruction** (reading). `discreteWavelet` admits a
-  total scale parameter and the transform remains a total integral. The dyadic identification
-  uses almost-everywhere equality and reverses the level index.
-  `orthonormalWavelet_reconstruction` uses the real $L^2$ wavelets of a multiresolution
-  analysis, with unconditional norm convergence.
+  total scale parameter and the transform remains a total integral. The dyadic identification uses
+  almost-everywhere equality and reverses the level index. `orthonormalWavelet_reconstruction` uses
+  the real $L^2$ wavelets of a multiresolution analysis, with unconditional norm convergence.
 
 **Chapter 11. Numerical Solution of Ordinary Differential Equations**
 
@@ -1736,102 +1724,97 @@ chapter.
 * **Exercise 11.3** (typo). The source prints $\sin(\pi/4)$ for $\sin(n\pi/4)$ in the solution. See
   `QuarteroniSaccoSaleri.Chapter11.exercise_11_3`.
 
-* **Equations (11.1) and (11.2), and global existence and uniqueness** (reading). The Cauchy
-  problem predicate uses a within-set derivative and imposes neither joint continuity of $f$ nor
-  $t_0\in I$. The integral equivalence and global existence theorem use the right closed
-  interval $[t_0,t_0+T]$. The equivalence assumes continuity of $y$ in advance. The global
-  theorem fixes $y=y_0$ outside the interval to express uniqueness as equality of total
-  functions.
+* **Equations (11.1) and (11.2), and global existence and uniqueness** (reading). The Cauchy problem
+  predicate uses a within-set derivative and imposes neither joint continuity of $f$ nor $t_0\in I$.
+  The integral equivalence and global existence theorem use the right closed interval $[t_0,t_0+T]$.
+  The equivalence assumes continuity of $y$ in advance. The global theorem fixes $y=y_0$ outside the
+  interval to express uniqueness as equality of total functions.
 * **Section 11.1, item 1** (reading). `localExistenceUniqueness` uses an upper bound $M$ on the
-  rectangle. It states existence and uniqueness among solutions with values in the rectangle,
-  and compares those solutions only on the solution interval.
-* **Definition 11.1 and equations (11.4)–(11.6)** (reading). The Liapunov bound uses one
-  constant for every $\varepsilon>0$ and every pair of solutions that exists. The asymptotic
-  definition uses all forward bounded intervals and a single positive perturbation tolerance for
-  convergence on $[t_0,\infty)$. The Lipschitz stability results use forward closed finite
-  intervals.
-* **Lemma 11.1** (specialization). `lemma_11_1_continuous` gives the continuous-weight case with
-  a nonnegative weight on the closed interval.
+  rectangle. It states existence and uniqueness among solutions with values in the rectangle, and
+  compares those solutions only on the solution interval.
+* **Definition 11.1 and equations (11.4)–(11.6)** (reading). The Liapunov bound uses one constant
+  for every $\varepsilon>0$ and every pair of solutions that exists. The asymptotic definition uses
+  all forward bounded intervals and a single positive perturbation tolerance for convergence on
+  $[t_0,\infty)$. The Lipschitz stability results use forward closed finite intervals.
+* **Lemma 11.1** (specialization). `lemma_11_1_continuous` gives the continuous-weight case with a
+  nonnegative weight on the closed interval.
 
 * **Section 11.2, grid and equations (11.7)–(11.10)** (generalization). The grid expression and
   recurrence identities extend to all natural indices and real steps. The positive-step grid
-  maximality claims also hold for $T=0$. The orbit predicate gives the recursion without fixing
-  the starting value, while `iterate` starts from $y_0$.
-* **Definitions 11.2 and 11.3** (reading). `definition_11_2` constructs a one-step relation from
-  a supplied increment. `definition_11_3` tests whether this increment depends on the new state.
-  The backward Euler and Crank–Nicolson results exhibit $f(t,y)=y$ as a dependence witness.
-  Particular fields independent of $y$ can give explicit increments.
+  maximality claims also hold for $T=0$. The orbit predicate gives the recursion without fixing the
+  starting value, while `iterate` starts from $y_0$.
+* **Definitions 11.2 and 11.3** (reading). `definition_11_2` constructs a one-step relation from a
+  supplied increment. `definition_11_3` tests whether this increment depends on the new state. The
+  backward Euler and Crank–Nicolson results exhibit $f(t,y)=y$ as a dependence witness. Particular
+  fields independent of $y$ can give explicit increments.
 
 * **Equations (11.11)–(11.14)** (generalization). The recurrences and truncation errors admit
-  implicit increments and arbitrary functions in place of the exact solution. The global error
-  uses a finite supremum, including the empty grid. Consistency and order use the limit as $h$
-  decreases to zero through positive steps.
+  implicit increments and arbitrary functions in place of the exact solution. The global error uses
+  a finite supremum, including the empty grid. Consistency and order use the limit as $h$ decreases
+  to zero through positive steps.
 * **Definition 11.4, equation (11.18), and Theorem 11.1** (reading). Zero-stability concerns all
-  existing orbits, including implicit ones, on the finite grid prefix. The Lipschitz hypothesis
-  is uniform in all times of the interval and all old-state values. In its general form it also
-  quantifies independently over both new-state values, which forces independence of the new
-  state.
-* **Definition 11.5 and Theorem 11.2** (reading). The convergence statements concern all
-  existing orbits with fixed exact initial data, a special case of the printed hypothesis that
-  the initial discrepancy tends to zero or is $O(h^p)$. The algebraic error bound itself allows
-  an arbitrary initial discrepancy.
+  existing orbits, including implicit ones, on the finite grid prefix. The Lipschitz hypothesis is
+  uniform in all times of the interval and all old-state values. In its general form it also
+  quantifies independently over both new-state values, which forces independence of the new state.
+* **Definition 11.5 and Theorem 11.2** (reading). The convergence statements concern all existing
+  orbits with fixed exact initial data, a special case of the printed hypothesis that the initial
+  discrepancy tends to zero or is $O(h^p)$. The algebraic error bound itself allows an arbitrary
+  initial discrepancy.
 * **Equation (11.22)** (reading). The Euler estimate assumes a uniform bound $M$ on the second
   derivative of the exact solution, and its conclusions concern admissible grid points.
-* **Section 11.3.3, implicit method regions and Heun** (reading). The backward Euler region is
-  the strict exterior of the unit disk, as shown in Figure 11.3. The two implicit solution
-  formulas require their denominators to be nonzero. The Crank–Nicolson and Heun results give
-  exact complex regions. The Heun theorem gives equality of the real-axis restrictions with
-  forward Euler without comparing the two complex regions.
+* **Section 11.3.3, implicit method regions and Heun** (reading). The backward Euler region is the
+  strict exterior of the unit disk, as shown in Figure 11.3. The two implicit solution formulas
+  require their denominators to be nonzero. The Crank–Nicolson and Heun results give exact complex
+  regions. The Heun theorem gives equality of the real-axis restrictions with forward Euler without
+  comparing the two complex regions.
 
-* **Equations (11.28)–(11.32), (11.34)–(11.37), and (11.42)** (generalization). These
-  recurrence, characteristic polynomial, solution, and Vandermonde declarations permit
-  coefficients over an arbitrary field, including when the constant coefficient vanishes.
-  Several also permit order zero. The recurrence record stores constant coefficients. Variable
-  coefficients of (11.28) occur only in the separate example statement.
-* **Equation (11.33)** (reading). The individual power modes are over an arbitrary field and
-  allow a zero root. The spanning formula is over $\mathbb C$ with the source's standing
-  $\alpha_0 \ne 0$ assumption, since for a zero root the power modes $n^s 0^n$ vanish for
-  $s \ge 1$. See `QuarteroniSaccoSaleri.Chapter11.equation_11_33_isSolution` and
+* **Equations (11.28)–(11.32), (11.34)–(11.37), and (11.42)** (generalization). These recurrence,
+  characteristic polynomial, solution, and Vandermonde declarations permit coefficients over an
+  arbitrary field, including when the constant coefficient vanishes. Several also permit order zero.
+  The recurrence record stores constant coefficients. Variable coefficients of (11.28) occur only in
+  the separate example statement.
+* **Equation (11.33)** (reading). The individual power modes are over an arbitrary field and allow a
+  zero root. The spanning formula is over $\mathbb C$ with the source's standing $\alpha_0 \ne 0$
+  assumption, since for a zero root the power modes $n^s 0^n$ vanish for $s \ge 1$. See
+  `QuarteroniSaccoSaleri.Chapter11.equation_11_33_isSolution` and
   `QuarteroniSaccoSaleri.Chapter11.equation_11_33`.
 
-* **Definition 11.7 and equations (11.43)–(11.46)** (reading). The definition of a $q$-step
-  method uses the oldest coefficients of a linear multistep record. Orbit formulas apply to any
-  such record and leave initial values free. `equation_11_46` uses the sum of all weighted field
-  terms as the forcing at $n+p+1$. The source's description after (11.46) writes one term at a
-  time.
+* **Definition 11.7 and equations (11.43)–(11.46)** (reading). The definition of a $q$-step method
+  uses the oldest coefficients of a linear multistep record. Orbit formulas apply to any such record
+  and leave initial values free. `equation_11_46` uses the sum of all weighted field terms as the
+  forcing at $n+p+1$. The source's description after (11.46) writes one term at a time.
 * **Definitions 11.8 and 11.9** (reading). The truncation error uses the total derivative and a
   finite global supremum that allows grids with no admissible steps. Consistency and order use
   positive-step limits. The method properties quantify over all sufficiently smooth curves on
   positive finite horizons, and the order predicate allows $q=0$.
-* **Equation (11.48) and the principal error term** (correction). The residual $\mathcal L$ is
-  $h$ times the local truncation error, as in (11.47). The prose after (11.48) calls it the
-  local error itself. The principal expansion in `equation_11_48_principal` is for the residual,
-  about $t$ with explicit $C^{q+2}$ regularity and a derivative bound, while the printed
-  expansion uses $t-ph$ and attributes the remainder to the normalized error.
-* **Section 11.5.1, Adams–Moulton indexing** (reading). Lean indexes
-  `LinearMultistep.adamsMoulton` by the interpolating degree. The backward Euler row has index
-  $0$, Crank–Nicolson has index $1$, and degree $p$ gives order $p+1$. The source refers to a
-  history index taking $-1$ for backward Euler and $0$ for Crank–Nicolson, then labels the
-  higher rows by interpolating degree.
+* **Equation (11.48) and the principal error term** (correction). The residual $\mathcal L$ is $h$
+  times the local truncation error, as in (11.47). The prose after (11.48) calls it the local error
+  itself. The principal expansion in `equation_11_48_principal` is for the residual, about $t$ with
+  explicit $C^{q+2}$ regularity and a derivative bound, while the printed expansion uses $t-ph$ and
+  attributes the remainder to the normalized error.
+* **Section 11.5.1, Adams–Moulton indexing** (reading). Lean indexes `LinearMultistep.adamsMoulton`
+  by the interpolating degree. The backward Euler row has index $0$, Crank–Nicolson has index $1$,
+  and degree $p$ gives order $p+1$. The source refers to a history index taking $-1$ for backward
+  Euler and $0$ for Crank–Nicolson, then labels the higher rows by interpolating degree.
 * **Table 11.2** (reading). `bdf_order` adds the order $p+1$ for each of the six tabulated BDF
   methods.
 
-* **Theorem 11.3** (reading). The consistency and order equivalences concern all sufficiently
-  smooth curves. For a single exact curve such as $y=0$, a residual can vanish without the
-  coefficient conditions.
+* **Theorem 11.3** (reading). The consistency and order equivalences concern all sufficiently smooth
+  curves. For a single exact curve such as $y=0$, a residual can vanish without the coefficient
+  conditions.
 * **Equations (11.54)–(11.57) and Definition 11.12** (reading). The normalized recurrence in
   `equation_11_54` requires $1-h\lambda b_{-1}\ne 0$. The strong root condition permits $1$ as a
-  boundary root but does not assert its existence unless consistency supplies it. The absolute
-  root condition quantifies over positive steps.
-* **Definition 11.13, Lemma 11.3 and equation (11.65)** (reading). Stability compares orbits
-  with arbitrary initial data and does not prescribe how the unperturbed startup values were
-  obtained. The recurrence bound in Lemma 11.3 also allows a vanishing constant coefficient and
-  is stated over both $\mathbb R$ and $\mathbb C$. The estimate (11.65) keeps a uniform constant
-  existential and takes uniform bounds on the startup and forcing errors over the horizon.
-* **Theorem 11.5 and Corollary 11.1** (reading). The convergence bound is a modulus that tends
-  to zero jointly with step size and startup error. It quantifies over uniformly Lipschitz
-  fields, and Corollary 11.1 imposes continuity of the field along the solution curve. The order
-  bound gives a constant times the sum of the startup error and $h^q$.
+  boundary root but does not assert its existence unless consistency supplies it. The absolute root
+  condition quantifies over positive steps.
+* **Definition 11.13, Lemma 11.3 and equation (11.65)** (reading). Stability compares orbits with
+  arbitrary initial data and does not prescribe how the unperturbed startup values were obtained.
+  The recurrence bound in Lemma 11.3 also allows a vanishing constant coefficient and is stated over
+  both $\mathbb R$ and $\mathbb C$. The estimate (11.65) keeps a uniform constant existential and
+  takes uniform bounds on the startup and forcing errors over the horizon.
+* **Theorem 11.5 and Corollary 11.1** (reading). The convergence bound is a modulus that tends to
+  zero jointly with step size and startup error. It quantifies over uniformly Lipschitz fields, and
+  Corollary 11.1 imposes continuity of the field along the solution curve. The order bound gives a
+  constant times the sum of the startup error and $h^q$.
 * **Section 11.6.4, absolute and angular stability and Property 11.2** (reading). The absolute
   stability region excludes a zero leading coefficient and asks for decay of all orbits.
   `thetaStable` describes the sector by $|\arg(-z)|<\vartheta$ and accepts all real angles. The
@@ -1841,60 +1824,58 @@ chapter.
   equivalent root test. The source also discusses the closure of the decay region.
 
 * **Equations (11.67)–(11.69) and Example 11.8** (reading). `equation_11_68` uses the product
-  condition $h|b_{-1}|L<1$, so zero Lipschitz constant or zero step is allowed. The orbit
-  relations pad both histories to a common length and also accept $m=0$. Initial field
-  evaluations for the PEC orbit, including the ABM example, are left to the caller.
-* **Property 11.3 and Example 11.10** (partial). `property_11_3` gives the guaranteed order of
-  the PECE variant along the exact curve. It does not specify a principal error term or show
-  equality with the PEC variant. `example_11_10` gives the characteristic polynomials for $p\geq
-  2$ and leaves the numerical stability region comparison out.
+  condition $h|b_{-1}|L<1$, so zero Lipschitz constant or zero step is allowed. The orbit relations
+  pad both histories to a common length and also accept $m=0$. Initial field evaluations for the PEC
+  orbit, including the ABM example, are left to the caller.
+* **Property 11.3 and Example 11.10** (partial). `property_11_3` gives the guaranteed order of the
+  PECE variant along the exact curve. It does not specify a principal error term or show equality
+  with the PEC variant. `example_11_10` gives the characteristic polynomials for $p\geq 2$ and
+  leaves the numerical stability region comparison out.
 
-* **Equations (11.70)–(11.72), truncation error, and convergence** (reading). The orbit uses
-  stage witnesses and does not require the row-sum condition. The explicit recursion ignores
-  entries on or above the diagonal, including on tableaux outside its intended scope, and agrees
-  with the orbit relation for explicit tableaux. The truncation formula uses any curve. The
-  consistency and convergence theorems give explicit hypotheses on stage times, field regularity
-  and the exact startup.
-* **Section 11.8.1 and equation (11.73)** (reading). The two-stage necessity test uses the
-  constant and linear time fields. The sufficiency and RK4 order theorems use an exact curve
-  with the stated differentiability and global bounds on field derivatives.
+* **Equations (11.70)–(11.72), truncation error, and convergence** (reading). The orbit uses stage
+  witnesses and does not require the row-sum condition. The explicit recursion ignores entries on or
+  above the diagonal, including on tableaux outside its intended scope, and agrees with the orbit
+  relation for explicit tableaux. The truncation formula uses any curve. The consistency and
+  convergence theorems give explicit hypotheses on stage times, field regularity and the exact
+  startup.
+* **Section 11.8.1 and equation (11.73)** (reading). The two-stage necessity test uses the constant
+  and linear time fields. The sufficiency and RK4 order theorems use an exact curve with the stated
+  differentiability and global bounds on field derivatives.
 * **Equation (11.76)** (reading). The embedded pair records common stage data and two weight
   vectors, without order assumptions. The error indicator gives their exact one-step difference,
   without a bound on how closely that difference estimates the lower method's local error.
-* **Section 11.8.3, implicit tableaux** (partial). The Gauss–Legendre theorem gives the two
-  printed methods and their displayed collocation conditions. The Radau result treats the second
-  and third arrays, and the Lobatto result treats the first array. The DIRK identity permits all
-  real $\mu$ and does not enforce $3\mu^3-3\mu-1=0$. These declarations give coefficient and
-  step identities without the printed general order claims.
+* **Section 11.8.3, implicit tableaux** (partial). The Gauss–Legendre theorem gives the two printed
+  methods and their displayed collocation conditions. The Radau result treats the second and third
+  arrays, and the Lobatto result treats the first array. The DIRK identity permits all real $\mu$
+  and does not enforce $3\mu^3-3\mu-1=0$. These declarations give coefficient and step identities
+  without the printed general order claims.
 * **Equation (11.77) and Section 11.8.4** (reading). Lean's stages $K_i$ are slopes, equal to
-  $\lambda$ times the stage values in (11.77). The update equivalence assumes that $I-h\lambda
-  A$ is invertible, while `stabilityFunction` uses a total inverse. Boundedness for the explicit
-  stability region is stated under $\sum_i b_i=1$.
+  $\lambda$ times the stage values in (11.77). The update equivalence assumes that $I-h\lambda A$ is
+  invertible, while `stabilityFunction` uses a total inverse. Boundedness for the explicit stability
+  region is stated under $\sum_i b_i=1$.
 * **Section 11.8.2, the Fehlberg error coefficients** (reading). The printed tableau's last row
   equals $\hat b-b$, as stated by `QuarteroniSaccoSaleri.Chapter11.rkf45_spec`. The preceding text
   defines $E=b-\hat b$, the sign used by
   `QuarteroniSaccoSaleri.Chapter11.equation_11_76_errorIndicator`.
 
-* **Equations (11.78)–(11.79) and Property 11.5** (reading). The solution predicate uses within-
-  set derivatives. The existence theorem works on a closed time interval and fixes a common
-  constant extension off the interval for uniqueness as total functions.
-* **Equations (11.82)–(11.84)** (reading). `equation_11_82` computes the expansion coefficients
-  from time zero. `equation_11_83` gives decay directly from negative real parts. The printed
-  trigonometric expansion in (11.84) omits the time factor in the imaginary arguments, which
-  does not affect the stated decay conclusion.
+* **Equations (11.78)–(11.79) and Property 11.5** (reading). The solution predicate uses within- set
+  derivatives. The existence theorem works on a closed time interval and fixes a common constant
+  extension off the interval for uniqueness as total functions.
+* **Equations (11.82)–(11.84)** (reading). `equation_11_82` computes the expansion coefficients from
+  time zero. `equation_11_83` gives decay directly from negative real parts. The printed
+  trigonometric expansion in (11.84) omits the time factor in the imaginary arguments, which does
+  not affect the stated decay conclusion.
 
-* **Equation (11.86)** (reading). `stiffnessQuotient` takes $\sigma$ and $\tau$ to be the
-  infimum and supremum of the real parts of the complex spectrum. The text describes them as
-  bounds. `one_le_stiffnessQuotient` assumes a nonempty spectrum with strictly negative real
-  parts and permits repeated eigenvalues.
+* **Equation (11.86)** (reading). `stiffnessQuotient` takes $\sigma$ and $\tau$ to be the infimum
+  and supremum of the real parts of the complex spectrum. The text describes them as bounds.
+  `one_le_stiffnessQuotient` assumes a nonempty spectrum with strictly negative real parts and
+  permits repeated eigenvalues.
 
-* **Exercises 11.1 and 11.2** (reading). The order results are for the supplied $C^3$ solution
-  on a finite interval and assume explicit derivative bounds. `exercise_11_1` also assumes a
-  Lipschitz field. `exercise_11_2` gives a local error bound without the mean-value point in
-  (11.90).
-* **Exercises 11.4 and 11.5** (generalization). The representation theorem uses a field in which
-  the $k$ distinct roots are supplied. The matrix theorem over any field needs only distinct
-  inputs.
+* **Exercises 11.1 and 11.2** (reading). The order results are for the supplied $C^3$ solution on a
+  finite interval and assume explicit derivative bounds. `exercise_11_1` also assumes a Lipschitz
+  field. `exercise_11_2` gives a local error bound without the mean-value point in (11.90).
+* **Exercises 11.4 and 11.5** (generalization). The representation theorem uses a field in which the
+  $k$ distinct roots are supplied. The matrix theorem over any field needs only distinct inputs.
 
 **Chapter 12. Two-Point Boundary Value Problems**
 
@@ -1928,104 +1909,101 @@ chapter.
   hypotheses on a representative that is continuous on $\bar\Omega$. See
   `QuarteroniSaccoSaleri.Chapter12.property_12_2`.
 
-* **Equation (12.4) and the Green's function properties** (generalization). The piecewise
-  formula extends to all real arguments, with the same two branches. The symmetry and continuity
+* **Equation (12.4) and the Green's function properties** (generalization). The piecewise formula
+  extends to all real arguments, with the same two branches. The symmetry and continuity
   declarations apply on the whole plane, and the endpoint values are stated on the corresponding
   half-lines.
-* **Equation (12.5)** (generalization). `equation_12_5_of_forall_le` replaces the maximum of
-  $|f|$ with any uniform bound $M$ on $[0,1]$ and gives the pointwise estimate $|u(x)|\leq M/8$.
+* **Equation (12.5)** (generalization). `equation_12_5_of_forall_le` replaces the maximum of $|f|$
+  with any uniform bound $M$ on $[0,1]$ and gives the pointwise estimate $|u(x)|\leq M/8$.
 
 * **Section 12.2, grid and discrete scheme** (generalization). The grid size is indexed by the
   number of interior nodes, with $N=0$ allowed. The matrix statements and estimates also cover a
-  grid with only the endpoints. Interior vectors are extended by zero when they enter the
-  discrete scalar product.
-* **Remarks 12.1–12.3 and Exercise 12.5** (reading). The Poincaré inequalities use
-  $(b-a)/\sqrt{2}$ and include an $L^2$ primitive based at the left endpoint. `remark_12_2`
-  assumes $C^3$ on the closed interval with a Lipschitz third derivative on its interior. The
-  remainder sum in (12.21) would carry a minus sign with the stencil of (12.18). The proof of
-  Exercise 12.5 uses two linear kernels consistent with the centered second difference, in place
-  of the printed difference of squared kernels.
+  grid with only the endpoints. Interior vectors are extended by zero when they enter the discrete
+  scalar product.
+* **Remarks 12.1–12.3 and Exercise 12.5** (reading). The Poincaré inequalities use $(b-a)/\sqrt{2}$
+  and include an $L^2$ primitive based at the left endpoint. `remark_12_2` assumes $C^3$ on the
+  closed interval with a Lipschitz third derivative on its interior. The remainder sum in (12.21)
+  would carry a minus sign with the stencil of (12.18). The proof of Exercise 12.5 uses two linear
+  kernels consistent with the centered second difference, in place of the printed difference of
+  squared kernels.
 * **Equations (12.25)–(12.28)** (reading). The inverse acts on interior data. `equation_12_28`
-  bounds any homogeneous-boundary grid function by the maximum norm of its interior discrete
-  image. The error estimates also accept explicit derivative bounds.
+  bounds any homogeneous-boundary grid function by the maximum norm of its interior discrete image.
+  The error estimates also accept explicit derivative bounds.
 * **Equations (12.31)–(12.35)** (reading). The scheme and matrix properties depend on sampled
-  coefficient values. `equation_12_34` uses the $n-2$ internal faces in its off-diagonal, while
-  the printed vector $\mathbf a$ lists both boundary faces too. `equation_12_35` encodes the
-  boundary row after eliminating the ghost flux.
+  coefficient values. `equation_12_34` uses the $n-2$ internal faces in its off-diagonal, while the
+  printed vector $\mathbf a$ lists both boundary faces too. `equation_12_35` encodes the boundary
+  row after eliminating the ghost flux.
 * **Exercise 12.11** (reading). `exercise_12_11` and `exercise_12_11_apply` follow the displayed
   solution $L_h\circ L_h$, which approximates $+u$. The exercise names $-u$.
 * **Exercise 12.10** (reading). The two printed conditions lack primes on the terms with $\mu_j$.
   The Lean predicate encodes the two displayed solution rows. The left row's signs correspond to
-  using the outward derivative $-u'(0)$ there. The formulas involve division by $\mu_0$ and
-  $\mu_1$ and are totalized in Lean. See `QuarteroniSaccoSaleri.Chapter12.exercise_12_10`.
+  using the outward derivative $-u'(0)$ there. The formulas involve division by $\mu_0$ and $\mu_1$
+  and are totalized in Lean. See `QuarteroniSaccoSaleri.Chapter12.exercise_12_10`.
 
 * **Equations (12.36)–(12.38)** (reading). `IsLegendreLobatto` describes the Lobatto rule by
   positivity, endpoints and exactness. `equation_12_37` is a total finite sum for arbitrary real
   data. The weak form and collocation statement use the corrected endpoints $\pm1$.
-* **Section 12.3, stability and uniqueness** (reading). `poincare_poly` specializes (12.16) with
-  an explicit constant and needs only the left endpoint condition. `equation_12_36_unique`
-  proves equality of any two solutions. The source also asserts existence.
+* **Section 12.3, stability and uniqueness** (reading). `poincare_poly` specializes (12.16) with an
+  explicit constant and needs only the left endpoint condition. `equation_12_36_unique` proves
+  equality of any two solutions. The source also asserts existence.
 
-* **Equations (12.42)–(12.45) and Exercise 12.12** (reading). The test space uses weak
-  derivatives and zero traces in accordance with (12.42). The preceding piecewise-smooth
-  description is narrower. The weak form uses essentially bounded coefficients. The classical-
-  to-weak theorems assume $C^1$ diffusion, and the lifting identity allows any $H^1$ lift.
-  Exercise 12.12 gives the nonhomogeneous Neumann formula. Its final mixed-boundary request is
-  not included.
+* **Equations (12.42)–(12.45) and Exercise 12.12** (reading). The test space uses weak derivatives
+  and zero traces in accordance with (12.42). The preceding piecewise-smooth description is
+  narrower. The weak form uses essentially bounded coefficients. The classical- to-weak theorems
+  assume $C^1$ diffusion, and the lifting identity allows any $H^1$ lift. Exercise 12.12 gives the
+  nonhomogeneous Neumann formula. Its final mixed-boundary request is not included.
 * **Equations (12.46)–(12.56)** (reading). The Galerkin predicate accepts any trial submodule of
-  $H^1$. `equation_12_53` requires the exact equation on all of $H^1$, whereas the printed
-  Dirichlet statement needs it only on $H_0^1$ with $V_h\subseteq H_0^1$. Coercivity and
-  stability use almost-everywhere coefficient inequalities. The abstract estimates accept
-  arbitrary trial submodules and Céa's bound uses a distance infimum. `galerkinMatrix_posDef`
-  assumes symmetry because Lean's `Matrix.PosDef` includes it.
+  $H^1$. `equation_12_53` requires the exact equation on all of $H^1$, whereas the printed Dirichlet
+  statement needs it only on $H_0^1$ with $V_h\subseteq H_0^1$. Coercivity and stability use
+  almost-everywhere coefficient inequalities. The abstract estimates accept arbitrary trial
+  submodules and Céa's bound uses a distance infimum. `galerkinMatrix_posDef` assumes symmetry
+  because Lean's `Matrix.PosDef` includes it.
 * **Equations (12.57)–(12.60)** (partial). The dimension theorem concerns the full space, of
-  dimension $nk+1$. The text states dimension $nk-1$ for its zero-trace subspace.
-  `equation_12_58` combines comparison and interpolation for $k=1$. The estimates in Property
-  12.1 treat $k=1$ and $\beta=0$, and the $L^2$ estimate assumes a bound on the $C^1$ diffusion
-  derivative.
-* **Equations (12.61)–(12.66) and the stiffness matrix** (reading). The nodal basis formulas
-  admit a single panel, and the quadratic shape functions allow any interior node in each panel.
-  The reference mapping of (12.65) uses the midpoint hypothesis. The condition number formula is
-  exact for uniform linear elements and the unit-coefficient model, while the source gives an
-  asymptotic estimate. The hierarchical declaration proves independence of its three functions.
+  dimension $nk+1$. The text states dimension $nk-1$ for its zero-trace subspace. `equation_12_58`
+  combines comparison and interpolation for $k=1$. The estimates in Property 12.1 treat $k=1$ and
+  $\beta=0$, and the $L^2$ estimate assumes a bound on the $C^1$ diffusion derivative.
+* **Equations (12.61)–(12.66) and the stiffness matrix** (reading). The nodal basis formulas admit a
+  single panel, and the quadratic shape functions allow any interior node in each panel. The
+  reference mapping of (12.65) uses the midpoint hypothesis. The condition number formula is exact
+  for uniform linear elements and the unit-coefficient model, while the source gives an asymptotic
+  estimate. The hierarchical declaration proves independence of its three functions.
 * **Example 12.1 and equations (12.68)–(12.69)** (reading). The rod identity applies on the real
-  line using the algebraic parameter relation. It verifies the exact solution. The spectral form
-  and load accept arbitrary weighted nodes, and the collocation equivalence uses the
-  Legendre–Lobatto hypotheses and the corrected endpoints $\pm1$.
+  line using the algebraic parameter relation. It verifies the exact solution. The spectral form and
+  load accept arbitrary weighted nodes, and the collocation equivalence uses the Legendre–Lobatto
+  hypotheses and the corrected endpoints $\pm1$.
 
 * **Equations (12.70)–(12.77)** (reading). The exact solution and uniqueness are stated for a
-  differential equation on the whole real line. The Péclet quotients extend to all real inputs
-  using total division, and the centered finite-element stencil permits arbitrary real
-  coefficients. The oscillation result concerns the extended geometric sequence, and for $0 <
-  \mathrm{Pe} < 1$ the grid values are strictly increasing. See
-  `QuarteroniSaccoSaleri.Chapter12.equation_12_70_solution` and
-  `QuarteroniSaccoSaleri.Chapter12.equation_12_76_strictMono`.
-* **Remark 12.5** (generalization). Integration by parts is stated for constant coefficients on
-  the full Sobolev space, with the test function taking zero endpoint traces. See
+  differential equation on the whole real line. The Péclet quotients extend to all real inputs using
+  total division, and the centered finite-element stencil permits arbitrary real coefficients. The
+  oscillation result concerns the extended geometric sequence, and for $0 < \mathrm{Pe} < 1$ the
+  grid values are strictly increasing. See `QuarteroniSaccoSaleri.Chapter12.equation_12_70_solution`
+  and `QuarteroniSaccoSaleri.Chapter12.equation_12_76_strictMono`.
+* **Remark 12.5** (generalization). Integration by parts is stated for constant coefficients on the
+  full Sobolev space, with the test function taking zero endpoint traces. See
   `QuarteroniSaccoSaleri.Chapter12.remark_12_5`.
 * **Equations (12.78)–(12.84)** (reading). The viscosity identities extend to arbitrary real
   coefficients and accept any stabilization function. The zero-diffusion theorem uses a fixed
   backward stencil, while the source switches to a forward stencil for negative advection. The
-  Galerkin predicate uses the unlifted solution with zero load, equivalent to the lifted
-  formulation when the affine lift belongs to the discrete space. See
+  Galerkin predicate uses the unlifted solution with zero load, equivalent to the lifted formulation
+  when the affine lift belongs to the discrete space. See
   `QuarteroniSaccoSaleri.Chapter12.equation_12_84_problem`.
 * **Remark 12.6 and Exercise 12.13** (reading). The asymptotics theorem states the large-Péclet
-  quotient limit and a global quadratic SG bound. Nodal exactness covers zero forcing; the
-  source allows cellwise-constant forcing. The exercise abstracts the sign and positive-
-  viscosity conditions used for the M-matrix and maximum-principle result. See
+  quotient limit and a global quadratic SG bound. Nodal exactness covers zero forcing; the source
+  allows cellwise-constant forcing. The exercise abstracts the sign and positive- viscosity
+  conditions used for the M-matrix and maximum-principle result. See
   `QuarteroniSaccoSaleri.Chapter12.remark_12_6_nodal_exact` and
   `QuarteroniSaccoSaleri.Chapter12.exercise_12_13`.
-* **Theorem 12.4** (reading). The linear SG estimate uses the explicit constant $1$ on the
-  uniform mesh for the homogeneous model. The linear upwind and quadratic SG estimates use
-  arbitrary loads on the respective test spaces and give explicit constants and mesh bounds. See
+* **Theorem 12.4** (reading). The linear SG estimate uses the explicit constant $1$ on the uniform
+  mesh for the homogeneous model. The linear upwind and quadratic SG estimates use arbitrary loads
+  on the respective test spaces and give explicit constants and mesh bounds. See
   `QuarteroniSaccoSaleri.Chapter12.theorem_12_4` and
   `QuarteroniSaccoSaleri.Chapter12.equation_12_86`.
 
 * **Equations (12.91)–(12.92)** (reading). The stencil is total on natural indices and $N$. The
-  solution predicate imposes zero values on all four edges and leaves exterior values
-  unrestricted. See `QuarteroniSaccoSaleri.Chapter12.IsFivePointSolution`.
-* **Exercise 12.14** (generalization). The grid dimension and the positive scaling parameter may
-  be chosen independently. The source uses dimension $N-1$ in each coordinate. See
+  solution predicate imposes zero values on all four edges and leaves exterior values unrestricted.
+  See `QuarteroniSaccoSaleri.Chapter12.IsFivePointSolution`.
+* **Exercise 12.14** (generalization). The grid dimension and the positive scaling parameter may be
+  chosen independently. The source uses dimension $N-1$ in each coordinate. See
   `QuarteroniSaccoSaleri.Chapter12.exercise_12_14`.
 
 **Chapter 13. Parabolic and Hyperbolic Initial Boundary Value Problems**
@@ -2102,9 +2080,9 @@ chapter.
 * **Exercise 13.10** (reading). The exercise asks for (13.69) when $f = 0$; the statement also takes
   $\varphi = 0$. See `QuarteroniSaccoSaleri.Chapter13.exercise_13_10`.
 
-* **Equations (13.1)–(13.4)** (reading). The classical solution uses a closed finite time
-  interval and requires continuous partial derivatives and the PDE on the closed spatial
-  interval, including at time zero. See `QuarteroniSaccoSaleri.Chapter13.IsHeatSolutionWith`.
+* **Equations (13.1)–(13.4)** (reading). The classical solution uses a closed finite time interval
+  and requires continuous partial derivatives and the PDE on the closed spatial interval, including
+  at time zero. See `QuarteroniSaccoSaleri.Chapter13.IsHeatSolutionWith`.
 * **Equation (13.5)** (specialization). The initial data and solution are finite sine sums. The
   coefficient identity concerns the retained nonzero frequencies. See
   `QuarteroniSaccoSaleri.Chapter13.equation_13_5_coeff`.
@@ -2112,39 +2090,38 @@ chapter.
   Dirichlet problem. See `QuarteroniSaccoSaleri.Chapter13.equation_13_7`.
 
 * **Equations (13.8)–(13.11)** (reading). The semidiscrete equation uses within derivatives on a
-  closed finite time interval. The $\theta$-step is a total one-step map using matrix inverse,
-  and equivalence with the difference equation is proved for $\theta\ge0$, positive diffusion,
-  and positive time step. The homogeneous spectral-radius criterion explicitly quantifies over
-  all initial vectors. See `QuarteroniSaccoSaleri.Chapter13.equation_13_8_iff` and
+  closed finite time interval. The $\theta$-step is a total one-step map using matrix inverse, and
+  equivalence with the difference equation is proved for $\theta\ge0$, positive diffusion, and
+  positive time step. The homogeneous spectral-radius criterion explicitly quantifies over all
+  initial vectors. See `QuarteroniSaccoSaleri.Chapter13.equation_13_8_iff` and
   `QuarteroniSaccoSaleri.Chapter13.equation_13_11`.
-* **Exercise 13.1** (reading). The residual is that of the space-time heat scheme, as indicated
-  by the $h^2$ term in the exercise. The bound supplies explicit constants under global fourth-
-  order derivative bounds. See `QuarteroniSaccoSaleri.Chapter13.exercise_13_1`.
+* **Exercise 13.1** (reading). The residual is that of the space-time heat scheme, as indicated by
+  the $h^2$ term in the exercise. The bound supplies explicit constants under global fourth- order
+  derivative bounds. See `QuarteroniSaccoSaleri.Chapter13.exercise_13_1`.
 
-* **Equations (13.12)–(13.17)** (reading). The weak solution has a strong $L^2$ within
-  derivative on a closed finite interval, including time zero. The discrete problems use
-  abstract real inner-product spaces, continuous forms, and bounded loads. The matrix statements
-  use Gram matrices and the one-step predicates use total scalar division. See
+* **Equations (13.12)–(13.17)** (reading). The weak solution has a strong $L^2$ within derivative on
+  a closed finite interval, including time zero. The discrete problems use abstract real
+  inner-product spaces, continuous forms, and bounded loads. The matrix statements use Gram matrices
+  and the one-step predicates use total scalar division. See
   `QuarteroniSaccoSaleri.Chapter13.equation_13_12` and
   `QuarteroniSaccoSaleri.Chapter13.equation_13_17`.
-* **Equations (13.18)–(13.21) and Exercises 13.3–13.4** (generalization). The energy identities
-  use an abstract form and dual load norm. The forced estimate gives explicit constants and one
-  dissipation term where the source uses twice that term and an unspecified $C(n)$. The unforced
-  and forced versions of Exercise 13.4 are stated separately. See
+* **Equations (13.18)–(13.21) and Exercises 13.3–13.4** (generalization). The energy identities use
+  an abstract form and dual load norm. The forced estimate gives explicit constants and one
+  dissipation term where the source uses twice that term and an unspecified $C(n)$. The unforced and
+  forced versions of Exercise 13.4 are stated separately. See
   `QuarteroniSaccoSaleri.Chapter13.equation_13_21` and
   `QuarteroniSaccoSaleri.Chapter13.exercise_13_4`.
 * **Definition 13.1 and the modal analysis after (13.22)** (reading). An eigenvector must be
   nonzero. The source drops the Kronecker delta in the last intermediate equality
-  $\lambda_h^j\delta_{ij}=\lambda_h^i$; testing a single mode gives the printed scalar
-  recursion. The conditional criterion uses nonexpansivity and includes the equality case. See
+  $\lambda_h^j\delta_{ij}=\lambda_h^i$; testing a single mode gives the printed scalar recursion.
+  The conditional criterion uses nonexpansivity and includes the equality case. See
   `QuarteroniSaccoSaleri.Chapter13.definition_13_1` and
   `QuarteroniSaccoSaleri.Chapter13.thetaMethod_eigen_recursion`.
-* **Equations (13.23)–(13.24)** (reading). The displayed time-step theorems give sufficient
-  bounds with explicit constants. The lower eigenvalue bounds that establish the necessary order
-  are separate. The spectral estimate uses the Lobatto method on the reference interval
-  $[-1,1]$. See `QuarteroniSaccoSaleri.Chapter13.equation_13_23`,
-  `QuarteroniSaccoSaleri.Chapter13.equation_13_24` and
-  `QuarteroniSaccoSaleri.Chapter13.equation_13_24_lower`.
+* **Equations (13.23)–(13.24)** (reading). The displayed time-step theorems give sufficient bounds
+  with explicit constants. The lower eigenvalue bounds that establish the necessary order are
+  separate. The spectral estimate uses the Lobatto method on the reference interval $[-1,1]$. See
+  `QuarteroniSaccoSaleri.Chapter13.equation_13_23`, `QuarteroniSaccoSaleri.Chapter13.equation_13_24`
+  and `QuarteroniSaccoSaleri.Chapter13.equation_13_24_lower`.
 
 * **Equations (13.26)–(13.28)** (reading). Classical transport solutions use full within
   differentiability in space and time on the closed half-plane and satisfy the equation at time
@@ -2153,48 +2130,47 @@ chapter.
   `QuarteroniSaccoSaleri.Chapter13.equation_13_28`.
 
 * **Equations (13.30)–(13.31)** (reading). The system holds at time zero and uses within
-  differentiability. The characteristic solution requires differentiable transformed data, and
-  the domain-of-dependence equality also covers repeated speeds. See
+  differentiability. The characteristic solution requires differentiable transformed data, and the
+  domain-of-dependence equality also covers repeated speeds. See
   `QuarteroniSaccoSaleri.Chapter13.hyperbolicSystem_solution` and
   `QuarteroniSaccoSaleri.Chapter13.equation_13_31`.
 * **Remark 13.2** (reading). The predicate is pointwise and uses the total Fréchet derivative.
   Differentiability at the relevant states and validity throughout the state range are supplied
   separately. See `QuarteroniSaccoSaleri.Chapter13.remark_13_2`.
 * **Equations (13.33)–(13.35)** (correction). The first-order system printed for the forced wave
-  equation omits the vector $(0,f)$. The homogeneous reduction requires $f=0$ and uses the
-  closed spatial interval and nonnegative times, including the corner compatibility conditions.
-  The eigenvalues are distinct when $\gamma\ne0$. See
-  `QuarteroniSaccoSaleri.Chapter13.equation_13_35` and
-  `QuarteroniSaccoSaleri.Chapter13.waveMatrix_isHyperbolic`.
+  equation omits the vector $(0,f)$. The homogeneous reduction requires $f=0$ and uses the closed
+  spatial interval and nonnegative times, including the corner compatibility conditions. The
+  eigenvalues are distinct when $\gamma\ne0$. See `QuarteroniSaccoSaleri.Chapter13.equation_13_35`
+  and `QuarteroniSaccoSaleri.Chapter13.waveMatrix_isHyperbolic`.
 
 * **Equations (13.36)–(13.42) and Exercise 13.5** (reading). The conservative predicate and
   viscosity stencil allow arbitrary real parameters, with total division in the viscosity
   definition. The exercise gives the viscosity identities, and the three numerical-flux theorems
   encode the flux terms in Table 13.1. See `QuarteroniSaccoSaleri.Chapter13.exercise_13_5`.
 * **Equation (13.43)** (specialization). The implicit update is constructed on square-summable
-  sequences. Its pointwise equation and the skew-adjoint identity used for the energy estimate
-  are separate conclusions. See `QuarteroniSaccoSaleri.Chapter13.equation_13_43_spec`.
-* **Equation (13.45)** (generalization). The update accepts arbitrary real $\beta,\theta,\Delta
-  t$ and uses total division. See `QuarteroniSaccoSaleri.Chapter13.equation_13_45`.
+  sequences. Its pointwise equation and the skew-adjoint identity used for the energy estimate are
+  separate conclusions. See `QuarteroniSaccoSaleri.Chapter13.equation_13_43_spec`.
+* **Equation (13.45)** (generalization). The update accepts arbitrary real $\beta,\theta,\Delta t$
+  and uses total division. See `QuarteroniSaccoSaleri.Chapter13.equation_13_45`.
 
 * **Residual and consistency in §13.8.1** (correction). The first displayed residual for forward
-  Euler/centered subtracts the spatial advection difference. Applying (13.37) gives a plus sign.
-  The definitions use the characteristic foot on the whole real line, and the real supremum in
-  the consistency predicate defaults to zero for unbounded error. The order estimates state
-  global derivative hypotheses and explicit constants. See
+  Euler/centered subtracts the spatial advection difference. Applying (13.37) gives a plus sign. The
+  definitions use the characteristic foot on the whole real line, and the real supremum in the
+  consistency predicate defaults to zero for unbounded error. The order estimates state global
+  derivative hypotheses and explicit constants. See
   `QuarteroniSaccoSaleri.Chapter13.truncationError_eq` and
   `QuarteroniSaccoSaleri.Chapter13.isConsistent`.
-* **Equations (13.46)–(13.49)** (reading). Convergence is uniform over a specified finite
-  horizon, and stability uses bounded linear operators on a mesh family. The discrete norm also
-  permits general $p$. The domain-of-dependence result gives the stencil cone bound; the cone
-  can contain nodes on which a particular stencil does not depend. See
+* **Equations (13.46)–(13.49)** (reading). Convergence is uniform over a specified finite horizon,
+  and stability uses bounded linear operators on a mesh family. The discrete norm also permits
+  general $p$. The domain-of-dependence result gives the stencil cone bound; the cone can contain
+  nodes on which a particular stencil does not depend. See
   `QuarteroniSaccoSaleri.Chapter13.equation_13_46` and
   `QuarteroniSaccoSaleri.Chapter13.numericalDomainOfDependence`.
-* **Equation (13.52) and Theorem 13.1** (specialization). Fourier evolution and the
-  contractivity estimates use a finite periodic grid and an arbitrary complex convolution; the
-  single-mode formula does not assert convergence of an infinite Fourier series. The forward
-  Euler instability theorem exhibits a refining periodic family, and the explicit CFL necessity
-  proof concerns convergence. See `QuarteroniSaccoSaleri.Chapter13.theorem_13_1` and
+* **Equation (13.52) and Theorem 13.1** (specialization). Fourier evolution and the contractivity
+  estimates use a finite periodic grid and an arbitrary complex convolution; the single-mode formula
+  does not assert convergence of an infinite Fourier series. The forward Euler instability theorem
+  exhibits a refining periodic family, and the explicit CFL necessity proof concerns convergence.
+  See `QuarteroniSaccoSaleri.Chapter13.theorem_13_1` and
   `QuarteroniSaccoSaleri.Chapter13.cfl_necessary`.
 * **Equation (13.53)** (reading). The maximum principle states upper and lower bounds on bounded
   grid data for both upwind directions. At positive speed the two convex-combination weights are
@@ -2202,31 +2178,31 @@ chapter.
   `QuarteroniSaccoSaleri.Chapter13.equation_13_53`.
 
 * **Equations (13.54)–(13.55)** (specialization). The formula concerns one Fourier mode. The
-  dispersion definition uses the principal argument and total division, so its exact value of
-  one is proved only for nonzero phases of modulus less than $\pi$. See
+  dispersion definition uses the principal argument and total division, so its exact value of one is
+  proved only for nonzero phases of modulus less than $\pi$. See
   `QuarteroniSaccoSaleri.Chapter13.dispersionError` and
   `QuarteroniSaccoSaleri.Chapter13.amplificationError_exact`.
-* **Equations (13.56)–(13.63) and Exercise 13.8** (reading). The modified equation uses
-  classical derivatives on all of space-time. The truncation statements give explicit residual
-  bounds under global derivative hypotheses, and the exact Fourier mode identities permit all
-  real diffusion coefficients and times. See `QuarteroniSaccoSaleri.Chapter13.equation_13_59`,
+* **Equations (13.56)–(13.63) and Exercise 13.8** (reading). The modified equation uses classical
+  derivatives on all of space-time. The truncation statements give explicit residual bounds under
+  global derivative hypotheses, and the exact Fourier mode identities permit all real diffusion
+  coefficients and times. See `QuarteroniSaccoSaleri.Chapter13.equation_13_59`,
   `QuarteroniSaccoSaleri.Chapter13.equation_13_63` and
   `QuarteroniSaccoSaleri.Chapter13.exercise_13_8`.
 
-* **Equations (13.64)–(13.65)** (reading). The classical problem uses the closed rectangle,
-  requires corner compatibility, and permits any advection coefficient. The continuous Galerkin
-  problem covers homogeneous inflow with a piecewise polynomial representative of the load. See
+* **Equations (13.64)–(13.65)** (reading). The classical problem uses the closed rectangle, requires
+  corner compatibility, and permits any advection coefficient. The continuous Galerkin problem
+  covers homogeneous inflow with a piecewise polynomial representative of the load. See
   `QuarteroniSaccoSaleri.Chapter13.equation_13_64` and
   `QuarteroniSaccoSaleri.Chapter13.equation_13_65`.
 * **Equation (13.68)** (reading). The discontinuous problem retains the time dependence of the
-  reaction coefficient and writes the inflow term on the load side. It uses a piecewise
-  polynomial volume-load representative. See `QuarteroniSaccoSaleri.Chapter13.equation_13_68`.
+  reaction coefficient and writes the inflow term on the load side. It uses a piecewise polynomial
+  volume-load representative. See `QuarteroniSaccoSaleri.Chapter13.equation_13_68`.
 * **Equation (13.70)** (specialization). The one-step equation covers homogeneous inflow with
-  initial data passed separately. The norm estimate assumes explicit nonnegative bulk and
-  outflow dissipation. See `QuarteroniSaccoSaleri.Chapter13.equation_13_70_norm_le`.
+  initial data passed separately. The norm estimate assumes explicit nonnegative bulk and outflow
+  dissipation. See `QuarteroniSaccoSaleri.Chapter13.equation_13_70_norm_le`.
 * **Convergence estimate for discontinuous elements in §13.10.1** (reading). The source uses the
-  maximum in time and integrals up to $T$. The statement bounds the error at each $t \le T$ and
-  its accumulated terms up to $t$, with explicit dependence on the mesh ratio. See
+  maximum in time and integrals up to $T$. The statement bounds the error at each $t \le T$ and its
+  accumulated terms up to $t$, with explicit dependence on the mesh ratio. See
   `QuarteroniSaccoSaleri.Chapter13.dG_convergence`.
 
 ## Not formalized

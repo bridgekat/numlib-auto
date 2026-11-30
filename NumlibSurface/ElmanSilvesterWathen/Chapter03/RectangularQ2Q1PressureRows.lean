@@ -7,12 +7,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleSideMeans
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineError
 
 /-!
-# Rectangular Q₂–Q₁ macroelement pressure rows
+# Elman, Silvester and Wathen, Chapter 3: Rectangular Q₂–Q₁ macroelement pressure rows
 
-Equations (3.51)–(3.55) of [elman2014finite] use the center and side-midpoint
-velocity tests to identify the pressure kernels on one, two, and three cells.
-The common side test applies in either orientation and allows unequal cell widths
-or heights.
+Equations (3.51)–(3.55) of [elman2014finite] use the center and side-midpoint velocity tests to
+identify the pressure kernels on one, two, and three cells. The common side test applies in either
+orientation and allows unequal cell widths or heights.
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

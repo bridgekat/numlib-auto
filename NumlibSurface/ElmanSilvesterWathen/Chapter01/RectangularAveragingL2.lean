@@ -6,7 +6,11 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingGradient
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBubbleEfficiency
 
 /-!
-# Volume error of rectangular averaging interpolation
+# Elman, Silvester and Wathen, Chapter 1: Volume error of rectangular averaging interpolation
+
+This module accompanies Chapter 1 of [elman2014finite]. A local averaging interpolant error is
+controlled by the centered approximation error and the largest discrepancy between a nodal value and
+the physical cell mean.
 -/
 
 open EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace

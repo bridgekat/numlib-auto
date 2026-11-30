@@ -3,10 +3,10 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.Krylov.Arnoldi
-import Numlib.Krylov.Hessenberg
-import Numlib.Krylov.Subspace
-import Numlib.Projection.Basic
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic
 import NumlibSurface.SaadSparse.Chapter06.Common
 
 /-!
@@ -24,11 +24,11 @@ the equivalence of Algorithms 6.1 and 6.2 in exact arithmetic, and the parts of 
 Householder Arnoldi.
 
 The proofs identify Algorithm 6.1 with the backbone Arnoldi process `Arnoldi.vec` of
-`Numlib.Krylov.Arnoldi`, the Gram–Schmidt orthonormalization of the Krylov sequence
-$v_1, Av_1, A^2 v_1, \dots$, and use the Hessenberg relation interface `Krylov.HessenbergRelation`
-of `Numlib.Krylov.Hessenberg`. The last section translates these results to the starting vector
-$v_1 = r_0 / \beta$ of `NumlibSurface.SaadSparse.Chapter06.Common`, for use by every algorithm from
-Section 6.4 on.
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi`, the Gram–Schmidt orthonormalization of the
+Krylov sequence $v_1, Av_1, A^2 v_1, \dots$, and use the Hessenberg relation interface
+`Krylov.HessenbergRelation` of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg`. The last
+section translates these results to the starting vector $v_1 = r_0 / \beta$ of
+`NumlibSurface.SaadSparse.Chapter06.Common`, for use by every algorithm from Section 6.4 on.
 
 ## Main definitions
 

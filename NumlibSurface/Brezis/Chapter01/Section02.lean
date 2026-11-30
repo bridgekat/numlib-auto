@@ -6,7 +6,7 @@ import Mathlib.Analysis.Convex.Gauge
 import Mathlib.Analysis.Convex.KreinMilman
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Numlib.Analysis.Convex.RelativeInterior
+import Numlib.Analysis.Convex.Set.RelativeInterior
 import Numlib.Analysis.Normed.Module.Annihilator
 import NumlibSurface.Brezis.Chapter01.Section01
 
@@ -26,7 +26,7 @@ Chapter 1 (Theorem 1.13).
 
 The proofs specialize Mathlib's `geometric_hahn_banach_open`, `geometric_hahn_banach_open_point`,
 `geometric_hahn_banach_closed_compact`, `gauge` and `closure_convexHull_extremePoints`, the backbone
-module `Numlib.Analysis.Convex.Separation`, the backbone theorems
+module `Numlib.Analysis.Convex.Set.Separation`, the backbone theorems
 `Submodule.exists_dual_eq_zero_of_notMem` and
 `ConvexAnalysis.exists_separatesProperly_iff_disjoint_relint`, and Mathlib's
 `LinearMap.continuous_iff_isClosed_ker`.

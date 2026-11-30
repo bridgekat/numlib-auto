@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Normed.Affine.Convex
-import Numlib.Analysis.Sobolev.Calculus
-import Numlib.Analysis.Sobolev.Friedrichs
+import Numlib.Analysis.Sobolev.WeakDeriv.Calculus
+import Numlib.Analysis.Sobolev.Inequality.Friedrichs
 import NumlibSurface.Brezis.Chapter03.Section05
 import NumlibSurface.Brezis.Chapter03.Section06
 import NumlibSurface.Brezis.Chapter04.Section03
@@ -27,11 +27,11 @@ characterizations of $W^{1,p}(\Omega)$ by duality and by translations (Propositi
 for products, compositions and changes of variables (Propositions 9.4–9.6), and the elementary
 properties of the spaces $W^{m,p}(\Omega)$.
 
-The proofs specialize the backbone modules `Numlib.Analysis.Sobolev.MultiIndex`,
-`Numlib.Analysis.Sobolev.Calculus` and `Numlib.Analysis.Sobolev.Friedrichs`. The backbone states its
-theorems over a general finite-dimensional space with a Haar measure. This module instantiates them
-on $\mathbb{R}^N$ and converts between the derivative as a field of linear maps and the partial
-derivatives (`Brezis.Chapter09.exists_hasWeakFDerivOn_fn_gradient`).
+The proofs specialize the backbone modules `Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex`,
+`Numlib.Analysis.Sobolev.WeakDeriv.Calculus` and `Numlib.Analysis.Sobolev.Inequality.Friedrichs`.
+The backbone states its theorems over a general finite-dimensional space with a Haar measure. This
+module instantiates them on $\mathbb{R}^N$ and converts between the derivative as a field of linear
+maps and the partial derivatives (`Brezis.Chapter09.exists_hasWeakFDerivOn_fn_gradient`).
 
 ## Main definitions
 
@@ -106,9 +106,9 @@ derivatives (`Brezis.Chapter09.exists_hasWeakFDerivOn_fn_gradient`).
   $\Omega$ is `Ω : Opens (EuclideanSpace ℝ (Fin N))`. The space $L^p(\Omega)$ is
   `Lp ℝ p (volume.restrict Ω)`.
 * The standing assumption $1 \le p \le \infty$ is written `[Fact (1 ≤ p)]`.
-* An element `u : sobolevSpace N p Ω` carries a function `SobolevMultiIndex.fn u`, defined up to
-  a null set of $\Omega$. "The function $f$ belongs to $W^{1,p}(\Omega)$" is written
-  `∃ v : sobolevSpace N p Ω, SobolevMultiIndex.fn v =ᵐ[volume.restrict Ω] f`.
+* An element `u : sobolevSpace N p Ω` carries a function `SobolevMultiIndex.fn u`, defined up to a
+  null set of $\Omega$. "The function $f$ belongs to $W^{1,p}(\Omega)$" is written `∃ v :
+  sobolevSpace N p Ω, SobolevMultiIndex.fn v =ᵐ[volume.restrict Ω] f`.
 * The weak partial derivative $\partial u / \partial x_i$ is `Brezis.Chapter09.partialDeriv u i`,
   the gradient $\nabla u$ is `Brezis.Chapter09.gradient u`, and $\|\nabla u\|_{L^p(\Omega)}$ is
   `eLpNorm (gradient u) p (volume.restrict Ω)`, with the Euclidean norm $|\nabla u|$ at each point.
@@ -133,22 +133,21 @@ derivatives (`Brezis.Chapter09.exists_hasWeakFDerivOn_fn_gradient`).
 * **Remark 2, "in particular"** (reading). The space $C^1(\bar\Omega)$ is read as the functions that
   are of class $C^1$ on $\bar\Omega$ in the sense of `ContDiffOn`. See
   `Brezis.Chapter09.remark_9_2_closure`.
-* **Sobolev space definitions and norms** (reading and generalization). The type uses the
-  equivalent product norm and is available for all exponents. The higher-order family includes
-  orders zero and one. See `Brezis.Chapter09.sobolevSpace`, `Brezis.Chapter09.bookNorm_equiv` and
+* **Sobolev space definitions and norms** (reading and generalization). The type uses the equivalent
+  product norm and is available for all exponents. The higher-order family includes orders zero and
+  one. See `Brezis.Chapter09.sobolevSpace`, `Brezis.Chapter09.bookNorm_equiv` and
   `Brezis.Chapter09.sobolevSpaceHigher`.
 * **Weak derivative identities** (generalization). The integration tests extend from coordinate
   directions to arbitrary tuples of directions. See
   `Brezis.Chapter09.integral_mul_iteratedFDeriv_eq_of_hasWeakIteratedLineDerivOn` and
   `Brezis.Chapter09.hasWeakIteratedLineDerivOn_of_forall`.
-* **Remark 1** (typo). The definition uses smooth test functions. The remark exchanges the
-  original and alternative test classes in its prose. See `Brezis.Chapter09.remark_9_1_iff`.
-* **Remark 4(ii)** (reading). Both versions require smooth cutoffs, while the source uses
-  $C^1$ cutoffs. See `Brezis.Chapter09.remark_9_4_ii` and
-  `Brezis.Chapter09.remark_9_4_ii_cutoff`.
+* **Remark 1** (typo). The definition uses smooth test functions. The remark exchanges the original
+  and alternative test classes in its prose. See `Brezis.Chapter09.remark_9_1_iff`.
+* **Remark 4(ii)** (reading). Both versions require smooth cutoffs, while the source uses $C^1$
+  cutoffs. See `Brezis.Chapter09.remark_9_4_ii` and `Brezis.Chapter09.remark_9_4_ii_cutoff`.
 * **Proposition 9.3** (reading and generalization). The distance is extended-valued, and the
-  translation bound on the whole space includes $p=1$. See `Brezis.Chapter09.edistFrontier`
-  and `Brezis.Chapter09.proposition_9_3_univ`.
+  translation bound on the whole space includes $p=1$. See `Brezis.Chapter09.edistFrontier` and
+  `Brezis.Chapter09.proposition_9_3_univ`.
 * **Remarks 5–7** (reading). The library gives the smooth density assertion, the endpoint
   implications apart from (ii) ⇒ (iii), and the geodesic estimate for convex sets. See
   `Brezis.Chapter09.remark_9_5`, `Brezis.Chapter09.remark_9_6` and

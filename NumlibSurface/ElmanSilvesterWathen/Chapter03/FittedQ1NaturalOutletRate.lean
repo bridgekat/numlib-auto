@@ -7,7 +7,14 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1PZeroOutletRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1NaturalOutletStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletTaylorHoodRate
 
-/-! # First-order rates on fitted physical domains with exposed natural boundaries -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: First-order rates on fitted physical domains with exposed natural boundaries
+
+This module accompanies Chapter 3 of [elman2014finite]. for the fitted physical Q₁–Q₁ pair with an
+exposed open natural region on a bounded connected planar Lipschitz domain. The cell-average
+pressure projection gives first-order velocity and full-pressure error. The discrete essential trace
+is that of the nodal lift, and the load includes physical traction.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

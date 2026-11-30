@@ -20,10 +20,13 @@ the sensitivity of square linear systems (§2.6), and the model of floating-poin
 rounding errors of dot products and matrix products (§2.7). The chapter has no numbered algorithm;
 its rounding results are stated about the runs of the algorithms of Chapter 1. Most of the proofs
 are in the backbone: `Numlib.Analysis.Matrix.OperatorNorm`, `Numlib.Analysis.Normed.Lp.PiLp`,
-`Numlib.Conditioning.LinearSystem`, `Numlib.LinearAlgebra.Matrix.SVD`,
-`Numlib.LinearAlgebra.Matrix.CSDecomposition`, `Numlib.Analysis.InnerProductSpace.Projection.Gap`,
-`Numlib.FloatingPoint.Model`, `Numlib.FloatingPoint.InnerProduct` and `Numlib.FloatingPoint.System`.
-The module imports the section modules and declares nothing.
+`Numlib.NumericalAnalysis.Conditioning.LinearSystem`,
+`Numlib.LinearAlgebra.Matrix.Decomposition.SVD`,
+`Numlib.LinearAlgebra.Matrix.Decomposition.CSDecomposition`,
+`Numlib.Analysis.InnerProductSpace.Projection.Gap`, `Numlib.NumericalAnalysis.FloatingPoint.Model`,
+`Numlib.NumericalAnalysis.FloatingPoint.InnerProduct` and
+`Numlib.NumericalAnalysis.FloatingPoint.System`. The module imports the section modules and declares
+nothing.
 
 ## Contents
 

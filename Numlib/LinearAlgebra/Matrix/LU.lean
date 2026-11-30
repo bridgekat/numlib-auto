@@ -10,9 +10,9 @@ Keep it free of dependencies on the rest of `Numlib` other than other upstreamin
 -/
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Numlib.LinearAlgebra.Matrix.DiagDominant
-import Numlib.LinearAlgebra.Matrix.Hessenberg
-import Numlib.LinearAlgebra.Matrix.SchurComplement
+import Numlib.LinearAlgebra.Matrix.Special.DiagDominant
+import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
+import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 
 /-!
 # The LU factorization
@@ -24,8 +24,9 @@ independently of how it is computed. The presentation follows [quarteroni2000num
 and §3.7–3.8, and [higham2002accuracy], §9.1, §9.5–9.6 and Theorem 13.8. The algorithms are
 elsewhere: Gaussian elimination, the Doolittle recurrence, pivoting and the growth factor in
 `Numlib.LinearAlgebra.Matrix.LU.Elimination` and `Numlib.LinearAlgebra.Matrix.LU.Pivoting`, the
-substitution solves in `Numlib.Direct.Substitution`, the rounding-error analysis in
-`Numlib.FloatingPoint.LU`, and the Cholesky factorization in `Numlib.LinearAlgebra.Matrix.Cholesky`.
+substitution solves in `Numlib.NumericalAnalysis.LinearAlgebra.Direct.Substitution`, the
+rounding-error analysis in `Numlib.NumericalAnalysis.FloatingPoint.LU`, and the Cholesky
+factorization in `Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky`.
 
 For $k \in n$, $A_{\le k}$ and $A_{< k}$ denote the leading principal submatrices with the indices
 $i \le k$ and $i < k$. For sets $P$ and $Q$ of indices, $A_{PQ}$ is the submatrix with rows in $P$
@@ -1192,7 +1193,7 @@ $j < i$), and $LU = A$.
 
 This is the factorization of [golub2013matrix] §3.2.10. The index comparisons are on the
 natural-number values, because the index types differ. They use the rectangular band predicates
-of `Numlib.LinearAlgebra.Matrix.Band`. On a square `Fin N` it is `Matrix.IsLU`, by
+of `Numlib.LinearAlgebra.Matrix.Special.Band`. On a square `Fin N` it is `Matrix.IsLU`, by
 `Matrix.isRectLU_iff_isLU`. -/
 structure IsRectLU [Semiring R] (A : Matrix (Fin M) (Fin N) R) (L : Matrix (Fin M) (Fin P) R)
     (U : Matrix (Fin P) (Fin N) R) : Prop where

@@ -2,18 +2,18 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.Taylor
+import Numlib.Analysis.Calculus.Deriv.Taylor
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
 
 /-!
-# Accuracy of the endpoint trapezoidal discretization
+# Elman, Silvester and Wathen, Chapter 10: Accuracy of the endpoint trapezoidal discretization
 
-The wind in (10.31) has a quantitative error bound for unequal adjacent steps.
-The endpoint-to-midpoint convection correction is the product of two endpoint
-changes. The trapezoidal residual of a smooth exact trajectory is cubic in the
-step length. The extrapolated weak momentum residual includes both errors.
-A dissipative linear semidiscretization gives a cumulative
-second-order error bound on a finite time interval.
+The wind in (10.31) has a quantitative error bound for unequal adjacent steps. The
+endpoint-to-midpoint convection correction is the product of two endpoint changes. The trapezoidal
+residual of a smooth exact trajectory is cubic in the step length. The extrapolated weak momentum
+residual includes both errors. A dissipative linear semidiscretization gives a cumulative
+second-order error bound on a finite time interval. This material accompanies Chapter 10 of
+[elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter10

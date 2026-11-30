@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.OperatorNorm
 import Numlib.Analysis.Normed.Ring.Inverse
-import Numlib.LinearAlgebra.Matrix.SVD
+import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
 import NumlibSurface.GolubVanLoan.Chapter02.Section02
 
 /-!
@@ -24,7 +24,7 @@ Frobenius norm and the 2-norm.
 
 The proofs specialize the backbone modules `Numlib.Analysis.Matrix.OperatorNorm` (the comparison
 constants and the Neumann series), `Numlib.Analysis.Normed.Ring.Inverse` (Theorem 2.3.4 in a normed
-ring) and `Numlib.LinearAlgebra.Matrix.SVD` (the singular values behind the 2-norm).
+ring) and `Numlib.LinearAlgebra.Matrix.Decomposition.SVD` (the singular values behind the 2-norm).
 
 ## Main definitions
 

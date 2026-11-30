@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Eigen.ImplicitRestart
-import Numlib.Krylov.BiLanczos
+import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.ImplicitRestart
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos
 import NumlibSurface.GolubVanLoan.Chapter05.Section02
 import NumlibSurface.GolubVanLoan.Chapter10.Section01
 
@@ -25,9 +25,12 @@ restarting does not repeat the Arnoldi steps from step 1.
 The module also formalizes the explicitly and the implicitly restarted Arnoldi loops of §10.5.3, the
 Krylov–Schur restart of §10.5.4, the unsymmetric Lanczos tridiagonalization (10.5.11)–(10.5.13) with
 its termination and breakdown, and the block biorthogonality step (10.5.14)–(10.5.16). The proofs
-specialize `Numlib.Krylov.Arnoldi`, `Numlib.Krylov.Decomposition`,
-`Numlib.LinearAlgebra.Matrix.KrylovDecomposition`, `Numlib.Eigen.QRAlgorithm`,
-`Numlib.Eigen.ImplicitRestart` and `Numlib.Krylov.BiLanczos`.
+specialize `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Decomposition`,
+`Numlib.LinearAlgebra.Matrix.KrylovDecomposition`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.ImplicitRestart` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos`.
 
 ## Main definitions
 
@@ -126,17 +129,16 @@ specialize `Numlib.Krylov.Arnoldi`, `Numlib.Krylov.Decomposition`,
 
 ## Deviations from the source
 
-* **Algorithm 10.5.1** (reading). The printed zero-residual factorization concerns a completed
-  exact run. A fuel-limited prefix instead has the last residual term of (10.5.2). See
+* **Algorithm 10.5.1** (reading). The printed zero-residual factorization concerns a completed exact
+  run. A fuel-limited prefix instead has the last residual term of (10.5.2). See
   `GolubVanLoan.Chapter10.algorithm_10_5_1_spec` and
   `GolubVanLoan.Chapter10.algorithm_10_5_1_matrices`.
-* **Equations (10.5.3) and (10.5.10)** (reading). The filter polynomial is the monic product,
-  and the first-column identities account for the source's normalization scalar separately. See
-  `GolubVanLoan.Chapter10.filterPolynomial` and
-  `GolubVanLoan.Chapter10.explicitRestartCycle_spec`.
+* **Equations (10.5.3) and (10.5.10)** (reading). The filter polynomial is the monic product, and
+  the first-column identities account for the source's normalization scalar separately. See
+  `GolubVanLoan.Chapter10.filterPolynomial` and `GolubVanLoan.Chapter10.explicitRestartCycle_spec`.
 * **§10.5.3, continued Arnoldi steps** (reading). The specification of the full-size restart
-  requires reaching the requested order, since the continuation may stop earlier when its
-  residual vanishes. See `GolubVanLoan.Chapter10.implicitRestartCycle_spec`.
+  requires reaching the requested order, since the continuation may stop earlier when its residual
+  vanishes. See `GolubVanLoan.Chapter10.implicitRestartCycle_spec`.
 * **Equation (10.5.11)** (generalization). The unsymmetric Lanczos program normalizes starting
   vectors with nonzero mutual dot product, handles initially degenerate pairs by stopping, and
   limits its loop by fuel. See `GolubVanLoan.Chapter10.unsymmetricLanczos`.
@@ -2226,7 +2228,7 @@ executed pass had $r_k \neq 0$, $\tilde r_k \neq 0$ and $\tilde r_k^T r_k \neq 0
 uses the recurrences (10.5.12)–(10.5.13). The biorthogonality is
 `BiLanczos.inner_eq_ite_of_threeTerm`, which allows the source's normalization
 $\beta_k = \|r_k\|_2$ as well as the normalization $\delta_{j+1} = |\langle \hat w, \hat v
-\rangle|^{1/2}$ of `Numlib.Krylov.BiLanczos`.
+\rangle|^{1/2}$ of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos`.
 
 **Reading.** Both spans and projected matrix with finite attained prefix and arbitrary starting
 pair.

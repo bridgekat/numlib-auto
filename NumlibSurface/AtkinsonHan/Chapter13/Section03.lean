@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Fourier.Truncation
+import Numlib.Analysis.Fourier.Series.Truncation
 import NumlibSurface.AtkinsonHan.Chapter12.Section01
 
 /-!
@@ -21,7 +21,8 @@ $C = A^{-1} B$, and takes the two facts that the book assumes about $C$ as hypot
 compact on $L^2$, and $I + C$ is invertible.
 
 The proof is Theorem 12.1.2 and (12.1.24) of `NumlibSurface.AtkinsonHan.Chapter12.Section01` at
-$\lambda = 1$ and $K = -C$, with the Fourier truncation of `Numlib.Analysis.Fourier.Truncation`.
+$\lambda = 1$ and $K = -C$, with the Fourier truncation of
+`Numlib.Analysis.Fourier.Series.Truncation`.
 
 ## Main results
 

@@ -1,7 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter08"
-
-[[node]]
-id = "NavierStokesL4Embedding.ofRectangularPartition"
-
-[[node]]
-id = "NavierStokesL4Embedding.eq_of_same_domain"

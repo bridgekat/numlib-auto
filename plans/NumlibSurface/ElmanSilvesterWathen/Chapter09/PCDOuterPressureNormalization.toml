@@ -1,5 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter09'
-
-[[node]]
-id = 'pcdOuterNormalizedPressure_inv_sub_one_norm_le'
-source = 'elman2014finite, §§9.2 and 9.4, weighted outer skew PCD GMRES'

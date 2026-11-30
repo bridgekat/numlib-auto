@@ -5,13 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.MixedPCD
 
 /-!
-# The conforming pressure-gradient boundary matrix
+# Elman, Silvester and Wathen, Chapter 9: The conforming pressure-gradient boundary matrix
 
-The gradient and negative divergence blocks of the Stokes discretization differ
-by the pressure and normal-velocity pairing on the velocity natural boundary.
-The pressure is conforming in $H^1$, so the auxiliary pressure trace condition
-used in mixed PCD annihilates this boundary term. A vanishing normal velocity
-trace also annihilates it.
+The gradient and negative divergence blocks of the Stokes discretization differ by the pressure and
+normal-velocity pairing on the velocity natural boundary. The pressure is conforming in $H^1$, so
+the auxiliary pressure trace condition used in mixed PCD annihilates this boundary term. A vanishing
+normal velocity trace also annihilates it. This material accompanies Chapter 9 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter09

@@ -7,7 +7,7 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Data.Rat.Floor
 import Mathlib.Data.Set.Card
 import Mathlib.Tactic.IntervalCases
-import Numlib.FloatingPoint.System
+import Numlib.NumericalAnalysis.FloatingPoint.System
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 2.5: Machine Representation of Numbers
@@ -21,14 +21,14 @@ $(-1)^s \beta^e \sum_{i=1}^t a_i \beta^{-i}$ with digits $0 \le a_i \le \beta - 
 and exponent $L \le e \le U$. The unit roundoff is $u = \frac{1}{2} \beta^{1-t}$, and rounding to
 nearest satisfies $fl(x) = x(1 + \delta)$ with $|\delta| \le u$ (Property 2.1).
 
-All results specialize the backbone module `Numlib.FloatingPoint.System` to $\mathbb{R}$, and to
-$\mathbb{Q}$ for the two examples that are decided by computation. The module restates $\mathbb{F}$
-in the digit form of the book and proves that it equals the integer-mantissa form
-$\pm m \beta^{e-t}$ of the backbone. It also restates the rounding (2.32) as the digit rule of the
-book and identifies it with `FloatingPoint.System.round`. The facts that the text asserts without a
-number (the cardinality of $\mathbb{F}$, the smallest de-normalized number, the spacing of the
-numbers, the machine epsilon $\varepsilon_M$ as the gap above $1$, the commutativity and the failure
-of associativity of $\oplus$) have descriptive names.
+All results specialize the backbone module `Numlib.NumericalAnalysis.FloatingPoint.System` to
+$\mathbb{R}$, and to $\mathbb{Q}$ for the two examples that are decided by computation. The module
+restates $\mathbb{F}$ in the digit form of the book and proves that it equals the integer-mantissa
+form $\pm m \beta^{e-t}$ of the backbone. It also restates the rounding (2.32) as the digit rule of
+the book and identifies it with `FloatingPoint.System.round`. The facts that the text asserts
+without a number (the cardinality of $\mathbb{F}$, the smallest de-normalized number, the spacing of
+the numbers, the machine epsilon $\varepsilon_M$ as the gap above $1$, the commutativity and the
+failure of associativity of $\oplus$) have descriptive names.
 
 ## Main definitions
 
@@ -114,8 +114,8 @@ of associativity of $\oplus$) have descriptive names.
 
 * **Section 2.5.2, the smallest de-normalized number** (reading). The statement assumes $t \ge 2$,
   which the book leaves implicit. See `QuarteroniSaccoSaleri.Chapter02.denormalizedMin`.
-* **Section 2.5.3, the spacing** (correction). The printed interval $[\beta^e,\beta^{e+1})$
-  is one exponent higher than the printed spacing $\beta^{e-t}$ under convention (2.29). See
+* **Section 2.5.3, the spacing** (correction). The printed interval $[\beta^e,\beta^{e+1})$ is one
+  exponent higher than the printed spacing $\beta^{e-t}$ under convention (2.29). See
   `QuarteroniSaccoSaleri.Chapter02.spacing`.
 * **Section 2.5.3, the machine epsilon** (reading). "The smallest number of $\mathbb{F}$ such that
   $1 + \varepsilon_M > 1$" is read as the least $\delta > 0$ with $1 + \delta \in \mathbb{F}$, and
@@ -127,11 +127,11 @@ of associativity of $\oplus$) have descriptive names.
 * **Equation (2.36)** (reading). The additional assumption on the round digit that the book requires
   for the subtraction holds automatically, because the exact result is rounded. See
   `QuarteroniSaccoSaleri.Chapter02.equation_2_36`.
-* **Equations (2.29)–(2.32) and the error bounds** (reading). The number set is total in
-  its parameters. The magnitude lower bound applies to nonzero numbers. Digit rounding handles
-  carries and keeps the full exponent range, extending the rounding error bounds.
-* **Machine operations** (reading). The operation has real-valued output without imposing
-  closure in the finite system. A two-digit decimal example witnesses nonassociativity.
+* **Equations (2.29)–(2.32) and the error bounds** (reading). The number set is total in its
+  parameters. The magnitude lower bound applies to nonzero numbers. Digit rounding handles carries
+  and keeps the full exponent range, extending the rounding error bounds.
+* **Machine operations** (reading). The operation has real-valued output without imposing closure in
+  the finite system. A two-digit decimal example witnesses nonassociativity.
 
 ## Not formalized
 

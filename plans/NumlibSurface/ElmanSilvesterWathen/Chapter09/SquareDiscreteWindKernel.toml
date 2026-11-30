@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter09'
-
-[[node]]
-id = 'cavityTaylorHood_exists_pressureTested_not_exactDivergence'
-source = 'elman2014finite, §9.2.2, exact divergence of enclosed winds'
-
-[[node]]
-id = 'squareTaylorHood_exists_pressureTested_not_exactDivergence'
-source = 'elman2014finite, §9.2.2, exact divergence of enclosed winds'

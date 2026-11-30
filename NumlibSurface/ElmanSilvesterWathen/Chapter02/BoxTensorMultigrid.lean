@@ -6,12 +6,12 @@ import Numlib.LinearAlgebra.Matrix.Kronecker.Spectral
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.BrickPhysicalStiffness
 
 /-!
-# Physical brick tensor assembly on a box
+# Elman, Silvester and Wathen, Chapter 2: Physical brick tensor assembly on a box
 
-The spacings in the three coordinate directions are independent. Local
-integration gives the physical directional stiffness weights and the
-volume mass weight. Simultaneous dyadic refinement uses the same
-trilinear prolongation in index coordinates.
+The spacings in the three coordinate directions are independent. Local integration gives the
+physical directional stiffness weights and the volume mass weight. Simultaneous dyadic refinement
+uses the same trilinear prolongation in index coordinates. This material accompanies Chapter 2 of
+[elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter02

@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter07"
-
-[[node]]
-id = "verticalJacobi_asymptoticUpper"
-source = "elman2014finite, (7.22)"

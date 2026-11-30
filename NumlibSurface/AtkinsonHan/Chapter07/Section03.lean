@@ -3,13 +3,13 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Normed.Operator.Embedding
-import Numlib.Analysis.Sobolev.Boundary.ContDiffDomain
-import Numlib.Analysis.Sobolev.Boundary.Kernel
-import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain
+import Numlib.Analysis.Sobolev.Boundary.Trace.Kernel
+import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
 import Numlib.Analysis.Sobolev.Density
-import Numlib.Analysis.Sobolev.DenyLions
-import Numlib.Analysis.Sobolev.ExtensionHigher
-import Numlib.Analysis.Sobolev.HolderEmbedding
+import Numlib.Analysis.Sobolev.Inequality.DenyLions
+import Numlib.Analysis.Sobolev.Extension.ExtensionHigher
+import Numlib.Analysis.Sobolev.Embedding.HolderEmbedding
 import NumlibSurface.AtkinsonHan.Chapter07.Section02
 
 /-!
@@ -37,11 +37,14 @@ norms on $W^{k+1,p}(\Omega)$ of the form $|v|_{k+1,p,\Omega} + \sum_j f_j(v)$ th
 $\|v\|_{k+1,p,\Omega}$ (Theorems 7.3.12–7.3.14). They yield the Poincaré–Friedrichs inequalities
 (Examples 7.3.15 and 7.3.16) and the equivalence of $|v|_{k+1,p,\Omega}$ with the norm of the
 quotient space $W^{k+1,p}(\Omega)/\mathbb{P}_k(\Omega)$ (Theorem 7.3.17 and Corollary 7.3.18). The
-proofs specialize `Numlib.Analysis.Sobolev.Density`, `Numlib.Analysis.Sobolev.ExtensionHigher`,
-`Numlib.Analysis.Sobolev.EmbeddingDomain`, `Numlib.Analysis.Sobolev.HolderEmbedding`,
-`Numlib.Analysis.Sobolev.DenyLions`, `Numlib.Analysis.Sobolev.Boundary.ContDiffDomain`,
-`Numlib.Analysis.Sobolev.Boundary.Kernel` and `Numlib.Analysis.Sobolev.Boundary.PolygonTrace`, with
-the vocabulary of `Numlib.Analysis.Normed.Operator.Embedding`.
+proofs specialize `Numlib.Analysis.Sobolev.Density`,
+`Numlib.Analysis.Sobolev.Extension.ExtensionHigher`,
+`Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain`,
+`Numlib.Analysis.Sobolev.Embedding.HolderEmbedding`, `Numlib.Analysis.Sobolev.Inequality.DenyLions`,
+`Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain`,
+`Numlib.Analysis.Sobolev.Boundary.Trace.Kernel` and
+`Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace`, with the vocabulary of
+`Numlib.Analysis.Normed.Operator.Embedding`.
 
 ## Main definitions
 
@@ -213,15 +216,15 @@ the vocabulary of `Numlib.Analysis.Normed.Operator.Embedding`.
 
 ## Deviations from the source
 
-* **Theorems 7.3.2 and 7.3.5** (scope). Density uses an extension-domain hypothesis.
-  For extension, the formal results treat bounded $C^k$ domains for a fixed order
-  $k \ge 1$. There is one operator for all $p$ at that order. The source uses half-spaces
-  and Lipschitz domains, with one operator for all orders and smoothness off the closure.
+* **Theorems 7.3.2 and 7.3.5** (scope). Density uses an extension-domain hypothesis. For extension,
+  the formal results treat bounded $C^k$ domains for a fixed order $k \ge 1$. There is one operator
+  for all $p$ at that order. The source uses half-spaces and Lipschitz domains, with one operator
+  for all orders and smoothness off the closure.
 * **Definition 7.3.6** (generalization). The source assumes that $V$ and $W$ are Banach spaces; the
   definition is for normed spaces. See `AtkinsonHan.Chapter07.definition_7_3_6`.
-* **Theorems 7.3.7–7.3.9** (scope). The primary embeddings are for bounded extension
-  domains. The critical and Hölder cases in Theorems 7.3.7 and 7.3.8 exclude the endpoint
-  $p = 1$ in dimension one.
+* **Theorems 7.3.7–7.3.9** (scope). The primary embeddings are for bounded extension domains. The
+  critical and Hölder cases in Theorems 7.3.7 and 7.3.8 exclude the endpoint $p = 1$ in dimension
+  one.
 * **Theorem 7.3.8(a)** (reading). The source leaves $k \ge 1$ implicit; at $k = 0$ the clause would
   say $L^p(\Omega) \hookrightarrow\hookrightarrow L^q(\Omega)$ for $q < p$, which is false. See
   `AtkinsonHan.Chapter07.theorem_7_3_8_a`.
@@ -232,9 +235,8 @@ the vocabulary of `Numlib.Analysis.Normed.Operator.Embedding`.
   maps $W^{1,1}(\Omega)$ onto $L^1(\Gamma)$ and is not compact; the library assumes
   $1 < p < \infty$. See `AtkinsonHan.Chapter07.theorem_7_3_10_compact` and
   `AtkinsonHan.Chapter07.theorem_7_3_10_polygon_compact`.
-* **Theorem 7.3.11** (scope). The formal operators are traces from $W^{2,p}$ to boundary
-  $L^p$ for finite $p$. The source gives higher and fractional orders, Sobolev trace
-  targets and surjectivity.
+* **Theorem 7.3.11** (scope). The formal operators are traces from $W^{2,p}$ to boundary $L^p$ for
+  finite $p$. The source gives higher and fractional orders, Sobolev trace targets and surjectivity.
 * **Theorem 7.3.11** (generalization). The source asks $v \in C^1(\overline\Omega)$ for
   $\gamma_0 v = v|_\Gamma$; continuity on $\overline\Omega$ is enough. See
   `AtkinsonHan.Chapter07.theorem_7_3_11_trace₀_ae_eq`.
@@ -246,9 +248,9 @@ the vocabulary of `Numlib.Analysis.Normed.Operator.Embedding`.
 * **Example 7.3.16** (reading). The open subset $\Gamma_0$ of $\Gamma$ is $U \cap \Gamma$ for an
   open $U \subseteq \mathbb{R}^{d+1}$, and "$v = 0$ a.e. on $\Gamma_0$" means $\gamma v = 0$
   $\sigma$-almost everywhere on $U$. See `AtkinsonHan.Chapter07.example_7_3_16`.
-* **Example 7.3.16, constant** (correction). The estimate is for a fixed boundary portion.
-  The constant can depend on that portion as well as the domain. A constant nonzero
-  function rules out a uniform bound for boundary portions of arbitrarily small measure.
+* **Example 7.3.16, constant** (correction). The estimate is for a fixed boundary portion. The
+  constant can depend on that portion as well as the domain. A constant nonzero function rules out a
+  uniform bound for boundary portions of arbitrarily small measure.
 
 ## Not formalized
 
@@ -518,7 +520,7 @@ The source assumes a Lipschitz domain. The hypothesis is
 `IsSobolevExtensionDomainOfOrder d k p Ω`, which the bounded $C^k$ domains of Definition 7.2.1
 satisfy (`AtkinsonHan.Chapter07.isSobolevExtensionDomainOfOrder_of_definition_7_2_1`). The proof
 is Corollary 9.8 of [brezis2011functional] at every order, through the extension operator of
-`Numlib.Analysis.Sobolev.ExtensionHigher`. The order $k = 1$ is
+`Numlib.Analysis.Sobolev.Extension.ExtensionHigher`. The order $k = 1$ is
 `AtkinsonHan.Chapter07.theorem_7_3_2`.
 
 **Reading.** Higher-order smooth approximation assumes an extension operator of the corresponding
@@ -1325,17 +1327,16 @@ The source states the theorem without proof, for a Lipschitz domain. Here $\Omeg
 $C^1$ domain (`IsContDiffDomain 1 Ω`, which is Definition 7.2.1 by
 `AtkinsonHan.Chapter07.definition_7_2_1_contDiffDomain`), on which the surface measure
 `IsContDiffDomain.boundaryMeasure` and the trace operator `IsContDiffDomain.traceL` are
-constructed in `Numlib.Analysis.Sobolev.Boundary.ContDiffDomain`. The trace is Nečas's: the
-divergence theorem applied to $|v|^p w$, for a vector field $w$ transversal to $\Gamma$, gives
-$\int_\Gamma |v|^p \, d\sigma \le C \|v\|_{W^{1,p}}^p$ for $v \in C^1(\overline\Omega)$, and the
-density of $C^\infty(\overline\Omega)$ (Theorem 7.3.2) extends $\gamma$. Clause (a) uses the
-uniform approximation of a function continuous up to the boundary. Clause (c) is
-`AtkinsonHan.Chapter07.theorem_7_3_10_compact`. The range $\gamma(W^{1,p}(\Omega)) = W^{1 - 1/p,
-p}(\Gamma)$ and the space $H^{1/2}(\Gamma)$ with the norm (7.3.2) are not formalized; see the
-module documentation.
+constructed in `Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain`. The trace is
+Nečas's: the divergence theorem applied to $|v|^p w$, for a vector field $w$ transversal to
+$\Gamma$, gives $\int_\Gamma |v|^p \, d\sigma \le C \|v\|_{W^{1,p}}^p$ for
+$v \in C^1(\overline\Omega)$, and the density of $C^\infty(\overline\Omega)$ (Theorem 7.3.2)
+extends $\gamma$. Clause (a) uses the uniform approximation of a function continuous up to the
+boundary. Clause (c) is `AtkinsonHan.Chapter07.theorem_7_3_10_compact`. The range
+$\gamma(W^{1,p}(\Omega)) = W^{1 - 1/p, p}(\Gamma)$ and the space $H^{1/2}(\Gamma)$ with the norm
+(7.3.2) are not formalized; see the module documentation.
 
-**Reading.** Continuous trace and boundary identification on bounded C1 domains.
--/
+**Reading.** Continuous trace and boundary identification on bounded C1 domains. -/
 theorem theorem_7_3_10 {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤)
     (hΩ : IsContDiffDomain 1 (Ω : Set (EuclideanSpace ℝ (Fin (d + 1)))))
     (hb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (d + 1))))) :
@@ -1422,7 +1423,7 @@ the outward normal, `Triangulation.outwardNormal`, both from
 `Numlib.Analysis.Sobolev.Boundary.Polygon`. The trace $\gamma : W^{1,p}(\Omega) \to L^p(\Gamma)$
 (`Triangulation.traceL`) is glued along the boundary edges from the traces of Theorem 7.3.10 on the
 open triangles, each a bounded convex set with a transversal vector field
-(`Numlib.Analysis.Sobolev.Boundary.PolygonTrace`).
+(`Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace`).
 -/
 
 local notation "𝔼₂" => EuclideanSpace ℝ (Fin 2)
@@ -1563,7 +1564,7 @@ This is the normal derivative $\partial v / \partial\nu = \sum_i (\partial v / \
 `AtkinsonHan.Chapter07.theorem_7_3_11_mulNormalL`). By
 `AtkinsonHan.Chapter07.theorem_7_3_11_trace₁_ae_eq`, $\gamma_1 v = (\partial v /
 \partial\nu)|_\Gamma$ for $v$ with a $C^1$ representative. At $p = 2$ it is given by the same
-formula as `BoundaryData.TraceFamily.normalTrace` of `Numlib.Analysis.Sobolev.Boundary.Data`.
+formula as `BoundaryData.TraceFamily.normalTrace` of `Numlib.Analysis.Sobolev.Boundary.Trace.Data`.
 The target is $L^p(\Gamma)$ where the source has $W^{s - 1 - 1/p, p}(\Gamma)$; see
 `AtkinsonHan.Chapter07.theorem_7_3_11`.
 

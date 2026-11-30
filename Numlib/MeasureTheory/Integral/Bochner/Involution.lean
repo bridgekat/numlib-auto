@@ -5,7 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
-/-! # Pairing integrals on a finite set of incidences -/
+/-!
+# Pairing integrals on a finite set of incidences
+-/
 
 namespace MeasureTheory
 

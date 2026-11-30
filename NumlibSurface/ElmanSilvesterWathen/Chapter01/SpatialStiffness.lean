@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PoissonMatrixRayleigh
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.SpatialNodalInverse
 
-/-! # Stiffness scaling on conforming tetrahedral and brick meshes -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Stiffness scaling on conforming tetrahedral and brick meshes
+
+This module accompanies Chapter 1 of [elman2014finite]. Rayleigh and condition number bounds for a
+homogeneous spatial stiffness matrix.
+-/
 
 namespace ElmanSilvesterWathen.Chapter01
 

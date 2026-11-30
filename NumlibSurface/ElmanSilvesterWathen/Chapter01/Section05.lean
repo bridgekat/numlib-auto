@@ -5,84 +5,84 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
-import Numlib.Analysis.Sobolev.Poincare
-import Numlib.Analysis.Sobolev.Boundary.ContDiffDomain
-import Numlib.Analysis.Sobolev.Boundary.PolygonTrace
+import Numlib.Analysis.Sobolev.Inequality.Poincare
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain
+import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section04
 import Numlib.Geometry.Euclidean.TriangleShape
 import Numlib.Analysis.Matrix.OperatorNorm
-import Numlib.FiniteElement.Interpolation
+import Numlib.NumericalAnalysis.FiniteElement.Interpolation
 import Numlib.Analysis.PDE.Elliptic.Regularity
 import Mathlib.Analysis.Normed.Module.Convex
 
 /-!
-# Poisson Galerkin approximation in the energy norm
+# Elman, Silvester and Wathen, Section 1.5: Theory of errors
 
-For conforming Poisson trial and test spaces, the Galerkin error is orthogonal to the
-discrete test functions in the gradient pairing. This yields an attained best approximation
-property in the energy seminorm and the full Sobolev-norm estimate when the exact and
-discrete essential traces agree and the gradient controls the homogeneous norm.
+For conforming Poisson trial and test spaces, the Galerkin error is orthogonal to the discrete test
+functions in the gradient pairing. This yields an attained best approximation property in the energy
+seminorm and the full Sobolev-norm estimate when the exact and discrete essential traces agree and
+the gradient controls the homogeneous norm. This material accompanies Chapter 1 of
+[elman2014finite].
 
 ## Main results
 
 * Definitions 1.1 and 1.4, `ElmanSilvesterWathen.Chapter01.definition_1_1` and
   `ElmanSilvesterWathen.Chapter01.definition_1_4`, identify the $L^2$ and $H^1$ norms.
-* Lemmas 1.2 and 1.5 give the Poincaré–Friedrichs and trace estimates. Proposition 1.6
-  gives norm equivalence on the zero essential-trace space, and `weakPoisson_existsUnique`
-  gives existence and uniqueness for admissible mixed data. The trace and compact
-  inclusion used in the mixed inequality are supplied on bounded $C^1$ domains
-  and triangulated polygons without slits.
-* The remark after Lemma 1.5, `ElmanSilvesterWathen.Chapter01.noL2BoundaryTraceBound`,
-  rules out a volume $L^2$ bound for the surface trace, even on restrictions of smooth fields.
+* Lemmas 1.2 and 1.5 give the Poincaré–Friedrichs and trace estimates. Proposition 1.6 gives norm
+  equivalence on the zero essential-trace space, and `weakPoisson_existsUnique` gives existence and
+  uniqueness for admissible mixed data. The trace and compact inclusion used in the mixed inequality
+  are supplied on bounded $C^1$ domains and triangulated polygons without slits.
+* The remark after Lemma 1.5, `ElmanSilvesterWathen.Chapter01.noL2BoundaryTraceBound`, rules out a
+  volume $L^2$ bound for the surface trace, even on restrictions of smooth fields.
 * Definitions 1.8 and 1.9 record the $H^2$ norm and homogeneous $H^2$ regularity.
-* In §1.5.1, Lemma 1.11 transfers the local P₁ gradient error to the reference
-  triangle. Proposition 1.14 proves the area bounds in terms of the minimum
-  angle, and Definition 1.15 records the angle condition for a mesh family.
-* Lemma 1.12 gives reference Bramble–Hilbert and Hessian invariance. Lemma 1.13
-  gives the exact affine change of variables and the printed bound with the
-  mixed derivative counted once. The local tensor estimate gives explicit
-  angle dependence in the interpolation rate.
-* Theorem 1.10 applies the assembled P₁ gradient estimate to the Poisson
-  Galerkin solution. Proposition 1.16 gives the shape-independent meshwise
-  squared $L^2$ estimate. Both use the multi-index Hessian seminorm of the book.
-* Proposition 1.17 gives the aspect factors for the affine rectangle. Definition 1.18
-  records the uniform aspect condition, and Theorem 1.19 gives the Q₁ Galerkin
-  rate once the conforming vertex interpolant is admissible.
-* On edge-to-edge axis-aligned rectangle meshes with a certified triangular
-  refinement, shared corner data give the conforming Q₁ Sobolev space and nodal
-  equivalence. Theorem 1.19 applies to the assembled essential lift.
-* Proposition 1.22 gives the exact square transfer of the Q₂ interpolation error
-  and third-derivative seminorm. The rectangular branch of Theorem 1.21 combines
-  the tensor interpolation estimate, Sobolev summation and Galerkin orthogonality.
+* In §1.5.1, Lemma 1.11 transfers the local P₁ gradient error to the reference triangle. Proposition
+  1.14 proves the area bounds in terms of the minimum angle, and Definition 1.15 records the angle
+  condition for a mesh family.
+* Lemma 1.12 gives reference Bramble–Hilbert and Hessian invariance. Lemma 1.13 gives the exact
+  affine change of variables and the printed bound with the mixed derivative counted once. The local
+  tensor estimate gives explicit angle dependence in the interpolation rate.
+* Theorem 1.10 applies the assembled P₁ gradient estimate to the Poisson Galerkin solution.
+  Proposition 1.16 gives the shape-independent meshwise squared $L^2$ estimate. Both use the
+  multi-index Hessian seminorm of the book.
+* Proposition 1.17 gives the aspect factors for the affine rectangle. Definition 1.18 records the
+  uniform aspect condition, and Theorem 1.19 gives the Q₁ Galerkin rate once the conforming vertex
+  interpolant is admissible.
+* On edge-to-edge axis-aligned rectangle meshes with a certified triangular refinement, shared
+  corner data give the conforming Q₁ Sobolev space and nodal equivalence. Theorem 1.19 applies to
+  the assembled essential lift.
+* Proposition 1.22 gives the exact square transfer of the Q₂ interpolation error and
+  third-derivative seminorm. The rectangular branch of Theorem 1.21 combines the tensor
+  interpolation estimate, Sobolev summation and Galerkin orthogonality.
 
 ## Deviations from the source
 
-* **Lemma 1.2 and Proposition 1.6** (correction). In the mixed case the constant depends
-  on the domain and the essential boundary part. `MixedPoincareCounterexample` proves
-  failure of a uniform bound on the smooth unit disk. The enclosing-square bound
-  applies in the full Dirichlet estimate for an axis-aligned square.
-* **Definition 1.9** (reading). The regularity bound uses the homogeneous boundary
-  problem because its right-hand side depends only on the interior source.
-* **Theorem 1.10 and Proposition 1.16** (reading). Nodal values use a
-  closure-continuous representative of the $H^2$ solution. Bounded Sobolev
-  extension domains supply such a representative. For nonzero data the
-  discrete lift matches the exact solution at the designated Dirichlet nodes.
-  For homogeneous data on a selected union of boundary edges, those nodal
-  values follow from vanishing Sobolev trace.
+* **Lemma 1.2 and Proposition 1.6** (correction). In the mixed case the constant depends on the
+  domain and the essential boundary part. `MixedPoincareCounterexample` proves failure of a uniform
+  bound on the smooth unit disk. The enclosing-square bound applies in the full Dirichlet estimate
+  for an axis-aligned square.
+* **Definition 1.9** (reading). The regularity bound uses the homogeneous boundary problem because
+  its right-hand side depends only on the interior source.
+* **Theorem 1.10 and Proposition 1.16** (reading). Nodal values use a closure-continuous
+  representative of the $H^2$ solution. Bounded Sobolev extension domains supply such a
+  representative. For nonzero data the discrete lift matches the exact solution at the designated
+  Dirichlet nodes. For homogeneous data on a selected union of boundary edges, those nodal values
+  follow from vanishing Sobolev trace.
 
-* **Equations (1.79) and (1.84)** (correction). The tensor interpolant can have
-  nonzero mixed derivatives of the indicated total order. The error bound comes
-  from Bramble–Hilbert and reproduction of polynomials of the indicated total degree.
+* **Equations (1.79) and (1.84)** (correction). The tensor interpolant can have nonzero mixed
+  derivatives of the indicated total order. The error bound comes from Bramble–Hilbert and
+  reproduction of polynomials of the indicated total degree.
 
 ## Not formalized
 
-* Trace and compact inclusion for general bounded Lipschitz domains, geometric
-  verification for essential partitions that cut mesh edges, and a posteriori
-  estimates are pending.
-* Edge-to-edge rectangular assembly uses a supplied refinement and boundary certificate.
-  The higher-order construction is in `RectangularTensorAssembly`. Hanging-node constraints
-  and general bilinear-mapped quadrilaterals are pending. The higher-order triangular branch
-  of Theorem 1.21 is in `TriangularPolynomialError`.
+* Trace and compact inclusion for general bounded Lipschitz domains, geometric verification for
+  essential partitions that cut mesh edges, and a posteriori estimates are pending.
+* Edge-to-edge rectangular assembly uses a supplied refinement and boundary certificate. The
+  higher-order construction is in `RectangularTensorAssembly`. Hanging-node constraints and general
+  bilinear-mapped quadrilaterals are pending. The higher-order triangular branch of Theorem 1.21 is
+  in `TriangularPolynomialError`.
+
+* **Theorem 1.24 and Remark 1.28, general estimator bounds.** Reliability and efficiency beyond the
+  formalized mesh classes require shape-uniform patch interpolation and trace liftings.
 -/
 
 open MeasureTheory Set TopologicalSpace
@@ -838,10 +838,12 @@ noncomputable def poissonTriangleArea (T : Cell) : ℝ :=
 noncomputable def poissonTriangleMinAngle (T : Cell) : ℝ :=
   Finset.univ.inf' Finset.univ_nonempty T.triangleAngle
 
+/-- The minimum angle of a triangle is at most each of its three angles. -/
 theorem poissonTriangleMinAngle_le (T : Cell) (i : Fin 3) :
     poissonTriangleMinAngle T ≤ T.triangleAngle i :=
   Finset.inf'_le _ (Finset.mem_univ i)
 
+/-- The minimum angle of a triangle equals one of its vertex angles. -/
 theorem poissonTriangleMinAngle_attained (T : Cell) :
     ∃ i, poissonTriangleMinAngle T = T.triangleAngle i := by
   obtain ⟨i, _, hi⟩ := Finset.exists_mem_eq_inf' (s := Finset.univ)
@@ -897,11 +899,13 @@ theorem poissonTriangle_area_sine (T : Cell) (i : Fin 3) :
   fin_cases i <;>
     simp [PiLp.sub_apply] <;> ring
 
+/-- Every nondegenerate triangle has positive area. -/
 theorem poissonTriangleArea_pos (T : Cell) : 0 < poissonTriangleArea T := by
   have hdet := triangle_det_ne_zero' _ _ _
     ((triangle_affineIndependent_iff T.points).mp T.independent)
   linarith [abs_pos.mpr hdet, triangle_area_det T]
 
+/-- Every angle in a nondegenerate triangle, including its minimum angle, is positive. -/
 theorem poissonTriangleMinAngle_pos (T : Cell) : 0 < poissonTriangleMinAngle T := by
   obtain ⟨i, hi⟩ := poissonTriangleMinAngle_attained T
   rw [hi]
@@ -912,6 +916,7 @@ theorem poissonTriangleMinAngle_pos (T : Cell) : 0 < poissonTriangleMinAngle T :
   rw [hz, Real.sin_zero, zero_mul] at ha
   linarith [poissonTriangleArea_pos T]
 
+/-- The minimum angle of a triangle is at most one third of $π$. -/
 theorem poissonTriangleMinAngle_le_pi_div_three (T : Cell) :
     poissonTriangleMinAngle T ≤ π / 3 := by
   linarith [poissonTriangleMinAngle_le T 0, poissonTriangleMinAngle_le T 1,
@@ -1407,6 +1412,7 @@ theorem poissonP1Interpolant_apply_node {D : Opens Plane} (𝒯 : Triangulation 
     𝒯.polySpaceRep 2 (poissonP1Interpolant 𝒯 u) i.val = u i.val :=
   congrFun ((globalSimplicialNodalSpaces (conformingTriangleP1 𝒯)).apply_symm_apply _) i
 
+/-- The open simplex of a triangulation cell equals that cell’s designated open set. -/
 @[simp]
 theorem poissonTriangleOpen_simplex {D : Opens Plane} (𝒯 : Triangulation D) (T : 𝒯.elems) :
     poissonTriangleOpen (poissonTriangleSimplex 𝒯 T) = 𝒯.Kopens T := rfl
@@ -1626,6 +1632,7 @@ noncomputable def poissonTopDerivativeSq {D : Opens Plane} {m : ℕ}
     (u : SobolevEuclidean 2 m 2 D) : ℝ :=
   ∑ α : MultiIndexEq (Fin 2) m, ‖topDeriv u α‖ ^ 2
 
+/-- The squared top-order derivative quantity of a Sobolev function is nonnegative. -/
 theorem poissonTopDerivativeSq_nonneg {D : Opens Plane} {m : ℕ}
     (u : SobolevEuclidean 2 m 2 D) : 0 ≤ poissonTopDerivativeSq u :=
   Finset.sum_nonneg fun _ _ => sq_nonneg _
@@ -1942,6 +1949,7 @@ def poissonP1EssentialEdges {D : Opens Plane} (𝒯 : Triangulation D)
     (edges : Finset (𝒯.elems × Fin 3)) : Set Plane :=
   triangleEssentialEdgeUnion 𝒯 edges
 
+/-- A finite union of selected triangular cell edges is measurable. -/
 theorem measurableSet_poissonP1EssentialEdges {D : Opens Plane} (𝒯 : Triangulation D)
     (edges : Finset (𝒯.elems × Fin 3)) : MeasurableSet (poissonP1EssentialEdges 𝒯 edges) :=
   measurableSet_triangleEssentialEdgeUnion 𝒯 edges
@@ -2387,6 +2395,7 @@ noncomputable def PoissonRectangle.size (T : PoissonRectangle) : ℝ := max T.wi
 noncomputable def PoissonRectangle.aspect (T : PoissonRectangle) : ℝ :=
   max (T.width / T.height) (T.height / T.width)
 
+/-- The aspect ratio of a rectangle is at least one. -/
 theorem PoissonRectangle.one_le_aspect (T : PoissonRectangle) : 1 ≤ T.aspect := by
   rcases le_total T.width T.height with h | h
   · exact ((le_div_iff₀ T.width_pos).2 (by simpa using h)).trans (le_max_right _ _)
@@ -2417,10 +2426,13 @@ private theorem rectangleJacobian_unit (T : PoissonRectangle) : IsUnit (rectangl
 noncomputable def PoissonRectangle.linearPart (T : PoissonRectangle) : Plane ≃L[ℝ] Plane :=
   Matrix.lpEquiv 2 (rectangleJacobian_unit T)
 
+/-- The rectangle linear map sends each reference coordinate to the corresponding scaled
+physical coordinate. -/
 theorem PoissonRectangle.linearPart_apply (T : PoissonRectangle) (x : Plane) (i : Fin 2) :
     T.linearPart x i = (![T.width / 2, T.height / 2] : Fin 2 → ℝ) i * x i := by
   simp [PoissonRectangle.linearPart, rectangleJacobian, Matrix.mulVec_diagonal]
 
+/-- The determinant of the rectangle linear part is the product of its side lengths. -/
 theorem rectangle_linearPart_det (T : PoissonRectangle) :
     LinearMap.det (T.linearPart : Plane →ₗ[ℝ] Plane) = T.width / 2 * (T.height / 2) := by
   rw [← rectangleJacobian_det]
@@ -2430,6 +2442,7 @@ theorem rectangle_linearPart_det (T : PoissonRectangle) :
       Matrix.mulVec_diagonal]
   rw [← he, Matrix.toEuclideanLin_eq_toLin_orthonormal, LinearMap.det_toLin]
 
+/-- The rectangle is the image of the reference square under its affine map. -/
 theorem PoissonRectangle.image_ref (T : PoissonRectangle) :
     (fun x => T.linearPart x + T.center) '' (poissonReferenceSquare : Set Plane) = T.cell := by
   have hx := T.width_pos
@@ -2454,6 +2467,7 @@ theorem PoissonRectangle.image_ref (T : PoissonRectangle) :
     have he : T.linearPart y + T.center = x := by simp [y]
     exact ⟨y, (hm y).1 (he ▸ hx), he⟩
 
+/-- The operator norm of the rectangle linear part is bounded by its longer side. -/
 theorem rectangle_norm_le (T : PoissonRectangle) :
     ‖(T.linearPart : Plane →L[ℝ] Plane)‖ ≤ T.size / 2 := by
   have hx := T.width_pos
@@ -2467,6 +2481,8 @@ theorem rectangle_norm_le (T : PoissonRectangle) :
   · simpa [PoissonRectangle.size, Real.norm_eq_abs, abs_of_pos hy, abs_of_pos (show 0 < T.height / 2 by positivity)] using
       (div_le_div_of_nonneg_right (le_max_right T.width T.height) (by norm_num : 0 ≤ (2 : ℝ)))
 
+/-- The inverse rectangle map has operator norm bounded by the reciprocal of its shorter
+side. -/
 theorem rectangle_norm_symm_le (T : PoissonRectangle) :
     ‖(T.linearPart.symm : Plane →L[ℝ] Plane)‖ ≤ max (2 / T.width) (2 / T.height) := by
   have hx := T.width_pos
@@ -2492,6 +2508,7 @@ theorem rectangle_norm_symm_le (T : PoissonRectangle) :
     rw [Real.norm_eq_abs, abs_of_pos (by positivity)]
     exact le_max_right _ _
 
+/-- The rectangle aspect ratio is the product of the two directional scaling factors. -/
 theorem rectangle_aspect_factors (T : PoissonRectangle) :
     (max (2 / T.width) (2 / T.height)) ^ 2 * (T.width / 2 * (T.height / 2)) = T.aspect ∧
     (T.size / 2) ^ 4 / (T.width / 2 * (T.height / 2)) = T.size ^ 2 / 4 * T.aspect := by
@@ -2546,7 +2563,8 @@ private theorem referenceSquare_preconnected : IsPreconnected (poissonReferenceS
   rw [he]
   exact ((h 0).inter (h 1)).isPreconnected
 
-/-- Cartesian coordinates in the closed reference interval determine a point of the closed square. -/
+/-- Cartesian coordinates in the closed reference interval determine a point of the closed square.
+-/
 theorem referenceSquare_mem_closure {x : Plane}
     (hx : ∀ i : Fin 2, x i ∈ Icc (-1 : ℝ) 1) : x ∈ closure (poissonReferenceSquare : Set Plane) := by
   have ht : (1 : ℝ) ∈ closure (Ioo (0 : ℝ) 1) := by rw [closure_Ioo (by norm_num)]; simp
@@ -2572,11 +2590,13 @@ noncomputable def poissonReferenceTensor {k : ℕ} (axis : Fin (k + 1) → ℝ)
     (u : Plane → ℝ) : Plane → ℝ :=
   nodalInterp (poissonReferenceTensorNode axis) (fun i x => TensorLagrange.shape axis i (fun j => x j)) u
 
+/-- At a reference tensor node, the tensor interpolant equals the assigned nodal value. -/
 theorem poissonReferenceTensor_apply_node {k : ℕ} {axis : Fin (k + 1) → ℝ}
     (haxis : Function.Injective axis) (u : Plane → ℝ) (i : Fin 2 → Fin (k + 1)) :
     poissonReferenceTensor axis u (poissonReferenceTensorNode axis i) = u (poissonReferenceTensorNode axis i) := by
   exact (TensorLagrange.isNodalBasis haxis).nodalInterp_apply_node (u ∘ WithLp.toLp 2) i
 
+/-- Each reference tensor shape function is smooth. -/
 theorem referenceTensorShape_contDiff {k : ℕ} (axis : Fin (k + 1) → ℝ)
     (i : Fin 2 → Fin (k + 1)) (n : ℕ∞ω) :
     ContDiff ℝ n (fun x : Plane => TensorLagrange.shape axis i (fun j => x j)) := by
@@ -2664,6 +2684,8 @@ noncomputable def PoissonRectangle.tensorInterpolate (T : PoissonRectangle)
     {k : ℕ} (axis : Fin (k + 1) → ℝ) (u : Plane → ℝ) : Plane → ℝ :=
   poissonReferenceTensor axis (T.pullback u) ∘ fun y => T.linearPart.symm (y - T.center)
 
+/-- Pulling the physical tensor interpolant back to the reference square gives the reference
+tensor interpolant of the pulled-back data. -/
 theorem PoissonRectangle.pullback_tensorInterpolate (T : PoissonRectangle)
     {k : ℕ} (axis : Fin (k + 1) → ℝ) (u : Plane → ℝ) :
     T.pullback (T.tensorInterpolate axis u) = poissonReferenceTensor axis (T.pullback u) := by
@@ -2722,10 +2744,12 @@ noncomputable def PoissonRectangle.interpolate (T : PoissonRectangle) (u : Plane
     Plane → ℝ :=
   T.tensorInterpolate q1Axis u
 
+/-- The rectangle interpolant commutes with pullback to reference coordinates. -/
 theorem PoissonRectangle.pullback_interpolate (T : PoissonRectangle) (u : Plane → ℝ) :
     T.pullback (T.interpolate u) = poissonReferenceTensor q1Axis (T.pullback u) :=
   T.pullback_tensorInterpolate q1Axis u
 
+/-- The rectangle interpolant takes the prescribed value at every vertex. -/
 theorem PoissonRectangle.interpolate_apply_vertex (T : PoissonRectangle) (u : Plane → ℝ)
     (i : Fin 2 → Fin 2) :
     T.interpolate u (T.linearPart (poissonReferenceTensorNode q1Axis i) + T.center) =
@@ -3180,6 +3204,8 @@ noncomputable def PoissonRectangle.sobolevPullback (T : PoissonRectangle) {m : �
     (u : SobolevEuclidean 2 m 2 T.cell) : SobolevEuclidean 2 m 2 poissonReferenceSquare :=
   (rectangle_exists_sobolevPullback T u).choose
 
+/-- The function representative of a Sobolev pullback agrees almost everywhere with
+composition by the rectangle map. -/
 theorem PoissonRectangle.fn_sobolevPullback (T : PoissonRectangle) {m : ℕ}
     (u : SobolevEuclidean 2 m 2 T.cell) :
     fn (T.sobolevPullback u) =ᵐ[volume.restrict (poissonReferenceSquare : Set Plane)]
@@ -3329,6 +3355,8 @@ noncomputable def PoissonRectangle.h2Pullback (T : PoissonRectangle)
     (u : SobolevEuclidean 2 2 2 T.cell) : SobolevEuclidean 2 2 2 poissonReferenceSquare :=
   T.sobolevPullback u
 
+/-- The function representative of an $H^2$ pullback agrees almost everywhere with
+composition by the rectangle map. -/
 theorem PoissonRectangle.fn_h2Pullback (T : PoissonRectangle)
     (u : SobolevEuclidean 2 2 2 T.cell) :
     fn (T.h2Pullback u) =ᵐ[volume.restrict (poissonReferenceSquare : Set Plane)] T.pullback (fn u) :=
@@ -3686,12 +3714,14 @@ noncomputable def vertex (T : PoissonRectangle) (i : Fin 4) : Plane :=
 larger endpoint. This fixes the same orientation on each side of a shared edge. -/
 def edgeStart : Fin 4 → Fin 4 := ![0, 1, 3, 0]
 
+/-- The terminal vertex of an oriented rectangle edge is the next vertex in cyclic order. -/
 def edgeEnd : Fin 4 → Fin 4 := ![1, 2, 2, 3]
 
 /-- The closed interval between the two physical endpoints of a rectangle side. -/
 noncomputable def edge (T : PoissonRectangle) (e : Fin 4) : Set Plane :=
   segment ℝ (T.vertex (edgeStart e)) (T.vertex (edgeEnd e))
 
+/-- The piecewise Q1 interpolant at a mesh vertex equals the assigned nodal value. -/
 theorem interpolate_vertex (T : PoissonRectangle) (u : Plane → ℝ) (i : Fin 4) :
     T.interpolate u (T.vertex i) = u (T.vertex i) :=
   T.interpolate_apply_vertex u (quadrilateralVertexIndex i)
@@ -3793,6 +3823,7 @@ theorem mappedTensorNode_mem_closure_cell (T : PoissonRectangle) {k : ℕ}
       closure (T.cell : Set Plane) :=
   T.mapsTo_closedCell (referenceSquare_mem_closure (fun j => haxis (i j)))
 
+/-- Every vertex of a cell belongs to its closure. -/
 theorem vertex_mem_closure_cell (T : PoissonRectangle) (i : Fin 4) :
     T.vertex i ∈ closure (T.cell : Set Plane) := by
   apply T.mapsTo_closedCell
@@ -3802,6 +3833,7 @@ theorem vertex_mem_closure_cell (T : PoissonRectangle) (i : Fin 4) :
   generalize quadrilateralVertexIndex i j = k
   fin_cases k <;> norm_num [q1Axis]
 
+/-- Every edge of a cell is contained in the cell closure. -/
 theorem edge_subset_closure_cell (T : PoissonRectangle) (e : Fin 4) :
     T.edge e ⊆ closure (T.cell : Set Plane) := by
   intro x hx
@@ -3874,6 +3906,7 @@ private theorem compatible (u : Plane → ℝ) :
 noncomputable def glued (u : Plane → ℝ) : Plane → ℝ :=
   M.triangulation.glue (fun t => (M.cells (M.owner t)).interpolate u)
 
+/-- On each cell, the glued interpolant agrees with that cell’s local Q1 interpolant. -/
 theorem glued_on_cell (u : Plane → ℝ) (i : I) :
     Set.EqOn (M.glued u) ((M.cells i).interpolate u) (closure ((M.cells i).cell : Set Plane)) := by
   intro x hx
@@ -3881,6 +3914,7 @@ theorem glued_on_cell (u : Plane → ℝ) (i : I) :
   exact (M.triangulation.glue_eq_of_mem_closedK (M.compatible u) t hxt).trans
     (congrArg (fun j => (M.cells j).interpolate u x) ht)
 
+/-- The globally glued Q1 interpolant is continuous on the closed mesh domain. -/
 theorem continuousOn_glued (u : Plane → ℝ) :
     ContinuousOn (M.glued u) (closure (D : Set Plane)) :=
   M.triangulation.continuousOn_glue (M.compatible u)
@@ -3896,10 +3930,14 @@ private theorem exists_q1Interp (u : Plane → ℝ) :
 noncomputable def q1Interp (u : Plane → ℝ) : SobolevEuclidean 2 1 2 D :=
   (M.exists_q1Interp u).choose
 
+/-- The function representative of the Q1 interpolant agrees almost everywhere with the
+glued interpolant. -/
 theorem fn_q1Interp (u : Plane → ℝ) :
     fn (M.q1Interp u) =ᵐ[volume.restrict (D : Set Plane)] M.glued u :=
   (M.exists_q1Interp u).choose_spec
 
+/-- On a cell, the Q1 interpolant representative agrees almost everywhere with its local
+polynomial. -/
 theorem fn_q1Interp_on_cell (u : Plane → ℝ) (i : I) :
     fn (M.q1Interp u) =ᵐ[volume.restrict ((M.cells i).cell : Set Plane)]
       (M.cells i).interpolate u := by
@@ -3935,12 +3973,14 @@ noncomputable def q1InterpLinear : (Plane → ℝ) →ₗ[ℝ] SobolevEuclidean 
 /-- The conforming rectangular Q₁ carrier, obtained from the common vertex data. -/
 noncomputable def q1Space : Submodule ℝ (SobolevEuclidean 2 1 2 D) := M.q1InterpLinear.range
 
+/-- The glued Q1 interpolant belongs to the conforming Q1 finite element space. -/
 theorem q1Interp_mem (u : Plane → ℝ) : M.q1Interp u ∈ M.q1Space := ⟨u, rfl⟩
 
 end PoissonRectangleQ1Mesh
 
 namespace PoissonRectangle
 
+/-- Assignments agreeing at every mesh vertex produce the same interpolant. -/
 theorem interpolate_congr_vertices (T : PoissonRectangle) {u v : Plane → ℝ}
     (h : ∀ i, u (T.vertex i) = v (T.vertex i)) :
     T.interpolate u = T.interpolate v := by
@@ -3961,16 +4001,20 @@ variable {D : Opens Plane} {I : Type*} (M : PoissonRectangleQ1Mesh D I)
 noncomputable def vertexSet : Set Plane :=
   Set.range (fun p : I × Fin 4 => (M.cells p.1).vertex p.2)
 
+/-- The subtype of physical mesh vertices. -/
 abbrev Vertex := {x : Plane // x ∈ M.vertexSet}
 
+/-- The mesh vertex subtype is finite when the cell index type is finite. -/
 @[instance_reducible] noncomputable def vertexFintype [Finite I] : Fintype M.Vertex :=
   (Set.finite_range (fun p : I × Fin 4 => (M.cells p.1).vertex p.2)).fintype
 
+/-- The glued interpolant at a mesh vertex equals the value assigned there. -/
 theorem glued_vertex (u : Plane → ℝ) (i : I) (j : Fin 4) :
     M.glued u ((M.cells i).vertex j) = u ((M.cells i).vertex j) :=
   (M.glued_on_cell u i ((M.cells i).vertex_mem_closure_cell j)).trans
     ((M.cells i).interpolate_vertex u j)
 
+/-- Two nodal assignments equal on all vertices yield equal Q1 finite element elements. -/
 theorem q1Interp_congr_vertices {u v : Plane → ℝ} (h : Set.EqOn u v M.vertexSet) :
     M.q1Interp u = M.q1Interp v := by
   have hg : M.glued u = M.glued v := by
@@ -4052,6 +4096,7 @@ variable {D : Opens Plane} {I : Type*} (M : PoissonRectangleQ1Mesh D I)
 noncomputable def essentialSides (sides : Finset (I × Fin 4)) : Set Plane :=
   ⋃ e ∈ sides, (M.cells e.1).edge e.2
 
+/-- The union of selected mesh sides is measurable. -/
 theorem measurableSet_essentialSides (sides : Finset (I × Fin 4)) :
     MeasurableSet (M.essentialSides sides) :=
   MeasurableSet.biUnion sides.countable_toSet fun _ _ => measurableSet_segment _ _
@@ -4072,6 +4117,8 @@ noncomputable def q1TestSpace {B : BoundaryData D} (tr : B.TraceFamily)
 boundary datum. Its essential trace depends only on the selected endpoint data. -/
 noncomputable def q1EssentialLift (g : Plane → ℝ) : SobolevEuclidean 2 1 2 D := M.q1Interp g
 
+/-- Interpolants from data agreeing on selected side vertices have equal traces on those
+sides. -/
 theorem q1Interp_trace_eq_of_agree {B : BoundaryData D} (tr : B.TraceFamily)
     (sides : Finset (I × Fin 4)) {u v : Plane → ℝ}
     (huv : M.AgreeOnSideVertices sides u v) :
@@ -4195,6 +4242,7 @@ noncomputable def meshSize {D : Opens Plane} {I : Type*} [Fintype I] [Nonempty I
     (M : PoissonRectangleQ1Mesh D I) : ℝ :=
   Finset.univ.sup' Finset.univ_nonempty (fun i => (M.cells i).size)
 
+/-- The diameter of each cell is bounded by the mesh size. -/
 theorem size_le_meshSize {D : Opens Plane} {I : Type*} [Fintype I] [Nonempty I]
     (M : PoissonRectangleQ1Mesh D I) (i : I) : (M.cells i).size ≤ M.meshSize :=
   Finset.le_sup' (fun j => (M.cells j).size) (Finset.mem_univ i)

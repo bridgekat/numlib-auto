@@ -28,8 +28,9 @@ The last part, Section 11.6.4, treats absolute stability: the region $\mathcal{A
 method is the set of $z = h\lambda$ for which all roots of $\Pi$ lie in the open unit disc. The
 module defines A-stability and $\vartheta$-stability, proves the explicit clause of Property 11.2,
 describes the region $\mathcal{A}^*$ of Remark 11.3, and defines relative stability (11.66). The
-proofs specialize the backbone module `Numlib.ODE.Multistep` at $E = \mathbb{R}$, and at
-$E = \mathbb{C}$ for the test problem, with `Numlib.Analysis.LinearRecurrence` for Lemma 11.3.
+proofs specialize the backbone module `Numlib.NumericalAnalysis.ODE.Multistep` at $E = \mathbb{R}$,
+and at $E = \mathbb{C}$ for the test problem, with `Numlib.Analysis.LinearRecurrence` for Lemma
+11.3.
 
 ## Main definitions
 
@@ -114,22 +115,22 @@ $E = \mathbb{C}$ for the test problem, with `Numlib.Analysis.LinearRecurrence` f
 
 ## Deviations from the source
 
-* **Theorem 11.3** (reading). The consistency and order equivalences concern all sufficiently
-  smooth curves. For a single exact curve such as $y=0$, a residual can vanish without the
-  coefficient conditions.
+* **Theorem 11.3** (reading). The consistency and order equivalences concern all sufficiently smooth
+  curves. For a single exact curve such as $y=0$, a residual can vanish without the coefficient
+  conditions.
 * **Equations (11.54)–(11.57) and Definition 11.12** (reading). The normalized recurrence in
   `equation_11_54` requires $1-h\lambda b_{-1}\ne 0$. The strong root condition permits $1$ as a
-  boundary root but does not assert its existence unless consistency supplies it. The absolute
-  root condition quantifies over positive steps.
-* **Definition 11.13, Lemma 11.3 and equation (11.65)** (reading). Stability compares orbits
-  with arbitrary initial data and does not prescribe how the unperturbed startup values were
-  obtained. The recurrence bound in Lemma 11.3 also allows a vanishing constant coefficient and
-  is stated over both $\mathbb R$ and $\mathbb C$. The estimate (11.65) keeps a uniform constant
-  existential and takes uniform bounds on the startup and forcing errors over the horizon.
-* **Theorem 11.5 and Corollary 11.1** (reading). The convergence bound is a modulus that tends
-  to zero jointly with step size and startup error. It quantifies over uniformly Lipschitz
-  fields, and Corollary 11.1 imposes continuity of the field along the solution curve. The order
-  bound gives a constant times the sum of the startup error and $h^q$.
+  boundary root but does not assert its existence unless consistency supplies it. The absolute root
+  condition quantifies over positive steps.
+* **Definition 11.13, Lemma 11.3 and equation (11.65)** (reading). Stability compares orbits with
+  arbitrary initial data and does not prescribe how the unperturbed startup values were obtained.
+  The recurrence bound in Lemma 11.3 also allows a vanishing constant coefficient and is stated over
+  both $\mathbb R$ and $\mathbb C$. The estimate (11.65) keeps a uniform constant existential and
+  takes uniform bounds on the startup and forcing errors over the horizon.
+* **Theorem 11.5 and Corollary 11.1** (reading). The convergence bound is a modulus that tends to
+  zero jointly with step size and startup error. It quantifies over uniformly Lipschitz fields, and
+  Corollary 11.1 imposes continuity of the field along the solution curve. The order bound gives a
+  constant times the sum of the startup error and $h^q$.
 * **Section 11.6.4, absolute and angular stability and Property 11.2** (reading). The absolute
   stability region excludes a zero leading coefficient and asks for decay of all orbits.
   `thetaStable` describes the sector by $|\arg(-z)|<\vartheta$ and accepts all real angles. The

@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Projection.ObliqueProjection
-import Numlib.Variational.Forms
-import Numlib.Variational.Galerkin
+import Numlib.Analysis.Variational.Forms.Basic
+import Numlib.Analysis.Variational.Galerkin.Basic
 import NumlibSurface.AtkinsonHan.Chapter08.Section07
 
 /-!
@@ -19,7 +19,7 @@ constant $\alpha_N > 0$, Babuška's theorem (Theorem 9.2.1) gives a unique $u_N$
 (9.2.7) $$\|u - u_N\| \le \Big(1 + \frac{M}{\alpha_N}\Big) \inf_{w_N \in U_N} \|u - w_N\|.$$ Remark
 9.2.2 improves the constant to $M / \alpha_N$ (Xu and Zikatanov), and Corollary 9.2.3 gives
 convergence under the uniform inf–sup condition (9.2.13). The proofs specialize
-`IsPetrovGalerkinSolution` of `Numlib.Variational.Galerkin`.
+`IsPetrovGalerkinSolution` of `Numlib.Analysis.Variational.Galerkin.Basic`.
 
 ## Main definitions
 

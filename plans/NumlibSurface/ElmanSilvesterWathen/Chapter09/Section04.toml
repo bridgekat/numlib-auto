@@ -61,28 +61,6 @@ id = 'stokesVankaSweep_error'
 source = 'elman2014finite, Chapter 9, discussion following (9.79), Stokes case'
 
 [[node]]
-id = 'stokesVankaMultigrid_meshUniformContraction'
-kind = 'theorem'
-desc = '''
-On the physical dyadic square, choose one mean-zero Q₁ pressure vertex
-coordinate and the free Q₂ velocity coordinates coupled to its divergence row.
-Each selected velocity node shares a physical cell with that pressure vertex.
-On the stable Taylor–Hood levels every patch is invertible, and unit damping
-clears its local residual. The local pressure Schur pivot is bounded above by
-the full Schur diagonal and below by the squared coupling divided by the
-viscous diagonal of any selected velocity coordinate. On the square hierarchy
-the exact cell-center test bounds the pivot below by five times the squared
-cell width divided by 576 for every pressure vertex. Physical mixed
-prolongations, the coarse solve, and mesh-uniform smoothing and coarse
-approximation estimates remain open.
-'''
-deps = ["stokesVankaSweep_error", "stokesVankaRowPatch_residual_zero",
-        "poissonSquareVankaStokesPatch_isUnit", "poissonSquareVankaStokesPatch_incidentCell",
-        "stokesVankaRowSchur_le", "stokesVankaRowSchur_ge_entry",
-        "poissonSquareVankaStokesPatch_pivot_lower"]
-source = 'elman2014finite, Chapter 9, discussion following (9.79)'
-
-[[node]]
 id = 'stokesVankaStep_eq_of_not_isUnit'
 source = 'elman2014finite, Chapter 9, discussion following (9.79)'
 
@@ -121,29 +99,3 @@ source = 'elman2014finite, projection discussion following (9.81)'
 [[node]]
 id = 'navierStokesFractionalStepVelocity_eq_projection'
 source = 'elman2014finite, projection discussion following (9.81)'
-
-[[node]]
-id = 'augmentedNavierStokes_augmentedVelocity_meshUniform'
-kind = 'theorem'
-desc = '''
-On the physical dyadic unit square, exact nodal identification compares the
-homogeneous Q₂ velocity stiffness to two scalar Q₁ V-cycles on the refined
-grid. This gives a mesh-uniform weighted GMRES rate for the augmented Oseen
-velocity block with exact pressure mass, fixed viscosity and augmentation,
-and bounded solenoidal Sobolev winds. Retaining the same grad–div term in
-the auxiliary metric gives a rate independent of the augmentation parameter.
-The corrected inverse applies the refined V-cycle and one SPD auxiliary
-pressure solve. On the same physical square hierarchy the shifted pressure
-matrix has a common mass-preconditioned CG rate independent of the shift
-γ/ν, the initial grid count and the refinement level. The corrected
-velocity rate depends on the relative wind bound.
-The Schöberl transfer and smoother analysis and broader physical mesh
-families remain open.
-'''
-source = 'elman2014finite, discussion of Benzi–Olshanskii after (9.80)'
-deps = ['fittedTaylorHoodOseenVelocity', 'poissonSquareQ2NodalVelocityStiffness',
-        'poissonSquareQ2VelocityVCycle_bounds', 'poissonSquareQ2AugmentedOseenVelocity_gmres',
-        'augmentedVelocity_metricInverse', 'poissonSquareQ2AugmentedOseen_auxiliaryPressure_pcg']
-
-# The aligned-grid periodic estimate is in PeriodicDistributiveRelaxation.toml.
-# The homogeneous-trace interval obstruction is in DirichletDistributiveRelaxation.toml.

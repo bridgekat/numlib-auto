@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.MMatrix
-import Numlib.LinearAlgebra.Matrix.PerronFrobenius
-import Numlib.Stationary.Splitting
+import Numlib.LinearAlgebra.Matrix.Special.MMatrix
+import Numlib.LinearAlgebra.Matrix.Spectrum.PerronFrobenius
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting
 import NumlibSurface.SaadSparse.Common
 
 /-!
@@ -24,8 +24,10 @@ $B \ge 0$, $\rho(B) < 1$ if and only if $I - B$ is nonsingular with $(I - B)^{-1
 with positive diagonal and nonpositive off-diagonal entries is an M-matrix exactly when its Jacobi
 iteration matrix $I - D^{-1} A$ has spectral radius less than $1$; and an M-matrix stays an M-matrix
 when its entries increase and its off-diagonal entries stay nonpositive. The proofs specialize the
-backbone modules `Numlib.LinearAlgebra.Matrix.Order`, `Numlib.LinearAlgebra.Matrix.PerronFrobenius`,
-`Numlib.LinearAlgebra.Matrix.MMatrix` and `Numlib.Stationary.Splitting`.
+backbone modules `Numlib.LinearAlgebra.Matrix.Order`,
+`Numlib.LinearAlgebra.Matrix.Spectrum.PerronFrobenius`,
+`Numlib.LinearAlgebra.Matrix.Special.MMatrix` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting`.
 
 ## Main definitions
 
@@ -75,9 +77,9 @@ backbone modules `Numlib.LinearAlgebra.Matrix.Order`, `Numlib.LinearAlgebra.Matr
 
 ## Implementation notes
 
-* Definition 1.30 is `Matrix.IsMMatrix` of `Numlib.LinearAlgebra.Matrix.MMatrix`, which has only the
-  clauses (2)–(4) of the book. Clause (1) follows from them; this is Theorem 1.32 of the book,
-  `Matrix.IsMMatrix.diag_pos`.
+* Definition 1.30 is `Matrix.IsMMatrix` of `Numlib.LinearAlgebra.Matrix.Special.MMatrix`, which has
+  only the clauses (2)–(4) of the book. Clause (1) follows from them; this is Theorem 1.32 of the
+  book, `Matrix.IsMMatrix.diag_pos`.
 * Theorem 1.25 calls the Perron eigenvalue *simple*, and both readings of the word are proved:
   `SaadSparse.Chapter01.theorem_1_25_simple` states that the eigenspace has dimension one, and
   `SaadSparse.Chapter01.theorem_1_25_algSimple` states that $\rho(A)$ is a simple root of the
@@ -85,7 +87,8 @@ backbone modules `Numlib.LinearAlgebra.Matrix.Order`, `Numlib.LinearAlgebra.Matr
   adds the positivity of $\rho(A)$ for $n \ge 2$, which the book does not state.
 * Theorems 1.31–1.33 write the Jacobi iteration matrix out as $I - D^{-1} A$.
   `SaadSparse.Chapter01.theorem_1_31_jacobi` identifies it with the iteration operator of the Jacobi
-  splitting of `Numlib.Stationary.Splitting`, which is the form that §4.1 uses.
+  splitting of `Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting`, which is the form that
+  §4.1 uses.
 
 ## Deviations from the source
 
@@ -99,10 +102,10 @@ backbone modules `Numlib.LinearAlgebra.Matrix.Order`, `Numlib.LinearAlgebra.Matr
 
 ## Not formalized
 
-* **Definition 1.23, strict positivity and negativity.** The declaration gives the weak order
-  and the corresponding weak sign conditions.
-* **Problem P-1.28, the entrywise comparison of the Gram matrices.** The surface states the
-  norm comparison.
+* **Definition 1.23, strict positivity and negativity.** The declaration gives the weak order and
+  the corresponding weak sign conditions.
+* **Problem P-1.28, the entrywise comparison of the Gram matrices.** The surface states the norm
+  comparison.
 * **Equation (1.47).** The Neumann series identity is available as
   `Matrix.hasSum_pow_inv_one_sub_of_complexSpectralRadius_lt_one`.
 * **Problem P-1.33.** The problem asks whether clause (4) of Definition 1.30, the nonnegativity of
@@ -165,9 +168,10 @@ entrywise order:
 The norm $\|\cdot\|_\infty$, the maximum absolute row sum, is the scoped instance
 `Matrix.Norms.Operator`, and $\|A\|_1$, the maximum absolute column sum, is written as
 $\|A^T\|_\infty$. Every clause restates a result of `Numlib.LinearAlgebra.Matrix.Order` or
-`Numlib.LinearAlgebra.Matrix.PerronFrobenius`, except clause 4, which has a one-line proof. The
-$2$-norm form of clause 5 is Problem P-1.28, `SaadSparse.Chapter01.problem_1_28`, stated
-separately because the Euclidean operator norm is a different scoped instance on the same type. -/
+`Numlib.LinearAlgebra.Matrix.Spectrum.PerronFrobenius`, except clause 4, which has a one-line
+proof. The $2$-norm form of clause 5 is Problem P-1.28, `SaadSparse.Chapter01.problem_1_28`,
+stated separately because the Euclidean operator norm is a different scoped instance on the same
+type. -/
 theorem proposition_1_24 :
     (∀ A : Matrix (Fin n) (Fin n) ℝ, A ≤ₑ A) ∧
       (∀ A B : Matrix (Fin n) (Fin n) ℝ, A ≤ₑ B → B ≤ₑ A → A = B) ∧
@@ -196,7 +200,7 @@ the norm conclusion. This declaration gives the norm conclusion.
 
 This is the $2$-norm form of clause 5 of Proposition 1.24. The norm is the scoped instance
 `Matrix.Norms.L2Operator`, and the proof is `Matrix.EntrywiseLE.l2_opNorm_le` of
-`Numlib.LinearAlgebra.Matrix.PerronFrobenius`. -/
+`Numlib.LinearAlgebra.Matrix.Spectrum.PerronFrobenius`. -/
 theorem problem_1_28 {A B : Matrix (Fin n) (Fin n) ℝ} (hA : A.EntrywiseNonneg) (hAB : A ≤ₑ B) :
     ‖A‖ ≤ ‖B‖ :=
   EntrywiseLE.l2_opNorm_le hA hAB
@@ -237,7 +241,7 @@ the eigenvector must be nonzero and the zero-dimensional space has none.
 
 The book states the theorem without proof. The proof is
 `Matrix.IsIrreducible.exists_pos_hasEigenvector_complexSpectralRadius` of
-`Numlib.LinearAlgebra.Matrix.PerronFrobenius`. Irreducibility is Mathlib's
+`Numlib.LinearAlgebra.Matrix.Spectrum.PerronFrobenius`. Irreducibility is Mathlib's
 `Matrix.IsIrreducible`: the matrix is entrywise nonnegative and the directed graph of its
 positive entries is strongly connected. This is the notion of the book in §1.10, read through
 the adjacency graph of §3.3.4. The simplicity clause is
@@ -323,9 +327,10 @@ variable {A : Matrix (Fin n) (Fin n) ℝ}
 nonsingular, and (4) $A^{-1} \ge O$ entrywise. The theorem states that `Matrix.IsMMatrix` holds
 for $A$ if and only if these four clauses hold.
 
-`Matrix.IsMMatrix` of `Numlib.LinearAlgebra.Matrix.MMatrix` has only the clauses (2)–(4). Clause
-(1) follows from them; this is Theorem 1.32 of the book, `Matrix.IsMMatrix.diag_pos`. So the
-four clauses of the book and the three of `Matrix.IsMMatrix` define the same class. -/
+`Matrix.IsMMatrix` of `Numlib.LinearAlgebra.Matrix.Special.MMatrix` has only the clauses
+(2)–(4). Clause (1) follows from them; this is Theorem 1.32 of the book,
+`Matrix.IsMMatrix.diag_pos`. So the four clauses of the book and the three of `Matrix.IsMMatrix`
+define the same class. -/
 theorem definition_1_30 : A.IsMMatrix ↔
     (∀ i, 0 < A i i) ∧ (∀ i j, i ≠ j → A i j ≤ 0) ∧ IsUnit A ∧ A⁻¹.EntrywiseNonneg :=
   ⟨fun hA => ⟨hA.diag_pos, hA.offDiag_nonpos, hA.isUnit, hA.inv_entrywiseNonneg⟩,
@@ -407,8 +412,9 @@ theorem theorem_1_31 (hd : ∀ i, 0 < A i i) (hoff : ∀ i j, i ≠ j → A i j 
 
 /-- **Theorem 1.31** of [saad2003iterative], the Jacobi splitting. Let
 $A \in \mathbb{R}^{n \times n}$ have a nonsingular diagonal part $D$. Then the iteration
-operator of the Jacobi splitting $A = D - (E + F)$ of `Numlib.Stationary.Splitting` is
-$I - D^{-1} A$, the matrix of Theorem 1.31.
+operator of the Jacobi splitting $A = D - (E + F)$ of
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting` is $I - D^{-1} A$, the matrix of
+Theorem 1.31.
 
 This is the form that §4.1 uses. With `Matrix.jacobiSplitting_iterationOperator`, it makes the
 M-matrix hypothesis of Chapter 4 checkable from the sign pattern of $A$ alone. -/

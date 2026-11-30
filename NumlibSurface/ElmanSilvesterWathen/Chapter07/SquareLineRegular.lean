@@ -2,11 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Stationary.RegularSplitting
-import Numlib.Stationary.BlockConsistentlyOrdered
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.RegularSplitting
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.BlockConsistentlyOrdered
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareLineJacobi
 
-/-! # The fine-grid sign pattern and regular square line splitting -/
+/-!
+# Elman, Silvester and Wathen, Chapter 7: The fine-grid sign pattern and regular square line splitting
+
+This module accompanies Chapter 7 of [elman2014finite]. The square-grid constant-wind Galerkin
+matrix with direct diffusion and no streamline term.
+-/
 
 open Filter Matrix Set
 open scoped ENNReal Kronecker Topology

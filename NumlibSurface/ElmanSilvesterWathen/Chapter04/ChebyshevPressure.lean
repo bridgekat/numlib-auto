@@ -2,18 +2,17 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Preconditioner.Chebyshev
+import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Chebyshev
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.LinearAlgebra.Matrix.InverseDecay
+import Numlib.LinearAlgebra.Matrix.Special.InverseDecay
 import Mathlib.Algebra.Order.Star.Real
 
 /-!
-# Chebyshev approximation of the pressure mass inverse
+# Elman, Silvester and Wathen, Chapter 4: Chebyshev approximation of the pressure mass inverse
 
-The fixed-step Chebyshev pressure solve of Remark 4.5 of [elman2014finite]
-uses the diagonal of the pressure mass matrix to scale the symmetric system.
-Its zero-start response is a positive polynomial of the scaled matrix,
-transported back by the same diagonal on both sides.
+The fixed-step Chebyshev pressure solve of Remark 4.5 of [elman2014finite] uses the diagonal of the
+pressure mass matrix to scale the symmetric system. Its zero-start response is a positive polynomial
+of the scaled matrix, transported back by the same diagonal on both sides.
 -/
 
 open Matrix Polynomial Polynomial.Chebyshev

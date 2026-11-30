@@ -2,11 +2,18 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.LipschitzRegularOpen
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.RegularOpen
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1PZeroOutletStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.OpenNaturalOutletFlux
 
-/-! # Stabilized bilinear Stokes velocity on fitted domains with an open outlet -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Stabilized bilinear Stokes velocity on fitted domains with an open outlet
+
+This module accompanies Chapter 3 of [elman2014finite]. Projection-stabilized Q₁–Q₁ has mesh-uniform
+B-stability on bounded connected planar Lipschitz domains with an exposed natural boundary region.
+The aspect-bounded meshes fit the essential frontier, and the pressure is the full physical
+continuous bilinear space.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

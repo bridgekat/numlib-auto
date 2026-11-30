@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter03'
-
-[[node]]
-id = 'macroelementStability_uniform_localDivergenceTest_of_compact_matrices'
-source = 'elman2014finite, Lemma 3.7, (3.121)–(3.122)'
-
-[[node]]
-id = 'exists_gauged_pressureKernel_of_finrank_lt'
-source = 'elman2014finite, Lemma 3.7 and Remark 3.4, a dimension obstruction to the stable kernel'

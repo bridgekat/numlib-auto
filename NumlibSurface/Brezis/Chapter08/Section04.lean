@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Variational.EllipticInterval.BoundaryConditions
+import Numlib.Analysis.PDE.Elliptic.EllipticInterval.BoundaryConditions
 import NumlibSurface.Brezis.Chapter08.Section01
 import NumlibSurface.Brezis.Chapter08.Section03
 
@@ -28,7 +28,8 @@ Neumann conditions (Propositions 8.17 and 8.18), the mixed, Robin and periodic c
 5–7), and the problem $-u'' + u = f$ on $\mathbb{R}$ (Example 8). Remarks 24 and 25 treat the
 problem $-u'' = f$ on $\mathbb{R}$, which is not coercive, and the problem $-u'' + u = f$ on the
 half-line $(0, +\infty)$. The proofs specialize the backbone modules
-`Numlib.Variational.EllipticInterval` and `Numlib.Variational.EllipticInterval.BoundaryConditions`.
+`Numlib.Analysis.PDE.Elliptic.EllipticInterval` and
+`Numlib.Analysis.PDE.Elliptic.EllipticInterval.BoundaryConditions`.
 
 ## Main definitions
 
@@ -152,14 +153,14 @@ half-line $(0, +\infty)$. The proofs specialize the backbone modules
 
 * **Classical solution of (14)** (reading). The library requires the equation on the closed
   interval, including endpoints. See `Brezis.Chapter08.IsClassicalSolutionDirichlet`.
-* **Proposition 8.15, energy** (generalization). The energy identity applies in the ambient
-  space $H^1$, including functions with nonzero trace. See `Brezis.Chapter08.energy_dirichlet_eq`.
-* **Proposition 8.16, Method 1** (reading). The source allows any smooth lift. The library
-  takes the affine lift suggested in footnote 12. See `Brezis.Chapter08.proposition_8_16_method1`.
-* **Propositions 8.16–8.18 and Examples 5–7, classical regularity** (generalization). The
-  regularity statements apply to any $H^2$ solution of the interior equation, without prescribed
-  traces. See `Brezis.Chapter08.proposition_8_16_C2`, `Brezis.Chapter08.proposition_8_17_C2`
-  and `Brezis.Chapter08.example_8_5_6_7_C2`.
+* **Proposition 8.15, energy** (generalization). The energy identity applies in the ambient space
+  $H^1$, including functions with nonzero trace. See `Brezis.Chapter08.energy_dirichlet_eq`.
+* **Proposition 8.16, Method 1** (reading). The source allows any smooth lift. The library takes the
+  affine lift suggested in footnote 12. See `Brezis.Chapter08.proposition_8_16_method1`.
+* **Propositions 8.16–8.18 and Examples 5–7, classical regularity** (generalization). The regularity
+  statements apply to any $H^2$ solution of the interior equation, without prescribed traces. See
+  `Brezis.Chapter08.proposition_8_16_C2`, `Brezis.Chapter08.proposition_8_17_C2` and
+  `Brezis.Chapter08.example_8_5_6_7_C2`.
 * **Example 2, existence, uniqueness and minimization** (generalization). The source assumes
   $p \in C^1(\bar I)$ and $q \in C(\bar I)$. Existence, uniqueness and the minimization need only
   $p, q \in L^\infty(I)$ with $p \ge \alpha > 0$ and $q \ge 0$. See
@@ -168,15 +169,15 @@ half-line $(0, +\infty)$. The proofs specialize the backbone modules
   $q, r \in C(\bar I)$. The coefficients here are in $L^\infty(I)$, with the bounds almost
   everywhere. Case (i) gives a constant on all of $H^1(I)$. See
   `Brezis.Chapter08.example_8_2_general` and `Brezis.Chapter08.example_8_2_general_i_coercive`.
-* **Example 2, regularity** (generalization). The $H^2$ statement allows essentially bounded
-  $q$, and both regularity statements apply without assuming $q \ge 0$. See
+* **Example 2, regularity** (generalization). The $H^2$ statement allows essentially bounded $q$,
+  and both regularity statements apply without assuming $q \ge 0$. See
   `Brezis.Chapter08.example_8_2_H2` and `Brezis.Chapter08.example_8_2_C2`.
-* **Example 2, symmetrization** (reading). The library states the differential identities,
-  including the equivalence on the line under global hypotheses. See
+* **Example 2, symmetrization** (reading). The library states the differential identities, including
+  the equivalence on the line under global hypotheses. See
   `Brezis.Chapter08.example_8_2_symmetrization`.
-* **Examples 5–7, existence and uniqueness** (reading). For Example 5 the source leaves the
-  solution to the reader. The Robin statement covers $k \ge 0$, and the periodic statement adds
-  uniqueness. Robin coercivity holds on all of $H^1$. See `Brezis.Chapter08.example_8_5`,
+* **Examples 5–7, existence and uniqueness** (reading). For Example 5 the source leaves the solution
+  to the reader. The Robin statement covers $k \ge 0$, and the periodic statement adds uniqueness.
+  Robin coercivity holds on all of $H^1$. See `Brezis.Chapter08.example_8_5`,
   `Brezis.Chapter08.example_8_6`, `Brezis.Chapter08.example_8_6_coercive` and
   `Brezis.Chapter08.example_8_7`.
 * **Remark 25, boundary and decay** (generalization). The conclusions hold for every element of

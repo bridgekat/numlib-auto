@@ -1,9 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter03"
-
-[[node]]
-id = 'stokesRectangle_forcedMomentum_cell_efficiency'
-source = "elman2014finite, (3.143) and (3.148), cell residual with volume oscillation"
-
-[[node]]
-id = 'stokesRectangleMomentumCorrection_gradNorm_le_zero_add_volume'
-source = "elman2014finite, (3.144) and (3.148), addition of the physical body residual to the local correction"

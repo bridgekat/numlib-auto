@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Order.Interval.Finset.Basic
 import Numlib.Analysis.Matrix.Function.Basic
-import Numlib.LinearAlgebra.Matrix.Triangular
+import Numlib.LinearAlgebra.Matrix.Special.Triangular
 
 /-!
 # Functions of triangular matrices

@@ -2,16 +2,16 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.FiniteElement.BoundaryInterpolation
+import Numlib.NumericalAnalysis.FiniteElement.Interpolation.BoundaryInterpolation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularCellFlux
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
-# Physical flux on a bisected triangular edge
+# Elman, Silvester and Wathen, Chapter 3: Physical flux on a bisected triangular edge
 
-A fine continuous affine interpolant integrates to the composite trapezoid
-rule on the two halves of a coarse edge. The coarse continuous quadratic
-interpolant integrates to Simpson's rule on the same physical segment.
+A fine continuous affine interpolant integrates to the composite trapezoid rule on the two halves of
+a coarse edge. The coarse continuous quadratic interpolant integrates to Simpson's rule on the same
+physical segment. This material accompanies Chapter 3 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

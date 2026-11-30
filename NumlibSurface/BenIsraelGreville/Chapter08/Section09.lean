@@ -8,7 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 import NumlibSurface.BenIsraelGreville.Chapter08.Section05
 import NumlibSurface.BenIsraelGreville.Chapter00.Section05
-import Numlib.Analysis.Sobolev.Boundary.GraphMeasure
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.GraphMeasure
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.MeasureTheory.Measure.Hausdorff
 import Mathlib.Analysis.Fourier.Inversion

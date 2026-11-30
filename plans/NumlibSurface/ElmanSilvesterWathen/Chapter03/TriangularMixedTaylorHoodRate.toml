@@ -1,5 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter03'
-
-[[node]]
-id = 'theorem_3_6_triangularMeshes_openNaturalOutlet'
-source = 'elman2014finite, Theorem 3.6, fitted triangular analogue with the prescribed essential trace and traction'

@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Convex.Combination
-import Numlib.Analysis.Convex.Epigraph
-import Numlib.Variational.WeakMinimization
+import Numlib.Analysis.Convex.Function.Epigraph
+import Numlib.Analysis.Variational.Forms.WeakMinimization
 import NumlibSurface.Brezis.Chapter03.Section02
 
 /-!
@@ -21,8 +21,8 @@ if it is continuous for the weak topologies (Theorem 3.10).
 
 Theorem 3.7, Corollary 3.9, Remark 6, Theorem 3.10 and Remark 7 restate the backbone module
 `Numlib.Analysis.Normed.Module.WeakClosed`. Corollary 3.8 restates the backbone theorem
-`exists_seq_convexCombination_tendsto` of `Numlib.Variational.WeakMinimization`. Remark 5 is
-Mathlib's `RCLike.iInter_halfSpaces_eq'` for the field $\mathbb{R}$.
+`exists_seq_convexCombination_tendsto` of `Numlib.Analysis.Variational.Forms.WeakMinimization`.
+Remark 5 is Mathlib's `RCLike.iInter_halfSpaces_eq'` for the field $\mathbb{R}$.
 
 ## Main results
 
@@ -52,8 +52,8 @@ Mathlib's `RCLike.iInter_halfSpaces_eq'` for the field $\mathbb{R}$.
 
 * **Corollary 3.8** (generalization). Each convex combination can use only terms in the
   corresponding tail. See `Brezis.Chapter03.corollary_3_8`.
-* **Corollary 3.9** (generalization). The weak lower semicontinuity result also permits
-  function values of $-\infty$. See `Brezis.Chapter03.corollary_3_9`.
+* **Corollary 3.9** (generalization). The weak lower semicontinuity result also permits function
+  values of $-\infty$. See `Brezis.Chapter03.corollary_3_9`.
 * **Remark 6** (reading). The continuous convex function is taken to be real-valued. See
   `Brezis.Chapter03.remark_3_6`.
 

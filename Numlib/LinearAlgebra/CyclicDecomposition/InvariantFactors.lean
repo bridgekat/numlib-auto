@@ -1,6 +1,6 @@
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Order.CompactlyGenerated.Basic
-import Numlib.Krylov.Coprime
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Coprime
 import Numlib.LinearAlgebra.CyclicDecomposition
 
 /-!

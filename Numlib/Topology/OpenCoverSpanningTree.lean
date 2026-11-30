@@ -6,7 +6,9 @@ import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Topology.Sets.Opens
 import Mathlib.Topology.Connected.Basic
 
-/-! # Gluing a property along a finite open cover -/
+/-!
+# Gluing a property along a finite open cover
+-/
 
 open Set TopologicalSpace
 

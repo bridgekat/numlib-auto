@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Matrix.KroneckerSum
-import Numlib.Multigrid.Basic
-import Numlib.Multigrid.ModelProblem
+import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.Basic
+import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ModelProblem
 
 /-!
 # Saad, Section 13.3: Inter-grid operations
@@ -14,7 +14,8 @@ a fine grid and the coarse grid obtained from it by dropping every other point, 
 dimensions. The **prolongation** $I_{2h}^h$ is linear interpolation (13.30), (13.31). The
 **restriction** $I_h^{2h}$ is injection (13.32) or full weighting (13.33)–(13.34), (13.38). The
 one-dimensional matrices are `Multigrid.linearInterpolation` and `Multigrid.fullWeighting` of
-`Numlib.Multigrid.ModelProblem`, and the two-dimensional ones are their Kronecker products.
+`Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ModelProblem`, and the two-dimensional ones are
+their Kronecker products.
 
 The main results say that full weighting is a scaled transpose of linear interpolation,
 $I_h^{2h} = 2^{-d} (I_{2h}^h)^T$ in dimension $d$ (13.35)–(13.37), and that the two-dimensional
@@ -69,23 +70,23 @@ adjoint of the prolongation, because the factor $2^d$ cancels.
 ## Implementation notes
 
 * The backbone coarse-grid projector `Multigrid.coarseProjection A hA Pr` of
-  `Numlib.Multigrid.Basic` is built from the prolongation alone, with the adjoint $(I_{2h}^h)^*$ as
-  its restriction. It depends on the prolongation only through its range. By (13.35) the restriction
-  of the book is a positive multiple of this adjoint, so the two give the same coarse-grid
-  correction (`SaadSparse.Chapter13.coarseProjection_eq_of_scaled`,
+  `Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.Basic` is built from the prolongation alone,
+  with the adjoint $(I_{2h}^h)^*$ as its restriction. It depends on the prolongation only through
+  its range. By (13.35) the restriction of the book is a positive multiple of this adjoint, so the
+  two give the same coarse-grid correction (`SaadSparse.Chapter13.coarseProjection_eq_of_scaled`,
   `SaadSparse.Chapter13.coarseProjection_apply_eq_of_smul`).
 
 ## Deviations from the source
 
-* **(13.30) and (13.32)** (domain). The operators act on interior grid values, with zero
-  boundary values for interpolation. The preceding nodal description also includes boundary
-  values. The original matrix in (13.30) ends in a row with coefficient $1/2$, matching
+* **(13.30) and (13.32)** (domain). The operators act on interior grid values, with zero boundary
+  values for interpolation. The preceding nodal description also includes boundary values. The
+  original matrix in (13.30) ends in a row with coefficient $1/2$, matching
   `SaadSparse.Chapter13.prolongation1D`.
-* **Example 13.1** (generalization). `SaadSparse.Chapter13.equation_13_31` acts on tensor
-  products of arbitrary coordinate vectors. The example uses basis-vector pairs.
+* **Example 13.1** (generalization). `SaadSparse.Chapter13.equation_13_31` acts on tensor products
+  of arbitrary coordinate vectors. The example uses basis-vector pairs.
 * **(13.35)–(13.37)** (generalization). `SaadSparse.Chapter13.coarseProjection_eq_of_scaled` and
-  `SaadSparse.Chapter13.coarseProjection_apply_eq_of_smul` use any nonzero scalar over the real
-  or complex field. The source's weights are positive real scalars.
+  `SaadSparse.Chapter13.coarseProjection_apply_eq_of_smul` use any nonzero scalar over the real or
+  complex field. The source's weights are positive real scalars.
 -/
 
 open Matrix

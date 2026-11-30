@@ -24,7 +24,7 @@ third-order term is dispersive: the Fourier mode solution is $v(x, t) = e^{-\mu 
 changes the phase speed to $a + \nu k^2$. A scheme solves its equivalent equation to a higher order
 than the transport equation. The coefficients $\mu$ and $\nu$ of Table 13.2 for the upwind,
 Lax–Friedrichs and Lax–Wendroff schemes are the content of (13.59), (13.60) and Exercise 13.8. The
-proofs specialize `Numlib.FiniteDifference.Hyperbolic`.
+proofs specialize `Numlib.NumericalAnalysis.FiniteDifference.Hyperbolic`.
 
 ## Main definitions
 

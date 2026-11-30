@@ -4,7 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodGeometry
 
-/-! # Physical tangential midpoint tests for triangular Taylor–Hood elements -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Physical tangential midpoint tests for triangular Taylor–Hood elements
+
+This module accompanies Chapter 3 of [elman2014finite]. An oriented whole interior edge, together
+with its two incident triangles. The intersection condition excludes any further cell at the
+midpoint.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.DerivativeTest
+import Numlib.Analysis.Calculus.Deriv.DerivativeTest
 import Numlib.Analysis.Calculus.MultivariateTaylor.Peano
 import Numlib.Analysis.InnerProductSpace.MinCurvature
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
@@ -56,7 +56,8 @@ such a sequence (`Optimization.tendsto_sub_div_of_hasFDerivAt`,
 * The derivative $\nabla^j f(x)[d]^j$ is `iteratedFDeriv ℝ j f x (fun _ => d)`.
 * The first-order necessary condition $\nabla f(x) = 0$ is Mathlib's `IsLocalMin.fderiv_eq_zero`.
   The second-order condition in the form $\nabla^2 f(x)[d]^2 \ge 0$ for all $d$ is
-  `IsLocalMin.iteratedFDeriv_two_apply_self_nonneg` of `Numlib.Analysis.Calculus.DerivativeTest`.
+  `IsLocalMin.iteratedFDeriv_two_apply_self_nonneg` of
+  `Numlib.Analysis.Calculus.Deriv.DerivativeTest`.
 -/
 
 open Filter Set Topology Asymptotics Metric
@@ -257,7 +258,8 @@ $$\lambda_{\min}[\nabla^2 f(x)] \ge 0.$$
 
 Here $\lambda_{\min}[A] = \inf_{\|d\| = 1} A[d]^2$ is `Optimization.minCurvature`. The statement
 follows from the Hessian test `IsLocalMin.iteratedFDeriv_two_apply_self_nonneg` of
-`Numlib.Analysis.Calculus.DerivativeTest`, which gives $\nabla^2 f(x)[d]^2 \ge 0$ for every $d$. -/
+`Numlib.Analysis.Calculus.Deriv.DerivativeTest`, which gives $\nabla^2 f(x)[d]^2 \ge 0$ for
+every $d$. -/
 theorem IsLocalMin.minCurvature_iteratedFDeriv_two_nonneg {f : E → ℝ} {x : E}
     (hmin : IsLocalMin f x) (hf : ContDiffAt ℝ 2 f x) :
     0 ≤ minCurvature (iteratedFDeriv ℝ 2 f x) :=

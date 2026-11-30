@@ -6,12 +6,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.GalerkinSymmetricSmoothing
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.PlanarP1Jacobi
 
 /-!
-# Physical planar multigrid with damped point Jacobi
+# Elman, Silvester and Wathen, Chapter 2: Physical planar multigrid with damped point Jacobi
 
-One damping weight for the inverse of the assembled diagonal gives
-uniform smoothing and smoothing-loss bounds. The exact Galerkin
-hierarchy and the physical inverse-defect estimate (2.54) then give
-mesh-uniform W- and symmetric V-cycle contractions.
+One damping weight for the inverse of the assembled diagonal gives uniform smoothing and
+smoothing-loss bounds. The exact Galerkin hierarchy and the physical inverse-defect estimate (2.54)
+then give mesh-uniform W- and symmetric V-cycle contractions. This material accompanies Chapter 2 of
+[elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter02

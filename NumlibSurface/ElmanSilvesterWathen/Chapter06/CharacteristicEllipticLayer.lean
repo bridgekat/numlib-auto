@@ -7,11 +7,12 @@ import Mathlib.Analysis.Calculus.DerivativeTest
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.CharacteristicWeakSolution
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.MixedWeakComparison
 
-/-! # Classical barriers for the characteristic layers of Example 6.1.2
+/-!
+# Elman, Silvester and Wathen, Chapter 6: Classical barriers for the characteristic layers of Example 6.1.2
 
-The coordinate $s$ is distance from the left wall, and $t$ is distance from
-the inflow. Both range from zero to two. The defect $1-u$ obeys the same
-full elliptic equation and has zero inflow and homogeneous outflow derivative.
+The coordinate $s$ is distance from the left wall, and $t$ is distance from the inflow. Both range
+from zero to two. The defect $1-u$ obeys the same full elliptic equation and has zero inflow and
+homogeneous outflow derivative. This material accompanies Chapter 6 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter06

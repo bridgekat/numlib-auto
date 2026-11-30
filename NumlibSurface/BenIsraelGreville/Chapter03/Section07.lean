@@ -23,8 +23,7 @@ import Mathlib.Analysis.Normed.Group.Quotient
 import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 import Numlib.Analysis.Normed.Module.BestApprox
-import Numlib.LinearAlgebra.Matrix.SVD
-import Numlib.Topology.BorsukUlam
+import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
 import Mathlib.Analysis.Convex.Gauge
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Topology.MetricSpace.Sequences
@@ -32,20 +31,23 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Dimension.LinearMap
 
 /-!
-# Metric projections and generalized inverses for essentially strictly convex norms
+# Ben-Israel and Greville, Section 3.7: Generalized inverses for essentially strictly convex norms
 
-Section 3.7 of [benIsrael2003generalized] uses metric projections onto the
-range and kernel of a linear map. The norms are the given norm structures
-on two finite-dimensional spaces. The projections and the associated
-inverse are functions because their minimizing points are unique.
+Section 3.7 of [benIsrael2003generalized] uses metric projections onto the range and kernel of a
+linear map. The norms are the given norm structures on two finite-dimensional spaces. The
+projections and the associated inverse are functions because their minimizing points are unique.
 
 ## Deviations from the source
 
-* In Exercise 49 the minimizing segment is `(t, 1 - t)`, a segment of the
-  stated affine line.
-* The dual-vector and norm identities below use the operator norm on the
-  complex continuous dual, with the real part of its canonical pairing.
+* In Exercise 49 the minimizing segment is `(t, 1 - t)`, a segment of the stated affine line.
+* The dual-vector and norm identities below use the operator norm on the complex continuous dual,
+  with the real part of its canonical pairing.
 
+## Not formalized
+
+* **Chapter 3, Exercise 81, general lower bound in Equation (153).** The bound for arbitrary
+  essentially strictly convex norms requires the Borsuk–Ulam theorem; the upper bound and the
+  equality in the full-row-rank and projective-norm cases are formalized.
 -/
 
 noncomputable section
@@ -6140,70 +6142,6 @@ end
 
 end ProjectiveNormFormulaExercises
 
-section RankLossOddMaps
-
-open Set Module
-
-section
-
-variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-
-omit [FiniteDimensional ℂ F] in
-/-- Assuming the odd-map dimension theorem, every rank-loss perturbation has
-the kernel intersection witness required for the lower estimate in (153). -/
-theorem exists_rankLoss_zeroFiber_of_odd_dimension_theorem (hβ : essentiallyStrictlyConvex E)
-    (hodd : ∀ (M N : Submodule ℂ E), finrank ℂ N < finrank ℂ M →
-      ∀ f : M → N, Continuous f → (∀ x, f (-x) = -(f x)) →
-        ∃ x : M, x ≠ 0 ∧ f x = 0)
-    (A : E →ₗ[ℂ] F) (X : E →L[ℂ] F)
-    (hX : finrank ℂ (A + X.toLinearMap).range < finrank ℂ A.range) :
-    ∃ x : E, x ≠ 0 ∧ (A + X.toLinearMap) x = 0 ∧ definition_1 A.ker x = 0 := by
-  let B := A + X.toLinearMap
-  let f : B.ker → A.ker := fun z => ⟨definition_1 A.ker z.val, definition_1_mem A.ker _⟩
-  have hlt : finrank ℂ A.ker < finrank ℂ B.ker := by
-    have ha := A.finrank_range_add_finrank_ker
-    have hb := B.finrank_range_add_finrank_ker
-    change finrank ℂ B.range < finrank ℂ A.range at hX
-    omega
-  have hf : Continuous f := ((continuous_definition_1 hβ A.ker).comp
-    continuous_subtype_val).subtype_mk _
-  have hneg (z : B.ker) : f (-z) = -f z := by
-    apply Subtype.ext
-    change definition_1 A.ker (-z.val) = -definition_1 A.ker z.val
-    simpa only [neg_one_smul] using definition_1_smul hβ A.ker (-1) z.val
-  obtain ⟨x, hx₀, hx⟩ := hodd B.ker A.ker hlt f hf hneg
-  exact ⟨x.val, fun he => hx₀ (Subtype.ext he), x.property, congrArg Subtype.val hx⟩
-
-/-- The general lower rank-loss estimate in Exercise 81 follows from the
-odd-map dimension theorem, with no linearity assumption on either norm. -/
-theorem exercise_81_lower_of_odd_dimension_theorem
-    (hα : essentiallyStrictlyConvex F) (hβ : essentiallyStrictlyConvex E)
-    (hodd : ∀ (M N : Submodule ℂ E), finrank ℂ N < finrank ℂ M →
-      ∀ f : M → N, Continuous f → (∀ x, f (-x) = -(f x)) →
-        ∃ x : M, x ≠ 0 ∧ f x = 0)
-    {A : E →ₗ[ℂ] F} (hA : A ≠ 0) :
-    (mixedOperatorNorm (definition_2 A))⁻¹ ≤ rankLossDistance A := by
-  let S := ((fun X : E →L[ℂ] F => ‖X‖) ''
-    {X : E →L[ℂ] F | finrank ℂ (A + X.toLinearMap).range < finrank ℂ A.range})
-  have hne : S.Nonempty := by
-    let K : E →L[ℂ] F := LinearMap.toContinuousLinearMap (-A)
-    refine ⟨‖K‖, K, ?_, rfl⟩
-    change finrank ℂ (A + -A).range < finrank ℂ A.range
-    rw [show A + -A = 0 from add_neg_cancel A, LinearMap.range_zero, finrank_bot]
-    have hn : finrank ℂ A.range ≠ 0 := fun he => hA
-      (LinearMap.range_eq_bot.mp (Submodule.finrank_eq_zero.mp he))
-    omega
-  change _ ≤ sInf S
-  refine le_csInf hne ?_
-  rintro _ ⟨X, hX, rfl⟩
-  obtain ⟨x, hx₀, hx, hz⟩ := exists_rankLoss_zeroFiber_of_odd_dimension_theorem hβ hodd A X hX
-  exact norm_rankLossPerturbation_lower_of_zeroFiber hα hβ A X hx₀ hx hz
-
-end
-
-end RankLossOddMaps
-
 section RankLossExactUpper
 
 open Module
@@ -6211,8 +6149,12 @@ open Module
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **Exercise 81**, upper estimate in Equation (153), with its
-full-row-rank and proper-range constants. -/
+/-- **Exercise 81** of [benIsrael2003generalized], the upper estimate in Equation (153).
+Let $A \ne 0$ be a linear map between finite-dimensional complex normed spaces with essentially
+strictly convex norms, and let $A^{(2)}$ be the associated two-norm inverse. The operator-norm
+distance to a rank-decreasing perturbation is at most
+$$\frac{C}{\|A^{(2)}\|_{\mathrm{mix}}},$$
+where $C=1$ for full row rank and $C$ is the projective bound of the codomain norm otherwise. -/
 theorem exercise_81_upper_projectiveBound
     (hα : essentiallyStrictlyConvex F) (hβ : essentiallyStrictlyConvex E)
     {A : E →ₗ[ℂ] F} (hA : A ≠ 0) :
@@ -6239,78 +6181,5 @@ theorem exercise_81_upper_projectiveBound
 
 
 end RankLossExactUpper
-
-section ComplexOddZero
-
-open Set Module
-
-/-- A continuous odd map between finite-dimensional complex subspaces
-of strictly decreasing dimension has a nonzero zero. -/
-theorem odd_complex_submodule_zero
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-    (M N : Submodule ℂ E) (hMN : finrank ℂ N < finrank ℂ M)
-    (f : M → N) (hf : Continuous f) (hodd : ∀ x, f (-x) = -(f x)) :
-    ∃ x : M, x ≠ 0 ∧ f x = 0 := by
-  classical
-  let m := finrank ℝ M
-  let n := finrank ℝ N
-  have hdim : n < m := by
-    dsimp [m, n]
-    rw [finrank_real_of_complex, finrank_real_of_complex]
-    omega
-  let : Nonempty (Fin m) := ⟨⟨0, by omega⟩⟩
-  let E : M ≃L[ℝ] EuclideanSpace ℝ (Fin m) :=
-    ((Module.finBasis ℝ M).equivFun.trans
-      (WithLp.linearEquiv 2 ℝ (Fin m → ℝ)).symm).toContinuousLinearEquiv
-  let F : N ≃L[ℝ] EuclideanSpace ℝ (Fin n) :=
-    ((Module.finBasis ℝ N).equivFun.trans
-      (WithLp.linearEquiv 2 ℝ (Fin n → ℝ)).symm).toContinuousLinearEquiv
-  by_contra! h
-  let g : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin n) :=
-    fun x => F (f (E.symm x))
-  have hg : Continuous g := F.continuous.comp (hf.comp E.symm.continuous)
-  have hg₀ (x : EuclideanSpace ℝ (Fin m)) (hx : ‖x‖ = 1) : g x ≠ 0 := by
-    have hx₀ : x ≠ 0 := by
-      intro he
-      simp [he] at hx
-    have hz₀ : E.symm x ≠ 0 := fun he => hx₀ (E.symm.injective (he.trans (map_zero E.symm).symm))
-    exact fun he => h (E.symm x) hz₀ (F.injective (he.trans (map_zero F).symm))
-  let G : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin n) :=
-    fun x => ‖g x‖⁻¹ • g x
-  have hGc : ContinuousOn G {x | ‖x‖ = 1} :=
-    (((continuous_norm.comp hg).continuousOn).inv₀
-      (fun x hx => norm_ne_zero_iff.mpr (hg₀ x hx))).smul hg.continuousOn
-  have hGnorm (x : EuclideanSpace ℝ (Fin m)) (hx : ‖x‖ = 1) : ‖G x‖ = 1 := by
-    have hnorm : 0 < ‖g x‖ := norm_pos_iff.mpr (hg₀ x hx)
-    simp only [G, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hnorm]
-    exact inv_mul_cancel₀ hnorm.ne'
-  have hGodd (x : EuclideanSpace ℝ (Fin m)) (_hx : ‖x‖ = 1) : G (-x) = -(G x) := by
-    have hh : g (-x) = -(g x) := by simp [g, map_neg, hodd]
-    simp [G, hh]
-  have hc := Numlib.oddSphereDimensionBound G hGc hGnorm hGodd
-  exact (not_le_of_gt hdim) (by simpa only [Fintype.card_fin] using hc)
-
-section RankLoss
-
-variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-
-/-- **Exercise 81**, Equations (153)–(154), of [benIsrael2003generalized],
-Chapter 3. The mixed norm controls the distance to rank loss with the
-stated projective bound, with equality for full row rank or a projective
-output norm. -/
-theorem exercise_81 (hα : essentiallyStrictlyConvex F) (hβ : essentiallyStrictlyConvex E)
-    {A : E →ₗ[ℂ] F} (hA : A ≠ 0) :
-    (mixedOperatorNorm (definition_2 A))⁻¹ ≤ rankLossDistance A ∧
-      rankLossDistance A ≤ (if A.range = ⊤ then 1 else projectiveBound (E := F)) /
-        mixedOperatorNorm (definition_2 A) ∧
-      (A.range = ⊤ ∨ IsProjectiveNorm (E := F) →
-        rankLossDistance A = (mixedOperatorNorm (definition_2 A))⁻¹) :=
-  ⟨exercise_81_lower_of_odd_dimension_theorem hα hβ odd_complex_submodule_zero hA,
-    exercise_81_upper_projectiveBound hα hβ hA, exercise_81_exact hα hβ hA⟩
-
-end RankLoss
-
-end ComplexOddZero
 
 end BenIsraelGreville.Chapter03

@@ -5,11 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1RectangularOutletTrace
 
 /-!
-# Uniform physical Q₁ flux and full-pressure stability on rectangular outlets
+# Elman, Silvester and Wathen, Chapter 3: Uniform physical Q₁ flux and full-pressure stability on rectangular outlets
 
-A fixed smooth field with positive outward flux has a conforming nodal
-interpolant on each essential-fitted mesh. First-order velocity interpolation
-controls the flux perturbation on sufficiently fine meshes.
+A fixed smooth field with positive outward flux has a conforming nodal interpolant on each
+essential-fitted mesh. First-order velocity interpolation controls the flux perturbation on
+sufficiently fine meshes. This material accompanies Chapter 3 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter03

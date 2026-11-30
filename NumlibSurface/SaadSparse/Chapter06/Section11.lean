@@ -5,11 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.Analysis.InnerProductSpace.Coercive
 import Numlib.Analysis.InnerProductSpace.Energy
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.Krylov.Convergence.CG
-import Numlib.Krylov.Iterate
-import Numlib.Krylov.Subspace
-import Numlib.Projection.Basic
-import Numlib.Projection.Optimality
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Optimality
 import Numlib.RingTheory.Polynomial.ChebyshevEllipse
 import Numlib.RingTheory.Polynomial.ChebyshevMinimax
 import NumlibSurface.SaadSparse.Chapter06.Section05
@@ -35,7 +35,8 @@ the GMRES residual for a diagonalizable $A$ (Proposition 6.32 and Corollary 6.33
 Every result specializes the backbone. The Chebyshev results come from
 `Numlib.RingTheory.Polynomial.ChebyshevMinimax` and `Numlib.RingTheory.Polynomial.ChebyshevEllipse`.
 The conjugate gradient bounds come from `Krylov.IsGalerkinIterate.energyNorm_error_le_div_eval_T`
-and `Krylov.IsGalerkinIterate.energyNorm_error_le` of `Numlib.Krylov.Convergence.CG`, applied to
+and `Krylov.IsGalerkinIterate.energyNorm_error_le` of
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG`, applied to
 `SaadSparse.Chapter06.cgX_isGalerkinIterate`. Theorem 6.30 is `Krylov.restarted_minRes_tendsto`, and
 Lemma 6.31 is `Krylov.IsMinResidualIterate.norm_residual_le_norm_aeval` applied to
 `SaadSparse.Chapter06.gmresFixed_isMinResidualIterate`.

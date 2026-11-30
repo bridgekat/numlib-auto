@@ -20,7 +20,7 @@ The proofs specialize the backbone modules `Numlib.Analysis.Matrix.OperatorNorm`
 the induced norms), `Numlib.LinearAlgebra.Matrix.LU` with
 `Numlib.LinearAlgebra.Matrix.LU.Elimination` and `Numlib.LinearAlgebra.Matrix.LU.Pivoting` (the LU
 factorization, the envelope, the stages of Gaussian elimination and the growth factor), and
-`Numlib.LinearAlgebra.Matrix.SVD` (the singular system).
+`Numlib.LinearAlgebra.Matrix.Decomposition.SVD` (the singular system).
 
 ## Main results
 

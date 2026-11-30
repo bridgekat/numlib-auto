@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter03'
-
-[[node]]
-id = 'stokesTetrahedronTaylorHood_uniformInfSup'
-source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'
-
-[[node]]
-id = 'stokesTetrahedronTaylorHood_uniformInfSup_of_weightedPressureGradient'
-source = 'elman2014finite, §3.3.4, printed p. 153 after (3.100)'

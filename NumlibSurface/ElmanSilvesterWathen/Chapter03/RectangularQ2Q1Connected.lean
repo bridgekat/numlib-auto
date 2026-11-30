@@ -7,7 +7,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1UniformInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesBogovskiiRightInverse
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleH2Continuity
 
-/-! # Taylor–Hood stability on connected fitted rectangular grids -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Taylor–Hood stability on connected fitted rectangular grids
+
+This module accompanies Chapter 3 of [elman2014finite]. On a connected regular-open domain, every
+rectangle of a fitted whole-side mesh with at least two cells has an interior side.
+-/
 
 namespace ElmanSilvesterWathen.Chapter03
 

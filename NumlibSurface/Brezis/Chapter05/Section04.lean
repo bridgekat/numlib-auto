@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.PSeries
 import Mathlib.Topology.Algebra.Module.ClosedSubmodule
 import Numlib.Analysis.InnerProductSpace.HilbertSum
-import Numlib.Analysis.InnerProductSpace.OrthonormalSeries
+import Numlib.Analysis.InnerProductSpace.Orthogonality.OrthonormalSeries
 
 /-!
 # Brezis, Section 5.4: Hilbert sums, orthonormal bases
@@ -20,7 +20,7 @@ $u = \sum_k (u, e_k) e_k$ and the Parseval identity (Corollary 5.10), and every 
 space has one (Theorem 5.11).
 
 The proofs specialize the backbone modules `Numlib.Analysis.InnerProductSpace.HilbertSum` and
-`Numlib.Analysis.InnerProductSpace.OrthonormalSeries`, and Mathlib's `HilbertBasis`,
+`Numlib.Analysis.InnerProductSpace.Orthogonality.OrthonormalSeries`, and Mathlib's `HilbertBasis`,
 `exists_hilbertBasis` and `OrthogonalFamily`.
 
 ## Main definitions

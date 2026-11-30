@@ -2,10 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Convex.Exposed
-import Numlib.Analysis.Convex.Face
-import Numlib.Analysis.Convex.Representation
-import Numlib.Analysis.Convex.Tangent
+import Numlib.Analysis.Convex.Set.Exposed
+import Numlib.Analysis.Convex.Set.Face
+import Numlib.Analysis.Convex.Function.Representation
+import Numlib.Analysis.Convex.Set.Tangent
 import NumlibSurface.Rockafellar.Chapter02.Section06
 
 /-!
@@ -16,9 +16,9 @@ $\mathbb{R}^n$, its extreme and exposed points and directions, the internal repr
 $C = \operatorname{conv} S$ and $C = \operatorname{cl}(\operatorname{conv} S)$ by extreme and by
 exposed points and directions, and the external representation of $C$ by its tangent half-spaces.
 All sixteen numbered results are formalized: Theorems 18.1–18.8 and Corollaries 18.1.1–18.1.3,
-18.3.1, 18.5.1–18.5.3 and 18.7.1. The proofs specialize `Numlib.Analysis.Convex.Face`,
-`Numlib.Analysis.Convex.Exposed`, `Numlib.Analysis.Convex.Representation` and
-`Numlib.Analysis.Convex.Tangent`.
+18.3.1, 18.5.1–18.5.3 and 18.7.1. The proofs specialize `Numlib.Analysis.Convex.Set.Face`,
+`Numlib.Analysis.Convex.Set.Exposed`, `Numlib.Analysis.Convex.Function.Representation` and
+`Numlib.Analysis.Convex.Set.Tangent`.
 
 A face of $C$ is a convex subset $C'$ of $C$ such that every closed segment in $C$ with a relative
 interior point in $C'$ has both endpoints in $C'$. An extreme point is a face with one point, and an

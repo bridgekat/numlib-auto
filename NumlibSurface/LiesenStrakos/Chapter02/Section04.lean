@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.LiesenStrakos.Chapter02.Section02
-import Numlib.Krylov.JacobiMatrix
-import Numlib.Krylov.Lanczos
-import Numlib.Krylov.BiLanczos
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.JacobiMatrix
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos
 
 /-!
 # §2.4. The Arnoldi and Lanczos algorithms

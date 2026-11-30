@@ -6,11 +6,12 @@ import Mathlib.MeasureTheory.Group.Prod
 import Numlib.Analysis.Sobolev.Slobodeckij
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.CornerProfile
 
-/-! # Fractional Sobolev regularity of the L-shaped corner
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Fractional Sobolev regularity of the L-shaped corner
 
-Near a pair of close points the Hessian bounds the gradient difference along
-the connecting segment. A weighted Hölder estimate and integrable radial powers
-then control the Sobolev–Slobodeckij seminorm on the physical product domain.
+Near a pair of close points the Hessian bounds the gradient difference along the connecting segment.
+A weighted Hölder estimate and integrable radial powers then control the Sobolev–Slobodeckij
+seminorm on the physical product domain. This material accompanies Chapter 1 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

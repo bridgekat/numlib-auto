@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.Order.Star.Real
-import Numlib.Direct.SymmetricIndefinite
-import Numlib.FloatingPoint.Program
-import Numlib.LinearAlgebra.Matrix.SymmetricIndefinite
+import Numlib.NumericalAnalysis.LinearAlgebra.Direct.SymmetricIndefinite
+import Numlib.NumericalAnalysis.FloatingPoint.Program
+import Numlib.LinearAlgebra.Matrix.Decomposition.SymmetricIndefinite
 import NumlibSurface.GolubVanLoan.Chapter04.Section02
 
 /-!
@@ -25,9 +25,10 @@ states the pivot step (4.4.15), the growth bounds (4.4.16)–(4.4.17) of the Bun
 its parameter $\alpha = (1 + \sqrt{17})/8$, and the true bound on its multipliers. For the
 equilibrium systems $\begin{bmatrix} C & B \\ B^T & 0 \end{bmatrix}$ of §4.4.5 it states
 nonsingularity (4.4.18), a Cholesky-based factorization, the formula (4.4.20) for $y$, and the bound
-(4.4.21). The proofs specialize `Numlib.LinearAlgebra.Matrix.SymmetricIndefinite`,
-`Numlib.LinearAlgebra.Matrix.SchurComplement` and `Numlib.Direct.SymmetricIndefinite`, and use the
-Cholesky factor of §4.2.
+(4.4.21). The proofs specialize `Numlib.LinearAlgebra.Matrix.Decomposition.SymmetricIndefinite`,
+`Numlib.LinearAlgebra.Matrix.Block.SchurComplement` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Direct.SymmetricIndefinite`, and use the Cholesky factor of
+§4.2.
 
 ## Main definitions
 
@@ -93,7 +94,8 @@ Cholesky factor of §4.2.
   step $j$, the columns up to $j$ satisfy the recurrences (4.4.10)–(4.4.13), which is what $A = LH$
   with $H = TL^T$ requires of them.
 * The growth bounds (4.4.16)–(4.4.17), the parameter $\alpha = (1 + \sqrt{17})/8$ and the bound
-  (4.4.21) of Stewart and Todd are restatements of results of `Numlib.Direct.SymmetricIndefinite`.
+  (4.4.21) of Stewart and Todd are restatements of results of
+  `Numlib.NumericalAnalysis.LinearAlgebra.Direct.SymmetricIndefinite`.
 
 ## Deviations from the source
 

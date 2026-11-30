@@ -5,13 +5,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.InnerProductSpace.Laplacian
 import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 import Mathlib.MeasureTheory.Function.Holder
-import Numlib.Analysis.Calculus.ContDiffOnClosure
+import Numlib.Analysis.Calculus.ContDiff.ContDiffOnClosure
 import Numlib.Analysis.Sobolev.Compactness
-import Numlib.Analysis.Sobolev.Poincare
+import Numlib.Analysis.Sobolev.Inequality.Poincare
 import Numlib.Analysis.Sobolev.Zero
 import Numlib.Analysis.Normed.Operator.Riesz
-import Numlib.Variational.EllipticInterval
-import Numlib.Variational.Inequality.Basic
+import Numlib.Analysis.PDE.Elliptic.EllipticInterval
+import Numlib.Analysis.Variational.Inequality.Basic
 
 /-!
 # Variational formulation of second-order elliptic boundary value problems
@@ -20,11 +20,11 @@ This file develops the weak theory of the Dirichlet and Neumann problems for sec
 equations on an open set $\Omega \subseteq \mathbb{R}^N$, following [brezis2011functional], §9.5.
 The equations are $-\Delta u + u = f$ and the general equation $-\sum_{i,j} \partial_j (a_{ij}
 \partial_i u) + \sum_i a_i \partial_i u + a_0 u = f$, with $f \in L^2(\Omega)$. The function spaces
-are the Hilbert spaces $H^1(\Omega)$ and $H^1_0(\Omega)$ of `Numlib.Analysis.Sobolev.MultiIndex`.
-For $u \in H^1(\Omega)$, $\partial_i u \in L^2(\Omega)$ is the weak partial derivative, $\|u\|_2$ is
-the norm of $u$ in $L^2(\Omega)$, and $\|u\|$ is the norm of $H^1(\Omega)$, so that $\|u\|^2 =
-\|u\|_2^2 + \sum_i \|\partial_i u\|_2^2$. The load of $f$ is the functional
-$v \mapsto \int_\Omega f v$.
+are the Hilbert spaces $H^1(\Omega)$ and $H^1_0(\Omega)$ of
+`Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex`. For $u \in H^1(\Omega)$,
+$\partial_i u \in L^2(\Omega)$ is the weak partial derivative, $\|u\|_2$ is the norm of $u$ in
+$L^2(\Omega)$, and $\|u\|$ is the norm of $H^1(\Omega)$, so that $\|u\|^2 = \|u\|_2^2 + \sum_i
+\|\partial_i u\|_2^2$. The load of $f$ is the functional $v \mapsto \int_\Omega f v$.
 
 Every form of the file is a bounded bilinear form on $H^1(\Omega)$ that is a sum of pairings $(u, v)
 \mapsto \langle T \partial^\alpha u, \partial^\beta v \rangle_{L^2(\Omega)}$, where $T$ is the
@@ -109,11 +109,12 @@ functions and density of the test functions in $H^1_0(\Omega)$.
 
 ## Implementation notes
 
-* A weak problem is `IsGalerkinSolution a (Elliptic.load Ω f) K u` of `Numlib.Variational.Galerkin`,
-  with `K = SobolevEuclideanZero N 1 2 Ω` for the Dirichlet problem and `K = ⊤` for the Neumann
-  problem. Nothing distinguishes the continuous problem from a Galerkin discretization.
-* The space $H^1(\Omega)$ is `SobolevEuclidean N 1 2 Ω`, and its closed subspace $H^1_0(\Omega)$
-  is `SobolevEuclideanZero N 1 2 Ω`.
+* A weak problem is `IsGalerkinSolution a (Elliptic.load Ω f) K u` of
+  `Numlib.Analysis.Variational.Galerkin.Basic`, with `K = SobolevEuclideanZero N 1 2 Ω` for the
+  Dirichlet problem and `K = ⊤` for the Neumann problem. Nothing distinguishes the continuous
+  problem from a Galerkin discretization.
+* The space $H^1(\Omega)$ is `SobolevEuclidean N 1 2 Ω`, and its closed subspace $H^1_0(\Omega)$ is
+  `SobolevEuclideanZero N 1 2 Ω`.
 * The weak derivative $\partial^\alpha u$ is `SobolevMultiIndex.weakDeriv u α`. The derivative
   $\partial_i u$ is the case `α = MultiIndexLE.single i`, and the case `α = 0` is the class of $u$
   in $L^2(\Omega)$, also written `SobolevMultiIndex.fn u` or `SobolevMultiIndex.fnL`.
@@ -123,8 +124,8 @@ functions and density of the test functions in $H^1_0(\Omega)$.
 * The Laplacian of a classical solution is Mathlib's $\Delta$ (`InnerProductSpace.instLaplacian`),
   computed in coordinates by `InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis`.
 * The hypothesis $u \in C^2(\bar\Omega)$ on a classical solution is `ContDiffOnClosure ℝ 2 u Ω` of
-  `Numlib.Analysis.Calculus.ContDiffOnClosure`: $u$ is $C^2$ on $\Omega$ and its derivatives of
-  order at most $2$ extend continuously to $\bar\Omega$, as in footnote 16 of
+  `Numlib.Analysis.Calculus.ContDiff.ContDiffOnClosure`: $u$ is $C^2$ on $\Omega$ and its
+  derivatives of order at most $2$ extend continuously to $\bar\Omega$, as in footnote 16 of
   [brezis2011functional], §9.3. Where boundary values are read, `ContinuousOn u (closure Ω)` is
   assumed in addition. Mathlib's stronger `ContDiffOn ℝ 2 u (closure Ω)` implies both.
 * Proposition 9.24 holds here for every open $\Omega$. The source assumes $\Omega$ bounded and of
@@ -338,7 +339,7 @@ theorem norm_sq_eq (v : SobolevEuclidean N 1 2 Ω) :
     MultiIndexLE.sum_univ_one]
 
 /-- For $v \in H^1(\Omega)$, the Dirichlet form at $(v, v)$ is $\|\nabla v\|_2^2$, the square of the
-gradient norm `SobolevMultiIndex.gradNorm` of `Numlib.Analysis.Sobolev.MultiIndex`. -/
+gradient norm `SobolevMultiIndex.gradNorm` of `Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex`. -/
 theorem dirichletForm_self_eq_gradNorm_sq (v : SobolevEuclidean N 1 2 Ω) :
     dirichletForm Ω v v = SobolevMultiIndex.gradNorm v ^ 2 := by
   rw [dirichletForm_self_eq, gradNorm_eq_sqrt,
@@ -1165,7 +1166,7 @@ $a(u, v) = \ell(v)$ for all $v \in K$.
 This is the variant of `IsGalerkinSolution.existsUnique` whose coercivity hypothesis is on the
 restriction `a.restrict K` of the form, not on the whole space. It covers a form that is
 coercive on $H^1_0(\Omega)$ by Poincaré's inequality but not on $H^1(\Omega)$. Its natural place
-is beside `IsGalerkinSolution.existsUnique` in `Numlib.Variational.Galerkin`. -/
+is beside `IsGalerkinSolution.existsUnique` in `Numlib.Analysis.Variational.Galerkin.Basic`. -/
 theorem _root_.IsGalerkinSolution.existsUnique_of_restrict {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] {a : SesqForm ℝ V} {ℓ : V →L[ℝ] ℝ} {K : Submodule ℝ V} {c : ℝ}
     (hc : 0 < c) (ha : (a.restrict K).IsCoerciveWith c) [CompleteSpace K] :
@@ -1183,7 +1184,7 @@ $v \mapsto \frac12 a(v, v) - \ell(v)$ over $K$ if and only if $a(u, v) = \ell(v)
 $v \in K$.
 
 This is the variant of `SesqForm.isMinOn_energy_iff` with its hypotheses on `a.restrict K`. Its
-natural place is beside that lemma in `Numlib.Variational.LaxMilgram`. -/
+natural place is beside that lemma in `Numlib.Analysis.Variational.Forms.LaxMilgram`. -/
 theorem _root_.SesqForm.isMinOn_energy_iff_of_restrict {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] {a : SesqForm ℝ V} (ℓ : V →L[ℝ] ℝ) {K : Submodule ℝ V}
     (ha : (a.restrict K).IsHermitian) {c : ℝ} (hc : 0 < c)

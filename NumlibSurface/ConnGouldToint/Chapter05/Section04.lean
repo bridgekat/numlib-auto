@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Krylov.Preconditioned
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
 import NumlibSurface.ConnGouldToint.Chapter04.Section04
 
 /-!
@@ -20,7 +20,8 @@ projected preconditioner $N B N^*$, and the two algorithms agree state by state.
 shows that $N B N^*$ solves the augmented system (5.4.5) and that a constrained minimizer satisfies
 the augmented system (5.4.6).
 
-The proofs specialize the PCG method of the backbone module `Numlib.Krylov.Preconditioned`.
+The proofs specialize the PCG method of the backbone module
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned`.
 
 ## Main definitions
 
@@ -50,11 +51,10 @@ The proofs specialize the PCG method of the backbone module `Numlib.Krylov.Preco
 
 ## Deviations from the source
 
-* **Algorithms 5.4.1–5.4.2 and (5.4.1)–(5.4.7)** (generalization). The projected iterations
-  use Hilbert-space maps and an explicit reduced inverse. The null-space reduction only
-  assumes that the parametrization has the prescribed range. The augmented system (5.4.5)
-  uses finite-dimensional spaces for the constraint map and allows a right inverse of the
-  reduced operator.
+* **Algorithms 5.4.1–5.4.2 and (5.4.1)–(5.4.7)** (generalization). The projected iterations use
+  Hilbert-space maps and an explicit reduced inverse. The null-space reduction only assumes that the
+  parametrization has the prescribed range. The augmented system (5.4.5) uses finite-dimensional
+  spaces for the constraint map and allows a right inverse of the reduced operator.
 -/
 
 namespace ConnGouldToint.Chapter05

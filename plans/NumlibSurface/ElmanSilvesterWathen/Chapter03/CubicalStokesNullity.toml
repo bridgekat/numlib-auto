@@ -1,9 +1,0 @@
-namespace = 'ElmanSilvesterWathen.Chapter03'
-
-[[node]]
-id = 'stokesCubicalPressureOperator_ker_eq_range'
-source = 'elman2014finite, §3.3.4, classification of all cubical grid pressure null modes'
-
-[[node]]
-id = 'stokesCubicalPressureOperator_finrank_ker'
-source = 'elman2014finite, §3.3.4, exact pressure nullity on cubical grids'

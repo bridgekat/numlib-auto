@@ -20,8 +20,8 @@ transform $f(\bar x_j) = \sum_k \tilde f_k L_k(\bar x_j)$ (10.39) and the coeffi
 The Gauss and Gauss–Lobatto rules are (10.16) and (10.17)–(10.18) of Section 10.2 for the weight
 `OrthogonalPolynomial.legendreMeasure`, related to the Legendre polynomials by
 `OrthogonalPolynomial.family_eq_legendre`. The closed forms of the weights, the zeros of $L_n'$ and
-the transform come from `Numlib.Approximation.GaussLobatto`, and the bounds on the weights from
-`Numlib.Approximation.OrthogonalPolynomial.LegendreBounds`.
+the transform come from `Numlib.Approximation.Quadrature.GaussLobatto`, and the bounds on the
+weights from `Numlib.Approximation.OrthogonalPolynomial.LegendreBounds`.
 
 ## Main definitions
 
@@ -74,13 +74,12 @@ the transform come from `Numlib.Approximation.GaussLobatto`, and the bounds on t
 
 ## Deviations from the source
 
-* **Equation (10.34)** (reading). `equation_10_34` evaluates $L_n$ in the weight denominator at
-  the Lobatto nodes $\bar x_j$. The printed denominator uses $x_j$, which labels the Gauss nodes
-  in (10.32). `legendreLobattoWeight_bounds` also applies to repeated choices from the Lobatto
-  nodes.
-* **Equation (10.40)** (generalization). `legendreDiscreteCoeff` is a total expression on
-  arbitrary nodes, including $n=0$ and $k>n$. The transform theorem uses the distinct Lobatto
-  nodes and the stated coefficient range.
+* **Equation (10.34)** (reading). `equation_10_34` evaluates $L_n$ in the weight denominator at the
+  Lobatto nodes $\bar x_j$. The printed denominator uses $x_j$, which labels the Gauss nodes in
+  (10.32). `legendreLobattoWeight_bounds` also applies to repeated choices from the Lobatto nodes.
+* **Equation (10.40)** (generalization). `legendreDiscreteCoeff` is a total expression on arbitrary
+  nodes, including $n=0$ and $k>n$. The transform theorem uses the distinct Lobatto nodes and the
+  stated coefficient range.
 
 ## Not formalized
 

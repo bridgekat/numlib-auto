@@ -4,7 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleSideContact
 
-/-! # Tangentially interior side endpoints -/
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Tangentially interior side endpoints
+
+This module accompanies Chapter 1 of [elman2014finite]. If a fine side touches a rectangle at a
+tangentially interior endpoint and both cells extend in the same normal direction, their open cells
+intersect.
+-/
 
 open EuclideanSpace Set TopologicalSpace
 

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Stationary.Splitting
+import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting
 import NumlibSurface.SaadSparse.Chapter04.Section01
 
 /-!
@@ -22,7 +22,8 @@ $L = I - E D^{-1}$ unit lower triangular and $U = D - F$ upper triangular, and e
 sparsity pattern of the corresponding triangular part of $A$. Second, the error of this
 factorization is $A - LU = -E D^{-1} F$. The book does not number the second identity; it is the
 observation that motivates a factorization whose error vanishes where $A$ is nonzero, that is,
-ILU(0). The proofs specialize the splittings of `Numlib.Stationary.Splitting`.
+ILU(0). The proofs specialize the splittings of
+`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting`.
 
 ## Main definitions
 

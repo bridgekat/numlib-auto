@@ -3,15 +3,16 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralNodalAssembly
-import Numlib.FiniteElement.AffineNodalHomogeneous
+import Numlib.NumericalAnalysis.FiniteElement.Conforming.AffineNodalHomogeneous
 
-/-! # Q₁ energy error on parallelogram meshes
+/-!
+# Elman, Silvester and Wathen, Chapter 1: Q₁ energy error on parallelogram meshes
 
-The reference Q₁ interpolation estimate transfers to a physical parallelogram by
-the affine Sobolev chain rule. The determinant factors cancel, giving a constant
-times the forward chart norm squared times the inverse chart norm. The
-homogeneous Dirichlet rate uses a uniform bound on the affine chart condition
-number and the maximum physical edge length.
+The reference Q₁ interpolation estimate transfers to a physical parallelogram by the affine Sobolev
+chain rule. The determinant factors cancel, giving a constant times the forward chart norm squared
+times the inverse chart norm. The homogeneous Dirichlet rate uses a uniform bound on the affine
+chart condition number and the maximum physical edge length. This material accompanies Chapter 1 of
+[elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01
@@ -54,6 +55,8 @@ def parallelogramLinearPart {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) : V ≃L[ℝ] V :=
   Matrix.lpEquiv 2 (parallelogramJacobian_isUnit hv)
 
+/-- For a parallelogram, the affine element map is its linear part plus the image of the
+reference origin. -/
 theorem parallelogramLinearPart_add_center {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) (hp : v 0 + v 2 = v 1 + v 3) (x : V) :
     parallelogramLinearPart hv x + quadrilateralElementMap v 0 = quadrilateralElementMap v x := by
@@ -142,6 +145,8 @@ def parallelogramQ1Interpolate {v : Fin 4 → V} (hv : IsCyclicStrictConvexQuadr
   poissonReferenceTensor q1Axis (u ∘ quadrilateralElementMap v) ∘
     fun y => (parallelogramLinearPart hv).symm (y - quadrilateralElementMap v 0)
 
+/-- Pulling the physical bilinear interpolant back by the parallelogram map gives the
+reference-square bilinear interpolant of the pulled-back function. -/
 theorem parallelogramQ1Interpolate_comp {v : Fin 4 → V} (hv : IsCyclicStrictConvexQuadrilateral v)
     (hp : v 0 + v 2 = v 1 + v 3) (u : V → ℝ) :
     parallelogramQ1Interpolate hv u ∘ quadrilateralElementMap v =

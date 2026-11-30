@@ -4,14 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearInterpolationError
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.MixedParallelogramError
-import Numlib.Analysis.Sobolev.ExtensionHigher
+import Numlib.Analysis.Sobolev.Extension.ExtensionHigher
 
-/-! # First-order mapped Q₁ convergence in the physical energy norm
+/-!
+# Elman, Silvester and Wathen, Chapter 1: First-order mapped Q₁ convergence in the physical energy norm
 
-The local bilinear estimates sum over the mesh using the cellwise chart
-scales. Smooth approximation and bounded nodal evaluation extend the
-estimates to weak $H^2$ data, and Galerkin best approximation gives the
-mixed-boundary convergence estimate of Remark 1.20.
+The local bilinear estimates sum over the mesh using the cellwise chart scales. Smooth approximation
+and bounded nodal evaluation extend the estimates to weak $H^2$ data, and Galerkin best
+approximation gives the mixed-boundary convergence estimate of Remark 1.20. This material
+accompanies Chapter 1 of [elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter01

@@ -4,16 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section04
 import Numlib.Analysis.InnerProductSpace.Energy
-import Numlib.Variational.LaxMilgram
+import Numlib.Analysis.Variational.Forms.LaxMilgram
 
 /-!
-# Continuous small-data solutions for enclosed flow
+# Elman, Silvester and Wathen, Chapter 8: Continuous small-data solutions for enclosed flow
 
-This supplements §8.2 with a fixed point of the solenoidal Oseen solves and
-pressure recovery through the continuous divergence inf–sup condition. The
-existence result uses strict smallness. Existence at equality, existence for
-general forcing, and geometric proofs of the divergence inf–sup and Sobolev
-convection cancellation remain open.
+This supplements §8.2 with a fixed point of the solenoidal Oseen solves and pressure recovery
+through the continuous divergence inf–sup condition. The existence result uses strict smallness.
+Existence at equality, existence for general forcing, and geometric proofs of the divergence inf–sup
+and Sobolev convection cancellation remain open. This material accompanies Chapter 8 of
+[elman2014finite].
 -/
 
 namespace ElmanSilvesterWathen.Chapter08

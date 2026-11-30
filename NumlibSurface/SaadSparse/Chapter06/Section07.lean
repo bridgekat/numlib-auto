@@ -3,14 +3,14 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Coercive
-import Numlib.Krylov.Arnoldi
-import Numlib.Krylov.CG
-import Numlib.Krylov.Hessenberg
-import Numlib.Krylov.Iterate
-import Numlib.Krylov.Lanczos
-import Numlib.Krylov.Subspace
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos
+import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
 import Numlib.LinearAlgebra.Matrix.PosDef
-import Numlib.Projection.Basic
+import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic
 import NumlibSurface.SaadSparse.Chapter06.Section04
 import NumlibSurface.SaadSparse.Chapter06.Section06
 
@@ -35,11 +35,14 @@ $T_m$ by the coefficients of the conjugate gradient algorithm, (6.99)–(6.103).
 For a symmetric positive definite $A$ the four algorithms compute the same iterate, the Galerkin
 iterate: $x_m - x_0 \in \mathcal{K}_m(A, r_0)$ and $b - Ax_m \perp \mathcal{K}_m(A, r_0)$. Algorithm
 6.16 is FOM for a symmetric matrix, and D-Lanczos is DIOM(2). The proofs specialize the backbone
-modules `Numlib.Krylov.CG`, `Numlib.Krylov.Lanczos` and `Numlib.Krylov.Iterate`: Algorithm 6.18 is
-the backbone recurrence `CG.iterate` (`SaadSparse.Chapter06.cg_eq_CG`), so the orthogonality of the
-residuals, the $A$-conjugacy of the directions, the Galerkin property and the three-term form come
-from `Numlib.Krylov.CG`. The modules `NumlibSurface.SaadSparse.Chapter06.Section04` and
-`NumlibSurface.SaadSparse.Chapter06.Section06` supply FOM, DIOM and the Lanczos algorithm.
+modules `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG`,
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos` and
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate`: Algorithm 6.18 is the backbone recurrence
+`CG.iterate` (`SaadSparse.Chapter06.cg_eq_CG`), so the orthogonality of the residuals, the
+$A$-conjugacy of the directions, the Galerkin property and the three-term form come from
+`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG`. The modules
+`NumlibSurface.SaadSparse.Chapter06.Section04` and `NumlibSurface.SaadSparse.Chapter06.Section06`
+supply FOM, DIOM and the Lanczos algorithm.
 
 ## Main definitions
 
@@ -107,10 +110,9 @@ from `Numlib.Krylov.CG`. The modules `NumlibSurface.SaadSparse.Chapter06.Section
   positive definite case of the book. The results on Algorithms 6.16 and 6.17, and the results
   (6.99)–(6.103) that relate Algorithm 6.18 to the Lanczos data, are stated over $\mathbb{R}$, with
   $A$ symmetric or symmetric positive definite.
-* A division by $0$ gives $0$ in Lean, and the inverse of a singular matrix is $0$. The results
-  take the nonsingularity of $T_m$
-  (`IsUnit (T A (v₁ A b x₀) m).det`) and the nonvanishing of the pivots $\eta_i$ as hypotheses where
-  the proofs need them.
+* A division by $0$ gives $0$ in Lean, and the inverse of a singular matrix is $0$. The results take
+  the nonsingularity of $T_m$ (`IsUnit (T A (v₁ A b x₀) m).det`) and the nonvanishing of the pivots
+  $\eta_i$ as hypotheses where the proofs need them.
 * Algorithms 6.16 and 6.17 start from the unit vector $v_1 = r_0/\|r_0\|_2$ of
   `NumlibSurface.SaadSparse.Chapter06.Common`. The lemmas `SaadSparse.Chapter06.lanczosV_v₁`,
   `SaadSparse.Chapter06.T_v₁` and `SaadSparse.Chapter06.lanczosBeta_succ_v₁` translate the Lanczos

@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.ODE.Cauchy
-import Numlib.Analysis.ODE.HilleYosida
+import Numlib.Analysis.Normed.Operator.Unbounded.HilleYosida
 import NumlibSurface.Brezis.Chapter07.Section01
 
 /-!
@@ -22,7 +22,7 @@ nonincreasing (Lemma 7.1), and $D(A^2)$ is dense in $D(A)$ for the graph norm (L
 the reduction of $du/dt + Au + \lambda u = 0$ to problem (6).
 
 Theorem 7.3 specializes the backbone module `Numlib.Analysis.ODE.Cauchy`. The other results
-specialize `Numlib.Analysis.ODE.HilleYosida`, with the operators of
+specialize `Numlib.Analysis.Normed.Operator.Unbounded.HilleYosida`, with the operators of
 `Numlib.Analysis.InnerProductSpace.MaximalMonotone`.
 
 ## Main definitions

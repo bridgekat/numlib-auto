@@ -6,7 +6,7 @@ import Numlib.Analysis.Matrix.Function.CFC
 import Numlib.Analysis.Matrix.Function.Sign
 import Numlib.Analysis.Matrix.SingularValues
 import Numlib.LinearAlgebra.Matrix.OrthogonalTrace
-import Numlib.LinearAlgebra.Matrix.Polar
+import Numlib.LinearAlgebra.Matrix.Decomposition.Polar
 import Numlib.LinearAlgebra.Matrix.PosDef
 
 /-!
@@ -15,11 +15,11 @@ import Numlib.LinearAlgebra.Matrix.PosDef
 A polar decomposition of $A \in \mathbb{K}^{m \times n}$ is a factorization $A = UP$ in which $U$
 has orthonormal columns and $P$ is positive semidefinite. The definition
 `Matrix.IsPolarDecomposition`, the existence of the factorization and the formula
-$P = (A^H A)^{1/2}$ are in `Numlib.LinearAlgebra.Matrix.Polar`. This module proves the facts about
-the polar decomposition that belong to the functions of matrices in [golub2013matrix], §9.4.3: $P$
-is the primary square root of $A^H A$; for a nonsingular square $A$, Newton's iteration $X_0 = A$,
-$X_{k+1} = (X_k + X_k^{-H})/2$ converges quadratically to $U$; the unitary factor satisfies the
-perturbation bounds of Li and Sun; and the sign of the matrix
+$P = (A^H A)^{1/2}$ are in `Numlib.LinearAlgebra.Matrix.Decomposition.Polar`. This module proves the
+facts about the polar decomposition that belong to the functions of matrices in [golub2013matrix],
+§9.4.3: $P$ is the primary square root of $A^H A$; for a nonsingular square $A$, Newton's iteration
+$X_0 = A$, $X_{k+1} = (X_k + X_k^{-H})/2$ converges quadratically to $U$; the unitary factor
+satisfies the perturbation bounds of Li and Sun; and the sign of the matrix
 $\begin{bmatrix} 0 & A \\ A^H & 0 \end{bmatrix}$ is
 $\begin{bmatrix} 0 & U \\ U^H & 0 \end{bmatrix}$.
 

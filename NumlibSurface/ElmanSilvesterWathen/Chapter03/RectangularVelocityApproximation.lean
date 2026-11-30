@@ -6,10 +6,10 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 
 /-!
-# Fitted rectangular velocity approximation
+# Elman, Silvester and Wathen, Chapter 3: Fitted rectangular velocity approximation
 
-Apply the scalar interpolation estimates to both velocity components.
-The full velocity norm combines the energy and volume errors.
+Apply the scalar interpolation estimates to both velocity components. The full velocity norm
+combines the energy and volume errors. This material accompanies Chapter 3 of [elman2014finite].
 -/
 
 open MeasureTheory Set SobolevMultiIndex TopologicalSpace

@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.Positive
 import Numlib.Analysis.InnerProductSpace.Coercive
-import Numlib.Analysis.InnerProductSpace.NormPow
+import Numlib.Analysis.InnerProductSpace.Calculus.NormPow
 
 /-!
 # Quadratic and regularized quadratic models

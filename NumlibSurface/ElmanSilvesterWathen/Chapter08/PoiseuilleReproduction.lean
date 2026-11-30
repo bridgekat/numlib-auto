@@ -8,7 +8,12 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementPressure
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleSquareTrace
 
-/-! # Exact Poiseuille solutions for the rectangular mixed elements -/
+/-!
+# Elman, Silvester and Wathen, Chapter 8: Exact Poiseuille solutions for the rectangular mixed elements
+
+This module accompanies Chapter 8 of [elman2014finite]. On every physical rectangular cell both
+Poiseuille velocity components are reproduced by the nine-node tensor interpolant.
+-/
 
 open Approximation MeasureTheory Set SobolevMultiIndex TopologicalSpace MvPolynomial
 open scoped ENNReal ContDiff

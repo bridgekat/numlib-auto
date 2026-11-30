@@ -5,7 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesZeroBoundaryVelocity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MixedStability
 
-/-! # Continuous Stokes stability on the enclosing domain -/
+/-!
+# Elman, Silvester and Wathen, Chapter 3: Continuous Stokes stability on the enclosing domain
+
+This module accompanies Chapter 3 of [elman2014finite]. The componentwise homogeneous Sobolev
+velocity subspace is closed.
+-/
 
 open ContinuousLinearMap EuclideanSpace MeasureTheory SobolevMultiIndex TopologicalSpace
 open scoped ENNReal

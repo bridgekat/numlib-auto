@@ -11,7 +11,7 @@ Keep it free of dependencies on the rest of `Numlib` other than other upstreamin
 -/
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
-import Numlib.Analysis.Fourier.CosineBasis
+import Numlib.Analysis.Fourier.Series.CosineBasis
 
 /-!
 # Integrals of the Chebyshev polynomials of the second kind

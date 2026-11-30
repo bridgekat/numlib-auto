@@ -1,5 +1,0 @@
-namespace = "ElmanSilvesterWathen.Chapter06"
-
-[[node]]
-id = "existsUnique_weakConvectionDiffusionSolution_of_lipschitzTraceFamily"
-source = "elman2014finite, §6.2, Lipschitz domain with physical boundary data"

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Approximation.MvPolynomial
+import Numlib.Approximation.Polynomial.MvPolynomial
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
 import Numlib.RingTheory.MvPolynomial.TotalDegree
 
@@ -17,8 +17,9 @@ a compact set $D \subseteq \mathbb{R}^d$, the minimax error is $E_n(f) = \inf \{
 onto $\Pi_n^d$, which carries the results from the unit disk to an ellipse.
 
 The space $\Pi_n^d$ is Mathlib's `MvPolynomial.restrictTotalDegree`, and its dimension is the
-backbone `MvPolynomial.finrank_restrictTotalDegree` of `Numlib.Approximation.MvPolynomial`. The
-minimax error is the distance to the copy `Approximation.mvPolyLE` of $\Pi_n^d$ inside $C(D)$.
+backbone `MvPolynomial.finrank_restrictTotalDegree` of
+`Numlib.Approximation.Polynomial.MvPolynomial`. The minimax error is the distance to the copy
+`Approximation.mvPolyLE` of $\Pi_n^d$ inside $C(D)$.
 
 ## Main definitions
 
@@ -52,10 +53,10 @@ minimax error is the distance to the copy `Approximation.mvPolyLE` of $\Pi_n^d$ 
 
 ## Deviations from the source
 
-* **Exercise 14.1.1** (partial translation). The formalization proves the change of variables
-  for polynomial spaces and the diagonal image of the ball in arbitrary dimension. The book
-  asks for the approximation results on a planar ellipse, including the transferred rate of
-  Theorem 14.1.1. The definition of the ellipsoid uses totalized division at zero semiaxes.
+* **Exercise 14.1.1** (partial translation). The formalization proves the change of variables for
+  polynomial spaces and the diagonal image of the ball in arbitrary dimension. The book asks for the
+  approximation results on a planar ellipse, including the transferred rate of Theorem 14.1.1. The
+  definition of the ellipsoid uses totalized division at zero semiaxes.
 
 ## Not formalized
 

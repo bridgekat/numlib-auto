@@ -14,15 +14,15 @@ import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import Numlib.Analysis.Sobolev.Interval.Vector
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Analysis.PSeries
-import Numlib.Analysis.Fourier.SineBasis
-import Numlib.Analysis.InnerProductSpace.OrthonormalSeries
+import Numlib.Analysis.Fourier.Series.SineBasis
+import Numlib.Analysis.InnerProductSpace.Orthogonality.OrthonormalSeries
 import Numlib.Analysis.ODE.Cauchy
 import Numlib.Analysis.PDE.DirichletLaplacian
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import NumlibSurface.BenIsraelGreville.Chapter09.Section03
 import Numlib.Analysis.Sobolev.Interval
-import Numlib.IntegralEquations.L2Kernel
+import Numlib.Analysis.IntegralEquations.L2Kernel
 import Numlib.LinearAlgebra.Matrix.GeneralizedInverse
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 
@@ -3519,7 +3519,8 @@ def scalarSobolevExpression (c : Fin (n + 2) → ℝ → ℝ)
     (hc : ∀ j, ContinuousOn (c j) (Icc l r)) : H →L[ℝ] S :=
   ∑ j, (scalarCoefficientMultiplier (c j) (hc j)).comp (SobolevInterval.derivL (n + 1) l r j)
 
-/-- The Sobolev expression acts almost everywhere as the coefficient-weighted sum of weak derivatives. -/
+/-- The Sobolev expression acts almost everywhere as the coefficient-weighted sum of weak
+derivatives. -/
 theorem scalarSobolevExpression_apply_ae (c : Fin (n + 2) → ℝ → ℝ)
     (hc : ∀ j, ContinuousOn (c j) (Icc l r)) (u : H) :
     scalarSobolevExpression c hc u =ᵐ[μ] fun t =>
@@ -3572,7 +3573,8 @@ def scalarSobolevBoundarySpace (hlr : l < r)
     (M : Matrix (Fin m) (Fin (n + 1) ⊕ Fin (n + 1)) ℝ) : Submodule ℝ H :=
   ((LinearMap.toContinuousLinearMap M.mulVecLin).comp (scalarSobolevBoundaryTrace hlr)).ker
 
-/-- A Sobolev function satisfies the homogeneous trace constraint exactly when its boundary residual is zero. -/
+/-- A Sobolev function satisfies the homogeneous trace constraint exactly when its boundary residual
+is zero. -/
 theorem mem_scalarSobolevBoundarySpace_iff (hlr : l < r)
     (M : Matrix (Fin m) (Fin (n + 1) ⊕ Fin (n + 1)) ℝ) (u : H) :
     u ∈ scalarSobolevBoundarySpace hlr M ↔ M.mulVec (scalarSobolevBoundaryTrace hlr u) = 0 :=
@@ -4942,7 +4944,8 @@ def scalarFormalAdjointCoefficients (l r : ℝ) (c : Fin (n + 2) → ℝ → ℝ
     (-1) ^ k.val * (k.val.choose j.val : ℝ) *
       iteratedDerivWithin (k.val - j.val) (c k) (Icc l r) t else 0
 
-/-- The differentiability assumptions on the original coefficients give continuous formal adjoint coefficients. -/
+/-- The differentiability assumptions on the original coefficients give continuous formal adjoint
+coefficients. -/
 theorem continuousOn_scalarFormalAdjointCoefficients (hlr : l < r)
     (c : Fin (n + 2) → ℝ → ℝ)
     (hc : ∀ j, ContDiffOn ℝ j.val (c j) (Icc l r)) (j : Fin (n + 2)) :
@@ -5072,7 +5075,8 @@ def scalarInitialBoundaryMatrix (hlr : l < r)
   LinearMap.toMatrix' ((scalarSobolevBoundaryResidual hlr M).comp
     (F.symm.toContinuousLinearMap.comp (ContinuousLinearMap.inr ℝ S J))).toLinearMap
 
-/-- Applying the boundary matrix to the homogeneous initial-value solution gives its boundary residual. -/
+/-- Applying the boundary matrix to the homogeneous initial-value solution gives its boundary
+residual. -/
 theorem scalarInitialBoundaryMatrix_mulVec (hlr : l < r)
     (c : Fin (n + 2) → ℝ → ℝ) (hc : ∀ j, ContinuousOn (c j) (Icc l r))
     (hnz : ∀ t ∈ Icc l r, c last t ≠ 0)
@@ -5212,7 +5216,8 @@ private theorem squareInclusion_preserving :
     (s := Jπ ×ˢ Jπ) (measurableSet_Ioo.prod measurableSet_Ioo)
   exact (he.symm squareCoordinateEquiv).comp hsub₂
 
-/-- The measure-preserving product coordinates give a linear isometry on square-integrable functions. -/
+/-- The measure-preserving product coordinates give a linear isometry on square-integrable
+functions. -/
 def squareL2Equiv : Lp ℝ 2 (volume.restrict (dirichletSquare : Set V₂)) ≃ₗᵢ[ℝ]
     Lp ℝ 2 μ□ := by
   let f (p : Iπ × Iπ) := squareCoordinateEquiv.symm (p.1.val, p.2.val)
@@ -6397,6 +6402,8 @@ def intervalVectorSobolevBoundaryCLM (hab : a < b) :
       (fun i => (ContinuousLinearMap.proj i).comp
         (intervalVectorSobolevTraceCLM hab ⟨b, right_mem_Icc.2 hab.le⟩)))
 
+/-- Applying the continuous linear boundary trace map gives the pair of endpoint vectors of a
+Sobolev function. -/
 @[simp] theorem intervalVectorSobolevBoundaryCLM_apply (hab : a < b)
     (u : IntervalVectorSobolev ι a b) :
     intervalVectorSobolevBoundaryCLM hab u = intervalVectorSobolevBoundary u := by
@@ -6422,6 +6429,8 @@ def intervalVectorSobolevBoundarySubmodule (hab : a < b) (S : Submodule ℝ (ι 
     Submodule ℝ (IntervalVectorSobolev ι a b) :=
   S.comap (intervalVectorSobolevBoundaryCLM hab).toLinearMap
 
+/-- A vector Sobolev function belongs to the boundary submodule exactly when its endpoint trace pair
+belongs to the prescribed subspace. -/
 @[simp] theorem mem_intervalVectorSobolevBoundarySubmodule_iff (hab : a < b)
     (S : Submodule ℝ (ι ⊕ ι → ℝ)) (u : IntervalVectorSobolev ι a b) :
     u ∈ intervalVectorSobolevBoundarySubmodule hab S ↔ intervalVectorSobolevBoundary u ∈ S := by
@@ -6438,6 +6447,8 @@ def intervalVectorFirstOrderValue (A₁ A₀ : ℝ → Matrix ι ι ℝ)
     (intervalVectorSobolevDerivCLM 1) +
   (intervalVectorMatrixL2Mul A₀ hA₀).comp (intervalVectorSobolevDerivCLM 0)
 
+/-- The continuous linear map for $A_1u' + A_0u$ acts by multiplying the weak first derivative and
+the function by their respective matrix coefficients, then adding the results in vector $L^2$. -/
 @[simp] theorem intervalVectorFirstOrderValue_apply (A₁ A₀ : ℝ → Matrix ι ι ℝ)
     (hA₁ : ∀ i j, ContDiffOn ℝ 1 (fun t => A₁ t i j) (Icc a b))
     (hA₀ : ∀ i j, ContinuousOn (fun t => A₀ t i j) (Icc a b))

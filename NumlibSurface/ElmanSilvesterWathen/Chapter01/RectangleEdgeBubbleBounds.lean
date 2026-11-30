@@ -5,11 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleEdgeBubbleLift
 
 /-!
-# Shape-scaled estimates for physical side bubbles
+# Elman, Silvester and Wathen, Chapter 1: Shape-scaled estimates for physical side bubbles
 
-The tangential affine factor and the normal endpoint factor separate
-on each physical rectangle. Their exact squared norms control the
-physical gradient in every side orientation.
+The tangential affine factor and the normal endpoint factor separate on each physical rectangle.
+Their exact squared norms control the physical gradient in every side orientation. This material
+accompanies Chapter 1 of [elman2014finite].
 -/
 
 open Approximation EuclideanSpace MeasureTheory Set SobolevMultiIndex
