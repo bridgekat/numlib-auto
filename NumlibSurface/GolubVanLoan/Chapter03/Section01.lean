@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Data.Matrix.ColumnRowPartitioned
-import Numlib.NumericalAnalysis.FloatingPoint.Program
-import Numlib.NumericalAnalysis.FloatingPoint.Substitution
+import Numlib.FloatingPoint.Program
+import Numlib.FloatingPoint.Substitution
 
 /-!
 # Golub and Van Loan, Section 3.1: Triangular systems
@@ -21,9 +21,9 @@ several right-hand sides, nonsquare triangular systems (§3.1.6), and products a
 triangular matrices (§3.1.7).
 
 The proofs specialize the backbone modules
-`Numlib.NumericalAnalysis.LinearAlgebra.Direct.Substitution`, which defines the exact substitutions
+`Numlib.NumericalLinearAlgebra.Direct.Substitution`, which defines the exact substitutions
 `Matrix.forwardSubst` and `Matrix.backSubst`, and
-`Numlib.NumericalAnalysis.FloatingPoint.Substitution`, which defines the rounding relations of the
+`Numlib.FloatingPoint.Substitution`, which defines the rounding relations of the
 substitutions and proves their backward error bounds (Theorem 8.5 of [higham2002accuracy]).
 
 ## Main definitions
@@ -76,12 +76,12 @@ substitutions and proves their backward error bounds (Theorem 8.5 of [higham2002
 
 * Every algorithm is a program generic in a monad `M` and a rounding hook `rnd : ℝ → M ℝ`, as in the
   algorithm conventions of `NumlibSurface.GolubVanLoan` and
-  `Numlib.NumericalAnalysis.FloatingPoint.Program`. It overwrites `b : Fin n → ℝ` by
+  `Numlib.FloatingPoint.Program`. It overwrites `b : Fin n → ℝ` by
   `Function.update`. With `M := Id` and `rnd := pure` it computes in exact arithmetic. With
   `M := SetM` and `rnd := fp.round` its run set contains every result that floating-point evaluation
   in the rounding model `fp` can produce.
 * Each algorithm has a rounding bridge `…_rounds`, which says that every run satisfies a relation of
-  `Numlib.NumericalAnalysis.FloatingPoint.Substitution`, with no hypothesis on the matrix. The
+  `Numlib.FloatingPoint.Substitution`, with no hypothesis on the matrix. The
   row-oriented versions satisfy the inner-product relations `FloatingPoint.RoundsForwardSubstDot`
   and `FloatingPoint.RoundsBackSubstDot`; the column-oriented versions satisfy the
   running-difference relations `FloatingPoint.RoundsForwardSubst` and

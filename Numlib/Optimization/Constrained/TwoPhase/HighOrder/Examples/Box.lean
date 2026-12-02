@@ -11,10 +11,10 @@ import Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.Plane
 
 This file defines the data of the examples of runs of high-order target-following methods in
 `Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.BoxBadIter` and
-`Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.BoxARqp`. On $\mathbb{R}^2$ the simple
-constraint set is the square $X = [-1, 1]^2$, the objectives are $f_a(x) = x_1 - a x_2$, and the
-equality constraint is $c(x) = x_1^2/2 \in \mathbb{R}^1$. The first-order Taylor decrement of the
-merit function $\mu(\cdot, t) = \frac12 \|r(\cdot, t)\|^2$ is explicit
+`Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.BoxRegularization`. On $\mathbb{R}^2$
+the simple constraint set is the square $X = [-1, 1]^2$, the objectives are $f_a(x) = x_1 - a x_2$,
+and the equality constraint is $c(x) = x_1^2/2 \in \mathbb{R}^1$. The first-order Taylor decrement
+of the merit function $\mu(\cdot, t) = \frac12 \|r(\cdot, t)\|^2$ is explicit
 (`Constrained.TwoPhaseExample.Box.taylorDecrement_one`). It gives an upper bound on the first-order
 measure by the Cauchy–Schwarz inequality, and a lower bound along the direction $-e_1$.
 

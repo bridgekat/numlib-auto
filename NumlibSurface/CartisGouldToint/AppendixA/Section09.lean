@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Approximation.Interpolation.Hermite
-import Numlib.Approximation.Spline.HermiteSpline
+import Numlib.Approximation.Spline.Hermite
 
 /-!
 # Cartis, Gould and Toint, Section A.9: Polynomial Hermite interpolation
@@ -16,7 +16,7 @@ of degree at most $2p + 1$ with $\pi^{(j)}(0) = f_0^{(j)}$ and $\pi^{(j)}(s) = f
 The hypotheses compare the right jet with the derivatives of the Taylor polynomial of the left jet,
 $$T^{(j)}_{f,p}(0, s) = \sum_{i=j}^p \frac{f_0^{(i)} s^{i-j}}{(i-j)!}.$$
 The proofs specialize the backbone modules `Numlib.Approximation.Interpolation.Hermite` and
-`Numlib.Approximation.Spline.HermiteSpline`.
+`Numlib.Approximation.Spline.Hermite`.
 
 ## Main results
 

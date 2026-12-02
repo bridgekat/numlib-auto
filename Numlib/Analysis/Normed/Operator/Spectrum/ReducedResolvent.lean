@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Normed.Operator.Spectrum.Normal
 import Numlib.Analysis.Normed.Operator.Spectrum.Perturbation
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod
+import Numlib.NumericalLinearAlgebra.Eigen.PowerMethod
 
 /-!
 # The reduced resolvent and the condition number of an eigenvector
@@ -57,7 +57,7 @@ normal operator the condition number is computed: $\operatorname{Cond}(u) = 1 /
 ## Implementation notes
 
 * Every result rests on the splitting `Krylov.isCompl_maxGenEigenspace` of
-  `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod`, which is why this module imports that
+  `Numlib.NumericalLinearAlgebra.Eigen.PowerMethod`, which is why this module imports that
   one. The projector $P$ is the oblique `Module.End.spectralProjector A (· = l)`, not an orthogonal
   projection, so no inner product is used and the space is only a normed space. The hypotheses that
   $\mathbb{K}$ is algebraically closed and $E$ is finite-dimensional make the generalized

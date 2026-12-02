@@ -13,7 +13,7 @@ import Numlib.LinearAlgebra.MinpolyOn
 # Liesen and Strakoš, Section 4.2: Cyclic subspaces and the Jordan canonical form
 
 Section 4.2 of [liesen2013krylov] introduces minimal polynomials of vectors and invariant subspaces.
-Cyclic subspaces and grades come from `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace`, and
+Cyclic subspaces and grades come from `Numlib.NumericalLinearAlgebra.Krylov.Subspace`, and
 the existence of a Jordan basis comes from `Numlib.LinearAlgebra.Matrix.Spectrum.Jordan`.
 
 ## Main definitions

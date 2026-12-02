@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Matrix.KroneckerSum
-import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.Basic
-import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ModelProblem
+import Numlib.NumericalLinearAlgebra.Multigrid.Basic
+import Numlib.NumericalLinearAlgebra.Multigrid.ModelProblem
 
 /-!
 # Saad, Section 13.3: Inter-grid operations
@@ -14,7 +14,7 @@ a fine grid and the coarse grid obtained from it by dropping every other point, 
 dimensions. The **prolongation** $I_{2h}^h$ is linear interpolation (13.30), (13.31). The
 **restriction** $I_h^{2h}$ is injection (13.32) or full weighting (13.33)–(13.34), (13.38). The
 one-dimensional matrices are `Multigrid.linearInterpolation` and `Multigrid.fullWeighting` of
-`Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ModelProblem`, and the two-dimensional ones are
+`Numlib.NumericalLinearAlgebra.Multigrid.ModelProblem`, and the two-dimensional ones are
 their Kronecker products.
 
 The main results say that full weighting is a scaled transpose of linear interpolation,
@@ -70,7 +70,7 @@ adjoint of the prolongation, because the factor $2^d$ cancels.
 ## Implementation notes
 
 * The backbone coarse-grid projector `Multigrid.coarseProjection A hA Pr` of
-  `Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.Basic` is built from the prolongation alone,
+  `Numlib.NumericalLinearAlgebra.Multigrid.Basic` is built from the prolongation alone,
   with the adjoint $(I_{2h}^h)^*$ as its restriction. It depends on the prolongation only through
   its range. By (13.35) the restriction of the book is a positive multiple of this adjoint, so the
   two give the same coarse-grid correction (`SaadSparse.Chapter13.coarseProjection_eq_of_scaled`,

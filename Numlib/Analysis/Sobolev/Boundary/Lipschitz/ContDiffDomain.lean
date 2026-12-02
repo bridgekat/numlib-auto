@@ -74,7 +74,7 @@ $\partial\Omega$.
 
 * The divergence theorem is stated for $F \in C^1(\overline{\Omega})$, that is,
   `ContinuousOn F (closure Ω)` and `ContDiffOnClosure ℝ 1 F Ω`
-  (`Numlib.Analysis.Calculus.ContDiff.ContDiffOnClosure`). This is the regularity of the Green
+  (`Numlib.Analysis.Calculus.ContDiff.OnClosure`). This is the regularity of the Green
   formulas of the books. The case $F \in C^1(\mathbb{R}^N)$ is the corollary
   `BoundaryData.integral_div_eq_of_contDiff`.
 * The proof uses no Piola identity, no area formula and no Hausdorff measure.

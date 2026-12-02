@@ -1,6 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 import Mathlib.Analysis.InnerProductSpace.Orthogonal
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalLinearAlgebra.Krylov.Subspace
 
 /-!
 # Liesen and Strakoš, Section 4.1: CG-like descent methods

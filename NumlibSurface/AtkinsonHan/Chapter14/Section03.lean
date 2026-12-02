@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Approximation.Quadrature.DiskQuadrature
+import Numlib.Approximation.Quadrature.Disk
 import Numlib.Approximation.Polynomial.Hyperinterpolation
 import NumlibSurface.AtkinsonHan.Chapter14.Section02
 
@@ -19,7 +19,7 @@ projection onto $\Pi_n^d$ (14.3.5). The book builds one rule on the disk (14.3.1
 the radius and the trapezoidal rule in the angle, and this rule is exact on $\Pi_{2n}^2$.
 
 The general statements are the backbone `Numlib.Approximation.Polynomial.Hyperinterpolation`, and
-the disk rule is `Numlib.Approximation.Quadrature.DiskQuadrature`.
+the disk rule is `Numlib.Approximation.Quadrature.Disk`.
 
 ## Main definitions
 
@@ -172,7 +172,7 @@ $(n + 1)(2n + 1)$ weights $(2\pi / (2n + 1)) \, \omega_l r_l$ are positive.
 $\Pi_{2n}^2$ and not further. For $n = 1$ and $f = x^3$, the integral over the disk is $0$ by
 symmetry, but the rule gives about $0.3055$. The reason is that $\cos^a \theta \sin^b \theta$
 with $a + b = 2n + 1$ contains the frequencies $\pm(2n + 1)$, which the $2n + 1$ equispaced
-angles do not annihilate; `Numlib.Approximation.Quadrature.DiskQuadrature` gives the mechanism.
+angles do not annihilate; `Numlib.Approximation.Quadrature.Disk` gives the mechanism.
 Nothing in the chapter is weakened: (14.3.3), the only use of (14.3.1) in the book, applies the
 rule to products of two elements of $\Pi_n^2$, and needs only $\Pi_{2n}^2$.
 

@@ -6,8 +6,8 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 import Numlib.Analysis.Calculus.VectorField.ClosedOneForm
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Numlib.Approximation.Interpolation.NodalInterpolation
-import Numlib.Analysis.Calculus.VectorField.EuclideanVectorField
+import Numlib.Approximation.Interpolation.Nodal
+import Numlib.Analysis.Calculus.VectorField.Euclidean
 
 /-!
 # Elman, Silvester and Wathen, Chapter 3 opening and Section 3.1: Stokes reference problems

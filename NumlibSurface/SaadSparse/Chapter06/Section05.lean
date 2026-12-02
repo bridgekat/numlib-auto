@@ -3,13 +3,13 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.QuasiMinRes
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Relations
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
-import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic
+import Numlib.NumericalLinearAlgebra.Krylov.Arnoldi
+import Numlib.NumericalLinearAlgebra.Krylov.Hessenberg
+import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
+import Numlib.NumericalLinearAlgebra.Krylov.QuasiMinRes
+import Numlib.NumericalLinearAlgebra.Krylov.GalerkinMinRes
+import Numlib.NumericalLinearAlgebra.Krylov.Subspace
+import Numlib.NumericalLinearAlgebra.Projection.Basic
 import NumlibSurface.SaadSparse.Chapter06.Common
 import NumlibSurface.SaadSparse.Chapter06.Section03
 import NumlibSurface.SaadSparse.Chapter06.Section04
@@ -35,10 +35,10 @@ quasi-minimal-residual methods QGMRES and DQGMRES on a non-orthogonal basis with
 and Nachtigal (Theorem 6.11), the relations between the residual norms of FOM and GMRES
 (Propositions 6.12–6.17), residual smoothing (Algorithm 6.14 and Lemma 6.18), and complex GMRES
 (Section 6.5.9). The proofs specialize the Givens rotations of
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg`, the minimal-residual and Galerkin
-specifications of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate`, the relations of
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Relations` and the quasi-minimal-residual theory of
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.QuasiMinRes`.
+`Numlib.NumericalLinearAlgebra.Krylov.Hessenberg`, the minimal-residual and Galerkin
+specifications of `Numlib.NumericalLinearAlgebra.Krylov.IterateSpec`, the relations of
+`Numlib.NumericalLinearAlgebra.Krylov.GalerkinMinRes` and the quasi-minimal-residual theory of
+`Numlib.NumericalLinearAlgebra.Krylov.QuasiMinRes`.
 
 ## Main definitions
 
@@ -191,7 +191,7 @@ approximation, defined by the least-squares problem in Hessenberg coordinates, i
 minimal-residual iterate `Krylov.IsMinResidualIterate` of the backbone. Proposition 6.9(2), (6.41),
 (6.42), Proposition 6.10 and the bound of $n$ steps follow from backbone theorems through this
 equivalence and the relation between the Givens data here and `Krylov.rotated`. Most results of
-Section 6.5.7 specialize the relations of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Relations`.
+Section 6.5.7 specialize the relations of `Numlib.NumericalLinearAlgebra.Krylov.GalerkinMinRes`.
 Lemma 6.16 is about coordinates, not approximations, and is proved by the computation (6.72)–(6.73)
 of the book: $\tilde R_m$ and $R_m$ differ in the single entry $(m, m)$. For QMRS applied to IOM,
 the scale factor $\tau_m$ is the quasi-residual norm $|\gamma_{m+1}|$ by (6.57) and (6.47), the
@@ -2546,7 +2546,7 @@ $x_m = x_0 + \sum_{j=1}^m (y_m)_j v_j$, where $y_m$ minimizes the quasi-residual
 $\|\beta e_1 - \bar H_m y\|_2$.
 
 This brings the quasi-minimal-residual theory of
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.QuasiMinRes`, which QMR, TFQMR and FGMRES also
+`Numlib.NumericalLinearAlgebra.Krylov.QuasiMinRes`, which QMR, TFQMR and FGMRES also
 use, to Algorithms 6.12 and 6.13.
 
 **Reading.** The definitions allow an arbitrary Hessenberg relation and real or complex

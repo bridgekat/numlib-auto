@@ -2,15 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
-import Numlib.LinearAlgebra.Matrix.Block.BlockTridiagonal
+import Numlib.NumericalLinearAlgebra.Krylov.Preconditioned
+import Numlib.LinearAlgebra.Matrix.Block.Tridiagonal
 import Numlib.LinearAlgebra.Matrix.Special.MMatrix
-import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ApproximateInverse
-import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ILU
-import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Polynomial
-import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Additive
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Sweep
+import Numlib.NumericalLinearAlgebra.Preconditioner.ApproximateInverse
+import Numlib.NumericalLinearAlgebra.Preconditioner.ILU
+import Numlib.NumericalLinearAlgebra.Preconditioner.Polynomial
+import Numlib.NumericalLinearAlgebra.Projection.Additive
+import Numlib.NumericalLinearAlgebra.Stationary.SPD
+import Numlib.NumericalLinearAlgebra.Stationary.Sweep
 import NumlibSurface.GolubVanLoan.Chapter01.Section01
 import NumlibSurface.GolubVanLoan.Chapter01.Section04
 import NumlibSurface.GolubVanLoan.Chapter11.Section01
@@ -33,15 +33,15 @@ PCG as an accelerated splitting ((11.5.4)–(11.5.5), §11.5.7), incomplete Chol
 preconditioners ((11.5.10), §11.5.9), factorizations and splittings of saddle-point matrices
 (§11.5.10), and domain decomposition and Schwarz preconditioners ((11.5.11), §11.5.11).
 
-The proofs specialize the backbone. `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned`
+The proofs specialize the backbone. `Numlib.NumericalLinearAlgebra.Krylov.Preconditioned`
 gives PCG as CG for $M^{-1}A$ in the $M$-inner product (`Krylov.PCG.iterate`).
-`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ILU` gives incomplete Cholesky factorizations
+`Numlib.NumericalLinearAlgebra.Preconditioner.ILU` gives incomplete Cholesky factorizations
 (`Matrix.IsIC`), `Numlib.LinearAlgebra.Matrix.Special.MMatrix` gives Stieltjes matrices
 (`Matrix.IsStieltjes`), and
-`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ApproximateInverse` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Polynomial` give sparse approximate inverses
-and Neumann polynomials. `Numlib.LinearAlgebra.Matrix.Block.BlockTridiagonal` gives the block
-Cholesky factorization, and `Numlib.NumericalAnalysis.LinearAlgebra.Projection.Additive` gives the
+`Numlib.NumericalLinearAlgebra.Preconditioner.ApproximateInverse` and
+`Numlib.NumericalLinearAlgebra.Preconditioner.Polynomial` give sparse approximate inverses
+and Neumann polynomials. `Numlib.LinearAlgebra.Matrix.Block.Tridiagonal` gives the block
+Cholesky factorization, and `Numlib.NumericalLinearAlgebra.Projection.Additive` gives the
 additive and multiplicative Schwarz steps. The source analyses no rounding error in this section, so
 only exact specifications are stated.
 

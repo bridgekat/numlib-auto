@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Direct.ConditionEstimation
-import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Refinement
+import Numlib.NumericalLinearAlgebra.Direct.ConditionEstimation
+import Numlib.NumericalLinearAlgebra.Direct.Refinement
 import NumlibSurface.GolubVanLoan.Chapter02.Section06
 import NumlibSurface.GolubVanLoan.Chapter03.Section04
 
@@ -23,8 +23,8 @@ For condition estimation, the module proves the implication $Ay = d \Rightarrow 
 substitution with a right-hand side chosen during the solve (3.5.6), the condition estimator
 Algorithm 3.5.1 for an upper triangular $T$, and the estimate of $\kappa_\infty(A)$ from $PA = LU$
 of §3.5.4. In exact arithmetic each estimate is a lower bound for the condition number. The proofs
-use `Numlib.NumericalAnalysis.LinearAlgebra.Direct.Refinement` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Direct.ConditionEstimation`.
+use `Numlib.NumericalLinearAlgebra.Direct.Refinement` and
+`Numlib.NumericalLinearAlgebra.Direct.ConditionEstimation`.
 
 ## Main definitions
 

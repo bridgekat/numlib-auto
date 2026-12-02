@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Boundary.Lipschitz.HausdorffBoundaryMeasure
-import Numlib.Analysis.Sobolev.Boundary.Lipschitz.BoundarySupport
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.HausdorffMeasure
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.MeasureSupport
 import Numlib.Analysis.Sobolev.Inequality.DenyLions
 import Numlib.LinearAlgebra.Matrix.SaddlePoint
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PoissonRectangleRefinement

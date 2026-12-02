@@ -24,7 +24,7 @@ So the columns of $F_n$ are eigenvectors of every circulant, and the eigenvalues
 entries of $\bar F_n z$. This is Theorem 4.8.2 of [golub2013matrix] (§4.8.2). The complex conjugate
 statement says that the columns of $\bar F_n$ are eigenvectors with the eigenvalues $(F_n z)_k$.
 This is the form that the von Neumann stability analysis of
-`Numlib.NumericalAnalysis.FiniteDifference.VonNeumann` uses, because its Fourier modes are the
+`Numlib.FiniteDifference.VonNeumann` uses, because its Fourier modes are the
 columns of $\bar F_n$. Both forms rest on one computation, the character property
 $\omega^{(j - s)k} = \omega^{jk} \omega^{-sk}$ of the columns.
 

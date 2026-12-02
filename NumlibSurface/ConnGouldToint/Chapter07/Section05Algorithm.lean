@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Data.List.OfFn
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
+import Numlib.NumericalLinearAlgebra.Krylov.Preconditioned
 import Numlib.Optimization.Subproblem.Krylov
 
 /-!
@@ -22,8 +22,8 @@ lifts $h$ to $s = \sum_i h_i q_i$ with the Lanczos vectors $q_i$. Each trial rep
 for the stopping test. This module defines the trials, proves that they are feasible, proves that
 the reported reduced residual is the norm of the full shifted residual, and proves that a scan of
 the trials with a nonnegative tolerance terminates by the first invariant Krylov subspace. The
-proofs use `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos` and the ball characterization
+proofs use `Numlib.NumericalLinearAlgebra.Krylov.Preconditioned`,
+`Numlib.NumericalLinearAlgebra.Krylov.Lanczos` and the ball characterization
 `Subproblem.isMinOn_closedBall_iff`.
 
 ## Main definitions

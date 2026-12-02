@@ -123,7 +123,7 @@ vanish, and it has dimension $\min(n, k)$.
   $K[X]/(X^k)$ comes from `AdjoinRoot.powerBasis'` and `basisOfTopLeSpanOfCardEqFinrank`. Neither
   theorem is proved again here.
 * The block diagonal results that the multiplicity statements use are in
-  `Numlib.LinearAlgebra.Matrix.Block.BlockDiagonal` and `Numlib.LinearAlgebra.Matrix.Rank`.
+  `Numlib.LinearAlgebra.Matrix.Block.Diagonal` and `Numlib.LinearAlgebra.Matrix.Rank`.
 * The eigenvalue split is done first, so that the grouped statement comes first; the flat statement
   is a reindexing of it. The opposite order, `Module.equiv_directSum_of_isTorsion` applied to
   `Module.AEval' f` directly, gives the flat statement in one step, but then the grouping must be

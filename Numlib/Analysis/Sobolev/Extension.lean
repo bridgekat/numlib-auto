@@ -6,7 +6,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Upstreaming candidate: general material with no numerical-analysis-specific content, written
 to Mathlib conventions with a view to contributing it to Mathlib.
 Natural home: `Mathlib.Analysis.Distribution.Sobolev`, beside the material of
-`Numlib/Analysis/Sobolev/Reflection.lean` and `Numlib/Analysis/Sobolev/Chart.lean`.
+`Numlib/Analysis/Sobolev/Extension/Reflection.lean` and `Numlib/Analysis/Sobolev/Domain/Chart.lean`.
 Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
 -/
 import Numlib.Analysis.Sobolev.Extension.Reflection

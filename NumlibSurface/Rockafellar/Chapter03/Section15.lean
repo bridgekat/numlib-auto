@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Convex.Duality.GaugeLike
+import Numlib.Analysis.Convex.Duality.MonotoneConjugate
 import Numlib.Analysis.Convex.Recession.Cone
 import NumlibSurface.Rockafellar.Chapter03.Section13
 
@@ -19,8 +19,8 @@ with the origin in the interior; describes the gauge-like closed proper convex f
 conjugates; and extends polarity to non-negative convex functions $f$ with $f(0) = 0$ through
 $f^\circ(x^*) = \inf \{\mu^* \ge 0 \mid \langle x, x^* \rangle \le 1 + \mu^* f(x) \text{ for all }
 x\}$ and the obverse of $f$. All 11 numbered results of the section are formalized. The proofs
-specialize `Numlib.Analysis.Convex.Duality.Gauge` and `Numlib.Analysis.Convex.Duality.GaugeLike` to
-the self-pairing of $\mathbb{R}^n$.
+specialize `Numlib.Analysis.Convex.Duality.Gauge` and
+`Numlib.Analysis.Convex.Duality.MonotoneConjugate` to the self-pairing of $\mathbb{R}^n$.
 
 The unnumbered text of the section is formalized as well: a gauge is the gauge of its own unit level
 set, and a closed gauge determines the closed convex set containing the origin; gauges polar to each

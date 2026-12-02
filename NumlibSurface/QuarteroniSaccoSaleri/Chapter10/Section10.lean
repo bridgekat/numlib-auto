@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.FiniteDifference.Derivative
+import Numlib.FiniteDifference.Derivative
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter10.Section03
 
 /-!
@@ -21,7 +21,7 @@ the unique scheme (10.69) of order six. Section 10.10.3 treats the pseudo-spectr
 $\mathcal{D}_n f = (\Pi^{GL}_{n,w} f)'$ at the Chebyshev–Gauss–Lobatto nodes of (10.21), with the
 differentiation matrix (10.72)–(10.73).
 
-The proofs specialize `Numlib.NumericalAnalysis.FiniteDifference.Derivative`: the difference
+The proofs specialize `Numlib.FiniteDifference.Derivative`: the difference
 quotients `FiniteDifference.forwardDiff`, `FiniteDifference.backwardDiff`,
 `FiniteDifference.centredDiff` and `FiniteDifference.secondCentredDiff` with their mean-value
 errors, the consistency error `FiniteDifference.compactError` with

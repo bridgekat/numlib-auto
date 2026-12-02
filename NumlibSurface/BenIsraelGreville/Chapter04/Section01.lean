@@ -2,10 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Algebra.Group.Drazin
+import Numlib.LinearAlgebra.GeneralizedInverse.Drazin
 import Numlib.LinearAlgebra.Eigenspace.Spectral
 import NumlibSurface.BenIsraelGreville.Chapter00.Section07
-import Numlib.LinearAlgebra.Matrix.GeneralizedInverse
+import Numlib.LinearAlgebra.GeneralizedInverse.Matrix
 
 /-!
 # Spectral inverse equations

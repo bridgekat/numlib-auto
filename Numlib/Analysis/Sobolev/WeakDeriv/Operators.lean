@@ -6,8 +6,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Upstreaming candidate: general material with no numerical-analysis-specific content, written
 to Mathlib conventions with a view to contributing it to Mathlib.
 Natural home: `Mathlib.Analysis.Distribution.Sobolev`, beside the material of
-`Numlib/Analysis/Sobolev/MultiIndex.lean` and `Numlib/Analysis/Sobolev/Cutoff.lean`.
-Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
+`Numlib/Analysis/Sobolev/WeakDeriv/MultiIndex.lean` and
+`Numlib/Analysis/Sobolev/WeakDeriv/Cutoff.lean`. Keep it free of dependencies on the rest of
+`Numlib` other than other upstreaming candidates.
 -/
 import Numlib.Analysis.Calculus.VectorField.Gradient
 import Numlib.Analysis.Sobolev.WeakDeriv.Cutoff

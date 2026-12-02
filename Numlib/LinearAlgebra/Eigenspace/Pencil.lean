@@ -100,7 +100,7 @@ number by a positive real number.
   (`Numlib.LinearAlgebra.Matrix.Decomposition.QR`).
 * The statements about $P^{-1} A$ use the Hermitian form of the complexification
   (`Matrix.star_dotProduct_complexify_mulVec_of_isHermitian`), and not the operator of the $P$-inner
-  product of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned`. The real matrices act
+  product of `Numlib.NumericalLinearAlgebra.Krylov.Preconditioned`. The real matrices act
   on complex vectors through `Matrix.complexify`.
 * The ordered eigenvalues of a symmetric-definite pencil, their min–max characterization and their
   perturbation theory are in `Numlib.LinearAlgebra.Eigenspace.SymmetricPencil`.

@@ -11,7 +11,7 @@ This module formalizes the two exercises of Section 2.6 of [quarteroni2000numeri
 text cites: Exercise 11, which proves the bound (2.37) on the relative error of the machine sum
 $x \oplus y$, and Exercise 12, which bounds the errors of $(x \oplus y) \oplus z$ and
 $x \oplus (y \oplus z)$ and so quantifies the failure of associativity of $\oplus$. Both are results
-of the backbone module `Numlib.NumericalAnalysis.FloatingPoint.System`, read over $\mathbb{R}$
+of the backbone module `Numlib.FloatingPoint.System`, read over $\mathbb{R}$
 through the machine sum `QuarteroniSaccoSaleri.Chapter02.machineOp s (· + ·)` of
 `NumlibSurface.QuarteroniSaccoSaleri.Chapter02.Section05`. The bounds that the book writes with
 $\simeq$ are made exact by keeping the second-order terms.

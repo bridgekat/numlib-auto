@@ -6,11 +6,11 @@ import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Analysis.PSeries
 import Numlib.Analysis.InnerProductSpace.Coercive
 import Numlib.Analysis.InnerProductSpace.Energy
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.Superlinear
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
-import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Optimality
+import Numlib.NumericalLinearAlgebra.Krylov.CG
+import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG
+import Numlib.NumericalLinearAlgebra.Krylov.Convergence.Superlinear
+import Numlib.NumericalLinearAlgebra.Krylov.Subspace
+import Numlib.NumericalLinearAlgebra.Projection.Optimality
 
 /-!
 # Atkinson and Han, Section 5.6: Conjugate Gradient Method for Operator Equations
@@ -22,9 +22,9 @@ due to [winther1980some]. Throughout, $A \in \mathcal{L}(V)$ is self-adjoint and
 in the sense of (5.6.3):
 $$\sqrt{m}\, \|v\| \le \|v\|_A \le \sqrt{M}\, \|v\| \quad \text{for all } v \in V, \qquad m > 0,$$
 where $(v, u)_A = (Av, u)$ and $\|v\|_A = \sqrt{(v, v)_A}$. The proofs specialize the backbone
-modules `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.Superlinear`,
+modules `Numlib.NumericalLinearAlgebra.Krylov.CG`,
+`Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG`,
+`Numlib.NumericalLinearAlgebra.Krylov.Convergence.Superlinear`,
 `Numlib.Analysis.InnerProductSpace.Energy` and `Numlib.Analysis.InnerProductSpace.Coercive`.
 
 ## Main definitions

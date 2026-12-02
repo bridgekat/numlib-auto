@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Matrix.Condition2x2
+import Numlib.Analysis.Matrix.CondNumber
 import Numlib.LinearAlgebra.Matrix.Decomposition.QR
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearGalerkinError
 

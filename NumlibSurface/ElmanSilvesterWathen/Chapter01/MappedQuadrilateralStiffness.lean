@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralNodalAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ConformingNodalMassMatrix
-import Numlib.NumericalAnalysis.FiniteElement.Interpolation.NodalInverse
-import Numlib.NumericalAnalysis.FiniteElement.Assembly.NodalMass
-import Numlib.NumericalAnalysis.FiniteElement.Assembly.NodalMassAssembly
+import Numlib.FiniteElement.Interpolation.NodalInverse
+import Numlib.FiniteElement.Assembly.NodalMass
+import Numlib.FiniteElement.Assembly.GlobalNodalMass
 import Numlib.Analysis.Calculus.VectorField.Gradient
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PlanarStiffness
 

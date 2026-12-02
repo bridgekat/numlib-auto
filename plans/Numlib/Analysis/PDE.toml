@@ -10,8 +10,8 @@ Fredholm alternative, `H²`/`H^{m+2}` regularity by the method of translations, 
 principle by truncation, and the Dirichlet eigenfunctions of `−Δ`. `DirichletLaplacian`, `Heat`
 (with `Heat/MaximumPrinciple`, `Heat/Classical`) and `Wave` (Brezis, chapter 10) build on it the
 operator `−Δ` with its weak Dirichlet domain and the evolution problems through the Hille–Yosida
-theorem of `Numlib/Analysis/ODE/HilleYosida`; `Bochner` is the vocabulary of vector-valued
-functions of time they share, and `Bochner/SpaceTime` the passage from a curve `t ↦ u(t) ∈ H^m(Ω)`
+theorem of `Numlib/Analysis/Normed/Operator/Unbounded/HilleYosida`; `Numlib.Analysis.Sobolev.Bochner` is the vocabulary of vector-valued
+functions of time they share, and its `SpaceTime` the passage from a curve `t ↦ u(t) ∈ H^m(Ω)`
 to a classically smooth `u(x, t)` on `Ω̄ × (0, ∞)`. The classical maximum principle for the heat
 equation (`notes/frontier.md` §9) is `Heat/Classical`.
 '''

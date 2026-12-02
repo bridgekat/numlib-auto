@@ -6,12 +6,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Upstreaming candidate: general material with no numerical-analysis-specific content, written
 to Mathlib conventions with a view to contributing it to Mathlib.
 Natural home: `Mathlib.Analysis.Distribution.Sobolev`, beside the material of
-`Numlib/Analysis/Sobolev/Mollification.lean` and `Numlib/Analysis/Sobolev/Density.lean`.
+`Numlib/Analysis/Sobolev/Density/Mollification.lean` and `Numlib/Analysis/Sobolev/Density.lean`.
 Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
 -/
 import Numlib.Analysis.Sobolev.WeakDeriv.Operators
 import Numlib.MeasureTheory.Function.LpSpace.Duality
-import Numlib.Analysis.Calculus.ContDiff.ContDiffOnClosure
+import Numlib.Analysis.Calculus.ContDiff.OnClosure
 
 /-!
 # Friedrichs' theorem and the characterizations of $W^{1,p}$

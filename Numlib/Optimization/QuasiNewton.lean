@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Numlib.Analysis.Calculus.Deriv.MeanValue
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
-import Numlib.NumericalAnalysis.Nonlinear.QuasiNewton
+import Numlib.Nonlinear.QuasiNewton
 
 /-!
 # Secant updates of a Hessian approximation
@@ -63,7 +63,7 @@ definiteness under the curvature condition $y^T s > 0$.
   about symmetry and the Frobenius norm. The rank-one secant update (7.42) of
   [quarteroni2000numerical] with an arbitrary scaling vector $c$, `Matrix.rankOneSecantUpdate`, and
   Broyden's update `Matrix.broydenUpdate` (the case $c = s$), are in
-  `Numlib.NumericalAnalysis.Nonlinear.QuasiNewton`, so that the nonsymmetric updates for systems and
+  `Numlib.Nonlinear.QuasiNewton`, so that the nonsymmetric updates for systems and
   the symmetric updates for minimization share one definition. The operator form of the nonsymmetric
   update is `Broyden.update`.
 * The Frobenius norm is the scoped instance `Matrix.Norms.Frobenius`, opened in the sections that

@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.SpecialFunctions.Pow.Real
-import Numlib.Optimization.Complexity.SlowExample.ARp
-import Numlib.Optimization.ModelBased.ARpRun
+import Numlib.Optimization.Complexity.SlowExample.TaylorRegularization
+import Numlib.Optimization.ModelBased.TaylorRegularizationRun
 import NumlibSurface.CartisGouldToint.Chapter03.Section03
 
 /-!
@@ -23,7 +23,7 @@ of the tolerances $\varepsilon_1, \varepsilon_2, \varepsilon_3$ are finite.
 Under the assumptions f.Bb and f.DpL, ARp needs $O(\varepsilon^{-(p+1)/(p-q+1)})$ evaluations of $f$
 and its derivatives to find such a point (Theorem 4.1.5), and this order is sharp (Theorem 4.1.6).
 The proofs specialize the backbone run predicate `Optimization.IsARpRun` and the slow examples of
-`Numlib.Optimization.Complexity.SlowExample.ARp`.
+`Numlib.Optimization.Complexity.SlowExample.TaylorRegularization`.
 
 ## Main definitions
 

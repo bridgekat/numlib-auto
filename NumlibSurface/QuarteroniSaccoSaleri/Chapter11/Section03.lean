@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Numlib.Analysis.Calculus.ContDiff.ContDiffOnIcc
-import Numlib.NumericalAnalysis.ODE.RungeKutta
+import Numlib.Analysis.Calculus.ContDiff.OnIcc
+import Numlib.ODE.RungeKutta
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter11.Section01
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter11.Section02
 
@@ -31,8 +31,8 @@ $\mathcal{A}$ of the values $z = h\lambda$ for which this holds (11.26). The mod
 $\mathcal{A}$ for forward Euler (11.27), backward Euler, Crank–Nicolson and Heun's method, proves
 Examples 11.1 and 11.2, decides which of these methods are A-stable, and proves Remark 11.2 for the
 explicit Runge–Kutta methods. The proofs specialize the backbone modules
-`Numlib.NumericalAnalysis.ODE.OneStep` (at $E = \mathbb{R}$, and at $E = \mathbb{C}$ for the test
-problem), `Numlib.Analysis.ODE.DiscreteGronwall` and `Numlib.NumericalAnalysis.ODE.RungeKutta`.
+`Numlib.ODE.OneStep` (at $E = \mathbb{R}$, and at $E = \mathbb{C}$ for the test
+problem), `Numlib.Analysis.ODE.DiscreteGronwall` and `Numlib.ODE.RungeKutta`.
 
 ## Main definitions
 

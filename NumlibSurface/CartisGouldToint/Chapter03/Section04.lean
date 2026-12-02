@@ -26,7 +26,7 @@ theorems of the section, and it builds the runs on the one-dimensional data (3.5
 3.5.5 uses.
 
 TRε is an instance of the generic trust-region run `Optimization.IsTRRun` of
-`Numlib.Optimization.ModelBased.TRRun`. The proofs use the Taylor bounds of
+`Numlib.Optimization.ModelBased.TrustRegionRun`. The proofs use the Taylor bounds of
 `Numlib.Optimization.ModelBased.TaylorModel`, the subproblem theory of
 `Numlib.Optimization.Subproblem.Regularization`, and the counting lemmas of
 `Numlib.Optimization.Complexity.Basic`.

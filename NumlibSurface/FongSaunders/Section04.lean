@@ -2,13 +2,13 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Relations
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
-import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic
+import Numlib.NumericalLinearAlgebra.Krylov.Arnoldi
+import Numlib.NumericalLinearAlgebra.Krylov.Hessenberg
+import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
+import Numlib.NumericalLinearAlgebra.Krylov.Lanczos
+import Numlib.NumericalLinearAlgebra.Krylov.GalerkinMinRes
+import Numlib.NumericalLinearAlgebra.Krylov.Subspace
+import Numlib.NumericalLinearAlgebra.Projection.Basic
 import NumlibSurface.FongSaunders.Section03
 
 /-!
@@ -24,8 +24,8 @@ indefinite system, it also proves the theorem of [steihaug1983conjugate] that Se
 the CG solution norms increase strictly as long as $p_j^T A p_j > 0$. It proves the analogue for CR,
 whose iterates are then the MINRES iterates.
 
-The proofs specialize `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Relations`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg` and the strict monotonicity theorems
+The proofs specialize `Numlib.NumericalLinearAlgebra.Krylov.GalerkinMinRes`,
+`Numlib.NumericalLinearAlgebra.Krylov.Hessenberg` and the strict monotonicity theorems
 `CG.norm_iterate_lt_of_re_inner_apply_direction_pos` and `CR.norm_iterate_lt_of_pos` of the
 backbone. The indefinite example (4.2) of Section 4.2 is formalized in
 `NumlibSurface.FongSaunders.Section05`, together with Table 5.1.
@@ -75,7 +75,7 @@ backbone. The indefinite example (4.2) of Section 4.2 is formalized in
 * **The relation to MINRES-QLP in Section 4.2.** It rests on the work of Choi, Paige and Saunders,
   the paper draws no theorem from it, and its missing ingredient, the QLP factorization
   $R_k P_k = L_k$, belongs in the backbone module
-  `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular`.
+  `Numlib.NumericalLinearAlgebra.Krylov.Singular`.
 -/
 
 namespace FongSaunders

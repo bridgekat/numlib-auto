@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Sobolev.Interval
-import Numlib.NumericalAnalysis.FiniteDifference.BoundaryValue
+import Numlib.FiniteDifference.BoundaryValue
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter12.Section01
 
 /-!
@@ -25,7 +25,7 @@ the nodal error with order $h^2$. Section 12.2.3 treats the problem $-(\alpha u'
 with variable coefficients, and the discretization of a Neumann or Robin condition by mirror
 imaging.
 
-The proofs specialize `Numlib.NumericalAnalysis.FiniteDifference.BoundaryValue`, and the Poincaré
+The proofs specialize `Numlib.FiniteDifference.BoundaryValue`, and the Poincaré
 inequality (12.16) specializes `Numlib.Analysis.Sobolev.Interval`.
 
 ## Main definitions
@@ -96,7 +96,7 @@ inequality (12.16) specializes `Numlib.Analysis.Sobolev.Interval`.
 ## Conventions
 
 * The source counts $n$ subintervals, so there are $n - 1$ interior nodes. The backbone
-  `Numlib.NumericalAnalysis.FiniteDifference.BoundaryValue` counts the interior nodes. The Lean
+  `Numlib.FiniteDifference.BoundaryValue` counts the interior nodes. The Lean
   statements therefore use $N = n - 1$ interior nodes, the grid `FiniteDifference.uniformGrid 0 1 N
   : Fin (N + 2) → ℝ` with the nodes $x_0, \dots, x_n$, and the mesh size
   `QuarteroniSaccoSaleri.Chapter12.meshSize N` $= 1/(N + 1)$. The prose uses $n$, as the source
@@ -118,7 +118,7 @@ inequality (12.16) specializes `Numlib.Analysis.Sobolev.Interval`.
 ## Implementation notes
 
 * The name of `FiniteDifference.discreteL2Norm` avoids `FiniteDifference.discreteNorm`, which is the
-  $\ell^p$ mesh norm of `Numlib.NumericalAnalysis.FiniteDifference.Stencil`.
+  $\ell^p$ mesh norm of `Numlib.FiniteDifference.Stencil`.
 
 ## Deviations from the source
 

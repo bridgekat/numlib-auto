@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.BenIsraelGreville.Chapter00.Section05
 import NumlibSurface.BenIsraelGreville.Chapter01.Section06
-import Numlib.LinearAlgebra.Matrix.GeneralizedInverse
+import Numlib.LinearAlgebra.GeneralizedInverse.Matrix
 import Numlib.LinearAlgebra.Matrix.LeastSquares
 import Numlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff

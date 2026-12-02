@@ -74,11 +74,11 @@ $\partial_t \Delta_x = \Delta_x \partial_t$ on smooth functions.
   $\partial_t v - \nu \Delta v \le -\varepsilon < 0$ in every dimension, including $\dim E = 0$,
   where $\Delta |x|^2 = 0$. It needs no computation of $\Delta |x|^2$ and uses the same limit
   $\varepsilon \to 0$.
-* The partial operators $\partial_t$ and $\Delta_x$ on functions of $(x, t)$ are `Heat.timeDeriv`
-  and `Heat.spaceLaplacian` of `Numlib.Analysis.Calculus.SpaceTime`.
+* The partial operators $\partial_t$ and $\Delta_x$ on functions of $(x, t)$ are
+  `SpaceTime.timeDeriv` and `SpaceTime.spaceLaplacian` of `Numlib.Analysis.Calculus.SpaceTime`.
 -/
 
-open Filter Set Topology InnerProductSpace Laplacian
+open Filter Set SpaceTime Topology InnerProductSpace Laplacian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -384,10 +384,10 @@ solution of $\partial_t u = \nu \Delta u$ on $\Omega \times (0, T)$ that is $C^\
 $E \times \mathbb{R}$. Then for every $j \in \mathbb{N}$,
 $$\partial_t^j u = \nu^j \Delta_x^j u \quad \text{on } \Omega \times (0, T).$$
 
-Here `Heat.timeDeriv` and `Heat.spaceLaplacian` are $\partial_t$ and $\Delta_x$. The proof is by
-induction on $j$. It uses the commutation $\partial_t \Delta_x^j = \Delta_x^j \partial_t$ on
-smooth functions (`Heat.timeDeriv_spaceLaplacian_iterate`) and the locality of both operators on
-the open cylinder. -/
+Here `SpaceTime.timeDeriv` and `SpaceTime.spaceLaplacian` are $\partial_t$ and $\Delta_x$. The proof
+is by induction on $j$. It uses the commutation $\partial_t \Delta_x^j = \Delta_x^j \partial_t$ on
+smooth functions (`SpaceTime.timeDeriv_spaceLaplacian_iterate`) and the locality of both operators
+on the open cylinder. -/
 theorem IsClassicalSolution.timeDeriv_iterate_eqOn (hΩ : IsOpen Ω)
     (hu : IsClassicalSolution ν Ω T u) (hsmooth : ContDiff ℝ ∞ u) (j : ℕ) :
     EqOn (timeDeriv^[j] u) (ν ^ j • spaceLaplacian^[j] u) (Ω ×ˢ Ioo 0 T) := by
@@ -427,7 +427,7 @@ in the interior of their domain of smoothness.
 The proof follows the source. By `Heat.IsClassicalSolution.timeDeriv_iterate_eqOn`,
 $\partial_t^j u = \nu^j \Delta_x^j u$ on $\Omega \times (0, T)$. Since $u$ vanishes on
 $\partial \Omega \times (0, T)$, also $\partial_t^j u = 0$ there
-(`Heat.iterate_deriv_eq_zero_of_eqOn`). Both sides are continuous on $E \times \mathbb{R}$, so
+(`SpaceTime.iterate_deriv_eq_zero_of_eqOn`). Both sides are continuous on $E \times \mathbb{R}$, so
 the identities pass to $\overline{\Omega} \times [0, T]$ and $\partial \Omega \times [0, T]$.
 Comparing them at $(x, 0)$ for $x \in \partial \Omega$ gives $\nu^j \Delta^j u_0(x) = 0$. -/
 theorem IsClassicalSolution.iteratedLaplacian_eq_zero_frontier (hΩ : IsOpen Ω) (hν : ν ≠ 0)

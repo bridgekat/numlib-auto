@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.ARqpIDAExistence
-import Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.TRqIDA
+import Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.ImplicitRegularizationExistence
+import Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.ImplicitTrustRegion
 import NumlibSurface.CartisGouldToint.Chapter02.Section01
 
 /-!
@@ -30,8 +30,8 @@ $(\epsilon, \delta)$-approximate $q$-th order minimizer if $\phi^{\delta_j}_{f,j
 the successful iterations $\mathcal{S}$, the unsuccessful iterations $\mathcal{U}$ and the
 accuracy-improving iterations $\mathcal{A}$, and $\mathcal{T} = \mathcal{S} \cup \mathcal{U}$ is the
 set of trial iterations. The proofs specialize
-`Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.TRqIDA` and
-`Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.ARqpIDA`.
+`Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.ImplicitTrustRegion` and
+`Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.ImplicitRegularization`.
 
 ## Main definitions
 

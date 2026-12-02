@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.FloatingPoint.LU
-import Numlib.NumericalAnalysis.FloatingPoint.Program
+import Numlib.FloatingPoint.LU
+import Numlib.FloatingPoint.Program
 import Numlib.LinearAlgebra.Matrix.Special.DiagDominant
 import Numlib.LinearAlgebra.Matrix.LU
 import NumlibSurface.GolubVanLoan.Chapter02.Section03
@@ -25,8 +25,8 @@ Algorithm 4.1.1 computes the $LDL^T$ factorization. The module gives it as a pro
 bridge into the relation `FloatingPoint.RoundsLDL` and an exact specification, and proves the
 backward error bound (4.1.4) of the solve. The proofs specialize
 `Numlib.LinearAlgebra.Matrix.Special.DiagDominant`, `Numlib.LinearAlgebra.Matrix.LU` and
-`Numlib.NumericalAnalysis.FloatingPoint.LU`, with the run calculus of
-`Numlib.NumericalAnalysis.FloatingPoint.Program`.
+`Numlib.FloatingPoint.LU`, with the run calculus of
+`Numlib.FloatingPoint.Program`.
 
 ## Main definitions
 

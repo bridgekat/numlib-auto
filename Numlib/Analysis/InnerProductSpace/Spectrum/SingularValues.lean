@@ -91,7 +91,7 @@ product of a min–max subspace with all of $F$ bounds them from above.
 * `LinearMap.hermitianDilation` takes the adjoint as a second argument `Astar`, with the hypothesis
   `LinearMap.IsAdjointPair (innerₛₗ 𝕜).flip (innerₛₗ 𝕜).flip A Astar`, which says $\langle A^* u, x
   \rangle = \langle u, Ax \rangle$ for all $u$ and $x$ (`LinearMap.isAdjointPair_inner_iff`). This
-  is the convention of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.NormalEquations`. So the
+  is the convention of `Numlib.NumericalLinearAlgebra.Krylov.NormalEquations`. So the
   dilation needs neither completeness nor finite dimension. The space $E \times F$ with the
   Euclidean norm is `WithLp 2 (E × F)`, with the factor $E$ first, as in the matrix
   `Matrix.hermitianDilation A`, which is `fromBlocks 0 Aᴴ A 0`.

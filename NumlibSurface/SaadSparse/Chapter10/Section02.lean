@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting
+import Numlib.NumericalLinearAlgebra.Stationary.Splitting
 import NumlibSurface.SaadSparse.Chapter04.Section01
 
 /-!
@@ -23,7 +23,7 @@ sparsity pattern of the corresponding triangular part of $A$. Second, the error 
 factorization is $A - LU = -E D^{-1} F$. The book does not number the second identity; it is the
 observation that motivates a factorization whose error vanishes where $A$ is nonzero, that is,
 ILU(0). The proofs specialize the splittings of
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting`.
+`Numlib.NumericalLinearAlgebra.Stationary.Splitting`.
 
 ## Main definitions
 

@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.NormalEquations
+import Numlib.NumericalLinearAlgebra.Krylov.NormalEquations
 
 /-!
 # Conn, Gould and Toint, Section 5.3: Linear least-squares problems
@@ -15,7 +15,7 @@ gradient method to these equations without forming $AA^*$, and Theorem 5.3.1 sho
 stay in the range of $A$ when the starting point does.
 
 The proofs specialize the CGNR method of the backbone module
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.NormalEquations`.
+`Numlib.NumericalLinearAlgebra.Krylov.NormalEquations`.
 
 ## Main results
 

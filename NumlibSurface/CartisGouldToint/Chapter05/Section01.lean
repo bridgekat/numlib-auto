@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitzDerivs
 import Numlib.Analysis.SpecialFunctions.Pow.Real
-import Numlib.Optimization.ResidualPower
+import Numlib.Optimization.ResidualNormPow
 import NumlibSurface.CartisGouldToint.Chapter01.Section01
 
 /-!
@@ -18,7 +18,7 @@ Algorithm 4.1.1 applied to $\Phi_\ell$, with the residual-scaled termination tes
 Its evaluation complexity (Theorem 5.1.7) follows by telescoping the potential $\|r(x_k)\|^{1/2^i}$.
 Lemmas 5.1.5 and 5.1.6 choose the exponents $\ell$ and $i$ so that the exponents $\iota_j$ of
 (5.1.21), (5.1.23) and (5.1.25) are nonnegative. The proofs use the backbone modules
-`Numlib.Optimization.ResidualPower` and `Numlib.Optimization.ModelBased.ARpRun`.
+`Numlib.Optimization.ResidualNormPow` and `Numlib.Optimization.ModelBased.TaylorRegularizationRun`.
 
 ## Main definitions
 
@@ -1654,8 +1654,8 @@ point $y$ and weight $\sigma$ with $\sigma \ge \sigma_{\min}$ and $\sigma > 0$ a
 fails for some direction set $M$. Then for every $x_0 \in \mathbb{R}^n$ there is a run of ARpLE
 that starts at $x_0$.
 
-For $q = 3$ the hypothesis can fail (see `Numlib.Optimization.ModelBased.ARpRun`). For $q \le 2$
-it holds, and `CartisGouldToint.Chapter05.algorithm_5_1_1.exists_run` applies.
+For $q = 3$ the hypothesis can fail (see `Numlib.Optimization.ModelBased.TaylorRegularizationRun`).
+For $q \le 2$ it holds, and `CartisGouldToint.Chapter05.algorithm_5_1_1.exists_run` applies.
 
 **Reading.** Constructs a run for general orders given an explicit admissible-step selection
 hypothesis.

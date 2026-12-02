@@ -29,7 +29,7 @@ minimum.
 The several-variable form follows from the one-variable test applied to the restriction
 $s \mapsto f(x_0 + s v)$ to a line, whose second derivative at $0$ is $D^2 f(x_0)[v, v]$. The
 Laplacian form `IsLocalMax.laplacian_nonpos` is in
-`Numlib.Analysis.Calculus.Deriv.DerivativeTest.Laplacian`.
+`Numlib.Analysis.InnerProductSpace.Calculus.LaplacianLocalMax`.
 
 ## Main results
 

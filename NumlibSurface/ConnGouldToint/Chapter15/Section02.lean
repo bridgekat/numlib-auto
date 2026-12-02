@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Normed.Ring.Units
-import Numlib.NumericalAnalysis.Nonlinear.Newton
+import Numlib.Nonlinear.Newton
 import Numlib.Optimization.Subproblem.Model
 import NumlibSurface.ConnGouldToint.Chapter03.Section02
 import NumlibSurface.ConnGouldToint.Chapter03.Section03
@@ -29,7 +29,7 @@ inequality and inactive inequality constraints. Under linear independence of the
 gradients, second-order sufficiency and strict complementarity, the Newton step for the active KKT
 equations is, near the solution, the unique local minimizer of this mixed quadratic program among
 those of no larger norm, and it identifies the active set (Theorem 15.2.2). The Newton method is
-`Newton.iterate` from `Numlib.NumericalAnalysis.Nonlinear.Newton`, and the rates are those of
+`Newton.iterate` from `Numlib.Nonlinear.Newton`, and the rates are those of
 `NumlibSurface.ConnGouldToint.Chapter03.Section03`.
 
 ## Main definitions

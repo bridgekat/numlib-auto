@@ -7,8 +7,8 @@ import Numlib.Analysis.IntegralEquations.Basic
 import Numlib.LinearAlgebra.Matrix.Complexify
 import Numlib.LinearAlgebra.Matrix.EpsilonNorm
 import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Basic
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting
+import Numlib.NumericalLinearAlgebra.Stationary.Basic
+import Numlib.NumericalLinearAlgebra.Stationary.Splitting
 import NumlibSurface.AtkinsonHan.Chapter05.Section01
 
 /-!
@@ -27,10 +27,10 @@ linear Fredholm equation, the nonlinear Urysohn equation (Theorem 5.2.2) and the
 $u(t_0) = z$ (Theorem 5.2.4).
 
 The proofs specialize the backbone modules
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Basic`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting`,
+`Numlib.NumericalLinearAlgebra.Stationary.Basic`,
+`Numlib.NumericalLinearAlgebra.Stationary.Splitting`,
 `Numlib.LinearAlgebra.Matrix.Complexify`, `Numlib.LinearAlgebra.Matrix.Special.Hessenberg`,
-`Numlib.NumericalAnalysis.Nonlinear.FixedPoint`, `Numlib.Analysis.IntegralEquations.Basic` and
+`Numlib.Nonlinear.FixedPoint`, `Numlib.Analysis.IntegralEquations.Basic` and
 `Numlib.Analysis.ODE.PicardLindelof`.
 
 ## Main definitions

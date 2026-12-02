@@ -105,11 +105,11 @@ no hyperbolic rotation does so when $|x_j| \le |x_k|$ and $x_k \neq 0$.
 * The definition of `Matrix.planeEmbed` is degenerate at $j = k$. Every lemma that needs $j \neq k$
   has it as a hypothesis.
 * The plane rotations are used in Jacobi's eigenvalue algorithm
-  (`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Jacobi`), which conjugates a symmetric matrix by a
+  (`Numlib.NumericalLinearAlgebra.Eigen.Jacobi`), which conjugates a symmetric matrix by a
   rotation chosen to annihilate one off-diagonal entry, and in the Givens $QR$ factorization of a
   Hessenberg matrix (`Numlib.LinearAlgebra.Matrix.Decomposition.QR`). The complex Givens rotations
   `Krylov.givensMatrix` of the progressive $QR$ factorization in
-  `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg` are $E_{k, k+1}\left(\begin{bmatrix}
+  `Numlib.NumericalLinearAlgebra.Krylov.Hessenberg` are $E_{k, k+1}\left(\begin{bmatrix}
   \bar c & \bar s \\ -s & c \end{bmatrix}\right)$ (`Krylov.givensMatrix_eq_planeEmbed`).
 * `Matrix.adjacentEmbed` indexes the adjacent planes by $j \in \mathbb{N}$, so that a sweep over the
   planes $(j, j + 1)$ is a product over a list of natural numbers, with no bounds to carry.

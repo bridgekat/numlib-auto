@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section04
-import Numlib.Analysis.PDE.Transport.AdvectionDiffusion
+import Numlib.FiniteElement.AdvectionDiffusion
 
 /-!
 # Elman, Silvester and Wathen, Section 6.3: Approximation by finite elements

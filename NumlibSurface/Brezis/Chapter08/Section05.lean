@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.PDE.Elliptic.EllipticInterval.MaximumPrinciple
+import Numlib.Analysis.PDE.Elliptic.Interval.MaximumPrinciple
 import NumlibSurface.Brezis.Chapter08.Section04
 
 /-!
@@ -22,7 +22,7 @@ bounds (35), $\inf_I f \le u \le \sup_I f$, for the Neumann problem, with the cl
 Remark 27. Remark 28 gives the same bounds for the problem on $\mathbb{R}$ of Example 8.
 
 The proofs specialize the backbone module
-`Numlib.Analysis.PDE.Elliptic.EllipticInterval.MaximumPrinciple`.
+`Numlib.Analysis.PDE.Elliptic.Interval.MaximumPrinciple`.
 
 ## Main results
 

@@ -21,7 +21,7 @@ $V$ such that $B = U^H A V$ has nonzero entries only on the diagonal and the fir
 This is the **Golub–Kahan bidiagonalization**, introduced by Golub and Kahan in 1965
 ([golub2013matrix], §5.4.8 and (5.4.13); [quarteroni2000numerical], (5.57) and §5.8.3). It is the
 first stage of the algorithms for the singular value decomposition, and it is the matrix form of the
-Golub–Kahan–Lanczos process of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Bidiagonalization`.
+Golub–Kahan–Lanczos process of `Numlib.NumericalLinearAlgebra.Krylov.Bidiagonalization`.
 
 The module also defines the rectangular upper and lower bidiagonal shapes, and it names the
 factorization $U^H A V = B$ as a specification. For $N \le M$, the $R$-bidiagonalization of

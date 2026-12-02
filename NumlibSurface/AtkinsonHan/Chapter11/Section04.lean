@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Numlib.Analysis.Convex.Function.Continuity
-import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
-import Numlib.NumericalAnalysis.FiniteElement.Interpolation.BoundaryInterpolation
+import Numlib.Analysis.Sobolev.Boundary.Polygon.Trace
+import Numlib.FiniteElement.Interpolation.Boundary
 import Numlib.MeasureTheory.Function.LpSpace.Duality
-import Numlib.Analysis.Variational.Inequality.Approximation
+import Numlib.Galerkin.VariationalInequality
 import Numlib.Analysis.Variational.Inequality.Multiplier
 import NumlibSurface.AtkinsonHan.Chapter10.Section04
 import NumlibSurface.AtkinsonHan.Chapter11.Section03
@@ -30,9 +30,9 @@ Examples 11.4.3 and 11.4.4 apply Falk's lemma to the obstacle problem and to the
 problem, discretized with linear elements on a polygon, and give the estimate
 $\|u - u_h\|_{H^1(\Omega)} \le c h$. Theorem 11.4.5 characterizes the solution of the friction
 problem by a Lagrange multiplier $\lambda \in L^\infty(\Gamma)$ with $|\lambda| \le 1$. The abstract
-results specialize `Numlib.Analysis.Variational.Inequality.Approximation`, the multiplier
+results specialize `Numlib.Galerkin.VariationalInequality`, the multiplier
 specializes `Numlib.Analysis.Variational.Inequality.Multiplier`, and the examples use the linear
-element of `Numlib.Geometry.Triangulation` and Theorem 10.3.9
+element of `Numlib.Geometry.Euclidean.Triangulation` and Theorem 10.3.9
 (`AtkinsonHan.Chapter10.theorem_10_3_9_linear`).
 
 ## Main definitions
@@ -473,9 +473,9 @@ The finite element approximation of the obstacle problem of Example 11.1.1 on a 
 discrete admissible set $K_h$ consists of the continuous piecewise linear functions that dominate
 the obstacle at the nodes (`AtkinsonHan.Chapter11.discreteObstacleSet`), and Falk's lemma gives the
 estimate $\|u - u_h\|_{H^1} \le c h$ (`AtkinsonHan.Chapter11.example_11_4_3`). The triangulations
-are those of `Numlib.Geometry.Triangulation`, the interpolation estimates are Theorem 10.3.9 for the
-linear element, and the finite element space is `Triangulation.polySpaceZero`. The specific
-ingredients are the monotonicity of the linear interpolant, the membership
+are those of `Numlib.Geometry.Euclidean.Triangulation`, the interpolation estimates are Theorem
+10.3.9 for the linear element, and the finite element space is `Triangulation.polySpaceZero`. The
+specific ingredients are the monotonicity of the linear interpolant, the membership
 $\max\{u_h, \psi\} \in K$, and $\Pi_h u \in K_h$.
 -/
 

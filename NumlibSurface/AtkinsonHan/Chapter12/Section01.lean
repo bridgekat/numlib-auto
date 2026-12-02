@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.IntegralEquations.SecondKind
+import Numlib.IntegralEquations.SecondKind
 import NumlibSurface.AtkinsonHan.Chapter03.Section06
 
 /-!
@@ -20,8 +20,8 @@ so $\|u - u_n\|$ and $\|u - P_n u\|$ tend to zero at the same rate. Lemma 12.1.4
 $\|K - P_n K\| \to 0$ holds for every compact $K$ when $P_n \to I$ pointwise. Example 12.1.1 is
 collocation by Lagrange interpolation.
 
-The proofs specialize `Numlib.Analysis.IntegralEquations.SecondKind` and the projection method
-`IsProjectionMethodSolution` of `Numlib.Analysis.Variational.Galerkin.ProjectionMethod`.
+The proofs specialize `Numlib.IntegralEquations.SecondKind` and the projection method
+`IsProjectionMethodSolution` of `Numlib.Galerkin.ProjectionMethod`.
 
 ## Main definitions
 

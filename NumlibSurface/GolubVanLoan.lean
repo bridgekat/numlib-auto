@@ -103,9 +103,9 @@ each section. Each module states the results of the source in the terms of the s
 $A \in \mathbb{R}^{m \times n}$ are `Matrix (Fin m) (Fin n) ℝ`, and every algorithm is a program
 that follows the source step by step. The proofs specialize the backbone, in particular the modules
 under `Numlib.LinearAlgebra.Matrix`, `Numlib.Analysis.Matrix`,
-`Numlib.NumericalAnalysis.Conditioning`, `Numlib.NumericalAnalysis.FloatingPoint`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen`, `Numlib.NumericalAnalysis.LinearAlgebra.Krylov` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary`.
+`Numlib.Conditioning`, `Numlib.FloatingPoint`,
+`Numlib.NumericalLinearAlgebra.Eigen`, `Numlib.NumericalLinearAlgebra.Krylov` and
+`Numlib.NumericalLinearAlgebra.Stationary`.
 
 ## Coverage
 
@@ -118,7 +118,7 @@ against a specification of the backbone. Where the source analyses the rounding 
 algorithm, a theorem about its runs in the relational model of floating-point arithmetic
 (`M := SetM`, `rnd := fp.round`) states the bound of the source; these theorems use the relational
 predicates of the backbone, and the program semantics is
-`Numlib.NumericalAnalysis.FloatingPoint.Program`. A numbered display $(N.M.K)$ is formalized when it
+`Numlib.FloatingPoint.Program`. A numbered display $(N.M.K)$ is formalized when it
 states a precise proposition. Problems are out of scope; a Problem that the text cites in a proof
 becomes a supporting lemma. Also out of scope are the operation counts, §1.5 and §1.6 (except
 Cannon's identity (1.6.16)), the parallel and architecture material of §3.6, the discussion of
@@ -279,7 +279,7 @@ modules list the omitted items one by one.
 
 **Algorithm conventions.** The following numbered conventions govern every program of the library.
 The same list, with the same numbers, heads the module doc comment of
-`Numlib.NumericalAnalysis.FloatingPoint.Program`.
+`Numlib.FloatingPoint.Program`.
 
 1. **What is rounded.** Exact, that is, not passed through `rnd`: unary negation, $|\cdot|$,
    $\operatorname{sign}$ and copysign, copying, and comparisons. A comparison stores nothing and
@@ -311,7 +311,7 @@ The same list, with the same numbers, heads the module doc comment of
    program whose accumulation starts from $0$ and whose bound is the $\gamma_n$ of the source,
    through a relation that starts from the unrounded first term (`FloatingPoint.RoundsDot`,
    `FloatingPoint.RoundsSum`), needs it; this is the mismatch of $0 + p$ described in
-   `Numlib.NumericalAnalysis.FloatingPoint.Program`. A relation that itself absorbs the rounding of
+   `Numlib.FloatingPoint.Program`. A relation that itself absorbs the rounding of
    $0 + p$, such as `FloatingPoint.RoundsForwardSubstDot`, needs nothing.
 7. The monad variable is `M`, as in `{M : Type → Type} [Monad M]`, never `m`, which is the row count
    of the source.

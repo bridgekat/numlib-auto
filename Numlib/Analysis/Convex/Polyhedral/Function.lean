@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Convex.Polyhedral.Ops
+import Numlib.Analysis.Convex.Polyhedral.Calculus
 import Numlib.Analysis.Convex.Set.Closure
 import Numlib.Analysis.Convex.Function.Indicator
 import Numlib.Analysis.Convex.Operations.Image
@@ -15,7 +15,7 @@ A function $f \colon E \to [-\infty, +\infty]$ on a real normed space is a **pol
 function** if its epigraph is a polyhedral convex set. By the Minkowski–Weyl theorem, in finite
 dimensions this means that $f$ is the pointwise maximum of finitely many affine functions on a
 polyhedral effective domain ([rockafellar1970convex], §19). All results here are read off the
-epigraph through the polyhedral calculus of `Numlib.Analysis.Convex.Polyhedral.Ops`.
+epigraph through the polyhedral calculus of `Numlib.Analysis.Convex.Polyhedral.Calculus`.
 
 A polyhedral convex function is convex and lower semicontinuous, and its effective domain and its
 sublevel sets are polyhedral. Sums, infimal convolutes, inverse images and images under linear maps

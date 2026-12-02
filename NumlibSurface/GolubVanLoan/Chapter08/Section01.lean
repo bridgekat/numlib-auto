@@ -5,12 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.Analysis.Matrix.SingularValues
 import Numlib.Analysis.Matrix.SpectralNorm
 import Mathlib.Algebra.Order.Star.Real
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.DivideConquer
+import Numlib.NumericalLinearAlgebra.Eigen.DivideConquer
 import Numlib.LinearAlgebra.Eigenspace.Inertia
 import Numlib.LinearAlgebra.Eigenspace.InvariantSubspace
 import Numlib.Analysis.Normed.Operator.Spectrum.MinMax
 import Numlib.Analysis.Normed.Operator.Spectrum.Perturbation
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz
+import Numlib.NumericalLinearAlgebra.Eigen.RayleighRitz
 import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
 import Numlib.LinearAlgebra.Matrix.Decomposition.Polar
 import Numlib.LinearAlgebra.Matrix.Decomposition.Schur
@@ -35,7 +35,7 @@ and Ritz pairs (§8.1.4), and Sylvester's law of inertia (§8.1.5).
 
 The proofs specialize the backbone modules `Numlib.Analysis.Normed.Operator.Spectrum.MinMax`,
 `Numlib.Analysis.Normed.Operator.Spectrum.Perturbation`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz`,
+`Numlib.NumericalLinearAlgebra.Eigen.RayleighRitz`,
 `Numlib.LinearAlgebra.Eigenspace.InvariantSubspace`, `Numlib.LinearAlgebra.Eigenspace.Inertia`,
 `Numlib.LinearAlgebra.Matrix.Decomposition.Schur`, `Numlib.LinearAlgebra.Matrix.Spectrum.Sylvester`,
 `Numlib.LinearAlgebra.Matrix.Decomposition.Polar`, `Numlib.LinearAlgebra.Matrix.Decomposition.SVD`,

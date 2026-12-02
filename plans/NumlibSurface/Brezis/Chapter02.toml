@@ -66,7 +66,7 @@ verbatim; with `LinearPMap.IsClosed.isClosed_range_tfae` a faithful `theorem_8_2
 restatement (that surface's module doc says the Banach case is "out of scope (Mathlib has no
 continuous Banach dual of an unbounded densely defined operator)", which this backbone retires).
 `AtkinsonHan.Chapter08.isClosed_iff_seq` and `LinearPMap.isClosed_range_of_isClosed_of_le_norm`
-(`Numlib/Variational/LaxMilgram`) are special cases of `LinearPMap.isClosed_iff_seq` and
+(`Numlib/Analysis/Variational/Forms/LaxMilgram`) are special cases of `LinearPMap.isClosed_iff_seq` and
 `LinearPMap.IsClosed.isClosed_range_of_norm_le`. `notes/backbone.md` §1.7 lists "the Banach closed
 range theorem (unbounded Banach adjoints)" as out of scope; it no longer is. No node of
 `notes/frontier.md` is closed by this chapter alone (its blocker 4, Goldstine, shares the weak-∗

@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section03
 import Numlib.LinearAlgebra.Matrix.Assembly
-import Numlib.Geometry.Triangulation
-import Numlib.Approximation.Quadrature.TriangleQuadrature
+import Numlib.Geometry.Euclidean.Triangulation
+import Numlib.Approximation.Quadrature.Triangle
 import Numlib.Analysis.HarmonicPolynomial
 import Numlib.Analysis.Sobolev.Inequality.DenyLions
-import Numlib.Analysis.Variational.Galerkin.Basic
+import Numlib.Galerkin.Basic
 
 /-!
 # Elman, Silvester and Wathen, Section 3.4: Theory of errors

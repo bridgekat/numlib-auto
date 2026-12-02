@@ -1,4 +1,4 @@
-namespace = "Heat"
+namespace = "SpaceTime"
 
 [[node]]
 id = "timeDeriv"

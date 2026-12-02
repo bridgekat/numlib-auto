@@ -25,8 +25,8 @@ pseudospectra (§7.9). The theory of §7.1–7.3 and §7.9 is over $\mathbb{C}$;
 `Numlib.LinearAlgebra.Matrix.Spectrum.Jordan`,
 `Numlib.LinearAlgebra.Matrix.Decomposition.RealSchur`,
 `Numlib.Analysis.Normed.Operator.Spectrum.Perturbation`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm`, `Numlib.LinearAlgebra.Eigenspace.Pencil`
+`Numlib.NumericalLinearAlgebra.Eigen.PowerMethod`,
+`Numlib.NumericalLinearAlgebra.Eigen.QRAlgorithm`, `Numlib.LinearAlgebra.Eigenspace.Pencil`
 and `Numlib.Analysis.Normed.Operator.Spectrum.Pseudospectrum`, among others. The module imports the
 section modules and declares nothing.
 

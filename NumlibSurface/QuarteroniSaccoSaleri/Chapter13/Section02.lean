@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.FiniteDifference.Hyperbolic
-import Numlib.NumericalAnalysis.FiniteDifference.Parabolic
+import Numlib.FiniteDifference.Hyperbolic
+import Numlib.FiniteDifference.Parabolic
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 13.2: Finite differences for the heat equation
@@ -23,10 +23,10 @@ $\Delta t \nu \mu_{\max} < 2$. The condition $\Delta t \le h^2/(2\nu)$ is suffic
 is not necessary. Backward Euler is unconditionally asymptotically stable. Exercise 1 of Chapter 13
 gives the accuracy: the local truncation error of the $\theta$-method is $O(\Delta t + h^2)$ in
 general and $O(\Delta t^2 + h^2)$ for $\theta = 1/2$. The proofs specialize the backbone modules
-`Numlib.NumericalAnalysis.FiniteDifference.Parabolic` and
+`Numlib.FiniteDifference.Parabolic` and
 `Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz` to the mass matrix $I$ and the stiffness
 matrix $\nu A_{fd}$, and use the Taylor bounds of
-`Numlib.NumericalAnalysis.FiniteDifference.Hyperbolic`.
+`Numlib.FiniteDifference.Hyperbolic`.
 
 ## Main definitions
 

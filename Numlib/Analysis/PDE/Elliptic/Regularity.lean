@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.ContDiff.ContDiffConstOffCompact
+import Numlib.Analysis.Calculus.ContDiff.ConstOffCompact
 import Numlib.Analysis.Distributions.TestFunctionOps
 import Numlib.Analysis.PDE.Elliptic.Dirichlet
 import Numlib.Analysis.Sobolev.Density.Translate
@@ -23,7 +23,7 @@ every $m$. The file also proves interior regularity on an arbitrary open set (Re
 9.6, 9.7 and 9.8, and Theorem 9.26 (the Neumann problem) on the half space. The proofs use the
 translations of `Numlib.Analysis.Sobolev.Density.Translate`, the forms of
 `Numlib.Analysis.PDE.Elliptic.Dirichlet` and the multipliers of
-`Numlib.Analysis.Calculus.ContDiff.ContDiffConstOffCompact`.
+`Numlib.Analysis.Calculus.ContDiff.ConstOffCompact`.
 
 The **difference quotient** is $D_h u(x) = (u(x + h) - u(x)) / \|h\|$, and $\tau_h u = u(\cdot + h)$
 is the translation. The half space is $\mathbb{R}^N_+ = \{x : x_N > 0\}$, a direction $e_j$ with

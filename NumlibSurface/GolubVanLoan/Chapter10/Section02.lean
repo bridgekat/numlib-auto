@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Approximation.Quadrature.GaussLobatto
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Quadrature
+import Numlib.NumericalLinearAlgebra.Krylov.Quadrature
 import NumlibSurface.GolubVanLoan.Chapter10.Section01
 
 /-!
@@ -26,8 +26,8 @@ such a quadratic form.
 The proofs specialize the backbone modules `Numlib.Approximation.Quadrature`,
 `Numlib.Approximation.Quadrature.GaussLobatto` and `Numlib.Approximation.OrthogonalPolynomial`
 (quadrature rules of a measure, their remainders, and orthogonal polynomials), and
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.OrthogonalPolynomials` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Quadrature` (the spectral measure, the Lanczos
+`Numlib.NumericalLinearAlgebra.Krylov.OrthogonalPolynomials` and
+`Numlib.NumericalLinearAlgebra.Krylov.Quadrature` (the spectral measure, the Lanczos
 polynomials, and the quadrature rules that the Lanczos process computes).
 
 ## Main definitions

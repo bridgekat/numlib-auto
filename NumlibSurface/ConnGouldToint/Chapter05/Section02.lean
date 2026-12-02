@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos
+import Numlib.NumericalLinearAlgebra.Krylov.Lanczos
 import Numlib.Analysis.Matrix.ToEuclideanLin
 
 /-!
@@ -23,8 +23,8 @@ the same recurrence on the transformed operator $R^{-T} H R^{-1}$, and their vec
 in the inner product of $M = R^T R$ (5.2.51)–(5.2.53). Finally, a factorization of $T_k$ gives a
 basis of the same space that is conjugate with respect to $H$ (5.2.28)–(5.2.32).
 
-The proofs specialize the backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`
-and `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi`.
+The proofs specialize the backbone modules `Numlib.NumericalLinearAlgebra.Krylov.Lanczos`
+and `Numlib.NumericalLinearAlgebra.Krylov.Arnoldi`.
 
 ## Main definitions
 

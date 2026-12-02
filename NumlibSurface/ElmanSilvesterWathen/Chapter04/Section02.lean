@@ -6,9 +6,9 @@ import Numlib.Analysis.Sobolev.Boundary.Polygon.RegularOpenTriangulation
 import Numlib.LinearAlgebra.Eigenspace.Pencil
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.DirectFactorization
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.ScalarDiagonal
-import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.BlockSaddle
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.MinRes
+import Numlib.NumericalLinearAlgebra.Preconditioner.BlockSaddle
+import Numlib.NumericalLinearAlgebra.Krylov.Preconditioned
+import Numlib.NumericalLinearAlgebra.Krylov.Convergence.MinRes
 import Numlib.LinearAlgebra.Matrix.WeightedAdjoint
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedQ1Velocity
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementSideComparison

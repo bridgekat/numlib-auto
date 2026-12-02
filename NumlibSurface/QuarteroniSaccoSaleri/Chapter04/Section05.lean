@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos
+import Numlib.NumericalLinearAlgebra.Krylov.BiLanczos
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter04.Section04
 
 /-!
@@ -19,9 +19,9 @@ multiple of $v_{m+1}$. The section closes with the biconjugate gradient method, 
 projection method, and the quasi-minimal residual method, whose residual is bounded by a
 quasi-residual.
 
-The proofs specialize the backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos`
+The proofs specialize the backbone modules `Numlib.NumericalLinearAlgebra.Krylov.BiLanczos`
 (the two-sided Lanczos process, the biconjugate gradient method and the quasi-minimal residual
-method) and `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg` (the residual formulas of a
+method) and `Numlib.NumericalLinearAlgebra.Krylov.Hessenberg` (the residual formulas of a
 Hessenberg relation).
 
 ## Main definitions

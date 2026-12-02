@@ -7,7 +7,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Numlib.Analysis.Calculus.VectorField.Gradient
 import Numlib.Analysis.Calculus.Deriv.MeanValue
-import Numlib.Approximation.Spline.HermiteSpline
+import Numlib.Approximation.Spline.Hermite
 import Numlib.Optimization.LineSearch.Backtracking
 
 /-!

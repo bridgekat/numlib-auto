@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 /-
 Upstreaming candidate: general material with no numerical-analysis-specific content, written
 to Mathlib conventions with a view to contributing it to Mathlib.
-Natural home: beside `Numlib/Analysis/Sobolev/Chart.lean` (`Mathlib.Analysis.Distribution.Sobolev`);
-the graph form of the implicit function theorem belongs in
-`Mathlib.Analysis.Calculus.ImplicitContDiff`.
+Natural home: beside `Numlib/Analysis/Sobolev/Domain/Chart.lean`
+(`Mathlib.Analysis.Distribution.Sobolev`); the graph form of the implicit function theorem belongs
+in `Mathlib.Analysis.Calculus.ImplicitContDiff`.
 Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
 -/
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct

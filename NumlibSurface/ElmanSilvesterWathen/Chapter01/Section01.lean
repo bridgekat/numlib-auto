@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Calculus.VectorField.CurvilinearLaplacian
-import Numlib.Analysis.Fourier.Series.QuadraticSineSeries
+import Numlib.Analysis.Fourier.Series.QuadraticSine
 import NumlibSurface.ElmanSilvesterWathen.Introduction
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions

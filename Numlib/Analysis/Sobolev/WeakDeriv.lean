@@ -12,8 +12,8 @@ import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.Analysis.Distribution.TestFunction
-import Numlib.Analysis.Calculus.ContDiff.ContDiffConstOffCompact
-import Numlib.Analysis.Calculus.FDeriv.IteratedFDeriv
+import Numlib.Analysis.Calculus.ContDiff.ConstOffCompact
+import Numlib.Analysis.Calculus.FDeriv.Iterated
 
 /-!
 # Weak derivatives on an open set
@@ -93,7 +93,7 @@ function (`TestFunction.mulContDiff`), so the identity is a direct integration b
   product induces when $p = 2$. The tuple-by-tuple form is one component of the tensor form, by
   `HasWeakIteratedFDerivOn.lineDeriv`.
 * The definition differentiates the test function $n$ times. The lemma
-  `ContDiff.fderiv_iteratedFDeriv_apply` of `Numlib.Analysis.Calculus.FDeriv.IteratedFDeriv` states
+  `ContDiff.fderiv_iteratedFDeriv_apply` of `Numlib.Analysis.Calculus.FDeriv.Iterated` states
   that, for a smooth function, an extra directional derivative can be taken either inside or outside
   the $n$ iterated ones. This lemma makes the two sides of the integration by parts formula carry
   the same tuple $y$. Without it the formula would relate $D^n \varphi(y)$ to

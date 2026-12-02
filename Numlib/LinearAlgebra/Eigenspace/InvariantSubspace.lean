@@ -7,7 +7,7 @@ import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import Mathlib.LinearAlgebra.Matrix.ZPow
 import Numlib.Analysis.InnerProductSpace.Projection.Gap
 import Numlib.Analysis.Normed.Operator.QuadraticEquation
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod
+import Numlib.NumericalLinearAlgebra.Eigen.PowerMethod
 import Numlib.LinearAlgebra.Matrix.Spectrum.Sylvester
 
 /-!
@@ -81,7 +81,7 @@ and $\|X\|_F \le \|T_{12}\|_F / \operatorname{sep}(T_{11}, T_{22})$ bound them.
 
 * Mathlib has invariant submodules (`Module.End.invtSubmodule`) and generalized eigenspaces, but
   nothing on their perturbation.
-* `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod` has the qualitative convergence of
+* `Numlib.NumericalLinearAlgebra.Eigen.PowerMethod` has the qualitative convergence of
   subspace iteration (`Krylov.exists_gap_subspaceIterate_le`), which assumes that $A$ is
   diagonalizable and gives no constant. The iterate $A^k S$ is `Krylov.subspaceIterate A S k`.
 * Matrix norms: $\|\cdot\|_2$ is `Matrix.lpOpNorm 2`, and $\|\cdot\|$ on matrices is the Frobenius

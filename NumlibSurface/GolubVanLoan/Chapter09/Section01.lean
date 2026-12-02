@@ -8,7 +8,7 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import Numlib.Analysis.Matrix.Function.Basic
 import Numlib.Analysis.Matrix.Function.Triangular
 import Numlib.Analysis.Normed.Algebra.PrimaryFunctionalCalculus.Analytic
-import Numlib.NumericalAnalysis.Conditioning.Problem
+import Numlib.Conditioning.Problem
 import Numlib.LinearAlgebra.Matrix.Spectrum.Sylvester
 
 /-!
@@ -33,7 +33,7 @@ power series, products, inverses and commutation), `Numlib.Analysis.Matrix.Funct
 `Numlib.Analysis.Matrix.Function.Triangular` (`pfc` of a similarity, of a Jordan block and of a
 triangular matrix, and the Sylvester equations of a block triangular matrix),
 `Numlib.LinearAlgebra.Matrix.Spectrum.Sylvester` (the injectivity half of Lemma 7.1.5 for any finite
-index types) and `Numlib.NumericalAnalysis.Conditioning.Problem` (the scaled relative condition
+index types) and `Numlib.Conditioning.Problem` (the scaled relative condition
 number).
 
 ## Main definitions

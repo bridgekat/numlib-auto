@@ -85,12 +85,12 @@ section of the book that it covers, and it reaches every chapter that states a n
 module states the results of the book in the terms of the book: the positive definiteness of a
 matrix that need not be symmetric, the splitting $A = D - E - F$, and the algorithms written out as
 Lean functions. The proofs specialize the backbone, mainly `Numlib.LinearAlgebra`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen`, `Numlib.NumericalAnalysis.LinearAlgebra.Stationary`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Projection`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Multigrid` and
-`Numlib.NumericalAnalysis.PDE.DomainDecomposition`; almost nothing is proved in the library that is
+`Numlib.NumericalLinearAlgebra.Eigen`, `Numlib.NumericalLinearAlgebra.Stationary`,
+`Numlib.NumericalLinearAlgebra.Projection`,
+`Numlib.NumericalLinearAlgebra.Krylov`,
+`Numlib.NumericalLinearAlgebra.Preconditioner`,
+`Numlib.NumericalLinearAlgebra.Multigrid` and
+`Numlib.DomainDecomposition`; almost nothing is proved in the library that is
 not proved in the backbone.
 
 ## Coverage

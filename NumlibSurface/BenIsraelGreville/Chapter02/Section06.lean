@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.GeneralizedInverse
+import Numlib.LinearAlgebra.GeneralizedInverse.OuterInverse
 import NumlibSurface.BenIsraelGreville.Chapter00.Section04
 import NumlibSurface.BenIsraelGreville.Chapter02.Section04
 import NumlibSurface.BenIsraelGreville.Chapter04.Section04

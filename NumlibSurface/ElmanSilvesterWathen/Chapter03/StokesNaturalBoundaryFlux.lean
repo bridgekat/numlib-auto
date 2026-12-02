@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Normed.Lp.SmoothApprox
-import Numlib.Analysis.Sobolev.Domain.Triangulation
+import Numlib.FiniteElement.Conforming.Triangulation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 
 /-!

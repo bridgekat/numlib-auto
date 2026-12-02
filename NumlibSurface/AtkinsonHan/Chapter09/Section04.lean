@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Coercive
 import Numlib.Analysis.InnerProductSpace.Energy
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate
+import Numlib.NumericalLinearAlgebra.Krylov.CG
+import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG
+import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
 import Numlib.Analysis.Variational.Forms.Basic
 import NumlibSurface.AtkinsonHan.Chapter05.Section06
 import NumlibSurface.AtkinsonHan.Chapter09.Section01
@@ -23,7 +23,7 @@ the section is the conjugate gradient method for this equation, written with the
 defined by $(r_k, v) = \ell(v) - a(u_k, v)$, and the search directions $s_k$: $$u_{k+1} = u_k +
 \alpha_k s_k, \quad \alpha_k = \frac{\|r_k\|^2}{a(s_k, s_k)}, \quad s_{k+1} = r_{k+1} + \beta_k s_k,
 \quad \beta_k = \frac{\|r_{k+1}\|^2}{\|r_k\|^2}.$$ The module proves that Algorithm 1 is the
-conjugate gradient iteration `CG.iterate` of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG` for
+conjugate gradient iteration `CG.iterate` of `Numlib.NumericalLinearAlgebra.Krylov.CG` for
 $A$ and $f$. The properties of that iteration then hold for Algorithm 1: the orthogonality of the
 residuals, the $a$-conjugacy of the search directions, the Galerkin property on Krylov subspaces,
 and the convergence rates (5.6.4) and (5.6.5) of Theorem 5.6.1 in the energy norm

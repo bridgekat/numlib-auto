@@ -98,7 +98,7 @@ $\mathbb{C}^n$.
   symmetric coercive operators is `Matrix.posDef_iff_isSymmetricCoercive`. The reading of a Krylov
   subspace of `Matrix.toEuclideanLin A` as a span of columns is
   `Matrix.krylov_subspace_toEuclideanLin` in
-  `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.ToEuclideanLin`, because this module cannot depend
+  `Numlib.NumericalLinearAlgebra.Krylov.ToEuclideanLin`, because this module cannot depend
   on the Krylov theory.
 * Mathlib's matrix inverse $A^{-1}$ is $0$ for a singular $A$, and the operator algebra has the
   inverse `Ring.inverse`, which is also $0$ at a non-invertible element. The two agree under

@@ -25,8 +25,8 @@ elimination, and the Stieltjes matrices, which are the symmetric M-matrices.
 The results use the entrywise order of `Numlib.LinearAlgebra.Matrix.Order` and the spectral radius
 `Matrix.complexSpectralRadius` of `Numlib.LinearAlgebra.Matrix.Complexify`, and none of them
 mentions an iteration. The regular splittings of
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.RegularSplitting` and the incomplete
-factorizations of `Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ILU` use them.
+`Numlib.NumericalLinearAlgebra.Stationary.RegularSplitting` and the incomplete
+factorizations of `Numlib.NumericalLinearAlgebra.Preconditioner.ILU` use them.
 
 ## Main definitions
 

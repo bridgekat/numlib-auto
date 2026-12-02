@@ -117,7 +117,7 @@ This is the functional of §4.3.3 and (7.35) of [quarteroni2000numerical] and of
 
 For symmetric coercive $A$ its unique minimizer is the solution of $Ax = b$, and Galerkin
 iterates minimize it over affine subspaces (`IsGalerkin.quadratic_le` in
-`Numlib.NumericalAnalysis.LinearAlgebra.Projection.Optimality`). It is defined for every $A$;
+`Numlib.NumericalLinearAlgebra.Projection.Optimality`). It is defined for every $A$;
 the hypotheses enter only in the statements about it. -/
 noncomputable def energyFunctional (A : E →ₗ[𝕜] E) (b x : E) : ℝ :=
   RCLike.re (inner 𝕜 (A x) x) / 2 - RCLike.re (inner 𝕜 b x)
@@ -408,7 +408,7 @@ end WithEnergy
 Over $\mathbb{R}$ the energy functional of a bounded symmetric $A$ is differentiable everywhere,
 with gradient $\nabla \varphi(x) = Ax - b$, the negative of the residual ((4.34) and §7.2.4 of
 [quarteroni2000numerical]). So the projection methods of
-`Numlib.NumericalAnalysis.LinearAlgebra.Projection` and the conjugate
+`Numlib.NumericalLinearAlgebra.Projection` and the conjugate
 gradient method are descent methods for $\varphi$, and the linear system $Ax = b$ is the
 stationarity condition $\nabla \varphi = 0$.
 -/

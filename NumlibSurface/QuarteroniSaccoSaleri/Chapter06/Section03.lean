@@ -20,8 +20,8 @@ Section 6.3.1 applies these results to the chord method and to Newton's method o
 derivative of the chord iteration function and the linear convergence of the chord method, the order
 $2$ of Newton's method at a simple root, the linear convergence of Newton's method at a multiple
 root (6.22), and the modified Newton method (6.23) with Exercise 6.2. The proofs specialize
-`Numlib.NumericalAnalysis.Nonlinear.FixedPoint`, `Numlib.NumericalAnalysis.Nonlinear.Order` and
-`Numlib.NumericalAnalysis.Nonlinear.ScalarNewton`.
+`Numlib.Nonlinear.FixedPoint`, `Numlib.Nonlinear.Order` and
+`Numlib.Nonlinear.ScalarNewton`.
 
 ## Main definitions
 

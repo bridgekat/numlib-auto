@@ -2,10 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc
+import Numlib.Analysis.Calculus.ContDiff.MapIcc
 import Numlib.Analysis.Normed.Ring.Inverse
 import Numlib.Analysis.Normed.Operator.Nemytskii
-import Numlib.NumericalAnalysis.Nonlinear.Newton
+import Numlib.Nonlinear.Newton
 import NumlibSurface.AtkinsonHan.Chapter05.Section03
 
 /-!
@@ -18,7 +18,7 @@ $\mathbb{R}^d$, to a nonlinear integral equation and to a two-point boundary val
 method is the iteration (5.4.2),
 $$u_{n+1} = u_n - [F'(u_n)]^{-1} F(u_n),$$
 and the modified method replaces $F'(u_n)$ by one fixed invertible operator. The proofs specialize
-the backbone module `Numlib.NumericalAnalysis.Nonlinear.Newton`, with the Taylor estimate of Section
+the backbone module `Numlib.Nonlinear.Newton`, with the Taylor estimate of Section
 5.3, the derivative of the Urysohn operator from `Numlib.Analysis.IntegralEquations.Basic`, and the
 Nemytskii operator of `Numlib.Analysis.Normed.Operator.Nemytskii`.
 
@@ -56,7 +56,7 @@ Nemytskii operator of `Numlib.Analysis.Normed.Operator.Nemytskii`.
 ## Conventions
 
 * The space $C^2_0[0, 1]$ of Section 5.4.2 is `ContDiffMapIcc.zeroBoundary (zero_le_one : (0 : ℝ)
-  ≤ 1) 2` from `Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc`: the closed subspace of
+  ≤ 1) 2` from `Numlib.Analysis.Calculus.ContDiff.MapIcc`: the closed subspace of
   $C^2[0, 1]$ of the functions that vanish at both endpoints. The norm on $C^k[a, b]$ is
   $\sum_{j \le k} \|u^{(j)}\|_\infty$, which is the norm (2.1.2) of the book for $k = 1$.
 
@@ -615,7 +615,7 @@ So each Newton step (5.4.9) solves a linear two-point boundary value problem, wh
 $f_u(\cdot, u(\cdot))$ is taken at the current iterate.
 
 The space $C^2_0[0, 1]$ is `ContDiffMapIcc.zeroBoundary (zero_le_one : (0 : ℝ) ≤ 1) 2` from
-`Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc`, a closed subspace of the Banach space
+`Numlib.Analysis.Calculus.ContDiff.MapIcc`, a closed subspace of the Banach space
 $C^2[0, 1]$. The derivative has two parts: the bounded linear map $u \mapsto u''$, and the
 Nemytskii operator $u \mapsto f(\cdot, u(\cdot))$ from
 `Numlib.Analysis.Normed.Operator.Nemytskii`, whose derivative is multiplication by

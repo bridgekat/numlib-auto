@@ -1,13 +1,13 @@
-[[node]]  # moved from Numlib/Eigen/Perturbation (R8)
+[[node]]
 id = "ContinuousLinearMap.pseudospectrum"
 
-[[node]]  # moved from Numlib/Eigen/Perturbation (R8)
+[[node]]
 id = "ContinuousLinearMap.mem_pseudospectrum"
 
-[[node]]  # moved from Numlib/Eigen/Perturbation (R8)
+[[node]]
 id = "ContinuousLinearMap.mem_pseudospectrum_iff"
 
-[[node]]  # moved from Numlib/Eigen/Perturbation (R8)
+[[node]]
 id = "ContinuousLinearMap.mem_pseudospectrum_of_hasEigenvalue"
 
 [[node]]

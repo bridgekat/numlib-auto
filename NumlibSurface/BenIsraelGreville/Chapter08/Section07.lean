@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.OperatorNorm
-import Numlib.LinearAlgebra.Matrix.GeneralizedInverse.Drazin
+import Numlib.LinearAlgebra.GeneralizedInverse.Matrix.Drazin
 import Numlib.LinearAlgebra.Matrix.Spectrum.PerronFrobenius
 import NumlibSurface.BenIsraelGreville.Chapter00.Section09
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics

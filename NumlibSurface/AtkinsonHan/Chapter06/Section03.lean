@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Numlib.Analysis.PDE.Heat.SineSeries
-import Numlib.NumericalAnalysis.FiniteDifference.Derivative
-import Numlib.NumericalAnalysis.FiniteDifference.TwoLevel
+import Numlib.FiniteDifference.Derivative
+import Numlib.FiniteDifference.TwoLevel
 import Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz
 import NumlibSurface.AtkinsonHan.Chapter06.Section02
 
@@ -20,7 +20,7 @@ $h_t \tau^m$ (6.3.6). Definition 6.3.1 defines consistency, order, stability and
 family of such schemes as the mesh parameters $h_x$ and $h_t$ tend to $0$. Theorem 6.3.2 says that a
 consistent and stable family converges, and that a stable family of order $(p_1, p_2)$ has error
 $O(h_x^{p_1} + h_t^{p_2})$. The general results specialize `FiniteDifference.norm_sub_le_of_stable`
-of `Numlib.NumericalAnalysis.FiniteDifference.TwoLevel`.
+of `Numlib.FiniteDifference.TwoLevel`.
 
 Examples 6.3.3 and 6.3.4 apply the theorem to the forward and the backward scheme for the heat
 equation $u_t = \nu u_{xx} + f$ on $(0, \pi) \times (0, T)$ with homogeneous Dirichlet boundary

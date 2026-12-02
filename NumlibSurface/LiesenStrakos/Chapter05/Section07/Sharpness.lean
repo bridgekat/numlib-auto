@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.GMRES.Sharpness
+import Numlib.NumericalLinearAlgebra.Krylov.Convergence.GMRES.Sharpness
 
 /-!
 # Liesen and Strakoš, §5.7.2: Sharpness of the normal GMRES bound

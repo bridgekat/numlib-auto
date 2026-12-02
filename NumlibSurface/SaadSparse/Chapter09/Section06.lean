@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CGW
+import Numlib.NumericalLinearAlgebra.Krylov.ConcusGolubWidlund
 import NumlibSurface.SaadSparse.Chapter01.Section11
 import NumlibSurface.SaadSparse.Chapter09.Section02
 
@@ -23,8 +23,8 @@ $\eta_{j+1}$ and $-\overline{\eta_{j+1}}$; this is (9.29). The resulting algorit
 with the sign of $\beta_j$ reversed. Over $\mathbb{R}$, its iterate is the Galerkin iterate of
 $M^{-1} A x = M^{-1} b$ in the $M$-inner product. This is its only optimality property: it minimizes
 nothing, because $M^{-1} A$ is not self-adjoint for the $M$-inner product. The proofs specialize the
-backbone recurrence `CGW.iterate` of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CGW` for an
-operator of the form identity plus a skew-adjoint operator.
+backbone recurrence `CGW.iterate` of `Numlib.NumericalLinearAlgebra.Krylov.ConcusGolubWidlund` for
+an operator of the form identity plus a skew-adjoint operator.
 
 ## Main definitions
 
@@ -61,7 +61,7 @@ operator of the form identity plus a skew-adjoint operator.
   purely imaginary rather than zero, so the step length $\alpha_j$ is complex, and the cancellation
   that makes the search directions $M^{-1} A$-conjugate fails already at $j = 1$. The rest of the
   module, including (9.29), holds over $\mathbb{R}$ and over $\mathbb{C}$. The module doc comment of
-  `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CGW` gives the details.
+  `Numlib.NumericalLinearAlgebra.Krylov.ConcusGolubWidlund` gives the details.
 * The hypothesis that $M$ is positive definite is `Krylov.IsPreconditioner (op (cgwM A)) (op (cgwM
   A)⁻¹)`.
 * The state of the algorithm is the triple $(x_j, r_j, p_j)$, and indices are $0$-based. The step
@@ -547,7 +547,7 @@ This is the only optimality property of the algorithm. It comes with no minimiza
 $M^{-1} A$ is not self-adjoint for the $M$-inner product. The statement holds over $\mathbb{R}$
 only. Over $\mathbb{C}$ the recurrence is not a projection method: the step length $\alpha_j$ is
 complex, and the cancellation that makes the directions $M^{-1} A$-conjugate fails already at
-$j = 1$; see the module doc comment of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CGW`.
+$j = 1$; see the module doc comment of `Numlib.NumericalLinearAlgebra.Krylov.ConcusGolubWidlund`.
 
 **Reading.** The update formulas are available over complex scalars, but the equivalence with the
 shifted-skew CGW iteration and the Galerkin theorem are over the reals with a valid energy

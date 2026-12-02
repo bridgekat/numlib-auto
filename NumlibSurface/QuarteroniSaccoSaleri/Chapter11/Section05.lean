@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.ODE.Multistep
+import Numlib.ODE.Multistep
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter11.Section02
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter11.Section04
 
@@ -27,7 +27,7 @@ $a_1 = \dots = a_p = 0$; their weights are the integrals of the Lagrange basis o
 module gives the Adams–Bashforth methods (11.50) and the Adams–Moulton methods (11.51), their
 orders, and their error constants (Table 11.1). The backward differentiation formulae of Table 11.2
 (Section 11.5.2) have $b_0 = \dots = b_p = 0$, and the BDF method with $p + 1$ steps has order
-$p + 1$. The proofs specialize the backbone module `Numlib.NumericalAnalysis.ODE.Multistep` at
+$p + 1$. The proofs specialize the backbone module `Numlib.ODE.Multistep` at
 $E = \mathbb{R}$.
 
 ## Main definitions

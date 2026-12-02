@@ -22,9 +22,9 @@ the same reason. The four
 estimates of §10.9 (the Fourier interpolation errors in `L²` and in the maximum norm, the
 discrete-scalar-product error and the trapezoidal error) are proved, on the periodic Sobolev
 scale of `Numlib/Analysis/Sobolev/Periodic` and the aliasing identity of
-`Numlib/Analysis/Fourier/Aliasing`. Everything else is a specialization of
+`Numlib/Analysis/Fourier/Finite/Aliasing`. Everything else is a specialization of
 `Numlib/Approximation/{OrthogonalPolynomial, Quadrature, GaussLobatto, Chebyshev, Interpolation}`,
-`Numlib/Analysis/Fourier/DFT`, `Numlib/FiniteDifference/Derivative`,
+`Numlib/Analysis/Fourier/Finite/DFT`, `Numlib/FiniteDifference/Derivative`,
 `Numlib/Analysis/SpecialFunctions/LaplaceTransform`,
 `Numlib/Analysis/Wavelet/{ContinuousTransform, Multiresolution, Haar}`, or of Mathlib's Fourier
 transform and Chebyshev polynomials.

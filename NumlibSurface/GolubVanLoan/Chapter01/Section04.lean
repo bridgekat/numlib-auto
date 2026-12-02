@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Fourier.Transform.SineCosineTransform
+import Numlib.Analysis.Fourier.Transform.SineCosine
 import NumlibSurface.GolubVanLoan.Chapter01.Section03
 
 /-!
@@ -19,7 +19,7 @@ transform matrix $W_n$ of §1.4.3, proves its block factorization (1.4.13), and 
 Haar transform (Algorithm 1.4.4) computes $y = W_n x$.
 
 The proofs specialize the backbone modules `Numlib.Analysis.Fourier.Finite.DFT` (the DFT matrix and
-its radix-2 splitting) and `Numlib.Analysis.Fourier.Transform.SineCosineTransform` (the sine and
+its radix-2 splitting) and `Numlib.Analysis.Fourier.Transform.SineCosine` (the sine and
 cosine transform matrices). This module also defines the rounded entrywise vector operations that
 later chapters use.
 

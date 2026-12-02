@@ -54,14 +54,14 @@ reflexivity) are named.
   (`Numlib/Analysis/Sobolev/Interval.lean`: the AC representative, `H¹ ↪ C[a, b]`, product rule,
   Poincaré with `(b − a)/√2`, `H_0^1 = {u(a) = u(b) = 0}`, `C¹[a, b]` dense in `H¹`), the weak
   derivative and `W^{k,p}(Ω)` on any open set of `ℝ^N` (`Sobolev/{WeakDeriv,Domain,Space,MultiIndex}`),
-  mollification with the product and chain rules (`Sobolev/Mollification`), the whole-space
+  mollification with the product and chain rules (`Sobolev/Density/Mollification`), the whole-space
   density theorem (`Sobolev/Density`), Young's inequality and `L^p`-continuity of translation
   (`Convolution/Lp`), Arzelà–Ascoli in `C(X, ℝ)` (`Topology/ContinuousMap/ArzelaAscoli`), the
   elliptic form on `H¹(a, b)` with Lax–Milgram, `H²` regularity for the Dirichlet problem and the
-  classical-to-weak direction (`Variational/EllipticInterval`), Lax–Milgram with the energy
+  classical-to-weak direction (`PDE/Elliptic/Interval`), Lax–Milgram with the energy
   minimization and Stampacchia (`Variational/{LaxMilgram,Inequality/Basic}`), the compact
-  self-adjoint spectral theorem with a `HilbertBasis ℕ` (`InnerProductSpace/CompactSpectral`),
-  `C^k[a, b]` (`Calculus/ContDiffMapIcc`), reflexivity (`Normed/Module/Reflexive`).
+  self-adjoint spectral theorem with a `HilbertBasis ℕ` (`InnerProductSpace/Spectrum/CompactSpectral`),
+  `C^k[a, b]` (`Calculus/ContDiff/MapIcc`), reflexivity (`Normed/Module/Reflexive`).
 
 * **New backbone** (all planned in this round; brief D7): `Numlib/Analysis/Sobolev/Interval/Basic`
   (`SobolevIntervalLp`, the weak derivative over `Opens ℝ`, Lemmas 8.1–8.2, Theorem 8.2, Remarks
@@ -71,7 +71,7 @@ reflexivity) are named.
   `Interval/Higher` (`W^{m,p} ↪ C^{m−1}`, the interpolation inequality, `C^k[a, b]` dense in
   `W^{k,p}`), `Interval/Zero` (Theorem 8.12, Remarks 13, 14, 16 (i), 18, Proposition 8.13, Problem
   47), `Interval/DifferenceQuotient` (Propositions 8.3, 8.5, Exercise 8.2, Remark 16 (ii)),
-  `Interval/Dual` (Proposition 8.14, Remarks 19, 21); and under `Numlib/Variational/EllipticInterval/`:
+  `Interval/Dual` (Proposition 8.14, Remarks 19, 21); and under `Numlib/Analysis/PDE/Elliptic/Interval/`:
   `BoundaryConditions` (Steps C–D in general, Remark 23, Propositions 8.16–8.18, Examples 1–8),
   `MaximumPrinciple` (Theorem 8.19, Corollary 8.20, Proposition 8.21, Remarks 26–28 and the
   second-derivative test), `SturmLiouville` (Theorem 8.22, the sine basis). The refactor of
@@ -123,9 +123,9 @@ reflexivity) are named.
   (~500) → `Sobolev/Interval/Embedding` (~1500, of which Helly ~400 and Theorem 8.8 (7) ~400 are
   last) → `Sobolev/Interval/Higher` (~1000) → `Sobolev/Interval/Zero` (~1300) →
   `Sobolev/Interval/DifferenceQuotient` (~800, after chapter 4's `Duality`) →
-  `Sobolev/Interval/Dual` (~600, after chapter 4's `Duality`); `Variational/EllipticInterval/BoundaryConditions`
-  (~1400, after `Interval/Basic` and `Interval/Embedding`) → `EllipticInterval/MaximumPrinciple`
-  (~700) → `EllipticInterval/SturmLiouville` (~900). The surface sections follow their sections'
+  `Sobolev/Interval/Dual` (~600, after chapter 4's `Duality`); `PDE/Elliptic/Interval/BoundaryConditions`
+  (~1400, after `Interval/Basic` and `Interval/Embedding`) → `PDE/Elliptic/Interval/MaximumPrinciple`
+  (~700) → `PDE/Elliptic/Interval/SturmLiouville` (~900). The surface sections follow their sections'
   backbone; §8.1 and the `p = 2` parts of §8.4–8.5 are writable today over `Interval.lean` and
-  `EllipticInterval.lean`.
+  `PDE/Elliptic/Interval.lean`.
 '''

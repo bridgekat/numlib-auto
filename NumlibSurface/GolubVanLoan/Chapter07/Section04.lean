@@ -25,7 +25,7 @@ implicit Q theorem (Theorem 7.4.2), Krylov matrices and unreduced Hessenberg mat
 The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Decomposition.RealSchur`
 (quasi-triangular matrices), `Numlib.LinearAlgebra.Matrix.Special.UnreducedHessenberg` (unreduced
 Hessenberg and Krylov matrices), `Numlib.LinearAlgebra.Matrix.Spectrum.Companion` (companion
-matrices) and `Numlib.NumericalAnalysis.FloatingPoint.Householder` (the rounding analysis of the
+matrices) and `Numlib.FloatingPoint.Householder` (the rounding analysis of the
 Householder reduction). The algorithms reuse the Householder and Givens programs of §5.1 and
 Algorithm 5.2.5.
 

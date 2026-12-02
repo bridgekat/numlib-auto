@@ -22,7 +22,7 @@ the reduced factorization $A = \tilde Q \tilde R$ of Property 3.3, which the Gra
 The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.LU` (the specification
 `Matrix.IsLDM`), `Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky` (the specification
 `Matrix.IsCholesky`, its uniqueness and the recurrence `Matrix.cholesky`),
-`Numlib.NumericalAnalysis.FloatingPoint.LU` (the backward error of the Cholesky recurrence),
+`Numlib.FloatingPoint.LU` (the backward error of the Cholesky recurrence),
 `Numlib.LinearAlgebra.Matrix.Decomposition.QR` and `Numlib.LinearAlgebra.Matrix.LeastSquares` (the
 full and the reduced QR factorizations), and Mathlib's Gram–Schmidt process with
 `Numlib.Analysis.InnerProductSpace.Orthogonality.GramSchmidt`.

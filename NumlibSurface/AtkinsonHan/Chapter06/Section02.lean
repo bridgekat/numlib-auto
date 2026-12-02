@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Numlib.Analysis.PDE.Heat.SineSeries
-import Numlib.NumericalAnalysis.FiniteDifference.LaxEquivalence
+import Numlib.FiniteDifference.LaxEquivalence
 
 /-!
 # Atkinson and Han, Section 6.2: The Lax equivalence theorem
@@ -24,7 +24,7 @@ finite sine polynomials (6.2.5) and $L = \nu \, \partial^2 / \partial x^2$ on $V
 well posed with $c_0 = 1$ (Example 6.2.4). The forward scheme is consistent and is stable if and
 only if the mesh ratio $r = \nu \Delta t / \Delta x^2$ satisfies $r \le 1/2$, and the backward
 scheme is consistent and stable for every $r$ (Examples 6.2.8 and 6.2.13, Exercise 6.2.3). The
-abstract results specialize `Numlib.NumericalAnalysis.FiniteDifference.LaxEquivalence`, and the
+abstract results specialize `Numlib.FiniteDifference.LaxEquivalence`, and the
 example uses `Numlib.Analysis.PDE.Heat.SineSeries`, `Numlib.Analysis.Fourier.Series.SineBasis` and
 `Numlib.Analysis.Fourier.Series.OddExtension`.
 
@@ -97,7 +97,7 @@ example uses `Numlib.Analysis.PDE.Heat.SineSeries`, `Numlib.Analysis.Fourier.Ser
 ## Implementation notes
 
 * The source allows real or complex scalars. This module takes $V$ over $\mathbb{R}$; the backbone
-  `Numlib.NumericalAnalysis.FiniteDifference.LaxEquivalence` has the same results over any `RCLike`
+  `Numlib.FiniteDifference.LaxEquivalence` has the same results over any `RCLike`
   field.
 * The operator $L : V_0 \subseteq V \to V$ is a `LinearPMap`, `L : V →ₗ.[ℝ] V`, with
   `Dense (L.domain : Set V)`, as for the closed operators of Section 8.2.

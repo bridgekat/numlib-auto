@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.PDE.Transport
-import Numlib.Analysis.PDE.Elliptic.EllipticInterval
-import Numlib.Analysis.PDE.Evolution.Evolution
-import Numlib.Analysis.Variational.Galerkin.Evolution.SpaceTimeGalerkin
+import Numlib.Analysis.PDE.Elliptic.Interval
+import Numlib.Galerkin.Evolution
+import Numlib.Galerkin.Evolution.SpaceTime
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 13.10: Finite elements for hyperbolic equations
@@ -32,8 +32,8 @@ stability of (13.70) when $\mu_0 \ge 0$. With a bound $\mu^*(t)$ on $|a_0 - a'/2
 (13.67), with no sign condition. The source quotes the convergence rates $O(h^r)$ for continuous and
 $O(h^{r+1/2})$ for discontinuous elements from [quarteroni1994numerical] without proof; here they
 are proved with explicit constants. The proofs specialize `Numlib.Analysis.PDE.Transport`,
-`Numlib.Analysis.PDE.Evolution.Evolution` and
-`Numlib.Analysis.Variational.Galerkin.Evolution.SpaceTimeGalerkin`.
+`Numlib.Galerkin.Evolution` and
+`Numlib.Galerkin.Evolution.SpaceTime`.
 
 ## Main definitions
 

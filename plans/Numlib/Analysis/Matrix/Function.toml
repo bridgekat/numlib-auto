@@ -79,7 +79,7 @@ on the composite Simpson rule. Only matrix statements stay under `Analysis/Matri
   backward error of scaling and squaring.
 * `Function/Polar` (~950): the polar factor as a primary square root, Newton's polar iteration, the
   Li–Sun bound; existence and uniqueness of the polar decomposition are
-  `Numlib/LinearAlgebra/Matrix/Polar` (~200).
+  `Numlib/LinearAlgebra/Matrix/Decomposition/Polar` (~200).
 
 **Namespaces.** `pfc` and the algebra-level lemmas in the root namespace (as Mathlib's `cfc`);
 matrix-level lemmas in `Matrix`; the three named matrix functions are `Matrix.matrixSign`,

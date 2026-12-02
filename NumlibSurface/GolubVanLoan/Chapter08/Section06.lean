@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Spectrum.SingularValues
 import Numlib.Analysis.Matrix.SingularValues
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Jacobi
+import Numlib.NumericalLinearAlgebra.Eigen.Jacobi
 import Numlib.LinearAlgebra.Matrix.Special.Bidiagonal
 import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
 import Numlib.LinearAlgebra.Matrix.OrthogonalTransform.PlaneRotation
@@ -33,7 +33,7 @@ Jacobi SVD procedures of §8.6.4 it states the $2 \times 2$ SVD by two rotations
 orthogonality condition of one-sided Jacobi. The proofs use the backbone modules
 `Numlib.Analysis.Matrix.SingularValues`, `Numlib.LinearAlgebra.Matrix.Decomposition.SVD`,
 `Numlib.LinearAlgebra.Matrix.Special.Bidiagonal` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Jacobi`.
+`Numlib.NumericalLinearAlgebra.Eigen.Jacobi`.
 
 ## Main definitions
 

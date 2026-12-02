@@ -8,8 +8,8 @@ import Numlib.Analysis.InnerProductSpace.Coercive
 import Numlib.Analysis.InnerProductSpace.Energy
 import Numlib.Analysis.Matrix.ToEuclideanLin
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
-import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic
-import Numlib.NumericalAnalysis.LinearAlgebra.Projection.OneDimensional
+import Numlib.NumericalLinearAlgebra.Projection.Basic
+import Numlib.NumericalLinearAlgebra.Projection.OneDimensional
 import NumlibSurface.SaadSparse.Chapter05.Section01
 
 /-!
@@ -31,7 +31,7 @@ The module also proves the exact one-step identities (5.16)–(5.18) and the bou
 convergence factor $\rho = \sup_{x \neq 0} \sin \angle(x, Ax)$ of §5.3.2, Example 5.1, and that
 Algorithms 5.2–5.4 as printed, with a recursively updated residual, compute the projection iterates.
 All three steps are `Projection.step1` of the backbone for `Matrix.toEuclideanLin A`, so the
-estimates specialize `Numlib.NumericalAnalysis.LinearAlgebra.Projection.OneDimensional`.
+estimates specialize `Numlib.NumericalLinearAlgebra.Projection.OneDimensional`.
 
 ## Main definitions
 

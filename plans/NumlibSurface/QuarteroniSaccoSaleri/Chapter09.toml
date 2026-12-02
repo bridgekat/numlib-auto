@@ -10,14 +10,14 @@ integration with Definition 9.1, Property 9.4 and the Monte Carlo method (§9.9)
 (applications) states no numbered result and has no group; the three exercises the text cites
 (1, 4, 9) are nodes of the sections they concern.
 
-The backbone under it: `Numlib/Approximation/Quadrature` and `CompositeQuadrature` (rules as
+The backbone under it: `Numlib/Approximation/Quadrature` and `Quadrature/Composite` (rules as
 functionals, exactness, interpolatory rules, the Peano kernel, the trapezoidal and Simpson rules
-with their composite mean value errors), the new `Numlib/Approximation/NewtonCotes` (midpoint
+with their composite mean value errors), the new `Numlib/Approximation/Quadrature/NewtonCotes` (midpoint
 rule, Newton–Cotes weights, Theorems 9.1–9.3, Property 9.1, Hermite quadrature, the corrected
 trapezoidal rule, the adaptive Simpson estimator), `Numlib/Approximation/Extrapolation`
 (Richardson, Romberg), `Numlib/Analysis/SpecialFunctions/EulerMaclaurin` (Property 9.3),
-`Numlib/Approximation/SingularIntegral` (§9.8), `Numlib/Approximation/TriangleQuadrature` and
-`Numlib/Approximation/MonteCarlo` (§9.9), and the Laguerre and Hermite weights of
+`Numlib/Approximation/SingularIntegral` (§9.8), `Numlib/Approximation/Quadrature/Triangle` and
+`Numlib/Probability/MonteCarlo` (§9.9), and the Laguerre and Hermite weights of
 `Numlib/Approximation/OrthogonalPolynomial` (§9.8.3, Method 3).
 
 Two errata are carried by the nodes: Theorem 9.3's constant `M_n/(n+2)^{n+3}` is `M_n/n^{n+3}`

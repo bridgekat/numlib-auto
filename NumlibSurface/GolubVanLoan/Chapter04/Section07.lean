@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Levinson
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.DivideConquer
-import Numlib.NumericalAnalysis.FloatingPoint.Program
+import Numlib.NumericalLinearAlgebra.Direct.Levinson
+import Numlib.NumericalLinearAlgebra.Eigen.DivideConquer
+import Numlib.FloatingPoint.Program
 
 /-!
 # Golub and Van Loan, Section 4.7: Classical methods for Toeplitz systems
@@ -25,8 +25,8 @@ reflection coefficients ((4.7.6)–(4.7.7)), the method of Cybenko and Van Loan 
 eigenvalue of $T_n$ (§4.7.7: the secular function, Newton's method on it, and the bisection (4.7.11)
 for a starting value), and the bordering for unsymmetric Toeplitz systems ((4.7.12)–(4.7.13)). The
 proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Special.Toeplitz`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Direct.Levinson` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.DivideConquer`.
+`Numlib.NumericalLinearAlgebra.Direct.Levinson` and
+`Numlib.NumericalLinearAlgebra.Eigen.DivideConquer`.
 
 ## Main definitions
 

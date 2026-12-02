@@ -4,10 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import Numlib.LinearAlgebra.Matrix.Assembly
-import Numlib.Geometry.Triangulation
-import Numlib.Approximation.Quadrature.TriangleQuadrature
+import Numlib.Geometry.Euclidean.Triangulation
+import Numlib.Approximation.Quadrature.Triangle
 import Numlib.Approximation.Quadrature
-import Numlib.NumericalAnalysis.FiniteElement.Lagrange.LagrangeElement
+import Numlib.FiniteElement.Lagrange.Triangle
 import Numlib.Analysis.Sobolev.Boundary.Polygon
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft

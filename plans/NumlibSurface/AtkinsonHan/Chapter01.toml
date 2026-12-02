@@ -7,7 +7,7 @@ corollaries — and proves each from Mathlib in a line or two; it does not resta
 definitions, because a surface `def IsNorm` or `def IsCauchy` would carry no information and would
 invite a future agent to use it in place of `NormedAddCommGroup` or `CauchySeq`. The one place
 where the book's vocabulary earns a definition is §1.3.2's real trigonometric system, and that is
-backbone (`Numlib/Analysis/Fourier/TrigonometricBasis`), not surface.
+backbone (`Numlib/Analysis/Fourier/Series/TrigonometricBasis`), not surface.
 
 Most nodes here specialize Mathlib rather than `Numlib`, which for this chapter is the right
 answer: the chapter contains no numerical analysis. The exception is Theorem 1.3.13, the only

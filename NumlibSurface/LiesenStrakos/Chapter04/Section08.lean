@@ -3,7 +3,7 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 import Mathlib.Order.Lattice.Nat
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalLinearAlgebra.Krylov.Subspace
 
 /-!
 # Liesen and Strakoš, Section 4.8: Other types of recurrences

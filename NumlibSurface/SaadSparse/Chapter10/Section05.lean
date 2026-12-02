@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Matrix.Normed
-import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ApproximateInverse
-import Numlib.NumericalAnalysis.LinearAlgebra.Projection.OneDimensional
+import Numlib.NumericalLinearAlgebra.Preconditioner.ApproximateInverse
+import Numlib.NumericalLinearAlgebra.Projection.OneDimensional
 import NumlibSurface.SaadSparse.Common
 
 /-!
@@ -27,10 +27,10 @@ Neumann series in a normed ring, Proposition 10.11 and Corollary 10.12 are a Hö
 $M = A^{-1} - A^{-1} R$, and Proposition 10.14 is the observation that a minimizer over the step
 length is at least as good as the step length $1$, whose residual is $R^2$. One minimal-residual
 step on a single column is the one-dimensional projection step of
-`Numlib.NumericalAnalysis.LinearAlgebra.Projection.OneDimensional` for the matrix $C = AM$:
+`Numlib.NumericalLinearAlgebra.Projection.OneDimensional` for the matrix $C = AM$:
 self-preconditioned minimal residual for $Am = e_j$ is plain minimal residual for $Cy = e_j$. The
 general Hilbert-space statements come from
-`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ApproximateInverse`.
+`Numlib.NumericalLinearAlgebra.Preconditioner.ApproximateInverse`.
 
 ## Main definitions
 
@@ -78,7 +78,7 @@ general Hilbert-space statements come from
 * Mathlib has the Frobenius norm on matrices but no inner product space structure. The isometry
   `SaadSparse.Chapter10.frobeniusEquiv` onto `EuclideanSpace ℝ (Fin n × Fin n)` supplies it, and
   through it the general statements of
-  `Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ApproximateInverse` become statements about
+  `Numlib.NumericalLinearAlgebra.Preconditioner.ApproximateInverse` become statements about
   matrices. Proposition 10.9 is obtained this way.
 
 ## Deviations from the source
@@ -337,7 +337,7 @@ that is, $\|r'\|_2 = \|r\|_2 \sin \angle(r, Cr)$. If $r = 0$ or $Cr = 0$, the qu
 
 The self-preconditioned minimal-residual step for $Am = b$ with search direction $Mr$ is the
 plain minimal-residual step for $Cy = b$ with $m = My$, so the one-step identity of
-`Numlib.NumericalAnalysis.LinearAlgebra.Projection.OneDimensional` applies to $C$. The
+`Numlib.NumericalLinearAlgebra.Projection.OneDimensional` applies to $C$. The
 minimal-residual step is `Projection.minResStep`. The book derives from the identity the bound
 (10.59), $\|r'\|_2 \le \|(I - AM) r\|_2$; this bound is outside the formal statement. The outer
 sweep estimate (10.60) concerns the column iteration. Proposition 10.14 gives a bound for the

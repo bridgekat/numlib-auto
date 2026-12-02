@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 import Mathlib.Analysis.Normed.Module.Connected
-import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
+import Numlib.Analysis.Sobolev.Boundary.Polygon.Trace
 
 /-!
 # Polygon trace geometry of regular open triangulated domains

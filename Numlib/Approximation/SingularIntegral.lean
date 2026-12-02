@@ -25,7 +25,7 @@ of variables $x = 1/t$.
 Nothing here is a quadrature rule. These are the identities and regularity facts that let the
 composite Newton–Cotes error formulae of `Numlib.Approximation.Quadrature.NewtonCotes` be applied to
 a regularized integrand. The operator theory of product integration for weakly singular kernels is
-in `Numlib.Analysis.IntegralEquations.ProductIntegration` and is not repeated here.
+in `Numlib.IntegralEquations.ProductIntegration` and is not repeated here.
 
 ## Main results
 

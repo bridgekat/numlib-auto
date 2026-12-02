@@ -54,7 +54,7 @@ What is skipped, and what each would need:
   `AtkinsonHan.Chapter09.Section01`. What is missing is the Dirichlet form `∫ ∇u · ∇v` as a
   bounded coercive bilinear form on that space, whose ambient `PiLp` of `Lp` spaces of
   multilinear maps carries no inner product (the multi-index reading `SobolevMultiIndex` of
-  `Numlib/Analysis/Sobolev/MultiIndex.lean` is a Hilbert space, but its zero-boundary subspace
+  `Numlib/Analysis/Sobolev/WeakDeriv/MultiIndex.lean` is a Hilbert space, but its zero-boundary subspace
   `SobolevMultiIndexZero` is only planned), with the Poincaré inequality on the disk, and the
   Green's function, which needs the boundary.
 '''

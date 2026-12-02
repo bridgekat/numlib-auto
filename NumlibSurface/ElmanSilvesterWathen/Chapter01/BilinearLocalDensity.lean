@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Extension.AxisBoxExtension
-import Numlib.Analysis.Sobolev.Density.ConvexDensity
+import Numlib.Analysis.Sobolev.Extension.AxisBox
+import Numlib.Analysis.Sobolev.Density.Convex
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearCellCalculus
 
 /-!

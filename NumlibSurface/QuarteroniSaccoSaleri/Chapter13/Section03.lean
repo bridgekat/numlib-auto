@@ -3,12 +3,12 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Sobolev.Interval
-import Numlib.Approximation.Quadrature.CompositeQuadrature
+import Numlib.Approximation.Quadrature.Composite
 import Numlib.Approximation.Polynomial.MarkovInequality
 import Numlib.Approximation.OrthogonalPolynomial.LegendreNodes
 import Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz
-import Numlib.NumericalAnalysis.FiniteDifference.Parabolic
-import Numlib.NumericalAnalysis.FiniteElement.Interval
+import Numlib.FiniteDifference.Parabolic
+import Numlib.FiniteElement.Interval
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter12.Section03
 
 /-!
@@ -26,8 +26,8 @@ $\theta$-recursion in the eigenbasis, and the result that the $\theta$-method is
 stable for $\theta \ge 1/2$ and stable for $\theta < 1/2$ if and only if
 $\Delta t \le 2/((1 - 2\theta) \lambda_{\max})$. This analysis uses only the inner product of $V_h$
 and the form, as Remark 13.1 and Exercise 4 say, so it is stated for an arbitrary real inner product
-space $V$ with a bilinear form $a$. The proofs specialize `Numlib.Analysis.PDE.Evolution.Evolution`,
-and the matrix form specializes `Numlib.NumericalAnalysis.FiniteDifference.Parabolic`.
+space $V$ with a bilinear form $a$. The proofs specialize `Numlib.Galerkin.Evolution`,
+and the matrix form specializes `Numlib.FiniteDifference.Parabolic`.
 
 For piecewise linear elements on the uniform mesh with $h = 1/n$, the mass matrix is
 $M = (h/6) \operatorname{tridiag}(1, 4, 1)$, its lumped form is $hI$ (Exercise 2), and the stiffness
@@ -146,7 +146,7 @@ $\lambda_{\max} \ge c \nu N^4$ makes a condition of this form necessary.
 * For the convergence estimates after (13.24), the library has the stability half, (13.21) and the
   $\theta$-step (13.17), and the approximation pieces: the $L^2$ projection error for $r = 1$
   (`Numlib.Approximation.Interpolation.PiecewiseLinearL2`), the interpolation estimate of degree $r$
-  in broken form (`Numlib.Approximation.Interpolation.SobolevInterpolation`), and, for $f = 0$, the
+  in broken form (`Numlib.Approximation.Interpolation.Sobolev`), and, for $f = 0$, the
   semigroup smoothing $\|A S(t) u_0\| \le \|u_0\|/t$ of Theorem 7.7 of [brezis2011functional] for
   the Dirichlet Laplacian (`Numlib.Analysis.PDE.Heat`).
 

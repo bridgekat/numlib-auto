@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionStokesStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StokesHomogeneousFirstOrder
-import Numlib.Analysis.Variational.Galerkin.LinearPenaltyConsistency
+import Numlib.Galerkin.LinearPenaltyConsistency
 
 /-!
 # Elman, Silvester and Wathen, Chapter 3: Consistency of the enclosed pressure-projected Stokes method

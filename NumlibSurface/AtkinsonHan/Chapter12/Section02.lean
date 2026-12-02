@@ -7,7 +7,7 @@ import Numlib.Analysis.Sobolev.Periodic
 import Numlib.Approximation.Interpolation
 import Numlib.Approximation.Polynomial.Jackson
 import Numlib.Approximation.Interpolation.PiecewiseLinearL2
-import Numlib.Approximation.Trigonometric.TrigonometricInterpolation
+import Numlib.Approximation.Trigonometric.Interpolation
 import Numlib.Analysis.IntegralEquations.Basic
 import NumlibSurface.AtkinsonHan.Chapter12.Section01
 
@@ -31,7 +31,7 @@ their norms grow like $\log n$. There $\|K - P_n K\| \to 0$ comes from the Höld
 theorem bounds the best approximation error of $K u$ by $c \|u\| (\pi^2/2)^\alpha n^{-\alpha}$, and
 the Lebesgue lemma gives $\|(I - P_n) K u\| \le (1 + \|P_n\|) c \|u\| (\pi^2/2)^\alpha n^{-\alpha}$.
 The proofs use `Numlib.Approximation.Interpolation`, `Numlib.Approximation.Polynomial.Jackson`,
-`Numlib.Approximation.Trigonometric.TrigonometricInterpolation`,
+`Numlib.Approximation.Trigonometric.Interpolation`,
 `Numlib.Approximation.Interpolation.PiecewiseLinearL2`, `Numlib.Analysis.Fourier.Series.Truncation`
 and `Numlib.Analysis.IntegralEquations.Basic`.
 

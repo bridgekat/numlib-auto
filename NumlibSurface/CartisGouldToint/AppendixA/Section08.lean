@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Numlib.Analysis.Calculus.FDeriv.LipschitzIteratedFDeriv
+import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Analysis.Calculus.Deriv.Taylor
 
 /-!
@@ -18,7 +18,7 @@ $f : \mathbb{R}^n \to \mathbb{R}$ the Taylor polynomial (A.10) is $T_{f,p}(x, s)
 \nabla^i f(x)[s]^i / i!$, and the generalized factorial is
 $(k + \beta)! = \prod_{\ell=1}^k (\ell + \beta)$. The proofs specialize the backbone modules
 `Numlib.Analysis.Calculus.Deriv.Taylor` and
-`Numlib.Analysis.Calculus.FDeriv.LipschitzIteratedFDeriv`.
+`Numlib.Analysis.Calculus.FDeriv.LipschitzIterated`.
 
 ## Main definitions
 

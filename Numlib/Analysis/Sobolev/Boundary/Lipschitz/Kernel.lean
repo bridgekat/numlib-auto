@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Sobolev.Boundary.Lipschitz.Atlas
 import Numlib.Analysis.Sobolev.Boundary.Polygon.SegmentDomainKernel
-import Numlib.Analysis.Sobolev.Boundary.Trace.TraceZeroExtension
+import Numlib.Analysis.Sobolev.Boundary.Trace.ZeroExtension
 
 /-!
 # The kernel of the Sobolev trace on a bounded Lipschitz domain

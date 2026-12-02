@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralNodalAssembly
-import Numlib.NumericalAnalysis.FiniteElement.Conforming.AffineNodalHomogeneous
+import Numlib.FiniteElement.Conforming.AffineNodalHomogeneous
 
 /-!
 # Elman, Silvester and Wathen, Chapter 1: Q₁ energy error on parallelogram meshes

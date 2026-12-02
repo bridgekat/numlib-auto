@@ -46,7 +46,7 @@ second divided difference of a $C^2$ function is uniformly close to half the sec
   The second is a mean value theorem, not an inequality (`DividedDifference.exists_newton_three_eq`,
   Rolle's theorem twice), because no node can be singled out to lower the order through `dslope`.
   Both give the control of divided differences that a local convergence proof of a derivative-free
-  rootfinder needs (`Numlib.NumericalAnalysis.Nonlinear.Secant`). Neither has content about
+  rootfinder needs (`Numlib.Nonlinear.Secant`). Neither has content about
   rootfinding.
 -/
 

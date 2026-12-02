@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Calculus.Deriv.RootMultiplicity
-import Numlib.Analysis.Sobolev.Extension.AxisBoxExtension
-import Numlib.NumericalAnalysis.FiniteElement.Interpolation
-import Numlib.NumericalAnalysis.FiniteElement.Lagrange.TensorLagrange
+import Numlib.Analysis.Sobolev.Extension.AxisBox
+import Numlib.FiniteElement.Interpolation
+import Numlib.FiniteElement.Lagrange.Tensor
 
 /-!
 # Elman, Silvester and Wathen, Chapter 1: Affine brick interpolation estimates for tensor finite elements

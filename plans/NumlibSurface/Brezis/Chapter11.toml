@@ -53,12 +53,12 @@ transported along `f ↦ Re f` (Proposition 11.22, Mathlib's `ContinuousLinearMa
   (`spectrum.nonempty`, `spectrum.isCompact`, Gelfand's formula, `spectrum.map_polynomial_aeval`,
   `IsStarNormal.spectralRadius_eq_nnnorm` in the C⋆-algebra `H →L[ℂ] H`,
   `spectrum.subset_circle_of_unitary`); 11.33's convexity is the backbone's Toeplitz–Hausdorff
-  theorem `LinearMap.convex_numericalRange` (`Numlib/Eigen/NumericalRange`); 11.34 is chapter 6's
+  theorem `LinearMap.convex_numericalRange` (`Numlib/Analysis/Normed/Operator/Spectrum/NumericalRange`); 11.34 is chapter 6's
   `RCLike` Theorem 6.11 at `ℂ`. The new backbone `Numlib/Analysis/Normed/Algebra/Spectrum`
   carries the eigenvalue half of the spectral mapping theorem, `σ(T) ⊆ closure W(T)` with the
   resolvent bound and Remark 1's rotation, and the non-unitary isometry clause of 11.37; the
   spectral decomposition of compact normal operators (11.36) with Remark 2 is
-  `Numlib/Analysis/InnerProductSpace/CompactSpectral/Normal` (moved there at review, beside
+  `Numlib/Analysis/InnerProductSpace/Spectrum/CompactSpectral/Normal` (moved there at review, beside
   chapter 6's `CompactSpectral/Basis`, whose assembly lemma it shares).
 
 **Correspondence.** Section01: 11.1–11.7, `finrank_dual`, `coord_basis_strongDual`,
@@ -109,7 +109,7 @@ existing `Reflexive` module, ≈1050 lines without the counting-measure bridge a
 convexity, which add ≈250 and wait on chapter 4's `MeasureTheory.Lp.instUniformConvexSpace`; the
 `ℓ¹` non-reflexivity node waits on chapter 3's Corollary 3.21; (4)
 `Numlib/Analysis/Normed/Algebra/Spectrum` — Mathlib and the existing `NumericalRange` module,
-≈350 lines — and `Numlib/Analysis/InnerProductSpace/CompactSpectral/Normal` (the compact normal
+≈350 lines — and `Numlib/Analysis/InnerProductSpace/Spectrum/CompactSpectral/Normal` (the compact normal
 spectral theorem, ≈400, after chapter 6's `CompactSpectral/Basis`). The
 surface sections then follow in order §11.1 → §11.2 → §11.3 → §11.4; §11.4 additionally waits
 on chapters 1 (Theorem 1.11 restated), 5 (Theorems 5.2, 5.6) and 6 (Theorem 6.11 over `RCLike`).

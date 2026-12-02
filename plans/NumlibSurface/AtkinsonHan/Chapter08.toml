@@ -31,7 +31,7 @@ those spaces — the trace, Poincaré–Friedrichs, Deny–Lions — and that is
   rests on Lions's lemma (Bogovskiĭ's right inverse of the divergence; research-scale, 2000+
   lines). The record is the `## Not formalized here` section of
   `NumlibSurface/AtkinsonHan/Chapter08/Section05.lean`, with the backbone side in
-  `Numlib/Analysis/Sobolev/Boundary/ContDiffDomain.lean`.
+  `Numlib/Analysis/Sobolev/Boundary/Lipschitz/ContDiffDomain.lean`.
 * **§8.8, a nonlinear problem.** Lemmas 8.8.1–8.8.4 and Theorem 8.8.5 are set on `W^{1,p}₀(Ω)`,
   which exists. What they need of it is the Poincaré inequality (AH Theorem 7.3.13) making
   `(∫_Ω |∇v|^p)^{1/p}` a norm on it, and the reflexivity of that space — statable, since

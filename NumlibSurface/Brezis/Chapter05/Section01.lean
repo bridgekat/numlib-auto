@@ -7,7 +7,7 @@ import Mathlib.Analysis.InnerProductSpace.Convex
 import Mathlib.Analysis.InnerProductSpace.OfNorm
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.MeasureTheory.Function.L2Space
-import Numlib.Analysis.InnerProductSpace.Projection.ConvexProjection
+import Numlib.Analysis.InnerProductSpace.Projection.Convex
 import Numlib.Analysis.Variational.Forms.WeakMinimization
 import NumlibSurface.Brezis.Chapter03.Section07
 
@@ -30,7 +30,7 @@ law.
 
 The projection theorem is Mathlib's, written with the backbone's `IsBestApprox` from
 `Numlib.Analysis.Normed.Module.BestApprox`, and $P_K$ is the backbone's `bestApprox K` from
-`Numlib.Analysis.InnerProductSpace.Projection.ConvexProjection`. Uniform convexity and reflexivity
+`Numlib.Analysis.InnerProductSpace.Projection.Convex`. Uniform convexity and reflexivity
 are the definitions of Chapter 3, `Brezis.Chapter03.IsUniformlyConvex` and
 `Brezis.Chapter03.IsReflexive`, so that Proposition 5.1 and Remark 2 use Theorem 3.31
 (Milman–Pettis), as the source does.

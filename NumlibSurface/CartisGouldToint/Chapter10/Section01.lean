@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.LanczosTridiag
+import Numlib.NumericalLinearAlgebra.Krylov.LanczosTridiag
 import Numlib.Optimization.Subproblem.KrylovConvergence
 import NumlibSurface.CartisGouldToint.Chapter08.Section02
 
@@ -23,9 +23,9 @@ subproblems become the subproblems for $(\gamma_1 e_1, T_k)$ in the Euclidean no
 (10.1.5)–(10.1.6). Section 10.1.2 shows that in the hard case the Krylov subspaces never meet the
 leftmost eigenvectors. The Lanczos quantities are defined through the Lanczos process of the scaled
 operator $M^{-1} H$ on the $M$-inner product space `Subproblem.ScaledSpace`, with the backbone
-modules `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`.
+modules `Numlib.NumericalLinearAlgebra.Krylov.Subspace`,
+`Numlib.NumericalLinearAlgebra.Krylov.Arnoldi` and
+`Numlib.NumericalLinearAlgebra.Krylov.Lanczos`.
 
 ## Main definitions
 

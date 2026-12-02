@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.Nonlinear.Order
+import Numlib.Nonlinear.Order
 
 /-!
 # Quarteroni, Sacco and Saleri, Chapter 6: The order of convergence
@@ -12,7 +12,7 @@ order of convergence of a sequence of real approximations, and the remark that f
 convergence factor for $p = 1$. A sequence $x^{(k)}$ converges to $\alpha$ with order $p \ge 1$ if
 it converges and the quotients $|x^{(k+1)} - \alpha| / |x^{(k)} - \alpha|^p$ are bounded by a
 constant $C > 0$ from some index $k_0$ on (6.2). The module proves that this quotient form agrees
-with the product form `ConvergesWithOrder` of `Numlib.NumericalAnalysis.Nonlinear.Order` for
+with the product form `ConvergesWithOrder` of `Numlib.Nonlinear.Order` for
 sequences that eventually avoid $\alpha$.
 
 ## Main definitions

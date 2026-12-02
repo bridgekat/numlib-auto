@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Sobolev.Boundary.Trace.Density
-import Numlib.Analysis.Sobolev.Compactness.CoverCompactness
+import Numlib.Analysis.Sobolev.Compactness.Cover
 
 /-!
 # Regularity and compactness on domains with the segment property

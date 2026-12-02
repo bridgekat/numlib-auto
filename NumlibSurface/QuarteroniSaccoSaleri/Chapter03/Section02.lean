@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.FloatingPoint.Substitution
+import Numlib.FloatingPoint.Substitution
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter03.Section01
 
 /-!
@@ -19,10 +19,10 @@ dominant diagonal entries. Section 3.2.3 computes the inverse of an upper triang
 by column (3.26), by its leading blocks (3.27), and by a recurrence on the entries (3.28).
 
 The proofs specialize the backbone modules
-`Numlib.NumericalAnalysis.LinearAlgebra.Direct.Substitution` (forward and backward substitution as
+`Numlib.NumericalLinearAlgebra.Direct.Substitution` (forward and backward substitution as
 total functions on a finite linear order, their correctness, and the inverse of a triangular matrix
 column by column, block by block and by the recurrence on the entries) and
-`Numlib.NumericalAnalysis.FloatingPoint.Substitution` (the rounding error analysis of substitution
+`Numlib.FloatingPoint.Substitution` (the rounding error analysis of substitution
 in the relational rounding model, after Theorems 8.5 and 8.7 and Lemma 8.8 of [higham2002accuracy]).
 
 ## Main results
@@ -60,7 +60,7 @@ in the relational rounding model, after Theorems 8.5 and 8.7 and Lemma 8.8 of [h
 * A solution $\hat{x}$ of $Tx = b$ computed by substitution in floating-point arithmetic with unit
   roundoff $u$ is an admissible `FloatingPoint.RoundsForwardSubst m T b xhat` (or
   `FloatingPoint.RoundsBackSubst m T b xhat`) of the relational rounding model
-  `m : FloatingPoint.RoundingModel ℝ` of `Numlib.NumericalAnalysis.FloatingPoint.Model`. The number
+  `m : FloatingPoint.RoundingModel ℝ` of `Numlib.FloatingPoint.Model`. The number
   `m.u` is the unit roundoff $u = \frac{1}{2} \beta^{1-t}$ of the book. Every product is rounded,
   the products are subtracted from $b_i$ one at a time in any order with one rounding each, and the
   division by the diagonal entry is rounded. This is the order of Program 2, with running

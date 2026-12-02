@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.CenteredPressureInverse
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.UniformPressureStabilization
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ContinuousPressureTest
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PressureProjectionForm
-import Numlib.Analysis.Variational.Galerkin.Stabilized.StabilizedPressureControl
+import Numlib.Galerkin.Stabilized.PressureControl
 
 /-!
 # Elman, Silvester and Wathen, Chapter 3: Uniform stability of the enclosed pressure-projected method

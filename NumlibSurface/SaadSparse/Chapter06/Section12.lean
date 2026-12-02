@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Block
-import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic
+import Numlib.NumericalLinearAlgebra.Krylov.Block
+import Numlib.NumericalLinearAlgebra.Projection.Basic
 import NumlibSurface.SaadSparse.Chapter06.Section02
 
 /-!
@@ -18,7 +18,7 @@ Av_p, A^2 v_1, \dots$ one vector at a time, and its coefficients satisfy the ban
 $AV_m = V_{m+p} \bar H_m$ of (6.130), with a band Hessenberg matrix $\bar H_m$ of size
 $(m + p) \times m$. Block FOM and block GMRES apply the Galerkin and the minimal-residual conditions
 to each right-hand side over the space that these vectors span, and (6.135)–(6.136) reduce them to
-small banded systems. The proofs specialize `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Block`.
+small banded systems. The proofs specialize `Numlib.NumericalLinearAlgebra.Krylov.Block`.
 
 ## Main definitions
 

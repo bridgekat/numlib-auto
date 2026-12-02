@@ -13,8 +13,8 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Numlib.Data.Matrix.Mul
-import Numlib.Data.Subtype
-import Numlib.LinearAlgebra.Matrix.Block.BlockDiagonal
+import Numlib.Data.Set.ExtendByZero
+import Numlib.LinearAlgebra.Matrix.Block.Diagonal
 
 /-!
 # Rank and nullity of a matrix

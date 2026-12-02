@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Arsinh
 import Numlib.Analysis.Matrix.OperatorNorm
-import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Updating
+import Numlib.NumericalLinearAlgebra.Direct.Updating
 import NumlibSurface.GolubVanLoan.Chapter05.Section02
 
 /-!
@@ -23,7 +23,7 @@ matrices for $S = \operatorname{diag}(I_n, -1)$ and hyperbolic rotations ((6.5.8
 
 The section has no numbered algorithm. Its procedures are programs named by their content, each with
 a theorem on its exact-arithmetic correctness. The proofs specialize
-`Numlib.NumericalAnalysis.LinearAlgebra.Direct.Updating` (the structure of the sweeps, the existence
+`Numlib.NumericalLinearAlgebra.Direct.Updating` (the structure of the sweeps, the existence
 of the updated factorizations, the Gram identities of the stacked matrices, and Theorem 6.5.1 as
 `Matrix.hyperbolicDowndate_step`), `Numlib.LinearAlgebra.Matrix.OrthogonalTransform.PlaneRotation`
 (hyperbolic rotations, `Matrix.hyperbolicPair` and `Matrix.IsJOrthogonal`) and

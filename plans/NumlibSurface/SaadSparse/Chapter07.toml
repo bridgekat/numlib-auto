@@ -4,8 +4,8 @@ biorthogonalization.
 
 The chapter has exactly five numbered results (Propositions 7.1, 7.2, 7.3, 7.5 and Theorem 7.4)
 and eight algorithms; the rest is derivation. The backbone carries the two-sided Lanczos process
-and BCG (`Numlib/Krylov/BiLanczos`) and the quasi-minimal-residual layer
-(`Numlib/Krylov/QuasiMinRes`), so the work here is the book-exact algorithms and the equivalence
+and BCG (`Numlib/NumericalLinearAlgebra/Krylov/BiLanczos`) and the quasi-minimal-residual layer
+(`Numlib/NumericalLinearAlgebra/Krylov/QuasiMinRes`), so the work here is the book-exact algorithms and the equivalence
 lemmas that connect them.
 
 Two economies shape these files. First, QMR is *the same code* as QGMRES: Algorithm 7.4 is

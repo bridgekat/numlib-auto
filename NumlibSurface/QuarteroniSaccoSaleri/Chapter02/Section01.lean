@@ -10,7 +10,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Numlib.Algebra.Polynomial.Roots
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.NumericalAnalysis.Conditioning.Problem
+import Numlib.Conditioning.Problem
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 2.1: Well-posedness and Condition Number of a Problem
@@ -27,7 +27,7 @@ these numbers for the number of real roots of a polynomial, the roots of $x^2 - 
 system perturbed in its right-hand side, and a root of a nonlinear equation. The example that closes
 the section shows that the first-order formula can underestimate the condition number.
 
-The definitions are those of the backbone module `Numlib.NumericalAnalysis.Conditioning.Problem`,
+The definitions are those of the backbone module `Numlib.Conditioning.Problem`,
 here over $\mathbb{R}$ and on the concrete data of the book.
 
 ## Main definitions

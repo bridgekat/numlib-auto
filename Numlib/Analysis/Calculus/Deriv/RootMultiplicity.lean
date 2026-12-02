@@ -26,7 +26,7 @@ residual satisfy
 $$\frac{|x - \alpha|}{|f(x)|^{1/m}} \to \left( \frac{m!}{|f^{(m)}(\alpha)|} \right)^{1/m}.$$
 This limit is behind the conditioning estimates (6.4)–(6.7) of [quarteroni2000numerical], §6.1, and
 the residual stopping test of §6.5. The factorization also gives the linear convergence of Newton's
-method with factor $1 - 1/m$ in `Numlib.NumericalAnalysis.Nonlinear.ScalarNewton`, and the agreement
+method with factor $1 - 1/m$ in `Numlib.Nonlinear.ScalarNewton`, and the agreement
 with the multiplicity of a polynomial root.
 
 The factor $h$ is the $m$-fold iterate of the difference quotient $\operatorname{dslope}$, so the
@@ -315,7 +315,7 @@ $$h(\alpha) = \frac{f^{(m)}(\alpha)}{m!}, \qquad h'(\alpha) = \frac{f^{(m+1)}(\a
 such that $f(x) = (x - \alpha)^m h(x)$ for all $x \in \mathbb{R}$.
 
 The analysis of Newton's method at a multiple root in
-`Numlib.NumericalAnalysis.Nonlinear.ScalarNewton` uses this form. -/
+`Numlib.Nonlinear.ScalarNewton` uses this form. -/
 theorem IsRootOfMultiplicity.exists_eq_pow_mul_deriv (hf : ContDiffAt ℝ (m + 1 : ℕ) f α)
     (hα : IsRootOfMultiplicity f α m) :
     ∃ h : ℝ → ℝ, ContDiffAt ℝ 1 h α ∧ h α = iteratedDeriv m f α / m ! ∧

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.Nonlinear.FixedPoint
+import Numlib.Nonlinear.FixedPoint
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter11.Section06
 
 /-!
@@ -20,7 +20,7 @@ order $\tilde q$ and the corrector order $q$, the scheme $P(EC)^mE$ has order
 $\min(q, \tilde q + m)$ (Property 11.3). Example 11.10 gives the characteristic polynomials of the
 Adams–Bashforth–Moulton pairs.
 
-The proofs specialize the backbone module `Numlib.NumericalAnalysis.ODE.Multistep` at
+The proofs specialize the backbone module `Numlib.ODE.Multistep` at
 $E = \mathbb{R}$, through `ODE.PredictorCorrector`, with Mathlib's contraction mapping theorem for
 (11.68).
 

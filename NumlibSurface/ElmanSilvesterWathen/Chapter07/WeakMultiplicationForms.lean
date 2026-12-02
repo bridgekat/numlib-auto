@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.MeasureTheory.Function.Holder
 import Numlib.Analysis.Normed.Operator.Compact
-import Numlib.Analysis.Variational.Galerkin.Compact.CompactGalerkinConsistency
+import Numlib.Galerkin.Compact.Consistency
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.WeakMultiplicationProduct
 

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Vandermonde
+import Numlib.NumericalLinearAlgebra.Direct.Vandermonde
 import NumlibSurface.GolubVanLoan.Chapter01.Section04
 
 /-!
@@ -19,7 +19,7 @@ product $L^T$, so that $V^{-T} = L^T U^T$ (§4.6.2). Algorithm 4.6.1 solves $V^T
 4.6.2 solves $Vz = b$ in this way.
 
 The proofs specialize the backbone modules
-`Numlib.NumericalAnalysis.LinearAlgebra.Direct.Vandermonde` and
+`Numlib.NumericalLinearAlgebra.Direct.Vandermonde` and
 `Numlib.Approximation.Interpolation.NewtonForm`, and Mathlib's `Matrix.vandermonde`,
 `Matrix.det_vandermonde_ne_zero_iff` and `Lagrange.interpolate`. The remark that the discrete
 Fourier transform matrix is a Vandermonde matrix uses `GolubVanLoan.Chapter01.fourierMatrix` of

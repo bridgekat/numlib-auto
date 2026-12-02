@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Compactness.CoverCompactness
+import Numlib.Analysis.Sobolev.Compactness.Cover
 import Numlib.MeasureTheory.Function.LpSeminorm.Basic
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.ObstacleChannelSurface
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02

@@ -9,7 +9,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Real.Pi.Bounds
-import Numlib.Analysis.Calculus.FDeriv.LipschitzIteratedFDeriv
+import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Optimization.Complexity.ResistingOracle
 
 /-!

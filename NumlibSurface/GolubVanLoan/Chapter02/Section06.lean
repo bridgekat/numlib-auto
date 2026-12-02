@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.Conditioning.LinearSystem
-import Numlib.NumericalAnalysis.Conditioning.LinearSystem.Componentwise
+import Numlib.Conditioning.LinearSystem
+import Numlib.Conditioning.LinearSystem.Componentwise
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
 import NumlibSurface.GolubVanLoan.Chapter02.Section03
 import NumlibSurface.GolubVanLoan.Chapter02.Section04
@@ -24,8 +24,8 @@ measure conditioning. The rigorous normwise bounds are Lemma 2.6.1 and Theorem 2
 The componentwise bound is Theorem 2.6.3, with the Skeel condition number
 $\| |A^{-1}| |A| \|_\infty$, and the module ends with the Oettli–Prager theorem (2.6.13).
 
-The proofs specialize the backbone modules `Numlib.NumericalAnalysis.Conditioning.LinearSystem` and
-`Numlib.NumericalAnalysis.Conditioning.LinearSystem.Componentwise` (the Skeel condition number and
+The proofs specialize the backbone modules `Numlib.Conditioning.LinearSystem` and
+`Numlib.Conditioning.LinearSystem.Componentwise` (the Skeel condition number and
 the Oettli–Prager theorem), `Numlib.Analysis.Matrix.OperatorNorm` (`Matrix.condNumberLp`,
 `Matrix.lpEquiv`) and `Numlib.LinearAlgebra.Matrix.Decomposition.SVD`.
 
@@ -78,7 +78,7 @@ the Oettli–Prager theorem), `Numlib.Analysis.Matrix.OperatorNorm` (`Matrix.con
 * Norms are the $p$-norms for `p : ℝ≥0∞` with `[Fact (1 ≤ p)]`: $\|x\|_p$ is `‖WithLp.toLp p x‖` and
   $\|A\|_p$ is `Matrix.lpOpNorm p A`. The phrase "any vector norm and consistent matrix norm" of the
   source is the operator statement of the backbone module
-  `Numlib.NumericalAnalysis.Conditioning.LinearSystem` on any normed space, which this module
+  `Numlib.Conditioning.LinearSystem` on any normed space, which this module
   applies to `PiLp p` through `Matrix.lpCLM` and `Matrix.lpEquiv`.
 * The condition number $\kappa_p(A) = \|A\|_p \|A^{-1}\|_p$ is the real number
   `Matrix.condNumberLp p A`, used under an explicit hypothesis `IsUnit A`; it is $0$ for singular

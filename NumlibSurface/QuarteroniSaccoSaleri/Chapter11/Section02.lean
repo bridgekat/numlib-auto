@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.ODE.OneStep
+import Numlib.ODE.OneStep
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 11.2: One-step numerical methods
@@ -14,7 +14,7 @@ four elementary one-step methods are forward Euler (11.7), backward Euler (11.8)
 (11.9) and Heun (11.10), written as the book writes them. Definition 11.3 separates explicit methods
 from implicit methods, and the module proves the book's classification of the four methods.
 
-All statements are the scalar case $E = \mathbb{R}$ of `Numlib.NumericalAnalysis.ODE.OneStep`. The
+All statements are the scalar case $E = \mathbb{R}$ of `Numlib.ODE.OneStep`. The
 grid is `ODE.node` and `ODE.gridCount`. A one-step method is a step relation
 `ODE.OneStep.StepRel ℝ`; for the methods of this chapter it is the relation
 `ODE.OneStep.ofIncrement Φ` of an increment function `Φ : ODE.OneStep.Increment ℝ`. The four methods

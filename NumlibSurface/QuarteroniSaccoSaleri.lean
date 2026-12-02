@@ -126,10 +126,10 @@ problems; the library has modules for all thirteen chapters. Each module states 
 section in the book's own terms (real matrices, vectors of $\mathbb{R}^n$, functions on an interval
 $[a, b]$, every method written as the book writes it) and gives a reader of the book a Lean name for
 each result. The proofs specialize the backbone, mainly `Numlib.LinearAlgebra`, `Numlib.Analysis`,
-`Numlib.Approximation`, `Numlib.NumericalAnalysis.LinearAlgebra.Eigen`,
-`Numlib.NumericalAnalysis.Nonlinear`, `Numlib.NumericalAnalysis.LinearAlgebra.Stationary`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov`, `Numlib.NumericalAnalysis.FiniteDifference`,
-`Numlib.NumericalAnalysis.FloatingPoint`, `Numlib.NumericalAnalysis.ODE` and
+`Numlib.Approximation`, `Numlib.NumericalLinearAlgebra.Eigen`,
+`Numlib.Nonlinear`, `Numlib.NumericalLinearAlgebra.Stationary`,
+`Numlib.NumericalLinearAlgebra.Krylov`, `Numlib.FiniteDifference`,
+`Numlib.FloatingPoint`, `Numlib.ODE` and
 `Numlib.Analysis.Variational`, and almost nothing is proved in the library that the backbone does
 not prove. This module imports all modules of the library and adds no declaration.
 

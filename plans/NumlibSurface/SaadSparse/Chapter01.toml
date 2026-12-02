@@ -13,7 +13,7 @@ makes the quadratic form real along a segment and the intermediate value theorem
 no finite dimensionality used.
 
 * **Theorem 1.8, the Jordan canonical form** is now proved, as `theorem_1_8` over the backbone
-  `Matrix.exists_conj_blockDiagonal'_jordanForm` in `Numlib/LinearAlgebra/Matrix/Jordan`. Mathlib
+  `Matrix.exists_conj_blockDiagonal'_jordanForm` in `Numlib/LinearAlgebra/Matrix/Spectrum/Jordan`. Mathlib
   has no Jordan form, but both halves of one are there and neither had to be reproved. The *outer*
   decomposition - a direct sum over the distinct eigenvalues, each summand `lam_i` plus a nilpotent
   - is `Module.End.iSup_maxGenEigenspace_eq_top` with `Module.End.independent_maxGenEigenspace`.

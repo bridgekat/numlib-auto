@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesCellResiduals
-import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonFluxResidual
+import Numlib.Analysis.Sobolev.Boundary.Polygon.FluxResidual
 import Mathlib.Topology.MetricSpace.Contracting
 
 /-!

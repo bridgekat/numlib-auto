@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Optimization.Complexity.SlowExample.ARp
+import Numlib.Optimization.Complexity.SlowExample.TaylorRegularization
 import NumlibSurface.CartisGouldToint.Chapter02.Section04
 import NumlibSurface.CartisGouldToint.Chapter03.Section02
 
@@ -23,8 +23,8 @@ Under f.Bb and f.HL, AR2 stops after $O(\epsilon_1^{-3/2})$ evaluations when $\e
 (Theorem 3.3.9). Both orders are attained by one-dimensional examples (Theorems 3.3.6 and 3.3.10).
 The module also treats the modified AR2 algorithm of §3.3.2, which uses the condition (3.3.23) in
 place of (3.3.5). AR2 is an instance of the generic adaptive-regularization run of
-`Numlib.Optimization.ModelBased.ARRun`, and the examples come from
-`Numlib.Optimization.Complexity.SlowExample.ARp`.
+`Numlib.Optimization.ModelBased.AdaptiveRegularizationRun`, and the examples come from
+`Numlib.Optimization.Complexity.SlowExample.TaylorRegularization`.
 
 ## Main definitions
 

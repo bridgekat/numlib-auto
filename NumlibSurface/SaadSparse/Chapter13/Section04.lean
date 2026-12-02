@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.FullMultigrid
+import Numlib.NumericalLinearAlgebra.Multigrid.FullMultigrid
 import NumlibSurface.SaadSparse.Chapter02.Section02
 import NumlibSurface.SaadSparse.Chapter13.Section02
 import NumlibSurface.SaadSparse.Chapter13.Section03
@@ -21,8 +21,8 @@ symmetric positive definite, that $I_H^h$ is injective, and that $I_h^H$ is a po
 $(I_H^h)^T$, as in (13.37). Under them the coarse-grid projector $Q_h = I_H^h A_H^{-1} I_h^H A_h$ is
 the $A_h$-orthogonal projector onto the range of $I_H^h$, and Lemma 13.1 follows from this.
 
-The proofs specialize `Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.Basic` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.FullMultigrid`. The cycles of Algorithms 13.3–13.5
+The proofs specialize `Numlib.NumericalLinearAlgebra.Multigrid.Basic` and
+`Numlib.NumericalLinearAlgebra.Multigrid.FullMultigrid`. The cycles of Algorithms 13.3–13.5
 are definitions only, as in the book: the book proves nothing about them directly, since the error
 operator of a cycle is a perturbation of the two-grid operator, whose analysis is Section 13.5. The
 theorems about the cycles are the cost bound (13.44) and the full multigrid error bound, Theorem

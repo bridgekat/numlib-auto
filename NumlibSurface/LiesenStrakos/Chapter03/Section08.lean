@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG
-import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Optimality
+import Numlib.NumericalLinearAlgebra.Krylov.CG
+import Numlib.NumericalLinearAlgebra.Projection.Optimality
 
 /-!
 # Matching moments and projection processes

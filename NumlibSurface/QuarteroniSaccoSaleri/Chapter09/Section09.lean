@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Calculus.Deriv.TaylorSegment
-import Numlib.Approximation.Quadrature.TriangleQuadrature
+import Numlib.Approximation.Quadrature.Triangle
 import Numlib.Probability.MonteCarlo
 
 /-!
@@ -22,7 +22,7 @@ The *Monte Carlo method* (Section 9.9.3) writes the integral as $|\Omega|$ times
 approximates it by the sample mean (9.60), and rests on the strong law of large numbers and the
 variance identity (9.61).
 
-The backbone is `Numlib.Approximation.Quadrature.TriangleQuadrature` (the reference triangle
+The backbone is `Numlib.Approximation.Quadrature.Triangle` (the reference triangle
 `Quadrature.refTriangle`, the Dirichlet integrals, the rules as `Approximation.IsExactOn
 (volume.restrict refTriangle)`, which is Definition 9.1, and the affine transport
 `Quadrature.isExactOn_affineImage`), `Numlib.Analysis.Calculus.Deriv.TaylorSegment` (Taylor's

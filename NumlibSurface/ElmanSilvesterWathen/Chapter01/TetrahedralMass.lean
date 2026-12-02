@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.FiniteElement.Assembly.NodalMass
-import Numlib.NumericalAnalysis.FiniteElement.Assembly.SpatialNodalMass
+import Numlib.FiniteElement.Assembly.NodalMass
+import Numlib.FiniteElement.Assembly.SpatialNodalMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ConformingNodalMassMatrix
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TetrahedralNodalSpaces
 

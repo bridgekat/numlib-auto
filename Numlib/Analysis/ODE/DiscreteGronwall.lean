@@ -47,7 +47,7 @@ p_n + k_n \varphi_n \le (1 + k_n) \psi_n + p_n$.
 * The continuous counterpart, Gronwall's lemma in integral form, is in
   `Numlib.Analysis.ODE.Gronwall`, in the same namespace `Gronwall`. The discrete lemma is used for
   the zero-stability and the convergence of one-step and multistep methods in
-  `Numlib.NumericalAnalysis.ODE`.
+  `Numlib.ODE`.
 -/
 
 open Finset Real

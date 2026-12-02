@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralMappedShapes
-import Numlib.Analysis.Sobolev.Domain.AffineCellPartition
+import Numlib.FiniteElement.Conforming.AffineCellPartition
 
 /-!
 # Elman, Silvester and Wathen, Chapter 1: Fitted bilinear quadrilateral mesh geometry

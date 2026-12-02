@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.SpecialFunctions.Integrals.LogTrigonometric
 import Numlib.Approximation.GradedMesh
-import Numlib.Analysis.IntegralEquations.ProductIntegration
+import Numlib.IntegralEquations.ProductIntegration
 import NumlibSurface.AtkinsonHan.Chapter12.Section01
 import NumlibSurface.AtkinsonHan.Chapter12.Section04
 
@@ -23,7 +23,7 @@ for a smooth solution (Example 12.5.2), and interpolation on a graded mesh resto
 $O(n^{-(m+1)})$ for a solution with endpoint singularities (Lemma 12.5.5 and Theorem 12.5.6).
 
 The operator $K_n$, for an arbitrary bounded operator in place of the interpolation, is
-`IntegralOperator.productCLM` of `Numlib.Analysis.IntegralEquations.ProductIntegration`. The
+`IntegralOperator.productCLM` of `Numlib.IntegralEquations.ProductIntegration`. The
 conditions on $g$ are `IntegralOperator.IsAdmissibleKernel` of
 `Numlib.Analysis.IntegralEquations.WeaklySingular`, and the graded meshes of §12.5.3 and §12.5.4 are
 in `Numlib.Approximation.GradedMesh`. Each result of this module specializes one of these.

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Set.Segment
 import Numlib.Analysis.Sobolev.Boundary.Trace.Data
-import Numlib.Geometry.Triangulation
+import Numlib.Geometry.Euclidean.Triangulation
 import Numlib.MeasureTheory.Function.LpSeminorm.Basic
 import Numlib.MeasureTheory.Integral.IntervalIntegral
 
@@ -18,9 +18,9 @@ $\partial\Omega$, an outward unit normal $\nu$, and the divergence theorem $$\in
 $F \in C^1(\bar\Omega)$. The surface measure is the sum of the arclength measures of the boundary
 edges, the edges that belong to only one element. On the relative interior of a boundary edge, the
 normal $\nu$ is the unit normal of the edge that points away from the third vertex of its element.
-Triangulations are those of `Numlib.Geometry.Triangulation`, in the sense of [han2009theoretical]
-§10.2; for polygonal domains see also [grisvard2011elliptic] §1.5.2. For Green's formulas, see
-[han2009theoretical] §7.6.
+Triangulations are those of `Numlib.Geometry.Euclidean.Triangulation`, in the sense of
+[han2009theoretical] §10.2; for polygonal domains see also [grisvard2011elliptic] §1.5.2. For
+Green's formulas, see [han2009theoretical] §7.6.
 
 The divergence theorem is proved in three steps. On the reference triangle
 $\hat T = \{(x, y) : x > 0, y > 0, x + y < 1\}$, it follows from Fubini's theorem and the
@@ -2220,7 +2220,7 @@ variable (𝒯)
 
 This is the boundary data that the polygonal domains of [han2009theoretical] §11.4 and §13.1 and
 of equation (12.95) of [quarteroni2000numerical] use. Its trace family is
-`Triangulation.traceFamily` of `Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace`. -/
+`Triangulation.traceFamily` of `Numlib.Analysis.Sobolev.Boundary.Polygon.Trace`. -/
 def boundaryData : BoundaryData Ω where
   σ := 𝒯.boundaryMeasure
   ν := 𝒯.outwardNormal

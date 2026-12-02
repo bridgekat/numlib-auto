@@ -50,7 +50,7 @@ bounded sets, is sufficient. So the hypothesis is weaker than the complete conti
 ## Implementation notes
 
 The compact convex approximation proved here is used by the fixed-point theorem in
-`Numlib.Analysis.Convex.FixedPoint.Schauder`.
+`Numlib.Analysis.Convex.SchauderFixedPoint`.
 -/
 
 open Metric Set Bornology

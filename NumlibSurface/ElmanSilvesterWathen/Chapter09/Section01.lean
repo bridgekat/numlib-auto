@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.BlockSaddle
-import Numlib.NumericalAnalysis.PDE.DomainDecomposition.Schur
+import Numlib.NumericalLinearAlgebra.Preconditioner.BlockSaddle
+import Numlib.DomainDecomposition.Schur
 import Numlib.LinearAlgebra.Eigenspace.Pencil
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.ScalarDiagonal
 
@@ -14,7 +14,7 @@ import Numlib.LinearAlgebra.Matrix.SaddlePoint.ScalarDiagonal
 Section 9.1 of [elman2014finite] studies block preconditioners for the linear systems obtained from
 steady Navier–Stokes discretizations. The velocity block $F$ may be nonsymmetric. The pressure Schur
 operator is $BF^{-1}B^T+C$. The block identities specialize results from
-`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.BlockSaddle` and
+`Numlib.NumericalLinearAlgebra.Preconditioner.BlockSaddle` and
 `Numlib.LinearAlgebra.Matrix.Block.SchurComplement`.
 
 ## Main definitions

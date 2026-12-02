@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.FloatingPoint.LU
+import Numlib.FloatingPoint.LU
 import Numlib.LinearAlgebra.Matrix.Special.Cauchy
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter03.Section02
 
@@ -23,7 +23,7 @@ The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.LU.Elimi
 elimination stages, the Gaussian transformations, the multiplier matrix, the Doolittle and Crout
 recurrences), `Numlib.LinearAlgebra.Matrix.LU` (the specification `Matrix.IsLU`, the leading
 principal minors, Theorem 3.4, Property 3.2), `Numlib.LinearAlgebra.Matrix.Special.Cauchy` (the
-Hilbert matrix) and `Numlib.NumericalAnalysis.FloatingPoint.LU` (the bounds (3.40)–(3.41)).
+Hilbert matrix) and `Numlib.FloatingPoint.LU` (the bounds (3.40)–(3.41)).
 
 ## Main definitions
 

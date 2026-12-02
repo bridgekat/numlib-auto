@@ -1,4 +1,4 @@
-# Numlib/Analysis/Calculus/IntegrationByPartsOffSegments.lean has the module doc comment; the plan desc is superseded.
+# Numlib/Analysis/Calculus/Integral/IntegrationByPartsOffSegments.lean has the module doc comment; the plan desc is superseded.
 
 [[node]]
 id = "integral_bilinear_hasDerivAt_right_eq_neg_left_of_countable"

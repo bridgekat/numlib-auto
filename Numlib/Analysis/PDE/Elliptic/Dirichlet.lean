@@ -5,12 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.InnerProductSpace.Laplacian
 import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 import Mathlib.MeasureTheory.Function.Holder
-import Numlib.Analysis.Calculus.ContDiff.ContDiffOnClosure
+import Numlib.Analysis.Calculus.ContDiff.OnClosure
 import Numlib.Analysis.Sobolev.Compactness
 import Numlib.Analysis.Sobolev.Inequality.Poincare
 import Numlib.Analysis.Sobolev.Zero
 import Numlib.Analysis.Normed.Operator.Riesz
-import Numlib.Analysis.PDE.Elliptic.EllipticInterval
+import Numlib.Analysis.PDE.Elliptic.Interval
 import Numlib.Analysis.Variational.Inequality.Basic
 
 /-!
@@ -110,7 +110,7 @@ functions and density of the test functions in $H^1_0(\Omega)$.
 ## Implementation notes
 
 * A weak problem is `IsGalerkinSolution a (Elliptic.load Ω f) K u` of
-  `Numlib.Analysis.Variational.Galerkin.Basic`, with `K = SobolevEuclideanZero N 1 2 Ω` for the
+  `Numlib.Galerkin.Basic`, with `K = SobolevEuclideanZero N 1 2 Ω` for the
   Dirichlet problem and `K = ⊤` for the Neumann problem. Nothing distinguishes the continuous
   problem from a Galerkin discretization.
 * The space $H^1(\Omega)$ is `SobolevEuclidean N 1 2 Ω`, and its closed subspace $H^1_0(\Omega)$ is
@@ -124,7 +124,7 @@ functions and density of the test functions in $H^1_0(\Omega)$.
 * The Laplacian of a classical solution is Mathlib's $\Delta$ (`InnerProductSpace.instLaplacian`),
   computed in coordinates by `InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis`.
 * The hypothesis $u \in C^2(\bar\Omega)$ on a classical solution is `ContDiffOnClosure ℝ 2 u Ω` of
-  `Numlib.Analysis.Calculus.ContDiff.ContDiffOnClosure`: $u$ is $C^2$ on $\Omega$ and its
+  `Numlib.Analysis.Calculus.ContDiff.OnClosure`: $u$ is $C^2$ on $\Omega$ and its
   derivatives of order at most $2$ extend continuously to $\bar\Omega$, as in footnote 16 of
   [brezis2011functional], §9.3. Where boundary values are read, `ContinuousOn u (closure Ω)` is
   assumed in addition. Mathlib's stronger `ContDiffOn ℝ 2 u (closure Ω)` implies both.
@@ -1166,7 +1166,7 @@ $a(u, v) = \ell(v)$ for all $v \in K$.
 This is the variant of `IsGalerkinSolution.existsUnique` whose coercivity hypothesis is on the
 restriction `a.restrict K` of the form, not on the whole space. It covers a form that is
 coercive on $H^1_0(\Omega)$ by Poincaré's inequality but not on $H^1(\Omega)$. Its natural place
-is beside `IsGalerkinSolution.existsUnique` in `Numlib.Analysis.Variational.Galerkin.Basic`. -/
+is beside `IsGalerkinSolution.existsUnique` in `Numlib.Galerkin.Basic`. -/
 theorem _root_.IsGalerkinSolution.existsUnique_of_restrict {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] {a : SesqForm ℝ V} {ℓ : V →L[ℝ] ℝ} {K : Submodule ℝ V} {c : ℝ}
     (hc : 0 < c) (ha : (a.restrict K).IsCoerciveWith c) [CompleteSpace K] :

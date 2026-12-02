@@ -17,13 +17,13 @@ nodes:
   `Numlib/Approximation/Interpolation` and the `L²(a, b)` bridge built there from
   `IntegralOperator.iccMeasure` and `ContinuousMap.toLp`; trigonometric collocation and the two
   halves of the Fourier method on `Numlib/Approximation/{Jackson, TrigonometricInterpolation}` and
-  `Numlib/Analysis/Fourier/Truncation`.
+  `Numlib/Analysis/Fourier/Series/Truncation`.
 * Section 12.4 entire (`Chapter12/Section04`), on `Numlib/IntegralEquations/Nystrom` and
-  `Numlib/Approximation/CompositeQuadrature`, including the asymptotic expansion of the Nyström
+  `Numlib/Approximation/Quadrature/Composite`, including the asymptotic expansion of the Nyström
   error (Example 12.4.6) -- whose last clause carries the smoothness of the auxiliary solution
   `gamma` as a hypothesis, that being the book's own unproved "by a similar argument".
 * Theorem 12.5.1 and Example 12.5.2 (`Chapter12/Section05`), on
-  `Numlib/IntegralEquations/WeaklySingular`; the product integration operator itself is defined
+  `Numlib/Analysis/IntegralEquations/WeaklySingular`; the product integration operator itself is defined
   there, in the surface, and belongs beside `IntegralOperator.admissibleKernelCLM`.
 * Sections 12.6 and 12.7.1 (`Chapter12/Section06`, `Chapter12/Section07`), including the sharp
   error bound (12.7.13).

@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Numlib.Approximation.Spline.HermiteSpline
+import Numlib.Approximation.Spline.Hermite
 
 /-!
 # Slow-convergence examples of first and second order
@@ -56,12 +56,13 @@ data are $\theta_k$ times a reference step, whatever factors the method picks.
   `Numlib.Optimization.Complexity.SlowExample.SeparatedJets` glues quadratic jets at separated
   points of a finite-dimensional space (Theorem 3.1.1).
   `Numlib.Optimization.Complexity.SlowExample.HighOrder` treats data of arbitrary order with jets
-  that have one nonzero derivative (Chapter 12). `Numlib.Optimization.Complexity.SlowExample.ARp`
-  treats Taylor models of ridge functions at such jets and runs of the ARp method on them.
+  that have one nonzero derivative (Chapter 12).
+  `Numlib.Optimization.Complexity.SlowExample.TaylorRegularization` treats Taylor models of ridge
+  functions at such jets and runs of the ARp method on them.
   `Numlib.Optimization.Complexity.SlowExample.Slit` treats the constrained example on a hyperplane
-  with a parallel half-space (§14.2). `Numlib.Optimization.Complexity.SlowExample.TRq` treats
-  explicit prefixes of runs of the trust-region method TRq continued by arbitrary runs, and the
-  transfer of runs between objectives (§14.2 and §14.3).
+  with a parallel half-space (§14.2). `Numlib.Optimization.Complexity.SlowExample.TrustRegion`
+  treats explicit prefixes of runs of the trust-region method TRq continued by arbitrary runs, and
+  the transfer of runs between objectives (§14.2 and §14.3).
   `Numlib.Optimization.Complexity.SlowExample.ZigZag` treats the two-dimensional zig-zag example of
   Theorem 2.2.5.
 * Each module states the interpolation data as properties of a function of one variable (values,

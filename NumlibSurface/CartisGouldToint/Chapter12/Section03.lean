@@ -23,7 +23,7 @@ ARqp run is such a run. For every $\omega \ge \pi_q$, the bounds of Theorem 12.2
 runs, with $\kappa_{\Delta m}$ replaced by $\min(\kappa_{\Delta m}, \kappa_{\mathrm{decr}},
 \sigma_{\min} \kappa_{\mathrm{decr}}/(p+1)!)$ and $\min_j \varepsilon_j^{\pi_j}$ replaced by
 $\varepsilon_{\min}^{\omega}$. The proofs specialize the analysis of
-`Numlib.Optimization.ModelBased.HighOrder.ARqpComplexity` and the results of
+`Numlib.Optimization.ModelBased.HighOrder.AdaptiveRegularization.Complexity` and the results of
 `NumlibSurface.CartisGouldToint.Chapter12.Section02`.
 
 ## Main definitions

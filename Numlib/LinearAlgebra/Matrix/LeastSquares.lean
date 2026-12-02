@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.LinearAlgebra.Matrix.Block
 import Numlib.Analysis.Matrix.Frobenius
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Substitution
+import Numlib.NumericalLinearAlgebra.Direct.Substitution
 import Numlib.LinearAlgebra.Matrix.Decomposition.QR
 import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
 

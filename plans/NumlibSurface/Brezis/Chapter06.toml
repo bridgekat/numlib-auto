@@ -25,7 +25,7 @@ Theorem 6.11), and the Fredholm-operator theory of `Mathlib/Analysis/Normed/Oper
 Comments describe.
 
 The existing backbone (`Numlib/Analysis/Normed/Operator/Compact.lean`, `Riesz.lean`,
-`Numlib/Analysis/InnerProductSpace/CompactSpectral.lean`, written for Atkinson–Han §2.8) supplies
+`Numlib/Analysis/InnerProductSpace/Spectrum/CompactSpectral.lean`, written for Atkinson–Han §2.8) supplies
 finite rank ⇒ compact and limits (Corollary 6.2), `finite_setOf_hasEigenvalue_norm_le`
 (Lemma 6.2), `isClosed_range_smul_sub` and `finiteDimensional_ker_pow` (Theorem 6.6 (a), (b)),
 the Riesz index `exists_riesz_index` (Comments 3), and the Hilbert-space forms of Schauder, the
@@ -113,7 +113,7 @@ Hilbert-space nodes that already exist (`range_smul_sub_eq_orthogonal_ker_adjoin
 
 ## Order of attack
 
-1. `Numlib/Analysis/InnerProductSpace/CompactSpectral/Basis.lean` — no cross-chapter inputs;
+1. `Numlib/Analysis/InnerProductSpace/Spectrum/CompactSpectral/Basis.lean` — no cross-chapter inputs;
    ~550 lines (positive-operator Cauchy–Schwarz 60, spectral bounds 260, Corollary 6.10 20,
    Hilbert basis 190). Unblocks all of `Section04` but `remark_6_8`'s finiteness clause, which
    also needs nothing new.

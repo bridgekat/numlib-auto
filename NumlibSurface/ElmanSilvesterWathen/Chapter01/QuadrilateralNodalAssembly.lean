@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralMeshGeometry
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularTensorAssembly
-import Numlib.NumericalAnalysis.FiniteElement.Assembly.AffineNodalAssembly
+import Numlib.FiniteElement.Assembly.AffineNodal
 
 /-!
 # Elman, Silvester and Wathen, Chapter 1: Conforming mapped Q₁ and Q₂ elements

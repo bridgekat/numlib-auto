@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Optimization.Complexity.Telescoping
 import Numlib.Optimization.ModelBased.QuadraticModel
-import Numlib.Optimization.ModelBased.TRRun
+import Numlib.Optimization.ModelBased.TrustRegionRun
 import NumlibSurface.CartisGouldToint.Chapter02.Section02
 
 /-!
@@ -21,8 +21,8 @@ by (2.3.7). The method stops at the first iterate with $\|\nabla f(x_k)\| \le \e
 
 Under the assumptions f.Bb, f.gL and m.HBa, TR1 stops after $O(\epsilon^{-2})$ evaluations of $f$
 and $\nabla f$ (Theorem 2.3.7), and this order is attained (Theorem 2.3.8). TR1 is an instance of
-the generic trust-region run of `Numlib.Optimization.ModelBased.TRRun`, and the counting arguments
-come from `Numlib.Optimization.Complexity.Telescoping`.
+the generic trust-region run of `Numlib.Optimization.ModelBased.TrustRegionRun`, and the counting
+arguments come from `Numlib.Optimization.Complexity.Telescoping`.
 
 ## Main definitions
 

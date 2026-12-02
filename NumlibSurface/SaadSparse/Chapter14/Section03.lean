@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
-import Numlib.NumericalAnalysis.PDE.DomainDecomposition.Schwarz
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Block
+import Numlib.DomainDecomposition.Schwarz
+import Numlib.NumericalLinearAlgebra.Stationary.Block
 import NumlibSurface.SaadSparse.Chapter12.Section02
 
 /-!
@@ -22,7 +22,7 @@ Schwarz procedure (14.25) with its error operator $Q_s$ (14.26), the additive pr
 14.6 on the largest eigenvalue of the additive Schwarz operator $A_J = \sum_i P_i$ (14.37),
 Assumptions 1 and 2, the lower bound $\lambda_{\min}(A_J) \ge 1/K_0$ of Theorem 14.7, and the
 contraction rate of a multiplicative sweep in Lemma 14.8 and Theorem 14.9. The convergence theory
-specializes `Numlib.NumericalAnalysis.PDE.DomainDecomposition.Schwarz`, whose statements are about
+specializes `Numlib.DomainDecomposition.Schwarz`, whose statements are about
 orthogonal projectors in an inner product space, in the energy inner product of $A$.
 
 Theorem 14.2 concerns the other partitioning of the chapter, the vertex-based one of Section 14.2.3.

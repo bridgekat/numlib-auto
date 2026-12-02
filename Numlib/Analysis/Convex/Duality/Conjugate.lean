@@ -924,10 +924,10 @@ by a change of function. For $h : E \to [-\infty, +\infty]$ there are four indep
 
 `ConvexAnalysis.convexConj_comp_affine` composes all four into one formula. The two scaling rules of
 the same table are `ConvexAnalysis.convexConj_smul` and `ConvexAnalysis.convexConj_smulRight` in
-`Numlib.Analysis.Convex.Duality.Ops`. Each identity holds for every $h$, improper functions
-included, with no topology, properness or convexity: $\langle a, y \rangle$, $\langle x, b \rangle$
-and $\alpha$ are real, so moving them across the difference $\langle x, y \rangle - h(x)$ never
-produces $\infty - \infty$.
+`Numlib.Analysis.Convex.Duality.DualOperations`. Each identity holds for every $h$, improper
+functions included, with no topology, properness or convexity: $\langle a, y \rangle$, $\langle x, b
+\rangle$ and $\alpha$ are real, so moving them across the difference $\langle x, y \rangle - h(x)$
+never produces $\infty - \infty$.
 
 [rockafellar1970convex] writes the substitution rule with $A^{*-1}$, and so assumes that $A$ has an
 adjoint and that the adjoint is invertible. Over a general pairing neither is automatic. Therefore

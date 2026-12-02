@@ -22,7 +22,7 @@ $\mathcal{P}_{p,r}$, with (1.2.4).
 Bandwidth comes from `Numlib.LinearAlgebra.Matrix.Special.Band`, and the exchange, downshift and
 perfect shuffle come from `Numlib.LinearAlgebra.Matrix.Permutation`. The programs follow the
 conventions of `GolubVanLoan.Chapter01.algorithm_1_1_1` and
-`Numlib.NumericalAnalysis.FloatingPoint.Program`.
+`Numlib.FloatingPoint.Program`.
 
 ## Main definitions
 

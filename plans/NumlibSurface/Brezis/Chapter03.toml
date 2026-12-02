@@ -50,7 +50,7 @@ backbone modules below are all elementary functional analysis, the largest being
   Kakutani's forward direction needs (`NormedSpace.isCompact_closure_of_isBounded`).
 
 * **What the backbone had** (`Numlib/Analysis/Normed/Module/{WeakDual,Reflexive,DualSeparable}`,
-  `Numlib/Analysis/Convex/Uniform`, `Numlib/Variational/WeakMinimization`): Proposition 3.5
+  `Numlib/Analysis/Convex/Uniform`, `Numlib/Analysis/Variational/Forms/WeakMinimization`): Proposition 3.5
   (i)–(iii), Theorem 3.18 (`exists_subseq_forall_dual_tendsto`), Proposition 3.20
   (`isReflexive_of_isClosed`), Theorem 3.26 (`separableSpace_of_separableSpace_strongDual`),
   the reflexive half of Corollary 3.27 (`separableSpace_strongDual_of_isReflexive`), Corollary
@@ -99,10 +99,10 @@ backbone modules below are all elementary functional analysis, the largest being
   `isReflexive_iff_forall_exists_subseq_forall_dual_tendsto` (no restatement needed).
   `AtkinsonHan.Chapter08.theorem_8_6_3` (saddle points) is proved from the weak compactness
   `Convex.isCompact_image_toWeakSpace_of_isBounded_of_isClosed`, Corollary 3.9 for the
-  semicontinuity and Sion's theorem, in `Numlib/Variational/Minimax.lean`
+  semicontinuity and Sion's theorem, in `Numlib/Analysis/Variational/Forms/Minimax.lean`
   ([ekeland1999convex] Chapter VI, Proposition 2.1). `WeaklySeqCompactSpace V →
   NormedSpace.IsReflexive ℝ V` is `WeaklySeqCompactSpace.isReflexive` in
-  `Numlib/Variational/WeakMinimization.lean`. `notes/frontier.md`
+  `Numlib/Analysis/Variational/Forms/WeakMinimization.lean`. `notes/frontier.md`
   blocker 4 closes.
 
 **Order of attack** (backbone, dependency order, estimated Lean lines): `WeakDual.toml` appends

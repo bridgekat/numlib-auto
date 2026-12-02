@@ -18,13 +18,13 @@ Gauss quadrature for $u^T f(A) u$ (§10.2), practical Lanczos procedures with re
 block Lanczos (§10.3), Golub–Kahan bidiagonalization and a CUR sketch (§10.4), the Arnoldi process,
 implicit and Krylov–Schur restarting and unsymmetric Lanczos (§10.5), and the Davidson and
 Jacobi–Davidson methods (§10.6). The matrices are real. The proofs use
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Bidiagonalization`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Quadrature`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.ImplicitRestart` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.JacobiDavidson`, among others. The module imports the
+`Numlib.NumericalLinearAlgebra.Krylov.Lanczos`,
+`Numlib.NumericalLinearAlgebra.Krylov.Arnoldi`,
+`Numlib.NumericalLinearAlgebra.Krylov.Bidiagonalization`,
+`Numlib.NumericalLinearAlgebra.Krylov.Quadrature`,
+`Numlib.NumericalLinearAlgebra.Eigen.RayleighRitz`,
+`Numlib.NumericalLinearAlgebra.Eigen.ImplicitRestart` and
+`Numlib.NumericalLinearAlgebra.Eigen.JacobiDavidson`, among others. The module imports the
 section modules and declares nothing.
 
 ## Contents

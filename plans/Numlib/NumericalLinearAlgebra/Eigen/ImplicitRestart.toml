@@ -1,0 +1,13 @@
+# The module doc of `Numlib.NumericalLinearAlgebra.Eigen.ImplicitRestart` is the group description (implicit restart as a
+# shifted-QR chain acting on an Arnoldi decomposition, then truncation; Krylov–Schur restarting).
+# Its truncation `Matrix.IsKrylovDecomposition.leading_of_apply_eq_zero` lives in
+# `Numlib/LinearAlgebra/Matrix/KrylovDecomposition`, whose plan tracks it.
+
+[[node]]
+id = "Matrix.IsArnoldiDecomposition.implicitRestart"
+
+[[node]]
+id = "Matrix.IsArnoldiDecomposition.implicitRestart_first"
+
+[[node]]
+id = "Matrix.IsArnoldiDecomposition.krylovSchur"

@@ -7,7 +7,7 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Data.Rat.Floor
 import Mathlib.Data.Set.Card
 import Mathlib.Tactic.IntervalCases
-import Numlib.NumericalAnalysis.FloatingPoint.System
+import Numlib.FloatingPoint.System
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 2.5: Machine Representation of Numbers
@@ -21,7 +21,7 @@ $(-1)^s \beta^e \sum_{i=1}^t a_i \beta^{-i}$ with digits $0 \le a_i \le \beta - 
 and exponent $L \le e \le U$. The unit roundoff is $u = \frac{1}{2} \beta^{1-t}$, and rounding to
 nearest satisfies $fl(x) = x(1 + \delta)$ with $|\delta| \le u$ (Property 2.1).
 
-All results specialize the backbone module `Numlib.NumericalAnalysis.FloatingPoint.System` to
+All results specialize the backbone module `Numlib.FloatingPoint.System` to
 $\mathbb{R}$, and to $\mathbb{Q}$ for the two examples that are decided by computation. The module
 restates $\mathbb{F}$ in the digit form of the book and proves that it equals the integer-mantissa
 form $\pm m \beta^{e-t}$ of the backbone. It also restates the rounding (2.32) as the digit rule of

@@ -9,7 +9,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Numlib.Analysis.Calculus.MultivariateTaylor.Coord
-import Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain
+import Numlib.Analysis.Sobolev.Embedding.Domain
 import Numlib.Analysis.Sobolev.WeakDeriv.RemovableSingularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section01
 

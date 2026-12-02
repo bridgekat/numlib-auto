@@ -6,7 +6,7 @@ import NumlibSurface.BenIsraelGreville.Chapter06.Section01
 import NumlibSurface.BenIsraelGreville.Chapter00.Section06
 import Numlib.LinearAlgebra.Matrix.LeastSquares.Regularized
 import Numlib.Analysis.Normed.Operator.Spectrum.Normal
-import Numlib.LinearAlgebra.Matrix.GeneralizedInverse
+import Numlib.LinearAlgebra.GeneralizedInverse.Matrix
 import Numlib.LinearAlgebra.Matrix.Spectrum.Aeval
 
 /-!

@@ -1,0 +1,1 @@
+desc = 'Algorithms of numerical linear algebra: direct, stationary, projection and Krylov methods, preconditioners, multigrid and eigenvalue algorithms. Existence theorems for factorizations are in `Numlib.LinearAlgebra.Matrix`.'

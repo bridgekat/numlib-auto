@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.SingularValues
 import Numlib.LinearAlgebra.Eigenspace.InvariantSubspace
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm
+import Numlib.NumericalLinearAlgebra.Eigen.PowerMethod
+import Numlib.NumericalLinearAlgebra.Eigen.QRAlgorithm
 import Numlib.LinearAlgebra.Matrix.LU
 import NumlibSurface.GolubVanLoan.Chapter07.Section02
 
@@ -23,8 +23,8 @@ proves Lemma 7.3.2 and Theorem 7.3.1 with the displays (7.3.18)–(7.3.26).
 Theorem 7.3.1, the convergence bound of orthogonal iteration, is false as printed.
 `GolubVanLoan.Chapter07.theorem_7_3_1_counterexample` gives a counterexample, and
 `GolubVanLoan.Chapter07.theorem_7_3_1` states a corrected version. The proofs specialize the
-backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod` (the iterates
-`Krylov.powerIterate` and their rates), `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm`
+backbone modules `Numlib.NumericalLinearAlgebra.Eigen.PowerMethod` (the iterates
+`Krylov.powerIterate` and their rates), `Numlib.NumericalLinearAlgebra.Eigen.QRAlgorithm`
 (the predicates `Matrix.IsShiftedQrStep` and `Matrix.IsOrthogonalIterationStep`),
 `Numlib.LinearAlgebra.Eigenspace.InvariantSubspace` (Lemma 7.3.2 and the dominant invariant
 subspace) and `Numlib.LinearAlgebra.Matrix.Spectrum.Sylvester` (the separation `Matrix.sep`).

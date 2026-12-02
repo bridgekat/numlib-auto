@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.FiniteDifference.Hyperbolic
+import Numlib.FiniteDifference.Hyperbolic
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 13.7: The finite difference method for hyperbolic equations
@@ -20,8 +20,8 @@ which exists because the centred difference $D_0$ is skew-adjoint. The leap-frog
 the Newmark scheme (13.45) discretize the wave equation.
 
 The schemes are defined in the backbone module
-`Numlib.NumericalAnalysis.FiniteDifference.Hyperbolic`, over the stencils of
-`Numlib.NumericalAnalysis.FiniteDifference.Stencil`.
+`Numlib.FiniteDifference.Hyperbolic`, over the stencils of
+`Numlib.FiniteDifference.Stencil`.
 
 ## Main definitions
 

@@ -6,8 +6,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Upstreaming candidate: general material with no numerical-analysis-specific content, written
 to Mathlib conventions with a view to contributing it to Mathlib.
 Natural home: `Mathlib.Analysis.Distribution.Sobolev`, beside the material of
-`Numlib/Analysis/Sobolev/MultiIndex.lean`; the slab inequality for `C^1` functions belongs beside
-`Mathlib.Analysis.FunctionalSpaces.SobolevInequality`.
+`Numlib/Analysis/Sobolev/WeakDeriv/MultiIndex.lean`; the slab inequality for `C^1` functions belongs
+beside `Mathlib.Analysis.FunctionalSpaces.SobolevInequality`.
 Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
 -/
 import Numlib.Analysis.Sobolev.Domain.Chart

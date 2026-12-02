@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Variational.Galerkin.Basic
+import Numlib.Galerkin.Basic
 import NumlibSurface.AtkinsonHan.Chapter09.Section01
 
 /-!
@@ -16,7 +16,7 @@ error by an approximation term and a consistency term: $$\|u - u_N\|_N \le \Big(
 \frac{M}{\alpha_0}\Big) \inf_{w_N \in V_N} \|u - w_N\|_N + \frac{1}{\alpha_0} \sup_{0 \ne v_N \in
 V_N} \frac{|a_N(u, v_N) - \ell_N(v_N)|}{\|v_N\|_N}.$$ Exercise 9.3.1 recovers an inequality of Céa
 type in the conforming case. The proofs specialize `IsGeneralizedGalerkinSolution` of
-`Numlib.Analysis.Variational.Galerkin.Basic`.
+`Numlib.Galerkin.Basic`.
 
 ## Main definitions
 

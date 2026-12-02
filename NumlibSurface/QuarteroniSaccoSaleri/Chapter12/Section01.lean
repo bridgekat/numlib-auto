@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Numlib.Analysis.Calculus.ContDiff.ContDiffOnIcc
+import Numlib.Analysis.Calculus.ContDiff.OnIcc
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 12.1: A Model Problem
@@ -66,7 +66,7 @@ splitting the integral at the kink $s = x$ of $G$: $v(x) = (1 - x) \int_0^x s f(
 (1 - s) f(s)\, ds$. Two $C^2$ solutions agree, because their difference has zero second derivative
 and vanishes at both ends. Formula (12.3) combines the two facts. The general calculus lemmas that
 the argument needs and Mathlib does not state are in
-`Numlib.Analysis.Calculus.ContDiff.ContDiffOnIcc`.
+`Numlib.Analysis.Calculus.ContDiff.OnIcc`.
 
 ## Conventions
 

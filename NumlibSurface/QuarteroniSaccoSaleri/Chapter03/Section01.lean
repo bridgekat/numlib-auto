@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.Conditioning.LinearSystem.Componentwise
-import Numlib.NumericalAnalysis.FloatingPoint.Stationary
+import Numlib.Conditioning.LinearSystem.Componentwise
+import Numlib.FloatingPoint.Stationary
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter01.Section11
 
 /-!
@@ -24,8 +24,8 @@ The proofs specialize the backbone modules `Numlib.Analysis.Normed.Ring.CondNumb
 number $\|a\| \|a^{-1}\|$ in a normed ring), `Numlib.Analysis.Matrix.OperatorNorm` (the induced
 $p$-norms and the spectral condition number of orthogonal and positive definite matrices),
 `Numlib.LinearAlgebra.Matrix.Decomposition.SVD` (the singular values),
-`Numlib.NumericalAnalysis.Conditioning.LinearSystem` (the normwise perturbation theory) and
-`Numlib.NumericalAnalysis.Conditioning.LinearSystem.Componentwise` (the componentwise theory, the
+`Numlib.Conditioning.LinearSystem` (the normwise perturbation theory) and
+`Numlib.Conditioning.LinearSystem.Componentwise` (the componentwise theory, the
 Skeel condition number and the bound with a computed residual).
 
 ## Main definitions

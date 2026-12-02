@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Optimization.ModelBased.ARRun
+import Numlib.Optimization.ModelBased.AdaptiveRegularizationRun
 import Numlib.Optimization.ModelBased.QuadraticModel
 import NumlibSurface.CartisGouldToint.Chapter02.Section02
 
@@ -21,8 +21,8 @@ $\|\nabla f(x_k)\| \le \epsilon$.
 
 Under f.Bb and f.gL, AR1 stops after $O(\epsilon^{-2})$ evaluations of $f$ and $\nabla f$ (Theorem
 2.4.4), and this order is attained (Theorem 2.4.5). AR1 is an instance of the generic
-adaptive-regularization run of `Numlib.Optimization.ModelBased.ARRun`. Section 2.5 of the source has
-no numbered results.
+adaptive-regularization run of `Numlib.Optimization.ModelBased.AdaptiveRegularizationRun`. Section
+2.5 of the source has no numbered results.
 
 ## Main definitions
 

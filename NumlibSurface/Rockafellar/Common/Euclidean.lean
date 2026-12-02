@@ -6,7 +6,7 @@ import Numlib.Analysis.Convex.Function.Continuity
 import Numlib.Analysis.Convex.Function.Convergence
 import Numlib.Analysis.Convex.Duality.Conjugate
 import Numlib.Analysis.Convex.Duality.InnerPairing
-import Numlib.Analysis.Convex.Duality.GaugeLike
+import Numlib.Analysis.Convex.Duality.MonotoneConjugate
 import Numlib.Analysis.Convex.Duality.Level
 import Numlib.Analysis.Convex.Duality.Relint
 import Numlib.Analysis.Convex.Set.EuclideanProd

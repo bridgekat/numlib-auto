@@ -1,1 +1,1 @@
-desc = "Variational forms, Galerkin methods, and their stability and approximation theory."
+desc = "Variational problems: bounded and coercive forms, the Lax–Milgram lemma, minimization, variational inequalities, and compact nonlinear equations. Galerkin methods are in `Numlib.Galerkin`."

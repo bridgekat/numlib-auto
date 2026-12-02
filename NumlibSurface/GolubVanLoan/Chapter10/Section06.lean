@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.JacobiDavidson
+import Numlib.NumericalLinearAlgebra.Eigen.JacobiDavidson
 import Numlib.LinearAlgebra.Eigenspace.SymmetricPencil
 import NumlibSurface.GolubVanLoan.Chapter01.Section04
 import NumlibSurface.GolubVanLoan.Chapter10.Section01
@@ -23,8 +23,8 @@ take a Ritz pair of $V_k^T A V_k$. Jacobi–Davidson takes the correction from t
 module ends with the trace-min principle of §10.6.5.
 
 The Newton systems are proved from the eigenpair residuals and their derivatives in
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.JacobiDavidson`, the Ritz pairs come from
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz`, and the trace-min principle specializes
+`Numlib.NumericalLinearAlgebra.Eigen.JacobiDavidson`, the Ritz pairs come from
+`Numlib.NumericalLinearAlgebra.Eigen.RayleighRitz`, and the trace-min principle specializes
 `Numlib.LinearAlgebra.Eigenspace.SymmetricPencil`.
 
 ## Main definitions

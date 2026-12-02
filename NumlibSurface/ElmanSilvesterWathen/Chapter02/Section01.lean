@@ -2,11 +2,11 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CGSpectrum
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD
+import Numlib.NumericalLinearAlgebra.Krylov.CG
+import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG
+import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG.Spectrum
+import Numlib.NumericalLinearAlgebra.Krylov.Singular
+import Numlib.NumericalLinearAlgebra.Stationary.SPD
 
 /-!
 # Elman, Silvester and Wathen, Section 2.1: The conjugate gradient method
@@ -14,9 +14,9 @@ import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD
 For a symmetric positive-definite matrix $A$, conjugate gradients finds the unique best
 approximation to the solution in the energy norm over each translated Krylov space. The recurrences
 and Galerkin optimality specialize the corresponding results in
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Projection.Optimality`. The Chebyshev analysis uses
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG`. This section follows
+`Numlib.NumericalLinearAlgebra.Krylov.CG` and
+`Numlib.NumericalLinearAlgebra.Projection.Optimality`. The Chebyshev analysis uses
+`Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG`. This section follows
 [elman2014finite].
 
 ## Main definitions

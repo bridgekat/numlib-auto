@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.PDE.Bochner.SpaceTime
+import Numlib.Analysis.Sobolev.Bochner.SpaceTime
 import Numlib.Analysis.PDE.Heat
 import Numlib.Analysis.PDE.Heat.Classical
 import NumlibSurface.Brezis.Chapter07.Section04
@@ -27,7 +27,7 @@ and Remark 4 the necessity of the compatibility conditions.
 
 The proofs specialize the backbone modules `Numlib.Analysis.PDE.DirichletLaplacian` (the operator
 $A$), `Numlib.Analysis.PDE.Heat` (Section 10.1 in Bochner form),
-`Numlib.Analysis.PDE.Bochner.SpaceTime` (the passage from curves to functions of $(x, t)$ behind
+`Numlib.Analysis.Sobolev.Bochner.SpaceTime` (the passage from curves to functions of $(x, t)$ behind
 the smoothing assertion) and `Numlib.Analysis.PDE.Heat.Classical` (Remark 4).
 
 ## Main definitions

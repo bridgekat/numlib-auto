@@ -27,7 +27,7 @@ two structures. The instances are `IsContDiffDomain.boundaryData` and `IsContDif
 for bounded $C^1$ domains (`Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain`), and
 `Triangulation.boundaryData` and `Triangulation.traceFamily` for triangulated plane domains
 (`Numlib.Analysis.Sobolev.Boundary.Polygon`,
-`Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace`).
+`Numlib.Analysis.Sobolev.Boundary.Polygon.Trace`).
 
 From the fields alone, the module proves the classical Green formulas for functions in
 $C^1(\overline{\Omega})$ and $C^2(\overline{\Omega})$ ([han2009theoretical], §7.6, before the

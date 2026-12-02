@@ -7,12 +7,12 @@ import Mathlib.LinearAlgebra.AffineSpace.Basis
 import Numlib.Analysis.Sobolev.Domain.Affine
 import Numlib.Analysis.Sobolev.Inequality.SeminormCompare
 import Numlib.Analysis.Sobolev.Domain.Simplex
-import Numlib.Analysis.Sobolev.Domain.Triangulation
-import Numlib.Approximation.Interpolation.NodalInterpolation
+import Numlib.FiniteElement.Conforming.Triangulation
+import Numlib.Approximation.Interpolation.Nodal
 import Numlib.Geometry.Euclidean.TriangleShape
 import NumlibSurface.AtkinsonHan.Chapter07.Section03
 import NumlibSurface.AtkinsonHan.Chapter10.Section02
-import Numlib.NumericalAnalysis.FiniteElement.Interpolation
+import Numlib.FiniteElement.Interpolation
 
 /-!
 # Atkinson and Han, Section 10.3: Interpolation error estimates
@@ -29,10 +29,10 @@ $K$ and $\rho_K$ the diameter of a ball inscribed in $K$. On a regular family of
 v\|_{m,K} \le c h_K^{k+1-m} |v|_{k+1,K}$ (Corollary 10.3.7). Example 10.3.8 applies this to the
 linear element on triangles, and Theorem 10.3.9 sums the local estimates over a triangulation.
 
-The general theory is in `Numlib.NumericalAnalysis.FiniteElement.Interpolation`, and the results
+The general theory is in `Numlib.FiniteElement.Interpolation`, and the results
 here specialize it. The Sobolev spaces come from `Numlib.Analysis.Sobolev`, the nodal interpolation
-operator from `Numlib.Approximation.Interpolation.NodalInterpolation`, the triangulations from
-`Numlib.Geometry.Triangulation`, and the geometry of a triangle from
+operator from `Numlib.Approximation.Interpolation.Nodal`, the triangulations from
+`Numlib.Geometry.Euclidean.Triangulation`, and the geometry of a triangle from
 `Numlib.Geometry.Euclidean.TriangleShape`.
 
 ## Main definitions

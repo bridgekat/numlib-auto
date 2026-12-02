@@ -7,11 +7,11 @@ import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import Numlib.Analysis.Sobolev.Inequality.Poincare
 import Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain
-import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
+import Numlib.Analysis.Sobolev.Boundary.Polygon.Trace
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section04
 import Numlib.Geometry.Euclidean.TriangleShape
 import Numlib.Analysis.Matrix.OperatorNorm
-import Numlib.NumericalAnalysis.FiniteElement.Interpolation
+import Numlib.FiniteElement.Interpolation
 import Numlib.Analysis.PDE.Elliptic.Regularity
 import Mathlib.Analysis.Normed.Module.Convex
 

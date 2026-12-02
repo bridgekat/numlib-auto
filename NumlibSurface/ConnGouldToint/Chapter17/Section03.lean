@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Optimization.Subproblem.Model
-import Numlib.Analysis.InnerProductSpace.Projection.BoxProjection
+import Numlib.Analysis.InnerProductSpace.Projection.Box
 import Mathlib.Data.Finset.Sort
 
 /-!
@@ -17,7 +17,7 @@ a quadratic in $t$, with slope $\langle g, v \rangle + \langle s, H v \rangle$ a
 $\langle v, H v \rangle$. Algorithm 17.3.1 scans the pieces in order and stops at the first local
 minimizer of the model along the path. This module formalizes the model, the path, the expansion
 along a piece, and a corrected Algorithm 17.3.1. The projection is `bestApprox` onto `euclideanBox`
-from `Numlib.Analysis.InnerProductSpace.Projection.BoxProjection`, and the model is
+from `Numlib.Analysis.InnerProductSpace.Projection.Box`, and the model is
 `Subproblem.quadModel` from `Numlib.Optimization.Subproblem.Model`.
 
 ## Main definitions

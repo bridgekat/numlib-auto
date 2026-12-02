@@ -3,16 +3,16 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
-import Numlib.Analysis.Fourier.Transform.SineCosineTransform
+import Numlib.Analysis.Fourier.Transform.SineCosine
 import Numlib.Analysis.Matrix.ToEuclideanLin
 import Numlib.LinearAlgebra.Eigenspace.InvariantSubspace
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.Polynomial
+import Numlib.NumericalLinearAlgebra.Krylov.Convergence.Polynomial
 import Numlib.LinearAlgebra.Matrix.KroneckerSum
 import Numlib.RingTheory.Polynomial.ChebyshevMinimax
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Block
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.DiagDominant
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Sweep
+import Numlib.NumericalLinearAlgebra.Stationary.Block
+import Numlib.NumericalLinearAlgebra.Stationary.DiagDominant
+import Numlib.NumericalLinearAlgebra.Stationary.SPD
+import Numlib.NumericalLinearAlgebra.Stationary.Sweep
 import NumlibSurface.GolubVanLoan.Chapter01.Section01
 import NumlibSurface.GolubVanLoan.Chapter01.Section04
 import NumlibSurface.GolubVanLoan.Chapter04.Section08
@@ -35,14 +35,14 @@ with its array form and its alternating-direction iteration, and the Chebyshev s
 (11.2.28)–(11.2.30).
 
 The proofs specialize the backbone modules
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Sweep`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Block`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.DiagDominant` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD`. The model problem uses the Kronecker sum of
+`Numlib.NumericalLinearAlgebra.Stationary.Splitting`,
+`Numlib.NumericalLinearAlgebra.Stationary.Sweep`,
+`Numlib.NumericalLinearAlgebra.Stationary.Block`,
+`Numlib.NumericalLinearAlgebra.Stationary.DiagDominant` and
+`Numlib.NumericalLinearAlgebra.Stationary.SPD`. The model problem uses the Kronecker sum of
 `Numlib.LinearAlgebra.Matrix.KroneckerSum`, the tridiagonal Toeplitz matrices of
 `Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz` and the sine transform of
-`Numlib.Analysis.Fourier.Transform.SineCosineTransform`. The Chebyshev method uses
+`Numlib.Analysis.Fourier.Transform.SineCosine`. The Chebyshev method uses
 `Numlib.RingTheory.Polynomial.ChebyshevMinimax`.
 
 ## Main definitions

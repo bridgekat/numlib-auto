@@ -20,10 +20,10 @@ sine and cosine transforms and the Haar wavelet transform (§1.4), and Cannon's 
 multiplication (§1.6). Each numbered algorithm is a program with a rounding hook, and its exact run
 is the product or the transform of Mathlib or the backbone. The chapter also defines the rounded
 entrywise vector and matrix operations that the later chapters call. The proofs use
-`Numlib.NumericalAnalysis.FloatingPoint.Program`, `Numlib.LinearAlgebra.Matrix.Special.Band`,
+`Numlib.FloatingPoint.Program`, `Numlib.LinearAlgebra.Matrix.Special.Band`,
 `Numlib.LinearAlgebra.Matrix.Block`, `Numlib.LinearAlgebra.Matrix.Permutation`,
 `Numlib.LinearAlgebra.Matrix.Kronecker`, `Numlib.LinearAlgebra.Matrix.Spectrum.Hamiltonian`,
-`Numlib.Analysis.Fourier.Finite.DFT` and `Numlib.Analysis.Fourier.Transform.SineCosineTransform`.
+`Numlib.Analysis.Fourier.Finite.DFT` and `Numlib.Analysis.Fourier.Transform.SineCosine`.
 The module imports the section modules and declares nothing.
 
 ## Contents

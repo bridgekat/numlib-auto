@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.CrossProduct
-import Numlib.NumericalAnalysis.Conditioning.LeastSquares
+import Numlib.Conditioning.LeastSquares
 import Numlib.LinearAlgebra.Matrix.Rank.RankRevealing
 import Numlib.LinearAlgebra.Matrix.LeastSquares.Regularized
 import Numlib.LinearAlgebra.Matrix.LeastSquares.Weighted
@@ -27,7 +27,7 @@ problem (Theorem 5.3.1 with (5.3.9), (5.3.10), (5.3.15) and (5.3.16)), the augme
 with its QR solution and iterative improvement (§5.3.8), and the nearness problems for points, lines
 and planes in $\mathbb{R}^3$ of §5.3.9, (5.3.21)–(5.3.29). The proofs use the least-squares theory
 of `Numlib.LinearAlgebra.Matrix.LeastSquares` and
-`Numlib.NumericalAnalysis.Conditioning.LeastSquares`, and the programs and rounding results of §3.1,
+`Numlib.Conditioning.LeastSquares`, and the programs and rounding results of §3.1,
 §4.2, §5.1 and §5.2.
 
 ## Main definitions

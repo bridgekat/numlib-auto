@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ILU
-import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.LevelOfFill
+import Numlib.NumericalLinearAlgebra.Preconditioner.ILU
+import Numlib.NumericalLinearAlgebra.Preconditioner.LevelOfFill
 import NumlibSurface.SaadSparse.Chapter03.Section02
 
 /-!
@@ -23,10 +23,10 @@ modified factorization MILU of Section 10.3.5; and the agreement of the two loop
 Algorithms 10.1 and 10.3 (Proposition 10.3).
 
 The incomplete factorization is stated as a set of constraints, `Matrix.IsILU` of
-`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ILU`, and not as the output of a loop. The
+`Numlib.NumericalLinearAlgebra.Preconditioner.ILU`, and not as the output of a loop. The
 constraints do not determine the factors (`SaadSparse.Chapter10.not_unique_isILU0`), so the two loop
 orders are written out as functions for Proposition 10.3. The level of fill is `Matrix.levelOfFill`
-of `Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.LevelOfFill`, and the fill-path theorems
+of `Numlib.NumericalLinearAlgebra.Preconditioner.LevelOfFill`, and the fill-path theorems
 are proved there over the level of fill itself.
 
 ## Main definitions

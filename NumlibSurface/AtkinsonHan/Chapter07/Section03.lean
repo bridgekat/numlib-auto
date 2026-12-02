@@ -5,11 +5,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.Analysis.Normed.Operator.Embedding
 import Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain
 import Numlib.Analysis.Sobolev.Boundary.Trace.Kernel
-import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
+import Numlib.Analysis.Sobolev.Boundary.Polygon.Trace
 import Numlib.Analysis.Sobolev.Density
 import Numlib.Analysis.Sobolev.Inequality.DenyLions
-import Numlib.Analysis.Sobolev.Extension.ExtensionHigher
-import Numlib.Analysis.Sobolev.Embedding.HolderEmbedding
+import Numlib.Analysis.Sobolev.Extension.Higher
+import Numlib.Analysis.Sobolev.Embedding.Holder
 import NumlibSurface.AtkinsonHan.Chapter07.Section02
 
 /-!
@@ -38,12 +38,12 @@ $\|v\|_{k+1,p,\Omega}$ (Theorems 7.3.12–7.3.14). They yield the Poincaré–Fr
 (Examples 7.3.15 and 7.3.16) and the equivalence of $|v|_{k+1,p,\Omega}$ with the norm of the
 quotient space $W^{k+1,p}(\Omega)/\mathbb{P}_k(\Omega)$ (Theorem 7.3.17 and Corollary 7.3.18). The
 proofs specialize `Numlib.Analysis.Sobolev.Density`,
-`Numlib.Analysis.Sobolev.Extension.ExtensionHigher`,
-`Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain`,
-`Numlib.Analysis.Sobolev.Embedding.HolderEmbedding`, `Numlib.Analysis.Sobolev.Inequality.DenyLions`,
+`Numlib.Analysis.Sobolev.Extension.Higher`,
+`Numlib.Analysis.Sobolev.Embedding.Domain`,
+`Numlib.Analysis.Sobolev.Embedding.Holder`, `Numlib.Analysis.Sobolev.Inequality.DenyLions`,
 `Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain`,
 `Numlib.Analysis.Sobolev.Boundary.Trace.Kernel` and
-`Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace`, with the vocabulary of
+`Numlib.Analysis.Sobolev.Boundary.Polygon.Trace`, with the vocabulary of
 `Numlib.Analysis.Normed.Operator.Embedding`.
 
 ## Main definitions
@@ -520,7 +520,7 @@ The source assumes a Lipschitz domain. The hypothesis is
 `IsSobolevExtensionDomainOfOrder d k p Ω`, which the bounded $C^k$ domains of Definition 7.2.1
 satisfy (`AtkinsonHan.Chapter07.isSobolevExtensionDomainOfOrder_of_definition_7_2_1`). The proof
 is Corollary 9.8 of [brezis2011functional] at every order, through the extension operator of
-`Numlib.Analysis.Sobolev.Extension.ExtensionHigher`. The order $k = 1$ is
+`Numlib.Analysis.Sobolev.Extension.Higher`. The order $k = 1$ is
 `AtkinsonHan.Chapter07.theorem_7_3_2`.
 
 **Reading.** Higher-order smooth approximation assumes an extension operator of the corresponding
@@ -1417,13 +1417,13 @@ theorem theorem_7_3_10_compact {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤
 
 The finite element chapters apply the trace theorem to polygonal domains, which are Lipschitz but
 not $C^1$. A plane domain $\Omega \subseteq \mathbb{R}^2$ with a triangulation `𝒯 : Triangulation Ω`
-(`Numlib.Geometry.Triangulation`) is a second reading of the Lipschitz domain of the source. Its
-boundary carries the arclength measure of the boundary edges, `Triangulation.boundaryMeasure`, and
-the outward normal, `Triangulation.outwardNormal`, both from
+(`Numlib.Geometry.Euclidean.Triangulation`) is a second reading of the Lipschitz domain of the
+source. Its boundary carries the arclength measure of the boundary edges,
+`Triangulation.boundaryMeasure`, and the outward normal, `Triangulation.outwardNormal`, both from
 `Numlib.Analysis.Sobolev.Boundary.Polygon`. The trace $\gamma : W^{1,p}(\Omega) \to L^p(\Gamma)$
 (`Triangulation.traceL`) is glued along the boundary edges from the traces of Theorem 7.3.10 on the
 open triangles, each a bounded convex set with a transversal vector field
-(`Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace`).
+(`Numlib.Analysis.Sobolev.Boundary.Polygon.Trace`).
 -/
 
 local notation "𝔼₂" => EuclideanSpace ℝ (Fin 2)

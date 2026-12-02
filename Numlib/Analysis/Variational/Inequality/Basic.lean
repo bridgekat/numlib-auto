@@ -73,7 +73,7 @@ point is the solution. All iterates stay in $K$, so the hypotheses on $A$ are ne
 * The datum is a vector $f \in V$ and not a functional. The two are interchangeable by the Riesz
   representation `SesqForm.rieszRep`.
 * Strong monotonicity is `IsStronglyMonotoneWith` of
-  `Numlib.NumericalAnalysis.Nonlinear.FixedPoint`, which is also the hypothesis of `zarantonello`
+  `Numlib.Nonlinear.FixedPoint`, which is also the hypothesis of `zarantonello`
   and `contractingWith_damped`, so these results compose with no translation lemma.
   `LinearMap.IsCoerciveWith.isStronglyMonotoneWith` connects it to the coercivity of a linear
   operator.

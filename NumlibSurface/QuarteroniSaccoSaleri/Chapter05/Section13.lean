@@ -17,7 +17,7 @@ eigenvalues. Exercise 9 shows that a unitary similarity moves eigenvectors, whic
 14 gives a matrix that the QR iteration leaves fixed; Section 5.7.2 cites it, and it is the
 counterexample to (5.35). The proofs specialize `Numlib.LinearAlgebra.Matrix.Spectrum.Companion`,
 `Numlib.LinearAlgebra.Matrix.Decomposition.Schur` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod`, and use the power method
+`Numlib.NumericalLinearAlgebra.Eigen.PowerMethod`, and use the power method
 `QuarteroniSaccoSaleri.Chapter05.powerIterate` of Section 5.3, the QR iteration
 `QuarteroniSaccoSaleri.Chapter05.qrIterate` of Section 5.4 and the Rayleigh-shift iteration
 `QuarteroniSaccoSaleri.Chapter05.equation_5_53` of Section 5.7.

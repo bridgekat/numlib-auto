@@ -14,11 +14,11 @@ import Numlib.Analysis.Convex.Duality.Continuity
 import Numlib.Analysis.Convex.Duality.Exact
 import Numlib.Analysis.Convex.Duality.FiniteProduct
 import Numlib.Analysis.Convex.Duality.Gauge
-import Numlib.Analysis.Convex.Duality.GaugeLike
+import Numlib.Analysis.Convex.Duality.MonotoneConjugate
 import Numlib.Analysis.Convex.Duality.HomConePolar
 import Numlib.Analysis.Convex.Duality.InnerPairing
 import Numlib.Analysis.Convex.Duality.Level
-import Numlib.Analysis.Convex.Duality.Ops
+import Numlib.Analysis.Convex.Duality.DualOperations
 import Numlib.Analysis.Convex.Duality.Pairing
 import Numlib.Analysis.Convex.Duality.Polar
 import Numlib.Analysis.Convex.Duality.PolarBounded
@@ -69,7 +69,7 @@ import Numlib.Analysis.Convex.Polyhedral.Faces
 import Numlib.Analysis.Convex.Polyhedral.Function
 import Numlib.Analysis.Convex.Polyhedral.Homogeneous
 import Numlib.Analysis.Convex.Polyhedral.NormalForm
-import Numlib.Analysis.Convex.Polyhedral.Ops
+import Numlib.Analysis.Convex.Polyhedral.Calculus
 import Numlib.Analysis.Convex.Polyhedral.Recession
 import Numlib.Analysis.Convex.Polyhedral.Separation
 import Numlib.Analysis.Convex.Polyhedral.Simplicial
@@ -162,21 +162,21 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 |---|---|
 | `Bifunction.Algebra` | the algebra of bifunctions |
 | `Bifunction.Cofinite` | co-finite bifunctions |
-| `Caratheodory` | Carathéodory's theorem and its variants |
-| `Closure` | closures of convex functions |
-| `Continuity` | continuity of a convex function on the relative interior of its domain |
-| `Convergence` | equi-Lipschitz families and convergence of convex functions |
+| `Set.Caratheodory` | Carathéodory's theorem and its variants |
+| `Set.Closure` | closures of convex functions |
+| `Function.Continuity` | continuity of a convex function on the relative interior of its domain |
+| `Function.Convergence` | equi-Lipschitz families and convergence of convex functions |
 | `Duality.Barrier` | the barrier cone and the recession cone |
 | `Duality.Conjugate` | conjugates of convex and concave functions |
 | `Duality.Continuity` | the continuity constraint qualification |
 | `Duality.Exact` | exact duality for sums and inverse images |
 | `Duality.FiniteProduct` | convex analysis on a finite product |
 | `Duality.Gauge` | gauges, polars of convex functions, and obverses |
-| `Duality.GaugeLike` | monotone conjugacy on the half-line, convex functions of a gauge |
+| `Duality.MonotoneConjugate` | monotone conjugacy on the half-line, convex functions of a gauge |
 | `Duality.HomConePolar` | the conjugate read off the polar of the homogenized epigraph |
 | `Duality.InnerPairing` | self-pairings of inner-product type |
 | `Duality.Level` | support functions of level sets |
-| `Duality.Ops` | the dual operations table |
+| `Duality.DualOperations` | the dual operations table |
 | `Duality.Pairing` | dual pairs |
 | `Duality.Polar` | polars of convex sets and convex cones |
 | `Duality.PolarBounded` | boundedness of a polar |
@@ -184,10 +184,10 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 | `Duality.RelintSeparation` | when a subspace meets a relative interior |
 | `Duality.Support` | support functions |
 | `Duality.SupportRelint` | relative interior and affine hull from the support function |
-| `Epigraph` | extended-real-valued convex and concave functions |
+| `Function.Epigraph` | extended-real-valued convex and concave functions |
 | `Eponyms` | the named theorems under their names |
-| `EuclideanProd` | convexity along the concatenation of coordinates |
-| `Exposed` | exposed directions and the exposed representation of a closed convex set |
+| `Set.EuclideanProd` | convexity along the concatenation of coordinates |
+| `Set.Exposed` | exposed directions and the exposed representation of a closed convex set |
 | `Extremum.Adjoint` | adjoint bifunctions and dual programs |
 | `Extremum.ConeDuality` | duality between a co-finite function and a closed convex cone |
 | `Extremum.Fenchel` | Fenchel's duality theorem |
@@ -201,16 +201,16 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 | `Extremum.Program` | ordinary convex programs and Lagrange multipliers |
 | `Extremum.Projection` | the metric projection onto a convex set as a proximal mapping |
 | `Extremum.Prox` | proximal mappings and maximal monotonicity of the subdifferential |
-| `Face` | faces of a convex set |
-| `Gateaux` | convexity of a functional through its directional derivatives |
-| `Helly` | systems of convex inequalities: theorems of the alternative |
-| `HellyRefined` | the refined theorems of the alternative |
-| `Homogeneous` | positively homogeneous convex functions |
-| `Homogenize` | right scalar multiplication and homogenization |
-| `HullDirections` | convex hulls of points and directions |
-| `Indicator` | indicator functions |
-| `Lattice` | the complete lattice of convex functions |
-| `Line` | convexity along a line |
+| `Set.Face` | faces of a convex set |
+| `Function.Gateaux` | convexity of a functional through its directional derivatives |
+| `Set.Helly` | systems of convex inequalities: theorems of the alternative |
+| `Set.HellyRefined` | the refined theorems of the alternative |
+| `Function.Homogeneous` | positively homogeneous convex functions |
+| `Set.Homogenize` | right scalar multiplication and homogenization |
+| `Set.HullDirections` | convex hulls of points and directions |
+| `Function.Indicator` | indicator functions |
+| `Function.Lattice` | the complete lattice of convex functions |
+| `Set.Line` | convexity along a line |
 | `LinearInequalities` | finite systems of linear inequalities |
 | `Operations.Basic` | convexity of suprema, sums, compositions and restrictions |
 | `Operations.Closed` | closedness of inverse images under linear maps |
@@ -227,7 +227,7 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 | `Polyhedral.Function` | polyhedral convex functions |
 | `Polyhedral.Homogeneous` | the homogeneous convex function generated by finitely many points |
 | `Polyhedral.NormalForm` | the normal form of a polyhedral convex function |
-| `Polyhedral.Ops` | the polyhedral calculus |
+| `Polyhedral.Calculus` | the polyhedral calculus |
 | `Polyhedral.Recession` | the recession cone of a polyhedral set |
 | `Polyhedral.Separation` | proper separation from a polyhedral set |
 | `Polyhedral.Simplicial` | polytopes, triangulation, and local simpliciality |
@@ -240,8 +240,8 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 | `Recession.Conjugate` | recession functions, conjugates and polar cones |
 | `Recession.Function` | recession functions |
 | `Recession.PiSum` | sums of finitely many convex sets |
-| `RelativeInterior` | relative interiors of convex sets |
-| `Representation` | internal representation of a closed convex set |
+| `Set.RelativeInterior` | relative interiors of convex sets |
+| `Function.Representation` | internal representation of a closed convex set |
 | `Saddle.Closure` | the lower and upper closures of a saddle-function |
 | `Saddle.Conjugate` | the two conjugates of a saddle-function form a closure pair |
 | `Saddle.Continuity` | continuity of finite saddle-functions |
@@ -256,8 +256,8 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 | `Saddle.Rademacher` | differentiability almost everywhere of a saddle-function |
 | `Saddle.Real` | saddle-points relative to a product set, and real-valued saddle-functions |
 | `Saddle.Subdifferential` | subdifferentials of saddle-functions |
-| `Separation` | separation theorems |
-| `Simplicial` | simplices, locally simplicial sets, and upper semicontinuity |
+| `Set.Separation` | separation theorems |
+| `Set.Simplicial` | simplices, locally simplicial sets, and upper semicontinuity |
 | `StrictConvexSpace` | strict convexity of a normed space from a strictly convex norm power |
 | `Subdifferential.Approx` | ε-subgradients |
 | `Subdifferential.BoundaryDirDeriv` | essential smoothness in terms of directional derivatives |
@@ -282,7 +282,7 @@ is the continuous dual of a locally convex space, or $E$ itself with an inner pr
 | `Subdifferential.Reconstruction` | the subdifferential reconstructed from the gradient mapping |
 | `Subdifferential.StrictlyConvex` | essential strict convexity |
 | `Subdifferential.Uniqueness` | a unique subgradient forces differentiability |
-| `Tangent` | tangent half-spaces of a convex set |
+| `Set.Tangent` | tangent half-spaces of a convex set |
 | `Uniform` | the Radon–Riesz property |
 
 ## Main results

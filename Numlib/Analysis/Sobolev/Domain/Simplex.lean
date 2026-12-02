@@ -10,7 +10,7 @@ Natural home: `Mathlib.Analysis.Distribution.Sobolev`, beside the material of
 Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
 -/
 import Numlib.Analysis.Sobolev.Domain.Affine
-import Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain
+import Numlib.Analysis.Sobolev.Embedding.Domain
 
 /-!
 # The reference triangle as a Sobolev extension domain

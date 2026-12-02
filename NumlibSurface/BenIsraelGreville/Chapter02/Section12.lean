@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.BenIsraelGreville.Chapter00.Section08
-import Numlib.LinearAlgebra.Matrix.GeneralizedInverse
+import Numlib.LinearAlgebra.GeneralizedInverse.Matrix
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Order.Preorder.Finite
 import Mathlib.Algebra.Polynomial.FieldDivision

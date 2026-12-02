@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Sobolev.Extension
 import Numlib.Analysis.Sobolev.Compactness.TranslationCurve
-import Numlib.Geometry.Triangulation
+import Numlib.Geometry.Euclidean.Triangulation
 import Numlib.MeasureTheory.Function.ContinuousOnClosure
 
 /-!

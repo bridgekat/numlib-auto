@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Direct.ConditionEstimation
+import Numlib.NumericalLinearAlgebra.Direct.ConditionEstimation
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter03.Section10
 
 /-!
@@ -18,7 +18,7 @@ Exercise 15, which the text cites, is formalized in
 `NumlibSurface.QuarteroniSaccoSaleri.Chapter03.Section15`.
 
 The proofs specialize the backbone modules
-`Numlib.NumericalAnalysis.LinearAlgebra.Direct.ConditionEstimation` (the basic inequality
+`Numlib.NumericalLinearAlgebra.Direct.ConditionEstimation` (the basic inequality
 $\|A^{-1}d\|/\|d\| \le \|A^{-1}\|$ and the condition estimate `condEstimate` on a Hilbert space) and
 `Numlib.Analysis.Matrix.OperatorNorm` (the identity $K_2(QR) = K_2(R)$).
 

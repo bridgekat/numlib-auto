@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain
+import Numlib.Analysis.Sobolev.Embedding.Domain
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 
 /-!

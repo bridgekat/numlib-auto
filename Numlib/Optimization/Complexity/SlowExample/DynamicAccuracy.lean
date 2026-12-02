@@ -2,10 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Optimization.Complexity.SlowExample.ARp
+import Numlib.Optimization.Complexity.SlowExample.TaylorRegularization
 import Numlib.Optimization.Complexity.SlowExample.Slit
-import Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.ARqpDAStep
-import Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.TRqIDA
+import Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.RegularizationStep
+import Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.ImplicitTrustRegion
 
 /-!
 # Slow iterations of the dynamic-accuracy methods

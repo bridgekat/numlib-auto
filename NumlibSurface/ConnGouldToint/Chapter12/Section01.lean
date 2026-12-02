@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Optimization.ModelBased.LinearDecrease
-import Numlib.Analysis.InnerProductSpace.Projection.BoxProjection
+import Numlib.Analysis.InnerProductSpace.Projection.Box
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas

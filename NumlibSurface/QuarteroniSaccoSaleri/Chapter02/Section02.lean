@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Normed.Lp.ProdLp
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Numlib.Approximation.Quadrature.CompositeQuadrature
-import Numlib.NumericalAnalysis.Conditioning.Method
-import Numlib.NumericalAnalysis.FiniteDifference.LaxEquivalence
+import Numlib.Approximation.Quadrature.Composite
+import Numlib.ConsistencyStability
+import Numlib.FiniteDifference.LaxEquivalence
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter02.Section01
 
 /-!
@@ -24,11 +24,11 @@ stability is equivalent to convergence. The examples are Newton's method and the
 rule (Example 2.5), the sum of two numbers (Example 2.6), and Newton's method for
 $x^2 - 2px + 1 = 0$ (Example 2.7).
 
-The definitions are those of the backbone modules `Numlib.NumericalAnalysis.Conditioning.Method` and
-`Numlib.NumericalAnalysis.Conditioning.Problem`, here over $\mathbb{R}$. The theorem of Lax and
+The definitions are those of the backbone modules `Numlib.ConsistencyStability` and
+`Numlib.Conditioning.Problem`, here over $\mathbb{R}$. The theorem of Lax and
 Richtmyer for initial value problems comes from
-`Numlib.NumericalAnalysis.FiniteDifference.LaxEquivalence`, and the midpoint rule uses
-`Numlib.Approximation.Quadrature.CompositeQuadrature`.
+`Numlib.FiniteDifference.LaxEquivalence`, and the midpoint rule uses
+`Numlib.Approximation.Quadrature.Composite`.
 
 ## Main definitions
 

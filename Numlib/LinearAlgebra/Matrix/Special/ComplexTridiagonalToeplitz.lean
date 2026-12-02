@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Fourier.Transform.SineCosineTransform
+import Numlib.Analysis.Fourier.Transform.SineCosine
 import Numlib.LinearAlgebra.Matrix.Complexify
 import Numlib.LinearAlgebra.Matrix.Special.Triangular
 import Numlib.LinearAlgebra.Matrix.LU

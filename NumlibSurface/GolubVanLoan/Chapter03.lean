@@ -19,7 +19,7 @@ and the precise statements of the parallel LU material (§3.6). The systems are 
 $A \in \mathbb{R}^{n \times n}$ and $b \in \mathbb{R}^n$, and rectangular in §3.1.6, §3.2.10 and
 §3.6. The algorithms that the source analyses carry a bridge to the relational rounding predicates
 of the backbone and the backward error bounds of the source. The proofs use
-`Numlib.NumericalAnalysis.FloatingPoint.Substitution`, `Numlib.NumericalAnalysis.FloatingPoint.LU`
+`Numlib.FloatingPoint.Substitution`, `Numlib.FloatingPoint.LU`
 and `Numlib.LinearAlgebra.Matrix.LU`. The module imports the section modules and declares nothing.
 
 ## Contents

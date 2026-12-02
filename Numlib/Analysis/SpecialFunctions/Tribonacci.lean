@@ -18,7 +18,7 @@ import Mathlib.Topology.Order.IntermediateValue
 The **tribonacci constant** $T \approx 1.8393$ is the real root of $x^3 = x^2 + x + 1$. It is the
 growth rate of the tribonacci numbers, which satisfy $T_{n+3} = T_{n+2} + T_{n+1} + T_n$, in the
 same way as the golden ratio `Real.goldenRatio` is the growth rate of the Fibonacci numbers. It is
-the order of convergence of Muller's method (`Numlib.NumericalAnalysis.Nonlinear.Secant`;
+the order of convergence of Muller's method (`Numlib.Nonlinear.Secant`;
 [quarteroni2000numerical], §6.4.3, which prints it as $p \simeq 1.84$), as the golden ratio is the
 order of the secant method.
 

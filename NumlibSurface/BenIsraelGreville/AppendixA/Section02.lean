@@ -6,7 +6,7 @@ import NumlibSurface.BenIsraelGreville.Chapter01.Section06
 import NumlibSurface.BenIsraelGreville.Chapter03.Section05
 import Mathlib.Order.Hom.PowersetCard
 import Numlib.LinearAlgebra.Matrix.Rank
-import Numlib.LinearAlgebra.Matrix.GeneralizedInverse
+import Numlib.LinearAlgebra.GeneralizedInverse.Matrix
 
 /-!
 # Moore's 1920 general reciprocal

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighQuotientIteration
+import Numlib.NumericalLinearAlgebra.Eigen.RayleighQuotientIteration
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter05.Section06
 
 /-!
@@ -15,8 +15,8 @@ fixed shift the iteration is the basic QR iteration on $A - \mu I$, and its subd
 to zero at the rate $|(\lambda_j - \mu)/(\lambda_{j-1} - \mu)|^k$. With the Rayleigh-quotient shift
 $\mu_k = t_{nn}^{(k)}$ of (5.53), the entry $t_{n,n-1}^{(k)}$ tends to zero quadratically near a
 simple real eigenvalue. The double-shift step (5.55) is two single steps with a complex conjugate
-pair of shifts. The proofs specialize `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighQuotientIteration`, and Property 5.9 and
+pair of shifts. The proofs specialize `Numlib.NumericalLinearAlgebra.Eigen.QRAlgorithm` and
+`Numlib.NumericalLinearAlgebra.Eigen.RayleighQuotientIteration`, and Property 5.9 and
 (5.37) of Section 5.5.
 
 ## Main definitions
@@ -107,7 +107,7 @@ pair of shifts. The proofs specialize `Numlib.NumericalAnalysis.LinearAlgebra.Ei
   iteration), and calls a shift strategy that converges for every matrix an open problem. So any
   correct statement needs a genericity hypothesis that none of the cited sources supplies. A proof
   would need a block form of the argument of
-  `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighQuotientIteration`, a subspace Rayleigh
+  `Numlib.NumericalLinearAlgebra.Eigen.RayleighQuotientIteration`, a subspace Rayleigh
   quotient iteration: the last two columns of $Q$ for the double step are the orthonormalization of
   $(T - \lambda I)^{-T} (T - \bar\lambda I)^{-T} [e_{n-1}, e_n]$, so $t_{n-1,n-2}^{(k+1)}$ must be
   bounded by the gap (`Submodule.gap`) between $\operatorname{span}\{e_{n-1}, e_n\}$ and the left

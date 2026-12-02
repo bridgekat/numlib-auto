@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.Nonlinear.Bisection
-import Numlib.NumericalAnalysis.Nonlinear.Secant
+import Numlib.Nonlinear.Bisection
+import Numlib.Nonlinear.Secant
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter06.Basics
 
 /-!
@@ -18,9 +18,9 @@ slope $(f(b) - f(a))/(b - a)$, the secant method (6.13)–(6.14) through the las
 converges with order $(1 + \sqrt 5)/2$ (Property 6.2), the regula falsi method (6.15) through the
 last iterate and the last earlier iterate of opposite sign, which converges linearly, and Newton's
 method (6.16) with the tangent. Each method is defined as the book writes it and identified with its
-counterpart in `Numlib.NumericalAnalysis.Nonlinear.Bisection`,
-`Numlib.NumericalAnalysis.Nonlinear.Secant`, `Numlib.NumericalAnalysis.Nonlinear.ScalarNewton` and
-`Numlib.NumericalAnalysis.Nonlinear.Newton`. The convergence results for the chord and Newton
+counterpart in `Numlib.Nonlinear.Bisection`,
+`Numlib.Nonlinear.Secant`, `Numlib.Nonlinear.ScalarNewton` and
+`Numlib.Nonlinear.Newton`. The convergence results for the chord and Newton
 methods, which the source defers to Section 6.3.1, are in
 `NumlibSurface.QuarteroniSaccoSaleri.Chapter06.Section03`.
 

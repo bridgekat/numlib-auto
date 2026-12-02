@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.Nonlinear.Newton
+import Numlib.Nonlinear.Newton
 import Numlib.LinearAlgebra.Matrix.LeastSquares
 import Numlib.Analysis.Matrix.OperatorNorm
 import Mathlib.Analysis.Calculus.Gradient.Basic

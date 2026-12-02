@@ -12,7 +12,7 @@ Keep it free of dependencies on the rest of `Numlib` other than other upstreamin
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
 import Mathlib.MeasureTheory.Integral.MeanInequalities
-import Numlib.Analysis.Calculus.FDeriv.IteratedFDeriv
+import Numlib.Analysis.Calculus.FDeriv.Iterated
 import Numlib.MeasureTheory.Function.LpInterpolation
 
 /-!

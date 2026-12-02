@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Approximation.Interpolation.SobolevInterpolation
+import Numlib.Approximation.Interpolation.Sobolev
 import Numlib.Approximation.Spline
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter08.Section01
 
@@ -23,7 +23,7 @@ The piecewise interpolation operator is `piecewisePolyInterpCLM` of
 `Numlib.Approximation.Interpolation`, whose node systems `IsPanelNodes` are here the equally spaced
 nodes. The space $X_h^k$ is the spline space of degree $k$ and smoothness $C^0$,
 `Spline.splineSpace a b K x k 0` of `Numlib.Approximation.Spline`. The $L^2$ estimates come from
-`Numlib.Approximation.Interpolation.SobolevInterpolation`, over the Sobolev space $H^{k+1}(a, b)$ of
+`Numlib.Approximation.Interpolation.Sobolev`, over the Sobolev space $H^{k+1}(a, b)$ of
 `Numlib.Analysis.Sobolev.Interval`.
 
 ## Main definitions
@@ -392,7 +392,7 @@ where $f^{(m)}$ is the $m$-th weak derivative of $f$ and $(\Pi_h^k F)^{(m)}$ is 
 $m$-th derivative of the piecewise interpolant inside the subintervals.
 
 For $m \le k$ the proof specializes `sobolevSeminorm_sub_piecewisePolyInterp_le` of
-`Numlib.Approximation.Interpolation.SobolevInterpolation`, with the weak derivative equal almost
+`Numlib.Approximation.Interpolation.Sobolev`, with the weak derivative equal almost
 everywhere to the derivative of the $C^k$ representative, by
 `SobolevInterval.exists_contDiff_ae_eq`. For $m = k + 1$ the derivative of the interpolant is
 $0$ and the two sides are equal.

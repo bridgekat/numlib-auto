@@ -23,7 +23,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import NumlibSurface.BenIsraelGreville.Chapter09.Section03
 import Numlib.Analysis.Sobolev.Interval
 import Numlib.Analysis.IntegralEquations.L2Kernel
-import Numlib.LinearAlgebra.Matrix.GeneralizedInverse
+import Numlib.LinearAlgebra.GeneralizedInverse.Matrix
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 
 /-!

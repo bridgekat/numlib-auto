@@ -32,9 +32,9 @@ scheme give the conditions $\lambda |a| \le 1$ for upwind (Exercise 6), $|\lambd
 Lax–Friedrichs and Lax–Wendroff, and no condition for backward Euler/centred (Exercise 7). Remark
 13.4 on the stability of the leap-frog and Newmark schemes holds in the energy variables of the wave
 equation. The proofs specialize the backbone modules
-`Numlib.NumericalAnalysis.FiniteDifference.Stencil`,
-`Numlib.NumericalAnalysis.FiniteDifference.VonNeumann` and
-`Numlib.NumericalAnalysis.FiniteDifference.Hyperbolic`.
+`Numlib.FiniteDifference.Stencil`,
+`Numlib.FiniteDifference.VonNeumann` and
+`Numlib.FiniteDifference.Hyperbolic`.
 
 ## Main definitions
 

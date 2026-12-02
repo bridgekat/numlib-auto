@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Numlib.Analysis.Normed.Module.BestApprox
-import Numlib.Approximation.Polynomial.RidgePolynomial
+import Numlib.Approximation.Polynomial.Ridge
 import NumlibSurface.AtkinsonHan.Chapter14.Section01
 
 /-!
@@ -26,7 +26,7 @@ projection of $C(\mathbb{B}_d)$ onto $\Pi_n^d$ satisfies the Lebesgue bound (14.
 The orthogonal decomposition is the backbone
 `Numlib.Approximation.Polynomial.OrthogonalDecomposition` applied to the chain
 $\Pi_0^d \subseteq \Pi_1^d \subseteq \cdots$ inside $L^2(\mu)$, and the integrals of the ridge
-polynomials come from `Numlib.Approximation.Polynomial.RidgePolynomial`.
+polynomials come from `Numlib.Approximation.Polynomial.Ridge`.
 
 ## Main definitions
 
@@ -68,7 +68,7 @@ polynomials come from `Numlib.Approximation.Polynomial.RidgePolynomial`.
 The book gives no proof of Example 14.2.2 and cites Logan and Shepp. Polar coordinates do not prove
 it: $U_n(r \cos \beta)$ has no closed form for $r < 1$, so the angular integral does not separate.
 The proof here uses the chord (Radon) decomposition of the integral over the disk, from the backbone
-`Numlib.Approximation.Polynomial.RidgePolynomial`. It gives $$\int_{\mathbb{B}_2} U_n(x \cdot
+`Numlib.Approximation.Polynomial.Ridge`. It gives $$\int_{\mathbb{B}_2} U_n(x \cdot
 u_\theta) \, U_m(x \cdot u_\psi) \, dx = \delta_{nm} \frac{\pi \, U_n(\cos(\theta - \psi))}{n +
 1},$$ hence $\varphi_{n,j} \perp \varphi_{m,k}$ for $n \neq m$, and also within a degree at the
 equispaced directions $k \pi / (n + 1)$. The family of degree $n$ is orthonormal. It lies in
@@ -442,7 +442,7 @@ section Ridge
 open scoped Real
 
 /-- The closed unit ball $\mathbb{B}_2$ of the plane is the closed unit disk `Quadrature.unitDisk`
-of `Numlib.Approximation.Quadrature.DiskQuadrature`, on which the chord decomposition of the
+of `Numlib.Approximation.Quadrature.Disk`, on which the chord decomposition of the
 integral is proved. -/
 theorem unitBall_two_eq_unitDisk : unitBall 2 = Quadrature.unitDisk := by
   ext x

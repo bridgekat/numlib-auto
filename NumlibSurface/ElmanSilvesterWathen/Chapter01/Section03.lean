@@ -5,12 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
+import Numlib.Analysis.Sobolev.Boundary.Polygon.Trace
 import Numlib.Analysis.Sobolev.Inequality.DenyLions
-import Numlib.Analysis.Sobolev.Domain.Triangulation
-import Numlib.NumericalAnalysis.FiniteElement.Lagrange.SimplexLagrange
-import Numlib.NumericalAnalysis.FiniteElement.Lagrange.TensorLagrange
-import Numlib.Analysis.Variational.Galerkin.Basic
+import Numlib.FiniteElement.Conforming.Triangulation
+import Numlib.FiniteElement.Lagrange.Simplex
+import Numlib.FiniteElement.Lagrange.Tensor
+import Numlib.Galerkin.Basic
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 
 /-!
@@ -26,7 +26,7 @@ Sections 1.3.1 and 1.3.3 of [elman2014finite] use linear and quadratic Lagrange 
 triangles and tetrahedra. Barycentric coordinates give the linear vertex shapes and the quadratic
 vertex and edge shapes. The degrees of freedom on any reference face determine the entire polynomial
 restriction to it. The affine-face theorems of
-`Numlib.NumericalAnalysis.FiniteElement.Lagrange.SimplexLagrange` compare traces represented in
+`Numlib.FiniteElement.Lagrange.Simplex` compare traces represented in
 distinct
 element charts.
 

@@ -37,10 +37,10 @@ constraints in Chapter 12, barrier, penalty and SQP methods in Chapters 13–15,
 and fitting in Chapter 16, and the practical choices of Chapter 17. Many printed statements are
 corrected, usually together with an explicit counterexample to the printed statement. The proofs use
 the backbone areas `Numlib.Optimization` (trust-region subproblems, model-based methods, optimality
-conditions, barriers and penalties), `Numlib.NumericalAnalysis.LinearAlgebra.Krylov` (conjugate
+conditions, barriers and penalties), `Numlib.NumericalLinearAlgebra.Krylov` (conjugate
 gradients and the Lanczos method), `Numlib.LinearAlgebra.Matrix`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen`, `Numlib.Analysis` and
-`Numlib.NumericalAnalysis.Nonlinear`.
+`Numlib.NumericalLinearAlgebra.Eigen`, `Numlib.Analysis` and
+`Numlib.Nonlinear`.
 
 ## Coverage
 

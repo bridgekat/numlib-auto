@@ -1,0 +1,1 @@
+desc = 'Numerical methods for integral equations of the second kind: projection methods, Nyström methods and product integration. The integral operators themselves are in `Numlib.Analysis.IntegralEquations`.'

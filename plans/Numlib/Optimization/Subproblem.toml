@@ -8,7 +8,7 @@ Everything is stated for a symmetric operator `H : E →L[ℝ] E` and a vector `
 finite-dimensional real inner product space `E` (namespace `Subproblem`). A scaling norm
 `‖s‖_M = √⟪s, M s⟫` of the source is *not* a parameter: it is the norm of the energy space
 `WithEnergy M` / `Krylov.IsPreconditioner.EnergySpace` of `Numlib/Analysis/InnerProductSpace/Energy`
-and `Numlib/Krylov/Preconditioned`, in which the book's matrix `H` becomes the `M`-symmetric
+and `Numlib/NumericalLinearAlgebra/Krylov/Preconditioned`, in which the book's matrix `H` becomes the `M`-symmetric
 operator `M⁻¹ H`, `g` becomes `M⁻¹ g`, the eigenvalues of the pencil `(H, M)` become ordinary
 eigenvalues and `‖g‖_{M⁻¹}` becomes `‖M⁻¹ g‖_M`. `Subproblem/Matrix` is the single bridge from the
 matrix data `(H, M, g)` to that setting; nothing else mentions `M`.
@@ -47,8 +47,8 @@ Modules, in dependency order:
 
 Supporting general theory placed elsewhere: `Numlib/Nonlinear/MonotoneNewton` (Newton and secant
 for convex monotone scalar functions, global Q-linear and superlinear rates),
-`Numlib/LinearAlgebra/Matrix/InverseDecay` (Demko–Moss–Smith decay of inverses of banded
-positive-definite matrices) and `Numlib/LinearAlgebra/Matrix/TridiagonalLDL` (LDLᵀ of a shifted
+`Numlib/LinearAlgebra/Matrix/Special/InverseDecay` (Demko–Moss–Smith decay of inverses of banded
+positive-definite matrices) and `Numlib/LinearAlgebra/Matrix/Decomposition/TridiagonalLDL` (LDLᵀ of a shifted
 symmetric tridiagonal matrix).
 
 Relation to the complexity core: the regularized model here is the quadratic case of the

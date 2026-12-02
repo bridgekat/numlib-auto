@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletTaylorHoodRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.OpenNaturalOutletFlux
-import Numlib.Analysis.Sobolev.Boundary.Lipschitz.BoundarySupport
+import Numlib.Analysis.Sobolev.Boundary.Lipschitz.MeasureSupport
 
 /-!
 # Elman, Silvester and Wathen, Chapter 3: Fitted Taylor–Hood convergence with a local natural outlet patch

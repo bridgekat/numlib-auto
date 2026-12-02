@@ -11,17 +11,17 @@ are nodes here whenever the text treats them as results. The plan is organized b
   integral and integration by parts are elementary; no Bochner-space theory is needed.
 * §13.2 (`Section02`): the semi-discrete finite difference system (13.8) and the θ-method
   (13.9)–(13.10), forward Euler's stability condition (13.11) through the discrete sine
-  eigenbasis of `tridiag(-1, 2, -1)` (`Numlib/LinearAlgebra/Matrix/TridiagonalToeplitz`), and
+  eigenbasis of `tridiag(-1, 2, -1)` (`Numlib/LinearAlgebra/Matrix/Special/TridiagonalToeplitz`), and
   Exercise 1 (truncation error of the θ-method).
 * §13.3 (`Section03`): the semi-discrete Galerkin problem (13.13), its matrix form (13.14) with the
   mass matrix, mass lumping (Exercise 2), and the whole stability analysis of §13.3.1: the
   backward Euler energy inequalities (13.19)–(13.21) (Exercises 3–4, Remark 13.1), Definition 13.1
   and the discrete eigenproblem (13.22), the θ-method stability dichotomy and (13.23). The
-  backbone for this is the new `Numlib/Variational/Evolution` (form level) and
+  backbone for this is the new `Numlib/Galerkin/Evolution` (form level) and
   `Numlib/FiniteDifference/Parabolic` (matrix level). Not formalized: the convergence estimates
   after (13.24), quoted from [QV94] without proof and removed as a node in the closing round of
   2026-09-23; they need a Bochner-space vocabulary `L²(0,T;V)`/`H¹(0,T;H⁻¹)` and Lions's existence
-  theorem, which `Numlib/Analysis/PDE/Bochner` has not got.
+  theorem, which `Numlib/Analysis/Sobolev/Bochner` has not got.
 * §13.4: the space–time (cG(1)dG(q)) method. Its only numbered result is the error estimate
   (13.25), quoted from [EEHJ96] without proof; it is not formalized, so the section has no group
   and no module of its own. The record is in `## Not formalized here` of

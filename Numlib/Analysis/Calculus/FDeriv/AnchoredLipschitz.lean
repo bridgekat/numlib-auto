@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Numlib.Analysis.Calculus.FDeriv.LipschitzIteratedFDeriv
+import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 
 /-!
 # Anchored Lipschitz continuity of iterated derivatives

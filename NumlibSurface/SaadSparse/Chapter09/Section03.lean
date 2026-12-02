@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
+import Numlib.NumericalLinearAlgebra.Krylov.Preconditioned
 import NumlibSurface.SaadSparse.Chapter06.Section05
 import NumlibSurface.SaadSparse.Chapter09.Section02
 
@@ -25,7 +25,7 @@ $M^{-1}$-norm of the true residual over the same preconditioned Krylov space. By
 (9.14)–(9.15), every $M$-inner product that it forms is a Euclidean inner product of vectors that it
 has already computed, so it needs no extra product with $M$. The proofs use the GMRES of
 `NumlibSurface.SaadSparse.Chapter06.Section05` and the preconditioning layer
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned`.
+`Numlib.NumericalLinearAlgebra.Krylov.Preconditioned`.
 
 ## Main definitions
 

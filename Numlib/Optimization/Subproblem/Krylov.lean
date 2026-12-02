@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Projection.Compression
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Monotonicity
+import Numlib.NumericalLinearAlgebra.Krylov.Lanczos
+import Numlib.NumericalLinearAlgebra.Krylov.Monotonicity
 import Numlib.Optimization.Subproblem.Multiplier
 
 /-!

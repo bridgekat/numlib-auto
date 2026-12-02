@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinError
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedNavierStokesConformingNorms
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section04
-import Numlib.Analysis.Variational.Galerkin.Mixed.UniformMixedGalerkin
+import Numlib.Galerkin.Mixed.Uniform
 
 /-!
 # Elman, Silvester and Wathen, Chapter 8: Enclosed Navier–Stokes Galerkin branches on a regular Reynolds range

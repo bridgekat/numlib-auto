@@ -6,7 +6,7 @@ import Numlib.Analysis.Calculus.HermiteGenocchi
 import Numlib.Analysis.Matrix.Function.Triangular
 import Numlib.Analysis.Matrix.OperatorNorm
 import Numlib.Analysis.Normed.Algebra.PrimaryFunctionalCalculus.Analytic
-import Numlib.Approximation.Quadrature.CompositeQuadrature
+import Numlib.Approximation.Quadrature.Composite
 
 /-!
 # How well $g(A)$ approximates $f(A)$

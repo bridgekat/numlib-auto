@@ -35,7 +35,7 @@ boundary, the uniqueness of $T$, Green's formula $\int_\Omega \partial_i u \, v 
 \partial_i v = \int Tu \, Tv \, \nu_i \, d\sigma$, and the compactness of $T$ for $1 < p < \infty$
 when $W^{1,p}(\Omega) \to L^p(\Omega)$ is compact. The two concrete instances are the bounded $C^1$
 domains (`Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain`) and the triangles
-(`Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace`). The characterization
+(`Numlib.Analysis.Sobolev.Boundary.Polygon.Trace`). The characterization
 $\ker T = W_0^{1,p}(\Omega)$ is proved in `Numlib.Analysis.Sobolev.Boundary.Trace.Kernel`. The range
 of $T$, the fractional space $W^{1-1/p,p}(\partial\Omega)$, is not treated.
 

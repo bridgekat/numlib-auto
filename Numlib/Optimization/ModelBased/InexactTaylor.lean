@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Optimization.Optimality.Approximate
 import Numlib.Analysis.Calculus.VectorField.Gradient
-import Numlib.Analysis.Calculus.FDeriv.LipschitzIteratedFDeriv
+import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Analysis.SpecialFunctions.FactorialSum
 
 /-!

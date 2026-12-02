@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Numlib.Analysis.InnerProductSpace.Projection.ObliqueProjection
+import Numlib.Analysis.InnerProductSpace.Projection.Oblique
 import Numlib.Analysis.Normed.Module.BestApprox
 import Numlib.Approximation.Interpolation
 import Numlib.Approximation.Trigonometric
@@ -24,7 +24,7 @@ The concrete projections of the section are Lagrange interpolation and piecewise
 interpolation on $C[a, b]$, the expansion in a finite orthonormal family, and the Fourier projection
 $\mathcal{F}_n$ on the space $C_p(2\pi)$ of continuous $2\pi$-periodic functions. The proofs
 specialize the oblique projection theory of
-`Numlib.Analysis.InnerProductSpace.Projection.ObliqueProjection`, the interpolation operators of
+`Numlib.Analysis.InnerProductSpace.Projection.Oblique`, the interpolation operators of
 `Numlib.Approximation.Interpolation`, and the Fourier projection of
 `Numlib.Approximation.Trigonometric`.
 

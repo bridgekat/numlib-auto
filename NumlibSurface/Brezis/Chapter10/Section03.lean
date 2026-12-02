@@ -72,7 +72,7 @@ The proofs specialize the backbone module `Numlib.Analysis.PDE.Wave`.
 
 * As in Section 10.1, a solution is the curve `u : ℝ → L²(Ω)` of the unknown $u(x, t)$ of the
   source, not the phase-space curve $U = (u, \partial_t u)$. The classes of (31) are the Bochner
-  classes of `Numlib.Analysis.PDE.Bochner`.
+  classes of `Numlib.Analysis.Sobolev.Bochner`.
 * The data are $u_0, v_0 \in H^1_0(\Omega)$, elements of `Brezis.Chapter09.hZeroSpace N Ω`. The
   condition $u_0 \in H^2(\Omega) \cap H^1_0(\Omega)$ is that the function of $u_0$ lies in the
   domain $D(A)$ of the operator $A = -\Delta$ of Section 10.1

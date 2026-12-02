@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Fourier.Finite.Circulant
-import Numlib.Analysis.Fourier.Transform.SineCosineTransform
-import Numlib.NumericalAnalysis.LinearAlgebra.Direct.FastPoisson
-import Numlib.NumericalAnalysis.FloatingPoint.Program
+import Numlib.Analysis.Fourier.Transform.SineCosine
+import Numlib.NumericalLinearAlgebra.Direct.FastPoisson
+import Numlib.FloatingPoint.Program
 import NumlibSurface.GolubVanLoan.Chapter01.Section04
 
 /-!
@@ -29,11 +29,11 @@ decompositions of §4.8.6 by $\mathrm{DST}(n)$, $\mathrm{DST2}(n)$, $\mathrm{DCT
 ((4.8.22)–(4.8.25)), and the symmetrization of $\mathcal{T}^{(DN)}_n$ (§4.8.7). The proofs
 specialize the backbone modules `Numlib.Analysis.Fourier.Finite.DFT`,
 `Numlib.Analysis.Fourier.Finite.Circulant` and
-`Numlib.Analysis.Fourier.Transform.SineCosineTransform` (the DFT, circulant, DST and DCT facts and
+`Numlib.Analysis.Fourier.Transform.SineCosine` (the DFT, circulant, DST and DCT facts and
 the four eigensystems), `Numlib.LinearAlgebra.Matrix.Permutation`,
 `Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz`,
 `Numlib.LinearAlgebra.Matrix.KroneckerSum`, and
-`Numlib.NumericalAnalysis.LinearAlgebra.Direct.FastPoisson` (the solution formula of the fast
+`Numlib.NumericalLinearAlgebra.Direct.FastPoisson` (the solution formula of the fast
 Poisson framework).
 
 ## Main definitions

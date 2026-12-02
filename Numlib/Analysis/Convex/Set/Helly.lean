@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.Convex.Radon
 import Numlib.Analysis.Convex.Set.Caratheodory
 import Numlib.Analysis.Convex.Duality.Level
-import Numlib.Analysis.Convex.Duality.Ops
+import Numlib.Analysis.Convex.Duality.DualOperations
 import Numlib.Analysis.Convex.Operations.Basic
 import Numlib.Analysis.Convex.Polyhedral.Separation
 import Numlib.Analysis.Convex.Set.RelativeInterior

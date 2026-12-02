@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.ImplicitRestart
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos
+import Numlib.NumericalLinearAlgebra.Eigen.ImplicitRestart
+import Numlib.NumericalLinearAlgebra.Krylov.BiLanczos
 import NumlibSurface.GolubVanLoan.Chapter05.Section02
 import NumlibSurface.GolubVanLoan.Chapter10.Section01
 
@@ -25,12 +25,12 @@ restarting does not repeat the Arnoldi steps from step 1.
 The module also formalizes the explicitly and the implicitly restarted Arnoldi loops of §10.5.3, the
 Krylov–Schur restart of §10.5.4, the unsymmetric Lanczos tridiagonalization (10.5.11)–(10.5.13) with
 its termination and breakdown, and the block biorthogonality step (10.5.14)–(10.5.16). The proofs
-specialize `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Decomposition`,
+specialize `Numlib.NumericalLinearAlgebra.Krylov.Arnoldi`,
+`Numlib.NumericalLinearAlgebra.Krylov.Decomposition`,
 `Numlib.LinearAlgebra.Matrix.KrylovDecomposition`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.ImplicitRestart` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos`.
+`Numlib.NumericalLinearAlgebra.Eigen.QRAlgorithm`,
+`Numlib.NumericalLinearAlgebra.Eigen.ImplicitRestart` and
+`Numlib.NumericalLinearAlgebra.Krylov.BiLanczos`.
 
 ## Main definitions
 
@@ -2228,7 +2228,7 @@ executed pass had $r_k \neq 0$, $\tilde r_k \neq 0$ and $\tilde r_k^T r_k \neq 0
 uses the recurrences (10.5.12)–(10.5.13). The biorthogonality is
 `BiLanczos.inner_eq_ite_of_threeTerm`, which allows the source's normalization
 $\beta_k = \|r_k\|_2$ as well as the normalization $\delta_{j+1} = |\langle \hat w, \hat v
-\rangle|^{1/2}$ of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos`.
+\rangle|^{1/2}$ of `Numlib.NumericalLinearAlgebra.Krylov.BiLanczos`.
 
 **Reading.** Both spans and projected matrix with finite attained prefix and arbitrary starting
 pair.

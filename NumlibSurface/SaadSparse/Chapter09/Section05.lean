@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.NormalEquations
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
+import Numlib.NumericalLinearAlgebra.Krylov.NormalEquations
+import Numlib.NumericalLinearAlgebra.Krylov.Preconditioned
 import NumlibSurface.SaadSparse.Chapter08.Section03
 import NumlibSurface.SaadSparse.Chapter09.Section02
 
@@ -28,7 +28,7 @@ the normal-equations matrices, and each gives the iterates of Algorithm 9.7 or 9
 variables. Problem P-9.5 treats the centred systems $A^H M^{-1} A x = A^H M^{-1} b$ and
 $A M^{-1} A^H u = b$ with $x = M^{-1} A^H u$, whose coefficient matrices are symmetric. The proofs
 use `NumlibSurface.SaadSparse.Chapter09.Section02` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.NormalEquations`.
+`Numlib.NumericalLinearAlgebra.Krylov.NormalEquations`.
 
 ## Main definitions
 
@@ -193,7 +193,7 @@ theorem map_krylov_conjTranspose (A M : Matrix (Fin n) (Fin n) 𝕜)
 /-!
 ### The two optimality readings, over an arbitrary subspace
 
-The backbone module `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.NormalEquations` states both
+The backbone module `Numlib.NumericalLinearAlgebra.Krylov.NormalEquations` states both
 readings for the unpreconditioned
 Krylov space $\mathcal{K}_m(A^H A, A^H r_0)$, which is all that Section 8.3 needs. Preconditioning
 replaces that space by another one. Neither argument uses the form of the space, so both are

@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.PDE.DomainDecomposition.Schwarz
-import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.Basic
-import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Additive
+import Numlib.DomainDecomposition.Schwarz
+import Numlib.NumericalLinearAlgebra.Multigrid.Basic
+import Numlib.NumericalLinearAlgebra.Projection.Additive
 import NumlibSurface.SaadSparse.Common
 
 /-!
@@ -22,8 +22,8 @@ is the $A$-orthogonal projector onto $K_i = \operatorname{span}\{e_j : j \in S_i
 and Section 14.3.3 describe the same operator, as the book says in Section 14.3.3. So the step is
 the additive projection process of Section 5.4 on the coordinate subspaces $K_i$, and the residual
 identity specializes `Projection.residual_additiveStep` of
-`Numlib.NumericalAnalysis.LinearAlgebra.Projection.Additive`. The projector is identified with
-`Schwarz.energyProjection` of `Numlib.NumericalAnalysis.PDE.DomainDecomposition.Schwarz`. This
+`Numlib.NumericalLinearAlgebra.Projection.Additive`. The projector is identified with
+`Schwarz.energyProjection` of `Numlib.DomainDecomposition.Schwarz`. This
 module names the shared vocabulary, and the modules of Section 14.3 use it; the weights $\omega_i$
 are what Section 12.2 adds to Section 14.3.3.
 

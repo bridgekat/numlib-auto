@@ -9,41 +9,44 @@ Natural home: `Mathlib.Analysis.Calculus.FDeriv.Partial` (the partial operators 
 `Mathlib.Analysis.Calculus.Deriv.Comp` (a bounded linear map commutes with `d/dt`).
 Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
 -/
-import Numlib.Analysis.Calculus.Deriv.DerivativeTest.Laplacian
-import Numlib.Analysis.Calculus.FDeriv.IteratedFDeriv
+import Numlib.Analysis.InnerProductSpace.Calculus.LaplacianLocalMax
+import Numlib.Analysis.Calculus.FDeriv.Iterated
 
 /-!
 # Calculus on a space-time product: the time derivative and the spatial Laplacian
 
 Let $E$ be a finite-dimensional real inner product space, and let
 $w \colon E \times \mathbb{R} \to \mathbb{R}$ be a function of space and time. This module defines
-the two partial operators on $w$: the time derivative $\partial_t w$ (`Heat.timeDeriv`) and the
-spatial Laplacian $\Delta_x w$ (`Heat.spaceLaplacian`), which is the Laplacian of the slice
+the two partial operators on $w$: the time derivative $\partial_t w$ (`SpaceTime.timeDeriv`) and the
+spatial Laplacian $\Delta_x w$ (`SpaceTime.spaceLaplacian`), which is the Laplacian of the slice
 $y \mapsto w(y, t)$. It proves their smoothness, their locality on open sets, the commutation
 $\partial_t \Delta_x w = \Delta_x \partial_t w$ for smooth $w$, and the same facts for their
 iterates. The commutation follows from the symmetry of the iterated derivative
-(`Numlib.Analysis.Calculus.FDeriv.IteratedFDeriv`). The module supports [brezis2011functional],
+(`Numlib.Analysis.Calculus.FDeriv.Iterated`). The module supports [brezis2011functional],
 chapter 10, Remark 4 and Remark 10.
 
 The last sections contain three elementary facts. First, a bounded linear map commutes with the
 derivative of a curve. It is stated for an additive, homogeneous map with a norm bound, which is the
 form in which the evaluation at a point of a canonical $C^k(\bar\Omega)$ representative enters
-`Numlib.Analysis.PDE.Bochner.SpaceTime`. Second, the second iterated derivative within a set is a
-twice iterated derivative within the set. Third, a curve with values in a submodule whose derivative
-lies in the submodule is differentiable as a curve in the submodule.
+`Numlib.Analysis.Sobolev.Bochner.SpaceTime`. Second, the second iterated derivative within a set is
+a twice iterated derivative within the set. Third, a curve with values in a submodule whose
+derivative lies in the submodule is differentiable as a curve in the submodule.
 
 ## Main definitions
 
-* `Heat.timeDeriv`: the time derivative $\partial_t w(x, t) = \frac{d}{dt} w(x, t)$.
-* `Heat.spaceLaplacian`: the spatial Laplacian $\Delta_x w(x, t) = \Delta(w(\cdot, t))(x)$.
+* `SpaceTime.timeDeriv`: the time derivative $\partial_t w(x, t) = \frac{d}{dt} w(x, t)$.
+* `SpaceTime.spaceLaplacian`: the spatial Laplacian $\Delta_x w(x, t) = \Delta(w(\cdot, t))(x)$.
 
 ## Main results
 
-* `Heat.timeDeriv_spaceLaplacian`: $\partial_t \Delta_x w = \Delta_x \partial_t w$ for smooth $w$.
-* `Heat.contDiff_timeDeriv`, `Heat.contDiff_spaceLaplacian`: both operators preserve smoothness.
-* `Heat.timeDeriv_eqOn`, `Heat.spaceLaplacian_eqOn`: both operators are local on open sets.
-* `Heat.timeDeriv_iterate_apply_zero_eq_zero`: the iterated time derivatives of a smooth function
-  that vanishes on $\{x\} \times (0, T)$ vanish at $(x, 0)$.
+* `SpaceTime.timeDeriv_spaceLaplacian`: $\partial_t \Delta_x w = \Delta_x \partial_t w$ for smooth
+  $w$.
+* `SpaceTime.contDiff_timeDeriv`, `SpaceTime.contDiff_spaceLaplacian`: both operators preserve
+  smoothness.
+* `SpaceTime.timeDeriv_eqOn`, `SpaceTime.spaceLaplacian_eqOn`: both operators are local on open
+  sets.
+* `SpaceTime.timeDeriv_iterate_apply_zero_eq_zero`: the iterated time derivatives of a smooth
+  function that vanishes on $\{x\} \times (0, T)$ vanish at $(x, 0)$.
 * `Bochner.hasDerivWithinAt_of_forall_add_smul_norm_le`: a bounded linear map commutes with the
   derivative of a curve.
 * `iteratedDerivWithin_two`: the second iterated derivative within a set.
@@ -52,10 +55,8 @@ lies in the submodule is differentiable as a curve in the submodule.
 
 ## Implementation notes
 
-* The operators are in the namespace `Heat`, which they share with
-  `Numlib.Analysis.PDE.Heat.Classical` (the classical heat equation) and `Numlib.Analysis.PDE.Wave`
-  (Remark 10 of [brezis2011functional], chapter 10). Nothing in this module is specific to the heat
-  equation.
+* The operators are in the namespace `SpaceTime`. `Numlib.Analysis.PDE.Heat.Classical` and
+  `Numlib.Analysis.PDE.Wave` use them.
 * The Laplacian of a function on $E$ is Mathlib's `Laplacian.laplacian`, written $\Delta$.
 -/
 
@@ -64,7 +65,7 @@ open scoped ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-namespace Heat
+namespace SpaceTime
 
 /-! ### The time derivative and the spatial Laplacian of a function of $(x, t)$ -/
 
@@ -327,7 +328,7 @@ $u(x, t) = 0$ for all $t \in (0, T)$. Then $\partial_t^n u(x, 0) = 0$ for every
 $n \in \mathbb{N}$.
 
 The iterated time derivatives vanish on $\{x\} \times (0, T)$ by
-`Heat.iterate_deriv_eq_zero_of_eqOn`, and they are continuous. -/
+`SpaceTime.iterate_deriv_eq_zero_of_eqOn`, and they are continuous. -/
 theorem timeDeriv_iterate_apply_zero_eq_zero [NormedSpace ℝ E] {T : ℝ} {u : E × ℝ → ℝ}
     (hT : 0 < T) (hsmooth : ContDiff ℝ ∞ u) {x : E} (hx : ∀ t ∈ Ioo 0 T, u (x, t) = 0) (n : ℕ) :
     timeDeriv^[n] u (x, 0) = 0 := by
@@ -341,7 +342,7 @@ theorem timeDeriv_iterate_apply_zero_eq_zero [NormedSpace ℝ E] {T : ℝ} {u : 
       subset_rfl
   exact h2 (left_mem_Icc.2 hT.le)
 
-end Heat
+end SpaceTime
 
 /-! ### Evaluation of a bounded linear family commutes with the time derivative -/
 

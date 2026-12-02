@@ -24,7 +24,7 @@ Definition 1.17 is a definite `Seminorm 𝕜 V` and a "matrix norm" of Definitio
 Mathlib instances `Matrix.Norms.Operator` (`‖·‖_∞`), `Matrix.Norms.L2Operator` (`‖·‖₂`) and
 `Matrix.Norms.Frobenius` are opened declaration by declaration. The spectral radius of a complex
 matrix is `spectralRadius ℂ A`, that of a real one `Matrix.complexSpectralRadius A`. Similarity is
-the backbone's `Matrix.IsSimilar` (`Numlib/LinearAlgebra/Matrix/Similar`). Indices are `0`-based.
+the backbone's `Matrix.IsSimilar` (`Numlib/LinearAlgebra/Matrix/Spectrum/Similar`). Indices are `0`-based.
 
 Book errata and readings recorded in the section groups: Example 1.4's matrix is the rotation by
 `-θ`, not by `θ`; Property 1.9's equality case needs "linearly dependent", not "`y = α x`";

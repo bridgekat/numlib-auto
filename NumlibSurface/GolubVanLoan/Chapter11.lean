@@ -18,10 +18,10 @@ Gauss–Seidel, SOR and ADI (§11.2), the conjugate gradient method (§11.3), ot
 as MINRES, GMRES, BiCG and QMR (§11.4), preconditioning (§11.5), and the multigrid framework
 (§11.6). The matrices are real. The algorithms are exact programs whose specifications identify them
 with the recurrences of the backbone; the chapter has no rounding-error analysis. The proofs use the
-modules under `Numlib.LinearAlgebra.Sparse`, `Numlib.NumericalAnalysis.LinearAlgebra.Stationary`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Multigrid`. The module imports the section modules and
+modules under `Numlib.LinearAlgebra.Sparse`, `Numlib.NumericalLinearAlgebra.Stationary`,
+`Numlib.NumericalLinearAlgebra.Krylov`,
+`Numlib.NumericalLinearAlgebra.Preconditioner` and
+`Numlib.NumericalLinearAlgebra.Multigrid`. The module imports the section modules and
 declares nothing.
 
 ## Contents

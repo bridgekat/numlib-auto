@@ -3,7 +3,7 @@ Saad, Chapter 9: preconditioned iterations.
 
 The chapter's thesis is that preconditioning adds no new theory: each preconditioned method is an
 existing method for another operator, in another inner product, and its properties are inherited
-by transport. `Numlib/Krylov/Preconditioned` is that statement at the backbone
+by transport. `Numlib/NumericalLinearAlgebra/Krylov/Preconditioned` is that statement at the backbone
 (PCG is `CG.iterate` for `M⁻¹A` in `WithEnergy M`; Prop 9.1, 9.2, 9.3), and these files are the
 book's algorithms with the equivalences that make the transport explicit.
 

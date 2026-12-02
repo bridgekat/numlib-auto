@@ -23,7 +23,7 @@ new backbone modules, and **nothing in this chapter is blocked**.
   `D(A^k)` with exactly its norm `(∑_{j≤k} ‖A^j u‖²)^{1/2}`, built as the closed submodule of
   `PiLp 2 (Fin (k+1) → H)` of tuples `(u, Au, …, A^k u)` (the `ContDiffMapIcc` pattern), with
   `PowDomain.applyL A k j` for `A^j`, `castL`/`shiftL`/`snoc`, completeness from closedness, and
-  `LinearPMap.powPart A k` for the part of `A` in `D(A^k)`. `Numlib/Analysis/ODE/HilleYosida`
+  `LinearPMap.powPart A k` for the part of `A` in `D(A^k)`. `Numlib/Analysis/Normed/Operator/Unbounded/HilleYosida`
   (over `ℝ`): the solution predicate `LinearPMap.IsSolutionOn A u₀ s u`, the class predicate
   `LinearPMap.ContDiffOnPowDomain A n j u s` ("`u ∈ C^n(s; D(A^j))`": `u` lifts to a `C^n` map
   into `A.PowDomain j`; `contDiffOnPowDomain_iff` reads it componentwise), the approximate
@@ -94,7 +94,7 @@ new backbone modules, and **nothing in this chapter is blocked**.
      Proposition 7.2 (★–★★), `powGraph`/`PowDomain`/`powPart` (★★), `dense_range_castL` (★★),
      Proposition 7.6 (★★); the Remark 8 section (★★★, ~350 lines) last and optional.
   2. `Numlib/Analysis/ODE/Cauchy`, three appended nodes — 120–180 lines: Theorem 7.3 by gluing.
-  3. `Numlib/Analysis/ODE/HilleYosida` — 1500–1900 lines: Step 1 (★), the `exp(−tB)` lemmas and
+  3. `Numlib/Analysis/Normed/Operator/Unbounded/HilleYosida` — 1500–1900 lines: Step 1 (★), the `exp(−tB)` lemmas and
      Lemma 7.1 (★), Steps 2–3 (★★), `semigroup` and its spec (★★), the closed-interval
      uniform-limit lemma (★★) and Step 5 (★★★, ~250 lines), Remark 5 (★★), `ContDiffOnPowDomain`
      and its componentwise form (★★), `applyL_semigroup_powPart` (★★) and the ladder (★★★, ~250),

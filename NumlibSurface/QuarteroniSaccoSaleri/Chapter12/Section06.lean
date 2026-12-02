@@ -7,7 +7,7 @@ import Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain
 import Numlib.Analysis.Sobolev.Boundary.Polygon
 import Numlib.LinearAlgebra.Matrix.KroneckerSum
 import Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz
-import Numlib.NumericalAnalysis.FiniteElement.Triangular.Triangle
+import Numlib.FiniteElement.Triangular.ErrorEstimate
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 12.6: A quick glance at the two-dimensional case
@@ -28,7 +28,7 @@ of (12.94) of continuous piecewise polynomials on a triangulation, and Property 
 estimate (12.96) in $H^1$. The proofs specialize `Numlib.LinearAlgebra.Matrix.KroneckerSum`, the
 boundary theory of `Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain` and
 `Numlib.Analysis.Sobolev.Boundary.Polygon`, and the finite element estimates of
-`Numlib.NumericalAnalysis.FiniteElement.Triangular.Triangle`.
+`Numlib.FiniteElement.Triangular.ErrorEstimate`.
 
 ## Main definitions
 

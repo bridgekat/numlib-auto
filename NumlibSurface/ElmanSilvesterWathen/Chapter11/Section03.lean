@@ -1,7 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Numlib.Analysis.Variational.Galerkin.Basic
+import Numlib.Galerkin.Basic
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03

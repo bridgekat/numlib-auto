@@ -5,9 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitzDerivs
 import Numlib.Optimization.Complexity.Existence
 import Numlib.Optimization.Complexity.SlowExample.HighOrder
-import Numlib.Optimization.ModelBased.HighOrder.ARqpComplexity
-import Numlib.Optimization.ModelBased.HighOrder.TRqComplexity
-import Numlib.Optimization.ModelBased.HighOrder.ARqpDetailedStep
+import Numlib.Optimization.ModelBased.HighOrder.AdaptiveRegularization.Complexity
+import Numlib.Optimization.ModelBased.HighOrder.TrustRegion.Complexity
+import Numlib.Optimization.ModelBased.HighOrder.AdaptiveRegularization.DetailedStep
 import Numlib.Optimization.ModelBased.HighOrder.Orders
 import NumlibSurface.CartisGouldToint.Chapter02.Section01
 import NumlibSurface.CartisGouldToint.Chapter12.Section01
@@ -35,10 +35,12 @@ orders are attained (Theorems 12.2.6, 12.2.15 and 12.2.17, Corollary 12.2.16).
 The algorithms are backbone run predicates with exact Taylor data: Algorithm 12.2.1 is
 `Optimization.IsTRqRun`, Algorithm 12.2.2 is `Optimization.IsARqpRun`, and Algorithm 12.2.3 is an
 instance of the transition system `Optimization.DetailedStepTrans`. The analyses are those of
-`Numlib.Optimization.ModelBased.HighOrder.TRqComplexity` (Lemmas 12.2.3–12.2.4, Theorem 12.2.5),
-`Numlib.Optimization.ModelBased.HighOrder.ARqpComplexity` (Lemmas 12.2.9–12.2.13, Theorem 12.2.14)
-and `Numlib.Optimization.ModelBased.HighOrder.ARqpDetailedStep` (termination of Algorithm 12.2.3).
-The slow examples come from `Numlib.Optimization.Complexity.SlowExample.HighOrder`.
+`Numlib.Optimization.ModelBased.HighOrder.TrustRegion.Complexity` (Lemmas 12.2.3–12.2.4, Theorem
+12.2.5), `Numlib.Optimization.ModelBased.HighOrder.AdaptiveRegularization.Complexity` (Lemmas
+12.2.9–12.2.13, Theorem 12.2.14) and
+`Numlib.Optimization.ModelBased.HighOrder.AdaptiveRegularization.DetailedStep` (termination of
+Algorithm 12.2.3). The slow examples come from
+`Numlib.Optimization.Complexity.SlowExample.HighOrder`.
 
 ## Main definitions
 

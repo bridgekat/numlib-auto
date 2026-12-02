@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Data.Rat.Floor
-import Numlib.NumericalAnalysis.FloatingPoint.InnerProduct
-import Numlib.NumericalAnalysis.FloatingPoint.System
+import Numlib.FloatingPoint.InnerProduct
+import Numlib.FloatingPoint.System
 import NumlibSurface.GolubVanLoan.Chapter01.Section02
 import NumlibSurface.GolubVanLoan.Chapter02.Section06
 
@@ -26,9 +26,9 @@ the saxpy and the outer product update (2.7.17)–(2.7.18), and of matrix multip
 (2.7.19)–(2.7.20), proves the backward error form of the $2 \times 2$ triangular product of §2.7.9,
 and analyses the ideal equation solver (2.7.21)–(2.7.22).
 
-The proofs specialize the backbone modules `Numlib.NumericalAnalysis.FloatingPoint.Model`,
-`Numlib.NumericalAnalysis.FloatingPoint.System` and
-`Numlib.NumericalAnalysis.FloatingPoint.InnerProduct`, and `Numlib.Analysis.Matrix.OperatorNorm` for
+The proofs specialize the backbone modules `Numlib.FloatingPoint.Model`,
+`Numlib.FloatingPoint.System` and
+`Numlib.FloatingPoint.InnerProduct`, and `Numlib.Analysis.Matrix.OperatorNorm` for
 the bounds in norms.
 
 ## Main definitions

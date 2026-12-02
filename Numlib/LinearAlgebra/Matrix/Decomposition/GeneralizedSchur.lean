@@ -26,7 +26,7 @@ $A - \lambda B$ (Theorem 7.7.2 of the 1989 edition of Golub and Van Loan; [quart
 The same argument gives the complex generalized Schur form of an arbitrary, possibly singular, pair
 of complex matrices: unitary $U$, $Z$ with $U^H A Z$ and $U^H B Z$ both upper triangular
 ([golub2013matrix] Theorem 7.7.1). The module also proves the limit tools that the argument uses,
-which the periodic Schur forms of `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PeriodicSchur`
+which the periodic Schur forms of `Numlib.NumericalLinearAlgebra.Eigen.PeriodicSchur`
 share.
 
 ## Main results

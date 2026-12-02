@@ -893,7 +893,7 @@ This is [saad2011numerical], Theorem 1.10, Theorem 8.1.7 of the 1989 edition of 
 Loan, *Matrix Computations*, and the weak half of [quarteroni2000numerical], Property 5.11. When
 $S$ is the compression of $T$ to $K$, the upper inequality is
 `LinearMap.IsSymmetric.eigenvalues_compression_le` of
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz`. With the hypothesis on the
+`Numlib.NumericalLinearAlgebra.Eigen.RayleighRitz`. With the hypothesis on the
 quadratic forms, the result applies both to the compression
 (`Krylov.rayleighQuotient_compression`) and to a principal submatrix. -/
 theorem eigenvalues_restrict_interlace {K : Submodule 𝕜 E} {S : K →ₗ[𝕜] K} (hS : S.IsSymmetric)

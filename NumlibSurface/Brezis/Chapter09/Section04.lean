@@ -27,7 +27,7 @@ The proofs specialize the backbone modules `Numlib.Analysis.Sobolev.Zero` (the e
 Theorem 9.17, Proposition 9.18, Remarks 17, 18, 20 and 21, Proposition 9.20 and the inclusions of
 the dual space), `Numlib.Analysis.Sobolev.WeakDeriv.Operators` (Lemma 9.5),
 `Numlib.Analysis.Sobolev.Inequality.Poincare` (Corollary 9.19 and Remark 21),
-`Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain` and `Numlib.Analysis.Sobolev.Compactness`
+`Numlib.Analysis.Sobolev.Embedding.Domain` and `Numlib.Analysis.Sobolev.Compactness`
 (Remark 20), and `Numlib.Analysis.PDE.Elliptic.Dirichlet` (the scalar product of $H_0^1(\Omega)$).
 
 ## Main definitions

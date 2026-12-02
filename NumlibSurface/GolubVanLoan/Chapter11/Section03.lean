@@ -4,14 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.OperatorNorm
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Sturm
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.NormalEquations
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular
+import Numlib.NumericalLinearAlgebra.Eigen.Sturm
+import Numlib.NumericalLinearAlgebra.Krylov.CG
+import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG
+import Numlib.NumericalLinearAlgebra.Krylov.Hessenberg
+import Numlib.NumericalLinearAlgebra.Krylov.NormalEquations
+import Numlib.NumericalLinearAlgebra.Krylov.Singular
 import Numlib.LinearAlgebra.Matrix.LU
-import Numlib.NumericalAnalysis.LinearAlgebra.Projection.OneDimensional
+import Numlib.NumericalLinearAlgebra.Projection.OneDimensional
 import NumlibSurface.GolubVanLoan.Chapter01.Section01
 import NumlibSurface.GolubVanLoan.Chapter01.Section02
 import NumlibSurface.GolubVanLoan.Chapter04.Section03
@@ -35,13 +35,13 @@ on the normal equations (CGNR and CGNE, Figure 11.3.1). The grade $k_*$ of $r_0 
 dimension of $\operatorname{span}\{A^ir_0 : i \ge 0\}$, the smallest $A$-invariant subspace that
 contains $r_0$; exact CG reaches $x_*$ after $k_*$ steps.
 
-The proofs specialize the backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.NormalEquations`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Projection.OneDimensional` and
+The proofs specialize the backbone modules `Numlib.NumericalLinearAlgebra.Krylov.CG`,
+`Numlib.NumericalLinearAlgebra.Krylov.Lanczos`,
+`Numlib.NumericalLinearAlgebra.Krylov.Arnoldi`,
+`Numlib.NumericalLinearAlgebra.Krylov.Hessenberg`,
+`Numlib.NumericalLinearAlgebra.Krylov.NormalEquations`,
+`Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG`,
+`Numlib.NumericalLinearAlgebra.Projection.OneDimensional` and
 `Numlib.Analysis.InnerProductSpace.Energy`, and the programs reuse Algorithms 1.1.1–1.1.3, Algorithm
 4.3.6 and Algorithm 10.1.1.
 

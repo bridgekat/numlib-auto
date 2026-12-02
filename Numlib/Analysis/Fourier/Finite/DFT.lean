@@ -81,7 +81,7 @@ frequencies modulo $N$ (aliasing).
 * The entries in real form and the two index symmetries (the reflection $j \mapsto n - j$
   conjugates, and the half shift $j \mapsto j + n/2$ multiplies by $(-1)^k$) are the facts from
   which the block structure of $F_{2m}$ (Theorem 1.4.1 of [golub2013matrix]) and the identities of
-  the sine and cosine transforms of `Numlib.Analysis.Fourier.Transform.SineCosineTransform` are
+  the sine and cosine transforms of `Numlib.Analysis.Fourier.Transform.SineCosine` are
   proved.
 * The window of frequencies $m, m + 1, \dots, m + N - 1$ of `DFT.coeff` is a parameter
   $m \in \mathbb{Z}$, because the classical transform without shift is $m = 0$, while

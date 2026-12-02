@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Numlib.Analysis.Normed.Operator.Spectrum.Normal
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalLinearAlgebra.Krylov.Arnoldi
+import Numlib.NumericalLinearAlgebra.Krylov.Subspace
 import NumlibSurface.SaadSparse.Chapter06.Section09
 
 /-!
@@ -24,7 +24,7 @@ $A^H v \in \mathcal{K}_s(A, v)$ for every $v$ if and only if $A$ is normal and $
 Theorem 6.24 characterizes $CG(s)$; only its sufficiency half is formalized here.
 
 The band condition is the backbone theorem `Arnoldi.coeff_eq_zero_of_adjoint_mem` of
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi`. The algorithms IOP, IOM and DIOM are those
+`Numlib.NumericalLinearAlgebra.Krylov.Arnoldi`. The algorithms IOP, IOM and DIOM are those
 of `NumlibSurface.SaadSparse.Chapter06.Section04`. The facts about normal matrices specialize
 `Numlib.Analysis.Normed.Operator.Spectrum.Normal`.
 

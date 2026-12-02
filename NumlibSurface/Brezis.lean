@@ -80,13 +80,13 @@ section in the terms of the book and proves them from Mathlib and the backbone: 
 metrizability, reflexivity, the Milman–Pettis theorem), `Numlib.Analysis.Normed.Operator.Unbounded`
 and `Numlib.Analysis.Convex.Duality`; Chapter 4 from `Numlib.MeasureTheory.Function.LpSpace`,
 `Numlib.MeasureTheory.Function.EssSupport` and `Numlib.MeasureTheory.Function.LpInterpolation`;
-Chapter 5 from `Numlib.Analysis.InnerProductSpace.Projection.ConvexProjection`,
+Chapter 5 from `Numlib.Analysis.InnerProductSpace.Projection.Convex`,
 `Numlib.Analysis.InnerProductSpace.HilbertSum` and `Numlib.Analysis.Variational`; Chapter 6 from
 `Numlib.Analysis.Normed.Operator.Compact`, `Numlib.Analysis.Normed.Operator.Riesz` and
 `Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral`; Chapter 7 from
 `Numlib.Analysis.InnerProductSpace.MaximalMonotone` and
 `Numlib.Analysis.Normed.Operator.Unbounded.HilleYosida`; Chapter 8 from
-`Numlib.Analysis.Sobolev.Interval` and `Numlib.Analysis.PDE.Elliptic.EllipticInterval`; Chapter 9
+`Numlib.Analysis.Sobolev.Interval` and `Numlib.Analysis.PDE.Elliptic.Interval`; Chapter 9
 from `Numlib.Analysis.Sobolev` and `Numlib.Analysis.PDE.Elliptic`; Chapter 10 from
 `Numlib.Analysis.PDE`; and Chapter 11 from `Numlib.Analysis.Normed.Module.FiniteCodim`,
 `Numlib.Analysis.Normed.Module.Quotient`, `Numlib.Analysis.Normed.Lp.Sequence` and

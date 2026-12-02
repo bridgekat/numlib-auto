@@ -5,10 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Numlib.Analysis.Calculus.MultivariateTaylor.LinearComp
 import Numlib.Analysis.Calculus.MultivariateTaylor.VectorRemainder
-import Numlib.Optimization.ModelBased.HighOrder.ARqp
-import Numlib.Optimization.ModelBased.HighOrder.ARqpCComplexity
+import Numlib.Optimization.ModelBased.HighOrder.AdaptiveRegularization
+import Numlib.Optimization.ModelBased.HighOrder.CompositeRegularization.Complexity
 import Numlib.Optimization.ModelBased.HighOrderStep
-import Numlib.Optimization.Complexity.SlowExample.ARp
+import Numlib.Optimization.Complexity.SlowExample.TaylorRegularization
 import Numlib.Optimization.Optimality.CurveConditions
 import NumlibSurface.CartisGouldToint.Chapter03.Section02
 import NumlibSurface.CartisGouldToint.Chapter12.Section02
@@ -36,8 +36,8 @@ steps and decreases. Theorem 14.1.10 shows that ARqpC finds an approximate minim
 $O(\epsilon_1^{-(p+1)/p})$ evaluations if $q = 1$ and $h$ is convex, and after
 $O(\max_j \epsilon_j^{-(j+1)})$ evaluations in general. Corollary 14.1.11 shows that the first bound
 is sharp. The proofs specialize the backbone modules
-`Numlib.Optimization.ModelBased.HighOrder.ARqpC` and
-`Numlib.Optimization.ModelBased.HighOrder.ARqpCComplexity`.
+`Numlib.Optimization.ModelBased.HighOrder.CompositeRegularization` and
+`Numlib.Optimization.ModelBased.HighOrder.CompositeRegularization.Complexity`.
 
 ## Main definitions
 
@@ -143,13 +143,14 @@ Theorem 12.2.15 to $w = |c|$.
   `Optimization.IsARqpRun` for $w$ with the composite model data `Optimization.arqpcData`, whose
   Step 2 is the detailed Step 2 `Optimization.IsARqpCDetailedStep`.
 * The analysis (Lemmas 14.1.3–14.1.9, Theorem 14.1.10) is the backbone
-  `Numlib.Optimization.ModelBased.HighOrder.ARqpCComplexity`, in normed spaces and under the
-  anchored condition `LipschitzDerivsAnchored` on $f$ and $c$ at the top order. The results with the
-  suffix `_anchored` state it under `CartisGouldToint.Chapter14.AnchoredCompositeBounds` with the
-  sublevel set `CartisGouldToint.Chapter14.compositeSublevel f c h X x₀` as anchor set; this set
-  contains every iterate (`CartisGouldToint.Chapter14.algorithm_14_1_1.mem_compositeSublevel`). The
-  global versions are their instances with $X_0 = \mathbb{R}^n$. This is the remark of the source
-  after (14.2.10) that the analysis uses only f.D1pLaB.X.
+  `Numlib.Optimization.ModelBased.HighOrder.CompositeRegularization.Complexity`, in normed spaces
+  and under the anchored condition `LipschitzDerivsAnchored` on $f$ and $c$ at the top order. The
+  results with the suffix `_anchored` state it under
+  `CartisGouldToint.Chapter14.AnchoredCompositeBounds` with the sublevel set
+  `CartisGouldToint.Chapter14.compositeSublevel f c h X x₀` as anchor set; this set contains every
+  iterate (`CartisGouldToint.Chapter14.algorithm_14_1_1.mem_compositeSublevel`). The global versions
+  are their instances with $X_0 = \mathbb{R}^n$. This is the remark of the source after (14.2.10)
+  that the analysis uses only f.D1pLaB.X.
 * Trial points need only lie in $X \subseteq X_0$, because Taylor's theorem is applied with the
   Lipschitz condition anchored at the iterate
   (`Optimization.abs_sub_compositeTaylor_le_of_lipschitzAnchored`,

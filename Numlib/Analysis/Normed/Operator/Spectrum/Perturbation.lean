@@ -19,8 +19,8 @@ import Numlib.Analysis.Normed.Ring.Inverse
 import Numlib.Analysis.Normed.Ring.CondNumber
 import Numlib.Analysis.Normed.Operator.Spectrum.MinMax
 import Numlib.Analysis.Normed.Operator.Spectrum.Normal
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz
+import Numlib.NumericalLinearAlgebra.Eigen.PowerMethod
+import Numlib.NumericalLinearAlgebra.Eigen.RayleighRitz
 import Numlib.LinearAlgebra.Matrix.HermitianPart
 import Numlib.LinearAlgebra.Matrix.LeastSquares
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse

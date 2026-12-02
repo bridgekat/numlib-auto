@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.LinearAlgebra.Matrix.Rank
-import Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc
+import Numlib.Analysis.Calculus.ContDiff.MapIcc
 
 /-!
 # Atkinson and Han, Section 2.1: Operators
@@ -22,7 +22,7 @@ Definition 2.1.1 is Mathlib's `Function.Injective`, `Function.Surjective` and `F
 and it is restated here under the number of the book. The domain, range and null set of an operator
 are `Set.univ`, `Set.range` and `T ⁻¹' {0}`, or `LinearMap.range` and `LinearMap.ker` for a linear
 map, and they are not restated. The space $C^1[0, 1]$ comes from the backbone module
-`Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc`. For a linear operator, the link between
+`Numlib.Analysis.Calculus.ContDiff.MapIcc`. For a linear operator, the link between
 boundedness and the estimate $\|Tv\| \le \gamma \|v\|$ is Proposition 2.2.3, in §2.2.
 
 ## Main definitions

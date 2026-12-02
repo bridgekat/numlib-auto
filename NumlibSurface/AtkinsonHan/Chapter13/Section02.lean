@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Numlib.Analysis.PDE.Elliptic.LogSingleLayer
-import Numlib.Approximation.Quadrature.CompositeQuadrature
+import Numlib.Approximation.Quadrature.Composite
 import Mathlib.Topology.Instances.AddCircle.Real
 import NumlibSurface.AtkinsonHan.Chapter12.Section04
 import NumlibSurface.AtkinsonHan.Chapter13.Section01
@@ -26,7 +26,7 @@ this from the literature without proof, and the invertibility is a hypothesis he
 
 The error analysis of the Nyström method is Theorem 12.4.4 at $\lambda = -\pi$ on $C_p(L)$
 (`AtkinsonHan.Chapter12.theorem_12_4_4`), and the concrete scheme uses the periodic trapezoidal rule
-of `Numlib.Approximation.Quadrature.CompositeQuadrature`. The module also states the kernel identity
+of `Numlib.Approximation.Quadrature.Composite`. The module also states the kernel identity
 and the peaking factor of Example 13.2.1, the properties of the test solution of Example 13.2.3, and
 the Fourier diagonalization (13.2.32) of the logarithmic single layer operator of Section 13.2.3,
 from `Numlib.Analysis.PDE.Elliptic.LogSingleLayer`. No Sobolev space occurs; Sobolev spaces are

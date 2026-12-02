@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Convex.Duality.Exact
 import Numlib.Analysis.Convex.Duality.FiniteProduct
-import Numlib.Analysis.Convex.Duality.Ops
+import Numlib.Analysis.Convex.Duality.DualOperations
 import Numlib.Analysis.Convex.Duality.Polar
 import Numlib.Analysis.Convex.Duality.Relint
 import Numlib.Analysis.Convex.Duality.RelintSeparation
@@ -22,7 +22,7 @@ addition (Theorem 16.4), and the convex hull of a family and the pointwise supre
 Lemma 16.2 and its corollaries give the relative-interior qualifications in dual form, and the
 corollaries of each theorem specialize it to support functions $\delta^*(\cdot \mid C)$ and polars
 $C^\circ$. All 15 numbered results of §16 are formalized. The proofs specialize the backbone modules
-`Numlib.Analysis.Convex.Duality.Ops`, `Numlib.Analysis.Convex.Duality.Exact` and
+`Numlib.Analysis.Convex.Duality.DualOperations`, `Numlib.Analysis.Convex.Duality.Exact` and
 `Numlib.Analysis.Convex.Polyhedral.Duality`.
 
 Each of the four theorems has three forms, and the module states them separately. The identity, such

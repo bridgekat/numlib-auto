@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Sobolev.Boundary.Polygon.SegmentDomainKernel
-import Numlib.Analysis.Sobolev.Boundary.Trace.TraceZeroExtension
+import Numlib.Analysis.Sobolev.Boundary.Trace.ZeroExtension
 import Numlib.Analysis.Sobolev.Density.Dilation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleSquareTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquarePoissonRegularity

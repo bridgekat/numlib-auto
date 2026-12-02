@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementPressure
-import Numlib.Analysis.Variational.Galerkin.Stabilized.StabilizedMixed
+import Numlib.Galerkin.Stabilized.Mixed
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectanglePartitionNorm
 
 /-!

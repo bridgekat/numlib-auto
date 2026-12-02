@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.LinearAlgebra.Matrix.Block.BlockTridiagonal
+import Numlib.LinearAlgebra.Matrix.Block.Tridiagonal
 import NumlibSurface.GolubVanLoan.Chapter05.Section02
 import NumlibSurface.GolubVanLoan.Chapter10.Section01
 
@@ -20,10 +20,10 @@ a block $X_1 \in \mathbb{R}^{n \times p}$ with orthonormal columns. It proves th
 relation (10.3.9), the orthonormality of the blocks when no residual block is rank deficient, and
 Underwood's Theorem 10.3.2, the block form of the Kaniel–Paige–Saad bound.
 
-The proofs specialize the backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`
-(the Lanczos process), `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Block` (block Krylov
-subspaces), `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.KrylovEigen` (the block Kaniel–Paige–Saad
-bound) and `Numlib.LinearAlgebra.Matrix.Block.BlockTridiagonal`, together with the Householder and
+The proofs specialize the backbone modules `Numlib.NumericalLinearAlgebra.Krylov.Lanczos`
+(the Lanczos process), `Numlib.NumericalLinearAlgebra.Krylov.Block` (block Krylov
+subspaces), `Numlib.NumericalLinearAlgebra.Eigen.Krylov` (the block Kaniel–Paige–Saad
+bound) and `Numlib.LinearAlgebra.Matrix.Block.Tridiagonal`, together with the Householder and
 QR programs of Chapter 5.
 
 ## Main definitions

@@ -28,6 +28,7 @@ The `prompts/` directory should contain prompts for common workflows. If not, no
   - Second, Lean proofs are written against the plans, with further amendments to the plans as needed.
     - The proving workflow should be guided by [`proof.md`](proof.md).
 - Each refactoring request from the user should be guided by [`refactor.md`](refactor.md).
+- The placement of modules and declarations is standardized in [`generated/modules.md`](generated/modules.md).
 
 # Tools
 

@@ -12,7 +12,7 @@ import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.Matrix.LDL
 import Mathlib.Analysis.Matrix.PosDef
 import Numlib.Data.Fin.Sum
-import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Substitution
+import Numlib.NumericalLinearAlgebra.Direct.Substitution
 import Numlib.LinearAlgebra.Matrix.HermitianPart
 import Numlib.LinearAlgebra.Matrix.LU
 import Numlib.LinearAlgebra.Matrix.Decomposition.QR

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.Convex.Strong
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Topology.Algebra.Module.LinearPMap
-import Numlib.NumericalAnalysis.Nonlinear.FixedPoint
+import Numlib.Nonlinear.FixedPoint
 import Numlib.Analysis.Variational.Forms.Basic
 
 /-!

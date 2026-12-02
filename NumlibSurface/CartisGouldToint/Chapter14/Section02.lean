@@ -2,15 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Optimization.ModelBased.HighOrder.TRqCall
+import Numlib.Optimization.ModelBased.HighOrder.TrustRegion.InnerCall
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitz
 import Numlib.Optimization.Optimality.TaylorStability
 import Numlib.Optimization.Subproblem.SparseLinear
-import Numlib.Optimization.Complexity.SlowExample.ARqpDARun
-import Numlib.Optimization.Complexity.SlowExample.ARqpDASlitRun
-import Numlib.Optimization.Complexity.SlowExample.TRqDARun
-import Numlib.Optimization.Complexity.SlowExample.TRqSaddle
+import Numlib.Optimization.Complexity.SlowExample.RegularizationDynamicAccuracy
+import Numlib.Optimization.Complexity.SlowExample.RegularizationSlit
+import Numlib.Optimization.Complexity.SlowExample.TrustRegionDynamicAccuracy
+import Numlib.Optimization.Complexity.SlowExample.TrustRegionSaddle
 import NumlibSurface.CartisGouldToint.Chapter13.Section03
 import NumlibSurface.CartisGouldToint.Chapter14.Section01
 
@@ -37,15 +37,15 @@ sparsity constraints $\|x\|_0 \le n_{\mathrm{nz}}$, for which the first-order me
 of a knapsack problem (Lemma 14.2.5).
 
 The proofs specialize the analyses of the runs with a feasible set in
-`Numlib.Optimization.ModelBased.HighOrder.TRqComplexity`,
-`Numlib.Optimization.ModelBased.HighOrder.ARqpComplexity` and
-`Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.TRqIDA` and its companions, the stability
-result of `Numlib.Optimization.Optimality.TaylorStability`, the sparse linear subproblem of
-`Numlib.Optimization.Subproblem.SparseLinear`, and the slow examples of
-`Numlib.Optimization.Complexity.SlowExample.TRqDARun`,
-`Numlib.Optimization.Complexity.SlowExample.ARqpDARun`,
-`Numlib.Optimization.Complexity.SlowExample.ARqpDASlitRun` and
-`Numlib.Optimization.Complexity.SlowExample.TRqSaddle`.
+`Numlib.Optimization.ModelBased.HighOrder.TrustRegion.Complexity`,
+`Numlib.Optimization.ModelBased.HighOrder.AdaptiveRegularization.Complexity` and
+`Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.ImplicitTrustRegion` and its companions,
+the stability result of `Numlib.Optimization.Optimality.TaylorStability`, the sparse linear
+subproblem of `Numlib.Optimization.Subproblem.SparseLinear`, and the slow examples of
+`Numlib.Optimization.Complexity.SlowExample.TrustRegionDynamicAccuracy`,
+`Numlib.Optimization.Complexity.SlowExample.RegularizationDynamicAccuracy`,
+`Numlib.Optimization.Complexity.SlowExample.RegularizationSlit` and
+`Numlib.Optimization.Complexity.SlowExample.TrustRegionSaddle`.
 
 ## Main definitions
 
@@ -2583,9 +2583,9 @@ end ARqpOtherwise
 
 The orders of the TRqIDA-SC, TRqEDA-SC, ARqpIDA-SC and ARqpEDA-SC rows are attained by the slow runs
 of these methods with exact derivatives (and values) in
-`Numlib.Optimization.Complexity.SlowExample.TRqDARun`,
-`Numlib.Optimization.Complexity.SlowExample.ARqpDARun` and
-`Numlib.Optimization.Complexity.SlowExample.ARqpDASlitRun`. The assumption f.D0qL is
+`Numlib.Optimization.Complexity.SlowExample.TrustRegionDynamicAccuracy`,
+`Numlib.Optimization.Complexity.SlowExample.RegularizationDynamicAccuracy` and
+`Numlib.Optimization.Complexity.SlowExample.RegularizationSlit`. The assumption f.D0qL is
 `LipschitzDerivsAnchored f univ univ 0 q (fun _ => L)` with $L \ge 1$.
 -/
 
@@ -2996,7 +2996,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 For $q = 2$ the OCR reading $\pi_j = j + 1$ fails per iteration with uniform constants.
 The original PDF has $\pi_j = q + 1$. The example is in
-`Numlib.Optimization.Complexity.SlowExample.TRqSaddle`.
+`Numlib.Optimization.Complexity.SlowExample.TrustRegionSaddle`.
 -/
 
 /-- The objective $f_a(x) = x_1^2/2 - a x_2^2/2$ on $\mathbb{R}^2$ of the counterexample to

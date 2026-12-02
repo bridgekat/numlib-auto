@@ -18,20 +18,21 @@ problems with nonconvex equality constraints $c(x) = 0$, $x \in X$, with necessa
 curves, the least-norm method LENq-SC and the two-phase method TPqp-GC. The composite Taylor model
 $T_{f,j}(x, s) + h(T_{c,j}(x, s))$ and its measure $\phi^\delta_{w,j}$ (14.1.6) are the backbone
 `Optimization.compositeTaylorDecrement` and `Optimization.compositeTaylorMeasure`. ARqpC is the
-backbone run `Optimization.IsARqpCRun`, analysed in `Numlib.Optimization.ModelBased.HighOrder.ARqpC`
-and `Numlib.Optimization.ModelBased.HighOrder.ARqpCComplexity`: it is the ARqp run
+backbone run `Optimization.IsARqpCRun`, analysed in
+`Numlib.Optimization.ModelBased.HighOrder.CompositeRegularization` and
+`Numlib.Optimization.ModelBased.HighOrder.CompositeRegularization.Complexity`: it is the ARqp run
 `Optimization.IsARqpRun` with composite model data and the detailed Step 2, on a closed feasible set
-$X$; with $X = \mathbb{R}^n$ it is ARqpC, with a general $X$ it is ARqpC-SC, and with $c = 0$,
-$h = 0$ it is ARqp-SC, the INNER solver of §14.3
-(`Numlib.Optimization.ModelBased.HighOrder.ARqpCCall`). The constrained measure (14.2.2) is
-`Optimization.taylorMeasure (ftaylorSeries ℝ f x) j δ {d | x + d ∈ X}`. In §14.3 the Lagrangian
-$f - \langle y, c \rangle$ is `Constrained.innerLagrangian f c y`; Phase 1 of TPqp-GC is LENq-SC on
-$c$; Phase 2 and its INNER contracts are the backbone `Constrained.IsHighOrderTargetRun` and
-`Constrained.HighOrderTargetSeq.IsMeritContract`; and the INNER calls of both algorithms are
-described by contracts on cost and decrease (`CartisGouldToint.Chapter14.innerEvalBound`,
-`CartisGouldToint.Chapter14.IsInnerPhaseRunStrong`). Appendix B contains only proofs for this
-chapter, so there is no `AppendixB.Chapter14`. The module imports the section modules and adds
-nothing of its own.
+$X$; with $X = \mathbb{R}^n$ it is ARqpC, with a general $X$ it is ARqpC-SC, and with $c = 0$, $h =
+0$ it is ARqp-SC, the INNER solver of §14.3
+(`Numlib.Optimization.ModelBased.HighOrder.CompositeRegularization.InnerCall`). The constrained
+measure (14.2.2) is `Optimization.taylorMeasure (ftaylorSeries ℝ f x) j δ {d | x + d ∈ X}`. In §14.3
+the Lagrangian $f - \langle y, c \rangle$ is `Constrained.innerLagrangian f c y`; Phase 1 of TPqp-GC
+is LENq-SC on $c$; Phase 2 and its INNER contracts are the backbone
+`Constrained.IsHighOrderTargetRun` and `Constrained.HighOrderTargetSeq.IsMeritContract`; and the
+INNER calls of both algorithms are described by contracts on cost and decrease
+(`CartisGouldToint.Chapter14.innerEvalBound`, `CartisGouldToint.Chapter14.IsInnerPhaseRunStrong`).
+Appendix B contains only proofs for this chapter, so there is no `AppendixB.Chapter14`. The module
+imports the section modules and adds nothing of its own.
 
 ## Contents
 

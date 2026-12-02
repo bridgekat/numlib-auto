@@ -11,7 +11,7 @@ normal equations:
   `SaadSparse.Chapter05.multiplicativeSweep`, both with the coordinate subspaces `K_i = span {e_i}`;
   Cimmino with normalized columns is the Richardson iteration of §4.1, and its convergence
   interval `0 < ω < 2/λ_max` is Example 4.1;
-* §8.3 CGNR and CGNE are `Numlib/Krylov/NormalEquations` rewritten in the original variable, with
+* §8.3 CGNR and CGNE are `Numlib/NumericalLinearAlgebra/Krylov/NormalEquations` rewritten in the original variable, with
   the two optimality properties (minimal residual, minimal error) over the same affine subspace
   `x₀ + 𝒦_m(AᴴA, Aᴴ r₀)`;
 * §8.4 Uzawa's method is the Richardson iteration for the Schur complement `S = Bᴴ A⁻¹ B`, so

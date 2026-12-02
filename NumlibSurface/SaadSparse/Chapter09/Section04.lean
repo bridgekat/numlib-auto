@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
+import Numlib.NumericalLinearAlgebra.Krylov.Preconditioned
 import NumlibSurface.SaadSparse.Chapter09.Section03
 
 /-!
@@ -21,8 +21,8 @@ to the vanishing of the subdiagonal entry $h_{m+1,m}$. An inner solve that is ex
 $A z_j = v_j$, ends the outer iteration. A constant preconditioner gives back GMRES with right
 preconditioning (Algorithm 9.5). Flexible DQGMRES (9.28) is Algorithm 6.13 applied to the
 preconditioned vectors $M_j^{-1} v_j$. The proofs specialize
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.QuasiMinRes` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned`.
+`Numlib.NumericalLinearAlgebra.Krylov.QuasiMinRes` and
+`Numlib.NumericalLinearAlgebra.Krylov.Preconditioned`.
 
 ## Main definitions
 

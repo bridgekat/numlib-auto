@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealStokesStability
-import Numlib.Analysis.Variational.Galerkin.Stabilized.StabilizedGalerkin
+import Numlib.Galerkin.Stabilized.Basic
 
 /-!
 # Elman, Silvester and Wathen, Chapter 8: Quasi-optimal approximation for the ideally stabilized Stokes pair

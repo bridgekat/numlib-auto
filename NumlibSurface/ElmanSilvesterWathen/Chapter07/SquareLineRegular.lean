@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.RegularSplitting
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.BlockConsistentlyOrdered
+import Numlib.NumericalLinearAlgebra.Stationary.RegularSplitting
+import Numlib.NumericalLinearAlgebra.Stationary.BlockConsistentlyOrdered
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareLineJacobi
 
 /-!

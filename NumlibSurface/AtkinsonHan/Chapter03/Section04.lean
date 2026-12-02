@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Numlib.Analysis.Fourier.Series.TrigonometricBasis
-import Numlib.Analysis.InnerProductSpace.Projection.ConvexProjection
+import Numlib.Analysis.InnerProductSpace.Projection.Convex
 import Numlib.Analysis.Normed.Module.BestApprox
 import Numlib.Approximation.OrthogonalPolynomial
 import NumlibSurface.AtkinsonHan.Chapter03.Section03
@@ -26,7 +26,7 @@ The two examples of the section are least squares approximation by Legendre poly
 $L^2(-1, 1)$ and by trigonometric polynomials in $L^2(0, 2\pi)$. In both cases the orthonormal
 family is complete, so the truncated expansion converges to $u$. The proofs specialize the metric
 projection of `Numlib.Analysis.Normed.Module.BestApprox`, its Hilbert space theory in
-`Numlib.Analysis.InnerProductSpace.Projection.ConvexProjection`, the Hilbert basis of orthogonal
+`Numlib.Analysis.InnerProductSpace.Projection.Convex`, the Hilbert basis of orthogonal
 polynomials in `Numlib.Approximation.OrthogonalPolynomial` and the real trigonometric system of
 `Numlib.Analysis.Fourier.Series.TrigonometricBasis`.
 

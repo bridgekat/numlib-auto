@@ -91,7 +91,7 @@ and §2.2.6, and of [kress1998numerical], §4.
   is not stated here. The two-dimensional five-point Laplacian is the Kronecker sum of two of these
   matrices, in `Numlib.LinearAlgebra.Matrix.KroneckerSum`. The eigenvector matrices of the
   second-difference matrices (DST-II, DCT-I and the discrete Fourier transform) are in
-  `Numlib.Analysis.Fourier.Transform.SineCosineTransform` and
+  `Numlib.Analysis.Fourier.Transform.SineCosine` and
   `Numlib.Analysis.Fourier.Finite.Circulant`.
 -/
 
@@ -1168,7 +1168,7 @@ $\operatorname{tridiag}(-1, 2, -1)$. Its three low-rank modifications in (4.8.8)
 On sine and cosine vectors each of them acts as multiplication by $4 \sin^2(\theta/2)$, up to
 residuals in the first and the last row ([golub2013matrix], Lemma 4.8.3). The angles at which the
 residuals vanish give their eigensystems. Their eigenvector matrices (DST-II, DCT-I and the discrete
-Fourier transform) are in `Numlib.Analysis.Fourier.Transform.SineCosineTransform` and
+Fourier transform) are in `Numlib.Analysis.Fourier.Transform.SineCosine` and
 `Numlib.Analysis.Fourier.Finite.Circulant`.
 -/
 

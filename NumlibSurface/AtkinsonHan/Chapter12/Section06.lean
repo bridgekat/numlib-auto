@@ -21,7 +21,7 @@ the iteration converges. Example 12.6.2 is a test equation with the kernel $k_\g
 whose eigenvalues and eigenfunctions (12.6.44) are known in closed form.
 
 The two-grid iteration and its error operator are the backbone definitions in
-`Numlib.Analysis.IntegralEquations.SecondKind`. The convergence proof uses the collectively compact
+`Numlib.IntegralEquations.SecondKind`. The convergence proof uses the collectively compact
 framework of Section 12.4 (`NumlibSurface.AtkinsonHan.Chapter12.Section04`). The spectrum of
 $k_\gamma$ follows from the Poisson integral formula of Mathlib.
 

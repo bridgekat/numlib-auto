@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Calculus.MultivariateTaylor.Coord
 import Numlib.Analysis.InnerProductSpace.Calculus.HalfNormSqDeriv
-import Numlib.Optimization.Complexity.SlowExample.TRq
-import Numlib.Optimization.Complexity.SlowExample.TRqSaddle
+import Numlib.Optimization.Complexity.SlowExample.TrustRegion
+import Numlib.Optimization.Complexity.SlowExample.TrustRegionSaddle
 import Numlib.Optimization.Constrained.TargetMeritTaylor
 import Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.Plane
-import Numlib.Optimization.ModelBased.HighOrder.TRqCall
+import Numlib.Optimization.ModelBased.HighOrder.TrustRegion.InnerCall
 
 /-!
 # Long runs of TRq on a slowly decaying least-squares function

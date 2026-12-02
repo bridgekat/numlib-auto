@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PlanarStiffness
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.PlanarPolynomialMass
-import Numlib.NumericalAnalysis.FiniteElement.Interpolation.NodalInverse
+import Numlib.FiniteElement.Interpolation.NodalInverse
 
 /-!
 # Elman, Silvester and Wathen, Chapter 1: Higher-order stiffness bounds on planar Poisson meshes

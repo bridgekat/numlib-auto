@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Fourier.Transform.SineCosineTransform
-import Numlib.NumericalAnalysis.FloatingPoint.Program
+import Numlib.Analysis.Fourier.Transform.SineCosine
+import Numlib.FloatingPoint.Program
 import Numlib.LinearAlgebra.Matrix.Special.Displacement
 import NumlibSurface.GolubVanLoan.Chapter01.Section02
 import NumlibSurface.GolubVanLoan.Chapter03.Section02
@@ -28,7 +28,7 @@ cosine transforms give.
 
 The proofs specialize `Numlib.LinearAlgebra.Matrix.Special.Displacement`, which is built on the
 Sylvester operator `Matrix.sylvesterMap` of `Numlib.LinearAlgebra.Matrix.Spectrum.Sylvester`, and
-`Numlib.Analysis.Fourier.Transform.SineCosineTransform`. The existence of the LU factorization comes
+`Numlib.Analysis.Fourier.Transform.SineCosine`. The existence of the LU factorization comes
 from Theorem 3.2.1 (`GolubVanLoan.Chapter03.theorem_3_2_1`), and the spectra of Sylvester operators
 from Lemma 7.1.5 (`GolubVanLoan.Chapter07.lemma_7_1_5`).
 

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.ARqpEDA
+import Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.ExplicitRegularization
 import NumlibSurface.CartisGouldToint.Chapter13.Section01
 
 /-!
@@ -21,8 +21,8 @@ evaluations of TRqEDA by $O(\epsilon_{\min}^{-(q+1)})$, and Theorem 13.3.8 bound
 by $O(\max_j \epsilon_j^{-\pi_j})$, the orders of Section 13.1.
 
 The notation is that of Section 13.1 (`NumlibSurface.CartisGouldToint.Chapter13.Section01`). The
-proofs specialize `Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.TRqEDA` and
-`Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.ARqpEDA`.
+proofs specialize `Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.ExplicitTrustRegion` and
+`Numlib.Optimization.ModelBased.HighOrder.DynamicAccuracy.ExplicitRegularization`.
 
 ## Main definitions
 

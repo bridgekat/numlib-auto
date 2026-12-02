@@ -23,7 +23,7 @@ analysis. The proofs use `Numlib.LinearAlgebra.Matrix.LeastSquares.Weighted`,
 `Numlib.LinearAlgebra.Matrix.LeastSquares.Total`,
 `Numlib.LinearAlgebra.Matrix.LeastSquares.Procrustes`,
 `Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Direct.Updating`. The module imports the section modules and
+`Numlib.NumericalLinearAlgebra.Direct.Updating`. The module imports the section modules and
 declares nothing.
 
 ## Contents

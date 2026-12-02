@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 import Numlib.Analysis.PDE.Elliptic.Spectral
-import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
+import Numlib.Analysis.Sobolev.Boundary.Polygon.Trace
 import Mathlib.MeasureTheory.Integral.Average
 
 /-!

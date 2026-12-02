@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.NumberTheory.Real.Irrational
 import Numlib.Approximation.Quadrature
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.JacobiReconstruction
+import Numlib.NumericalLinearAlgebra.Krylov.JacobiReconstruction
 import Numlib.LinearAlgebra.Matrix.Complexify
 
 /-!

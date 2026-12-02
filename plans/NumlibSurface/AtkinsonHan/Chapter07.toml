@@ -29,7 +29,7 @@ carrying the book's statement and, where it is open, the reason.
   Theorem 7.2.3 and Corollary 7.2.4 are formalized, in `Chapter07/Section02`. Definition 7.2.2 is
   there in two readings, over the two indexings of the derivative in the backbone:
   `Numlib/Analysis/Sobolev/Space` bundles all the derivatives of order `n` into one tensor, and
-  `Numlib/Analysis/Sobolev/MultiIndex` keeps the `∂^α` separate. Both are closed subspaces of an
+  `Numlib/Analysis/Sobolev/WeakDeriv/MultiIndex` keeps the `∂^α` separate. Both are closed subspaces of an
   `ℓ^p` product of `L^p(Ω)` spaces, closed because pairing against a fixed test function is
   continuous on `L^p(Ω)` by Hölder, so Theorem 7.2.3 holds for both. They differ in the *norm*:
   only the multi-index one is the norm the definition displays, and for `k ≥ 2` and `d ≥ 2` only it
@@ -61,7 +61,7 @@ carrying the book's statement and, where it is open, the reason.
 
   The interior density theorem, Meyers–Serrin (Theorem 7.3.1), used to head that list and is now
   **proved**, in the backbone `Numlib/Analysis/Sobolev/Density`, together with Theorem 7.3.4 on the
-  whole space; the mollification theory under them is `Numlib/Analysis/Sobolev/Mollification` and
+  whole space; the mollification theory under them is `Numlib/Analysis/Sobolev/Density/Mollification` and
   `Numlib/Analysis/Convolution/Lp`. Note that it unblocks less than its prominence suggests: within
   this chapter Theorem 7.3.1 is a dependency of Theorem 7.3.2 alone, and what gates chapters 8 to 11
   is the extension operator, the trace and the Deny–Lions equivalences.

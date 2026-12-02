@@ -1,5 +1,5 @@
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SaddleUzawa
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD
+import Numlib.NumericalLinearAlgebra.Stationary.SaddleUzawa
+import Numlib.NumericalLinearAlgebra.Stationary.SPD
 import Numlib.Analysis.Matrix.SpectralNorm
 import Numlib.LinearAlgebra.Matrix.SaddlePoint.Penalty
 
@@ -10,7 +10,7 @@ Section 8 of [benzi2005numerical] studies stationary methods for $Ax+B^Ty=f$, $B
 uses an exact primal solve; Arrow–Hurwicz replaces it by one Richardson step. The penalty method
 approximates the saddle system by a regularized system, while the method of multipliers applies
 Uzawa to an equivalent augmented system. The algebraic proofs use
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SaddleUzawa` and
+`Numlib.NumericalLinearAlgebra.Stationary.SaddleUzawa` and
 `Numlib.LinearAlgebra.Matrix.SaddlePoint.Penalty`.
 
 ## Main definitions

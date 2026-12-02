@@ -10,9 +10,9 @@ applications of §8.8 contribute the cubic Hermite basis (8.64); the exercises c
 
 The backbone behind it: `Numlib/Approximation/Interpolation` (Theorems 8.1–8.2, Property 8.1
 through the Lebesgue lemma of `Numlib/Analysis/Normed/Module/BestApprox`, the piecewise operator
-of §8.3), `Numlib/Approximation/DividedDifference` and the new `Numlib/Approximation/NewtonForm`
-(§8.2), the new `Numlib/Approximation/SobolevInterpolation` (Theorem 8.3),
-`Numlib/Approximation/Hermite` (§8.4), `Numlib/Approximation/{NodalInterpolation, MvPolynomial}`
+of §8.3), `Numlib/Approximation/Interpolation/DividedDifference` and the new `Numlib/Approximation/Interpolation/NewtonForm`
+(§8.2), the new `Numlib/Approximation/Interpolation/Sobolev` (Theorem 8.3),
+`Numlib/Approximation/Interpolation/Hermite` (§8.4), `Numlib/Approximation/{NodalInterpolation, MvPolynomial}`
 (§8.5), and the new `Numlib/Approximation/{Spline, BSpline, Bezier}` (§8.6–8.7). Mathlib supplies
 `Lagrange.interpolate`, `Lagrange.nodal`, `Matrix.det_vandermonde` and `bernsteinPolynomial`.
 

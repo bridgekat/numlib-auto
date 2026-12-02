@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.PDE.Transport.AdvectionDiffusion
+import Numlib.FiniteElement.AdvectionDiffusion
 
 /-!
 # Quarteroni, Sacco and Saleri, Section 12.5: Advection–diffusion equations
@@ -27,7 +27,7 @@ scheme is nodally exact (Remark 12.6). For both choices the stabilized Péclet n
 $\mathrm{Pe}^* = \mathrm{Pe}/(1 + \phi(\mathrm{Pe}))$ is below $1$ for every mesh size, so the
 matrix of the scheme is an M-matrix (Exercise 12.13) and the discrete solution satisfies a maximum
 principle. The viscosity carries over to finite elements (12.84), and Theorem 12.4 gives the
-convergence rates. The proofs specialize `Numlib.Analysis.PDE.Transport.AdvectionDiffusion`.
+convergence rates. The proofs specialize `Numlib.FiniteElement.AdvectionDiffusion`.
 
 ## Main definitions
 

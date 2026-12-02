@@ -12,7 +12,7 @@ Section by section: §4.2 (the Fourier transform) is almost entirely a matter of
 the book's `(2π)^{-d/2} e^{-i x·ξ}` normalisation and Mathlib's `e^{-2πi x·ξ}`; §4.3 (the discrete
 transform) is Mathlib's `ZMod.dft` in matrix clothes plus the radix-2 identity; §4.1 needs the real
 trigonometric system and the Dirichlet kernel, which are the backbone modules
-`Numlib/Analysis/Fourier/TrigonometricBasis` and `.../Dirichlet`; §4.4 needs the Haar system, which
+`Numlib/Analysis/Fourier/Series/TrigonometricBasis` and `.../Dirichlet`; §4.4 needs the Haar system, which
 is elementary but entirely absent from Mathlib and is `Numlib/Analysis/Wavelet/Haar`; §4.5's
 general wavelet construction is the one part of the chapter that is genuinely out of reach, and the
 book states it without proof.

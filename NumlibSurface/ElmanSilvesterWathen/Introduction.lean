@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.VectorField.EuclideanVectorField
+import Numlib.Analysis.Calculus.VectorField.Euclidean
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Numlib.Analysis.Sobolev.Boundary.GaussGreen.TensorFlux
 import Mathlib.Analysis.InnerProductSpace.Laplacian

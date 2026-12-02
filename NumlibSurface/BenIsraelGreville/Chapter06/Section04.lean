@@ -8,7 +8,7 @@ import NumlibSurface.BenIsraelGreville.Chapter01.Section06
 import Numlib.LinearAlgebra.Matrix.OrthogonalTrace
 import Numlib.LinearAlgebra.Matrix.Decomposition.Polar
 import Numlib.LinearAlgebra.Matrix.Decomposition.Schur
-import Numlib.LinearAlgebra.Matrix.GeneralizedInverse.RankStabilization
+import Numlib.LinearAlgebra.GeneralizedInverse.Matrix.RankStabilization
 import Mathlib.Analysis.Normed.Affine.MazurUlam
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Analysis.Normed.Module.Seminorm.Basic

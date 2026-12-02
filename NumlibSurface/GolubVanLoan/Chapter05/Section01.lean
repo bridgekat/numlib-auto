@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Basic.Real.Sign
-import Numlib.NumericalAnalysis.FloatingPoint.Givens
-import Numlib.NumericalAnalysis.FloatingPoint.Program
+import Numlib.FloatingPoint.Givens
+import Numlib.FloatingPoint.Program
 import Numlib.LinearAlgebra.Matrix.OrthogonalTransform.WY
 import NumlibSurface.GolubVanLoan.Chapter01.Section01
 
@@ -30,8 +30,8 @@ restriction of $x$ to the listed indices. Computed data $(\hat v, \hat \beta)$ a
 order $K$ for $x$, with pivot $p$ and target $c$, if they are relative perturbations of order $K$ of
 exact $(v, \beta)$ such that $I - \beta v v^T$ is orthogonal, $(I - \beta v v^T) x = c\, e_p$ and
 $|\beta| v^T v \le 2$. The proofs specialize the backbone modules
-`Numlib.NumericalAnalysis.FloatingPoint.Householder` and
-`Numlib.NumericalAnalysis.FloatingPoint.Givens`, which define the rounding relations of the
+`Numlib.FloatingPoint.Householder` and
+`Numlib.FloatingPoint.Givens`, which define the rounding relations of the
 Householder and Givens computations and bound their errors, and
 `Numlib.LinearAlgebra.Matrix.OrthogonalTransform.WY`.
 
@@ -162,7 +162,7 @@ Householder and Givens computations and bound their errors, and
 * The Givens rotation $G(i, k, \theta)$ of (5.1.7) is
   `GolubVanLoan.Chapter05.givensRotation i k c s`, which is `Matrix.planeRotation i k c (-s)`. The
   backbone's plane rotation has the sign convention of the Jacobi method; the rounding relations of
-  `Numlib.NumericalAnalysis.FloatingPoint.Givens` are stated in the convention of the source.
+  `Numlib.FloatingPoint.Givens` are stated in the convention of the source.
 * A block $A(j{:}m, k{:}n)$ is the full matrix together with the lists of its row and column
   indices, such as `GolubVanLoan.Chapter05.indexFrom m j`. A subvector is the full vector together
   with its list of active indices.
@@ -172,7 +172,7 @@ Householder and Givens computations and bound their errors, and
 
 * Every program is written once, generic in a monad `M` and a rounding hook `rnd : ℝ → M ℝ`, as in
   the algorithm conventions of `NumlibSurface.GolubVanLoan` and
-  `Numlib.NumericalAnalysis.FloatingPoint.Program`. A theorem `…_rounds` says that every run in the
+  `Numlib.FloatingPoint.Program`. A theorem `…_rounds` says that every run in the
   rounding model (`M := SetM`, `rnd := fp.round`) satisfies a rounding relation of the backbone. A
   theorem `…_spec` gives the exact semantics (`M := Id`, `rnd := pure`), read off the bridge at the
   exact model `FloatingPoint.RoundingModel.exact`. A theorem `…_rounding` gives the error bound of

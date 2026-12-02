@@ -3,12 +3,12 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.NumericalAnalysis.Nonlinear.DennisMore
-import Numlib.NumericalAnalysis.Nonlinear.DifferenceJacobian
-import Numlib.NumericalAnalysis.Nonlinear.FixedPoint
-import Numlib.NumericalAnalysis.Nonlinear.Newton
-import Numlib.NumericalAnalysis.Nonlinear.QuasiNewton
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.ConsistentlyOrdered
+import Numlib.Nonlinear.DennisMore
+import Numlib.Nonlinear.DifferenceJacobian
+import Numlib.Nonlinear.FixedPoint
+import Numlib.Nonlinear.Newton
+import Numlib.Nonlinear.QuasiNewton
+import Numlib.NumericalLinearAlgebra.Stationary.ConsistentlyOrdered
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter04.Section01
 
 /-!
@@ -28,11 +28,11 @@ The last part treats the fixed-point iteration $x^{(k+1)} = G(x^{(k)})$ (7.17): 
 (Definition 7.1), the contraction-mapping theorem (Theorem 7.2), local convergence when
 $\rho(J_G(x^*)) < 1$ (Property 7.3), the two iteration functions of Example 7.4, and Newton's method
 as a fixed-point iteration (Remark 7.1). The proofs specialize
-`Numlib.NumericalAnalysis.Nonlinear.Newton`,
-`Numlib.NumericalAnalysis.Nonlinear.DifferenceJacobian`,
-`Numlib.NumericalAnalysis.Nonlinear.QuasiNewton`, `Numlib.NumericalAnalysis.Nonlinear.DennisMore`,
-`Numlib.NumericalAnalysis.Nonlinear.FixedPoint`, and
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Basic` for the inner SOR iteration.
+`Numlib.Nonlinear.Newton`,
+`Numlib.Nonlinear.DifferenceJacobian`,
+`Numlib.Nonlinear.QuasiNewton`, `Numlib.Nonlinear.DennisMore`,
+`Numlib.Nonlinear.FixedPoint`, and
+`Numlib.NumericalLinearAlgebra.Stationary.Basic` for the inner SOR iteration.
 
 ## Main definitions
 

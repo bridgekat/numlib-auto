@@ -77,7 +77,7 @@ same induction as a property of the entries of $L$.
   product.
 * The numerical properties of these factorizations, such as the element growth of the Bunch–Parlett
   method and the Stewart–Todd bound, are in
-  `Numlib.NumericalAnalysis.LinearAlgebra.Direct.SymmetricIndefinite`. The equilibrium (saddle
+  `Numlib.NumericalLinearAlgebra.Direct.SymmetricIndefinite`. The equilibrium (saddle
   point) matrix of [golub2013matrix] §4.4.5 is `Matrix.saddleMatrix` in
   `Numlib.LinearAlgebra.Matrix.Block.SchurComplement`.
 -/

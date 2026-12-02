@@ -21,10 +21,10 @@ SVD (§8.6), and symmetric-definite pencils, the generalized SVD and the quadrat
 (§8.7). The matrices are real, except in §8.7.9. The proofs use
 `Numlib.Analysis.Normed.Operator.Spectrum.MinMax`,
 `Numlib.Analysis.Normed.Operator.Spectrum.Perturbation`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Sturm`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.DivideConquer`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Jacobi`,
+`Numlib.NumericalLinearAlgebra.Eigen.RayleighRitz`,
+`Numlib.NumericalLinearAlgebra.Eigen.Sturm`,
+`Numlib.NumericalLinearAlgebra.Eigen.DivideConquer`,
+`Numlib.NumericalLinearAlgebra.Eigen.Jacobi`,
 `Numlib.LinearAlgebra.Eigenspace.SymmetricPencil` and
 `Numlib.Analysis.InnerProductSpace.Spectrum.SingularValues`, among others. The module imports the
 section modules and declares nothing.

@@ -2,15 +2,15 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Substitution
-import Numlib.NumericalAnalysis.FloatingPoint.Stationary
+import Numlib.NumericalLinearAlgebra.Direct.Substitution
+import Numlib.FloatingPoint.Stationary
 import Numlib.LinearAlgebra.Matrix.HermitianPart
 import Numlib.LinearAlgebra.Matrix.PosDef
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Block
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.ConsistentlyOrdered
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.DiagDominant
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Sweep
+import Numlib.NumericalLinearAlgebra.Stationary.Block
+import Numlib.NumericalLinearAlgebra.Stationary.ConsistentlyOrdered
+import Numlib.NumericalLinearAlgebra.Stationary.DiagDominant
+import Numlib.NumericalLinearAlgebra.Stationary.SPD
+import Numlib.NumericalLinearAlgebra.Stationary.Sweep
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter04.Section01
 
 /-!
@@ -31,14 +31,14 @@ relaxation parameter), and Kahan's bound $\rho(B(\omega)) \ge |\omega - 1|$ (The
 Theorem 4.3 to block Jacobi, and Section 4.2.6 treats the symmetric Gauss–Seidel and SSOR methods.
 
 The proofs specialize the backbone modules
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting` (splittings $A = P - N$ and the
+`Numlib.NumericalLinearAlgebra.Stationary.Splitting` (splittings $A = P - N$ and the
 Jacobi, JOR, Gauss–Seidel, SOR and SSOR splittings),
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Sweep` (the componentwise sweeps and their
-identification with the splitting steps), `Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD`
+`Numlib.NumericalLinearAlgebra.Stationary.Sweep` (the componentwise sweeps and their
+identification with the splitting steps), `Numlib.NumericalLinearAlgebra.Stationary.SPD`
 (the Householder–John theorem, the energy-norm theory for symmetric positive definite matrices, and
-Kahan's bound), `Numlib.NumericalAnalysis.LinearAlgebra.Stationary.DiagDominant` (strict diagonal
-dominance), `Numlib.NumericalAnalysis.LinearAlgebra.Stationary.ConsistentlyOrdered` (Young's theory
-of SOR) and `Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Block` (block Jacobi).
+Kahan's bound), `Numlib.NumericalLinearAlgebra.Stationary.DiagDominant` (strict diagonal
+dominance), `Numlib.NumericalLinearAlgebra.Stationary.ConsistentlyOrdered` (Young's theory
+of SOR) and `Numlib.NumericalLinearAlgebra.Stationary.Block` (block Jacobi).
 
 ## Main definitions
 

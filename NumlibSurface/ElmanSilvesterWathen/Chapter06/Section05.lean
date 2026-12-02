@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section04
 import Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz
-import Numlib.Analysis.PDE.Transport.AdvectionDiffusion
+import Numlib.FiniteElement.AdvectionDiffusion
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 

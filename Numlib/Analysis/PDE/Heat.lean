@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.PDE.Bochner.SpaceTime
+import Numlib.Analysis.Sobolev.Bochner.SpaceTime
 import Numlib.Analysis.PDE.DirichletLaplacian
 import Numlib.Analysis.PDE.Elliptic.Spectral
 
@@ -103,8 +103,8 @@ $u$.
   $D(A^\ell)$ with a subspace of $H^{2\ell}(\Omega)$ (Theorem 9.25,
   `dirichletLaplacian.powDomainToSobolevL`). That identification gives
   $u \in C^k((0, \infty); H^{2\ell}(\Omega))$ and, with the space–time results of
-  `Numlib.Analysis.PDE.Bochner.SpaceTime`, $u \in C^\infty(\overline{\Omega} \times [\varepsilon,
-  \infty))$.
+  `Numlib.Analysis.Sobolev.Bochner.SpaceTime`, $u \in C^\infty(\overline{\Omega} \times
+  [\varepsilon, \infty))$.
 * A curve $u : \mathbb{R} \to L^2(\Omega)$ is in $C^k(s; V)$ for a space $V$ that maps continuously
   into $L^2(\Omega)$, such as $H^m(\Omega)$, when it factors on $s$ through a curve of class $C^k$
   into $V$ (`Bochner.ContDiffOnThrough`). The class $L^2(s; V)$ is `Bochner.MemLpThrough` in the

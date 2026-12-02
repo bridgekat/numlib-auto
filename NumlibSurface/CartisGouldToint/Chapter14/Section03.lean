@@ -9,18 +9,18 @@ import Numlib.Optimization.Constrained.TwoPhase
 import Numlib.Optimization.Optimality.CurveConditions
 import NumlibSurface.CartisGouldToint.Chapter07.Section02
 import NumlibSurface.CartisGouldToint.Chapter14.Section02
-import Numlib.Optimization.ModelBased.HighOrder.ARqpCCall
+import Numlib.Optimization.ModelBased.HighOrder.CompositeRegularization.InnerCall
 import Numlib.Optimization.Constrained.TargetMeritTaylor
 import Numlib.Analysis.Calculus.MultivariateTaylor.Coord
-import Numlib.Optimization.Complexity.SlowExample.TRq
+import Numlib.Optimization.Complexity.SlowExample.TrustRegion
 import Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.Interval
 import Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.Drift
 import Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.BoxBadIter
-import Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.BoxARqp
+import Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.BoxRegularization
 import Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.Rectangle
-import Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.SlowDecayTwoPhase
-import Numlib.Optimization.Constrained.TwoPhase.HighOrder.TRqCalls
-import Numlib.Optimization.Constrained.TwoPhase.HighOrder.ARqpCalls
+import Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.SlowDecayRun
+import Numlib.Optimization.Constrained.TwoPhase.HighOrder.TrustRegionCalls
+import Numlib.Optimization.Constrained.TwoPhase.HighOrder.RegularizationCalls
 import Numlib.Optimization.Constrained.TwoPhase.HighOrder.OrderBounds
 
 /-!
@@ -48,7 +48,7 @@ the runs that refute printed statements are the backbone examples
 `Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.Interval`,
 `Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.Drift`,
 `Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.BoxBadIter`,
-`Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.BoxARqp`,
+`Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.BoxRegularization`,
 `Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.Rectangle` and
 `Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.SlowDecay`.
 
@@ -172,8 +172,9 @@ the runs that refute printed statements are the backbone examples
   arguments of Lemma 14.3.8 and Theorem 14.3.9 are backbone theorems on these structures.
 * INNER = ARqp-SC is ARqpC-SC (`CartisGouldToint.Chapter14.algorithm_14_1_1`) with
   $c = 0 : \mathbb{R}^n \to \mathbb{R}^0$ and $h = 0$. Its calls, costs and contracts are the
-  backbone `Numlib.Optimization.ModelBased.HighOrder.ARqpCCall`. A trust-region INNER uses the
-  backbone analysis `Numlib.Optimization.ModelBased.HighOrder.TRqCall`. Phase-2 runs whose calls are
+  backbone `Numlib.Optimization.ModelBased.HighOrder.CompositeRegularization.InnerCall`. A
+  trust-region INNER uses the backbone analysis
+  `Numlib.Optimization.ModelBased.HighOrder.TrustRegion.InnerCall`. Phase-2 runs whose calls are
   runs of these methods are `Constrained.HighOrderTargetSeq.IsARqpCalls`,
   `Constrained.HighOrderTargetSeq.IsARqpUnitCalls` and `Constrained.HighOrderTargetSeq.IsTRqCalls`.
 * The bounds are stated with constants chosen before the tolerances, not in $O(\cdot)$ form.
@@ -1942,8 +1943,8 @@ The counterexamples below, and those of `CartisGouldToint.Chapter14.theorem_14_3
 examples `Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.Interval`,
 `Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.Drift`,
 `Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.BoxBadIter` and
-`Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.BoxARqp`. They enter Phase 2 at once
-from a point $x_0$ with $\|c(x_0)\| \le \theta \epsilon_0$.
+`Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.BoxRegularization`. They enter Phase 2
+at once from a point $x_0$ with $\|c(x_0)\| \le \theta \epsilon_0$.
 -/
 
 /-- A Phase-2 run of TPqp-GC from $x_0$ (so $x_0 \in X$ and $\|c(x_0)\| \le \theta \epsilon_0$) is a
@@ -2499,8 +2500,8 @@ section ARqpSCCalls
 
 INNER = ARqp-SC is the backbone ARqpC run with $c = 0$ and $h = 0$ (`Optimization.IsARqpCRun`,
 `Optimization.IsARqpCRun.isARqpRun_zero`), with the calls and contracts of
-`Numlib.Optimization.ModelBased.HighOrder.ARqpCCall`. Here the codomain of $c = 0$ is
-$\mathbb{R}^0$.
+`Numlib.Optimization.ModelBased.HighOrder.CompositeRegularization.InnerCall`. Here the codomain of
+$c = 0$ is $\mathbb{R}^0$.
 -/
 
 /-- The zero constraint map $\mathbb{R}^n \to \mathbb{R}^0$. ARqpC-SC with $c = 0$ and $h = 0$ is
@@ -5272,7 +5273,7 @@ and the existence of such runs are the backbone results
 `Constrained.IsHighOrderTargetRun.isInnerTestContract_of_isTRqCalls`,
 `Constrained.IsHighOrderTargetRun.call_tol` and
 `Constrained.exists_isHighOrderTargetRun_isTRqCalls`
-(`Numlib.Optimization.Constrained.TwoPhase.HighOrder.TRqCalls`). -/
+(`Numlib.Optimization.Constrained.TwoPhase.HighOrder.TrustRegionCalls`). -/
 
 /-- **Algorithm 14.3.2** of [cartis2022evaluation], Step 1, with an INNER of trust-region type: the
 INNER calls $\mathrm{INNER}(\mu(\cdot, t_k), X, q, x_k, \beta \|r(x_k, t_k)\| \epsilon)$ of
@@ -6156,7 +6157,7 @@ The fixed problems of `CartisGouldToint.Chapter14.theorem_14_3_9_trq_printed_fal
 $c(v) = (1, v_1^{-1/8}, v_2)$ or $c_2(v) = (v_1^{-1/8}, v_2)$ on $X = \{v \mid v_1 \ge 1\}$. These
 problems and the long TRq runs on them are in
 `Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.SlowDecay` and
-`Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.SlowDecayTwoPhase`. This part checks
+`Numlib.Optimization.Constrained.TwoPhase.HighOrder.Examples.SlowDecayRun`. This part checks
 the assumptions of Theorem 14.3.9 and uses the examples to refute the alternative exponent $j + 1$
 for TRq-SC. The original (14.2.12) specifies $q + 1$.
 -/

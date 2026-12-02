@@ -10,11 +10,11 @@ import Numlib.LinearAlgebra.Matrix.Complexify
 import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
 import Numlib.LinearAlgebra.Matrix.Special.MMatrix
 import Numlib.LinearAlgebra.Sparse.Pattern
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.ConsistentlyOrdered
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.DiagDominant
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.RegularSplitting
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting
+import Numlib.NumericalLinearAlgebra.Stationary.ConsistentlyOrdered
+import Numlib.NumericalLinearAlgebra.Stationary.DiagDominant
+import Numlib.NumericalLinearAlgebra.Stationary.RegularSplitting
+import Numlib.NumericalLinearAlgebra.Stationary.SPD
+import Numlib.NumericalLinearAlgebra.Stationary.Splitting
 import NumlibSurface.SaadSparse.Chapter01.Section08
 import NumlibSurface.SaadSparse.Chapter01.Section13
 import NumlibSurface.SaadSparse.Chapter04.Section01
@@ -39,10 +39,10 @@ definite $A$ (Theorem 4.10), treats Property A, consistent orderings and T-matri
 4.11 and 4.13, Propositions 4.12, 4.14 and 4.15), the relation between the eigenvalues of the SOR
 and Jacobi iteration matrices (Theorem 4.16), and the optimal relaxation parameter (4.47). The
 proofs specialize `Numlib.LinearAlgebra.Matrix.Complexify`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.DiagDominant`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.RegularSplitting`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.SPD` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.ConsistentlyOrdered`.
+`Numlib.NumericalLinearAlgebra.Stationary.DiagDominant`,
+`Numlib.NumericalLinearAlgebra.Stationary.RegularSplitting`,
+`Numlib.NumericalLinearAlgebra.Stationary.SPD` and
+`Numlib.NumericalLinearAlgebra.Stationary.ConsistentlyOrdered`.
 
 ## Main definitions
 

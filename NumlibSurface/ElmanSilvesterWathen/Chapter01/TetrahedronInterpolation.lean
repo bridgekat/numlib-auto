@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Sobolev.Extension.TetrahedronExtension
-import Numlib.NumericalAnalysis.FiniteElement.Interpolation
-import Numlib.NumericalAnalysis.FiniteElement.Lagrange.SimplexLagrange
+import Numlib.Analysis.Sobolev.Extension.Tetrahedron
+import Numlib.FiniteElement.Interpolation
+import Numlib.FiniteElement.Lagrange.Simplex
 
 /-!
 # Elman, Silvester and Wathen, Chapter 1: Linear and quadratic interpolation on affine tetrahedra

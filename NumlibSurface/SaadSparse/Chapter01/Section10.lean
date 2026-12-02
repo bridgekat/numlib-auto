@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Matrix.Special.MMatrix
 import Numlib.LinearAlgebra.Matrix.Spectrum.PerronFrobenius
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting
+import Numlib.NumericalLinearAlgebra.Stationary.Splitting
 import NumlibSurface.SaadSparse.Common
 
 /-!
@@ -27,7 +27,7 @@ when its entries increase and its off-diagonal entries stay nonpositive. The pro
 backbone modules `Numlib.LinearAlgebra.Matrix.Order`,
 `Numlib.LinearAlgebra.Matrix.Spectrum.PerronFrobenius`,
 `Numlib.LinearAlgebra.Matrix.Special.MMatrix` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting`.
+`Numlib.NumericalLinearAlgebra.Stationary.Splitting`.
 
 ## Main definitions
 
@@ -87,7 +87,7 @@ backbone modules `Numlib.LinearAlgebra.Matrix.Order`,
   adds the positivity of $\rho(A)$ for $n \ge 2$, which the book does not state.
 * Theorems 1.31–1.33 write the Jacobi iteration matrix out as $I - D^{-1} A$.
   `SaadSparse.Chapter01.theorem_1_31_jacobi` identifies it with the iteration operator of the Jacobi
-  splitting of `Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting`, which is the form that
+  splitting of `Numlib.NumericalLinearAlgebra.Stationary.Splitting`, which is the form that
   §4.1 uses.
 
 ## Deviations from the source
@@ -413,7 +413,7 @@ theorem theorem_1_31 (hd : ∀ i, 0 < A i i) (hoff : ∀ i j, i ≠ j → A i j 
 /-- **Theorem 1.31** of [saad2003iterative], the Jacobi splitting. Let
 $A \in \mathbb{R}^{n \times n}$ have a nonsingular diagonal part $D$. Then the iteration
 operator of the Jacobi splitting $A = D - (E + F)$ of
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting` is $I - D^{-1} A$, the matrix of
+`Numlib.NumericalLinearAlgebra.Stationary.Splitting` is $I - D^{-1} A$, the matrix of
 Theorem 1.31.
 
 This is the form that §4.1 uses. With `Matrix.jacobiSplitting_iterationOperator`, it makes the

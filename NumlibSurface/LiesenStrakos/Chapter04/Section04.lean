@@ -6,7 +6,7 @@ import NumlibSurface.LiesenStrakos.Chapter04.Section03
 
 Section 4.4 of [liesen2013krylov] proves that a degree-$s$ polynomial adjoint yields Arnoldi
 recurrences of length at most $s+2$. For starts of grade at least $s+2$, this upper bound is sharp.
-The bandwidth arguments are in `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.ShortRecurrence`.
+The bandwidth arguments are in `Numlib.NumericalLinearAlgebra.Krylov.ShortRecurrence`.
 
 ## Main definitions
 

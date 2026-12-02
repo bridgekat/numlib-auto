@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.LinearAlgebra.Lagrange
-import Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc
+import Numlib.Analysis.Calculus.ContDiff.MapIcc
 import Numlib.Approximation.Quadrature
 
 /-!
@@ -26,7 +26,7 @@ $\mathbb{P}_d$ for a target functional `L` is `Quadrature.IsExactOn L w x d`, an
 `Quadrature.IsInterpolatory L w x`. The two facts above are the two directions of
 `Quadrature.isInterpolatory_iff_isExactOn`. The target functional here is the integral over
 $[a, b]$, `ContinuousMap.integralIccCLM hab b` of
-`Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc`.
+`Numlib.Analysis.Calculus.ContDiff.MapIcc`.
 
 ## Main definitions
 

@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Data.Fin.Sum
-import Numlib.NumericalAnalysis.FloatingPoint.LU
+import Numlib.FloatingPoint.LU
 import NumlibSurface.GolubVanLoan.Chapter03.Section01
 
 /-!
@@ -20,7 +20,7 @@ $k = 1, \dots, n-1$, that it is then unique, and that $\det A = u_{11} \cdots u_
 
 The module defines the outer product LU (Algorithm 3.2.1) and the gaxpy LU (Algorithm 3.2.2) as
 programs, with rounding bridges into the relation `FloatingPoint.RoundsLU` of
-`Numlib.NumericalAnalysis.FloatingPoint.LU` and exact specifications. It also treats the rounding of
+`Numlib.FloatingPoint.LU` and exact specifications. It also treats the rounding of
 one Gauss transformation (§3.2.3), the rectangular LU factorization and its outer product algorithm
 (§3.2.10, (3.2.8)), the block factorization through the Schur complement (3.2.9), and the recursive
 and nonrecursive block LU Algorithms 3.2.3 and 3.2.4. The exact statements specialize the backbone

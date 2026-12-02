@@ -5,10 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section01
 import Mathlib.MeasureTheory.Function.Holder
-import Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain
+import Numlib.Analysis.Sobolev.Embedding.Domain
 import Numlib.Analysis.Sobolev.Compactness
 import Numlib.Analysis.Normed.Operator.Compact.Banach
-import Numlib.NumericalAnalysis.Nonlinear.Newton
+import Numlib.Nonlinear.Newton
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
 /-!

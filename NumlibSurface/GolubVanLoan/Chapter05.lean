@@ -27,9 +27,9 @@ formalized with the constants of the relational rounding model in place of $O(u)
 `Numlib.LinearAlgebra.Matrix.OrthogonalTransform.WY`,
 `Numlib.LinearAlgebra.Matrix.Special.Bidiagonal`, `Numlib.LinearAlgebra.Matrix.Rank.RankRevealing`,
 `Numlib.LinearAlgebra.Matrix.Decomposition.CompleteOrthogonal`,
-`Numlib.NumericalAnalysis.Conditioning.LeastSquares`,
-`Numlib.NumericalAnalysis.FloatingPoint.Householder` and
-`Numlib.NumericalAnalysis.FloatingPoint.Givens`. The module imports the section modules and declares
+`Numlib.Conditioning.LeastSquares`,
+`Numlib.FloatingPoint.Householder` and
+`Numlib.FloatingPoint.Givens`. The module imports the section modules and declares
 nothing.
 
 ## Contents

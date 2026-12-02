@@ -2,10 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CR
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Monotonicity
+import Numlib.NumericalLinearAlgebra.Krylov.CG
+import Numlib.NumericalLinearAlgebra.Krylov.ConjugateResidual
+import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
+import Numlib.NumericalLinearAlgebra.Krylov.Monotonicity
 import NumlibSurface.FongSaunders.Section02
 
 /-!
@@ -24,7 +24,7 @@ perturbations (3.2)–(3.3), the stopping rule (3.4), the norms (3.5)–(3.6) of
 perturbations, the remark of Section 3.2 that $\phi_k$ decreases for CG and MINRES, and Theorem 3.1:
 for MINRES, and hence for CR, the relative backward errors $\|E_k\| / \|A\|$ and $\|f_k\| / \|b\|$
 decrease monotonically. The monotonicity results specialize
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Monotonicity`, through Theorem 2.3 in
+`Numlib.NumericalLinearAlgebra.Krylov.Monotonicity`, through Theorem 2.3 in
 `NumlibSurface.FongSaunders.Section02`.
 
 ## Main definitions
@@ -71,7 +71,7 @@ decrease monotonically. The monotonicity results specialize
   $t / 0 = 0$. The definitions of $\xi_k$, $\phi_k$ and $E_k$ are also divisions: each is $0$ when
   its denominator is $0$, and in particular $E_k = 0$ for $x_k = 0$.
 * The backbone proves the Rigal–Gaches theorem in
-  `Numlib.NumericalAnalysis.Conditioning.LinearSystem` for the operator norm. The surface proves it
+  `Numlib.Conditioning.LinearSystem` for the operator norm. The surface proves it
   again for the Frobenius norm.
 
 ## Deviations from the source
@@ -107,7 +107,7 @@ variable {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} {b : Vec n} {α β : ℝ}
 /-!
 ### Linearity of the product in the matrix, and two facts on the Frobenius norm
 
-The backbone module `Numlib.NumericalAnalysis.Conditioning.LinearSystem` proves the Rigal–Gaches
+The backbone module `Numlib.Conditioning.LinearSystem` proves the Rigal–Gaches
 theorem with the
 operator norm. The paper uses the Frobenius norm, so this module proves again the two norm facts
 that the argument needs. The rest of the argument is the same computation.

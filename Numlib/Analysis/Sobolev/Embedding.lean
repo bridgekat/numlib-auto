@@ -38,7 +38,7 @@ $W^{m,p}(\mathbb{R}^N) \subset C^k(\mathbb{R}^N)$ for $k + N/p < m$, with the de
 $k$ Hölder continuous. The local form gives a $C^k$ representative on $\Omega$ for every function of
 $W^{m,p}_{\mathrm{loc}}(\Omega)$. Remark 13 gives $W^{N,1}(\mathbb{R}^N) \subset
 L^\infty(\mathbb{R}^N)$. The versions on domains are in
-`Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain`, the compact embeddings (Theorem 9.16) are in
+`Numlib.Analysis.Sobolev.Embedding.Domain`, the compact embeddings (Theorem 9.16) are in
 `Numlib.Analysis.Sobolev.Compactness`, and the one-dimensional theory is in
 `Numlib.Analysis.Sobolev.Interval.Embedding`.
 

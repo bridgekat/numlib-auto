@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Chebyshev
-import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Polynomial
-import Numlib.RingTheory.Polynomial.KernelPolynomial
+import Numlib.NumericalLinearAlgebra.Preconditioner.Chebyshev
+import Numlib.NumericalLinearAlgebra.Preconditioner.Polynomial
+import Numlib.RingTheory.Polynomial.Kernel
 import NumlibSurface.SaadSparse.Common
 
 /-!
@@ -27,9 +27,9 @@ $1 - \lambda s(\lambda)$ instead, and the kernel polynomial (12.12) of an orthon
 minimizer.
 
 The section has no numbered result, so the declarations are named for the displayed equations. The
-proofs specialize `Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Polynomial`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Chebyshev` and
-`Numlib.RingTheory.Polynomial.KernelPolynomial`. The surface adds the real-matrix reading and the
+proofs specialize `Numlib.NumericalLinearAlgebra.Preconditioner.Polynomial`,
+`Numlib.NumericalLinearAlgebra.Preconditioner.Chebyshev` and
+`Numlib.RingTheory.Polynomial.Kernel`. The surface adds the real-matrix reading and the
 identification of the residual polynomial $T_k$ with `Polynomial.Chebyshev.shifted k α β 0`
 (`SaadSparse.Chapter12.T_k_eq_shifted`), where this chapter meets the Chebyshev min–max theorem of
 Section 6.11.
@@ -447,7 +447,7 @@ $\beta$. The weighted form on the real polynomials is the bilinear form
 $$\langle p, q \rangle_w = \int_\alpha^\beta p(\lambda) q(\lambda) w(\lambda) \, d\lambda.$$
 
 The form is a `LinearMap.BilinForm`, the shape of the statements of
-`Numlib.RingTheory.Polynomial.KernelPolynomial`. Bilinearity needs only that $w$ is integrable
+`Numlib.RingTheory.Polynomial.Kernel`. Bilinearity needs only that $w$ is integrable
 over the interval. The nonnegativity of $w$ is needed only where the form must be positive
 semidefinite (`SaadSparse.Chapter12.bilinFormOfWeight_le`).
 

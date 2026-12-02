@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.TwoGrid
+import Numlib.NumericalLinearAlgebra.Multigrid.TwoGrid
 import NumlibSurface.SaadSparse.Chapter13.Section04
 
 /-!
@@ -18,7 +18,7 @@ $\mathcal{T}_h = \operatorname{Ran}(T_h^H)$ is its $A_h$-orthogonal complement, 
 is their direct sum. Theorem 13.3 says that one coarse-grid correction followed by one smoothing
 step contracts the $A_h$-norm of the error by the factor $\sqrt{1 - \alpha/\beta}$.
 
-The proofs specialize `Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.TwoGrid`, whose hypotheses
+The proofs specialize `Numlib.NumericalLinearAlgebra.Multigrid.TwoGrid`, whose hypotheses
 `Multigrid.IsSmootherWith` and `Multigrid.IsApproximationWith` are (13.62) and (13.63) for an
 abstract dual pair of seminorms. This module adds the concrete pair of the book,
 $\|x\|_D = (Dx, x)^{1/2}$ and $\|y\|_{D^{-1}} = (D^{-1}y, y)^{1/2}$ with

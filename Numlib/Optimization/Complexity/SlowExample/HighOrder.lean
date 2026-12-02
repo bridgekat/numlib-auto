@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Numlib.Approximation.Spline.HermiteSpline
+import Numlib.Approximation.Spline.Hermite
 import Numlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Numlib.Optimization.Optimality.Approximate
 import Numlib.Optimization.ModelBased.TaylorModel

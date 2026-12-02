@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section02
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CG
+import Numlib.NumericalLinearAlgebra.Krylov.Singular
+import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG
 
 /-!
 # Elman, Silvester and Wathen, Section 2.3: Singular systems are not a problem

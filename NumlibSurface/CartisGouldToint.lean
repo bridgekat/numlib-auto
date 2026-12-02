@@ -33,7 +33,8 @@ Chapters 2–11), Part II (evaluation complexity for higher-order optimality, Ch
 Appendices A and B; Part III ("Conclusions and perspectives") has no numbered items. Each module
 states the results of the book in the terms of the book and proves them from Mathlib and the
 backbone, mainly the optimization modules: the generic trust-region and adaptive-regularization runs
-(`Numlib.Optimization.ModelBased.TRRun`, `Numlib.Optimization.ModelBased.ARRun`,
+(`Numlib.Optimization.ModelBased.TrustRegionRun`,
+`Numlib.Optimization.ModelBased.AdaptiveRegularizationRun`,
 `Numlib.Optimization.ModelBased.HighOrder`), evaluation counting
 (`Numlib.Optimization.Complexity.Basic`), Taylor models
 (`Numlib.Optimization.ModelBased.TaylorModel`), criticality measures

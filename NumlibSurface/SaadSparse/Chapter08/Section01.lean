@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.CStarAlgebra.Matrix
-import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic
+import Numlib.NumericalLinearAlgebra.Projection.Basic
 import NumlibSurface.SaadSparse.Chapter01.Section13
 import NumlibSurface.SaadSparse.Common
 
@@ -19,7 +19,7 @@ normal equations of the second kind, $A A^H u = b$ (8.3), solve $Ax = b$ through
 this $x$ is the solution of least norm, which is (8.4), $\min_u \|x_* - A^H u\|_2$. The module also
 states the augmented system (8.5) and the identity (8.8), $\kappa_2(A^H A) = \kappa_2(A)^2$, which
 is the reason of the chapter for preferring methods that never form the normal equations. The proofs
-use the projection specifications of `Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic` and
+use the projection specifications of `Numlib.NumericalLinearAlgebra.Projection.Basic` and
 the condition number of `Numlib.Analysis.Matrix.OperatorNorm`.
 
 ## Main results

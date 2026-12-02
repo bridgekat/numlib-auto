@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Coercive
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CR
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalLinearAlgebra.Krylov.ConjugateResidual
+import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
+import Numlib.NumericalLinearAlgebra.Krylov.Subspace
 import NumlibSurface.SaadSparse.Chapter06.Section05
 import NumlibSurface.SaadSparse.Chapter06.Section07
 
@@ -25,7 +25,7 @@ orthogonal, and $x_j$ minimizes $\|b - Ax\|_2$ over $x_0 + \mathcal{K}_j(A, r_0)
 computes the same approximation as GMRES (Algorithm 6.9). For a symmetric, possibly indefinite $A$
 the minimal-residual property holds as long as the algorithm does not divide by zero.
 
-The proofs specialize the backbone module `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CR`:
+The proofs specialize the backbone module `Numlib.NumericalLinearAlgebra.Krylov.ConjugateResidual`:
 Algorithm 6.20 is the backbone recurrence `CR.iterate` (`SaadSparse.Chapter06.cr_eq_CR`). The GMRES
 approximation is that of `NumlibSurface.SaadSparse.Chapter06.Section05`.
 

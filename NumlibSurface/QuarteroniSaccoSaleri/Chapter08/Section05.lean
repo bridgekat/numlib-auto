@@ -6,9 +6,10 @@ import Mathlib.LinearAlgebra.Basis.Fin
 import Mathlib.LinearAlgebra.Determinant
 import Numlib.Analysis.Calculus.Deriv.TaylorSegment
 import Numlib.Approximation.Polynomial.MvPolynomial
-import Numlib.Approximation.Interpolation.NodalInterpolation
+import Numlib.Approximation.Interpolation.Nodal
 import Numlib.Approximation.Interpolation.Unisolvent
-import Numlib.Geometry.Triangulation
+import Numlib.FiniteElement.Interpolation.Triangulation
+import Numlib.Geometry.Euclidean.Triangulation
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter08.Section01
 
 /-!
@@ -28,14 +29,14 @@ error bound $\|f - \Pi_T^k f\|_{\infty,T} \le C h_T^{k+1} \|f^{(k+1)}\|_{\infty,
 piecewise interpolant $\Pi_h^k f$ on a triangulation with mesh size $h$ satisfies the global bound
 $\|f - \Pi_h^k f\|_{\infty,\Omega} \le C h^{k+1} \|f^{(k+1)}\|_{\infty,\Omega}$ (8.40).
 
-The algebra comes from the backbone modules `Numlib.Approximation.Interpolation.NodalInterpolation`
+The algebra comes from the backbone modules `Numlib.Approximation.Interpolation.Nodal`
 (the nodal interpolation operator `Approximation.nodalInterp`, the nodal bases
 `Approximation.IsNodalBasis`, and the change of variables `Approximation.nodalInterp_comp`),
 `Numlib.Approximation.Interpolation.Unisolvent` (`Approximation.IsUnisolvent`) and
 `Numlib.Approximation.Polynomial.MvPolynomial` (`Approximation.mvPolyLE` and
 `Approximation.finrank_mvPolyLE`). The analysis behind (8.39) is Taylor's theorem along a segment
 with the Lagrange bound, from `Numlib.Analysis.Calculus.Deriv.TaylorSegment`. The triangulations of
-(8.40) are `Triangulation` of `Numlib.Geometry.Triangulation`.
+(8.40) are `Triangulation` of `Numlib.Geometry.Euclidean.Triangulation`.
 
 ## Main definitions
 
@@ -109,7 +110,7 @@ bound (8.40) is (8.39) on the element that contains the point.
   `Triangulation.globalInterp`, and its restriction to an element is the element interpolant
   `Triangulation.localInterp`.
 * The space $\mathbb{P}_k^c(\Omega)$ of (8.36) is `Triangulation.polySpace` of
-  `Numlib.Analysis.Sobolev.Domain.Triangulation`.
+  `Numlib.FiniteElement.Conforming.Triangulation`.
 
 ## Deviations from the source
 

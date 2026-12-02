@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.Calculus.Deriv.Abs
 import Numlib.Analysis.Sobolev.Density.Mollification
 import Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex
-import Numlib.Analysis.Sobolev.Domain.Triangulation
+import Numlib.FiniteElement.Conforming.Triangulation
 
 /-!
 # Atkinson and Han, Section 7.1: Weak derivatives
@@ -25,7 +25,7 @@ piecewise derivative as weak derivative (Example 7.1.8). Example 7.1.9 treats pi
 functions on a triangulated plane domain.
 
 The proofs specialize `Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex`,
-`Numlib.Analysis.Sobolev.Density.Mollification` and `Numlib.Analysis.Sobolev.Domain.Triangulation`.
+`Numlib.Analysis.Sobolev.Density.Mollification` and `Numlib.FiniteElement.Conforming.Triangulation`.
 
 ## Main definitions
 

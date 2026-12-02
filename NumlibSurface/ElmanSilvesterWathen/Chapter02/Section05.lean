@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Exp
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
-import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ModelProblem
-import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ResidualCycle
-import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.TwoGrid
-import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.FullMultigrid
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.Polynomial
+import Numlib.NumericalLinearAlgebra.Multigrid.ModelProblem
+import Numlib.NumericalLinearAlgebra.Multigrid.ResidualCycle
+import Numlib.NumericalLinearAlgebra.Multigrid.TwoGrid
+import Numlib.NumericalLinearAlgebra.Multigrid.FullMultigrid
+import Numlib.NumericalLinearAlgebra.Krylov.Convergence.Polynomial
 import Numlib.LinearAlgebra.Matrix.KroneckerSum
 import Numlib.LinearAlgebra.Matrix.Special.MMatrix
 

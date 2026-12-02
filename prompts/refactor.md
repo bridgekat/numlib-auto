@@ -1,6 +1,6 @@
 # Refactoring
 
-Before refactoring, read [`main.md`](main.md) and [`README.md`](../README.md) for shared rules and the layer architecture.
+Before refactoring, read [`main.md`](main.md) and [`README.md`](../README.md) for shared rules and the layer architecture, and [`generated/modules.md`](generated/modules.md) for the module hierarchy.
 
 The user can prompt an agent to refactor a formalization. In such cases, the agent should:
 

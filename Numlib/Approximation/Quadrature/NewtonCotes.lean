@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc
+import Numlib.Analysis.Calculus.ContDiff.MapIcc
 import Numlib.Analysis.Calculus.Deriv.RootMultiplicity
-import Numlib.Approximation.Quadrature.CompositeQuadrature
+import Numlib.Approximation.Quadrature.Composite
 import Numlib.Approximation.Interpolation.NewtonForm
 import Numlib.MeasureTheory.Integral.IntervalIntegral
 import Numlib.Topology.Order.IntermediateValue
@@ -135,7 +135,7 @@ kernel has the wrong sign would contradict the sign of the error.
   `Quadrature.isExactOn_closedNewtonCotes` and `Quadrature.isInterpolatory_closedNewtonCotes`
   restate the closed rule in the vocabulary of `Numlib.Approximation.Quadrature`, on $C([a, b])$
   with the functional `ContinuousMap.integralIccCLM`. `Quadrature.midpointSum` follows the style of
-  `Quadrature.trapezoidSum` of `Numlib.Approximation.Quadrature.CompositeQuadrature`.
+  `Quadrature.trapezoidSum` of `Numlib.Approximation.Quadrature.Composite`.
 * `Quadrature.closedNewtonCotes` is meaningful for $n \ge 1$. For $n = 0$ it has the value $0$,
   because Lean gives $(b - a)/0 = 0$.
 * The constants $M_n$, $K_n$, $\tilde M_n$ and $\tilde K_n$ correspond to (9.19) and (9.20) of

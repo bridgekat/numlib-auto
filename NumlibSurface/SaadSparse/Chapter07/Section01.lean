@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.InnerProductSpace.Projection.ObliqueProjection
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos
+import Numlib.Analysis.InnerProductSpace.Projection.Oblique
+import Numlib.NumericalLinearAlgebra.Krylov.BiLanczos
 import NumlibSurface.SaadSparse.Chapter06.Common
 import NumlibSurface.SaadSparse.Chapter06.Section03
 
@@ -25,7 +25,7 @@ both vectors nonzero, and describes the process by polynomials $p_j$ that are fo
 for the indefinite form (7.7).
 
 The algorithm computes the backbone two-sided Lanczos process `BiLanczos.vec` and
-`BiLanczos.dualVec` of `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos`
+`BiLanczos.dualVec` of `Numlib.NumericalLinearAlgebra.Krylov.BiLanczos`
 (`SaadSparse.Chapter07.bilanczosV_eq`, `SaadSparse.Chapter07.bilanczosW_eq`), and Proposition 7.1
 and the results after it are read off from there.
 
@@ -427,7 +427,7 @@ vector `BiLanczos.vec (SaadSparse.Chapter06.op A) (SaadSparse.Chapter06.op Aᴴ)
 and its adjoint $A^H$.
 
 This identification is how the results of this module are read off from
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.BiLanczos`. -/
+`Numlib.NumericalLinearAlgebra.Krylov.BiLanczos`. -/
 theorem bilanczosV_eq (j : ℕ) :
     bilanczosV A v₁ w₁ j = BiLanczos.vec (op A) (op Aᴴ) v₁ w₁ j := by
   rw [bilanczosV, bilanczos_eq]; rfl
@@ -1050,7 +1050,7 @@ $$Av_j = \sum_{i \le j+1} t_{ij} v_i,$$
 where $t_{ij}$ are the tridiagonal coefficients of (7.2), which vanish for $i > j + 1$.
 
 This is the backbone `Krylov.HessenbergRelation`. So the residual formula of
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg`, and the quasi-minimal-residual
+`Numlib.NumericalLinearAlgebra.Krylov.Hessenberg`, and the quasi-minimal-residual
 results built on it, apply to the two-sided Lanczos basis, which is biorthogonal rather than
 orthonormal. This is the basis of Sections 7.2 and 7.3.
 

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareConditionAsymptotics
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.CGIterationLimit
+import Numlib.NumericalLinearAlgebra.Krylov.Convergence.CG.IterationLimit
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 

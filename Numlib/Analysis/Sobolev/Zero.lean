@@ -6,8 +6,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Upstreaming candidate: general material with no numerical-analysis-specific content, written
 to Mathlib conventions with a view to contributing it to Mathlib.
 Natural home: `Mathlib.Analysis.Distribution.Sobolev`, beside the material of
-`Numlib/Analysis/Sobolev/Cutoff.lean` and `Numlib/Analysis/Sobolev/Calculus.lean`.
-Keep it free of dependencies on the rest of `Numlib` other than other upstreaming candidates.
+`Numlib/Analysis/Sobolev/WeakDeriv/Cutoff.lean` and
+`Numlib/Analysis/Sobolev/WeakDeriv/Calculus.lean`. Keep it free of dependencies on the rest of
+`Numlib` other than other upstreaming candidates.
 -/
 import Numlib.Analysis.Normed.Lp.PiLpDual
 import Numlib.Analysis.Normed.Lp.SmoothApprox
@@ -140,7 +141,7 @@ gradients of the averaged cut-offs tend to $0$ in $L^p$.
   obtained from `MemSobolevMultiIndex.exists_sobolevMultiIndex` and identified by
   `SobolevMultiIndex.ext_of_fn_ae_eq`.
 * The bounded inclusion $W_0^{1,p}(\Omega) \to L^2(\Omega)$ of Remark 20 is in
-  `Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain`, which imports this module. The Gelfand triple
+  `Numlib.Analysis.Sobolev.Embedding.Domain`, which imports this module. The Gelfand triple
   for general $p$ therefore takes the inclusion as a parameter, with the hypothesis
   `SobolevEuclideanZero.IsFnInclusion`.
 * Poincaré's inequality on a set of finite measure is stated for $N \ge 2$. For $N = 1$ it is false
@@ -797,7 +798,7 @@ $u \in W_0^{1,p}(\Omega)$ lies in $L^{p^*}(\Omega)$. This is part of Remark 20 i
 
 The exponent $p^*$ is `p'`. The memberships in the other spaces $L^q(\Omega)$ are
 `SobolevEuclideanZero.memLp_fn_of_le`, `SobolevEuclideanZero.memLp_fn_of_lt` and
-`SobolevEuclideanZero.memLp_fn_of_eq` in `Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain`. -/
+`SobolevEuclideanZero.memLp_fn_of_eq` in `Numlib.Analysis.Sobolev.Embedding.Domain`. -/
 theorem memLp_fn_sobolevConj (hpN : p < N) (hp' : (p' : ℝ)⁻¹ = p⁻¹ - (N : ℝ)⁻¹)
     (u : SobolevEuclideanZero N 1 p Ω) :
     MemLp (fn (u : SobolevEuclidean N 1 p Ω)) (p' : ℝ≥0∞)
@@ -3801,7 +3802,7 @@ $L^2(\Omega)$.
 The map $\iota$ is a parameter. At $p = 2$ it is `SobolevMultiIndexZero.fnL`
 (`SobolevEuclideanZero.toDualL2_eq_toDualOfL2`). For $2N/(N+2) \le p$ it is the bounded
 inclusion of Remark 20, `SobolevEuclideanZero.isContinuousEmbedding_toLp` in
-`Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain`, which this module does not import. -/
+`Numlib.Analysis.Sobolev.Embedding.Domain`, which this module does not import. -/
 def toDualOfL2 (ι : SobolevEuclideanZero N 1 p Ω →L[ℝ]
       Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N))))) :
     Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin N)))) →L[ℝ]

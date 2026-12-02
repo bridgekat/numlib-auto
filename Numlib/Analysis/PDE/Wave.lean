@@ -93,7 +93,8 @@ domain with bounded boundary by Theorem 9.25 at even and at odd orders. Theorem 
 with the transport $D((A + I)^j) \cong D(A^j)$ (`LinearPMap.IsAddSmulId.transport`) and the shift
 $e^t$, gives $U \in C^{k-j}([0, \infty); D(A^j))$, hence
 $u \in C^{k-j}([0, \infty); H^{j+1}(\Omega))$. The space–time bridge of
-`Numlib.Analysis.PDE.Bochner.SpaceTime` then gives $u \in C^\infty(\bar\Omega \times [0, \infty))$.
+`Numlib.Analysis.Sobolev.Bochner.SpaceTime` then gives $u \in C^\infty(\bar\Omega \times [0,
+\infty))$.
 
 For Remark 8, the calculus of the translation group $t \mapsto \tau_t f = f(\cdot + t)$ in
 $L^2(\mathbb{R})$ and $H^1(\mathbb{R})$ and of the primitive curve
@@ -2082,7 +2083,7 @@ namespace Wave
 
 section Classical
 
-open Heat Laplacian
+open Heat SpaceTime Laplacian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {Ω : Set E} {T : ℝ} {u : E × ℝ → ℝ}
@@ -2094,8 +2095,8 @@ Here $E$ is a finite-dimensional real inner product space and $\Omega \subseteq 
 
 No regularity, boundary condition or initial condition is part of the structure. Remark 10 of
 [brezis2011functional], chapter 10, assumes in addition that $u$ is smooth on
-$E \times \mathbb{R}$. The derivatives $\partial_t$ and $\Delta_x$ are `Heat.timeDeriv` and
-`Heat.spaceLaplacian` of `Numlib.Analysis.Calculus.SpaceTime`. -/
+$E \times \mathbb{R}$. The derivatives $\partial_t$ and $\Delta_x$ are `SpaceTime.timeDeriv` and
+`SpaceTime.spaceLaplacian` of `Numlib.Analysis.Calculus.SpaceTime`. -/
 structure IsClassicalSolution (Ω : Set E) (T : ℝ) (u : E × ℝ → ℝ) : Prop where
   /-- The wave equation $\partial_{tt} u = \Delta_x u$ holds at every point of
   $\Omega \times (0, T)$. -/
@@ -2109,7 +2110,7 @@ $$\partial_t^{2j} u = \Delta_x^j u \quad \text{and} \quad \partial_t^{2j+1} u = 
 
 The proof is by induction on $j$, with the commutation
 $\partial_t \Delta_x^j = \Delta_x^j \partial_t$ for smooth functions
-(`Heat.timeDeriv_spaceLaplacian_iterate`) and the locality of both operators on the open
+(`SpaceTime.timeDeriv_spaceLaplacian_iterate`) and the locality of both operators on the open
 cylinder. -/
 theorem IsClassicalSolution.timeDeriv_iterate_eqOn (hΩ : IsOpen Ω)
     (hu : IsClassicalSolution Ω T u) (hsmooth : ContDiff ℝ ∞ u) (j : ℕ) :
@@ -2145,7 +2146,7 @@ meaningful as written. The boundary $\partial\Omega$ is `frontier Ω`. The proof
 Remark 4 for the heat equation (`Heat.IsClassicalSolution.iteratedLaplacian_eq_zero_frontier`):
 by `Wave.IsClassicalSolution.timeDeriv_iterate_eqOn`, the time derivatives of $u$, which vanish
 on $\partial\Omega \times (0, T)$, give $\Delta^j u_0$ and $\Delta^j v_0$ at $t = 0$ by
-continuity (`Heat.spaceLaplacian_iterate_slice`). -/
+continuity (`SpaceTime.spaceLaplacian_iterate_slice`). -/
 theorem IsClassicalSolution.iteratedLaplacian_eq_zero_frontier (hΩ : IsOpen Ω) (hT : 0 < T)
     (hu : IsClassicalSolution Ω T u) (hsmooth : ContDiff ℝ ∞ u)
     (hΓ : ∀ x ∈ frontier Ω, ∀ t ∈ Ioo 0 T, u (x, t) = 0) (j : ℕ) :

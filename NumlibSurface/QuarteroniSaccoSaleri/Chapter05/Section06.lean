@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Refinement
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Deflation
-import Numlib.NumericalAnalysis.FloatingPoint.Householder
+import Numlib.NumericalLinearAlgebra.Direct.Refinement
+import Numlib.NumericalLinearAlgebra.Eigen.Deflation
+import Numlib.FloatingPoint.Householder
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter05.Section05
 
 /-!
@@ -27,9 +27,9 @@ The proofs specialize the backbone modules `Numlib.LinearAlgebra.Matrix.Decompos
 (Householder reflectors, the reflector of a tail of coordinates, the Householder reduction to
 Hessenberg form and the Givens QR factorization of a Hessenberg matrix),
 `Numlib.LinearAlgebra.Matrix.OrthogonalTransform.PlaneRotation` (plane rotations and the Givens
-pair), `Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Deflation` (Householder deflation),
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm` (the invariance of Hessenberg form under
-a QR step) and `Numlib.NumericalAnalysis.FloatingPoint.Householder` (the rounding model of the
+pair), `Numlib.NumericalLinearAlgebra.Eigen.Deflation` (Householder deflation),
+`Numlib.NumericalLinearAlgebra.Eigen.QRAlgorithm` (the invariance of Hessenberg form under
+a QR step) and `Numlib.FloatingPoint.Householder` (the rounding model of the
 Householder reduction, for (5.46)).
 
 ## Main definitions

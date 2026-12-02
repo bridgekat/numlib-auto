@@ -19,7 +19,7 @@ symmetric $A$ the limit is $\operatorname{diag}(\lambda_1, \dots, \lambda_n)$. T
 Remark 5.2 replaces the orthogonal similarity by a similarity with a unit lower triangular matrix.
 
 The proofs specialize the backbone module
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm`: the convergence theorem
+`Numlib.NumericalLinearAlgebra.Eigen.QRAlgorithm`: the convergence theorem
 `Matrix.tendsto_qrIterate`, its rate `Matrix.exists_abs_qrIterate_apply_le`, the translation
 `Matrix.forall_isLowerSet_disjoint_iff_isUnit_leadingPrincipal` of its hypothesis of general
 position into leading principal minors, and the symmetry of the iterates

@@ -6,8 +6,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Numlib.Analysis.InnerProductSpace.Calculus.NormPow
 import Numlib.Analysis.Sobolev.Boundary.Lipschitz.GraphMeasure
-import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
-import Numlib.Analysis.Sobolev.Embedding.EmbeddingDomain
+import Numlib.Analysis.Sobolev.Boundary.Polygon.Trace
+import Numlib.Analysis.Sobolev.Embedding.Domain
 import Numlib.Analysis.Sobolev.WeakDeriv.RemovableSingularity
 import Numlib.Analysis.Sobolev.Slobodeckij
 import NumlibSurface.AtkinsonHan.Chapter07.Section01
@@ -34,7 +34,7 @@ The proofs specialize the backbone modules `Numlib.Analysis.Sobolev.Domain`,
 `Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex`, `Numlib.Analysis.Sobolev.Space`,
 `Numlib.Analysis.Sobolev.Slobodeckij`, `Numlib.Analysis.Sobolev.WeakDeriv.RemovableSingularity`,
 `Numlib.Analysis.InnerProductSpace.Calculus.NormPow`,
-`Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace` and
+`Numlib.Analysis.Sobolev.Boundary.Polygon.Trace` and
 `Numlib.Analysis.Sobolev.Boundary.Lipschitz.GraphMeasure`.
 
 ## Main definitions
@@ -163,7 +163,7 @@ extends continuously by $0$.
 * Examples 7.2.7 and 7.2.8 are stated on a plane domain $\Omega$ with a triangulation
   `𝒯 : Triangulation Ω`. The sub-domains are the open triangles `Triangulation.Kopens`, and the
   interfaces are the edges. The integration by parts on each sub-domain is Green's formula on a
-  triangle from `Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace`.
+  triangle from `Numlib.Analysis.Sobolev.Boundary.Polygon.Trace`.
 * In Definition 7.2.13 the patch system is a graph atlas `GraphAtlas`, and the surface measure is
   `IsContDiffDomain.boundaryMeasure`, which does not depend on the atlas (`GraphAtlas.measure_eq`).
   The patches are $C^1$.
@@ -1722,10 +1722,10 @@ theorem example_7_2_6 {β : ℝ} (hβ0 : 0 < β) (hβ1 : β < 1) :
 
 The book states Examples 7.2.7 and 7.2.8 on a bounded Lipschitz domain partitioned into Lipschitz
 sub-domains. Here they are stated on a plane domain $\Omega$ with a triangulation
-`𝒯 : Triangulation Ω` from `Numlib.Geometry.Triangulation`. The sub-domains are the open triangles
-`Triangulation.Kopens`, and the interfaces are the edges. The integration by parts on each
+`𝒯 : Triangulation Ω` from `Numlib.Geometry.Euclidean.Triangulation`. The sub-domains are the open
+triangles `Triangulation.Kopens`, and the interfaces are the edges. The integration by parts on each
 sub-domain, which the book defers to Section 7.4, is Green's formula on a triangle from
-`Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace`. Lipschitz domains in general are out of
+`Numlib.Analysis.Sobolev.Boundary.Polygon.Trace`. Lipschitz domains in general are out of
 scope.
 -/
 

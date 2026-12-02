@@ -7,8 +7,8 @@ import Numlib.Optimization.Constrained.TwoPhase.Run
 import Numlib.Optimization.Constrained.TwoPhase.Complexity
 import Numlib.Optimization.Constrained.TwoPhase.HighOrder.Basic
 import Numlib.Optimization.Constrained.TwoPhase.HighOrder.Complexity
-import Numlib.Optimization.Constrained.TwoPhase.HighOrder.ARqpCalls
-import Numlib.Optimization.Constrained.TwoPhase.HighOrder.TRqCalls
+import Numlib.Optimization.Constrained.TwoPhase.HighOrder.RegularizationCalls
+import Numlib.Optimization.Constrained.TwoPhase.HighOrder.TrustRegionCalls
 import Numlib.Optimization.Constrained.TwoPhase.HighOrder.OneStep
 import Numlib.Optimization.Constrained.TwoPhase.HighOrder.OrderBounds
 
@@ -34,8 +34,8 @@ their derivatives. This module adds no declaration.
 | `Complexity` | inner contract, complexity of Phase 2 |
 | `HighOrder.Basic` | high-order runs of TPqp-GC |
 | `HighOrder.Complexity` | Lemma 14.3.8, Theorem 14.3.9 |
-| `HighOrder.ARqpCalls` | inner calls that are ARqp runs |
-| `HighOrder.TRqCalls` | inner calls that are TRq runs |
+| `HighOrder.RegularizationCalls` | inner calls that are ARqp runs |
+| `HighOrder.TrustRegionCalls` | inner calls that are TRq runs |
 | `HighOrder.OneStep` | inner calls of one successful step |
 | `HighOrder.OrderBounds` | inequalities between complexity orders |
 
@@ -52,7 +52,8 @@ The module names are relative to `Numlib.Optimization.Constrained.TwoPhase`.
   `Constrained.HighOrderTargetSeq` and `Constrained.IsHighOrderTargetRun`, with the criticality test
   `Constrained.targetCrit`, and constructs runs from an inner oracle.
   `Numlib.Optimization.Constrained.TwoPhase.HighOrder.Complexity` states the merit-decrease
-  contracts of the inner method. The modules `ARqpCalls` and `TRqCalls` make the inner calls runs of
+  contracts of the inner method. The modules `RegularizationCalls` and
+  `TrustRegionCalls` make the inner calls runs of
   the regularization method ARqp or of the trust-region method TRq and prove the contracts for them,
   and `OneStep` treats Phase-2 data whose inner calls make one successful iteration each.
 * The examples of runs, the modules under

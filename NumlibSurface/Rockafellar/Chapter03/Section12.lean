@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Convex.Duality.GaugeLike
-import Numlib.Analysis.Convex.Duality.Ops
+import Numlib.Analysis.Convex.Duality.MonotoneConjugate
+import Numlib.Analysis.Convex.Duality.DualOperations
 import NumlibSurface.Rockafellar.Chapter02.Section07
 
 /-!

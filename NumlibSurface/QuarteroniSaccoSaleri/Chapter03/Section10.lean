@@ -17,7 +17,7 @@ of (3.66), which gives Wilkinson's bound $\|\delta A\|_\infty \lesssim n^3 u \rh
 special classes of matrices and for complete pivoting, and the examples that show the role of the
 condition number: a small residual need not mean a small error.
 
-The proofs specialize the backbone modules `Numlib.NumericalAnalysis.FloatingPoint.LU` (the backward
+The proofs specialize the backbone modules `Numlib.FloatingPoint.LU` (the backward
 error of the LU solve, `FloatingPoint.exists_roundsLU_solve_eq`, and Wilkinson's normwise bound
 `FloatingPoint.linfty_opNorm_le_of_roundsLU_solve`) and `Numlib.LinearAlgebra.Matrix.LU.Pivoting`
 (the growth factor `Matrix.growthFactor` and its bounds).

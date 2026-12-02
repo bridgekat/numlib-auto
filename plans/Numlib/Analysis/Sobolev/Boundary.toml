@@ -16,14 +16,14 @@ Two concrete boundary classes, one abstract interface (B1):
   Grisvard's `(−∇g, 1)` is for a region *below* the graph), and the divergence theorem is Fubini,
   the fundamental theorem of calculus in the vertical variable and differentiation under the
   integral in the horizontal ones — no Piola identity, no area formula;
-* **plane polygons** as triangulations (`Triangulation Ω` of `Numlib/Geometry/Triangulation.lean`):
+* **plane polygons** as triangulations (`Triangulation Ω` of `Numlib/Geometry/Euclidean/Triangulation.lean`):
   the edge measure is one-dimensional Lebesgue measure transported along each boundary edge, the
   normal is the outward edge normal of the element, and the divergence theorem is the sum over the
   elements of the theorem on a triangle, the shared edges cancelling. The trace on a polygon is
   assembled from the traces on its triangles (each triangle is a convex extension domain with a
   transversal field), under the no-slit hypothesis `Triangulation.InteriorEdgesSubset`;
 
-and the abstract interface `BoundaryData Ω` (`Boundary/Data.lean`: `σ`, `ν`, the divergence
+and the abstract interface `BoundaryData Ω` (`Boundary/Trace/Data.lean`: `σ`, `ν`, the divergence
 identity for `C¹(Ω̄)` fields) with `BoundaryData.TraceFamily` (a bounded trace at every
 `1 ≤ p < ∞` restricting continuous representatives, with Green's formula at conjugate exponents),
 over which every consumer of the two surfaces is stated once. No transversal field is part of
@@ -59,7 +59,7 @@ Modules (dependency order; sizes are estimates of Lean lines):
   implicit function theorem (decision B5, D9).
 * `ContDiffDomain` (~600, wave B): the assembly on a bounded `C¹` domain — `IsContDiffDomain.boundaryData`,
   the transversal field, `IsContDiffDomain.traceFamily`, compactness of the trace.
-* `PolygonTrace` (~1100, wave B): the trace on a triangulated polygon glued from the triangles,
+* `Polygon/Trace` (~1100, wave B): the trace on a triangulated polygon glued from the triangles,
   the agreement of one-sided traces on interior edges, Green's formula, `Triangulation.traceFamily`,
   the piecewise-Sobolev membership and continuity theorems (Atkinson–Han Examples 7.2.7–7.2.8).
 * `Kernel` (~600, wave C): `ker traceL = W_0^{1,p}(Ω)` on a bounded `C¹` domain (Evans §5.5,
@@ -79,14 +79,14 @@ the route, the rigid-motion step and the line estimates, is the `## Not formaliz
 
 Order of attack: wave A in parallel — `Gram` + `GraphMeasure` (one agent), `Data` (first, tiny),
 `Divergence`, `Density`, `Trace`, `Polygon`, `ChartGraph`; wave B — `ContDiffDomain`,
-`PolygonTrace`; wave C — `Kernel`, the surface consumers.
+`Polygon/Trace`; wave C — `Kernel`, the surface consumers.
 
 Conventions: `E := EuclideanSpace ℝ (Fin N)` (or `Fin (d + 1)` when a graph over `ℝ^d` is in
 play), `Ω : Opens E`, integrals over `Ω` are `∫ x in (Ω : Set E), … ∂volume`, `W^{1,p}(Ω)` is
 `SobolevEuclidean N 1 p Ω`, `fn u` is `SobolevMultiIndex.fn u`, `∂ᵢ u` is
 `SobolevMultiIndex.weakDeriv u (MultiIndexLE.single i)`, an element of `Lp ℝ p (volume.restrict Ω)`.
 "`F ∈ C¹(Ω̄)`" is the pair `ContinuousOn F (closure Ω)`, `ContDiffOnClosure ℝ 1 F Ω`
-(`Numlib/Analysis/Calculus/ContDiffOnClosure.lean`); it is the primary regularity of the divergence
+(`Numlib/Analysis/Calculus/ContDiff/OnClosure.lean`); it is the primary regularity of the divergence
 theorem because the books state Green's formulas for `C¹(Ω̄)` functions, the graph-piece proof
 handles it at no extra cost, and deriving it from the `C¹_c(ℝ^N)` case would need a
 `C¹(Ω̄) → C¹(ℝ^N)` extension theorem that the library does not have.

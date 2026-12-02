@@ -18,13 +18,13 @@ regularization method ARqp with their complexity and its sharpness; and inexact 
 of the model. TRq and ARqp are the backbone run predicates `Optimization.IsTRqRun` and
 `Optimization.IsARqpRun` with the exact data `ftaylorSeries ℝ f (x k)`, and the tolerances and radii
 are vectors `ε δ : ℕ → ℝ` indexed by the order. The complexity analyses are those of the backbone
-modules `Numlib.Optimization.ModelBased.HighOrder.TRqComplexity`,
-`Numlib.Optimization.ModelBased.HighOrder.ARqpComplexity` and
-`Numlib.Optimization.ModelBased.HighOrder.ARqpDetailedStep`. They are stated on a feasible set under
-anchored Lipschitz bounds on the derivatives (`LipschitzDerivsAnchored`), and the theorems of the
-book are their unconstrained instances. `NumlibSurface.CartisGouldToint.Chapter12.Section02` also
-defines the runs on a feasible set that Chapter 14 uses,
-`CartisGouldToint.Chapter12.algorithm_12_2_1_feasible` and
+modules `Numlib.Optimization.ModelBased.HighOrder.TrustRegion.Complexity`,
+`Numlib.Optimization.ModelBased.HighOrder.AdaptiveRegularization.Complexity` and
+`Numlib.Optimization.ModelBased.HighOrder.AdaptiveRegularization.DetailedStep`. They are stated on a
+feasible set under anchored Lipschitz bounds on the derivatives (`LipschitzDerivsAnchored`), and the
+theorems of the book are their unconstrained instances.
+`NumlibSurface.CartisGouldToint.Chapter12.Section02` also defines the runs on a feasible set that
+Chapter 14 uses, `CartisGouldToint.Chapter12.algorithm_12_2_1_feasible` and
 `CartisGouldToint.Chapter12.algorithm_12_2_2_feasible`. Lemma B.12.1 of Appendix B is in
 `NumlibSurface.CartisGouldToint.AppendixB.Chapter12`. The module imports the section modules and
 adds nothing of its own.

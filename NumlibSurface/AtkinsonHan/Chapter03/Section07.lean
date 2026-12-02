@@ -14,8 +14,8 @@ import Numlib.Approximation.Polynomial.Jackson
 import Numlib.Approximation.Polynomial.LeastSquares
 import Numlib.Approximation.OrthogonalPolynomial
 import Numlib.Approximation.Trigonometric
-import Numlib.Approximation.Trigonometric.TrigonometricInterpolation
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.OrthogonalPolynomials
+import Numlib.Approximation.Trigonometric.Interpolation
+import Numlib.NumericalLinearAlgebra.Krylov.OrthogonalPolynomials
 import NumlibSurface.AtkinsonHan.Chapter03.Section06
 
 /-!
@@ -37,7 +37,7 @@ of a function with a Hölder continuous $k$-th derivative by $c^{k+1} M_k / n^{k
 the Lebesgue lemma they give the rate $c_k \log n / n^{k+\alpha}$ for $\mathcal{F}_n$ and
 $\mathcal{I}_n$. For the Chebyshev weight, $\|P_N\|$ is exactly $L_N$. The proofs specialize the
 backbone modules `Numlib.Approximation.Polynomial.Jackson`, `Numlib.Approximation.Trigonometric`,
-`Numlib.Approximation.Trigonometric.TrigonometricInterpolation`,
+`Numlib.Approximation.Trigonometric.Interpolation`,
 `Numlib.Approximation.Polynomial.LeastSquares`, `Numlib.Approximation.OrthogonalPolynomial` and
 `Numlib.Analysis.Normed.Operator.BanachSteinhaus`.
 

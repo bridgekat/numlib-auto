@@ -11,7 +11,7 @@ nodes; sections 9.5–9.8 are the elliptic problems — `Section05` to `Section0
 **What the chapter is, in this library (§9.1–9.4).** The book's `W^{1,p}(Ω)` on an open
 `Ω ⊆ ℝ^N` is `SobolevEuclidean N 1 p Ω`, the `abbrev` for
 `SobolevMultiIndex ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 p Ω volume`
-(`Numlib/Analysis/Sobolev/MultiIndex`, decision D8); `W^{m,p}(Ω)` is the same at order `m`;
+(`Numlib/Analysis/Sobolev/WeakDeriv/MultiIndex`, decision D8); `W^{m,p}(Ω)` is the same at order `m`;
 `W_0^{1,p}(Ω)` is `SobolevEuclideanZero N 1 p Ω` (`SobolevMultiIndexZero`, the closure of the test
 functions); `H^1`, `H_0^1`, `H^m` are the cases `p = 2`, Hilbert spaces on the nose
 (`SobolevMultiIndex.inner_eq`). The type's norm is the `ℓ^p` sum of the `L^p` norms of the
@@ -22,7 +22,7 @@ real `E` with a Haar measure wherever the proof allows (§9.1's calculus, the re
 on `EuclideanSpace ℝ (Fin N)` where coordinates enter (charts, the half space, Fubini in the last
 coordinate, Morrey's cubes), and the surface instantiates `E = ℝ^N`, `μ = volume`.
 
-"`Ω` of class `C^1`" (§9.2) is `IsContDiffChartDomain 1 Ω` (`Numlib/Analysis/Sobolev/Chart`,
+"`Ω` of class `C^1`" (§9.2) is `IsContDiffChartDomain 1 Ω` (`Numlib/Analysis/Sobolev/Domain/Chart`,
 decision D9), the book's local-chart definition, *not* Atkinson–Han's local-graph
 `IsContDiffDomain 1 Ω` of `Domain.lean`; the bridge graph ⇒ chart
 (`IsContDiffDomain.isContDiffChartDomain`) is elementary and is how every Atkinson–Han node
@@ -44,7 +44,7 @@ the class-`C^1` definition, Theorem 9.7, Lemmas 9.2–9.3, Remark 9, Corollary 9
 `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq` plus density and Fatou), Remark 10, Lemma 9.4,
 Corollaries 9.10–9.11, Theorem 9.12 (Morrey) with Remarks 11–13, Corollaries 9.13–9.15, Theorem
 9.16 (Rellich–Kondrachov, through chapter 4's Kolmogorov–M. Riesz–Fréchet theorem), Remarks 14
-(i), 15, 16 — backbone `Embedding`, `EmbeddingDomain`, `Compactness`. §9.4 (`Section04`):
+(i), 15, 16 — backbone `Embedding`, `Embedding/Domain`, `Compactness`. §9.4 (`Section04`):
 `W_0^{1,p}`, Remarks 17–18, Lemma 9.5, Theorem 9.17, Proposition 9.18, Remark 20, Corollary 9.19
 (Poincaré), Remark 21, Remark 22, the dual `W^{−1,p'}` with its inclusions, Proposition 9.20 —
 backbone `Cutoff`, `Poincare`, `Zero`, `Compactness`. Comment 7's Lemma 9.9 (the trace
@@ -99,9 +99,9 @@ instances; ~500), to `Density` (`L^p` closedness; ~80) and to `Normed/Operator/E
 (composition of embeddings, the closed-ball criterion; ~90); `Cutoff` (~1000); `Chart` (~900, plus
 ~500 for the unconsumed converse chart ⇒ graph); `Friedrichs` (~2300); `Calculus` (~1400);
 `Reflection` (~1100); `Poincare` (~500, attackable right after `Cutoff` and `Chart`);
-`Extension` (~1500); `Embedding` (~3200); `EmbeddingDomain` (~1600); `Zero` (~2600);
+`Extension` (~1500); `Embedding` (~3200); `Embedding/Domain` (~1600); `Zero` (~2600);
 `Compactness` (~1400). About 18 000 lines; the critical path to the finite-element consumers is
-`Cutoff → Chart → Friedrichs → Calculus → Reflection → Extension → Embedding → EmbeddingDomain → Compactness`,
+`Cutoff → Chart → Friedrichs → Calculus → Reflection → Extension → Embedding → Embedding/Domain → Compactness`,
 and the cheap first move is `Poincare`.
 
 **Blockers and Atkinson–Han/QSS nodes this half closes** (by id; "under `C^1`" means the node

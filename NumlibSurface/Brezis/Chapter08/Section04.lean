@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.PDE.Elliptic.EllipticInterval.BoundaryConditions
+import Numlib.Analysis.PDE.Elliptic.Interval.BoundaryConditions
 import NumlibSurface.Brezis.Chapter08.Section01
 import NumlibSurface.Brezis.Chapter08.Section03
 
@@ -28,8 +28,8 @@ Neumann conditions (Propositions 8.17 and 8.18), the mixed, Robin and periodic c
 5–7), and the problem $-u'' + u = f$ on $\mathbb{R}$ (Example 8). Remarks 24 and 25 treat the
 problem $-u'' = f$ on $\mathbb{R}$, which is not coercive, and the problem $-u'' + u = f$ on the
 half-line $(0, +\infty)$. The proofs specialize the backbone modules
-`Numlib.Analysis.PDE.Elliptic.EllipticInterval` and
-`Numlib.Analysis.PDE.Elliptic.EllipticInterval.BoundaryConditions`.
+`Numlib.Analysis.PDE.Elliptic.Interval` and
+`Numlib.Analysis.PDE.Elliptic.Interval.BoundaryConditions`.
 
 ## Main definitions
 

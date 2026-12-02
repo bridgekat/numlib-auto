@@ -6,6 +6,6 @@ the table matching each functional operation with its conjugate. `Relint`, `Cont
 formula — cite one of them rather than proving a closure away by hand. `InnerPairing` is the
 symmetric positive definite self-pairing that stands in for an inner product; its dictionary to the
 symmetric coercive operators and the sesquilinear forms of the variational layer is
-`Numlib/Variational/EnergyPairing`, which lives there and not here so that no module of this
+`Numlib/Analysis/Variational/Forms/EnergyPairing`, which lives there and not here so that no module of this
 library depends on a numerical-analysis layer.
 '''

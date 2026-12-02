@@ -21,11 +21,11 @@ and the normwise relative backward errors decrease. Section 3 applies these resu
 rule (3.4), which is based on the normwise relative backward error. The library formalizes the
 theorems of Sections 2 and 3, the exact relations behind the experiments of Section 4, and the
 summary Table 5.1. The proofs specialize the Krylov subspace theory of the backbone, in particular
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CR`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Monotonicity`, together with the projection results
-of `Numlib.NumericalAnalysis.LinearAlgebra.Projection.Optimality`. The module
+`Numlib.NumericalLinearAlgebra.Krylov.CG`,
+`Numlib.NumericalLinearAlgebra.Krylov.ConjugateResidual`,
+`Numlib.NumericalLinearAlgebra.Krylov.Lanczos` and
+`Numlib.NumericalLinearAlgebra.Krylov.Monotonicity`, together with the projection results
+of `Numlib.NumericalLinearAlgebra.Projection.Optimality`. The module
 `NumlibSurface.FongSaunders.Section01` fixes the vocabulary that the other modules use and proves
 the lemmas that connect it to the backbone; each later module imports the one before it.
 
@@ -192,7 +192,7 @@ results of other papers.
 * **The relation to MINRES-QLP in Section 4.2.** It rests on the work of Choi, Paige and Saunders,
   the paper draws no theorem from it, and its missing ingredient, the QLP factorization
   $R_k P_k = L_k$, belongs in the backbone module
-  `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular`.
+  `Numlib.NumericalLinearAlgebra.Krylov.Singular`.
 
 **Section 5**
 

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Calculus.Integral.CompactParametricIntegral
+import Numlib.Analysis.Calculus.Integral.CompactParametric
 import Numlib.Analysis.Sobolev.Boundary.Trace.Data
 import Mathlib.Analysis.Calculus.BumpFunction.Normed
 import Mathlib.Analysis.Convex.Star

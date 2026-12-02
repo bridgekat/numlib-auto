@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.ToEuclideanLin
+import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
+import Numlib.NumericalLinearAlgebra.Krylov.ToEuclideanLin
 
 /-!
 # Benzi, Golub and Liesen, Section 9: Krylov subspace methods
@@ -19,8 +19,8 @@ $\mathcal{C}_k = A\mathcal{K}_k(A, r_0)$ with $A$ nonsingular (case (M)), the it
 unique (Theorem 9.1). It minimizes the energy norm of the error in case (C), and the Euclidean norm
 of the residual in case (M), over the affine Krylov space and over the residual polynomials (Theorem
 9.3). The best approximation theorem in Hilbert spaces (Theorem 9.2) underlies these minimality
-properties. The proofs specialize results in `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate`
-and `Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic`.
+properties. The proofs specialize results in `Numlib.NumericalLinearAlgebra.Krylov.IterateSpec`
+and `Numlib.NumericalLinearAlgebra.Projection.Basic`.
 
 ## Main definitions
 

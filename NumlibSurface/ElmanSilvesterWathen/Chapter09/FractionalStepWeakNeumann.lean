@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Sobolev.Inequality.Friedrichs
-import Numlib.Analysis.Variational.Galerkin.Compact.CompactGalerkinStability
+import Numlib.Galerkin.Compact.Stability
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.FractionalStepProjectionBoundary
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section02
 

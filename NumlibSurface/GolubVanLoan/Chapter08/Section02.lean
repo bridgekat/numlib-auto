@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Eigenspace.InverseEigenvalue
 import Numlib.Analysis.Normed.Operator.Spectrum.Perturbation
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighQuotientIteration
+import Numlib.NumericalLinearAlgebra.Eigen.QRAlgorithm
+import Numlib.NumericalLinearAlgebra.Eigen.RayleighQuotientIteration
 import NumlibSurface.GolubVanLoan.Chapter02.Section05
 import NumlibSurface.GolubVanLoan.Chapter07.Section03
 import NumlibSurface.GolubVanLoan.Chapter08.Section01
@@ -26,10 +26,10 @@ iteration to a dominant invariant subspace (Theorem 8.2.2), and the convergence 
 to diagonal form (§8.2.5).
 
 The proofs specialize the backbone modules
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod`,
+`Numlib.NumericalLinearAlgebra.Eigen.PowerMethod`,
 `Numlib.LinearAlgebra.Eigenspace.InvariantSubspace`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighQuotientIteration`, and use the power method
+`Numlib.NumericalLinearAlgebra.Eigen.QRAlgorithm` and
+`Numlib.NumericalLinearAlgebra.Eigen.RayleighQuotientIteration`, and use the power method
 and orthogonal iteration of §7.3.
 
 ## Main definitions

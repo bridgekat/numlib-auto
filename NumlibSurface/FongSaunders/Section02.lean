@@ -3,13 +3,13 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Energy
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CR
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Monotonicity
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
-import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic
-import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Optimality
+import Numlib.NumericalLinearAlgebra.Krylov.CG
+import Numlib.NumericalLinearAlgebra.Krylov.ConjugateResidual
+import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
+import Numlib.NumericalLinearAlgebra.Krylov.Monotonicity
+import Numlib.NumericalLinearAlgebra.Krylov.Subspace
+import Numlib.NumericalLinearAlgebra.Projection.Basic
+import Numlib.NumericalLinearAlgebra.Projection.Optimality
 import NumlibSurface.FongSaunders.Section01
 
 /-!
@@ -19,10 +19,10 @@ This module formalizes Section 2 of [fong2012cg]. For a symmetric positive defin
 started from $x_0 = 0$, it transcribes Algorithm CG and Algorithm CR of Table 2.1 as state
 recurrences and identifies them with the backbone recurrences `CG.iterate` and `CR.iterate`. Every
 other result of the section is then a specialization of the backbone modules
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CR`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Monotonicity`. The CG quantities carry the
+`Numlib.NumericalLinearAlgebra.Krylov.CG`,
+`Numlib.NumericalLinearAlgebra.Krylov.ConjugateResidual`,
+`Numlib.NumericalLinearAlgebra.Krylov.IterateSpec` and
+`Numlib.NumericalLinearAlgebra.Krylov.Monotonicity`. The CG quantities carry the
 superscript $C$, as in $x_k^C$ and $r_k^C$; the CR quantities are $x_k$, $r_k$, $s_k = A r_k$,
 $\rho_k = r_k^T A r_k$, $p_k$ and $q_k = A p_k$.
 

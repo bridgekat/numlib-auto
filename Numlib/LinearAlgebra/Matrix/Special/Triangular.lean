@@ -88,7 +88,7 @@ presentation follows [quarteroni2000numerical] §1.6.2 and §3.2, and [golub2013
   `BlockTriangular · OrderDual.toDual`. For this reason `Matrix.strictLower_blockTriangular` and
   `Matrix.strictUpper_blockTriangular` use different order maps.
 * The reading of a triangular matrix on the dual order `nᵒᵈ` makes backward substitution an instance
-  of forward substitution in `Numlib.NumericalAnalysis.LinearAlgebra.Direct.Substitution`.
+  of forward substitution in `Numlib.NumericalLinearAlgebra.Direct.Substitution`.
 * The inverse is Mathlib's `Matrix.inv`, which is $0$ for a singular matrix. So the results on the
   inverse of a triangular matrix need no hypothesis.
 -/

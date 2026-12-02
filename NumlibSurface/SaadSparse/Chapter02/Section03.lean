@@ -7,7 +7,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Numlib.LinearAlgebra.Matrix.Assembly
-import Numlib.Analysis.Variational.Galerkin.Basic
+import Numlib.Galerkin.Basic
 
 /-!
 # Saad, Section 2.3: The finite element method
@@ -20,7 +20,7 @@ $\alpha_{ij} = a(\phi_j, \phi_i)$ and the load vector $\beta_i = (f, \phi_i)$. T
 this, the symmetry and the positive definiteness of the stiffness matrix, the singularity of the
 pure Neumann system, the assembly $A = \sum_e P_e A_{K_e} P_e^T$ of (2.45), the unassembled
 matrix–vector product (2.46), and Example 2.1. The proofs specialize
-`Numlib.Analysis.Variational.Galerkin.Basic` and `Numlib.LinearAlgebra.Matrix.Assembly`. It also
+`Numlib.Galerkin.Basic` and `Numlib.LinearAlgebra.Matrix.Assembly`. It also
 defines the energy form $a(u, v) = \int_\Omega \nabla u \cdot \nabla v \, dx$ and proves that it is
 bilinear and symmetric.
 

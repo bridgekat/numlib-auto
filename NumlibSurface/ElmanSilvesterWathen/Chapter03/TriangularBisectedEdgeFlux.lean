@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.FiniteElement.Interpolation.BoundaryInterpolation
+import Numlib.FiniteElement.Interpolation.Boundary
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularCellFlux
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 

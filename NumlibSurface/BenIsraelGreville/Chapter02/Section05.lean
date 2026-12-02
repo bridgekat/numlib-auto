@@ -12,8 +12,8 @@ import Numlib.Analysis.Complex.ContourIntegral
 import Numlib.Analysis.Complex.ContourIntegral.Winding
 import Numlib.Analysis.Normed.Algebra.PrimaryFunctionalCalculus.ContourIntegral
 import Numlib.LinearAlgebra.Eigenspace.Spectral
-import Numlib.LinearAlgebra.Matrix.GeneralizedInverse.Drazin
-import Numlib.LinearAlgebra.Matrix.GeneralizedInverse
+import Numlib.LinearAlgebra.GeneralizedInverse.Matrix.Drazin
+import Numlib.LinearAlgebra.GeneralizedInverse.Matrix
 
 /-!
 # Ben-Israel and Greville, Section 2.5: Primary decomposition and matrix functions

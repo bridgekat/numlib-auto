@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.MeasureTheory.Integral.Pi
-import Numlib.Analysis.Sobolev.Extension.AxisBoxExtension
+import Numlib.Analysis.Sobolev.Extension.AxisBox
 
 /-!
 # Product integrals over Cartesian boxes in Euclidean space

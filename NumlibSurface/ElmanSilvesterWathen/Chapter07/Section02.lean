@@ -3,9 +3,9 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Eigenspace.Pencil
-import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ResidualCycle
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Block
+import Numlib.NumericalLinearAlgebra.Multigrid.ResidualCycle
+import Numlib.NumericalLinearAlgebra.Krylov.Subspace
+import Numlib.NumericalLinearAlgebra.Stationary.Block
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section01
 import Mathlib.Analysis.Asymptotics.Lemmas
 import Numlib.Analysis.Sobolev.WeakDeriv.MultiIndex

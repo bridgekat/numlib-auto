@@ -2,13 +2,13 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.KrylovEigen
+import Numlib.NumericalLinearAlgebra.Eigen.Krylov
 import Numlib.Analysis.Normed.Operator.Spectrum.NumericalRange
 import Numlib.Analysis.Normed.Operator.Spectrum.Pseudospectrum
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.GMRES
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.GMRES.HessenbergPencil
+import Numlib.NumericalLinearAlgebra.Eigen.RayleighRitz
+import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
+import Numlib.NumericalLinearAlgebra.Krylov.Convergence.GMRES
+import Numlib.NumericalLinearAlgebra.Krylov.Convergence.GMRES.HessenbergPencil
 
 /-!
 # Liesen and Strakoš, §5.7: GMRES in exact arithmetic

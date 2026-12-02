@@ -1,5 +1,5 @@
 import Numlib.Algebra.Polynomial.Commute
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalLinearAlgebra.Krylov.Subspace
 import Mathlib.FieldTheory.Minpoly.Field
 
 /-!

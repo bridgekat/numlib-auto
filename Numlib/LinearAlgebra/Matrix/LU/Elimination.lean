@@ -23,7 +23,7 @@ $M' = M - NM = (I - N) M$. Since $N^2 = 0$, the matrix $G = I + N$ is unipotent 
 $I - N$, and $M = G M'$. The matrix $I - N$ is the Gaussian transformation matrix $M_p$ of
 [quarteroni2000numerical], §3.3.1. This step is the elementary operation from which the LU
 factorization of `Numlib.LinearAlgebra.Matrix.LU` and the incomplete factorizations of
-`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ILU` are built ([saad2003iterative], §10.3).
+`Numlib.NumericalLinearAlgebra.Preconditioner.ILU` are built ([saad2003iterative], §10.3).
 
 On $A \in K^{N \times N}$, the stages of the Gaussian elimination method are $A^{(0)} = A$ and
 $A^{(k+1)} = M_k A^{(k)}$, the elimination of $A^{(k)}$ at the pivot $(k, k)$, for $k < N$. With

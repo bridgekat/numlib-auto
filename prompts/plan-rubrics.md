@@ -11,6 +11,7 @@
 - The backbone need not to adhere to the structure of the source material.
 - The directory structure of the module plans should reflect a Mathlib-style Lean module hierarchy.
   - Do not put too many files in a single flat folder; aim for a balanced and logical organization.
+- Follow the module hierarchy and placement rules in [`generated/modules.md`](generated/modules.md).
 - Structure results in their natural levels of generality.
   - The natural level of generality is determined by *which structures are being used* downstream. For example, if a textbook theory utilizes only the vector space and topological structure of $\mathbb R^n$, it may be generalized to Banach spaces, or even topological vector spaces.
   - When in doubt, multiple levels of generality can be provided, with more concrete interfaces instantiating more general ones.

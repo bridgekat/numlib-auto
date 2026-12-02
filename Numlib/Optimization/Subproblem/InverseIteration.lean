@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Normed.Module.Normalize
-import Numlib.NumericalAnalysis.Nonlinear.Order
+import Numlib.Nonlinear.Order
 import Numlib.Optimization.Subproblem.Secular
 
 /-!

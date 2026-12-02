@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular
+import Numlib.NumericalLinearAlgebra.Krylov.Preconditioned
+import Numlib.NumericalLinearAlgebra.Krylov.Singular
 import Numlib.Optimization.Subproblem.TrustRegion
 
 /-!
@@ -25,9 +25,9 @@ variables (Algorithm 5.1.3) or by an inverse preconditioner (Algorithm 5.1.4), g
 results with the eigenvalues of the pair $(H, M)$ (Corollaries 5.1.8 and 5.1.9).
 
 The proofs specialize the CG and PCG methods of the backbone modules
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Preconditioned` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Singular`.
+`Numlib.NumericalLinearAlgebra.Krylov.CG`,
+`Numlib.NumericalLinearAlgebra.Krylov.Preconditioned` and
+`Numlib.NumericalLinearAlgebra.Krylov.Singular`.
 
 ## Main definitions
 

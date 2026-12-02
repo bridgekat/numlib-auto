@@ -22,7 +22,7 @@ power method for $(A - \mu I)^{-1}$, and it converges to the eigenvalue closest 
 5.3.3 treats two coincident dominant eigenvalues.
 
 The proofs specialize the backbone modules
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PowerMethod` (the power iteration in closed form, its
+`Numlib.NumericalLinearAlgebra.Eigen.PowerMethod` (the power iteration in closed form, its
 convergence and rate, the Rayleigh quotients, the symmetric rate, and inverse iteration) and
 `Numlib.Analysis.Normed.Operator.Spectrum.Perturbation` (the backward error of an approximate
 eigenpair).

@@ -22,7 +22,7 @@ Not surfaced, checked against the text rather than assumed:
 * §12.1 is a taxonomy of coarse- and fine-grain parallel preconditioners in prose, with no claim.
 * §12.5 (multi-elimination ILU and ILUM) defines an independent-set permutation to `fromBlocks D E
   F C` with `D` diagonal and the reduction `A_{j+1} = C_j - E_j D_j⁻¹ F_j` of (12.21), which is the
-  Schur complement of `Numlib/LinearAlgebra/Matrix/SchurComplement` restated, and the incomplete
+  Schur complement of `Numlib/LinearAlgebra/Matrix/Block/SchurComplement` restated, and the incomplete
   variant (12.22) with the dropped entries `R_j`, which is the definition of a block ILU. The
   section claims no property of either; Algorithms 12.4–12.5 are listings.
 * §12.6 (distributed ILU and SSOR) describes interior versus interface nodes, a two-level ordering
@@ -33,5 +33,5 @@ Not surfaced, checked against the text rather than assumed:
   what is *not* proved is that it is the least-squares residual polynomial of the Jacobi weight
   (12.15), nor its `Γ`-function norm, both of which need `Polynomial.jacobi` with its orthogonality
   and norm formulas, which Mathlib does not have. The qualitative conclusion Saad draws from them
-  is covered by `Numlib/RingTheory/Polynomial/KernelPolynomial`.
+  is covered by `Numlib/RingTheory/Polynomial/Kernel`.
 '''

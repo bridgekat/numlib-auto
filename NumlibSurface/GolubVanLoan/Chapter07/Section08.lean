@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.HamiltonianSchur
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PeriodicSchur
+import Numlib.NumericalLinearAlgebra.Eigen.HamiltonianSchur
+import Numlib.NumericalLinearAlgebra.Eigen.PeriodicSchur
 import NumlibSurface.GolubVanLoan.Chapter07.Section04
 
 /-!
@@ -27,8 +27,8 @@ reduction is a reduction of the block-cyclic matrix $\begin{bmatrix} 0 & 0 & A_3
 & A_2 & 0 \end{bmatrix}$, which becomes upper Hessenberg after a perfect shuffle of its rows and
 columns. The proofs specialize the backbone modules
 `Numlib.LinearAlgebra.Matrix.Spectrum.Hamiltonian`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.HamiltonianSchur` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.PeriodicSchur`.
+`Numlib.NumericalLinearAlgebra.Eigen.HamiltonianSchur` and
+`Numlib.NumericalLinearAlgebra.Eigen.PeriodicSchur`.
 
 ## Main results
 

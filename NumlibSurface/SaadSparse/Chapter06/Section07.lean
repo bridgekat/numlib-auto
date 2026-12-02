@@ -3,14 +3,14 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Coercive
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalLinearAlgebra.Krylov.Arnoldi
+import Numlib.NumericalLinearAlgebra.Krylov.CG
+import Numlib.NumericalLinearAlgebra.Krylov.Hessenberg
+import Numlib.NumericalLinearAlgebra.Krylov.IterateSpec
+import Numlib.NumericalLinearAlgebra.Krylov.Lanczos
+import Numlib.NumericalLinearAlgebra.Krylov.Subspace
 import Numlib.LinearAlgebra.Matrix.PosDef
-import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic
+import Numlib.NumericalLinearAlgebra.Projection.Basic
 import NumlibSurface.SaadSparse.Chapter06.Section04
 import NumlibSurface.SaadSparse.Chapter06.Section06
 
@@ -35,12 +35,12 @@ $T_m$ by the coefficients of the conjugate gradient algorithm, (6.99)–(6.103).
 For a symmetric positive definite $A$ the four algorithms compute the same iterate, the Galerkin
 iterate: $x_m - x_0 \in \mathcal{K}_m(A, r_0)$ and $b - Ax_m \perp \mathcal{K}_m(A, r_0)$. Algorithm
 6.16 is FOM for a symmetric matrix, and D-Lanczos is DIOM(2). The proofs specialize the backbone
-modules `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Iterate`: Algorithm 6.18 is the backbone recurrence
+modules `Numlib.NumericalLinearAlgebra.Krylov.CG`,
+`Numlib.NumericalLinearAlgebra.Krylov.Lanczos` and
+`Numlib.NumericalLinearAlgebra.Krylov.IterateSpec`: Algorithm 6.18 is the backbone recurrence
 `CG.iterate` (`SaadSparse.Chapter06.cg_eq_CG`), so the orthogonality of the residuals, the
 $A$-conjugacy of the directions, the Galerkin property and the three-term form come from
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.CG`. The modules
+`Numlib.NumericalLinearAlgebra.Krylov.CG`. The modules
 `NumlibSurface.SaadSparse.Chapter06.Section04` and `NumlibSurface.SaadSparse.Chapter06.Section06`
 supply FOM, DIOM and the Lanczos algorithm.
 

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Direct.CyclicReduction
+import Numlib.NumericalLinearAlgebra.Direct.CyclicReduction
 import NumlibSurface.GolubVanLoan.Chapter01.Section01
 import NumlibSurface.GolubVanLoan.Chapter03.Section04
 
@@ -23,8 +23,8 @@ The module also treats one step of block cyclic reduction for the system (4.5.9)
 commuting blocks and the recovery of the eliminated unknowns (§4.5.3), and the block scaling
 (4.5.13)→(4.5.14) of the SPIKE framework (§4.5.4). The section has no numbered theorem and no
 numbered algorithm. The proofs specialize the backbone modules
-`Numlib.LinearAlgebra.Matrix.Block.BlockTridiagonal` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Direct.CyclicReduction`.
+`Numlib.LinearAlgebra.Matrix.Block.Tridiagonal` and
+`Numlib.NumericalLinearAlgebra.Direct.CyclicReduction`.
 
 ## Main definitions
 

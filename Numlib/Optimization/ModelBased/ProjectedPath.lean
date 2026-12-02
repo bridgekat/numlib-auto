@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.InnerProductSpace.Projection.ConvexProjection
+import Numlib.Analysis.InnerProductSpace.Projection.Convex
 import Numlib.Analysis.Convex.Subdifferential.Defs
 import Numlib.Analysis.Convex.Duality.Polar
 import Numlib.Analysis.Convex.Duality.InnerPairing

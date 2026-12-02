@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.Chebyshev
+import Numlib.NumericalLinearAlgebra.Preconditioner.Chebyshev
 import Numlib.Analysis.Matrix.ToEuclideanLin
 import Numlib.LinearAlgebra.Matrix.Special.InverseDecay
 import Mathlib.Algebra.Order.Star.Real

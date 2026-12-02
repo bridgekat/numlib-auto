@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.PDE.DomainDecomposition.Schur
+import Numlib.DomainDecomposition.Schur
 import NumlibSurface.SaadSparse.Chapter14.Section02
 
 /-!
@@ -19,7 +19,7 @@ factorizations (14.52), (14.58), (14.59) and (14.60) of $A$ through these blocks
 and (14.57) of the iterates, and Propositions 14.11 and 14.12: a Krylov method on the
 split-preconditioned full system $L_A^{-1} A U_A^{-1}$, started from a consistent initial guess,
 produces the iterates of the same method on the (preconditioned) reduced system. The proofs
-specialize `Numlib.NumericalAnalysis.PDE.DomainDecomposition.Schur`.
+specialize `Numlib.DomainDecomposition.Schur`.
 
 ## Main definitions
 

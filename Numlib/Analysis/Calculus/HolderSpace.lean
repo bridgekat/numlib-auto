@@ -16,7 +16,7 @@ import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
 import Mathlib.Topology.MetricSpace.Holder
-import Numlib.Analysis.Calculus.ContDiff.ContDiffOnClosure
+import Numlib.Analysis.Calculus.ContDiff.OnClosure
 import Numlib.Analysis.Normed.Operator.Embedding
 
 /-!
@@ -76,7 +76,7 @@ derivatives of order less than $j$ are uniformly Hölder.
   $i$-linear maps $E^i \to F$. The tuple must satisfy two conditions: there is a function
   $f : E \to F$ of class $C^j$ on $\Omega$ with $G_i = D^i f$ on $\Omega$
   (`HolderSpace.IsDerivTuple`), and $G_j$ is $\beta$-Hölder. As for the one-dimensional space
-  $C^k[a, b]$ of `Numlib.Analysis.Calculus.ContDiff.ContDiffMapIcc`, the extensions are carried and
+  $C^k[a, b]$ of `Numlib.Analysis.Calculus.ContDiff.MapIcc`, the extensions are carried and
   not the function. A function on $E$ has values off $\overline{\Omega}$ that the space
   $C^{j,\beta}(\overline{\Omega})$ does not see, so with the function the norm would only be a
   seminorm. The extensions also give a meaning to the values of the derivatives on the boundary.
@@ -96,7 +96,7 @@ derivatives of order less than $j$ are uniformly Hölder.
   theorem about arbitrary bounded open sets with this norm, in which only the top derivative is
   Hölder. The condition is empty for $j = 0$. It holds on a convex $\Omega$ by the mean value
   inequality, which this module does not prove. On Sobolev extension domains, Morrey's theorem
-  supplies it (`Numlib.Analysis.Sobolev.Embedding.HolderEmbedding`).
+  supplies it (`Numlib.Analysis.Sobolev.Embedding.Holder`).
 -/
 
 open Filter Metric Set TopologicalSpace

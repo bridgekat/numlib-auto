@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.MeasureTheory.Measure.Support
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.QuadrilateralNodalAssembly
-import Numlib.NumericalAnalysis.FiniteElement.Conforming.AffineNodalSobolev
+import Numlib.FiniteElement.Conforming.AffineNodalSobolev
 
 /-!
 # Elman, Silvester and Wathen, Chapter 1: Essential nodal values for mapped Q₁ elements

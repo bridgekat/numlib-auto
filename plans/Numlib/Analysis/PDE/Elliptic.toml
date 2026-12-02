@@ -7,13 +7,13 @@ Nirenberg's method of translations, the weak maximum principle by Stampacchia's 
 the spectral decomposition of `-Δ` with Dirichlet condition. This is Chapter 9, §9.5–9.8, of
 Haim Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Springer,
 2011 ([brezis2011functional]); the one-dimensional theory of its Chapter 8 is
-`Numlib/Variational/EllipticInterval` and its children, whose shapes are followed here.
+`Numlib/Analysis/PDE/Elliptic/Interval` and its children, whose shapes are followed here.
 
 ## The setting
 
 Everything is on `E = EuclideanSpace ℝ (Fin N)` with Lebesgue measure and the standard basis
 `(EuclideanSpace.basisFun (Fin N) ℝ).toBasis`, in the multi-index Sobolev spaces of
-`Numlib/Analysis/Sobolev/MultiIndex`:
+`Numlib/Analysis/Sobolev/WeakDeriv/MultiIndex`:
 
 * `H^k(Ω)` is `SobolevEuclidean N k 2 Ω := SobolevMultiIndex ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis k 2 Ω volume`,
   a Hilbert space on the nose (`SobolevMultiIndex.inner_eq`), and `H^1_0(Ω)` is
@@ -24,10 +24,10 @@ Everything is on `E = EuclideanSpace ℝ (Fin N)` with Lebesgue measure and the 
   `example_8_3_5`, `example_8_2_6` and `example_11_*` become provable once restated.
 * A bilinear form is a `SesqForm ℝ (H^1(Ω))` assembled from `L²(Ω)`-pairings of weak derivatives
   through multiplication operators, exactly as `EllipticInterval.form` is assembled on
-  `H^1(a, b)`; a weak problem is `IsGalerkinSolution a ℓ K u` of `Numlib/Variational/Galerkin`
+  `H^1(a, b)`; a weak problem is `IsGalerkinSolution a ℓ K u` of `Numlib/Galerkin/Basic`
   with `K = H^1_0(Ω)` (Dirichlet) or `K = ⊤` (Neumann). Nothing distinguishes the continuous
   problem from a Galerkin discretization, so Céa's lemma and the stability estimates of
-  `Numlib/Variational` apply to both.
+  `Numlib/Galerkin` apply to both.
 * The theory is not generalized to an arbitrary finite-dimensional `E` with an arbitrary basis
   `b`. The forms and the existence theory would generalize for free, but the regularity theory
   uses translations, reflections and charts in coordinates, and `Numlib/Analysis/Sobolev/Domain`

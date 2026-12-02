@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Order.SaddlePoint
 import Numlib.Analysis.PDE.Elliptic.Spectral
 import Numlib.Analysis.Sobolev.Boundary.Trace.Kernel
-import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
+import Numlib.Analysis.Sobolev.Boundary.Polygon.Trace
 import Numlib.Optimization.AffineQuadraticKKT
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section01

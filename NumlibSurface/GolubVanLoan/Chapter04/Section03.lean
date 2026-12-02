@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Direct.Substitution
+import Numlib.NumericalLinearAlgebra.Direct.Substitution
 import Numlib.LinearAlgebra.Matrix.Special.Band
 import Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky
 import Numlib.LinearAlgebra.Matrix.LU.Pivoting
@@ -25,7 +25,7 @@ The module defines band Gaussian elimination, band forward substitution and band
 4.3.6) as programs, and proves their exact correctness. The proofs specialize
 `Numlib.LinearAlgebra.Matrix.Special.Band`, `Numlib.LinearAlgebra.Matrix.LU`,
 `Numlib.LinearAlgebra.Matrix.LU.Pivoting`, `Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky`,
-`Numlib.LinearAlgebra.Matrix.Rank` and `Numlib.NumericalAnalysis.LinearAlgebra.Direct.Substitution`.
+`Numlib.LinearAlgebra.Matrix.Rank` and `Numlib.NumericalLinearAlgebra.Direct.Substitution`.
 
 ## Main definitions
 

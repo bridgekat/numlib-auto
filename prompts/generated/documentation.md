@@ -92,7 +92,7 @@ with $A \in \mathbb{R}^{n \times n}$, $B_1, B_2 \in \mathbb{R}^{m \times n}$ and
 $C \in \mathbb{R}^{m \times m}$. The formalized results give conditions for $\mathcal{A}$ to be
 nonsingular, bounds on its spectrum, optimality properties of Krylov subspace methods, and the
 spectrum of $\mathcal{A}$ after constraint preconditioning. The proofs specialize backbone results
-in `Numlib.LinearAlgebra.Matrix.SaddlePoint`, `Numlib.NumericalAnalysis.LinearAlgebra.Krylov` and `Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner`.
+in `Numlib.LinearAlgebra.Matrix.SaddlePoint`, `Numlib.NumericalLinearAlgebra.Krylov` and `Numlib.NumericalLinearAlgebra.Preconditioner`.
 
 ## Coverage
 

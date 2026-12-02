@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.Variational.Galerkin.Mixed.MixedKernelCoercivity
+import Numlib.Galerkin.Mixed.KernelCoercivity
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.OptimalConstants
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevConvectionGreen
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedContinuousStokes

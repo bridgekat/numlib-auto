@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Approximation.Interpolation.MvLagrange
-import Numlib.NumericalAnalysis.FiniteDifference.Gradient
-import Numlib.NumericalAnalysis.FiniteDifference.MixedPartial
+import Numlib.FiniteDifference.Gradient
+import Numlib.FiniteDifference.MixedPartial
 import NumlibSurface.CartisGouldToint.Chapter13.Section01
 
 /-!
@@ -25,8 +25,8 @@ derivative tensor from values of $\nabla^o f$ at points $x + h z_k$ with integer
 error $O(h^{p-i+1})$. Interpolation (13.2.2)–(13.2.4) estimates the derivatives of $f$ by those of
 the polynomial of degree at most $p$ that interpolates $f$ at poised points near $x$. Both estimates
 satisfy (13.1.2) when the step or the radius is the power $h_i^{1/(p-i+1)}$ of the requested
-accuracy. The proofs use `Numlib.NumericalAnalysis.FiniteDifference.Gradient`,
-`Numlib.NumericalAnalysis.FiniteDifference.MixedPartial` and
+accuracy. The proofs use `Numlib.FiniteDifference.Gradient`,
+`Numlib.FiniteDifference.MixedPartial` and
 `Numlib.Approximation.Interpolation.MvLagrange`.
 
 ## Main definitions
@@ -67,7 +67,7 @@ accuracy. The proofs use `Numlib.NumericalAnalysis.FiniteDifference.Gradient`,
 * A scheme is exact in degrees $\le o$ and declares its oracle budget in the field `cost`. The
   complexity statements use this budget to weight derivative estimates.
 * The forward-difference gradient ($o = 0$, $r = 1$, $n$ function values) and Hessian ($o = 1$,
-  $r = 2$, $n$ gradients) are those of `Numlib.NumericalAnalysis.FiniteDifference.Gradient`.
+  $r = 2$, $n$ gradients) are those of `Numlib.FiniteDifference.Gradient`.
 * The stencil of (13.2.1) is a tensor product of one-dimensional derivative weights
   (`FiniteDifference.isMixedStencil_tensor`), and the error bound is Taylor's theorem for
   $\nabla^o f$ (`FiniteDifference.abs_sum_iteratedFDeriv_sub_le`). The scheme

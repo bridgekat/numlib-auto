@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Numlib.Optimization.Composite.TaylorModel
 import Numlib.Optimization.ModelBased.TaylorModel
 import Numlib.Analysis.Calculus.MultivariateTaylor.DerivBound
-import Numlib.Analysis.Calculus.FDeriv.LipschitzIteratedFDeriv
+import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Analysis.SpecialFunctions.FactorialSum
 
 /-!

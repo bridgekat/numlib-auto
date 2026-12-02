@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Coercive
-import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.Basic
-import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ModelProblem
+import Numlib.NumericalLinearAlgebra.Multigrid.Basic
+import Numlib.NumericalLinearAlgebra.Multigrid.ModelProblem
 import NumlibSurface.GolubVanLoan.Chapter11.Section02
 
 /-!
@@ -23,11 +23,11 @@ $E^h = I - P^h_{2h} (A^{2h})^{-1} R^{2h}_h A^h$ ((11.6.16)–(11.6.19)), Lemma 1
 The analysis of the source is an exact computation in the sine eigenbasis, and so is this module. It
 uses the discrete sine vectors `Matrix.sineVec` of
 `Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz` and the mode identities of
-`Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ModelProblem`, which describe how linear
+`Numlib.NumericalLinearAlgebra.Multigrid.ModelProblem`, which describe how linear
 interpolation, full weighting and the exact coarse-grid correction act on a fine mode $j$, its alias
 $n - j + 1$ and the middle mode $m + 1$. The bridge
 `GolubVanLoan.Chapter11.twoGridError_eq_coarseCorrection` connects the section to the abstract
-two-grid theory of `Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.Basic`: $E^h$ is the
+two-grid theory of `Numlib.NumericalLinearAlgebra.Multigrid.Basic`: $E^h$ is the
 $A^h$-orthogonal coarse-grid correction `Multigrid.coarseCorrection` of the prolongation.
 
 ## Main definitions
@@ -1384,7 +1384,7 @@ the range of $P^h_{2h}$. The error operator $(G^h)^{p_2} E^h (G^h)^{p_1}$ of (11
 `Multigrid.twoGridOperator` with the weighted Jacobi smoother $G^h = G^{h,2/3}$ and $p_1$
 pre-smoothing and $p_2$ post-smoothing steps.
 
-Hence the results of `Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.Basic` apply to $E^h$;
+Hence the results of `Numlib.NumericalLinearAlgebra.Multigrid.Basic` apply to $E^h$;
 for example, $E^h$ is idempotent and self-adjoint in the $A^h$-inner product. The operators are
 compared as linear maps of Euclidean space, through `Matrix.toEuclideanLin`, and $A^h$ is
 coercive because it is positive definite. -/

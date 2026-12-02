@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Optimization.ModelBased.ARpRun
+import Numlib.Optimization.ModelBased.TaylorRegularizationRun
 import Numlib.Optimization.Optimality.ConstrainedMeasure
 
 /-!

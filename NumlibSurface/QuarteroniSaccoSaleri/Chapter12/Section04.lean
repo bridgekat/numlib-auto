@@ -6,8 +6,8 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Distribution.Distribution
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Numlib.Analysis.PDE.Elliptic.EllipticInterval
-import Numlib.NumericalAnalysis.FiniteElement.Interval
+import Numlib.Analysis.PDE.Elliptic.Interval
+import Numlib.FiniteElement.Interval
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter12.Section03
 
 /-!
@@ -31,8 +31,8 @@ The module also covers the distributional derivative (12.45) with the Heaviside 
 element spaces $X_h^{k,0}$ (12.57), the convergence estimates (12.58)–(12.60) for $k = 1$, the
 linear and quadratic shape functions (12.61)–(12.66), the structure and the condition number of the
 finite element stiffness matrix $A_{fe}$, Example 12.1, and the spectral method (12.68)–(12.69) as a
-generalized Galerkin method. The proofs specialize `Numlib.Analysis.PDE.Elliptic.EllipticInterval`,
-`Numlib.Analysis.Variational.Galerkin.Basic` and `Numlib.NumericalAnalysis.FiniteElement.Interval`.
+generalized Galerkin method. The proofs specialize `Numlib.Analysis.PDE.Elliptic.Interval`,
+`Numlib.Galerkin.Basic` and `Numlib.FiniteElement.Interval`.
 
 ## Main definitions
 

@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
-import Numlib.NumericalAnalysis.FiniteElement.Lagrange.SimplexLagrange
+import Numlib.FiniteElement.Lagrange.Simplex
 
 /-!
 # Elman, Silvester and Wathen, Chapter 3: Polynomial face and interior bubbles for simplicial Stokes velocity spaces

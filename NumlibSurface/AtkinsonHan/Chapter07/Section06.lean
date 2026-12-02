@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain
-import Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace
+import Numlib.Analysis.Sobolev.Boundary.Polygon.Trace
 import NumlibSurface.AtkinsonHan.Chapter07.Section03
 
 /-!
@@ -26,7 +26,7 @@ slits. On a $C^1$ domain, `Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDo
 surface measure, the outward normal, the divergence theorem and the trace, and the Sobolev formula
 is proved in `Numlib.Analysis.Sobolev.Boundary.Trace.Basic`. On a triangulated polygon,
 `Numlib.Analysis.Sobolev.Boundary.Polygon` and
-`Numlib.Analysis.Sobolev.Boundary.Polygon.PolygonTrace` provide the arclength measure, the outward
+`Numlib.Analysis.Sobolev.Boundary.Polygon.Trace` provide the arclength measure, the outward
 normal and the trace.
 
 ## Main results

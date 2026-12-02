@@ -16,8 +16,8 @@ vector norm" with the induced (consistent) matrix norm. Jacobian and Hessian mat
 matrices of `fderiv` in the standard basis (`jacobianMatrix`, `hessianMatrix`, surface
 definitions with bridge lemmas to `fderiv`), and spectral radii are `Matrix.complexSpectralRadius`.
 Backbone: `Numlib/Nonlinear/{Newton,FixedPoint,DifferenceJacobian,QuasiNewton}`,
-`Numlib/Optimization/*`, `Numlib/Projection/{OneDimensional,ConjugateDirection}`,
-`Numlib/Krylov/CG`, `Numlib/Variational/Minimization`, `Numlib/Analysis/Convex/Gateaux`.
+`Numlib/Optimization/*`, `Numlib/NumericalLinearAlgebra/Projection/{OneDimensional,ConjugateDirection}`,
+`Numlib/NumericalLinearAlgebra/Krylov/CG`, `Numlib/Analysis/Variational/Forms/Minimization`, `Numlib/Analysis/Convex/Function/Gateaux`.
 
 Two results are not formalized: Property 7.2 (Dennis–Moré superlinear convergence of Broyden's
 method), with the reason in its node, and the uniform clause of Property 7.17 (the existence,

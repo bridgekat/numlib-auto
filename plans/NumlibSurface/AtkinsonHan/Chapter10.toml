@@ -4,12 +4,12 @@ Atkinson–Han, Chapter 10: finite element analysis. Four sections: one-dimensio
 estimates via the reference element (10.3), and convergence of the finite element solution (10.4).
 
 The general theory is the backbone's `Numlib/FiniteElement/`: the `ℙ_k` Lagrange element on the
-principal lattice (`LagrangeElement`, Proposition 10.2.1 and the conformity of Example 10.2.3),
+principal lattice (`Lagrange/Triangle`, Proposition 10.2.1 and the conformity of Example 10.2.3),
 the reference-element estimates (`Interpolation`: Theorems 10.3.3, 10.3.5 and 10.3.9, Corollary
 10.3.7, Definition 10.3.6, Lemma 10.2.2) and Céa plus interpolation on a triangulation
-(`Triangle`: Theorem 10.4.1 and the Poisson error estimate of Example 10.4.2), on the
-triangulation scaffold of `Numlib/Geometry/Triangulation.lean` and
-`Numlib/Analysis/Sobolev/Triangulation.lean`. The section files restate each numbered result in
+(`Triangular/ErrorEstimate`: Theorem 10.4.1 and the Poisson error estimate of Example 10.4.2), on the
+triangulation scaffold of `Numlib/Geometry/Euclidean/Triangulation.lean` and
+`Numlib/FiniteElement/Conforming/Triangulation.lean`. The section files restate each numbered result in
 the book's terms — its `BilinForm` and `GalerkinProblem` of Chapters 8 and 9, its mesh parameter
 `meshSize` — and prove it by delegation. What is the book's own stays here: the §10.1 algebra, the
 low-degree nodal representations (10.2.23), Exercises 10.2.1 and 10.2.3, Example 10.2.3, Theorem

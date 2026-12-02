@@ -2,15 +2,15 @@ desc = '''
 Numerical optimization (Quarteroni–Sacco–Saleri §7.2–7.3; Nocedal–Wright, Dennis–Schnabel,
 Bertsekas as the general references): descent methods and their optimality conditions
 (`Descent`), inexact line searches and the global convergence of descent methods
-(`LineSearch`), nonlinear conjugate gradients as an extension of `Numlib/Krylov/CG`
-(`ConjugateGradient`), symmetric secant updates of the Hessian (`QuasiNewton`), and constrained
+(`LineSearch`), nonlinear conjugate gradients as an extension of `Numlib/NumericalLinearAlgebra/Krylov/CG`
+(`NonlinearConjugateGradient`), symmetric secant updates of the Hessian (`QuasiNewton`), and constrained
 optimization: Lagrange multipliers, Karush–Kuhn–Tucker points, penalty and augmented-Lagrangian
 methods (`Constrained`). Everything is stated on a real normed or inner product space with the
-derivative carried as data `f' : E → E →L[ℝ] ℝ` (as `Numlib/Analysis/Convex/Gateaux` does), and
+derivative carried as data `f' : E → E →L[ℝ] ℝ` (as `Numlib/Analysis/Convex/Function/Gateaux` does), and
 the surface specializes to `EuclideanSpace ℝ (Fin n)`. The quadratic case — exact line search
 along a direction, steepest descent, conjugate directions, Kantorovich's inequality — is
-`Numlib/Projection/OneDimensional`, `Numlib/Projection/ConjugateDirection`
-and `Numlib/Krylov/CG`, not repeated here.
+`Numlib/NumericalLinearAlgebra/Projection/OneDimensional`, `Numlib/NumericalLinearAlgebra/Projection/ConjugateDirection`
+and `Numlib/NumericalLinearAlgebra/Krylov/CG`, not repeated here.
 
 This directory is the algorithms, and it is the one that owns the word. The convex-analytic duality
 theory of an extremum problem — conjugates, Lagrangians, perturbation functions, duality gaps,

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.PDE.Elliptic.EllipticInterval.SturmLiouville
+import Numlib.Analysis.PDE.Elliptic.Interval.SturmLiouville
 import NumlibSurface.Brezis.Chapter08.Section05
 
 /-!
@@ -22,7 +22,7 @@ solution operator of the problem on $\mathbb{R}$ of Example 8 is bounded and sel
 compact.
 
 The proofs specialize the backbone module
-`Numlib.Analysis.PDE.Elliptic.EllipticInterval.SturmLiouville` and the spectral theorem
+`Numlib.Analysis.PDE.Elliptic.Interval.SturmLiouville` and the spectral theorem
 `ContinuousLinearMap.IsSymmetric.eigenvectorHilbertBasis` of chapter 6.
 
 ## Main results

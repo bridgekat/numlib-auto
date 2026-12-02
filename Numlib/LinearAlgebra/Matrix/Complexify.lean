@@ -301,7 +301,7 @@ $$(I - M^{-1} A)_{\mathbb{C}} = I - M_{\mathbb{C}}^{-1} A_{\mathbb{C}}.$$
 
 The inverse is `Ring.inverse`, which is $0$ at a singular matrix, as in
 `Stationary.Splitting.iterationOperator` of
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting`. -/
+`Numlib.NumericalLinearAlgebra.Stationary.Splitting`. -/
 theorem complexify_one_sub_inverse_mul (m A : Matrix n n ℝ) :
     complexify (1 - Ring.inverse m * A) = 1 - Ring.inverse (complexify m) * complexify A := by
   rw [complexify_sub, complexify_one, complexify_mul, ← nonsing_inv_eq_ringInverse,

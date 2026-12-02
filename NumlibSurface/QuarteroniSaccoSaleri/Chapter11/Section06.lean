@@ -28,8 +28,8 @@ The last part, Section 11.6.4, treats absolute stability: the region $\mathcal{A
 method is the set of $z = h\lambda$ for which all roots of $\Pi$ lie in the open unit disc. The
 module defines A-stability and $\vartheta$-stability, proves the explicit clause of Property 11.2,
 describes the region $\mathcal{A}^*$ of Remark 11.3, and defines relative stability (11.66). The
-proofs specialize the backbone module `Numlib.NumericalAnalysis.ODE.Multistep` at $E = \mathbb{R}$,
-and at $E = \mathbb{C}$ for the test problem, with `Numlib.Analysis.LinearRecurrence` for Lemma
+proofs specialize the backbone module `Numlib.ODE.Multistep` at $E = \mathbb{R}$,
+and at $E = \mathbb{C}$ for the test problem, with `Numlib.Analysis.RootCondition` for Lemma
 11.3.
 
 ## Main definitions

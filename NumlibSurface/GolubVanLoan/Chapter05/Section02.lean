@@ -32,7 +32,7 @@ bounds $Z \hat R = A + E$ with $Z$ orthogonal and a columnwise bound on $E$. The
 specialize `Numlib.LinearAlgebra.Matrix.Decomposition.QR`,
 `Numlib.LinearAlgebra.Matrix.Decomposition.Cholesky` and `Numlib.Analysis.Matrix.SingularValues`.
 The rounding statements build on the Householder and Givens programs of §5.1 and on
-`Numlib.NumericalAnalysis.FloatingPoint.Householder`.
+`Numlib.FloatingPoint.Householder`.
 
 ## Main definitions
 
@@ -120,7 +120,7 @@ The rounding statements build on the Householder and Givens programs of §5.1 an
 ## Implementation notes
 
 * Each algorithm is one program, generic in a monad and a rounding hook
-  (`Numlib.NumericalAnalysis.FloatingPoint.Program`). The exact specification `_spec` uses the monad
+  (`Numlib.FloatingPoint.Program`). The exact specification `_spec` uses the monad
   `Id` and the hook `pure`; the rounding theorem `_rounding` is about every run in the relational
   rounding model `fp`.
 * A Householder step on $A(j{:}m, j{:}n)$ is `GolubVanLoan.Chapter05.houseOn` followed by

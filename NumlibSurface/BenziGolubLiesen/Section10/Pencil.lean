@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ConstraintPencil
+import Numlib.NumericalLinearAlgebra.Preconditioner.ConstraintPencil
 
 /-!
 # Benzi, Golub and Liesen, Section 10.2: Constraint and indefinite preconditioning
@@ -18,7 +18,7 @@ nonzero eigenvalue is a Rayleigh quotient of $E$, the eigenvalue $0$ occurs exac
 and the nonzero eigenvalues are real and lie between $\min\{0, \lambda_{\min}(E)\}$ and
 $\max\{0, \lambda_{\max}(E)\}$. The zero eigenspace is the product of $\ker E$ and the whole
 multiplier space $\mathbb{C}^m$. The proofs specialize results in
-`Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.ConstraintPencil`.
+`Numlib.NumericalLinearAlgebra.Preconditioner.ConstraintPencil`.
 
 ## Main definitions
 

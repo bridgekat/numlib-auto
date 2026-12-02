@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.InnerProductSpace.Coercive
 import Numlib.Analysis.InnerProductSpace.Energy
-import Numlib.NumericalAnalysis.Nonlinear.FixedPoint
+import Numlib.Nonlinear.FixedPoint
 import Numlib.Analysis.Variational.Forms.Basic
 import Numlib.Analysis.Variational.Forms.LaxMilgram
 import NumlibSurface.AtkinsonHan.Chapter08.Section02
@@ -30,7 +30,7 @@ source records only later as (9.1.3), (9.1.7) and (9.4.2)–(9.4.7). The second 
 in the source already uses the operator $A : V \to V$ of (9.4.5). The proofs specialize the backbone
 modules `Numlib.Analysis.Variational.Forms.Basic` and
 `Numlib.Analysis.Variational.Forms.LaxMilgram`, and Exercise 8.3.1 uses the strongly monotone
-operators of `Numlib.NumericalAnalysis.Nonlinear.FixedPoint`.
+operators of `Numlib.Nonlinear.FixedPoint`.
 
 ## Main definitions
 

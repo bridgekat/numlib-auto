@@ -1,4 +1,4 @@
-import Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.HermitianSkewSplitting
+import Numlib.NumericalLinearAlgebra.Preconditioner.HermitianSkewSplitting
 import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 import Mathlib.Algebra.Order.Star.Real
 
@@ -7,7 +7,7 @@ import Mathlib.Algebra.Order.Star.Real
 
 The sign-flipped saddle-point matrix splits into its symmetric and skew-symmetric parts. This module
 formalizes the HSS splitting and the Schur reduction in [benzi2005numerical]. The correction formula
-specializes `Numlib.NumericalAnalysis.LinearAlgebra.Preconditioner.HermitianSkewSplitting`.
+specializes `Numlib.NumericalLinearAlgebra.Preconditioner.HermitianSkewSplitting`.
 
 ## Main definitions
 

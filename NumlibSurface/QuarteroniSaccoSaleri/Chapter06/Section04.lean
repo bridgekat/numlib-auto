@@ -24,7 +24,7 @@ $p_n'(z) = q_{n-1}(z; z)$ behind the Newton–Horner method (6.29).
 The module also states division with remainder (6.28), and Muller's method (6.30) with the order of
 convergence that the source cites. The proofs specialize `Numlib.RingTheory.Polynomial.Horner`,
 `Numlib.RingTheory.Polynomial.RuleOfSigns` and the Muller iteration in
-`Numlib.NumericalAnalysis.Nonlinear.Secant`, over Mathlib's `Polynomial.divByMonic`,
+`Numlib.Nonlinear.Secant`, over Mathlib's `Polynomial.divByMonic`,
 `Polynomial.signVariations` and `Polynomial.cauchyBound`.
 
 ## Main definitions

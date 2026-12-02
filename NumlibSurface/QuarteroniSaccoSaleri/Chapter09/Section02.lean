@@ -18,7 +18,7 @@ on $m$ panels of width $H = (b - a)/m$, (9.8), (9.14) and (9.17). The discrete m
 
 The rules are the backbone rules of `Numlib.Approximation.Quadrature.NewtonCotes`
 (`Quadrature.midpointRule`, `Quadrature.midpointSum`) and
-`Numlib.Approximation.Quadrature.CompositeQuadrature` (`Quadrature.trapezoidSum`,
+`Numlib.Approximation.Quadrature.Composite` (`Quadrature.trapezoidSum`,
 `Quadrature.simpsonSum`). The single-panel formulae (9.11) and (9.15) are the composite sums with
 one panel. The error formulae come from the Peano-kernel mean value theorems of those modules, and
 the discrete mean value theorem is `ContinuousOn.exists_sum_mul_eq_mul_sum` of

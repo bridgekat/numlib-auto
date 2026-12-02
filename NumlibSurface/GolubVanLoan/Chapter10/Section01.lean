@@ -2,11 +2,11 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.KrylovEigen
+import Numlib.NumericalLinearAlgebra.Eigen.Krylov
 import Numlib.Analysis.Normed.Operator.Spectrum.Perturbation
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.QRAlgorithm
-import Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Sturm
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Decomposition
+import Numlib.NumericalLinearAlgebra.Eigen.QRAlgorithm
+import Numlib.NumericalLinearAlgebra.Eigen.Sturm
+import Numlib.NumericalLinearAlgebra.Krylov.Decomposition
 import NumlibSurface.GolubVanLoan.Chapter01.Section01
 import NumlibSurface.GolubVanLoan.Chapter01.Section02
 import NumlibSurface.GolubVanLoan.Chapter08.Section04
@@ -26,13 +26,13 @@ of $T_k$: the residual bound (10.1.8), Golub's rank-one modification with its br
 the Kaniel–Paige–Saad bounds (Theorem 10.1.2, Corollary 10.1.3 and Theorem 10.1.4) in terms of
 Chebyshev polynomials, and the comparison (10.1.11) with the power method.
 
-The proofs specialize the backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`
-and `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Decomposition` (the Lanczos process as
+The proofs specialize the backbone modules `Numlib.NumericalLinearAlgebra.Krylov.Lanczos`
+and `Numlib.NumericalLinearAlgebra.Krylov.Decomposition` (the Lanczos process as
 Gram–Schmidt orthogonalization of the Krylov sequence, and the matrix form of the Lanczos relation),
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.KrylovEigen` (Ritz pairs and the Kaniel–Paige–Saad
+`Numlib.NumericalLinearAlgebra.Eigen.RayleighRitz` and
+`Numlib.NumericalLinearAlgebra.Eigen.Krylov` (Ritz pairs and the Kaniel–Paige–Saad
 bound), `Numlib.Analysis.Normed.Operator.Spectrum.Perturbation` (the residual bound) and
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.Sturm` (unreduced tridiagonal matrices), together with
+`Numlib.NumericalLinearAlgebra.Eigen.Sturm` (unreduced tridiagonal matrices), together with
 Theorem 8.1.8 and (8.4.2) of Chapter 8.
 
 ## Main definitions
@@ -109,7 +109,7 @@ Theorem 8.1.8 and (8.4.2) of Chapter 8.
   rounded dot product.
 * The exact semantics `GolubVanLoan.Chapter10.algorithm_10_1_1_spec` identifies every computed
   quantity with the Gram–Schmidt definition of the Lanczos process in
-  `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`.
+  `Numlib.NumericalLinearAlgebra.Krylov.Lanczos`.
 * The monotonicity $M_1 \le M_2 \le \cdots$ of §10.1.1, which says that the largest Ritz value
   increases with $k$, is the backbone's `LinearMap.IsSymmetric.eigenvalues_compression_mono`.
 * A quotient with a zero denominator, such as $\rho_1$ in Theorem 10.1.2 when

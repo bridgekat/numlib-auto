@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Normed.Ring.CondNumber
-import Numlib.NumericalAnalysis.Conditioning.LinearSystem
+import Numlib.Conditioning.LinearSystem
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
 import NumlibSurface.SaadSparse.Chapter01.Basics
 
@@ -23,7 +23,7 @@ has the condition number $(1 + |\alpha|)^2$, which is arbitrarily large.
 The $p$-norm $\|A\|_p$ of (1.7) and the condition number $\kappa_p(A)$ are the backbone's
 `Matrix.lpOpNorm` and `Matrix.condNumberLp` of `Numlib.Analysis.Matrix.OperatorNorm`. The
 perturbation bounds specialize the backbone module
-`Numlib.NumericalAnalysis.Conditioning.LinearSystem`.
+`Numlib.Conditioning.LinearSystem`.
 
 ## Main results
 
@@ -51,7 +51,7 @@ perturbation bounds specialize the backbone module
 * The condition number is the backbone's `NormedRing.condNumber` of the operator $x \mapsto Ax$ on
   `PiLp p (fun _ : Fin n => 𝕜)` (`Matrix.condNumberLp_eq_condNumber`). The perturbation bounds are
   `relative_error_le_condNumber`, `relative_error_le_condNumber_mul_relative_residual` and
-  `hasDerivAt_perturbed_solution` of `Numlib.NumericalAnalysis.Conditioning.LinearSystem`.
+  `hasDerivAt_perturbed_solution` of `Numlib.Conditioning.LinearSystem`.
 * The bridge that carries `hasDerivAt_perturbed_solution` to matrices is `Matrix.ringInverse_lpCLM`:
   the matrix inverse and the ring inverse of the induced operator agree, also at singular matrices,
   where both are $0$, because `Matrix.lpCLM` reflects invertibility (`Matrix.isUnit_lpCLM_iff`).
@@ -194,7 +194,7 @@ exists for complex perturbation parameters when the matrix entries are complex. 
 defined by the totalized inverse and agrees with the solution near zero.
 
 The proof is `hasDerivAt_perturbed_solution` of
-`Numlib.NumericalAnalysis.Conditioning.LinearSystem`, transported to matrices by
+`Numlib.Conditioning.LinearSystem`, transported to matrices by
 `Matrix.ringInverse_lpCLM`: the matrix inverse of $A + \varepsilon E$ is the ring inverse of the
 induced operator, also where it is singular. Since $A$ is nonsingular, $A + \varepsilon E$ is
 nonsingular for all small $\varepsilon$, so near $0$ the function is the solution of the

@@ -16,7 +16,7 @@ Sections 5.3–5.4 over the coordinate subspaces $K_i = \operatorname{span}\{e_i
 the two systems of normal equations $A^T A x = A^T b$ and $A A^T u = b$. This module proves the
 identification algorithm by algorithm, through `NumlibSurface.SaadSparse.Chapter05.Section03`,
 `NumlibSurface.SaadSparse.Chapter05.Section04` and the backbone
-`Numlib.NumericalAnalysis.LinearAlgebra.Projection.Additive`.
+`Numlib.NumericalLinearAlgebra.Projection.Additive`.
 
 One NE-SOR relaxation (Kaczmarz's method, Algorithm 8.1) is the one-dimensional Petrov–Galerkin step
 onto $\operatorname{span}\{A^T e_i\}$ orthogonally to $\operatorname{span}\{e_i\}$. One NR-SOR

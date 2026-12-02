@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.InnerProductSpace.l2Space
-import Numlib.Analysis.Convex.FixedPoint.Schauder
+import Numlib.Analysis.Convex.SchauderFixedPoint
 
 /-!
 # Atkinson and Han, Section 5.5: Completely Continuous Vector Fields
@@ -13,7 +13,7 @@ continuous on a set $K$ if it is continuous on $K$ and maps every bounded subset
 relatively compact set. Brouwer's theorem gives a fixed point for continuous self-maps of nonempty
 closed bounded convex sets in finite dimension. Schauder's theorem gives a fixed point on such a set
 in a Banach space when the map is completely continuous. The proofs specialize
-`Numlib.Analysis.Convex.FixedPoint.Schauder` and `Numlib.Analysis.Convex.FixedPoint.Brouwer`.
+`Numlib.Analysis.Convex.SchauderFixedPoint` and `Numlib.ThirdParty.FixedPoint.Brouwer`.
 
 ## Main definitions
 

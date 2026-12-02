@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Data.Nat.Choose.Sum
-import Numlib.LinearAlgebra.Matrix.GeneralizedInverse.BottDuffin
+import Numlib.LinearAlgebra.GeneralizedInverse.Matrix.BottDuffin
 import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Algebra.Order.Star.Real

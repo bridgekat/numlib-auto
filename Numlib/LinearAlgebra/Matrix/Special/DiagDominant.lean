@@ -82,8 +82,8 @@ kernel vector, and a boundary point of the Gershgorin discs gives such a $B = \m
 * This is the matrix-analytic layer only: nothing here mentions a splitting or an iteration. The
   convergence of the Jacobi and Gauss–Seidel iterations for these matrices, the explicit
   $\|\cdot\|_\infty$ contraction constants and the Gershgorin arguments for pencils are in
-  `Numlib.NumericalAnalysis.LinearAlgebra.Stationary.DiagDominant`, which builds on this module and
-  on `Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting`. With this split,
+  `Numlib.NumericalLinearAlgebra.Stationary.DiagDominant`, which builds on this module and
+  on `Numlib.NumericalLinearAlgebra.Stationary.Splitting`. With this split,
   `Numlib.LinearAlgebra.Matrix.Special.MMatrix` and the LU factorization can name the dominance
   predicates without importing the theory of stationary iterations.
 * The entries are measured with the norm of an `RCLike` field, which is the absolute value or the
@@ -155,7 +155,7 @@ theorem IsStrictDiagDominant.diag_ne_zero {A : Matrix n n 𝕜} (hA : A.IsStrict
 $\operatorname{diag}(a_{11}, \dots, a_{nn})$ is nonsingular.
 
 So the Jacobi, Gauss–Seidel and SOR splittings of $A$
-(`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.Splitting`) are defined. Every convergence
+(`Numlib.NumericalLinearAlgebra.Stationary.Splitting`) are defined. Every convergence
 statement about them carries this hypothesis. -/
 theorem IsStrictDiagDominant.isUnit_diagPart {A : Matrix n n 𝕜} (hA : A.IsStrictDiagDominant) :
     IsUnit (diagPart A) :=
@@ -275,7 +275,7 @@ strict inequality for at least one row, then $B$ is nonsingular. With $B = A$ th
 A nonzero kernel vector would make every row an equality row, by
 `Matrix.IsPatternIrreducible.norm_diag_eq_of_mulVec_eq_zero`, against the strict row. The
 general $B$ is the form that the convergence proofs of
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.DiagDominant` use. -/
+`Numlib.NumericalLinearAlgebra.Stationary.DiagDominant` use. -/
 theorem IsPatternIrreducible.isUnit_of_dominant {A B : Matrix n n 𝕜} (hA : A.IsPatternIrreducible)
     (hAB : ∀ i j, i ≠ j → A i j ≠ 0 → B i j ≠ 0)
     (hdom : ∀ i, ∑ j ∈ Finset.univ.erase i, ‖B i j‖ ≤ ‖B i i‖)

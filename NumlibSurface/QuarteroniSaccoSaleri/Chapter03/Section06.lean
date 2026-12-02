@@ -16,7 +16,7 @@ formula, which computes $A^{-1}$ from the recurrence $B_k = -AB_{k-1} + \alpha_k
 $\alpha_k = \operatorname{tr}(AB_{k-1})/k$.
 
 The proofs specialize the backbone modules
-`Numlib.NumericalAnalysis.LinearAlgebra.Direct.Substitution` (forward and backward substitution
+`Numlib.NumericalLinearAlgebra.Direct.Substitution` (forward and backward substitution
 `Matrix.forwardSubst` and `Matrix.backSubst`, the solve `Matrix.luSolve` and its correctness with a
 row permutation) and `Numlib.LinearAlgebra.Matrix.Spectrum.FaddeevLeVerrier` (the recurrence
 `Matrix.faddeevB`, `Matrix.faddeevAlpha` and the formula `Matrix.faddeevLeverrier_inv` for the

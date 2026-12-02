@@ -6,9 +6,9 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Data.Fin.VecNotation
-import Numlib.Analysis.Sobolev.Domain.Triangulation
-import Numlib.Approximation.Interpolation.NodalInterpolation
-import Numlib.NumericalAnalysis.FiniteElement.Interpolation
+import Numlib.FiniteElement.Conforming.Triangulation
+import Numlib.Approximation.Interpolation.Nodal
+import Numlib.FiniteElement.Interpolation
 
 /-!
 # Atkinson and Han, Section 10.2: Affine-equivalent finite elements
@@ -27,10 +27,10 @@ a_{ij}) \, \hat\lambda_i \hat\lambda_j.$$ Exercises 10.2.1 and 10.2.3 give the s
 representation for cubic functions on the principal lattice $\hat N_3$ and for bilinear functions on
 the reference square. Proposition 10.2.1 says that $\mathbb{P}_k$ is unisolvent on the principal
 lattice $\hat N_k$, and Example 10.2.3 builds the continuous piecewise linear element space on a
-triangulation. The results specialize `Numlib.NumericalAnalysis.FiniteElement.Interpolation`,
-`Numlib.NumericalAnalysis.FiniteElement.Lagrange.LagrangeElement`,
-`Numlib.Approximation.Interpolation.NodalInterpolation` and
-`Numlib.Analysis.Sobolev.Domain.Triangulation`.
+triangulation. The results specialize `Numlib.FiniteElement.Interpolation`,
+`Numlib.FiniteElement.Lagrange.Triangle`,
+`Numlib.Approximation.Interpolation.Nodal` and
+`Numlib.FiniteElement.Conforming.Triangulation`.
 
 ## Main definitions
 

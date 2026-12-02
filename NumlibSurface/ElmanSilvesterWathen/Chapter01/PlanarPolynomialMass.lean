@@ -2,8 +2,8 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.FiniteElement.Assembly.NodalMass
-import Numlib.NumericalAnalysis.FiniteElement.Assembly.NodalMassAssembly
+import Numlib.FiniteElement.Assembly.NodalMass
+import Numlib.FiniteElement.Assembly.GlobalNodalMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularTensorAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangularPolynomialError

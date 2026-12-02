@@ -25,7 +25,7 @@ Newton example of Theorem 3.1.1 shows that this order is attained (Theorem 3.2.2
 $\epsilon_2 \le 1$ finite, TR2 needs $O(\max(\epsilon_1^{-2} \epsilon_2^{-1}, \epsilon_2^{-3}))$
 evaluations (Theorem 3.2.6), and a one-dimensional example attains the order $\epsilon^{-3}$
 (Theorem 3.2.7). TR2 is an instance of the generic trust-region run of
-`Numlib.Optimization.ModelBased.TRRun`.
+`Numlib.Optimization.ModelBased.TrustRegionRun`.
 
 ## Main definitions
 

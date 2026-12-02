@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.ODE.RungeKutta
+import Numlib.ODE.RungeKutta
 import NumlibSurface.QuarteroniSaccoSaleri.Chapter11.Section03
 
 /-!
@@ -22,7 +22,7 @@ Section 11.8.3, and the stability function $R(z) = 1 + z b^T (I - zA)^{-1} \math
 regions of absolute stability of Section 11.8.4. Of Property 11.4 only the first clause is proved:
 an explicit $s$-stage method has order at most $s$.
 
-The proofs specialize `Numlib.NumericalAnalysis.ODE.RungeKutta` at the state space $\mathbb{R}$, and
+The proofs specialize `Numlib.ODE.RungeKutta` at the state space $\mathbb{R}$, and
 at $\mathbb{C}$ for the test problem $y' = \lambda y$. The one-step theory of Section 11.3, in
 `NumlibSurface.QuarteroniSaccoSaleri.Chapter11.Section03`, supplies the notions of truncation error,
 order, zero-stability, convergence and absolute stability.

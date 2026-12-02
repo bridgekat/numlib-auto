@@ -2,7 +2,7 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.Tactic.NoncommRing
-import Numlib.NumericalAnalysis.PDE.DomainDecomposition.LocalResidual
+import Numlib.DomainDecomposition.LocalResidual
 import NumlibSurface.BenziGolubLiesen.Section01
 
 /-!
@@ -13,8 +13,8 @@ restriction $R$, prolongation $P$ and coarse solver $D$, the coarse correction a
 $\alpha PDR(b-Ax)$ to the iterate between two smoothing sweeps. The coarse operator can come from
 rediscretization or be constructed as $RAP$. Local patch solves give additive and multiplicative
 Vanka smoothing and two-level Schwarz corrections. The proofs use
-`Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.ResidualCycle` and
-`Numlib.NumericalAnalysis.PDE.DomainDecomposition.LocalResidual`.
+`Numlib.NumericalLinearAlgebra.Multigrid.ResidualCycle` and
+`Numlib.DomainDecomposition.LocalResidual`.
 
 ## Main definitions
 

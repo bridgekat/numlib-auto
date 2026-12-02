@@ -2,10 +2,10 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.OrthogonalPolynomials
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalLinearAlgebra.Krylov.Arnoldi
+import Numlib.NumericalLinearAlgebra.Krylov.Lanczos
+import Numlib.NumericalLinearAlgebra.Krylov.OrthogonalPolynomials
+import Numlib.NumericalLinearAlgebra.Krylov.Subspace
 import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
 import NumlibSurface.SaadSparse.Chapter06.Section03
 
@@ -30,10 +30,10 @@ $q \mapsto q(A) v_1$ is an isomorphism from $\mathbb{P}_{m-1}$ onto $\mathcal{K}
 $v_{i+1} = q_i(A) v_1$ for polynomials $q_i$ of degree $i$ that are orthogonal for (6.85). The
 characteristic polynomial $p_{T_m}$ of $T_m$ minimizes $\|p(A) v_1\|_2$ among the monic polynomials
 $p$ of degree $m$, and $p_{T_m}(A) v_1 = \beta_2 \beta_3 \cdots \beta_{m+1} v_{m+1}$. The proofs
-specialize the backbone modules `Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Arnoldi`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Lanczos`,
-`Numlib.NumericalAnalysis.LinearAlgebra.Krylov.OrthogonalPolynomials` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Eigen.RayleighRitz`, and the Arnoldi theory of
+specialize the backbone modules `Numlib.NumericalLinearAlgebra.Krylov.Arnoldi`,
+`Numlib.NumericalLinearAlgebra.Krylov.Lanczos`,
+`Numlib.NumericalLinearAlgebra.Krylov.OrthogonalPolynomials` and
+`Numlib.NumericalLinearAlgebra.Eigen.RayleighRitz`, and the Arnoldi theory of
 `NumlibSurface.SaadSparse.Chapter06.Section03`.
 
 ## Main definitions

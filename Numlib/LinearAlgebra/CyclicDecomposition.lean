@@ -2,7 +2,7 @@ import Mathlib.Algebra.Module.PID
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.RCLike.Basic
 import Mathlib.LinearAlgebra.AnnihilatingPolynomial
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Subspace
+import Numlib.NumericalLinearAlgebra.Krylov.Subspace
 import Numlib.LinearAlgebra.Matrix.Spectrum.Jordan
 
 /-!

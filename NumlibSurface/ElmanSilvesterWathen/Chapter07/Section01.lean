@@ -2,12 +2,12 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.ResidualMinimax
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Hessenberg
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.TransposeFree
+import Numlib.NumericalLinearAlgebra.Krylov.Convergence.ResidualMinimax
+import Numlib.NumericalLinearAlgebra.Krylov.Hessenberg
+import Numlib.NumericalLinearAlgebra.Krylov.TransposeFree
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.CStarAlgebra.Spectrum
-import Numlib.NumericalAnalysis.LinearAlgebra.Krylov.Convergence.GMRES.BlockBound
+import Numlib.NumericalLinearAlgebra.Krylov.Convergence.GMRES.BlockBound
 
 /-!
 # Elman, Silvester and Wathen, Section 7.1: Krylov subspace methods

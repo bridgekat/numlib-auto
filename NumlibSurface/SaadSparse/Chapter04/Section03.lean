@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.LinearAlgebra.Matrix.Complexify
 import Numlib.LinearAlgebra.Matrix.NonsingularInverse
-import Numlib.NumericalAnalysis.LinearAlgebra.Stationary.ADI
+import Numlib.NumericalLinearAlgebra.Stationary.ADI
 import NumlibSurface.SaadSparse.Chapter02.Section02
 
 /-!
@@ -24,7 +24,7 @@ The section states no numbered result. It claims in prose that the sweep converg
 are symmetric positive definite and $r > 0$ is a constant. The module proves this claim, from every
 starting vector and for every right-hand side, without any assumption that $H$ and $V$ commute, and
 applies it to the five-point matrix of §2.2.5. The proofs specialize
-`Numlib.NumericalAnalysis.LinearAlgebra.Stationary.ADI` through `Matrix.toEuclideanCLM`.
+`Numlib.NumericalLinearAlgebra.Stationary.ADI` through `Matrix.toEuclideanCLM`.
 
 ## Main definitions
 

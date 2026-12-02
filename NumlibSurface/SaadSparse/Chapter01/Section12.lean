@@ -2,9 +2,9 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.Analysis.InnerProductSpace.Projection.ObliqueProjection
+import Numlib.Analysis.InnerProductSpace.Projection.Oblique
 import Numlib.Analysis.Matrix.ToEuclideanLin
-import Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic
+import Numlib.NumericalLinearAlgebra.Projection.Basic
 import NumlibSurface.SaadSparse.Common
 
 /-!
@@ -23,8 +23,8 @@ orthogonal to $L$ (Lemma 1.36). For bases $V$ of $M$ and $W$ of $L$, the project
 $P = V(W^H V)^{-1} W^H$, and $P = V W^H$ when $W^H V = I$. A projector is orthogonal exactly when it
 is Hermitian (Proposition 1.37), and the orthogonal projector onto $M$ gives the best approximation
 of $x$ from $M$ (Theorem 1.38 and Corollary 1.39). The proofs specialize the backbone modules
-`Numlib.Analysis.InnerProductSpace.Projection.ObliqueProjection` and
-`Numlib.NumericalAnalysis.LinearAlgebra.Projection.Basic`.
+`Numlib.Analysis.InnerProductSpace.Projection.Oblique` and
+`Numlib.NumericalLinearAlgebra.Projection.Basic`.
 
 ## Main definitions
 

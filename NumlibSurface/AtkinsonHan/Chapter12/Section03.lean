@@ -3,7 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.Complex.ExponentialBounds
-import Numlib.Approximation.Quadrature.CompositeQuadrature
+import Numlib.Approximation.Quadrature.Composite
 import Numlib.Approximation.Interpolation
 import Numlib.Approximation.Interpolation.PiecewiseLinearL2
 import Numlib.Analysis.IntegralEquations.Basic
@@ -25,8 +25,8 @@ on a uniform mesh of width $h$ (§12.3.2), $\|u - u_n\|_\infty = O(h^3)$ but
 $\|u - \hat u_n\|_\infty = O(h^4)$, and $u_n$ is also $O(h^4)$ accurate at the mesh points (Theorem
 12.3.3). For the Galerkin method with discontinuous piecewise linear functions applied to
 $50 u - K u = f$ with the kernel $e^{xy}$ (Example 12.3.2), $\|u - u_n\| = O(h^2)$ and
-$\|u - \hat u_n\| = O(h^4)$. The proofs specialize `Numlib.Analysis.IntegralEquations.SecondKind`,
-`Numlib.Approximation.Interpolation`, `Numlib.Approximation.Quadrature.CompositeQuadrature` and
+$\|u - \hat u_n\| = O(h^4)$. The proofs specialize `Numlib.IntegralEquations.SecondKind`,
+`Numlib.Approximation.Interpolation`, `Numlib.Approximation.Quadrature.Composite` and
 `Numlib.Approximation.Interpolation.PiecewiseLinearL2`.
 
 ## Main definitions

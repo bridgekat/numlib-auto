@@ -1,0 +1,70 @@
+[[node]]
+id = "Triangulation.localInterp"
+source = "Atkinson–Han, Theoretical Numerical Analysis, (10.3.2)"
+
+[[node]]
+id = "Triangulation.localInterp_apply"
+
+[[node]]
+id = "Triangulation.isNodalBasis_local"
+source = "Atkinson–Han, Theoretical Numerical Analysis, §10.2.2 (φᵢᴷ(xⱼᴷ) = δᵢⱼ)"
+
+[[node]]
+id = "Triangulation.localInterp_apply_node"
+
+[[node]]
+id = "Triangulation.contDiff_localInterp"
+
+[[node]]
+id = "Triangulation.localInterp_lineMap"
+
+[[node]]
+id = "Triangulation.IsConformingElement"
+source = "Atkinson–Han, Theoretical Numerical Analysis, §10.2.3, (10.2.6)"
+
+[[node]]
+id = "Triangulation.globalInterp"
+source = "Atkinson–Han, Theoretical Numerical Analysis, §10.3.4 (the global interpolant Π_h)"
+
+[[node]]
+id = "Triangulation.globalInterp_eq_of_mem_closedK"
+
+[[node]]
+id = "Triangulation.globalInterp_eq_of_mem_K"
+
+[[node]]
+id = "Triangulation.continuousOn_globalInterp"
+
+[[node]]
+id = "EuclideanSpace.isNodalBasis_baryCoord"
+
+[[node]]
+id = "EuclideanSpace.baryCoord_lineMap"
+
+[[node]]
+id = "Triangulation.localInterp_linear_vertex"
+
+[[node]]
+id = "Triangulation.isConformingElement_linear"
+source = "Atkinson–Han, Theoretical Numerical Analysis, Example 10.2.3"
+
+[[node]]
+id = "EuclideanSpace.IsEdgeUnisolvent"
+
+[[node]]
+id = "Triangulation.node_mem_closedK"
+
+[[node]]
+id = "Triangulation.localInterp_eq_nodalInterp_comp"
+
+[[node]]
+id = "Triangulation.globalInterp_congr"
+
+[[node]]
+id = "Triangulation.globalInterp_zero"
+
+[[node]]
+id = "Triangulation.localInterp_eq_zero_of_mem_segment"
+
+[[node]]
+id = "Triangulation.globalInterp_eqOn_frontier"

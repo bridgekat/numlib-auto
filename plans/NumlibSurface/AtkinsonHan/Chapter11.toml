@@ -29,7 +29,7 @@ The surface works over a real Hilbert space `V` throughout, with a real bilinear
 
 **Boundary round (2026-09-21).** The friction problem's boundary functional `j(v) = g ∫_Γ |v| ds`
 is now stated over the trace interface `BoundaryData.TraceFamily` of
-`Numlib/Analysis/Sobolev/Boundary/Data.lean` (instances: bounded `C¹` domains, polygons without
+`Numlib/Analysis/Sobolev/Boundary/Trace/Data.lean` (instances: bounded `C¹` domains, polygons without
 slits): `example_11_1_2` (with the pointwise form `example_11_1_2_pointwise` on `C¹` domains),
 `example_11_2_4`, `example_11_3_11`, `example_11_4_4` (on a triangulated polygon, with the `H²`
 regularity as explicit hypotheses) and `theorem_11_4_5` — the last through Hahn–Banach on

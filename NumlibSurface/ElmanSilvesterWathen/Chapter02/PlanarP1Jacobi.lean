@@ -2,7 +2,7 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Numlib.NumericalAnalysis.LinearAlgebra.Multigrid.SymmetricSmoothing
+import Numlib.NumericalLinearAlgebra.Multigrid.SymmetricSmoothing
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangleNodalEnergyLower
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.PlanarP1Multigrid
 

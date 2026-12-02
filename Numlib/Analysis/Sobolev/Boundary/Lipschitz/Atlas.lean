@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Sobolev.Boundary.Lipschitz.GraphOverlap
 import Numlib.Analysis.Sobolev.Boundary.Lipschitz.ContDiffDomain
-import Numlib.Analysis.Sobolev.Boundary.GaussGreen.ClosureGaussGreen
+import Numlib.Analysis.Sobolev.Boundary.GaussGreen.UpToBoundary
 
 /-!
 # Surface measure, outward normals and Gauss–Green for Lipschitz atlases

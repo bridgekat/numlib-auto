@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.LinearAlgebra.Matrix.Swap
-import Numlib.LinearAlgebra.Matrix.Block.BlockDiagonal
+import Numlib.LinearAlgebra.Matrix.Block.Diagonal
 import Numlib.LinearAlgebra.Matrix.Special.Hessenberg
 import Numlib.LinearAlgebra.Matrix.Rank
 import Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz
@@ -21,7 +21,7 @@ numbered item of these sections is a structure of Mathlib, and the declarations 
 book's items in the book's notation.
 
 The proofs use Mathlib and the backbone modules `Numlib.LinearAlgebra.Matrix.Rank` (the rank as the
-maximal order of a nonvanishing minor), `Numlib.LinearAlgebra.Matrix.Block.BlockDiagonal`,
+maximal order of a nonvanishing minor), `Numlib.LinearAlgebra.Matrix.Block.Diagonal`,
 `Numlib.LinearAlgebra.Matrix.Special.Band` and `Numlib.LinearAlgebra.Matrix.Special.Hessenberg`
 (banded, tridiagonal and Hessenberg shapes), and
 `Numlib.LinearAlgebra.Matrix.Special.TridiagonalToeplitz`.
