@@ -239,10 +239,11 @@ private theorem jordanBlock_commute_pinv_of_zeroBlockSize_le_one (k : ℕ) (μ :
 
 /-- **Lemma 2** of [benIsrael2003generalized], Chapter 4.
 A matrix in Jordan form is range-Hermitian exactly when its index is one. -/
-theorem lemma_4_2 {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem lemma_4_2 {ι : Type*} [Finite ι] [DecidableEq ι]
     (e : ι → ℕ) (μ : ι → ℂ) (r : ((i : ι) × Fin (e i)) ≃ n) :
     let J := (jordanForm e μ).reindex r r
     IsRangeHermitian J ↔ matrixIndex J = 1 := by
+  have := Fintype.ofFinite ι
   intro J
   constructor
   · exact exercise_4_12 J
@@ -273,12 +274,13 @@ theorem lemma_4_2 {ι : Type*} [Fintype ι] [DecidableEq ι]
 /-- **Theorem 5** of [benIsrael2003generalized], Chapter 4.
 At index one the group inverse is the similarity transform of the
 Moore–Penrose inverse of the Jordan form. -/
-theorem theorem_4_5 {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem theorem_4_5 {ι : Type*} [Finite ι] [DecidableEq ι]
     (e : ι → ℕ) (μ : ι → ℂ) (r : ((i : ι) × Fin (e i)) ≃ n) (P : (Matrix n n ℂ)ˣ) :
     let J := (jordanForm e μ).reindex r r
     let A := (P : Matrix n n ℂ) * J * (↑P⁻¹ : Matrix n n ℂ)
     matrixIndex A = 1 →
       IsGroupInverse A ((P : Matrix n n ℂ) * J.pinv * (↑P⁻¹ : Matrix n n ℂ)) := by
+  have := Fintype.ofFinite ι
   intro J A hA
   obtain ⟨G, hG, _⟩ := (theorem_4_2 A).mpr hA
   have hJ := hG.conj P⁻¹
@@ -559,7 +561,8 @@ private theorem isUnit_smul_one_add_eventually (A : Matrix n n ℂ) :
   have hr : (-A).charpoly.IsRoot z := by
     rw [Polynomial.IsRoot.def, Matrix.eval_charpoly, sub_neg_eq_add]
     simpa only [Matrix.scalar_apply, Matrix.smul_one_eq_diagonal] using hd
-  exact hz ⟨Multiset.mem_toFinset.mpr ((Polynomial.mem_roots (-A).charpoly_monic.ne_zero).mpr hr), hnz'⟩
+  exact hz ⟨Multiset.mem_toFinset.mpr ((Polynomial.mem_roots (-A).charpoly_monic.ne_zero).mpr hr),
+    hnz'⟩
 
 private theorem resolvent_mul_original_at_unit (A : Matrix n n ℂ) {z : ℂ}
     (h : IsUnit (z • (1 : Matrix n n ℂ) + A)) :
@@ -616,7 +619,8 @@ theorem resolvent_mul_original_tendsto_groupProjector {A X : Matrix n n ℂ}
   have hQ₀ : Q 0 = 1 := by simp [Q]
   have hInv : ContinuousAt (Inv.inv : Matrix n n ℂ → Matrix n n ℂ) (1 : Matrix n n ℂ) := by
     apply continuousAt_matrix_inv
-    simpa only [Matrix.det_one, Ring.inverse_eq_inv'] using continuousAt_inv₀ (one_ne_zero : (1 : ℂ) ≠ 0)
+    simpa only [Matrix.det_one, Ring.inverse_eq_inv']
+      using continuousAt_inv₀ (one_ne_zero : (1 : ℂ) ≠ 0)
   have ht : Tendsto (fun z : ℂ => P * (Q z)⁻¹) (𝓝[≠] 0) (𝓝 P) := by
     have h : Tendsto Q (𝓝 (0 : ℂ)) (𝓝 (Q 0)) := hQ.continuousAt
     rw [hQ₀] at h
@@ -631,7 +635,8 @@ theorem resolvent_mul_original_tendsto_groupProjector {A X : Matrix n n ℂ}
   have hQne : ∀ᶠ z in 𝓝 (0 : ℂ), (Q z).det ≠ 0 :=
     hQdet (isOpen_compl_singleton.mem_nhds (show (1 : ℂ) ∉ {0} from one_ne_zero))
   apply ht.congr'
-  filter_upwards [isUnit_smul_one_add_eventually A, hQne.filter_mono nhdsWithin_le_nhds] with z hz hq
+  filter_upwards [isUnit_smul_one_add_eventually A, hQne.filter_mono nhdsWithin_le_nhds]
+    with z hz hq
   symm
   apply hz.mul_left_cancel
   rw [resolvent_mul_original_at_unit A hz, ← mul_assoc]
@@ -682,7 +687,8 @@ theorem exercise_4_20 (A : Matrix n n ℂ) :
     have hc := (rangeHermitian_iff_commute_pinv A).mp hA
     have hX : IsGroupInverse A A.pinv := _root_.isGroupInverse_iff.mpr
       ⟨hc, A.mul_pinv_mul_self, A.pinv_mul_self_mul_pinv⟩
-    have h := (resolvent_mul_original_tendsto_groupProjector hX).mul (tendsto_const_nhds (x := A.pinv))
+    have h :=
+      (resolvent_mul_original_tendsto_groupProjector hX).mul (tendsto_const_nhds (x := A.pinv))
     rw [hc.eq, A.pinv_mul_self_mul_pinv] at h
     simpa only [mul_assoc] using h
   · intro h
@@ -799,7 +805,6 @@ private theorem rangeHermitian_reindex_iff {m : Type*} [Fintype m] [DecidableEq 
   rw [← map_mul, ← map_mul]
   exact f.injective.eq_iff
 
-set_option maxHeartbeats 600000 in
 /-- **Exercise 18** of [benIsrael2003generalized], Chapter 4, with unitary
 similarity. A range-Hermitian matrix is an orthogonal direct sum of a
 nonsingular block and a zero block. The finite set selects the first block. -/
@@ -934,9 +939,11 @@ private theorem reverseOrder_rowProjection {A : Matrix m n ℂ} {B : Matrix n p 
         simp only [← Matrix.mul_assoc, A.pinv_mul_self_mul_pinv])
     B.isHermitian_mul_pinv hQT hQP
 
+omit [DecidableEq m] in
 private theorem reverseOrder_colProjection {A : Matrix m n ℂ} {B : Matrix n p ℂ}
     (h : (A * B).pinv = B.pinv * A.pinv) :
     (B * B.pinv) * (Aᴴ * A * B) = Aᴴ * A * B := by
+  classical
   have h' : (Bᴴ * Aᴴ).pinv = Aᴴ.pinv * Bᴴ.pinv := by
     simp only [← conjTranspose_mul, pinv_conjTranspose, h]
   have hh := reverseOrder_rowProjection h'
@@ -978,7 +985,7 @@ private theorem commute_hermitian_pinv_of_commute {S G : Matrix n n ℂ}
   have hGP := hermitian_mul_pinv_commutes hG
   have hP' := hP
   rw [hGP] at hP'
-  show S * G.pinv = G.pinv * S
+  change S * G.pinv = G.pinv * S
   calc
     _ = S * ((G.pinv * G) * G.pinv) := by rw [G.pinv_mul_self_mul_pinv]
     _ = ((G.pinv * G) * S) * G.pinv := by rw [← Matrix.mul_assoc, ← hP'.eq]
@@ -993,20 +1000,23 @@ private theorem isHermitian_mul_of_commute {S T : Matrix n n ℂ}
   change (S * T)ᴴ = S * T
   rw [conjTranspose_mul, hS.eq, hT.eq, h.eq]
 
+omit [DecidableEq m] in
 private theorem projectedGrams_commute {A : Matrix m n ℂ} {B : Matrix n p ℂ}
     (hc : (B * B.pinv) * (Aᴴ * A * B) = Aᴴ * A * B)
     (hr : (A.pinv * A) * (B * Bᴴ * Aᴴ) = B * Bᴴ * Aᴴ) :
     Commute (B * B.pinv) (Aᴴ * A) ∧ Commute (A.pinv * A) (B * Bᴴ) := by
+  classical
   refine ⟨commute_of_projected_mul B (isHermitian_conjTranspose_mul_self A) hc, ?_⟩
   have hP : Aᴴ * Aᴴ.pinv = A.pinv * A := by rw [pinv_conjTranspose, pinv_mul_conjTranspose]
   rw [← hP] at hr ⊢
   exact commute_of_projected_mul Aᴴ (isHermitian_mul_conjTranspose_self B) hr
 
-set_option maxHeartbeats 600000 in
+omit [DecidableEq m] in
 private theorem reverseOrder_of_projectedGrams {A : Matrix m n ℂ} {B : Matrix n p ℂ}
     (hc : (B * B.pinv) * (Aᴴ * A * B) = Aᴴ * A * B)
     (hr : (A.pinv * A) * (B * Bᴴ * Aᴴ) = B * Bᴴ * Aᴴ) :
     (A * B).pinv = B.pinv * A.pinv := by
+  classical
   let P := A.pinv * A
   let Q := B * B.pinv
   let G := Aᴴ * A
@@ -1079,12 +1089,13 @@ private theorem mul_range_le_left (A : Matrix m n ℂ) (B : Matrix n p ℂ) :
   rw [toEuclideanLin_mul]
   exact LinearMap.range_comp_le_range _ _
 
-set_option maxHeartbeats 800000 in
+omit [DecidableEq m] in
 /-- **Exercise 23** of [benIsrael2003generalized], Chapter 4. The
 Moore–Penrose inverse reverses the factors exactly when their two Gram
 matrices have a range-Hermitian product. -/
 theorem exercise_4_23 (A : Matrix m n ℂ) (B : Matrix n p ℂ) :
     (A * B).pinv = B.pinv * A.pinv ↔ IsRangeHermitian (Aᴴ * A * (B * Bᴴ)) := by
+  classical
   let G := Aᴴ * A
   let H := B * Bᴴ
   let P := A.pinv * A

@@ -27,7 +27,8 @@ open cells intersect. -/
 theorem poissonRectangle_not_disjoint_of_side_endpoint
     (K T : PoissonRectangle) (e : Fin 4) (x : V)
     (hx : K.vertex (PoissonRectangle.edgeStart e) = x ∨ K.vertex (PoissonRectangle.edgeEnd e) = x)
-    (hn : if 0 < poissonRectangleSideNormalSign e then T.coordUpper (normalCoord e) = x (normalCoord e)
+    (hn : if 0 < poissonRectangleSideNormalSign e then T.coordUpper (normalCoord e) =
+      x (normalCoord e)
       else T.coordLower (normalCoord e) = x (normalCoord e))
     (hopen : ∀ k ≠ normalCoord e, x k ∈ Ioo (T.coordLower k) (T.coordUpper k)) :
     ¬ Disjoint (K.cell : Set V) (T.cell : Set V) := by

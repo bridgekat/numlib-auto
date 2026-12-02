@@ -852,10 +852,10 @@ theorem range_ker_submodule (T : E →ₗ[K] F) :
     (↑T.range : Set F) = Set.range T ∧ (↑T.ker : Set E) = T ⁻¹' {0} := by
   exact ⟨rfl, Set.ext fun _ => LinearMap.mem_ker⟩
 
-omit [DecidableEq k] in
+omit [DecidableEq k] [Fintype k] in
 /-- **Exercise 26** of [benIsrael2003generalized], Chapter 0. Composition is
 linear, and its matrix is the product in compatible bases. -/
-theorem toMatrix_comp (e : Basis i K E) (f : Basis j K F) (g : Basis k K G)
+theorem toMatrix_comp [Finite k] (e : Basis i K E) (f : Basis j K F) (g : Basis k K G)
     (A : F →ₗ[K] G) (B : E →ₗ[K] F) :
     (A.comp B).toMatrix e g = A.toMatrix f g * B.toMatrix e f :=
   LinearMap.toMatrix_comp e f g A B
@@ -1570,18 +1570,19 @@ noncomputable abbrev inducedMatrixNorm {m n : Type*} [Fintype n]
     (q : Seminorm ℂ (m → ℂ)) (p : Seminorm ℂ (n → ℂ)) (A : Matrix m n ℂ) : ℝ := inducedNorm q p A
 
 /-- The induced norm is the supremum of norm ratios over nonzero vectors. -/
-theorem inducedMatrixNorm_eq_iSup_div {m n : Type*} [Fintype m] [Fintype n]
+theorem inducedMatrixNorm_eq_iSup_div {m n : Type*} [Finite m] [Fintype n]
     (q : Seminorm ℂ (m → ℂ)) (p : Seminorm ℂ (n → ℂ)) (hp : ∀ x, p x = 0 → x = 0)
     (A : Matrix m n ℂ) :
     inducedMatrixNorm q p A = ⨆ x : {x : n → ℂ // x ≠ 0}, q (A *ᵥ x) / p x :=
   inducedNorm_eq_iSup_div (q := q) (p := p) hp A
 
 /-- The induced matrix norm is consistent and least among consistent norms. -/
-theorem inducedMatrixNorm_consistent_le {m n : Type*} [Fintype m] [Fintype n]
+theorem inducedMatrixNorm_consistent_le {m n : Type*} [Finite m] [Fintype n]
     (q : Seminorm ℂ (m → ℂ)) (p : Seminorm ℂ (n → ℂ)) (hq : ∀ y, q y = 0 → y = 0)
     (hp : ∀ x, p x = 0 → x = 0) :
     areConsistentNorms (inducedMatrixNorm q p) p q ∧
       ∀ N : Matrix m n ℂ → ℝ, areConsistentNorms N p q → ∀ A, inducedMatrixNorm q p A ≤ N A := by
+  have := Fintype.ofFinite m
   refine ⟨⟨isVectorNorm_of_seminorm (inducedSeminorm q p hp)
     (fun A => (inducedNorm_eq_zero_iff (q := q) (p := p) hq hp A).mp),
     isVectorNorm_of_seminorm p hp, isVectorNorm_of_seminorm q hq,
@@ -1590,7 +1591,7 @@ theorem inducedMatrixNorm_consistent_le {m n : Type*} [Fintype m] [Fintype n]
   exact inducedNorm_le_of_isConsistent hN.2.2.2 A (hN.1.nonneg A)
 
 /-- The induced norms are submultiplicative for every compatible product. -/
-theorem inducedMatrixNorm_mul_le {l m n : Type*} [Fintype l] [Fintype m] [Fintype n]
+theorem inducedMatrixNorm_mul_le {l m n : Type*} [Finite l] [Fintype m] [Fintype n]
     (r : Seminorm ℂ (l → ℂ)) (q : Seminorm ℂ (m → ℂ)) (p : Seminorm ℂ (n → ℂ))
     (hq : ∀ y, q y = 0 → y = 0) (hp : ∀ x, p x = 0 → x = 0)
     (A : Matrix l m ℂ) (B : Matrix m n ℂ) :
@@ -1600,7 +1601,7 @@ theorem inducedMatrixNorm_mul_le {l m n : Type*} [Fintype l] [Fintype m] [Fintyp
 /-- **Exercise 36**, Equation (55), of [benIsrael2003generalized].
 Both the unit sphere and closed unit ball have the same attained maximum
 of the image norm. The ball formula uses the image norm also at zero. -/
-theorem inducedMatrixNorm_eq_max {m n : Type*} [Fintype m] [Fintype n] [Nonempty n]
+theorem inducedMatrixNorm_eq_max {m n : Type*} [Finite m] [Fintype n] [Nonempty n]
     (q : Seminorm ℂ (m → ℂ)) (p : Seminorm ℂ (n → ℂ)) (hp : ∀ x, p x = 0 → x = 0)
     (A : Matrix m n ℂ) :
     let S := inducedMatrixNorm q p A
@@ -1671,9 +1672,10 @@ theorem frobenius_opNorm_unitarilyInvariant {m n : Type*} [Fintype m] [Fintype n
 
 /-- **Exercise 41**, Equation (59), of [benIsrael2003generalized]. Every
 submultiplicative matrix norm bounds the spectral radius. -/
-theorem spectralRadius_le_matrixNorm {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
+theorem spectralRadius_le_matrixNorm {n : Type*} [Fintype n] [Nonempty n]
     (N : Matrix n n ℂ → ℝ) (hN : IsMatrixNorm N) (hMul : ∀ A B, N (A * B) ≤ N A * N B)
     (A : Matrix n n ℂ) : spectralRadius A ≤ N A := by
+  classical
   obtain ⟨p, hp⟩ := exists_consistentVectorNorm N hN hMul
   have h := spectralRadius_le_of_isConsistent
     (fun x => (hp.2.1.eq_zero_iff x).mp) hp.2.2.2 A
@@ -1683,10 +1685,11 @@ theorem spectralRadius_le_matrixNorm {n : Type*} [Fintype n] [DecidableEq n] [No
 /-- **Exercise 42** of [benIsrael2003generalized]. Submultiplicative
 matrix norms approximate the spectral radius of any prescribed square matrix
 arbitrarily closely. The witnesses may be taken to be induced norms. -/
-theorem exists_matrixNorm_le_spectralRadius_add {n : Type*} [Fintype n] [DecidableEq n]
+theorem exists_matrixNorm_le_spectralRadius_add {n : Type*} [Fintype n]
     (A : Matrix n n ℂ) {ε : ℝ} (hε : 0 < ε) :
     ∃ N : Matrix n n ℂ → ℝ, IsMatrixNorm N ∧ (∀ B C, N (B * C) ≤ N B * N C) ∧
       N A ≤ spectralRadius A + ε := by
+  classical
   obtain ⟨p, hp, h⟩ := exists_inducedNorm_le_spectralRadius_add A hε
   refine ⟨inducedMatrixNorm p p, (inducedMatrixNorm_consistent_le p p hp hp).1.1, ?_, h⟩
   exact inducedMatrixNorm_mul_le p p p hp hp

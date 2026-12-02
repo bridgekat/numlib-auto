@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularAveragingGradient
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleSideTraceBounds
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Weak side means and nodal discrepancies on fitted rectangles
+# Elman, Silvester and Wathen, Chapter 1: Weak side means and nodal discrepancies on rectangles
 
 Local smooth density extends the side mean estimates to physical $H^1$ functions. The two incidences
 of an interior side use the same arclength trace. A side chain then gives the local nodal

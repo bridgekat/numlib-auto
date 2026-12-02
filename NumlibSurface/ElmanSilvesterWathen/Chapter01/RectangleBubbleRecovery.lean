@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleEdgeResidual
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Residual moments recovered by the rectangular bubble correction
+# Elman, Silvester and Wathen, Chapter 1: Residual moments of the rectangular bubble correction
 
 The center test gives (1.109). Subtracting a multiple of the center test from a midpoint side test
 isolates its weighted arclength moment in (1.110). This moment measures one scalar per side. This

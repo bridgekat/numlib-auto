@@ -34,13 +34,16 @@ section Coordinates
 variable {ι : Type*} [Fintype ι] {a b : ℝ}
 
 /-- The value or first derivative of a vector Sobolev function as a vector in $L^2$. -/
-def intervalVectorSobolevDeriv (u : IntervalVectorSobolev ι a b) (j : Fin 2) : IntervalVectorL2 ι a b :=
+def intervalVectorSobolevDeriv (u : IntervalVectorSobolev ι a b) (j : Fin 2) :
+    IntervalVectorL2 ι a b :=
   WithLp.toLp 2 (fun i => SobolevInterval.deriv (u i) j)
 
 /-- Differentiation from the vector Sobolev space to the vector $L^2$ space is continuous linear. -/
-def intervalVectorSobolevDerivCLM (j : Fin 2) : IntervalVectorSobolev ι a b →L[ℝ] IntervalVectorL2 ι a b :=
+def intervalVectorSobolevDerivCLM (j : Fin 2) :
+    IntervalVectorSobolev ι a b →L[ℝ] IntervalVectorL2 ι a b :=
   (PiLp.continuousLinearEquiv 2 ℝ _).symm.toContinuousLinearMap.comp
-    (ContinuousLinearMap.pi fun i => (SobolevInterval.derivL 1 a b j).comp (ContinuousLinearMap.proj i))
+    (ContinuousLinearMap.pi fun i =>
+      (SobolevInterval.derivL 1 a b j).comp (ContinuousLinearMap.proj i))
 
 /-- Evaluation of the continuous linear derivative map. -/
 @[simp] theorem intervalVectorSobolevDerivCLM_apply (j : Fin 2) (u : IntervalVectorSobolev ι a b) :
@@ -404,13 +407,16 @@ theorem intervalVectorMatrixSobolevMul_deriv_zero (A : ℝ → Matrix κ ι ℝ)
     (hA : ∀ i j, ContDiffOn ℝ 1 (fun t => A t i j) (Icc a b))
     (u : IntervalVectorSobolev ι a b) :
     intervalVectorSobolevDeriv (intervalVectorMatrixSobolevMul A hab hA u) 0 =
-      intervalVectorMatrixL2Mul A (fun i j => (hA i j).continuousOn) (intervalVectorSobolevDeriv u 0) := by
+      intervalVectorMatrixL2Mul A (fun i j => (hA i j).continuousOn)
+      (intervalVectorSobolevDeriv u 0) := by
   apply PiLp.ext
   intro i
   apply Lp.ext
-  filter_upwards [intervalVectorSobolevDeriv_zero_ae_eq_rep (intervalVectorMatrixSobolevMul A hab hA u),
+  filter_upwards [intervalVectorSobolevDeriv_zero_ae_eq_rep
+    (intervalVectorMatrixSobolevMul A hab hA u),
     intervalVectorSobolevDeriv_zero_ae_eq_rep u,
-    intervalVectorMatrixL2Mul_ae A (fun i j => (hA i j).continuousOn) (intervalVectorSobolevDeriv u 0),
+    intervalVectorMatrixL2Mul_ae A (fun i j => (hA i j).continuousOn)
+    (intervalVectorSobolevDeriv u 0),
     ae_restrict_mem (μ := volume) measurableSet_Ioo] with t hproduct hu hmul ht
   exact congrFun (hproduct.trans ((intervalVectorMatrixSobolevMul_rep A hab hA u
     (Ioo_subset_Icc_self ht)).trans (hu ▸ hmul.symm))) i
@@ -463,12 +469,15 @@ theorem intervalVectorMatrix_green (hab : a < b) (A₁ A₀ : ℝ → Matrix ι 
     (hA₁ : ∀ i j, ContDiffOn ℝ 1 (fun t => A₁ t i j) (Icc a b))
     (hA₀ : ∀ i j, ContinuousOn (fun t => A₀ t i j) (Icc a b))
     (u v : IntervalVectorSobolev ι a b) :
-    ⟪intervalVectorMatrixL2Mul A₁ (fun i j => (hA₁ i j).continuousOn) (intervalVectorSobolevDeriv u 1) +
-      intervalVectorMatrixL2Mul A₀ hA₀ (intervalVectorSobolevDeriv u 0), intervalVectorSobolevDeriv v 0⟫_ℝ -
+    ⟪intervalVectorMatrixL2Mul A₁ (fun i j => (hA₁ i j).continuousOn)
+      (intervalVectorSobolevDeriv u 1) +
+      intervalVectorMatrixL2Mul A₀ hA₀ (intervalVectorSobolevDeriv u 0),
+      intervalVectorSobolevDeriv v 0⟫_ℝ -
     ⟪intervalVectorSobolevDeriv u 0,
       -(intervalVectorSobolevDeriv
         (intervalVectorMatrixSobolevMul (fun t => (A₁ t)ᵀ) hab (fun i j => hA₁ j i) v) 1) +
-      intervalVectorMatrixL2Mul (fun t => (A₀ t)ᵀ) (fun i j => hA₀ j i) (intervalVectorSobolevDeriv v 0)⟫_ℝ =
+      intervalVectorMatrixL2Mul (fun t => (A₀ t)ᵀ) (fun i j => hA₀ j i)
+      (intervalVectorSobolevDeriv v 0)⟫_ℝ =
     intervalVectorSobolevRep u b ⬝ᵥ (A₁ b)ᵀ.mulVec (intervalVectorSobolevRep v b) -
     intervalVectorSobolevRep u a ⬝ᵥ (A₁ a)ᵀ.mulVec (intervalVectorSobolevRep v a) := by
   let w := intervalVectorMatrixSobolevMul (fun t => (A₁ t)ᵀ) hab (fun i j => hA₁ j i) v

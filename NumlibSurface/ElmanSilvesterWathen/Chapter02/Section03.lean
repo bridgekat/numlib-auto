@@ -478,7 +478,8 @@ theorem neumannPoisson_mass_mean_eq_integral {d : ℕ} {Ω : Opens (FlowSpace d)
     (∀ a : Fin n → ℝ, (fun _ => 1) ⬝ᵥ (poissonMassMatrix φ *ᵥ a) =
       ∫ x in (Ω : Set (FlowSpace d)),
         poissonVolumeValue (∑ i, a i • (φ i : SobolevEuclidean d 1 2 Ω)) x) ∧
-    (fun _ => 1) ⬝ᵥ (poissonMassMatrix φ *ᵥ (fun _ => 1)) = volume.real (Ω : Set (FlowSpace d)) := by
+    (fun _ => 1) ⬝ᵥ (poissonMassMatrix φ *ᵥ (fun _ => 1)) =
+    volume.real (Ω : Set (FlowSpace d)) := by
   have hpair (a : Fin n → ℝ) : (fun _ => 1) ⬝ᵥ (poissonMassMatrix φ *ᵥ a) =
       ∫ x in (Ω : Set (FlowSpace d)),
         poissonVolumeValue (∑ i, a i • (φ i : SobolevEuclidean d 1 2 Ω)) x := by

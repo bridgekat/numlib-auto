@@ -347,7 +347,8 @@ theorem IsUnsteadyOseenGalerkin.of_endpointTR
   have hAcc (u : StokesVelocity Ω) :
       navierStokesLoad Ω (fun i => aOld i) u = ⟪aOld, velocityToL2 Ω u⟫_ℝ := by
     rw [PiLp.inner_apply]
-    simp only [navierStokesLoad, sum_apply, ContinuousLinearMap.comp_apply, Elliptic.load_apply_inner]
+    simp only [navierStokesLoad, sum_apply, ContinuousLinearMap.comp_apply,
+      Elliptic.load_apply_inner]
     rfl
   have hv := ((equation_10_34 Ω E traceD g hk ν w old (lift + δ) q aOld).mp hm).2
   refine ⟨?_, (equation_10_35 Ω Y k old (lift + δ)).mp hd⟩

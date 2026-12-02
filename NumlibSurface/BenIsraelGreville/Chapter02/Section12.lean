@@ -558,7 +558,7 @@ structure IsFractionalReflexiveInverse (A : Matrix m n R) (U : Matrix n m L) : P
   mul_rev : ∃ E : Matrix n n R, fractionMatrixCast E = U * fractionMatrixCast A
 
 omit [IsDomain R] in
-private theorem equivFun_symm_single {ι M : Type*} [Fintype ι] [DecidableEq ι] [AddCommGroup M]
+private theorem equivFun_symm_single {ι M : Type*} [Finite ι] [DecidableEq ι] [AddCommGroup M]
     [Module R M] (b : Basis ι R M) (i : ι) :
     b.equivFun.symm (Pi.single i 1) = b i := by
   apply b.equivFun.injective

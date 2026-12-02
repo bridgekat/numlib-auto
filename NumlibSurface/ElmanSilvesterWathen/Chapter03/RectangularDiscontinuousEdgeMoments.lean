@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousSide
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementSideComparison
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Quantitative midpoint tests for internal macroelement pressure jumps
+# Elman, Silvester and Wathen, Chapter 3: Midpoint tests for macroelement pressure jumps
 
 This module accompanies Chapter 3 of [elman2014finite]. Internal midpoint moments control the
 area-weighted macroelement jump of a cell-constant pressure by its actual homogeneous Q₂ divergence

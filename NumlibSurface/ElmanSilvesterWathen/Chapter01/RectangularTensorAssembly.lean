@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section05
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Conforming higher-order elements on rectangular Poisson meshes
+# Elman, Silvester and Wathen, Chapter 1: Conforming higher-order elements on rectangular meshes
 
 The restriction of a Cartesian tensor interpolant to a physical rectangle side is its
 one-dimensional nodal interpolant. On a fitted edge-to-edge rectangular mesh, this gives matching

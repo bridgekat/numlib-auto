@@ -57,8 +57,8 @@ theorem cg_errorPolynomial_intervalInfBound {A : Matrix (Fin n) (Fin n) ℝ}
         poissonEnergyNorm A (u - u₀) ≤
       ⨅ p : poissonIterationPolynomials k, ⨆ x : Icc a b, |p.val.eval x.val| := by
   intro hs hn hinterval
-  haveI : Nonempty (poissonIterationPolynomials k) := ⟨⟨1, by simp, by simp⟩⟩
-  haveI : Nonempty (Icc a b) := ⟨⟨_, hinterval 0⟩⟩
+  have : Nonempty (poissonIterationPolynomials k) := ⟨⟨1, by simp, by simp⟩⟩
+  have : Nonempty (Icc a b) := ⟨⟨_, hinterval 0⟩⟩
   have hcg := cg_errorPolynomial_spectralInfBound (u₀ := u₀) hA hu k
   refine hcg.trans (le_ciInf fun p => ?_)
   have hbelow : BddBelow (range (fun q : poissonIterationPolynomials k =>

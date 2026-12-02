@@ -36,7 +36,8 @@ open Filter Metric Topology Bornology
 /-- The winding index is constant on each connected component of a loop's complement. -/
 theorem complexPathIndex_eq_of_mem_connectedComponentIn {a z w : ℂ} {γ : Path a a}
     (hγ : γ.IsLipschitz) (hz : z ∉ Set.range γ)
-    (hw : w ∈ connectedComponentIn ((Set.range γ)ᶜ) z) : complexPathIndex γ w = complexPathIndex γ z := by
+    (hw : w ∈ connectedComponentIn ((Set.range γ)ᶜ) z) :
+      complexPathIndex γ w = complexPathIndex γ z := by
   have hOpen : IsOpen ((Set.range γ)ᶜ) := (isCompact_range γ.continuous).isClosed.isOpen_compl
   have hDer (u : ℂ) (hu : u ∈ connectedComponentIn ((Set.range γ)ᶜ) z) :=
     complexPathIndex_hasDerivAt_zero hγ (connectedComponentIn_subset _ _ hu)
@@ -75,7 +76,8 @@ def HasPositiveCycleIndex {ι : Type*} [Fintype ι] {a : ι → ℂ}
 theorem isOpen_complexCycleEnclosure {ι : Type*} [Fintype ι] {a : ι → ℂ}
     {γ : (i : ι) → Path (a i) (a i)} (hγ : ∀ i, (γ i).IsLipschitz) :
     IsOpen (complexCycleEnclosure γ) := by
-  have hK : IsCompact (⋃ i, Set.range (γ i)) := isCompact_iUnion fun i => isCompact_range (γ i).continuous
+  have hK : IsCompact (⋃ i, Set.range (γ i)) :=
+    isCompact_iUnion fun i => isCompact_range (γ i).continuous
   apply isOpen_iff_mem_nhds.mpr
   intro w hw
   have hNot : w ∉ ⋃ i, Set.range (γ i) := fun he => by
@@ -90,7 +92,8 @@ theorem isBounded_complexCycleEnclosure {ι : Type*} [Fintype ι] {a : ι → �
     {γ : (i : ι) → Path (a i) (a i)} (hγ : ∀ i, (γ i).IsLipschitz) :
     IsBounded (complexCycleEnclosure γ) := by
   have h : ∀ᶠ z in cocompact ℂ, z ∈ (complexCycleEnclosure γ)ᶜ :=
-    (complexTotalPathIndex_eventually_zero hγ).mono fun z hz hE => zero_ne_one (hz.1.symm.trans hE.2)
+    (complexTotalPathIndex_eventually_zero hγ).mono fun z hz hE =>
+      zero_ne_one (hz.1.symm.trans hE.2)
   rw [isBounded_def, Metric.cobounded_eq_cocompact]
   exact h
 
@@ -128,7 +131,8 @@ noncomputable def LipschitzReparametrization.of_rectifiable {a b : ℂ} (γ : Pa
   exact ⟨η, ρ, ⟨K, h.1⟩, h.2⟩
 
 /-- The increasing reparametrization preserves the whole geometric trace. -/
-theorem LipschitzReparametrization.range_eq {a b : ℂ} {γ : Path a b} (η : γ.LipschitzReparametrization) :
+theorem LipschitzReparametrization.range_eq {a b : ℂ} {γ : Path a b} (η :
+    γ.LipschitzReparametrization) :
     Set.range η.path = Set.range γ := by
   apply Set.Subset.antisymm
   · rintro z ⟨t,rfl⟩
@@ -188,7 +192,8 @@ theorem complexLineIntegral_subpath {a b : ℂ} {γ : Path a b} (hγ : γ.IsLips
     have h1 := (measurePreserving_add_left (volume : Measure ℝ) (s : ℝ)).quasiMeasurePreserving
     have h2 := MeasureTheory.Measure.quasiMeasurePreserving_smul (volume : Measure ℝ) hc
     exact h1.comp h2
-  have hDiff : ∀ᵐ u ∂volume, DifferentiableAt ℝ γ.extend (α u) := hQA.ae (hK.ae_differentiableAt (μ := volume))
+  have hDiff : ∀ᵐ u ∂volume, DifferentiableAt ℝ γ.extend (α u) :=
+    hQA.ae (hK.ae_differentiableAt (μ := volume))
   have hEq {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1) :
       (γ.subpath s t).extend =ᶠ[𝓝 u] (γ.extend ∘ α) := by
     filter_upwards [Ioo_mem_nhds hu.1 hu.2] with v hv
@@ -219,12 +224,14 @@ section OrientedContourReparametrizations
 open Filter Metric Topology
 open scoped unitInterval
 
-private noncomputable def complexLineIntegralUpTo {a b : ℂ} (γ : Path a b) (f : ℂ → ℂ) (t : I) : ℂ :=
+private noncomputable def complexLineIntegralUpTo {a b : ℂ} (γ : Path a b) (f : ℂ → ℂ) (t : I) :
+    ℂ :=
   ∫ u in (0 : ℝ)..(t : ℝ), deriv γ.extend u • f (γ.extend u)
 
 private theorem complexLineIntegralUpTo_sub {a b : ℂ} {γ : Path a b} (hγ : γ.IsLipschitz)
     {f : ℂ → ℂ} (hf : ContinuousOn f (Set.range γ)) (s t : I) :
-    complexLineIntegralUpTo γ f t - complexLineIntegralUpTo γ f s = complexLineIntegral (γ.subpath s t) f := by
+    complexLineIntegralUpTo γ f t - complexLineIntegralUpTo γ f s =
+      complexLineIntegral (γ.subpath s t) f := by
   let w (u : ℝ) := deriv γ.extend u • f (γ.extend u)
   have hI : IntervalIntegrable w volume 0 1 := by
     apply (complexLineIntegral_intervalIntegrable_lipschitz hγ hf).congr_ae
@@ -243,7 +250,8 @@ itself need only be an order isomorphism. -/
 theorem complexLineIntegral_eq_of_orderIso_reparametrization {a b : ℂ} {γ η : Path a b}
     (hγ : γ.IsLipschitz) (hη : η.IsLipschitz) (ρ : I ≃o I) (hρ : ∀ t, η (ρ t) = γ t)
     {U : Set ℂ} (hU : IsOpen U) (hRange : Set.range γ ⊆ U)
-    {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) : complexLineIntegral γ f = complexLineIntegral η f := by
+    {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) :
+      complexLineIntegral γ f = complexLineIntegral η f := by
   have hηEq : Set.range η = Set.range γ := le_antisymm (by
     rintro _ ⟨t,rfl⟩
     obtain ⟨v,hv⟩ := ρ.surjective t
@@ -265,7 +273,8 @@ theorem complexLineIntegral_eq_of_orderIso_reparametrization {a b : ℂ} {γ η 
     filter_upwards [Metric.ball_mem_nhds t hδ] with s hs
     have hB (v : I) (hv : v ∈ uIcc t s) : γ v ∈ B := by
       have hv' : (v : ℝ) ∈ uIcc (t : ℝ) (s : ℝ) :=
-        (show Monotone (Subtype.val : I → ℝ) from fun _ _ h => h).image_uIcc_subset (mem_image_of_mem _ hv)
+        (show Monotone (Subtype.val : I → ℝ)
+          from fun _ _ h => h).image_uIcc_subset (mem_image_of_mem _ hv)
       have hd : dist v t ≤ dist s t := by
         change dist (v : ℝ) (t : ℝ) ≤ dist (s : ℝ) (t : ℝ)
         simpa only [dist_comm _ (t : ℝ)] using Real.dist_left_le_of_mem_uIcc hv'
@@ -278,12 +287,15 @@ theorem complexLineIntegral_eq_of_orderIso_reparametrization {a b : ℂ} {γ η 
       rw [Path.range_subpath]
       rintro _ ⟨v,hv,rfl⟩
       have hv' : ρ.symm v ∈ uIcc t s := by
-        simpa only [ρ.symm_apply_apply] using ρ.symm.monotone.image_uIcc_subset (mem_image_of_mem ρ.symm hv)
+        simpa only [ρ.symm_apply_apply]
+          using ρ.symm.monotone.image_uIcc_subset (mem_image_of_mem ρ.symm hv)
       rw [← ρ.apply_symm_apply v, hρ]
       exact hB _ hv'
-    have h1 := complexLineIntegral_derivative_lipschitz (hγ.subpath t s) Metric.isOpen_ball hγ_sub hDeriv
+    have h1 :=
+      complexLineIntegral_derivative_lipschitz (hγ.subpath t s) Metric.isOpen_ball hγ_sub hDeriv
       (hf.continuousOn.mono (hγ_sub.trans hRU))
-    have h2 := complexLineIntegral_derivative_lipschitz (hη.subpath (ρ t) (ρ s)) Metric.isOpen_ball hη_sub hDeriv
+    have h2 := complexLineIntegral_derivative_lipschitz
+      (hη.subpath (ρ t) (ρ s)) Metric.isOpen_ball hη_sub hDeriv
       (hf.continuousOn.mono (hη_sub.trans hRU))
     rw [← complexLineIntegralUpTo_sub hγ (hf.continuousOn.mono hRange)] at h1
     rw [← complexLineIntegralUpTo_sub hη (hf.continuousOn.mono hηRange), hρ s, hρ t] at h2
@@ -294,7 +306,8 @@ theorem complexLineIntegral_eq_of_orderIso_reparametrization {a b : ℂ} {γ η 
   have he := hLoc.apply_eq_of_preconnectedSpace 1 0
   change complexLineIntegralUpTo γ f 1 - complexLineIntegralUpTo η f (ρ 1) =
     complexLineIntegralUpTo γ f 0 - complexLineIntegralUpTo η f (ρ 0) at he
-  simp only [hOne, hZero, complexLineIntegralUpTo, show ((1 : I) : ℝ) = 1 from rfl, show ((0 : I) : ℝ) = 0 from rfl,
+  simp only [hOne, hZero, complexLineIntegralUpTo, show ((1 : I) : ℝ) = 1
+    from rfl, show ((0 : I) : ℝ) = 0 from rfl,
     intervalIntegral.integral_same, sub_self, ← complexLineIntegral_eq_interval_deriv] at he
   exact sub_eq_zero.mp he
 
@@ -302,7 +315,8 @@ theorem complexLineIntegral_eq_of_orderIso_reparametrization {a b : ℂ} {γ η 
 one holomorphic contour integral. -/
 theorem Path.LipschitzReparametrization.complexLineIntegral_eq {a b : ℂ} {γ : Path a b}
     (η ξ : γ.LipschitzReparametrization) {U : Set ℂ} (hU : IsOpen U) (hRange : Set.range γ ⊆ U)
-    {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) : complexLineIntegral η.path f = complexLineIntegral ξ.path f := by
+    {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) :
+      complexLineIntegral η.path f = complexLineIntegral ξ.path f := by
   let ρ := η.orderIso.symm.trans ξ.orderIso
   have hρ (t : I) : ξ.path (ρ t) = η.path t := by
     change ξ.path (ξ.orderIso (η.orderIso.symm t)) = η.path t
@@ -318,7 +332,8 @@ theorem Path.LipschitzReparametrization.complexPathIndex_eq {a w : ℂ} {γ : Pa
   have hDiff : DifferentiableOn ℂ (fun z : ℂ => (z - w)⁻¹) {w}ᶜ :=
     (differentiableOn_id.sub_const w).inv fun z hz => sub_ne_zero.mpr hz
   have hRange : Set.range γ ⊆ ({w} : Set ℂ)ᶜ := fun _ hz h => hw ((mem_singleton_iff.mp h) ▸ hz)
-  rw [complexPathIndex, complexPathIndex, η.complexLineIntegral_eq ξ isOpen_compl_singleton hRange hDiff]
+  rw [complexPathIndex, complexPathIndex,
+    η.complexLineIntegral_eq ξ isOpen_compl_singleton hRange hDiff]
 
 /-- The holomorphic line integral along a rectifiable path, using an increasing
 Lipschitz parametrization. -/
@@ -330,7 +345,8 @@ noncomputable def rectifiableComplexLineIntegral {a b : ℂ} (γ : Path a b)
 when the integrand is holomorphic on a neighborhood of the trace. -/
 theorem rectifiableComplexLineIntegral_eq {a b : ℂ} {γ : Path a b}
     (hγ : BoundedVariationOn γ.extend unitInterval) (η : γ.LipschitzReparametrization)
-    {U : Set ℂ} (hU : IsOpen U) (hRange : Set.range γ ⊆ U) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) :
+    {U : Set ℂ} (hU : IsOpen U) (hRange : Set.range γ ⊆ U) {f : ℂ → ℂ} (hf :
+      DifferentiableOn ℂ f U) :
     rectifiableComplexLineIntegral γ hγ f = complexLineIntegral η.path f :=
   (Path.LipschitzReparametrization.of_rectifiable γ hγ).complexLineIntegral_eq η hU hRange hf
 
@@ -348,7 +364,8 @@ private theorem eventually_subpath_range_subset {a b : ℂ} (γ : Path a b) (t :
   rw [Path.range_subpath]
   rintro _ ⟨v,hv,rfl⟩
   have hv' : (v : ℝ) ∈ uIcc (t : ℝ) (s : ℝ) :=
-    (show Monotone (Subtype.val : I → ℝ) from fun _ _ h => h).image_uIcc_subset (mem_image_of_mem _ hv)
+    (show Monotone (Subtype.val : I → ℝ) from fun _ _ h => h).image_uIcc_subset
+      (mem_image_of_mem _ hv)
   have hd : dist v t ≤ dist s t := by
     change dist (v : ℝ) (t : ℝ) ≤ dist (s : ℝ) (t : ℝ)
     simpa only [dist_comm _ (t : ℝ)] using Real.dist_left_le_of_mem_uIcc hv'

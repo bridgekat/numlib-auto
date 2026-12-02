@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementTransferStability
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Essential trace and divergence of the conservative transfer
+# Elman, Silvester and Wathen, Chapter 3: Trace and divergence of the conservative transfer
 
 This module accompanies Chapter 3 of [elman2014finite]. Each component of the conservative velocity
 satisfies the homogeneous trace on the full exterior boundary of the fitted mesh.
@@ -79,7 +79,8 @@ theorem stokesRectangleConservativeVelocityInterpolant_divergence_preserving
     unfold stokesRectangleSideFlux
     change poissonRectangleSideNormalSign e.2 * (∫ x, f a x ∂poissonRectangleSideMeasure M e) = 0
     rw [integral_congr_ae ha]
-    change poissonRectangleSideNormalSign e.2 * (∫ _ : V, (0 : ℝ) ∂poissonRectangleSideMeasure M e) = 0
+    change poissonRectangleSideNormalSign e.2 * (∫ _ :
+      V, (0 : ℝ) ∂poissonRectangleSideMeasure M e) = 0
     rw [integral_zero, mul_zero]
   exact stokesRectangleConservativeNodalData_divergence_preserving A nodes u f g hf
     (fun i a => (hu a).filter_mono (ae_mono (Measure.restrict_mono (M.cell_le i) le_rfl))) hb hg j

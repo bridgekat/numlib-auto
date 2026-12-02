@@ -6,7 +6,7 @@ import Mathlib.Analysis.Distribution.Distribution
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepWeakSolution
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Interior distributional equations for the prescribed weak step flow
+# Elman, Silvester and Wathen, Chapter 3: Distributional equations for the weak step flow
 
 Compact tests in the physical step give the distributional momentum and incompressibility equations
 of the prescribed mixed weak solution. This material accompanies Chapter 3 of [elman2014finite].

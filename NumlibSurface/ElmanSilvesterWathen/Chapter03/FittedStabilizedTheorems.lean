@@ -8,7 +8,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1NaturalOutletRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedTaylorHoodTheorem
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Physical first-order estimates for the stabilized rectangular Stokes pairs
+# Elman, Silvester and Wathen, Chapter 3: Estimates for the stabilized rectangular Stokes pairs
 
 This module accompanies Chapter 3 of [elman2014finite]. The fitted $Q_1$–$P_0$ test spaces use the
 homogeneous essential velocity trace and the physical cell-constant pressure, with its mean-zero

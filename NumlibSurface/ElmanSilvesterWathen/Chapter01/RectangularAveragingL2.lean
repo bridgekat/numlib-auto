@@ -29,7 +29,8 @@ private abbrev restrictH1 {T Ω : Opens V} (h : T ≤ Ω) (u : H[Ω]) : H[T] :=
 
 private theorem rectangleMeasure_finite (T : PoissonRectangle) : IsFiniteMeasure μ[T.cell] :=
   isFiniteMeasure_restrict.mpr
-    (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
+    (Metric.isBounded_closedBall.subset
+      (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
 
 /-- A local averaging interpolant error is controlled by the centered
 approximation error and the largest discrepancy between a nodal value
@@ -156,7 +157,8 @@ theorem exists_poissonRectangle_averaging_L2_error_of_patch_bound :
         (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (mul_nonneg hh' hB) (Real.sqrt_nonneg _))).mpr (hl i)
     _ = (h * B) ^ 2 * ∑ i, ∑ j ∈ poissonRectangleVertexPatch M i, G j ^ 2 := by rw [Finset.mul_sum]
     _ ≤ (h * B) ^ 2 * (16 * ∑ i, G i ^ 2) :=
-      mul_le_mul_of_nonneg_left (poissonRectangle_vertexPatch_energy_sum_le M _ (fun _ => sq_nonneg _))
+      mul_le_mul_of_nonneg_left
+        (poissonRectangle_vertexPatch_energy_sum_le M _ (fun _ => sq_nonneg _))
         (sq_nonneg _)
     _ = ((4 * C + 4 * E) * h * gradNorm u) ^ 2 := by
       change (h * B) ^ 2 * (16 * ∑ i, gradNorm (restrictH1 (M.cell_le i) u) ^ 2) = _
@@ -172,7 +174,8 @@ theorem exists_poissonRectangleAveragingInterpolant_L2_error_le :
       (u : H[Ω]) {f : V → ℝ} (_hf : ContDiff ℝ 1 f) (_hu : fn u =ᵐ[μ[Ω]] f)
       (_hz : ∀ e ∈ poissonRectangleDirichletSides M R, Set.EqOn f 0 ((M.cells e.1).edge e.2))
       {ρ h : ℝ} (_ha : ∀ i, (M.cells i).aspect ≤ ρ) (_hh : ∀ i, (M.cells i).size ≤ h),
-      ‖weakDeriv (u - poissonRectangleAveragingInterpolant M (poissonRectangleDirichletSides M R) f) 0‖ ≤
+      ‖weakDeriv (u - poissonRectangleAveragingInterpolant M
+      (poissonRectangleDirichletSides M R) f) 0‖ ≤
         (4 * C + 28 * Real.sqrt ρ) * h * gradNorm u := by
   obtain ⟨C, hC, hL⟩ := exists_poissonRectangle_averaging_L2_error_of_patch_bound
   refine ⟨C, hC, ?_⟩

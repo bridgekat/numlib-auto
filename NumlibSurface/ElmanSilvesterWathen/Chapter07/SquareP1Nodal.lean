@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.UniformSquareTriangles
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangularMassLumping
 
 /-!
-# Elman, Silvester and Wathen, Chapter 7: Free nodal reconstruction and mass on the fitted square triangulation
+# Elman, Silvester and Wathen, Chapter 7: Free nodal reconstruction and mass on the square
 
 This module accompanies Chapter 7 of [elman2014finite]. The physical global P₁ vertex set and the
 fitted square Q₁ vertex set have the same indexing by spatial points.

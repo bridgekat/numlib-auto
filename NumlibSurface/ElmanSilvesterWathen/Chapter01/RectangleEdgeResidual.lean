@@ -135,7 +135,8 @@ theorem poissonRectangleEdgeMoment_partner
   change (∫ x, poissonRectangleEdgeResidual M R ΓD gN uh f x *
     poissonRectangleBubble (M.cells f.1) (some f.2) x ∂λ[f]) = _
   rw [hr, sideMeasure_eq_of_matching M f e hm]
-  exact integral_congr_ae (Filter.EventuallyEq.rfl.mul (edgeBubble_eq_ae_of_matching M e f hm.symm).symm)
+  exact integral_congr_ae
+    (Filter.EventuallyEq.rfl.mul (edgeBubble_eq_ae_of_matching M e f hm.symm).symm)
 
 /-- Rectangles incident to the physical side, counted once each. -/
 def poissonRectangleIncidentCells (e : I × Fin 4) : Finset I := by
@@ -250,7 +251,8 @@ theorem poissonRectangle_edge_residual_efficiency
     let T := M.cells i
     let μ := volume.restrict (T.cell : Set V)
     let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr
-      (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
+      (Metric.isBounded_closedBall.subset
+        (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
     change _ = Elliptic.load T.cell (poissonRectangleResidualDefect M f i) (w i)
     rw [Elliptic.load_apply_inner]
     unfold poissonRectangleResidualDefect
@@ -261,7 +263,8 @@ theorem poissonRectangle_edge_residual_efficiency
     · rw [L2.inner_eq_integral_mul]
       calc
         _ = ∫ x, poissonRectangleResidualMean M f i * fn (w i) x ∂μ :=
-          integral_congr_ae ((Lp.coeFn_const _ _ _).mul (by simp only [weakDeriv_zero]; exact Filter.EventuallyEq.rfl))
+          integral_congr_ae ((Lp.coeFn_const _ _ _).mul
+            (by simp only [weakDeriv_zero]; exact Filter.EventuallyEq.rfl))
         _ = 0 := by rw [integral_const_mul, (hw i hi).1, mul_zero]
     · rw [hwzero i hi]
       change ⟪_, (weakDerivL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 T.cell volume 0) 0⟫_ℝ = 0

@@ -418,8 +418,10 @@ private theorem laplaceExpBounded_add {f g : ℝ → ℂ}
     _ ≤ C * Real.exp (a * t) + D * Real.exp (b * t) := add_le_add (hf t ht) (hg t ht)
     _ ≤ C * Real.exp (max a b * t) + D * Real.exp (max a b * t) := by
       exact add_le_add
-        (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (le_max_left _ _) ht)) hC)
-        (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (le_max_right _ _) ht)) hD)
+        (mul_le_mul_of_nonneg_left
+          (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (le_max_left _ _) ht)) hC)
+        (mul_le_mul_of_nonneg_left
+          (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (le_max_right _ _) ht)) hD)
     _ = _ := (add_mul _ _ _).symm
 
 private theorem laplaceExpBounded_const_mul {f : ℝ → ℂ} (hf : IsLaplaceExpBounded f) (c : ℂ) :
@@ -435,7 +437,8 @@ private theorem laplaceExpBounded_zero : IsLaplaceExpBounded (0 : ℝ → ℂ) :
 private theorem laplaceExpBounded_pow_mul_exp (pole : ℂ) (k : ℕ) :
     IsLaplaceExpBounded (fun t : ℝ => (t : ℂ) ^ k * Complex.exp (pole * t)) := by
   refine ⟨k !, pole.re + 1, by positivity, fun t ht => ?_⟩
-  have h := (div_le_iff₀ (show 0 < (k ! : ℝ) by positivity)).mp (Real.pow_div_factorial_le_exp t ht k)
+  have h :=
+    (div_le_iff₀ (show 0 < (k ! : ℝ) by positivity)).mp (Real.pow_div_factorial_le_exp t ht k)
   rw [norm_mul, norm_pow, Complex.norm_real, Real.norm_of_nonneg ht, Complex.norm_exp]
   simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero]
   rw [add_mul, one_mul, Real.exp_add, ← mul_assoc]
@@ -524,7 +527,8 @@ theorem laplaceTransform_poleSignal (pole : ℂ) (k : ℕ) {s : ℂ} (hs : pole.
           (Complex.exp (-(s * t)) * Complex.exp (pole * t)) := by ring
       _ = _ := by rw [← Complex.exp_add, show -(s * (t : ℂ)) + pole * t = -((s - pole) * t) by ring,
         mul_assoc]
-  have hi : IntegrableOn (fun t : ℝ => Complex.exp (-(s * t)) • laplacePoleSignal pole k t) (Ioi 0) := by
+  have hi : IntegrableOn (fun t : ℝ => Complex.exp (-(s * t)) • laplacePoleSignal pole k t)
+      (Ioi 0) := by
     rw [he]
     exact (integrableOn_pow_mul_laplace_weight (s - pole) hw k).const_mul _
   rw [LaplaceTransform.laplaceTransform_eq_integral hi, he, integral_const_mul,
@@ -556,10 +560,13 @@ instance : NeBot laplaceRightHalfPlane := by
 private theorem eventually_evaluate_nonzero {K : Type*} [Field K]
     (f : K →+* ℂ) (hf : Function.Injective f) {p : K[X]} (hp : p ≠ 0) :
     ∀ᶠ s in laplaceRightHalfPlane, p.eval₂ f s ≠ 0 := by
-  have hmap : p.map f ≠ 0 := fun h => hp ((Polynomial.map_injective f hf) (h.trans (Polynomial.map_zero f).symm))
-  obtain ⟨a, ha⟩ := Set.exists_upper_bound_image _ Complex.re (Polynomial.finite_setOfPred_isRoot hmap)
+  have hmap : p.map f ≠ 0 :=
+    fun h => hp ((Polynomial.map_injective f hf) (h.trans (Polynomial.map_zero f).symm))
+  obtain ⟨a, ha⟩ :=
+    Set.exists_upper_bound_image _ Complex.re (Polynomial.finite_setOfPred_isRoot hmap)
   refine eventually_laplaceRightHalfPlane.mpr ⟨a.re, fun s hs h0 => ?_⟩
-  exact (not_le_of_gt hs) (ha s (by change (p.map f).eval s = 0; rwa [← Polynomial.eval₂_eq_eval_map]))
+  exact (not_le_of_gt hs)
+    (ha s (by change (p.map f).eval s = 0; rwa [← Polynomial.eval₂_eq_eval_map]))
 
 private noncomputable def polynomialEvalLaplaceGerm {K : Type*} [Field K]
     (f : K →+* ℂ) : Polynomial K →+* Germ laplaceRightHalfPlane ℂ where
@@ -574,9 +581,11 @@ private theorem polynomialEvalLaplaceGerm_unit {K : Type*} [Field K]
     IsUnit (polynomialEvalLaplaceGerm f p) := by
   have hp := eventually_evaluate_nonzero f hf ((mem_nonZeroDivisors_iff_ne_zero).mp p.property)
   refine ⟨⟨polynomialEvalLaplaceGerm f p, (fun s : ℂ => ((p : K[X]).eval₂ f s)⁻¹), ?_, ?_⟩, rfl⟩
-  · change ((fun s : ℂ => (p : K[X]).eval₂ f s * ((p : K[X]).eval₂ f s)⁻¹) : Germ _ ℂ) = ((fun _ : ℂ => (1 : ℂ)) : Germ laplaceRightHalfPlane ℂ)
+  · change ((fun s : ℂ => (p : K[X]).eval₂ f s * ((p : K[X]).eval₂ f s)⁻¹) : Germ _ ℂ) =
+      ((fun _ : ℂ => (1 : ℂ)) : Germ laplaceRightHalfPlane ℂ)
     exact Germ.coe_eq.mpr (hp.mono fun _ hs => mul_inv_cancel₀ hs)
-  · change ((fun s : ℂ => ((p : K[X]).eval₂ f s)⁻¹ * (p : K[X]).eval₂ f s) : Germ _ ℂ) = ((fun _ : ℂ => (1 : ℂ)) : Germ laplaceRightHalfPlane ℂ)
+  · change ((fun s : ℂ => ((p : K[X]).eval₂ f s)⁻¹ * (p : K[X]).eval₂ f s) : Germ _ ℂ) =
+      ((fun _ : ℂ => (1 : ℂ)) : Germ laplaceRightHalfPlane ℂ)
     exact Germ.coe_eq.mpr (hp.mono fun _ hs => inv_mul_cancel₀ hs)
 
 /-- Evaluate rational functions as germs on right half-planes. Every nonzero
@@ -589,7 +598,8 @@ private theorem rationalEvalLaplaceGerm_polynomial {K : Type*} [Field K] (f : K 
     (p : K[X]) :
     rationalEvalLaplaceGerm f (algebraMap K[X] (RatFunc K) p) =
       (fun s : ℂ => p.eval₂ f s) :=
-  show rationalEvalLaplaceGerm f (algebraMap K[X] (RatFunc K) p) = polynomialEvalLaplaceGerm f p from
+  show rationalEvalLaplaceGerm f (algebraMap K[X] (RatFunc K) p) =
+    polynomialEvalLaplaceGerm f p from
     IsLocalization.lift_eq (S := RatFunc K) (polynomialEvalLaplaceGerm_unit f f.injective) p
 
 private theorem rationalEvalLaplaceGerm_div_polynomials {K : Type*} [Field K] (f : K →+* ℂ)
@@ -611,7 +621,8 @@ private theorem rationalEvalLaplaceGerm_div_polynomials {K : Type*} [Field K] (f
 theorem rationalEvalLaplaceGerm_eq_eval {K : Type} [Field K] (f : K →+* ℂ) (r : RatFunc K) :
     rationalEvalLaplaceGerm f r = (fun s : ℂ => r.eval f s) := by
   change _ = ((fun s : ℂ => r.num.eval₂ f s / r.denom.eval₂ f s) : Germ laplaceRightHalfPlane ℂ)
-  rw [← rationalEvalLaplaceGerm_div_polynomials f r.num r.denom r.denom_ne_zero, RatFunc.num_div_denom]
+  rw [← rationalEvalLaplaceGerm_div_polynomials f r.num r.denom r.denom_ne_zero,
+    RatFunc.num_div_denom]
 
 /-- Regular causal signals are restrictions to the nonnegative ray of real-time
 analytic functions of exponential order, with the same property for each derivative. -/
@@ -666,14 +677,16 @@ private theorem regularCausalSignal_sum {ι : Type*} (S : Finset ι) (f : ι →
   | empty => simpa using regularCausalSignal_zero
   | insert i S hi ih =>
     rw [Finset.sum_insert hi]
-    exact (hf i (Finset.mem_insert_self _ _)).add (ih fun j hj => hf j (Finset.mem_insert_of_mem hj))
+    exact (hf i (Finset.mem_insert_self _ _)).add
+      (ih fun j hj => hf j (Finset.mem_insert_of_mem hj))
 
 private theorem IsRegularCausalSignal.conj {f : ℝ → ℂ} (hf : IsRegularCausalSignal f) :
     IsRegularCausalSignal (fun t => star (f t)) := by
   refine ⟨fun t _ => ?_, fun n => ?_⟩
   · have hc := Complex.conjCLE.toContinuousLinearMap.analyticAt (f t)
     exact hc.comp (hf.1 t (mem_univ _))
-  · have he (n : ℕ) : iteratedDeriv n (fun t => star (f t)) = fun t => star (iteratedDeriv n f t) := by
+  · have he (n : ℕ) : iteratedDeriv n (fun t => star (f t)) =
+        fun t => star (iteratedDeriv n f t) := by
       induction n with
       | zero => rfl
       | succ n ih =>
@@ -681,7 +694,8 @@ private theorem IsRegularCausalSignal.conj {f : ℝ → ℂ} (hf : IsRegularCaus
         funext t
         have hd : DifferentiableAt ℝ (iteratedDeriv n f) t :=
           (hf.contDiff : ContDiff ℝ ((n + 1 : ℕ) : WithTop ℕ∞) f).differentiable_iteratedDeriv' n t
-        exact (Complex.conjCLE.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t hd.hasDerivAt).deriv
+        exact (Complex.conjCLE.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t
+          hd.hasDerivAt).deriv
     obtain ⟨C, a, hC, h⟩ := hf.2 n
     exact ⟨C, a, hC, fun t ht => by simpa only [he, norm_star] using h t ht⟩
 
@@ -714,7 +728,8 @@ private theorem deriv_laplaceExponentialPolynomial (pole : ℂ) (p : Polynomial 
   have he := (hasDerivAt_laplace_weight (-pole) t)
   simp only [neg_mul, neg_neg] at he
   apply (hp.fun_mul he).deriv.trans
-  simp only [laplaceExponentialPolynomial, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C]
+  simp only [laplaceExponentialPolynomial, Polynomial.eval_add, Polynomial.eval_mul,
+    Polynomial.eval_C]
   ring
 
 private theorem regularCausalSignal_exponentialPolynomial (pole : ℂ) (p : Polynomial ℂ) :
@@ -734,7 +749,8 @@ private theorem regularCausalSignal_exponentialPolynomial (pole : ℂ) (p : Poly
 
 private theorem regularCausalSignal_poleSignal (pole : ℂ) (k : ℕ) :
     IsRegularCausalSignal (laplacePoleSignal pole k) := by
-  have he : laplacePoleSignal pole k = laplaceExponentialPolynomial pole (Polynomial.monomial k ((k ! : ℂ)⁻¹)) := by
+  have he : laplacePoleSignal pole k =
+      laplaceExponentialPolynomial pole (Polynomial.monomial k ((k ! : ℂ)⁻¹)) := by
     funext t
     simp [laplaceExponentialPolynomial, laplacePoleSignal]
   rw [he]
@@ -778,18 +794,21 @@ private theorem IsRegularCausalSignal.integrable_weight {f : ℝ → ℂ} (hf : 
     integrableOn_laplace_weight_mul (hf.contDiff (n := 0)).continuous h hs⟩
 
 private theorem regularLaplaceGerm_add {f g : ℝ → ℂ} (hf : IsRegularCausalSignal f)
-    (hg : IsRegularCausalSignal g) : regularLaplaceGerm (f + g) = regularLaplaceGerm f + regularLaplaceGerm g := by
+    (hg : IsRegularCausalSignal g) : regularLaplaceGerm (f + g) =
+      regularLaplaceGerm f + regularLaplaceGerm g := by
   apply Germ.coe_eq.mpr
   filter_upwards [hf.integrable_weight, hg.integrable_weight] with s hfi hgi
   have hi : IntegrableOn (fun t : ℝ => Complex.exp (-(s * t)) * (f + g) t) (Ioi 0) := by
     simp only [Pi.add_apply, mul_add]
     exact hfi.add hgi
   rw [LaplaceTransform.laplaceTransform_eq_integral hi,
-    LaplaceTransform.laplaceTransform_eq_integral hfi, LaplaceTransform.laplaceTransform_eq_integral hgi]
+    LaplaceTransform.laplaceTransform_eq_integral hfi,
+    LaplaceTransform.laplaceTransform_eq_integral hgi]
   simpa only [smul_eq_mul, Pi.add_apply, mul_add] using integral_add hfi hgi
 
 private theorem regularLaplaceGerm_const_mul {f : ℝ → ℂ} (hf : IsRegularCausalSignal f) (c : ℂ) :
-    regularLaplaceGerm (fun t => c * f t) = (↑c : Germ laplaceRightHalfPlane ℂ) * regularLaplaceGerm f := by
+    regularLaplaceGerm (fun t => c * f t) =
+      (↑c : Germ laplaceRightHalfPlane ℂ) * regularLaplaceGerm f := by
   apply Germ.coe_eq.mpr
   filter_upwards [hf.integrable_weight] with s hfi
   have he : (fun t : ℝ => Complex.exp (-(s * t)) * (c * f t)) =
@@ -821,7 +840,8 @@ private theorem regularLaplaceGerm_sum {ι : Type*} (S : Finset ι) (f : ι → 
     · exact regularCausalSignal_sum S f fun j hj => hf j (Finset.mem_insert_of_mem hj)
 
 private theorem regularLaplaceGerm_deriv {f : ℝ → ℂ} (hf : IsRegularCausalSignal f) :
-    regularLaplaceGerm (deriv f) = (↑(id : ℂ → ℂ) : Germ laplaceRightHalfPlane ℂ) * regularLaplaceGerm f -
+    regularLaplaceGerm (deriv f) =
+      (↑(id : ℂ → ℂ) : Germ laplaceRightHalfPlane ℂ) * regularLaplaceGerm f -
       (↑(f 0) : Germ laplaceRightHalfPlane ℂ) := by
   obtain ⟨C, a, -, h⟩ := hf.bound
   apply Germ.coe_eq.mpr
@@ -836,7 +856,8 @@ private theorem tendsTo_regularLaplace_real_zero {f : ℝ → ℂ} (hf : IsRegul
   obtain ⟨C, a, -, h⟩ := hf.bound
   refine squeeze_zero_norm' (a := fun s => C / (s - a)) ?_ ?_
   · filter_upwards [eventually_gt_atTop a] with s hs
-    have hI := integrableOn_laplace_weight_mul (hf.contDiff (n := 0)).continuous h (s := (s : ℂ)) (by simpa using hs)
+    have hI := integrableOn_laplace_weight_mul (hf.contDiff (n := 0)).continuous h (s :=
+      (s : ℂ)) (by simpa using hs)
     rw [LaplaceTransform.laplaceTransform_eq_integral hI]
     have hG := (integrableOn_exp_mul_Ioi (neg_neg_of_pos (sub_pos.mpr hs)) 0).const_mul C
     have hb : (∫ t : ℝ in Ioi 0, C * Real.exp (-(s - a) * t)) = C / (s - a) := by
@@ -845,8 +866,11 @@ private theorem tendsTo_regularLaplace_real_zero {f : ℝ → ℂ} (hf : IsRegul
     rw [← hb]
     apply norm_integral_le_of_norm_le hG
     filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
-    simpa only [smul_eq_mul, Complex.ofReal_re] using norm_laplace_weight_mul_le h (s : ℂ) (le_of_lt ht)
-  · exact tendsto_const_nhds.div_atTop (by simpa only [sub_eq_add_neg, id_eq] using tendsto_atTop_add_const_right _ (-a) tendsto_id)
+    simpa only [smul_eq_mul, Complex.ofReal_re]
+      using norm_laplace_weight_mul_le h (s : ℂ) (le_of_lt ht)
+  · exact tendsto_const_nhds.div_atTop (by
+      simpa only [sub_eq_add_neg, id_eq] using
+        tendsto_atTop_add_const_right _ (-a) tendsto_id)
 
 private theorem regularLaplaceGerm_injective {f g : ℝ → ℂ} (hf : IsRegularCausalSignal f)
     (hg : IsRegularCausalSignal g) (heq : regularLaplaceGerm f = regularLaplaceGerm g) : f = g := by
@@ -935,7 +959,8 @@ private theorem exists_complex_rationalLaplace (r : RatFunc ℝ) :
     refine eventually_laplaceRightHalfPlane.mpr ⟨a.re, fun s hs => ?_⟩
     change (s - a)⁻¹ * (g a).eval s = 1
     dsimp only [g]
-    rw [eval_sub, eval_X, eval_C, inv_mul_cancel₀ (sub_ne_zero.mpr (fun h => (ne_of_gt hs) (congrArg Complex.re h)))]
+    rw [eval_sub, eval_X, eval_C,
+      inv_mul_cancel₀ (sub_ne_zero.mpr (fun h => (ne_of_gt hs) (congrArg Complex.re h)))]
   obtain ⟨p, c, hc, hpf⟩ := Polynomial.mul_prod_pow_inverse_eq_quo_add_sum_rem_mul_pow_inverse
     (K := 𝒢) N (g := g) (s := S) (fun a _ => monic_X_sub_C a)
     (fun {a b} _ _ hn => isCoprime_X_sub_C_of_isUnit_sub (sub_ne_zero.mpr hn).isUnit) n
@@ -959,13 +984,18 @@ private theorem exists_complex_rationalLaplace (r : RatFunc ℝ) :
         algebraMap ℂ[X] 𝒢 N := by
       rw [rationalEvalLaplaceGerm_eq_eval, hNum, hDen]
       apply Germ.coe_eq.mpr
-      filter_upwards [eventually_evaluate_nonzero Complex.ofRealHom Complex.ofReal_injective r.denom_ne_zero] with s hs
+      filter_upwards
+        [eventually_evaluate_nonzero Complex.ofRealHom Complex.ofReal_injective r.denom_ne_zero]
+        with s hs
       exact div_mul_cancel₀ _ hs
     rw [← he, mul_assoc, mul_comm (algebraMap ℂ[X] 𝒢 D), hInv, mul_one]
-  have hRgl (a : ℂ) (j : Fin (n a)) : IsRegularCausalSignal (fun t => (c a j).coeff 0 * laplacePoleSignal a j t) :=
+  have hRgl (a : ℂ) (j : Fin (n a)) :
+      IsRegularCausalSignal (fun t => (c a j).coeff 0 * laplacePoleSignal a j t) :=
     (regularCausalSignal_poleSignal _ _).const_mul _
-  refine ⟨p, f, regularCausalSignal_sum S _ (fun a _ => regularCausalSignal_sum Finset.univ _ fun j _ => hRgl a j), ?_⟩
-  rw [hRats, hpf, regularLaplaceGerm_sum S _ (fun a _ => regularCausalSignal_sum Finset.univ _ fun j _ => hRgl a j)]
+  refine ⟨p, f, regularCausalSignal_sum S _
+    (fun a _ => regularCausalSignal_sum Finset.univ _ fun j _ => hRgl a j), ?_⟩
+  rw [hRats, hpf, regularLaplaceGerm_sum S _
+    (fun a _ => regularCausalSignal_sum Finset.univ _ fun j _ => hRgl a j)]
   change _ + _ = _ + _
   congr 1
   refine Finset.sum_congr rfl fun a ha => ?_
@@ -1019,9 +1049,11 @@ private theorem map_complexPolynomialRealPart (p : ℂ[X]) :
     ring
   · simp [Complex.mul_im, Complex.add_re, Complex.add_im]
 
-private theorem eval_conj_map (p : ℂ[X]) (s : ℂ) : (p.map (starRingEnd ℂ)).eval s = star (p.eval (star s)) := by
+private theorem eval_conj_map (p : ℂ[X]) (s : ℂ) :
+    (p.map (starRingEnd ℂ)).eval s = star (p.eval (star s)) := by
   rw [← eval₂_eq_eval_map, eval₂_def, eval_eq_sum]
-  simp only [Complex.star_def, Polynomial.sum_def, map_sum, map_mul, map_pow, starRingEnd_self_apply]
+  simp only [Complex.star_def, Polynomial.sum_def, map_sum, map_mul, map_pow,
+    starRingEnd_self_apply]
 
 private theorem realRational_eval_conj (r : RatFunc ℝ) (s : ℂ) :
     star (r.eval Complex.ofRealHom (star s)) = r.eval Complex.ofRealHom s := by
@@ -1032,7 +1064,8 @@ private theorem realRational_eval_conj (r : RatFunc ℝ) (s : ℂ) :
   rw [RatFunc.eval, RatFunc.eval]
   change (starRingEnd ℂ) (_ / _) = _
   rw [map_div₀]
-  change star (r.num.eval₂ Complex.ofRealHom (star s)) / star (r.denom.eval₂ Complex.ofRealHom (star s)) = _
+  change star (r.num.eval₂ Complex.ofRealHom (star s)) /
+    star (r.denom.eval₂ Complex.ofRealHom (star s)) = _
   rw [hp, hp]
 
 /-- A causal real signal with impulses at the initial time. Its ordinary
@@ -1056,7 +1089,8 @@ private theorem causalLaplaceGerm_injective : Function.Injective causalLaplaceGe
     Germ.coe_eq.mp he
   obtain ⟨a, ha⟩ := eventually_laplaceRightHalfPlane.mp h
   have hr : Tendsto (fun t : ℝ => (u.impulse - v.impulse).eval t) atTop (𝓝 0) := by
-    have hlim := (tendsTo_regularLaplace_real_zero v.isRegular).sub (tendsTo_regularLaplace_real_zero u.isRegular)
+    have hlim := (tendsTo_regularLaplace_real_zero v.isRegular).sub
+      (tendsTo_regularLaplace_real_zero u.isRegular)
     have he' := Complex.continuous_re.continuousAt.tendsto.comp hlim
     simp only [Function.comp_def, sub_self, Complex.zero_re] at he'
     apply he'.congr'
@@ -1078,7 +1112,8 @@ private theorem causalLaplaceGerm_injective : Function.Injective causalLaplaceGe
   exact add_left_cancel hG
 
 private theorem exists_causalLaplaceSignal (r : RatFunc ℝ) :
-    ∃ u : CausalLaplaceSignal, causalLaplaceGerm u = rationalEvalLaplaceGerm Complex.ofRealHom r := by
+    ∃ u : CausalLaplaceSignal, causalLaplaceGerm u =
+      rationalEvalLaplaceGerm Complex.ofRealHom r := by
   obtain ⟨p, f, hf, he⟩ := exists_complex_rationalLaplace r
   let fc (t : ℝ) := star (f t)
   let fr (t : ℝ) := (2 : ℂ)⁻¹ * (f t + fc t)
@@ -1133,7 +1168,8 @@ noncomputable def rationalLaplaceRepresentation : RationalCausalSignal ≃ RatFu
     obtain ⟨u, h⟩ := exists_causalLaplaceSignal r
     exact ⟨⟨u, r, h⟩, h⟩
   let L (u : RationalCausalSignal) : RatFunc ℝ := Classical.choose u.2
-  have hL (u : RationalCausalSignal) : causalLaplaceGerm u.1 = rationalEvalLaplaceGerm Complex.ofRealHom (L u) :=
+  have hL (u : RationalCausalSignal) :
+      causalLaplaceGerm u.1 = rationalEvalLaplaceGerm Complex.ofRealHom (L u) :=
     Classical.choose_spec u.2
   apply Equiv.ofBijective L
   constructor
@@ -1147,7 +1183,8 @@ noncomputable def rationalLaplaceRepresentation : RationalCausalSignal ≃ RatFu
 
 /-- The equivalence returns the rational function of the actual causal Laplace integral. -/
 theorem causalLaplaceGerm_eq_rationalLaplaceRepresentation (u : RationalCausalSignal) :
-    causalLaplaceGerm u.1 = rationalEvalLaplaceGerm Complex.ofRealHom (rationalLaplaceRepresentation u) :=
+    causalLaplaceGerm u.1 =
+      rationalEvalLaplaceGerm Complex.ofRealHom (rationalLaplaceRepresentation u) :=
   Classical.choose_spec u.2
 
 private noncomputable def impulsePairing (p : ℝ[X]) (test : ℝ → ℂ) : ℂ :=
@@ -1176,20 +1213,25 @@ private theorem impulsePairing_X_mul (p : ℝ[X]) (test : ℝ → ℂ) :
     simp only [show (X * monomial k c : ℝ[X]) = monomial (k+1) c by
         rw [mul_comm X, monomial_mul_X]]
     unfold impulsePairing
-    rw [sum_monomial_index _ _ (by simp), sum_monomial_index _ _ (by simp), iteratedDeriv_succ', pow_succ]
+    rw [sum_monomial_index _ _ (by simp), sum_monomial_index _ _ (by simp), iteratedDeriv_succ',
+      pow_succ]
     ring
 
 /-- The distributional derivative of a causal signal, including the jump
 of its ordinary part at the initial time. -/
-noncomputable def causalDistributionalDerivative (u : CausalLaplaceSignal) : CausalLaplaceSignal where
+noncomputable def causalDistributionalDerivative (u : CausalLaplaceSignal) :
+    CausalLaplaceSignal where
   impulse := X * u.impulse + C (u.regular 0).re
   regular := deriv u.regular
   isRegular := u.isRegular.deriv
   isReal t := by
     have hd := (u.isRegular.contDiff (n := 1)).differentiable one_ne_zero t
-    have h := (Complex.conjCLE.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t hd.hasDerivAt).deriv
-    have he : (fun t => Complex.conjCLE.toContinuousLinearMap (u.regular t)) = u.regular := funext u.isReal
-    change deriv (fun t => Complex.conjCLE.toContinuousLinearMap (u.regular t)) t = star (deriv u.regular t) at h
+    have h :=
+      (Complex.conjCLE.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t hd.hasDerivAt).deriv
+    have he : (fun t => Complex.conjCLE.toContinuousLinearMap (u.regular t)) = u.regular :=
+      funext u.isReal
+    change deriv (fun t => Complex.conjCLE.toContinuousLinearMap (u.regular t)) t =
+      star (deriv u.regular t) at h
     rw [he] at h
     exact h.symm
 
@@ -1200,7 +1242,8 @@ private theorem real_regular_value (u : CausalLaplaceSignal) (t : ℝ) :
 /-- The derivative of the signal is its derivative in the sense of distributions. -/
 theorem causalDistributionalDerivative_pairing (u : CausalLaplaceSignal) (test : ℝ → ℂ)
     (hSmooth : ContDiff ℝ 1 test) (hSupport : HasCompactSupport test) :
-    causalLaplacePairing (causalDistributionalDerivative u) test = -causalLaplacePairing u (deriv test) := by
+    causalLaplacePairing (causalDistributionalDerivative u) test =
+      -causalLaplacePairing u (deriv test) := by
   have hreg : ContDiff ℝ 1 u.regular := u.isRegular.contDiff
   have hM : ContDiff ℝ 1 (fun t => u.regular t * test t) := hreg.mul hSmooth
   have hMS : HasCompactSupport (fun t => u.regular t * test t) := hSupport.mul_left
@@ -1258,7 +1301,8 @@ private theorem polynomialEvalLaplaceGerm_X : polynomialEvalLaplaceGerm Complex.
     ((id : ℂ → ℂ) : Germ laplaceRightHalfPlane ℂ) :=
   Germ.coe_eq.mpr (Eventually.of_forall fun _ => Polynomial.eval₂_X _ _)
 
-private theorem polynomialEvalLaplaceGerm_C (r : ℝ) : polynomialEvalLaplaceGerm Complex.ofRealHom (C r) =
+private theorem polynomialEvalLaplaceGerm_C (r : ℝ) :
+    polynomialEvalLaplaceGerm Complex.ofRealHom (C r) =
     ((r : ℂ) : Germ laplaceRightHalfPlane ℂ) :=
   Germ.coe_eq.mpr (Eventually.of_forall fun _ => Polynomial.eval₂_C _ _)
 
@@ -1274,13 +1318,15 @@ theorem causalLaplaceGerm_derivative (u : CausalLaplaceSignal) :
   rw [mul_add]
   abel
 
-private noncomputable def causalSignalScale (a : ℝ) (u : CausalLaplaceSignal) : CausalLaplaceSignal :=
+private noncomputable def causalSignalScale (a : ℝ) (u : CausalLaplaceSignal) :
+    CausalLaplaceSignal :=
   ⟨C a * u.impulse, (fun t => (a : ℂ) * u.regular t), u.isRegular.const_mul _, fun t => by
     rw [star_mul, mul_comm, u.isReal]
     simp⟩
 
 private theorem causalSignalScale_germ (a : ℝ) (u : CausalLaplaceSignal) :
-    causalLaplaceGerm (causalSignalScale a u) = ((a : ℂ) : Germ laplaceRightHalfPlane ℂ) * causalLaplaceGerm u := by
+    causalLaplaceGerm (causalSignalScale a u) =
+      ((a : ℂ) : Germ laplaceRightHalfPlane ℂ) * causalLaplaceGerm u := by
   unfold causalLaplaceGerm causalSignalScale
   rw [map_mul, polynomialEvalLaplaceGerm_C, regularLaplaceGerm_const_mul u.isRegular, mul_add]
 
@@ -1326,7 +1372,8 @@ private theorem causalLaplaceGerm_iterate (u : CausalLaplaceSignal) (k : ℕ) :
     rw [Function.iterate_succ_apply', causalLaplaceGerm_derivative, ih, ← mul_assoc, pow_succ']
 
 /-- The transform law for a causal derivative and an arbitrary left initial jet. -/
-theorem causalLaplaceGerm_derivativeWithInitial (u : CausalLaplaceSignal) (initial : ℕ → ℝ) (k : ℕ) :
+theorem causalLaplaceGerm_derivativeWithInitial (u : CausalLaplaceSignal) (initial : ℕ → ℝ) (k :
+    ℕ) :
     causalLaplaceGerm (causalDerivativeWithInitial u initial k) =
       ((id : ℂ → ℂ) : Germ laplaceRightHalfPlane ℂ) ^ k * causalLaplaceGerm u -
       ∑ j ∈ Finset.range k, ((id : ℂ → ℂ) : Germ laplaceRightHalfPlane ℂ) ^ (k - 1 - j) *
@@ -1417,7 +1464,8 @@ theorem theorem_6_rationalCausal [Fintype m] [DecidableEq n] (A : Fin (q + 1) �
   let L₂ := Equiv.piCongrRight fun _ : m => rationalLaplaceRepresentation
   have h₀ : L₂ 0 = 0 := funext fun _ => rationalLaplaceRepresentation_zero
   exact theorem_6_of_laplace_representation A initial L₁ L₂ h₀
-    (rationalCausalDifferentialApply A initial) (rationalLaplaceRepresentation_differentialApply A initial)
+    (rationalCausalDifferentialApply A initial)
+      (rationalLaplaceRepresentation_differentialApply A initial)
 
 end RationalDifferentialSystem
 

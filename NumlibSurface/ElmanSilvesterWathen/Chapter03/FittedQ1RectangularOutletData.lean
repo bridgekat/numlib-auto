@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1RectangularOutletTrace
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Continuous representatives of fitted essential arclength data
+# Elman, Silvester and Wathen, Chapter 3: Continuous representatives of essential arclength data
 
 This module accompanies Chapter 3 of [elman2014finite]. The physical essential arclength class
 determines every continuous representative on the fitted essential frontier, including side

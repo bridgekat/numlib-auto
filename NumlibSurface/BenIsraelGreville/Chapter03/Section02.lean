@@ -446,7 +446,8 @@ The least-norm constrained minimizer is the least-norm feasible point
 plus the least-norm correction in the kernel of the constraint matrix. -/
 theorem exercise_3_23 {p : Type*} [Fintype p] [DecidableEq p]
     (A : Matrix m n ℂ) (B : Matrix p n ℂ) (b : EuclideanSpace ℂ m)
-    {d : EuclideanSpace ℂ p} (hd : d ∈ LinearMap.range (toEuclideanLin B)) (x : EuclideanSpace ℂ n) :
+    {d : EuclideanSpace ℂ p} (hd : d ∈ LinearMap.range (toEuclideanLin B)) (x :
+      EuclideanSpace ℂ n) :
     let z := toEuclideanLin B.pinv d
     let P := orthogonalProjector (toEuclideanLin B).ker
     (IsConstrainedLeastSquaresSolution A B b d x ∧
@@ -625,7 +626,8 @@ private theorem matrixEuclideanVec_injective {a b : Type*} :
 private theorem matrixEuclideanVec_surjective {a b : Type*} :
     Function.Surjective (matrixEuclideanVec : Matrix a b ℂ → EuclideanSpace ℂ (b × a)) := by
   intro x
-  exact ⟨Matrix.unvec (WithLp.ofLp x), by simp only [matrixEuclideanVec, vec_unvec, WithLp.toLp_ofLp]⟩
+  exact ⟨Matrix.unvec (WithLp.ofLp x),
+    by simp only [matrixEuclideanVec, vec_unvec, WithLp.toLp_ofLp]⟩
 
 private theorem matrixEuclideanVec_norm {a b : Type*} [Fintype a] [Fintype b] (X : Matrix a b ℂ) :
     ‖matrixEuclideanVec X‖ = ‖X‖ := by
@@ -699,12 +701,14 @@ private theorem matrixLeastSquares_iff_euclideanVec (A : Matrix m p ℂ) (B : Ma
   · intro h Y
     simpa only [he] using h (matrixEuclideanVec Y)
 
+omit [DecidableEq m] [DecidableEq q] in
 /-- **Exercise 18** of [benIsrael2003generalized], Chapter 3.
 The unique Frobenius minimum-norm least-squares solution of AXB=D is
 obtained by multiplying D by the two pseudoinverses. -/
 theorem exercise_3_18 (A : Matrix m p ℂ) (B : Matrix q n ℂ) (D : Matrix m n ℂ)
     (X : Matrix p q ℂ) :
     IsMinNormMatrixLeastSquaresSolution A B D X ↔ X = A.pinv * D * B.pinv := by
+  classical
   have hpow :
       toEuclideanLin (Bᵀ ⊗ₖ A).pinv (matrixEuclideanVec D) =
         matrixEuclideanVec (A.pinv * D * B.pinv) := by
@@ -725,12 +729,14 @@ theorem exercise_3_18 (A : Matrix m p ℂ) (B : Matrix q n ℂ) (D : Matrix m n 
       simpa only [matrixEuclideanVec_norm] using
         hm.2 _ ((matrixLeastSquares_iff_euclideanVec A B D Y).mp hY)⟩
 
+omit [DecidableEq m] in
 /-- **Exercise 19** of [benIsrael2003generalized], Chapter 3.
 An inner inverse is the pseudoinverse exactly when it is an adjoint-range
 matrix or it has the least Frobenius norm among all inner inverses. -/
 theorem exercise_3_19 (A : Matrix m n ℂ) (X : Matrix n m ℂ) (hX : A.IsInnerInverse X) :
     (X = A.pinv ↔ ∃ Y : Matrix m n ℂ, X = Aᴴ * Y * Aᴴ) ∧
     (X = A.pinv ↔ ∀ Y : Matrix n m ℂ, A.IsInnerInverse Y → ‖X‖ ≤ ‖Y‖) := by
+  classical
   have hinner : ∀ Y : Matrix n m ℂ,
       IsMatrixLeastSquaresSolution A A A Y ↔ A.IsInnerInverse Y := by
     intro Y
@@ -789,7 +795,8 @@ private theorem frobeniusMin_left_adjoint (A : Matrix m n ℂ) (X : Matrix n m �
       IsMinOn (fun Y : Matrix m n ℂ => ‖Y * Aᴴ - 1‖) Set.univ Xᴴ := by
   rw [isMinOn_univ_iff, isMinOn_univ_iff]
   have hn (Y : Matrix n m ℂ) : ‖Yᴴ * Aᴴ - 1‖ = ‖A * Y - 1‖ := by
-    rw [← conjTranspose_mul, ← conjTranspose_one, ← conjTranspose_sub, frobenius_norm_conjTranspose, conjTranspose_one]
+    rw [← conjTranspose_mul, ← conjTranspose_one, ← conjTranspose_sub, frobenius_norm_conjTranspose,
+      conjTranspose_one]
   constructor
   · intro h Z
     have he := h Zᴴ
@@ -852,7 +859,8 @@ theorem exercise_3_17_minNorm (A : Matrix m n ℂ) :
     simpa only [conjTranspose_conjTranspose] using h
   · intro X hX
     have hn (Y : Matrix n m ℂ) : ‖Aᴴ * Yᴴ - 1‖ = ‖Y * A - 1‖ := by
-      rw [← conjTranspose_mul, ← conjTranspose_one, ← conjTranspose_sub, frobenius_norm_conjTranspose, conjTranspose_one]
+      rw [← conjTranspose_mul, ← conjTranspose_one, ← conjTranspose_sub,
+        frobenius_norm_conjTranspose, conjTranspose_one]
     have h := hh.2 Xᴴ (by simpa only [hn] using hX)
     simp only [frobenius_norm_conjTranspose] at h
     exact ⟨h.1, fun he => conjTranspose_injective (h.2 he)⟩
@@ -868,6 +876,7 @@ private theorem adjoint_range_le_iff_mul_pinv_projection (A : Matrix m n ℂ) (B
     A.isHermitian_pinv_mul.eq, ← conjTranspose_inj]
   rw [conjTranspose_mul, conjTranspose_conjTranspose, A.isHermitian_pinv_mul.eq]
 
+omit [DecidableEq m] [DecidableEq n] [DecidableEq p] [DecidableEq q] [Fintype p] [Fintype q] in
 private theorem sandwich_zero_for_all
     (L : Matrix p n ℂ) (R : Matrix m q ℂ) (h : ∀ Z : Matrix n m ℂ, L * Z * R = 0) :
     L = 0 ∨ R = 0 := by
@@ -891,7 +900,8 @@ private theorem sandwich_zero_for_all
       exact Finset.sum_eq_single k (fun b _ hb => by
         rw [show (L * S) i b = 0 from mul_single_apply_of_ne (1 : ℂ) j k i b hb L, zero_mul])
         (fun h => (h (Finset.mem_univ _)).elim)
-    _ = _ := by rw [show (L * S) i k = L i j from (mul_single_apply_same (1 : ℂ) j k i L).trans (mul_one _)]
+    _ = _ := by
+      rw [show (L * S) i k = L i j from (mul_single_apply_same (1 : ℂ) j k i L).trans (mul_one _)]
   rw [hs] at hz
   exact mul_ne_zero hi hk hz
 

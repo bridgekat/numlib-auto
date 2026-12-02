@@ -1180,6 +1180,7 @@ theorem exercise_6_87 (A : Matrix n n ℂ) (hA : A.IsHermitian)
       rw [Matrix.pinv_eq_inv hu, nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).mp hu)]
     rw [← Matrix.pinv_eq_inv hu, hpq, hP₁, Matrix.one_mul]
 
+omit [DecidableEq m] in
 open Polynomial in
 /-- **Exercise 88** of [benIsrael2003generalized], Chapter 6, Equation
 (177). A factorized annihilator of the column Gram matrix expresses
@@ -1189,6 +1190,7 @@ theorem exercise_6_88 (A : Matrix m n ℂ) (q : Polynomial ℂ)
     {l : ℕ} {c : ℂ} (hc : c ≠ 0)
     (hAnn : aeval (Aᴴ * A) (C c * X ^ l * (1 - X * q)) = 0) :
     A.pinv = aeval (Aᴴ * A) q * Aᴴ := by
+  classical
   let G := Aᴴ * A
   let Q := aeval G q
   obtain ⟨hG, hGQ, -⟩ := exercise_6_87 G (isHermitian_conjTranspose_mul_self A) q hc hAnn
@@ -1418,6 +1420,7 @@ private theorem mul_aeval_gram_eq_rectangularSpectralExpansion
   change p.coeff j * (d i * c i ^ j) = d i * (p.coeff j * c i ^ j)
   ring
 
+omit [DecidableEq n] in
 /-- **Theorem 18** of [benIsrael2003generalized], Chapter 6, uniqueness
 at a simple singular value. The rank-one term normalized by the
 coefficient's phase is independent of the chosen singular vectors. -/
@@ -1523,7 +1526,8 @@ theorem rectangularContourCalculus_eq_scalar_integrals
       Finset.smul_sum]
     exact Finset.sum_congr rfl fun i _ => by rw [smul_smul, mul_comm, show g i z = _ from rfl]
   rw [rectangularContourCalculus, hF,
-    complexLineIntegral_finset_sum hγ Finset.univ (fun i z => g i z • rectangularSpectralComponent V U i)
+    complexLineIntegral_finset_sum hγ Finset.univ
+    (fun i z => g i z • rectangularSpectralComponent V U i)
       (fun i _ => (hG i).smul continuousOn_const),
     Finset.smul_sum, rectangularSpectralExpansion_eq_sum]
   apply Finset.sum_congr rfl
@@ -1575,7 +1579,8 @@ private theorem normalized_complexLineIntegral_two_poles {a w : ℂ} (γ : Path 
     ring
   rw [complexLineIntegral_congr_on_path γ hPF, complexLineIntegral_scalar_mul]
   have hCw : ContinuousOn (fun z : ℂ => (z - w)⁻¹) (Set.range γ) := by
-    have he : ContinuousOn (fun z : ℂ => z - w) (Set.range γ) := continuousOn_id.sub continuousOn_const
+    have he : ContinuousOn (fun z : ℂ => z - w) (Set.range γ) :=
+      continuousOn_id.sub continuousOn_const
     exact he.inv₀ (fun z hz => sub_ne_zero.mpr fun hz' => hAvoid (hz' ▸ hz))
   have hC₀ : ContinuousOn (fun z : ℂ => z⁻¹) (Set.range γ) :=
     continuousOn_id.inv₀ (fun z hz hz' => h₀ (hz' ▸ hz))
@@ -1732,7 +1737,8 @@ theorem lemma_6_5 {j : Type*} [Fintype j] {p : j → ℂ}
     (hIndex : ∀ s, ∑ i, complexPathIndex (γ i) (d s) = 1) :
     rectangularContourFamilyCalculus A (U * Vᴴ) f γ = rectangularMatrixFunction V U d f := by
   unfold rectangularContourFamilyCalculus rectangularMatrixFunction
-  simp_rw [rectangularContourCalculus_eq_winding h (γ _) (hγ _) (hAvoid _) (hOpen _) (hConvex _) (hRange _) f (hf _),
+  simp_rw [rectangularContourCalculus_eq_winding h (γ _) (hγ _) (hAvoid _) (hOpen _) (hConvex _)
+    (hRange _) f (hf _),
     rectangularSpectralExpansion_eq_sum]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl

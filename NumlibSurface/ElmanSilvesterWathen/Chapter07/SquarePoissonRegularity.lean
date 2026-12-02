@@ -8,7 +8,7 @@ import Numlib.Analysis.PDE.Elliptic.Regularity
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
-# Elman, Silvester and Wathen, Chapter 7: Square Dirichlet regularity for Poisson and its nonnegative shifts
+# Elman, Silvester and Wathen, Chapter 7: Square regularity for Poisson and nonnegative shifts
 
 This module accompanies Chapter 7 of [elman2014finite]. Products of the two coordinate functions
 integrate as interval products on the unit square.

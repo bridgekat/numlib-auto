@@ -32,7 +32,8 @@ theorem triangleP1LumpedMass_eq (A B C : V) (h : LinearIndependent ℝ ![B - A, 
   have hr : triangleP1Mass A B C h *ᵥ (1 : Fin 3 → ℝ) =
       fun _ => |(triangleJacobian A B C).det| / 6 := by
     funext i
-    fin_cases i <;> simp [triangleP1Mass_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_three] <;> ring
+    fin_cases i <;> simp [triangleP1Mass_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+      <;> ring
   rw [triangleP1LumpedMass, hr]
   ext i j
   simp [Matrix.diagonal, Matrix.one_apply]

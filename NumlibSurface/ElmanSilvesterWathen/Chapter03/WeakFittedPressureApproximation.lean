@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionPressureApproximat
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularMixedTaylorHood
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Approximation of physical H¹ pressures by all-free rectangular averaging
+# Elman, Silvester and Wathen, Chapter 3: Approximation of H¹ pressures by averaging
 
 The local Clément volume estimate applies directly to the weak pressure representative with empty
 essential sides. Projection onto the conforming volume space preserves the volume-mean-zero gauge.

@@ -6,7 +6,7 @@ import Numlib.Analysis.Normed.Operator.Spectrum.CompactEigenvalueBranch
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.WeakMultiplicationForms
 
 /-!
-# Elman, Silvester and Wathen, Chapter 7: Convergence of the least positive real weak multiplication eigenvalue
+# Elman, Silvester and Wathen, Chapter 7: Convergence of the least weak multiplication eigenvalue
 
 This module accompanies Chapter 7 of [elman2014finite]. , with the inequality in (7.34) and a simple
 positive principal eigenvalue with a left eigenfunction pairing nontrivially with the right one.

@@ -39,7 +39,8 @@ average. Its error is controlled by the physical gradient on the
 side-connected vertex patch. -/
 theorem poissonRectangleAveragingData_allFree_patch_bound
     {Ω : Opens V} {I : Type*} [Fintype I] (M : PoissonRectangleQ1Mesh Ω I)
-    (R : PoissonRectangleSideRefinement M) (hpatch : PoissonRectangleAveragingVertexConnectivity M R)
+    (R : PoissonRectangleSideRefinement M) (hpatch :
+      PoissonRectangleAveragingVertexConnectivity M R)
     {f : V → ℝ} (hf : ContDiff ℝ 1 f)
     {ρ : ℝ} (ha : ∀ i, (M.cells i).aspect ≤ ρ) (G : I → ℝ)
     (hG : ∀ i (a : Fin 2), Real.sqrt (∫ x in ((M.cells i).cell : Set V),

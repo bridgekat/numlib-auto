@@ -63,7 +63,8 @@ theorem exists_stokesRectangleIdeal_bStable_of_macroelement_nodes
       γ * ‖z‖ ≤ ‖(stokesDiscreteMixedForm Ω (Xh n) (stokesRectanglePZeroMeanZero (M n)) -
         scaledIdealNavierStokesPressurePenalty Ω (Xh n) (stokesRectanglePZeroMeanZero (M n))
           (A n)) z‖ := by
-  obtain ⟨C, hC, htest⟩ := exists_stokesRectangle_coarseDivergenceTest_of_macroelement_nodes ρ L hρ hL
+  obtain ⟨C, hC, htest⟩ :=
+    exists_stokesRectangle_coarseDivergenceTest_of_macroelement_nodes ρ L hρ hL
   apply exists_stokesRectangleIdeal_bStable M R A (fun n j => ⟨refs n j⟩)
     Xh hα hC.le hcoercive
   intro n p

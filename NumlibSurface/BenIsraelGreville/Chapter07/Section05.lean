@@ -925,6 +925,7 @@ theorem modifiedGramSchmidtLastResidual_eq {k : ℕ} (A : Matrix m (Fin (k + 1))
   simp only [q, dite_eq_left hi, WithLp.toLp_smul, Fin.castSuccEmb_apply]
   rfl
 
+omit [DecidableEq m] in
 /-- The final Gram–Schmidt residual is the residual used by the
 inverse-row update, including when the column is dependent. -/
 theorem gramSchmidtResidual_eq_grevilleColumnResidual {k : ℕ}
@@ -932,6 +933,7 @@ theorem gramSchmidtResidual_eq_grevilleColumnResidual {k : ℕ}
     let B := A.submatrix id Fin.castSucc
     let a : Matrix m Unit ℂ := Matrix.of fun i _ => A i (Fin.last k)
     (grevilleColumnResidual B a).col () = gramSchmidtResidual A (Fin.last k) := by
+  classical
   let B := A.submatrix id Fin.castSucc
   let a : Matrix m Unit ℂ := Matrix.of fun i _ => A i (Fin.last k)
   let v (j : Fin (k + 1)) : EuclideanSpace ℂ m := WithLp.toLp 2 (A.col j)
@@ -990,6 +992,7 @@ noncomputable def gramSchmidtInverse : ∀ {k : ℕ}, Matrix m (Fin k) ℂ → M
       let b := if z = 0 then (1 + dᴴ * d)⁻¹ * dᴴ * X else (zᴴ * z)⁻¹ * zᴴ
       exact (fromRows (X - d * b) b).submatrix (finSuccEquivLastSumUnit k) id
 
+omit [DecidableEq m] in
 /-- **Exercise 8** of [benIsrael2003generalized], Chapter 7.
 The Gram–Schmidt inverse recursion computes the Moore–Penrose inverse
 of any finite matrix, with no full-rank assumption. -/

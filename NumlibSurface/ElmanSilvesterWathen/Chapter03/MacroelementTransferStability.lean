@@ -35,7 +35,8 @@ def stokesRectangleConservativeVelocityInterpolant
     (fun k => poissonRectangleAveragingData M (poissonRectangleDirichletSides M R) (f k)) a)
 
 set_option maxHeartbeats 5500000 in
--- Mesh-local restrictions, macroelement interface coefficients, and the vector Sobolev norm all occur.
+-- Mesh-local restrictions, macroelement interface coefficients, and the vector Sobolev norm all
+-- occur.
 /-- The conservative fitted rectangular interpolant is uniformly
 bounded in (H^1) on the smooth full-Dirichlet fields, with a constant
 depending only on the aspect cap. -/
@@ -53,7 +54,8 @@ theorem exists_stokesRectangleConservativeVelocityInterpolant_norm_le
         Set.EqOn (f a) 0 ((M.cells e.1).edge e.2)),
       ‖stokesRectangleConservativeVelocityInterpolant A nodes f‖ ≤ K * ‖u‖ := by
   have hρ₀ : 0 ≤ ρ := zero_le_one.trans hρ
-  obtain ⟨K₀, hK₀, hAvg⟩ := exists_poissonRectangleAveragingInterpolant_H1_norm_le ρ 1 hρ₀ zero_le_one
+  obtain ⟨K₀, hK₀, hAvg⟩ :=
+    exists_poissonRectangleAveragingInterpolant_H1_norm_le ρ 1 hρ₀ zero_le_one
   let Kc₀ := 8 * (4 + (8 / 3) * ρ) * (256 * (16 * ρ ^ 4 * Real.sqrt ρ) ^ 2)
   let Kc := Real.sqrt Kc₀
   have hKc₀ : 0 ≤ Kc₀ := by dsimp only [Kc₀]; positivity
@@ -82,7 +84,8 @@ theorem exists_stokesRectangleConservativeVelocityInterpolant_norm_le
   have hGs : (∑ i, G i ^ 2) ≤ ‖u‖ ^ 2 := by
     change (∑ i, Real.sqrt (∑ a : Fin 2, gradNorm (ucell i a) ^ 2) ^ 2) ≤ _
     simp only [Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
-    rw [PiLp.norm_eq_of_L2, Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _), Finset.sum_comm]
+    rw [PiLp.norm_eq_of_L2, Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _),
+      Finset.sum_comm]
     exact Finset.sum_le_sum fun a _ => (poissonRectanglePartition_gradNorm_sq_sum
       M.toPoissonRectanglePartition (u a)).le.trans
         ((sq_le_sq₀ (gradNorm_nonneg _) (norm_nonneg _)).mpr (gradNorm_le_norm (u a)))

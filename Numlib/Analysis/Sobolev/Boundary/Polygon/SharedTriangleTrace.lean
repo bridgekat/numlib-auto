@@ -78,7 +78,8 @@ theorem openSegment_subset_interior_union_closedTriangles {P Q R S : V}
     (hs : LinearIndependent ℝ ![Q - P, S - P])
     (hd : Disjoint (openTriangle P Q R) (openTriangle P Q S)) :
     openSegment ℝ P Q ⊆ interior (closedTriangle P Q R ∪ closedTriangle P Q S) :=
-  Triangulation.openSegment_subset_interior_closedTriangle_union hr hs (edgeHeight_mul_neg_of_disjoint hr hs hd)
+  Triangulation.openSegment_subset_interior_closedTriangle_union hr hs
+    (edgeHeight_mul_neg_of_disjoint hr hs hd)
 
 private def sharedTriangleDomain (Ω : Opens V) (P Q R S : V) : Opens V :=
   Ω ⊓ ⟨interior (closedTriangle P Q R ∪ closedTriangle P Q S), isOpen_interior⟩

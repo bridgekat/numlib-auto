@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1UniformInfSup
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementStability
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Local Taylor–Hood tests on rectangular patches with a shared vertex
+# Elman, Silvester and Wathen, Chapter 3: Local Taylor–Hood tests on patches with a shared vertex
 
 The center and tangential midpoint rows control the pressure differences from the shared vertex in
 every cell. The mean-zero gauge gives the pressure norm bound. A weighted sum of the same

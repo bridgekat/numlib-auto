@@ -10,7 +10,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquarePoissonRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.RectangularTraceValues
 
 /-!
-# Elman, Silvester and Wathen, Chapter 6: Dirichlet Poisson regularity on the physical reference square
+# Elman, Silvester and Wathen, Chapter 6: Dirichlet Poisson regularity on the reference square
 
 This module accompanies Chapter 6 of [elman2014finite]. The homogeneous Dirichlet Poisson solution
 on the physical square $(-1,1)^2$ with an $L^2$ load belongs to $H^2$. It has a continuous

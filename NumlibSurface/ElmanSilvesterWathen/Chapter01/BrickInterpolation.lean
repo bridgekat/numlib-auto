@@ -8,7 +8,7 @@ import Numlib.FiniteElement.Interpolation
 import Numlib.FiniteElement.Lagrange.Tensor
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Affine brick interpolation estimates for tensor finite elements
+# Elman, Silvester and Wathen, Chapter 1: Affine brick interpolation for tensor elements
 
 This module accompanies Chapter 1 of [elman2014finite]. The open reference brick with corners in
 ${-1,1}^3$.

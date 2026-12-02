@@ -381,7 +381,8 @@ theorem theorem_6_21 (hna : n ≤ a) (A : Matrix (Fin a) (Fin n) ℂ)
     funext i
     simp [pow_two]
   have hBgram : Xᴴ * (Bᴴ * B) * X = diagonal (fun i : Fin n => ((β i ^ 2 : ℝ) : ℂ)) := by
-    rw [conjTranspose_mul_gram_mul_eq hV, star_eq_conjTranspose, hB, conjTranspose_rectDiagonal_mul_self]
+    rw [conjTranspose_mul_gram_mul_eq hV, star_eq_conjTranspose, hB,
+      conjTranspose_rectDiagonal_mul_self]
     apply congrArg diagonal
     funext i
     by_cases hi : i.val < b
@@ -1254,7 +1255,8 @@ theorem example_6_8_1 {a b n : ℕ}
   have hpos (i : Fin n) (hi : α i ≠ 0 ∨ β i ≠ 0) : 0 < d i := by
     rcases hi with hi | hi
     · exact add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero hi) (mul_nonneg (sq_nonneg _) (sq_nonneg _))
-    · exact add_pos_of_nonneg_of_pos (sq_nonneg _) (mul_pos (sq_pos_of_pos ht) (sq_pos_of_ne_zero hi))
+    · exact add_pos_of_nonneg_of_pos (sq_nonneg _)
+        (mul_pos (sq_pos_of_pos ht) (sq_pos_of_ne_zero hi))
   change (∀ i : Fin n, β i = 0 → y₀ i = if α i = 0 then 0 else v' i / α i) ∧
     (∀ x, f x₀ ≤ f x) ∧ _
   constructor
@@ -1296,7 +1298,8 @@ theorem bSvd_constraint_iff {b n : ℕ}
     rw [← htrans, h]
   · intro h
     apply sub_eq_zero.mp
-    apply (mulVec_unitary_eq_zero_iff (show Vᴴ ∈ unitaryGroup (Fin b) ℝ from Unitary.star_mem hV) _).mp
+    apply (mulVec_unitary_eq_zero_iff (show Vᴴ ∈ unitaryGroup (Fin b) ℝ
+      from Unitary.star_mem hV) _).mp
     rw [mulVec_sub, htrans, h, sub_self]
 
 /-- **Exercise 92**, Equations (197)–(199), of [benIsrael2003generalized],
@@ -1619,7 +1622,9 @@ theorem bSingularValues_ne_ratios_of_separately_sorted_values :
       (fun i => by fin_cases i <;> norm_num [α]) (fun i => by fin_cases i <;> norm_num [β]),
       Fin.exists_fin_two]
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-    simp [α, β]
+    simp only [Fin.isValue, cons_val_zero, one_ne_zero, OfNat.ofNat_ne_zero, and_self, ne_eq,
+      not_false_eq_true, one_div, true_and, false_or, cons_val_one, cons_val_fin_one, div_one,
+      and_iff_right_iff_imp, α, β]
     rintro (h | h) <;> subst μ <;> norm_num
   refine ⟨hσ, hspec, ?_⟩
   intro h

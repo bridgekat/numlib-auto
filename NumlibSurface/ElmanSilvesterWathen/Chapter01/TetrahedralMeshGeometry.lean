@@ -6,7 +6,7 @@ import Numlib.FiniteElement.Conforming.AffineCellPartition
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TetrahedronInterpolation
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Physical geometry of face-to-face affine tetrahedral meshes
+# Elman, Silvester and Wathen, Chapter 1: Geometry of face-to-face affine tetrahedral meshes
 
 This module accompanies Chapter 1 of [elman2014finite]. The open physical tetrahedron of an
 invertible affine chart.

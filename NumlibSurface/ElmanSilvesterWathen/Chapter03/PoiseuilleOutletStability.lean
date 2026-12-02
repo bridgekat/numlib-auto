@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleOutletTest
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Uniform full-pressure Taylor–Hood stability at the Poiseuille outlet
+# Elman, Silvester and Wathen, Chapter 3: Full-pressure Taylor–Hood stability at the outlet
 
 This module accompanies Chapter 3 of [elman2014finite]. The square Poiseuille mixed Taylor–Hood pair
 has a uniform inf–sup constant on the full pressure space. The essential trace is on the inlet and

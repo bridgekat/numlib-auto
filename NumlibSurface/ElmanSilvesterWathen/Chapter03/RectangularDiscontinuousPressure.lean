@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section03
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section04
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Rectangular discontinuous pressure in Sections 3.3.1 and 3.4.1
+# Elman, Silvester and Wathen, Chapter 3: Discontinuous pressure in Sections 3.3.1 and 3.4.1
 
 The one-cell $Q_2$–$P_{-1}$ divergence test uses the two components of the interior node shape. The
 $P_0$ restriction keeps only the constant pressure test, which measures the element's outward flux.

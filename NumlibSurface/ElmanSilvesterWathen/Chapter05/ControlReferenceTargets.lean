@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter05.Section01
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineError
 
 /-!
-# Elman, Silvester and Wathen, Chapter 5: Boundary data and polynomial approximation of the control targets
+# Elman, Silvester and Wathen, Chapter 5: Boundary data and approximation of the control targets
 
 This module accompanies Chapter 5 of [elman2014finite]. The biquadratic reference target is
 continuous across both coordinate axes.
@@ -169,7 +169,8 @@ theorem example_5_1_1_target_degree
           (fun q : ControlL2 Ω => (q : V → ℝ)) he) ▸ example_5_1_1_lift_ae)
     obtain ⟨v, hv⟩ := y.property
     change M.q1Interp v = (y : H) at hv
-    obtain ⟨a, b, c, d, hcell⟩ := Chapter06.poissonRectangle_interpolate_eq_rectangularQ1 (M.cells i₀) v
+    obtain ⟨a, b, c, d, hcell⟩ :=
+      Chapter06.poissonRectangle_interpolate_eq_rectangularQ1 (M.cells i₀) v
     have hrep := M.fn_q1Interp_on_cell v i₀
     rw [hv, hcell] at hrep
     exact biquadraticTarget_not_ae_q1 (M.cells i₀) hi a b c d (heq.symm.trans hrep)

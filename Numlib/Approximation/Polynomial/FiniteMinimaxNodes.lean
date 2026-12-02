@@ -205,18 +205,20 @@ open Set Metric in
 /-- The smallest maximum absolute evaluation of a normalized polynomial of
 bounded degree on a nonempty finite family of real nodes is attained. The
 affine image of the polynomial evaluations is closed even with repeated nodes. -/
-theorem exists_eval_minimax_of_finite {ι : Type*} [Fintype ι] [Nonempty ι]
+theorem exists_eval_minimax_of_finite {ι : Type*} [Finite ι] [Nonempty ι]
     (nodes : ι → ℝ) (k : ℕ) :
     ∃ p : {p : ℝ[X] // p.degree ≤ k ∧ p.eval 0 = 1},
       ∀ q : {q : ℝ[X] // q.degree ≤ k ∧ q.eval 0 = 1},
         (⨆ i, |p.1.eval (nodes i)|) ≤ ⨆ i, |q.1.eval (nodes i)| := by
+  let _ := Fintype.ofFinite ι
   let E := ι → ℝ
   let ev : ℝ[X] →ₗ[ℝ] E := LinearMap.pi (fun i => leval (nodes i))
   let D := degreeLE ℝ k ⊓ LinearMap.ker (leval (0 : ℝ))
   let M := D.map ev
   let z₀ := ev 1
   let S : Set E := (fun v => v - z₀) ⁻¹' (M : Set E)
-  have hclosed : IsClosed S := M.closed_of_finiteDimensional.preimage (continuous_id.sub continuous_const)
+  have hclosed : IsClosed S :=
+    M.closed_of_finiteDimensional.preimage (continuous_id.sub continuous_const)
   have hne : S.Nonempty := ⟨z₀, by
     change z₀ - z₀ ∈ M
     rw [sub_self]

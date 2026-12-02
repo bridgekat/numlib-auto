@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearDistortion
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearVertexStars
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: The physical small-distortion estimate for fitted bilinear meshes
+# Elman, Silvester and Wathen, Chapter 1: Small-distortion estimate for fitted bilinear meshes
 
 This module accompanies Chapter 1 of [elman2014finite]. , isoparametric branch. A common relative
 base area and small twist bound give the first-order energy estimate on fitted bilinear

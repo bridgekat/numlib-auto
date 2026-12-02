@@ -9,7 +9,7 @@ import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 
 /-!
-# Elman, Silvester and Wathen, Chapter 10: Physical boundary geometry and Gauss–Green on the perforated channel
+# Elman, Silvester and Wathen, Chapter 10: Geometry and Gauss–Green on the perforated channel
 
 This module accompanies Chapter 10 of [elman2014finite]. The four connected strips around the square
 obstacle overlap in the open channel. Thus the physical fluid domain is connected.

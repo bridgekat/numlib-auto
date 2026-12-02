@@ -29,7 +29,8 @@ theorem symmTridiagonalToeplitz_mul_dst1 (n : ℕ) (a b : ℝ) :
   ext i j
   rw [mul_diagonal]
   have h := congrFun (symmTridiagonalToeplitz_mulVec_sineVec (n := n) (a := a) (b := b) j) i
-  simpa only [Matrix.mul_apply, dst1_apply_eq_sineVec, mulVec, dotProduct, Pi.smul_apply, smul_eq_mul,
+  simpa only [Matrix.mul_apply, dst1_apply_eq_sineVec, mulVec, dotProduct, Pi.smul_apply,
+    smul_eq_mul,
     dirichletModeCosine, mul_comm] using h
 
 /-- The DST-I, viewed as a complex matrix, is invertible. -/
@@ -57,7 +58,8 @@ private def constantTridiagonal (n : ℕ) (a b c : ℂ) : Matrix (Fin n) (Fin n)
 private theorem symm_constantTridiagonal (n : ℕ) (a b : ℂ) :
     constantTridiagonal n a b a = b • 1 + a • complexify (symmTridiagonalToeplitz n 1 0) := by
   ext i j
-  simp only [constantTridiagonal, tridiagonalOfNat, of_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul,
+  simp only [constantTridiagonal, tridiagonalOfNat, of_apply, Matrix.add_apply, Matrix.smul_apply,
+    smul_eq_mul,
     complexify_apply, symmTridiagonalToeplitz_apply', Matrix.one_apply]
   by_cases h : i = j
   · subst j
@@ -126,7 +128,8 @@ private theorem constantTridiagonal_diagonalPower (n : ℕ) (a b c d s : ℂ)
   · rw [ite_eq_right hi, ite_eq_left hl, ite_eq_right hi, ite_eq_left hl, ← hl, pow_succ, ← ha]
     ring
   by_cases hu : (i : ℕ) + 1 = j
-  · rw [ite_eq_right hi, ite_eq_right hl, ite_eq_left hu, ite_eq_right hi, ite_eq_right hl, ite_eq_left hu, ← hu, pow_succ, ← hs]
+  · rw [ite_eq_right hi, ite_eq_right hl, ite_eq_left hu, ite_eq_right hi, ite_eq_right hl,
+      ite_eq_left hu, ← hu, pow_succ, ← hs]
     ring
   · simp [hi, hl, hu]
 

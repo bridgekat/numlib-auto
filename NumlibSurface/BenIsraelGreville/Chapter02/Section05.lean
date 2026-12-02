@@ -611,7 +611,8 @@ theorem theorem_11_homological (A : Matrix n n ℂ) (f : analyticFunctions A) {�
   have hRoots (w : ℂ) (hw : w ∈ (minpoly ℂ A).roots.toFinset) : w ∈ spectralValues A := by
     rwa [spectralValues_eq_minpoly_roots]
   simpa only [Algebra.algebraMap_eq_smul_one, Matrix.nonsing_inv_eq_ringInverse] using
-    pfc_eq_sum_complexLineIntegral_homological (Algebra.IsIntegral.isIntegral A) γ hγ hOpen hRange hNull
+    pfc_eq_sum_complexLineIntegral_homological
+      (Algebra.IsIntegral.isIntegral A) γ hγ hOpen hRange hNull
       (fun i w hw => hAvoid i w (hRoots w hw)) hf (fun w hw => hIndex w (hRoots w hw))
 
 open scoped Matrix.Norms.L2Operator Real in

@@ -95,7 +95,8 @@ private theorem range_eq_of_partialIsometry_final_projector
     (hW : IsPartialIsometry W) (hL : W * Wᴴ = orthogonalProjector L) :
     (toEuclideanLin W).range = L := by
   have hp := W.mul_pinv_eq_starProjection
-  rw [← (isPartialIsometry_iff_adjoint_eq_pinv W).mp hW, hL, toEuclideanLin_orthogonalProjector] at hp
+  rw [← (isPartialIsometry_iff_adjoint_eq_pinv W).mp hW, hL, toEuclideanLin_orthogonalProjector]
+    at hp
   apply_fun (fun T : EuclideanSpace ℂ p →ₗ[ℂ] EuclideanSpace ℂ p => T.range) at hp
   simpa only [Submodule.range_starProjection] using hp.symm
 

@@ -19,7 +19,8 @@ patch bounds.
 
 namespace ElmanSilvesterWathen.Chapter01
 
-open Approximation Chapter06 EuclideanSpace Filter MeasureTheory Set SobolevMultiIndex TopologicalSpace
+open Approximation Chapter06 EuclideanSpace Filter MeasureTheory Set SobolevMultiIndex
+  TopologicalSpace
 open scoped ContDiff ENNReal InnerProductSpace
 
 noncomputable section
@@ -35,14 +36,17 @@ def poissonBubbleTensorIndex : Option (Fin 4) → Fin 2 → Fin 3
   | none => ![1, 1]
   | some a => ![![1, 0], ![2, 1], ![1, 2], ![0, 1]] a
 
-private theorem poissonBubbleTensorIndex_injective : Function.Injective poissonBubbleTensorIndex := by
+private theorem poissonBubbleTensorIndex_injective :
+    Function.Injective poissonBubbleTensorIndex := by
   intro a b h
   have h0 := congrFun h 0
   have h1 := congrFun h 1
   rcases a with _ | a <;> rcases b with _ | b
   · rfl
-  · fin_cases b <;> norm_num [poissonBubbleTensorIndex] at h0 <;> norm_num [poissonBubbleTensorIndex] at h1
-  · fin_cases a <;> norm_num [poissonBubbleTensorIndex] at h0 <;> norm_num [poissonBubbleTensorIndex] at h1
+  · fin_cases b <;> norm_num [poissonBubbleTensorIndex] at h0
+      <;> norm_num [poissonBubbleTensorIndex] at h1
+  · fin_cases a <;> norm_num [poissonBubbleTensorIndex] at h0
+      <;> norm_num [poissonBubbleTensorIndex] at h1
   · fin_cases a <;> fin_cases b <;> first
     | rfl
     | (norm_num [poissonBubbleTensorIndex] at h0; done)
@@ -72,7 +76,8 @@ theorem poissonRectangleBubble_at_node (T : PoissonRectangle) (a b : Option (Fin
   rw [h]
   by_cases hab : a = b
   · subst b
-    simpa using (TensorLagrange.isNodalBasis (ι := Fin 2) q2Axis_injective).eval_self (poissonBubbleTensorIndex a)
+    simpa using (TensorLagrange.isNodalBasis (ι := Fin 2) q2Axis_injective).eval_self
+      (poissonBubbleTensorIndex a)
   · rw [ite_eq_right hab]
     exact (TensorLagrange.isNodalBasis (ι := Fin 2) q2Axis_injective).eval_of_ne _ _
       (poissonBubbleTensorIndex_injective.ne hab)
@@ -221,7 +226,8 @@ theorem poissonRectangleInteriorBubble_bounds (T : PoissonRectangle) {x : V}
     simp only [poissonRectangleBubble_center_apply, add_sub_cancel_right,
       ContinuousLinearEquiv.symm_apply_apply]
   rw [h]
-  refine ⟨mul_pos hpos0 hpos1, (mul_le_mul (hb 0) (hb 1) hpos1.le zero_le_one).trans_eq (one_mul 1), ?_⟩
+  refine ⟨mul_pos hpos0 hpos1, (mul_le_mul (hb 0) (hb 1) hpos1.le zero_le_one).trans_eq (one_mul 1),
+    ?_⟩
   constructor
   · intro he
     have hle0 := mul_le_mul_of_nonneg_left (hb 1) hpos0.le
@@ -239,7 +245,9 @@ theorem poissonRectangleInteriorBubble_bounds (T : PoissonRectangle) {x : V}
 private theorem poissonRectangleBubbleNode_mem_closure (T : PoissonRectangle)
     (a : Option (Fin 4)) : poissonRectangleBubbleNode T a ∈ closure (T.cell : Set V) := by
   cases a with
-  | none => exact poissonRectangleBubbleNode_center T ▸ subset_closure (poissonRectangle_center_mem T)
+  | none =>
+      exact poissonRectangleBubbleNode_center T ▸
+        subset_closure (poissonRectangle_center_mem T)
   | some a =>
       rw [poissonRectangleBubbleNode_midpoint]
       apply T.edge_subset_closure_cell a
@@ -336,10 +344,12 @@ private theorem poissonRectangleBubbleCombination_at_node (c : BubbleIndex A →
       c b := by
   classical
   simp only [poissonRectangleBubbleCombination, poissonRectangleBubble_at_node,
-    (bubbleLabel_injective A).eq_iff, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
+    (bubbleLabel_injective A).eq_iff, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
+    Finset.mem_univ,
     ite_true]
 
-private theorem rectangleBubbleExpansion_injective : Function.Injective (rectangleBubbleExpansion T A) := by
+private theorem rectangleBubbleExpansion_injective :
+    Function.Injective (rectangleBubbleExpansion T A) := by
   intro c d h
   have he := (fn_rectangleBubbleExpansion T A c).symm.trans
     (h ▸ fn_rectangleBubbleExpansion T A d)
@@ -378,7 +388,8 @@ theorem fn_poissonRectangleBubbleRep (u : poissonRectangleBubbleSpace T A) :
     fn (u : H[T.cell]) =ᵐ[μ[T.cell]] poissonRectangleBubbleRep T A u := by
   have h := fn_rectangleBubbleExpansion T A ((poissonRectangleBubbleCoordinates T A).symm u)
   have he : rectangleBubbleExpansion T A ((poissonRectangleBubbleCoordinates T A).symm u) =
-      (u : H[T.cell]) := congrArg Subtype.val ((poissonRectangleBubbleCoordinates T A).apply_symm_apply u)
+      (u : H[T.cell]) :=
+      congrArg Subtype.val ((poissonRectangleBubbleCoordinates T A).apply_symm_apply u)
   rwa [he] at h
 
 /-- A correction function has zero trace on every side excluded from the space. -/
@@ -473,7 +484,8 @@ section BubbleMatrix
 variable (T : PoissonRectangle) (A : Finset (Fin 4))
 
 /-- The basis of center and selected midpoint functions, ordered by the nodal indices. -/
-def poissonRectangleBubbleBasis : Module.Basis (BubbleIndex A) ℝ (poissonRectangleBubbleSpace T A) :=
+def poissonRectangleBubbleBasis :
+    Module.Basis (BubbleIndex A) ℝ (poissonRectangleBubbleSpace T A) :=
   Module.Basis.ofEquivFun (poissonRectangleBubbleCoordinates T A).symm
 
 /-- The stiffness matrix of the physical local correction problem in the bubble basis. -/
@@ -652,7 +664,8 @@ theorem poissonRectangleBubbleLoad_apply
 def IsPoissonRectangleBubbleCorrection (geom : PoissonRectangleSideRefinement M)
     (source : L²[Ω]) (natural : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN))
     (trial : M.q1Space) (cellIndex : I) (u : Q[cellIndex]) : Prop :=
-  ∀ v : Q[cellIndex], Elliptic.dirichletForm C[cellIndex] (u : H[C[cellIndex]]) (v : H[C[cellIndex]]) =
+  ∀ v : Q[cellIndex], Elliptic.dirichletForm C[cellIndex] (u : H[C[cellIndex]]) (v :
+    H[C[cellIndex]]) =
     poissonRectangleBubbleLoad M D geom source natural trial cellIndex v
 
 /-- The rectangular bubble correction is well posed for every residual load.
@@ -681,7 +694,8 @@ theorem poissonRectangleBubbleCorrection_spec
       (∫ x, poissonRectangleResidualMean M f i * rep[i] v x ∂μ[C[i]]) -
         ∑ a : Fin 4, (∫ x, poissonRectangleEdgeResidual M R ΓD natural uh (i, a) x *
           rep[i] v x ∂λ[(i, a)]) := by
-  exact ((existsUnique_poissonRectangleBubbleCorrection M R D f uh i natural).exists.choose_spec v).trans
+  exact ((existsUnique_poissonRectangleBubbleCorrection M R D f uh i
+    natural).exists.choose_spec v).trans
     (poissonRectangleBubbleLoad_apply M R D f uh i natural v)
 
 /-- **Equations (1.94)–(1.95)** of [elman2014finite]. The local estimator is
@@ -689,13 +703,15 @@ the gradient norm of the unique correction in the physical bubble space. -/
 def poissonBubbleEstimator (geom : PoissonRectangleSideRefinement M)
     (source : L²[Ω]) (natural : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN))
     (trial : M.q1Space) (cellIndex : I) : ℝ :=
-  gradNorm (poissonRectangleBubbleCorrection M D geom source natural trial cellIndex : H[C[cellIndex]])
+  gradNorm (poissonRectangleBubbleCorrection M D geom source natural trial cellIndex :
+    H[C[cellIndex]])
 
 /-- Testing the correction with itself gives its squared energy estimator. -/
 theorem poissonBubbleEstimator_sq
     (natural : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict ΓN)) :
     poissonBubbleEstimator M D R f natural uh i ^ 2 =
-      poissonRectangleBubbleLoad M D R f natural uh i (poissonRectangleBubbleCorrection M D R f natural uh i) :=
+      poissonRectangleBubbleLoad M D R f natural uh i
+      (poissonRectangleBubbleCorrection M D R f natural uh i) :=
   ((Elliptic.dirichletForm_self_eq_gradNorm_sq C[i] _).symm.trans
     ((existsUnique_poissonRectangleBubbleCorrection M R D f uh i natural).exists.choose_spec _))
 
@@ -716,7 +732,8 @@ theorem poissonRectangleBubbleCorrection_mulVec
   change (a.gramMatrix B).mulVec (B.equivFun u) = _
   funext j
   rw [SesqForm.gramMatrix_mulVec_apply, ← B.equivFun_symm_apply, LinearEquiv.symm_apply_apply]
-  exact (existsUnique_poissonRectangleBubbleCorrection M R D f uh i natural).exists.choose_spec (B j)
+  exact (existsUnique_poissonRectangleBubbleCorrection M R D f uh i natural).exists.choose_spec
+    (B j)
 
 set_option maxHeartbeats 800000 in
 -- The matrix uses the dependent type of selected boundary sides.
@@ -815,7 +832,8 @@ theorem exists_poissonRectangle_centered_H1 (T : PoissonRectangle) (u : H[T.cell
     exact h.mono fun x hx => by simpa using hx
   have hsub (j : Fin 2) : weakDeriv (u - z) (MultiIndexLE.single j) =
       weakDeriv u (MultiIndexLE.single j) - weakDeriv z (MultiIndexLE.single j) :=
-    (weakDerivL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 T.cell volume (MultiIndexLE.single j)).map_sub u z
+    (weakDerivL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 T.cell volume
+      (MultiIndexLE.single j)).map_sub u z
   simp only [Elliptic.gradNorm_eq_sqrt, hsub, hderiv, sub_zero]
 
 /-- On an axis-aligned rectangle the $L^2$ distance of an $H^1$ function from
@@ -997,8 +1015,10 @@ theorem poissonRectangleBubbleEstimator_oscillation_bound :
   let e := poissonRectangleBubbleCorrection M D R f natural uh i
   let q := w - e
   let v : H[T.cell] := q
-  have hw := (existsUnique_poissonRectangleFullBubbleCorrection M D R f uh i natural).exists.choose_spec q
-  have he := (existsUnique_poissonRectangleBubbleCorrection M R D f uh i natural).exists.choose_spec q
+  have hw :=
+    (existsUnique_poissonRectangleFullBubbleCorrection M D R f uh i natural).exists.choose_spec q
+  have he :=
+    (existsUnique_poissonRectangleBubbleCorrection M R D f uh i natural).exists.choose_spec q
   have henergy : Elliptic.dirichletForm T.cell v v =
       Elliptic.load T.cell (poissonRectangleResidualDefect M f i) v := by
     change Elliptic.dirichletForm T.cell ((w : H[T.cell]) - (e : H[T.cell])) v = _

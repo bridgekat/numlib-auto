@@ -123,7 +123,7 @@ An example that shows a bound is sharp is in the backbone when it has a substant
 
 # Third-party code
 
-Vendored code is in `Numlib/ThirdParty/<Topic>/`, with its `LICENSE` and an `Attribution.md` that names the upstream revision. Code written for this project does not go there. A result of this project that builds on vendored code is at its subject: `Numlib.Analysis.Convex.SchauderFixedPoint` imports `Numlib.ThirdParty.FixedPoint.Brouwer`.
+Vendored code is in `Numlib/ThirdParty/<Topic>/`, with its `LICENSE` and an `Attribution.md` that names the upstream revision. It passes the linters like other modules, and `Attribution.md` states how it differs from upstream. Code written for this project does not go there. A result of this project that builds on vendored code is at its subject: `Numlib.Analysis.Convex.SchauderFixedPoint` imports `Numlib.ThirdParty.FixedPoint.Brouwer`.
 
 # The surface
 

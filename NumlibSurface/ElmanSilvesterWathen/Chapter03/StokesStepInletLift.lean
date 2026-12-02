@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepCartesian
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Physical Sobolev lift for the backward-facing-step inlet profile
+# Elman, Silvester and Wathen, Chapter 3: Sobolev lift for the backward-facing-step inlet profile
 
 This module accompanies Chapter 3 of [elman2014finite]. The physical inlet lift for **Example
 3.1.2** vanishes at and to the right of the line $x_0=-3/4$.

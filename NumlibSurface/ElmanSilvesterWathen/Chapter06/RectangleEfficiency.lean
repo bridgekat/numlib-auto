@@ -256,7 +256,8 @@ theorem convectionDiffusionRectangleBubbleCorrection_spec (ε : ℝ) (f : L²[Ω
   let T := M.cells i
   let p := poissonRectangleBubbleRep T A[i] v
   let : IsFiniteMeasure μ[T.cell] := isFiniteMeasure_restrict.mpr
-    (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
+    (Metric.isBounded_closedBall.subset
+      (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
   let S := convectionDiffusionPoissonSource ε f w (uh : H[Ω])
   let m := elementResidualMean (convectionDiffusionRectangleResidual M f w uh i)
   have hm : poissonRectangleResidualMean M S i = ε⁻¹ * m := by
@@ -267,7 +268,8 @@ theorem convectionDiffusionRectangleBubbleCorrection_spec (ε : ℝ) (f : L²[Ω
   change ε * Elliptic.dirichletForm T.cell
     (poissonRectangleBubbleCorrection M D R S gN uh i : H[T.cell]) (v : H[T.cell]) = _
   rw [h, hm, mul_sub]
-  rw [integral_const_mul, integral_const_mul, ← mul_assoc, ← mul_assoc, mul_inv_cancel₀ hε.ne', one_mul]
+  rw [integral_const_mul, integral_const_mul, ← mul_assoc, ← mul_assoc, mul_inv_cancel₀ hε.ne',
+    one_mul]
 
 private theorem rectangle_poissonSource_oscillation (ε : ℝ) (f : L²[Ω]) (w : Lp V ⊤ μ[Ω])
     (uh : M.q1Space) (i : I) (hε : 0 < ε) :
@@ -275,7 +277,8 @@ private theorem rectangle_poissonSource_oscillation (ε : ℝ) (f : L²[Ω]) (w 
       ε⁻¹ * convectionDiffusionRectangleOscillation M f w uh i := by
   let T := M.cells i
   let : IsFiniteMeasure μ[T.cell] := isFiniteMeasure_restrict.mpr
-    (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
+    (Metric.isBounded_closedBall.subset
+      (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
   change ‖elementResidualCentering (poissonRectangleCellResidual M
       (convectionDiffusionPoissonSource ε f w uh) i)‖ =
     ε⁻¹ * ‖elementResidualCentering (convectionDiffusionRectangleResidual M f w uh i)‖
@@ -293,7 +296,8 @@ private theorem rectangle_residualOscillation_le_add (f g : L²[Ω]) (i : I) :
       ‖poissonRectangleCellResidual M (f - g) i‖ := by
   let T := M.cells i
   let : IsFiniteMeasure μ[T.cell] := isFiniteMeasure_restrict.mpr
-    (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
+    (Metric.isBounded_closedBall.subset
+      (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
   let P := elementResidualCentering (T := T.cell)
   let S : L²[Ω] →L[ℝ] L²[T.cell] :=
     Lp.monoMeasureL (Measure.restrict_mono (M.cell_le i) le_rfl)

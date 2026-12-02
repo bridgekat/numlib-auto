@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquareCoefficientEstimates
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareLineJacobi
 
 /-!
-# Elman, Silvester and Wathen, Chapter 7: Weak multiplication for the horizontal line split on fitted square meshes
+# Elman, Silvester and Wathen, Chapter 7: Weak multiplication for the horizontal line split
 
 This module accompanies Chapter 7 of [elman2014finite]. The unscaled horizontal line Jacobi
 remainder acts as multiplication by $2\epsilon$, with an $O(h)$ error in the physical weak pairing

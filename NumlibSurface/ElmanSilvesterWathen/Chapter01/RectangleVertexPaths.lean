@@ -69,13 +69,15 @@ private theorem side_lineMap_not_corner (T : PoissonRectangle) (e : Fin 4) {t : 
   have hPQ : Q - P = l • EuclideanSpace.single k 1 := poissonRectangle_side_chord_eq_tangent T e
   have hQ : Q k - P k = l := by
     have h := congrArg (fun x : V => x k) hPQ
-    simpa only [PiLp.sub_apply, PiLp.smul_apply, EuclideanSpace.single, PiLp.single_eq_same, smul_eq_mul, mul_one]
+    simpa only [PiLp.sub_apply, PiLp.smul_apply, EuclideanSpace.single, PiLp.single_eq_same,
+      smul_eq_mul, mul_one]
       using h
   intro he
   have h := congrArg (fun x : V => x k) he
   change AffineMap.lineMap P Q t k = T.vertex j k at h
   rw [AffineMap.lineMap_apply_module', hPQ] at h
-  simp only [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, PiLp.single_eq_same, smul_eq_mul, mul_one] at h
+  simp only [PiLp.add_apply, PiLp.smul_apply, EuclideanSpace.single, PiLp.single_eq_same,
+    smul_eq_mul, mul_one] at h
   rcases corner_at_tangent_endpoint T e j with hj | hj
   · rw [show T.vertex j k = P k from hj] at h
     nlinarith only [h, mul_pos ht.1 hl]
@@ -119,7 +121,8 @@ private theorem common_side_interior_of_cornerRay (T S : PoissonRectangle) (e f 
       change Q = Q' at hQ
       rw [AffineMap.lineMap_apply_one_sub, AffineMap.lineMap_apply_one_sub,
         AffineMap.lineMap_apply_module', AffineMap.lineMap_apply_module',
-        show P - Q = -(Q - P) from (neg_sub _ _).symm, show P' - Q' = -(Q' - P') from (neg_sub _ _).symm,
+        show P - Q = -(Q - P) from (neg_sub _ _).symm, show P' - Q' = -(Q' - P')
+        from (neg_sub _ _).symm,
         hPQ, hPQ', smul_neg, smul_neg, smul_smul, smul_smul,
         div_mul_cancel₀ _ hl.ne', div_mul_cancel₀ _ hl'.ne', hQ]
   obtain ⟨t, ht, t', ht', heq⟩ := hpair
@@ -135,11 +138,14 @@ theorem poissonRectangle_exists_partner_of_common_corner_ray
     {Ω : Opens V} {I : Type*} (M : PoissonRectangleQ1Mesh Ω I)
     (R : PoissonRectangleSideRefinement M) {i j : I} (hij : i ≠ j) (e f : Fin 4)
     (hdir : poissonRectangleSideTangent e = poissonRectangleSideTangent f)
-    (hcorner : (M.cells i).vertex (PoissonRectangle.edgeStart e) = (M.cells j).vertex (PoissonRectangle.edgeStart f) ∨
-      (M.cells i).vertex (PoissonRectangle.edgeEnd e) = (M.cells j).vertex (PoissonRectangle.edgeEnd f)) :
+    (hcorner : (M.cells i).vertex (PoissonRectangle.edgeStart e) =
+      (M.cells j).vertex (PoissonRectangle.edgeStart f) ∨
+      (M.cells i).vertex (PoissonRectangle.edgeEnd e) =
+      (M.cells j).vertex (PoissonRectangle.edgeEnd f)) :
     ∃ a : Fin 4, ∃ h : ¬ poissonRectangleIsBoundarySide M R (i, a),
       (poissonRectanglePartner M R (i, a) h).1 = j := by
-  obtain ⟨x, hi, hj, hvi, hvj⟩ := common_side_interior_of_cornerRay (M.cells i) (M.cells j) e f hdir hcorner
+  obtain ⟨x, hi, hj, hvi, hvj⟩ :=
+    common_side_interior_of_cornerRay (M.cells i) (M.cells j) e f hdir hcorner
   rcases M.meet i j hij x ((M.cells i).edge_subset_closure_cell _ hi)
       ((M.cells j).edge_subset_closure_cell _ hj) with ⟨a, _, ha, _⟩ | ⟨a, b, ha, hb, _⟩
   · exact (hvi a ha).elim
@@ -249,10 +255,11 @@ private theorem rectangle_corner_slot_of_inward_sample (T : PoissonRectangle) (a
 /-- An interior mesh vertex has a physical cell in each of the four
 corner slots. A sufficiently small probe in each coordinate quadrant
 meets only cells whose closures contain the vertex. -/
-theorem poissonRectangle_exists_cell_at_interior_corner {Ω : Opens V} {I : Type*} [Fintype I]
+theorem poissonRectangle_exists_cell_at_interior_corner {Ω : Opens V} {I : Type*} [Finite I]
     (M : PoissonRectangleQ1Mesh Ω I) (z : M.Vertex) (hz : z.val ∈ (Ω : Set V))
     (a : Fin 4) : ∃ i : I, (M.cells i).vertex a = z.val := by
   classical
+  let _ := Fintype.ofFinite I
   let S := Finset.univ.filter (fun i => z.val ∉ closure ((M.cells i).cell : Set V))
   let A := ⋃ i ∈ S, closure ((M.cells i).cell : Set V)
   have hA : IsClosed A := isClosed_biUnion_finset fun _ _ => isClosed_closure
@@ -361,7 +368,7 @@ private theorem vertex_sideChain_of_all_cornerSlots {Ω : Opens V} {I : Type*}
 
 /-- Any two cells incident to an interior fitted vertex are joined by at
 most three whole-side steps through cells incident to that same vertex. -/
-theorem poissonRectangle_interior_vertex_sideChain {Ω : Opens V} {I : Type*} [Fintype I]
+theorem poissonRectangle_interior_vertex_sideChain {Ω : Opens V} {I : Type*} [Finite I]
     (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M)
     (z : M.Vertex) (hz : z.val ∈ (Ω : Set V)) (i j : I)
     (hi : ∃ a : Fin 4, (M.cells i).vertex a = z.val)
@@ -402,7 +409,8 @@ theorem poissonRectangle_partner_side_eq_opposite {Ω : Opens V} {I : Type*}
   have hidx : ∀ i j : Fin 4, poissonRectangleSideTangent i = poissonRectangleSideTangent j →
       i = j ∨ j = i + 2 := by decide
   rcases hidx e.2 f.2 hab with hEq | hOpp
-  · have hP' : S.vertex (PoissonRectangle.edgeStart e.2) = T.vertex (PoissonRectangle.edgeStart e.2) := by
+  · have hP' : S.vertex (PoissonRectangle.edgeStart e.2) =
+        T.vertex (PoissonRectangle.edgeStart e.2) := by
       simpa only [← hEq] using hP
     exact (hne (poissonRectangle_same_cornerSlot_eq M _ hP')).elim
   · exact hOpp
@@ -615,8 +623,10 @@ theorem poissonRectangle_not_boundary_of_common_corner_ray
     {Ω : Opens V} {I : Type*} (M : PoissonRectangleQ1Mesh Ω I)
     (R : PoissonRectangleSideRefinement M) {i j : I} (hij : i ≠ j) (e f : Fin 4)
     (hdir : poissonRectangleSideTangent e = poissonRectangleSideTangent f)
-    (hcorner : (M.cells i).vertex (PoissonRectangle.edgeStart e) = (M.cells j).vertex (PoissonRectangle.edgeStart f) ∨
-      (M.cells i).vertex (PoissonRectangle.edgeEnd e) = (M.cells j).vertex (PoissonRectangle.edgeEnd f)) :
+    (hcorner : (M.cells i).vertex (PoissonRectangle.edgeStart e) =
+      (M.cells j).vertex (PoissonRectangle.edgeStart f) ∨
+      (M.cells i).vertex (PoissonRectangle.edgeEnd e) =
+      (M.cells j).vertex (PoissonRectangle.edgeEnd f)) :
     ¬ poissonRectangleIsBoundarySide M R (i, e) := by
   obtain ⟨x, hi, hj, hvi, hvj⟩ := common_side_interior_of_cornerRay
     (M.cells i) (M.cells j) e f hdir hcorner
@@ -667,7 +677,8 @@ theorem poissonRectangle_missing_cornerSlot_of_boundarySide {Ω : Opens V} {I : 
 
 /-- The exterior fine sides used for homogeneous Dirichlet data. -/
 def poissonRectangleDirichletSides {Ω : Opens V} {I : Type*} [Fintype I]
-    (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M) : Finset (I × Fin 4) := by
+    (M : PoissonRectangleQ1Mesh Ω I) (R : PoissonRectangleSideRefinement M) :
+      Finset (I × Fin 4) := by
   classical
   exact Finset.univ.filter fun e => poissonRectangleIsBoundarySide M R e
 

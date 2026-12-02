@@ -30,7 +30,8 @@ def poissonRectangleSideEndpoints (e : I × Fin 4) : V × V :=
   ((M.cells e.1).vertex (PoissonRectangle.edgeStart e.2),
     (M.cells e.1).vertex (PoissonRectangle.edgeEnd e.2))
 
-private theorem poissonRectangleVertex_injective (T : PoissonRectangle) : Function.Injective T.vertex := by
+private theorem poissonRectangleVertex_injective (T : PoissonRectangle) :
+    Function.Injective T.vertex := by
   intro i j h
   change T.linearPart (poissonReferenceTensorNode q1Axis (quadrilateralVertexIndex i)) + T.center =
     T.linearPart (poissonReferenceTensorNode q1Axis (quadrilateralVertexIndex j)) + T.center at h
@@ -65,7 +66,8 @@ private theorem side_endpoints_index_injective (T : PoissonRectangle) :
     (poissonRectangleVertex_injective T (congrArg Prod.snd h))
 
 private theorem matching_rectangular_side_same_cell (e f : I × Fin 4)
-    (hcell : f.1 = e.1) (h : poissonRectangleSideEndpoints M e = poissonRectangleSideEndpoints M f) :
+    (hcell : f.1 = e.1) (h : poissonRectangleSideEndpoints M e =
+      poissonRectangleSideEndpoints M f) :
     f = e := by
   rcases e with ⟨i, a⟩
   rcases f with ⟨j, b⟩
@@ -370,7 +372,8 @@ noncomputable def sideBubbleEndpointFactor (σ t : ℝ) : ℝ := t * (t + σ) / 
 /-- The normal derivative of the quadratic endpoint factor. -/
 theorem sideBubbleEndpointFactor_hasDerivAt (σ t : ℝ) :
     HasDerivAt (sideBubbleEndpointFactor σ) (t + σ / 2) t := by
-  exact (((hasDerivAt_id t).mul ((hasDerivAt_id t).add_const σ)).div_const 2).congr_deriv (by simp only [id_eq]; ring)
+  exact (((hasDerivAt_id t).mul ((hasDerivAt_id t).add_const σ)).div_const 2).congr_deriv
+    (by simp only [id_eq]; ring)
 
 /-- The normal lift factor and its reference derivative have squared
 norms independent of the chosen endpoint sign. -/
@@ -387,7 +390,8 @@ theorem sideBubbleEndpointFactor_integrals {σ : ℝ} (hσ : σ ^ 2 = 1) :
       simp only [sideBubbleEndpointFactor]
       push_cast
       ring
-    rw [rectangleReferenceInterval_integral_eq_sub (by unfold sideBubbleEndpointFactor; fun_prop) hF]
+    rw [rectangleReferenceInterval_integral_eq_sub
+      (by unfold sideBubbleEndpointFactor; fun_prop) hF]
     dsimp only [F]
     rw [hσ]
     ring

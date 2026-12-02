@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
 
 /-!
-# Elman, Silvester and Wathen, Chapter 2: Cubic trilinear-element matrices and the sharp Jacobi smoothing factor
+# Elman, Silvester and Wathen, Chapter 2: Trilinear-element matrices and the Jacobi smoothing factor
 
 This module accompanies Chapter 2 of [elman2014finite]. The Fourier symbol of the free-node cubic
 $Q_1$ stiffness, divided by the cell width.
@@ -318,7 +318,8 @@ theorem poissonBrickQ1Stencil_posDef (n : ℕ) {h : ℝ} (hh : 0 < h) :
 
 private theorem brickEigenvalue_toEuclideanLin_iff {I : Type*} [Fintype I] [DecidableEq I]
     (A : Matrix I I ℝ) (t : ℝ) :
-    Module.End.HasEigenvalue (Matrix.toEuclideanLin A) t ↔ Module.End.HasEigenvalue A.mulVecLin t := by
+    Module.End.HasEigenvalue (Matrix.toEuclideanLin A) t ↔
+      Module.End.HasEigenvalue A.mulVecLin t := by
   rw [Matrix.hasEigenvalue_toEuclideanLin_iff, Module.End.hasEigenvalue_iff_mem_spectrum]
   change t ∈ spectrum ℝ A ↔ t ∈ spectrum ℝ A.toLin'
   rw [Matrix.spectrum_toLin']

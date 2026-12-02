@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangleClementAssembly
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Physical local interpolation defects from triangular vertex data
+# Elman, Silvester and Wathen, Chapter 1: Local interpolation defects from triangular vertex data
 
 This module accompanies Chapter 1 of [elman2014finite]. An interval bound on all three vertices is
 preserved throughout the closed physical triangle by the assembled $P_1$ interpolant.

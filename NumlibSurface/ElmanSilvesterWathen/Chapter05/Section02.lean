@@ -180,7 +180,8 @@ theorem poissonControl_stiffness_mass_uniform {d : ℕ}
   have h := hcoer ⟨D.adjoint p, D.adjoint_zero_trace p⟩
   rw [RCLike.re_to_real, SesqForm.restrict_apply, ← Submodule.norm_coe] at h
   exact (mul_le_mul_of_nonneg_left
-    (pow_le_pow_left₀ (norm_nonneg _) (SobolevMultiIndex.norm_fnL_apply_le (D.adjoint p)) 2) hc.le).trans h
+    (pow_le_pow_left₀ (norm_nonneg _)
+      (SobolevMultiIndex.norm_fnL_apply_le (D.adjoint p)) 2) hc.le).trans h
 
 /-- The tracking objective evaluated on the Galerkin fields has the quadratic,
 linear and constant terms preceding (5.4) of [elman2014finite]. -/
@@ -339,6 +340,7 @@ private theorem poissonControl_feasible_line
     exact Submodule.add_mem _ (equation_5_3_iff.mp hg) (Submodule.smul_mem _ _ hdg)
 
 set_option maxHeartbeats 1200000 in
+-- Both directions evaluate the Dirichlet form and the tracking objective on Sobolev classes.
 /-- **Section 5.2** and **Problem 5.4** of [elman2014finite], in weak form.
 On a bounded domain in positive dimension, a feasible pair minimizes the
 quadratic tracking objective exactly when its homogeneous Poisson adjoint
@@ -842,15 +844,18 @@ theorem equation_5_13 [Nonempty ι] {A Q : Matrix ι ι ℝ}
     β⁻¹ * sSup (poissonControlRayleighRange Q A) ≤ upper ∧
       sSup (poissonControlRayleighRange A Q) ≤ upper := by
   have hUc := poissonControlRayleighRange_compact (poissonControlSchur A Q β) hA
-  have hUpper := hUc.isClosed.isGreatest_csSup (poissonControlRayleighRange_nonempty _ _) hUc.bddAbove
+  have hUpper :=
+    hUc.isClosed.isGreatest_csSup (poissonControlRayleighRange_nonempty _ _) hUc.bddAbove
   have hMc := poissonControlRayleighRange_compact Q hA
-  have hMass := hMc.isClosed.isGreatest_csSup (poissonControlRayleighRange_nonempty _ _) hMc.bddAbove
+  have hMass :=
+    hMc.isClosed.isGreatest_csSup (poissonControlRayleighRange_nonempty _ _) hMc.bddAbove
   dsimp only
   constructor
   · obtain ⟨⟨p, hp⟩, h⟩ := hMass.1
     rw [← h]
     refine le_trans ?_ (hUpper.2 ⟨⟨p, hp⟩, rfl⟩)
-    change β⁻¹ * poissonControlRayleigh Q A p ≤ poissonControlRayleigh (poissonControlSchur A Q β) A p
+    change β⁻¹ * poissonControlRayleigh Q A p ≤
+      poissonControlRayleigh (poissonControlSchur A Q β) A p
     rw [poissonControlRayleigh_schur_split]
     exact le_add_of_nonneg_left (poissonControlRayleigh_nonneg
       (stokesPressureSchur_posSemidef hQ A) hA.posSemidef p)
@@ -920,7 +925,8 @@ theorem poissonControlInfSup_uniform {d : ℕ}
     (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin (d + 1))))) :
     ∃ γ : ℝ, 0 < γ ∧ ∀ {J : Type*} {L : Type*} [Fintype J] [DecidableEq J] [Nonempty J]
       (D : ControlGalerkinData Ω J L), D.stateMass.PosDef → D.stiffness.PosDef →
-      ∀ β > 0, ∀ p : J → ℝ, p ≠ 0 → γ ≤ poissonControlWeightedInfSup D.stiffness D.stateMass β p := by
+      ∀ β > 0, ∀ p : J → ℝ, p ≠ 0 → γ ≤
+      poissonControlWeightedInfSup D.stiffness D.stateMass β p := by
   obtain ⟨c, hc, hbound⟩ := poissonControl_stiffness_mass_uniform hΩ
   refine ⟨Real.sqrt c, Real.sqrt_pos.2 hc, fun D hQ hA β hβ => ?_⟩
   apply (poissonControlInfSup_iff hQ hA hβ (Real.sqrt_nonneg c)).2
@@ -942,6 +948,7 @@ theorem poissonControlRayleigh_tendsto_atTop [Nonempty ι] {A Q : Matrix ι ι �
   refine Filter.tendsto_atTop_mono' _ ?_ (tendsto_inv_nhdsGT_zero.atTop_mul_const hc)
   exact eventually_mem_nhdsWithin.mono fun β hβ => (equation_5_13 hQ hA hβ).1
 
+omit [DecidableEq ι] in
 /-- A shared state and control basis identifies the three Galerkin mass blocks
 and gives the equal-mass weighted pressure quotient. -/
 theorem ControlGalerkinData.weightedInfSup_of_common_basis (D : ControlGalerkinData Ω ι ι)

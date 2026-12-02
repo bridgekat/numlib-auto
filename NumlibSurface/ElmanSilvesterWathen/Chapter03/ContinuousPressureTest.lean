@@ -66,8 +66,8 @@ theorem stokesPressureForm_le_volume_error {B : BoundaryData Ω}
       (mul_comm _ _))
 
 set_option synthInstance.maxHeartbeats 160000 in
-set_option maxHeartbeats 6500000 in
 -- The scalar averaging estimates are combined in the two-component Sobolev norm.
+set_option maxHeartbeats 1200000 in
 /-- **Lemma 3.15**, in the dual norm for homogeneous enclosed rectangular
 flow. The nodal averaging test has a uniform Sobolev bound and its
 volume approximation error is first order in the maximum cell size. -/
@@ -98,7 +98,8 @@ theorem exists_lemma_3_15_dual_norm_uniform (ρ L : ℝ) (hρ : 1 ≤ ρ) (hL : 
   intro Ω _ I _ _ M R Xh hX B tr hmem ha hh hdiv p hp
   let S := poissonRectangleDirichletSides M R
   let q : stokesMeanZeroPressure Ω := ⟨weakDeriv p 0, hp⟩
-  let F := (stokesPressureForm Ω (q : StokesPressure Ω)).comp (stokesZeroBoundaryVelocity Ω).subtypeL
+  let F :=
+    (stokesPressureForm Ω (q : StokesPressure Ω)).comp (stokesZeroBoundaryVelocity Ω).subtypeL
   let G := (stokesPressureForm Ω (q : StokesPressure Ω)).comp Xh.subtypeL
   have hmesh : 0 ≤ M.meshSize := by
     obtain ⟨i⟩ := (inferInstance : Nonempty I)
@@ -140,13 +141,15 @@ theorem exists_lemma_3_15_dual_norm_uniform (ρ L : ℝ) (hρ : 1 ≤ ρ) (hL : 
   obtain ⟨f, hf, hrep, hzero⟩ := stokesSmoothZeroBoundaryVelocities_hasRepresentative Ω w hwD
   have hD : PoissonRectangleEssentialBoundary M R S := by
     intro e he
-    simpa only [S, poissonRectangleDirichletSides, Finset.mem_filter, Finset.mem_univ, true_and] using he
+    simpa only [S, poissonRectangleDirichletSides, Finset.mem_filter, Finset.mem_univ, true_and]
+      using he
   have hf₀ (a : Fin 2) : ∀ e ∈ S, Set.EqOn (f a) 0 ((M.cells e.1).edge e.2) := by
     intro e he x hx
     exact hzero a (poissonRectangleEssentialSides_subset_frontier M R S hD
       (Set.mem_iUnion₂.mpr ⟨e, he, hx⟩))
   let Vh : StokesVelocity Ω := WithLp.toLp 2 fun a => poissonRectangleAveragingInterpolant M S (f a)
-  let v : Xh := ⟨Vh, hmem Vh (fun a => poissonRectangleAveragingInterpolant_mem_testSpace M tr S (f a))⟩
+  let v : Xh :=
+    ⟨Vh, hmem Vh (fun a => poissonRectangleAveragingInterpolant_mem_testSpace M tr S (f a))⟩
   have hvN : ‖v‖ ≤ K * ‖w‖ := by
     change ‖Vh‖ ≤ K * ‖(w : StokesVelocity Ω)‖
     apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
@@ -159,7 +162,8 @@ theorem exists_lemma_3_15_dual_norm_uniform (ρ L : ℝ) (hρ : 1 ≤ ρ) (hL : 
   let d : stokesZeroBoundaryVelocity Ω := w - Submodule.inclusion hX v
   have hd (a : Fin 2) : ‖weakDeriv ((d : StokesVelocity Ω) a) 0‖ ≤ A * M.meshSize * ‖w‖ :=
     (hA M R ((w : StokesVelocity Ω) a) (hf a) (hrep a) (hf₀ a) ha M.size_le_meshSize).trans
-      (mul_le_mul_of_nonneg_left ((gradNorm_le_norm _).trans (PiLp.norm_apply_le (w : StokesVelocity Ω) a))
+      (mul_le_mul_of_nonneg_left
+        ((gradNorm_le_norm _).trans (PiLp.norm_apply_le (w : StokesVelocity Ω) a))
         (mul_nonneg hApos.le hmesh))
   have hpair : F w - G v ≤ (2 * A) * M.meshSize * gradNorm p * ‖w‖ := by
     have he : F w - G v = F d := by

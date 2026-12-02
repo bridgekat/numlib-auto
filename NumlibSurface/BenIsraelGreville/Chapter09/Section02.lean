@@ -1681,7 +1681,8 @@ theorem exercise_9_7_harmonic_witness (k : ℝ) (hk : 0 < k) (hk' : k < 1)
         ext j
         by_cases hj : j = i
         · subst j
-          rw [hT, lp.single_apply_self, lp.single_apply_self, mul_div_cancel₀ _ (pow_ne_zero _ hk.ne')]
+          rw [hT, lp.single_apply_self, lp.single_apply_self,
+            mul_div_cancel₀ _ (pow_ne_zero _ hk.ne')]
         · rw [hT, lp.single_apply_ne _ _ _ hj, lp.single_apply_ne _ _ _ hj, mul_zero]
       simp_rw [he]
       exact (lp.hasSum_single (by norm_num) harmonicLp).tendsto_sum_nat
@@ -1710,10 +1711,12 @@ private theorem correctionSupport_closedMeasure (N : ℕ) :
 
 private theorem correctionSupport_measure_ne_top (N : ℕ) :
     halfLineMeasure (correctionSupport N) ≠ ⊤ := by
-  have h := (Measure.restrict_le_self : halfLineMeasure ≤ (volume : Measure ℝ)) (correctionSupport N)
+  have h := (Measure.restrict_le_self :
+    halfLineMeasure ≤ (volume : Measure ℝ)) (correctionSupport N)
   exact (h.trans_lt (isCompact_Icc.measure_lt_top : volume (correctionSupport N) < ⊤)).ne
 
-private theorem memLp_correctionFunction (N : ℕ) : MemLp (correctionFunction N) 2 halfLineMeasure := by
+private theorem memLp_correctionFunction (N : ℕ) :
+    MemLp (correctionFunction N) 2 halfLineMeasure := by
   rcases Nat.eq_zero_or_pos N with rfl | hN
   · simp [correctionFunction]
   let C := (correctionSupport N).indicator (fun _ => (N : ℝ)⁻¹)
@@ -1726,7 +1729,8 @@ private theorem memLp_correctionFunction (N : ℕ) : MemLp (correctionFunction N
   · change 1 ≤ t ∧ t ≤ (N : ℝ) + 1 at ht
     have hmem : t ∈ correctionSupport N := ht
     simp only [correctionFunction, C, indicator_of_mem hmem,
-      Real.norm_of_nonneg (inv_nonneg.mpr (mul_nonneg (Nat.cast_nonneg _) (zero_le_one.trans ht.1)))]
+      Real.norm_of_nonneg
+      (inv_nonneg.mpr (mul_nonneg (Nat.cast_nonneg _) (zero_le_one.trans ht.1)))]
     exact inv_anti₀ (by positivity) (le_mul_of_one_le_right (Nat.cast_nonneg _) ht.1)
   · simp [correctionFunction, C, indicator_of_notMem ht]
 
@@ -1763,7 +1767,8 @@ private theorem integral_weighted_correction (N : ℕ) (hN : 0 < N) :
         correctionSupport_closedMeasure]
     _ = _ := by
       change ∫ _ in Icc 1 ((N : ℝ) + 1), (N : ℝ)⁻¹ = _
-      rw [setIntegral_const, Real.volume_real_Icc_of_le (le_add_of_nonneg_left (Nat.cast_nonneg _)), smul_eq_mul]
+      rw [setIntegral_const, Real.volume_real_Icc_of_le (le_add_of_nonneg_left (Nat.cast_nonneg _)),
+        smul_eq_mul]
       rw [add_sub_cancel_right, mul_inv_cancel₀ hn]
 
 private theorem norm_sq_correction (N : ℕ) (hN : 0 < N) :
@@ -1916,7 +1921,8 @@ private theorem cutoffLp_mem_domain (x : HalfLineL2) (n : ℕ) :
   have hx : Integrable (x : ℝ → ℝ) (halfLineMeasure.restrict s) :=
     ((Lp.memLp x).restrict s).integrable (by norm_num)
   have htx : Integrable (fun t => t * x t) (halfLineMeasure.restrict s) := by
-    refine (hx.norm.const_mul (n : ℝ)).mono' (aestronglyMeasurable_id.mul hx.aestronglyMeasurable) ?_
+    refine (hx.norm.const_mul (n : ℝ)).mono'
+      (aestronglyMeasurable_id.mul hx.aestronglyMeasurable) ?_
     filter_upwards [ae_restrict_mem hs] with t ht
     change 0 ≤ t ∧ t ≤ n at ht
     rw [norm_mul, Real.norm_of_nonneg ht.1]
@@ -1987,14 +1993,16 @@ theorem weightedHalfLineIntegral_unbounded_dense_kernel :
     have hz : (1 : ℝ) ≤ 0 := ge_of_tendsto (by simpa only [norm_zero, mul_zero] using hT)
       (Eventually.of_forall ht)
     exact (not_le_of_gt zero_lt_one) hz
-  · have hi : (weightedHalfLineDomain : Set HalfLineL2) ⊆ closure (weightedHalfLineIntegral.ker : Set HalfLineL2) := by
+  · have hi : (weightedHalfLineDomain : Set HalfLineL2) ⊆
+        closure (weightedHalfLineIntegral.ker : Set HalfLineL2) := by
       intro x hx
       obtain ⟨f, h0, hT, _, _⟩ := exercise_9_2_weighted_integral_example ⟨x, hx⟩
       apply mem_closure_of_tendsto hT
       exact Eventually.of_forall fun n => LinearPMap.mem_ker_iff.mpr
         ⟨f n, rfl, h0 n⟩
     intro x
-    have hx : x ∈ closure (weightedHalfLineDomain : Set HalfLineL2) := weightedHalfLineDomain_dense x
+    have hx : x ∈ closure (weightedHalfLineDomain : Set HalfLineL2) :=
+      weightedHalfLineDomain_dense x
     exact closure_minimal hi isClosed_closure hx
 
 end WeightedIntegral

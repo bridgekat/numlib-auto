@@ -57,6 +57,7 @@ theorem stokesRectangleOrientedMacroelementPairs_sum_le
   rw [← Finset.sum_biUnion hd]
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun e _ _ => hw e)
 
+omit [Fintype J] in
 /-- A macroelement interface with a fixed side index meets each fine
 cell on that side at most once. -/
 theorem StokesRectangleInterfaceNode.card_pairSides_le {j k : J}
@@ -103,7 +104,8 @@ theorem stokesRectangleActiveInterfaceNodes_card_le
     have hvertex : dq.vertex.val = dp.vertex.val := hQ.symm.trans hP
     obtain ⟨e, heF, heV⟩ := dq.incident
     have hside : e.2 = dq.side := dq.same_side e heF
-    have heN : normalCoord e.2 = normalCoord dp.side := (congrArg normalCoord hside).trans hnorm.symm
+    have heN : normalCoord e.2 = normalCoord dp.side :=
+      (congrArg normalCoord hside).trans hnorm.symm
     have hq : q.val.val.1 < q.val.val.2 := (Finset.mem_filter.mp q.val.property).2.1
     have hV : (poissonRectangleSideEndpoints M e).1 = dp.vertex.val ∨
         (poissonRectangleSideEndpoints M e).2 = dp.vertex.val := by

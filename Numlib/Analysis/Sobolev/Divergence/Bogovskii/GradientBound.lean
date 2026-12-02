@@ -188,7 +188,6 @@ local notation "V₂" => EuclideanSpace ℝ (Fin 2)
 
 /-- The planar radial Bogovskiĭ lift in coordinate $j$ is the difference of two radial averages,
 with coordinate multiplication assigned to opposite factors. -/
-@[inherit_doc bogovskiiRadial_apply_eq_sub_averages]
 theorem bogovskiiPlanarRadial_apply_eq_sub_averages {f g : V₂ → ℝ}
     (hf : Continuous f) (hg : Continuous g) (hgc : HasCompactSupport g) (j : Fin 2) (x : V₂) :
     bogovskiiPlanarRadial f g x j =
@@ -199,7 +198,6 @@ theorem bogovskiiPlanarRadial_apply_eq_sub_averages {f g : V₂ → ℝ}
 /-- For a smooth compactly supported radial weight inside a ball of radius $R$, the derivative of
 each planar radial lift component has an $L^2$ bound by the $L^2$ norm of the input, with a
 constant depending on the fixed weight and radius. -/
-@[inherit_doc exists_bogovskiiRadial_fderiv_apply_eLpNorm_le]
 theorem exists_bogovskiiPlanarRadial_fderiv_apply_eLpNorm_le {g : V₂ → ℝ}
     (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g) {R : ℝ} (hR : 0 ≤ R)
     (a : V₂) (j : Fin 2) :

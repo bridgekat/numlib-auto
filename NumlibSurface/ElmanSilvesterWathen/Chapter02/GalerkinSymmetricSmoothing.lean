@@ -6,7 +6,7 @@ import Numlib.NumericalLinearAlgebra.Multigrid.SymmetricSmoothing
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.Section05
 
 /-!
-# Elman, Silvester and Wathen, Chapter 2: Recursive Galerkin cycles with symmetric residual smoothing
+# Elman, Silvester and Wathen, Chapter 2: Recursive Galerkin cycles with symmetric smoothing
 
 For (2.54) and (2.58), the symmetric residual comparison carries the square of the approximation
 scale. This cancels the reciprocal squared scale in the coarse-complement loss. This material

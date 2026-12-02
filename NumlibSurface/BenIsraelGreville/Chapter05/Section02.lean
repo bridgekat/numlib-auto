@@ -700,8 +700,9 @@ private theorem rangeProjector_eq_mul_pinv
   rw [toEuclideanLin_orthogonalProjector, X.mul_pinv_eq_starProjection]
 
 private theorem kerProjector_eq_one_sub_pinv_mul
-    {a b : Type*} [Fintype a] [Fintype b] [DecidableEq a] [DecidableEq b] (X : Matrix a b ℂ) :
+    {a b : Type*} [Fintype a] [Fintype b] [DecidableEq b] (X : Matrix a b ℂ) :
     orthogonalProjector (toEuclideanLin X).ker = 1 - X.pinv * X := by
+  classical
   have h : (toEuclideanLin X).ker = (toEuclideanLin Xᴴ).rangeᗮ := by
     rw [toEuclideanLin_conjTranspose_eq_adjoint, LinearMap.orthogonal_range,
       LinearMap.adjoint_adjoint]
@@ -755,9 +756,12 @@ private theorem generalizedSchurFactor
   have hR : A * (U * B) = B := by rwa [← Matrix.mul_assoc]
   simp [fromBlocks_multiply, hLeft, hR, Matrix.mul_assoc, add_comm]
 
-omit [DecidableEq m] [DecidableEq n] in
-private theorem posSemidef_diagonalBlocks_iff (A : Matrix m m ℂ) (D : Matrix n n ℂ) :
+omit [DecidableEq m] [DecidableEq n] [Fintype m] [Fintype n] in
+private theorem posSemidef_diagonalBlocks_iff [Finite m] [Finite n]
+    (A : Matrix m m ℂ) (D : Matrix n n ℂ) :
     (fromBlocks A 0 0 D).PosSemidef ↔ A.PosSemidef ∧ D.PosSemidef := by
+  have := Fintype.ofFinite m
+  have := Fintype.ofFinite n
   rw [posSemidef_iff_dotProduct_mulVec]
   constructor
   · intro h
@@ -771,8 +775,13 @@ private theorem posSemidef_diagonalBlocks_iff (A : Matrix m m ℂ) (D : Matrix n
       add_nonneg (hA.dotProduct_mulVec_nonneg (x ∘ Sum.inl))
         (hD.dotProduct_mulVec_nonneg (x ∘ Sum.inr))
 
-private theorem posDef_diagonalBlocks_iff (A : Matrix m m ℂ) (D : Matrix n n ℂ) :
+omit [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] in
+private theorem posDef_diagonalBlocks_iff [Finite m] [Finite n]
+    (A : Matrix m m ℂ) (D : Matrix n n ℂ) :
     (fromBlocks A 0 0 D).PosDef ↔ A.PosDef ∧ D.PosDef := by
+  classical
+  have := Fintype.ofFinite m
+  have := Fintype.ofFinite n
   rw [posDef_iff_posSemidef_and_mulVec_injective,
     posDef_iff_posSemidef_and_mulVec_injective (A := A),
     posDef_iff_posSemidef_and_mulVec_injective (A := D),
@@ -780,9 +789,10 @@ private theorem posDef_diagonalBlocks_iff (A : Matrix m m ℂ) (D : Matrix n n �
     mulVec_injective_iff_isUnit, mulVec_injective_iff_isUnit, isUnit_fromBlocks_zero₂₁]
   tauto
 
-omit [DecidableEq n] in
-private theorem pinvOffDiagonal (A : Matrix m m ℂ) (B : Matrix m n ℂ)
+omit [DecidableEq n] [Fintype n] in
+private theorem pinvOffDiagonal [Finite n] (A : Matrix m m ℂ) (B : Matrix m n ℂ)
     (D : Matrix n n ℂ) (h : (fromBlocks A B Bᴴ D).PosSemidef) : A * A.pinv * B = B := by
+  have := Fintype.ofFinite n
   let P := (1 : Matrix m m ℂ) - A * A.pinv
   have hp : P.IsHermitian := by
     change (1 - A * A.pinv)ᴴ = _
@@ -817,11 +827,14 @@ private theorem pinvOffDiagonal (A : Matrix m m ℂ) (B : Matrix m n ℂ)
       congrArg Matrix.conjTranspose hBP
   simpa only [P, Matrix.sub_mul, Matrix.one_mul, sub_eq_zero, eq_comm] using hPB
 
-private theorem posSemidef_iff_pinvSchur
+omit [Fintype n] [DecidableEq n] in
+private theorem posSemidef_iff_pinvSchur [Finite n]
     (A : Matrix m m ℂ) (B : Matrix m n ℂ) (D : Matrix n n ℂ)
     (hA : A.IsHermitian) (hRange : A * A.pinv * B = B) :
     (fromBlocks A B Bᴴ D).PosSemidef ↔
       (fromBlocks A 0 0 (D - Bᴴ * A.pinv * B)).PosSemidef := by
+  classical
+  have := Fintype.ofFinite n
   have hP : A.pinv.IsHermitian := by
     change A.pinvᴴ = _
     rw [← pinv_conjTranspose, hA.eq]
@@ -835,12 +848,15 @@ private theorem posSemidef_iff_pinvSchur
   rw [generalizedSchurFactor A B D A.pinv hRange hLeft, ← hLH]
   exact hL.posSemidef_star_right_conjugate_iff
 
+omit [Fintype n] [DecidableEq n] in
 /-- **Exercise 9(a)** of [benIsrael2003generalized], Chapter 5.
 Positive semidefiniteness is equivalent to positivity of the leading block
 and generalized Schur complement and the compatibility of the off-diagonal block. -/
-theorem exercise_9_a (A : Matrix m m ℂ) (B : Matrix m n ℂ) (D : Matrix n n ℂ) :
+theorem exercise_9_a [Finite n] (A : Matrix m m ℂ) (B : Matrix m n ℂ) (D : Matrix n n ℂ) :
     (fromBlocks A B Bᴴ D).PosSemidef ↔
       A.PosSemidef ∧ A * A.pinv * B = B ∧ (D - Bᴴ * A.pinv * B).PosSemidef := by
+  classical
+  have := Fintype.ofFinite n
   constructor
   · intro h
     have hA : A.PosSemidef := h.submatrix Sum.inl
@@ -851,9 +867,12 @@ theorem exercise_9_a (A : Matrix m m ℂ) (B : Matrix m n ℂ) (D : Matrix n n �
     exact (posSemidef_iff_pinvSchur A B D hA.isHermitian hR).mpr
       ((posSemidef_diagonalBlocks_iff _ _).mpr ⟨hA, hG⟩)
 
-private theorem posDef_iff_schurLeading (A : Matrix m m ℂ) (B : Matrix m n ℂ)
+omit [Fintype n] [DecidableEq n] in
+private theorem posDef_iff_schurLeading [Finite n] (A : Matrix m m ℂ) (B : Matrix m n ℂ)
     (D : Matrix n n ℂ) (hA : A.PosDef) :
     (fromBlocks A B Bᴴ D).PosDef ↔ (D - Bᴴ * A⁻¹ * B).PosDef := by
+  classical
+  have := Fintype.ofFinite n
   have h := hA.isUnit
   have hdet := (isUnit_iff_isUnit_det A).mp h
   have hInvH : A⁻¹.IsHermitian := hA.isHermitian.inv
@@ -984,6 +1003,7 @@ private theorem rohdeSchurInverse_mul_forms
           fromBlocks_multiply]
         simp [G]
 
+omit [DecidableEq m] [DecidableEq n] in
 /-- **Exercise 10(a)** of [benIsrael2003generalized], Chapter 5.
 The block expression is an inner inverse, and it is reflexive if the
 two supplied block inverses are reflexive. -/
@@ -994,6 +1014,7 @@ theorem exercise_10_a (A : Matrix m m ℂ) (B : Matrix m n ℂ) (D : Matrix n n 
     let X := rohdeSchurInverse B U V
     H.IsInnerInverse X ∧
       (A.IsOuterInverse U → (D - Bᴴ * U * B).IsOuterInverse V → H.IsOuterInverse X) := by
+  classical
   dsimp only
   let G := D - Bᴴ * U * B
   have hRange := pinvOffDiagonal A B D h
@@ -1034,6 +1055,7 @@ theorem exercise_10_a (A : Matrix m m ℂ) (B : Matrix m n ℂ) (D : Matrix n n 
           fromBlocks_multiply]
         simp [isOuterInverse_iff.mp hoU, isOuterInverse_iff.mp hoV]
 
+omit [DecidableEq m] in
 private theorem rohdeSchurInverse_mul_of_unit
     (A : Matrix m m ℂ) (B : Matrix m n ℂ) (D : Matrix n n ℂ)
     (U : Matrix m m ℂ) (V : Matrix n n ℂ)
@@ -1041,6 +1063,7 @@ private theorem rohdeSchurInverse_mul_of_unit
     (hGV : (D - Bᴴ * U * B) * V = 1) (hVG : V * (D - Bᴴ * U * B) = 1) :
     fromBlocks A B Bᴴ D * rohdeSchurInverse B U V = fromBlocks (A * U) 0 0 1 ∧
       rohdeSchurInverse B U V * fromBlocks A B Bᴴ D = fromBlocks (U * A) 0 0 1 := by
+  classical
   obtain ⟨hHX, hXH⟩ := rohdeSchurInverse_mul_forms A B D U V hR hL
   have hBL : Bᴴ * U * (A * U) = Bᴴ * U := by rw [← Matrix.mul_assoc, hL]
   have hBR : U * A * (U * B) = U * B := by
@@ -1048,11 +1071,13 @@ private theorem rohdeSchurInverse_mul_of_unit
   rw [hHX, hXH, hGV, hVG]
   simp [lowerUnit, upperUnit, fromBlocks_multiply, hBL, hBR]
 
+omit [DecidableEq m] in
 private theorem isUnit_schurComplement_of_rank
     (A : Matrix m m ℂ) (B : Matrix m n ℂ) (D : Matrix n n ℂ)
     (U : Matrix m m ℂ) (hR : A * U * B = B) (hL : Bᴴ * U * A = Bᴴ)
     (hD : IsUnit D) (hr : (fromBlocks A B Bᴴ D).rank = A.rank + D.rank) :
     IsUnit (D - Bᴴ * U * B) := by
+  classical
   let G := D - Bᴴ * U * B
   have hH : fromBlocks A B Bᴴ D =
       lowerUnit (Bᴴ * U) * fromBlocks A 0 0 G * upperUnit (U * B) :=
@@ -1063,6 +1088,7 @@ private theorem isUnit_schurComplement_of_rank
       ((isUnit_iff_isUnit_det _).mp (isUnit_lowerUnit (Bᴴ * U))), rank_fromBlocks_diagonal] at hr
   exact isUnit_of_rank_eq_card ((Nat.add_left_cancel hr).trans (rank_of_isUnit _ hD))
 
+omit [DecidableEq m] in
 /-- **Exercise 10(b)** of [benIsrael2003generalized], Chapter 5.
 Under the rank-additivity condition with invertible trailing block, the
 Schur formula also preserves each Hermitian Penrose condition. -/
@@ -1076,6 +1102,7 @@ theorem exercise_10_b (A : Matrix m m ℂ) (B : Matrix m n ℂ) (D : Matrix n n 
     IsUnit (D - Bᴴ * U * B) ∧
       ((A * U).IsHermitian → (H * X).IsHermitian) ∧
       ((U * A).IsHermitian → (X * H).IsHermitian) := by
+  classical
   have hRange := pinvOffDiagonal A B D h
   have hA : A.IsHermitian := h.isHermitian.submatrix Sum.inl
   have hR := left_schur_eq_of_inner B hU hRange

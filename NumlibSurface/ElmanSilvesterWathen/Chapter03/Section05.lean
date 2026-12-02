@@ -523,10 +523,12 @@ noncomputable def stokesWhitenedDivergence (A : Matrix v v ℝ) (B : Matrix p v 
     (Q : Matrix p p ℝ) : Matrix p v ℝ :=
   (CFC.sqrt Q)⁻¹ * B * (CFC.sqrt A)⁻¹
 
-omit [DecidableEq v] [DecidableEq p] in
+omit [Fintype v] [Fintype p] [DecidableEq v] [DecidableEq p] in
 /-- The weights in (3.158) form a positive definite block matrix. -/
-theorem stokesWeightMatrix_posDef {A : Matrix v v ℝ} {Q : Matrix p p ℝ}
+theorem stokesWeightMatrix_posDef [Finite v] [Finite p] {A : Matrix v v ℝ} {Q : Matrix p p ℝ}
     (hA : A.PosDef) (hQ : Q.PosDef) : (stokesWeightMatrix A Q).PosDef := by
+  let _ := Fintype.ofFinite v
+  let _ := Fintype.ofFinite p
   refine PosDef.of_dotProduct_mulVec_pos (hA.1.fromBlocks (by simp) hQ.1) ?_
   intro z hz
   let x := z ∘ Sum.inl
@@ -606,7 +608,8 @@ theorem stokesWhitenedDivergence_rank {A : Matrix v v ℝ} {Q : Matrix p p ℝ}
     (stokesWhitenedDivergence A B Q).rank = B.rank := by
   obtain ⟨hAu, _, _, _⟩ := stokesInvSqrt_spec hA
   obtain ⟨hQu, _, _, _⟩ := stokesInvSqrt_spec hQ
-  rw [stokesWhitenedDivergence, rank_mul_eq_left_of_isUnit_det _ _ ((isUnit_iff_isUnit_det _).mp hAu),
+  rw [stokesWhitenedDivergence,
+    rank_mul_eq_left_of_isUnit_det _ _ ((isUnit_iff_isUnit_det _).mp hAu),
     rank_mul_eq_right_of_isUnit_det _ _ ((isUnit_iff_isUnit_det _).mp hQu)]
 
 /-- The sorted weighted coupling eigenvalue is positive in the first
@@ -632,7 +635,8 @@ theorem stokesWeightedEigenvalue_signs {A : Matrix v v ℝ} {Q : Matrix p p ℝ}
   have hzero (k : ℕ) : D.sortedSingularValues k = 0 ↔ B.rank ≤ k := by
     rw [D.sortedSingularValues_eq_zero_iff_rank_le, hr]
   have hpos (k : ℕ) : 0 < D.sortedSingularValues k ↔ k < B.rank := by
-    rw [lt_iff_le_and_ne, and_iff_right (D.sortedSingularValues_nonneg k), ne_comm, ne_eq, hzero, not_le]
+    rw [lt_iff_le_and_ne, and_iff_right (D.sortedSingularValues_nonneg k), ne_comm, ne_eq, hzero,
+      not_le]
   change (0 < D.sortedSingularValues i - D.sortedSingularValues j ↔ (i : ℕ) < B.rank) ∧
     (D.sortedSingularValues i - D.sortedSingularValues j < 0 ↔ j < B.rank)
   constructor
@@ -885,11 +889,13 @@ theorem stokesVelocitySchur_mulVec_eq_zero_iff {Q : Matrix p p ℝ} (hQ : Q.PosD
   simpa only [stokesPressureSchur, stokesVelocitySchur, transpose_transpose] using
     stokesPressureSchur_mulVec_eq_zero_iff hQ Bᵀ x
 
+omit [DecidableEq p] in
 /-- Every pressure has a representative in the full mass-orthogonal gauge
 that differs from it by a Schur-kernel vector. -/
 theorem stokesSchurGauge_exists_representative {S Q : Matrix p p ℝ}
     (hS : S.IsHermitian) (hQ : Q.PosDef) (q : p → ℝ) :
     ∃ z ∈ stokesSchurGauge S Q, S *ᵥ (q - z) = 0 := by
+  classical
   obtain ⟨M, d, hM, hMQ, hMS, _⟩ := exists_simultaneous_diagonalization hS hQ
   have hMQ' : Mᵀ * Q * M = 1 := by
     simpa only [star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial] using hMQ
@@ -1016,7 +1022,8 @@ theorem stokesDirichlet_divergence_curl (Ω : Opens (FlowSpace 2)) (u w : Stokes
   have h₀ := SobolevEuclideanZero.inner_weakDeriv_single_comm (hu 0) (hw 1) 0 1
   have h₁ := SobolevEuclideanZero.inner_weakDeriv_single_comm (hu 1) (hw 0) 1 0
   simp only [stokesVelocityForm_apply, Elliptic.dirichletForm_apply_inner, stokesDivergence_apply,
-    stokesPlanarCurl, Fin.sum_univ_two, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right]
+    stokesPlanarCurl, Fin.sum_univ_two, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right]
   linarith only [h₀, h₁]
 
 /-- **Equation (3.168)** of [elman2014finite]. The full homogeneous
@@ -1024,7 +1031,8 @@ Dirichlet condition yields the upper divergence constant one. -/
 theorem stokesDirichlet_divergence_energy (Ω : Opens (FlowSpace 2)) (u : StokesVelocity Ω)
     (hu : ∀ i, u i ∈ SobolevEuclideanZero 2 1 2 Ω) :
     ‖stokesDivergence Ω u‖ ^ 2 ≤ stokesVelocityForm Ω u u := by
-  rw [stokesDirichlet_divergence_curl Ω u u hu hu, real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
+  rw [stokesDirichlet_divergence_curl Ω u u hu hu, real_inner_self_eq_norm_sq,
+    real_inner_self_eq_norm_sq]
   exact le_add_of_nonneg_right (sq_nonneg _)
 
 /-- The planar squared divergence has the upper bound two times the
@@ -1142,7 +1150,8 @@ theorem stokesMatrixForms_divergence_pairing {n : ℕ} (Ω : Opens (FlowSpace n)
   intro j _
   ring
 
-set_option maxHeartbeats 900000 in
+set_option maxHeartbeats 400000 in
+-- The coefficient vectors are expanded in the velocity and pressure Sobolev subspaces.
 omit [DecidableEq v] [DecidableEq p] in
 /-- The velocity divergence estimate gives the coefficient bound used in
 the Schur proof. Its multiplier is the square root of the energy constant. -/
@@ -1210,15 +1219,18 @@ theorem stokesMatrixForms_schur_upper_planar (Ω : Opens (FlowSpace 2))
   simpa only [ht] using
     stokesPressureSchur_upper_of_coupling_bound hA M.divergence (Real.sqrt_nonneg _) hf q hq
 
-omit [DecidableEq v] [DecidableEq p] in
+omit [Fintype v] [Fintype p] [DecidableEq v] [DecidableEq p] in
 /-- On a bounded planar domain the assembled componentwise homogeneous
 Dirichlet stiffness is positive definite. -/
-theorem stokesMatrixForms_velocity_posDef_of_zeroTrace (Ω : Opens (FlowSpace 2))
+theorem stokesMatrixForms_velocity_posDef_of_zeroTrace [Finite v] [Finite p]
+    (Ω : Opens (FlowSpace 2))
     (hΩ : Bornology.IsBounded (Ω : Set (FlowSpace 2)))
     {X : Submodule ℝ (StokesVelocity Ω)} {Y : Submodule ℝ (StokesPressure Ω)}
     (φ : Basis v ℝ X) (ψ : Basis p ℝ Y) (C : Matrix p p ℝ)
     (hX : ∀ (u : X) i, (u : StokesVelocity Ω) i ∈ SobolevEuclideanZero 2 1 2 Ω) :
     (stokesMatrixForms Ω φ ψ C).velocity.PosDef := by
+  let _ := Fintype.ofFinite v
+  let _ := Fintype.ofFinite p
   obtain ⟨a, ha, hcoer⟩ := stokesVelocityForm_coercive_of_zeroTraceComponents (d := 1) hΩ X hX
   refine PosDef.of_dotProduct_mulVec_pos (isHermitian_iff_isSymm.mpr ?_) ?_
   · ext i j
@@ -1247,8 +1259,10 @@ theorem stokesMatrixForms_schurRayleigh_dirichlet (Ω : Opens (FlowSpace 2))
     let M := stokesMatrixForms Ω φ ψ C
     ∀ q ∈ stokesSchurGauge (stokesPressureSchur M.velocity M.divergence) M.pressureMass,
       q ≠ 0 →
-      γ ^ 2 ≤ (q ⬝ᵥ (stokesPressureSchur M.velocity M.divergence *ᵥ q)) / (q ⬝ᵥ (M.pressureMass *ᵥ q)) ∧
-        (q ⬝ᵥ (stokesPressureSchur M.velocity M.divergence *ᵥ q)) / (q ⬝ᵥ (M.pressureMass *ᵥ q)) ≤ 1 := by
+      γ ^ 2 ≤ (q ⬝ᵥ (stokesPressureSchur M.velocity M.divergence *ᵥ q)) /
+      (q ⬝ᵥ (M.pressureMass *ᵥ q)) ∧
+        (q ⬝ᵥ (stokesPressureSchur M.velocity M.divergence *ᵥ q)) / (q ⬝ᵥ (M.pressureMass *ᵥ q)) ≤
+        1 := by
   let M := stokesMatrixForms Ω φ ψ C
   have hA := stokesMatrixForms_velocity_posDef_of_zeroTrace Ω hΩ φ ψ C hX
   have hQ := stokesMatrixForms_pressureMass_posDef Ω φ ψ C
@@ -1298,7 +1312,8 @@ theorem stokesWeightedEigenvector_energy_eq
     x ⬝ᵥ (A *ᵥ x) = q ⬝ᵥ (Q *ᵥ q) := by
   obtain ⟨_, hx, hq⟩ := (stokesPencil_components A B Q σ x q).mp h
   have hb := dotProduct_mulVec_eq_transpose_dot B q x
-  rw [hq, hx, dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul, dotProduct_comm (A *ᵥ x) x] at hb
+  rw [hq, hx, dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul,
+    dotProduct_comm (A *ᵥ x) x] at hb
   exact (mul_left_cancel₀ hσ hb).symm
 
 /-- **Equation (3.163)** of [elman2014finite]. The velocity Rayleigh

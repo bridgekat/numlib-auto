@@ -8,7 +8,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.ObliqueDirichletJumpLift
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section02
 
 /-!
-# Elman, Silvester and Wathen, Chapter 6: The finite-energy correction for the tilted Dirichlet-jump problem
+# Elman, Silvester and Wathen, Chapter 6: Finite-energy correction for the tilted jump problem
 
 This module accompanies Chapter 6 of [elman2014finite]. The wind in the tilted weak problem is the
 bounded constant IFISS field.

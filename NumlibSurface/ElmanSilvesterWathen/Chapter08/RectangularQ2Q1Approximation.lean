@@ -9,7 +9,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.BranchRegularity
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.StokesHomogeneousFirstOrder
 
 /-!
-# Elman, Silvester and Wathen, Chapter 8: Second-order approximation on the enclosed rectangular Q₂–Q₁ pair
+# Elman, Silvester and Wathen, Chapter 8: Second-order approximation on the Q₂–Q₁ pair
 
 The assembled conforming tensor functions approximate the $H^3$ velocity in gradient norm.
 Orthogonal projection onto the assembled bilinear pressure space gives the $H^2$ pressure estimate

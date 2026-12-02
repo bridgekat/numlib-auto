@@ -484,14 +484,16 @@ theorem convectionForm_green_weakWind (B : BoundaryData Ω) (T : B.TraceFamily)
     let C (x : E[n]) := ⟪w x, gradFn b x⟫_ℝ * fn a x
     have hv : (∫ x, ⟪w x, gradient (fun y => f y * h y) x⟫_ℝ ∂μ) =
         (∫ x, A x ∂μ) + ∫ x, C x ∂μ := by
-      rw [← integral_add (integrable_windDerivative_mul Ω w a b) (integrable_windDerivative_mul Ω w b a)]
+      rw [← integral_add (integrable_windDerivative_mul Ω w a b)
+        (integrable_windDerivative_mul Ω w b a)]
       apply integral_congr_ae
       filter_upwards [ha, hb, gradFn_ae_eq_gradient hf₁.contDiffOn ha,
         gradFn_ae_eq_gradient hh₁.contDiffOn hb] with x hax hbx hfa hhb
       change ⟪w x, gradient (fun y => f y * h y) x⟫_ℝ = A x + C x
       rw [inner_gradient_right, fderiv_fun_mul (hf₁.differentiable one_ne_zero x)
         (hh₁.differentiable one_ne_zero x)]
-      simp only [A, C, hax, hbx, hfa, hhb, inner_gradient_right, conj_trivial, add_apply, smul_apply, smul_eq_mul]
+      simp only [A, C, hax, hbx, hfa, hhb, inner_gradient_right, conj_trivial, add_apply,
+        smul_apply, smul_eq_mul]
       ring
     have hdt : (∫ x, d x * (f x * h x) ∂μ) = dt a b := by
       apply integral_congr_ae

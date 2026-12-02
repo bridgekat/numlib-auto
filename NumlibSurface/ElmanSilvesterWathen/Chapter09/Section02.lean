@@ -662,7 +662,8 @@ theorem schur_commutator_defect (Q Fp : Matrix m m K) (Qv F : Matrix n n K)
       _ = Q * (Fp⁻¹ * (Q * Q⁻¹) * Fp) * Q⁻¹ * B * F⁻¹ := by
         simp only [L, Matrix.mul_assoc]
       _ = _ := by
-        simp only [mul_nonsing_inv _ hQdet, nonsing_inv_mul _ hFpdet, Matrix.mul_one, Matrix.one_mul]
+        simp only [mul_nonsing_inv _ hQdet, nonsing_inv_mul _ hFpdet, Matrix.mul_one,
+          Matrix.one_mul]
   change L * (_ - _) * F⁻¹ * Bᵀ = _
   rw [Matrix.mul_sub, Matrix.sub_mul, Matrix.sub_mul, hleft, hright]
 
@@ -1217,8 +1218,10 @@ theorem pressurePotential_macroelement_spectrum {hx hy : ℝ}
     q1p0MacroelementPressurePotential hx hy *ᵥ q1p0PressureModes i =
       q1p0PressurePotentialModalRatio hx hy i •
         (q1p0MacroelementPressureLaplacian hx hy *ᵥ q1p0PressureModes i) := by
-  rw [q1p0MacroelementPressurePotential, Matrix.add_mulVec, q1p0PressurePotentialGram_modes hxpos hypos,
-    q1p0MacroelementFirstStabilizer_modes, q1p0MacroelementPressureLaplacian_modes, smul_smul, ← add_smul]
+  rw [q1p0MacroelementPressurePotential, Matrix.add_mulVec,
+    q1p0PressurePotentialGram_modes hxpos hypos,
+    q1p0MacroelementFirstStabilizer_modes, q1p0MacroelementPressureLaplacian_modes, smul_smul,
+    ← add_smul]
   congr 1
   have hden : 2 * (hx / hy + hy / hx) ≠ 0 := by positivity
   fin_cases i <;> simp [q1p0PressurePotentialModalRatio]
@@ -1386,7 +1389,8 @@ theorem q1LeastSquaresCommutatorStabilizers_bilinear (nodes : A → Fin 4 → J)
         ∑ t, (ν / (hx t * hy t) ^ 2) * cell t := by
   intro cell
   refine ⟨?_, assembleQ1PressureProjection_bilinear nodes hx hy _ hX hY p q⟩
-  rw [q1LeastSquaresCommutatorFirstStabilizer, assembleQ1PressureProjection_bilinear nodes hx hy _ hX hY]
+  rw [q1LeastSquaresCommutatorFirstStabilizer,
+    assembleQ1PressureProjection_bilinear nodes hx hy _ hX hY]
   exact Finset.sum_congr rfl fun t _ => by rw [div_eq_mul_inv, mul_comm]
 
 /-- The local scalings in (9.56) and (9.58) preserve the constant kernel for
@@ -1398,7 +1402,8 @@ theorem q1LeastSquaresCommutatorStabilizers_kernel [Nonempty J] (nodes : A → F
       (fun a b : J => ∃ t k l, nodes t k = a ∧ nodes t l = b) i j)
     (p : J → ℝ) :
     (q1LeastSquaresCommutatorFirstStabilizer nodes hx hy *ᵥ p = 0 ↔ ∃ a : ℝ, p = fun _ => a) ∧
-      (q1LeastSquaresCommutatorSecondStabilizer nodes hx hy ν *ᵥ p = 0 ↔ ∃ a : ℝ, p = fun _ => a) := by
+      (q1LeastSquaresCommutatorSecondStabilizer nodes hx hy ν *ᵥ p = 0 ↔ ∃ a :
+      ℝ, p = fun _ => a) := by
   refine ⟨assembleQ1PressureProjection_kernel_of_connected nodes hx hy _ hX hY
     (fun t => inv_pos.mpr (mul_pos (hX t) (hY t))) hconnected p, ?_⟩
   exact assembleQ1PressureProjection_kernel_of_connected nodes hx hy _ hX hY

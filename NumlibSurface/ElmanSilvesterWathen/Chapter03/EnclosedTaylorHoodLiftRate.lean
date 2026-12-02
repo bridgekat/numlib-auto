@@ -6,7 +6,7 @@ import Numlib.Analysis.Sobolev.Boundary.Lipschitz.RegularOpen
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletTaylorHoodRate
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Nonhomogeneous essential data in the enclosed Taylor–Hood estimate
+# Elman, Silvester and Wathen, Chapter 3: Essential data in the enclosed Taylor–Hood estimate
 
 This module accompanies Chapter 3 of [elman2014finite]. with prescribed velocity on the entire
 boundary of a bounded connected planar Lipschitz domain. The physical fitted rectangular Galerkin

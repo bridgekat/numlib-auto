@@ -36,7 +36,8 @@ theorem q1VerticalMode_smallRoot_mem_Ioo {h ε c : ℝ} (hh : 0 < h) (hε : 0 < 
       dsimp only [a, q1VerticalMode, VerticalMode.characteristic]
       ring
     rw [hEq]
-    exact div_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (neg_neg_of_pos hε) (by linarith)) (by norm_num)
+    exact div_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (neg_neg_of_pos hε) (by linarith))
+      (by norm_num)
   have hDsq : (Real.sqrt D) ^ 2 = D := Real.sq_sqrt hD.le
   have hup : Real.sqrt D < b + 2 * t := by
     have hprod := mul_pos ht hpos

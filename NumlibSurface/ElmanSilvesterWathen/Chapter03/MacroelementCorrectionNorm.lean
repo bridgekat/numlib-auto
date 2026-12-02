@@ -67,14 +67,18 @@ theorem stokesRectangleCorrectionSum_norm_sq_le [Nonempty I]
     (nodes : StokesRectangleMacroelementNodes A) (δ : Pairs → ℝ) (a : Fin 2)
     {ρ : ℝ} (hρ : 0 ≤ ρ) (ha : ∀ i, (M.cells i).aspect ≤ ρ) (hh : M.meshSize ≤ 1) :
     ‖∑ p : Pairs, δ p • M.q1Interp ((nodes p).nodalData a)‖ ^ 2 ≤
-      8 * (4 + (8 / 3) * ρ) * ∑ p : Pairs, (δ p / (poissonRectangleInterfaceHatIntegral M R (sides A p.val.1 p.val.2) (nodes p).vertex)) ^ 2 := by
+      8 * (4 + (8 / 3) * ρ) * ∑ p : Pairs,
+      (δ p / (poissonRectangleInterfaceHatIntegral M R (sides A p.val.1 p.val.2)
+      (nodes p).vertex)) ^ 2 := by
   classical
   let w (p : Pairs) := δ p • M.q1Interp ((nodes p).nodalData a)
-  let D (p : Pairs) := δ p / (poissonRectangleInterfaceHatIntegral M R (sides A p.val.1 p.val.2) (nodes p).vertex)
+  let D (p : Pairs) :=
+    δ p / (poissonRectangleInterfaceHatIntegral M R (sides A p.val.1 p.val.2) (nodes p).vertex)
   have hs (e : Fin 4) : ‖poissonRectangleSideNormalSign e‖ = 1 := by
     fin_cases e <;> norm_num [poissonRectangleSideNormalSign]
   have hzero (i : I) (p : Pairs) (hp : p ∉ stokesRectangleActiveInterfaceNodes A nodes i) :
-      restrictL ℝ (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis 1 2 volume (M.cell_le i) (w p) = 0 := by
+      restrictL ℝ (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis 1 2 volume (M.cell_le i) (w p) =
+        0 := by
     have hn (j : Fin 4) : (M.cells i).vertex j ≠ (nodes p).vertex.val := fun h =>
       hp (Finset.mem_filter.mpr ⟨Finset.mem_univ _, j, h⟩)
     have he := poissonRectangleQ1VertexHat_restrict_eq_zero_of_not_vertex M i (nodes p).vertex hn
@@ -87,8 +91,13 @@ theorem stokesRectangleCorrectionSum_norm_sq_le [Nonempty I]
     dsimp only [w]
     rw [(nodes p).q1Interp_nodalData A]
     split_ifs
-    · let c := (δ p / (poissonRectangleInterfaceHatIntegral M R (sides A p.val.1 p.val.2) (nodes p).vertex)) * poissonRectangleSideNormalSign (nodes p).side
-      have hc : δ p * (poissonRectangleSideNormalSign (nodes p).side / (poissonRectangleInterfaceHatIntegral M R (sides A p.val.1 p.val.2) (nodes p).vertex)) = c := by
+    · let c :=
+        (δ p / (poissonRectangleInterfaceHatIntegral M R (sides A p.val.1 p.val.2)
+        (nodes p).vertex)) * poissonRectangleSideNormalSign (nodes p).side
+      have hc :
+          δ p * (poissonRectangleSideNormalSign (nodes p).side /
+          (poissonRectangleInterfaceHatIntegral M R (sides A p.val.1 p.val.2) (nodes p).vertex)) =
+          c := by
         dsimp only [c]
         ring
       rw [smul_smul, hc, norm_smul]
@@ -96,7 +105,8 @@ theorem stokesRectangleCorrectionSum_norm_sq_le [Nonempty I]
         dsimp only [c, D]
         rw [norm_mul, hs, mul_one, Real.norm_eq_abs, sq_abs]
       rw [mul_pow, hN, mul_comm]
-      exact mul_le_mul_of_nonneg_right (poissonRectangleQ1VertexHat_norm_sq_le M hρ ha hh _) (sq_nonneg _)
+      exact mul_le_mul_of_nonneg_right (poissonRectangleQ1VertexHat_norm_sq_le M hρ ha hh _)
+        (sq_nonneg _)
     · rw [smul_zero, norm_zero, zero_pow (by decide : (2 : ℕ) ≠ 0)]
       positivity
   calc

@@ -7,7 +7,7 @@ import Numlib.NumericalLinearAlgebra.Stationary.BlockConsistentlyOrdered
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareLineJacobi
 
 /-!
-# Elman, Silvester and Wathen, Chapter 7: The fine-grid sign pattern and regular square line splitting
+# Elman, Silvester and Wathen, Chapter 7: Fine-grid sign pattern and regular square line splitting
 
 This module accompanies Chapter 7 of [elman2014finite]. The square-grid constant-wind Galerkin
 matrix with direct diffusion and no streamline term.

@@ -293,7 +293,8 @@ integrable. -/
 theorem complexLineIntegral_intervalIntegrable_lipschitz {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℂ V] {a b : ℂ} {γ : Path a b}
     (hγ : γ.IsLipschitz) {f : ℂ → V} (hf : ContinuousOn f (Set.range γ)) :
-    IntervalIntegrable (fun t => derivWithin γ.extend unitInterval t • f (γ.extend t)) volume 0 1 := by
+    IntervalIntegrable (fun t => derivWithin γ.extend unitInterval t •
+      f (γ.extend t)) volume 0 1 := by
   obtain ⟨K, hK⟩ := hγ.exists_lipschitzWith_extend
   have hfγ : ContinuousOn (f ∘ γ.extend) unitInterval :=
     hf.comp γ.continuous_extend.continuousOn (path_extend_mapsTo_range γ)
@@ -301,7 +302,8 @@ theorem complexLineIntegral_intervalIntegrable_lipschitz {V : Type*}
   have hJ : IntervalIntegrable (fun t => deriv γ.extend t • f (γ.extend t)) volume 0 1 := by
     rw [intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one]
     have hc : AEStronglyMeasurable (f ∘ γ.extend) (volume.restrict (Ioc 0 1)) :=
-      hfγ.aestronglyMeasurable_of_subset_isCompact isCompact_Icc measurableSet_Ioc Ioc_subset_Icc_self
+      hfγ.aestronglyMeasurable_of_subset_isCompact isCompact_Icc measurableSet_Ioc
+        Ioc_subset_Icc_self
     have hd : AEStronglyMeasurable (deriv γ.extend) (volume.restrict (Ioc 0 1)) :=
       (measurable_deriv _).aestronglyMeasurable
     refine Integrable.of_bound (hd.smul hc) ((K : ℝ) * M) ?_
@@ -711,8 +713,10 @@ private theorem complexLineIntegral_hasDerivAt_parameter {a b z₀ : ℂ} {γ : 
     have hc : ContinuousOn (g ∘ γ.extend) unitInterval :=
       hg.comp γ.continuous_extend.continuousOn (path_extend_mapsTo_range γ)
     exact (measurable_deriv _).aestronglyMeasurable.mul
-      (hc.aestronglyMeasurable_of_subset_isCompact isCompact_Icc measurableSet_Ioc Ioc_subset_Icc_self)
-  have hInt : IntervalIntegrable (fun t : ℝ => deriv γ.extend t * F z₀ (γ.extend t)) volume 0 1 := by
+      (hc.aestronglyMeasurable_of_subset_isCompact isCompact_Icc measurableSet_Ioc
+        Ioc_subset_Icc_self)
+  have hInt : IntervalIntegrable (fun t :
+      ℝ => deriv γ.extend t * F z₀ (γ.extend t)) volume 0 1 := by
     apply (complexLineIntegral_intervalIntegrable_lipschitz hγ (hF z₀ hz₀)).congr_ae
     rw [uIoc_of_le zero_le_one]
     filter_upwards [derivWithin_path_ae_eq_deriv γ] with t ht
@@ -772,7 +776,8 @@ theorem complexPathIndex_hasDerivAt_zero {a z : ℂ} {γ : Path a a}
   have h := complexLineIntegral_hasDerivAt_cauchyTransform hγ
     (f := fun _ => 1) continuousOn_const hz
   have hzero := complexLineIntegral_inversePole_succ_eq_zero γ hγ hz (j := 1) one_pos
-  rw [show (fun w : ℂ => (1 : ℂ) / (w - z) ^ 2) = (fun w => ((w - z) ^ (1 + 1))⁻¹) by simp [one_div], hzero] at h
+  rw [show (fun w : ℂ => (1 : ℂ) / (w - z) ^ 2) =
+    (fun w => ((w - z) ^ (1 + 1))⁻¹) by simp [one_div], hzero] at h
   have h' := h.const_mul ((2 * π * I)⁻¹)
   rw [mul_zero] at h'
   convert h' using 1
@@ -844,7 +849,8 @@ private theorem continuousOn_weightedComplexSegmentAverage {K : Set ℂ}
   apply continuousOn_iff_continuous_domRestrict.mpr
   refine hi.congr fun q => ?_
   change (∫ t in Icc (0 : ℝ) 1, F q t) = weightedComplexSegmentAverage f k q.1.2 q.1.1
-  rw [weightedComplexSegmentAverage, intervalIntegral.integral_of_le zero_le_one, ← integral_Icc_eq_integral_Ioc]
+  rw [weightedComplexSegmentAverage, intervalIntegral.integral_of_le zero_le_one,
+    ← integral_Icc_eq_integral_Ioc]
   apply setIntegral_congr_fun measurableSet_Icc
   intro t ht
   simp [F, P, projIcc_of_mem _ ht]
@@ -874,9 +880,11 @@ private theorem hasDerivAt_dslope_segment {U : Set ℂ} (hOpen : IsOpen U) (hCon
   filter_upwards [hOpen.mem_nhds hz] with w hw
   exact dslope_eq_weightedComplexSegmentAverage hConv hD hDC ha hw
 
-private theorem hasDerivAt_dslope_formula {f : ℂ → ℂ} {z w : ℂ} (hf : DifferentiableAt ℂ f z) (h : z ≠ w) :
+private theorem hasDerivAt_dslope_formula {f : ℂ → ℂ} {z w : ℂ} (hf : DifferentiableAt ℂ f z) (h :
+    z ≠ w) :
     HasDerivAt (dslope f w) ((deriv f z * (z - w) - (f z - f w)) / (z - w)^2) z := by
-  have hquot := (hf.hasDerivAt.sub_const (f w)).div ((hasDerivAt_id z).sub_const w) (sub_ne_zero.mpr h)
+  have hquot :=
+    (hf.hasDerivAt.sub_const (f w)).div ((hasDerivAt_id z).sub_const w) (sub_ne_zero.mpr h)
   have hQ : HasDerivAt (fun x => (f x - f w) / (x - w))
       ((deriv f z * (z - w) - (f z - f w)) / (z - w)^2) z := by
     simpa only [id_eq, mul_one, Pi.div_def] using hquot
@@ -902,13 +910,16 @@ private theorem complexDslope_joint_continuous {U : Set ℂ} (hU : IsOpen U)
       have hKU : K ⊆ U := hKB.trans hB
       have hK : K ×ˢ K ∈ 𝓝 p := by
         rw [nhds_prod_eq]
-        exact prod_mem_prod (closedBall_mem_nhds _ (half_pos hr)) (he ▸ closedBall_mem_nhds _ (half_pos hr))
+        exact prod_mem_prod (closedBall_mem_nhds _ (half_pos hr))
+          (he ▸ closedBall_mem_nhds _ (half_pos hr))
       have hBOpen : IsOpen B := isOpen_ball
       have hBC : Convex ℝ B := convex_ball _ _
       have hJ₁ := continuousOn_weightedComplexSegmentAverage
-        (K := K) (isCompact_closedBall _ _) (convex_closedBall _ _) (hf.deriv.continuousOn.mono hKU) 0
+        (K := K) (isCompact_closedBall _ _) (convex_closedBall _ _)
+          (hf.deriv.continuousOn.mono hKU) 0
       have hJ₂ := continuousOn_weightedComplexSegmentAverage
-        (K := K) (isCompact_closedBall _ _) (convex_closedBall _ _) (hf.deriv.deriv.continuousOn.mono hKU) 1
+        (K := K) (isCompact_closedBall _ _) (convex_closedBall _ _)
+          (hf.deriv.deriv.continuousOn.mono hKU) 1
       constructor
       · apply (hJ₁.continuousAt hK).congr
         filter_upwards [hK] with q hq
@@ -925,16 +936,19 @@ private theorem complexDslope_joint_continuous {U : Set ℂ} (hU : IsOpen U)
         (hf.deriv p.1 hp.1).continuousAt.comp continuous_fst.continuousAt
       have hsub : ContinuousAt (fun q : ℂ × ℂ => q.1 - q.2) p :=
         continuous_fst.continuousAt.sub continuous_snd.continuousAt
-      have hne : ∀ᶠ q : ℂ × ℂ in 𝓝 p, q.1 ≠ q.2 := (isOpen_ne_fun continuous_fst continuous_snd).mem_nhds he
+      have hne : ∀ᶠ q : ℂ × ℂ in 𝓝 p, q.1 ≠ q.2 :=
+        (isOpen_ne_fun continuous_fst continuous_snd).mem_nhds he
       constructor
       · apply ((hp₁.sub hp₂).div hsub (sub_ne_zero.mpr he)).congr
         filter_upwards [hne] with q hq
         rw [dslope_of_ne _ hq, slope_def_field]
         rfl
-      · apply (((hpD.mul hsub).sub (hp₁.sub hp₂)).div (hsub.pow 2) (pow_ne_zero _ (sub_ne_zero.mpr he))).congr
+      · apply (((hpD.mul hsub).sub (hp₁.sub hp₂)).div (hsub.pow 2)
+          (pow_ne_zero _ (sub_ne_zero.mpr he))).congr
         filter_upwards [hne, (hU.prod hU).mem_nhds hp] with q hq hqU
         exact (hasDerivAt_dslope_formula (hf q.1 hqU.1).differentiableAt hq).deriv.symm
-  exact ⟨fun p hp => (hpair p hp).1.continuousWithinAt, fun p hp => (hpair p hp).2.continuousWithinAt⟩
+  exact ⟨fun p hp => (hpair p hp).1.continuousWithinAt,
+    fun p hp => (hpair p hp).2.continuousWithinAt⟩
 
 private theorem differentiableOn_complexLineIntegral_dslope {a b : ℂ} {γ : Path a b}
     (hγ : γ.IsLipschitz) {U : Set ℂ} (hU : IsOpen U) (hRange : Set.range γ ⊆ U)
@@ -944,7 +958,8 @@ private theorem differentiableOn_complexLineIntegral_dslope {a b : ℂ} {γ : Pa
   have h := complexDslope_joint_continuous hU hA
   intro z hz
   apply (complexLineIntegral_hasDerivAt_parameter hγ hU hz
-    (F := fun x w => dslope f w x) (D := fun x w => deriv (dslope f w) x) ?_ ?_ ?_).differentiableAt.differentiableWithinAt
+    (F := fun x w => dslope f w x) (D :=
+      fun x w => deriv (dslope f w) x) ?_ ?_ ?_).differentiableAt.differentiableWithinAt
   · intro x hx
     exact h.1.comp (f := fun w : ℂ => (x, w)) (by fun_prop) fun _ hw => ⟨hx, hRange hw⟩
   · exact h.2.mono (Set.prod_mono Subset.rfl hRange)
@@ -963,7 +978,8 @@ private theorem tendsto_complexLineIntegral_cauchyTransform {a b : ℂ} {γ : Pa
     Tendsto (fun z => complexLineIntegral γ (fun w => f w / (w - z))) (cocompact ℂ) (𝓝 0) := by
   obtain ⟨K, hK⟩ := hγ.exists_lipschitzWith_extend
   have hRange : IsCompact (Set.range γ) := isCompact_range γ.continuous
-  obtain ⟨R, hR⟩ := hRange.exists_bound_of_continuousOn (continuousOn_id : ContinuousOn (id : ℂ → ℂ) _)
+  obtain ⟨R, hR⟩ :=
+    hRange.exists_bound_of_continuousOn (continuousOn_id : ContinuousOn (id : ℂ → ℂ) _)
   obtain ⟨M, hM⟩ := hRange.exists_bound_of_continuousOn hf
   have hM₀ : 0 ≤ M := (norm_nonneg (f (γ 0))).trans (hM _ (mem_range_self 0))
   refine squeeze_zero_norm' (a := fun z => (K : ℝ) * M / (‖z‖ - R)) ?_ ?_
@@ -1010,8 +1026,10 @@ origin. -/
 theorem complexTotalPathIndex_eventually_zero {ι : Type*} [Fintype ι]
     {a : ι → ℂ} {γ : (i : ι) → Path (a i) (a i)} (hγ : ∀ i, (γ i).IsLipschitz) :
     ∀ᶠ z in cocompact ℂ, complexTotalPathIndex γ z = 0 ∧ ∀ i, z ∉ Set.range (γ i) := by
-  have hcompact : IsCompact (⋃ i, Set.range (γ i)) := isCompact_iUnion fun i => isCompact_range (γ i).continuous
-  obtain ⟨R, hR⟩ := hcompact.exists_bound_of_continuousOn (continuousOn_id : ContinuousOn (id : ℂ → ℂ) _)
+  have hcompact : IsCompact (⋃ i, Set.range (γ i)) :=
+    isCompact_iUnion fun i => isCompact_range (γ i).continuous
+  obtain ⟨R, hR⟩ :=
+    hcompact.exists_bound_of_continuousOn (continuousOn_id : ContinuousOn (id : ℂ → ℂ) _)
   have hAll (i : ι) : Set.range (γ i) ⊆ Metric.ball (0 : ℂ) (R + 1) := by
     intro w hw
     rw [mem_ball_zero_iff]
@@ -1045,7 +1063,8 @@ theorem normalized_complexLineIntegral_cauchy_family {ι : Type*} [Fintype ι] {
     apply isOpen_iff_mem_nhds.mpr
     intro w hw
     have ho := hK.isClosed.isOpen_compl.mem_nhds hw.1
-    have hi := complexTotalPathIndex_eventuallyEq hγ (z := w) (fun i hi => hw.1 (mem_iUnion.mpr ⟨i,hi⟩))
+    have hi := complexTotalPathIndex_eventuallyEq hγ (z :=
+      w) (fun i hi => hw.1 (mem_iUnion.mpr ⟨i,hi⟩))
     filter_upwards [ho,hi] with v hv he
     exact ⟨hv, he.trans hw.2⟩
   have hDiffer (w : ℂ) (hwU : w ∈ U) (hwK : w ∉ K) :
@@ -1072,13 +1091,15 @@ theorem normalized_complexLineIntegral_cauchy_family {ι : Type*} [Fintype ι] {
       ring
     simp only [D, C, hd, Finset.sum_sub_distrib, ← Finset.mul_sum]
     congr 1
-    have hk : (2 * π * I : ℂ) ≠ 0 := mul_ne_zero (mul_ne_zero (by norm_num) (ofReal_ne_zero.mpr Real.pi_ne_zero)) I_ne_zero
+    have hk : (2 * π * I : ℂ) ≠ 0 :=
+      mul_ne_zero (mul_ne_zero (by norm_num) (ofReal_ne_zero.mpr Real.pi_ne_zero)) I_ne_zero
     simp only [J, complexTotalPathIndex, complexPathIndex, ← Finset.mul_sum]
     field_simp
   have hAgreement : Set.EqOn G C O := by
     intro w hw
     by_cases h : w ∈ U
-    · rw [show G w = D w from ite_eq_left h, hDiffer w h hw.1, show J w = 0 from hw.2, mul_zero, sub_zero]
+    · rw [show G w = D w from ite_eq_left h, hDiffer w h hw.1, show J w = 0
+        from hw.2, mul_zero, sub_zero]
     · exact ite_eq_right h
   have hC : DifferentiableOn ℂ C Kᶜ := by
     intro w hw
@@ -1087,7 +1108,8 @@ theorem normalized_complexLineIntegral_cauchy_family {ι : Type*} [Fintype ι] {
       (complexLineIntegral_hasDerivAt_cauchyTransform (hγ i) (hf.continuousOn.mono (hRange i))
         (fun hi => hw (mem_iUnion.mpr ⟨i,hi⟩))).differentiableAt
   have hD : DifferentiableOn ℂ D U := fun w hw =>
-    DifferentiableWithinAt.fun_sum fun i _ => differentiableOn_complexLineIntegral_dslope (hγ i) hU (hRange i) hf w hw
+    DifferentiableWithinAt.fun_sum fun i _ =>
+      differentiableOn_complexLineIntegral_dslope (hγ i) hU (hRange i) hf w hw
   have hG : Differentiable ℂ G := by
     intro w
     by_cases hw : w ∈ U
@@ -1099,7 +1121,8 @@ theorem normalized_complexLineIntegral_cauchy_family {ι : Type*} [Fintype ι] {
   have hInfinity : Tendsto G (cocompact ℂ) (𝓝 0) := by
     have h : Tendsto C (cocompact ℂ) (𝓝 0) := by
       simpa only [Finset.sum_const_zero] using
-        tendsto_finsetSum Finset.univ (fun i _ => tendsto_complexLineIntegral_cauchyTransform (hγ i) (hf.continuousOn.mono (hRange i)))
+        tendsto_finsetSum Finset.univ (fun i _ =>
+          tendsto_complexLineIntegral_cauchyTransform (hγ i) (hf.continuousOn.mono (hRange i)))
     apply h.congr'
     filter_upwards [complexTotalPathIndex_eventually_zero hγ] with w hw
     exact (hAgreement ⟨fun hK => by obtain ⟨i, hi⟩ := mem_iUnion.mp hK; exact hw.2 i hi, hw.1⟩).symm
@@ -1109,7 +1132,8 @@ theorem normalized_complexLineIntegral_cauchy_family {ι : Type*} [Fintype ι] {
   by_cases h : z ∈ U
   · rw [show G z = D z from ite_eq_left h, hDiffer z h hx, sub_eq_zero] at hGzero
     rw [hGzero]
-    have hk : (2 * π * I : ℂ) ≠ 0 := mul_ne_zero (mul_ne_zero (by norm_num) (ofReal_ne_zero.mpr Real.pi_ne_zero)) I_ne_zero
+    have hk : (2 * π * I : ℂ) ≠ 0 :=
+      mul_ne_zero (mul_ne_zero (by norm_num) (ofReal_ne_zero.mpr Real.pi_ne_zero)) I_ne_zero
     field_simp
   · rw [show G z = C z from ite_eq_right h] at hGzero
     rw [hGzero, show J z = 0 from hNull z h, mul_zero, zero_mul]
@@ -1128,7 +1152,8 @@ theorem normalized_complexLineIntegral_div_sub_pow_family {ι : Type*} [Fintype 
     {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) {z : ℂ} (hz : ∀ i, z ∉ Set.range (γ i)) (j : ℕ) :
     (2 * π * I)⁻¹ * ∑ i, complexLineIntegral (γ i) (fun w => f w / (w - z) ^ (j + 1)) =
       complexTotalPathIndex γ z * Hermite.taylorJet f z j := by
-  simp_rw [complexLineIntegral_eq_iterate_dslope (γ _) (hγ _) (hz _) (hf.continuousOn.mono (hRange _)) j]
+  simp_rw [complexLineIntegral_eq_iterate_dslope (γ _) (hγ _) (hz _)
+    (hf.continuousOn.mono (hRange _)) j]
   rw [normalized_complexLineIntegral_cauchy_family γ hγ hU hRange hNull
     (differentiableOn_iterate_dslope hU z hf j) hz]
   by_cases h : z ∈ U
@@ -1144,7 +1169,8 @@ theorem complexLineIntegral_sum_eq_zero_of_total_winding {ι : Type*} [Fintype �
     {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) : ∑ i, complexLineIntegral (γ i) f = 0 := by
   have hE := complexTotalPathIndex_eventually_zero hγ
   obtain ⟨z, hz₀, hz⟩ := hE.exists
-  have hg : DifferentiableOn ℂ (fun w => (w - z) * f w) U := (differentiableOn_id.sub_const z).mul hf
+  have hg : DifferentiableOn ℂ (fun w => (w - z) * f w) U :=
+    (differentiableOn_id.sub_const z).mul hf
   have h := normalized_complexLineIntegral_cauchy_family γ hγ hU hRange hNull hg hz
   have hInt (i : ι) : complexLineIntegral (γ i) (fun w => (w - z) * f w / (w - z)) =
       complexLineIntegral (γ i) f := by

@@ -115,7 +115,8 @@ theorem integral_gradient_eq_boundary {Ω : Opens (FlowSpace n)} (B : BoundaryDa
   have hpint : Integrable p B.σ := by
     have H := hp.integrableOn_compact (B.isBounded.isCompact_closure) (μ := B.σ)
     have hσ : B.σ.restrict (closure (Ω : Set (FlowSpace n))) = B.σ :=
-      Measure.restrict_eq_self_of_ae_mem (B.ae_mem_frontier.mono fun _ h => frontier_subset_closure h)
+      Measure.restrict_eq_self_of_ae_mem (B.ae_mem_frontier.mono fun _ h =>
+        frontier_subset_closure h)
     rwa [IntegrableOn, hσ] at H
   have hsurf : Integrable (fun x => p x • B.ν x) B.σ :=
     hpint.smul_bdd 1 B.aestronglyMeasurable_ν (B.ae_norm_ν.mono fun _ h => h.le)
@@ -162,7 +163,7 @@ private theorem eq_zero_of_ball_integrals_eq_zero {Ω : Set (FlowSpace n)}
     ((hF.mono hclosed).integrableOn_compact (isCompact_closedBall x s)).mono_set
       ball_subset_closedBall
   have hIntJ : IntegrableOn (fun y => J (F y)) (ball x s) := J.integrable_comp hInt
-  letI : IsFiniteMeasure (volume.restrict (ball x s)) :=
+  have : IsFiniteMeasure (volume.restrict (ball x s)) :=
     isFiniteMeasure_restrict.mpr (measure_ball_lt_top (μ := volume)).ne
   have hle := integral_mono_ae (integrable_const (μ := volume.restrict (ball x s)) c) hIntJ
     ((ae_restrict_mem measurableSet_ball).mono fun y hy => hlocal y hy)
@@ -209,7 +210,8 @@ private theorem normalizeEulerMomentum {E : Type*} [NormedAddCommGroup E] [Norme
     a = -(1 / ρ) • g + f := by
   have h' : ρ • a = -g + ρ • f := momentumResidual_eq_zero_iff.mp h
   have hs := congrArg (ρ⁻¹ • ·) h'
-  simpa only [smul_smul, smul_add, smul_neg, inv_mul_cancel₀ hρ, one_smul, one_div, neg_smul] using hs
+  simpa only [smul_smul, smul_add, smul_neg, inv_mul_cancel₀ hρ, one_smul, one_div, neg_smul]
+    using hs
 
 open MeasureTheory Metric TopologicalSpace in
 private theorem pointwiseEulerMomentum_of_controlVolumes {Ω : Set (FlowSpace n)}

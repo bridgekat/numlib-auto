@@ -516,9 +516,10 @@ private theorem incidence_col_eq_single_sub (tail head : E → V) (e : E) :
 omit [Fintype V] in
 /-- A list of independent incidence columns has no loops or repeated
 unordered endpoint pairs, even when the original network has such branches. -/
-theorem incidence_independent_distinct_edges [DecidableEq E] (tail head : E → V)
+theorem incidence_independent_distinct_edges (tail head : E → V)
     (hI : Function.Injective (incidenceMatrix tail head).mulVecLin) :
     (∀ e, tail e ≠ head e) ∧ Function.Injective (fun e => s(tail e, head e)) := by
+  classical
   let M := incidenceMatrix tail head
   constructor
   · intro e he
@@ -581,13 +582,14 @@ theorem spanningTree_incidence_range (tail head : E → V) (hconn : NetworkConne
   · rw [LinearMap.finrank_range_of_inj hI, Module.finrank_fintype_fun_eq_card, hcard]
     exact (exercise_110 tail head hconn).le
 
-omit [DecidableEq K] in
-private theorem spanningTree_networkConnected (tail head : E → V)
+omit [DecidableEq K] [Fintype E] in
+private theorem spanningTree_networkConnected [Finite E] (tail head : E → V)
     (hconn : NetworkConnected tail head)
     (chooseBranch : K ↪ E) (hcard : Fintype.card K = Fintype.card V - 1)
     (hI : Function.Injective (incidenceMatrix (tail ∘ chooseBranch)
       (head ∘ chooseBranch)).mulVecLin) :
     NetworkConnected (tail ∘ chooseBranch) (head ∘ chooseBranch) := by
+  have := Fintype.ofFinite E
   classical
   let T := incidenceMatrix (tail ∘ chooseBranch) (head ∘ chooseBranch)
   let M := incidenceMatrix tail head
@@ -627,17 +629,20 @@ private theorem spanningTree_networkConnected (tail head : E → V)
   change ¬r u v at h
   simp [p, h, show r u u from Relation.ReflTransGen.refl] at hp
 
+omit [Fintype E] [DecidableEq K] in
 /-- **Exercise 112(a)** of [benIsrael2003generalized], Chapter 2.
 The $m-1$ independent incidence columns of a connected network select
 a connected acyclic spanning graph. The selected branches have distinct
 unordered endpoint pairs, so no loop or parallel pair is lost in this graph. -/
-theorem exercise_112 (tail head : E → V) (hconn : NetworkConnected tail head)
+theorem exercise_112 [Finite E] (tail head : E → V) (hconn : NetworkConnected tail head)
     (chooseBranch : K ↪ E) (hcard : Fintype.card K = Fintype.card V - 1)
     (hI : Function.Injective (incidenceMatrix (tail ∘ chooseBranch)
       (head ∘ chooseBranch)).mulVecLin) :
     (networkSimpleGraph (tail ∘ chooseBranch) (head ∘ chooseBranch)).IsTree ∧
     (∀ e, tail (chooseBranch e) ≠ head (chooseBranch e)) ∧
     Function.Injective (fun e => s(tail (chooseBranch e), head (chooseBranch e))) := by
+  classical
+  have := Fintype.ofFinite E
   obtain ⟨hloop, hdistinct⟩ := incidence_independent_distinct_edges
     (tail ∘ chooseBranch) (head ∘ chooseBranch) hI
   refine ⟨SimpleGraph.isTree_iff_connected_and_card.mpr ⟨?_, ?_⟩, hloop, hdistinct⟩
@@ -746,11 +751,13 @@ theorem networkWalkCoefficients_unit {tail head : K → V} {u v : V}
 
 variable [Fintype V] [Nonempty V] [Fintype E] [Fintype K]
 
+omit [Fintype E] in
 /-- **Exercise 112(b)** of [benIsrael2003generalized], Chapter 2.
 Every branch column is the signed sum along the simple path in the
 chosen tree from the branch's tail to its head. These are its unique
 tree coordinates. -/
-theorem exercise_112_signed_tree_path (tail head : E → V) (hconn : NetworkConnected tail head)
+theorem exercise_112_signed_tree_path [Finite E] (tail head : E → V)
+    (hconn : NetworkConnected tail head)
     (chooseBranch : K ↪ E) (hcard : Fintype.card K = Fintype.card V - 1)
     (hI : Function.Injective (incidenceMatrix (tail ∘ chooseBranch)
       (head ∘ chooseBranch)).mulVecLin) (e : E) :
@@ -762,6 +769,7 @@ theorem exercise_112_signed_tree_path (tail head : E → V) (hconn : NetworkConn
       (∀ k, x k = 0 ∨ x k = 1 ∨ x k = -1) ∧
       ∀ y : K → ℝ, incidenceMatrix (tail ∘ chooseBranch) (head ∘ chooseBranch) *ᵥ y =
         (incidenceMatrix tail head).col e → y = x := by
+  have := Fintype.ofFinite E
   have hTree := (exercise_112 tail head hconn chooseBranch hcard hI).1
   obtain ⟨w, hw⟩ := hTree.connected.exists_isPath (tail e) (head e)
   refine ⟨w, hw, ?_⟩
@@ -784,17 +792,20 @@ def IsFundamentalNetworkCircuit (tail head : E → V) (chooseBranch : K ↪ E)
     circuit = insert e (chooseBranch '' {k | s(tail (chooseBranch k), head (chooseBranch k)) ∈
       p.val.edges})
 
+omit [Fintype E] [DecidableEq K] in
 /-- **Exercise 112(c)** of [benIsrael2003generalized], Chapter 2.
 A branch outside the spanning tree belongs to exactly one fundamental
 circuit. A loop outside the tree has the singleton circuit, and parallel
 nontree branches retain their distinct labels. -/
-theorem exercise_112_fundamentalCircuit (tail head : E → V) (hconn : NetworkConnected tail head)
+theorem exercise_112_fundamentalCircuit [Finite E] (tail head : E → V)
+    (hconn : NetworkConnected tail head)
     (chooseBranch : K ↪ E) (hcard : Fintype.card K = Fintype.card V - 1)
     (hI : Function.Injective (incidenceMatrix (tail ∘ chooseBranch)
       (head ∘ chooseBranch)).mulVecLin) (e : E) (he : e ∉ Set.range chooseBranch) :
     ∃! circuit : Set E, e ∈ circuit ∧
       circuit \ {e} ⊆ Set.range chooseBranch ∧
       IsFundamentalNetworkCircuit tail head chooseBranch e circuit := by
+  have := Fintype.ofFinite E
   have hTree := (exercise_112 tail head hconn chooseBranch hcard hI).1
   obtain ⟨w, hw⟩ := hTree.connected.exists_isPath (head e) (tail e)
   let p : (networkSimpleGraph (tail ∘ chooseBranch) (head ∘ chooseBranch)).Path

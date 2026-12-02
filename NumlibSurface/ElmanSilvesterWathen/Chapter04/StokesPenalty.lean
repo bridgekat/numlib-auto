@@ -45,7 +45,8 @@ theorem remark_4_9 {A : Matrix n n ℝ} (hA : A.PosDef)
     have hq := h q₀ hqW
     rw [stokesPenalty_schur_quadratic, Chapter03.stokesPressureSchur_quadratic, hnull] at hq
     simp only [zero_dotProduct, zero_add] at hq
-    exact le_of_mul_le_mul_right hq (by simpa only [star_trivial] using hQ.dotProduct_mulVec_pos hq₀)
+    exact le_of_mul_le_mul_right hq
+      (by simpa only [star_trivial] using hQ.dotProduct_mulVec_pos hq₀)
   · intro h q _
     have hq : 0 ≤ qf[Q, q] := by simpa only [star_trivial] using
       hQ.posSemidef.dotProduct_mulVec_nonneg q
@@ -60,7 +61,7 @@ omit [DecidableEq m] in
 when the mass penalty is added. -/
 theorem stokesPenalty_schur_lower_of_stable (A : Matrix n n ℝ) (B : Matrix m n ℝ)
     (Q : Matrix m m ℝ) {W : Submodule ℝ (m → ℝ)} {η : ℝ}
-    (hη : ∀ q ∈ W, η * qf[Q, q] ≤ qf[Chapter03.stokesPressureSchur A B, q])
+    (hη : ∀ q ∈ W, η * qf[Q,q] ≤ qf[Chapter03.stokesPressureSchur A B,q])
     (ε : ℝ) :
     ∀ q ∈ W, (η + ε) * qf[Q, q] ≤ qf[stokesPressureSchur A B (ε • Q), q] := by
   intro q hq

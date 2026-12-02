@@ -1029,7 +1029,8 @@ theorem principal_products_sq_add_le_one (L M : Submodule 𝕜 E)
   have hC : principalCosineProduct L M ≤ L.cosPrincipalAngle M 0 := by
     simpa only [principalCosineProduct, Finset.prod_singleton] using
       (Finset.prod_le_prod_of_subset_of_le_one₀ (f := L.cosPrincipalAngle M)
-        h0 (fun i _ => L.cosPrincipalAngle_nonneg M i) (fun i _ _ => L.cosPrincipalAngle_le_one M i))
+        h0 (fun i _ => L.cosPrincipalAngle_nonneg M i)
+          (fun i _ _ => L.cosPrincipalAngle_le_one M i))
   have hc : Real.cos (principalAngle L M 0) = L.cosPrincipalAngle M 0 :=
     Real.cos_arccos (by linarith [L.cosPrincipalAngle_nonneg M 0]) (L.cosPrincipalAngle_le_one M 0)
   have hs2 := pow_le_pow_left₀
@@ -1131,7 +1132,8 @@ theorem exercise_6_71_basis {m r : ℕ} (B : Matrix (Fin m) (Fin r) ℝ)
     apply (pow_left_inj₀ (matrixVolume_nonneg Q) zero_le_one two_ne_zero).mp
     rw [matrixVolume_sq_eq_det_transpose_mul Q hQ hr, coordinateColumns_gram, det_one, one_pow]
   have h := theorem_6_12 Q B hQ hB hr
-  rw [coordinateColumns_cross, hQvol, one_mul, coordinateColumns_range, principalCosineProduct_comm] at h
+  rw [coordinateColumns_cross, hQvol, one_mul, coordinateColumns_range, principalCosineProduct_comm]
+    at h
   exact (eq_div_iff (matrixVolume_pos_of_fullColumn hB hr).ne').mpr (by linarith [h])
 
 /-- **Exercise 71**, Equation (123), of [benIsrael2003generalized], Chapter 6.
@@ -1159,7 +1161,8 @@ coordinate subspaces of the same dimension equals one. -/
 theorem exercise_6_73_basis {m r : ℕ} (B : Matrix (Fin m) (Fin r) ℝ)
     (hB : B.rank = r) (hr : r ≠ 0) :
     (∑ I : IndexSequence r m,
-      principalCosineProduct (toEuclideanLin B).range (coordinateSubspace (Set.range I)) ^ 2) = 1 := by
+      principalCosineProduct (toEuclideanLin B).range (coordinateSubspace (Set.range I)) ^ 2) =
+      1 := by
   classical
   let : Unique (IndexSequence r r) :=
     ⟨⟨(OrderIso.refl (Fin r)).toOrderEmbedding⟩, indexSequence_self_unique⟩
@@ -1230,7 +1233,8 @@ theorem projectionProduct_hasEigenvalue_iff_square_cosine (L M : Submodule 𝕜 
       exact hnz (T.singularValues_of_finrank_le h)
     rw [hi, ← hT i]
     have hS : HasEigenvalue S ((T.singularValues i ^ 2 : ℝ) : 𝕜) := by
-      simpa only [RCLike.ofReal_pow, S] using T.hasEigenvalue_adjoint_comp_self_sq_singularValues hi'
+      simpa only [RCLike.ofReal_pow, S]
+        using T.hasEigenvalue_adjoint_comp_self_sq_singularValues hi'
     obtain ⟨y, hy, hy0⟩ := hS.exists_hasEigenvector
     have hEq := (hcomp y).symm.trans
       (congrArg Subtype.val (Module.End.mem_eigenspace_iff.mp hy))
@@ -1355,7 +1359,8 @@ theorem volume_adjoin_vector_principalAngle {m p : ℕ} (B : Matrix (Fin m) (Fin
     rw [← finrank_range_toEuclideanLin, hXR, finrank_span_singleton hx]
   have hvol : matrixVolume X = ‖x‖ := by
     apply (pow_left_inj₀ (matrixVolume_nonneg X) (norm_nonneg _) two_ne_zero).mp
-    rw [matrixVolume_sq_eq_det_transpose_mul X hX one_ne_zero, det_unique, EuclideanSpace.norm_sq_eq]
+    rw [matrixVolume_sq_eq_det_transpose_mul X hX one_ne_zero, det_unique,
+      EuclideanSpace.norm_sq_eq]
     simp only [X, Matrix.mul_apply, Matrix.transpose_apply, replicateCol_apply, pow_two,
       Real.norm_eq_abs, abs_mul_abs_self]
   have hAngle : principalSineProduct L (toEuclideanLin X).range = Real.sin (L.angle x) := by
@@ -1542,7 +1547,8 @@ theorem exercise_6_74_basis {m r : ℕ} (B C : Matrix (Fin m) (Fin r) ℝ)
       principalCosineProduct M (coordinateSubspace (Set.range I))
   let p := fun I : IndexSequence r m => (B.submatrix I id).det * (C.submatrix I id).det
   let v := matrixVolume B * matrixVolume C
-  have hv : 0 < v := mul_pos (matrixVolume_pos_of_fullColumn hB hr) (matrixVolume_pos_of_fullColumn hC hr)
+  have hv : 0 < v :=
+    mul_pos (matrixVolume_pos_of_fullColumn hB hr) (matrixVolume_pos_of_fullColumn hC hr)
   have hL : principalCosineProduct L M = |∑ I, p I| / v := by
     apply (eq_div_iff hv.ne').mpr
     have hd := theorem_6_12 B C hB hC hr
@@ -1698,7 +1704,8 @@ and orthogonal coordinate kernels. Their weights are products of the
 squared principal cosines for the two coordinate subspaces. -/
 theorem exercise_6_76 {m n r : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
     (hA : A.rank = r) (hr : r ≠ 0) :
-    let B := fun (I : IndexSequence r m) (J : IndexSequence r n) => Chapter03.basicInverse A.pinv J I
+    let B := fun (I : IndexSequence r m) (J : IndexSequence r n) =>
+      Chapter03.basicInverse A.pinv J I
     (∀ (I : IndexSequence r m) (J : IndexSequence r n), IsUnit (A.submatrix I J) →
       (toEuclideanLin (B I J)).range = coordinateSubspace (Set.range I) ∧
         (toEuclideanLin (B I J)).ker = (coordinateSubspace (Set.range J))ᗮ) ∧
@@ -1828,7 +1835,8 @@ theorem volume_adjoin_vector_principalAngle_of_positiveRank {m n : ℕ}
   change kVolume (B.rank + 1) A = matrixVolume B * ‖x‖ * Real.sin (L.angle x)
   by_cases hxL : x ∈ L
   · have hr : A.rank = B.rank := by
-      rw [← finrank_range_toEuclideanLin, hR, sup_eq_left.mpr ((Submodule.span_singleton_le_iff_mem x L).mpr hxL)]
+      rw [← finrank_range_toEuclideanLin, hR,
+        sup_eq_left.mpr ((Submodule.span_singleton_le_iff_mem x L).mpr hxL)]
       exact finrank_range_toEuclideanLin B
     simp [kVolume, hr, L.angle_of_mem hx hxL]
   · have hr : A.rank = B.rank + 1 := by
@@ -1840,14 +1848,17 @@ theorem volume_adjoin_vector_principalAngle_of_positiveRank {m n : ℕ}
       exact hspan
     have hvol : matrixVolume X = ‖x‖ := by
       apply (pow_left_inj₀ (matrixVolume_nonneg X) (norm_nonneg _) two_ne_zero).mp
-      rw [matrixVolume_sq_eq_det_transpose_mul X hX one_ne_zero, det_unique, EuclideanSpace.norm_sq_eq]
+      rw [matrixVolume_sq_eq_det_transpose_mul X hX one_ne_zero, det_unique,
+        EuclideanSpace.norm_sq_eq]
       simp only [X, Matrix.mul_apply, Matrix.transpose_apply, replicateCol_apply, pow_two,
         Real.norm_eq_abs, abs_mul_abs_self]
     have hAngle : principalSineProduct L (toEuclideanLin X).range = Real.sin (L.angle x) := by
       unfold principalSineProduct
       rw [show finrank ℝ L = B.rank from finrank_range_toEuclideanLin B,
-        finrank_range_toEuclideanLin, hX, min_eq_right (Nat.pos_of_ne_zero hB), Finset.prod_range_one,
+        finrank_range_toEuclideanLin, hX, min_eq_right (Nat.pos_of_ne_zero hB),
+        Finset.prod_range_one,
         principalAngle, hXR, L.principalAngle_span_singleton_zero hx]
-    rw [kVolume_eq_matrixVolume A hr (by omega), theorem_6_11 B X rfl hX hB one_ne_zero hr, hvol, hAngle]
+    rw [kVolume_eq_matrixVolume A hr (by omega), theorem_6_11 B X rfl hX hB one_ne_zero hr, hvol,
+      hAngle]
 
 end BenIsraelGreville.Chapter06

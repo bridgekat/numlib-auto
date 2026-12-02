@@ -218,7 +218,8 @@ theorem streamFunction_regularLevelParametrization {ψ : V → ℝ} {x : V}
     fun t ht => (hgood t (Ioo_subset_Icc_self ht)).2.2.2
   have hlevel (t : ℝ) (ht : t ∈ Ioo (-τ) τ) : ψ (c t) = ψ x := by
     have hz : ∀ r ∈ Ioo (-τ) τ, HasDerivAt (ψ ∘ c) 0 r := fun r hr =>
-      deriv_reducedAlongStreamline (f := fun _ => 0) hstream hr (hgood r (Ioo_subset_Icc_self hr)).2.1
+      deriv_reducedAlongStreamline (f :=
+        fun _ => 0) hstream hr (hgood r (Ioo_subset_Icc_self hr)).2.1
         (streamFunctionWind_tangent ψ (c r))
     have he := isOpen_Ioo.is_const_of_deriv_eq_zero (convex_Ioo _ _).isPreconnected
       (fun r hr => (hz r hr).differentiableAt.differentiableWithinAt)

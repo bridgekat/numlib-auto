@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularVelocityApproxima
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.PressureApproximation
 
 /-!
-# Elman, Silvester and Wathen, Chapter 8: First-order error of the stable rectangular Stokes discretization
+# Elman, Silvester and Wathen, Chapter 8: First-order error of the stable rectangular Stokes pair
 
 This module accompanies Chapter 8 of [elman2014finite]. With a discrete stability lower bound, the
 physical ideally stabilized Stokes projection has a first-order velocity and pressure error on
@@ -26,8 +26,8 @@ noncomputable section
 local notation "V" => FlowSpace 2
 
 set_option maxHeartbeats 10000000 in
-set_option synthInstance.maxHeartbeats 220000 in
 -- The gauged coarse pressure and fine velocity inhabit different conforming subspaces.
+set_option synthInstance.maxHeartbeats 220000 in
 /-- With a discrete stability lower bound, the physical ideally
 stabilized Stokes projection has a first-order velocity and pressure
 error on fitted rectangular four-cell macroelements. -/

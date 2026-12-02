@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.EnclosedTaylorHoodLiftRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.NaturalOutletTaylorHoodRate
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: The rectangular Taylor–Hood estimate in the physical pressure gauge
+# Elman, Silvester and Wathen, Chapter 3: Rectangular Taylor–Hood estimate in the pressure gauge
 
 This module accompanies Chapter 3 of [elman2014finite]. The physical homogeneous test spaces for
 Stokes flow with prescribed velocity on the essential frontier. The enclosed pressure has mean zero.

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavityConductiveEnergy
 
 /-!
-# Elman, Silvester and Wathen, Chapter 11: Energy stability about steady states in a rectangular cavity
+# Elman, Silvester and Wathen, Chapter 11: Energy stability about steady states in a cavity
 
 This module accompanies Chapter 11 of [elman2014finite]. The weak momentum and heat equations for a
 perturbation from a steady cavity state with the same thermal and no-slip velocity data.

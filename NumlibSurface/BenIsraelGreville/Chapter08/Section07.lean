@@ -1903,7 +1903,8 @@ private theorem passageSurvivalEvent_joint (h : IsFiniteMarkovChain μ P X)
   have hK := killedTransition_nonneg h.stochastic j
   induction n generalizing b with
   | zero =>
-    simpa [passageSurvivalEvent, transitionProbability] using finiteMarkovChain_nStep_joint h t 0 i b
+    simpa [passageSurvivalEvent, transitionProbability]
+      using finiteMarkovChain_nStep_joint h t 0 i b
   | succ n ih =>
     rw [passageSurvivalEvent_succ, pow_succ]
     change μ ((passageSurvivalEvent X t i j n ∩ {ω | X (t + n + 1) ω ≠ j}) ∩
@@ -2120,7 +2121,8 @@ private theorem summable_firstPassageProbability (hP : IsStochasticMatrix P) (i 
 theorem eventualPassageProbability_le_one (hP : IsStochasticMatrix P) (i j : s) :
     eventualPassageProbability P i j ≤ 1 := by
   rw [eventualPassageProbability, ← ENNReal.ofReal_tsum_of_nonneg
-    (fun n => firstPassageProbability_nonneg hP i j (n + 1)) (summable_firstPassageProbability hP i j),
+    (fun n => firstPassageProbability_nonneg hP i j (n + 1))
+      (summable_firstPassageProbability hP i j),
     ← ENNReal.ofReal_one]
   apply ENNReal.ofReal_le_ofReal
   apply Real.tsum_le_of_sum_range_le (fun n => firstPassageProbability_nonneg hP i j (n + 1))
@@ -2198,8 +2200,10 @@ theorem exercise_8_22a (hP : IsStochasticMatrix P) (i : s) :
   · intro hu he
     have hprod :
         F * (∑' n, u n) = ∑' n, u (n + 1) := by
-      have hf' : Summable (fun n => ‖f n‖) := by simpa only [Real.norm_eq_abs, abs_of_nonneg, hf0] using hf
-      have hu' : Summable (fun n => ‖u n‖) := by simpa only [Real.norm_eq_abs, abs_of_nonneg, hu0] using hu
+      have hf' : Summable (fun n => ‖f n‖) := by
+        simpa only [Real.norm_eq_abs, abs_of_nonneg, hf0] using hf
+      have hu' : Summable (fun n => ‖u n‖) := by
+        simpa only [Real.norm_eq_abs, abs_of_nonneg, hu0] using hu
       simpa only [← hrenewal] using tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm hf' hu'
     have hhead := hu.tsum_eq_zero_add
     rw [he, one_mul] at hprod
@@ -2247,7 +2251,8 @@ theorem exercise_8_23_recurrence (hP : IsStochasticMatrix P) {i j : s}
     simpa [← mul_assoc, inv_mul_cancel₀ hc.ne'] using hscaled.mul_left c⁻¹
   have htrans : IsTransientState P i ↔ IsTransientState P j :=
     ⟨htransfer i j hij, htransfer j i hij.symm⟩
-  exact ⟨by simpa only [IsTransientState, not_iff_not] using htrans, htrans, statePeriod_eq_of_communicates hP hij⟩
+  exact ⟨by simpa only [IsTransientState, not_iff_not]
+    using htrans, htrans, statePeriod_eq_of_communicates hP hij⟩
 
 end RenewalSummability
 
@@ -2313,7 +2318,8 @@ theorem IsClosedCommunicatingClass.irreducible_restrictTransition [Fintype S]
 
 omit [Fintype s] in
 private theorem restrictTransition_killedTransition (P : Matrix s s ℝ) (S : Set s) (j : S) :
-    restrictTransition (killedTransition P j.val) S = killedTransition (restrictTransition P S) j := by
+    restrictTransition (killedTransition P j.val) S =
+      killedTransition (restrictTransition P S) j := by
   ext a b
   simp [killedTransition, Subtype.ext_iff]
 
@@ -2825,11 +2831,13 @@ in the matrix sense, which includes a singleton having zero self-transition. -/
 theorem exercise_8_19 (hP : IsStochasticMatrix P) :
     ∃ (n k : ℕ) (C : Fin n → Set s) (e : (Σ a, C a) ≃ s),
       k ≤ n ∧ (∀ a i, e ⟨a, i⟩ = i.val) ∧
-      (∀ a, (C a).Nonempty ∧ ¬ BenIsraelGreville.Chapter00.isReducible (restrictTransition P (C a))) ∧
+      (∀ a, (C a).Nonempty ∧
+      ¬ BenIsraelGreville.Chapter00.isReducible (restrictTransition P (C a))) ∧
       (∀ a, IsClosedCommunicatingClass P (C a) ↔ k ≤ a.val) ∧
       (∀ S, IsClosedCommunicatingClass P S → ∃ a, S = C a) ∧
       (∀ (a : Fin n) [Fintype (C a)], k ≤ a.val →
-        IsStochasticMatrix (restrictTransition P (C a)) ∧ IsIrreducibleChain (restrictTransition P (C a))) ∧
+        IsStochasticMatrix (restrictTransition P (C a)) ∧
+        IsIrreducibleChain (restrictTransition P (C a))) ∧
       (∀ (a b : Fin n) (i : C a) (j : C b), b < a ∨ (k ≤ a.val ∧ a ≠ b) →
         P.submatrix e e ⟨a, i⟩ ⟨b, j⟩ = 0) := by
   classical
@@ -2958,7 +2966,8 @@ private theorem absorbing_fromBlocks_pow {r t : Type*} [Fintype r] [DecidableEq 
     (Matrix.fromBlocks (1 : Matrix r r ℝ) 0 R K) ^ n =
       Matrix.fromBlocks (1 : Matrix r r ℝ) 0 ((∑ a ∈ Finset.range n, K ^ a) * R) (K ^ n) := by
   induction n with
-  | zero => simp only [pow_zero, Finset.range_zero, Finset.sum_empty, Matrix.zero_mul, Matrix.fromBlocks_one]
+  | zero => simp only [pow_zero, Finset.range_zero, Finset.sum_empty, Matrix.zero_mul,
+    Matrix.fromBlocks_one]
   | succ n ih =>
     conv_lhs => rw [pow_succ, ih, Matrix.fromBlocks_multiply]
     simp only [Matrix.mul_one, Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add,
@@ -3072,7 +3081,8 @@ private theorem groupInverse_absorbing_fromBlocks {r t : Type*} [Fintype r] [Dec
     [Fintype t] [DecidableEq t] (R : Matrix t r ℝ) (K : Matrix t t ℝ)
     (hK : K.complexSpectralRadius < 1) :
     IsGroupInverse (1 - Matrix.fromBlocks (1 : Matrix r r ℝ) 0 R K)
-      (Matrix.fromBlocks (0 : Matrix r r ℝ) 0 (-(((1 - K)⁻¹ : Matrix t t ℝ) ^ 2 * R)) (1 - K)⁻¹) := by
+      (Matrix.fromBlocks (0 : Matrix r r ℝ) 0 (-(((1 - K)⁻¹ : Matrix t t ℝ) ^ 2 * R))
+        (1 - K)⁻¹) := by
   let B := 1 - K
   let U := B⁻¹
   let Q := Matrix.fromBlocks (0 : Matrix r r ℝ) 0 (-R) B
@@ -3213,7 +3223,6 @@ private theorem stationaryProjection_range_finrank_ergodic [Nonempty s]
   rw [hr]
   exact finrank_span_singleton (K := ℝ) (one_ne_zero : (1 : s → ℝ) ≠ 0)
 
-set_option maxHeartbeats 700000 in
 /-- **Exercise 27(a–c)** of [benIsrael2003generalized], Chapter 8. The range
 and kernel of the stationary projection give a basis with diagonal blocks
 I and K, where 1 is outside the complex spectrum of K. The identity block
@@ -3255,7 +3264,8 @@ theorem exercise_8_27abc (hP : IsStochasticMatrix P) :
     rw [← hy]
     change P *ᵥ (stationaryProjection P hP *ᵥ y) = stationaryProjection P hP *ᵥ y
     rw [Matrix.mulVec_mulVec, (stationaryProjection_spec hP).2.1]
-  let LT := L.restrict (p := T) (q := T) (fun {x} (hx : E x = 0) => show E (L x) = 0 from (hEL x).trans hx)
+  let LT := L.restrict (p := T) (q :=
+    T) (fun {x} (hx : E x = 0) => show E (L x) = 0 from (hEL x).trans hx)
   let K := LinearMap.toMatrix bT bT LT
   have hK' (j : Fin t) : L (b (Sum.inr j)) = (LT (bT j)).val := by
     rw [hbR]
@@ -3264,7 +3274,10 @@ theorem exercise_8_27abc (hP : IsStochasticMatrix P) :
     ext i j
     rcases j with j | j
     · have hj : L (b (Sum.inl j)) = b (Sum.inl j) := by rw [hbL]; exact hLF (bF j)
-      cases i <;> simp [LinearMap.toMatrix_apply, hj, Matrix.one_apply, Finsupp.single_apply, eq_comm]
+      rw [LinearMap.toMatrix_apply, hj, Module.Basis.repr_self, Finsupp.single_apply]
+      rcases i with i | i
+      · simp only [Matrix.fromBlocks_apply₁₁, Matrix.one_apply, Sum.inl.injEq, eq_comm (a := j)]
+      · simp only [Matrix.fromBlocks_apply₂₁, Matrix.zero_apply, reduceCtorEq, ite_false]
     · rw [LinearMap.toMatrix_apply, hK']
       have hq : q.symm (LT (bT j)).val = (0, LT (bT j)) :=
         Submodule.prodEquivOfIsCompl_symm_apply_right F T hFT _

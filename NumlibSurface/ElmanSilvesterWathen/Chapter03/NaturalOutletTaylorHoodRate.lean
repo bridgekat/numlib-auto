@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.OpenNaturalOutletFlux
 import Numlib.Analysis.Sobolev.Boundary.Lipschitz.MeasureSupport
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Fitted Taylor–Hood convergence with a local natural outlet patch
+# Elman, Silvester and Wathen, Chapter 3: Taylor–Hood convergence with a natural outlet patch
 
 This module accompanies Chapter 3 of [elman2014finite]. on a bounded connected planar Lipschitz
 domain with a fixed natural outlet patch of positive outward flux. The fitted Taylor–Hood solution

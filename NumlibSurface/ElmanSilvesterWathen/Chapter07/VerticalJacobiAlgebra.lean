@@ -23,7 +23,8 @@ theorem verticalQ1JacobiRadicand_bound {p c : ℝ} (hp : 0 ≤ p) (hp₁ : p ≤
   have hd : 0 < 4 - c := by linarith
   have hx₀ : 1 / 5 ≤ x := (le_div_iff₀ hd).mpr (by linarith)
   have hx₁ : x ≤ 1 := (div_le_iff₀ hd).mpr (by linarith)
-  have hp₂ : p ^ 2 ≤ 1 := by nlinarith only [mul_nonneg (sub_nonneg.mpr hp₁) (add_nonneg hp zero_le_one)]
+  have hp₂ : p ^ 2 ≤ 1 := by
+    nlinarith only [mul_nonneg (sub_nonneg.mpr hp₁) (add_nonneg hp zero_le_one)]
   let f := (9 / 4 - p ^ 2) * x ^ 2 - (3 / 2) * x + 1 / 4
   have hEq : verticalJacobiRadicand p c / (4 - c) ^ 2 = f := by
     dsimp only [verticalJacobiRadicand, f, x]
@@ -62,7 +63,8 @@ theorem verticalQ1JacobiRadicand_bound_high {p : ℝ} (hp : 0 ≤ p) (hp₁ : p 
   have hs : 78 / 101 ≤ p ^ 2 := by
     have hp' := (sq_le_sq₀ (Real.sqrt_nonneg _) hp).mpr h
     rwa [Real.sq_sqrt (by norm_num)] at hp'
-  have hp₂ : p ^ 2 ≤ 1 := by nlinarith only [mul_nonneg (sub_nonneg.mpr hp₁) (add_nonneg hp zero_le_one)]
+  have hp₂ : p ^ 2 ≤ 1 := by
+    nlinarith only [mul_nonneg (sub_nonneg.mpr hp₁) (add_nonneg hp zero_le_one)]
   exact max_le (by linarith only [hs]) (by linarith only [hp₂])
 
 end ElmanSilvesterWathen.Chapter07

@@ -21,7 +21,7 @@ noncomputable section
 local notation "V" => FlowSpace 2
 local notation "H[" Ω "]" => SobolevEuclidean 2 1 2 Ω
 
-variable {Ω : Opens V} {I : Type*} [Fintype I] (M : PoissonRectangleQ1Mesh Ω I)
+variable {Ω : Opens V} {I : Type*} [Finite I] (M : PoissonRectangleQ1Mesh Ω I)
   (R : PoissonRectangleSideRefinement M)
 
 /-- A side at the selected node contributes at least half its length
@@ -30,7 +30,8 @@ theorem poissonRectangleInterfaceHatIntegral_ge_half_side
     (F : Finset (I × Fin 4)) (a : M.Vertex) (e : I × Fin 4) (he : e ∈ F)
     (ha : (poissonRectangleSideEndpoints M e).1 = a.val ∨
       (poissonRectangleSideEndpoints M e).2 = a.val) :
-    (poissonRectangleSideMeasure M e).real univ / 2 ≤ poissonRectangleInterfaceHatIntegral M R F a := by
+    (poissonRectangleSideMeasure M e).real univ / 2 ≤
+      poissonRectangleInterfaceHatIntegral M R F a := by
   classical
   let h (g : I × Fin 4) := ∫ x, poissonRectangleSideTrace M R g
     (poissonRectangleQ1VertexHat M a : H[Ω]) x ∂poissonRectangleSideMeasure M g
@@ -79,7 +80,8 @@ theorem poissonRectangleInterfaceCorrection_integral
     rw [hs]
     change (∫ x, poissonRectangleSideTrace M R e (M.q1Interp ((d / L) • v)) x
       ∂poissonRectangleSideMeasure M e) =
-      (d / L) * ∫ x, poissonRectangleSideTrace M R e (M.q1Interp v) x ∂poissonRectangleSideMeasure M e
+      (d / L) * ∫ x,
+      poissonRectangleSideTrace M R e (M.q1Interp v) x ∂poissonRectangleSideMeasure M e
     rw [poissonRectangle_q1Interp_side_integral, poissonRectangle_q1Interp_side_integral]
     dsimp only [Pi.smul_apply, smul_eq_mul]
     ring

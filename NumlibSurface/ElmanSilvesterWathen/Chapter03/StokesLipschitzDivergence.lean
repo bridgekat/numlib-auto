@@ -7,7 +7,7 @@ import Numlib.Analysis.Sobolev.Boundary.Lipschitz.Atlas
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesDivergenceCover
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: The enclosed Stokes inf–sup condition on bounded Lipschitz domains
+# Elman, Silvester and Wathen, Chapter 3: Enclosed Stokes inf–sup condition on Lipschitz domains
 
 The same physical divergence lift gives equation (3.28) in dimension two, dimension three, and every
 higher finite Euclidean dimension. This material accompanies Chapter 3 of [elman2014finite].

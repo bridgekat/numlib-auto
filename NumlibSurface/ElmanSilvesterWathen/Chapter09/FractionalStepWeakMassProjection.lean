@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.FractionalStepDiscreteProjec
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.FractionalStepWeakNeumann
 
 /-!
-# Elman, Silvester and Wathen, Chapter 9: Spatial stability of the mass correction for a conforming pressure
+# Elman, Silvester and Wathen, Chapter 9: Spatial stability of the mass correction
 
 This module accompanies Chapter 9 of [elman2014finite]. A conforming pressure couples to velocities
 by the physical mass pairing of its weak gradient.

@@ -960,7 +960,6 @@ theorem exercise_22 (eqs : List (Matrix p q ℂ × Matrix p r ℂ)) :
   · intro hc X
     exact (he X).trans (and_iff_right hc)
 
-set_option maxHeartbeats 800000 in
 private theorem commonSolution_projection_step (A : Matrix p q ℂ)
     (L : Submodule ℂ (EuclideanSpace ℂ q)) :
     let F := orthogonalProjector L
@@ -1146,7 +1145,6 @@ private theorem rowAdjointSpan_eq_span_range (rows : List (Matrix (Fin 1) q ℂ)
   · rintro ⟨i, rfl⟩
     exact ⟨rows.get i, List.get_mem _ _, rfl⟩
 
-set_option maxHeartbeats 800000 in
 private theorem simultaneousKernel_rows
     (rows : List (Matrix (Fin 1) q ℂ)) :
     simultaneousKernel (rows.map (fun A => (A, (0 : Matrix (Fin 1) (Fin 1) ℂ)))) =
@@ -1173,10 +1171,10 @@ private theorem simultaneousKernel_rows
       have hm : (A, (0 : Matrix (Fin 1) (Fin 1) ℂ)) ∈
           rows.map (fun A => (A, (0 : Matrix (Fin 1) (Fin 1) ℂ))) :=
         List.mem_map.mpr ⟨A, hA, rfl⟩
-      exact (hzero A).mp (hz _ hm)
-    exact Submodule.span_induction (p := fun z _ => ⟪z, x⟫_ℂ = 0) hg (by simp)
-      (fun u v _ _ hu hv => by simp [inner_add_left, hu, hv])
-      (fun c v _ h => by simp [inner_smul_left, h]) hy
+      exact (hzero A).mp (hz (A, 0) hm)
+    have hle : rowAdjointSpan rows ≤ (ℂ ∙ x)ᗮ := Submodule.span_le.mpr fun z h =>
+      Submodule.mem_orthogonal_singleton_iff_inner_left.mpr (hg z h)
+    exact Submodule.mem_orthogonal_singleton_iff_inner_left.mp (hle hy)
   · intro hz pair hp
     obtain ⟨A, hA, rfl⟩ := List.mem_map.mp hp
     exact (hzero A).mpr (hz _ (Submodule.subset_span ⟨A, hA, rfl⟩))

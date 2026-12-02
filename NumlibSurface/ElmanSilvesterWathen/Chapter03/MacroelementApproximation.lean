@@ -74,10 +74,11 @@ private theorem reference_cell_sum {l r : E → K}
       Fintype.sum_equiv iso.cells _ _ (fun _ => rfl)
     _ = _ := by rw [Finset.univ_eq_attach, Finset.sum_attach]
 
-omit [Fintype I] [Fintype J] in
+omit [Fintype I] [Fintype J] [Fintype K] [Fintype E] in
 /-- A single coercivity constant works for the physical macroelements
 with a fixed connected reference incidence, independent of their areas. -/
-theorem exists_stokesRectangleMacroelement_reference_coercivity [Nonempty K] (l r : E → K)
+theorem exists_stokesRectangleMacroelement_reference_coercivity [Finite K] [Finite E]
+    [Nonempty K] (l r : E → K)
     (hconn : ∀ i j : K, Relation.EqvGen (fun i j => ∃ e : E, l e = i ∧ r e = j) i j) :
     ∃ γ > (0 : ℝ),
       ∀ {Ω : Opens V} {I J : Type*} [Fintype I] [Fintype J]
@@ -91,6 +92,8 @@ theorem exists_stokesRectangleMacroelement_reference_coercivity [Nonempty K] (l 
           ((M.cells i).width * (M.cells i).height) * p i ^ 2) ≤
             stokesRectangleMacroelementMeanArea A j *
               ∑ e : ↥(A.internal j), stokesRectanglePZeroJump A p j e ^ 2 := by
+  let _ := Fintype.ofFinite K
+  let _ := Fintype.ofFinite E
   obtain ⟨γ, hγ, hc⟩ := lemma_3_12 l r hconn
   refine ⟨γ, hγ, ?_⟩
   intro Ω I J _ _ M R A j iso p hp
@@ -174,8 +177,9 @@ def stokesRectangleMacroelementPressureSpace : Submodule ℝ P :=
        map_add' := fun _ _ => rfl
        map_smul' := fun _ _ => rfl } : (J → ℝ) →ₗ[ℝ] I → ℝ))
 
+omit [Fintype J] in
 /-- The macroelement-constant space is finite dimensional. -/
-instance stokesRectangleMacroelementPressureSpace_finiteDimensional :
+instance stokesRectangleMacroelementPressureSpace_finiteDimensional [Finite J] :
     FiniteDimensional ℝ (stokesRectangleMacroelementPressureSpace A) := by
   unfold stokesRectangleMacroelementPressureSpace
   infer_instance
@@ -187,7 +191,8 @@ def stokesRectangleMacroelementProjection : P →L[ℝ] P :=
 omit [Fintype J] in
 /-- Macroelement constants form a subspace of the fine-cell pressure space. -/
 theorem stokesRectangleMacroelementPressureSpace_le :
-    stokesRectangleMacroelementPressureSpace A ≤ LinearMap.range (stokesRectanglePZeroExpansion M) := by
+    stokesRectangleMacroelementPressureSpace A ≤
+      LinearMap.range (stokesRectanglePZeroExpansion M) := by
   rintro _ ⟨c, rfl⟩
   exact ⟨c ∘ A.owner, rfl⟩
 
@@ -327,7 +332,8 @@ theorem stokesRectanglePZeroExpansion_ae_cell (p : I → ℝ) (i : I) :
   have hμ : μ[T] ≤ μ[Ω] := Measure.restrict_mono (M.cell_le i) le_rfl
   have hshape (j : I) : ((p j • stokesRectanglePressureBasis M j : P) : V → ℝ) =ᵐ[μ[T]]
       fun x => p j * ((M.cells j).cell : Set V).indicator (fun _ => (1 : ℝ)) x := by
-    refine ((Lp.coeFn_smul (p j) (stokesRectanglePressureBasis M j)).filter_mono (ae_mono hμ)).trans ?_
+    refine ((Lp.coeFn_smul (p j) (stokesRectanglePressureBasis M j)).filter_mono
+      (ae_mono hμ)).trans ?_
     exact ((stokesRectanglePressureBasis_ae M j).filter_mono (ae_mono hμ)).mono fun x hx =>
       congrArg (p j * ·) hx
   rw [stokesRectanglePZeroExpansion_apply]
@@ -398,7 +404,8 @@ theorem exists_stokesRectangleMacroelementProjection_error_le :
     exact hj.symm.mul hj.symm
   have hcell (j : J) : ‖Fcell j‖ ≤ C * h * gradNorm (u j) := by
     let : IsFiniteMeasure μ[T j] := isFiniteMeasure_restrict.mpr
-      (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
+      (Metric.isBounded_closedBall.subset
+        (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
     let f := weakDeriv (u j) 0
     let c := Lp.const 2 μ[T j] (m j)
     have hrep : Fcell j = f - c := by
@@ -422,7 +429,8 @@ theorem exists_stokesRectangleMacroelementProjection_error_le :
   rw [hnorm]
   calc
     _ ≤ ∑ j, (C * h * gradNorm (u j)) ^ 2 := Finset.sum_le_sum fun j _ =>
-      (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (mul_nonneg hC.le hh) (gradNorm_nonneg _))).mpr (hcell j)
+      (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (mul_nonneg hC.le hh) (gradNorm_nonneg _))).mpr
+        (hcell j)
     _ = (C * h) ^ 2 * ∑ j, gradNorm (u j) ^ 2 := by
       simp only [mul_pow, Finset.mul_sum]
     _ = _ := by rw [poissonRectanglePartition_gradNorm_sq_sum G.coarse p]; ring

@@ -715,7 +715,10 @@ theorem quadrilateralJacobian_apply (v : Fin 4 → V) (x : V) (i j : Fin 2) :
   have hs (k : Fin 4) :
       DifferentiableAt ℝ (fun y : V => quadrilateralShape k (WithLp.ofLp y)) x := by
     simp_rw [quadrilateralShape_euclidean]
-    fin_cases k <;> simp <;> fun_prop
+    fin_cases k <;>
+      simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue, neg_add_rev, neg_sub,
+        Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, cons_val_zero, cons_val_one, cons_val] <;>
+      fun_prop
   have hsum :
       fderiv ℝ (fun y : V => ∑ k : Fin 4, v k j * quadrilateralShape k (WithLp.ofLp y)) x =
         ∑ k : Fin 4, v k j • fderiv ℝ
@@ -1314,13 +1317,15 @@ theorem quadrilateralJacobian_sign_of_convex_vertices {v : Fin 4 → V}
   rcases hv with h | h
   · left
     intro x hx
-    have hc (i : Fin 4) : 0 < 1 * (quadrilateralJacobian v (quadrilateralReferenceVertex i)).det := by
+    have hc (i : Fin 4) :
+        0 < 1 * (quadrilateralJacobian v (quadrilateralReferenceVertex i)).det := by
       rw [one_mul, quadrilateralJacobian_det_at_vertex]
       exact div_pos (h i (i + 3) (hne i).1 (hne i).2) (by norm_num)
     simpa only [one_mul] using quadrilateralJacobian_det_pos_of_corners v 1 hc hx
   · right
     intro x hx
-    have hc (i : Fin 4) : 0 < (-1) * (quadrilateralJacobian v (quadrilateralReferenceVertex i)).det := by
+    have hc (i : Fin 4) :
+        0 < (-1) * (quadrilateralJacobian v (quadrilateralReferenceVertex i)).det := by
       rw [neg_mul, one_mul, neg_pos, quadrilateralJacobian_det_at_vertex]
       exact div_neg_of_neg_of_pos (h i (i + 3) (hne i).1 (hne i).2) (by norm_num)
     simpa only [neg_mul, one_mul, neg_pos] using
@@ -1388,7 +1393,8 @@ private theorem orientedEdgeSide_swap (orientation : ℝ) (A B x : V) :
   ring
 
 private theorem orientedEdgeSide_nonneg_of_mem_convexHull {v : Fin 4 → V} {orientation : ℝ}
-    (h : ∀ (i j : Fin 4), j ≠ i → j ≠ i + 1 → 0 < orientedEdgeSide orientation (v i) (v (i + 1)) (v j))
+    (h : ∀ (i j : Fin 4), j ≠ i → j ≠ i + 1 →
+      0 < orientedEdgeSide orientation (v i) (v (i + 1)) (v j))
     {y : V} (hy : y ∈ convexHull ℝ (Set.range v)) (i : Fin 4) :
     0 ≤ orientedEdgeSide orientation (v i) (v (i + 1)) y := by
   let S : Set V := {x | 0 ≤ orientedEdgeSide orientation (v i) (v (i + 1)) x}
@@ -1452,7 +1458,8 @@ private theorem exists_lineMap_of_triangleJacobian_det_eq_zero {A B x : V} (hAB 
 
 private theorem convexHull_subset_quadrilateralCell {v : Fin 4 → V} {orientation : ℝ}
     (hori : orientation ≠ 0)
-    (h : ∀ (i j : Fin 4), j ≠ i → j ≠ i + 1 → 0 < orientedEdgeSide orientation (v i) (v (i + 1)) (v j)) :
+    (h : ∀ (i j : Fin 4), j ≠ i → j ≠ i + 1 →
+      0 < orientedEdgeSide orientation (v i) (v (i + 1)) (v j)) :
     convexHull ℝ (Set.range v) ⊆ quadrilateralCell v := by
   intro y hy
   have hs := orientedEdgeSide_nonneg_of_mem_convexHull h hy
@@ -1573,7 +1580,8 @@ theorem quadrilateralReferenceCoords_apply {v : Fin 4 → V}
 reference cell. -/
 theorem quadrilateralReferenceCoords_leftInvOn {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) :
-    LeftInvOn (quadrilateralReferenceCoords hv) (quadrilateralElementMap v) quadrilateralReferenceCell := by
+    LeftInvOn (quadrilateralReferenceCoords hv)
+      (quadrilateralElementMap v) quadrilateralReferenceCell := by
   intro x hx
   have hy : quadrilateralElementMap v x ∈ quadrilateralCell v := ⟨x, hx, rfl⟩
   rw [quadrilateralReferenceCoords_apply hv hy]
@@ -1585,7 +1593,8 @@ theorem quadrilateralReferenceCoords_leftInvOn {v : Fin 4 → V}
 quadrilateral cell. -/
 theorem quadrilateralReferenceCoords_rightInvOn {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) :
-    RightInvOn (quadrilateralReferenceCoords hv) (quadrilateralElementMap v) (quadrilateralCell v) := by
+    RightInvOn (quadrilateralReferenceCoords hv) (quadrilateralElementMap v)
+      (quadrilateralCell v) := by
   intro y hy
   rw [quadrilateralReferenceCoords_apply hv hy, ← quadrilateralElementHomeomorph_apply hv,
     Homeomorph.apply_symm_apply]
@@ -1615,7 +1624,8 @@ theorem quadrilateralReferenceCoords_hasFDerivWithinAt {v : Fin 4 → V}
   have ht : Filter.Tendsto g (𝓝[quadrilateralCell v] y) (𝓝[univ] (g y)) := by
     simpa only [nhdsWithin_univ] using hg.tendsto
   have hgy : g y = x := quadrilateralReferenceCoords_leftInvOn hv hx
-  have hforward : HasFDerivWithinAt (quadrilateralElementMap v) M.toEuclideanLin.toContinuousLinearMap
+  have hforward :
+    HasFDerivWithinAt (quadrilateralElementMap v) M.toEuclideanLin.toContinuousLinearMap
       univ (g y) := by
     rw [hgy]
     exact (quadrilateralElementJacobian v x).hasFDerivWithinAt
@@ -1727,11 +1737,14 @@ theorem triangleNeumannQuadrature {m r k : ℕ} {w z : Fin m → ℝ}
     let E₁ := ![A, B, C] j
     (∫ x, g x * triangleMappedPolynomial A B C h p x ∂edgeMeasure E₀ E₁) =
       ‖E₁ - E₀‖ / 2 * ∑ a, w a * (g (affineEdgePoint E₀ E₁ (z a)) *
-        (affineEdgePolynomial (referenceTriangleVertex i) (referenceTriangleVertex j) p).eval (z a)) := by
+        (affineEdgePolynomial (referenceTriangleVertex i) (referenceTriangleVertex j) p).eval
+        (z a)) := by
   have hshape (t : ℝ) :
       triangleMappedPolynomial A B C h p (affineEdgePoint (![A, B, C] i) (![A, B, C] j) t) =
-        (affineEdgePolynomial (referenceTriangleVertex i) (referenceTriangleVertex j) p).eval t := by
-    rw [← triangleAffine_referenceTriangleVertex A B C i, ← triangleAffine_referenceTriangleVertex A B C j,
+        (affineEdgePolynomial (referenceTriangleVertex i)
+        (referenceTriangleVertex j) p).eval t := by
+    rw [← triangleAffine_referenceTriangleVertex A B C i,
+      ← triangleAffine_referenceTriangleVertex A B C j,
       ← triangleAffine_affineEdgePoint, affineEdgePolynomial_eval]
     simpa only [Function.comp_apply, evalBasis_basisFun] using congrFun
       (triangleMappedPolynomial_pullback A B C h p) (affineEdgePoint (referenceTriangleVertex i)
@@ -1825,7 +1838,8 @@ noncomputable def quadrilateralMappedPolynomial {v : Fin 4 → V}
 /-- Pulling a mapped quadrilateral polynomial back to reference coordinates recovers the
 defining polynomial. -/
 theorem quadrilateralMappedPolynomial_pullback {v : Fin 4 → V}
-    (hv : IsCyclicStrictConvexQuadrilateral v) (p : P) {x : V} (hx : x ∈ quadrilateralReferenceCell) :
+    (hv : IsCyclicStrictConvexQuadrilateral v) (p : P) {x : V} (hx :
+      x ∈ quadrilateralReferenceCell) :
     quadrilateralMappedPolynomial hv p (quadrilateralElementMap v x) = eval (WithLp.ofLp x) p := by
   rw [quadrilateralMappedPolynomial, Function.comp_apply,
     quadrilateralReferenceCoords_leftInvOn hv hx, evalBasis_basisFun]
@@ -1834,7 +1848,8 @@ theorem quadrilateralMappedPolynomial_pullback {v : Fin 4 → V}
 theorem continuousOn_quadrilateralMappedPolynomial {v : Fin 4 → V}
     (hv : IsCyclicStrictConvexQuadrilateral v) (p : P) :
     ContinuousOn (quadrilateralMappedPolynomial hv p) (quadrilateralCell v) :=
-  (contDiff_evalBasis _ p).continuous.comp_continuousOn (continuousOn_quadrilateralReferenceCoords hv)
+  (contDiff_evalBasis _ p).continuous.comp_continuousOn
+    (continuousOn_quadrilateralReferenceCoords hv)
 
 /-- A tensor Lagrange shape restricts to a univariate polynomial of at most
 its tensor degree along each cyclic edge. -/

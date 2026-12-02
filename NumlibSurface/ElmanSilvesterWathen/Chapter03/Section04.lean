@@ -223,10 +223,8 @@ end MixedForms
 section MixedStability
 
 -- The Sobolev subtype and sum norm make the mixed pair coercions expensive to elaborate.
-set_option synthInstance.maxHeartbeats 200000
 set_option synthInstance.maxSize 4096
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 2000000
 
 variable (Ω)
 local notation "U" => StokesVelocity Ω
@@ -258,6 +256,8 @@ both signs of each vector. -/
 def stokesBStability (X : Submodule ℝ U) (Q : Submodule ℝ P) (γ : ℝ) : Prop :=
   ∀ w : StokesDiscretePair Ω X Q, γ * ‖w‖ ≤ ‖stokesDiscreteMixedForm Ω X Q w‖
 
+set_option maxHeartbeats 400000 in
+-- The dual norm of the mixed form needs the normed structure of the discrete pair space.
 /-- The dual-norm formulation of B-stability gives the normalized test supremum. -/
 theorem stokesBStability_iff_iSup (X : Submodule ℝ U) (Q : Submodule ℝ P) (γ : ℝ) :
     stokesBStability Ω X Q γ ↔ ∀ w : StokesDiscretePair Ω X Q,
@@ -280,6 +280,8 @@ theorem stokesBStabilityConstant_pos {α β M : ℝ} (hα : 0 < α) (hβ : 0 < �
   unfold stokesBStabilityConstant
   positivity
 
+set_option maxHeartbeats 500000 in
+-- The two rows are tested by embedding each Sobolev subspace into the discrete pair space.
 /-- **Lemma 3.2** of [elman2014finite]. Velocity coercivity and discrete pressure
 inf–sup imply B-stability. The bound depends only on these constants and the
 velocity-form continuity constant. -/
@@ -354,6 +356,8 @@ private theorem stokesPairInclusion_norm_le (X : Submodule ℝ U) (Q : Submodule
   change max ‖z.fst‖ ‖z.snd‖ ≤ ‖z.fst‖ + ‖z.snd‖
   exact max_le (le_add_of_nonneg_right (norm_nonneg _)) (le_add_of_nonneg_left (norm_nonneg _))
 
+set_option maxHeartbeats 1500000 in
+-- Galerkin orthogonality identifies discrete pairs with elements of the ambient product space.
 /-- The pointwise quasi-optimal error bound in the proof of Lemma 3.3. Both trial
 velocities use the same discrete lift when comparing the Galerkin solution to an
 arbitrary discrete approximant. Conforming tests give mixed Galerkin orthogonality. -/
@@ -469,6 +473,8 @@ private theorem bijective_of_dual_lower_bound {Y : Type*} [NormedAddCommGroup Y]
     obtain ⟨y, hy⟩ := hsurj (e.symm f)
     exact ⟨y, e.symm.injective hy⟩⟩
 
+set_option maxHeartbeats 1500000 in
+-- The residual identity unfolds the restriction of the mixed form to the discrete pair space.
 /-- B-stability gives unique discrete solvability for a finite-dimensional pair.
 The discrete operator is injective into the dual by stability and surjective by
 equality of dimensions. The load is shifted by the full mixed form of the lift,

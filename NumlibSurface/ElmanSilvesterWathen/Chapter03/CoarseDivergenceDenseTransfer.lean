@@ -45,7 +45,8 @@ theorem stokesRectangle_coarseDivergenceTest_of_dense_transfer
     (p : stokesRectanglePZeroMeanZero M) :
     ∃ v : Xh,
       let p₀ := stokesRectangleMacroelementGaugedProjection A p
-      ‖v‖ ≤ (2 * K * (L + 1)) * ‖p₀‖ ∧ ‖p₀‖ ^ 2 ≤ stokesPressureForm Ω (p₀ : StokesPressure Ω) v := by
+      ‖v‖ ≤ (2 * K * (L + 1)) * ‖p₀‖ ∧ ‖p₀‖ ^ 2 ≤
+        stokesPressureForm Ω (p₀ : StokesPressure Ω) v := by
   let p₀ := stokesRectangleMacroelementGaugedProjection A p
   let q : stokesMeanZeroPressure Ω := ⟨p₀.val, p₀.property.2⟩
   by_cases h0 : p₀ = 0
@@ -91,7 +92,8 @@ theorem stokesRectangle_coarseDivergenceTest_of_dense_transfer
   · rw [norm_smul, show ‖(2 : ℝ)‖ = 2 by norm_num]
     exact (mul_le_mul_of_nonneg_left (hv.trans (mul_le_mul_of_nonneg_left hN hK))
       (by norm_num)).trans_eq (by ring)
-  · change ‖p₀‖ ^ 2 ≤ stokesPressureForm Ω (p₀ : StokesPressure Ω) ((2 : ℝ) • (v : StokesVelocity Ω))
+  · change ‖p₀‖ ^ 2 ≤ stokesPressureForm Ω (p₀ :
+      StokesPressure Ω) ((2 : ℝ) • (v : StokesVelocity Ω))
     rw [map_smul, smul_eq_mul, hvpair]
     change ‖p₀‖ ^ 2 ≤ ℓ u at hpair
     linarith only [hpair, hpairloss]

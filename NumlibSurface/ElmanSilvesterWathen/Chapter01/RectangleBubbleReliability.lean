@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularMixedClement
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleSideOscillation
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Energy-error reliability of the rectangular bubble estimator
+# Elman, Silvester and Wathen, Chapter 1: Reliability of the rectangular bubble estimator
 
 The volume and side comparisons bound the explicit residual estimator by the local corrections and
 physical oscillation terms. Constant side residuals give the form in (1.101). This material

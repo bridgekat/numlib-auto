@@ -299,7 +299,8 @@ private theorem stokesVelocityGradientNorm_add_le (u v : StokesVelocity Ω) :
     stokesVelocityGradientNorm Ω (u + v) ≤
       stokesVelocityGradientNorm Ω u + stokesVelocityGradientNorm Ω v := by
   have h : WithLp.toLp 2 (fun i : Fin d => grad ((u + v) i)) =
-      WithLp.toLp 2 (fun i : Fin d => grad (u i)) + WithLp.toLp 2 (fun i : Fin d => grad (v i)) := by
+      WithLp.toLp 2 (fun i : Fin d => grad (u i)) +
+      WithLp.toLp 2 (fun i : Fin d => grad (v i)) := by
     ext1 i
     exact grad_add (u i) (v i)
   rw [stokesVelocityGradientNorm, h]

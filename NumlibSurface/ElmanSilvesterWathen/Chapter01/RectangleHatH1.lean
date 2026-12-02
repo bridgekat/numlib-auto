@@ -41,12 +41,13 @@ theorem poissonRectanglePartition_H1_sq_sum {Ω : Opens V} {I : Type*} [Fintype 
 /-- Uniform overlap of compactly supported corrections on the cells
 controls the squared norm of their sum in the full (H^1) norm. -/
 theorem poissonRectanglePartition_sum_H1_sq_le
-    {Ω : Opens V} {I K : Type*} [Fintype I] [Fintype K]
+    {Ω : Opens V} {I K : Type*} [Finite I] [Fintype K]
     (M : PoissonRectanglePartition Ω I) (v : K → H[Ω])
     (active : I → Finset K) {N : ℕ} (hcard : ∀ i, (active i).card ≤ N)
     (hzero : ∀ i k, k ∉ active i → restrictRectangleH1 (M.cell_le i) (v k) = 0) :
     ‖∑ k, v k‖ ^ 2 ≤ (N : ℝ) * ∑ k, ‖v k‖ ^ 2 := by
   classical
+  let _ := Fintype.ofFinite I
   let a (i : I) (k : K) := ‖restrictRectangleH1 (M.cell_le i) (v k)‖
   have hl (i : I) : ‖restrictRectangleH1 (M.cell_le i) (∑ k, v k)‖ ^ 2 ≤
       (N : ℝ) * ∑ k, a i k ^ 2 := by
@@ -96,7 +97,8 @@ private theorem rectangle_hat_L2_local_le {Ω : Opens V} {I : Type*}
     have he : T.width * T.height ≤ (1 : ℝ) * 1 := mul_le_mul h₁ h₂ T.height_pos.le zero_le_one
     simpa only [mul_one] using he
   let : IsFiniteMeasure μ[T.cell] := isFiniteMeasure_restrict.mpr
-    (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
+    (Metric.isBounded_closedBall.subset
+      (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
   change ‖f‖ ^ 2 ≤ 1
   rw [← real_inner_self_eq_norm_sq, L2.inner_eq_integral_mul]
   calc
@@ -107,7 +109,8 @@ private theorem rectangle_hat_L2_local_le {Ω : Opens V} {I : Type*}
       rw [← pow_two]
       have hsq := (sq_le_sq₀ (norm_nonneg _) zero_le_one).mpr hx
       simpa only [Real.norm_eq_abs, sq_abs, one_pow] using hsq
-    _ = T.width * T.height := by rw [integral_const, smul_eq_mul, mul_one, poissonRectangle_measureReal_cell]
+    _ = T.width * T.height := by
+      rw [integral_const, smul_eq_mul, mul_one, poissonRectangle_measureReal_cell]
     _ ≤ _ := hsize
 
 set_option maxHeartbeats 1800000 in
@@ -150,7 +153,8 @@ theorem poissonRectangleQ1VertexHat_norm_sq_le
     calc
       _ ≤ ∑ _ ∈ S, (1 : ℝ) := Finset.sum_le_sum fun i _ =>
         rectangle_hat_L2_local_le M a i ((M.size_le_meshSize i).trans hh)
-      _ ≤ _ := by simpa only [Finset.sum_const, nsmul_eq_mul, mul_one] using (show (S.card : ℝ) ≤ 4 by exact_mod_cast hcard)
+      _ ≤ _ := by simpa only [Finset.sum_const, nsmul_eq_mul, mul_one]
+        using (show (S.card : ℝ) ≤ 4 by exact_mod_cast hcard)
   have hnorm : ‖u‖ ^ 2 = ‖weakDeriv u 0‖ ^ 2 + gradNorm u ^ 2 := definition_1_4 u
   rw [hnorm]
   exact add_le_add hL (poissonRectangleQ1VertexHat_gradNorm_sq_le M hρ ha a)

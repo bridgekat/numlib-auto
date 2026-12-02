@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementCellContainment
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementFluxOverlap
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Physical interior interface nodes for conservative transfer
+# Elman, Silvester and Wathen, Chapter 3: Interior interface nodes for conservative transfer
 
 This module accompanies Chapter 3 of [elman2014finite]. The fine incidences across the same
 rectangular macroelement interface have a common normal and orientation.
@@ -29,13 +29,15 @@ variable {Ω : Opens V} {I J : Type*} [Fintype I] [Fintype J]
   {A : StokesRectangleMacroelementPartition (J := J) M R}
   (G : StokesRectangleMacroelementGeometry A)
 
+omit [Fintype J] in
 private theorem side_endpoints_mem_coarse_closures {j k : J} {e : I × Fin 4}
     (he : e ∈ stokesRectangleMacroelementPairSides A j k) :
     let T := G.coarse.cells j
     let S := G.coarse.cells k
     (M.cells e.1).cell ≤ T.cell ∧
       (poissonRectangleSideEndpoints M e).1 ∈ closure (T.cell : Set V) ∩ closure (S.cell : Set V) ∧
-      (poissonRectangleSideEndpoints M e).2 ∈ closure (T.cell : Set V) ∩ closure (S.cell : Set V) := by
+      (poissonRectangleSideEndpoints M e).2 ∈
+      closure (T.cell : Set V) ∩ closure (S.cell : Set V) := by
   obtain ⟨hint, hleft, hright⟩ := (mem_stokesRectangleMacroelementPairSides_iff A j k e).mp he
   let q := poissonRectanglePartner M R e hint
   let T := G.coarse.cells j
@@ -55,6 +57,7 @@ private theorem side_endpoints_mem_coarse_closures {j k : J} {e : I × Fin 4}
   exact ⟨hl, ⟨closure_mono hl ((M.cells e.1).vertex_mem_closure_cell _), h₁⟩,
     ⟨closure_mono hl ((M.cells e.1).vertex_mem_closure_cell _), h₂⟩⟩
 
+omit [Fintype J] in
 include G in
 /-- The fine incidences across the same rectangular macroelement
 interface have a common normal and orientation. -/
@@ -91,7 +94,8 @@ def stokesRectangleInterfaceNode_of_interior_vertex
     intro hm
     have hD : PoissonRectangleEssentialBoundary M R (poissonRectangleDirichletSides M R) := by
       intro f hf
-      simpa only [poissonRectangleDirichletSides, Finset.mem_filter, Finset.mem_univ, true_and] using hf
+      simpa only [poissonRectangleDirichletSides, Finset.mem_filter, Finset.mem_univ, true_and]
+        using hf
     have hB := poissonRectangleEssentialSides_subset_frontier M R
       (poissonRectangleDirichletSides M R) hD hm
     exact Set.disjoint_left.mp (disjoint_frontier_iff_isOpen.mpr Ω.isOpen) hB hz
@@ -106,7 +110,8 @@ def stokesRectangleInterfaceNode_of_interior_vertex
   have hS := S.coords_of_mem_closure n hpair.2
   have hcontact := poissonRectangle_touching_coord_of_fineSide (M.cells e.1) T S e.2
     hcover.1 (G.coarse.pairwise_disjoint (ne_of_lt hjk)) hcover.2.1 hcover.2.2
-  change (if 0 < a then T.coordUpper n = S.coordLower n else T.coordLower n = S.coordUpper n) at hcontact
+  change (if 0 < a then T.coordUpper n = S.coordLower n else T.coordLower n = S.coordUpper n)
+    at hcontact
   have hnPos (ha : 0 < a) : T.coordUpper n = z.val n ∧ S.coordLower n = z.val n := by
     rw [ite_eq_left ha] at hcontact
     exact ⟨by linarith [hT.2, hS.1], by linarith [hT.2, hS.1]⟩
@@ -126,7 +131,8 @@ def stokesRectangleInterfaceNode_of_interior_vertex
     have hfine : ((M.cells q.1).cell : Set V) ⊆ (G.coarse.cells (A.owner q.1)).cell :=
       G.fine_cell_le q.1
     have hd := hcoarse.mono_left hfine
-    apply poissonRectangle_not_disjoint_of_side_endpoint (M.cells q.1) (G.coarse.cells l) q.2 z.val hVq _ _ hd
+    apply poissonRectangle_not_disjoint_of_side_endpoint (M.cells q.1)
+      (G.coarse.cells l) q.2 z.val hVq _ _ hd
     · rwa [hnq]
     · rwa [hnq]
   intro j' k' hjk' f hf hn hVf
@@ -204,7 +210,8 @@ the nodes needed by the conservative velocity transfer. -/
 def stokesRectangleMacroelementNodes_of_connectivity
     (h : StokesRectangleMacroelementConnectivity G) : StokesRectangleMacroelementNodes A :=
   fun p => by
-    have hp : p.val.1 < p.val.2 ∧ (stokesRectangleMacroelementPairSides A p.val.1 p.val.2).Nonempty :=
+    have hp : p.val.1 < p.val.2 ∧
+        (stokesRectangleMacroelementPairSides A p.val.1 p.val.2).Nonempty :=
       (Finset.mem_filter.mp p.property).2
     let a := (h p.val.1 p.val.2 hp.1 hp.2).choose
     have ha := (h p.val.1 p.val.2 hp.1 hp.2).choose_spec

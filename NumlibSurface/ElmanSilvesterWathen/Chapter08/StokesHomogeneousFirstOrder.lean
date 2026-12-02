@@ -55,9 +55,9 @@ theorem stokesRectangleQ1VelocityInterpolant_component_mem_of_zero {Ω : Opens V
   rw [M.q1Interp_trace_eq_of_agree tr S he,
     show M.q1Interp 0 = 0 from M.q1InterpLinear.map_zero, map_zero]
 
-set_option maxHeartbeats 12500000 in
-set_option synthInstance.maxHeartbeats 210000 in
+set_option maxHeartbeats 800000 in
 -- The weak equations and the error norm involve three different Sobolev product spaces.
+set_option synthInstance.maxHeartbeats 210000 in
 /-- **Theorem 3.11**, for bounded, enclosed flow on a fitted rectangular
 family with four-cell macroelements. The geometric interior-node
 condition supplies the pressure tests. The continuous divergence bound
@@ -106,9 +106,10 @@ theorem theorem_3_11_enclosed
   let nodes (n : ℕ) := stokesRectangleMacroelementNodes_of_connectivity (G n) (conn n)
   have hSides (n : ℕ) : (M n).essentialSides (poissonRectangleDirichletSides (M n) (R n)) ⊆
       frontier (Ω : Set V) := by
-    apply poissonRectangleEssentialSides_subset_frontier
+    refine poissonRectangleEssentialSides_subset_frontier (M n) (R n) _ ?_
     intro e he
-    simpa only [poissonRectangleDirichletSides, Finset.mem_filter, Finset.mem_univ, true_and] using he
+    simpa only [poissonRectangleDirichletSides, Finset.mem_filter, Finset.mem_univ, true_and]
+      using he
   have hSmooth : ∀ v ∈ D, ∃ g : Fin 2 → V → ℝ,
       (∀ a, ContDiff ℝ 1 (g a)) ∧ (∀ a, fn ((v : StokesVelocity Ω) a) =ᵐ[
         volume.restrict (Ω : Set V)] g a) ∧

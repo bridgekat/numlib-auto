@@ -5,6 +5,7 @@ of nonempty compact convex subsets of finite-dimensional real normed
 spaces. The dependency chain uses the cubical Sperner lemma and a
 homeomorphism to the cube in the dimension of the affine span.
 The upstream license and file-level provenance accompany the sources.
+The formatting and some tactic scripts differ from upstream, to satisfy the linters of this project.
 [Upstream revision](https://github.com/harfe/fixed-point-theorems-lean4/tree/93a3eed3364281a9dbf9652bb52356a8db65057c)
 
 The proofs of the cubical Sperner lemma are in `Numlib.ThirdParty.FixedPoint.CubicalSperner`

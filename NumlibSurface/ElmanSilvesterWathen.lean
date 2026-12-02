@@ -440,7 +440,7 @@ supporting results. Computed tables, figures, and performance experiments are ou
 
 | Source | Module | Subject |
 |---|---|---|
-| Introduction | `Introduction`, `PotentialFlow` | Incompressibility, stress and velocity potential |
+| Introduction | `Introduction`, `PotentialFlow` | Incompressibility, stress, potential |
 | §1.1 Reference problems | `Chapter01.Section01` | Poisson problems and exact solutions |
 | §1.2 Weak formulation | `Chapter01.Section02` | Green’s identity and traces |
 | §1.3 The Galerkin finite element method | `Chapter01.Section03` | Conforming polynomial spaces |
@@ -450,12 +450,12 @@ supporting results. Computed tables, figures, and performance experiments are ou
 | §2.1 The conjugate gradient method | `Chapter02.Section01` | CG recurrence and convergence |
 | §2.2 Preconditioning | `Chapter02.Section02` | PCG, splittings and incomplete Cholesky |
 | §2.3 Singular systems are not a problem | `Chapter02.Section03` | Compatible singular systems |
-| §2.4 The Lanczos and minimum residual methods | `Chapter02.Section04` | Lanczos and residual minimization |
+| §2.4 The Lanczos and minimum residual methods | `Chapter02.Section04` | Lanczos, MINRES |
 | §2.5 Multigrid | `Chapter02.Section05` | Galerkin transfers and cycle estimates |
 | §3.1 Reference problems | `Chapter03.Section01` | Strong equations and reference flows |
 | §3.2 Weak formulation | `Chapter03.Section02` | Weak mixed formulation and gauges |
-| §3.3 Approximation using mixed finite elements | `Chapter03.Section03` | Velocity and pressure spaces |
-| §3.4 Theory of errors | `Chapter03.Section04` | Mixed stability, approximation and residual error |
+| §3.3 Approximation using mixed finite elements | `Chapter03.Section03` | Mixed spaces |
+| §3.4 Theory of errors | `Chapter03.Section04` | Stability, approximation, residual error |
 | §3.5 Matrix properties | `Chapter03.Section05` | Schur complements and pressure mass |
 | §4.1 The preconditioned MINRES method | `Chapter04.Section01` | Weighted MINRES and Uzawa |
 | §4.2 Preconditioning | `Chapter04.Section02` | Stokes Schur preconditioning |
@@ -463,27 +463,27 @@ supporting results. Computed tables, figures, and performance experiments are ou
 | §5.2 Optimization, discretization | `Chapter05.Section02` | Discrete optimality systems |
 | §5.3 Preconditioning | `Chapter05.Section03` | Block preconditioning |
 | §6.1 Reference problems | `Chapter06.Section01` | Scaled equations and layers |
-| §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Weak forms and convection |
-| §6.3 Approximation by finite elements | `Chapter06.Section03` | Streamline and bubble stabilization |
+| §6.2 Weak formulation and the convection term | `Chapter06.Section02` | Weak forms |
+| §6.3 Approximation by finite elements | `Chapter06.Section03` | Streamline diffusion, bubbles |
 | §6.4 Theory of errors | `Chapter06.Section04` | Conforming error estimates |
 | §6.5 Matrix properties | `Chapter06.Section05` | Stencil spectra and oscillation |
 | §7.1 Krylov subspace methods | `Chapter07.Section01` | Krylov recurrences and convergence |
-| §7.2 Preconditioning methods and splitting operators | `Chapter07.Section02` | Splitting and line relaxation |
+| §7.2 Preconditioning methods and splitting operators | `Chapter07.Section02` | Line relaxation |
 | §7.3 Multigrid | `Chapter07.Section03` | Multigrid and regularity |
 | §8.1 Reference problems | `Chapter08.Section01` | Steady equations and reference flows |
-| §8.2 Weak formulation and linearization | `Chapter08.Section02` | Weak equations and linearization |
-| §8.3 Mixed finite element approximation | `Chapter08.Section03` | Discrete Oseen and Newton systems |
+| §8.2 Weak formulation and linearization | `Chapter08.Section02` | Newton, Picard |
+| §8.3 Mixed finite element approximation | `Chapter08.Section03` | Oseen, Newton systems |
 | §8.4 Theory of errors | `Chapter08.Section04` | Branch approximation and error |
 | §9.1 General strategies for preconditioning | `Chapter09.Section01` | Block factorizations |
-| §9.2 Approximations to the Schur complement operator | `Chapter09.Section02` | Pressure Schur approximations |
+| §9.2 Approximations to the Schur complement operator | `Chapter09.Section02` | Schur complements |
 | §9.3 Performance and analysis | `Chapter09.Section03` | Pressure gauges and algebraic estimates |
 | §9.4 Nonlinear iteration | `Chapter09.Section04` | Nonlinear correction and stopping |
 | §10.1 Reference problems | `Chapter10.Section01` | Unsteady equations and reference domains |
-| §10.2 Weak formulation and implicit time stepping | `Chapter10.Section02` | Theta and trapezoidal time stepping |
-| §10.3 Fast iterative solvers for the linearized systems | `Chapter10.Section03` | Block preconditioning at a time step |
+| §10.2 Weak formulation and implicit time stepping | `Chapter10.Section02` | Time stepping |
+| §10.3 Fast iterative solvers for the linearized systems | `Chapter10.Section03` | Block solvers |
 | §11.1 Reference problems | `Chapter11.Section01` | Boussinesq equations and cavity data |
 | §11.2 Implicit time stepping | `Chapter11.Section02` | Coupled discrete systems |
-| §11.3 Fast iterative solvers for the linearized systems | `Chapter11.Section03` | Block solver factorizations |
+| §11.3 Fast iterative solvers for the linearized systems | `Chapter11.Section03` | Block solvers |
 
 ## Conventions
 

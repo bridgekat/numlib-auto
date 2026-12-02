@@ -1119,7 +1119,8 @@ theorem theorem_6_4_rectangularQ1 :
         poissonBoundaryTrace F ΓD (M.q1EssentialLift g) = gD →
         IsWeakConvectionDiffusionSolution Ω F ΓD ε w gD gN f (poissonH2ToH1 u) →
         IsConvectionDiffusionGalerkin (convectionDiffusionForm Ω ε w)
-          (convectionDiffusionLoad Ω ε (poissonBoundaryTrace F ΓN) f gN) S (M.q1EssentialLift g) uh →
+          (convectionDiffusionLoad Ω ε (poissonBoundaryTrace F ΓN) f gN) S
+            (M.q1EssentialLift g) uh →
         gradNorm (poissonH2ToH1 u - uh) ≤
           max C₀ (C₁ * β) * (1 + M.meshSize * ‖w‖ / ε) *
             M.meshSize * Real.sqrt (poissonHessianSq u) := by

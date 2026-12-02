@@ -7,7 +7,7 @@ import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevConvectionGreen
 
 /-!
-# Elman, Silvester and Wathen, Chapter 8: Sobolev triple products and traces in the convection identity
+# Elman, Silvester and Wathen, Chapter 8: Triple products and traces in the convection identity
 
 This module accompanies Chapter 8 of [elman2014finite]. The volume product of two H¹ values and a
 square-integrable factor.
@@ -71,7 +71,8 @@ private def sobolevTripleDerivative (E : NavierStokesL4Embedding Ω)
 private def sobolevTripleTuple (E : NavierStokesL4Embedding Ω) (z u v : H) : Tuple :=
   WithLp.toLp 1 fun α =>
     if h : α = 0 then navierStokesL1Product E z u (weakDeriv v 0)
-    else sobolevTripleDerivative E z u v ((MultiIndexLE.eq_zero_or_exists_eq_single α).resolve_left h).choose
+    else sobolevTripleDerivative E z u v
+      ((MultiIndexLE.eq_zero_or_exists_eq_single α).resolve_left h).choose
 
 private theorem sobolevTripleTuple_zero (E : NavierStokesL4Embedding Ω) (z u v : H) :
     sobolevTripleTuple E z u v 0 = navierStokesL1Product E z u (weakDeriv v 0) := by
@@ -132,7 +133,8 @@ private theorem sobolevTripleTuple_mem_of_smooth {B : BoundaryData Ω}
   rcases MultiIndexLE.eq_zero_or_exists_eq_single α with rfl | ⟨j, rfl⟩
   · rw [sobolevTripleTuple_zero]
     apply Lp.ext
-    exact (navierStokesL1Product_ae_eq E z u (weakDeriv v 0)).trans (((hz.mul hu).mul hv).trans hw.symm)
+    exact (navierStokesL1Product_ae_eq E z u (weakDeriv v 0)).trans
+      (((hz.mul hu).mul hv).trans hw.symm)
   · rw [sobolevTripleTuple_single]
     change sobolevTripleDerivative E z u v j = weakDeriv w (MultiIndexLE.single j)
     apply Lp.ext
@@ -173,7 +175,8 @@ def navierStokesSobolevTripleProduct {B : BoundaryData Ω}
     (htZ.prodMk_nhds (htU.prodMk_nhds htV))
   exact SobolevMultiIndex.isClosed.mem_of_tendsto ht (.of_forall fun k =>
     sobolevTripleTuple_mem_of_smooth (B := B) E _ _ _
-      ((hf k).of_le (by simp)) ((hg k).of_le (by simp)) ((hh k).of_le (by simp)) (hz k) (hu k) (hv k))
+      ((hf k).of_le (by simp)) ((hg k).of_le (by simp)) ((hh k).of_le (by simp)) (hz k) (hu k)
+        (hv k))
 
 
 /-- The weak derivative of the triple product is the three-term product rule. -/
@@ -212,7 +215,8 @@ theorem navierStokesSobolevTripleProduct_ae_eq {B : BoundaryData Ω}
 
 private theorem continuous_navierStokesSobolevTripleProduct {B : BoundaryData Ω}
     (E : NavierStokesL4Embedding Ω) (hd : SobolevEuclidean.HasSmoothDensity n 2 Ω) :
-    Continuous (fun a : H × H × H => navierStokesSobolevTripleProduct (B := B) E hd a.1 a.2.1 a.2.2) :=
+    Continuous (fun a : H × H × H => navierStokesSobolevTripleProduct (B :=
+      B) E hd a.1 a.2.1 a.2.2) :=
   (continuous_sobolevTripleTuple E).subtype_mk _
 
 private theorem ae_eq_of_tendstoInMeasure_triple {X : Type*} [MeasurableSpace X]
@@ -274,7 +278,8 @@ theorem navierStokesSobolevTripleProduct_trace {B : BoundaryData Ω} (T : B.Trac
     have h1 := T.traceL_ae_eq 1 ENNReal.one_ne_top (Wseq k) _ hval hp.continuous.continuousOn
     have hZ := T.traceL_ae_eq 2 ENNReal.ofNat_ne_top (Z k) _ (hz k) (hf k).continuous.continuousOn
     have hU := T.traceL_ae_eq 2 ENNReal.ofNat_ne_top (U k) _ (hu k) (hg k).continuous.continuousOn
-    have hV := T.traceL_ae_eq 2 ENNReal.ofNat_ne_top (Vseq k) _ (hv k) (hh k).continuous.continuousOn
+    have hV :=
+      T.traceL_ae_eq 2 ENNReal.ofNat_ne_top (Vseq k) _ (hv k) (hh k).continuous.continuousOn
     exact h1.trans ((hZ.mul hU).mul hV).symm
   have hZ : Tendsto (fun k => tr₂ (Z k)) atTop (𝓝 (tr₂ z)) :=
     (tr₂.continuous.tendsto z).comp htZ

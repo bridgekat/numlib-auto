@@ -28,7 +28,7 @@ private theorem reference_polynomial_inverse {D : Opens V}
       let f := fun x : V => MvPolynomial.eval (fun i => x i) p
       sobolevSeminorm f 1 2 D volume ≤ ENNReal.ofReal C * sobolevSeminorm f 0 2 D volume := by
   obtain ⟨S, hS, hpolys⟩ := SobolevEuclidean.exists_polynomialSubspace hD k
-  letI := hS
+  have := hS
   obtain ⟨C, hC, hinv⟩ := SobolevEuclidean.exists_gradNorm_le_norm_fnL_of_finiteDimensional S
   refine ⟨C, hC, fun p hp => ?_⟩
   dsimp only

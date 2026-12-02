@@ -118,19 +118,23 @@ theorem poissonRectangleReferenceAffineEdgeBubble_gradient_le
   · have hrep : fn v =ᵐ[volume.restrict (T.cell : Set V)] fun x =>
         f (T.linearPart.symm (x - T.center) 0) * g (T.linearPart.symm (x - T.center) 1) :=
       hv.trans (Filter.Eventually.of_forall fun x => by
-        simpa only [ite_eq_left ha] using poissonRectangleReferenceAffineEdgeBubble_factor T a r₀ r₁ x)
+        simpa only [ite_eq_left ha]
+          using poissonRectangleReferenceAffineEdgeBubble_factor T a r₀ r₁ x)
     rw [poissonRectangle_separable_gradient_energy T f g df dg hf hg hfreg hgreg v hrep]
-    exact (add_le_add (mul_le_mul_of_nonneg_left hk hh) (mul_le_mul_of_nonneg_left hl hw)).trans hcoef
+    exact (add_le_add (mul_le_mul_of_nonneg_left hk hh)
+      (mul_le_mul_of_nonneg_left hl hw)).trans hcoef
   · have hrep : fn v =ᵐ[volume.restrict (T.cell : Set V)] fun x =>
         g (T.linearPart.symm (x - T.center) 0) * f (T.linearPart.symm (x - T.center) 1) :=
       hv.trans (Filter.Eventually.of_forall fun x => by
-        simpa only [ite_eq_right ha] using poissonRectangleReferenceAffineEdgeBubble_factor T a r₀ r₁ x)
+        simpa only [ite_eq_right ha]
+          using poissonRectangleReferenceAffineEdgeBubble_factor T a r₀ r₁ x)
     rw [poissonRectangle_separable_gradient_energy T g f dg df hg hf hgreg hfreg v hrep]
     have hk' : ((∫ t in Ioo (-1 : ℝ) 1, g t ^ 2) * (∫ t in Ioo (-1 : ℝ) 1, df t ^ 2)) ≤ J :=
       (mul_comm _ _).le.trans hk
     have hl' : ((∫ t in Ioo (-1 : ℝ) 1, dg t ^ 2) * (∫ t in Ioo (-1 : ℝ) 1, f t ^ 2)) ≤ J :=
       (mul_comm _ _).le.trans hl
-    exact (add_le_add (mul_le_mul_of_nonneg_left hl' hh) (mul_le_mul_of_nonneg_left hk' hw)).trans hcoef
+    exact (add_le_add (mul_le_mul_of_nonneg_left hl' hh)
+      (mul_le_mul_of_nonneg_left hk' hw)).trans hcoef
 
 private theorem endpoint_factor_integral (σ : ℝ) :
     (∫ t in Ioo (-1 : ℝ) 1, sideBubbleEndpointFactor σ t) = 1 / 3 := by
@@ -210,7 +214,8 @@ theorem poissonRectangle_meanZeroEdgeBubble (T : PoissonRectangle) (a : Fin 4)
   dsimp only
   let μ := volume.restrict (T.cell : Set V)
   let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr
-    (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
+    (Metric.isBounded_closedBall.subset
+      (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
   have hiv : Integrable (fn v) μ := ((memSobolev_fn v).memLp).integrable (by norm_num)
   have hic : Integrable (fn c) μ := ((memSobolev_fn c).memLp).integrable (by norm_num)
   have hAE : fn (v - (1 / 4 : ℝ) • c) =ᵐ[μ] fun x => fn v x - (1 / 4) * fn c x :=
@@ -328,7 +333,8 @@ theorem exists_poissonRectangleBubble_coordinates_le :
     fn_poissonRectangleBubbleRep S A v
   have hm : MemSobolev p 1 2 T.cell volume := (memSobolev_fn _).congr_ae hp
   have hPull : T.pullback p = q := poissonRectangleBubbleRep_pullback T A u
-  have hpsq : poissonTriangleDerivativeSq T.cell 1 p = gradNorm (u : SobolevEuclidean 2 1 2 T.cell) ^ 2 := by
+  have hpsq : poissonTriangleDerivativeSq T.cell 1 p =
+      gradNorm (u : SobolevEuclidean 2 1 2 T.cell) ^ 2 := by
     rw [← poissonTriangleDerivativeSq_one (u : SobolevEuclidean 2 1 2 T.cell)]
     unfold poissonTriangleDerivativeSq
     rw [sobolevSeminorm_congr_ae hp]
@@ -336,7 +342,8 @@ theorem exists_poissonRectangleBubble_coordinates_le :
       gradNorm w ^ 2 := by
     calc
       _ = poissonTriangleDerivativeSq S.cell 1 q :=
-        congrArg (fun D => poissonTriangleDerivativeSq D 1 q) poissonUnitReferenceRectangle_cell.symm
+        congrArg (fun D =>
+          poissonTriangleDerivativeSq D 1 q) poissonUnitReferenceRectangle_cell.symm
       _ = poissonTriangleDerivativeSq S.cell 1 (fn w) := by
         unfold poissonTriangleDerivativeSq
         rw [sobolevSeminorm_congr_ae hq]
@@ -369,7 +376,8 @@ theorem poissonRectangleBubbleRep_volume_bound (T : PoissonRectangle) (A : Finse
   let c : J → ℝ := (poissonRectangleBubbleCoordinates T A).symm v
   let ψ (j : J) := poissonRectangleBubble T (j.map Subtype.val)
   let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr
-    (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
+    (Metric.isBounded_closedBall.subset
+      (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
   have hψ (j : J) : Integrable (ψ j) μ := by
     let u := poissonRectangleBubbleH1 T (j.map Subtype.val)
     exact (((memSobolev_fn u).memLp).integrable (by norm_num)).congr

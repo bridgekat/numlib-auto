@@ -243,7 +243,8 @@ theorem q1VerticalMode_of_molecule {h : ℝ} (hh : h ≠ 0) (ε δ c : ℝ) :
     q1VerticalMode h ε δ c = ⟨
       convectionDiffusionMolecule h ε 0 1 δ 1 0 + 2 * c * convectionDiffusionMolecule h ε 0 1 δ 0 0,
       convectionDiffusionMolecule h ε 0 1 δ 1 1 + 2 * c * convectionDiffusionMolecule h ε 0 1 δ 0 1,
-      convectionDiffusionMolecule h ε 0 1 δ 1 2 + 2 * c * convectionDiffusionMolecule h ε 0 1 δ 0 2⟩ := by
+      convectionDiffusionMolecule h ε 0 1 δ 1 2 +
+      2 * c * convectionDiffusionMolecule h ε 0 1 δ 0 2⟩ := by
   simp only [diffusionConvectionTensorStencil hh]
   simp [q1VerticalMode]
   constructor
@@ -533,7 +534,8 @@ variable {n : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin n))}
   {ι : Type*} [Fintype ι]
 
 local notation "H" => SobolevEuclidean n 1 2 Ω
-local notation "Wind" => Lp (EuclideanSpace ℝ (Fin n)) ⊤ (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin n))))
+local notation "Wind" => Lp (EuclideanSpace ℝ (Fin n)) ⊤
+  (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin n))))
 
 /-- The coefficient matrix (6.68). The test indexes rows and the trial
 indexes columns. -/
@@ -625,11 +627,13 @@ theorem streamlineDiffusionMatrix_stabilization_quadratic (δ : E → ℝ)
     cellStreamlineGram, ContinuousLinearMap.flip_apply, ContinuousLinearMap.comp_apply,
     innerSL_apply_apply, real_inner_self_eq_norm_sq]
 
+omit [Fintype ι] in
 /-- Nonnegative cell weights give a symmetric positive semidefinite
 stabilization matrix. -/
-theorem streamlineDiffusionMatrix_stabilization_posSemidef (δ : E → ℝ)
+theorem streamlineDiffusionMatrix_stabilization_posSemidef [Finite ι] (δ : E → ℝ)
     (D : ∀ e, H →L[ℝ] W e) (φ : ι → H) (hδ : ∀ e, 0 ≤ δ e) :
     (streamlineDiffusionStabilization δ D φ).PosSemidef := by
+  let _ := Fintype.ofFinite ι
   apply Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
   · ext i j
     simp only [Matrix.conjTranspose_apply, star_trivial, streamlineDiffusionStabilization,
@@ -676,12 +680,13 @@ theorem streamlineDiffusionMatrix_solution_iff (ε : ℝ) (w : Wind) (ℓ : H �
   simp only [streamlineDiffusionMatrix, streamlineDiffusionReducedLoad,
     convectionDiffusionMatrix, convectionDiffusionReducedLoad, add_mulVec, Pi.add_apply,
     SesqForm.gramMatrix_mulVec_apply, streamlineDiffusionStabilization_mulVec, map_add, add_apply,
-    inner_add_left, inner_sub_left, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+    inner_add_left, inner_sub_left, mul_add, mul_sub, Finset.sum_add_distrib,
+    Finset.sum_sub_distrib]
   constructor <;> intro h <;> linarith
 
 set_option maxHeartbeats 1200000 in
-set_option synthInstance.maxHeartbeats 150000 in
 -- The Galerkin carrier, volume restriction, and coefficient spaces synthesize nested instances.
+set_option synthInstance.maxHeartbeats 150000 in
 /-- When the reconstructed trial function has zero cell Laplacian, the
 actual broken streamline form reduces to the low-order matrix of (6.71). -/
 theorem streamlineDiffusionMatrix_actual_cell_solution_iff
@@ -918,7 +923,7 @@ noncomputable def verticalModeBoundaryFunctions (s r : ℝ) (k : ℕ) : (ℕ →
 side mode is the row sum times that side coefficient. The top and bottom modes
 are imposed at indices $k$ and $0$. -/
 theorem lemma_6_14 (a : VerticalMode) {s r : ℝ} {k : ℕ}
-    (hs : a.characteristic s = 0) (hr : a.characteristic r = 0) (hk : s^k ≠ r^k)
+    (hs : a.characteristic s = 0) (hr : a.characteristic r = 0) (hk : s ^ k ≠ r ^ k)
     (bottom side top : ℝ) :
     let G := verticalModeBoundaryFunctions s r k
     let u := fun m => bottom + (top - bottom)*G.1 m + (side - bottom)*G.2 m
@@ -1136,7 +1141,6 @@ noncomputable def p1ConvectionDiffusionMolecule (h ε wx wy δ : ℝ) (x y : Fin
     (ε/2) * (g 0*b 0 + g 1*b 1) + (h/6) * (wx*g 0 + wy*g 1) +
       (δ/2) * (wx*g 0 + wy*g 1) * (wx*b 0 + wy*b 1)
 
-set_option maxHeartbeats 600000 in
 /-- The affine-triangle patch contributions give all entries in Fig. 6.15. -/
 theorem p1ConvectionDiffusionMolecule_eq (h ε wx wy δ : ℝ) (x y : Fin 3) :
     p1ConvectionDiffusionMolecule h ε wx wy δ x y =
@@ -1197,7 +1201,7 @@ mesh Péclet number admits data for which the first vertical line strictly
 alternates about zero. The top values here excite the first sine mode. The
 bottom and both characteristic sides have zero values. -/
 theorem theorem_6_16 {k : ℕ} (hk : 2 ≤ k) {ε : ℝ} (hε : 0 < ε)
-    (hPe : 1 < AdvectionDiffusion.localPeclet 1 (1/(k : ℝ)) ε) :
+    (hPe : 1 < AdvectionDiffusion.localPeclet 1 (1 / (k : ℝ)) ε) :
     ∃ g u, IsQ1VerticalGridSolution k ε 0 g u ∧
       (∀ x, g x 0 = 0) ∧ (∀ y, g 0 y = 0 ∧ g k y = 0) ∧
       ∀ m, 0 < m → m ≤ k → 0 < (-1 : ℝ)^m * (-1 : ℝ)^k * u 1 m := by

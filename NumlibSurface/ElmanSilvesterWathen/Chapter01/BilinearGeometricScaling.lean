@@ -265,7 +265,8 @@ private theorem quadrilateralElement_iteratedFDeriv_two_apply (v : Fin 4 → V) 
   have hEval' : fderiv ℝ (fun y => fderiv ℝ F y (z 1)) x (z 0) =
       fderiv ℝ (fderiv ℝ F) x (z 0) (z 1) := by
     exact congrArg (fun T : V →L[ℝ] V => T (z 0)) hEval.fderiv
-  have hLin := (hasFDerivAt_const c x).add (L.hasFDerivAt.smul_const (quadrilateralMixedCoefficient v))
+  have hLin :=
+    (hasFDerivAt_const c x).add (L.hasFDerivAt.smul_const (quadrilateralMixedCoefficient v))
   have hLin' : fderiv ℝ (fun y => c + L y • quadrilateralMixedCoefficient v) x =
       L.smulRight (quadrilateralMixedCoefficient v) := by
     change fderiv ℝ ((fun _ : V => c) + (fun y => L y • quadrilateralMixedCoefficient v)) x = _

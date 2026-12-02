@@ -322,7 +322,7 @@ theorem navierStokesInverse_quadratic_pos (F : Matrix n n ℝ) (hF : IsUnit F)
 /-- The Schur nullspace is the intersection of the nullspaces of the
 divergence transpose and the stabilization. This uses positivity of the
 quadratic form and allows nonsymmetric convection in $F$. -/
-theorem navierStokesSchur_mulVec_eq_zero_iff [DecidableEq m]
+theorem navierStokesSchur_mulVec_eq_zero_iff
     (F : Matrix n n ℝ) (B : Matrix m n ℝ) {C : Matrix m m ℝ}
     (hF : IsUnit F) (hpos : ∀ u : n → ℝ, u ≠ 0 → 0 < u ⬝ᵥ (F *ᵥ u))
     (hC : C.PosSemidef) (p : m → ℝ) :
@@ -346,7 +346,7 @@ theorem navierStokesSchur_mulVec_eq_zero_iff [DecidableEq m]
 
 /-- If the constant mode belongs to the adjoint nullspaces, the Schur
 operator takes values in the pressure gauge. -/
-theorem navierStokesSchur_mem_enclosedPressureGauge [DecidableEq m]
+theorem navierStokesSchur_mem_enclosedPressureGauge
     (F : Matrix n n ℝ) (B : Matrix m n ℝ) (C : Matrix m m ℝ) (c : m → ℝ)
     (hB : Bᵀ *ᵥ c = 0) (hC : Cᵀ *ᵥ c = 0) (p : m → ℝ) :
     navierStokesSchurComplement F B C *ᵥ p ∈ enclosedPressureGauge c := by
@@ -357,7 +357,7 @@ theorem navierStokesSchur_mem_enclosedPressureGauge [DecidableEq m]
 /-- **Problem 9.5(i)** of [elman2014finite]. A pressure Schur operator whose
 only nullspace is the constant mode is an isomorphism of the finite-dimensional
 pressure gauge. This also allows symmetric positive semidefinite stabilization. -/
-theorem enclosedFlow_schur_isomorphism [DecidableEq m]
+theorem enclosedFlow_schur_isomorphism
     (F : Matrix n n ℝ) (B : Matrix m n ℝ) {C : Matrix m m ℝ} {c : m → ℝ}
     (hc : c ≠ 0) (hB : Bᵀ *ᵥ c = 0) (hC : C.PosSemidef) (hcC : C *ᵥ c = 0)
     (hF : IsUnit F) (hpos : ∀ x : n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ (F *ᵥ x))
@@ -393,7 +393,7 @@ theorem enclosedFlow_schur_isomorphism [DecidableEq m]
 /-- **Problem 9.5(ii)** of [elman2014finite]. Both least-squares commutator
 factors are invertible on the pressure gauge. The gauge-restricted LSC
 operator is their composition with the inverse of the middle factor. -/
-theorem enclosedFlow_lsc_gauge_factors [DecidableEq m]
+theorem enclosedFlow_lsc_gauge_factors
     (F Qv : Matrix n n ℝ) (B : Matrix m n ℝ) {c : m → ℝ}
     (hc : c ≠ 0) (hBc : Bᵀ *ᵥ c = 0) (hQv : Qv.PosDef) (hF : IsUnit F)
     (hpos : ∀ x : n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ (F *ᵥ x))
@@ -443,7 +443,7 @@ private theorem eq_zero_of_enclosedPressureGauge_smul {c p : m → ℝ}
 /-- The right-preconditioned enclosed-flow matrix has only the constant
 pressure null mode when the pressure response maps into the gauge and has
 the same pressure kernel. -/
-theorem enclosedFlow_rightPreconditioned_kernel [DecidableEq m]
+theorem enclosedFlow_rightPreconditioned_kernel
     (F M : Matrix n n ℝ) (B : Matrix m n ℝ) {C : Matrix m m ℝ} (J : Matrix m m ℝ)
     {c : m → ℝ} (hc : c ≠ 0) (hC : C.PosSemidef) (hF : IsUnit F) (hM : IsUnit M)
     (hpos : ∀ x : n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ (F *ᵥ x))

@@ -106,7 +106,8 @@ theorem lemma_3_16 (k : ℕ) :
       (∀ i, ∃ q : MvPolynomial (Fin 2) ℝ, q.totalDegree ≤ k ∧
         fn (restrictH1 (M.cell_le i) p) =ᵐ[μ[(M.cells i).cell]]
           fun x => eval (fun j => x j) q) →
-      h * gradNorm p ≤ C * ρ * ‖weakDeriv p 0 - stokesRectanglePZeroProjection M (weakDeriv p 0)‖ := by
+      h * gradNorm p ≤ C * ρ * ‖weakDeriv p 0 -
+      stokesRectanglePZeroProjection M (weakDeriv p 0)‖ := by
   obtain ⟨C, hC, hbound⟩ := exists_stokesRectangleProjection_inverse_weighted k
   refine ⟨C, hC, ?_⟩
   intro Ω I _ M p ρ h hρ hh ha hs hp

@@ -12,7 +12,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletTaylorHoodR
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.EnclosedIdealStokesStability
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Fitted first-order stabilized Stokes rates with prescribed enclosing velocity
+# Elman, Silvester and Wathen, Chapter 3: Stabilized Stokes rates with prescribed velocity
 
 This module accompanies Chapter 3 of [elman2014finite]. The enclosed case of **Theorem 3.11** of
 [elman2014finite] with prescribed nonhomogeneous velocity. On aspect-bounded whole-side fitted

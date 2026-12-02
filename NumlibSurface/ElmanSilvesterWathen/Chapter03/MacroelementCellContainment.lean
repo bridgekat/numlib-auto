@@ -47,7 +47,7 @@ private theorem poissonRectangle_regular_open (T : PoissonRectangle) :
 /-- The physical fine cell lies in its assigned coarse rectangle.
 An almost-everywhere partition is sufficient since rectangles are regular open. -/
 theorem StokesRectangleMacroelementGeometry.fine_cell_le
-    {Ω : Opens V} {I J : Type*} [Fintype I] [Fintype J]
+    {Ω : Opens V} {I J : Type*} [Fintype I]
     {M : PoissonRectangleQ1Mesh Ω I} {R : PoissonRectangleSideRefinement M}
     {A : StokesRectangleMacroelementPartition (J := J) M R}
     (G : StokesRectangleMacroelementGeometry A) (i : I) :

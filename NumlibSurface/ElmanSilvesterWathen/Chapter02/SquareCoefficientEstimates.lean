@@ -7,7 +7,7 @@ import Numlib.LinearAlgebra.Matrix.Decomposition.SVD
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquarePhysicalStencil
 
 /-!
-# Elman, Silvester and Wathen, Chapter 2: Mass and nodal differences on the physical uniform square mesh
+# Elman, Silvester and Wathen, Chapter 2: Mass and nodal differences on the uniform square mesh
 
 This module accompanies Chapter 2 of [elman2014finite]. The physical free-node mass on the uniform
 fitted square grid is the Kronecker product of the two assembled interval masses.

@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleClementReliability
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleMixedVertexPaths
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Clément interpolation for fitted rectangles with mixed boundary data
+# Elman, Silvester and Wathen, Chapter 1: Clément interpolation with mixed data on rectangles
 
 Whole-side chains on a non-pinched fitted mesh supply the two estimates of Lemma 1.26 and the
 explicit residual bound (1.108). This material accompanies Chapter 1 of [elman2014finite].

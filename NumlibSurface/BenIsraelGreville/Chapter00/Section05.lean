@@ -927,7 +927,8 @@ theorem matrixVolume_fromCols_le {m p q : ℕ} (A : Matrix (Fin m) (Fin p) ℝ)
     rw [Fintype.card_sum, Fintype.card_fin, Fintype.card_fin] at hu
     exact le_antisymm hu hl
   have hrV : V.rank = A.rank + B.rank := by
-    rw [show V = fromBlocks G₁ 0 0 G₂ from rfl, rank_fromBlocks_diagonal, hA.rank_right, hB.rank_right, Fintype.card_fin,
+    rw [show V = fromBlocks G₁ 0 0 G₂ from rfl, rank_fromBlocks_diagonal, hA.rank_right,
+      hB.rank_right, Fintype.card_fin,
       Fintype.card_fin]
   have hrF : F.rank = A.rank + B.rank := (rank_reindex _ _ U).trans hrU
   have hrG : G.rank = A.rank + B.rank := (rank_reindex _ _ V).trans hrV

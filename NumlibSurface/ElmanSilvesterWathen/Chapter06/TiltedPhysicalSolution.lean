@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.TiltedCorrectionBoundary
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.TiltedLayerLower
 
 /-!
-# Elman, Silvester and Wathen, Chapter 6: The bounded classical solution and interior layer of Example 6.1.3
+# Elman, Silvester and Wathen, Chapter 6: Classical solution and interior layer of Example 6.1.3
 
 This module accompanies Chapter 6 of [elman2014finite]. The bounded smooth interior solution has a
 representative continuous up to the matching part of the closed square, with the exact benchmark

@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.ContinuousSmallData
 
 /-!
-# Elman, Silvester and Wathen, Chapter 8: The optimal energy bounds for steady enclosed Navier–Stokes flow
+# Elman, Silvester and Wathen, Chapter 8: Optimal energy bounds for enclosed Navier–Stokes flow
 
 The force norm from (8.17) tests only solenoidal velocities. The convection constant from (8.16)
 controls all homogeneous velocity triples. Its restriction to solenoidal triples gives a potentially
@@ -132,7 +132,8 @@ def optimalConvectionConstant : ℝ :=
 
 local notation "Γ*" => optimalConvectionConstant Ω traceD E
 
-set_option maxHeartbeats 1400000 in
+set_option maxHeartbeats 800000 in
+-- The normalized pairings form a supremum over triples in the velocity subspace.
 /-- A finite gradient bound for convection implies that the supremum of the
 normalized pairings is the least bound. -/
 theorem optimalConvectionConstant_isLeast_of_bound
@@ -154,7 +155,6 @@ theorem optimalConvectionConstant_isLeast_of_bound
     (fun z => mul_nonneg (mul_nonneg (grad_nonneg Ω _) (grad_nonneg Ω _)) (grad_nonneg Ω _))
     (let ⟨Γ, hΓ, h⟩ := hb; ⟨Γ, hΓ, (hprod Γ).mpr h⟩)
 
-set_option maxHeartbeats 1400000 in
 /-- On the homogeneous test space, coercivity and continuity of the trilinear
 form give a finite least gradient bound in (8.16). -/
 theorem optimalConvectionConstant_isLeast {α : ℝ} (hα : 0 < α)
@@ -223,7 +223,6 @@ private theorem energy_riesz_norm_le (ℓ : U →L[ℝ] ℝ) {F : ℝ} (hF : 0 �
   rw [← pow_two, grad_sq Ω, hr r]
   exact (le_abs_self _).trans (hload r)
 
-set_option maxHeartbeats 1400000 in
 /-- The solenoidal force norm equals the gradient norm of its Riesz representative
 in the Dirichlet energy inner product. -/
 theorem solenoidalForceNorm_eq_energyRieszNorm (ℓ : U →L[ℝ] ℝ)
@@ -272,7 +271,8 @@ private theorem energy_saturation_identifies_velocity (ℓ : U →L[ℝ] ℝ)
   exact (not_lt_of_ge hzero)
     (sq_pos_of_pos (grad_pos_of_coercive Ω hα hA (sub_ne_zero.mpr hne)))
 
-set_option maxHeartbeats 1400000 in
+set_option maxHeartbeats 800000 in
+-- The energy identities use the coercions from the solenoidal Sobolev subspace.
 private theorem solenoidal_energy_saturates_of_ne (ℓ : U →L[ℝ] ℝ)
     {α ν F Γ : ℝ} (hα : 0 < α) (hν : 0 < ν) (hF : 0 ≤ F) (hΓ : 0 ≤ Γ)
     (hsmall : Γ * F ≤ ν ^ 2) (hA : ∀ v : K, α * ‖v‖ ^ 2 ≤ a v v)
@@ -385,7 +385,6 @@ theorem solenoidalNavierStokes_unique_of_solenoidalConstant (ℓ : U →L[ℝ] �
   exact solenoidalNavierStokes_unique_of_gradient_bound Ω traceD E ℓ hα hν hΓ hAK
     hconv hcancel hsmall hu hw
 
-set_option maxHeartbeats 1400000 in
 /-- **Equation (8.17)** of [elman2014finite]. On the full homogeneous physical
 trace space, the non-strict smallness threshold gives uniqueness of velocity
 and uniqueness of pressure modulo constants. Coercivity, weak convection
@@ -428,7 +427,8 @@ theorem equation_8_17
   rw [he] at h₁
   linarith only [h₁, h₂]
 
-set_option maxHeartbeats 1400000 in
+set_option maxHeartbeats 400000 in
+-- The full-trace kernel and its solenoidal subspace are compared for each hypothesis.
 /-- On a bounded $C^1$ domain with its physical full trace, the strict optimal
 smallness bound gives the continuous weak solution with normalized pressure.
 The continuous inf–sup and Sobolev convection cancellation are assumed. -/

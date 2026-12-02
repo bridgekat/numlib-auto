@@ -1005,7 +1005,8 @@ theorem imageDensity_graph_restricted {h : Y → ℝ} (hh : Measurable h)
   let q := chart.domain.indicator raw
   have hraw : Measurable raw :=
     (continuous_abs.measurable.comp chart.measurable_heightDeriv).ennreal_ofReal.mul
-      (hf.measurable.comp ((measurable_snocLast d).comp (measurable_fst.prodMk chart.measurable_height)))
+      (hf.measurable.comp
+        ((measurable_snocLast d).comp (measurable_fst.prodMk chart.measurable_height)))
   have hq : Measurable q := hraw.indicator chart.measurable_domain
   have hqint (y : ℝ) : (∫⁻ u, q (u, y)) = restrictedGraphImageDensity chart f y := by
     unfold restrictedGraphImageDensity
@@ -1014,9 +1015,11 @@ theorem imageDensity_graph_restricted {h : Y → ℝ} (hh : Measurable h)
   have hm : Measurable (restrictedGraphImageDensity chart f) := by
     rw [← funext hqint]
     exact hq.lintegral_prod_left'
-  refine ⟨hm, ?_, (Measure.isProbabilityMeasure_map_iff hh.aemeasurable).mpr hf.isProbabilityMeasure⟩
+  refine ⟨hm, ?_,
+    (Measure.isProbabilityMeasure_map_iff hh.aemeasurable).mpr hf.isProbabilityMeasure⟩
   ext S hS
-  rw [Measure.map_apply hh hS, hf.eq_withDensity, withDensity_apply _ (hh hS), withDensity_apply _ hS]
+  rw [Measure.map_apply hh hS, hf.eq_withDensity, withDensity_apply _ (hh hS),
+    withDensity_apply _ hS]
   let T := h ⁻¹' S
   let I : X × ℝ → ℝ≥0∞ := fun z => T.indicator f (snocLast z.1 z.2)
   have hI : Measurable I := (hf.measurable.indicator (hh hS)).comp (measurable_snocLast d)
@@ -1079,7 +1082,8 @@ theorem theorem_14_restricted {h : Y → ℝ} (hh : Measurable h)
       ((hsmooth y).prodMk contDiffOn_id)
   have hD (u : X) (hu : u ∈ D) :
       HasFDerivAt φ (snocLastL (fderiv ℝ g u)) u := by
-    have hd := ((hsmooth y).differentiableOn one_ne_zero u hu).differentiableAt ((hopen y).mem_nhds hu)
+    have hd :=
+      ((hsmooth y).differentiableOn one_ne_zero u hu).differentiableAt ((hopen y).mem_nhds hu)
     exact (lastInitL d).symm.hasFDerivAt.comp u (hd.hasFDerivAt.prodMk (hasFDerivAt_id u))
   have hRank (u : X) (hu : u ∈ D) : Function.Injective (fderiv ℝ φ u) := by
     rw [(hD u hu).fderiv]
@@ -1201,7 +1205,8 @@ private theorem hemisphereLIntegral_eq_Hausdorff {ε y : ℝ} (hε : ε ^ 2 = 1)
       (fun u hu => (sub_pos.mpr hu).ne'))
   have hc : ContDiffOn ℝ 1 φ D := by
     change ContDiffOn ℝ 1 ((lastInitL d).symm ∘ fun u : X => (g u, u)) D
-    exact (lastInitL d).symm.toContinuousLinearMap.contDiff.comp_contDiffOn (hg.prodMk contDiffOn_id)
+    exact (lastInitL d).symm.toContinuousLinearMap.contDiff.comp_contDiffOn
+      (hg.prodMk contDiffOn_id)
   have hDf (u : X) (hu : u ∈ D) :
       HasFDerivAt φ (snocLastL (fderiv ℝ g u)) u := by
     have h := (hg.differentiableOn one_ne_zero u hu).differentiableAt (hD.mem_nhds hu)
@@ -1334,7 +1339,8 @@ private theorem volume_uniformSquare : (volume : Measure X₂) uniformSquare = 1
     simp only [uniformSquare, Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_Icc, Pi.le_def,
       Pi.zero_apply, Pi.one_apply]
     exact forall_and
-  rw [he, (PiLp.volume_preserving_ofLp (Fin 2)).measure_preimage measurableSet_Icc.nullMeasurableSet]
+  rw [he, (PiLp.volume_preserving_ofLp
+    (Fin 2)).measure_preimage measurableSet_Icc.nullMeasurableSet]
   simp [Real.volume_Icc_pi]
 
 /-- The joint Lebesgue law with independent coordinates uniform on the unit interval. -/
@@ -1482,8 +1488,10 @@ theorem exercise_8_47 (a b : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) :
     have hS : MeasurableSet S := measurableSet_Icc.inter
       (measurableSet_Icc.preimage (by fun_prop))
     have hE (u : X₁) :
-        F (snocLast u (chart.height (u, y))) = S.indicator (fun _ => 1) (euclideanOneCoordEquiv u) := by
-      have he : snocLast u (chart.height (u, y)) ∈ uniformSquare ↔ euclideanOneCoordEquiv u ∈ S := by
+        F (snocLast u (chart.height (u, y))) =
+          S.indicator (fun _ => 1) (euclideanOneCoordEquiv u) := by
+      have he : snocLast u (chart.height (u, y)) ∈ uniformSquare ↔
+          euclideanOneCoordEquiv u ∈ S := by
         rw [hh, euclideanOneCoordEquiv_apply]
         change (∀ i : Fin 2, 0 ≤ snocLast u ((y - a * u 0) / b) i ∧
           snocLast u ((y - a * u 0) / b) i ≤ 1) ↔
@@ -1510,7 +1518,8 @@ theorem exercise_8_47 (a b : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) :
     rw [show |b|⁻¹ * (max 0 (min (max 0 a) (y - min 0 b) - max (min 0 a) (y - max 0 b)) / |a|) =
       max 0 (min (max 0 a) (y - min 0 b) - max (min 0 a) (y - max 0 b)) / (|a| * |b|) by ring,
       uniform_abs_formula a b y ha hb]
-  rw [show (fun x : X₂ => a * x 0 + b * x 1) = (fun x => ⟪ξ, x⟫_ℝ) from funext fun x => (hinner x).symm]
+  rw [show (fun x : X₂ => a * x 0 + b * x 1) = (fun x => ⟪ξ, x⟫_ℝ)
+    from funext fun x => (hinner x).symm]
   change IsLebesgueProbabilityDensity _ _
   rw [← funext hD]
   exact hd
@@ -1528,15 +1537,20 @@ theorem exercise_8_47_triangular :
   congr 1
   by_cases h0 : 0 ≤ y
   · by_cases h1 : y < 1
-    · simp only [ite_eq_left (show 0 ≤ y ∧ y < 1 from ⟨h0, h1⟩), abs_of_nonneg h0, abs_of_nonpos (by linarith : y - 1 ≤ 0),
+    · simp only [ite_eq_left (show 0 ≤ y ∧ y < 1 from ⟨h0, h1⟩), abs_of_nonneg h0,
+        abs_of_nonpos (by linarith : y - 1 ≤ 0),
         abs_of_nonpos (by linarith : y - 1 - 1 ≤ 0)]
       ring
     · by_cases h2 : y ≤ 2
-      · simp only [ite_eq_right (fun hp : 0 ≤ y ∧ y < 1 => h1 hp.2), ite_eq_left (show 1 ≤ y ∧ y ≤ 2 from ⟨le_of_not_gt h1, h2⟩),
-          abs_of_nonneg h0, abs_of_nonneg (by linarith : 0 ≤ y - 1), abs_of_nonpos (by linarith : y - 1 - 1 ≤ 0)]
+      · simp only [ite_eq_right (fun hp : 0 ≤ y ∧ y < 1 => h1 hp.2),
+          ite_eq_left (show 1 ≤ y ∧ y ≤ 2 from ⟨le_of_not_gt h1, h2⟩),
+          abs_of_nonneg h0, abs_of_nonneg (by linarith : 0 ≤ y - 1),
+          abs_of_nonpos (by linarith : y - 1 - 1 ≤ 0)]
         ring
-      · simp only [ite_eq_right (fun hp : 0 ≤ y ∧ y < 1 => h1 hp.2), ite_eq_right (fun hp : 1 ≤ y ∧ y ≤ 2 => h2 hp.2),
-          abs_of_nonneg h0, abs_of_nonneg (by linarith : 0 ≤ y - 1), abs_of_nonneg (by linarith : 0 ≤ y - 1 - 1)]
+      · simp only [ite_eq_right (fun hp : 0 ≤ y ∧ y < 1 => h1 hp.2),
+          ite_eq_right (fun hp : 1 ≤ y ∧ y ≤ 2 => h2 hp.2),
+          abs_of_nonneg h0, abs_of_nonneg (by linarith : 0 ≤ y - 1),
+          abs_of_nonneg (by linarith : 0 ≤ y - 1 - 1)]
         ring
   · simp only [ite_eq_right (fun hp : 0 ≤ y ∧ y < 1 => h0 hp.1),
       ite_eq_right (fun hp : 1 ≤ y ∧ y ≤ 2 => h0 (zero_le_one.trans hp.1)),
@@ -1570,7 +1584,8 @@ private theorem independentExponential_pi_density (n : ℕ) {rate : ℝ} (hRate 
     IsLebesgueProbabilityDensity (Measure.pi (fun _ : Fin n => expMeasure rate))
       (fun x => ENNReal.ofReal (∏ i, exponentialPDFReal rate (x i))) := by
   have hm : Measurable (fun x : Fin n → ℝ => ∏ i, exponentialPDFReal rate (x i)) :=
-    Finset.measurable_prod _ (fun i _ => (measurable_exponentialPDFReal rate).comp (measurable_pi_apply i))
+    Finset.measurable_prod _ (fun i _ =>
+      (measurable_exponentialPDFReal rate).comp (measurable_pi_apply i))
   let : IsProbabilityMeasure (expMeasure rate) := isProbabilityMeasure_expMeasure hRate
   refine ⟨hm.ennreal_ofReal, Measure.pi_eq ?_, inferInstance⟩
   intro S hS
@@ -1581,7 +1596,8 @@ private theorem independentExponential_pi_density (n : ℕ) {rate : ℝ} (hRate 
     rw [Measure.restrict_pi_pi]
     exact Integrable.fintype_prod fun i => (integrable_exponentialPDFReal' hRate).restrict
   rw [← ofReal_integral_eq_lintegral_ofReal hm'
-    (Filter.Eventually.of_forall fun _ => Finset.prod_nonneg fun _ _ => exponentialPDFReal_nonneg hRate _)]
+    (Filter.Eventually.of_forall fun _ => Finset.prod_nonneg fun _ _ =>
+      exponentialPDFReal_nonneg hRate _)]
   change ENNReal.ofReal (∫ x, (∏ i, exponentialPDFReal rate (x i))
     ∂(Measure.pi (fun _ : Fin n => (volume : Measure ℝ))).restrict (univ.pi S)) = _
   rw [Measure.restrict_pi_pi, integral_fintype_prod_eq_prod]
@@ -1738,7 +1754,8 @@ theorem exercise_8_45 (d : ℕ) {rate : ℝ} (hRate : 0 < rate) :
           ((Finset.sum_nonneg fun i _ => hu i).trans hSum)
       change M * (volume : Measure (EuclideanSpace ℝ (Fin d))) S = 0
       rw [hz, measure_empty, mul_zero]
-  rw [show (fun x : EuclideanSpace ℝ (Fin (d + 1)) => (∑ i, x i) / (↑d + 1)) = (fun x => ⟪ξ, x⟫_ℝ) from
+  rw [show (fun x : EuclideanSpace ℝ (Fin (d + 1)) => (∑ i, x i) / (↑d + 1)) =
+    (fun x => ⟪ξ, x⟫_ℝ) from
     funext fun x => (hmean x).symm]
   rw [← funext hD]
   exact hdensity
@@ -1780,7 +1797,8 @@ theorem exercise_8_45_simplex_face_area (d : ℕ) {t : ℝ} (ht : 0 < t) :
   rw [← h, hS]
   change (euclideanHausdorffMeasure d (d + 1)
     ((fun x : Y => t • x) '' interceptSimplexUpperFacet a 1)).toReal = _
-  rw [normalizedHausdorff_image_radius t ht, ENNReal.toReal_mul, ENNReal.toReal_ofReal (pow_nonneg ht.le _)]
+  rw [normalizedHausdorff_image_radius t ht, ENNReal.toReal_mul,
+    ENNReal.toReal_ofReal (pow_nonneg ht.le _)]
   rw [show ((euclideanHausdorffMeasure d (d + 1)) (interceptSimplexUpperFacet a 1)).toReal =
     Real.sqrt ((d : ℝ) + 1) / (d.factorial : ℝ) from (exercise_38_simplex_facet_areas d).2]
   ring
@@ -1833,7 +1851,8 @@ private theorem independentStandardNormalLaw_map_inner {d : ℕ}
       congr 1
       exact funext fun x => (R.inner_map_map ξ x).symm
     _ = (μ.map (fun x => x (Fin.last d))).map (‖ξ‖ * ·) := by
-      rw [hμ, show (fun x => ⟪R ξ, x⟫_ℝ) = _ from funext hinner, Measure.map_map (by fun_prop) (by fun_prop)]
+      rw [hμ, show (fun x => ⟪R ξ, x⟫_ℝ) = _
+        from funext hinner, Measure.map_map (by fun_prop) (by fun_prop)]
       rfl
     _ = _ := by
       rw [hcoord, gaussianReal_map_const_mul, mul_zero, mul_one]
@@ -1843,7 +1862,8 @@ local notation "E₂" => EuclideanSpace ℝ (Fin 2)
 
 private def normalShearLinear (ρ s : ℝ) : E₂ →L[ℝ] E₂ :=
   (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).smulRight (EuclideanSpace.single (0 : Fin 2) (1 : ℝ)) +
-    (ρ • EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2) + s • EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).smulRight
+    (ρ • EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2) +
+    s • EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).smulRight
       (EuclideanSpace.single (1 : Fin 2) (1 : ℝ))
 
 private theorem normalShearLinear_apply (ρ s : ℝ) (x : E₂) :
@@ -1911,7 +1931,8 @@ private theorem normalShear_map_density {ρ : ℝ} (hρ : |ρ| < 1) :
   have hf := independentStandardNormalLaw_density 2
   change IsLebesgueProbabilityDensity (independentStandardNormalLaw 2) f at hf
   refine ⟨by unfold bivariateNormalDensity; fun_prop, ?_,
-    (Measure.isProbabilityMeasure_map_iff T.continuous.measurable.aemeasurable).mpr hf.isProbabilityMeasure⟩
+    (Measure.isProbabilityMeasure_map_iff T.continuous.measurable.aemeasurable).mpr
+      hf.isProbabilityMeasure⟩
   ext U hU
   rw [Measure.map_apply T.continuous.measurable hU, hf.eq_withDensity]
   have hpre : T ⁻¹' U = T.symm '' U := by
@@ -2045,7 +2066,8 @@ theorem exercise_8_46_sum_sub {ρ : ℝ} (hρ : |ρ| < 1)
     rw [hvm]
     dsimp [bivariateNormalProjectionVariance]
     ring
-  exact ⟨by simpa only [one_mul, hp'] using hp, by simpa only [one_mul, neg_one_mul, sub_eq_add_neg, hm'] using hm⟩
+  exact ⟨by simpa only [one_mul, hp'] using hp,
+    by simpa only [one_mul, neg_one_mul, sub_eq_add_neg, hm'] using hm⟩
 
 end BivariateNormal
 
@@ -2057,7 +2079,8 @@ local notation "E₂" => EuclideanSpace ℝ (Fin 2)
 
 private def unitIntervalUniformLaw : Measure ℝ := volume.restrict (Icc 0 1)
 
-private theorem unitIntervalUniformLaw_probability : IsProbabilityMeasure unitIntervalUniformLaw := by
+private theorem unitIntervalUniformLaw_probability :
+    IsProbabilityMeasure unitIntervalUniformLaw := by
   constructor
   simp [unitIntervalUniformLaw, Real.volume_Icc]
 
@@ -2069,7 +2092,8 @@ theorem uniformSquareLaw_eq_product :
         (MeasurableEquiv.toLp 2 (Fin 2 → ℝ)) := by
   let e := MeasurableEquiv.toLp 2 (Fin 2 → ℝ)
   have he : MeasurePreserving e volume volume := PiLp.volume_preserving_toLp (Fin 2)
-  change uniformSquareLaw = (Measure.pi (fun _ : Fin 2 => (volume : Measure ℝ).restrict (Icc 0 1))).map e
+  change uniformSquareLaw =
+    (Measure.pi (fun _ : Fin 2 => (volume : Measure ℝ).restrict (Icc 0 1))).map e
   rw [← Measure.restrict_pi_pi, Set.pi_univ_Icc]
   ext S hS
   rw [uniformSquareLaw, Measure.restrict_apply hS, Measure.map_apply e.measurable hS,
@@ -2086,7 +2110,8 @@ theorem uniformSquareLaw_eq_product :
 private theorem uniformSquareLaw_map_coord (i : Fin 2) :
     uniformSquareLaw.map (fun x => x i) = unitIntervalUniformLaw := by
   let := unitIntervalUniformLaw_probability
-  rw [uniformSquareLaw_eq_product, Measure.map_map (by fun_prop) (MeasurableEquiv.toLp 2 _).measurable]
+  rw [uniformSquareLaw_eq_product,
+    Measure.map_map (by fun_prop) (MeasurableEquiv.toLp 2 _).measurable]
   exact (measurePreserving_eval (fun _ : Fin 2 => unitIntervalUniformLaw) i).map_eq
 
 /-- With exactly one nonzero coefficient, **Exercise 47** reduces to the
@@ -2102,7 +2127,8 @@ theorem exercise_8_47_single (i : Fin 2) {c : ℝ} (hc : c ≠ 0) :
   ext S hS
   rw [unitIntervalUniformLaw, Measure.map_apply (by fun_prop) hS,
     Measure.restrict_apply (hS.preimage (by fun_prop)), withDensity_apply _ hS,
-    lintegral_indicator measurableSet_Icc, setLIntegral_const, Measure.restrict_apply measurableSet_Icc]
+    lintegral_indicator measurableSet_Icc, setLIntegral_const,
+    Measure.restrict_apply measurableSet_Icc]
   have h : (fun x : ℝ => c * x) ⁻¹' Icc (min 0 c) (max 0 c) = Icc (0 : ℝ) 1 := by
     ext x
     exact (scaled_unit_interval_iff hc).symm
@@ -2112,7 +2138,8 @@ theorem exercise_8_47_single (i : Fin 2) {c : ℝ} (hc : c ≠ 0) :
 /-- If both coefficients vanish, the projected law is the point mass at zero. -/
 theorem exercise_8_47_zero :
     (uniformSquareLaw : Measure E₂).map (fun _ => (0 : ℝ)) = Measure.dirac 0 := by
-  rw [Measure.map_const, uniformSquareLaw, Measure.restrict_apply_univ, volume_uniformSquare, one_smul]
+  rw [Measure.map_const, uniformSquareLaw, Measure.restrict_apply_univ, volume_uniformSquare,
+    one_smul]
 
 end UniformProjectionMarginals
 

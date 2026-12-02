@@ -9,7 +9,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleVertexPaths
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleBoundaryBasics
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Failure of oscillation-free efficiency for arbitrary volume data
+# Elman, Silvester and Wathen, Chapter 1: Failure of oscillation-free efficiency
 
 On a single square with homogeneous Dirichlet data the conforming bilinear solution is zero. On the
 reference square $(-1,1)^2$, the source $f_n(x,y)=(n+1)((x+1)/2)^n$ has mean one. Its primitive in

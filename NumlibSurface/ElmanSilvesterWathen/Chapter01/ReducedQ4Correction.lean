@@ -148,7 +148,8 @@ private theorem fn_q4Expansion (T : PoissonRectangle) (c : ReducedQ4Node → ℝ
   filter_upwards [ae_all_iff.mpr h] with x hx
   exact Finset.sum_congr rfl fun i _ => hx i
 
-private theorem q4Expansion_injective (T : PoissonRectangle) : Function.Injective (q4Expansion T) := by
+private theorem q4Expansion_injective (T : PoissonRectangle) :
+    Function.Injective (q4Expansion T) := by
   intro c d h
   have he := (fn_q4Expansion T c).symm.trans (h ▸ fn_q4Expansion T d)
   have hc := (q4Combination_continuous T c).continuousOn.eqOn_closure_of_ae_eq

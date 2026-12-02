@@ -8,7 +8,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.TriangularTransportAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.StreamlineError
 
 /-!
-# Elman, Silvester and Wathen, Chapter 7: Constant-wind Galerkin assembly on the physical square triangles
+# Elman, Silvester and Wathen, Chapter 7: Constant-wind Galerkin assembly on the square triangles
 
 This module accompanies Chapter 7 of [elman2014finite]. The unstabilized constant-wind
 convection–diffusion matrix on the fitted triangular grid, restricted to independent Dirichlet

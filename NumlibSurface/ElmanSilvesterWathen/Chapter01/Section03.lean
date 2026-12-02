@@ -812,7 +812,8 @@ noncomputable def conformingTriangleP1 (𝒯 : Triangulation Ω) :
     have h := (SimplexLagrange.p1_eval_eq_nodalInterp
       (⟨q, (mem_restrictTotalDegree _ _ _).mpr hq⟩ : SimplexLagrange.space 2 1)
       (fun j => x j)).symm
-    simpa only [nodalInterp_apply, p1Node_eq_referenceTriangleVertex, eval_bary_eq_baryCoord] using h
+    simpa only [nodalInterp_apply, p1Node_eq_referenceTriangleVertex, eval_bary_eq_baryCoord]
+      using h
 
 /-- The global basis is delta-nodal at the distinct physical mesh nodes. -/
 theorem globalNodalBasis_eval (i j : TriangleGlobalNode 𝒯 E.node) [DecidableEq
@@ -853,9 +854,11 @@ theorem globalNodalBasis_partitionOfUnity {x : FlowSpace 2}
   simp only [nodalInterp_apply, map_one, smul_eq_mul, mul_one] at hconst
   calc
     _ = ∑ i, ∑ j, E.shape j ((𝒯.linearPart T).symm (x - T.1 0)) *
-        (Pi.single i (1 : ℝ) : TriangleGlobalNode 𝒯 E.node → ℝ) (triangleGlobalNode 𝒯 E.node T j) := by
+        (Pi.single i (1 : ℝ) : TriangleGlobalNode 𝒯 E.node →
+        ℝ) (triangleGlobalNode 𝒯 E.node T j) := by
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [globalNodalBasis, Module.Basis.coe_ofEquivFun, globalNodalInterp_on_cell E (Pi.single i 1) T hT]
+      rw [globalNodalBasis, Module.Basis.coe_ofEquivFun,
+        globalNodalInterp_on_cell E (Pi.single i 1) T hT]
     _ = ∑ j, E.shape j ((𝒯.linearPart T).symm (x - T.1 0)) := by
       rw [Finset.sum_comm]
       simp [Pi.single_apply, eq_comm]
@@ -984,7 +987,8 @@ theorem referenceTriangleP2Interp_on_edge (v : FlowSpace 2 → ℝ) (a b : Fin 3
       (referenceTriangleVertex a + s • (referenceTriangleVertex b - referenceTriangleVertex a)) =
       (1 - s) * (2 * (1 - s) - 1) * v (referenceTriangleVertex a) +
       s * (2 * s - 1) * v (referenceTriangleVertex b) +
-      4 * ((1 - s) * s) * v ((1 / 2 : ℝ) • (referenceTriangleVertex a + referenceTriangleVertex b)) := by
+      4 * ((1 - s) * s) *
+      v ((1 / 2 : ℝ) • (referenceTriangleVertex a + referenceTriangleVertex b)) := by
   let y := referenceTriangleVertex a + s • (referenceTriangleVertex b - referenceTriangleVertex a)
   let e := referenceEdge a b hab
   let f (j : SimplexLagrange.P2Index 2) :=
@@ -1051,10 +1055,13 @@ theorem quadraticTriangleNode_midpoint (a b : Fin 3) (hab : a ≠ b) :
     p1Node_eq_referenceTriangleVertex]
 
 /-- The reference quadratic triangle is unisolvent on each edge. -/
-theorem poissonP2_isEdgeUnisolvent : IsEdgeUnisolvent quadraticTriangleNode quadraticTriangleShape := by
+theorem poissonP2_isEdgeUnisolvent :
+    IsEdgeUnisolvent quadraticTriangleNode quadraticTriangleShape := by
   intro a b hab v hv x hx
-  have ha := hv (triangleP2VertexIndex a) (by rw [quadraticTriangleNode_vertex]; exact left_mem_segment ℝ _ _)
-  have hb := hv (triangleP2VertexIndex b) (by rw [quadraticTriangleNode_vertex]; exact right_mem_segment ℝ _ _)
+  have ha := hv (triangleP2VertexIndex a)
+    (by rw [quadraticTriangleNode_vertex]; exact left_mem_segment ℝ _ _)
+  have hb := hv (triangleP2VertexIndex b)
+    (by rw [quadraticTriangleNode_vertex]; exact right_mem_segment ℝ _ _)
   have hc := hv (triangleP2MidpointIndex a b hab) (by
     rw [quadraticTriangleNode_midpoint]
     simpa only [midpoint_eq_smul_add, invOf_eq_inv, one_div] using
@@ -1210,7 +1217,8 @@ theorem triangleP2PhysicalNode_midpoint (𝒯 : Triangulation Ω) (T : 𝒯.elem
       midpoint ℝ (T.val a) (T.val b) := by
   change 𝒯.linearPart T (quadraticTriangleNode (triangleP2MidpointIndex a b hab)) + T.val 0 = _
   rw [quadraticTriangleNode_midpoint, midpoint_eq_smul_add, invOf_eq_inv, one_div,
-    map_smul, map_add, ← 𝒯.affine_referenceTriangleVertex T a, ← 𝒯.affine_referenceTriangleVertex T b]
+    map_smul, map_add, ← 𝒯.affine_referenceTriangleVertex T a,
+    ← 𝒯.affine_referenceTriangleVertex T b]
   module
 
 /-- On each physical edge, the local $P_2$ interpolant uses exactly the data
@@ -1250,7 +1258,8 @@ theorem triangleP2GlobalNode_mem_edge_iff (𝒯 : Triangulation Ω) (T : 𝒯.el
     j.val ∈ segment ℝ (T.val a) (T.val b) ↔
       j = triangleGlobalNode 𝒯 (conformingTriangleP2 𝒯).node T (triangleP2VertexIndex a) ∨
       j = triangleGlobalNode 𝒯 (conformingTriangleP2 𝒯).node T (triangleP2VertexIndex b) ∨
-      j = triangleGlobalNode 𝒯 (conformingTriangleP2 𝒯).node T (triangleP2MidpointIndex a b hab) := by
+      j = triangleGlobalNode 𝒯 (conformingTriangleP2 𝒯).node T
+      (triangleP2MidpointIndex a b hab) := by
   constructor
   · intro hx
     obtain ⟨i, rfl⟩ := (triangleGlobalNode_mem_closedK_iff (conformingTriangleP2 𝒯) T j).mp
@@ -1265,7 +1274,8 @@ theorem triangleP2GlobalNode_mem_edge_iff (𝒯 : Triangulation Ω) (T : 𝒯.el
     · exact (triangleP2PhysicalNode_mem_edge_iff 𝒯 T a b hab _).mpr (Or.inr (Or.inr rfl))
 
 /-- Essential nodal constraints on a prescribed part of the boundary. -/
-noncomputable def triangleFreeNodalSpace (Γ : Set (FlowSpace 2)) : Submodule ℝ (𝒯.polySpace 2 k) where
+noncomputable def triangleFreeNodalSpace (Γ : Set (FlowSpace 2)) :
+    Submodule ℝ (𝒯.polySpace 2 k) where
   carrier := {w | ∀ i : TriangleGlobalNode 𝒯 E.node, i.val ∈ Γ →
     globalSimplicialNodalSpaces E w i = 0}
   zero_mem' := by
@@ -1469,7 +1479,8 @@ structure TriangleDirichletEdgeSpaces (hI : 𝒯.InteriorEdgesSubset)
   /-- The affine translate is the assembled space with the interpolated trace imposed. -/
   trial_eq (g : FlowSpace 2 → ℝ) :
     poissonDiscreteSpaces
-        ((triangleFreeNodalSpace E (triangleEssentialEdgeUnion 𝒯 edges)).map (𝒯.polySpace 2 k).subtype)
+        ((triangleFreeNodalSpace E (triangleEssentialEdgeUnion 𝒯 edges)).map
+          (𝒯.polySpace 2 k).subtype)
         (triangleEssentialNodalLift E (triangleEssentialEdgeUnion 𝒯 edges) g).val =
       (𝒯.polySpace 2 k : Set (SobolevEuclidean 2 1 2 Ω)) ∩
         poissonEssentialTraceSpaces Ω (poissonBoundaryTrace (𝒯.traceFamily hI) Γ)
@@ -1478,7 +1489,8 @@ structure TriangleDirichletEdgeSpaces (hI : 𝒯.InteriorEdgesSubset)
   /-- The affine translate imposes precisely the designated nodal data. -/
   trial_iff_nodal (g : FlowSpace 2 → ℝ) (w : 𝒯.polySpace 2 k) :
     w.val ∈ poissonDiscreteSpaces
-        ((triangleFreeNodalSpace E (triangleEssentialEdgeUnion 𝒯 edges)).map (𝒯.polySpace 2 k).subtype)
+        ((triangleFreeNodalSpace E (triangleEssentialEdgeUnion 𝒯 edges)).map
+          (𝒯.polySpace 2 k).subtype)
         (triangleEssentialNodalLift E (triangleEssentialEdgeUnion 𝒯 edges) g).val ↔
       ∀ i : TriangleGlobalNode 𝒯 E.node, i.val ∈ triangleEssentialEdgeUnion 𝒯 edges →
         𝒯.polySpaceRep 2 w i.val = g i.val
@@ -1541,7 +1553,8 @@ theorem triangleDirichletEdgeSpaces_of_edge_partition (hI : 𝒯.InteriorEdgesSu
   · intro g
     let l := triangleEssentialNodalLift E Γnodes g
     refine globalNodalTraceInterpolation E (𝒯.traceFamily hI) hΓ hcover hunis l ?_
-    exact (triangle_mem_essentialNodalSpace_iff E Γnodes g l).mp (by rw [sub_self]; exact zero_mem _)
+    exact (triangle_mem_essentialNodalSpace_iff E Γnodes g l).mp
+      (by rw [sub_self]; exact zero_mem _)
 
 /-- The actual $P_1$ and $P_2$ Dirichlet spaces on selected exterior edges,
 allowing the measured part to omit a set of arclength zero on each edge. -/

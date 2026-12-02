@@ -28,7 +28,8 @@ transverse coordinate on every nondegenerate rectangular cell. -/
 theorem poiseuilleVelocity_not_ae_q1 (T : PoissonRectangle) (a b c d : ℝ) :
     ¬ (fun x => poiseuilleVelocity x 0) =ᵐ[μ[T.cell]] Chapter06.rectangularQ1 a b c d := by
   intro h
-  have he : Set.EqOn (fun x => poiseuilleVelocity x 0) (Chapter06.rectangularQ1 a b c d) T.cell := by
+  have he : Set.EqOn (fun x => poiseuilleVelocity x 0)
+      (Chapter06.rectangularQ1 a b c d) T.cell := by
     apply Measure.eqOn_open_of_ae_eq h T.cell.isOpen
     · simp only [poiseuilleVelocity, planeVector_zero_coord]
       fun_prop
@@ -92,11 +93,13 @@ theorem remark_3_13 (T : PoissonRectangle) (p : SobolevEuclidean 2 1 2 T.cell) (
     (hp : fn p =ᵐ[μ[T.cell]] fun x => poiseuillePressure x + g)
     {C h H : ℝ} (hC : 0 < C) (hh : 0 < h) (hH : 0 ≤ H) :
     0 < C * h * (H + gradNorm p) ∧
-      (∀ a b c d, ¬ (fun x => poiseuilleVelocity x 0) =ᵐ[μ[T.cell]] Chapter06.rectangularQ1 a b c d) ∧
+      (∀ a b c d, ¬ (fun x => poiseuilleVelocity x 0) =ᵐ[μ[T.cell]]
+      Chapter06.rectangularQ1 a b c d) ∧
       ∀ k, ¬ (fun x => poiseuillePressure x + g) =ᵐ[μ[T.cell]] (fun _ => k) := by
   let μ := μ[T.cell]
   let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr
-    (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
+    (Metric.isBounded_closedBall.subset
+      (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
   let : NeZero μ := ⟨fun hz => by
     have h := poissonRectangle_measureReal_cell T
     change μ.real univ = _ at h

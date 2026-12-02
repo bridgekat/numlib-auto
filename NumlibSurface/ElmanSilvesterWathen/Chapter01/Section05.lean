@@ -360,15 +360,16 @@ theorem poissonMixedLogCutoff_contDiff {t : ℝ} (ht : 0 < t) :
   intro x
   by_cases hx : x = 0
   · subst x
-    apply contDiffAt_const.congr_of_eventuallyEq
+    refine (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
     filter_upwards [ball_mem_nhds (0 : FlowSpace 2) (Real.exp_pos (-t))] with y hy
     exact poissonMixedLogCutoff_eq_zero ht (mem_ball_zero_iff.mp hy).le
   · have hlog : ContDiffAt ℝ ((⊤ : ℕ∞) : WithTop ℕ∞)
         (fun y : FlowSpace 2 => Real.log (‖y‖ ^ 2)) x :=
       ((show ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (id : FlowSpace 2 → FlowSpace 2) from
         contDiff_id).norm_sq ℝ |>.contDiffAt).log (pow_ne_zero _ (norm_ne_zero_iff.mpr hx))
-    apply (Real.smoothTransition.contDiff.contDiffAt.comp x
-      (contDiffAt_const.add (hlog.div_const (2 * t)))).congr_of_eventuallyEq
+    have hcomp := Real.smoothTransition.contDiff.contDiffAt.comp x
+      ((contDiffAt_const (c := (1 : ℝ))).add (hlog.div_const (2 * t)))
+    refine hcomp.congr_of_eventuallyEq ?_
     filter_upwards [isClosed_singleton.isOpen_compl.mem_nhds
       (show x ∈ ({0} : Set (FlowSpace 2))ᶜ from hx)] with y hy
     exact ite_eq_right hy
@@ -1006,18 +1007,21 @@ private theorem triangle_adjacent_product_bounds (T : Cell) {i : Fin 3}
   · rw [max_eq_right hab] at hmax
     have e := le_antisymm hmax hb
     rw [e]
-    nlinarith [mul_le_mul_of_nonneg_left (htb.trans (add_le_add_left hca a)) (show 0 ≤ b from dist_nonneg)]
+    nlinarith [mul_le_mul_of_nonneg_left (htb.trans (add_le_add_left hca a)) (show 0 ≤ b
+      from dist_nonneg)]
   · rw [max_eq_left hba] at hmax
     have e := le_antisymm hmax ha
     rw [e]
-    nlinarith [mul_le_mul_of_nonneg_left (hta.trans (add_le_add_left hcb b)) (show 0 ≤ a from dist_nonneg)]
+    nlinarith [mul_le_mul_of_nonneg_left (hta.trans (add_le_add_left hcb b)) (show 0 ≤ a
+      from dist_nonneg)]
 
 /-- **Proposition 1.14** of [elman2014finite], (1.74). The area is bounded
 above and below by the square of the longest edge times the sine of the
 smallest angle, with the constants printed in the source. -/
 theorem proposition_1_14 (T : Cell) :
     poissonTriangleSize T ^ 2 / 4 * Real.sin (poissonTriangleMinAngle T) ≤ poissonTriangleArea T ∧
-      poissonTriangleArea T ≤ poissonTriangleSize T ^ 2 / 2 * Real.sin (poissonTriangleMinAngle T) := by
+      poissonTriangleArea T ≤
+      poissonTriangleSize T ^ 2 / 2 * Real.sin (poissonTriangleMinAngle T) := by
   obtain ⟨i, hi⟩ := poissonTriangleMinAngle_attained T
   obtain ⟨hl, hu⟩ := triangle_adjacent_product_bounds T hi
   have hs : 0 ≤ Real.sin (poissonTriangleMinAngle T) := hi ▸ T.sin_triangleAngle_nonneg i
@@ -1106,13 +1110,16 @@ theorem poissonTriangle_affine_norm_bounds (T : Cell) :
       ‖((poissonTriangleLinearPart T).symm : Plane →L[ℝ] Plane)‖ ^ 2 ≤
         2 * poissonTriangleSize T ^ 2 / (2 * poissonTriangleArea T) ^ 2 := by
   have hL : (poissonTriangleLinearPart T : Plane →L[ℝ] Plane) =
-      (triangleJacobian (T.points 0) (T.points 1) (T.points 2))ᵀ.toEuclideanLin.toContinuousLinearMap :=
+      (triangleJacobian (T.points 0) (T.points 1)
+      (T.points 2))ᵀ.toEuclideanLin.toContinuousLinearMap :=
     congrArg LinearMap.toContinuousLinearMap (poissonTriangleLinearPart_matrix T)
   have hLi : ((poissonTriangleLinearPart T).symm : Plane →L[ℝ] Plane) =
-      ((triangleJacobian (T.points 0) (T.points 1) (T.points 2))ᵀ)⁻¹.toEuclideanLin.toContinuousLinearMap :=
+      ((triangleJacobian (T.points 0) (T.points 1)
+      (T.points 2))ᵀ)⁻¹.toEuclideanLin.toContinuousLinearMap :=
     congrArg LinearMap.toContinuousLinearMap (poissonTriangleLinearPart_inv_matrix T)
   have hsum : ‖T.points 1 - T.points 0‖ ^ 2 + ‖T.points 2 - T.points 0‖ ^ 2 ≤
-      2 * poissonTriangleSize T ^ 2 := by linarith [triangle_edge_sq_le T 1, triangle_edge_sq_le T 2]
+      2 * poissonTriangleSize T ^ 2 := by
+        linarith [triangle_edge_sq_le T 1, triangle_edge_sq_le T 2]
   constructor
   · rw [hL]
     exact (triangle_norm_toCLM_sq_le_frob _).trans ((triangle_frob_sq _ _ _).trans_le hsum)
@@ -1187,7 +1194,8 @@ private theorem triangle_linear_image (T : Cell) :
   (openTriangle_eq_image _ _ _ (triangle_independent T)).symm
 
 private theorem triangle_linear_det_area (T : Cell) :
-    |LinearMap.det (poissonTriangleLinearPart T : Plane →ₗ[ℝ] Plane)| = 2 * poissonTriangleArea T := by
+    |LinearMap.det (poissonTriangleLinearPart T : Plane →ₗ[ℝ] Plane)| =
+      2 * poissonTriangleArea T := by
   rw [poissonTriangleLinearPart, triangle_det_eq, triangle_area_det]
 
 /-- The physical P₁ nodal interpolant, with the basis pulled forward by the
@@ -1227,7 +1235,8 @@ private theorem triangle_sq_seminorm_compare {D D' : Opens Plane} {m m' : ℕ}
     (h : sobolevSeminorm u m 2 D volume ≤
       ENNReal.ofReal a * sobolevSeminorm u' m' 2 D' volume) :
     poissonTriangleDerivativeSq D m u ≤ b * poissonTriangleDerivativeSq D' m' u' := by
-  have hreal := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top h'.sobolevSeminorm_ne_top) h
+  have hreal :=
+    ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top h'.sobolevSeminorm_ne_top) h
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal ha] at hreal
   unfold poissonTriangleDerivativeSq
   calc
@@ -1273,7 +1282,8 @@ theorem lemma_1_11 (T : Cell) {u : Plane → ℝ}
         poissonTriangleDerivativeSq referenceTriangle 1
           (poissonTrianglePullback T u - poissonReferenceP1 (poissonTrianglePullback T u)) := by
   have hφ (i : Fin 3) := memSobolev_comp_affine_inv
-    (poissonTriangleLinearPart T) (T.points 0) (triangle_linear_image T) (reference_bary_memSobolev i)
+    (poissonTriangleLinearPart T) (T.points 0) (triangle_linear_image T)
+      (reference_bary_memSobolev i)
   have hP : MemSobolev (poissonTriangleP1 T u) 1 2 (poissonTriangleOpen T) volume :=
     FiniteElement.memSobolev_nodalInterp hφ u
   have h := poissonTriangle_firstDerivative_affine T (hu.sub hP)
@@ -1432,7 +1442,8 @@ theorem poissonP1Interpolant_eqOn_cell {D : Opens Plane} (𝒯 : Triangulation D
 
 private theorem closedK_eq_convexHull_vertices {D : Opens Plane}
     (𝒯 : Triangulation D) (T : 𝒯.elems) : 𝒯.closedK T = convexHull ℝ (Set.range T.val) := by
-  refine subset_antisymm ?_ (convexHull_min ?_ (convex_closedTriangle (T.val 0) (T.val 1) (T.val 2)))
+  refine subset_antisymm ?_
+    (convexHull_min ?_ (convex_closedTriangle (T.val 0) (T.val 1) (T.val 2)))
   · rintro _ ⟨x, hx, rfl⟩
     change 0 ≤ x 0 ∧ 0 ≤ x 1 ∧ x 0 + x 1 ≤ 1 at hx
     rw [triangleAffine_eq_barycentric]
@@ -1537,7 +1548,8 @@ theorem poissonP1Interpolation_gradient_le :
   rw [triangleDerivativeSq_eq_sum 𝒯 hv, Finset.mul_sum, Finset.mul_sum]
   refine Finset.sum_le_sum fun T _ => ?_
   let Δ := poissonTriangleSimplex 𝒯 T
-  have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi hθ (hθ'.trans_lt (by linarith [Real.pi_pos]))
+  have hs : 0 < Real.sin θ :=
+    Real.sin_pos_of_pos_of_lt_pi hθ (hθ'.trans_lt (by linarith [Real.pi_pos]))
   have hsin : Real.sin θ ≤ Real.sin (poissonTriangleMinAngle Δ) :=
     Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos])
       ((poissonTriangleMinAngle_le_pi_div_three Δ).trans (by linarith [Real.pi_pos])) (hangle T)
@@ -1580,11 +1592,13 @@ private theorem triangle_localInterpolation_L2 :
       MemSobolev v 2 2 (poissonTriangleOpen T) volume →
       ContinuousOn (poissonTrianglePullback T v) (closure (referenceTriangle : Set Plane)) →
       poissonTriangleDerivativeSq (poissonTriangleOpen T) 0 (v - poissonTriangleP1 T v) ≤
-        (C * poissonTriangleSize T ^ 4) * poissonTriangleDerivativeSq (poissonTriangleOpen T) 2 v := by
+        (C * poissonTriangleSize T ^ 4) *
+        poissonTriangleDerivativeSq (poissonTriangleOpen T) 2 v := by
   obtain ⟨c, hc, hreference⟩ := referenceP1_L2_le
   refine ⟨4 * c ^ 2, by positivity, fun T v hv hcontinuous => ?_⟩
   have hφ (i : Fin 3) := memSobolev_comp_affine_inv
-    (poissonTriangleLinearPart T) (T.points 0) (triangle_linear_image T) (reference_bary_memSobolev i)
+    (poissonTriangleLinearPart T) (T.points 0) (triangle_linear_image T)
+      (reference_bary_memSobolev i)
   have hP : MemSobolev (poissonTriangleP1 T v) 1 2 (poissonTriangleOpen T) volume :=
     FiniteElement.memSobolev_nodalInterp hφ v
   have he : poissonTrianglePullback T (v - poissonTriangleP1 T v) =
@@ -1642,7 +1656,8 @@ private theorem poissonTopDerivativeSq_eq_topSeminorm {D : Opens Plane} {m : ℕ
     poissonTopDerivativeSq u = topSeminorm ℝ (basisFun (Fin 2) ℝ).toBasis m 2 D volume u ^ 2 := by
   rw [topSeminorm_apply, PiLp.norm_sq_eq_of_L2, poissonTopDerivativeSq]
 
-set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 400000 in
+-- The estimate passes through sums of `Lp` seminorms over a dependent family of multi-indices.
 /-- The squared tensor operator seminorm is controlled by the squared multi-index
 seminorm with a constant independent of the domain and of the function. -/
 theorem poissonTopDerivative_tensorSq_le (m : ℕ) :
@@ -1670,7 +1685,8 @@ theorem poissonTopDerivative_tensorSq_le (m : ℕ) :
       ENNReal.ofReal C * ENNReal.ofReal (topSeminorm ℝ b m 2 D volume u) := by
     calc
       _ ≤ eLpNorm (fun x => ∑ i, A i * ‖d i x‖) 2 μ :=
-        eLpNorm_mono_ae_real ((memSobolev_fn u).memLp_weakIteratedFDeriv le_rfl).aestronglyMeasurable
+        eLpNorm_mono_ae_real
+          ((memSobolev_fn u).memLp_weakIteratedFDeriv le_rfl).aestronglyMeasurable
           hpoint
       _ ≤ ∑ i, eLpNorm (fun x => A i * ‖d i x‖) 2 μ := by
         have hsum : (fun x => ∑ i, A i * ‖d i x‖) = ∑ i, fun x => A i * ‖d i x‖ := by
@@ -1708,8 +1724,11 @@ theorem triangleDerivativeSq_ae_eq {D : Opens Plane} {m : ℕ} {v w : Plane → 
 /-- Order zero of the weak tensor seminorm is the ordinary squared L² norm. -/
 theorem poissonTriangleDerivativeSq_zero {D : Opens Plane} {v : Plane → ℝ}
     (hv : MemSobolev v 0 2 D volume) :
-    poissonTriangleDerivativeSq D 0 v = (eLpNorm v 2 (volume.restrict (D : Set Plane))).toReal ^ 2 := by
-  have hw := (hasWeakIteratedFDerivOn_zero (hv.memLp.locallyIntegrableOn (by norm_num))).weakIteratedFDeriv_ae_eq
+    poissonTriangleDerivativeSq D 0 v =
+      (eLpNorm v 2 (volume.restrict (D : Set Plane))).toReal ^ 2 := by
+  have hw :=
+    (hasWeakIteratedFDerivOn_zero
+    (hv.memLp.locallyIntegrableOn (by norm_num))).weakIteratedFDeriv_ae_eq
   have he : eLpNorm (weakIteratedFDeriv 0 v D volume) 2 (volume.restrict (D : Set Plane)) =
       eLpNorm v 2 (volume.restrict (D : Set Plane)) := by
     refine eLpNorm_congr_norm_ae ?_ hv.memLp.aestronglyMeasurable ?_
@@ -1907,7 +1926,8 @@ theorem theorem_1_10 :
         ((triangleFreeNodalSpace (conformingTriangleP1 𝒯) Γnodes).map (𝒯.polySpace 2 1).subtype)
         (triangleEssentialNodalLift (conformingTriangleP1 𝒯) Γnodes g).val
         (poissonLoad traceN f gN) uh →
-      gradNorm (poissonH2ToH1 u - uh) ≤ C / Real.sin θ * 𝒯.meshSize * Real.sqrt (poissonHessianSq u) := by
+      gradNorm (poissonH2ToH1 u - uh) ≤
+      C / Real.sin θ * 𝒯.meshSize * Real.sqrt (poissonHessianSq u) := by
   obtain ⟨C, hC, hinterp⟩ := poissonP1Interpolation_gradNorm_le
   refine ⟨C, hC, fun {D} 𝒯 u v hv hc θ hθ hθ' hangle {B} tr {Γ Γnodes} hΓ hedge
     g hnodes {σN} traceN {gD gN f uh} hu hh => ?_⟩
@@ -1992,7 +2012,7 @@ of boundary edges. The Sobolev extension hypothesis supplies the continuous
 representative, and vanishing trace supplies the essential nodal values. -/
 theorem theorem_1_10_homogeneous_edges :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {D : Opens Plane} (𝒯 : Triangulation D)
-      (hExt : IsSobolevExtensionDomainAll 2 D) (hI : 𝒯.InteriorEdgesSubset)
+      (_hExt : IsSobolevExtensionDomainAll 2 D) (hI : 𝒯.InteriorEdgesSubset)
       (edges : Finset (𝒯.elems × Fin 3)), (∀ e ∈ edges, 𝒯.IsBoundaryEdge e.1 e.2) →
       ∀ (u : SobolevEuclidean 2 2 2 D) (θ : ℝ), 0 < θ → θ ≤ Real.pi / 3 →
       (∀ T, θ ≤ poissonTriangleMinAngle (poissonTriangleSimplex 𝒯 T)) →
@@ -2005,7 +2025,8 @@ theorem theorem_1_10_homogeneous_edges :
       isPoissonGalerkinSolution
         ((triangleFreeNodalSpace (conformingTriangleP1 𝒯) Γ).map (𝒯.polySpace 2 1).subtype)
         0 (poissonLoad traceN f gN) uh →
-      gradNorm (poissonH2ToH1 u - uh) ≤ C / Real.sin θ * 𝒯.meshSize * Real.sqrt (poissonHessianSq u) := by
+      gradNorm (poissonH2ToH1 u - uh) ≤
+      C / Real.sin θ * 𝒯.meshSize * Real.sqrt (poissonHessianSq u) := by
   obtain ⟨C, hC, hrate⟩ := theorem_1_10
   refine ⟨C, hC, fun {D} 𝒯 hExt hI edges he u θ hθ hθ' hangle {σN} traceN {gN f uh} hu hh => ?_⟩
   obtain ⟨v, hv, hc⟩ := exists_poissonH2_continuous_representative hExt 𝒯.isBounded u
@@ -2070,7 +2091,8 @@ private noncomputable def triangleHessianIndexEquiv : Fin 3 ≃ MultiIndexEq (Fi
 private theorem triangleHessian_ae_congr {D : Opens Plane} {u v : Plane → ℝ}
     (hu : MemSobolev u 2 2 D volume)
     (h : u =ᵐ[volume.restrict (D : Set Plane)] v) :
-    weakIteratedFDeriv 2 v D volume =ᵐ[volume.restrict (D : Set Plane)] weakIteratedFDeriv 2 u D volume :=
+    weakIteratedFDeriv 2 v D volume =ᵐ[volume.restrict (D : Set Plane)]
+      weakIteratedFDeriv 2 u D volume :=
   (ae_restrict_iff' D.isOpen.measurableSet).2
     (((hu.hasWeakIteratedFDerivOn le_rfl).congr_ae h
       (Filter.EventuallyEq.refl _ _)).weakIteratedFDeriv_ae_eq)
@@ -2089,7 +2111,8 @@ noncomputable def poissonTriangleBookHessianSq (D : Opens Plane) (u : Plane → 
 private theorem triangleHessian_eval_ae {D : Opens Plane}
     (u : SobolevEuclidean 2 2 2 D) (i : Fin 3) :
     (fun x => weakIteratedFDeriv 2 (fn u) D volume x (𝓑 ∘ triangleHessianTuple i))
-      =ᵐ[volume.restrict (D : Set Plane)] (weakDeriv u (triangleHessianIndex i).val : Plane → ℝ) := by
+      =ᵐ[volume.restrict (D : Set Plane)] (weakDeriv u (triangleHessianIndex i).val :
+        Plane → ℝ) := by
   exact (weakDeriv_multiIndexCount_ae_eq u (by decide : 2 ≤ 2) (triangleHessianTuple i)).symm
 
 /-- The three coordinate integrals give exactly the existing multi-index weak
@@ -2101,7 +2124,8 @@ theorem poissonTriangleBookHessianSq_eq {D : Opens Plane} (u : SobolevEuclidean 
   have ht := triangleHessian_ae_congr (memSobolev_fn u) hv
   have he (i : Fin 3) :
       (fun x => weakIteratedFDeriv 2 v D volume x (𝓑 ∘ triangleHessianTuple i))
-        =ᵐ[volume.restrict (D : Set Plane)] (weakDeriv u (triangleHessianIndex i).val : Plane → ℝ) :=
+        =ᵐ[volume.restrict (D : Set Plane)] (weakDeriv u (triangleHessianIndex i).val :
+          Plane → ℝ) :=
     (ht.fun_comp (fun F => F (𝓑 ∘ triangleHessianTuple i))).trans (triangleHessian_eval_ae u i)
   calc
     _ = ∫ x in (D : Set Plane), ∑ i : Fin 3,
@@ -2180,13 +2204,16 @@ theorem poissonTriangleBookHessianSq_pullback_eq (T : Cell) {u : Plane → ℝ}
   let g := poissonTriangleHessianDensity D u (A ∘ 𝓑)
   let J := 2 * poissonTriangleArea T
   have hJ : 0 < J := mul_pos (by norm_num) (poissonTriangleArea_pos T)
-  have hpre : affinePreimage A c D = R := affinePreimage_eq_of_image_eq _ _ (triangle_linear_image T)
+  have hpre : affinePreimage A c D = R :=
+    affinePreimage_eq_of_image_eq _ _ (triangle_linear_image T)
   have hw := (hu.hasWeakIteratedFDerivOn (n := 2) le_rfl).comp_affineEquiv A c
-  change HasWeakIteratedFDerivOn 2 (poissonTrianglePullback T u) _ (affinePreimage A c D) volume at hw
+  change HasWeakIteratedFDerivOn 2 (poissonTrianglePullback T u) _ (affinePreimage A c D) volume
+    at hw
   rw [hpre] at hw
   have hpoint : poissonTriangleHessianDensity R (poissonTrianglePullback T u) 𝓑
       =ᵐ[volume.restrict (R : Set Plane)] fun x => g (F x) := by
-    filter_upwards [(ae_restrict_iff' R.isOpen.measurableSet).2 hw.weakIteratedFDeriv_ae_eq] with x hx
+    filter_upwards [(ae_restrict_iff' R.isOpen.measurableSet).2 hw.weakIteratedFDeriv_ae_eq]
+      with x hx
     simp only [g, F, poissonTriangleHessianDensity, hx,
       ContinuousMultilinearMap.compContinuousLinearMap_apply, Function.comp_apply]
     rfl
@@ -2200,7 +2227,8 @@ theorem poissonTriangleBookHessianSq_pullback_eq (T : Cell) {u : Plane → ℝ}
     rw [← triangle_linear_image T, integral_image_eq_integral_abs_det_fderiv_smul volume
       R.isOpen.measurableSet hder hinj.injOn]
     simp only [hdet, smul_eq_mul, integral_const_mul]
-  change (∫ x in (R : Set Plane), poissonTriangleHessianDensity R (poissonTrianglePullback T u) 𝓑 x) =
+  change (∫ x in (R : Set Plane),
+    poissonTriangleHessianDensity R (poissonTrianglePullback T u) 𝓑 x) =
     J⁻¹ * ∫ y in (D : Set Plane), g y
   rw [integral_congr_ae hpoint, hchange, ← mul_assoc, inv_mul_cancel₀ hJ.ne', one_mul]
 
@@ -2228,7 +2256,8 @@ private theorem triangle_hessian_eval_formula (Q : Plane [×2]→L[ℝ] ℝ)
         funext k
         fin_cases k <;> rfl
       have hrepr (x : Plane) (i : Fin 2) : (𝓑).repr x i = x i := by
-        rw [triangleBookBasis, OrthonormalBasis.coe_toBasis_repr_apply, EuclideanSpace.basisFun_repr]
+        rw [triangleBookBasis, OrthonormalBasis.coe_toBasis_repr_apply,
+          EuclideanSpace.basisFun_repr]
       simp only [he, hmix, hrepr]
       ring
 
@@ -2448,14 +2477,18 @@ theorem PoissonRectangle.image_ref (T : PoissonRectangle) :
   have hx := T.width_pos
   have hy := T.height_pos
   have hm (x : Plane) : T.linearPart x + T.center ∈ T.cell ↔ x ∈ poissonReferenceSquare := by
-    change T.linearPart x + T.center ∈ (T.cell : Set Plane) ↔ x ∈ (poissonReferenceSquare : Set Plane)
-    simp only [PoissonRectangle.cell, poissonReferenceSquare, EuclideanSpace.mem_rect, PiLp.add_apply,
+    change T.linearPart x + T.center ∈ (T.cell : Set Plane) ↔
+      x ∈ (poissonReferenceSquare : Set Plane)
+    simp only [PoissonRectangle.cell, poissonReferenceSquare, EuclideanSpace.mem_rect,
+      PiLp.add_apply,
       PoissonRectangle.linearPart_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
     have h0 : 0 < T.width / 2 := by positivity
     have h1 : 0 < T.height / 2 := by positivity
     constructor <;> rintro ⟨ha, hb, hc, hd⟩
-    · exact ⟨(mul_lt_mul_iff_of_pos_left h0).1 (by linarith), (mul_lt_mul_iff_of_pos_left h0).1 (by linarith),
-        (mul_lt_mul_iff_of_pos_left h1).1 (by linarith), (mul_lt_mul_iff_of_pos_left h1).1 (by linarith)⟩
+    · exact ⟨(mul_lt_mul_iff_of_pos_left h0).1 (by linarith),
+        (mul_lt_mul_iff_of_pos_left h0).1 (by linarith),
+        (mul_lt_mul_iff_of_pos_left h1).1 (by linarith),
+        (mul_lt_mul_iff_of_pos_left h1).1 (by linarith)⟩
     · exact ⟨by linarith [mul_lt_mul_of_pos_left ha h0], by linarith [mul_lt_mul_of_pos_left hb h0],
         by linarith [mul_lt_mul_of_pos_left hc h1], by linarith [mul_lt_mul_of_pos_left hd h1]⟩
   ext x
@@ -2476,9 +2509,11 @@ theorem rectangle_norm_le (T : PoissonRectangle) :
   apply Matrix.lpOpNorm_diagonal_le 2 (by dsimp [PoissonRectangle.size]; positivity)
   intro i
   fin_cases i
-  · simpa [PoissonRectangle.size, Real.norm_eq_abs, abs_of_pos hx, abs_of_pos (show 0 < T.width / 2 by positivity)] using
+  · simpa [PoissonRectangle.size, Real.norm_eq_abs, abs_of_pos hx,
+      abs_of_pos (show 0 < T.width / 2 by positivity)] using
       (div_le_div_of_nonneg_right (le_max_left T.width T.height) (by norm_num : 0 ≤ (2 : ℝ)))
-  · simpa [PoissonRectangle.size, Real.norm_eq_abs, abs_of_pos hy, abs_of_pos (show 0 < T.height / 2 by positivity)] using
+  · simpa [PoissonRectangle.size, Real.norm_eq_abs, abs_of_pos hy,
+      abs_of_pos (show 0 < T.height / 2 by positivity)] using
       (div_le_div_of_nonneg_right (le_max_right T.width T.height) (by norm_num : 0 ≤ (2 : ℝ)))
 
 /-- The inverse rectangle map has operator norm bounded by the reciprocal of its shorter
@@ -2527,13 +2562,19 @@ theorem rectangle_aspect_factors (T : PoissonRectangle) :
   rcases le_total T.width T.height with h | h
   · simp only [PoissonRectangle.aspect, PoissonRectangle.size, max_eq_right h,
       max_eq_right (hr.mpr h), max_eq_left (hyx.mpr h)]
-    constructor <;> (field_simp <;> norm_num)
+    constructor
+    · field_simp
+    · field_simp
+      norm_num
   · have hrev : T.height / T.width ≤ T.width / T.height := by
       rw [div_le_div_iff₀ hx hy]
       simpa [pow_two] using pow_le_pow_left₀ hy.le h 2
     simp only [PoissonRectangle.aspect, PoissonRectangle.size, max_eq_left h,
       max_eq_left hrev, max_eq_right (hxy.mpr h)]
-    constructor <;> (field_simp <;> norm_num)
+    constructor
+    · field_simp
+    · field_simp
+      norm_num
 
 private theorem referenceSquare_extension :
     IsSobolevExtensionDomainAll 2 poissonReferenceSquare := by
@@ -2546,10 +2587,12 @@ private theorem referenceSquare_extension :
     (congrArg (fun U : Opens Plane => (U : Set Plane))
       (affinePreimage_eq_of_image_eq _ _ (hT ▸ T.image_ref)).symm)
 
-private theorem referenceSquare_bounded : Bornology.IsBounded (poissonReferenceSquare : Set Plane) :=
+private theorem referenceSquare_bounded :
+    Bornology.IsBounded (poissonReferenceSquare : Set Plane) :=
   Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)
 
-private theorem referenceSquare_preconnected : IsPreconnected (poissonReferenceSquare : Set Plane) := by
+private theorem referenceSquare_preconnected :
+    IsPreconnected (poissonReferenceSquare : Set Plane) := by
   have h (i : Fin 2) : Convex ℝ
       ((EuclideanSpace.proj i : Plane →L[ℝ] ℝ) ⁻¹' Ioo (-1 : ℝ) 1) :=
     (convex_Ioo (-1 : ℝ) 1).linear_preimage (EuclideanSpace.proj i).toLinearMap
@@ -2566,7 +2609,8 @@ private theorem referenceSquare_preconnected : IsPreconnected (poissonReferenceS
 /-- Cartesian coordinates in the closed reference interval determine a point of the closed square.
 -/
 theorem referenceSquare_mem_closure {x : Plane}
-    (hx : ∀ i : Fin 2, x i ∈ Icc (-1 : ℝ) 1) : x ∈ closure (poissonReferenceSquare : Set Plane) := by
+    (hx : ∀ i : Fin 2, x i ∈ Icc (-1 : ℝ) 1) :
+      x ∈ closure (poissonReferenceSquare : Set Plane) := by
   have ht : (1 : ℝ) ∈ closure (Ioo (0 : ℝ) 1) := by rw [closure_Ioo (by norm_num)]; simp
   have hsub : (fun t : ℝ => t • x) '' Ioo (0 : ℝ) 1 ⊆ (poissonReferenceSquare : Set Plane) := by
     rintro _ ⟨t, ht, rfl⟩
@@ -2588,12 +2632,14 @@ def poissonReferenceTensorNode {k : ℕ} (axis : Fin (k + 1) → ℝ)
 /-- The reference tensor-product nodal interpolant on the square. -/
 noncomputable def poissonReferenceTensor {k : ℕ} (axis : Fin (k + 1) → ℝ)
     (u : Plane → ℝ) : Plane → ℝ :=
-  nodalInterp (poissonReferenceTensorNode axis) (fun i x => TensorLagrange.shape axis i (fun j => x j)) u
+  nodalInterp (poissonReferenceTensorNode axis)
+    (fun i x => TensorLagrange.shape axis i (fun j => x j)) u
 
 /-- At a reference tensor node, the tensor interpolant equals the assigned nodal value. -/
 theorem poissonReferenceTensor_apply_node {k : ℕ} {axis : Fin (k + 1) → ℝ}
     (haxis : Function.Injective axis) (u : Plane → ℝ) (i : Fin 2 → Fin (k + 1)) :
-    poissonReferenceTensor axis u (poissonReferenceTensorNode axis i) = u (poissonReferenceTensorNode axis i) := by
+    poissonReferenceTensor axis u (poissonReferenceTensorNode axis i) =
+      u (poissonReferenceTensorNode axis i) := by
   exact (TensorLagrange.isNodalBasis haxis).nodalInterp_apply_node (u ∘ WithLp.toLp 2) i
 
 /-- Each reference tensor shape function is smooth. -/
@@ -2943,7 +2989,8 @@ structure PoissonRectanglePartition (D : Opens Plane) (I : Type*) where
 private theorem rectangleDerivativeSq_eq_sum {D : Opens Plane} {I : Type*} [Fintype I]
     (mesh : PoissonRectanglePartition D I) {m : ℕ} {v : Plane → ℝ}
     (hv : MemSobolev v m 2 D volume) :
-    poissonTriangleDerivativeSq D m v = ∑ i, poissonTriangleDerivativeSq (mesh.cells i).cell m v := by
+    poissonTriangleDerivativeSq D m v = ∑ i,
+      poissonTriangleDerivativeSq (mesh.cells i).cell m v := by
   have h := sobolevSeminorm_rpow_eq_sum (p := 2) ENNReal.ofNat_ne_top
     mesh.cell_le mesh.pairwise_disjoint mesh.ae_union hv
   simp only [ENNReal.toReal_ofNat, ← Nat.cast_ofNat (R := ℝ) (n := 2), ENNReal.rpow_natCast] at h
@@ -2965,7 +3012,8 @@ theorem poissonQ1Interpolation_L2_le :
       (mesh : PoissonRectanglePartition D I) (u : SobolevEuclidean 2 2 2 D) (v : Plane → ℝ),
       fn u =ᵐ[volume.restrict (D : Set Plane)] v → ContinuousOn v (closure (D : Set Plane)) →
       ∀ (iv : SobolevEuclidean 2 1 2 D),
-      (∀ i, fn iv =ᵐ[volume.restrict ((mesh.cells i).cell : Set Plane)] (mesh.cells i).interpolate v) →
+      (∀ i, fn iv =ᵐ[volume.restrict ((mesh.cells i).cell : Set Plane)]
+      (mesh.cells i).interpolate v) →
       ∀ h : ℝ, (∀ i, (mesh.cells i).size ≤ h) →
       ‖rectangleVolumeInclusion D ((poissonH2ToH1 u : SobolevEuclidean 2 1 2 D) - iv)‖ ≤
         C * h ^ 2 * Real.sqrt (poissonHessianSq u) := by
@@ -2998,7 +3046,8 @@ theorem poissonQ1Interpolation_L2_le :
   have hsq := hS.trans (mul_le_mul_of_nonneg_left hH (by positivity))
   have hH₀ : 0 ≤ poissonHessianSq u := Finset.sum_nonneg fun _ _ => sq_nonneg _
   apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
-  rw [Lp.norm_def, rectangleVolumeInclusion, fnL_apply, mul_pow, mul_pow, Real.sq_sqrt (mul_nonneg hA hB), Real.sq_sqrt hH₀]
+  rw [Lp.norm_def, rectangleVolumeInclusion, fnL_apply, mul_pow, mul_pow,
+    Real.sq_sqrt (mul_nonneg hA hB), Real.sq_sqrt hH₀]
   convert hsq using 1
   ring
 
@@ -3009,13 +3058,15 @@ theorem poissonQ1Interpolation_gradNorm_le :
       (mesh : PoissonRectanglePartition D I) (u : SobolevEuclidean 2 2 2 D) (v : Plane → ℝ),
       fn u =ᵐ[volume.restrict (D : Set Plane)] v → ContinuousOn v (closure (D : Set Plane)) →
       ∀ (iv : SobolevEuclidean 2 1 2 D),
-      (∀ i, fn iv =ᵐ[volume.restrict ((mesh.cells i).cell : Set Plane)] (mesh.cells i).interpolate v) →
+      (∀ i, fn iv =ᵐ[volume.restrict ((mesh.cells i).cell : Set Plane)]
+      (mesh.cells i).interpolate v) →
       ∀ β h : ℝ, 0 ≤ β → 0 ≤ h →
       (∀ i, (mesh.cells i).aspect ≤ β) → (∀ i, (mesh.cells i).size ≤ h) →
       gradNorm (poissonH2ToH1 u - iv) ≤ C * β * h * Real.sqrt (poissonHessianSq u) := by
   obtain ⟨A, hA, hlocal⟩ := poissonRectangle_interpolation_gradient_le
   obtain ⟨B, hB, hbook⟩ := poissonHessian_tensorSq_le
-  refine ⟨Real.sqrt (A * B), Real.sqrt_nonneg _, fun {D I} _ mesh u v hv hc iv hi β h hβ hh hasp hsize => ?_⟩
+  refine ⟨Real.sqrt (A * B), Real.sqrt_nonneg _,
+    fun {D I} _ mesh u v hv hc iv hi β h hβ hh hasp hsize => ?_⟩
   have hu := (memSobolev_fn u).congr_ae hv
   have hglobalRep : fn (poissonH2ToH1 u) =ᵐ[volume.restrict (D : Set Plane)] v :=
     hv
@@ -3055,7 +3106,8 @@ theorem theorem_1_19_of_admissible_interpolant :
       (mesh : PoissonRectanglePartition D I) (u : SobolevEuclidean 2 2 2 D) (v : Plane → ℝ),
       fn u =ᵐ[volume.restrict (D : Set Plane)] v → ContinuousOn v (closure (D : Set Plane)) →
       ∀ (iv : SobolevEuclidean 2 1 2 D),
-      (∀ i, fn iv =ᵐ[volume.restrict ((mesh.cells i).cell : Set Plane)] (mesh.cells i).interpolate v) →
+      (∀ i, fn iv =ᵐ[volume.restrict ((mesh.cells i).cell : Set Plane)]
+      (mesh.cells i).interpolate v) →
       ∀ β h : ℝ, 0 ≤ β → 0 ≤ h →
       (∀ i, (mesh.cells i).aspect ≤ β) → (∀ i, (mesh.cells i).size ≤ h) →
       ∀ {σD σN : Measure Plane}
@@ -3170,7 +3222,8 @@ theorem poissonRectangle_hessian_le (T : PoissonRectangle)
   rw [eLpNorm_const_smul] at hnorm
   have hchange := eLpNorm_comp_affine (μ := (volume : Measure Plane)) A c
     T.cell.isOpen.measurableSet (weakDeriv u α.val : Plane → ℝ) 2
-  change eLpNorm p 2 (volume.restrict ((affinePreimage A c T.cell : Opens Plane) : Set Plane)) = _ at hchange
+  change eLpNorm p 2 (volume.restrict ((affinePreimage A c T.cell : Opens Plane) : Set Plane)) = _
+    at hchange
   rw [hpre, hdet, abs_of_pos (inv_pos.mpr hJ), ENNReal.toReal_div, ENNReal.toReal_one,
     ENNReal.toReal_ofNat, ENNReal.ofReal_rpow_of_nonneg (inv_nonneg.mpr hJ.le) (by norm_num),
     ← Real.sqrt_eq_rpow] at hchange
@@ -3297,8 +3350,10 @@ private theorem rectangle_pullback_grad_bound (T : PoissonRectangle)
   have hJ : 0 < J := by dsimp [J]; have := T.width_pos; have := T.height_pos; positivity
   have hsize : 0 ≤ T.size / 2 := by
     exact div_nonneg (T.width_pos.le.trans (le_max_left _ _)) (by norm_num)
-  have h := sobolevSeminorm_comp_affine_le_of_image T.linearPart T.center T.image_ref (memSobolev_fn u)
-  rw [rectangle_linearPart_det, abs_of_pos hJ, Real.rpow_neg hJ.le, ← Real.sqrt_eq_rpow, pow_one] at h
+  have h :=
+    sobolevSeminorm_comp_affine_le_of_image T.linearPart T.center T.image_ref (memSobolev_fn u)
+  rw [rectangle_linearPart_det, abs_of_pos hJ, Real.rpow_neg hJ.le, ← Real.sqrt_eq_rpow, pow_one]
+    at h
   have hC : 0 ≤ T.size / 2 * (Real.sqrt J)⁻¹ := mul_nonneg hsize (by positivity)
   have hnorm : ‖(T.linearPart : Plane →L[ℝ] Plane)‖ * (Real.sqrt J)⁻¹ ≤
       T.size / 2 * (Real.sqrt J)⁻¹ :=
@@ -3359,7 +3414,8 @@ noncomputable def PoissonRectangle.h2Pullback (T : PoissonRectangle)
 composition by the rectangle map. -/
 theorem PoissonRectangle.fn_h2Pullback (T : PoissonRectangle)
     (u : SobolevEuclidean 2 2 2 T.cell) :
-    fn (T.h2Pullback u) =ᵐ[volume.restrict (poissonReferenceSquare : Set Plane)] T.pullback (fn u) :=
+    fn (T.h2Pullback u) =ᵐ[volume.restrict (poissonReferenceSquare : Set Plane)]
+      T.pullback (fn u) :=
   T.fn_sobolevPullback u
 
 /-- **Proposition 1.17** of [elman2014finite], in the book's gradient and
@@ -3469,7 +3525,6 @@ private theorem rectangle_square_linearPart (T : PoissonRectangle)
   rw [PoissonRectangle.linearPart_apply, PiLp.smul_apply, smul_eq_mul, hsize]
   fin_cases i <;> simp [hs]
 
-set_option maxHeartbeats 1200000 in
 /-- For a square, every component of the top weak derivative has the same
 scaling factor. The squared seminorm has the factor $({h}/{2})^{2k}$ in
 order $k+1$ because the Jacobian determinant cancels two powers. -/
@@ -3503,7 +3558,8 @@ theorem poissonSquare_topDerivative_pullback_eq (T : PoissonRectangle)
   change HasWeakIteratedFDerivOn n (T.pullback (fn u)) _ (affinePreimage A c T.cell) volume at hweak
   rw [hpre] at hweak
   have hweakEq :=
-    (hweak.congr_ae (T.fn_sobolevPullback u).symm (Filter.EventuallyEq.refl _ _)).weakIteratedFDeriv_ae_eq
+    (hweak.congr_ae (T.fn_sobolevPullback u).symm
+      (Filter.EventuallyEq.refl _ _)).weakIteratedFDeriv_ae_eq
   have h1 := weakDeriv_ae_eq_weakIteratedFDeriv_apply ur α.val
   have h2 := weakDeriv_ae_eq_weakIteratedFDeriv_apply u α.val
   have he : (fun x => (weakDeriv ur α.val : Plane → ℝ) x) =ᵐ[volume.restrict (R : Set Plane)]
@@ -3514,7 +3570,8 @@ theorem poissonSquare_topDerivative_pullback_eq (T : PoissonRectangle)
     rw [hpre] at h2'
     filter_upwards [h1, h2', (ae_restrict_iff' R.isOpen.measurableSet).2 hweakEq] with x hx1 hx2 hx3
     rw [hx1, hx3, Pi.smul_apply]
-    let dirs := multiIndexTuple ((EuclideanSpace.basisFun (Fin 2) ℝ).toBasis : Fin 2 → Plane) α.val.val
+    let dirs := multiIndexTuple ((EuclideanSpace.basisFun (Fin 2) ℝ).toBasis :
+      Fin 2 → Plane) α.val.val
     change q (A x + c) (fun j => A (dirs j)) = a • p x
     rw [show (fun j => A (dirs j)) = fun j => s • dirs j from funext (fun j => hA (dirs j)),
       ContinuousMultilinearMap.map_smul_univ, Finset.prod_const, Finset.card_univ,
@@ -3524,7 +3581,8 @@ theorem poissonSquare_topDerivative_pullback_eq (T : PoissonRectangle)
   rw [eLpNorm_const_smul] at hnorm
   have hchange := eLpNorm_comp_affine (μ := (volume : Measure Plane)) A c
     T.cell.isOpen.measurableSet (weakDeriv u α.val : Plane → ℝ) 2
-  change eLpNorm p 2 (volume.restrict ((affinePreimage A c T.cell : Opens Plane) : Set Plane)) = _ at hchange
+  change eLpNorm p 2 (volume.restrict ((affinePreimage A c T.cell : Opens Plane) : Set Plane)) = _
+    at hchange
   rw [hpre, hdet, abs_of_pos (inv_pos.mpr hJ), ENNReal.toReal_div, ENNReal.toReal_one,
     ENNReal.toReal_ofNat, ENNReal.ofReal_rpow_of_nonneg (inv_nonneg.mpr hJ.le) (by norm_num),
     ← Real.sqrt_eq_rpow] at hchange
@@ -3640,7 +3698,8 @@ theorem poissonTensorInterpolation_gradNorm_le_of_order {k j : ℕ}
   have hs :
       poissonTriangleDerivativeSq D 1 (fn (poissonHigherToH1 u - iv)) ≤
         (A * β ^ 2 * (h / 2) ^ (2 * j)) * poissonTriangleDerivativeSq D (j + 1) v := by
-    rw [rectangleDerivativeSq_eq_sum mesh herror, rectangleDerivativeSq_eq_sum mesh hu, Finset.mul_sum]
+    rw [rectangleDerivativeSq_eq_sum mesh herror, rectangleDerivativeSq_eq_sum mesh hu,
+      Finset.mul_sum]
     refine Finset.sum_le_sum fun i _ => ?_
     let μ := volume.restrict ((mesh.cells i).cell : Set Plane)
     have hm : fn (poissonHigherToH1 u - iv) =ᵐ[μ] fn (poissonHigherToH1 u) - fn iv :=
@@ -3748,7 +3807,8 @@ theorem refEdge_coords (e : Fin 4) (t : ℝ) :
   funext j
   fin_cases e <;> fin_cases j <;>
     simp [refVertex, edgeStart, edgeEnd, quadrilateralVertexIndex, poissonReferenceTensorNode,
-      TensorLagrange.node, q1Axis, AffineMap.lineMap_apply_module, PiLp.add_apply, PiLp.smul_apply] <;> ring
+      TensorLagrange.node, q1Axis, AffineMap.lineMap_apply_module, PiLp.add_apply, PiLp.smul_apply]
+      <;> ring
 
 private theorem referenceQ1_edge (u : Plane → ℝ) (e : Fin 4) (t : ℝ) :
     poissonReferenceTensor q1Axis u
@@ -4266,7 +4326,8 @@ theorem theorem_1_19 :
         {gN : Lp ℝ 2 σN} {f : Lp ℝ 2 (volume.restrict (D : Set Plane))}
         {uh : SobolevEuclidean 2 1 2 D},
       (gD : Plane → ℝ) =ᵐ[M.triangulation.boundaryMeasure.restrict (M.essentialSides sides)] g →
-      isWeakPoissonSolution D (poissonBoundaryTrace (M.triangulation.traceFamily hI) (M.essentialSides sides))
+      isWeakPoissonSolution D
+      (poissonBoundaryTrace (M.triangulation.traceFamily hI) (M.essentialSides sides))
         traceN gD gN f (poissonH2ToH1 u) →
       isPoissonGalerkinSolution (M.q1TestSpace (M.triangulation.traceFamily hI) sides)
         (M.q1EssentialLift g) (poissonLoad traceN f gN) uh →

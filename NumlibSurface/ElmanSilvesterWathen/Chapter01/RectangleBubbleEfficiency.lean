@@ -65,7 +65,8 @@ theorem poissonRectangleBubbleLoad_bound_by_moments (f : L²[Ω])
     |poissonRectangleBubbleLoad M D R f gN uh i v| ≤
       ‖(poissonRectangleBubbleCoordinates (M.cells i) A[i]).symm v‖ *
         (5 * ((M.cells i).width * (M.cells i).height) * |poissonRectangleResidualMean M f i| +
-          ∑ a : Fin 4, if (i, a) ∈ D then 0 else |poissonRectangleEdgeMoment M R D gN uh (i, a)|) := by
+          ∑ a : Fin 4, if (i, a) ∈
+          D then 0 else |poissonRectangleEdgeMoment M R D gN uh (i, a)|) := by
   classical
   let T := M.cells i
   let c := (poissonRectangleBubbleCoordinates T A[i]).symm v
@@ -78,7 +79,8 @@ theorem poissonRectangleBubbleLoad_bound_by_moments (f : L²[Ω])
       ‖c‖ * (if (i, a) ∈ D then 0 else |poissonRectangleEdgeMoment M R D gN uh (i, a)|) := by
     by_cases h : (i, a) ∈ D
     · have hrep : p =ᵐ[λ[(i, a)]] 0 :=
-        (ae_mem_segment _ _).mono (fun x hx => poissonRectangleBubbleRep_zero_on_essential M D i v h hx)
+        (ae_mem_segment _ _).mono (fun x hx =>
+          poissonRectangleBubbleRep_zero_on_essential M D i v h hx)
       have he : E a = 0 := by
         rw [← integral_zero (μ := λ[(i, a)]) (G := ℝ)]
         exact integral_congr_ae (hrep.mono fun x hx => by

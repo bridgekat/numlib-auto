@@ -51,7 +51,8 @@ theorem stokesRectangle_integral_divergence_of_cellRepresentative {Ω : Opens V}
   have hbounded : Bornology.IsBounded (T : Set V) :=
     M.triangulation.isBounded.subset (M.cell_le i)
   have hInt (k : Fin 2) : Integrable (D k) μ :=
-    memLp_one_iff_integrable.mp ((hC k).memLp_restrict_of_isCompact_closure hbounded.isCompact_closure)
+    memLp_one_iff_integrable.mp
+      ((hC k).memLp_restrict_of_isCompact_closure hbounded.isCompact_closure)
   have hae : (stokesDivergence Ω u : V → ℝ) =ᵐ[μ] fun x => ∑ k : Fin 2, D k x := by
     refine hvol.trans ?_
     rw [stokesDivergence_apply]
@@ -92,7 +93,8 @@ theorem stokesRectangleQ1_integral_divergence_eq_nodalFlux {Ω : Opens V} {I : T
         poissonRectangleSideNormalSign a * (‖Q - P‖ * ((v j P + v j Q) / 2)) := by
   let F (k : Fin 2) := (M.cells i).interpolate (v k)
   have hF (k : Fin 2) : ContDiff ℝ 1 (F k) := by
-    obtain ⟨a, b, c, d, h⟩ := Chapter06.poissonRectangle_interpolate_eq_rectangularQ1 (M.cells i) (v k)
+    obtain ⟨a, b, c, d, h⟩ :=
+      Chapter06.poissonRectangle_interpolate_eq_rectangularQ1 (M.cells i) (v k)
     change ContDiff ℝ 1 ((M.cells i).interpolate (v k))
     rw [h]
     unfold Chapter06.rectangularQ1

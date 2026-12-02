@@ -38,7 +38,6 @@ theorem rectangleQ1Stiffness_diagonal_le (R : PoissonRectangle) (i : Fin 4) :
 
 
 open EuclideanSpace MeasureTheory Set SobolevMultiIndex TopologicalSpace
-open scoped Classical
 
 noncomputable section
 
@@ -49,6 +48,7 @@ private theorem scatter_diagonal_of_injective {N I : Type*} [Fintype I] [Decidab
     {ip : I → N} (hip : Function.Injective ip) (A : Matrix I I ℝ) (a : N) :
     ((connectivity ip : Matrix N I ℝ) * A * (connectivity ip : Matrix N I ℝ)ᵀ) a a =
       ∑ i : I, if ip i = a then A i i else 0 := by
+  classical
   by_cases he : a ∈ Set.range ip
   · obtain ⟨i, rfl⟩ := he
     rw [Matrix.mul_apply, Finset.sum_eq_single i]
@@ -62,7 +62,8 @@ private theorem scatter_diagonal_of_injective {N I : Type*} [Fintype I] [Decidab
         rw [connectivity_apply_of_injective hip, ite_eq_right hj.symm, zero_mul]
       · simp
     · intro j _ hj
-      rw [Matrix.transpose_apply, connectivity_apply_of_injective hip, ite_eq_right hj.symm, mul_zero]
+      rw [Matrix.transpose_apply, connectivity_apply_of_injective hip, ite_eq_right hj.symm,
+        mul_zero]
     · simp
   · have hc (i : I) : ip i ≠ a := fun h => he ⟨i, h⟩
     simp [Matrix.mul_apply, Matrix.transpose_apply, connectivity_apply, hc, fun i => (hc i).symm]
@@ -145,10 +146,11 @@ theorem poissonRectangleQ1VertexHat_eq_massBasis {Ω : Opens V} {I : Type*} [Fin
 
 /-- The physical nodal hat has mesh-uniform gradient energy on
 aspect-ratio-bounded fitted rectangles. -/
-theorem poissonRectangleQ1VertexHat_gradNorm_sq_le {Ω : Opens V} {I : Type*} [Fintype I]
+theorem poissonRectangleQ1VertexHat_gradNorm_sq_le {Ω : Opens V} {I : Type*} [Finite I]
     (M : PoissonRectangleQ1Mesh Ω I) {β : ℝ} (hβ : 0 ≤ β)
     (hshape : ∀ i, (M.cells i).aspect ≤ β) (a : M.Vertex) :
     gradNorm (poissonRectangleQ1VertexHat M a : H[Ω]) ^ 2 ≤ (8 / 3) * β := by
+  let _ := Fintype.ofFinite I
   rw [poissonRectangleQ1VertexHat_eq_massBasis]
   exact poissonQ1MassBasis_gradNorm_sq_le M hβ hshape a
 

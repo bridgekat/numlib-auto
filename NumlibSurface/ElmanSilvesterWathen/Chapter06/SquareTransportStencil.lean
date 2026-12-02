@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquarePhysicalStencil
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.RectangularTransportAssembly
 
 /-!
-# Elman, Silvester and Wathen, Chapter 6: Physical constant-wind square-grid stencils for streamline diffusion
+# Elman, Silvester and Wathen, Chapter 6: Constant-wind square stencils for streamline diffusion
 
 This module accompanies Chapter 6 of [elman2014finite]. For constant wind, the physical rectangular
 transport block has the one-dimensional mass, stiffness, and convection factors in (6.71).

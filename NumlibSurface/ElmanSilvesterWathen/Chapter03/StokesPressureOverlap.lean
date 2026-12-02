@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section02
 import Mathlib.MeasureTheory.Measure.OpenPos
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Decomposition of mean-zero pressure across an interior overlap
+# Elman, Silvester and Wathen, Chapter 3: Decomposition of mean-zero pressure across an overlap
 
 This module accompanies Chapter 3 of [elman2014finite]. A bounded linear decomposition of mean-zero
 pressure between two overlapping open sets. One normalized overlap indicator transfers the integral

@@ -49,12 +49,12 @@ variable {hn1 : n1 + 1 = SC.n}
 
 /-- A grid simplex is an injective sequence of vertices whose consecutive vertices increase in each
 coordinate and whose last vertex is at most one grid step above the first in every coordinate. -/
-def simplex (m:ℕ ) (I : Fin (m+1)→ SC.G) := Function.Injective I
+def simplex (m : ℕ) (I : Fin (m + 1) → SC.G) := Function.Injective I
     ∧ ∀ i < m, ∀ j : Fin SC.n, (I (Fin.ofNat _ i) j).1 ≤ (I (Fin.ofNat _ (i+1)) j).1
     ∧ (I (Fin.last m) j).1 ≤ (I 0 j).1 + 1
 
 /-- A simplex is complete when its vertex labels are exactly the integers from $0$ through $m$. -/
-def complete_simplex (m:ℕ ) (I : Fin (m+1) → SC.G ) := simplex SC m I
+def complete_simplex (m : ℕ) (I : Fin (m + 1) → SC.G) := simplex SC m I
     ∧ Set.range (fun (i:Fin (m+1))↦ SC.RL (I i)) = {j : ℕ | j ≤ m}
 
 /-- A lower-dimensional simplex $I$ is a face of $J$ when both are simplices and every vertex of $I$
@@ -88,10 +88,10 @@ instance decidableRangeSubset {α β γ : Type*} [Fintype α] [Fintype β] [Deci
     (I : α → γ) (J : β → γ) : Decidable (Set.range I ⊆ Set.range J) :=
   decidable_of_iff (∀ a, ∃ b, J b = I a) (by simp [Set.range_subset_iff, Set.mem_range])
 
-instance decidableSimplex (m : ℕ) (I : Fin (m+1) → SC.G) : Decidable (simplex SC m I) :=
+instance decidableSimplex (m : ℕ) (I : Fin (m + 1) → SC.G) : Decidable (simplex SC m I) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-instance decidableCompleteSimplex (m : ℕ) (I : Fin (m+1) → SC.G) :
+instance decidableCompleteSimplex (m : ℕ) (I : Fin (m + 1) → SC.G) :
     Decidable (complete_simplex SC m I) :=
   have : Decidable (Set.range (fun (i : Fin (m+1)) ↦ SC.RL (I i)) = {j : ℕ | j ≤ m}) :=
     decidable_of_iff ((∀ i, SC.RL (I i) ≤ m) ∧ ∀ c ≤ m, ∃ i, SC.RL (I i) = c) (by
@@ -100,39 +100,39 @@ instance decidableCompleteSimplex (m : ℕ) (I : Fin (m+1) → SC.G) :
         fun h ↦ ⟨fun i ↦ (h _).1 ⟨i, rfl⟩, fun c hc ↦ (h c).2 hc⟩⟩)
   inferInstanceAs (Decidable (_ ∧ _))
 
-instance decidableIsFace (I : Fin (n1+1) → SC.G) (J : Fin (SC.n+1) → SC.G) :
+instance decidableIsFace (I : Fin (n1 + 1) → SC.G) (J : Fin (SC.n + 1) → SC.G) :
     Decidable (@is_face SC n1 I J) :=
   inferInstanceAs (Decidable (_ ∧ _ ∧ Set.range I ⊆ Set.range J))
 
-instance decidableIsBoundaryFace (I : Fin (n1+1) → SC.G) :
+instance decidableIsBoundaryFace (I : Fin (n1 + 1) → SC.G) :
     Decidable (@is_boundary_face SC n1 I) :=
   inferInstanceAs (Decidable (∃ J, @is_face SC n1 I J ∧ ∀ J', @is_face SC n1 I J' → J' = J))
 
-instance decidableCompleteBoundaryFace (I : Fin (n1+1) → SC.G) :
+instance decidableCompleteBoundaryFace (I : Fin (n1 + 1) → SC.G) :
     Decidable (@complete_boundary_face SC n1 I) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- Case A holds when all vertices of the simplex have coordinate $j$ equal to the lower grid
 endpoint for some coordinate $j$. -/
-def case_A (I : Fin (n1 +1) → SC.G) := ∃ j, ∀ k, I k j = 0
+def case_A (I : Fin (n1 + 1) → SC.G) := ∃ j, ∀ k, I k j = 0
 
 /-- Case B holds when all vertices have some coordinate equal to the upper grid endpoint. -/
-def case_B (I : Fin (n1 +1) → SC.G) := ∃ j, ∀ k, I k j = Fin.last SC.p
+def case_B (I : Fin (n1 + 1) → SC.G) := ∃ j, ∀ k, I k j = Fin.last SC.p
 
 /-- Case C holds when all vertices share a coordinate value strictly between the two grid endpoints.
 -/
-def case_C (I : Fin (n1 +1) → SC.G) :=
+def case_C (I : Fin (n1 + 1) → SC.G) :=
     ∃ j, ∃ (q : Fin (SC.p + 1)), (q ≠ 0 ∧ q ≠ Fin.last SC.p ) ∧ ∀ k, I k j = q
 
 /-- Case D holds when no coordinate is constant across all vertices at any grid value. -/
-def case_D (I : Fin (n1 +1) → SC.G) := ∀ j, ∀ q, ∃ k,I k j ≠ q
+def case_D (I : Fin (n1 + 1) → SC.G) := ∀ j, ∀ q, ∃ k,I k j ≠ q
 
 
 /-- Every simplex satisfies at least one of the four coordinate cases A through D. -/
-lemma one_of_ABCD (I : Fin (n1 +1) → SC.G) :
+lemma one_of_ABCD (I : Fin (n1 + 1) → SC.G) :
     case_A SC I ∨ case_B SC I ∨ case_C SC I ∨ case_D SC I := by {
   by_cases h1 : case_D SC I
-  exact Or.inr (Or.inr (Or.inr h1))
+  · exact Or.inr (Or.inr (Or.inr h1))
   unfold case_D at h1
   push Not at h1
   obtain ⟨j , ⟨ q, h2 ⟩⟩ := h1
@@ -160,8 +160,8 @@ section simplex_properties
 
 
 /-- Along a simplex, each coordinate is nondecreasing as the vertex index increases. -/
-lemma monotone_1_of_simplex {m:ℕ } (I : Fin (m+1)→ SC.G) (hs : simplex SC m I) (i1 i2 : Fin (m+1))
-    (h1 : i1 ≤ i2) : ∀ j, I i1 j ≤ I i2 j := by {
+lemma monotone_1_of_simplex {m : ℕ} (I : Fin (m + 1) → SC.G) (hs : simplex SC m I)
+    (i1 i2 : Fin (m + 1)) (h1 : i1 ≤ i2) : ∀ j, I i1 j ≤ I i2 j := by {
   intro j
   let f := fun i ↦ I i j
   have h2 := @Fin.monotone_iff_le_succ m _ _ f
@@ -175,7 +175,8 @@ lemma monotone_1_of_simplex {m:ℕ } (I : Fin (m+1)→ SC.G) (hs : simplex SC m 
 }
 
 /-- The vertex order in a simplex agrees exactly with coordinatewise order of its vertices. -/
-lemma monotone_2_of_simplex {m:ℕ } (I : Fin (m+1)→ SC.G) (hs : simplex SC m I) (i1 i2 : Fin (m+1)) :
+lemma monotone_2_of_simplex {m : ℕ} (I : Fin (m + 1) → SC.G) (hs : simplex SC m I)
+    (i1 i2 : Fin (m + 1)) :
     i1 ≤ i2 ↔ ∀ j, I i1 j ≤ I i2 j := by {
   apply Iff.intro
   {
@@ -196,10 +197,10 @@ lemma monotone_2_of_simplex {m:ℕ } (I : Fin (m+1)→ SC.G) (hs : simplex SC m 
 }
 
 /-- For each coordinate, the last vertex is at most one grid step above the first. -/
-lemma last_of_simplex {m: ℕ} I (hs : simplex SC m I) j :
+lemma last_of_simplex {m : ℕ} I (hs : simplex SC m I) j :
     (I (Fin.last m) j).1 ≤ (I 0 j).1 + 1 := by {
   cases m
-  simp only [Fin.last_zero, Fin.isValue, le_add_iff_nonneg_right, zero_le]
+  · simp only [Fin.last_zero, Fin.isValue, le_add_iff_nonneg_right, zero_le]
   rename_i m
   have h3 : 0 < m + 1 := by omega
   exact (hs.2 0 h3 j).2
@@ -207,11 +208,11 @@ lemma last_of_simplex {m: ℕ} I (hs : simplex SC m I) j :
 
 /-- For any two vertices of a simplex, the coordinate of the first is at most one greater than that
 of the second. -/
-lemma le_add_one_of_simplex {m: ℕ} I (hs : simplex SC m I) (i1 i2 : Fin (m+1)) j :
+lemma le_add_one_of_simplex {m : ℕ} I (hs : simplex SC m I) (i1 i2 : Fin (m + 1)) j :
     (I i1 j).1 ≤ (I i2 j).1 + 1 := by {
   have h1 := last_of_simplex SC I hs j
   apply le_trans _ (le_trans h1 _)
-  apply monotone_1_of_simplex SC I hs _ _ (Fin.le_last i1)
+  · apply monotone_1_of_simplex SC I hs _ _ (Fin.le_last i1)
   apply Nat.add_le_add_right
   apply monotone_1_of_simplex SC I hs _ _ (Fin.zero_le i2)
 }
@@ -220,7 +221,7 @@ end simplex_properties
 
 
 /-- If the cube has positive dimension, its upper grid endpoint is nonzero. -/
-lemma p_ne_zero_of_cube {hn1 : n1 + 1 = SC.n}: Fin.last SC.p ≠ 0 := by {
+lemma p_ne_zero_of_cube {hn1 : n1 + 1 = SC.n} : Fin.last SC.p ≠ 0 := by {
   simp only [ne_eq, Fin.last_eq_zero_iff]
   intro h1
   let v : Fin SC.n → Fin (SC.p + 1) := fun _ ↦ 0
@@ -240,7 +241,7 @@ section simplex_child
 
 /-- Insert an index into the ordered list of $n_1+1$ vertices by shifting entries at or after the
 selected position. -/
-def insert_index (j : Fin (SC.n+1)) (a: Fin (n1 +1 )) : Fin (SC.n+1) :=
+def insert_index (j : Fin (SC.n + 1)) (a : Fin (n1 + 1)) : Fin (SC.n+1) :=
 { val := if a.val < j.val then a.val else a.val+1,
   isLt := by {
     by_cases hlt : a.val < j.val
@@ -257,7 +258,7 @@ def insert_index (j : Fin (SC.n+1)) (a: Fin (n1 +1 )) : Fin (SC.n+1) :=
 
 /-- Delete vertex index $j$ from a maximal simplex by composing with the order-preserving insertion
 of all remaining indices. -/
-def delete_vertex (j: Fin (SC.n+1)) (I : Fin (SC.n+1)→ SC.G) : Fin (n1 + 1) → SC.G :=
+def delete_vertex (j : Fin (SC.n + 1)) (I : Fin (SC.n + 1) → SC.G) : Fin (n1 + 1) → SC.G :=
   fun a ↦ I (@insert_index SC n1 hn1 j a)
 
 /-- The insertion map never maps a lower-dimensional index to the deleted index. -/
@@ -277,7 +278,7 @@ lemma insert_index_ne j a : @insert_index SC n1 hn1 j a ≠ j := by {
 
 /-- Every maximal-simplex index other than $j$ is the insertion of a unique lower-dimensional index.
 -/
-lemma almost_surjective_of_insert_index (j : Fin (SC.n+1)) (a : Fin (SC.n+1)) (h : a ≠ j)
+lemma almost_surjective_of_insert_index (j : Fin (SC.n + 1)) (a : Fin (SC.n + 1)) (h : a ≠ j)
     : ∃ k : Fin (n1 + 1) , a = @insert_index SC n1 hn1 j k := by {
   unfold insert_index
   by_cases hlt : a.1 < j.1
@@ -299,15 +300,15 @@ lemma almost_surjective_of_insert_index (j : Fin (SC.n+1)) (a : Fin (SC.n+1)) (h
     }
     let a1 := a.1 - 1
     have h3 : a1 + 1 = a.1 := by {
-      show a.1 - 1 + 1 = a.1
+      change a.1 - 1 + 1 = a.1
       omega
     }
     let a1f := Fin.ofNat (n1 + 1) a1
     use a1f
     ext
-    have h4 : a1 < n1 +1 := by {
+    have h4 : a1 < n1 + 1 := by {
       have h5 := a.2
-      show a.1 - 1 < n1 + 1
+      change a.1 - 1 < n1 + 1
       omega
     }
     have h6 : a1f.1 = a1 := by {
@@ -317,7 +318,7 @@ lemma almost_surjective_of_insert_index (j : Fin (SC.n+1)) (a : Fin (SC.n+1)) (h
     }
     have h5 : ¬ (a1f < j.1) := by {
       simp only [not_lt, h6]
-      show j.1 ≤ a.1 - 1
+      change j.1 ≤ a.1 - 1
       omega
     }
     simp only [h5, ↓reduceIte]
@@ -361,7 +362,7 @@ lemma insert_index_inj j : Function.Injective (@insert_index SC n1 hn1 j) := by 
 
 /-- For a simplex, deleting two different vertices gives different lower-dimensional vertex maps. -/
 lemma delete_vertex_inj J {hs : simplex SC SC.n J} i1 i2
-    (h1 : @delete_vertex SC n1 hn1 i1 J = @delete_vertex SC n1 hn1 i2 J ) : i1 = i2 := by {
+    (h1 : @delete_vertex SC n1 hn1 i1 J = @delete_vertex SC n1 hn1 i2 J) : i1 = i2 := by {
   by_contra h2
   obtain ⟨k, h3 ⟩ := @almost_surjective_of_insert_index SC n1 hn1 i2 i1 h2
   apply @insert_index_ne SC n1 hn1 i1 k
@@ -415,19 +416,19 @@ lemma delete_vertex_is_face J {hs : simplex SC SC.n J} i :
 }
 
 /-- A strictly increasing map from a finite initial segment to itself is the identity. -/
-lemma is_id_of_strict_mono (m: ℕ ) (f : Fin m → Fin m) (hsm : StrictMono f)
+lemma is_id_of_strict_mono (m : ℕ) (f : Fin m → Fin m) (hsm : StrictMono f)
     : ∀ k, f k = k := by {
   suffices h1 : ∀ (a : ℕ), ∀ k, k.1 < a → f k = k by {
     intro k
     exact h1 m k k.2
   }
   intro a
-  induction' a with a ha
-  {
+  induction a with
+  | zero => {
     intro k h1
     omega
   }
-  {
+  | succ a ha => {
     have h1 : Function.Injective f := by {exact StrictMono.injective hsm}
     have h2 : Function.Surjective f := Finite.surjective_of_injective h1
     intro k hk
@@ -437,7 +438,7 @@ lemma is_id_of_strict_mono (m: ℕ ) (f : Fin m → Fin m) (hsm : StrictMono f)
       omega
     }
     by_cases h4 : f k < k
-    apply h1 (h3 (f k) h4)
+    · apply h1 (h3 (f k) h4)
     simp only [not_lt] at h4
     apply le_antisymm _ h4
     obtain ⟨l, h9⟩ := h2 k
@@ -488,12 +489,12 @@ lemma is_insert_index_of_strict_mono f (hsm : StrictMono f)
 
 /-- A lower-dimensional simplex is a face of a maximal simplex exactly when it is obtained by
 deleting one vertex. -/
-lemma child_simplex_char (I : Fin (n1 +1) → SC.G) J {hs : simplex SC SC.n J}
+lemma child_simplex_char (I : Fin (n1 + 1) → SC.G) J {hs : simplex SC SC.n J}
     : is_face SC I J ↔ ∃ i, I = @delete_vertex SC n1 hn1 i J := by {
   apply Iff.intro
   {
     intro h1
-    have h2 : ∃ (f : Fin (n1+1) → Fin (SC.n+1)), ∀ k, I k = J (f k) := by {
+    have h2 : ∃ (f : Fin (n1 + 1) → Fin (SC.n+1)), ∀ k, I k = J (f k) := by {
       have h2 := h1.2.2
       have h3 : ∀ k, ∃ j, I k = J j := by {
         intro k
@@ -580,15 +581,15 @@ lemma insert_vertex I (v : SC.G) j :
 
 /-- When an index lies immediately before the inserted index, its image and the image of its
 successor are the two indices surrounding the insertion. -/
-lemma surround_index (j : Fin (SC.n + 1)) (i : Fin (n1 + 1)) (hij : i.1 + 1 = j.1 )
-    (hj1 : j ≠ Fin.last SC.n): ((@insert_index SC n1 hn1 j i).1 + 1 = j.1
+lemma surround_index (j : Fin (SC.n + 1)) (i : Fin (n1 + 1)) (hij : i.1 + 1 = j.1)
+    (hj1 : j ≠ Fin.last SC.n) : ((@insert_index SC n1 hn1 j i).1 + 1 = j.1
     ∧ j.1 + 1 = @insert_index SC n1 hn1 j (i+1)) := by {
   unfold insert_index
   have h2 : i.1 < j.1 := by omega
   have h3 : (i+1).1 = i.1 + 1 := by {
     refine Fin.val_add_one_of_lt ?_
     simp only [Nat.succ_eq_add_one]
-    show i.1 < n1
+    change i.1 < n1
     have h6 := Fin.val_lt_last hj1
     omega
   }
@@ -642,9 +643,8 @@ lemma parent_simplex_case_BC I (hs : simplex SC n1 I) J
     (h1 : I = @delete_vertex SC n1 hn1 0 J) (h2 : J 0 ≠ I 0)
     (h3 : ∀ k, J 0 k ≤ I 0 k ∧ (I (Fin.last n1) k).1 ≤ (J 0 k).1 + 1) : is_face SC I J := by {
   suffices h4 : simplex SC SC.n J by {
-    rw [child_simplex_char]
+    rw [@child_simplex_char SC n1 hn1 I J h4]
     use 0
-    exact h4
   }
   have h4 : J 0 ∉ Set.range I := by {
     intro h5
@@ -677,11 +677,11 @@ lemma parent_simplex_case_BC I (hs : simplex SC n1 I) J
     }
     rename_i j2
     rw [h5 j2]
-    apply monotone_1_of_simplex SC I hs
-    simp only [Fin.ofNat_eq_cast]
-    apply Fin.natCast_mono
-    exact Nat.le_of_lt_succ hj1
-    exact Nat.le_add_right j2 1
+    · apply monotone_1_of_simplex SC I hs
+      simp only [Fin.ofNat_eq_cast]
+      apply Fin.natCast_mono
+      · exact Nat.le_of_lt_succ hj1
+      exact Nat.le_add_right j2 1
     exact Nat.lt_of_succ_lt hj1
   }
   {
@@ -702,9 +702,8 @@ lemma parent_simplex_case_AC I (hs : simplex SC n1 I) J j (hj : j = Fin.last SC.
     (h1 : I = @delete_vertex SC n1 hn1 j J) (h2 : J j ≠ I (Fin.last n1))
     (h3 : ∀ k, I (Fin.last n1) k ≤ J j k ∧ (J j k).1 ≤ (I 0 k).1 + 1) : is_face SC I J := by {
   suffices h4 : simplex SC SC.n J by {
-    rw [child_simplex_char]
+    rw [@child_simplex_char SC n1 hn1 I J h4]
     use j
-    exact h4
   }
   have h4 : J j ∉ Set.range I := by {
     intro h5
@@ -724,13 +723,13 @@ lemma parent_simplex_case_AC I (hs : simplex SC n1 I) J j (hj : j = Fin.last SC.
     have h7 : (Fin.ofNat (n1+1) j2).1 < (Fin.last SC.n).1 := by {
       simp only [Fin.ofNat_eq_cast, Fin.val_last]
       rw [Fin.val_cast_of_lt]
-      exact h6
+      · exact h6
       rwa [←hn1] at h6
     }
     simp only [h7,↓reduceIte]
     simp only [Fin.ofNat_eq_cast]
     rw [Fin.val_cast_of_lt, Fin.val_cast_of_lt]
-    rwa [←hn1] at h6
+    · rwa [←hn1] at h6
     exact Nat.lt_add_right 1 h6
   }
   apply And.intro ( parent_injective SC I hs J j h1 h4)
@@ -744,8 +743,8 @@ lemma parent_simplex_case_AC I (hs : simplex SC n1 I) J j (hj : j = Fin.last SC.
       apply monotone_1_of_simplex SC I hs
       simp only [Fin.ofNat_eq_cast]
       apply Fin.natCast_mono
-      apply Nat.le_of_lt_add_one
-      rwa [hn1]
+      · apply Nat.le_of_lt_add_one
+        rwa [hn1]
       exact Nat.le_add_right j1 1
     }
     have h16 : j1+1 = SC.n := by omega
@@ -776,12 +775,11 @@ lemma parent_simplex_case_AC I (hs : simplex SC n1 I) J j (hj : j = Fin.last SC.
 /-- If the inserted vertex lies between consecutive vertices coordinatewise, adjoining it produces a
 maximal simplex. -/
 lemma parent_simplex_case_D I (hs : simplex SC n1 I) J j i
-    (hij : i.1 + 1 = j.1 ) (h1 : I = @delete_vertex SC n1 hn1 j J) (h2 : J j ∉ Set.range I)
-    (h3 : ∀ k, I i k ≤ J j k ∧ J j k ≤ I (i+1) k) : is_face SC I J := by {
+    (hij : i.1 + 1 = j.1) (h1 : I = @delete_vertex SC n1 hn1 j J) (h2 : J j ∉ Set.range I)
+    (h3 : ∀ k, I i k ≤ J j k ∧ J j k ≤ I (i + 1) k) : is_face SC I J := by {
   suffices h4 : simplex SC SC.n J by {
-    rw [child_simplex_char]
+    rw [@child_simplex_char SC n1 hn1 I J h4]
     use j
-    exact h4
   }
   have h5 j3 : j3 ≠ j → ∃ i3, j3 = @insert_index SC n1 hn1 j i3 := by {
     apply almost_surjective_of_insert_index
@@ -810,7 +808,7 @@ lemma parent_simplex_case_D I (hs : simplex SC n1 I) J j i
     by_cases h8 : i2 = j.1
     {
       convert h5.2
-      simp only [h8, Fin.cast_val_eq_self]
+      · simp only [h8, Fin.cast_val_eq_self]
       have h11 : j ≠ Fin.last SC.n := by {
         suffices h12 : j.1 ≠ SC.n by exact Ne.symm (Fin.ne_of_val_ne (Ne.symm h12))
         rw [←h8]
@@ -825,8 +823,8 @@ lemma parent_simplex_case_D I (hs : simplex SC n1 I) J j i
       rw [←h9] at h6
       simp only [Nat.add_right_cancel_iff] at h6
       convert h5.1
-      rw [←h6]
-      simp only [Fin.cast_val_eq_self]
+      · rw [←h6]
+        simp only [Fin.cast_val_eq_self]
       rw [h9]
       simp only [Fin.cast_val_eq_self]
     }
@@ -860,7 +858,7 @@ lemma parent_simplex_case_D I (hs : simplex SC n1 I) J j i
     rw [←h21.le_iff_le]
     rw [←hi3, ← hi4]
     refine (Fin.natCast_le_natCast ?_ h4).mpr ?_
-    exact Nat.le_of_succ_le h4
+    · exact Nat.le_of_succ_le h4
     exact Nat.le_succ i2
   }
   {
@@ -904,26 +902,26 @@ lemma ccc_add {m} I (hs : simplex SC m I) (i1 i2 i3) (h1 : i1 ≤ i2 ∧ i2 ≤ 
     coord_change_count SC (I i1) (I i2) + coord_change_count SC (I i2) (I i3) := by {
   unfold coord_change_count
   rw [←Finset.card_union_of_disjoint]
-  congr
-  apply Finset.ext_iff.mpr
-  intro k2
-  simp only [ne_eq, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union]
-  rw [←Decidable.not_and_iff_not_or_not]
-  apply Iff.intro
-  {
-    intro h3 h4
-    apply h3
-    rw [h4.1, h4.2]
-  }
-  {
-    intro h2 h3
-    apply h2
-    have h4 := monotone_1_of_simplex SC I hs i1 i2 h1.1 k2
-    have h5 := monotone_1_of_simplex SC I hs i2 i3 h1.2 k2
-    rw [h3] at h4 ⊢
-    suffices h1 : I i3 k2 = I i2 k2 by exact ⟨h1, Eq.symm h1⟩
-    exact Fin.le_antisymm h4 h5
-  }
+  · congr
+    apply Finset.ext_iff.mpr
+    intro k2
+    simp only [ne_eq, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union]
+    rw [←Decidable.not_and_iff_not_or_not]
+    apply Iff.intro
+    {
+      intro h3 h4
+      apply h3
+      rw [h4.1, h4.2]
+    }
+    {
+      intro h2 h3
+      apply h2
+      have h4 := monotone_1_of_simplex SC I hs i1 i2 h1.1 k2
+      have h5 := monotone_1_of_simplex SC I hs i2 i3 h1.2 k2
+      rw [h3] at h4 ⊢
+      suffices h1 : I i3 k2 = I i2 k2 by exact ⟨h1, Eq.symm h1⟩
+      exact Fin.le_antisymm h4 h5
+    }
   {
     apply Finset.disjoint_filter.mpr
     intro k1 hk1 h2 h3
@@ -955,7 +953,7 @@ lemma ccc_pos {m} I (hs : simplex SC m I) i1 i2 (h1 : i1 ≠ i2)
 
 /-- The function `ccc_fun` records the coordinate-change count from the first vertex to each vertex
 as a finite index. -/
-def ccc_fun {m} (I : Fin (m+1)→ SC.G) (i : Fin (m+1)) : Fin (SC.n + 1 )
+def ccc_fun {m} (I : Fin (m + 1) → SC.G) (i : Fin (m + 1)) : Fin (SC.n + 1 )
     := ⟨ coord_change_count SC (I 0) (I i), by {
       refine Nat.lt_succ_of_le ?_
       exact card_finset_fin_le {i_1 | I 0 i_1 ≠ I i i_1}
@@ -970,7 +968,7 @@ lemma ccc_fun_strict_mono {m} I (hs : simplex SC m I) :
   have h3 : 0 ≤ i1 ∧ i1 ≤ i2 := ⟨ (Fin.zero_le i1), (Fin.le_of_lt h1) ⟩
   rw [ccc_add SC I hs 0 i1 i2 h3]
   simp only [lt_add_iff_pos_right, gt_iff_lt]
-  apply ccc_pos SC I hs _ _ $ Fin.ne_of_lt h1
+  apply ccc_pos SC I hs _ _ <| Fin.ne_of_lt h1
 }
 
 /-- For a lower-dimensional simplex, its coordinate-change function is an index insertion map. -/
@@ -1040,7 +1038,7 @@ lemma last_eq_first_add_one J (hs : simplex SC SC.n J)
 /-- The omitted vertex index determines the omitted index of the lower simplex's coordinate-change
 insertion map. -/
 lemma delete_vertex_ccc_fun_match J (hs : simplex SC SC.n J) j1 j2
-    ( h1 : ccc_fun SC (@delete_vertex SC n1 hn1 j1 J) = @insert_index SC n1 hn1 j2)
+    (h1 : ccc_fun SC (@delete_vertex SC n1 hn1 j1 J) = @insert_index SC n1 hn1 j2)
     : (j1 = 0 → j2 = Fin.last SC.n) ∧ (j1 ≠ 0 → j1 = j2) := by {
   let I := @delete_vertex SC n1 hn1 j1 J
   have hsI : simplex SC n1 I := by {
@@ -1113,7 +1111,7 @@ lemma delete_vertex_ccc_fun_match J (hs : simplex SC SC.n J) j1 j2
   obtain ⟨i1, hi1⟩ := @almost_surjective_of_insert_index SC n1 hn1 _ _ h5
   have h6 : ccc_fun SC I i1 = ccc_fun SC J j2 := by {
     unfold ccc_fun
-    simp [h2]
+    simp only [h2, Fin.mk.injEq]
     congr
     rw [hi1]
     rfl
@@ -1148,7 +1146,7 @@ lemma case_D_iff_not_end_1 I (hs : simplex SC n1 I) j
     have h32 : Fin.last SC.n ≠ j := fun a ↦ h3 (Eq.symm a)
     obtain ⟨i2, hi2⟩  := @almost_surjective_of_insert_index SC n1 hn1 j (Fin.last SC.n) h32
     apply le_antisymm
-    exact Fin.le_last (insert_index SC j (Fin.last n1))
+    · exact Fin.le_last (insert_index SC j (Fin.last n1))
     rw [hi2]
     have h4 := @insert_index_strict_mono SC n1 hn1 j
     rw [h4.le_iff_le]
@@ -1188,7 +1186,7 @@ lemma same_delete_index_eq_iff J1 J2 j
   intro h2
   funext j2
   by_cases h3 : j2 = j
-  rw [h3,h2]
+  · rw [h3,h2]
   obtain ⟨i1, hi1⟩ := @almost_surjective_of_insert_index SC n1 hn1 j j2 h3
   rw [hi1]
   exact congrFun h1 i1
@@ -1196,7 +1194,7 @@ lemma same_delete_index_eq_iff J1 J2 j
 
 
 /-- A case D simplex is a face of exactly two maximal simplices. -/
-lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : case_D SC I )
+lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : case_D SC I)
     : Finset.card { J : Fin (SC.n + 1) → SC.G | is_face SC I J} = 2 := by {
   obtain ⟨ j1, hj1 ⟩ := @ccc_fun_is_insert_index SC n1 hn1 I hs
   have h2 : j1 ≠ 0 ∧ j1 ≠ Fin.last SC.n := by {
@@ -1213,7 +1211,7 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
   have h32 : i1 ≤ i1 + 1 := by {
     refine Fin.le_of_lt ?_
     refine Fin.lt_add_one_iff.mpr ?_
-    show i1.1 < n1
+    change i1.1 < n1
     have h3 := Fin.val_lt_last h2.2
     omega
   }
@@ -1221,13 +1219,13 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
   have h12 : @insert_index SC n1 hn1 j1 i1 ≤ j1 ∧ j1 ≤ @insert_index SC n1 hn1 j1 (i1+1) := by {
     rw [Fin.le_def, Fin.le_def, ←h11.2]
     apply And.intro
-    rw [←h11.1]
-    apply Nat.le_add_right
+    · rw [←h11.1]
+      apply Nat.le_add_right
     apply Nat.le_add_right
   }
   have h3 : coord_change_count SC (I i1) (I (i1+1)) = 2 := by {
     have h3 : (@insert_index SC n1 hn1 j1 i1).1 + 2
-        = (@insert_index SC n1 hn1 j1 (i1 +1)).1 := by {
+        = (@insert_index SC n1 hn1 j1 (i1 + 1)).1 := by {
       rw [← h11.2, ←h11.1]
     }
     have h4 : (ccc_fun SC I (i1+1)).1 = (ccc_fun SC I i1).1
@@ -1239,7 +1237,7 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
     simp only [Nat.add_left_cancel_iff] at h3
     exact h3.symm
   }
-  have h4 : ∃ k1, ∃ k2, k1 ≠ k2 ∧ {k | I i1 k ≠ I (i1 +1) k} = {k1, k2} := by {
+  have h4 : ∃ k1, ∃ k2, k1 ≠ k2 ∧ {k | I i1 k ≠ I (i1 + 1) k} = {k1, k2} := by {
     unfold coord_change_count at h3
     rw [Finset.card_eq_two] at h3
     convert h3
@@ -1266,8 +1264,8 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
       unfold ins
       have h13 : I i1 k3 ≤ I (i1+1) k3 := monotone_1_of_simplex SC I hs _ _ h32 k3
       by_cases h12 : k = k3
-      simp only [h12, ↓reduceIte, le_refl, and_true, ge_iff_le]
-      exact monotone_1_of_simplex SC I hs _ _ h32 k3
+      · simp only [h12, ↓reduceIte, le_refl, and_true, ge_iff_le]
+        exact monotone_1_of_simplex SC I hs _ _ h32 k3
       simp only [h12, ↓reduceIte, le_refl, true_and, ge_iff_le]
       exact monotone_1_of_simplex SC I hs _ _ h32 k
     }
@@ -1279,9 +1277,9 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
     }
     have h23 : ∃ k4, k3 ≠ k4 ∧ I i1 k4 ≠ I (i1+1) k4 := by {
       by_cases h24 : k3 = k1
-      use k2
-      rw [h24]
-      apply And.intro h4.1 hk2
+      · use k2
+        rw [h24]
+        apply And.intro h4.1 hk2
       use k1
     }
     have h7 : ins ∉ Set.range I := by {
@@ -1296,21 +1294,21 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
         simp only [not_lt]
         exact Fin.add_one_le_of_lt h33
       }
-      cases' h13 with h13 h13
-      apply h22
-      rw [hJ3.2, ←hi2, h13]
+      rcases h13 with h13 | h13
+      · apply h22
+        rw [hJ3.2, ←hi2, h13]
       obtain ⟨k4, hk4⟩ := h23
       apply hk4.2
       rw [←h13, hi2]
       unfold ins
       simp only [right_eq_ite_iff]
       intro h33
-      exact False.elim $ hk4.1 h33.symm
+      exact False.elim <| hk4.1 h33.symm
     }
     use J3
     apply And.intro hJ3.1 (And.intro _ h22)
     apply @parent_simplex_case_D SC n1 hn1 I hs J3 _ _ hi1 hJ3.1
-    rwa [hJ3.2]
+    · rwa [hJ3.2]
     rwa [hJ3.2]
   }
   obtain ⟨J1, hJ1⟩ := h5 k1 hk1
@@ -1320,7 +1318,7 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
     intro h14 h13 k3
     rw [h14]
     apply And.intro
-    apply monotone_1_of_simplex SC J3 h13.2.1 _ _ h12.1
+    · apply monotone_1_of_simplex SC J3 h13.2.1 _ _ h12.1
     apply monotone_1_of_simplex SC J3 h13.2.1 _ _ h12.2
   }
   have h7 J3 k3 : I = @delete_vertex SC n1 hn1 j1 J3 ∧ is_face SC I J3 ∧ J3 j1 k3 ≠ I i1 k3
@@ -1337,7 +1335,7 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
       rw [h9.1]
       apply h22 _ _ h21
       apply ccc_pos SC
-      exact h9.2.1.2.1
+      · exact h9.2.1.2.1
       symm
       apply insert_index_ne
     }
@@ -1379,7 +1377,8 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
     rw [←hj2] at h15
     have h16 : j2 = j1 := h13.2 (h15.mp h1).1
     rw [h16] at hj2
-    rw [same_delete_index_eq_iff SC J3 J1 j1, same_delete_index_eq_iff SC J3 J2 j1]
+    rw [@same_delete_index_eq_iff SC n1 hn1 J3 J1 j1 (hj2.symm.trans hJ1.1),
+      @same_delete_index_eq_iff SC n1 hn1 J3 J2 j1 (hj2.symm.trans hJ2.1)]
     have h71 := h7 J1 k1 hJ1
     have h72 := h7 J2 k2 hJ2
     have h18 : ∃ k5, J3 j1 k5 ≠ I i1 k5 := by {
@@ -1406,26 +1405,23 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
       apply funext
       intro k6
       by_cases h22 : k5 = k6
-      rw [←h22,h21.1,h73.1]
+      · rw [←h22,h21.1,h73.1]
       rw [h21.2 k6 h22, h73.2 k6 h22]
     }
     cases h19
-    left
-    rename_i h21
-    apply h20
-    rwa [h21]
-    right
-    rename_i h21
-    apply h20
-    rwa [h21]
-    rw [←hJ2.1, ←hj2]
-    any_goals exact hn1
-    rw [←hJ1.1, ←hj2]
+    · left
+      rename_i h21
+      apply h20
+      rwa [h21]
+    · right
+      rename_i h21
+      apply h20
+      rwa [h21]
   }
   {
     refine Finset.insert_subset ?_ ?_
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-    exact hJ1.2.1
+    · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      exact hJ1.2.1
     simp only [Finset.singleton_subset_iff, Finset.mem_filter, Finset.mem_univ, true_and]
     exact hJ2.2.1
   }
@@ -1435,21 +1431,21 @@ lemma case_D_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : c
 /-- If one coordinate is constant on a simplex, every other coordinate has different values at its
 first and last vertices. -/
 lemma unique_const_ABC {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) k1 q1
-    (h1 : ∀ i, I i k1 = q1): ∀ k2, k1 ≠ k2 → I 0 k2 ≠ I (Fin.last n1) k2 := by {
+    (h1 : ∀ i, I i k1 = q1) : ∀ k2, k1 ≠ k2 → I 0 k2 ≠ I (Fin.last n1) k2 := by {
   intro k2 h3 h2
   let s : Finset (Fin SC.n) := {i | I 0 i ≠ I (Fin.last n1) i}
   have h4 : n1 ≤ s.card := by {
     obtain ⟨j, hj⟩ := @ccc_fun_is_insert_index SC n1 hn1 I hs
-    show n1 ≤ (ccc_fun SC I (Fin.last n1)).1
+    change n1 ≤ (ccc_fun SC I (Fin.last n1)).1
     rw [hj]
     unfold insert_index
     simp only [Fin.val_last]
     by_cases h11 : n1 < j.1
-    simp only [h11, ↓reduceIte, le_refl]
+    · simp only [h11, ↓reduceIte, le_refl]
     simp only [h11, ↓reduceIte, le_add_iff_nonneg_right, zero_le]
   }
   have h6 : 2 ≤ sᶜ.card := by {
-    show 1 < sᶜ.card
+    change 1 < sᶜ.card
     rw [Finset.one_lt_card]
     use k2
     unfold s
@@ -1480,8 +1476,8 @@ lemma case_AC_ex_unique I (hs : simplex SC n1 I) k1 q
     }
     apply @unique_const_ABC SC n1 hn1 I hs k1 q hABC k2 h12
     apply le_antisymm
-    apply monotone_1_of_simplex SC I hs
-    exact Fin.zero_le (Fin.last n1)
+    · apply monotone_1_of_simplex SC I hs
+      exact Fin.zero_le (Fin.last n1)
     rw [h11]
     exact Fin.le_last (I (Fin.last n1) k2)
   }
@@ -1495,7 +1491,7 @@ lemma case_AC_ex_unique I (hs : simplex SC n1 I) k1 q
   have h3 : J1 (Fin.last SC.n) ≠ I (Fin.last n1) := by {
     intro h12
     have h11 : I 0 k1 = I 0 k1 + 1 := by {
-      show I 0 k1 = ins2 k1
+      change I 0 k1 = ins2 k1
       rw [←hJ1.2, h12,hABC,hABC]
     }
     simp only [left_eq_add, Fin.one_eq_zero_iff, Nat.add_eq_right] at h11
@@ -1570,8 +1566,8 @@ lemma case_BC_ex_unique I (hs : simplex SC n1 I) k1 q
     }
     apply @unique_const_ABC SC n1 hn1 I hs k1 q hABC k2 h12
     apply le_antisymm
-    apply monotone_1_of_simplex SC I hs
-    exact Fin.zero_le (Fin.last n1)
+    · apply monotone_1_of_simplex SC I hs
+      exact Fin.zero_le (Fin.last n1)
     rw [h11]
     exact Fin.zero_le (I 0 k2)
   }
@@ -1594,8 +1590,8 @@ lemma case_BC_ex_unique I (hs : simplex SC n1 I) k1 q
     intro k2
     rw [hJ1.2]
     apply And.intro
-    rw [Fin.le_def, ←add_le_add_iff_right 1, h21 k2]
-    exact le_add_one_of_simplex SC I hs (Fin.last n1) 0 k2
+    · rw [Fin.le_def, ←add_le_add_iff_right 1, h21 k2]
+      exact le_add_one_of_simplex SC I hs (Fin.last n1) 0 k2
     rw [h21 k2]
   }
   use J1
@@ -1654,31 +1650,31 @@ lemma case_ABC_count_disj {hn1 : n1 + 1 = SC.n} I k1 q
     exact hABC k1 q
   }
   rw [←Finset.card_union_of_disjoint]
-  congr
-  ext J
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union]
-  apply Iff.intro
-  {
-    intro h1
-    simp only [h1, and_true]
-    rw [child_simplex_char] at h1
-    obtain ⟨j1, hj1⟩ := h1
-    have h2 := @case_D_iff_not_end_2 SC n1 hn1 J h1.2.1 j1
-    rw [hj1,h2] at hnd
-    have h3 := Decidable.or_iff_not_not_and_not.mpr hnd
-    cases' h3 with h3 h3
-    rw [hj1,h3]
-    exact Or.inl rfl
-    rw [hj1,h3]
-    exact Or.inr rfl
-    · exact hn1
-    · exact h1.2.1
-  }
-  {
-    intro h1
-    rw [←or_and_right] at h1
-    exact h1.2
-  }
+  · congr
+    ext J
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union]
+    apply Iff.intro
+    {
+      intro h1
+      simp only [h1, and_true]
+      rw [child_simplex_char] at h1
+      · obtain ⟨j1, hj1⟩ := h1
+        have h2 := @case_D_iff_not_end_2 SC n1 hn1 J h1.2.1 j1
+        rw [hj1,h2] at hnd
+        have h3 := Decidable.or_iff_not_not_and_not.mpr hnd
+        rcases h3 with h3 | h3
+        · rw [hj1,h3]
+          exact Or.inl rfl
+        rw [hj1,h3]
+        exact Or.inr rfl
+      · exact hn1
+      · exact h1.2.1
+    }
+    {
+      intro h1
+      rw [←or_and_right] at h1
+      exact h1.2
+    }
   apply Finset.disjoint_filter.mpr
   intro J h1 h2 h3
   apply @zero_ne_last SC n1 hn1
@@ -1688,44 +1684,41 @@ lemma case_ABC_count_disj {hn1 : n1 + 1 = SC.n} I k1 q
 
 
 /-- A case C simplex is a face of exactly two maximal simplices. -/
-lemma case_C_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : case_C SC I )
+lemma case_C_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h1 : case_C SC I)
     : Finset.card { J : Fin (SC.n + 1) → SC.G | is_face SC I J} = 2 := by {
   obtain ⟨k1,q, h1⟩  := h1
   have h2 := @case_AC_ex_unique SC n1 hn1 I hs k1 q h1.2 h1.1.2
   have h3 := @case_BC_ex_unique SC n1 hn1 I hs k1 q h1.2 h1.1.1
   rw [Fintype.existsUnique_iff_card_one] at h2 h3
-  rw [case_ABC_count_disj SC I k1 q h1.2,h2,h3]
-  exact hn1
+  rw [case_ABC_count_disj SC (hn1 := hn1) I k1 q h1.2, h2, h3]
 }
 
 /-- A case B simplex is a face of exactly one maximal simplex. -/
-lemma case_B_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h2 : case_B SC I )
+lemma case_B_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h2 : case_B SC I)
     : Finset.card { J : Fin (SC.n + 1) → SC.G | is_face SC I J} = 1 := by {
   obtain ⟨k1, h1⟩  := id h2
   have h4 : Fin.last SC.p ≠ 0 := @p_ne_zero_of_cube SC n1 hn1
   have h3 := @case_BC_ex_unique SC n1 hn1 I hs k1 _ h1 h4
   rw [Fintype.existsUnique_iff_card_one] at h3
-  rw [case_ABC_count_disj SC I k1 (Fin.last SC.p) h1, h3]
+  rw [case_ABC_count_disj SC (hn1 := hn1) I k1 (Fin.last SC.p) h1, h3]
   simp only [Nat.add_eq_left]
   apply Finset.card_filter_eq_zero_iff.mpr
   intro J h5
-  apply case_B_not_last SC I h2
-  exact hn1
+  exact case_B_not_last SC (hn1 := hn1) I h2 J
 }
 
 /-- A case A simplex is a face of exactly one maximal simplex. -/
-lemma case_A_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h2 : case_A SC I )
+lemma case_A_parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) (h2 : case_A SC I)
     : Finset.card { J : Fin (SC.n + 1) → SC.G | is_face SC I J} = 1 := by {
   obtain ⟨k1, h1⟩  := id h2
   have h4 : Fin.last SC.p ≠ 0 := @p_ne_zero_of_cube SC n1 hn1
   have h3 := @case_AC_ex_unique SC n1 hn1 I hs k1 _ h1 h4.symm
   rw [Fintype.existsUnique_iff_card_one] at h3
-  rw [case_ABC_count_disj SC I k1 0 h1, h3]
+  rw [case_ABC_count_disj SC (hn1 := hn1) I k1 0 h1, h3]
   simp only [Nat.add_eq_right]
   apply Finset.card_filter_eq_zero_iff.mpr
   intro J h5
-  apply case_A_not_zero SC I h2
-  exact hn1
+  exact case_A_not_zero SC (hn1 := hn1) I h2 J
 }
 
 end cases_ABCD
@@ -1742,11 +1735,11 @@ lemma boundary_is_A_or_B {hn1 : n1 + 1 = SC.n} I (hbf : @is_boundary_face SC n1 
   rw [Fintype.existsUnique_iff_card_one] at hbf
   have h1 := one_of_ABCD SC I
   rw [←or_assoc] at h1
-  cases' h1 with h1 h1
-  assumption
-  cases' h1 with h1 h1
-  rw [@case_C_parent_count SC n1 hn1 I hs h1] at hbf
-  simp only [OfNat.ofNat_ne_one] at hbf
+  rcases h1 with h1 | h1
+  · assumption
+  rcases h1 with h1 | h1
+  · rw [@case_C_parent_count SC n1 hn1 I hs h1] at hbf
+    simp only [OfNat.ofNat_ne_one] at hbf
   rw [@case_D_parent_count SC n1 hn1 I hs h1] at hbf
   simp only [OfNat.ofNat_ne_one] at hbf
 }
@@ -1765,14 +1758,14 @@ lemma parent_count {hn1 : n1 + 1 = SC.n} I (hs : simplex SC n1 I) :
   simp only [Set.mem_ofPred_eq]
   have h1 := one_of_ABCD SC I
   rw [←or_assoc] at h1
-  cases' h1 with h1 h1
-  left
-  cases' h1 with h2 h2
-  exact @case_A_parent_count SC n1 hn1 I hs h2
-  exact @case_B_parent_count SC n1 hn1 I hs h2
+  rcases h1 with h1 | h1
+  · left
+    rcases h1 with h2 | h2
+    · exact @case_A_parent_count SC n1 hn1 I hs h2
+    exact @case_B_parent_count SC n1 hn1 I hs h2
   right
-  cases' h1 with h2 h2
-  exact @case_C_parent_count SC n1 hn1 I hs h2
+  rcases h1 with h2 | h2
+  · exact @case_C_parent_count SC n1 hn1 I hs h2
   exact @case_D_parent_count SC n1 hn1 I hs h2
 }
 

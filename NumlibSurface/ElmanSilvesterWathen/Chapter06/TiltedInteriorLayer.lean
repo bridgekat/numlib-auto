@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.TiltedLayerBarriers
 
 /-!
-# Elman, Silvester and Wathen, Chapter 6: Localization for the discontinuous Dirichlet benchmark of Example 6.1.3
+# Elman, Silvester and Wathen, Chapter 6: Localization for the benchmark of Example 6.1.3
 
 The barriers are compared on the two open sides of the jump streamline. Their values control the
 exceptional points using only the interior bound. Thus neither the bottom jump nor the incompatible

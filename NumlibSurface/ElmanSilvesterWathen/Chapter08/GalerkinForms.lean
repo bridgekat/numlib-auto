@@ -25,8 +25,6 @@ open Chapter03
 open scoped Chapter08
 
 -- The mixed product and nested continuous Sobolev maps require additional elaboration.
-set_option maxHeartbeats 1800000
-set_option synthInstance.maxHeartbeats 200000
 set_option synthInstance.maxSize 4096
 set_option backward.isDefEq.respectTransparency false
 
@@ -60,7 +58,8 @@ form is identified with the restriction to the conforming image. -/
 theorem stokesConformingPair_stokesBStability (hX : Xh ≤ X) (hQ : Qh ≤ Q)
     {γ : ℝ} (hB : stokesBStability Ω Xh Qh γ) :
     let V := LinearMap.range (stokesConformingPair Ω hX hQ).toLinearMap
-    ∀ v : V, γ * ‖v‖ ≤ ‖((stokesDiscreteMixedForm Ω X Q).bilinearComp V.subtypeL V.subtypeL) v‖ := by
+    ∀ v : V, γ * ‖v‖ ≤
+      ‖((stokesDiscreteMixedForm Ω X Q).bilinearComp V.subtypeL V.subtypeL) v‖ := by
   let ι := stokesConformingPair Ω hX hQ
   let e := ι.equivRange
   let V := LinearMap.range ι.toLinearMap
@@ -81,6 +80,8 @@ theorem stokesConformingPair_stokesBStability (hX : Xh ≤ X) (hQ : Qh ≤ Q)
     _ ≤ ‖stokesDiscreteMixedForm Ω Xh Qh w‖ := hB w
     _ ≤ ‖A (e w)‖ := hle
 
+set_option maxHeartbeats 500000 in
+-- Distances are compared in the sum norm of the pair space and in both Sobolev subspaces.
 /-- The mixed best-approximation distance splits into the velocity and
 pressure best-approximation distances in the sum norm. -/
 theorem stokesConformingPair_infDist (hX : Xh ≤ X) (hQ : Qh ≤ Q) (z : Pair X Q) :
@@ -130,6 +131,8 @@ def stokesMixedPairInclusion : Pair X Q →L[ℝ] (U × P) :=
 def stokesMixedPairVelocity : Pair X Q →L[ℝ] U :=
   (ContinuousLinearMap.fst ℝ U P).comp (stokesMixedPairInclusion Ω X Q)
 
+set_option maxHeartbeats 800000 in
+-- The definition composes operators between iterated dual spaces of the mixed pair.
 /-- The trilinear Galerkin convection form divided by viscosity. -/
 def scaledMixedConvection (ν : ℝ) :
     Pair X Q →L[ℝ] Pair X Q →L[ℝ] Dual[Pair X Q] :=
@@ -170,6 +173,8 @@ theorem scaledMixedLiftForm_add (ν : ℝ) (lift : U) (z : Pair X Q) :
   simp only [map_add, add_apply]
   ring
 
+set_option synthInstance.maxHeartbeats 200000 in
+-- The coercion of the scaled operator is found in the space of maps into the dual of the pair.
 /-- The linear convective term is compact on the mixed velocity–pressure space. -/
 theorem scaledMixedLiftForm_compact (ν : ℝ) (u : U)
     (hE : IsCompactOperator E.toL4) : IsCompactOperator (scaledMixedLiftForm Ω E X Q ν u) := by
@@ -207,6 +212,8 @@ theorem scaledNavierStokesMixed_apply (ν : ℝ) (lift : U) (ℓ : U →L[ℝ] �
       simp only [stokesMixedForms_apply, map_zero, zero_apply, map_add, add_apply, sub_zero]
       ring
 
+set_option maxHeartbeats 500000 in
+-- Testing with each component of the pair reduces the nested continuous bilinear maps.
 /-- The normalized mixed form gives the physical weak rows with pressure multiplied by viscosity. -/
 theorem scaledNavierStokesMixed_iff (ν : ℝ) (hν : ν ≠ 0)
     (lift : U) (ℓ : U →L[ℝ] ℝ) (z : Pair X Q) :

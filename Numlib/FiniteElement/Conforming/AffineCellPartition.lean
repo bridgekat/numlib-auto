@@ -167,10 +167,12 @@ theorem hasWeakFDerivOn_of_piecewise [Finite J] (hd : 2 ≤ d) {u : V → ℝ} (
     filter_upwards [(M.cell i).isOpen.mem_nhds hi] with y hy
     exact hug i hy
 
+omit [Fintype I] in
 /-- Compatible smooth cell functions glue to a first-order Sobolev function. -/
-theorem memSobolev_glue [Finite J] (hd : 2 ≤ d) {g : I → V → ℝ}
+theorem memSobolev_glue [Finite I] [Finite J] (hd : 2 ≤ d) {g : I → V → ℝ}
     (hg : M.Compatible g) (hc : ∀ i, ContDiff ℝ 1 (g i)) (p : ℝ≥0∞) :
     MemSobolev (M.glue g) 1 p Ω volume := by
+  let _ := Fintype.ofFinite I
   have hcont := M.continuousOn_glue hg (fun i => (hc i).continuous.continuousOn)
   let _ : IsFiniteMeasure (volume.restrict (Ω : Set V)) :=
     isFiniteMeasure_restrict.2 M.bounded.measure_lt_top.ne

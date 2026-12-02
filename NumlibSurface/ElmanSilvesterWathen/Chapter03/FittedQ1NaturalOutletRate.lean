@@ -8,7 +8,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.FittedQ1NaturalOutletStabili
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletTaylorHoodRate
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: First-order rates on fitted physical domains with exposed natural boundaries
+# Elman, Silvester and Wathen, Chapter 3: First-order rates on domains with natural boundaries
 
 This module accompanies Chapter 3 of [elman2014finite]. for the fitted physical Q₁–Q₁ pair with an
 exposed open natural region on a bounded connected planar Lipschitz domain. The cell-average

@@ -8,7 +8,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesLipschitzDivergence
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealStokesStabilityOfNodes
 
 /-!
-# Elman, Silvester and Wathen, Chapter 8: Physical enclosed stability of the ideal four-cell pressure jump
+# Elman, Silvester and Wathen, Chapter 8: Enclosed stability of the ideal four-cell pressure jump
 
 This module accompanies Chapter 8 of [elman2014finite]. The ideally stabilized fitted four-cell pair
 is uniformly stable on an enclosure. The homogeneous trace and the coarse divergence tests are those

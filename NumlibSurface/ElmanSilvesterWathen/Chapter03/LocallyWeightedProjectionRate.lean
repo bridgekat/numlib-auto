@@ -8,7 +8,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionStokesRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.WeakFittedPressureApproximation
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: First-order convergence on shape-regular fitted rectangular grids
+# Elman, Silvester and Wathen, Chapter 3: First-order convergence on fitted rectangular grids
 
 This module accompanies Chapter 3 of [elman2014finite]. A nonpinched fitted vertex supplies the
 all-free averaging chain used by the pressure approximation, including at exterior vertices.

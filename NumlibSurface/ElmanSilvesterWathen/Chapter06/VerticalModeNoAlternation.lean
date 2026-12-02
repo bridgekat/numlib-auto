@@ -36,7 +36,8 @@ theorem streamlineDiffusion_root_exclusion_eq_transformed_solution {n : ℕ} {h 
   let r (i : Fin n) := (verticalModeRoots (A i)).2
   have hneg (i : Fin n) : -1 < interiorSineCosine i := by
     rw [interiorSineCosine, ← Real.cos_pi]
-    exact Real.cos_lt_cos_of_nonneg_of_le_pi (Matrix.angle_pos n i).le le_rfl (Matrix.angle_lt_pi n i)
+    exact Real.cos_lt_cos_of_nonneg_of_le_pi (Matrix.angle_pos n i).le le_rfl
+      (Matrix.angle_lt_pi n i)
   have hpos (i : Fin n) : interiorSineCosine i < 1 := by
     calc
       _ < Real.cos 0 :=

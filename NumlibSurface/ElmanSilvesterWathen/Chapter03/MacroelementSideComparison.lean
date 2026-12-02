@@ -57,7 +57,8 @@ private theorem adjacent_cell_size_le
   let f := poissonRectanglePartner M R e he
   have hlen : poissonRectangleSideLength (M.cells f.1) f.2 =
       poissonRectangleSideLength (M.cells e.1) e.2 := by
-    rw [poissonRectangleSideLength_eq_endpoint_dist M f, poissonRectangleSideLength_eq_endpoint_dist M e,
+    rw [poissonRectangleSideLength_eq_endpoint_dist M f,
+      poissonRectangleSideLength_eq_endpoint_dist M e,
       (poissonRectanglePartner_endpoints M R e he).1]
   have h (g : I × Fin 4) : (M.cells g.1).size ≤ ρ * poissonRectangleSideLength (M.cells g.1) g.2 :=
     (size_le_aspect_mul_sideLength _ _).trans <|
@@ -70,7 +71,7 @@ set_option maxHeartbeats 1500000 in
 /-- All fine side lengths in a four-cell macroelement are comparable
 using only its reference incidence graph and the aspect cap. -/
 theorem stokesRectangleMacroelement_sideLength_le
-    {Ω : Opens V} {I J : Type*} [Fintype I] [Fintype J]
+    {Ω : Opens V} {I J : Type*} [Fintype I]
     {M : PoissonRectangleQ1Mesh Ω I} {R : PoissonRectangleSideRefinement M}
     {A : StokesRectangleMacroelementPartition (J := J) M R} {j : J}
     (ref : StokesRectangleMacroelementReference (id : Fin 4 → Fin 4) (fun a => a + 1) A j)
@@ -106,8 +107,10 @@ theorem stokesRectangleMacroelement_sideLength_le
         omega
       rw [← heq, pow_succ']
       exact (hstep _).trans ((mul_le_mul_of_nonneg_left ih hn).trans_eq (by ring))
-  have hE : e.1 ∈ stokesRectangleMacroelementCells A j := Finset.mem_filter.mpr ⟨Finset.mem_univ _, he⟩
-  have hF : f.1 ∈ stokesRectangleMacroelementCells A j := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hf⟩
+  have hE : e.1 ∈ stokesRectangleMacroelementCells A j :=
+    Finset.mem_filter.mpr ⟨Finset.mem_univ _, he⟩
+  have hF : f.1 ∈ stokesRectangleMacroelementCells A j :=
+    Finset.mem_filter.mpr ⟨Finset.mem_univ _, hf⟩
   obtain ⟨a, ha⟩ := ref.cells.surjective ⟨e.1, hE⟩
   obtain ⟨b, hb⟩ := ref.cells.surjective ⟨f.1, hF⟩
   have hab' : ∀ a b : Fin 4, ∃ n : Fin 4, b + n = a := by decide

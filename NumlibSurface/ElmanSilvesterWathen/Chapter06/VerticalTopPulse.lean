@@ -92,7 +92,8 @@ private theorem verticalConstantTopCoefficient_first_pos {n : ℕ} (hn : 0 < n) 
   have he := verticalConstantTopCoefficient_mul_sin i
   change 2 * Real.sin (t / 2) * (((horizontalSineMatrix n)ᵀ *ᵥ (fun _ => (1 : ℝ))) i) =
     Real.sqrt (2 / (n + 1 : ℝ)) * Real.cos (t / 2) * (1 - (-1 : ℝ) ^ (i.val + 1)) at he
-  have hsign : 0 < 2 * Real.sin (t / 2) * (((horizontalSineMatrix n)ᵀ *ᵥ (fun _ => (1 : ℝ))) i) := by
+  have hsign : 0 < 2 * Real.sin (t / 2) *
+      (((horizontalSineMatrix n)ᵀ *ᵥ (fun _ => (1 : ℝ))) i) := by
     rw [he]
     have hi : i.val = 0 := rfl
     rw [hi]
@@ -111,7 +112,8 @@ theorem theorem_6_16_top_pulse {n : ℕ} (hn : 0 < n) {ε : ℝ} (hε : 0 < ε)
       ∀ m, 0 < m → m ≤ n + 1 → 0 < (-1 : ℝ) ^ m * (-1 : ℝ) ^ (n + 1) * u 1 m := by
   let h := 1 / (n + 1 : ℝ)
   have hh : 0 < h := by dsimp only [h]; positivity
-  have hsuper' : 2 * ε < h := by simpa only [one_mul] using (lt_div_iff₀ (by positivity : 0 < 2 * ε)).mp hsuper
+  have hsuper' : 2 * ε < h := by
+    simpa only [one_mul] using (lt_div_iff₀ (by positivity : 0 < 2 * ε)).mp hsuper
   let A (i : Fin n) := q1VerticalMode h ε 0 (interiorSineCosine i)
   let s (i : Fin n) := (verticalModeRoots (A i)).1
   let r (i : Fin n) := (verticalModeRoots (A i)).2
@@ -120,7 +122,8 @@ theorem theorem_6_16_top_pulse {n : ℕ} (hn : 0 < n) {ε : ℝ} (hε : 0 < ε)
     have hlt := (streamlineDiffusionCriticalBounds (h := h) hε hc.1 hc.2).1
     change 0 < (q1VerticalMode h ε 0 (interiorSineCosine i)).upper
     rw [q1VerticalMode_upper_eq _ _ _ _ (by linarith only [hc.1])]
-    exact mul_pos (by linarith only [hc.1]) (sub_pos.mpr ((by linarith only [hsuper'] : 0 < h/2 - ε).trans hlt))
+    exact mul_pos (by linarith only [hc.1])
+      (sub_pos.mpr ((by linarith only [hsuper'] : 0 < h/2 - ε).trans hlt))
   have hdisc (i : Fin n) : 0 < (A i).discriminant :=
     q1VerticalMode_discriminant_pos hh hε le_rfl (interiorSineCosine_mem_Ioo i).1
       (interiorSineCosine_mem_Ioo i).2
@@ -144,7 +147,8 @@ theorem theorem_6_16_top_pulse {n : ℕ} (hn : 0 < n) {ε : ℝ} (hε : 0 < ε)
     change ((horizontalSineMatrix n)ᵀ *ᵥ (0 : Fin n → ℝ)) = 0
     exact mulVec_zero _
   obtain ⟨hside, hb, _, _, hrow⟩ := verticalModeBoundaryLoadTransform hh.ne' ε 0 0
-    (fun _ : Fin n => 1) (fun _ : Fin n => 0) s r (fun i => (hroots i).1) (fun i => (hroots i).2) hne
+    (fun _ : Fin n => 1) (fun _ : Fin n => 0) s r (fun i => (hroots i).1)
+      (fun i => (hroots i).2) hne
   let u' (x m : ℕ) := 0 + verticalModeSynthesis (fun i =>
       C.2.2 i + (C.1 i - C.2.2 i) * G i m + (C.2.1 i - C.2.2 i) *
         (verticalModeBoundaryFunctions (s i) (r i) (n + 1)).2 m - C.2.1 i) x

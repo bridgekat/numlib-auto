@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.StokesHomogeneousFirstOrder
 import Numlib.Galerkin.LinearPenaltyConsistency
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Consistency of the enclosed pressure-projected Stokes method
+# Elman, Silvester and Wathen, Chapter 3: Consistency of the pressure-projected Stokes method
 
 This module accompanies Chapter 3 of [elman2014finite]. On a stable pressure-projected bilinear pair
 the error is controlled by any conforming mixed comparison field and the consistency error of the
@@ -34,8 +34,8 @@ local notation "Q" => stokesMeanZeroPressure Ω
 local notation "Pair" => StokesDiscretePair Ω
 
 set_option synthInstance.maxHeartbeats 180000 in
-set_option maxHeartbeats 8500000 in
 -- The ambient and restricted trial pressures use the same physical cell projection.
+set_option maxHeartbeats 4000000 in
 /-- On a stable pressure-projected bilinear pair the error is controlled
 by any conforming mixed comparison field and the consistency error of
 the exact pressure projection. -/
@@ -80,7 +80,8 @@ theorem existsUnique_stokesRectangleProjection_linear_error
       γ * ‖y‖ ≤ ‖((A - C).bilinearComp i.toContinuousLinearMap i.toContinuousLinearMap) y‖ := by
     rw [hform]
     exact hB y
-  obtain ⟨y, hy, herr, hunique⟩ := NonlinearGalerkin.existsUnique_stabilized_linearGalerkin_consistency
+  obtain ⟨y, hy, herr, hunique⟩ :=
+    NonlinearGalerkin.existsUnique_stabilized_linearGalerkin_consistency
     i A C hγ hB' x
   refine ⟨y, hy, ?_, hunique⟩
   intro w

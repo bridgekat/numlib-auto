@@ -134,7 +134,8 @@ def stokesRectangleElementPartition : StokesElementPartition Ω I where
 private theorem stokesRectangleCell_finite (i : I) :
     IsFiniteMeasure (volume.restrict ((M.cells i).cell : Set V)) :=
   isFiniteMeasure_restrict.mpr
-    (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
+    (Metric.isBounded_closedBall.subset
+      (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
 
 /-- The constant pressure basis function supported on one rectangle. -/
 def stokesRectanglePressureBasis (i : I) : P :=
@@ -318,11 +319,13 @@ section ReferenceCoercivity
 
 variable {K E : Type*} [Fintype K] [Fintype E]
 
-private theorem exists_referenceJump_difference_bound (l r : E → K)
+omit [Fintype K] in
+private theorem exists_referenceJump_difference_bound [Finite K] (l r : E → K)
     (hconn : ∀ i j : K, Relation.EqvGen (fun i j => ∃ e : E, l e = i ∧ r e = j) i j) :
     ∃ C > (0 : ℝ), ∀ (p : K → ℝ) (i j : K),
       |p i - p j| ≤ C * Real.sqrt (∑ e, (p (l e) - p (r e)) ^ 2) := by
   classical
+  let _ := Fintype.ofFinite K
   let J (p : K → ℝ) := ∑ e : E, (p (l e) - p (r e)) ^ 2
   have hpath (i j : K) (hij : Relation.EqvGen (fun i j => ∃ e : E, l e = i ∧ r e = j) i j) :
       ∃ c : ℝ, 0 ≤ c ∧ ∀ p : K → ℝ, |p i - p j| ≤ c * Real.sqrt (J p) := by
@@ -348,7 +351,8 @@ private theorem exists_referenceJump_difference_bound (l r : E → K)
         _ ≤ (a + b) * Real.sqrt (J p) := by rw [add_mul]; exact add_le_add (h₁ p) (h₂ p)
   choose c hc hbound using fun i j => hpath i j (hconn i j)
   let C := (∑ ij : K × K, c ij.1 ij.2) + 1
-  have hC : 0 < C := add_pos_of_nonneg_of_pos (Finset.sum_nonneg fun ij _ => hc ij.1 ij.2) zero_lt_one
+  have hC : 0 < C :=
+    add_pos_of_nonneg_of_pos (Finset.sum_nonneg fun ij _ => hc ij.1 ij.2) zero_lt_one
   refine ⟨C, hC, fun p i j => (hbound i j p).trans ?_⟩
   apply mul_le_mul_of_nonneg_right _ (Real.sqrt_nonneg _)
   exact (Finset.single_le_sum (fun ij _ => hc ij.1 ij.2) (Finset.mem_univ (i, j))).trans

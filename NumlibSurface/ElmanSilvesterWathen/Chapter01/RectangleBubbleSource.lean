@@ -35,7 +35,8 @@ private theorem poissonRectangle_mean_area_le (T : PoissonRectangle)
     (r : Lp ℝ 2 μ[T.cell]) :
     T.width * T.height * |elementResidualMean (T := T.cell) r| ≤ T.size * ‖r‖ := by
   let : IsFiniteMeasure μ[T.cell] := isFiniteMeasure_restrict.mpr
-    (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
+    (Metric.isBounded_closedBall.subset
+      (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
   let A := T.width * T.height
   let c := elementResidualMean (T := T.cell) r
   have hA : 0 ≤ A := mul_nonneg T.width_pos.le T.height_pos.le
@@ -65,7 +66,8 @@ private theorem poissonRectangleBubbleLoad_sub_source (M : PoissonRectangleQ1Mes
   let T := M.cells i
   let μ := μ[T.cell]
   let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr
-    (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
+    (Metric.isBounded_closedBall.subset
+      (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
   let P := elementResidualMeanL (T := T.cell)
   let S : L²[Ω] →L[ℝ] L²[T.cell] := Lp.monoMeasureL
     (Measure.restrict_mono (M.cell_le i) le_rfl)
@@ -125,7 +127,8 @@ theorem exists_poissonBubbleEstimator_source_lipschitz :
     have hp : 0 < gradNorm z := lt_of_le_of_ne (gradNorm_nonneg _) (fun h => hn h.symm)
     apply (mul_le_mul_iff_right₀ hp).mp
     calc
-      gradNorm z * gradNorm z = |∫ x in (T.cell : Set V), m * poissonRectangleBubbleRep T A v x| := by
+      gradNorm z * gradNorm z = |∫ x in (T.cell : Set V),
+        m * poissonRectangleBubbleRep T A v x| := by
         rw [← he, abs_of_nonneg (sq_nonneg _), pow_two]
       _ ≤ 5 * (T.width * T.height * |m|) * ‖(poissonRectangleBubbleCoordinates T A).symm v‖ := by
         simpa only [mul_assoc] using hshape

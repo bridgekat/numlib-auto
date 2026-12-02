@@ -173,7 +173,8 @@ private theorem exists_solenoidal_oseen_fixedPoint
       change α * ‖v‖ ^ 2 ≤ ⟪B v, v⟫_ℝ
       rw [A.inner_toOperator]
       exact (A.isCoerciveWith_real_iff α).1 hA v
-  let _ : CompleteSpace (WithEnergy (B : V →ₗ[ℝ] V) hB) := WithEnergy.instCompleteSpace_of_continuousLinearMap hB
+  let _ : CompleteSpace (WithEnergy (B : V →ₗ[ℝ] V) hB) :=
+    WithEnergy.instCompleteSpace_of_continuousLinearMap hB
   let J := WithEnergy.equiv (B : V →ₗ[ℝ] V) hB
   have hJ (v : V) : ‖J v‖ = G v := by
     change Real.sqrt ⟪B v, v⟫_ℝ = Real.sqrt (A v v)
@@ -208,19 +209,16 @@ local notation "G" => navierStokesGradientNorm Ω
 variable {σD : Measure (FlowSpace n)}
 variable (traceD : StokesVelocity Ω →L[ℝ] StokesBoundaryValues σD)
 
-set_option maxHeartbeats 800000 in
 /-- The weak divergence on homogeneous velocities, with values in the pressure gauge. -/
 def stokesDivergenceOnGauge (Q : Submodule ℝ (StokesPressure Ω))
     (hdiv : ∀ v : traceD.ker, stokesDivergence Ω v ∈ Q) : traceD.ker →L[ℝ] Q := by
   let D : traceD.ker →L[ℝ] (StokesPressure Ω) := (stokesDivergence Ω).comp traceD.ker.subtypeL
   exact D.codRestrict Q hdiv
 
-set_option maxHeartbeats 800000 in
 private theorem pressure_pairing_eq_inner {Q : Submodule ℝ (StokesPressure Ω)}
     (hdiv : ∀ v : traceD.ker, stokesDivergence Ω v ∈ Q) (q : Q) (v : traceD.ker) :
     b q v = ⟪q, stokesDivergenceOnGauge Ω traceD Q hdiv v⟫_ℝ := rfl
 
-set_option maxHeartbeats 2500000 in
 /-- The continuous divergence inf–sup condition supplies a bounded right inverse
 of divergence into the chosen closed pressure gauge. -/
 theorem stokesDivergenceOnGauge_exists_rightInverse {Q : Submodule ℝ (StokesPressure Ω)}
@@ -239,7 +237,6 @@ theorem stokesDivergenceOnGauge_exists_rightInverse {Q : Submodule ℝ (StokesPr
   simp_rw [← pressure_pairing_eq_inner Ω traceD hdiv]
   exact hinf.2 q hq
 
-set_option maxHeartbeats 2500000 in
 /-- Any continuous momentum defect vanishing on the solenoidal space has a
 unique pressure representative in the gauge. -/
 theorem exists_unique_pressure_of_solenoidal_annihilator {Q : Submodule ℝ (StokesPressure Ω)}
@@ -253,7 +250,6 @@ theorem exists_unique_pressure_of_solenoidal_annihilator {Q : Submodule ℝ (Sto
   exact exists_riesz_pressure_of_rightInverse hR L fun v hv =>
     hL v (congrArg Subtype.val hv)
 
-set_option maxHeartbeats 2500000 in
 /-- Under cancellation, coercivity and strict smallness, the continuous
 solenoidal Stokes–Oseen inverse has a fixed point with the source energy bound. -/
 theorem exists_solenoidal_navierStokes_of_smallData (E : NavierStokesL4Embedding Ω)
@@ -262,23 +258,29 @@ theorem exists_solenoidal_navierStokes_of_smallData (E : NavierStokesL4Embedding
     (hA : ∀ v : (solenoidalVelocitySpace Ω traceD), α * ‖v‖ ^ 2 ≤ a v v)
     (hcancel : ∀ z v : (solenoidalVelocitySpace Ω traceD), navierStokesConvection Ω E z v v = 0)
     (hload : ∀ v : (solenoidalVelocitySpace Ω traceD), |ℓ v| ≤ F * G v)
-    (hconv : ∀ z w v : (solenoidalVelocitySpace Ω traceD), |navierStokesConvection Ω E z w v| ≤ Γ * G z * G w * G v) :
-    ∃ u : (solenoidalVelocitySpace Ω traceD), (∀ v : (solenoidalVelocitySpace Ω traceD), ν * a u v + navierStokesConvection Ω E u u v = ℓ v) ∧
+    (hconv : ∀ z w v : (solenoidalVelocitySpace Ω traceD), |navierStokesConvection Ω E z w v| ≤
+      Γ * G z * G w * G v) :
+    ∃ u : (solenoidalVelocitySpace Ω traceD),
+      (∀ v : (solenoidalVelocitySpace Ω traceD), ν * a u v + navierStokesConvection Ω E u u v =
+      ℓ v) ∧
       G u ≤ F / ν := by
   let _ : CompleteSpace (solenoidalVelocitySpace Ω traceD) :=
     (traceD.isClosed_ker.inter (stokesDivergence Ω).isClosed_ker).completeSpace_coe
-  let A : SesqForm ℝ (solenoidalVelocitySpace Ω traceD) := (stokesVelocityForm Ω).bilinearComp (solenoidalVelocitySpace Ω traceD).subtypeL (solenoidalVelocitySpace Ω traceD).subtypeL
+  let A : SesqForm ℝ (solenoidalVelocitySpace Ω traceD) :=
+    (stokesVelocityForm Ω).bilinearComp (solenoidalVelocitySpace Ω traceD).subtypeL
+    (solenoidalVelocitySpace Ω traceD).subtypeL
   let C (z : (solenoidalVelocitySpace Ω traceD)) : SesqForm ℝ (solenoidalVelocitySpace Ω traceD) :=
-    (navierStokesConvection Ω E z).bilinearComp (solenoidalVelocitySpace Ω traceD).subtypeL (solenoidalVelocitySpace Ω traceD).subtypeL
+    (navierStokesConvection Ω E z).bilinearComp (solenoidalVelocitySpace Ω traceD).subtypeL
+      (solenoidalVelocitySpace Ω traceD).subtypeL
   have hsub (x y w v : (solenoidalVelocitySpace Ω traceD)) : C (x - y) w v = C x w v - C y w v := by
     change navierStokesConvection Ω E ((x : StokesVelocity Ω) - y) w v =
       navierStokesConvection Ω E x w v - navierStokesConvection Ω E y w v
     simp only [map_sub, sub_apply]
-  exact exists_solenoidal_oseen_fixedPoint A C (ℓ.comp (solenoidalVelocitySpace Ω traceD).subtypeL) hν hF hΓ hα hsmall
+  exact exists_solenoidal_oseen_fixedPoint A C
+    (ℓ.comp (solenoidalVelocitySpace Ω traceD).subtypeL) hν hF hΓ hα hsmall
     ((A.isCoerciveWith_real_iff α).2 hA)
     (fun u v => stokesVelocityForm_symmetric Ω u v) hsub hcancel hload hconv
 
-set_option maxHeartbeats 1200000 in
 /-- A pressure gauge containing the weak divergences detects the entire
 continuity equation in (8.11). The momentum equation is unchanged. -/
 theorem isEnclosedNavierStokesSolution_iff_weakForLoad
@@ -296,7 +298,6 @@ theorem isEnclosedNavierStokesSolution_iff_weakForLoad
   · intro h
     exact ⟨h.2.1, fun q => h.2.2 q⟩
 
-set_option maxHeartbeats 1400000 in
 /-- **Equations (8.10)–(8.17)** of [elman2014finite], strict small-data case.
 On a homogeneous trace space with the stated coercivity and convection bounds,
 the solenoidal fixed point recovers a unique weak pair in the prescribed closed
@@ -309,7 +310,8 @@ theorem exists_weakNavierStokes_enclosed_of_smallData
     {ν F Γ α : ℝ} (hν : 0 < ν) (hF : 0 ≤ F) (hΓ : 0 ≤ Γ) (hα : 0 < α)
     (hsmall : Γ * F < ν ^ 2) (ℓ : StokesVelocity Ω →L[ℝ] ℝ)
     (hA : ∀ v : traceD.ker, α * ‖v‖ ^ 2 ≤ a v v)
-    (hcancel : ∀ z : (solenoidalVelocitySpace Ω traceD), ∀ v : traceD.ker, navierStokesConvection Ω E z v v = 0)
+    (hcancel : ∀ z : (solenoidalVelocitySpace Ω traceD), ∀ v :
+      traceD.ker, navierStokesConvection Ω E z v v = 0)
     (hload : ∀ v : (solenoidalVelocitySpace Ω traceD), |ℓ v| ≤ F * G v)
     (hconv : ∀ z w v : traceD.ker, |navierStokesConvection Ω E z w v| ≤ Γ * G z * G w * G v) :
     ∃ u : traceD.ker, ∃ p : Q, IsWeakNavierStokesForLoad Ω E traceD 0 ν ℓ u p ∧
@@ -346,7 +348,8 @@ theorem exists_weakNavierStokes_enclosed_of_smallData
     have hh := hA v
     rw [hv] at hh
     by_contra hne
-    exact (not_lt_of_ge hh) (mul_pos hα (sq_pos_of_pos (norm_pos_iff.mpr (fun hv => hne (by simp [hv])))))
+    exact (not_lt_of_ge hh)
+      (mul_pos hα (sq_pos_of_pos (norm_pos_iff.mpr (fun hv => hne (by simp [hv])))))
   obtain ⟨R, hR⟩ := stokesDivergenceOnGauge_exists_rightInverse Ω traceD hQ hdiv hinf
   have hpressure (q : Q) (hq : ∀ v : traceD.ker, b q v = 0) : q = 0 := by
     have h := hq (R q)
@@ -358,7 +361,8 @@ theorem exists_weakNavierStokes_enclosed_of_smallData
     (fun z hz v => by simpa only [toK] using hcancel (toK z hz) v)
     hgrad hpressure hw' hu
 
-set_option maxHeartbeats 1400000 in
+set_option maxHeartbeats 400000 in
+-- The general theorem is instantiated at the trace kernel and the zero-mean pressure subspace.
 /-- The zero-mean representative on a bounded domain with homogeneous
 $H^1_0$ velocity components. The continuous inf–sup, cancellation and
 zero integral of the weak divergence are hypotheses on the domain and trace. -/

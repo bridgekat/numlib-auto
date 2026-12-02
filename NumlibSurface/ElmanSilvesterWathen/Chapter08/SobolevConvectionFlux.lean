@@ -6,7 +6,7 @@ import Numlib.Analysis.Sobolev.Boundary.GaussGreen.WeakTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.SobolevTripleProduct
 
 /-!
-# Elman, Silvester and Wathen, Chapter 8: Navier–Stokes convection with a general Sobolev boundary trace
+# Elman, Silvester and Wathen, Chapter 8: Navier–Stokes convection with a Sobolev boundary trace
 
 This module accompanies Chapter 8 of [elman2014finite]. The physical boundary flux of the
 transported velocity pairing. The normal component and dot product are expanded componentwise.

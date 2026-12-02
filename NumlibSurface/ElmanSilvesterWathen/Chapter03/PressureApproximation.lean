@@ -97,7 +97,8 @@ def stokesRectangleSingletonMacroelementGeometry :
   coarse := M.toPoissonRectanglePartition
   fine_cover j := by
     classical
-    have he : stokesRectangleMacroelementCells (stokesRectangleSingletonMacroelement M R) j = {j} := by
+    have he : stokesRectangleMacroelementCells (stokesRectangleSingletonMacroelement M R) j =
+        {j} := by
       ext i
       rw [Finset.mem_singleton]
       unfold stokesRectangleMacroelementCells
@@ -156,7 +157,8 @@ pressure projection is first-order for $H^1$ pressure on rectangular meshes. -/
 theorem piecewiseConstantPressureApproximation :
     ∃ C > 0, ∀ {Ω : Opens V} {I : Type*} [Fintype I] [Nonempty I]
       (M : PoissonRectangleQ1Mesh Ω I) (_R : PoissonRectangleSideRefinement M)
-      (p : SobolevEuclidean 2 1 2 Ω), ‖weakDeriv p 0 - stokesRectanglePZeroProjection M (weakDeriv p 0)‖ ≤
+      (p : SobolevEuclidean 2 1 2 Ω),
+        ‖weakDeriv p 0 - stokesRectanglePZeroProjection M (weakDeriv p 0)‖ ≤
         C * M.meshSize * gradNorm p := by
   obtain ⟨C, hC, happ⟩ := exists_stokesRectangleMacroelementProjection_error_le
   refine ⟨C, hC, ?_⟩

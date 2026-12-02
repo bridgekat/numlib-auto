@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealStokesStability
 import Numlib.Galerkin.Stabilized.Basic
 
 /-!
-# Elman, Silvester and Wathen, Chapter 8: Quasi-optimal approximation for the ideally stabilized Stokes pair
+# Elman, Silvester and Wathen, Chapter 8: Quasi-optimality for the ideally stabilized Stokes pair
 
 This module accompanies Chapter 8 of [elman2014finite]. The coarse constants with the same global
 pressure gauge as the fine space.
@@ -74,7 +74,8 @@ theorem existsUnique_stokesRectangleIdeal_linearApproximation
   let Ch := scaledIdealNavierStokesPressurePenalty Ω Xh Qh A
   let W := ic.toLinearMap.range
   let : FiniteDimensional ℝ Qh :=
-    Submodule.finiteDimensional_of_le (show Qh ≤ (stokesRectanglePZeroExpansion M).range from inf_le_left)
+    Submodule.finiteDimensional_of_le (show Qh ≤ (stokesRectanglePZeroExpansion M).range
+      from inf_le_left)
   let : FiniteDimensional ℝ (Pair Xh Qh) :=
     (WithLp.linearEquiv 1 ℝ (Xh × Qh)).symm.finiteDimensional
   have hW : W ≤ i.toLinearMap.range := by
@@ -85,7 +86,8 @@ theorem existsUnique_stokesRectangleIdeal_linearApproximation
     have hp : ((w.val).snd : P) ∈ stokesRectangleMacroelementPressureSpace A := by
       have hs : ((ic v).snd : P) = (w.val.snd : P) :=
         congrArg (fun t : Pair X Q => (t.snd : P)) hv
-      exact hs ▸ (show ((ic v).snd : P) ∈ stokesRectangleMacroelementPressureSpace A from v.snd.property.1)
+      exact hs ▸ (show ((ic v).snd : P) ∈ stokesRectangleMacroelementPressureSpace A
+        from v.snd.property.1)
     apply ContinuousLinearMap.ext
     intro z
     change stokesRectangleMacroelementPressureForm A (1 / 4) (w.val.snd : P) (z.snd : P) = 0

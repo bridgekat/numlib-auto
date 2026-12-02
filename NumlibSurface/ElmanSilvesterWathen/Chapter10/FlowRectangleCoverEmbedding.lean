@@ -8,7 +8,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter10.ObstacleChannelSurface
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section02
 
 /-!
-# Elman, Silvester and Wathen, Chapter 10: Physical Sobolev embeddings on the step and obstacle channels
+# Elman, Silvester and Wathen, Chapter 10: Sobolev embeddings on the step and obstacle channels
 
 This module accompanies Chapter 10 of [elman2014finite]. Physical $H^1$ embeds continuously in $L^4$
 on a finite-volume planar domain covered by finitely many open subsets with physical embeddings.

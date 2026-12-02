@@ -35,7 +35,8 @@ theorem isClosed_stokesZeroBoundaryVelocity :
   intro a
   have hclosed : IsClosed (SobolevEuclideanZero d 1 2 Ω : Set (SobolevEuclidean d 1 2 Ω)) :=
     SobolevMultiIndexZero.isClosed
-  exact hclosed.preimage (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin d => SobolevEuclidean d 1 2 Ω) a).continuous
+  exact hclosed.preimage (PiLp.proj (𝕜 :=
+    ℝ) 2 (fun _ : Fin d => SobolevEuclidean d 1 2 Ω) a).continuous
 
 /-- The physical trace of each homogeneous component vanishes on every
 boundary portion. -/
@@ -61,7 +62,8 @@ theorem stokesZeroBoundaryMixedForm_isInvertible
     {L : ℝ} (hL : 0 ≤ L)
     (hdiv : ∀ q : stokesMeanZeroPressure D, ∃ v : stokesZeroBoundaryVelocity D,
       ‖v‖ ≤ L * ‖q‖ ∧ ‖q‖ ^ 2 ≤ stokesPressureForm D (q : StokesPressure D) v) :
-    (stokesDiscreteMixedForm D (stokesZeroBoundaryVelocity D) (stokesMeanZeroPressure D)).IsInvertible := by
+    (stokesDiscreteMixedForm D (stokesZeroBoundaryVelocity D)
+      (stokesMeanZeroPressure D)).IsInvertible := by
   let X := stokesZeroBoundaryVelocity D
   let Q := stokesMeanZeroPressure D
   let β := (L + 1)⁻¹

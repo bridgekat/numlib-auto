@@ -1212,7 +1212,8 @@ local notation "Y" => EuclideanSpace ℝ (Fin m)
 local notation "H" => euclideanHausdorffMeasure n m
 
 private theorem continuous_gram : Continuous (EuclideanSpace.gram : (X →L[ℝ] Y) → ℝ) := by
-  have h (L : X →L[ℝ] Y) : EuclideanSpace.gram L = Real.sqrt (Matrix.gram ℝ (fun i : Fin n => L (single i 1))).det := by
+  have h (L : X →L[ℝ] Y) : EuclideanSpace.gram L =
+      Real.sqrt (Matrix.gram ℝ (fun i : Fin n => L (single i 1))).det := by
     rw [EuclideanSpace.gram, gramDet_eq_det_of_inner]
     rfl
   change Continuous (fun L : X →L[ℝ] Y => EuclideanSpace.gram L)
@@ -1266,7 +1267,8 @@ private theorem local_hausdorff_chart_control {Ω : Set X} (hΩ : IsOpen Ω)
     (hfc : ContinuousOn f' Ω) (hRank : ∀ x ∈ Ω, Function.Injective (f' x))
     {r : ℝ≥0} (hr : 1 < r) (x : X) (hx : x ∈ Ω) :
     ∃ (δ : ℝ), 0 < δ ∧ Metric.ball x δ ⊆ Ω ∧
-      (∀ y ∈ Metric.ball x δ, EuclideanSpace.gram (f' y) ≤ r * EuclideanSpace.gram (f' x) ∧ EuclideanSpace.gram (f' x) ≤ r * EuclideanSpace.gram (f' y)) ∧
+      (∀ y ∈ Metric.ball x δ, EuclideanSpace.gram (f' y) ≤ r * EuclideanSpace.gram (f' x) ∧
+      EuclideanSpace.gram (f' x) ≤ r * EuclideanSpace.gram (f' y)) ∧
       (∀ a ∈ Metric.ball x δ, ∀ b ∈ Metric.ball x δ,
         dist (f a) (f b) ≤ r * dist (f' x a) (f' x b) ∧
         dist (f' x a) (f' x b) ≤ r * dist (f a) (f b)) := by
@@ -1292,7 +1294,8 @@ private theorem local_hausdorff_chart_control {Ω : Set X} (hΩ : IsOpen Ω)
   refine ⟨δ₀, hδ₀, fun y hy => (hδ hy).1, ?_, ?_⟩
   · intro y hy
     have hb : |EuclideanSpace.gram (f' y) - EuclideanSpace.gram L| < d := by
-      simpa only [Set.mem_preimage, Metric.mem_ball, Real.dist_eq, Function.comp_apply] using (hδ hy).2.2
+      simpa only [Set.mem_preimage, Metric.mem_ball, Real.dist_eq, Function.comp_apply]
+        using (hδ hy).2.2
     obtain ⟨hb₁, hb₂⟩ := abs_lt.mp hb
     have h₁ : d ≤ ((r : ℝ) - 1) * EuclideanSpace.gram L := min_le_left ..
     have h₂ : d ≤ (1 - (r : ℝ)⁻¹) * EuclideanSpace.gram L := min_le_right ..
@@ -1371,7 +1374,8 @@ private theorem global_hausdorff_chart_comparison {Ω S : Set X} (hΩ : IsOpen �
     (hRank : ∀ x ∈ Ω, Function.Injective (f' x)) (hinj : InjOn f S)
     {r : ℝ≥0} (hr : 1 < r) :
     H (f '' S) ≤ (r : ℝ≥0∞) ^ (n + 1) * (∫⁻ x in S, ENNReal.ofReal (EuclideanSpace.gram (f' x))) ∧
-      (∫⁻ x in S, ENNReal.ofReal (EuclideanSpace.gram (f' x))) ≤ (r : ℝ≥0∞) ^ (n + 1) * H (f '' S) := by
+      (∫⁻ x in S, ENNReal.ofReal (EuclideanSpace.gram (f' x))) ≤
+      (r : ℝ≥0∞) ^ (n + 1) * H (f '' S) := by
   by_cases hSEmpty : S = ∅
   · simp [hSEmpty]
   have hSn : S.Nonempty := Set.nonempty_iff_ne_empty.mpr hSEmpty
@@ -1384,7 +1388,8 @@ private theorem global_hausdorff_chart_comparison {Ω S : Set X} (hΩ : IsOpen �
     intro x hx
     exact mem_iUnion.mpr ⟨⟨x, hsub hx⟩, Metric.mem_ball_self (hδ ⟨x, hsub hx⟩)⟩
   obtain ⟨a, ha⟩ :=
-    (HereditarilyLindelofSpace.isLindelof S).indexed_countable_subcover _ (fun _ => Metric.isOpen_ball) hCover
+    (HereditarilyLindelofSpace.isLindelof S).indexed_countable_subcover _
+      (fun _ => Metric.isOpen_ball) hCover
   let B (k : ℕ) := Metric.ball (a k).val (δ (a k))
   let T (k : ℕ) := S ∩ disjointed B k
   have hBT (k : ℕ) : T k ⊆ B k := inter_subset_right.trans (disjointed_subset B k)
@@ -1452,7 +1457,8 @@ private theorem map_gram_density_eq_hausdorff {Ω S : Set X} (hΩ : IsOpen Ω)
     (hf : ∀ x ∈ Ω, HasFDerivAt f (f' x) x) (hfc : ContinuousOn f' Ω)
     (hRank : ∀ x ∈ Ω, Function.Injective (f' x)) (hinj : InjOn f S) :
     Measure.map (S.domRestrict f)
-        (Measure.comap Subtype.val (volume.withDensity (fun x => ENNReal.ofReal (EuclideanSpace.gram (f' x))))) =
+        (Measure.comap Subtype.val
+          (volume.withDensity (fun x => ENNReal.ofReal (EuclideanSpace.gram (f' x))))) =
       (H).restrict (f '' S) := by
   have hCont : ContinuousOn f S := fun x hx => (hf x (hsub hx)).continuousAt.continuousWithinAt
   have hEmb := hCont.measurableEmbedding hS hinj
@@ -1477,7 +1483,8 @@ private theorem map_gram_density_eq_hausdorff {Ω S : Set X} (hΩ : IsOpen Ω)
   rw [Measure.map_apply hEmb.measurable hT, (MeasurableEmbedding.subtype_coe hS).comap_apply,
     withDensity_apply J hUm, Measure.restrict_apply hT, ← hUT]
   symm
-  exact hausdorffMeasure_image_eq_lintegral_gram hΩ hUm (hUS.trans hsub) hf hfc hRank (hinj.mono hUS)
+  exact hausdorffMeasure_image_eq_lintegral_gram hΩ hUm (hUS.trans hsub) hf hfc hRank
+    (hinj.mono hUS)
 
 /-- **Equation (124)** of [benIsrael2003generalized], Chapter 8.
 Integration over the image of a smooth injective immersion uses
@@ -1490,7 +1497,8 @@ theorem integral_areaFormula {Ω S : Set X} (hΩ : IsOpen Ω)
     ∫ y in f '' S, g y ∂H = ∫ x in S, EuclideanSpace.gram (f' x) • g (f x) := by
   have hCont : ContinuousOn f S := fun x hx => (hf x (hsub hx)).continuousAt.continuousWithinAt
   have hJ : AEMeasurable (fun x => (EuclideanSpace.gram (f' x)).toNNReal) (volume.restrict S) :=
-    ((continuous_real_toNNReal.comp continuous_gram).comp_continuousOn (hfc.mono hsub)).aemeasurable hS
+    ((continuous_real_toNNReal.comp continuous_gram).comp_continuousOn
+      (hfc.mono hsub)).aemeasurable hS
   rw [← map_gram_density_eq_hausdorff hΩ hS hsub hf hfc hRank hinj,
     (hCont.measurableEmbedding hS hinj).integral_map]
   simp only [Set.domRestrict_apply, ← Function.comp_apply (f := g), ENNReal.ofReal]
@@ -1541,7 +1549,8 @@ private theorem volume_euclideanUnitSquare :
   have hs : {x : EuclideanSpace ℝ (Fin 2) | ∀ i, 0 ≤ x i ∧ x i ≤ 1} =
       WithLp.ofLp ⁻¹' S := by
     ext x
-    simp only [Set.mem_ofPred_eq, Set.mem_preimage, S, Set.mem_pi, Set.mem_univ, true_implies, Set.mem_Icc]
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage, S, Set.mem_pi, Set.mem_univ, true_implies,
+      Set.mem_Icc]
   rw [hs, (PiLp.volume_preserving_ofLp (Fin 2)).measure_preimage hS.nullMeasurableSet]
   simp only [S, volume_pi_pi, Real.volume_Icc, sub_zero, ENNReal.ofReal_one, Finset.prod_const_one]
 
@@ -1612,14 +1621,16 @@ theorem exercise_32_isotropic_scaling
       conv_lhs => rw [expand_two_coordinates y, map_add, map_smul, map_smul]
     rw [hLx, hLy, hxy]
     have hu : ⟪u, u⟫_ℝ = c ^ 2 := real_inner_self_eq_norm_sq _
-    have hv : ⟪v, v⟫_ℝ = c ^ 2 := (real_inner_self_eq_norm_sq _).trans (congrArg (fun r : ℝ => r ^ 2) heq.symm)
+    have hv : ⟪v, v⟫_ℝ = c ^ 2 :=
+      (real_inner_self_eq_norm_sq _).trans (congrArg (fun r : ℝ => r ^ 2) heq.symm)
     simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
       huv, hsym, hu, hv, mul_zero, zero_add, add_zero]
     ring
   have hdil (x : EuclideanSpace ℝ (Fin 2)) : ‖L x‖ = c * ‖x‖ := by
     have h := hinner x x
     rw [real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at h
-    exact (sq_eq_sq₀ (norm_nonneg _) (mul_nonneg hc.le (norm_nonneg _))).mp (by rw [mul_pow]; exact h)
+    exact (sq_eq_sq₀ (norm_nonneg _) (mul_nonneg hc.le (norm_nonneg _))).mp
+      (by rw [mul_pow]; exact h)
   refine ⟨c, hc, hdil, fun x y => ?_⟩
   change Real.arccos (⟪L x, L y⟫_ℝ / (‖L x‖ * ‖L y‖)) =
     Real.arccos (⟪x, y⟫_ℝ / (‖x‖ * ‖y‖))
@@ -1674,7 +1685,8 @@ theorem volume_unitInterceptSimplex (d : ℕ) :
       ENNReal.ofReal ((d.factorial : ℝ)⁻¹) := by
   induction d with
   | zero =>
-    rw [volume_euclideanSpace_eq_dirac, Measure.dirac_apply' _ (measurableSet_unitInterceptSimplex 0)]
+    rw [volume_euclideanSpace_eq_dirac,
+      Measure.dirac_apply' _ (measurableSet_unitInterceptSimplex 0)]
     simp [unitInterceptSimplex]
   | succ d ih =>
     let S : Set (ℝ × EuclideanSpace ℝ (Fin d)) :=
@@ -2035,7 +2047,8 @@ theorem exercise_37_simplex_facet_areas
   change (∀ j, A₀ = (‖a‖ / a j) * A j) ∧ A₀ ^ 2 = ∑ j, (A j) ^ 2
   have hratio (j : Fin (d + 1)) : A₀ = (‖a‖ / a j) * A j := by
     let E := facetSwap j
-    have hE : (E a) (Fin.last d) = a j := by rw [facetSwap_apply, Equiv.symm_swap, Equiv.swap_apply_right]
+    have hE : (E a) (Fin.last d) = a j := by
+      rw [facetSwap_apply, Equiv.symm_swap, Equiv.swap_apply_right]
     obtain ⟨hup, hcoord⟩ := facetSwap_images a a₀ j
     have h := area_lastFacet_ratio (E a) a₀ (hE ▸ ha j)
     rw [hE, E.norm_map, ← hup, ← hcoord] at h
@@ -2066,7 +2079,8 @@ theorem exercise_38_simplex_facet_areas (d : ℕ) :
   dsimp only
   let a : EuclideanSpace ℝ (Fin (d + 1)) := WithLp.toLp 2 fun _ => 1
   let H := (euclideanHausdorffMeasure d (d + 1)).real
-  have hcoord (j : Fin (d + 1)) : H (interceptSimplexCoordinateFacet a 1 j) = ((d.factorial : ℝ)⁻¹) := by
+  have hcoord (j : Fin (d + 1)) : H (interceptSimplexCoordinateFacet a 1 j) =
+      ((d.factorial : ℝ)⁻¹) := by
     let E := facetSwap j
     have he : E a = a := by
       ext i
@@ -2074,7 +2088,8 @@ theorem exercise_38_simplex_facet_areas (d : ℕ) :
     have hm := (facetSwap_images a 1 j).2
     rw [he] at hm
     unfold H Measure.real
-    rw [← euclideanHausdorffMeasure_image_self (facetSwap j).isometry, hm, measure_lastCoordinateFacet]
+    rw [← euclideanHausdorffMeasure_image_self (facetSwap j).isometry, hm,
+      measure_lastCoordinateFacet]
     have hP : lastFacetParameter a 1 = unitInterceptSimplex d := by
       ext u
       simp [lastFacetParameter, unitInterceptSimplex, a]
@@ -2575,14 +2590,17 @@ theorem exercise_41_radial_beta {d : ℕ} (hd : d ≠ 0) :
     ext x
     constructor
     · rintro ⟨r, hr, rfl⟩
-      exact ⟨sq_pos_of_pos hr.1, (sq_lt_one_iff_abs_lt_one _).2 (by rw [abs_of_pos hr.1]; exact hr.2)⟩
+      exact ⟨sq_pos_of_pos hr.1,
+        (sq_lt_one_iff_abs_lt_one _).2 (by rw [abs_of_pos hr.1]; exact hr.2)⟩
     · intro hx
-      refine ⟨Real.sqrt x, ⟨Real.sqrt_pos_of_pos hx.1, (Real.sqrt_lt' zero_lt_one).2 (by simpa using hx.2)⟩, Real.sq_sqrt hx.1.le⟩
+      refine ⟨Real.sqrt x, ⟨Real.sqrt_pos_of_pos hx.1,
+        (Real.sqrt_lt' zero_lt_one).2 (by simpa using hx.2)⟩, Real.sq_sqrt hx.1.le⟩
   have hinj : InjOn (fun r : ℝ => r ^ 2) W := by
     intro x hx y hy hxy
     exact (sq_eq_sq₀ hx.1.le hy.1.le).mp hxy
   have hD (r : ℝ) (_hr : r ∈ W) : HasDerivWithinAt (fun x : ℝ => x ^ 2) (2 * r) W r := by
-    exact (by simpa using hasDerivAt_pow 2 r : HasDerivAt (fun x : ℝ => x ^ 2) (2 * r) r).hasDerivWithinAt
+    exact (by simpa using hasDerivAt_pow 2 r :
+      HasDerivAt (fun x : ℝ => x ^ 2) (2 * r) r).hasDerivWithinAt
   have h := integral_image_eq_integral_abs_deriv_smul measurableSet_Ioo hD hinj B
   rw [hImg] at h
   have hBeta : (∫ r in W, B r) = realBeta (1 / 2) ((d : ℝ) / 2) := by
@@ -2623,7 +2641,8 @@ theorem exercise_41_hemisphere_radial_integral {d : ℕ} (hd : d ≠ 0) :
   let : Nonempty (Fin d) := ⟨⟨0, Nat.pos_of_ne_zero hd⟩⟩
   let μ : Measure (EuclideanSpace ℝ (Fin d)) := volume
   have he : (d : ℝ) * μ.real (Metric.ball 0 1) = euclideanUnitSphereArea d := by
-    rw [euclideanUnitSphereArea, Measure.toSphere_real_apply_univ, finrank_euclideanSpace, Fintype.card_fin]
+    rw [euclideanUnitSphereArea, Measure.toSphere_real_apply_univ, finrank_euclideanSpace,
+      Fintype.card_fin]
   change (∫ u in Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1, h ‖u‖) = _
   rw [← integral_indicator Metric.isOpen_ball.measurableSet, hf,
     integral_fun_norm_addHaar μ f]
@@ -2692,7 +2711,8 @@ theorem sphereUpperChart_image_ball :
       apply (sq_eq_sq₀ (norm_nonneg _) zero_le_one).mp
       rw [sphereUpperChart, norm_snocLast_sq, Real.sq_sqrt hp.le]
       ring
-    · simpa only [Set.mem_ofPred_eq, sphereUpperChart, snocLast_apply_last] using Real.sqrt_pos_of_pos hp
+    · simpa only [Set.mem_ofPred_eq, sphereUpperChart, snocLast_apply_last]
+        using Real.sqrt_pos_of_pos hp
   · rintro ⟨hs, ht⟩
     let u := init x
     let t := x (Fin.last d)
@@ -2895,7 +2915,8 @@ private theorem radial_sphere_matrix_det
     rw [Fin.sum_univ_castSucc]
     simp only [coef, Fin.lastCases_castSucc, Fin.lastCases_last, hlastrow, hcorner, one_mul]
     have hh (j : Fin d) :
-        -u j / r * (r * ℓ (EuclideanSpace.single j 1)) = -(u j * ℓ (EuclideanSpace.single j 1)) := by
+        -u j / r * (r * ℓ (EuclideanSpace.single j 1)) =
+          -(u j * ℓ (EuclideanSpace.single j 1)) := by
       rw [← mul_assoc, div_mul_cancel₀ _ hr, neg_mul]
     simp only [hh, Finset.sum_neg_distrib, sum_coordinate_apply]
     ring
@@ -2929,7 +2950,7 @@ private theorem hemisphere_deriv_apply_self {u : X} (hu : u ∈ B) :
   have h := ((hasStrictFDerivAt_norm_sq u).hasFDerivAt.const_sub 1).sqrt
     (hemisphereHeight_pos_arg hu).ne'
   rw [h.fderiv]
-  simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.neg_apply, smul_eq_mul,
+  simp only [smul_apply, neg_apply, smul_eq_mul,
     innerSL_apply_apply, real_inner_self_eq_norm_sq]
   ring
 
@@ -2987,20 +3008,24 @@ theorem sphereUpperRadialMap_det_fderiv {x : Y} (hu : init x ∈ B) (hr : 0 < x 
     linarith only [hc]
   · intro i j
     rw [show A i.castSucc j.castSucc =
-      (fderiv ℝ sphereUpperRadialMap x) (EuclideanSpace.single j.castSucc 1) i.castSucc from stdMatrix_apply _ _ _,
+      (fderiv ℝ sphereUpperRadialMap x) (EuclideanSpace.single j.castSucc 1) i.castSucc
+      from stdMatrix_apply _ _ _,
       hcol, PiLp.smul_apply, snocLast_apply_castSucc]
     by_cases h : i = j <;> simp [Matrix.one_apply, PiLp.single_apply, h, r]
   · intro j
     rw [show A (Fin.last d) j.castSucc =
-      (fderiv ℝ sphereUpperRadialMap x) (EuclideanSpace.single j.castSucc 1) (Fin.last d) from stdMatrix_apply _ _ _,
+      (fderiv ℝ sphereUpperRadialMap x) (EuclideanSpace.single j.castSucc 1) (Fin.last d)
+      from stdMatrix_apply _ _ _,
       hcol, PiLp.smul_apply, snocLast_apply_last]
     rfl
   · intro i
     rw [show A i.castSucc (Fin.last d) =
-      (fderiv ℝ sphereUpperRadialMap x) (EuclideanSpace.single (Fin.last d) 1) i.castSucc from stdMatrix_apply _ _ _,
+      (fderiv ℝ sphereUpperRadialMap x) (EuclideanSpace.single (Fin.last d) 1) i.castSucc
+      from stdMatrix_apply _ _ _,
       hLast, sphereUpperChart, snocLast_apply_castSucc]
   · rw [show A (Fin.last d) (Fin.last d) =
-      (fderiv ℝ sphereUpperRadialMap x) (EuclideanSpace.single (Fin.last d) 1) (Fin.last d) from stdMatrix_apply _ _ _,
+      (fderiv ℝ sphereUpperRadialMap x) (EuclideanSpace.single (Fin.last d) 1) (Fin.last d)
+      from stdMatrix_apply _ _ _,
       hLast, sphereUpperChart, snocLast_apply_last]
 
 end SpherePolarDeterminant
@@ -3036,7 +3061,8 @@ private theorem sphereUpperChart_norm {u : X} (hu : u ∈ B) :
 
 private theorem sphereUpperRadialMap_norm {x : Y} (hu : init x ∈ B) (hr : 0 ≤ x (Fin.last d)) :
     ‖sphereUpperRadialMap x‖ = x (Fin.last d) := by
-  rw [sphereUpperRadialMap, norm_smul, Real.norm_eq_abs, abs_of_nonneg hr, sphereUpperChart_norm hu, mul_one]
+  rw [sphereUpperRadialMap, norm_smul, Real.norm_eq_abs, abs_of_nonneg hr, sphereUpperChart_norm hu,
+    mul_one]
 
 private theorem sphereUpperRadialMap_injOn {S : Set X} (hsub : S ⊆ B) :
     InjOn sphereUpperRadialMap (spherePolarCylinder S) := by
@@ -3070,7 +3096,8 @@ private theorem sphereUpperRadialMap_image (S : Set X) :
     exact ⟨x (Fin.last d), hx.2, sphereUpperChart (init x), ⟨init x, hx.1, rfl⟩, rfl⟩
   · rintro ⟨r, hr, _, ⟨u, hu, rfl⟩, rfl⟩
     refine ⟨snocLast u r, ?_, ?_⟩
-    · simpa only [spherePolarCylinder, Set.mem_ofPred_eq, init_snocLast, snocLast_apply_last] using ⟨hu, hr⟩
+    · simpa only [spherePolarCylinder, Set.mem_ofPred_eq, init_snocLast, snocLast_apply_last]
+        using ⟨hu, hr⟩
     · simp only [sphereUpperRadialMap, init_snocLast, snocLast_apply_last]
 
 private theorem sphere_radial_power_lintegral (d : ℕ) :
@@ -3119,7 +3146,8 @@ private theorem spherePolarCylinder_lintegral (S : Set X) (hS : MeasurableSet S)
         simp only [f, init_snocLast, snocLast_apply_last]
       · rw [Set.indicator_of_notMem (fun h => ht (hm.mp h)), Set.indicator_of_notMem ht]
     simp_rw [he]
-    rw [lintegral_indicator measurableSet_Ioo, lintegral_mul_const _ hq, sphere_radial_power_lintegral]
+    rw [lintegral_indicator measurableSet_Ioo, lintegral_mul_const _ hq,
+      sphere_radial_power_lintegral]
   · rw [Set.indicator_of_notMem hu]
     have he (t : ℝ) : (spherePolarCylinder S).indicator f (snocLast u t) = 0 := by
       simp [spherePolarCylinder, hu, init_snocLast]
@@ -3144,7 +3172,8 @@ private theorem sphereUpperCone_volume {S : Set X} (hS : MeasurableSet S) (hsub 
   filter_upwards [ae_restrict_mem hC] with x hx
   have hr : 0 < x (Fin.last d) := hx.2.1
   have hg : 0 ≤ (g (init x))⁻¹ := inv_nonneg.mpr (Real.sqrt_nonneg _)
-  rw [sphereUpperRadialMap_det_fderiv (hsub hx.1) hr, abs_of_nonneg (mul_nonneg (pow_nonneg hr.le _) hg),
+  rw [sphereUpperRadialMap_det_fderiv (hsub hx.1) hr,
+    abs_of_nonneg (mul_nonneg (pow_nonneg hr.le _) hg),
     ENNReal.ofReal_mul (pow_nonneg hr.le _)]
 
 end SpherePolarCone
@@ -3346,7 +3375,8 @@ theorem exercise_40_polar_area_eq_hausdorff :
     ext x
     exact ⟨fun ⟨y, hy, e⟩ => e ▸ ⟨hy, y.property⟩, fun hx => ⟨⟨x, hx.2⟩, hx.1, rfl⟩⟩
   rw [hImage, finrank_euclideanSpace, Fintype.card_fin, Nat.cast_add, Nat.cast_one]
-  exact normalized_full_sphere_cone (hS.inter Metric.isClosed_sphere.measurableSet) inter_subset_right
+  exact normalized_full_sphere_cone
+    (hS.inter Metric.isClosed_sphere.measurableSet) inter_subset_right
 
 end PolarMeasureEquality
 
@@ -3368,8 +3398,10 @@ theorem lintegral_areaFormula {n m : ℕ}
     (∫⁻ y in f '' S, g y ∂(euclideanHausdorffMeasure n m)) =
       ∫⁻ x in S, ENNReal.ofReal (EuclideanSpace.gram (f' x)) * g (f x) := by
   have hCont : ContinuousOn f S := fun x hx => (hf x (hsub hx)).continuousAt.continuousWithinAt
-  have hJ : AEMeasurable (fun x => ENNReal.ofReal (EuclideanSpace.gram (f' x))) (volume.restrict S) :=
-    ((ENNReal.continuous_ofReal.comp continuous_gram).comp_continuousOn (hfc.mono hsub)).aemeasurable hS
+  have hJ : AEMeasurable (fun x => ENNReal.ofReal (EuclideanSpace.gram (f' x)))
+      (volume.restrict S) :=
+    ((ENNReal.continuous_ofReal.comp continuous_gram).comp_continuousOn
+      (hfc.mono hsub)).aemeasurable hS
   have hgS : AEMeasurable (fun x => g (f x)) (volume.restrict S) :=
     hg.comp_aemeasurable (hCont.aemeasurable hS)
   rw [← map_gram_density_eq_hausdorff hΩ hS hsub hf hfc hRank hinj,

@@ -9,7 +9,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.PressureProjectionForm
 import Numlib.Galerkin.Stabilized.PressureControl
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Uniform stability of the enclosed pressure-projected method
+# Elman, Silvester and Wathen, Chapter 3: Stability of the enclosed pressure-projected method
 
 This module accompanies Chapter 3 of [elman2014finite]. The physical bilinear pressure space in the
 enclosed mean-zero gauge.
@@ -48,8 +48,8 @@ def stokesRectanglePressureProjectionPenalty {I : Type*} [Fintype I]
   (stokesRectanglePressureProjectionForm M).bilinearComp p p
 
 set_option synthInstance.maxHeartbeats 200000 in
-set_option maxHeartbeats 14000000 in
 -- The weak divergence estimate and cell-centered inverse use different pressure representations.
+set_option maxHeartbeats 14000000 in
 /-- Uniform mixed stability for the pressure-projected Q1–Q1 method on
 fitted enclosed rectangles with a common cell size at each level. -/
 theorem exists_stokesRectangleQ1Projection_bStable
@@ -67,7 +67,8 @@ theorem exists_stokesRectangleQ1Projection_bStable
     (hdiv : ∀ p : Q, ∃ u : X, ‖u‖ ≤ L * ‖p‖ ∧ ‖p‖ ^ 2 ≤ stokesPressureForm Ω (p : P) u) :
     ∃ γ > 0, ∀ n (z : Pair (Xh n) (stokesRectangleQ1MeanZero (M n))),
       γ * ‖z‖ ≤ ‖(stokesDiscreteMixedForm Ω (Xh n) (stokesRectangleQ1MeanZero (M n)) -
-        stokesRectanglePressureProjectionPenalty (M n) (Xh n) (stokesRectangleQ1MeanZero (M n))) z‖ := by
+        stokesRectanglePressureProjectionPenalty (M n) (Xh n)
+        (stokesRectangleQ1MeanZero (M n))) z‖ := by
   let Qh (n : ℕ) := stokesRectangleQ1MeanZero (M n)
   let A (n : ℕ) := (stokesVelocityForm Ω).bilinearComp (Xh n).subtypeL (Xh n).subtypeL
   let Bₕ (n : ℕ) := (stokesPressureForm Ω).bilinearComp (Qh n).subtypeL (Xh n).subtypeL
@@ -124,7 +125,8 @@ theorem exists_stokesRectangleQ1Projection_bStable
     change NonlinearGalerkin.stabilizedMixedForm (A n) (Bₕ n) (C n) (z.fst, z.snd) (w.fst, w.snd) =
       stokesDiscreteMixedForm Ω (Xh n) (Qh n) z w -
         stokesRectanglePressureProjectionPenalty (M n) (Xh n) (Qh n) z w
-    rw [NonlinearGalerkin.stabilizedMixedForm_apply, stokesDiscreteMixedForm_apply, stokesMixedForms_apply]
+    rw [NonlinearGalerkin.stabilizedMixedForm_apply, stokesDiscreteMixedForm_apply,
+      stokesMixedForms_apply]
     change A n z.fst w.fst - Bₕ n z.snd w.fst - Bₕ n w.snd z.fst - C n z.snd w.snd =
       A n z.fst w.fst - Bₕ n w.snd z.fst - Bₕ n z.snd w.fst - C n z.snd w.snd
     ring

@@ -33,7 +33,7 @@ section completeness
 
 /-- A grid simplex of dimension $m$ is fully labeled exactly when each label $c\le m$ occurs at a
 vertex. -/
-lemma complete_simplex_iff {SC} m I(hs : simplex SC m I) :
+lemma complete_simplex_iff {SC} m I (hs : simplex SC m I) :
     complete_simplex SC m I ↔ ∀ c, c≤m → ∃ i, SC.RL (I i) = c := by {
   apply Iff.intro
   {
@@ -68,9 +68,9 @@ lemma complete_simplex_iff {SC} m I(hs : simplex SC m I) :
 
 
 /-- The vertex labels of a fully labeled grid simplex are pairwise distinct. -/
-lemma rl_inj_of_complete {SC} m I (hcs : complete_simplex SC m I):
+lemma rl_inj_of_complete {SC} m I (hcs : complete_simplex SC m I) :
     ∀ i1 i2, SC.RL (I i1) = SC.RL (I i2) → i1 = i2 := by {
-  let f1 : Fin (m+1) → Fin (m+1) := fun j ↦ Fin.ofNat _ (SC.RL (I j))
+  let f1 : Fin (m + 1) → Fin (m + 1) := fun j ↦ Fin.ofNat _ (SC.RL (I j))
   suffices h1 : Function.Injective f1 by {
     intro i1 i2 h2
     apply h1
@@ -79,7 +79,7 @@ lemma rl_inj_of_complete {SC} m I (hcs : complete_simplex SC m I):
   }
   have h2 := hcs.2
   apply Function.Surjective.injective_of_finite
-  rfl
+  · rfl
   rw [complete_simplex_iff _ _ hcs.1] at hcs
   intro c
   obtain ⟨a, ha⟩ := hcs c (Fin.is_le c)
@@ -98,7 +98,7 @@ lemma char_complete_face {SC n1 hn1} I J (hs : simplex SC SC.n J) :
     ∧ ∀ (c:ℕ ), c ≤ n1 → ∃ i2, i2 ≠ i ∧ SC.RL (J i2) = c := by {
   apply Iff.intro
   {
-    rw [child_simplex_char]
+    rw [@child_simplex_char SC n1 hn1 I J hs]
     intro h1
     obtain ⟨i, hi1 ⟩ := h1.2
     use i
@@ -111,17 +111,14 @@ lemma char_complete_face {SC n1 hn1} I J (hs : simplex SC SC.n J) :
     use @insert_index SC n1 hn1 i j
     apply And.intro _ rfl
     apply insert_index_ne
-    exact hn1
-    exact hs
   }
   {
     intro h1
     obtain ⟨i, hi1 ⟩ := h1
     have hface : is_face SC I J := by {
-      rw [child_simplex_char]
+      rw [@child_simplex_char SC n1 hn1 I J hs]
       use i
       exact hi1.1
-      exact hs
     }
     apply And.intro _ hface
     rw [complete_simplex_iff n1 I hface.1]
@@ -138,7 +135,7 @@ lemma char_complete_face {SC n1 hn1} I J (hs : simplex SC SC.n J) :
 
 /-- A fully labeled maximal simplex has exactly one fully labeled codimension-one face. -/
 lemma complete_child_uniq {SC n1} {hn1 : n1 + 1 = SC.n} J (hcs : complete_simplex SC SC.n J) :
-    ∃! (I : Fin (n1+1) → SC.G), complete_simplex SC n1 I ∧ is_face SC I J := by {
+    ∃! (I : Fin (n1+ 1) → SC.G), complete_simplex SC n1 I ∧ is_face SC I J := by {
   have h4 : ∃ i, SC.RL (J i) = SC.n := by {
     rw [← Set.mem_range, hcs.2]
     simp only [Set.mem_ofPred_eq, le_refl]
@@ -201,15 +198,16 @@ lemma complete_child_uniq {SC n1} {hn1 : n1 + 1 = SC.n} J (hcs : complete_simple
 /-- A maximal simplex that is not fully labeled has an even number of fully labeled codimension-one
 faces. -/
 lemma incomplete_childs {SC n1} {hn1 : n1 + 1 = SC.n} J (hs : simplex SC SC.n J)
-    (hnc : ¬ complete_simplex SC SC.n J):
-    Even (Finset.card { I : Fin (n1 + 1) → SC.G | complete_simplex SC n1 I ∧ is_face SC I J}) := by {
+    (hnc : ¬ complete_simplex SC SC.n J) :
+    Even (Finset.card
+      { I : Fin (n1 + 1) → SC.G | complete_simplex SC n1 I ∧ is_face SC I J}) := by {
   let S : Finset _:= { I : Fin (n1 + 1) → SC.G | complete_simplex SC n1 I ∧ is_face SC I J}
   let c := S.card
   suffices h1 : c > 0 → c = 2 by {
     suffices h2 : Even c by {exact h2}
     by_cases h3 : c > 0
-    rw [h1 h3]
-    exact even_two
+    · rw [h1 h3]
+      exact even_two
     use 0
     omega
   }
@@ -306,8 +304,8 @@ lemma incomplete_childs {SC n1} {hn1 : n1 + 1 = SC.n} J (hs : simplex SC SC.n J)
   {
     intro h5
     cases h5
-    rename_i h9
-    rwa [h9]
+    · rename_i h9
+      rwa [h9]
     rename_i h9
     rwa [h9]
   }
@@ -401,7 +399,7 @@ lemma handshake_2 (r : A → B → Prop)
 /-- Under the stated uniqueness, evenness and degree hypotheses, odd cardinality in class `c1`
 implies odd cardinality in class `d1`. -/
 lemma handshake_1 (r : A → B → Prop)
-    (c1 c2 c3: A → Prop) (d1 d2: B → Prop)
+    (c1 c2 c3 : A → Prop) (d1 d2 : B → Prop)
     [∀ a b, Decidable (r a b)] [DecidablePred c1] [DecidablePred c2] [DecidablePred d1]
     (h1 : ∀ b, d1 b → ∃! a, c2 a ∧ r a b)
     (h2 : ∀ b, d2 b → ¬ d1 b → Even (Finset.card { a | c2 a ∧ r a b}))
@@ -415,28 +413,28 @@ lemma handshake_1 (r : A → B → Prop)
     intro a
     rw [h5]
     by_cases p1 : c2 a
-    unfold r2
-    simp only [p1, and_true, true_and]
-    rw [Fintype.existsUnique_iff_card_one]
-    apply Iff.intro
-    {
-      intro p2
-      use 0
-      rwa [mul_zero, zero_add]
-    }
-    {
-      intro p2
-      have p3 := h3 a (h6 a p1)
-      simp only [Set.mem_ofPred_eq] at p3
-      cases p3
-      rename_i p4
-      exact p4
-      rename_i p4
-      rw [p4] at p2
-      exfalso
-      revert p2
-      simp only [imp_false, Nat.not_odd_iff_even, even_two]
-    }
+    · unfold r2
+      simp only [p1, and_true, true_and]
+      rw [Fintype.existsUnique_iff_card_one]
+      apply Iff.intro
+      {
+        intro p2
+        use 0
+        rwa [mul_zero, zero_add]
+      }
+      {
+        intro p2
+        have p3 := h3 a (h6 a p1)
+        simp only [Set.mem_ofPred_eq] at p3
+        cases p3
+        · rename_i p4
+          exact p4
+        rename_i p4
+        rw [p4] at p2
+        exfalso
+        revert p2
+        simp only [imp_false, Nat.not_odd_iff_even, even_two]
+      }
     {
       unfold r2
       simp only [p1, and_false, false_and, Finset.filter_false, Finset.card_empty, Nat.not_odd_zero]
@@ -485,21 +483,21 @@ end handshake
 
 /-- Odd cardinality of the fully labeled boundary faces implies odd cardinality of the fully labeled
 maximal simplices. -/
-lemma odd_of_boundary_faces SC {n1} {hn1 : n1 + 1 = SC.n}:
+lemma odd_of_boundary_faces SC {n1} {hn1 : n1 + 1 = SC.n} :
     Odd (Finset.card { I : Fin (n1 + 1) → SC.G | complete_boundary_face SC I})
     → Odd (Finset.card { I | complete_simplex SC SC.n I}) := by {
   -- the predicates are given explicitly so that the decidability instances of
   -- `handshake_1` can be resolved before unification determines them
   apply handshake_1 (is_face SC) (complete_boundary_face SC) (complete_simplex SC n1)
     (simplex SC n1) (complete_simplex SC SC.n) (simplex SC SC.n)
-  apply @complete_child_uniq SC n1 hn1
-  apply @incomplete_childs SC n1 hn1
-  apply @parent_count SC n1 hn1
+  · apply @complete_child_uniq SC n1 hn1
+  · apply @incomplete_childs SC n1 hn1
+  · apply @parent_count SC n1 hn1
   {
     intro I
     rfl
   }
-  exact fun _ h1 ↦ h1.1
+  · exact fun _ h1 ↦ h1.1
   exact fun _ _ h1 ↦ h1.2.1
 }
 
@@ -512,18 +510,18 @@ variable {n1 : ℕ}
 
 /-- Embed a lower-dimensional grid vertex into the parent grid by setting the last coordinate to the
 upper endpoint. -/
-def child_map (v : Fin n1 → Fin (SC.p+1) ) : SC.G := fun i ↦
+def child_map (v : Fin n1 → Fin (SC.p + 1)) : SC.G := fun i ↦
   match n1 with
   | 0 => Fin.last SC.p
   | Nat.succ _ => if i.1 + 1 = SC.n then Fin.last SC.p else v (Fin.ofNat _ i.1)
 
 /-- Every child-grid vertex maps to the upper endpoint in the last parent-grid coordinate. -/
-lemma child_map_last (v : Fin n1 → Fin (SC.p +1 ))
+lemma child_map_last (v : Fin n1 → Fin (SC.p + 1))
     : ∀ j, j.1 + 1 = SC.n → child_map SC v j = SC.p := by {
   intro j hj
   unfold child_map
   cases n1
-  rfl
+  · rfl
   simp only [hj, ↓reduceIte, Fin.val_last]
 }
 
@@ -534,7 +532,7 @@ lemma child_map_applied [NeZero SC.n] {hn1 : n1 + 1 = SC.n} (v : Fin n1 → Fin 
   intro i
   dsimp only [child_map]
   cases n1
-  exact Fin.elim0 i
+  · exact Fin.elim0 i
   rename_i n2
   simp only [Nat.succ_eq_add_one]
   have h5 : i.1 + 1 < SC.n := by omega
@@ -546,7 +544,7 @@ lemma child_map_applied [NeZero SC.n] {hn1 : n1 + 1 = SC.n} (v : Fin n1 → Fin 
 }
 
 /-- The child embedding is injective. -/
-lemma child_map_inj {hn1 : n1 + 1 = SC.n }: Function.Injective (@child_map SC n1) := by {
+lemma child_map_inj {hn1 : n1 + 1 = SC.n} : Function.Injective (@child_map SC n1) := by {
   intro v1 v2 h1
   ext i
   have h0 : NeZero SC.n := by {
@@ -567,7 +565,7 @@ lemma child_map_surj_on {hn1 : n1 + 1 = SC.n} w
     rw [← hn1]
     exact instNeZeroNatHAdd_1
   }
-  let v2 : Fin n1 → Fin (SC.p +1) := fun i ↦ w (Fin.ofNat _ i.1)
+  let v2 : Fin n1 → Fin (SC.p + 1) := fun i ↦ w (Fin.ofNat _ i.1)
   use v2
   apply funext
   intro i
@@ -590,7 +588,7 @@ lemma child_map_surj_on {hn1 : n1 + 1 = SC.n} w
   {
     rename_i n2
     have h2 := h1 i
-    by_cases h3 : i.1 +1 = SC.n
+    by_cases h3 : i.1 + 1 = SC.n
     {
       simp only [h3, ↓reduceIte]
       exact Eq.symm (Fin.eq_of_val_eq (h1 i h3))
@@ -600,7 +598,7 @@ lemma child_map_surj_on {hn1 : n1 + 1 = SC.n} w
     congr
     simp only [Fin.ofNat_eq_cast]
     rw [Fin.val_cast_of_lt]
-    exact Fin.cast_val_eq_self i
+    · exact Fin.cast_val_eq_self i
     have h4 := i.2
     simp only [← hn1] at h3 h4
     omega
@@ -613,7 +611,7 @@ Reducible on purpose: `(child_cube SC).n` is definitionally `n1`, but instance s
 unification only unfold reducible definitions, so without this the index `n1` and the
 projection `(child_cube SC).n` behave as two different naturals and every statement about
 the child cube needs a type ascription to stay well typed. -/
-@[reducible] def child_cube {hn1 : n1 + 1 = SC.n}: SpernerCube where
+@[reducible] def child_cube {hn1 : n1 + 1 = SC.n} : SpernerCube where
   n := n1
   p := SC.p
   RL := fun v ↦ SC.RL (child_map SC v)
@@ -638,13 +636,12 @@ the child cube needs a type ascription to stay well typed. -/
     }
     intro i
     have h3 := h2.2 (Fin.ofNat _ i.1)
-    rw [child_map_applied] at h3
+    rw [child_map_applied SC (hn1 := hn1)] at h3
     have h4 : (Fin.ofNat SC.n i.1).1 = i.1 := by {
       apply Fin.val_cast_of_lt
       omega
     }
     rwa [h4] at h3
-    exact hn1
   }
 
 
@@ -673,41 +670,42 @@ lemma induction_start (SC : SpernerCube) (h0 : 0 = SC.n)
     rwa [h0]
   }
   apply And.intro
-  apply And.intro
-  apply And.intro
-  {
-    intro x1 x2 _
-    rw [h1 x1, h1 x2]
-  }
-  {
-    intro i hi j
-    exact False.elim ( hf j )
-  }
-  {
-    ext i
-    simp only [← h0]
-    simp only [Set.mem_range, nonpos_iff_eq_zero, Set.ofPred_eq_eq_singleton, Set.mem_singleton_iff]
-    have h3 : ∀ c, SC.RL (a c) = 0 := by {
-      intro c
-      have h2 := (SC.rl_proper (a c)).1
-      simp only [← h0] at h2
-      omega
-    }
-    apply Iff.intro
+  · apply And.intro
+    · apply And.intro
+      {
+        intro x1 x2 _
+        rw [h1 x1, h1 x2]
+      }
+      {
+        intro i hi j
+        exact False.elim ( hf j )
+      }
     {
-      intro h2
-      cases h2
-      rename_i c hc
-      rw [h3 c] at hc
-      exact (Eq.symm hc)
+      ext i
+      simp only [← h0]
+      simp only [Set.mem_range, nonpos_iff_eq_zero, Set.ofPred_eq_eq_singleton,
+        Set.mem_singleton_iff]
+      have h3 : ∀ c, SC.RL (a c) = 0 := by {
+        intro c
+        have h2 := (SC.rl_proper (a c)).1
+        simp only [← h0] at h2
+        omega
+      }
+      apply Iff.intro
+      {
+        intro h2
+        cases h2
+        rename_i c hc
+        rw [h3 c] at hc
+        exact (Eq.symm hc)
+      }
+      {
+        intro hi0
+        use 0
+        rw [hi0]
+        exact h3 0
+      }
     }
-    {
-      intro hi0
-      use 0
-      rw [hi0]
-      exact h3 0
-    }
-  }
   {
     intro a2 h2
     funext i
@@ -719,14 +717,14 @@ lemma induction_start (SC : SpernerCube) (h0 : 0 = SC.n)
 
 /-- For every reduced labeling of a grid cube satisfying the coordinate boundary conditions, the
 number of fully labeled maximal simplices is odd. -/
-theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
+theorem strong_cubical_sperner (k : ℕ) : ∀ (SC : SpernerCube), k = SC.n →
     Odd (Finset.card { I | complete_simplex SC SC.n I}) := by {
-  induction' k with k hind
-  {
+  induction k with
+  | zero => {
     intro SC hk
     exact induction_start SC hk
   }
-  {
+  | succ k hind => {
     intro SC1 hk1
     apply @odd_of_boundary_faces SC1 k hk1
     let SC2 := @child_cube SC1 k hk1
@@ -754,7 +752,7 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
         simp only [iff_and_self]
         intro hs
         apply @case_B_boundary SC1 k hk1
-        exact hs
+        · exact hs
         use (Fin.ofNat _ k)
         intro i
         ext
@@ -763,72 +761,72 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
       }
       rw [← and_assoc, ←h_bf]
       apply and_congr
-      apply and_congr
-      {
-        apply Iff.intro
+      · apply and_congr
         {
-          intro h4 i1 i2 h5
-          exact h4 (congrArg f1 h5)
-        }
-        {
-          intro h4 i1 i2 h5
-          apply h4
-          apply hf1inj h5
-        }
-      }
-      {
-        apply forall₂_congr
-        intro i hi1
-        apply Iff.intro
-        {
-          intro h4 j
-          have h6 k : (f2 I k (Fin.ofNat _ j.1)) = (I k j) := by {
-            unfold f2
-            apply child_map_applied
-            rw [← hk1]
-          }
-          have h7 := h4 (Fin.ofNat _ j.1)
-          rw [h6, h6, h6, h6] at h7
-          exact h7
-        }
-        {
-          intro h4 j
-          by_cases h5 : j.1 + 1 = SC1.n
+          apply Iff.intro
           {
-            rw [h_last, h_last, h_last, h_last]
-            simp only [le_refl, le_add_iff_nonneg_right, zero_le,
-              and_self]
-            repeat' exact h5
+            intro h4 i1 i2 h5
+            exact h4 (congrArg f1 h5)
           }
           {
-            have h7 : j.1 < SC2.n := by {
-              show j.1 < k
-              have h6 := j.2
-              simp only [← hk1] at h5 h6
-              omega
-            }
-            have hn02 : NeZero SC2.n := by {
-              exact NeZero.of_gt hi1
-            }
-            let j2 : Fin SC2.n := (Fin.ofNat _ j.1)
-            have h8 : j = (Fin.ofNat _ j2.1) := by {
-              unfold j2
-              simp only [Fin.ofNat_eq_cast,]
-              rw [Fin.val_cast_of_lt]
-              exact Eq.symm (Fin.cast_val_eq_self j)
-              exact h7
-            }
-            have h6 k : (f2 I k j) = (I k j2) := by {
+            intro h4 i1 i2 h5
+            apply h4
+            apply hf1inj h5
+          }
+        }
+        {
+          apply forall₂_congr
+          intro i hi1
+          apply Iff.intro
+          {
+            intro h4 j
+            have h6 k : (f2 I k (Fin.ofNat _ j.1)) = (I k j) := by {
               unfold f2
-              rw [h8]
               apply child_map_applied
-              exact hk1
+              rw [← hk1]
             }
-            rw [h6, h6, h6, h6]
-            exact h4 j2
+            have h7 := h4 (Fin.ofNat _ j.1)
+            rw [h6, h6, h6, h6] at h7
+            exact h7
+          }
+          {
+            intro h4 j
+            by_cases h5 : j.1 + 1 = SC1.n
+            {
+              rw [h_last, h_last, h_last, h_last]
+              · simp only [le_refl, le_add_iff_nonneg_right, zero_le,
+                  and_self]
+              repeat' exact h5
+            }
+            {
+              have h7 : j.1 < SC2.n := by {
+                change j.1 < k
+                have h6 := j.2
+                simp only [← hk1] at h5 h6
+                omega
+              }
+              have hn02 : NeZero SC2.n := by {
+                exact NeZero.of_gt hi1
+              }
+              let j2 : Fin SC2.n := (Fin.ofNat _ j.1)
+              have h8 : j = (Fin.ofNat _ j2.1) := by {
+                unfold j2
+                simp only [Fin.ofNat_eq_cast,]
+                rw [Fin.val_cast_of_lt]
+                · exact Eq.symm (Fin.cast_val_eq_self j)
+                exact h7
+              }
+              have h6 k : (f2 I k j) = (I k j2) := by {
+                unfold f2
+                rw [h8]
+                apply child_map_applied
+                exact hk1
+              }
+              rw [h6, h6, h6, h6]
+              exact h4 j2
+            }
           }
         }
-      }
       exact Eq.congr_right rfl
     }
     apply Finset.card_nbij f2
@@ -868,7 +866,6 @@ theorem strong_cubical_sperner (k: ℕ ) : ∀ (SC : SpernerCube), k = SC.n →
       exact Set.mem_ofPred.mpr ((hcomp I).mp (h4 ▸ h3))
     }
   }
-
 }
 
 /-- A reduced labeling satisfying the boundary conditions of a grid cube has a fully labeled maximal

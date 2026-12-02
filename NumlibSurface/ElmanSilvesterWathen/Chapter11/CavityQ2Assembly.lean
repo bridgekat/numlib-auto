@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter04.RectangularQ2PressureMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.Section03
 
 /-!
-# Elman, Silvester and Wathen, Chapter 11: Fitted biquadratic velocity and temperature spaces in the rectangular cavity
+# Elman, Silvester and Wathen, Chapter 11: Fitted biquadratic spaces in the rectangular cavity
 
 This module accompanies Chapter 11 of [elman2014finite]. A fitted biquadratic mesh of the
 rectangular cavity with a triangular refinement certifying the Sobolev gluing of its scalar shape

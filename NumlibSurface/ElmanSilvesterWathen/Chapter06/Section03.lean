@@ -166,9 +166,8 @@ noncomputable def streamlineDiffusionForm (M : Mesh) {X : Submodule ℝ H[Ω]}
   (convectionDiffusionForm Ω ε w).restrict X +
     ∑ e, δ e • streamlineCellForm M B ε w e
 
-set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 150000 in
--- Elaborating the broken Sobolev restrictions needs extra heartbeats.
+-- Instances on the broken Sobolev restrictions need a larger synthesis budget.
 /-- The form evaluates to the conforming term plus the broken strong pairing. -/
 theorem streamlineDiffusionForm_apply (M : Mesh) {X : Submodule ℝ H[Ω]}
     (B : StreamlineBrokenH2 M X) (ε : ℝ) (w : Lp (FlowSpace n) ⊤ μ[Ω])
@@ -309,7 +308,8 @@ theorem streamlineDiffusionForm_self (M : Mesh) {X : Submodule ℝ H[Ω]}
   rw [streamlineDiffusionForm_apply, convectionDiffusionForm_apply,
     Elliptic.dirichletForm_self_eq_gradNorm_sq]
   simp only [streamlineDiffusionEnergy, streamlineCellOperator, sub_apply,
-    smul_apply, ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply, inner_sub_left, real_inner_smul_left,
+    smul_apply, ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply, inner_sub_left,
+    real_inner_smul_left,
     real_inner_self_eq_norm_sq, mul_sub, Finset.sum_sub_distrib]
   ring
 
@@ -436,9 +436,8 @@ theorem streamlineDiffusion_coercive_of_inverseEstimate (M : Mesh)
   rw [streamlineDiffusionForm_self]
   linarith
 
-set_option maxHeartbeats 1000000 in
 set_option synthInstance.maxHeartbeats 150000 in
--- The two nested Sobolev subspaces require additional elaboration time.
+-- Instances on the two nested Sobolev subspaces need a larger synthesis budget.
 /-- Positive energy coercivity and a Poincaré bound on the homogeneous test
 space give a unique solution with the prescribed affine lift. The coercivity
 constant in its Sobolev norm is $β ε/C ^ 2$. -/
@@ -1732,9 +1731,9 @@ private theorem condensation_residual_constant (u : X) (e : E) :
   rw [C.source_eq, C.directional_eq, residualFreeCellConstant_sub]
 
 
-include C in
 set_option maxHeartbeats 1500000 in
 -- The lower-order cell restriction must be identified in Green’s identity.
+include C in
 private theorem nodal_apply_cellBubble (u : X) (e : E) (c : H₀[M.cell e]) :
     convectionDiffusionForm (M.cell e) ε (streamlineCellWind M w e)
         (Chapter01.poissonCellRestriction M e (u : H[Ω])) c =
@@ -1847,16 +1846,17 @@ theorem residualFreeBubble_condensedRow
 variable (traceN : H[Ω] →L[ℝ] Lp ℝ 2 σ) (g : Lp ℝ 2 σ)
   (htraceN : ∀ z ∈ SobolevEuclideanZero (d + 1) 1 2 Ω, traceN z = 0)
 
-include C htraceN in
 set_option maxHeartbeats 1500000 in
 -- The global and local forms use distinct Sobolev spaces.
+include C htraceN in
 private theorem assembledCellTest_iff (u : X) (b : ∀ e, H₀[M.cell e]) (e : E)
     (c : H₀[M.cell e]) :
     convectionDiffusionForm Ω ε w ((u : H[Ω]) + residualFreeBubbleAssembly M b)
         (residualFreeBubbleCellExtension Ω (M.cell e) c) =
       convectionDiffusionLoad Ω ε traceN f g (residualFreeBubbleCellExtension Ω (M.cell e) c) ↔
     convectionDiffusionForm (M.cell e) ε (streamlineCellWind M w e) (b e) c =
-      Elliptic.load (M.cell e) (streamlineCellSource M f e - streamlineCellDerivative M w e u) c := by
+      Elliptic.load (M.cell e) (streamlineCellSource M f e -
+      streamlineCellDerivative M w e u) c := by
   let z := residualFreeBubbleCellExtension Ω (M.cell e) c
   let U := (u : H[Ω]) + residualFreeBubbleAssembly M b
   let a := convectionDiffusionForm (M.cell e) ε (streamlineCellWind M w e)
@@ -1887,9 +1887,9 @@ private theorem linearMap_eq_on_sup {V : Type*} [AddCommGroup V] [Module ℝ V]
   obtain ⟨p, hp, q, hq, rfl⟩ := Submodule.mem_sup.mp hv
   rw [map_add, map_add, hP p hp, hQ q hq]
 
-include htraceN in
 set_option maxHeartbeats 1500000 in
 -- The affine trial condition and both families of test functions elaborate together.
+include htraceN in
 /-- For a prescribed admissible nodal trial, a pair solves the enriched
 equations exactly when the nodal part solves the condensed equations and
 the bubbles are the reconstructed local corrections. -/
@@ -1965,9 +1965,9 @@ theorem streamlineDiffusion_iff_enrichedBubbleReconstruction
         _ = L (∑ e, z e) := (map_sum L z Finset.univ).symm
         _ = _ := congrArg (fun x : H[Ω] => L x) hc.symm
 
-include C in
 set_option maxHeartbeats 1500000 in
 -- The carrier and assembly maps are used together in the subtype equality.
+include C in
 private theorem bubbleNodal_unique {u v : X} {b c : ∀ e, H₀[M.cell e]}
     (he : (u : H[Ω]) + residualFreeBubbleAssembly M b =
       (v : H[Ω]) + residualFreeBubbleAssembly M c) : u = v := by
@@ -1985,9 +1985,9 @@ private theorem bubbleNodal_unique {u v : X} {b c : ∀ e, H₀[M.cell e]}
     exact Submodule.sub_mem _ ⟨c, rfl⟩ ⟨b, rfl⟩
   exact Subtype.ext (sub_eq_zero.mp (Submodule.disjoint_def.mp hdis _ hX hb))
 
-include htraceN in
 set_option maxHeartbeats 1500000 in
 -- The enriched affine decomposition passes between the carrier and ambient space.
+include htraceN in
 private theorem bubbleElimination_aux (S : Submodule ℝ X) (lift : X) (U : H[Ω]) :
     IsConvectionDiffusionGalerkin (convectionDiffusionForm Ω ε w)
       (convectionDiffusionLoad Ω ε traceN f g)
@@ -2122,7 +2122,8 @@ theorem residualFreeBubbleCells_triangularP1 (mesh : Triangulation Ω)
     (wind : mesh.elems → V) (source : mesh.elems → ℝ)
     (hw : ∀ e, (w : V → V) =ᵐ[μ[M.cell e]] fun _ => wind e)
     (hf : ∀ e, (f : V → ℝ) =ᵐ[μ[M.cell e]] fun _ => source e) :
-    ∃ B : StreamlineBrokenH2 M (mesh.polySpace 2 1), Nonempty (ResidualFreeBubbleCells M B w f) := by
+    ∃ B : StreamlineBrokenH2 M (mesh.polySpace 2 1),
+      Nonempty (ResidualFreeBubbleCells M B w f) := by
   obtain ⟨B, hΔ⟩ := streamlineDiffusion_lowOrderSpace mesh M hM
   let geometry (e : mesh.elems) : Σ G : BoundaryData (M.cell e),
       G.TraceFamily × PLift (SobolevEuclidean.HasSmoothDensity 2 2 (M.cell e)) := by
@@ -2422,7 +2423,8 @@ private theorem intervalBubbleLinearProfile_integral {h w c : ℝ}
     have hxc : x ≤ c := hx.2
     simp [intervalBubbleLinearProfile, hxc]
   have hright : IntervalIntegrable (intervalBubbleLinearProfile h w c) volume c h := by
-    refine ((by fun_prop : Continuous (fun x : ℝ => (c/w)/(h-c) * (h-x))).intervalIntegrable _ _).congr ?_
+    refine ((by fun_prop :
+      Continuous (fun x : ℝ => (c/w)/(h-c) * (h-x))).intervalIntegrable _ _).congr ?_
     intro x hx
     rw [uIoc_of_le hch.le] at hx
     have hxc : c < x := hx.1
@@ -2430,7 +2432,8 @@ private theorem intervalBubbleLinearProfile_integral {h w c : ℝ}
   rw [← intervalIntegral.integral_add_adjacent_intervals hleft hright,
     h₁, h₂, intervalIntegral.integral_div, integral_id, intervalIntegral.integral_const_mul,
     intervalIntegral.integral_sub (f := fun _ : ℝ => h) (g := fun x : ℝ => x)
-      (continuous_const.intervalIntegrable _ _) (continuous_id.intervalIntegrable _ _), intervalIntegral.integral_const, integral_id]
+      (continuous_const.intervalIntegrable _ _) (continuous_id.intervalIntegrable _ _),
+        intervalIntegral.integral_const, integral_id]
   simp only [smul_eq_mul]
   field_simp [sub_ne_zero.mpr hch.ne']
   ring
@@ -2575,7 +2578,6 @@ private theorem intervalAffine_weak {h ε w l s : ℝ} (hh : 0 < h)
   intro x
   rw [hd, deriv_const, mul_zero, zero_add]
 
-set_option maxHeartbeats 800000 in
 /-- Local weak elimination in one dimension, (6.27)–(6.30). The correction
 for a constant source on an affine trial is the exact unit-load bubble scaled
 by the constant residual. Uniqueness is in the entire zero-trace Sobolev space. -/
@@ -2797,7 +2799,6 @@ private theorem intervalSD_reflectedRecurrence {n : ℕ} {x : ℕ → ℝ}
     zero_lt_one hn0 hD.ne' (by rw [AdvectionDiffusion.viscosity_zero]; exact hD.ne') C).mp hscheme
   simpa only [AdvectionDiffusion.stabilizedPeclet, Pi.zero_apply, add_zero, div_one] using hvol
 
-set_option maxHeartbeats 800000 in
 /-- Problems 6.3 and 6.7. The actual uniform $P_1$ Galerkin equations have
 the centered recurrence at viscosity $\epsilon+\delta$ for unit wind.
 They give the reflected geometric solution away from effective Péclet one.
@@ -2823,7 +2824,8 @@ theorem intervalGalerkin_streamlineDiffusion_solution {n : ℕ} {x : ℕ → ℝ
   change (p ≠ 1 → _) ∧ (p = 1 → _)
   constructor
   · intro hp₁ i hi
-    have he := AdvectionDiffusion.centredSolution_unique (u := fun j => 1 - SobolevInterval.rep u (x j))
+    have he := AdvectionDiffusion.centredSolution_unique (u :=
+      fun j => 1 - SobolevInterval.rep u (x j))
       hp hp₁ hn0 hc₀ hcn hrec hi
     linarith
   · intro hp₁
@@ -2862,12 +2864,13 @@ theorem intervalSmartStreamlineDiffusion_peclet {h ε : ℝ} (hh : 0 < h) (hε :
 the inflow value at every node before outflow. -/
 theorem intervalSmartStreamlineDiffusion_inflow_nodes {n : ℕ} {x : ℕ → ℝ}
     (hx : IsIntervalPartition 0 1 n x) (hn : 1 ≤ n)
-    (huni : ∀ k < n, x (k+1) - x k = meshWidth n)
+    (huni : ∀ k < n, x (k + 1) - x k = meshWidth n)
     {ε : ℝ} (hε : 0 < ε) (hp : 1 ≤ localPeclet 1 (meshWidth n) ε)
     {u : SobolevInterval 1 0 1} (hu : u ∈ FiniteElement.lagrangeSpace zero_lt_one n x 1)
     (h₀ : SobolevInterval.rep u 0 = 1) (h₁ : SobolevInterval.rep u 1 = 0)
     (hSD : ∀ v ∈ FiniteElement.lagrangeSpaceZero zero_lt_one n x 1,
-      intervalStreamlineDiffusionForm 1 ε 1 (streamlineDiffusionParameter 1 (meshWidth n) ε) u v = 0) :
+      intervalStreamlineDiffusionForm 1 ε 1 (streamlineDiffusionParameter 1 (meshWidth n) ε) u v =
+      0) :
     ∀ i < n, SobolevInterval.rep u (x i) = 1 := by
   have hh := AdvectionDiffusion.meshWidth_pos (show n ≠ 0 by omega)
   have hδ := streamlineDiffusionParameter_nonneg 1 (meshWidth n) ε hh.le
@@ -2878,12 +2881,12 @@ theorem intervalSmartStreamlineDiffusion_inflow_nodes {n : ℕ} {x : ℕ → ℝ
 increments when the mesh Péclet number exceeds one. -/
 theorem intervalGalerkin_oscillates {n : ℕ} {x : ℕ → ℝ}
     (hx : IsIntervalPartition 0 1 n x) (hn : 1 ≤ n)
-    (huni : ∀ k < n, x (k+1) - x k = meshWidth n)
+    (huni : ∀ k < n, x (k + 1) - x k = meshWidth n)
     {ε : ℝ} (hε : 0 < ε) (hp : 1 < localPeclet 1 (meshWidth n) ε)
     {u : SobolevInterval 1 0 1} (hu : u ∈ FiniteElement.lagrangeSpace zero_lt_one n x 1)
     (h₀ : SobolevInterval.rep u 0 = 1) (h₁ : SobolevInterval.rep u 1 = 0)
     (hG : ∀ v ∈ FiniteElement.lagrangeSpaceZero zero_lt_one n x 1,
-      intervalConvectionDiffusionForm 1 ε 1 u v = 0) (i : ℕ) (hi : i+1 ≤ n) :
+      intervalConvectionDiffusionForm 1 ε 1 u v = 0) (i : ℕ) (hi : i + 1 ≤ n) :
     let U := fun j => SobolevInterval.rep u (x j)
     0 < (-1 : ℝ)^i * (U (i+1) - U i) * (U 1 - U 0) := by
   let p := localPeclet 1 (meshWidth n) ε
@@ -2899,13 +2902,12 @@ theorem intervalGalerkin_oscillates {n : ℕ} {x : ℕ → ℝ}
   convert AdvectionDiffusion.centredSolution_oscillates hp (show n ≠ 0 by omega) i using 1
   ring
 
-set_option maxHeartbeats 800000 in
 /-- With the exact bubble weight, the assembled uniform interval stencil is
 exponentially fitted. For unit wind and endpoint values $(1,0)$ its nodal
 values agree with the exact homogeneous solution. -/
 theorem intervalGalerkin_exactBubble_nodal {n : ℕ} {x : ℕ → ℝ}
     (hx : IsIntervalPartition 0 1 n x) (hn : 1 ≤ n)
-    (huni : ∀ k < n, x (k+1) - x k = meshWidth n)
+    (huni : ∀ k < n, x (k + 1) - x k = meshWidth n)
     {ε : ℝ} (hε : 0 < ε) {u : SobolevInterval 1 0 1}
     (hu : u ∈ FiniteElement.lagrangeSpace zero_lt_one n x 1)
     (h₀ : SobolevInterval.rep u 0 = 1) (h₁ : SobolevInterval.rep u 1 = 0)

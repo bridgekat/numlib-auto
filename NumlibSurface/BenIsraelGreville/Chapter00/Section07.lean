@@ -631,7 +631,8 @@ theorem polynomialDerivative_eigenvalue_multiplicities (n : ℕ) :
       hChar]
     simp [Polynomial.IsRoot]
   · rw [hChar]
-    simpa only [Polynomial.C_0, sub_zero] using Polynomial.rootMultiplicity_X_sub_C_pow (0 : ℝ) (n + 1)
+    simpa only [Polynomial.C_0, sub_zero]
+      using Polynomial.rootMultiplicity_X_sub_C_pow (0 : ℝ) (n + 1)
   · rw [Module.End.eigenspace_zero]
     exact polynomialDerivativeEnd_ker_dimension n
 

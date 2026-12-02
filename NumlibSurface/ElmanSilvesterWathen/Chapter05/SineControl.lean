@@ -38,13 +38,15 @@ private theorem fderiv_sinCoord (a : Fin 2) (x : V) :
     fderiv ℝ (S a) x = (Real.cos (Real.pi * x a) * Real.pi) • EuclideanSpace.proj a := by
   have h : HasFDerivAt (fun y : V => Real.pi * y a) (Real.pi • EuclideanSpace.proj a) x :=
     (EuclideanSpace.proj a : V →L[ℝ] ℝ).hasFDerivAt.const_mul Real.pi
-  simpa only [S, Function.comp_def, smul_smul] using ((Real.hasDerivAt_sin _).comp_hasFDerivAt x h).fderiv
+  simpa only [S, Function.comp_def, smul_smul]
+    using ((Real.hasDerivAt_sin _).comp_hasFDerivAt x h).fderiv
 
 private theorem fderiv_cosCoord (a : Fin 2) (x : V) :
     fderiv ℝ (C a) x = (-Real.sin (Real.pi * x a) * Real.pi) • EuclideanSpace.proj a := by
   have h : HasFDerivAt (fun y : V => Real.pi * y a) (Real.pi • EuclideanSpace.proj a) x :=
     (EuclideanSpace.proj a : V →L[ℝ] ℝ).hasFDerivAt.const_mul Real.pi
-  simpa only [C, Function.comp_def, smul_smul] using ((Real.hasDerivAt_cos _).comp_hasFDerivAt x h).fderiv
+  simpa only [C, Function.comp_def, smul_smul]
+    using ((Real.hasDerivAt_cos _).comp_hasFDerivAt x h).fderiv
 
 private theorem proj_single_real (a b : Fin 2) :
     (EuclideanSpace.proj a : V →L[ℝ] ℝ) (EuclideanSpace.single b (1 : ℝ)) =
@@ -190,15 +192,18 @@ private theorem squareControl_minimizers_equal {β : ℝ} (hβ : 0 ≤ β) {targ
     {G y z : H} {u v : L²}
     (hy : distributedPoissonControl β target G y u)
     (hz : distributedPoissonControl β target G z v) : (z, v) = (y, u) := by
-  obtain ⟨hyS, hyB, py, hpy, hgu⟩ := (poissonControl_optimality_iff squareControlDomain_bounded hβ).mp hy
-  obtain ⟨hzS, hzB, pz, hpz, hgv⟩ := (poissonControl_optimality_iff squareControlDomain_bounded hβ).mp hz
+  obtain ⟨hyS, hyB, py, hpy, hgu⟩ :=
+    (poissonControl_optimality_iff squareControlDomain_bounded hβ).mp hy
+  obtain ⟨hzS, hzB, pz, hpz, hgv⟩ :=
+    (poissonControl_optimality_iff squareControlDomain_bounded hβ).mp hz
   let dy := z - y
   let dp := pz - py
   let du := v - u
   have hdy : dy ∈ H₀ := by
     change z - y ∈ H₀
     rw [show z - y = (z - G) - (y - G) by abel]
-    exact (SobolevEuclideanZero 2 1 2 squareControlDomain).sub_mem (equation_5_3_iff.mp hzB) (equation_5_3_iff.mp hyB)
+    exact (SobolevEuclideanZero 2 1 2 squareControlDomain).sub_mem (equation_5_3_iff.mp hzB)
+      (equation_5_3_iff.mp hyB)
   have hdp : dp ∈ H₀ := (SobolevEuclideanZero 2 1 2 squareControlDomain).sub_mem hpz.1 hpy.1
   have hS := equation_5_2_iff.mp (state_row_sub hyS hzS)
   have hAdjSrc : (target - F z) - (target - F y) = -F dy := by
@@ -276,7 +281,8 @@ theorem example_5_1_3_solution (β : ℝ) (hβ : 0 ≤ β) :
   have hP : equation_5_9 t y p := by
     refine ⟨(SobolevEuclideanZero 2 1 2 squareControlDomain).smul_mem _ h0, ?_⟩
     have ht : t - F y = (1 - c) • t := by
-      rw [show F y = c • t from ((stateL2 squareControlDomain).map_smul _ _).trans (congrArg (c • ·) htarget)]
+      rw [show F y = c • t
+        from ((stateL2 squareControlDomain).map_smul _ _).trans (congrArg (c • ·) htarget)]
       rw [sub_smul, one_smul]
     rw [ht, ← hcoeff]
     exact state_scaled _

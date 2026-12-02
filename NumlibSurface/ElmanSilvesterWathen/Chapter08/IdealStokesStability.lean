@@ -32,8 +32,8 @@ local notation "Pair" => StokesDiscretePair Ω
 set_option synthInstance.maxSize 4096 in
 set_option backward.isDefEq.respectTransparency false in
 set_option synthInstance.maxHeartbeats 200000 in
-set_option maxHeartbeats 8000000 in
 -- The pressure projection and the product norm are transported to the discrete pair.
+set_option maxHeartbeats 8000000 in
 /-- Uniform stabilized Stokes stability for rectangular $2\times2$
 macroelements follows from uniform coarse-pressure divergence tests.
 The physical ideal jump controls the pressure fluctuation. -/
@@ -99,7 +99,8 @@ theorem exists_stokesRectangleIdeal_bStable
     ext w
     change NonlinearGalerkin.stabilizedMixedForm ah bh ch (z.fst, z.snd) (w.fst, w.snd) =
       stokesDiscreteMixedForm Ω X Q z w - scaledIdealNavierStokesPressurePenalty Ω X Q (A n) z w
-    rw [NonlinearGalerkin.stabilizedMixedForm_apply, stokesDiscreteMixedForm_apply, stokesMixedForms_apply]
+    rw [NonlinearGalerkin.stabilizedMixedForm_apply, stokesDiscreteMixedForm_apply,
+      stokesMixedForms_apply]
     change a (z.fst : U) (w.fst : U) - b (z.snd : P) (w.fst : U) -
       b (w.snd : P) (z.fst : U) - C (z.snd : P) (w.snd : P) = _
     change _ = a (z.fst : U) (w.fst : U) - b (w.snd : P) (z.fst : U) -

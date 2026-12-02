@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularPatchError
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularBubbleEstimator
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Reliability for the explicit rectangular residual estimator
+# Elman, Silvester and Wathen, Chapter 1: Reliability of the rectangular residual estimator
 
 The cell indicator weights the volume residual by the squared maximum side length and the arclength
 residuals by their side lengths. Galerkin orthogonality permits one conforming interpolant of the

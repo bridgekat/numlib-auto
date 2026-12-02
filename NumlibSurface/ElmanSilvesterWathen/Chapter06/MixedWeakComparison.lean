@@ -6,7 +6,7 @@ import Numlib.Analysis.PDE.Elliptic.MaximumPrinciple
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.Section02
 
 /-!
-# Elman, Silvester and Wathen, Chapter 6: Positive-part comparison with conservative convection and a natural outlet
+# Elman, Silvester and Wathen, Chapter 6: Positive-part comparison with a natural outlet
 
 This module accompanies Chapter 6 of [elman2014finite]. Nonnegative Sobolev functions have
 nonnegative boundary trace.

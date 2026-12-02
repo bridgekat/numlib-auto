@@ -82,7 +82,7 @@ theorem stokesRectangleAveraging_sideFluxDefect_le
 
 set_option maxHeartbeats 2500000 in
 -- The flux is the signed sum of physical side integrals with distinct dependent cell patches.
-set_option linter.unusedFintypeInType false in
+omit [Fintype J] in
 /-- The coefficient of the interface hat is controlled by the patch
 derivative norms along that interface. The constant uses only the common
 aspect cap and the four-cell reference incidence. -/

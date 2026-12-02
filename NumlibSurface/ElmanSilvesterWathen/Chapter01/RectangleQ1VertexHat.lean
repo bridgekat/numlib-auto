@@ -56,7 +56,8 @@ theorem poissonRectangleQ1VertexHat_side_integral [Finite I]
       (poissonRectangleQ1VertexHat M a : SobolevEuclidean 2 1 2 Ω) x
         ∂poissonRectangleSideMeasure M e) =
       ‖Q - P‖ / 2 * ((if P = a.val then 1 else 0) + (if Q = a.val then 1 else 0)) := by
-  refine (poissonRectangle_q1Interp_side_integral M R (fun x => if x = a.val then 1 else 0) e).trans ?_
+  refine (poissonRectangle_q1Interp_side_integral M R (fun x => if x =
+    a.val then 1 else 0) e).trans ?_
   ring
 
 end

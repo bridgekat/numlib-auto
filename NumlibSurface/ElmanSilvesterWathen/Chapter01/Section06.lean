@@ -95,9 +95,11 @@ theorem poissonStiffness_quadratic {free : Submodule ℝ H} (φ : Module.Basis I
       SobolevMultiIndex.gradNorm (∑ i, a i • (φ i : H)) ^ 2 := by
   rw [poissonStiffness_bilinear, Elliptic.dirichletForm_self_eq_gradNorm_sq]
 
+omit [Fintype I] in
 /-- The mass matrix is symmetric positive definite in any finite free basis. -/
-theorem poissonMassMatrix_posDef {free : Submodule ℝ H} (φ : Module.Basis I ℝ free) :
-    (poissonMassMatrix φ).PosDef := by
+theorem poissonMassMatrix_posDef [Finite I] {free : Submodule ℝ H}
+    (φ : Module.Basis I ℝ free) : (poissonMassMatrix φ).PosDef := by
+  let _ := Fintype.ofFinite I
   have hinj : Function.Injective (poissonVolumeValue : H → poissonL2 Ω) :=
     SobolevMultiIndex.fnL_injective
   have hli : LinearIndependent ℝ (fun i => poissonVolumeValue (φ i : H)) :=
@@ -122,11 +124,14 @@ theorem poissonMass_le_stiffness {free : Submodule ℝ H} (φ : Module.Basis I �
   rw [poissonMassMatrix_quadratic, poissonStiffness_quadratic, ← hv, ← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) (hP v) 2
 
+omit [Fintype I] in
 /-- The stiffness matrix is positive definite on a free space whose volume norm is
 controlled by its gradient norm. -/
-theorem poissonStiffness_posDef_of_poincare {free : Submodule ℝ H} (φ : Module.Basis I ℝ free)
-    (c : ℝ) (hP : ∀ v : free, ‖poissonVolumeValue (v : H)‖ ≤ c * SobolevMultiIndex.gradNorm (v : H)) :
+theorem poissonStiffness_posDef_of_poincare [Finite I] {free : Submodule ℝ H}
+    (φ : Module.Basis I ℝ free) (c : ℝ) (hP : ∀ v : free, ‖poissonVolumeValue (v : H)‖ ≤
+      c * SobolevMultiIndex.gradNorm (v : H)) :
     (poissonStiffness φ).PosDef := by
+  let _ := Fintype.ofFinite I
   apply poissonStiffness_posDef φ
   intro v hv
   have hinj : Function.Injective (poissonVolumeValue : H → poissonL2 Ω) :=
@@ -138,9 +143,11 @@ theorem poissonStiffness_posDef_of_poincare {free : Submodule ℝ H} (φ : Modul
     rw [← hz, mul_zero] at hh
     exact (not_lt_of_ge hh) hn
 
+omit [Fintype I] in
 /-- On a connected domain with compact Sobolev inclusion, free functions with zero trace
 on a positive-measure essential boundary give a positive-definite stiffness matrix. -/
-theorem poissonStiffness_posDef_of_zero_trace {B : BoundaryData Ω} (T : B.TraceFamily)
+theorem poissonStiffness_posDef_of_zero_trace [Finite I] {B : BoundaryData Ω}
+    (T : B.TraceFamily)
     {Γ : Set (FlowSpace n)} (hΓ : B.σ Γ ≠ 0) (hΩ : IsPreconnected (Ω : Set (FlowSpace n)))
     (hcompact : IsCompactEmbedding (poissonVolumeValue : H →L[ℝ] poissonL2 Ω).toLinearMap)
     {free : Submodule ℝ H} (hfree : free ≤ (poissonBoundaryTrace T Γ).ker)
@@ -243,8 +250,8 @@ theorem assemblePoissonMassMatrix [Fintype E] [DecidableEq I] {K : E → Type*}
     [∀ e, Fintype (K e)] {free : Submodule ℝ H}
     (M : PoissonElementPartition Ω σ E) (φ : Module.Basis I ℝ free)
     (ip : ∀ e, K e → I) (hip : ∀ e, Function.Injective (ip e))
-    (hp : ∀ e i, i ∉ Set.range (ip e) → SobolevMultiIndex.fn (φ i : H) =ᵐ[
-      volume.restrict (M.cell e : Set (FlowSpace n))] 0) :
+    (hp : ∀ e i, i ∉ Set.range (ip e) →
+      SobolevMultiIndex.fn (φ i : H) =ᵐ[volume.restrict (M.cell e : Set (FlowSpace n))] 0) :
     poissonMassMatrix φ =
       ∑ e, connectivity (ip e) * poissonElementMass M φ ip e * (connectivity (ip e))ᵀ := by
   have he : poissonMassMatrix φ =
@@ -330,7 +337,8 @@ private theorem axisShape_integral (i j : Fin 2) :
 
 private theorem referenceQ1Mass_entry (i j : Fin 4) :
     (∫ x in quadrilateralReferenceSquare, quadrilateralShape i x * quadrilateralShape j x) =
-      ∏ a : Fin 2, ((if quadrilateralVertexIndex i a = quadrilateralVertexIndex j a then 2 else 1) / 3 : ℝ) := by
+      ∏ a : Fin 2,
+      ((if quadrilateralVertexIndex i a = quadrilateralVertexIndex j a then 2 else 1) / 3 : ℝ) := by
   have hs : quadrilateralReferenceSquare = Set.univ.pi (fun _ : Fin 2 => Icc (-1 : ℝ) 1) := by
     ext x
     exact ⟨fun hx => Set.mem_pi.mpr fun a _ => hx a,
@@ -350,8 +358,10 @@ private theorem referenceQ1Mass_entry (i j : Fin 4) :
 shapes evaluated in the inverse affine coordinates. -/
 noncomputable def quadrilateralQ1Mass (v : Fin 4 → V) : Matrix (Fin 4) (Fin 4) ℝ :=
   Matrix.of fun i j => ∫ y in quadrilateralCell v,
-    quadrilateralAffineMappedPolynomial v (quadrilateralTensorPolynomial q1Axis (quadrilateralVertexIndex i)) y *
-    quadrilateralAffineMappedPolynomial v (quadrilateralTensorPolynomial q1Axis (quadrilateralVertexIndex j)) y
+    quadrilateralAffineMappedPolynomial v
+    (quadrilateralTensorPolynomial q1Axis (quadrilateralVertexIndex i)) y *
+    quadrilateralAffineMappedPolynomial v
+    (quadrilateralTensorPolynomial q1Axis (quadrilateralVertexIndex j)) y
 
 private theorem integral_referenceSquare_coordinates (g : V → ℝ) :
     (∫ x in quadrilateralReferenceCell, g x) =
@@ -365,7 +375,8 @@ times the tensor product of the two axis mass matrices. Vertices are in cyclic o
 theorem quadrilateralQ1Mass_apply (v : Fin 4 → V)
     (hv : v 0 + v 2 = v 1 + v 3) (hJ : (quadrilateralJacobian v 0).det ≠ 0) (i j : Fin 4) :
     quadrilateralQ1Mass v i j = |(quadrilateralJacobian v 0).det| *
-      ∏ a : Fin 2, ((if quadrilateralVertexIndex i a = quadrilateralVertexIndex j a then 2 else 1) / 3 : ℝ) := by
+      ∏ a : Fin 2,
+      ((if quadrilateralVertexIndex i a = quadrilateralVertexIndex j a then 2 else 1) / 3 : ℝ) := by
   change (∫ y in quadrilateralCell v, _) = _
   rw [quadrilateralElement_integral v
     (quadrilateralAffineReferenceCoords_leftInverse v hv hJ).injective.injOn]
@@ -531,16 +542,17 @@ theorem assembledMass_diagonalBounds {E : Type*} [Fintype E] {K : E → Type*}
 omit [Fintype J] in
 /-- The assembled Poisson mass inherits a common diagonal bound from its cell blocks. -/
 theorem poissonMassMatrix_diagonalBounds {n : ℕ} {Ω : Opens (FlowSpace n)}
-    {σ : Measure (FlowSpace n)} {E : Type*} [Fintype E] {K : E → Type*}
+    {σ : Measure (FlowSpace n)} {E : Type*} [Finite E] {K : E → Type*}
     [∀ e, Fintype (K e)] [∀ e, DecidableEq (K e)]
     {free : Submodule ℝ (SobolevEuclidean n 1 2 Ω)}
     (M : PoissonElementPartition Ω σ E) (φ : Module.Basis I ℝ free)
     (ip : ∀ e, K e → I) (hip : ∀ e, Function.Injective (ip e))
     (hp : ∀ e i, i ∉ Set.range (ip e) →
-      SobolevMultiIndex.fn (φ i : SobolevEuclidean n 1 2 Ω) =ᵐ[
-        volume.restrict (M.cell e : Set (FlowSpace n))] 0)
+      SobolevMultiIndex.fn (φ i : SobolevEuclidean n 1 2 Ω)
+        =ᵐ[volume.restrict (M.cell e : Set (FlowSpace n))] 0)
     {c C : ℝ} (hM : ∀ e, MassDiagonalBounds c C (poissonElementMass M φ ip e)) :
     MassDiagonalBounds c C (poissonMassMatrix φ) := by
+  let _ := Fintype.ofFinite E
   rw [assemblePoissonMassMatrix M φ ip hip hp]
   exact assembledMass_diagonalBounds ip hip _ hM
 
@@ -691,7 +703,8 @@ private theorem triangleNodalBasis_fn (e : T.elems) (i : Fin 3) :
       =ᵐ[volume.restrict (T.K e)]
       triangleMappedPolynomial (e.1 0) (e.1 1) (e.1 2) (T.li e) (bary i) := by
   refine ((T.fn_ae_eq_polySpaceRep 2
-    (globalNodalBasis (conformingTriangleP1 T) (triangleGlobalNode T (conformingTriangleP1 T).node e i))).filter_mono
+    (globalNodalBasis (conformingTriangleP1 T)
+      (triangleGlobalNode T (conformingTriangleP1 T).node e i))).filter_mono
     (MeasureTheory.ae_mono (MeasureTheory.Measure.restrict_mono (T.K_subset e) le_rfl))).trans ?_
   filter_upwards [ae_restrict_mem (T.Kopens e).isOpen.measurableSet] with x hx
   rw [globalNodalBasis_on_incident_cell (conformingTriangleP1 T) e i
@@ -808,7 +821,8 @@ theorem rectangle_interp_sum (R : PoissonRectangle) (u : Plane → ℝ) (x : Pla
     R.interpolate u x = ∑ j : Fin 4, rectangleQ1Shape R j x * u (R.vertex j) := by
   let e := Equiv.ofBijective quadrilateralVertexIndex (by decide)
   have hv (j : Fin 4) : R.vertex j =
-      R.linearPart (poissonReferenceTensorNode q1Axis (quadrilateralVertexIndex j)) + R.center := rfl
+      R.linearPart (poissonReferenceTensorNode q1Axis (quadrilateralVertexIndex j)) + R.center :=
+      rfl
   simpa only [PoissonRectangle.interpolate, PoissonRectangle.tensorInterpolate, Function.comp_apply,
     poissonReferenceTensor, Approximation.nodalInterp_apply, rectangleQ1Shape, quadrilateralShape,
     hv, PoissonRectangle.pullback, smul_eq_mul,
@@ -829,12 +843,14 @@ private theorem rectangle_vertex_injective (R : PoissonRectangle) :
 private theorem reference_open_mass_integral (i j : Fin 4) :
     (∫ x in (poissonReferenceSquare : Set Plane),
       quadrilateralShape i (fun k => x k) * quadrilateralShape j (fun k => x k)) =
-      ∏ a : Fin 2, ((if quadrilateralVertexIndex i a = quadrilateralVertexIndex j a then 2 else 1) / 3 : ℝ) := by
+      ∏ a : Fin 2,
+      ((if quadrilateralVertexIndex i a = quadrilateralVertexIndex j a then 2 else 1) / 3 : ℝ) := by
   let o := Set.univ.pi (fun _ : Fin 2 => Ioo (-1 : ℝ) 1)
   have he : (poissonReferenceSquare : Set Plane) = WithLp.ofLp ⁻¹' o := by
     ext x
     change x ∈ (EuclideanSpace.rect (-1) 1 (-1) 1 : Set Plane) ↔ x.ofLp ∈ o
-    simp only [o, Set.mem_pi, Set.mem_univ, true_implies, Fin.forall_fin_two, Set.mem_Ioo, and_assoc]
+    simp only [o, Set.mem_pi, Set.mem_univ, true_implies, Fin.forall_fin_two, Set.mem_Ioo,
+      and_assoc]
     exact EuclideanSpace.mem_rect
   have hc : quadrilateralReferenceSquare = Set.univ.pi (fun _ : Fin 2 => Icc (-1 : ℝ) 1) := by
     ext x
@@ -1016,7 +1032,7 @@ theorem poissonQ1Stiffness_assembly :
   have ha := (assemblePoissonGalerkin P φ (poissonQ1MassNode M)
     (rectangleMassNode_injective M) tr 0 0 hsupport (by
       intro e i hi
-      simpa only [Measure.restrict_zero, tr, ContinuousLinearMap.zero_apply] using
+      simpa only [Measure.restrict_zero, tr, _root_.zero_apply] using
         (Lp.coeFn_zero (E := ℝ) (p := 2) (μ := (0 : Measure Plane))))).1
   change (Elliptic.dirichletForm D).gramMatrix φ = _
   rw [ha]
@@ -1042,7 +1058,8 @@ theorem poissonQ1Stiffness_assembly :
   exact Finset.sum_congr rfl fun a _ => congrArg₂ (· * ·) (hj a) (hi a)
 
 private theorem rectangle_area_size_bounds (R : PoissonRectangle) {β : ℝ} (hβ : 0 < β)
-    (ha : R.aspect ≤ β) : R.size ^ 2 / β ≤ R.width * R.height ∧ R.width * R.height ≤ R.size ^ 2 := by
+    (ha : R.aspect ≤ β) : R.size ^ 2 / β ≤ R.width * R.height ∧
+      R.width * R.height ≤ R.size ^ 2 := by
   unfold PoissonRectangle.size
   have hw := R.width_pos
   have hh := R.height_pos
@@ -1091,9 +1108,9 @@ end RectangleMassScaling
 
 section QuasiUniformPlanarMass
 
-open scoped Classical
 attribute [local instance] PoissonRectangleQ1Mesh.vertexFintype
 
+open scoped Classical in
 /-- Equation (1.116) for a shape-regular quasi-uniform $P_1$ family.
 The upper incidence cap is common to the family, and the lower incidence
 bound follows from the definition of a global node. -/
@@ -1119,6 +1136,7 @@ theorem quasiUniformMassBounds_p1 {G : Type*} {D : Opens (FlowSpace 2)}
   dsimp only at hb ⊢
   exact ⟨(by convert hb.1 using 1; ring), hb.2⟩
 
+open scoped Classical in
 /-- Equation (1.116) for a family of edge-to-edge rectangular $Q_1$ meshes.
 The same positive fraction of the longest edge is a lower bound on each cell size. -/
 theorem quasiUniformMassBounds_q1 {G : Type*} {D : Opens (FlowSpace 2)} {I : G → Type*}
@@ -1153,6 +1171,7 @@ theorem planarMassScaling_submatrix {I J : Type*} [Fintype I] [Fintype J]
     (y : J → ℝ) :
     l * (y ⬝ᵥ y) ≤ y ⬝ᵥ (Q.submatrix ip ip *ᵥ y) ∧
     y ⬝ᵥ (Q.submatrix ip ip *ᵥ y) ≤ u * (y ⬝ᵥ y) := by
+  classical
   let P : Matrix I J ℝ := connectivity ip
   have hP (i : J) : P (ip i) = Pi.single i 1 := by
     funext j

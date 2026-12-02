@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter07.Section02
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareP1Transport
 
 /-!
-# Elman, Silvester and Wathen, Chapter 7: Weak multiplication for the fitted triangular horizontal line splitting
+# Elman, Silvester and Wathen, Chapter 7: Weak multiplication for the triangular line splitting
 
 This module accompanies Chapter 7 of [elman2014finite]. The part of the fitted P₁ operator coupling
 different horizontal lines, with the sign for block Jacobi iteration.

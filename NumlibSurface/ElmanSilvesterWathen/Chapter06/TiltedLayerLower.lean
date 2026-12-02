@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter06.TiltedInteriorLayer
 import Numlib.Analysis.InnerProductSpace.Calculus.LaplacianLocalMax
 
 /-!
-# Elman, Silvester and Wathen, Chapter 6: Lower width of the physical internal layer in Example 6.1.3
+# Elman, Silvester and Wathen, Chapter 6: Lower width of the internal layer in Example 6.1.3
 
 This module accompanies Chapter 6 of [elman2014finite]. A subsolution on each side of the
 across-layer comparison. Its two longitudinal corrections make it nonpositive on the strip ends.

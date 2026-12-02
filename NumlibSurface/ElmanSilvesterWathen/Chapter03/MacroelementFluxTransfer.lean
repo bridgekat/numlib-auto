@@ -57,7 +57,8 @@ theorem stokesRectangleConservativeNodalData_zero_of_essential
     stokesRectangleConservativeNodalData A nodes f g a x = 0 := by
   unfold stokesRectangleConservativeNodalData
   simp only [Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hg a x hx, zero_add,
-    StokesRectangleInterfaceNode.nodalData_zero_of_essential _ _ hx, mul_zero, Finset.sum_const_zero]
+    StokesRectangleInterfaceNode.nodalData_zero_of_essential _ _ hx, mul_zero,
+    Finset.sum_const_zero]
 
 private theorem conservative_pairFlux_eq_of_lt
     (nodes : StokesRectangleMacroelementNodes A) (f g : Fin 2 → V → ℝ)
@@ -112,7 +113,8 @@ theorem stokesRectangleConservativeNodalData_divergence_preserving
     (j : J) :
     (∑ i ∈ stokesRectangleMacroelementCells A j,
       ∫ x in ((M.cells i).cell : Set V), stokesDivergence Ω
-        (WithLp.toLp 2 fun a => M.q1Interp (stokesRectangleConservativeNodalData A nodes f g a)) x) =
+        (WithLp.toLp 2 fun a =>
+          M.q1Interp (stokesRectangleConservativeNodalData A nodes f g a)) x) =
     ∑ i ∈ stokesRectangleMacroelementCells A j,
       ∫ x in ((M.cells i).cell : Set V), stokesDivergence Ω u x := by
   let : DecidableEq J := Classical.decEq J

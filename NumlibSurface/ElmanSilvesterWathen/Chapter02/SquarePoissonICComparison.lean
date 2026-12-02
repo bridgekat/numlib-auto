@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.PoissonModifiedIC
 import NumlibSurface.ElmanSilvesterWathen.Chapter02.SquarePoissonIC0
 
 /-!
-# Elman, Silvester and Wathen, Chapter 2: Standard and modified incomplete Cholesky for square Poisson
+# Elman, Silvester and Wathen, Chapter 2: Standard and modified IC(0) for square Poisson
 
 Both successful factorizations use the same row-major ordering of the five-point Dirichlet matrix.
 The comparison uses the spectral condition number of each symmetric representative. This material

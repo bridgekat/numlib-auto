@@ -103,11 +103,13 @@ theorem equation_5_15_solve_iff (H : Matrix n n ℝ) (B : Matrix m n ℝ)
     rw [equation_5_15_blocks]
     exact stokesBlockDiagonalPreconditioner_solve_iff _ _ _ _ _ _
 
+omit [DecidableEq n] [DecidableEq m] in
 /-- Full row rank of the constraint and positive definiteness of the primal block
 give a unique solution of (5.14) for every right-hand side. -/
 theorem equation_5_14_existsUnique {H : Matrix n n ℝ} {B : Matrix m n ℝ}
     (hH : H.PosDef) (hB : Function.Injective Bᵀ.mulVec) (f : n ⊕ m → ℝ) :
     ∃! x, equation_5_14 H B *ᵥ x = f := by
+  classical
   have hK : IsUnit (equation_5_14 H B) := by
     simpa [equation_5_14, Matrix.saddleMatrix, conjTranspose_eq_transpose_of_trivial] using
       (isUnit_saddleMatrix_zero (A := H) (B := Bᵀ) hH hB)
@@ -318,7 +320,8 @@ theorem lemma_5_2 {A Q : Matrix n n ℝ} (hA : A.PosDef) (hQ : Q.PosDef)
   apply schur_spectrum_bounds_of_forms (controlSchur_isHermitian hQ β) h₂
   · intro x
     have h := hlower.dotProduct_mulVec_nonneg x
-    simp only [star_trivial, sub_mulVec, smul_mulVec, dotProduct_sub, dotProduct_smul, smul_eq_mul] at h
+    simp only [star_trivial, sub_mulVec, smul_mulVec, dotProduct_sub, dotProduct_smul, smul_eq_mul]
+      at h
     linarith only [h]
   · intro x
     have h := hupper.dotProduct_mulVec_nonneg x
@@ -406,12 +409,14 @@ theorem schur_square_rayleigh_comparison {A P Q : Matrix n n ℝ} (hP : IsUnit P
   let z := Pᵀ *ᵥ x
   have hz : z ≠ 0 := by
     intro hz
-    exact hx ((mulVec_injective_iff_isUnit.mpr ((isUnit_transpose P).mpr hP)) (by simpa only [z, mulVec_zero] using hz))
+    exact hx ((mulVec_injective_iff_isUnit.mpr ((isUnit_transpose P).mpr hP))
+      (by simpa only [z, mulVec_zero] using hz))
   have hp : 0 < z ⬝ᵥ z := by
     rw [dotProduct_self_eq_norm_sq]
     exact pow_pos (norm_pos_iff.mpr fun h => hz (WithLp.toLp_injective 2 (by simpa using h))) _
   have hy : 0 ≤ y ⬝ᵥ y := by rw [dotProduct_self_eq_norm_sq]; positivity
-  have hzQ : 0 < z ⬝ᵥ (Q⁻¹ *ᵥ z) := by simpa only [star_trivial] using hQ.inv.dotProduct_mulVec_pos hz
+  have hzQ : 0 < z ⬝ᵥ (Q⁻¹ *ᵥ z) := by
+    simpa only [star_trivial] using hQ.inv.dotProduct_mulVec_pos hz
   have hyQ : 0 ≤ y ⬝ᵥ (Q⁻¹ *ᵥ y) := by
     simpa only [star_trivial] using hQ.inv.posSemidef.dotProduct_mulVec_nonneg y
   have hv (M : Matrix n n ℝ) :
@@ -441,8 +446,10 @@ theorem schur_square_rayleigh_comparison {A P Q : Matrix n n ℝ} (hP : IsUnit P
 and a nonsingular stiffness approximation. -/
 theorem schurApproximationOne_posDef {P Q : Matrix n n ℝ} (hP : IsUnit P) (hQ : Q.PosDef) :
     (schurApproximationOne P Q).PosDef := by
-  have hi : Function.Injective Pᵀ.mulVec := mulVec_injective_iff_isUnit.mpr ((isUnit_transpose P).mpr hP)
-  simpa only [schurApproximationOne, conjTranspose_eq_transpose_of_trivial, transpose_transpose] using
+  have hi : Function.Injective Pᵀ.mulVec :=
+    mulVec_injective_iff_isUnit.mpr ((isUnit_transpose P).mpr hP)
+  simpa only [schurApproximationOne, conjTranspose_eq_transpose_of_trivial,
+    transpose_transpose] using
     hQ.conjTranspose_mul_inv_mul hi
 
 private theorem schur_one_mass_form_bounds {A Q : Matrix n n ℝ} (hA : A.PosDef) (hQ : Q.PosDef)
@@ -461,8 +468,10 @@ private theorem schur_one_mass_form_bounds {A Q : Matrix n n ℝ} (hA : A.PosDef
     simpa only [smul_mulVec, dotProduct_smul, smul_eq_mul] using hhi
   have h₁ := inverse_form_antitone (hA.smul hl) hQ ha' v
   have h₂ := inverse_form_antitone hQ (hA.smul hu) hb' v
-  rw [inv_smul_matrix_of_isUnit hA.isUnit hl.ne', smul_mulVec, dotProduct_smul, smul_eq_mul, haq] at h₁
-  rw [inv_smul_matrix_of_isUnit hA.isUnit hu.ne', smul_mulVec, dotProduct_smul, smul_eq_mul, haq] at h₂
+  rw [inv_smul_matrix_of_isUnit hA.isUnit hl.ne', smul_mulVec, dotProduct_smul, smul_eq_mul, haq]
+    at h₁
+  rw [inv_smul_matrix_of_isUnit hA.isUnit hu.ne', smul_mulVec, dotProduct_smul, smul_eq_mul, haq]
+    at h₂
   rw [schur_one_quadratic, hAS]
   change l ^ 2 * (v ⬝ᵥ (Q⁻¹ *ᵥ v)) ≤ _ ∧ _ ≤ u ^ 2 * (v ⬝ᵥ (Q⁻¹ *ᵥ v))
   constructor
@@ -505,7 +514,8 @@ theorem problem_5_7 {A Q : Matrix n n ℝ} (hA : A.PosDef) (hQ : Q.PosDef)
       x ⬝ᵥ (S₁ *ᵥ x) + β⁻¹ * (x ⬝ᵥ (Q *ᵥ x)) := by
     simp only [S₁, poissonControlSchur, schurApproximationOne, add_mulVec, smul_mulVec,
       dotProduct_add, dotProduct_smul, smul_eq_mul]
-  refine schur_spectrum_bounds_of_forms (controlSchur_isHermitian hQ β) hS₁ (fun x => ?_) (fun x => ?_)
+  refine schur_spectrum_bounds_of_forms (controlSchur_isHermitian hQ β) hS₁ (fun x => ?_)
+    (fun x => ?_)
   · have h := mul_le_mul_of_nonneg_left
       (schur_one_mass_form_bounds hA hQ hl hu hLo hHi x).1 (inv_nonneg.mpr hβ.le)
     rw [he, add_mul, one_mul, mul_assoc]
@@ -529,7 +539,8 @@ def equation_5_17 (A P : Matrix n n ℝ) (f x : EuclideanSpace ℝ n) : Euclidea
 
 /-- The error matrix in (5.17) is the unit-step Richardson splitting matrix. -/
 theorem equation_5_17_iteration_matrix (A : Matrix n n ℝ) {P : Matrix n n ℝ} (hP : IsUnit P) :
-    (Stationary.Splitting.preconditionedRichardson A hP (one_ne_zero : (1 : ℝ) ≠ 0)).iterationOperator =
+    (Stationary.Splitting.preconditionedRichardson A hP (one_ne_zero :
+      (1 : ℝ) ≠ 0)).iterationOperator =
       1 - P⁻¹ * A := by
   simpa only [one_smul] using
     Stationary.Splitting.preconditionedRichardson_iterationOperator A hP (one_ne_zero : (1 : ℝ) ≠ 0)
@@ -682,9 +693,11 @@ theorem inexact_control_schur_spectrum {A P Q : Matrix n n ℝ}
       ((mul_le_mul_of_nonneg_left he.1 (by positivity : 0 ≤ a / b)).trans hr.1),
       (div_le_iff₀ hpos).mp
         (hr.2.trans (mul_le_mul_of_nonneg_left he.2 (by positivity : 0 ≤ b / a)))⟩
-  refine schur_spectrum_bounds_of_forms (controlSchur_isHermitian hQ β) hT (fun x => ?_) (fun x => ?_)
+  refine schur_spectrum_bounds_of_forms (controlSchur_isHermitian hQ β) hT (fun x => ?_)
+    (fun x => ?_)
   · have hl := hlower.dotProduct_mulVec_nonneg x
-    simp only [star_trivial, sub_mulVec, smul_mulVec, dotProduct_sub, dotProduct_smul, smul_eq_mul] at hl
+    simp only [star_trivial, sub_mulVec, smul_mulVec, dotProduct_sub, dotProduct_smul, smul_eq_mul]
+      at hl
     rw [mul_assoc]
     linarith only [(hcompare x).1, hl]
   · have hu := hupper.dotProduct_mulVec_nonneg x
@@ -927,7 +940,8 @@ theorem controlSquareExample_forms {a : ℝ} (ha : a ≠ 0) :
   have hform (x : Fin 2 → ℝ) :
       (x ⬝ᵥ (B *ᵥ x)) / 3 ≤ x ⬝ᵥ (A *ᵥ x) ∧ x ⬝ᵥ (A *ᵥ x) ≤ x ⬝ᵥ (B *ᵥ x) := by
     dsimp [A, B]
-    norm_num [controlSquareExampleA, controlSquareExampleB, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    norm_num [controlSquareExampleA, controlSquareExampleB, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_two]
     constructor
     · nlinarith only [sq_nonneg (x 0 + a * x 1)]
     · nlinarith only [sq_nonneg (x 0 - a * x 1)]

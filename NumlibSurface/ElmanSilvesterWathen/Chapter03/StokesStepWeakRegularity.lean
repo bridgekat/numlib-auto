@@ -6,7 +6,7 @@ import Numlib.Analysis.PDE.Elliptic.HarmonicDistribution
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesStepWeakInterior
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Classical interior representatives for the prescribed weak step flow
+# Elman, Silvester and Wathen, Chapter 3: Interior representatives for the weak step flow
 
 The harmonic distribution equations of Example 3.1.2 give local first-order Sobolev regularity and
 smooth representatives for the full pressure and the curl of the actual weak velocity. Interior

@@ -32,7 +32,8 @@ theorem remark_3_17 {Ω : Opens (FlowSpace 2)}
     (hWeak : ∀ p ∈ Qh, c₁ * ‖weakDeriv p 0‖ - c₂ * h * gradNorm p ≤
       ‖(stokesPressureForm Ω (weakDeriv p 0)).comp Xh.subtypeL‖)
     (hWrong : ∀ p ∈ Qh, γ * gradNorm p ≤
-      ⨆ v : Xh, stokesPressureForm Ω (weakDeriv p 0) v / stokesVelocityVolumeNorm (v : StokesVelocity Ω)) :
+      ⨆ v : Xh, stokesPressureForm Ω (weakDeriv p 0) v / stokesVelocityVolumeNorm (v :
+      StokesVelocity Ω)) :
     0 < c₁ / (1 + c₂ * C / γ) ∧ ∀ p ∈ Qh,
       (c₁ / (1 + c₂ * C / γ)) * ‖weakDeriv p 0‖ ≤
         ‖(stokesPressureForm Ω (weakDeriv p 0)).comp Xh.subtypeL‖ := by

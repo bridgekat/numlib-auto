@@ -6,7 +6,7 @@ import Numlib.Analysis.PDE.Elliptic.MaximumPrinciple
 import NumlibSurface.ElmanSilvesterWathen.Chapter11.CavitySteadyEnergy
 
 /-!
-# Elman, Silvester and Wathen, Chapter 11: Weak maximum principle for stationary cavity heat transport
+# Elman, Silvester and Wathen, Chapter 11: Maximum principle for stationary cavity heat transport
 
 The stationary heat equation (11.12) of [elman2014finite] preserves constant bounds on the hot and
 cold wall traces. The thermal test space imposes insulation on the complementary walls as a natural

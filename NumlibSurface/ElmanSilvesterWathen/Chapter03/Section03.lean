@@ -1386,11 +1386,14 @@ theorem q1RectPressureMass_apply {hx hy : ℝ} (hxpos : 0 < hx) (hypos : 0 < hy)
       (q1PressureHat (q1RectPressureCorner j).1 ξ * q1PressureHat (q1RectPressureCorner j).2 η)) =
       fun ξ η => (q1PressureHat (q1RectPressureCorner i).1 ξ *
         q1PressureHat (q1RectPressureCorner j).1 ξ) *
-        (q1PressureHat (q1RectPressureCorner i).2 η * q1PressureHat (q1RectPressureCorner j).2 η) := by
+        (q1PressureHat (q1RectPressureCorner i).2 η *
+        q1PressureHat (q1RectPressureCorner j).2 η) := by
     funext ξ η
     ring
-  rw [hf, q1p0CellIntegral_separable, q1PressureHat_product_integral, q1PressureHat_product_integral]
-  fin_cases i <;> fin_cases j <;> norm_num [q1RectPressureMass, q1RectPressureCorner, smul_eq_mul] <;> ring
+  rw [hf, q1p0CellIntegral_separable, q1PressureHat_product_integral,
+    q1PressureHat_product_integral]
+  fin_cases i <;> fin_cases j <;> norm_num [q1RectPressureMass, q1RectPressureCorner, smul_eq_mul]
+    <;> ring
 
 /-- **Equation (3.91)** of [elman2014finite]. The projected pressure is
 the arithmetic mean of the four vertex values. -/
@@ -1535,7 +1538,8 @@ theorem q1RectPressureProjection_bounds {hx hy : ℝ}
   · rw [q1RectPressureProjection_energy_eq_mass_sub]
     exact sub_le_self _ (by positivity)
   · rw [q1RectPressureProjection_energy_eq_mass_sub, sub_eq_self]
-    simp only [mul_eq_zero, hxpos.ne', hypos.ne', or_false, false_or, pow_eq_zero_iff (by decide : 2 ≠ 0),
+    simp only [mul_eq_zero, hxpos.ne', hypos.ne', or_false, false_or,
+      pow_eq_zero_iff (by decide : 2 ≠ 0),
       div_eq_zero_iff, OfNat.ofNat_ne_zero]
 
 /-- The bilinear form of the consistent nodal mass equals the volume pairing. -/
@@ -1699,9 +1703,11 @@ theorem assembleQ1PressureMass_energy_pos (nodes : T → Fin 4 → J)
 the assembled mass is positive on the pressure in question. -/
 theorem assembleQ1PressureProjection_massRatio_le_one (nodes : T → Fin 4 → J)
     (hx hy : T → ℝ) (hX : ∀ t, 0 < hx t) (hY : ∀ t, 0 < hy t) (p : J → ℝ)
-    (hp : 0 < p ⬝ᵥ (assembleQ1PressureMatrix nodes (fun t => q1RectPressureMass (hx t) (hy t)) *ᵥ p)) :
+    (hp : 0 <
+      p ⬝ᵥ (assembleQ1PressureMatrix nodes (fun t => q1RectPressureMass (hx t) (hy t)) *ᵥ p)) :
     (p ⬝ᵥ (assembleQ1PressureProjection nodes hx hy (fun _ => 1) *ᵥ p)) /
-      (p ⬝ᵥ (assembleQ1PressureMatrix nodes (fun t => q1RectPressureMass (hx t) (hy t)) *ᵥ p)) ≤ 1 :=
+      (p ⬝ᵥ (assembleQ1PressureMatrix nodes (fun t => q1RectPressureMass (hx t) (hy t)) *ᵥ p)) ≤
+      1 :=
   (div_le_one hp).mpr (assembleQ1PressureProjection_bounds nodes hx hy hX hY p).2
 
 /-- For positive cell weights, the assembled matrix annihilates exactly the
@@ -1714,7 +1720,8 @@ theorem assembleQ1PressureProjection_mulVec_eq_zero_iff (nodes : T → Fin 4 →
   constructor
   · intro hz
     have hs : (∑ t, w t *
-        ((p ∘ nodes t) ⬝ᵥ (q1RectPressureProjectionMatrix (hx t) (hy t) *ᵥ (p ∘ nodes t)))) = 0 := by
+        ((p ∘ nodes t) ⬝ᵥ (q1RectPressureProjectionMatrix (hx t) (hy t) *ᵥ (p ∘ nodes t)))) =
+        0 := by
       simpa only [assembleQ1PressureProjection, assembleQ1PressureMatrix_bilinear,
         Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, dotProduct_zero] using
         (congrArg (fun a : J → ℝ => p ⬝ᵥ a) hz)

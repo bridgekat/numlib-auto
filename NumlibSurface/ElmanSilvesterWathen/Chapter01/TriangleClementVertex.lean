@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.TriangleClementLocal
 import Numlib.Analysis.Sobolev.Boundary.Polygon.TriangleVertexPaths
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Local triangular averaging estimates along physical vertex paths
+# Elman, Silvester and Wathen, Chapter 1: Local triangular averaging estimates along vertex paths
 
 The trace mean agrees across a shared edge and vanishes on a boundary edge for homogeneous data.
 Comparing it with the cell means and summing along a simple path bounds the nodal discrepancy in the

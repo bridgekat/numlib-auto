@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularQ2Q1PressureRows
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleLocalQ1Bounds
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Quantitative pressure control by center and tangential midpoint rows
+# Elman, Silvester and Wathen, Chapter 3: Pressure control by center and midpoint rows
 
 This module accompanies Chapter 3 of [elman2014finite]. Arithmetic mean of the four pressure values
 of a rectangular cell.

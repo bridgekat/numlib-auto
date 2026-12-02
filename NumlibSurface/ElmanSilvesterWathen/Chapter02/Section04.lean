@@ -147,7 +147,8 @@ theorem poissonLanczos_tridiag_posDef (hA : A.PosDef) {k : ℕ}
   intro y hy
   let w := ∑ i : Fin k, y i • poissonLanczos A b i
   have hw : w ≠ 0 := by
-    have he := norm_sum_smul_vec_eq (L A) b y (fun i hi => (Nat.not_lt_of_ge hi (i.isLt.trans_le hk)).elim)
+    have he :=
+      norm_sum_smul_vec_eq (L A) b y (fun i hi => (Nat.not_lt_of_ge hi (i.isLt.trans_le hk)).elim)
     intro hz
     change ‖w‖ = ‖WithLp.toLp 2 y‖ at he
     rw [hz, norm_zero] at he
@@ -156,7 +157,8 @@ theorem poissonLanczos_tridiag_posDef (hA : A.PosDef) {k : ℕ}
     simp [w, map_sum, inner_sum, real_inner_smul_right, hc, T, mulVec, dotProduct, mul_comm]
   have he : ⟪w, L A w⟫ = y ⬝ᵥ (T *ᵥ y) := by
     conv_lhs => rw [show w = ∑ i : Fin k, y i • poissonLanczos A b i from rfl, sum_inner]
-    simp only [real_inner_smul_left, dotProduct]; exact Finset.sum_congr rfl fun i _ => congrArg (y i * ·) (hf i)
+    simp only [real_inner_smul_left, dotProduct]; exact Finset.sum_congr rfl fun i _ =>
+      congrArg (y i * ·) (hf i)
   rw [star_trivial, ← he, real_inner_comm]
   exact (LinearMap.isCoercive_iff_forall_pos (L A)).mp hp.isCoercive w hw
 
@@ -317,7 +319,8 @@ theorem cg_lanczos_residualDiagonalSimilarity (hA : A.PosDef) {k : ℕ}
     rw [show (i : ℕ) - 1 = j by omega, hb]
     field_simp [hα j, hn j]
   by_cases hsuper : (i : ℕ) + 1 = j
-  · have hb := (cg_lanczos_normalizedResiduals hA b x₀ i (hr i)).2 (show r (i + 1) ≠ 0 by simpa only [hsuper] using hr j)
+  · have hb := (cg_lanczos_normalizedResiduals hA b x₀ i (hr i)).2 (show r (i + 1) ≠
+      0 by simpa only [hsuper] using hr j)
     simp only [heq, hsub, hsuper, ite_false, ite_true]
     rw [hβ, hb, hsuper]
     field_simp [hα i, hn i, hn j]
@@ -356,7 +359,8 @@ theorem cg_lanczos_residualMatrix_relation (hA : A.PosDef) {k : ℕ}
     (hr : ∀ j : Fin k, r j ≠ 0) :
     let R : Matrix (Fin n) (Fin k) ℝ := Matrix.of (fun i j => r j i)
     A * R = R * cgLanczosResidualMatrix A b x₀ k -
-      Matrix.of (fun (i : Fin n) (j : Fin k) => if (j : ℕ) + 1 = k then (α j)⁻¹ * r k i else 0) := by
+      Matrix.of (fun (i : Fin n) (j : Fin k) => if (j : ℕ) + 1 =
+      k then (α j)⁻¹ * r k i else 0) := by
   dsimp only
   ext i j
   change (L A (r j)) i =
@@ -517,7 +521,8 @@ local notation "r₀" => b - L A x₀
 
 /-- Column $j$ of the upper triangular Givens factor, evaluated after its own
 rotation. Later rotations leave that column fixed. -/
-noncomputable def minresRotatedEntry (A : Mat) (b x₀ : Vec) (i j : ℕ) : ℝ := rotated (Arnoldi.coeff (L A) (b - L A x₀)) (j + 1) i j
+noncomputable def minresRotatedEntry (A : Mat) (b x₀ : Vec) (i j : ℕ) : ℝ :=
+    rotated (Arnoldi.coeff (L A) (b - L A x₀)) (j + 1) i j
 
 /-- The search directions of the banded Givens realization of Algorithm 2.4.
 Solving the column identity $V=WR$ only uses the two previous directions.
@@ -525,7 +530,8 @@ The zero pivot convention is guarded by the iteration driver. -/
 noncomputable def minresGivensDirection (A : Mat) (b x₀ : Vec) : ℕ → Vec
   | 0 => (givensRho (Arnoldi.coeff (L A) (b - L A x₀)) 0)⁻¹ • poissonLanczos A (b - L A x₀) 0
   | 1 => (givensRho (Arnoldi.coeff (L A) (b - L A x₀)) 1)⁻¹ •
-      (poissonLanczos A (b - L A x₀) 1 - minresRotatedEntry A b x₀ 0 1 • minresGivensDirection A b x₀ 0)
+      (poissonLanczos A (b - L A x₀) 1 -
+      minresRotatedEntry A b x₀ 0 1 • minresGivensDirection A b x₀ 0)
   | j + 2 => (givensRho (Arnoldi.coeff (L A) (b - L A x₀)) (j + 2))⁻¹ •
       (poissonLanczos A (b - L A x₀) (j + 2) -
         minresRotatedEntry A b x₀ j (j + 2) • minresGivensDirection A b x₀ j -
@@ -549,7 +555,8 @@ noncomputable def algorithm_2_4 (A : Mat) (b x₀ : Vec) : ℕ → MinresGivensS
       let s := algorithm_2_4 A b x₀ j
       if s.qrBreakdown = true ∨ s.eta = 0 then s
       else if givensRho (Arnoldi.coeff (L A) (b - L A x₀)) j = 0 then { s with qrBreakdown := true }
-      else ⟨s.x + (givensC (Arnoldi.coeff (L A) (b - L A x₀)) j * s.eta) • minresGivensDirection A b x₀ j,
+      else ⟨s.x + (givensC (Arnoldi.coeff (L A) (b - L A x₀)) j * s.eta) •
+        minresGivensDirection A b x₀ j,
         -givensS (Arnoldi.coeff (L A) (b - L A x₀)) j * s.eta, false⟩
 
 /-- A zero initial residual leaves the starting vector fixed with zero
@@ -581,7 +588,8 @@ private theorem minresDirection_column (hA : (L A).IsSymmetric) (j : ℕ)
   | 0 => simp [hd, minresGivensDirection, smul_smul, hp]
   | 1 =>
     have hdir : minresGivensDirection A b x₀ 1 = (givensRho H 1)⁻¹ •
-        (poissonLanczos A r₀ 1 - minresRotatedEntry A b x₀ 0 1 • minresGivensDirection A b x₀ 0) := by
+        (poissonLanczos A r₀ 1 - minresRotatedEntry A b x₀ 0 1 •
+        minresGivensDirection A b x₀ 0) := by
       simp only [minresGivensDirection]
     rw [Finset.sum_range_succ, Finset.sum_range_one, hd, hdir,
       smul_smul, mul_inv_cancel₀ hp, one_smul]
@@ -817,7 +825,8 @@ theorem minres_galerkin_recovery_of_local_injectivity (hA : (L A).IsSymmetric)
   have hratio : ‖b - L A v‖ ^ 2 / ‖b - L A xF‖ ^ 2 = c ^ 2 := by
     change ‖b - L A xF‖ = ‖b - L A v‖ / ‖c‖ at hn
     rw [eq_div_iff (norm_ne_zero_iff.mpr hc)] at hn
-    rw [← hn, mul_pow, Real.norm_eq_abs, sq_abs, mul_div_cancel_left₀ _ (pow_ne_zero _ (norm_ne_zero_iff.mpr hF0))]
+    rw [← hn, mul_pow, Real.norm_eq_abs, sq_abs,
+      mul_div_cancel_left₀ _ (pow_ne_zero _ (norm_ne_zero_iff.mpr hF0))]
   have hcombo : v = (1 - c ^ 2) • u + c ^ 2 • xF := by
     have he := minRes_eq_combination_of_injOn hu hv hF hinj hF0
     change v = (1 - ‖b - L A v‖ ^ 2 / ‖b - L A xF‖ ^ 2) • u +
@@ -1011,7 +1020,8 @@ theorem minres_poisson_intervalBound_undivided {A : Mat} (hA : (L A).IsSymmetric
     simpa only [mul_comm] using hm
 
 /-- A zero cosine is equivalent to singularity of the square Lanczos compression. -/
-theorem minres_givensC_eq_zero_iff_lanczos_singular (A : Mat) (b x₀ : Vec) (hA : (L A).IsSymmetric) {j : ℕ}
+theorem minres_givensC_eq_zero_iff_lanczos_singular (A : Mat) (b x₀ : Vec) (hA :
+    (L A).IsSymmetric) {j : ℕ}
     (hj : j + 1 ≤ grade (L A) (b - L A x₀)) :
     givensC (Arnoldi.coeff (L A) (b - L A x₀)) j = 0 ↔
       ¬IsUnit (Lanczos.tridiag (L A) (b - L A x₀) (j + 1)) := by

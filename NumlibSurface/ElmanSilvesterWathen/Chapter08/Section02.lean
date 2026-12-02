@@ -903,10 +903,6 @@ end QuadraticChart
 
 section WeakNewton
 
--- The Jacobian acts between products of Sobolev subspaces and their duals.
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 50000
-
 variable (E : NavierStokesL4Embedding Ω) {σD : Measure (FlowSpace n)}
 variable (traceD : StokesVelocity Ω →L[ℝ] StokesBoundaryValues σD)
 variable (Q : Submodule ℝ (StokesPressure Ω)) (ν : ℝ)
@@ -975,6 +971,8 @@ is exactly quadratic in the velocity error. -/
 noncomputable def navierStokesNewtonChart (u : StokesVelocity Ω) (x : X) : Y :=
   navierStokesWeakJacobian Ω E traceD Q ν u x + chartConvection Ω E traceD Q x x
 
+set_option synthInstance.maxHeartbeats 50000 in
+-- The zero map between the mixed space and its dual product needs the operator-space instances.
 /-- The Newton chart is centered at the reference solution. -/
 @[simp]
 theorem navierStokesNewtonChart_zero (u : StokesVelocity Ω) :
@@ -1042,6 +1040,8 @@ private theorem continuity_of_gauge {u : StokesVelocity Ω} (hu : stokesDivergen
   change ⟪stokesDivergence Ω u, stokesDivergence Ω u⟫_ℝ = 0 at hh
   exact (navierStokes_continuity_iff Ω u).2 (inner_self_eq_zero.mp hh)
 
+set_option maxHeartbeats 600000 in
+-- The rows are evaluated in a product of dual spaces of Sobolev subspaces.
 /-- If the homogeneous velocity variations have divergence in the pressure
 gauge, the gauged Newton correction is equivalent to the full weak correction.
 For the mean-zero pressure space this condition expresses zero total normal flux. -/
@@ -1104,6 +1104,8 @@ def IsNonsingularNavierStokesBranch (w : StokesBoundaryValues σD)
     IsWeakNavierStokesForLoad Ω E traceD w R⁻¹ ℓ (u R) (p R) ∧
     ∃ J : X ≃L[ℝ] Y, (J : X →L[ℝ] Y) = navierStokesWeakJacobian Ω E traceD Q R⁻¹ (u R)
 
+set_option maxHeartbeats 1600000 in
+-- Equality is checked on both rows in a product of dual spaces of Sobolev subspaces.
 /-- On the chosen pressure gauge, an injective mixed Jacobian already
 suffices for the Newton correction at a weak solution to be zero. -/
 theorem newtonCorrection_eq_zero_of_nonsingular {w : StokesBoundaryValues σD}
@@ -1126,6 +1128,8 @@ theorem newtonCorrection_eq_zero_of_nonsingular {w : StokesBoundaryValues σD}
     rw [hr, Prod.snd_zero, zero_apply] at h
     exact h
 
+set_option maxHeartbeats 1600000 in
+-- The Newton theorem is instantiated at a product of Sobolev subspaces and its dual.
 /-- Local quadratic convergence of the mixed weak Newton iteration at a
 nonsingular solution. The chart uses a homogeneous velocity correction and a
 closed pressure gauge. Every computed step solves the actual mixed equations. -/

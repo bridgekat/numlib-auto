@@ -153,7 +153,8 @@ theorem exists_poissonRectangle_interpolate_sub_const_gradNorm_le
         rw [gradNorm_smul]
         exact mul_le_mul (by simpa only [Real.norm_eq_abs] using h i) (hG i)
           (gradNorm_nonneg _) hE
-      _ = _ := by simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
+      _ = _ := by
+        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
 
 end
 end ElmanSilvesterWathen.Chapter01

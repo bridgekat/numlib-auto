@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleOutletTaylorHoodRa
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletSubinterval
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Mixed Taylor–Hood convergence on a fixed rectangular outlet domain
+# Elman, Silvester and Wathen, Chapter 3: Taylor–Hood convergence on a rectangular outlet domain
 
 For any whole outlet side of a fixed Cartesian rectangle, the geometry gives homogeneous velocity
 coercivity and uniform full-pressure stability. The fitted mixed solution uses the essential trace's

@@ -7,7 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
-# Elman, Silvester and Wathen, Chapter 2: The conforming triangular refinement of the uniform square grid
+# Elman, Silvester and Wathen, Chapter 2: Triangular refinement of the uniform square grid
 
 This module accompanies Chapter 2 of [elman2014finite]. The physical uniform square grid
 triangulated by the same diagonal in each cell. The two triangles have disjoint interiors and are
@@ -54,8 +54,11 @@ private theorem squareTriangle_linearIndependent {n : ℕ} {h : ℝ} (hh : 0 < h
   have hr : (0 : V) k = 0 := rfl
   rw [hr] at hx
   cases upper <;> fin_cases k <;>
-    simp [squareTriangle, gridPoint, PiLp.add_apply, PiLp.sub_apply,
-      PiLp.smul_apply, smul_eq_mul] at hx ⊢ <;>
+    simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.zero_eta, Fin.mk_one, Fin.isValue,
+      squareTriangle, Bool.false_eq_true, ↓reduceIte, gridPoint, Matrix.cons_val_one,
+      Matrix.cons_val_zero, Matrix.cons_val, Matrix.cons_val_fin_one, PiLp.add_apply,
+      PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul, sub_self, mul_zero, add_zero, zero_add,
+      mul_eq_zero] at hx ⊢ <;>
     exact hx.resolve_right (by intro he; linarith)
 
 private def squareCoordinate (h i x : ℝ) : ℝ := x / h - i
@@ -231,7 +234,10 @@ private theorem squareTriangle_injective {n : ℕ} {h : ℝ} (hh : 0 < h) :
   have he₀ := congrArg (fun T : Fin 3 → V => T 0 0) hT
   have he₁ := congrArg (fun T : Fin 3 → V => T 0 1) hT
   have he₂ := congrArg (fun T : Fin 3 → V => T 1 0) hT
-  cases b <;> cases c <;> simp [squareTriangle, gridPoint, hh.ne'] at he₀ he₁ he₂
+  cases b <;> cases c <;>
+    simp only [Fin.isValue, squareTriangle, Bool.false_eq_true, ↓reduceIte, gridPoint,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, mul_eq_mul_right_iff,
+      add_left_inj, Nat.cast_inj, hh.ne', or_false] at he₀ he₁ he₂
   · exact Prod.ext (Prod.ext (Fin.ext (by exact_mod_cast he₀))
       (Fin.ext (by exact_mod_cast he₁))) rfl
   · exfalso

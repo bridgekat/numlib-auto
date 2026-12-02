@@ -13,7 +13,6 @@ Chapter 1 of [elman2014finite].
 -/
 
 open MeasureTheory Set TopologicalSpace
-open scoped Classical
 
 namespace ElmanSilvesterWathen.Chapter01
 
@@ -31,6 +30,7 @@ def poissonRectangleVertexPatch (i : I) : Finset I := by
   classical
   exact Finset.univ.filter fun j => ∃ a b : Fin 4, (M.cells i).vertex a = (M.cells j).vertex b
 
+open scoped Classical in
 /-- Each cell belongs to at most sixteen vertex patches, counting one
 group of at most four incident cells for each of its four vertices. -/
 theorem poissonRectangle_vertexPatch_overlap_le (j : I) :

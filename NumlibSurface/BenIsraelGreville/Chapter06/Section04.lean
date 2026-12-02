@@ -691,7 +691,8 @@ private theorem exists_rankOne_projector_annihilating_range {p q : ℕ}
       Q.rank = Module.finrank ℂ (toEuclideanLin Q).range := by
         rw [toEuclideanLin_eq_toLin_orthonormal]
         exact rank_eq_finrank_range_toLin _ _ _
-      _ = Module.finrank ℂ V := by rw [toEuclideanLin_orthogonalProjector, Submodule.range_starProjection]
+      _ = Module.finrank ℂ V := by
+        rw [toEuclideanLin_orthogonalProjector, Submodule.range_starProjection]
       _ = 1 := finrank_span_singleton hv
   refine ⟨Q, hQ, hQh, hrank, ?_⟩
   apply toEuclideanLin.injective
@@ -859,10 +860,12 @@ theorem exercise_6_43_adjoint (A : Matrix m n ℂ) :
   rw [isContraction_iff_l2_opNorm_le_one A, isContraction_iff_l2_opNorm_le_one Aᴴ,
     l2_opNorm_conjTranspose]
 
+omit [DecidableEq n] in
 private theorem projector_sub_final_gram_posSemidef_iff (A : Matrix m n ℂ)
     (L : Submodule ℂ (EuclideanSpace ℂ m)) :
     (orthogonalProjector L - A * Aᴴ).PosSemidef ↔
       ∀ x, ‖toEuclideanLin Aᴴ x‖ ≤ ‖L.starProjection x‖ := by
+  classical
   rw [← isPositive_toEuclideanLin_iff]
   have hsym : (toEuclideanLin (orthogonalProjector L - A * Aᴴ)).IsSymmetric :=
     isSymmetric_toEuclideanLin_iff.mpr
@@ -927,7 +930,8 @@ theorem exercise_6_44 (A : Matrix m n ℂ) (hA : IsContraction A)
   apply (theorem_6_5 M).2.2.1.mpr
   refine ⟨isHermitian_mul_conjTranspose_self M, ?_⟩
   rw [hMM, IsIdempotentElem, fromBlocks_multiply]
-  simp only [Matrix.mul_zero, Matrix.zero_mul, add_zero, (isIdempotentElem_orthogonalProjector L).eq, P]
+  simp only [Matrix.mul_zero, Matrix.zero_mul, add_zero,
+    (isIdempotentElem_orthogonalProjector L).eq, P]
 
 private theorem norm_apply_eq_norm_initialProjection {U : Matrix m n ℂ}
     (hU : IsPartialIsometry U) (x : EuclideanSpace ℂ n) :
@@ -1068,12 +1072,9 @@ theorem normal_polar_factors_range_nonunique :
     intro h
     have he := congrArg (fun M : Matrix (Fin 1) (Fin 1) ℂ => M 0 0) h
     norm_num [I] at he
-  refine ⟨I, I, -I, I, -I, hne, hne, ?_, ?_, ?_, ?_, rfl, rfl, ?_, ?_,
-    ?_, ?_, ?_, ?_⟩ <;> try simp [I]
-  · exact (isPartialIsometry_iff_reflexive _).mpr (by simp)
-  · exact (isPartialIsometry_iff_reflexive _).mpr (by simp)
-  · exact ⟨by simp⟩
-  · exact ⟨by simp⟩
+  refine ⟨I, I, -I, I, -I, hne, hne, (isPartialIsometry_iff_reflexive _).mpr (by simp [I]),
+    (isPartialIsometry_iff_reflexive _).mpr (by simp [I]), ⟨by simp [I]⟩, ⟨by simp [I]⟩,
+    rfl, rfl, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [I]
 
 
 /-- **Exercise 39**, converse direction, of [benIsrael2003generalized],
@@ -1092,7 +1093,8 @@ theorem exercise_6_39_completion {m k : ℕ} (W : Matrix (Fin m) (Fin k) ℂ)
   have hker : (toEuclideanLin W).ker = ⊥ := by
     rw [LinearMap.ker_eq_bot]
     intro x y hxy
-    exact (WithLp.ofLp_injective 2) (hinj (congrArg (fun z : EuclideanSpace ℂ (Fin m) => z.ofLp) hxy))
+    exact (WithLp.ofLp_injective 2)
+      (hinj (congrArg (fun z : EuclideanSpace ℂ (Fin m) => z.ofLp) hxy))
   have hWg : Wᴴ * W = 1 := by
     have hrange : (toEuclideanLin Wᴴ).range = ⊤ := by
       rw [toEuclideanLin_conjTranspose_eq_adjoint, ← LinearMap.orthogonal_ker,
@@ -1173,13 +1175,15 @@ theorem exercise_6_41 {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) :
     rcases h' i (hi.trans_le A.rank_le_height) (hi.trans_le A.rank_le_width) with hz | ho
     · exact False.elim (not_le_of_gt hi ((A.sortedSingularValues_eq_zero_iff_rank_le i).mp
         (Complex.ofReal_eq_zero.mp hz)))
-    · rwa [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (A.sortedSingularValues_nonneg i)] at ho
+    · rwa [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (A.sortedSingularValues_nonneg i)]
+        at ho
   · intro h' i _ _
     by_cases hi : i < A.rank
     · right
       simp [σ, h' i hi]
     · left
-      exact Complex.ofReal_eq_zero.mpr ((A.sortedSingularValues_eq_zero_iff_rank_le i).mpr (not_lt.mp hi))
+      exact Complex.ofReal_eq_zero.mpr
+        ((A.sortedSingularValues_eq_zero_iff_rank_le i).mpr (not_lt.mp hi))
 
 /-- **Exercise 41** of [benIsrael2003generalized], Chapter 6.
 The nonzero diagonal entries in any complex unitary diagonal
@@ -1303,24 +1307,30 @@ theorem exercise_6_46 :
     have h0 := congrArg (fun u : EuclideanSpace ℂ (Fin 3) => u 2) h
     norm_num [x] at h0
   · ext i
-    fin_cases i <;> norm_num [M, e₃, toEuclideanLin_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
+    fin_cases i <;> norm_num [M, e₃, toEuclideanLin_apply, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_succ]
   · ext i
-    fin_cases i <;> norm_num [M, e₁, toEuclideanLin_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
+    fin_cases i <;> norm_num [M, e₁, toEuclideanLin_apply, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_succ]
   · ext i
-    fin_cases i <;> norm_num [M, x, toEuclideanLin_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_succ,
+    fin_cases i <;> norm_num [M, x, toEuclideanLin_apply, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_succ,
       mul_comm]
   · refine ⟨e₁, ?_⟩
     ext i
-    fin_cases i <;> norm_num [M, e₁, toEuclideanLin_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
+    fin_cases i <;> norm_num [M, e₁, toEuclideanLin_apply, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_succ]
   · ext i
     fin_cases i <;> norm_num [x, xI, xN]
   · refine ⟨e₂, ?_⟩
     ext i
     fin_cases i <;>
-      norm_num [M, e₂, xI, toEuclideanLin_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, map_ofNat]
+      norm_num [M, e₂, xI, toEuclideanLin_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_succ,
+        map_ofNat]
   · apply LinearMap.mem_ker.mpr
     ext i
-    fin_cases i <;> norm_num [M, xN, toEuclideanLin_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
+    fin_cases i <;> norm_num [M, xN, toEuclideanLin_apply, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_succ]
 
 /-- **Exercise 49** of [benIsrael2003generalized], Chapter 6.
 The two-dimensional nilpotent shift is a nonnormal partial isometry
@@ -2215,7 +2225,8 @@ theorem exercise_6_56_forward (L : Submodule ℂ (EuclideanSpace ℂ n))
   have hSP : S * P = S := by simp only [S, Matrix.add_mul, Matrix.smul_mul, hPP, hHP]
   have hPS : P * S = S := by simp only [S, Matrix.mul_add, Matrix.mul_smul, hPP, hPH]
   have hS : Rᴴ = S := by
-    simp only [R, S, P, conjTranspose_sub, conjTranspose_smul, (isHermitian_orthogonalProjector L).eq,
+    simp only [R, S, P, conjTranspose_sub, conjTranspose_smul,
+      (isHermitian_orthogonalProjector L).eq,
       hH.eq, Complex.star_def, Complex.conj_I, neg_smul, sub_neg_eq_add]
   have hS' : Sᴴ = R := by rw [← hS, conjTranspose_conjTranspose]
   obtain ⟨hR, hRt, hComm, -⟩ := sub_I_smul_range_and_adjoint_range hH hL
@@ -2797,9 +2808,10 @@ theorem sortedSingularValues_mul_le_left {m n p : Type*} [Fintype m] [Fintype n]
 open scoped Matrix.Norms.L2Operator in
 /-- The analogous right multiplication bound for ordered singular values. -/
 theorem sortedSingularValues_mul_le_right {m n p : Type*} [Fintype m] [Fintype n] [Fintype p]
-    [DecidableEq m] [DecidableEq n] [DecidableEq p]
+    [DecidableEq n] [DecidableEq p]
     (A : Matrix m n ℂ) (R : Matrix n p ℂ) (i : ℕ) :
     (A * R).sortedSingularValues i ≤ A.sortedSingularValues i * ‖R‖ := by
+  classical
   have h := sortedSingularValues_mul_le_left Rᴴ Aᴴ i
   rw [← conjTranspose_mul, sortedSingularValues_conjTranspose, sortedSingularValues_conjTranspose,
     l2_opNorm_conjTranspose, mul_comm ‖R‖] at h
@@ -2836,9 +2848,10 @@ open scoped Matrix.Norms.L2Operator in
 theorem matrixGaugeValue_mul_le_right {d : ℕ} (φ : Seminorm ℝ (Fin d → ℝ))
     (hφ : ∀ x, φ (fun i => |x i|) = φ x)
     {m n p : Type*} [Fintype m] [Fintype n] [Fintype p]
-    [DecidableEq m] [DecidableEq n] [DecidableEq p]
+    [DecidableEq n] [DecidableEq p]
     (A : Matrix m n ℂ) (R : Matrix n p ℂ) :
     matrixGaugeValue φ (A * R) ≤ matrixGaugeValue φ A * ‖R‖ := by
+  classical
   have h := matrixGaugeValue_mul_le_left φ hφ Rᴴ Aᴴ
   rw [← conjTranspose_mul, matrixGaugeValue_conjTranspose, matrixGaugeValue_conjTranspose,
     l2_opNorm_conjTranspose, mul_comm ‖R‖] at h
@@ -2848,8 +2861,9 @@ theorem matrixGaugeValue_mul_le_right {d : ℕ} (φ : Seminorm ℝ (Fin d → �
 open scoped Matrix.Norms.Frobenius in
 /-- Each finite singular-value vector is continuous in the matrix entries. -/
 theorem continuous_singularValueVector (d : ℕ) {m n : Type*} [Fintype m] [Fintype n]
-    [DecidableEq m] [DecidableEq n] :
+    [DecidableEq n] :
     Continuous (singularValueVector d : Matrix m n ℂ → Fin d → ℝ) := by
+  classical
   apply continuous_pi
   intro i
   apply (LipschitzWith.of_dist_le_mul (K := 1) (f := fun A : Matrix m n ℂ =>
@@ -2862,7 +2876,7 @@ theorem continuous_singularValueVector (d : ℕ) {m n : Type*} [Fintype m] [Fint
 /-- Equation (102) preserves the first three gauge axioms, with no
 symmetry or subadditivity requirement on the scalar function. -/
 theorem exercise_6_62_positiveHomogeneous {m n : Type*} [Fintype m] [Fintype n]
-    [DecidableEq m] [DecidableEq n]
+    [DecidableEq n]
     (φ : (Fin (min (Fintype.card m) (Fintype.card n)) → ℝ) → ℝ)
     (hC : Continuous φ) (hN : ∀ x, 0 ≤ φ x) (hZ : ∀ x, φ x = 0 → x = 0)
     (hH : ∀ (t : ℝ) x, 0 ≤ t → φ (t • x) = t * φ x) :
@@ -2871,6 +2885,7 @@ theorem exercise_6_62_positiveHomogeneous {m n : Type*} [Fintype m] [Fintype n]
       (∀ A : Matrix m n ℂ, matrixGaugeValue φ A = 0 → A = 0) ∧
       (∀ (t : ℝ) (A : Matrix m n ℂ), 0 ≤ t →
         matrixGaugeValue φ ((t : ℂ) • A) = t * matrixGaugeValue φ A) := by
+  classical
   refine ⟨hC.comp (continuous_singularValueVector _), fun A => hN _, ?_, ?_⟩
   · intro A hA
     have hσ := hZ _ hA
@@ -3186,7 +3201,8 @@ private theorem gaugeDiagonal_perm_invariant {m n d : ℕ} (hm : d ≤ m) (hn : 
   have he : pₘ.permMatrix ℂ * (gaugeDiagonal x : Matrix (Fin m) (Fin n) ℂ) *
       (pₙ⁻¹).permMatrix ℂ =
       gaugeDiagonal (x ∘ p) := by
-    rw [PEquiv.toMatrix_toPEquiv_mul, PEquiv.mul_toMatrix_toPEquiv, Equiv.Perm.inv_def, Equiv.symm_symm,
+    rw [PEquiv.toMatrix_toPEquiv_mul, PEquiv.mul_toMatrix_toPEquiv, Equiv.Perm.inv_def,
+      Equiv.symm_symm,
       submatrix_submatrix, Function.comp_id, Function.id_comp]
     exact gaugeDiagonal_liftPerm hm hn p x
   rw [← he]
@@ -3478,7 +3494,8 @@ private theorem sum_abs_reflect {N d : ℕ} (hd : 2 * d ≤ N)
     rcases lt_or_ge i d with hi' | hi'
     · rw [h0 (N - 1 - i) (by omega), sub_zero, abs_zero, add_zero]
     · rw [h0 _ hi', zero_sub, abs_neg, abs_zero, zero_add]
-  rw [Finset.sum_congr rfl hexp, Finset.sum_add_distrib, Finset.sum_range_reflect (fun i => |f i|) N]
+  rw [Finset.sum_congr rfl hexp, Finset.sum_add_distrib,
+    Finset.sum_range_reflect (fun i => |f i|) N]
   have hsplit : ∑ i ∈ Finset.range N, |f i| = ∑ i ∈ Finset.range d, |f i| := by
     refine (Finset.sum_subset (Finset.range_subset_range.mpr (by omega)) fun i _ hi => ?_).symm
     rw [h0 i (by simpa using hi), abs_zero]
@@ -3488,10 +3505,11 @@ private theorem sum_abs_reflect {N d : ℕ} (hd : 2 * d ≤ N)
 /-- The sum of the absolute changes in all ordered singular values is
 bounded by the sum of the singular values of the perturbation. -/
 theorem sum_abs_sortedSingularValues_sub_le {m n : Type*}
-    [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] (A B : Matrix m n ℂ) :
+    [Fintype m] [Fintype n] [DecidableEq n] (A B : Matrix m n ℂ) :
     (∑ i ∈ Finset.range (min (Fintype.card m) (Fintype.card n)),
       |A.sortedSingularValues i - B.sortedSingularValues i|) ≤
     ∑ i ∈ Finset.range (min (Fintype.card m) (Fintype.card n)), (A - B).sortedSingularValues i := by
+  classical
   let d := min (Fintype.card m) (Fintype.card n)
   let N := Fintype.card (n ⊕ m)
   have hd : 2 * d ≤ N := by dsimp [d, N]; rw [Fintype.card_sum]; omega
@@ -3528,7 +3546,8 @@ private theorem svd_unitary_mul_rectDiagonal {m n : ℕ}
     {U : Matrix (Fin m) (Fin m) ℂ} {V : Matrix (Fin n) (Fin n) ℂ}
     (hU : U ∈ unitaryGroup (Fin m) ℂ) (hV : V ∈ unitaryGroup (Fin n) ℂ)
     {s : ℕ → ℝ} (hs : Antitone s) (hn : ∀ i, 0 ≤ s i) :
-    Matrix.IsSVD (U * (rectDiagonal (fun i => (s i : ℂ)) : Matrix (Fin m) (Fin n) ℂ) * Vᴴ) U s V := by
+    Matrix.IsSVD (U * (rectDiagonal (fun i => (s i : ℂ)) : Matrix (Fin m) (Fin n) ℂ) *
+      Vᴴ) U s V := by
   refine ⟨⟨hU, hV, ?_⟩, hs, hn⟩
   set D : Matrix (Fin m) (Fin n) ℂ := rectDiagonal fun i => (s i : ℂ)
   change Uᴴ * (U * D * Vᴴ) * V = D
@@ -3548,8 +3567,10 @@ private theorem singularValueVector_abs_diff_subset_le {m n : ℕ}
   let small (i : ℕ) := min (s i) t
   let large (i : ℕ) := max (s i - t) 0
   obtain ⟨U, V, hE⟩ := theorem_6_2 E
-  let F : Matrix (Fin m) (Fin n) ℂ := U * (rectDiagonal (fun i => (small i : ℂ)) : Matrix (Fin m) (Fin n) ℂ) * Vᴴ
-  let G : Matrix (Fin m) (Fin n) ℂ := U * (rectDiagonal (fun i => (large i : ℂ)) : Matrix (Fin m) (Fin n) ℂ) * Vᴴ
+  let F : Matrix (Fin m) (Fin n) ℂ :=
+    U * (rectDiagonal (fun i => (small i : ℂ)) : Matrix (Fin m) (Fin n) ℂ) * Vᴴ
+  let G : Matrix (Fin m) (Fin n) ℂ :=
+    U * (rectDiagonal (fun i => (large i : ℂ)) : Matrix (Fin m) (Fin n) ℂ) * Vᴴ
   let C := B + F
   have ht : 0 ≤ t := E.sortedSingularValues_nonneg _
   have hFa : Antitone small := fun _ _ hij =>
@@ -3704,7 +3725,8 @@ private theorem leading_columns_mul_conjTranspose {m n k : ℕ}
     (U : Matrix (Fin m) (Fin m) ℂ) (V : Matrix (Fin n) (Fin n) ℂ)
     (hm : k ≤ m) (hn : k ≤ n) :
     U.submatrix id (Fin.castLE hm) * (V.submatrix id (Fin.castLE hn))ᴴ =
-      U * (rectDiagonal (fun i => if i < k then (1 : ℂ) else 0) : Matrix (Fin m) (Fin n) ℂ) * Vᴴ := by
+      U * (rectDiagonal (fun i => if i < k then (1 : ℂ) else 0) : Matrix (Fin m) (Fin n) ℂ) *
+      Vᴴ := by
   have h := Matrix.svdTruncation_eq_sum U (fun _ => (1 : ℝ)) V hm hn
   simp only [svdTruncation, RCLike.ofReal_one, one_smul, star_eq_conjTranspose] at h
   rw [h]
@@ -3770,7 +3792,8 @@ theorem exercise_6_55 {m n : ℕ}
         hσ _ hjm j.isLt]
     · simp [rectDiagonal_apply, hij]
   have hsumSVD : Matrix.IsSVD (A + E) U y V :=
-    ⟨⟨hA.1.mem_unitaryGroup_left, hV, hy⟩, A.sortedSingularValues_antitone.add W.sortedSingularValues_antitone,
+    ⟨⟨hA.1.mem_unitaryGroup_left, hV, hy⟩,
+      A.sortedSingularValues_antitone.add W.sortedSingularValues_antitone,
       fun i => add_nonneg (A.sortedSingularValues_nonneg i) (W.sortedSingularValues_nonneg i)⟩
   have hyvec : singularValueVector (min m n) (A + E) =
       singularValueVector (min m n) A + singularValueVector (min m n) W := by
@@ -3825,7 +3848,8 @@ theorem exercise_6_55_square {n : ℕ}
   obtain ⟨P, Q, hS⟩ := theorem_6_2 A
   have hW₀ : IsPartialIsometry W := (isPartialIsometry_iff_reflexive W).mpr (by
     rw [Matrix.mul_assoc, conjTranspose_mul_self_of_mem_unitaryGroup hW, Matrix.mul_one])
-  have hRank : W.rank = n := (rank_of_isUnit W (isUnit_of_mem_unitaryGroup hW)).trans (Fintype.card_fin n)
+  have hRank : W.rank = n :=
+    (rank_of_isUnit W (isUnit_of_mem_unitaryGroup hW)).trans (Fintype.card_fin n)
   have hP (X : Matrix (Fin n) (Fin n) ℂ) :
       X.submatrix id (Fin.castLE (show n ≤ n from le_rfl)) = X := by
     ext i j

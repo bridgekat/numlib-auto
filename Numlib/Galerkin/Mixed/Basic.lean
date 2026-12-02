@@ -315,7 +315,8 @@ theorem existsUnique_stabilized_quadraticGalerkin_withLinearPart
     have hh : ⇑(L + (B x₀ + B.flip x₀)) =
         (S.symm : Dual[X] →L[ℝ] X) ∘ (D + (N x₀ + N.flip x₀)) := by
       funext z
-      simp only [Function.comp_apply, add_apply, ContinuousLinearMap.flip_apply, hLapply, hBapply, map_add]
+      simp only [Function.comp_apply, add_apply, ContinuousLinearMap.flip_apply, hLapply, hBapply,
+        map_add]
       rfl
     rw [hh]
     exact hK.clm_comp (S.symm : Dual[X] →L[ℝ] X)

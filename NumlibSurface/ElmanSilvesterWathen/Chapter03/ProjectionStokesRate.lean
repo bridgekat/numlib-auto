@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionLinearRate
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionPressureApproximation
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: First-order convergence of the enclosed pressure-projected method
+# Elman, Silvester and Wathen, Chapter 3: Convergence of the enclosed pressure-projected method
 
 This module accompanies Chapter 3 of [elman2014finite]. The approximation and consistency part of
 Theorem 3.14 for an enclosed fitted family with uniform stability and componentwise approximation

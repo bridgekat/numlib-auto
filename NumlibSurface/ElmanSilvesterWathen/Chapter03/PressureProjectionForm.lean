@@ -85,7 +85,8 @@ theorem stokesRectanglePressureProjectionForm_eq_integrals (p q : P) :
   unfold stokesPressureProjectionStabilization
   refine Finset.sum_congr rfl fun j _ => ?_
   have hmean (u : P) : stokesCellPressureMean μ[T j] u = stokesRectanglePressureMean M j u := by
-    rw [stokesCellPressureMean, stokesRectanglePressureMean_apply, poissonRectangle_measureReal_cell]
+    rw [stokesCellPressureMean, stokesRectanglePressureMean_apply,
+      poissonRectangle_measureReal_cell]
   have hae (u : P) :
       (stokesRectanglePressureFluctuation M u : V → ℝ) =ᵐ[μ[T j]]
         (fun x => u x - stokesCellPressureMean μ[T j] u) := by

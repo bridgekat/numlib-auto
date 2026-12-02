@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section01
 
 /-!
-# Elman, Silvester and Wathen, Chapter 8: Zero mean pressure on the physical backward-facing-step outlet
+# Elman, Silvester and Wathen, Chapter 8: Zero mean pressure on the backward-facing-step outlet
 
 This module accompanies Chapter 8 of [elman2014finite]. A steady solution with a $C^1$ velocity
 extension near the closed outlet has zero mean pressure on the physical arclength of that outlet.

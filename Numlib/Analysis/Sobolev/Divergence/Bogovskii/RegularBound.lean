@@ -101,7 +101,6 @@ local notation "V₂" => EuclideanSpace ℝ (Fin 2)
 /-- For a smooth compactly supported radial weight, the derivative component of the radial lift is
 bounded in restricted $L^2$ by the input's restricted $L^2$ norm, with a constant depending on
 the bounded measurable support and direction. -/
-@[inherit_doc exists_bogovskiiRadial_regular_fderiv_apply_eLpNorm_le]
 theorem exists_bogovskiiPlanarRadial_regular_fderiv_apply_eLpNorm_le {g : V₂ → ℝ}
     (hg : ContDiff ℝ 1 g) (hgc : HasCompactSupport g) {s : Set V₂} (hs : MeasurableSet s)
     {R : ℝ} (hR : 0 ≤ R) (hbounded : s ⊆ Metric.closedBall 0 R) (a : V₂) (j : Fin 2) :

@@ -43,7 +43,8 @@ theorem poissonRectangleDirichletSides_essential_eq_triangular :
   · intro hx
     obtain ⟨e, he, hx⟩ := Set.mem_iUnion₂.mp hx
     have heB : poissonRectangleIsBoundarySide M R e := by
-      simpa only [poissonRectangleDirichletSides, Finset.mem_filter, Finset.mem_univ, true_and] using he
+      simpa only [poissonRectangleDirichletSides, Finset.mem_filter, Finset.mem_univ, true_and]
+        using he
     let t := (R.side e).val
     have ht : t ∈ M.triangulation.boundaryEdges := M.triangulation.mem_boundaryEdges.mpr heB
     refine Set.mem_iUnion₂.mpr ⟨t, ht, ?_⟩

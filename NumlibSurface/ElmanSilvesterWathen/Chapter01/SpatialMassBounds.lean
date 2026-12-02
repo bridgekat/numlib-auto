@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickMass
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.TetrahedralMass
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Uniform mass bounds on three-dimensional finite element families
+# Elman, Silvester and Wathen, Chapter 1: Uniform mass bounds on three-dimensional elements
 
 This module accompanies Chapter 1 of [elman2014finite]. An upper mesh diameter and a common
 inscribed diameter fraction.

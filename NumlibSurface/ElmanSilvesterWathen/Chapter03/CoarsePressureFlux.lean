@@ -44,9 +44,10 @@ theorem stokesPressureForm_rectanglePZeroExpansion (p : I → ℝ) (u : U) :
   simp only [one_mul]
   rfl
 
+omit [Fintype J] in
 /-- A velocity transfer preserving total weak divergence on each
 macroelement preserves the pressure coupling against all coarse constants. -/
-theorem stokesRectangle_coarsePressure_pairing_eq_of_divergence_preserving
+theorem stokesRectangle_coarsePressure_pairing_eq_of_divergence_preserving [Finite J]
     {u v : U} (h : ∀ j,
       (∑ i ∈ stokesRectangleMacroelementCells A j,
         ∫ x in ((M.cells i).cell : Set V), stokesDivergence Ω u x) =
@@ -54,6 +55,7 @@ theorem stokesRectangle_coarsePressure_pairing_eq_of_divergence_preserving
         ∫ x in ((M.cells i).cell : Set V), stokesDivergence Ω v x)
     {p : P} (hp : p ∈ stokesRectangleMacroelementPressureSpace A) :
     stokesPressureForm Ω p u = stokesPressureForm Ω p v := by
+  let _ := Fintype.ofFinite J
   obtain ⟨c, rfl⟩ := hp
   have hexp (w : U) :
       stokesPressureForm Ω (stokesRectanglePZeroExpansion M (c ∘ A.owner)) w =

@@ -31,7 +31,8 @@ local notation "Pairs" => (stokesRectangleOrientedMacroelementPairs A)
 local notation "Sides" => stokesRectangleMacroelementPairSides
 
 set_option maxHeartbeats 2500000 in
--- Each coefficient has a side sum, and the patches and oriented interfaces have independent overlaps.
+-- Each coefficient has a side sum, and the patches and oriented interfaces have independent
+-- overlaps.
 /-- The squared normal correction coefficients are bounded by the
 total squared fine-cell derivative bounds with a constant depending
 only on the aspect cap. -/
@@ -81,11 +82,13 @@ theorem stokesRectangleAveraging_coefficients_energy_le
   change (∑ p : Pairs, coef p ^ 2) ≤ (256 * K ^ 2) * ∑ i, G i ^ 2
   have htotal : (∑ p : Pairs, ∑ e ∈ F p, P e.1) ≤ 64 * ∑ i, G i ^ 2 := by
     calc
-      _ ≤ ∑ e : I × Fin 4, P e.1 := stokesRectangleOrientedMacroelementPairs_sum_le A _ (fun e => hP e.1)
+      _ ≤ ∑ e : I × Fin 4, P e.1 :=
+        stokesRectangleOrientedMacroelementPairs_sum_le A _ (fun e => hP e.1)
       _ = 4 * ∑ i, P i := by
         rw [Fintype.sum_prod_type' (fun i (_ : Fin 4) => P i), Finset.mul_sum]
         refine Finset.sum_congr rfl fun i _ => ?_
-        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat]
+        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+          Nat.cast_ofNat]
       _ ≤ 4 * (16 * ∑ i, G i ^ 2) := mul_le_mul_of_nonneg_left
         (poissonRectangle_vertexPatch_energy_sum_le M _ (fun _ => sq_nonneg _)) (by norm_num)
       _ = _ := by ring

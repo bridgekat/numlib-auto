@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleSquareTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.BoundaryLayerCompatibility
 
 /-!
-# Elman, Silvester and Wathen, Chapter 6: The physical weak solution of the characteristic boundary layer example
+# Elman, Silvester and Wathen, Chapter 6: Weak solution of the characteristic boundary layer example
 
 This module accompanies Chapter 6 of [elman2014finite]. The top is natural. The essential part
 carries the inflow and both side profiles.

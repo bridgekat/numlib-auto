@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.LocallyWeightedPressureTest
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionStokesStability
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Enclosed fitted projection stability with variable cell sizes
+# Elman, Silvester and Wathen, Chapter 3: Projection stability with variable cell sizes
 
 The continuous pressure test and the centered polynomial inverse estimate use the same locally
 weighted gradient. Their combination gives the generalized inf-sup bound for (3.135) of

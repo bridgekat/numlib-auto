@@ -154,7 +154,8 @@ theorem rectangle_integral_norm_le {a b c d : ℝ} (hab : a ≤ b) (hcd : c ≤ 
   let S := Ioo a b ×ˢ Ioo c d
   let μ := (volume : Measure (ℝ × ℝ)).restrict S
   have hb : Bornology.IsBounded S :=
-    (isCompact_Icc.prod isCompact_Icc).isBounded.subset (prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self)
+    (isCompact_Icc.prod isCompact_Icc).isBounded.subset
+      (prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self)
   have : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr hb.measure_lt_top.ne
   have hmem : MemLp D (ENNReal.ofReal 2) μ :=
     hD.memLp_restrict_of_isCompact_closure hb.isCompact_closure
@@ -362,7 +363,8 @@ theorem euclideanRectangle_verticalSide_mean_le {a b c d e : ℝ}
   rw [integral_verticalEdge_eq hcd hf.continuous, euclideanRectangle_integral_prod_swap f,
     euclideanRectangle_integral_prod_swap
       (fun p => (fderiv ℝ f p (EuclideanSpace.single 0 1)) ^ 2)]
-  simpa only [mul_comm (d - c) (b - a)] using rectangle_side_mean_sub_volume_mean_le hcd hab he hF hD hd
+  simpa only [mul_comm (d - c) (b - a)]
+    using rectangle_side_mean_sub_volume_mean_le hcd hab he hF hD hd
 
 private theorem normal_width_div_sqrt_area {l w : ℝ} (hl : 0 < l) (hw : 0 < w) :
     w / Real.sqrt (l * w) = Real.sqrt (w / l) := by
@@ -511,7 +513,8 @@ theorem poissonRectangle_cellMean_le_of_sideChain {Ω : Opens V} {I : Type*}
   rw [Finset.mul_sum]
   change dist (poissonRectangleCellMean (M.cells (cells 0)) f)
     (poissonRectangleCellMean (M.cells (cells m)) f) ≤ _
-  refine dist_le_range_sum_of_dist_le (f := fun k => poissonRectangleCellMean (M.cells (cells k)) f) m ?_
+  refine dist_le_range_sum_of_dist_le (f :=
+    fun k => poissonRectangleCellMean (M.cells (cells k)) f) m ?_
   intro k hk
   obtain ⟨e, he, hleft, hright⟩ := hpath k hk
   rw [hleft, hright, dist_eq_norm, mul_add]
@@ -533,7 +536,8 @@ theorem euclideanRectangle_integral_verticalDerivative {a b c d : ℝ}
   rw [euclideanRectangle_integral_iterated _ hD, integral_horizontalEdge_eq hab hf.continuous,
     integral_horizontalEdge_eq hab hf.continuous]
   have hInt (y : ℝ) : IntegrableOn (fun x => f (WithLp.toLp 2 ![x, y])) (Ioo a b) :=
-    ((hf.continuous.comp (continuous_toLp₂ continuous_id continuous_const)).continuousOn.integrableOn_compact
+    ((hf.continuous.comp
+      (continuous_toLp₂ continuous_id continuous_const)).continuousOn.integrableOn_compact
       isCompact_Icc).mono_set Ioo_subset_Icc_self
   rw [← integral_sub (hInt d) (hInt c)]
   apply integral_congr_ae
@@ -562,7 +566,8 @@ theorem euclideanRectangle_integral_horizontalDerivative {a b c d : ℝ}
   rw [euclideanRectangle_integral_prod_swap D, rectangle_integral_iterated _ h,
     integral_verticalEdge_eq hcd hf.continuous, integral_verticalEdge_eq hcd hf.continuous]
   have hInt (x : ℝ) : IntegrableOn (fun y => f (WithLp.toLp 2 ![x, y])) (Ioo c d) :=
-    ((hf.continuous.comp (continuous_toLp₂ continuous_const continuous_id)).continuousOn.integrableOn_compact
+    ((hf.continuous.comp
+      (continuous_toLp₂ continuous_const continuous_id)).continuousOn.integrableOn_compact
       isCompact_Icc).mono_set Ioo_subset_Icc_self
   rw [← integral_sub (hInt b) (hInt a)]
   apply integral_congr_ae

@@ -102,7 +102,8 @@ def perturbationEnergy (e : StokesVelocity Ω) : ℝ := ‖velocityToL2 Ω e‖ 
 
 /-- **Equation (8.23)** of [elman2014finite]. Testing with the perturbation
 eliminates the pressure by the full continuity equation. -/
-theorem equation_8_23 {ν R : ℝ} {u e : StokesVelocity Ω} {aₜ : Fin n → StokesPressure Ω} {r : StokesPressure Ω}
+theorem equation_8_23 {ν R : ℝ} {u e : StokesVelocity Ω} {aₜ : Fin n → StokesPressure Ω} {r :
+    StokesPressure Ω}
     {F : StokesVelocity Ω →L[ℝ] ℝ} (h : IsNavierStokesPerturbationForLoad Ω E traceD ν R u e aₜ r F)
       :
     m aₜ e + R * D u e e + ν * a e e = F e := by
@@ -146,7 +147,8 @@ theorem perturbationEnergy_derivative_forLoad
   linarith only [he]
 
 /-- **Equation (8.25)** of [elman2014finite], for common physical forcing. -/
-theorem equation_8_25 {ν : ℝ} {u : StokesVelocity Ω} {e : ℝ → StokesVelocity Ω} {aₜ : Fin n → StokesPressure Ω}
+theorem equation_8_25 {ν : ℝ} {u : StokesVelocity Ω} {e : ℝ → StokesVelocity Ω} {aₜ :
+    Fin n → StokesPressure Ω}
     {r : StokesPressure Ω} {t : ℝ} (h : IsNavierStokesPerturbation Ω E traceD ν u (e t) aₜ r)
     (hderiv : ∀ i, HasDerivAt (fun s => velocityL2Component Ω i (e s)) (aₜ i) t)
     (hbase : c u (e t) (e t) = 0) (hself : c (e t) (e t) (e t) = 0)
@@ -158,7 +160,8 @@ theorem equation_8_25 {ν : ℝ} {u : StokesVelocity Ω} {e : ℝ → StokesVelo
 
 /-- **Equation (8.26)** of [elman2014finite], expressed in nondimensional
 variables. Diffusion has unit coefficient and convection has coefficient $R$. -/
-theorem equation_8_26 {R : ℝ} {u : StokesVelocity Ω} {e : ℝ → StokesVelocity Ω} {aₜ : Fin n → StokesPressure Ω}
+theorem equation_8_26 {R : ℝ} {u : StokesVelocity Ω} {e : ℝ → StokesVelocity Ω} {aₜ :
+    Fin n → StokesPressure Ω}
     {r : StokesPressure Ω} {t : ℝ} (h : IsNavierStokesPerturbationForLoad Ω E traceD 1 R u (e t) aₜ
       r 0)
     (hderiv : ∀ i, HasDerivAt (fun s => velocityL2Component Ω i (e s)) (aₜ i) t)
@@ -311,7 +314,8 @@ theorem velocityToL2_injective : Function.Injective (velocityToL2 Ω) := by
   exact congrArg (fun v : VelocityL2 Ω => v i) h
 
 /-- A zero energy difference implies equality of the Sobolev velocities. -/
-theorem perturbationEnergy_eq_zero_iff (v : StokesVelocity Ω) : perturbationEnergy Ω v = 0 ↔ v = 0 := by
+theorem perturbationEnergy_eq_zero_iff (v : StokesVelocity Ω) : perturbationEnergy Ω v = 0 ↔
+    v = 0 := by
   rw [perturbationEnergy, pow_eq_zero_iff (by decide : (2 : ℕ) ≠ 0), norm_eq_zero, ← map_zero
     (velocityToL2 Ω), (velocityToL2_injective Ω).eq_iff]
 
@@ -425,7 +429,8 @@ private theorem perturbationLoad_add (x y : Fin n → StokesPressure Ω) : m (x 
 
 /-- A time-dependent solenoidal lift leaves homogeneous trace and contributes
 its acceleration, diffusion and self-convection to the residual load. -/
-def navierStokesLiftResidual (ν : ℝ) (ℓ : StokesVelocity Ω →L[ℝ] ℝ) (l : StokesVelocity Ω) (aₗ : Fin n → StokesPressure Ω) :
+def navierStokesLiftResidual (ν : ℝ) (ℓ : StokesVelocity Ω →L[ℝ] ℝ) (l : StokesVelocity Ω) (aₗ :
+    Fin n → StokesPressure Ω) :
     StokesVelocity Ω →L[ℝ] ℝ :=
   ℓ - m aₗ - ν • a l - c l l
 

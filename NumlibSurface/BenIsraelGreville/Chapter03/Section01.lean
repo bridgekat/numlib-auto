@@ -166,7 +166,10 @@ theorem exercise_3_4 (ε : ℝ) (hε : ε ≠ 0) (round : ℝ → ℝ)
   · rintro ⟨x, hx⟩
     have h0 := congrFun hx (0 : Fin 2)
     have h1 := congrFun hx (1 : Fin 2)
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_succ] at h0 h1
+    simp only [Matrix.mulVec, dotProduct, Fin.isValue, of_apply, cons_val', cons_val_fin_one,
+      cons_val_zero, Fin.sum_univ_succ, one_mul, Finset.univ_unique, Fin.default_eq_zero,
+      cons_val_succ, Finset.sum_singleton, Fin.succ_zero_eq_one, transpose_apply, mul_zero,
+      mul_one, Finset.sum_const_zero, add_zero, zero_add, cons_val_one] at h0 h1
     exact hε (h0.symm.trans h1)
   · funext i
     fin_cases i <;> norm_num [G, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
@@ -176,12 +179,13 @@ theorem exercise_3_4 (ε : ℝ) (hε : ε ≠ 0) (round : ℝ → ℝ)
     have hv : toEuclideanLin A (WithLp.toLp 2 ![1, -1]) = 0 :=
       norm_eq_zero.mp (le_antisymm he (norm_nonneg _))
     have hh := congrArg (fun x : EuclideanSpace ℝ (Fin 3) => x (1 : Fin 3)) hv
-    exact hε (by simpa [A, toEuclideanLin_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two] using hh)
+    exact hε (by simpa [A, toEuclideanLin_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+      using hh)
 
 /-- **Exercise 5**, Equations (12)–(13), of [benIsrael2003generalized],
 Chapter 3. The invertible upper block reduces the stacked normal equation
 to the equation with Gram matrix I+SᴴS. -/
-theorem exercise_3_5 {p : Type*} [Fintype p] [DecidableEq p]
+theorem exercise_3_5 {p : Type*} [Fintype p]
     (A₁ : Matrix n n ℂ) (A₂ : Matrix p n ℂ) (hA₁ : IsUnit A₁)
     (b₁ : n → ℂ) (b₂ : p → ℂ) (x : n → ℂ) :
     let A := fromRows A₁ A₂
@@ -189,6 +193,7 @@ theorem exercise_3_5 {p : Type*} [Fintype p] [DecidableEq p]
     A = fromRows (1 : Matrix n n ℂ) S * A₁ ∧
     (leastSquaresSolution A (WithLp.toLp 2 (Sum.elim b₁ b₂)) (WithLp.toLp 2 x) ↔
       (1 + Sᴴ * S) *ᵥ (A₁ *ᵥ x) = b₁ + Sᴴ *ᵥ b₂) := by
+  classical
   let S := A₂ * A₁⁻¹
   let A := fromRows A₁ A₂
   let E := fromRows (1 : Matrix n n ℂ) S
@@ -221,7 +226,7 @@ theorem exercise_3_5 {p : Type*} [Fintype p] [DecidableEq p]
 /-- The reduced equation from **Exercise 5** gives the solution of the
 top block exactly when the lower discrepancy is orthogonal to the
 columns of S. Consistency of the entire stack implies this condition. -/
-theorem exercise_3_5_reduction {p : Type*} [Fintype p] [DecidableEq p]
+theorem exercise_3_5_reduction {p : Type*} [Fintype p]
     (S : Matrix p n ℂ) (b₁ : n → ℂ) (b₂ : p → ℂ) :
     ((1 + Sᴴ * S) *ᵥ b₁ = b₁ + Sᴴ *ᵥ b₂ ↔ Sᴴ *ᵥ (b₂ - S *ᵥ b₁) = 0) ∧
       (S *ᵥ b₁ = b₂ → Sᴴ *ᵥ (b₂ - S *ᵥ b₁) = 0) := by
@@ -260,6 +265,7 @@ section SeveralRightHandSides
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
+omit [DecidableEq ι] in
 /-- **Exercise 9**, Equations (15)–(16), of [benIsrael2003generalized],
 Chapter 3. Summing squared residuals is least squares for the stacked
 matrix, and its normal equation is the sum of the individual equations. -/
@@ -267,6 +273,7 @@ theorem exercise_3_9 (A : ι → Matrix m n ℂ) (b : ι → EuclideanSpace ℂ 
     (x : EuclideanSpace ℂ n) :
     IsMinOn (fun z : EuclideanSpace ℂ n => ∑ i, ‖toEuclideanLin (A i) z - b i‖ ^ 2) Set.univ x ↔
       toEuclideanLin (∑ i, (A i)ᴴ * A i) x = ∑ i, toEuclideanLin (A i)ᴴ (b i) := by
+  classical
   let S : Matrix (ι × m) n ℂ := fun i j => A i.1 i.2 j
   let c : EuclideanSpace ℂ (ι × m) := WithLp.toLp 2 fun i => b i.1 i.2
   have hrs (z : EuclideanSpace ℂ n) :
@@ -293,12 +300,14 @@ theorem exercise_3_9 (A : ι → Matrix m n ℂ) (b : ι → EuclideanSpace ℂ 
     ∀ y, ‖toEuclideanLin S x - c‖ ≤ ‖toEuclideanLin S y - c‖
   simp only [← hrs, sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)]
 
+omit [DecidableEq m] [DecidableEq ι] in
 /-- **Exercise 8** of [benIsrael2003generalized], Chapter 3.
 Several observations for one matrix are equivalent to fitting their mean. -/
 theorem exercise_3_8 [Nonempty ι] (A : Matrix m n ℂ) (b : ι → EuclideanSpace ℂ m)
     (x : EuclideanSpace ℂ n) :
     IsMinOn (fun z : EuclideanSpace ℂ n => ∑ i, ‖toEuclideanLin A z - b i‖ ^ 2) Set.univ x ↔
       leastSquaresSolution A ((Fintype.card ι : ℂ)⁻¹ • ∑ i, b i) x := by
+  classical
   let c : ℂ := Fintype.card ι
   have hc : c ≠ 0 := Nat.cast_ne_zero.mpr (Fintype.card_ne_zero)
   rw [exercise_3_9 (fun _ : ι => A) b, exercise_3_1]

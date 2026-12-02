@@ -7,7 +7,7 @@ import Numlib.Analysis.Sobolev.Embedding.Domain
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Failure of a uniform mixed Poincaré constant on the smooth unit disk
+# Elman, Silvester and Wathen, Chapter 1: Failure of a uniform mixed Poincaré constant on the disk
 
 This module accompanies Chapter 1 of [elman2014finite]. The smooth unit disk used to test the
 mixed-boundary constant.

@@ -338,7 +338,8 @@ theorem exercise_13_damped_taylor_matched (σ ε : ℝ) (hσ : σ ≠ 0) :
     (σ + ε) / ((σ + ε) ^ 2 + σ ^ 2) =
       1 / (2 * σ) - ε ^ 2 / (4 * σ ^ 3) +
         ε ^ 3 * (2 * σ + ε) / (4 * σ ^ 3 * ((σ + ε) ^ 2 + σ ^ 2)) := by
-  have he : (σ + ε) ^ 2 + σ ^ 2 ≠ 0 := (add_pos_of_nonneg_of_pos (sq_nonneg _) (sq_pos_of_ne_zero hσ)).ne'
+  have he : (σ + ε) ^ 2 + σ ^ 2 ≠ 0 :=
+    (add_pos_of_nonneg_of_pos (sq_nonneg _) (sq_pos_of_ne_zero hσ)).ne'
   field_simp
   ring
 
@@ -425,7 +426,7 @@ private theorem submatrix_rectDiagonal_split {m n r : ℕ} (hm : r ≤ m) (hn : 
       Nat.add_left_cancel_iff]
 
 private theorem submatrix_equiv_normal {m k : Type*} [Fintype m] [Fintype k]
-    [DecidableEq m] [DecidableEq k] (e : k ≃ m) {X : Matrix m m ℂ} (hX : IsStarNormal X) :
+    (e : k ≃ m) {X : Matrix m m ℂ} (hX : IsStarNormal X) :
     IsStarNormal (X.submatrix e e) := by
   refine ⟨?_⟩
   have he : Xᴴ * X = X * Xᴴ := hX.star_comm_self.eq
@@ -522,7 +523,7 @@ private theorem support_blocks_of_gram_intertwining {r m n : ℕ} (s : Fin r →
   rw [hs', mul_comm]
 
 private theorem normal_first_block {r m : Type*} [Fintype r] [Fintype m]
-    [DecidableEq r] [DecidableEq m] {X : Matrix r r ℂ} :
+    {X : Matrix r r ℂ} :
     IsStarNormal (fromBlocks X 0 0 (0 : Matrix m m ℂ)) → IsStarNormal X := by
   intro h
   have he : (fromBlocks X 0 0 (0 : Matrix m m ℂ))ᴴ * fromBlocks X 0 0 (0 : Matrix m m ℂ) =
@@ -791,11 +792,13 @@ theorem exercise_15 {m n : ℕ} (A B : Matrix (Fin m) (Fin n) ℂ) :
     refine ⟨hermitian_of_unitary_coordinate_hermitian hU ?_,
       hermitian_of_unitary_coordinate_hermitian hV ?_⟩
     · rw [h₁]
-      simpa only [Complex.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul, ← Complex.ofReal_zero,
+      simpa only [Complex.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul,
+        ← Complex.ofReal_zero,
         ← apply_ite (fun z : ℝ => (z : ℂ))] using
         real_diagonal_isHermitian (fun i : Fin m => if (i : ℕ) < n then a i * b i else 0)
     · rw [h₂]
-      simpa only [Complex.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul, ← Complex.ofReal_zero,
+      simpa only [Complex.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul,
+        ← Complex.ofReal_zero,
         ← apply_ite (fun z : ℝ => (z : ℂ))] using
         real_diagonal_isHermitian (fun i : Fin n => if (i : ℕ) < m then b i * a i else 0)
   · rintro ⟨h₁, h₂⟩
@@ -803,7 +806,7 @@ theorem exercise_15 {m n : ℕ} (A B : Matrix (Fin m) (Fin n) ℂ) :
     exact ⟨U, hU, V, hV, a, b, hA, hB⟩
 
 private theorem fromBlocks_normal_adjoint {m n : Type*} [Fintype m] [Fintype n]
-    [DecidableEq m] [DecidableEq n] {X : Matrix m m ℂ} {Y : Matrix n n ℂ}
+    {X : Matrix m m ℂ} {Y : Matrix n n ℂ}
     (hX : IsStarNormal X) (hY : IsStarNormal Y) :
     IsStarNormal (fromBlocks Xᴴ 0 0 Yᴴ) := by
   have hXe : Xᴴ * X = X * Xᴴ := hX.star_comm_self.eq
@@ -854,7 +857,7 @@ theorem exercise_17 {m n : ℕ} (A B : Matrix (Fin m) (Fin n) ℂ) :
 end SimultaneousRectangularDiagonalization
 
 /-- In Exercise 16, the two Hermitian product conditions are equivalent to commutation. -/
-theorem exercise_16_products_iff_commute {n : Type*} [Fintype n] [DecidableEq n]
+theorem exercise_16_products_iff_commute {n : Type*} [Fintype n]
     {A B : Matrix n n ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
     ((A * B).IsHermitian ∧ (B * A).IsHermitian) ↔ Commute A B := by
   constructor
@@ -902,9 +905,11 @@ theorem exercise_16 {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n �
     change Uᴴ * A * U = diagonal d at hd
     change Uᴴ * B * U = diagonal e at he
     refine ⟨U, hU, fun i => (d i).re, fun i => (e i).re, ?_, ?_⟩
-    · rw [show (fun i => ((d i).re : ℂ)) = d from funext (hermitian_diagonal_has_real_entries U hA hd)]
+    · rw [show (fun i => ((d i).re : ℂ)) = d
+        from funext (hermitian_diagonal_has_real_entries U hA hd)]
       exact hd
-    · rw [show (fun i => ((e i).re : ℂ)) = e from funext (hermitian_diagonal_has_real_entries U hB he)]
+    · rw [show (fun i => ((e i).re : ℂ)) = e
+        from funext (hermitian_diagonal_has_real_entries U hB he)]
       exact he
 
 /-- **Exercise 18**, Equations (20*) and (22*) of [benIsrael2003generalized].
@@ -1089,7 +1094,8 @@ theorem exercise_14 (S : Matrix r r ℂ) (hS : IsUnit S)
     · rw [(ht B).2, isHermitian_unitary_sandwich_iff hV₁]
   have hT :
       (A.IsInnerInverse W ↔ D.IsInnerInverse H) ∧ (A.IsOuterInverse W ↔ D.IsOuterInverse H) ∧
-        ((A * W).IsHermitian ↔ (D * H).IsHermitian) ∧ ((W * A).IsHermitian ↔ (H * D).IsHermitian) := by
+        ((A * W).IsHermitian ↔ (D * H).IsHermitian) ∧
+        ((W * A).IsHermitian ↔ (H * D).IsHermitian) := by
     have h := transform H
     rwa [← hW] at h
   have hI := (hT.1).trans (block_diagonal_inner_iff S hS H)
@@ -1105,7 +1111,8 @@ theorem exercise_14 (S : Matrix r r ℂ) (hS : IsUnit S)
     exact hh
   · let B := fromBlocks S⁻¹ (0 : Matrix r m ℂ) (0 : Matrix n r ℂ) (0 : Matrix n m ℂ)
     have hi : D.IsInnerInverse B := (block_diagonal_inner_iff S hS B).mpr (by simp [B])
-    have he := block_diagonal_extra_penrose S hS (0 : Matrix r m ℂ) (0 : Matrix n r ℂ) (0 : Matrix n m ℂ)
+    have he := block_diagonal_extra_penrose S hS (0 : Matrix r m ℂ) (0 : Matrix n r ℂ) (0 :
+      Matrix n m ℂ)
     have hB := transform B
     symm
     apply A.pinv_unique
@@ -1281,7 +1288,8 @@ theorem exercise_21_complex {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) (hA : A
       have hb : ∃ j, r ≤ (s j).val := by
         by_contra! hall
         let t : Chapter00.IndexSequence r r :=
-          OrderEmbedding.ofStrictMono (fun j => ⟨(s j).val, hall j⟩) (fun _ _ hlt => s.strictMono hlt)
+          OrderEmbedding.ofStrictMono (fun j => ⟨(s j).val, hall j⟩)
+            (fun _ _ hlt => s.strictMono hlt)
         apply hs
         ext j
         have hj := DFunLike.congr_fun (Chapter00.indexSequence_self_unique t) j
@@ -1443,7 +1451,8 @@ private theorem singularValues_eq_of_kVolume_eq {m n k : ℕ} {A : Matrix (Fin m
       · refine Finset.prod_lt_prod₀ (fun t _ => hpos t) (fun t _ => hterm s t)
           ⟨j, Finset.mem_univ _, ?_⟩
         rw [hj']
-        exact (sq_lt_sq₀ (A.pinv.sortedSingularValues_nonneg _) (G.sortedSingularValues_nonneg _)).mpr hlt
+        exact (sq_lt_sq₀ (A.pinv.sortedSingularValues_nonneg _)
+          (G.sortedSingularValues_nonneg _)).mpr hlt
       · push Not at hpos
         obtain ⟨t, ht⟩ := hpos
         have hz : left s = 0 := Finset.prod_eq_zero (Finset.mem_univ t)
@@ -1582,7 +1591,8 @@ theorem exercise_23 {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (hA : A.rank �
   · rw [Chapter00.compound_mulVec_wedgeCoordinates, exercise_21_real A hA]
     simp_rw [hAu]
     exact wedgeCoordinates_smul_each (fun j => A.sortedSingularValues j) u
-  · rw [Chapter00.compound_mulVec_wedgeCoordinates, exercise_21_real A hA, ← Finset.prod_inv_distrib]
+  · rw [Chapter00.compound_mulVec_wedgeCoordinates, exercise_21_real A hA,
+      ← Finset.prod_inv_distrib]
     simp_rw [fun j => pinv_mulVec_of_positive_singular_pair A (hσ j) (hAu j) (hAv j)]
     exact wedgeCoordinates_smul_each (fun j => (A.sortedSingularValues j)⁻¹) v
 

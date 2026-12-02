@@ -206,7 +206,8 @@ a ramped stationary forcing, since the ramp has modulus at most one. -/
 theorem equation_10_17_boundaryRamp_bound {β t : ℝ} (hβ : 0 < β) (ht : 0 ≤ t) :
     (∫ s in (0 : ℝ)..t, boundaryRamp β s ^ 2) ≤ t := by
   have hcont : Continuous (fun s => boundaryRamp β s ^ 2) := by
-    exact (continuous_const.sub (Real.continuous_exp.comp (continuous_const.mul continuous_id))).pow 2
+    exact (continuous_const.sub
+      (Real.continuous_exp.comp (continuous_const.mul continuous_id))).pow 2
   have hi := intervalIntegral.integral_mono_on (μ := volume) ht (hcont.intervalIntegrable 0 t)
     (continuous_const.intervalIntegrable 0 t) (g := fun _ => (1 : ℝ)) (fun s hs => by
       have hR := boundaryRamp_mem_Ico hβ hs.1
@@ -483,7 +484,8 @@ theorem trAb2_rejection_criterion {k tolerance error : ℝ}
         Real.rpow_one] at h3
     · intro h
       have hroot := Real.rpow_lt_rpow hq h (by norm_num : (0 : ℝ) < 1 / 3)
-      rwa [← Real.rpow_natCast, ← Real.rpow_mul hc.le, show (↑(3 : ℕ) : ℝ) * (1 / 3) = 1 by norm_num,
+      rwa [← Real.rpow_natCast, ← Real.rpow_mul hc.le, show (↑(3 : ℕ) : ℝ) * (1 / 3) =
+        1 by norm_num,
         Real.rpow_one] at hroot
   rw [hpow, div_lt_iff₀ herror, one_div, inv_pow, mul_comm ((7 / 10 : ℝ) ^ 3) error,
     inv_mul_eq_div, div_lt_iff₀ (pow_pos hc _)]
@@ -1084,7 +1086,8 @@ theorem kineticEnergy_derivative {u : ℝ → StokesVelocity Ω} {t : ℝ}
   have hload : ⟪velocityToL2 Ω (u t), toLp a⟫_ℝ = navierStokesLoad Ω a (u t) := by
     rw [real_inner_comm, PiLp.inner_apply]
     change (∑ i, ⟪a i, velocityL2Component Ω i (u t)⟫_ℝ) = _
-    simp only [navierStokesLoad, sum_apply, ContinuousLinearMap.comp_apply, Elliptic.load_apply_inner]
+    simp only [navierStokesLoad, sum_apply, ContinuousLinearMap.comp_apply,
+      Elliptic.load_apply_inner]
     rfl
   have halg : 2 * ⟪velocityToL2 Ω (u t), toLp a⟫_ℝ / 2 =
       navierStokesLoad Ω a (u t) := by rw [hload]; ring

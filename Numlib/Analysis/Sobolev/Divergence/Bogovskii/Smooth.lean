@@ -423,14 +423,12 @@ local notation "V₂" => EuclideanSpace ℝ (Fin 2)
 
 /-- The planar radial Bogovskiĭ lift is continuously differentiable when its data satisfy the stated
 regularity and support assumptions. -/
-@[inherit_doc contDiff_bogovskiiRadial]
 theorem contDiff_bogovskiiPlanarRadial {f g : V₂ → ℝ} (hf : ContDiff ℝ 1 f)
     (hg : Continuous g) (hgc : HasCompactSupport g) : ContDiff ℝ 1 (bogovskiiPlanarRadial f g) :=
   contDiff_bogovskiiRadial hf hg hgc
 
 /-- The divergence of the planar radial Bogovskiĭ lift is four times the radial average of the
 reflected input minus the input at $x$ times the integral of the radial weight. -/
-@[inherit_doc div_bogovskiiRadial]
 theorem div_bogovskiiPlanarRadial {f g : V₂ → ℝ} (hf : ContDiff ℝ 1 f)
     (hg : Continuous g) (hgc : HasCompactSupport g) (x : V₂) :
     div (bogovskiiPlanarRadial f g) x =
@@ -439,22 +437,19 @@ theorem div_bogovskiiPlanarRadial {f g : V₂ → ℝ} (hf : ContDiff ℝ 1 f)
 
 /-- The planar Bogovskiĭ lift is continuously differentiable for compactly supported continuously
 differentiable data. -/
-@[inherit_doc contDiff_bogovskii]
 theorem contDiff_bogovskiiPlanar {η f : V₂ → ℝ} (hη : ContDiff ℝ 1 η) (hf : ContDiff ℝ 1 f)
     (hηc : HasCompactSupport η) (hfc : HasCompactSupport f) : ContDiff ℝ 1 (bogovskiiPlanar η f) :=
   contDiff_bogovskii hη hf hηc hfc
 
 /-- The divergence of the planar Bogovskiĭ lift equals the input times the integral of the bump,
 minus the bump times the integral of the input. -/
-@[inherit_doc div_bogovskii]
 theorem div_bogovskiiPlanar {η f : V₂ → ℝ} (hη : ContDiff ℝ 1 η) (hf : ContDiff ℝ 1 f)
     (hηc : HasCompactSupport η) (hfc : HasCompactSupport f) (x : V₂) :
     div (bogovskiiPlanar η f) x = f x * (∫ y, η y) - η x * (∫ y, f y) :=
   div_bogovskii hη hf hηc hfc x
 
-/-- If every segment joining a point in one support to a point in the other lies in $Omega$, the
-planar lift has compact support contained in $Omega$. -/
-@[inherit_doc bogovskii_hasCompactSupport_on_segments]
+/-- If every segment joining a point in one support to a point in the other lies in $\Omega$, the
+planar lift has compact support contained in $\Omega$. -/
 theorem bogovskiiPlanar_hasCompactSupport_on_segments {Ω : Set V₂} {η f : V₂ → ℝ}
     (hηc : HasCompactSupport η) (hfc : HasCompactSupport f)
     (hseg : ∀ y ∈ tsupport η, ∀ z ∈ tsupport f, segment ℝ y z ⊆ Ω) :
@@ -463,7 +458,6 @@ theorem bogovskiiPlanar_hasCompactSupport_on_segments {Ω : Set V₂} {η f : V�
 
 /-- The derivative norm of the planar radial lift is bounded pointwise by $(2M+4DL)$ times the $L^1$
 norm of the radial weight under the stated bounds on the input and its derivative. -/
-@[inherit_doc norm_fderiv_bogovskiiRadial_le]
 theorem norm_fderiv_bogovskiiPlanarRadial_le {f g : V₂ → ℝ} (hf : ContDiff ℝ 1 f)
     (hg : Continuous g) (hgc : HasCompactSupport g) {M L D : ℝ}
     (hM : ∀ z, ‖f z‖ ≤ M) (hL : ∀ z, ‖fderiv ℝ f z‖ ≤ L)

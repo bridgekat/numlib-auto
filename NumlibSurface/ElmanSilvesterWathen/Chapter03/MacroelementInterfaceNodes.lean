@@ -74,7 +74,8 @@ open Classical in
 def StokesRectangleInterfaceNode.nodalData {j k : J} (d : StokesRectangleInterfaceNode A j k) :
     Fin 2 → V → ℝ :=
   fun a x => if a = normalCoord d.side then
-    poissonRectangleSideNormalSign d.side / poissonRectangleInterfaceHatIntegral M R (sides A j k) d.vertex *
+    poissonRectangleSideNormalSign d.side /
+      poissonRectangleInterfaceHatIntegral M R (sides A j k) d.vertex *
       (if x = d.vertex.val then 1 else 0) else 0
 
 /-- No exterior endpoint receives a correction from an interior interface node. -/
@@ -95,14 +96,16 @@ theorem StokesRectangleInterfaceNode.nodalPairFlux_self {j k : J}
   let s := poissonRectangleSideNormalSign d.side
   let L := poissonRectangleInterfaceHatIntegral M R F t
   have hL : 0 < L := poissonRectangleInterfaceHatIntegral_pos M R F t d.incident
-  have hs' (a : Fin 4) : poissonRectangleSideNormalSign a * poissonRectangleSideNormalSign a = 1 := by
+  have hs' (a : Fin 4) : poissonRectangleSideNormalSign a * poissonRectangleSideNormalSign a =
+      1 := by
     fin_cases a <;> norm_num [poissonRectangleSideNormalSign]
   have hs := hs' d.side
   unfold stokesRectangleNodalPairFlux
   rw [LinearMap.sum_apply]
   calc
     _ = ∑ e ∈ F, L⁻¹ * (∫ x, poissonRectangleSideTrace M R e
-      (poissonRectangleQ1VertexHat M t : SobolevEuclidean 2 1 2 Ω) x ∂poissonRectangleSideMeasure M e) := by
+      (poissonRectangleQ1VertexHat M t :
+        SobolevEuclidean 2 1 2 Ω) x ∂poissonRectangleSideMeasure M e) := by
       refine Finset.sum_congr rfl fun e he => ?_
       have ha : e.2 = d.side := d.same_side e he
       rw [poissonRectangleQ1VertexHat_side_integral M R]

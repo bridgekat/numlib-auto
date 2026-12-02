@@ -13,7 +13,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularOutletSubinterval
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.Section05
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Fitted $Q_1$–$P_0$ pressure rows on the backward-facing step
+# Elman, Silvester and Wathen, Chapter 3: Fitted $Q_1$–$P_0$ pressure rows on the step
 
 The mesh uses the square cells of width $1/m$ on the actual L-shaped domain of Example 3.1.2. Both
 velocity components are free on the relative interior of the right outlet. The essential trace is

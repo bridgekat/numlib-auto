@@ -8,7 +8,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.Section04
 import Numlib.Galerkin.Mixed.Uniform
 
 /-!
-# Elman, Silvester and Wathen, Chapter 8: Enclosed Navier–Stokes Galerkin branches on a regular Reynolds range
+# Elman, Silvester and Wathen, Chapter 8: Galerkin branches on a regular Reynolds range
 
 A conforming, uniformly Stokes-stable Galerkin family approximates a compact part of a regular
 enclosed Navier–Stokes branch and an open neighborhood of it. The pressure in the returned solution

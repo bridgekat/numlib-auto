@@ -281,7 +281,8 @@ theorem VerticalLineStencil.mem_spectrum (a : VerticalLineStencil) (n : ℕ)
     funext j
     rw [smul_mul_assoc, one_mul]
     ext i k
-    simp only [T, tridiagonalOfNat, of_apply, Matrix.smul_apply, smul_eq_mul, lowerShift, upperShift,
+    simp only [T, tridiagonalOfNat, of_apply, Matrix.smul_apply, smul_eq_mul, lowerShift,
+      upperShift,
       Matrix.add_apply]
     by_cases he : (i : ℕ) = k
     · have hl : (k : ℕ) + 1 ≠ i := by omega

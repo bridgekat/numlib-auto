@@ -57,7 +57,8 @@ theorem exists_poissonRectanglePiecewiseH1 (g : I → V → ℝ)
       exact hv
     · exact hside (M.owner K) (M.owner L) e f h₀ h₁ hp
   obtain ⟨v, hv⟩ := ((M.triangulation.memSobolev_glue hp (fun K => hc (M.owner K)) 2
-    ).memSobolevMultiIndex (b := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis)).exists_sobolevMultiIndex
+    ).memSobolevMultiIndex (b :=
+      (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis)).exists_sobolevMultiIndex
   refine ⟨v, M.triangulation.glue piece, M.triangulation.continuousOn_glue hp
     (fun K => (hc (M.owner K)).continuous.continuousOn), hv, ?_⟩
   intro i x hx
@@ -184,13 +185,16 @@ theorem poissonRectangleSideTrace_of_representative (e : I × Fin 4) (v : H[Ω])
       change s.1.val (s.2 + 1) = _ at h₂
       rw [h₁, h₂, edgeMeasure_symm]
   rw [← hμ]
-  exact (M.triangulation.elemTraceL_ae_eq_of_continuousOn ENNReal.ofNat_ne_top s.1 v hv hF).filter_mono
+  exact (M.triangulation.elemTraceL_ae_eq_of_continuousOn ENNReal.ofNat_ne_top s.1 v hv
+    hF).filter_mono
     (ae_mono (edgeMeasure_le_triangleBoundaryMeasure s.1.1 s.2))
 
+omit [Fintype I] in
 /-- The physical center bubble is a legitimate global error test in (1.109).
 Its support and zero traces remove every term in (1.93) except the volume
 residual on its own cell. -/
-theorem poissonRectangle_center_residual_test (R : PoissonRectangleSideRefinement M)
+theorem poissonRectangle_center_residual_test [Finite I]
+    (R : PoissonRectangleSideRefinement M)
     (hI : M.triangulation.InteriorEdgesSubset)
     {Γ : Set V} (hΓ : MeasurableSet Γ) (hsub : Γ ⊆ frontier (Ω : Set V))
     (f : L²[Ω]) {gD : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict Γ)}
@@ -204,6 +208,7 @@ theorem poissonRectangle_center_residual_test (R : PoissonRectangleSideRefinemen
       Elliptic.dirichletForm (M.cells j).cell (poissonRectangleRestrictH1 M j (u - (uh : H[Ω]))) v =
         Elliptic.load (M.cells j).cell (poissonRectangleCellResidual M f j) v := by
   classical
+  let _ := Fintype.ofFinite I
   obtain ⟨v, F, hF, hv, hfront, hcenter, hother⟩ := exists_poissonRectangleCenterBubbleLift M j
   let T := M.triangulation.traceFamily hI
   have hD : poissonBoundaryTrace T Γ v = 0 := by
@@ -255,7 +260,8 @@ theorem poissonRectangle_center_residual_test (R : PoissonRectangleSideRefinemen
     · intro i _ hi
       rw [hz i hi, map_zero]
     · simp
-  have hB : (∑ i, ⟪poissonRectangleCellResidual M f i, weakDeriv (poissonRectangleRestrictH1 M i v) 0⟫_ℝ) =
+  have hB : (∑ i, ⟪poissonRectangleCellResidual M f i,
+    weakDeriv (poissonRectangleRestrictH1 M i v) 0⟫_ℝ) =
       ⟪poissonRectangleCellResidual M f j, weakDeriv (poissonRectangleRestrictH1 M j v) 0⟫_ℝ := by
     rw [Finset.sum_eq_single j]
     · intro i _ hi
@@ -271,9 +277,11 @@ theorem poissonRectangle_center_residual_test (R : PoissonRectangleSideRefinemen
   · rw [Elliptic.load_apply_inner]
     exact hrow
 
+omit [Fintype I] in
 /-- The constant volume residual in (1.109) is controlled by the error on
 its own cell and the oscillation of the unresolved part of the load. -/
-theorem poissonRectangle_center_residual_efficiency_of_defect_bound (R : PoissonRectangleSideRefinement M)
+theorem poissonRectangle_center_residual_efficiency_of_defect_bound [Finite I]
+    (R : PoissonRectangleSideRefinement M)
     (hI : M.triangulation.InteriorEdgesSubset)
     {Γ : Set V} (hΓ : MeasurableSet Γ) (hsub : Γ ⊆ frontier (Ω : Set V))
     (f : L²[Ω]) (C : ℝ) (hC : 0 ≤ C)
@@ -297,7 +305,8 @@ theorem poissonRectangle_center_residual_efficiency_of_defect_bound (R : Poisson
   let r := poissonRectangleResidualMean M f j
   obtain ⟨v, hv, htest⟩ := poissonRectangle_center_residual_test M R hI hΓ hsub f gN hu uh j
   let : IsFiniteMeasure (volume.restrict (T.cell : Set V)) := isFiniteMeasure_restrict.mpr
-    (Metric.isBounded_closedBall.subset (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
+    (Metric.isBounded_closedBall.subset
+      (EuclideanSpace.rect_subset_closedBall _ _ _ _)).measure_lt_top.ne
   let oneR : L²[T.cell] := Lp.const 2 (volume.restrict (T.cell : Set V)) r
   have hconst : Elliptic.load T.cell oneR v =
       r * ∫ x in (T.cell : Set V), poissonRectangleBubble T none x := by
@@ -305,7 +314,8 @@ theorem poissonRectangle_center_residual_efficiency_of_defect_bound (R : Poisson
     exact integral_congr_ae ((Lp.coeFn_const _ _ _).mul (by simpa only [weakDeriv_zero] using hv))
   let defect := poissonRectangleResidualDefect M f j
   have hdef : Elliptic.load T.cell defect v =
-      Elliptic.load T.cell (poissonRectangleCellResidual M f j) v - Elliptic.load T.cell oneR v := by
+      Elliptic.load T.cell (poissonRectangleCellResidual M f j) v -
+      Elliptic.load T.cell oneR v := by
     simp only [Elliptic.load_apply_inner, ← inner_sub_left]
     rfl
   let osc := C * T.size * poissonRectangleResidualOscillation M f j
@@ -326,9 +336,11 @@ theorem poissonRectangle_center_residual_efficiency_of_defect_bound (R : Poisson
       add_le_add (Elliptic.abs_dirichletForm_le T.cell e v) (hdefect j v)
     _ = _ := (add_mul _ _ _).symm
 
+omit [Fintype I] in
 /-- The constant volume residual in (1.109) is controlled by the error on
 its own cell and the oscillation of the unresolved part of the load. -/
-theorem poissonRectangle_center_residual_efficiency (R : PoissonRectangleSideRefinement M)
+theorem poissonRectangle_center_residual_efficiency [Finite I]
+    (R : PoissonRectangleSideRefinement M)
     (hI : M.triangulation.InteriorEdgesSubset)
     {Γ : Set V} (hΓ : MeasurableSet Γ) (hsub : Γ ⊆ frontier (Ω : Set V))
     (f : L²[Ω]) {gD : Lp ℝ 2 (M.triangulation.boundaryMeasure.restrict Γ)}

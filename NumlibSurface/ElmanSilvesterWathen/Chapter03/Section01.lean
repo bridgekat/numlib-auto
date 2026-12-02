@@ -824,7 +824,10 @@ private theorem poiseuilleVelocity_partial (i j : Fin 2) :
       fun x => (![![0, -2 * x 1], ![0, 0]] : Fin 2 → Fin 2 → ℝ) j i := by
   funext x
   fin_cases i <;> fin_cases j <;>
-    simp [poiseuilleVelocity] <;> planar_polynomial_deriv
+    simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, poiseuilleVelocity,
+      planeVector_zero_coord, planeVector_one_coord, planarPartial_const, neg_mul,
+      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] <;>
+    planar_polynomial_deriv
 
 private theorem poiseuillePressure_partial (i : Fin 2) (x : FlowSpace 2) :
     planarPartial i poiseuillePressure x = (![(-2 : ℝ), 0] : Fin 2 → ℝ) i := by
@@ -836,7 +839,11 @@ theorem poiseuille_satisfies_stokes (Ω : Set (FlowSpace 2)) :
   apply stokes_of_planar_components poiseuilleVelocity_smooth
   · intro x _ i
     fin_cases i <;>
-      simp [poiseuilleVelocity_partial, poiseuillePressure_partial]; planar_polynomial_deriv
+      simp only [Fin.isValue, Fin.zero_eta, Fin.mk_one, poiseuilleVelocity_partial, neg_mul,
+        Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+        planarPartial_const, planarPartial_neg, zero_add, add_zero, neg_zero, neg_neg,
+        poiseuillePressure_partial]
+    planar_polynomial_deriv
   · intro x _
     simp [poiseuilleVelocity_partial]
 
@@ -991,7 +998,10 @@ private theorem collidingVelocity_partial (i j : Fin 2) :
         Fin 2 → Fin 2 → ℝ) j i := by
   funext x
   fin_cases i <;> fin_cases j <;>
-    simp [collidingVelocity] <;> planar_polynomial_deriv
+    simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, collidingVelocity,
+      planeVector_zero_coord, planeVector_one_coord, neg_mul,
+      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] <;>
+    planar_polynomial_deriv
 
 private theorem collidingPressure_partial (c : ℝ) (i : Fin 2) (x : FlowSpace 2) :
     planarPartial i (collidingPressure c) x =
@@ -1004,7 +1014,10 @@ theorem colliding_satisfies_stokes (Ω : Set (FlowSpace 2)) (c : ℝ) :
   apply stokes_of_planar_components collidingVelocity_smooth
   · intro x _ i
     fin_cases i <;>
-      simp [collidingVelocity_partial, collidingPressure_partial] <;> planar_polynomial_deriv
+      simp only [Fin.isValue, Fin.zero_eta, Fin.mk_one, collidingVelocity_partial, neg_mul,
+        Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+        planarPartial_neg, neg_add_rev, neg_neg, collidingPressure_partial] <;>
+      planar_polynomial_deriv
   · intro x _
     simp [collidingVelocity_partial]
 

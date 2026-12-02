@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularJumpStabilization
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularBisectedEdgeFlux
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Red triangular subdivision supplies physical jump macroelements
+# Elman, Silvester and Wathen, Chapter 3: Red triangular subdivision supplies jump macroelements
 
 A conforming fine triangulation given by the four midpoint children of each coarse triangle has
 quarter-cell areas. Its internal edges are exactly the three center-to-outer edges. Each subdivision

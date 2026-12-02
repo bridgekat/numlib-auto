@@ -8,7 +8,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionStokesStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.GalerkinForms
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: First-order pressure-projected Q₁–Q₁ on graded square outlet meshes
+# Elman, Silvester and Wathen, Chapter 3: Pressure-projected Q₁–Q₁ rates on graded square meshes
 
 The comparison is between physical Sobolev fields. The pressure is ungauged, and the physical volume
 projection supplies the consistency term. This material accompanies Chapter 3 of [elman2014finite].

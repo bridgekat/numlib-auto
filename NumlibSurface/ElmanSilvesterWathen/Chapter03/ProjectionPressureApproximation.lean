@@ -31,9 +31,11 @@ local notation "μ[" T "]" => volume.restrict (T : Set V)
 
 /-- The constant-one pressure is in the physical bilinear volume-value
 space before the mean-zero gauge is imposed. -/
-theorem stokesConstantPressure_mem_rectangleQ1 {I : Type*} [Fintype I]
+theorem stokesConstantPressure_mem_rectangleQ1 {I : Type*} [Finite I]
     (M : PoissonRectangleQ1Mesh Ω I) :
-    stokesConstantPressure Ω ∈ M.q1Space.map (fnL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 Ω volume).toLinearMap := by
+    stokesConstantPressure Ω ∈
+      M.q1Space.map (fnL ℝ (basisFun (Fin 2) ℝ).toBasis 1 2 Ω volume).toLinearMap := by
+  let _ := Fintype.ofFinite I
   let u := M.q1Interp (fun _ => 1)
   refine ⟨u, M.q1Interp_mem _, ?_⟩
   have hcell (i : I) : fn u =ᵐ[μ[(M.cells i).cell]] (fun _ => 1) := by
@@ -43,7 +45,8 @@ theorem stokesConstantPressure_mem_rectangleQ1 {I : Type*} [Fintype I]
   have hμ : μ[Ω] = ∑ i, μ[(M.cells i).cell] :=
     (Measure.restrict_congr_set M.ae_union).symm.trans
       ((Measure.restrict_iUnion_ae M.pairwise_disjoint.aedisjoint
-        (fun i => (M.cells i).cell.isOpen.measurableSet.nullMeasurableSet)).trans (Measure.sum_fintype _))
+        (fun i => (M.cells i).cell.isOpen.measurableSet.nullMeasurableSet)).trans
+          (Measure.sum_fintype _))
   have hconst : fn u =ᵐ[μ[Ω]] (fun _ => 1) := by
     change ∀ᵐ x ∂μ[Ω], fn u x = 1
     rw [hμ, ae_finsetSum_measure_iff]
@@ -59,8 +62,8 @@ private theorem gradient_continuous : Continuous (fun u : H => grad u) := by
   exact e.symm.continuous.comp hs
 
 set_option synthInstance.maxHeartbeats 170000 in
-set_option maxHeartbeats 6500000 in
 -- The finite dimensional volume space, the Sobolev gradient, and the gauge are distinct.
+set_option maxHeartbeats 300000 in
 /-- For a rectangular mesh with side-connected vertex patches the
 physical conforming bilinear pressure space approximates every H¹
 pressure with first order in the longest edge. The orthogonal
@@ -74,7 +77,8 @@ theorem exists_stokesRectangleQ1MeanZero_error_le :
       {ρ : ℝ} (_hρ : 1 ≤ ρ) (_ha : ∀ i, (M.cells i).aspect ≤ ρ)
       (p : SobolevEuclidean 2 1 2 D), weakDeriv p 0 ∈ stokesMeanZeroPressure D →
       ∃ y : stokesRectangleQ1MeanZero M,
-        ‖weakDeriv p 0 - (y : StokesPressure D)‖ ≤ (4 * C + 24 * Real.sqrt ρ) * M.meshSize * gradNorm p := by
+        ‖weakDeriv p 0 - (y : StokesPressure D)‖ ≤
+        (4 * C + 24 * Real.sqrt ρ) * M.meshSize * gradNorm p := by
   obtain ⟨C, hC, hA⟩ := exists_poissonRectangleAveragingInterpolant_allFree_L2_error_le
   refine ⟨C, hC, ?_⟩
   intro D _ hExt I _ _ M R hpatch ρ hρ ha p hp
@@ -107,7 +111,7 @@ theorem exists_stokesRectangleQ1MeanZero_error_le :
   obtain ⟨f, hf, _, w, hw, ht⟩ :=
     SobolevEuclidean.exists_seq_contDiff_hasCompactSupport_tendsto_of_hasSobolevExtensionOn
       ENNReal.ofNat_ne_top hExt ⟨p, Submodule.mem_top⟩
-  show p ∈ T
+  change p ∈ T
   refine hcl.mem_of_tendsto ht (Eventually.of_forall fun k => ?_)
   let v := poissonRectangleAveragingInterpolant M ∅ (f k)
   have hv : L v ∈ S := ⟨v, M.q1Interp_mem _, rfl⟩

@@ -36,8 +36,8 @@ some helper lemmas involving homeomorphisms.
 the closed unit ball. -/
 lemma homeo_unit_ball {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
-    (s: Set V) (hcvx : Convex ℝ s) (hcmpct : IsCompact s)
-    (hni : (interior s).Nonempty):
+    (s : Set V) (hcvx : Convex ℝ s) (hcmpct : IsCompact s)
+    (hni : (interior s).Nonempty) :
     Nonempty (s ≃ₜ Metric.closedBall (0: V) 1) := by {
   have h1 := exists_homeomorph_image_interior_closure_frontier_eq_unitBall hcvx hni
   have h2 : Bornology.IsBounded s := IsCompact.isBounded hcmpct
@@ -69,7 +69,7 @@ theorem homeo_of_finrank_eq {V W : Type*}
   have h6 : (interior pL).Nonempty := by {
     rw [hpL, ← Homeomorph.preimage_interior]
     refine (Function.Surjective.nonempty_preimage ?_).mpr ?_
-    exact Homeomorph.surjective L.toHomeomorph
+    · exact Homeomorph.surjective L.toHomeomorph
     use 0
     rw [interior_closedBall]
     {simp only [Metric.mem_ball, dist_self, zero_lt_one]}
@@ -101,7 +101,7 @@ lemma unit_cube_homeo_unit_ball {n}
 cube $[0,1]^k$ for some $k$. -/
 lemma homeo_unit_cube_of_convex_compact {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
-    (s: Set V) (hcvx : Convex ℝ s) (hcmpct : IsCompact s) (hne : s.Nonempty)
+    (s : Set V) (hcvx : Convex ℝ s) (hcmpct : IsCompact s) (hne : s.Nonempty)
     : ∃ k, Nonempty (s ≃ₜ Set.Icc (0 : Fin k → ℝ) 1) := by {
   have := hne.coe_sort
   let W := affineSpan ℝ s
@@ -136,7 +136,7 @@ lemma homeo_unit_cube_of_convex_compact {V : Type*}
   have h6 : Function.Surjective (Set.MapsTo.restrict g3 s3 s h5) := by {
     refine (Set.MapsTo.restrict_surjective_iff h5).mpr ?_
     refine Set.SurjOn.comp_right ?_ ?_
-    exact AffineIsometryEquiv.surjective g2.symm
+    · exact AffineIsometryEquiv.surjective g2.symm
     intro v h1
     refine (Set.mem_image g1 (g1 ⁻¹' s) v).mpr ?_
     have h11 : v ∈ affineSpan ℝ s := mem_affineSpan ℝ h1
@@ -149,7 +149,7 @@ lemma homeo_unit_cube_of_convex_compact {V : Type*}
     have h51 : _ → IsCompact Set.univ := (Homeomorph.isCompact_image e1).mp
     simp only [Set.image_univ, EquivLike.range_eq_univ] at h51
     apply isCompact_iff_isCompact_univ.mpr
-    apply h51 $ isCompact_iff_isCompact_univ.mp hcmpct
+    apply h51 <| isCompact_iff_isCompact_univ.mp hcmpct
   }
   obtain ⟨e2⟩ := homeo_unit_ball s3 h32 h31 h34
   let k := Module.finrank ℝ W.direction

@@ -8,7 +8,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureGradient
 import NumlibSurface.ElmanSilvesterWathen.Chapter10.Section03
 
 /-!
-# Elman, Silvester and Wathen, Chapter 9: Discrete divergence, Riesz gradient, and grad–div augmentation
+# Elman, Silvester and Wathen, Chapter 9: Discrete divergence and grad–div augmentation
 
 Problem 9.4 of [elman2014finite] gives the pressure and velocity Riesz systems. The exact pressure
 mass yields the weak grad–div form on the projected divergences. An arbitrary positive pressure
@@ -43,13 +43,15 @@ private theorem stokesPressureMass_pairing (φ : Basis n ℝ V) (ψ : Basis m �
     y ⬝ᵥ ((stokesMatrixForms Ω φ ψ 0).pressureMass *ᵥ x) =
       ⟪(ψ.equivFun.symm x : StokesPressure Ω), (ψ.equivFun.symm y : StokesPressure Ω)⟫_ℝ := by
   have hQ : (stokesMatrixForms Ω φ ψ 0).pressureMass =
-      SesqForm.gramMatrix (innerSL ℝ : SesqForm ℝ (StokesPressure Ω)) (fun i => (ψ i : StokesPressure Ω)) := by
+      SesqForm.gramMatrix (innerSL ℝ :
+      SesqForm ℝ (StokesPressure Ω)) (fun i => (ψ i : StokesPressure Ω)) := by
     ext i j
     exact real_inner_comm (ψ j : StokesPressure Ω) (ψ i : StokesPressure Ω)
   rw [hQ, SesqForm.dotProduct_gramMatrix_mulVec_real,
     coe_basis_expansion ψ x, coe_basis_expansion ψ y]
   rfl
 
+omit [DecidableEq m] in
 /-- **Problem 9.4** of [elman2014finite]. In the pressure basis the negative
 divergence projection is the solution of $Q p=B u$. -/
 theorem discreteNegativeDivergence_riesz_basis (φ : Basis n ℝ V) (ψ : Basis m ℝ P)
@@ -59,6 +61,7 @@ theorem discreteNegativeDivergence_riesz_basis (φ : Basis n ℝ V) (ψ : Basis 
       ⟪(ψ.equivFun.symm p : StokesPressure Ω), (ψ.equivFun.symm q : StokesPressure Ω)⟫_ℝ =
         -stokesPressureForm Ω (ψ.equivFun.symm q) (φ.equivFun.symm x)) ↔
       S.pressureMass *ᵥ p = S.divergence *ᵥ x := by
+  classical
   intro S
   simp_rw [← stokesPressureMass_pairing Ω φ ψ p, ← stokesMatrixForms_divergence_pairing Ω φ ψ 0]
   constructor
@@ -69,7 +72,8 @@ theorem discreteNegativeDivergence_riesz_basis (φ : Basis n ℝ V) (ψ : Basis 
   · intro h q
     rw [h]
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 400000 in
+-- Matching the velocity Gram matrix with the mass form unfolds both matrix definitions.
 omit [DecidableEq m] in
 /-- **Problem 9.4** of [elman2014finite]. The Riesz gradient in the velocity
 basis is determined by the velocity mass matrix and $B^T$. The mass here
@@ -86,7 +90,8 @@ theorem discreteGradient_riesz_basis (φ : Basis n ℝ V) (ψ : Basis m ℝ P)
       Chapter10.unsteadyVelocityMassForm Ω (φ.equivFun.symm z) (φ.equivFun.symm x) := by
     change x ⬝ᵥ (SesqForm.gramMatrix (Chapter10.unsteadyVelocityMassForm Ω)
       (fun i => (φ i : StokesVelocity Ω)) *ᵥ z) = _
-    rw [SesqForm.dotProduct_gramMatrix_mulVec_real, coe_basis_expansion φ z, coe_basis_expansion φ x]
+    rw [SesqForm.dotProduct_gramMatrix_mulVec_real, coe_basis_expansion φ z,
+      coe_basis_expansion φ x]
   have ht (x : n → ℝ) : p ⬝ᵥ (S.divergence *ᵥ x) = x ⬝ᵥ (S.divergenceᵀ *ᵥ p) :=
     (dotProduct_transpose_mulVec S.divergence x p).symm
   constructor
@@ -101,7 +106,6 @@ theorem discreteGradient_riesz_basis (φ : Basis n ℝ V) (ψ : Basis m ℝ P)
   · intro h x
     rw [← hp, ← stokesMatrixForms_divergence_pairing Ω φ ψ 0, ht, h]
 
-set_option maxHeartbeats 800000 in
 omit [DecidableEq m] in
 /-- The velocity coefficient matrix for the discrete gradient is $Q_v^{-1}B^T$,
 where $Q_v$ is the positive definite velocity mass matrix. -/
@@ -203,7 +207,8 @@ theorem augmentedNavierStokes_gradDiv (φ : Basis n ℝ V) (ψ : Basis m ℝ P)
   rw [dotProduct_comm (Qᵀ *ᵥ q) p]
   exact dotProduct_transpose_mulVec Q p q
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 400000 in
+-- The `change` steps compare pressure inner products through the subspace coercion.
 /-- If the trial divergence is resolved by the pressure space, the exact
 mass augmentation equals the full weak grad–div form. -/
 theorem augmentedNavierStokes_gradDiv_of_mem (φ : Basis n ℝ V) (ψ : Basis m ℝ P)
@@ -214,7 +219,8 @@ theorem augmentedNavierStokes_gradDiv_of_mem (φ : Basis n ℝ V) (ψ : Basis m 
     y ⬝ᵥ ((γ • (Bᵀ * Q⁻¹ * B)) *ᵥ x) =
       γ * ⟪stokesDivergence Ω (φ.equivFun.symm x), stokesDivergence Ω (φ.equivFun.symm y)⟫_ℝ := by
   dsimp only
-  rw [augmentedNavierStokes_gradDiv Ω φ ψ γ x y, discreteNegativeDivergence_eq_neg_of_mem Ω φ ψ x hx]
+  rw [augmentedNavierStokes_gradDiv Ω φ ψ γ x y,
+    discreteNegativeDivergence_eq_neg_of_mem Ω φ ψ x hx]
   congr 1
   let u := stokesDivergence Ω (φ.equivFun.symm x)
   obtain ⟨q, hq⟩ := ψ.equivFun.symm.surjective (⟨u, hx⟩ : P)

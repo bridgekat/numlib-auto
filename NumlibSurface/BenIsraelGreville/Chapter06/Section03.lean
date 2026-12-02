@@ -783,7 +783,8 @@ theorem exercise_6_34_normal_pow {n k p : ℕ} {A U : Matrix (Fin n) (Fin n) ℂ
     rw [hX]
     change U * (rectDiagonal (fun j => if j < k then (σ j : ℂ) else 0) :
       Matrix (Fin n) (Fin n) ℂ) * (U * (diagonal f)ᴴ)ᴴ = _
-    rw [rectDiagonal_eq_diagonal, conjTranspose_mul, conjTranspose_conjTranspose, ← Matrix.mul_assoc,
+    rw [rectDiagonal_eq_diagonal, conjTranspose_mul, conjTranspose_conjTranspose,
+      ← Matrix.mul_assoc,
       Matrix.mul_assoc U _ (diagonal f), diagonal_mul_diagonal]
     have he : (fun i : Fin n => (if i.val < k then (σ i : ℂ) else 0) * f i) =
         (fun i : Fin n => if i.val < k then t i else 0) := by
@@ -843,7 +844,8 @@ theorem theorem_6_4_unique_of_gap {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ)
     apply eq_svdTruncation_of_frobenius_norm_sub_sq_le hs
       (by simpa only [σ, hσ] using hgap) hRank
     rw [hdiff, frobenius_norm_submatrix_equiv, norm_neg,
-      min_eq_right hnm, Nat.Ico_succ_singleton, Finset.sum_singleton, show σ n = C.sortedSingularValues n from congrFun hσ n]
+      min_eq_right hnm, Nat.Ico_succ_singleton, Finset.sum_singleton,
+      show σ n = C.sortedSingularValues n from congrFun hσ n]
     simpa only [Fintype.card_fin] using pow_le_pow_left₀ (norm_nonneg _) hn' 2
   refine ⟨(E, R), hER, ?_⟩
   rintro ⟨E', R'⟩ hP
@@ -906,7 +908,8 @@ private theorem tls_not_unique_of_tie {m n : ℕ} (A : Matrix (Fin m) (Fin n) �
   let C := fromCols A B
   let c := C.sortedSingularValues n
   let x : EuclideanSpace ℂ (Fin n ⊕ Unit) := WithLp.toLp 2 w
-  let last : EuclideanSpace ℂ (Fin n ⊕ Unit) →ₗ[ℂ] ℂ := PiLp.projₗ 2 (fun _ : Fin n ⊕ Unit => ℂ) (Sum.inr ())
+  let last : EuclideanSpace ℂ (Fin n ⊕ Unit) →ₗ[ℂ] ℂ :=
+    PiLp.projₗ 2 (fun _ : Fin n ⊕ Unit => ℂ) (Sum.inr ())
   have hlx : last x ≠ 0 := hα
   have hleast : ∀ i, c ≤ C.colSingularValues i := by
     intro i
@@ -954,8 +957,8 @@ private theorem tls_not_unique_of_tie {m n : ℕ} (A : Matrix (Fin m) (Fin n) �
     · refine ⟨last v' • v - last v • v', ?_, by simp [mul_comm], ?_⟩
       · intro H
         have h := congrArg (inner ℂ v') H
-        simp [inner_sub_right, inner_smul_right, v, v', hbasis, Ne.symm haa'] at h
-        exact hzero h
+        exact hzero (by
+          simpa [inner_sub_right, inner_smul_right, v, v', hbasis, Ne.symm haa'] using h)
       · intro i hi
         simp [inner_sub_right, inner_smul_right, hv i hi, hv' i hi]
   let q := x + z
@@ -988,11 +991,13 @@ private theorem tls_not_unique_of_tie {m n : ℕ} (A : Matrix (Fin m) (Fin n) �
     exact hP.symm.trans ((congrArg (fun p : Matrix (Fin m) (Fin n) ℂ × Matrix (Fin m) Unit ℂ =>
       fromCols p.1 p.2) hsame).trans hP')
   have hproj := congrArg (fun M : Matrix (Fin m) (Fin n ⊕ Unit) ℂ => M *ᵥ w') hsameP
-  have hself : star w' ⬝ᵥ w' = 1 := by rw [star_dotProduct_self, show ‖WithLp.toLp 2 w'‖ = 1 from hy1]; simp
+  have hself : star w' ⬝ᵥ w' = 1 := by
+    rw [star_dotProduct_self, show ‖WithLp.toLp 2 w'‖ = 1 from hy1]; simp
   rw [vecMulVec_mulVec, vecMulVec_mulVec, hself] at hproj
   have hproj' : (star w ⬝ᵥ w') • (C *ᵥ w) = C *ᵥ w' := by
     funext i
-    simpa only [Pi.smul_apply, op_smul_eq_mul, smul_eq_mul, one_mul, mul_comm] using congrFun hproj i
+    simpa only [Pi.smul_apply, op_smul_eq_mul, smul_eq_mul, one_mul, mul_comm]
+      using congrFun hproj i
   have hinj : Function.Injective C.mulVec := by
     rw [mulVec_injective_iff, linearIndependent_iff_card_eq_finrank_span,
       Set.finrank, ← C.rank_eq_finrank_span_cols, hfull, hcard]

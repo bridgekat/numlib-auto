@@ -6,7 +6,7 @@ import Numlib.Analysis.Sobolev.Boundary.Polygon.SharedTriangleTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearWeakInterpolation
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Continuous physical $H^2$ representatives on fitted bilinear meshes
+# Elman, Silvester and Wathen, Chapter 1: Continuous $H^2$ representatives on fitted bilinear meshes
 
 Weak polygon traces identify the continuous representatives along each shared side whose relative
 interior lies in the domain. Chains of such sides identify the values at vertices. The resulting

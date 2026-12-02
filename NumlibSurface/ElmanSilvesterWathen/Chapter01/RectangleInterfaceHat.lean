@@ -20,8 +20,6 @@ namespace ElmanSilvesterWathen.Chapter01
 
 noncomputable section
 
-open scoped Classical
-
 local notation "V" => FlowSpace 2
 local notation "H[" Ω "]" => SobolevEuclidean 2 1 2 Ω
 
@@ -84,7 +82,8 @@ theorem exists_poissonRectangleInterface_normalizedHat
         ∂poissonRectangleSideMeasure M e) = 1 ∧
       ∀ e, (poissonRectangleSideEndpoints M e).1 ≠ a.val →
         (poissonRectangleSideEndpoints M e).2 ≠ a.val →
-        (∫ x, poissonRectangleSideTrace M R e (v : H[Ω]) x ∂poissonRectangleSideMeasure M e) = 0 := by
+        (∫ x, poissonRectangleSideTrace M R e (v : H[Ω]) x ∂poissonRectangleSideMeasure M e) =
+        0 := by
   let L := poissonRectangleInterfaceHatIntegral M R F a
   have hL : 0 < L := poissonRectangleInterfaceHatIntegral_pos M R F a he
   let f (x : V) := if x = a.val then (1 : ℝ) else 0
@@ -94,7 +93,8 @@ theorem exists_poissonRectangleInterface_normalizedHat
       (∫ x, poissonRectangleSideTrace M R e (v : H[Ω]) x ∂poissonRectangleSideMeasure M e) =
         L⁻¹ * (∫ x, poissonRectangleSideTrace M R e (poissonRectangleQ1VertexHat M a : H[Ω]) x
           ∂poissonRectangleSideMeasure M e) := by
-    change (∫ x, poissonRectangleSideTrace M R e (M.q1Interp g) x ∂poissonRectangleSideMeasure M e) =
+    change (∫ x, poissonRectangleSideTrace M R e
+      (M.q1Interp g) x ∂poissonRectangleSideMeasure M e) =
       L⁻¹ * ∫ x, poissonRectangleSideTrace M R e (M.q1Interp f) x ∂poissonRectangleSideMeasure M e
     rw [poissonRectangle_q1Interp_side_integral, poissonRectangle_q1Interp_side_integral]
     dsimp only [g]

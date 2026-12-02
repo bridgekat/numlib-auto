@@ -6162,7 +6162,8 @@ theorem exercise_81_upper_projectiveBound
       mixedOperatorNorm (definition_2 A) := by
   classical
   refine (exercise_81_upper hα hβ hA).trans
-    (div_le_div_of_nonneg_right ?_ (mixedOperatorNorm_nonneg (definition_2_isContinuousHomogeneous hα hβ A).continuous))
+    (div_le_div_of_nonneg_right ?_
+      (mixedOperatorNorm_nonneg (definition_2_isContinuousHomogeneous hα hβ A).continuous))
   by_cases hr : A.range = ⊤
   · rw [ite_eq_left hr, hr]
     apply (mixedOperatorNorm_le_iff

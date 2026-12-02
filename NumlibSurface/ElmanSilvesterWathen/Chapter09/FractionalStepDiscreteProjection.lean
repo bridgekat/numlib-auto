@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter09.AugmentedGradDiv
 import NumlibSurface.ElmanSilvesterWathen.Chapter09.PressureGradient
 
 /-!
-# Elman, Silvester and Wathen, Chapter 9: Physical gradient and boundary pairing of the fractional-step mass correction
+# Elman, Silvester and Wathen, Chapter 9: Boundary pairing of the fractional-step mass correction
 
 This module accompanies Chapter 9 of [elman2014finite]. For a conforming pressure representative,
 the fractional-step mass correction pairs with each discrete velocity test as the weak pressure

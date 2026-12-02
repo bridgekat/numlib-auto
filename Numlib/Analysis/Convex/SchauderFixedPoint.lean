@@ -50,7 +50,8 @@ private theorem approximate_fixed_point_of_brouwer
     convexHull_min Submodule.subset_span W.convex
   have hD : Convex ℝ D := (convex_convexHull ℝ _).linear_preimage W.subtype
   have hDcompact : IsCompact D :=
-    W.closed_of_finiteDimensional.isClosedEmbedding_subtypeVal.isCompact_preimage (t.finite_toSet.isCompact_convexHull ℝ)
+    W.closed_of_finiteDimensional.isClosedEmbedding_subtypeVal.isCompact_preimage
+      (t.finite_toSet.isCompact_convexHull ℝ)
   have hFK : range F ⊆ K := hFrange.symm ▸ hTK.image_subset
   have hKsub : convexHull ℝ (t : Set V) ⊆ K :=
     convexHull_min (ht.trans hFK) hK
@@ -84,7 +85,8 @@ theorem exists_fixedPoint_of_isCompact_closure_image
     positivity
   choose x hx hErr using fun n => approximate_fixed_point_of_brouwer
     hK hne hT hTK htb (he n)
-  obtain ⟨y, hy, φ, hφ, hlim⟩ := hc.tendsto_subseq (fun n => subset_closure (mem_image_of_mem T (hx n)))
+  obtain ⟨y, hy, φ, hφ, hlim⟩ :=
+    hc.tendsto_subseq (fun n => subset_closure (mem_image_of_mem T (hx n)))
   have hyK : y ∈ K := closure_minimal hTK.image_subset hclosed hy
   have helim : Tendsto e atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
   have hdist : Tendsto (fun n => ‖x (φ n) - T (x (φ n))‖) atTop (𝓝 0) :=

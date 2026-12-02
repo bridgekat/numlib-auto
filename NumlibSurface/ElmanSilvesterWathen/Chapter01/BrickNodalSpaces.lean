@@ -6,7 +6,7 @@ import Numlib.FiniteElement.Assembly.AffineNodal
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BrickLocalNodal
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Conforming trilinear and triquadratic spaces on affine brick meshes
+# Elman, Silvester and Wathen, Chapter 1: Trilinear and triquadratic spaces on affine brick meshes
 
 This module accompanies Chapter 1 of [elman2014finite]. Each physical tensor basis function is
 continuously differentiable.

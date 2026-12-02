@@ -2156,9 +2156,11 @@ theorem exercise_9_32_l2 (L : Lp W 2 μ →ₗ.[ℝ] Lp V 2 μ)
     let left (i : ι) (p : X × X) := rankOneGreenKernel (b i : Lp W 2 μ) (a i) p.1 p.2
     let right (j : κ) (p : X × X) := rankOneGreenKernel (w j) (c j : Lp V 2 μ) p.1 p.2
     have hleft : MemLp (fun p : X × X => ∑ i, left i p) 2 (μ.prod μ) :=
-      memLp_finsetSum (f := left) Finset.univ (fun i _ => memLp_rankOneGreenKernel (b i : Lp W 2 μ) (a i))
+      memLp_finsetSum (f := left) Finset.univ
+        (fun i _ => memLp_rankOneGreenKernel (b i : Lp W 2 μ) (a i))
     have hright : MemLp (fun p : X × X => ∑ j, right j p) 2 (μ.prod μ) :=
-      memLp_finsetSum (f := right) Finset.univ (fun j _ => memLp_rankOneGreenKernel (w j) (c j : Lp V 2 μ))
+      memLp_finsetSum (f := right) Finset.univ
+        (fun j _ => memLp_rankOneGreenKernel (w j) (c j : Lp V 2 μ))
     change MemLp (fun p : X × X => G p.1 p.2 + (∑ i, left i p) + ∑ j, right j p) 2 (μ.prod μ)
     exact MemLp.add (MemLp.add hG₂ hleft) hright
   have hKgraph := isGeneralizedGreenKernel_iff_represented_graph L K U hU
@@ -2867,10 +2869,14 @@ private theorem halfSign_integrable {a b s : ℝ} (has : a ≤ s) (hsb : s ≤ b
     filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioc] with t ht
     change halfSign s t • h t = _
     rw [halfSign_eq_of_gt ht.1]
-  have hLa := (intervalIntegrable_iff_integrableOn_Ioc_of_le has).mp (hh.intervalIntegrable (μ := volume) a s)
-  have hHa := (intervalIntegrable_iff_integrableOn_Ioc_of_le hsb).mp (hh.intervalIntegrable (μ := volume) s b)
-  have hL : IntegrableOn F (Ioc a s) volume := (hLa.smul (1 / 2 : ℝ)).congr (Filter.EventuallyEq.symm hLo)
-  have hH : IntegrableOn F (Ioc s b) volume := (hHa.smul (-(1 / 2) : ℝ)).congr (Filter.EventuallyEq.symm hHi)
+  have hLa :=
+    (intervalIntegrable_iff_integrableOn_Ioc_of_le has).mp (hh.intervalIntegrable (μ := volume) a s)
+  have hHa :=
+    (intervalIntegrable_iff_integrableOn_Ioc_of_le hsb).mp (hh.intervalIntegrable (μ := volume) s b)
+  have hL : IntegrableOn F (Ioc a s) volume :=
+    (hLa.smul (1 / 2 : ℝ)).congr (Filter.EventuallyEq.symm hLo)
+  have hH : IntegrableOn F (Ioc s b) volume :=
+    (hHa.smul (-(1 / 2) : ℝ)).congr (Filter.EventuallyEq.symm hHi)
   have hUnion : Ioc a s ∪ Ioc s b = Ioc a b := Ioc_union_Ioc_eq_Ioc has hsb
   have hDisj : Disjoint (Ioc a s) (Ioc s b) := by
     apply Set.disjoint_left.mpr
@@ -3082,7 +3088,6 @@ open scoped ENNReal InnerProductSpace Topology
 
 section DirichletGradients
 
-set_option maxHeartbeats 1200000
 set_option autoImplicit false
 
 private abbrev DirichletScalarSpace {n : ℕ} (region : Opens (EuclideanSpace ℝ (Fin n))) :=
@@ -3103,12 +3108,14 @@ private def weakGradientCLM : SobolevEuclidean N 1 2 Ω →L[ℝ] DirichletVecto
   rw [one_mul]
   exact gradNorm_le_norm u
 
-private def weakDirichletGradientGraphMap : SobolevEuclideanZero N 1 2 Ω →L[ℝ] DirichletScalarSpace Ω × DirichletVectorSpace Ω :=
+private def weakDirichletGradientGraphMap :
+    SobolevEuclideanZero N 1 2 Ω →L[ℝ] DirichletScalarSpace Ω × DirichletVectorSpace Ω :=
   (SobolevMultiIndexZero.fnL ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume).prod
     ((weakGradientCLM Ω).comp (SobolevEuclideanZero N 1 2 Ω).subtypeL)
 
 private theorem weakDirichletGradientGraph_singleValued :
-    ∀ p : DirichletScalarSpace Ω × DirichletVectorSpace Ω, p ∈ (weakDirichletGradientGraphMap Ω).range → p.1 = 0 → p.2 = 0 := by
+    ∀ p : DirichletScalarSpace Ω × DirichletVectorSpace Ω,
+      p ∈ (weakDirichletGradientGraphMap Ω).range → p.1 = 0 → p.2 = 0 := by
   rintro p ⟨u, rfl⟩ hu
   have he : u = 0 := (SobolevMultiIndexZero.fnL_injective (F := ℝ)) (by
     change SobolevMultiIndexZero.fnL ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume u =
@@ -3125,16 +3132,22 @@ def weakDirichletGradient : DirichletScalarSpace Ω →ₗ.[ℝ] DirichletVector
 
 /-- The Dirichlet gradient graph consists of a zero-trace Sobolev function
 and its vector of weak first derivatives. -/
-theorem mem_weakDirichletGradient_graph_iff {u : DirichletScalarSpace Ω} {y : DirichletVectorSpace Ω} :
+theorem mem_weakDirichletGradient_graph_iff {u : DirichletScalarSpace Ω} {y :
+    DirichletVectorSpace Ω} :
     (u, y) ∈ (weakDirichletGradient Ω).graph ↔
-      ∃ x : SobolevEuclideanZero N 1 2 Ω, SobolevMultiIndexZero.fnL ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume x = u ∧ grad (x : SobolevEuclidean N 1 2 Ω) = y := by
+      ∃ x : SobolevEuclideanZero N 1 2 Ω,
+      SobolevMultiIndexZero.fnL ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume x = u ∧
+      grad (x : SobolevEuclidean N 1 2 Ω) = y := by
   rw [weakDirichletGradient, Submodule.toLinearPMap_graph_eq _
     (weakDirichletGradientGraph_singleValued Ω)]
-  change (∃ x : SobolevEuclideanZero N 1 2 Ω, (SobolevMultiIndexZero.fnL ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume x, grad (x : SobolevEuclidean N 1 2 Ω)) = (u, y)) ↔ _
+  change (∃ x : SobolevEuclideanZero N 1 2 Ω,
+    (SobolevMultiIndexZero.fnL ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume x,
+    grad (x : SobolevEuclidean N 1 2 Ω)) = (u, y)) ↔ _
   simp only [Prod.mk.injEq]
 
 /-- The Dirichlet gradient has dense domain in the underlying $L^2$ space. -/
-theorem dense_weakDirichletGradient_domain : Dense ((weakDirichletGradient Ω).domain : Set (DirichletScalarSpace Ω)) := by
+theorem dense_weakDirichletGradient_domain :
+    Dense ((weakDirichletGradient Ω).domain : Set (DirichletScalarSpace Ω)) := by
   apply (SobolevEuclideanZero.denseRange_fnL (Ω := Ω)).mono
   rintro u ⟨x, rfl⟩
   exact (weakDirichletGradient Ω).mem_domain_of_mem_graph
@@ -3160,7 +3173,8 @@ theorem isClosed_weakDirichletGradient : (weakDirichletGradient Ω).IsClosed := 
       exact ⟨by positivity, by nlinarith⟩
     exact hfg.trans (by linarith [le_max_left f g, le_max_right f g])
   have ht : AntilipschitzWith 2 A := A.antilipschitz_of_bound hbound
-  change IsClosed ((weakDirichletGradient Ω).graph : Set (DirichletScalarSpace Ω × DirichletVectorSpace Ω))
+  change IsClosed ((weakDirichletGradient Ω).graph :
+    Set (DirichletScalarSpace Ω × DirichletVectorSpace Ω))
   rw [weakDirichletGradient, Submodule.toLinearPMap_graph_eq _
     (weakDirichletGradientGraph_singleValued Ω)]
   exact ht.isClosed_range A.uniformContinuous
@@ -3171,20 +3185,27 @@ def IsWeakNegativeDivergence (y : DirichletVectorSpace Ω) (g : DirichletScalarS
     ∀ φ ∈ testFunctions ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume,
       ⟪grad φ, y⟫_ℝ = ⟪fnL ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume φ, g⟫_ℝ
 
-private theorem weakNegativeDivergence_iff_forall (y : DirichletVectorSpace Ω) (g : DirichletScalarSpace Ω) :
+private theorem weakNegativeDivergence_iff_forall (y : DirichletVectorSpace Ω) (g :
+    DirichletScalarSpace Ω) :
     IsWeakNegativeDivergence Ω y g ↔
-      ∀ x : SobolevEuclideanZero N 1 2 Ω, ⟪grad (x : SobolevEuclidean N 1 2 Ω), y⟫_ℝ = ⟪SobolevMultiIndexZero.fnL ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume x, g⟫_ℝ := by
+      ∀ x : SobolevEuclideanZero N 1 2 Ω, ⟪grad (x : SobolevEuclidean N 1 2 Ω),
+      y⟫_ℝ = ⟪SobolevMultiIndexZero.fnL ℝ
+      (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume x, g⟫_ℝ := by
   constructor
   · intro hy x
     let F := (innerSL ℝ y).comp (weakGradientCLM Ω)
     let G := (innerSL ℝ g).comp (fnL ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume)
-    have hmatch : ∀ φ ∈ testFunctions ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume, F φ = G φ := by
+    have hmatch : ∀ φ ∈ testFunctions ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume,
+        F φ = G φ := by
       intro φ hφ
       change ⟪y, grad φ⟫_ℝ = ⟪g, fnL ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume φ⟫_ℝ
-      rw [← real_inner_comm y (grad φ), ← real_inner_comm g (fnL ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume φ)]
+      rw [← real_inner_comm y (grad φ),
+        ← real_inner_comm g (fnL ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume φ)]
       exact hy φ hφ
     have he := SobolevEuclideanZero.ext_on_testFunctions hmatch x.property
-    change ⟪y, grad (x : SobolevEuclidean N 1 2 Ω)⟫_ℝ = ⟪g, fnL ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume (x : SobolevEuclidean N 1 2 Ω)⟫_ℝ at he
+    change ⟪y, grad (x : SobolevEuclidean N 1 2 Ω)⟫_ℝ = ⟪g,
+      fnL ℝ (EuclideanSpace.basisFun (Fin N) ℝ).toBasis 1 2 Ω volume (x :
+      SobolevEuclidean N 1 2 Ω)⟫_ℝ at he
     exact (real_inner_comm _ _).trans (he.trans (real_inner_comm _ _))
   · intro h φ hφ
     have hmem : φ ∈ SobolevEuclideanZero N 1 2 Ω := subset_closure hφ
@@ -3192,7 +3213,8 @@ private theorem weakNegativeDivergence_iff_forall (y : DirichletVectorSpace Ω) 
 
 /-- **Exercise 27(b)** of [benIsrael2003generalized], Chapter 9.
 The adjoint graph is the maximal square-integrable weak negative divergence. -/
-theorem mem_weakDirichletGradient_adjoint_graph_iff {y : DirichletVectorSpace Ω} {g : DirichletScalarSpace Ω} :
+theorem mem_weakDirichletGradient_adjoint_graph_iff {y : DirichletVectorSpace Ω} {g :
+    DirichletScalarSpace Ω} :
     (y, g) ∈ (weakDirichletGradient Ω).adjoint.graph ↔ IsWeakNegativeDivergence Ω y g := by
   rw [LinearPMap.adjoint_graph_eq_graph_adjoint (dense_weakDirichletGradient_domain Ω),
     Submodule.mem_adjoint_iff, weakNegativeDivergence_iff_forall]
@@ -3226,14 +3248,18 @@ private theorem mem_partialComp_graph_iff {E F G : Type*}
           have he : (⟨A u, hy⟩ : B.domain) = v := Subtype.ext hv.symm
           rwa [he])⟩
 
-private theorem weakNegativeDivergence_grad_iff (x : SobolevEuclideanZero N 1 2 Ω) (g : DirichletScalarSpace Ω) :
+private theorem weakNegativeDivergence_grad_iff (x : SobolevEuclideanZero N 1 2 Ω) (g :
+    DirichletScalarSpace Ω) :
     IsWeakNegativeDivergence Ω (grad (x : SobolevEuclidean N 1 2 Ω)) g ↔
-      ∀ φ ∈ (SobolevEuclideanZero N 1 2 Ω), Elliptic.dirichletForm Ω (x : SobolevEuclidean N 1 2 Ω) φ = Elliptic.load Ω g φ := by
-  have hForm (φ : SobolevEuclidean N 1 2 Ω) : Elliptic.dirichletForm Ω (x : SobolevEuclidean N 1 2 Ω) φ =
+      ∀ φ ∈ (SobolevEuclideanZero N 1 2 Ω),
+      Elliptic.dirichletForm Ω (x : SobolevEuclidean N 1 2 Ω) φ = Elliptic.load Ω g φ := by
+  have hForm (φ : SobolevEuclidean N 1 2 Ω) :
+    Elliptic.dirichletForm Ω (x : SobolevEuclidean N 1 2 Ω) φ =
       ⟪grad φ, grad (x : SobolevEuclidean N 1 2 Ω)⟫_ℝ := by
     rw [Elliptic.dirichletForm_apply_inner, PiLp.inner_apply]
     exact Finset.sum_congr rfl fun i _ => real_inner_comm
-      (weakDeriv φ (MultiIndexLE.single i)) (weakDeriv (x : SobolevEuclidean N 1 2 Ω) (MultiIndexLE.single i))
+      (weakDeriv φ (MultiIndexLE.single i))
+        (weakDeriv (x : SobolevEuclidean N 1 2 Ω) (MultiIndexLE.single i))
   rw [weakNegativeDivergence_iff_forall]
   constructor
   · intro h φ hφ
@@ -3320,7 +3346,8 @@ private theorem realLpTensor_orthonormal {X ι : Type*} [MeasurableSpace X] {μ 
   rw [realLpTensor_inner, orthonormal_iff_ite.mp he, orthonormal_iff_ite.mp he]
   by_cases h₁ : p.1 = q.1 <;> by_cases h₂ : p.2 = q.2 <;> simp [Prod.ext_iff, h₁, h₂]
 
-private theorem row_integral_tensor_inner {X : Type*} [MeasurableSpace X] {μ : Measure X} [SFinite μ]
+private theorem row_integral_tensor_inner {X : Type*} [MeasurableSpace X] {μ :
+    Measure X} [SFinite μ]
     (f : Lp ℝ 2 (μ.prod μ)) (u v : Lp ℝ 2 μ) :
     ⟪u, IntegralOperator.l2KernelCLM (Lp.memLp f) v⟫_ℝ =
       ⟪realLpTensor u v, f⟫_ℝ := by
@@ -3606,7 +3633,8 @@ def scalarIntervalOperator (A : H →L[ℝ] S) (W : Submodule ℝ H) : S →ₗ.
 theorem mem_scalarIntervalOperator_graph_iff (A : H →L[ℝ] S) (W : Submodule ℝ H) {x y : S} :
     (x, y) ∈ (scalarIntervalOperator A W).graph ↔
       ∃ u : W, SobolevInterval.deriv u.val 0 = x ∧ A u.val = y := by
-  rw [scalarIntervalOperator, Submodule.toLinearPMap_graph_eq _ (scalarSobolevGraph_singleValued A W)]
+  rw [scalarIntervalOperator,
+    Submodule.toLinearPMap_graph_eq _ (scalarSobolevGraph_singleValued A W)]
   change (∃ u : W, (SobolevInterval.deriv u.val 0, A u.val) = (x, y)) ↔ _
   simp only [Prod.mk.injEq]
 
@@ -3742,14 +3770,16 @@ private theorem scalarSobolev_graph_estimate
       ε * ∑ j, ‖M j‖ ≤ ε * K :=
         mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) hε.le
       _ = 1 / 2 := by dsimp [ε]; field_simp [hK.ne']
-  obtain ⟨E, hE, hnorm⟩ := SobolevIntervalLp.exists_norm_le_mul_norm_deriv_add (p := 2) (I := TopologicalSpace.Opens.Ioo l r) hI (n + 1)
+  obtain ⟨E, hE, hnorm⟩ := SobolevIntervalLp.exists_norm_le_mul_norm_deriv_add (p := 2) (I :=
+    TopologicalSpace.Opens.Ioo l r) hI (n + 1)
   refine ⟨E * (1 + 2 * ‖B‖ + 2 * D), by positivity, fun u => ?_⟩
   let x := SobolevInterval.deriv u 0
   let y := A u
   let z := SobolevInterval.deriv u last
   have hlow : ‖∑ j, M j (SobolevInterval.deriv u j.castSucc)‖ ≤ ‖z‖ / 2 + D * ‖x‖ := by
     calc
-      ‖∑ j, M j (SobolevInterval.deriv u j.castSucc)‖ ≤ ∑ j, ‖M j (SobolevInterval.deriv u j.castSucc)‖ :=
+      ‖∑ j, M j (SobolevInterval.deriv u j.castSucc)‖ ≤ ∑ j,
+        ‖M j (SobolevInterval.deriv u j.castSucc)‖ :=
         norm_sum_le ..
       _ ≤ ∑ j, ‖M j‖ * (ε * ‖z‖ + C j * ‖x‖) :=
         Finset.sum_le_sum fun j _ => (ContinuousLinearMap.le_opNorm (M j) _).trans
@@ -3800,7 +3830,8 @@ theorem isClosed_scalarIntervalOperator
     rw [Prod.norm_def]
     exact hbound u.val
   change IsClosed ((scalarIntervalOperator (scalarSobolevExpression c hc) W).graph : Set (S × S))
-  rw [scalarIntervalOperator, Submodule.toLinearPMap_graph_eq _ (scalarSobolevGraph_singleValued _ _)]
+  rw [scalarIntervalOperator,
+    Submodule.toLinearPMap_graph_eq _ (scalarSobolevGraph_singleValued _ _)]
   exact hA.isClosed_range A.uniformContinuous
 
 /-- The closed operator assertion in **Exercise 28(a)** of
@@ -4322,7 +4353,8 @@ theorem finrank_restrictedBoundary_index [FiniteDimensional ℝ M]
   have hk := (restrictedBoundaryKernelEquiv A B).finrank_eq
   have hquot := W.finrank_quotient_add_finrank
   have hEq : finrank ℝ (Y ⧸ Ob.ker) = finrank ℝ (M ⧸ W) :=
-    (Ob.toLinearMap.quotKerEquivOfSurjective (boundaryObstruction_surjective A B J hJ hB)).finrank_eq
+    (Ob.toLinearMap.quotKerEquivOfSurjective
+      (boundaryObstruction_surjective A B J hJ hB)).finrank_eq
   rw [range_restrictedBoundary_eq_ker_obstruction A B J hJ]
   change _ + _ = finrank ℝ (Y ⧸ Ob.ker) + _
   change finrank ℝ W + _ = _ at hRank
@@ -4346,7 +4378,8 @@ local notation "last" => Fin.last (n + 1)
 
 /-- The normalized companion matrix acts on successive derivatives of a scalar solution. -/
 def scalarNormalizedCompanion (c : Fin (n + 2) → ℝ → ℝ) (t : ℝ) : J →L[ℝ] J :=
-  ContinuousLinearMap.pi (Fin.lastCases 0 (fun j : Fin n => ContinuousLinearMap.proj (R := ℝ) j.succ))
+  ContinuousLinearMap.pi (Fin.lastCases 0 (fun j :
+    Fin n => ContinuousLinearMap.proj (R := ℝ) j.succ))
     - ∑ j : Fin (n + 1), (c j.castSucc t / c last t) •
       (ContinuousLinearMap.proj (R := ℝ) j).smulRight (Pi.single (Fin.last n) 1)
 
@@ -4421,13 +4454,15 @@ private theorem scalarSobolevJet_solves (hlr : l < r) (c : Fin (n + 2) → ℝ �
     let q := scalarSobolevJet u
     let y := scalarCoefficientMultiplier (fun t => (c last t)⁻¹) ((hc last).inv₀ hnz)
       (scalarSobolevExpression c hc u)
-    ∀ t ∈ Icc l r, q t = q l + ∫ x in l..t, scalarNormalizedCompanion c x (q x) + scalarJetForcing y x := by
+    ∀ t ∈ Icc l r, q t = q l + ∫ x in l..t,
+      scalarNormalizedCompanion c x (q x) + scalarJetForcing y x := by
   dsimp only
   let q := scalarSobolevJet u
   let y := scalarCoefficientMultiplier (fun t => (c last t)⁻¹) ((hc last).inv₀ hnz)
     (scalarSobolevExpression c hc u)
   intro t ht
-  have hB := (continuousOn_scalarNormalizedCompanion c hc hnz).clm_apply (continuousOn_scalarSobolevJet hlr u)
+  have hB := (continuousOn_scalarNormalizedCompanion c hc hnz).clm_apply
+    (continuousOn_scalarSobolevJet hlr u)
   have hgI : IntegrableOn (scalarJetForcing y : ℝ → J) (Icc l r) := by
     rw [IntegrableOn, ← restrict_Ioo_eq_restrict_Icc]
     exact integrableOn_scalarJetForcing y
@@ -4453,7 +4488,8 @@ private theorem scalarSobolevJet_solves (hlr : l < r) (c : Fin (n + 2) → ℝ �
         ((hc last).inv₀ hnz) (scalarSobolevExpression c hc u),
       scalarSobolevExpression_apply_ae c hc u, hRep, ae_restrict_mem measurableSet_Ioo]
       with x hy hA hRep hx
-    simp only [F, Pi.add_apply, scalarNormalizedCompanion_apply_last, scalarJetForcing, Pi.single_eq_same,
+    simp only [F, Pi.add_apply, scalarNormalizedCompanion_apply_last, scalarJetForcing,
+      Pi.single_eq_same,
       Fin.succ_last]
     have hA' : (scalarSobolevExpression c hc u) x =
         (∑ j : Fin (n + 1), c j.castSucc x * SobolevInterval.deriv u j.castSucc x) +
@@ -4461,7 +4497,8 @@ private theorem scalarSobolevJet_solves (hlr : l < r) (c : Fin (n + 2) → ℝ �
       hA.trans (Fin.sum_univ_castSucc (fun j : Fin (n + 2) => c j x * SobolevInterval.deriv u j x))
     rw [show y x = _ from hy, hA']
     have hsum : (∑ j : Fin (n + 1), (c j.castSucc x / c last x) * q x j) =
-        (c last x)⁻¹ * ∑ j : Fin (n + 1), c j.castSucc x * SobolevInterval.deriv u j.castSucc x := by
+        (c last x)⁻¹ * ∑ j : Fin (n + 1),
+        c j.castSucc x * SobolevInterval.deriv u j.castSucc x := by
       rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun j _ => by rw [hRep]; ring
     rw [hsum, mul_add, ← mul_assoc, inv_mul_cancel₀ (hnz x (Ioo_subset_Icc_self hx)), one_mul]
@@ -4576,7 +4613,8 @@ theorem exists_scalarSobolev_initialValue (hlr : l < r)
     simp [f, g, B, scalarJetForcing, scalarNormalizedCompanion_apply_castSucc]
   have hinit : q l = v₀ := by
     simpa using heq l (left_mem_Icc.mpr hlr.le)
-  obtain ⟨u, hu, htop⟩ := scalarSobolev_of_integral_jet hlr q f hq hf hshift (by simpa only [hinit] using heq)
+  obtain ⟨u, hu, htop⟩ :=
+    scalarSobolev_of_integral_jet hlr q f hq hf hshift (by simpa only [hinit] using heq)
   refine ⟨u, ?_, ?_⟩
   · apply Lp.ext
     have hRep : ∀ᵐ t ∂μ, ∀ j, SobolevInterval.deriv u j.castSucc t = q t j := by
@@ -4611,7 +4649,8 @@ private theorem scalarSobolevJet_injective_on {u v : H}
   have h₁ := (scalarSobolevJet_apply_ae u 0).symm
   have h₂ := scalarSobolevJet_apply_ae v 0
   have hmid : (fun t => scalarSobolevJet u t 0) =ᵐ[μ] (fun t => scalarSobolevJet v t 0) :=
-    ae_restrict_of_forall_mem measurableSet_Ioo (fun t ht => congrFun (h (Ioo_subset_Icc_self ht)) 0)
+    ae_restrict_of_forall_mem measurableSet_Ioo
+      (fun t ht => congrFun (h (Ioo_subset_Icc_self ht)) 0)
   exact h₁.trans (hmid.trans h₂)
 
 /-- For fixed square-integrable forcing, the left endpoint jet determines
@@ -4624,7 +4663,8 @@ theorem scalarSobolev_initialValue_injective (hlr : l < r)
     u = v := by
   have hinit : scalarSobolevJet u l = scalarSobolevJet v l := by
     funext j
-    simpa only [Function.comp_apply, scalarSobolevBoundaryTrace_apply, Sum.elim_inl, scalarSobolevJet] using congrFun hI j
+    simpa only [Function.comp_apply, scalarSobolevBoundaryTrace_apply, Sum.elim_inl,
+      scalarSobolevJet] using congrFun hI j
   let B := scalarNormalizedCompanion c
   let N := scalarCoefficientMultiplier (fun t => (c last t)⁻¹) ((hc last).inv₀ hnz)
   let g : ℝ → J := scalarJetForcing (N (scalarSobolevExpression c hc u))
@@ -4651,14 +4691,16 @@ local notation "last" => Fin.last (n + 1)
 
 private def scalarTraceSide (hlr : l < r) (side : Fin (n + 1) → Fin (n + 1) ⊕ Fin (n + 1)) :
     H →L[ℝ] J :=
-  ContinuousLinearMap.pi (fun j => (ContinuousLinearMap.proj (side j)).comp (scalarSobolevBoundaryTrace hlr))
+  ContinuousLinearMap.pi (fun j =>
+    (ContinuousLinearMap.proj (side j)).comp (scalarSobolevBoundaryTrace hlr))
 
 /-- The scalar equation and its left initial jet give continuous linear
 coordinates on the entire order-\(n+1\) Sobolev space. -/
 def scalarSobolevInitialEquiv (hlr : l < r)
     (c : Fin (n + 2) → ℝ → ℝ) (hc : ∀ j, ContinuousOn (c j) (Icc l r))
     (hnz : ∀ t ∈ Icc l r, c last t ≠ 0) : H ≃L[ℝ] S × J :=
-  ContinuousLinearEquiv.ofBijective ((scalarSobolevExpression c hc).prod (scalarTraceSide hlr Sum.inl))
+  ContinuousLinearEquiv.ofBijective
+    ((scalarSobolevExpression c hc).prod (scalarTraceSide hlr Sum.inl))
     (LinearMap.ker_eq_bot.mpr fun u v hv =>
       scalarSobolev_initialValue_injective hlr c hc hnz
         (congrArg Prod.fst hv) (congrArg Prod.snd hv))
@@ -4706,7 +4748,8 @@ theorem mem_constrainedScalarIntervalOperator_range_iff (hlr : l < r)
   let A := scalarSobolevExpression c hc
   let W := scalarSobolevBoundarySpace hlr M
   let B := scalarSobolevBoundaryResidual hlr M
-  change y ∈ (scalarIntervalOperator A W).toFun.range ↔ ∃ z : J, B (F.symm (0, z)) = B (F.symm (y, 0))
+  change y ∈ (scalarIntervalOperator A W).toFun.range ↔ ∃ z :
+    J, B (F.symm (0, z)) = B (F.symm (y, 0))
   rw [mem_scalarIntervalOperator_range_iff]
   have hsplit (y : S) (z : J) : F.symm (y, z) = F.symm (y, 0) + F.symm (0, z) := by
     rw [← map_add]
@@ -4762,13 +4805,15 @@ theorem constrainedScalarIntervalOperator_carrier_inverse (hlr : l < r)
     (M : Matrix (Fin m) (Fin (n + 1) ⊕ Fin (n + 1)) ℝ) :
     let L := constrainedScalarIntervalOperator hlr c hc M
     (restrictCarrier L).IsClosed ∧ (restrictCarrier L).ker = ⊥ ∧
-      (restrictCarrier L).toFun.range = L.toFun.range ∧ IsBoundedOperator (restrictCarrier L).inverse ∧
+      (restrictCarrier L).toFun.range = L.toFun.range ∧
+      IsBoundedOperator (restrictCarrier L).inverse ∧
       (maximalTsengInverse L).domain = ⊤ ∧ IsBoundedOperator (maximalTsengInverse L) ∧
       (maximalTsengInverse L).ker = L.toFun.rangeᗮ := by
   dsimp only
   let L := constrainedScalarIntervalOperator hlr c hc M
   have hL : L.IsClosed := isClosed_constrainedScalarIntervalOperator hlr c hc hnz M
-  have hR : IsClosed (L.toFun.range : Set S) := isClosed_range_constrainedScalarIntervalOperator hlr c hc hnz M
+  have hR : IsClosed (L.toFun.range : Set S) :=
+    isClosed_range_constrainedScalarIntervalOperator hlr c hc hnz M
   have hN : IsNormallySolvable L := ⟨hL, hR⟩
   exact ⟨restrictCarrier_isClosed L hL, restrictCarrier_ker L,
     restrictCarrier_range L (isDecomposable_of_isClosed L.ker_le_domain hL.isClosed_ker),
@@ -4790,7 +4835,8 @@ local notation "J" => (Fin (n + 1) → ℝ)
 local notation "last" => Fin.last (n + 1)
 
 private theorem mem_scalarIntervalOperator_ker_iff (A : H →L[ℝ] S) (W : Submodule ℝ H) (x : S) :
-    x ∈ (scalarIntervalOperator A W).ker ↔ ∃ u : W, SobolevInterval.deriv u.val 0 = x ∧ A u.val = 0 := by
+    x ∈ (scalarIntervalOperator A W).ker ↔ ∃ u :
+      W, SobolevInterval.deriv u.val 0 = x ∧ A u.val = 0 := by
   rw [LinearPMap.mem_ker_iff]
   constructor
   · rintro ⟨z, rfl, hz⟩
@@ -4902,7 +4948,8 @@ theorem finrank_ker_constrainedScalarIntervalOperator (hlr : l < r)
       ⟨⟨G y.val, hGm⟩, congrArg Prod.fst (hG y.val)⟩
     apply Subtype.ext
     exact inner_self_eq_zero.mp ((Submodule.mem_orthogonal _ _).mp y.2 y.val hyR)
-  simpa only [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] using P.finrank_le_finrank_of_injective hinj
+  simpa only [Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
+    using P.finrank_le_finrank_of_injective hinj
 
 /-- The two orthogonal projection identities in **Exercise 28(g)**. -/
 theorem constrainedScalarIntervalOperator_inverse_projections (hlr : l < r)
@@ -4915,13 +4962,16 @@ theorem constrainedScalarIntervalOperator_inverse_projections (hlr : l < r)
     letI := (isClosed_range_constrainedScalarIntervalOperator hlr c hc hnz M).completeSpace_coe
     let h := isTsengInverse_maximalTsengInverse_of_isClosed hL
     (∀ x : L.domain, P ⟨L x, h.range_le_domain ⟨x, rfl⟩⟩ = L.kerᗮ.starProjection x) ∧
-      (∀ y : P.domain, L ⟨P y, h.inverse_range_le_domain ⟨y, rfl⟩⟩ = L.toFun.range.starProjection y) := by
+      (∀ y : P.domain, L ⟨P y, h.inverse_range_le_domain ⟨y, rfl⟩⟩ =
+      L.toFun.range.starProjection y) := by
   dsimp only
   let L := constrainedScalarIntervalOperator hlr c hc M
   have hL : L.IsClosed := isClosed_constrainedScalarIntervalOperator hlr c hc hnz M
-  have hR : IsClosed (L.toFun.range : Set S) := isClosed_range_constrainedScalarIntervalOperator hlr c hc hnz M
+  have hR : IsClosed (L.toFun.range : Set S) :=
+    isClosed_range_constrainedScalarIntervalOperator hlr c hc hnz M
   refine ⟨fun x => maximalTsengInverse_apply_image hL x, ?_⟩
-  have hs := (theorem_2_projections L (isDecomposable_of_isClosed L.ker_le_domain hL.isClosed_ker).2).2
+  have hs :=
+    (theorem_2_projections L (isDecomposable_of_isClosed L.ker_le_domain hL.isClosed_ker).2).2
   have hclosed : L.toFun.range.topologicalClosure = L.toFun.range := by
     apply SetLike.coe_injective
     exact hR.closure_eq
@@ -5082,7 +5132,8 @@ theorem scalarInitialBoundaryMatrix_mulVec (hlr : l < r)
     (hnz : ∀ t ∈ Icc l r, c last t ≠ 0)
     (M : Matrix (Fin m) (Fin (n + 1) ⊕ Fin (n + 1)) ℝ) (z : J) :
     scalarInitialBoundaryMatrix hlr c hc hnz M *ᵥ z =
-      scalarSobolevBoundaryResidual hlr M ((scalarSobolevInitialEquiv hlr c hc hnz).symm (0, z)) := by
+      scalarSobolevBoundaryResidual hlr M
+      ((scalarSobolevInitialEquiv hlr c hc hnz).symm (0, z)) := by
   unfold scalarInitialBoundaryMatrix
   rw [LinearMap.toMatrix'_mulVec]
   rfl
@@ -5230,7 +5281,8 @@ def squareL2Equiv : Lp ℝ 2 (volume.restrict (dirichletSquare : Set V₂)) ≃�
   obtain ⟨v, hv, he⟩ := measurableEmbedding_squareInclusion.exists_measurable_extend hm
     (fun _ => ⟨(0 : ℝ)⟩)
   have hV : MemLp v 2 (volume.restrict (dirichletSquare : Set V₂)) := by
-    rw [← squareInclusion_preserving.map_eq, measurableEmbedding_squareInclusion.memLp_map_measure_iff,
+    rw [← squareInclusion_preserving.map_eq,
+      measurableEmbedding_squareInclusion.memLp_map_measure_iff,
       he]
     exact (memLp_congr_ae hg).mp (Lp.memLp u)
   refine ⟨hV.toLp _, ?_⟩
@@ -5440,7 +5492,8 @@ private theorem squareDirichletGreenOperator_repr (f : Lp ℝ 2 ν□) (j : ℕ 
     squareSineBasis.repr (squareL2Equiv (squareDirichletGreenOperator f)) j =
       (squareSineEigenvalue j)⁻¹ * squareSineBasis.repr (squareL2Equiv f) j := by
   simp only [squareDirichletGreenOperator, ContinuousLinearMap.comp_apply,
-    LinearIsometry.coe_toContinuousLinearMap, LinearIsometryEquiv.coe_toLinearIsometry, LinearIsometryEquiv.apply_symm_apply]
+    LinearIsometry.coe_toContinuousLinearMap, LinearIsometryEquiv.coe_toLinearIsometry,
+    LinearIsometryEquiv.apply_symm_apply]
   exact squareSineGreenKernel_action_repr _ j
 
 private theorem squareDirichletGreenOperator_mode (j : ℕ × ℕ) :
@@ -5458,12 +5511,14 @@ private theorem squareDirichletGreenOperator_mode (j : ℕ × ℕ) :
   · simp [he]
 
 private theorem hasSum_squareDirichletMode_repr (f : Lp ℝ 2 ν□) :
-    HasSum (fun j : ℕ × ℕ => squareSineBasis.repr (squareL2Equiv f) j • squareDirichletMode j) f := by
+    HasSum (fun j : ℕ × ℕ => squareSineBasis.repr (squareL2Equiv f) j •
+      squareDirichletMode j) f := by
   have h := (squareSineBasis.hasSum_repr (squareL2Equiv f)).mapL
     squareL2Equiv.symm.toLinearIsometry.toContinuousLinearMap
   have h₁ (j : ℕ × ℕ) : squareL2Equiv.symm (squareSineBasis j) = squareDirichletMode j := by
     rw [← squareL2Equiv_dirichletMode, LinearIsometryEquiv.symm_apply_apply]
-  simpa only [LinearIsometry.coe_toContinuousLinearMap, LinearIsometryEquiv.coe_toLinearIsometry, map_smul, h₁,
+  simpa only [LinearIsometry.coe_toContinuousLinearMap, LinearIsometryEquiv.coe_toLinearIsometry,
+    map_smul, h₁,
     LinearIsometryEquiv.symm_apply_apply] using h
 
 /-- **Exercise 27(d)** of [benIsrael2003generalized], Chapter 9.
@@ -5483,7 +5538,8 @@ theorem squareDirichletGreenOperator_rightInverse (f : Lp ℝ 2 ν□) :
   have hs : ((∑ j ∈ s, C (ξ j • squareDirichletMode j)), ∑ j ∈ s, ξ j • squareDirichletMode j) =
       ∑ j ∈ s, (C (ξ j • squareDirichletMode j), ξ j • squareDirichletMode j) := by
     apply Prod.ext <;> simp [Prod.fst_sum, Prod.snd_sum]
-  change ((∑ j ∈ s, C (ξ j • squareDirichletMode j)), ∑ j ∈ s, ξ j • squareDirichletMode j) ∈ L.graph
+  change ((∑ j ∈ s, C (ξ j • squareDirichletMode j)), ∑ j ∈ s, ξ j • squareDirichletMode j) ∈
+    L.graph
   rw [hs]
   apply L.graph.sum_mem
   intro j _
@@ -5890,7 +5946,8 @@ private theorem scalarFundamental_ae_forcing_variation (hlr : l < r)
         AbsolutelyContinuousOnInterval (fun t => ∑ j ∈ T, X t (Pi.single j 1) i * w t j) l r := by
       classical
       induction T using Finset.induction_on with
-      | empty => simpa only [Finset.sum_empty] using (contDiffOn_const (c := (0 : ℝ))).absolutelyContinuousOnInterval
+      | empty => simpa only [Finset.sum_empty]
+        using (contDiffOn_const (c := (0 : ℝ))).absolutelyContinuousOnInterval
       | @insert j T hj hT =>
         simpa only [Finset.sum_insert hj] using ((hXac i j).fun_mul (hwAC j)).fun_add hT
     refine (hsum Finset.univ).congr ?_
@@ -5902,7 +5959,8 @@ private theorem scalarFundamental_ae_forcing_variation (hlr : l < r)
       rw [IntegrableOn, ← restrict_Ioo_eq_restrict_Icc]
       exact integrableOn_scalarJetForcing (N y)
     have hG : IntervalIntegrable G volume l s :=
-      (intervalIntegrable_of_continuousOn_Icc ((continuousOn_scalarNormalizedCompanion c hc hnz).clm_apply hqc) hs).add
+      (intervalIntegrable_of_continuousOn_Icc
+        ((continuousOn_scalarNormalizedCompanion c hc hnz).clm_apply hqc) hs).add
         ((hgI.mono_set (uIcc_subset_Icc (left_mem_Icc.mpr hlr.le) hs)).intervalIntegrable)
     funext i
     let P : J →L[ℝ] ℝ := ContinuousLinearMap.proj i
@@ -5925,7 +5983,8 @@ private theorem scalarFundamental_ae_forcing_variation (hlr : l < r)
     have hh := congrArg Prod.snd (scalarSobolevInitialEquiv_apply hlr c hc hnz u)
     rw [hf] at hh
     funext i
-    simpa only [Function.comp_apply, scalarSobolevBoundaryTrace_apply, Sum.elim_inl, scalarSobolevJet]
+    simpa only [Function.comp_apply, scalarSobolevBoundaryTrace_apply, Sum.elim_inl,
+      scalarSobolevJet]
       using (congrFun hh i).symm
   have hy : scalarSobolevExpression c hc u = y := (congrArg Prod.fst
     (scalarSobolevInitialEquiv_apply hlr c hc hnz u)).symm.trans (congrArg Prod.fst hf)
@@ -5954,7 +6013,8 @@ private theorem scalarWronskianGreen_action (hlr : l < r)
       ((scalarNormalizedCompanion c t).comp (X t : J →L[ℝ] J)) t) :
     let u := (scalarSobolevInitialEquiv hlr c hc hnz).symm (y, 0)
     EqOn (fun s => scalarSobolevJet u s 0)
-      (fun s => ∫ t in Ioo l r, scalarWronskianGreenKernel l r c (scalarFundamentalBasis X) s t * y t)
+      (fun s => ∫ t in Ioo l r,
+        scalarWronskianGreenKernel l r c (scalarFundamentalBasis X) s t * y t)
       (Icc l r) := by
   dsimp only
   let F := scalarSobolevInitialEquiv hlr c hc hnz
@@ -6007,7 +6067,8 @@ theorem exists_scalarWronskianGreen_action (hlr : l < r)
       ∀ y : S,
         let u := (scalarSobolevInitialEquiv hlr c hc hnz).symm (y, 0)
         (SobolevInterval.deriv u 0 : ℝ → ℝ) =ᵐ[μ]
-          fun s => ∫ t in Ioo l r, scalarWronskianGreenKernel l r c (scalarFundamentalBasis X) s t * y t := by
+          fun s => ∫ t in Ioo l r,
+            scalarWronskianGreenKernel l r c (scalarFundamentalBasis X) s t * y t := by
   obtain ⟨X, hX₀, hXc, hXi, hXd, _⟩ := exists_firstOrderFundamentalFamily_hasDerivAt
     (left_mem_Icc.mpr hlr.le) (continuousOn_scalarNormalizedCompanion c hc hnz)
   refine ⟨X, hX₀, ?_, fun y => ?_⟩
@@ -6018,7 +6079,8 @@ theorem exists_scalarWronskianGreen_action (hlr : l < r)
     let u := (scalarSobolevInitialEquiv hlr c hc hnz).symm (y, 0)
     exact (scalarSobolevJet_apply_ae u 0).symm.trans
       (ae_restrict_of_forall_mem measurableSet_Ioo
-        (fun s hs => scalarWronskianGreen_action hlr c hc hnz y X hXc hXi hXd (Ioo_subset_Icc_self hs)))
+        (fun s hs => scalarWronskianGreen_action hlr c hc hnz y X hXc hXi hXd
+          (Ioo_subset_Icc_self hs)))
 
 end ScalarGreenIntegral
 
@@ -6069,7 +6131,8 @@ private theorem memLp_scalarWronskianGreen_action (hlr : l < r)
       exact h'.trans (le_max_right _ _)
     · simp only [g, ite_eq_right h, norm_zero]
       exact le_max_left _ _
-  refine ((memLp_top_of_bound hg.aestronglyMeasurable _ hbound).mono_exponent (p := 2) le_top).ae_eq ?_
+  refine ((memLp_top_of_bound hg.aestronglyMeasurable _ hbound).mono_exponent (p :=
+    2) le_top).ae_eq ?_
   filter_upwards [hpair] with p hp
   have ht := Ioo_subset_Icc_self hp.2
   rw [scalarWronskianGreenKernel_eq_fundamental hlr c X hXd ht]
@@ -6134,7 +6197,8 @@ private theorem finite_scalarProjectedCorrection (hlr : l < r)
   let b := freeScalarIntervalOperator_ker_equiv hlr c hc hnz
   let : Module.Finite ℝ Lf.ker := Module.Finite.of_surjective b.toLinearMap b.surjective
   have hL : L.IsClosed := isClosed_constrainedScalarIntervalOperator hlr c hc hnz M
-  have hN : IsNormallySolvable L := ⟨hL, isClosed_range_constrainedScalarIntervalOperator hlr c hc hnz M⟩
+  have hN : IsNormallySolvable L :=
+    ⟨hL, isClosed_range_constrainedScalarIntervalOperator hlr c hc hnz M⟩
   have hPD : P.domain = ⊤ := maximalTsengInverse_domain_eq_top_of_normallySolvable hN
   have hT (y : S) (hy : y ∈ P.domain) : T y = P ⟨y, hy⟩ :=
     (scalarBoundaryCorrectedSolution_maximalInverse hlr c hc hnz M U hU ⟨y, hy⟩).symm
@@ -6145,7 +6209,8 @@ private theorem finite_scalarProjectedCorrection (hlr : l < r)
     have hPz : z ∈ P.domain := by simp [hPD]
     have htz : T y = T z := by
       change L.kerᗮ.starProjection (D (scalarBoundaryCorrectedSolution hlr c hc hnz M U z)) =
-        L.kerᗮ.starProjection (D (scalarBoundaryCorrectedSolution hlr c hc hnz M U (R.starProjection z)))
+        L.kerᗮ.starProjection
+        (D (scalarBoundaryCorrectedSolution hlr c hc hnz M U (R.starProjection z)))
       rw [Submodule.starProjection_eq_self_iff.mpr hz]
     obtain ⟨x, hx₀, hx⟩ := L.mem_graph_iff.mp
       (show (P ⟨z, hPz⟩, z) ∈ L.graph from by
@@ -6175,7 +6240,8 @@ private theorem finite_scalarProjectedCorrection (hlr : l < r)
 private theorem scalar_finiteRank_greenKernel (A : S →L[ℝ] S) [Module.Finite ℝ A.range] :
     ∃ (k : ℕ) (u v : Fin k → S),
       MemLp (fun p : ℝ × ℝ => ∑ i, rankOneGreenKernel (u i) (v i) p.1 p.2) 2 ((μ).prod μ) ∧
-      ∀ y : S, RepresentsGreenAction (fun s t => ∑ i, rankOneGreenKernel (u i) (v i) s t) y (A y) := by
+      ∀ y : S, RepresentsGreenAction (fun s t => ∑ i, rankOneGreenKernel (u i) (v i) s t) y
+      (A y) := by
   let b := stdOrthonormalBasis ℝ A.range
   let u := fun i => (b i : S)
   let v := fun i => A.adjoint (u i)
@@ -6237,9 +6303,11 @@ theorem exercise_9_29 (hlr : l < r)
     · let w := F.symm (y, 0)
       have h := (scalarSobolevJet_apply_ae w 0).symm.trans
         (ae_restrict_of_forall_mem measurableSet_Ioo
-          (fun s hs => scalarWronskianGreen_action hlr c hc hnz y X hXc hXi hXd (Ioo_subset_Icc_self hs)))
+          (fun s hs => scalarWronskianGreen_action hlr c hc hnz y X hXc hXi hXd
+            (Ioo_subset_Icc_self hs)))
       change (⇑(T₀ y) : ℝ → ℝ) =ᵐ[μ] fun s => greenIntegral (scalarGreenKernel g) μ y s
-      simp only [greenIntegral, scalarGreenKernel, smul_apply, ContinuousLinearMap.id_apply, smul_eq_mul]
+      simp only [greenIntegral, scalarGreenKernel, smul_apply, ContinuousLinearMap.id_apply,
+        smul_eq_mul]
       exact h
   let : Module.Finite ℝ (T - T₀).range := finite_scalarProjectedCorrection hlr c hc hnz M U hU
   obtain ⟨k, u, v, hMem, hRep⟩ := scalar_finiteRank_greenKernel (T - T₀)
@@ -6247,7 +6315,8 @@ theorem exercise_9_29 (hlr : l < r)
   · intro t ht
     rw [scalarWronskian_eq_fundamentalMatrix hlr c X hXd ht]
     exact Matrix.isUnit_det_of_right_inverse (scalarFundamentalMatrix_mul_inverse (X t))
-  · let Ls : ℝ →L[ℝ] ℝ →L[ℝ] ℝ := (ContinuousLinearMap.id ℝ ℝ).smulRight (ContinuousLinearMap.id ℝ ℝ)
+  · let Ls : ℝ →L[ℝ] ℝ →L[ℝ] ℝ :=
+      (ContinuousLinearMap.id ℝ ℝ).smulRight (ContinuousLinearMap.id ℝ ℝ)
     have hK : MemLp (fun p : ℝ × ℝ => scalarGreenKernel g p.1 p.2) 2 ((μ).prod μ) :=
       hg.continuousLinearMap_comp Ls
     exact hK.add hMem
@@ -6454,14 +6523,16 @@ the function by their respective matrix coefficients, then adding the results in
     (hA₀ : ∀ i j, ContinuousOn (fun t => A₀ t i j) (Icc a b))
     (u : IntervalVectorSobolev ι a b) :
     intervalVectorFirstOrderValue A₁ A₀ hA₁ hA₀ u =
-      intervalVectorMatrixL2Mul A₁ (fun i j => (hA₁ i j).continuousOn) (intervalVectorSobolevDeriv u 1) +
+      intervalVectorMatrixL2Mul A₁ (fun i j => (hA₁ i j).continuousOn)
+      (intervalVectorSobolevDeriv u 1) +
       intervalVectorMatrixL2Mul A₀ hA₀ (intervalVectorSobolevDeriv u 0) := rfl
 
 private def intervalVectorFirstOrderGraphMap (A₁ A₀ : ℝ → Matrix ι ι ℝ)
     (hA₁ : ∀ i j, ContDiffOn ℝ 1 (fun t => A₁ t i j) (Icc a b))
     (hA₀ : ∀ i j, ContinuousOn (fun t => A₀ t i j) (Icc a b))
     (hab : a < b) (S : Submodule ℝ (ι ⊕ ι → ℝ)) :
-    intervalVectorSobolevBoundarySubmodule hab S →L[ℝ] (IntervalVectorL2 ι a b × IntervalVectorL2 ι a b) :=
+    intervalVectorSobolevBoundarySubmodule hab S →L[ℝ]
+      (IntervalVectorL2 ι a b × IntervalVectorL2 ι a b) :=
   ((intervalVectorSobolevDerivCLM 0).prod (intervalVectorFirstOrderValue A₁ A₀ hA₁ hA₀)).comp
     (intervalVectorSobolevBoundarySubmodule hab S).subtypeL
 
@@ -6498,7 +6569,8 @@ theorem mem_intervalVectorFirstOrder_graph_iff (A₁ A₀ : ℝ → Matrix ι ι
   rw [intervalVectorFirstOrder, Submodule.toLinearPMap_graph_eq _
     (intervalVectorFirstOrderGraphMap_singleValued A₁ A₀ hA₁ hA₀ hab S)]
   change (∃ u : intervalVectorSobolevBoundarySubmodule hab S,
-    (intervalVectorSobolevDeriv u.val 0, intervalVectorFirstOrderValue A₁ A₀ hA₁ hA₀ u.val) = (x, y)) ↔ _
+    (intervalVectorSobolevDeriv u.val 0, intervalVectorFirstOrderValue A₁ A₀ hA₁ hA₀ u.val) =
+    (x, y)) ↔ _
   constructor
   · rintro ⟨u, h⟩
     exact ⟨u, (mem_intervalVectorSobolevBoundarySubmodule_iff hab S u).mp u.property,
@@ -6514,10 +6586,12 @@ theorem dense_intervalVectorFirstOrder_domain (A₁ A₀ : ℝ → Matrix ι ι 
     (hA₁ : ∀ i j, ContDiffOn ℝ 1 (fun t => A₁ t i j) (Icc a b))
     (hA₀ : ∀ i j, ContinuousOn (fun t => A₀ t i j) (Icc a b))
     (hab : a < b) (S : Submodule ℝ (ι ⊕ ι → ℝ)) :
-    Dense ((intervalVectorFirstOrder A₁ A₀ hA₁ hA₀ hab S).domain : Set (IntervalVectorL2 ι a b)) := by
+    Dense ((intervalVectorFirstOrder A₁ A₀ hA₁ hA₀ hab S).domain :
+      Set (IntervalVectorL2 ι a b)) := by
   let e : IntervalVectorL2 ι a b ≃L[ℝ] (ι → IntervalL2 a b) :=
     PiLp.continuousLinearEquiv 2 ℝ _
-  have hD : Dense (e ⁻¹' Set.pi univ fun _ => ((dirichletDerivative a b).domain : Set (IntervalL2 a b))) :=
+  have hD : Dense (e ⁻¹' Set.pi univ fun _ =>
+      ((dirichletDerivative a b).domain : Set (IntervalL2 a b))) :=
     e.toHomeomorph.isOpenQuotientMap.dense_preimage_iff.mpr
       (dense_pi univ fun _ _ => dense_dirichletDerivative_domain hab)
   apply hD.mono
@@ -6567,10 +6641,12 @@ theorem isClosed_intervalVectorFirstOrder [DecidableEq ι] (A₁ A₀ : ℝ → 
   let F := ContinuousLinearMap.fst ℝ H H
   let R : H × H →L[ℝ] H × H :=
     F.prod (B₁inv.comp (ContinuousLinearMap.snd ℝ H H - B₀.comp F))
-  have hR (u : S₁) : R (G u) = (intervalVectorSobolevDeriv u.val 0, intervalVectorSobolevDeriv u.val 1) := by
+  have hR (u : S₁) : R (G u) =
+      (intervalVectorSobolevDeriv u.val 0, intervalVectorSobolevDeriv u.val 1) := by
     refine Prod.ext ?_ ?_
     · rfl
-    change B₁inv (B₁ (intervalVectorSobolevDeriv u.val 1) + B₀ (intervalVectorSobolevDeriv u.val 0) -
+    change B₁inv (B₁ (intervalVectorSobolevDeriv u.val 1) +
+      B₀ (intervalVectorSobolevDeriv u.val 0) -
       B₀ (intervalVectorSobolevDeriv u.val 0)) = _
     rw [add_sub_cancel_right]
     exact intervalVectorMatrixL2Mul_inv_left A₁ hA₁ hInv (intervalVectorSobolevDeriv u.val 1)
@@ -6631,7 +6707,8 @@ theorem intervalVectorBoundaryPairing_eq_zero_iff_matrix {κ : Type*} [Fintype �
   let v := intervalVectorAdjointBoundaryVector (a := a) (b := b) A₁ s
   have hpair (x : κ → ℝ) : intervalVectorBoundaryPairing (a := a) (b := b) A₁ (P.mulVec x) s =
       x ⬝ᵥ Pᵀ.mulVec v := by
-    rw [intervalVectorBoundaryPairing_eq_dotProduct, dotProduct_comm, ← Matrix.dotProduct_transpose_mulVec]
+    rw [intervalVectorBoundaryPairing_eq_dotProduct, dotProduct_comm,
+      ← Matrix.dotProduct_transpose_mulVec]
   constructor
   · intro h
     funext k
@@ -6654,7 +6731,8 @@ def intervalVectorFirstOrderAdjointValue (A₁ A₀ : ℝ → Matrix ι ι ℝ)
     (hab : a < b) (v : IntervalVectorSobolev ι a b) : IntervalVectorL2 ι a b :=
   -intervalVectorSobolevDeriv
       (intervalVectorMatrixSobolevMul (fun t => (A₁ t)ᵀ) hab (fun i j => hA₁ j i) v) 1 +
-    intervalVectorMatrixL2Mul (fun t => (A₀ t)ᵀ) (fun i j => hA₀ j i) (intervalVectorSobolevDeriv v 0)
+    intervalVectorMatrixL2Mul (fun t => (A₀ t)ᵀ) (fun i j => hA₀ j i)
+    (intervalVectorSobolevDeriv v 0)
 
 /-- Green's identity for the first-order expression and its formal adjoint. -/
 theorem intervalVectorFirstOrder_green (A₁ A₀ : ℝ → Matrix ι ι ℝ)
@@ -6684,12 +6762,13 @@ private theorem coordinateDirichlet_inner [DecidableEq ι] (i : ι) (v : Sobolev
     rw [ite_eq_right hk, SobolevInterval.deriv_zero_elem, inner_zero_right]
   · simp
 
-private theorem exists_intervalVectorSobolev_of_zero_trace_pairing [DecidableEq ι] (hab : a < b)
+private theorem exists_intervalVectorSobolev_of_zero_trace_pairing (hab : a < b)
     (x y : IntervalVectorL2 ι a b)
     (h : ∀ u : IntervalVectorSobolev ι a b, intervalVectorSobolevBoundary u = 0 →
       ⟪y, intervalVectorSobolevDeriv u 0⟫_ℝ = ⟪x, intervalVectorSobolevDeriv u 1⟫_ℝ) :
     ∃ v : IntervalVectorSobolev ι a b, intervalVectorSobolevDeriv v 0 = x ∧
       -intervalVectorSobolevDeriv v 1 = y := by
+  classical
   let D := dirichletDerivative a b
   have hD := dense_dirichletDerivative_domain hab
   have hg (i : ι) : (x i, y i) ∈ D.adjoint.graph := by
@@ -6741,7 +6820,8 @@ theorem mem_intervalVectorFirstOrder_adjoint_graph_iff [DecidableEq ι] (A₁ A�
       ∃ v : IntervalVectorSobolev ι a b,
         (∀ r ∈ S, intervalVectorBoundaryPairing (a := a) (b := b) A₁ r
           (intervalVectorSobolevBoundary v) = 0) ∧
-        intervalVectorSobolevDeriv v 0 = x ∧ intervalVectorFirstOrderAdjointValue A₁ A₀ hA₁ hA₀ hab v = y := by
+        intervalVectorSobolevDeriv v 0 = x ∧
+        intervalVectorFirstOrderAdjointValue A₁ A₀ hA₁ hA₀ hab v = y := by
   let L := intervalVectorFirstOrder A₁ A₀ hA₁ hA₀ hab S
   have hD := dense_intervalVectorFirstOrder_domain A₁ A₀ hA₁ hA₀ hab S
   have hform (u : IntervalVectorSobolev ι a b) (hu : intervalVectorSobolevBoundary u ∈ S) :
@@ -7451,6 +7531,7 @@ private theorem contDiffOn_firstOrderFamily {A A' : ℝ → E₁ →L[ℝ] E₁}
   exact ⟨fun t ht => (hA t ht).differentiableAt.differentiableWithinAt,
     hA'.congr fun t ht => (hA t ht).hasDerivWithinAt.derivWithin (hd t ht)⟩
 
+omit [DecidableEq ι] in
 private theorem unitSobolevCausal_exists {B : ℝ → E₁ →L[ℝ] E₁} (hB : ContinuousOn B J₁)
     (X : ℝ → E₁ ≃L[ℝ] E₁)
     (hX : Continuous (fun t => (X t : E₁ →L[ℝ] E₁)))
@@ -7460,6 +7541,7 @@ private theorem unitSobolevCausal_exists {B : ℝ → E₁ →L[ℝ] E₁} (hB :
     (y : Lp E₁ 2 μ₁) :
     ∃ u : W₁, (fun t => unitWeakDerivRep u t - B t (unitSobolevRep u t)) =ᵐ[μ₁] (y : ℝ → E₁) ∧
       ∀ s ∈ J₁, unitSobolevRep u s = X s (∫ t in (0 : ℝ)..s, (X t).symm (y t)) := by
+  classical
   let V (t : ℝ) := ((X t).symm : E₁ →L[ℝ] E₁)
   let z := unitEuclideanL2Mul V hXinv.continuousOn y
   obtain ⟨w, hw, hwp⟩ := exists_unitSobolev_primitive z
@@ -7477,6 +7559,7 @@ private theorem unitSobolevCausal_exists {B : ℝ → E₁ →L[ℝ] E₁} (hB :
       ContinuousLinearEquiv.apply_symm_apply]
   · rw [hRep s hs, hwp s hs, intervalIntegral_unit_congr_ae hs hz]
 
+omit [DecidableEq ι] in
 private theorem unitSobolevCausal_eq {B : ℝ → E₁ →L[ℝ] E₁} (hB : ContinuousOn B J₁)
     (X : ℝ → E₁ ≃L[ℝ] E₁)
     (hXinv : Continuous (fun t => ((X t).symm : E₁ →L[ℝ] E₁)))
@@ -7487,6 +7570,7 @@ private theorem unitSobolevCausal_eq {B : ℝ → E₁ →L[ℝ] E₁} (hB : Con
     (hy : (fun t => unitWeakDerivRep u t - B t (unitSobolevRep u t)) =ᵐ[μ₁] y)
     {s : ℝ} (hs : s ∈ J₁) :
     unitSobolevRep u s = X s (∫ t in (0 : ℝ)..s, (X t).symm (y t)) := by
+  classical
   let V (t : ℝ) := ((X t).symm : E₁ →L[ℝ] E₁)
   have hV₁ := contDiffOn_firstOrderFamily hXid (hXinv.continuousOn.mul hB).neg
   let w := unitSobolevMul V hV₁ u
@@ -7953,7 +8037,8 @@ theorem exists_scalarHomogeneous_classicalRep (hlr : l < r)
     rw [intervalIntegral.integral_of_le ht.1, intervalIntegral.integral_of_le ht.1,
       ← restrict_Ioo_eq_restrict_Ioc]
     apply integral_congr_ae
-    have h' := hg.filter_mono (ae_mono (Measure.restrict_mono_set volume (Ioo_subset_Ioo_right ht.2)))
+    have h' :=
+      hg.filter_mono (ae_mono (Measure.restrict_mono_set volume (Ioo_subset_Ioo_right ht.2)))
     filter_upwards [h'] with x hx
     simp [hx]
   have hB := continuousOn_scalarNormalizedCompanion c hc hnz
@@ -7964,7 +8049,8 @@ theorem exists_scalarHomogeneous_classicalRep (hlr : l < r)
   have hq := (ODE.isSolutionOn_iff_integral ht₀ hF (continuousOn_scalarSobolevJet hlr u)).mpr hA
   let w : Fin (n + 2) → C(Icc l r, ℝ) :=
     Fin.lastCases
-      ⟨fun t => B t (q t) (Fin.last n), ((continuousOn_pi.mp (hB.clm_apply hq.continuousOn)) _).comp_continuous
+      ⟨fun t => B t (q t) (Fin.last n),
+        ((continuousOn_pi.mp (hB.clm_apply hq.continuousOn)) _).comp_continuous
         continuous_subtype_val Subtype.property⟩
       (SobolevIntervalLp.toContDiffMapIccTuple hlr u)
   have hw (j : Fin (n + 1)) : ContinuousMap.HasDerivIcc hlr.le (w j.castSucc) (w j.succ) := by
@@ -8024,7 +8110,8 @@ theorem scalarFormalAdjointCoefficients_expansion (hlr : l < r)
       (-1 : ℝ) ^ k.val * iteratedDeriv k.val (f * c k) t =
         ∑ j : Fin (n + 2), if j ≤ k then
           (-1) ^ k.val * (k.val.choose j.val : ℝ) *
-            iteratedDerivWithin (k.val - j.val) (c k) (Icc l r) t * iteratedDeriv j.val f t else 0 := by
+            iteratedDerivWithin (k.val - j.val) (c k) (Icc l r) t *
+            iteratedDeriv j.val f t else 0 := by
     have hkc : ContDiffAt ℝ k.val (c k) t := (hc k).contDiffAt hmem
     have hkf : ContDiffAt ℝ k.val f t := hF.of_le (by exact_mod_cast Nat.le_of_lt_succ k.isLt)
     rw [iteratedDeriv_mul hkf hkc, Finset.mul_sum]
@@ -8051,11 +8138,13 @@ theorem scalarFormalAdjointCoefficients_expansion (hlr : l < r)
   calc
     _ = ∑ k : Fin (n + 2), ∑ j : Fin (n + 2), if j ≤ k then
           (-1) ^ k.val * (k.val.choose j.val : ℝ) *
-            iteratedDerivWithin (k.val - j.val) (c k) (Icc l r) t * iteratedDeriv j.val f t else 0 :=
+            iteratedDerivWithin (k.val - j.val) (c k) (Icc l r) t *
+            iteratedDeriv j.val f t else 0 :=
       Finset.sum_congr rfl fun k _ => hrow k
     _ = ∑ j : Fin (n + 2), ∑ k : Fin (n + 2), if j ≤ k then
           (-1) ^ k.val * (k.val.choose j.val : ℝ) *
-            iteratedDerivWithin (k.val - j.val) (c k) (Icc l r) t * iteratedDeriv j.val f t else 0 :=
+            iteratedDerivWithin (k.val - j.val) (c k) (Icc l r) t *
+            iteratedDeriv j.val f t else 0 :=
       Finset.sum_comm
     _ = _ := by
       apply Finset.sum_congr rfl
@@ -8076,7 +8165,8 @@ private theorem scalarFormalHomogeneous_test_identity (hlr : l < r)
     intro t ht
     rw [show d last t = (-1) ^ (n + 1) * c last t from scalarFormalAdjointCoefficients_leading c t]
     exact mul_ne_zero (pow_ne_zero _ (by norm_num)) (hnz t ht)
-  obtain ⟨u, hu, hu0⟩ := (mem_scalarIntervalOperator_ker_iff (scalarSobolevExpression d hd) ⊤ y).mp hy
+  obtain ⟨u, hu, hu0⟩ :=
+    (mem_scalarIntervalOperator_ker_iff (scalarSobolevExpression d hd) ⊤ y).mp hy
   obtain ⟨f, hf⟩ := exists_scalarHomogeneous_classicalRep hlr d hd hdnz u.val hu0
   have hfC := f.contDiffOn hlr
   have hdp (j : Fin (n + 2)) : (SobolevInterval.deriv u.val j : ℝ → ℝ) =ᵐ[μ]
@@ -8102,7 +8192,8 @@ private theorem scalarFormalHomogeneous_test_identity (hlr : l < r)
     rw [hu0] at he
     filter_upwards [he, hdpAll, Lp.coeFn_zero ℝ 2 μ] with t ht hd₀ hz
     unfold scalarDifferentialExpression
-    exact (Finset.sum_congr rfl fun j _ => congrArg (d j t * ·) (hd₀ j).symm).trans (ht.symm.trans hz)
+    exact (Finset.sum_congr rfl fun j _ => congrArg (d j t * ·) (hd₀ j).symm).trans
+      (ht.symm.trans hz)
   have hC (j : Fin (n + 2)) : ContDiffOn ℝ j.val (⇑f.extend * c j) (Icc l r) :=
     (hfC.of_le (by exact_mod_cast Nat.le_of_lt_succ j.isLt)).mul (hc j)
   have hWeak (j : Fin (n + 2)) := (hasWeakIteratedDerivOn_of_contDiffOn
@@ -8128,7 +8219,8 @@ private theorem scalarFormalHomogeneous_test_identity (hlr : l < r)
       (Ioo_subset_Icc_self ht)]
   calc
     (∫ t in Ioo l r, scalarDifferentialExpression c φ t * y t) =
-      ∫ t in Ioo l r, ∑ j : Fin (n + 2), iteratedDeriv j.val (φ : ℝ → ℝ) t * (⇑f.extend * c j) t := by
+      ∫ t in Ioo l r, ∑ j : Fin (n + 2),
+      iteratedDeriv j.val (φ : ℝ → ℝ) t * (⇑f.extend * c j) t := by
       apply integral_congr_ae
       filter_upwards [hrep] with t ht
       rw [ht, scalarDifferentialExpression, Finset.sum_mul]
@@ -8136,21 +8228,25 @@ private theorem scalarFormalHomogeneous_test_identity (hlr : l < r)
       intro j _
       simp only [Pi.mul_apply]
       ring
-    _ = ∑ j : Fin (n + 2), ∫ t in Ioo l r, iteratedDeriv j.val (φ : ℝ → ℝ) t * (⇑f.extend * c j) t :=
+    _ = ∑ j : Fin (n + 2), ∫ t in Ioo l r,
+      iteratedDeriv j.val (φ : ℝ → ℝ) t * (⇑f.extend * c j) t :=
       integral_finsetSum _ (fun j _ => hInt1 j)
-    _ = ∑ j : Fin (n + 2), ∫ t in Ioo l r, φ t * ((-1 : ℝ) ^ j.val * iteratedDeriv j.val (⇑f.extend * c j) t) := by
+    _ = ∑ j : Fin (n + 2), ∫ t in Ioo l r,
+      φ t * ((-1 : ℝ) ^ j.val * iteratedDeriv j.val (⇑f.extend * c j) t) := by
       apply Finset.sum_congr rfl
       intro j _
       rw [show (fun t => φ t * ((-1 : ℝ) ^ j.val * iteratedDeriv j.val (⇑f.extend * c j) t)) =
           (fun t => (-1 : ℝ) ^ j.val * (φ t * iteratedDeriv j.val (⇑f.extend * c j) t)) from
           funext fun t => by ring, integral_const_mul]
       exact hWeak j
-    _ = ∫ t in Ioo l r, ∑ j : Fin (n + 2), φ t * ((-1 : ℝ) ^ j.val * iteratedDeriv j.val (⇑f.extend * c j) t) :=
+    _ = ∫ t in Ioo l r, ∑ j : Fin (n + 2),
+      φ t * ((-1 : ℝ) ^ j.val * iteratedDeriv j.val (⇑f.extend * c j) t) :=
       (integral_finsetSum _ (fun j _ => hInt2 j)).symm
     _ = ∫ _ in Ioo l r, (0 : ℝ) := by
       apply integral_congr_ae
       filter_upwards [hform, ae_restrict_mem measurableSet_Ioo] with t ht htI
-      rw [← Finset.mul_sum, scalarFormalAdjointCoefficients_expansion hlr c hc hfC htI, ht, mul_zero]
+      rw [← Finset.mul_sum, scalarFormalAdjointCoefficients_expansion hlr c hc hfC htI, ht,
+        mul_zero]
     _ = 0 := integral_zero ℝ ℝ
 
 end ScalarFormalAdjointIdentity
@@ -8198,21 +8294,26 @@ private theorem mem_scalarAllTraceSobolevSpace_iff (hlr : l < r) (u : H) :
   constructor
   · intro h j x hx
     rcases (show x = l ∨ x = r from by simpa using hx) with rfl | rfl
-    · simpa only [scalarSobolevBoundaryTrace_apply, Sum.elim_inl, Pi.zero_apply] using congrFun h (Sum.inl j)
-    · simpa only [scalarSobolevBoundaryTrace_apply, Sum.elim_inr, Pi.zero_apply] using congrFun h (Sum.inr j)
+    · simpa only [scalarSobolevBoundaryTrace_apply, Sum.elim_inl, Pi.zero_apply]
+        using congrFun h (Sum.inl j)
+    · simpa only [scalarSobolevBoundaryTrace_apply, Sum.elim_inr, Pi.zero_apply]
+        using congrFun h (Sum.inr j)
   · intro h
     funext i
     cases i with
     | inl j =>
-      simpa only [scalarSobolevBoundaryTrace_apply, Sum.elim_inl, Pi.zero_apply] using (h j l (by simp))
+      simpa only [scalarSobolevBoundaryTrace_apply, Sum.elim_inl, Pi.zero_apply]
+        using (h j l (by simp))
     | inr j =>
-      simpa only [scalarSobolevBoundaryTrace_apply, Sum.elim_inr, Pi.zero_apply] using (h j r (by simp))
+      simpa only [scalarSobolevBoundaryTrace_apply, Sum.elim_inr, Pi.zero_apply]
+        using (h j r (by simp))
 
 private theorem freeScalarFormalAdjoint_ker_le_allTrace_adjoint (hlr : l < r)
     (c : Fin (n + 2) → ℝ → ℝ) (hc : ∀ j, ContDiffOn ℝ j.val (c j) (Icc l r))
     (hnz : ∀ t ∈ Icc l r, c last t ≠ 0) :
     (freeScalarFormalAdjointOperator hlr c hc).ker ≤
-      (constrainedScalarIntervalOperator hlr c (fun j => (hc j).continuousOn) (scalarAllTraceMatrix n)).adjoint.ker := by
+      (constrainedScalarIntervalOperator hlr c (fun j => (hc j).continuousOn)
+      (scalarAllTraceMatrix n)).adjoint.ker := by
   let hcc := fun j => (hc j).continuousOn
   let L := constrainedScalarIntervalOperator hlr c hcc (scalarAllTraceMatrix n)
   let T := scalarSobolevExpression c hcc
@@ -8220,7 +8321,8 @@ private theorem freeScalarFormalAdjoint_ker_le_allTrace_adjoint (hlr : l < r)
   rw [ker_adjoint_eq_orthogonal_range L hD]
   intro y hy
   let B : H →L[ℝ] ℝ := (innerSL ℝ y).comp T
-  let W := SobolevMultiIndex.testFunctions ℝ (Module.Basis.singleton Unit ℝ) (n + 1) 2 (Opens.Ioo l r) volume
+  let W := SobolevMultiIndex.testFunctions ℝ (Module.Basis.singleton Unit ℝ) (n + 1) 2
+    (Opens.Ioo l r) volume
   have hW : W ≤ LinearMap.ker B.toLinearMap := by
     rintro u ⟨φ, hφ⟩
     change inner ℝ y (T u) = 0
@@ -8228,7 +8330,8 @@ private theorem freeScalarFormalAdjoint_ker_le_allTrace_adjoint (hlr : l < r)
     calc
       (∫ t in Ioo l r, y t * T u t) = ∫ t in Ioo l r, scalarDifferentialExpression c φ t * y t := by
         apply integral_congr_ae
-        have hD := ae_all_iff.mpr (fun j => SobolevIntervalLp.deriv_ae_eq_iteratedDeriv_of_fn_ae_eq hφ j)
+        have hD :=
+          ae_all_iff.mpr (fun j => SobolevIntervalLp.deriv_ae_eq_iteratedDeriv_of_fn_ae_eq hφ j)
         filter_upwards [scalarSobolevExpression_apply_ae c hcc u, hD] with t ht hd
         rw [show T u t = _ from ht, scalarDifferentialExpression]
         rw [mul_comm (y t)]
@@ -8278,7 +8381,8 @@ theorem ker_adjoint_constrainedScalarIntervalOperator_le_formalAdjoint (hlr : l 
     rw [finrank_ker_freeScalarFormalAdjointOperator hlr c hc hnz]
     exact (finrank_ker_constrainedScalarIntervalOperator hlr c hcc hnz (scalarAllTraceMatrix n)).2
   have hEq : A.ker = Z.adjoint.ker :=
-    Submodule.eq_of_le_of_finrank_le (freeScalarFormalAdjoint_ker_le_allTrace_adjoint hlr c hc hnz) hDim
+    Submodule.eq_of_le_of_finrank_le
+      (freeScalarFormalAdjoint_ker_le_allTrace_adjoint hlr c hc hnz) hDim
   calc
     L.adjoint.ker ≤ Z.adjoint.ker := hZK
     _ = A.ker := hEq.symm
@@ -8319,10 +8423,12 @@ theorem exercise_9_28 (hlr : l < r) (c : Fin (n + 2) → ℝ → ℝ)
       Module.finrank ℝ L.ker ≤ n + 1 ∧ Module.finrank ℝ L.adjoint.ker ≤ n + 1 ∧
       IsClosed (L.toFun.range : Set S) ∧
       (restrictCarrier L).IsClosed ∧ (restrictCarrier L).ker = ⊥ ∧
-      (restrictCarrier L).toFun.range = L.toFun.range ∧ IsBoundedOperator (restrictCarrier L).inverse ∧
+      (restrictCarrier L).toFun.range = L.toFun.range ∧
+      IsBoundedOperator (restrictCarrier L).inverse ∧
       P.domain = ⊤ ∧ IsBoundedOperator P ∧ P.ker = L.toFun.rangeᗮ ∧
       (∀ x : L.domain, P ⟨L x, h.range_le_domain ⟨x, rfl⟩⟩ = L.kerᗮ.starProjection x) ∧
-      (∀ y : P.domain, L ⟨P y, h.inverse_range_le_domain ⟨y, rfl⟩⟩ = L.toFun.range.starProjection y) := by
+      (∀ y : P.domain, L ⟨P y, h.inverse_range_le_domain ⟨y, rfl⟩⟩ =
+      L.toFun.range.starProjection y) := by
   dsimp only
   let hcc := fun j => (hc j).continuousOn
   let L := constrainedScalarIntervalOperator hlr c hcc M
@@ -8340,7 +8446,8 @@ theorem exercise_9_28 (hlr : l < r) (c : Fin (n + 2) → ℝ → ℝ)
     exact finite_scalarBoundaryRange_orthogonal hlr c hcc hnz M
   have hBound := finrank_ker_constrainedScalarIntervalOperator hlr c hcc hnz M
   have hR := isClosed_range_constrainedScalarIntervalOperator hlr c hcc hnz M
-  obtain ⟨hC, hK, hCR, hInv, hTop, hPb, hPk⟩ := constrainedScalarIntervalOperator_carrier_inverse hlr c hcc hnz M
+  obtain ⟨hC, hK, hCR, hInv, hTop, hPb, hPk⟩ :=
+    constrainedScalarIntervalOperator_carrier_inverse hlr c hcc hnz M
   exact ⟨hL, hD, finrank_ker_freeScalarIntervalOperator hlr c hcc hnz,
     finrank_ker_freeScalarFormalAdjointOperator hlr c hc hnz, hP, hA, hFinite, hAdjFinite,
     hBound.1, hBound.2, hR, hC, hK, hCR, hInv, hTop, hPb, hPk,
@@ -8482,6 +8589,7 @@ private theorem intervalVectorIntegral_congr_ae {f g : ℝ → ι → ℝ}
   exact integral_congr_ae (h.filter_mono
     (ae_mono (Measure.restrict_mono_set volume (Ioo_subset_Ioo_right hx.2))))
 
+omit [DecidableEq ι] in
 /-- A continuous-coefficient system in normal form has a unique Sobolev
 solution for every square-integrable forcing and prescribed initial vector. -/
 theorem existsUnique_intervalVectorNormalIVP (hab : a < b)
@@ -8489,6 +8597,7 @@ theorem existsUnique_intervalVectorNormalIVP (hab : a < b)
     (y : IntervalVectorL2 ι a b) (v₀ : ι → ℝ) :
     ∃! u : IntervalVectorSobolev ι a b,
       intervalVectorNormalValue B hB u = y ∧ intervalVectorSobolevRep u a = v₀ := by
+  classical
   have hg : IntegrableOn (intervalVectorL2Rep y) (Ioo a b) :=
     integrable_pi_iff.mpr fun i => (Lp.memLp (y i)).integrable one_le_two
   obtain ⟨q, hq, hqeq, hqu⟩ := exists_linear_integral_ivp hab.le
@@ -8510,7 +8619,8 @@ theorem existsUnique_intervalVectorNormalIVP (hab : a < b)
     (hu (left_mem_Icc.mpr hab.le)).trans ha
   refine ⟨u, ⟨(intervalVectorNormalValue_spec B hB u y).mpr ?_, hUa⟩, ?_⟩
   · filter_upwards [huv, ae_restrict_mem measurableSet_Ioo] with t ht hm
-    exact ht.trans (by rw [show intervalVectorSobolevRep u t = q t from hu (Ioo_subset_Icc_self hm)])
+    exact ht.trans (by rw [show intervalVectorSobolevRep u t = q t
+      from hu (Ioo_subset_Icc_self hm)])
   · rintro w ⟨hw, hwa⟩
     have hWeak := (intervalVectorNormalValue_spec B hB w y).mp hw
     have hwq : EqOn (intervalVectorSobolevRep w) q (Icc a b) := by
@@ -8522,7 +8632,8 @@ theorem existsUnique_intervalVectorNormalIVP (hab : a < b)
     apply intervalVectorSobolevDeriv_zero_injective
     apply intervalVectorL2_ext
     filter_upwards [intervalVectorSobolevDeriv_zero_ae_eq_rep w,
-      intervalVectorSobolevDeriv_zero_ae_eq_rep u, ae_restrict_mem measurableSet_Ioo] with t hW hU ht
+      intervalVectorSobolevDeriv_zero_ae_eq_rep u, ae_restrict_mem measurableSet_Ioo]
+      with t hW hU ht
     exact hW.trans ((hwq (Ioo_subset_Icc_self ht)).trans
       ((hu (Ioo_subset_Icc_self ht)).symm.trans hU.symm))
 
@@ -8551,6 +8662,7 @@ def intervalVectorNormalInitialEquiv (hab : a < b)
     ((LinearMap.ker_eq_bot (f := A.toLinearMap)).mpr hb.1)
     ((LinearMap.range_eq_top (f := A.toLinearMap)).mpr hb.2)
 
+omit [DecidableEq ι] in
 /-- The first component of the initial-value coordinates is the differential
 expression and the second component is the left endpoint value. -/
 theorem intervalVectorNormalInitialEquiv_apply (hab : a < b)
@@ -8722,7 +8834,8 @@ private theorem signMultiplier_integral {a b s : ℝ} (hs : s ∈ Icc a b)
   have hL : IntegrableOn G (Ioc a s) volume :=
     (((intervalIntegrable_iff_integrableOn_Ioc_of_le hs.1).mp h₁).smul (1 / 2 : ℝ)).congr hLo.symm
   have hH : IntegrableOn G (Ioc s b) volume :=
-    (((intervalIntegrable_iff_integrableOn_Ioc_of_le hs.2).mp h₂).smul (-(1 / 2) : ℝ)).congr hHi.symm
+    (((intervalIntegrable_iff_integrableOn_Ioc_of_le hs.2).mp h₂).smul (-(1 / 2) :
+      ℝ)).congr hHi.symm
   have hU := Ioc_union_Ioc_eq_Ioc hs.1 hs.2
   have hDisj : Disjoint (Ioc a s) (Ioc s b) :=
     Set.disjoint_left.mpr fun _ hx hy => (not_lt_of_ge hx.2) hy.1
@@ -8835,10 +8948,12 @@ private theorem matrixOfCLM_mulVec (P : Vec ι →L[ℝ] Vec ι) (v : Vec ι) :
       simp only [map_smul]
     _ = _ := by rw [← map_sum P, he]
 
-private theorem continuousOn_matrixOfCLM (C : ℝ → Vec ι →L[ℝ] Vec ι)
+omit [Fintype ι] in
+private theorem continuousOn_matrixOfCLM [Finite ι] (C : ℝ → Vec ι →L[ℝ] Vec ι)
     (hC : ContinuousOn C (Icc a b)) (i j : ι) :
-    ContinuousOn (fun t => matrixOfCLM (C t) i j) (Icc a b) :=
-  continuousOn_pi.mp (hC.clm_apply (g := fun _ => Pi.single j 1) continuousOn_const) i
+    ContinuousOn (fun t => matrixOfCLM (C t) i j) (Icc a b) := by
+  have := Fintype.ofFinite ι
+  exact continuousOn_pi.mp (hC.clm_apply (g := fun _ => Pi.single j 1) continuousOn_const) i
 
 private theorem contDiffOn_matrixOfCLM (C : ℝ → Vec ι →L[ℝ] Vec ι)
     (hC : ContDiffOn ℝ 1 C (Icc a b)) (i j : ι) :
@@ -8847,16 +8962,20 @@ private theorem contDiffOn_matrixOfCLM (C : ℝ → Vec ι →L[ℝ] Vec ι)
   change ContDiffOn ℝ 1 (P ∘ fun t => C t (Pi.single j 1)) (Icc a b)
   exact P.contDiff.comp_contDiffOn (hC.clm_apply contDiffOn_const)
 
-private theorem deriv_matrixOfCLM {C : ℝ → Vec ι →L[ℝ] Vec ι}
+omit [Fintype ι] in
+private theorem deriv_matrixOfCLM [Finite ι] {C : ℝ → Vec ι →L[ℝ] Vec ι}
     {t : ℝ} {D : Vec ι →L[ℝ] Vec ι} (h : HasDerivAt C D t) (i j : ι) :
     deriv (fun s => matrixOfCLM (C s) i j) t = matrixOfCLM D i j := by
+  have := Fintype.ofFinite ι
   have hp := h.clm_apply (hasDerivAt_const t (Pi.single j 1 : Vec ι))
   have hr := (ContinuousLinearMap.proj (R := ℝ) i).hasFDerivAt.comp_hasDerivAt t hp
   simpa [matrixOfCLM, Function.comp_def] using hr.deriv
 
+omit [DecidableEq ι] in
 private theorem intervalVectorContinuousCLM_action_memLp (C : ℝ → Vec ι →L[ℝ] Vec ι)
     (hC : ContinuousOn C (Icc a b)) (y : IntervalVectorL2 ι a b) (i : ι) :
     MemLp (fun t => C t (intervalVectorL2Rep y t) i) 2 (volume.restrict (Ioo a b)) := by
+  classical
   simp only [← matrixOfCLM_mulVec, Matrix.mulVec, dotProduct, intervalVectorL2Rep]
   apply memLp_finsetSum
   intro j _
@@ -8907,6 +9026,7 @@ private theorem intervalVectorL2Rep_add (u v : IntervalVectorL2 ι a b) :
     eventually_all.mpr fun i => Lp.coeFn_add (u i) (v i)
   exact h.mono fun _ ht => funext ht
 
+omit [DecidableEq ι] in
 /-- Variation of constants with any fundamental-coordinate constant gives an
 actual vector Sobolev solution for square-integrable forcing. -/
 theorem exists_intervalVectorFundamentalSobolev (hab : a < b) (A₁ A₀ : ℝ → Matrix ι ι ℝ)
@@ -8922,7 +9042,9 @@ theorem exists_intervalVectorFundamentalSobolev (hab : a < b) (A₁ A₀ : ℝ �
     (y : IntervalVectorL2 ι a b) (c : Vec ι) :
     ∃ u : IntervalVectorSobolev ι a b, intervalVectorFirstOrderValue A₁ A₀ hA₁ hA₀ u = y ∧
       EqOn (intervalVectorSobolevRep u)
-        (fun s => X s (c + ∫ t in a..s, (X t).symm ((B t).symm (intervalVectorL2Rep y t)))) (Icc a b) := by
+        (fun s => X s (c + ∫ t in a..s, (X t).symm ((B t).symm (intervalVectorL2Rep y t))))
+          (Icc a b) := by
+  classical
   let C (t : ℝ) := ((X t).symm : Vec ι →L[ℝ] Vec ι).comp ((B t).symm : Vec ι →L[ℝ] Vec ι)
   let g (t : ℝ) := C t (intervalVectorL2Rep y t)
   have hC : ContinuousOn C (Icc a b) := hXI.mul hBI
@@ -8933,7 +9055,8 @@ theorem exists_intervalVectorFundamentalSobolev (hab : a < b) (A₁ A₀ : ℝ �
   let u := intervalVectorMatrixSobolevMul Q hab hQ w
   have hu (t : ℝ) (ht : t ∈ Icc a b) :
       intervalVectorSobolevRep u t = X t (intervalVectorSobolevRep w t) :=
-    (intervalVectorMatrixSobolevMul_rep Q hab hQ w ht).trans (matrixOfCLM_mulVec (X t : Vec ι →L[ℝ] Vec ι) _)
+    (intervalVectorMatrixSobolevMul_rep Q hab hQ w ht).trans
+      (matrixOfCLM_mulVec (X t : Vec ι →L[ℝ] Vec ι) _)
   refine ⟨u, ?_, fun t ht => (hu t ht).trans (congrArg (fun z : Vec ι => X t z) (hwR ht))⟩
   rw [intervalVectorFirstOrderValue_apply]
   apply intervalVectorL2_ext
@@ -8941,7 +9064,8 @@ theorem exists_intervalVectorFundamentalSobolev (hab : a < b) (A₁ A₀ : ℝ �
       (intervalVectorMatrixL2Mul A₁ (fun i j => (hA₁ i j).continuousOn)
         (intervalVectorSobolevDeriv u 1))
       (intervalVectorMatrixL2Mul A₀ hA₀ (intervalVectorSobolevDeriv u 0)),
-    intervalVectorMatrixL2Mul_ae A₁ (fun i j => (hA₁ i j).continuousOn) (intervalVectorSobolevDeriv u 1),
+    intervalVectorMatrixL2Mul_ae A₁ (fun i j => (hA₁ i j).continuousOn)
+    (intervalVectorSobolevDeriv u 1),
     intervalVectorMatrixL2Mul_ae A₀ hA₀ (intervalVectorSobolevDeriv u 0),
     intervalVectorSobolevDeriv_zero_ae_eq_rep u,
     intervalVectorMatrixSobolevMul_deriv_ae Q hab hQ w, hwD,
@@ -9035,8 +9159,10 @@ theorem exists_intervalVectorFirstOrder_fundamentalFamily (hab : a < b) (A₁ A�
   have hX' : ContinuousOn X' (Icc a b) := by
     apply ((hBI.mul hA0).mul hX.continuousOn).neg.congr
     intro t ht
-    have hp := congrArg (fun Y : Vec ι →L[ℝ] Vec ι => ((B t).symm : Vec ι →L[ℝ] Vec ι).comp Y) (hEq t ht)
-    have e : X' t + (((B t).symm : Vec ι →L[ℝ] Vec ι).comp ((A0 t).comp (X t : Vec ι →L[ℝ] Vec ι))) = 0 := by
+    have hp :=
+      congrArg (fun Y : Vec ι →L[ℝ] Vec ι => ((B t).symm : Vec ι →L[ℝ] Vec ι).comp Y) (hEq t ht)
+    have e : X' t +
+        (((B t).symm : Vec ι →L[ℝ] Vec ι).comp ((A0 t).comp (X t : Vec ι →L[ℝ] Vec ι))) = 0 := by
       ext z : 1
       simpa only [ContinuousLinearMap.comp_apply, add_apply,
         zero_apply, map_add, map_zero, ContinuousLinearEquiv.coe_coe,
@@ -9046,18 +9172,21 @@ theorem exists_intervalVectorFirstOrder_fundamentalFamily (hab : a < b) (A₁ A�
     rw [contDiffOn_one_iff_derivWithin (uniqueDiffOn_Icc hab)]
     exact ⟨fun t ht => (hXd t ht).differentiableAt.differentiableWithinAt,
       hX'.congr fun t ht => (hXd t ht).hasDerivWithinAt.derivWithin (uniqueDiffOn_Icc hab t ht)⟩
-  refine ⟨X, X', hXa, hXC, hXI.continuousOn, fun t ht => (hXd t ht).hasDerivWithinAt, fun t ht z => ?_⟩
+  refine ⟨X, X', hXa, hXC, hXI.continuousOn, fun t ht => (hXd t ht).hasDerivWithinAt,
+    fun t ht z => ?_⟩
   have he := DFunLike.congr_fun (hEq t ht) z
   change B t (X' t z) + A0 t (X t z) = 0 at he
   rwa [intervalLeadingEquiv_apply A₁ (hInv t ht), intervalMatrixActionCLM_apply] at he
 
+omit [DecidableEq ι] in
 private theorem transformedForcing_integrable (X B : ℝ → Vec ι ≃L[ℝ] Vec ι)
     (hXI : ContinuousOn (fun t => ((X t).symm : Vec ι →L[ℝ] Vec ι)) (Icc a b))
     (hBI : ContinuousOn (fun t => ((B t).symm : Vec ι →L[ℝ] Vec ι)) (Icc a b))
     (y : IntervalVectorL2 ι a b) :
     Integrable (fun t => (X t).symm ((B t).symm (intervalVectorL2Rep y t)))
-      (volume.restrict (Ioo a b)) :=
-  Integrable.of_eval fun i =>
+      (volume.restrict (Ioo a b)) := by
+  classical
+  exact Integrable.of_eval fun i =>
     (intervalVectorContinuousCLM_action_memLp _ (hXI.mul hBI) y i).integrable one_le_two
 
 /-- **Exercise 30(f)** of [benIsrael2003generalized], Chapter 9.
@@ -9133,7 +9262,8 @@ theorem exercise_9_30_boundaryGreen_L2 (hab : a < b) (A₁ A₀ : ℝ → Matrix
     (hJ : (fundamentalBoundaryMap X a b M).comp (J.comp (fundamentalBoundaryMap X a b M)) =
       fundamentalBoundaryMap X a b M)
     (y : IntervalVectorL2 ι a b)
-    (hy : y ∈ (intervalVectorFirstOrder A₁ A₀ hA₁ hA₀ hab (intervalVectorBoundaryConstraint M)).toFun.range) :
+    (hy : y ∈ (intervalVectorFirstOrder A₁ A₀ hA₁ hA₀ hab
+      (intervalVectorBoundaryConstraint M)).toFun.range) :
     let K := fundamentalBoundaryGreenKernel X (intervalLeadingEquiv A₁) a b M J
     ∃ u : IntervalVectorSobolev ι a b,
       (intervalVectorSobolevDeriv u 0, y) ∈
@@ -9177,7 +9307,8 @@ theorem exercise_9_30_boundaryGreen_L2 (hab : a < b) (A₁ A₀ : ℝ → Matrix
     exact (X a).apply_symm_apply _
   have hvv' : v' = v := by
     apply (intervalVectorFirstOrderInitialEquiv hab A₁ A₀ hA₁ hA₀ hInv).injective
-    rw [intervalVectorFirstOrderInitialEquiv_apply, intervalVectorFirstOrderInitialEquiv_apply, hv', hv, hLeft]
+    rw [intervalVectorFirstOrderInitialEquiv_apply, intervalVectorFirstOrderInitialEquiv_apply, hv',
+      hv, hLeft]
   have hvR (s : ℝ) (hs : s ∈ Icc a b) :
       intervalVectorSobolevRep v s = U s + X s (c - c₀) := by
     rw [← hvv']
@@ -9281,7 +9412,8 @@ def intervalVectorL2RegroupOperator (L : IntervalVectorL2 ι a b →ₗ.[ℝ] In
     Lp (Vec ι) 2 ν →ₗ.[ℝ] Lp (Vec ι) 2 ν where
   domain := L.domain.comap intervalVectorL2Regroup.symm.toLinearMap
   toFun :=
-    { toFun := fun x => intervalVectorL2Regroup (L.toFun ⟨intervalVectorL2Regroup.symm x.val, x.property⟩)
+    { toFun :=
+      fun x => intervalVectorL2Regroup (L.toFun ⟨intervalVectorL2Regroup.symm x.val, x.property⟩)
       map_add' x y := by
         have h : (⟨intervalVectorL2Regroup.symm (x + y).val, (x + y).property⟩ : L.domain) =
             ⟨intervalVectorL2Regroup.symm x.val, x.property⟩ +
@@ -9476,7 +9608,8 @@ private theorem finiteDimensional_quotient_range_restrictedBoundary
     FiniteDimensional ℝ (Y ⧸ (A.toLinearMap.domRestrict B.ker).range) := by
   rw [range_restrictedBoundary_eq_ker_obstruction A B J hJ]
   let obstacle := boundaryObstruction A B J
-  let e := obstacle.toLinearMap.quotKerEquivOfSurjective (boundaryObstruction_surjective A B J hJ hB)
+  let e :=
+    obstacle.toLinearMap.quotKerEquivOfSurjective (boundaryObstruction_surjective A B J hJ hB)
   exact FiniteDimensional.of_injective e.toLinearMap e.injective
 
 

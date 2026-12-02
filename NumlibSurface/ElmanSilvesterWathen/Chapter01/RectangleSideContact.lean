@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleCoordinates
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Orientation of sides between disjoint containing rectangles
+# Elman, Silvester and Wathen, Chapter 1: Orientation of sides between disjoint rectangles
 
 This module accompanies Chapter 1 of [elman2014finite]. The tangential intervals of two containing
 rectangles overlap whenever both endpoints of one fine side lie in both closures.
@@ -67,7 +67,8 @@ theorem poissonRectangle_touching_coord_of_fineSide (K T S : PoissonRectangle) (
     (poissonRectangle_side_endpoints_normal_coord K e).1
   have hq : q k = if 0 < -a then K.coordUpper k else K.coordLower k := by
     have hh := (poissonRectangle_side_endpoints_normal_coord K (e + 2)).1
-    simp only [(poissonRectangle_oppositeSide_normal e).1, (poissonRectangle_oppositeSide_normal e).2] at hh
+    simp only [(poissonRectangle_oppositeSide_normal e).1,
+      (poissonRectangle_oppositeSide_normal e).2] at hh
     exact hh
   have hqT : q k ∈ Icc (T.coordLower k) (T.coordUpper k) :=
     T.coords_of_mem_closure k (closure_mono hle (K.vertex_mem_closure_cell _))

@@ -62,7 +62,6 @@ local notation "V₂" => EuclideanSpace ℝ (Fin 2)
 
 /-- For a smooth compactly supported bump in a measurable bounded set, each derivative component of
 the planar Bogovskiĭ lift has an $L^2$ bound controlled by the $L^2$ norm of the input. -/
-@[inherit_doc exists_bogovskii_fderiv_apply_eLpNorm_le]
 theorem exists_bogovskiiPlanar_fderiv_apply_eLpNorm_le {η : V₂ → ℝ}
     (hη : ContDiff ℝ ∞ η) (hηc : HasCompactSupport η) {s : Set V₂} (hs : MeasurableSet s)
     {R : ℝ} (hR : 0 ≤ R) (hbounded : s ⊆ Metric.closedBall 0 R) (a : V₂) (j : Fin 2) :

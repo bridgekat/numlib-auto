@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.Section06
 import Numlib.Analysis.Sobolev.Boundary.Polygon.RegularOpenTriangulation
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Assembled triangular averaging interpolation and vertex overlap
+# Elman, Silvester and Wathen, Chapter 1: Triangular averaging interpolation and vertex overlap
 
 This module accompanies Chapter 1 of [elman2014finite]. The physical mean of a Sobolev function on
 an open triangle.

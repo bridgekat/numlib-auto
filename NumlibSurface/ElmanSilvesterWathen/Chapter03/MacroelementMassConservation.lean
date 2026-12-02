@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementApproximation
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.MacroelementBoundaryFlux
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Macroelement mass conservation for jump-stabilized rectangular Stokes flow
+# Elman, Silvester and Wathen, Chapter 3: Macroelement mass conservation with jump stabilization
 
 This module accompanies Chapter 3 of [elman2014finite]. The pressure basis of a physical rectangle
 tests the integrated divergence on that cell.
@@ -57,7 +57,8 @@ theorem stokesMacroelementMassConservation (β : ℝ) (u : U) (p : P)
   rw [hstab, sub_zero] at hz
   change stokesPressureForm D (stokesRectanglePZeroExpansion M (c ∘ A.owner)) u = 0 at hz
   rw [stokesRectanglePZeroExpansion_apply] at hz
-  simpa only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul, stokesRectanglePressureBasis_pressureForm_eq_cellIntegral,
+  simpa only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul,
+    stokesRectanglePressureBasis_pressureForm_eq_cellIntegral,
     Function.comp_apply, c, ite_mul, one_mul, zero_mul, stokesRectangleMacroelementCells,
     Finset.sum_filter] using hz
 

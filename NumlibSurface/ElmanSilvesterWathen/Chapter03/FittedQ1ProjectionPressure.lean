@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.ProjectionStokesStability
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularMixedTaylorHood
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: The pressure projection kernel on fitted rectangular meshes
+# Elman, Silvester and Wathen, Chapter 3: Pressure projection kernel on fitted rectangular meshes
 
 The local averaging in (3.90)–(3.94) of [elman2014finite] leaves a conforming bilinear pressure
 unchanged exactly when the pressure is constant on the connected enclosure. The volume-mean-zero

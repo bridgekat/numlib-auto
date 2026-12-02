@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.StokesZeroBoundaryVelocity
 import Numlib.Analysis.Sobolev.Density.Mollification
 
 /-!
-# Elman, Silvester and Wathen, Chapter 8: The Sobolev convection Green identity for homogeneous tests
+# Elman, Silvester and Wathen, Chapter 8: Sobolev convection Green identity for homogeneous tests
 
 This module accompanies Chapter 8 of [elman2014finite]. The divergence correction pairs the weak
 divergence with the pointwise velocity dot product in (8.15).
@@ -99,7 +99,8 @@ private theorem navierStokesConvection_green_compact_test
       (Lp.memLp (weakDeriv (z j) 0)).locallyMemLpOn (Lp.memLp dz).locallyMemLpOn
       (Lp.memLp (weakDeriv (u a) 0)).locallyMemLpOn (Lp.memLp du).locallyMemLpOn
     have hf : ContDiff ℝ 1 (φ a : V → ℝ) := (φ a).contDiff.of_le (by simp)
-    have hh := hprod.integral_smul_eq_of_contDiff_one hf (φ a).hasCompactSupport (φ a).tsupport_subset
+    have hh :=
+      hprod.integral_smul_eq_of_contDiff_one hf (φ a).hasCompactSupport (φ a).tsupport_subset
     have hdv := Elliptic.weakDeriv_single_ae_eq_fderiv_of_contDiffOn Ω hf.contDiffOn (hv a) j
     have hzU : Integrable (fun x => fn (u a) x * fn (v a) x * dz x) μ :=
       integrable_velocity_pair_mul E _ _ _
@@ -139,7 +140,8 @@ private theorem navierStokesConvection_green_compact_test
     filter_upwards [Lp.coeFn_finsetSum Finset.univ (fun j : Fin n =>
       weakDeriv (z j) (MultiIndexLE.single j))] with x hx
     rw [hx, Finset.sum_apply, Finset.mul_sum]
-  rw [navierStokesConvection_apply, navierStokesConvection_apply, navierStokesDivergencePairing_apply,
+  rw [navierStokesConvection_apply, navierStokesConvection_apply,
+    navierStokesDivergencePairing_apply,
     ← Finset.sum_add_distrib, ← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [hdiv a, ← Finset.sum_add_distrib, ← Finset.sum_neg_distrib]

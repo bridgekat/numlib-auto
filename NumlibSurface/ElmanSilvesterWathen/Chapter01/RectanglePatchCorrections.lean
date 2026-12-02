@@ -45,12 +45,13 @@ set_option maxHeartbeats 1200000 in
 the maximal number of active corrections on one cell times their total
 gradient energy. -/
 theorem poissonRectanglePartition_sum_gradNorm_sq_le
-    {Ω : Opens V} {I K : Type*} [Fintype I] [Fintype K]
+    {Ω : Opens V} {I K : Type*} [Finite I] [Fintype K]
     (M : PoissonRectanglePartition Ω I) (v : K → H[Ω])
     (active : I → Finset K) {N : ℕ} (hcard : ∀ i, (active i).card ≤ N)
     (hzero : ∀ i k, k ∉ active i → gradNorm (cellRestriction (M.cell_le i) (v k)) = 0) :
     gradNorm (∑ k, v k) ^ 2 ≤ (N : ℝ) * ∑ k, gradNorm (v k) ^ 2 := by
   classical
+  let _ := Fintype.ofFinite I
   let a (i : I) (k : K) := gradNorm (cellRestriction (M.cell_le i) (v k))
   have hloc (i : I) : gradNorm (cellRestriction (M.cell_le i) (∑ k, v k)) ^ 2 ≤
       (N : ℝ) * ∑ k, a i k ^ 2 := by
@@ -71,7 +72,8 @@ theorem poissonRectanglePartition_sum_gradNorm_sq_le
       rw [map_sum, ← hs]
       exact norm_sum_le _ _
     have hsq := (sq_le_sq₀ (gradNorm_nonneg _)
-      (Finset.sum_nonneg fun k _ => gradNorm_nonneg (cellRestriction (M.cell_le i) (v k)))).mpr hnorm
+      (Finset.sum_nonneg fun k _ =>
+        gradNorm_nonneg (cellRestriction (M.cell_le i) (v k)))).mpr hnorm
     have hcs : (∑ k ∈ active i, a i k) ^ 2 ≤
         ((active i).card : ℝ) * ∑ k ∈ active i, a i k ^ 2 := by
       simpa using Finset.sum_mul_sq_le_sq_mul_sq (active i) (fun _ => (1 : ℝ)) (a i)

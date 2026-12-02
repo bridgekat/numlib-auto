@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealStokesStabilityOfNodes
 import NumlibSurface.ElmanSilvesterWathen.Chapter08.IdealLinearRate
 
 /-!
-# Elman, Silvester and Wathen, Chapter 8: First-order convergence for homogeneous rectangular Stokes flow
+# Elman, Silvester and Wathen, Chapter 8: First-order convergence for homogeneous Stokes flow
 
 This module accompanies Chapter 8 of [elman2014finite]. The ideally stabilized Stokes approximation
 on a fitted rectangular family with homogeneous exterior trace. The exact and discrete mixed fields
@@ -31,9 +31,9 @@ local notation "U" => StokesVelocity Ω
 local notation "P" => StokesPressure Ω
 local notation "Q" => stokesMeanZeroPressure Ω
 
-set_option maxHeartbeats 12000000 in
-set_option synthInstance.maxHeartbeats 240000 in
+set_option maxHeartbeats 4000000 in
 -- The proof transports the coarse test through the dependent family of gauged mixed spaces.
+set_option synthInstance.maxHeartbeats 240000 in
 /-- The ideally stabilized Stokes approximation on a fitted rectangular
 family with homogeneous exterior trace. The exact and discrete mixed
 fields use the same pressure gauge. The error is first order in the

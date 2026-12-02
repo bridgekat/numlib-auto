@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodMacroPre
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularCellFlux
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Physical jump stabilization on four-cell triangular macroelements
+# Elman, Silvester and Wathen, Chapter 3: Jump stabilization on four-cell triangular macroelements
 
 The internal-edge term of (3.84) acts on physical trianglewise constants. For a partition with four
 equal-area cells and the center–outer adjacency of a red subdivision, its quadratic form is bounded

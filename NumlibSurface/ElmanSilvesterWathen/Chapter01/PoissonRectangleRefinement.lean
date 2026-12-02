@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleCoordinates
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.ResidualLocalization
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Whole-side triangular refinement of physical rectangular meshes
+# Elman, Silvester and Wathen, Chapter 1: Whole-side triangular refinement of rectangular meshes
 
 This module accompanies Chapter 1 of [elman2014finite]. The two physical vertex triples obtained by
 cutting a rectangle from its southeast corner to its northwest corner.

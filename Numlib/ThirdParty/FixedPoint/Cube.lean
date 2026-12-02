@@ -61,7 +61,7 @@ lemma reduced_label_props_1 (f : @unit_cube n → @unit_cube n) (x : @unit_cube 
   by_cases he : s = ∅
   {
     have h1 : @rl_point n f x = n := by {
-      show rlp = n
+      change rlp = n
       unfold rlp minval
       rw [he]
       simp only [Finset.min_empty]
@@ -83,7 +83,7 @@ lemma reduced_label_props_1 (f : @unit_cube n → @unit_cube n) (x : @unit_cube 
   have hne : s.Nonempty := Finset.nonempty_iff_ne_empty.mpr he
   obtain ⟨m, hm⟩ := Finset.min_of_nonempty hne
   have h1 : @rl_point n f x = m.1 := by {
-    show rlp = m.1
+    change rlp = m.1
     unfold rlp minval
     rw [hm]
   }
@@ -147,7 +147,8 @@ lemma reduced_label_props_3 (f : @unit_cube n → @unit_cube n) (x : @unit_cube 
   {
     intro h2
     cases h1.1 h2
-    (expose_names; exact le_of_lt h)
+    · rename_i h3
+      exact le_of_lt h3
     rename_i h3
     rw [h3]
     exact (f x).2.2 k
@@ -163,7 +164,7 @@ lemma reduced_label_props_3 (f : @unit_cube n → @unit_cube n) (x : @unit_cube 
 -- genuinely noncomputable: division of real numbers
 /-- Embed a grid vertex in the unit cube by dividing each integer coordinate by the grid size $p$.
 When $p=0$ the embedding gives the origin. -/
-noncomputable def discrete_map (p : ℕ ) (v : Fin n → Fin (p+1)) : @unit_cube n :=
+noncomputable def discrete_map (p : ℕ) (v : Fin n → Fin (p + 1)) : @unit_cube n :=
   ⟨ fun i ↦ ((v i).1 : ℝ ) / p , by {
     unfold unit_cube
     simp only [Set.mem_ofPred_eq]
@@ -171,7 +172,7 @@ noncomputable def discrete_map (p : ℕ ) (v : Fin n → Fin (p+1)) : @unit_cube
     intro i
     simp only [Pi.zero_apply, Pi.one_apply]
     apply And.intro
-    exact div_nonneg (Nat.cast_nonneg' ↑(v i)) (Nat.cast_nonneg' p)
+    · exact div_nonneg (Nat.cast_nonneg' ↑(v i)) (Nat.cast_nonneg' p)
     apply div_le_one_of_le₀ ?_ (Nat.cast_nonneg' p)
     simp only [Nat.cast_le]
     exact Fin.is_le (v i)
@@ -181,7 +182,7 @@ noncomputable def discrete_map (p : ℕ ) (v : Fin n → Fin (p+1)) : @unit_cube
 /-- A cube self-map gives a reduced labeling of the grid of positive size $p$ by labeling the
 embedded grid vertices. -/
 noncomputable def sperner_cube_of_function (f : @unit_cube n → @unit_cube n)
-  (p : ℕ ) {ppos : 0 < p} : SpernerCube where
+  (p : ℕ) {ppos : 0 < p} : SpernerCube where
   n := n
   p := p
   RL := fun v ↦ @rl_point _ f (discrete_map p v)
@@ -212,14 +213,14 @@ noncomputable def sperner_cube_of_function (f : @unit_cube n → @unit_cube n)
 
 /-- For a positive grid size $p$, vertices whose coordinates differ by at most one have embedded
 distance at most $1/p$ in the supremum norm. -/
-lemma dist_discrete_map p (ppos: 0 < p) (v1 v2 : Fin n → Fin (p+1))
+lemma dist_discrete_map p (ppos : 0 < p) (v1 v2 : Fin n → Fin (p + 1))
     (h1 : ∀ k, (v1 k).1 ≤ (v2 k).1 + 1 ∧ (v2 k).1 ≤ (v1 k).1 + 1) :
     dist (discrete_map p v1) (discrete_map p v2) ≤ 1 / p := by {
   let x1 := (discrete_map p v1).1
   let x2 := (discrete_map p v2).1
-  show dist x1 x2 ≤ 1 / p
+  change dist x1 x2 ≤ 1 / p
   refine (dist_pi_le_iff ?_).mpr ?_
-  simp only [one_div, inv_nonneg, Nat.cast_nonneg]
+  · simp only [one_div, inv_nonneg, Nat.cast_nonneg]
   intro k
   have hx1 : x1 k = (v1 k).1 / p := by {rfl}
   have hx2 : x2 k = (v2 k).1 / p := by {rfl}
@@ -238,9 +239,9 @@ lemma dist_discrete_map p (ppos: 0 < p) (v1 v2 : Fin n → Fin (p+1))
 /-- For each $p_0$, a cube self-map $f$ has a point $x_0$ with $f(x_0)_k\ge x_{0,k}$ for every
 coordinate $k$. For each $k$ there is a point within $1/(p_0+1)$ of $x_0$ at which the opposite
 inequality holds in coordinate $k$. -/
-lemma nearby_points (f : @unit_cube n → @unit_cube n) (p0:ℕ):
+lemma nearby_points (f : @unit_cube n → @unit_cube n) (p0 : ℕ) :
     ∃ x0 : @unit_cube n, ∀ k, (f x0).1 k ≥ x0.1 k ∧
-    ∃ xk : @unit_cube n, dist x0 xk ≤ 1 / ↑(p0 +1) ∧ (f xk).1 k ≤ xk.1 k := by {
+    ∃ xk : @unit_cube n, dist x0 xk ≤ 1 / ↑(p0 + 1) ∧ (f xk).1 k ≤ xk.1 k := by {
   let p := p0 + 1
   have ppos : 0 < p := by omega
   let SC := @sperner_cube_of_function n f p ppos
@@ -263,7 +264,7 @@ lemma nearby_points (f : @unit_cube n → @unit_cube n) (p0:ℕ):
   obtain ⟨ik, hik⟩ := h4 k.1 k.is_le'
   let xk := discrete_map SC.p (I ik)
   use xk
-  apply And.intro _ $ (reduced_label_props_3 f xk k).1 hik
+  apply And.intro _ <| (reduced_label_props_3 f xk k).1 hik
   unfold x0 xk
   apply dist_discrete_map p ppos
   have h5 := le_add_one_of_simplex SC I h3.1
@@ -283,7 +284,7 @@ theorem fixed_point_unit_cube (f : C(@unit_cube n, @unit_cube n)) : ∃ x, f x =
     obtain ⟨a, ⟨ha, ⟨φ,h3⟩ ⟩ ⟩ := hc1.isSeqCompact h2
     use ⟨a, ha⟩
     use φ
-    exact And.intro h3.1 $ tendsto_subtype_rng.mpr h3.2
+    exact And.intro h3.1 <| tendsto_subtype_rng.mpr h3.2
   }
   obtain ⟨xxx, ⟨φ, h2⟩ ⟩ := hc1
   let y0 := x0s ∘ φ
@@ -292,14 +293,14 @@ theorem fixed_point_unit_cube (f : C(@unit_cube n, @unit_cube n)) : ∃ x, f x =
     exact (continuous_apply k).comp continuous_subtype_val
   }
   have h3 k : xxx.1 k ≤ (f xxx).1 k := by {
-    show g k xxx ≤ g k (f xxx)
+    change g k xxx ≤ g k (f xxx)
     have h6 :=  (hc2 k).seqContinuous h2.2
-    have h7 := (hc2 k).seqContinuous $ f.2.seqContinuous h2.2
+    have h7 := (hc2 k).seqContinuous <| f.2.seqContinuous h2.2
     apply le_of_tendsto_of_tendsto' h6 h7
     exact fun i ↦ (hx0 (φ i) k).1
   }
   have h4 k : (f xxx).1 k ≤ xxx.1 k := by {
-    show g k (f xxx) ≤ g k xxx
+    change g k (f xxx) ≤ g k xxx
     have h5 n:= (hx0 (φ n) k).2
     obtain ⟨yk, h6⟩ := Classical.axiomOfChoice h5
     have h4 : Filter.Tendsto yk Filter.atTop (nhds xxx) := by {
@@ -316,7 +317,7 @@ theorem fixed_point_unit_cube (f : C(@unit_cube n, @unit_cube n)) : ∃ x, f x =
       exact fun _ ↦ dist_nonneg
     }
     have h7 := (hc2 k).seqContinuous h4
-    have h8 := (hc2 k).seqContinuous $ f.2.seqContinuous h4
+    have h8 := (hc2 k).seqContinuous <| f.2.seqContinuous h4
     apply le_of_tendsto_of_tendsto' h8 h7
     exact fun i ↦ (h6 i).2
   }

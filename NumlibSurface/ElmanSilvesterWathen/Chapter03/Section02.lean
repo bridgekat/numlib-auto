@@ -825,7 +825,8 @@ theorem stokesClassicalSolutionImpliesWeak {B : BoundaryData Ω} (T : B.TraceFam
     let proj : FlowSpace n →L[ℝ] ℝ := EuclideanSpace.proj i
     let Di (x : FlowSpace n) : FlowSpace n →L[ℝ] ℝ := proj.comp (D x)
     have hDi : ContinuousOn Di (closure (Ω : Set (FlowSpace n))) :=
-      (ContinuousLinearMap.compL ℝ (FlowSpace n) (FlowSpace n) ℝ proj).continuous.comp_continuousOn hD
+      (ContinuousLinearMap.compL ℝ (FlowSpace n)
+        (FlowSpace n) ℝ proj).continuous.comp_continuousOn hD
     have hDui : Set.EqOn Di (fderiv ℝ (fun x => u x i)) (Ω : Set (FlowSpace n)) := by
       intro x hx
       change proj.comp (D x) = fderiv ℝ (proj ∘ u) x
@@ -984,7 +985,8 @@ theorem stokesMixed_constant_pressure_eq_zero
     [IsFiniteMeasure (volume.restrict (Ω : Set (FlowSpace n)))] {B : BoundaryData Ω}
     (T : B.TraceFamily) (ΓD : Set (FlowSpace n)) {t : ℝ}
     (v : (stokesBoundaryTrace Ω T ΓD).ker)
-    (hflux : (∑ i : Fin n, ∫ x, B.ν x i * T.traceL 2 ENNReal.ofNat_ne_top ((v : StokesVelocity Ω) i) x
+    (hflux :
+      (∑ i : Fin n, ∫ x, B.ν x i * T.traceL 2 ENNReal.ofNat_ne_top ((v : StokesVelocity Ω) i) x
       ∂B.σ) ≠ 0)
     (h : ∀ z : (stokesBoundaryTrace Ω T ΓD).ker,
       stokesPressureForm Ω (t • stokesConstantPressure Ω) z = 0) : t = 0 := by

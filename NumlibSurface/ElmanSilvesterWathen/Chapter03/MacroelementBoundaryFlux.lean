@@ -162,9 +162,10 @@ theorem stokesRectangleMacroelement_integral_divergence_eq_interfaceFlux
     (stokesRectangleMacroelement_sum_cellFlux_eq_interfaceFlux A j f hb)
   exact stokesRectangle_integral_divergence_eq_side_flux M i u f hf (hu i)
 
+omit [Fintype I] in
 /-- The signed flux of the fitted nodal velocity depends only on its
 normal component at the two physical endpoints of the side. -/
-theorem stokesRectangleSideFlux_glued (R : PoissonRectangleSideRefinement M)
+theorem stokesRectangleSideFlux_glued [Finite I] (R : PoissonRectangleSideRefinement M)
     (v : Fin 2 → V → ℝ) (e : E[I]) :
     stokesRectangleSideFlux M (fun k => M.glued (v k)) e =
       let P := (poissonRectangleSideEndpoints M e).1

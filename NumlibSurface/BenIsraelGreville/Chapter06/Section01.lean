@@ -211,7 +211,8 @@ end Exercises
 
 private theorem permMatrix_mem_unitaryGroup {𝕜 : Type*} [RCLike 𝕜] {n : ℕ}
     (θ : Equiv.Perm (Fin n)) : θ.permMatrix 𝕜 ∈ unitaryGroup (Fin n) 𝕜 := by
-  rw [Matrix.mem_unitaryGroup_iff', star_eq_conjTranspose, conjTranspose_permMatrix, ← permMatrix_mul, mul_inv_cancel,
+  rw [Matrix.mem_unitaryGroup_iff', star_eq_conjTranspose, conjTranspose_permMatrix,
+    ← permMatrix_mul, mul_inv_cancel,
     permMatrix_one]
 
 /-- **Exercise 6** of [benIsrael2003generalized], Chapter 6.
@@ -250,7 +251,8 @@ theorem exercise_6 {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ} (hA : IsStarNormal
     · have hp := norm_pos_iff.mpr hi
       simp [φ, hi, hp.ne']
   have hφU : diagonal φ ∈ unitaryGroup (Fin n) ℂ := by
-    rw [Matrix.mem_unitaryGroup_iff', star_eq_conjTranspose, diagonal_conjTranspose, diagonal_mul_diagonal, ← diagonal_one]
+    rw [Matrix.mem_unitaryGroup_iff', star_eq_conjTranspose, diagonal_conjTranspose,
+      diagonal_mul_diagonal, ← diagonal_one]
     congr 1
     funext i
     change starRingEnd ℂ (φ i) * φ i = 1
@@ -264,7 +266,8 @@ theorem exercise_6 {n : ℕ} {A : Matrix (Fin n) (Fin n) ℂ} (hA : IsStarNormal
     · have hp : (‖d i‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_pos_iff.mpr hi).ne'
       change d i * starRingEnd ℂ (φ i) = _
       rw [show φ i = d i / (‖d i‖ : ℂ) by simp [φ, hi], map_div₀, Complex.conj_ofReal]
-      rw [← mul_div_assoc, Complex.mul_conj, ← Complex.sq_norm, Complex.ofReal_pow, sq, mul_div_cancel_right₀ _ hp]
+      rw [← mul_div_assoc, Complex.mul_conj, ← Complex.sq_norm, Complex.ofReal_pow, sq,
+        mul_div_cancel_right₀ _ hp]
   have hσ : Antitone (fun i => ‖d i‖) := by
     intro i j hij
     by_cases hj : j < n
@@ -402,7 +405,8 @@ private theorem norm_det_eq_prod_colSingularValues {k : ℕ} (B : Matrix (Fin k)
   rw [det_mul, det_conjTranspose, norm_mul, norm_star, ← pow_two, norm_prod] at hh
   have habs (i : Fin k) := abs_of_nonneg (sq_nonneg (B.colSingularValues i))
   simp only [Complex.norm_real, Real.norm_eq_abs, habs, Finset.prod_pow] at hh
-  exact (sq_eq_sq₀ (norm_nonneg _) (Finset.prod_nonneg fun i _ => B.colSingularValues_nonneg i)).mp hh
+  exact (sq_eq_sq₀ (norm_nonneg _) (Finset.prod_nonneg fun i _ =>
+    B.colSingularValues_nonneg i)).mp hh
 
 private theorem sum_diag_norm_le_sum_colSingularValues {k : ℕ} (B : Matrix (Fin k) (Fin k) ℂ) :
     (∑ i : Fin k, ‖B i i‖) ≤ ∑ i : Fin k, B.colSingularValues i := by

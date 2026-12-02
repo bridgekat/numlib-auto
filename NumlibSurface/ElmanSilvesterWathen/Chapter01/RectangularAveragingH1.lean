@@ -24,7 +24,8 @@ local notation "H[" Ω "]" => SobolevEuclidean 2 1 2 Ω
 
 private theorem norm_H1_le_L2_add_gradNorm {Ω : Opens V} (v : H[Ω]) :
     ‖v‖ ≤ ‖weakDeriv v 0‖ + gradNorm v := by
-  rw [norm_eq_gradNorm (p := 2) ENNReal.ofNat_ne_top v, ENNReal.toReal_ofNat, Real.rpow_two, Real.rpow_two,
+  rw [norm_eq_gradNorm (p := 2) ENNReal.ofNat_ne_top v, ENNReal.toReal_ofNat, Real.rpow_two,
+    Real.rpow_two,
     ← Real.sqrt_eq_rpow]
   have hx := norm_nonneg (weakDeriv v 0)
   have hy := gradNorm_nonneg v
@@ -46,7 +47,8 @@ theorem exists_poissonRectangleAveragingInterpolant_H1_norm_le (ρ L : ℝ)
       (_hu : fn u =ᵐ[volume.restrict (Ω : Set V)] f)
       (_hz : ∀ e ∈ poissonRectangleDirichletSides M R, Set.EqOn f 0 ((M.cells e.1).edge e.2))
       (_ha : ∀ i, (M.cells i).aspect ≤ ρ) (_hh : ∀ i, (M.cells i).size ≤ L),
-      ‖poissonRectangleAveragingInterpolant M (poissonRectangleDirichletSides M R) f‖ ≤ K * ‖u‖ := by
+      ‖poissonRectangleAveragingInterpolant M (poissonRectangleDirichletSides M R) f‖ ≤
+      K * ‖u‖ := by
   obtain ⟨C, hC, herr⟩ := exists_poissonRectangleAveragingInterpolant_L2_error_le
   let K₀ := (4 * C + 28 * Real.sqrt ρ) * L
   have hK₀ : 0 ≤ K₀ := by dsimp only [K₀]; positivity

@@ -721,6 +721,7 @@ structure FullRankInverseFamilies
 
 variable [DecidableEq m] [DecidableEq n] [DecidableEq r] [DecidableEq k] [DecidableEq l]
 
+omit [DecidableEq m] [DecidableEq n] [DecidableEq k] [DecidableEq l] in
 /-- **Exercise 85** of [benIsrael2003generalized], Chapter 2.
 For a full-rank factorization $ST$ with chosen inverses $Y,Z$ of the
 factors, the six displayed parametrizations are exact and nonredundant.
@@ -732,6 +733,7 @@ theorem exercise_85 (S : Matrix m r ℂ) (T : Matrix r n ℂ) (Y : Matrix n r �
     (hK : Function.Injective Kᴴ.mulVecLin)
     (hKr : LinearMap.range Kᴴ.mulVecLin = LinearMap.ker (S * T)ᴴ.mulVecLin) :
     FullRankInverseFamilies S T Y Z F K := by
+  classical
   let A := S * T
   have hin : A.IsInnerInverse (Y * Z) := by
     rw [isInnerInverse_iff]
@@ -1012,7 +1014,8 @@ private def hermiteExampleH : Matrix (Fin 3) (Fin 1) ℂ := !![0; 0; 1 / 3]
 def hermiteExampleReflexiveInverse : Matrix (Fin 6) (Fin 3) ℂ :=
   !![0, 0, 0; -(Complex.I / 2), 0, 0; 0, 0, 0; 0, -1 / 3, 0; 0, 0, 0; 0, 0, 0]
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 400000 in
+-- Evaluate the real and imaginary parts of every entry of ten explicit matrix products.
 /-- The concrete matrices in Exercises 81 and 86 satisfy the printed
 factorization, one-sided inverse, and kernel projection identities. -/
 private theorem hermiteExample_inverse_data :

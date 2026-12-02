@@ -54,13 +54,15 @@ theorem poissonRectangle_integral_separable (T : PoissonRectangle) (f g : ℝ �
   have he : (poissonReferenceSquare : Set V) = WithLp.ofLp ⁻¹' o := by
     ext x
     change x ∈ (EuclideanSpace.rect (-1) 1 (-1) 1 : Set V) ↔ x.ofLp ∈ o
-    simp only [o, Set.mem_pi, Set.mem_univ, true_implies, Fin.forall_fin_two, Set.mem_Ioo, and_assoc]
+    simp only [o, Set.mem_pi, Set.mem_univ, true_implies, Fin.forall_fin_two, Set.mem_Ioo,
+      and_assoc]
     exact EuclideanSpace.mem_rect
   rw [he]
   let e := (MeasurableEquiv.toLp 2 (Fin 2 → ℝ)).symm
   rw [(PiLp.volume_preserving_ofLp (Fin 2)).setIntegral_preimage_emb e.measurableEmbedding
     (fun y => f (y 0) * g (y 1)) o]
-  change (∫ x, f (x 0) * g (x 1) ∂((Measure.pi fun _ : Fin 2 => (volume : Measure ℝ)).restrict o)) = _
+  change (∫ x, f (x 0) * g (x 1) ∂((Measure.pi fun _ : Fin 2 => (volume : Measure ℝ)).restrict o)) =
+    _
   dsimp only [o]
   rw [Measure.restrict_pi_pi]
   let k : Fin 2 → ℝ → ℝ := ![f, g]
@@ -124,9 +126,8 @@ theorem poissonRectangleBubble_center_square_integral (T : PoissonRectangle) :
 private theorem rectangle_inv_coordinate (T : PoissonRectangle) (i : Fin 2) (x : V) :
     T.linearPart.symm x i = x i / (![T.width / 2, T.height / 2] : Fin 2 → ℝ) i := by
   have hpos : 0 < (![T.width / 2, T.height / 2] : Fin 2 → ℝ) i := by
-    have := T.width_pos
-    have := T.height_pos
-    fin_cases i <;> simp <;> positivity
+    fin_cases i
+    exacts [half_pos T.width_pos, half_pos T.height_pos]
   apply (eq_div_iff hpos.ne').mpr
   rw [mul_comm, ← PoissonRectangle.linearPart_apply, T.linearPart.apply_symm_apply]
 
@@ -139,7 +140,8 @@ theorem poissonRectangle_separable_partials (T : PoissonRectangle) (f g df dg : 
     let y := T.linearPart.symm (x - T.center)
     fderiv ℝ F x (EuclideanSpace.single 0 1) = (2 / T.width) * (df (y 0) * g (y 1)) ∧
     fderiv ℝ F x (EuclideanSpace.single 1 1) = (2 / T.height) * (f (y 0) * dg (y 1)) := by
-  let c (i : Fin 2) := (EuclideanSpace.proj i : V →L[ℝ] ℝ).comp T.linearPart.symm.toContinuousLinearMap
+  let c (i : Fin 2) :=
+    (EuclideanSpace.proj i : V →L[ℝ] ℝ).comp T.linearPart.symm.toContinuousLinearMap
   let a (z : V) (i : Fin 2) := c i (z - T.center)
   let F (z : V) := f (a z 0) * g (a z 1)
   have hc (i : Fin 2) : HasFDerivAt (fun z => a z i) (c i) x := by
@@ -254,7 +256,8 @@ The weak gradient agrees with the derivatives of the biquadratic
 representative. -/
 theorem poissonRectangleBubble_center_energy (T : PoissonRectangle)
     (u : SobolevEuclidean 2 1 2 T.cell)
-    (hu : SobolevMultiIndex.fn u =ᵐ[volume.restrict (T.cell : Set V)] poissonRectangleBubble T none) :
+    (hu : SobolevMultiIndex.fn u =ᵐ[volume.restrict (T.cell : Set V)]
+      poissonRectangleBubble T none) :
     SobolevMultiIndex.gradNorm u ^ 2 =
       (128 / 45) * (T.height / T.width + T.width / T.height) := by
   have h₀ : ContDiff ℝ 1 (poissonRectangleBubble T none) := by
@@ -285,7 +288,8 @@ aspect ratio. This is the geometry bound needed to test the projected
 cell residual in Proposition 1.29 of [elman2014finite]. -/
 theorem poissonRectangleBubble_center_energy_le_aspect (T : PoissonRectangle)
     (u : SobolevEuclidean 2 1 2 T.cell)
-    (hu : SobolevMultiIndex.fn u =ᵐ[volume.restrict (T.cell : Set V)] poissonRectangleBubble T none) :
+    (hu : SobolevMultiIndex.fn u =ᵐ[volume.restrict (T.cell : Set V)]
+      poissonRectangleBubble T none) :
     SobolevMultiIndex.gradNorm u ^ 2 ≤ (256 / 45) * T.aspect := by
   rw [poissonRectangleBubble_center_energy T u hu]
   have hw : T.width / T.height ≤ T.aspect := le_max_left _ _

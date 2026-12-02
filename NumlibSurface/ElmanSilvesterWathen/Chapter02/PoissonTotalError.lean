@@ -98,7 +98,8 @@ theorem poissonGalerkin_iff_coefficientSystem {free : Submodule ℝ H}
 
 section
 variable {σD σN : Measure (FlowSpace d)}
-  {traceD : SobolevEuclidean d 1 2 Ω →L[ℝ] Lp ℝ 2 σD} {traceN : SobolevEuclidean d 1 2 Ω →L[ℝ] Lp ℝ 2 σN}
+  {traceD : SobolevEuclidean d 1 2 Ω →L[ℝ] Lp ℝ 2 σD} {traceN :
+    SobolevEuclidean d 1 2 Ω →L[ℝ] Lp ℝ 2 σN}
   {gD : Lp ℝ 2 σD} {gN : Lp ℝ 2 σN} {f : Lp ℝ 2 (volume.restrict (Ω : Set (FlowSpace d)))}
   {free : Submodule ℝ (SobolevEuclidean d 1 2 Ω)} {lift u : SobolevEuclidean d 1 2 Ω}
 

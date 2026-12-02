@@ -69,7 +69,8 @@ private theorem complexShiftedGram_eq_diagonal (A : Matrix m n ℂ) (zeta : ℂ)
   have hI : zeta • (1 : Matrix n n ℂ) =
       A.rightSingularUnitary * diagonal (fun _ : n => zeta) * star A.rightSingularUnitary := by
     rw [hc, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, A.rightSingularUnitary_mul_star]
-  rw [hI, A.conjTranspose_mul_self_eq_conj_diagonal, ← Matrix.add_mul, ← Matrix.mul_add, diagonal_add]
+  rw [hI, A.conjTranspose_mul_self_eq_conj_diagonal, ← Matrix.add_mul, ← Matrix.mul_add,
+    diagonal_add]
   rfl
 
 omit [DecidableEq m] in
@@ -110,7 +111,8 @@ private theorem complexShiftedGram_pinv_error (A : Matrix m n ℂ) (zeta : ℂ)
   have he : M⁻¹ * Aᴴ = A.pinv - zeta • (M⁻¹ * A.pinv) := by
     apply eq_sub_iff_add_eq.mpr
     rw [← Matrix.mul_smul, ← Matrix.mul_add, ← hEq,
-      ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).mp hM), Matrix.one_mul]
+      ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).mp hM),
+      Matrix.one_mul]
   rw [he]
   congr 1
   rw [show M⁻¹ = Q *
@@ -120,6 +122,7 @@ private theorem complexShiftedGram_pinv_error (A : Matrix m n ℂ) (zeta : ℂ)
   rw [← Matrix.smul_mul, ← Matrix.smul_mul, ← Matrix.mul_smul, ← diagonal_smul]
   rfl
 
+omit [DecidableEq m] in
 /-- **Exercise 25** of [benIsrael2003generalized], Chapter 3.
 The resolvent formula converges along arbitrary nonzero complex shifts. -/
 theorem exercise_3_25_complex (A : Matrix m n ℂ) :
@@ -154,7 +157,8 @@ theorem exercise_3_25_complex (A : Matrix m n ℂ) :
     by_cases hi : s i = 0
     · filter_upwards [self_mem_nhdsWithin] with zeta hzeta
       simpa only [hi, add_zero, Set.mem_compl_iff, Set.mem_singleton_iff] using hzeta
-    · have hcont : ContinuousAt (fun zeta : ℂ => zeta + s i) 0 := continuousAt_id.add continuousAt_const
+    · have hcont : ContinuousAt (fun zeta : ℂ => zeta + s i) 0 :=
+        continuousAt_id.add continuousAt_const
       have hne : {z : ℂ | z ≠ 0} ∈ 𝓝 ((0 : ℂ) + s i) :=
         isOpen_ne.mem_nhds (by change (0 : ℂ) + s i ≠ 0; rwa [zero_add])
       exact (hcont.tendsto.eventually hne).filter_mono nhdsWithin_le_nhds
@@ -189,6 +193,7 @@ section SpectralError
 
 open scoped Matrix.Norms.L2Operator
 
+omit [DecidableEq m] in
 private theorem norm_shiftedGramInv_mul_gram_le_one (A : Matrix m n ℂ) (t : ℝ) (ht : 0 < t) :
     ‖((t : ℂ) • 1 + Aᴴ * A)⁻¹ * (Aᴴ * A)‖ ≤ 1 := by
   have hV := A.rightSingularUnitary_mem_unitaryGroup
@@ -315,7 +320,8 @@ private theorem existsUnique_tikhonov_parameter (A : Matrix m n ℂ) (b : Euclid
     apply hb
     rw [pinv_def, toEuclideanLin_mul_apply, h, map_zero]
   exact existsUnique_pos_eq_of_strictAntiOn_Ioi
-    (A.strictAntiOn_norm_toEuclideanLin_tikhonov hb') (A.continuousOn_norm_toEuclideanLin_tikhonov b)
+    (A.strictAntiOn_norm_toEuclideanLin_tikhonov hb')
+      (A.continuousOn_norm_toEuclideanLin_tikhonov b)
     (tendsto_tikhonov A b).norm (A.tendsto_norm_toEuclideanLin_tikhonov_atTop b) hp hlt
 
 /-- **Exercise 29** of [benIsrael2003generalized], Chapter 3.

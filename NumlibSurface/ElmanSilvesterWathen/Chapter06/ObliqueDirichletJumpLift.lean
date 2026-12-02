@@ -10,7 +10,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.PoiseuilleSquareTrace
 import NumlibSurface.ElmanSilvesterWathen.Chapter06.BoundaryLayerCompatibility
 
 /-!
-# Elman, Silvester and Wathen, Chapter 6: Harmonic lifts of the two Dirichlet jumps in the tilted square problem
+# Elman, Silvester and Wathen, Chapter 6: Harmonic lifts of the jumps in the tilted problem
 
 This module accompanies Chapter 6 of [elman2014finite]. The inlet jump has a bounded harmonic angle
 lift in the upper half-plane above the bottom edge, centered at the inflow jump $(0,-1)$.

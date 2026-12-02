@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter02.ModifiedCholesky
 import NumlibSurface.ElmanSilvesterWathen.Chapter07.SquareP1Transport
 
 /-!
-# Elman, Silvester and Wathen, Chapter 2: Row-sum-preserving IC(0) for the five-point Dirichlet square
+# Elman, Silvester and Wathen, Chapter 2: Row-sum-preserving IC(0) for the five-point square
 
 The ordering is ascending in each grid coordinate. Each pivot has at most two successors, and the
 only dropped fill edge joins them. In the modified factorization its weight is carried to the

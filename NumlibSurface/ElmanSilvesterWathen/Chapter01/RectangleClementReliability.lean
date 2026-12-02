@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangleResidualReliability
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.RectangularClement
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Explicit residual reliability with a conforming Clément interpolant
+# Elman, Silvester and Wathen, Chapter 1: Residual reliability with a Clément interpolant
 
 The fitted rectangular averaging operator bounds the physical energy error by the explicit indicator
 of (1.108). A homogeneous error trace follows from the common essential data of the two solutions.

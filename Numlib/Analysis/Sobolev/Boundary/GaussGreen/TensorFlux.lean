@@ -58,7 +58,8 @@ private theorem integrable_tensorTraction {n m : ℕ} {Ω : Opens (EuclideanSpac
     have H := hc.integrableOn_compact B.isBounded.isCompact_closure (μ := B.σ)
     rwa [IntegrableOn, hσ] at H
   exact hint.mul_bdd ((EuclideanSpace.proj j).continuous.comp_aestronglyMeasurable
-    B.aestronglyMeasurable_ν) (B.ae_norm_ν.mono fun x hx => (PiLp.norm_apply_le (B.ν x) j).trans hx.le)
+    B.aestronglyMeasurable_ν) (B.ae_norm_ν.mono fun x hx =>
+      (PiLp.norm_apply_le (B.ν x) j).trans hx.le)
 
 open MeasureTheory TopologicalSpace in
 open scoped Matrix in

@@ -232,7 +232,8 @@ private theorem coarseResponse_mulVecLin (A : Matrix n n ℝ) (P : Matrix n m �
   apply LinearMap.ext
   intro r
   simp only [Multigrid.TransferPair.coarseResponse_apply, poissonGridTransfer_prolong, one_smul,
-    poissonGridTransfer_restrict, mulVecLin_apply, poissonCoarseResponse, mulVec_mulVec, Matrix.mul_assoc]
+    poissonGridTransfer_restrict, mulVecLin_apply, poissonCoarseResponse, mulVec_mulVec,
+    Matrix.mul_assoc]
 
 private theorem residualError_mulVecLin (A B : Matrix n n ℝ) :
     Multigrid.residualError A.mulVecLin B.mulVecLin = (1 - B * A).mulVecLin := by
@@ -421,7 +422,8 @@ noncomputable def poissonSineCos {n : ℕ} (i : Fin n) : ℝ :=
 /-- The tensor sine modes diagonalize the nine-point square $Q_1$ stiffness stencil. -/
 theorem poissonSquareQ1Stencil_sine (n : ℕ) (i j : Fin n) :
     poissonSquareQ1Stencil n *ᵥ kroneckerVec (sineVec n i) (sineVec n j) =
-      ((8 - 2 * (poissonSineCos i + poissonSineCos j) - 4 * poissonSineCos i * poissonSineCos j) / 3) •
+      ((8 - 2 * (poissonSineCos i + poissonSineCos j) - 4 * poissonSineCos i * poissonSineCos j) /
+      3) •
         kroneckerVec (sineVec n i) (sineVec n j) := by
   simp only [poissonSquareQ1Stencil, add_mulVec, kronecker_mulVec,
     symmTridiagonalToeplitz_mulVec_sineVec]
@@ -434,7 +436,8 @@ $Q_1$ sine mode by the stated cosine factor. The book's number of cells is $n+1$
 theorem q1_squareJacobi_spectrum (n : ℕ) {θ : ℝ} (hθ : θ ≠ 0) (i j : Fin n) :
     (1 - θ⁻¹ • poissonSquareQ1Stencil n) *ᵥ kroneckerVec (sineVec n i) (sineVec n j) =
       (1 - 8 / (3 * θ) + 2 * (poissonSineCos i + poissonSineCos j) / (3 * θ) +
-        4 * poissonSineCos i * poissonSineCos j / (3 * θ)) • kroneckerVec (sineVec n i) (sineVec n j) := by
+        4 * poissonSineCos i * poissonSineCos j / (3 * θ)) •
+        kroneckerVec (sineVec n i) (sineVec n j) := by
   rw [sub_mulVec, one_mulVec, smul_mulVec, poissonSquareQ1Stencil_sine]
   funext q
   simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
@@ -1153,7 +1156,8 @@ theorem theorem_2_7 (A B : ∀ i, Matrix (Fine i) (Fine i) ℝ)
     simpa only [mul_zero] using hs.1.const_mul C
   have hev := (tendsto_order.1 ht).2 (1 / 2) (by norm_num)
   obtain ⟨k₀, hk₀⟩ := eventually_atTop.1 hev
-  refine ⟨k₀, fun k hk i y => (poissonTwoGrid_energy_le A B P scale hA hscale hC hs ha i k y).trans ?_⟩
+  refine ⟨k₀, fun k hk i y =>
+    (poissonTwoGrid_energy_le A B P scale hA hscale hC hs ha i k y).trans ?_⟩
   exact mul_le_mul_of_nonneg_right (hk₀ k hk).le (energyNorm_nonneg _ _)
 
 end UniformEstimate
@@ -1186,7 +1190,8 @@ theorem algorithm_2_7_base (A pre post : ∀ l, Module.End ℝ (Grid l))
 theorem algorithm_2_7_step (A pre post : ∀ l, Module.End ℝ (Grid l))
     (transfer : ∀ l, Multigrid.TransferPair ℝ (Grid (l + 1)) (Grid l))
     (k s : ℕ) (base : Module.End ℝ (Grid 0)) (l : ℕ) (b x : Grid (l + 1)) :
-    Multigrid.residualCorrection (A (l + 1)) (algorithm_2_7 A pre post transfer k s base (l + 1)) b x =
+    Multigrid.residualCorrection (A (l + 1))
+      (algorithm_2_7 A pre post transfer k s base (l + 1)) b x =
       Multigrid.twoGridStep (A (l + 1)) (transfer l)
         (algorithm_2_7 A pre post transfer k s base l) 1 (pre (l + 1)) (post (l + 1)) k s b x :=
   Multigrid.residualCorrection_vCycleResponse_succ _ _ _ _ _ _ _ _ _ _ _
@@ -1210,7 +1215,8 @@ two corrections to the same coarse right-hand side. -/
 theorem poissonWCycle_step (A pre post : ∀ l, Module.End ℝ (Grid l))
     (transfer : ∀ l, Multigrid.TransferPair ℝ (Grid (l + 1)) (Grid l))
     (k s : ℕ) (base : Module.End ℝ (Grid 0)) (l : ℕ) (b x : Grid (l + 1)) :
-    Multigrid.residualCorrection (A (l + 1)) (poissonWCycle A pre post transfer k s base (l + 1)) b x =
+    Multigrid.residualCorrection (A (l + 1))
+      (poissonWCycle A pre post transfer k s base (l + 1)) b x =
       Multigrid.twoGridStep (A (l + 1)) (transfer l)
         (Multigrid.repeatResponse (A l) (poissonWCycle A pre post transfer k s base l) 2)
         1 (pre (l + 1)) (post (l + 1)) k s b x := by
@@ -1896,7 +1902,8 @@ theorem corollary_2_11 (A : Matrix n n ℝ) (hA : A.PosDef) (ω : ℝ)
   have hA' := hA.isSymmetricCoercive_toEuclideanLin
   have hbound := hA'.isSymmetric.energyNorm_aeval_apply_le hA' (C := (1 : ℝ)) p
     (fun μ hμ => by
-      simp only [p, eval_pow, eval_sub, eval_one, eval_mul, eval_C, eval_X, Real.norm_eq_abs, abs_pow]
+      simp only [p, eval_pow, eval_sub, eval_one, eval_mul, eval_C, eval_X, Real.norm_eq_abs,
+        abs_pow]
       simpa only [one_pow] using pow_le_pow_left₀ (abs_nonneg _) (hs μ hμ) k) y
   have hp : aeval (L A) p = L ((1 - ω • A) ^ k) := by
     simp only [p, map_pow, map_sub, map_one, map_mul, aeval_C, aeval_X, ← Algebra.smul_def,

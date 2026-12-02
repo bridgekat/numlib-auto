@@ -66,7 +66,8 @@ theorem exists_stokesRectangleVelocity_inclusion_infDist_le :
   intro Ω I _ _ M X Xh hX u hu v hI hr hc ρ hρ hh ha
   let x : X := ⟨stokesVelocityOfH2 Ω u, hu⟩
   let y : Xh := ⟨stokesRectangleQ1VelocityInterpolant M v, hI⟩
-  have h := Metric.infDist_le_dist_of_mem (x := x) (Set.mem_range_self (f := Submodule.inclusion hX) y)
+  have h := Metric.infDist_le_dist_of_mem (x :=
+    x) (Set.mem_range_self (f := Submodule.inclusion hX) y)
   rw [dist_eq_norm] at h
   exact h.trans (happ M u v hr hc ρ hρ hh ha)
 

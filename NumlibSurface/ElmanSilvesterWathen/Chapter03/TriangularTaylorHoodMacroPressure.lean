@@ -6,7 +6,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter03.TriangularTaylorHoodAssembly
 import NumlibSurface.ElmanSilvesterWathen.Chapter03.RectangularDiscontinuousPressure
 
 /-!
-# Elman, Silvester and Wathen, Chapter 3: Physical piecewise constant pressures on groups of triangles
+# Elman, Silvester and Wathen, Chapter 3: Piecewise constant pressures on groups of triangles
 
 This module accompanies Chapter 3 of [elman2014finite]. Give each triangle the constant of its
 designated macroelement. The representation is in physical volume (L^2).

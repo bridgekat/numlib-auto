@@ -37,7 +37,8 @@ theorem complexLineIntegral_smul_resolvent_scalar_expansion {B : Type*}
           ((a - algebraMap ℂ B w) ^ j * spectralIdempotent a w) := by
   let X (w : ℂ) (j : ℕ) := (a - algebraMap ℂ B w) ^ j * spectralIdempotent a w
   let F (w : ℂ) (j : ℕ) (z : ℂ) := f z / (z - w) ^ (j + 1)
-  let terms (w : ℂ) (z : ℂ) := ∑ j ∈ Finset.range ((minpoly ℂ a).rootMultiplicity w), F w j z • X w j
+  let terms (w : ℂ) (z : ℂ) := ∑ j ∈ Finset.range ((minpoly ℂ a).rootMultiplicity w),
+    F w j z • X w j
   have hc (w : ℂ) (hw : w ∈ (minpoly ℂ a).roots.toFinset) (j : ℕ) :
       ContinuousOn (F w j) (Set.range γ) := by
     simp only [F, div_eq_mul_inv]
@@ -74,13 +75,15 @@ theorem pfc_eq_sum_complexLineIntegral_homological {B : Type*}
     pfc f a = ∑ i, (2 * π * I)⁻¹ • complexLineIntegral (γ i) (fun z =>
       f z • Ring.inverse (algebraMap ℂ B z - a)) := by
   rw [pfc_eq_sum_spectralIdempotent ha (IsAlgClosed.splits _) f]
-  simp_rw [complexLineIntegral_smul_resolvent_scalar_expansion ha (γ _) (hγ _) (hAvoid _) (hf.continuousOn.mono (hRange _))]
+  simp_rw [complexLineIntegral_smul_resolvent_scalar_expansion ha (γ _) (hγ _) (hAvoid _)
+    (hf.continuousOn.mono (hRange _))]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun w hw => ?_
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [← Finset.sum_smul, ← Finset.mul_sum,
-    normalized_complexLineIntegral_div_sub_pow_family γ hγ hOpen hRange hNull hf (fun i => hAvoid i w hw) j,
+    normalized_complexLineIntegral_div_sub_pow_family γ hγ hOpen hRange hNull hf
+    (fun i => hAvoid i w hw) j,
     hIndex w hw, one_mul]
 
 
@@ -101,7 +104,8 @@ theorem complexLineIntegral_smul_resolvent {a : B} (ha : IsIntegral ℂ a) {p : 
       ∑ w ∈ (minpoly ℂ a).roots.toFinset, ∑ j ∈ Finset.range ((minpoly ℂ a).rootMultiplicity w),
         (complexPathIndex γ w * Hermite.taylorJet f w j) •
           ((a - algebraMap ℂ B w) ^ j * spectralIdempotent a w) := by
-  rw [complexLineIntegral_smul_resolvent_scalar_expansion ha γ hγ hAvoid (hf.continuousOn.mono hRange)]
+  rw [complexLineIntegral_smul_resolvent_scalar_expansion ha γ hγ hAvoid
+    (hf.continuousOn.mono hRange)]
   refine Finset.sum_congr rfl fun w hw => Finset.sum_congr rfl fun j _ => ?_
   exact congrArg (· • ((a - algebraMap ℂ B w) ^ j * spectralIdempotent a w))
     (normalized_complexLineIntegral_div_sub_pow γ hγ hOpen hConvex hRange (hAvoid w hw) hf j)

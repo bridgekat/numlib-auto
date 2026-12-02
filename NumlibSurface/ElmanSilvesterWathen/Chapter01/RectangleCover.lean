@@ -125,7 +125,8 @@ theorem poissonRectangle_size_le_sum_size_of_ae_cover {I : Type*} (T : PoissonRe
     have hreal := ENNReal.toReal_mono hfinite h
     rw [ENNReal.toReal_sum (fun _ _ => ENNReal.ofReal_ne_top),
       ENNReal.toReal_ofReal (rectangleCoordinateLength_pos T a).le] at hreal
-    have hinner (i : I) : (ENNReal.ofReal (rectangleCoordinateLength (K i) a)).toReal ≤ (K i).size := by
+    have hinner (i : I) : (ENNReal.ofReal (rectangleCoordinateLength (K i) a)).toReal ≤
+        (K i).size := by
       rw [ENNReal.toReal_ofReal (rectangleCoordinateLength_pos (K i) a).le]
       exact rectangleCoordinateLength_le_size (K i) a
     exact hreal.trans (Finset.sum_le_sum fun i _ => hinner i)

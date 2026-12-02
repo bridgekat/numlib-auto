@@ -7,7 +7,7 @@ import Numlib.Analysis.Sobolev.Density.Convex
 import NumlibSurface.ElmanSilvesterWathen.Chapter01.BilinearCellCalculus
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: Local smooth Sobolev approximation on bilinear quadrilaterals
+# Elman, Silvester and Wathen, Chapter 1: Local smooth approximation on bilinear quadrilaterals
 
 The bilinear chart identifies the reference and physical cell interiors. Its bounded second-order
 Sobolev pullback gives a continuous representative up to the physical boundary. Convex-domain

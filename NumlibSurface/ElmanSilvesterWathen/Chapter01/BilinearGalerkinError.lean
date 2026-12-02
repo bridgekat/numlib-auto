@@ -7,7 +7,7 @@ import NumlibSurface.ElmanSilvesterWathen.Chapter01.MixedParallelogramError
 import Numlib.Analysis.Sobolev.Extension.Higher
 
 /-!
-# Elman, Silvester and Wathen, Chapter 1: First-order mapped Q₁ convergence in the physical energy norm
+# Elman, Silvester and Wathen, Chapter 1: First-order mapped Q₁ convergence in the energy norm
 
 The local bilinear estimates sum over the mesh using the cellwise chart scales. Smooth approximation
 and bounded nodal evaluation extend the estimates to weak $H^2$ data, and Galerkin best
