@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter09"
+
+[[node]]
+id = "IsModifiedFischerBurmeisterDirection"
+
+[[node]]
+id = "ModifiedFischerBurmeisterRun"
+
+[[node]]
+id = "theorem_9_1_33_abc"
+
+[[node]]
+id = "remarks_9_1_30_bounded"

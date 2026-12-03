@@ -2,10 +2,12 @@
 Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import NumlibSurface.FacchineiPang.Chapter10.Section01.ExtendedStrongStability
 import NumlibSurface.FacchineiPang.Chapter10.Section02.Coercivity
 import NumlibSurface.FacchineiPang.Chapter10.Section02.Danskin
 import NumlibSurface.FacchineiPang.Chapter10.Section02.Linearized
 import NumlibSurface.FacchineiPang.Chapter10.Section02.LinearizedContinuity
+import NumlibSurface.FacchineiPang.Chapter10.Section02.LinearizedEnvelope
 import NumlibSurface.FacchineiPang.Chapter10.Section02.Regularized
 import NumlibSurface.FacchineiPang.Chapter10.Section02.Stationarity
 import NumlibSurface.FacchineiPang.Chapter10.Section03.Coercivity

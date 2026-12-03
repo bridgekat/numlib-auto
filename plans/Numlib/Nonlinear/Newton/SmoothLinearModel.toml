@@ -1,0 +1,4 @@
+namespace = "Newton"
+
+[[node]]
+id = "ContDiffAt.strong_linearApproximationAt_fderiv"

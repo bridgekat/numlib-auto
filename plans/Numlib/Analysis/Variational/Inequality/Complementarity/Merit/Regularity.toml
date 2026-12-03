@@ -14,3 +14,6 @@ id = "IsFischerBurmeisterSignedSZero.isFischerBurmeisterRegular"
 
 [[node]]
 id = "isNonlinearSolution_iff_isFischerBurmeisterRegular_of_stationary"
+
+[[node]]
+id = "exists_pos_fischerBurmeisterMerit_fderiv_of_regular"

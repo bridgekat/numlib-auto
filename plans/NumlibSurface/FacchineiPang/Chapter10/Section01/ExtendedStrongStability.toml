@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "fischerBurmeisterKKTMatrixFamily"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Proposition 10.1.1, matrix family"
+
+[[node]]
+id = "definition_10_1_3"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Definition 10.1.3"
+
+[[node]]
+id = "theorem_10_1_4"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.1.4"

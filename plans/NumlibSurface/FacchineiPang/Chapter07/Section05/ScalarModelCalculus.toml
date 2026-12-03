@@ -1,0 +1,29 @@
+namespace = "FacchineiPang.Chapter07"
+
+[[node]]
+id = "scalarPairLinearModels"
+source = "Facchinei–Pang, §7.5"
+
+[[node]]
+id = "scalarPairLinearModels_eq"
+source = "Facchinei–Pang, §7.5"
+
+[[node]]
+id = "scalarPairLinearModels_smooth"
+source = "Facchinei–Pang, §7.5"
+
+[[node]]
+id = "corollary_7_5_18_a"
+source = "Facchinei–Pang, §7.5"
+
+[[node]]
+id = "corollary_7_5_18_b"
+source = "Facchinei–Pang, §7.5"
+
+[[node]]
+id = "corollary_7_5_18_c"
+source = "Facchinei–Pang, §7.5"
+
+[[node]]
+id = "corollary_7_5_18_d_corrected"
+source = "Facchinei–Pang, §7.5"

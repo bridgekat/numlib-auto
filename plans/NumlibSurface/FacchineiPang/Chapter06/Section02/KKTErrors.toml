@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter06"
+[[node]]
+id = "kktResidual_6_2"
+[[node]]
+id = "proposition_6_2_7_primal"
+source = "Facchinei–Pang, Proposition 6.2.7, primal bound for bounded multiplier candidates"
+[[node]]
+id = "proposition_6_2_7_isolated_kkt"
+source = "Facchinei–Pang, Proposition 6.2.7, isolation of the KKT point"

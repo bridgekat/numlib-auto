@@ -39,17 +39,16 @@ private theorem ae_parallel_good [MeasurableSpace E] [BorelSpace E]
   refine ((Measure.ae_ae_comm (μ := μ) (ν := volume) hMeas).mpr hSwap).mono fun x hx ↦ ?_
   exact hx.mono fun t ht ↦ not_not.mp (fun hn ↦ ht (hsub hn))
 
-/-- A scalar upper bound on the nearby classical derivatives applied to a
-fixed direction also bounds the corresponding Bouligand derivative. -/
-theorem le_of_eventually_fderiv_apply_le {L : F →L[ℝ] ℝ} {c : ℝ}
-    (hB : BouligandDifferentiableAt f a)
+/-- An upper bound on the projected classical derivative near a point bounds
+all sufficiently short projected secants at nearby base points. -/
+theorem exists_uniform_rightLineSlope_le_of_eventually_fderiv_apply_le
+    {L : F →L[ℝ] ℝ} {c : ℝ} {K : NNReal} {U : Set E}
+    (hU : U ∈ 𝓝 a) (hLip : LipschitzOnWith K f U)
     (hb : ∀ᶠ x in 𝓝 a, DifferentiableAt ℝ f x → L (fderiv ℝ f x d) ≤ c) :
-    L (bouligandDerivative f a d) ≤ c := by
-  let D := bouligandDerivative f a
+    ∃ ρ > (0 : ℝ), ∀ z ∈ ball a ρ, ∀ t ∈ Ioo (0 : ℝ) ρ, L (rightLineSlope f z t d) ≤ c := by
   let _ : MeasurableSpace E := borel E
   let _ : BorelSpace E := ⟨rfl⟩
   let μ := (Basis.ofVectorSpace ℝ E).addHaar
-  obtain ⟨K, U, hU, hLip⟩ := hB.hasBouligandDerivativeAt.1
   obtain ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff_ball.mp (hb.and hU)
   let W := ball a r
   have hW : IsOpen W := isOpen_ball
@@ -60,19 +59,16 @@ theorem le_of_eventually_fderiv_apply_le {L : F →L[ℝ] ℝ} {c : ℝ}
   have hGood := ae_parallel_good μ hDiff d
   have hDense : Dense {z : E | ∀ᵐ t : ℝ, z + t • d ∈ W → DifferentiableAt ℝ f (z + t • d)} :=
     Measure.dense_of_ae hGood
-  have hFrequent : ∃ᶠ z in 𝓝 a, ∀ᵐ t : ℝ, z + t • d ∈ W →
-      DifferentiableAt ℝ f (z + t • d) :=
-    frequently_nhds_iff.mpr fun V haV hV ↦ by
-      obtain ⟨z, hzd, hzV⟩ := hDense.exists_mem_open hV ⟨a, haV⟩
-      exact ⟨z, hzV, hzd⟩
+  have hFrequent (z : E) : ∃ᶠ w in 𝓝 z, ∀ᵐ t : ℝ, w + t • d ∈ W →
+      DifferentiableAt ℝ f (w + t • d) :=
+    frequently_nhds_iff.mpr fun V hzV hV ↦ by
+      obtain ⟨w, hwd, hwV⟩ := hDense.exists_mem_open hV ⟨z, hzV⟩
+      exact ⟨w, hwV, hwd⟩
   let R := r / (2 * (‖d‖ + 1))
   have hR : 0 < R := div_pos hr (by positivity)
-  have hslope :
-      Tendsto (fun t ↦ L (rightLineSlope f a t d)) (𝓝[>] 0) (𝓝 (L (D d))) :=
-    L.continuous.continuousAt.tendsto.comp
-      (hasRightLineDerivAt_iff_tendsto.mp (hB.hasBouligandDerivativeAt.2 d))
-  refine le_of_tendsto hslope ?_
-  filter_upwards [Ioo_mem_nhdsGT hR] with t ht
+  refine ⟨min (r / 2) R, lt_min (half_pos hr) hR, fun z hz t ht => ?_⟩
+  have hz' := ball_subset_ball (min_le_left _ _) hz
+  have ht : t ∈ Ioo (0 : ℝ) R := ⟨ht.1, ht.2.trans_le (min_le_right _ _)⟩
   have htd : t * ‖d‖ < r / 2 := by
     have hh := (lt_div_iff₀ (by positivity : 0 < 2 * (‖d‖ + 1))).mp ht.2
     nlinarith only [hh, ht.1]
@@ -119,23 +115,43 @@ theorem le_of_eventually_fderiv_apply_le {L : F →L[ℝ] ℝ} {c : ℝ}
     rw [hqA.integral_deriv_eq_sub, intervalIntegral.integral_const, sub_zero, smul_eq_mul,
       mul_comm] at hInt
     simpa only [q, path, Function.comp_apply, zero_smul, add_zero] using hInt
-  have hCt : ContinuousAt (fun z : E ↦ f (z + t • d)) a := by
-    have hct : ContinuousAt (fun z : E ↦ z + t • d) a := by fun_prop
-    have hit : a + t • d ∈ W := hpathW a (mem_ball_self (half_pos hr)) t
-      ⟨ht.1.le, le_rfl⟩
-    have hcf : ContinuousAt f (a + t • d) :=
+  have hCt : ContinuousAt (fun w : E ↦ f (w + t • d)) z := by
+    have hct : ContinuousAt (fun w : E ↦ w + t • d) z := by fun_prop
+    have hit : z + t • d ∈ W := hpathW z hz' t ⟨ht.1.le, le_rfl⟩
+    have hcf : ContinuousAt f (z + t • d) :=
       hKW.continuousOn.continuousAt (hW.mem_nhds hit)
-    exact ContinuousAt.comp (f := fun z : E ↦ z + t • d) (g := f) hcf hct
-  have hca : ContinuousAt f a := hLip.continuousOn.continuousAt hU
-  have hleft : Tendsto (fun z ↦ L (f (z + t • d)) - L (f z)) (𝓝 a)
-      (𝓝 (L (f (a + t • d)) - L (f a))) :=
-    ((L.continuous.continuousAt.comp hCt).sub (L.continuous.continuousAt.comp hca)).tendsto
-  have hseg : L (f (a + t • d)) - L (f a) ≤ c * t := by
+    exact ContinuousAt.comp (f := fun w : E ↦ w + t • d) (g := f) hcf hct
+  have hzW : z ∈ W := by
+    simpa only [zero_smul, add_zero] using hpathW z hz' 0 ⟨le_rfl, ht.1.le⟩
+  have hcz : ContinuousAt f z := hKW.continuousOn.continuousAt (hW.mem_nhds hzW)
+  have hleft : Tendsto (fun w ↦ L (f (w + t • d)) - L (f w)) (𝓝 z)
+      (𝓝 (L (f (z + t • d)) - L (f z))) :=
+    ((L.continuous.continuousAt.comp hCt).sub (L.continuous.continuousAt.comp hcz)).tendsto
+  have hseg : L (f (z + t • d)) - L (f z) ≤ c * t := by
     apply le_of_tendsto_of_frequently hleft
-    exact (hFrequent.and_eventually (ball_mem_nhds a (half_pos hr))).mono
-      fun z hz ↦ hLine z hz.2 hz.1
+    exact ((hFrequent z).and_eventually (isOpen_ball.mem_nhds hz')).mono
+      fun w hw ↦ hLine w hw.2 hw.1
   rw [rightLineSlope, map_smul, map_sub, smul_eq_mul, ← div_eq_inv_mul, div_le_iff₀ ht.1]
   exact hseg
+
+/-- A scalar upper bound on the nearby classical derivatives applied to a
+fixed direction also bounds the corresponding Bouligand derivative. -/
+theorem le_of_eventually_fderiv_apply_le {L : F →L[ℝ] ℝ} {c : ℝ}
+    (hB : BouligandDifferentiableAt f a)
+    (hb : ∀ᶠ x in 𝓝 a, DifferentiableAt ℝ f x → L (fderiv ℝ f x d) ≤ c) :
+    L (bouligandDerivative f a d) ≤ c := by
+  obtain ⟨K, U, hU, hLip⟩ := hB.hasBouligandDerivativeAt.1
+  obtain ⟨ρ, hρ, hbound⟩ :=
+    exists_uniform_rightLineSlope_le_of_eventually_fderiv_apply_le hU hLip hb
+  have hslope :
+      Tendsto (fun t ↦ L (rightLineSlope f a t d)) (𝓝[>] 0)
+        (𝓝 (L (bouligandDerivative f a d))) :=
+    L.continuous.continuousAt.tendsto.comp
+      (hasRightLineDerivAt_iff_tendsto.mp (hB.hasBouligandDerivativeAt.2 d))
+  refine le_of_tendsto hslope ?_
+  have ht : ∀ᶠ t : ℝ in 𝓝[>] 0, t ∈ Ioo 0 ρ := Ioo_mem_nhdsGT hρ
+  filter_upwards [ht] with t ht
+  exact hbound a (mem_ball_self hρ) t ht
 
 /-- A Bouligand directional derivative belongs to the closed convex hull of
 the limiting Jacobians applied to that direction. -/

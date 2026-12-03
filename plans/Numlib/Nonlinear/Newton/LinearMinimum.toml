@@ -1,0 +1,10 @@
+namespace = "Newton"
+
+[[node]]
+id = "minLinearModels"
+
+[[node]]
+id = "mem_minLinearModels_iff"
+
+[[node]]
+id = "IsLinearApproximationAt.min_linearModels"

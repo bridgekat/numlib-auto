@@ -87,3 +87,19 @@ theorem UpperHemicontinuousAt.continuous_image {X Y Z : Type*}
   apply mem_of_superset (hO.mem_nhdsSet.mpr ?_) hOS
   rintro _ ⟨y, hy, rfl⟩
   exact hUV ⟨hx, mem_of_mem_nhds (mem_nhdsSet_iff_forall.mp hVx y hy)⟩
+
+/-- The product of two upper hemicontinuous maps is upper hemicontinuous
+at a point where both fibers are compact. -/
+theorem UpperHemicontinuousAt.prod_sets_of_isCompact {X Y Z : Type*}
+    [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+    {F : X → Set Y} {G : X → Set Z} {a : X}
+    (hF : UpperHemicontinuousAt F a) (hG : UpperHemicontinuousAt G a)
+    (hFc : IsCompact (F a)) (hGc : IsCompact (G a)) :
+    UpperHemicontinuousAt (fun x => F x ×ˢ G x) a := by
+  rw [upperHemicontinuousAt_iff] at hF hG ⊢
+  intro S hS
+  obtain ⟨O, hO, hsub, hOS⟩ := mem_nhdsSet_iff_exists.mp hS
+  obtain ⟨U, V, hU, hV, hFU, hGV, hUV⟩ := generalized_tube_lemma hFc hGc hO hsub
+  filter_upwards [hF U (hU.mem_nhdsSet.mpr hFU), hG V (hV.mem_nhdsSet.mpr hGV)] with x hxF hxG
+  have hprod := (prod_mono (subset_of_mem_nhdsSet hxF) (subset_of_mem_nhdsSet hxG)).trans hUV
+  exact mem_of_superset (hO.mem_nhdsSet.mpr hprod) hOS

@@ -1,0 +1,7 @@
+namespace = "Newton"
+
+[[node]]
+id = "composeLinearModels"
+
+[[node]]
+id = "IsLinearApproximationAt.comp_linearModels"

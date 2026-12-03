@@ -1,0 +1,4 @@
+namespace = "LinearizedGap"
+
+[[node]]
+id = "hasMultiplierDerivative_of_slater"

@@ -1,0 +1,7 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "isPZeroOn_euclideanMinResidual"
+
+[[node]]
+id = "nonempty_bounded_solutions_of_coercive_min_of_isPZeroOn"

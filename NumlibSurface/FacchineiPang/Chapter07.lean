@@ -7,6 +7,7 @@ import NumlibSurface.FacchineiPang.Chapter07.Section01.ClarkeRegular
 import NumlibSurface.FacchineiPang.Chapter07.Section01.DirectionalSupport
 import NumlibSurface.FacchineiPang.Chapter07.Section01.JacobianContinuity
 import NumlibSurface.FacchineiPang.Chapter07.Section01.MeanValue
+import NumlibSurface.FacchineiPang.Chapter07.Section01.RowwiseJacobian
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Composite
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Counterexamples
 import NumlibSurface.FacchineiPang.Chapter07.Section02.MinBased
@@ -22,6 +23,8 @@ import NumlibSurface.FacchineiPang.Chapter07.Section04.SecondOrder
 import NumlibSurface.FacchineiPang.Chapter07.Section04.Semismooth
 import NumlibSurface.FacchineiPang.Chapter07.Section05.DirectionRates
 import NumlibSurface.FacchineiPang.Chapter07.Section05.LinearApproximation
+import NumlibSurface.FacchineiPang.Chapter07.Section05.LinearModelCalculus
+import NumlibSurface.FacchineiPang.Chapter07.Section05.ScalarModelCalculus
 import NumlibSurface.FacchineiPang.Chapter07.Section05.SemismoothNewton
 
 /-!

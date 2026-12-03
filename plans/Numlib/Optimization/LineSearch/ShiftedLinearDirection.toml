@@ -1,0 +1,4 @@
+namespace = "Optimization.LineSearch"
+
+[[node]]
+id = "eventually_exists_shiftedLinearDirection"

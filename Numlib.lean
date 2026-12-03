@@ -45,6 +45,7 @@ import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Compactness
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Directional
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Existence
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LinearEquiv
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LinearMap
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LowerBound
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Smooth
 import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
@@ -630,6 +631,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Alternative
 import Numlib.Analysis.Variational.Inequality.Complementarity.CapitalStock
 import Numlib.Analysis.Variational.Inequality.Complementarity.Cocoercive
+import Numlib.Analysis.Variational.Inequality.Complementarity.CoerciveMin
 import Numlib.Analysis.Variational.Inequality.Complementarity.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.ColumnMonotone
 import Numlib.Analysis.Variational.Inequality.Complementarity.Connectedness
@@ -661,6 +663,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTC
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTExistence
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTGraph
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.MixedRelativeBounds
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ExtendedStrongStability
 import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinRows
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinSelection
@@ -689,6 +692,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ModelBound
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.MonotoneClarke
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.NonnegativePenalty
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.NonnegativePenaltyBounds
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.OrthantStationarity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.RayJacobian
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Regularity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.RowwiseModels
@@ -732,7 +736,9 @@ import Numlib.Analysis.Variational.Inequality.Gap.GradientNewton
 import Numlib.Analysis.Variational.Inequality.Gap.GradientNewtonPositivity
 import Numlib.Analysis.Variational.Inequality.Gap.Linearized
 import Numlib.Analysis.Variational.Inequality.Gap.LinearizedContinuity
+import Numlib.Analysis.Variational.Inequality.Gap.LinearizedEnvelope
 import Numlib.Analysis.Variational.Inequality.Gap.LinearizedLineSearch
+import Numlib.Analysis.Variational.Inequality.Gap.LinearizedStationarity
 import Numlib.Analysis.Variational.Inequality.Gap.NewtonLineSearch
 import Numlib.Analysis.Variational.Inequality.Gap.NewtonLineSearchLocal
 import Numlib.Analysis.Variational.Inequality.Gap.NewtonUnitSteps
@@ -796,6 +802,7 @@ import Numlib.Analysis.Variational.Inequality.Regularization.Trajectory
 import Numlib.Analysis.Variational.Inequality.Sensitivity
 import Numlib.Analysis.Variational.Inequality.Sensitivity.AffineGlobalErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.AffineRecessionErrorBound
+import Numlib.Analysis.Variational.Inequality.Sensitivity.BoundedFeasible
 import Numlib.Analysis.Variational.Inequality.Sensitivity.CoerciveStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.CompositeErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.CompositeRange
@@ -1119,15 +1126,20 @@ import Numlib.Nonlinear.Newton.DampedPath
 import Numlib.Nonlinear.Newton.DampedPathConvergence
 import Numlib.Nonlinear.Newton.DampedPathRate
 import Numlib.Nonlinear.Newton.DirectionRates
+import Numlib.Nonlinear.Newton.InexactLinearModels
 import Numlib.Nonlinear.Newton.LinearApproximation
 import Numlib.Nonlinear.Newton.LinearApproximationCalculus
+import Numlib.Nonlinear.Newton.LinearComposition
 import Numlib.Nonlinear.Newton.LinearInverseBounds
+import Numlib.Nonlinear.Newton.LinearMinimum
 import Numlib.Nonlinear.Newton.LinearModels
+import Numlib.Nonlinear.Newton.LinearPairs
 import Numlib.Nonlinear.Newton.Model
 import Numlib.Nonlinear.Newton.ModelCharts
 import Numlib.Nonlinear.Newton.ModelConvergence
 import Numlib.Nonlinear.Newton.PiecewiseSmooth
 import Numlib.Nonlinear.Newton.SemismoothModels
+import Numlib.Nonlinear.Newton.SmoothLinearModel
 import Numlib.Nonlinear.Newton.UniformApproximation
 import Numlib.Nonlinear.Newton.UniformModelRemainder
 import Numlib.Nonlinear.Order
@@ -1331,6 +1343,7 @@ import Numlib.Optimization.LineSearch.QuadraticRate
 import Numlib.Optimization.LineSearch.SafeguardedArmijo
 import Numlib.Optimization.LineSearch.SafeguardedLength
 import Numlib.Optimization.LineSearch.SemismoothArmijo
+import Numlib.Optimization.LineSearch.ShiftedLinearDirection
 import Numlib.Optimization.LineSearch.SmoothArmijo
 import Numlib.Optimization.LogBarrier
 import Numlib.Optimization.ModelBased.AdaptiveRegularizationRun
@@ -1444,6 +1457,7 @@ import Numlib.Topology.MetricSpace.Bounded
 import Numlib.Topology.MetricSpace.Fejer
 import Numlib.Topology.MetricSpace.LinearRate
 import Numlib.Topology.MetricSpace.QuasiFejer
+import Numlib.Topology.MetricSpace.RadialSurjectivity
 import Numlib.Topology.MetricSpace.SequenceCluster
 import Numlib.Topology.OpenCoverSpanningTree
 import Numlib.Topology.Order.IntermediateValue

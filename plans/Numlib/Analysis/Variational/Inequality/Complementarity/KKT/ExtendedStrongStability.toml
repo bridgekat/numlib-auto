@@ -1,0 +1,31 @@
+namespace = "Complementarity.KKT"
+
+[[node]]
+id = "indexSet"
+
+[[node]]
+id = "selectedDet"
+
+[[node]]
+id = "HasExtendedStrongStability"
+
+[[node]]
+id = "saddleMatrix"
+
+[[node]]
+id = "positive"
+
+[[node]]
+id = "biactive"
+
+[[node]]
+id = "inactive"
+
+[[node]]
+id = "residual"
+
+[[node]]
+id = "rowModel"
+
+[[node]]
+id = "isUnit_rowModel_of_extendedStrongStability"

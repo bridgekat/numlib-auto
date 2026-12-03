@@ -1,0 +1,4 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "isNonlinearSolution_iff_isFischerBurmeisterRegular_of_orthantStationary"

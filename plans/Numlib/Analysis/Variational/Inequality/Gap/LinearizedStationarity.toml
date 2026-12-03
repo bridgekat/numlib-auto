@@ -1,0 +1,28 @@
+namespace = "LinearizedGap"
+
+[[node]]
+id = "multiplierSet"
+
+[[node]]
+id = "multiplierSet_nonempty"
+
+[[node]]
+id = "baseVariation"
+
+[[node]]
+id = "constraintVariation"
+
+[[node]]
+id = "lagrangianVariation"
+
+[[node]]
+id = "HasMultiplierDerivative"
+
+[[node]]
+id = "HasMultiplierDerivative.hasLineDerivAt_of_unique"
+
+[[node]]
+id = "HasMultiplierDerivative.exists_descent_bound"
+
+[[node]]
+id = "isSolution_of_stationary_of_strictlyCopositive"

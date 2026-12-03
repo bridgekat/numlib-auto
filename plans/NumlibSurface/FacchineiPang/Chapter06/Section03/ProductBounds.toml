@@ -1,0 +1,18 @@
+namespace = "FacchineiPang.Chapter06"
+[[node]]
+id = "proposition_6_3_1_a"
+source = "Facchinei–Pang, Proposition 6.3.1(a)"
+[[node]]
+id = "proposition_6_3_1_b"
+source = "Facchinei–Pang, Proposition 6.3.1(b)"
+[[node]]
+id = "proposition_6_3_3"
+source = "Facchinei–Pang, Proposition 6.3.3"
+[[node]]
+id = "proposition_6_3_3_affine"
+source = "Facchinei–Pang, Proposition 6.3.3, affine consequence"
+[[node]]
+id = "normalConeResidual"
+[[node]]
+id = "proposition_6_3_7"
+source = "Facchinei–Pang, Proposition 6.3.7"

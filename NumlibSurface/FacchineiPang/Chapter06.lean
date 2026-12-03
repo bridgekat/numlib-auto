@@ -4,13 +4,18 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.FacchineiPang.Chapter06.Section01
 import NumlibSurface.FacchineiPang.Chapter06.Section02.Composite
+import NumlibSurface.FacchineiPang.Chapter06.Section02.CurvatureCounterexample
+import NumlibSurface.FacchineiPang.Chapter06.Section02.KKTErrors
 import NumlibSurface.FacchineiPang.Chapter06.Section02.PointwiseStability
 import NumlibSurface.FacchineiPang.Chapter06.Section02.Polyhedral
 import NumlibSurface.FacchineiPang.Chapter06.Section02.Semistability
+import NumlibSurface.FacchineiPang.Chapter06.Section02.WeightedModelBound
 import NumlibSurface.FacchineiPang.Chapter06.Section03.Excess
 import NumlibSurface.FacchineiPang.Chapter06.Section03.GenericFiber
 import NumlibSurface.FacchineiPang.Chapter06.Section03.GlobalErrorBound
+import NumlibSurface.FacchineiPang.Chapter06.Section03.LTKYFBound
 import NumlibSurface.FacchineiPang.Chapter06.Section03.OpenInverse
+import NumlibSurface.FacchineiPang.Chapter06.Section03.ProductBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section03.RecessionErrorBound
 import NumlibSurface.FacchineiPang.Chapter06.Section03.UniformErrorBound
 

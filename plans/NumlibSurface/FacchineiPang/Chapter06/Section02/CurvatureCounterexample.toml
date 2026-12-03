@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter06"
+[[node]]
+id = "parabolicEpigraph_6_2"
+[[node]]
+id = "parabolicField_6_2"
+[[node]]
+id = "parabolicConstraint_6_2"
+[[node]]
+id = "parabolicEpigraph_natural_error_bound"
+source = "Facchinei–Pang, Theorem 6.2.5, counterexample geometry"
+[[node]]
+id = "parabolicEpigraph_nonzero_critical_direction"
+source = "Facchinei–Pang, Theorem 6.2.5, counterexample geometry"

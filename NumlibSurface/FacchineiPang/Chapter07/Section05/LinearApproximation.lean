@@ -36,13 +36,17 @@ theorem lemma_7_5_2 {U : Set E} {J : E → Set (E →L[ℝ] E)} {a : E}
 
 /-- **Definition 7.5.13** of [facchinei2003finite], with linear maps
 represented by continuous linear operators. -/
-abbrev definition_7_5_13 (G : E → F) (T : E → Set (E →L[ℝ] F)) (a : E) :=
+abbrev definition_7_5_13 {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] (G : X → Y)
+    (T : X → Set (X →L[ℝ] Y)) (a : X) :=
   IsLinearApproximationAt G T a
 
 /-- The strong variant of Definition 7.5.13. -/
-abbrev definition_7_5_13_strong (G : E → F) (T : E → Set (E →L[ℝ] F)) (a : E) :=
+abbrev definition_7_5_13_strong {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] (G : X → Y)
+    (T : X → Set (X →L[ℝ] Y)) (a : X) :=
   IsLinearApproximationAt G T a ∧
-    StrongApproximationAt G (fun x => (fun H : E →L[ℝ] F => (H : E → F)) '' T x) a
+    StrongApproximationAt G (fun x => (fun H : X →L[ℝ] Y => (H : X → Y)) '' T x) a
 
 /-- Algorithm 7.5.14, extending a finite successful run by its final point. -/
 abbrev algorithm_7_5_14 (G : E → E) (T : E → Set (E →L[ℝ] E)) (x₀ : E) (x : ℕ → E) :=

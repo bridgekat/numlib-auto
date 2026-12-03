@@ -1,0 +1,13 @@
+namespace = "Newton"
+
+[[node]]
+id = "IsInexactLinearModelTrajectory"
+
+[[node]]
+id = "IsLinearModelTrajectory.inexact"
+
+[[node]]
+id = "norm_next_sub_le_of_inexactLinearModelStep"
+
+[[node]]
+id = "exists_inexactLinearModelTrajectory_and_convergence"
