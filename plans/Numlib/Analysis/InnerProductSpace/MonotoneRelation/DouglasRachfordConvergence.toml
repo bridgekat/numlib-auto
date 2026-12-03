@@ -1,0 +1,7 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "norm_sub_douglasRachfordStep_le"
+
+[[node]]
+id = "tendsto_douglasRachford_of_inexact"

@@ -1,0 +1,31 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "pointwiseSumRel"
+
+[[node]]
+id = "zero_mem_pointwiseSumRel_iff"
+
+[[node]]
+id = "douglasRachfordStep"
+
+[[node]]
+id = "douglasRachfordRel"
+
+[[node]]
+id = "isMonotoneRel_douglasRachfordRel"
+
+[[node]]
+id = "IsMaximalMonotoneRel.lipschitzWith_resolvent"
+
+[[node]]
+id = "mem_resolventRel_douglasRachfordRel_iff"
+
+[[node]]
+id = "isMaximalMonotoneRel_douglasRachfordRel"
+
+[[node]]
+id = "zero_mem_douglasRachfordRel_iff"
+
+[[node]]
+id = "IsMaximalMonotoneRel.zero_mem_sum_of_zero_mem_douglasRachfordRel"

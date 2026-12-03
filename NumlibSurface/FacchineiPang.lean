@@ -52,6 +52,7 @@ Section 12.1 includes weighted and variable-step projection, extragradient, and
 hyperplane projection convergence. Section 12.2 includes Tikhonov trajectory
 boundedness, selection, and inexact convergence. Section 12.3 covers Minty's theorem,
 resolvents of maximal monotone relations, and inexact relaxed proximal convergence.
+Section 12.4 includes exact and inexact Douglas–Rachford splitting.
 The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`.
 
 ## Corrections
@@ -154,4 +155,7 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
   gives a checked counterexample when P₀ holds only on that set.
 * Proposition 12.3.1(c) pairs differences in the same direction. The zero operator
   on the real line refutes the printed sign.
+* Algorithms 12.4.2 and 12.4.4 can terminate at a sum zero before reaching an auxiliary
+  zero. The zero operator and the normal cone of a singleton give a checked
+  counterexample to auxiliary convergence after constant continuation.
 -/

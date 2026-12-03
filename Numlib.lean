@@ -284,6 +284,8 @@ import Numlib.Analysis.InnerProductSpace.Energy
 import Numlib.Analysis.InnerProductSpace.EuclideanProd
 import Numlib.Analysis.InnerProductSpace.HilbertSum
 import Numlib.Analysis.InnerProductSpace.MaximalMonotone
+import Numlib.Analysis.InnerProductSpace.MonotoneRelation.DouglasRachford
+import Numlib.Analysis.InnerProductSpace.MonotoneRelation.DouglasRachfordConvergence
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Minty
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Proximal
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Resolvent

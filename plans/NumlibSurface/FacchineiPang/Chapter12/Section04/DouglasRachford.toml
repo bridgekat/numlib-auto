@@ -1,0 +1,33 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "proposition_12_4_1_a"
+source = "Facchinei–Pang, Proposition 12.4.1(a)"
+
+[[node]]
+id = "proposition_12_4_1_b"
+source = "Facchinei–Pang, Proposition 12.4.1(b)"
+
+[[node]]
+id = "proposition_12_4_1_c"
+source = "Facchinei–Pang, Proposition 12.4.1(c)"
+
+[[node]]
+id = "algorithm_12_4_2"
+source = "Facchinei–Pang, Algorithm 12.4.2"
+
+[[node]]
+id = "theorem_12_4_3_recurrence"
+source = "Facchinei–Pang, Theorem 12.4.3, recurrence"
+
+[[node]]
+id = "theorem_12_4_3"
+source = "Facchinei–Pang, Theorem 12.4.3"
+
+[[node]]
+id = "algorithm_12_4_4"
+source = "Facchinei–Pang, Algorithm 12.4.4"
+
+[[node]]
+id = "theorem_12_4_5"
+source = "Facchinei–Pang, Theorem 12.4.5"

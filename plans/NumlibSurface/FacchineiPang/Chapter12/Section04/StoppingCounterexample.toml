@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "theorem_12_4_3_stopping_counterexample"
+source = "Facchinei–Pang, Theorem 12.4.3, stopping test"

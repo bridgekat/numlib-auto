@@ -12,6 +12,8 @@ import NumlibSurface.FacchineiPang.Chapter12.Section02.LinearExample
 import NumlibSurface.FacchineiPang.Chapter12.Section02.Trajectory
 import NumlibSurface.FacchineiPang.Chapter12.Section03.MaximalMonotonicity
 import NumlibSurface.FacchineiPang.Chapter12.Section03.ProximalPoint
+import NumlibSurface.FacchineiPang.Chapter12.Section04.DouglasRachford
+import NumlibSurface.FacchineiPang.Chapter12.Section04.StoppingCounterexample
 
 /-!
 # Chapter 12. Methods for monotone problems
@@ -21,4 +23,5 @@ extragradient and hyperplane projection under solution-based pseudomonotonicity.
 Tikhonov trajectories include boundedness, selection, and inexact convergence.
 Minty's maximal monotonicity theorem supplies resolvents for the relaxed
 and inexact proximal point methods.
+Douglas–Rachford splitting includes exact and inexact recurrences and the stopping test.
 -/
