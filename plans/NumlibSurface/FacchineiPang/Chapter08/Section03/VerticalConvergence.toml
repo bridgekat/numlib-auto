@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter08"
+
+[[node]]
+id = "IsConstrainedVerticalSolution"
+source = "Facchinei–Pang, Proposition 8.3.21"
+
+[[node]]
+id = "VerticalPartitionLinearization"
+source = "Facchinei–Pang, Proposition 8.3.21"
+
+[[node]]
+id = "proposition_8_3_21_solution_implies_linearization"
+source = "Facchinei–Pang, Proposition 8.3.21"
+
+[[node]]
+id = "VerticalMinimumArmijoRun"
+source = "Facchinei–Pang, Proposition 8.3.21"
+
+[[node]]
+id = "proposition_8_3_21_counterexample"
+source = "Facchinei–Pang, Proposition 8.3.21"

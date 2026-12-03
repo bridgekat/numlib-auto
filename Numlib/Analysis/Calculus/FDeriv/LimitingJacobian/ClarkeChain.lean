@@ -71,18 +71,18 @@ theorem upperHemicontinuous_clarkeJacobianWithin (h : LocallyLipschitz f) :
   obtain ⟨K, V, hV, hLip⟩ := h x
   exact upperHemicontinuousAt_clarkeJacobianWithin_of_lipschitzOnWith hV hLip
 
-private theorem directional_mem_clarke_apply
-    {g : F → ℝ} (hG : LocallyLipschitz g) {a : F} (hB : BouligandDifferentiableAt g a)
-    (d : F) :
-    bouligandDerivative g a d ∈
-      (fun A : F →L[ℝ] ℝ ↦ A d) '' clarkeJacobianWithin g univ a := by
-  let L := ContinuousLinearMap.apply ℝ ℝ d
-  have h := bouligandDerivative_mem_closure_convexHull_limitingJacobian_apply
-    (f := g) isOpen_univ (mem_univ a) hB d
-  change bouligandDerivative g a d ∈ closure (convexHull ℝ
-    ((L.toLinearMap : (F →L[ℝ] ℝ) → ℝ) '' limitingJacobianWithin g univ a)) at h
+/-- Every directional derivative of a Bouligand differentiable map on an open
+domain is realized by a Clarke Jacobian. -/
+theorem bouligandDerivative_mem_clarkeJacobian_apply {a : E} (hU : IsOpen U) (ha : a ∈ U)
+    (hB : BouligandDifferentiableAt f a) (d : E) :
+    bouligandDerivative f a d ∈ (fun A : E →L[ℝ] F ↦ A d) '' clarkeJacobianWithin f U a := by
+  let L := ContinuousLinearMap.apply ℝ F d
+  obtain ⟨K, V, hV, hLip⟩ := hB.hasBouligandDerivativeAt.1
+  have h := bouligandDerivative_mem_closure_convexHull_limitingJacobian_apply hU ha hB d
+  change bouligandDerivative f a d ∈ closure (convexHull ℝ
+    ((L.toLinearMap : (E →L[ℝ] F) → F) '' limitingJacobianWithin f U a)) at h
   rw [← LinearMap.image_convexHull] at h
-  have hC := (isCompact_clarkeJacobianWithin (U := univ) hG a).image L.continuous
+  have hC := (isCompact_clarkeJacobianWithin_of_lipschitzOnWith (U := U) hV hLip).image L.continuous
   exact hC.isClosed.closure_eq ▸ h
 
 private theorem fderiv_comp_mem_clarke_image
@@ -107,7 +107,8 @@ private theorem fderiv_comp_mem_clarke_image
     have hA := (hd.hasFDerivAt.hasRightLineDerivAt d).bouligandDerivative_eq
     have hB' := ((hB.hasBouligandDerivativeAt.comp hfB).2 d).bouligandDerivative_eq
     exact hA.symm.trans hB'
-  obtain ⟨B, hBmem, hB'⟩ := directional_mem_clarke_apply hG hB (fderiv ℝ f x d)
+  obtain ⟨B, hBmem, hB'⟩ :=
+    bouligandDerivative_mem_clarkeJacobian_apply isOpen_univ (mem_univ _) hB (fderiv ℝ f x d)
   have hrepr : L (P B) = L (fderiv ℝ (g ∘ f) x) := by
     rw [← hEval, ← hEval, hEq]
     exact hB'

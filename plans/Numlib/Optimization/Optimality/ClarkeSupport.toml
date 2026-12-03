@@ -1,0 +1,13 @@
+namespace = "Optimization"
+
+[[node]]
+id = "upperSemicontinuousAt_clarkeDerivative"
+
+[[node]]
+id = "exists_clarkeSubgradient_support"
+
+[[node]]
+id = "zero_mem_clarkeSubgradient_of_isLocalMin"
+
+[[node]]
+id = "zero_mem_clarkeSubgradient_iff_isMinOn_of_convexOn"

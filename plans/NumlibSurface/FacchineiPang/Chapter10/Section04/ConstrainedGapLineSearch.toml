@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "algorithm_10_4_23"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Algorithm 10.4.23"
+
+[[node]]
+id = "theorem_10_4_24_a"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.24(a), explicit fallback consistency"
+
+[[node]]
+id = "theorem_10_4_24_b"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.24(b), explicit fallback consistency"
+
+[[node]]
+id = "theorem_10_4_24_c"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.24(c), explicit fallback consistency"
+
+[[node]]
+id = "theorem_10_4_24_d_convergence"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.24(d), full-sequence convergence"

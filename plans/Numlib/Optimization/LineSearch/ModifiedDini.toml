@@ -19,3 +19,6 @@ source = "Facchinei–Pang, Equation (8.3.23) and Theorem 8.3.17"
 [[node]]
 id = "ModifiedDiniArmijoRun.tendsto_min_objective_forcing_of_limsup"
 source = "Facchinei–Pang, Equation (8.3.23) and Theorem 8.3.17"
+
+[[node]]
+id = "tendsto_min_objective_forcing_of_modified_indices"

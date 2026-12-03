@@ -45,6 +45,68 @@ structure ModifiedDiniArmijoRun (f : E → ℝ) (X : Set E) (Ξ : E → Set E)
   leastIndex : ∀ k, IsModifiedDiniArmijoIndex f γ (σ (x k) (d k)) (x k) (d k) (i k)
   next : ∀ k, x (k + 1) = x k + dyadicStep (i k) • d k
 
+/-- On a subsequence of capped Armijo steps, a nonnegative nonincreasing merit
+together with condition (LS) forces the minimum of the merit and forcing to zero.
+Steps outside the subsequence only require merit monotonicity. -/
+theorem tendsto_min_objective_forcing_of_modified_indices
+    {σ : E → E → ℝ} {x d : ℕ → E} {i κ : ℕ → ℕ}
+    (hγ : γ ∈ Ioo (0 : ℝ) 1) (hfx : ∀ k, 0 ≤ f (x k)) (hanti : Antitone (f ∘ x))
+    (hκ : StrictMono κ) (hσ : ∀ n, 0 < σ (x (κ n)) (d (κ n)))
+    (hidx : ∀ n, IsModifiedDiniArmijoIndex f γ
+      (σ (x (κ n)) (d (κ n))) (x (κ n)) (d (κ n)) (i (κ n)))
+    (hnext : ∀ n, x (κ n + 1) = x (κ n) + dyadicStep (i (κ n)) • d (κ n))
+    (hLS : DiniLineSearchCondition f σ x d κ) :
+    Tendsto (fun n => min (f (x (κ n))) (σ (x (κ n)) (d (κ n)))) atTop (𝓝 0) := by
+  let s n := σ (x (κ n)) (d (κ n))
+  let τ n := dyadicStep (i (κ n))
+  have hdec (n : ℕ) : f (x (κ n + 1)) ≤ f (x (κ n)) -
+      min (γ * τ n * s n) ((1 - γ) * f (x (κ n))) := by
+    rw [hnext]
+    exact (hidx n).1
+  have hb : BddBelow (range (f ∘ x)) := ⟨0, by rintro _ ⟨k, rfl⟩; exact hfx k⟩
+  let L := ⨅ k, f (x k)
+  have hL : Tendsto (f ∘ x) atTop (𝓝 L) := tendsto_atTop_ciInf hanti hb
+  have hL₀ : 0 ≤ L := ge_of_tendsto' hL hfx
+  have hm n : 0 ≤ min (f (x (κ n))) (s n) := le_min (hfx _) (hσ _).le
+  by_cases hz : L = 0
+  · exact squeeze_zero hm (fun _ => min_le_left _ _) (hz ▸ hL.comp hκ.tendsto_atTop)
+  have hLpos := lt_of_le_of_ne hL₀ (Ne.symm hz)
+  have hgap : Tendsto (fun k => f (x (k + 1)) - γ * f (x k)) atTop (𝓝 (L - γ * L)) :=
+    (hL.comp (tendsto_add_atTop_nat 1)).sub (hL.const_mul γ)
+  have hgap_pos : 0 < L - γ * L := by nlinarith only [mul_pos (sub_pos.mpr hγ.2) hLpos]
+  have hordinary : ∀ᶠ n in atTop, f (x (κ n + 1)) ≤ f (x (κ n)) - γ * τ n * s n := by
+    filter_upwards [(hgap.comp hκ.tendsto_atTop).eventually (lt_mem_nhds hgap_pos)] with n hn
+    have hk' : γ * f (x (κ n)) < f (x (κ n + 1)) := sub_pos.mp hn
+    by_cases htest : γ * τ n * s n ≤ (1 - γ) * f (x (κ n))
+    · simpa only [min_eq_left htest] using hdec n
+    · have hd := hdec n
+      rw [min_eq_right (le_of_not_ge htest)] at hd
+      linarith only [hd, hk']
+  have hdiff : Tendsto (fun n => (f (x (κ n)) - f (x (κ n + 1))) / γ) atTop (𝓝 0) := by
+    have h := ((hL.sub (hL.comp (tendsto_add_atTop_nat 1))).div_const γ).comp hκ.tendsto_atTop
+    rw [sub_self, zero_div] at h
+    exact h
+  have hp : Tendsto (fun n => τ n * s n) atTop (𝓝 0) := by
+    refine squeeze_zero' (Eventually.of_forall fun k =>
+      mul_nonneg (dyadicStep_pos _).le (hσ k).le) ?_ hdiff
+    filter_upwards [hordinary] with k hk
+    exact (le_div_iff₀ hγ.1).mpr (by linarith only [hk])
+  have hprev (n : ℕ) (hn : 0 < i (κ n)) :
+      ¬ DiniArmijo f γ (s n) (x (κ n)) (d (κ n)) (2 * τ n) := by
+    obtain ⟨j, hj⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
+    intro htry
+    have hstep : 2 * τ n = dyadicStep j := by
+      change 2 * dyadicStep (i (κ n)) = dyadicStep j
+      rw [hj, two_mul_dyadicStep_succ]
+    rw [hstep] at htry
+    have hm' : ModifiedDiniArmijo f γ (s n) (x (κ n)) (d (κ n)) (dyadicStep j) :=
+      htry.trans (sub_le_sub_left (min_le_left _ _) _)
+    exact (Nat.not_succ_le_self j) (hj ▸ (hidx n).2 hm')
+  have hLS' : DiniLineSearchCondition f σ (x ∘ κ) (d ∘ κ) id := hLS
+  have hs := tendsto_forcing_of_limsup_of_predecessor (x := x ∘ κ) (d := d ∘ κ)
+    (i := i ∘ κ) (κ := id) hγ hσ hp hprev hLS'
+  exact squeeze_zero hm (fun _ => min_le_right _ _) hs
+
 /-- Along a subsequence satisfying (LS), the minimum of the objective and
 the forcing value tends to zero in the modified Armijo run. -/
 theorem ModifiedDiniArmijoRun.tendsto_min_objective_forcing_of_limsup
@@ -52,60 +114,15 @@ theorem ModifiedDiniArmijoRun.tendsto_min_objective_forcing_of_limsup
     (h : ModifiedDiniArmijoRun f X Ξ σ γ x d i) (hγ : γ ∈ Ioo (0 : ℝ) 1)
     (hf : ∀ x ∈ X, 0 ≤ f x) (hσ : ∀ k, 0 < σ (x k) (d k)) (hκ : StrictMono κ)
     (hLS : DiniLineSearchCondition f σ x d κ) :
-    Tendsto (fun n ↦ min (f (x (κ n))) (σ (x (κ n)) (d (κ n)))) atTop (𝓝 0) := by
-  let s k := σ (x k) (d k)
-  let τ k := dyadicStep (i k)
+    Tendsto (fun n => min (f (x (κ n))) (σ (x (κ n)) (d (κ n)))) atTop (𝓝 0) := by
   have hfx k := hf (x k) (h.feasible k)
-  have hdec (k : ℕ) :
-      f (x (k + 1)) ≤ f (x k) - min (γ * τ k * s k) ((1 - γ) * f (x k)) := by
+  have hanti : Antitone (f ∘ x) := antitone_nat_of_succ_le fun k => by
+    change f (x (k + 1)) ≤ f (x k)
     rw [h.next]
-    exact (h.leastIndex k).1
-  have hanti : Antitone (f ∘ x) :=
-    antitone_nat_of_succ_le fun k ↦ (hdec k).trans (sub_le_self _
-      (le_min (mul_nonneg (mul_nonneg hγ.1.le (dyadicStep_pos _).le) (hσ k).le)
-        (mul_nonneg (sub_nonneg.mpr hγ.2.le) (hfx k))))
-  have hb : BddBelow (range (f ∘ x)) := ⟨0, by rintro _ ⟨k, rfl⟩; exact hfx k⟩
-  let L := ⨅ k, f (x k)
-  have hL : Tendsto (f ∘ x) atTop (𝓝 L) := tendsto_atTop_ciInf hanti hb
-  have hL₀ : 0 ≤ L := ge_of_tendsto' hL hfx
-  have hm k : 0 ≤ min (f (x (κ k))) (s (κ k)) := le_min (hfx _) (hσ _).le
-  by_cases hz : L = 0
-  · exact squeeze_zero hm (fun _ ↦ min_le_left _ _) (hz ▸ hL.comp hκ.tendsto_atTop)
-  have hLpos := lt_of_le_of_ne hL₀ (Ne.symm hz)
-  have hgap : Tendsto (fun k ↦ f (x (k + 1)) - γ * f (x k)) atTop (𝓝 (L - γ * L)) :=
-    (hL.comp (tendsto_add_atTop_nat 1)).sub (hL.const_mul γ)
-  have hgap_pos : 0 < L - γ * L := by nlinarith only [mul_pos (sub_pos.mpr hγ.2) hLpos]
-  have hordinary : ∀ᶠ k in atTop, f (x (k + 1)) ≤ f (x k) - γ * τ k * s k := by
-    filter_upwards [hgap.eventually (lt_mem_nhds hgap_pos)] with k hk
-    have hk' : γ * f (x k) < f (x (k + 1)) := sub_pos.mp hk
-    by_cases htest : γ * τ k * s k ≤ (1 - γ) * f (x k)
-    · simpa only [min_eq_left htest] using hdec k
-    · have hd := hdec k
-      rw [min_eq_right (le_of_not_ge htest)] at hd
-      linarith only [hd, hk']
-  have hdiff : Tendsto (fun k ↦ (f (x k) - f (x (k + 1))) / γ) atTop (𝓝 0) := by
-    simpa only [sub_self, zero_div, Function.comp_apply] using
-      (hL.sub (hL.comp (tendsto_add_atTop_nat 1))).div_const γ
-  have hp : Tendsto (fun k ↦ τ k * s k) atTop (𝓝 0) := by
-    refine squeeze_zero' (Eventually.of_forall fun k ↦
-      mul_nonneg (dyadicStep_pos _).le (hσ k).le) ?_ hdiff
-    filter_upwards [hordinary] with k hk
-    exact (le_div_iff₀ hγ.1).mpr (by linarith only [hk])
-  have hprev (k : ℕ) (hk : 0 < i (κ k)) :
-      ¬ DiniArmijo f γ (s (κ k)) (x (κ k)) (d (κ k)) (2 * τ (κ k)) := by
-    obtain ⟨j, hj⟩ := Nat.exists_eq_succ_of_ne_zero hk.ne'
-    intro htry
-    have hm' : ModifiedDiniArmijo f γ (s (κ k)) (x (κ k)) (d (κ k)) (dyadicStep j) := by
-      have hstep : 2 * τ (κ k) = dyadicStep j := by
-        change 2 * dyadicStep (i (κ k)) = dyadicStep j
-        rw [hj, two_mul_dyadicStep_succ]
-      rw [hstep] at htry
-      exact htry.trans (sub_le_sub_left (min_le_left _ _) _)
-    have hle := (h.leastIndex (κ k)).2
-      (show j ∈ {i | ModifiedDiniArmijo f γ (s (κ k)) (x (κ k)) (d (κ k))
-        (dyadicStep i)} from hm')
-    exact (Nat.not_succ_le_self j) (hj ▸ hle)
-  have hs := tendsto_forcing_of_limsup_of_predecessor hγ hσ (hp.comp hκ.tendsto_atTop) hprev hLS
-  exact squeeze_zero hm (fun _ ↦ min_le_right _ _) hs
+    exact (h.leastIndex k).1.trans (sub_le_self _ (le_min
+      (mul_nonneg (mul_nonneg hγ.1.le (dyadicStep_pos _).le) (hσ k).le)
+      (mul_nonneg (sub_nonneg.mpr hγ.2.le) (hfx k))))
+  exact tendsto_min_objective_forcing_of_modified_indices hγ hfx hanti hκ
+    (fun k => hσ (κ k)) (fun k => h.leastIndex (κ k)) (fun k => h.next (κ k)) hLS
 
 end LineSearch

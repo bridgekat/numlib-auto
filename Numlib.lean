@@ -716,6 +716,7 @@ import Numlib.Analysis.Variational.Inequality.Gap.AffineSemistability
 import Numlib.Analysis.Variational.Inequality.Gap.BoundedLineSearch
 import Numlib.Analysis.Variational.Inequality.Gap.BoundedOuterConvergence
 import Numlib.Analysis.Variational.Inequality.Gap.Coercivity
+import Numlib.Analysis.Variational.Inequality.Gap.ConstrainedLineSearch
 import Numlib.Analysis.Variational.Inequality.Gap.DGap
 import Numlib.Analysis.Variational.Inequality.Gap.DGapCoercivity
 import Numlib.Analysis.Variational.Inequality.Gap.DGapErrorBound
@@ -1369,6 +1370,7 @@ import Numlib.Optimization.Optimality.Approximate
 import Numlib.Optimization.Optimality.Clarke
 import Numlib.Optimization.Optimality.ClarkeRegular
 import Numlib.Optimization.Optimality.ClarkeSteepest
+import Numlib.Optimization.Optimality.ClarkeSupport
 import Numlib.Optimization.Optimality.ConstrainedMeasure
 import Numlib.Optimization.Optimality.ConvexSet
 import Numlib.Optimization.Optimality.CurveConditions

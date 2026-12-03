@@ -12,3 +12,6 @@ id = "isCompact_clarkeJacobianWithin_of_lipschitzOnWith"
 
 [[node]]
 id = "upperHemicontinuousAt_clarkeJacobianWithin_of_lipschitzOnWith"
+
+[[node]]
+id = "bouligandDerivative_mem_clarkeJacobian_apply"

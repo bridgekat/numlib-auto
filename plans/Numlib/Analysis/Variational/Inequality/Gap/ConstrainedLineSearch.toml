@@ -1,0 +1,22 @@
+namespace = "RegularizedGap"
+
+[[node]]
+id = "ConstrainedNewtonLineSearchRun"
+
+[[node]]
+id = "ConstrainedNewtonLineSearchRun.merit_antitone"
+
+[[node]]
+id = "ConstrainedNewtonLineSearchRun.isSolution_of_newton_subseq"
+
+[[node]]
+id = "ConstrainedGapFallbackConsistent"
+
+[[node]]
+id = "ConstrainedNewtonLineSearchRun.stationary_and_tendsto_steps_of_subseq"
+
+[[node]]
+id = "ConstrainedNewtonLineSearchRun.tendsto_of_isolated_subseqLimit"
+
+[[node]]
+id = "ConstrainedNewtonLineSearchRun.tendsto_of_semistable_subseqLimit"
