@@ -6,7 +6,7 @@ import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.PiecewiseInverse
 import Numlib.Analysis.Calculus.FiniteSelection.Composition
 import Numlib.Analysis.Variational.Inequality.Projection
 import Numlib.Optimization.Constrained.LICQMultiplierReconstruction
-import Numlib.Topology.Degree.InvarianceOfDomain
+import Numlib.Topology.Degree.InvarianceOfDomainTransport
 import Numlib.Topology.LocalHomeomorphism.Parametric
 
 /-!
@@ -28,22 +28,10 @@ local notation "V₂" => EuclideanSpace ℝ ((Fin n ⊕ Fin m) ⊕ (Fin n ⊕ Fi
 private theorem isOpen_image_prod_of_injOn (d : BrouwerDegree V) (d₂ : BrouwerDegree V₂)
     {f : Q → Q} {S : Set Q} (hS : IsOpen S) (hf : ContinuousOn f S) (hi : InjOn f S) :
     IsOpen (f '' S) := by
-  let e : V ≃L[ℝ] Q := EuclideanSpace.sumEquivProd
-  let T := e ⁻¹' S
-  let F (x : V) := e.symm (f (e x))
-  have hT : IsOpen T := hS.preimage e.continuous
-  have hF : ContinuousOn F T := e.symm.continuous.comp_continuousOn
-    (hf.comp e.continuous.continuousOn (fun _ hx => hx))
-  have hI : InjOn F T := fun x hx y hy hxy => e.injective (hi hx hy (e.symm.injective hxy))
-  have he : f '' S = e.symm ⁻¹' (F '' T) := by
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      exact ⟨e.symm x, by simpa [T], by simp [F]⟩
-    · rintro ⟨x, hx, hxy⟩
-      exact ⟨e x, hx, by simpa [F] using congrArg e hxy⟩
-  rw [he]
-  exact (d.isOpen_image_of_injOn_of_product_degree d₂ hT hF hI).preimage e.symm.continuous
+  let e : V ≃ₜ Q := (EuclideanSpace.sumEquivProd : V ≃L[ℝ] Q).toHomeomorph
+  have h := d.isOpenMap_domRestrict_of_product_degree d₂ e e hS hf hi
+    (univ : Set S) isOpen_univ
+  simpa only [image_univ, range_domRestrict] using h
 
 /-- A corrected form of **Theorem 5.4.6** of [facchinei2003finite]. A uniform
 inverse Lipschitz estimate for the nearby normal maps gives the locally unique

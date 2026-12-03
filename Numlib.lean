@@ -741,6 +741,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTC
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTExistence
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTGraph
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.MixedRelativeBounds
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.OpenMap
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.BorderedPositivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ClarkeStability
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.EndpointStability
@@ -1434,6 +1435,7 @@ import Numlib.Optimization.Constrained.ParametricAVI
 import Numlib.Optimization.Constrained.ParametricFeasibility
 import Numlib.Optimization.Constrained.ParametricMultiplierStability
 import Numlib.Optimization.Constrained.PersistentGradientBasis
+import Numlib.Optimization.Constrained.ProjectionChartOrientation
 import Numlib.Optimization.Constrained.SCOCNormalMap
 import Numlib.Optimization.Constrained.SecondOrder
 import Numlib.Optimization.Constrained.SignedKKTSchur
@@ -1592,11 +1594,14 @@ import Numlib.Topology.Degree.Derivative
 import Numlib.Topology.Degree.Index
 import Numlib.Topology.Degree.IndexApproximation
 import Numlib.Topology.Degree.InvarianceOfDomain
+import Numlib.Topology.Degree.InvarianceOfDomainTransport
 import Numlib.Topology.Degree.Linear
 import Numlib.Topology.Degree.LocalHomeomorphism
 import Numlib.Topology.Degree.Perturbation
 import Numlib.Topology.Degree.Product
+import Numlib.Topology.Degree.Real
 import Numlib.Topology.Degree.RealInjective
+import Numlib.Topology.Degree.RealIntervals
 import Numlib.Topology.Degree.RegularApproximation
 import Numlib.Topology.Degree.Translation
 import Numlib.Topology.Degree.WeakUnivalence

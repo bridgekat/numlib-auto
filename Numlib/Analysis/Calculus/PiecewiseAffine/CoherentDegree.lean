@@ -148,50 +148,68 @@ private theorem index_eq_det_sign_of_eventuallyEq_affine {f : E → E} {a : E �
 
 set_option maxHeartbeats 2000000 in
 -- Elaborating the degree sum with its dependent finite fiber requires additional heartbeats.
+/-- The local index of a finite affine selection has the common
+nonzero sign of its selecting affine determinants. -/
+theorem index_sign_of_affine_pieces {f : E → E} (hc : Continuous f)
+    {S : Finset (E →ᴬ[ℝ] E)} (hS : ∀ x, ∃ p ∈ S, f x = p x)
+    (d : BrouwerDegree E) (a : E) :
+    ((∀ p ∈ S, 0 < p.toAffineMap.linear.det) → 0 < d.index f a) ∧
+      ((∀ p ∈ S, p.toAffineMap.linear.det < 0) → d.index f a < 0) := by
+  classical
+  have aux (σ : ℤ) (hσ : σ = 1 ∨ σ = -1)
+      (hSign : ∀ p ∈ S, if 0 < p.toAffineMap.linear.det then σ = 1
+        else σ = -1) (hsign : (∀ p ∈ S, 0 < p.toAffineMap.linear.det) ∨
+        (∀ p ∈ S, p.toAffineMap.linear.det < 0)) : 0 < σ * d.index f a := by
+    have hor : IsCoherentlyOriented f := ⟨hc, S, hS, hsign⟩
+    have hn (p : E →ᴬ[ℝ] E) (hp : p ∈ S) : p.toAffineMap.linear.det ≠ 0 := by
+      rcases hsign with hpos | hneg
+      · exact (hpos p hp).ne'
+      · exact (hneg p hp).ne
+    obtain ⟨G, hG, hlocal⟩ := exists_good_targets hc S hS hn
+    obtain ⟨r, hr, _, hIso⟩ := exists_isolating_ball hor isOpen_univ (mem_univ a)
+    let U := ball a r
+    have ha : a ∈ U := hIso.2.1
+    obtain ⟨ε, hε, he⟩ := exists_target_ball hIso.1
+    let V := U ∩ f ⁻¹' ball (f a) ε
+    have ho : IsOpen V := isOpen_ball.inter (isOpen_ball.preimage hc)
+    obtain ⟨p, hp, hpG⟩ := hG V ho ⟨a, ha, mem_ball_self hε⟩
+    obtain ⟨x₀, hx₀, rfl⟩ := hp
+    obtain ⟨hAdm, hval⟩ := he (f x₀) hx₀.2
+    have hfin : {x ∈ U | f x = f x₀}.Finite :=
+      (hor.finite_preimage_singleton (f x₀)).subset fun _ hx => hx.2
+    have hfiber : hfin.toFinset.Nonempty := ⟨x₀, hfin.mem_toFinset.mpr ⟨hx₀.1, rfl⟩⟩
+    have hcalc (x : E) (hx : x ∈ hfin.toFinset) :
+        ∃ p ∈ S, d.index f x = if 0 < p.toAffineMap.linear.det then 1 else -1 := by
+      have hfx := (hfin.mem_toFinset.mp hx).2
+      obtain ⟨p, hp, hnear⟩ := hlocal x (hfx.symm ▸ hpG)
+      exact ⟨p, hp, index_eq_det_sign_of_eventuallyEq_affine d hc hnear (hn p hp)⟩
+    have hind : d.index f a = ∑ x ∈ hfin.toFinset, d.index f x :=
+      (d.index_eq_value hIso).trans ((hval d).trans (d.value_eq_sum_index hAdm hfin))
+    rw [hind]
+    have hEq : ∑ x ∈ hfin.toFinset, d.index f x = ∑ _x ∈ hfin.toFinset, σ :=
+      Finset.sum_congr rfl fun x hx => by
+        obtain ⟨p, hp, hcalc⟩ := hcalc x hx
+        by_cases h : 0 < p.toAffineMap.linear.det
+        · simpa only [ite_eq_left h, show σ = 1 from by simpa only [ite_eq_left h] using hSign p hp]
+            using hcalc
+        · have hs : σ = -1 := by simpa only [ite_eq_right h] using hSign p hp
+          simpa only [ite_eq_right h, hs] using hcalc
+    rw [hEq, Finset.sum_const]
+    have hcard : 0 < hfin.toFinset.card := Finset.card_pos.mpr hfiber
+    rcases hσ with rfl | rfl <;> simpa using hcard
+  constructor
+  · intro h
+    simpa using aux 1 (Or.inl rfl) (fun p hp => by simp [h p hp]) (Or.inl h)
+  · intro h
+    simpa using aux (-1) (Or.inr rfl) (fun p hp => by simp [(h p hp).not_gt]) (Or.inr h)
+
 private theorem index_ne_zero_of_degree {f : E → E} (hf : IsCoherentlyOriented f)
     (d : BrouwerDegree E) (a : E) : d.index f a ≠ 0 := by
-  classical
   obtain ⟨hc, S, hS, hsign⟩ := hf
-  have hor : IsCoherentlyOriented f := ⟨hc, S, hS, hsign⟩
-  have hn (p : E →ᴬ[ℝ] E) (hp : p ∈ S) : p.toAffineMap.linear.det ≠ 0 := by
-    rcases hsign with hpos | hneg
-    · exact (hpos p hp).ne'
-    · exact (hneg p hp).ne
-  obtain ⟨G, hG, hlocal⟩ := exists_good_targets hc S hS hn
-  obtain ⟨r, hr, _, hIso⟩ := exists_isolating_ball hor isOpen_univ (mem_univ a)
-  let U := ball a r
-  have ha : a ∈ U := hIso.2.1
-  obtain ⟨ε, hε, he⟩ := exists_target_ball hIso.1
-  let V := U ∩ f ⁻¹' ball (f a) ε
-  have ho : IsOpen V := isOpen_ball.inter (isOpen_ball.preimage hc)
-  obtain ⟨p, hp, hpG⟩ := hG V ho ⟨a, ha, mem_ball_self hε⟩
-  obtain ⟨x₀, hx₀, rfl⟩ := hp
-  obtain ⟨hAdm, hval⟩ := he (f x₀) hx₀.2
-  have hfin : {x ∈ U | f x = f x₀}.Finite :=
-    (hor.finite_preimage_singleton (f x₀)).subset fun _ hx => hx.2
-  have hfiber : hfin.toFinset.Nonempty := ⟨x₀, hfin.mem_toFinset.mpr ⟨hx₀.1, rfl⟩⟩
-  have hcalc (x : E) (hx : x ∈ hfin.toFinset) :
-      ∃ p ∈ S, d.index f x = if 0 < p.toAffineMap.linear.det then 1 else -1 := by
-    have hfx := (hfin.mem_toFinset.mp hx).2
-    obtain ⟨p, hp, hnear⟩ := hlocal x (hfx.symm ▸ hpG)
-    exact ⟨p, hp, index_eq_det_sign_of_eventuallyEq_affine d hc hnear (hn p hp)⟩
-  have hind : d.index f a = ∑ x ∈ hfin.toFinset, d.index f x :=
-    (d.index_eq_value hIso).trans ((hval d).trans (d.value_eq_sum_index hAdm hfin))
-  rw [hind]
-  rcases hsign with hpos | hneg
-  · have hEq : ∑ x ∈ hfin.toFinset, d.index f x = ∑ _x ∈ hfin.toFinset, (1 : ℤ) :=
-      Finset.sum_congr rfl fun x hx => by
-        obtain ⟨p, hp, hcalc⟩ := hcalc x hx
-        rwa [ite_eq_left (hpos p hp)] at hcalc
-    rw [hEq, Finset.sum_const]
-    simp [Finset.card_ne_zero.mpr hfiber]
-  · have hEq : ∑ x ∈ hfin.toFinset, d.index f x = ∑ _x ∈ hfin.toFinset, (-1 : ℤ) :=
-      Finset.sum_congr rfl fun x hx => by
-        obtain ⟨p, hp, hcalc⟩ := hcalc x hx
-        rwa [ite_eq_right (hneg p hp).not_gt] at hcalc
-    rw [hEq, Finset.sum_const]
-    simp [Finset.card_ne_zero.mpr hfiber]
-
+  have hs := index_sign_of_affine_pieces hc hS d a
+  rcases hsign with h | h
+  · exact (hs.1 h).ne'
+  · exact (hs.2 h).ne
 /-- A coherently oriented piecewise affine map is open, given a Brouwer degree assignment. -/
 theorem isOpenMap_of_degree {f : E → E} (hf : IsCoherentlyOriented f)
     (d : BrouwerDegree E) : IsOpenMap f := by

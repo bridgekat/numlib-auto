@@ -39,4 +39,20 @@ theorem fderiv_inequalityLagrangian_eq_add_projectionNewtonMetric_sub_one
   rw [Finset.sum_coe_sort Finset.univ (fun i => l i • hessianOperator (g i) x u)]
   abel
 
+/-- Extending the multiplier of a support block by zero leaves the
+Hessian sum in the projection metric unchanged. -/
+theorem projectionNewtonMetric_univ_eq_supported
+    (g : ι → E → ℝ) (x : E) {J : Finset ι} (ell : EuclideanSpace ℝ J)
+    (w : ι → ℝ) (hJ : ∀ j : J, w j = ell j) (hzero : ∀ j ∉ J, w j = 0) :
+    projectionNewtonMetric g Finset.univ x (WithLp.toLp 2 (fun j => w j)) =
+      projectionNewtonMetric g J x ell := by
+  classical
+  simp only [projectionNewtonMetric, add_right_inj]
+  rw [Finset.sum_coe_sort Finset.univ (fun j => w j • (hessianOperator (g j) x : E →ₗ[ℝ] E))]
+  rw [← Finset.sum_subset (Finset.subset_univ J)
+    (f := fun j => w j • (hessianOperator (g j) x : E →ₗ[ℝ] E))
+    (fun j _ hj => by rw [hzero j hj, zero_smul])]
+  rw [← Finset.sum_coe_sort J]
+  exact Finset.sum_congr rfl fun j _ => by rw [hJ j]
+
 end Constrained

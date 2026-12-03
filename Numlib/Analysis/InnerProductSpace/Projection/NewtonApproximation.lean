@@ -415,15 +415,24 @@ section ProjectionCharts
 variable [Fintype κ]
 
 omit [Fintype κ] in
-private theorem exists_projection_chart (hg : ∀ j, ContDiff ℝ 2 (g j))
+private theorem exists_projection_chart [Finite κ] (hg : ∀ j, ContDiff ℝ 2 (g j))
     (hcv : ∀ j, ConvexOn ℝ univ (g j)) (hKcl : IsClosed (inequalityFeasible g))
     (hKcv : Convex ℝ (inequalityFeasible g)) (hKne : (inequalityFeasible g).Nonempty)
     {J : Finset κ} (hJ : J ∈ supportedProjectionBlocks g x)
     {l₀ : EuclideanSpace ℝ J} (hl₀ : IsSupportedProjectionMultiplier g J x l₀)
     {η : ℝ} :
-    ∃ f : E → E, ContDiffAt ℝ 1 f x ∧
+    ∃ f : E → E, ContDiffAt ℝ 1 f x ∧ f x = bestApprox (inequalityFeasible g) x ∧
+      HasFDerivAt f (schurProjectionOperator (projectionNewtonMetric g J
+        (bestApprox (inequalityFeasible g) x) l₀)
+        (by
+          let := Fintype.ofFinite κ
+          exact ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one hg hcv J
+            (bestApprox (inequalityFeasible g) x) l₀ hl₀.2.1⟩)
+        (supportedGradientMap g J (bestApprox (inequalityFeasible g) x)).toLinearMap
+        ((supportedGradientMap_injective_iff g J _).mpr hJ.1)) x ∧
       ∀ᶠ y in 𝓝 x, ∀ l : EuclideanSpace ℝ J, IsSupportedProjectionMultiplier g J y l →
         ‖l - l₀‖ ≤ η * ‖y - x‖ → bestApprox (inequalityFeasible g) y = f y := by
+  let := Fintype.ofFinite κ
   let V := E × EuclideanSpace ℝ J
   let P := bestApprox (inequalityFeasible g)
   let z₀ : V := (P x, l₀)
@@ -448,12 +457,36 @@ private theorem exists_projection_chart (hg : ∀ j, ContDiff ℝ 2 (g j))
   have hparam : ContDiffAt ℝ 1 (fun y : E ↦ (y, (0 : EuclideanSpace ℝ J))) x :=
     contDiffAt_id.prodMk contDiffAt_const
   have hf : ContDiffAt ℝ 1 f x := (heInv.comp x hparam).fst
+  have hfbase : f x = P x := by
+    have h := e.left_inv hz₀
+    rw [he, hΦ₀] at h
+    exact congrArg Prod.fst h
+  have heInvDeriv : HasFDerivAt e.symm (d.symm : V →L[ℝ] V) (x, 0) := by
+    rw [← hΦ₀]
+    exact (hΦ.hasStrictFDerivAt' hD' one_ne_zero).to_localInverse.hasFDerivAt
+  have hder := (heInvDeriv.comp x
+    ((inl ℝ E (EuclideanSpace ℝ J)).hasFDerivAt (x := x))).fst
+  let G := projectionNewtonMetric g J z₀.1 z₀.2
+  let hG : G.IsCoercive := ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one
+    hg hcv J (P x) l₀ hl₀.2.1⟩
+  let hT := (supportedGradientMap_injective_iff g J (P x)).mpr hJ.1
+  let R := schurProjectionOperator G hG T hT
+  have hRe : (fst ℝ E (EuclideanSpace ℝ J)).comp
+      ((d.symm : V →L[ℝ] V).comp (inl ℝ E (EuclideanSpace ℝ J))) = R := by
+    ext v
+    obtain ⟨l, hl₁, hl₂⟩ := schurProjectionOperator_exists_multiplier G hG T hT v
+    have he : d (R v, l) = (v, 0) := by
+      change (G (R v) + T l, -(T.adjoint (R v))) = (v, 0)
+      exact Prod.ext hl₁ (by rw [hl₂, neg_zero])
+    change (d.symm (v, 0)).1 = R v
+    rw [← he, d.symm_apply_apply]
+  rw [hRe] at hder
   obtain ⟨r, hr, hsource⟩ := Metric.mem_nhds_iff.mp (e.open_source.mem_nhds hz₀)
   let B := max 1 η
   have hsmall : ∀ᶠ y in 𝓝 x, B * ‖y - x‖ < r := by
     have hcont : ContinuousAt (fun y : E ↦ B * ‖y - x‖) x := by fun_prop
     exact hcont.tendsto.eventually_lt_const (by simpa using hr)
-  refine ⟨f, hf, ?_⟩
+  refine ⟨f, hf, hfbase, hder, ?_⟩
   filter_upwards [hsmall] with y hy l hl hlclose
   let z : V := (P y, l)
   have hz : z ∈ e.source := by
@@ -468,6 +501,54 @@ private theorem exists_projection_chart (hg : ∀ j, ContDiff ℝ 2 (g j))
   have hloc := e.left_inv hz
   rw [he, show Φ z = (y, 0) from projectionKKTSystem_eq hl] at hloc
   exact (congrArg Prod.fst hloc).symm
+
+/-- Near a feasible-relative CRCQ projector with multipliers, every selected
+smooth chart comes from a base active block. Its Jacobian is the primal
+Schur operator of the block's saddle system. -/
+theorem exists_supportedProjectionSelection_with_derivative
+    (hg : ∀ j, ContDiff ℝ 2 (g j)) (hcv : ∀ j, ConvexOn ℝ univ (g j))
+    (hc : IsInequalityCRCQPoint g (bestApprox (inequalityFeasible g) x))
+    (hm : ∀ᶠ y in 𝓝 x, HasProjectionMultiplier g y) :
+    let I := supportedProjectionBlocks g x
+    let p := bestApprox (inequalityFeasible g) x
+    ∃ (l₀ : ∀ j : I, EuclideanSpace ℝ j.1) (f : I → E → E),
+      (∃ hl₀ : ∀ j : I, IsSupportedProjectionMultiplier g j.1 x (l₀ j),
+        ∀ j : I, ContDiffAt ℝ 1 (f j) x ∧ f j x = p ∧
+          HasFDerivAt (f j) (schurProjectionOperator
+            (projectionNewtonMetric g j.1 p (l₀ j))
+            ⟨1, one_pos, projectionNewtonMetric_isCoerciveWith_one hg hcv j.1 p (l₀ j)
+              (hl₀ j).2.1⟩
+            (supportedGradientMap g j.1 p).toLinearMap
+            ((supportedGradientMap_injective_iff g j.1 p).mpr j.2.1)) x) ∧
+      ∀ᶠ y in 𝓝 x, ∃ j : I, bestApprox (inequalityFeasible g) y = f j y := by
+  classical
+  let K := inequalityFeasible g
+  let P := bestApprox K
+  have hK : K = ⋂ j, {p | g j p ≤ 0} := by ext p; simp [K, inequalityFeasible]
+  have hKne : K.Nonempty := ⟨P x, hc.1⟩
+  have hKcl : IsClosed K := by
+    rw [hK]
+    exact isClosed_iInter fun j ↦ isClosed_le (hg j).continuous continuous_const
+  have hKcv : Convex ℝ K := by
+    rw [hK]
+    exact convex_iInter fun j ↦ by simpa using (hcv j).convex_le 0
+  obtain ⟨η, -, hblocks⟩ := exists_eventually_supportedProjectionBlocks_subset_lipschitz hg hcv hc
+  let I := supportedProjectionBlocks g x
+  have hI : ∀ j : I, ∃ l₀, IsSupportedProjectionMultiplier g j x l₀ :=
+    fun j ↦ j.2.2
+  choose l₀ hl₀ using hI
+  have hcharts (j : I) := exists_projection_chart hg hcv hKcl hKcv hKne j.2 (hl₀ j) (η := η)
+  choose f hf hbase hder hchart using hcharts
+  have hsel : ∀ᶠ y in 𝓝 x, ∃ j : I, P y = f j y := by
+    filter_upwards [hm, hblocks, eventually_all.mpr hchart] with y hmy ⟨hsub, hdist⟩ hy
+    obtain ⟨_, J, l, hi, hl, _⟩ :=
+      projectionNewtonOperators_nonempty_of_hasProjectionMultiplier hg hcv hmy
+    have hJ : J ∈ supportedProjectionBlocks g y := ⟨hi, l, hl⟩
+    let j : I := ⟨J, hsub hJ⟩
+    obtain ⟨l', hl', hd⟩ := hdist J hJ l hl
+    rw [hl'.eq j.2.1 (hl₀ j)] at hd
+    exact ⟨j, hy j l hl hd⟩
+  exact ⟨l₀, f, ⟨hl₀, fun j => ⟨hf j, hbase j, hder j⟩⟩, hsel⟩
 
 /-- Near a feasible-relative CRCQ projection with locally existing
 projection multipliers, the projector is a finite selection of smooth
@@ -492,24 +573,11 @@ theorem exists_piecewiseC1WithOn_bestApprox_of_eventually_hasProjectionMultiplie
     rw [hK]
     exact convex_iInter fun j ↦ by simpa using (hcv j).convex_le 0
   have hPc := (lipschitzWith_bestApprox hKne hKcl hKcv).continuous
-  obtain ⟨η, -, hblocks⟩ := exists_eventually_supportedProjectionBlocks_subset_lipschitz hg hcv hc
+  obtain ⟨_, f, ⟨_, hf⟩, hsel⟩ :=
+    exists_supportedProjectionSelection_with_derivative hg hcv hc hm
   let I := supportedProjectionBlocks g x
-  have hI : ∀ j : I, ∃ l₀, IsSupportedProjectionMultiplier g j x l₀ :=
-    fun j ↦ j.2.2
-  choose l₀ hl₀ using hI
-  have hcharts (j : I) := exists_projection_chart hg hcv hKcl hKcv hKne j.2 (hl₀ j) (η := η)
-  choose f hf hchart using hcharts
   have hcall : ∀ᶠ y in 𝓝 x, ∀ j : I, ContDiffAt ℝ 1 (f j) y :=
-    eventually_all.mpr fun j ↦ (hf j).eventually (by simp)
-  have hsel : ∀ᶠ y in 𝓝 x, ∃ j : I, P y = f j y := by
-    filter_upwards [hm, hblocks, eventually_all.mpr hchart] with y hmy ⟨hsub, hdist⟩ hy
-    obtain ⟨_, J, l, hi, hl, _⟩ :=
-      projectionNewtonOperators_nonempty_of_hasProjectionMultiplier hg hcv hmy
-    have hJ : J ∈ supportedProjectionBlocks g y := ⟨hi, l, hl⟩
-    let j : I := ⟨J, hsub hJ⟩
-    obtain ⟨l', hl', hd⟩ := hdist J hJ l hl
-    rw [hl'.eq j.2.1 (hl₀ j)] at hd
-    exact ⟨j, hy j l hl hd⟩
+    eventually_all.mpr fun j ↦ (hf j).1.eventually (by simp)
   obtain ⟨r, hr, hU⟩ := Metric.mem_nhds_iff.mp (hcall.and hsel)
   let : Nonempty I := by
     have hx : ∃ j : I, P x = f j x := mem_of_mem_nhds hsel

@@ -1,0 +1,4 @@
+namespace = "FacchineiPang.Chapter05"
+[[node]]
+id = "theorem_5_4_12_strongly_stable_of_mfcq_crcq_scoc"
+source = "Facchinei–Pang, Theorem 5.4.12(a), fixed-parameter strong stability"

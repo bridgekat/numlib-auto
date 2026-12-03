@@ -6,6 +6,7 @@ import NumlibSurface.FacchineiPang.Chapter02.Section01
 import NumlibSurface.FacchineiPang.Chapter02.Section01.InjectiveDegree
 import NumlibSurface.FacchineiPang.Chapter02.Section01.InjectiveDegreeProduct
 import NumlibSurface.FacchineiPang.Chapter02.Section01.ProductDegree
+import NumlibSurface.FacchineiPang.Chapter02.Section01.RealDegree
 import NumlibSurface.FacchineiPang.Chapter02.Section02
 import NumlibSurface.FacchineiPang.Chapter02.Section02.Degree
 import NumlibSurface.FacchineiPang.Chapter02.Section02.Applications

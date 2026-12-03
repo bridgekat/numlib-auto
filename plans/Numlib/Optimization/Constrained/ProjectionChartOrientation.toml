@@ -1,0 +1,5 @@
+namespace = "Constrained"
+[[node]]
+id = "projectionSaddleOperator_det_eq_signedKKTMatrix"
+[[node]]
+id = "projectionNormalChart_det_mul_projectionSaddleOperator_det"

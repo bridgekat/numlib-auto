@@ -3,6 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTExistence
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.OpenMap
+import Numlib.Analysis.Normed.Lp.ProdLp
 import NumlibSurface.FacchineiPang.Chapter11.Section04.CoMonotoneRange
 import NumlibSurface.FacchineiPang.Chapter11.Section04.KKTCoercivity
 import NumlibSurface.FacchineiPang.Chapter11.Section04.KKTGraph
@@ -12,7 +14,7 @@ import NumlibSurface.FacchineiPang.Chapter11.Section04.MonotoneExistence
 # Relative existence for the KKT complementarity formulation
 -/
 
-open Set Bornology InnerProductSpace
+open Module Set Bornology InnerProductSpace
 open Complementarity Complementarity.InteriorPoint
 open scoped Gradient
 
@@ -28,6 +30,7 @@ local notation "E" => V × V × Z
 local notation "W" => WithLp 2 (V × WithLp 2 (X × U))
 local notation "D" => domain ι Z
 local notation "P" => interior (domain ι Z)
+local notation "I" => ι ⊕ (ι ⊕ Fin (finrank ℝ Z))
 
 /-- Lemma 11.4.23 of [facchinei2003finite]. A strictly feasible primal
 point gives a strictly positive zero of the implicit KKT field. -/
@@ -92,5 +95,29 @@ theorem corollary_11_4_24_of_isOpenMap {F : X → X} {g : ι → X → ℝ}
   obtain ⟨hh, hr, hz⟩ := theorem_11_4_16_of_isOpenMap hH hm.isEquiMonotoneOn hi hc ho
   exact ⟨hh, hr, hz (lemma_11_4_23 A b hF hg hd hK hne),
     proposition_11_4_17_of_isOpenMap hH hm hc ho⟩
+
+/-- **Corollary 11.4.24** of [facchinei2003finite]. The implicit KKT map
+has a homeomorphic positive restriction and a convex positive field range.
+Strict primal feasibility gives a zero at every nonnegative product. -/
+theorem corollary_11_4_24
+    (d : BrouwerDegree (EuclideanSpace ℝ I))
+    (d₂ : BrouwerDegree (EuclideanSpace ℝ (I ⊕ I))) {F : X → X} {g : ι → X → ℝ}
+    (A : X →ₗ[ℝ] U) (b : U) (hF : Continuous F) (hmon : IsMonotoneOperatorOn F univ)
+    (hg : ∀ i, ConvexOn ℝ univ (g i)) (hd : ∀ i, ContDiff ℝ 1 (g i))
+    (hstrict : IsStrictlyMonotoneOn F univ ∨ ∃ i, StrictConvexOn ℝ univ (g i))
+    (hA : Function.Injective A.adjoint)
+    (hK : IsBounded (equation_11_4_20 g A b))
+    (hne : ∃ x ∈ equation_11_4_20 g A b, ∀ i, g i x < 0) :
+    let H := kktField F g A b
+    (∃ e : ↥P ≃ₜ ↥(positiveTarget H), ∀ p : ↥P, (e p).1 = interiorMap H p.1) ∧
+      relativeTarget H ⊆ interiorMap H '' D ∧
+      (∀ a ∈ nonnegOrthant ι, ∃ p ∈ D, coordProduct p.1 p.2.1 = a ∧ H p = 0) ∧
+      Convex ℝ (positiveFieldRange H) := by
+  have hW : finrank ℝ W = Fintype.card ι + finrank ℝ Z := by
+    simp only [WithLp.finrank_prod, Module.finrank_prod, finrank_euclideanSpace]
+  have hm := (lemma_11_4_20 A b hF hmon hg hd).isEquiMonotoneOn
+  exact corollary_11_4_24_of_isOpenMap A b hF hmon hg hd hstrict hA hK hne
+    (hm.isOpenMap_interiorMap_of_product_degree d d₂ hW
+      (continuousKKTField A b hF hd).continuousOn (lemma_11_4_21 A b hF hmon hg hd hstrict hA))
 
 end FacchineiPang.Chapter11

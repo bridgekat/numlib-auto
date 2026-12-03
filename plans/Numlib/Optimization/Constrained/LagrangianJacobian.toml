@@ -1,3 +1,6 @@
 namespace = "Constrained"
 [[node]]
 id = "fderiv_inequalityLagrangian_eq_add_projectionNewtonMetric_sub_one"
+
+[[node]]
+id = "projectionNewtonMetric_univ_eq_supported"

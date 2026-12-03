@@ -1,0 +1,28 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "realComponentEndpoints"
+
+[[node]]
+id = "realComponentIntervals"
+
+[[node]]
+id = "connectedComponentIn_eq_Ioo_realComponentEndpoints"
+
+[[node]]
+id = "realComponentEndpoints_mem_frontier"
+
+[[node]]
+id = "finite_realComponentIntervals"
+
+[[node]]
+id = "realEndpointIndicator"
+
+[[node]]
+id = "realEndpointJump"
+
+[[node]]
+id = "realEndpointIndicator_eq_of_avoids"
+
+[[node]]
+id = "realEndpointJump_eq_sum_of_intervals"

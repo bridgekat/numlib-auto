@@ -1,0 +1,16 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "realValue"
+
+[[node]]
+id = "realValue_eq_sum_of_isCompact"
+
+[[node]]
+id = "realValue_eq_sum_of_intervals"
+
+[[node]]
+id = "real"
+
+[[node]]
+id = "real_value_Ioo"

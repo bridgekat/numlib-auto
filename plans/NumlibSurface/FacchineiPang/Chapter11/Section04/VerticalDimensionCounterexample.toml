@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter11"
+
+[[node]]
+id = "corollary_11_4_19_b_counterexample_of_unequal_dimensions"
+source = "Facchinei–Pang, Corollary 11.4.19(b), dimensional correction"

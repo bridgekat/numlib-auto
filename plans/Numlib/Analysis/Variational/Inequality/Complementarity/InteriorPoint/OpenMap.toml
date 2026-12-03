@@ -1,0 +1,4 @@
+namespace = "Complementarity.InteriorPoint"
+
+[[node]]
+id = "IsEquiMonotoneOn.isOpenMap_interiorMap_of_product_degree"

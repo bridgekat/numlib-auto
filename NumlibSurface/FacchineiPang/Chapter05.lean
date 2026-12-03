@@ -55,6 +55,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section04.NondegenerateParametricKK
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricAVI
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricPiecewiseInverse
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCNormalMap
+import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCSmoothStability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCStrongStability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCWeightedModel
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SignedKKTSchur

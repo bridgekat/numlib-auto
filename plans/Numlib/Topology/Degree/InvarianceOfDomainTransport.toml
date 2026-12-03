@@ -1,0 +1,4 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "isOpenMap_domRestrict_of_product_degree"

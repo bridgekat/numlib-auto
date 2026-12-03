@@ -6,3 +6,6 @@ id = "IsCoherentlyOriented.surjective_of_degree"
 
 [[node]]
 id = "IsCoherentlyOriented.isHomeomorph_of_constant_unit_index"
+
+[[node]]
+id = "IsCoherentlyOriented.index_sign_of_affine_pieces"

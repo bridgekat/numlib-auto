@@ -1,0 +1,4 @@
+namespace = "FacchineiPang.Chapter04"
+[[node]]
+id = "theorem_4_6_5_local_inverse_of_coherent_charts"
+source = "Facchinei–Pang, Theorem 4.6.5, local PC¹ inverse criterion"

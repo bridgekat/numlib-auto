@@ -26,3 +26,6 @@ id = "projectionKKTSystem"
 
 [[node]]
 id = "projectionKKTSystem_hasFDerivAt_of_contDiffAt"
+
+[[node]]
+id = "exists_supportedProjectionSelection_with_derivative"

@@ -16,8 +16,10 @@ import NumlibSurface.FacchineiPang.Chapter11.Section04.KKTGraph
 import NumlibSurface.FacchineiPang.Chapter11.Section04.MatrixConditions
 import NumlibSurface.FacchineiPang.Chapter11.Section04.MixedExistence
 import NumlibSurface.FacchineiPang.Chapter11.Section04.Monotone
+import NumlibSurface.FacchineiPang.Chapter11.Section04.MonotoneDegree
 import NumlibSurface.FacchineiPang.Chapter11.Section04.MonotoneExample
 import NumlibSurface.FacchineiPang.Chapter11.Section04.MonotoneExistence
+import NumlibSurface.FacchineiPang.Chapter11.Section04.VerticalDimensionCounterexample
 import NumlibSurface.FacchineiPang.Chapter11.Section04.VerticalExistence
 import NumlibSurface.FacchineiPang.Chapter11.Section05.AffineAlgorithm
 import NumlibSurface.FacchineiPang.Chapter11.Section05.AffineExample
