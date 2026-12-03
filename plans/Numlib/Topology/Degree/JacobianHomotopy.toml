@@ -1,0 +1,7 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "SmoothJacobianIntegralInvariance"
+
+[[node]]
+id = "smoothRegularHomotopyInvariance_of_jacobianIntegral"

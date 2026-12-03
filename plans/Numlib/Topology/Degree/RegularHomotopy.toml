@@ -1,0 +1,23 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "regularSignedCount"
+
+[[node]]
+id = "regularSignedCount_eq_sum"
+
+[[node]]
+id = "value_eq_regularSignedCount"
+
+[[node]]
+id = "eventually_regularSlice_of_isCompact"
+
+[[node]]
+id = "eventually_regularSignedCount_eq_of_isCompact"
+
+[[node]]
+id = "regularSignedCount_eq_on_preconnected"
+
+[[node]]
+id = "regularSignedCount_eq_of_regular_homotopy"
+source = "Facchinei–Pang, Volume I, Definition 2.1.1 Axiom (A3), printed p. 127 (PDF p. 159)"

@@ -1,0 +1,7 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "exists_regular_fiber_sheets"
+
+[[node]]
+id = "exists_regularSignedCount_eq_integral"

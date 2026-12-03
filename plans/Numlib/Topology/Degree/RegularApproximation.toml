@@ -1,6 +1,9 @@
 namespace = "BrouwerDegree"
 
 [[node]]
+id = "exists_smooth_compactApproximation"
+
+[[node]]
 id = "exists_smooth_regularApproximation"
 
 [[node]]

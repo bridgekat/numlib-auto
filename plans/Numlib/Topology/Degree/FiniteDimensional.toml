@@ -1,0 +1,4 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "finiteDimensional"

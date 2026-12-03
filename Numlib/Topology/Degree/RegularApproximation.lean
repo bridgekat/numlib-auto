@@ -22,6 +22,25 @@ namespace BrouwerDegree
 variable {ι : Type*} [Fintype ι]
 local notation "E" => EuclideanSpace ℝ ι
 
+/-- A continuous map on a compact subset of a finite-dimensional real
+normed space has a uniform smooth approximation in Euclidean space. -/
+theorem exists_smooth_compactApproximation {P : Type*} [NormedAddCommGroup P]
+    [NormedSpace ℝ P] [FiniteDimensional ℝ P] {K : Set P} {f : P → E} (hK : IsCompact K)
+    (hf : ContinuousOn f K) {ε : ℝ} (hε : 0 < ε) :
+    ∃ g : P → E, ContDiff ℝ ∞ g ∧ ∀ x ∈ K, dist (g x) (f x) < ε := by
+  let : TietzeExtension E := TietzeExtension.of_homeo (PiLp.homeomorph 2 (fun _ : ι => ℝ))
+  let fK : C(K, E) := ⟨fun x => f x, continuousOn_iff_continuous_domRestrict.mp hf⟩
+  obtain ⟨f', hf'⟩ := fK.exists_restrict_eq hK.isClosed
+  have hExt : EqOn f' f K := fun x hx => by
+    exact congrArg (fun G : C(K, E) => G ⟨x, hx⟩) hf'
+  have hcl : f' ∈ closure {k : C(P, E) | ContDiff ℝ ∞ k} :=
+    ContinuousMap.dense_setOfPred_contDiff f'
+  rw [mem_closure_iff_nhds_basis
+    (nhds_basis_uniformity uniformity_basis_dist.compactConvergenceUniformity)] at hcl
+  simp only [Prod.forall, mem_ofPred_eq, and_imp] at hcl
+  obtain ⟨g, hg, hnear⟩ := hcl K ε hK hε
+  exact ⟨g, hg, fun x hx ↦ (hExt hx) ▸ hnear x hx⟩
+
 /-- A continuous map on a compact set can be approximated uniformly by a
 smooth map for which a prescribed target is a regular value. -/
 theorem exists_smooth_regularApproximation {K : Set E} {f : E → E} (hK : IsCompact K)
@@ -29,17 +48,7 @@ theorem exists_smooth_regularApproximation {K : Set E} {f : E → E} (hK : IsCom
     ∃ g : E → E, ContDiff ℝ ∞ g ∧
       (∀ x ∈ K, dist (g x) (f x) < ε) ∧
       ∀ x, g x = p → (fderiv ℝ g x).det ≠ 0 := by
-  let : TietzeExtension E := TietzeExtension.of_homeo (PiLp.homeomorph 2 (fun _ : ι => ℝ))
-  let fK : C(K, E) := ⟨fun x => f x, continuousOn_iff_continuous_domRestrict.mp hf⟩
-  obtain ⟨f', hf'⟩ := fK.exists_restrict_eq hK.isClosed
-  have hExt : EqOn f' f K := fun x hx => by
-    exact congrArg (fun G : C(K, E) => G ⟨x, hx⟩) hf'
-  have hcl : f' ∈ closure {k : C(E, E) | ContDiff ℝ ∞ k} :=
-    ContinuousMap.dense_setOfPred_contDiff f'
-  rw [mem_closure_iff_nhds_basis
-    (nhds_basis_uniformity uniformity_basis_dist.compactConvergenceUniformity)] at hcl
-  simp only [Prod.forall, mem_ofPred_eq, and_imp] at hcl
-  obtain ⟨g, hg, hnear⟩ := hcl K (ε / 2) hK (half_pos hε)
+  obtain ⟨g, hg, hnear⟩ := exists_smooth_compactApproximation hK hf (half_pos hε)
   let S := {x : E | (fderiv ℝ g x).det = 0}
   have hnull : volume (g '' S) = 0 :=
     addHaar_image_eq_zero_of_det_fderivWithin_eq_zero volume
@@ -59,7 +68,7 @@ theorem exists_smooth_regularApproximation {K : Set E} {f : E → E} (hK : IsCom
     calc
       dist (G x) (f x) ≤ dist (G x) (g x) + dist (g x) (f x) := dist_triangle _ _ _
       _ < ε := by
-        rw [he, ← hExt hx]
+        rw [he]
         linarith only [hnear x hx, (mem_ball.mp hq)]
   · intro x hx
     have hxq : g x = q := by

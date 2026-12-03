@@ -1,0 +1,10 @@
+namespace = "ContinuousAlternatingMap"
+
+[[node]]
+id = "eq_zero_of_finrank_lt"
+
+[[node]]
+id = "extDeriv_pullback_eq_zero_of_finrank_le"
+
+[[node]]
+id = "contDiffAt_extDeriv_indicator_eq_zero"

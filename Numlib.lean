@@ -45,6 +45,8 @@ import Numlib.Analysis.Calculus.Deriv.RootMultiplicity
 import Numlib.Analysis.Calculus.Deriv.Slope
 import Numlib.Analysis.Calculus.Deriv.Taylor
 import Numlib.Analysis.Calculus.Deriv.TaylorSegment
+import Numlib.Analysis.Calculus.DifferentialForm.CompactFlux
+import Numlib.Analysis.Calculus.DifferentialForm.TopDegree
 import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitz
 import Numlib.Analysis.Calculus.FDeriv.AnchoredLipschitzDerivs
 import Numlib.Analysis.Calculus.FDeriv.AnchoredRemainder
@@ -1602,10 +1604,15 @@ import Numlib.Topology.ContinuousMap.Compact
 import Numlib.Topology.Degree.BoundedPerturbation
 import Numlib.Topology.Degree.Brouwer
 import Numlib.Topology.Degree.Derivative
+import Numlib.Topology.Degree.FiniteDimensional
+import Numlib.Topology.Degree.FromRegularHomotopy
+import Numlib.Topology.Degree.HomotopyRegularization
 import Numlib.Topology.Degree.Index
 import Numlib.Topology.Degree.IndexApproximation
 import Numlib.Topology.Degree.InvarianceOfDomain
 import Numlib.Topology.Degree.InvarianceOfDomainTransport
+import Numlib.Topology.Degree.JacobianConservation
+import Numlib.Topology.Degree.JacobianHomotopy
 import Numlib.Topology.Degree.Linear
 import Numlib.Topology.Degree.LocalHomeomorphism
 import Numlib.Topology.Degree.Perturbation
@@ -1614,6 +1621,8 @@ import Numlib.Topology.Degree.Real
 import Numlib.Topology.Degree.RealInjective
 import Numlib.Topology.Degree.RealIntervals
 import Numlib.Topology.Degree.RegularApproximation
+import Numlib.Topology.Degree.RegularHomotopy
+import Numlib.Topology.Degree.RegularIntegral
 import Numlib.Topology.Degree.Translation
 import Numlib.Topology.Degree.WeakUnivalence
 import Numlib.Topology.Instances.Matrix.UnitaryGroup
@@ -1628,6 +1637,7 @@ import Numlib.Topology.LocalHomeomorphism.PuncturedAffine
 import Numlib.Topology.LocalHomeomorphism.RestrictedProper
 import Numlib.Topology.LocalHomeomorphism.UniformInverse
 import Numlib.Topology.Maps.BoundedFiberLocalization
+import Numlib.Topology.Maps.ParametricFiber
 import Numlib.Topology.MetricSpace.Bounded
 import Numlib.Topology.MetricSpace.Fejer
 import Numlib.Topology.MetricSpace.LinearRate

@@ -1,0 +1,8 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "exists_smooth_approximation_regular_on_slices"
+
+[[node]]
+id = "exists_smooth_regularSlices_of_homotopy"
+source = "Facchinei–Pang, Volume I, Definition 2.1.1 Axiom (A3), printed p. 127 (PDF p. 159)"

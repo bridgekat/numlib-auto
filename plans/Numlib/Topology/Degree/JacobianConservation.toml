@@ -1,0 +1,10 @@
+namespace = "BrouwerDegree"
+
+[[node]]
+id = "smoothJacobianIntegralInvariance"
+
+[[node]]
+id = "euclidean"
+
+[[node]]
+id = "smoothRegularHomotopyInvariance"
