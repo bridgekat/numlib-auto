@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "algorithm_12_4_10"
+source = "Facchinei–Pang, Algorithm 12.4.10"
+
+[[node]]
+id = "theorem_12_4_13_a"
+source = "Facchinei–Pang, Theorem 12.4.13(a)"
+
+[[node]]
+id = "theorem_12_4_13_b"
+source = "Facchinei–Pang, Theorem 12.4.13(b)"
+
+[[node]]
+id = "theorem_12_4_13_d_corrected"
+source = "Facchinei–Pang, Theorem 12.4.13(d), corrected coefficient"
+
+[[node]]
+id = "counterexample_12_4_13_d"
+source = "Facchinei–Pang, Theorem 12.4.13(d) (counterexample to the printed coefficient)"

@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter08"
+
+[[node]]
+id = "proposition_8_1_6"
+source = "Facchinei–Pang, Proposition 8.1.6"
+
+[[node]]
+id = "counterexample_8_1_6_open_target"
+source = "Facchinei–Pang, Proposition 8.1.6 (counterexample with an open target ball)"

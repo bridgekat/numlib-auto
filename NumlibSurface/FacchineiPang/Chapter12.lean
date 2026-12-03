@@ -16,6 +16,8 @@ import NumlibSurface.FacchineiPang.Chapter12.Section04.DouglasRachford
 import NumlibSurface.FacchineiPang.Chapter12.Section04.ForwardBackward
 import NumlibSurface.FacchineiPang.Chapter12.Section04.ForwardBackwardCounterexample
 import NumlibSurface.FacchineiPang.Chapter12.Section04.ForwardBackwardModified
+import NumlibSurface.FacchineiPang.Chapter12.Section04.ModifiedConvergence
+import NumlibSurface.FacchineiPang.Chapter12.Section04.ModifiedSearch
 import NumlibSurface.FacchineiPang.Chapter12.Section04.StoppingCounterexample
 import NumlibSurface.FacchineiPang.Chapter12.Section05.AsymmetricProjection
 import NumlibSurface.FacchineiPang.Chapter12.Section05.CompositeSplitting

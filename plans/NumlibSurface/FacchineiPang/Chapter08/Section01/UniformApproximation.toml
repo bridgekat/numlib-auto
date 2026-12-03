@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter08"
+
+[[node]]
+id = "definition_8_1_1"
+source = "Facchinei–Pang, Definition 8.1.1"
+
+[[node]]
+id = "definition_8_1_1_strong"
+source = "Facchinei–Pang, Definition 8.1.1, strong version"
+
+[[node]]
+id = "definition_8_1_2"
+source = "Facchinei–Pang, Definition 8.1.2"
+
+[[node]]
+id = "proposition_8_1_3_c_continuation"
+source = "Facchinei–Pang, Proposition 8.1.3(c), continuation direction"
+
+[[node]]
+id = "theorem_8_1_4"
+source = "Facchinei–Pang, Theorem 8.1.4"

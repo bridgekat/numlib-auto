@@ -301,8 +301,10 @@ import Numlib.Analysis.InnerProductSpace.MonotoneRelation.AdjointPullback
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.DouglasRachford
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.DouglasRachfordConvergence
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.ForwardBackward
+import Numlib.Analysis.InnerProductSpace.MonotoneRelation.ForwardBackwardDescent
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.ForwardBackwardModified
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.ForwardBackwardRate
+import Numlib.Analysis.InnerProductSpace.MonotoneRelation.ForwardBackwardSearch
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Minty
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Proximal
 import Numlib.Analysis.InnerProductSpace.MonotoneRelation.Resolvent
@@ -1065,6 +1067,7 @@ import Numlib.Nonlinear.Newton.Model
 import Numlib.Nonlinear.Newton.ModelCharts
 import Numlib.Nonlinear.Newton.ModelConvergence
 import Numlib.Nonlinear.Newton.PiecewiseSmooth
+import Numlib.Nonlinear.Newton.UniformApproximation
 import Numlib.Nonlinear.Newton.UniformModelRemainder
 import Numlib.Nonlinear.Order
 import Numlib.Nonlinear.OseenPicard
@@ -1354,6 +1357,7 @@ import Numlib.Topology.LocalHomeomorphism
 import Numlib.Topology.LocalHomeomorphism.OpenImage
 import Numlib.Topology.LocalHomeomorphism.Proper
 import Numlib.Topology.LocalHomeomorphism.RestrictedProper
+import Numlib.Topology.LocalHomeomorphism.UniformInverse
 import Numlib.Topology.MetricSpace.Bounded
 import Numlib.Topology.MetricSpace.Fejer
 import Numlib.Topology.MetricSpace.LinearRate

@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "theorem_12_4_13_c_of_closed_domain"
+source = "Facchinei–Pang, Theorem 12.4.13(c)"

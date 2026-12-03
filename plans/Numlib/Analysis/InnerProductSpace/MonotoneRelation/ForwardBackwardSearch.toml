@@ -1,0 +1,21 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "modifiedForwardBackwardTrial"
+source = "Facchinei–Pang, Algorithm 12.4.10 and Theorem 12.4.13(a)"
+
+[[node]]
+id = "scaled_displacement_mem_of_resolventRel"
+source = "Facchinei–Pang, Algorithm 12.4.10 and Theorem 12.4.13(a)"
+
+[[node]]
+id = "modifiedForwardBackwardAccepts"
+source = "Facchinei–Pang, Algorithm 12.4.10 and Theorem 12.4.13(a)"
+
+[[node]]
+id = "eventually_modifiedForwardBackwardAccepts"
+source = "Facchinei–Pang, Algorithm 12.4.10 and Theorem 12.4.13(a)"
+
+[[node]]
+id = "existsUnique_modifiedForwardBackwardIndex"
+source = "Facchinei–Pang, Algorithm 12.4.10 and Theorem 12.4.13(a)"

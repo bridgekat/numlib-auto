@@ -1,0 +1,17 @@
+namespace = "Newton"
+
+[[node]]
+id = "UniformNonsingularApproximationOn"
+source = "Facchinei–Pang, Definition 8.1.1 and Theorem 8.1.4"
+
+[[node]]
+id = "UniformNonsingularStrongApproximationOn"
+source = "Facchinei–Pang, Definition 8.1.1 and Theorem 8.1.4"
+
+[[node]]
+id = "UniformNonsingularStrongApproximationOn.uniformNonsingularApproximationOn"
+source = "Facchinei–Pang, Definition 8.1.1 and Theorem 8.1.4"
+
+[[node]]
+id = "UniformNonsingularApproximationOn.uniform_local_inverse"
+source = "Facchinei–Pang, Definition 8.1.1 and Theorem 8.1.4"
