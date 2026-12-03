@@ -10,10 +10,13 @@ import NumlibSurface.FacchineiPang.Chapter09.Section01.Merit
 import NumlibSurface.FacchineiPang.Chapter09.Section01.RayJacobian
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Regularity
 import NumlibSurface.FacchineiPang.Chapter09.Section03.BlockModels
+import NumlibSurface.FacchineiPang.Chapter09.Section03.ChenChenKanzow
 import NumlibSurface.FacchineiPang.Chapter09.Section03.Coercivity
 import NumlibSurface.FacchineiPang.Chapter09.Section03.Counterexample
 import NumlibSurface.FacchineiPang.Chapter09.Section03.Endpoint
 import NumlibSurface.FacchineiPang.Chapter09.Section03.Families
+import NumlibSurface.FacchineiPang.Chapter09.Section03.KanzowKleinmichel
+import NumlibSurface.FacchineiPang.Chapter09.Section03.LuoTseng
 import NumlibSurface.FacchineiPang.Chapter09.Section03.Merit
 import NumlibSurface.FacchineiPang.Chapter09.Section03.Models
 

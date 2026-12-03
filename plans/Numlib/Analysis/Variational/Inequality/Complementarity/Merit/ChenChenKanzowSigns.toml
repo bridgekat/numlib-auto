@@ -1,0 +1,13 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "chenChenKanzow_neg_iff"
+
+[[node]]
+id = "contDiffAt_chenChenKanzow_of_ne_zero"
+
+[[node]]
+id = "hasResidualRowSigns_chenChenKanzow"
+
+[[node]]
+id = "strict_rowSigns_chenChenKanzow"

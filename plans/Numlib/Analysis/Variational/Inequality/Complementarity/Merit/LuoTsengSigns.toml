@@ -1,0 +1,16 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "locallyLipschitz_luoTseng"
+
+[[node]]
+id = "luoTseng_neg_iff"
+
+[[node]]
+id = "contDiffAt_luoTseng"
+
+[[node]]
+id = "hasResidualRowSigns_luoTseng"
+
+[[node]]
+id = "strict_rowSigns_luoTseng"

@@ -1,0 +1,16 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "kanzowKleinmichel_neg_iff"
+
+[[node]]
+id = "contDiffAt_kanzowKleinmichel"
+
+[[node]]
+id = "hasResidualRowSigns_kanzowKleinmichel"
+
+[[node]]
+id = "strict_rowSigns_kanzowKleinmichel"
+
+[[node]]
+id = "kanzowKleinmichel_clarke_bounds"
