@@ -1,0 +1,25 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "proposition_6_1_1"
+source = "Facchinei–Pang, Proposition 6.1.1"
+
+[[node]]
+id = "proposition_6_1_2"
+source = "Facchinei–Pang, Proposition 6.1.2"
+
+[[node]]
+id = "proposition_6_1_2_nonisolated_counterexample"
+source = "Facchinei–Pang, Proposition 6.1.2, counterexample if (d) is read with the preceding isolation requirement"
+
+[[node]]
+id = "proposition_6_1_3"
+source = "Facchinei–Pang, Proposition 6.1.3"
+
+[[node]]
+id = "proposition_6_1_4"
+source = "Facchinei–Pang, Proposition 6.1.4"
+
+[[node]]
+id = "proposition_6_1_5"
+source = "Facchinei–Pang, Proposition 6.1.5"

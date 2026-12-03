@@ -1,0 +1,10 @@
+namespace = "ErrorBound"
+
+[[node]]
+id = "global_of_small_residual_of_convexOn"
+
+[[node]]
+id = "weighted_of_convexOn_of_exists_neg"
+
+[[node]]
+id = "global_of_convexOn_of_exists_neg_of_isBounded"

@@ -7,6 +7,7 @@ import NumlibSurface.FacchineiPang.Chapter02
 import NumlibSurface.FacchineiPang.Chapter03
 import NumlibSurface.FacchineiPang.Chapter04
 import NumlibSurface.FacchineiPang.Chapter05
+import NumlibSurface.FacchineiPang.Chapter06
 import NumlibSurface.FacchineiPang.Chapter07
 
 /-!
@@ -37,7 +38,8 @@ local uniqueness, nondegeneracy, and P properties for Cartesian-product problems
 includes local and piecewise affine
 projection formulas, normal-manifold cells, finite polyhedral subdivisions, and coercivity of
 coherently oriented maps. Section 5.1 covers isolated-solution sensitivity, normal and
-natural indices, and a local error bound. Section 7.2 includes exact and inexact Newton
+natural indices, and a local error bound. Section 6.1 establishes foundational error-bound
+comparisons and global bounds for convex residuals. Section 7.2 includes exact and inexact Newton
 convergence, smooth remainder bounds, and perturbation of Lipschitz homeomorphisms.
 The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`.
 
@@ -111,6 +113,8 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
   Lemma 5.1.7 also makes continuity on the localization explicit, as used in its proof.
 * Proposition 5.1.4 centers the perturbation ball at $F$, as in the printed proof.
   Proposition 5.1.3 and Corollary 5.1.5 make bounded localization explicit.
+* Proposition 6.1.2(d) gives a distance bound near every solution. The interval $[0,1]$
+  with its distance residual shows why the earlier isolated-point definition would be too strong.
 * In Theorem 7.2.5 the Newton trajectory is unique for prescribed models. Two distinct
   model choices can produce different trajectories from the same starting point.
 * Proposition 7.2.9 uses a smaller compact convex neighborhood for its uniform Taylor

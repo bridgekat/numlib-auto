@@ -1,0 +1,25 @@
+namespace = "ErrorBound"
+
+[[node]]
+id = "IsResidual"
+
+[[node]]
+id = "holdsWith"
+
+[[node]]
+id = "relative_of_absolute"
+
+[[node]]
+id = "weighted_of_small_residual"
+
+[[node]]
+id = "compact_of_weighted"
+
+[[node]]
+id = "near_of_compact"
+
+[[node]]
+id = "small_residual_of_near_of_isBounded"
+
+[[node]]
+id = "global_of_small_residual_of_pos_limsup"

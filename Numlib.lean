@@ -100,6 +100,7 @@ import Numlib.Analysis.Convex.Duality.SupportRelint
 import Numlib.Analysis.Convex.Eponyms
 import Numlib.Analysis.Convex.Extremum.Adjoint
 import Numlib.Analysis.Convex.Extremum.ConeDuality
+import Numlib.Analysis.Convex.Extremum.ErrorBound
 import Numlib.Analysis.Convex.Extremum.Fenchel
 import Numlib.Analysis.Convex.Extremum.GradientMinimizers
 import Numlib.Analysis.Convex.Extremum.Lagrangian
@@ -323,6 +324,7 @@ import Numlib.Analysis.Normed.Module.Annihilator.ClosedSum
 import Numlib.Analysis.Normed.Module.BestApprox
 import Numlib.Analysis.Normed.Module.Complemented
 import Numlib.Analysis.Normed.Module.DualSeparable
+import Numlib.Analysis.Normed.Module.ErrorBound
 import Numlib.Analysis.Normed.Module.FiniteCodim
 import Numlib.Analysis.Normed.Module.FiniteDimension
 import Numlib.Analysis.Normed.Module.Homogeneous
