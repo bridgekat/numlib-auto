@@ -1,0 +1,13 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "isBounded_solutions_of_mem_interior_domain_of_isCopositivePlusOn"
+
+[[node]]
+id = "isBounded_union_solutions_of_bounded_fibers_on"
+
+[[node]]
+id = "HasNonzeroNaturalDegree"
+
+[[node]]
+id = "range_eq_domain_of_nonzero_natural_degree"

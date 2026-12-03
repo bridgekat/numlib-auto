@@ -1,0 +1,4 @@
+namespace = "AffineVI"
+
+[[node]]
+id = "exists_nonzero_natural_degree_of_extremePoint"

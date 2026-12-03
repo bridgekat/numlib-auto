@@ -534,12 +534,14 @@ import Numlib.Analysis.Variational.Inequality.AffineConvexity
 import Numlib.Analysis.Variational.Inequality.AffineCopositiveExistence
 import Numlib.Analysis.Variational.Inequality.AffineDegree
 import Numlib.Analysis.Variational.Inequality.AffineDomain
+import Numlib.Analysis.Variational.Inequality.AffineDomainDegree
 import Numlib.Analysis.Variational.Inequality.AffineInterior
 import Numlib.Analysis.Variational.Inequality.AffineKernel
 import Numlib.Analysis.Variational.Inequality.AffinePolyhedral
 import Numlib.Analysis.Variational.Inequality.AffineRecession
 import Numlib.Analysis.Variational.Inequality.AffineResidual
 import Numlib.Analysis.Variational.Inequality.AffineSharp
+import Numlib.Analysis.Variational.Inequality.AffineVertexDegree
 import Numlib.Analysis.Variational.Inequality.Basic
 import Numlib.Analysis.Variational.Inequality.Box
 import Numlib.Analysis.Variational.Inequality.Coercivity
