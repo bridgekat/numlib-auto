@@ -841,6 +841,7 @@ import Numlib.Analysis.Variational.Inequality.Sensitivity.Index
 import Numlib.Analysis.Variational.Inequality.Sensitivity.MonotoneStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NaturalErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NormalStability
+import Numlib.Analysis.Variational.Inequality.Sensitivity.PolyhedralLinearization
 import Numlib.Analysis.Variational.Inequality.Sensitivity.UniformErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.PointwiseStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Polyhedral
@@ -1424,10 +1425,12 @@ import Numlib.Optimization.ModelBased.TrustRegionUpdate
 import Numlib.Optimization.NonlinearConjugateGradient
 import Numlib.Optimization.Optimality.Approximate
 import Numlib.Optimization.Optimality.Clarke
+import Numlib.Optimization.Optimality.ClarkeMax
 import Numlib.Optimization.Optimality.ClarkeMeanValue
 import Numlib.Optimization.Optimality.ClarkeRegular
 import Numlib.Optimization.Optimality.ClarkeSteepest
 import Numlib.Optimization.Optimality.ClarkeSupport
+import Numlib.Optimization.Optimality.ClarkeWeightedTuples
 import Numlib.Optimization.Optimality.ConstrainedMeasure
 import Numlib.Optimization.Optimality.ConvexSet
 import Numlib.Optimization.Optimality.CurveConditions

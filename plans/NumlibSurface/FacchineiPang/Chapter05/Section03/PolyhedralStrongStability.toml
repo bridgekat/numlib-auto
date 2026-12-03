@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "theorem_5_3_17_stability_and_unique"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 5.3.17(a),(b),(e),(f)"

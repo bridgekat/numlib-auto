@@ -1,0 +1,11 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "equationReductionRegion_closed_convex"
+
+[[node]]
+id = "barrierPenalty_lower_of_affineMinorants"
+
+[[node]]
+id = "barrier_minty_bounded"
+source = "Facchinei–Pang, boundedness arguments in Theorems 12.7.19 and 12.7.21"

@@ -1,0 +1,13 @@
+namespace = "Optimization"
+
+[[node]]
+id = "HasRightLineDerivAt.le_clarkeDerivative"
+
+[[node]]
+id = "clarkeWeightedSubgradients"
+
+[[node]]
+id = "clarkeSubgradient_comp_finite_outer"
+
+[[node]]
+id = "clarkeSubgradient_weightedSum"

@@ -1,0 +1,7 @@
+namespace = "ConvexAnalysis.Polyhedral"
+
+[[node]]
+id = "criticalConeAt"
+
+[[node]]
+id = "hasStrongBouligandDerivativeAt_normalMap"

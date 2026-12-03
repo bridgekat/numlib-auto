@@ -1,0 +1,26 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "IsEquationReductionBarrier"
+
+[[node]]
+id = "equationReductionRegion"
+
+[[node]]
+id = "equationReductionBarrierDomain"
+
+[[node]]
+id = "equationReductionBarrierPenalty"
+
+[[node]]
+id = "equationReductionBarrierError"
+
+[[node]]
+id = "algorithm_12_7_20"
+source = "Facchinei–Pang, Algorithm 12.7.20"
+
+[[node]]
+id = "IsEquationReductionBarrier.exists_affineMinorant_smallSlope"
+
+[[node]]
+id = "IsEquationReductionBarrier.exists_affineMinorant_largeSlope"

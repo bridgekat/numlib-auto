@@ -177,6 +177,16 @@ theorem le_clarkeDerivative_of_eventually_base_quotient_ge
     a ≤ clarkeDerivative f x d :=
   le_clarkeDerivative_of_eventually_path_quotient_ge hU hL tendsto_const_nhds ha
 
+/-- Every strict upper bound on the Clarke derivative bounds all sufficiently
+nearby positive secants. -/
+theorem eventually_quotient_lt_of_clarkeDerivative_lt
+    {f : E → ℝ} {x d : E} {U : Set E} {L : ℝ≥0} {b : ℝ}
+    (hU : U ∈ 𝓝 x) (hL : LipschitzOnWith L f U) (hb : clarkeDerivative f x d < b) :
+    ∀ᶠ p : E × ℝ in 𝓝 x ×ˢ 𝓝[>] (0 : ℝ),
+      (f (p.1 + p.2 • d) - f p.1) / p.2 < b :=
+  eventually_lt_of_limsup_lt hb
+    ⟨_, (eventually_abs_clarkeQuotient_le hU hL d).mono fun _ hp => (abs_le.mp hp).2⟩
+
 /-- Let $f : E \to \mathbb{R}$ be $L$-Lipschitz on a neighborhood $U$ of $x$. If
 $f^\circ(x; d) < b$, then
 $$\frac{f(x + t d) - f(x)}{t} < b$$
@@ -189,8 +199,7 @@ theorem eventually_base_quotient_lt_of_clarkeDerivative_lt
     ∀ᶠ t in 𝓝[>] (0 : ℝ), (f (x + t • d) - f x) / t < b := by
   have hpath : Tendsto (fun t : ℝ ↦ (x, t)) (𝓝[>] (0 : ℝ)) (clarkeFilter x) :=
     tendsto_const_nhds.prodMk tendsto_id
-  exact hpath.eventually (eventually_lt_of_limsup_lt hb
-    ⟨_, (eventually_abs_clarkeQuotient_le hU hL d).mono fun _ hp ↦ (abs_le.mp hp).2⟩)
+  exact hpath.eventually (eventually_quotient_lt_of_clarkeDerivative_lt hU hL hb)
 
 /-- The Clarke directional derivative of a constant function is zero: $f^\circ(x; d) = 0$ for all
 $x$ and $d$. -/

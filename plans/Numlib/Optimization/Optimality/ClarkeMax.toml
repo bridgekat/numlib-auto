@@ -1,0 +1,10 @@
+namespace = "Optimization"
+
+[[node]]
+id = "finitePointwiseMax"
+
+[[node]]
+id = "clarkeDerivative_finitePointwiseMax_le"
+
+[[node]]
+id = "clarkeSubgradient_finitePointwiseMax"

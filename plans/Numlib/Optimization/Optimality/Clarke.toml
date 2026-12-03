@@ -61,3 +61,6 @@ source = "Conn–Gould–Toint, Theorem 3.2.15"
 
 [[node]]
 id = "clarkeDerivative_le_of_eventually_quotient_le"
+
+[[node]]
+id = "eventually_quotient_lt_of_clarkeDerivative_lt"

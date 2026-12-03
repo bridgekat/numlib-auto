@@ -20,6 +20,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section03.LCPStabilityExample
 import NumlibSurface.FacchineiPang.Chapter05.Section03.NormalEquationStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.NormalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.PointwiseStability
+import NumlibSurface.FacchineiPang.Chapter05.Section03.PolyhedralStrongStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.PseudomonotoneStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.StrongStability
 import NumlibSurface.FacchineiPang.Chapter05.Section05.CoerciveStability
