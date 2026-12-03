@@ -28,6 +28,7 @@ import Numlib.Analysis.Analytic.PolyhedralDistanceComparison
 import Numlib.Analysis.Analytic.PolyhedralSemianalytic
 import Numlib.Analysis.Analytic.PolynomialSlopeBlowup
 import Numlib.Analysis.Analytic.PowerComparison
+import Numlib.Analysis.Analytic.QuadraticCurveArcs
 import Numlib.Analysis.Analytic.RadialFactor
 import Numlib.Analysis.Analytic.RepeatedSlopeSelection
 import Numlib.Analysis.Analytic.SemianalyticArcs

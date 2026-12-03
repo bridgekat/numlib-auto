@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "lemma_5_3_12_of_projectionSBCQ_of_copositive_multipliers"
+source = "Facchinei–Pang, Lemma 5.3.12"
+
+[[node]]
+id = "lemma_5_3_13_b_iff_c_of_projectionSBCQ_of_singleton_multipliers"
+source = "Facchinei–Pang, Lemma 5.3.13(b,c)"
+
+[[node]]
+id = "theorem_5_3_14_stable_of_projectionSBCQ_of_all_multipliers"
+source = "Facchinei–Pang, Theorem 5.3.14(d,e)"
+
+[[node]]
+id = "lemma_5_3_12_of_projectionSBCQ_of_compact_extreme_multipliers"
+source = "Facchinei–Pang, Lemma 5.3.12"
+
+[[node]]
+id = "lemma_5_3_13_b_iff_c_of_projectionSBCQ_of_compact_singleton_extreme_multipliers"
+source = "Facchinei–Pang, Lemma 5.3.13(b,c)"

@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "IsParametricDirectionalKKT"
+source = "Facchinei–Pang, Theorem 5.4.15(b), the directional KKT system"
+
+[[node]]
+id = "theorem_5_4_15_b"
+source = "Facchinei–Pang, Theorem 5.4.15(b)"

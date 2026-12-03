@@ -16,8 +16,10 @@ import NumlibSurface.FacchineiPang.Chapter05.Section02.RootBounds
 import NumlibSurface.FacchineiPang.Chapter05.Section02.StableComplementarityExample
 import NumlibSurface.FacchineiPang.Chapter05.Section02.StrongBouligandStability
 import NumlibSurface.FacchineiPang.Chapter05.Section02.VerticalStability
+import NumlibSurface.FacchineiPang.Chapter05.Section03.CRCQExtremeStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.DirectionalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.ExtremeCriticalCounterexample
+import NumlibSurface.FacchineiPang.Chapter05.Section03.FinitelyRepresentedStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.FixedCRCQStabilityCounterexample
 import NumlibSurface.FacchineiPang.Chapter05.Section03.FixedInequalityDirectionalStability
 import NumlibSurface.FacchineiPang.Chapter05.Section03.KktAffineSolvability
@@ -70,6 +72,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section04.MultiplierStability
 import NumlibSurface.FacchineiPang.Chapter05.Section04.NondegenerateParametricKKT
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricAVI
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricKKTBranch
+import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricKKTDerivative
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricPiecewiseInverse
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ParametricSCOC
 import NumlibSurface.FacchineiPang.Chapter05.Section04.SCOCNormalMap

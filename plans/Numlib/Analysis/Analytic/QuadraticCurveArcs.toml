@@ -1,0 +1,11 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_finite_local_parameter_cover"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_square_analytic_curve"
+source = "Facchinei–Pang, Volume I, §6.6 property (p6), printed pp. 597–598 (PDF pp. 628–629)"
+
+[[node]]
+id = "IsSemianalytic.hasAnalyticArcWithinAt_of_monic_quadratic_analytic_curve"

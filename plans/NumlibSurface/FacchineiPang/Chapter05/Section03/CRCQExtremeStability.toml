@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "lemma_5_3_13_b_iff_c_of_mfcq_crcq"
+source = "Facchinei–Pang, Lemma 5.3.13(b,c), inequality-constrained CRCQ case with MFCQ"
