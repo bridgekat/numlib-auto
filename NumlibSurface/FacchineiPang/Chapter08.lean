@@ -8,6 +8,7 @@ import NumlibSurface.FacchineiPang.Chapter08.Section01.PointwiseCounterexample
 import NumlibSurface.FacchineiPang.Chapter08.Section01.UniformApproximation
 import NumlibSurface.FacchineiPang.Chapter08.Section02
 import NumlibSurface.FacchineiPang.Chapter08.Section03
+import NumlibSurface.FacchineiPang.Chapter08.Section03.QuadraticDirections
 
 /-!
 # Chapter 8. Global methods for nonsmooth equations

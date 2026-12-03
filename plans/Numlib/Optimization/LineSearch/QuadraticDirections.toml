@@ -1,0 +1,25 @@
+namespace = "Optimization.LineSearch"
+
+[[node]]
+id = "directionalQuadratic"
+source = "Facchinei–Pang, Proposition 8.3.4 and Lemma 8.3.5"
+
+[[node]]
+id = "DirectionalQuadraticMinimizer"
+source = "Facchinei–Pang, Proposition 8.3.4 and Lemma 8.3.5"
+
+[[node]]
+id = "DirectionalQuadraticMinimizer.norm_le"
+source = "Facchinei–Pang, Proposition 8.3.4 and Lemma 8.3.5"
+
+[[node]]
+id = "exists_directionalQuadraticMinimizer"
+source = "Facchinei–Pang, Proposition 8.3.4 and Lemma 8.3.5"
+
+[[node]]
+id = "DirectionalQuadraticMinimizer.value_nonpos_and_eq_zero_iff"
+source = "Facchinei–Pang, Proposition 8.3.4 and Lemma 8.3.5"
+
+[[node]]
+id = "exists_uniform_lipschitzWith_bouligand_of_tendsto"
+source = "Facchinei–Pang, Proposition 8.3.4 and Lemma 8.3.5"

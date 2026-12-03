@@ -11,3 +11,9 @@ id = "positiveTarget"
 
 [[node]]
 id = "IsEquiMonotoneOn.isProperOver_of_isOpenMap"
+[[node]]
+id = "IsFreeBlockCoerciveOver"
+[[node]]
+id = "IsFreeBlockCoerciveOn.isFreeBlockCoerciveOver"
+[[node]]
+id = "IsEquiMonotoneOn.isProperOver_of_isFreeBlockCoerciveOver"

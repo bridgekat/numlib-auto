@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter08"
+
+[[node]]
+id = "objective_8_3_9"
+source = "Facchinei–Pang, Equation (8.3.9), Proposition 8.3.4 and Lemma 8.3.5"
+
+[[node]]
+id = "subproblem_8_3_9"
+source = "Facchinei–Pang, Equation (8.3.9), Proposition 8.3.4 and Lemma 8.3.5"
+
+[[node]]
+id = "proposition_8_3_4"
+source = "Facchinei–Pang, Equation (8.3.9), Proposition 8.3.4 and Lemma 8.3.5"
+
+[[node]]
+id = "lemma_8_3_5"
+source = "Facchinei–Pang, Equation (8.3.9), Proposition 8.3.4 and Lemma 8.3.5"

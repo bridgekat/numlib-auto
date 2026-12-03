@@ -14,11 +14,17 @@ import NumlibSurface.FacchineiPang.Chapter11.Section04.KKTCoercivity
 import NumlibSurface.FacchineiPang.Chapter11.Section04.KKTExistence
 import NumlibSurface.FacchineiPang.Chapter11.Section04.KKTGraph
 import NumlibSurface.FacchineiPang.Chapter11.Section04.MatrixConditions
+import NumlibSurface.FacchineiPang.Chapter11.Section04.MixedExistence
 import NumlibSurface.FacchineiPang.Chapter11.Section04.Monotone
 import NumlibSurface.FacchineiPang.Chapter11.Section04.MonotoneExample
 import NumlibSurface.FacchineiPang.Chapter11.Section04.MonotoneExistence
+import NumlibSurface.FacchineiPang.Chapter11.Section04.VerticalExistence
+import NumlibSurface.FacchineiPang.Chapter11.Section05.AffineLimits
 import NumlibSurface.FacchineiPang.Chapter11.Section05.Endpoint
 import NumlibSurface.FacchineiPang.Chapter11.Section05.KKTBlocks
+import NumlibSurface.FacchineiPang.Chapter11.Section05.KKTBounds
+import NumlibSurface.FacchineiPang.Chapter11.Section05.PositiveDefiniteness
+import NumlibSurface.FacchineiPang.Chapter11.Section05.PositiveDefinitenessCounterexample
 import NumlibSurface.FacchineiPang.Chapter11.Section08.Consistency
 import NumlibSurface.FacchineiPang.Chapter11.Section08.Plus
 import NumlibSurface.FacchineiPang.Chapter11.Section08.PlusExamples

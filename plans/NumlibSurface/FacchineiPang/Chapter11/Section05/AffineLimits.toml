@@ -1,0 +1,7 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "theorem_11_5_2_c_exists_of_affine_of_tendsto"
+source = "Facchinei–Pang, Theorem 11.5.2(c), affine existence implication"
+[[node]]
+id = "proposition_11_5_3_a_oneSided"
+source = "Facchinei–Pang, Proposition 11.5.3(a), one-sided level-set conclusion in the following paragraph"

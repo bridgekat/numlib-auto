@@ -51,19 +51,17 @@ private theorem convexOrthant_monotone : Convex ℝ (nonnegOrthant ι) := by
 private theorem positiveOrthant_nonempty_monotone : (interior (nonnegOrthant ι)).Nonempty :=
   ⟨WithLp.toLp 2 fun _ => 1, mem_interior_nonnegOrthant_iff.mpr fun _ => one_pos⟩
 
-/-- Theorem 11.4.16 of [facchinei2003finite] under the explicit openness
-hypothesis. The relative target is attained on the nonnegative domain
-and the positive restriction is a homeomorphism. -/
-theorem theorem_11_4_16_of_isOpenMap {H : E → W}
-    (hH : ContinuousOn H D) (hm : IsEquiMonotoneOn H (nonnegPairs ι))
-    (hi : IsFreeBlockInjectiveOn H (positivePairs ι))
-    (hc : IsFreeBlockCoerciveOn H (nonnegPairs ι))
-    (ho : IsOpenMap (Set.domRestrict P (interiorMap H))) :
+omit [FiniteDimensional ℝ Z] in
+/-- The relative existence conclusion of Theorem 11.4.16 of [facchinei2003finite]
+from continuity, injectivity, openness, and properness directly. -/
+theorem theorem_11_4_16_of_isProperOver {H : E → W}
+    (hH : ContinuousOn H D) (hinj : InjOn (interiorMap H) P)
+    (ho : IsOpenMap (Set.domRestrict P (interiorMap H)))
+    (hprop : IsProperOver (Set.domRestrict D (interiorMap H)) (relativeTarget H)) :
     (∃ e : ↥P ≃ₜ ↥(positiveTarget H), ∀ p : ↥P, (e p).1 = interiorMap H p.1) ∧
       relativeTarget H ⊆ interiorMap H '' D ∧
       (0 ∈ positiveFieldRange H → ∀ a ∈ nonnegOrthant ι,
         ∃ p ∈ D, coordProduct p.1 p.2.1 = a ∧ H p = 0) := by
-  obtain ⟨hinj, hprop⟩ := lemma_11_4_14_of_isOpenMap hH hm hi hc ho
   let G := Set.domRestrict D (interiorMap H)
   let M : Set D := Subtype.val ⁻¹' P
   let N := positiveTarget H
@@ -136,5 +134,20 @@ theorem theorem_11_4_16_of_isOpenMap {H : E → W}
   refine ⟨⟨hfHomeo.homeomorph f, fun _ => rfl⟩, hrange, fun hzero a ha => ?_⟩
   obtain ⟨p, hp, he⟩ := hrange (show (a, 0) ∈ relativeTarget H from ⟨ha, hzero⟩)
   exact ⟨p, hp, congrArg Prod.fst he, congrArg Prod.snd he⟩
+
+/-- Theorem 11.4.16 of [facchinei2003finite] under the explicit openness
+hypothesis. The relative target is attained on the nonnegative domain
+and the positive restriction is a homeomorphism. -/
+theorem theorem_11_4_16_of_isOpenMap {H : E → W}
+    (hH : ContinuousOn H D) (hm : IsEquiMonotoneOn H (nonnegPairs ι))
+    (hi : IsFreeBlockInjectiveOn H (positivePairs ι))
+    (hc : IsFreeBlockCoerciveOn H (nonnegPairs ι))
+    (ho : IsOpenMap (Set.domRestrict P (interiorMap H))) :
+    (∃ e : ↥P ≃ₜ ↥(positiveTarget H), ∀ p : ↥P, (e p).1 = interiorMap H p.1) ∧
+      relativeTarget H ⊆ interiorMap H '' D ∧
+      (0 ∈ positiveFieldRange H → ∀ a ∈ nonnegOrthant ι,
+        ∃ p ∈ D, coordProduct p.1 p.2.1 = a ∧ H p = 0) := by
+  obtain ⟨hinj, hprop⟩ := lemma_11_4_14_of_isOpenMap hH hm hi hc ho
+  exact theorem_11_4_16_of_isProperOver hH hinj ho hprop
 
 end FacchineiPang.Chapter11

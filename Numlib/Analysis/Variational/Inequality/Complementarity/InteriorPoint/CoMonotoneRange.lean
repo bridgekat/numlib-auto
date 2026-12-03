@@ -61,10 +61,11 @@ private theorem weighted_comparisons {H h : E → W} {c : W × W → ℝ}
 
 set_option maxHeartbeats 500000 in
 -- The segment calculation elaborates nested product norms and scalar actions.
-/-- A co-monotone field with free-block coercivity has a convex positive
-field range whenever the positive interior-point restriction is open. -/
-theorem IsCoMonotoneOn.convex_positiveFieldRange_of_isOpenMap {H : E → W}
-    (hm : IsCoMonotoneOn H (nonnegPairs ι)) (hc : IsFreeBlockCoerciveOn H (nonnegPairs ι))
+/-- Compact free-block bounds over the convex hull of the positive field
+range suffice for convexity of that range when the positive restriction is open. -/
+theorem IsCoMonotoneOn.convex_positiveFieldRange_of_isFreeBlockCoerciveOver {H : E → W}
+    (hm : IsCoMonotoneOn H (nonnegPairs ι))
+    (hc : IsFreeBlockCoerciveOver H (convexHull ℝ (positiveFieldRange H)))
     (hH : ContinuousOn H D) (ho : IsOpenMap (Set.domRestrict P (interiorMap H))) :
     Convex ℝ (positiveFieldRange H) := by
   obtain ⟨h, c, _, hcc, _, hmono⟩ := hm
@@ -112,11 +113,19 @@ theorem IsCoMonotoneOn.convex_positiveFieldRange_of_isOpenMap {H : E → W}
       · exact add_pos_of_nonneg_of_pos (mul_nonneg hs haI.le)
           (mul_pos (by linarith only [not_lt.mp hs', hst]) hbI)
     have hAB : IsBounded A := by
-      apply (hc (max B M)).subset
+      have hKS : Set.image Prod.snd I ⊆ convexHull ℝ (positiveFieldRange H) := by
+        rintro _ ⟨q, hq, rfl⟩
+        obtain ⟨s, t, hs, ht, hst, rfl⟩ := hq
+        have haH : H a ∈ positiveFieldRange H := ⟨a, ha, rfl⟩
+        have hbH : H b ∈ positiveFieldRange H := ⟨b, hb, rfl⟩
+        exact (convex_convexHull ℝ (positiveFieldRange H))
+          (subset_convexHull ℝ _ haH) (subset_convexHull ℝ _ hbH) hs ht hst
+      apply (hc _ (hI.image continuous_snd) hKS B).subset
       rintro p ⟨hp, hI⟩
       have hMp : ‖G p‖ ≤ M := hM _ hI
       have hCap : |c (H p, H a)| ≤ Ca := hCa _ ⟨G p, hI, rfl⟩
       have hCbp : |c (H p, H b)| ≤ Cb := hCb _ ⟨G p, hI, rfl⟩
+      have htarget : H p ∈ Set.image Prod.snd I := ⟨G p, hI, rfl⟩
       obtain ⟨s, t, hs, ht, hst, he⟩ := hI
       have hs' : s ≤ 1 := by linarith only [hst, ht]
       have ht' : t ≤ 1 := by linarith only [hst, hs]
@@ -156,8 +165,7 @@ theorem IsCoMonotoneOn.convex_positiveFieldRange_of_isOpenMap {H : E → W}
           simp only [mul_neg, abs_neg] at h3 h4 h5
           dsimp [R]
           linarith only [hw, hpp, h1, h2, h3, h4, h5, hCap, hCbp]
-      exact ⟨hpPair, hxy.trans (le_max_left _ _), (le_max_right _ _ : ‖H p‖ ≤ ‖G p‖).trans
-        (hMp.trans (le_max_right _ _))⟩
+      exact ⟨hpPair, hxy, htarget⟩
     have hAcl : IsClosed A := by
       have heA : Set.image (Subtype.val : D → E) (Set.domRestrict D G ⁻¹' I) = A := by
         ext p
@@ -201,5 +209,13 @@ theorem IsCoMonotoneOn.convex_positiveFieldRange_of_isOpenMap {H : E → W}
     rfl
   rw [← hproj]
   exact hconv.linear_image L
+
+/-- A co-monotone field with free-block coercivity has a convex positive
+field range whenever the positive interior-point restriction is open. -/
+theorem IsCoMonotoneOn.convex_positiveFieldRange_of_isOpenMap {H : E → W}
+    (hm : IsCoMonotoneOn H (nonnegPairs ι)) (hc : IsFreeBlockCoerciveOn H (nonnegPairs ι))
+    (hH : ContinuousOn H D) (ho : IsOpenMap (Set.domRestrict P (interiorMap H))) :
+    Convex ℝ (positiveFieldRange H) :=
+  hm.convex_positiveFieldRange_of_isFreeBlockCoerciveOver hc.isFreeBlockCoerciveOver hH ho
 
 end Complementarity.InteriorPoint

@@ -1,0 +1,4 @@
+namespace = "Constrained"
+
+[[node]]
+id = "projectionNewtonOperators_eq_singleton_of_strictMultiplier"

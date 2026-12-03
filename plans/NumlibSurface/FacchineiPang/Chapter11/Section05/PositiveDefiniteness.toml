@@ -1,0 +1,14 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "kktInequalityJacobian"
+[[node]]
+id = "affineConstraintPolyhedron"
+[[node]]
+id = "proposition_11_5_9_a"
+source = "Facchinei–Pang, Proposition 11.5.9(a)"
+[[node]]
+id = "proposition_11_5_9_b_of_nonempty"
+source = "Facchinei–Pang, Proposition 11.5.9(b), with nonemptiness"
+[[node]]
+id = "proposition_11_5_9_c"
+source = "Facchinei–Pang, Proposition 11.5.9(c)"

@@ -1,3 +1,5 @@
 namespace = "Complementarity.InteriorPoint"
 [[node]]
 id = "IsCoMonotoneOn.convex_positiveFieldRange_of_isOpenMap"
+[[node]]
+id = "IsCoMonotoneOn.convex_positiveFieldRange_of_isFreeBlockCoerciveOver"

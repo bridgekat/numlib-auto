@@ -1,0 +1,4 @@
+namespace = "DGap"
+
+[[node]]
+id = "gradientNewtonModels_eq_singleton_of_strictMultiplier"

@@ -42,6 +42,21 @@ variable [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
   [NormedAddCommGroup W]
 
 omit [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] in
+/-- Free-block boundedness over compact subsets of the specified field target. -/
+def IsFreeBlockCoerciveOver (H : E → W) (S : Set W) : Prop :=
+  ∀ (K : Set W), IsCompact K → K ⊆ S → ∀ R : ℝ,
+    IsBounded {p ∈ pairDomain (nonnegPairs ι) | ‖(p.1, p.2.1)‖ ≤ R ∧ H p ∈ K}
+
+omit [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] in
+/-- Free-block coercivity supplies the local bounds over every field target. -/
+theorem IsFreeBlockCoerciveOn.isFreeBlockCoerciveOver {H : E → W} {S : Set W}
+    (h : IsFreeBlockCoerciveOn H (nonnegPairs ι)) : IsFreeBlockCoerciveOver H S := by
+  intro K hK _ R
+  obtain ⟨M, hM⟩ := hK.isBounded.exists_norm_le
+  exact (h (max R M)).subset fun p hp =>
+    ⟨hp.1, hp.2.1.trans (le_max_left _ _), (hM _ hp.2.2).trans (le_max_right _ _)⟩
+
+omit [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] in
 private theorem norm_pair_le_of_comparison {H : E → W} {p a : E} {δ M L : ℝ}
     (hm : IsEquiMonotoneOn H (nonnegPairs ι))
     (hp : p ∈ D) (ha : a ∈ D) (he : H p = H a)
@@ -101,12 +116,11 @@ private theorem exists_positive_comparisons {H : E → W}
     dsimp [δ] at hyi ⊢
     linarith only [hyi, (hlow i).2]
 
-/-- An equi-monotone field with free-block coercivity and an open
-positive restriction makes the interior-point map proper over the
-relative target. -/
-theorem IsEquiMonotoneOn.isProperOver_of_isOpenMap {H : E → W}
+/-- Compact free-block bounds over the positive field range suffice for
+relative properness of an equi-monotone field with an open positive restriction. -/
+theorem IsEquiMonotoneOn.isProperOver_of_isFreeBlockCoerciveOver {H : E → W}
     (hm : IsEquiMonotoneOn H (nonnegPairs ι))
-    (hz : IsFreeBlockCoerciveOn H (nonnegPairs ι)) (hH : ContinuousOn H D)
+    (hz : IsFreeBlockCoerciveOver H (positiveFieldRange H)) (hH : ContinuousOn H D)
     (ho : IsOpenMap ((interior D).domRestrict H)) :
     IsProperOver ((domain ι Z).domRestrict (interiorMap H)) (relativeTarget H) := by
   intro K hKsub hK
@@ -139,17 +153,28 @@ theorem IsEquiMonotoneOn.isProperOver_of_isOpenMap {H : E → W}
     obtain ⟨r, hr, hrH, hrL, hx, hy⟩ := hcompare _ hk
     exact norm_pair_le_of_comparison hm (hpD _) hr hrH.symm hδ hx hy hrL
       (hM _ (hpK _))
-  obtain ⟨C, hC⟩ := (hz (max B M)).exists_norm_le
+  have hKS : Set.image Prod.snd K ⊆ positiveFieldRange H := by
+    rintro _ ⟨q, hq, rfl⟩
+    exact (hKsub hq).2
+  obtain ⟨C, hC⟩ := (hz _ (hK.image continuous_snd) hKS B).exists_norm_le
   have hevent : ∀ᶠ k in atTop, ‖p (φ k)‖ ≤ C := hxy.mono fun k hk =>
-    hC _ ⟨⟨(hpD _).1, (hpD _).2.1⟩, hk.trans (le_max_left _ _),
-      ((le_max_right ‖(interiorMap H (p (φ k))).1‖ ‖H (p (φ k))‖).trans
-        (hM _ (hpK _))).trans (le_max_right _ _)⟩
+    hC _ ⟨⟨(hpD _).1, (hpD _).2.1⟩, hk, ⟨_, hpK _, rfl⟩⟩
   have hnorm : Tendsto (fun k => ‖p k‖) atTop atTop :=
     tendsto_atTop_mono (fun k => (hpn k).le) tendsto_natCast_atTop_atTop
   have hlarge := (hnorm.comp hφ.tendsto_atTop).eventually_ge_atTop (C + 1)
   obtain ⟨k, hkc, hkl⟩ := (hevent.and hlarge).exists
   change C + 1 ≤ ‖p (φ k)‖ at hkl
   linarith only [hkc, hkl]
+
+/-- An equi-monotone field with free-block coercivity and an open
+positive restriction makes the interior-point map proper over the
+relative target. -/
+theorem IsEquiMonotoneOn.isProperOver_of_isOpenMap {H : E → W}
+    (hm : IsEquiMonotoneOn H (nonnegPairs ι))
+    (hz : IsFreeBlockCoerciveOn H (nonnegPairs ι)) (hH : ContinuousOn H D)
+    (ho : IsOpenMap ((interior D).domRestrict H)) :
+    IsProperOver ((domain ι Z).domRestrict (interiorMap H)) (relativeTarget H) :=
+  hm.isProperOver_of_isFreeBlockCoerciveOver hz.isFreeBlockCoerciveOver hH ho
 
 end Properness
 

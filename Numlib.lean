@@ -338,6 +338,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.ParametricLocal
 import Numlib.Analysis.InnerProductSpace.Projection.Polyhedral
 import Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles
 import Numlib.Analysis.InnerProductSpace.Projection.SchurModel
+import Numlib.Analysis.InnerProductSpace.Projection.StrictMultipliers
 import Numlib.Analysis.InnerProductSpace.Semidefinite
 import Numlib.Analysis.InnerProductSpace.Spectrum
 import Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral
@@ -644,6 +645,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTB
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTCoercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTExistence
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTGraph
+import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.MixedRelativeBounds
 import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinRows
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinSelection
@@ -702,6 +704,8 @@ import Numlib.Analysis.Variational.Inequality.Gap.Linearized
 import Numlib.Analysis.Variational.Inequality.Gap.LinearizedContinuity
 import Numlib.Analysis.Variational.Inequality.Gap.Regularized
 import Numlib.Analysis.Variational.Inequality.Gap.Stationarity
+import Numlib.Analysis.Variational.Inequality.Gap.StrictNewtonPositivity
+import Numlib.Analysis.Variational.Inequality.Gap.TangentNewtonPositivity
 import Numlib.Analysis.Variational.Inequality.Generalized
 import Numlib.Analysis.Variational.Inequality.IsolatingHomotopy
 import Numlib.Analysis.Variational.Inequality.Isolation
@@ -1274,6 +1278,7 @@ import Numlib.Optimization.InteriorPoint.Potential
 import Numlib.Optimization.LineSearch
 import Numlib.Optimization.LineSearch.Backtracking
 import Numlib.Optimization.LineSearch.Dini
+import Numlib.Optimization.LineSearch.QuadraticDirections
 import Numlib.Optimization.LineSearch.SmoothArmijo
 import Numlib.Optimization.LogBarrier
 import Numlib.Optimization.ModelBased.AdaptiveRegularizationRun

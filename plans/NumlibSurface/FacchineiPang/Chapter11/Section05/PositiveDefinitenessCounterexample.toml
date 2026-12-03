@@ -1,0 +1,4 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "counterexample_11_5_9_b_empty_feasible"
+source = "Facchinei–Pang, Proposition 11.5.9(b), counterexample without nonemptiness"

@@ -1,0 +1,7 @@
+namespace = "DGap"
+
+[[node]]
+id = "IsTangentProjectionModel"
+
+[[node]]
+id = "sub_regularizedGradientNewtonModel_isSymmetricCoercive_of_tangent"

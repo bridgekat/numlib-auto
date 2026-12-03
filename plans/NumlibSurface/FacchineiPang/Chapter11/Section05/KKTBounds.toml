@@ -1,0 +1,7 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "theorem_11_5_11_c_of_bounded_residual"
+source = "Facchinei–Pang, Theorem 11.5.11(c), bounded-output implication"
+[[node]]
+id = "theorem_11_5_12_bounded_levels"
+source = "Facchinei–Pang, Theorem 11.5.12, bounded-output implication"
