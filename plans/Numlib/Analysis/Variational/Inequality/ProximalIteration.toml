@@ -2,8 +2,6 @@ namespace = "ConvexAnalysis"
 
 [[node]]
 id = "IsInexactProximalIteration.tendsto_solution"
-plan = "Identify solutions with zeros of the maximal monotone field-plus-normal relation."
 
 [[node]]
 id = "IsInexactProximalIteration.exists_solution_of_isBounded_range"
-plan = "Truncate beyond the bounded trajectory and resolvent points. Solve the compact VI and localize the limit."

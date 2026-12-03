@@ -2,12 +2,9 @@ namespace = ""
 
 [[node]]
 id = "exists_regularizationTrajectory_of_monotone"
-plan = "A positive multiple of a strongly monotone map added to a monotone map is strongly monotone. Use the existing power-monotone VI existence theorem and select the unique solution for each positive parameter."
 
 [[node]]
 id = "IsVariationalInequalityRegularizationTrajectory.convergence_iff_of_monotone"
-plan = "Comparing a perturbed solution x with an original solution a gives nonnegative inner G(x) against a-x. Strong monotonicity yields the uniform bound dist(x,a) ≤ ‖G(a)‖/c. Every cluster point solves both the original VI and the selection VI for G on the original solution set. The latter VI has a unique solution on the nonempty closed convex solution set, which forces convergence. Existence of a limit implies eventual boundedness; eventual boundedness yields an original solution by compactness."
 
 [[node]]
 id = "isVariationalInequalitySolution_id_iff_isLeastNorm"
-plan = "Use the normal inequality characterization of the best approximation to zero on a closed convex set."

@@ -3,4 +3,3 @@ namespace = "FacchineiPang.Chapter12"
 [[node]]
 id = "not_isBounded_inexactTikhonovRun_onK_counterexample"
 source = "Facchinei–Pang, correction to Theorem 12.2.10"
-plan = "Use the line y=0 and polynomial field (x-x²y,0). Choose trial point (n+1,1/(n+1)). The field vanishes at those points and its restriction to the feasible line is the identity. For the step to n+2 choose regularization parameter (n+2)^(-2), giving both residual coordinates 1/(n+2)."

@@ -2,20 +2,15 @@ namespace = "ProductVI"
 
 [[node]]
 id = "IsPZeroOn.exists_tikhonovTrajectory"
-plan = "Choose each unique solution from ProductVI.IsPZeroOn.existsUnique_solution_regularization."
 
 [[node]]
 id = "IsPZeroOn.isBounded_tikhonovTrajectory_image_Ici"
-plan = "Anchor the bounded weak radial sublevel for F+δ id at the blockwise projection of zero. The projection inequalities make the added (t−δ) id radial pairing nonnegative in every block, so every solution at t≥δ lies in the same bounded sublevel."
 
 [[node]]
 id = "IsPZeroOn.continuousOn_tikhonovTrajectory"
-plan = "Bound the trajectory on a neighborhood of each positive parameter by the previous result, then use closedness of the solution graph and uniqueness."
 
 [[node]]
 id = "IsPStarOnWith.isBoundedAtZero_tikhonovTrajectory_iff"
-plan = "Using the block VIs at a solution a and a perturbed solution x, bound each block pairing above by minus the regularizing term; bound its positive part by a fixed multiple of ‖a_i‖². Sum via P* and Cauchy–Schwarz to get a uniform norm bound. The reverse uses compactness and graph closure."
 
 [[node]]
 id = "IsPZeroOn.isBoundedAtZero_tikhonovTrajectory_of_isBounded"
-plan = "The anchored radial homotopy is P before its terminal parameter, so on a bounded neighborhood of all original solutions it excludes frontier solutions throughout. Apply existing localized field perturbation existence and uniqueness of each positively regularized solution."

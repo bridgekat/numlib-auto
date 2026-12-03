@@ -2,8 +2,6 @@ namespace = "ConvexAnalysis"
 
 [[node]]
 id = "IsInexactProximalIteration"
-plan = "Record the exact resolvent values, errors and relaxed steps."
 
 [[node]]
 id = "IsInexactProximalIteration.tendsto_mem_zero"
-plan = "Apply summable-error Fejér estimates and pass subsequential limits to the closed graph."
