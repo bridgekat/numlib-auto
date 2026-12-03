@@ -1,4 +1,10 @@
 namespace = "ProductVI"
 
 [[node]]
+id = "IsPZeroOn.isPOn_radialHomotopy"
+
+[[node]]
+id = "IsPZeroOn.exists_solution_add_const_in_closure"
+
+[[node]]
 id = "IsPZeroOn.exists_solution_add_const_of_isCompact"

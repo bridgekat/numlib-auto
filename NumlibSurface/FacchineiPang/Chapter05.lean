@@ -13,6 +13,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section05.CoerciveStability
 import NumlibSurface.FacchineiPang.Chapter05.Section05.DegreeStability
 import NumlibSurface.FacchineiPang.Chapter05.Section05.PerturbationExistence
 import NumlibSurface.FacchineiPang.Chapter05.Section05.Polyhedral
+import NumlibSurface.FacchineiPang.Chapter05.Section05.ProductStability
 import NumlibSurface.FacchineiPang.Chapter05.Section05.Semistability
 import NumlibSurface.FacchineiPang.Chapter05.Section05.SolutionBoundedness
 import NumlibSurface.FacchineiPang.Chapter05.Section05.StabilityCounterexample

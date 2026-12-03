@@ -605,10 +605,12 @@ import Numlib.Analysis.Variational.Inequality.Product.ConeExistence
 import Numlib.Analysis.Variational.Inequality.Product.ConeIndex
 import Numlib.Analysis.Variational.Inequality.Product.Coercivity
 import Numlib.Analysis.Variational.Inequality.Product.Connectedness
+import Numlib.Analysis.Variational.Inequality.Product.DegreeStability
 import Numlib.Analysis.Variational.Inequality.Product.Derivative
 import Numlib.Analysis.Variational.Inequality.Product.LocalShiftExistence
 import Numlib.Analysis.Variational.Inequality.Product.NaturalMap
 import Numlib.Analysis.Variational.Inequality.Product.PFunctions
+import Numlib.Analysis.Variational.Inequality.Product.PerturbationNecessity
 import Numlib.Analysis.Variational.Inequality.Product.Regularization
 import Numlib.Analysis.Variational.Inequality.Product.Semicopositive
 import Numlib.Analysis.Variational.Inequality.Product.StrictFeasibility
@@ -622,6 +624,7 @@ import Numlib.Analysis.Variational.Inequality.Sensitivity.CoerciveStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.DegreeStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.ExistenceStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Index
+import Numlib.Analysis.Variational.Inequality.Sensitivity.MonotoneStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NaturalErrorBound
 import Numlib.Analysis.Variational.Inequality.Sensitivity.PointwiseStability
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Polyhedral
