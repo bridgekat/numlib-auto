@@ -136,6 +136,17 @@ theorem abs_clarkeDerivative_le {f : E → ℝ} {x : E} {U : Set E} {L : ℝ≥0
   obtain ⟨p, hp, hp'⟩ := (hlow.and ha').exists
   exact hp.trans hp'
 
+/-- A uniform upper bound on nearby secants bounds the Clarke directional derivative. -/
+theorem clarkeDerivative_le_of_eventually_quotient_le
+    {f : E → ℝ} {x d : E} {U : Set E} {L : ℝ≥0} {b : ℝ}
+    (hU : U ∈ 𝓝 x) (hL : LipschitzOnWith L f U)
+    (hb : ∀ᶠ p : E × ℝ in 𝓝 x ×ˢ 𝓝[>] (0 : ℝ),
+      (f (p.1 + p.2 • d) - f p.1) / p.2 ≤ b) :
+    clarkeDerivative f x d ≤ b := by
+  have hl : (clarkeFilter x).IsBoundedUnder (· ≥ ·) (clarkeQuotient f d) :=
+    ⟨_, (eventually_abs_clarkeQuotient_le hU hL d).mono fun _ hp => (abs_le.mp hp).1⟩
+  exact limsup_le_of_le hl.isCoboundedUnder_le hb
+
 /-- Let $f : E \to \mathbb{R}$ be $L$-Lipschitz on a neighborhood $U$ of $x$, and let
 $y : (0, \infty) \to E$ be a path with $y(t) \to x$ as $t \to 0^+$. If
 $$a \le \frac{f(y(t) + t d) - f(y(t))}{t}$$

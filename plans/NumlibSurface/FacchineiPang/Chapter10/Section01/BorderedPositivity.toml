@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "proposition_10_1_7"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Proposition 10.1.7"

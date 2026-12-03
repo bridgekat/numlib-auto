@@ -1,0 +1,30 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "HasFixedVISBCQAt"
+source = "Facchinei–Pang, Section 3.2, sequentially bounded constraint qualification"
+
+[[node]]
+id = "parabolicEpigraph_eq_feasible"
+
+[[node]]
+id = "parabolicConstraint_convex_contDiff"
+
+[[node]]
+id = "parabolicEpigraph_solution_iff"
+
+[[node]]
+id = "parabolicKKT_iff"
+
+[[node]]
+id = "parabolicMultiplierPoint"
+
+[[node]]
+id = "parabolicEpigraph_hasFixedVISBCQ"
+
+[[node]]
+id = "parabolicKKT_extremePoints"
+
+[[node]]
+id = "counterexample_6_2_5_printed_SBCQ"
+source = "Facchinei–Pang, Theorem 6.2.5, counterexample to the printed reverse implication"

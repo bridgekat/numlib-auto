@@ -3,3 +3,7 @@ namespace = "FacchineiPang.Chapter07"
 [[node]]
 id = "proposition_7_1_14"
 source = "Facchinei–Pang, Proposition 7.1.14"
+
+[[node]]
+id = "proposition_7_1_14_clarkeSubgradient"
+source = "Facchinei–Pang, Proposition 7.1.14"

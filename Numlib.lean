@@ -44,9 +44,12 @@ import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.ClarkeChain
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Compactness
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Directional
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Existence
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Inverse
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LinearEquiv
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LinearMap
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LowerBound
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Scalar
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Secant
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Smooth
 import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Analysis.Calculus.FDeriv.LocalHomeomorphism
@@ -663,7 +666,10 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTC
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTExistence
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.KKTGraph
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.MixedRelativeBounds
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.BorderedPositivity
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.EndpointStability
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ExtendedStrongStability
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.FischerBurmeister
 import Numlib.Analysis.Variational.Inequality.Complementarity.MarkovPerfect
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinRows
 import Numlib.Analysis.Variational.Inequality.Complementarity.MinSelection
@@ -1321,6 +1327,7 @@ import Numlib.Optimization.Constrained.VICriticalCone
 import Numlib.Optimization.Descent
 import Numlib.Optimization.EpigraphPenalty
 import Numlib.Optimization.FischerBurmeister
+import Numlib.Optimization.FischerBurmeister.Clarke
 import Numlib.Optimization.FischerBurmeister.Differential
 import Numlib.Optimization.FischerBurmeister.Estimates
 import Numlib.Optimization.FischerBurmeister.Variants

@@ -6,6 +6,7 @@ import NumlibSurface.FacchineiPang.Chapter06.Section01
 import NumlibSurface.FacchineiPang.Chapter06.Section02.Composite
 import NumlibSurface.FacchineiPang.Chapter06.Section02.CurvatureCounterexample
 import NumlibSurface.FacchineiPang.Chapter06.Section02.KKTErrors
+import NumlibSurface.FacchineiPang.Chapter06.Section02.ParabolicSBCQ
 import NumlibSurface.FacchineiPang.Chapter06.Section02.PointwiseStability
 import NumlibSurface.FacchineiPang.Chapter06.Section02.Polyhedral
 import NumlibSurface.FacchineiPang.Chapter06.Section02.Semistability

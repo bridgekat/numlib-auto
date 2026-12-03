@@ -1,0 +1,4 @@
+namespace = "Complementarity.KKT"
+
+[[node]]
+id = "extendedStrongStability_of_all_rowModels_isUnit"

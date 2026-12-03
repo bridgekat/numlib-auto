@@ -6,6 +6,7 @@ import NumlibSurface.FacchineiPang.Chapter09.Section01.Algorithm
 import NumlibSurface.FacchineiPang.Chapter09.Section01.CoerciveMin
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Coercivity
 import NumlibSurface.FacchineiPang.Chapter09.Section01.ConstrainedLM
+import NumlibSurface.FacchineiPang.Chapter09.Section01.ConstrainedLineSearch
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Continuity
 import NumlibSurface.FacchineiPang.Chapter09.Section01.DiagonalModels
 import NumlibSurface.FacchineiPang.Chapter09.Section01.Differential
@@ -21,6 +22,7 @@ import NumlibSurface.FacchineiPang.Chapter09.Section01.SequentialErrorBound
 import NumlibSurface.FacchineiPang.Chapter09.Section01.SequentialRegularity
 import NumlibSurface.FacchineiPang.Chapter09.Section01.ShiftedDirection
 import NumlibSurface.FacchineiPang.Chapter09.Section01.SignedExample
+import NumlibSurface.FacchineiPang.Chapter09.Section01.TrustRegion
 import NumlibSurface.FacchineiPang.Chapter09.Section03.BlockModels
 import NumlibSurface.FacchineiPang.Chapter09.Section03.ChenChenKanzow
 import NumlibSurface.FacchineiPang.Chapter09.Section03.Coercivity

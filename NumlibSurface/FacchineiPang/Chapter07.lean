@@ -3,11 +3,14 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import NumlibSurface.FacchineiPang.Chapter07.Section01.Clarke
+import NumlibSurface.FacchineiPang.Chapter07.Section01.ClarkeImplicit
+import NumlibSurface.FacchineiPang.Chapter07.Section01.ClarkeInverse
 import NumlibSurface.FacchineiPang.Chapter07.Section01.ClarkeRegular
 import NumlibSurface.FacchineiPang.Chapter07.Section01.DirectionalSupport
 import NumlibSurface.FacchineiPang.Chapter07.Section01.JacobianContinuity
 import NumlibSurface.FacchineiPang.Chapter07.Section01.MeanValue
 import NumlibSurface.FacchineiPang.Chapter07.Section01.RowwiseJacobian
+import NumlibSurface.FacchineiPang.Chapter07.Section01.VectorSecant
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Composite
 import NumlibSurface.FacchineiPang.Chapter07.Section02.Counterexamples
 import NumlibSurface.FacchineiPang.Chapter07.Section02.MinBased

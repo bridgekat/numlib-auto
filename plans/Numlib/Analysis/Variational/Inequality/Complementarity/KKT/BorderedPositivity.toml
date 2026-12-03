@@ -1,0 +1,10 @@
+namespace = "Complementarity.KKT"
+
+[[node]]
+id = "constraintRows"
+
+[[node]]
+id = "selectedDet_eq_bordered"
+
+[[node]]
+id = "extendedStrongStability_of_nullspace_positive"

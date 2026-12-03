@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "proposition_10_1_1_clarke"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Proposition 10.1.1, Clarke containment"
+
+[[node]]
+id = "proposition_10_1_1_linear"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Proposition 10.1.1, first-order approximation"

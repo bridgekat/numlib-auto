@@ -1,0 +1,14 @@
+namespace = "Numlib.Optimization"
+
+[[node]]
+id = "clarkeJacobianWithin_fischerBurmeister_subset"
+
+[[node]]
+id = "clarkeJacobianWithin_fischerBurmeister_comp_subset"
+
+
+[[node]]
+id = "fischerBurmeisterLinear_mem_clarkeJacobianWithin"
+
+[[node]]
+id = "isLinearApproximationAt_fischerBurmeister_clarke"
