@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "affineKKTQuadraticFeasible"
+source = "Facchinei–Pang, (6.4.4), feasible region"
+
+[[node]]
+id = "affineKKTQuadraticObjective"
+source = "Facchinei–Pang, (6.4.4), objective"
+
+[[node]]
+id = "lemma_6_4_3"
+source = "Facchinei–Pang, Lemma 6.4.3"

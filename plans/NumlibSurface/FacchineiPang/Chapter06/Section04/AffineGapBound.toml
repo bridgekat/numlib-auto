@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "theorem_6_4_1"
+source = "Facchinei–Pang, Theorem 6.4.1"

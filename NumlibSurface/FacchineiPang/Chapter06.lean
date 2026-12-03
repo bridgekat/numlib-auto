@@ -24,6 +24,13 @@ import NumlibSurface.FacchineiPang.Chapter06.Section03.ProductBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section03.RecessionErrorBound
 import NumlibSurface.FacchineiPang.Chapter06.Section03.ResidualRecession
 import NumlibSurface.FacchineiPang.Chapter06.Section03.UniformErrorBound
+import NumlibSurface.FacchineiPang.Chapter06.Section04.AffineGapBound
+import NumlibSurface.FacchineiPang.Chapter06.Section04.AffineGapCounterexample
+import NumlibSurface.FacchineiPang.Chapter06.Section04.AffineKKTQuadratic
+import NumlibSurface.FacchineiPang.Chapter06.Section04.WeakSharpMinima
+import NumlibSurface.FacchineiPang.Chapter06.Section05.ResidualBounds
+import NumlibSurface.FacchineiPang.Chapter06.Section05.TangentBounds
+import NumlibSurface.FacchineiPang.Chapter06.Section05.VariationalPrinciple
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ErrorBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section06.Projection
 import NumlibSurface.FacchineiPang.Chapter06.Section06.Subanalytic

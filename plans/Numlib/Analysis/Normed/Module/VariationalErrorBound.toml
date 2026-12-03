@@ -1,0 +1,16 @@
+namespace = "ErrorBound"
+
+[[node]]
+id = "optimalSet"
+
+[[node]]
+id = "HasWeakSharpMinimaOn"
+
+[[node]]
+id = "exists_ekeland_point"
+
+[[node]]
+id = "hasWeakSharpMinimaOn_iff_descent"
+
+[[node]]
+id = "hasWeakSharpMinimaOn_of_descent_below"

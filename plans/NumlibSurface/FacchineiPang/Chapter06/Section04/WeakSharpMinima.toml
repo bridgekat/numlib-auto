@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "IsWeakSharpMinima"
+source = "Facchinei–Pang, Section 6.4, definition following Lemma 6.4.3"
+
+[[node]]
+id = "proposition_6_4_4"
+source = "Facchinei–Pang, Proposition 6.4.4"

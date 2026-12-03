@@ -1,0 +1,8 @@
+[[node]]
+id = "IsSemismoothDifferentiableAt.apply_directionalGeneralizedHessian"
+
+[[node]]
+id = "IsSemismoothDifferentiableAt.eventually_quadraticGrowth_on"
+
+[[node]]
+id = "IsSemismoothDifferentiableAt.quadraticGrowth_le_directionalHessian_on_ray"

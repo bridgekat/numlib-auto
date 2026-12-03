@@ -1,0 +1,4 @@
+namespace = "ErrorBound"
+
+[[node]]
+id = "infDist_zeroSet_le_inv_mul_norm_of_clarke"

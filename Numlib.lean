@@ -39,6 +39,7 @@ import Numlib.Analysis.Calculus.FDeriv.Bouligand.Minimum
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.Operations
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.RootBound
 import Numlib.Analysis.Calculus.FDeriv.Bouligand.StrictComparison
+import Numlib.Analysis.Calculus.FDeriv.Bouligand.TangentDescent
 import Numlib.Analysis.Calculus.FDeriv.Iterated
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Clarke
@@ -55,6 +56,7 @@ import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.ScalarComposition
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.ScalarCompositionRules
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Secant
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Smooth
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.SquaredNorm
 import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Analysis.Calculus.FDeriv.LocalHomeomorphism
 import Numlib.Analysis.Calculus.FDeriv.LocalRemainder
@@ -64,6 +66,7 @@ import Numlib.Analysis.Calculus.FDeriv.SecondOrderChainRule
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Basic
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Calculus
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Clarke
+import Numlib.Analysis.Calculus.FDeriv.Semismooth.ConstrainedGrowth
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.Convex
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.ConvexCurvature
 import Numlib.Analysis.Calculus.FDeriv.Semismooth.DirectionalHessian
@@ -419,6 +422,7 @@ import Numlib.Analysis.Normed.Module.Quotient
 import Numlib.Analysis.Normed.Module.Reflexive
 import Numlib.Analysis.Normed.Module.Reflexive.EberleinSmulian
 import Numlib.Analysis.Normed.Module.Reflexive.Kakutani
+import Numlib.Analysis.Normed.Module.VariationalErrorBound
 import Numlib.Analysis.Normed.Module.WeakClosed
 import Numlib.Analysis.Normed.Module.WeakDual
 import Numlib.Analysis.Normed.Module.WeakStarMetrizable
@@ -608,6 +612,7 @@ import Numlib.Analysis.SpecialFunctions.Tribonacci
 import Numlib.Analysis.SpecialFunctions.Trigonometric.CosSum
 import Numlib.Analysis.Variational.CompactEquations
 import Numlib.Analysis.Variational.Equation.BouligandStability
+import Numlib.Analysis.Variational.Equation.ClarkeResidualErrorBound
 import Numlib.Analysis.Variational.Equation.RadialStability
 import Numlib.Analysis.Variational.Equation.RootStability
 import Numlib.Analysis.Variational.Equation.StabilityDegree
@@ -785,6 +790,7 @@ import Numlib.Analysis.Variational.Inequality.MonotoneNormalRelation
 import Numlib.Analysis.Variational.Inequality.Multiplier
 import Numlib.Analysis.Variational.Inequality.NashEquilibrium
 import Numlib.Analysis.Variational.Inequality.NormalCone
+import Numlib.Analysis.Variational.Inequality.NormalDescent
 import Numlib.Analysis.Variational.Inequality.Parameter
 import Numlib.Analysis.Variational.Inequality.Polyhedral
 import Numlib.Analysis.Variational.Inequality.Polyhedral.Multipliers
