@@ -1,0 +1,20 @@
+[[node]]
+id = "IsWeaklyUnivalentOn"
+
+[[node]]
+id = "IsWeaklyUnivalentOn.sub_const"
+
+[[node]]
+id = "ball_subset_image_and_preimage_subset_of_openEmbedding_approximation"
+
+[[node]]
+id = "exists_pos_le_norm_on_frontier_of_no_zero"
+
+[[node]]
+id = "zeroSet_eq_of_compact_clopen_of_openEmbedding_approximation"
+
+[[node]]
+id = "isConnected_zeroSet_of_openEmbedding_approximation"
+
+[[node]]
+id = "exists_ball_clearance_zeroSet"

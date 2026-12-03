@@ -18,6 +18,10 @@ import NumlibSurface.FacchineiPang.Chapter03.Section05.PFunctions
 import NumlibSurface.FacchineiPang.Chapter03.Section05.Regularization
 import NumlibSurface.FacchineiPang.Chapter03.Section05.Semicopositive
 import NumlibSurface.FacchineiPang.Chapter03.Section05.StrictFeasibility
+import NumlibSurface.FacchineiPang.Chapter03.Section05.StrictFeasibilityNecessity
+import NumlibSurface.FacchineiPang.Chapter03.Section06.Connectedness
+import NumlibSurface.FacchineiPang.Chapter03.Section06.LinearExamples
+import NumlibSurface.FacchineiPang.Chapter03.Section06.NaturalMap
 
 /-!
 # Solution analysis II

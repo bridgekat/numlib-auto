@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "lemma_3_6_1"
+source = "Facchinei–Pang, Lemma 3.6.1"
+
+[[node]]
+id = "corollary_3_6_2"
+source = "Facchinei–Pang, Corollary 3.6.2"
+
+[[node]]
+id = "definition_3_6_3"
+source = "Facchinei–Pang, Definition 3.6.3"
+
+[[node]]
+id = "isWeaklyUnivalentOn_naturalMap"
+source = "Facchinei–Pang, discussion following Definition 3.6.3"

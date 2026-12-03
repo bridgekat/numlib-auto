@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "example_3_6_8_matrix"
+source = "Facchinei–Pang, Example 3.6.8"
+
+[[node]]
+id = "example_3_6_8_shift"
+source = "Facchinei–Pang, Example 3.6.8"
+
+[[node]]
+id = "example_3_6_8"
+source = "Facchinei–Pang, Example 3.6.8"
+
+[[node]]
+id = "proposition_3_6_9_a_to_b"
+source = "Facchinei–Pang, Proposition 3.6.9, (a) implies (b)"

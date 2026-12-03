@@ -1,0 +1,25 @@
+namespace = "ProductVI"
+
+[[node]]
+id = "naturalMap_eq_iff_solution_translate"
+
+[[node]]
+id = "dist_naturalMap_le"
+
+[[node]]
+id = "continuous_naturalMap"
+
+[[node]]
+id = "IsPOn.translate"
+
+[[node]]
+id = "IsPZeroOn.add_const"
+
+[[node]]
+id = "IsPOn.injective_naturalMap"
+
+[[node]]
+id = "IsPOn.isOpenEmbedding_naturalMap"
+
+[[node]]
+id = "IsPZeroOn.exists_openEmbedding_approximation_naturalMap"

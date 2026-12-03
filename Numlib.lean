@@ -589,7 +589,10 @@ import Numlib.Analysis.Variational.Inequality.Product
 import Numlib.Analysis.Variational.Inequality.Product.ConeExistence
 import Numlib.Analysis.Variational.Inequality.Product.ConeIndex
 import Numlib.Analysis.Variational.Inequality.Product.Coercivity
+import Numlib.Analysis.Variational.Inequality.Product.Connectedness
 import Numlib.Analysis.Variational.Inequality.Product.Derivative
+import Numlib.Analysis.Variational.Inequality.Product.LocalShiftExistence
+import Numlib.Analysis.Variational.Inequality.Product.NaturalMap
 import Numlib.Analysis.Variational.Inequality.Product.PFunctions
 import Numlib.Analysis.Variational.Inequality.Product.Regularization
 import Numlib.Analysis.Variational.Inequality.Product.Semicopositive
@@ -1185,6 +1188,7 @@ import Numlib.Topology.Semicontinuity.SequentialLift
 import Numlib.Topology.Semicontinuity.SetLimits
 import Numlib.Topology.Separation.Regular
 import Numlib.Topology.TietzeExtension
+import Numlib.Topology.WeakUnivalence
 
 /-!
 # Numlib

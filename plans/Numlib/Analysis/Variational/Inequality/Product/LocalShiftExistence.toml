@@ -1,0 +1,4 @@
+namespace = "ProductVI"
+
+[[node]]
+id = "IsPZeroOn.exists_solution_add_const_of_isCompact"

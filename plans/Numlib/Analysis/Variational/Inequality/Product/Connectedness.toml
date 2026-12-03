@@ -1,0 +1,13 @@
+namespace = "ProductVI"
+
+[[node]]
+id = "IsPZeroOn.isConnected_solutions_of_isCompact"
+
+[[node]]
+id = "IsPZeroOn.solutions_eq_singleton_of_isolated_solution"
+
+[[node]]
+id = "IsPZeroOn.exists_pos_isBounded_naturalMap_sublevel"
+
+[[node]]
+id = "IsPZeroOn.exists_compact_nonempty_solutions_add_const"
