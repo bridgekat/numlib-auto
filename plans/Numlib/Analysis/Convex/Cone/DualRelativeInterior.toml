@@ -1,0 +1,14 @@
+[[node]]
+id = "PointedCone.inner_eq_zero_of_mem_lineal_of_mem_innerDual"
+
+[[node]]
+id = "PointedCone.innerDual_vanishingFace_eq_lineal_iff"
+
+[[node]]
+id = "PointedCone.mem_intrinsicInterior_innerDual_iff"
+
+[[node]]
+id = "PointedCone.mem_intrinsicInterior_innerDual_iff_pos"
+
+[[node]]
+id = "PointedCone.innerDual_pos_iff_bounded"

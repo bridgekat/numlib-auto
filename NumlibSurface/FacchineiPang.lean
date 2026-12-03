@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import NumlibSurface.FacchineiPang.Chapter01
 import NumlibSurface.FacchineiPang.Chapter02
 import NumlibSurface.FacchineiPang.Chapter03
+import NumlibSurface.FacchineiPang.Chapter04
 
 /-!
 # Facchinei and Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems
@@ -24,9 +25,11 @@ Chapter 1 covers the numbered items of §§1.1–1.3, saddle, Nash, traffic and 
 problem definitions of §1.6. Chapter 2 includes
 multifunction limits and fixed-point theorems from §2.1, compact existence, coercivity and
 localization from §2.2, traffic equilibrium existence, monotonicity, the Minty characterization
-and error bounds from §2.3, and affine solution structures from §2.4.
-Chapter 3 includes Rademacher's theorem and Bouligand
-differentiability, with chain rules and the variable-radius disk projection from §3.1.
+and error bounds from §2.3, and cone duality, complementarity existence, and affine
+solution structures from §2.4.
+Chapter 3 includes Rademacher's theorem and Bouligand differentiability, with chain rules and
+the variable-radius disk projection from §3.1. Chapter 4 includes the exact local formula
+and differentiability of the polyhedral projector and its piecewise-affine formulas.
 The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md`.
 
 ## Corrections
@@ -48,5 +51,10 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
   symmetric Jacobian and is monotone on the feasible set, with distinct values at solutions.
 * The scalar field $F(x)=x/2$ with cocoercivity constant $2$ refutes the stated residual
   bound in Proposition 2.3.14.
+* Theorem 2.3.16 uses a nonempty feasible set.
+* Proposition 2.4.1 requires $v \in \operatorname{span}(C^*)$ in (b) and (c). For
+  $C=\mathbb R$ and $v=1$ those two printed conditions hold, while (a) and (d) fail.
 * In Theorem 3.1.1 the open domain is in $\mathbb{R}^n$ and the range is $\mathbb{R}^m$.
+* Theorem 4.1.1, Corollary 4.1.2, and Proposition 4.1.4 use a nonempty polyhedron so
+  that the projector exists.
 -/

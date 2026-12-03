@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "theorem_2_4_4"
+source = "Facchinei–Pang, Theorem 2.4.4"
+
+[[node]]
+id = "corollary_2_4_5"
+source = "Facchinei–Pang, Corollary 2.4.5"
+
+[[node]]
+id = "theorem_2_4_8"
+source = "Facchinei–Pang, Theorem 2.4.8"

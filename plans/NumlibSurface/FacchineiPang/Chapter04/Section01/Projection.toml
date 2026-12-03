@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "projectionCriticalCone"
+source = "Facchinei–Pang, Volume I, §4.1"
+
+[[node]]
+id = "theorem_4_1_1"
+source = "Facchinei–Pang, Volume I, Theorem 4.1.1"
+
+[[node]]
+id = "corollary_4_1_2"
+source = "Facchinei–Pang, Volume I, Corollary 4.1.2"

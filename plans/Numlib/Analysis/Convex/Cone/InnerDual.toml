@@ -1,0 +1,20 @@
+[[node]]
+id = "PointedCone.salient_iff_lineal_eq_bot"
+
+[[node]]
+id = "PointedCone.lineal_innerDual_eq_orthogonal_span"
+
+[[node]]
+id = "PointedCone.innerDual_innerDual_eq_of_isClosed"
+
+[[node]]
+id = "PointedCone.span_innerDual_eq_orthogonal_lineal"
+
+[[node]]
+id = "PointedCone.interior_nonempty_iff_span_eq_top"
+
+[[node]]
+id = "PointedCone.interior_nonempty_iff_salient_innerDual"
+
+[[node]]
+id = "PointedCone.salient_iff_interior_nonempty_innerDual"

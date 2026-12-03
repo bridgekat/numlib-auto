@@ -1,0 +1,23 @@
+[[node]]
+id = "projectionCriticalCone"
+
+[[node]]
+id = "ConvexAnalysis.Polyhedral.eventuallyEq_bestApprox_add_criticalCone"
+
+[[node]]
+id = "ConvexAnalysis.Polyhedral.hasStrongBouligandDerivativeAt_bestApprox"
+
+[[node]]
+id = "ConvexAnalysis.Polyhedral.differentiableAt_bestApprox_iff"
+
+[[node]]
+id = "ConvexAnalysis.Polyhedral.projectionCriticalCone_eq_posTangentConeAt"
+
+[[node]]
+id = "ConvexAnalysis.Polyhedral.projectionCriticalCone_submodule_iff_nondegenerate"
+
+[[node]]
+id = "ConvexAnalysis.Polyhedral.isPiecewiseAffine_bestApprox"
+
+[[node]]
+id = "ConvexAnalysis.Polyhedral.isPiecewiseLinear_bestApprox_of_isCone"

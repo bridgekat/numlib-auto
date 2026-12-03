@@ -1,0 +1,12 @@
+namespace = "Complementarity"
+desc = '''Feasibility implies solvability for a monotone affine conic complementarity problem
+on a polyhedral cone. Write the feasible set as a polyhedron using the defining rows and
+finite generators of the cone. Minimize the nonnegative gap by convex quadratic attainment
+and use the normal-cone multipliers to show the minimum is zero.'''
+
+[[node]]
+id = "exists_isSolution_add_linearMap_iff"
+kind = "theorem"
+desc = '''For a polyhedral cone in a finite-dimensional real inner product space and a linear
+map whose quadratic form is nonnegative, the affine conic complementarity problem has a
+solution if and only if its feasible set is nonempty.'''

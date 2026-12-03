@@ -3,6 +3,7 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Numlib.Analysis.Variational.Inequality.Dual
+import Numlib.Analysis.Variational.Inequality.Recession
 import NumlibSurface.FacchineiPang.Chapter02.Section02
 
 /-!
@@ -13,6 +14,7 @@ pseudomonotonicity and reformulates the problem using an extended-real dual gap.
 -/
 
 open Bornology Set FacchineiPang.Chapter01
+open scoped Pointwise
 
 namespace FacchineiPang.Chapter02
 
@@ -79,5 +81,31 @@ theorem proposition_2_3_15 (_hcl : IsClosed K) (hK : Convex ℝ K) (hF : Continu
       x ∈ K ∧ IsMaxOn (variationalInequalityDualGap K F) K x ∧
         variationalInequalityDualGap K F x = 0 :=
   isVariationalInequalitySolution_iff_isMaxOn_dualGap hK hF hP
+
+/-- **Theorem 2.3.16** of [facchinei2003finite]. A continuous pseudomonotone VI on a
+nonempty closed convex set has a nonempty bounded solution set exactly when the recession
+cone meets the negative dual of the field image only at zero. -/
+theorem theorem_2_3_16 (hne : K.Nonempty) (hcl : IsClosed K) (hK : Convex ℝ K)
+    (hF : ContinuousOn F K) (hP : IsPseudoMonotoneOn F K) :
+    ((solutionSet K F).Nonempty ∧ IsBounded (solutionSet K F)) ↔
+      ConvexAnalysis.recessionCone K ∩
+        -(PointedCone.dual (innerₗ E) (F '' K) : Set E) = {0} := by
+  have hcompact : IsCompact (solutionSet K F) ↔ IsBounded (solutionSet K F) :=
+    ⟨IsCompact.isBounded, Metric.isCompact_of_isClosed_isBounded
+      (isClosed_setOf_isVariationalInequalitySolution_zero_zero hcl hF)⟩
+  rw [← hcompact]
+  change ({x | IsVariationalInequalitySolution F 0 0 K x}.Nonempty ∧
+    IsCompact {x | IsVariationalInequalitySolution F 0 0 K x}) ↔ _
+  rw [compact_nonempty_setOf_isVariationalInequalitySolution_iff_recession hne hcl hK hF hP]
+  have hmem (d : E) : d ∈ -(PointedCone.dual (innerₗ E) (F '' K) : Set E) ↔
+      ∀ y ∈ K, inner ℝ (F y) d ≤ 0 := by
+    rw [Set.mem_neg, SetLike.mem_coe, PointedCone.mem_dual]
+    simp only [forall_mem_image, innerₗ_apply_apply, inner_neg_right, neg_nonneg]
+  constructor
+  · intro h
+    refine subset_antisymm (fun d hd => mem_singleton_iff.mpr (h d hd.1 ((hmem d).mp hd.2))) ?_
+    exact singleton_subset_iff.mpr ⟨ConvexAnalysis.zero_mem_recessionCone _, (hmem 0).mpr (by simp)⟩
+  · intro h d hd hpair
+    exact mem_singleton_iff.mp (h ▸ (show d ∈ _ ∩ _ from ⟨hd, (hmem d).mpr hpair⟩))
 
 end FacchineiPang.Chapter02

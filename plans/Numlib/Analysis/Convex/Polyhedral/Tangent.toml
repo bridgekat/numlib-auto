@@ -1,0 +1,10 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "activeHalfspaceCone"
+
+[[node]]
+id = "posTangentConeAt_halfspaces"
+
+[[node]]
+id = "Polyhedral.exists_inner_halfspaces"

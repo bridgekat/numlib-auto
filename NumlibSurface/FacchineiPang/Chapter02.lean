@@ -9,6 +9,10 @@ import NumlibSurface.FacchineiPang.Chapter02.Section02.Complementarity
 import NumlibSurface.FacchineiPang.Chapter02.Section02.Traffic
 import NumlibSurface.FacchineiPang.Chapter02.Section03
 import NumlibSurface.FacchineiPang.Chapter02.Section04
+import NumlibSurface.FacchineiPang.Chapter02.Section04.Cone
+import NumlibSurface.FacchineiPang.Chapter02.Section04.DualRelativeInterior
+import NumlibSurface.FacchineiPang.Chapter02.Section04.Existence
+import NumlibSurface.FacchineiPang.Chapter02.Section04.StrictFeasibility
 
 /-!
 # Solution analysis I

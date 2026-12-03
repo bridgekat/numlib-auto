@@ -1,0 +1,18 @@
+namespace = "ConvexAnalysis"
+desc = '''Convex Frank–Wolfe attainment. Take the polyhedral linear image recording the
+quadratic factor and the linear objective. Some finite inequality bounds the last
+coordinate below by an affine function because an unrestricted downward vertical ray
+would contradict boundedness below. Thus each objective sublevel is closed and bounded.'''
+
+[[node]]
+id = "Polyhedral.exists_isMinOn_norm_sq_add"
+kind = "theorem"
+desc = '''On a nonempty polyhedron, x ↦ ‖A x‖² + ℓ x attains its minimum if bounded below,
+for finite-dimensional normed image and domain spaces.'''
+
+[[node]]
+id = "Polyhedral.exists_isMinOn_inner_linearMap_add"
+kind = "theorem"
+desc = '''An affine perturbation of a nonnegative quadratic form attains its minimum on a
+nonempty polyhedron when bounded below. Factor the form using a sum of positive rank-one
+operators for the symmetric part of the linear map and apply norm-square attainment.'''

@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter02"
+
+[[node]]
+id = "proposition_2_4_1"
+source = "Facchinei–Pang, Proposition 2.4.1, with dual-span membership in (b,c)"

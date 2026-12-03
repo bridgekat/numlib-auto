@@ -1,0 +1,17 @@
+[[node]]
+id = "IsPiecewiseAffine"
+
+[[node]]
+id = "IsPiecewiseLinear"
+
+[[node]]
+id = "IsPiecewiseAffine.comp"
+
+[[node]]
+id = "IsPiecewiseAffine.sub"
+
+[[node]]
+id = "ContinuousAffineMap.isPiecewiseAffine"
+
+[[node]]
+id = "IsPiecewiseAffine.add"

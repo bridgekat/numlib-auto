@@ -53,6 +53,7 @@ import Numlib.Analysis.Calculus.MultivariateTaylor.Peano
 import Numlib.Analysis.Calculus.MultivariateTaylor.Remainder
 import Numlib.Analysis.Calculus.MultivariateTaylor.VectorRemainder
 import Numlib.Analysis.Calculus.PartialDeriv
+import Numlib.Analysis.Calculus.PiecewiseAffine
 import Numlib.Analysis.Calculus.Rademacher
 import Numlib.Analysis.Calculus.SpaceTime
 import Numlib.Analysis.Calculus.VectorField.ClosedOneForm
@@ -68,6 +69,8 @@ import Numlib.Analysis.Complex.Polynomial.Basic
 import Numlib.Analysis.Convex
 import Numlib.Analysis.Convex.Bifunction.Algebra
 import Numlib.Analysis.Convex.Bifunction.Cofinite
+import Numlib.Analysis.Convex.Cone.DualRelativeInterior
+import Numlib.Analysis.Convex.Cone.InnerDual
 import Numlib.Analysis.Convex.Duality.Barrier
 import Numlib.Analysis.Convex.Duality.Conjugate
 import Numlib.Analysis.Convex.Duality.Continuity
@@ -82,6 +85,7 @@ import Numlib.Analysis.Convex.Duality.MonotoneConjugate
 import Numlib.Analysis.Convex.Duality.Pairing
 import Numlib.Analysis.Convex.Duality.Polar
 import Numlib.Analysis.Convex.Duality.PolarBounded
+import Numlib.Analysis.Convex.Duality.PolarRelativeInterior
 import Numlib.Analysis.Convex.Duality.Relint
 import Numlib.Analysis.Convex.Duality.RelintSeparation
 import Numlib.Analysis.Convex.Duality.Support
@@ -128,9 +132,11 @@ import Numlib.Analysis.Convex.Polyhedral.Function
 import Numlib.Analysis.Convex.Polyhedral.Homogeneous
 import Numlib.Analysis.Convex.Polyhedral.NormalCone
 import Numlib.Analysis.Convex.Polyhedral.NormalForm
+import Numlib.Analysis.Convex.Polyhedral.Quadratic
 import Numlib.Analysis.Convex.Polyhedral.Recession
 import Numlib.Analysis.Convex.Polyhedral.Separation
 import Numlib.Analysis.Convex.Polyhedral.Simplicial
+import Numlib.Analysis.Convex.Polyhedral.Tangent
 import Numlib.Analysis.Convex.Process.Basic
 import Numlib.Analysis.Convex.Process.Duality
 import Numlib.Analysis.Convex.Process.Linear
@@ -243,13 +249,14 @@ import Numlib.Analysis.InnerProductSpace.Orthogonality.OrthonormalSeries
 import Numlib.Analysis.InnerProductSpace.PiL2
 import Numlib.Analysis.InnerProductSpace.Projection.Angle
 import Numlib.Analysis.InnerProductSpace.Projection.Box
-import Numlib.Analysis.InnerProductSpace.Projection.Compression
 import Numlib.Analysis.InnerProductSpace.Projection.ClosedBall
+import Numlib.Analysis.InnerProductSpace.Projection.Compression
 import Numlib.Analysis.InnerProductSpace.Projection.Convex
 import Numlib.Analysis.InnerProductSpace.Projection.Distance
 import Numlib.Analysis.InnerProductSpace.Projection.Gap
 import Numlib.Analysis.InnerProductSpace.Projection.Oblique
 import Numlib.Analysis.InnerProductSpace.Projection.OrthonormalBasis
+import Numlib.Analysis.InnerProductSpace.Projection.Polyhedral
 import Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles
 import Numlib.Analysis.InnerProductSpace.Semidefinite
 import Numlib.Analysis.InnerProductSpace.Spectrum
@@ -507,6 +514,7 @@ import Numlib.Analysis.Variational.Inequality.Box
 import Numlib.Analysis.Variational.Inequality.Coercivity
 import Numlib.Analysis.Variational.Inequality.Complementarity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Coercivity
+import Numlib.Analysis.Variational.Inequality.Complementarity.Existence
 import Numlib.Analysis.Variational.Inequality.Complementarity.Function
 import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic
@@ -515,6 +523,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic.Existence
 import Numlib.Analysis.Variational.Inequality.Complementarity.Traffic.FixedDemand
 import Numlib.Analysis.Variational.Inequality.Complementarity.Walrasian
 import Numlib.Analysis.Variational.Inequality.Composite
+import Numlib.Analysis.Variational.Inequality.CriticalCone
 import Numlib.Analysis.Variational.Inequality.Dual
 import Numlib.Analysis.Variational.Inequality.Existence
 import Numlib.Analysis.Variational.Inequality.Generalized
@@ -530,6 +539,7 @@ import Numlib.Analysis.Variational.Inequality.PowerMonotonicity
 import Numlib.Analysis.Variational.Inequality.Product
 import Numlib.Analysis.Variational.Inequality.Projection
 import Numlib.Analysis.Variational.Inequality.Quasi
+import Numlib.Analysis.Variational.Inequality.Recession
 import Numlib.Analysis.Variational.Inequality.Standard
 import Numlib.Analysis.Variational.Inequality.Tangent
 import Numlib.Analysis.Wavelet.ContinuousTransform
