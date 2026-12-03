@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "equation_4_7_1"
+source = "Facchinei–Pang, Equation (4.7.1)"
+
+[[node]]
+id = "proposition_4_7_1"
+source = "Facchinei–Pang, Proposition 4.7.1"
+
+[[node]]
+id = "corollary_4_7_3"
+source = "Facchinei–Pang, Corollary 4.7.3"

@@ -277,6 +277,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.Oblique
 import Numlib.Analysis.InnerProductSpace.Projection.OrthonormalBasis
 import Numlib.Analysis.InnerProductSpace.Projection.Cone
 import Numlib.Analysis.InnerProductSpace.Projection.Parameter
+import Numlib.Analysis.InnerProductSpace.Projection.ParametricConstraints
 import Numlib.Analysis.InnerProductSpace.Projection.Polyhedral
 import Numlib.Analysis.InnerProductSpace.Projection.PrincipalAngles
 import Numlib.Analysis.InnerProductSpace.Semidefinite
@@ -1060,6 +1061,7 @@ import Numlib.Optimization.Constrained.Abadie
 import Numlib.Optimization.Constrained.ConstraintQualification
 import Numlib.Optimization.Constrained.MultiplierStability
 import Numlib.Optimization.Constrained.Nondegeneracy
+import Numlib.Optimization.Constrained.ParametricFeasibility
 import Numlib.Optimization.Constrained.SecondOrder
 import Numlib.Optimization.Constrained.TargetMeritTaylor
 import Numlib.Optimization.Constrained.TargetResidual
