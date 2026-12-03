@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter12"
+
+[[node]]
+id = "theorem_12_2_8_polyhedral_affine"
+source = "Facchinei–Pang, Volume II, Theorem 12.2.8"

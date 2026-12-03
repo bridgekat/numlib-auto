@@ -44,6 +44,8 @@ import NumlibSurface.FacchineiPang.Chapter06.Section06.ProjectionComplement
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ProjectionSubanalytic
 import NumlibSurface.FacchineiPang.Chapter06.Section06.Subanalytic
 import NumlibSurface.FacchineiPang.Chapter06.Section06.SubanalyticCurveComparison
+import NumlibSurface.FacchineiPang.Chapter06.Section06.SubanalyticErrorBounds
+import NumlibSurface.FacchineiPang.Chapter06.Section06.SubanalyticImplicitErrorBound
 import NumlibSurface.FacchineiPang.Chapter06.Section07.Identification
 import NumlibSurface.FacchineiPang.Chapter06.Section07.WeakThreshold
 import NumlibSurface.FacchineiPang.Chapter06.Section08.ExactPenalty

@@ -1,0 +1,4 @@
+namespace = "IsVariationalInequalityRegularizationTrajectory"
+
+[[node]]
+id = "tendsto_of_polyhedral_affine_of_eventually_bounded"

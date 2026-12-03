@@ -1,0 +1,43 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSubanalytic_graphOn_restrict"
+
+[[node]]
+id = "isSubanalytic_graphOn_precomp"
+
+[[node]]
+id = "isSubanalytic_graphOn_postcomp_of_compact"
+
+[[node]]
+id = "isSemianalytic_graph_real_analytic"
+
+[[node]]
+id = "isSemianalytic_graph_norm"
+
+[[node]]
+id = "isSemianalytic_graph_posPart"
+
+[[node]]
+id = "isSemianalytic_closedBall"
+
+[[node]]
+id = "isSubanalytic_graphOn_add_of_compact"
+
+[[node]]
+id = "isSubanalytic_graphOn_sum_of_compact"
+
+[[node]]
+id = "IsSubanalytic.iInter_finite"
+
+[[node]]
+id = "isSubanalytic_inter_preimage_of_compact"
+
+[[node]]
+id = "isSubanalytic_inter_preimage_of_isClosed"
+
+[[node]]
+id = "isSubanalytic_graphOn_of_local_compact_graphs"
+
+[[node]]
+id = "isSubanalytic_graphOn_of_isClosed_of_pointwise"

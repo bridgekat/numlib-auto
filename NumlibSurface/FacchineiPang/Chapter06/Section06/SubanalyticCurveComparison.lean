@@ -3,8 +3,8 @@ Copyright (c) 2026 Great Bay University. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Numlib.Analysis.Analytic.SubanalyticGraphs
-import NumlibSurface.FacchineiPang.Chapter06.Section06.LowerEnvelopeComparison
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Numlib.Analysis.Analytic.SubanalyticResidualBound
 
 /-!
 # Compact subanalytic comparison from planar curve selection
@@ -35,13 +35,8 @@ theorem theorem_6_6_3_of_analyticCurveSelection {X : Set E} {φ ψ : E → ℝ}
     ∃ ρ > (0 : ℝ), ∃ N : ℕ, 0 < N ∧ ∀ x ∈ X, ρ * |ψ x| ^ N ≤ |φ x| := by
   have hφc := (hX.image_of_continuousOn (continuousOn_id.prodMk hφ)).isClosed
   have hψc := (hX.image_of_continuousOn (continuousOn_id.prodMk hψ)).isClosed
-  have hEnv := isSubanalytic_powerComparisonLowerEnvelope_of_complement hX hφ hψ
-    (hφc.isSubanalytic_iff.mpr hφs) (hψc.isSubanalytic_iff.mpr hψs) hcomp
-  have hpos : IsSubanalytic {p : ℝ × ℝ | 0 < p.1} :=
-    (isSemianalytic_setOf_lt analyticOnNhd_const analyticOnNhd_fst).isSubanalytic
-  apply theorem_6_6_3_of_lowerEnvelope_analyticCurve hX hφ hψ hzero
-  intro hOrigin
-  exact hselect _ (hEnv.inter hpos) hOrigin (fun he ↦ lt_irrefl (0 : ℝ) he.2)
+  exact exists_compact_power_comparison_of_subanalytic_graphOn hX hφ hψ
+    (hφc.isSubanalytic_iff.mpr hφs) (hψc.isSubanalytic_iff.mpr hψs) hzero hcomp hselect
 
 /-- The two-sided conclusion of **Theorem 6.6.3** of [facchinei2003finite]
 follows with the same planar analytic geometry hypotheses when the zeros agree. -/

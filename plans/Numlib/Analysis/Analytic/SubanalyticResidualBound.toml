@@ -1,0 +1,13 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "HasBoundedSubanalyticComplement"
+
+[[node]]
+id = "HasPlanarSubanalyticCurveSelection"
+
+[[node]]
+id = "exists_compact_power_comparison_of_subanalytic_graphOn"
+
+[[node]]
+id = "exists_compact_distance_power_comparison_of_subanalytic_graphOn"

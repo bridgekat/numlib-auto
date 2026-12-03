@@ -20,8 +20,12 @@ import Numlib.Analysis.Analytic.PowerComparison
 import Numlib.Analysis.Analytic.SemianalyticClosure
 import Numlib.Analysis.Analytic.Subanalytic
 import Numlib.Analysis.Analytic.SubanalyticClosure
+import Numlib.Analysis.Analytic.SubanalyticDistance
+import Numlib.Analysis.Analytic.SubanalyticGraphOperations
 import Numlib.Analysis.Analytic.SubanalyticGraphs
 import Numlib.Analysis.Analytic.SubanalyticProjection
+import Numlib.Analysis.Analytic.SubanalyticResidualBound
+import Numlib.Analysis.Analytic.TrajectoryGraph
 import Numlib.Analysis.Asymptotics.Pow
 import Numlib.Analysis.Calculus.AddTorsor.AffineMap
 import Numlib.Analysis.Calculus.ContDiff.ConstOffCompact
@@ -523,6 +527,7 @@ import Numlib.Analysis.PDE.Heat.MaximumPrinciple
 import Numlib.Analysis.PDE.Heat.SineSeries
 import Numlib.Analysis.PDE.Transport
 import Numlib.Analysis.PDE.Wave
+import Numlib.Analysis.Polynomial.RightLimit
 import Numlib.Analysis.RootCondition
 import Numlib.Analysis.Sobolev.Bochner
 import Numlib.Analysis.Sobolev.Bochner.SpaceTime
@@ -713,6 +718,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Function
 import Numlib.Analysis.Variational.Inequality.Complementarity.Generalized
 import Numlib.Analysis.Variational.Inequality.Complementarity.GlobalMinResidual
 import Numlib.Analysis.Variational.Inequality.Complementarity.ImplicitResidual
+import Numlib.Analysis.Variational.Inequality.Complementarity.ImplicitResidualSubanalytic
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Affine
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Bounds
 import Numlib.Analysis.Variational.Inequality.Complementarity.InteriorPoint.Centering
@@ -887,6 +893,7 @@ import Numlib.Analysis.Variational.Inequality.Quasi
 import Numlib.Analysis.Variational.Inequality.QuasiProjection
 import Numlib.Analysis.Variational.Inequality.Recession
 import Numlib.Analysis.Variational.Inequality.Regularization.Monotone
+import Numlib.Analysis.Variational.Inequality.Regularization.PolyhedralAffine
 import Numlib.Analysis.Variational.Inequality.Regularization.Trajectory
 import Numlib.Analysis.Variational.Inequality.Sensitivity
 import Numlib.Analysis.Variational.Inequality.Sensitivity.AffineGlobalErrorBound

@@ -11,3 +11,12 @@ id = "isResidual_implicitOrthantResidual"
 
 [[node]]
 id = "continuous_implicitOrthantResidual"
+
+[[node]]
+id = "implicitPrimalBlock"
+
+[[node]]
+id = "implicitDualBlock"
+
+[[node]]
+id = "continuous_negativePart"

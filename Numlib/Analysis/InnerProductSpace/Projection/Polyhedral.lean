@@ -366,6 +366,32 @@ private theorem bestApprox_halfspaces_eq_starProjection (a : ι → E) (b : ι �
   rw [← bestApprox_eq_starProjection S, he]
   abel
 
+/-- The metric projector onto a nonempty polyhedron is selected from finitely many
+translations of orthogonal projections. -/
+theorem ConvexAnalysis.Polyhedral.exists_finite_orthogonal_pieces_bestApprox
+    {K : Set E} (hK : Polyhedral K) (hne : K.Nonempty) :
+    ∃ (m : ℕ) (P : Fin m → Submodule ℝ E) (c : Fin m → E),
+      ∀ x, ∃ i, bestApprox K x = (P i).starProjection x + c i := by
+  classical
+  obtain ⟨m, a, b, hrep⟩ := hK.exists_inner_halfspaces
+  let anchor (I : Set (Fin m)) : E :=
+    if h : ∃ c, ∀ i ∈ I, inner ℝ c (a i) = b i then h.choose else 0
+  let P (I : Set (Fin m)) := activeNullSpace a I
+  let e := Fintype.equivFin (Set (Fin m))
+  refine ⟨_, P ∘ e.symm, fun i => anchor (e.symm i) -
+    (P (e.symm i)).starProjection (anchor (e.symm i)), fun x => ?_⟩
+  let I := activeIndices a b (bestApprox K x)
+  have hi : ∃ c, ∀ i ∈ I, inner ℝ c (a i) = b i := ⟨bestApprox K x, fun _ h ↦ h⟩
+  have hc : ∀ i ∈ I, inner ℝ (anchor I) (a i) = b i := by
+    simpa only [anchor, dite_eq_left hi] using hi.choose_spec
+  refine ⟨e I, ?_⟩
+  simp only [Function.comp_apply, Equiv.symm_apply_apply]
+  rw [bestApprox_halfspaces_eq_starProjection a b hrep hne hK.isClosed hK.convex x (anchor I) hc]
+  change anchor I + (P I).starProjection (x - anchor I) =
+    (P I).starProjection x + (anchor I - (P I).starProjection (anchor I))
+  rw [map_sub]
+  abel
+
 /-- The metric projector onto a nonempty polyhedron is piecewise affine. Each piece is
 projection onto an affine space where a fixed subset of inequalities is tight. -/
 theorem ConvexAnalysis.Polyhedral.isPiecewiseAffine_bestApprox
@@ -373,25 +399,13 @@ theorem ConvexAnalysis.Polyhedral.isPiecewiseAffine_bestApprox
     IsPiecewiseAffine (bestApprox K) := by
   classical
   let := FiniteDimensional.complete ℝ E
-  obtain ⟨m, a, b, hrep⟩ := hK.exists_inner_halfspaces
-  let anchor (I : Set (Fin m)) : E :=
-    if h : ∃ c, ∀ i ∈ I, inner ℝ c (a i) = b i then h.choose else 0
-  let piece (I : Set (Fin m)) : E →ᴬ[ℝ] E :=
-    let L := (activeNullSpace a I).starProjection
-    L.toContinuousAffineMap + ContinuousAffineMap.const ℝ E (anchor I - L (anchor I))
+  obtain ⟨m, P, c, hp⟩ := hK.exists_finite_orthogonal_pieces_bestApprox hne
+  let piece (i : Fin m) : E →ᴬ[ℝ] E :=
+    (P i).starProjection.toContinuousAffineMap + ContinuousAffineMap.const ℝ E (c i)
   refine ⟨(lipschitzWith_bestApprox hne hK.isClosed hK.convex).continuous,
     Finset.univ.image piece, fun x ↦ ?_⟩
-  let I := activeIndices a b (bestApprox K x)
-  have hi : ∃ c, ∀ i ∈ I, inner ℝ c (a i) = b i := ⟨bestApprox K x, fun _ h ↦ h⟩
-  have hc : ∀ i ∈ I, inner ℝ (anchor I) (a i) = b i := by
-    simpa only [anchor, dite_eq_left hi] using hi.choose_spec
-  refine ⟨piece I, Finset.mem_image.2 ⟨I, Finset.mem_univ I, rfl⟩, ?_⟩
-  rw [bestApprox_halfspaces_eq_starProjection a b hrep hne hK.isClosed hK.convex x (anchor I) hc]
-  change anchor I + (activeNullSpace a I).starProjection (x - anchor I) =
-    (activeNullSpace a I).starProjection x + (anchor I - (activeNullSpace a I).starProjection
-      (anchor I))
-  rw [map_sub]
-  abel
+  obtain ⟨i, hi⟩ := hp x
+  exact ⟨piece i, Finset.mem_image.2 ⟨i, Finset.mem_univ i, rfl⟩, hi⟩
 
 /-- The metric projector onto a polyhedral cone is piecewise linear. -/
 theorem ConvexAnalysis.Polyhedral.isPiecewiseLinear_bestApprox_of_isCone
