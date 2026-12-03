@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "theorem_10_1_10"
+source = "Facchinei–Pang, Volume II, Theorem 10.1.10, printed pp. 902–903"
+
+[[node]]
+id = "corollary_10_1_11"
+source = "Facchinei–Pang, Volume II, Corollary 10.1.11, printed p. 904"
+
+[[node]]
+id = "theorem_10_1_14"
+source = "Facchinei–Pang, Volume II, Theorem 10.1.14, printed pp. 906–908"
+
+[[node]]
+id = "corollary_10_1_15"
+source = "Facchinei–Pang, Volume II, Corollary 10.1.15, printed p. 908"

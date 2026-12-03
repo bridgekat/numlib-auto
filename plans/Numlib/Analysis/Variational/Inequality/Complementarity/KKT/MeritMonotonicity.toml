@@ -1,0 +1,4 @@
+namespace = "Complementarity.KKT"
+
+[[node]]
+id = "fderiv_vectorLagrangian_nonneg_of_monotone_affine_convex"

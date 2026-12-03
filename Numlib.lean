@@ -106,6 +106,7 @@ import Numlib.Analysis.Calculus.MultivariateTaylor.VectorRemainder
 import Numlib.Analysis.Calculus.PartialDeriv
 import Numlib.Analysis.Calculus.PiecewiseAffine
 import Numlib.Analysis.Calculus.PiecewiseAffine.Bouligand
+import Numlib.Analysis.Calculus.PiecewiseAffine.Facet
 import Numlib.Analysis.Calculus.PiecewiseAffine.GenericFiber
 import Numlib.Analysis.Calculus.PiecewiseAffine.Homeomorphism
 import Numlib.Analysis.Calculus.PiecewiseAffine.InjectiveDegree
@@ -694,7 +695,11 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ClarkeStabilit
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.EndpointStability
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ExtendedStrongStability
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.FischerBurmeister
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.FischerBurmeisterMerit
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.LipschitzFields
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MeritDerivative
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MeritMonotonicity
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MeritStationarity
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.PerturbedInversion
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ShiftModelNecessity
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.StrongFischerBurmeister
@@ -1039,6 +1044,7 @@ import Numlib.LinearAlgebra.GeneralizedInverse.OuterInverse
 import Numlib.LinearAlgebra.Matrix.Assembly
 import Numlib.LinearAlgebra.Matrix.Block
 import Numlib.LinearAlgebra.Matrix.Block.Diagonal
+import Numlib.LinearAlgebra.Matrix.Block.ProjectionSaddle
 import Numlib.LinearAlgebra.Matrix.Block.SchurComplement
 import Numlib.LinearAlgebra.Matrix.Block.Tridiagonal
 import Numlib.LinearAlgebra.Matrix.BorderedSchurSigns
@@ -1345,6 +1351,7 @@ import Numlib.Optimization.Composite.TaylorModel
 import Numlib.Optimization.Constrained
 import Numlib.Optimization.Constrained.Abadie
 import Numlib.Optimization.Constrained.ConstraintQualification
+import Numlib.Optimization.Constrained.KKTIsolation
 import Numlib.Optimization.Constrained.MultiplierLimits
 import Numlib.Optimization.Constrained.MultiplierStability
 import Numlib.Optimization.Constrained.Nondegeneracy

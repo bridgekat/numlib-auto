@@ -1,0 +1,8 @@
+[[node]]
+id = "ConvexAnalysis.IsCommonFacet"
+
+[[node]]
+id = "ConvexAnalysis.IsCommonFacet.image_affineEquiv"
+
+[[node]]
+id = "ConvexAnalysis.IsCommonFacet.image_pair_iff_det_pos"

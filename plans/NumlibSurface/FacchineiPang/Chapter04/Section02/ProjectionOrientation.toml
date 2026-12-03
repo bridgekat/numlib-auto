@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "proposition_4_2_7_matrix_conditions"
+source = "Facchinei–Pang, Proposition 4.2.7(b,c,d)"

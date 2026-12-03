@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter03"
+
+[[node]]
+id = "theorem_3_3_12_b_multiplier_unique"
+source = "Facchinei–Pang, Theorem 3.3.12(b), necessity"
+
+[[node]]
+id = "proposition_3_3_14"
+source = "Facchinei–Pang, Proposition 3.3.14"

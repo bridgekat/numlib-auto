@@ -1,0 +1,19 @@
+namespace = "Complementarity.KKT"
+
+[[node]]
+id = "fischerBurmeisterMerit"
+
+[[node]]
+id = "contDiff_fischerBurmeisterMerit"
+
+[[node]]
+id = "gradient_fischerBurmeisterMerit_eq_adjoint_of_model"
+
+[[node]]
+id = "gradient_fischerBurmeisterMerit_eq_adjoint_of_clarke"
+
+[[node]]
+id = "triple"
+
+[[node]]
+id = "fischerBurmeisterResidual_eq_zero_iff_isVIKKTPoint"

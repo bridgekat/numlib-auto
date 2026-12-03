@@ -8,6 +8,8 @@ import NumlibSurface.FacchineiPang.Chapter10.Section01.ClarkeStrongStability
 import NumlibSurface.FacchineiPang.Chapter10.Section01.EndpointStability
 import NumlibSurface.FacchineiPang.Chapter10.Section01.ExtendedStrongStability
 import NumlibSurface.FacchineiPang.Chapter10.Section01.FischerBurmeister
+import NumlibSurface.FacchineiPang.Chapter10.Section01.FischerBurmeisterMerit
+import NumlibSurface.FacchineiPang.Chapter10.Section01.MeritStationarity
 import NumlibSurface.FacchineiPang.Chapter10.Section01.StabilityEquivalences
 import NumlibSurface.FacchineiPang.Chapter10.Section01.StrongFischerBurmeister
 import NumlibSurface.FacchineiPang.Chapter10.Section01.StrongFischerBurmeisterHessians

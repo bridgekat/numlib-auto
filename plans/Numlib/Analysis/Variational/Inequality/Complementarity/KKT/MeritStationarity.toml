@@ -1,0 +1,13 @@
+namespace = "Complementarity.KKT"
+
+[[node]]
+id = "exists_fderiv_eq_equality_residual_of_affine"
+
+[[node]]
+id = "isVIKKTPoint_of_fischerBurmeisterMerit_stationary"
+
+[[node]]
+id = "IsNonnegMultiplierStationary"
+
+[[node]]
+id = "isVIKKTPoint_of_fischerBurmeisterMerit_nonnegMultiplierStationary"

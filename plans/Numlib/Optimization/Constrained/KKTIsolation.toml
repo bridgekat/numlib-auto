@@ -1,0 +1,13 @@
+namespace = "Constrained"
+
+[[node]]
+id = "IsIsolatedVIKKTPoint"
+
+[[node]]
+id = "convex_viKKTMultiplierFiber"
+
+[[node]]
+id = "IsIsolatedVIKKTPoint.multiplier_eq"
+
+[[node]]
+id = "IsIsolatedVIKKTPoint.eventually_eq_of_isVariationalInequalitySolution"

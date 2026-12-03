@@ -32,6 +32,7 @@ import NumlibSurface.FacchineiPang.Chapter09.Section01.TrustRegion
 import NumlibSurface.FacchineiPang.Chapter09.Section01.TrustRegionConvergence
 import NumlibSurface.FacchineiPang.Chapter09.Section01.TrustRegionNewton
 import NumlibSurface.FacchineiPang.Chapter09.Section02.MinFBArmijoCounterexample
+import NumlibSurface.FacchineiPang.Chapter09.Section02.MinFBGlobal
 import NumlibSurface.FacchineiPang.Chapter09.Section02.MinFBLocal
 import NumlibSurface.FacchineiPang.Chapter09.Section02.PrintedMinFB
 import NumlibSurface.FacchineiPang.Chapter09.Section03.BlockModels
