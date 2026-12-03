@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter08"
+
+[[node]]
+id = "algorithm_8_1_9_chart"
+source = "Facchinei–Pang, Algorithm 8.1.9 and Theorem 8.1.10, chart-based trial interval"
+
+[[node]]
+id = "theorem_8_1_10_chart"
+source = "Facchinei–Pang, Algorithm 8.1.9 and Theorem 8.1.10, chart-based trial interval"

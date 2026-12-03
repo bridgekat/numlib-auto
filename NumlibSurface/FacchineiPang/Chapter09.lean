@@ -19,6 +19,10 @@ import NumlibSurface.FacchineiPang.Chapter09.Section03.KanzowKleinmichel
 import NumlibSurface.FacchineiPang.Chapter09.Section03.LuoTseng
 import NumlibSurface.FacchineiPang.Chapter09.Section03.Merit
 import NumlibSurface.FacchineiPang.Chapter09.Section03.Models
+import NumlibSurface.FacchineiPang.Chapter09.Section04.BlockModels
+import NumlibSurface.FacchineiPang.Chapter09.Section04.Counterexample
+import NumlibSurface.FacchineiPang.Chapter09.Section04.Mixed
+import NumlibSurface.FacchineiPang.Chapter09.Section04.Regularity
 
 /-!
 # Chapter 9. Merit methods for complementarity problems

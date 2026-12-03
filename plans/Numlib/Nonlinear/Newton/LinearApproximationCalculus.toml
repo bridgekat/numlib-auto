@@ -1,0 +1,16 @@
+namespace = "Newton"
+
+[[node]]
+id = "isLinearApproximationAt_singleton_fderiv"
+
+[[node]]
+id = "IsLinearApproximationAt.comp_contDiff"
+
+[[node]]
+id = "assembleLinearRows"
+
+[[node]]
+id = "isLinearApproximationAt_assembleLinearRows"
+
+[[node]]
+id = "assembleLinearRows_apply"

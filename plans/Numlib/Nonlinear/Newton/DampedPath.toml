@@ -1,0 +1,25 @@
+namespace = "Newton"
+
+[[node]]
+id = "IsDampedChartTrial"
+source = "Facchinei–Pang, Algorithm 8.1.9, chart-based trial interval"
+
+[[node]]
+id = "dampedChartCutoff"
+source = "Facchinei–Pang, Algorithm 8.1.9, chart-based trial interval"
+
+[[node]]
+id = "IsDampedChartStep"
+source = "Facchinei–Pang, Algorithm 8.1.9, chart-based trial interval"
+
+[[node]]
+id = "IsDampedChartRun"
+source = "Facchinei–Pang, Algorithm 8.1.9, chart-based trial interval"
+
+[[node]]
+id = "exists_dampedChartTrial_of_small"
+source = "Facchinei–Pang, Algorithm 8.1.9, chart-based trial interval"
+
+[[node]]
+id = "dampedChartCutoff_mem_Ioc"
+source = "Facchinei–Pang, Algorithm 8.1.9, chart-based trial interval"

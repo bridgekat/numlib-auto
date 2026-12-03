@@ -1,0 +1,9 @@
+namespace = "Newton"
+
+[[node]]
+id = "IsDampedChartRun.eventually_error_le_model"
+source = "Facchinei–Pang, Theorem 8.1.10, local rate for chart-based iteration"
+
+[[node]]
+id = "uniform_nonsingular_dampedChart_convergence"
+source = "Facchinei–Pang, Theorem 8.1.10, local rate for chart-based iteration"

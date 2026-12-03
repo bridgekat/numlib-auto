@@ -1,0 +1,28 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "mixedFischerBurmeisterResidual"
+
+[[node]]
+id = "mixedFischerBurmeisterMerit"
+
+[[node]]
+id = "mixedResidualNewtonModels"
+
+[[node]]
+id = "contDiff_mixedFischerBurmeisterMerit"
+
+[[node]]
+id = "isSemismoothAt_mixedFischerBurmeisterResidual"
+
+[[node]]
+id = "isStronglySemismoothAt_mixedFischerBurmeisterResidual"
+
+[[node]]
+id = "gradient_mixedFischerBurmeisterMerit_eq_adjoint"
+
+[[node]]
+id = "mixedResidualCoordinate"
+
+[[node]]
+id = "hasFDerivAt_mixedResidualCoordinate"

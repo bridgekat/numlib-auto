@@ -1,0 +1,25 @@
+namespace = "Newton"
+
+[[node]]
+id = "DampedChartRemainder"
+source = "Facchinei–Pang, Theorem 8.1.10, chart-based trial interval"
+
+[[node]]
+id = "exists_dampedChartRemainder_of_tendsto"
+source = "Facchinei–Pang, Theorem 8.1.10, chart-based trial interval"
+
+[[node]]
+id = "exists_dampedChartStep"
+source = "Facchinei–Pang, Theorem 8.1.10, chart-based trial interval"
+
+[[node]]
+id = "exists_dampedChartRun"
+source = "Facchinei–Pang, Theorem 8.1.10, chart-based trial interval"
+
+[[node]]
+id = "IsDampedChartRun.residual_tendsto_zero"
+source = "Facchinei–Pang, Theorem 8.1.10, chart-based trial interval"
+
+[[node]]
+id = "IsDampedChartRun.eventually_exact"
+source = "Facchinei–Pang, Theorem 8.1.10, chart-based trial interval"

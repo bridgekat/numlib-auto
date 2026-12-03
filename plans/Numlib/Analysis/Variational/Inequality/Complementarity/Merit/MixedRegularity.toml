@@ -1,0 +1,13 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "mixedFreeFDeriv"
+
+[[node]]
+id = "mixedDerivativeSchur"
+
+[[node]]
+id = "IsMixedFischerBurmeisterRegular"
+
+[[node]]
+id = "IsMixedFischerBurmeisterRegular.of_isMixedSolution_of_isUnit"
