@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "theorem_5_4_15_smooth_multiplier_reconstruction"
+source = "Facchinei–Pang, Theorem 5.4.15(a), multiplier reconstruction"
+
+[[node]]
+id = "theorem_5_4_15_piecewiseC1_multiplier_of_primal_branch"
+source = "Facchinei–Pang, Theorem 5.4.15(a), multiplier regularity"

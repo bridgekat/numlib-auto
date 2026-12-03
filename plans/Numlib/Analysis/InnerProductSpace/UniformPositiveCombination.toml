@@ -1,0 +1,10 @@
+namespace = "ContinuousLinearMap"
+
+[[node]]
+id = "exists_norm_weighted_apply_le_mul_norm_sum_of_positive"
+
+[[node]]
+id = "_root_.Filter.Tendsto.smul_zero_of_norm_eventually_le"
+
+[[node]]
+id = "tendsto_weighted_apply_zero_of_compression_sum"

@@ -45,6 +45,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section04.ExtremeMultiplierSupport
 import NumlibSurface.FacchineiPang.Chapter05.Section04.FixedSetDirectionalConvergence
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ImplicitDirectionalAVI
 import NumlibSurface.FacchineiPang.Chapter05.Section04.LICQDirectionalAVI
+import NumlibSurface.FacchineiPang.Chapter05.Section04.LICQMultiplierReconstruction
 import NumlibSurface.FacchineiPang.Chapter05.Section04.LICQSCOC
 import NumlibSurface.FacchineiPang.Chapter05.Section04.MovingSetNonuniqueness
 import NumlibSurface.FacchineiPang.Chapter05.Section04.MovingSetStability

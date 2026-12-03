@@ -181,6 +181,7 @@ import Numlib.Analysis.Convex.Extremum.Perturbation
 import Numlib.Analysis.Convex.Extremum.Program
 import Numlib.Analysis.Convex.Extremum.Projection
 import Numlib.Analysis.Convex.Extremum.Prox
+import Numlib.Analysis.Convex.Extremum.QuadraticGradientUniformity
 import Numlib.Analysis.Convex.Function
 import Numlib.Analysis.Convex.Function.Continuity
 import Numlib.Analysis.Convex.Function.Convergence
@@ -349,6 +350,7 @@ import Numlib.Analysis.InnerProductSpace.Orthogonality.Normalize
 import Numlib.Analysis.InnerProductSpace.Orthogonality.Orthonormal
 import Numlib.Analysis.InnerProductSpace.Orthogonality.OrthonormalSeries
 import Numlib.Analysis.InnerProductSpace.PiL2
+import Numlib.Analysis.InnerProductSpace.PositiveCombination
 import Numlib.Analysis.InnerProductSpace.Projection.AffineNewtonModels
 import Numlib.Analysis.InnerProductSpace.Projection.Angle
 import Numlib.Analysis.InnerProductSpace.Projection.Box
@@ -395,6 +397,7 @@ import Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral
 import Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral.Basis
 import Numlib.Analysis.InnerProductSpace.Spectrum.CompactSpectral.Normal
 import Numlib.Analysis.InnerProductSpace.Spectrum.SingularValues
+import Numlib.Analysis.InnerProductSpace.UniformPositiveCombination
 import Numlib.Analysis.InnerProductSpace.WeakCompactness
 import Numlib.Analysis.IntegralEquations.Basic
 import Numlib.Analysis.IntegralEquations.L2Kernel
@@ -1392,6 +1395,7 @@ import Numlib.Optimization.Constrained.DirectionalVIConvergence
 import Numlib.Optimization.Constrained.ExtremeMultiplierSupport
 import Numlib.Optimization.Constrained.KKTDirection
 import Numlib.Optimization.Constrained.KKTIsolation
+import Numlib.Optimization.Constrained.LICQMultiplierReconstruction
 import Numlib.Optimization.Constrained.LICQSCOC
 import Numlib.Optimization.Constrained.MultiplierLimits
 import Numlib.Optimization.Constrained.MultiplierStability

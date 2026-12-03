@@ -44,6 +44,7 @@ import NumlibSurface.FacchineiPang.Chapter06.Section07.Identification
 import NumlibSurface.FacchineiPang.Chapter06.Section07.WeakThreshold
 import NumlibSurface.FacchineiPang.Chapter06.Section08.ExactPenalty
 import NumlibSurface.FacchineiPang.Chapter06.Section08.MetricRegularity
+import NumlibSurface.FacchineiPang.Chapter06.Section08.QuadraticGradientUniformity
 import NumlibSurface.FacchineiPang.Chapter06.Section08.TwoSetNormals
 
 /-!

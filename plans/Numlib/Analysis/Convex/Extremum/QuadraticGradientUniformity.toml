@@ -1,0 +1,16 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "quadraticConstraint"
+
+[[node]]
+id = "hasGradientAt_quadraticConstraint"
+
+[[node]]
+id = "quadraticConstraint_translate"
+
+[[node]]
+id = "exists_lower_norm_weighted_gradient_of_quadratic_zero"
+
+[[node]]
+id = "exists_lower_norm_active_quadratic_gradient_of_strict"
