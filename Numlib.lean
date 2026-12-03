@@ -59,6 +59,7 @@ import Numlib.Analysis.Calculus.PartialDeriv
 import Numlib.Analysis.Calculus.PiecewiseAffine
 import Numlib.Analysis.Calculus.PiecewiseAffine.Lipschitz
 import Numlib.Analysis.Calculus.PiecewiseAffine.Orientation
+import Numlib.Analysis.Calculus.PiecewiseAffine.InverseGraph
 import Numlib.Analysis.Calculus.PiecewiseAffine.Polyhedral
 import Numlib.Analysis.Calculus.PiecewiseAffine.Selection
 import Numlib.Analysis.Calculus.Rademacher
@@ -144,6 +145,7 @@ import Numlib.Analysis.Convex.Polyhedral.Function
 import Numlib.Analysis.Convex.Polyhedral.Homogeneous
 import Numlib.Analysis.Convex.Polyhedral.NormalCone
 import Numlib.Analysis.Convex.Polyhedral.NormalForm
+import Numlib.Analysis.Convex.Polyhedral.Multifunction
 import Numlib.Analysis.Convex.Polyhedral.Piecewise
 import Numlib.Analysis.Convex.Polyhedral.Quadratic
 import Numlib.Analysis.Convex.Polyhedral.Recession
@@ -605,6 +607,7 @@ import Numlib.Analysis.Variational.Inequality.Recession
 import Numlib.Analysis.Variational.Inequality.Sensitivity
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Index
 import Numlib.Analysis.Variational.Inequality.Sensitivity.NaturalErrorBound
+import Numlib.Analysis.Variational.Inequality.Sensitivity.Polyhedral
 import Numlib.Analysis.Variational.Inequality.Sensitivity.Perturbation
 import Numlib.Analysis.Variational.Inequality.Sensitivity.SetStability
 import Numlib.Analysis.Variational.Inequality.Standard

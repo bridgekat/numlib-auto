@@ -7,6 +7,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section01.IsolatingHomotopy
 import NumlibSurface.FacchineiPang.Chapter05.Section01.ParametricSensitivity
 import NumlibSurface.FacchineiPang.Chapter05.Section01.Sensitivity
 import NumlibSurface.FacchineiPang.Chapter05.Section01.SensitivityCounterexample
+import NumlibSurface.FacchineiPang.Chapter05.Section05.Polyhedral
 import NumlibSurface.FacchineiPang.Chapter05.Section05.Semistability
 
 /-!

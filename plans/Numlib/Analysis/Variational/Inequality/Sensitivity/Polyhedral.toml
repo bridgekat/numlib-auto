@@ -1,0 +1,11 @@
+[[node]]
+id = "ConvexAnalysis.Polyhedral.isPolyhedralMultifunction_normalMap_preimage_singleton"
+
+[[node]]
+id = "ConvexAnalysis.Polyhedral.isVariationalInequalitySemistable_affine"
+
+[[node]]
+id = "ConvexAnalysis.Polyhedral.hasLocalNaturalErrorBound_affine"
+
+[[node]]
+id = "AffineVI.exists_pos_infDist_kernel_le_norm_naturalMap_of_polyhedral"

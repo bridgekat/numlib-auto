@@ -1,0 +1,7 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "IsPolyhedralMultifunction"
+
+[[node]]
+id = "IsPolyhedralMultifunction.exists_local_upper_bound"

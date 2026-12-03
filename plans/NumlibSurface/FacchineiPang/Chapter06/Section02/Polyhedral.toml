@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "corollary_6_2_2_polyhedral"
+source = "Facchinei–Pang, Corollary 6.2.2, solvable AVI conclusion"
+
+[[node]]
+id = "corollary_6_2_3"
+source = "Facchinei–Pang, Corollary 6.2.3"
