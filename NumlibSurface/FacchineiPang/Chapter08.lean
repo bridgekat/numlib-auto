@@ -19,6 +19,9 @@ import NumlibSurface.FacchineiPang.Chapter08.Section03.QuadraticRate
 import NumlibSurface.FacchineiPang.Chapter08.Section03.ResidualRates
 import NumlibSurface.FacchineiPang.Chapter08.Section03.SemismoothArmijo
 import NumlibSurface.FacchineiPang.Chapter08.Section03.SequenceCluster
+import NumlibSurface.FacchineiPang.Chapter08.Section03.VerticalLineSearch
+import NumlibSurface.FacchineiPang.Chapter08.Section04.ClarkeSteepest
+import NumlibSurface.FacchineiPang.Chapter08.Section04.DirectionalTrustRegion
 import NumlibSurface.FacchineiPang.Chapter08.Section04.RightDerivative
 
 /-!

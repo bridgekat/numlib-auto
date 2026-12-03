@@ -1,0 +1,32 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "HomotopyParameters"
+[[node]]
+id = "homotopyNeighborhood"
+[[node]]
+id = "homotopyInitialData"
+[[node]]
+id = "homotopyTermination"
+[[node]]
+id = "homotopyNewtonAccepts"
+[[node]]
+id = "homotopyParameterAccepts"
+[[node]]
+id = "homotopyStep"
+[[node]]
+id = "algorithm_11_7_2"
+source = "Facchinei–Pang, Algorithm 11.7.2"
+[[node]]
+id = "homotopyStep_residual"
+[[node]]
+id = "exists_homotopyNewtonIndex"
+[[node]]
+id = "homotopyParameterAccepts_of_le"
+[[node]]
+id = "lemma_11_7_5_corrected"
+source = "Facchinei–Pang, Lemma 11.7.5, corrected lower bound"
+[[node]]
+id = "exists_homotopyStep"
+[[node]]
+id = "theorem_11_7_6_b"
+source = "Facchinei–Pang, Theorem 11.7.6(b)"

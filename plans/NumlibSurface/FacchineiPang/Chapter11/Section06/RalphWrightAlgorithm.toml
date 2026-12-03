@@ -1,5 +1,4 @@
 namespace = "FacchineiPang.Chapter11"
-desc = "The Ralph–Wright algorithm with the corrected fast centrality relaxation."
 [[node]]
 id = "RalphWrightParameters"
 [[node]]

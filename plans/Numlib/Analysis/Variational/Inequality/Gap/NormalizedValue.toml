@@ -1,0 +1,10 @@
+namespace = "DGap"
+
+[[node]]
+id = "tendsto_normalized_value_small_large_weights"
+
+[[node]]
+id = "exists_small_large_weights_normalized_value_le"
+
+[[node]]
+id = "tendsto_normalized_value_of_tendsto_point"

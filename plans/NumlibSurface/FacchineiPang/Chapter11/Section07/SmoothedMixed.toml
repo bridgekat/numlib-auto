@@ -1,0 +1,20 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "smoothedComplementarityResidual"
+[[node]]
+id = "smoothedMixedResidual"
+[[node]]
+id = "smoothedMixedResidual_eq_zero_iff"
+[[node]]
+id = "smoothedMixedResidual_sq"
+[[node]]
+id = "abs_smoothedMixedResidual_sq_sub_le"
+[[node]]
+id = "smoothedMixedDerivative"
+[[node]]
+id = "smoothedMixedDerivative_apply"
+[[node]]
+id = "hasFDerivAt_smoothedMixedResidual"
+[[node]]
+id = "lemma_11_7_3"
+source = "Facchinei–Pang, Lemma 11.7.3"

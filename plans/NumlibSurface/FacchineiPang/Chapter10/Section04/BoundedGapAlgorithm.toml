@@ -1,0 +1,21 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "algorithm_10_4_19_outer"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Algorithm 10.4.19, outer run"
+
+[[node]]
+id = "algorithm_10_4_19_terminal"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Algorithm 10.4.19, terminal run"
+
+[[node]]
+id = "theorem_10_4_22_a"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.22(a)"
+
+[[node]]
+id = "theorem_10_4_22_b_bounded"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.22(b), boundedness"
+
+[[node]]
+id = "theorem_10_4_22_b"
+source = "Facchinei–Pang, Finite-Dimensional Variational Inequalities and Complementarity Problems, Theorem 10.4.22(b)"

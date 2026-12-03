@@ -1,0 +1,7 @@
+namespace = "Optimization"
+
+[[node]]
+id = "IsClarkeRegularAt"
+
+[[node]]
+id = "IsClarkeRegularAt.hasDerivWithinAt_ray"

@@ -1,0 +1,4 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "counterexample_11_7_5_printed_upper"
+source = "Facchinei–Pang, Lemma 11.7.5, counterexample to the printed upper bound"

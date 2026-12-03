@@ -1,0 +1,13 @@
+namespace = "DGap"
+
+[[node]]
+id = "BoundedGapTerminalRun"
+
+[[node]]
+id = "BoundedGapOuterRun"
+
+[[node]]
+id = "BoundedGapTerminalRun.bounded_and_isSolution_of_subseq"
+
+[[node]]
+id = "BoundedGapOuterRun.isBounded_range"

@@ -38,6 +38,11 @@ import NumlibSurface.FacchineiPang.Chapter11.Section06.CentralSteps
 import NumlibSurface.FacchineiPang.Chapter11.Section06.RalphWrightAlgorithm
 import NumlibSurface.FacchineiPang.Chapter11.Section06.RalphWrightConvergence
 import NumlibSurface.FacchineiPang.Chapter11.Section06.SafeStep
+import NumlibSurface.FacchineiPang.Chapter11.Section07.HomotopyAlgorithm
+import NumlibSurface.FacchineiPang.Chapter11.Section07.HomotopyCounterexample
+import NumlibSurface.FacchineiPang.Chapter11.Section07.ReducedSchur
+import NumlibSurface.FacchineiPang.Chapter11.Section07.SmoothedFischerBurmeister
+import NumlibSurface.FacchineiPang.Chapter11.Section07.SmoothedMixed
 import NumlibSurface.FacchineiPang.Chapter11.Section08.Consistency
 import NumlibSurface.FacchineiPang.Chapter11.Section08.Plus
 import NumlibSurface.FacchineiPang.Chapter11.Section08.PlusExamples

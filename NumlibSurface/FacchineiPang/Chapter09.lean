@@ -36,8 +36,12 @@ import NumlibSurface.FacchineiPang.Chapter09.Section05.Mangasarian
 import NumlibSurface.FacchineiPang.Chapter09.Section05.MangasarianJacobian
 import NumlibSurface.FacchineiPang.Chapter09.Section05.Merit
 import NumlibSurface.FacchineiPang.Chapter09.Section05.MinimumStationarity
+import NumlibSurface.FacchineiPang.Chapter09.Section05.OrthantMerit
+import NumlibSurface.FacchineiPang.Chapter09.Section05.OrthantSublevels
 import NumlibSurface.FacchineiPang.Chapter09.Section05.RawDirectionStationarity
+import NumlibSurface.FacchineiPang.Chapter09.Section05.RowSignCorrection
 import NumlibSurface.FacchineiPang.Chapter09.Section05.Semicopositive
+import NumlibSurface.FacchineiPang.Chapter09.Section05.SmallSublevels
 import NumlibSurface.FacchineiPang.Chapter09.Section05.SuperlinearProduct
 
 /-!

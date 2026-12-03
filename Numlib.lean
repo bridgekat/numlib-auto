@@ -682,11 +682,14 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.MixedNewton
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.MixedRegularity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.MixedStationarity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ModelBound
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.NonnegativePenalty
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.NonnegativePenaltyBounds
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.RayJacobian
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Regularity
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.RowwiseModels
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.ScalarDerivativeSigns
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.Semismooth
+import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.SmallSublevels
 import Numlib.Analysis.Variational.Inequality.Complementarity.Merit.SuperlinearProduct
 import Numlib.Analysis.Variational.Inequality.Complementarity.MixedPZero
 import Numlib.Analysis.Variational.Inequality.Complementarity.OrthantNewtonModels
@@ -707,6 +710,8 @@ import Numlib.Analysis.Variational.Inequality.Gap.AdaptiveLineSearch
 import Numlib.Analysis.Variational.Inequality.Gap.AdaptiveLineSearchConvergence
 import Numlib.Analysis.Variational.Inequality.Gap.AffineNewtonModels
 import Numlib.Analysis.Variational.Inequality.Gap.AffineSemistability
+import Numlib.Analysis.Variational.Inequality.Gap.BoundedLineSearch
+import Numlib.Analysis.Variational.Inequality.Gap.BoundedOuterConvergence
 import Numlib.Analysis.Variational.Inequality.Gap.Coercivity
 import Numlib.Analysis.Variational.Inequality.Gap.DGap
 import Numlib.Analysis.Variational.Inequality.Gap.DGapCoercivity
@@ -724,6 +729,7 @@ import Numlib.Analysis.Variational.Inequality.Gap.LinearizedLineSearch
 import Numlib.Analysis.Variational.Inequality.Gap.NewtonLineSearch
 import Numlib.Analysis.Variational.Inequality.Gap.NewtonLineSearchLocal
 import Numlib.Analysis.Variational.Inequality.Gap.NewtonUnitSteps
+import Numlib.Analysis.Variational.Inequality.Gap.NormalizedValue
 import Numlib.Analysis.Variational.Inequality.Gap.Regularized
 import Numlib.Analysis.Variational.Inequality.Gap.Stationarity
 import Numlib.Analysis.Variational.Inequality.Gap.StrictNewtonPositivity
@@ -1351,11 +1357,14 @@ import Numlib.Optimization.ModelBased.RegularizationUpdate
 import Numlib.Optimization.ModelBased.SupportDescent
 import Numlib.Optimization.ModelBased.TaylorModel
 import Numlib.Optimization.ModelBased.TaylorRegularizationRun
+import Numlib.Optimization.ModelBased.TrustRegion.DirectionalModel
 import Numlib.Optimization.ModelBased.TrustRegionRun
 import Numlib.Optimization.ModelBased.TrustRegionUpdate
 import Numlib.Optimization.NonlinearConjugateGradient
 import Numlib.Optimization.Optimality.Approximate
 import Numlib.Optimization.Optimality.Clarke
+import Numlib.Optimization.Optimality.ClarkeRegular
+import Numlib.Optimization.Optimality.ClarkeSteepest
 import Numlib.Optimization.Optimality.ConstrainedMeasure
 import Numlib.Optimization.Optimality.ConvexSet
 import Numlib.Optimization.Optimality.CurveConditions
@@ -1425,6 +1434,7 @@ import Numlib.Topology.MetricSpace.SequenceCluster
 import Numlib.Topology.OpenCoverSpanningTree
 import Numlib.Topology.Order.IntermediateValue
 import Numlib.Topology.Order.OpenImage
+import Numlib.Topology.Order.SummableDescent
 import Numlib.Topology.Semicontinuity.CompactModels
 import Numlib.Topology.Semicontinuity.SequentialLift
 import Numlib.Topology.Semicontinuity.SetLimits

@@ -1,0 +1,7 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "exists_pos_isBounded_fischerBurmeisterMerit_sublevel"
+
+[[node]]
+id = "isBounded_range_of_tendsto_fischerBurmeisterMerit_zero"

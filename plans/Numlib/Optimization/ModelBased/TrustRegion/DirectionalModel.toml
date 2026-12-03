@@ -1,0 +1,40 @@
+namespace = "Optimization"
+
+[[node]]
+id = "IsRadialDirectionalModel"
+
+[[node]]
+id = "directionalPredictedDecrease"
+
+[[node]]
+id = "directionalCriticality"
+
+[[node]]
+id = "directionalCauchyFactor"
+
+[[node]]
+id = "IsRadialDirectionalModel.upperSemicontinuous_predictedDecrease"
+
+[[node]]
+id = "exists_decrementMeasure_eq_of_upperSemicontinuous"
+
+[[node]]
+id = "exists_directionalCriticality_eq"
+
+[[node]]
+id = "le_directionalCriticality"
+
+[[node]]
+id = "directionalCriticality_nonneg"
+
+[[node]]
+id = "directionalCriticality_mono"
+
+[[node]]
+id = "min_mul_directionalCriticality_le"
+
+[[node]]
+id = "directionalPredictedDecrease_le"
+
+[[node]]
+id = "cauchy_le_directionalPredictedDecrease"

@@ -1,0 +1,17 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "complementaryPrincipal"
+[[node]]
+id = "reducedComplementarySchur"
+[[node]]
+id = "lemma_11_7_4"
+source = "Facchinei–Pang, Lemma 11.7.4, nonsingularity for sign-admissible limit coefficients"
+[[node]]
+id = "homotopy_diagonal_limit_sign"
+source = "Facchinei–Pang, Lemma 11.7.4, admissibility of the limiting diagonal"
+[[node]]
+id = "complementaryZeroIndices"
+[[node]]
+id = "complementaryRetainedIndices"
+[[node]]
+id = "extendComplementaryCoords"

@@ -23,6 +23,8 @@ import NumlibSurface.FacchineiPang.Chapter10.Section04.AdaptiveGapConvergence
 import NumlibSurface.FacchineiPang.Chapter10.Section04.AdaptiveGapCounterexample
 import NumlibSurface.FacchineiPang.Chapter10.Section04.AdaptiveGapLineSearch
 import NumlibSurface.FacchineiPang.Chapter10.Section04.AffineGapModels
+import NumlibSurface.FacchineiPang.Chapter10.Section04.BoundedGapAlgorithm
+import NumlibSurface.FacchineiPang.Chapter10.Section04.BoundedGapLimits
 import NumlibSurface.FacchineiPang.Chapter10.Section04.CurvedNewtonPositivity
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapJacobianCounterexample
 import NumlibSurface.FacchineiPang.Chapter10.Section04.GapLineSearchCounterexample

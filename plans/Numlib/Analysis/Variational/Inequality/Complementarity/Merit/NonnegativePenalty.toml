@@ -1,0 +1,16 @@
+namespace = "Complementarity"
+
+[[node]]
+id = "orthantMerit"
+
+[[node]]
+id = "orthantMerit_nonneg"
+
+[[node]]
+id = "orthantMerit_eq_zero_iff"
+
+[[node]]
+id = "continuous_orthantMerit"
+
+[[node]]
+id = "hasGradientAt_orthantMerit_of_solution"

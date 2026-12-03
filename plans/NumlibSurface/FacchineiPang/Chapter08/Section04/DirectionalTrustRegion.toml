@@ -1,0 +1,37 @@
+namespace = "FacchineiPang.Chapter08"
+
+[[node]]
+id = "TrustRegionDirectionalModel"
+source = "Facchinei–Pang, §8.4"
+
+[[node]]
+id = "TrustRegionRun"
+source = "Facchinei–Pang, §8.4"
+
+[[node]]
+id = "TrustRegionConsistency"
+source = "Facchinei–Pang, §8.4"
+
+[[node]]
+id = "algorithm_8_4_1_direction"
+source = "Facchinei–Pang, §8.4"
+
+[[node]]
+id = "proposition_8_4_2"
+source = "Facchinei–Pang, §8.4"
+
+[[node]]
+id = "TrustRegionConsistency.tendsto_criticality"
+source = "Facchinei–Pang, §8.4"
+
+[[node]]
+id = "proposition_8_4_3_consistency_forces_stationarity"
+source = "Facchinei–Pang, §8.4"
+
+[[node]]
+id = "proposition_8_4_3"
+source = "Facchinei–Pang, §8.4"
+
+[[node]]
+id = "theorem_8_4_4"
+source = "Facchinei–Pang, §8.4"

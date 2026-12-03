@@ -1,0 +1,27 @@
+namespace = "FacchineiPang.Chapter11"
+[[node]]
+id = "smoothedFischerBurmeister"
+[[node]]
+id = "smoothedFischerBurmeister_eq_zero_iff"
+[[node]]
+id = "lemma_11_7_1_a"
+source = "Facchinei–Pang, Lemma 11.7.1(a)"
+[[node]]
+id = "lemma_11_7_1_c_corrected"
+source = "Facchinei–Pang, Lemma 11.7.1(c), corrected constant"
+[[node]]
+id = "lemma_11_7_1_d_corrected"
+source = "Facchinei–Pang, Lemma 11.7.1(d), corrected constants"
+[[node]]
+id = "lemma_11_7_1_e"
+source = "Facchinei–Pang, Lemma 11.7.1(e)"
+[[node]]
+id = "counterexample_11_7_1_c_d_printed"
+source = "Facchinei–Pang, Lemma 11.7.1(c,d), counterexamples to the printed constants"
+[[node]]
+id = "lemma_11_7_1_b"
+source = "Facchinei–Pang, Lemma 11.7.1(b)"
+[[node]]
+id = "smoothedFischerBurmeister_deriv_first"
+[[node]]
+id = "abs_deriv_deriv_smoothedFischerBurmeister_sq_le"

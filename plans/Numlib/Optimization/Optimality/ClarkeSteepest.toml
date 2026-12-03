@@ -1,0 +1,7 @@
+namespace = "Optimization"
+
+[[node]]
+id = "clarkeSteepestDirection"
+
+[[node]]
+id = "HasClarkeSupport.steepestDirection"

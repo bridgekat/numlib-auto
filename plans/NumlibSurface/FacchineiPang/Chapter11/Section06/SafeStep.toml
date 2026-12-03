@@ -1,5 +1,4 @@
 namespace = "FacchineiPang.Chapter11"
-desc = "The corrected uniform safe-step estimate for the Ralph–Wright method."
 [[node]]
 id = "centeredStep_product"
 source = "Facchinei–Pang, Lemma 11.6.1, product identity"
