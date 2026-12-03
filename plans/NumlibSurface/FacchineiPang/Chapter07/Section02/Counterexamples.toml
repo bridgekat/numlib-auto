@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter07"
+
+[[node]]
+id = "theorem_7_2_5_model_choices_counterexample"
+source = "Facchinei–Pang, Volume II, Theorem 7.2.5, uniqueness correction"
+
+[[node]]
+id = "proposition_7_2_9_unrestricted_neighborhood_counterexample"
+source = "Facchinei–Pang, Volume II, Proposition 7.2.9, neighborhood correction"

@@ -37,6 +37,7 @@ import Numlib.Analysis.Calculus.FDeriv.Iterated
 import Numlib.Analysis.Calculus.FDeriv.LipschitzIterated
 import Numlib.Analysis.Calculus.FDeriv.LocalHomeomorphism
 import Numlib.Analysis.Calculus.FDeriv.SecondOrderChainRule
+import Numlib.Analysis.Calculus.FDeriv.UniformRemainder
 import Numlib.Analysis.Calculus.HermiteGenocchi
 import Numlib.Analysis.Calculus.HermiteInterpolation
 import Numlib.Analysis.Calculus.HolderSpace
@@ -890,6 +891,8 @@ import Numlib.Nonlinear.DifferenceJacobian
 import Numlib.Nonlinear.FixedPoint
 import Numlib.Nonlinear.MonotoneNewton
 import Numlib.Nonlinear.Newton
+import Numlib.Nonlinear.Newton.Model
+import Numlib.Nonlinear.Newton.ModelConvergence
 import Numlib.Nonlinear.Order
 import Numlib.Nonlinear.OseenPicard
 import Numlib.Nonlinear.QuasiNewton
@@ -1151,6 +1154,7 @@ import Numlib.RingTheory.Polynomial.ShiftedPowers
 import Numlib.Topology.Algebra.InfiniteSum.Group
 import Numlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
 import Numlib.Topology.Algebra.Polynomial
+import Numlib.Topology.BilipschitzPerturbation
 import Numlib.Topology.ContinuousMap.ArzelaAscoli
 import Numlib.Topology.ContinuousMap.Compact
 import Numlib.Topology.Degree.BoundedPerturbation
