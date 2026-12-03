@@ -1143,6 +1143,7 @@ import Numlib.Topology.MetricSpace.Bounded
 import Numlib.Topology.OpenCoverSpanningTree
 import Numlib.Topology.Order.IntermediateValue
 import Numlib.Topology.Order.OpenImage
+import Numlib.Topology.Semicontinuity.SequentialLift
 import Numlib.Topology.Semicontinuity.SetLimits
 import Numlib.Topology.Separation.Regular
 import Numlib.Topology.TietzeExtension

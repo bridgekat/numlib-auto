@@ -1,0 +1,9 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "lemma_4_2_14"
+source = "Facchinei–Pang, Lemma 4.2.14, with eventual membership in (c)"
+
+[[node]]
+id = "lemma_4_2_14_all_index_counterexample"
+source = "Counterexample to the all-index requirement preceding Facchinei–Pang, Lemma 4.2.14"

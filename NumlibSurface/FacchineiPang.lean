@@ -88,6 +88,8 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * Proposition 4.2.1 discards identically zero scalar comparisons when constructing
   the hyperplane arrangement. Distinct affine maps may agree in some coordinates.
 * The fiber parameter in Proposition 4.2.2(b) lies in the codomain $\mathbb R^m$.
+* Lemma 4.2.14 uses eventual sequential lifts for inverse lower hemicontinuity.
+  An open inclusion of the positive half-line refutes the printed all-index condition.
 * Proposition 5.1.2 and Lemma 5.1.7 use bounded localization. The Lean counterexample
   takes $K=\mathbb R$ and $F(x)=x/(1+x^2)$, with shifted solutions escaping to infinity.
   Lemma 5.1.7 also makes continuity on the localization explicit, as used in its proof.
