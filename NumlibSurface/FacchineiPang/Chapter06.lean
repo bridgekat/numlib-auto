@@ -38,12 +38,17 @@ import NumlibSurface.FacchineiPang.Chapter06.Section05.VariationalPrinciple
 import NumlibSurface.FacchineiPang.Chapter06.Section06.AnalyticComparison
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ErrorBounds
 import NumlibSurface.FacchineiPang.Chapter06.Section06.ImplicitErrorBound
+import NumlibSurface.FacchineiPang.Chapter06.Section06.LowerEnvelopeComparison
 import NumlibSurface.FacchineiPang.Chapter06.Section06.Projection
+import NumlibSurface.FacchineiPang.Chapter06.Section06.ProjectionComplement
+import NumlibSurface.FacchineiPang.Chapter06.Section06.ProjectionSubanalytic
 import NumlibSurface.FacchineiPang.Chapter06.Section06.Subanalytic
+import NumlibSurface.FacchineiPang.Chapter06.Section06.SubanalyticCurveComparison
 import NumlibSurface.FacchineiPang.Chapter06.Section07.Identification
 import NumlibSurface.FacchineiPang.Chapter06.Section07.WeakThreshold
 import NumlibSurface.FacchineiPang.Chapter06.Section08.ExactPenalty
 import NumlibSurface.FacchineiPang.Chapter06.Section08.MetricRegularity
+import NumlibSurface.FacchineiPang.Chapter06.Section08.QuadraticAbadie
 import NumlibSurface.FacchineiPang.Chapter06.Section08.QuadraticGradientUniformity
 import NumlibSurface.FacchineiPang.Chapter06.Section08.TwoSetNormals
 

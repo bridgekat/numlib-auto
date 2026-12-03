@@ -13,8 +13,15 @@ import Numlib.Algebra.Polynomial.Derivative
 import Numlib.Algebra.Polynomial.MinDegreeRepresentation
 import Numlib.Algebra.Polynomial.Roots
 import Numlib.Algebra.Polynomial.Taylor
+import Numlib.Analysis.Analytic.BoundedProjection
+import Numlib.Analysis.Analytic.LowerEnvelopeComparison
+import Numlib.Analysis.Analytic.PolyhedralSemianalytic
 import Numlib.Analysis.Analytic.PowerComparison
+import Numlib.Analysis.Analytic.SemianalyticClosure
 import Numlib.Analysis.Analytic.Subanalytic
+import Numlib.Analysis.Analytic.SubanalyticClosure
+import Numlib.Analysis.Analytic.SubanalyticGraphs
+import Numlib.Analysis.Analytic.SubanalyticProjection
 import Numlib.Analysis.Asymptotics.Pow
 import Numlib.Analysis.Calculus.AddTorsor.AffineMap
 import Numlib.Analysis.Calculus.ContDiff.ConstOffCompact
@@ -118,6 +125,7 @@ import Numlib.Analysis.Calculus.PiecewiseAffine.InjectiveDegree
 import Numlib.Analysis.Calculus.PiecewiseAffine.Inverse
 import Numlib.Analysis.Calculus.PiecewiseAffine.Lipschitz
 import Numlib.Analysis.Calculus.PiecewiseAffine.OpenInverse
+import Numlib.Analysis.Calculus.PiecewiseAffine.OpenMap
 import Numlib.Analysis.Calculus.PiecewiseAffine.Orientation
 import Numlib.Analysis.Calculus.PiecewiseAffine.InverseGraph
 import Numlib.Analysis.Calculus.PiecewiseAffine.OrientationDegree
@@ -144,6 +152,7 @@ import Numlib.Analysis.Convex.Bifunction.Cofinite
 import Numlib.Analysis.Convex.Bregman
 import Numlib.Analysis.Convex.Cone.DualRelativeInterior
 import Numlib.Analysis.Convex.Cone.InnerDual
+import Numlib.Analysis.Convex.Cone.Planar
 import Numlib.Analysis.Convex.Duality.Barrier
 import Numlib.Analysis.Convex.Duality.Conjugate
 import Numlib.Analysis.Convex.Duality.Continuity
@@ -181,6 +190,7 @@ import Numlib.Analysis.Convex.Extremum.Perturbation
 import Numlib.Analysis.Convex.Extremum.Program
 import Numlib.Analysis.Convex.Extremum.Projection
 import Numlib.Analysis.Convex.Extremum.Prox
+import Numlib.Analysis.Convex.Extremum.QuadraticAbadie
 import Numlib.Analysis.Convex.Extremum.QuadraticGradientUniformity
 import Numlib.Analysis.Convex.Function
 import Numlib.Analysis.Convex.Function.Continuity
@@ -357,6 +367,7 @@ import Numlib.Analysis.InnerProductSpace.Projection.Box
 import Numlib.Analysis.InnerProductSpace.Projection.ClosedBall
 import Numlib.Analysis.InnerProductSpace.Projection.Compression
 import Numlib.Analysis.InnerProductSpace.Projection.Convex
+import Numlib.Analysis.InnerProductSpace.Projection.CriticalConeGeometry
 import Numlib.Analysis.InnerProductSpace.Projection.Curvature
 import Numlib.Analysis.InnerProductSpace.Projection.DirectionalCriticalCone
 import Numlib.Analysis.InnerProductSpace.Projection.Distance
@@ -654,6 +665,7 @@ import Numlib.Analysis.Variational.Forms.Minimax
 import Numlib.Analysis.Variational.Forms.Minimization
 import Numlib.Analysis.Variational.Forms.WeakMinimization
 import Numlib.Analysis.Variational.Inequality.Affine
+import Numlib.Analysis.Variational.Inequality.AffineConeReduction
 import Numlib.Analysis.Variational.Inequality.AffineConvexity
 import Numlib.Analysis.Variational.Inequality.AffineCopositiveExistence
 import Numlib.Analysis.Variational.Inequality.AffineCriticalMap
@@ -662,6 +674,8 @@ import Numlib.Analysis.Variational.Inequality.AffineDomain
 import Numlib.Analysis.Variational.Inequality.AffineDomainDegree
 import Numlib.Analysis.Variational.Inequality.AffineInterior
 import Numlib.Analysis.Variational.Inequality.AffineKernel
+import Numlib.Analysis.Variational.Inequality.AffineNormalInjective
+import Numlib.Analysis.Variational.Inequality.AffinePlanarInjective
 import Numlib.Analysis.Variational.Inequality.AffinePolyhedral
 import Numlib.Analysis.Variational.Inequality.AffineRecession
 import Numlib.Analysis.Variational.Inequality.AffineResidual
@@ -1577,6 +1591,7 @@ import Numlib.Topology.LocalHomeomorphism.Continuation
 import Numlib.Topology.LocalHomeomorphism.OpenImage
 import Numlib.Topology.LocalHomeomorphism.PathFamily
 import Numlib.Topology.LocalHomeomorphism.Proper
+import Numlib.Topology.LocalHomeomorphism.PuncturedAffine
 import Numlib.Topology.LocalHomeomorphism.RestrictedProper
 import Numlib.Topology.LocalHomeomorphism.UniformInverse
 import Numlib.Topology.Maps.BoundedFiberLocalization

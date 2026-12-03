@@ -1,0 +1,240 @@
+/-
+Copyright (c) 2026 Great Bay University. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import Mathlib.Analysis.Analytic.Constructions
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Numlib.Analysis.Analytic.Subanalytic
+
+/-!
+# Local closure properties of semianalytic sets
+-/
+
+open Bornology Metric Set Topology
+
+namespace RealAnalyticGeometry
+
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+private theorem IsBasicSemianalyticOn.restrict {U V A : Set E}
+    (h : IsBasicSemianalyticOn U A) (hVU : V ⊆ U) :
+    IsBasicSemianalyticOn V (A ∩ V) := by
+  obtain ⟨p, q, hp, hq, rfl⟩ := h
+  refine ⟨p, q, fun f hf ↦ (hp f hf).mono hVU, fun f hf ↦ (hq f hf).mono hVU, ?_⟩
+  ext x
+  exact ⟨fun h ↦ ⟨h.2, h.1.2⟩, fun h ↦ ⟨⟨hVU h.1, h.2⟩, h.1⟩⟩
+
+private theorem IsBasicSemianalyticOn.inter {U A B : Set E}
+    (hA : IsBasicSemianalyticOn U A) (hB : IsBasicSemianalyticOn U B) :
+    IsBasicSemianalyticOn U (A ∩ B) := by
+  classical
+  obtain ⟨p, q, hp, hq, rfl⟩ := hA
+  obtain ⟨r, s, hr, hs, rfl⟩ := hB
+  refine ⟨p ∪ r, q ∪ s, fun f hf ↦ (Finset.mem_union.mp hf).elim (hp f) (hr f),
+    fun f hf ↦ (Finset.mem_union.mp hf).elim (hq f) (hs f), ?_⟩
+  ext x
+  simp only [mem_inter_iff, mem_ofPred_eq, Finset.mem_union, or_imp, forall_and]
+  tauto
+
+private theorem IsBasicSemianalyticOn.preimage {U A : Set F} {f : E → F}
+    (hA : IsBasicSemianalyticOn U A) (hf : AnalyticOnNhd ℝ f (f ⁻¹' U)) :
+    IsBasicSemianalyticOn (f ⁻¹' U) (f ⁻¹' A) := by
+  classical
+  obtain ⟨p, q, hp, hq, rfl⟩ := hA
+  refine ⟨p.image (fun g ↦ g ∘ f), q.image (fun g ↦ g ∘ f), ?_, ?_, ?_⟩
+  · intro k hk
+    obtain ⟨g, hg, he⟩ := Finset.mem_image.mp hk
+    rw [← he]
+    exact (hp g hg).comp hf (fun _ hx ↦ hx)
+  · intro k hk
+    obtain ⟨g, hg, he⟩ := Finset.mem_image.mp hk
+    rw [← he]
+    exact (hq g hg).comp hf (fun _ hx ↦ hx)
+  · ext x
+    simp
+    tauto
+
+/-- A union of two semianalytic sets is semianalytic. -/
+theorem IsSemianalytic.union {S T : Set E} (hS : IsSemianalytic S) (hT : IsSemianalytic T) :
+    IsSemianalytic (S ∪ T) := by
+  classical
+  intro x
+  obtain ⟨U, hU, hxU, p, hp, hS⟩ := hS x
+  obtain ⟨V, hV, hxV, q, hq, hT⟩ := hT x
+  let W := U ∩ V
+  let r := (p.image (fun A ↦ A ∩ W)) ∪ (q.image (fun B ↦ B ∩ W))
+  have hrestrict {A B : Set E} {u : Finset (Set E)} (hWB : W ⊆ B)
+      (he : A ∩ B = ⋃ C ∈ u, C) : A ∩ W = ⋃ C ∈ u, C ∩ W := by
+    ext y
+    constructor
+    · rintro ⟨hy, hw⟩
+      have hmem : y ∈ A ∩ B := ⟨hy, hWB hw⟩
+      rw [he] at hmem
+      obtain ⟨C, hC, hyC⟩ := mem_iUnion₂.mp hmem
+      exact mem_iUnion₂.mpr ⟨C, hC, ⟨hyC, hw⟩⟩
+    · intro hy
+      obtain ⟨C, hC, hyC, hw⟩ := mem_iUnion₂.mp hy
+      have hmem : y ∈ A ∩ B := he ▸ mem_iUnion₂.mpr ⟨C, hC, hyC⟩
+      exact ⟨hmem.1, hw⟩
+  have hs := hrestrict inter_subset_left hS
+  have ht := hrestrict inter_subset_right hT
+  refine ⟨W, hU.inter hV, ⟨hxU, hxV⟩, r, ?_, ?_⟩
+  · intro A hA
+    rcases Finset.mem_union.mp hA with hA | hA
+    · obtain ⟨B, hB, rfl⟩ := Finset.mem_image.mp hA
+      exact (hp B hB).restrict inter_subset_left
+    · obtain ⟨B, hB, rfl⟩ := Finset.mem_image.mp hA
+      exact (hq B hB).restrict inter_subset_right
+  · rw [union_inter_distrib_right, hs, ht]
+    ext y
+    simp only [r, mem_union, mem_iUnion, mem_inter_iff, Finset.mem_union, Finset.mem_image]
+    constructor
+    · rintro (⟨A, hA, hyA, hyW⟩ | ⟨B, hB, hyB, hyW⟩)
+      · exact ⟨A ∩ W, Or.inl ⟨A, hA, rfl⟩, hyA, hyW⟩
+      · exact ⟨B ∩ W, Or.inr ⟨B, hB, rfl⟩, hyB, hyW⟩
+    · rintro ⟨_, (⟨A, hA, rfl⟩ | ⟨B, hB, rfl⟩), hy, hw⟩
+      · exact Or.inl ⟨A, hA, hy, hw⟩
+      · exact Or.inr ⟨B, hB, hy, hw⟩
+
+/-- An intersection of two semianalytic sets is semianalytic. -/
+theorem IsSemianalytic.inter {S T : Set E} (hS : IsSemianalytic S) (hT : IsSemianalytic T) :
+    IsSemianalytic (S ∩ T) := by
+  classical
+  intro x
+  obtain ⟨U, hU, hxU, p, hp, hS⟩ := hS x
+  obtain ⟨V, hV, hxV, q, hq, hT⟩ := hT x
+  let W := U ∩ V
+  let r := (p ×ˢ q).image fun (A, B) ↦ (A ∩ W) ∩ (B ∩ W)
+  refine ⟨W, hU.inter hV, ⟨hxU, hxV⟩, r, ?_, ?_⟩
+  · intro A hA
+    obtain ⟨⟨B, C⟩, hBC, rfl⟩ := Finset.mem_image.mp hA
+    exact ((hp B (Finset.mem_product.mp hBC).1).restrict inter_subset_left).inter
+      ((hq C (Finset.mem_product.mp hBC).2).restrict inter_subset_right)
+  · have he : (S ∩ T) ∩ W = (S ∩ U) ∩ (T ∩ V) := by
+      ext y
+      simp only [W, mem_inter_iff]
+      tauto
+    rw [he, hS, hT]
+    ext y
+    simp only [r, mem_inter_iff, mem_iUnion, Finset.mem_image, Finset.mem_product,
+      Prod.exists]
+    constructor
+    · rintro ⟨⟨A, hAp, hyA⟩, ⟨B, hBq, hyB⟩⟩
+      obtain ⟨_, _, _, _, hA⟩ := hp A hAp
+      obtain ⟨_, _, _, _, hB⟩ := hq B hBq
+      have hyW : y ∈ W := ⟨(hA ▸ hyA).1, (hB ▸ hyB).1⟩
+      exact ⟨(A ∩ W) ∩ (B ∩ W), ⟨A, B, ⟨hAp, hBq⟩, rfl⟩, ⟨hyA, hyW⟩, ⟨hyB, hyW⟩⟩
+    · rintro ⟨_, ⟨A, B, hAB, rfl⟩, ⟨hyA, _⟩, ⟨hyB, _⟩⟩
+      exact ⟨⟨A, hAB.1, hyA⟩, ⟨B, hAB.2, hyB⟩⟩
+
+/-- The preimage of a semianalytic set under an everywhere analytic map is semianalytic. -/
+theorem IsSemianalytic.preimage {S : Set F} (hS : IsSemianalytic S) {f : E → F}
+    (hf : AnalyticOnNhd ℝ f univ) : IsSemianalytic (f ⁻¹' S) := by
+  classical
+  intro x
+  obtain ⟨U, hU, hx, p, hp, he⟩ := hS (f x)
+  have hc := continuousOn_univ.mp hf.continuousOn
+  refine ⟨f ⁻¹' U, hU.preimage hc, hx, p.image (f ⁻¹' ·), ?_, ?_⟩
+  · intro A hA
+    obtain ⟨B, hB, rfl⟩ := Finset.mem_image.mp hA
+    exact (hp B hB).preimage (hf.mono (subset_univ _))
+  · rw [← preimage_inter, he]
+    ext y
+    simp
+
+/-- The Cartesian product of semianalytic sets is semianalytic. -/
+theorem IsSemianalytic.prod {S : Set E} {T : Set F} (hS : IsSemianalytic S)
+    (hT : IsSemianalytic T) : IsSemianalytic (S ×ˢ T) :=
+  (hS.preimage analyticOnNhd_fst).inter (hT.preimage analyticOnNhd_snd)
+
+/-- An equality set of two everywhere analytic real functions is semianalytic. -/
+theorem isSemianalytic_setOf_eq {f g : E → ℝ} (hf : AnalyticOnNhd ℝ f univ)
+    (hg : AnalyticOnNhd ℝ g univ) : IsSemianalytic {x | f x = g x} := by
+  classical
+  intro x
+  refine ⟨univ, isOpen_univ, mem_univ x, {{y | f y = g y}}, ?_, by simp⟩
+  intro A hA
+  rw [Finset.mem_singleton] at hA
+  subst A
+  refine ⟨{fun y ↦ f y - g y}, ∅, ?_, by simp, ?_⟩
+  · intro h hh
+    rw [Finset.mem_singleton] at hh
+    subst h
+    exact hf.sub hg
+  · ext y
+    simp [sub_eq_zero]
+
+/-- A strict comparison set of two everywhere analytic real functions is semianalytic. -/
+theorem isSemianalytic_setOf_lt {f g : E → ℝ} (hf : AnalyticOnNhd ℝ f univ)
+    (hg : AnalyticOnNhd ℝ g univ) : IsSemianalytic {x | f x < g x} := by
+  classical
+  intro x
+  refine ⟨univ, isOpen_univ, mem_univ x, {{y | f y < g y}}, ?_, by simp⟩
+  intro A hA
+  rw [Finset.mem_singleton] at hA
+  subst A
+  refine ⟨∅, {fun y ↦ g y - f y}, by simp, ?_, ?_⟩
+  · intro h hh
+    rw [Finset.mem_singleton] at hh
+    subst h
+    exact hg.sub hf
+  · ext y
+    simp [sub_pos]
+
+/-- A weak comparison set of two everywhere analytic real functions is semianalytic. -/
+theorem isSemianalytic_setOf_le {f g : E → ℝ} (hf : AnalyticOnNhd ℝ f univ)
+    (hg : AnalyticOnNhd ℝ g univ) : IsSemianalytic {x | f x ≤ g x} := by
+  convert (isSemianalytic_setOf_lt hf hg).union (isSemianalytic_setOf_eq hf hg) using 1
+  ext x
+  exact (show f x ≤ g x ↔ f x < g x ∨ f x = g x from le_iff_lt_or_eq)
+
+/-- Squared norm on a real inner product space is everywhere analytic. -/
+theorem analyticOnNhd_norm_sq {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] :
+    AnalyticOnNhd ℝ (fun x : H ↦ ‖x‖ ^ 2) univ := by
+  intro x _
+  have h := ((innerSL ℝ).analyticAt_bilinear (x, x)).comp₂ analyticAt_id analyticAt_id
+  convert h using 1
+  ext y
+  exact (real_inner_self_eq_norm_sq y).symm
+
+/-- Open balls are semianalytic in real inner product spaces. -/
+theorem isSemianalytic_ball {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    (x : H) (r : ℝ) : IsSemianalytic (ball x r) := by
+  by_cases hr : 0 < r
+  · have h : AnalyticOnNhd ℝ (fun y : H ↦ ‖y - x‖ ^ 2) univ := by
+      exact analyticOnNhd_norm_sq.comp (analyticOnNhd_id.sub analyticOnNhd_const) (mapsTo_univ _ _)
+    convert isSemianalytic_setOf_lt h (analyticOnNhd_const (v := r ^ 2)) using 1
+    ext y
+    rw [mem_ball, dist_eq_norm]
+    exact (sq_lt_sq₀ (norm_nonneg _) hr.le).symm
+  · rw [ball_eq_empty.mpr (le_of_not_gt hr)]
+    exact isSemianalytic_empty
+
+/-- Every open neighborhood in a finite-dimensional real normed space contains
+a bounded open semianalytic neighborhood. -/
+theorem exists_bounded_semianalytic_nhds_subset [FiniteDimensional ℝ E]
+    {U : Set E} (hU : IsOpen U) {x : E} (hx : x ∈ U) :
+    ∃ V : Set E, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ IsBounded V ∧ IsSemianalytic V := by
+  let H := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
+  let e : E ≃L[ℝ] H := (LinearEquiv.ofFinrankEq E H (by
+    simp [H])).toContinuousLinearEquiv
+  obtain ⟨r, hr, hB⟩ := Metric.mem_nhds_iff.mp
+    ((e.symm.continuous.isOpen_preimage _ hU).mem_nhds (show e x ∈ e.symm ⁻¹' U by simpa))
+  let V := e ⁻¹' ball (e x) r
+  refine ⟨V, e.continuous.isOpen_preimage _ isOpen_ball, mem_ball_self hr,
+    fun y hy ↦ ?_, ?_,
+    (isSemianalytic_ball (e x) r).preimage (e.toContinuousLinearMap.analyticOnNhd univ)⟩
+  · simpa using hB (show e y ∈ ball (e x) r from hy)
+  · have hV : V = e.symm '' ball (e x) r := by
+      ext y
+      constructor
+      · intro hy
+        exact ⟨e y, hy, e.symm_apply_apply y⟩
+      · rintro ⟨z, hz, rfl⟩
+        change e (e.symm z) ∈ ball (e x) r
+        simpa only [e.apply_symm_apply] using hz
+    rw [hV]
+    exact e.symm.toContinuousLinearMap.lipschitzWith.isBounded_image isBounded_ball
+
+end RealAnalyticGeometry

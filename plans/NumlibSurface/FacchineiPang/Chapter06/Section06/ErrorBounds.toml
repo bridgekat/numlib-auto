@@ -3,7 +3,7 @@ namespace = "FacchineiPang.Chapter06"
 [[node]]
 id = "theorem_6_6_3"
 kind = "theorem"
-desc = "Open. The compact subanalytic Łojasiewicz comparison for two continuous functions requires an analytic-geometric proof absent from the current foundation."
+desc = "Open. SubanalyticCurveComparison proves the compact comparison from bounded planar subanalytic complementation and analytic planar curve selection. These two prerequisites remain open."
 
 [[node]]
 id = "corollary_6_6_4_of_power_comparison"

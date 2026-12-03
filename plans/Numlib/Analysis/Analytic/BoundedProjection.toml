@@ -1,0 +1,22 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "HasBoundedSemianalyticProjection"
+
+[[node]]
+id = "HasBoundedSemianalyticProjection.of_witness"
+
+[[node]]
+id = "HasBoundedSemianalyticProjection.of_isSemianalytic"
+
+[[node]]
+id = "HasBoundedSemianalyticProjection.preimage_inter"
+
+[[node]]
+id = "HasBoundedSemianalyticProjection.inter"
+
+[[node]]
+id = "HasBoundedSemianalyticProjection.union"
+
+[[node]]
+id = "HasBoundedSemianalyticProjection.image_fst"

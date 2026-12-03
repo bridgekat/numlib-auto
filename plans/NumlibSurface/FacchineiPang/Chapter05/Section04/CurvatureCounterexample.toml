@@ -2,3 +2,7 @@ namespace = "FacchineiPang.Chapter05"
 
 [[node]]
 id = "counterexample_5_4_8_curvature"
+
+[[node]]
+id = "counterexample_5_4_10_fixed_slice_crcq"
+source = "Facchinei–Pang, Theorem 5.4.10, PDF p. 520, assuming the fixed-slice CRCQ of Theorem 5.4.6"

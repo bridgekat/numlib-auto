@@ -1,0 +1,7 @@
+namespace = "AffineVI"
+[[node]]
+id = "isOpenMap_normalMap_span_restriction"
+[[node]]
+id = "injective_normalMap_of_span_restriction"
+[[node]]
+id = "exists_openMap_normalMap_lineal_reduction"

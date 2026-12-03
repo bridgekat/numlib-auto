@@ -1,0 +1,16 @@
+namespace = "ConvexAnalysis"
+
+[[node]]
+id = "quadraticConstraint_flat_on_affine_direction"
+
+[[node]]
+id = "normalCone_eq_direction_orthogonal_of_mem_intrinsicInterior"
+
+[[node]]
+id = "convexOn_quadraticConstraint"
+
+[[node]]
+id = "activeConstraintSubgradients_quadraticConstraint"
+
+[[node]]
+id = "exists_uniform_metric_bound_of_quadraticAbadie"

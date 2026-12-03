@@ -42,6 +42,7 @@ import NumlibSurface.FacchineiPang.Chapter05.Section04.DirectionalKKT
 import NumlibSurface.FacchineiPang.Chapter05.Section04.DirectionalMultiplierInvariance
 import NumlibSurface.FacchineiPang.Chapter05.Section04.DirectionalVIConvergence
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ExtremeMultiplierSupport
+import NumlibSurface.FacchineiPang.Chapter05.Section04.FieldJacobianCounterexample
 import NumlibSurface.FacchineiPang.Chapter05.Section04.FixedSetDirectionalConvergence
 import NumlibSurface.FacchineiPang.Chapter05.Section04.ImplicitDirectionalAVI
 import NumlibSurface.FacchineiPang.Chapter05.Section04.LICQDirectionalAVI

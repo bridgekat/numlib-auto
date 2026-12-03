@@ -1,0 +1,4 @@
+[[node]]
+id = "ConvexAnalysis.Polyhedral.polyhedral_projectionCriticalCone"
+[[node]]
+id = "span_projectionCriticalCone_ne_top_or_nontrivial_lineal"

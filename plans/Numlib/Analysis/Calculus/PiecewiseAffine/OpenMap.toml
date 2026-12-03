@@ -1,0 +1,6 @@
+[[node]]
+id = "IsPiecewiseAffine.exists_injective_pieces_of_isOpenMap"
+[[node]]
+id = "IsPiecewiseAffine.isProperMap_of_isOpenMap"
+[[node]]
+id = "IsOpenMap.of_eventuallyEq_translated_homogeneous"

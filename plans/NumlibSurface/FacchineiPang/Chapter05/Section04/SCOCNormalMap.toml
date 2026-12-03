@@ -15,3 +15,7 @@ source = "Facchinei–Pang, Theorem 5.4.12(a), proof"
 [[node]]
 id = "theorem_5_4_12_directional_avi_of_licq_scoc"
 source = "Facchinei–Pang, Theorem 5.4.12(b), LICQ specialization"
+
+[[node]]
+id = "theorem_5_4_12_directional_avi_unique_of_degree"
+source = "Facchinei–Pang, Theorem 5.4.12(b), uniqueness of the directional AVI"

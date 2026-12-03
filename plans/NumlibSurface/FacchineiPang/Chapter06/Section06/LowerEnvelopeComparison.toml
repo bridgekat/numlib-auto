@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter06"
+
+[[node]]
+id = "theorem_6_6_3_of_lowerEnvelope_analyticCurve"
+source = "Facchinei–Pang, Volume I, Theorem 6.6.3, printed pp. 598–599"

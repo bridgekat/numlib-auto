@@ -1,0 +1,5 @@
+namespace = "FacchineiPang.Chapter05"
+
+[[node]]
+id = "counterexample_5_4_14_field_jacobian_range"
+source = "Facchinei–Pang, Corollary 5.4.14, PDF p. 527"

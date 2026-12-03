@@ -1,0 +1,31 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSemianalytic.union"
+
+[[node]]
+id = "IsSemianalytic.inter"
+
+[[node]]
+id = "IsSemianalytic.preimage"
+
+[[node]]
+id = "IsSemianalytic.prod"
+
+[[node]]
+id = "isSemianalytic_setOf_eq"
+
+[[node]]
+id = "isSemianalytic_setOf_lt"
+
+[[node]]
+id = "isSemianalytic_setOf_le"
+
+[[node]]
+id = "analyticOnNhd_norm_sq"
+
+[[node]]
+id = "isSemianalytic_ball"
+
+[[node]]
+id = "exists_bounded_semianalytic_nhds_subset"

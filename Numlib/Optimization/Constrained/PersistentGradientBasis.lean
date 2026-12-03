@@ -36,7 +36,8 @@ theorem persistentGradientBasis_of_eventually_finrank_eq
   let _ := ((finite_range fun i : I => a i q₀).subset hS).fintype
   choose f hf using fun s : S => hS s.2
   let J : Finset ι := Finset.univ.image (fun s : S => (f s : ι))
-  let e : S ≃ J := Equiv.ofBijective (fun s => ⟨f s, Finset.mem_image.mpr ⟨s, Finset.mem_univ _, rfl⟩⟩)
+  let e : S ≃ J := Equiv.ofBijective
+    (fun s => ⟨f s, Finset.mem_image.mpr ⟨s, Finset.mem_univ _, rfl⟩⟩)
     ⟨fun s t h => by
       apply Subtype.ext
       have he := congrArg (fun j : J => a j q₀) h
@@ -54,7 +55,8 @@ theorem persistentGradientBasis_of_eventually_finrank_eq
   have hJind : LinearIndependent ℝ (fun j : J => a j q₀) := by
     rw [show (fun j : J => a j q₀) = ((↑) : S → E) ∘ e.symm from funext hrep]
     exact hind.comp e.symm e.symm.injective
-  have hrank₀ : Fintype.card J = Module.finrank ℝ (Submodule.span ℝ (range fun i : I => a i q₀)) := by
+  have hrank₀ : Fintype.card J =
+      Module.finrank ℝ (Submodule.span ℝ (range fun i : I => a i q₀)) := by
     rw [← hspan, finrank_span_set_eq_card hind, Set.toFinset_card]
     exact (Fintype.card_congr e).symm
   have hcont : ContinuousAt (fun q => fun j : J => a j q) q₀ :=

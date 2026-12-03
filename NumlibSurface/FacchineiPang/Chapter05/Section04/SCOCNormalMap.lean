@@ -9,6 +9,7 @@ import Numlib.Optimization.Constrained.DirectionalCriticalSet
 import Numlib.Optimization.Constrained.ExtremeMultiplierSupport
 import Numlib.Optimization.Constrained.SCOCNormalMap
 import Numlib.Optimization.Constrained.VICriticalCone
+import NumlibSurface.FacchineiPang.Chapter04.Section03.NormalInjective
 import NumlibSurface.FacchineiPang.Chapter05.Section04.LICQDirectionalAVI
 
 /-!
@@ -202,6 +203,23 @@ theorem theorem_5_4_12_directional_avi_of_degree
     fun hi => (variationalInequalityNormalMap_bijective_iff hne hK.isClosed hK.convex).mp
       ⟨hi, hsurj⟩ c⟩
 
+
+/-- The directional AVI in **Theorem 5.4.12(b)** of [facchinei2003finite]
+has a unique solution for every extreme optimal directional multiplier under
+SCOC. The ambient Brouwer degree is explicit. -/
+theorem theorem_5_4_12_directional_avi_unique_of_degree
+    (d : BrouwerDegree E)
+    (A : Finset ι) (a : ι → E) (b : ι → ℝ) (f : E) (B : M → Matrix κ κ ℝ) (ell : M)
+    (hell : ell ∈ directionalCriticalMultipliers A a b f)
+    (hext : ell ∈ extremePoints ℝ (inequalityMultiplierSet A a f))
+    (hscoc : HasStrongCoherentOrientation A a f B) (c : E) :
+    ∃! x, IsVariationalInequalitySolution (fun y => c + (B ell).toEuclideanLin y)
+      0 0 (directionalCriticalPrimalSet A a b f) x := by
+  have hK := polyhedral_directional_set A a b f hell
+  have hne := directional_primal_nonempty A a b f hell
+  have hor := theorem_5_4_12_directional_normal_map_orientation A a b f B ell hell hext hscoc
+  exact (theorem_5_4_12_directional_avi_of_degree d A a b f B ell hell hext hscoc c).2
+    (Chapter04.theorem_4_3_1 d hK hne (B ell) hor)
 
 /-- The unique directional AVI solution in **Theorem 5.4.12(b)** of
 [facchinei2003finite], assuming LICQ at the base point. The affine term

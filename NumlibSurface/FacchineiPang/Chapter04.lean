@@ -20,6 +20,7 @@ import NumlibSurface.FacchineiPang.Chapter04.Section02.ProjectionOrientation
 import NumlibSurface.FacchineiPang.Chapter04.Section02.SubdivisionOrientation
 import NumlibSurface.FacchineiPang.Chapter04.Section03.Counterexamples
 import NumlibSurface.FacchineiPang.Chapter04.Section03.NaturalCounterexample
+import NumlibSurface.FacchineiPang.Chapter04.Section03.NormalInjective
 import NumlibSurface.FacchineiPang.Chapter04.Section03.Orientation
 import NumlibSurface.FacchineiPang.Chapter04.Section03.UniqueSolvability
 import NumlibSurface.FacchineiPang.Chapter04.Section03.WeightedProjection

@@ -1,0 +1,16 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "isSubanalytic_graph_pair"
+
+[[node]]
+id = "isSubanalytic_graph_abs"
+
+[[node]]
+id = "isSubanalytic_image_of_compact_graph"
+
+[[node]]
+id = "IsSubanalytic.inter_compl_projection_of_complement"
+
+[[node]]
+id = "isSubanalytic_powerComparisonLowerEnvelope_of_complement"

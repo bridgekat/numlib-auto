@@ -1,0 +1,34 @@
+namespace = "RealAnalyticGeometry"
+
+[[node]]
+id = "IsSubanalyticAt.exists_local_boundedProjection"
+
+[[node]]
+id = "HasBoundedSemianalyticProjection.isSubanalytic"
+
+[[node]]
+id = "IsSemianalytic.isSubanalytic"
+
+[[node]]
+id = "IsSubanalytic.inter"
+
+[[node]]
+id = "IsSubanalytic.preimage"
+
+[[node]]
+id = "IsSubanalytic.prod"
+
+[[node]]
+id = "IsSubanalytic.union"
+
+[[node]]
+id = "IsSubanalytic.hasBoundedSemianalyticProjection_of_isCompact_closure"
+
+[[node]]
+id = "IsSubanalytic.image_fst_of_isCompact_closure"
+
+[[node]]
+id = "IsSubanalytic.image_snd_of_isCompact_closure"
+
+[[node]]
+id = "IsSubanalyticAt.congr_on_open"

@@ -1,0 +1,8 @@
+[[node]]
+id = "ConvexAnalysis.Polyhedral.isSemianalytic"
+
+[[node]]
+id = "ConvexAnalysis.PiecewisePolyhedral.isSemianalytic"
+
+[[node]]
+id = "IsPiecewiseAffine.isSemianalytic_graph"

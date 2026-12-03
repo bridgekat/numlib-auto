@@ -1,0 +1,8 @@
+[[node]]
+id = "powerComparisonLowerEnvelope"
+
+[[node]]
+id = "exists_mem_powerComparisonLowerEnvelope"
+
+[[node]]
+id = "exists_compact_power_comparison_of_lowerEnvelope_analyticCurve"
