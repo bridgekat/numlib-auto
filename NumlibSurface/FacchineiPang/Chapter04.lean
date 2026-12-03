@@ -38,6 +38,7 @@ import NumlibSurface.FacchineiPang.Chapter04.Section05.ProjectionCharts
 import NumlibSurface.FacchineiPang.Chapter04.Section05.RelaxedMultiplierContinuity
 import NumlibSurface.FacchineiPang.Chapter04.Section05.RelaxedMultipliers
 import NumlibSurface.FacchineiPang.Chapter04.Section05.WeightedDifferentiability
+import NumlibSurface.FacchineiPang.Chapter04.Section06.CoherentSmoothEquivalence
 import NumlibSurface.FacchineiPang.Chapter04.Section06.CoherentSmoothInverse
 import NumlibSurface.FacchineiPang.Chapter04.Section06.Homeomorphism
 import NumlibSurface.FacchineiPang.Chapter04.Section06.PiecewiseInverse

@@ -9,6 +9,7 @@ import NumlibSurface.FacchineiPang.Chapter07.Section01.ClarkeImplicit
 import NumlibSurface.FacchineiPang.Chapter07.Section01.ClarkeInverse
 import NumlibSurface.FacchineiPang.Chapter07.Section01.ClarkeRegular
 import NumlibSurface.FacchineiPang.Chapter07.Section01.DirectionalSupport
+import NumlibSurface.FacchineiPang.Chapter07.Section01.FiniteVectorSecant
 import NumlibSurface.FacchineiPang.Chapter07.Section01.JacobianContinuity
 import NumlibSurface.FacchineiPang.Chapter07.Section01.MeanValue
 import NumlibSurface.FacchineiPang.Chapter07.Section01.RowwiseJacobian

@@ -31,6 +31,7 @@ import Numlib.Analysis.Analytic.TrajectoryGraph
 import Numlib.Analysis.Asymptotics.Pow
 import Numlib.Analysis.Calculus.AddTorsor.AffineMap
 import Numlib.Analysis.Calculus.ContDiff.ConstOffCompact
+import Numlib.Analysis.Calculus.ContDiff.LocalExtension
 import Numlib.Analysis.Calculus.ContDiff.MapIcc
 import Numlib.Analysis.Calculus.ContDiff.OnClosure
 import Numlib.Analysis.Calculus.ContDiff.OnIcc
@@ -63,9 +64,11 @@ import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Compactness
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Directional
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Existence
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Inverse
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LineSecant
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LinearEquiv
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LinearMap
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.LowerBound
+import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.ParametricChartInverse
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.PiecewiseInverse
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.Scalar
 import Numlib.Analysis.Calculus.FDeriv.LimitingJacobian.ScalarComposition
@@ -161,6 +164,7 @@ import Numlib.Analysis.Convex.Bregman
 import Numlib.Analysis.Convex.Cone.DualRelativeInterior
 import Numlib.Analysis.Convex.Cone.InnerDual
 import Numlib.Analysis.Convex.Cone.Planar
+import Numlib.Analysis.Convex.ConnectedCaratheodory
 import Numlib.Analysis.Convex.Duality.Barrier
 import Numlib.Analysis.Convex.Duality.Conjugate
 import Numlib.Analysis.Convex.Duality.Continuity
@@ -209,6 +213,7 @@ import Numlib.Analysis.Convex.Function.Homogeneous
 import Numlib.Analysis.Convex.Function.Indicator
 import Numlib.Analysis.Convex.Function.Lattice
 import Numlib.Analysis.Convex.Function.Representation
+import Numlib.Analysis.Convex.IntegralFiniteDimensional
 import Numlib.Analysis.Convex.KakutaniFixedPoint
 import Numlib.Analysis.Convex.LinearInequalities
 import Numlib.Analysis.Convex.Operations.Basic
@@ -754,6 +759,7 @@ import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MeritMonotonic
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MeritStationarity
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MinJacobian
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.MinQuasiRegular
+import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ParametricCharts
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.PerturbedInversion
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.ShiftModelNecessity
 import Numlib.Analysis.Variational.Inequality.Complementarity.KKT.StrongFischerBurmeister
@@ -1433,6 +1439,7 @@ import Numlib.Optimization.Constrained.MultiplierStability
 import Numlib.Optimization.Constrained.Nondegeneracy
 import Numlib.Optimization.Constrained.ParametricAVI
 import Numlib.Optimization.Constrained.ParametricFeasibility
+import Numlib.Optimization.Constrained.ParametricKKTOrientation
 import Numlib.Optimization.Constrained.ParametricMultiplierStability
 import Numlib.Optimization.Constrained.PersistentGradientBasis
 import Numlib.Optimization.Constrained.ProjectionChartOrientation

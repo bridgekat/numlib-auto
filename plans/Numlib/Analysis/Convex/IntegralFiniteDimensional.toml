@@ -1,0 +1,4 @@
+namespace = "Convex"
+
+[[node]]
+id = "integral_mem_of_finiteDimensional"

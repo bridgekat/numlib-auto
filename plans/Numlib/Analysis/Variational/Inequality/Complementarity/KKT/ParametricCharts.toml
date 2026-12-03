@@ -1,0 +1,7 @@
+namespace = "Complementarity.KKT"
+
+[[node]]
+id = "AdmissibleActiveSetChart"
+
+[[node]]
+id = "exists_piecewiseC1_branch_of_extendedStrongStability"

@@ -8,3 +8,6 @@ id = "hasPositivePrincipalMinors_signedKKTComplement_iff"
 
 [[node]]
 id = "isUnit_and_hasPositivePrincipalMinors_iff_licq_scoc"
+
+[[node]]
+id = "eq_multiplier_of_linearIndependent"

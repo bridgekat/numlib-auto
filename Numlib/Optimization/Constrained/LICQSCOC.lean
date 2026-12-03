@@ -104,7 +104,8 @@ theorem hasPositivePrincipalMinors_signedKKTComplement_iff
     exact h J hSA' hJA
 
 omit [Fintype κ] [DecidableEq κ] [DecidableEq ι] in
-private theorem eq_multiplier_of_linearIndependent {A : Finset ι} {a : ι → E} {f : E}
+/-- Independence of the active gradients makes the stationary inequality multiplier unique. -/
+theorem eq_multiplier_of_linearIndependent {A : Finset ι} {a : ι → E} {f : E}
     {ell μ : M} (hell : ell ∈ inequalityMultiplierSet A a f)
     (hμ : μ ∈ inequalityMultiplierSet A a f)
     (hind : LinearIndependent ℝ (fun i : A => a i)) : μ = ell := by

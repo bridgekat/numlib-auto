@@ -46,6 +46,29 @@ private theorem injOn_of_antilipschitzWith (hInv : AntilipschitzWith L (fun x : 
     InjOn f U := fun x hx y hy hxy ↦ congrArg Subtype.val (hInv.injective (a₁ := ⟨x, hx⟩)
       (a₂ := ⟨y, hy⟩) hxy)
 
+/-- The local index is constant near a point of an open set on which the
+map is continuous and injective. -/
+theorem eventually_index_eq_of_injOn (d : BrouwerDegree E)
+    (hU : IsOpen U) (ha : a ∈ U) (hf : ContinuousOn f U) (hi : InjOn f U) :
+    ∀ᶠ b in 𝓝 a, d.index f b = d.index f a := by
+  obtain ⟨r, hr, hVU, hIso⟩ := isIsolatingNeighborhood_subball hU ha hf hi
+  let V := ball a r
+  have haV : a ∈ V := mem_ball_self hr
+  have hAdm := (hIso a haV).1
+  have hC : IsCompact (frontier V) :=
+    isBounded_ball.isCompact_closure.of_isClosed_subset isClosed_frontier frontier_subset_closure
+  have hCV := hC.image_of_continuousOn (hf.mono (frontier_subset_closure.trans hVU))
+  obtain ⟨ε, hε, hdis⟩ := Metric.isOpen_iff.mp hCV.isClosed.isOpen_compl (f a) hAdm.2.2.2
+  have hnear : ∀ᶠ b in 𝓝 a, f b ∈ ball (f a) ε :=
+    ((hf a ha).continuousAt (hU.mem_nhds ha)).eventually (ball_mem_nhds _ hε)
+  filter_upwards [ball_mem_nhds a hr, hnear] with b hb hb'
+  rw [d.index_eq_value (hIso b hb), d.index_eq_value (hIso a haV)]
+  apply (d.value_eq_at_nearby_target hAdm ?_).symm
+  intro z hz
+  rw [dist_comm (f a) (f b)]
+  apply (mem_ball.mp hb').trans_le
+  exact not_lt.mp fun he => hdis (mem_ball.mpr he) (mem_image_of_mem f hz)
+
 /-- An injective bi-Lipschitz chart in Euclidean space has index $1$ or $-1$
 at each point in its domain. -/
 theorem index_eq_one_or_neg_one_of_bilipschitz (d : BrouwerDegree E)

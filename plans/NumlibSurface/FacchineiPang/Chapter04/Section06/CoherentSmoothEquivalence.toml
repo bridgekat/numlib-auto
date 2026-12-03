@@ -1,0 +1,24 @@
+namespace = "FacchineiPang.Chapter04"
+
+[[node]]
+id = "limitingJacobian_det_sign_of_locallyLipschitzHomeomorphAtOn"
+
+[[node]]
+id = "theorem_4_6_5_a_iff_b"
+source = "Facchinei–Pang, Volume I, Theorem 4.6.5(a–b)"
+
+[[node]]
+id = "theorem_4_6_5_b_implies_c"
+source = "Facchinei–Pang, Volume I, Theorem 4.6.5(b–c)"
+
+[[node]]
+id = "theorem_4_6_5_d_iff_e"
+source = "Facchinei–Pang, Volume I, Theorem 4.6.5(d–e)"
+
+[[node]]
+id = "theorem_4_6_5_c_implies_a_of_limitingJacobian_subset"
+source = "Facchinei–Pang, Volume I, Theorem 4.6.5(c–a) under the stated inclusion"
+
+[[node]]
+id = "theorem_4_6_5"
+source = "Facchinei–Pang, Volume I, Theorem 4.6.5"

@@ -161,15 +161,15 @@ private theorem local_lipschitz_homeomorph_of_lipschitz_inverse
   exact h
 
 /-- The local inverse conclusion of **Theorem 4.6.5** of
-[facchinei2003finite] follows from a bijective Bouligand model and a
-finite selection whose chart determinants have a common nonzero sign.
+[facchinei2003finite] follows from a unit local index and a finite
+selection whose chart determinants have a common nonzero sign.
 Every chart is based at the common selected value. -/
-theorem theorem_4_6_5_local_inverse_of_coherent_charts
+theorem theorem_4_6_5_local_inverse_of_unit_index_and_coherent_charts
     (d : BrouwerDegree E) {f : E → E} {P : Fin k → E → E} {U : Set E} {a : E}
     (hf : IsPiecewiseC1WithOn f P U) (hU : IsOpen U) (ha : a ∈ U)
     (hbase : ∀ i, P i a = f a) {σ : ℤ} (hσ : σ = 1 ∨ σ = -1)
     (hs : ∀ i, 0 < (σ : ℝ) * (fderiv ℝ (P i) a).toLinearMap.det)
-    (hD : Function.Bijective (bouligandDerivative f a)) :
+    (hidx : d.index f a = 1 ∨ d.index f a = -1) :
     IsLocallyLipschitzHomeomorphAtOn U f a := by
   classical
   let L (i : Fin k) := fderiv ℝ (P i) a
@@ -221,23 +221,9 @@ theorem theorem_4_6_5_local_inverse_of_coherent_charts
     exact hx.2 (hBo.interior_eq.symm ▸ hxB)
   have hIso : BrouwerDegree.IsIsolatingNeighborhood f a B :=
     ⟨hAdm, haq, fun x hx => hroot (subset_closure hx)⟩
-  have hlim (M : E →L[ℝ] E) (hA : M ∈ definition_4_6_2 U f a) : IsUnit M := by
-    change M ∈ limitingJacobianWithin f U a at hA
-    rw [hf.limitingJacobianWithin_eq hU ha] at hA
-    obtain ⟨i, -, rfl⟩ := hA
-    exact hUnit i
-  have heq := theorem_4_6_5_index_eq d hf hU ha hlim
-  have hPA : IsPiecewiseAffine (bouligandDerivative f a) := by
-    obtain ⟨hc, S, hS⟩ := (lemma_4_6_1 hf hU ha).2.1
-    refine ⟨hc, S.image ContinuousLinearMap.toContinuousAffineMap, fun x => ?_⟩
-    obtain ⟨P, hP, he⟩ := hS x
-    exact ⟨P.toContinuousAffineMap, Finset.mem_image.mpr ⟨P, hP, rfl⟩, he⟩
-  obtain ⟨u, hu, hidx⟩ := hPA.exists_index_eq_unit_of_injective_of_degree hD.1 d
-  have hvalue : d.value f B (f a) = u := (d.index_eq_value hIso).symm.trans (heq.trans (hidx 0))
-  have hvalσ : σ * u = 1 := by
-    have hs := hBsign a haq
-    rw [heq, hidx] at hs
-    rcases hσ with rfl | rfl <;> rcases hu with rfl | rfl <;> omega
+  have hvalσ : σ * d.index f a = 1 := by
+    have hp := hBsign a haq
+    rcases hσ with rfl | rfl <;> rcases hidx with h | h <;> omega
   have hfinite (y : E) : {x ∈ B | f x = y}.Finite := by
     have hsingle (i : Fin k) : ({x ∈ (e i).source | e i x = y} : Set E).Subsingleton := by
       rintro x ⟨hx, hxe⟩ z ⟨hz, hze⟩
@@ -247,7 +233,7 @@ theorem theorem_4_6_5_local_inverse_of_coherent_charts
     obtain ⟨i, hi⟩ := hf.1.2 x (hBU (subset_closure hx))
     exact mem_iUnion.mpr
       ⟨i, hBsource x (subset_closure hx) i, (he_apply i x).trans (hi.symm.trans he)⟩
-  have hval : σ * d.value f B (f a) = 1 := by rw [hvalue, hvalσ]
+  have hval : σ * d.value f B (f a) = 1 := by rw [← d.index_eq_value hIso, hvalσ]
   obtain ⟨ρ, hρ, hunique⟩ := nearby_fibers_unique d hAdm hBsign hval hfinite
   choose C U' hU' hC using fun i => (heInv i).exists_lipschitzOnWith
   have hnear : ∀ᶠ y in 𝓝 (f a), y ∈ ball (f a) ρ ∧ ∀ i, y ∈ U' i :=
@@ -270,5 +256,32 @@ theorem theorem_4_6_5_local_inverse_of_coherent_charts
   exact local_lipschitz_homeomorph_of_lipschitz_inverse
     (subset_closure.trans hBU) isOpen_ball isOpen_ball haq (mem_ball_self hs₀)
     hBK hLipQ (fun x hx => hQ x (subset_closure hx))
+
+/-- The local inverse conclusion of **Theorem 4.6.5** of
+[facchinei2003finite] follows from a bijective Bouligand model and a
+finite selection whose chart determinants have a common nonzero sign.
+Every chart is based at the common selected value. -/
+theorem theorem_4_6_5_local_inverse_of_coherent_charts
+    (d : BrouwerDegree E) {f : E → E} {P : Fin k → E → E} {U : Set E} {a : E}
+    (hf : IsPiecewiseC1WithOn f P U) (hU : IsOpen U) (ha : a ∈ U)
+    (hbase : ∀ i, P i a = f a) {σ : ℤ} (hσ : σ = 1 ∨ σ = -1)
+    (hs : ∀ i, 0 < (σ : ℝ) * (fderiv ℝ (P i) a).toLinearMap.det)
+    (hD : Function.Bijective (bouligandDerivative f a)) :
+    IsLocallyLipschitzHomeomorphAtOn U f a := by
+  classical
+  have hLim (M : E →L[ℝ] E) (hM : M ∈ definition_4_6_2 U f a) : IsUnit M := by
+    change M ∈ limitingJacobianWithin f U a at hM
+    rw [hf.limitingJacobianWithin_eq hU ha] at hM
+    obtain ⟨i, _, rfl⟩ := hM
+    exact unit_of_det_ne_zero (fun hz => lt_irrefl (0 : ℝ) (by simpa [hz] using hs i))
+  have heq := theorem_4_6_5_index_eq d hf hU ha hLim
+  have hPA : IsPiecewiseAffine (bouligandDerivative f a) := by
+    obtain ⟨hc, S, hS⟩ := (lemma_4_6_1 hf hU ha).2.1
+    refine ⟨hc, S.image ContinuousLinearMap.toContinuousAffineMap, fun x => ?_⟩
+    obtain ⟨P, hP, he⟩ := hS x
+    exact ⟨P.toContinuousAffineMap, Finset.mem_image.mpr ⟨P, hP, rfl⟩, he⟩
+  obtain ⟨u, hu, hidx⟩ := hPA.exists_index_eq_unit_of_injective_of_degree hD.1 d
+  exact theorem_4_6_5_local_inverse_of_unit_index_and_coherent_charts d hf hU ha hbase hσ hs
+    ((heq.trans (hidx 0)).symm ▸ hu)
 
 end FacchineiPang.Chapter04
