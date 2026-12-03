@@ -8,10 +8,15 @@ import NumlibSurface.FacchineiPang.Chapter10.Section02.Linearized
 import NumlibSurface.FacchineiPang.Chapter10.Section02.LinearizedContinuity
 import NumlibSurface.FacchineiPang.Chapter10.Section02.Regularized
 import NumlibSurface.FacchineiPang.Chapter10.Section02.Stationarity
+import NumlibSurface.FacchineiPang.Chapter10.Section03.Merit
+import NumlibSurface.FacchineiPang.Chapter10.Section03.Product
+import NumlibSurface.FacchineiPang.Chapter10.Section03.Residual
+import NumlibSurface.FacchineiPang.Chapter10.Section03.Stationarity
 
 /-!
 # Chapter 10. Merit functions and methods for variational inequalities
 
 Danskin's theorem, regularized and linearized gap functions, and stationarity
 and coercivity conditions.
+The D-gap results cover differentiability, stationarity, and comparison with natural residuals.
 -/

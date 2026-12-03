@@ -1,0 +1,13 @@
+namespace = "DGap"
+
+[[node]]
+id = "stationarity_criteria_on"
+
+[[node]]
+id = "stationarity_criteria"
+
+[[node]]
+id = "copositive_stationarity_criteria"
+
+[[node]]
+id = "sub_point_mem_pairCone"

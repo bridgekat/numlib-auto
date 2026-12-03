@@ -1,0 +1,22 @@
+namespace = "DGap"
+
+[[node]]
+id = "isSymmetricCoercive_id"
+
+[[node]]
+id = "point_eq_bestApprox"
+
+[[node]]
+id = "residualNorm"
+
+[[node]]
+id = "residualNorm_comparison"
+
+[[node]]
+id = "value_residualNorm_bounds"
+
+[[node]]
+id = "half_mul_residualNorm_sq_le_regularizedValue"
+
+[[node]]
+id = "residualNorm_eq_norm_sub_point"

@@ -1,0 +1,13 @@
+namespace = "FacchineiPang.Chapter10"
+
+[[node]]
+id = "definition_10_3_1"
+source = "Facchinei–Pang, Definition 10.3.1"
+
+[[node]]
+id = "lemma_10_3_2"
+source = "Facchinei–Pang, Lemma 10.3.2"
+
+[[node]]
+id = "theorem_10_3_3"
+source = "Facchinei–Pang, Theorem 10.3.3"

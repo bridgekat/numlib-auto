@@ -1,0 +1,31 @@
+namespace = "DGap"
+
+[[node]]
+id = "value"
+
+[[node]]
+id = "point"
+
+[[node]]
+id = "point_spec"
+
+[[node]]
+id = "scaled_pairing_bound"
+
+[[node]]
+id = "value_bounds"
+
+[[node]]
+id = "value_nonneg"
+
+[[node]]
+id = "value_eq_zero_iff"
+
+[[node]]
+id = "continuousOn_value"
+
+[[node]]
+id = "contDiffOn_value"
+
+[[node]]
+id = "hasGradientAt_value"

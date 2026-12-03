@@ -1,0 +1,13 @@
+namespace = "DGap"
+
+[[node]]
+id = "blockDiagonal"
+
+[[node]]
+id = "blockDiagonal_apply"
+
+[[node]]
+id = "isSymmetricCoercive_blockDiagonal"
+
+[[node]]
+id = "block_stationarity_criteria"

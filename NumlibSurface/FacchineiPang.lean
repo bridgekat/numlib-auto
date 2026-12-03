@@ -55,7 +55,8 @@ Section 9.1 includes Fischer–Burmeister merit functions, their derivatives and
 regularity, line-search convergence, and matrix conditions for stationarity to imply
 complementarity.
 Section 10.2 includes Danskin's theorem, regularized and linearized gap functions,
-and stationarity and coercivity conditions.
+and stationarity and coercivity conditions. Section 10.3 includes D-gap functions,
+stationarity criteria, and natural-residual bounds.
 Sections 11.2, 11.3, and 11.8 cover constrained-equation existence, centered
 potential reduction, stationarity of limits of smooth merit problems, and
 density-based smoothings of the positive part.
@@ -164,6 +165,8 @@ The source inventory is in `plans/NumlibSurface/FacchineiPang/SourceInventory.md
 * The continuity conclusions of Lemma 10.2.12 hold under its continuous-field
   hypothesis. The scalar field $F(x)=\sqrt{|x|}$ with a strictly feasible constant
   constraint gives a checked counterexample to the printed pointwise Lipschitz estimate.
+* Theorems 10.3.4–5 use differentiability at the reference point for the assertions
+  involving the field Jacobian.
 * Definition 11.8.1 requires continuously differentiable slices at nonzero
   parameters. The zero slice agrees with the locally Lipschitz original map.
   The absolute value shows why requiring differentiability at zero as well
